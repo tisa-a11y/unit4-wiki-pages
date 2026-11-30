@@ -175,22 +175,22 @@
     {
       "id": "clash-left-chase",
       "severity": "MEDIUM",
-      "en": "Existing left-side framed pipe/flue chase width is MEASURE ON SITE (confirm Friday if chase stays, shifts, or opens).",
-      "es": "Ancho del cajón existente de tuberías al lado izquierdo: MEDIR EN OBRA (confirmar el viernes si se queda, recorre o abre)."
+      "en": "Existing left-side framed pipe/flue chase width is MEASURE ON SITE (confirm on site whether chase stays, shifts, or opens).",
+      "es": "Ancho del cajón existente de tuberías al lado izquierdo: MEDIR EN OBRA (confirmar en sitio si se queda, recorre o abre)."
     }
   ],
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-11-30 12:24 PT",
-    "status_now_sha256": "5a0932ac0a07",
-    "status_now_sha256_12": "5a0932ac0a07",
+    "status_now_watermark": "2026-11-30 14:55 PT",
+    "status_now_sha256": "5aef1f8dc6ca",
+    "status_now_sha256_12": "5aef1f8dc6ca",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
       "[John’s November 21 photos and descriptions](reference-photos/2026-11-21_John_kitchen-sketches-and-site/2026-11-22_1615_Codex_photo-index.md) filed. Sketches and partial site",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John (Nov",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John",
       "Earlier layout recorded from John's Magicplan; full restaging/review now required",
       "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
@@ -200,15 +200,15 @@
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
       "[John’s November 21 photos and descriptions](reference-photos/2026-11-21_John_kitchen-sketches-and-site/2026-11-22_1615_Codex_photo-index.md) filed. Sketches and partial site",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John (Nov",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John",
       "Earlier layout recorded from John's Magicplan; full restaging/review now required",
       "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
       "Earlier markout reported November 5; superseded by the full staging/review requirement"
     ],
     "active_holds": [
-      "NO Drywall Unload prep phase: Lowe's moved all 43 1/2\" sheets (41 regular + 2 Mold Guard, [6j4MfhQpv35CcJC7](https://app.todoist.com/app/task/6j4MfhQpv35CcJC7)) to scheduled window (11:00",
-      "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes (`John`; Bathroom tile installer & date open — `assigned installer` NOT doing Bathroom tile,",
+      "NO Drywall Unload prep phase: Lowe's moved all 43 1/2\" sheets (41 regular + 2 Mold Guard, [6j4MfhQpv35CcJC7](https://app.todoist.com/app/task/6j4MfhQpv35CcJC7)) to scheduled window",
+      "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
     "pending_triage_count": 0,
@@ -218,15 +218,15 @@
     "spec_sha256_12": "2cbc4c9600f2"
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 12:24 PT",
-    "status_now_sha256": "5a0932ac0a07",
-    "status_now_sha256_12": "5a0932ac0a07",
+    "status_now_watermark": "2026-11-30 14:55 PT",
+    "status_now_sha256": "5aef1f8dc6ca",
+    "status_now_sha256_12": "5aef1f8dc6ca",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
       "[John’s November 21 photos and descriptions](reference-photos/2026-11-21_John_kitchen-sketches-and-site/2026-11-22_1615_Codex_photo-index.md) filed. Sketches and partial site",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John (Nov",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John",
       "Earlier layout recorded from John's Magicplan; full restaging/review now required",
       "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
@@ -236,15 +236,15 @@
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
       "[John’s November 21 photos and descriptions](reference-photos/2026-11-21_John_kitchen-sketches-and-site/2026-11-22_1615_Codex_photo-index.md) filed. Sketches and partial site",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John (Nov",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John",
       "Earlier layout recorded from John's Magicplan; full restaging/review now required",
       "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
       "Earlier markout reported November 5; superseded by the full staging/review requirement"
     ],
     "active_holds": [
-      "NO Drywall Unload prep phase: Lowe's moved all 43 1/2\" sheets (41 regular + 2 Mold Guard, [6j4MfhQpv35CcJC7](https://app.todoist.com/app/task/6j4MfhQpv35CcJC7)) to scheduled window (11:00",
-      "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes (`John`; Bathroom tile installer & date open — `assigned installer` NOT doing Bathroom tile,",
+      "NO Drywall Unload prep phase: Lowe's moved all 43 1/2\" sheets (41 regular + 2 Mold Guard, [6j4MfhQpv35CcJC7](https://app.todoist.com/app/task/6j4MfhQpv35CcJC7)) to scheduled window",
+      "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
     "pending_triage_count": 0,
@@ -254,8 +254,8 @@
     "spec_sha256_12": "2cbc4c9600f2"
   },
   "active_holds": [
-    "**NO Drywall Unload prep phase:** Lowe's moved all `43` `1/2\"` sheets (`41` regular + `2` Mold Guard, [`6j4MfhQpv35CcJC7`](https://app.todoist.com/app/task/6j4MfhQpv35CcJC7)) to **scheduled staging window (`11:00 a",
-    "**Mon–scheduled window – scheduled window Sequence:** Mon Bathroom window/pine casing + `#13` boxes (`John`) -> tile phase Bathroom floor grout & `AO 0025` `3×6` wall tile (`assigned installer`, **conditional on wate",
-    "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
+    "Drywall delivery is indoor staging only (41 regular 1/2\" + 2 Mold Guard 1/2\" sheets, [6j4MfhQpv35CcJC7](https://app.todoist.com/app/task/6j4MfhQpv35CcJC7)) — close zero walls until rough-in and open-wall tape-measure verification photos pass; see STATUS-NOW.md for current delivery window.",
+    "Kitchen West & Whole-Unit Rough-In Gate: Reconcile full-L kitchen floor/wall mockup photos ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and verify post-raise Zephyr ZSA-E30AS hood ceiling gap ([6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7)) before duct tie-in or wall closure; see STATUS-NOW.md for active sequence.",
+    "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel."
   ]
 }

@@ -5090,7 +5090,7 @@
       ],
       "ru": [
         "Инструмент: Зелёный лазер, рулетка 25 фут., угловая дрель 3/4\", мультиметр CAT III, тестер УЗО/AFCI и динамометрическая отвёртка.",
-        "Материалы: 657 фут. 12/2 жёлтый, 166 фут. 14/2 белый, синяя гофра ENT 3/4\" с протяжкой, 7 глубоких металлических коробок 4-11/16\"×2-1/8\" для чердака (3 кухня + JB-BATH, JB-LAUNDRY, JB-COMMON) + клеммы Wago 221, пластины 1/16\", огнезащита.",
+        "Материалы: 657 фут. 12/2 жёлтый, 166 фут. 14/2 белый, синяя гофра ENT 3/4\" с протяжкой, 7 глубоких металлических коробок 4-11/16\"×2-1/8\" для чердака (3 кухня: JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT + JB-BATH, JB-LAUNDRY, JB-COMMON, JB-SMOKE-LT) + клеммы Wago 221, пластины 1/16\", огнезащита.",
         "Правило чернового пола: Отмерять высоты от досок по формуле Высота от чернового пола = AFF + 3/4\" ориентировочно."
       ]
     },
@@ -5694,53 +5694,77 @@
     "where_to_start_es": "Iniciar en Cocina mirando al Este (Esquina SE = 0 pulg.): marcar con cinta roja la zona sin tornillos 13–27.5 N x 53–121.5 pulg. AFF detrás del Subtablero Comedor y lanzar láser a 44-3/4 pulg."
   },
   "site_state": {
-    "status_now_watermark": "2026-11-30 12:24 PT",
-    "status_now_sha256": "5a0932ac0a07",
-    "status_now_sha256_12": "5a0932ac0a07",
+    "status_now_watermark": "2026-11-30 14:55 PT",
+    "status_now_sha256": "5aef1f8dc6ca",
+    "status_now_sha256_12": "5aef1f8dc6ca",
     "this_week_crew_owner": "20-space Dining Subpanel rough-in (side-entry feeder gated on HVAC walkthrough)",
     "installed_on_site": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
       "Panel bought and reported on site by Tisa on November 7",
-      "**Locked Whole-Unit Panel Schedule `Rev R8` (Nov 25, 2026):** `14` New Subpanel Circuits (`#1–#10`, `#13–#16`) + `6` Open Spares (`#11`, `#12`, `#17–#20`) on the 20-space Eaton"
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (Nov 30, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
     ],
     "verified_installed": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
       "Panel bought and reported on site by Tisa on November 7",
-      "**Locked Whole-Unit Panel Schedule `Rev R8` (Nov 25, 2026):** `14` New Subpanel Circuits (`#1–#10`, `#13–#16`) + `6` Open Spares (`#11`, `#12`, `#17–#20`) on the 20-space Eaton"
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (Nov 30, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
     ],
     "active_holds": [
       "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded"
     ],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "pending_triage_count": 1,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-11-30_1510_Codex_Amazon-breaker-reconciliation",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "summary": "Order reconciliation complete. Retained in intake because source-summary corrections below have not been routed/published. Purchase evidence, not a new design decision or verified ",
+        "mtime": "2026-11-30T22:56:38+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
     "spec_sha256_12": "088c6704de58"
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 12:24 PT",
-    "status_now_sha256": "5a0932ac0a07",
-    "status_now_sha256_12": "5a0932ac0a07",
+    "status_now_watermark": "2026-11-30 14:55 PT",
+    "status_now_sha256": "5aef1f8dc6ca",
+    "status_now_sha256_12": "5aef1f8dc6ca",
     "this_week_crew_owner": "20-space Dining Subpanel rough-in (side-entry feeder gated on HVAC walkthrough)",
     "installed_on_site": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
       "Panel bought and reported on site by Tisa on November 7",
-      "**Locked Whole-Unit Panel Schedule `Rev R8` (Nov 25, 2026):** `14` New Subpanel Circuits (`#1–#10`, `#13–#16`) + `6` Open Spares (`#11`, `#12`, `#17–#20`) on the 20-space Eaton"
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (Nov 30, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
     ],
     "verified_installed": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
       "Panel bought and reported on site by Tisa on November 7",
-      "**Locked Whole-Unit Panel Schedule `Rev R8` (Nov 25, 2026):** `14` New Subpanel Circuits (`#1–#10`, `#13–#16`) + `6` Open Spares (`#11`, `#12`, `#17–#20`) on the 20-space Eaton"
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (Nov 30, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
     ],
     "active_holds": [
       "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded"
     ],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "pending_triage_count": 1,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-11-30_1510_Codex_Amazon-breaker-reconciliation",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "summary": "Order reconciliation complete. Retained in intake because source-summary corrections below have not been routed/published. Purchase evidence, not a new design decision or verified ",
+        "mtime": "2026-11-30T22:56:38+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
     "spec_sha256_12": "088c6704de58"

@@ -1012,9 +1012,9 @@
     "where_to_start_es": "Iniciar en el Descanso afuera de Puerta 4 (¡CERO cortes!): marcar con cinta azul el claro 24x36 y entrar por el clóset NO abierto para tomar las 4 fotos previas para NEXT."
   },
   "site_state": {
-    "status_now_watermark": "2026-11-30 12:24 PT",
-    "status_now_sha256": "5a0932ac0a07",
-    "status_now_sha256_12": "5a0932ac0a07",
+    "status_now_watermark": "2026-11-30 14:55 PT",
+    "status_now_sha256": "5aef1f8dc6ca",
+    "status_now_sha256_12": "5aef1f8dc6ca",
     "this_week_crew_owner": "Outside-Door-4 ceiling markout photo only (cut hold active until joist/header & fire-rating check)",
     "installed_on_site": [
       "Permanent hatch location & uninsulated-lid ruling settled (Nov 20 & Nov 23 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair",
@@ -1165,9 +1165,9 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 12:24 PT",
-    "status_now_sha256": "5a0932ac0a07",
-    "status_now_sha256_12": "5a0932ac0a07",
+    "status_now_watermark": "2026-11-30 14:55 PT",
+    "status_now_sha256": "5aef1f8dc6ca",
+    "status_now_sha256_12": "5aef1f8dc6ca",
     "this_week_crew_owner": "Outside-Door-4 ceiling markout photo only (cut hold active until joist/header & fire-rating check)",
     "installed_on_site": [
       "Permanent hatch location & uninsulated-lid ruling settled (Nov 20 & Nov 23 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair",

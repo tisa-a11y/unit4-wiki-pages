@@ -690,9 +690,9 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-11-30 12:24 PT",
-    "status_now_sha256": "5a0932ac0a07",
-    "status_now_sha256_12": "5a0932ac0a07",
+    "status_now_watermark": "2026-11-30 14:55 PT",
+    "status_now_sha256": "5aef1f8dc6ca",
+    "status_now_sha256_12": "5aef1f8dc6ca",
     "this_week_crew_owner": "Dining Subpanel working clearance & pocket-door cavity no-screw protection",
     "installed_on_site": [
       "Wall-treatment design direction chosen"
@@ -952,9 +952,9 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 12:24 PT",
-    "status_now_sha256": "5a0932ac0a07",
-    "status_now_sha256_12": "5a0932ac0a07",
+    "status_now_watermark": "2026-11-30 14:55 PT",
+    "status_now_sha256": "5aef1f8dc6ca",
+    "status_now_sha256_12": "5aef1f8dc6ca",
     "this_week_crew_owner": "Dining Subpanel working clearance & pocket-door cavity no-screw protection",
     "installed_on_site": [
       "Wall-treatment design direction chosen"

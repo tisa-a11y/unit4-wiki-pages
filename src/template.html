@@ -657,8 +657,40 @@ nav.rail a.sub .k,.docs .k{display:block;font-family:var(--mono);font-size:10.5p
   0%{transform:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
   55%{transform:translateX(calc(var(--gx) * .35)) scale(.75,.55);clip-path:polygon(20% 0,100% 0,100% 100%,70% 100%);opacity:1}
   100%{transform:translateX(var(--gx)) scale(.08,.04);clip-path:polygon(78% 0,100% 0,100% 100%,95% 100%);opacity:0}}
+@keyframes genieLeftIn{
+  0%{transform:scale(.08,.04);clip-path:polygon(0 0,24% 0,5% 100%,0 100%);opacity:.55}
+  45%{transform:scale(.76,.56);clip-path:polygon(0 0,84% 0,34% 100%,0 100%);opacity:1}
+  100%{transform:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1}}
+@keyframes genieLeftOut{
+  0%{transform:none;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1}
+  55%{transform:scale(.76,.56);clip-path:polygon(0 0,84% 0,34% 100%,0 100%);opacity:1}
+  100%{transform:scale(.08,.04);clip-path:polygon(0 0,24% 0,5% 100%,0 100%);opacity:0}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){nav.rail.open,nav.rail.open.closing,.shade{animation:none!important}}
+@media (min-width:761px){
+  body.u4-rail-collapsed:not(.u4-in-plan) .wrap{grid-template-columns:minmax(0,1fr)}
+  body.u4-rail-collapsed:not(.u4-in-plan) nav.rail{display:none}
+  body:not(.u4-in-plan) nav.rail.genie-expanding{transform-origin:14px 18px;animation:genieLeftIn .42s cubic-bezier(.2,.8,.2,1) both;will-change:transform,clip-path}
+  body:not(.u4-in-plan) nav.rail.genie-collapsing{transform-origin:14px 18px;animation:genieLeftOut .32s cubic-bezier(.6,0,.8,.3) both;will-change:transform,clip-path;pointer-events:none}
+}
+body.u4-in-plan .shade{z-index:9600}
+body.u4-in-plan .shade:not([hidden]){animation:fadeIn .26s ease both}
+body.u4-in-plan nav.rail{display:none}
+body.u4-in-plan nav.rail.open{
+  display:block!important;position:fixed!important;top:0;left:0;bottom:0;
+  width:min(310px,86vw);height:auto!important;z-index:9610!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.38);padding-top:calc(env(safe-area-inset-top,0px) + 16px);
+  transform-origin:22px 22px!important;animation:genieLeftIn .42s cubic-bezier(.2,.8,.2,1) both!important;will-change:transform,clip-path
+}
+body.u4-in-plan nav.rail.open.closing{
+  animation:genieLeftOut .32s cubic-bezier(.6,0,.8,.3) both!important;pointer-events:none
+}
+.rail-brand-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.rail-genie-close{flex:none;min-width:30px;height:30px;padding:0 7px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:700 14px/1 var(--mono);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.rail-genie-close:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.u4-rail-toggle-btn{display:inline-flex;align-items:center;gap:5px;font:600 12.5px/1 var(--body)!important;padding:5px 11px!important;border-radius:8px!important;border:1px solid var(--accent)!important;background:var(--panel)!important;color:var(--accent)!important;cursor:pointer}
+.u4-rail-toggle-btn:hover{background:var(--accent-soft)!important}
+@media (max-width:760px){.u4-rail-toggle-btn{display:none!important}}
+@media (prefers-reduced-motion:reduce){nav.rail.open,nav.rail.open.closing,nav.rail.genie-expanding,nav.rail.genie-collapsing,.shade{animation:none!important}}
 .viewer{max-width:1000px}
 .viewer h1{font-family:var(--display);font-size:24px;margin:10px 0 2px}
 .vbar{display:flex;gap:8px;flex-wrap:wrap}
@@ -2585,7 +2617,7 @@ nav.rail a.u4-rail-pdf-btn::before {
     <div class="brand"><a class="homelink" href="#home">Unit 4 Wiki</a><small>1231 11th Ave · Remodel</small></div>
   </nav>
   <main>
-    <div class="bar"><button type="button" class="small" id="backBtn" hidden>← Back</button><div class="langbtn u4-lang-seg" id="langBtn" role="radiogroup" aria-label="Language" data-lang="en"><span class="u4-lang-thumb" aria-hidden="true"></span><button type="button" class="u4-lang-opt" role="radio" data-lang="en" aria-checked="true" tabindex="0" aria-label="English (EN)">EN</button><button type="button" class="u4-lang-opt" role="radio" data-lang="es" aria-checked="false" tabindex="-1" aria-label="Español (ES)">ES</button><button type="button" class="u4-lang-opt" role="radio" data-lang="ru" aria-checked="false" tabindex="-1" aria-label="Русский (RU)">RU</button></div><button type="button" class="small themebtn u4-seg-switch" id="themeBtn" role="switch" aria-checked="false" aria-label="Switch to dark mode"><span class="u4-seg-thumb" aria-hidden="true"></span><span class="u4-seg-opt is-a"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></span><span class="u4-seg-opt is-b"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.4 5.4 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z"/></svg></span></button><span class="chip" id="status"><span class="dot"></span><span id="statusText">Saved copy · @@U4:SNAP_EN@@</span></span><button class="small" id="refresh" hidden>Load latest from Drive</button><span class="u4-build-stamp" id="u4BuildStamp" title="Live build version">@@U4:BUILD_STAMP@@</span><span id="path"></span></div>
+    <div class="bar"><button type="button" class="small u4-rail-toggle-btn" id="desktopRailBtn" aria-controls="rail" aria-expanded="true" title="Toggle navigation sidebar">☰ Sidebar</button><button type="button" class="small" id="backBtn" hidden>← Back</button><div class="langbtn u4-lang-seg" id="langBtn" role="radiogroup" aria-label="Language" data-lang="en"><span class="u4-lang-thumb" aria-hidden="true"></span><button type="button" class="u4-lang-opt" role="radio" data-lang="en" aria-checked="true" tabindex="0" aria-label="English (EN)">EN</button><button type="button" class="u4-lang-opt" role="radio" data-lang="es" aria-checked="false" tabindex="-1" aria-label="Español (ES)">ES</button><button type="button" class="u4-lang-opt" role="radio" data-lang="ru" aria-checked="false" tabindex="-1" aria-label="Русский (RU)">RU</button></div><button type="button" class="small themebtn u4-seg-switch" id="themeBtn" role="switch" aria-checked="false" aria-label="Switch to dark mode"><span class="u4-seg-thumb" aria-hidden="true"></span><span class="u4-seg-opt is-a"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></span><span class="u4-seg-opt is-b"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.4 5.4 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z"/></svg></span></button><span class="chip" id="status"><span class="dot"></span><span id="statusText">Saved copy · @@U4:SNAP_EN@@</span></span><button class="small" id="refresh" hidden>Load latest from Drive</button><span class="u4-build-stamp" id="u4BuildStamp" title="Live build version">@@U4:BUILD_STAMP@@</span><span id="path"></span></div>
     <article id="doc"></article>
     <section class="field u4-simple-field" id="field" hidden>
       <h2 id="u4FieldHeading">Field note</h2>
@@ -5191,7 +5223,8 @@ function renderNav(){
   const es = LANG==="es", ru = LANG==="ru";
   const activeHash = location.hash.slice(1);
   const activeDocId = activeHash.startsWith("doc:") ? activeHash.slice(4).split(":p")[0] : null;
-  rail.innerHTML = '<div class="brand"><a class="homelink" href="#home">'+t("unitTitle")+'</a><small>'+t("unitSub")+'</small></div>';
+  const closeLbl = ru ? "Скрыть боковую панель" : (es ? "Ocultar barra lateral" : "Collapse sidebar");
+  rail.innerHTML = '<div class="brand rail-brand-row"><div><a class="homelink" href="#home">'+t("unitTitle")+'</a><small>'+t("unitSub")+'</small></div><button type="button" class="rail-genie-close" id="railGenieCloseBtn" aria-label="'+closeLbl+'" title="'+closeLbl+'">&laquo;</button></div>';
   jump.innerHTML = "";
 
   // 1. Overview pages
@@ -5757,20 +5790,94 @@ jump.addEventListener("change", ()=>{
   if (location.hash.slice(1) === val) show(val);
   else location.hash = val;
 });
-const menuBtn=document.getElementById("menuBtn"), shade=document.getElementById("railShade");
+const menuBtn=document.getElementById("menuBtn"), desktopRailBtn=document.getElementById("desktopRailBtn"), shade=document.getElementById("railShade");
+function notifyPlanRailState(isOpen){
+  try {
+    var fr = document.getElementById("u4PlanFrame");
+    if (fr && fr.contentWindow) fr.contentWindow.postMessage({ type: "u4:rail-state", open: Boolean(isOpen) }, "*");
+  } catch (e) {}
+}
+function syncDesktopRailBtnLabel(){
+  if (!desktopRailBtn) return;
+  const collapsed = document.body.classList.contains("u4-rail-collapsed");
+  const es = LANG === "es", ru = LANG === "ru";
+  desktopRailBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+  desktopRailBtn.textContent = collapsed
+    ? (ru ? "☰ Открыть меню" : (es ? "☰ Mostrar menú" : "☰ Show Sidebar"))
+    : (ru ? "☰ Скрыть меню" : (es ? "☰ Ocultar menú" : "☰ Sidebar"));
+}
+let _deskRailTimer = 0, _menuCloseTimer = 0;
+function setDesktopRail(expand){
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isCollapsed = document.body.classList.contains("u4-rail-collapsed");
+  clearTimeout(_deskRailTimer);
+  if (expand) {
+    if (!isCollapsed) return;
+    document.body.classList.remove("u4-rail-collapsed");
+    rail.classList.remove("genie-collapsing");
+    syncDesktopRailBtnLabel();
+    if (!reduce) {
+      rail.classList.add("genie-expanding");
+      const doneExpand = ()=>{ rail.removeEventListener("animationend", doneExpand); rail.classList.remove("genie-expanding"); };
+      rail.addEventListener("animationend", doneExpand, {once:true});
+      _deskRailTimer = setTimeout(doneExpand, 460);
+    }
+    return;
+  }
+  if (isCollapsed) return;
+  if (reduce) {
+    document.body.classList.add("u4-rail-collapsed");
+    syncDesktopRailBtnLabel();
+    return;
+  }
+  rail.classList.remove("genie-expanding");
+  rail.classList.add("genie-collapsing");
+  const finishCollapse = ()=>{
+    rail.removeEventListener("animationend", finishCollapse);
+    if (!rail.classList.contains("genie-collapsing")) return;
+    rail.classList.remove("genie-collapsing");
+    document.body.classList.add("u4-rail-collapsed");
+    syncDesktopRailBtnLabel();
+  };
+  rail.addEventListener("animationend", finishCollapse, {once:true});
+  _deskRailTimer = setTimeout(finishCollapse, 380);
+}
 function setMenu(open){
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  menuBtn.setAttribute("aria-expanded",open?"true":"false");
+  clearTimeout(_menuCloseTimer);
+  if (menuBtn) menuBtn.setAttribute("aria-expanded",open?"true":"false");
+  notifyPlanRailState(open);
   if (open){ rail.classList.remove("closing"); rail.classList.add("open"); shade.hidden=false; return; }
   if (!rail.classList.contains("open")) return;
   shade.hidden=true;
-  if (reduce){ rail.classList.remove("open"); return; }
+  if (reduce){ rail.classList.remove("open","closing"); return; }
   rail.classList.add("closing");
-  rail.addEventListener("animationend", function done(){ rail.removeEventListener("animationend", done); rail.classList.remove("open","closing"); }, {once:true});
+  const finishClose = ()=>{
+    rail.removeEventListener("animationend", finishClose);
+    if (!rail.classList.contains("closing")) return;
+    rail.classList.remove("open","closing");
+  };
+  rail.addEventListener("animationend", finishClose, {once:true});
+  _menuCloseTimer = setTimeout(finishClose, 380);
 }
 menuBtn.addEventListener("click",()=>setMenu(!rail.classList.contains("open")));
+if (desktopRailBtn) {
+  desktopRailBtn.addEventListener("click", ()=>{
+    setDesktopRail(document.body.classList.contains("u4-rail-collapsed"));
+  });
+  window.addEventListener("u4:lang-change", syncDesktopRailBtnLabel);
+  syncDesktopRailBtnLabel();
+}
 shade.addEventListener("click",()=>setMenu(false));
 rail.addEventListener("click",e=>{
+  const closeBtn = e.target.closest && e.target.closest("#railGenieCloseBtn");
+  if (closeBtn) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (document.body.classList.contains("u4-in-plan") || window.innerWidth <= 760) setMenu(false);
+    else setDesktopRail(false);
+    return;
+  }
   const rm = e.target.closest && e.target.closest("[data-rm-preview]");
   if (rm) { e.preventDefault(); e.stopPropagation(); removeFromPreviews(rm.dataset.rmPreview); return; }
   const clr = e.target.closest && e.target.closest("[data-clear-previews]");
@@ -10696,7 +10803,11 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       if (fr && fr.contentWindow && ev.source && ev.source !== fr.contentWindow) return;
       var d = ev.data;
       var typ = String(d.type || "");
-      if (typ === "u4:nav-wiki") {
+      if (typ === "u4:toggle-rail") {
+        setMenu(!rail.classList.contains("open"));
+      } else if (typ === "u4:close-rail") {
+        setMenu(false);
+      } else if (typ === "u4:nav-wiki") {
         var rKey = resolveRoomOrAlias(d.room || String(d.href || "").replace(/^.*#/, "")) || "home";
         if (typeof closePlanShell === "function") closePlanShell();
         location.hash = "#" + rKey;

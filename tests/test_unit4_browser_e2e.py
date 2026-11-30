@@ -789,5 +789,70 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(mob_overflow, 0, f"Mobile 390px horizontal overflow on {slug}: {mob_overflow}px")
 
 
+
+    async def test_08_genie_sidebar_desktop_mobile_and_interactive_plans(self):
+        """Sidebar Genie works on desktop, mobile, embedded #plan:*, and ?standalone=1."""
+        # 1. Desktop (1440x900): collapse & expand rail + open rail inside #plan:bathroom-electrical
+        await self.page.set_viewport_size({"width": 1440, "height": 900})
+        await self.page.goto(f"{self.base_url}/#home", wait_until="networkidle")
+        self.assertTrue(await self.page.locator("#desktopRailBtn").is_visible())
+        await self.page.locator("#desktopRailBtn").click()
+        await self.page.wait_for_timeout(420)
+        self.assertTrue(await self.page.evaluate("() => document.body.classList.contains('u4-rail-collapsed')"))
+        await self.page.locator("#desktopRailBtn").click()
+        await self.page.wait_for_timeout(420)
+        self.assertFalse(await self.page.evaluate("() => document.body.classList.contains('u4-rail-collapsed')"))
+
+        # Navigate to embedded interactive plan (#plan:bathroom-electrical)
+        await self.page.goto(f"{self.base_url}/#plan:bathroom-electrical", wait_until="networkidle")
+        await self.page.wait_for_selector("#u4PlanShell:not([hidden])", timeout=10000)
+        frame_d = self.page.frame_locator("#u4PlanFrame")
+        await frame_d.locator("#u4hSidebarBtn").wait_for(state="visible", timeout=10000)
+        await frame_d.locator("#u4hSidebarBtn").click()
+        await self.page.wait_for_timeout(280)
+        rail_state_d = await self.page.evaluate(
+            """() => {
+                const r = document.getElementById('rail');
+                const cs = getComputedStyle(r);
+                return { open: r.classList.contains('open'), zIndex: cs.zIndex, display: cs.display };
+            }"""
+        )
+        self.assertTrue(rail_state_d["open"], f"Expected parent #rail.open on desktop plan: {rail_state_d}")
+        self.assertEqual(rail_state_d["zIndex"], "9610")
+        await self.page.locator("#railGenieCloseBtn").click()
+        await self.page.wait_for_timeout(420)
+        self.assertFalse(await self.page.evaluate("() => document.getElementById('rail').classList.contains('open')"))
+
+        # 2. Mobile (390x844): Genie #menuBtn on #home + #u4hSidebarBtn inside #plan:bathroom-electrical + ?standalone=1
+        await self.page.set_viewport_size({"width": 390, "height": 844})
+        await self.page.goto(f"{self.base_url}/#home", wait_until="networkidle")
+        await self.page.locator("#menuBtn").click()
+        await self.page.wait_for_timeout(460)
+        self.assertTrue(await self.page.evaluate("() => document.getElementById('rail').classList.contains('open')"))
+        await self.page.locator("#railGenieCloseBtn").click()
+        await self.page.wait_for_timeout(420)
+        self.assertFalse(await self.page.evaluate("() => document.getElementById('rail').classList.contains('open')"))
+
+        await self.page.goto(f"{self.base_url}/#plan:bathroom-electrical", wait_until="networkidle")
+        await self.page.wait_for_selector("#u4PlanShell:not([hidden])", timeout=10000)
+        frame_m = self.page.frame_locator("#u4PlanFrame")
+        await frame_m.locator("#u4hSidebarBtn").wait_for(state="visible", timeout=10000)
+        await frame_m.locator("#u4hSidebarBtn").click()
+        await self.page.wait_for_timeout(460)
+        self.assertTrue(await self.page.evaluate("() => document.getElementById('rail').classList.contains('open')"))
+        await self.page.locator("#railShade").click(position={"x": 360, "y": 200})
+        await self.page.wait_for_timeout(420)
+        self.assertFalse(await self.page.evaluate("() => document.getElementById('rail').classList.contains('open')"))
+
+        # Standalone direct URL fallback (check zero overflow at 390px too!)
+        await self.page.goto(f"{self.base_url}/plans/bathroom-electrical/?standalone=1", wait_until="networkidle")
+        await self.page.locator("#u4hSidebarBtn").wait_for(state="visible", timeout=10000)
+        mob_overflow = await self.page.evaluate("() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth)")
+        self.assertEqual(mob_overflow, 0, f"Mobile 390px overflow with #u4hSidebarBtn: {mob_overflow}px")
+        await self.page.locator("#u4hSidebarBtn").click()
+        await self.page.wait_for_timeout(260)
+        self.assertTrue(await self.page.evaluate("() => document.getElementById('u4hStandaloneRail').classList.contains('is-open')"))
+
+
 if __name__ == "__main__":
     unittest.main()

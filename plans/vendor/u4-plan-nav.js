@@ -809,6 +809,8 @@
     "</div>";
 
     var backTxt = ru ? ("Назад: " + (cur.roomRu || cur.roomEn)) : (es ? ("Volver a " + cur.roomEs) : ("Back to " + cur.roomEn));
+    var sidebarLbl = ru ? "Меню" : (es ? "Menú" : "Sidebar");
+    var sidebarAria = ru ? "Открыть боковое меню навигации" : (es ? "Abrir barra lateral de navegación" : "Open Wiki navigation sidebar");
     var langAria = ru ? "Язык" : (es ? "Idioma" : "Language");
     var themeAria = state.theme === "dark"
       ? (ru ? "Включить светлую тему" : (es ? "Cambiar a modo claro" : "Switch to light mode"))
@@ -821,6 +823,7 @@
 
     host.innerHTML =
       '<div class="u4h-nav-left">' +
+        '<button type="button" id="u4hSidebarBtn" class="u4h-mini-btn u4h-sidebar-btn" aria-expanded="' + (state.railOpen ? "true" : "false") + '" title="' + esc(sidebarAria) + '" aria-label="' + esc(sidebarAria) + '">&#9776; <span>' + esc(sidebarLbl) + "</span></button>" +
         '<a class="u4h-nav-link" id="u4hBackLink" href="' + esc(wikiBackUrl()) + '">&larr; ' + esc(backTxt) + "</a>" +
         segHtml +
         menuHtml +
@@ -836,6 +839,14 @@
         '<button type="button" id="u4hThemeBtn" class="u4h-mini-btn u4h-bin-switch" role="switch" aria-checked="' + (state.theme === "dark" ? "true" : "false") + '" aria-label="' + themeAria + '"><span class="u4-seg-thumb" aria-hidden="true"></span><span class="u4-seg-opt is-a"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></span><span class="u4-seg-opt is-b"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.4 5.4 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z"/></svg></span></button>' +
         '<a id="u4hPdfBtn" class="u4h-mini-btn primary u4h-pdf-direct" href="' + esc(staticPdfHref) + '" target="_blank" rel="noopener" title="' + esc(pdfAria) + '" aria-label="' + esc(pdfAria) + '"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6V2.5h8V6M4 11.5H2.5v-4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v4H12"/><rect x="4" y="9.5" width="8" height="4" rx="0.5"/></svg><span>' + esc(pdfBtnLbl) + '</span></a>' +
       "</div>";
+
+    var sidebarBtn = document.getElementById("u4hSidebarBtn");
+    if (sidebarBtn) {
+      sidebarBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        togglePlanSidebar();
+      });
+    }
 
     var backLink = document.getElementById("u4hBackLink");
     if (backLink && isEmbedded) {
@@ -1293,16 +1304,112 @@
     }
   });
 
+  function setStandaloneRail(open) {
+    state.railOpen = Boolean(open);
+    var sbBtn = document.getElementById("u4hSidebarBtn");
+    if (sbBtn) sbBtn.setAttribute("aria-expanded", state.railOpen ? "true" : "false");
+    var drawer = document.getElementById("u4hStandaloneRail");
+    var shadeEl = document.getElementById("u4hStandaloneShade");
+    if (!drawer) {
+      if (!open) return;
+      shadeEl = document.createElement("div");
+      shadeEl.id = "u4hStandaloneShade";
+      shadeEl.className = "u4h-genie-shade no-print";
+      shadeEl.hidden = true;
+      shadeEl.addEventListener("click", function () { setStandaloneRail(false); });
+      drawer = document.createElement("nav");
+      drawer.id = "u4hStandaloneRail";
+      drawer.className = "u4h-genie-rail no-print";
+      drawer.setAttribute("aria-label", "Unit 4 Wiki navigation");
+      document.body.appendChild(shadeEl);
+      document.body.appendChild(drawer);
+    }
+    var es = state.lang === "es", ru = state.lang === "ru";
+    var baseWiki = "../../index.html?lang=" + encodeURIComponent(state.lang) + "&theme=" + encodeURIComponent(state.theme);
+    var activePlans = ALL_PLANS.filter(function (p) { return !p.retired; });
+    var rooms = [
+      { h: "home", en: "Home", es: "Inicio", ru: "Главная" },
+      { h: "roadmap", en: "Roadmap", es: "Hoja de ruta", ru: "План работ" },
+      { h: "decisions", en: "Project Planning", es: "Planeación", ru: "Планирование" },
+      { h: "kitchen", en: "Kitchen", es: "Cocina", ru: "Кухня" },
+      { h: "bathroom", en: "Bathroom", es: "Baño", ru: "Ванная" },
+      { h: "hvac", en: "HVAC", es: "Calefacción HVAC", ru: "Отопление HVAC" },
+      { h: "attic-access", en: "Attic Access", es: "Acceso Ático", ru: "Люк на чердак" },
+      { h: "electrical", en: "Electrical", es: "Electricidad", ru: "Электрика" },
+      { h: "laundry", en: "Laundry Closet", es: "Lavandería", ru: "Прачечная" },
+      { h: "bedroom", en: "Bedroom", es: "Recámara", ru: "Спальня" },
+      { h: "living-dining", en: "Living & Dining", es: "Sala y Comedor", ru: "Гостиная и столовая" },
+      { h: "hallway", en: "Hallway", es: "Pasillo", ru: "Коридор" },
+      { h: "paint-floors", en: "Paint & Floors", es: "Pintura y Pisos", ru: "Покраска и полы" }
+    ];
+    if (open) {
+      drawer.innerHTML =
+        '<div class="u4h-grail-head"><div><strong>Unit 4 Wiki</strong><small>1231 11th Ave · Remodel</small></div>' +
+        '<button type="button" class="u4h-grail-close" id="u4hStandaloneCloseBtn" aria-label="Close sidebar">&laquo;</button></div>' +
+        '<div class="u4h-grail-grp">' + esc(ru ? "Интерактивные планы" : (es ? "Planos interactivos" : "Interactive Plans")) + "</div>" +
+        activePlans.map(function (p) {
+          var isCur = p.id === state.planId;
+          var pdfHref = getStaticPdfUrl(p.id, state.lang);
+          return '<div class="u4h-grail-row">' +
+            '<a class="u4h-grail-link' + (isCur ? " is-active" : "") + '" href="' + esc(planUrl(p.id)) + '">' +
+              esc(ru ? (p.shortRu || p.shortEn) : (es ? p.shortEs : p.shortEn)) +
+            "</a>" +
+            '<a class="u4h-grail-pdf" href="' + esc(pdfHref) + '" target="_blank" rel="noopener">PDF</a>' +
+          "</div>";
+        }).join("") +
+        '<div class="u4h-grail-grp">' + esc(ru ? "Разделы Wiki" : (es ? "Páginas del proyecto" : "Wiki Pages & Rooms")) + "</div>" +
+        rooms.map(function (r) {
+          return '<a class="u4h-grail-link" href="' + esc(baseWiki + "#" + r.h) + '">' + esc(ru ? r.ru : (es ? r.es : r.en)) + "</a>";
+        }).join("");
+      var cBtn = document.getElementById("u4hStandaloneCloseBtn");
+      if (cBtn) cBtn.addEventListener("click", function () { setStandaloneRail(false); });
+      drawer.classList.remove("is-closing");
+      drawer.classList.add("is-open");
+      if (shadeEl) shadeEl.hidden = false;
+      return;
+    }
+    if (!drawer.classList.contains("is-open")) return;
+    if (shadeEl) shadeEl.hidden = true;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      drawer.classList.remove("is-open", "is-closing");
+      return;
+    }
+    drawer.classList.add("is-closing");
+    drawer.addEventListener("animationend", function done() {
+      drawer.removeEventListener("animationend", done);
+      drawer.classList.remove("is-open", "is-closing");
+    }, { once: true });
+  }
+
+  function togglePlanSidebar() {
+    if (isEmbedded && window.parent && window.parent !== window) {
+      postToParent({ type: "u4:toggle-rail" });
+      return;
+    }
+    setStandaloneRail(!state.railOpen);
+  }
+
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && state.menuOpen) {
       ev.preventDefault();
       closeAllPlansMenu(true);
+    } else if (ev.key === "Escape" && state.railOpen) {
+      if (isEmbedded) postToParent({ type: "u4:close-rail" });
+      else setStandaloneRail(false);
     }
   });
 
   window.addEventListener("message", async function (ev) {
     var msg = ev && ev.data;
     if (!msg || typeof msg !== "object" || typeof msg.type !== "string") return;
+
+    if (msg.type === "u4:rail-state") {
+      state.railOpen = Boolean(msg.open);
+      var sbBtn = document.getElementById("u4hSidebarBtn");
+      if (sbBtn) sbBtn.setAttribute("aria-expanded", state.railOpen ? "true" : "false");
+      return;
+    }
 
     if (msg.type === "u4:set-pref") {
       var langChanged = false;
