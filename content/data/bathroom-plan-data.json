@@ -5,12 +5,12 @@
   "room_id": "bathroom",
   "element_id": "BATHROOM-ROOM-01",
   "governing_spec": "bathroom/SPEC.md",
-  "base_rev": "rev-20261124-bath-009",
+  "base_rev": "rev-20261129-bath-r3",
   "title": {
-    "en": "Bathroom plan and field measurements",
-    "es": "Plano del baño y medidas de campo"
+    "en": "Bathroom Room Baseline, Locked 3-Bay Wainscot & Wall Trim Plan (Rev R3)",
+    "es": "Línea Base del Baño, Plan Confirmado de Lambrín de 3 Tableros y Molduras (Rev R3)"
   },
-  "status": "WALL_TILE_ON_HOLD_ALEX_OUT_THIS_WEEK",
+  "status": "REV_R3_LOCKED_3BAY_WAINSCOT_AND_TILE_STOPS_HOLD_CUTS_FOR_3_TAPE_CHECKS",
   "registered_live": true,
   "units": "in",
   "coordinate_system": {
@@ -368,13 +368,13 @@
       "confidence": "depth approximate photo read; height owner-reported; floor finish unknown"
     },
     "shower_tile_stop": {
-      "x": 35,
+      "x": 35.0,
       "z": 0,
       "unit": "in",
       "coordinate_system": "tub_side_local",
-      "source": null,
+      "source": "bathroom_spec",
       "measure_boundary": "outer_front_tub_edge_to_proposed_tile_stop",
-      "confidence": "locked by owner 2026-11-24 at 35 in from North back wall (~2 in past ~33 in stone apron)"
+      "confidence": "owner-locked Nov 24–26 at 35 in from back wall (~2 in past ~33 in tub apron front)"
     },
     "tub_across_left": {
       "x": null,
@@ -607,19 +607,9 @@
       "value_in": 5.25,
       "approximate": true,
       "source": {
-        "filename": null,
-        "note": "Previously recorded casing-space reading; exact source/endpoint meaning unconfirmed."
-      },
-      "measure_boundary": null,
-      "placement": null
-    },
-    {
-      "id": "sill_reference",
-      "value_in": 35,
-      "approximate": true,
-      "source": {
-        "filename": null,
-        "note": "Previously recorded sill-reference reading; exact source/endpoint meaning unconfirmed."
+        "source_id": "wiki_intake_1625",
+        "filename": "2026-11-24_1625_field_bathroom_athroom-d27c6945e5268975.md",
+        "note": "Recorded in 2026-11-24 16:25 PT Crew Wiki intake; exact endpoint boundaries to confirm with Tisa before cutting tile."
       },
       "measure_boundary": null,
       "placement": null
@@ -640,11 +630,11 @@
   "unknowns": {
     "large_niche_depth_in": null,
     "small_niche_depth_in": null,
-    "final_shower_wall_tile_stop_in": 35,
+    "final_shower_wall_tile_stop_in": 35.0,
     "casing_space_endpoints": null,
     "sill_reference_endpoints": null,
     "actual_across_tub_length_in": null,
-    "outer_front_tub_edge_to_tile_stop_gap_in": 2
+    "outer_front_tub_edge_to_tile_stop_gap_in": null
   },
   "history": [
     {
@@ -1117,22 +1107,23 @@
         "installed": null
       },
       "medicine_cabinet": {
-        "action": "return oversized cabinet",
-        "status": "owner_directed",
+        "action": "return oversized 20x32 cabinet (Lowe's #6766937); locked Ebern Designs 16x24 (23.62 in H x 15.75 in W x 3.54 in D) Vintage Arched Baroque Gold Metal Frame (Wayfair SKU W117828521) strictly surface-mounted at West CL = 22-3/4 in (50 to 73.62 in AFF)",
+        "status": "locked_owner_decision",
         "source_id": "bathroom_spec",
-        "date": "2026-11-24",
-        "return_confirmed": null,
-        "replacement_product": null,
-        "replacement_dimensions": null,
-        "mounting": "surface mounted only"
+        "date": "2026-11-26",
+        "return_confirmed": false,
+        "replacement_product": "Ebern Designs 16x24 Vintage Arched Baroque Gold Metal Frame Medicine Cabinet (SKU W117828521)",
+        "replacement_dimensions": "23.62 in H x 15.75 in W x 3.54 in D",
+        "mounting": "surface mounted only on solid blocking at West CL = 22.75 in (50 to 73.62 in AFF)"
       },
       "entry_door": {
-        "action": "retain 28\" x 1-3/8\" slab, hinged outward into hallway; pocket door permanently retired",
+        "action": "pocket door permanently RETIRED; standard hinged 28 x 1-3/8 in outward-swing hallway door locked",
+        "status": "locked_owner_decision",
         "source_id": "bathroom_spec",
-        "date": "2026-11-19",
-        "handing": null,
-        "hall_clearance_in": null,
-        "note": "Magicplan pocket symbol is historical baseline; pocket door permanently retired Nov 24."
+        "date": "2026-11-24",
+        "handing": "verify_on_site_before_framing_lock",
+        "hall_clearance_in": "verify_on_site",
+        "note": "South bathroom entry wall is a standard framed stud assembly (active 2-gang switch box at 48 in AFF permitted). Magicplan pocket symbol is historical baseline only."
       },
       "tile_extension": {
         "selected": false,
@@ -1154,6 +1145,49 @@
         "source_id": "wiki_intake_1625",
         "date": "2026-11-24",
         "note": "Flagged in 16:25 PT intake; inspect apron/rim interface before tiling."
+      },
+      "vanity_sconces": {
+        "action": "locked 2x AllModern Evelien 2-Light Satin Brass Vanity Bars (16 in H x 5 in W x 3.63 in D, SKU W009505111) + 4x GE Relax HD 40W-EQ T10 2700K E26 Dimmable LEDs (#5013822141) mounted vertically at x = 7-1/2 in and x = 38 in (65 in AFF center)",
+        "status": "locked_owner_decision",
+        "source_id": "bathroom_spec",
+        "date": "2026-11-26"
+      },
+      "wainscot_rev_r3": {
+        "action": "locked 43 in AFF 3-Bay Edwardian Wainscot across all 3 dry walls (8 portrait bays total, 18 8-ft sticks uniform thickness)",
+        "status": "locked_owner_decision_hold_cuts_pending_3_field_tape_checks",
+        "source_id": "bathroom_spec",
+        "date": "2026-11-26",
+        "west_sink_wall": {
+          "net_span_in": 45.5,
+          "stiles_1x3": "4 pcs @ 2.5 in W x 29.25 in H (0-2.5, 14.3125-16.8125, 28.6875-31.1875, 43-45.5)",
+          "bays": "3 equal bays @ 11-13/16 in outer (9-11/16 in x 27-1/8 in inner); interior stiles align beneath 14.88 in and 30.63 in mirror edges; middle bay open for pedestal"
+        },
+        "south_entry_pier": {
+          "net_span_in": 32.625,
+          "stiles_1x3": "3 pcs @ 2.5 in W x 29.25 in H (0-2.5, 15.0625-17.5625, 30.125-32.625)",
+          "bays": "2 equal bays @ 12-9/16 in outer (10-7/16 in x 27-1/8 in inner); 2-gang switch box centered above at 48 in AFF"
+        },
+        "east_toilet_wall": {
+          "net_span_in": 47.125,
+          "span_bounds_in": [
+            35.0,
+            82.125
+          ],
+          "stiles_1x3": "4 pcs @ 2.5 in W x 29.25 in H (35-37.5, 49.875-52.375, 64.75-67.25, 79.625-82.125)",
+          "bays": "3 equal bays @ 12-3/8 in outer (10-1/4 in x 27-1/8 in inner); 10 in rough-in toilet centered in middle bay; vertical 13 in AFF T1 bidet GFCI centered at x = 73-7/16 in in South bay (>36 in from tub rim)"
+        },
+        "stick_schedule_8ft": {
+          "total_sticks": 18,
+          "baseboard_1x8": 2,
+          "vertical_stiles_1x3": 4,
+          "top_rail_and_cap_nose_1x6": 2,
+          "panel_bead_and_cove_base_cap": 10
+        },
+        "pre_cut_field_gates": [
+          "East dry span tape check after J-01 10-in toilet furring and 35-in shower bullnose stop (@verification-photo)",
+          "West (45-1/2 in nom.) and South (32-5/8 in nom.) clear span tape checks after 1x6 doorway/window casing (@verification-photo)",
+          "Blue-tape West wall check at CL = 22-3/4 in verifying cabinet door swing, sconces, and interior stile alignment (@verification-photo)"
+        ]
       }
     },
     "materials": {
@@ -1193,9 +1227,9 @@
           "painted_edwardian_wood_trim",
           "factory_glazed_edge_tile"
         ],
-        "selected_finish": "American Olean 0025S42691P4 2x6 Glossy Bullnose + 0025SN42691P2 2x2 Corner",
+        "selected_finish": "AO Color Story 0025 Ice White 2x6 Glossy Surface Bullnose (0025S42691P4, 46 straight pcs) + 2x2 Bullnose Corner (0025SN42691P2, 2 pcs at C1) + 2 custom-cut 24x48 porcelain niche slabs",
         "source_id": "bathroom_spec",
-        "status": "locked by owner 2026-11-24"
+        "status": "locked Nov 24–25; zero metal/Schluter trim anywhere"
       }
     },
     "corrections": [
@@ -1455,51 +1489,53 @@
       "date": "2026-11-24"
     },
     "east_tub_front_to_tile_stop_in": {
-      "value": 2.0,
+      "value": 35.0,
       "measure_boundary": "wall_to_wall",
       "verified": "LOCKED",
-      "source": "Owner lock 2026-11-24 20:05 PT: 35 in East stop from North wall (~2 in past ~33 in stone apron)",
-      "date": "2026-11-24"
+      "source": "Owner-locked Nov 24–26 at 35 in from back wall (~2 in past ~33 in stone waterfall apron front)",
+      "date": "2026-11-26"
     }
   },
   "options": {
-    "wall_tile_pattern": {
-      "status": "LOCKED",
-      "selected": "half_offset_50pct",
-      "sku": "0025 36MOD1P4",
-      "shade": "55501",
-      "grout_joint_in": 0.0625
-    },
-    "zero_metal_edge_finish": "LOCKED_0025S42691P4_BULLNOSE",
-    "ceramic_edge_trim": {
-      "status": "LOCKED",
-      "locked_at": "2026-11-24T20:05:00-08:00",
-      "bullnose_2x6_sku": "0025S42691P4",
-      "corner_2x2_sku": "0025SN42691P2",
-      "east_shower_stop_in": 35.0,
-      "west_window_stop_in": 35.0,
-      "west_sill_height_aff_in": 43.0,
-      "top_backer_above_tub_in": 71.25
-    },
-    "niche_back_selection": {
-      "status": "LOCKED",
-      "panel": "Solid 1-piece smooth white porcelain/ceramic panel per niche (measure waterproofed openings & depth on site before cutting)"
-    },
-    "wall_grout_selection": {
-      "status": "LOCKED",
-      "grout": "Mapei Ultracolor Plus FA #77 Frost",
-      "silicone": "Mapei Mapesil T Plus #77 Frost"
-    },
-    "entry_door": {
-      "status": "LOCKED",
-      "locked_at": "2026-11-24T22:24:00-08:00",
-      "decision": "Pocket door permanently retired. Reuse 28 x 1-3/8 in slab as hinged door swinging outward into hallway."
+    "wall_tile_pattern": "running_bond_50pct_locked",
+    "zero_metal_edge_finish": "ao_0025_2x6_surface_bullnose_0025S42691P4_and_2x2_corner_0025SN42691P2_plus_custom_24x48_niche_slabs",
+    "wainscot_layout": "rev_r3_locked_43in_3bay_edwardian_wainscot_18_sticks_uniform_thickness"
+  },
+  "flagged_clashes": [
+    {
+      "id": "clash-bath-width-planes",
+      "severity": "HIGH",
+      "en": "Accepted Magicplan room width is 72-1/8 in vs. 69-5/16 in wet-backer span in IMG_5478; keep baseline outline and local backer plane separate.",
+      "es": "El ancho base en Magicplan es 72-1/8 pulg frente a 69-5/16 pulg entre paneles en IMG_5478; mantener separados el contorno base y el plano local."
     },
     {
       "id": "clash-bath-west-sill-spans",
       "severity": "MEDIUM",
       "en": "West wall has both 45-1/2 in (estimated doorway-side finished edge to sill stop) and earlier 35 in sill / 5-1/4 in casing readings; confirm exact endpoints before cutting tile.",
       "es": "El muro oeste registra 45-1/2 pulg (borde futuro junto a puerta hasta repisa) y lecturas previas de 35 pulg y 5-1/4 pulg; confirmar extremos antes de cortar azulejo."
+    },
+    {
+      "id": "clash-bath-east-tile-stop-open",
+      "severity": "HIGH",
+      "en": "East/shower-control wall tile stop past the ~33 in outer tub front is unselected (null); do not use the retired 3 in suggestion.",
+      "es": "El remate del azulejo en el muro este más allá de las ~33 pulg del frente de tina no está elegido (null); no usar la sugerencia retirada de 3 pulg."
     }
+  ],
+  "field_overrides": [],
+  "pins": [],
+  "rev_r3_working_plans": {
+    "revision": "R3",
+    "issued_date": "2026-11-29",
+    "en_html": "bathroom/Unit4-Bathroom-Wall-Trim-Plan_R3_EN.html",
+    "en_pdf": "bathroom/Unit4-Bathroom-Wall-Trim-Plan_R3_EN.pdf",
+    "en_pdf_sha256": "d3773d45fa1e330ad202b0f43232682390ab8899253202ae0bc3228c2114bf15",
+    "es_html": "bathroom/Unit4-Bathroom-Wall-Trim-Plan_R3_ES.html",
+    "es_pdf": "bathroom/Unit4-Bathroom-Wall-Trim-Plan_R3_ES.pdf",
+    "es_pdf_sha256": "39e2b1c54a488b0cd23895bd8fb06fb1a32eb3772064ca6f1378211c29e9211e",
+    "visual_assets": [
+      "bathroom/reference-photos/2026-11-26_Unit4-Bathroom-RevR3-Locked-3Bay-3-Wall-Elevations.jpg",
+      "bathroom/reference-photos/2026-11-26_Unit4-Bathroom-RevR3-Locked-3Bay-Doorway-Reference-Render.jpg",
+      "bathroom/reference-photos/2026-11-26_Unit4-Bathroom-RevR3-Locked-3Bay-West-Wall-Orthographic.jpg"
+    ]
   }
 }
