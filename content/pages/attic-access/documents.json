@@ -48,6 +48,34 @@
     "titleRu": "План и чек-лист проёма на чердак"
   },
   {
+    "title": "2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_EN.pdf",
+    "titleEn": "Attic Hatch, 24\" Walkway & 4-Sheet OSB Cut Printable Plan (4 Pages · Rev R6) · English",
+    "titleEs": "Plano Imprimible Escotilla Ático, Pasillo 24\" y Corte 4 Hojas OSB (4 Hojas · Rev R6) · inglés",
+    "titleRu": "Печатный план чердачного люка, мостков 24\" и раскроя OSB (4 стр. · Rev R6) · английский",
+    "id": "2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_EN",
+    "path": "documents/attic/2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_EN.pdf",
+    "date": "2026-11-30",
+    "rev": "R6",
+    "pages": 4,
+    "lang": "en",
+    "pairId": "u4-attic-hatch-r6-pdf",
+    "pin": true
+  },
+  {
+    "title": "2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_ES.pdf",
+    "titleEn": "Attic Hatch, 24\" Walkway & 4-Sheet OSB Cut Printable Plan (4 Pages · Rev R6) · Spanish",
+    "titleEs": "Plano Imprimible Escotilla Ático, Pasillo 24\" y Corte 4 Hojas OSB (4 Hojas · Rev R6) · español",
+    "titleRu": "Печатный план чердачного люка, мостков 24\" и раскроя OSB (4 стр. · Rev R6) · испанский",
+    "id": "2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_ES",
+    "path": "documents/attic/2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_ES.pdf",
+    "date": "2026-11-30",
+    "rev": "R6",
+    "pages": 4,
+    "lang": "es",
+    "pairId": "u4-attic-hatch-r6-pdf",
+    "pin": true
+  },
+  {
     "title": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_EN.pdf",
     "titleEn": "Official Electrical Sheets — Module 2: Sheet E-25: Attic Light, Outlet & Smoke/CO (#15/#16) (Rev R5) · English",
     "titleEs": "Hojas Eléctricas Oficiales — Módulo 2: Hoja E-25: Ático y Humo/CO (#15/#16) (Rev R5) · inglés",
@@ -56,8 +84,9 @@
     "date": "2026-11-23",
     "lang": "en",
     "pairId": "u4-elec-mod2-r5-pdf",
-    "pin": true,
-    "titleRu": "Официальные электросхемы — Модуль 2, лист E-25: Чердак и датчики дыма/CO (#15/#16, Rev R5) · английский"
+    "pin": false,
+    "titleRu": "Официальные электросхемы — Модуль 2, лист E-25: Чердак и датчики дыма/CO (#15/#16, Rev R5) · английский",
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_ES.pdf",
@@ -68,8 +97,9 @@
     "date": "2026-11-23",
     "lang": "es",
     "pairId": "u4-elec-mod2-r5-pdf",
-    "pin": true,
-    "titleRu": "Официальные электросхемы — Модуль 2, лист E-25: Чердак и датчики дыма/CO (#15/#16, Rev R5) · испанский"
+    "pin": false,
+    "titleRu": "Официальные электросхемы — Модуль 2, лист E-25: Чердак и датчики дыма/CO (#15/#16, Rev R5) · испанский",
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_RU.pdf",
@@ -81,7 +111,8 @@
     "date": "2026-11-23",
     "lang": "ru",
     "pairId": "u4-elec-mod2-r5-pdf",
-    "pin": true
+    "pin": false,
+    "history": true
   },
   {
     "title": "2026-11-24_U4_attic_hatch_R4_EN.pdf",
@@ -92,8 +123,9 @@
     "date": "2026-11-22",
     "lang": "en",
     "pairId": "attic-hatch-printable-current",
-    "pin": true,
-    "titleRu": "План постоянного чердачного люка R4 · английский · 24 нояб."
+    "pin": false,
+    "titleRu": "План постоянного чердачного люка R4 · английский · 24 нояб.",
+    "history": true
   },
   {
     "title": "2026-11-24_U4_attic_hatch_R4_ES.pdf",
@@ -104,8 +136,9 @@
     "date": "2026-11-22",
     "lang": "es",
     "pairId": "attic-hatch-printable-current",
-    "pin": true,
-    "titleRu": "План постоянного чердачного люка R4 · испанский · 24 нояб."
+    "pin": false,
+    "titleRu": "План постоянного чердачного люка R4 · испанский · 24 нояб.",
+    "history": true
   },
   {
     "title": "Attic hatch and walkway build guide (English)",

@@ -23,6 +23,10 @@
       apiSlug: "whole-unit-electrical",
       localUrls: ["../../content/data/whole-unit-electrical-master-data.json", "../whole-unit-electrical-master-data.json"]
     },
+    "dining-subpanel": {
+      apiSlug: "whole-unit-electrical",
+      localUrls: ["../../content/data/whole-unit-electrical-master-data.json", "../whole-unit-electrical-master-data.json"]
+    },
     "kitchen-floor-plan": {
       apiSlug: "kitchen-floor-plan",
       localUrls: ["../../content/data/kitchen-cabinet-schedule.json", "../kitchen-cabinet-schedule.json"]
@@ -149,8 +153,24 @@
       group: "kitchen"
     },
     {
+      id: "dining-subpanel",
+      rel: "../dining-subpanel/index.html",
+      roomHash: "electrical",
+      roomEn: "Electrical",
+      roomEs: "Electricidad",
+      roomRu: "Электрика",
+      shortEn: "Dining Subpanel (20-Space)",
+      shortEs: "Subtablero Comedor (20 Esp.)",
+      shortRu: "Щиток столовой (20 мест)",
+      labelEn: "Dining Subpanel Plan (20-Space Breaker Schedule & Panel Box)",
+      labelEs: "Plano del Subtablero del Comedor (20 Espacios y Caja)",
+      labelRu: "План щитка столовой (20 автоматов и корпус)",
+      group: "electrical"
+    },
+    {
       id: "whole-unit-electrical",
-      rel: "../whole-unit-electrical/index.html",
+      retired: true,
+      rel: "../dining-subpanel/index.html",
       roomHash: "electrical",
       roomEn: "Electrical",
       roomEs: "Electricidad",
@@ -459,23 +479,81 @@
     }
   }
 
-  function triggerPrintPdf() {
+  var STATIC_PDF_MAP = {
+    "bathroom-electrical": {
+      en: "../../documents/bathroom/2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_EN.pdf",
+      es: "../../documents/bathroom/2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_ES.pdf"
+    },
+    "bathroom-tile": {
+      en: "../../documents/bathroom/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_EN.pdf",
+      es: "../../documents/bathroom/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_ES.pdf"
+    },
+    "bathroom-wainscot": {
+      en: "../../documents/bathroom/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_EN.pdf",
+      es: "../../documents/bathroom/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_ES.pdf"
+    },
+    "kitchen-electrical": {
+      en: "../../documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf",
+      es: "../../documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf"
+    },
+    "kitchen-west-ks4": {
+      en: "../../documents/kitchen/2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_EN.pdf",
+      es: "../../documents/kitchen/2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_ES.pdf"
+    },
+    "kitchen-floor-plan": {
+      en: "../../documents/kitchen/2026-11-30_U4_Kitchen_Floor-and-Cabinet-Plan_RevR4_EN.pdf",
+      es: "../../documents/kitchen/2026-11-30_U4_Kitchen_Floor-and-Cabinet-Plan_RevR4_ES.pdf"
+    },
+    "dining-subpanel": {
+      en: "../../documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf",
+      es: "../../documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf"
+    },
+    "whole-unit-electrical": {
+      en: "../../documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf",
+      es: "../../documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf"
+    },
+    "attic-hatch": {
+      en: "../../documents/attic/2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_EN.pdf",
+      es: "../../documents/attic/2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_ES.pdf"
+    },
+    "hvac-layout": {
+      en: "../../documents/hvac/2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_EN.pdf",
+      es: "../../documents/hvac/2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_ES.pdf"
+    },
+    "murphy-door": {
+      en: "../../documents/laundry/2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_EN.pdf",
+      es: "../../documents/laundry/2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_ES.pdf"
+    }
+  };
+
+  function getStaticPdfPair(planIdOpt) {
+    var norm = normalizePlanId(planIdOpt || state.planId);
+    return STATIC_PDF_MAP[norm] || STATIC_PDF_MAP["kitchen-electrical"];
+  }
+
+  function getStaticPdfUrl(planIdOpt, langOpt) {
+    var pair = getStaticPdfPair(planIdOpt);
+    var l = normLang(langOpt || state.lang);
+    return l === "es" ? pair.es : pair.en;
+  }
+
+  function triggerPrintPdf(ev) {
+    var url = getStaticPdfUrl(state.planId, state.lang);
+    if (url) {
+      if (ev && ev.currentTarget && ev.currentTarget.tagName === "A") {
+        return;
+      }
+      try {
+        var w = window.open(url, "_blank", "noopener");
+        if (w) return;
+      } catch (_) {}
+      window.location.href = url;
+      return;
+    }
     if (window.U4PLAN && typeof window.U4PLAN.openMasterPdf === "function") {
       if (window.U4PLAN.openMasterPdf() === true) return;
     }
-    var prev = state.mode;
-    setMode("blueprint");
-    setTimeout(function () {
-      var btnPdf = document.getElementById("btn-download-pdf");
-      if (btnPdf && window.U4KS4_PDF && typeof window.U4KS4_PDF.exportPdf === "function") {
-        try { btnPdf.click(); } catch (_) { window.print(); }
-      } else {
-        window.print();
-      }
-      setTimeout(function () {
-        if (prev === "human" && params.get("print") !== "1") setMode("human");
-      }, 900);
-    }, 120);
+    window.print();
   }
 
   function closeAllPlansMenu(returnFocus) {
@@ -686,6 +764,7 @@
     syncUrlSearchParams();
     applyThemeAndLang();
     renderHeader();
+    enhanceInteractiveTabBars();
     if (typeof state.onLangChange === "function") state.onLangChange(state.lang);
     postToParent({ type: "u4:sync-pref", lang: state.lang, theme: state.theme });
     reportPlanContext();
@@ -734,7 +813,9 @@
     var themeAria = state.theme === "dark"
       ? (ru ? "Включить светлую тему" : (es ? "Cambiar a modo claro" : "Switch to light mode"))
       : (ru ? "Включить тёмную тему" : (es ? "Cambiar a modo oscuro" : "Switch to dark mode"));
-    var pdfAria = ru ? "Печать или сохранить PDF" : (es ? "Imprimir o guardar PDF" : "Print or save PDF");
+    var pdfAria = ru ? "Открыть статический PDF плана для печати" : (es ? "Abrir plano PDF estático para imprimir" : "Open printable static plan PDF");
+    var pdfBtnLbl = ru ? "Печать PDF" : (es ? "Imprimir PDF" : "Print PDF");
+    var staticPdfHref = getStaticPdfUrl(state.planId, state.lang);
     var refreshAria = ru ? "Обновить живые данные плана" : (es ? "Actualizar datos en vivo del plano" : "Refresh live plan data & measurements");
     var refreshLbl = ru ? "Обновить" : (es ? "Actualizar" : "Refresh");
 
@@ -753,7 +834,7 @@
           '<button type="button" class="u4-seg-opt' + (state.lang === "ru" ? " is-active" : "") + '" role="radio" data-lang="ru" aria-checked="' + (state.lang === "ru" ? "true" : "false") + '" tabindex="' + (state.lang === "ru" ? "0" : "-1") + '">RU</button>' +
         '</div>' +
         '<button type="button" id="u4hThemeBtn" class="u4h-mini-btn u4h-bin-switch" role="switch" aria-checked="' + (state.theme === "dark" ? "true" : "false") + '" aria-label="' + themeAria + '"><span class="u4-seg-thumb" aria-hidden="true"></span><span class="u4-seg-opt is-a"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></span><span class="u4-seg-opt is-b"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.4 5.4 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z"/></svg></span></button>' +
-        '<button type="button" id="u4hPdfBtn" class="u4h-mini-btn primary u4h-pdf-compact" aria-label="' + pdfAria + '"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6V2.5h8V6M4 11.5H2.5v-4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v4H12"/><rect x="4" y="9.5" width="8" height="4" rx="0.5"/></svg><span>PDF</span></button>' +
+        '<a id="u4hPdfBtn" class="u4h-mini-btn primary u4h-pdf-direct" href="' + esc(staticPdfHref) + '" target="_blank" rel="noopener" title="' + esc(pdfAria) + '" aria-label="' + esc(pdfAria) + '"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6V2.5h8V6M4 11.5H2.5v-4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v4H12"/><rect x="4" y="9.5" width="8" height="4" rx="0.5"/></svg><span>' + esc(pdfBtnLbl) + '</span></a>' +
       "</div>";
 
     var backLink = document.getElementById("u4hBackLink");
@@ -1330,9 +1411,207 @@
     }
   });
 
+  /* ==========================================================================
+     Universal Top Tab Stepper (`← Prev` / `Next →` Arrows + Clickable Tab Chrome
+     + Direct Static Printable PDF Links) Across All 10 Interactive Plans
+     ========================================================================== */
+  var _enhancingTabs = false;
+
+  function _findActiveTabIndex(tabs) {
+    for (var i = 0; i < tabs.length; i++) {
+      var b = tabs[i];
+      if (
+        b.classList.contains("is-active") ||
+        b.classList.contains("active") ||
+        b.getAttribute("aria-selected") === "true" ||
+        b.getAttribute("aria-current") === "page"
+      ) {
+        return i;
+      }
+    }
+    return 0;
+  }
+
+  function enhanceInteractiveTabBars() {
+    if (_enhancingTabs || typeof document === "undefined") return;
+    _enhancingTabs = true;
+    try {
+      var roots = document.querySelectorAll("#u4hBody [role='tablist'], #u4gBody [role='tablist']");
+      var es = state.lang === "es", ru = state.lang === "ru";
+      var pdfPair = getStaticPdfPair(state.planId);
+      var primaryPdf = es ? pdfPair.es : pdfPair.en;
+      var secondaryPdf = es ? pdfPair.en : pdfPair.es;
+      var primaryPdfLbl = ru
+        ? "Открыть / Печать PDF (EN) ↗"
+        : (es ? "Imprimir Plano PDF (ES) ↗" : "Open / Print Plan PDF (EN) ↗");
+      var secondaryPdfLbl = es ? "EN PDF ↗" : "ES PDF ↗";
+      var staticGroupLbl = ru
+        ? "Статический план для печати:"
+        : (es ? "Plano estático imprimible:" : "Printable Static Plan:");
+
+      for (var rIdx = 0; rIdx < roots.length; rIdx++) {
+        var tl = roots[rIdx];
+        if (!tl || tl.closest("#u4hTopbar, #blueprint-sheet-shell, #u4PrintRoot")) continue;
+        var tabs = Array.prototype.slice.call(tl.querySelectorAll("button, [role='tab']"));
+        if (tabs.length < 2) continue;
+
+        for (var ti = 0; ti < tabs.length; ti++) {
+          tabs[ti].classList.add("u4h-clickable-tab");
+          if (!tabs[ti].getAttribute("role")) tabs[ti].setAttribute("role", "tab");
+        }
+        tl.classList.add("u4h-enhanced-tablist");
+
+        var actIdx = _findActiveTabIndex(tabs);
+        for (var si = 0; si < tabs.length; si++) {
+          tabs[si].setAttribute("aria-selected", si === actIdx ? "true" : "false");
+        }
+
+        var shell = tl.closest(".u4h-tab-nav-shell");
+        if (!shell) {
+          shell = document.createElement("nav");
+          shell.className = "u4h-tab-nav-shell u4h-pager no-print";
+          shell.setAttribute("aria-label", ru ? "Навигация по вкладкам плана" : (es ? "Navegación de pestañas del plano" : "Interactive plan tab navigation"));
+
+          var metaRow = document.createElement("div");
+          metaRow.className = "u4h-tab-nav-meta";
+          var posSpan = document.createElement("span");
+          posSpan.className = "u4h-tab-pos-badge";
+          metaRow.appendChild(posSpan);
+
+          if (rIdx === 0) {
+            var pdfWrap = document.createElement("div");
+            pdfWrap.className = "u4h-inline-pdf-group";
+            metaRow.appendChild(pdfWrap);
+          }
+
+          var navRow = document.createElement("div");
+          navRow.className = "u4h-tab-nav-row";
+
+          var prevBtn = document.createElement("button");
+          prevBtn.type = "button";
+          prevBtn.className = "u4h-tab-arrow is-prev";
+          prevBtn.setAttribute("data-u4-tab-dir", "prev");
+
+          var nextBtn = document.createElement("button");
+          nextBtn.type = "button";
+          nextBtn.className = "u4h-tab-arrow is-next";
+          nextBtn.setAttribute("data-u4-tab-dir", "next");
+
+          tl.parentNode.insertBefore(shell, tl);
+          navRow.appendChild(prevBtn);
+          navRow.appendChild(tl);
+          navRow.appendChild(nextBtn);
+          shell.appendChild(metaRow);
+          shell.appendChild(navRow);
+        }
+
+        var posEl = shell.querySelector(".u4h-tab-pos-badge");
+        if (posEl) {
+          var stepWord = ru
+            ? ("Вкладка " + (actIdx + 1) + " из " + tabs.length + " · Нажмите вкладку или стрелки ← / →")
+            : (es
+              ? ("Pestaña " + (actIdx + 1) + " de " + tabs.length + " · Toca una pestaña o usa ← / →")
+              : ("Tab " + (actIdx + 1) + " of " + tabs.length + " · Click any tab or use ← / → arrows"));
+          posEl.textContent = stepWord;
+        }
+
+        var pdfGrp = shell.querySelector(".u4h-inline-pdf-group");
+        if (pdfGrp) {
+          pdfGrp.innerHTML =
+            '<span class="u4h-inline-pdf-lbl">&#128424; ' + esc(staticGroupLbl) + "</span>" +
+            '<a class="u4h-inline-pdf-btn is-primary" href="' + esc(primaryPdf) + '" target="_blank" rel="noopener">' + esc(primaryPdfLbl) + "</a>" +
+            '<a class="u4h-inline-pdf-btn" href="' + esc(secondaryPdf) + '" target="_blank" rel="noopener">' + esc(secondaryPdfLbl) + "</a>";
+        }
+
+        var pBtn = shell.querySelector(".u4h-tab-arrow.is-prev");
+        var nBtn = shell.querySelector(".u4h-tab-arrow.is-next");
+        if (pBtn) {
+          pBtn.disabled = actIdx <= 0;
+          pBtn.setAttribute("aria-label", ru ? "Предыдущая вкладка" : (es ? "Pestaña anterior" : "Previous tab"));
+          pBtn.innerHTML = '&larr; <span class="u4h-arrow-txt">' + esc(ru ? "Назад" : (es ? "Anterior" : "Prev")) + "</span>";
+        }
+        if (nBtn) {
+          nBtn.disabled = actIdx >= tabs.length - 1;
+          nBtn.setAttribute("aria-label", ru ? "Следующая вкладка" : (es ? "Siguiente pestaña" : "Next tab"));
+          nBtn.innerHTML = '<span class="u4h-arrow-txt">' + esc(ru ? "Далее" : (es ? "Siguiente" : "Next")) + "</span> &rarr;";
+        }
+      }
+    } finally {
+      _enhancingTabs = false;
+    }
+  }
+
+  document.addEventListener("click", function (ev) {
+    var arrow = ev.target && ev.target.closest ? ev.target.closest(".u4h-tab-arrow[data-u4-tab-dir]") : null;
+    if (!arrow || arrow.disabled) return;
+    var shell = arrow.closest(".u4h-tab-nav-shell");
+    var tl = shell ? shell.querySelector("[role='tablist']") : null;
+    if (!tl) return;
+    var tabs = Array.prototype.slice.call(tl.querySelectorAll("button, [role='tab']"));
+    if (tabs.length < 2) return;
+    var curIdx = _findActiveTabIndex(tabs);
+    var dir = arrow.getAttribute("data-u4-tab-dir") === "prev" ? -1 : 1;
+    var nextIdx = Math.max(0, Math.min(tabs.length - 1, curIdx + dir));
+    if (nextIdx !== curIdx && tabs[nextIdx]) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      tabs[nextIdx].click();
+      setTimeout(function () {
+        enhanceInteractiveTabBars();
+        try {
+          var refreshedShell = document.querySelector(".u4h-tab-nav-shell");
+          var activeTab = refreshedShell && refreshedShell.querySelector(".u4h-clickable-tab[aria-selected='true']");
+          if (activeTab && activeTab.scrollIntoView) activeTab.scrollIntoView({ inline: "nearest", block: "nearest" });
+        } catch (_) {}
+      }, 20);
+    }
+  }, true);
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+    var tabBtn = ev.target && ev.target.closest ? ev.target.closest(".u4h-tab-nav-shell [role='tablist'] button, .u4h-tab-nav-shell [role='tab']") : null;
+    if (!tabBtn) return;
+    var tl = tabBtn.closest("[role='tablist']");
+    if (!tl) return;
+    var tabs = Array.prototype.slice.call(tl.querySelectorAll("button, [role='tab']"));
+    var curIdx = tabs.indexOf(tabBtn);
+    if (curIdx < 0) curIdx = _findActiveTabIndex(tabs);
+    var delta = ev.key === "ArrowLeft" ? -1 : 1;
+    var nextIdx = Math.max(0, Math.min(tabs.length - 1, curIdx + delta));
+    if (nextIdx !== curIdx && tabs[nextIdx]) {
+      ev.preventDefault();
+      tabs[nextIdx].click();
+      setTimeout(function () {
+        var newTabs = document.querySelectorAll(".u4h-tab-nav-shell [role='tablist'] button, .u4h-tab-nav-shell [role='tab']");
+        if (newTabs[nextIdx] && newTabs[nextIdx].focus) newTabs[nextIdx].focus();
+      }, 25);
+    }
+  });
+
+  var _tabObserverTimer = null;
+  if (typeof MutationObserver === "function" && typeof document !== "undefined") {
+    var _tabObs = new MutationObserver(function () {
+      if (_enhancingTabs) return;
+      clearTimeout(_tabObserverTimer);
+      _tabObserverTimer = setTimeout(enhanceInteractiveTabBars, 12);
+    });
+    if (document.body) {
+      _tabObs.observe(document.body, { childList: true, subtree: true });
+    } else {
+      document.addEventListener("DOMContentLoaded", function () {
+        if (document.body) _tabObs.observe(document.body, { childList: true, subtree: true });
+        enhanceInteractiveTabBars();
+      });
+    }
+  }
+
   window.U4PlanNav = {
     ALL_PLANS: ALL_PLANS,
     PLAN_SEED_MAP: PLAN_SEED_MAP,
+    STATIC_PDF_MAP: STATIC_PDF_MAP,
+    getStaticPdfUrl: getStaticPdfUrl,
+    getStaticPdfPair: getStaticPdfPair,
+    enhanceInteractiveTabBars: enhanceInteractiveTabBars,
     init: function (opts) {
       opts = opts || {};
       if (opts.planId) state.planId = normalizePlanId(opts.planId);
@@ -1349,6 +1628,8 @@
       setMode(params.get("print") === "1" || window.location.hash === "#view=blueprint" ? "blueprint" : "human");
       renderHeader();
       renderPrintQrStamp();
+      enhanceInteractiveTabBars();
+      setTimeout(enhanceInteractiveTabBars, 60);
 
       window.addEventListener("beforeprint", function () {
         renderPrintQrStamp();

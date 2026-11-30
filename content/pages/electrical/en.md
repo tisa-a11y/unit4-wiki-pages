@@ -22,7 +22,7 @@
 </div>
 
 ## Concept
-Option 2 Wall-Reset Hybrid centered on the 20-space Eaton Dining Subpanel (15 active circuits + 5 open spares), while each room uses its own self-contained wall-by-wall guide. Reused room circuits stay on the Existing Panel with K&T room switches untouched and Space #12 SMOKE-LT feeding ceiling-dropped 14/3 interconnected 120V Smoke/CO via 7th Attic J-Box JB-SMOKE-LT.
+Option 2 Wall-Reset Hybrid centered on the 20-space Eaton Dining Subpanel (15 active circuits + 5 spares), with one focused guide per room. Reused room circuits stay on the Existing Panel (K&T switches untouched), and Space #12 SMOKE-LT feeds ceiling-dropped 14/3 interconnected 120V Smoke/CO via JB-SMOKE-LT.
 
 ## Dining Subpanel (#1–#20) & Room Circuit Directory
 - **Dining Subpanel & Clear Space:** Eaton BRP20L125G (125A main-lug, 20 spaces) on the shared Kitchen East / Dining West wall (84" N of SW corner, centered 65" AFF), opening East into the Dining Room. Keep 30" × 36" × 78" clear in front and zero screws on the Kitchen back (13"–27-1/2" N, 53"–121-1/2" AFF w/ 1/16" steel plates).

@@ -36,6 +36,34 @@
     "pin": true
   },
   {
+    "title": "2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_EN.pdf",
+    "titleEn": "Kitchen West Range & Hood Wall Printable Plan (5 Pages · Static PDF Rev R4) · English",
+    "titleEs": "Plano Imprimible Muro Oeste Estufa y Campana (5 Hojas · PDF Rev R4) · inglés",
+    "titleRu": "Печатный план западной стены плиты и вытяжки (5 стр. · PDF Rev R4) · английский",
+    "id": "2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_EN",
+    "path": "documents/kitchen/2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_EN.pdf",
+    "date": "2026-11-30",
+    "rev": "R4",
+    "pages": 5,
+    "lang": "en",
+    "pairId": "u4-kitchen-west-ks4-r4-pdf",
+    "pin": true
+  },
+  {
+    "title": "2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_ES.pdf",
+    "titleEn": "Kitchen West Range & Hood Wall Printable Plan (5 Pages · Static PDF Rev R4) · Spanish",
+    "titleEs": "Plano Imprimible Muro Oeste Estufa y Campana (5 Hojas · PDF Rev R4) · español",
+    "titleRu": "Печатный план западной стены плиты и вытяжки (5 стр. · PDF Rev R4) · испанский",
+    "id": "2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_ES",
+    "path": "documents/kitchen/2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_ES.pdf",
+    "date": "2026-11-30",
+    "rev": "R4",
+    "pages": 5,
+    "lang": "es",
+    "pairId": "u4-kitchen-west-ks4-r4-pdf",
+    "pin": true
+  },
+  {
     "title": "2026-11-20_U4_kitchen_ks4-interactive_R1_EN.pdf",
     "titleEn": "Printable range and hood wall plan · English",
     "titleEs": "Plano imprimible del muro de estufa y campana · inglés",
@@ -44,8 +72,9 @@
     "date": "2026-11-20",
     "lang": "en",
     "pairId": "kitchen-hood-wall-printable",
-    "pin": true,
-    "titleRu": "Печатный план стены плиты и вытяжки · английский"
+    "pin": false,
+    "titleRu": "Печатный план стены плиты и вытяжки · английский",
+    "history": true
   },
   {
     "title": "2026-11-20_U4_kitchen_ks4-interactive_R1_ES.pdf",
@@ -56,8 +85,9 @@
     "date": "2026-11-20",
     "lang": "es",
     "pairId": "kitchen-hood-wall-printable",
-    "pin": true,
-    "titleRu": "Печатный план стены плиты и вытяжки · испанский"
+    "pin": false,
+    "titleRu": "Печатный план стены плиты и вытяжки · испанский",
+    "history": true
   },
   {
     "title": "2026-11-19_U4_kitchen_zephyr-savona-mock-hookup_01-overview_R1_EN.pdf",

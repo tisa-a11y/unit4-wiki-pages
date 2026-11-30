@@ -425,6 +425,15 @@
   }
 
   function triggerBlueprintPdfExport() {
+    if (window.U4PlanNav && typeof window.U4PlanNav.getStaticPdfUrl === "function") {
+      var staticUrl = window.U4PlanNav.getStaticPdfUrl("kitchen-west-ks4", state.lang);
+      if (staticUrl) {
+        var win = window.open(staticUrl, "_blank", "noopener");
+        if (win) return;
+        window.location.href = staticUrl;
+        return;
+      }
+    }
     showToast(L("Generating 2-page print PDF...", "Generando PDF de 2 páginas...", "Формирование PDF на 2 страницы…"));
     if (window.U4PLAN && typeof window.U4PLAN.setLang === "function") {
       window.U4PLAN.setLang(state.lang);
@@ -1696,7 +1705,7 @@
         <button class="mini-btn primary" id="exportSheetPdfBtn" type="button">${t("exportPdf")}</button>
       `;
       document.getElementById("exportSheetPdfBtn").onclick = () => {
-        showToast(L("Exporting Wood Blocking & Mounting PDF...", "Exportando Respaldos y Montaje en PDF...", "Экспорт листа закладных в PDF…"));
+        triggerBlueprintPdfExport();
       };
 
       const is2Bay = state.studLayout === "2bay";

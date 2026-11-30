@@ -1314,6 +1314,12 @@
       ? t("Heights shown from finished floor (AFF) · " + state.counterAff + "\" counters", "Alturas desde piso terminado (AFF) · cubiertas " + state.counterAff + "\"", "Высоты от чистового пола (AFF) · розетки " + state.counterAff + "\"")
       : t("Heights shown off bare wood subfloor (+" + fmtIn(state.subfloorDeltaIn) + ") · " + state.counterAff + "\" counters", "Alturas desde subpiso de madera (+" + fmtIn(state.subfloorDeltaIn) + ") · cubiertas " + state.counterAff + "\"", "Высоты от чернового пола (+" + fmtIn(state.subfloorDeltaIn) + ") · розетки " + state.counterAff + "\"");
 
+    var viewBar = '<div class="u4h-pill-group" role="tablist" aria-label="' + esc(t("Kitchen electrical plan views", "Vistas del plan eléctrico de cocina", "Режимы электроплана кухни")) + '">' +
+      TABS.map(function (tb, idx) {
+        return '<button type="button" class="u4h-pill' + (state.step === tb.id ? " is-active" : "") + '" role="tab" aria-selected="' + (state.step === tb.id ? "true" : "false") + '" data-step="' + tb.id + '">' + (idx + 1) + '. ' + esc(t(tb.en, tb.es, tb.ru)) + '</button>';
+      }).join("") +
+    '</div>';
+
     return '<div class="u4h-datum-strip">' +
       '<span><strong>' + esc(t("Tape Rule:", "Regla de Cinta:", "Рулетка:")) + '</strong> ' + esc(datumSummary) + '</span>' +
       '<details class="u4h-quiet-opts">' +
@@ -1325,15 +1331,12 @@
           '<button type="button" class="u4h-pill' + (state.counterAff === 41 ? " is-active" : "") + '" data-caff="41">41" Alt</button>' +
           '<button type="button" class="u4h-pill' + (state.bilingualHuddle ? " is-active" : "") + '" data-huddle="1">EN + ES</button>' +
           '<button type="button" class="u4h-pill' + (state.showAllPbp ? " is-active" : "") + '" data-toggle-all-pbp="1">' + esc(state.showAllPbp ? t("1 Step at a Time", "1 Paso a la Vez", "По 1 шагу") : t("Show All 5 Steps", "Ver los 5 Pasos", "Все 5 шагов")) + '</button>' +
-          TABS.map(function (tb) {
-            return '<button type="button" class="u4h-pill' + (state.step === tb.id ? " is-active" : "") + '" data-step="' + tb.id + '">' + esc(t(tb.en, tb.es, tb.ru)) + '</button>';
-          }).join("") +
           '<button type="button" class="u4h-pill" data-open-handbook="1">📘 ' + esc(t("Wago & Connection Handbook", "Manual Wago y Conexiones", "Справочник Wago")) + '</button>' +
           '<button type="button" class="u4h-pill" data-u4-refresh="?live_refresh=1">↻ ' + esc(t("Refresh Live Data", "Actualizar Datos", "Обновить")) + '</button>' +
           '<a class="u4h-btn is-primary" id="u4MasterPdfBtn" href="' + esc(pdfHref) + '" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.8rem;">' + esc(t("⬇ 5-Sheet Playbook PDF (KE-01..05)", "⬇ Guía 5 Hojas PDF (KE-01..05)", "⬇ PDF KE-01..05")) + '</a>' +
         '</div>' +
       '</details>' +
-    '</div>';
+    '</div>' + viewBar;
   }
 
   function renderKitchenWireCards() {

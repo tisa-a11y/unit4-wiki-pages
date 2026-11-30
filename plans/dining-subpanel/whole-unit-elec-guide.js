@@ -234,9 +234,9 @@
           },
           {
             id: "p1c",
-            en: "Verify the Kitchen East backside (13\"–27-1/2\" from SE) is taped RED as a screw-free zone.",
-            es: "Verifica que el respaldo Este en Cocina (13\"–27-1/2\" desde SE) esté marcado en ROJO sin tornillos.",
-            ru: "Проверьте красную запретную разметку за щитом со стороны кухни (13\"–27-1/2\" от ЮВ)."
+            en: "Verify the Kitchen East backside (13\"–27-1/2\" N × 53\"–121.5\" high) is steel-plated and taped RED with zero screws.",
+            es: "Verifica que el respaldo Este en Cocina (13\"–27-1/2\" N × 53\"–121.5\" alto) lleve placas de acero y marca ROJA sin tornillos.",
+            ru: "Проверьте стальные накладки и красную запретную разметку за щитом со стороны кухни (13\"–27-1/2\" × 53\"–121.5\")."
           },
           {
             id: "p1d",
@@ -569,7 +569,7 @@
 
     if (window.U4PlanNav && document.getElementById("u4hTopbar")) {
       window.U4PlanNav.init({
-        planId: "whole-unit-electrical",
+        planId: "dining-subpanel",
         headerEl: document.getElementById("u4hTopbar"),
         onLangChange: function (l) { state.lang = normLang(l); render(); },
         onThemeChange: function () { render(); },
@@ -580,7 +580,7 @@
 
     if (window.U4LiveAi && typeof window.U4LiveAi.init === "function") {
       window.U4LiveAi.init({
-        planId: "whole-unit-electrical",
+        planId: "dining-subpanel",
         room: "electrical",
         titleEn: "Dining Subpanel Plan (20-Space Schedule)",
         titleEs: "Plano del Subtablero del Comedor (20 Espacios)",

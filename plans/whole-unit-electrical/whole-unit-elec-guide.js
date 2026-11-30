@@ -234,9 +234,9 @@
           },
           {
             id: "p1c",
-            en: "Verify the Kitchen East backside (13\"–27-1/2\" from SE) is taped RED as a screw-free zone.",
-            es: "Verifica que el respaldo Este en Cocina (13\"–27-1/2\" desde SE) esté marcado en ROJO sin tornillos.",
-            ru: "Проверьте красную запретную разметку за щитом со стороны кухни (13\"–27-1/2\" от ЮВ)."
+            en: "Verify the Kitchen East backside (13\"–27-1/2\" N × 53\"–121.5\" high) is steel-plated and taped RED with zero screws.",
+            es: "Verifica que el respaldo Este en Cocina (13\"–27-1/2\" N × 53\"–121.5\" alto) lleve placas de acero y marca ROJA sin tornillos.",
+            ru: "Проверьте стальные накладки и красную запретную разметку за щитом со стороны кухни (13\"–27-1/2\" × 53\"–121.5\")."
           },
           {
             id: "p1d",
