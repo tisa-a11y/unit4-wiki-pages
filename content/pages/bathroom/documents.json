@@ -11,6 +11,36 @@
     "pin": true
   },
   {
+    "title": "Unit4-Bathroom-Wall-Trim-Plan_R3_EN.pdf",
+    "titleEn": "Bathroom Wall & Trim Plan (Rev R3 · 2 Pages) · English",
+    "titleEs": "Plan de Muros y Molduras del Baño (Rev R3 · 2 Páginas) · inglés",
+    "titleRu": "План стен и молдингов ванной (Rev R3 · 2 стр.) · английский",
+    "id": "bathroom-wall-trim-plan-r3-en",
+    "path": "documents/bathroom/Unit4-Bathroom-Wall-Trim-Plan_R3_EN.pdf",
+    "date": "2026-11-29",
+    "rev": "R3",
+    "baseRev": "rev-20261129-bath-r3",
+    "pages": 2,
+    "lang": "en",
+    "pairId": "bathroom-wall-trim-plan-r3",
+    "pin": true
+  },
+  {
+    "title": "Unit4-Bathroom-Wall-Trim-Plan_R3_ES.pdf",
+    "titleEn": "Bathroom Wall & Trim Plan (Rev R3 · 2 Pages) · Spanish",
+    "titleEs": "Plan de Muros y Molduras del Baño (Rev R3 · 2 Páginas) · español",
+    "titleRu": "План стен и молдингов ванной (Rev R3 · 2 стр.) · испанский",
+    "id": "bathroom-wall-trim-plan-r3-es",
+    "path": "documents/bathroom/Unit4-Bathroom-Wall-Trim-Plan_R3_ES.pdf",
+    "date": "2026-11-29",
+    "rev": "R3",
+    "baseRev": "rev-20261129-bath-r3",
+    "pages": 2,
+    "lang": "es",
+    "pairId": "bathroom-wall-trim-plan-r3",
+    "pin": true
+  },
+  {
     "id": "interactive-bathroom-measurements",
     "title": "bathroom-measurements.html",
     "titleEn": "Historical bathroom measurement viewer",
@@ -74,25 +104,29 @@
   },
   {
     "title": "Unit4-Bathroom-Surfaces-R1-EN.pdf",
-    "titleEn": "Bathroom tile and surfaces · English",
-    "titleEs": "Azulejo y superficies del baño · inglés",
+    "titleEn": "Historical (R1) — Bathroom tile and surfaces · English",
+    "titleEs": "Histórico (R1) — Azulejo y superficies del baño · inglés",
     "id": "1aYu9yWuRRFk8T5E3nQ6NDTHWpeRcrXgW",
     "path": "2026-10-29-surfaces-R1/outputs/Unit4-Bathroom-Surfaces-R1-EN.pdf",
     "date": "2026-10-29",
     "lang": "en",
     "pairId": "bathroom-surfaces-r1",
-    "titleRu": "Плитка и отделка поверхностей ванной · английский"
+    "titleRu": "Плитка и отделка поверхностей ванной · английский",
+    "pin": false,
+    "history": true
   },
   {
     "title": "Unit4-Bathroom-Surfaces-R1-ES.pdf",
-    "titleEn": "Bathroom tile and surfaces · Spanish",
-    "titleEs": "Azulejo y superficies del baño · español",
+    "titleEn": "Historical (R1) — Bathroom tile and surfaces · Spanish",
+    "titleEs": "Histórico (R1) — Azulejo y superficies del baño · español",
     "id": "19BYgPOC5-RoRmaj-qidSJBTcEZoXR6tR",
     "path": "2026-10-29-surfaces-R1/outputs/Unit4-Bathroom-Surfaces-R1-ES.pdf",
     "date": "2026-10-29",
     "lang": "es",
     "pairId": "bathroom-surfaces-r1",
-    "titleRu": "Плитка и отделка поверхностей ванной · испанский"
+    "titleRu": "Плитка и отделка поверхностей ванной · испанский",
+    "pin": false,
+    "history": true
   },
   {
     "title": "Unit4-Bathroom-Blocking-BW-R1-EN.pdf",
