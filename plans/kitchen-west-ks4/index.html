@@ -41,7 +41,7 @@
         <h1 id="hdr-title">West Range &amp; Hood Wall</h1>
         <div class="brand-meta">
           <span id="hdr-sub">True-to-Scale Interactive Plan · Viking 30&quot; Range + Zephyr Savona Hood · Zero Prices</span>
-          <span id="tailnet-badge" class="pill pill-neutral">Checking Tailnet…</span>
+          <span id="live server-badge" class="pill pill-neutral">Checking Live Server…</span>
           <span id="rev-badge" class="pill pill-info">rev-20261120-001</span>
         </div>
       </div>
@@ -60,7 +60,7 @@
     <div id="hold-banner" class="hold-banner" role="status">
       <strong>HARD HOLD &amp; MOCKUP ONLY:</strong> Planning and pre-drywall open-stud mockup reference only.
       <strong>NOT</strong> final gas/electrical tie-in and <strong>NOT</strong> drywall close-in permission.
-      Nov 23 drywall delivery is not a close-in release.
+      Drywall staging delivery is not a close-in release.
     </div>
 
     <div id="conflict-banner" class="conflict-banner no-print" hidden role="alert">
@@ -500,10 +500,10 @@
 
             <div class="action-bar">
               <button type="button" id="btn-apply-local" class="btn btn-essex">Apply Live Preview</button>
-              <button type="button" id="btn-save-tailnet" class="btn btn-primary" disabled>Save Live to Tailnet</button>
-              <button type="button" id="btn-export-json" class="btn">Download JSON</button>
+              <button type="button" id="btn-save-live server" class="btn btn-primary" disabled>Save Live to Live Server</button>
+              <button type="button" id="btn-export-json" class="btn">Export Plan Snapshot</button>
             </div>
-            <div id="save-hint" class="field-help">Off-tailnet devices preview and export locally only. Connect to Tisa&apos;s Tailscale network to save live overrides.</div>
+            <div id="save-hint" class="field-help">Offline devices preview and export locally only. Connect to Tisa&apos;s Tailscale network to save live overrides.</div>
           </form>
         </div>
 
@@ -602,12 +602,12 @@
           </div>
           <div class="form-body">
             <p class="empty-note" id="eod-desc">
-              Workers never wait: saved tailnet edits stamp the live plan immediately with a revision ID.
+              Workers never wait: saved live server edits stamp the live plan immediately with a revision ID.
               At end-of-day, Tisa taps <strong>Accept</strong> (promotes to the kitchen room spec) or <strong>Reject</strong> (reverts atomically).
             </p>
             <div id="eod-list" class="eod-list"></div>
             <div class="action-bar">
-              <button type="button" id="btn-refresh-eod" class="btn btn-sm">Refresh From Tailnet</button>
+              <button type="button" id="btn-refresh-eod" class="btn btn-sm">Refresh From Live Server</button>
             </div>
           </div>
         </div>

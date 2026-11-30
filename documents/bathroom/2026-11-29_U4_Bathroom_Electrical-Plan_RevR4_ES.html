@@ -130,7 +130,7 @@ th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 7.0pt; }
 <body>
 
 <!-- ==================== BE-01: CEILING, ATTIC & GRAB LIST ==================== -->
-<section class="sheet">
+<section class="sheet sheet-page">
   <div class="hdr">
     <div class="hdr-left">
       <div class="kicker">1231 11TH AVENUE · PLAN ELÉCTRICO BAÑO UNIDAD 4 · CIRCUITO #13 (SUBTABLERO COMEDOR) · REV R4</div>
@@ -211,9 +211,12 @@ th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 7.0pt; }
 
       <!-- ==================== ORTHOGONAL YELLOW 12/2 ATTIC/CEILING RUNS ==================== -->
       <!-- 1. Homerun (~45 ft YELLOW 12/2): Dining Subpanel #13 -> JB-BATH (36", 44") -->
-      <polyline points="20,273.48 267.50,273.48 267.50,182.88 300.72,182.88"
+      <rect x="4" y="255.0" width="44" height="36" rx="3" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.2"/>
+      <text x="26" y="270.0" text-anchor="middle" font-size="5.2" font-weight="800" fill="#ffffff">SUBTABLERO</text>
+      <text x="26" y="279.0" text-anchor="middle" font-size="5.5" font-weight="800" fill="#fef08a">#13 BR120</text>
+      <polyline points="48,273.48 267.50,273.48 267.50,182.88 300.72,182.88"
                 fill="none" stroke="#eab308" stroke-width="3.3" marker-end="url(#be01_es_arrYel)"/>
-      <polyline points="20,273.48 267.50,273.48 267.50,182.88 300.72,182.88"
+      <polyline points="48,273.48 267.50,273.48 267.50,182.88 300.72,182.88"
                 fill="none" stroke="#854d0e" stroke-width="1.05" stroke-dasharray="6,3"/>
 
       <!-- 2. JB-BATH -> West V1 LINE (~18 ft) + V1 LOAD -> BFAN Continuous GFCI (~14 ft) -->
@@ -229,6 +232,10 @@ th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 7.0pt; }
       <!-- 4. BSW Switch 1 Switch ON/OFF -> BLT Ceiling Light (~16 ft) -->
       <polyline points="366.56,298.02 366.56,240.26 300.91,240.26 300.91,191.20"
                 fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,2.5"/>
+      <polyline points="352.55,294.00 198.00,294.00 198.00,275.37 192.00,275.37 198.00,275.37 198.00,183.26 192.00,183.26"
+                fill="none" stroke="#ca8a04" stroke-width="1.9" stroke-dasharray="4,2.5"/>
+      <circle cx="192.00" cy="275.37" r="4.0" fill="#f59e0b" stroke="#78350f" stroke-width="1.1"/>
+      <circle cx="192.00" cy="183.26" r="4.0" fill="#f59e0b" stroke="#78350f" stroke-width="1.1"/>
 
       <!-- 5. Pre-Tile T1 Dedicated Leg (~22 ft): East T1 -> JB-BATH -->
       <polyline points="409.82,271.78 394.34,271.78 394.34,182.88 300.72,182.88"
@@ -274,7 +281,7 @@ th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 7.0pt; }
       <g><rect x="53.79" y="90.50" width="124.02" height="11.30" rx="3.0" fill="#f0fdf4" fill-opacity="0.98" stroke="#15803d" stroke-width="0.95"/><text x="172.41" y="97.80" text-anchor="end" font-size="6.1" font-weight="800" fill="#166534">BFAN: 2× 221-412 + 1× 221-413</text></g>
       <g><rect x="37.81" y="142.46" width="139.60" height="11.20" rx="3.0" fill="#fef9c3" fill-opacity="0.98" stroke="#eab308" stroke-width="0.95"/><text x="172.41" y="149.66" text-anchor="end" font-size="6.0" font-weight="800" fill="#713f12">AMARILLO 12/2 · ~14p (V1 LOAD-&gt;BFAN)</text></g>
       <g><rect x="59.87" y="214.22" width="117.94" height="11.40" rx="3.0" fill="#f0fdf4" fill-opacity="0.98" stroke="#86efac" stroke-width="0.95"/><text x="172.41" y="221.62" text-anchor="end" font-size="6.2" font-weight="800" fill="#166534">GFCI V1 (~18p LINE · BE-02)</text></g>
-      <g><rect x="42.97" y="269.20" width="134.44" height="11.30" rx="3.0" fill="#fef9c3" fill-opacity="0.98" stroke="#eab308" stroke-width="0.95"/><text x="172.41" y="276.50" text-anchor="end" font-size="6.1" font-weight="800" fill="#713f12">ALIMENTADOR: 12/2 · ~45p (#13-&gt;JB)</text></g>
+      <g><rect x="50.29" y="269.20" width="127.12" height="11.30" rx="3.0" fill="#fef9c3" fill-opacity="0.98" stroke="#eab308" stroke-width="0.95"/><text x="172.41" y="276.50" text-anchor="end" font-size="5.8" font-weight="800" fill="#713f12">ALIMENTADOR: 12/2 · ~45p (#13-&gt;JB)</text></g>
       <g><rect x="45.99" y="326.58" width="131.82" height="11.30" rx="3.0" fill="#fffbeb" fill-opacity="0.98" stroke="#d97706" stroke-width="0.95"/><text x="172.41" y="333.88" text-anchor="end" font-size="6.1" font-weight="800" fill="#92400e">Puerta 28&quot;: Bisagra O / Chapa E</text></g>
 
       <g><rect x="237.46" y="114.07" width="156.72" height="10.90" rx="3.0" fill="#eff6ff" fill-opacity="0.98" stroke="#2563eb" stroke-width="0.95"/><text x="315.82" y="120.97" text-anchor="middle" font-size="5.7" font-weight="800" fill="#1e40af">JB-BATH 4-11/16&quot;×2-1/8&quot; Metal (42 pulg³)</text></g>
@@ -319,7 +326,7 @@ th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 7.0pt; }
             <th style="width:21%;">Cantidad</th>
             <th style="width:14%;">Estado</th>
           </tr></thead>
-          <tbody><tr><td><strong>01.</strong> Pastilla BR120 20A + 12/2 Amarillo + Caja Metal 4-11/16&quot;×2-1/8&quot; (42 pulg³)</td><td class="mono">BR120 + #70111 + 4-11/16&quot; Metal</td><td class="mono">1 past. + ~160p + 1 JB + conect.</td><td><span class="pill p-buy">Por Comprar</span></td></tr><tr><td><strong>02.</strong> Conectores de Palanca Wago 221 (12 AWG 20A · Pelar 7/16&quot; / 11mm)</td><td class="mono">221-412 / 221-413 / 221-415</td><td class="mono">9× 412 · 6× 413 · 6× 415</td><td><span class="pill p-buy">Por Comprar</span></td></tr><tr><td><strong>03.</strong> Contactos GFCI Delgados 20A Blancos V1 y T1 (Autoprueba)</td><td class="mono">GFTR2-W (20A TR) + Cajas Prof.</td><td class="mono">2 GFCIs + 2 cajas prof.</td><td><span class="pill p-buy">Por Comprar</span></td></tr><tr><td><strong>04.</strong> Extractor Sensor BFAN Panasonic WhisperSense (12.5&quot;E × 15&quot;S)</td><td class="mono">FV-0511VQC1 (#1002844279)</td><td class="mono">1 extractor (continuo GFCI)</td><td><span class="pill p-on">Instalado</span></td></tr><tr><td><strong>05.</strong> Arbotantes B20-L y B20-R AllModern Evelien 5&quot;×16&quot; + Focos T10</td><td class="mono">W009505111 (2×) + #5013822141</td><td class="mono">2 arbotantes + 4 focos + 2 cajas octog. 4&quot;×1-1/2&quot; (15.5 pulg³)</td><td><span class="pill p-buy">Por Comprar</span></td></tr><tr><td><strong>06.</strong> Luz Techo BLT JA8 + Caja BSW (Cero apagadores ON/OFF: Sensor Vacancia ON/OFF + Apagador ON/OFF)</td><td class="mono">Luz JA8 + 2-Gang + MS-VPS2H + ON/OFF</td><td class="mono">1 luz + 2-gang + 2 apag. ON/OFF</td><td><span class="pill p-buy">Por Comprar</span></td></tr></tbody>
+          <tbody><tr><td><strong>01.</strong> Pastilla BR120 20A + 12/2 Amarillo + Caja Metal 4-11/16&quot;×2-1/8&quot; (42 pulg³)</td><td class="mono">BR120 + #70111 + 4-11/16&quot; Metal</td><td class="mono">1 past. + ~160p + 1 JB + conect.</td><td><span class="pill p-buy">Por Comprar</span></td></tr><tr><td><strong>02.</strong> Conectores de Palanca Wago 221 (12 AWG 20A · Pelar 7/16&quot; / 11mm)</td><td class="mono">221-412 / 221-413 / 221-415</td><td class="mono">9× 412 · 6× 413 · 6× 415</td><td><span class="pill p-buy">Por Comprar</span></td></tr><tr><td><strong>03.</strong> Contactos GFCI Delgados 20A Blancos V1 y T1 (Autoprueba)</td><td class="mono">GFTR2-W (20A TR) + Cajas Prof.</td><td class="mono">2 GFCIs + 2 cajas prof.</td><td><span class="pill p-buy">Por Comprar</span></td></tr><tr><td><strong>04.</strong> Extractor Sensor BFAN Panasonic WhisperSense (12.5&quot;E × 15&quot;S)</td><td class="mono">FV-0511VQC1 (#1002844279)</td><td class="mono">1 extractor (continuo GFCI)</td><td><span class="pill p-on">Instalado</span></td></tr><tr><td><strong>05.</strong> Arbotantes B20-L y B20-R AllModern Evelien 5&quot;×16&quot; + Focos T10</td><td class="mono">W009505111 (2×) + #5013822141</td><td class="mono">2 arbotantes + 4 focos + 2 cajas octog. 4&quot;×1-1/2&quot; (15.5 pulg³)</td><td><span class="pill p-buy">Por Comprar</span></td></tr><tr><td><strong>06.</strong> Luz Techo BLT JA8 + Caja BSW (SOLO 2 controles ON/OFF fijos: Sensor Vacancia ON/OFF + Apagador ON/OFF)</td><td class="mono">Luz JA8 + 2-Gang + MS-VPS2H + ON/OFF</td><td class="mono">1 luz + 2-gang + 2 apag. ON/OFF</td><td><span class="pill p-buy">Por Comprar</span></td></tr></tbody>
         </table>
 
         <h3>Tramos en Techo/Ático y Conexiones Exactas Wago 221 (Pelar 7/16&quot; / 11 mm)</h3>
@@ -338,7 +345,7 @@ th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 7.0pt; }
 </section>
 
 <!-- ==================== BE-02: SECTION 2 — WEST SINK WALL ==================== -->
-<section class="sheet">
+<section class="sheet sheet-page">
   <div class="hdr">
     <div class="hdr-left">
       <div class="kicker">1231 11TH AVENUE · PLAN ELÉCTRICO BAÑO UNIDAD 4 · CIRCUITO #13 (SUBTABLERO COMEDOR) · REV R4</div>
@@ -484,7 +491,7 @@ th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 7.0pt; }
       <g><rect x="60.40" y="119.04" width="240.40" height="11.20" rx="3.0" fill="#fef9c3" fill-opacity="0.98" stroke="#eab308" stroke-width="0.95"/><text x="65.40" y="126.24" text-anchor="start" font-size="6.0" font-weight="800" fill="#713f12">SW 2 ARBOTANTES: AMARILLO 12/2 · ~26p (BSW G2 -&gt; B20-R -&gt; B20-L)</text></g>
       <g><rect x="145.00" y="154.19" width="174.70" height="11.30" rx="3.0" fill="#fef9c3" fill-opacity="0.98" stroke="#eab308" stroke-width="0.95"/><text x="150.00" y="161.49" text-anchor="start" font-size="6.1" font-weight="800" fill="#713f12">V1 LINE: AMARILLO 12/2 · ~18p (JB-BATH -&gt; V1)</text></g>
       <g><rect x="145.00" y="179.67" width="204.40" height="11.20" rx="3.0" fill="#fef9c3" fill-opacity="0.98" stroke="#eab308" stroke-width="0.95"/><text x="150.00" y="186.87" text-anchor="start" font-size="6.0" font-weight="800" fill="#713f12">BFAN LOAD: AMARILLO 12/2 · ~14p (V1 LOAD -&gt; BFAN GFCI)</text></g>
-      <g><rect x="105.99" y="232.74" width="41.50" height="10.30" rx="3.0" fill="#fffbeb" fill-opacity="0.98" stroke="#d97706" stroke-width="0.95"/><text x="126.74" y="239.04" text-anchor="middle" font-size="5.1" font-weight="800" fill="#92400e">B19 Sobrep.</text></g>
+      <g><rect x="105.99" y="245.50" width="41.50" height="10.30" rx="3.0" fill="#fffbeb" fill-opacity="0.98" stroke="#d97706" stroke-width="0.95"/><text x="126.74" y="251.80" text-anchor="middle" font-size="5.1" font-weight="800" fill="#92400e">B19 Sobrep.</text></g>
 
       <g><rect x="316.60" y="201.73" width="173.04" height="11.70" rx="3.0" fill="#fffbeb" fill-opacity="0.98" stroke="#f59e0b" stroke-width="0.95"/><text x="322.00" y="209.43" text-anchor="start" font-size="6.5" font-weight="800" fill="#92400e">B20-R (7-1/2&quot;) y B20-L (38&quot;) · 65&quot; SNPT</text></g>
       <g><rect x="316.60" y="223.48" width="176.94" height="11.10" rx="3.0" fill="#ffffff" fill-opacity="0.98" stroke="#fcd34d" stroke-width="0.95"/><text x="322.00" y="230.58" text-anchor="start" font-size="5.9" font-weight="800" fill="#78350f">B20-R Wago: 2× 221-413 + 1× 221-415 (Tierra)</text></g>
@@ -532,7 +539,7 @@ th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 7.0pt; }
 </section>
 
 <!-- ==================== BE-03: SECTION 3 — EAST TOILET WALL ==================== -->
-<section class="sheet">
+<section class="sheet sheet-page">
   <div class="hdr">
     <div class="hdr-left">
       <div class="kicker">1231 11TH AVENUE · PLAN ELÉCTRICO BAÑO UNIDAD 4 · CIRCUITO #13 (SUBTABLERO COMEDOR) · REV R4</div>
@@ -702,7 +709,7 @@ th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 7.0pt; }
 </section>
 
 <!-- ==================== BE-04: SECTION 4 — SOUTH DOOR WALL & FINAL TEST ==================== -->
-<section class="sheet">
+<section class="sheet sheet-page">
   <div class="hdr">
     <div class="hdr-left">
       <div class="kicker">1231 11TH AVENUE · PLAN ELÉCTRICO BAÑO UNIDAD 4 · CIRCUITO #13 (SUBTABLERO COMEDOR) · REV R4</div>

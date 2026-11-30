@@ -97,6 +97,16 @@ def main() -> int:
             if r.returncode != 0:
                 print(f"[pre-push] FAILED completeness on {pdir}", file=sys.stderr)
                 return r.returncode
+        ks4_cmd = [
+            sys.executable, COMPLETENESS_SCRIPT,
+            "--plan-dir", os.path.join(ROOT, "plans/kitchen-west-ks4"),
+            "--seed-json", os.path.join(U4_SMB, "kitchen/kitchen-west-ks4-plan-data.json"),
+            "--require-status-sync", "--forbid-crew-and-dates", "--forbid-bulk-master-plans",
+        ]
+        r_ks4 = subprocess.run(ks4_cmd, cwd=ROOT)
+        if r_ks4.returncode != 0:
+            print("[pre-push] FAILED completeness on plans/kitchen-west-ks4", file=sys.stderr)
+            return r_ks4.returncode
 
     if os.path.isfile(AIRLOCK_SCRIPT):
         print("[pre-push] 5/8 Zero-Price Public Airlock Gate", flush=True)

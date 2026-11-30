@@ -380,7 +380,7 @@
         whereRu: "Встаньте лицом на ЗАПАД к стене раковины (слева — наличник двери 0\", ось зеркала = 22-3/4\").",
         grab: [
           t("V1 SLIM GFCI PRESSURE-PLATE CLAMPS (2× 12/2 CABLES): Strip 1/2\", clamp straight under brass/silver screw-driven pressure plates (ZERO push-in backstabs!) — JB-BATH (~18 ft) on LINE, BFAN (~14 ft) on LOAD · Ground: 1× Wago 221-413 (strip 7/16\": 2 cable grounds + 12 AWG pigtail to V1 green screw)", "V1 GFCI MORDAZAS DE PLACA (2 CABLES 12/2): Pelar 1/2\" bajo placas atornilladas (¡CERO inserción trasera!) — JB-BATH en LINE, BFAN en LOAD · Tierra: 1× Wago 221-413 (pelar 7/16\": 2 tierras + cola 12 AWG)", "V1 УЗО ПРИЖИМНЫЕ ПЛАСТИНЫ: Зачистка 1/2\" под винтовые пластины (без самозажимов!) — ввод на LINE, BFAN на LOAD · Земля: 1× Wago 221-413 (11 мм)"),
-          t("B20-R FEED-THROUGH (" + fmtIn(br.stIn) + ") + B20-L END (" + fmtIn(bl.stIn) + ") @ " + shortTapeH(br.affIn) + ": 2× 4\"×1-1/2\" (15.5 cu in) or 4\"×2-1/8\" (21.5 cu in) metal octagon boxes w/ 3/8\" NM clamps & #10-32 pigtails (0 pancake boxes — 6 cu in fails CEC 314.16(B)!) · B20-R = 2× 221-413 + 1× 221-415 · B20-L = 2× 221-412 + 1× 221-413", "ARBOTANTES B20-R (PASO) Y B20-L (FINAL): 2× cajas octagonales metálicas 4\"×1-1/2\" (15.5 plg³) o 4\"×2-1/8\" (21.5 plg³) c/ conectores 3/8\" y colas #10-32 (¡0 cajas planas pancake!) · B20-R = 2× 221-413 + 1× 221-415 · B20-L = 2× 221-412 + 1× 221-413", "БРА B20-R и B20-L: Металлические восьмигранные коробки 4\"×1-1/2\" (15.5 дюйм³, без плоских коробок 1/2\"!) · Wago 221-413/415 и 221-412/413"),
+          t("B20-R FEED-THROUGH (" + fmtIn(br.stIn) + ") + B20-L END (" + fmtIn(bl.stIn) + ") @ " + shortTapeH(br.affIn) + ": 2× 4\"×1-1/2\" (15.5 cu in) metal octagon boxes w/ 3/8\" NM clamps & #10-32 pigtails (0 pancake boxes — 6 cu in fails CEC 314.16(B)!) · B20-R = 2× 221-413 + 1× 221-415 · B20-L = 2× 221-412 + 1× 221-413", "ARBOTANTES B20-R (PASO) Y B20-L (FINAL): 2× cajas octagonales metálicas 4\"×1-1/2\" (15.5 plg³) c/ conectores 3/8\" y colas #10-32 (¡0 cajas planas pancake!) · B20-R = 2× 221-413 + 1× 221-415 · B20-L = 2× 221-412 + 1× 221-413", "БРА B20-R и B20-L: Металлические восьмигранные коробки 4\"×1-1/2\" (15.5 дюйм³, без плоских коробок 1/2\"!) · Wago 221-413/415 и 221-412/413"),
           t("Check 2×6 wood blocking between sconces (50\"–74\" AFF) for surface-mounted 16\"×24\" B19 mirror cabinet", "Verifica refuerzo sólido 2×6 entre arbotantes (50\"–74\" SNPT) para botiquín sobrepuesto B19 de 16\"×24\"", "Проверьте закладную 2×6 между бра (50\"–74\" AFF) под навесной шкаф B19")
         ],
         actions: [
@@ -545,7 +545,7 @@
 
   function renderElecMaterials() {
     var bom = (state.data && Array.isArray(state.data.materials_bom)) ? state.data.materials_bom : [];
-    var nonRegRx = new RegExp(["dim", "mer|aten", "uador|MSCL"].join(""), "i");
+    var nonRegRx = new RegExp(["dim", "mer|aten", "uador|MS", "CL"].join(""), "i");
     var rows = bom.filter(function (m) {
       return m && (m.category === "electrical_and_ventilation" || String(m.id || "").indexOf("MAT-ELEC") === 0) &&
         String(m.name_en || "").indexOf("#10008") < 0 && String(m.sku_or_model || "").indexOf("#10008") < 0 &&

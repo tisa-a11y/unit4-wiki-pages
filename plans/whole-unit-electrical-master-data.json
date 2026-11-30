@@ -3565,9 +3565,9 @@
       "three_gang_kitchen_entry_switch_box": 1,
       "two_gang_bathroom_switch_box_solid_jamb": 1,
       "bedroom_closet_lv_switch_prewire_coil": 1,
-      "sealed_battery_10yr_smoke_co_alarms": 3,
-      "hardwired_14_3_smoke_co_pulls": 0,
-      "attic_accessible_flagged_deep_metal_jboxes_4_11_16_42cuin_owner": 6,
+      "sealed_battery_10yr_smoke_co_alarms": 0,
+      "hardwired_14_3_smoke_co_pulls": 1,
+      "attic_accessible_flagged_deep_metal_jboxes_4_11_16_42cuin_owner": 7,
       "attic_next_hvac_jboxes_15_16": 2,
       "wago_221_lever_connectors_locked": "Wago 221-412 (2-port), 221-413 (3-port), 221-415 (5-port) — 24-12 AWG, 20A UL (zero twist wire nuts)"
     },
@@ -3595,9 +3595,9 @@
           "gross_20pct_ft": 173
         },
         "14/3": {
-          "net_ft": 0.0,
-          "gross_15pct_ft": 0,
-          "gross_20pct_ft": 0
+          "net_ft": 55.0,
+          "gross_15pct_ft": 64,
+          "gross_20pct_ft": 66
         }
       },
       "whole_unit_incl_next_hvac_totals_ft": {
@@ -3612,9 +3612,9 @@
           "gross_20pct_ft": 251
         },
         "14/3": {
-          "net_ft": 0.0,
-          "gross_15pct_ft": 0,
-          "gross_20pct_ft": 0
+          "net_ft": 55.0,
+          "gross_15pct_ft": 64,
+          "gross_20pct_ft": 66
         }
       },
       "by_circuit": [
@@ -3699,6 +3699,14 @@
           "est_gross_15pct_ft": 338
         },
         {
+          "space": 12,
+          "circuit_id": "SMOKE-LT",
+          "owner_scope": "OWNER_CREW",
+          "cable_type": "14/2_to_14/3_nmb",
+          "est_net_ft": 55.0,
+          "est_gross_15pct_ft": 64
+        },
+        {
           "space": 13,
           "circuit_id": "C13",
           "owner_scope": "OWNER_CREW",
@@ -3753,22 +3761,14 @@
         },
         {
           "sku": "4-11/16 x 4-11/16 x 2-1/8 Deep Square Metal J-Box (42.0 cu in) + Blank Cover + Ground Screw + NM Clamps",
-          "item": "Standardized owner-crew attic junction boxes (JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY, JB-COMMON; + 2 NEXT HVAC boxes on #15/#16)",
+          "item": "Standardized owner-crew attic junction boxes (JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY, JB-COMMON, JB-SMOKE-LT; + 2 NEXT HVAC boxes on #15/#16)",
           "delivered_qty": 0,
-          "needed_qty": 6,
-          "shortfall_qty": 6,
+          "needed_qty": 7,
+          "shortfall_qty": 7,
           "status": "to_buy"
         }
       ],
       "return_watch": [
-        {
-          "sku": "6240743 / 63946955",
-          "item": "14/3 Cu NM-B (1 x 250 ft roll)",
-          "delivered_qty": 1,
-          "needed_qty": 0,
-          "status": "return_pending",
-          "reason": "0 ft 14/3 needed in Rev R9 (Space #12 SMOKE-LT -> 7th Attic JB-SMOKE-LT -> 14/3 120V Smoke/CO + wireless sink switch)"
-        },
         {
           "sku": "10008 / L5133705",
           "item": "4x4x2 PVC junction box (2 delivered Nov 14 — superseded on multi-cable 12/2 attic hubs per CEC 314.16)",
@@ -5080,12 +5080,12 @@
     "tools_and_prep": {
       "en": [
         "Tools Required: Green cross-line laser, 25 ft tape, right-angle drill + 3/4 in auger bit, CAT III multimeter, GFCI/AFCI plug tester, and calibrated torque screwdriver (NEC 110.14(D)).",
-        "Materials & Protection: 657 ft 12/2 Yellow, 166 ft 14/2 White (0 ft 14/3), 3/4 in blue ENT + pull string, 7x unit-wide 4-11/16 in x 2-1/8 in deep metal attic J-boxes (3 Kitchen: JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT + JB-BATH, JB-LAUNDRY, JB-COMMON) + Wago 221-412/413/415, 1/16 in steel nail plates, fire caulk, and Sharpie cable tags.",
+        "Materials & Protection: 657 ft 12/2 Yellow, 166 ft 14/2 White (55 ft 14/3 on #12 SMOKE-LT (0 ft 14/3 on #9)), 3/4 in blue ENT + pull string, 7x unit-wide 4-11/16 in x 2-1/8 in deep metal attic J-boxes (3 Kitchen: JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT + JB-BATH, JB-LAUNDRY, JB-COMMON) + Wago 221-412/413/415, 1/16 in steel nail plates, fire caulk, and Sharpie cable tags.",
         "Bare-Subfloor & Staged 1/2 in Drywall Rule: Measure boxes at AFF + 3/4 in off bare wood; Lowe's moved all 43 sheets of 1/2 in drywall to scheduled curbside staging window (staging only — close no walls)."
       ],
       "es": [
         "Herramienta Requerida: Láser verde en cruz, cinta de 25 pies, taladro angular + broca 3/4 pulg., multímetro CAT III, probador GFCI/AFCI y desarmador dinamométrico calibrado.",
-        "Material y Protección: 657 pies 12/2 Amarillo, 166 pies 14/2 Blanco (0 pies 14/3), manguera ENT azul 3/4 pulg. + guía, 7 cajas metálicas profundas 4-11/16 x 2-1/8 pulg. en ático (3 Cocina: JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT + JB-BATH, JB-LAUNDRY, JB-COMMON) + Wago 221-412/413/415, placas de acero 1/16 pulg. y sellador cortafuego.",
+        "Material y Protección: 657 pies 12/2 Amarillo, 166 pies 14/2 Blanco (55 pies 14/3 en #12 SMOKE-LT (0 pies 14/3 en #9)), manguera ENT azul 3/4 pulg. + guía, 7 cajas metálicas profundas 4-11/16 x 2-1/8 pulg. en ático (3 Cocina: JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT + JB-BATH, JB-LAUNDRY, JB-COMMON) + Wago 221-412/413/415, placas de acero 1/16 pulg. y sellador cortafuego.",
         "Regla Subpiso y Tablaroca Acopio: Medir cajas a AFF + 3/4 pulg. desde subpiso; Lowe's movió las 43 hojas de tablaroca 1/2 pulg. al ventana de acopio programada (11 a.m.–3 p.m., solo acopio — no cerrar muros)."
       ],
       "ru": [

@@ -844,7 +844,7 @@
       ex(44).toFixed(1) + "," + uy(55).toFixed(1)
     ].join(" ");
 
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="KE-02 Unfolded East and South Continuous L-Wall Elevation Showing End-to-End Routes 1, 4, 2, 5, and 6">' +
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="' + esc(t("KE-02 Unfolded East and South Continuous L-Wall Elevation Showing End-to-End Routes 1, 4, 2, 5, and 6", "KE-02 Elevación Desplegada Continua Muros Este y Sur Mostrando Rutas Completas 1, 4, 2, 5 y 6", "KE-02 Развёртка стен Восток и Юг с полными трассами 1, 4, 2, 5 и 6")) + '">' +
       '<defs>' +
         '<pattern id="u4PatRiserArmor" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
           '<rect width="8" height="8" fill="#fef3c7"/>' +
