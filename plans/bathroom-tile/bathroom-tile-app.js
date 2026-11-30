@@ -95,50 +95,62 @@
         badgeEn: "Step 1 of 5 · Floor Grout (#93 Warm Gray), 3\"×12\" Base & Pre-Tile Gate",
         badgeEs: "Paso 1 de 5 · Boquilla de Piso (#93 Warm Gray), Zoclo 3\"×12\" y Filtro Previo",
         badgeRu: "Шаг 1 из 5 · Затирка пола (#93 Warm Gray), плинтус 3\"×12\" и проверка",
-        titleEn: "Verify Window/Waterproofing Gate, Grout 12\"×24\" Floor & Protect w/ Ram Board",
+        titleEn: "Verify Window & Waterproofing, Grout 12\"×24\" Floor & Cover with Ram Board",
         titleEs: "Verifica Ventana e Impermeabilización, Emboquilla Piso 12\"×24\" y Cubre con Ram Board",
         titleRu: "Проверьте окно и гидроизоляцию, затрите пол 12\"×24\" и укройте картоном",
         svgFn: buildStep1FloorSvg,
-        whereEn: "Work across the laid 72-1/8\" × 82-1/8\" Calacatta Gem 12\"×24\" matte porcelain floor (South entry threshold = finish exit).",
-        whereEs: "Trabaja sobre el piso colocado de porcelanato mate Calacatta Gem 12\"×24\" (72-1/8\" × 82-1/8\") saliendo hacia la puerta Sur.",
+        whereEn: "Work across the laid 72-1/8\" × 82-1/8\" Calacatta Gem 12\"×24\" matte floor toward the South door.",
+        whereEs: "Trabaja sobre el piso colocado Calacatta Gem 12\"×24\" (72-1/8\" × 82-1/8\") saliendo hacia la puerta Sur.",
         whereRu: "Работайте по уложенному матовому керамограниту Calacatta Gem 12\"×24\" по направлению к южной двери.",
-        grab: [
-          t("Grout: MAPEI Ultracolor Plus FA #93 Warm Gray (#672472) for FLOOR ONLY + 18 pcs 3\"×12\" porcelain bullnose base (dry walls)", "Boquilla: MAPEI Ultracolor Plus FA #93 Warm Gray (#672472) SOLO PARA PISO + 18 pzas zoclo boleado 3\"×12\"", "Затирка: MAPEI #93 Warm Gray (#672472) ТОЛЬКО ДЛЯ ПОЛА + 18 шт. плинтуса 3\"×12\""),
-          t("Wall tile stock check: AO 0025 Ice White 3\"×6\" (5 boxes / 500 pcs) + 46 pcs 2\"×6\" glossy bullnose (41–42 uncut + spares, 0025S42691P4) + 2 pcs 2\"×2\" C1 corners + 2× 24\"×48\" slabs", "Conteo azulejo muro: AO 0025 3\"×6\" (5 cajas / 500 pzas) + 46 pzas boleado 2\"×6\" (0025S42691P4) + 2 esquinas C1 + 2 placas 24\"×48\"", "Проверка запаса: AO 0025 3\"×6\" (5 коробок) + 46 шт. булноуза 2\"×6\" + 2 угла C1 + 2 плиты 24\"×48\""),
-          t("Protection: Heavy Ram Board roll + painter's seam tape + 2-layer marble tub deck protection (never use acid near marble!)", "Protección: Rollo Ram Board grueso + cinta + doble protección sobre cubierta de mármol de tina (¡cero ácido!)", "Защита: Листы Ram Board + двухслойная защита мраморного борта ванны (без кислот!)")
+        grabRows: [
+          {
+            key: t("Floor Grout & Base", "Boquilla Piso y Zoclo", "Затирка пола и плинтус"),
+            val: t("MAPEI #93 Warm Gray (floor only) + 18 pcs 3\"×12\" bullnose base", "MAPEI #93 Warm Gray (solo piso) + 18 pzas zoclo boleado 3\"×12\"", "MAPEI #93 Warm Gray (только пол) + 18 шт. плинтуса 3\"×12\""),
+            tag: t("Floor only", "Solo piso", "Пол")
+          },
+          {
+            key: t("Wall Tile Count", "Conteo Azulejo Muro", "Запас плитки стен"),
+            val: t("5 boxes 3\"×6\" Ice White, 46 pcs 2\"×6\" bullnose, 2 C1 corners, 2 slabs", "5 cajas 3\"×6\" Ice White, 46 boleados 2\"×6\", 2 esquinas C1, 2 losas", "5 коробок 3\"×6\", 46 булноузов 2\"×6\", 2 угла C1, 2 плиты"),
+            tag: t("Verify stock", "Verificar", "Проверить")
+          },
+          {
+            key: t("Surface Protection", "Protección de Piso y Tina", "Защита пола и ванны"),
+            val: t("Heavy Ram Board + seam tape + 2-layer marble tub deck cover (zero acid)", "Ram Board grueso + cinta + doble cubierta sobre mármol de tina (cero ácido)", "Ram Board + лента + двойная защита мраморного борта (без кислот)"),
+            tag: t("2 layers", "2 capas", "2 слоя")
+          }
         ],
         actions: [
           {
             id: "t1a",
-            en: "Confirm frosted window, solid 1×6 pine casing, 43\" sill waterproofing tie-in, and RedGard photo check are complete before wall tile.",
-            es: "Confirma ventana esmerilada, marco de pino sólido 1×6, repisa 43\" sellada y foto de RedGard antes de pegar azulejo en muro.",
+            en: "Confirm frosted window, solid 1×6 pine casing, 43\" sill waterproofing, and RedGard photo check pass first.",
+            es: "Confirma ventana esmerilada, marco de pino 1×6, repisa 43\" sellada y foto de RedGard antes del muro.",
             ru: "Убедитесь, что матовое окно, сосновый наличник 1×6, гидроизоляция подоконника 43\" и фото RedGard готовы."
           },
           {
             id: "t1b",
-            en: "Verify all 5 boxes of 3\"×6\" AO 0025 tile, 46 pieces of 2\"×6\" glossy surface bullnose, 2 C1 corners, and 2 slabs on site.",
-            es: "Verifica en sitio las 5 cajas de azulejo 3\"×6\" AO 0025, 46 piezas de boleado brillante 2\"×6\", 2 esquinas C1 y 2 losas 24\"×48\".",
-            ru: "Проверьте наличие 5 коробок 3\"×6\" AO 0025, 46 шт. глянцевого булноуза 2\"×6\", 2 углов C1 и 2 плит 24\"×48\"."
+            en: "Check 5 boxes of 3\"×6\" tile, 46 glossy 2\"×6\" bullnose pieces, 2 C1 corners, and 2 slabs on site.",
+            es: "Verifica en sitio 5 cajas de azulejo 3\"×6\", 46 boleados brillantes 2\"×6\", 2 esquinas C1 y 2 losas.",
+            ru: "Проверьте наличие 5 коробок 3\"×6\", 46 шт. глянцевого булноуза 2\"×6\", 2 углов C1 и 2 плит 24\"×48\"."
           },
           {
             id: "t1c",
-            en: "Install 18 pieces of 3\"×12\" bullnose base along dry zones and grout the 12\"×24\" floor in #93 Warm Gray (#672472).",
-            es: "Instala las 18 piezas de zoclo boleado 3\"×12\" en zonas secas y aplica boquilla #93 Warm Gray (#672472) en el piso 12\"×24\".",
-            ru: "Установите 18 шт. плинтуса 3\"×12\" в сухих зонах и затрите пол 12\"×24\" составом #93 Warm Gray (#672472)."
+            en: "Install 18 pieces of 3\"×12\" bullnose base on dry walls and grout the 12\"×24\" floor in #93 Warm Gray.",
+            es: "Instala 18 piezas de zoclo boleado 3\"×12\" en muros secos y emboquilla el piso 12\"×24\" con #93 Warm Gray.",
+            ru: "Установите 18 шт. плинтуса 3\"×12\" в сухих зонах и затрите пол 12\"×24\" составом #93 Warm Gray."
           },
           {
             id: "t1d",
-            en: "Protect cured floor tile, the rimless Kohler K-1821 tub, and the marble deck + 3/4\" OSB subdeck before setting wall tile.",
-            es: "Proteger el piso curado, la tina sin pestaña Kohler K-1821, la cubierta de mármol y la base OSB de 3/4\" antes de azulejar muros.",
-            ru: "Укройте затёртый пол, безбортную ванну Kohler K-1821, мраморную плиту и основание OSB 3/4\" до облицовки стен."
+            en: "Cover cured floor tile, the rimless Kohler tub, and the marble deck before starting wall tile.",
+            es: "Cubre el piso curado, la tina sin pestaña Kohler y la cubierta de mármol antes de azulejar muros.",
+            ru: "Укройте затёртый пол, безбортную ванну Kohler и мраморную плиту до начала облицовки стен."
           }
         ],
-        guardEn: "HARD GATE: Never start wall tile until the frosted tub window, solid 1×6 pine casing (zero MDF), and continuous RedGard waterproofing photo check pass. Never use #77 Frost on the floor.",
-        guardEs: "FILTRO OBLIGATORIO: Nunca inicies azulejo de muro sin ventana esmerilada, marco de pino 1×6 (cero MDF) y foto de RedGard aprobada. Nunca uses #77 Frost en el piso.",
-        guardRu: "СТОП: Не начинайте облицовку стен без готового окна, соснового наличника 1×6 и фото гидроизоляции RedGard.",
-        checkEn: "Floor grouted in #93 Warm Gray (#672472), 3\"×12\" base set, Ram Board taped down, and 5 boxes + 46 bullnose verified.",
-        checkEs: "Piso emboquillado en #93 Warm Gray (#672472), zoclo colocado, Ram Board sellado y 5 cajas + 46 boleados verificados.",
-        checkRu: "Пол затёрт (#93 Warm Gray), плинтус установлен, Ram Board проклеен, 5 коробок + 46 булноузов проверены."
+        guardEn: "Do not start wall tile until the frosted window, solid 1×6 pine casing, and RedGard photo check pass. Never use #77 Frost on the floor.",
+        guardEs: "No inicies azulejo de muro sin ventana esmerilada, marco de pino 1×6 y foto de RedGard aprobada. Nunca uses #77 Frost en el piso.",
+        guardRu: "Не начинайте облицовку стен без готового окна, соснового наличника 1×6 и фото гидроизоляции RedGard.",
+        checkEn: "Floor grouted in #93 Warm Gray, 3\"×12\" base set, Ram Board taped down, and wall tile stock verified.",
+        checkEs: "Piso con boquilla #93 Warm Gray, zoclo colocado, Ram Board sellado y material de muro verificado.",
+        checkRu: "Пол затёрт (#93 Warm Gray), плинтус установлен, Ram Board проклеен, запас плитки проверен."
       },
       {
         num: 2,
@@ -152,45 +164,57 @@
         titleEs: "Corta Forros de Ambos Nichos en Losas 24\"×48\" y Arma con Cantos Ocultos",
         titleRu: "Раскроите обе ниши из плит 24\"×48\" и соберите в 4 шага со скрытым торцом",
         svgFn: buildStep2NicheSawSvg,
-        whereEn: "Measure both waterproofed framed recesses on the North Tub Back Wall (11\"×19\" left ~48\"–67\" AFF + 7.5\"×14\" right ~44\"–58\" AFF; field-verify framed openings), then cut at the wet saw.",
-        whereEs: "Mide en sitio ambos nichos ya enmarcados e impermeabilizados en el Muro Norte (11\"×19\" izq ~48\"–67\" + 7.5\"×14\" der ~44\"–58\" SNPT) y corta en húmedo.",
-        whereRu: "Замерьте по месту обе готовые ниши на северной стене (11\"×19\" слева ~48\"–67\" и 7.5\"×14\" справа ~44\"–58\" AFF) и раскроите на станке.",
-        grab: [
-          t("2× 24\"×48\" polished/matte white porcelain slabs (Slab 1 = both seamless 1-piece backs; Slab 2 = pitched sills, jambs & heads)", "2× placas blancas de porcelanato 24\"×48\" (Placa 1 = 2 fondos de 1 pieza; Placa 2 = repisas, jambas y cabezales)", "2× белые керамогранитные плиты 24\"×48\" (Плита 1 = задние стенки; Плита 2 = полки и откосы)"),
-          t("Wet saw w/ continuous-rim porcelain diamond blade + diamond polishing pad + white polymer-modified thinset", "Cortadora húmeda con disco continuo para porcelanato + esponja diamante + adhesivo blanco modificado", "Мокрый плиткорез с алмазным диском + алмазный брусок + белый клей"),
-          t("Torpedo level (verify 1/4\" per foot pitch into tub on both sills)", "Nivel torpedo (verifica pendiente de 1/4\" por pie hacia la tina en ambas repisas)", "Короткий уровень (проверка уклона полок 1/4\" на фут в сторону ванны)")
+        whereEn: "Measure both waterproofed North-wall recesses on site (11\"×19\" left and 7.5\"×14\" right, aligned at 58\" top), then cut at the wet saw.",
+        whereEs: "Mide en sitio ambos nichos impermeabilizados del Muro Norte (11\"×19\" izq y 7.5\"×14\" der, alineados a 58\" arriba) y corta en húmedo.",
+        whereRu: "Замерьте по месту обе готовые ниши на северной стене (11\"×19\" слева и 7.5\"×14\" справа) и раскроите на станке.",
+        grabRows: [
+          {
+            key: t("2× Porcelain Slabs", "2× Losas 24\"×48\"", "2× Плиты 24\"×48\""),
+            val: t("Slab 1 = seamless 1-piece backs · Slab 2 = pitched sills, jambs & heads", "Losa 1 = fondos de 1 pieza · Losa 2 = repisas, jambas y cabezales", "Плита 1 = цельные задние стенки · Плита 2 = полки и откосы"),
+            tag: t("24\"×48\"", "24\"×48\"", "24\"×48\"")
+          },
+          {
+            key: t("Saw & Thinset", "Cortadora y Adhesivo", "Станок и клей"),
+            val: t("Continuous-rim porcelain diamond blade, polishing pad & white modified thinset", "Disco continuo de diamante, esponja pulidora y adhesivo blanco modificado", "Алмазный диск, полировальный брусок и белый клей"),
+            tag: t("Zero metal", "Cero metal", "Без металла")
+          },
+          {
+            key: t("Sill Pitch Check", "Pendiente de Repisa", "Уклон полок"),
+            val: t("Torpedo level to set 1/4\" per foot pitch toward tub on both sills", "Nivel torpedo para dar 1/4\" por pie de caída hacia la tina", "Короткий уровень для уклона полок 1/4\" на фут к ванне"),
+            tag: t("1/4\"/ft", "1/4\"/pie", "1/4\"/фут")
+          }
         ],
         actions: [
           {
             id: "t2a",
-            en: "Cut seamless 1-piece back panels for the 11\"×19\" niche and 7.5\"×14\" niche from Slab 1 and dress edges smooth.",
-            es: "Prepara los fondos de 1 sola pieza para el nicho 11\"×19\" y el nicho 7.5\"×14\" de la Placa 1 y pule los cantos.",
+            en: "Cut seamless 1-piece back panels for the 11\"×19\" and 7.5\"×14\" niches from Slab 1 and polish cut edges smooth.",
+            es: "Corta fondos de 1 pieza para los nichos 11\"×19\" y 7.5\"×14\" de la Losa 1 y pule los cantos.",
             ru: "Вырежьте цельные задние стенки ниш 11\"×19\" и 7.5\"×14\" из Плиты 1 и отшлифуйте кромки."
           },
           {
             id: "t2b",
-            en: "Install each seamless back panel flat into its RedGard-coated recess first with 95%+ white thinset coverage.",
-            es: "Instala primero cada panel trasero al fondo del nicho impermeabilizado con >=95% de cobertura de adhesivo blanco.",
-            ru: "Сначала уложите задние стенки в гидроизолированные ниши с покрытием белым клеем не менее 95%."
+            en: "Set each seamless back panel flat into its RedGard recess first with 95%+ white thinset coverage.",
+            es: "Instala primero cada panel trasero en el nicho impermeabilizado con 95%+ de cobertura de adhesivo blanco.",
+            ru: "Сначала уложите задние стенки в гидроизолированные ниши с покрытием белым клеем 95%+."
           },
           {
             id: "t2c",
-            en: "Install each bottom sill overlapping the back panel with a 1/4\" per foot downward pitch toward the tub.",
-            es: "Instala cada repisa inferior cubriendo el canto del fondo con pendiente de 1/4\" por pie hacia la tina.",
+            en: "Set each bottom sill overlapping the back panel with a 1/4\" per foot downward pitch toward the tub.",
+            es: "Coloca cada repisa inferior cubriendo el canto trasero con caída de 1/4\" por pie hacia la tina.",
             ru: "Установите нижние полки внахлёст на заднюю стенку с уклоном 1/4\" на фут в сторону ванны."
           },
           {
             id: "t2d",
-            en: "Install left/right side jambs standing on top of the pitched sill, then set top head last (zero metal trim).",
-            es: "Instala las jambas laterales apoyadas sobre la repisa inclinada y coloca el cabezal superior al final (cero metal).",
-            ru: "Поставьте боковые откосы поверх уклонной полки, а верхнюю перемычку установите последней (без металла)."
+            en: "Stand left and right jambs on top of the pitched sill, then set the top head last (zero metal trim).",
+            es: "Apoya las jambas laterales sobre la repisa inclinada y coloca el cabezal superior al final (cero metal).",
+            ru: "Поставьте боковые откосы поверх уклонной полки, а верхнюю перемычку установите последней."
           }
         ],
-        guardEn: "ZERO METAL/SCHLUTER TRIM ANYWHERE: Side jambs MUST sit on top of the pitched sill (never beside it) so corner water sheds straight into the tub.",
-        guardEs: "CERO PERFILES METÁLICOS/SCHLUTER: Las jambas laterales DEBEN apoyar encima de la repisa inclinada para que el agua escurra hacia la tina.",
-        guardRu: "БЕЗ МЕТАЛЛИЧЕСКИХ ПРОФИЛЕЙ: Боковые откосы ставятся строго ПОВЕРХ полки с уклоном к ванне.",
-        checkEn: "Both framed porcelain niche liners set square with #60->#120->#200 polished edges, and water drains cleanly off both pitched sills.",
-        checkEs: "Ambos forros de nicho colocados a escuadra con cantos pulidos y ambas repisas drenan limpio hacia la tina.",
+        guardEn: "Zero metal trim: side jambs must stand on top of the pitched sill (never beside it) so corner water drains into the tub.",
+        guardEs: "Cero perfiles metálicos: las jambas laterales deben apoyar encima de la repisa inclinada para escurrir hacia la tina.",
+        guardRu: "Без металлических профилей: боковые откосы ставятся строго поверх уклонной полки.",
+        checkEn: "Both porcelain niche liners sit square with polished edges and water drains cleanly off both sills.",
+        checkEs: "Ambos nichos quedan a escuadra con cantos pulidos y el agua escurre limpio hacia la tina.",
         checkRu: "Обе ниши облицованы с полированными кромками, вода свободно стекает с полок в ванну."
       },
       {
@@ -201,50 +225,62 @@
         badgeEn: "Step 3 of 5 · Face North Tub Back Wall (69-5/16\" · ← W | E →)",
         badgeEs: "Paso 3 de 5 · De Frente al Muro Norte de Tina (69-5/16\" · ← O | E →)",
         badgeRu: "Шаг 3 из 5 · Лицом к северной стене ванны (69-5/16\" · ← З | В →)",
-        titleEn: "North Tub Back Wall — 2-5/8\" Anti-Sliver Start on Marble Deck to 93-1/4\" + 12 Run A Bullnose",
-        titleEs: "Muro Norte de Tina — Inicio 2-5/8\" sobre Cubierta de Mármol hasta 93-1/4\" + 12 Boleados A",
-        titleRu: "Северная стена ванны — Старт 2-5/8\" от мраморного борта до 93-1/4\" + 12 булноузов A",
+        titleEn: "North Tub Back Wall — 2-5/8\" Starter Course on Marble Deck to 93-1/4\" Cap",
+        titleEs: "Muro Norte de Tina — Hilada Inicial 2-5/8\" sobre Mármol hasta Remate 93-1/4\"",
+        titleRu: "Северная стена ванны — Старт 2-5/8\" от мраморного борта до 93-1/4\"",
         svgFn: buildStep3NorthWallSvg,
-        whereEn: "Stand inside the rimless Kohler K-1821 tub facing NORTH (Left = West window wall 0\", Right = East valve wall 69-5/16\"). Hook tape 0\" on the 22\" AFF marble tub deck.",
-        whereEs: "Párate frente al Muro NORTE (Izquierda = Oeste ventana 0\", Derecha = Este válvula 69-5/16\"). Mide hacia arriba desde la cubierta de mármol (22\" SNPT).",
-        whereRu: "Встаньте лицом на СЕВЕР (слева — западная стена 0\", справа — восточная 69-5/16\"). Отмеряйте от мраморной плиты 22\" AFF.",
-        grab: [
-          t("Field tile: American Olean 0025 Ice White 3\"×6\" glossy subway (5 boxes total, 50% running bond, 1/16\" spacers + leveling wedges)", "Azulejo: AO 0025 Ice White 3\"×6\" brillante (5 cajas total, cuatrapeado al 50%, separadores 1/16\")", "Плитка: AO 0025 Ice White 3\"×6\" глянцевая (5 коробок, разбежка 50%, крестики 1/16\")"),
-          t("Top cap (Run A): 12 uncut sticks of 2\"×6\" glossy surface bullnose (AO 0025S42691P4, bullnosed edge UP at 93-1/4\" AFF)", "Remate superior (Tramo A): 12 tiras enteras de boleado 2\"×6\" (0025S42691P4, canto boleado ARRIBA a 93-1/4\" SNPT)", "Верхний бордюр (Участок A): 12 целых булноузов 2\"×6\" (скругление ВВЕРХ на 93-1/4\" AFF)"),
-          t("1/8\" plastic horseshoe shims on marble tub deck + neutral-cure 100% silicone (K-1821 is rimless drop-in — zero tub flange!)", "Calzas de 1/8\" sobre cubierta de mármol + silicón neutro 100% (¡la tina K-1821 no tiene pestaña vertical!)", "Подкладки 1/8\" на мраморную плиту + нейтральный 100% силикон (ванна K-1821 без отбортовки!)")
+        whereEn: "Stand inside the tub facing NORTH (Left = West window wall 0\", Right = East valve wall 69-5/16\"). Measure up from the 22\" marble deck.",
+        whereEs: "Párate frente al Muro NORTE (Izquierda = Oeste 0\", Derecha = Este 69-5/16\"). Mide hacia arriba desde la cubierta de mármol (22\").",
+        whereRu: "Встаньте лицом на СЕВЕР (слева — западная стена 0\", справа — восточная 69-5/16\"). Отмеряйте от мраморной плиты 22\".",
+        grabRows: [
+          {
+            key: t("Field Tile", "Azulejo de Muro", "Основная плитка"),
+            val: t("Ice White 3\"×6\" glossy subway in 50% running bond with 1/16\" spacers", "Ice White 3\"×6\" brillante al 50% con separadores de 1/16\"", "Ice White 3\"×6\" глянцевая вразбежку 50% с крестиками 1/16\""),
+            tag: t("3\"×6\"", "3\"×6\"", "3\"×6\"")
+          },
+          {
+            key: t("Top Cap (Run A)", "Remate Superior (A)", "Верх (Участок A)"),
+            val: t("12 uncut sticks of 2\"×6\" glossy bullnose, curved edge up at 93-1/4\" high", "12 piezas enteras de boleado 2\"×6\", canto curvo arriba a 93-1/4\"", "12 целых булноузов 2\"×6\", скругление вверх на 93-1/4\""),
+            tag: t("12 pcs", "12 pzas", "12 шт.")
+          },
+          {
+            key: t("Deck Joint", "Junta en Mármol", "Шов у мрамора"),
+            val: t("1/8\" horseshoe shims on marble deck + 100% neutral-cure silicone (rimless tub)", "Calzas de 1/8\" sobre mármol + silicón neutro 100% (tina sin pestaña)", "Подкладки 1/8\" на мрамор + 100% нейтральный силикон"),
+            tag: t("1/8\" gap", "Junta 1/8\"", "Шов 1/8\"")
+          }
         ],
         actions: [
           {
             id: "t3a",
-            en: "Verify continuous wall membrane ties onto the marble deck top (protecting 3/4\" OSB subdeck) and check stone lip alignment with finished tile.",
-            es: "Verifica que la membrana baje continua sobre la cubierta de mármol (protegiendo el OSB de 3/4\") y revisa el volado respecto al azulejo.",
-            ru: "Убедитесь, что гидроизоляция заведена на мраморную плиту (защита OSB 3/4\") и проверьте свес камня относительно плитки."
+            en: "Confirm continuous wall waterproofing ties onto the marble deck top (protecting the 3/4\" OSB subdeck).",
+            es: "Confirma que la membrana baje continua sobre la cubierta de mármol protegiendo el OSB de 3/4\".",
+            ru: "Убедитесь, что гидроизоляция заведена на мраморную плиту (защита основания OSB 3/4\")."
           },
           {
             id: "t3b",
-            en: "Install the 2-5/8\" scribed starter course on 1/8\" horseshoe shims above the horizontal marble tub deck (zero ledger screws in membrane).",
-            es: "Instala la hilada inicial de 2-5/8\" sobre calzas de 1/8\" encima de la cubierta de mármol (cero tornillos guía en la membrana).",
-            ru: "Уложите стартовый ряд 2-5/8\" на подкладки 1/8\" над горизонтальной мраморной плитой (без саморезов в гидроизоляции)."
+            en: "Set the 2-5/8\" scribed starter row on 1/8\" shims above the marble deck (never drive screws into waterproofing).",
+            es: "Coloca la hilada inicial de 2-5/8\" sobre calzas de 1/8\" en el mármol (cero tornillos en la membrana).",
+            ru: "Уложите стартовый ряд 2-5/8\" на подкладки 1/8\" над мраморной плитой (без саморезов в мембране)."
           },
           {
             id: "t3c",
-            en: "Install 3\"×6\" courses cleanly around both porcelain niche frames up to 91-1/4\" AFF (leave 1/8\" perimeter joint at niches).",
-            es: "Instala hiladas 3\"×6\" enmarcando al ras ambos nichos de porcelanato hasta 91-1/4\" SNPT con junta limpia de 1/8\".",
-            ru: "Выложите ряды 3\"×6\" вокруг обеих керамогранитных ниш до отметки 91-1/4\" AFF со швом 1/8\"."
+            en: "Run 3\"×6\" rows cleanly around both porcelain niche frames up to 91-1/4\" high with a 1/8\" niche joint.",
+            es: "Sube hiladas 3\"×6\" enmarcando ambos nichos hasta 91-1/4\" de alto dejando junta limpia de 1/8\".",
+            ru: "Выложите ряды 3\"×6\" вокруг обеих ниш до отметки 91-1/4\" со швом 1/8\"."
           },
           {
             id: "t3d",
-            en: "Install 12 pieces of Run A 2\"×6\" glossy bullnose horizontally along the top to finish at 93-1/4\" AFF.",
-            es: "Instala las 12 piezas de boleado 2\"×6\" (Tramo A) arriba con canto boleado hacia el techo cerrando en 93-1/4\" SNPT.",
-            ru: "Установите 12 шт. верхнего булноуза 2\"×6\" (Участок A) закруглением вверх до итоговой отметки 93-1/4\" AFF."
+            en: "Cap the top with 12 pieces of Run A 2\"×6\" glossy bullnose to finish dead-level at 93-1/4\" high.",
+            es: "Cierra arriba con 12 piezas de boleado 2\"×6\" (Tramo A) a nivel exacto en 93-1/4\" de alto.",
+            ru: "Установите 12 шт. верхнего булноуза 2\"×6\" (Участок A) закруглением вверх до отметки 93-1/4\"."
           }
         ],
-        guardEn: "RIMLESS K-1821 TUB + MARBLE DECK RULE: K-1821 has ZERO tiling flange! Keep thinset 100% out of the 1/8\" upper tile-to-marble joint AND seal the separate 1/8\" inner stone-to-tub-rim joint with 100% neutral-cure silicone.",
-        guardEs: "REGLA TINA K-1821 SIN PESTAÑA: ¡La tina K-1821 NO tiene pestaña! Deja libre de adhesivo la junta superior azulejo-mármol de 1/8\" Y sella aparte la junta interior piedra-tina de 1/8\" con silicón neutro 100%.",
-        guardRu: "ПРАВИЛО БЕЗБОРТНОЙ ВАННЫ K-1821: У K-1821 НЕТ вертикального бортика! Очистите шов 1/8\" плитка-мрамор И отдельно просиликоньте внутренний шов 1/8\" мрамор-ванна.",
-        checkEn: "North Wall Done: Courses carry straight across to East & West walls and Run A bullnose sits dead-level at 93-1/4\" AFF.",
-        checkEs: "Muro Norte Listo: Las juntas continúan a nivel hacia muros Este y Oeste y el Tramo A cierra exacto en 93-1/4\" SNPT.",
-        checkRu: "Северная стена готова: швы переходят на смежные стены по уровню, верхний край ровно 93-1/4\" AFF."
+        guardEn: "Rimless Kohler tub has zero flange: keep thinset out of the 1/8\" marble joint and seal stone-to-tub with 100% neutral silicone.",
+        guardEs: "La tina Kohler no tiene pestaña: deja limpia la junta de 1/8\" en mármol y sella piedra-tina con silicón neutro 100%.",
+        guardRu: "У ванны K-1821 нет бортика: держите чистым шов 1/8\" у мрамора и герметизируйте стык 100% нейтральным силиконом.",
+        checkEn: "North Wall rows carry level onto East and West walls, and Run A bullnose sits dead-level at 93-1/4\".",
+        checkEs: "Las hiladas del Muro Norte pasan a nivel al Este y Oeste, y el Tramo A cierra en 93-1/4\".",
+        checkRu: "Ряды северной стены переходят по уровню на смежные стены, верх ровно 93-1/4\"."
       },
       {
         num: 4,
@@ -254,103 +290,127 @@
         badgeEn: "Step 4 of 5 · Face East Valve Wet Wall (35\" Stop · ← N | S →)",
         badgeEs: "Paso 4 de 5 · De Frente al Muro Este de Válvula (Tope 35\" · ← N | S →)",
         badgeRu: "Шаг 4 из 5 · Лицом к восточной стене смесителя (Край 35\" · ← С | Ю →)",
-        titleEn: "East Valve Wet Wall — Tile to 35\" Plumb Stop + Runs B (6), C (16) & C1 Corners",
-        titleEs: "Muro Este de Válvula — Azulejo hasta Tope 35\" + Tramos B (6), C (16) y Esquina C1",
-        titleRu: "Восточная стена смесителя — Плитка до 35\" + булноузы B (6), C (16) и угол C1",
+        titleEn: "East Valve Wet Wall — Tile to 35\" Plumb Stop + Bullnose Runs B, C & C1 Corner",
+        titleEs: "Muro Este de Válvula — Azulejo hasta Tope 35\" + Boleados B, C y Esquina C1",
+        titleRu: "Восточная стена смесителя — Плитка до 35\" + булноузы B, C и угол C1",
         svgFn: buildStep4EastValveSvg,
-        whereEn: "Turn right to face EAST (Left = North tub corner 0\", Right = 35\" wet-zone plumb stop; 32\" tub apron + 3\" splash margin). Hook tape 0\" at the LEFT (North) corner.",
-        whereEs: "Gira a la derecha mirando al ESTE (Izquierda = esquina Norte 0\", Derecha = línea a plomo en 35\"). Engancha 0\" a la IZQUIERDA (Norte) y mide 35\" a la derecha.",
-        whereRu: "Повернитесь лицом на ВОСТОК (слева — северный угол 0\", справа — вертикальная граница 35\"). Отмерьте 35\" вправо.",
-        grab: [
-          t("AO 0025 3\"×6\" field tile + diamond hole saws for Kohler Rite-Temp valve / Delta Arcadia 144892-CZ-HS trim & shower arm", "Azulejo AO 0025 3\"×6\" + brocas diamantadas para válvula Kohler Rite-Temp / maneral Delta Arcadia 144892-CZ-HS y brazo", "Плитка AO 0025 3\"×6\" + алмазные коронки под клапан Kohler Rite-Temp / смеситель Delta Arcadia 144892-CZ-HS"),
-          t("Bullnose: 6 pcs Run B (top horizontal 93-1/4\" AFF) + 16 pcs Run C (vertical plumb stop 0\"->93-1/4\" AFF at 35\")", "Boleado 2\"×6\": 6 pzas Tramo B (arriba a 93-1/4\") + 16 pzas Tramo C (vertical a plomo en 35\" desde piso hasta 93-1/4\")", "Булноуз 2\"×6\": 6 шт. Участок B (верх 93-1/4\") + 16 шт. Участок C (вертикаль на 35\")"),
-          t("Corner: 2 pcs AO 0025SN42691P2 2\"×2\" glossy bullnose corner at top-right C1 intersection (35\" S × 93-1/4\" AFF)", "Esquina C1: 2 pzas esquina boleada 2\"×2\" (0025SN42691P2) en el cruce 35\" Sur × 93-1/4\" SNPT", "Угол C1: 2 шт. углового элемента 2\"×2\" (0025SN42691P2) в точке 35\" × 93-1/4\" AFF")
+        whereEn: "Face EAST (Left = North corner 0\", Right = 35\" plumb stop: 32\" tub + 3\" margin). Hook tape 0\" at the North corner.",
+        whereEs: "Mira al ESTE (Izquierda = esquina Norte 0\", Derecha = tope a plomo en 35\"). Engancha la cinta 0\" en la esquina Norte.",
+        whereRu: "Встаньте лицом на ВОСТОК (слева — северный угол 0\", справа — вертикаль 35\"). Ноль рулетки в северном углу.",
+        grabRows: [
+          {
+            key: t("Valve Cutouts", "Cortes de Válvula", "Вырезы под смеситель"),
+            val: t("3\"×6\" field tile + diamond hole saws for shower valve & shower arm", "Azulejo 3\"×6\" + brocas diamantadas para válvula y brazo de regadera", "Плитка 3\"×6\" + алмазные коронки под смеситель и излив душа"),
+            tag: t("Diamond bit", "Broca diam.", "Коронка")
+          },
+          {
+            key: t("Runs B & C Bullnose", "Boleados B y C", "Булноузы B и C"),
+            val: t("6 pcs Run B (top at 93-1/4\") + 16 pcs Run C (vertical plumb stop at 35\")", "6 pzas Tramo B (arriba 93-1/4\") + 16 pzas Tramo C (vertical en 35\")", "6 шт. Участок B (верх 93-1/4\") + 16 шт. Участок C (вертикаль 35\")"),
+            tag: t("22 pcs", "22 pzas", "22 шт.")
+          },
+          {
+            key: t("Top Corner (C1)", "Esquina Superior C1", "Уголок C1"),
+            val: t("2\"×2\" glossy bullnose corner piece at 35\" South × 93-1/4\" top corner", "Esquina boleada 2\"×2\" brillante en el cruce 35\" Sur × 93-1/4\"", "Глянцевый угловой элемент 2\"×2\" в точке 35\" × 93-1/4\""),
+            tag: t("C1 corner", "Esquina C1", "Угол C1")
+          }
         ],
         actions: [
           {
             id: "t4a",
-            en: "Verify Kohler Rite-Temp / Delta Arcadia 144892-CZ-HS plaster guard depth against finished tile face and mark a 35\" S laser-plumb stop.",
-            es: "Verifica la profundidad de la válvula Kohler Rite-Temp / maneral Delta Arcadia 144892-CZ-HS frente al azulejo y traza tope a plomo en 35\" Sur.",
-            ru: "Проверьте вылет монтажного короба смесителя Kohler Rite-Temp / Delta Arcadia 144892-CZ-HS и отбейте вертикаль края плитки на 35\"."
+            en: "Check shower valve plaster-guard depth against finished tile and strike a laser-plumb stop line at 35\" South.",
+            es: "Verifica la profundidad de la válvula frente al azulejo terminado y traza línea a plomo en 35\" Sur.",
+            ru: "Проверьте вылет монтажного короба смесителя и отбейте вертикаль края плитки на 35\"."
           },
           {
             id: "t4b",
-            en: "Wrap 3\"×6\" courses from the North corner out to 33\" South (leaving 2\" for Run C vertical bullnose), including the 3\"×22\" apron leg.",
-            es: "Continúa las hiladas 3\"×6\" desde la esquina Norte hasta 33\" Sur (dejando 2\" para el boleado vertical C) bajando al piso junto al faldón.",
-            ru: "Продолжите ряды 3\"×6\" от северного угла до 33\" (оставив 2\" под вертикальный булноуз C), включая участок у экрана ванны."
+            en: "Carry 3\"×6\" rows from the North corner to 33\" South (leaving 2\" for Run C), including the narrow apron leg.",
+            es: "Continúa las hiladas 3\"×6\" desde el Norte hasta 33\" Sur (dejando 2\" para Tramo C), bajando junto al faldón.",
+            ru: "Продолжите ряды 3\"×6\" от северного угла до 33\" (оставив 2\" под булноуз C), включая участок у ванны."
           },
           {
             id: "t4c",
-            en: "Install 16 pieces of Run C 2\"×6\" bullnose vertically along the 35\" plumb stop from floor to 91-1/4\" AFF (bullnose facing South).",
-            es: "Instala 16 piezas de boleado 2\"×6\" (Tramo C) verticalmente en el tope de 35\" con el canto boleado mirando al Sur (zona seca).",
-            ru: "Установите 16 шт. булноуза 2\"×6\" (Участок C) вертикально по линии 35\" скруглением к сухой зоне."
+            en: "Set 16 pieces of Run C 2\"×6\" bullnose vertically along the 35\" line from floor to 91-1/4\" (curved edge South).",
+            es: "Coloca 16 piezas de boleado 2\"×6\" (Tramo C) verticales en 35\" del piso a 91-1/4\" (canto curvo al Sur).",
+            ru: "Установите 16 шт. булноуза 2\"×6\" (Участок C) вертикально по линии 35\" скруглением на Юг."
           },
           {
             id: "t4d",
-            en: "Install 6 pieces of Run B top bullnose at 93-1/4\" AFF and finish the 35\" × 93-1/4\" corner with the 2\"×2\" C1 corner piece.",
-            es: "Instala 6 piezas superiores Tramo B a 93-1/4\" SNPT y cierra el cruce 35\" × 93-1/4\" con la esquina boleada 2\"×2\" C1.",
-            ru: "Установите 6 верхних булноузов Участка B на 93-1/4\" AFF и замкните угол элементом 2\"×2\" C1."
+            en: "Set 6 pieces of Run B top bullnose at 93-1/4\" and close the 35\" × 93-1/4\" corner with the 2\"×2\" C1 piece.",
+            es: "Coloca 6 piezas superiores Tramo B a 93-1/4\" y cierra la esquina 35\" × 93-1/4\" con la pieza 2\"×2\" C1.",
+            ru: "Установите 6 верхних булноузов Участка B на 93-1/4\" и замкните угол элементом 2\"×2\" C1."
           }
         ],
-        guardEn: "Check Halo 34\" hinged glass screen wall-channel plumb line (y=32\" on tub rim) — verify solid wood blocking sits behind tile at 22\"–80\" AFF before grouting.",
-        guardEs: "Verifica plomo para el perfil de la mampara Halo de 34\" (en y=32\" sobre tina) y que el refuerzo sólido esté detrás antes de emboquillar.",
-        guardRu: "Проверьте вертикаль под профиль стеклянной шторки Halo (y=32\") и наличие закладной за плиткой.",
-        checkEn: "East Wet Wall Done: Plumb 35\" bullnose stop, C1 corner clean, and horizontal joints match North Wall.",
-        checkEs: "Muro Este Listo: Tope vertical boleado a plomo en 35\", esquina C1 limpia y juntas alineadas con Muro Norte.",
-        checkRu: "Восточная мокрая зона готова: ровный вертикальный край 35\", угол C1 и совпадение всех швов."
+        guardEn: "Confirm solid wood blocking sits behind tile along the 32\" glass-screen line (22\" to 80\" high) before grouting.",
+        guardEs: "Confirma refuerzo sólido de madera detrás del azulejo en la línea de mampara de 32\" (22\" a 80\") antes de emboquillar.",
+        guardRu: "Проверьте наличие деревянной закладной за плиткой по линии стеклянной шторки 32\" до затирки.",
+        checkEn: "East wall has a plumb 35\" bullnose stop, clean 2\"×2\" C1 corner, and horizontal rows matching North Wall.",
+        checkEs: "Muro Este con tope vertical a plomo en 35\", esquina C1 limpia e hiladas alineadas con el Norte.",
+        checkRu: "Восточная зона готова: вертикальный край 35\", угол C1 и точное совпадение швов."
       },
       {
         num: 5,
         pillEn: "5. West Sill & Grout",
         pillEs: "5. Oeste y Boquilla",
         pillRu: "5. Запад и затирка",
-        badgeEn: "Step 5 of 5 · Face West Window Wall (35\" to 43\" Sill ONLY) + #77 Frost Grout",
-        badgeEs: "Paso 5 de 5 · Muro Oeste (35\" solo hasta Repisa 43\") + Boquilla #77 Frost",
-        badgeRu: "Шаг 5 из 5 · Западная стена (35\" до подоконника 43\") + затирка #77 Frost",
+        badgeEn: "Step 5 of 5 · Face West Window Wall (Below 43\" Sill Only) + #77 Frost Grout",
+        badgeEs: "Paso 5 de 5 · Muro Oeste (Solo Bajo Repisa 43\") + Boquilla #77 Frost",
+        badgeRu: "Шаг 5 из 5 · Западная стена (до подоконника 43\") + затирка #77 Frost",
         titleEn: "West Window Wall (Below 43\" Sill Only) + #77 Frost Wall Grout & 100% Silicone",
         titleEs: "Muro Oeste bajo Repisa 43\" (8 Boleados D) + Boquilla #77 Frost y Silicón 100%",
         titleRu: "Западная стена ниже подоконника 43\" (8 булноузов D) + затирка #77 Frost и силикон",
         svgFn: buildStep5WestWindowSvg,
-        whereEn: "Turn around to face WEST (Left = 35\" wet-zone plumb stop, Right = North tub corner 0\"). Tile ONLY from 22\" tub rim up to the 43\" solid pine window sill!",
-        whereEs: "Gira para mirar al OESTE (Izquierda = tope 35\", Derecha = esquina Norte 0\"). ¡Azuleja ÚNICAMENTE desde la tina (22\") hasta bajo la repisa de pino a 43\" SNPT!",
-        whereRu: "Повернитесь лицом на ЗАПАД (слева — граница 35\", справа — северный угол 0\"). Облицовывайте ТОЛЬКО от борта ванны 22\" до подоконника 43\"!",
-        grab: [
-          t("Run D Bullnose: 8 uncut sticks of 2\"×6\" glossy bullnose along 35\" vertical stop (floor/apron up to 43\" sill)", "Boleado Tramo D: 8 tiras de 2\"×6\" verticales en el tope de 35\" (hasta topar bajo la repisa de 43\")", "Булноуз Участка D: 8 шт. 2\"×6\" вертикально по границе 35\" до подоконника 43\""),
-          t("WALL Grout: MAPEI Ultracolor Plus FA #77 Frost (#1053103) — WET WALLS & NICHES ONLY", "Boquilla MUROS: MAPEI Ultracolor Plus FA #77 Frost (#1053103) — SOLO MUROS Y NICHOS", "Затирка СТЕН: MAPEI Ultracolor Plus FA #77 Frost — ТОЛЬКО СТЕНЫ И НИШИ"),
-          t("Sealant: MAPEI Mapesil T Plus 100% Silicone #77 Frost (#1053139) for tub rim, inside corners & 43\" window sill", "Sellador: Silicón 100% MAPEI Mapesil T Plus #77 Frost para borde de tina, esquinas interiores y repisa 43\"", "Герметик: 100% силикон MAPEI Mapesil T Plus #77 Frost для примыкания к ванне, углов и подоконника")
+        whereEn: "Face WEST (Left = 35\" plumb stop, Right = North corner 0\"). Tile ONLY from 22\" tub deck up to the 43\" pine window sill.",
+        whereEs: "Mira al OESTE (Izquierda = tope 35\", Derecha = esquina Norte 0\"). Azuleja SOLO desde la tina (22\") hasta la repisa de 43\".",
+        whereRu: "Встаньте лицом на ЗАПАД (слева — 35\", справа — северный угол 0\"). Плитка ТОЛЬКО от ванны 22\" до подоконника 43\".",
+        grabRows: [
+          {
+            key: t("Run D Bullnose", "Boleado Tramo D", "Булноуз Участка D"),
+            val: t("8 uncut sticks of 2\"×6\" glossy bullnose along 35\" stop up to 43\" sill", "8 tiras enteras de boleado 2\"×6\" verticales en 35\" hasta la repisa de 43\"", "8 целых булноузов 2\"×6\" вертикально по линии 35\" до подоконника 43\""),
+            tag: t("8 pcs", "8 pzas", "8 шт.")
+          },
+          {
+            key: t("Wall Grout", "Boquilla de Muros", "Затирка стен"),
+            val: t("MAPEI Ultracolor Plus FA #77 Frost — wet walls and porcelain niches only", "MAPEI Ultracolor Plus FA #77 Frost — solo muros húmedos y nichos", "MAPEI Ultracolor Plus FA #77 Frost — только стены и ниши"),
+            tag: t("Walls only", "Solo muros", "Стены")
+          },
+          {
+            key: t("Flexible Silicone", "Silicón 100%", "100% силикон"),
+            val: t("MAPEI Mapesil T Plus 100% Silicone #77 Frost at tub deck, corners & 43\" sill", "Silicón 100% MAPEI #77 Frost en tina, esquinas interiores y repisa 43\"", "100% силикон MAPEI #77 Frost у ванны, во внутренних углах и под подоконником"),
+            tag: t("100% silicone", "Silicón", "Силикон")
+          }
         ],
         actions: [
           {
             id: "t5a",
-            en: "Install 3\"×6\" courses on the West 35\" wet zone strictly below the 43\" solid pine window sill (zero tile inside window casing).",
-            es: "Instala hiladas 3\"×6\" en la zona húmeda Oeste de 35\" únicamente debajo de la repisa de pino de 43\" (cero azulejo en marco).",
-            ru: "Уложите плитку 3\"×6\" на западном участке 35\" строго ниже соснового подоконника 43\" (без плитки в зоне наличника)."
+            en: "Set 3\"×6\" rows on the West 35\" wet zone strictly below the 43\" pine sill (zero tile on window casing).",
+            es: "Coloca hiladas 3\"×6\" en la zona Oeste de 35\" solo debajo de la repisa de pino de 43\" (cero azulejo en marco).",
+            ru: "Уложите плитку 3\"×6\" на западном участке 35\" строго ниже подоконника 43\" (без плитки на наличнике)."
           },
           {
             id: "t5b",
-            en: "Install 8 pieces of Run D 2\"×6\" bullnose vertically along the 35\" stop up to the underside of the 43\" sill.",
-            es: "Instala las 8 piezas de boleado 2\"×6\" (Tramo D) verticalmente en el tope de 35\" hasta tocar bajo la repisa de 43\".",
+            en: "Set 8 pieces of Run D 2\"×6\" bullnose vertically along the 35\" stop up to the underside of the 43\" sill.",
+            es: "Coloca 8 piezas de boleado 2\"×6\" (Tramo D) verticales en 35\" hasta tocar bajo la repisa de 43\".",
             ru: "Установите 8 шт. булноуза 2\"×6\" (Участок D) вертикально по линии 35\" до низа подоконника 43\"."
           },
           {
             id: "t5c",
-            en: "Apply MAPEI #77 Frost grout across all 3\"×6\" wet walls and both porcelain niches after thinset cures.",
-            es: "Aplica boquilla MAPEI #77 Frost en los 3 muros húmedos 3\"×6\" y ambos nichos de porcelanato una vez curado el adhesivo.",
-            ru: "Затрите все стены с плиткой 3\"×6\" и обе ниши составом MAPEI #77 Frost после высыхания клея."
+            en: "Grout all 3\"×6\" wet walls and both porcelain niches in MAPEI #77 Frost once thinset cures.",
+            es: "Emboquilla los 3 muros húmedos 3\"×6\" y ambos nichos con MAPEI #77 Frost una vez curado el adhesivo.",
+            ru: "Затрите стены с плиткой 3\"×6\" и обе ниши составом MAPEI #77 Frost после высыхания клея."
           },
           {
             id: "t5d",
-            en: "Seal the 22\" tub-rim perimeter, vertical inside corners, and 43\" window sill joint with 100% #77 Frost silicone and snap final photo.",
-            es: "Sella todo el perímetro de tina (22\"), esquinas verticales y junta bajo repisa 43\" con silicón 100% #77 Frost y toma foto final.",
-            ru: "Загерметизируйте периметр ванны 22\", внутренние углы и шов под подоконником 43\" 100% силиконом #77 Frost и сделайте фото."
+            en: "Seal the 22\" tub deck joint, inside corners, and 43\" sill joint with 100% #77 Frost silicone and take final photo.",
+            es: "Sella perímetro de tina (22\"), esquinas y repisa 43\" con silicón 100% #77 Frost y toma foto final.",
+            ru: "Просиликоньте периметр ванны 22\", углы и шов под подоконником 43\" составом #77 Frost и сделайте фото."
           }
         ],
-        guardEn: "STOP AT 43\" SILL ON WEST WALL: Zero wall tile goes beside or above the solid 1×6 pine window casing. Never put cementitious grout in the tub-rim or corner movement joints — use 100% silicone only.",
-        guardEs: "ALTO EN REPISA 43\" OESTE: Cero azulejo al lado o arriba del marco de pino 1×6. Nunca pongas boquilla rígida en la unión con tina o esquinas — usa solo silicón 100%.",
-        guardRu: "СТОП НА ПОДОКОННИКЕ 43\": Выше подоконника плитка на западной стене не кладётся. Примыкание к ванне и углы — только 100% силикон.",
-        checkEn: "Complete: Wet walls & niches grouted in #77 Frost, movement joints 100% siliconed, and completion photo saved.",
-        checkEs: "Completo: Muros y nichos con boquilla #77 Frost, juntas con silicón 100% y foto final guardada en to-triage.",
-        checkRu: "Готово: Стены и ниши затёрты (#77 Frost), швы примыкания просиликонены, финальное фото сохранено."
+        guardEn: "Stop West wall tile under the 43\" pine sill (zero tile on casing), and use 100% silicone at tub deck and corners.",
+        guardEs: "Detén el azulejo Oeste bajo la repisa de 43\" (cero azulejo en marco) y usa silicón 100% en tina y esquinas.",
+        guardRu: "Стоп под подоконником 43\": выше плитка не кладётся. Примыкание к ванне и углы — только 100% силикон.",
+        checkEn: "Wet walls and niches grouted in #77 Frost, movement joints siliconed, and completion photo saved.",
+        checkEs: "Muros y nichos con boquilla #77 Frost, juntas con silicón 100% y foto final guardada.",
+        checkRu: "Стены и ниши затёрты (#77 Frost), швы просиликонены, финальное фото сохранено."
       }
     ];
   }
@@ -503,25 +563,34 @@
     return html;
   }
 
+  function renderKvRows(rows) {
+    if (!Array.isArray(rows) || !rows.length) return "";
+    return '<div class="u4h-kv-grid">' + rows.map(function (r) {
+      return '<div class="u4h-kv-row' + (r.tag ? "" : " no-tag") + '">' +
+        '<span class="u4h-kv-key">' + esc(r.key) + '</span>' +
+        '<span class="u4h-kv-val">' + esc(r.val) + '</span>' +
+        (r.tag ? '<span class="u4h-cut-pill">' + esc(r.tag) + '</span>' : '') +
+      '</div>';
+    }).join("") + '</div>';
+  }
+
   function renderSingleStep(st, idx, total) {
     var html = '<section class="u4h-card" data-pbp-card="' + idx + '" style="margin-bottom:14px;">' +
       '<div class="u4h-card-head"><div>' +
-        '<div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#0f766e;margin-bottom:3px;">' + esc(t(st.badgeEn, st.badgeEs, st.badgeRu)) + '</div>' +
+        '<div style="font-size:0.78rem;font-weight:700;color:#0f766e;margin-bottom:3px;">' + esc(t(st.badgeEn, st.badgeEs, st.badgeRu)) + '</div>' +
         '<h2 class="u4h-title">' + bi(st.titleEn, st.titleEs, st.titleRu) + '</h2>' +
       '</div></div>' +
       st.svgFn() +
       '<div class="u4h-info-box" data-crew-slot="where" style="margin-top:12px;border-left:4px solid #15803d;">' +
-        '<div class="u4h-info-title">' + esc(t("Where to Stand & Hook Tape 0\"", "Dónde Pararte y Enganchar Cinta 0\"", "Где встать и откуда мерить 0\"")) + '</div>' +
-        '<div style="margin:4px 0 0;">' + bi(st.whereEn, st.whereEs, st.whereRu) + '</div>' +
+        '<div class="u4h-info-title">' + esc(t("Where to Stand", "Dónde Pararte", "Где встать")) + '</div>' +
+        '<div style="margin:2px 0 0;">' + bi(st.whereEn, st.whereEs, st.whereRu) + '</div>' +
       '</div>' +
       '<div class="u4h-info-box" data-crew-slot="grab" style="margin-top:10px;border-left:4px solid #0284c7;">' +
-        '<div class="u4h-info-title">' + esc(t("Tile, Bullnose, Grout & Tools Needed Right Now", "Azulejo, Boleados, Boquilla y Herramienta para Este Paso", "Плитка, булноузы, затирка и инструмент")) + '</div>' +
-        '<ul style="margin:6px 0 0 18px;padding:0;">' +
-          st.grab.map(function (g) { return '<li style="margin-bottom:4px;">' + esc(g) + '</li>'; }).join("") +
-        '</ul>' +
+        '<div class="u4h-info-title">' + esc(t("Tile & Materials for This Step", "Azulejo y Materiales de Este Paso", "Плитка и материалы шага")) + '</div>' +
+        renderKvRows(st.grabRows) +
       '</div>' +
       '<div data-crew-slot="actions" style="margin-top:12px;">' +
-        '<h3 class="u4h-section-title" style="margin:0 0 8px;">' + esc(t("Do in This Exact Order", "Hazlo en Este Orden Exacto", "Выполняйте строго по порядку")) + '</h3>';
+        '<h3 class="u4h-section-title" style="margin:0 0 8px;">' + esc(t("Steps", "Pasos en Orden", "Пошагово")) + '</h3>';
 
     st.actions.forEach(function (a, ai) {
       var done = Boolean(state.checked[a.id]);
@@ -533,10 +602,10 @@
 
     html += '</div>' +
       '<div class="u4h-callout" data-crew-slot="guard" style="margin-top:10px;padding:10px 12px;border-radius:8px;border-left:4px solid #dc2626;background:rgba(220,38,38,0.07);">' +
-        '<strong>' + esc(t("Stop & Mistake Guard:", "Pausa y Regla Crítica:", "Стоп и защита от ошибок:")) + '</strong> ' + bi(st.guardEn, st.guardEs, st.guardRu) +
+        '<strong>' + esc(t("Watch Out:", "Cuidado:", "Внимание:")) + '</strong> ' + bi(st.guardEn, st.guardEs, st.guardRu) +
       '</div>' +
       '<div class="u4h-info-box" data-crew-slot="check" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">' +
-        '<p style="margin:0;flex:1 1 240px;"><strong>' + esc(t("Done Check:", "Verificación:", "Проверка:")) + '</strong> ' + bi(st.checkEn, st.checkEs, st.checkRu) + '</p>';
+        '<p style="margin:0;flex:1 1 240px;"><strong>' + esc(t("Ready for Next Step:", "Listo cuando:", "Готово, когда:")) + '</strong> ' + bi(st.checkEn, st.checkEs, st.checkRu) + '</p>';
 
     if (!state.showAll) {
       html += '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
@@ -555,9 +624,9 @@
     var holdEl = document.getElementById("u4hHoldStrip");
     if (holdEl) {
       holdEl.innerHTML = '<strong>' + esc(t("Pre-Tile Gate:", "Filtro Pre-Azulejo:", "Перед укладкой:")) + '</strong> ' +
-        esc(t("Confirm frosted window + solid 1×6 pine casing + RedGard waterproofing photo before setting wall tile · Zero metal trim anywhere · #93 Warm Gray floor / #77 Frost walls.",
-              "Confirma ventana esmerilada + marco de pino 1×6 + foto de RedGard antes de azulejar muros · Cero perfiles metálicos · #93 Warm Gray piso / #77 Frost muros.",
-              "Проверьте окно, сосновый наличник 1×6 и фото RedGard до укладки стен · Без металла · #93 пол / #77 стены."));
+        esc(t("Verify pine window trim + RedGard photo first · Zero metal trim · #93 Warm Gray floor, #77 Frost walls.",
+              "Verifica marco de pino + foto RedGard antes de azulejar · Cero metal · Piso #93 Warm Gray, muros #77 Frost.",
+              "Проверьте окно и фото RedGard · Без металла · Пол #93 Warm Gray, стены #77 Frost."));
     }
 
     var host = document.getElementById("u4hBody");
@@ -569,10 +638,11 @@
       : "../../documents/bathroom/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_EN.pdf";
 
     var top = '<div class="u4h-datum-strip">' +
-      '<span><strong>' + esc(t("Tile Datum:", "Referencia:", "Отметки:")) + '</strong> ' + esc(t("22\" AFF tub rim -> 2-5/8\" starter -> 58\" niche tops -> 93-1/4\" AFF top bullnose · 35\" E/W stops", "Tina 22\" -> inicio 2-5/8\" -> nichos 58\" -> tope boleado 93-1/4\" · topes E/O a 35\"", "Борт ванны 22\" -> старт 2-5/8\" -> ниши 58\" -> верх 93-1/4\" AFF · края 35\"")) + '</span>' +
-      '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" title="?live_refresh=1" style="padding:4px 9px;font-size:0.78rem;">↻ Refresh</button><details class="u4h-quiet-opts">' +
+      '<span><strong>' + esc(t("Tile Datum:", "Referencia:", "Отметки:")) + '</strong> ' + esc(t("22\" tub rim · 2-5/8\" starter · 58\" niche tops · 93-1/4\" top cap · 35\" E/W stops", "Tina 22\" · inicio 2-5/8\" · nichos 58\" · tope 93-1/4\" · cierre E/O 35\"", "Борт 22\" · старт 2-5/8\" · ниши 58\" · верх 93-1/4\" · края 35\"")) + '</span>' +
+      '<details class="u4h-quiet-opts">' +
         '<summary>' + esc(t("Options & Tile List ▾", "Opciones y Materiales ▾", "Опции и материалы ▾")) + '</summary>' +
         '<div class="u4h-quiet-opts-body">' +
+          '<button type="button" id="u4hRefreshBtn" class="u4h-pill" data-u4-refresh="1" title="?live_refresh=1">↻ ' + esc(t("Refresh Live Data", "Actualizar Datos", "Обновить")) + '</button>' +
           '<button type="button" class="u4h-pill' + (state.huddle ? " is-active" : "") + '" data-huddle="1">EN + ES</button>' +
           '<button type="button" class="u4h-pill' + (state.showAll ? " is-active" : "") + '" data-show-all="1">' + esc(state.showAll ? t("1 Step at a Time", "1 Paso a la Vez", "По 1 шагу") : t("Show All 5 Steps", "Ver los 5 Pasos", "Все 5 шагов")) + '</button>' +
           '<button type="button" class="u4h-pill' + (state.view === "bom" ? " is-active" : "") + '" data-toggle-bom="1">' + esc(t("Tile & Grout List", "Lista de Azulejo y Boquilla", "Ведомость плитки")) + '</button>' +

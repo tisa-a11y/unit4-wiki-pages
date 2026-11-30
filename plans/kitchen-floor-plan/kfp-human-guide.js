@@ -20,7 +20,7 @@
     floorDown: false,    // false = bare subfloor (+3/4"), true = finished floor down
     floorAdd: 0.75,
     wallTab: "south",    // "south" | "east" | "west" | "north"
-    listWall: "All",
+    listWall: "South",
     selectedId: "S-B3",
     equipOpen: false,
     checked: { c1: false, c2: false, c3: false, c4: false }
@@ -91,9 +91,9 @@
         en: "West Left Base Cabinet (Essex Green)",
         es: "Gabinete Bajo Izquierdo Oeste (Essex Green)",
         ru: "Западная левая нижняя тумба (Essex Green)",
-        noteEn: "Starts at South Step Corner (0\"). Left chase duct is dedicated to kitchen hood only (verify >= 6\").",
-        noteEs: "Inicia en esquina escalonada Sur (0\"). El ducto izquierdo es exclusivo de campana (verificar >= 6\").",
-        noteRu: "Отсчёт от южного выступа (0\"). Левая шахта — строго отдельный канал вытяжки кухни (проверить диаметр >= 6\")." },
+        noteEn: "Starts at South Step Corner (0\"). Left chase duct is dedicated to kitchen hood only (confirm 6\" min).",
+        noteEs: "Inicia en esquina escalonada Sur (0\"). El ducto izquierdo es exclusivo de campana (confirmar 6\" mín.).",
+        noteRu: "Отсчёт от южного выступа (0\"). Левая шахта — отдельный канал вытяжки кухни (мин. 6\")." },
       { id: "W-A1", wall: "West", start: 18, w: 30, d: 28.125, status: "locked",
         en: "Viking 30\" Gas Range + Zephyr 30\" Hood Above",
         es: "Estufa Gas Viking 30\" + Campana Zephyr 30\" Arriba",
@@ -109,7 +109,7 @@
         noteEs: "Llega a esquina Norte 66-1/4\". SIN gabinetes altos en muro Oeste (azulejo hasta el techo).",
         noteRu: "Доходит до северного угла 66-1/4\". БЕЗ верхних шкафов на западной стене (плитка на всю высоту до потолка)." },
       { id: "S-B1", wall: "South", start: 0, w: 36, d: 24, status: "verify",
-        en: "SE 36\" Diagonal Corner Base (Shared w/ East)",
+        en: "SE 36\" Diagonal Corner Base (Shared with East)",
         es: "Esquinero Diagonal 36\" Sureste (Compartido)",
         ru: "Угловая L-образная тумба ЮВ (общая с восточной стеной)",
         noteEn: "36\" × 36\" corner base starting at SE Corner (0\"). Supports South & East countertops.",
@@ -522,15 +522,15 @@
         '<span>' + esc(a) + '</span></div>';
     }).join("");
     return '<details class="u4h-5slot-summary" style="margin-top:12px;padding:10px 12px;border:1px solid rgba(100,116,139,0.25);border-radius:8px;">' +
-      '<summary style="cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center;">' +
-        '<span>Field Quick-Check Card (Where · Grab · Steps · Guard · Verify)</span>' +
-        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">↻ Refresh</button>' +
+      '<summary style="cursor:pointer;font-weight:700;">' +
+        '<span>Field Quick-Check Card ▾</span>' +
       '</summary>' +
-      '<div data-crew-slot="where" style="margin-top:8px;"><strong>Where &amp; 0&quot; Datum:</strong> ' + esc(whereTxt) + '</div>' +
+      '<div style="margin-top:8px;"><button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}" style="padding:3px 8px;font-size:0.76rem;">↻ Refresh</button></div>' +
+      '<div data-crew-slot="where" style="margin-top:8px;"><strong>Where:</strong> ' + esc(whereTxt) + '</div>' +
       '<div data-crew-slot="grab" style="margin-top:6px;"><strong>Tools &amp; Materials:</strong> ' + esc(grabTxt) + '</div>' +
-      '<div data-crew-slot="actions" style="margin-top:6px;"><strong>Ordered Steps:</strong>' + rows + '</div>' +
-      '<div data-crew-slot="guard" style="margin-top:6px;color:#b91c1c;"><strong>Mistake Guard:</strong> ' + esc(guardTxt) + '</div>' +
-      '<div data-crew-slot="check" style="margin-top:6px;"><strong>Verification Photo Check:</strong> ' + esc(checkTxt) + '</div>' +
+      '<div data-crew-slot="actions" style="margin-top:6px;"><strong>Steps:</strong>' + rows + '</div>' +
+      '<div data-crew-slot="guard" style="margin-top:6px;color:#b91c1c;"><strong>Watch Out:</strong> ' + esc(guardTxt) + '</div>' +
+      '<div data-crew-slot="check" style="margin-top:6px;"><strong>Photo Check:</strong> ' + esc(checkTxt) + '</div>' +
     '</details>';
   }
 
@@ -545,9 +545,9 @@
     if (holdEl) {
       holdEl.className = "u4h-hold-strip";
       holdEl.innerHTML = L(
-        "<strong>VERIFY BEFORE PLUMBING OR ORDERING:</strong> Tape-measure the South sink center (75\"–105\" vs 72\"–102\"), rear door casing span (114\" vs 115\"), 6\" vs 12\" end box, and East Dining Subpanel hold before relocating drain lines or ordering stone.",
-        "<strong>PAUSA ANTES DE PLOMERÍA Y GABINETES:</strong> Confirma con cinta en obra la tarja Sur (75\"–105\" vs 72\"–102\"), el claro a puerta trasera (114\" vs 115\"), la opción 6\" vs 12\" y la zona del Subpanel Comedor antes de mover tubería o pedir cubiertas.",
-        "<strong>ПРОВЕРИТЬ ПЕРЕД САНТЕХНИКОЙ И ЗАКАЗОМ:</strong> Замерьте рулеткой ось южной мойки (75\"–105\" или 72\"–102\"), расстояние до наличника задней двери (114\" или 115\"), торцевой модуль 6\" или 12\" и охранную зону щита столовой на восточной стене до переноса слива и заказа камня."
+        "<strong>Before Moving Plumbing:</strong> Tape-measure South sink center, rear door casing (114\" vs 115\"), and East Subpanel no-screw zone first.",
+        "<strong>Antes de Mover Plomería:</strong> Mide con cinta el eje de tarja Sur, la chambrana trasera (114\" vs 115\") y la zona del Subtablero Este.",
+        "<strong>До переноса труб:</strong> Замерьте ось южной мойки, наличник задней двери (114\"/115\") и зону щита на Востоке."
       );
     }
 
@@ -807,12 +807,12 @@
         },
         {
           k: "c4",
-          en: "4. East Wall Dining Subpanel Safe Zone (NO Screws 53\"–77\" Off Floor)",
-          es: "4. Subpanel Comedor Muro Este (CERO Tornillos 53\"–77\" de Altura)",
-          ru: "4. Запретная зона щита столовой на восточной стене (БЕЗ саморезов 53\"–77\" от пола)",
-          dEn: "Mark the 6\"–38\" from SE no-screw zone clearly with painter's tape before any East cabinet hanging.",
-          dEs: "Marca con cinta azul la zona de 6\"–38\" desde SE antes de colgar cualquier gabinete del muro Este.",
-          dRu: "Отметьте малярным скотчем зону 6\"–38\" от ЮВ перед навеской любых шкафов на восточной стене."
+          en: "4. East Wall Dining Subpanel & Riser Zone (NO Screws 53\"–121-1/2\" High)",
+          es: "4. Subtablero y Subida Muro Este (CERO Tornillos 53\"–121-1/2\" de Altura)",
+          ru: "4. Запретная зона щита и стояка Востока (БЕЗ саморезов 53\"–121-1/2\" от пола)",
+          dEn: "Mark 13\"–27-1/2\" from SE with painter's tape and 1/16\" steel plates before hanging East cabinets.",
+          dEs: "Marca 13\"–27-1/2\" desde SE con cinta y placas de acero 1/16\" antes de colgar gabinetes Este.",
+          dRu: "Отметьте зону 13\"–27-1/2\" от ЮВ скотчем и пластинами 1/16\" перед навеской шкафов Востока."
         }
       ];
 

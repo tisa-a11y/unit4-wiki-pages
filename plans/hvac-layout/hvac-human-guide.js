@@ -779,8 +779,10 @@
     return '<details class="u4h-5slot-summary" style="margin-top:12px;padding:10px 12px;border:1px solid rgba(100,116,139,0.25);border-radius:8px;">' +
       '<summary style="cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center;">' +
         '<span>Field Quick-Check Card (Where · Grab · Steps · Guard · Verify)</span>' +
-        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">↻ Refresh</button>' +
       '</summary>' +
+      '<div style="margin-top:8px;display:flex;justify-content:flex-end;">' +
+        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">↻ Refresh</button>' +
+      '</div>' +
       '<div data-crew-slot="where" style="margin-top:8px;"><strong>Where &amp; 0&quot; Datum:</strong> ' + esc(whereTxt) + '</div>' +
       '<div data-crew-slot="grab" style="margin-top:6px;"><strong>Tools &amp; Materials:</strong> ' + esc(grabTxt) + '</div>' +
       '<div data-crew-slot="actions" style="margin-top:6px;"><strong>Ordered Steps:</strong>' + rows + '</div>' +
@@ -803,9 +805,9 @@
     if (holdEl) {
       holdEl.className = "u4h-hold-strip";
       holdEl.innerHTML = L(
-        '<strong>Plan 2 of 2 — Heating System, Room Ducts &amp; Sidewall Exhaust:</strong> Zero flat-roof penetrations; hold equipment purchase/start until written BayREN rebate reservation is confirmed. Need framing &amp; lumber for the <code>24" × 36"</code> hatch and wood walkway? <a href="' + esc(hatchHref) + '">1. Hatch &amp; Wood Walkway &rarr;</a>',
-        '<strong>Plano 2 de 2 — Sistema de Calefacción, Ductos y Salida Lateral:</strong> Cero cortes en el techo plano; no comprar equipo antes de confirmar reserva escrita de reembolso BayREN. ¿Buscas la escotilla de <code>24" × 36"</code> y el pasillo de madera? <a href="' + esc(hatchHref) + '">1. Escotilla y Pasillo &rarr;</a>',
-        '<strong>План 2 из 2 — Отопление, воздуховоды и боковой выброс:</strong> Ноль проходок плоской кровли; не закупать оборудование и не начинать монтаж до письменной брони субсидии BayREN. Размеры люка <code>24" × 36"</code> и мостков: <a href="' + esc(hatchHref) + '">1. Люк и мостки &rarr;</a>'
+        '<strong>Heating &amp; Sidewall Exhaust:</strong> Zero flat-roof cuts; confirm written BayREN reservation before ordering equipment. <a href="' + esc(hatchHref) + '">1. Hatch &amp; Walkway &rarr;</a>',
+        '<strong>Calefacción y Salida Lateral:</strong> Cero cortes en techo plano; confirma reserva escrita BayREN antes de comprar. <a href="' + esc(hatchHref) + '">1. Escotilla y Pasillo &rarr;</a>',
+        '<strong>Отопление и боковой выброс:</strong> Ноль проходок кровли; дождитесь брони BayREN до закупки оборудования. <a href="' + esc(hatchHref) + '">1. Люк и мостки &rarr;</a>'
       );
     }
 
@@ -909,10 +911,10 @@
         "</div>" +
         '<div class="u4h-status ' + secObj.cls + '">' + esc(secObj.txt) + "</div>" +
         '<div class="u4h-info-box">' +
-          '<div class="u4h-info-title">' + L("BayREN Rebate Reservation Gate & Roof Rule", "Candado de Reembolso BayREN y Regla de Techo", "Стоп-проверка субсидии BayREN и защиты кровли") + "</div>" +
+          '<div class="u4h-info-title">' + L("Rebate Gate & Flat-Roof Rule", "Candado BayREN y Regla de Techo", "Субсидия BayREN и защита кровли") + "</div>" +
           '<ul class="u4h-info-list">' +
-            "<li>" + L("Confirm written BayREN program reservation BEFORE ordering equipment or starting HVAC/duct/insulation installation (early purchases disqualify rebates).", "Confirmar reserva escrita del programa BayREN ANTES de comprar equipos o iniciar instalación de HVAC, ductos o aislamiento (compras anticipadas descalifican).", "Получить письменное подтверждение брони программы BayREN ДО закупки оборудования и начала монтажа печи/теплового насоса, воздуховодов или утепления (ранняя покупка аннулирует субсидию).") + "</li>" +
-            "<li>" + L("Zero flat-roof penetrations allowed: keep existing membrane untouched and route exhaust strictly horizontally through the verified exterior wall.", "Cero penetraciones en el techo plano: mantener intacta la membrana existente y sacar gases horizontalmente por el muro exterior verificado.", "Ноль проходок через плоскую крышу: мембрану кровли не трогать, дымоотвод выводить строго горизонтально через проверенную наружную стену.") + "</li>" +
+            "<li>" + L("Confirm written BayREN reservation before ordering equipment or starting HVAC, duct, or insulation work.", "Confirma reserva escrita BayREN antes de comprar equipo o iniciar HVAC, ductos o aislamiento.", "Получите письменную бронь BayREN до закупки оборудования и начала монтажа отопления или утепления.") + "</li>" +
+            "<li>" + L("Zero flat-roof penetrations: leave roof membrane untouched and route exhaust horizontally out the verified exterior wall.", "Cero cortes en techo plano: deja intacta la membrana y saca gases por el muro exterior verificado.", "Ноль проходок плоской крыши: мембрану не трогать, выхлоп выводить горизонтально через наружную стену.") + "</li>" +
           "</ul>" +
         "</div>" +
         renderHvacEquipDrawer();

@@ -467,8 +467,10 @@
     return '<details class="u4h-5slot-summary" style="margin-top:12px;padding:10px 12px;border:1px solid rgba(100,116,139,0.25);border-radius:8px;">' +
       '<summary style="cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center;">' +
         '<span>Field Quick-Check Card (Where · Grab · Steps · Guard · Verify)</span>' +
-        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">↻ Refresh</button>' +
       '</summary>' +
+      '<div style="margin-top:8px;display:flex;justify-content:flex-end;">' +
+        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">↻ Refresh</button>' +
+      '</div>' +
       '<div data-crew-slot="where" style="margin-top:8px;"><strong>Where &amp; 0&quot; Datum:</strong> ' + esc(whereTxt) + '</div>' +
       '<div data-crew-slot="grab" style="margin-top:6px;"><strong>Tools &amp; Materials:</strong> ' + esc(grabTxt) + '</div>' +
       '<div data-crew-slot="actions" style="margin-top:6px;"><strong>Ordered Steps:</strong>' + rows + '</div>' +
@@ -491,9 +493,9 @@
     if (holdEl) {
       holdEl.className = "u4h-hold-strip";
       holdEl.innerHTML = L(
-        '<strong>HOLD CEILING CUTS UNTIL VERIFIED:</strong> Permanent spot is outside <strong>Front Door 4</strong> (<code>24" × 36"</code> finished clear on unconditioned landing — no lid batts or dam). Confirm fire-rating &amp; joist bay before cutting. Need ductwork &amp; exhaust? <a href="' + esc(hvacHref) + '">2. Furnace, Ducts &amp; Exhaust &rarr;</a>',
-        '<strong>CANDADO ANTES DE CORTAR PLAFÓN:</strong> Ubicación elegida afuera de <strong>Puerta Principal 4</strong> (<code>24" × 36"</code> libres terminadas, descanso común no acondicionado — sin fibra ni dique). No cortar hasta verificar vigas y cortafuego. ¿Ductos y salida lateral? <a href="' + esc(hvacHref) + '">2. Calefactor, Ductos y Salida &rarr;</a>',
-        '<strong>СТОП ДО ПРОВЕРКИ ПОТОЛКА:</strong> Постоянное место люка — снаружи у <strong>входной двери 4</strong> (чистовой просвет <code>24" × 36"</code> над неотапливаемой площадкой — крышка без утеплителя и бортика). Подтвердить огнестойкость и шаг балок до резки. Воздуховоды и выброс: <a href="' + esc(hvacHref) + '">2. Печь и воздуховоды &rarr;</a>'
+        '<strong>Before Cutting Ceiling:</strong> Mark <code>24" × 36"</code> clear opening outside <strong>Front Door 4</strong> and confirm fire-rating &amp; joist bay first. <a href="' + esc(hvacHref) + '">2. Furnace &amp; Ducts &rarr;</a>',
+        '<strong>Antes de Cortar Plafón:</strong> Traza <code>24" × 36"</code> libres afuera de <strong>Puerta 4</strong> y verifica vigas y cortafuego primero. <a href="' + esc(hvacHref) + '">2. Calefactor y Ductos &rarr;</a>',
+        '<strong>До выреза потолка:</strong> Разметьте <code>24" × 36"</code> снаружи у <strong>двери 4</strong> и подтвердите огнестойкость и шаг балок. <a href="' + esc(hvacHref) + '">2. Печь и воздуховоды &rarr;</a>'
       );
     }
 
@@ -571,15 +573,15 @@
       var fCls = (state.ceilingType === "non_rated" && state.joistBay === "27.5") ? "is-pass" : "is-warn";
       var fTxt = state.ceilingType === "fire_rated"
         ? L(
-            'Fire-rated ceiling required: Order a listed fire-rated access door that preserves the full 24" × 36" finished clear opening (do not build the wood kit or use nominal doors that shrink clear passage).',
-            'Plafón cortafuego requerido: Pedir puerta cortafuego listada que conserve las 24" × 36" libres reales (no armar marco de madera ni usar puertas nominales que reduzcan el paso).',
-            'Требуется противопожарный потолок: заказать сертифицированный противопожарный люк с полным чистовым просветом 24" × 36" (не собирать деревянный короб и не брать номинальные люки, заужающие проход).'
+            'Fire-rated ceiling: order a listed fire door keeping a full 24" × 36" clear opening (do not build wood kit).',
+            'Plafón cortafuego: pedir puerta listada que conserve las 24" × 36" libres reales (no armar marco de madera).',
+            'Противопожарный потолок: заказать сертифицированный люк с чистовым просветом 24" × 36" (без деревянного короба).'
           )
         : state.ceilingType === "hold"
           ? L(
-              'Active hold: Photograph the markout outside Front Door 4 and confirm ceiling fire-rating and joist bay width before making any ceiling cut.',
-              'Candado activo: Fotografiar primero el trazo afuera de Puerta 4 y confirmar si el descanso requiere puerta cortafuego y cuánto miden las vigas antes de cortar.',
-              'Активная пауза: сначала сфотографировать разметку снаружи у двери 4 и подтвердить огнестойкость потолка и расстояние между балками до начала резки.'
+              'Active hold: photograph markout outside Front Door 4 and confirm ceiling fire-rating and joist bay before cutting.',
+              'Candado activo: fotografiar el trazo afuera de Puerta 4 y confirmar cortafuego y vigas antes de cortar.',
+              'Пауза: сфотографировать разметку снаружи у двери 4 и подтвердить огнестойкость и шаг балок до резки.'
             )
           : (state.joistBay === "14.5" || state.joistBay === "22.5")
             ? L(
@@ -662,7 +664,7 @@
             '<ul class="u4h-info-list">' +
               "<li>" + m.walkSheets + L(' sheets 4×8 of 23/32" OSB or 3/4" structural plywood for the 24" walkway (' + m.walkFt + ' ft; never 3/8").', ' hojas 4×8 de OSB 23/32" o triplay estructural 3/4" para el pasillo de 24" (' + m.walkFt + ' pies; nunca usar 3/8").', ' лист. 4×8 плиты OSB 23/32" или конструкционной фанеры 3/4" для мостков 24" (' + m.walkFt + ' фут.; фанеру 3/8" не брать).') + "</li>" +
               "<li>" + L('1 additional 4×8 sheet for the level 30" × 30" North service platform and removable hatch lid.', '1 hoja 4×8 adicional para la plataforma nivelada de 30" × 30" (lado Norte) y la tapa removible.', '1 дополнительный лист 4×8 для ровной сервисной площадки 30" × 30" с севера и съёмной крышки люка.') + "</li>" +
-              "<li>" + L("Circuit #16 attic service: 1 permanent switched enclosed LED light near hatch + 1 line-side 120V GFCI outlet within 25 ft, connected with Wago 221 lever connectors (221-412 / 221-413 / 221-415, strip 7/16\" / 11mm).", "Circuito #16 en ático: 1 lámpara LED cerrada con apagador junto a la escotilla + 1 contacto GFCI 120V a ≤ 25 pies, conectados con palancas Wago 221 (221-412 / 221-413 / 221-415, pelar 7/16\").", "Линия #16 чердака: закрытый светильник LED с выключателем у люка + розетка GFCI 120В до 25 футов на рычажных клеммах Wago 221 (221-412 / 221-413 / 221-415).") + "</li>" +
+              "<li>" + L("Circuit #16 attic service: switched enclosed LED light at hatch + 120V GFCI outlet within 25 ft using Wago 221 levers.", "Circuito #16 en ático: lámpara LED cerrada con apagador en escotilla + contacto GFCI 120V a máx. 25 pies con Wago 221.", "Линия #16 чердака: закрытый светильник LED у люка + розетка GFCI 120В до 25 футов на клеммах Wago 221.") + "</li>" +
               "<li>" + L("Keep temporary NW bedroom-closet opening open until both thermostat cable and permanent hatch are finished.", "Mantener abierta la abertura temporal del clóset NO de recámara hasta terminar el cable de termostato y la escotilla.", "Оставить открытым временный проём в потолке шкафа СЗ спальни до завершения протяжки кабеля термостата и монтажа постоянного люка.") + "</li>" +
             "</ul>" +
           "</div>" +
@@ -680,21 +682,21 @@
       var gateItems = [
         {
           id: "markout",
-          tEn: '1. Photograph 24" × 36" clear markout outside Front Door 4 before cutting',
-          tEs: '1. Fotografiar el trazo de 24" × 36" libres afuera de Puerta 4 antes de cortar',
-          tRu: '1. Сфотографировать разметку просвета 24" × 36" снаружи у двери 4 до резки',
-          dEn: "Confirm ladder setup, lid swing, Door 4 swing, and clearance from the landing light fixture.",
-          dEs: "Confirmar posición de escalera, abatimiento de tapa, giro de Puerta 4 y distancia a la lámpara.",
-          dRu: "Проверить установку стремянки, ход крышки, открывание двери 4 и отступ от потолочного светильника."
+          tEn: '1. Photograph 24" × 36" markout outside Front Door 4',
+          tEs: '1. Fotografiar el trazo de 24" × 36" afuera de Puerta 4',
+          tRu: '1. Сфотографировать разметку просвета 24" × 36" снаружи у двери 4',
+          dEn: "Check ladder setup, lid swing, Door 4 swing, and landing light clearance.",
+          dEs: "Confirmar escalera, giro de tapa, giro de Puerta 4 y distancia a la lámpara.",
+          dRu: "Проверить установку стремянки, ход крышки, открывание двери 4 и отступ от светильника."
         },
         {
           id: "fire_joist",
-          tEn: "2. Confirm landing ceiling fire-rating & measure existing joist bay width",
-          tEs: "2. Confirmar clasificación cortafuego del descanso y medir separación entre vigas",
-          tRu: "2. Подтвердить огнестойкость потолка площадки и замерить просвет между балками",
-          dEn: 'Do not cut a 27-1/2" × 39-1/2" wood-kit opening unless non-rated ceiling is confirmed; order a listed 24" × 36" clear fire door if fire-rated.',
-          dEs: 'No cortar 27-1/2" × 39-1/2" sin confirmar plafón no cortafuego; pedir puerta cortafuego listada de 24" × 36" libres si aplica.',
-          dRu: 'Не вырезать 27-1/2" × 39-1/2" без подтверждения неогнестойкого потолка; при противопожарном требовании заказать сертифицированный люк 24" × 36" в свету.'
+          tEn: "2. Confirm ceiling fire-rating & joist bay width",
+          tEs: "2. Confirmar clasificación cortafuego y separación entre vigas",
+          tRu: "2. Подтвердить огнестойкость потолка и просвет между балками",
+          dEn: 'Confirm non-rated ceiling before cutting wood frame, or order a listed fire door.',
+          dEs: 'Confirmar plafón no cortafuego antes de cortar, o pedir puerta cortafuego listada.',
+          dRu: 'Подтвердить неогнестойкий потолок до выреза; иначе заказать противопожарный люк.'
         },
         {
           id: "roof_dry",
@@ -716,12 +718,12 @@
         },
         {
           id: "temp_closet",
-          tEn: "5. Keep temporary NW bedroom-closet ceiling opening OPEN until final sign-off",
-          tEs: "5. Mantener ABIERTA la abertura temporal del clóset NO de recámara hasta el cierre",
-          tRu: "5. Держать ОТКРЫТЫМ временный проём в потолке шкафа СЗ спальни до приёмки",
-          dEn: "Close NW bedroom-closet ceiling only after thermostat wire pull and permanent Door 4 hatch are complete.",
-          dEs: "Cerrar el techo del clóset NO solo cuando estén listos el cable de termostato y la escotilla permanente.",
-          dRu: "Зашивать потолок шкафа СЗ только после протяжки кабеля термостата и сдачи постоянного люка у двери 4."
+          tEn: "5. Keep temporary NW closet ceiling opening OPEN",
+          tEs: "5. Mantener ABIERTA la abertura temporal del clóset NO",
+          tRu: "5. Держать ОТКРЫТЫМ временный проём в потолке шкафа СЗ",
+          dEn: "Close closet ceiling only after thermostat wire pull and Door 4 hatch finish.",
+          dEs: "Cerrar techo del clóset solo al terminar cable de termostato y escotilla Puerta 4.",
+          dRu: "Зашивать потолок шкафа СЗ только после протяжки кабеля термостата и сдачи люка."
         }
       ];
 

@@ -127,10 +127,10 @@
       '<text x="270" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">STEP 1 · DINING SUBPANEL BOX (EATON BRP20L125G · 1:1)</text>' +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
       '<rect x="' + (ox + 12 * S).toFixed(1) + '" y="' + py(78).toFixed(1) + '" width="' + (30 * S).toFixed(1) + '" height="' + (78 * S).toFixed(1) + '" fill="#ecfdf5" stroke="#15803d" stroke-width="1.6" stroke-dasharray="5 3"/>' +
-      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(14).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#166534">NEC 110.26 Clear Working Space (30"W × 36"D × 78"H)</text>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(14).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#166534">30"W × 36"D × 78"H Clear Space</text>' +
       '<rect x="' + (ox + 19.8 * S).toFixed(1) + '" y="' + py(75.5).toFixed(1) + '" width="' + (14.31 * S).toFixed(1) + '" height="' + (21 * S).toFixed(1) + '" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.4"/>' +
       '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(66).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">BRP20L125G</text>' +
-      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(62).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">Center ~65" AFF (&lt;=79" Top)</text>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(50).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="700" fill="#334155">Center 65" AFF (&lt;=79" Top)</text>' +
       '<rect x="312" y="54" width="206" height="240" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>' +
       '<text x="415" y="76" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">SHARED STUD CAVITY CUTAWAY</text>' +
       '<text x="324" y="104" font-size="9" font-weight="700" fill="#0f172a">• Can Depth: 3-7/8" in 4-1/2" studs</text>' +
@@ -172,7 +172,7 @@
   function buildStep3BusbarSvg() {
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 560 270" role="img" aria-label="Step 3 Subpanel Floating Neutral and Ground Bar Separation">' +
       '<rect x="0" y="0" width="560" height="270" fill="#f8fafc" rx="8"/>' +
-      '<text x="280" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">STEP 3 · SUBPANEL FLOATING NEUTRAL vs. BONDED GROUND (CEC 250.24)</text>' +
+      '<text x="280" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">STEP 3 · SUBPANEL FLOATING NEUTRAL vs. BONDED GROUND (Isolated Neutral)</text>' +
       '<rect x="34" y="44" width="234" height="196" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="2.2"/>' +
       '<text x="151" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="#075985">FLOATING NEUTRAL BAR (ISOLATED)</text>' +
       '<text x="48" y="96" font-size="9.2" font-weight="700" fill="#0f172a">• DO NOT install green bonding screw!</text>' +
@@ -197,51 +197,59 @@
         pillEn: "1. Panel Box & Hold",
         pillEs: "1. Caja y Pausa",
         pillRu: "1. Корпус и пауза",
-        badgeEn: "Step 1 of 3 · Panel Enclosure, Clearances & Feeder Hold",
-        badgeEs: "Paso 1 de 3 · Gabinete del Subtablero, Espacios Libres y Pausa",
-        badgeRu: "Шаг 1 из 3 · Корпус щита, габариты и пауза по вводу",
-        titleEn: "Verify Eaton BRP20L125G Mounting, Clear Space & Hold Side Notches",
-        titleEs: "Verifica Montaje Eaton BRP20L125G, Espacio Libre y Pausa en Muescas",
-        titleRu: "Проверьте установку корпуса Eaton BRP20L125G и паузу боковых вводов",
+        badgeEn: "Step 1 of 3 · Panel Box, Clear Space & Feeder Hold",
+        badgeEs: "Paso 1 de 3 · Gabinete, Espacio Libre y Pausa",
+        badgeRu: "Шаг 1 из 3 · Корпус щита и пауза по вводу",
+        titleEn: "Check Subpanel Box Height, Clear Space & Hold Side Notches",
+        titleEs: "Revisa Altura del Subtablero, Espacio Libre y Pausa en Muescas",
+        titleRu: "Проверьте высоту корпуса субщита и паузу боковых вводов",
         svgFn: buildStep1CanSvg,
-        whereEn: "Stand on the Dining Room side of the shared Dining/Kitchen wall (centerline 23-7/8\" North of dining window casing; Kitchen East backside = 13\"–27-1/2\" N of SE).",
-        whereEs: "Párate del lado del Comedor frente al muro compartido con Cocina (eje a 23-7/8\" al Norte de chambrana; respaldo en Cocina = 13\"–27-1/2\" N de SE).",
-        whereRu: "Встаньте со стороны столовой у общей со кухней стены (задняя стенка щита на кухне = 13\"–27-1/2\" от ЮВ).",
-        grab: [
-          t("Panel enclosure on site: Eaton BRP20L125G (125A Main-Lug-Only, 20 full-size spaces) + Eaton BRPX2A20L1F flush cover", "Gabinete en obra: Eaton BRP20L125G (125A zapatas principales, 20 espacios) + tapa al ras BRPX2A20L1F", "Корпус на объекте: Eaton BRP20L125G (125А, 20 мест) + крышка BRPX2A20L1F"),
-          t("NM cable clamps + 1/16\" steel nail plates + Wago 221 lever connectors (221-412 / 221-413 / 221-415, 24–12 AWG 20A UL, strip 7/16\" / 11mm) for any box/attic splices", "Conectores NM + placas de acero 1/16\" + conectores de palanca Wago 221 (221-412 / 221-413 / 221-415, pelar 7/16\" / 11mm)", "Сальники NM + пластины 1/16\" + рычажные клеммы Wago 221 (221-412 / 221-413 / 221-415, зачистка 11 мм)")
+        whereEn: "Stand on the Dining Room side of the shared Dining/Kitchen wall (23-7/8\" North of dining window casing).",
+        whereEs: "Párate del lado del Comedor frente al muro compartido con Cocina (a 23-7/8\" Norte de la ventana).",
+        whereRu: "Встаньте со стороны столовой у общей со кухней стены (23-7/8\" от окна).",
+        grabRows: [
+          {
+            key: t("Subpanel Box & Cover", "Gabinete y Tapa", "Корпус и крышка"),
+            val: t("Eaton BRP20L125G (125A, 20 spaces) + flush cover BRPX2A20L1F", "Eaton BRP20L125G (125A, 20 espacios) + tapa al ras BRPX2A20L1F", "Eaton BRP20L125G (125А, 20 мест) + крышка BRPX2A20L1F"),
+            tag: "20 spaces"
+          },
+          {
+            key: t("Clamps & Riser Plates", "Conectores y Placas", "Сальники и пластины"),
+            val: t("3/8\" cable clamps, 1/16\" steel nail plates & Wago 221 lever nuts", "Conectores 3/8\", placas de acero 1/16\" y palancas Wago 221", "Сальники 3/8\", пластины 1/16\" и клеммы Wago 221"),
+            tag: "1/16\" steel"
+          }
         ],
         actions: [
           {
             id: "p1a",
-            en: "Confirm 30\" wide × 36\" deep × 78\" high unobstructed NEC 110.26 working space in front of the Dining Subpanel.",
-            es: "Confirma espacio libre de trabajo NEC 110.26 de 30\" ancho × 36\" fondo × 78\" alto frente al Subtablero Comedor.",
-            ru: "Проверьте свободную рабочую зону 30\" × 36\" × 78\" перед щитом столовой по нормам NEC 110.26."
+            en: "Confirm 30\" wide × 36\" deep × 78\" high clear working space in front of the Dining Subpanel.",
+            es: "Confirma espacio libre de trabajo de 30\" ancho × 36\" fondo × 78\" alto frente al Subtablero Comedor.",
+            ru: "Проверьте свободную рабочую зону 30\" × 36\" × 78\" перед щитом столовой."
           },
           {
             id: "p1b",
-            en: "Verify top breaker handle sits <= 79\" AFF (CEC 240.24(A)) and zero Dining receptacles sit on the Subpanel wall.",
-            es: "Verifica que la palanca del breaker más alto quede a <= 79\" SNPT y que haya cero contactos en ese muro.",
-            ru: "Убедитесь, что верхний рычаг автомата не выше 79\" AFF и на стене щита нет розеток столовой."
+            en: "Verify the top breaker handle sits no higher than 79\" off the floor and keep outlets off the panel wall.",
+            es: "Verifica que la palanca más alta no pase de 79\" sobre el piso y no pongas contactos en ese muro.",
+            ru: "Убедитесь, что верхний рычаг автомата не выше 79\" от пола и на стене щита нет розеток."
           },
           {
             id: "p1c",
-            en: "Verify the Kitchen East backside (13\"–27-1/2\" N × 53\"–77\" AFF) is taped RED with zero drywall/cabinet screws.",
-            es: "Verifica que el respaldo Este en Cocina (13\"–27-1/2\" N × 53\"–77\" AFF) esté marcado en ROJO sin tornillos.",
-            ru: "Проверьте красную запретную разметку за щитом со стороны кухни (13\"–27-1/2\" × 53\"–77\" AFF)."
+            en: "Verify the Kitchen East backside (13\"–27-1/2\" from SE) is taped RED as a screw-free zone.",
+            es: "Verifica que el respaldo Este en Cocina (13\"–27-1/2\" desde SE) esté marcado en ROJO sin tornillos.",
+            ru: "Проверьте красную запретную разметку за щитом со стороны кухни (13\"–27-1/2\" от ЮВ)."
           },
           {
             id: "p1d",
-            en: "Hold side-entry stud notches and framing closure until NEXT HVAC reconciles the 80A/#4 Cu vs 100A/#3 Cu feeder.",
-            es: "Pausa muescas laterales y cierre del muro hasta conciliar con NEXT HVAC el alimentador 80A/#4 vs 100A/#3 Cu.",
-            ru: "Не делайте боковые вырезы в стойках и не зашивайте стену до согласования сечения ввода с NEXT HVAC."
+            en: "Hold stud side notches and wall closure until the 80A vs 100A main feeder size is confirmed.",
+            es: "Pausa muescas laterales y cierre del muro hasta confirmar el alimentador principal de 80A vs 100A.",
+            ru: "Не делайте боковые вырезы в стойках и не зашивайте стену до сверки фидера 80А/100А."
           }
         ],
-        guardEn: "ACTIVE HOLD: Do NOT cut stud side-entry notches, route cables through the mudded panel back, or close the Dining Subpanel wall before feeder sign-off.",
-        guardEs: "PAUSA ACTIVA: NO cortes muescas laterales en postes, no pases cables por el respaldo ni cierres el muro antes de confirmar el alimentador.",
-        guardRu: "ПАУЗА: Не режьте боковые стойки, не заводите кабели сзади и не закрывайте стену щита до проверки фидера.",
-        checkEn: "Enclosure height, 30\"×36\" working clearance, and Kitchen red zone verified; coiled branch runs staged cleanly.",
-        checkEs: "Altura del gabinete, espacio libre 30\"×36\" y zona roja de Cocina verificados con puntas enrolladas listas.",
+        guardEn: "Do NOT cut stud side notches, bring cables through the panel back, or close the wall before feeder sign-off.",
+        guardEs: "NO cortes muescas laterales, no pases cables por el respaldo ni cierres el muro antes de aprobar el alimentador.",
+        guardRu: "Не режьте стойки, не заводите кабели сзади и не закрывайте стену щита до проверки фидера.",
+        checkEn: "Panel height, 30\"×36\" clear floor space, and Kitchen red zone verified; branch coils staged cleanly.",
+        checkEs: "Altura del gabinete, espacio libre 30\"×36\" y zona roja de Cocina verificados con puntas listas.",
         checkRu: "Высота щита, рабочая зона 30\"×36\" и запретная зона на кухне проверены."
       },
       {
@@ -249,148 +257,179 @@
         pillEn: "2. 20-Space Schedule",
         pillEs: "2. Los 20 Espacios",
         pillRu: "2. Схема 20 мест",
-        badgeEn: "Step 2 of 3 · Rev R9 Option 2 Breaker Map (15 Active + 5 Open Spares)",
-        badgeEs: "Paso 2 de 3 · Mapa de Breakers Rev R9 Opción 2 (15 Activos + 5 Libres)",
-        badgeRu: "Шаг 2 из 3 · Распределение 20 мест (15 рабочих + 5 резервных)",
-        titleEn: "Install Exact Eaton Type BR Breakers in Spaces 1–20 (Zero Double-GFCI)",
-        titleEs: "Coloca Cada Breaker Eaton Tipo BR en los Espacios 1–20 (Cero Doble GFCI)",
-        titleRu: "Установите автоматы Eaton Type BR по местам 1–20 (без двойного УЗО)",
+        badgeEn: "Step 2 of 3 · 20-Space Breaker Map (15 Active + 5 Spares)",
+        badgeEs: "Paso 2 de 3 · Mapa de 20 Espacios (15 Activos + 5 Libres)",
+        badgeRu: "Шаг 2 из 3 · Распределение 20 мест (15 рабочих + 5 резерв)",
+        titleEn: "Snap Breakers Into Spaces 1–20 (Zero Stacked GFCI)",
+        titleEs: "Coloca Cada Breaker en los Espacios 1–20 (Cero Doble GFCI)",
+        titleRu: "Установите автоматы по местам 1–20 (без двойного УЗО)",
         svgFn: buildStep2BusSvg,
-        whereEn: "Tap any space #1–#20 on the panel diagram above to inspect its exact wire gauge, Eaton catalog number, and GFCI/AFCI rule.",
-        whereEs: "Toca cualquier espacio #1–#20 en el diagrama superior para ver su calibre exacto, modelo Eaton y regla GFCI/AFCI.",
-        whereRu: "Нажмите на любое место #1–#20 на схеме выше для просмотра сечения кабеля и марки автомата.",
-        grab: [
-          t("Dual-Function AFCI/GFCI breakers ONLY on 3 spaces: #4 Fridge (20A BRN120A1CS), #7 Range (15A BRN115A1CS), #14 Laundry (20A BRN120A1CS)", "Breakers Doble Función SOLO en 3 espacios: #4 Refri (20A), #7 Estufa (15A) y #14 Lavandería (20A)", "Дифавтоматы АВДТ ТОЛЬКО на 3 линиях: #4 Холодильник, #7 Плита и #14 Прачечная"),
-          t("AFCI-Only breakers on 9 spaces: 20A BRN120AFCS (#1, #2, #3, #5, #10) + 15A BRN115AFCS (#6, #8 + BRLWCS lock, #9, #12 SMOKE-LT via JB-SMOKE-LT)", "Breakers solo AFCI en 9 espacios: 20A BRN120AFCS (#1, #2, #3, #5, #10) + 15A BRN115AFCS (#6, #8 + seguro BRLWCS, #9, #12 SMOKE-LT)", "Автоматы AFCI на 9 линиях: 20А (#1–#3, #5, #10) + 15А (#6, #8 + блокиратор, #9, #12 SMOKE-LT)"),
-          t("Standard 20A BR120 on #13 Bathroom (AFCI-exempt CEC 210.12(B)) + NEXT HVAC supplies #15 & #16 + 5 blank filler plates (#11, #17–#20) if needed", "Estándar 20A BR120 en #13 Baño + NEXT suministra #15 y #16 + 5 espacios de reserva libres (#11, #17–#20)", "Обычный 20А BR120 на #13 Ванная + #15/#16 от NEXT + 5 резервных мест (#11, #17–#20)")
+        whereEn: "Tap any space 1–20 on the panel diagram above to see its wire color, breaker model, and room load.",
+        whereEs: "Toca cualquier espacio 1–20 en el diagrama superior para ver su cable, modelo de breaker y carga.",
+        whereRu: "Нажмите на любое место 1–20 на схеме выше для просмотра кабеля и марки автомата.",
+        grabRows: [
+          {
+            key: t("3 Dual-Function (AFCI + GFCI)", "3 Breakers Doble Función", "3 дифавтомата АВДТ"),
+            val: t("Fridge (#4 · 20A), Gas Range (#7 · 15A) & Laundry (#14 · 20A)", "Refri (#4 · 20A), Estufa (#7 · 15A) y Lavandería (#14 · 20A)", "Холодильник (#4), Плита (#7) и Прачечная (#14)"),
+            tag: "3 spaces"
+          },
+          {
+            key: t("9 AFCI-Only Breakers", "9 Breakers Solo AFCI", "9 автоматов AFCI"),
+            val: t("5× 20A (Counters, DW, Common) + 4× 15A (Disposal, Hood+lock, Lights, Smoke/CO)", "5× 20A (Cubiertas, DW, Común) + 4× 15A (Trit, Campana+seguro, Luces, Humo/CO)", "5× 20А (столешницы, ПММ, комнаты) + 4× 15А (измельч., вытяжка, свет, дым)"),
+            tag: "9 spaces"
+          },
+          {
+            key: t("Bath, HVAC & 5 Open Spares", "Baño, Clima y 5 Reservas", "Ванная, HVAC и 5 резервов"),
+            val: t("Standard 20A on Bathroom (#13) · HVAC supplies #15–#16 · Leave 5 spaces open", "Estándar 20A en Baño (#13) · Clima pone #15–#16 · Deja 5 espacios libres", "Обычный 20А на Ванную (#13) · #15–#16 от HVAC · 5 мест свободны"),
+            tag: "1 + 2 + 5"
+          }
         ],
         actions: [
           {
             id: "p2a",
-            en: "Install Dual-Function AFCI/GFCI breakers ONLY on #4 Fridge, #7 Range, and #14 Laundry where outlets sit behind appliances.",
-            es: "Instala breakers Doble Función AFCI/GFCI ÚNICAMENTE en #4 Refri, #7 Estufa y #14 Lavandería.",
-            ru: "Установите дифавтоматы АВДТ ТОЛЬКО на линии #4 Холодильник, #7 Плита и #14 Прачечная."
+            en: "Snap Dual-Function AFCI/GFCI breakers ONLY into spaces 4 (Fridge), 7 (Range), and 14 (Laundry).",
+            es: "Coloca breakers Doble Función AFCI/GFCI ÚNICAMENTE en espacios 4 (Refri), 7 (Estufa) y 14 (Lavandería).",
+            ru: "Установите дифавтоматы АВДТ ТОЛЬКО на места 4 (Холодильник), 7 (Плита) и 14 (Прачечная)."
           },
           {
             id: "p2b",
-            en: "Install AFCI-only breakers on #1–#3 counters, #5 DW, #6 Disposal, #8 Hood (add BRLWCS lock-off), #9 Lights, #10 Common, and #12 SMOKE-LT (15A BRN115AFCS -> 7th Attic J-Box JB-SMOKE-LT -> ceiling-dropped 14/3 120V Smoke/CO chain).",
-            es: "Instala breakers solo AFCI en #1–#3 cubiertas, #5 DW, #6 Triturador, #8 Campana (seguro BRLWCS), #9 Luces, #10 Comunes y #12 SMOKE-LT (15A BRN115AFCS -> 7a Caja JB-SMOKE-LT -> lazo 14/3 Humo/CO 120V).",
-            ru: "Установите автоматы AFCI на #1–#3, #5, #6, #8 (с блокиратором BRLWCS), #9 и #10."
+            en: "Put AFCI-only breakers on Kitchen counters/DW, Disposal, Hood (add handle lock), Lights, Common, and Smoke/CO.",
+            es: "Coloca breakers solo AFCI en cubiertas/DW, Triturador, Campana (con seguro), Luces, Común y Humo/CO.",
+            ru: "Установите автоматы AFCI на столешницы/ПММ, измельчитель, вытяжку (с замком), свет и датчики дыма."
           },
           {
             id: "p2c",
-            en: "Install standard 20A BR120 on #13 Bathroom (protected at wall by LINE-only V1 & T1 Slim GFCIs).",
-            es: "Instala breaker estándar 20A BR120 en #13 Baño (protegido en muro por contactos GFCI V1 y T1 en LINE).",
-            ru: "Установите стандартный автомат 20А BR120 на #13 Ванная (защита УЗО V1 и T1 на стене)."
+            en: "Put a standard 20A breaker on Bathroom (#13), where GFCI protection sits at the wall outlets.",
+            es: "Coloca un breaker estándar de 20A en Baño (#13), protegido en muro por sus contactos GFCI.",
+            ru: "Установите обычный автомат 20А на Ванную (#13), где УЗО стоит в розетках на стене."
           },
           {
             id: "p2d",
-            en: "Leave spaces #11 and #17–#20 (5 spaces) open as spares (reused original room lights/switches remain on Existing Panel).",
-            es: "Deja libres las 5 reservas #11 y #17–#20 (las luces y apagadores originales quedan en el Panel Existente).",
-            ru: "Оставьте 5 мест #11 и #17–#20 свободными (существующий свет остаётся на старом щите)."
+            en: "Leave the 5 spare spaces open (11 and 17–20); existing room lights stay on the Existing Panel.",
+            es: "Deja libres los 5 espacios de reserva (11 y 17–20); las luces originales siguen en el Panel Existente.",
+            ru: "Оставьте 5 резервных мест (11 и 17–20) свободными; старый свет остаётся на прежнем щите."
           }
         ],
-        guardEn: "ZERO DOUBLE-GFCI: Never put a Dual-Function breaker upstream of a wall GFCI (#1, #2, #3, #5, #6, #13) — stacked GFCIs cause nuisance lockouts.",
-        guardEs: "CERO DOBLE GFCI: Nunca pongas breaker Doble Función donde ya lleva contacto GFCI en muro (#1, #2, #3, #5, #6, #13).",
-        guardRu: "БЕЗ ДВОЙНОГО УЗО: Не ставьте дифавтомат в щите перед розетками со встроенным УЗО (#1–#3, #5, #6, #13).",
-        checkEn: "All 13 Owner Eaton breakers (#1–#10, #12 SMOKE-LT, #13, #14) + BRLWCS lock match Spaces 1–14, #15–#16 reserved for NEXT, 5 spares open.",
-        checkEs: "Los 13 breakers Eaton (#1–#10, #12 SMOKE-LT, #13, #14) + seguro BRLWCS coinciden, #15–#16 para NEXT y 5 reservas libres.",
-        checkRu: "Все 13 автоматов + блокиратор BRLWCS соответствуют схеме, #15–#16 под NEXT, 5 мест в резерве."
+        guardEn: "Never put a Dual-Function breaker on a circuit that already has a wall GFCI — stacked GFCIs cause nuisance trips.",
+        guardEs: "Nunca pongas breaker Doble Función donde ya hay contacto GFCI en muro — dos GFCIs en serie causan disparos falsos.",
+        guardRu: "Не ставьте дифавтомат перед розетками со встроенным УЗО во избежание ложных срабатываний.",
+        checkEn: "All 13 owner breakers + hood lock match the schedule below, spaces 15–16 held for HVAC, and 5 spares open.",
+        checkEs: "Los 13 breakers + seguro de campana coinciden con la tabla, 15–16 para clima y 5 reservas abiertas.",
+        checkRu: "Все 13 автоматов соответствуют таблице ниже, 15–16 под HVAC, 5 мест в резерве."
       },
       {
         num: 3,
         pillEn: "3. Neutral & Landing",
         pillEs: "3. Neutro y Conexión",
         pillRu: "3. Ноль и сборка",
-        badgeEn: "Step 3 of 3 · Subpanel Neutral/Ground Separation, Torque & Directory",
-        badgeEs: "Paso 3 de 3 · Separación Neutro/Tierra, Torque y Directorio",
-        badgeRu: "Шаг 3 из 3 · Разделение нуля и земли, затяжка и маркировка",
-        titleEn: "Keep Neutral Unbonded, Land AFCI Pigtails & Photograph Before Cover",
-        titleEs: "Mantén Neutro Aislado, Conecta Colillas AFCI y Toma Foto Antes de Tapar",
-        titleRu: "Оставьте шину нуля изолированной, подключите выводы AFCI и снимите фото",
+        badgeEn: "Step 3 of 3 · Isolated Neutral, Grounds & Photo Check",
+        badgeEs: "Paso 3 de 3 · Neutro Aislado, Tierras y Foto",
+        badgeRu: "Шаг 3 из 3 · Изолированный ноль, земля и фото",
+        titleEn: "Keep Neutral Floating, Land Pigtails & Snap Open-Panel Photo",
+        titleEs: "Mantén Neutro Flotante, Conecta Colillas y Toma Foto Abierta",
+        titleRu: "Оставьте ноль изолированным, подключите выводы и снимите фото",
         svgFn: buildStep3BusbarSvg,
-        whereEn: "Work at the de-energized Dining Subpanel interior ONLY after C-10 / NEXT feeder termination and inspection release.",
-        whereEs: "Trabaja dentro del Subtablero sin energía SOLO tras conexión del alimentador por NEXT/C-10 y liberación.",
-        whereRu: "Выполняйте сборку обесточенного щита ТОЛЬКО после ввода питающего кабеля подрядчиком NEXT/C-10.",
-        grab: [
-          t("Calibrated torque screwdriver (inch-pounds per Eaton BRP20L125G door chart)", "Destornillador dinamométrico calibrado (libras-pulgada según tabla en puerta Eaton)", "Динамометрическая отвёртка (момент затяжки по таблице Eaton)"),
-          t("Printed 20-space circuit directory card + Eaton BRPX2A20L1F flush cover + knockout filler plates", "Tarjeta impresa del directorio de 20 circuitos + tapa al ras BRPX2A20L1F + tapones ciegos", "Печатная таблица 20 линий + крышка BRPX2A20L1F + заглушки")
+        whereEn: "Work inside the de-energized Dining Subpanel ONLY after the main feeder is landed and inspected.",
+        whereEs: "Trabaja dentro del Subtablero sin energía SOLO después de conectar y aprobar el alimentador principal.",
+        whereRu: "Собирайте обесточенный щит ТОЛЬКО после подключения и проверки вводного кабеля.",
+        grabRows: [
+          {
+            key: t("Torque Screwdriver", "Destornillador de Torque", "Динамометрическая отвёртка"),
+            val: t("Tighten lugs to the inch-pound chart inside the Eaton panel door", "Aprieta terminales según la tabla en libras-pulgada de la puerta Eaton", "Затяжка клемм по таблице момента на дверце Eaton"),
+            tag: "in-lbs"
+          },
+          {
+            key: t("Directory Card & Cover", "Directorio y Tapa", "Опись и крышка"),
+            val: t("Printed 20-space directory label + flush cover + blank filler plates", "Etiqueta impresa de 20 circuitos + tapa al ras + tapones ciegos", "Печатная таблица 20 линий + крышка + заглушки"),
+            tag: "1–20 card"
+          }
         ],
         actions: [
           {
             id: "p3a",
-            en: "Verify the neutral busbar is 100% isolated (floating) from the steel subpanel enclosure — remove/omit green bonding screw.",
-            es: "Verifica que la barra de neutros esté 100% aislada (flotante) del gabinete metálico — sin tornillo verde de unión.",
-            ru: "Убедитесь, что нулевая шина полностью изолирована от стального корпуса субщита (без винта заземления)."
+            en: "Keep the neutral bar 100% isolated (floating) from the metal box — do NOT install the green bonding screw.",
+            es: "Mantén la barra de neutros 100% aislada del gabinete metálico — NO pongas el tornillo verde de unión.",
+            ru: "Оставьте нулевую шину полностью изолированной от корпуса — НЕ вкручивайте зелёный винт."
           },
           {
             id: "p3b",
-            en: "Land bare copper grounds on the bonded ground bar and land only 1 white neutral wire per neutral-bar lug.",
-            es: "Conecta tierras desnudas en la barra de tierra aterrizada y coloca solo 1 cable blanco neutro por tornillo.",
-            ru: "Подключите голые проводники земли на шину PE, а белые нули — строго по одному проводу под винт."
+            en: "Land bare copper grounds on the ground bar, and put only 1 white neutral wire in each neutral-bar hole.",
+            es: "Conecta tierras desnudas en la barra de tierra y pon solo 1 cable blanco neutro por cada orificio.",
+            ru: "Подключите голую землю на шину PE, а белые нули — строго по 1 проводу в гнездо."
           },
           {
             id: "p3c",
-            en: "Land each branch white wire on its AFCI/DF breaker LOAD neutral screw and coil the white pigtail neatly to the neutral bar.",
-            es: "Conecta el blanco de cada circuito al tornillo LOAD neutral de su breaker AFCI/DF y su colilla a la barra de neutros.",
-            ru: "Подключите рабочий ноль линии к клемме LOAD автомата AFCI/DF, а его белый хвостовик — к нулевой шине."
+            en: "Land each circuit's white wire on its AFCI breaker LOAD screw and land the white pigtail on the neutral bar.",
+            es: "Conecta el blanco de cada circuito al tornillo LOAD del breaker AFCI y su colilla a la barra de neutros.",
+            ru: "Подключите белый провод линии к клемме LOAD автомата AFCI, а его хвостовик — к шине нуля."
           },
           {
             id: "p3d",
-            en: "Torque all lugs, attach the typed 1–20 directory inside the door, and snap a sharp open-cover verification photo.",
-            es: "Aprieta terminales con torque, pega el directorio impreso 1–20 en la puerta y toma foto nítida antes de poner la tapa.",
-            ru: "Протяните клеммы по моменту, наклейте опись 1–20 на дверцу и сфотографируйте открытый щит до установки крышки."
+            en: "Torque all lugs, stick the 1–20 directory inside the door, and photograph the open panel before putting on the cover.",
+            es: "Da torque a terminales, pega el directorio 1–20 en la puerta y fotografía el panel abierto antes de tapar.",
+            ru: "Протяните клеммы, наклейте таблицу 1–20 на дверцу и снимите открытый щит до крышки."
           }
         ],
-        guardEn: "CEC 250.24(A)(5) SUBPANEL RULE: Bonding neutral to ground inside a subpanel puts neutral current onto metal framing/piping and trips AFCI/GFCI breakers immediately.",
-        guardEs: "REGLA CEC 250.24(A)(5): Unir neutro con tierra en un subtablero electrifica tuberías y dispara de inmediato los breakers AFCI/GFCI.",
-        guardRu: "ПРАВИЛО СУБЩИТА: Объединение нуля и земли во вторичном щите запрещено и вызывает ложные срабатывания AFCI/УЗО.",
-        checkEn: "Complete: Neutral isolated, grounds bonded, #8 BRLWCS lock installed, directory filled out, and open-panel photo saved.",
-        checkEs: "Completo: Neutro aislado, tierras unidas, seguro #8 BRLWCS puesto, directorio lleno y foto guardada.",
-        checkRu: "Готово: Ноль изолирован, земля на корпусе, блокиратор #8 установлен, опись наклеена, фото сохранено."
+        guardEn: "Never bond neutral to ground inside a subpanel — it puts current on metal pipes and trips AFCI/GFCI breakers immediately.",
+        guardEs: "Jamás unas neutro con tierra en un subtablero — electrifica tuberías y dispara de inmediato los breakers AFCI/GFCI.",
+        guardRu: "Не объединяйте ноль и землю в субщите — это вызывает мгновенное срабатывание автоматов AFCI/УЗО.",
+        checkEn: "Neutral bar isolated, hood breaker lock installed, directory attached, and open-panel photo saved.",
+        checkEs: "Barra de neutros aislada, seguro en campana puesto, directorio pegado y foto abierta guardada.",
+        checkRu: "Ноль изолирован, земля на корпусе, замок #8 стоит, опись наклеена, фото сохранено."
       }
     ];
+  }
+
+  function renderKvRows(rows) {
+    if (!Array.isArray(rows) || !rows.length) return "";
+    return '<div class="u4h-kv-grid">' + rows.map(function (r) {
+      return '<div class="u4h-kv-row' + (r.tag ? "" : " no-tag") + '">' +
+        '<span class="u4h-kv-key">' + esc(r.key) + '</span>' +
+        '<span class="u4h-kv-val">' + esc(r.val) + '</span>' +
+        (r.tag ? '<span class="u4h-cut-pill">' + esc(r.tag) + '</span>' : '') +
+      '</div>';
+    }).join("") + '</div>';
   }
 
   function renderSlotInspector() {
     var sl = SLOTS[state.selSlot - 1] || SLOTS[0];
     var sv = state.lang === "es" ? sl.servesEs : (state.lang === "ru" ? sl.servesRu : sl.servesEn);
-    var html = '<section class="u4h-card" style="margin-top:12px;">' +
-      '<div class="u4h-info-box" style="margin-bottom:12px;border-left:4px solid #0f766e;">' +
+    return '<details class="u4h-card" style="margin-top:12px;padding:10px 14px;">' +
+      '<summary style="cursor:pointer;font-weight:700;color:var(--accent);">📋 ' +
+        esc(t("Selected Space #" + sl.sp + " (" + sl.code + ") & Full 20-Space Breaker Table ▾", "Espacio #" + sl.sp + " (" + sl.code + ") y Tabla Completa de 20 Espacios ▾", "Выбранное место #" + sl.sp + " и полная таблица 20 мест ▾")) +
+      '</summary>' +
+      '<div class="u4h-info-box" style="margin:10px 0 12px;border-left:4px solid #0f766e;">' +
         '<div class="u4h-info-title">Space #' + sl.sp + ' (' + esc(sl.code) + ') · ' + esc(sl.amps) + ' · ' + esc(sl.wire) + ' · ' + esc(sl.sku) + '</div>' +
         '<p style="margin:4px 0 0;">' + esc(sv) + '</p>' +
       '</div>' +
       '<div class="u4b-table-wrap"><table class="u4b-table"><thead><tr>' +
         '<th>#</th><th>' + esc(t("Amps & Wire", "Amps y Cable", "Ток и кабель")) + '</th><th>' + esc(t("Eaton Breaker", "Breaker Eaton", "Автомат Eaton")) + '</th><th>' + esc(t("Circuit Scope", "Circuito", "Назначение")) + '</th>' +
-      '</tr></thead><tbody>';
-    SLOTS.forEach(function (s) {
-      var desc = state.lang === "es" ? s.servesEs : (state.lang === "ru" ? s.servesRu : s.servesEn);
-      html += '<tr data-slot="' + s.sp + '" style="cursor:pointer;' + (s.sp === state.selSlot ? "background:rgba(15,118,110,0.09);" : "") + '">' +
-        '<td><strong>#' + s.sp + '</strong></td><td>' + esc(s.amps + " · " + s.wire) + '</td><td><code>' + esc(s.sku) + '</code></td><td>' + esc(desc) + '</td></tr>';
-    });
-    html += '</tbody></table></div></section>';
-    return html;
+      '</tr></thead><tbody>' +
+      SLOTS.map(function (s) {
+        var desc = state.lang === "es" ? s.servesEs : (state.lang === "ru" ? s.servesRu : s.servesEn);
+        return '<tr data-slot="' + s.sp + '" style="cursor:pointer;' + (s.sp === state.selSlot ? "background:rgba(15,118,110,0.09);" : "") + '">' +
+          '<td><strong>#' + s.sp + '</strong></td><td>' + esc(s.amps + " · " + s.wire) + '</td><td><code>' + esc(s.sku) + '</code></td><td>' + esc(desc) + '</td></tr>';
+      }).join("") +
+      '</tbody></table></div></details>';
   }
 
   function renderSingleStep(st, idx, total) {
     var html = '<section class="u4h-card" data-pbp-card="' + idx + '" style="margin-bottom:14px;">' +
       '<div class="u4h-card-head"><div>' +
-        '<div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#0f766e;margin-bottom:3px;">' + esc(t(st.badgeEn, st.badgeEs, st.badgeRu)) + '</div>' +
+        '<div style="font-size:0.78rem;font-weight:700;color:#0f766e;margin-bottom:3px;">' + esc(t(st.badgeEn, st.badgeEs, st.badgeRu)) + '</div>' +
         '<h2 class="u4h-title">' + bi(st.titleEn, st.titleEs, st.titleRu) + '</h2>' +
       '</div></div>' +
       st.svgFn() +
       '<div class="u4h-info-box" data-crew-slot="where" style="margin-top:12px;border-left:4px solid #15803d;">' +
-        '<div class="u4h-info-title">' + esc(t("Where to Work", "Dónde Trabajar", "Место работы")) + '</div>' +
-        '<div style="margin:4px 0 0;">' + bi(st.whereEn, st.whereEs, st.whereRu) + '</div>' +
+        '<div class="u4h-info-title">' + esc(t("Where to Stand", "Dónde Trabajar", "Место работы")) + '</div>' +
+        '<div style="margin:2px 0 0;">' + bi(st.whereEn, st.whereEs, st.whereRu) + '</div>' +
       '</div>' +
       '<div class="u4h-info-box" data-crew-slot="grab" style="margin-top:10px;border-left:4px solid #0284c7;">' +
-        '<div class="u4h-info-title">' + esc(t("Panel Hardware & Breakers for This Step", "Equipo y Breakers para Este Paso", "Оборудование и автоматы")) + '</div>' +
-        '<ul style="margin:6px 0 0 18px;padding:0;">' +
-          st.grab.map(function (g) { return '<li style="margin-bottom:4px;">' + esc(g) + '</li>'; }).join("") +
-        '</ul>' +
+        '<div class="u4h-info-title">' + esc(t("Parts & Breakers for This Step", "Equipo y Breakers de Este Paso", "Оборудование и автоматы")) + '</div>' +
+        renderKvRows(st.grabRows) +
       '</div>' +
       '<div data-crew-slot="actions" style="margin-top:12px;">' +
-        '<h3 class="u4h-section-title" style="margin:0 0 8px;">' + esc(t("Do in This Exact Order", "Hazlo en Este Orden Exacto", "Выполняйте строго по порядку")) + '</h3>';
+        '<h3 class="u4h-section-title" style="margin:0 0 8px;">' + esc(t("Steps", "Pasos en Orden", "Пошагово")) + '</h3>';
 
     st.actions.forEach(function (a, ai) {
       var done = Boolean(state.checked[a.id]);
@@ -402,10 +441,10 @@
 
     html += '</div>' +
       '<div class="u4h-callout" data-crew-slot="guard" style="margin-top:10px;padding:10px 12px;border-radius:8px;border-left:4px solid #dc2626;background:rgba(220,38,38,0.07);">' +
-        '<strong>' + esc(t("Stop & Mistake Guard:", "Pausa y Regla Crítica:", "Стоп и защита от ошибок:")) + '</strong> ' + bi(st.guardEn, st.guardEs, st.guardRu) +
+        '<strong>' + esc(t("Watch Out:", "Cuidado:", "Внимание:")) + '</strong> ' + bi(st.guardEn, st.guardEs, st.guardRu) +
       '</div>' +
       '<div class="u4h-info-box" data-crew-slot="check" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">' +
-        '<p style="margin:0;flex:1 1 240px;"><strong>' + esc(t("Done Check:", "Verificación:", "Проверка:")) + '</strong> ' + bi(st.checkEn, st.checkEs, st.checkRu) + '</p>';
+        '<p style="margin:0;flex:1 1 240px;"><strong>' + esc(t("Ready for Next Step:", "Listo cuando:", "Готово, когда:")) + '</strong> ' + bi(st.checkEn, st.checkEs, st.checkRu) + '</p>';
 
     if (!state.showAll) {
       html += '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
@@ -423,10 +462,10 @@
     document.documentElement.setAttribute("lang", state.lang);
     var holdEl = document.getElementById("u4hHoldStrip");
     if (holdEl) {
-      holdEl.innerHTML = '<strong>' + esc(t("Dining Subpanel Holds:", "Pausas del Subtablero Comedor:", "Паузы по щиту столовой:")) + '</strong> ' +
-        esc(t("Hold side-entry notches & wall closure until NEXT feeder check (80A/#4 vs 100A/#3) · Keep #10 closed-wall ENT tubes empty before inspection · Floating neutral only.",
-              "Pausa muescas laterales y cierre hasta revisar alimentador NEXT (80A/#4 vs 100A/#3) · Tubo ENT #10 vacío hasta inspección · Neutro flotante aislado.",
-              "Не резать боковые стойки до сверки фидера NEXT · Гофра ENT #10 пустая до инспекции · Нулевая шина изолирована."));
+      holdEl.innerHTML = '<strong>' + esc(t("Subpanel Holds:", "Pausas Subtablero:", "Паузы щита:")) + '</strong> ' +
+        esc(t("Hold side-entry notches & wall closure until feeder check · Keep #10 ENT empty · Keep neutral bar unbonded.",
+              "Pausa muescas laterales y cierre hasta revisar alimentador · Deja #10 ENT vacío · Neutro aislado sin tornillo verde.",
+              "Пауза боковых вводов до сверки фидера · Трубы #10 ENT пустые · Шина нуля изолирована."));
     }
 
     var host = document.getElementById("u4hBody");
@@ -438,10 +477,11 @@
       : "../../wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf";
 
     var top = '<div class="u4h-datum-strip">' +
-      '<span><strong>' + esc(t("Enclosure:", "Gabinete:", "Щит:")) + '</strong> Eaton BRP20L125G (20 Spaces: 15 Active + 5 Spares) · Top handle &lt;= 79" AFF</span>' +
-      '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" title="?live_refresh=1" style="padding:4px 9px;font-size:0.78rem;">↻ Refresh</button><details class="u4h-quiet-opts">' +
+      '<span><strong>' + esc(t("Enclosure:", "Gabinete:", "Щит:")) + '</strong> Eaton BRP20L125G (20 Spaces: 15 Active + 5 Spares) · Top handle max 79" high</span>' +
+      '<details class="u4h-quiet-opts">' +
         '<summary>' + esc(t("Options & Room Plans ▾", "Opciones y Cuartos ▾", "Опции и комнаты ▾")) + '</summary>' +
         '<div class="u4h-quiet-opts-body">' +
+          '<button type="button" id="u4hRefreshBtn" class="u4h-pill" data-u4-refresh="1" title="?live_refresh=1">↻ ' + esc(t("Refresh Live Data", "Actualizar Datos", "Обновить")) + '</button>' +
           '<button type="button" class="u4h-pill' + (state.huddle ? " is-active" : "") + '" data-huddle="1">EN + ES</button>' +
           '<button type="button" class="u4h-pill' + (state.showAll ? " is-active" : "") + '" data-show-all="1">' + esc(state.showAll ? t("1 Step at a Time", "1 Paso a la Vez", "По 1 шагу") : t("Show All 3 Steps", "Ver los 3 Pasos", "Все 3 шага")) + '</button>' +
           '<a class="u4h-btn" href="../kitchen-electrical/index.html" style="text-decoration:none;font-size:0.8rem;">' + esc(t("Kitchen #1–#9 Plan →", "Cocina #1–#9 →", "Кухня #1–#9 →")) + '</a>' +

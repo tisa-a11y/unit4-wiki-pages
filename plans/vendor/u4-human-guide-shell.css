@@ -2307,3 +2307,178 @@ body.u4-mode-blueprint .u4h-print-qr-stamp {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
 }
 /* U4_SLICE_A_MARGINS_TOPBAR_AND_ROOM_DETAILS_END */
+
+
+/* Calm Human-Readable Step Rhythm & Scannable Spec Grids (unit4-kmg) */
+.u4h-datum-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  margin-bottom: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+}
+.u4h-info-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.u4h-info-box .u4h-info-title,
+.u4h-info-title {
+  text-transform: none !important;
+  font-family: var(--body);
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.u4h-info-box ul li {
+  margin-bottom: 6px;
+  line-height: 1.46;
+}
+.u4h-info-box ul li:last-child {
+  margin-bottom: 0;
+}
+.u4h-check-row {
+  font-size: 14.5px;
+  line-height: 1.48;
+}
+
+/* Side-by-Side Wire Group Cards (Yellow 12/2 vs White 14/2) */
+.u4h-wire-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+.u4h-wire-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.u4h-wire-card.is-yellow {
+  border-top: 3px solid #eab308;
+}
+.u4h-wire-card.is-white {
+  border-top: 3px solid #94a3b8;
+}
+.u4h-wire-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+}
+.u4h-wire-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+.u4h-wire-badge.is-yellow {
+  background: #fef08a;
+  color: #713f12;
+  border: 1px solid #eab308;
+}
+.u4h-wire-badge.is-white {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+html[data-theme="dark"] .u4h-wire-badge.is-yellow {
+  background: #42350b;
+  color: #fde047;
+  border-color: #ca8a04;
+}
+html[data-theme="dark"] .u4h-wire-badge.is-white {
+  background: #273136;
+  color: #f1f5f9;
+  border-color: #475569;
+}
+.u4h-wire-sub {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.u4h-circuit-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.u4h-circuit-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.u4h-muted-inline {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.u4h-cut-pill {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Structured 2-Column Key-Value Rows for Parts / Wire Specs */
+.u4h-kv-grid {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+.u4h-kv-row {
+  display: grid;
+  grid-template-columns: minmax(135px, 195px) 1fr auto;
+  gap: 6px 12px;
+  align-items: baseline;
+  padding: 7px 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 13.8px;
+  line-height: 1.42;
+}
+.u4h-kv-row.no-tag {
+  grid-template-columns: minmax(135px, 195px) 1fr;
+}
+.u4h-kv-key {
+  font-weight: 700;
+  color: var(--fg);
+}
+.u4h-kv-val {
+  color: var(--fg);
+  opacity: 0.94;
+}
+@media (max-width: 580px) {
+  .u4h-kv-row,
+  .u4h-kv-row.no-tag {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}

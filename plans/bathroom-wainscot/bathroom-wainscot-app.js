@@ -113,7 +113,7 @@
       '<rect x="' + (bx(bswX) - 11).toFixed(1) + '" y="' + (by(H) - 10).toFixed(1) + '" width="22" height="10" rx="2" fill="#0f766e"/>' +
       '<text x="' + bx(bswX).toFixed(1) + '" y="' + (by(H) - 14).toFixed(1) + '" text-anchor="middle" font-size="8" font-weight="800" fill="#0f766e">BSW 2-Gang (16-5/16" W of SE)</text>' +
       badgeSvg(bx(36), by(73), "28\" OUTWARD DOOR · WEST HINGES / EAST KNOB BESIDE BSW", "#15803d", "#ffffff") +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="' + (svgH - 8) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#475569">Return oversized 20"×32" mirror #6766937 · 1/2" Mold-Guard delivery Dec 7</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="' + (svgH - 8) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#475569">Return oversized 20"×32" mirror oversized mirror · Hang 1/2" Mold-Guard only after photo check</text>' +
     '</svg></div>';
   }
 
@@ -243,261 +243,305 @@
         pillEn: "1. Door & Furring",
         pillEs: "1. Puerta y Tiras",
         pillRu: "1. Дверь и каркас",
-        badgeEn: "Step 1 of 5 · Carpentry Prep · 28\" Outward Door, J-01 Furring, Window & Blocking",
-        badgeEs: "Paso 1 de 5 · Preparación · Puerta 28\" Afuera, Engrosado J-01, Ventana y Refuerzos",
-        badgeRu: "Шаг 1 из 5 · Подготовка · Дверь 28\" наружу, обрешётка J-01, окно и закладные",
-        titleEn: "Frame 28\" Outward Door, Fur East Wall 1-5/8\" (12\"->10\" WC) & Set Solid Pine Casing",
-        titleEs: "Enmarca Puerta 28\" Afuera, Engrosa Muro Este 1-5/8\" (12\"->10\") y Pon Marco de Pino",
-        titleRu: "Соберите проём 28\" наружу, обрешётку J-01 (1-5/8\" под унитаз 10\") и сосновый наличник",
+        badgeEn: "Step 1 of 5 · Open-Wall Carpentry Prep",
+        badgeEs: "Paso 1 de 5 · Preparación en Muro Abierto",
+        badgeRu: "Шаг 1 из 5 · Подготовка каркаса",
+        titleEn: "Frame 28\" Outward Door, Fur East Wall 1-5/8\" & Set Pine Window Trim",
+        titleEs: "Enmarca Puerta 28\" Afuera, Engrosa Muro Este 1-5/8\" y Marco de Pino",
+        titleRu: "Проём двери 28\" наружу, обрешётка 1-5/8\" и сосновый наличник окна",
         svgFn: buildStep1PrepSvg,
-        whereEn: "Work clockwise around open Bathroom framing: South door wall -> East toilet wall -> West vanity & window wall.",
-        whereEs: "Trabaja en muros abiertos: Muro Sur de puerta -> Muro Este de inodoro -> Muro Oeste de lavabo y ventana.",
-        whereRu: "Работайте по открытому каркасу: южная стена двери -> восточная стена унитаза -> западная стена.",
-        grab: [
-          t("Framing & J-01 furring: 2×4 studs for 28\" outward door + 1-5/8\" furring strips on East dry wall (35\"->82-1/8\" S)", " Madera y tiras J-01: Postes 2×4 para puerta abatible de 28\" + tiras de 1-5/8\" en zona seca Este (35\"->82-1/8\" S)", "Брус 2×4 под дверь 28\" + рейки обрешётки 1-5/8\" на восточной сухой стене"),
-          t("Window & Blocking: Frosted tub window + solid primed pine 1×6 (5-1/4\") casing & 43\" sill + 2×6 blocking for 16\"×24\" B19 (W117828521)", "Ventana y refuerzos: Ventana esmerilada + marco de pino sólido 1×6 y repisa 43\" + refuerzos 2×6 para botiquín 16\"×24\" B19", "Матовое окно + цельный сосновый наличник 1×6 и подоконник 43\" + закладные 2×6 под шкаф B19"),
-          t("Drywall note: 2 sheets 1/2\" Mold-Guard (#313288) rescheduled to Dec 7 curbside delivery — hang only after open-wall photo check", "Nota tablaroca: 2 hojas 1/2\" Mold-Guard (#313288) reprogramadas al 7 dic — colocar solo tras aprobar fotos abiertas", "Влагостойкий ГКЛ 1/2\" Mold-Guard (поставка 7 дек.) — монтировать только после фотоконтроля")
+        whereEn: "Work clockwise on open framing: South door wall, East toilet wall, then West sink wall.",
+        whereEs: "Avanza en muros abiertos: Muro Sur de puerta, Muro Este de inodoro y Muro Oeste de lavabo.",
+        whereRu: "Работайте по каркасу: южная стена двери, восточная стена унитаза, затем западная стена.",
+        grabRows: [
+          {
+            key: t("Door & East Furring", "Puerta y Tiras Este", "Дверь и обрешётка"),
+            val: t("2×4 framing for 28\" outward door + 1-5/8\" furring on East dry wall", "Postes 2×4 para puerta 28\" + tiras 1-5/8\" en muro seco Este", "Брус 2×4 под дверь 28\" + рейки 1-5/8\" на восточной стене"),
+            tag: "1-5/8\" furring"
+          },
+          {
+            key: t("Window & Wood Backing", "Ventana y Refuerzos", "Окно и закладные"),
+            val: t("Frosted window + solid pine 1×6 trim (43\" sill) + 2×6 cabinet blocking", "Ventana esmerilada + marco pino 1×6 (repisa 43\") + refuerzos 2×6", "Матовое окно + сосновый наличник 1×6 + брус 2×6 под шкаф"),
+            tag: "Solid pine"
+          },
+          {
+            key: t("1/2\" Mold-Guard Drywall", "Tablaroca 1/2\" Mold-Guard", "ГКЛ 1/2\" Mold-Guard"),
+            val: t("Hang 2 sheets ONLY after open-wall framing and wire photos pass", "Cuelga 2 hojas SOLO después de aprobar fotos de bastidor y cables", "Монтировать 2 листа ТОЛЬКО после проверки фото открытых стен"),
+            tag: "2 sheets"
+          }
         ],
         actions: [
           {
             id: "w1a",
-            en: "Frame solid South stud wall for a 28\" × 1-3/8\" outward hallway door with West hinges (right) and East knob (left) beside BSW @ 16-5/16\" from SE.",
-            es: "Enmarcar muro Sur para puerta de 28\" × 1-3/8\" abatible al pasillo con bisagras al Oeste y perilla al Este junto a BSW (16-5/16\" de SE).",
-            ru: "Соберите южную перегородку под дверь 28\" наружу (петли справа на Западе, ручка слева на Востоке рядом с BSW)."
+            en: "Frame South wall for a 28\" outward door (West hinges, East knob beside BSW).",
+            es: "Enmarca muro Sur para puerta abatible de 28\" (bisagras Oeste, perilla Este junto a BSW).",
+            ru: "Соберите проём под дверь 28\" наружу (петли на Западе, ручка на Востоке у BSW)."
           },
           {
             id: "w1b",
-            en: "Install J-01 1-5/8\" furring on the East dry wall: reduces existing ~12\" rough-in to ~10-3/8\" rough / 10\" finished for DeerValley 10\" WC.",
-            es: "Instala tiras J-01 de 1-5/8\" en muro seco Este: reduce descarga de ~12\" a ~10-3/8\" rústico / 10\" terminado para WC de 10\".",
-            ru: "Набейте рейки J-01 (1-5/8\") на восточную стену: выпуск ~12\" уменьшится до ~10-3/8\" (10\" от чистовой стены под унитаз 10\")."
+            en: "Fur East dry wall out 1-5/8\" so the toilet drain lands at 10\" finished.",
+            es: "Engrosa 1-5/8\" el muro seco Este para dejar el drenaje a 10\" terminados.",
+            ru: "Набейте обрешётку 1-5/8\" на восточную стену под выпуск унитаза 10\"."
           },
           {
             id: "w1c",
-            en: "Install frosted window with solid primed pine 1×6 casing and 43\" sill tied into wet-zone waterproofing (zero MDF).",
-            es: "Instala ventana esmerilada con marco de pino sólido 1×6 y repisa a 43\" integrada a la impermeabilización (cero MDF).",
-            ru: "Установите матовое окно с цельным сосновым наличником 1×6 и подоконником 43\" с примыканием гидроизоляции."
+            en: "Install frosted window with solid primed pine 1×6 trim and 43\" sill (zero MDF).",
+            es: "Instala ventana esmerilada con marco de pino sólido 1×6 y repisa 43\" (cero MDF).",
+            ru: "Установите матовое окно с сосновым наличником 1×6 и подоконником 43\" (без МДФ)."
           },
           {
             id: "w1d",
-            en: "Install 2×6 blocking for 16\"×24\" surface mirror B19 (50\"–74\" AFF; set aside #6766937 for return), pedestal sink, and glass screen.",
-            es: "Instala refuerzos 2×6 para botiquín sobrepuesto B19 de 16\"×24\" (50\"–74\"; apartar #6766937 para devolución), lavabo y mampara.",
-            ru: "Закрепите закладные 2×6 под шкаф B19 16\"×24\" (50\"–74\" AFF; #6766937 на возврат), раковину и экран ванны."
+            en: "Add 2×6 wood blocking for mirror cabinet B19 (50\"–74\"), pedestal sink, and tub glass.",
+            es: "Coloca refuerzos 2×6 para botiquín B19 (50\"–74\"), lavabo de pedestal y mampara.",
+            ru: "Установите закладные 2×6 под шкаф B19 (50\"–74\"), раковину и стекло ванны."
           }
         ],
-        guardEn: "MATH CHECK ON J-01: Furring the East wall 1-5/8\" into the room REDUCES drain-to-wall distance (~12\" existing - 1-5/8\" furring - 1/2\" drywall = ~10\" finished rough-in for DV-1F52636R).",
-        guardEs: "CÁLCULO J-01: Engrosar 1-5/8\" el muro Este REDUCE la distancia al drenaje (~12\" actual -> ~10-3/8\" al bastidor / 10\" al muro terminado para WC de 10\").",
-        guardRu: "РАСЧЁТ J-01: Обрешётка 1-5/8\" УМЕНЬШАЕТ расстояние от стены до центра фановой трубы (~12\" -> 10\" в чистоте).",
-        checkEn: "Framing, J-01 10\" WC furring, 1×6 pine window casing, and all 2×6 blocking photographed before 1/2\" Mold-Guard closes cavities.",
-        checkEs: "Marco de puerta, engrosado J-01 a 10\", marco de pino 1×6 y refuerzos 2×6 fotografiados antes de cerrar con yeso 1/2\".",
-        checkRu: "Проём двери, обрешётка J-01, сосновый наличник 1×6 и закладные сфотографированы до зашивки ГКЛ."
+        guardEn: "Furring East wall 1-5/8\" brings the 12\" drain to 10\" finished after 1/2\" drywall.",
+        guardEs: "Engrosar 1-5/8\" el muro Este lleva el drenaje de 12\" a 10\" terminados con el yeso.",
+        guardRu: "Обрешётка 1-5/8\" выводит трубу 12\" на чистовой размер 10\" после монтажа ГКЛ.",
+        checkEn: "Door framing, East furring, pine window trim, and blocking photographed before drywall.",
+        checkEs: "Marco de puerta, engrosado Este, ventana y refuerzos fotografiados antes del yeso.",
+        checkRu: "Проём двери, обрешётка, окно и закладные сняты на фото до монтажа ГКЛ."
       },
       {
         num: 2,
         pillEn: "2. Tape & 18 Sticks",
         pillEs: "2. Cinta y 18 Tiras",
         pillRu: "2. Замер и 18 реек",
-        badgeEn: "Step 2 of 5 · Blue-Tape Span Check & At the Saw (18 Sticks × 96\")",
-        badgeEs: "Paso 2 de 5 · Trazo con Cinta Azul y Corte de 18 Tiras de 96\"",
-        badgeRu: "Шаг 2 из 5 · Разметка лентой и раскрой 18 реек по 96\"",
-        titleEn: "Verify 3 Clear Wall Spans First, Cut 18 Sticks & 2-Coat Oil/Shellac Prime All Ends",
-        titleEs: "Verifica los 3 Claros Reales, Corta las 18 Tiras y Sella Cantos con 2 Manos de Primer",
-        titleRu: "Проверьте 3 пролёта лентой, нарежьте 18 реек и загрунтуйте торцы в 2 слоя",
+        badgeEn: "Step 2 of 5 · Blue-Tape Layout & Saw Prep",
+        badgeEs: "Paso 2 de 5 · Trazo con Cinta y Cortes",
+        badgeRu: "Шаг 2 из 5 · Разметка и раскрой 18 реек",
+        titleEn: "Tape-Check All 3 Wall Spans, Cut 18 Sticks & Prime Cut Ends",
+        titleEs: "Mide los 3 Claros con Cinta, Corta 18 Tiras y Sella Cortes",
+        titleRu: "Проверьте 3 пролёта, нарежьте 18 реек и загрунтуйте спилы",
         svgFn: buildStep2StackAndSawSvg,
-        whereEn: "Measure clear drywall spans between casings/bullnose stops first (West ~45-1/2\", East ~47-1/8\", South East pier ~24-1/4\"–25-1/4\" net clear after 5-1/4\" 1×6 door casing & 2-1/8\" J-01 furring on 32-5/8\" rough pier), then cut at the miter saw.",
-        whereEs: "Mide primero los claros reales sobre yeso (Oeste ~45-1/2\", Este ~47-1/8\", mocheta Sur ~24-1/4\"–25-1/4\" libre real tras descontar marco 1×6 y engrosado J-01) y luego corta en ingletadora.",
-        whereRu: "Сначала замерьте чистые пролёты (Запад ~45-1/2\", Восток ~47-1/8\", Юг ~24-1/4\"–25-1/4\" в свету после наличника 1×6 и обрешётки J-01).",
-        grab: [
-          t("18× 96\" solid primed pine / PVC sticks: 1×8 base (7-1/8\" net), 1×3 stiles (2-1/2\" × 29-1/4\"), 1×6 top rail + ripped 3/4\"×1-1/2\" cap nose + cove & panel bead", "18× tiras sólidas de 96\": rodapié 1×8 (7-1/8\" neto), 11 verticales 1×3 (29-1/4\"), riel 1×6 + tapa 3/4\"×1-1/2\" + moldura cóncava y junquillo", "18× цельных реек по 96\": база 1×8, 11 стоек 1×3 (по 29-1/4\"), верхняя царга 1×6 + карниз 3/4\"×1-1/2\" и багет"),
-          t("Primer: Zinsser BIN shellac or oil-based wood primer + foam brush (seal EVERY cut end with 2 coats before nailing!)", "Sellador: Primer base aceite o goma laca Zinsser BIN (¡2 manos en CADA corte antes de clavar!)", "Грунт: Шеллачный Zinsser BIN или масляный грунт (2 слоя на КАЖДЫЙ спил до монтажа!)")
+        whereEn: "Measure clear drywall spans first (West ~45-1/2\", East ~47-1/8\", South pier ~24-3/4\"), then cut.",
+        whereEs: "Mide primero los claros reales sobre yeso (Oeste ~45-1/2\", Este ~47-1/8\", Sur ~24-3/4\") y luego corta.",
+        whereRu: "Сначала замерьте чистые пролёты по ГКЛ (Запад, Восток, Юг), затем пилите.",
+        grabRows: [
+          {
+            key: t("18 Primed 96\" Trim Sticks", "18 Tiras de 96\"", "18 реек по 96\""),
+            val: t("1×8 base · 11× stiles at 29-1/4\" (1×3) · 1×6 top rail · cap & bead", "Rodapié 1×8 · 11× verticales 29-1/4\" (1×3) · riel 1×6 · tapa y junquillo", "База 1×8 · 11 стоек 29-1/4\" (1×3) · царга 1×6 · карниз и багет"),
+            tag: "18 sticks"
+          },
+          {
+            key: t("Cut-End Sealer", "Sellador de Cortes", "Грунт торцов"),
+            val: t("Oil or shellac primer — brush 2 coats on every cut end before nailing", "Primer de aceite o goma laca — 2 manos en cada corte antes de clavar", "Масляный или шеллачный грунт — 2 слоя на каждый спил до монтажа"),
+            tag: "2 coats"
+          }
         ],
         actions: [
           {
             id: "w2a",
-            en: "Measure actual clear spans on West, East, and South East pier (between SE J-01 corner & East 1×6 door casing; center BSW @ 48\" AFF on East pier) and lay out blue-tape stile marks before cutting.",
-            es: "Mide los claros reales en Oeste, Este y mocheta Este Sur (entre esquina SE J-01 y marco 1×6 de puerta; centra BSW a 48\" en la mocheta) y traza con cinta azul antes de cortar.",
-            ru: "Замерьте чистые пролёты на Западе, Востоке и восточном простенке Юга (между ЮВ углом J-01 и наличником двери 1×6; BSW по центру простенка на 48\") до резки."
+            en: "Tape-measure clear spans on West, East, and South pier, then mark stile spots with blue tape.",
+            es: "Mide los claros en Oeste, Este y mocheta Sur, y marca los verticales con cinta azul.",
+            ru: "Замерьте пролёты на Западе, Востоке и Юге и разметьте стойки малярной лентой."
           },
           {
             id: "w2b",
-            en: "Verify the 43\" top cap laser line aligns dead-even with the West 43\" window sill and clears V1 & BSW (48\" AFF).",
-            es: "Verifica con láser que el remate superior de 43\" alinee exacto con la repisa de ventana (43\") y libre V1 y BSW (48\").",
-            ru: "Проверьте лазером совпадение верхнего карниза 43\" с подоконником 43\" и зазор до V1 и BSW (48\")."
+            en: "Shoot a 43\" laser line to confirm top cap aligns with window sill below 48\" boxes.",
+            es: "Traza láser a 43\" confirmando que la tapa alinee con la ventana bajo las cajas de 48\".",
+            ru: "Проверьте лазером уровень 43\" вровень с подоконником и ниже коробок 48\"."
           },
           {
             id: "w2c",
-            en: "Cut the 11 vertical 1×3 stiles at 29-1/4\" each (4 W + 4 E + 3 S; 3 × 29-1/4\" = 87-3/4\" <= 96\" stick!) plus wall-matched 1×8 base, 1×6 top rails, and ripped 3/4\"×1-1/2\" caps.",
-            es: "Corta los 11 verticales 1×3 a 29-1/4\" c/u (4 O + 4 E + 3 S; 3 × 29-1/4\" = 87-3/4\" <= tira de 96\") más los tramos medidos de base 1×8, riel 1×6 y tapa 3/4\"×1-1/2\".",
-            ru: "Нарежьте 11 вертикальных стоек 1×3 по 29-1/4\" (4 З + 4 В + 3 Ю; 3 × 29-1/4\" = 87-3/4\" <= рейки 96\"), базы 1×8, царги 1×6 и карнизы."
+            en: "Cut all 11 vertical 1×3 stiles at 29-1/4\" (4 West, 4 East, 3 South) plus rails and caps.",
+            es: "Corta los 11 verticales 1×3 a 29-1/4\" (4 Oeste, 4 Este, 3 Sur) más rieles y tapas.",
+            ru: "Нарежьте 11 стоек 1×3 по 29-1/4\" (4 З, 4 В, 3 Ю), а также базы и карнизы."
           },
           {
             id: "w2d",
-            en: "Seal every cut end and back bottom edge with 2 full coats of oil or shellac primer and let dry before nailing.",
-            es: "Sella cada corte y canto inferior trasero con 2 manos completas de primer de aceite o goma laca antes de clavar.",
-            ru: "Покройте все торцы и нижние кромки 2 слоями шеллачного или масляного грунта до начала монтажа."
+            en: "Brush 2 coats of oil or shellac primer onto every cut end and bottom edge before nailing.",
+            es: "Aplica 2 manos de primer de aceite o goma laca en cada corte y canto inferior.",
+            ru: "Нанесите 2 слоя грунта на все торцы и нижние кромки до монтажа."
           }
         ],
-        guardEn: "NEVER CUT BEFORE BLUE-TAPE CHECK (ZERO MDF IN WET WINDOW CASING; SEAL ALL 6 SIDES ON DRY WAINSCOT): Cut South pier sticks to the measured clear span between SE corner and East 1×6 door casing (~24-1/4\"–25-1/4\" net), and seal every saw cut with 2 coats of oil/shellac primer.",
-        guardEs: "PROHIBIDO CORTAR SIN TRAZO EN SITIO (CERO MDF EN MARCO DE VENTANA HÚMEDA; SELLA 6 CARAS EN LAMBRÍN SECO): Corta el tramo Sur al claro real medido entre esquina SE y marco 1×6 (~24-1/4\"–25-1/4\"), y sella cada corte con 2 manos de primer.",
-        guardRu: "НЕ РЕЖЬТЕ ДО РАЗМЕТКИ НА СТЕНЕ (БЕЗ МДФ НА ОКНЕ МОКРОЙ ЗОНЫ; ГРУНТОВАТЬ ВСЕ 6 СТОРОН ПАНЕЛЕЙ): Режьте южный простенок по фактическому пролёту между ЮВ углом и наличником (~24-1/4\"–25-1/4\") и грунтуйте спилы в 2 слоя.",
-        checkEn: "All 3 clear spans verified on site and all 18-stick pieces (incl. 11 × 29-1/4\" stiles) cut and 2-coat end-sealed.",
-        checkEs: "Los 3 claros verificados en obra y todas las piezas de las 18 tiras (incl. 11 verticales de 29-1/4\") cortadas y selladas.",
-        checkRu: "Все 3 пролёта сверены, все детали из 18 реек (вкл. 11 стоек по 29-1/4\") нарезаны и загрунтованы."
+        guardEn: "Measure net South pier span after 1×6 door trim is up before cutting South rails; zero MDF near tub window.",
+        guardEs: "Mide el claro real Sur con el marco 1×6 ya puesto antes de cortar; cero MDF en ventana.",
+        guardRu: "Замеряйте пролёт Юга после установки наличника двери; никакого МДФ у окна ванны.",
+        checkEn: "All 3 spans blue-taped and all 18-stick pieces cut and sealed with 2 primer coats.",
+        checkEs: "Los 3 claros marcados y todas las piezas cortadas y selladas con 2 manos.",
+        checkRu: "Все 3 пролёта размечены, детали нарезаны и загрунтованы в 2 слоя."
       },
       {
         num: 3,
         pillEn: "3. West Wall (3 Bays)",
         pillEs: "3. Muro Oeste (3)",
         pillRu: "3. Запад (3 секции)",
-        badgeEn: "Step 3 of 5 · Face West Sink Wall (45-1/2\" · 3 Equal Bays · ← S | N →)",
-        badgeEs: "Paso 3 de 5 · De Frente al Muro Oeste de Lavabo (45-1/2\" · 3 Paneles · ← S | N →)",
-        badgeRu: "Шаг 3 из 5 · Лицом к западной стене раковины (45-1/2\" · 3 секции · ← Ю | С →)",
-        titleEn: "West Sink Wall — Set 3-Bay 43\" Wainscot on 1/8\" Shims (CL = 22-3/4\")",
-        titleEs: "Muro Oeste — Instala Lambrín de 3 Bahías a 43\" sobre Calzas de 1/8\"",
-        titleRu: "Западная стена раковины — Монтаж 3-секционных панелей 43\" на клиньях 1/8\"",
+        badgeEn: "Step 3 of 5 · West Sink Wall (45-1/2\" · 3 Bays)",
+        badgeEs: "Paso 3 de 5 · Muro Oeste (45-1/2\" · 3 Bahías)",
+        badgeRu: "Шаг 3 из 5 · Западная стена (45-1/2\" · 3 секции)",
+        titleEn: "Install West Wall 3-Bay Wainscot on 1/8\" Shims",
+        titleEs: "Instala Lambrín de 3 Bahías en Muro Oeste sobre Calzas 1/8\"",
+        titleRu: "Смонтируйте 3 секции панелей на Западе на клиньях 1/8\"",
         svgFn: buildStep3WestWainscotSvg,
-        whereEn: "Stand facing WEST (Left = SW door casing 0\", Right = 35\" wet-zone bullnose stop at 45-1/2\"). Hook tape 0\" against the SW door casing.",
-        whereEs: "Párate mirando al OESTE (Izquierda = chambrana puerta SO 0\", Derecha = tope boleado 35\" a 45-1/2\"). Engancha 0\" en la chambrana SO.",
-        whereRu: "Встаньте лицом на ЗАПАД (слева — наличник двери 0\", справа — край плитки на 45-1/2\").",
-        grab: [
-          t("West pieces: 45-1/2\" 1×8 base + 4× 29-1/4\" 1×3 stiles + 45-1/2\" 1×6 top rail + 45-1/2\" 3/4\"×1-1/2\" cap & cove", "Piezas Oeste: Base 1×8 (45-1/2\") + 4× verticales 1×3 (29-1/4\") + riel 1×6 (45-1/2\") + tapa 3/4\"×1-1/2\" y moldura", "Детали Запада: база 1×8 (45-1/2\"), 4 стойки 1×3 (по 29-1/4\"), царга 1×6 и карниз"),
-          t("1/8\" composite floor shims + 18-ga stainless brad nails + construction adhesive", "Calzas plásticas de 1/8\" en piso + clavos inoxidables cal. 18 + adhesivo de montaje", "Пластиковые подкладки 1/8\" на пол + нержавеющие шпильки 18-ga + клей")
+        whereEn: "Face WEST (Left = SW door casing 0\", Right = 35\" tile stop at 45-1/2\"). Centerline is 22-3/4\".",
+        whereEs: "Mira al OESTE (Izquierda = marco SO 0\", Derecha = tope azulejo a 45-1/2\"). El eje es 22-3/4\".",
+        whereRu: "Лицом на ЗАПАД (слева — наличник 0\", справа — край плитки 45-1/2\"). Ось — 22-3/4\".",
+        grabRows: [
+          {
+            key: t("West Wall Trim Set", "Juego Muro Oeste", "Комплект Запада"),
+            val: t("1×8 base · 4× 29-1/4\" stiles · 1×6 top rail · cap & panel bead", "Base 1×8 · 4× verticales 29-1/4\" · riel 1×6 · tapa y junquillo", "База 1×8 · 4 стойки 29-1/4\" · царга 1×6 · карниз и багет"),
+            tag: "45-1/2\""
+          },
+          {
+            key: t("Shims & Fasteners", "Calzas y Clavos", "Клинья и крепёж"),
+            val: t("1/8\" plastic floor shims, 18-ga stainless brads & panel adhesive", "Calzas plásticas 1/8\", clavos inox cal. 18 y adhesivo", "Пластиковые клинья 1/8\", нержавеющие шпильки 18-ga и клей"),
+            tag: "18-ga inox"
+          }
         ],
         actions: [
           {
             id: "w3a",
-            en: "Install the 45-1/2\" 1×8 base board resting on 1/8\" shims above the porcelain floor tile (top datum at 7-1/4\" AFF).",
-            es: "Instala el rodapié 1×8 de 45-1/2\" apoyado sobre calzas de 1/8\" encima del porcelanato (canto superior a 7-1/4\" SNPT).",
-            ru: "Установите нижнюю базу 1×8 (45-1/2\") на подкладки 1/8\" поверх керамогранита (верх на 7-1/4\" AFF)."
+            en: "Set the 45-1/2\" 1×8 base on 1/8\" shims above floor tile (top at 7-1/4\").",
+            es: "Coloca la base 1×8 de 45-1/2\" sobre calzas de 1/8\" encima del piso (arriba a 7-1/4\").",
+            ru: "Установите базу 1×8 (45-1/2\") на клинья 1/8\" над плиткой пола."
           },
           {
             id: "w3b",
-            en: "Install the 1×6 top rail (36-1/2\"–42-1/4\") and 3/4\"×1-1/2\" cap nose dead-level so the top sits at 43\" AFF flush with the window sill.",
-            es: "Instala el riel superior 1×6 (36-1/2\"–42-1/4\") y la tapa 3/4\"×1-1/2\" a nivel cerrando en 43\" SNPT al paño de la repisa.",
-            ru: "Закрепите верхнюю царгу 1×6 (36-1/2\"–42-1/4\") и карниз по уровню на 43\" AFF вровень с подоконником."
+            en: "Level the 1×6 top rail and cap nose so top finishes at 43\" flush with window sill.",
+            es: "Nivela el riel 1×6 y la tapa cerrando en 43\" al ras de la repisa de ventana.",
+            ru: "Выставьте царгу 1×6 и карниз на 43\" вровень с подоконником."
           },
           {
             id: "w3c",
-            en: "Mark stile edges left-to-right (0\"–2.5\" | 14.33\"–16.83\" | 28.67\"–31.17\" | 43.0\"–45.5\") so the center bay centers on 22-3/4\".",
-            es: "Marca los 4 verticales de izq a der (0\"–2.5\" | 14.33\"–16.83\" | 28.67\"–31.17\" | 43.0\"–45.5\") centrados en 22-3/4\".",
-            ru: "Разметьте 4 стойки слева направо (0\" | 14,33\" | 28,67\" | 43,0\") симметрично оси раковины 22-3/4\"."
+            en: "Mark 4 stile positions (0\" · 14.3\" · 28.7\" · 43.0\") centered on 22-3/4\".",
+            es: "Marca los 4 verticales (0\" · 14.3\" · 28.7\" · 43.0\") centrados en 22-3/4\".",
+            ru: "Разметьте 4 стойки (0\" · 14,3\" · 28,7\" · 43,0\") по оси 22-3/4\"."
           },
           {
             id: "w3d",
-            en: "Fasten all 4 plumb 29-1/4\" 1×3 stiles + mitered panel bead frames tight between base and top rail with stainless brads.",
-            es: "Asegura los 4 verticales 1×3 de 29-1/4\" + junquillos a plomo entre rodapié y riel superior con clavos inoxidables.",
-            ru: "Закрепите все 4 стойки 1×3 (29-1/4\") и рамки багета строго вертикально между базой и верхней царгой."
+            en: "Nail all 4 plumb 29-1/4\" stiles and mitered beads with 18-ga stainless brads.",
+            es: "Clava los 4 verticales de 29-1/4\" y junquillos a plomo con clavos inox cal. 18.",
+            ru: "Закрепите 4 стойки 29-1/4\" и рамки багета нержавеющими шпильками."
           }
         ],
-        guardEn: "Keep the 1/8\" shim gap under the 1×8 base so wood never wicks standing floor water, and verify pedestal sink supply/drain stubs fall cleanly inside the center bay.",
-        guardEs: "Respeta la separación de 1/8\" bajo el rodapié 1×8 contra humedad del piso y verifica que las tomas del lavabo queden centradas en la bahía central.",
-        guardRu: "Сохраняйте зазор 1/8\" от пола под базой 1×8 и проверьте попадание выводов раковины в центральную секцию.",
-        checkEn: "West Sink Wall Done: 3 equal portrait bays plumb, centered on 22-3/4\", and capped at 43\" AFF.",
-        checkEs: "Muro Oeste Listo: 3 paneles iguales a plomo, centrados en 22-3/4\" y rematados a 43\" SNPT.",
-        checkRu: "Западная стена готова: 3 равные секции по уровню, центр 22-3/4\", верх 43\" AFF."
+        guardEn: "Keep the 1/8\" shim gap under the base against moisture, and keep sink pipes inside the center bay.",
+        guardEs: "Mantén la junta de 1/8\" abajo contra humedad y deja las tomas dentro de la bahía central.",
+        guardRu: "Сохраняйте зазор 1/8\" у пола и проверьте выход труб внутри центральной секции.",
+        checkEn: "West wall has 3 equal plumb bays centered on 22-3/4\" and level at 43\".",
+        checkEs: "Muro Oeste con 3 bahías iguales centradas en 22-3/4\" y niveladas a 43\".",
+        checkRu: "Западная стена собрана в 3 равные секции с карнизом на 43\"."
       },
       {
         num: 4,
         pillEn: "4. East Wall (3 Bays)",
         pillEs: "4. Muro Este (3)",
         pillRu: "4. Восток (3 секции)",
-        badgeEn: "Step 4 of 5 · Face East Toilet Wall (47-1/8\" · 3 Equal Bays · ← N 35\" | S →)",
-        badgeEs: "Paso 4 de 5 · De Frente al Muro Este de Inodoro (47-1/8\" · 3 Paneles · ← N 35\" | S →)",
-        badgeRu: "Шаг 4 из 5 · Лицом к восточной стене унитаза (47-1/8\" · 3 секции · ← С 35\" | Ю →)",
-        titleEn: "East Toilet Wall — Set 3-Bay 43\" Wainscot on J-01 Furred Wall",
-        titleEs: "Muro Este — Instala Lambrín de 3 Bahías a 43\" sobre Muro Engrosado J-01",
-        titleRu: "Восточная стена унитаза — Монтаж 3-секционных панелей 43\" по стене J-01",
+        badgeEn: "Step 4 of 5 · East Toilet Wall (47-1/8\" · 3 Bays)",
+        badgeEs: "Paso 4 de 5 · Muro Este (47-1/8\" · 3 Bahías)",
+        badgeRu: "Шаг 4 из 5 · Восточная стена (47-1/8\" · 3 секции)",
+        titleEn: "Install East Wall 3-Bay Wainscot Over Furred Wall",
+        titleEs: "Instala Lambrín de 3 Bahías en Muro Este",
+        titleRu: "Смонтируйте 3 секции панелей на Востоке",
         svgFn: buildStep4EastWainscotSvg,
-        whereEn: "Turn around to face EAST (Left = 35\" vertical tile bullnose stop 0\", Right = SE corner at 47-1/8\" span). Hook tape 0\" against the 35\" bullnose edge.",
-        whereEs: "Gira para mirar al ESTE (Izquierda = canto del boleado vertical 35\" = 0\", Derecha = esquina SE a 47-1/8\"). Engancha 0\" en el boleado de 35\".",
-        whereRu: "Повернитесь лицом на ВОСТОК (слева — край вертикального булноуза 35\" = 0\", справа — ЮВ угол 47-1/8\").",
-        grab: [
-          t("East pieces: 47-1/8\" 1×8 base + 4× 29-1/4\" 1×3 stiles + 47-1/8\" 1×6 top rail + 47-1/8\" 3/4\"×1-1/2\" cap & cove", "Piezas Este: Base 1×8 (47-1/8\") + 4× verticales 1×3 (29-1/4\") + riel 1×6 + tapa 3/4\"×1-1/2\" y moldura", "Детали Востока: база 1×8 (47-1/8\"), 4 стойки 1×3 (по 29-1/4\"), царга 1×6 и карниз"),
-          t("Box extender / flush check for vertical T1 bidet GFCI (centered in South bay at 13\" AFF)", "Extensor de caja al ras para contacto vertical T1 de bidet (centrado en bahía Sur a 13\" SNPT)", "Удлинитель коробки под вертикальную розетку T1 в южной секции (13\" AFF)")
+        whereEn: "Face EAST (Left = 35\" vertical tile bullnose stop 0\", Right = SE corner at 47-1/8\").",
+        whereEs: "Mira al ESTE (Izquierda = boleado vertical 35\" = 0\", Derecha = esquina SE a 47-1/8\").",
+        whereRu: "Лицом на ВОСТОК (слева — булноуз 35\" = 0\", справа — ЮВ угол 47-1/8\").",
+        grabRows: [
+          {
+            key: t("East Wall Trim Set", "Juego Muro Este", "Комплект Востока"),
+            val: t("1×8 base · 4× 29-1/4\" stiles · 1×6 top rail · cap & bead", "Base 1×8 · 4× verticales 29-1/4\" · riel 1×6 · tapa y junquillo", "База 1×8 · 4 стойки 29-1/4\" · царга 1×6 · карниз"),
+            tag: "47-1/8\""
+          },
+          {
+            key: t("Bidet Outlet T1 Fit", "Ajuste Contacto T1", "Коробка биде T1"),
+            val: t("Box extender so vertical GFCI T1 (13\" high) sits flush in South bay", "Extensor para que el contacto vertical T1 (13\") quede al ras en bahía Sur", "Удлинитель коробки, чтобы T1 (13\") встала заподлицо"),
+            tag: "Flush fit"
+          }
         ],
         actions: [
           {
             id: "w4a",
-            en: "Install the 47-1/8\" 1×8 base on 1/8\" floor shims from the 35\" bullnose stop to the SE inside corner.",
-            es: "Instala el rodapié 1×8 de 47-1/8\" sobre calzas de 1/8\" desde el boleado de 35\" hasta la esquina SE.",
-            ru: "Установите базу 1×8 (47-1/8\") на клинья 1/8\" от края булноуза 35\" до ЮВ угла."
+            en: "Set the 47-1/8\" 1×8 base on 1/8\" shims from the 35\" bullnose stop to SE corner.",
+            es: "Coloca la base 1×8 de 47-1/8\" sobre calzas 1/8\" del boleado 35\" a la esquina SE.",
+            ru: "Установите базу 1×8 (47-1/8\") на клинья 1/8\" от булноуза 35\" до ЮВ угла."
           },
           {
             id: "w4b",
-            en: "Install the 47-1/8\" 1×6 top rail and 3/4\"×1-1/2\" cap nose level at 43\" AFF, butting cleanly into Run C bullnose.",
-            es: "Instala el riel 1×6 y la tapa 3/4\"×1-1/2\" de 47-1/8\" a nivel en 43\" SNPT topando limpio contra el boleado vertical C.",
-            ru: "Закрепите царгу 1×6 и карниз (47-1/8\") на высоте 43\" AFF с аккуратным примыканием к булноузу C."
+            en: "Level the 47-1/8\" 1×6 top rail and cap at 43\", butting into vertical bullnose Run C.",
+            es: "Nivela el riel 1×6 y la tapa a 43\", topando limpio contra el boleado vertical C.",
+            ru: "Выставьте царгу 1×6 и карниз на 43\" встык к вертикальному булноузу C."
           },
           {
             id: "w4c",
-            en: "Mark East stile edges left-to-right (0\"–2.5\" | 14.88\"–17.38\" | 29.75\"–32.25\" | 44.63\"–47.13\").",
-            es: "Marca los 4 verticales de izq a der (0\"–2.5\" | 14.88\"–17.38\" | 29.75\"–32.25\" | 44.63\"–47.13\").",
-            ru: "Разметьте 4 стойки слева направо (0\" | 14,88\" | 29,75\" | 44,63\") по пролёту 47-1/8\"."
+            en: "Mark East stile edges (0\" · 14.9\" · 29.8\" · 44.6\") for 3 equal bays.",
+            es: "Marca los 4 verticales (0\" · 14.9\" · 29.8\" · 44.6\") para 3 bahías iguales.",
+            ru: "Разметьте 4 стойки (0\" · 14,9\" · 29,8\" · 44,6\") на 3 равные секции."
           },
           {
             id: "w4d",
-            en: "Fasten all 4 plumb 29-1/4\" 1×3 stiles, confirming T1 sits cleanly inside the flat South bay panel clear of stiles.",
-            es: "Clava los 4 verticales 1×3 de 29-1/4\" a plomo verificando que la caja T1 libre limpio los verticales en el panel Sur.",
-            ru: "Закрепите 4 стойки 1×3 (29-1/4\") вертикально, убедившись, что розетка T1 свободно стоит внутри южной секции."
+            en: "Nail all 4 plumb 29-1/4\" stiles, keeping bidet outlet T1 clear inside the South bay.",
+            es: "Clava los 4 verticales de 29-1/4\" dejando libre el contacto T1 en la bahía Sur.",
+            ru: "Закрепите 4 стойки 29-1/4\", оставив розетку T1 внутри южной секции."
           }
         ],
-        guardEn: "Confirm 10\" finished flange-to-wall clearance for the DeerValley DV-1F52636R toilet tank before nailing the center-left stile.",
-        guardEs: "Confirma los 10\" libres del centro de brida sanitaria al paño terminado antes de fijar el vertical detrás del tanque.",
-        guardRu: "Проверьте чистовой размер 10\" от стены до центра фланца унитаза перед крепежом стоек.",
-        checkEn: "East Wall Done: 3 equal bays plumb, 43\" cap level with West Wall, and T1 flush in South bay.",
-        checkEs: "Muro Este Listo: 3 bahías iguales a plomo, tapa a 43\" alineada con Oeste y T1 al ras en bahía Sur.",
-        checkRu: "Восточная стена готова: 3 равные секции по уровню, карниз 43\", коробка T1 заподлицо."
+        guardEn: "Confirm 10\" finished flange-to-wall clearance for the toilet tank before nailing stiles.",
+        guardEs: "Confirma 10\" libres de brida a muro terminado antes de clavar detrás del inodoro.",
+        guardRu: "Проверьте чистовые 10\" от стены до фланца унитаза перед крепежом стоек.",
+        checkEn: "East wall has 3 equal plumb bays, 43\" cap matches West wall, and T1 sits flush.",
+        checkEs: "Muro Este con 3 bahías a plomo, tapa a 43\" alineada y T1 al ras.",
+        checkRu: "Восточная стена собрана в 3 секции, карниз 43\" ровный, T1 заподлицо."
       },
       {
         num: 5,
         pillEn: "5. South Pier & Paint",
         pillEs: "5. Muro Sur y Pintura",
         pillRu: "5. Юг и покраска",
-        badgeEn: "Step 5 of 5 · Face South East Pier (2 Bays + BSW @ 48\") + BM OC-65 Semi-Gloss",
-        badgeEs: "Paso 5 de 5 · Mocheta Este Sur (2 Bahías + BSW a 48\") + Esmalte BM OC-65",
-        badgeRu: "Шаг 5 из 5 · Восточный простенок Юга (2 секции + BSW на 48\") + эмаль BM OC-65",
-        titleEn: "South Door East Pier (2 Bays) + Caulk, BM OC-65 Chantilly Lace & Floor Silicone",
-        titleEs: "Mocheta Este de Puerta (2 Bahías) + Calafateo, Pintura OC-65 y Silicón en Piso",
-        titleRu: "Восточный простенок двери (2 секции) + герметик, покраска OC-65 и силикон у пола",
+        badgeEn: "Step 5 of 5 · South Pier (2 Bays) & Paint",
+        badgeEs: "Paso 5 de 5 · Mocheta Sur (2 Bahías) y Pintura",
+        badgeRu: "Шаг 5 из 5 · Южный простенок и покраска",
+        titleEn: "Build South 2-Bay Pier, Paint OC-65 & Silicone Floor",
+        titleEs: "Arma Mocheta Sur de 2 Bahías, Pinta OC-65 y Sella Piso",
+        titleRu: "Соберите 2 секции Юга, покрасьте OC-65 и просиликоньте пол",
         svgFn: buildStep5SouthWainscotSvg,
-        whereEn: "Turn right to face SOUTH (Left = SE inside corner 0\", Right = East 1×6 casing of 28\" outward door — West hinges / East knob beside BSW). Measure actual net clear pier span (~24-1/4\"–25-1/4\" after 5-1/4\" door casing & 2-1/8\" J-01 furring on 32-5/8\" rough pier).",
-        whereEs: "Gira mirando al SUR (Izquierda = esquina SE 0\", Derecha = chambrana Este 1×6 de puerta 28\" con bisagras al Oeste y perilla al Este junto a BSW). Mide el claro libre real (~24-1/4\"–25-1/4\" tras descontar marco 1×6 y J-01).",
-        whereRu: "Встаньте лицом на ЮГ (слева — ЮВ угол 0\", справа — восточный наличник 1×6 двери 28\"). Замерьте чистый пролёт (~24-1/4\"–25-1/4\" после наличника и J-01).",
-        grab: [
-          t("South East-pier pieces (cut to measured net clear span from 32-5/8\" stock): 1×8 base + 3× 29-1/4\" 1×3 stiles + 1×6 top rail + 3/4\"×1-1/2\" cap & cove", "Piezas mocheta Sur (cortadas al claro real desde tramos de 32-5/8\"): Base 1×8 + 3× verticales 1×3 (29-1/4\") + riel 1×6 + tapa y moldura", "Детали Юга (по фактическому пролёту из заготовок 32-5/8\"): база 1×8, 3 стойки 1×3 (29-1/4\"), царга 1×6 и карниз"),
-          t("Finish: Wood filler + paintable elastomeric caulk + Benjamin Moore OC-65 Chantilly Lace (Bath & Spa Matte upper / Semi-Gloss trim) + #5093 100% silicone", "Acabado: Resanador + acrílico pintable + pintura BM OC-65 Chantilly Lace semibrillo en lambrín + silicón 100% #5093 en piso", "Отделка: Шпаклёвка + акрил + эмаль BM OC-65 Chantilly Lace полуглянец + 100% силикон #5093 к полу")
+        whereEn: "Face SOUTH (Left = SE corner 0\", Right = East 1×6 door casing). Measure clear pier span (~24-3/4\").",
+        whereEs: "Mira al SUR (Izquierda = esquina SE 0\", Derecha = marco 1×6 puerta). Mide el claro real (~24-3/4\").",
+        whereRu: "Лицом на ЮГ (слева — ЮВ угол 0\", справа — наличник двери 1×6). Замерьте пролёт (~24-3/4\").",
+        grabRows: [
+          {
+            key: t("South Pier Trim Set", "Juego Mocheta Sur", "Комплект Юга"),
+            val: t("Cut 1×8 base, 1×6 rail & cap to measured span + 3× 29-1/4\" stiles", "Corta base 1×8, riel 1×6 y tapa al claro medido + 3× verticales 29-1/4\"", "База 1×8, царга 1×6 и карниз по замеру + 3 стойки 29-1/4\""),
+            tag: "2 bays"
+          },
+          {
+            key: t("Paint & Floor Sealant", "Pintura y Silicón", "Эмаль и силикон"),
+            val: t("BM OC-65 Chantilly Lace Semi-Gloss + paintable caulk + 100% silicone", "BM OC-65 Chantilly Lace semibrillo + acrílico pintable + silicón 100%", "Полуглянцевая эмаль BM OC-65 + акрил + 100% силикон"),
+            tag: "OC-65"
+          }
         ],
         actions: [
           {
             id: "w5a",
-            en: "Verify net clear span between SE J-01 corner and East 1×6 door casing (~24-1/4\"–25-1/4\"), install 1×8 base on 1/8\" shims, level 43\" top rail/cap below BSW (48\" AFF), and set 3 × 29-1/4\" stiles for 2 equal bays.",
-            es: "Verifica claro libre entre esquina SE J-01 y marco 1×6 (~24-1/4\"–25-1/4\"), instala base 1×8 sobre calzas 1/8\", nivela tapa a 43\" bajo BSW (48\") y fija 3 verticales de 29-1/4\" para 2 bahías iguales.",
-            ru: "Проверьте чистый пролёт между ЮВ углом J-01 и наличником 1×6 (~24-1/4\"–25-1/4\"), установите базу 1×8, верх 43\" ниже BSW (48\") и 3 стойки по 29-1/4\" на 2 равные секции."
+            en: "Install South pier 1×8 base on 1/8\" shims, 43\" cap below BSW (48\"), and 3× 29-1/4\" stiles.",
+            es: "Instala base 1×8 sobre calzas 1/8\", tapa a 43\" bajo BSW (48\") y 3× verticales 29-1/4\".",
+            ru: "Установите базу 1×8 на клинья 1/8\", карниз 43\" ниже BSW и 3 стойки 29-1/4\"."
           },
           {
             id: "w5b",
-            en: "Fill nail holes flush, sand smooth, and caulk wood-to-drywall seams cleanly (leave bottom 1/8\" floor gap open until painted).",
-            es: "Resana clavos al ras, lija suave y calafatea uniones de madera con muro (deja abierta la junta inferior de 1/8\" hasta pintar).",
-            ru: "Зашпаклюйте шпильки, отшлифуйте и пройдите примыкания акрилом (нижний зазор 1/8\" оставьте открытым до покраски)."
+            en: "Fill nail holes, sand smooth, and caulk wall seams (leave bottom 1/8\" floor gap open for now).",
+            es: "Resana clavos, lija y calafatea uniones con muro (deja libre el 1/8\" abajo hasta pintar).",
+            ru: "Зашпаклюйте гвозди, отшлифуйте и пройдите швы (зазор 1/8\" у пола оставьте)."
           },
           {
             id: "w5c",
-            en: "Apply 2 finish coats of BM OC-65 Chantilly Lace Semi-Gloss across all wainscot, 1×6 window casing, and 28\" door trim.",
-            es: "Aplica 2 manos finales de esmalte semibrillo BM OC-65 Chantilly Lace en todo el lambrín, marco 1×6 y puerta 28\".",
-            ru: "Нанесите 2 чистовых слоя полуглянцевой эмали BM OC-65 Chantilly Lace на панели, окно и наличники двери."
+            en: "Brush 2 coats of BM OC-65 Chantilly Lace Semi-Gloss on wainscot, window trim, and 28\" door.",
+            es: "Aplica 2 manos de BM OC-65 Chantilly Lace semibrillo en lambrín, ventana y puerta 28\".",
+            ru: "Нанесите 2 слоя эмали BM OC-65 Chantilly Lace на панели, окно и дверь 28\"."
           },
           {
             id: "w5d",
-            en: "Pull the temporary 1/8\" floor shims, seal the base-to-tile joint with #5093 100% silicone, and photograph all 3 finished walls.",
-            es: "Retira las calzas de 1/8\", sella la junta entre rodapié y piso con silicón 100% #5093 y fotografía los 3 muros terminados.",
-            ru: "Уберите временные клинья 1/8\", заполните шов между базой и плиткой пола 100% силиконом #5093 и сделайте фото."
+            en: "Pull 1/8\" shims, seal base-to-tile joint with 100% silicone, and photograph all 3 walls.",
+            es: "Retira calzas 1/8\", sella unión con piso usando silicón 100% y fotografía los 3 muros.",
+            ru: "Уберите клинья 1/8\", заполните шов у пола 100% силиконом и снимите 3 стены."
           }
         ],
-        guardEn: "Never caulk the bottom base-to-floor-tile joint with rigid painter's caulk (cracks when wet) — use 100% flexible bathroom silicone after paint dries.",
-        guardEs: "Nunca uses acrílico rígido entre el rodapié y el piso de porcelanato — sella esa junta de 1/8\" únicamente con silicón 100%.",
-        guardRu: "Не заполняйте нижний шов у пола акрилом — после высыхания краски используйте только 100% санитарный силикон.",
-        checkEn: "Complete: All 8 wainscot bays (3 W + 3 E + 2 S), 28\" outward door (West hinges / East knob), and 1×6 pine window trim finished in OC-65.",
-        checkEs: "Completo: Las 8 bahías de lambrín (3 O + 3 E + 2 S), puerta 28\" (bisagras Oeste / perilla Este) y marco 1×6 terminados en OC-65.",
-        checkRu: "Готово: Все 8 секций панелей (3 З + 3 В + 2 Ю), дверь 28\" и окно окрашены эмалью OC-65."
+        guardEn: "Never put rigid painter's caulk against floor tile — seal the 1/8\" floor gap with 100% silicone after paint dries.",
+        guardEs: "Nunca pongas acrílico rígido contra el piso — sella el 1/8\" con silicón 100% tras secar pintura.",
+        guardRu: "Не заполняйте нижний шов акрилом — после покраски используйте только 100% силикон.",
+        checkEn: "All 8 wainscot bays (3 West · 3 East · 2 South) plus door and window finished in OC-65.",
+        checkEs: "Las 8 bahías de lambrín (3 O · 3 E · 2 S) más puerta y ventana terminadas en OC-65.",
+        checkRu: "Все 8 секций панелей, дверь и окно полностью окрашены эмалью OC-65."
       }
     ];
   }
@@ -555,25 +599,34 @@
     return html;
   }
 
+  function renderKvRows(rows) {
+    if (!Array.isArray(rows) || !rows.length) return "";
+    return '<div class="u4h-kv-grid">' + rows.map(function (r) {
+      return '<div class="u4h-kv-row' + (r.tag ? "" : " no-tag") + '">' +
+        '<span class="u4h-kv-key">' + esc(r.key) + '</span>' +
+        '<span class="u4h-kv-val">' + esc(r.val) + '</span>' +
+        (r.tag ? '<span class="u4h-cut-pill">' + esc(r.tag) + '</span>' : '') +
+      '</div>';
+    }).join("") + '</div>';
+  }
+
   function renderSingleStep(st, idx, total) {
     var html = '<section class="u4h-card" data-pbp-card="' + idx + '" style="margin-bottom:14px;">' +
       '<div class="u4h-card-head"><div>' +
-        '<div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#0f766e;margin-bottom:3px;">' + esc(t(st.badgeEn, st.badgeEs, st.badgeRu)) + '</div>' +
+        '<div style="font-size:0.78rem;font-weight:700;color:#0f766e;margin-bottom:3px;">' + esc(t(st.badgeEn, st.badgeEs, st.badgeRu)) + '</div>' +
         '<h2 class="u4h-title">' + bi(st.titleEn, st.titleEs, st.titleRu) + '</h2>' +
       '</div></div>' +
       st.svgFn() +
       '<div class="u4h-info-box" data-crew-slot="where" style="margin-top:12px;border-left:4px solid #15803d;">' +
-        '<div class="u4h-info-title">' + esc(t("Where to Stand & Hook Tape 0\"", "Dónde Pararte y Enganchar Cinta 0\"", "Где встать и откуда мерить 0\"")) + '</div>' +
-        '<div style="margin:4px 0 0;">' + bi(st.whereEn, st.whereEs, st.whereRu) + '</div>' +
+        '<div class="u4h-info-title">' + esc(t("Where to Stand", "Dónde Pararte", "Где встать")) + '</div>' +
+        '<div style="margin:2px 0 0;">' + bi(st.whereEn, st.whereEs, st.whereRu) + '</div>' +
       '</div>' +
       '<div class="u4h-info-box" data-crew-slot="grab" style="margin-top:10px;border-left:4px solid #0284c7;">' +
-        '<div class="u4h-info-title">' + esc(t("Lumber, Trim, Primer & Fasteners Needed Right Now", "Madera, Molduras, Primer y Herraje para Este Paso", "Пиломатериал, грунт и крепёж для этого шага")) + '</div>' +
-        '<ul style="margin:6px 0 0 18px;padding:0;">' +
-          st.grab.map(function (g) { return '<li style="margin-bottom:4px;">' + esc(g) + '</li>'; }).join("") +
-        '</ul>' +
+        '<div class="u4h-info-title">' + esc(t("Parts for This Step", "Piezas de Este Paso", "Материалы этого шага")) + '</div>' +
+        renderKvRows(st.grabRows) +
       '</div>' +
       '<div data-crew-slot="actions" style="margin-top:12px;">' +
-        '<h3 class="u4h-section-title" style="margin:0 0 8px;">' + esc(t("Do in This Exact Order", "Hazlo en Este Orden Exacto", "Выполняйте строго по порядку")) + '</h3>';
+        '<h3 class="u4h-section-title" style="margin:0 0 8px;">' + esc(t("Steps", "Pasos en Orden", "Пошагово")) + '</h3>';
 
     st.actions.forEach(function (a, ai) {
       var done = Boolean(state.checked[a.id]);
@@ -585,10 +638,10 @@
 
     html += '</div>' +
       '<div class="u4h-callout" data-crew-slot="guard" style="margin-top:10px;padding:10px 12px;border-radius:8px;border-left:4px solid #dc2626;background:rgba(220,38,38,0.07);">' +
-        '<strong>' + esc(t("Stop & Mistake Guard:", "Pausa y Regla Crítica:", "Стоп и защита от ошибок:")) + '</strong> ' + bi(st.guardEn, st.guardEs, st.guardRu) +
+        '<strong>' + esc(t("Watch Out:", "Cuidado:", "Внимание:")) + '</strong> ' + bi(st.guardEn, st.guardEs, st.guardRu) +
       '</div>' +
       '<div class="u4h-info-box" data-crew-slot="check" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">' +
-        '<p style="margin:0;flex:1 1 240px;"><strong>' + esc(t("Done Check:", "Verificación:", "Проверка:")) + '</strong> ' + bi(st.checkEn, st.checkEs, st.checkRu) + '</p>';
+        '<p style="margin:0;flex:1 1 240px;"><strong>' + esc(t("Ready for Next Step:", "Listo cuando:", "Готово, когда:")) + '</strong> ' + bi(st.checkEn, st.checkEs, st.checkRu) + '</p>';
 
     if (!state.showAll) {
       html += '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
@@ -606,10 +659,10 @@
     document.documentElement.setAttribute("lang", state.lang);
     var holdEl = document.getElementById("u4hHoldStrip");
     if (holdEl) {
-      holdEl.innerHTML = '<strong>' + esc(t("Wainscot & Casing Rules:", "Reglas de Carpintería:", "Правила столярки:")) + '</strong> ' +
-        esc(t("Zero MDF in Bathroom (solid primed pine or PVC only) · Hold saw cuts until 3 blue-tape spans pass · 2 coats oil/shellac primer on all cuts · Set base on 1/8\" shims.",
-              "Cero MDF en baño (solo pino sólido o PVC) · No cortes sin verificar los 3 claros con cinta azul · 2 manos de aceite/goma laca en cortes · Calzas de 1/8\".",
-              "Без МДФ в ванной · Не резать до проверки 3 пролётов лентой · 2 слоя грунта на спилы · Клинья 1/8\" под базу."));
+      holdEl.innerHTML = '<strong>' + esc(t("Carpentry Rule:", "Regla Carpintería:", "Правило столярки:")) + '</strong> ' +
+        esc(t("Solid pine window trim (zero MDF in wet zone) · Tape-check 3 spans before cutting · Prime all cuts 2 coats.",
+              "Marco de ventana en pino sólido (cero MDF húmedo) · Mide los 3 claros antes de cortar · 2 manos de primer.",
+              "Окно только из массива сосны · Замерьте 3 пролёта до резки · 2 слоя грунта на спилы."));
     }
 
     var host = document.getElementById("u4hBody");
@@ -621,10 +674,11 @@
       : "../../documents/bathroom/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_EN.pdf";
 
     var top = '<div class="u4h-datum-strip">' +
-      '<span><strong>' + esc(t("Wainscot Stack:", "Altura Lambrín:", "Высота панелей:")) + '</strong> ' + esc(t("1/8\" shim + 1×8 base (7-1/8\" net) + 29-1/4\" stiles (11 pcs) + 1×6 top rail & cove + 3/4\" cap = 43\" AFF", "Calza 1/8\" + base 1×8 + 11 verticales 29-1/4\" + riel 1×6 + tapa 3/4\" = 43\" SNPT", "Клин 1/8\" + база 1×8 + 11 стоек 29-1/4\" + царга 1×6 + карниз 3/4\" = 43\" AFF")) + '</span>' +
-      '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" title="?live_refresh=1" style="padding:4px 9px;font-size:0.78rem;">↻ Refresh</button><details class="u4h-quiet-opts">' +
+      '<span><strong>' + esc(t("Height:", "Altura:", "Высота:")) + '</strong> ' + esc(t("43\" cap · 8 bays total (3 West · 3 East · 2 South) · 18 sticks", "Tapa 43\" · 8 bahías (3 Oeste · 3 Este · 2 Sur) · 18 tiras", "Карниз 43\" · 8 секций (3 З · 3 В · 2 Ю) · 18 реек")) + '</span>' +
+      '<details class="u4h-quiet-opts">' +
         '<summary>' + esc(t("Options & 18-Stick Sheet ▾", "Opciones y 18 Tiras ▾", "Опции и раскрой 18 реек ▾")) + '</summary>' +
         '<div class="u4h-quiet-opts-body">' +
+          '<button type="button" id="u4hRefreshBtn" class="u4h-pill" data-u4-refresh="1" title="?live_refresh=1">↻ ' + esc(t("Refresh Live Data", "Actualizar Datos", "Обновить")) + '</button>' +
           '<button type="button" class="u4h-pill' + (state.huddle ? " is-active" : "") + '" data-huddle="1">EN + ES</button>' +
           '<button type="button" class="u4h-pill' + (state.showAll ? " is-active" : "") + '" data-show-all="1">' + esc(state.showAll ? t("1 Step at a Time", "1 Paso a la Vez", "По 1 шагу") : t("Show All 5 Steps", "Ver los 5 Pasos", "Все 5 шагов")) + '</button>' +
           '<button type="button" class="u4h-pill' + (state.view === "sticks" ? " is-active" : "") + '" data-toggle-sticks="1">' + esc(t("18-Stick Cut Sheet & Materials", " Tabla de 18 Tiras y Materiales", "Карта 18 реек и материалы")) + '</button>' +
@@ -648,7 +702,7 @@
       body += renderStickAndMaterialsDrawer();
     } else {
       body = renderSingleStep(steps[idx], idx, steps.length);
-      if (idx === 1) body += renderStickAndMaterialsDrawer();
+      if (idx === 1) body += '<details class="u4h-card" style="margin-top:10px;padding:10px 14px;"><summary style="cursor:pointer;font-weight:800;color:#0f766e;">🪵 ' + esc(t("Open 18-Stick Saw Map & Carpentry Materials Table ▾", "Abrir Mapa de 18 Tiras y Tabla de Materiales ▾", "Открыть карту раскроя 18 реек и материалы ▾")) + '</summary>' + renderStickAndMaterialsDrawer() + '</details>';
     }
 
     host.innerHTML = top + headerCard + body;

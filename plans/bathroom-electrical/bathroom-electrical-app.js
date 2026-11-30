@@ -191,12 +191,12 @@
       '<polyline class="u4-orth-route" points="' + b20Pts + '" fill="none" stroke="#b45309" stroke-width="2.1" stroke-dasharray="4 3"/>' +
       '<circle cx="' + bx(0).toFixed(1) + '" cy="' + by(b20rY).toFixed(1) + '" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>' +
       '<circle cx="' + bx(0).toFixed(1) + '" cy="' + by(b20lY).toFixed(1) + '" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>' +
-      '<rect x="' + (bx(36) - 42).toFixed(1) + '" y="' + (by(44) - 21).toFixed(1) + '" width="84" height="25" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/>' +
-      '<text x="' + bx(36).toFixed(1) + '" y="' + (by(44) - 6).toFixed(1) + '" text-anchor="middle" font-size="8.1" font-weight="800" fill="#713f12">JB-BATH (4-11/16" 42 cu in)</text>' +
+      '<rect x="' + (bx(36) - 48).toFixed(1) + '" y="' + (by(39) - 18).toFixed(1) + '" width="96" height="20" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/>' +
+      '<text x="' + bx(36).toFixed(1) + '" y="' + (by(39) - 5).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#713f12">JB-BATH (4-11/16" 42ci)</text>' +
       '<g data-dev-id="BFAN"><circle cx="' + bx(fan.xIn).toFixed(1) + '" cy="' + by(fan.yIn).toFixed(1) + '" r="11" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>' +
       '<text x="' + (bx(fan.xIn) + 15).toFixed(1) + '" y="' + (by(fan.yIn) + 3).toFixed(1) + '" font-size="8.8" font-weight="800" fill="#075985">BFAN Sensor (' + esc(fmtIn(fan.xIn)) + ' E × ' + esc(fmtIn(fan.yIn)) + ' S)</text></g>' +
       '<g data-dev-id="BLT"><circle cx="' + bx(blt.xIn).toFixed(1) + '" cy="' + by(blt.yIn).toFixed(1) + '" r="11" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>' +
-      '<text x="' + (bx(blt.xIn) + 15).toFixed(1) + '" y="' + (by(blt.yIn) - 8).toFixed(1) + '" font-size="8.8" font-weight="800" fill="#115e59">BLT (' + esc(fmtIn(blt.xIn)) + ' E × ' + esc(fmtIn(blt.yIn)) + ' S)</text></g>' +
+      '<text x="' + (bx(blt.xIn) + 15).toFixed(1) + '" y="' + (by(blt.yIn) + 4).toFixed(1) + '" font-size="8.6" font-weight="800" fill="#115e59">BLT (' + esc(fmtIn(blt.xIn)) + ' E × ' + esc(fmtIn(blt.yIn)) + ' S)</text></g>' +
       wirePillSvg(bx(20), by(35), "SUBPANEL #13 -> JB-BATH · YELLOW 12/2 · ~45 ft") +
       wirePillSvg(bx(38), by(54), "JB-BATH (3× WAGO 221-415): BSW + V1 + T1 + BOX GND") +
       wirePillSvg(bx(26), by(24), "V1 LOAD -> BFAN (GFCI OVER TUB) · YELLOW 12/2 · ~14 ft") +
@@ -314,211 +314,255 @@
         pillEn: "1. Ceiling & Attic",
         pillEs: "1. Techo y Ático",
         pillRu: "1. Потолок и чердак",
-        badgeEn: "Step 1 of 4 · Ceiling & Attic · JB-BATH, BFAN & BLT (100% YELLOW 12/2)",
-        badgeEs: "Paso 1 de 4 · Techo y Ático · JB-BATH, BFAN y BLT (100% AMARILLO 12/2)",
-        badgeRu: "Шаг 1 из 4 · Потолок и чердак · JB-BATH, BFAN и BLT (100% ЖЁЛТЫЙ 12/2)",
-        titleEn: "Mount Attic JB-BATH, Fan & Ceiling Box — Pull YELLOW 12/2 (20A)",
-        titleEs: "Instala JB-BATH, Extractor y Luz Central — Tiende AMARILLO 12/2 (20A)",
-        titleRu: "Установите JB-BATH, вытяжку и потолочный бокс — Протяните ЖЁЛТЫЙ 12/2 (20А)",
+        badgeEn: "Step 1 of 4 · Ceiling & Attic",
+        badgeEs: "Paso 1 de 4 · Techo y Ático",
+        badgeRu: "Шаг 1 из 4 · Потолок и чердак",
+        titleEn: "Mount Attic Box JB-BATH, Tub Fan & Ceiling Light",
+        titleEs: "Instala Caja JB-BATH, Extractor y Luz de Techo",
+        titleRu: "Установите JB-BATH, вытяжку и потолочный свет",
         svgFn: buildStep1CeilingSvg,
-        whereEn: "Start overhead in the open Bathroom ceiling/attic (North = tub back wall 0\", West = window wall 0\"). Circuit #13 is 20A — use ONLY YELLOW 12/2 on every leg!",
-        whereEs: "Inicia arriba en el techo abierto/ático del baño (Norte = muro de tina 0\", Oeste = muro ventana 0\"). ¡El Circuito #13 es de 20A — usa SOLO AMARILLO 12/2 en todo!",
-        whereRu: "Начните на открытом потолке ванной (Север = стена ванны 0\", Запад = окно 0\"). Линия #13 на 20А — везде ТОЛЬКО ЖЁЛТЫЙ 12/2!",
-        grab: [
-          t("JB-BATH 42.0 CU IN METAL SPLICE HUB: Deep 4-11/16\" × 2-1/8\" square metal J-box (42.0 cu in, CEC 314.16) + blank steel cover + 3/8\" NM clamps + #10-32 ground screw pigtail @ ~36\" E × 44\" S, 131-1/2\" AFF (>=1-1/2\" below roof deck, 0 roof screws, never drywalled)", "CENTRO JB-BATH (42.0 CU IN METÁLICA): Caja metálica profunda 4-11/16\" × 2-1/8\" (42 plg³, CEC 314.16) con tapa ciega, conectores NM 3/8\" y tornillo #10-32 en ático (~36\" E × 44\" S, >=1-1/2\" bajo techo, jamás cubrir con yeso)", "JB-BATH (МЕТАЛЛ 4-11/16\" × 2-1/8\", 42 дюйм³): Глухая крышка, сальники 3/8\", винт земли #10-32 с поводком 6\" на чердаке"),
-          t("JB-BATH 3× WAGO 221-415 SPLICE MAP (strip 7/16\" / 11mm): 1× 221-415 for 4 Blacks (1 spare lever closed for Spare #19 split), 1× 221-415 for 4 Whites, 1× 221-415 for 4 cable grounds + 1 metal box ground pigtail = 5 ports exact", "MAPA 3× WAGO 221-415 EN JB-BATH (pelar 7/16\" / 11mm): 1× 4 negros (1 palanca libre para Reserva #19), 1× 4 blancos, 1× 4 tierras + 1 cola de caja = 5 puertos exactos", "СХЕМА 3× WAGO 221-415 В JB-BATH (11 мм): 4 фазы, 4 нуля, 4 земли + поводок корпуса = 5 портов"),
-          t("FAN OVER TUB (BFAN): YELLOW 12/2 (20A) · ~14 ft from V1 GFCI LOAD -> Panasonic FV-0511VQC1 @ " + fmtIn(fan.xIn) + " E × " + fmtIn(fan.yIn) + " S · Wago 221 Lever Splices (strip 7/16\" / 11mm): 2× Wago 221-412 (2-port, Black & White) + 1× Wago 221-413 (3-port, Grounds)", "EXTRACTOR SOBRE TINA (BFAN): AMARILLO 12/2 (~14 pies) desde V1 LOAD -> Panasonic FV-0511VQC1 · Empalme Wago 221 (7/16\" / 11mm): 2× Wago 221-412 (negro y blanco) + 1× Wago 221-413 (tierras)", "ВЫТЯЖКА (BFAN): ЖЁЛТЫЙ 12/2 (~14 фут) от V1 LOAD · 2× Wago 221-412 (фаза/ноль) + 1× Wago 221-413 (земля)"),
-          t("CEILING LIGHT (BLT): YELLOW 12/2 (20A) · ~16 ft from BSW Switch 1 -> 4\" metal box w/ #10-32 ground screw @ " + fmtIn(blt.xIn) + " E × " + fmtIn(blt.yIn) + " S · Wago 221 Lever Splices: 2× Wago 221-412 (12 AWG solid to stranded fixture leads) + 1× Wago 221-413 (12/2 + fixture + box ground pigtail)", "LUZ CENTRAL (BLT): AMARILLO 12/2 (~16 pies) desde BSW 1 -> caja 4\" con tornillo #10-32 · Wago 221: 2× 221-412 (une 12 AWG sólido con multifilar) + 1× 221-413 (3 tierras)", "СВЕТ ПОТОЛКА (BLT): ЖЁЛТЫЙ 12/2 (~16 фут) от BSW 1 · 2× Wago 221-412 + 1× Wago 221-413 (земли)")
+        whereEn: "Work overhead in the open ceiling (North = tub wall 0\", West = window wall 0\"). Use only YELLOW 12/2 (20A) wire.",
+        whereEs: "Trabaja en el techo abierto (Norte = tina 0\", Oeste = ventana 0\"). Usa solo cable AMARILLO 12/2 (20A).",
+        whereRu: "Работайте на открытом потолке (Север = ванна 0\", Запад = окно 0\"). Везде только ЖЁЛТЫЙ 12/2 (20А).",
+        grabRows: [
+          {
+            key: t("Attic Splice Box (JB-BATH)", "Caja en Ático (JB-BATH)", "Коробка чердака (JB-BATH)"),
+            val: t("4-11/16\" deep metal box with blank cover, 3/8\" clamps & ground pigtail", "Caja metálica profunda 4-11/16\" con tapa ciega, conectores 3/8\" y cola a tierra", "Металлическая коробка 4-11/16\" с крышкой и поводком земли"),
+            tag: "1 box"
+          },
+          {
+            key: t("Attic Wago Splices", "Empalmes Wago en Ático", "Клеммы Wago чердака"),
+            val: t("3× 5-port Wago 221-415 (strip 7/16\" — joins #13 feed to BSW, V1 & T1)", "3× Wago 221-415 de 5 puertos (pelar 7/16\" — une alimentación a BSW, V1 y T1)", "3× Wago 221-415 на 5 портов (зачистка 11 мм — к BSW, V1 и T1)"),
+            tag: "3× 221-415"
+          },
+          {
+            key: t("YELLOW 12/2 Ceiling Runs", "Tramos Techo AMARILLO 12/2", "Потолок ЖЁЛТЫЙ 12/2"),
+            val: t("Subpanel feed (45 ft) · Tub fan BFAN from V1 LOAD (14 ft) · Ceiling light BLT (16 ft)", "Alimentación (45 pies) · Extractor BFAN de V1 LOAD (14 pies) · Luz BLT (16 pies)", "Ввод от щита (45 фут) · Вытяжка BFAN от V1 LOAD (14 фут) · Свет BLT (16 фут)"),
+            tag: "20A 12/2"
+          }
         ],
         actions: [
           {
             id: "e1a",
-            en: "Install 4-11/16\"×2-1/8\" metal JB-BATH (42 cu in, blank cover, 3/8\" clamps, #10-32 pigtail) at ~36\"E×44\"S, 131-1/2\" AFF (>=1-1/2\" below roof; never drywall).",
-            es: "Instala caja metálica 4-11/16\"×2-1/8\" JB-BATH (42 plg³, tapa ciega, conectores 3/8\", cola #10-32) en ~36\"E×44\"S (>=1-1/2\" bajo techo; no cubrir).",
-            ru: "Закрепите металлическую коробку 4-11/16\" × 2-1/8\" JB-BATH (42 дюйм³) с глухой крышкой, сальниками 3/8\" и поводком земли #10-32 на чердаке (не закрывать ГКЛ)."
+            en: "Mount metal box JB-BATH at ~36\" E × 44\" S, at least 1-1/2\" below the flat roof deck (keep accessible).",
+            es: "Fija la caja metálica JB-BATH en ~36\" E × 44\" S, al menos 1-1/2\" bajo el techo plano (siempre accesible).",
+            ru: "Закрепите коробку JB-BATH на ~36\" E × 44\" S минимум на 1-1/2\" ниже кровли."
           },
           {
             id: "e1b",
-            en: "Pull YELLOW 12/2 (~45 ft) #13 homerun into JB-BATH and connect 4 cables (BSW, V1, T1) + box pigtail using 3× Wago 221-415 (strip 7/16\").",
-            es: "Tender llegada AMARILLO 12/2 (~45 pies) #13 a JB-BATH y conectar los 4 cables (BSW, V1, T1) + cola de caja con 3× Wago 221-415 (7/16\").",
-            ru: "Протяните ввод ЖЁЛТЫЙ 12/2 (~45 фут) в JB-BATH и соедините 4 кабеля + поводок корпуса через 3× Wago 221-415 (зачистка 11 мм до упора)."
+            en: "Pull 45 ft YELLOW 12/2 from Dining Subpanel #13 to JB-BATH and splice BSW, V1, and T1 legs in 3× Wago 221-415.",
+            es: "Tiende 45 pies de AMARILLO 12/2 del Subtablero #13 a JB-BATH y une BSW, V1 y T1 con 3× Wago 221-415.",
+            ru: "Протяните 45 фут ЖЁЛТЫЙ 12/2 от щита #13 в JB-BATH и соедините BSW, V1 и T1 через 3× Wago 221-415."
           },
           {
             id: "e1c",
-            en: "Install Panasonic BFAN at " + fmtIn(fan.xIn) + " E × " + fmtIn(fan.yIn) + " S, pull YELLOW 12/2 (~14 ft) to V1 LOAD, and land leads with 2× Wago 221-412 + 1× 221-413.",
-            es: "Instala extractor BFAN en " + fmtIn(fan.xIn) + " E × " + fmtIn(fan.yIn) + " S, tiende AMARILLO 12/2 (~14 pies) a V1 LOAD y conecta con 2× Wago 221-412 + 1× 221-413.",
-            ru: "Установите вытяжку BFAN, протяните ЖЁЛТЫЙ 12/2 (~14 фут) к V1 LOAD и подключите через 2× Wago 221-412 + 1× 221-413."
+            en: "Mount tub fan BFAN at " + fmtIn(fan.xIn) + " E × " + fmtIn(fan.yIn) + " S and pull 14 ft YELLOW 12/2 to V1 LOAD.",
+            es: "Instala extractor BFAN en " + fmtIn(fan.xIn) + " E × " + fmtIn(fan.yIn) + " S y tiende 14 pies AMARILLO 12/2 a V1 LOAD.",
+            ru: "Установите вытяжку BFAN и протяните 14 фут ЖЁЛТЫЙ 12/2 к V1 LOAD."
           },
           {
             id: "e1d",
-            en: "Install ceiling box BLT at " + fmtIn(blt.xIn) + " E × " + fmtIn(blt.yIn) + " S, pull YELLOW 12/2 (~16 ft) to BSW Switch 1, and land fixture with 2× Wago 221-412 + 1× 221-413.",
-            es: "Instala caja de techo BLT en " + fmtIn(blt.xIn) + " E × " + fmtIn(blt.yIn) + " S, tiende AMARILLO 12/2 (~16 pies) a BSW 1 y conecta con 2× Wago 221-412 + 1× 221-413.",
-            ru: "Установите коробку BLT, протяните ЖЁЛТЫЙ 12/2 (~16 фут) к BSW 1 и подключите светильник через 2× Wago 221-412 + 1× 221-413."
+            en: "Mount ceiling box BLT at " + fmtIn(blt.xIn) + " E × " + fmtIn(blt.yIn) + " S and pull 16 ft YELLOW 12/2 to BSW Switch 1.",
+            es: "Instala caja de techo BLT en " + fmtIn(blt.xIn) + " E × " + fmtIn(blt.yIn) + " S y tiende 16 pies AMARILLO 12/2 a BSW 1.",
+            ru: "Установите коробку BLT и протяните 16 фут ЖЁЛТЫЙ 12/2 к BSW 1."
           }
         ],
-        guardEn: "WAGO 221 & 20A RULE: Strip every conductor exactly 7/16\" (11mm) using the side gauge on the Wago 221, verify copper reaches the clear top window with zero bare copper exposed below, and use 100% YELLOW 12/2.",
-        guardEs: "REGLA WAGO 221 Y 20A: Pela cada conductor exactamente 7/16\" (11mm) con la guía lateral del Wago 221, verifica que el cobre llegue al tope transparente sin cobre expuesto afuera y usa 100% AMARILLO 12/2.",
-        guardRu: "ПРАВИЛО WAGO 221 И 20А: Зачищайте жилы ровно на 11 мм по шаблону на корпусе Wago 221 до упора без оголённой меди снаружи; везде ЖЁЛТЫЙ 12/2.",
-        checkEn: "Ceiling & Attic Done: JB-BATH, BFAN (to V1 LOAD), and BLT (to BSW Switch 1) wired in YELLOW 12/2.",
-        checkEs: "Techo y Ático Listo: JB-BATH, BFAN (a V1 LOAD) y BLT (a BSW Apagador 1) cableados en AMARILLO 12/2.",
-        checkRu: "Потолок готов: JB-BATH, BFAN (к V1 LOAD) и BLT (к клавише 1 BSW) разведены жёлтым кабелем 12/2."
+        guardEn: "Strip every wire 7/16\" to the Wago side gauge, and use zero White 14/2 wire anywhere on Circuit #13.",
+        guardEs: "Pela cada cable 7/16\" hasta el tope del Wago, y jamás uses cable blanco 14/2 en el Circuito #13.",
+        guardRu: "Зачищайте жилы на 11 мм до упора Wago и не используйте белый кабель 14/2.",
+        checkEn: "Attic box JB-BATH plus tub fan and ceiling light are mounted, grounded, and labeled in YELLOW 12/2.",
+        checkEs: "Caja JB-BATH más extractor y luz de techo instalados, aterrizados y rotulados en AMARILLO 12/2.",
+        checkRu: "JB-BATH, BFAN и BLT установлены, заземлены и подписаны жёлтым кабелем 12/2."
       },
       {
         num: 2,
         pillEn: "2. West Sink Wall",
         pillEs: "2. Muro Oeste",
         pillRu: "2. Западная стена",
-        badgeEn: "Step 2 of 4 · Face West Sink Wall (CL = 22-3/4\" · ← S | N →)",
-        badgeEs: "Paso 2 de 4 · De Frente al Muro Oeste de Lavabo (Eje = 22-3/4\" · ← S | N →)",
-        badgeRu: "Шаг 2 из 4 · Лицом к западной стене раковины (Ось = 22-3/4\" · ← Ю | С →)",
-        titleEn: "West Sink Wall — V1 GFCI @ 48\" (LINE + LOAD->BFAN) & Sconces @ 65\" (BSW Switch 2)",
-        titleEs: "Muro Oeste — V1 GFCI a 48\" (LINE + LOAD->BFAN) y Arbotantes a 65\" (BSW Apagador 2)",
-        titleRu: "Западная стена — Розетка V1 на 48\" (LINE + LOAD->BFAN) и парные бра на 65\" (Клавиша 2 BSW)",
+        badgeEn: "Step 2 of 4 · West Sink Wall (Centerline 22-3/4\")",
+        badgeEs: "Paso 2 de 4 · Muro Oeste de Lavabo (Eje 22-3/4\")",
+        badgeRu: "Шаг 2 из 4 · Западная стена раковины (Ось 22-3/4\")",
+        titleEn: "Mount Vanity GFCI V1 & Both Sconce Boxes",
+        titleEs: "Instala Contacto GFCI V1 y las 2 Cajas de Arbotantes",
+        titleRu: "Установите розетку УЗО V1 и 2 коробки бра",
         svgFn: buildStep2WestWallSvg,
-        whereEn: "Stand facing WEST toward the sink wall (Left = SW door casing 0\", Right = 35\" wet-zone stop; sink/mirror centerline = 22-3/4\" from SW casing).",
-        whereEs: "Párate mirando al OESTE hacia el muro del lavabo (Izquierda = marco puerta SO 0\", Derecha = tope húmedo 35\"; eje espejo = 22-3/4\").",
-        whereRu: "Встаньте лицом на ЗАПАД к стене раковины (слева — наличник двери 0\", ось зеркала = 22-3/4\").",
-        grab: [
-          t("V1 SLIM GFCI PRESSURE-PLATE CLAMPS (2× 12/2 CABLES): Strip 1/2\", clamp straight under brass/silver screw-driven pressure plates (ZERO push-in backstabs!) — JB-BATH (~18 ft) on LINE, BFAN (~14 ft) on LOAD · Ground: 1× Wago 221-413 (strip 7/16\": 2 cable grounds + 12 AWG pigtail to V1 green screw)", "V1 GFCI MORDAZAS DE PLACA (2 CABLES 12/2): Pelar 1/2\" bajo placas atornilladas (¡CERO inserción trasera!) — JB-BATH en LINE, BFAN en LOAD · Tierra: 1× Wago 221-413 (pelar 7/16\": 2 tierras + cola 12 AWG)", "V1 УЗО ПРИЖИМНЫЕ ПЛАСТИНЫ: Зачистка 1/2\" под винтовые пластины (без самозажимов!) — ввод на LINE, BFAN на LOAD · Земля: 1× Wago 221-413 (11 мм)"),
-          t("B20-R FEED-THROUGH (" + fmtIn(br.stIn) + ") + B20-L END (" + fmtIn(bl.stIn) + ") @ " + shortTapeH(br.affIn) + ": 2× 4\"×1-1/2\" (15.5 cu in) metal octagon boxes w/ 3/8\" NM clamps & #10-32 pigtails (0 pancake boxes — 6 cu in fails CEC 314.16(B)!) · B20-R = 2× 221-413 + 1× 221-415 · B20-L = 2× 221-412 + 1× 221-413", "ARBOTANTES B20-R (PASO) Y B20-L (FINAL): 2× cajas octagonales metálicas 4\"×1-1/2\" (15.5 plg³) c/ conectores 3/8\" y colas #10-32 (¡0 cajas planas pancake!) · B20-R = 2× 221-413 + 1× 221-415 · B20-L = 2× 221-412 + 1× 221-413", "БРА B20-R и B20-L: Металлические восьмигранные коробки 4\"×1-1/2\" (15.5 дюйм³, без плоских коробок 1/2\"!) · Wago 221-413/415 и 221-412/413"),
-          t("Check 2×6 wood blocking between sconces (50\"–74\" AFF) for surface-mounted 16\"×24\" B19 mirror cabinet", "Verifica refuerzo sólido 2×6 entre arbotantes (50\"–74\" SNPT) para botiquín sobrepuesto B19 de 16\"×24\"", "Проверьте закладную 2×6 между бра (50\"–74\" AFF) под навесной шкаф B19")
+        whereEn: "Face WEST toward the sink wall — hook Tape 0\" on the left (SW door casing); vanity centerline is 22-3/4\".",
+        whereEs: "Mira al OESTE frente al lavabo — engancha Cinta 0\" a la izquierda (marco puerta SO); el eje es 22-3/4\".",
+        whereRu: "Встаньте лицом на ЗАПАД к раковине — рулетка 0\" слева у наличника двери; ось — 22-3/4\".",
+        grabRows: [
+          {
+            key: t("Vanity GFCI (V1 · YELLOW 12/2)", "Contacto GFCI (V1 · AMARILLO 12/2)", "Розетка УЗО (V1 · ЖЁЛТЫЙ 12/2)"),
+            val: t("Deep 1-gang + 1/2\" ring + 20A Slim GFCI (LINE from attic, LOAD to tub fan)", "Caja profunda + anillo 1/2\" + GFCI 20A (LINE de ático, LOAD a extractor)", "Глубокая коробка + кольцо 1/2\" + УЗО 20А (LINE ввод, LOAD вытяжка)"),
+            tag: "18 ft"
+          },
+          {
+            key: t("2 Sconce Boxes (B20-R & B20-L)", "2 Cajas Arbotantes (B20-R y B20-L)", "2 коробки бра (B20-R и B20-L)"),
+            val: t("4\"×1-1/2\" metal octagon boxes (zero shallow pancake boxes) + ground pigtails", "Cajas octagonales metálicas 4\"×1-1/2\" (cero cajas planas) + colas a tierra", "Металлические восьмигранные 4\"×1-1/2\" (без плоских коробок)"),
+            tag: "26 ft"
+          },
+          {
+            key: t("Mirror Wood Backing", "Refuerzo para Botiquín", "Закладная зеркала"),
+            val: t("Flat 2×6 blocking at 50\"–74\" high between sconces for cabinet B19", "Refuerzo plano 2×6 de 50\"–74\" entre arbotantes para botiquín B19", "Брус 2×6 на 50\"–74\" между бра под навесной шкаф B19"),
+            tag: "2×6 wood"
+          }
         ],
         actions: [
           {
             id: "e2a",
-            en: "Install 1-gang deep box V1 + 1/2\" ring at " + fmtIn(v1.stIn) + " North of SW casing and " + shortTapeH(v1.affIn) + " (above 43\" wainscot cap).",
-            es: "Instala caja profunda V1 + anillo 1/2\" a " + fmtIn(v1.stIn) + " de chambrana SO y " + shortTapeH(v1.affIn) + " (arriba del remate 43\").",
+            en: "Mount deep box V1 + 1/2\" ring at " + fmtIn(v1.stIn) + " from SW casing, " + shortTapeH(v1.affIn) + " (above 43\" wainscot cap).",
+            es: "Instala caja profunda V1 + anillo 1/2\" a " + fmtIn(v1.stIn) + " del marco SO y " + shortTapeH(v1.affIn) + " (arriba del lambrín 43\").",
             ru: "Установите глубокую коробку V1 с кольцом 1/2\" в " + fmtIn(v1.stIn) + " от наличника на высоте " + shortTapeH(v1.affIn) + "."
           },
           {
             id: "e2b",
-            en: "Land JB-BATH 12/2 on V1 LINE clamps, BFAN 12/2 on V1 LOAD clamps, and tie grounds + pigtail in 1× Wago 221-413.",
-            es: "Conecta 12/2 de JB-BATH en mordazas V1 LINE, 12/2 de BFAN en V1 LOAD y une tierras + cola en 1× Wago 221-413.",
-            ru: "Подключите ввод на V1 LINE, линию BFAN на V1 LOAD, а земли соедините через 1× Wago 221-413."
+            en: "Land JB-BATH YELLOW 12/2 (18 ft) on V1 LINE, tub fan BFAN (14 ft) on V1 LOAD, and grounds in a 3-port Wago.",
+            es: "Conecta AMARILLO 12/2 de JB-BATH en V1 LINE, extractor BFAN en V1 LOAD y tierras en un Wago de 3 puertos.",
+            ru: "Подключите ввод JB-BATH на V1 LINE, вытяжку BFAN на V1 LOAD, земли — в клемму Wago."
           },
           {
             id: "e2c",
-            en: "Install 4\"×1-1/2\" (15.5 cu in) metal octagon boxes B20-R (" + fmtIn(br.stIn) + ") & B20-L (" + fmtIn(bl.stIn) + ") at " + shortTapeH(br.affIn) + " w/ #10-32 pigtails (zero 1/2\" pancake boxes!).",
-            es: "Instala cajas octagonales metálicas 4\"×1-1/2\" (15.5 plg³) B20-R (" + fmtIn(br.stIn) + ") y B20-L (" + fmtIn(bl.stIn) + ") a " + shortTapeH(br.affIn) + " con colas #10-32 (¡cero cajas planas!).",
-            ru: "Установите восьмигранные коробки 4\"×1-1/2\" (15.5 дюйм³) B20-R и B20-L на " + shortTapeH(br.affIn) + " с поводками #10-32 (без плоских коробок!)."
+            en: "Mount 4\"×1-1/2\" metal octagon boxes B20-R (" + fmtIn(br.stIn) + ") and B20-L (" + fmtIn(bl.stIn) + ") at " + shortTapeH(br.affIn) + ".",
+            es: "Instala cajas octagonales 4\"×1-1/2\" B20-R (" + fmtIn(br.stIn) + ") y B20-L (" + fmtIn(bl.stIn) + ") a " + shortTapeH(br.affIn) + ".",
+            ru: "Установите коробки 4\"×1-1/2\" B20-R и B20-L на высоте " + shortTapeH(br.affIn) + "."
           },
           {
             id: "e2d",
-            en: "Pull YELLOW 12/2 (~26 ft) BSW-2 -> B20-R -> B20-L; connect B20-R with 2× Wago 221-413 + 1× 221-415 and B20-L with 2× 221-412 + 1× 221-413.",
-            es: "Tiende AMARILLO 12/2 (~26 pies) BSW-2 -> B20-R -> B20-L; usa 2× Wago 221-413 + 1× 221-415 en B20-R y 2× 221-412 + 1× 221-413 en B20-L.",
-            ru: "Протяните ЖЁЛТЫЙ 12/2 (~26 фут) к B20-R -> B20-L; соедините через Wago 221-413/415 в B20-R и 221-412/413 в B20-L."
+            en: "Pull 26 ft YELLOW 12/2 from BSW Switch 2 through right sconce B20-R over to left sconce B20-L.",
+            es: "Tiende 26 pies AMARILLO 12/2 desde BSW 2 pasando por B20-R hasta el arbotante izquierdo B20-L.",
+            ru: "Протяните 26 фут ЖЁЛТЫЙ 12/2 от BSW 2 через правое бра B20-R к левому B20-L."
           }
         ],
-        guardEn: "Keep V1 at 48\" AFF above the 43\" wainscot cap, NEVER use 1/2\" pancake boxes at B20-R/L (CEC 314.16(B)), and connect ONLY over-tub sensor fan BFAN to V1 LOAD so sconces stay off GFCI LOAD.",
-        guardEs: "Mantén V1 a 48\" SNPT, NUNCA uses cajas planas de 1/2\" en B20-R/L (CEC 314.16(B)), y conecta SOLO el extractor BFAN en V1 LOAD.",
-        guardRu: "Держите V1 на 48\" AFF, не ставьте плоские коробки 1/2\" на B20-R/L и подключайте к V1 LOAD только вытяжку BFAN.",
-        checkEn: "West Sink Wall Done: V1 (LINE + LOAD->BFAN), B20-R, and B20-L wired in YELLOW 12/2.",
-        checkEs: "Muro Oeste Listo: V1 (LINE + LOAD->BFAN), B20-R y B20-L cableados en AMARILLO 12/2.",
-        checkRu: "Западная стена готова: V1 (LINE + LOAD->BFAN), B20-R и B20-L разведены ЖЁЛТЫМ 12/2."
+        guardEn: "Never use shallow 1/2\" pancake boxes on #12 wire, and keep sconces off V1 LOAD (only the tub fan uses V1 LOAD).",
+        guardEs: "Jamás uses cajas planas de 1/2\" con cable #12, y deja los arbotantes fuera de V1 LOAD (solo BFAN va en LOAD).",
+        guardRu: "Не ставьте плоские коробки 1/2\" на кабель #12 и подключайте к V1 LOAD только вытяжку BFAN.",
+        checkEn: "West wall V1 GFCI and both octagon sconce boxes are mounted, grounded, and wired in YELLOW 12/2.",
+        checkEs: "Contacto V1 y ambas cajas octagonales instalados, aterrizados y cableados en AMARILLO 12/2.",
+        checkRu: "Коробка V1 и обе коробки бра установлены, заземлены и разведены ЖЁЛТЫМ 12/2."
       },
       {
         num: 3,
         pillEn: "3. East Toilet Wall",
         pillEs: "3. Muro Este",
         pillRu: "3. Восточная стена",
-        badgeEn: "Step 3 of 4 · Face East Toilet Wall (← N 35\" Stop | S 82-1/8\" →)",
-        badgeEs: "Paso 3 de 4 · De Frente al Muro Este de Inodoro (← N Tope 35\" | S 82-1/8\" →)",
-        badgeRu: "Шаг 3 из 4 · Лицом к восточной стене унитаза (← С 35\" | Ю 82-1/8\" →)",
-        titleEn: "East Toilet Wall — Dedicated Pre-Tile YELLOW 12/2 Leg for T1 Bidet GFCI",
-        titleEs: "Muro Este — Ramal Independiente AMARILLO 12/2 para T1 Bidet GFCI",
-        titleRu: "Восточная стена — Отдельная ветка ЖЁЛТЫЙ 12/2 для розетки биде T1",
+        badgeEn: "Step 3 of 4 · East Toilet Wall",
+        badgeEs: "Paso 3 de 4 · Muro Este de Inodoro",
+        badgeRu: "Шаг 3 из 4 · Восточная стена унитаза",
+        titleEn: "Pull Dedicated YELLOW 12/2 Leg for Bidet Outlet T1",
+        titleEs: "Tiende Cable Propio AMARILLO 12/2 para Contacto Bidet T1",
+        titleRu: "Протяните отдельную линию ЖЁЛТЫЙ 12/2 для розетки биде T1",
         svgFn: buildStep3EastWallSvg,
-        whereEn: "Turn around to face EAST (Left = 35\" tile plumb stop, Right = SE corner 82-1/8\" S of North wall). Measure South from the North tub wall.",
-        whereEs: "Gira para mirar al ESTE (Izquierda = tope de azulejo 35\", Derecha = esquina SE 82-1/8\" desde el Norte). Mide hacia el Sur desde el Muro Norte.",
-        whereRu: "Повернитесь лицом на ВОСТОК (слева — край плитки 35\", справа — ЮВ угол 82-1/8\"). Отмеряйте от северной стены.",
-        grab: [
-          t("DEDICATED T1 LEG: YELLOW 12/2 Cu NM-B (20A) · cut ~22 ft · T1 -> straight UP furred East wall into Attic JB-BATH", "RAMAL PROPIO T1: AMARILLO 12/2 (20A) · corte ~22 pies · T1 -> sube directo por muro Este engrosado hasta JB-BATH", "ОТДЕЛЬНАЯ ВЕТКА T1: ЖЁЛТЫЙ 12/2 (20А) · ~22 фут · T1 -> прямо вверх в JB-BATH"),
-          t("Box & Slim GFCI Pressure-Plate Clamp (0 Wagos at T1): 1-gang deep vertical box + 1/2\" ring + 20A Slim GFCI — strip 1/2\", clamp single 12/2 directly under T1 LINE brass/silver pressure plates + green ground screw (zero push-in backstabs; LOAD taped shut)", "Caja y Mordaza de Placa (0 Wagos en T1): Caja vertical + anillo 1/2\" + GFCI 20A — pelar 1/2\" directo bajo placas T1 LINE + tornillo verde (cero inserción trasera; LOAD encintado)", "Коробка и винтовой зажим (0 Wago в T1): Зачистка 1/2\" под прижимные пластины T1 LINE + винт земли (LOAD заклеен)")
+        whereEn: "Face EAST toward the toilet wall (Left = 35\" tile stop, Right = SE corner at 82-1/8\"). Measure South from the North tub wall.",
+        whereEs: "Mira al ESTE frente al inodoro (Izquierda = tope azulejo 35\", Derecha = esquina SE 82-1/8\"). Mide desde el Muro Norte.",
+        whereRu: "Встаньте лицом на ВОСТОК к унитазу (слева — край плитки 35\", справа — ЮВ угол 82-1/8\").",
+        grabRows: [
+          {
+            key: t("Dedicated Bidet Run (YELLOW 12/2)", "Ramal Propio Bidet (AMARILLO 12/2)", "Линия биде (ЖЁЛТЫЙ 12/2)"),
+            val: t("Runs straight up furred East wall into attic box JB-BATH (Spare #19 ready)", "Sube directo por el muro Este engrosado hasta JB-BATH (listo para Reserva #19)", "Прямо вверх по стене в коробку JB-BATH (под резерв #19)"),
+            tag: "22 ft"
+          },
+          {
+            key: t("Vertical Box & GFCI (T1)", "Caja Vertical y GFCI (T1)", "Вертикальная коробка T1"),
+            val: t("Deep 1-gang box + 20A Slim GFCI on LINE clamps only (leave LOAD taped)", "Caja profunda + GFCI 20A solo en placas LINE (dejar cinta en LOAD)", "Глубокая коробка + УЗО 20А только на LINE (LOAD заклеен)"),
+            tag: "LINE only"
+          }
         ],
         actions: [
           {
             id: "e3a",
-            en: "Verify J-01 1-5/8\" furring plane first so T1 box face sits flush with 1/2\" Mold-Guard drywall + 3-bay wainscot panel.",
-            es: "Verifica primero el plomo del engrosado J-01 de 1-5/8\" para que la caja T1 asiente al ras del panel.",
-            ru: "Проверьте плоскость обрешётки J-01 (1-5/8\"), чтобы коробка T1 встала заподлицо с обшивкой."
+            en: "Check the 1-5/8\" East wall furring depth first so T1 sits flush with finished 1/2\" drywall and wainscot.",
+            es: "Revisa primero el engrosado de 1-5/8\" para que la caja T1 quede al ras del yeso 1/2\" y el lambrín.",
+            ru: "Сначала проверьте обрешётку 1-5/8\", чтобы коробка T1 встала заподлицо с чистовой обшивкой."
           },
           {
             id: "e3b",
-            en: "Install vertical 1-gang deep box T1 at " + fmtIn(t1.yIn) + " South of North wall and " + shortTapeH(t1.affIn) + " (>36\" from tub rim).",
-            es: "Instala caja vertical profunda T1 a " + fmtIn(t1.yIn) + " Sur del Muro Norte y " + shortTapeH(t1.affIn) + " (>36\" de la tina).",
-            ru: "Установите вертикальную коробку T1 в " + fmtIn(t1.yIn) + " от северной стены на высоте " + shortTapeH(t1.affIn) + " (>36\" от ванны)."
+            en: "Mount vertical box T1 at " + fmtIn(t1.yIn) + " South of North wall, " + shortTapeH(t1.affIn) + " (more than 36\" past tub).",
+            es: "Instala caja vertical T1 a " + fmtIn(t1.yIn) + " Sur del Muro Norte y " + shortTapeH(t1.affIn) + " (a más de 36\" de la tina).",
+            ru: "Установите вертикальную коробку T1 в " + fmtIn(t1.yIn) + " от северной стены на " + shortTapeH(t1.affIn) + "."
           },
           {
             id: "e3c",
-            en: "Pull a dedicated continuous YELLOW 12/2 (~22 ft) leg from T1 straight up into Attic JB-BATH before closing walls.",
-            es: "Tiende un ramal continuo independiente AMARILLO 12/2 (~22 pies) desde T1 directo hasta JB-BATH antes de cerrar.",
-            ru: "Протяните отдельную цельную ветку ЖЁЛТЫЙ 12/2 (~22 фут) от T1 прямо в чердачную коробку JB-BATH."
+            en: "Pull one unbroken 22 ft YELLOW 12/2 leg from T1 straight up to attic box JB-BATH before hanging board.",
+            es: "Tiende un tramo continuo de 22 pies AMARILLO 12/2 de T1 directo a JB-BATH antes de cerrar el muro.",
+            ru: "Протяните цельную ветку 22 фут ЖЁЛТЫЙ 12/2 от T1 прямо в JB-BATH до зашивки стены."
           },
           {
             id: "e3d",
-            en: "Label the T1 cable inside JB-BATH \"T1 BIDET 12/2 — SPARE #19 READY\" and land T1 strictly on LINE terminals.",
-            es: "Etiqueta el cable dentro de JB-BATH \"T1 BIDET 12/2 — SPARE #19 READY\" y conecta T1 únicamente en LINE.",
-            ru: "Подпишите кабель в JB-BATH «T1 BIDET 12/2 — SPARE #19 READY» и подключите T1 строго на клеммы LINE."
+            en: "Label the attic end 'T1 BIDET 12/2 — SPARE 19 READY' and land T1 strictly on LINE screw clamps.",
+            es: "Etiqueta en ático 'T1 BIDET 12/2 — SPARE 19 READY' y conecta T1 únicamente en placas LINE.",
+            ru: "Подпишите конец в JB-BATH «T1 BIDET 12/2» и подключите T1 строго на клеммы LINE."
           }
         ],
-        guardEn: "NEC 406.9(C) & Split-Ready Rule: Keep T1 >36\" horizontally from the 32\" tub rim, and never daisy-chain T1 off V1 so T1 can move to Spare #19 later with zero wall demo.",
-        guardEs: "NEC 406.9(C) y Reserva #19: Mantén T1 a >36\" del borde de tina y nunca puentées T1 desde V1 para poder separarlo a Reserva #19 sin romper muro.",
-        guardRu: "Держите T1 далее 36\" от края ванны и ведите отдельной линией в JB-BATH без шлейфа от V1.",
-        checkEn: "East Wall Done: T1 mounted at " + fmtIn(t1.yIn) + " S, dedicated YELLOW 12/2 leg tagged inside JB-BATH.",
-        checkEs: "Muro Este Listo: T1 fijo en " + fmtIn(t1.yIn) + " S con su ramal propio AMARILLO 12/2 etiquetado en JB-BATH.",
-        checkRu: "Восточная стена готова: T1 закреплён, отдельная линия ЖЁЛТЫЙ 12/2 подписана в JB-BATH."
+        guardEn: "Keep T1 more than 36\" from the tub rim, and never daisy-chain T1 off V1 so Spare #19 stays easy to split later.",
+        guardEs: "Mantén T1 a más de 36\" de la tina y jamás puentées T1 desde V1 para dejar lista la Reserva #19.",
+        guardRu: "Держите T1 далее 36\" от ванны и ведите отдельной линией в JB-BATH без шлейфа от V1.",
+        checkEn: "T1 is mounted at " + fmtIn(t1.yIn) + " S with its own YELLOW 12/2 leg labeled inside JB-BATH.",
+        checkEs: "T1 fijo en " + fmtIn(t1.yIn) + " S con su ramal propio AMARILLO 12/2 etiquetado en JB-BATH.",
+        checkRu: "Коробка T1 закреплена, отдельная ветка ЖЁЛТЫЙ 12/2 подписана в JB-BATH."
       },
       {
         num: 4,
         pillEn: "4. South Switch & Photo",
         pillEs: "4. Muro Sur y Foto",
         pillRu: "4. Юг и фото",
-        badgeEn: "Step 4 of 4 · Face South Door Wall · BSW 2-Gang on East 32-5/8\" Pier & Photo Gate",
-        badgeEs: "Paso 4 de 4 · Muro Sur · Apagador Doble BSW en Mocheta Este 32-5/8\" y Foto Abierta",
-        badgeRu: "Шаг 4 из 4 · Южная стена · Выключатель BSW на восточном простенке 32-5/8\" и фотоконтроль",
-        titleEn: "South Door Wall — BSW on East Pier (16-5/16\" from SE · Switch 1 = Ceiling, Switch 2 = Vanity)",
-        titleEs: "Muro Sur — BSW en Mocheta Este (16-5/16\" de SE · 1 = Luz Techo, 2 = Arbotantes)",
-        titleRu: "Южная стена — BSW на восточном простенке (16-5/16\" от ЮВ · 1 = Потолок, 2 = Бра)",
+        badgeEn: "Step 4 of 4 · South Door Wall & Open-Wall Photos",
+        badgeEs: "Paso 4 de 4 · Muro Sur de Puerta y Fotos Abiertas",
+        badgeRu: "Шаг 4 из 4 · Южная стена и фотоконтроль",
+        titleEn: "Wire 2-Gang Switch Box BSW & Snap Open-Wall Photos",
+        titleEs: "Conecta Apagador Doble BSW y Toma Fotos Abiertas",
+        titleRu: "Подключите двойной выключатель BSW и сделайте фото стен",
         svgFn: buildStep4SouthWallSvg,
-        whereEn: "Turn right to face SOUTH toward the 28\" outward-swing door (Left = East SE corner 0\" & 32-5/8\" 2-bay pier; Right = West SW corner). Door hinges sit on RIGHT (West jamb) and door knob on LEFT (East jamb) right beside BSW!",
-        whereEs: "Gira mirando al SUR hacia la puerta abatible de 28\" (Izquierda = esquina SE 0\" y mocheta Este de 32-5/8\"; Derecha = esquina SO). ¡Bisagras a la DERECHA (Oeste) y perilla a la IZQUIERDA (Este) junto a BSW!",
-        whereRu: "Встаньте лицом на ЮГ к двери 28\" наружу (слева — ЮВ угол 0\" и восточный простенок 32-5/8\"; петли справа на западе, ручка слева у BSW!).",
-        grab: [
-          t("BSW 3-CABLE BOX (ON/OFF SWITCHES ONLY): Deep 2-gang + 1/2\" ring centered on East pier @ " + fmtIn(bsw.fromSeIn) + " from SE (" + fmtIn(bsw.xIn) + " E of SW), " + shortTapeH(bsw.affIn) + " · Gang 1 = ON/OFF-Only Title 24 §160.5(a) manual-ON vacancy ON/OFF switch (Lutron MS-VPS2H -> BLT ~16 ft) · Gang 2 = Plain Decora single-pole ON/OFF paddle switch (B20 ~26 ft) · JB-BATH feed IN (~16 ft)", "CAJA DOBLE BSW (SOLO APAGADORES ON/OFF NO REGULABLES): Profunda + anillo 1/2\" en mocheta Este a " + fmtIn(bsw.fromSeIn) + " de SE, " + shortTapeH(bsw.affIn) + " · Módulo 1 = Apagador ON/OFF con sensor de vacancia manual Título 24 §160.5(a) (Lutron MS-VPS2H -> BLT) · Módulo 2 = Apagador sencillo Decora ON/OFF (B20)", "КОРОБКА BSW (ТОЛЬКО ВЫКЛЮЧАТЕЛИ ВКЛ/ВЫКЛ): Пост 1 = выключатель с датчиком присутствия Title 24 Lutron MS-VPS2H (BLT) · Пост 2 = обычный клавишный выключатель Decora ВКЛ/ВЫКЛ (B20)"),
-          t("BSW WAGO 221 LEVER MAP (strip 7/16\" / 11mm to clear top stop): Constant Hot (3 wires) = 1× Wago 221-413 · Switched Hots (Sw1 -> BLT & Sw2 -> B20) = 2× Wago 221-412 · Neutrals (3 Whites + vacancy neutral) = 1× Wago 221-415 · Grounds (3 cables + 2 switches = 5) = 1× Wago 221-415", "MAPA WAGO 221 EN BSW (pelar 7/16\" / 11mm hasta el tope): Fase viva (3) = 1× Wago 221-413 · Regresos (BLT y B20) = 2× 221-412 · Neutros = 1× 221-415 · Tierras (5) = 1× 221-415", "СХЕМА WAGO 221 В BSW: Фаза (3) = 1× 221-413 · Отходящие (2) = 2× 221-412 · Нули = 1× 221-415 · Земли (5) = 1× 221-415")
+        whereEn: "Face SOUTH toward the 28\" outward door — Left is the SE corner (Tape 0\"); hinges sit Right, knob Left beside BSW.",
+        whereEs: "Mira al SUR hacia la puerta de 28\" — Izquierda es esquina SE (Cinta 0\"); bisagras a la Derecha, perilla a la Izquierda.",
+        whereRu: "Встаньте лицом на ЮГ к двери 28\" — слева ЮВ угол (0\"); петли справа, ручка слева у BSW.",
+        grabRows: [
+          {
+            key: t("2-Gang Switch Box (BSW)", "Caja Doble de Apagadores (BSW)", "Двойная коробка BSW"),
+            val: t("Deep 2-gang + 1/2\" ring at " + fmtIn(bsw.fromSeIn) + " from SE, " + shortTapeH(bsw.affIn) + " (zero dimmers)", "Caja doble profunda + anillo 1/2\" a " + fmtIn(bsw.fromSeIn) + " de SE, " + shortTapeH(bsw.affIn) + " (cero dimmers)", "Глубокая двойная + кольцо 1/2\" в " + fmtIn(bsw.fromSeIn) + " от ЮВ (без диммеров)"),
+            tag: "16 ft 12/2"
+          },
+          {
+            key: t("Two ON/OFF Switches", "Dos Apagadores ON/OFF", "Два выключателя ВКЛ/ВЫКЛ"),
+            val: t("Switch 1: manual-ON vacancy sensor (ceiling light) · Switch 2: plain ON/OFF (sconces)", "Módulo 1: sensor vacancia manual (techo) · Módulo 2: ON/OFF sencillo (arbotantes)", "Пост 1: датчик присутствия (потолок) · Пост 2: клавишный ВКЛ/ВЫКЛ (бра)"),
+            tag: "0 dimmers"
+          },
+          {
+            key: t("BSW Wago Lever Splices", "Empalmes Wago en BSW", "Клеммы Wago в BSW"),
+            val: t("Strip 7/16\" — 3-port on hot, 2-port on switch legs, 5-port on neutrals & grounds", "Pelar 7/16\" — 3 puertos en fase, 2 puertos en regresos, 5 puertos en neutros y tierras", "Зачистка 11 мм — 3 порта фаза, 2 порта выходы, 5 портов нули и земля"),
+            tag: "Wago 221"
+          }
         ],
         actions: [
           {
             id: "e4a",
-            en: "Verify 28\" outward door has West hinges (right) and East knob (left), then install deep 2-gang BSW + 1/2\" ring at " + fmtIn(bsw.fromSeIn) + " West of SE, " + shortTapeH(bsw.affIn) + ".",
-            es: "Verifica puerta 28\" con bisagras al Oeste y perilla al Este, e instala caja doble BSW + anillo 1/2\" a " + fmtIn(bsw.fromSeIn) + " de SE, " + shortTapeH(bsw.affIn) + ".",
-            ru: "Проверьте петли двери 28\" справа (Запад) и ручку слева (Восток), установите коробку BSW в " + fmtIn(bsw.fromSeIn) + " от ЮВ на " + shortTapeH(bsw.affIn) + "."
+            en: "Confirm 28\" door hinges sit West (right) and knob East (left), then mount deep 2-gang BSW at " + fmtIn(bsw.fromSeIn) + " from SE, " + shortTapeH(bsw.affIn) + ".",
+            es: "Confirma bisagras al Oeste y perilla al Este, y fija caja doble BSW a " + fmtIn(bsw.fromSeIn) + " de SE, " + shortTapeH(bsw.affIn) + ".",
+            ru: "Проверьте петли двери на Западе и ручку на Востоке, закрепите BSW в " + fmtIn(bsw.fromSeIn) + " от ЮВ на " + shortTapeH(bsw.affIn) + "."
           },
           {
             id: "e4b",
-            en: "Pull YELLOW 12/2 (~16 ft) feed from JB-BATH into BSW; splice Constant Hot in 1× Wago 221-413, Neutrals in 1× 221-415, Grounds in 1× 221-415, and Switched Hots in 2× 221-412 (Sw1=Title 24 MS-VPS2H vacancy ON/OFF to BLT, Sw2=plain ON/OFF to B20).",
-            es: "Tiende línea viva AMARILLO 12/2 (~16 pies) a BSW; une Fase en 1× Wago 221-413, Neutros en 1× 221-415, Tierras en 1× 221-415 y Regresos en 2× 221-412 (Sw1=sensor vacancia MS-VPS2H ON/OFF a BLT, Sw2=apagador sencillo ON/OFF a B20).",
-            ru: "Заведите 12/2 в BSW; соберите фазу в 1× Wago 221-413, нули в 1× 221-415, земли в 1× 221-415 и выходы выключателей ВКЛ/ВЫКЛ в 2× 221-412."
+            en: "Pull 16 ft YELLOW 12/2 from JB-BATH into BSW and wire Switch 1 vacancy ON/OFF (BLT) + Switch 2 plain ON/OFF (sconces).",
+            es: "Tiende 16 pies AMARILLO 12/2 de JB-BATH a BSW y conecta Módulo 1 vacancia ON/OFF (BLT) + Módulo 2 ON/OFF (arbotantes).",
+            ru: "Заведите 16 фут ЖЁЛТЫЙ 12/2 в BSW и подключите Пост 1 с датчиком (BLT) + Пост 2 клавишный (бра)."
           },
           {
             id: "e4c",
-            en: "Verify JB-BATH feeds V1 LINE (with BFAN on V1 LOAD), T1 LINE-only (LOAD taped shut), and BSW directly so lights never go dark.",
-            es: "Verifica que JB-BATH alimente V1 LINE (BFAN en V1 LOAD), T1 solo LINE (LOAD encintado) y BSW directo para no quedar a oscuras.",
-            ru: "Проверьте схему JB-BATH: V1 LINE (вытяжка BFAN на V1 LOAD), T1 только LINE и прямое питание света на BSW."
+            en: "Verify BSW feeds straight from JB-BATH (never off V1 or T1 LOAD) so lights stay on if a GFCI trips.",
+            es: "Verifica que BSW venga directo de JB-BATH (jamás de LOAD) para que las luces no se apaguen si salta un GFCI.",
+            ru: "Убедитесь, что питание BSW идёт напрямую от JB-BATH мимо УЗО, чтобы свет не гас."
           },
           {
             id: "e4d",
-            en: "Install 1/16\" nail plates, firestop attic holes, and photograph all 7 open-wall boxes + JB-BATH with a tape measure.",
-            es: "Instala placas metálicas 1/16\", sella pases al ático y fotografía las 7 cajas abiertas + JB-BATH con cinta métrica.",
-            ru: "Поставьте пластины 1/16\", огнезащиту и снимите все 7 открытых коробок + JB-BATH с рулеткой."
+            en: "Add 1/16\" nail plates, firestop top-plate holes, and photograph all 7 open-wall boxes plus JB-BATH with a tape.",
+            es: "Coloca placas 1/16\", sella pases al ático con cortafuego y fotografía las 7 cajas abiertas más JB-BATH con cinta.",
+            ru: "Установите пластины 1/16\", огнезащиту и сфотографируйте все 7 открытых коробок + JB-BATH с рулеткой."
           }
         ],
-        guardEn: "ZERO DOUBLE-GFCI & ZERO DARK-ROOM TRIP: Dining Subpanel #13 uses standard 20A Eaton BR120; T1 is LINE-only, V1 LOAD feeds ONLY over-tub BFAN, and both BSW light gangs stay 100% off GFCI LOAD.",
-        guardEs: "CERO DOBLE GFCI Y CERO APAGÓN: Breaker estándar 20A BR120 en #13; T1 solo LINE, V1 LOAD alimenta SOLO extractor BFAN, y ambos apagadores de luz en BSW quedan fuera de LOAD.",
-        guardRu: "БЕЗ ТЕМНОТЫ ПРИ СРАБАТЫВАНИИ УЗО: Т1 только на LINE, к V1 LOAD подключена только вытяжка BFAN, а обе клавиши света BSW идут мимо УЗО.",
-        checkEn: "Complete: All 7 Bathroom #13 boxes + JB-BATH roughed in 100% YELLOW 12/2, nail-plated, and photographed.",
-        checkEs: "Completo: Las 7 cajas #13 del baño + JB-BATH cableadas 100% en AMARILLO 12/2, con placas y fotografiadas.",
-        checkRu: "Готово: Все 7 точек линии #13 + JB-BATH разведены 100% ЖЁЛТЫМ 12/2, защищены пластинами и сняты на фото."
+        guardEn: "Neither light switch runs through GFCI LOAD: V1 LOAD feeds only the tub fan BFAN, and T1 LOAD stays taped shut.",
+        guardEs: "Ningún apagador pasa por GFCI LOAD: V1 LOAD protege solo al extractor BFAN y T1 LOAD queda encintado.",
+        guardRu: "Выключатели света не идут через УЗО LOAD: к V1 LOAD подключён только BFAN, а T1 LOAD заклеен.",
+        checkEn: "All 7 Bathroom #13 boxes and JB-BATH are wired in YELLOW 12/2, nail-plated, and photographed.",
+        checkEs: "Las 7 cajas #13 del baño y JB-BATH están cableadas en AMARILLO 12/2, con placas y fotografiadas.",
+        checkRu: "Все 7 коробок линии #13 и JB-BATH разведены ЖЁЛТЫМ 12/2, защищены и сняты на фото."
       }
     ];
   }
@@ -577,25 +621,34 @@
     return html;
   }
 
+  function renderKvRows(rows) {
+    if (!Array.isArray(rows) || !rows.length) return "";
+    return '<div class="u4h-kv-grid">' + rows.map(function (r) {
+      return '<div class="u4h-kv-row' + (r.tag ? "" : " no-tag") + '">' +
+        '<span class="u4h-kv-key">' + esc(r.key) + '</span>' +
+        '<span class="u4h-kv-val">' + esc(r.val) + '</span>' +
+        (r.tag ? '<span class="u4h-cut-pill">' + esc(r.tag) + '</span>' : '') +
+      '</div>';
+    }).join("") + '</div>';
+  }
+
   function renderSingleStep(st, idx, total) {
     var html = '<section class="u4h-card" data-pbp-card="' + idx + '" style="margin-bottom:14px;">' +
       '<div class="u4h-card-head"><div>' +
-        '<div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#0f766e;margin-bottom:3px;">' + esc(t(st.badgeEn, st.badgeEs, st.badgeRu)) + '</div>' +
+        '<div style="font-size:0.78rem;font-weight:700;color:#0f766e;margin-bottom:3px;">' + esc(t(st.badgeEn, st.badgeEs, st.badgeRu)) + '</div>' +
         '<h2 class="u4h-title">' + bi(st.titleEn, st.titleEs, st.titleRu) + '</h2>' +
       '</div></div>' +
       st.svgFn() +
       '<div class="u4h-info-box" data-crew-slot="where" style="margin-top:12px;border-left:4px solid #15803d;">' +
-        '<div class="u4h-info-title">' + esc(t("Where to Stand & Hook Tape 0\"", "Dónde Pararte y Enganchar Cinta 0\"", "Где встать и откуда мерить 0\"")) + '</div>' +
-        '<div style="margin:4px 0 0;">' + bi(st.whereEn, st.whereEs, st.whereRu) + '</div>' +
+        '<div class="u4h-info-title">' + esc(t("Where to Stand", "Dónde Pararte", "Где встать")) + '</div>' +
+        '<div style="margin:2px 0 0;">' + bi(st.whereEn, st.whereEs, st.whereRu) + '</div>' +
       '</div>' +
       '<div class="u4h-info-box" data-crew-slot="grab" style="margin-top:10px;border-left:4px solid #ca8a04;">' +
-        '<div class="u4h-info-title">' + esc(t("Exact Wire Gauge (YELLOW 12/2), Cut Length, Box & Connection Type", "Calibre Exacto (AMARILLO 12/2), Largo, Caja y Tipo de Conexión", "Точный кабель (ЖЁЛТЫЙ 12/2), длина, коробки и тип клемм")) + '</div>' +
-        '<ul style="margin:6px 0 0 18px;padding:0;">' +
-          st.grab.map(function (g) { return '<li style="margin-bottom:4px;">' + esc(g) + '</li>'; }).join("") +
-        '</ul>' +
+        '<div class="u4h-info-title">' + esc(t("Wire & Parts for This Step (YELLOW 12/2)", "Cable y Piezas de Este Paso (AMARILLO 12/2)", "Кабель и детали этого шага (ЖЁЛТЫЙ 12/2)")) + '</div>' +
+        renderKvRows(st.grabRows) +
       '</div>' +
       '<div data-crew-slot="actions" style="margin-top:12px;">' +
-        '<h3 class="u4h-section-title" style="margin:0 0 8px;">' + esc(t("Do in This Exact Order", "Hazlo en Este Orden Exacto", "Выполняйте строго по порядку")) + '</h3>';
+        '<h3 class="u4h-section-title" style="margin:0 0 8px;">' + esc(t("Steps", "Pasos en Orden", "Пошагово")) + '</h3>';
 
     st.actions.forEach(function (a, ai) {
       var done = Boolean(state.checked[a.id]);
@@ -607,10 +660,10 @@
 
     html += '</div>' +
       '<div class="u4h-callout" data-crew-slot="guard" style="margin-top:10px;padding:10px 12px;border-radius:8px;border-left:4px solid #dc2626;background:rgba(220,38,38,0.07);">' +
-        '<strong>' + esc(t("Stop & Mistake Guard:", "Pausa y Regla Crítica:", "Стоп и защита от ошибок:")) + '</strong> ' + bi(st.guardEn, st.guardEs, st.guardRu) +
+        '<strong>' + esc(t("Watch Out:", "Cuidado:", "Внимание:")) + '</strong> ' + bi(st.guardEn, st.guardEs, st.guardRu) +
       '</div>' +
       '<div class="u4h-info-box" data-crew-slot="check" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">' +
-        '<p style="margin:0;flex:1 1 240px;"><strong>' + esc(t("Done Check:", "Verificación:", "Проверка:")) + '</strong> ' + bi(st.checkEn, st.checkEs, st.checkRu) + '</p>';
+        '<p style="margin:0;flex:1 1 240px;"><strong>' + esc(t("Ready for Next Step:", "Listo cuando:", "Готово, когда:")) + '</strong> ' + bi(st.checkEn, st.checkEs, st.checkRu) + '</p>';
 
     if (!state.showAll) {
       html += '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
@@ -628,10 +681,10 @@
     document.documentElement.setAttribute("lang", state.lang);
     var holdEl = document.getElementById("u4hHoldStrip");
     if (holdEl) {
-      holdEl.innerHTML = '<strong>' + esc(t("20A Wire & Wago Rule (Circuit #13):", "Regla 20A y Wago (Circuito #13):", "Правило 20А и Wago (Линия #13):")) + '</strong> ' +
-        esc(t("Use ONLY YELLOW 12/2 Cu NM-B on EVERY Bathroom box, switch, fan, and sconce leg (NEVER 14/2 White!) · JB-BATH = 4-11/16\"×2-1/8\" metal (42 cu in) · T1 LINE-only · V1 LOAD -> BFAN ONLY · BSW lights 100% off GFCI LOAD.",
-              "Usa SOLO AMARILLO 12/2 Cu NM-B en CADA punto del baño (¡NUNCA 14/2!) · JB-BATH metálica 4-11/16\" (42 plg³) · T1 solo LINE · V1 LOAD alimenta SOLO BFAN · Luces BSW fuera de LOAD.",
-              "ТОЛЬКО ЖЁЛТЫЙ 12/2 на всех точках ванной · JB-BATH металл 4-11/16\" (42 дюйм³) · T1 только LINE · На V1 LOAD только BFAN · Свет BSW мимо УЗО."));
+      holdEl.innerHTML = '<strong>' + esc(t("Circuit #13 Rule:", "Regla Circuito #13:", "Правило линии #13:")) + '</strong> ' +
+        esc(t("Use ONLY YELLOW 12/2 (20A) + Wago 221 levers · Zero dimmers · Only tub fan BFAN goes on V1 LOAD.",
+              "Usa SOLO AMARILLO 12/2 (20A) + palancas Wago 221 · Cero atenuadores · Solo BFAN va en V1 LOAD.",
+              "ТОЛЬКО ЖЁЛТЫЙ 12/2 (20А) + клеммы Wago 221 · Без диммеров · На V1 LOAD только вытяжка BFAN."));
     }
 
     var host = document.getElementById("u4hBody");

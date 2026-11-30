@@ -549,28 +549,28 @@
       if (m.squareOk) {
         parts.push('<div style="margin-top:6px;color:var(--lock);font-weight:600">' +
           L(
-            "✓ Frame is square: |Diag A − Diag B| = " + fmtIn(m.diagDiff) + " (≤ 1/8\"). Build bookcase straight to the smallest measured width & height.",
-            "✓ Escuadra confirmada: |Diag A − Diag B| = " + fmtIn(m.diagDiff) + " (≤ 1/8\"). El marco está a escuadra — puedes construir la caja recta al menor ancho/alto.",
-            "✓ Геометрия в норме: |Диаг. А − Диаг. Б| = " + fmtIn(m.diagDiff) + " (≤ 1/8\"). Проём прямоугольный — собирайте корпус по наименьшим замерам ширины и высоты."
+            "✓ Frame is square (" + fmtIn(m.diagDiff) + " diff, max 1/8\"): build bookcase straight to the smallest width and height.",
+            "✓ Marco a escuadra (" + fmtIn(m.diagDiff) + " dif., máx. 1/8\"): arma el librero recto al menor ancho y alto medidos.",
+            "✓ Проём в норме (" + fmtIn(m.diagDiff) + ", до 1/8\"): собирайте корпус по наименьшим замерам ширины и высоты."
           ) +
         "</div>");
       } else {
         var dirTxt = m.leanDir === "left"
           ? L(
-              "Top of frame leans LEFT (West toward Bathroom A) because Diag A (TL→BR) is longer than Diag B (TR→BL).",
-              "La parte superior del marco se inclina a la IZQUIERDA (Oeste hacia Baño A) porque Diag A es mayor que Diag B.",
-              "Верх коробки завален ВЛЕВО (на Запад к ванной A), так как Диагональ А (ВЛ→НП) длиннее Диагонали Б (ВП→НЛ)."
+              "Top leans LEFT toward Bathroom A.",
+              "Arriba se inclina a la IZQUIERDA hacia Baño A.",
+              "Верх завален ВЛЕВО к ванной A."
             )
           : L(
-              "Top of frame leans RIGHT (East toward Bedroom C) because Diag B (TR→BL) is longer than Diag A (TL→BR).",
-              "La parte superior del marco se inclina a la DERECHA (Este hacia Recámara C) porque Diag B es mayor que Diag A.",
-              "Верх коробки завален ВПРАВО (на Восток к спальне C), так как Диагональ Б (ВП→НЛ) длиннее Диагонали А (ВЛ→НП)."
+              "Top leans RIGHT toward Bedroom C.",
+              "Arriba se inclina a la DERECHA hacia Recámara C.",
+              "Верх завален ВПРАВО к спальне C."
             );
         parts.push('<div style="margin-top:6px;color:var(--crimson);font-weight:600">' +
           L(
-            "⚠ Out of square by " + fmtIn(m.diagDiff) + " (> 1/8\"): " + dirTxt + " Carpentry action: reduce inscribed box width or plan face-frame scribing/shimming, and verify swing with full-size cardboard mockup before cutting wood.",
-            "⚠ Descuadre de " + fmtIn(m.diagDiff) + " (> 1/8\"): " + dirTxt + " Acción de carpintería: NO cortes a medida nominal — descuenta el desplome en el ancho inscrito o cepilla/calza el marco frontal y prueba primero en plantilla de cartón.",
-            "⚠ Перекос диагоналей " + fmtIn(m.diagDiff) + " (> 1/8\"): " + dirTxt + " Действие плотника: НЕ пилить в номинал — уменьшить вписанную ширину корпуса либо заложить подгонку лицевой рамки и сначала проверить поворот картонным шаблоном."
+            "⚠ Out of square by " + fmtIn(m.diagDiff) + ": " + dirTxt + " Reduce box width or scribe face frame, and test swing with cardboard first.",
+            "⚠ Descuadre de " + fmtIn(m.diagDiff) + ": " + dirTxt + " Reduce el ancho o ajusta el marco frontal y prueba con plantilla de cartón.",
+            "⚠ Перекос " + fmtIn(m.diagDiff) + ": " + dirTxt + " Уменьшите ширину корпуса и проверьте поворот картонным шаблоном."
           ) +
         "</div>");
       }
@@ -692,8 +692,10 @@
     return '<details class="u4h-5slot-summary" style="margin-top:12px;padding:10px 12px;border:1px solid rgba(100,116,139,0.25);border-radius:8px;">' +
       '<summary style="cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center;">' +
         '<span>Field Quick-Check Card (Where · Grab · Steps · Guard · Verify)</span>' +
-        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">↻ Refresh</button>' +
       '</summary>' +
+      '<div style="margin-top:8px;display:flex;justify-content:flex-end;">' +
+        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">↻ Refresh</button>' +
+      '</div>' +
       '<div data-crew-slot="where" style="margin-top:8px;"><strong>Where &amp; 0&quot; Datum:</strong> ' + esc(whereTxt) + '</div>' +
       '<div data-crew-slot="grab" style="margin-top:6px;"><strong>Tools &amp; Materials:</strong> ' + esc(grabTxt) + '</div>' +
       '<div data-crew-slot="actions" style="margin-top:6px;"><strong>Ordered Steps:</strong>' + rows + '</div>' +
@@ -713,9 +715,9 @@
     if (holdEl) {
       holdEl.className = "u4h-hold-strip is-danger";
       holdEl.innerHTML = L(
-        "<strong>DO NOT CUT WOOD OR DRILL PIVOTS YET:</strong> Enter all 9 inside-jamb measurements of <strong>Middle Doorway B</strong> (NEVER Bathroom Door A: 27-1/4\" × 79-3/8\"), pass the dual-door swing mockup (LG 55\" open-door depth), hold back/grille cuts for rated free-area review, and <strong>move LG WashTower into closet BEFORE hanging door</strong>.",
-        "<strong>NO CORTAR MADERA NI PERFORAR TODAVÍA:</strong> Completa las 9 medidas interiores de la <strong>Puerta Central B</strong> (NUNCA Puerta A del Baño 27-1/4\" × 79-3/8\"), aprueba giro doble (55\" puerta LG abierta), pausa cortes de respaldo/rejillas hasta validar área libre y <strong>mete la LG WashTower ANTES de colgar la puerta</strong>.",
-        "<strong>НЕ ПИЛИТЬ И НЕ СВЕРЛИТЬ ОСИ ДО ПРОВЕРКИ:</strong> Снимите все 9 внутренних замеров <strong>среднего проёма B</strong> (НЕ путать с дверью ванной A: 27-1/4\" × 79-3/8\"), проверьте шаблон двойного открывания (глубина LG с открытым люком 55\"), держите на паузе вырезы под решётки до расчёта живого сечения и <strong>завезите колонну LG WashTower В НИШУ ДО навески шкаф-двери</strong>."
+        "<strong>Before Cutting Wood:</strong> Measure all 9 points on <strong>Middle Doorway B</strong> (never Bathroom Door A), check vent free area, and move WashTower in first.",
+        "<strong>Antes de Cortar Madera:</strong> Mide los 9 puntos en <strong>Puerta Central B</strong> (nunca Puerta A), valida área libre de rejilla y mete la WashTower primero.",
+        "<strong>До раскроя дерева:</strong> Снимите 9 замеров <strong>среднего проёма B</strong> (не двери ванной A), проверьте вентиляцию и сначала завезите WashTower."
       );
     }
 
@@ -817,30 +819,31 @@
           "</div>" +
         "</div>" +
         '<div class="u4h-info-box">' +
-          '<div class="u4h-info-title">' + L("Important Wall A–B Framing Note", "Actualización importante del Muro A–B", "Важное примечание по каркасу стены A–B и порядку монтажа") + "</div>" +
+          '<div class="u4h-info-title">' + L("Wall A–B Framing & Swing Rules", "Muro A–B y Reglas de Giro", "Каркас стены A–B и порядок монтажа") + "</div>" +
           '<ul class="u4h-info-list">' +
-            "<li>" + L("Bathroom uses a locked 28\" outward-swing hinged hallway door (pocket door retired Nov 24) — verify actual Wall A–B studs on site before anchoring left pivot blocking.", "El baño usa una puerta abatible estándar de 28\" hacia el pasillo (puerta corrediza retirada el 24 nov) — verifica los postes reales del muro A–B en obra antes de anclar el refuerzo del pivote izquierdo.", "В ванной утверждена распашная дверь 28\" наружу в коридор (кассетная дверь отменена 24 нояб.) — проверьте фактические стойки стены A–B на месте перед креплением закладной под левую ось.") + "</li>" +
-            "<li>" + L("Left-pivot out-swing into hallway: press the right edge inward to release the push latch, then pull outward.", "El librero pivota a la izquierda abriendo hacia el pasillo: presiona el borde derecho hacia adentro para liberar el seguro y jala hacia afuera.", "Левая осевая петля с открыванием наружу в коридор: нажмите правый край внутрь для расфиксации защёлки и потяните на себя.") + "</li>" +
-            "<li><strong>" + L("Dual-door swing (55\" open depth) & mandatory sequence:", "Giro doble (55\" puerta abierta) y orden obligatorio:", "Проверка открывания обеих дверей (глубина 55\") и порядок работ:") + "</strong> " + L("During mockup verify move-in, service access & full swing with BOTH bookcase door and LG WKG101HVA doors open (55\" depth with door open + 4\" rear = 59\" inside 82-5/8\" closet). MOVE LG WashTower into closet BEFORE hanging Murphy bookcase door.", "En la maqueta verifica acceso y giro con AMBAS puertas abiertas (LG WKG101HVA mide 55\" de fondo con puerta abierta + 4\" atrás = 59\" dentro del clóset de 82-5/8\"). METER la LG WashTower al clóset ANTES de colgar la puerta librero Murphy.", "На макете проверить занос, сервис и полное открывание ОБЕИХ дверей (глубина колонны LG WKG101HVA с открытым люком 55\" + 4\" сзади = 59\" внутри ниши глубиной 82-5/8\"). ЗАВЕЗТИ колонну LG WashTower в нишу СТРОГО ДО навески шкаф-двери Murphy.") + "</li>" +
+            "<li>" + L("Bathroom uses a 28\" outward-swing hinged door (pocket door retired) — verify Wall A–B studs before anchoring pivot blocking.", "El baño usa puerta abatible de 28\" hacia el pasillo (corrediza retirada) — verifica postes del muro A–B antes de fijar refuerzos.", "В ванной распашная дверь 28\" наружу в коридор — проверьте стойки стены A–B перед креплением закладной.") + "</li>" +
+            "<li>" + L("Left-pivot out-swing into hallway: press the right edge inward to release the push latch, then pull outward.", "Pivote izquierdo hacia el pasillo: presiona el borde derecho hacia adentro para soltar el seguro y jala.", "Левая ось наружу в коридор: нажмите правый край внутрь для расфиксации защёлки и потяните на себя.") + "</li>" +
+            "<li><strong>" + L("Move WashTower in first:", "Mete la WashTower primero:", "Сначала завезите WashTower:") + "</strong> " + L("Test full swing with both doors open (55\" open depth), and roll LG WashTower in before hanging door.", "Prueba el giro con ambas puertas abiertas (55\" abierta) y mete la LG WashTower antes de colgar.", "Проверьте открывание обеих дверей (глубина 55\") и установите LG WashTower строго до навески двери.") + "</li>" +
           "</ul>" +
         "</div>";
 
     } else if (state.step === "vents") {
       titleTxt = L("LG Gas WashTower Vents & Safety Release", "Ventilación LG WashTower (Gas) y Apertura Interior", "Вентиляция газовой колонны LG WashTower и безопасность");
       subTxt = L(
-        "HOLD back & grille cuts until rated free-area review passes (LG WKG101HVA delivery scheduled delivery window (10 a.m.–2 p.m. PT) — delivery only, verify rating plate)",
-        "PAUSAR cortes de respaldo y rejillas hasta validar área libre real (entrega LG lun 14 dic (10 a.m.–2 p.m. PT) — solo entrega, revisar placa)",
-        "ПАУЗА на вырезы задней стенки и решёток до проверки живого сечения (доставка LG WKG101HVA — пн, 14 дек., 10:00–14:00 PT; сверить шильдик)"
+        "Hold back & grille cuts until rated free-area review passes, and verify appliance rating plate on delivery",
+        "Pausar cortes de respaldo y rejillas hasta validar área libre real y revisar placa en la entrega",
+        "Пауза на вырезы задней стенки и решёток до проверки живого сечения и шильдика при доставке"
       );
 
       inner =
         '<div class="u4h-svg-wrap">' + renderVentsSvg() + "</div>" +
         '<div class="u4h-info-box">' +
-          '<div class="u4h-info-title">' + L("Appliance & Code Requirements", "Requisitos de seguridad y equipo", "Требования производителя и строительных норм") + "</div>" +
+          '<div class="u4h-info-title">' + L("Appliance & Airflow Requirements", "Requisitos de Equipo y Ventilación", "Требования к габаритам и притоку воздуха") + "</div>" +
           '<ul class="u4h-info-list">' +
-            "<li><strong>LG WKG101HVA:</strong> 27\" " + L("W", "A", "Ш") + " × 30-3/8\" " + L("D", "F", "Г") + " × 74-3/8\" " + L("H", "Alto", "В") + " (" + L('55" depth w/ door open, min 1" sides, 4" rear; legacy Samsung retired; verify rating plate on scheduled delivery window (10 a.m.–2 p.m. PT) delivery', '55" fondo con puerta abierta, mín. 1" lados, 4" atrás; referencia Samsung retirada; revisar placa el lun 14 dic (10 a.m.–2 p.m. PT)', 'глубина 55" с открытой дверцей, зазоры мин. 1" по бокам и 4" сзади; прежняя модель Samsung отменена; проверить паспортный шильдик при доставке пн, 14 дек.') + ").</li>" +
-            "<li><p style=\"margin:0 0 2px;\"><strong>" + L("Mandatory combustion/dryer airflow:", "Ventilación obligatoria:", "Обязательный приток воздуха для горения и сушки:") + "</strong> " + L("HOLD bookcase back & grille cuts until reviewer confirms unobstructed openings with bookcase closed & loaded using RATED FREE/OPEN GRILLE AREA (not outside frame size).", "PAUSAR corte de respaldo/rejillas hasta confirmar con librero cerrado y cargado usando ÁREA LIBRE EFECTIVA de rejilla (no marco exterior).", "НЕ ВЫРЕЗАТЬ заднюю стенку и решётки до подтверждения свободного прохода воздуха по ПАСПОРТНОМУ ЖИВОМУ СЕЧЕНИЮ решётки.") + "</p><p style=\"margin:0;\">" + L('LG ≥ 48 sq in upper (≥ 6 ft / 72" AFF) + ≥ 24 sq in lower (≤ 1 ft / 12" AFF); 2025 CMC §504.4.1 requires 100 sq in net (~170–200 sq in gross wood louver) net makeup air (separate from exterior dryer exhaust).', 'LG ≥ 48 pulg² arriba (≥ 6 pies / 72" NPT) + ≥ 24 pulg² abajo (≤ 1 pie / 12" NPT); CMC 2025 §504.4.1 exige 100 pulg² netas (independiente del ducto exterior de secadora).', 'LG требует ≥ 48 кв. дюйм. вверху (≥ 72" от пола) + ≥ 24 кв. дюйм. внизу (≤ 12" от пола); CMC 2025 §504.4.1 требует ≥ 100 кв. дюйм. чистого притока.') + "</p></li>" +
-            "<li><strong>" + L("Inside release:", "Manija interior:", "Внутренняя ручка безопасности:") + "</strong> " + L("Required so nobody can ever get trapped inside the laundry closet.", "Obligatoria para poder abrir desde adentro del clóset en cualquier momento.", "Обязательна, чтобы шкаф-дверь всегда открывалась изнутри ниши прачечной без ключа и усилия.") + "</li>" +
+            "<li><strong>LG WKG101HVA:</strong> " + L("27\" W × 30-3/8\" D × 74-3/8\" H (55\" with door open; min 1\" sides and 4\" rear; verify rating plate on arrival).", "27\" A × 30-3/8\" F × 74-3/8\" Alto (55\" con puerta abierta; mín. 1\" lados y 4\" atrás; verificar placa al recibir).", "27\" Ш × 30-3/8\" Г × 74-3/8\" В (55\" с открытой дверцей; зазоры мин. 1\" сбоку и 4\" сзади; сверить шильдик).") + "</li>" +
+            "<li><strong>" + L("Hold back & grille cuts:", "Pausar cortes de rejilla:", "Пауза на вырезы решёток:") + "</strong> " + L("Verify unobstructed airflow with bookcase closed and loaded using rated net free grille area (never outer frame size).", "Confirma paso de aire con librero cerrado y cargado usando el área libre neta real de la rejilla.", "Подтвердите проход воздуха при закрытом шкафе по паспортному живому сечению решётки.") + "</li>" +
+            "<li><strong>" + L("Makeup air minimums:", "Mínimos de aire de reposición:", "Норма приточного воздуха:") + "</strong> " + L("Provide min 100 sq in net free area (~170–200 sq in wood louver), including 48+ sq in high and 24+ sq in low.", "Deja mín. 100 pulg² libres netas (~170–200 pulg² en celosía), con 48+ pulg² arriba y 24+ pulg² abajo.", "Обеспечьте мин. 100 кв. дюйм. живого сечения (~170–200 кв. дюйм. жалюзи): 48+ вверху и 24+ внизу.") + "</li>" +
+            "<li><strong>" + L("Inside release:", "Manija interior:", "Внутренняя ручка:") + "</strong> " + L("Required so nobody can ever get trapped inside the laundry closet.", "Obligatoria para poder abrir desde adentro del clóset en cualquier momento.", "Обязательна, чтобы шкаф-дверь всегда открывалась изнутри ниши прачечной.") + "</li>" +
           "</ul>" +
         "</div>";
 
