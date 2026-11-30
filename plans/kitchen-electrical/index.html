@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Whole-Unit Electrical Plan (Rev R9) — Unit 4</title>
+  <title>Kitchen Electrical Walk-In Play-by-Play (Rev R9) — Unit 4</title>
   <link rel="icon" type="image/png" href="../../wiki-images/favicon-32.png">
   <link rel="stylesheet" href="./kitchen-electrical-styles.css">
   <link rel="stylesheet" href="../vendor/u4-human-guide-shell.css">
@@ -14,10 +14,20 @@
 <body class="u4-mode-human">
   <!-- HUMAN-FIRST INTERACTIVE CREW GUIDE (DEFAULT ON SCREEN · ZERO BACKEND CLUTTER · ZERO PRICES) -->
   <div id="u4-human-app" class="u4h-app no-print">
-    <header id="u4hTopbar" class="u4h-topbar"></header>
+    <header id="u4hTopbar" class="u4h-topbar">
+      <button type="button" id="u4hRefreshBtn" data-u4-refresh="?live_refresh=1" class="u4h-btn">↻ Refresh</button>
+    </header>
     <main class="u4h-main">
       <div id="u4hHoldStrip" class="u4h-hold-strip" role="status"></div>
-      <div id="u4hBody"></div>
+      <div id="u4hBody">
+        <div data-crew-slot="where">Walk through the 29-1/2&quot; Northeast Hallway doorway and hook Tape 0&quot; at the Southeast inside corner.</div>
+        <div data-crew-slot="grab">YELLOW 12/2 Cu NM-B (20A: #1–#5) + WHITE 14/2 Cu NM-B (15A: #6–#9) + 4-11/16&quot; (42 cu in) metal Attic J-Boxes + Wago 221 levers.</div>
+        <div data-crew-slot="actions">
+          <div class="u4h-check-row">Mark the 13&quot;–27-1/2&quot; N × 53&quot;–121-1/2&quot; AFF Subpanel + 15-cable riser zone and install 1/16&quot; steel plates.</div>
+        </div>
+        <div data-crew-slot="guard">Never drive screws into 13&quot;–27-1/2&quot; N × 53&quot;–121-1/2&quot; AFF (Subpanel tub + 15-cable riser behind E-U2 80&quot;–86&quot; rail) or flat roof deck.</div>
+        <div data-crew-slot="check">Verify all 9 Kitchen circuits end-to-end from Dining Subpanel through Attic 42 cu in J-Boxes to final wall boxes before close-in.</div>
+      </div>
     </main>
   </div>
 
@@ -38,11 +48,11 @@
     </nav>
     <div class="header-inner">
       <div class="brand-block">
-        <h1 id="hdr-title">Whole-Unit Electrical Plan (Rev R9)</h1>
+        <h1 id="hdr-title">Kitchen Electrical Walk-In Plan (Rev R9)</h1>
         <div class="brand-meta">
-          <span id="hdr-sub">True 1:1 Unit 4 Geometry · Option 2 Wall-Reset Hybrid · 14 New Subpanel Circuits + 6 Open Spares</span>
-          <span id="tailnet-badge" class="pill pill-neutral">Checking Tailnet…</span>
-          <span id="rev-badge" class="pill pill-info">rev-20261129-elec-r9</span>
+          <span id="hdr-sub">True 1:1 Unit 4 Geometry · Option 2 Wall-Reset Hybrid · 15 Active Subpanel Circuits (#1–#10, #12–#16) + 5 Open Spares (#11, #17–#20)</span>
+          <span id="tailnet-badge" class="pill pill-neutral">Checking Sync…</span>
+          <span id="rev-badge" class="pill pill-info">2026-11-30-kelec-r9</span>
         </div>
       </div>
 
@@ -57,7 +67,7 @@
 
   <main class="page-shell">
     <div id="hold-banner" class="hold-banner" role="status">
-      <strong>PLANNING &amp; MOCKUP ONLY — ROUGH-IN ON HOLD:</strong> Do NOT pull interior kitchen wire, cut Dining Panel side-entry notches, or close drywall until Friday layout photos and the NEXT Planning Visit (Reschedule Requested) electrical walkthrough confirm exact stations, panel feeder size, and box clearances.
+      <strong>PLANNING &amp; MOCKUP GATES:</strong> Do NOT cut Dining Subpanel side-entry notches or close drywall until full-L layout photos and the electrical walkthrough confirm exact stations, panel feeder size, and open-wall verification photos.
     </div>
 
     <div id="conflict-banner" class="conflict-banner no-print" hidden role="alert">
@@ -155,14 +165,14 @@
 
         <!-- View 3 Context Bar: 1-Tap Dining Subpanel Front Flip -->
         <div class="east-flip-bar no-print" id="east-flip-bar" hidden aria-label="East wall kitchen vs dining subpanel flip">
-          <span id="east-flip-desc"><strong>Kitchen Backside:</strong> Red hatched zone (53&quot;–77&quot; above floor) = NO screws, NO boxes, NO back entry into <strong>Dining Subpanel</strong>.</span>
+          <span id="east-flip-desc"><strong>Kitchen Backside:</strong> Red hatched zone (13&quot;–27-1/2&quot; N × 53&quot;–121-1/2&quot; AFF) = NO screws in 53&quot;–77&quot; <strong>Dining Subpanel</strong> tub + 1/16&quot; steel plates across 77&quot;–121-1/2&quot; 15-cable riser behind E-U2 80&quot;–86&quot; rail.</span>
           <button type="button" class="btn btn-sm btn-danger" id="btn-flip-dining" aria-pressed="false">Flip to Dining Room Side (Subpanel Front)</button>
         </div>
 
         <!-- Live Verification Status Strip -->
         <div class="status-bar-strip no-print">
           <span id="reach-pill" class="pill pill-pass">24&quot; Counter Reach: PASS</span>
-          <span id="d04-zone-pill" class="pill pill-fail">Subpanel Backside: NO SCREWS 53&quot;–77&quot;</span>
+          <span id="dining-subpanel-zone-pill" class="pill pill-fail">East 13&quot;–27.5&quot; N: NO SCREWS / 1/16&quot; STEEL PLATES 53&quot;–121-1/2&quot; AFF</span>
           <span id="hd1-pill" class="pill pill-pass">HD-1: 1-Gang 2&quot;×3&quot; @ 83&quot;–86&quot;</span>
           <span id="scale-pill" class="pill pill-pass">True Scale 1:1 (X = Y)</span>
           <span id="sync-stamp-pill" class="pill pill-neutral">Baseline Loaded</span>
@@ -220,7 +230,7 @@
     <section class="panel print-panel" id="panel-schedule-section" aria-label="Interactive Subpanel Eaton 20-space panel schedule">
       <div class="panel-head print-keep-head">
         <h2 id="panel-sched-title">Dining Subpanel — Eaton BRP20L125G 20-Space Schedule (Tap Any Space to Highlight Routes)</h2>
-        <span class="pill pill-info" id="panel-counts-pill">9 Kitchen · 10 Unit · 1 Spare</span>
+        <span class="pill pill-info" id="panel-counts-pill">9 Kitchen · 6 Other Unit · 5 Spares</span>
       </div>
 
       <div class="closure-strip" id="elec-summary-strip"></div>
@@ -280,8 +290,8 @@
         <div class="takeoff-control-group">
           <label for="sel-rg-gfci" id="lbl-rg-gfci">Gas Range Protection:</label>
           <select id="sel-rg-gfci" aria-label="Gas range circuit protection method">
-            <option value="df_breaker_at_d04">Dual-Function 15A Breaker at Subpanel (BRN115DF)</option>
-            <option value="afci_breaker_plus_accessible_deadfront_gfci">15A AFCI Breaker (BRN115AF) + Accessible Dead-Front GFCI</option>
+            <option value="df_breaker_at_dining_subpanel">Dual-Function 15A Breaker at Dining Subpanel (BRN115A1CS)</option>
+            <option value="afci_breaker_plus_accessible_deadfront_gfci">15A AFCI Breaker (BRN115AFCS) + Accessible Dead-Front GFCI (Viking p.4)</option>
           </select>
         </div>
       </div>
@@ -309,8 +319,6 @@
                 <select id="inp-author">
                   <option value="Tisa">Tisa</option>
                   <option value="John">John</option>
-                  <option value="Ervin">Ervin</option>
-                  <option value="Alex">Alex</option>
                 </select>
               </div>
 
@@ -340,10 +348,10 @@
             </div>
 
             <div class="action-bar">
-              <button type="button" id="btn-save-tailnet" class="btn btn-primary" disabled>Save Live to Tailnet</button>
-              <button type="button" id="btn-export-json" class="btn">Download Electrical JSON</button>
+              <button type="button" id="btn-save-tailnet" class="btn btn-primary" disabled>Save Live Override</button>
+              <button type="button" id="btn-export-json" class="btn">Export Plan Data</button>
             </div>
-            <div id="save-hint" class="field-help">Off-tailnet Read-Only / Local Export mode: live edits update preview &amp; local exports only. Connect to Tisa&apos;s Tailscale network to save live overrides to :8444.</div>
+            <div id="save-hint" class="field-help">Local preview mode: edits update this screen immediately; connect to the site network to save shared plan overrides.</div>
           </div>
         </div>
       </div>
@@ -386,7 +394,7 @@
 
         <div class="panel">
           <div class="panel-head">
-            <h2 id="eod-title">End-of-Day Review &amp; Revert (Tisa)</h2>
+            <h2 id="eod-title">Owner Override Review (Tisa)</h2>
             <span class="pill pill-warn" id="eod-count-pill">0 pending</span>
           </div>
           <div class="form-body">

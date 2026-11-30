@@ -1717,10 +1717,12 @@ html[data-theme="dark"] .u4h-bin-switch[aria-checked="true"] .u4-seg-opt.is-b {
 }
 .u4-lang-seg .u4-seg-opt[aria-checked="true"],
 .u4-lang-seg .u4-seg-opt.is-active {
+  background: var(--accent);
   color: #ffffff;
 }
 html[data-theme="dark"] .u4-lang-seg .u4-seg-opt[aria-checked="true"],
 html[data-theme="dark"] .u4-lang-seg .u4-seg-opt.is-active {
+  background: var(--accent);
   color: #0d181d;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1741,12 +1743,14 @@ html[data-theme="dark"] .u4-lang-seg .u4-seg-opt.is-active {
   }
   .u4-lang-seg,
   .u4h-lang-btn.u4-lang-seg {
-    min-height: 36px;
-    height: 36px;
+    min-height: 40px;
+    height: 40px;
     min-width: 98px;
     padding: 2px;
   }
   .u4-lang-seg .u4-seg-opt {
+    min-height: 36px;
+    height: 36px;
     min-width: 30px;
     padding: 0 5px;
   }
@@ -2124,5 +2128,182 @@ html[data-theme="dark"] .u4-lang-seg .u4-seg-opt.is-active {
   .u4h-panel-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+@media (max-width: 480px) {
+  .u4h-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .u4h-card,
+  .u4h-controls,
+  .u4h-ctrl-row,
+  .u4h-pill-group {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .u4h-pill {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+@keyframes u4SpinRefresh {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.u4h-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.u4h-refresh-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.u4h-refresh-btn.is-loading .u4h-refresh-ic,
+.u4h-refresh-btn.is-loading svg {
+  display: inline-block;
+  animation: u4SpinRefresh 650ms linear infinite;
+}
+@media (max-width: 640px) {
+  .u4h-refresh-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+}
+
+/* Quiet collapsed Options disclosure (Simplicity-First UX: zero button clutter above diagram) */
+.u4h-datum-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.u4h-datum-strip strong {
+  color: var(--fg);
+}
+
+.u4h-quiet-opts {
+  position: relative;
+}
+
+.u4h-quiet-opts > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 4px 10px;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  user-select: none;
+}
+
+.u4h-quiet-opts > summary::-webkit-details-marker {
+  display: none;
+}
+
+.u4h-quiet-opts-body {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Big Thumb-Friendly Next/Prev Pager Buttons */
+.u4h-next-big {
+  min-height: 42px;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Scannable Inline SVG QR + Live Revision Verification Stamp (Print & ?print=1 Only) */
+.u4h-print-qr-stamp {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  margin: 0 0 10px;
+  border: 1.5px solid #0f172a;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  page-break-inside: avoid;
+}
+
+body.u4-mode-blueprint .u4h-print-qr-stamp {
+  display: flex;
+}
+
+@media print {
+  body[data-print-human="1"] #u4-human-app {
+    display: block !important;
+  }
+  body[data-print-human="1"] #u4hTopbar {
+    display: none !important;
+  }
+  .u4h-print-qr-stamp {
+    display: flex !important;
+  }
+}
+
+.u4-refresh-toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99998;
+  background: #1d2b24;
+  color: #f4f5f3;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid #355444;
+  font: 600 13px/1.4 var(--body);
+  max-width: 92vw;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
 }
 /* U4_SLICE_A_MARGINS_TOPBAR_AND_ROOM_DETAILS_END */

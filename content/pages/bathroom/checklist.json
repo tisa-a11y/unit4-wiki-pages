@@ -9,33 +9,33 @@
     },
     {
       "done": false,
-      "en": "Return oversized 20\"×32\" cabinet, verify 10\" flange and 5 tile boxes, and photograph 3 blue-tape layout checks",
+      "en": "Return oversized 20\"×32\" cabinet, verify 10\" toilet flange and 5 tile boxes, and photograph 3 blue-tape wainscot checks",
       "es": "Devolver botiquín 20\"×32\", verificar brida de 10\" y 5 cajas de azulejo, y fotografiar 3 trazos con cinta azul",
       "ru": "Вернуть шкафчик 20\"×32\", проверить фланец 10\" и 5 коробок плитки, сфотографировать 3 разметки синим скотчем"
     },
     {
       "done": false,
-      "en": "Frame 28\" outward hallway door, replace frosted window with solid pine 1×6 casing, and rough all 7 #13 boxes",
-      "es": "Enmarcar puerta 28\" al pasillo, cambiar ventana con contramarco de pino sólido 1×6 e instalar las 7 cajas #13",
-      "ru": "Собрать проём двери 28\" наружу, заменить окно с сосновым наличником 1×6 и установить все 7 коробок линии #13"
+      "en": "Frame 28\" outward door (West hinges, East knob), replace frosted window with solid pine 1×6 casing, and wire all 7 #13 boxes",
+      "es": "Enmarcar puerta 28\" afuera (bisagras Oeste, perilla Este), cambiar ventana con pino 1×6 y cablear las 7 cajas #13",
+      "ru": "Собрать дверь 28\" наружу (петли Запад, ручка Восток), заменить окно с наличником 1×6 и развести все 7 точек #13"
     },
     {
       "done": false,
-      "en": "Grout 12×24 floor Warm Gray, set 18 bullnose base pieces, and lay AO 0025 3×6 wall tile & niches (Ervin & Joel Tue Dec 1)",
-      "es": "Emboquillar piso Warm Gray, colocar 18 zoclos e instalar azulejo AO 0025 3×6 y nichos (Ervin y Joel mar 1 dic)",
-      "ru": "Затереть пол Warm Gray, поставить 18 плинтусов и уложить плитку AO 0025 3×6 и ниши (Эрвин и Джоэл со вт 1 дек.)"
+      "en": "Grout 12×24 floor Warm Gray, set 18 bullnose base pieces, and lay Ice White 3×6 wall tile and porcelain niches after casing clears",
+      "es": "Emboquillar piso Warm Gray, colocar 18 zoclos e instalar azulejo Ice White 3×6 y nichos tras aprobar ventana e impermeabilizante",
+      "ru": "Затереть пол Warm Gray, поставить 18 плинтусов и уложить плитку Ice White 3×6 и ниши после проверки окна и гидроизоляции"
     },
     {
       "done": false,
-      "en": "Hang 1/2\" Mold Guard drywall, prime all saw cuts twice, and install 18-stick 43\" 3-bay wainscot on 1/8\" shims",
-      "es": "Colocar tablaroca Mold Guard 1/2\", dar 2 manos de primer en cortes y armar lambrín 43\" de 18 tiras sobre calzas 1/8\"",
-      "ru": "Зашить влагостойкий ГКЛ 1/2\", дважды загрунтовать спилы и смонтировать панели 43\" из 18 реек на клиньях 1/8\""
+      "en": "Hang 1/2\" Mold Guard drywall after Dec 7 delivery, prime all saw cuts twice, and install 18-stick 43\" 3-bay wainscot on 1/8\" shims",
+      "es": "Colocar tablaroca Mold Guard 1/2\" tras entrega del 7 dic, sellar cortes 2 veces y armar lambrín 43\" sobre calzas 1/8\"",
+      "ru": "Зашить влагостойкий ГКЛ 1/2\" после поставки 7 дек., дважды загрунтовать спилы и собрать панели 43\" на клиньях 1/8\""
     },
     {
       "done": false,
-      "en": "Set 10\" toilet, pedestal sink, Arcadia trim, 34\" glass screen, surface cabinet B19, B20 sconces, and test LINE GFCIs",
-      "es": "Instalar WC 10\", lavabo pedestal, maneral Arcadia, mampara 34\", botiquín B19, apliques B20 y probar GFCIs LINE",
-      "ru": "Установить унитаз 10\", раковину, смеситель Arcadia, шторку 34\", шкафчик B19, бра B20 и протестировать УЗО LINE"
+      "en": "Set 10\" toilet, pedestal sink, Arcadia trim, 34\" glass screen, surface cabinet B19, B20 sconces, and test V1/T1 GFCIs",
+      "es": "Instalar WC 10\", lavabo pedestal, maneral Arcadia, mampara 34\", botiquín B19, arbotantes B20 y probar GFCIs V1/T1",
+      "ru": "Установить унитаз 10\", раковину, смеситель Arcadia, шторку 34\", шкафчик B19, бра B20 и протестировать УЗО V1/T1"
     }
   ]
 }

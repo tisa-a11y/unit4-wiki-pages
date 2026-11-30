@@ -1,11 +1,12 @@
 # Calefacción, Acceso al Ático y Subpanel
 
 ## Concepto
-El calefactor del ático necesita acceso permanente en Puerta 4, pasillo de servicio y salida lateral. NEXT realiza calefacción y alimentador exterior; nuestra cuadrilla prepara carpintería, eléctrico de servicio y resanes.
+El calefactor del ático necesita acceso permanente en Puerta 4, pasillo de servicio y salida lateral (NEXT realiza calefacción y alimentador exterior; nuestra cuadrilla prepara carpintería, eléctrico y resanes). No cortar plafones, no cortar el techo plano ni meter cable al subpanel todavía.
 
-> **Visita de planeación: reprogramación solicitada.** El horario original era el lunes 23 de noviembre, de 2:00 a 4:00 p.m. PT. NEXT aún no ha confirmado la cancelación ni el nuevo horario.
+## Alcance y Planos Interactivos
+> **Visita de planeación: reprogramación solicitada.** NEXT aún no ha confirmado el nuevo horario de revisión.
 >
-> La próxima visita con Serge y Alex es para planear el acceso al ático y revisar cómo cabrán la calefacción y el trabajo eléctrico; no es inspección ni instalación — no cortar plafones, no cortar el techo plano ni meter cable al subpanel todavía.
+> La próxima visita con Serge y Alex es para planear el acceso al ático y revisar cómo cabrán la calefacción y el trabajo eléctrico; no es inspección ni instalación — mantener en pausa cortes de plafón, techo plano y cableado del subpanel.
 
 <div class="u4-plan-launch-grid">
   <a class="u4-plan-launch-card is-primary" href="#plan:hvac-layout">

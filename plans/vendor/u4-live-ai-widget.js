@@ -12,9 +12,25 @@
   "use strict";
 
   var BACKEND_ORIGIN = "https://mac-mini.tailcf4007.ts.net";
+  var PLAN_EDITS_ORIGIN = "https://mac-mini.tailcf4007.ts.net:8444";
   var VOICE_TOKEN_URL = BACKEND_ORIGIN + "/api/unit4/voice-token";
   var KNOWLEDGE_URL = BACKEND_ORIGIN + "/api/unit4/knowledge";
+  var PM_STANDUP_URL = BACKEND_ORIGIN + "/api/unit4/pm-standup";
   var INTAKE_URL = BACKEND_ORIGIN + "/api/unit4/wiki-intake";
+  var INTAKE_FALLBACK_URL = BACKEND_ORIGIN + "/api/unit4/intake";
+  var SENDER_STORAGE_KEY = "u4_sender_name";
+
+  /* Unified to-triage/ intake poster: hits live /api/unit4/wiki-intake first and falls back to /api/unit4/intake on 404 */
+  async function postToUnifiedIntake(payload, subPath) {
+    var suffix = subPath || "";
+    var hdrs = { "Content-Type": "application/json" };
+    var bodyStr = JSON.stringify(payload);
+    var res = await fetch(INTAKE_URL + suffix, { method: "POST", headers: hdrs, body: bodyStr });
+    if (res.status === 404) {
+      res = await fetch(INTAKE_FALLBACK_URL + suffix, { method: "POST", headers: hdrs, body: bodyStr });
+    }
+    return res;
+  }
 
   var params = new URLSearchParams(window.location.search || "");
   var isEmbedded = false;
@@ -48,6 +64,10 @@
     generation: 0,
     stagedPhoto: null,
     noteMode: false,
+    noteKind: "field_note",
+    noteWho: "John",
+    liveBriefCache: null,
+    liveBriefAt: 0,
     streamBubble: null,
     streamRole: "",
     resumptionHandle: "",
@@ -286,8 +306,26 @@
     if (miniEnd) miniEnd.textContent = L("End", "Fin", "Стоп");
     if (noteBtn) {
       noteBtn.classList.toggle("is-active", state.noteMode);
-      noteBtn.title = L("Field note mode", "Modo nota de obra", "Заметка с объекта");
+      noteBtn.title = L("Field note or session minutes (to-triage)", "Nota de obra o minuta de sesión (to-triage)", "Заметка или протокол встречи (to-triage)");
       noteBtn.setAttribute("aria-label", noteBtn.title);
+    }
+    var noteMeta = document.getElementById("u4LaiNoteMeta");
+    if (noteMeta) {
+      noteMeta.hidden = !state.noteMode;
+      Array.prototype.slice.call(noteMeta.querySelectorAll("[data-note-kind]")).forEach(function (b) {
+        var k = b.getAttribute("data-note-kind");
+        var on = k === state.noteKind;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        if (k === "session_minutes") b.textContent = L("Session Minutes", "Minuta Sesión", "Протокол");
+        else b.textContent = L("Field Note", "Nota Obra", "Заметка");
+      });
+      Array.prototype.slice.call(noteMeta.querySelectorAll("[data-note-who]")).forEach(function (b) {
+        var w = b.getAttribute("data-note-who");
+        var onW = String(state.noteWho || "").toLowerCase() === String(w || "").toLowerCase();
+        b.classList.toggle("is-active", onW);
+        b.setAttribute("aria-pressed", onW ? "true" : "false");
+      });
     }
     if (photoBtn) {
       photoBtn.title = L("Photo", "Foto", "Фото");
@@ -307,8 +345,10 @@
     if (chips) chips.hidden = state.hasUserMsg;
     if (inp) {
       inp.placeholder = state.noteMode
-        ? L("Type field measurement or note...", "Escribe nota o medida para PM...", "Введите замер или заметку с объекта…")
-        : L("Ask about this plan...", "Pregunta sobre este plano...", "Спросите об этом плане…");
+        ? (state.noteKind === "session_minutes"
+            ? L("Log session minutes / decisions (saved to to-triage)...", "Escribe acuerdos o notas de sesión (a to-triage)...", "Запишите итоги сессии (в to-triage)…")
+            : L("Type field measurement or site note (to-triage)...", "Escribe nota o medida para to-triage...", "Введите замер или заметку с объекта…"))
+        : L("Ask about this plan, STATUS-NOW, or recent notes...", "Pregunta sobre este plano, STATUS-NOW o notas...", "Спросите о плане, статусе или заметках…");
     }
 
     var welcomeEl = root ? root.querySelector('[data-u4-msg-kind="welcome"]') : null;
@@ -332,9 +372,9 @@
     var prompts = typeof cfg.quickPrompts === "function"
       ? cfg.quickPrompts(state.lang)
       : (Array.isArray(cfg.quickPrompts) ? cfg.quickPrompts : [
-          L("What must we measure first?", "¿Qué medir antes de cortar?", "Что нужно замерить до резки?"),
-          L("What holds apply here?", "¿Qué bloqueos hay aquí?", "Какие паузы действуют здесь?"),
-          L("What tools do I need?", "¿Qué herramientas ocupo?", "Какие инструменты нужны?")
+          L("Where do I start & what wire gauge?", "¿Dónde empiezo y qué calibre usar?", "С чего начать и какой кабель?"),
+          L("What holds & STATUS-NOW updates apply?", "¿Qué pausas y notas recientes aplican?", "Какие паузы и обновления статуса?"),
+          L("What must we photograph before drywall?", "¿Qué fotos tomar antes de cerrar?", "Какие фото сделать до зашивки?")
         ]);
     box.innerHTML = (prompts || []).slice(0, 3).map(function (p) {
       return '<button type="button" class="u4-lai-chip">' + escHtml(p) + "</button>";
@@ -354,19 +394,60 @@
       try { extra = String(cfg.getContext(state.lang) || ""); } catch (_) {}
     }
     var ctrlSummary = "";
+    var ctrlStateJson = "";
     if (window.U4PlanControl && typeof window.U4PlanControl.getState === "function") {
       try {
         var st = window.U4PlanControl.getState();
-        if (st && st.summary) ctrlSummary = " " + st.summary;
+        if (st && st.summary && extra.indexOf(st.summary) < 0) ctrlSummary = " " + st.summary;
+        if (st) ctrlStateJson = " LiveState=" + JSON.stringify(st).slice(0, 600);
       } catch (_) {}
     }
+    var revStr = "";
+    if (window.U4PlanNav && typeof window.U4PlanNav.getLastPlanRev === "function") {
+      var lr = window.U4PlanNav.getLastPlanRev();
+      if (lr) revStr = " [LiveJSON rev=" + lr + "]";
+    }
     if (isRu()) {
-      return "Активный интерактивный план: " + (cfg.titleRu || cfg.titleEn) + " (" + cfg.planId + ", помещение=" + cfg.room + "). " + extra + ctrlSummary;
+      return "Активный интерактивный план: " + (cfg.titleRu || cfg.titleEn) + " (" + cfg.planId + ", помещение=" + cfg.room + ")" + revStr + ". " + extra + ctrlSummary + ctrlStateJson;
     }
     if (isEs()) {
-      return "Plano interactivo activo: " + cfg.titleEs + " (" + cfg.planId + ", cuarto=" + cfg.room + "). " + extra + ctrlSummary;
+      return "Plano interactivo activo: " + cfg.titleEs + " (" + cfg.planId + ", cuarto=" + cfg.room + ")" + revStr + ". " + extra + ctrlSummary + ctrlStateJson;
     }
-    return "Active Interactive Plan: " + cfg.titleEn + " (" + cfg.planId + ", room=" + cfg.room + "). " + extra + ctrlSummary;
+    return "Active Interactive Plan: " + cfg.titleEn + " (" + cfg.planId + ", room=" + cfg.room + ")" + revStr + ". " + extra + ctrlSummary + ctrlStateJson;
+  }
+
+  /* Live grounding from :8791/api/unit4/pm-standup (STATUS-NOW + to-triage/ session minutes/notes) + :8444 plan JSON */
+  async function fetchLiveProjectGrounding() {
+    var now = Date.now();
+    if (state.liveBriefCache && (now - state.liveBriefAt) < 15000) return state.liveBriefCache;
+    var summaryParts = [];
+    try {
+      var ctl = new AbortController();
+      var tm = setTimeout(function () { ctl.abort(); }, 1400);
+      var planSlug = cfg.planId === "bathroom-tile" ? "bathroom" : cfg.planId;
+      var pair = await Promise.all([
+        fetch(PM_STANDUP_URL, { signal: ctl.signal }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch(PLAN_EDITS_ORIGIN + "/api/unit4/plans/" + encodeURIComponent(planSlug) + "?live_refresh=1", { cache: "no-store", signal: ctl.signal }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      ]);
+      clearTimeout(tm);
+      var sb = pair[0];
+      var pl = pair[1];
+      if (sb && sb.ok) {
+        if (sb.statusNowExcerpt) {
+          summaryParts.push("STATUS-NOW (live): " + String(sb.statusNowExcerpt).replace(/\s+/g, " ").slice(0, 900));
+        }
+        var intakeList = Array.isArray(sb.pass1NewIntake) ? sb.pass1NewIntake.slice(0, 8).map(function (it) { return it.name; }).filter(Boolean) : [];
+        if (intakeList.length) {
+          summaryParts.push("Recent to-triage/ session minutes & field notes: " + intakeList.join(", "));
+        }
+      }
+      if (pl && pl.ok && pl.base_rev) {
+        summaryParts.push("Live :8444 plan revision (" + planSlug + "): " + pl.base_rev);
+      }
+    } catch (_) {}
+    state.liveBriefCache = summaryParts.join("\n");
+    state.liveBriefAt = now;
+    return state.liveBriefCache;
   }
 
   function stopVoiceSession() {
@@ -579,17 +660,23 @@
         var dIn = document.getElementById("u4LaiInput");
         if (dIn) dIn.value = String(args.text || "");
         respObj = { ok: true, draftFilled: true, nextStep: "Read back in 1 short sentence and confirm before submitting." };
-      } else if (name === "submit_voice_memo" || name === "propose_wiki_or_plan_edit" || name === "log_field_note") {
-        if (name !== "log_field_note" && !args.spoken_confirmation) {
+      } else if (name === "submit_voice_memo" || name === "propose_wiki_or_plan_edit" || name === "log_field_note" || name === "log_session_minutes") {
+        if (name !== "log_field_note" && name !== "log_session_minutes" && !args.spoken_confirmation) {
           state.noteMode = true;
           syncUi();
           var pIn = document.getElementById("u4LaiInput");
           if (pIn) pIn.value = String(args.verbatim_request || args.text || args.new_value || "");
           respObj = { ok: false, needsConfirmation: true, message: "Read back room, item, value, and boundary first." };
         } else {
+          var isMinTool = name === "log_session_minutes" || args.edit_kind === "session_minutes";
           var pb = {
             room: args.room || cfg.room,
-            edit_kind: args.edit_kind || (name === "propose_wiki_or_plan_edit" ? "plan_correction" : "field_note"),
+            edit_kind: args.edit_kind || (name === "propose_wiki_or_plan_edit" ? "plan_correction" : (isMinTool ? "session_minutes" : "field_note")),
+            note_type: isMinTool ? "session_minutes" : "field_note",
+            kind: isMinTool ? "Session Minutes" : "Field Note",
+            targetDriveFolderName: "to-triage",
+            senderName: args.senderName || args.author || state.noteWho || "",
+            participants: args.participants || args.senderName || state.noteWho || "",
             target_item: args.target_item || args.item || "",
             new_value: args.new_value || args.measurement || "",
             measure_boundary: args.measure_boundary || args.datum || "n_a",
@@ -601,9 +688,9 @@
           if (state.stagedPhoto && state.stagedPhoto.dataUrl) {
             pb.photo = { name: state.stagedPhoto.name || "site-photo.jpg", type: state.stagedPhoto.mime || "image/jpeg", data: state.stagedPhoto.dataUrl };
           }
-          var iRes = await fetch(INTAKE_URL + "/voice-memo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(pb) });
-          if (iRes.ok) { clearStagedPhoto(); state.noteMode = false; syncUi(); }
-          respObj = { ok: iRes.ok, status: iRes.status };
+          var iRes = await postToUnifiedIntake(pb, "/voice-memo");
+          if (iRes.ok) { clearStagedPhoto(); state.noteMode = false; state.liveBriefAt = 0; syncUi(); }
+          respObj = { ok: iRes.ok, status: iRes.status, destination: "to-triage" };
         }
       } else {
         respObj = { ok: true, context: buildSingleLangContext() };
@@ -707,14 +794,16 @@
           /* Wire mic BEFORE sending initial context so first spoken words are never missed! */
           await wireMicCapture(state.audioCtx, stream, ws, function () { return setupDone; });
 
+          var liveBrief = await fetchLiveProjectGrounding();
+          var fullCtx = buildSingleLangContext() + (liveBrief ? ("\n" + liveBrief) : "");
           var ctxPrompt = isRu()
-            ? ("Контекст активного плана (отвечай только на русском языке ru-RU в 1–2 коротких рабочих фразах, без цен и закрытых данных): " +
-                buildSingleLangContext() + (initialPrompt ? ("\nВопрос: " + initialPrompt) : ""))
+            ? ("Контекст активного плана и to-triage (отвечай только на русском языке ru-RU в 1–2 коротких рабочих фразах, без цен и закрытых данных): " +
+                fullCtx + (initialPrompt ? ("\nВопрос: " + initialPrompt) : ""))
             : (isEs()
-              ? ("Contexto del plano activo (responde en español de México en 1-2 frases concisas, sin precios ni datos privados): " +
-                  buildSingleLangContext() + (initialPrompt ? ("\nPregunta: " + initialPrompt) : ""))
-              : ("Active plan context (reply in English only in 1-2 concise sentences; never mention prices): " +
-                  buildSingleLangContext() + (initialPrompt ? ("\nQuestion: " + initialPrompt) : "")));
+              ? ("Contexto del plano activo, STATUS-NOW y notas en to-triage (responde en español de México en 1-2 frases concisas, sin precios ni datos privados): " +
+                  fullCtx + (initialPrompt ? ("\nPregunta: " + initialPrompt) : ""))
+              : ("Active plan, STATUS-NOW & to-triage session/field context (reply in English only in 1-2 concise sentences; never mention prices): " +
+                  fullCtx + (initialPrompt ? ("\nQuestion: " + initialPrompt) : "")));
 
           ws.send(JSON.stringify({
             clientContent: {
@@ -801,16 +890,41 @@
     );
   }
 
-  async function sendFieldNote(text) {
-    appendMsg("user", L("📝 Note: ", "📝 Nota: ", "📝 Заметка: ") + text);
-    setStatus(L("Sending field note...", "Enviando nota al proyecto...", "Отправка заметки на сервер…"));
+  async function sendFieldNote(text, opts) {
+    opts = opts || {};
+    var kindKey = opts.noteKind || state.noteKind || "field_note";
+    var isMin = kindKey === "session_minutes";
+    var who = String(opts.senderName || state.noteWho || "John").trim();
+    var ctrl = (window.U4PlanControl && typeof window.U4PlanControl.getState === "function") ? window.U4PlanControl.getState() : {};
+    var tagLbl = isMin
+      ? L("🗒 Session Minutes", "🗒 Minuta de Sesión", "🗒 Протокол")
+      : L("📝 Field Note", "📝 Nota de Obra", "📝 Заметка");
+    appendMsg("user", tagLbl + (who ? (" (" + who + ")") : "") + ": " + text);
+    setStatus(L("Saving to to-triage/...", "Guardando en to-triage/...", "Сохранение в to-triage/…"));
     try {
+      var prefixedText = (who ? ("[From: " + who + (isMin ? " · Session Minutes" : "") + "]\n") : "") + text;
       var payload = {
-        room: cfg.room,
-        edit_kind: "field_note",
-        summary: "[" + cfg.planId + "] " + text,
-        details: buildSingleLangContext() + "\nMessage: " + text,
+        room: opts.room || cfg.room,
+        roomKey: opts.room || cfg.room,
+        plan_id: cfg.planId,
+        step: ctrl.step || "",
+        pbp_step: ctrl.pbpStep || "",
+        edit_kind: isMin ? "session_minutes" : "field_note",
+        note_type: isMin ? "session_minutes" : "field_note",
+        kind: isMin ? "Session Minutes" : "Field Note",
+        noteType: isMin ? "Session Minutes" : "Field Note",
+        targetDriveFolderName: "to-triage",
+        senderName: who,
+        author: who,
+        participants: who,
+        summary: "[" + cfg.planId + (isMin ? " · Session Minutes" : "") + (who ? (" · " + who) : "") + "] " + text,
+        details: buildSingleLangContext() + "\nFrom: " + who + "\nKind: " + (isMin ? "Session Minutes" : "Field Note") + "\nMessage: " + text,
+        text: prefixedText,
+        raw: prefixedText,
+        verbatim_request: text,
+        source: "u4-live-ai-widget",
         source_page: window.location.pathname + window.location.hash,
+        language: state.lang,
         ui_language: state.lang
       };
       if (state.stagedPhoto && state.stagedPhoto.dataUrl) {
@@ -818,24 +932,29 @@
         payload.photo_data_url = state.stagedPhoto.dataUrl;
         payload.photo_filename = state.stagedPhoto.name || "site-photo.jpg";
       }
-      var res = await fetch(INTAKE_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
+      var res = await postToUnifiedIntake(payload, "");
       if (!res.ok) throw new Error("HTTP " + res.status);
       clearStagedPhoto();
       state.noteMode = false;
+      state.liveBriefAt = 0;
       syncUi();
-      appendMsg("ai", L(
-        "✓ Saved — field note logged for Tisa & John to review.",
-        "✓ Listo — nota guardada en la bandeja del proyecto para Tisa y John.",
-        "✓ Сохранено — заметка отправлена Тисе и Джону на проверку."
-      ));
-      setStatus(L("Note saved.", "Nota guardada.", "Заметка сохранена."));
+      appendMsg("ai", isMin
+        ? L(
+            "✓ Saved to to-triage/ — session minutes logged (" + who + ") for PM & agent pickup.",
+            "✓ Guardado en to-triage/ — minuta de sesión registrada (" + who + ").",
+            "✓ Сохранено в to-triage/ — протокол записан (" + who + ")."
+          )
+        : L(
+            "✓ Saved to to-triage/ — field note logged (" + who + ") for Tisa & John.",
+            "✓ Listo en to-triage/ — nota guardada (" + who + ") para Tisa y John.",
+            "✓ Сохранено в to-triage/ — заметка отправлена (" + who + ")."
+          ));
+      setStatus(L("Saved to to-triage/.", "Guardado en to-triage/.", "Сохранено в to-triage/."));
+      return { ok: true, destination: "to-triage", kind: payload.edit_kind, senderName: who };
     } catch (_) {
       appendMsg("sys", lnaTipText());
       setStatus(L("Could not reach intake right now.", "No se pudo conectar ahora.", "Нет связи с сервером приёма заметок."));
+      return { ok: false };
     }
   }
 
@@ -862,39 +981,49 @@
       return;
     }
 
-    setStatus(L("Searching project guidance...", "Buscando guía del proyecto...", "Поиск по базе знаний объекта…"));
+    setStatus(L("Searching live plan, STATUS-NOW & to-triage...", "Consultando plano en vivo, STATUS-NOW y to-triage...", "Поиск по плану, STATUS-NOW и to-triage…"));
     try {
       var ctl = new AbortController();
-      var timer = setTimeout(function () { ctl.abort(); }, 1200);
-      var url = KNOWLEDGE_URL + "?q=" + encodeURIComponent(text) + "&room=" + encodeURIComponent(cfg.room) + "&limit=3";
-      var res = await fetch(url, { signal: ctl.signal });
+      var timer = setTimeout(function () { ctl.abort(); }, 1600);
+      var url = KNOWLEDGE_URL + "?q=" + encodeURIComponent(text) + "&room=" + encodeURIComponent(cfg.room) + "&scope=all";
+      var pair = await Promise.all([
+        fetch(url, { signal: ctl.signal }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetchLiveProjectGrounding()
+      ]);
       clearTimeout(timer);
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      var data = await res.json();
+      var data = pair[0];
+      var liveBrief = pair[1] || "";
       var hits = (data && (data.results || data.matches || data.records)) || [];
+      var activeStepCtx = buildSingleLangContext();
+      var outBlocks = ["📍 " + activeStepCtx];
       if (hits.length) {
-        var lines = hits.slice(0, 3).map(function (h) {
+        hits.slice(0, 3).forEach(function (h) {
           var t = h.title || h.heading || h.id || "";
-          var s = h.snippet || h.summary || h.content || "";
-          return (t ? "• " + t + ": " : "• ") + String(s).slice(0, 220);
+          var s = h.excerpt || h.snippet || h.summary || h.content || "";
+          outBlocks.push((t ? "• " + t + ": " : "• ") + String(s).replace(/\s+/g, " ").slice(0, 260));
         });
-        appendMsg("ai", lines.join("\n\n"));
-      } else {
-        appendMsg("ai", localFallbackAnswer());
       }
-      setStatus(L("Ready · Tap Voice for hands-free help.", "Listo · Toca Voz para conversar.", "Готов · Нажмите «Голос» для громкой связи."));
+      if (liveBrief && /status|session|minute|triage|today|tomorrow|john|tisa|standup|hold|nota|pausa/i.test(text)) {
+        outBlocks.push("📋 " + liveBrief.slice(0, 480));
+      }
+      if (outBlocks.length > 1 || hits.length) {
+        appendMsg("ai", outBlocks.join("\n\n"));
+      } else {
+        appendMsg("ai", localFallbackAnswer(liveBrief));
+      }
+      setStatus(L("Ready · Tap Voice for hands-free or 📝 to save to to-triage.", "Listo · Toca Voz o 📝 para guardar en to-triage.", "Готов · Нажмите «Голос» или 📝 для записи в to-triage."));
     } catch (_) {
-      appendMsg("ai", localFallbackAnswer());
+      appendMsg("ai", localFallbackAnswer(""));
       setStatus(L("Showing built-in plan guidance.", "Mostrando guía local de este plano.", "Показана встроенная справка плана."));
     }
   }
 
-  function localFallbackAnswer() {
-    var ctx = buildSingleLangContext();
+  function localFallbackAnswer(liveBrief) {
+    var ctx = buildSingleLangContext() + (liveBrief ? ("\n\n" + liveBrief.slice(0, 360)) : "");
     return L(
-      ctx + "\n\nOpen design or purchase choices always need Tisa's approval. Tap 📝 to log a field measurement.",
-      ctx + "\n\nTisa aprueba cualquier cambio abierto de diseño o compra. Toca 📝 para enviar una medida.",
-      ctx + "\n\nЛюбые открытые решения по дизайну или закупкам требуют подтверждения Тисы. Нажмите 📝, чтобы записать замер с объекта."
+      ctx + "\n\nOpen design or purchase choices always need Tisa's approval. Tap 📝 to log a field note or session minutes to to-triage/.",
+      ctx + "\n\nTisa aprueba cualquier cambio abierto de diseño o compra. Toca 📝 para guardar nota o minuta en to-triage/.",
+      ctx + "\n\nЛюбые открытые решения требуют подтверждения Тисы. Нажмите 📝 для записи заметки или протокола в to-triage/."
     );
   }
 
@@ -935,6 +1064,8 @@
       window.parent.postMessage({
         type: "u4:ai-open",
         mode: mode || "ask",
+        noteKind: state.noteKind || "field_note",
+        senderName: state.noteWho || "",
         prompt: String(promptText || ""),
         text: fullText,
         locationTag: String(zoneLabel || ""),
@@ -942,7 +1073,9 @@
         room: cfg.room,
         lang: state.lang,
         step: ctrl.step || "",
-        wall: ctrl.wall || ""
+        pbpStep: ctrl.pbpStep || "",
+        wall: ctrl.wall || "",
+        contextSummary: buildSingleLangContext()
       }, "*");
     } catch (_) {}
   }
@@ -1106,7 +1239,12 @@
         Object.assign(cfg, options);
       }
       var storedLang = "";
-      try { storedLang = window.localStorage.getItem("u4_lang") || ""; } catch (_) {}
+      var storedWho = "";
+      try {
+        storedLang = window.localStorage.getItem("u4_lang") || "";
+        storedWho = window.localStorage.getItem(SENDER_STORAGE_KEY) || "";
+      } catch (_) {}
+      if (storedWho) state.noteWho = storedWho;
       var navLang = (window.U4PlanNav && typeof window.U4PlanNav.getLang === "function") ? window.U4PlanNav.getLang() : "";
       var qLang = params.get("lang") || navLang || storedLang || document.documentElement.lang || "en";
       state.lang = normLang(qLang);
@@ -1125,6 +1263,25 @@
     },
     refreshPrompts: function () {
       if (!isEmbedded) renderChips();
+    },
+    getContextSnapshot: function () {
+      return buildSingleLangContext();
+    },
+    logSessionNote: function (text, opts) {
+      opts = opts || {};
+      if (isEmbedded) {
+        state.noteKind = opts.noteKind || "session_minutes";
+        if (opts.senderName) state.noteWho = opts.senderName;
+        forwardToParentAi("note", text, "");
+        return Promise.resolve({ ok: true, forwardedToParent: true });
+      }
+      mount();
+      state.open = true;
+      state.noteMode = true;
+      state.noteKind = opts.noteKind || "session_minutes";
+      if (opts.senderName) state.noteWho = opts.senderName;
+      syncUi();
+      return sendFieldNote(String(text || ""), opts);
     },
     open: function (promptText, zoneLabel) {
       if (isEmbedded) {
@@ -1148,7 +1305,10 @@
         }
       }
     },
-    openNote: function (prefillText) {
+    openNote: function (prefillText, opts) {
+      opts = opts || {};
+      if (opts.noteKind) state.noteKind = opts.noteKind;
+      if (opts.senderName) state.noteWho = opts.senderName;
       if (isEmbedded) {
         forwardToParentAi("note", prefillText, "");
         return;

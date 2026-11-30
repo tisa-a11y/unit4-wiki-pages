@@ -10,6 +10,24 @@
 
 ---
 
+## 0. Core Product Principles — 3-Layer Model, One Room One Job, Wall-by-Wall Guidance & Zero Extra Steps (Locked 2026-11-29)
+
+1. **The 3-Layer Unit 4 Architecture (Master Room Spec -> Guided Site Plan -> Per-Trade Reference PDF):**
+   - **Layer 1 — One Master Spec Per Room (`<room>/SPEC.md` + `<room>/<room>-plan-data.json`):** Single source of truth per room so dimensions inside a room never drift across trades, while rooms stay completely independent of each other (**never force someone working in the Bathroom to open a Kitchen or Whole-Unit sheet**).
+   - **Layer 2 — Interactive Guided Plans (`plans/*` = Hands-On Site Deployment, Zero Multi-Trade "Master Plans"):**
+     - `#home` opens with an unmistakable **"Walk-In — Where to Start"** card in `1 -> 2 -> 3` execution order.
+     - Ship **one focused guide per trade/job** (`bathroom-electrical`, `bathroom-tile`, `bathroom-wainscot`; `kitchen-west-ks4`, `kitchen-electrical`, `kitchen-floor-plan`; `murphy-door`; `attic-hatch`; `hvac-layout`; `dining-subpanel` strictly for landing breakers at the subpanel). **Explicitly ban multi-trade and cross-room "Master Plans"** (never lump Electrical + Tile + Wainscot into one giant Bathroom Master Plan).
+     - **1 Step = 1 Wall or 1 Immediate Section:** People build one wall or one section at a time. Each step shows **ONE straight-on `1:1` SVG of ONLY that wall/section** and **100% of the immediate task info inline while doing it**: exact `0"` tape corner + bare-subfloor (`+t`) marks, exact box & mud-ring depth (`1/2"` drywall vs `1"` tile), **exact wire size & jacket color per run (e.g. `YELLOW 12/2 (20A)` vs `WHITE 14/2 (15A)`) + cut length + both ends (`LINE` vs `LOAD`) + Sharpie tag**, red mistake guard, and photo check -> then one big thumb-friendly **`Done — Next Step →`** button.
+   - **Layer 3 — Printable PDFs (`_EN.pdf` / `_ES.pdf` = Clean Per-Trade Reference Materials):** Generated from the same room spec and organized by the same single-trade, wall-by-wall logic (`1` clean wall/section per page with readable callouts, cut maps, and that trade's materials check — never a lumped multi-trade dump).
+2. **Zero Hardcoded Crew Names or Shift Dates in Plans:** Interactive guides and reference PDFs **NEVER** hardcode crew names (`Ervin`, `Joel`, `Alex`, `Wilma`) or shift dates — they state **only physical steps, execution order, dimensions, materials, wire sizes/colors, and trade prerequisites**. No agent ever marks a crew assignment or schedule item locked without Tisa's explicit ruling.
+3. **Simplicity & Invisible Automation (Crew Adoption Beats Feature Count):**
+   - Never add extra toolbar pills, mode switches, or required metadata dropdowns to default crew screens (secondary toggles tuck inside collapsed `Options ▾`).
+   - **Auto-Detected Spanish (`es`) on First Open:** `navigator.language.startsWith("es")` opens in Mexican Spanish on tap 0 when no `?lang=` or `u4_lang` exists.
+   - **Silent Wake Refresh + Step Resume:** Phone unlock (`visibilitychange` / `focus`) silently fetches `:8444/api/unit4/plans/<plan_id>?live_refresh=1` (`Cache-Control: no-store`) in `< 200ms` while keeping exact `#step=`, language, theme, and zoom/pan state.
+   - **2-Tap Pin & Photo Notes (`Tap -> Speak/Snap -> Send`):** Auto-attaches `{ room, planId, stepId, xPct, yPct, uiLanguage }` silently with zero dropdowns.
+
+---
+
 ## 1. Two-Layer Separation of Concerns (Preserve Technical Work — Hide Backend Plumbing)
 
 | Layer | Owner | What Lives Here | Visibility |
@@ -23,7 +41,7 @@
 
 ## 2. Canonical Classic Old Wiki Design Tokens (Master Visual Language — Zero CDNs)
 
-All main wiki components AND all 7 interactive plans MUST use the **Classic Old Wiki** palette, typography, and flat `1px solid var(--line)` `8px` cards (`src/template.html:175–230`, `plans/vendor/u4-human-guide-shell.css`, `plans/kitchen-west-ks4/ks4-5step-guide.css`, `plans/vendor/u4-live-ai-widget.css`, `plans/vendor/u4-pin-dragger.css`):
+All main wiki components AND all interactive plans MUST use the **Classic Old Wiki** palette, typography, and flat `1px solid var(--line)` `8px` cards (`src/template.html:175–230`, `plans/vendor/u4-human-guide-shell.css`, `plans/kitchen-west-ks4/ks4-5step-guide.css`, `plans/vendor/u4-live-ai-widget.css`, `plans/vendor/u4-pin-dragger.css`):
 
 ```css
 :root {
@@ -72,7 +90,7 @@ All main wiki components AND all 7 interactive plans MUST use the **Classic Old 
 
 ## 3. Global App-Wide `EN/ES` & `Dark/Light` Sync Contract (`[P1-U1]` + `[P2-U8]`)
 
-Both the main wiki (`src/template.html`) AND all 7 interactive plans (`plans/vendor/u4-plan-nav.js` + `ks4-5step-guide.js`) share ONE identical preference sync contract:
+Both the main wiki (`src/template.html`) AND all interactive plans (`plans/vendor/u4-plan-nav.js` + `ks4-5step-guide.js`) share ONE identical preference sync contract:
 1. **Shared `localStorage` Keys (wrapped in safe `try/catch`):** `u4_lang` (`"en" | "es"`) and `u4_theme` (`"light" | "dark"`). *(Only UI language & theme preference keys belong in `localStorage` — NEVER store plan data, offline edit queues, credentials, or prices in web storage.)*
 2. **Load Precedence:** URL `?lang=` / `?theme=` (if valid, persist to `localStorage`) → `localStorage` (`u4_lang` / `u4_theme`) → fallback (`"en"`, and `prefers-color-scheme: dark` for theme).
 3. **Immediate DOM Application:** Set `document.documentElement.lang` AND explicit `document.documentElement.setAttribute("data-theme", theme)` (`"light"` or `"dark"`) immediately on load before paint.
@@ -88,7 +106,7 @@ Both the main wiki (`src/template.html`) AND all 7 interactive plans (`plans/ven
 3. **Zero Backend Plumbing Visible to Humans (Blocking QA Gate):** Never show `Tailnet Live`, `Off-tailnet`, `EOD Review`, `measure_boundary`, raw snake_case tags, `rev-2026...` stamps, `Download JSON`, or engineering override forms on default human screens.
 4. **Equipment & Supplies Naming (Tisa, 2026-11-20 05:31 PT):** Always label the collapsed per-step tool/supply drawer **`🔧 Equipment & Supplies ▾`** (EN) / **`🔧 Equipo y suministros ▾`** (ES).
 5. **Strict Input Bounds Validation (`[P1-U5]`):** Calculators (such as Murphy Door 9-point `b7`–`b15`) MUST validate plausible architectural bounds (e.g., `18"–48"` W, `60"–96"` H, `60"–110"` Diag, `2"–12"` Jamb) and hold cut size at `— × —` with a clear EN/ES warning rather than ever displaying negative cut dimensions.
-6. **Live AI Chat & Voice Widget on Every Page (`plans/vendor/u4-live-ai-widget.{css,js}`):** Mounted on main wiki and all 7 interactive plans (hidden on print), wired to Mac mini `:8791` (`/api/unit4/voice-token`, `/knowledge`, `/wiki-intake`) with 1-tap Mute/Unmute and graceful Chrome 142+ Local Network Access (`LNA`) fallback.
+6. **Live AI Chat & Voice Widget on Every Page (`plans/vendor/u4-live-ai-widget.{css,js}`):** Mounted on main wiki and all interactive plans (hidden on print), wired to Mac mini `:8791` (`/api/unit4/voice-token`, `/knowledge`, `/wiki-intake`) with 1-tap Mute/Unmute and graceful Chrome 142+ Local Network Access (`LNA`) fallback.
 
 ---
 
@@ -120,13 +138,21 @@ Users MUST have a consistent drag-or-tap spot marker tool on **every interactive
 
 ## 7. Smooth Zoom & Pan on Interactive Drawings & Reference Photos (`plans/vendor/u4-zoom-pan.{css,js}` — Wave F)
 
-Per Tisa (`2026-11-20`: *"Make the interactive images zoomable"*), every interactive SVG drawing (`.u4h-svg-wrap`, KS4 `.ks4-svg-wrap`) and every reference photo (`.u4h-photo-card`) across all 7 interactive plans MUST support smooth zoom & pan without disrupting normal scrolling, fixture dragging, or pin accuracy:
+Per Tisa (`2026-11-20`: *"Make the interactive images zoomable"*), every interactive SVG drawing (`.u4h-svg-wrap`, KS4 `.ks4-svg-wrap`) and every reference photo (`.u4h-photo-card`) across all interactive plans MUST support smooth zoom & pan without disrupting normal scrolling, fixture dragging, or pin accuracy:
 - **Classic Old-Wiki Controls (`.u4-zoom-bar no-print`):** Slim flat toolbar directly above `.u4-zoom-viewport` (never overlapping compass roses, titles, or photo subjects) with **`−`** | **`100%`** (click to reset) | **`+`** (`100%`–`300%`), EN/ES localized labels synced to `u4_lang`, and dark/light parity.
 - **Gestures & Scroll Discipline:**
   - `Ctrl` / `⌘` + Mouse Wheel (including macOS trackpad pinch) zooms smoothly around cursor focal point (`100%`–`300%`). Plain wheel without `Ctrl`/`⌘` NEVER intercepts normal vertical page scrolling.
   - 2-finger touch pinch zooms smoothly around midpoint via Pointer Events multi-touch tracking (`touch-action: pan-y` at `100%`, switching to `touch-action: none` only while zoomed `> 1×`).
   - Drag-to-pan activates **ONLY when zoom `> 1×`**, **NOT** armed for pin drop (`.is-pin-armed` / `.drop-target`), and **NOT** starting on a fixture drag handle, SVG mark, pin dot, or interactive button/input — clamped strictly to the stage bounds.
 - **1:1 Coordinate & Pin Lock:** `<svg>` / `<img>` + `.u4-pin-layer` live inside `.u4-zoom-stage` (`transform: translate3d(tx, ty, 0) scale(z)` with `--u4-inv-scale` keeping pin badges crisp); all fixture drag handlers and pin drops compute coordinates from live transformed `getBoundingClientRect()` so dragging & pinning remain 1:1 accurate at `100%`, `200%`, and `300%` zoom. Hidden cleanly on `@media print` and `body.u4-mode-blueprint`.
+---
+
+## 8. Companion Canonical Skills (Harvested & Synced 2026-11-22)
+
+Load these synced `~/Agent-Skills` modules alongside this style guide:
+- **Wiki, Plan & Voice UI:** `@unit4-wiki-lead`, `@unit4-interactive-plan-builder`, `@unit4-ux-ui-and-usability`, `@unit4-gemini-live-voice` (`tisa-renovation-specialists`).
+- **General Frontend & Human Copy:** `@frontend-design-and-web-ui` (`tisa-superpowers-atomic`), `@ux-writing-and-plain-copy` (`tisa-business-and-dossiers`).
+- **Trade & PM Specialists:** `@unit4-attic-framing-and-fire`, `@unit4-hvac-and-venting`, `@unit4-electrical-specialist`, `@unit4-plumbing-and-gas`, `@unit4-tile-and-waterproofing`, `@unit4-project-manager`, `@unit4-project-planning`, `@unit4-materials-and-orders`, `@unit4-decision-thinking-partner` (`tisa-renovation-specialists`).
 
 
 
@@ -136,13 +162,54 @@ Per Tisa (`2026-11-20`: *"Make the interactive images zoomable"*), every interac
 
 - **Canonical Interactive Plan Symbol (Zero Double Icons):** Use ONE monochrome inline-SVG pointer-click icon (`14×14`, `var(--accent)`) consistently across all sidebar `INTERACTIVE PLANS` links and interactive plan items inside room `Documents (...)` sub-lists. Strip legacy compass (`🧭`) and lightning (`⚡`) emojis so items never double-stack symbols or collide with Electrical.
 - **Calm Sidebar Hierarchy (No Extra Filter Clutter):** Style active sidebar links with a soft tinted pill (`var(--accent-soft)` background, `var(--accent)` text, `inset 2.5px 0 0 var(--accent)` left bar) and subtle `1px solid var(--line)` group dividers between `OVERVIEW`, `INTERACTIVE PLANS`, and `PROJECTS`. Do NOT add a sidebar "Jump to" search filter or extra accordion JS that fights the native room tree.
-- **Compact Sliding Top-Bar Switches:** Use compact sliding segmented `EN | ES` and inline-SVG Sun/Moon switches across the main wiki, mobile header, all 7 interactive plans, and standalone docs.
+- **Compact Sliding Top-Bar Switches:** Use compact sliding segmented `EN | ES` and inline-SVG Sun/Moon switches across the main wiki, mobile header, all interactive plans, and standalone docs.
 - **Modern AI Helper Popover (`#u4VoiceChatDialog`):** Compact bottom-right auto-height card (`height: auto`, collapses empty transcript so it never blocks drawings), symbol-only `32×32` circular voice (waveform / stop square) and mute (mic / slashed-mic, `M` shortcut) controls across dialog header, floating dock, and live minibar, hidden redundant `#waVoiceStatus` banners during idle/live/muted states (and hidden flatlined RMS dots when muted), zero robotic welcome bubble or repeated sender labels, and a unified 2-deck composer card.
 - **Pure-CSS & Script Syntax Gate:** Prefer pure CSS (`:empty`, `:has()`, `[aria-pressed]`, SVG masks) over `MutationObserver` for UI state styling (never call `setAttribute` unconditionally inside an attribute-watching `MutationObserver` on the same subtree), and always run `node --check` on extracted inline `<script>` blocks in `index.html` before pushing to `main`.
 
+---
 
-## 3-Language UI/UX Standard (`EN | ES | RU`)
-- **3-Way Segmented Control (`.u4-lang-seg`):** Direct 1-tap `role="radiogroup"` pill with three `role="radio"` buttons (`EN`, `ES`, `RU`), `170ms` sliding accent thumb (`width: calc((100% - 4px) / 3)` at `translateX(0% | 100% | 200%)`), roving `tabindex`, and `ArrowLeft`/`ArrowRight`/`Home`/`End` keyboard support.
-- **Active Ink Contrast:** `#ffffff` on `#1f5f7a` in Light mode (`6.8:1` AA+) and `#0d181d` on `#7cc0dc` in Dark mode (`10.4:1` AAA).
-- **Decoupled Utility Switches:** `.u4h-seg-switch` is reserved for multi-plan sibling navigation tabs; `.u4h-bin-switch` styles the binary Sun/Moon theme switch; `.u4-lang-seg` styles the 3-way language control.
-- **Typography & Persistence:** `IBM Plex Sans` and `IBM Plex Mono` load Latin + Cyrillic glyph subsets seamlessly. `localStorage` persists strictly `u4_lang` (`"en" | "es" | "ru"`) and `u4_theme` (`"light" | "dark"`), synced via `?lang=` query parameter and `u4:set-pref`/`u4:sync-pref` `postMessage`.
+## 10. The `kitchen-west-ks4` Gold Standard — Wall-by-Wall Guided Plans & Inline Wire/Material Rules (Locked 2026-11-29)
+
+Per Tisa (`2026-11-29`), `plans/kitchen-west-ks4/` succeeded because a builder walking into the room cold at 8:00 a.m. works **one wall or one immediate section at a time** with every number and wire size right in front of them. Every Unit 4 interactive guided plan (`bathroom-electrical`, `bathroom-tile`, `bathroom-wainscot`; `kitchen-electrical`, `kitchen-floor-plan`; `attic-hatch`, `hvac-layout`, `murphy-door`, `dining-subpanel` — while leaving `kitchen-west-ks4` untouched) MUST satisfy all 8 rules below (`@unit4-interactive-plan-builder` `2026-11-29-r4`):
+
+1. **One Focused Trade Per Guide & `1 Step = 1 Wall or 1 Immediate Section` (Zero Bulk Master Plans):** Never lump multiple trades (e.g., Electrical + Tile + Wainscoting) or multiple rooms into one master plan. Primary steps follow real job-site wall-by-wall execution order (`Step 1` = Walk In, Orient, Verify Trade Prerequisites & Mark Red No-Screw/No-Box Zones -> `Step 2..N-1` = One Wall or Section per step -> `Final Step` = Nail Plates, Firestop & `@verification-photo` Tape-Measure Shots).
+2. **One Straight-On `1:1` Wall/Section SVG + Complete Inline 5-Slot Crew Card (Zero Hunting Across Tabs):** Every step renders **ONE straight-on `1:1` SVG of ONLY that wall/section** paired with: **(a) `where`** (`Facing East: Left = North, Right = South` + exact `0"` tape corner), **(b) `grab` (`🔧 Equipment & Supplies ▾` + Inline Run Specs)** showing **exact wire gauge & jacket color per run (`YELLOW 12/2 (20A)` vs `WHITE 14/2 (15A)`), cut length, box type, mud-ring depth (`1/2"` drywall vs `1"` tile), breaker SKU, and Sharpie tag right while doing that run**, **(c) `actions`** (`>= 3` numbered tap-to-check actions highlighting that exact box/run on the SVG), **(d) `guard`** (Red Stop & Mistake Guard), and **(e) `check`** (`@verification-photo` check + big **`Done — Next Step →`** button).
+3. **True Orthogonal Physical Wire, Pipe & Duct Routes (Zero Diagonal Crow-Flies Lines):** Never draw diagonal crow-flies polylines across empty room air. Draw exact orthogonal stud-bore bands (with both bare-subfloor `+3/4"` and `AFF` heights, e.g., `48"–50"` East strictly below `53"–77"` `Dining Subpanel` red zone, `24"–30"` South) and ceiling/attic joist-bay spines (`>= 1-1/2"` below flat roof deck, `0` roof screws, accessible J-Boxes, `1/16"` steel nail plates `< 1-1/4"`, box staples `<= 8"`/`12"`, and `36"` labeled slack coils at `Dining Subpanel`), with inline wire size, color, `LINE`-vs-`LOAD` yoke, and Sharpie label on each run.
+4. **"Right Way vs. Wrong Way" Physical Collision Cutaways:** Whenever a tight clearance or trade trap exists (e.g., `4"×4"` box sticking `2-11/16"` outside Zephyr's `8-5/8"` chimney vs flush `2"×3"` 1-gang offset `±2-1/4"`, subpanel steel back `1/8"–5/8"` behind East drywall, separate `#5`/`#6` under-sink neutrals, or `24"×48"` lapped porcelain niche jambs), include an inline SVG cutaway showing why the wrong way fails.
+5. **1-Tap Bilingual `EN + ES` Crew Huddle Mode (`EN | ES | EN+ES | RU`):** Support a 1-tap side-by-side `EN + ES` Crew Huddle toggle alongside single-language modes so English and Spanish builders can read the same wall step together on one screen.
+6. **Live Bare-Subfloor (`+3/4"`) vs. Finished-Floor (`AFF`) Tape Math:** Default to Bare Wood Subfloor whenever finish flooring is not installed yet, updating SVG labels and step text live so nobody subtracts on a ladder.
+7. **Zero Hardcoded Crew Names/Dates & Inline Primary OEM/Code Callouts:** Never hardcode crew names or shift dates into plans (state physical prerequisites only), and surface appliance manual cutouts/clearances and 2025 SF/CA code rules right beside the active wall step.
+8. **100% Programmatic `1:1` SVGs + Real Site Photos Only (Zero AI-Hallucinated Technical Drawings):** Never use AI/diffusion raster images for dimensional elevations, tile layouts, stick cut maps, wire routes, or construction stage diagrams; compute all technical visuals as deterministic `1:1` (`scaleX === scaleY`) SVGs from canonical `<room>-plan-data.json` + real camera photos from `reference-photos/`.
+
+---
+
+## 11. Who Interactive Plans Are For, 3-Layer Role Split & 2-Bucket Visuals (Locked 2026-11-29)
+
+1. **Four Real-World Job-Site Readers (Zero Hardcoded Assignments Inside Plans):**
+   - **Lead Carpenter & On-Site Builders:** 8:00 a.m. open-stud walk-in with tape & iPad/iPhone; needs `#home` **"Walk-In — Where to Start"** `1 -> 2 -> 3` card, wall-by-wall `1:1` SVGs, bare-subfloor (`+t`) marks, inline `YELLOW 12/2` / `WHITE 14/2` wire specs per run, visible holds, and 2-tap `⊕ Drag / Tap to Pin Spot` + `↻ Refresh`.
+   - **Bilingual & Spanish-Speaking Crew:** `390px` phone or printed per-trade Letter reference sheets; needs idiomatic Mexican Spanish (`Español (MX)`), 1-tap **`EN + ES` Side-by-Side Crew Huddle** mode, single-wall diagrams *above* text, Right-vs-Wrong cutaways, and `@verification-photo` gates.
+   - **Project Owner (`Tisa Vo`):** Reviewing on MacBook Pro or iPhone; needs clean room independence, strict 2-bucket visuals, `1:1` data-accurate SVG geometry, instant pin + comment/measurement + `↻ Refresh`, and EOD `accept`/`reject` governance.
+   - **Visiting Subcontractors & Inspectors (`NEXT HVAC`, Plumbers, SF DBI):** Zero chat history; needs clean per-trade reference sheets (`body.u4-mode-sheet` & `_EN`/`_ES` PDFs), 2025 SF/CA code callouts, OEM cutouts, and `Dining Subpanel` breaker landing schedule.
+2. **Guided Site Deployment vs. Clean Reference PDFs (From One Master Room Spec):**
+   - **Interactive Guided Plan (`Mode A`, `body.u4-mode-human`):** Hands-on site deployment — walks one trade through **one wall or immediate section per step** with inline wire/box/material specs, live `STATUS-NOW.md` state (`status_sync`), and red hold banners (`active_holds`).
+   - **Printable Reference PDFs (`Mode B`, `?print=1&snapshot=1&lang=en|es` -> `_EN.pdf` / `_ES.pdf`):** Clean per-trade reference sheets generated from the same room spec with the same wall-by-wall logic (`1` clean wall/section per page, cut maps, and that trade's zero-price SKU list — never a multi-trade dump).
+3. **Strict 2-Bucket Visual Upload Taxonomy (Zero AI Dimensional Rasters):**
+   - **Programmatic `1:1` `<svg>`:** All dimensional plans, single-wall elevations, orthogonal wire/pipe/duct routes, and cut maps.
+   - **`renders[]` (`<room>/owner-endorsed-concepts/`):** Design mockups and finish concepts ONLY (design intent, never site proof; move superseded concepts to `_superseded/`).
+   - **`references[]` (`<room>/reference-photos/`):** Real Unit 4 camera site photographs and field tape-measure photos ONLY (zero AI renders).
+
+---
+
+## 12. Data-Accurate `1:1` Diagrams, 6-Stage Pin + Measurement + `↻ Refresh` Userflow & Usability Gate
+
+1. **100% Data-Driven SVG Geometry (`renderAll(planData)`):**
+   - Compute every shape, device coordinate, bore band, and dimension label dynamically from `planData` using a single `pxPerInch` scale (`scaleX === scaleY`). Never hardcode static SVG coordinates that fail to update on drag or refresh. Continuous `dimension_chains` must sum to `overall_in` within `<= 1/16"`.
+2. **End-to-End Field-Edit, Drag-Pin + Add Measurement/Comment & `↻ Refresh` (`?live_refresh=1`) Userflow:**
+   - **Stage 1 (Spot & Anchor):** `100%–300%` `u4-zoom-pan` + `60fps` pointer-captured handle drag or `⊕ Drag / Tap to Pin Spot` (zoom-invariant `x_norm, y_norm` on `:8444` SVG; `x_pct, y_pct` on `:8791` PDF/intake).
+   - **Stage 2 (Measurement/Comment Card):** Viewport-clamped (`left: 8px; right: 8px` on `<= 560px`) card with **`Correct / Field Measurement`** (plain note + 1-tap `/dictate` mic + `Enter`-to-send, context auto-attached with zero required dropdowns, `12s` `AbortController`) vs. **`Ask AI`**.
+   - **Stage 3 (Resilient Persistence):** Posts to `:8444/.../override` on tailnet (`base_rev` `409` guard, `r+b` inode-safe write), falls back cleanly to `:8791/api/unit4/wiki-intake` (`TriageEnvelope v1` in `to-triage/`) off-tailnet, and preserves typed text with `Retry` / `Copy` if offline (never storing plan data or prices in `localStorage`).
+   - **Stage 4 (`pin_autofix_router.py`):** Maps pin to `<= 5` full specialist skills (zero `*-guide` stubs), inverts `(x_pct, y_pct) -> (x_in, y_in)`, applies verified field tape facts (`field-verified`), and clamps non-Tisa scope/design/assignment asks to `Open — Needs Tisa`.
+   - **Stage 5 (One-Tap `↻ Refresh` `#u4hRefreshBtn` + Silent Wake Refresh):** Sticky topbar **`↻ Refresh` / `↻ Actualizar`** (and silent `visibilitychange` wake check) fetches `GET :8444/api/unit4/plans/<plan_id>?live_refresh=1` (`Cache-Control: no-store`), swaps `planData`, and re-renders all SVGs/tables/holds in `< 200ms` while preserving `#step=`, `u4_lang`, `u4_theme`, subfloor toggle, and zoom/pan state.
+   - **Stage 6 (`to-triage/` -> `STATUS-NOW.md` & Post-Gate `to-triage/_done/` Archive):** `unit4_pipeline.py` + `safe_unit4_write.py` keeps `STATUS-NOW.md`, `CURRENT-UNIT4-BRIEF.{md,json}`, `<room>/SPEC.md`, `<room>-plan-data.json`, per-trade `_EN`/`_ES` PDFs, and `:8791` Live Voice in `1:1` lockstep, then moves all handled records (session minutes, field notes, pins, checks) to `to-triage/_done/` (`sessions/` is frozen historical archive only).
+3. **Automated Usability & Completeness Gate (Blocking CI/QA):**
+   - Every page and interactive plan must pass `tools/usability_editorial.py` (`<= 55` words/block, `<= 35` words/check row, concrete action verbs, `0` leaked hashes/coords/`snake_case`, room rhythm, Face-On orientation) and `check_interactive_plan_completeness.py` (`5` crew slots, inline wire size/color on electrical runs, orthogonal routes, dimension-chain sums, `status_sync`/`active_holds`, `live_refresh=1`, `0` hardcoded crew names/dates, `0` multi-trade master-plan lumping, `0` currency/`"D04"`/Private IDs).

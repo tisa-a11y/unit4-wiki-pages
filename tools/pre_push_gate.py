@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Hard blocking 8-gate pre-push verifier for Unit 4 Crew Wiki, Interactive Plans & Printable Playbooks."""
+from __future__ import annotations
+
+import glob
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+U4_SMB = "/Volumes/tisavo/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4"
+COMPLETENESS_SCRIPT = os.path.expanduser(
+    "~/Agent-Skills/skills/unit4-interactive-plan-builder/scripts/check_interactive_plan_completeness.py"
+)
+AIRLOCK_SCRIPT = os.path.expanduser(
+    "~/Agent-Skills/skills/renovation-inventory-and-accounting/scripts/renovation_accounting.py"
+)
+
+EDITABLE_PLAN_PAIRS = [
+    ("plans/bathroom-electrical", "bathroom/bathroom-plan-data.json", True),
+    ("plans/bathroom-tile", "bathroom/bathroom-plan-data.json", False),
+    ("plans/bathroom-wainscot", "bathroom/bathroom-plan-data.json", False),
+    ("plans/kitchen-electrical", "kitchen/kitchen-electrical-plan-data.json", True),
+    ("plans/kitchen-floor-plan", "kitchen/kitchen-cabinet-schedule.json", False),
+    ("plans/dining-subpanel", "electrical/whole-unit-electrical-master-data.json", True),
+    ("plans/whole-unit-electrical", "electrical/whole-unit-electrical-master-data.json", True),
+    ("plans/attic-hatch", "attic/attic-hatch-plan-data.json", False),
+    ("plans/hvac-layout", "hvac/hvac-layout-plan-data.json", False),
+    ("plans/murphy-door", "laundry/murphy-door-plan-data.json", False),
+]
+
+
+def run_step(label: str, cmd: list[str], env: dict[str, str] | None = None) -> None:
+    print(f"[pre-push] {label}: {' '.join(cmd)}", flush=True)
+    res = subprocess.run(cmd, cwd=ROOT, env=env)
+    if res.returncode != 0:
+        print(f"[pre-push] FAILED: {label} (exit {res.returncode})", file=sys.stderr)
+        sys.exit(res.returncode)
+
+
+def check_printable_playbooks() -> None:
+    print("[pre-push] 6/8 Printable Playbook 1-Wall-Per-Page & Owner-Lock Gate", flush=True)
+    errors: list[str] = []
+    # Kitchen Walk-In Electrical Playbook must have >=5 dedicated 1-wall/section pages (KE-01..KE-05), never crammed 2-page dump
+    for lang in ("EN", "ES"):
+        kp = os.path.join(ROOT, "documents", "kitchen", f"2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_{lang}.html")
+        if os.path.exists(kp):
+            ktxt = open(kp, "r", encoding="utf-8").read()
+            page_cnt = len(re.findall(r'class="[^"]*\b(?:sheet-page|u4-print-page|page-sheet)\b', ktxt))
+            if page_cnt < 5:
+                errors.append(f"{kp}: has only {page_cnt} sheet pages (<5 required for 1-wall-per-page KE-01..KE-05)")
+        bp = os.path.join(ROOT, "documents", "bathroom", f"2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_{lang}.html")
+        if os.path.exists(bp):
+            btxt = open(bp, "r", encoding="utf-8").read()
+            if re.search(r"\b(dimmer|dimmers|atenuador|atenuadores)\b", btxt, re.I):
+                errors.append(f"{bp}: contains banned Bathroom dimmer term (Tisa locked zero dimmers in Bathroom)")
+    if errors:
+        for e in errors:
+            print(f"  - {e}", file=sys.stderr)
+        sys.exit(1)
+
+
+def main() -> int:
+    run_step("1/8 Deterministic index.html build parity", [sys.executable, "tools/build.py", "--check"])
+
+    node_bin = "/opt/homebrew/bin/node" if os.path.exists("/opt/homebrew/bin/node") else "node"
+    js_files = sorted(
+        p for p in glob.glob(os.path.join(ROOT, "plans", "**", "*.js"), recursive=True)
+        if not p.endswith(".min.js")
+    )
+    print(f"[pre-push] 2/8 JavaScript syntax check ({len(js_files)} files)", flush=True)
+    for jf in js_files:
+        r = subprocess.run([node_bin, "--check", jf], cwd=ROOT)
+        if r.returncode != 0:
+            print(f"[pre-push] JS syntax error in {jf}", file=sys.stderr)
+            return r.returncode
+
+    if os.path.isdir(U4_SMB):
+        run_step("3/8 Canonical Room Seed Validation", [
+            sys.executable, os.path.join(U4_SMB, "work-control/unit4_pipeline.py"), "validate-seeds"
+        ])
+
+    if os.path.isfile(COMPLETENESS_SCRIPT) and os.path.isdir(U4_SMB):
+        print(f"[pre-push] 4/8 Interactive Plan Completeness Gate ({len(EDITABLE_PLAN_PAIRS)} plans)", flush=True)
+        for pdir, sjson, is_elec in EDITABLE_PLAN_PAIRS:
+            cmd = [
+                sys.executable, COMPLETENESS_SCRIPT,
+                "--plan-dir", os.path.join(ROOT, pdir),
+                "--seed-json", os.path.join(U4_SMB, sjson),
+                "--require-5slot", "--require-status-sync", "--require-live-refresh",
+                "--forbid-crew-and-dates", "--forbid-bulk-master-plans",
+            ]
+            if is_elec:
+                cmd.append("--require-inline-wire-specs")
+            r = subprocess.run(cmd, cwd=ROOT)
+            if r.returncode != 0:
+                print(f"[pre-push] FAILED completeness on {pdir}", file=sys.stderr)
+                return r.returncode
+
+    if os.path.isfile(AIRLOCK_SCRIPT):
+        print("[pre-push] 5/8 Zero-Price Public Airlock Gate", flush=True)
+        import json as _json
+        plan_or_bom_suffixes = ("-plan-data.json", "cabinet-schedule.json", "electrical-master-data.json", "inventory-ledger.json")
+        for target in sorted(glob.glob(os.path.join(ROOT, "content", "data", "*.json"))):
+            raw_t = open(target, "r", encoding="utf-8").read()
+            _json.loads(raw_t)
+            if re.search(r"\$\s*\d", raw_t) or re.search(r"\bD04\b", raw_t) or "1SPCSXyofn6o8HRDL4doY4w71ja4UGhhC" in raw_t:
+                print(f"[pre-push] Public leak ($ / D04 / Private ID) in {target}", file=sys.stderr)
+                return 2
+            if target.endswith(plan_or_bom_suffixes):
+                r = subprocess.run([sys.executable, AIRLOCK_SCRIPT, "validate-airlock", "--input", target], capture_output=True, text=True)
+                if r.returncode != 0:
+                    print(f"[pre-push] Airlock violation in {target}: {r.stdout} {r.stderr}", file=sys.stderr)
+                    return r.returncode
+        smb_ledger = os.path.join(U4_SMB, "work-control", "UNIT4-PHYSICAL-INVENTORY-LEDGER.json")
+        if os.path.isfile(smb_ledger):
+            r = subprocess.run([sys.executable, AIRLOCK_SCRIPT, "validate-airlock", "--input", smb_ledger], capture_output=True, text=True)
+            if r.returncode != 0:
+                print(f"[pre-push] Airlock violation in {smb_ledger}: {r.stdout} {r.stderr}", file=sys.stderr)
+                return r.returncode
+
+    check_printable_playbooks()
+
+    env_smb = dict(os.environ, UNIT4_SMB_CHECK="1") if os.path.isdir(U4_SMB) else None
+    run_step("7/8 Offline + SMB Feature Health & Zero-Leak Contracts", [
+        sys.executable, "-m", "unittest", "tests/test_unit4_feature_health.py"
+    ], env=env_smb)
+    run_step("8/8 Editorial Heuristics & DOM Suite", [
+        sys.executable, "-m", "unittest", "tests/test_usability_editorial.py", "tests/test_editorial_dom.py"
+    ])
+    print("[pre-push] ALL 8 GATES PASSED.", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

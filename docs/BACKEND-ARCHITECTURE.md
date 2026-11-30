@@ -20,7 +20,7 @@ The 1231 11th Avenue Unit 4 renovation platform separates public static crew del
 
 1. **Tier 1 — Public Tailscale Funnel Ingress (`:443 /api/unit4/*` -> `127.0.0.1:8791`):**
    - Managed by LaunchAgent `com.tisa.unit4-wiki-intake` (`work-control/unit4-gemini-live-mini-r5/mini_unit4_live_server.py`).
-   - Serves field-note and voice-memo intake (`to-triage/`), multi-photo and live camera uploads, Gemini Live 3.1 Flash bidirectional voice sessions (15 tools across 16 allowlisted rooms), scrubbed knowledge search (`GET /api/unit4/knowledge`), and zero-metal tile/material product lookups (`POST /api/unit4/product-lookup`).
+   - Serves field-note and voice-memo intake (`to-triage/`), multi-photo and live camera uploads, Gemini Live 3.8 bidirectional voice sessions (R9 — 18 tools across 16 allowlisted rooms, dual 2-bucket galleries, and /api/unit4/dictate), scrubbed knowledge search (`GET /api/unit4/knowledge`), and zero-metal tile/material product lookups (`POST /api/unit4/product-lookup`).
 2. **Tier 2 — Tailnet-Only Plan-Edit & End-of-Day Review Ingress (`:8444 /api/unit4/plans/*` -> `127.0.0.1:8792`):**
    - Managed by LaunchAgent `com.tisa.unit4-plan-edits` (`work-control/unit4-plan-edits-r1/mini_unit4_plan_edits_server.py`).
    - Exposed exclusively on the private Tailscale tailnet (`https://mac-mini.tailcf4007.ts.net:8444`), never on Tailscale Funnel.
@@ -40,8 +40,8 @@ flowchart TD
   end
 
   subgraph Services["Mac mini Local Daemons (launchd gui/501)"]
-    S8791["com.tisa.unit4-wiki-intake (127.0.0.1:8791)<br/>mini_unit4_live_server.py (R8)<br/>16 Rooms | 15 Voice Tools | PNA: true"]
-    S8792["com.tisa.unit4-plan-edits (127.0.0.1:8792)<br/>mini_unit4_plan_edits_server.py (R1)<br/>6 Allowlisted plan_ids | PNA: true"]
+    S8791["com.tisa.unit4-wiki-intake (127.0.0.1:8791)<br/>mini_unit4_live_server.py (R9)<br/>16 Rooms | 18 Voice Tools | PNA: true"]
+    S8792["com.tisa.unit4-plan-edits (127.0.0.1:8792)<br/>mini_unit4_plan_edits_server.py (v3)<br/>12 Allowlisted plan_ids + ?live_refresh=1 | PNA: true"]
   end
 
   subgraph Storage["Mac mini Local Runtime & Shared SMB / Google Drive Folder"]
@@ -92,6 +92,8 @@ flowchart TD
 | `GET /api/unit4/gallery` | None | Fetch per-room dual galleries (`renders` = Rendered Images & Mockups, `references` = Reference Photos) | Query params: `room=<room_key>` (one of 16 `ALLOWED_ROOMS` or `all`), optional `gallery=renders\|references` | HTTP `200 OK`: `{"ok": true, "schema": "unit4-room-gallery-v2-dual", "room": "...", "galleryFilter": "all", "allowedGalleries": ["renders", "references"], "rendersCount": 1, "referencesCount": 1, "count": 2, "renders": [...], "references": [...], "items": [...], "photos": [...], "conceptRenders": [...]}` (`400` on invalid room or gallery key) |
 | `POST /api/unit4/gallery/upload` | None | Upload an image to a room's `renders` or `references` gallery on Drive-synced SMB storage without touching locked `.md` specs | Supports `application/json` (`{"room": "<room_key>", "gallery": "renders\|references", "caption": "...", "author": "...", "filename": "...", "image_base64": "data:image/...;base64,..."}`) or `multipart/form-data` (`room`, `gallery`, `caption`, `author`, file `file`/`image`/`photo`) | Validates `room` in `ALLOWED_ROOMS`, `gallery` in `{"renders", "references"}`, magic-byte MIME (`image/jpeg`, `image/png`, `image/webp`, `image/gif`, `image/heic`), max `15 MB`, scrubs currency/private strings, writes `<Unit 4 Root>/room-gallery/<room>/<gallery>/<filename>` + atomic in-place `gallery-manifest.json`, returns HTTP `200 OK` with `item`, `renders`, `references` |
 | `GET /api/unit4/gallery/file/<room_key>/<gallery>/<filename>` (and `/file/<room_key>/<filename>`) | None | Serve binary gallery image with traversal guard & PNA/CORP headers | URL path segments `<room_key>`, `<gallery>` (`renders\|references`), `<filename>` (`^[A-Za-z0-9][A-Za-z0-9._-]{0,120}`) | HTTP `200 OK` binary image with `Content-Type`, `Cache-Control: public, max-age=3600`, `X-Content-Type-Options: nosniff`, `Cross-Origin-Resource-Policy: cross-origin`, `Access-Control-Allow-Origin`, `Access-Control-Allow-Private-Network: true` (`400` on traversal/invalid key, `404` if missing) |
+| `GET /api/unit4/manuals` & `/manuals/file/<pdf>` | None | Serve `49` verified `%PDF-` OEM installation manuals & `UNIT4-OEM-MANUALS-INDEX.json` (`26` models in `unit4-appliances.json`) | Optional `room`, `category`, `q` filters | HTTP `200 OK` JSON index or binary `%PDF-` stream (`0` currency symbols, `PNA: true`) |
+| `POST /api/unit4/specialist-support` & `/api/unit4/pm-skill` | `X-Unit4-Key` | Live on-demand Specialist Suite consultation (`sips` `.heic`->`JPEG` vision transcode, `0` Flash) & `64 KB` `project-context` + `.research.json` skill hydration | JSON body: `{"target": "<subspec_or_agent>", "room": "<slug>", "question": "...", "image_data_url": "..."}` | HTTP `200 OK` structured specialist brief/verdict hydrated from `.agents/suites/` + `work-control/project-context/` (`PID 66525`) |
 | `POST /api/unit4/gemini-live/session` & `/api/unit4/voice-turn` | `X-Unit4-Key` | Bidirectional Gemini Live 3.8 Live voice session & tool execution | Audio PCM/WebM chunks or text turn + active room context | Live audio/transcript stream + executed tool results across 18 declared R9 voice tools |
 
 ### 2.2 All 16 Allowlisted Rooms (`ALLOWED_ROOMS`)
@@ -253,3 +255,132 @@ Before modifying any live script or plist on `mac-mini-agent`:
 - **Service 2 (`:8444` / `:8792`) Detailed Runbook:** `work-control/unit4-plan-edits-r1/README.md`
 - **Compiled Knowledge Snapshot (SMB / Drive):** `work-control/unit4-backend-knowledge-latest.json`
 - **Project Front Door & Standing Rules:** `START-HERE.md` and `AGENTS.md`
+
+---
+
+## 6. Canonical `to-triage/` Gate -> `STATUS-NOW.md` Promotion Pipeline & 3-Surface AI Parity (`2026-11-29`)
+
+Every Unit 4 assistant surface — **(1) Tisa's Local & Cloud Agents** (Antigravity, Gemini, Claude, ChatGPT, Codex), **(2) John's Loaded `R5` Project Manager Plugin**, and **(3) the `:8791` Crew Wiki Live AI Helper** — shares one single intake gate and promotion pipeline (`work-control/unit4_pipeline.py` + `work-control/pin_autofix_router.py` + `work-control/safe_unit4_write.py`):
+
+```mermaid
+flowchart TD
+  subgraph Inbound["Step 1 — ONE Single Intake Drop Gate: to-triage/ (17YOsBteJtPSV6KiByPPvtVkiu-dr11kA)"]
+    SOLO_T["Solo Tisa Session Minutes / Rulings<br/>speaker_role: tisa_owner"]
+    SOLO_J["Solo John Debriefs & Tape Measurements<br/>speaker_role: john_lead (Zero manual filing)"]
+    JOINT["Joint Tisa + John Session Minutes<br/>Draft -> Approved by Tisa -> Triaged"]
+    FIELD["Wiki +Note, Camera, Verbatim Audio & Drag-Pins<br/>:8791 /wiki-intake & :8444 /override"]
+    TD_DONE["7-Day Completed Todoist Tasks<br/>sync_completed_todoist_to_triage.py (*_todoist-completed_*)"]
+  end
+
+  TRIAGE["to-triage/ Structured TriageEnvelope v1<br/>+ Zero-Lag pending_triage_notes[] Badge"]
+
+  subgraph Gate["Step 2 — Two-Pass Triage, Photo & Authority Gates (unit4_pipeline.py)"]
+    L1["Lane A: Tisa Owner Lock (tisa_owner -> Locked by Tisa)<br/>OR Verified Field Fact (photo + tape + measure_boundary)<br/>OR Photo-Verified Completion (@verification-photo)"]
+    L2["Lane B: Non-Tisa Scope/Design/Purchase/Assignment/Hold Question<br/>Clamped to Open — Needs Tisa (NEVER Locked by Tisa)"]
+    L3["Lane C: Missing @verification-photo or Blank Shell<br/>Reopen card w/ photo due today OR hold in to-triage/"]
+  end
+
+  subgraph Promote["Step 3 — Atomic In-Place Same-Pass Promotion & to-triage/_done/ Archive"]
+    SN["STATUS-NOW.md (1–2 Page Live Snapshot)<br/>+ continuity/STATUS-HISTORY.md<br/>via safe_unit4_write.py (st_ino preserved)"]
+    BRIEF["work-control/CURRENT-UNIT4-BRIEF.{md,json}<br/>+ :8791 base-knowledge.json (3-Surface Startup Parity)"]
+    PJSON["Master Room <room>/<room>-plan-data.json<br/>status_sync + active_holds + measured_dimensions<br/>Instant ↻ Refresh (:8444?live_refresh=1)"]
+    SPEC["<room>/SPEC.md + CHECKLIST.md + Todoist 1:1<br/>+ Per-Trade Wall-by-Wall Reference PDFs"]
+    ARCH_DONE["to-triage/_done/ (1XQN1VVJVUryx40nLPK0R670hHTmD1bXs)<br/>ALL Routed Minutes, Field Notes, Pins & Checks<br/>(sessions/ = Frozen Historical Archive Only)"]
+    ARCH_DEF["to-triage/_deferred/ (1hprlZ5SfLt_WrUzo9A1nJrRnu3a2QOLV)<br/>Open Owner Deliberations"]
+  end
+
+  SOLO_T & SOLO_J & JOINT & FIELD & TD_DONE --> TRIAGE
+  TRIAGE --> L1 & L2 & L3
+  L1 --> SN & BRIEF & PJSON & SPEC
+  SN & SPEC --> ARCH_DONE
+  L2 --> ARCH_DEF
+```
+
+### 6.1 Step-by-Step `to-triage/` -> `STATUS-NOW.md` Promotion Specification
+
+1. **Step 1 — Structured `TriageEnvelope v1` Capture Into the ONE `to-triage/` Gate (`17YOsBteJtPSV6KiByPPvtVkiu-dr11kA`):**
+   - **No session bypasses `to-triage/` (`sessions/` is Frozen Historical Archive Only):** Solo-Tisa sessions, solo-John sessions, joint Tisa+John sessions, `:8791` field notes/photos/verbatim audio transcripts, `wiki_pin_correction` drag-pins, and `*_todoist-completed_*` 7-day Todoist checks ALL write into `to-triage/` first — never write or archive new files into `sessions/`.
+   - **Structured `TriageEnvelope` Fields (`unit4_pipeline.py sync-triage`):** Tags `speaker_role` (`tisa_owner | john_lead | crew`), `session_mode` (`solo_tisa | solo_john | joint_tisa_john | field_note | wiki_pin | todoist_completed`), `rooms[]`, `item_kind` (`measured_fact | task_completion | open_question | owner_decision`), and `measure_boundary` at capture time.
+   - **Zero-Lag Pending Visibility (`pending_triage_notes[]`):** `python3 work-control/unit4_pipeline.py status --write-brief` surfaces untriaged `to-triage/` items immediately in `CURRENT-UNIT4-BRIEF.{json,md}` and `:8791` responses with explicit badge **`PENDING TRIAGE — NOT YET LOCKED`**, giving all 3 AI surfaces immediate awareness before formal closeout without overwriting locked `SPEC.md` scope.
+2. **Step 2 — Two-Pass Classification, `@verification-photo`, Blank-Shell & Authority Gates:**
+   - **Strict Speaker Authority Gate:** Only `speaker_role == "tisa_owner"` can lock an `owner_decision`, crew assignment, or schedule release (`Locked by Tisa`). Any solo-John or crew item proposing a layout, finish, SKU, purchase, crew assignment, schedule date, or hold-release change is automatically clamped by `unit4_pipeline.py` to `item_kind: "open_question"`, `decision_state: "needs_tisa"` (`New Tasks (need triage)` `6hvgpr6jg95wPchf` or `to-triage/_deferred/` `1hprlZ5SfLt_WrUzo9A1nJrRnu3a2QOLV`).
+   - **Factual Measurement Gate:** Clear photo + tape reading with named `measure_boundary` (`wall_to_wall`, `to_outer_casing`, `to_casing_edge`, `clear_between_casings`, `rough_opening`, `aff`, `subfloor`) qualifies as `field_verified` unless it conflicts with a locked design choice (flagged **Conflict for Tisa & John**).
+   - **Photo & Blank-Shell Gates:** Onsite `task_completion` items lacking `@verification-photo` proof (or Tisa/John site confirmation) mark `needs_verification_photo` and reopen on Todoist with the photo subtask due today; zero-char blank cloud doc shells remain held in `to-triage/` until confirmed.
+3. **Step 3 — Atomic Same-Pass Promotion & Single Post-Gate `to-triage/_done/` Archive:**
+   - **Living Markdown (`safe_unit4_write.py`):** Locks `work-control/.unit4-writer.lock`, archives pre-edit bytes to `continuity/_superseded/`, updates `STATUS-NOW.md` (kept lean at `1–2` human-first pages, with historical weeks archived in `continuity/STATUS-HISTORY.md`) and `<room>/SPEC.md` + `CHECKLIST.md` + `CURRENT.md` strictly in place (`st_ino` & Drive File ID preserved).
+   - **Master Room JSON + 3-Surface Brief (`unit4_pipeline.py` + `build_r8_knowledge.py`):** Updates `status_sync` (`status_now_sha256`, `verified_installed`, `pending_triage_notes[]`) and `active_holds` inside `<room>/<room>-plan-data.json` (`r+b`), regenerates `work-control/CURRENT-UNIT4-BRIEF.{json,md}`, syncs Todoist `1:1` (kept invisible in public Crew Wiki UI via `todoist-sync-index.json`), and rebuilds `:8791` `base-knowledge.json`.
+   - **Post-Gate Archive Into `to-triage/_done/` Only (After 100% Verified Readback):** Once every action item in a session minutes file, field note, pin, or completed-task check has verified routing links & readback, move the record via `os.rename` into **`to-triage/_done/`** (`1XQN1VVJVUryx40nLPK0R670hHTmD1bXs`), leaving open owner deliberations in **`to-triage/_deferred/`** (`1hprlZ5SfLt_WrUzo9A1nJrRnu3a2QOLV`) and keeping `sessions/` untouched as a frozen historical archive.
+
+---
+
+## 7. Clean 3-Layer Room Spec -> Interactive Guided Plan -> Per-Trade Reference PDF Architecture (`v4`)
+
+To eliminate drift between `STATUS-NOW.md`, room specs, interactive guides, and printable sheets while keeping every artifact intuitive for human builders on site, Unit 4 enforces a strict **3-Layer Model**:
+
+1. **Layer 1 — One Master Spec Per Room (`<room>/SPEC.md` + `<room>/<room>-plan-data.json` on SMB/`:8444`, Mirrored 1:1 to `content/data/`):**
+   - Single source of truth per room so wall dimensions, openings, datums, and holds never drift across trades inside that room — while rooms remain independent of each other (working in the Bathroom never requires opening Kitchen files).
+   - Carries `status_sync` (`STATUS-NOW.md` installed state + `pending_triage_notes[]`), `active_holds` (Step 1 red hold banners + SVG no-cut zones), `measured_dimensions` (`1:1` geometry + `measure_boundary` + provenance), `planned_routes` & `schedules` (orthogonal wire/pipe/duct paths with explicit wire gauge & jacket color per run + zero-price SKU BOM + cut maps), and `cold_start_playbook` (`EN | ES | RU` wall-by-wall 5-slot crew cards, with **zero hardcoded crew names or shift dates**).
+2. **Layer 2 — Focused Per-Trade Interactive Guided Plans (`plans/<slug>/index.html` = Hands-On Site Deployment):**
+   - `#home` opens with a **"Walk-In — Where to Start"** `1 -> 2 -> 3` card; each guide covers **one room and one focused trade/job** (`bathroom-electrical`, `bathroom-tile`, `bathroom-wainscot`; `kitchen-west-ks4`, `kitchen-electrical`, `kitchen-floor-plan`; `murphy-door`; `attic-hatch`; `hvac-layout`; `dining-subpanel` strictly for landing breakers at the subpanel — **zero multi-trade Master Plans**).
+   - **1 Step = 1 Wall or 1 Immediate Section:** Renders **ONE straight-on `1:1` (`scaleX === scaleY`) SVG of ONLY that wall/section** + **100% of immediate info inline while doing it** (`0"` tape corner, `+t` subfloor marks, `1/2"` vs `1"` mud ring, exact wire size & color e.g. `YELLOW 12/2 (20A)` vs `WHITE 14/2 (15A)` + cut length + both ends + Sharpie tag, mistake guard, photo check) -> `Done — Next Step →`.
+3. **Layer 3 — Clean Per-Trade Printable Reference PDFs (`?print=1&snapshot=1&lang=en|es` -> `_EN.pdf` / `_ES.pdf`) & `<200ms` `?live_refresh=1`:**
+   - Generates clean single-trade reference PDFs from the same room spec and wall-by-wall logic (`1` clean wall/section per page with readable callouts, cut maps, and that trade's materials check — never a lumped multi-trade dump).
+   - `GET :8444/api/unit4/plans/<plan_id>?live_refresh=1` (`Cache-Control: no-store`) swaps `planData` in memory and re-renders all SVGs, dimensions, routes, and Step-1 holds in `<200ms` while preserving `#step=`, `u4_lang`, `u4_theme`, subfloor toggle, and zoom/pan state.
+
+---
+
+## 8. Hierarchical Trade Specialist Suites (`v2.0.0`), Two-Ring Context Isolation & Multi-Surface Delivery (`2026-11-30`)
+
+To give generalist builders master-tradesperson precision onsite while keeping every specialist 100% reusable for future renovations and the planned **Handy John** platform (`~/Tisa AI/Handy John`), Unit 4 enforces a machine-validated **Two-Ring Specialist Architecture** (`work-control/specialist_suite.py` + `work-control/test_specialist_suites.py`):
+
+```mermaid
+flowchart LR
+  subgraph Ring1["Ring 1 — Reusable General-Trade Specialist Core (.agents/suites/ + general skills)"]
+    CAT["8 Suite Catalogs (*.suite.json)<br/>22 Subspecializations | 69 Reusable Agents"]
+    RES["22 TradeResearchContext v2.0.0 Packs<br/>2025 CA/SF Codes, Physics Traps, Tool Kits, Procedures & ES-MX Terms"]
+    PB["22 Unique Dedicated Craft Playbooks<br/>Zero Shared Placeholders (references/*.md)"]
+    CALC["18 Python 3.9/3.14 Stdlib --json Calculators<br/>Box Fill, Load/V-Drop, Slope, Gas BTU, MUA, Joist, Closure, Egress, Pan, STC, Floor, Takeoff"]
+  end
+
+  subgraph Ring2["Ring 2 — Removable Unit 4 ProjectPack Overlay (work-control/project-context/)"]
+    OV["unit4-context-overlay.json<br/>Maps 22 Subspecs -> Room Truth & Holds"]
+    U4SK["27 Preserved unit4-* Skills & 2 unit4-* Agents<br/>Pointed to via project_skill_ids[]"]
+    OEM["unit4-appliances.json + manuals/UNIT4-OEM-MANUALS-INDEX.json<br/>49 Verified %PDF- OEM Manuals & 26 Models"]
+    SEEDS["Room SPEC.md + <room>-plan-data.json (:8444)"]
+  end
+
+  subgraph Surfaces["3 Synchronized Delivery Surfaces"]
+    LOCAL["Local CLI & IDE (Antigravity / Codex / Claude Code)<br/>specialist_suite.py brief|calc + resolve_skills.py --hydrate-json"]
+    R6["Unified ChatGPT / Claude Plugin R6<br/>work-control/2026-11-30_U4_PM-and-Specialist-Suite_Plugin_R6.zip"]
+    GEM["Consumer Gemini Unit 4 Specialization Notebook (8357fb12-0da7-4b24-ad21-eda98239c0cc)<br/>notebook-sources-v2/ (8 Master Handbooks) + :8791/api/unit4/specialist-support & /manuals"]
+  end
+
+  CAT --> RES & PB & CALC
+  OV --> U4SK & OEM & SEEDS
+  Ring1 --> LOCAL & R6 & GEM
+  Ring2 --> LOCAL & R6 & GEM
+```
+
+### 8.1 Architectural Invariants & CLI Verification Gates
+1. **Zero Unit 4 Hardcoding in Ring 1 (`FORBIDDEN_REUSABLE_PATTERNS`):** All `8` `.suite.json` catalogs, `22` `.research.json` (`v2.0.0`) packs, `22` craft playbooks, `18` stdlib `--json` calculators, general `trade-*` `SKILL.md` files, and `69` reusable `.agents/agents/*.md` profiles (`207` scanned files total) contain **zero** `"Unit 4"`/`"unit4"` strings, street addresses, crew names, project SKUs, panel codes, hold IDs, or currency symbols.
+2. **Non-Destructive `unit4-*` Skill Binding (`Ring 2`):** All `27` `unit4-*` skills and `2` `unit4-*` agents remain intact in `.agents/skills/unit4-*/` and `.agents/agents/unit4-*.md` and bind dynamically via `work-control/project-context/unit4-context-overlay.json`. Running `python3 work-control/specialist_suite.py brief <target> --no-overlay` proves 100% clean standalone operation (`overlay_removal_simulation_pass: true`).
+3. **100% Dedicated Playbook & Deterministic Calculator Coverage (`22/22` Subspecializations):**
+   - `appliances-and-roughin-gates`: `appliance_clearance_crosscheck.py`, `closein_gate_and_scale_datum_calc.py`
+   - `carpentry`: `joist_notch_bore_and_catwalk_check.py`, `stick_yield_and_bay_solver.py`, `murphy_swing_and_louver_check.py`, `cabinet_run_closure_and_filler_calc.py`, `rough_opening_and_egress_calc.py`
+   - `electrical`: `cec_box_fill_and_clearance_check.py`, `dwelling_load_and_voltage_drop_calc.py`, `alarm_interconnect_and_poe_budget_calc.py`
+   - `plumbing-and-piping`: `plumbing_roughin_and_slope_check.py`, `gas_pipe_btu_sizing_calc.py`
+   - `mechanical-hvac`: `vent_pitch_and_clearance_check.py`, `exhaust_duct_and_makeup_air_calc.py`
+   - `wet-areas-and-tile`: `shower_pan_preslope_and_flood_calc.py`, `tile_layout_and_sliver_check.py`
+   - `walls-floors-and-finishes`: `board_shim_and_stc_assembly_calc.py`, `subfloor_flatness_and_coating_spread_calc.py`
+   - `code-design-and-pm-governance`: `closein_gate_and_scale_datum_calc.py`, `inventory_and_takeoff_calc.py`
+4. **Canonical Build & Validation Commands:**
+   - Validate isolation & schemas: `python3 work-control/specialist_suite.py validate` (`status: "PASS"`, `207` files, `0` errors) & `python3 work-control/test_specialist_suites.py` (`4/4` tests `OK`).
+   - Rebuild Unified `R6` Plugin (`391` files): `python3 work-control/build_chatgpt_specialist_plugin.py`.
+   - Rebuild Consumer Gemini Notebook Handbooks (`8` handbooks): `python3 work-control/build_gemini_notebook_corpus.py`.
+
+### 8.2 Active Unit 4 `ProjectPack #1` Overlay Locks (`2026-11-30 04:51 PT`, Isolated in `work-control/project-context/`)
+- **Live Consumer Gemini Specialization Notebook (Unshared, Separate from *Tisa Homework Notebook*):** `https://gemini.google.com/notebook/8357fb12-0da7-4b24-ad21-eda98239c0cc` (`8` `notebook-sources-v2/` Master Handbooks + `49` verified `%PDF-` OEM manuals across `26` `unit4-appliances.json` models).
+- **Live Mac mini `:8791` Specialist Endpoints (`PID 66525`):** `POST /api/unit4/specialist-support` (`/usr/bin/sips` `.heic` -> `JPEG` vision transcode, `0` `Flash`), `GET /api/unit4/manuals`, and `64 KB` `project-context` + `.research.json` hydration on `/pm-skill`.
+- **Bathroom `BSW` (`04:46 PT` Tisa Lock):** **ZERO dimmers** — `Sw1` non-dimming Title 24 vacancy ON/OFF (`Lutron MS-VPS2H`) for `BLT`; `Sw2` plain ON/OFF for `2x B20` in `4 x 1-1/2` octagon boxes.
+- **`Dining Subpanel` (`04:51 PT` Tisa Lock):** **`15` active circuits** (`#1–#10`, **`#12 SMOKE-LT` `15A BRN115AFCS`** via **`7th` `4-11/16"` Attic J-Box `JB-SMOKE-LT`** + ceiling-dropped `14/3` `120V` Smoke/CO per `SFHC §911` leaving K&T switches untouched, `#13–#16`) + **`5` spares (`#11`, `#17–#20`)**.
+- **Kitchen East `13"–27.5"` N Protection Zone (`04:51 PT` Tisa Lock):** Full **`53"–121.5"` AFF** no-screw / `1/16"` steel-plate zone behind upper cabinet `E-U2`.

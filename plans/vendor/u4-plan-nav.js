@@ -6,7 +6,55 @@
   "use strict";
 
   var LEGACY_PLAN_ALIASES = {
-    "attic-hvac": "hvac-layout"
+    "attic-hvac": "hvac-layout",
+    "bathroom-measurements": "bathroom-wainscot"
+  };
+
+  var LIVE_8444_ORIGIN_DEFAULT = "https://mac-mini.tailcf4007.ts.net:8444";
+  var LIVE_8791_ORIGIN_DEFAULT = "https://mac-mini.tailcf4007.ts.net";
+  var PAGES_CANONICAL_BASE = "https://tisa-a11y.github.io/unit4-wiki-pages";
+
+  var PLAN_SEED_MAP = {
+    "kitchen-electrical": {
+      apiSlug: "kitchen-electrical",
+      localUrls: ["../../content/data/kitchen-electrical-plan-data.json", "../kitchen-electrical-plan-data.json"]
+    },
+    "whole-unit-electrical": {
+      apiSlug: "whole-unit-electrical",
+      localUrls: ["../../content/data/whole-unit-electrical-master-data.json", "../whole-unit-electrical-master-data.json"]
+    },
+    "kitchen-floor-plan": {
+      apiSlug: "kitchen-floor-plan",
+      localUrls: ["../../content/data/kitchen-cabinet-schedule.json", "../kitchen-cabinet-schedule.json"]
+    },
+    "kitchen-west-ks4": {
+      apiSlug: "kitchen-west-ks4",
+      localUrls: ["../../content/data/kitchen-west-ks4-plan-data.json", "../kitchen-west-ks4-plan-data.json"]
+    },
+    "bathroom-tile": {
+      apiSlug: "bathroom",
+      localUrls: ["../../content/data/bathroom-plan-data.json", "./bathroom-plan-data.json"]
+    },
+    "bathroom-wainscot": {
+      apiSlug: "bathroom",
+      localUrls: ["../../content/data/bathroom-plan-data.json", "../bathroom-tile/bathroom-plan-data.json"]
+    },
+    "bathroom-electrical": {
+      apiSlug: "bathroom",
+      localUrls: ["../../content/data/bathroom-plan-data.json", "../bathroom-tile/bathroom-plan-data.json"]
+    },
+    "attic-hatch": {
+      apiSlug: "attic-hatch",
+      localUrls: ["../../content/data/attic-hatch-plan-data.json", "../attic-hatch-plan-data.json"]
+    },
+    "hvac-layout": {
+      apiSlug: "hvac-layout",
+      localUrls: ["../../content/data/hvac-layout-plan-data.json", "../hvac-layout-plan-data.json"]
+    },
+    "murphy-door": {
+      apiSlug: "murphy-door",
+      localUrls: ["../../content/data/murphy-door-plan-data.json", "../murphy-door-plan-data.json"]
+    }
   };
 
   var ALL_PLANS = [
@@ -17,27 +65,57 @@
       roomEn: "Bathroom",
       roomEs: "Baño",
       roomRu: "Ванная",
-      shortEn: "Bathroom Wall Tile",
-      shortEs: "Baño: Azulejo",
-      shortRu: "Плитка ванной и ниши",
-      labelEn: "Bathroom Tub & Wall Tile Plan",
-      labelEs: "Baño: Plano de Azulejo y Nichos",
-      labelRu: "Плитка ванной и ниши",
+      shortEn: "Tile & Niches",
+      shortEs: "Azulejo y Nichos",
+      shortRu: "Плитка и ниши",
+      labelEn: "Bathroom Tile & Niches Plan",
+      labelEs: "Baño: Plan de Azulejo y Nichos",
+      labelRu: "Ванная: План плитки и ниш",
       group: "bathroom"
     },
     {
-      id: "kitchen-west-ks4",
-      rel: "../kitchen-west-ks4/index.html",
-      roomHash: "kitchen-oven-range",
+      id: "bathroom-wainscot",
+      rel: "../bathroom-wainscot/index.html",
+      roomHash: "bathroom",
+      roomEn: "Bathroom",
+      roomEs: "Baño",
+      roomRu: "Ванная",
+      shortEn: "43\" Wainscot & Door",
+      shortEs: "Lambrín 43\" y Puerta",
+      shortRu: "Панели 43\" и дверь",
+      labelEn: "Bathroom 43\" Wainscot, Door & Casing Plan",
+      labelEs: "Baño: Plan de Lambrín 43\", Puerta y Marcos",
+      labelRu: "Ванная: Панели 43\", дверь и наличники",
+      group: "bathroom"
+    },
+    {
+      id: "bathroom-electrical",
+      rel: "../bathroom-electrical/index.html",
+      roomHash: "bathroom",
+      roomEn: "Bathroom",
+      roomEs: "Baño",
+      roomRu: "Ванная",
+      shortEn: "Electrical (#13)",
+      shortEs: "Eléctrico (#13)",
+      shortRu: "Электрика (#13)",
+      labelEn: "Bathroom Electrical Plan (Circuit #13)",
+      labelEs: "Baño: Plan Eléctrico (Circuito #13)",
+      labelRu: "Ванная: План электрики (Линия #13)",
+      group: "bathroom"
+    },
+    {
+      id: "kitchen-electrical",
+      rel: "../kitchen-electrical/index.html",
+      roomHash: "kitchen",
       roomEn: "Kitchen",
       roomEs: "Cocina",
       roomRu: "Кухня",
-      shortEn: "Range & Hood Wall",
-      shortEs: "Estufa y Campana",
-      shortRu: "Плита и вытяжка",
-      labelEn: "Kitchen West Range & Hood Wall",
-      labelEs: "Cocina: Muro de Estufa y Campana",
-      labelRu: "Кухня: Западная стена плиты и вытяжки",
+      shortEn: "Kitchen Electrical (Steps 1–6)",
+      shortEs: "Cocina: Eléctrico (Pasos 1–6)",
+      shortRu: "Кухня: Электрика (Шаги 1–6)",
+      labelEn: "Kitchen Electrical Walk-In Plan (Steps 1–6)",
+      labelEs: "Guía Eléctrica Paso a Paso de Cocina (Pasos 1–6)",
+      labelRu: "Пошаговый план электрики кухни (Шаги 1–6)",
       group: "kitchen"
     },
     {
@@ -56,19 +134,34 @@
       group: "kitchen"
     },
     {
-      id: "kitchen-electrical",
-      rel: "../kitchen-electrical/index.html",
+      id: "kitchen-west-ks4",
+      rel: "../kitchen-west-ks4/index.html",
+      roomHash: "kitchen-oven-range",
+      roomEn: "Kitchen",
+      roomEs: "Cocina",
+      roomRu: "Кухня",
+      shortEn: "Range & Hood Wall",
+      shortEs: "Estufa y Campana",
+      shortRu: "Плита и вытяжка",
+      labelEn: "Kitchen West Range & Hood Wall",
+      labelEs: "Cocina: Muro de Estufa y Campana",
+      labelRu: "Кухня: Западная стена плиты и вытяжки",
+      group: "kitchen"
+    },
+    {
+      id: "whole-unit-electrical",
+      rel: "../whole-unit-electrical/index.html",
       roomHash: "electrical",
       roomEn: "Electrical",
       roomEs: "Electricidad",
       roomRu: "Электрика",
-      shortEn: "Whole-Unit Electrical",
-      shortEs: "Eléctrico General",
-      shortRu: "Электрика квартиры",
-      labelEn: "Whole-Unit Interactive Electrical Plan (Rev R9)",
-      labelEs: "Plano Eléctrico Interactivo General (Rev R9)",
-      labelRu: "Интерактивный план электрики квартиры (Ред. R9)",
-      group: "kitchen"
+      shortEn: "Dining Subpanel (20-Space)",
+      shortEs: "Subtablero Comedor (20 Esp.)",
+      shortRu: "Щиток столовой (20 мест)",
+      labelEn: "Dining Subpanel Plan (20-Space Breaker Schedule & Panel Box)",
+      labelEs: "Plano del Subtablero del Comedor (20 Espacios y Caja)",
+      labelRu: "План щитка столовой (20 автоматов и корпус)",
+      group: "electrical"
     },
     {
       id: "attic-hatch",
@@ -77,13 +170,13 @@
       roomEn: "Attic Access",
       roomEs: "Acceso Ático",
       roomRu: "Люк на чердак",
-      shortEn: "1. Hatch & Wood Walkway",
-      shortEs: "1. Escotilla y Pasillo",
-      shortRu: "1. Люк и мостки",
+      shortEn: "Attic Hatch & Walkway",
+      shortEs: "Escotilla y Pasillo",
+      shortRu: "Люк и мостки",
       labelEn: "Attic Hatch, Wood Walkway & Platform",
       labelEs: "Escotilla del Ático, Pasillo de Madera y Plataforma",
       labelRu: "Чердачный люк, деревянные мостки и площадка",
-      group: "attic-hvac"
+      group: "attic"
     },
     {
       id: "hvac-layout",
@@ -92,13 +185,13 @@
       roomEn: "Heating / HVAC",
       roomEs: "Calefacción",
       roomRu: "Отопление HVAC",
-      shortEn: "2. Furnace, Ducts & Exhaust",
-      shortEs: "2. Calefactor, Ductos y Salida",
-      shortRu: "2. Печь и воздуховоды",
+      shortEn: "Furnace, Ducts & Exhaust",
+      shortEs: "Calefactor, Ductos y Salida",
+      shortRu: "Печь и воздуховоды",
       labelEn: "Heating System: Furnace, Ducts & Sidewall Exhaust",
       labelEs: "Sistema de Calefacción: Calefactor, Ductos y Salida Lateral",
       labelRu: "Система отопления: Печь, воздуховоды и боковой выброс",
-      group: "attic-hvac"
+      group: "hvac"
     },
     {
       id: "murphy-door",
@@ -118,17 +211,17 @@
     {
       id: "bathroom-measurements",
       retired: true,
-      rel: "../bathroom-measurements/index.html",
+      rel: "../bathroom-tile/index.html",
       roomHash: "bathroom",
       roomEn: "Bathroom",
       roomEs: "Baño",
       roomRu: "Ванная",
-      shortEn: "Wall & Tub Plans",
-      shortEs: "Muros y Tina",
-      shortRu: "Стены и ванна",
-      labelEn: "Bathroom Wall, Tub & Room Renderings",
-      labelEs: "Baño: Planos de Muros, Tina y Cuarto",
-      labelRu: "Ванная: схемы стен, ванны и комнаты",
+      shortEn: "Tile & Niches",
+      shortEs: "Azulejo y Nichos",
+      shortRu: "Плитка и ниши",
+      labelEn: "Bathroom Tile & Niches Plan",
+      labelEs: "Baño: Plan de Azulejo y Nichos",
+      labelRu: "Ванная: План плитки и ниш",
       group: "bathroom"
     }
   ];
@@ -164,6 +257,11 @@
     }
     var stored = (readPref("u4_lang") || "").toLowerCase();
     if (stored === "ru" || stored === "es" || stored === "en") return stored;
+    try {
+      var navL = String((typeof navigator !== "undefined" && (navigator.language || (navigator.languages && navigator.languages[0]))) || "").toLowerCase();
+      if (navL.indexOf("es") === 0) return "es";
+      if (navL.indexOf("ru") === 0) return "ru";
+    } catch (_) {}
     return "en";
   }
 
@@ -232,6 +330,13 @@
     menuOpen: false,
     onLangChange: null,
     onThemeChange: null,
+    onPlanData: null,
+    onRefresh: null,
+    liveData: null,
+    liveMeta: null,
+    lastRefreshAt: 0,
+    refreshing: false,
+    refreshToastTimer: null,
     headerEl: null,
     ctxTimer: null
   };
@@ -331,10 +436,11 @@
   }
 
   function setMode(mode) {
-    state.mode = mode === "blueprint" ? "blueprint" : "human";
+    var bpShell = document.getElementById("blueprint-sheet-shell");
+    var hasBpContent = Boolean(bpShell && bpShell.innerHTML && bpShell.innerHTML.trim().length > 0);
+    state.mode = (mode === "blueprint" && hasBpContent) ? "blueprint" : "human";
     document.body.classList.toggle("u4-mode-human", state.mode === "human");
     document.body.classList.toggle("u4-mode-blueprint", state.mode === "blueprint");
-    var bpShell = document.getElementById("blueprint-sheet-shell");
     if (bpShell) bpShell.hidden = state.mode !== "blueprint";
     var retLbl = document.getElementById("u4gBpReturnLabel");
     var retBtn = document.getElementById("u4gBpReturnBtn");
@@ -354,6 +460,9 @@
   }
 
   function triggerPrintPdf() {
+    if (window.U4PLAN && typeof window.U4PLAN.openMasterPdf === "function") {
+      if (window.U4PLAN.openMasterPdf() === true) return;
+    }
     var prev = state.mode;
     setMode("blueprint");
     setTimeout(function () {
@@ -591,7 +700,8 @@
     if (!host) return;
     var es = state.lang === "es", ru = state.lang === "ru";
     var cur = getPlanMeta(state.planId);
-    var siblings = ALL_PLANS.filter(function (p) { return p.group === cur.group; });
+    var activePlans = ALL_PLANS.filter(function (p) { return !p.retired; });
+    var siblings = activePlans.filter(function (p) { return p.group === cur.group; });
 
     var segHtml = "";
     if (siblings.length > 1) {
@@ -609,7 +719,7 @@
         (ru ? "Все планы ▾" : (es ? "Todos los planos ▾" : "All Plans ▾")) +
       "</button>" +
       '<div id="u4hAllPlansPop" class="u4h-plans-pop"' + (state.menuOpen ? "" : " hidden") + ">" +
-        ALL_PLANS.map(function (p) {
+        activePlans.map(function (p) {
           var isCur = p.id === cur.id;
           return '<a href="' + esc(planUrl(p.id)) + '" data-plan-id="' + p.id + '" class="' + (isCur ? "is-current" : "") + '">' +
             '<span>' + (isCur ? "✓ " : "") + esc(ru ? (p.labelRu || p.labelEn) : (es ? p.labelEs : p.labelEn)) + "</span>" +
@@ -625,6 +735,8 @@
       ? (ru ? "Включить светлую тему" : (es ? "Cambiar a modo claro" : "Switch to light mode"))
       : (ru ? "Включить тёмную тему" : (es ? "Cambiar a modo oscuro" : "Switch to dark mode"));
     var pdfAria = ru ? "Печать или сохранить PDF" : (es ? "Imprimir o guardar PDF" : "Print or save PDF");
+    var refreshAria = ru ? "Обновить живые данные плана" : (es ? "Actualizar datos en vivo del plano" : "Refresh live plan data & measurements");
+    var refreshLbl = ru ? "Обновить" : (es ? "Actualizar" : "Refresh");
 
     host.innerHTML =
       '<div class="u4h-nav-left">' +
@@ -633,6 +745,7 @@
         menuHtml +
       "</div>" +
       '<div class="u4h-nav-right">' +
+        '<button type="button" id="u4hRefreshBtn" class="u4h-mini-btn u4h-refresh-btn" title="' + esc(refreshAria) + '" aria-label="' + esc(refreshAria) + '"><span class="u4h-refresh-ic" aria-hidden="true">&#8635;</span></button>' +
         '<div id="u4hLangBtn" class="u4h-lang-btn u4-lang-seg" role="radiogroup" aria-label="' + langAria + '" data-lang="' + state.lang + '">' +
           '<span class="u4-seg-thumb" aria-hidden="true"></span>' +
           '<button type="button" class="u4-seg-opt' + (state.lang === "en" ? " is-active" : "") + '" role="radio" data-lang="en" aria-checked="' + (state.lang === "en" ? "true" : "false") + '" tabindex="' + (state.lang === "en" ? "0" : "-1") + '">EN</button>' +
@@ -713,11 +826,365 @@
       postToParent({ type: "u4:sync-pref", lang: state.lang, theme: state.theme });
     });
 
+    var refreshBtn = document.getElementById("u4hRefreshBtn");
+    if (refreshBtn) {
+      refreshBtn.addEventListener("click", function () {
+        refreshPlanData({ manual: true });
+      });
+    }
+
     document.getElementById("u4hPdfBtn").addEventListener("click", triggerPrintPdf);
     var actSeg = host.querySelector("div.u4h-seg-switch .u4h-seg-item.is-active");
     if (actSeg && typeof actSeg.scrollIntoView === "function") {
       try { actSeg.scrollIntoView({ inline: "nearest", block: "nearest" }); } catch (_) {}
     }
+  }
+
+  function showRefreshToast(msg) {
+    var el = document.getElementById("u4RefreshToast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "u4RefreshToast";
+      el.className = "u4-refresh-toast no-print";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.display = "block";
+    clearTimeout(state.refreshToastTimer);
+    state.refreshToastTimer = setTimeout(function () {
+      el.style.display = "none";
+    }, 3600);
+  }
+
+  async function fetchJsonNoStore(url, timeoutMs) {
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || 4500) : null;
+    try {
+      var opts = {
+        method: "GET",
+        cache: "no-store"
+      };
+      if (ctrl) opts.signal = ctrl.signal;
+      var res = await fetch(url, opts);
+      if (timer) clearTimeout(timer);
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (_) {
+      if (timer) clearTimeout(timer);
+      return null;
+    }
+  }
+
+  /* ==========================================================================
+     ISO/IEC 18004 Version 4-L (33x33) Scannable Inline SVG QR Code Generator
+     Encodes up to 78 ASCII bytes (all Unit 4 #plan:<id> URLs) with RS(100,80).
+     ========================================================================== */
+  function generateQrSvg(text, sizePx) {
+    var raw = String(text || "").slice(0, 78);
+    var bytes = [];
+    for (var i = 0; i < raw.length; i++) bytes.push(raw.charCodeAt(i) & 0xff);
+    var bits = [];
+    function pushBits(val, len) {
+      for (var b = len - 1; b >= 0; b--) bits.push((val >>> b) & 1);
+    }
+    pushBits(4, 4); // Byte mode (0100)
+    pushBits(bytes.length, 8);
+    for (var bi = 0; bi < bytes.length; bi++) pushBits(bytes[bi], 8);
+    for (var ti = 0; ti < 4 && bits.length < 640; ti++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var dataCw = [];
+    for (var ci = 0; ci < bits.length; ci += 8) {
+      var v = 0;
+      for (var k = 0; k < 8; k++) v = (v << 1) | bits[ci + k];
+      dataCw.push(v);
+    }
+    var pad = [0xec, 0x11], pi = 0;
+    while (dataCw.length < 80) { dataCw.push(pad[pi & 1]); pi++; }
+
+    var gfExp = new Array(512), gfLog = new Array(256), gx = 1;
+    for (var gi = 0; gi < 255; gi++) {
+      gfExp[gi] = gx; gfLog[gx] = gi; gx <<= 1;
+      if (gx & 0x100) gx ^= 0x11d;
+    }
+    for (var gj = 255; gj < 512; gj++) gfExp[gj] = gfExp[gj - 255];
+    var gen = [152, 185, 240, 5, 111, 99, 6, 220, 112, 150, 69, 36, 187, 22, 228, 198, 121, 121, 165, 174];
+    var ecc = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    for (var di = 0; di < 80; di++) {
+      var factor = dataCw[di] ^ ecc[0];
+      ecc.shift();
+      ecc.push(0);
+      if (factor !== 0) {
+        var lf = gfLog[factor];
+        for (var ei = 0; ei < 20; ei++) ecc[ei] ^= gfExp[gfLog[gen[ei]] + lf];
+      }
+    }
+    var allCw = dataCw.concat(ecc);
+    var N = 33;
+    var mat = [], rsv = [];
+    for (var r = 0; r < N; r++) {
+      mat.push(new Array(N).fill(0));
+      rsv.push(new Array(N).fill(false));
+    }
+    function setMod(rr, cc, dark) {
+      if (rr >= 0 && rr < N && cc >= 0 && cc < N) { mat[rr][cc] = dark ? 1 : 0; rsv[rr][cc] = true; }
+    }
+    function placeFinder(r0, c0) {
+      for (var dr = -1; dr <= 7; dr++) {
+        for (var dc = -1; dc <= 7; dc++) {
+          var inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          var dark = inOuter && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+          setMod(r0 + dr, c0 + dc, dark);
+        }
+      }
+    }
+    placeFinder(0, 0); placeFinder(0, N - 7); placeFinder(N - 7, 0);
+    for (var ar = -2; ar <= 2; ar++) {
+      for (var ac = -2; ac <= 2; ac++) {
+        setMod(26 + ar, 26 + ac, Math.max(Math.abs(ar), Math.abs(ac)) !== 1);
+      }
+    }
+    for (var t = 8; t < N - 8; t++) {
+      if (!rsv[6][t]) setMod(6, t, t % 2 === 0);
+      if (!rsv[t][6]) setMod(t, 6, t % 2 === 0);
+    }
+    setMod(N - 8, 8, true);
+    for (var fi = 0; fi < 9; fi++) {
+      if (!rsv[8][fi]) rsv[8][fi] = true;
+      if (!rsv[fi][8]) rsv[fi][8] = true;
+    }
+    for (var fj = 0; fj < 8; fj++) {
+      rsv[8][N - 1 - fj] = true;
+      rsv[N - 1 - fj][8] = true;
+    }
+
+    var cwBitIdx = 0, totalBits = allCw.length * 8;
+    var upward = true;
+    for (var col = N - 1; col >= 1; col -= 2) {
+      if (col === 6) col = 5;
+      for (var step = 0; step < N; step++) {
+        var row = upward ? (N - 1 - step) : step;
+        for (var dx = 0; dx < 2; dx++) {
+          var cx = col - dx;
+          if (!rsv[row][cx]) {
+            var bit = cwBitIdx < totalBits ? ((allCw[cwBitIdx >>> 3] >>> (7 - (cwBitIdx & 7))) & 1) : 0;
+            cwBitIdx++;
+            if ((row + cx) % 2 === 0) bit ^= 1; // Mask 0
+            mat[row][cx] = bit;
+          }
+        }
+      }
+      upward = !upward;
+    }
+    var fmt = 0x77c4; // EC Level L (01) + Mask 0 (000) BCH(15,5)
+    var fPosA = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+    var fPosB = [[N-1,8],[N-2,8],[N-3,8],[N-4,8],[N-5,8],[N-6,8],[N-7,8],[8,N-8],[8,N-7],[8,N-6],[8,N-5],[8,N-4],[8,N-3],[8,N-2],[8,N-1]];
+    for (var fb = 0; fb < 15; fb++) {
+      var fBit = (fmt >>> (14 - fb)) & 1;
+      mat[fPosA[fb][0]][fPosA[fb][1]] = fBit;
+      mat[fPosB[fb][0]][fPosB[fb][1]] = fBit;
+    }
+    var pathParts = [];
+    for (var y = 0; y < N; y++) {
+      for (var x = 0; x < N; x++) {
+        if (mat[y][x]) pathParts.push("M" + (x + 2) + "," + (y + 2) + "h1v1h-1z");
+      }
+    }
+    var dim = sizePx || 64;
+    return '<svg class="u4-qr-svg" viewBox="0 0 ' + (N + 4) + ' ' + (N + 4) + '" width="' + dim + '" height="' + dim + '" shape-rendering="crispEdges" role="img" aria-label="QR Code for ' + esc(raw) + '">' +
+      '<rect width="' + (N + 4) + '" height="' + (N + 4) + '" fill="#ffffff"/>' +
+      '<path d="' + pathParts.join("") + '" fill="#0f172a"/>' +
+    '</svg>';
+  }
+
+  function renderPrintQrStamp() {
+    if (typeof document === "undefined") return;
+    var pid = normalizePlanId(state.planId);
+    var liveUrl = PAGES_CANONICAL_BASE + "/#plan:" + pid;
+    var revTxt = (state.liveMeta && state.liveMeta.baseRev) ? state.liveMeta.baseRev : "Rev R9 · 2026-11-30";
+    var es = state.lang === "es", ru = state.lang === "ru";
+    var scanTitle = ru
+      ? "Наведите камеру телефона для проверки актуальной ревизии и отметки замера"
+      : (es ? "Escanea con tu celular para verificar la revisión en vivo o dejar una medida" : "Scan on phone to verify live rev & drop a field measurement pin");
+    var html =
+      '<div style="flex:1;min-width:0;">' +
+        '<div style="font:700 11.5px/1.3 var(--body,sans-serif);color:#0f172a;">' + esc(scanTitle) + '</div>' +
+        '<div style="font:600 10.5px/1.35 var(--mono,monospace);color:#1f5f7a;word-break:break-all;margin-top:2px;">' + esc(liveUrl) + '</div>' +
+        '<div style="font:500 10px/1.3 var(--mono,monospace);color:#475569;margin-top:2px;">Live Revision: <span data-u4-qr-rev>' + esc(revTxt) + '</span></div>' +
+      '</div>' +
+      '<div style="flex:none;">' + generateQrSvg(liveUrl, 62) + '</div>';
+
+    var targets = [
+      { id: "u4hPrintQrStamp", host: document.querySelector("#u4-human-app main, #u4-human-app") },
+      { id: "u4gPrintQrStamp", host: document.querySelector("#blueprint-sheet-shell main, #blueprint-sheet-shell") }
+    ];
+    targets.forEach(function (t) {
+      if (!t.host) return;
+      var el = document.getElementById(t.id);
+      if (!el) {
+        el = document.createElement("div");
+        el.id = t.id;
+        el.className = "u4h-print-qr-stamp";
+        t.host.insertBefore(el, t.host.firstChild);
+      }
+      el.setAttribute("data-qr-url", liveUrl);
+      el.innerHTML = html;
+    });
+  }
+
+  /* ==========================================================================
+     Shared 3-Tier Plan Truth Loader:
+       1. Tailnet :8444/api/unit4/plans/<slug>?live_refresh=1 (~1.5s timeout)
+       2. Funnel  :8791/api/unit4/plans/<slug>?live_refresh=1 (~2.0s timeout)
+       3. Bundled local JSON seed (../../content/data/<seed>.json?t=<now>)
+     ========================================================================== */
+  async function loadPlanTruth(planIdOpt, opts) {
+    if (planIdOpt && typeof planIdOpt === "object") {
+      opts = planIdOpt;
+      planIdOpt = state.planId;
+    }
+    opts = opts || {};
+    var targetPlanId = normalizePlanId(planIdOpt || state.planId);
+    var manual = Boolean(opts.manual);
+    var liveRefresh = opts.liveRefresh !== false;
+    var cfg = PLAN_SEED_MAP[targetPlanId] || { apiSlug: targetPlanId, localUrls: [] };
+
+    if (targetPlanId === state.planId) {
+      state.refreshing = true;
+      var btn = document.getElementById("u4hRefreshBtn");
+      if (btn) {
+        btn.classList.add("is-loading");
+        btn.setAttribute("aria-busy", "true");
+      }
+    }
+
+    var ts = Date.now();
+    var qs = (liveRefresh ? "?live_refresh=1&_ts=" : "?_ts=") + ts;
+    var api8444 = String(params.get("plan_api") || window.U4_PLAN_API_BASE || LIVE_8444_ORIGIN_DEFAULT).replace(/\/$/, "");
+    var api8791 = String(params.get("funnel_api") || window.U4_FUNNEL_API_BASE || LIVE_8791_ORIGIN_DEFAULT).replace(/\/$/, "");
+
+    var sourceKind = "";
+    var unwrapped = null;
+    var meta = { planId: targetPlanId, apiSlug: cfg.apiSlug, refreshedAt: ts, source: "none", baseRev: "" };
+
+    function tryUnwrap(rawResp, srcTag) {
+      if (!rawResp || typeof rawResp !== "object" || rawResp.ok === false) return null;
+      if (rawResp.data || rawResp.seed || rawResp.schema_version || rawResp.module_id || rawResp.room_id || rawResp.cabinets || rawResp.kitchen_devices) {
+        var cand = rawResp.data || rawResp.seed || rawResp;
+        if (cand && typeof cand === "object" && Object.keys(cand).length > 1) {
+          sourceKind = srcTag;
+          meta.source = srcTag;
+          meta.baseRev = String(rawResp.base_rev || cand.base_rev || cand.revision || "");
+          return cand;
+        }
+      }
+      return null;
+    }
+
+    // Tier 1: Tailnet :8444 live overrides (~1.5s timeout)
+    var r8444 = await fetchJsonNoStore(api8444 + "/api/unit4/plans/" + encodeURIComponent(cfg.apiSlug) + qs, 1500);
+    unwrapped = tryUnwrap(r8444, "live-8444");
+
+    // Tier 2: Public Funnel :8791 read-only live plan endpoint (~2.0s timeout)
+    if (!unwrapped && api8791 !== api8444) {
+      var r8791 = await fetchJsonNoStore(api8791 + "/api/unit4/plans/" + encodeURIComponent(cfg.apiSlug) + qs, 2000);
+      unwrapped = tryUnwrap(r8791, "live-8791");
+    }
+
+    // Tier 3: Bundled local JSON seed fallback
+    if (!unwrapped && Array.isArray(cfg.localUrls)) {
+      for (var i = 0; i < cfg.localUrls.length; i++) {
+        var sep = cfg.localUrls[i].indexOf("?") >= 0 ? "&" : "?";
+        var loc = await fetchJsonNoStore(cfg.localUrls[i] + sep + "t=" + ts, 3000);
+        unwrapped = tryUnwrap(loc, "local");
+        if (unwrapped) break;
+      }
+    }
+
+    var truth = {
+      ok: Boolean(unwrapped),
+      planId: targetPlanId,
+      slug: cfg.apiSlug,
+      source: sourceKind || "none",
+      base_rev: meta.baseRev,
+      data: unwrapped,
+      meta: meta
+    };
+
+    if (targetPlanId === state.planId) {
+      state.refreshing = false;
+      state.lastRefreshAt = ts;
+      var btnAfter = document.getElementById("u4hRefreshBtn");
+      if (btnAfter) {
+        btnAfter.classList.remove("is-loading");
+        btnAfter.removeAttribute("aria-busy");
+      }
+      var appliedToView = false;
+      if (unwrapped) {
+        state.liveData = unwrapped;
+        state.liveMeta = meta;
+        renderPrintQrStamp();
+        if (typeof state.onPlanData === "function") {
+          try { if (state.onPlanData(unwrapped, meta, truth) !== false) appliedToView = true; } catch (_) {}
+        }
+        if (typeof state.onRefresh === "function") {
+          try { if (state.onRefresh(truth) !== false) appliedToView = true; } catch (_) {}
+        }
+        if (window.U4PlanControl && typeof window.U4PlanControl.reloadLiveData === "function") {
+          try { if (window.U4PlanControl.reloadLiveData(truth) !== false) appliedToView = true; } catch (_) {}
+        }
+        if (window.U4PlanControl && typeof window.U4PlanControl.applyLiveData === "function") {
+          try { if (window.U4PlanControl.applyLiveData(unwrapped, meta, truth) !== false) appliedToView = true; } catch (_) {}
+        }
+        if (window.U4PLAN && typeof window.U4PLAN.applyLiveData === "function") {
+          try { if (window.U4PLAN.applyLiveData(unwrapped, meta, truth) !== false) appliedToView = true; } catch (_) {}
+        } else if (manual && window.U4PLAN && typeof window.U4PLAN.reloadLive === "function") {
+          try { if (window.U4PLAN.reloadLive() !== false) appliedToView = true; } catch (_) {}
+        }
+        if (appliedToView) {
+          try {
+            window.dispatchEvent(new CustomEvent("u4:plan-data-refreshed", { detail: truth }));
+          } catch (_) {}
+        }
+        reportPlanContext();
+      }
+      if (manual) {
+        var es = state.lang === "es", ru = state.lang === "ru";
+        if (appliedToView) {
+          var isLiveSrc = sourceKind === "live-8444" || sourceKind === "live-8791";
+          var msg = isLiveSrc
+            ? (ru ? "✓ План обновлён актуальными замерами" : (es ? "✓ Plano actualizado con las últimas medidas" : "✓ Plan refreshed with latest site measurements"))
+            : (ru ? "✓ План обновлён из сохранённой базы" : (es ? "✓ Plano actualizado desde la base guardada" : "✓ Plan refreshed from latest saved plan data"));
+          showRefreshToast(msg);
+        } else {
+          showRefreshToast(ru ? "План уже актуален" : (es ? "El plano ya está al día" : "Plan view is already up to date"));
+        }
+      }
+    }
+
+    return truth;
+  }
+
+  function refreshPlanData(opts) {
+    return loadPlanTruth(state.planId, opts);
+  }
+
+  /* Zero-Click Silent Auto-Refresh on Phone Unlock / Tab Return */
+  function maybeAutoRefreshOnReturn() {
+    if (state.refreshing || params.get("snapshot") === "1") return;
+    if (typeof document !== "undefined" && document.visibilityState && document.visibilityState !== "visible") return;
+    var now = Date.now();
+    if (now - state.lastRefreshAt < 8000) return;
+    loadPlanTruth(state.planId, { manual: false, liveRefresh: true });
+  }
+  if (typeof document !== "undefined") {
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") maybeAutoRefreshOnReturn();
+    });
+  }
+  if (typeof window !== "undefined") {
+    window.addEventListener("focus", maybeAutoRefreshOnReturn);
   }
 
   document.addEventListener("click", function (ev) {
@@ -773,6 +1240,7 @@
         syncUrlSearchParams();
         applyThemeAndLang();
         renderHeader();
+        renderPrintQrStamp();
         if (langChanged && typeof state.onLangChange === "function") state.onLangChange(state.lang);
         if (themeChanged && typeof state.onThemeChange === "function") state.onThemeChange(state.theme);
         reportPlanContext();
@@ -825,6 +1293,12 @@
           return;
         }
 
+        if (cmd === "refresh_plan" || cmd === "reload_plan") {
+          var refRes = await loadPlanTruth(state.planId, { manual: Boolean(args.manual), liveRefresh: true });
+          postToParent({ type: "u4:plan-cmd-result", id: reqId, ok: refRes.ok, cmd: cmd, result: getFullPlanState(), source: refRes.source });
+          return;
+        }
+
         if (cmd === "capture_snapshot" || cmd === "capture_screen_snapshot") {
           var snap = await captureActivePlanSnapshot(args);
           postToParent({ type: "u4:plan-cmd-result", id: reqId, ok: true, cmd: cmd, result: snap });
@@ -845,6 +1319,7 @@
       syncUrlSearchParams();
       applyThemeAndLang();
       renderHeader();
+      renderPrintQrStamp();
       if (typeof state.onLangChange === "function") state.onLangChange(state.lang);
     } else if (ev.key === "u4_theme" && (ev.newValue === "light" || ev.newValue === "dark") && ev.newValue !== state.theme) {
       state.theme = ev.newValue;
@@ -857,12 +1332,15 @@
 
   window.U4PlanNav = {
     ALL_PLANS: ALL_PLANS,
+    PLAN_SEED_MAP: PLAN_SEED_MAP,
     init: function (opts) {
       opts = opts || {};
       if (opts.planId) state.planId = normalizePlanId(opts.planId);
       if (opts.headerEl) state.headerEl = opts.headerEl;
       if (opts.onLangChange) state.onLangChange = opts.onLangChange;
       if (opts.onThemeChange) state.onThemeChange = opts.onThemeChange;
+      if (opts.onPlanData) state.onPlanData = opts.onPlanData;
+      if (opts.onRefresh) state.onRefresh = opts.onRefresh;
 
       var retBtn = document.getElementById("u4gBpReturnBtn");
       if (retBtn) retBtn.addEventListener("click", function () { setMode("human"); });
@@ -870,8 +1348,10 @@
       applyThemeAndLang();
       setMode(params.get("print") === "1" || window.location.hash === "#view=blueprint" ? "blueprint" : "human");
       renderHeader();
+      renderPrintQrStamp();
 
       window.addEventListener("beforeprint", function () {
+        renderPrintQrStamp();
         if (state.mode !== "blueprint") setMode("blueprint");
       });
       window.addEventListener("afterprint", function () {
@@ -879,11 +1359,25 @@
       });
 
       reportPlanContext();
+      if (opts.autoHydrate !== false && params.get("snapshot") !== "1") {
+        setTimeout(function () { loadPlanTruth(state.planId, { manual: false, liveRefresh: true }); }, 20);
+      }
+
+      // Silent Network-First Service Worker for offline job-site basement resilience (zero UI prompts)
+      if (!isEmbedded && typeof navigator !== "undefined" && "serviceWorker" in navigator && window.location.protocol === "https:") {
+        try { navigator.serviceWorker.register("../../sw.js").catch(function () {}); } catch (_) {}
+      }
     },
     getLang: function () { return state.lang; },
     setLang: function (nextL) { commitNavLang(nextL, ""); },
     getTheme: function () { return state.theme; },
     getPlanId: function () { return state.planId; },
+    getLiveData: function () { return state.liveData; },
+    getLastPlanRev: function () { return (state.liveMeta && state.liveMeta.baseRev) || ""; },
+    loadPlanTruth: loadPlanTruth,
+    refreshPlanData: refreshPlanData,
+    generateQrSvg: generateQrSvg,
+    renderPrintQrStamp: renderPrintQrStamp,
     isEmbedded: function () { return isEmbedded; },
     getBootParams: function () {
       return {

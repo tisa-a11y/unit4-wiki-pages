@@ -9,8 +9,8 @@
     },
     {
       "done": false,
-      "en": "Rescheduled NEXT planning visit (Serge & Alex): leave with answers on (1) Door 4 24\"×36\" markout/fire-rating/carry route (photo only — no cuts yet), (2) mounted Eaton Dining Subpanel & 80A feed + conditional 100A main breaker sign-off, and (3) switched attic light wiring, sidewall exhaust clearance & whether furnace needs any specific mounting hardware",
-      "es": "Visita de planeación reprogramada con NEXT (Serge y Alex): resolver (1) trazo 24\"×36\" en Puerta 4, cortafuego y ruta (solo foto — sin cortar), (2) gabinete Eaton Dining Subpanel y línea 80A + principal condicional 100A, y (3) conexión de luz en ático, salida lateral y si el calefactor requiere herraje de montaje específico",
+      "en": "Confirm at rescheduled NEXT visit: Door 4 24\"×36\" markout/fire-rating/route (photo only — no cuts), Dining Subpanel 80A feed / 100A main, attic light wiring & sidewall exhaust",
+      "es": "Confirmar en visita reprogramada con NEXT: trazo 24\"×36\" en Puerta 4 y cortafuego (solo foto — sin cortar), Dining Subpanel 80A/100A, luz en ático y salida lateral",
       "ru": "Перенесённый плановый осмотр с NEXT (Серж и Алекс): получить ответы по (1) разметке 24\"×36\" у двери №4, огнестойкости и заносу (только фото — пока не пилить), (2) установленному щитку Eaton Dining Subpanel и согласованию ввода 80 А + условного автомата 100 А, (3) подключению света чердака, отступу выхлопа и крепежу печи"
     },
     {
@@ -21,8 +21,8 @@
     },
     {
       "done": false,
-      "en": "Coordinate with NEXT (VPS, after walkthrough sign-off): build 24\"×36\" Door 4 hatch (uninsulated 3/4\" lid + foam gasket), 15.8 ft walkway, 30\"×30\" platform, 120V GFCI outlet within 25 ft & permanent switched LED attic light (agree with NEXT electrician who wires connection)",
-      "es": "Coordinado con NEXT (VPS, tras visto bueno): armar escotilla 24\"×36\" (tapa 3/4\" sin aislante + empaque), pasillo 15.8 pies, plataforma 30\"×30\", contacto GFCI 120V ≤ 25 pies y lámpara LED permanente con apagador (acordar conexión con electricista NEXT)",
+      "en": "Build after NEXT sign-off: 24\"×36\" Door 4 hatch (uninsulated 3/4\" lid + gasket), 15.8 ft walkway, 30\"×30\" platform, 120V GFCI ≤25 ft & switched LED attic light",
+      "es": "Armar tras visto bueno de NEXT: escotilla 24\"×36\" (tapa 3/4\" sin aislante + empaque), pasillo 15.8 pies, plataforma 30\"×30\", GFCI 120V ≤25 pies y luz LED",
       "ru": "Совместно с NEXT (VPS, после отмашки на осмотре): собрать люк 24\"×36\" у двери №4 (крышка 3/4\" без минваты + уплотнитель), дорожку 15,8 фута, площадку 30\"×30\", розетку GFCI 120 В ≤ 25 футов и постоянный LED-светильник с выключателем (согласовать подключение с электриком NEXT)"
     },
     {

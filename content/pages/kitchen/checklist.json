@@ -3,45 +3,45 @@
   "steps": [
     {
       "done": true,
-      "en": "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John (Nov 22 field report; earlier 9\" chimney gap retired as historical)",
-      "es": "Campana Zephyr Savona ZSA-E30AS y estufa Viking VGCC5304BSS en obra; refuerzo inicial en muro Oeste instalado y campana completa presentada, asegurada y subida temporalmente por John (reporte 22 nov; brecha anterior de 9\" descartada como histórica)",
-      "ru": "Вытяжка Zephyr Savona ZSA-E30AS и плита Viking VGCC5304BSS на объекте; начальные закладные на западной стене установлены, вытяжка временно примерена, закреплена и поднята Джоном (отчёт 22 нояб.; прежний зазор короба 9\" отменён как архивный)"
+      "en": "Installed initial West hood blocking and temporarily mock-hung and raised the Zephyr Savona hood above the 30\" Viking range bay",
+      "es": "Instalado refuerzo inicial Oeste y presentada y subida temporalmente la campana Zephyr Savona sobre el hueco Viking de 30\"",
+      "ru": "Установлены закладные на западной стене, вытяжка Zephyr Savona временно навешена и поднята над нишей плиты Viking 30\""
     },
     {
       "done": true,
-      "en": "Revised cabinet widths locked in Magicplan (12\" South base, 18\" East drawers, 30\" East upper), pie-safe weatherproof cover-over approved, and dishwasher updated to finished-front",
-      "es": "Anchos de gabinetes actualizados en Magicplan (base Sur 12\", cajones Este 18\", alto Este 30\"), cierre impermeabilizado del pie-safe aprobado y lavavajillas cambiado a frente terminado",
-      "ru": "Обновлённая ширина тумб зафиксирована в Magicplan (южная база 12\", восточные ящики 18\", восточный верх 30\"), утверждена герметичная зашивка pie-safe, а посудомойка изменена на модель с готовым фасадом"
+      "en": "Locked cabinet widths (12\" South trash, 18\" East drawers, 30\" East upper), pie-safe cover-over, and 24\" finished-front dishwasher",
+      "es": "Definidos anchos de gabinetes (Sur 12\", cajones Este 18\", alto Este 30\"), cierre de alacena y lavavajillas 24\" frente terminado",
+      "ru": "Утверждены размеры шкафов (база 12\", ящики 18\", верх 30\"), зашивка pie-safe и посудомойка 24\" с готовым фасадом"
     },
     {
       "done": false,
-      "en": "Complete full-L floor/wall staging & labeled verification photos (SE zero corner, 102\"-to-casing endpoint, 6\" vs. 12\" clear passage with overhang); kitchen window casing is set aside as a non-blocker (John's specialized kitchen sill stays separate with no new date)",
-      "es": "Completar trazo en L en piso/muro y fotos etiquetadas (cero en esquina SE, marca 102\" a contramarco, paso libre 6\" vs. 12\" con volado); contramarco de ventana apartado sin ser bloqueo (repisa especial de John sigue aparte sin fecha inventada)",
-      "ru": "Выполнить полную разметку Г-ряда на полу/стенах и фото с подписями (общий ноль в ЮВ углу, отметка 102\" до наличника, чистый проход с добором 6\" или 12\" с учётом свеса столешницы); наличник кухонного окна выведен из блокеров (специальный подоконник Джона идёт отдельно)"
+      "en": "Complete full-L floor and wall staging photos from SE zero corner (102\" casing mark and 6\" vs. 12\" passage check)",
+      "es": "Completar trazo en L y fotos etiquetadas desde esquina cero SE (marca 102\" a contramarco y paso libre 6\" vs. 12\")",
+      "ru": "Выполнить разметку Г-ряда и контрольные фото от нуля в ЮВ углу (отметка 102\" и проверка прохода 6\" или 12\")"
     },
     {
       "done": false,
-      "en": "Verify raised hood ceiling-gap photo & subfloor/AFF datums and select 1 of 4 chimney/enclosure options; hold HD-1 hardwire, 6\" duct tie-in & wall close-in",
-      "es": "Verificar foto de brecha actual de campana y alturas subpiso/NPT y elegir 1 de 4 opciones de chimenea; pausar conexión HD-1, ducto 6\" y cierre",
-      "ru": "Проверить фото зазора поднятой вытяжки до потолка и высотные отметки от чернового/чистового пола (+t) и выбрать 1 из 4 вариантов короба; держать на паузе подключение HD-1, воздуховод 6\" и зашивку стены"
+      "en": "Photograph raised hood ceiling gap to select 1 of 4 chimney covers; hold HD-1 hardwire, 6\" duct tie-in, and close-in",
+      "es": "Fotografiar brecha al techo de campana para elegir 1 de 4 cubiertas; pausar conexión HD-1, ducto 6\" y cierre",
+      "ru": "Сфотографировать зазор вытяжки у потолка для выбора 1 из 4 коробов; держать на паузе HD-1, воздуховод 6\" и зашивку"
     },
     {
       "done": false,
-      "en": "Procurement & finish coordination: Brett factory-finished cabinet quote (exclude DW panel), Daltile counter/tile consult, and finished-front 24\" dishwasher review (new or used)",
-      "es": "Cotización y acabados: cotizar gabinetes preacabados con Brett (sin panel de lavavajillas), coordinar cubierta/azulejo en Daltile y revisar lavavajillas 24\" con frente terminado",
-      "ru": "Закупки и согласование отделки: смета заводских шкафов у Бретта (без фасада ПММ), подбор столешницы/плитки в Daltile и выбор посудомоечной машины 24\" с готовым фасадом (новой или б/у)"
+      "en": "Rough in Kitchen circuits #1–#9 wall-by-wall (Yellow 12/2 and White 14/2) and photograph all open-wall boxes with a tape",
+      "es": "Cablear circuitos #1–#9 muro por muro (Amarillo 12/2 y Blanco 14/2) y fotografiar todas las cajas abiertas con cinta",
+      "ru": "Проложить линии кухни #1–#9 по стенам (жёлтый 12/2 и белый 14/2) и сфотографировать открытые коробки с рулеткой"
     },
     {
       "done": false,
-      "en": "Execute pie-safe interior weather-seal, cavity insulation & flush 1/2\" moisture-resistant drywall cover-over after inspection photo gate, and reconcile Dining Subpanel / kitchen electrical circuits",
-      "es": "Ejecutar sellado interior de alacena antigua, aislante y cierre al paño con tablaroca 1/2\" resistente a humedad tras foto de cavidad, y conciliar Dining Subpanel / circuitos de cocina",
-      "ru": "Выполнить внутреннюю герметизацию старого шкафа pie-safe, утепление полости и зашивку влагостойким ГКЛ 1/2\" заподлицо после фотоконтроля, а также сверить автоматы Щитка столовой и линии кухни"
+      "en": "Collect Brett cabinet quote (no dishwasher panel), coordinate Daltile counter/tile, and seal/insulate pie-safe cavity after photo check",
+      "es": "Cotizar gabinetes con Brett (sin panel de lavavajillas), coordinar en Daltile y sellar/aislar alacena antigua tras foto",
+      "ru": "Получить смету шкафов у Бретта (без фасада ПММ), согласовать Daltile и утеплить нишу pie-safe после фотоконтроля"
     },
     {
       "done": false,
-      "en": "Reschedule postponed Lowe's 1/2\" drywall delivery (41 regular + 2 Mold Guard) once Ervin AND Joel are available, then install cabinets, templated countertop, zero-metal tile & matte floor",
-      "es": "Reprogramar entrega pospuesta de tablaroca 1/2\" de Lowe's (41 regular + 2 Mold Guard) cuando estén disponibles Ervin Y Joel, e instalar gabinetes, cubierta, azulejo sin metal y piso mate",
-      "ru": "Переназначить отложенную доставку ГКЛ 1/2\" из Lowe's (41 обычный лист + 2 Mold Guard), когда будут свободны Эрвин И Джоэл, затем смонтировать шкафы, столешницу по шаблону, плитку без металла и матовый пол"
+      "en": "Stage 1/2\" drywall indoors on Mon, Dec 7 (close no walls yet), then install cabinets, countertop, zero-metal tile, and floor",
+      "es": "Estibar tablaroca 1/2\" bajo techo el lun 7 dic (sin cerrar muros aún), e instalar después gabinetes, cubierta, azulejo y piso",
+      "ru": "Принять ГКЛ 1/2\" в сухой зоне в пн, 7 дек. (стены пока не зашивать), затем поставить шкафы, столешницу, плитку и пол"
     }
   ]
 }

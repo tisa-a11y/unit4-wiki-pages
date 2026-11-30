@@ -1,29 +1,31 @@
 {
-  "en": "Pictures",
-  "es": "Imágenes",
-  "noteEn": "John’s site photos and sketches from Nov 21. Verify dimensions and passage on site before cutting or ordering.",
-  "noteEs": "Fotos de obra y croquis de John del 21 de noviembre. Verificar medidas y paso libre en obra antes de cortar o pedir material.",
+  "en": "Reference Site Photos & Field Sketches",
+  "es": "Fotos Reales de Obra y Croquis de Campo",
+  "ru": "Реальные фото с площадки и полевые эскизы",
+  "noteEn": "Real Unit 4 camera site photographs and field sketches only. Verify dimensions and passage on site before cutting or ordering.",
+  "noteEs": "Únicamente fotografías reales de obra en Unidad 4 y croquis de campo. Verificar medidas y paso libre antes de cortar.",
+  "noteRu": "Только реальные фотографии с объекта и полевые наброски. Проверяйте размеры на месте перед резкой.",
   "items": [
+    {
+      "img": "./wiki-images/kitchen-west-range-open-studs.jpeg",
+      "href": "./wiki-images/kitchen-west-range-open-studs.jpeg",
+      "en": "West Range & Hood Wall open studs, solid wood blocking bands, and dedicated 6\" exhaust chase.",
+      "es": "Muro Oeste de estufa y campana con postes abiertos, refuerzos de madera y canal dedicado para ducto de 6\".",
+      "ru": "Открытый каркас западной стены плиты и вытяжки, закладные доски и шахта воздуховода 6\"."
+    },
+    {
+      "img": "./wiki-images/kitchen-south-sink-open-studs.jpg",
+      "href": "./wiki-images/kitchen-south-sink-open-studs.jpg",
+      "en": "South Sink Wall open studs, former niche framed flush, window framing, and under-sink rough-in zone.",
+      "es": "Muro Sur de tarja con postes abiertos, antiguo nicho enrasado, ventana y zona bajo tarja.",
+      "ru": "Открытый каркас южной стены мойки, зашитая ниша, окно и зона под мойкой."
+    },
     {
       "img": "./wiki-images/kitchen-john-nov21-6104.jpg",
       "href": "./wiki-images/kitchen-john-nov21-6104.jpg",
       "en": "South wall framing and plumbing. Inspect exposed materials before covering.",
-      "es": "Bastidor y plomería del muro Sur. Revisar los materiales expuestos antes de cubrirlos.",
+      "es": "Bastidor y plomería del muro Sur. Revisar materiales expuestos antes de cubrir.",
       "ru": "Каркас и сантехника южной стены. Осмотреть открытые конструкции перед зашивкой."
-    },
-    {
-      "img": "./wiki-images/kitchen-john-nov21-6099.jpg",
-      "href": "./wiki-images/kitchen-john-nov21-6099.jpg",
-      "en": "Latest notebook sketch with the 12\", 18\" and 30\" cabinet widths.",
-      "es": "Último croquis de libreta con gabinetes de 12\", 18\" y 30\".",
-      "ru": "Актуальный эскиз из блокнота с шириной шкафов 12\", 18\" и 30\"."
-    },
-    {
-      "img": "./wiki-images/kitchen-john-nov21-6103.jpg",
-      "href": "./wiki-images/kitchen-john-nov21-6103.jpg",
-      "en": "Cabinet layout drawn over a site photo for illustration.",
-      "es": "Trazo ilustrativo de gabinetes dibujado sobre una foto de obra.",
-      "ru": "Иллюстративная разметка шкафов поверх фотографии с объекта."
     },
     {
       "img": "./wiki-images/kitchen-john-nov21-6105.jpg",
@@ -33,52 +35,19 @@
       "ru": "Каркас южного окна и черновая разводка сантехники."
     },
     {
-      "img": "./wiki-images/kitchen-john-nov21-6098.jpg",
-      "href": "./wiki-images/kitchen-john-nov21-6098.jpg",
-      "en": "Earlier notebook sketch for comparison.",
-      "es": "Croquis anterior de libreta para comparar.",
-      "ru": "Прежний эскиз из блокнота для сравнения."
+      "img": "./wiki-images/kitchen-john-nov21-6099.jpg",
+      "href": "./wiki-images/kitchen-john-nov21-6099.jpg",
+      "en": "Field notebook sketch with the 12\", 18\" and 30\" cabinet widths.",
+      "es": "Croquis de libreta de campo con gabinetes de 12\", 18\" y 30\".",
+      "ru": "Полевой эскиз из блокнота с шириной шкафов 12\", 18\" и 30\"."
     },
     {
-      "img": "./wiki-images/kitchen-john-nov21-6096.jpg",
-      "href": "./wiki-images/kitchen-john-nov21-6096.jpg",
-      "en": "Earlier notebook layout notes for comparison.",
-      "es": "Apuntes anteriores del trazo en libreta para comparar.",
-      "ru": "Прежние заметки по планировке из блокнота для сравнения."
-    },
-    {
-      "img": "./wiki-images/2026-11-18_U4_kitchen_overhead-concept_R2.jpg",
-      "href": "./wiki-images/2026-11-18_U4_kitchen_overhead-concept_R2.jpg",
-      "en": "Kitchen from above",
-      "es": "Cocina desde arriba",
-      "ru": "Вид кухни сверху"
-    },
-    {
-      "img": "./wiki-images/2026-11-23_U4_floor-plan-proof_EN.png",
-      "imgEs": "./wiki-images/2026-11-23_U4_floor-plan-proof_ES.png",
-      "href": "./wiki-images/2026-11-23_U4_floor-plan-proof_EN.png",
-      "hrefEs": "./wiki-images/2026-11-23_U4_floor-plan-proof_ES.png",
-      "en": "Unit 4 Floor Plan & Layout Summary (Nov 23 — Hatch outside Door 4, pie-safe sealed)",
-      "es": "Plano de planta vigente — Unidad 4 (23 nov — Escotilla fuera de Puerta 4, pie-safe sellado)",
-      "deferred": false,
-      "ru": "Поэтажный план и сводка квартиры 4 (23 нояб. — люк снаружи у двери №4, ниша pie-safe зашита)"
-    },
-    {
-      "img": "./wiki-images/kitchen-west-alcove-arch-concept.jpg",
-      "href": "./wiki-images/kitchen-west-alcove-arch-concept.jpg",
-      "en": "Range wall",
-      "es": "Muro de la estufa",
-      "ru": "Западная стена плиты и вытяжки"
-    },
-    {
-      "img": "./wiki-images/kitchen-magicplan-7bb82437fa09d031aa98d36ccdf6860e.jpg",
-      "href": "./wiki-images/kitchen-magicplan-7bb82437fa09d031aa98d36ccdf6860e.jpg",
-      "en": "Measured floor plan",
-      "es": "Plano con medidas",
-      "ru": "Обмерный план кухни"
+      "img": "./wiki-images/kitchen-john-nov21-6103.jpg",
+      "href": "./wiki-images/kitchen-john-nov21-6103.jpg",
+      "en": "Cabinet layout drawn over a site photo for field comparison.",
+      "es": "Trazo de gabinetes dibujado sobre foto real de obra.",
+      "ru": "Разметка шкафов поверх реальной фотографии с объекта."
     }
   ],
-  "lead": 0,
-  "ru": "Изображения",
-  "noteRu": "Фото с площадки и эскизы Джона от 21 ноября. Проверьте размеры и проход на месте перед резкой или заказом материалов."
+  "lead": 0
 }

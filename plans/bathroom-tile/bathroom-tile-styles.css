@@ -1,5 +1,5 @@
 /* ============================================================================
-   Unit 4 Bathroom Master Plan (Rev R4) — Classic Old Wiki 5-Tab Styles
+   Unit 4 Bathroom Tile & Niches Plan (Rev R4) — Classic Old Wiki 5-Tab Styles
    Zero External CDNs · Zero Prices · EN | ES | RU · Light/Dark · 390px Clean
    ============================================================================ */
 
@@ -267,5 +267,36 @@
   .u4b-img-grid.is-three,
   .u4b-stick-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.u4h-card,
+.u4h-controls,
+.u4h-ctrl-row,
+.u4h-pill-group,
+.u4b-bom-list,
+.u4b-bom-row,
+.u4b-bom-main,
+.u4b-bom-meta {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.u4h-pill-group {
+  flex-wrap: wrap;
+}
+
+.u4h-pill {
+  max-width: 100%;
+  white-space: normal;
+}
+
+@media (max-width: 480px) {
+  .u4h-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .u4b-bom-main {
+    flex-basis: 100%;
   }
 }

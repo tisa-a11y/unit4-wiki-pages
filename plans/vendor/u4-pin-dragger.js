@@ -11,10 +11,13 @@
   var INTAKE_URL = "https://mac-mini.tailcf4007.ts.net/api/unit4/wiki-intake";
   var PLAN_TO_ROOM = {
     "bathroom-tile": "bathroom",
+    "bathroom-wainscot": "bathroom",
+    "bathroom-electrical": "bathroom",
     "bathroom-measurements": "bathroom",
     "kitchen-west-ks4": "kitchen-oven-range",
     "kitchen-floor-plan": "kitchen",
-    "kitchen-electrical": "electrical",
+    "kitchen-electrical": "kitchen",
+    "whole-unit-electrical": "electrical",
     "attic-hatch": "attic-access",
     "hvac-layout": "hvac",
     "attic-hvac": "hvac",
@@ -25,19 +28,20 @@
     en: {
       chip: "⊕ Drag / Tap to Correct",
       shortChip: "⊕ Pin",
-      hint: "Drag ⊕ onto any text, table row, step, checklist, photo, or drawing — or tap once, then click any spot",
-      armedToast: "Tap anywhere on the page (text, table, step, checklist, photo, or drawing) to drop a correction pin",
+      hint: "Drag ⊕ onto any diagram spot, box, wall, step, or table row — or tap once, then click any spot to add a measurement or note",
+      armedToast: "Tap any spot on the diagram, photo, step, or table to drop a measurement / correction pin",
       clearAll: "Clear pins",
-      fixTab: "Flag Correction",
+      fixTab: "Field Measurement / Fix",
       askTab: "Ask AI",
-      fixPh: "Describe what to change or fix here...",
-      askPh: "Ask a question about this item...",
+      fixPh: "Enter field measurement or correction (e.g. E2 is 47\" N, window CL 88-1/2\")...",
+      askPh: "Ask a question about this spot...",
       sendFix: "Send Fix",
       sendAsk: "Ask AI",
       sending: "Sending...",
-      emptyToast: "Type a correction or question first",
+      emptyToast: "Type a measurement, correction, or question first",
       sentAi: "Sent to AI Helper ✓",
-      sentOk: "Correction sent — applying & pushing...",
+      sentOk: "✓ Correction saved — tap Refresh when ready to reload diagram",
+      refreshNow: "↻ Refresh Plan",
       sentHeld: "Logged to triage for review ✓",
       errTimeout: "Timed out after 12s — check connection and retry",
       errNet: "Could not reach intake server — retry in a moment",
@@ -48,19 +52,20 @@
     es: {
       chip: "⊕ Arrastrar / Tocar para corregir",
       shortChip: "⊕ Punto",
-      hint: "Arrastra ⊕ a cualquier texto, tabla, paso, lista, foto o plano — o toca una vez y luego el punto",
-      armedToast: "Toca cualquier parte de la página (texto, tabla, paso, lista, foto o dibujo) para corregir",
+      hint: "Arrastra ⊕ a cualquier punto del plano, caja, muro, paso o tabla — o toca una vez y marca el punto",
+      armedToast: "Toca cualquier punto del plano, foto, paso o tabla para anotar una medida o ajuste",
       clearAll: "Borrar puntos",
-      fixTab: "Corregir",
+      fixTab: "Medida en Obra / Ajuste",
       askTab: "Preguntar IA",
-      fixPh: "Escribe qué se debe corregir aquí...",
+      fixPh: "Escribe medida real o ajuste (ej. E2 a 47\" N, eje ventana 88-1/2\")...",
       askPh: "Escribe tu pregunta sobre este punto...",
       sendFix: "Enviar ajuste",
       sendAsk: "Preguntar",
       sending: "Enviando...",
-      emptyToast: "Escribe primero una corrección o pregunta",
+      emptyToast: "Escribe primero una medida, corrección o pregunta",
       sentAi: "Enviado a Guía IA ✓",
-      sentOk: "Corrección enviada — aplicando y publicando...",
+      sentOk: "✓ Ajuste guardado — toca Actualizar para recargar el plano",
+      refreshNow: "↻ Actualizar plano",
       sentHeld: "Registrado en revisión (to-triage) ✓",
       errTimeout: "Tiempo agotado (12 s) — revisa la conexión e intenta de nuevo",
       errNet: "Sin conexión al servidor — intenta de nuevo",
@@ -71,19 +76,20 @@
     ru: {
       chip: "⊕ Перетащите / нажмите для правки",
       shortChip: "⊕ Метка",
-      hint: "Перетащите ⊕ на любой текст, таблицу, шаг, чек-лист, фото или чертёж — или нажмите и выберите место",
-      armedToast: "Нажмите на любое место страницы (текст, таблицу, шаг, чек-лист, фото или чертёж) для правки",
+      hint: "Перетащите ⊕ на любой элемент чертежа, шаг или таблицу — или нажмите и укажите точку",
+      armedToast: "Нажмите на любое место чертежа, фото, шага или таблицы для отметки замера",
       clearAll: "Очистить",
-      fixTab: "Исправить",
+      fixTab: "Полевой замер / Правка",
       askTab: "Спросить ИИ",
-      fixPh: "Опишите, что нужно исправить здесь...",
+      fixPh: "Введите замер или правку (напр., E2 на 47\" С, ось окна 88-1/2\")...",
       askPh: "Задайте вопрос по этому элементу...",
       sendFix: "Отправить",
       sendAsk: "Спросить",
       sending: "Отправка...",
-      emptyToast: "Сначала введите исправление или вопрос",
+      emptyToast: "Сначала введите замер, исправление или вопрос",
       sentAi: "Отправлено в ИИ-помощник ✓",
-      sentOk: "Правка отправлена — применяем и публикуем...",
+      sentOk: "✓ Правка сохранена — нажмите Обновить для перезагрузки схемы",
+      refreshNow: "↻ Обновить план",
       sentHeld: "Сохранено на проверку (to-triage) ✓",
       errTimeout: "Превышено время ожидания (12 с) — повторите попытку",
       errNet: "Сервер недоступен — повторите попытку",
@@ -213,7 +219,21 @@
 
   function extractContextSnippet(blockEl, hitEl, host) {
     var cand = "";
-    if (hitEl && hitEl !== host && hitEl.getAttribute) {
+    if (hitEl && hitEl.closest) {
+      var devG = hitEl.closest("[data-dev-id], [data-cab-id], [data-node], [data-box-id]");
+      if (devG) {
+        var did = devG.getAttribute("data-dev-id") || devG.getAttribute("data-cab-id") || devG.getAttribute("data-node") || devG.getAttribute("data-box-id") || "";
+        var gTxt = cleanSnippet(devG.textContent || "");
+        cand = did + (gTxt && gTxt !== did ? " · " + gTxt : "");
+      }
+      if (!cand) {
+        var svgNode = hitEl.closest("svg");
+        if (svgNode) {
+          cand = svgNode.getAttribute("aria-label") || "";
+        }
+      }
+    }
+    if (!cand && hitEl && hitEl !== host && hitEl.getAttribute) {
       cand = hitEl.getAttribute("aria-label") || hitEl.getAttribute("alt") || "";
     }
     if (!cand && blockEl && blockEl !== host) {
@@ -313,13 +333,33 @@
     if (!el) {
       el = document.createElement("div");
       el.id = "u4PinAutoToast";
-      el.style.cssText = "position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99999;background:#1d2b24;color:#f4f5f3;padding:10px 16px;border-radius:8px;font:600 13px/1.4 'IBM Plex Sans',sans-serif;border:1px solid #355444;max-width:92vw;text-align:center;";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      el.style.cssText = "position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99999;background:#1d2b24;color:#f4f5f3;padding:10px 14px;border-radius:8px;font:600 13px/1.4 'IBM Plex Sans',sans-serif;border:1px solid #355444;max-width:92vw;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;";
       document.body.appendChild(el);
     }
-    el.textContent = tr("sentOk");
-    el.style.display = "block";
+    function renderToastContent(msgText) {
+      el.innerHTML =
+        '<span id="u4PinAutoToastMsg">' + esc(msgText) + '</span>' +
+        '<button type="button" id="u4PinToastRefreshBtn" style="padding:4px 10px;border-radius:999px;border:1px solid #8fd19e;background:#2f6b3f;color:#ffffff;font:700 12px/1.2 \'IBM Plex Mono\',monospace;cursor:pointer;">' +
+          esc(tr("refreshNow")) +
+        '</button>';
+      var rBtn = document.getElementById("u4PinToastRefreshBtn");
+      if (rBtn) {
+        rBtn.addEventListener("click", function () {
+          el.style.display = "none";
+          if (window.U4PlanNav && typeof window.U4PlanNav.refreshPlanData === "function") {
+            window.U4PlanNav.refreshPlanData({ manual: true });
+          } else {
+            window.location.reload();
+          }
+        });
+      }
+    }
+    renderToastContent(tr("sentOk"));
+    el.style.display = "flex";
     if (!jobId) {
-      setTimeout(function () { el.style.display = "none"; }, 4500);
+      setTimeout(function () { el.style.display = "none"; }, 6500);
       return;
     }
     var tries = 0;
@@ -330,15 +370,18 @@
         if (r.ok) {
           var j = await r.json();
           var lang = getLang();
-          if (j.status === "pushed") {
+          if (j.status === "pushed" || j.status === "applied") {
             var sText = lang === "es" ? (j.summaryEs || j.summaryEn || "") : (j.summaryEn || "");
-            el.textContent = (lang === "es" ? "✓ Aplicado y publicado: " : lang === "ru" ? "✓ Применено и опубликовано: " : "✓ Applied & pushed: ") + sText;
+            renderToastContent((lang === "es" ? "✓ Aplicado: " : lang === "ru" ? "✓ Применено: " : "✓ Applied: ") + sText);
+            if (window.U4PlanNav && typeof window.U4PlanNav.refreshPlanData === "function") {
+              window.U4PlanNav.refreshPlanData({ manual: false });
+            }
             clearInterval(poll);
-            setTimeout(function () { el.style.display = "none"; }, 6500);
+            setTimeout(function () { el.style.display = "none"; }, 7500);
           } else if (j.status === "held" || j.status === "error") {
-            el.textContent = tr("sentHeld");
+            renderToastContent(tr("sentHeld"));
             clearInterval(poll);
-            setTimeout(function () { el.style.display = "none"; }, 5500);
+            setTimeout(function () { el.style.display = "none"; }, 6000);
           }
         }
       } catch (_) {}

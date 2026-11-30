@@ -39,6 +39,8 @@ REQUIRED_PLANS = [
     "attic-hatch",
     "hvac-layout",
     "murphy-door",
+    "bathroom-wainscot",
+    "bathroom-electrical",
     "bathroom-tile",
     "bathroom-measurements",
 ]
@@ -204,21 +206,43 @@ class OfflineRepoContractTests(unittest.TestCase):
         self.assertEqual(missing, [], msg="Missing local packet targets:\n" + "\n".join(missing))
 
         for rel in (
-            "wiki-pdfs/bathroom-wall-trim-plan-r3-en.pdf",
-            "wiki-pdfs/bathroom-wall-trim-plan-r3-es.pdf",
+            "wiki-pdfs/2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_EN.pdf",
+            "wiki-pdfs/2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_ES.pdf",
+            "wiki-pdfs/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_EN.pdf",
+            "wiki-pdfs/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_ES.pdf",
+            "wiki-pdfs/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_EN.pdf",
+            "wiki-pdfs/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_ES.pdf",
+            "wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf",
+            "wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf",
             "wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf",
             "wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.pdf",
         ):
             pdf = REPO_ROOT / rel
-            self.assertTrue(pdf.is_file(), msg=f"Missing master PDF: {rel}")
+            self.assertTrue(pdf.is_file(), msg=f"Missing per-trade PDF: {rel}")
             self.assertEqual(pdf.read_bytes()[:5], b"%PDF-", msg=f"Invalid PDF header in {rel}")
-            self.assertGreater(pdf.stat().st_size, 100_000, msg=f"Master PDF unexpectedly tiny: {rel}")
+            self.assertGreater(pdf.stat().st_size, 50_000, msg=f"Per-trade PDF unexpectedly tiny: {rel}")
+
+        for retired in (
+            "wiki-pdfs/2026-11-29_U4_Bathroom_Master-Plan_RevR4_EN.pdf",
+            "wiki-pdfs/2026-11-29_U4_Bathroom_Master-Plan_RevR4_ES.pdf",
+            "documents/bathroom/2026-11-29_U4_Bathroom_Master-Plan_RevR4_EN.pdf",
+            "documents/bathroom/2026-11-29_U4_Bathroom_Master-Plan_RevR4_ES.pdf",
+        ):
+            self.assertFalse((REPO_ROOT / retired).exists(), msg=f"Retired lumped Master Plan PDF must be purged: {retired}")
 
     def test_zero_d04_across_repo_electrical_surface(self):
         targets = [
             REPO_ROOT / "plans" / "kitchen-electrical" / "index.html",
             REPO_ROOT / "plans" / "kitchen-electrical" / "kelec-human-guide.js",
             REPO_ROOT / "plans" / "kitchen-electrical" / "kitchen-electrical-renderer.js",
+            REPO_ROOT / "plans" / "whole-unit-electrical" / "index.html",
+            REPO_ROOT / "plans" / "whole-unit-electrical" / "whole-unit-elec-guide.js",
+            REPO_ROOT / "plans" / "bathroom-electrical" / "bathroom-electrical-app.js",
+            REPO_ROOT / "plans" / "bathroom-wainscot" / "bathroom-wainscot-app.js",
+            REPO_ROOT / "plans" / "bathroom-tile" / "bathroom-tile-app.js",
+            REPO_ROOT / "plans" / "kitchen-floor-plan" / "kfp-human-guide.js",
+            REPO_ROOT / "plans" / "kitchen-west-ks4" / "ks4-5step-guide.js",
+            REPO_ROOT / "plans" / "hvac-layout" / "hvac-human-guide.js",
             REPO_ROOT / "content" / "data" / "whole-unit-electrical-master-data.json",
             REPO_ROOT / "content" / "data" / "kitchen-electrical-plan-data.json",
             REPO_ROOT / "content" / "pages" / "electrical" / "en.md",
@@ -236,6 +260,8 @@ class OfflineRepoContractTests(unittest.TestCase):
             if "D04" in txt:
                 offenders.append(str(p.relative_to(REPO_ROOT)))
         self.assertEqual(offenders, [], msg=f"Retired 'D04' label found in repo files: {offenders}")
+        dec_txt = (REPO_ROOT / "content" / "data" / "project-planning-decisions.js").read_text(encoding="utf-8")
+        self.assertNotIn("Alex", dec_txt, msg="Retired 'Alex' bathroom hold still in project-planning-decisions.js")
 
     def test_canonical_docs_changelog_and_cited_test_ids_exist(self):
         for rel in (
@@ -271,8 +297,18 @@ class LiveServiceHealthTests(unittest.TestCase):
         for path, ctype in (
             ("/", "text/html"),
             ("/plans/kitchen-electrical/", "text/html"),
-            ("/wiki-pdfs/bathroom-wall-trim-plan-r3-en.pdf", "application/pdf"),
-            ("/wiki-pdfs/bathroom-wall-trim-plan-r3-es.pdf", "application/pdf"),
+            ("/plans/whole-unit-electrical/", "text/html"),
+            ("/plans/bathroom-wainscot/", "text/html"),
+            ("/plans/bathroom-electrical/", "text/html"),
+            ("/plans/bathroom-tile/", "text/html"),
+            ("/wiki-pdfs/2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_EN.pdf", "application/pdf"),
+            ("/wiki-pdfs/2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_ES.pdf", "application/pdf"),
+            ("/wiki-pdfs/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_EN.pdf", "application/pdf"),
+            ("/wiki-pdfs/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_ES.pdf", "application/pdf"),
+            ("/wiki-pdfs/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_EN.pdf", "application/pdf"),
+            ("/wiki-pdfs/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_ES.pdf", "application/pdf"),
+            ("/wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf", "application/pdf"),
+            ("/wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf", "application/pdf"),
             ("/wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf", "application/pdf"),
             ("/wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.pdf", "application/pdf"),
         ):
@@ -330,7 +366,7 @@ class LiveServiceHealthTests(unittest.TestCase):
         g = json.loads(g_body.decode("utf-8"))
         renders = g.get("renders", [])
         references = g.get("references", [])
-        self.assertGreaterEqual(len(renders), 5, msg="Bathroom renders gallery missing active Rev R3/R4 mockups/diagrams")
+        self.assertEqual(len(renders), 3, msg=f"Bathroom renders gallery must equal locked 3 owner-endorsed concepts, got {len(renders)}")
         self.assertGreaterEqual(len(references), 5, msg="Bathroom references gallery missing real Unit 4 site photos")
         for r_item in renders:
             fname = str(r_item.get("filename", ""))
@@ -340,6 +376,16 @@ class LiveServiceHealthTests(unittest.TestCase):
             fname = str(ref_item.get("filename", ""))
             self.assertNotIn("RevR3-Locked-3Bay", fname, msg=f"AI design render misplaced in site references[]: {fname}")
             self.assertNotIn("RevR4-", fname, msg=f"AI shop diagram misplaced in site references[]: {fname}")
+
+        # Verify :8791 read-only live plan JSON truth endpoint across single-scope slugs
+        for slug in ("bathroom-electrical", "bathroom-tile", "bathroom-wainscot", "kitchen-electrical"):
+            pl_status, _, pl_body = _http_fetch(f"{LIVE_8791_BASE}/api/unit4/plans/{slug}?live_refresh=1")
+            self.assertEqual(pl_status, 200, msg=f":8791 /api/unit4/plans/{slug} returned {pl_status}")
+            pl_txt = pl_body.decode("utf-8")
+            self.assertIsNone(CURRENCY_PRICE_RE.search(pl_txt), msg=f"Currency leak in :8791 /plans/{slug}")
+            pl_json = json.loads(pl_txt)
+            self.assertIsInstance(pl_json, dict)
+            self.assertGreaterEqual(len(pl_json), 2)
 
         a_status, _, a_body = _http_fetch(f"{LIVE_8791_BASE}/api/unit4/gallery?room=attic")
         self.assertEqual(a_status, 200, msg="G-1 attic gallery alias failed")

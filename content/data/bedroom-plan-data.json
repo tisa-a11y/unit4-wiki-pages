@@ -580,5 +580,292 @@
     }
   ],
   "field_overrides": [],
-  "pins": []
+  "pins": [],
+  "site_state": {
+    "status_now_watermark": "2026-11-30 12:24 PT",
+    "status_now_sha256": "5a0932ac0a07",
+    "status_now_sha256_12": "5a0932ac0a07",
+    "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
+    "installed_on_site": [
+      "South-wall design direction chosen; use the current Wall C naming"
+    ],
+    "verified_installed": [
+      "South-wall design direction chosen; use the current Wall C naming"
+    ],
+    "active_holds": [
+      "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains"
+    ],
+    "pending_triage_count": 0,
+    "pending_triage_notes": [],
+    "untriaged_session_count": 0,
+    "governing_spec": "bedroom/SPEC.md",
+    "spec_sha256_12": "e0c5511e6a40"
+  },
+  "cold_start_playbook": {
+    "plan_id": "bedroom",
+    "version": "2026-11-29-r2",
+    "supported_languages": [
+      "en",
+      "es",
+      "en+es",
+      "ru"
+    ],
+    "subfloor_delta_in": 0.0,
+    "where_to_start_en": "Start at West Wall D open NW Closet ceiling (temporary attic access): coil BED-CL-LV into attic and keep ceiling OPEN until Door 4 hatch and NEXT furnace pass.",
+    "where_to_start_es": "Iniciar en el techo abierto del clóset NO en Muro D Oeste: subir cable BED-CL-LV al ático y mantener el techo ABIERTO hasta terminar Escotilla 4 y paso de calefactor.",
+    "cold_start_brief": {
+      "already_done": {
+        "en": "Canonical walls locked: Wall A = North headboard (122-1/8 in, B1/B2 ±47 in symmetry), Wall B = East bay window (zero frames), Wall C = South (120-5/8 in), Wall D = West entry + open NW Closet temporary attic access.",
+        "es": "Muros definidos: Muro A = cabecera Norte (122-1/8 pulg., simetría ±47 pulg. B1/B2), Muro B = ventana Este (sin marcos), Muro C = Sur (120-5/8 pulg.), Muro D = entrada Oeste + clóset NO abierto.",
+        "ru": "Стены утверждены: Стена A = север изголовья (122-1/8\", симметрия B1/B2 ±47\"), Стена B = эркер восток, Стена C = юг (120-5/8\"), Стена D = вход запад и открытый шкаф СЗ."
+      },
+      "mission": {
+        "en": "Keep NW Closet ceiling open while routing BED-CL-LV and empty 3/4 in blue ENT for horizontal black outlets B1–B5 (11-1/2 in AFF); hold moulding cuts until Tisa locks Option A vs B (staged 1/2 in drywall delivery is staging only).",
+        "es": "Mantener abierto el techo del clóset NO al subir cable BED-CL-LV y manguera ENT vacía 3/4 pulg. para contactos B1–B5 (11-1/2 pulg. AFF); pausar cortes de moldura hasta decisión A vs B.",
+        "ru": "Держать потолок шкафа СЗ открытым для вывода BED-CL-LV и пустой гофры ENT 3/4\" к розеткам B1–B5 (11-1/2\" AFF); не резать молдинги до выбора Варианта A или B."
+      },
+      "hard_stops": {
+        "en": "STOP: (1) NEVER close NW Closet ceiling until BED-CL-LV cable, permanent 24x36 Door 4 hatch, AND NEXT furnace passage all finish; (2) Pull ZERO wire inside #10 ENT before rough inspection; (3) Hold trim cuts (tape-fit on wall only, no R2 jig).",
+        "es": "ALTO: (1) ¡JAMÁS cerrar techo del clóset NO antes de subir BED-CL-LV, terminar escotilla 24x36 en Puerta 4 y pasar el calefactor NEXT! (2) Cero cable en ENT #10 antes de inspección; (3) Pausar corte de molduras.",
+        "ru": "СТОП: (1) НЕ ЗАШИВАТЬ потолок шкафа СЗ до вывода BED-CL-LV, люка 24x36\" у Двери 4 и заноса печи NEXT; (2) Без кабеля в ENT #10 до инспекции; (3) Не пилить молдинги до утверждения."
+      }
+    },
+    "tools_and_prep": {
+      "en": [
+        "Electrical & Closet Kit: 3/4 in blue ENT + pull string, 5x horizontal old-work boxes + black TR receptacles (B1–B5 @ 11-1/2 in AFF), and low-voltage BED-CL-LV switch cable.",
+        "Nov 10 Tape-Fit Moulding Rule: Align all future frames parallel to existing historic baseboard and 103 in picture rail (use level only to check; ask Tisa if out of parallel)."
+      ],
+      "es": [
+        "Equipo Eléctrico y Clóset: Manguera ENT azul 3/4 pulg. + guía, 5 cajas horizontales + contactos negros TR (B1–B5 @ 11-1/2 pulg. AFF) y cable de bajo voltaje BED-CL-LV.",
+        "Regla de Ajuste con Cinta (10 nov): Alinear futuros marcos al zoclo y riel de 103 pulg. existentes (usar nivel solo para revisar; consultar a Tisa si varía)."
+      ],
+      "ru": [
+        "Комплект электрики и шкафа: Синяя гофра ENT 3/4\" с протяжкой, 5 горизонтальных коробок + чёрные розетки TR (B1–B5 @ 11-1/2\" AFF) и кабель BED-CL-LV.",
+        "Правило примерки скотчем (10 ноя): Выравнивать рамки по существующему плинтусу и карнизу 103\" (без сборочного кондуктора)."
+      ]
+    },
+    "steps": [
+      {
+        "step_no": 1,
+        "owner": "Rough-in / carpentry crew",
+        "jump_step": "closet",
+        "photo_gate": true,
+        "title": {
+          "en": "Step 1 — Keep NW Closet Open & Route BED-CL-LV Switch Cable to Attic",
+          "es": "Paso 1 — Mantener Abierto Clóset NO y Subir Cable BED-CL-LV al Ático",
+          "ru": "Шаг 1 — Сохранить проём шкафа СЗ открытым и вывести кабель BED-CL-LV"
+        },
+        "where": {
+          "en": "Stand at West Wall D facing into NW Bedroom Closet (Left = North corner, Right = Hallway entry door); measure clear temporary attic opening for NEXT HVAC.",
+          "es": "Frente al Muro D Oeste mirando dentro del clóset NO (Izquierda = esquina Norte, Derecha = puerta de entrada); medir claro temporal al ático.",
+          "ru": "У западной стены D лицом в шкаф СЗ (слева = северный угол, справа = входная дверь); замерить временный лаз на чердак."
+        },
+        "grab": {
+          "en": [
+            "Low-voltage BED-CL-LV switch cable + staple gun + bright attic flag",
+            "25 ft tape measure + headlamp",
+            "Phone camera for open-ceiling verification shot"
+          ],
+          "es": [
+            "Cable de bajo voltaje BED-CL-LV + engrapadora + bandera visible en ático",
+            "Cinta de 25 pies + lámpara frontal",
+            "Cámara para foto de verificación en techo abierto"
+          ],
+          "ru": [
+            "Слаботочный кабель BED-CL-LV + степлер + сигнальный флажок",
+            "Рулетка 25 фут. + налобный фонарь",
+            "Камера для контрольного фото открытого потолка"
+          ]
+        },
+        "actions": [
+          {
+            "id": "bd-s1-c1",
+            "focus": "BED-CL-LV",
+            "en": "Measure clear NW Closet ceiling opening and 66 in attic headroom for temporary crew and NEXT access.",
+            "es": "Medir el claro abierto del techo en clóset NO y las 66 pulg. libres en ático para acceso temporal.",
+            "ru": "Измерить чистовой проём потолка шкафа СЗ и высоту чердака 66\" для временного доступа."
+          },
+          {
+            "id": "bd-s1-c2",
+            "focus": "BED-CL-LV",
+            "en": "Route BED-CL-LV switch cable from 48 in AFF on left closet jamb into attic with flagged slack coil.",
+            "es": "Tender cable BED-CL-LV desde 48 pulg. AFF en jamba izquierda hacia el ático dejando rollo abanderado.",
+            "ru": "Вывести кабель BED-CL-LV с высоты 48\" AFF левого откоса шкафа на чердак с запасом и флажком."
+          },
+          {
+            "id": "bd-s1-c3",
+            "focus": "CLOSET",
+            "en": "Keep NW Closet ceiling 100% open until Door 4 hatch and furnace passage finish (staged 1/2 in drywall delivery is staging only).",
+            "es": "Mantener 100% abierto el techo del clóset NO hasta concluir Escotilla 4 y paso de calefactor (tablaroca 7 dic solo acopio).",
+            "ru": "Оставить потолок шкафа СЗ полностью открытым до готовности люка 4 и заноса печи (ГКЛ 7 дек только складирование)."
+          }
+        ],
+        "guard": {
+          "en": "Premature Close-In Trap: Drywalling the NW Closet before Door 4 hatch and F1 passage traps everyone out of the 66 in attic!",
+          "es": "Trampa Cierre Prematuro: Tapar el clóset NO antes de tener la Escotilla 4 y subir F1 bloquea el único acceso actual al ático.",
+          "ru": "Ошибка ранней зашивки: Закрытие потолка шкафа СЗ до готовности люка 4 перекроет единственный вход на чердак!"
+        },
+        "check": {
+          "en": "Flagged BED-CL-LV attic coil photo and NW Closet clear-opening dimensions are logged.",
+          "es": "Foto del rollo BED-CL-LV en ático y medidas del claro del clóset NO registradas.",
+          "ru": "Сделано фото бухты BED-CL-LV на чердаке и записаны габариты проёма шкафа СЗ."
+        },
+        "instruction": {
+          "en": "Stand at West Wall D facing into NW Bedroom Closet (Left = North corner, Right = Hallway entry door); measure clear temporary attic opening for NEXT HVAC.",
+          "es": "Frente al Muro D Oeste mirando dentro del clóset NO (Izquierda = esquina Norte, Derecha = puerta de entrada); medir claro temporal al ático.",
+          "ru": "У западной стены D лицом в шкаф СЗ (слева = северный угол, справа = входная дверь); замерить временный лаз на чердак."
+        },
+        "field_trap": {
+          "en": "Premature Close-In Trap: Drywalling the NW Closet before Door 4 hatch and F1 passage traps everyone out of the 66 in attic!",
+          "es": "Trampa Cierre Prematuro: Tapar el clóset NO antes de tener la Escotilla 4 y subir F1 bloquea el único acceso actual al ático.",
+          "ru": "Ошибка ранней зашивки: Закрытие потолка шкафа СЗ до готовности люка 4 перекроет единственный вход на чердак!"
+        },
+        "checklist": [
+          {
+            "id": "bd-s1-c1",
+            "focus": "BED-CL-LV",
+            "en": "Measure clear NW Closet ceiling opening and 66 in attic headroom for temporary crew and NEXT access.",
+            "es": "Medir el claro abierto del techo en clóset NO y las 66 pulg. libres en ático para acceso temporal.",
+            "ru": "Измерить чистовой проём потолка шкафа СЗ и высоту чердака 66\" для временного доступа."
+          },
+          {
+            "id": "bd-s1-c2",
+            "focus": "BED-CL-LV",
+            "en": "Route BED-CL-LV switch cable from 48 in AFF on left closet jamb into attic with flagged slack coil.",
+            "es": "Tender cable BED-CL-LV desde 48 pulg. AFF en jamba izquierda hacia el ático dejando rollo abanderado.",
+            "ru": "Вывести кабель BED-CL-LV с высоты 48\" AFF левого откоса шкафа на чердак с запасом и флажком."
+          },
+          {
+            "id": "bd-s1-c3",
+            "focus": "CLOSET",
+            "en": "Keep NW Closet ceiling 100% open until Door 4 hatch and furnace passage finish (staged 1/2 in drywall delivery is staging only).",
+            "es": "Mantener 100% abierto el techo del clóset NO hasta concluir Escotilla 4 y paso de calefactor (tablaroca 7 dic solo acopio).",
+            "ru": "Оставить потолок шкафа СЗ полностью открытым до готовности люка 4 и заноса печи (ГКЛ 7 дек только складирование)."
+          }
+        ]
+      },
+      {
+        "step_no": 2,
+        "owner": "Rough-in / carpentry crew",
+        "jump_step": "outlets",
+        "photo_gate": true,
+        "title": {
+          "en": "Step 2 — Cut In B1–B5 Horizontal Boxes (11-1/2 in AFF) & Empty 3/4 in ENT (HOLD Wire)",
+          "es": "Paso 2 — Instalar Cajas Horizontales B1–B5 (11-1/2 pulg.) y ENT Vacío (PAUSA Cable)",
+          "ru": "Шаг 2 — Горизонтальные коробки B1–B5 (11-1/2\" AFF) и пустая гофра ENT (ПАУЗА кабеля)"
+        },
+        "where": {
+          "en": "Face North Headboard Wall A (122-1/8 in: centerline 61-1/16 in, B1 @ 14-1/16 in, B2 @ 108-1/16 in = ±47 in symmetry), East Bay B, and South Wall C (C3/B4 on CL).",
+          "es": "Mirar al Muro Norte A de cabecera (122-1/8 pulg.: eje 61-1/16 pulg., B1 @ 14-1/16 y B2 @ 108-1/16 = ±47 pulg.), Bahía Este B y Muro Sur C.",
+          "ru": "Лицом к северной стене изголовья A (122-1/8\": ось 61-1/16\", B1 @ 14-1/16\" и B2 @ 108-1/16\" = ±47\"), эркеру B и южной стене C."
+        },
+        "grab": {
+          "en": [
+            "5x horizontal old-work boxes + 3/4 in blue ENT + pull string (ZERO 12/2 wire in ENT yet!)",
+            "Blue painter's tape + 25 ft tape measure",
+            "Oscillating plaster cutter w/ HEPA vacuum"
+          ],
+          "es": [
+            "5 cajas horizontales + manguera ENT azul 3/4 pulg. + guía (¡CERO cable 12/2 adentro aún!)",
+            "Cinta azul + cinta métrica de 25 pies",
+            "Cortadora oscilante con aspiradora HEPA"
+          ],
+          "ru": [
+            "5 горизонтальных подрозетников + синяя гофра ENT 3/4\" с протяжкой (без кабеля до инспекции!)",
+            "Синяя лента + рулетка 25 фут.",
+            "Реноватор с пылесосом HEPA"
+          ]
+        },
+        "actions": [
+          {
+            "id": "bd-s2-c1",
+            "focus": "B1",
+            "en": "Mark B1 (14-1/16 in) and B2 (108-1/16 in) symmetric ±47 in off North Wall A centerline at 11-1/2 in AFF.",
+            "es": "Marcar B1 (14-1/16 pulg.) y B2 (108-1/16 pulg.) simétricos ±47 pulg. del eje Norte A a 11-1/2 pulg. AFF.",
+            "ru": "Разметить B1 (14-1/16\") и B2 (108-1/16\") симметрично ±47\" от оси северной стены A на высоте 11-1/2\" AFF."
+          },
+          {
+            "id": "bd-s2-c2",
+            "focus": "B3",
+            "en": "Install horizontal boxes B1–B5 below the 13-1/2 in lower frame line with empty 3/4 in blue ENT to Common J-Box.",
+            "es": "Instalar cajas horizontales B1–B5 debajo de la línea de moldura de 13-1/2 pulg. con ENT vacío a Caja Comunes.",
+            "ru": "Установить горизонтальные коробки B1–B5 ниже линии молдингов 13-1/2\" с пустой гофрой ENT к Common JB."
+          },
+          {
+            "id": "bd-s2-c3",
+            "focus": "COMMON",
+            "en": "Tag Bedroom Trunk 10B at Common Attic J-Box (352, 108) for future Spare #11 split and hold wire until inspection.",
+            "es": "Etiquetar Troncal 10B de Recámara en Caja Comunes (352, 108) para Reserva #11 y pausar cable hasta inspección.",
+            "ru": "Подписать ветку спальни 10B в коробке Common JB (352, 108) под резерв #11 без протяжки кабеля до инспекции."
+          }
+        ],
+        "guard": {
+          "en": "Moulding-Rail Clash Trap: Vertical outlets or boxes above 12-1/2 in AFF crash into the 13-1/2 in lower picture-frame moulding rail!",
+          "es": "Trampa Choque con Moldura: Cajas verticales o arriba de 12-1/2 pulg. chocan contra el riel inferior de moldura en 13-1/2 pulg.",
+          "ru": "Пересечение с молдингом: Вертикальные коробки или высота выше 12-1/2\" попадут в нижнюю планку рамки на 13-1/2\"!"
+        },
+        "check": {
+          "en": "All 5 horizontal boxes sit cleanly below 13-1/2 in with empty ENT + pull strings landed at Common Attic J-Box.",
+          "es": "Las 5 cajas horizontales quedan bajo 13-1/2 pulg. con manguera ENT vacía y guía en Caja Ático Comunes.",
+          "ru": "Все 5 горизонтальных коробок стоят ниже 13-1/2\" с пустой гофрой ENT и протяжкой в Common JB."
+        },
+        "instruction": {
+          "en": "Face North Headboard Wall A (122-1/8 in: centerline 61-1/16 in, B1 @ 14-1/16 in, B2 @ 108-1/16 in = ±47 in symmetry), East Bay B, and South Wall C (C3/B4 on CL).",
+          "es": "Mirar al Muro Norte A de cabecera (122-1/8 pulg.: eje 61-1/16 pulg., B1 @ 14-1/16 y B2 @ 108-1/16 = ±47 pulg.), Bahía Este B y Muro Sur C.",
+          "ru": "Лицом к северной стене изголовья A (122-1/8\": ось 61-1/16\", B1 @ 14-1/16\" и B2 @ 108-1/16\" = ±47\"), эркеру B и южной стене C."
+        },
+        "field_trap": {
+          "en": "Moulding-Rail Clash Trap: Vertical outlets or boxes above 12-1/2 in AFF crash into the 13-1/2 in lower picture-frame moulding rail!",
+          "es": "Trampa Choque con Moldura: Cajas verticales o arriba de 12-1/2 pulg. chocan contra el riel inferior de moldura en 13-1/2 pulg.",
+          "ru": "Пересечение с молдингом: Вертикальные коробки или высота выше 12-1/2\" попадут в нижнюю планку рамки на 13-1/2\"!"
+        },
+        "checklist": [
+          {
+            "id": "bd-s2-c1",
+            "focus": "B1",
+            "en": "Mark B1 (14-1/16 in) and B2 (108-1/16 in) symmetric ±47 in off North Wall A centerline at 11-1/2 in AFF.",
+            "es": "Marcar B1 (14-1/16 pulg.) y B2 (108-1/16 pulg.) simétricos ±47 pulg. del eje Norte A a 11-1/2 pulg. AFF.",
+            "ru": "Разметить B1 (14-1/16\") и B2 (108-1/16\") симметрично ±47\" от оси северной стены A на высоте 11-1/2\" AFF."
+          },
+          {
+            "id": "bd-s2-c2",
+            "focus": "B3",
+            "en": "Install horizontal boxes B1–B5 below the 13-1/2 in lower frame line with empty 3/4 in blue ENT to Common J-Box.",
+            "es": "Instalar cajas horizontales B1–B5 debajo de la línea de moldura de 13-1/2 pulg. con ENT vacío a Caja Comunes.",
+            "ru": "Установить горизонтальные коробки B1–B5 ниже линии молдингов 13-1/2\" с пустой гофрой ENT к Common JB."
+          },
+          {
+            "id": "bd-s2-c3",
+            "focus": "COMMON",
+            "en": "Tag Bedroom Trunk 10B at Common Attic J-Box (352, 108) for future Spare #11 split and hold wire until inspection.",
+            "es": "Etiquetar Troncal 10B de Recámara en Caja Comunes (352, 108) para Reserva #11 y pausar cable hasta inspección.",
+            "ru": "Подписать ветку спальни 10B в коробке Common JB (352, 108) под резерв #11 без протяжки кабеля до инспекции."
+          }
+        ]
+      }
+    ]
+  },
+  "status_sync": {
+    "status_now_watermark": "2026-11-30 12:24 PT",
+    "status_now_sha256": "5a0932ac0a07",
+    "status_now_sha256_12": "5a0932ac0a07",
+    "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
+    "installed_on_site": [
+      "South-wall design direction chosen; use the current Wall C naming"
+    ],
+    "verified_installed": [
+      "South-wall design direction chosen; use the current Wall C naming"
+    ],
+    "active_holds": [
+      "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains"
+    ],
+    "pending_triage_count": 0,
+    "pending_triage_notes": [],
+    "untriaged_session_count": 0,
+    "governing_spec": "bedroom/SPEC.md",
+    "spec_sha256_12": "e0c5511e6a40"
+  },
+  "active_holds": [
+    "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on"
+  ]
 }

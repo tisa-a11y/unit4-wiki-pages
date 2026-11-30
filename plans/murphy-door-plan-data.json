@@ -11,7 +11,7 @@
     "2026-11-02_U4_laundry_murphy-door-drawings_ES_RevA.pdf",
     "Murphy Door Measurements Worksheet (B7:B15)"
   ],
-  "base_rev": "rev-20261123-murphy-r9",
+  "base_rev": "rev-20261129-murphy-r11",
   "status": "HOLD_UNTIL_9_POINT_MOCKUP_AND_RATED_FREE_AREA_GRILLE_REVIEW",
   "orientation": {
     "north_angle_deg": 0,
@@ -130,7 +130,7 @@
     "total_net_vent_min_sq_in": 100,
     "inside_release_required": true,
     "open_door_depth_in": 55.0,
-    "delivery_note": "Monday, Dec 14 (10 a.m.–2 p.m. PT) delivery only (not a gas hookup appointment) — verify appliance rating plate upon arrival",
+    "delivery_note": "tile phase, 2026 delivery only (not a gas hookup appointment) — verify appliance rating plate upon arrival",
     "move_in_sequence_gate": "MANDATORY: Move LG WKG101HVA WashTower into laundry closet BEFORE installing/hanging Murphy bookcase door (6hvj3CJrHRWm9CM7)",
     "electrical_circuit": "Rev R4/R5 Circuit #14: 1x 20A · 12/2 duplex receptacle on East/Right laundry wall @ 38\" AFF for both 120V plugs (GFCI reset at Panel)",
     "code_makeup_air_basis": "2025 California Mechanical Code §504.4.1 (100 sq in dryer-closet makeup air or approved alternative, separate from exterior dryer exhaust; confirm permit code edition & rated grille free area before cutting back/grilles)"
@@ -145,8 +145,8 @@
     {
       "id": "clash-murphy-pocket-deferred",
       "severity": "MEDIUM",
-      "en": "Older Nov 2 drawings assume a 28\" bathroom pocket door sliding into wall A-B ('no fasteners in pocket cavity'). Per Nov 24 bathroom/SPEC.md, the bathroom pocket door is permanently RETIRED in favor of a standard hinged 28\" outward-swing hallway door (standard framed stud wall) — verify actual wall A-B framing on site before placing pivot blocking.",
-      "es": "Los planos del 2 nov suponen una puerta corrediza de baño de 28\" dentro del muro A-B. Según bathroom/SPEC.md (24 nov), la puerta corrediza del baño está RETIRADA definitivamente en favor de puerta abatible de 28\" hacia el pasillo (muro estándar de postes) — verificar el bastidor real del muro A-B en obra antes de colocar refuerzos de pivote."
+      "en": "Older Nov 2 drawings assume a 28\" bathroom pocket door sliding into wall A-B ('no fasteners in pocket cavity'). Per Nov 19 bathroom/SPEC.md, the pocket door is DEFERRED in favor of an outward-swing hinged door — verify actual wall A-B framing on site before placing pivot blocking.",
+      "es": "Los planos del 2 nov suponen una puerta corrediza de baño de 28\" dentro del muro A-B. Según bathroom/SPEC.md (19 nov), la corrediza está EN PAUSA — verificar el bastidor real del muro A-B en obra antes de colocar refuerzos de pivote."
     },
     {
       "id": "clash-murphy-unmeasured",
@@ -157,5 +157,455 @@
   ],
   "field_overrides": [],
   "pins": [],
-  "updated_at": "2026-11-24T23:53:04.858Z"
+  "updated_at": "2026-11-29T22:25:00-08:00",
+  "planned_laundry_wire_route": [
+    {
+      "sp": 14,
+      "id": "LAUN",
+      "wire_spec": "12/2 NM-B Yellow (20A)",
+      "medium": "attic_and_open_stud",
+      "color": "#C2410C",
+      "bore_band_aff": "Attic spine -> East Laundry partition @ 38 in AFF (+3/4 in bare wood)",
+      "waypoints_in": [
+        [
+          147.0,
+          213.75
+        ],
+        [
+          147.0,
+          118.0
+        ],
+        [
+          315.4,
+          118.0
+        ],
+        [
+          315.4,
+          44.0
+        ]
+      ],
+      "hold_active": false,
+      "en": "Dedicated 12/2 Yellow from Dining Subpanel BRN120A1CS (Panel DF) rises into Attic -> runs orthogonally East along Hallway joists to Laundry East wall -> drops to 1x Plain White TR Duplex @ 38 in AFF serving both 120V plugs of LG WashTower while clearing the 8-1/4 in Murphy frame.",
+      "es": "Línea dedicada 12/2 Amarillo desde BRN120A1CS sube al ático -> corre ortogonalmente al Este por vigas hasta el muro Este de Lavandería -> baja a 1 contacto doble blanco TR @ 38 pulg. AFF para ambos enchufes 120V de la LG WashTower librando las 8-1/4 pulg. del marco Murphy.",
+      "ru": "Выделенный 12/2 жёлтый от BRN120A1CS по чердаку на восток до восточной стены прачечной -> спуск к 1 двойной белой розетке TR @ 38\" AFF для обеих вилок 120В LG WashTower вне зоны 8-1/4\" двери Murphy."
+    }
+  ],
+  "cold_start_playbook": {
+    "plan_id": "murphy-door",
+    "version": "2026-11-29-r11",
+    "supported_languages": [
+      "en",
+      "es",
+      "en+es",
+      "ru"
+    ],
+    "subfloor_delta_in": 0.75,
+    "cold_start_brief": {
+      "already_done": {
+        "en": "Plumbing/gas crew completed laundry gas-box & plumbing rough-in (open-wall photo & licensed hookup leak test next); sole locked appliance is LG WKG101HVA 27 in stacked gas WashTower (30-3/8 in D, 55 in open-door, arriving scheduled WashTower delivery 10 a.m.–2 p.m. PT); retired Samsung & 2-circuit notes are gone.",
+        "es": "salvaged terminó preparación de caja de gas y plomería (sigue foto de muro abierto y prueba de fugas); el único equipo vigente es LG WKG101HVA apilada a gas de 27 pulg. (55 pulg. puerta abierta, entrega lunes 14 dic 10 a.m.–2 p.m.).",
+        "ru": "Черновая подводка газа и воды выполнена (нужно фото открытых стен и опрессовка); утверждена колонна LG WKG101HVA 27\" (55\" с открытой дверцей, доставка пн 14 дек 10:00–14:00)."
+      },
+      "mission": {
+        "en": "STRICT SEQUENCE: (1) Verify & photograph open East wall (#14 @ 38 in AFF, 4 in smooth rigid dryer duct w/ zero screws, gas/standpipe), close & paint closet; (2) Record 9-point B7–B15 Doorway B measurements & rated makeup-air free area; (3) Move LG WashTower IN upon WashTower delivery FIRST; (4) Hang Murphy door LAST.",
+        "es": "SECUENCIA ESTRICTA: (1) Verificar y fotografiar muro Este abierto (#14 @ 38 pulg., ducto rígido liso 4 pulg. sin tornillos, gas/drenaje), cerrar y pintar; (2) Medir 9 puntos B7–B15 en Puerta B y área libre neta de aire; (3) Meter LG WashTower el lunes 14 dic PRIMERO; (4) Colgar puerta Murphy AL FINAL.",
+        "ru": "СТРОГАЯ ОЧЕРЁДНОСТЬ: (1) Проверить и сфотографировать открытую восточную стену (#14 @ 38\", гладкий канал 4\" без саморезов, газ/слив), покрасить нишу; (2) Снять 9 замеров B7–B15 проёма B и расчёт решёток; (3) ПЕРВЫМ закатить LG 14 дек; (4) ПОСЛЕДНЕЙ навесить дверь Murphy."
+      },
+      "hard_stops": {
+        "en": "STOP: (1) NEVER hang Murphy door BEFORE rolling 27 in LG WashTower inside closet! (2) HOLD cutting bookcase back or grilles until rated net free area (100 sq in CMC §504.4.1 / LG 48+24 sq in) and pivot load clear; (3) Keep Door B trim untouched.",
+        "es": "ALTO: (1) ¡JAMÁS colgar puerta Murphy ANTES de meter la LG WashTower de 27 pulg.! (2) PAUSAR cortes de respaldo o rejillas hasta confirmar área libre neta (100 pulg² CMC §504.4.1 / LG 48+24 pulg²) y carga del pivote; (3) Conservar molduras originales.",
+        "ru": "СТОП: (1) НЕ НАВЕШИВАТЬ шкаф-дверь Murphy ДО заноса колонны LG 27\" внутрь ниши! (2) НЕ РЕЗАТЬ задник и решётки до подтверждения живого сечения притока (100 кв.дюйм. CMC §504.4.1 и LG 48+24 кв.дюйм.) и нагрузки петель; (3) Сохранить родные наличники проёма B."
+      }
+    },
+    "tools_and_prep": {
+      "en": [
+        "Tools Required: Green laser (sweep 90° hallway floor arc high point!), 25 ft tape, framing square, track saw, cardboard swing template, UL-181A foil tape (ZERO screws inside 4 in dryer duct!), and gas leak solution.",
+        "Mandatory Safety Hardware: Heavy-duty ball-bearing pivot rated above loaded bookcase weight anchored into structural floor/sill & solid header + interior emergency release (~40 in AFF)."
+      ],
+      "es": [
+        "Herramienta Requerida: Láser verde (barrer punto alto del piso en giro de 90°), cinta 25 pies, escuadra, sierra de riel, plantilla de cartón, cinta aluminio UL-181A (¡CERO tornillos dentro del ducto de 4 pulg.!) y detector de fugas.",
+        "Herraje de Seguridad: Pivote de carga pesada anclado a piso estructural y cabezal sólido + liberación de emergencia interior (~40 pulg. AFF)."
+      ],
+      "ru": [
+        "Инструмент: Зелёный лазер (поиск высшей точки пола по дуге 90°!), рулетка 25 фут., погружная пила, картонный шаблон, скотч UL-181A (НОЛЬ саморезов внутри трубы 4\"!) и течеискатель.",
+        "Обязательная фурнитура: Усиленный осевой шарнир в несущий пол и перемычку + внутренняя аварийная ручка открывания (~40\" AFF)."
+      ]
+    },
+    "steps": [
+      {
+        "step_no": 1,
+        "owner": "Rough-in / painting crew (before appliance move-in)",
+        "jump_step": "vents",
+        "photo_gate": true,
+        "title": {
+          "en": "Step 1 — Open-Wall Utility Gate (#14 @ 38 in, 4 in Rigid Vent, Gas) -> Close & Paint Closet",
+          "es": "Paso 1 — Filtro Muro Abierto (#14 @ 38 pulg., Ducto 4 pulg., Gas) -> Cerrar y Pintar Clóset",
+          "ru": "Шаг 1 — Проверка открытых стен (#14 @ 38\", канал 4\", газ) -> обшивка и покраска ниши"
+        },
+        "where": {
+          "en": "Stand inside Laundry Closet facing East/Right wall (Left = North back wall, Right = South Hallway Doorway B — keep front 8-1/4 in behind jamb clear for Murphy bookcase!).",
+          "es": "Dentro del Clóset de Lavandería mirando al muro Este/Derecho (Izquierda = fondo Norte, Derecha = Puerta B Sur — dejar libres las 8-1/4 pulg. frontales para el librero Murphy).",
+          "ru": "В нише прачечной лицом к восточной стене (слева = северная задняя стена, справа = проём B — передние 8-1/4\" держать свободными под корпус Murphy!)."
+        },
+        "grab": {
+          "en": [
+            "Plain 20A White TR Duplex (#14 on BRN120A1CS Panel DF — NO wall GFCI!)",
+            "4 in smooth 0.016 in rigid galvanized dryer duct + UL-181A foil tape + backdraft hood (NO screen!)",
+            "1/2 in drywall + primer + durable interior paint ahead of WashTower delivery"
+          ],
+          "es": [
+            "Contacto doble blanco TR 20A normal (#14 en pastilla BRN120A1CS — sin GFCI en muro)",
+            "Ducto rígido liso galvanizado de 4 pulg. + cinta aluminio UL-181A + campana exterior sin malla",
+            "Tablaroca 1/2 pulg. + primario + pintura interior terminada antes del 14 dic"
+          ],
+          "ru": [
+            "Обычная двойная белая розетка TR 20А (#14 под АВДТ щита — без УЗО на стене!)",
+            "Гладкий оцинкованный воздуховод 4\" + алюминиевый скотч UL-181A + клапан без сетки",
+            "ГКЛ 1/2\" + грунт + износостойкая краска внутри ниши до 14 декабря"
+          ]
+        },
+        "actions": [
+          {
+            "id": "mu-s1-c1",
+            "focus": "LAUN-14",
+            "en": "Verify #14 Plain 20A TR Duplex at 38 in AFF (+3/4 in bare wood) clears the front 8-1/4 in Murphy frame zone.",
+            "es": "Verificar que el contacto doble #14 a 38 pulg. AFF (+3/4 pulg. subpiso) libre las 8-1/4 pulg. frontales Murphy.",
+            "ru": "Проверить что двойная розетка #14 на 38\" AFF (+3/4\" черновой пол) не попадает в передние 8-1/4\" рамы Murphy."
+          },
+          {
+            "id": "mu-s1-c2",
+            "focus": "DRYER-DUCT",
+            "en": "Inspect 4 in smooth rigid metal dryer duct to lightwell confirming <=14 ft developed run, no screen, and zero screws.",
+            "es": "Revisar ducto rígido liso de 4 pulg. al cubo de luz confirmando <=14 pies equivalentes, sin malla y cero tornillos.",
+            "ru": "Проверить гладкий стальной воздуховод 4\" в световой колодец: <=14 фут., без сетки и ноль саморезов внутри."
+          },
+          {
+            "id": "mu-s1-c3",
+            "focus": "CLOSET",
+            "en": "Take tape-in-frame open-wall photo of East rough-ins, then hang drywall, prime, and finish painting inside closet.",
+            "es": "Tomar foto de muro abierto con cinta de las salidas Este, luego cerrar tablaroca, imprimar y pintar el clóset.",
+            "ru": "Сфотографировать открытую восточную стену с рулеткой, зашить ГКЛ, загрунтовать и покрасить нишу изнутри."
+          }
+        ],
+        "guard": {
+          "en": "Lint-Fire Screw Trap (CMC §504.4): Driving even one sheet-metal screw into a 4 in gas dryer duct snags lint and causes a dryer fire — seal joints externally with UL-181A foil tape only!",
+          "es": "Trampa Incendio por Pelusa (CMC §504.4): Un solo tornillo dentro del ducto de 4 pulg. atrapa pelusa y provoca incendio — sellar uniones por fuera solo con cinta UL-181A.",
+          "ru": "Пожароопасность саморезов (CMC §504.4): Даже один саморез внутри трубы 4\" сушилки собирает ворс и ведёт к пожару — крепить только снаружи скотчем UL-181A!"
+        },
+        "check": {
+          "en": "Open-wall East utility photo is logged and interior closet walls/ceiling are 100% painted and cured before WashTower delivery.",
+          "es": "Foto de muro Este abierto registrada e interior del clóset 100% pintado y seco antes del lunes 14 dic.",
+          "ru": "Фото открытых коммуникаций сохранено, ниша полностью зашита и окрашена до понедельника 14 декабря."
+        },
+        "instruction": {
+          "en": "Stand inside Laundry Closet facing East/Right wall (Left = North back wall, Right = South Hallway Doorway B — keep front 8-1/4 in behind jamb clear for Murphy bookcase!).",
+          "es": "Dentro del Clóset de Lavandería mirando al muro Este/Derecho (Izquierda = fondo Norte, Derecha = Puerta B Sur — dejar libres las 8-1/4 pulg. frontales para el librero Murphy).",
+          "ru": "В нише прачечной лицом к восточной стене (слева = северная задняя стена, справа = проём B — передние 8-1/4\" держать свободными под корпус Murphy!)."
+        },
+        "field_trap": {
+          "en": "Lint-Fire Screw Trap (CMC §504.4): Driving even one sheet-metal screw into a 4 in gas dryer duct snags lint and causes a dryer fire — seal joints externally with UL-181A foil tape only!",
+          "es": "Trampa Incendio por Pelusa (CMC §504.4): Un solo tornillo dentro del ducto de 4 pulg. atrapa pelusa y provoca incendio — sellar uniones por fuera solo con cinta UL-181A.",
+          "ru": "Пожароопасность саморезов (CMC §504.4): Даже один саморез внутри трубы 4\" сушилки собирает ворс и ведёт к пожару — крепить только снаружи скотчем UL-181A!"
+        },
+        "checklist": [
+          {
+            "id": "mu-s1-c1",
+            "focus": "LAUN-14",
+            "en": "Verify #14 Plain 20A TR Duplex at 38 in AFF (+3/4 in bare wood) clears the front 8-1/4 in Murphy frame zone.",
+            "es": "Verificar que el contacto doble #14 a 38 pulg. AFF (+3/4 pulg. subpiso) libre las 8-1/4 pulg. frontales Murphy.",
+            "ru": "Проверить что двойная розетка #14 на 38\" AFF (+3/4\" черновой пол) не попадает в передние 8-1/4\" рамы Murphy."
+          },
+          {
+            "id": "mu-s1-c2",
+            "focus": "DRYER-DUCT",
+            "en": "Inspect 4 in smooth rigid metal dryer duct to lightwell confirming <=14 ft developed run, no screen, and zero screws.",
+            "es": "Revisar ducto rígido liso de 4 pulg. al cubo de luz confirmando <=14 pies equivalentes, sin malla y cero tornillos.",
+            "ru": "Проверить гладкий стальной воздуховод 4\" в световой колодец: <=14 фут., без сетки и ноль саморезов внутри."
+          },
+          {
+            "id": "mu-s1-c3",
+            "focus": "CLOSET",
+            "en": "Take tape-in-frame open-wall photo of East rough-ins, then hang drywall, prime, and finish painting inside closet.",
+            "es": "Tomar foto de muro abierto con cinta de las salidas Este, luego cerrar tablaroca, imprimar y pintar el clóset.",
+            "ru": "Сфотографировать открытую восточную стену с рулеткой, зашить ГКЛ, загрунтовать и покрасить нишу изнутри."
+          }
+        ]
+      },
+      {
+        "step_no": 2,
+        "owner": "Rough-in / carpentry crew",
+        "jump_step": "measure",
+        "photo_gate": true,
+        "title": {
+          "en": "Step 2 — 9-Point Doorway B Measurements (B7–B15), Floor Arc & Makeup-Air Gate",
+          "es": "Paso 2 — Medir 9 Puntos en Puerta B (B7–B15), Arco en Piso y Aire de Reposición",
+          "ru": "Шаг 2 — 9 замеров проёма B (B7–B15), дуга пола 90° и расчёт приточных решёток"
+        },
+        "where": {
+          "en": "Stand in Hallway facing North into Middle Doorway B (NEVER Bathroom Door A to the West!): Left = West hinge/pivot jamb, Right = East strike jamb.",
+          "es": "En el Pasillo mirando al Norte frente a la Puerta Media B (¡NUNCA Puerta A del Baño al Oeste!): Izquierda = jamba pivote Oeste, Derecha = jamba cierre Este.",
+          "ru": "В коридоре лицом на Север перед средним проёмом B (НЕ дверью ванной A слева!): слева = петлевой косяк Запад, справа = притвор Восток."
+        },
+        "grab": {
+          "en": [
+            "25 ft tape + green floor laser + framing square",
+            "Full-size 8-1/4 in deep cardboard corner/bevel swing template",
+            "Grille manufacturer net free-area cut sheet + pivot load hardware spec"
+          ],
+          "es": [
+            "Cinta de 25 pies + láser verde al piso + escuadra",
+            "Plantilla de cartón a escala real de 8-1/4 pulg. de fondo para giro",
+            "Ficha técnica de área libre neta de rejillas + ficha de carga del pivote"
+          ],
+          "ru": [
+            "Рулетка 25 фут. + зелёный лазер на пол + угольник",
+            "Картонный шаблон угла корпуса глубиной 8-1/4\" в натуральную величину",
+            "Паспорт живого сечения приточных решёток + паспорт нагрузки осевого шарнира"
+          ]
+        },
+        "actions": [
+          {
+            "id": "mu-s2-c1",
+            "focus": "DOOR-B",
+            "en": "Record all 9 inside-jamb Doorway B dimensions (B7–B9 widths, B10–B12 heights, B13/B14 diagonals, B15 jamb depth).",
+            "es": "Registrar las 9 medidas interiores en Puerta B (anchos B7–B9, alturas B10–B12, diagonales B13/B14 y fondo B15).",
+            "ru": "Записать все 9 внутренних размеров проёма B (ширины B7–B9, высоты B10–B12, диагонали B13/B14, глубину B15)."
+          },
+          {
+            "id": "mu-s2-c2",
+            "focus": "SWING",
+            "en": "Check the 90° hallway floor swing arc with green laser to size bottom threshold clearance above high spot.",
+            "es": "Medir con láser verde el arco de giro de 90° en el piso del pasillo para librar el punto más alto.",
+            "ru": "Промерить лазером дугу открывания 90° на полу коридора для расчёта зазора над высшей точкой пола."
+          },
+          {
+            "id": "mu-s2-c3",
+            "focus": "AIR",
+            "en": "Verify rated grille net free area (100 sq in CMC 504.4.1 / LG 48+24 sq in) and pivot capacity before cutting 3/4 in stock.",
+            "es": "Verificar área libre neta certificada de rejillas (100 pulg² CMC 504.4.1 / LG 48+24) y carga del pivote antes de cortar.",
+            "ru": "Подтвердить живое сечение решёток (100 кв.дюйм. CMC 504.4.1 / LG 48+24) и нагрузку шарнира до раскроя фанеры 3/4\"."
+          }
+        ],
+        "guard": {
+          "en": "Gross Grille Frame Trap: Decorative brass/wood grilles only pass 40%–65% net air — a 10x10 frame is NOT 100 sq in net free area! Never cut Door B original Edwardian trim.",
+          "es": "Trampa Marco Bruto de Rejilla: Una rejilla decorativa solo pasa 40%–65% de aire real — ¡un marco 10x10 NO da 100 pulg² libres! Conservar intactas molduras Edwardianas.",
+          "ru": "Габарит рамки против живого сечения: Решётка пропускает лишь 40%–65% воздуха — рамка 10x10\" НЕ даёт 100 кв.дюйм.! Родные наличники не резать."
+        },
+        "check": {
+          "en": "All 9 B7–B15 numbers, 90° floor high-point delta, cardboard bevel clearance, and net free-area grille math are signed off.",
+          "es": "Las 9 medidas B7–B15, desnivel del arco 90°, prueba con plantilla de cartón y cálculo de rejillas aprobados.",
+          "ru": "Все 9 размеров B7–B15, отметка пола по дуге 90°, картонный шаблон скоса и расчёт решёток утверждены."
+        },
+        "instruction": {
+          "en": "Stand in Hallway facing North into Middle Doorway B (NEVER Bathroom Door A to the West!): Left = West hinge/pivot jamb, Right = East strike jamb.",
+          "es": "En el Pasillo mirando al Norte frente a la Puerta Media B (¡NUNCA Puerta A del Baño al Oeste!): Izquierda = jamba pivote Oeste, Derecha = jamba cierre Este.",
+          "ru": "В коридоре лицом на Север перед средним проёмом B (НЕ дверью ванной A слева!): слева = петлевой косяк Запад, справа = притвор Восток."
+        },
+        "field_trap": {
+          "en": "Gross Grille Frame Trap: Decorative brass/wood grilles only pass 40%–65% net air — a 10x10 frame is NOT 100 sq in net free area! Never cut Door B original Edwardian trim.",
+          "es": "Trampa Marco Bruto de Rejilla: Una rejilla decorativa solo pasa 40%–65% de aire real — ¡un marco 10x10 NO da 100 pulg² libres! Conservar intactas molduras Edwardianas.",
+          "ru": "Габарит рамки против живого сечения: Решётка пропускает лишь 40%–65% воздуха — рамка 10x10\" НЕ даёт 100 кв.дюйм.! Родные наличники не резать."
+        },
+        "checklist": [
+          {
+            "id": "mu-s2-c1",
+            "focus": "DOOR-B",
+            "en": "Record all 9 inside-jamb Doorway B dimensions (B7–B9 widths, B10–B12 heights, B13/B14 diagonals, B15 jamb depth).",
+            "es": "Registrar las 9 medidas interiores en Puerta B (anchos B7–B9, alturas B10–B12, diagonales B13/B14 y fondo B15).",
+            "ru": "Записать все 9 внутренних размеров проёма B (ширины B7–B9, высоты B10–B12, диагонали B13/B14, глубину B15)."
+          },
+          {
+            "id": "mu-s2-c2",
+            "focus": "SWING",
+            "en": "Check the 90° hallway floor swing arc with green laser to size bottom threshold clearance above high spot.",
+            "es": "Medir con láser verde el arco de giro de 90° en el piso del pasillo para librar el punto más alto.",
+            "ru": "Промерить лазером дугу открывания 90° на полу коридора для расчёта зазора над высшей точкой пола."
+          },
+          {
+            "id": "mu-s2-c3",
+            "focus": "AIR",
+            "en": "Verify rated grille net free area (100 sq in CMC 504.4.1 / LG 48+24 sq in) and pivot capacity before cutting 3/4 in stock.",
+            "es": "Verificar área libre neta certificada de rejillas (100 pulg² CMC 504.4.1 / LG 48+24) y carga del pivote antes de cortar.",
+            "ru": "Подтвердить живое сечение решёток (100 кв.дюйм. CMC 504.4.1 / LG 48+24) и нагрузку шарнира до раскроя фанеры 3/4\"."
+          }
+        ]
+      },
+      {
+        "step_no": 3,
+        "owner": "Licensed gas + finish carpentry crew (after appliance move-in)",
+        "jump_step": "swing",
+        "photo_gate": true,
+        "title": {
+          "en": "Step 3 — Appliance Move-In Gate: Roll LG WashTower In FIRST + Gas Test -> Hang Murphy Door LAST",
+          "es": "Paso 3 — Lunes 14 Dic: Meter LG WashTower PRIMERO + Prueba Gas -> Puerta Murphy AL FINAL",
+          "ru": "Шаг 3 — Пн 14 дек: СНАЧАЛА закатить LG WashTower + тест газа -> В КОНЦЕ навесить Murphy"
+        },
+        "where": {
+          "en": "Deliver 27 in LG WKG101HVA straight through wide-open Doorway B into painted closet FIRST; only AFTER hookup & leak test, mount pivot hardware and hang bookcase door.",
+          "es": "Meter primero la torre LG WKG101HVA de 27 pulg. por el vano B totalmente libre; SOLO DESPUÉS de conectar y probar gas, montar pivote y colgar el librero.",
+          "ru": "СНАЧАЛА закатить колонну LG WKG101HVA 27\" через свободный проём B; ТОЛЬКО ПОСЛЕ подключения и теста газа монтировать шарнир и дверь."
+        },
+        "grab": {
+          "en": [
+            "Appliance glides/Ram Board + gas flex connector + manometer/leak solution",
+            "Assembled 8-1/4 in deep Murphy bookcase door (all shelves screwed/dadoed fixed!) + heavy-duty pivot",
+            "90–95° swing limit stop + magnetic catch + interior emergency release (~40 in AFF)"
+          ],
+          "es": [
+            "Deslizadores/Ram Board + conector flexible de gas + manómetro/detector de fugas",
+            "Puerta librero Murphy de 8-1/4 pulg. armada (repisas fijas atornilladas) + pivote de carga pesada",
+            "Tope limitador de giro 90–95° + cierre magnético + liberación interior de emergencia (~40 pulg. AFF)"
+          ],
+          "ru": [
+            "Защитные полозья/Ram Board + гибкая газовая подводка + манометр/мыльный раствор",
+            "Собранный шкаф-дверь Murphy глубиной 8-1/4\" (все полки закреплены жёстко!) + осевой шарнир",
+            "Ограничитель открывания 90–95° + магнитная защёлка + внутренняя аварийная ручка (~40\" AFF)"
+          ]
+        },
+        "actions": [
+          {
+            "id": "mu-s3-c1",
+            "focus": "LG-UNIT",
+            "en": "Photograph LG WKG101HVA rating plate upon WashTower delivery, pass licensed gas leak test, and roll unit into closet FIRST.",
+            "es": "Fotografiar placa LG WKG101HVA el lunes 14 dic, aprobar prueba de gas con licencia y meter equipo al clóset PRIMERO.",
+            "ru": "Сфотографировать шильдик LG WKG101HVA 14 дек, пройти проверку газа на утечку и закатить колонну ПЕРВОЙ."
+          },
+          {
+            "id": "mu-s3-c2",
+            "focus": "PIVOT",
+            "en": "Anchor bottom and top Murphy pivot plates into structural floor/header and set even 1/8 to 3/16 in reveals.",
+            "es": "Anclar placas inferior y superior del pivote Murphy a piso/cabezal estructural y ajustar holguras de 1/8 a 3/16 pulg.",
+            "ru": "Закрепить нижнюю и верхнюю пластины шарнира Murphy в несущий пол/перемычку с зазорами 1/8–3/16\"."
+          },
+          {
+            "id": "mu-s3-c3",
+            "focus": "RELEASE",
+            "en": "Install 90° swing stop, test full LG washer/dryer door opening (55 in), and test interior emergency release latch.",
+            "es": "Instalar tope de giro a 90°, comprobar apertura total de puertas LG (55 pulg.) y probar liberación interior de emergencia.",
+            "ru": "Установить упор 90°, проверить полное открывание дверец LG (55\") и работу внутренней аварийной ручки."
+          }
+        ],
+        "guard": {
+          "en": "Wrong-Order & Loose-Shelf Trap: Hanging the Murphy door before WashTower move-in narrows clear width and blocks the 27 in WashTower; loose pin shelves dump books on swing!",
+          "es": "Trampa Orden Invertido y Repisas Sueltas: Colgar la puerta antes del 14 dic bloquea la entrada de la torre LG de 27 pulg.; repisas sueltas tiran objetos al abrir.",
+          "ru": "Ошибка очерёдности и съёмных полок: Навешенная до 14 дек дверь перекроет пронос колонны LG 27\"; съёмные полки выпадают при повороте!"
+        },
+        "check": {
+          "en": "Rating plate + gas leak-free photo, smooth 1-finger 90° swing clear of Hallway trim, and working inside emergency release are verified.",
+          "es": "Foto de placa y prueba de gas, giro suave a 90° sin rozar molduras y liberación interior de emergencia verificados.",
+          "ru": "Подтверждены фото шильдика и теста газа, плавный ход двери на 90° без касания наличников и аварийное открывание изнутри."
+        },
+        "instruction": {
+          "en": "Deliver 27 in LG WKG101HVA straight through wide-open Doorway B into painted closet FIRST; only AFTER hookup & leak test, mount pivot hardware and hang bookcase door.",
+          "es": "Meter primero la torre LG WKG101HVA de 27 pulg. por el vano B totalmente libre; SOLO DESPUÉS de conectar y probar gas, montar pivote y colgar el librero.",
+          "ru": "СНАЧАЛА закатить колонну LG WKG101HVA 27\" через свободный проём B; ТОЛЬКО ПОСЛЕ подключения и теста газа монтировать шарнир и дверь."
+        },
+        "field_trap": {
+          "en": "Wrong-Order & Loose-Shelf Trap: Hanging the Murphy door before WashTower move-in narrows clear width and blocks the 27 in WashTower; loose pin shelves dump books on swing!",
+          "es": "Trampa Orden Invertido y Repisas Sueltas: Colgar la puerta antes del 14 dic bloquea la entrada de la torre LG de 27 pulg.; repisas sueltas tiran objetos al abrir.",
+          "ru": "Ошибка очерёдности и съёмных полок: Навешенная до 14 дек дверь перекроет пронос колонны LG 27\"; съёмные полки выпадают при повороте!"
+        },
+        "checklist": [
+          {
+            "id": "mu-s3-c1",
+            "focus": "LG-UNIT",
+            "en": "Photograph LG WKG101HVA rating plate upon WashTower delivery, pass licensed gas leak test, and roll unit into closet FIRST.",
+            "es": "Fotografiar placa LG WKG101HVA el lunes 14 dic, aprobar prueba de gas con licencia y meter equipo al clóset PRIMERO.",
+            "ru": "Сфотографировать шильдик LG WKG101HVA 14 дек, пройти проверку газа на утечку и закатить колонну ПЕРВОЙ."
+          },
+          {
+            "id": "mu-s3-c2",
+            "focus": "PIVOT",
+            "en": "Anchor bottom and top Murphy pivot plates into structural floor/header and set even 1/8 to 3/16 in reveals.",
+            "es": "Anclar placas inferior y superior del pivote Murphy a piso/cabezal estructural y ajustar holguras de 1/8 a 3/16 pulg.",
+            "ru": "Закрепить нижнюю и верхнюю пластины шарнира Murphy в несущий пол/перемычку с зазорами 1/8–3/16\"."
+          },
+          {
+            "id": "mu-s3-c3",
+            "focus": "RELEASE",
+            "en": "Install 90° swing stop, test full LG washer/dryer door opening (55 in), and test interior emergency release latch.",
+            "es": "Instalar tope de giro a 90°, comprobar apertura total de puertas LG (55 pulg.) y probar liberación interior de emergencia.",
+            "ru": "Установить упор 90°, проверить полное открывание дверец LG (55\") и работу внутренней аварийной ручки."
+          }
+        ]
+      }
+    ],
+    "where_to_start_en": "Start inside Laundry Closet facing East wall: photograph #14 @ 38 in AFF (clearing front 8-1/4 in Murphy frame) and 4 in smooth rigid vent (zero screws!), finish painting closet, roll LG WashTower in scheduled WashTower delivery FIRST, hang Murphy door LAST.",
+    "where_to_start_es": "Iniciar dentro del Clóset de Lavandería mirando al Este: fotografiar #14 @ 38 pulg. y ducto liso de 4 pulg. sin tornillos, pintar clóset, meter LG WashTower el lunes 14 dic PRIMERO y colgar puerta Murphy AL FINAL."
+  },
+  "site_state": {
+    "status_now_watermark": "2026-11-30 12:24 PT",
+    "status_now_sha256": "5a0932ac0a07",
+    "status_now_sha256_12": "5a0932ac0a07",
+    "this_week_crew_owner": "Closet paint & Circuit #14 20A outlet -> Move WashTower in BEFORE hanging 5-panel Murphy Door B",
+    "installed_on_site": [
+      "Rough-in reported done by Tisa on November 7 and closed/reconciled on Todoist November 19 (with crew's Nov 11 gas-box completion; remaining ceiling/baseboard/outlet photo",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired Nov 23)",
+      "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
+      "Assess the blocking obstructing the gas box — recorded complete by crew November 11",
+      "Reposition the gas box and fit its trim — recorded complete by crew November 11",
+      "Resolve gas-valve access and appliance clearance — recorded complete by crew November 11",
+      "Nov 19 reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
+    ],
+    "verified_installed": [
+      "Rough-in reported done by Tisa on November 7 and closed/reconciled on Todoist November 19 (with crew's Nov 11 gas-box completion; remaining ceiling/baseboard/outlet photo",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired Nov 23)",
+      "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
+      "Assess the blocking obstructing the gas box — recorded complete by crew November 11",
+      "Reposition the gas box and fit its trim — recorded complete by crew November 11",
+      "Resolve gas-valve access and appliance clearance — recorded complete by crew November 11",
+      "Nov 19 reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
+    ],
+    "active_holds": [
+      "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify",
+      "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase",
+      "**Power (Rev R4/R5 Circuit #14):** Single **20A · YELLOW 12/2 TR duplex receptacle** (never single/simplex) on the East/Right laundry wall at **38\" AFF** (BRN120A1CS DF at Dining",
+      "On Dec 14 (10 a.m.–2 p.m. PT) delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector"
+    ],
+    "pending_triage_count": 0,
+    "pending_triage_notes": [],
+    "untriaged_session_count": 0,
+    "governing_spec": "laundry/SPEC.md",
+    "spec_sha256_12": "d999de692142"
+  },
+  "status_sync": {
+    "status_now_watermark": "2026-11-30 12:24 PT",
+    "status_now_sha256": "5a0932ac0a07",
+    "status_now_sha256_12": "5a0932ac0a07",
+    "this_week_crew_owner": "Closet paint & Circuit #14 20A outlet -> Move WashTower in BEFORE hanging 5-panel Murphy Door B",
+    "installed_on_site": [
+      "Rough-in reported done by Tisa on November 7 and closed/reconciled on Todoist November 19 (with crew's Nov 11 gas-box completion; remaining ceiling/baseboard/outlet photo",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired Nov 23)",
+      "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
+      "Assess the blocking obstructing the gas box — recorded complete by crew November 11",
+      "Reposition the gas box and fit its trim — recorded complete by crew November 11",
+      "Resolve gas-valve access and appliance clearance — recorded complete by crew November 11",
+      "Nov 19 reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
+    ],
+    "verified_installed": [
+      "Rough-in reported done by Tisa on November 7 and closed/reconciled on Todoist November 19 (with crew's Nov 11 gas-box completion; remaining ceiling/baseboard/outlet photo",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired Nov 23)",
+      "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
+      "Assess the blocking obstructing the gas box — recorded complete by crew November 11",
+      "Reposition the gas box and fit its trim — recorded complete by crew November 11",
+      "Resolve gas-valve access and appliance clearance — recorded complete by crew November 11",
+      "Nov 19 reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
+    ],
+    "active_holds": [
+      "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify",
+      "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase",
+      "**Power (Rev R4/R5 Circuit #14):** Single **20A · YELLOW 12/2 TR duplex receptacle** (never single/simplex) on the East/Right laundry wall at **38\" AFF** (BRN120A1CS DF at Dining",
+      "On Dec 14 (10 a.m.–2 p.m. PT) delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector"
+    ],
+    "pending_triage_count": 0,
+    "pending_triage_notes": [],
+    "untriaged_session_count": 0,
+    "governing_spec": "laundry/SPEC.md",
+    "spec_sha256_12": "d999de692142"
+  },
+  "active_holds": [
+    "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify ",
+    "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase ",
+    "Upon LG WashTower delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector +"
+  ]
 }

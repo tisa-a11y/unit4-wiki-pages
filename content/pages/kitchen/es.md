@@ -1,25 +1,34 @@
 # Cocina
 
-**Decisión abierta — 23 de noviembre:** Tisa y John revisarán extensión original Savona, cubierta inoxidable a medida, cajillo pequeño crema o arco crema con campana inoxidable visible y repisas opcionales. Falta medir el espacio exacto; ninguna opción está aprobada. [Decisión y revisión de John](https://app.todoist.com/app/task/6hvjQGhG62xHf437). Arco y tutorial son solo propuestas.
+<div class="u4-plan-launch-grid">
+  <a class="u4-plan-launch-card is-primary" href="#plan:kitchen-electrical">
+    <span class="u4-plan-launch-kicker">1. Guía Eléctrica Paso a Paso &middot; Circuitos #1&ndash;#9</span>
+    <strong class="u4-plan-launch-title">Plan Eléctrico de Cocina (Cajas y Cableado Muro por Muro)</strong>
+    <span class="u4-plan-launch-desc">Completa muros Este, Sur, Oeste y Norte en orden con Amarillo 12/2 vs. Blanco 14/2, largos de corte y aros en cada línea.</span>
+    <span class="u4-plan-launch-cta">Abrir Plan Eléctrico de Cocina &rarr;</span>
+  </a>
+  <a class="u4-plan-launch-card" href="#plan:kitchen-floor-plan">
+    <span class="u4-plan-launch-kicker">2. Planta y Gabinetes</span>
+    <strong class="u4-plan-launch-title">Planta de Cocina Completa y Lista de Gabinetes</strong>
+    <span class="u4-plan-launch-desc">Trazo en L de 147&quot; &times; 126-1/4&quot;, esquinero SE de 36&quot;, lavavajillas de 24&quot; frente terminado, tarja de 30&quot; y 4 elevaciones.</span>
+    <span class="u4-plan-launch-cta">Abrir Planta de Cocina &rarr;</span>
+  </a>
+  <a class="u4-plan-launch-card" href="#plan:kitchen-west-ks4">
+    <span class="u4-plan-launch-kicker">3. Guía del Muro Oeste</span>
+    <strong class="u4-plan-launch-title">Plan del Muro de Estufa y Campana</strong>
+    <span class="u4-plan-launch-desc">Guía en 5 pasos para estufa Viking de 30&quot;, moldura isla 1&quot;, caja al ras de campana Zephyr (83&quot;&ndash;86&quot; AFF) y junta azulejo/tablaroca.</span>
+    <span class="u4-plan-launch-cta">Abrir Plan de Estufa y Campana &rarr;</span>
+  </a>
+</div>
 
 ## Concepto
-Cocina en L con gabinetes bajos verde oscuro, herrajes de latón y cubiertas claras. El azulejo llega al techo detrás de la estufa, sin gabinetes altos junto a la campana.
+Cocina en L de 147" × 126-1/4" con gabinetes bajos verde oscuro, herrajes de latón y cubiertas claras. El azulejo sube hasta el techo de 121-1/2" detrás de la estufa Viking de 30", sin gabinetes altos junto a la campana Zephyr.
 
-## Planos Interactivos y Tramos
-- **Planta completa de cocina y electricidad:** Abrir el [Plano Interactivo de Cocina Completa y Lista de Gabinetes](./plans/kitchen-floor-plan/index.html?lang=es) o el [Plano Interactivo Eléctrico de Cocina y Subtablero Comedor](./plans/kitchen-electrical/index.html?lang=es) para revisar el trazo en L, el paso libre de 6" vs. 12", circuitos del Subtablero Comedor y los cuatro muros juntos.
-- **Cuarto:** 147" × 126" (Este 126-1/4"). Techo a 121-1/2".
-- **Muro Oeste:** estufa y campana. Ver [Tramo de estufa y campana](#kitchen-oven-range) o abrir el [Plano Interactivo de Estufa y Campana](./plans/kitchen-west-ks4/index.html?lang=es).
-- **Lavavajillas (actualización 22 nov):** Cambia de panelable a **frente terminado** (nuevo o usado; modelo pendiente, sin compra aún). Mantener espacio de 24" y excluir panel de puerta en cotizaciones de gabinetes.
-- **Hoy — Martes 24 de nov (3:00–5:00 p.m.):** Recorrido de planeación de NEXT HVAC reprogramado para hoy con Serge, John y Tisa (confirmar ubicación y ruta del acceso al ático fuera de la Puerta 4 y el alimentador del Dining Subpanel antes de cortar).
-- **Disponibilidad del equipo esta semana:** Alex no está disponible esta semana, así que el azulejo de muro del baño queda en pausa hasta su regreso. Ervin y Joel están descansando y recuperándose esta semana.
-- **Entrega de tablaroca reprogramada al lunes 30 de nov:** En espera hasta que Ervin y Joel regresen para cargarla. Sin entrega esta semana; no cerrar muros.
-- **Pendientes de John y miércoles 25 de nov:** John termina el marco de ventana del baño y la preparación de azulejo pendientes del lunes, y luego inicia trabajo eléctrico elegible; siguen vigentes las pausas de reconciliación de cocina/Dining Subpanel y de no jalar cable antes de inspección fuera de cocina.
-- **Compras de cocina y campana:** Tisa y John revisan las 4 opciones de cubierta de campana; John solicita cotización de gabinetes a Brett y coordina acabados en Daltile; el lavavajillas ahora es con frente terminado (nuevo o usado, espacio de 24", sin panel de puerta).
+## Trazo, Electricidad y Compras
+- **Cableado Muro por Muro (#1–#9):** Seguir el [Plan Eléctrico de Cocina](#plan:kitchen-electrical) tras conciliar las fotos del trazo en L. Dejar cero tornillos detrás del Subtablero Comedor (13"–27-1/2" N, 53"–77" AFF) y dejar libre el hueco de 48"–72" O del lavavajillas (circuitos #5 y #6 bajo tarja a 14" AFF).
+- **Revisión de Cubierta de Campana Zephyr:** Tisa y John elegirán 1 de las 4 opciones de cubierta al techo (extensión Savona, cubierta inoxidable, cajillo crema o arco crema) tras medir la separación real; ninguna opción está aprobada aún.
+- **Gabinetes, Lavavajillas 24" y Ventana:** Cotizar gabinetes preacabados con Brett (sin panel de puerta para lavavajillas de 24" frente terminado), coordinar cubiertas en Daltile y mantener aparte el contramarco de ventana sin bloquear otros trabajos.
+- **Entregas de Tablaroca y Refrigerador:** Lowe's reprogramó las 43 hojas de tablaroca de 1/2" al lunes 7 de diciembre (11:00 a.m.–3:00 p.m. PT, a pie de calle — solo estibar, no cerrar muros). Refrigerador Haier 28" llega el lunes 14 de dic.
 
-## Todavía no hacer
-- No fijar el gabinete de la tarja.
-- No cerrar el muro del tablero.
-- No pedir gabinetes ni cubiertas.
-
-## Trabajo de ventana
-El contramarco de cocina queda apartado sin bloquear otros trabajos; la repisa especial de John sigue por separado, sin fecha nueva.
+## Pausas Activas Antes de Cerrar
+- **Pausar Tarja, Muro del Tablero y Pedidos:** No fijar el gabinete de tarja, no cerrar el muro del Subtablero Comedor ni ordenar gabinetes o cubiertas antes de aprobar fotos y selección final.

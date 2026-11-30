@@ -3,7 +3,8 @@
 ## Concepto
 La torre a gas LG WKG101HVA pedida va detrás del librero Murphy en Puerta Central B. Confirmar medidas, giro de ambas puertas y ventilación antes de cortar; meter el equipo antes de colgar el librero.
 
-> **Candado Previo de Corte y Orden de Entrada (Revisión 23 nov):** Proyectar únicamente con la torre de lavado a gas **LG `WKG101HVA`** pedida (`27" ancho × 74-3/8" alto × 30-3/8" fondo`, **`55"` de fondo con puerta abierta** + `4"` libres atrás; referencia antigua Samsung descartada).
+## Candados de Corte y Plano Interactivo
+> **Candado Previo de Corte y Orden de Entrada:** Proyectar únicamente con la torre de lavado a gas **LG `WKG101HVA`** pedida (`27" ancho × 74-3/8" alto × 30-3/8" fondo`, **`55"` de fondo con puerta abierta** + `4"` libres atrás; referencia antigua Samsung descartada).
 >
 > **No cortar triplay, respaldo ni rejillas** hasta confirmar las 9 medidas interiores de la Puerta Central B (`B7–B15`), la maqueta de giro de ambas puertas y el área libre real de ventilación — y **meter la LG WashTower al clóset ANTES de colgar la puerta librero Murphy**.
 

@@ -507,7 +507,7 @@
       '<text x="282" y="176" text-anchor="middle" font-size="7.4" font-weight="800" fill="#2f6b3f" transform="translate(52,0)">' + L('Top ≤ 12" (plan 7")', 'Tope ≤ 12" (plan 7")', 'Верх ≤ 12" (план 7")') + "</text>" +
       '<rect x="18" y="84" width="118" height="58" rx="7" fill="#e3eef2" stroke="#1f5f7a" stroke-width="1.2"/>' +
       '<text x="77" y="104" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1f5f7a">' + L("TOTAL MINIMUM", "TOTAL MÍNIMO", "ОБЩИЙ МИНИМУМ") + "</text>" +
-      '<text x="77" y="120" text-anchor="middle" font-size="10.2" font-weight="800" fill="#2f6b3f">' + L("≥ 100 sq in", "≥ 100 pulg²", "≥ 100 кв. д.") + '</text>' +
+      '<text x="77" y="120" text-anchor="middle" font-size="10.2" font-weight="800" fill="#2f6b3f">' + L("≥ 100 sq in net (~170–200 sq in gross wood louver)", "≥ 100 pulg²", "≥ 100 кв. д.") + '</text>' +
       '<text x="77" y="133" text-anchor="middle" font-size="6.8" fill="#5d686d">' + L("net free airflow", "área libre neta", "живое сечение") + "</text>" +
     "</svg>";
   }
@@ -524,7 +524,7 @@
             "<ul>" +
               "<li>" + L("Murphy Door Single Hidden Door Hardware Kit (measure actual T + Bt stack first)", "Kit de pivote Murphy Door (medir grosor real T + Bt antes de cortar)", "Комплект осевых петель Murphy Door (замерить фактическую толщину пакета T + Bt до распила)") + "</li>" +
               "<li>" + L("Sugatsune ML-ZN80-BL black push latch (~40\" height)", "Seguro de empuje negro Sugatsune ML-ZN80-BL (~40\" alto)", "Чёрная нажимная защёлка Sugatsune ML-ZN80-BL (на высоте ~40\")") + "</li>" +
-              "<li>" + L("Inside safety release handle + louver vents (≥100 sq in total net)", "Manija de liberación interior + rejillas de ventilación (≥100 pulg² netas)", "Внутренняя ручка экстренного открывания + жалюзийные решётки (≥100 кв. дюйм. живого сечения)") + "</li>" +
+              "<li>" + L("Inside safety release handle + louver vents (≥100 sq in net (~170–200 sq in gross wood louver) total net)", "Manija de liberación interior + rejillas de ventilación (≥100 pulg² netas)", "Внутренняя ручка экстренного открывания + жалюзийные решётки (≥100 кв. дюйм. живого сечения)") + "</li>" +
             "</ul>" +
           "</div>" +
           '<div class="u4h-equip-col">' +
@@ -682,6 +682,26 @@
     });
   }
 
+
+  function renderCanonical5SlotSummary(whereTxt, grabTxt, actionsArr, guardTxt, checkTxt, planId) {
+    var rows = actionsArr.map(function (a, i) {
+      return '<div class="u4h-check-row" style="display:flex;gap:8px;align-items:flex-start;padding:6px 8px;margin-bottom:4px;border:1px solid rgba(100,116,139,0.22);border-radius:6px;">' +
+        '<input type="checkbox" data-slot-chk="' + planId + '_' + i + '" style="margin-top:3px;">' +
+        '<span>' + esc(a) + '</span></div>';
+    }).join("");
+    return '<details class="u4h-5slot-summary" style="margin-top:12px;padding:10px 12px;border:1px solid rgba(100,116,139,0.25);border-radius:8px;">' +
+      '<summary style="cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center;">' +
+        '<span>Field Quick-Check Card (Where · Grab · Steps · Guard · Verify)</span>' +
+        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">↻ Refresh</button>' +
+      '</summary>' +
+      '<div data-crew-slot="where" style="margin-top:8px;"><strong>Where &amp; 0&quot; Datum:</strong> ' + esc(whereTxt) + '</div>' +
+      '<div data-crew-slot="grab" style="margin-top:6px;"><strong>Tools &amp; Materials:</strong> ' + esc(grabTxt) + '</div>' +
+      '<div data-crew-slot="actions" style="margin-top:6px;"><strong>Ordered Steps:</strong>' + rows + '</div>' +
+      '<div data-crew-slot="guard" style="margin-top:6px;color:#b91c1c;"><strong>Mistake Guard:</strong> ' + esc(guardTxt) + '</div>' +
+      '<div data-crew-slot="check" style="margin-top:6px;"><strong>Verification Photo Check:</strong> ' + esc(checkTxt) + '</div>' +
+    '</details>';
+  }
+
   function render() {
     var host = document.getElementById("u4hBody");
     var holdEl = document.getElementById("u4hHoldStrip");
@@ -808,7 +828,7 @@
     } else if (state.step === "vents") {
       titleTxt = L("LG Gas WashTower Vents & Safety Release", "Ventilación LG WashTower (Gas) y Apertura Interior", "Вентиляция газовой колонны LG WashTower и безопасность");
       subTxt = L(
-        "HOLD back & grille cuts until rated free-area review passes (LG WKG101HVA delivery Mon, Dec 14 (10 a.m.–2 p.m. PT) — delivery only, verify rating plate)",
+        "HOLD back & grille cuts until rated free-area review passes (LG WKG101HVA delivery scheduled delivery window (10 a.m.–2 p.m. PT) — delivery only, verify rating plate)",
         "PAUSAR cortes de respaldo y rejillas hasta validar área libre real (entrega LG lun 14 dic (10 a.m.–2 p.m. PT) — solo entrega, revisar placa)",
         "ПАУЗА на вырезы задней стенки и решёток до проверки живого сечения (доставка LG WKG101HVA — пн, 14 дек., 10:00–14:00 PT; сверить шильдик)"
       );
@@ -818,8 +838,8 @@
         '<div class="u4h-info-box">' +
           '<div class="u4h-info-title">' + L("Appliance & Code Requirements", "Requisitos de seguridad y equipo", "Требования производителя и строительных норм") + "</div>" +
           '<ul class="u4h-info-list">' +
-            "<li><strong>LG WKG101HVA:</strong> 27\" " + L("W", "A", "Ш") + " × 30-3/8\" " + L("D", "F", "Г") + " × 74-3/8\" " + L("H", "Alto", "В") + " (" + L('55" depth w/ door open, min 1" sides, 4" rear; legacy Samsung retired; verify rating plate on Mon, Dec 14 (10 a.m.–2 p.m. PT) delivery', '55" fondo con puerta abierta, mín. 1" lados, 4" atrás; referencia Samsung retirada; revisar placa el lun 14 dic (10 a.m.–2 p.m. PT)', 'глубина 55" с открытой дверцей, зазоры мин. 1" по бокам и 4" сзади; прежняя модель Samsung отменена; проверить паспортный шильдик при доставке пн, 14 дек.') + ").</li>" +
-            "<li><strong>" + L("Mandatory combustion/dryer airflow:", "Ventilación obligatoria:", "Обязательный приток воздуха для горения и сушки:") + "</strong> " + L('HOLD bookcase back & grille cuts until reviewer confirms unobstructed openings with bookcase closed & loaded usando RATED FREE/OPEN GRILLE AREA (not outside frame size): LG ≥ 48 sq in upper (≥ 6 ft / 72" AFF) + ≥ 24 sq in lower (≤ 1 ft / 12" AFF); 2025 CMC §504.4.1 requires 100 sq in net makeup air (separate from exterior dryer exhaust).'.replace('usando', 'using'), 'PAUSAR corte de respaldo/rejillas hasta confirmar con librero cerrado y cargado usando ÁREA LIBRE EFECTIVA de rejilla (no marco exterior): LG ≥ 48 pulg² arriba (≥ 6 pies / 72" NPT) + ≥ 24 pulg² abajo (≤ 1 pie / 12" NPT); CMC 2025 §504.4.1 exige 100 pulg² netas (independiente del ducto exterior de secadora).', 'НЕ ВЫРЕЗАТЬ заднюю стенку и решётки до подтверждения свободного прохода воздуха при закрытом и заполненном стеллаже по ПАСПОРТНОМУ ЖИВОМУ СЕЧЕНИЮ решётки (не по внешнему размеру рамки): LG требует ≥ 48 кв. дюйм. вверху (≥ 72" от пола) + ≥ 24 кв. дюйм. внизу (≤ 12" от пола); код CMC 2025 §504.4.1 требует ≥ 100 кв. дюйм. чистого притока (отдельно от наружного выхлопа сушилки).') + "</li>" +
+            "<li><strong>LG WKG101HVA:</strong> 27\" " + L("W", "A", "Ш") + " × 30-3/8\" " + L("D", "F", "Г") + " × 74-3/8\" " + L("H", "Alto", "В") + " (" + L('55" depth w/ door open, min 1" sides, 4" rear; legacy Samsung retired; verify rating plate on scheduled delivery window (10 a.m.–2 p.m. PT) delivery', '55" fondo con puerta abierta, mín. 1" lados, 4" atrás; referencia Samsung retirada; revisar placa el lun 14 dic (10 a.m.–2 p.m. PT)', 'глубина 55" с открытой дверцей, зазоры мин. 1" по бокам и 4" сзади; прежняя модель Samsung отменена; проверить паспортный шильдик при доставке пн, 14 дек.') + ").</li>" +
+            "<li><p style=\"margin:0 0 2px;\"><strong>" + L("Mandatory combustion/dryer airflow:", "Ventilación obligatoria:", "Обязательный приток воздуха для горения и сушки:") + "</strong> " + L("HOLD bookcase back & grille cuts until reviewer confirms unobstructed openings with bookcase closed & loaded using RATED FREE/OPEN GRILLE AREA (not outside frame size).", "PAUSAR corte de respaldo/rejillas hasta confirmar con librero cerrado y cargado usando ÁREA LIBRE EFECTIVA de rejilla (no marco exterior).", "НЕ ВЫРЕЗАТЬ заднюю стенку и решётки до подтверждения свободного прохода воздуха по ПАСПОРТНОМУ ЖИВОМУ СЕЧЕНИЮ решётки.") + "</p><p style=\"margin:0;\">" + L('LG ≥ 48 sq in upper (≥ 6 ft / 72" AFF) + ≥ 24 sq in lower (≤ 1 ft / 12" AFF); 2025 CMC §504.4.1 requires 100 sq in net (~170–200 sq in gross wood louver) net makeup air (separate from exterior dryer exhaust).', 'LG ≥ 48 pulg² arriba (≥ 6 pies / 72" NPT) + ≥ 24 pulg² abajo (≤ 1 pie / 12" NPT); CMC 2025 §504.4.1 exige 100 pulg² netas (independiente del ducto exterior de secadora).', 'LG требует ≥ 48 кв. дюйм. вверху (≥ 72" от пола) + ≥ 24 кв. дюйм. внизу (≤ 12" от пола); CMC 2025 §504.4.1 требует ≥ 100 кв. дюйм. чистого притока.') + "</p></li>" +
             "<li><strong>" + L("Inside release:", "Manija interior:", "Внутренняя ручка безопасности:") + "</strong> " + L("Required so nobody can ever get trapped inside the laundry closet.", "Obligatoria para poder abrir desde adentro del clóset en cualquier momento.", "Обязательна, чтобы шкаф-дверь всегда открывалась изнутри ниши прачечной без ключа и усилия.") + "</li>" +
           "</ul>" +
         "</div>";
@@ -861,7 +881,7 @@
         "</div>" +
         stepPills +
         inner +
-        pager +
+        renderCanonical5SlotSummary("Stand in Middle Hallway facing Doorway B (35-3/8\" \u00d7 80-7/8\" RO; West/Left pivot hinge, out-swing into hallway).", "Inside-jamb tape/laser for 9-point B7\u2013B15 check, Murphy Door 89FMHD pivot kit, Sugatsune ML-ZN80 latch, ~40\" inside release.", ["Record all 9 inside-jamb measurements (B7\u2013B15) on Middle Doorway B (never Bathroom Door A) and test dual-door swing.", "Verify >= 100 sq in net free makeup air (~170\u2013200 sq in gross wood louver cutout; >=48 sq in high + >=24 sq in low).", "Receive and move LG WKG101HVA into finished closet BEFORE hanging Murphy bookcase door."], "HOLD back-panel/louver cuts until free-area calculation clears, and NEVER hang bookcase door before LG WashTower is inside closet.", "9-point B7\u2013B15 worksheet and dual-door clearance check verified before cutting bookcase parts.", "murphy-door") + pager +
       "</div>";
 
     host.querySelectorAll("[data-step]").forEach(function (b) {
@@ -985,6 +1005,22 @@
       }
       return false;
     },
+    applyLiveData: function (data, meta) {
+      if (!data || typeof data !== "object") return false;
+      state.liveSeed = data;
+      state.liveRev = (meta && meta.baseRev) || data.base_rev || data.revision || "";
+      if (data.measured_points && typeof data.measured_points === "object") {
+        ["b7","b8","b9","b10","b11","b12","b13","b14","b15"].forEach(function (k) {
+          if (data.measured_points[k] != null && data.measured_points[k] !== "") state[k] = String(data.measured_points[k]);
+        });
+      }
+      render();
+      return true;
+    },
+    reloadLiveData: function (truth) {
+      if (truth && truth.data) return window.U4PlanControl.applyLiveData(truth.data, truth.meta);
+      return false;
+    },
     getState: function () {
       var m = computeMath();
       return {
@@ -1006,7 +1042,8 @@
       window.U4PlanNav.init({
         planId: "murphy-door",
         headerEl: document.getElementById("u4hTopbar"),
-        onLangChange: function () { render(); if (window.U4LiveAi) window.U4LiveAi.refreshPrompts(); }
+        onLangChange: function () { render(); if (window.U4LiveAi) window.U4LiveAi.refreshPrompts(); },
+        onPlanData: function (d, m) { return window.U4PlanControl.applyLiveData(d, m); }
       });
       var bp = window.U4PlanNav.getBootParams ? window.U4PlanNav.getBootParams() : {};
       if (bp.step) applyMurphyView(bp);

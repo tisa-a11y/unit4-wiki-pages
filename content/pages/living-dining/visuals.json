@@ -1,19 +1,19 @@
 {
   "en": "Pictures",
   "es": "Imágenes",
-  "noteEn": "The panel sits in the upper-left moulding frame on the dining wall (D04).",
-  "noteEs": "El tablero queda en el marco de moldura superior izquierdo del muro del comedor (D04).",
+  "noteEn": "The Dining Subpanel sits in the upper-left moulding frame on the dining wall.",
+  "noteEs": "El Subtablero Comedor queda en el marco de moldura superior izquierdo del muro del comedor.",
   "items": [
     {
       "img": "./wiki-images/living-dining-d04-concept-en.jpg",
       "imgEs": "./wiki-images/living-dining-d04-concept-es.jpg",
       "href": "./wiki-images/living-dining-d04-concept-en.jpg",
       "hrefEs": "./wiki-images/living-dining-d04-concept-es.jpg",
-      "en": "Panel wall with mouldings",
-      "es": "Muro del tablero con molduras",
-      "ru": "Стена электрощитка D04 с настенными молдингами"
+      "en": "Dining Subpanel wall with mouldings",
+      "es": "Muro del Subtablero Comedor con molduras",
+      "ru": "Стена Щитка столовой с настенными молдингами"
     }
   ],
   "ru": "Изображения",
-  "noteRu": "Электрощиток располагается в верхней левой рамке молдинга на стене столовой (D04)."
+  "noteRu": "Щиток столовой располагается в верхней левой рамке молдинга на стене столовой."
 }

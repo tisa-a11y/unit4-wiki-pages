@@ -3,9 +3,9 @@
   "steps": [
     {
       "done": true,
-      "en": "Published Rev R9 Whole-Unit Electrical Master Sheets (E-01 to E-06) with 20-space Eaton Dining Subpanel on site",
-      "es": "Planos maestros eléctricos Rev R9 publicados (E-01 a E-06) con Subtablero Comedor Eaton de 20 espacios instalado en obra",
-      "ru": "Опубликованы мастер-листы электрики Rev R9 (E-01 – E-06), 20-модульный Щиток столовой Eaton на объекте"
+      "en": "Installed 20-space Eaton Dining Subpanel box on site and published Rev R9 circuit directory",
+      "es": "Instalado gabinete Subtablero Comedor Eaton de 20 espacios en obra y publicado directorio Rev R9",
+      "ru": "Установлен корпус 20-модульного Щитка столовой Eaton на объекте и опубликована схема Rev R9"
     },
     {
       "done": false,
@@ -15,15 +15,15 @@
     },
     {
       "done": false,
-      "en": "Verify bare-subfloor buildup (+t), South window centerline, Under-Sink 2-gang @ 14\" AFF, and Hood 1-gang @ 83\"–86\" AFF",
-      "es": "Verificar espesor de subpiso (+t), eje ventana Sur, caja doble bajo tarja a 14\" AFF y campana a 83\"–86\" AFF",
-      "ru": "Проверить толщину пола (+t), ось южного окна, двойную коробку мойки на 14\" AFF и коробку вытяжки на 83\"–86\" AFF"
+      "en": "Verify bare-subfloor buildup (+3/4\"), Kitchen #1–#9 wall-by-wall boxes and wire pulls, Under-Sink 2-gang @ 14\", and Hood @ 83\"–86\"",
+      "es": "Verificar espesor de subpiso (+3/4\"), cajas y cables #1–#9 en Cocina, caja doble bajo tarja a 14\" y campana a 83\"–86\"",
+      "ru": "Проверить толщину пола (+3/4\"), коробки и кабели кухни #1–#9, двойную коробку мойки на 14\" и вытяжку на 83\"–86\""
     },
     {
       "done": false,
-      "en": "Run 100% 12/2 Yellow for Bathroom #13 (7 devices incl. pre-tile Toilet leg before Tue Dec 1 tile) and Laundry #14 @ 38\" AFF",
-      "es": "Tender 100% 12/2 Amarillo en Baño #13 (7 puntos incl. ramal a inodoro antes del mar 1 dic) y Lavandería #14 a 38\" AFF",
-      "ru": "Проложить 100% кабель 12/2 для ванной #13 (7 точек, включая ветку унитаза до плитки 1 дек.) и прачечной #14 на 38\" AFF"
+      "en": "Run 100% Yellow 12/2 for Bathroom #13 via Attic JB-BATH (BFAN on V1 LOAD, East-pier BSW, pre-tile T1 leg) and Laundry #14 @ 38\"",
+      "es": "Tender 100% Amarillo 12/2 en Baño #13 vía JB-BATH (BFAN en V1 LOAD, BSW en mocheta Este, ramal T1) y Lavandería #14 a 38\"",
+      "ru": "Проложить 100% жёлтый 12/2 в ванной #13 через JB-BATH (BFAN на V1 LOAD, BSW на восточном простенке, ветка T1) и прачечной #14"
     },
     {
       "done": false,
@@ -33,7 +33,7 @@
     },
     {
       "done": false,
-      "en": "Coordinate NEXT HVAC Attic #15–#16 rough-in, install 10-year sealed-battery Smoke/CO alarms, and photograph open walls",
+      "en": "Coordinate NEXT HVAC Attic #15–#16 rough-in, wire Space #12 ceiling-dropped 14/3 120V interconnected Smoke/CO chain via 7th Attic J-Box JB-SMOKE-LT (K&T switches untouched), and photograph open walls",
       "es": "Coordinar circuito Ático #15–#16 con NEXT HVAC, instalar detectores Humo/CO de batería 10 años y fotografiar muros abiertos",
       "ru": "Согласовать линии чердака #15–#16 с NEXT HVAC, поставить 10-летние датчики дыма/CO и сфотографировать открытые стены"
     }

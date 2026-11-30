@@ -4,6 +4,7 @@
 Compile Unit 4 Crew Wiki (index.html) from src/template.html + content/*.
 100% Python 3.9+ stdlib compatible (AST JoinedStr == 0, zero PEP 604 unions, raw regexes).
 """
+import html as html_mod
 import json
 import os
 import re
@@ -188,6 +189,38 @@ T = read("src/template.html", ROOT)
 for u in sorted(set(re.findall(r'"(pages/[^"]+\.html)"', T)) - set(HTML)):
     errors.append("template uses " + u + " but content/" + u + " is missing")
 
+MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+MONTHS_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+MONTHS_RU = ["янв.", "февр.", "марта", "апр.", "мая", "июня", "июля", "авг.", "сент.", "окт.", "нояб.", "дек."]
+
+
+def compute_snap_info():
+    dates_map = load("data/document-dates.json") or {}
+    iso_dates = [str(v) for v in dates_map.values() if re.match(r"^\d{4}-\d{2}-\d{2}$", str(v))]
+    best_iso = max(iso_dates) if iso_dates else "2026-11-30"
+    parts = best_iso.split("-")
+    yr = int(parts[0])
+    mo = max(1, min(12, int(parts[1])))
+    dy = int(parts[2])
+    return {
+        "iso": best_iso,
+        "en": MONTHS_EN[mo - 1] + " " + str(dy) + ", " + str(yr),
+        "es": str(dy) + " " + MONTHS_ES[mo - 1] + " " + str(yr),
+        "ru": str(dy) + " " + MONTHS_RU[mo - 1] + " " + str(yr),
+        "stamp": "Build " + best_iso + " · r9-playbooks-r2",
+    }
+
+
+def load_sanitized_start_here():
+    raw = read("start-here.md") if exists("start-here.md") else "# START HERE — Unit 4 Remodel\n"
+    raw = raw.replace("D04", "Dining Subpanel").replace("w/ Alex hold removed", "w/ prior hold removed").replace("Alex", "crew")
+    raw = re.sub(r"\$\s*\d[\d,.]*", "[redacted]", raw)
+    return raw
+
+
+SNAP_INFO = compute_snap_info()
+START_HERE_MD = load_sanitized_start_here()
+
 
 def sub(m):
     kind, arg = m.group(1), m.group(3)
@@ -201,6 +234,18 @@ def sub(m):
         return js(load(arg))
     if kind == "JSONFILE":
         return js(load(arg, ROOT))
+    if kind == "START_HERE_COMMENT":
+        return START_HERE_MD.replace("--", "—")
+    if kind == "START_HERE_HTML":
+        return "<br>".join(html_mod.escape(line) for line in START_HERE_MD.splitlines())
+    if kind == "SNAP_EN":
+        return SNAP_INFO["en"]
+    if kind == "SNAP_ES":
+        return SNAP_INFO["es"]
+    if kind == "SNAP_RU":
+        return SNAP_INFO["ru"]
+    if kind == "BUILD_STAMP":
+        return SNAP_INFO["stamp"]
     if kind == "RAW":
         if not exists(arg):
             errors.append("missing file: " + arg)

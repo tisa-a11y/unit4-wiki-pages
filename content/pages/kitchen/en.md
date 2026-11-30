@@ -1,25 +1,34 @@
 # Kitchen
 
-**Open decision — November 23:** Tisa and John will review the original Savona extension, custom stainless cover, small cream ceiling box, or cream arch with exposed stainless hood and optional shelves. Exact gap remains unmeasured; no option is approved. [Decision and John’s review](https://app.todoist.com/app/task/6hvjQGhG62xHf437). The arch and tutorial are proposals only.
+<div class="u4-plan-launch-grid">
+  <a class="u4-plan-launch-card is-primary" href="#plan:kitchen-electrical">
+    <span class="u4-plan-launch-kicker">1. Walk-In Electrical Guide &middot; Circuits #1&ndash;#9</span>
+    <strong class="u4-plan-launch-title">Kitchen Electrical Plan (Wall-by-Wall Boxes &amp; Wire Pulls)</strong>
+    <span class="u4-plan-launch-desc">Complete East, South, West &amp; North walls in order with Yellow 12/2 vs. White 14/2, cut lengths &amp; ring depths right on every wire.</span>
+    <span class="u4-plan-launch-cta">Open Kitchen Electrical Plan &rarr;</span>
+  </a>
+  <a class="u4-plan-launch-card" href="#plan:kitchen-floor-plan">
+    <span class="u4-plan-launch-kicker">2. Cabinet &amp; Room Layout Guide</span>
+    <strong class="u4-plan-launch-title">Kitchen Floor Plan &amp; Cabinet Schedule</strong>
+    <span class="u4-plan-launch-desc">147&quot; &times; 126-1/4&quot; L-layout, 36&quot; SE corner, 24&quot; finished-front dishwasher bay, 30&quot; sink &amp; 4 coupled wall elevations.</span>
+    <span class="u4-plan-launch-cta">Open Kitchen Floor Plan &rarr;</span>
+  </a>
+  <a class="u4-plan-launch-card" href="#plan:kitchen-west-ks4">
+    <span class="u4-plan-launch-kicker">3. West Wall Mockup Guide</span>
+    <strong class="u4-plan-launch-title">West Range &amp; Hood Wall Plan</strong>
+    <span class="u4-plan-launch-desc">5-step guide for 30&quot; Viking gas range, 1&quot; island trim, flush Zephyr hood box (83&quot;&ndash;86&quot; AFF) &amp; tile-to-drywall seam.</span>
+    <span class="u4-plan-launch-cta">Open Range &amp; Hood Wall Plan &rarr;</span>
+  </a>
+</div>
 
 ## Concept
-L-shaped kitchen with dark green lower cabinets, brass hardware and light counters. Tile runs to the ceiling behind the range, with no upper cabinets beside the hood.
+L-shaped 147" × 126-1/4" kitchen with dark green lower cabinets, brass hardware, and light countertops. Tile runs to the 121-1/2" ceiling behind the 30" Viking range, with no upper cabinets beside the Zephyr hood.
 
-## Interactive Plans &amp; Wall Runs
-- **Whole-kitchen floor plan &amp; electrical:** Open the [Interactive Full Kitchen Floor Plan &amp; Cabinet Schedule](./plans/kitchen-floor-plan/index.html) or the [Interactive Kitchen Electrical &amp; Dining Subpanel Plan](./plans/kitchen-electrical/index.html) to verify L-shape stations, 6" vs. 12" passage checks, Dining Subpanel circuits, and all four walls together.
-- **Room:** 147" × 126" (East 126-1/4"). Ceiling 121-1/2".
-- **West wall:** range and hood. See [Oven / Range Run](#kitchen-oven-range) or open the [Interactive Range &amp; Hood Wall Plan](./plans/kitchen-west-ks4/index.html).
-- **Dishwasher (Nov 22 update):** Changed from panel-ready to **finished-front** (new or used; model unselected, no purchase yet). Keep 24" bay planning and exclude dishwasher door panel from cabinet quotes.
-- **Today — Tuesday, Nov 24 (3:00–5:00 p.m.):** NEXT HVAC planning walkthrough rescheduled to today with Serge, John, and Tisa (confirm outside-Door-4 hatch location, route, and Dining Subpanel feed before any cutting).
-- **Crew availability this week:** Bathroom wall tile hold is lifted — assigned to Ervin & Joel returning Tuesday, Dec 1 (after window & 1×6 casing). Ervin and Joel are resting and recovering this week.
-- **Drywall delivery rescheduled to Monday, Nov 30:** Held until Ervin and Joel are back to carry it. No receiving commitment this week; close no walls.
-- **John's carry-over & Wednesday, Nov 25:** John finishes remaining bathroom window casing and tile-planning prep (carried over from Monday), then starts eligible electrical work; kitchen full-L / Dining Subpanel reconciliation and non-kitchen no-wire-before-inspection holds remain active.
-- **Kitchen procurement & hood review:** Tisa and John review the 4 hood cover options; John gets Brett’s cabinet quote and coordinates finishes at Daltile; dishwasher is now finished-front (new or used, 24" bay, no door panel).
+## Layout, Electrical & Procurement Status
+- **Wall-by-Wall Electrical Rough-In (#1–#9):** Follow the [Kitchen Electrical Plan](#plan:kitchen-electrical) after full-L floor mockup photos reconcile. Keep zero screws in the East subpanel back zone (13"–27-1/2" N, 53"–77" AFF) and keep the 48"–72" W dishwasher bay empty (wire #5 and #6 inside the 30" sink base at 14" AFF).
+- **West Range & Hood Enclosure Review:** Tisa and John will choose 1 of 4 Zephyr hood ceiling-cover options (Savona extension, custom stainless cover, small cream ceiling box, or curved cream arch) after measuring the raised ceiling gap; no option is approved yet.
+- **Cabinets, Finished-Front Dishwasher & Window:** Collect Brett's factory-finished cabinet quote (excluding a dishwasher door panel for the 24" finished-front dishwasher), coordinate counter/tile at Daltile, and keep kitchen window casing separate as a non-blocker.
+- **Drywall & Appliance Deliveries:** Lowe's moved the 43 half-inch drywall sheets to Monday, Dec 7 (11:00 a.m.–3:00 p.m. PT, curbside — staging only, close no walls). Haier 28" fridge delivers Monday, Dec 14 (10:00 a.m.–2:00 p.m. PT).
 
-## Do not do yet
-- Do not set the sink cabinet.
-- Do not close the panel wall.
-- Do not order cabinets or countertops.
-
-## Window work
-Kitchen window casing is set aside as a non-blocker; John’s specialized kitchen sill remains separate, with no new date.
+## Active Holds Before Closing
+- **Hold Sink Cabinet, Panel Wall & Orders:** Do not set the sink base cabinet, close the Dining Subpanel wall, or place cabinet/countertop orders until mockup photos and Tisa's approvals clear.

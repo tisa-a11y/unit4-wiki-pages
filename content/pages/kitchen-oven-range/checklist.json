@@ -3,20 +3,20 @@
   "steps": [
     {
       "done": true,
-      "en": "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John (Nov 22 field report; earlier 9\" chimney gap retired as historical)",
-      "es": "Campana Zephyr Savona ZSA-E30AS y estufa Viking VGCC5304BSS en obra; refuerzo inicial en muro Oeste instalado y campana completa presentada, asegurada y subida temporalmente por John (reporte 22 nov; brecha anterior de 9\" descartada como histórica)",
+      "en": "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West hood blocking installed and hood temporarily mock-hung and raised (earlier 9\" gap retired)",
+      "es": "Campana Zephyr ZSA-E30AS y estufa Viking VGCC5304BSS en obra; refuerzo Oeste instalado y campana asegurada y subida temporalmente (brecha anterior de 9\" descartada)",
       "ru": "Вытяжка Zephyr Savona ZSA-E30AS и плита Viking VGCC5304BSS на объекте; начальные закладные западной стены установлены, вытяжка временно навешена, закреплена и поднята Джоном (отчёт 22 нояб.; старый зазор 9\" снят)"
     },
     {
       "done": false,
-      "en": "Verify raised mock-hang datums & missing gap photo: measure & photograph current assembled-cover-to-finished-ceiling gap (unknown after raising whole hood), actual hood-bottom-to-subfloor height + floor buildup t (H_subfloor = H_AFF + t vs. Viking 66\"–72\" AFF; verbal ~74\" subfloor recall unverified), flush 1-gang HD-1 (~83\"–86\" AFF), and dedicated 6\" rigid duct diameter",
-      "es": "Verificar alturas de la campana subida y foto faltante: medir y fotografiar brecha actual de cubredueto armado a plafón terminado (desconocida tras subir la campana), altura real a subpiso + espesor de piso t (H_subpiso = H_NPT + t vs. Viking 66\"–72\" NPT; ~74\" verbal no verificado), caja HD-1 (~83\"–86\" NPT) y ducto rígido dedicado de 6\"",
+      "en": "Measure & photograph raised ceiling gap, hood-to-subfloor height + floor buildup t (vs. Viking 66\"–72\" AFF), flush HD-1 box (~83\"–86\" AFF) & dedicated 6\" rigid duct",
+      "es": "Medir y fotografiar brecha actual a plafón, altura real a subpiso + espesor t (vs. Viking 66\"–72\" NPT), caja HD-1 (~83\"–86\" NPT) y ducto rígido de 6\"",
       "ru": "Проверить отметки поднятой примерки и недостающее фото зазора: замерить и сфотографировать текущий зазор от собранного кожуха до чистового потолка, фактическую высоту низа зонта от чернового пола + толщину пола t (H_черн = H_чист + t против нормы Viking 66\"–72\" от чистового пола; устные ~74\" не проверены), одинарную коробку HD-1 (~83\"–86\" от чистового пола) и выделенный жёсткий канал 6\""
     },
     {
       "done": false,
-      "en": "Select 1 of 4 chimney / ceiling-gap options (open decision): compare Z1C-00SA extension, custom removable stainless cover, small cream ceiling box, or cream curved arch with exposed stainless hood; hold final HD-1 hardwire, 6\" duct tie-in, and wall close-in until verified and approved",
-      "es": "Elegir 1 de 4 opciones de chimenea / llegada a plafón (decisión abierta): extensión Z1C-00SA, funda inox removible a medida, cajillo crema pequeño o arco curvo crema con campana expuesta; mantener en pausa conexión final HD-1, ducto de 6\" y cierre de muro",
+      "en": "Select 1 of 4 chimney cover options (Z1C-00SA extension, custom stainless, small cream box, or cream arch); hold HD-1 hardwire, 6\" duct tie-in & wall close-in",
+      "es": "Elegir 1 de 4 cubiertas de chimenea (extensión Z1C-00SA, funda inox, cajillo crema o arco curvo); pausar conexión HD-1, ducto de 6\" y cierre de muro",
       "ru": "Выбрать 1 из 4 вариантов короба / примыкания к потолку (открытое решение): сравнить штатный удлинитель Z1C-00SA, съёмный кожух из нержавейки на заказ, малый кремовый потолочный короб или кремовую арку с открытой стальной вытяжкой; держать на паузе чистовое подключение HD-1, врезку воздуховода 6\" и зашивку стены до проверки и утверждения"
     },
     {

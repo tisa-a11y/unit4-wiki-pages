@@ -56,9 +56,12 @@ ALL_PLAN_IDS = [
     "kitchen-west-ks4",
     "kitchen-floor-plan",
     "kitchen-electrical",
+    "whole-unit-electrical",
     "attic-hatch",
     "hvac-layout",
     "murphy-door",
+    "bathroom-wainscot",
+    "bathroom-electrical",
     "bathroom-tile",
 ]
 
@@ -1013,9 +1016,8 @@ async def run_suite(args: argparse.Namespace) -> Dict[str, Any]:
                             fail("gate_10_text_es_parity_print", f"[{lang}] #attic-access checklist invalid (count={len(ck_items)}): {ck_items}")
                     if vp_name == "desktop" and key == "bathroom":
                         tags = await page.evaluate("() => Array.from(document.querySelectorAll('#sec-renders .u4-gal-tag')).map(el => el.innerText.trim().toUpperCase())")
-                        want_tag = "RETIRADO" if lang == "es" else "RETIRED"
-                        if want_tag not in tags or "DEFERRED" in tags or "POSPUESTA" in tags:
-                            fail("gate_10_text_es_parity_print", f"[{lang}] #bathroom render badges expected '{want_tag}', got {tags}")
+                        if len(tags) != 3 or any(t != "RENDER" for t in tags) or "DEFERRED" in tags or "POSPUESTA" in tags:
+                            fail("gate_10_text_es_parity_print", f"[{lang}] #bathroom render badges expected 3 locked RENDER tags, got {tags}")
 
                     # Gate 6: Contrast & ARIA on key pages in Light & Dark
                     if vp_name == "desktop":
@@ -1146,11 +1148,11 @@ async def run_suite(args: argparse.Namespace) -> Dict[str, Any]:
                             await editorial_audit(p13, label + "&" + sub_attribute + "=" + value, lang)
             for guide in sorted(ROOT.glob("wiki-docs/**/*.html")):
                 relative = guide.relative_to(ROOT).as_posix()
-                fixed_lang = re.search(r"_(EN|ES)\.html$", guide.name, re.I)
+                fixed_lang = re.search(r"_(EN|ES|RU)\.html$", guide.name, re.I)
                 if fixed_lang and fixed_lang.group(1).lower() != lang:
                     continue
                 await p13.goto(f"{base_url}/{relative}?lang={lang}&theme=light", wait_until="domcontentloaded")
-                await p13.wait_for_timeout(150)
+                await p13.wait_for_timeout(350)
                 actual_lang = (await p13.locator("html").get_attribute("lang") or "unknown").split("-")[0]
                 if actual_lang != lang:
                     fail("gate_10_text_es_parity_print", relative + ": requested " + lang + " but rendered " + actual_lang)

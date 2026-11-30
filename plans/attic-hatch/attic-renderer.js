@@ -289,8 +289,8 @@
       ],
       btn_apply_local: 'Apply Live Preview',
       btn_save_tailnet: 'Save Live to Tailnet',
-      btn_export_json: 'Download JSON',
-      save_hint_off: 'Off-tailnet Read-Only / Local Export mode: live edits update preview & local exports only. Connect to Tisa\'s Tailscale network to save live overrides.',
+      btn_export_json: 'Export Local Backup',
+      save_hint_off: 'Local Preview Read-Only / Local Export mode: live edits update preview & local exports only. Connect to Tisa\'s Tailscale network to save live overrides.',
       save_hint_on: 'Connected to Tailnet persistence (:8444). Saves apply immediately with revision stamp + EOD review log.',
       trim_title: 'Existing Original Trim Baseline (Keep Separate From Hatch Trim)',
       trim_badge: 'Edwardian Original',
@@ -1535,7 +1535,7 @@
     }
     return es
       ? 'Fuera de Tailnet: conéctate a Tailscale de Tisa para consultar al Agente Unidad 4 en vivo (:8791), o guarda el comentario en tu exportación local.'
-      : 'Off-tailnet: connect to Tisa\'s Tailscale network to query the live Unit 4 Agent (:8791), or keep this note in your local export.';
+      : 'Local Preview: connect to Tisa\'s Tailscale network to query the live Unit 4 Agent (:8791), or keep this note in your local export.';
   }
 
   async function sendPinToAgent(idx) {

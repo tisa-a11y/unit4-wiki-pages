@@ -1,11 +1,12 @@
 # Heating, Attic Access & Subpanel
 
 ## Concept
-The attic furnace needs a permanent Door 4 hatch, service walkway and sidewall exhaust. NEXT handles heating and the exterior feeder; our crew handles attic carpentry, service electrical and finish repairs.
+The attic furnace needs a permanent Door 4 hatch, service walkway and sidewall exhaust (NEXT handles heating and the exterior feeder; our crew handles carpentry, electrical and patching). Hold pre-walkthrough cuts: do not cut ceilings, cut the flat roof, or pull subpanel wire yet.
 
-> **Planning visit: reschedule requested.** The original slot was Monday, Nov. 23, 2–4 p.m. PT. NEXT has not confirmed cancellation or a replacement time.
+## Scope & Interactive Plans
+> **Planning visit: reschedule requested.** NEXT has not confirmed a replacement walkthrough time yet.
 >
-> The next visit with Serge and Alex is to plan attic access and check how the heating and electrical work will fit. It is not an inspection or installation — do not cut ceilings, cut the flat roof, or pull subpanel wire yet.
+> The next visit with Serge and Alex is to plan attic access and check how the heating and electrical work will fit. It is not an inspection or installation — hold ceiling cuts, flat-roof cuts, and subpanel wire pulls until sign-off.
 
 <div class="u4-plan-launch-grid">
   <a class="u4-plan-launch-card is-primary" href="#plan:hvac-layout">

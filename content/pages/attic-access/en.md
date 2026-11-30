@@ -3,7 +3,8 @@
 ## Concept
 The permanent attic hatch belongs outside Front Door 4 on the unconditioned landing, with a 24"×36" finished clear opening. Keep ceiling cuts on hold until the fire rating, joists and equipment route are verified.
 
-> **Planning visit: reschedule requested — hold all ceiling cuts:** The original NEXT walkthrough slot was Monday, Nov. 23, 2–4 p.m. PT (NEXT has not confirmed cancellation or a replacement time).
+## Carpentry Rules & Interactive Plans
+> **Planning visit: reschedule requested — hold all ceiling cuts:** NEXT has not confirmed a replacement walkthrough time yet.
 >
 > The selected permanent spot is the **unconditioned common stair landing outside Front Door 4** (`24" × 36"` finished clear — no lid batts or insulation dam required). Photograph the markout during the planning visit with Serge and Alex — **do not cut the ceiling yet**.
 

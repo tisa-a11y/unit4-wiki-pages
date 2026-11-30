@@ -1,809 +1,605 @@
-/* ============================================================================
-   Unit 4 Bathroom — Complete Actionable + Concept 5-Tab Master Plan (Rev R4)
-   EN | ES | RU · Light/Dark · 1440px & 390px · Zero $ · Zero D04 · Zero Alex
-   Strict Data-Driven Render from ./bathroom-plan-data.json
-   ============================================================================ */
 (function () {
   "use strict";
 
-  var IMG_BASE = "../../wiki-images/bathroom-r4/";
-  var PDF_EN = "../../wiki-pdfs/2026-11-29_U4_Bathroom_Master-Plan_RevR4_EN.pdf";
-  var PDF_ES = "../../wiki-pdfs/2026-11-29_U4_Bathroom_Master-Plan_RevR4_ES.pdf";
+  /* ═══════════════════════════════════════════════════════════════════════════
+   * UNIT 4 — BATHROOM TILE & NICHES PLAN (Focused 5-Step Section-by-Section Guide)
+   * Hydrates live from U4PlanNav.loadPlanTruth("bathroom-tile") -> bathroom-plan-data.json.
+   * 1 Step = 1 Physical Section / 1 Wall at a Time:
+   *   Step 1: Floor Grout (#93 Warm Gray), 3"x12" Base & Pre-Tile Gate
+   *   Step 2: Wet Saw — 2x 24"x48" Porcelain Niche Slab Cuts & 4-Step Build
+   *   Step 3: Face North Tub Back Wall (69-5/16" · 2-5/8" Start -> 93-1/4" · Run A)
+   *   Step 4: Face East Valve Wet Wall (35" Stop · Runs B & C + C1 Corners)
+   *   Step 5: Face West Window Wet Wall (35" Stop to 43" Sill · Run D + #77 Frost)
+   * Zero crew names, zero shift dates, zero prices, zero Master-Plan lumping.
+   * ═══════════════════════════════════════════════════════════════════════════ */
 
-  var TABS = [
-    { id: "steps", en: "1. Build Sequence", es: "1. Secuencia", ru: "1. Этапы" },
-    { id: "materials", en: "2. Materials & SKUs", es: "2. Materiales", ru: "2. Материалы" },
-    { id: "wainscot", en: "3. Wainscot & Cuts", es: "3. Lambrín y Cortes", ru: "3. Панели и раскрой" },
-    { id: "tile", en: "4. Tile & Site Photos", es: "4. Azulejo y Fotos", ru: "4. Плитка и фото" },
-    { id: "plan", en: "5. Plan, #13 & PDFs", es: "5. Plano, #13 y PDFs", ru: "5. План, #13 и PDF" }
-  ];
-
-  var CAT_LABELS = {
-    all: { en: "All Categories", es: "Todas", ru: "Все категории" },
-    tile_and_setting: { en: "Tile & Setting", es: "Azulejo y Adhesivo", ru: "Плитка и клей" },
-    wainscot_and_trim_18_stick: { en: "Wainscot & Trim", es: "Lambrín y Molduras", ru: "Панели и наличники" },
-    electrical_circuit_13: { en: "Electrical #13", es: "Eléctrico #13", ru: "Электрика #13" },
-    plumbing_and_fixtures: { en: "Plumbing & Fixtures", es: "Plomería y Muebles", ru: "Сантехника" },
-    framing_door_window_blocking: { en: "Framing & Blocking", es: "Estructura y Refuerzos", ru: "Каркас и закладные" },
-    returns_and_holds: { en: "Returns & Holds", es: "Devoluciones y Pausas", ru: "Возвраты и паузы" }
-  };
-
-  var STATUS_LABELS = {
-    all: { en: "All Statuses", es: "Todos", ru: "Все статусы" },
-    on_site: { en: "On Site", es: "En Obra", ru: "На объекте" },
-    verify_stock: { en: "Verify Stock", es: "Verificar Stock", ru: "Проверить остаток" },
-    to_buy: { en: "To Buy", es: "Por Comprar", ru: "Купить" },
-    return_pending: { en: "Return Now", es: "Devolver", ru: "Вернуть" }
-  };
+  var UI_KEY = "u4_ui_btile_v2";
 
   var state = {
     lang: "en",
-    step: "steps",
-    bomStatus: "all",
-    bomCategory: "all",
-    combo: "A",
-    selectedDevice: "BFAN",
+    view: "steps",
+    stepIdx: 0,
+    showAll: false,
+    huddle: false,
+    checked: {},
     data: null,
-    lastScaleInfo: { scaleX: 6, scaleY: 6, ratio: 1 }
+    liveRev: "rev-20261130-bath-tile-r4",
+    liveSource: "seed"
   };
 
   function normLang(raw) {
-    var s = String(raw || "").trim().toLowerCase();
-    if (s === "ru" || s.indexOf("ru-") === 0) return "ru";
-    if (s === "es" || s.indexOf("es-") === 0) return "es";
+    var s = String(raw || "").toLowerCase();
+    if (s.indexOf("ru") === 0) return "ru";
+    if (s.indexOf("es") === 0) return "es";
     return "en";
   }
 
-  function pick(en, es, ru) {
-    if (state.lang === "ru") return ru != null ? ru : en;
-    if (state.lang === "es") return es != null ? es : en;
+  function t(en, es, ru) {
+    if (state.lang === "es") return es || en;
+    if (state.lang === "ru") return ru || en;
     return en;
   }
 
-  function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  function cleanUiText(s) {
-    var out = String(s == null ? "" : s);
-    out = out.replace(/\b6[A-Za-z0-9]{15}\b/g, "");
-    out = out.replace(/\bREQ-\d{8}-\d+\b/g, "");
-    out = out.replace(/\(\s*[,;\s]*\)/g, "");
-    out = out.replace(/\bx_elev\s*=\s*/gi, "Elev. ");
-    out = out.replace(/\by_plan\s*=\s*/gi, "Plan Y ");
-    out = out.replace(/\b([A-Za-z])\s*=\s*([0-9])/g, "$1 $2");
-    out = out.replace(/\bD04\b/g, "Dining Subpanel");
-    out = out.replace(/\bAlex\b/gi, "Ervin & Joel");
-    out = out.replace(/\$/g, "");
-    out = out.replace(/\b[a-z]{2,}_[a-z0-9_]{3,}\b/g, function (m) {
-      return m.replace(/_/g, " ");
-    });
-    out = out.replace(/\s{2,}/g, " ").trim();
-    return out;
-  }
-
-  function clampWords(s, maxWords) {
-    var cleaned = cleanUiText(s);
-    var words = cleaned.split(/\s+/).filter(Boolean);
-    if (words.length <= maxWords) return cleaned;
-    return words.slice(0, maxWords).join(" ").replace(/[,;:\-]+$/, "") + ".";
-  }
-
-  function locField(obj, base) {
-    if (!obj) return "";
-    var v = obj[base + "_" + state.lang];
-    if (v == null || v === "") v = obj[base + "_en"];
-    return cleanUiText(v || "");
-  }
-
-  function statusClass(st) {
-    if (st === "on_site") return "is-ok";
-    if (st === "verify_stock") return "is-warn";
-    if (st === "return_pending") return "is-alert";
-    return "is-info";
-  }
-
-  function statusLabel(st) {
-    var row = STATUS_LABELS[st] || { en: cleanUiText(st), es: cleanUiText(st), ru: cleanUiText(st) };
-    return pick(row.en, row.es, row.ru);
-  }
-
-  function catLabel(cat) {
-    var row = CAT_LABELS[cat] || { en: cleanUiText(cat), es: cleanUiText(cat), ru: cleanUiText(cat) };
-    return pick(row.en, row.es, row.ru);
-  }
-
-  function readHashStep() {
-    var h = String(window.location.hash || "").replace(/^#/, "");
-    var cand = "";
-    if (h) {
-      var m = h.match(/(?:^|&)step=([a-z0-9_-]+)/i);
-      cand = m ? m[1].toLowerCase() : h.toLowerCase();
+  function bi(en, es, ru) {
+    if (state.huddle) {
+      return esc(en) + '<div style="margin-top:4px;padding-top:4px;border-top:1px dashed rgba(100,116,139,0.28);color:#0f766e;font-size:0.93em;"><strong>ES:</strong> ' + esc(es || en) + '</div>';
     }
-    if (!cand) {
-      try {
-        var p = new URLSearchParams(window.location.search || "");
-        cand = String(p.get("step") || "").trim().toLowerCase();
-      } catch (_) {}
-    }
-    for (var i = 0; i < TABS.length; i++) {
-      if (TABS[i].id === cand) return cand;
-    }
-    return null;
+    return esc(t(en, es, ru));
   }
 
-  function setStep(nextId, updateHash) {
-    var valid = false;
-    for (var i = 0; i < TABS.length; i++) {
-      if (TABS[i].id === nextId) { valid = true; break; }
-    }
-    state.step = valid ? nextId : "steps";
-    if (updateHash !== false) {
-      try { window.history.replaceState(null, "", "#step=" + state.step); } catch (_) {}
-    }
-    renderAll();
+  function saveProgress() {
+    try {
+      window.localStorage.setItem(UI_KEY, JSON.stringify({ stepIdx: state.stepIdx, checked: state.checked }));
+    } catch (_) {}
   }
 
-  function renderHoldStrip() {
-    var el = document.getElementById("u4hHoldStrip");
-    if (!el) return;
-    el.className = "u4h-hold-strip is-danger";
-    el.innerHTML =
-      "<strong>" + esc(pick(
-        "ACTIVE FIELD HOLDS:",
-        "PAUSAS ACTIVAS EN OBRA:",
-        "АКТИВНЫЕ СТОП-УСЛОВИЯ:"
-      )) + "</strong> " +
-      esc(pick(
-        "Replace window + 1×6 pine casing BEFORE Ervin & Joel (returning Tue Dec 1) set wall tile. Complete 3 tape checks before sawing 18 wainscot sticks.",
-        "Reemplazar ventana + chambrana pino 1×6 ANTES de que Ervin y Joel (regresan martes 1 dic) coloquen azulejo. Hacer 3 revisiones de cinta antes de cortar 18 tiras.",
-        "Заменить окно и наличник 1×6 ДО укладки плитки (Эрвин и Джоэл возвращаются во вт 1 дек). Провести 3 замера до распила 18 реек."
-      ));
-  }
-
-  function renderTabBar() {
-    var html = '<nav class="u4h-steps" role="tablist" aria-label="' + esc(pick("Plan sections", "Secciones del plano", "Разделы плана")) + '">';
-    for (var i = 0; i < TABS.length; i++) {
-      var t = TABS[i];
-      var active = t.id === state.step;
-      html += '<button type="button" role="tab" class="u4h-step-btn' + (active ? " is-active" : "") + '" data-step="' + t.id + '" aria-selected="' + (active ? "true" : "false") + '">' +
-        esc(pick(t.en, t.es, t.ru)) + "</button>";
-    }
-    html += "</nav>";
-    return html;
-  }
-
-  function renderPdfBar() {
-    return (
-      '<div class="u4b-pdf-bar">' +
-        '<div><strong>' + esc(pick("Official 6-Sheet Master Plan PDF (Rev R4 · B-01 to B-06)", "PDF Maestro Oficial de 6 Hojas (Rev R4 · B-01 a B-06)", "Официальный мастер-PDF 6 листов (Ред. R4 · B-01–B-06)")) + '</strong>' +
-        '<span> — ' + esc(pick("Print-ready shop drawings and schedules", "Planos y listas listos para obra", "Рабочие чертежи и ведомости для печати")) + '</span></div>' +
-        '<div class="u4b-pdf-actions">' +
-          '<a class="u4h-mini-btn primary" href="' + PDF_EN + '" target="_blank" rel="noopener">' + esc(pick("Open EN PDF", "Abrir PDF EN", "Открыть EN PDF")) + '</a>' +
-          '<a class="u4h-mini-btn" href="' + PDF_ES + '" target="_blank" rel="noopener">' + esc(pick("Open ES PDF", "Abrir PDF ES", "Открыть ES PDF")) + '</a>' +
-        '</div>' +
-      '</div>'
-    );
-  }
-
-  /* ========================== TAB 1: BUILD SEQUENCE ========================== */
-  function renderStepsTab() {
-    var d = state.data;
-    var kpis = d.key_fact_cards || [];
-    var holds = d.active_holds || [];
-    var phases = d.steps_8_phase || [];
-
-    var html = '<section class="u4h-card">';
-    html += '<div class="u4h-card-head"><div>' +
-      '<h1 class="u4h-title">' + esc(pick("Bathroom Master Plan — 8-Phase Build Sequence (Rev R4)", "Plan Maestro del Baño — Secuencia de 8 Fases (Rev R4)", "Мастер-план ванной — 8 этапов монтажа (Ред. R4)")) + '</h1>' +
-      '<p class="u4h-sub">' + esc(pick("Follow phases P1 through P8 in order. Hold every photo gate before closing walls.", "Sigue las fases P1 a P8 en orden. Completa cada foto de verificación antes de cerrar muros.", "Выполняйте этапы P1–P8 по порядку. Фиксируйте фото до закрытия стен.")) + '</p>' +
-    '</div></div>';
-
-    html += '<div class="u4b-hero-card u4-zoom-wrap">' +
-      '<img src="' + IMG_BASE + '2026-11-29_Unit4-Bathroom-RevR4-4Stage-Construction-Sequence.jpg" alt="' + esc(pick("4-Stage Bathroom Construction Sequence Diagram", "Diagrama de Secuencia Constructiva de 4 Etapas", "Схема 4 этапов ремонта ванной")) + '" loading="eager">' +
-      '<div class="u4b-hero-cap">' + esc(pick("Visual construction sequence: framing & blocking, wet-zone tile, 3-bay wainscot trim, and final fixtures.", "Secuencia visual: estructura y refuerzos, azulejo en zona húmeda, lambrín de 3 paneles y muebles finales.", "Визуальная последовательность: каркас, плитка мокрой зоны, 3-секционные панели и чистовая установка.")) + '</div>' +
-    '</div>';
-
-    if (kpis.length) {
-      html += '<div class="u4h-kpi-grid">';
-      for (var k = 0; k < kpis.length; k++) {
-        var card = kpis[k][state.lang] || kpis[k].en || {};
-        html += '<div class="u4h-kpi">' +
-          '<div class="u4h-kpi-lbl">' + esc(cleanUiText(card.label || "")) + '</div>' +
-          '<div class="u4h-kpi-val is-info">' + esc(cleanUiText(card.value || "")) + '</div>' +
-          '<div class="u4h-kpi-sub">' + esc(clampWords(card.sub || "", 24)) + '</div>' +
-        '</div>';
+  function loadProgress() {
+    try {
+      var p = JSON.parse(window.localStorage.getItem(UI_KEY) || "null");
+      if (p && typeof p === "object") {
+        if (typeof p.stepIdx === "number" && p.stepIdx >= 0 && p.stepIdx <= 4) state.stepIdx = p.stepIdx;
+        if (p.checked && typeof p.checked === "object") state.checked = p.checked;
       }
-      html += '</div>';
-    }
-
-    if (holds.length) {
-      html += '<div class="u4b-section-div"><h2 class="u4h-title">' + esc(pick("Active Pre-Cut & Tile Holds", "Pausas Activas Antes de Cortar o Pegar", "Активные стоп-условия")) + '</h2></div>';
-      for (var h = 0; h < holds.length; h++) {
-        var htxt = holds[h][state.lang] || holds[h].en || "";
-        html += '<div class="u4h-info-box" style="margin-bottom:8px;">' +
-          '<p style="margin:0;">' + esc(clampWords(htxt, 40)) + '</p>' +
-        '</div>';
-      }
-    }
-
-    html += '<div class="u4b-section-div"><h2 class="u4h-title">' + esc(pick("Phases P1 to P8 (Field Checklist)", "Fases P1 a P8 (Lista de Campo)", "Этапы P1–P8 (Чек-лист работ)")) + '</h2></div>';
-    for (var p = 0; p < phases.length; p++) {
-      var ph = phases[p];
-      var stepsArr = ph["steps_" + state.lang] || ph.steps_en || [];
-      html += '<article class="u4b-phase-card">' +
-        '<div class="u4b-phase-hdr">' +
-          '<h3 class="u4b-phase-title">P' + esc(ph.phase) + ' · ' + esc(locField(ph, "title")) + '</h3>' +
-          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-            '<span class="u4b-pill-badge is-info">' + esc(cleanUiText(ph.owner || "")) + '</span>' +
-            (ph.active_blocker ? '<span class="u4b-pill-badge is-alert">' + esc(pick("HOLD GATE", "PAUSA ACTIVA", "СТОП-ЭТАП")) + '</span>' : '') +
-            (ph.verification_photo_gate ? '<span class="u4b-pill-badge is-warn">' + esc(pick("Photo Gate", "Foto Requerida", "Фото-контроль")) + '</span>' : '') +
-          '</div>' +
-        '</div>' +
-        '<ul class="u4h-info-list">';
-      for (var s = 0; s < stepsArr.length; s++) {
-        html += '<li>' + esc(clampWords(stepsArr[s], 28)) + '</li>';
-      }
-      html += '</ul></article>';
-    }
-
-    html += '</section>';
-    return html;
+    } catch (_) {}
   }
 
-  /* ========================== TAB 2: MATERIALS & SKUS ========================== */
-  function renderMaterialsTab() {
-    var bom = state.data.materials_bom || [];
-    var statuses = ["all", "on_site", "verify_stock", "to_buy", "return_pending"];
-    var cats = [
-      "all",
-      "tile_and_setting",
-      "wainscot_and_trim_18_stick",
-      "electrical_circuit_13",
-      "plumbing_and_fixtures",
-      "framing_door_window_blocking",
-      "returns_and_holds"
+  function applyLiveBathroomData(data, meta, truth) {
+    if (!data || typeof data !== "object") return false;
+    state.liveRev = String((meta && meta.baseRev) || data.revision || data.base_rev || state.liveRev);
+    state.liveSource = String((truth && truth.source) || (meta && meta.source) || "live");
+    if (data.materials_bom || data.tile_and_wainscot_specs || data.room_geometry) {
+      state.data = data;
+    } else if (state.data && typeof state.data === "object") {
+      if (data.pins) state.data.pins = data.pins;
+      if (data.field_overrides) state.data.field_overrides = data.field_overrides;
+    } else {
+      state.data = data;
+    }
+    render();
+    return true;
+  }
+
+  function getSteps() {
+    return [
+      {
+        num: 1,
+        pillEn: "1. Floor & Prep",
+        pillEs: "1. Piso y Prep",
+        pillRu: "1. Пол и база",
+        badgeEn: "Step 1 of 5 · Floor Grout (#93 Warm Gray), 3\"×12\" Base & Pre-Tile Gate",
+        badgeEs: "Paso 1 de 5 · Boquilla de Piso (#93 Warm Gray), Zoclo 3\"×12\" y Filtro Previo",
+        badgeRu: "Шаг 1 из 5 · Затирка пола (#93 Warm Gray), плинтус 3\"×12\" и проверка",
+        titleEn: "Verify Window/Waterproofing Gate, Grout 12\"×24\" Floor & Protect w/ Ram Board",
+        titleEs: "Verifica Ventana e Impermeabilización, Emboquilla Piso 12\"×24\" y Cubre con Ram Board",
+        titleRu: "Проверьте окно и гидроизоляцию, затрите пол 12\"×24\" и укройте картоном",
+        svgFn: buildStep1FloorSvg,
+        whereEn: "Work across the laid 72-1/8\" × 82-1/8\" Calacatta Gem 12\"×24\" matte porcelain floor (South entry threshold = finish exit).",
+        whereEs: "Trabaja sobre el piso colocado de porcelanato mate Calacatta Gem 12\"×24\" (72-1/8\" × 82-1/8\") saliendo hacia la puerta Sur.",
+        whereRu: "Работайте по уложенному матовому керамограниту Calacatta Gem 12\"×24\" по направлению к южной двери.",
+        grab: [
+          t("Grout: MAPEI Ultracolor Plus FA #93 Warm Gray (#672472) for FLOOR ONLY + 18 pcs 3\"×12\" porcelain bullnose base (dry walls)", "Boquilla: MAPEI Ultracolor Plus FA #93 Warm Gray (#672472) SOLO PARA PISO + 18 pzas zoclo boleado 3\"×12\"", "Затирка: MAPEI #93 Warm Gray (#672472) ТОЛЬКО ДЛЯ ПОЛА + 18 шт. плинтуса 3\"×12\""),
+          t("Wall tile stock check: AO 0025 Ice White 3\"×6\" (5 boxes / 500 pcs) + 46 pcs 2\"×6\" glossy bullnose (41–42 uncut + spares, 0025S42691P4) + 2 pcs 2\"×2\" C1 corners + 2× 24\"×48\" slabs", "Conteo azulejo muro: AO 0025 3\"×6\" (5 cajas / 500 pzas) + 46 pzas boleado 2\"×6\" (0025S42691P4) + 2 esquinas C1 + 2 placas 24\"×48\"", "Проверка запаса: AO 0025 3\"×6\" (5 коробок) + 46 шт. булноуза 2\"×6\" + 2 угла C1 + 2 плиты 24\"×48\""),
+          t("Protection: Heavy Ram Board roll + painter's seam tape + 2-layer marble tub deck protection (never use acid near marble!)", "Protección: Rollo Ram Board grueso + cinta + doble protección sobre cubierta de mármol de tina (¡cero ácido!)", "Защита: Листы Ram Board + двухслойная защита мраморного борта ванны (без кислот!)")
+        ],
+        actions: [
+          {
+            id: "t1a",
+            en: "Confirm frosted window, solid 1×6 pine casing, 43\" sill waterproofing tie-in, and RedGard photo check are complete before wall tile.",
+            es: "Confirma ventana esmerilada, marco de pino sólido 1×6, repisa 43\" sellada y foto de RedGard antes de pegar azulejo en muro.",
+            ru: "Убедитесь, что матовое окно, сосновый наличник 1×6, гидроизоляция подоконника 43\" и фото RedGard готовы."
+          },
+          {
+            id: "t1b",
+            en: "Verify all 5 boxes of 3\"×6\" AO 0025 tile, 46 pieces of 2\"×6\" glossy surface bullnose, 2 C1 corners, and 2 slabs on site.",
+            es: "Verifica en sitio las 5 cajas de azulejo 3\"×6\" AO 0025, 46 piezas de boleado brillante 2\"×6\", 2 esquinas C1 y 2 losas 24\"×48\".",
+            ru: "Проверьте наличие 5 коробок 3\"×6\" AO 0025, 46 шт. глянцевого булноуза 2\"×6\", 2 углов C1 и 2 плит 24\"×48\"."
+          },
+          {
+            id: "t1c",
+            en: "Install 18 pieces of 3\"×12\" bullnose base along dry zones and grout the 12\"×24\" floor in #93 Warm Gray (#672472).",
+            es: "Instala las 18 piezas de zoclo boleado 3\"×12\" en zonas secas y aplica boquilla #93 Warm Gray (#672472) en el piso 12\"×24\".",
+            ru: "Установите 18 шт. плинтуса 3\"×12\" в сухих зонах и затрите пол 12\"×24\" составом #93 Warm Gray (#672472)."
+          },
+          {
+            id: "t1d",
+            en: "Protect cured floor tile, the rimless Kohler K-1821 tub, and the marble deck + 3/4\" OSB subdeck before setting wall tile.",
+            es: "Proteger el piso curado, la tina sin pestaña Kohler K-1821, la cubierta de mármol y la base OSB de 3/4\" antes de azulejar muros.",
+            ru: "Укройте затёртый пол, безбортную ванну Kohler K-1821, мраморную плиту и основание OSB 3/4\" до облицовки стен."
+          }
+        ],
+        guardEn: "HARD GATE: Never start wall tile until the frosted tub window, solid 1×6 pine casing (zero MDF), and continuous RedGard waterproofing photo check pass. Never use #77 Frost on the floor.",
+        guardEs: "FILTRO OBLIGATORIO: Nunca inicies azulejo de muro sin ventana esmerilada, marco de pino 1×6 (cero MDF) y foto de RedGard aprobada. Nunca uses #77 Frost en el piso.",
+        guardRu: "СТОП: Не начинайте облицовку стен без готового окна, соснового наличника 1×6 и фото гидроизоляции RedGard.",
+        checkEn: "Floor grouted in #93 Warm Gray (#672472), 3\"×12\" base set, Ram Board taped down, and 5 boxes + 46 bullnose verified.",
+        checkEs: "Piso emboquillado en #93 Warm Gray (#672472), zoclo colocado, Ram Board sellado y 5 cajas + 46 boleados verificados.",
+        checkRu: "Пол затёрт (#93 Warm Gray), плинтус установлен, Ram Board проклеен, 5 коробок + 46 булноузов проверены."
+      },
+      {
+        num: 2,
+        pillEn: "2. Niche Slabs",
+        pillEs: "2. Losas Nichos",
+        pillRu: "2. Плиты ниш",
+        badgeEn: "Step 2 of 5 · At the Wet Saw · 2× 24\"×48\" Porcelain Niche Slabs",
+        badgeEs: "Paso 2 de 5 · En Cortadora · 2 Losas de Porcelanato 24\"×48\" para Nichos",
+        badgeRu: "Шаг 2 из 5 · Плиткорез · Раскрой 2 плит 24\"×48\" для ниш",
+        titleEn: "Cut Both Side-by-Side Niche Liners & Build in 4-Step Hidden-Edge Order",
+        titleEs: "Corta Forros de Ambos Nichos en Losas 24\"×48\" y Arma con Cantos Ocultos",
+        titleRu: "Раскроите обе ниши из плит 24\"×48\" и соберите в 4 шага со скрытым торцом",
+        svgFn: buildStep2NicheSawSvg,
+        whereEn: "Measure both waterproofed framed recesses on the North Tub Back Wall (11\"×19\" left ~48\"–67\" AFF + 7.5\"×14\" right ~44\"–58\" AFF; field-verify framed openings), then cut at the wet saw.",
+        whereEs: "Mide en sitio ambos nichos ya enmarcados e impermeabilizados en el Muro Norte (11\"×19\" izq ~48\"–67\" + 7.5\"×14\" der ~44\"–58\" SNPT) y corta en húmedo.",
+        whereRu: "Замерьте по месту обе готовые ниши на северной стене (11\"×19\" слева ~48\"–67\" и 7.5\"×14\" справа ~44\"–58\" AFF) и раскроите на станке.",
+        grab: [
+          t("2× 24\"×48\" polished/matte white porcelain slabs (Slab 1 = both seamless 1-piece backs; Slab 2 = pitched sills, jambs & heads)", "2× placas blancas de porcelanato 24\"×48\" (Placa 1 = 2 fondos de 1 pieza; Placa 2 = repisas, jambas y cabezales)", "2× белые керамогранитные плиты 24\"×48\" (Плита 1 = задние стенки; Плита 2 = полки и откосы)"),
+          t("Wet saw w/ continuous-rim porcelain diamond blade + diamond polishing pad + white polymer-modified thinset", "Cortadora húmeda con disco continuo para porcelanato + esponja diamante + adhesivo blanco modificado", "Мокрый плиткорез с алмазным диском + алмазный брусок + белый клей"),
+          t("Torpedo level (verify 1/4\" per foot pitch into tub on both sills)", "Nivel torpedo (verifica pendiente de 1/4\" por pie hacia la tina en ambas repisas)", "Короткий уровень (проверка уклона полок 1/4\" на фут в сторону ванны)")
+        ],
+        actions: [
+          {
+            id: "t2a",
+            en: "Cut seamless 1-piece back panels for the 11\"×19\" niche and 7.5\"×14\" niche from Slab 1 and dress edges smooth.",
+            es: "Prepara los fondos de 1 sola pieza para el nicho 11\"×19\" y el nicho 7.5\"×14\" de la Placa 1 y pule los cantos.",
+            ru: "Вырежьте цельные задние стенки ниш 11\"×19\" и 7.5\"×14\" из Плиты 1 и отшлифуйте кромки."
+          },
+          {
+            id: "t2b",
+            en: "Install each seamless back panel flat into its RedGard-coated recess first with 95%+ white thinset coverage.",
+            es: "Instala primero cada panel trasero al fondo del nicho impermeabilizado con >=95% de cobertura de adhesivo blanco.",
+            ru: "Сначала уложите задние стенки в гидроизолированные ниши с покрытием белым клеем не менее 95%."
+          },
+          {
+            id: "t2c",
+            en: "Install each bottom sill overlapping the back panel with a 1/4\" per foot downward pitch toward the tub.",
+            es: "Instala cada repisa inferior cubriendo el canto del fondo con pendiente de 1/4\" por pie hacia la tina.",
+            ru: "Установите нижние полки внахлёст на заднюю стенку с уклоном 1/4\" на фут в сторону ванны."
+          },
+          {
+            id: "t2d",
+            en: "Install left/right side jambs standing on top of the pitched sill, then set top head last (zero metal trim).",
+            es: "Instala las jambas laterales apoyadas sobre la repisa inclinada y coloca el cabezal superior al final (cero metal).",
+            ru: "Поставьте боковые откосы поверх уклонной полки, а верхнюю перемычку установите последней (без металла)."
+          }
+        ],
+        guardEn: "ZERO METAL/SCHLUTER TRIM ANYWHERE: Side jambs MUST sit on top of the pitched sill (never beside it) so corner water sheds straight into the tub.",
+        guardEs: "CERO PERFILES METÁLICOS/SCHLUTER: Las jambas laterales DEBEN apoyar encima de la repisa inclinada para que el agua escurra hacia la tina.",
+        guardRu: "БЕЗ МЕТАЛЛИЧЕСКИХ ПРОФИЛЕЙ: Боковые откосы ставятся строго ПОВЕРХ полки с уклоном к ванне.",
+        checkEn: "Both framed porcelain niche liners set square with #60->#120->#200 polished edges, and water drains cleanly off both pitched sills.",
+        checkEs: "Ambos forros de nicho colocados a escuadra con cantos pulidos y ambas repisas drenan limpio hacia la tina.",
+        checkRu: "Обе ниши облицованы с полированными кромками, вода свободно стекает с полок в ванну."
+      },
+      {
+        num: 3,
+        pillEn: "3. North Back Wall",
+        pillEs: "3. Muro Norte",
+        pillRu: "3. Северная стена",
+        badgeEn: "Step 3 of 5 · Face North Tub Back Wall (69-5/16\" · ← W | E →)",
+        badgeEs: "Paso 3 de 5 · De Frente al Muro Norte de Tina (69-5/16\" · ← O | E →)",
+        badgeRu: "Шаг 3 из 5 · Лицом к северной стене ванны (69-5/16\" · ← З | В →)",
+        titleEn: "North Tub Back Wall — 2-5/8\" Anti-Sliver Start on Marble Deck to 93-1/4\" + 12 Run A Bullnose",
+        titleEs: "Muro Norte de Tina — Inicio 2-5/8\" sobre Cubierta de Mármol hasta 93-1/4\" + 12 Boleados A",
+        titleRu: "Северная стена ванны — Старт 2-5/8\" от мраморного борта до 93-1/4\" + 12 булноузов A",
+        svgFn: buildStep3NorthWallSvg,
+        whereEn: "Stand inside the rimless Kohler K-1821 tub facing NORTH (Left = West window wall 0\", Right = East valve wall 69-5/16\"). Hook tape 0\" on the 22\" AFF marble tub deck.",
+        whereEs: "Párate frente al Muro NORTE (Izquierda = Oeste ventana 0\", Derecha = Este válvula 69-5/16\"). Mide hacia arriba desde la cubierta de mármol (22\" SNPT).",
+        whereRu: "Встаньте лицом на СЕВЕР (слева — западная стена 0\", справа — восточная 69-5/16\"). Отмеряйте от мраморной плиты 22\" AFF.",
+        grab: [
+          t("Field tile: American Olean 0025 Ice White 3\"×6\" glossy subway (5 boxes total, 50% running bond, 1/16\" spacers + leveling wedges)", "Azulejo: AO 0025 Ice White 3\"×6\" brillante (5 cajas total, cuatrapeado al 50%, separadores 1/16\")", "Плитка: AO 0025 Ice White 3\"×6\" глянцевая (5 коробок, разбежка 50%, крестики 1/16\")"),
+          t("Top cap (Run A): 12 uncut sticks of 2\"×6\" glossy surface bullnose (AO 0025S42691P4, bullnosed edge UP at 93-1/4\" AFF)", "Remate superior (Tramo A): 12 tiras enteras de boleado 2\"×6\" (0025S42691P4, canto boleado ARRIBA a 93-1/4\" SNPT)", "Верхний бордюр (Участок A): 12 целых булноузов 2\"×6\" (скругление ВВЕРХ на 93-1/4\" AFF)"),
+          t("1/8\" plastic horseshoe shims on marble tub deck + neutral-cure 100% silicone (K-1821 is rimless drop-in — zero tub flange!)", "Calzas de 1/8\" sobre cubierta de mármol + silicón neutro 100% (¡la tina K-1821 no tiene pestaña vertical!)", "Подкладки 1/8\" на мраморную плиту + нейтральный 100% силикон (ванна K-1821 без отбортовки!)")
+        ],
+        actions: [
+          {
+            id: "t3a",
+            en: "Verify continuous wall membrane ties onto the marble deck top (protecting 3/4\" OSB subdeck) and check stone lip alignment with finished tile.",
+            es: "Verifica que la membrana baje continua sobre la cubierta de mármol (protegiendo el OSB de 3/4\") y revisa el volado respecto al azulejo.",
+            ru: "Убедитесь, что гидроизоляция заведена на мраморную плиту (защита OSB 3/4\") и проверьте свес камня относительно плитки."
+          },
+          {
+            id: "t3b",
+            en: "Install the 2-5/8\" scribed starter course on 1/8\" horseshoe shims above the horizontal marble tub deck (zero ledger screws in membrane).",
+            es: "Instala la hilada inicial de 2-5/8\" sobre calzas de 1/8\" encima de la cubierta de mármol (cero tornillos guía en la membrana).",
+            ru: "Уложите стартовый ряд 2-5/8\" на подкладки 1/8\" над горизонтальной мраморной плитой (без саморезов в гидроизоляции)."
+          },
+          {
+            id: "t3c",
+            en: "Install 3\"×6\" courses cleanly around both porcelain niche frames up to 91-1/4\" AFF (leave 1/8\" perimeter joint at niches).",
+            es: "Instala hiladas 3\"×6\" enmarcando al ras ambos nichos de porcelanato hasta 91-1/4\" SNPT con junta limpia de 1/8\".",
+            ru: "Выложите ряды 3\"×6\" вокруг обеих керамогранитных ниш до отметки 91-1/4\" AFF со швом 1/8\"."
+          },
+          {
+            id: "t3d",
+            en: "Install 12 pieces of Run A 2\"×6\" glossy bullnose horizontally along the top to finish at 93-1/4\" AFF.",
+            es: "Instala las 12 piezas de boleado 2\"×6\" (Tramo A) arriba con canto boleado hacia el techo cerrando en 93-1/4\" SNPT.",
+            ru: "Установите 12 шт. верхнего булноуза 2\"×6\" (Участок A) закруглением вверх до итоговой отметки 93-1/4\" AFF."
+          }
+        ],
+        guardEn: "RIMLESS K-1821 TUB + MARBLE DECK RULE: K-1821 has ZERO tiling flange! Keep thinset 100% out of the 1/8\" upper tile-to-marble joint AND seal the separate 1/8\" inner stone-to-tub-rim joint with 100% neutral-cure silicone.",
+        guardEs: "REGLA TINA K-1821 SIN PESTAÑA: ¡La tina K-1821 NO tiene pestaña! Deja libre de adhesivo la junta superior azulejo-mármol de 1/8\" Y sella aparte la junta interior piedra-tina de 1/8\" con silicón neutro 100%.",
+        guardRu: "ПРАВИЛО БЕЗБОРТНОЙ ВАННЫ K-1821: У K-1821 НЕТ вертикального бортика! Очистите шов 1/8\" плитка-мрамор И отдельно просиликоньте внутренний шов 1/8\" мрамор-ванна.",
+        checkEn: "North Wall Done: Courses carry straight across to East & West walls and Run A bullnose sits dead-level at 93-1/4\" AFF.",
+        checkEs: "Muro Norte Listo: Las juntas continúan a nivel hacia muros Este y Oeste y el Tramo A cierra exacto en 93-1/4\" SNPT.",
+        checkRu: "Северная стена готова: швы переходят на смежные стены по уровню, верхний край ровно 93-1/4\" AFF."
+      },
+      {
+        num: 4,
+        pillEn: "4. East Valve Wall",
+        pillEs: "4. Muro Este",
+        pillRu: "4. Восточная стена",
+        badgeEn: "Step 4 of 5 · Face East Valve Wet Wall (35\" Stop · ← N | S →)",
+        badgeEs: "Paso 4 de 5 · De Frente al Muro Este de Válvula (Tope 35\" · ← N | S →)",
+        badgeRu: "Шаг 4 из 5 · Лицом к восточной стене смесителя (Край 35\" · ← С | Ю →)",
+        titleEn: "East Valve Wet Wall — Tile to 35\" Plumb Stop + Runs B (6), C (16) & C1 Corners",
+        titleEs: "Muro Este de Válvula — Azulejo hasta Tope 35\" + Tramos B (6), C (16) y Esquina C1",
+        titleRu: "Восточная стена смесителя — Плитка до 35\" + булноузы B (6), C (16) и угол C1",
+        svgFn: buildStep4EastValveSvg,
+        whereEn: "Turn right to face EAST (Left = North tub corner 0\", Right = 35\" wet-zone plumb stop; 32\" tub apron + 3\" splash margin). Hook tape 0\" at the LEFT (North) corner.",
+        whereEs: "Gira a la derecha mirando al ESTE (Izquierda = esquina Norte 0\", Derecha = línea a plomo en 35\"). Engancha 0\" a la IZQUIERDA (Norte) y mide 35\" a la derecha.",
+        whereRu: "Повернитесь лицом на ВОСТОК (слева — северный угол 0\", справа — вертикальная граница 35\"). Отмерьте 35\" вправо.",
+        grab: [
+          t("AO 0025 3\"×6\" field tile + diamond hole saws for Kohler Rite-Temp valve / Delta Arcadia 144892-CZ-HS trim & shower arm", "Azulejo AO 0025 3\"×6\" + brocas diamantadas para válvula Kohler Rite-Temp / maneral Delta Arcadia 144892-CZ-HS y brazo", "Плитка AO 0025 3\"×6\" + алмазные коронки под клапан Kohler Rite-Temp / смеситель Delta Arcadia 144892-CZ-HS"),
+          t("Bullnose: 6 pcs Run B (top horizontal 93-1/4\" AFF) + 16 pcs Run C (vertical plumb stop 0\"->93-1/4\" AFF at 35\")", "Boleado 2\"×6\": 6 pzas Tramo B (arriba a 93-1/4\") + 16 pzas Tramo C (vertical a plomo en 35\" desde piso hasta 93-1/4\")", "Булноуз 2\"×6\": 6 шт. Участок B (верх 93-1/4\") + 16 шт. Участок C (вертикаль на 35\")"),
+          t("Corner: 2 pcs AO 0025SN42691P2 2\"×2\" glossy bullnose corner at top-right C1 intersection (35\" S × 93-1/4\" AFF)", "Esquina C1: 2 pzas esquina boleada 2\"×2\" (0025SN42691P2) en el cruce 35\" Sur × 93-1/4\" SNPT", "Угол C1: 2 шт. углового элемента 2\"×2\" (0025SN42691P2) в точке 35\" × 93-1/4\" AFF")
+        ],
+        actions: [
+          {
+            id: "t4a",
+            en: "Verify Kohler Rite-Temp / Delta Arcadia 144892-CZ-HS plaster guard depth against finished tile face and mark a 35\" S laser-plumb stop.",
+            es: "Verifica la profundidad de la válvula Kohler Rite-Temp / maneral Delta Arcadia 144892-CZ-HS frente al azulejo y traza tope a plomo en 35\" Sur.",
+            ru: "Проверьте вылет монтажного короба смесителя Kohler Rite-Temp / Delta Arcadia 144892-CZ-HS и отбейте вертикаль края плитки на 35\"."
+          },
+          {
+            id: "t4b",
+            en: "Wrap 3\"×6\" courses from the North corner out to 33\" South (leaving 2\" for Run C vertical bullnose), including the 3\"×22\" apron leg.",
+            es: "Continúa las hiladas 3\"×6\" desde la esquina Norte hasta 33\" Sur (dejando 2\" para el boleado vertical C) bajando al piso junto al faldón.",
+            ru: "Продолжите ряды 3\"×6\" от северного угла до 33\" (оставив 2\" под вертикальный булноуз C), включая участок у экрана ванны."
+          },
+          {
+            id: "t4c",
+            en: "Install 16 pieces of Run C 2\"×6\" bullnose vertically along the 35\" plumb stop from floor to 91-1/4\" AFF (bullnose facing South).",
+            es: "Instala 16 piezas de boleado 2\"×6\" (Tramo C) verticalmente en el tope de 35\" con el canto boleado mirando al Sur (zona seca).",
+            ru: "Установите 16 шт. булноуза 2\"×6\" (Участок C) вертикально по линии 35\" скруглением к сухой зоне."
+          },
+          {
+            id: "t4d",
+            en: "Install 6 pieces of Run B top bullnose at 93-1/4\" AFF and finish the 35\" × 93-1/4\" corner with the 2\"×2\" C1 corner piece.",
+            es: "Instala 6 piezas superiores Tramo B a 93-1/4\" SNPT y cierra el cruce 35\" × 93-1/4\" con la esquina boleada 2\"×2\" C1.",
+            ru: "Установите 6 верхних булноузов Участка B на 93-1/4\" AFF и замкните угол элементом 2\"×2\" C1."
+          }
+        ],
+        guardEn: "Check Halo 34\" hinged glass screen wall-channel plumb line (y=32\" on tub rim) — verify solid wood blocking sits behind tile at 22\"–80\" AFF before grouting.",
+        guardEs: "Verifica plomo para el perfil de la mampara Halo de 34\" (en y=32\" sobre tina) y que el refuerzo sólido esté detrás antes de emboquillar.",
+        guardRu: "Проверьте вертикаль под профиль стеклянной шторки Halo (y=32\") и наличие закладной за плиткой.",
+        checkEn: "East Wet Wall Done: Plumb 35\" bullnose stop, C1 corner clean, and horizontal joints match North Wall.",
+        checkEs: "Muro Este Listo: Tope vertical boleado a plomo en 35\", esquina C1 limpia y juntas alineadas con Muro Norte.",
+        checkRu: "Восточная мокрая зона готова: ровный вертикальный край 35\", угол C1 и совпадение всех швов."
+      },
+      {
+        num: 5,
+        pillEn: "5. West Sill & Grout",
+        pillEs: "5. Oeste y Boquilla",
+        pillRu: "5. Запад и затирка",
+        badgeEn: "Step 5 of 5 · Face West Window Wall (35\" to 43\" Sill ONLY) + #77 Frost Grout",
+        badgeEs: "Paso 5 de 5 · Muro Oeste (35\" solo hasta Repisa 43\") + Boquilla #77 Frost",
+        badgeRu: "Шаг 5 из 5 · Западная стена (35\" до подоконника 43\") + затирка #77 Frost",
+        titleEn: "West Window Wall (Below 43\" Sill Only) + #77 Frost Wall Grout & 100% Silicone",
+        titleEs: "Muro Oeste bajo Repisa 43\" (8 Boleados D) + Boquilla #77 Frost y Silicón 100%",
+        titleRu: "Западная стена ниже подоконника 43\" (8 булноузов D) + затирка #77 Frost и силикон",
+        svgFn: buildStep5WestWindowSvg,
+        whereEn: "Turn around to face WEST (Left = 35\" wet-zone plumb stop, Right = North tub corner 0\"). Tile ONLY from 22\" tub rim up to the 43\" solid pine window sill!",
+        whereEs: "Gira para mirar al OESTE (Izquierda = tope 35\", Derecha = esquina Norte 0\"). ¡Azuleja ÚNICAMENTE desde la tina (22\") hasta bajo la repisa de pino a 43\" SNPT!",
+        whereRu: "Повернитесь лицом на ЗАПАД (слева — граница 35\", справа — северный угол 0\"). Облицовывайте ТОЛЬКО от борта ванны 22\" до подоконника 43\"!",
+        grab: [
+          t("Run D Bullnose: 8 uncut sticks of 2\"×6\" glossy bullnose along 35\" vertical stop (floor/apron up to 43\" sill)", "Boleado Tramo D: 8 tiras de 2\"×6\" verticales en el tope de 35\" (hasta topar bajo la repisa de 43\")", "Булноуз Участка D: 8 шт. 2\"×6\" вертикально по границе 35\" до подоконника 43\""),
+          t("WALL Grout: MAPEI Ultracolor Plus FA #77 Frost (#1053103) — WET WALLS & NICHES ONLY", "Boquilla MUROS: MAPEI Ultracolor Plus FA #77 Frost (#1053103) — SOLO MUROS Y NICHOS", "Затирка СТЕН: MAPEI Ultracolor Plus FA #77 Frost — ТОЛЬКО СТЕНЫ И НИШИ"),
+          t("Sealant: MAPEI Mapesil T Plus 100% Silicone #77 Frost (#1053139) for tub rim, inside corners & 43\" window sill", "Sellador: Silicón 100% MAPEI Mapesil T Plus #77 Frost para borde de tina, esquinas interiores y repisa 43\"", "Герметик: 100% силикон MAPEI Mapesil T Plus #77 Frost для примыкания к ванне, углов и подоконника")
+        ],
+        actions: [
+          {
+            id: "t5a",
+            en: "Install 3\"×6\" courses on the West 35\" wet zone strictly below the 43\" solid pine window sill (zero tile inside window casing).",
+            es: "Instala hiladas 3\"×6\" en la zona húmeda Oeste de 35\" únicamente debajo de la repisa de pino de 43\" (cero azulejo en marco).",
+            ru: "Уложите плитку 3\"×6\" на западном участке 35\" строго ниже соснового подоконника 43\" (без плитки в зоне наличника)."
+          },
+          {
+            id: "t5b",
+            en: "Install 8 pieces of Run D 2\"×6\" bullnose vertically along the 35\" stop up to the underside of the 43\" sill.",
+            es: "Instala las 8 piezas de boleado 2\"×6\" (Tramo D) verticalmente en el tope de 35\" hasta tocar bajo la repisa de 43\".",
+            ru: "Установите 8 шт. булноуза 2\"×6\" (Участок D) вертикально по линии 35\" до низа подоконника 43\"."
+          },
+          {
+            id: "t5c",
+            en: "Apply MAPEI #77 Frost grout across all 3\"×6\" wet walls and both porcelain niches after thinset cures.",
+            es: "Aplica boquilla MAPEI #77 Frost en los 3 muros húmedos 3\"×6\" y ambos nichos de porcelanato una vez curado el adhesivo.",
+            ru: "Затрите все стены с плиткой 3\"×6\" и обе ниши составом MAPEI #77 Frost после высыхания клея."
+          },
+          {
+            id: "t5d",
+            en: "Seal the 22\" tub-rim perimeter, vertical inside corners, and 43\" window sill joint with 100% #77 Frost silicone and snap final photo.",
+            es: "Sella todo el perímetro de tina (22\"), esquinas verticales y junta bajo repisa 43\" con silicón 100% #77 Frost y toma foto final.",
+            ru: "Загерметизируйте периметр ванны 22\", внутренние углы и шов под подоконником 43\" 100% силиконом #77 Frost и сделайте фото."
+          }
+        ],
+        guardEn: "STOP AT 43\" SILL ON WEST WALL: Zero wall tile goes beside or above the solid 1×6 pine window casing. Never put cementitious grout in the tub-rim or corner movement joints — use 100% silicone only.",
+        guardEs: "ALTO EN REPISA 43\" OESTE: Cero azulejo al lado o arriba del marco de pino 1×6. Nunca pongas boquilla rígida en la unión con tina o esquinas — usa solo silicón 100%.",
+        guardRu: "СТОП НА ПОДОКОННИКЕ 43\": Выше подоконника плитка на западной стене не кладётся. Примыкание к ванне и углы — только 100% силикон.",
+        checkEn: "Complete: Wet walls & niches grouted in #77 Frost, movement joints 100% siliconed, and completion photo saved.",
+        checkEs: "Completo: Muros y nichos con boquilla #77 Frost, juntas con silicón 100% y foto final guardada en to-triage.",
+        checkRu: "Готово: Стены и ниши затёрты (#77 Frost), швы примыкания просиликонены, финальное фото сохранено."
+      }
     ];
+  }
 
-    var filtered = bom.filter(function (item) {
-      if (state.bomStatus !== "all" && item.status !== state.bomStatus) return false;
-      if (state.bomCategory !== "all" && item.category !== state.bomCategory) return false;
-      return true;
+  /* ── SINGLE-SECTION 1:1 PROGRAMMATIC SVGS (scaleX === scaleY) ── */
+  function badgeSvg(x, y, txt, bg, fg) {
+    var w = Math.max(92, Math.round(String(txt).length * 5.6 + 14));
+    return '<g><rect x="' + (x - w / 2).toFixed(1) + '" y="' + (y - 9).toFixed(1) + '" width="' + w + '" height="18" rx="4" fill="' + (bg || "#0f172a") + '"/>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="middle" font-size="8.4" font-weight="800" font-family="ui-monospace,monospace" fill="' + (fg || "#ffffff") + '">' + esc(txt) + '</text></g>';
+  }
+
+  function buildStep1FloorSvg() {
+    var S = 4.2, ox = 84, oy = 42, W = 72.125, H = 82.125;
+    var svgW = Math.round(ox * 2 + W * S), svgH = Math.round(oy + H * S + 44);
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 1:1 Bathroom Floor Grout and 3x12 Base Plan">' +
+      '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">STEP 1 · FLOOR GROUT (#93 WARM GRAY) &amp; 3"×12" BASE (1:1)</text>' +
+      '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.6"/>' +
+      '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (32 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
+      '<text x="' + (ox + W * S / 2).toFixed(1) + '" y="' + (oy + 17 * S).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#075985">Kohler 66"×32" Tub (Protect w/ Blanket)</text>' +
+      '<line x1="' + ox + '" y1="' + (oy + 56 * S).toFixed(1) + '" x2="' + (ox + W * S).toFixed(1) + '" y2="' + (oy + 56 * S).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.2"/>' +
+      '<line x1="' + (ox + 24 * S).toFixed(1) + '" y1="' + (oy + 32 * S).toFixed(1) + '" x2="' + (ox + 24 * S).toFixed(1) + '" y2="' + (oy + H * S).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.2"/>' +
+      '<line x1="' + (ox + 48 * S).toFixed(1) + '" y1="' + (oy + 32 * S).toFixed(1) + '" x2="' + (ox + 48 * S).toFixed(1) + '" y2="' + (oy + H * S).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.2"/>' +
+      '<polyline class="u4-orth-route" points="' + ox + ',' + (oy + 35 * S).toFixed(1) + ' ' + ox + ',' + (oy + H * S).toFixed(1) + ' ' + (ox + W * S).toFixed(1) + ',' + (oy + H * S).toFixed(1) + ' ' + (ox + W * S).toFixed(1) + ',' + (oy + 35 * S).toFixed(1) + '" fill="none" stroke="#0f766e" stroke-width="4"/>' +
+      badgeSvg(ox + W * S / 2, oy + 47 * S, "12\"×24\" FLOOR -> #93 WARM GRAY GROUT", "#334155", "#ffffff") +
+      badgeSvg(ox + W * S / 2, oy + 63 * S, "DRY PERIMETER -> 18 pcs 3\"×12\" BULLNOSE BASE", "#0f766e", "#ffffff") +
+      badgeSvg(ox + W * S / 2, oy + 74 * S, "COVER FULL FLOOR IN TAPED RAM BOARD", "#b45309", "#ffffff") +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">South 28" Outward Door (Finish Grouting Out Through Threshold) · N ↑</text>' +
+    '</svg></div>';
+  }
+
+  function buildStep2NicheSawSvg() {
+    var S = 4.0, ox = 42, oy = 46;
+    var svgW = 560, svgH = 290;
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 2 1:1 2x 24x48 Porcelain Niche Slab Cut Map">' +
+      '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
+      '<text x="280" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">STEP 2 · 2× 24"×48" SLAB CUTS &amp; 4-STEP HIDDEN-EDGE ORDER (1:1)</text>' +
+      '<rect x="' + ox + '" y="' + oy + '" width="' + (48 * S).toFixed(1) + '" height="' + (24 * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
+      '<text x="' + (ox + 24 * S).toFixed(1) + '" y="' + (oy - 7) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">SLAB 1 (24"×48") — SEAMLESS 1-PIECE BACKS</text>' +
+      '<rect x="' + (ox + 8) + '" y="' + (oy + 8) + '" width="' + (19 * S).toFixed(1) + '" height="' + (11 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>' +
+      '<text x="' + (ox + 8 + 9.5 * S).toFixed(1) + '" y="' + (oy + 8 + 6 * S).toFixed(1) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#075985">1. Back: 11"×19"</text>' +
+      '<rect x="' + (ox + 22 * S).toFixed(1) + '" y="' + (oy + 8) + '" width="' + (14 * S).toFixed(1) + '" height="' + (7.5 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>' +
+      '<text x="' + (ox + 29 * S).toFixed(1) + '" y="' + (oy + 8 + 4.5 * S).toFixed(1) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="#075985">1. Back: 7.5"×14"</text>' +
+      '<rect x="' + ox + '" y="' + (oy + 29 * S).toFixed(1) + '" width="' + (48 * S).toFixed(1) + '" height="' + (24 * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
+      '<text x="' + (ox + 24 * S).toFixed(1) + '" y="' + (oy + 29 * S - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">SLAB 2 (24"×48") — SILLS, JAMBS &amp; HEADS</text>' +
+      '<text x="' + (ox + 24 * S).toFixed(1) + '" y="' + (oy + 36 * S).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">2. Sills (1/4"/ft Pitch) · 3. Jambs ON Sill · 4. Top Heads</text>' +
+      '<rect x="274" y="46" width="256" height="214" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>' +
+      '<text x="402" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">4-STEP HIDDEN-EDGE SECTION</text>' +
+      '<text x="290" y="96" font-size="9.5" font-weight="700" fill="#0f172a">1. Set 1-pc Back flat into RedGard</text>' +
+      '<text x="290" y="122" font-size="9.5" font-weight="700" fill="#0284c7">2. Set Sill overlapping Back (1/4"/ft pitch)</text>' +
+      '<text x="290" y="148" font-size="9.5" font-weight="700" fill="#0f766e">3. Stand Side Jambs ON TOP of Sill</text>' +
+      '<text x="290" y="174" font-size="9.5" font-weight="700" fill="#334155">4. Set Top Head last (measure framed opening)</text>' +
+      badgeSvg(402, 224, "ZERO METAL / ZERO SCHLUTER TRIM", "#dc2626", "#ffffff") +
+    '</svg></div>';
+  }
+
+  function buildStep3NorthWallSvg() {
+    var S = 4.4, ox = 76, oy = 40, W = 69.3125, H = 71.25;
+    var svgW = Math.round(ox * 2 + W * S), svgH = Math.round(oy + H * S + 48);
+    var lgTopY = oy + (93.25 - 58.0) * S;
+    var smTopY = oy + (93.25 - 58.0) * S;
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 3 1:1 North Tub Back Wall Tile Elevation">' +
+      '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">NORTH TUB BACK WALL (69-5/16") · ← W 0" | E 69-5/16" →</text>' +
+      '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>' +
+      '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (2 * S).toFixed(1) + '" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>' +
+      badgeSvg(ox + W * S / 2, oy - 1, "RUN A TOP: 12 pcs 2\"×6\" GLOSSY BULLNOSE @ 93-1/4\" AFF", "#0f766e", "#ffffff") +
+      '<rect x="' + (ox + 19 * S).toFixed(1) + '" y="' + lgTopY.toFixed(1) + '" width="' + (11 * S).toFixed(1) + '" height="' + (19 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>' +
+      '<text x="' + (ox + 24.5 * S).toFixed(1) + '" y="' + (lgTopY + 9.5 * S).toFixed(1) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#075985">11"×19"</text>' +
+      '<rect x="' + (ox + 37.5 * S).toFixed(1) + '" y="' + smTopY.toFixed(1) + '" width="' + (7.5 * S).toFixed(1) + '" height="' + (14 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>' +
+      '<text x="' + (ox + 41.25 * S).toFixed(1) + '" y="' + (smTopY + 7 * S).toFixed(1) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="#075985">7.5×14</text>' +
+      '<text x="' + (ox + W * S / 2).toFixed(1) + '" y="' + (lgTopY - 6).toFixed(1) + '" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0369a1">Side-by-Side Framed Niches (~39"–58" &amp; ~44"–58" AFF · Aligned @ 58" Head)</text>' +
+      '<rect x="' + ox + '" y="' + (oy + (H - 2.625) * S).toFixed(1) + '" width="' + (W * S).toFixed(1) + '" height="' + (2.625 * S).toFixed(1) + '" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
+      badgeSvg(ox + W * S / 2, oy + H * S - 22, "STARTER: 2-5/8\" ON 1/8\" SHIMS OVER MARBLE DECK (RIMLESS K-1821)", "#b45309", "#ffffff") +
+      '<line x1="' + (ox - 10) + '" y1="' + (oy + H * S).toFixed(1) + '" x2="' + (ox + W * S + 10).toFixed(1) + '" y2="' + (oy + H * S).toFixed(1) + '" stroke="#0f172a" stroke-width="3.2"/>' +
+      '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.5" font-weight="800" fill="#334155">← West Window Corner (0")</text>' +
+      '<text x="' + (ox + W * S).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.5" font-weight="800" fill="#334155">East Valve Corner (69-5/16") →</text>' +
+    '</svg></div>';
+  }
+
+  function buildStep4EastValveSvg() {
+    var S = 4.0, ox = 95, oy = 38, W = 50.0, H = 93.25;
+    var svgW = Math.round(ox * 2 + W * S + 70), svgH = Math.round(oy + H * S + 44);
+    function ey(aff) { return oy + (H - aff) * S; }
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 4 1:1 East Valve Wet Wall Tile Elevation">' +
+      '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">EAST VALVE WET WALL (0"–35" STOP) · ← N 0" | S →</text>' +
+      '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>' +
+      '<rect x="' + ox + '" y="' + ey(93.25).toFixed(1) + '" width="' + (35 * S).toFixed(1) + '" height="' + (71.25 * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
+      '<rect x="' + (ox + 32 * S).toFixed(1) + '" y="' + ey(22).toFixed(1) + '" width="' + (3 * S).toFixed(1) + '" height="' + (22 * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>' +
+      '<rect x="' + ox + '" y="' + ey(22).toFixed(1) + '" width="' + (32 * S).toFixed(1) + '" height="' + (22 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>' +
+      '<text x="' + (ox + 16 * S).toFixed(1) + '" y="' + ey(10).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">32" Tub End</text>' +
+      '<rect x="' + ox + '" y="' + ey(93.25).toFixed(1) + '" width="' + (33 * S).toFixed(1) + '" height="' + (2 * S).toFixed(1) + '" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>' +
+      '<rect x="' + (ox + 33 * S).toFixed(1) + '" y="' + ey(91.25).toFixed(1) + '" width="' + (2 * S).toFixed(1) + '" height="' + (91.25 * S).toFixed(1) + '" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>' +
+      '<rect x="' + (ox + 33 * S).toFixed(1) + '" y="' + ey(93.25).toFixed(1) + '" width="' + (2 * S).toFixed(1) + '" height="' + (2 * S).toFixed(1) + '" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>' +
+      '<circle cx="' + (ox + 16 * S).toFixed(1) + '" cy="' + ey(46).toFixed(1) + '" r="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/>' +
+      '<text x="' + (ox + 16 * S).toFixed(1) + '" y="' + (ey(46) + 3).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#92400e">Delta</text>' +
+      '<circle cx="' + (ox + 16 * S).toFixed(1) + '" cy="' + ey(80).toFixed(1) + '" r="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
+      badgeSvg(ox + 17 * S, oy - 2, "RUN B: 6 pcs 2\"×6\" @ 93-1/4\" + C1 2\"×2\" CORNER", "#0f766e", "#ffffff") +
+      badgeSvg(ox + 44 * S, ey(54), "RUN C: 16 pcs 2\"×6\" @ 35\"", "#0f172a", "#ffffff") +
+      '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.5" font-weight="800" fill="#b91c1c">← North Corner = Tape 0"</text>' +
+      '<text x="' + (ox + 35 * S).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">35" Plumb Stop →</text>' +
+    '</svg></div>';
+  }
+
+  function buildStep5WestWindowSvg() {
+    var S = 4.0, ox = 95, oy = 38, W = 50.0, H = 93.25;
+    var svgW = Math.round(ox * 2 + W * S + 70), svgH = Math.round(oy + H * S + 44);
+    function wy(aff) { return oy + (H - aff) * S; }
+    function wx(fromNorth) { return ox + (W - fromNorth) * S; }
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 5 1:1 West Window Wet Wall Below 43 Inch Sill">' +
+      '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">WEST WINDOW WET WALL (BELOW 43" SILL ONLY) · ← S | N 0" →</text>' +
+      '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>' +
+      '<rect x="' + wx(33).toFixed(1) + '" y="' + wy(82).toFixed(1) + '" width="' + (28 * S).toFixed(1) + '" height="' + (39 * S).toFixed(1) + '" fill="#fee2e2" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/>' +
+      '<text x="' + wx(19).toFixed(1) + '" y="' + wy(64).toFixed(1) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#991b1b">Frosted Window + 1×6 Pine Casing</text>' +
+      '<text x="' + wx(19).toFixed(1) + '" y="' + wy(54).toFixed(1) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="#b91c1c">ZERO WALL TILE ABOVE 43" SILL</text>' +
+      '<line x1="' + wx(36).toFixed(1) + '" y1="' + wy(43).toFixed(1) + '" x2="' + wx(0).toFixed(1) + '" y2="' + wy(43).toFixed(1) + '" stroke="#0f172a" stroke-width="3.2"/>' +
+      '<rect x="' + wx(35).toFixed(1) + '" y="' + wy(43).toFixed(1) + '" width="' + (35 * S).toFixed(1) + '" height="' + (21 * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
+      '<rect x="' + wx(35).toFixed(1) + '" y="' + wy(22).toFixed(1) + '" width="' + (3 * S).toFixed(1) + '" height="' + (22 * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>' +
+      '<rect x="' + wx(35).toFixed(1) + '" y="' + wy(43).toFixed(1) + '" width="' + (2 * S).toFixed(1) + '" height="' + (43 * S).toFixed(1) + '" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>' +
+      '<rect x="' + wx(32).toFixed(1) + '" y="' + wy(22).toFixed(1) + '" width="' + (32 * S).toFixed(1) + '" height="' + (22 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>' +
+      '<text x="' + wx(16).toFixed(1) + '" y="' + wy(10).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">32" Tub End</text>' +
+      badgeSvg(wx(17.5), wy(33), "3\"×6\" TILE STOPS AT 43\" SILL", "#0284c7", "#ffffff") +
+      badgeSvg(wx(42), wy(25), "RUN D: 8 pcs 2\"×6\" @ 35\"", "#0f766e", "#ffffff") +
+      badgeSvg(wx(25), wy(88), "WET WALL GROUT: #77 FROST + 100% SILICONE", "#0f172a", "#ffffff") +
+      '<text x="' + wx(35).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">← 35" Plumb Stop</text>' +
+      '<text x="' + wx(0).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.5" font-weight="800" fill="#b91c1c">North Corner = Tape 0" →</text>' +
+    '</svg></div>';
+  }
+
+  function renderMaterialsDrawer() {
+    var bom = (state.data && Array.isArray(state.data.materials_bom)) ? state.data.materials_bom : [];
+    var tileRows = bom.filter(function (m) {
+      return m && (m.category === "tile_and_setting" || m.category === "waterproofing_and_substrates" || String(m.id || "").indexOf("MAT-TILE") === 0 || String(m.id || "").indexOf("MAT-WP") === 0);
+    });
+    if (!tileRows.length) return "";
+    var html = '<section class="u4h-card" style="margin-top:12px;">' +
+      '<h2 class="u4h-section-title" style="margin:0 0 8px;">' + esc(t("Bathroom Tile, Bullnose, Grout & Silicone List (Tile Scope Only)", "Materiales de Azulejo, Boleados, Boquilla y Silicón (Solo Azulejo)", "Материалы плитки, булноузов, затирки и силикона")) + '</h2>' +
+      '<div class="u4b-table-wrap"><table class="u4b-table"><thead><tr>' +
+        '<th>' + esc(t("Item", "Material", "Позиция")) + '</th>' +
+        '<th>' + esc(t("SKU / Spec", "SKU / Modelo", "Артикул")) + '</th>' +
+        '<th>' + esc(t("Qty", "Cant.", "Кол-во")) + '</th>' +
+      '</tr></thead><tbody>';
+    tileRows.forEach(function (m) {
+      var nm = state.lang === "es" ? (m.name_es || m.name_en) : (state.lang === "ru" ? (m.name_ru || m.name_en) : m.name_en);
+      html += '<tr><td><strong>' + esc(nm) + '</strong></td><td><code>' + esc(m.sku_or_model || "") + '</code></td><td>' + esc(m.qty_gross || m.qty_net || "") + '</td></tr>';
+    });
+    html += '</tbody></table></div></section>';
+    return html;
+  }
+
+  function renderSingleStep(st, idx, total) {
+    var html = '<section class="u4h-card" data-pbp-card="' + idx + '" style="margin-bottom:14px;">' +
+      '<div class="u4h-card-head"><div>' +
+        '<div style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#0f766e;margin-bottom:3px;">' + esc(t(st.badgeEn, st.badgeEs, st.badgeRu)) + '</div>' +
+        '<h2 class="u4h-title">' + bi(st.titleEn, st.titleEs, st.titleRu) + '</h2>' +
+      '</div></div>' +
+      st.svgFn() +
+      '<div class="u4h-info-box" data-crew-slot="where" style="margin-top:12px;border-left:4px solid #15803d;">' +
+        '<div class="u4h-info-title">' + esc(t("Where to Stand & Hook Tape 0\"", "Dónde Pararte y Enganchar Cinta 0\"", "Где встать и откуда мерить 0\"")) + '</div>' +
+        '<div style="margin:4px 0 0;">' + bi(st.whereEn, st.whereEs, st.whereRu) + '</div>' +
+      '</div>' +
+      '<div class="u4h-info-box" data-crew-slot="grab" style="margin-top:10px;border-left:4px solid #0284c7;">' +
+        '<div class="u4h-info-title">' + esc(t("Tile, Bullnose, Grout & Tools Needed Right Now", "Azulejo, Boleados, Boquilla y Herramienta para Este Paso", "Плитка, булноузы, затирка и инструмент")) + '</div>' +
+        '<ul style="margin:6px 0 0 18px;padding:0;">' +
+          st.grab.map(function (g) { return '<li style="margin-bottom:4px;">' + esc(g) + '</li>'; }).join("") +
+        '</ul>' +
+      '</div>' +
+      '<div data-crew-slot="actions" style="margin-top:12px;">' +
+        '<h3 class="u4h-section-title" style="margin:0 0 8px;">' + esc(t("Do in This Exact Order", "Hazlo en Este Orden Exacto", "Выполняйте строго по порядку")) + '</h3>';
+
+    st.actions.forEach(function (a, ai) {
+      var done = Boolean(state.checked[a.id]);
+      html += '<div class="u4h-check-row" data-substep="' + esc(a.id) + '" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:8px;border:1px solid rgba(100,116,139,0.28);border-radius:8px;cursor:pointer;background:' + (done ? "rgba(15,118,110,0.08)" : "transparent") + ';">' +
+        '<input type="checkbox" data-chk="' + esc(a.id) + '"' + (done ? " checked" : "") + ' style="margin-top:4px;width:18px;height:18px;flex-shrink:0;" aria-label="Action ' + (ai + 1) + '">' +
+        '<div><strong>' + (ai + 1) + '.</strong> ' + bi(a.en, a.es, a.ru) + '</div>' +
+      '</div>';
     });
 
-    var counts = { on_site: 0, verify_stock: 0, to_buy: 0, return_pending: 0 };
-    for (var i = 0; i < bom.length; i++) {
-      if (counts[bom[i].status] != null) counts[bom[i].status]++;
-    }
+    html += '</div>' +
+      '<div class="u4h-callout" data-crew-slot="guard" style="margin-top:10px;padding:10px 12px;border-radius:8px;border-left:4px solid #dc2626;background:rgba(220,38,38,0.07);">' +
+        '<strong>' + esc(t("Stop & Mistake Guard:", "Pausa y Regla Crítica:", "Стоп и защита от ошибок:")) + '</strong> ' + bi(st.guardEn, st.guardEs, st.guardRu) +
+      '</div>' +
+      '<div class="u4h-info-box" data-crew-slot="check" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">' +
+        '<p style="margin:0;flex:1 1 240px;"><strong>' + esc(t("Done Check:", "Verificación:", "Проверка:")) + '</strong> ' + bi(st.checkEn, st.checkEs, st.checkRu) + '</p>';
 
-    var html = '<section class="u4h-card">';
-    html += '<div class="u4h-card-head"><div>' +
-      '<h1 class="u4h-title">' + esc(pick("Bathroom Materials & SKU Schedule (30 Items)", "Materiales y SKUs del Baño (30 Artículos)", "Материалы и артикулы ванной (30 позиций)")) + '</h1>' +
-      '<p class="u4h-sub">' + esc(pick("Filter by stock status or trade group. Verify on-site counts before placing new orders.", "Filtra por estado o especialidad. Verifica existencias en obra antes de comprar.", "Фильтруйте по статусу или разделу. Проверьте остатки на объекте перед закупкой.")) + '</p>' +
-    '</div></div>';
-
-    html += '<div class="u4h-kpi-grid">' +
-      '<div class="u4h-kpi"><div class="u4h-kpi-lbl">' + esc(statusLabel("on_site")) + '</div><div class="u4h-kpi-val is-ok">' + counts.on_site + '</div></div>' +
-      '<div class="u4h-kpi"><div class="u4h-kpi-lbl">' + esc(statusLabel("verify_stock")) + '</div><div class="u4h-kpi-val is-warn">' + counts.verify_stock + '</div></div>' +
-      '<div class="u4h-kpi"><div class="u4h-kpi-lbl">' + esc(statusLabel("to_buy")) + '</div><div class="u4h-kpi-val is-info">' + counts.to_buy + '</div></div>' +
-      '<div class="u4h-kpi"><div class="u4h-kpi-lbl">' + esc(statusLabel("return_pending")) + '</div><div class="u4h-kpi-val is-fail">' + counts.return_pending + '</div></div>' +
-    '</div>';
-
-    html += '<div class="u4h-controls">' +
-      '<div class="u4h-ctrl-row"><span class="u4h-ctrl-lbl">' + esc(pick("Status:", "Estado:", "Статус:")) + '</span><div class="u4h-pill-group">';
-    for (var si = 0; si < statuses.length; si++) {
-      var st = statuses[si];
-      html += '<button type="button" class="u4h-pill' + (state.bomStatus === st ? " is-active" : "") + '" data-bom-status="' + st + '">' + esc(statusLabel(st)) + '</button>';
-    }
-    html += '</div></div>' +
-      '<div class="u4h-ctrl-row"><span class="u4h-ctrl-lbl">' + esc(pick("Trade:", "Área:", "Раздел:")) + '</span><div class="u4h-pill-group">';
-    for (var ci = 0; ci < cats.length; ci++) {
-      var c = cats[ci];
-      html += '<button type="button" class="u4h-pill' + (state.bomCategory === c ? " is-active" : "") + '" data-bom-cat="' + c + '">' + esc(catLabel(c)) + '</button>';
-    }
-    html += '</div></div></div>';
-
-    html += '<p class="u4h-sub" style="margin:6px 0 10px;">' + esc(pick(
-      "Showing " + filtered.length + " of " + bom.length + " items.",
-      "Mostrando " + filtered.length + " de " + bom.length + " artículos.",
-      "Показано " + filtered.length + " из " + bom.length + " позиций."
-    )) + '</p>';
-
-    html += '<div class="u4b-bom-list">';
-    for (var b = 0; b < filtered.length; b++) {
-      var it = filtered[b];
-      var note = locField(it, "notes");
-      html += '<div class="u4b-bom-row">' +
-        '<div class="u4b-bom-main">' +
-          '<div class="u4b-bom-name">' + esc(locField(it, "name")) + '</div>' +
-          '<div class="u4b-bom-meta">' +
-            esc(pick("SKU: ", "SKU: ", "Арт.: ")) + esc(cleanUiText(it.sku_or_model || "TBD")) +
-            ' · ' + esc(pick("Net: ", "Neto: ", "Нетто: ")) + esc(cleanUiText(it.qty_net || "-")) +
-            ' · ' + esc(pick("Order: ", "Pedido: ", "Заказ: ")) + esc(cleanUiText(it.qty_gross || "-")) +
-          '</div>' +
-          (note ? '<div class="u4h-item-note" style="margin-top:4px;">' + esc(clampWords(note, 34)) + '</div>' : '') +
-        '</div>' +
-        '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
-          '<span class="u4b-pill-badge">' + esc(catLabel(it.category)) + '</span>' +
-          '<span class="u4b-pill-badge ' + statusClass(it.status) + '">' + esc(statusLabel(it.status)) + '</span>' +
-        '</div>' +
+    if (!state.showAll) {
+      html += '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+        (idx > 0 ? '<button type="button" class="u4h-btn u4h-pager-btn is-prev" data-step-idx="' + (idx - 1) + '">← ' + esc(t("Step " + idx, "Paso " + idx, "Шаг " + idx)) + '</button>' : '') +
+        (idx < total - 1
+          ? '<button type="button" class="u4h-btn is-primary u4h-next-big u4h-pager-btn is-next" data-step-idx="' + (idx + 1) + '">' + esc(t("Done — Next: Step " + (idx + 2) + " →", "Listo — Siguiente: Paso " + (idx + 2) + " →", "Далее: Шаг " + (idx + 2) + " →")) + '</button>'
+          : '<button type="button" class="u4h-btn is-primary u4h-next-big u4h-pager-btn is-next" data-step-idx="0">' + esc(t("Review From Step 1 ↺", "Revisar desde Paso 1 ↺", "К Шагу 1 ↺")) + '</button>') +
       '</div>';
     }
     html += '</div></section>';
     return html;
   }
 
-  /* ========================== TAB 3: WAINSCOT & 18-STICK CUTS ========================== */
-  function buildVerticalStackSvg() {
-    var s = 8; // 1 in = 8 px (equal axis 1:1)
-    var totalH = 44 * s; // 352 px
-    var svgW = 520;
-    var svgH = totalH + 64;
-    var y0 = svgH - 34;
-    function yAt(aff) { return y0 - aff * s; }
-
-    var bands = [
-      { a: 0, b: 0.125, fill: "#94a3b8", lbl: pick('0"–1/8" Shim + Silicone', '0"–1/8" Calza + Silicón', '0"–1/8" Клин + силикон') },
-      { a: 0.125, b: 7.25, fill: "#cbd5e1", lbl: pick('1/8"–7-1/4" 1×8 Baseboard (7-1/8" net)', '1/8"–7-1/4" Rodapié 1×8 (7-1/8" neto)', '1/8"–7-1/4" Плинтус 1×8') },
-      { a: 7.25, b: 36.5, fill: "#e2e8f0", lbl: pick('7-1/4"–36-1/2" 1×3 Stiles (29-1/4" H)', '7-1/4"–36-1/2" Verticales 1×3 (29-1/4")', '7-1/4"–36-1/2" Стойки 1×3 (29-1/4")') },
-      { a: 36.5, b: 42.0, fill: "#cbd5e1", lbl: pick('36-1/2"–42" 1×6 Top Rail (5-1/2" net)', '36-1/2"–42" Riel Superior 1×6', '36-1/2"–42" Верхняя рейка 1×6') },
-      { a: 42.0, b: 43.0, fill: "#0f766e", lbl: pick('42"–43" Cap Nose (43" AFF Datum)', '42"–43" Remate Superior (43" SNPT)', '42"–43" Верхний карниз (43" AFF)') }
-    ];
-
-    var rects = "";
-    for (var i = 0; i < bands.length; i++) {
-      var b = bands[i];
-      var yTop = yAt(b.b);
-      var h = Math.max(3, (b.b - b.a) * s);
-      var yMid = yTop + h / 2 + 4;
-      rects += '<rect x="70" y="' + yTop.toFixed(1) + '" width="120" height="' + h.toFixed(1) + '" fill="' + b.fill + '" stroke="#1e293b" stroke-width="1.2"/>';
-      rects += '<line x1="190" y1="' + (yTop + h / 2).toFixed(1) + '" x2="215" y2="' + (yTop + h / 2).toFixed(1) + '" stroke="#64748b" stroke-dasharray="3 2"/>';
-      rects += '<text x="222" y="' + yMid.toFixed(1) + '" font-size="12" font-family="ui-monospace,monospace" fill="currentColor">' + esc(b.lbl) + '</text>';
+  function render() {
+    document.documentElement.setAttribute("lang", state.lang);
+    var holdEl = document.getElementById("u4hHoldStrip");
+    if (holdEl) {
+      holdEl.innerHTML = '<strong>' + esc(t("Pre-Tile Gate:", "Filtro Pre-Azulejo:", "Перед укладкой:")) + '</strong> ' +
+        esc(t("Confirm frosted window + solid 1×6 pine casing + RedGard waterproofing photo before setting wall tile · Zero metal trim anywhere · #93 Warm Gray floor / #77 Frost walls.",
+              "Confirma ventana esmerilada + marco de pino 1×6 + foto de RedGard antes de azulejar muros · Cero perfiles metálicos · #93 Warm Gray piso / #77 Frost muros.",
+              "Проверьте окно, сосновый наличник 1×6 и фото RedGard до укладки стен · Без металла · #93 пол / #77 стены."));
     }
-    // Inner panel bead inset inside stile zone
-    rects += '<rect x="86" y="' + yAt(35.4375).toFixed(1) + '" width="88" height="' + ((35.4375 - 8.3125) * s).toFixed(1) + '" fill="#f8fafc" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 2"/>';
-    rects += '<text x="130" y="' + yAt(21.8).toFixed(1) + '" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" fill="#334155">27-1/8" H</text>';
 
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="' + esc(pick("1:1 Wainscot Vertical Stack Cross Section", "Corte Vertical 1:1 del Lambrín", "Вертикальный разрез панелей 1:1")) + '">' +
-      '<line x1="40" y1="' + y0 + '" x2="490" y2="' + y0 + '" stroke="#0f172a" stroke-width="2"/>' +
-      '<text x="42" y="' + (y0 + 16) + '" font-size="11" font-family="ui-monospace,monospace" fill="currentColor">0" AFF (Finished Tile Floor)</text>' +
-      rects +
-    '</svg></div>';
-  }
+    var host = document.getElementById("u4hBody");
+    if (!host) return;
+    var steps = getSteps();
+    var idx = Math.max(0, Math.min(steps.length - 1, state.stepIdx));
+    var pdfHref = state.lang === "es"
+      ? "../../documents/bathroom/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_ES.pdf"
+      : "../../documents/bathroom/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_EN.pdf";
 
-  function renderWainscotTab() {
-    var sched = (state.data.actionable_shop_schedules || {}).wainscot_18_stick_cut_list || {};
-    var sticks = sched.sticks_1_to_18_yield_map || [];
-    var ticks = sched.tape_measure_layout_ticks_in || {};
-
-    var html = '<section class="u4h-card">';
-    html += '<div class="u4h-card-head"><div>' +
-      '<h1 class="u4h-title">' + esc(pick("3-Bay Wainscot Carpentry & 18-Stick Cut Map", "Lambrín de 3 Paneles y Cortes de 18 Tiras", "3-секционные панели и раскрой 18 реек")) + '</h1>' +
-      '<p class="u4h-sub">' + esc(pick("Verify 3 blue-tape room spans before cutting any 96-inch stock. Switch Combo A (Pine) or Combo B (MDF) for SKUs.", "Verifica 3 claros con cinta azul antes de cortar tiras de 96 pulgadas. Cambia Combo A (Pino) o Combo B (MDF).", "Проверьте 3 пролёта лентой до распила реек 96 дюймов. Выберите вариант A (сосна) или B (МДФ).")) + '</p>' +
-    '</div>' +
-    '<div class="u4h-pill-group">' +
-      '<button type="button" class="u4h-pill' + (state.combo === "A" ? " is-active" : "") + '" data-combo="A">' + esc(pick("Combo A: Primed Pine", "Combo A: Pino", "Вариант A: Сосна")) + '</button>' +
-      '<button type="button" class="u4h-pill' + (state.combo === "B" ? " is-active" : "") + '" data-combo="B">' + esc(pick("Combo B: Primed MDF", "Combo B: MDF", "Вариант B: МДФ")) + '</button>' +
-    '</div></div>';
-
-    // 3 Design & Shop Diagrams
-    html += '<div class="u4b-img-grid is-three">' +
-      '<figure class="u4b-hero-card u4-zoom-wrap" style="margin:0;">' +
-        '<img src="' + IMG_BASE + '2026-11-26_Unit4-Bathroom-RevR3-Locked-3Bay-3-Wall-Elevations.jpg" alt="' + esc(pick("Design Concept: 3-Wall Wainscot Elevations", "Concepto: Alzados 3 Muros", "Концепт: Развёртки 3 стен")) + '" loading="eager">' +
-        '<figcaption class="u4b-hero-cap">' + esc(pick("Concept Render: Locked 3-Bay Elevations (West, East, South).", "Render Conceptual: Alzados de 3 Paneles (Oeste, Este, Sur).", "Концепт-рендер: Развёртки 3 стен.")) + '</figcaption>' +
-      '</figure>' +
-      '<figure class="u4b-hero-card u4-zoom-wrap" style="margin:0;">' +
-        '<img src="' + IMG_BASE + '2026-11-26_Unit4-Bathroom-RevR3-Locked-3Bay-West-Wall-Orthographic.jpg" alt="' + esc(pick("Design Concept: West Wall Orthographic", "Concepto: Alzado Ortográfico Oeste", "Концепт: Ортогональ западной стены")) + '" loading="eager">' +
-        '<figcaption class="u4b-hero-cap">' + esc(pick("Concept Render: West Wall Symmetry (Mirror + Twin Sconces).", "Render Conceptual: Simetría Muro Oeste (Espejo y Arbotantes).", "Концепт-рендер: Симметрия западной стены.")) + '</figcaption>' +
-      '</figure>' +
-      '<figure class="u4b-hero-card u4-zoom-wrap" style="margin:0;">' +
-        '<img src="' + IMG_BASE + '2026-11-29_Unit4-Bathroom-RevR4-3Bay-Wainscot-Carpentry-Shop-Assembly.jpg" alt="' + esc(pick("Shop Assembly Diagram: 3-Bay Wainscot", "Diagrama de Taller: Armado Lambrín", "Сборочный чертёж панелей")) + '" loading="eager">' +
-        '<figcaption class="u4b-hero-cap">' + esc(pick("Shop Assembly: 43-inch Cap, 1×3 Stiles, and 1×8 Base.", "Armado Taller: Remate 43\", Verticales 1×3 y Rodapié 1×8.", "Сборка: Карниз 43\", стойки 1×3 и плинтус 1×8.")) + '</figcaption>' +
-      '</figure>' +
-    '</div>';
-
-    // Vertical Stack 1:1 SVG
-    html += '<div class="u4b-section-div"><h2 class="u4h-title">' + esc(pick("Vertical Stack Elevation (0\" to 43\" AFF · 1:1 Scale)", "Elevación Vertical (0\" a 43\" SNPT · Escala 1:1)", "Вертикальный набор (0\"–43\" AFF · Масштаб 1:1)")) + '</h2></div>';
-    html += buildVerticalStackSvg();
-
-    // Tape-Measure Left-to-Right Ticks Table
-    var westT = ticks.west_facing_left_to_right_from_sw_casing || {};
-    var eastT = ticks.east_facing_left_to_right_from_north_wall || {};
-    var southT = ticks.south_pier_from_door_casing_to_se_corner || {};
-
-    html += '<div class="u4b-section-div"><h2 class="u4h-title">' + esc(pick("Face-On Tape-Measure Stile Marks (Left to Right)", "Marcas de Cinta Métrica de Izquierda a Derecha", "Разметка стоек рулеткой слева направо")) + '</h2></div>';
-    html += '<div class="u4b-table-wrap"><table class="u4b-table"><thead><tr>' +
-      '<th>' + esc(pick("Wall & Edge Orientation", "Muro y Orientación", "Стена и направление")) + '</th>' +
-      '<th>' + esc(pick("Nominal Span", "Claro Nominal", "Пролёт")) + '</th>' +
-      '<th>' + esc(pick("Stile Edge Ticks (L -> R)", "Marcas de Verticales (Izq -> Der)", "Метки стоек (Л -> П)")) + '</th>' +
-    '</tr></thead><tbody>' +
-      '<tr><td><strong>' + esc(pick("West Wall (← South | North →)", "Muro Oeste (← Sur | Norte →)", "Западная стена (← Юг | Север →)")) + '</strong></td><td>45-1/2"</td><td><code>' + esc(cleanUiText(westT.stile_ticks_fractions || "")) + '</code></td></tr>' +
-      '<tr><td><strong>' + esc(pick("East Wall (← North | South →)", "Muro Este (← Norte | Sur →)", "Восточная стена (← Север | Юг →)")) + '</strong></td><td>47-1/8"</td><td><code>' + esc(cleanUiText(eastT.stile_ticks_fractions || "")) + '</code></td></tr>' +
-      '<tr><td><strong>' + esc(pick("South Pier (← East | West →)", "Muro Sur (← Este | Oeste →)", "Южная стена (← Восток | Запад →)")) + '</strong></td><td>32-5/8"</td><td><code>' + esc(cleanUiText(southT.stile_ticks_fractions || "")) + '</code></td></tr>' +
-    '</tbody></table></div>';
-
-    // 18-Stick Cut-Yield Cards
-    html += '<div class="u4b-section-div"><h2 class="u4h-title">' + esc(pick("18-Stick 96\" Cut-Yield Schedule (Combo " + state.combo + ")", "Lista de Cortes 18 Tiras de 96\" (Combo " + state.combo + ")", "Карта раскроя 18 реек по 96\" (Вариант " + state.combo + ")")) + '</h2></div>';
-    html += '<div class="u4b-stick-grid">';
-    for (var stIdx = 0; stIdx < sticks.length; stIdx++) {
-      var sk = sticks[stIdx];
-      var pct = Math.min(100, Math.round((Number(sk.used_in || 0) / 96) * 100));
-      var sku = state.combo === "B" ? (sk.sku_combo_b || sk.sku_combo_a) : sk.sku_combo_a;
-      var cuts = (sk.cuts || []).map(cleanUiText).join(" · ");
-      html += '<div class="u4b-stick-card">' +
-        '<div class="u4b-stick-top">' +
-          '<span>#' + esc(sk.stick_no) + ' · ' + esc(cleanUiText(sk.stock_size || "")) + '</span>' +
-          '<span class="u4b-pill-badge is-info">' + esc(cleanUiText(sku || "")) + '</span>' +
+    var top = '<div class="u4h-datum-strip">' +
+      '<span><strong>' + esc(t("Tile Datum:", "Referencia:", "Отметки:")) + '</strong> ' + esc(t("22\" AFF tub rim -> 2-5/8\" starter -> 58\" niche tops -> 93-1/4\" AFF top bullnose · 35\" E/W stops", "Tina 22\" -> inicio 2-5/8\" -> nichos 58\" -> tope boleado 93-1/4\" · topes E/O a 35\"", "Борт ванны 22\" -> старт 2-5/8\" -> ниши 58\" -> верх 93-1/4\" AFF · края 35\"")) + '</span>' +
+      '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" title="?live_refresh=1" style="padding:4px 9px;font-size:0.78rem;">↻ Refresh</button><details class="u4h-quiet-opts">' +
+        '<summary>' + esc(t("Options & Tile List ▾", "Opciones y Materiales ▾", "Опции и материалы ▾")) + '</summary>' +
+        '<div class="u4h-quiet-opts-body">' +
+          '<button type="button" class="u4h-pill' + (state.huddle ? " is-active" : "") + '" data-huddle="1">EN + ES</button>' +
+          '<button type="button" class="u4h-pill' + (state.showAll ? " is-active" : "") + '" data-show-all="1">' + esc(state.showAll ? t("1 Step at a Time", "1 Paso a la Vez", "По 1 шагу") : t("Show All 5 Steps", "Ver los 5 Pasos", "Все 5 шагов")) + '</button>' +
+          '<button type="button" class="u4h-pill' + (state.view === "bom" ? " is-active" : "") + '" data-toggle-bom="1">' + esc(t("Tile & Grout List", "Lista de Azulejo y Boquilla", "Ведомость плитки")) + '</button>' +
+          '<a class="u4h-btn is-primary" href="' + esc(pdfHref) + '" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.8rem;">' + esc(t("⬇ Printable Tile PDF", "⬇ PDF de Azulejo", "⬇ PDF плитки")) + '</a>' +
         '</div>' +
-        '<div class="u4b-stick-bar"><div class="u4b-stick-fill" style="width:' + pct + '%;"></div></div>' +
-        '<div class="u4b-stick-cuts">' + esc(cuts) + '</div>' +
-        '<div class="u4b-stick-meta">' + esc(pick("Stick #", "Tira #", "Рейка #")) + esc(sk.stick_no) + ': ' + esc(sk.used_in) + '" / 96" (' + esc(sk.offcut_in) + '" ' + esc(pick("offcut", "sobrante", "остаток")) + ') — ' + esc(clampWords(locField(sk, "note"), 20)) + '</div>' +
-      '</div>';
-    }
-    html += '</div></section>';
-    return html;
-  }
-
-  /* ========================== TAB 4: TILE, NICHE & REAL SITE PHOTOS ========================== */
-  function buildTileNicheSvg() {
-    // 1:1 scale: 1 in = 4 px; Field back wall 69-5/16" (277.25px), height 71-1/4" above 22" rim (285px)
-    var s = 4;
-    var ox = 44, oy = 32;
-    var w = 69.3125 * s;
-    var h = 71.25 * s;
-    // Both niches have tops aligned @ +36" above 22" tub rim => 71.25" - 36" = 35.25" down from 93-1/4" top
-    var nicheTopY = oy + 35.25 * s;
-    var n1X = ox + 19 * s, n1W = 11 * s, n1H = 19 * s;
-    var n2X = ox + 37.5 * s, n2W = 7.5 * s, n2H = 14 * s;
-    // Slab diagram on right: 24" x 48" scaled 4 px/in -> 96 x 192 px
-    var sx1 = Math.round(ox + w + 38);
-    var sy1 = oy + 24;
-
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 600 370" role="img" aria-label="' + esc(pick("1:1 Tub Alcove Tile & 24x48 Niche Slab Cut Diagram", "Diagrama 1:1 de Azulejo y Corte de Losas 24x48", "Схема 1:1 плитки ванны и раскроя плит 24x48")) + '">' +
-      '<rect x="' + ox + '" y="' + oy + '" width="' + w.toFixed(1) + '" height="' + h + '" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>' +
-      '<rect x="' + ox + '" y="' + oy + '" width="' + w.toFixed(1) + '" height="8" fill="#0f766e" opacity="0.25"/>' +
-      '<text x="' + (ox + w / 2).toFixed(1) + '" y="' + (oy - 8) + '" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" fill="currentColor">93-1/4" AFF · Run A Bullnose (69-5/16" Field · ← W | E →)</text>' +
-      // Side-by-side Niche 1 (11"x19") & Niche 2 (7.5"x14"), tops aligned @ +36" above rim
-      '<line x1="' + (ox + 12) + '" y1="' + nicheTopY + '" x2="' + (ox + w - 12).toFixed(1) + '" y2="' + nicheTopY + '" stroke="#0f766e" stroke-width="1" stroke-dasharray="3 3"/>' +
-      '<rect x="' + n1X + '" y="' + nicheTopY + '" width="' + n1W + '" height="' + n1H + '" fill="#e2e8f0" stroke="#0f766e" stroke-width="2"/>' +
-      '<text x="' + (n1X + n1W / 2) + '" y="' + (nicheTopY + 36) + '" text-anchor="middle" font-size="9.5" font-weight="700" font-family="ui-monospace,monospace" fill="#0f172a">11"×19"</text>' +
-      '<rect x="' + n2X + '" y="' + nicheTopY + '" width="' + n2W + '" height="' + n2H + '" fill="#e2e8f0" stroke="#0f766e" stroke-width="2"/>' +
-      '<text x="' + (n2X + n2W / 2) + '" y="' + (nicheTopY + 30) + '" text-anchor="middle" font-size="8.5" font-weight="700" font-family="ui-monospace,monospace" fill="#0f172a">7.5×14</text>' +
-      '<text x="' + (ox + w / 2).toFixed(1) + '" y="' + (nicheTopY - 6) + '" text-anchor="middle" font-size="9.5" font-family="ui-monospace,monospace" fill="#0f766e">Aligned Niche Tops @ +36" Above Tub Rim</text>' +
-      // Bottom tub rim
-      '<line x1="' + (ox - 10) + '" y1="' + (oy + h) + '" x2="' + (ox + w + 10).toFixed(1) + '" y2="' + (oy + h) + '" stroke="#0f172a" stroke-width="3"/>' +
-      '<text x="' + (ox + w / 2).toFixed(1) + '" y="' + (oy + h + 18) + '" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" fill="currentColor">22" AFF Tub Rim · Anti-Sliver Start 2-5/8"</text>' +
-      // Right: 2x 24"x48" Slabs
-      '<rect x="' + sx1 + '" y="' + sy1 + '" width="96" height="192" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>' +
-      '<line x1="' + sx1 + '" y1="' + (sy1 + 96) + '" x2="' + (sx1 + 96) + '" y2="' + (sy1 + 96) + '" stroke="#0f766e" stroke-dasharray="4 2"/>' +
-      '<text x="' + (sx1 + 48) + '" y="' + (sy1 - 8) + '" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" fill="currentColor">Slab 1 (24"×48")</text>' +
-      '<text x="' + (sx1 + 48) + '" y="' + (sy1 + 52) + '" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="#0f172a">11×19 Back</text>' +
-      '<text x="' + (sx1 + 48) + '" y="' + (sy1 + 146) + '" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="#0f172a">7.5×14 Back</text>' +
-      '<rect x="' + (sx1 + 112) + '" y="' + sy1 + '" width="96" height="192" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>' +
-      '<line x1="' + (sx1 + 112) + '" y1="' + (sy1 + 96) + '" x2="' + (sx1 + 208) + '" y2="' + (sy1 + 96) + '" stroke="#0f766e" stroke-dasharray="4 2"/>' +
-      '<text x="' + (sx1 + 160) + '" y="' + (sy1 - 8) + '" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" fill="currentColor">Slab 2 (24"×48")</text>' +
-      '<text x="' + (sx1 + 160) + '" y="' + (sy1 + 52) + '" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="#0f172a">2× Pitched Sills</text>' +
-      '<text x="' + (sx1 + 160) + '" y="' + (sy1 + 146) + '" text-anchor="middle" font-size="10" font-family="ui-monospace,monospace" fill="#0f172a">Jambs + Heads</text>' +
-    '</svg></div>';
-  }
-
-  function renderTileTab() {
-    var ts = (state.data.actionable_shop_schedules || {}).tile_course_and_cut_schedule || {};
-    var bullnose = ts.bullnose_46pc_cut_schedule || [];
-    var niche = ts.porcelain_niche_24x48_slab_cut_diagram || {};
-    var nicheOrder = niche.four_step_hidden_edge_order || [];
-    var measSvg = state.lang === "es" ? "bathroom-tub-surround-measurements-es.svg" : "bathroom-tub-surround-measurements-en.svg";
-
-    var html = '<section class="u4h-card">';
-    html += '<div class="u4h-card-head"><div>' +
-      '<h1 class="u4h-title">' + esc(pick("Wet-Zone Tile, 46-Pc Bullnose & Niche Slabs", "Azulejo, 46 Boleados y Losas de Nicho", "Плитка мокрой зоны, 46 булноузов и ниши")) + '</h1>' +
-      '<p class="u4h-sub">' + esc(pick("Zero metal trims. Set 2-5/8\" anti-sliver start course above tub rim up to 93-1/4\" AFF with 35\" plumb stops.", "Cero perfiles metálicos. Inicia con hilada de 2-5/8\" sobre la tina hasta 93-1/4\" SNPT con topes a 35\".", "Без металлических профилей. Стартовый ряд 2-5/8\" от борта ванны до 93-1/4\" AFF, вертикальный край 35\".")) + '</p>' +
-    '</div></div>';
-
-    html += '<div class="u4b-hero-card u4-zoom-wrap">' +
-      '<img src="' + IMG_BASE + '2026-11-29_Unit4-Bathroom-RevR4-North-Tub-Alcove-and-Tile-Elevation.jpg" alt="' + esc(pick("North Tub Alcove & Wall Tile Elevation", "Alzado Norte de Tina y Azulejo", "Развёртка северной стены с ванной")) + '" loading="eager">' +
-      '<div class="u4b-hero-cap">' + esc(pick("Concept Elevation: North Tub Alcove, dual porcelain niches, and 93-1/4\" bullnose datum.", "Alzado Conceptual: Nichos de porcelanato y remate boleado a 93-1/4\".", "Концепт-развёртка: ниши из керамогранита и верхняя кромка 93-1/4\".")) + '</div>' +
+      '</details>' +
     '</div>';
 
-    html += buildTileNicheSvg();
+    var headerCard = '<div class="u4h-card" style="padding:10px 14px;margin-bottom:10px;">' +
+      '<h1 class="u4h-title" style="margin:0 0 8px;">' + esc(t("Bathroom Tile & Niches Plan (Steps 1–5)", "Baño: Plan de Azulejo y Nichos (Pasos 1–5)", "Ванная: План плитки и ниш (Шаги 1–5)")) + '</h1>' +
+      '<div class="u4h-pill-group" role="tablist" aria-label="Ordered tile steps">' +
+        steps.map(function (s, i) {
+          return '<button type="button" class="u4h-pill' + (!state.showAll && state.view === "steps" && i === idx ? " is-active" : "") + '" data-step-idx="' + i + '">' + esc(t(s.pillEn, s.pillEs, s.pillRu)) + '</button>';
+        }).join("") +
+      '</div></div>';
 
-    // 4-Step Hidden-Edge Niche Assembly
-    if (nicheOrder.length) {
-      html += '<div class="u4b-section-div"><h2 class="u4h-title">' + esc(pick("4-Step Hidden-Edge Porcelain Niche Assembly", "Armado de Nicho en 4 Pasos (Bordes Ocultos)", "Сборка ниши в 4 шага (скрытые торцы)")) + '</h2></div>';
-      html += '<ul class="u4h-info-list">';
-      for (var n = 0; n < nicheOrder.length; n++) {
-        html += '<li>' + esc(clampWords(nicheOrder[n], 28)) + '</li>';
-      }
-      html += '</ul>';
+    var body = "";
+    if (state.view === "bom") {
+      body = renderMaterialsDrawer();
+    } else if (state.showAll) {
+      steps.forEach(function (s, i) { body += renderSingleStep(s, i, steps.length); });
+      body += renderMaterialsDrawer();
+    } else {
+      body = renderSingleStep(steps[idx], idx, steps.length);
     }
 
-    // 46-Piece Bullnose Table
-    html += '<div class="u4b-section-div"><h2 class="u4h-title">' + esc(pick("46-Piece 2\"×6\" Bullnose & C1 Corner Cut Schedule", "Cortes de 46 Piezas Boleado 2\"×6\" y Esquina C1", "Раскрой 46 шт. булноуза 2\"×6\" и угла C1")) + '</h2></div>';
-    html += '<div class="u4b-table-wrap"><table class="u4b-table"><thead><tr>' +
-      '<th>' + esc(pick("Run", "Tramo", "Участок")) + '</th>' +
-      '<th>' + esc(pick("SKU", "SKU", "Арт.")) + '</th>' +
-      '<th>' + esc(pick("Qty", "Cant.", "Кол-во")) + '</th>' +
-      '<th>' + esc(pick("Orientation", "Orientación", "Ориентация")) + '</th>' +
-    '</tr></thead><tbody>';
-    for (var bi = 0; bi < bullnose.length; bi++) {
-      var r = bullnose[bi];
-      html += '<tr>' +
-        '<td><strong>' + esc(cleanUiText(r.run || "")) + '</strong></td>' +
-        '<td><code>' + esc(cleanUiText(r.sku || "")) + '</code></td>' +
-        '<td>' + esc(r.cut_pcs || r.qty || "-") + '</td>' +
-        '<td>' + esc(clampWords(r.orientation || "", 20)) + '</td>' +
-      '</tr>';
-    }
-    html += '</tbody></table></div>';
-
-    // STRICTLY SEPARATED REAL UNIT 4 SITE PHOTOS
-    html += '<div class="u4b-section-div">' +
-      '<h2 class="u4h-title">' + esc(pick("Real Unit 4 Site Reference Photos (Not Mockups)", "Fotos Reales de Obra Unidad 4 (No son Renders)", "Реальные фото с объекта Кв. 4 (не рендеры)")) + '</h2>' +
-      '<p class="u4h-sub">' + esc(pick("Actual open-wall framing, copper/ABS rough-in, and field-measured tub surround before close-in.", "Estructura real abierta, plomería cobre/ABS y medidas reales en obra antes de cerrar.", "Фактический открытый каркас, разводка меди/ABS и реальные замеры до зашивки.")) + '</p>' +
-    '</div>';
-
-    var sitePhotos = [
-      { file: "2026-11-24_U4_Bathroom_Site-Photo_West-Wall-Full-Open-Framing_IMG_5491.jpg", en: "Site Photo: West Wall Open Framing (IMG 5491)", es: "Foto Obra: Muro Oeste Abierto (IMG 5491)", ru: "Фото объекта: Западная стена каркас (IMG 5491)" },
-      { file: "2026-11-24_U4_Bathroom_Site-Photo_West-Wall-Tape-Studs-Blocking_IMG_5489.jpg", en: "Site Photo: West Wall Stud & Blocking Tape Check (IMG 5489)", es: "Foto Obra: Cinta en Postes y Refuerzos Oeste (IMG 5489)", ru: "Фото объекта: Замер стоек и закладных (IMG 5489)" },
-      { file: "2026-11-24_U4_Bathroom_Site-Photo_West-Wall-Copper-and-ABS-Drain-Offset_IMG_5490.jpg", en: "Site Photo: Copper Supply & ABS Drain Offset (IMG 5490)", es: "Foto Obra: Cobre y Desagüe ABS Desfasado (IMG 5490)", ru: "Фото объекта: Медные трубы и слив ABS (IMG 5490)" },
-      { file: "bathroom-tub-surround-source.jpg", en: "Site Photo: Existing Tub Alcove Field Reference", es: "Foto Obra: Referencia Real de Nicho de Tina", ru: "Фото объекта: Реальная ниша ванны" },
-      { file: measSvg, en: "Field Diagram: Measured Tub Surround Dimensions", es: "Diagrama Real: Medidas de Campo en Tina", ru: "Схема замеров: Размеры ниши ванны" }
-    ];
-
-    html += '<div class="u4b-img-grid">';
-    for (var sp = 0; sp < sitePhotos.length; sp++) {
-      var ph = sitePhotos[sp];
-      html += '<figure class="u4b-hero-card u4-zoom-wrap" style="margin:0;">' +
-        '<img src="' + IMG_BASE + ph.file + '" alt="' + esc(pick(ph.en, ph.es, ph.ru)) + '" loading="eager">' +
-        '<figcaption class="u4b-hero-cap">' + esc(pick(ph.en, ph.es, ph.ru)) + '</figcaption>' +
-      '</figure>';
-    }
-    html += '</div></section>';
-    return html;
-  }
-
-  /* ========================== TAB 5: INTERACTIVE 1:1 PLAN, #13 & PDFs ========================== */
-  function buildFloorPlanSvg(devices) {
-    // 1:1 scale: 1 in = 6 px; Room 72.125" (W->E) x 82.125" (N->S)
-    var s = 6;
-    var ox = 54, oy = 46;
-    var rw = 72.125 * s; // 432.75
-    var rh = 82.125 * s; // 492.75
-    var svgW = Math.ceil(ox + rw + 64); // 551
-    var svgH = Math.ceil(oy + rh + 66); // 605
-    state.lastScaleInfo = { scaleX: s, scaleY: s, ratio: 1 };
-
-    function px(xIn) { return ox + Number(xIn || 0) * s; }
-    function py(yIn) { return oy + Number(yIn || 0) * s; }
-
-    var devCoords = {
-      BFAN: { x: 12.5, y: 15.0 },
-      BLT: { x: 36.0, y: 41.0 },
-      BSW: { x: 10.0, y: 78.0 },
-      V1: { x: 4.5, y: 56.0 },
-      T1: { x: 67.5, y: 66.0 },
-      "B20-L": { x: 4.5, y: 44.0 },
-      "B20-R": { x: 4.5, y: 72.0 }
-    };
-
-    var pins = "";
-    for (var i = 0; i < devices.length; i++) {
-      var dv = devices[i];
-      var id = dv.id || "";
-      var pt = devCoords[id] || { x: Number(dv.x_in || 36), y: Number(dv.y_in || 41) };
-      if (dv.x_in != null && dv.y_in != null && !isNaN(Number(dv.x_in)) && !isNaN(Number(dv.y_in))) {
-        pt = { x: Number(dv.x_in), y: Number(dv.y_in) };
-      }
-      var cx = px(Math.min(70.0, Math.max(2.2, pt.x)));
-      var cy = py(Math.min(79.8, Math.max(2.2, pt.y)));
-      var isSel = state.selectedDevice === id;
-      pins += '<g class="u4b-dev-pin" data-dev-id="' + esc(id) + '" style="cursor:pointer;">' +
-        '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (isSel ? 14 : 11.5) + '" fill="' + (isSel ? "#0f766e" : "#ffffff") + '" stroke="#0f766e" stroke-width="' + (isSel ? 3 : 2) + '"/>' +
-        '<text x="' + cx.toFixed(1) + '" y="' + (cy + 3.2).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="700" font-family="ui-monospace,monospace" fill="' + (isSel ? "#ffffff" : "#0f172a") + '">' + esc(id) + '</text>' +
-      '</g>';
-    }
-
-    var compN = pick("N", "N", "С");
-    var compS = pick("S", "S", "Ю");
-    var compE = pick("E", "E", "В");
-    var compW = pick("W", "O", "З");
-
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="' + esc(pick("1:1 Bathroom Floor Plan and Circuit #13 Devices", "Planta 1:1 del Baño y Circuito #13", "План ванной 1:1 и цепь #13")) + '">' +
-      // Room interior
-      '<rect x="' + ox + '" y="' + oy + '" width="' + rw.toFixed(1) + '" height="' + rh.toFixed(1) + '" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>' +
-      // North marble tub deck (72-1/8" x 32") + Kohler K-1821 (66"x32" soaking tub)
-      '<rect x="' + ox + '" y="' + oy + '" width="' + rw.toFixed(1) + '" height="' + (32 * s) + '" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>' +
-      '<rect x="' + px(3.0625).toFixed(1) + '" y="' + (oy + 10) + '" width="' + (66 * s) + '" height="' + (32 * s - 20) + '" rx="14" fill="#f0f9ff" stroke="#0369a1" stroke-width="1.2"/>' +
-      '<text x="' + px(36.06).toFixed(1) + '" y="' + py(15.5).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace" fill="#0c4a6e">Kohler K-1821 (66"×32" Tub · 69-5/16" Field)</text>' +
-      // 35" Wet Tile Plumb Stop line
-      '<line x1="' + ox + '" y1="' + py(35).toFixed(1) + '" x2="' + (ox + rw).toFixed(1) + '" y2="' + py(35).toFixed(1) + '" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="6 4"/>' +
-      '<text x="' + (ox + rw - 8).toFixed(1) + '" y="' + (py(35) - 5).toFixed(1) + '" text-anchor="end" font-size="10" font-family="ui-monospace,monospace" fill="#0f766e">35" Wet Tile Stop</text>' +
-      // J-01 East Toilet Furring + 10" Rough-In WC envelope (24.5" deep x 17" wide)
-      '<rect x="' + px(70.5).toFixed(1) + '" y="' + py(35).toFixed(1) + '" width="' + (1.625 * s).toFixed(1) + '" height="' + (47.125 * s).toFixed(1) + '" fill="#fde68a" stroke="#b45309" stroke-width="1"/>' +
-      '<rect x="' + px(46).toFixed(1) + '" y="' + py(50).toFixed(1) + '" width="' + (24.5 * s) + '" height="' + (17 * s) + '" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>' +
-      '<text x="' + px(58.25).toFixed(1) + '" y="' + py(59).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" font-family="ui-monospace,monospace" fill="#92400e">10" WC + J-01</text>' +
-      // West 24"x18" Pedestal Sink envelope
-      '<rect x="' + ox + '" y="' + py(47.375).toFixed(1) + '" width="' + (18 * s) + '" height="' + (24 * s) + '" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>' +
-      '<text x="' + px(9.5).toFixed(1) + '" y="' + py(60).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-family="ui-monospace,monospace" fill="#1e293b">24"×18" Sink</text>' +
-      // South 28" Outward Door
-      '<line x1="' + px(10).toFixed(1) + '" y1="' + (oy + rh).toFixed(1) + '" x2="' + px(38).toFixed(1) + '" y2="' + (oy + rh).toFixed(1) + '" stroke="#0f766e" stroke-width="5"/>' +
-      '<text x="' + px(24).toFixed(1) + '" y="' + (oy + rh + 18).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-family="ui-monospace,monospace" fill="currentColor">28" Outward Door -> Hall</text>' +
-      // Attic JB-BATH marker
-      '<rect x="' + px(30).toFixed(1) + '" y="' + py(28).toFixed(1) + '" width="52" height="18" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>' +
-      '<text x="' + px(34.3).toFixed(1) + '" y="' + (py(28) + 12).toFixed(1) + '" text-anchor="middle" font-size="9" font-family="ui-monospace,monospace" fill="#991b1b">JB-BATH</text>' +
-      // Compass rose (top-right margin)
-      '<g transform="translate(' + (svgW - 30) + ',34)">' +
-        '<circle cx="0" cy="0" r="18" fill="none" stroke="#64748b" stroke-width="1"/>' +
-        '<text x="0" y="-7" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">' + esc(compN) + '</text>' +
-        '<text x="0" y="13" text-anchor="middle" font-size="9" fill="currentColor">' + esc(compS) + '</text>' +
-        '<text x="11" y="3" text-anchor="middle" font-size="9" fill="currentColor">' + esc(compE) + '</text>' +
-        '<text x="-11" y="3" text-anchor="middle" font-size="9" fill="currentColor">' + esc(compW) + '</text>' +
-      '</g>' +
-      // Dimension captions
-      '<text x="' + (ox + rw / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace" fill="currentColor">72-1/8" (West -> East) · 1:1 Scale</text>' +
-      '<text x="18" y="' + (oy + rh / 2).toFixed(1) + '" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" fill="currentColor" transform="rotate(-90 18 ' + (oy + rh / 2).toFixed(1) + ')">82-1/8" (North -> South)</text>' +
-      pins +
-    '</svg></div>';
-  }
-
-  function renderPlanTab() {
-    var elec = state.data.electrical_circuit_13 || {};
-    var devices = elec.devices || [];
-    var blocking = (state.data.actionable_shop_schedules || {}).blocking_and_roughin_coordinates || [];
-
-    var activeDev = devices[0] || {};
-    for (var i = 0; i < devices.length; i++) {
-      if (devices[i].id === state.selectedDevice) { activeDev = devices[i]; break; }
-    }
-
-    var html = '<section class="u4h-card">';
-    html += '<div class="u4h-card-head"><div>' +
-      '<h1 class="u4h-title">' + esc(pick("Interactive 1:1 Plan, Circuit #13 & Master PDFs", "Plano 1:1, Circuito #13 y PDFs Maestros", "План 1:1, цепь #13 и мастер-PDF")) + '</h1>' +
-      '<p class="u4h-sub">' + esc(pick("Click any Circuit #13 device pin (Dining Subpanel, 20A) to inspect coordinates, height, and rough-in rules.", "Toca cualquier dispositivo del Circuito #13 (Subpanel Comedor, 20A) para ver coordenadas y altura.", "Нажмите на любой прибор цепи #13 (щит столовой, 20А), чтобы увидеть координаты и высоту.")) + '</p>' +
-    '</div></div>';
-
-    html += renderPdfBar();
-    html += buildFloorPlanSvg(devices);
-
-    // Device selector chips
-    html += '<div class="u4h-pill-group" style="margin:10px 0;">';
-    for (var d = 0; d < devices.length; d++) {
-      var dv = devices[d];
-      html += '<button type="button" class="u4h-pill' + (dv.id === state.selectedDevice ? " is-active" : "") + '" data-dev-id="' + esc(dv.id) + '">' + esc(dv.id) + '</button>';
-    }
-    html += '</div>';
-
-    // Selected Device Inspector
-    var devDesc = cleanUiText(
-      (activeDev.desc && (activeDev.desc[state.lang] || activeDev.desc.en)) ||
-      activeDev["note_" + state.lang] ||
-      activeDev.note_en ||
-      activeDev.label ||
-      ""
-    );
-    html += '<div class="u4h-info-box" style="margin-bottom:14px;">' +
-      '<div class="u4h-info-title">' + esc(cleanUiText(activeDev.id || "")) + ' · ' + esc(cleanUiText(activeDev.name || activeDev.type || "Circuit #13")) + '</div>' +
-      '<p style="margin:4px 0 0;">' +
-        esc(pick("Circuit #13 (Dining Subpanel · 20A) · ", "Circuito #13 (Subpanel Comedor · 20A) · ", "Цепь #13 (Щит столовой · 20А) · ")) +
-        (activeDev.aff_in ? esc(pick("Height: ", "Altura: ", "Высота: ")) + esc(cleanUiText(activeDev.aff_in)) + " · " : "") +
-        esc(clampWords(devDesc, 34)) +
-      '</p>' +
-    '</div>';
-
-    // 14-Row Wood Blocking & Rough-In Table
-    html += '<div class="u4b-section-div"><h2 class="u4h-title">' + esc(pick("Wood Blocking & Rough-In Coordinates (14 Items)", "Refuerzos de Madera y Coordenadas (14 Puntos)", "Деревянные закладные и привязки (14 позиций)")) + '</h2></div>';
-    html += '<div class="u4b-table-wrap"><table class="u4b-table"><thead><tr>' +
-      '<th>' + esc(pick("ID & Wall", "ID y Muro", "Код и стена")) + '</th>' +
-      '<th>' + esc(pick("Station", "Posición", "Позиция")) + '</th>' +
-      '<th>' + esc(pick("Height (AFF)", "Altura (SNPT)", "Высота (AFF)")) + '</th>' +
-      '<th>' + esc(pick("Blocking & Rule", "Refuerzo y Regla", "Закладная и правило")) + '</th>' +
-    '</tr></thead><tbody>';
-    for (var k = 0; k < blocking.length; k++) {
-      var b = blocking[k];
-      html += '<tr>' +
-        '<td><strong>' + esc(cleanUiText(b.id || "")) + '</strong><br><span>' + esc(cleanUiText(b.wall || "")) + '</span></td>' +
-        '<td>' + esc(clampWords(b.station_in || "", 16)) + '</td>' +
-        '<td>' + esc(cleanUiText(b.aff_in || "")) + '</td>' +
-        '<td>' + esc(clampWords((b.spec || "") + " — " + (b.rule || ""), 28)) + '</td>' +
-      '</tr>';
-    }
-    html += '</tbody></table></div>';
-
-    // Doorway reference render
-    html += '<div class="u4b-hero-card u4-zoom-wrap">' +
-      '<img src="' + IMG_BASE + '2026-11-26_Unit4-Bathroom-RevR3-Locked-3Bay-Doorway-Reference-Render.jpg" alt="' + esc(pick("Doorway Reference Concept Render", "Render de Referencia Puerta", "Концепт-рендер дверного проёма")) + '" loading="eager">' +
-      '<div class="u4b-hero-cap">' + esc(pick("Concept Render: Locked 28-inch outward-swing hallway door and South wainscot pier.", "Render Conceptual: Puerta de 28 pulgadas hacia el pasillo y lambrín Sur.", "Концепт-рендер: дверь 28 дюймов наружу в коридор и южная секция панелей.")) + '</div>' +
-    '</div>';
-
-    html += '</section>';
-    return html;
-  }
-
-  function renderPager() {
-    var idx = 0;
-    for (var i = 0; i < TABS.length; i++) {
-      if (TABS[i].id === state.step) { idx = i; break; }
-    }
-    var prev = idx > 0 ? TABS[idx - 1] : null;
-    var next = idx < TABS.length - 1 ? TABS[idx + 1] : null;
-    return '<div class="u4h-pager">' +
-      '<button type="button" class="u4h-pager-btn" data-step="' + (prev ? prev.id : "") + '"' + (prev ? "" : " disabled") + '>← ' + esc(prev ? pick(prev.en, prev.es, prev.ru) : pick("Start", "Inicio", "Начало")) + '</button>' +
-      '<span class="u4h-pager-count">' + (idx + 1) + ' / ' + TABS.length + '</span>' +
-      '<button type="button" class="u4h-pager-btn is-next" data-step="' + (next ? next.id : "") + '"' + (next ? "" : " disabled") + '>' + esc(next ? pick(next.en, next.es, next.ru) : pick("Done", "Fin", "Готово")) + ' →</button>' +
-    '</div>';
-  }
-
-  function renderPrintSheets() {
-    var pr = document.getElementById("u4PrintRoot");
-    if (!pr || !state.data) return;
-    pr.innerHTML = '<section class="u4-print-page">' +
-      '<h2>Unit 4 Bathroom Master Plan (Rev R4)</h2>' +
-      '<p>Official 6-sheet print packet: ' + PDF_EN + ' / ' + PDF_ES + '</p>' +
-    '</section>';
-  }
-
-  function wireEvents() {
-    var body = document.getElementById("u4hBody");
-    if (!body) return;
-
-    body.querySelectorAll("[data-step]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var s = btn.getAttribute("data-step");
-        if (s) setStep(s, true);
-      });
-    });
-
-    body.querySelectorAll("[data-bom-status]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        state.bomStatus = btn.getAttribute("data-bom-status") || "all";
-        renderAll();
-      });
-    });
-
-    body.querySelectorAll("[data-bom-cat]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        state.bomCategory = btn.getAttribute("data-bom-cat") || "all";
-        renderAll();
-      });
-    });
-
-    body.querySelectorAll("[data-combo]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        state.combo = btn.getAttribute("data-combo") === "B" ? "B" : "A";
-        renderAll();
-      });
-    });
-
-    body.querySelectorAll("[data-dev-id]").forEach(function (el) {
-      el.addEventListener("click", function () {
-        state.selectedDevice = el.getAttribute("data-dev-id") || "BFAN";
-        renderAll();
-      });
-    });
-  }
-
-  function renderAll() {
-    if (!state.data) return;
-    document.documentElement.lang = state.lang;
-    renderHoldStrip();
-
-    var body = document.getElementById("u4hBody");
-    if (!body) return;
-
-    var tabContent = "";
-    if (state.step === "materials") tabContent = renderMaterialsTab();
-    else if (state.step === "wainscot") tabContent = renderWainscotTab();
-    else if (state.step === "tile") tabContent = renderTileTab();
-    else if (state.step === "plan") tabContent = renderPlanTab();
-    else tabContent = renderStepsTab();
-
-    body.innerHTML = renderTabBar() + tabContent + renderPager();
-    renderPrintSheets();
-    wireEvents();
+    host.innerHTML = top + headerCard + body;
 
     if (window.U4ZoomPan && typeof window.U4ZoomPan.attach === "function") {
       try { window.U4ZoomPan.attach(); } catch (_) {}
@@ -812,102 +608,129 @@
       try { window.U4PinDragger.attach(); } catch (_) {}
     }
     if (window.U4PlanNav && typeof window.U4PlanNav.reportPlanContext === "function") {
-      window.U4PlanNav.reportPlanContext({ step: state.step });
+      var cur = steps[idx];
+      window.U4PlanNav.reportPlanContext({
+        step: "step-" + cur.num,
+        pbpStep: cur.num,
+        summary: "Bathroom Tile & Niches Plan (" + state.liveRev + ") · Step " + cur.num + "/5: " + cur.titleEn + " · " + cur.guardEn
+      });
     }
   }
 
-  function init() {
-    var params = new URLSearchParams(window.location.search || "");
-    if (params.get("lang")) state.lang = normLang(params.get("lang"));
-    else {
-      try {
-        var saved = localStorage.getItem("u4_lang");
-        if (saved) state.lang = normLang(saved);
-      } catch (_) {}
-    }
+  function syncFromHash() {
+    var h = (window.location.hash || "").replace(/^#/, "");
+    var hp = new URLSearchParams(h.indexOf("=") >= 0 ? h : (h ? "step=" + h : ""));
+    var raw = String(hp.get("step") || "").toLowerCase();
+    if (raw === "bom" || raw === "materials") { state.view = "bom"; return true; }
+    var n = parseInt(raw.replace(/^step-?/, ""), 10);
+    if (!isNaN(n) && n >= 1 && n <= 5) { state.view = "steps"; state.stepIdx = n - 1; return true; }
+    return false;
+  }
 
-    var hashStep = readHashStep();
-    if (hashStep) state.step = hashStep;
+  window.U4PLAN = {
+    getState: function () {
+      var steps = getSteps();
+      var cur = steps[state.stepIdx] || steps[0];
+      return {
+        ok: true,
+        planId: "bathroom-tile",
+        revision: state.liveRev,
+        liveSource: state.liveSource,
+        step: "step-" + cur.num,
+        phase: cur.num,
+        summary: "Bathroom Tile & Niches Plan · Step " + cur.num + "/5 (" + cur.titleEn + ")"
+      };
+    },
+    setLang: function (l) { state.lang = normLang(l); render(); },
+    getLang: function () { return state.lang; },
+    applyLiveData: applyLiveBathroomData
+  };
 
-    window.addEventListener("hashchange", function () {
-      var hs = readHashStep();
-      if (hs && hs !== state.step) {
-        state.step = hs;
-        renderAll();
+  window.U4PlanControl = {
+    showView: function (args) {
+      if (args && args.step) {
+        var n = parseInt(String(args.step).replace(/\D+/g, ""), 10);
+        if (!isNaN(n) && n >= 1 && n <= 5) { state.stepIdx = n - 1; state.view = "steps"; }
       }
-    });
+      render();
+      return window.U4PLAN.getState();
+    },
+    applyLiveData: applyLiveBathroomData,
+    reloadLiveData: function (truth) {
+      if (truth && truth.data) return applyLiveBathroomData(truth.data, truth.meta, truth);
+      return false;
+    },
+    getState: function () { return window.U4PLAN.getState(); }
+  };
 
-    window.U4PLAN = {
-      id: "bathroom-tile",
-      roomKey: "bathroom",
-      documentId: "bathroom-tile",
-      rev: "Rev R4",
-      getLang: function () { return state.lang; },
-      setLang: function (l) { state.lang = normLang(l); renderAll(); },
-      getState: function () { return { step: state.step, lang: state.lang, combo: state.combo, selectedDevice: state.selectedDevice }; },
-      setStep: function (s) { setStep(s, true); },
-      getScaleInfo: function () { return state.lastScaleInfo; },
-      render: renderAll
-    };
-
-    window.U4PlanControl = {
-      getState: function () { return window.U4PLAN.getState(); },
-      showView: function (viewId) { setStep(viewId, true); return { ok: true, step: state.step }; },
-      applyChange: function (patch) {
-        if (!patch) return { ok: false };
-        if (patch.step) state.step = patch.step;
-        if (patch.combo) state.combo = patch.combo === "B" ? "B" : "A";
-        if (patch.selectedDevice) state.selectedDevice = patch.selectedDevice;
-        renderAll();
-        return { ok: true, state: window.U4PLAN.getState() };
-      }
-    };
+  function boot() {
+    loadProgress();
+    var sp = new URLSearchParams(window.location.search || "");
+    if (sp.get("lang")) state.lang = normLang(sp.get("lang"));
+    syncFromHash();
 
     if (window.U4PlanNav && document.getElementById("u4hTopbar")) {
       window.U4PlanNav.init({
         planId: "bathroom-tile",
         headerEl: document.getElementById("u4hTopbar"),
-        onLangChange: function (l) {
-          state.lang = normLang(l);
-          renderAll();
-        },
-        onThemeChange: function () {
-          renderAll();
-        }
+        onLangChange: function (l) { state.lang = normLang(l); render(); },
+        onThemeChange: function () { render(); },
+        onPlanData: applyLiveBathroomData
       });
+      state.lang = window.U4PlanNav.getLang ? normLang(window.U4PlanNav.getLang()) : state.lang;
     }
 
     if (window.U4LiveAi && typeof window.U4LiveAi.init === "function") {
       window.U4LiveAi.init({
         planId: "bathroom-tile",
         room: "bathroom",
-        titleEn: "Bathroom Master Plan (Rev R4)",
-        titleEs: "Plan Maestro del Baño (Rev R4)",
-        titleRu: "Мастер-план ванной (Ред. R4)",
-        getContext: function () { return window.U4PLAN.getState(); }
+        titleEn: "Bathroom Tile & Niches Plan",
+        titleEs: "Baño: Plan de Azulejo y Nichos",
+        titleRu: "Ванная: План плитки и ниш",
+        getContext: function () { return window.U4PLAN.getState().summary; }
       });
     }
 
-    fetch("./bathroom-plan-data.json?v=rev011")
-      .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      })
-      .then(function (json) {
-        state.data = json;
-        renderAll();
-      })
-      .catch(function (err) {
-        var body = document.getElementById("u4hBody");
-        if (body) {
-          body.innerHTML = '<div class="u4h-card"><p>Unable to load bathroom plan data (' + esc(err && err.message) + ').</p></div>';
+    window.addEventListener("hashchange", function () { if (syncFromHash()) render(); });
+    var host = document.getElementById("u4hBody");
+    if (host) {
+      host.addEventListener("change", function (ev) {
+        var chk = ev.target.closest("[data-chk]");
+        if (chk) {
+          state.checked[chk.getAttribute("data-chk")] = Boolean(chk.checked);
+          saveProgress();
+          render();
         }
       });
+      host.addEventListener("click", function (ev) {
+        if (ev.target.closest("input[type='checkbox']") || ev.target.closest("a[href]") || ev.target.closest("summary")) return;
+        var b = ev.target.closest("[data-step-idx],[data-huddle],[data-show-all],[data-toggle-bom],[data-u4-refresh]");
+        if (!b) return;
+        if (b.hasAttribute("data-step-idx")) {
+          state.view = "steps";
+          state.stepIdx = parseInt(b.getAttribute("data-step-idx"), 10) || 0;
+          state.showAll = false;
+          saveProgress();
+          window.scrollTo(0, 0);
+        } else if (b.hasAttribute("data-huddle")) {
+          state.huddle = !state.huddle;
+        } else if (b.hasAttribute("data-show-all")) {
+          state.view = "steps";
+          state.showAll = !state.showAll;
+        } else if (b.hasAttribute("data-toggle-bom")) {
+          state.view = state.view === "bom" ? "steps" : "bom";
+        } else if (b.hasAttribute("data-u4-refresh")) {
+          if (window.U4PlanNav && typeof window.U4PlanNav.loadPlanTruth === "function") {
+            window.U4PlanNav.loadPlanTruth("bathroom-tile", { liveRefresh: true, query: "live_refresh=1", onPlanData: applyLiveBathroomData });
+          }
+          return;
+        }
+        render();
+      });
+    }
+    render();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();

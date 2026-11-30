@@ -482,3 +482,39 @@ html[data-theme="dark"] .u4-lai-badge {
 @media(max-width:760px){
   .u4-lai-dock{position:static;justify-content:flex-end;padding:8px 12px;background:var(--panel,#fff)}
 }
+
+/* Note & Session Minutes Meta Bar (Solo Tisa / Solo John / Joint -> to-triage/) */
+.u4-lai-note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--line, #d9dedc);
+  background: var(--panel, #ffffff);
+  font-size: 11.5px;
+}
+.u4-lai-note-meta[hidden] {
+  display: none !important;
+}
+.u4-lai-meta-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line, #d9dedc);
+  background: var(--bg, #f4f5f3);
+  color: var(--fg, #1d2326);
+  font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.u4-lai-meta-pill.is-active {
+  background: var(--accent, #1f5f7a);
+  border-color: var(--accent, #1f5f7a);
+  color: var(--panel, #ffffff);
+}
+.u4-lai-meta-sep {
+  opacity: 0.35;
+  padding: 0 2px;
+}

@@ -85,8 +85,8 @@
       {
         id: 'clash-hvac-feeder-80v100',
         severity: 'HIGH',
-        en: 'Subpanel D04 & attic light check (rescheduled NEXT visit): confirm mounted Eaton BRP20L125G (125A, 20-space) box, exterior feeder entry, 80A feed + conditional 100A main breaker, and switched LED attic light connection.',
-        es: 'Subpanel D04 y luz de ático (visita NEXT reprogramada): confirmar uso de gabinete Eaton BRP20L125G montado, entrada exterior, línea 80A + principal condicional 100A y conexión de lámpara LED.'
+        en: 'Dining Subpanel & attic light check (rescheduled NEXT visit): confirm mounted Eaton BRP20L125G (125A, 20-space) box, exterior feeder entry, 80A feed + conditional 100A main breaker, and switched LED attic light connection.',
+        es: 'Dining Subpanel y luz de ático (visita NEXT reprogramada): confirmar uso de gabinete Eaton BRP20L125G montado, entrada exterior, línea 80A + principal condicional 100A y conexión de lámpara LED.'
       },
       {
         id: 'clash-hvac-roof-leaks',
@@ -105,7 +105,7 @@
   const I18N = {
     en: {
       hdr_title: 'Attic Furnace & Ducts — Interactive Layout',
-      hdr_sub: 'NEXT Planning Walkthrough (Reschedule Requested · Serge + Alex) · Carrier/Bryant Legacy 45k BTU · Zero Prices',
+      hdr_sub: 'NEXT Planning Walkthrough (Reschedule Requested · NEXT HVAC Team) · Carrier/Bryant Legacy 45k BTU · Zero Prices',
       btn_lang: 'Español (MX)',
       btn_circle_on: 'Exit Circle Mode',
       btn_circle_off: 'Circle-to-Correct',
@@ -145,7 +145,7 @@
     },
     es: {
       hdr_title: 'Calefacción y Ductos en Ático — Plano Interactivo',
-      hdr_sub: 'Visita Planeación NEXT (Reprogramación Solicitada · Serge + Alex) · Calefactor Legacy 45k BTU · Sin Precios',
+      hdr_sub: 'Visita Planeación NEXT (Reprogramación Solicitada · NEXT HVAC Team) · Calefactor Legacy 45k BTU · Sin Precios',
       btn_lang: 'English (US)',
       btn_circle_on: 'Salir de Círculo',
       btn_circle_off: 'Encerrar / Corregir',
@@ -1332,12 +1332,12 @@
       pc.innerHTML = es
         ? '<li class="callout-alert"><strong>Arrastrar en Planta:</strong> Arrastra Equipo, Inyecciones (S1–S3), Retorno (RET), Paso, GFCI o Escape Tipo B en el SVG para probar largo del pasillo y cruces.</li>' +
           '<li><strong>Tope por Altura 66":</strong> El pasillo continuo de 24" máximo mide <strong>20 ft</strong> con 30" de paso libre y <strong>1 tira real de 24" por hoja 4×8</strong> (corte de sierra).</li>' +
-          '<li><strong>rescheduled NEXT planning visit:</strong> John arma solo la plataforma nivelada de 30" × 30" — <strong>confirmar bases antivibración con NEXT</strong>.</li>' +
-          '<li><strong>Subpanel (D04) y Luz Ático:</strong> Confirmar gabinete Eaton BRP20L125G (125A, 20 espacios) montado, entrada exterior, línea 80A + principal condicional 100A y luz LED.</li>'
+          '<li><strong>rescheduled NEXT planning visit:</strong> El equipo de obra arma solo la plataforma nivelada de 30" × 30" — <strong>confirmar primero con NEXT antes de comprar bases antivibración</strong>.</li>' +
+          '<li><strong>Dining Subpanel y Luz Ático:</strong> Confirmar gabinete Eaton BRP20L125G (125A, 20 espacios) montado, entrada exterior, línea 80A + principal condicional 100A y luz LED.</li>'
         : '<li class="callout-alert"><strong>Drag on Plan:</strong> Drag Furnace, Supply Boots (S1–S3), Return (RET), Jump Duct, GFCI, or Type B Flue directly on the SVG to test walkway length and clashes.</li>' +
           '<li><strong>66&quot; Attic Height Cap:</strong> Continuous 24&quot; wood walkway is capped at <strong>20 ft max</strong> with a 30&quot; clear passage and <strong>1 true 24&quot; strip per 4×8 sheet</strong> (saw kerf).</li>' +
-          '<li><strong>rescheduled NEXT planning visit:</strong> John builds the level 30&quot; × 30&quot; solid platform only — <strong>confirm vibration mounts w/ NEXT</strong>.</li>' +
-          '<li><strong>Subpanel (D04) &amp; Attic Light:</strong> Confirm mounted Eaton BRP20L125G (125A, 20-space) box, exterior feeder entry, 80A feed + conditional 100A main breaker, and switched LED attic light connection.</li>';
+          '<li><strong>rescheduled NEXT planning visit:</strong> Our crew builds the level 30&quot; × 30&quot; solid platform only — <strong>confirm vibration mounts w/ NEXT first</strong>.</li>' +
+          '<li><strong>Dining Subpanel &amp; Attic Light:</strong> Confirm mounted Eaton BRP20L125G (125A, 20-space) box, exterior feeder entry, 80A feed + conditional 100A main breaker, and switched LED attic light connection.</li>';
     }
     const tb = document.getElementById('tailnet-badge');
     if (tb && tailnetState.checked) {
@@ -1641,12 +1641,12 @@
       const q = (pin.note || '').toLowerCase();
       if (/pad|vibrat|isolat|platform|aislam|plataform/.test(q)) {
         pin.answer = currentLang === 'es'
-          ? 'Respuesta local (Spec HVAC): Sí — NEXT confirmar bases antivibración de aislamiento contra vibración en su alcance. John y equipo solo arman la plataforma sólida nivelada de 30" × 30"; confirmar bases antivibración con NEXT aparte.'
+          ? 'Respuesta local (Spec HVAC): Nuestro equipo arma la plataforma nivelada de 30" × 30"; confirmar primero con NEXT en la visita de planeación si el calefactor horizontal requiere algún herraje o base específica antes de comprar bases.'
           : 'Local Spec Answer (Attic HVAC): Our crew builds the level 30" × 30" platform; confirm with NEXT at the planning visit whether the horizontal furnace needs any equipment-specific mounting hardware before buying pads.';
       } else if (/feeder|80a|100a|panel|electr|gfci|tablero|aliment/.test(q)) {
         pin.answer = currentLang === 'es'
-          ? `Respuesta local (Spec HVAC): Revisar el rescheduled NEXT planning visit con Serge y Alex el alimentador (NEXT marca 80A #4 cobre + tablero 125A frente a nota previa de 100A). Contacto GFCI 120V actual = ${m.gfciFt} ft (máx 25 ft).`
-          : `Local Spec Answer (Attic HVAC): Confirm rescheduled NEXT planning visit with Serge & Alex whether NEXT 80A (#4 Cu) feeder + 125A panel governs over the earlier 100A/onsite panel note. Live 120V GFCI distance = ${m.gfciFt} ft (max 25 ft).`;
+          ? `Respuesta local (Spec HVAC): Revisar el rescheduled NEXT planning visit con equipo NEXT HVAC el alimentador (NEXT marca 80A #4 cobre + tablero 125A frente a nota previa de 100A). Contacto GFCI 120V actual = ${m.gfciFt} ft (máx 25 ft).`
+          : `Local Spec Answer (Attic HVAC): Confirm rescheduled NEXT planning visit with NEXT HVAC Team whether NEXT 80A (#4 Cu) feeder + 125A panel governs over the earlier 100A/onsite panel note. Live 120V GFCI distance = ${m.gfciFt} ft (max 25 ft).`;
       } else if (/walk|sheet|ply|osb|kerf|pasillo|hoja|corte/.test(q)) {
         pin.answer = currentLang === 'es'
           ? `Respuesta local (Spec HVAC): Con 66" de altura (<6 ft), el pasillo continuo de 24" máximo mide 20 ft (actual ${m.walkFt} ft) con 30" libres y 1 tira real de 24" por hoja 4×8 (corte de sierra) = ${m.sawKerfSheets} hojas.`

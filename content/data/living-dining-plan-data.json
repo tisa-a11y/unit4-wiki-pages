@@ -14,7 +14,7 @@
     "en": "Living & Dining Rooms Baseline & Field Measurements",
     "es": "Línea Base y Medidas de Campo de Sala y Comedor"
   },
-  "status": "BASELINE_ACTIVE_HOLD_D04_AND_POCKET_WALLS",
+  "status": "BASELINE_ACTIVE_HOLD_DINING_SUBPANEL_AND_POCKET_WALLS",
   "registered_live": true,
   "units": "in",
   "sources": {
@@ -49,11 +49,11 @@
       "original_url": "https://drive.google.com/file/d/1AZfSQLnFnGGCNUKDIFuUB9OUBeDL1e0f/view",
       "read_date": "2026-11-24"
     },
-    "d04_subpanel_spec": {
+    "dining_subpanel_spec": {
       "kind": "governing_record",
       "path": "electrical/SPEC.md",
       "drive_id": "1BBfkV0Pu0qd1J_aGVJaHW8WsMwb3ptGn",
-      "note": "Subpanel D04 (Eaton BRP20L125G, 125A 20-space) mounts on Dining-side NW partition wall backing Kitchen East wall; back is mudded over with kitchen cabinet behind — side-entry feeder & closure held pending NEXT planning visit."
+      "note": "Dining Subpanel (Eaton BRP20L125G, 125A 20-space) mounts on Dining-side NW partition wall backing Kitchen East wall; back is mudded over with kitchen cabinet behind — side-entry feeder & closure held pending NEXT planning visit."
     }
   },
   "points": {
@@ -123,15 +123,15 @@
       "confidence": "Magicplan Dining Room 6ac582a0.dee273ff SE corner",
       "precedence": "accepted_baseline"
     },
-    "d04_subpanel_center_provisional": {
+    "dining_subpanel_center_provisional": {
       "x": null,
       "y": null,
       "z": null,
       "unit": "in",
-      "coordinate_system": "dining_west_d04_local",
-      "source": "d04_subpanel_spec",
+      "coordinate_system": "dining_west_subpanel_local",
+      "source": "dining_subpanel_spec",
       "measure_boundary": "wall_to_wall",
-      "confidence": "Eaton BRP20L125G mounted in Dining D04 bay; exact station & side-entry conduit to confirm at NEXT visit",
+      "confidence": "Eaton BRP20L125G mounted in Dining Subpanel bay; exact station & side-entry conduit to confirm at NEXT visit",
       "precedence": "owner"
     }
   },
@@ -145,7 +145,7 @@
       "west_wall_elevation",
       "ceiling_plan",
       "dining_room_local",
-      "dining_west_d04_local"
+      "dining_west_subpanel_local"
     ],
     "identity": {
       "project_id": "44f4fc6f-8e5f-49f6-bae6-2c3557fb3444",
@@ -587,13 +587,13 @@
         "room_registration": null,
         "role": "Companion Dining Room (6ac582a0.dee273ff) envelope"
       },
-      "d04_subpanel_bay": {
+      "dining_subpanel_bay": {
         "point_ids": [
-          "d04_subpanel_center_provisional"
+          "dining_subpanel_center_provisional"
         ],
-        "frame": "dining_west_d04_local",
+        "frame": "dining_west_subpanel_local",
         "room_registration": null,
-        "role": "Subpanel D04 bay on Dining West wall (hold closure until NEXT walkthrough)"
+        "role": "Dining Subpanel bay on Dining West wall (hold closure until NEXT walkthrough)"
       }
     },
     "decisions": {
@@ -622,10 +622,10 @@
         "status": "ON_HOLD",
         "source_id": "governing_spec"
       },
-      "d04_subpanel_hold": {
-        "action": "Hold D04 subpanel wall closure (6hvRcQ4XC9mr56g7) until exterior feeder side-entry and 80A feed + conditional 100A main breaker are confirmed with NEXT",
+      "dining_subpanel_hold": {
+        "action": "Hold Dining Subpanel wall closure (6hvRcQ4XC9mr56g7) until exterior feeder side-entry and 80A feed + conditional 100A main breaker are confirmed with NEXT",
         "status": "LOCKED_HOLD",
-        "source_id": "d04_subpanel_spec"
+        "source_id": "dining_subpanel_spec"
       }
     },
     "materials": {
@@ -671,7 +671,7 @@
   },
   "options": {
     "protect_pocket_door_cavities": true,
-    "d04_closure_hold": true
+    "dining_subpanel_closure_hold": true
   },
   "flagged_clashes": [
     {
@@ -681,12 +681,292 @@
       "es": "Los muros de las puertas corredizas ocultas dobles L02/D03 entre Sala y Comedor son zona PROHIBIDA para cajas o tornillos largos."
     },
     {
-      "id": "clash-dining-d04-subpanel-hold",
+      "id": "clash-dining-subpanel-hold",
       "severity": "HIGH",
-      "en": "Hold Dining D04 subpanel wall closure (6hvRcQ4XC9mr56g7) until NEXT confirms side-entry feeder route (never route through mudded rear wall behind kitchen cabinets).",
-      "es": "Mantener abierto el muro del subpanel D04 en Comedor (6hvRcQ4XC9mr56g7) hasta confirmar entrada lateral con NEXT (jamás entrar por detrás hacia gabinetes de cocina)."
+      "en": "Hold Dining Subpanel wall closure (6hvRcQ4XC9mr56g7) until NEXT confirms side-entry feeder route (never route through mudded rear wall behind kitchen cabinets).",
+      "es": "Mantener abierto el muro del Subtablero Comedor (6hvRcQ4XC9mr56g7) hasta confirmar entrada lateral con NEXT (jamás entrar por detrás hacia gabinetes de cocina)."
     }
   ],
   "field_overrides": [],
-  "pins": []
+  "pins": [],
+  "site_state": {
+    "status_now_watermark": "2026-11-30 12:24 PT",
+    "status_now_sha256": "5a0932ac0a07",
+    "status_now_sha256_12": "5a0932ac0a07",
+    "this_week_crew_owner": "Dining Subpanel working clearance & pocket-door cavity no-screw protection",
+    "installed_on_site": [
+      "Wall-treatment design direction chosen"
+    ],
+    "verified_installed": [
+      "Wall-treatment design direction chosen"
+    ],
+    "active_holds": [],
+    "pending_triage_count": 0,
+    "pending_triage_notes": [],
+    "untriaged_session_count": 0,
+    "governing_spec": "living-dining/SPEC.md",
+    "spec_sha256_12": "4b314c11def1"
+  },
+  "cold_start_playbook": {
+    "plan_id": "living-dining",
+    "version": "2026-11-29-r2",
+    "supported_languages": [
+      "en",
+      "es",
+      "en+es",
+      "ru"
+    ],
+    "subfloor_delta_in": 0.0,
+    "where_to_start_en": "Start at Dining West Wall infill (Eaton BRP20L125G Dining Subpanel @ 23-7/8 in from casing, 70 in AFF): protect L02/D03 pocket-door walls (zero boxes!) and run empty ENT for D2, D3, L2, L5.",
+    "where_to_start_es": "Iniciar en relleno Oeste de Comedor (Subtablero Comedor Eaton BRP20L125G @ 23-7/8 pulg. de chambrana, 70 pulg. AFF): proteger muros de puertas corredizas L02/D03 (cero cajas) y tender ENT vacío.",
+    "cold_start_brief": {
+      "already_done": {
+        "en": "Dining West doorway infill houses the locked Eaton BRP20L125G 20-space Dining Subpanel (zero D5 outlet); existing Living/Dining lights & outlets remain on Existing Panel; L02/D03 pocket doors are active & protected.",
+        "es": "El relleno Oeste de Comedor aloja el Subtablero Comedor Eaton BRP20L125G de 20 espacios (sin contacto D5); luces y contactos originales siguen en Tablero Existente; puertas corredizas L02/D03 protegidas.",
+        "ru": "Зашитый проём запада столовой вмещает щит Eaton BRP20L125G на 20 мест (розетка D5 отменена); старый свет и розетки на существующем щите; пеналы раздвижных дверей защищены."
+      },
+      "mission": {
+        "en": "Verify Dining Subpanel framing & future hinged art-cover bay (hold side notches until NEXT feeder check), fish empty 3/4 in ENT for D2, D3 (Trunk 10A -> Spare #17) & L2, L5 (Trunk 10B), and tape-verify wall spans before Option A/B trim.",
+        "es": "Verificar marco del Subtablero Comedor para futura cubierta artística (pausar muescas laterales hasta visita NEXT), tender ENT vacío 3/4 pulg. en D2, D3 y L2, L5, y medir paños con cinta.",
+        "ru": "Проверить каркас щита столовой под откидную картину (не резать боковые вводы до NEXT), проложить пустую гофру ENT 3/4\" для D2, D3 и L2, L5 и промерить простенки."
+      },
+      "hard_stops": {
+        "en": "STOP: (1) ZERO electrical boxes (omit L6/D6!) or screws >1/2 in inside ~33 in L02/D03 pocket-door wall cavities; (2) Pull ZERO wire in #10 ENT before rough inspection; (3) Hold moulding cuts until Option A vs B locks (staged delivery drywall staging only).",
+        "es": "ALTO: (1) ¡CERO cajas eléctricas (omitir L6/D6) ni tornillos largos en los muros de ~33 pulg. de puertas corredizas L02/D03! (2) Cero cable en ENT #10 antes de inspección; (3) Pausar corte de molduras.",
+        "ru": "СТОП: (1) НОЛЬ коробок (L6/D6 отменены!) и длинных саморезов в пеналах раздвижных дверей ~33\"; (2) Без кабеля в ENT #10 до инспекции; (3) Не пилить молдинги до выбора A/B."
+      }
+    },
+    "tools_and_prep": {
+      "en": [
+        "Tools & Materials: Eaton BRP20L125G 20-space flush can, 3/4 in blue ENT + pull string, 4x old-work boxes (D2, D3, L2, L5), blue painter's tape, and 25 ft tape.",
+        "Pocket-Door & Buffet Rules: Mark both sides of the Living/Dining pocket-door wall with DO NOT DRILL tape; keep D02 Buffet Wall two equal lower bays behind freestanding buffet."
+      ],
+      "es": [
+        "Herramienta y Material: Gabinete Eaton BRP20L125G de 20 espacios, manguera ENT azul 3/4 pulg. + guía, 4 cajas (D2, D3, L2, L5), cinta azul y cinta de 25 pies.",
+        "Reglas Puertas Corredizas y Buffet: Marcar ambos lados del muro corredizo con cinta PROHIBIDO PERFORAR; conservar 2 bahías bajas iguales detrás del buffet móvil en D02."
+      ],
+      "ru": [
+        "Материалы: Щит Eaton BRP20L125G (20 мест), синяя гофра ENT 3/4\" с протяжкой, 4 подрозетника (D2, D3, L2, L5), синий скотч и рулетка 25 фут.",
+        "Защита пеналов дверей: Отметить стену раздвижных дверей лентой НЕ СВЕРЛИТЬ; на стене буфета D02 сохранить две равные нижние секции."
+      ]
+    },
+    "steps": [
+      {
+        "step_no": 1,
+        "owner": "Electrical + licensed C-20 HVAC crew",
+        "jump_step": "subpanel",
+        "photo_gate": true,
+        "title": {
+          "en": "Step 1 — Verify Dining Subpanel Bay (70 in AFF) & Mark Pocket-Door No-Drill Zones",
+          "es": "Paso 1 — Verificar Bahía del Subtablero Comedor (70 pulg.) y Marcar Puertas Corredizas",
+          "ru": "Шаг 1 — Проверка ниши щита столовой (70\" AFF) и защита пеналов раздвижных дверей"
+        },
+        "where": {
+          "en": "Stand in Dining Room facing West toward Kitchen partition (Left = South window side, Right = North Hallway opening; Subpanel CL ~23-7/8 in from casing, 70 in AFF).",
+          "es": "En Comedor mirando al Oeste hacia el muro de Cocina (Izquierda = Sur, Derecha = vano al Pasillo; eje del Subtablero ~23-7/8 pulg. de chambrana, 70 pulg. AFF).",
+          "ru": "В столовой лицом на Запад к перегородке кухни (слева = Юг, справа = проём коридора; ось щита ~23-7/8\" от наличника, 70\" AFF)."
+        },
+        "grab": {
+          "en": [
+            "Eaton BRP20L125G 20-space can + 4 ft level + 25 ft tape",
+            "Red/blue painter's tape for L02/D03 pocket-door keep-out zones",
+            "Phone camera for framing & span verification"
+          ],
+          "es": [
+            "Gabinete Eaton BRP20L125G + nivel de 4 pies + cinta de 25 pies",
+            "Cinta roja/azul para marcar zonas prohibidas de puertas corredizas L02/D03",
+            "Cámara para fotos de verificación de marco y claros"
+          ],
+          "ru": [
+            "Корпус щита Eaton BRP20L125G + уровень 4 фут. + рулетка 25 фут.",
+            "Сигнальная лента для зон пеналов раздвижных дверей L02/D03",
+            "Камера для фиксации каркаса и простенков"
+          ]
+        },
+        "actions": [
+          {
+            "id": "ld-s1-c1",
+            "focus": "SUBPANEL",
+            "en": "Verify Eaton BRP20L125G flush mount at 70 in AFF inside upper-left art-cover bay (hold side feeder notches for NEXT).",
+            "es": "Verificar montaje al ras del Eaton BRP20L125G a 70 pulg. AFF dentro del marco superior (pausar muescas laterales para NEXT).",
+            "ru": "Проверить установку щита Eaton BRP20L125G заподлицо на 70\" AFF под картину (боковые вводы не резать до NEXT)."
+          },
+          {
+            "id": "ld-s1-c2",
+            "focus": "POCKET",
+            "en": "Mark ~33 in L02 and D03 pocket-door cavities on both faces confirming zero L6/D6 boxes and zero D5 outlet.",
+            "es": "Marcar con cinta las cavidades de ~33 pulg. de puertas corredizas L02/D03 confirmando cero cajas L6/D6 y cero D5.",
+            "ru": "Отметить скотчем карманы раздвижных дверей ~33\" L02/D03 с обеих сторон: ноль коробок L6/D6 и отмена D5."
+          },
+          {
+            "id": "ld-s1-c3",
+            "focus": "SPANS",
+            "en": "Measure clear casing-to-casing wall spans on D01, D02, L02, and L03 aligned to retained baseboards and picture rail.",
+            "es": "Medir claros libres entre chambranas en muros D01, D02, L02 y L03 alineados a zoclos y riel existentes.",
+            "ru": "Измерить чистовые простенки от наличника до наличника на D01, D02, L02 и L03 по существующему плинтусу."
+          }
+        ],
+        "guard": {
+          "en": "Pocket-Slab Ruin Trap: One drywall screw or old-work saw plunge inside L02/D03 scars the original 1908 pocket door slab inside the wall!",
+          "es": "Trampa Daño a Puerta Corrediza: Una sola pija o corte dentro de L02/D03 raya y traba la hoja original 1908 dentro del muro.",
+          "ru": "Повреждение раздвижной двери: Один саморез или пропил в зоне L02/D03 поцарапает и заклинит историческое полотно 1908 г.!"
+        },
+        "check": {
+          "en": "Dining Subpanel bay photo, taped pocket-door keep-out zones, and clear casing-to-casing span measurements are logged.",
+          "es": "Foto del Subtablero Comedor, zonas corredizas protegidas y medidas entre chambranas registradas.",
+          "ru": "Зафиксированы фото ниши щита, разметка пеналов дверей и чистовые замеры простенков."
+        },
+        "instruction": {
+          "en": "Stand in Dining Room facing West toward Kitchen partition (Left = South window side, Right = North Hallway opening; Subpanel CL ~23-7/8 in from casing, 70 in AFF).",
+          "es": "En Comedor mirando al Oeste hacia el muro de Cocina (Izquierda = Sur, Derecha = vano al Pasillo; eje del Subtablero ~23-7/8 pulg. de chambrana, 70 pulg. AFF).",
+          "ru": "В столовой лицом на Запад к перегородке кухни (слева = Юг, справа = проём коридора; ось щита ~23-7/8\" от наличника, 70\" AFF)."
+        },
+        "field_trap": {
+          "en": "Pocket-Slab Ruin Trap: One drywall screw or old-work saw plunge inside L02/D03 scars the original 1908 pocket door slab inside the wall!",
+          "es": "Trampa Daño a Puerta Corrediza: Una sola pija o corte dentro de L02/D03 raya y traba la hoja original 1908 dentro del muro.",
+          "ru": "Повреждение раздвижной двери: Один саморез или пропил в зоне L02/D03 поцарапает и заклинит историческое полотно 1908 г.!"
+        },
+        "checklist": [
+          {
+            "id": "ld-s1-c1",
+            "focus": "SUBPANEL",
+            "en": "Verify Eaton BRP20L125G flush mount at 70 in AFF inside upper-left art-cover bay (hold side feeder notches for NEXT).",
+            "es": "Verificar montaje al ras del Eaton BRP20L125G a 70 pulg. AFF dentro del marco superior (pausar muescas laterales para NEXT).",
+            "ru": "Проверить установку щита Eaton BRP20L125G заподлицо на 70\" AFF под картину (боковые вводы не резать до NEXT)."
+          },
+          {
+            "id": "ld-s1-c2",
+            "focus": "POCKET",
+            "en": "Mark ~33 in L02 and D03 pocket-door cavities on both faces confirming zero L6/D6 boxes and zero D5 outlet.",
+            "es": "Marcar con cinta las cavidades de ~33 pulg. de puertas corredizas L02/D03 confirmando cero cajas L6/D6 y cero D5.",
+            "ru": "Отметить скотчем карманы раздвижных дверей ~33\" L02/D03 с обеих сторон: ноль коробок L6/D6 и отмена D5."
+          },
+          {
+            "id": "ld-s1-c3",
+            "focus": "SPANS",
+            "en": "Measure clear casing-to-casing wall spans on D01, D02, L02, and L03 aligned to retained baseboards and picture rail.",
+            "es": "Medir claros libres entre chambranas en muros D01, D02, L02 y L03 alineados a zoclos y riel existentes.",
+            "ru": "Измерить чистовые простенки от наличника до наличника на D01, D02, L02 и L03 по существующему плинтусу."
+          }
+        ]
+      },
+      {
+        "step_no": 2,
+        "owner": "Rough-in / carpentry crew",
+        "jump_step": "ent",
+        "photo_gate": true,
+        "title": {
+          "en": "Step 2 — Install D2, D3, L2, L5 Boxes & Empty 3/4 in ENT to Common J-Box (HOLD Wire)",
+          "es": "Paso 2 — Instalar Cajas D2, D3, L2, L5 y ENT Vacío a Caja Comunes (PAUSA Cable)",
+          "ru": "Шаг 2 — Монтаж коробок D2, D3, L2, L5 и пустой гофры ENT к Common JB (ПАУЗА кабеля)"
+        },
+        "where": {
+          "en": "Cut in D2 & D3 in Dining and L2 & L5 in Living outside pocket-door walls; fish empty 3/4 in blue ENT up to Common Attic J-Box (352, 108).",
+          "es": "Instalar cajas D2 y D3 en Comedor y L2 y L5 en Sala fuera de muros corredizos; subir manguera ENT azul 3/4 pulg. vacía a Caja Comunes.",
+          "ru": "Установить коробки D2, D3 в столовой и L2, L5 в гостиной вне пеналов дверей; вывести пустую гофру ENT 3/4\" к Common JB."
+        },
+        "grab": {
+          "en": [
+            "4x old-work boxes + 3/4 in blue ENT + pull string",
+            "Sharpie tags for Trunk 10A (Dining -> Spare #17) vs Trunk 10B (Living -> Spare #11)",
+            "Fish tape + HEPA vacuum"
+          ],
+          "es": [
+            "4 cajas para muro cerrado + manguera ENT azul 3/4 pulg. + guía",
+            "Etiquetas Sharpie separando Troncal 10A (Comedor -> #17) de Troncal 10B (Sala -> #11)",
+            "Guía jalacables + aspiradora HEPA"
+          ],
+          "ru": [
+            "4 подрозетника + синяя гофра ENT 3/4\" + протяжка",
+            "Бирки для разделения ветки 10A (столовая -> #17) и 10B (гостиная -> #11)",
+            "Протяжка + пылесос HEPA"
+          ]
+        },
+        "actions": [
+          {
+            "id": "ld-s2-c1",
+            "focus": "D2",
+            "en": "Install Dining D2 and D3 boxes with empty 3/4 in blue ENT + pull string tagged Trunk 10A (Spare #17).",
+            "es": "Instalar cajas D2 y D3 en Comedor con ENT azul 3/4 pulg. vacío y guía etiquetada Troncal 10A (Reserva #17).",
+            "ru": "Установить коробки столовой D2 и D3 с пустой гофрой ENT 3/4\" и протяжкой ветки 10A (резерв #17)."
+          },
+          {
+            "id": "ld-s2-c2",
+            "focus": "L2",
+            "en": "Install Living L2 and L5 boxes with empty 3/4 in blue ENT + pull string tagged Trunk 10B at Common J-Box.",
+            "es": "Instalar cajas L2 y L5 en Sala con ENT azul 3/4 pulg. vacío y guía etiquetada Troncal 10B en Caja Comunes.",
+            "ru": "Установить коробки гостиной L2 и L5 с пустой гофрой ENT 3/4\" и протяжкой ветки 10B в Common JB."
+          },
+          {
+            "id": "ld-s2-c3",
+            "focus": "HOLD",
+            "en": "Confirm zero Romex wire inside closed-wall ENT raceways until SF DBI rough electrical inspection passes.",
+            "es": "Confirmar cero cable Romex dentro de mangueras ENT en muros cerrados hasta aprobar inspección eléctrica DBI.",
+            "ru": "Убедиться в отсутствии кабеля внутри гофры ENT закрытых стен до прохождения черновой инспекции SF DBI."
+          }
+        ],
+        "guard": {
+          "en": "Closed-Wall Inspection Trap: Pulling 12/2 inside closed-wall ENT before rough inspection triggers a mandatory pull-out fail!",
+          "es": "Trampa Inspección Muro Cerrado: Meter cable 12/2 en manguera ENT antes de inspección obliga a retirarlo.",
+          "ru": "Правило инспекции скрытых стен: Протяжка кабеля в ENT до осмотра инспектором приведёт к отказу приёмки!"
+        },
+        "check": {
+          "en": "D2, D3 (Trunk 10A) and L2, L5 (Trunk 10B) boxes + empty ENT + pull strings are verified and photographed.",
+          "es": "Cajas D2, D3 (10A) y L2, L5 (10B) con manguera ENT vacía y guía verificadas con foto.",
+          "ru": "Коробки D2, D3 (10A) и L2, L5 (10B) с пустой гофрой ENT и протяжкой проверены и сфотографированы."
+        },
+        "instruction": {
+          "en": "Cut in D2 & D3 in Dining and L2 & L5 in Living outside pocket-door walls; fish empty 3/4 in blue ENT up to Common Attic J-Box (352, 108).",
+          "es": "Instalar cajas D2 y D3 en Comedor y L2 y L5 en Sala fuera de muros corredizos; subir manguera ENT azul 3/4 pulg. vacía a Caja Comunes.",
+          "ru": "Установить коробки D2, D3 в столовой и L2, L5 в гостиной вне пеналов дверей; вывести пустую гофру ENT 3/4\" к Common JB."
+        },
+        "field_trap": {
+          "en": "Closed-Wall Inspection Trap: Pulling 12/2 inside closed-wall ENT before rough inspection triggers a mandatory pull-out fail!",
+          "es": "Trampa Inspección Muro Cerrado: Meter cable 12/2 en manguera ENT antes de inspección obliga a retirarlo.",
+          "ru": "Правило инспекции скрытых стен: Протяжка кабеля в ENT до осмотра инспектором приведёт к отказу приёмки!"
+        },
+        "checklist": [
+          {
+            "id": "ld-s2-c1",
+            "focus": "D2",
+            "en": "Install Dining D2 and D3 boxes with empty 3/4 in blue ENT + pull string tagged Trunk 10A (Spare #17).",
+            "es": "Instalar cajas D2 y D3 en Comedor con ENT azul 3/4 pulg. vacío y guía etiquetada Troncal 10A (Reserva #17).",
+            "ru": "Установить коробки столовой D2 и D3 с пустой гофрой ENT 3/4\" и протяжкой ветки 10A (резерв #17)."
+          },
+          {
+            "id": "ld-s2-c2",
+            "focus": "L2",
+            "en": "Install Living L2 and L5 boxes with empty 3/4 in blue ENT + pull string tagged Trunk 10B at Common J-Box.",
+            "es": "Instalar cajas L2 y L5 en Sala con ENT azul 3/4 pulg. vacío y guía etiquetada Troncal 10B en Caja Comunes.",
+            "ru": "Установить коробки гостиной L2 и L5 с пустой гофрой ENT 3/4\" и протяжкой ветки 10B в Common JB."
+          },
+          {
+            "id": "ld-s2-c3",
+            "focus": "HOLD",
+            "en": "Confirm zero Romex wire inside closed-wall ENT raceways until SF DBI rough electrical inspection passes.",
+            "es": "Confirmar cero cable Romex dentro de mangueras ENT en muros cerrados hasta aprobar inspección eléctrica DBI.",
+            "ru": "Убедиться в отсутствии кабеля внутри гофры ENT закрытых стен до прохождения черновой инспекции SF DBI."
+          }
+        ]
+      }
+    ]
+  },
+  "status_sync": {
+    "status_now_watermark": "2026-11-30 12:24 PT",
+    "status_now_sha256": "5a0932ac0a07",
+    "status_now_sha256_12": "5a0932ac0a07",
+    "this_week_crew_owner": "Dining Subpanel working clearance & pocket-door cavity no-screw protection",
+    "installed_on_site": [
+      "Wall-treatment design direction chosen"
+    ],
+    "verified_installed": [
+      "Wall-treatment design direction chosen"
+    ],
+    "active_holds": [],
+    "pending_triage_count": 0,
+    "pending_triage_notes": [],
+    "untriaged_session_count": 0,
+    "governing_spec": "living-dining/SPEC.md",
+    "spec_sha256_12": "4b314c11def1"
+  }
 }

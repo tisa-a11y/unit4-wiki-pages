@@ -1,9 +1,9 @@
 # Hallway
 
 ## Concept
-The hallway has the attic hatch in the ceiling, wall mouldings, and the trim around the hidden laundry door.
+The hallway connects the rooms with picture-frame wall mouldings, the outward-swing bathroom door, and the trim around the hidden laundry bookcase door.
 
 ## What belongs here
-- **Attic hatch:** do not cut the ceiling yet. See [Attic Access](#attic-access).
-- **Laundry door:** the door is on [Laundry Closet](#laundry). Here, only the trim around it.
-- **Before patching and paint:** rough-in the outlets, the lights and the hatch light switch.
+- **Attic hatch:** moved outside Front Door 4 on the stair landing; cut no ceilings yet. See [Attic Access](#attic-access).
+- **Bathroom & laundry doors:** verify the 28" outward bathroom door swing before projecting trim; the bookcase door lives on [Laundry Closet](#laundry).
+- **Before patching and paint:** install outlet boxes with empty conduit only and recover clear casing-to-casing wall spans.

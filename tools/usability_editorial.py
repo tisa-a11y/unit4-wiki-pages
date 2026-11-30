@@ -255,6 +255,51 @@ def audit_blocks(snapshot: Dict[str, Any], page: str, lang: str,
     return findings
 
 
+JS_PLAY_BY_PLAY_AUDIT = r"""
+() => {
+  const host = document.getElementById('u4hBody') || document.body;
+  const slots = {};
+  for (const name of ['where', 'grab', 'actions', 'guard', 'check']) {
+    const el = host.querySelector(`[data-crew-slot="${name}"]`);
+    slots[name] = el ? (el.innerText || '').trim() : '';
+  }
+  const actionRows = [...host.querySelectorAll('[data-crew-slot="actions"] .u4h-check-row')].map(r => (r.innerText || '').trim());
+  const svgs = [...host.querySelectorAll('svg')].filter(s => s.getBoundingClientRect().width >= 180);
+  const orthBad = [];
+  for (const pl of host.querySelectorAll('polyline.u4-orth-route')) {
+    const raw = (pl.getAttribute('points') || '').trim();
+    const pts = raw.split(/\s+/).map(p => p.split(',').map(Number)).filter(a => a.length === 2 && !isNaN(a[0]) && !isNaN(a[1]));
+    for (let i = 1; i < pts.length; i++) {
+      const dx = Math.abs(pts[i][0] - pts[i - 1][0]);
+      const dy = Math.abs(pts[i][1] - pts[i - 1][1]);
+      if (dx > 0.6 && dy > 0.6) {
+        orthBad.push({ route: pl.getAttribute('data-route-cir') || pl.getAttribute('data-route-leg') || '?', dx, dy });
+      }
+    }
+  }
+  return { slots, actionCount: actionRows.length, actionRows, svgCount: svgs.length, orthBad };
+}
+"""
+
+
+def audit_play_by_play(pbp: Dict[str, Any], page: str) -> List[str]:
+    issues: List[str] = []
+    slots = pbp.get('slots') or {}
+    for req in ('where', 'grab', 'actions', 'guard', 'check'):
+        if len(slots.get(req, '')) < 15:
+            issues.append(f"{page}: missing or empty zero-context crew slot [data-crew-slot='{req}']")
+    if int(pbp.get('actionCount', 0)) < 3:
+        issues.append(f"{page}: expected >=3 ordered play-by-play checkable actions, got {pbp.get('actionCount')}")
+    if int(pbp.get('svgCount', 0)) < 1:
+        issues.append(f"{page}: missing visible scale diagram alongside play-by-play step")
+    for row in pbp.get('actionRows') or []:
+        if row.endswith('...') or row.endswith('…'):
+            issues.append(f"{page}: truncated instruction in play-by-play row: {row!r}")
+    for bad in pbp.get('orthBad') or []:
+        issues.append(f"{page}: non-orthogonal diagonal wire segment detected: {bad}")
+    return issues
+
+
 def render_queue(findings: List[Dict[str, str]]) -> str:
     import html
     rows = []

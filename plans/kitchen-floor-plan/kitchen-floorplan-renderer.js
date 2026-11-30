@@ -93,10 +93,10 @@
       { id: 'S-F1', wall: 'South', type: 'Filler', order: 5, label_en: 'South End Pull-Out / Filler (6" vs 12" Option)', label_es: 'Relleno / Extraíble Sur (Opción 6" vs 12")', station_start_in: 102, width_in: 6, depth_in: 24, height_in: 34.5, measure_boundary: 'to_casing_edge', status: 'Open Option', editable_width: true, note_en: 'Toggle 6" vs 12" to check rear door casing (114"/115") & narrowest clear walkway with overhang.', note_es: 'Alterna 6" vs 12" para verificar chambrana (114"/115") y paso libre mínimo con vuelo.' },
       { id: 'S-U1', wall: 'South', type: 'Wall Closure', order: 6, label_en: 'Weatherproof and cover former pie-safe', label_es: 'Sellar y tapar el nicho de la antigua alacena', station_start_in: 26, width_in: null, depth_in: null, height_in: null, provisional_width_in: 33, provisional_height_in: 44, bottom_aff_in: 36, measure_boundary: 'rough_opening', status: 'Verify on Site', editable_width: true, note_en: 'Verify on Friday mockup / measure on site. Existing opening approx 26"–59" from SE, top approx 80".', note_es: 'Verificar en maqueta viernes / medir en obra. Abertura aprox 26"–59" desde SE, altura ~80".' },
       { id: 'S-U2', wall: 'South', type: 'Wall Upper', order: 7, label_en: 'Optional South Flanking Wall Upper (TBD)', label_es: 'Gabinete Alto Opcional Sur (Por Definir)', station_start_in: 0, width_in: null, depth_in: 12, height_in: null, provisional_width_in: 24, provisional_height_in: 40.4375, bottom_aff_in: 55.125, measure_boundary: 'to_casing_edge', status: 'Open Option', editable_width: true, note_en: 'Verify on Friday mockup / measure on site.', note_es: 'Verificar en maqueta viernes / medir en obra.' },
-      { id: 'E-B1', wall: 'East', type: 'Base', order: 1, label_en: 'Shared SE L-Corner Return (Coupled w/ South)', label_es: 'Retorno Esquinero SE (Acoplado con Sur)', station_start_in: 0, width_in: 36, depth_in: 24, height_in: 34.5, measure_boundary: 'wall_to_wall', status: 'Verify on Site', editable_width: true, coupled_id: 'S-B1', note_en: '0"–36" North from SE. Overlaps D04 subpanel zone (no screws 53"–77").', note_es: '0"–36" al Norte desde SE. Cruza zona D04 (sin tornillos 53"–77").' },
+      { id: 'E-B1', wall: 'East', type: 'Base', order: 1, label_en: 'Shared SE L-Corner Return (Coupled w/ South)', label_es: 'Retorno Esquinero SE (Acoplado con Sur)', station_start_in: 0, width_in: 36, depth_in: 24, height_in: 34.5, measure_boundary: 'wall_to_wall', status: 'Verify on Site', editable_width: true, coupled_id: 'S-B1', note_en: '0"–36" North from SE. Overlaps Dining Subpanel zone (no screws 53"–77").', note_es: '0"–36" al Norte desde SE. Cruza zona Dining Subpanel (sin tornillos 53"–77").' },
       { id: 'E-B2', wall: 'East', type: 'Base', order: 2, label_en: 'East Drawer Base Cabinet (24")', label_es: 'Gabinete Bajo Cajones Este (24")', station_start_in: 36, width_in: 18, depth_in: 24, height_in: 34.5, measure_boundary: 'wall_to_wall', status: 'Verify on Site', editable_width: true, note_en: '36"–60" North from SE between corner box and fridge.', note_es: '36"–60" al Norte desde SE entre esquinero y refri.' },
       { id: 'E-A1', wall: 'East', type: 'Appliance Bay', order: 3, label_en: 'Haier Counter-Depth Fridge Bay (QJS15HYRFS)', label_es: 'Claro Refrigerador Haier (QJS15HYRFS)', station_start_in: 54, width_in: 28, depth_in: 28.5625, height_in: 69.875, measure_boundary: 'clear_between_casings', status: 'Locked', editable_width: true, note_en: '60"–88" North from SE. 27-9/16" W × 26-9/16" D + 2" rear gap. NOTHING above fridge.', note_es: '60"–88" al Norte desde SE. 27-9/16" × 26-9/16" + 2" atrás. NADA arriba.' },
-      { id: 'E-U1', wall: 'East', type: 'Wall Upper', order: 4, label_en: 'Optional East SE Corner Upper (24")', label_es: 'Gabinete Alto Esquinero Opcional Este (24")', station_start_in: 0, width_in: 24, depth_in: 12, height_in: 40.4375, bottom_aff_in: 55.125, measure_boundary: 'wall_to_wall', status: 'Open Option', editable_width: true, note_en: 'Verify on Friday mockup / measure on site. Check D04 no-screw zone 53"–77".', note_es: 'Verificar en maqueta viernes / medir en obra. Revisar zona sin tornillos D04.' },
+      { id: 'E-U1', wall: 'East', type: 'Wall Upper', order: 4, label_en: 'Optional East SE Corner Upper (24")', label_es: 'Gabinete Alto Esquinero Opcional Este (24")', station_start_in: 0, width_in: 24, depth_in: 12, height_in: 40.4375, bottom_aff_in: 55.125, measure_boundary: 'wall_to_wall', status: 'Open Option', editable_width: true, note_en: 'Verify on Friday mockup / measure on site. Check Subpanel no-screw zone 53"–77".', note_es: 'Verificar en maqueta viernes / medir en obra. Revisar zona sin tornillos Subtablero.' },
       { id: 'E-U2', wall: 'East', type: 'Wall Upper', order: 5, label_en: 'Optional East Adjacent Upper (36")', label_es: 'Gabinete Alto Opcional Este (36")', station_start_in: 24, width_in: 30, depth_in: 12, height_in: 40.4375, bottom_aff_in: 55.125, measure_boundary: 'wall_to_wall', status: 'Open Option', editable_width: true, note_en: 'Verify on Friday mockup / measure on site. Stops at 60" before fridge.', note_es: 'Verificar en maqueta viernes / medir en obra. Termina a 60" antes del refri.' },
       { id: 'E-U0', wall: 'East', type: 'Wall Upper', order: 6, label_en: 'NO Cabinet Above Refrigerator (Locked)', label_es: 'SIN Gabinete Sobre Refrigerador (Bloqueado)', station_start_in: 54, width_in: 0, depth_in: 0, height_in: 0, measure_boundary: 'clear_between_casings', status: 'Locked', editable_width: false, note_en: 'Owner locked: open space above freestanding Haier fridge.', note_es: 'Fijo: espacio abierto sobre refrigerador Haier.' },
       { id: 'N-B0', wall: 'North', type: 'Base', order: 1, label_en: 'Open North Wall — No Base Cabinets', label_es: 'Muro Norte Abierto — Sin Gabinetes Bajos', station_start_in: 0, width_in: 0, depth_in: 0, height_in: 0, measure_boundary: 'wall_to_wall', status: 'Locked', editable_width: false, note_en: '115-1/2" open wall meeting NE hallway cased opening (29-3/8" × 84").', note_es: 'Muro abierto 115-1/2" hacia acceso a pasillo NE (29-3/8" × 84").' },
@@ -158,7 +158,7 @@
       btn_circle_off: 'Drawing Active…',
       btn_export_svg: 'Export SVG',
       btn_download_pdf: 'Download / Print PDF',
-      hold_html: '<strong>LAYOUT STAGING HOLD — VERIFY ON FRIDAY MOCKUP PHOTOS:</strong> Verify plan-derived South sink <strong>72–102 inches (center87)</strong> and dishwasher <strong>48–72</strong> from common SE zero, rear door casing span (<strong>114"</strong> vs. <strong>115"</strong>), <strong>6" vs. 12"</strong> passage width, and East <strong>D04</strong> subpanel side-entry hold before relocating sink plumbing, ordering cabinets/stone, or closing drywall.',
+      hold_html: '<strong>LAYOUT STAGING HOLD — VERIFY ON FRIDAY MOCKUP PHOTOS:</strong> Verify plan-derived South sink <strong>72–102 inches (center87)</strong> and dishwasher <strong>48–72</strong> from common SE zero, rear door casing span (<strong>114"</strong> vs. <strong>115"</strong>), <strong>6" vs. 12"</strong> passage width, and East <strong>Dining Subpanel</strong> subpanel side-entry hold before relocating sink plumbing, ordering cabinets/stone, or closing drywall.',
       conflict_text: 'A newer revision was saved on Tailnet by another editor (HTTP 409). Reload the latest plan and re-apply your change.',
       btn_reload: 'Reload Latest Plan',
       view_titles: {
@@ -222,7 +222,7 @@
       lbl_trim_win: 'Original Window Casing Width (in)',
       btn_save_tailnet: 'Save Live to Tailnet',
       btn_export_json: 'Download Schedule JSON',
-      save_hint_off: 'Off-tailnet Read-Only / Local Export mode: live edits update preview & local exports only. Connect to Tisa\'s Tailscale network to save live overrides.',
+      save_hint_off: 'Local Preview Read-Only / Local Export mode: live edits update preview & local exports only. Connect to Tisa\'s Tailscale network to save live overrides.',
       save_hint_on: 'Connected to Tailnet persistence (:8444). Saves apply immediately with revision stamp + EOD review log.',
       voice_title: 'Attached Comment Callouts & Voice Note',
       lbl_intent: 'Comment Action',
@@ -267,7 +267,7 @@
       btn_circle_off: 'Dibujo Activo…',
       btn_export_svg: 'Exportar SVG',
       btn_download_pdf: 'Descargar / Imprimir PDF',
-      hold_html: '<strong>ESPERA DE TRAZO — VERIFICAR CON FOTOS DEL VIERNES:</strong> Verificar tarja Sur derivada <strong>72–102 pulgadas (eje87)</strong> y lavavajillas <strong>48–72</strong> desde origen SE común, claro a chambrana trasera (<strong>114"</strong> vs. <strong>115"</strong>), paso libre <strong>6" vs. 12"</strong> y subpanel Este <strong>D04</strong> antes de mover plomería, pedir gabinetes/piedra o cerrar tablaroca.',
+      hold_html: '<strong>ESPERA DE TRAZO — VERIFICAR CON FOTOS DEL VIERNES:</strong> Verificar tarja Sur derivada <strong>72–102 pulgadas (eje87)</strong> y lavavajillas <strong>48–72</strong> desde origen SE común, claro a chambrana trasera (<strong>114"</strong> vs. <strong>115"</strong>), paso libre <strong>6" vs. 12"</strong> y subpanel Este <strong>Dining Subpanel</strong> antes de mover plomería, pedir gabinetes/piedra o cerrar tablaroca.',
       conflict_text: 'Otro editor guardó una revisión más reciente en Tailnet (HTTP 409). Recarga el plano más reciente y vuelve a aplicar tu cambio.',
       btn_reload: 'Recargar Plano Actual',
       view_titles: {
@@ -1002,9 +1002,9 @@
           <line x1="${px(roomW - sinkClFromSE).toFixed(1)}" y1="${py(roomH + 4).toFixed(1)}" x2="${px(roomW - sinkClFromSE).toFixed(1)}" y2="${py(roomH - baseD - 8).toFixed(1)}" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="5,2,1,2"/>
           <text x="${px(roomW - sinkClFromSE).toFixed(1)}" y="${py(roomH - baseD - 11).toFixed(1)}" font-size="6.4" text-anchor="middle" font-weight="700" fill="#b91c1c">SINK CL ${esc(toFrac16(sinkClFromSE))} (HOLD)</text>
 
-          <!-- East Wall D04 Subpanel Infill Zone (HOLD: 6"-38" from SE) -->
+          <!-- East Wall Dining Subpanel Infill Zone (HOLD: 6"-38" from SE) -->
           <rect x="${px(roomW).toFixed(1)}" y="${py(roomH - 38).toFixed(1)}" width="11" height="${(32 * S).toFixed(1)}" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="3,2"/>
-          <text x="${px(roomW) + 15}" y="${py(roomH - 22).toFixed(1)}" font-size="6.5" font-weight="700" fill="#b91c1c" transform="rotate(-90 ${px(roomW) + 15},${py(roomH - 22).toFixed(1)})">D04 HOLD (No screws 53–77")</text>
+          <text x="${px(roomW) + 15}" y="${py(roomH - 22).toFixed(1)}" font-size="6.5" font-weight="700" fill="#b91c1c" transform="rotate(-90 ${px(roomW) + 15},${py(roomH - 22).toFixed(1)})">SUBPANEL HOLD (No screws 53–77")</text>
 
           <!-- Casing Clash Line at 114" (John Tape) / 115" (Scan) -->
           <line x1="${px(roomW - 114).toFixed(1)}" y1="${py(roomH + 14).toFixed(1)}" x2="${px(roomW - 114).toFixed(1)}" y2="${py(roomH - 30).toFixed(1)}" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/>
@@ -1102,7 +1102,7 @@
       <rect x="536" y="514" width="360" height="340" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.1"/>
       <text x="548" y="534" font-size="8.6" font-weight="700" fill="#991b1b">${isEs ? 'ESPERAS ACTIVAS Y COMENTARIOS ADJUNTOS' : 'ACTIVE HOLDS & ATTACHED CALLOUTS'}</text>
       <text x="548" y="554" font-size="7.4" fill="#7f1d1d">• ${isEs ? 'Tarja72–102 / eje87 derivados: verificar en obra antes de plomería.' : 'Sink72–102 / center87 plan-derived: verify on site before plumbing.'}</text>
-      <text x="548" y="570" font-size="7.4" fill="#7f1d1d">• ${isEs ? 'Subpanel D04 (Este SE): sin tornillos 53"–77"; espera lateral.' : 'D04 Subpanel (East SE): no screws 53"–77"; side-entry hold.'}</text>
+      <text x="548" y="570" font-size="7.4" fill="#7f1d1d">• ${isEs ? 'Dining Subpanel (Este SE): sin tornillos 53"–77"; espera lateral.' : 'Dining Subpanel (East SE): no screws 53"–77"; side-entry hold.'}</text>
       <text x="548" y="586" font-size="7.3" fill="#7f1d1d">• ${isEs ? 'Ducto izq. Oeste es exclusivo campana (>= 6"); NEXT HVAC = solo calefacción.' : 'West left-chase duct = hood ONLY (>= 6"); NEXT HVAC = furnace ONLY.'}</text>
       <text x="548" y="602" font-size="7.3" fill="#7f1d1d">• ${isEs ? 'Zephyr: caja sencilla 2"×3" (~83"–86", eje ±2-1/4", ~1" salida; no 4×4 a 100").' : 'Zephyr: 1-gang 2"×3" box (~83"–86", C/L ±2-1/4", ~1" proud; no 4×4 at 100").'}</text>
       <line x1="548" y1="620" x2="884" y2="620" stroke="#fca5a5" stroke-width="0.9"/>
@@ -1180,7 +1180,7 @@
         <text x="${sx(114).toFixed(1)}" y="${(sy(ceilH) - 6).toFixed(1)}" font-size="7.2" text-anchor="middle" font-weight="700" fill="#b91c1c">114"/115" ${isEs ? 'Chambrana' : 'Casing'}</text>
       `;
     } else if (wallName === 'East') {
-      /* NE Hall Opening at far right (from SE 96.875 to 126.25) + D04 subpanel hold at SE 6..38 */
+      /* NE Hall Opening at far right (from SE 96.875 to 126.25) + Dining Subpanel hold at SE 6..38 */
       const hallStart = spanIn - g.ne_hall_opening.width_in;
       elemSvg += `
         <rect x="${sx(hallStart).toFixed(1)}" y="${sy(g.ne_hall_opening.height_in).toFixed(1)}" width="${(g.ne_hall_opening.width_in * S).toFixed(1)}" height="${(g.ne_hall_opening.height_in * S).toFixed(1)}"
@@ -1188,7 +1188,7 @@
         <text x="${sx(hallStart + g.ne_hall_opening.width_in / 2).toFixed(1)}" y="${sy(44).toFixed(1)}" font-size="7.6" text-anchor="middle" font-weight="700" fill="#15539e">${isEs ? 'PASILLO 29-3/8"×84"' : 'HALL 29-3/8"×84"'}</text>
         <rect x="${sx(6).toFixed(1)}" y="${sy(77).toFixed(1)}" width="${(32 * S).toFixed(1)}" height="${(24 * S).toFixed(1)}"
               fill="#fee2e2" fill-opacity="0.55" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="4,2"/>
-        <text x="${sx(22).toFixed(1)}" y="${sy(65).toFixed(1)}" font-size="7.2" text-anchor="middle" font-weight="700" fill="#b91c1c">D04 NO-SCREW 53"–77"</text>
+        <text x="${sx(22).toFixed(1)}" y="${sy(65).toFixed(1)}" font-size="7.2" text-anchor="middle" font-weight="700" fill="#b91c1c">SUBPANEL NO-SCREW 53"–77"</text>
       `;
     } else if (wallName === 'West') {
       /* Zephyr Savona Hood on West Wall (NO UPPERS) */
@@ -1340,7 +1340,7 @@
         </div>
         <div class="closure-card ${cl.East.ok ? 'closure-ok' : 'closure-fail'}">
           <strong>East (${es ? 'Refri' : 'Fridge'}): ${esc(toFrac16(cl.East.sum))} / ${esc(toFrac16(cl.East.span))}</strong>
-          <span>${es ? 'Nada sobre Haier · D04 en espera' : 'Nothing above Haier · D04 hold'}</span>
+          <span>${es ? 'Nada sobre Haier · Subtablero en espera' : 'Nothing above Haier · Subpanel hold'}</span>
         </div>
         <div class="closure-card closure-ok">
           <strong>North (${es ? 'Abierto' : 'Open'}): 115-1/2"</strong>
@@ -1539,7 +1539,7 @@
     }
     return es
       ? 'Fuera de Tailnet: conéctate a Tailscale de Tisa para consultar al Agente Unidad 4 en vivo (:8791), o conserva tu comentario en la exportación local.'
-      : 'Off-tailnet: connect to Tisa\'s Tailscale network to query the live Unit 4 Agent (:8791), or keep this note in your local export.';
+      : 'Local Preview: connect to Tisa\'s Tailscale network to query the live Unit 4 Agent (:8791), or keep this note in your local export.';
   }
 
   async function sendPinToAgent(idx) {
@@ -2528,10 +2528,10 @@
       },
       {
         num: 2,
-        title: es ? 'Revisar Esperas Obra (Tarja, D04, Ducto)' : 'Verify Rough-In Holds (Sink, D04, Duct)',
+        title: es ? 'Revisar Esperas Obra (Tarja, Subtablero, Ducto)' : 'Verify Rough-In Holds (Sink, Subpanel, Duct)',
         note: es
-          ? 'Conciliar tarja 75–105 vs 72–102, sin tornillos D04 (53"–77"), ducto campana ≥6" (NEXT HVAC = solo calefacción) y caja 2"×3" Zephyr.'
-          : 'Reconcile sink 75–105 vs 72–102, D04 no-screw 53"–77", dedicated ≥6" hood duct (NEXT HVAC = heating only), and Zephyr 1-gang 2"×3" box.',
+          ? 'Conciliar tarja 75–105 vs 72–102, sin tornillos Subtablero (53"–77"), ducto campana ≥6" (NEXT HVAC = solo calefacción) y caja 2"×3" Zephyr.'
+          : 'Reconcile sink 75–105 vs 72–102, Subpanel no-screw 53"–77", dedicated ≥6" hood duct (NEXT HVAC = heating only), and Zephyr 1-gang 2"×3" box.',
         equip: [
           ['stud', es ? 'Detector Vigas' : 'Stud Finder'],
           ['tester', es ? 'Probador Voltaje' : 'Voltage Tester'],
@@ -2614,8 +2614,8 @@
         ? `<strong>Paso 1 (Subpiso y Trazos):</strong> ${fd.floorInstalled ? 'Piso terminado (0")' : `Subpiso desnudo (+${toFrac16(fd.floorT)})`} · Cuarto 147" × 126-1/4" · Paso libre mínimo ${toFrac16(cl.walkways.narrowest)}.`
         : `<strong>Step 1 (Subfloor & Layout):</strong> ${fd.floorInstalled ? 'Finished floor (0" offset)' : `Bare subfloor (+${toFrac16(fd.floorT)})`} · Room 147" × 126-1/4" · Narrowest walk ${toFrac16(cl.walkways.narrowest)}.`,
       2: es
-        ? `<strong>Paso 2 (Espera Instalaciones y Respaldo):</strong> ${tk.backer_sheets_3x5} hojas HardieBacker 0.42" junto a tablaroca 1/2" (~1/16" pasta, sin calzas) · Mantener espera D04 53"–77" y ducto campana ≥6".`
-        : `<strong>Step 2 (Rough-In & Backer):</strong> ${tk.backer_sheets_3x5} sheets 0.42" HardieBacker meeting 1/2" drywall (~1/16" skim, NO stud shims) · Hold D04 53"–77" & dedicated ≥6" hood duct.`,
+        ? `<strong>Paso 2 (Espera Instalaciones y Respaldo):</strong> ${tk.backer_sheets_3x5} hojas HardieBacker 0.42" junto a tablaroca 1/2" (~1/16" pasta, sin calzas) · Mantener espera Dining Subpanel 53"–77" y ducto campana ≥6".`
+        : `<strong>Step 2 (Rough-In & Backer):</strong> ${tk.backer_sheets_3x5} sheets 0.42" HardieBacker meeting 1/2" drywall (~1/16" skim, NO stud shims) · Hold Dining Subpanel 53"–77" & dedicated ≥6" hood duct.`,
       3: es
         ? `<strong>Paso 3 (Gabinetes y Cubierta):</strong> ${tk.cabinet_counts.Base} gabinetes bajos · ${tk.cabinet_counts['Wall Upper']} altos · ${tk.cabinet_counts['Appliance Bay']} equipos · Cubierta viva ~${tk.countertop_net_sqft} sq ft (Sur ${toFrac16(cl.South.withOverhang)}).`
         : `<strong>Step 3 (Cabinets & Counter):</strong> ${tk.cabinet_counts.Base} base boxes · ${tk.cabinet_counts['Wall Upper']} uppers · ${tk.cabinet_counts['Appliance Bay']} appliances · Live countertop ~${tk.countertop_net_sqft} sq ft (South ${toFrac16(cl.South.withOverhang)}).`,

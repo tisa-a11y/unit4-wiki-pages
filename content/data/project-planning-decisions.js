@@ -87,12 +87,12 @@ var DEFAULT_OPEN_DECISIONS = [
     "whyEs": "Son las últimas elecciones de muebles. La puerta corrediza del baño quedó retirada definitivamente (24 nov) en favor de una puerta abatible estándar de 28 pulg. hacia el pasillo; verificar en obra el sentido de giro y el espacio libre del pasillo antes de cerrar el marco.",
     "options": "Confirm the toilet with a 10-in. rough-in, Champagne Bronze sink faucet and tub drain, partial fixed glass screen, and replacement surface-mounted medicine cabinet (return oversized unit on hand).",
     "optionsEs": "Confirmar el inodoro de 10 pulg. al eje, la llave del lavabo y el desagüe de la tina en Champagne Bronze, el cancel fijo parcial de vidrio y el botiquín de sobreponer de reemplazo (devolver el botiquín grande en obra).",
-    "johnInput": "Replace the bathroom window and casing (zero tile in casing area) before wall tile (American Olean Ice White 0025 — on hold until Alex returns). Check the toilet flange before grouting the floor.",
-    "johnInputEs": "Reemplazar la ventana y el marco del baño (cero azulejo en el área del marco) antes del azulejo de muro (American Olean Ice White 0025 — en pausa hasta regreso de Alex). Revisar la brida del inodoro antes de emboquillar el piso.",
+    "johnInput": "Replace the bathroom window and solid primed pine 1x6 casing (zero tile inside casing area) before 3x6 wall tile (American Olean Ice White 0025; tile installer TBD — not Ervin & Joel). Check the toilet flange before grouting the floor.",
+    "johnInputEs": "Reemplazar la ventana y el contramarco de pino imprimado 1x6 del baño (cero azulejo dentro del contramarco) antes del azulejo 3x6 de muro (American Olean Ice White 0025; instalador de azulejo por definir — no Ervin y Joel). Revisar la brida del inodoro antes de emboquillar el piso.",
     "questionRu": "Ванная: подтвердить унитаз, смеситель и слив раковины, стеклянную шторку, замену зеркального шкафчика и проход распашной двери",
     "whyRu": "Это финальные позиции комплектации. Кассетная дверь ванной окончательно отменена (24 нояб.) в пользу стандартной распашной двери 28 дюймов наружу в коридор; нужно проверить сторону открывания и проход в коридоре до фиксации коробки.",
     "optionsRu": "Подтвердить унитаз с выпуском 10 дюймов, смеситель и слив ванны в цвете Champagne Bronze, фиксированную стеклянную перегородку и новый накладной шкафчик (крупный шкафчик с объекта сдать).",
-    "johnInputRu": "Заменить окно и наличник ванной (без плитки в зоне наличника) до укладки плитки American Olean Ice White 0025 (на паузе до возвращения Алекса). Проверить фланец унитаза до затирки пола."
+    "johnInputRu": "Заменить окно и наличник 1x6 ванной (без плитки в зоне наличника) до укладки плитки 3x6 American Olean Ice White 0025 (плиточник определяется отдельно — не Эрвин и Джоэл). Проверить фланец унитаза до затирки пола."
   },
   {
     "id": "d06",
@@ -131,7 +131,7 @@ var DEFAULT_OPEN_DECISIONS = [
     "questionRu": "Вводной кабель нового электрощитка — на 80 А или на 100 А?",
     "whyRu": "В прежнем плане было 100 А, текущий расчёт — медный ввод на 80 А с условным главным автоматом 100 А. Корпус Eaton на объекте рассчитан на 125 А.",
     "optionsRu": "Серж, Джон и Тиса подтверждают параметры на перенесённом обходе во вторник, 24 нояб. (15:00–17:00 PT / 3:00–5:00 p.m. PT).",
-    "johnInputRu": "Держать стену электрощитка D04 открытой до письменного подтверждения."
+    "johnInputRu": "Держать стену щитка столовой открытой до письменного подтверждения."
   },
   {
     "id": "d08",

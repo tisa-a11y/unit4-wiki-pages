@@ -11,17 +11,17 @@
     "kEn": "Subpanel circuits",
     "kEs": "Circuitos en subtablero",
     "kRu": "Линии в щитке",
-    "vEn": "14 New (#1–#10, #13–#16) + 6 Open Spares (#11, #12, #17–#20)",
-    "vEs": "14 Nuevos (#1–#10, #13–#16) + 6 Reservas (#11, #12, #17–#20)",
+    "vEn": "15 Active (#1–#10, #12 SMOKE-LT, #13–#16) + 5 Open Spares (#11, #17–#20)",
+    "vEs": "15 Activos (#1–#10, #12 SMOKE-LT, #13–#16) + 5 Reservas (#11, #17–#20)",
     "vRu": "14 новых (#1–#10, #13–#16) + 6 резервов (#11, #12, #17–#20)"
   },
   {
-    "kEn": "Master Sheets (Rev R9)",
-    "kEs": "Hojas Maestras (Rev R9)",
-    "kRu": "Мастер-листы (Ред. R9)",
-    "vEn": "E-01 to E-06 (6-Page EN/ES PDF) + Whole-Unit Interactive Plan",
-    "vEs": "E-01 a E-06 (PDF 6 páginas EN/ES) + Plano Interactivo General",
-    "vRu": "E-01–E-06 (6-стр. PDF EN/ES) + Интерактивный план квартиры"
+    "kEn": "Reference Sheets (Rev R9)",
+    "kEs": "Hojas de Referencia (Rev R9)",
+    "kRu": "Справочные листы (Ред. R9)",
+    "vEn": "E-01 to E-06 (6-Page EN/ES PDF) + Dining Subpanel Plan",
+    "vEs": "E-01 a E-06 (PDF 6 páginas EN/ES) + Plan del Subtablero Comedor",
+    "vRu": "E-01–E-06 (6-стр. PDF EN/ES) + План щитка столовой"
   },
   {
     "kEn": "Active holds",

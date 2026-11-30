@@ -457,6 +457,26 @@
     });
   }
 
+
+  function renderCanonical5SlotSummary(whereTxt, grabTxt, actionsArr, guardTxt, checkTxt, planId) {
+    var rows = actionsArr.map(function (a, i) {
+      return '<div class="u4h-check-row" style="display:flex;gap:8px;align-items:flex-start;padding:6px 8px;margin-bottom:4px;border:1px solid rgba(100,116,139,0.22);border-radius:6px;">' +
+        '<input type="checkbox" data-slot-chk="' + planId + '_' + i + '" style="margin-top:3px;">' +
+        '<span>' + esc(a) + '</span></div>';
+    }).join("");
+    return '<details class="u4h-5slot-summary" style="margin-top:12px;padding:10px 12px;border:1px solid rgba(100,116,139,0.25);border-radius:8px;">' +
+      '<summary style="cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center;">' +
+        '<span>Field Quick-Check Card (Where · Grab · Steps · Guard · Verify)</span>' +
+        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">↻ Refresh</button>' +
+      '</summary>' +
+      '<div data-crew-slot="where" style="margin-top:8px;"><strong>Where &amp; 0&quot; Datum:</strong> ' + esc(whereTxt) + '</div>' +
+      '<div data-crew-slot="grab" style="margin-top:6px;"><strong>Tools &amp; Materials:</strong> ' + esc(grabTxt) + '</div>' +
+      '<div data-crew-slot="actions" style="margin-top:6px;"><strong>Ordered Steps:</strong>' + rows + '</div>' +
+      '<div data-crew-slot="guard" style="margin-top:6px;color:#b91c1c;"><strong>Mistake Guard:</strong> ' + esc(guardTxt) + '</div>' +
+      '<div data-crew-slot="check" style="margin-top:6px;"><strong>Verification Photo Check:</strong> ' + esc(checkTxt) + '</div>' +
+    '</details>';
+  }
+
   function render() {
     var host = document.getElementById("u4hBody");
     var holdEl = document.getElementById("u4hHoldStrip");
@@ -642,7 +662,7 @@
             '<ul class="u4h-info-list">' +
               "<li>" + m.walkSheets + L(' sheets 4×8 of 23/32" OSB or 3/4" structural plywood for the 24" walkway (' + m.walkFt + ' ft; never 3/8").', ' hojas 4×8 de OSB 23/32" o triplay estructural 3/4" para el pasillo de 24" (' + m.walkFt + ' pies; nunca usar 3/8").', ' лист. 4×8 плиты OSB 23/32" или конструкционной фанеры 3/4" для мостков 24" (' + m.walkFt + ' фут.; фанеру 3/8" не брать).') + "</li>" +
               "<li>" + L('1 additional 4×8 sheet for the level 30" × 30" North service platform and removable hatch lid.', '1 hoja 4×8 adicional para la plataforma nivelada de 30" × 30" (lado Norte) y la tapa removible.', '1 дополнительный лист 4×8 для ровной сервисной площадки 30" × 30" с севера и съёмной крышки люка.') + "</li>" +
-              "<li>" + L("1 permanent switched enclosed LED light near hatch + 1 line-side 120V GFCI outlet within 25 ft.", "1 lámpara LED cerrada permanente con apagador junto a la escotilla + 1 contacto GFCI 120V a ≤ 25 pies.", "1 стационарный закрытый светильник LED с выключателем у люка + 1 розетка GFCI 120В не далее 25 футов от печи.") + "</li>" +
+              "<li>" + L("Circuit #16 attic service: 1 permanent switched enclosed LED light near hatch + 1 line-side 120V GFCI outlet within 25 ft, connected with Wago 221 lever connectors (221-412 / 221-413 / 221-415, strip 7/16\" / 11mm).", "Circuito #16 en ático: 1 lámpara LED cerrada con apagador junto a la escotilla + 1 contacto GFCI 120V a ≤ 25 pies, conectados con palancas Wago 221 (221-412 / 221-413 / 221-415, pelar 7/16\").", "Линия #16 чердака: закрытый светильник LED с выключателем у люка + розетка GFCI 120В до 25 футов на рычажных клеммах Wago 221 (221-412 / 221-413 / 221-415).") + "</li>" +
               "<li>" + L("Keep temporary NW bedroom-closet opening open until both thermostat cable and permanent hatch are finished.", "Mantener abierta la abertura temporal del clóset NO de recámara hasta terminar el cable de termostato y la escotilla.", "Оставить открытым временный проём в потолке шкафа СЗ спальни до завершения протяжки кабеля термостата и монтажа постоянного люка.") + "</li>" +
             "</ul>" +
           "</div>" +
@@ -699,9 +719,9 @@
           tEn: "5. Keep temporary NW bedroom-closet ceiling opening OPEN until final sign-off",
           tEs: "5. Mantener ABIERTA la abertura temporal del clóset NO de recámara hasta el cierre",
           tRu: "5. Держать ОТКРЫТЫМ временный проём в потолке шкафа СЗ спальни до приёмки",
-          dEn: "Close NW bedroom-closet ceiling (X=315.4–352.0, Y=5.4–88.0) only after thermostat wire pull and permanent Door 4 hatch are complete.",
-          dEs: "Cerrar el techo del clóset NO (X=315.4–352.0, Y=5.4–88.0) solo cuando estén terminados el cable de termostato y la escotilla permanente.",
-          dRu: "Зашивать потолок шкафа СЗ (X=315.4–352.0, Y=5.4–88.0) только после протяжки кабеля термостата и сдачи постоянного люка у двери 4."
+          dEn: "Close NW bedroom-closet ceiling only after thermostat wire pull and permanent Door 4 hatch are complete.",
+          dEs: "Cerrar el techo del clóset NO solo cuando estén listos el cable de termostato y la escotilla permanente.",
+          dRu: "Зашивать потолок шкафа СЗ только после протяжки кабеля термостата и сдачи постоянного люка у двери 4."
         }
       ];
 
@@ -747,7 +767,7 @@
         "</div>" +
         stepPills +
         inner +
-        pager +
+        renderCanonical5SlotSummary("Stand on unconditioned landing outside Front Door 4; mark 24\" \u00d7 36\" finished-clear ceiling opening with 0\" from hall framing.", "Stud finder, chalk/blue tape, 4 sheets 4\u00d78 3/4\" OSB (3 walkway strips + 1 platform/lid), foam weatherstrip gasket.", ["Mark and photograph 24\" \u00d7 36\" ceiling outline outside Door 4 ONLY (cut zero joists/plaster).", "Verify joist direction, header framing, and CBC \u00a7711/714 common-landing fire-rating requirements at HVAC walkthrough.", "Stage 4\u00d7 4\u00d78 OSB sheets for 24\" catwalk + 30\"\u00d730\" service platform (>= 1-1/2\" clear below flat roof deck)."], "ACTIVE HOLD (6j3RvWmJ329qPCc7): Cut ZERO joists or ceiling plaster until HVAC walkthrough and landing rating check pass.", "Ceiling markout photo with tape measure saved to to-triage before any saw cut.", "attic-hatch") + pager +
       "</div>";
 
     host.querySelectorAll("[data-step]").forEach(function (b) {
@@ -827,6 +847,20 @@
       render();
       return true;
     },
+    applyLiveData: function (data, meta) {
+      if (!data || typeof data !== "object") return false;
+      state.liveSeed = data;
+      state.liveRev = (meta && meta.baseRev) || data.base_rev || data.revision || "";
+      if (data.furnace && isFinite(Number(data.furnace.x_in)) && isFinite(Number(data.furnace.y_in))) {
+        state.furnacePos = { x: Number(data.furnace.x_in), y: Number(data.furnace.y_in) };
+      }
+      render();
+      return true;
+    },
+    reloadLiveData: function (truth) {
+      if (truth && truth.data) return window.U4PlanControl.applyLiveData(truth.data, truth.meta);
+      return false;
+    },
     getState: function () {
       var m = computeWalkway(state.furnacePos);
       return {
@@ -850,7 +884,8 @@
       window.U4PlanNav.init({
         planId: "attic-hatch",
         headerEl: document.getElementById("u4hTopbar"),
-        onLangChange: function () { render(); if (window.U4LiveAi) window.U4LiveAi.refreshPrompts(); }
+        onLangChange: function () { render(); if (window.U4LiveAi) window.U4LiveAi.refreshPrompts(); },
+        onPlanData: function (d, m) { return window.U4PlanControl.applyLiveData(d, m); }
       });
       var bp = window.U4PlanNav.getBootParams ? window.U4PlanNav.getBootParams() : {};
       if (bp.step) state.step = resolveStep(bp.step);

@@ -59,9 +59,11 @@
 .u4-packet-room{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
 .u4-packet-n{font-size:14px;color:var(--muted);line-height:1.35}
 
-/* 2026-11-20 Wave D: mobile AI dock cleanly bottom-right (matches interactive plans, never overlaps hero photo) */
+/* 2026-11-30: mobile AI dock cleanly static at bottom of page on narrow phones (zero text overlap; fixed only inside plan shell) */
 @media (max-width: 640px){
-  #u4AiFloatingDock{position:fixed!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important;top:auto!important;z-index:92!important;margin-left:0!important}
+  body:not(.u4-in-plan) #u4AiFloatingDock,
+  body:not(.u4-in-plan) #u4AiFloatingDock.u4-ai-dock{position:static!important;margin:12px 16px 20px auto!important;display:flex!important;width:fit-content!important;z-index:auto!important}
+  body.u4-in-plan #u4AiFloatingDock{position:fixed!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important;top:auto!important;z-index:9500!important;margin-left:0!important}
   #u4AiFloatingDock .u4-ai-pointer{display:none!important}
 }
 
@@ -471,107 +473,7 @@ html[data-theme="dark"] .u4-home-plan-chip {
 <meta name="description" content="Agent brief: shared home of the 1231 11th Ave Unit 4 remodel so Tisa (owner, locks decisions) and John (lead carpenter) work from one current picture; the spine of the Todoist board — every card traces to a wiki spec or decision; agents file every note into specs, Todoist and decisions. Read #agent-brief (= unit-4-renovation/START-HERE.md).">
 <!--
 AGENT BRIEF — read before doing anything with this page.
-# START HERE — Unit 4 remodel, 1231 11th Ave (San Francisco)
-
-**This is the only start-here file.** Every person and agent opening this folder reads this first, fully, before acting.
-Updated 2026-11-05 17:45 PT by Claude (Tisa's account, cloud session). The same text is the wiki's "For AI agents: read first" section.
-
-## 0. Where to work — Google Drive is the single source of truth
-- **Unit 4 folder (work here):** https://drive.google.com/drive/folders/1NnUfcuJfnzcjJz3XRvDQDhfvtMkrlSOr (`1231-11th-avenue/unit-4-renovation`)
-- **Whole-building parent:** https://drive.google.com/drive/folders/1StmWHtnrDQlpd1CbUUfUEOI1vg-jHn29 (`1231-11th-avenue`)
-- Everyone — Tisa's Claude, John's Claude, Dibble, any other agent — reads and writes through this Drive folder. (It is backed by Tisa's Mini and syncs automatically; you never need the Mini path.)
-- Every Unit 4 document now lives here, including copies of everything from the old locations (section 3). If you can't find something, look in the room folder's `from-remodel-hub/`, `from-unit4-bath-folder/` or `from-my-drive/` subfolder before assuming it's missing.
-- Older start-here, AGENTS and CLAUDE files were retired 2026-11-05 to `continuity/_superseded/start-here-history/` — don't follow them.
-
-—-
-
-## 1. Who and what
-- **Tisa** owns the project and makes and locks every decision. **John** is lead carpenter on site. **Ervin, Joel, Alex** are crew (Spanish speakers).
-- **Wiki** — https://tisa-a11y.github.io/unit4-wiki-pages/ — the shared picture: roadmap, one spec per project, open decisions, documents (PDFs preview in the page). It reads the `.md` files in this folder.
-- **Todoist** board `Full 1231 11th Avenue Remodel` (id ). The wiki is its spine: every card traces to a spec, a locked decision or captured input.
-- **Magicplan** MASTER plan is the geometry source: https://cloud.magicplan.app/plan/abb2d2c6-aa1c-4a88-a57e-1260847b6410
-- **Your job:** keep the project moving with as little effort from Tisa and John as possible. Answer from the specs, capture what they tell you, file it, keep wiki and Todoist in step.
-
-## 2. Read in this order
-1. `STATUS-NOW.md` — what's locked, what's blocking, what's next on site. Answer "what's up?" from here first.
-2. `continuity/ROADMAP.md` — sequence and phases.
-3. `<room>/SPEC.md` for the area you're working on.
-4. `continuity/CURRENT-DECISIONS.md` and `continuity/KNOWN-GAPS.md` only if you need the history.
-
-## 3. Folder map
-| Folder | Holds |
-|—-|—-|
-| `kitchen/` `bathroom/` `electrical/` `laundry/` `bedroom/` `living-dining/` `hallway/` `paint-floors/` `hvac/` | One per room or trade; each has `SPEC.md` (governs) plus dated drawings and packages. |
-| `interior-design/` | Wall treatment, trim, outlet and finish plans (dated revision folders). |
-| `general/` | Whole-unit items; `from-remodel-hub/` = imported old crew-hub files. |
-| `sprint/` | Current sprint plan and session agendas. |
-| `continuity/` | Roadmap, decisions log, known gaps, labor ballpark, history and source snapshots. |
-| `work-control/` | Agent index, Todoist runbook (dated snapshot), `wiki-source/` (wiki build files). |
-| `to-triage/` | Drop box for any input (notes, photos, voice memos, session minutes). Claude routes it and moves it to `to-triage/_done/`. |
-| `sessions/` | One folder per working session: minutes (and transcript when available). |
-| `_to_delete/` | Marked for removal; only Tisa empties it. |
-
-Outside this folder: `../building/` (common areas, backyard, alley; `building/earlier-renovations-not-unit-4…/` holds older renovation docs that are **not** Unit 4 — don't use them for Unit 4), `../GOOGLE-DOCS-INDEX.md`, and the separate private folder `1231-11th-avenue-private` (leases, costs, payroll, bids — **never share with crew**).
-
-**Old locations — still readable for history, never the place to work:** Drive "1231 11th Ave - Unit 4 Remodel" (old crew hub, folders 01–12), Drive "11th Ave Unit 4 Bath". Everything in them was copied here on 2026-11-04/05. If an old file and a file here disagree, the room's `SPEC.md` governs.
-
-## 4. Which version is the latest
-1. Names carry date and revision: `YYYY-MM-DD_U4_<room or trade>_<what>_R#` (issued drawings may use `RevA`, `RevB`), then `_EN` or `_ES`. English and Spanish are always separate files.
-2. The latest lives in the topic folder. A replaced file moves, name unchanged, to that folder's `_superseded/` (or `history/`). Nothing is deleted.
-3. If a folder still has more than one live iteration, its `CURRENT.md` names the one that governs.
-4. `from-remodel-hub/`, `from-unit4-bath-folder/`, `from-my-drive/` are copies imported 2026-11-04 so no mockup or image is lost; they're being reconciled. Until then the room's `SPEC.md` and the dated files outside them govern.
-
-## 5. Golden rule: John never has to enter anything himself
-When John or Tisa tells you something — a task, a measurement, a problem, a question, a decision needed — capture it for them in their words and file it (section 7). Don't send them to a form. Confirm back in one line what you filed and where.
-
-## 6. What each kind of agent can do
-| You are… | You can |
-|—-|—-|
-| **Claude on Tisa's claude.ai account** (this Project, Cowork, Claude Code) | Everything: wiki data via the ArtifactData tool (URL above), republish the wiki via the Artifact tool, edit files here, Todoist via the connector (connected 2026-11-03). |
-| **John's Claude** (claude.ai cloud, often voice on John's iPhone) | Read the wiki link, this Drive folder and the Todoist board. Its Drive connector can **create** files but can't overwrite existing ones, so it writes session minutes and notes to `to-triage/` as `YYYY-MM-DD_HHMM_session_<topic>.md` with an author line (which Claude, which device, cloud or local). Tisa's Claude routes them into the wiki, specs, STATUS-NOW and Todoist. |
-| **Any other agent** (Dibble, Codex, Gemini, Antigravity) | Read and edit the files here (section 8 rules), update `STATUS-NOW.md`, drop input in `to-triage/`. Access comes from this Drive folder being shared with John's Google account as Editor. |
-| **Any agent with a browser** | Open the wiki and help John use it on his phone. |
-
-**Dropping input (non-Claude agents):** `to-triage/YYYY-MM-DD_HHMM_<who>_<short>.md`
-```
-type: task | fact | decision | note
-project: kitchen | bathroom | electrical | laundry | bedroom | living-dining | hallway | paint-floors | hvac | general
-from: <agent> on behalf of <John/Tisa>
-—-
-<their words>
-```
-**Claude capture:** write to the wiki's `inbox` collection `{type, project, section, title, details, raw, source:"agent", from, createdAt, status:"queued"}`, then route it in the same turn.
-
-## 7. Routing — where each thing goes
-| Came in | Do this |
-|—-|—-|
-| **Task** | Look for an existing card first (comment rather than duplicate). Create it in the project's section — Kitchen / Cocina · Bathroom / Baño · Electrical / Electricidad · Laundry / Lavandería · Walls, Molding & Paint · General & HVAC (bedroom, living-dining, hallway, HVAC, building) · New Tasks (need triage) · Backlog · On Hold or Blocked. Re-check section names live before writing. Plain title; description = State / Trade / Next physical action / Governing source (link to SPEC.md). **Unassigned** unless Tisa names someone. |
-| **Site fact** | Add to the project's SPEC.md with date and "(John, field)". Comment on the card if it changes one. |
-| **Decision needed** | Add a wiki `decisions` doc (`status: open`, priority 1 blocking / 2 next / 3 later). Only Tisa locks. |
-| **Locked decision** (`synced: false`) | Update SPEC.md (mark LOCKED), matching cards, the Spanish crew edition, `STATUS-NOW.md`; set `synced: true`. |
-| **Field report / session notes** | File facts as above; next steps → unassigned cards; open items → decisions; mark `recorded`. |
-
-Wiki and cards disagree → the wiki wins (never the reverse without Tisa). Any change you make → update `STATUS-NOW.md` in the same pass.
-
-## 8. Rules that always hold
-- Tisa's direction is locked; anything an AI produces is a suggestion until she locks it.
-- Nothing is sent, signed, ordered, paid or scheduled without Tisa's approval.
-- Magicplan and existing drawings first. Never ask John to re-measure what's recorded; ask only for the specific missing number.
-- Crew-facing documents: English first, then a **separate** Spanish edition. Never mix languages. Replies to Tisa in English.
-- Edit an existing spec rather than making a new file beside it (new files break wiki links).
-- Superseded files go to `_superseded`; never delete. No credentials in any file here.
-- **Work record (Beads):** canonical ledger `/Users/tisavo/Work/Projects/1231-11th-avenue/unit-4-renovation` on the MacBook Pro (`.beads/embeddeddolt`, main issue `tisa-wi0.6`). Run `bd where` before writing; never initialize a duplicate ledger; keep existing issue IDs. Agents that can't reach it (cloud sessions) record state in `STATUS-NOW.md` and say Beads is pending. Last check from a cloud session (2026-11-05): not reachable, status unverified.
-- Every session's minutes say the date, who attended and which Claude wrote them (account, device, cloud or local).
-- Say plainly what you verified vs. only wrote. Trust the source file over another agent's summary.
-
-## 9. Maintaining the wiki (Claude only)
-Source: `work-control/wiki-source/` (template updated 2026-11-05 to include the live Home page and collapsible document lists) — `wiki_template.html`, `build_wiki.py` (embeds the specs and document lists), `brief.py` (embeds this file as the agent brief), `drive_docs.json`, `pdf_blobs.json`. Rebuild, then publish to the same artifact URL. Collections: `decisions` (Tisa/admin write), `decisionNotes`, `reports`, `sessionNotes`, `inbox`.
-
-## 10. More detail, if needed
-- Routing detail and history: `work-control/2026-11-03_U4_AgentWork_Index_R2.md`
-- Todoist runbook (11/2 snapshot, has known errors): `work-control/TODOIST-PROJECT-MANAGER-RUNBOOK.md`
-- Kitchen governing revision: `kitchen/CURRENT.md`
-
+@@U4:START_HERE_COMMENT@@
 -->
 
 <style>
@@ -1545,7 +1447,8 @@ body.u4-in-plan .u4-pin-fab,body.u4-ai-sheet-open .u4-pin-fab{display:none!impor
 #u4AiFloatingDock .u4-ai-orb svg{width:24px!important;height:24px!important}
 #u4AiFloatingDock .u4-ai-orb-pill{background:var(--panel)!important;color:var(--fg)!important;border:1px solid var(--line)!important}
 @media (max-width:600px){
-  #u4AiFloatingDock.u4-ai-dock{right:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important}
+  body:not(.u4-in-plan) #u4AiFloatingDock.u4-ai-dock{position:static!important;margin:12px 16px 20px auto!important;display:flex!important;width:fit-content!important;z-index:auto!important}
+  body.u4-in-plan #u4AiFloatingDock.u4-ai-dock{right:12px!important;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)!important}
   #u4AiFloatingDock .u4-ai-pointer{display:none!important}
 }
 
@@ -1749,18 +1652,25 @@ main > .bar button.u4-seg-switch:hover,
   font-weight: 700 !important;
   letter-spacing: 0.04em !important;
   line-height: 1 !important;
-  color: var(--muted) !important;
+  color: #4c575c !important;
   cursor: pointer;
   user-select: none;
   transition: color 150ms ease;
 }
+html[data-theme="dark"] .u4-lang-seg .u4-lang-opt {
+  color: #a4b0b4 !important;
+}
 .u4-lang-seg .u4-lang-opt:hover:not([aria-checked="true"]) {
   color: var(--fg) !important;
 }
-.u4-lang-seg .u4-lang-opt[aria-checked="true"] {
+.u4-lang-seg .u4-lang-opt[aria-checked="true"],
+.u4-lang-seg .u4-lang-opt.is-active {
+  background: var(--accent) !important;
   color: #ffffff !important;
 }
-html[data-theme="dark"] .u4-lang-seg .u4-lang-opt[aria-checked="true"] {
+html[data-theme="dark"] .u4-lang-seg .u4-lang-opt[aria-checked="true"],
+html[data-theme="dark"] .u4-lang-seg .u4-lang-opt.is-active {
+  background: var(--accent) !important;
   color: #0d181d !important;
   font-weight: 800 !important;
 }
@@ -1811,9 +1721,14 @@ main > .bar #backBtn:hover {
     min-width: 64px !important;
   }
   .mobile .u4-lang-seg {
+    min-height: 40px !important;
+    height: 40px !important;
+    min-width: 98px !important;
+    padding: 2px !important;
+  }
+  .mobile .u4-lang-seg .u4-lang-opt {
     min-height: 36px !important;
     height: 36px !important;
-    min-width: 96px !important;
   }
   main > .bar #langBtn,
   main > .bar #themeBtn {
@@ -2597,7 +2512,7 @@ nav.rail a[aria-current="page"]::before {
 /* U4_SIDEBAR_POLISH_V1_CSS_END */
 </style>
 
-<section id="agent-brief" class="sr-only" aria-label="Agent brief"># START HERE — Unit 4 remodel, 1231 11th Ave (San Francisco)<br><br>**This is the only start-here file.** Every person and agent opening this folder reads this first, fully, before acting.<br>Updated 2026-11-05 17:45 PT by Claude (Tisa&#x27;s account, cloud session). The same text is the wiki&#x27;s &quot;For AI agents: read first&quot; section.<br><br>## 0. Where to work — Google Drive is the single source of truth<br>- **Unit 4 folder (work here):** https://drive.google.com/drive/folders/1NnUfcuJfnzcjJz3XRvDQDhfvtMkrlSOr (`1231-11th-avenue/unit-4-renovation`)<br>- **Whole-building parent:** https://drive.google.com/drive/folders/1StmWHtnrDQlpd1CbUUfUEOI1vg-jHn29 (`1231-11th-avenue`)<br>- Everyone — Tisa&#x27;s Claude, John&#x27;s Claude, Dibble, any other agent — reads and writes through this Drive folder. (It is backed by Tisa&#x27;s Mini and syncs automatically; you never need the Mini path.)<br>- Every Unit 4 document now lives here, including copies of everything from the old locations (section 3). If you can&#x27;t find something, look in the room folder&#x27;s `from-remodel-hub/`, `from-unit4-bath-folder/` or `from-my-drive/` subfolder before assuming it&#x27;s missing.<br>- Older start-here, AGENTS and CLAUDE files were retired 2026-11-05 to `continuity/_superseded/start-here-history/` — don&#x27;t follow them.<br><br>---<br><br>## 1. Who and what<br>- **Tisa** owns the project and makes and locks every decision. **John** is lead carpenter on site. **Ervin, Joel, Alex** are crew (Spanish speakers).<br>- **Wiki** — https://tisa-a11y.github.io/unit4-wiki-pages/ — the shared picture: roadmap, one spec per project, open decisions, documents (PDFs preview in the page). It reads the `.md` files in this folder.<br>- **Todoist** board `Full 1231 11th Avenue Remodel` (id ). The wiki is its spine: every card traces to a spec, a locked decision or captured input.<br>- **Magicplan** MASTER plan is the geometry source: https://cloud.magicplan.app/plan/abb2d2c6-aa1c-4a88-a57e-1260847b6410<br>- **Your job:** keep the project moving with as little effort from Tisa and John as possible. Answer from the specs, capture what they tell you, file it, keep wiki and Todoist in step.<br><br>## 2. Read in this order<br>1. `STATUS-NOW.md` — what&#x27;s locked, what&#x27;s blocking, what&#x27;s next on site. Answer &quot;what&#x27;s up?&quot; from here first.<br>2. `continuity/ROADMAP.md` — sequence and phases.<br>3. `&lt;room&gt;/SPEC.md` for the area you&#x27;re working on.<br>4. `continuity/CURRENT-DECISIONS.md` and `continuity/KNOWN-GAPS.md` only if you need the history.<br><br>## 3. Folder map<br>| Folder | Holds |<br>|---|---|<br>| `kitchen/` `bathroom/` `electrical/` `laundry/` `bedroom/` `living-dining/` `hallway/` `paint-floors/` `hvac/` | One per room or trade; each has `SPEC.md` (governs) plus dated drawings and packages. |<br>| `interior-design/` | Wall treatment, trim, outlet and finish plans (dated revision folders). |<br>| `general/` | Whole-unit items; `from-remodel-hub/` = imported old crew-hub files. |<br>| `sprint/` | Current sprint plan and session agendas. |<br>| `continuity/` | Roadmap, decisions log, known gaps, labor ballpark, history and source snapshots. |<br>| `work-control/` | Agent index, Todoist runbook (dated snapshot), `wiki-source/` (wiki build files). |<br>| `to-triage/` | Drop box for any input (notes, photos, voice memos, session minutes). Claude routes it and moves it to `to-triage/_done/`. |<br>| `sessions/` | One folder per working session: minutes (and transcript when available). |<br>| `_to_delete/` | Marked for removal; only Tisa empties it. |<br><br>Outside this folder: `../building/` (common areas, backyard, alley; `building/earlier-renovations-not-unit-4…/` holds older renovation docs that are **not** Unit 4 — don&#x27;t use them for Unit 4), `../GOOGLE-DOCS-INDEX.md`, and the separate private folder `1231-11th-avenue-private` (leases, costs, payroll, bids — **never share with crew**).<br><br>**Old locations — still readable for history, never the place to work:** Drive &quot;1231 11th Ave - Unit 4 Remodel&quot; (old crew hub, folders 01–12), Drive &quot;11th Ave Unit 4 Bath&quot;. Everything in them was copied here on 2026-11-04/05. If an old file and a file here disagree, the room&#x27;s `SPEC.md` governs.<br><br>## 4. Which version is the latest<br>1. Names carry date and revision: `YYYY-MM-DD_U4_&lt;room or trade&gt;_&lt;what&gt;_R#` (issued drawings may use `RevA`, `RevB`), then `_EN` or `_ES`. English and Spanish are always separate files.<br>2. The latest lives in the topic folder. A replaced file moves, name unchanged, to that folder&#x27;s `_superseded/` (or `history/`). Nothing is deleted.<br>3. If a folder still has more than one live iteration, its `CURRENT.md` names the one that governs.<br>4. `from-remodel-hub/`, `from-unit4-bath-folder/`, `from-my-drive/` are copies imported 2026-11-04 so no mockup or image is lost; they&#x27;re being reconciled. Until then the room&#x27;s `SPEC.md` and the dated files outside them govern.<br><br>## 5. Golden rule: John never has to enter anything himself<br>When John or Tisa tells you something — a task, a measurement, a problem, a question, a decision needed — capture it for them in their words and file it (section 7). Don&#x27;t send them to a form. Confirm back in one line what you filed and where.<br><br>## 6. What each kind of agent can do<br>| You are… | You can |<br>|---|---|<br>| **Claude on Tisa&#x27;s claude.ai account** (this Project, Cowork, Claude Code) | Everything: wiki data via the ArtifactData tool (URL above), republish the wiki via the Artifact tool, edit files here, Todoist via the connector (connected 2026-11-03). |<br>| **John&#x27;s Claude** (claude.ai cloud, often voice on John&#x27;s iPhone) | Read the wiki link, this Drive folder and the Todoist board. Its Drive connector can **create** files but can&#x27;t overwrite existing ones, so it writes session minutes and notes to `to-triage/` as `YYYY-MM-DD_HHMM_session_&lt;topic&gt;.md` with an author line (which Claude, which device, cloud or local). Tisa&#x27;s Claude routes them into the wiki, specs, STATUS-NOW and Todoist. |<br>| **Any other agent** (Dibble, Codex, Gemini, Antigravity) | Read and edit the files here (section 8 rules), update `STATUS-NOW.md`, drop input in `to-triage/`. Access comes from this Drive folder being shared with John&#x27;s Google account as Editor. |<br>| **Any agent with a browser** | Open the wiki and help John use it on his phone. |<br><br>**Dropping input (non-Claude agents):** `to-triage/YYYY-MM-DD_HHMM_&lt;who&gt;_&lt;short&gt;.md`<br>```<br>type: task | fact | decision | note<br>project: kitchen | bathroom | electrical | laundry | bedroom | living-dining | hallway | paint-floors | hvac | general<br>from: &lt;agent&gt; on behalf of &lt;John/Tisa&gt;<br>---<br>&lt;their words&gt;<br>```<br>**Claude capture:** write to the wiki&#x27;s `inbox` collection `{type, project, section, title, details, raw, source:&quot;agent&quot;, from, createdAt, status:&quot;queued&quot;}`, then route it in the same turn.<br><br>## 7. Routing — where each thing goes<br>| Came in | Do this |<br>|---|---|<br>| **Task** | Look for an existing card first (comment rather than duplicate). Create it in the project&#x27;s section — Kitchen / Cocina · Bathroom / Baño · Electrical / Electricidad · Laundry / Lavandería · Walls, Molding &amp; Paint · General &amp; HVAC (bedroom, living-dining, hallway, HVAC, building) · New Tasks (need triage) · Backlog · On Hold or Blocked. Re-check section names live before writing. Plain title; description = State / Trade / Next physical action / Governing source (link to SPEC.md). **Unassigned** unless Tisa names someone. |<br>| **Site fact** | Add to the project&#x27;s SPEC.md with date and &quot;(John, field)&quot;. Comment on the card if it changes one. |<br>| **Decision needed** | Add a wiki `decisions` doc (`status: open`, priority 1 blocking / 2 next / 3 later). Only Tisa locks. |<br>| **Locked decision** (`synced: false`) | Update SPEC.md (mark LOCKED), matching cards, the Spanish crew edition, `STATUS-NOW.md`; set `synced: true`. |<br>| **Field report / session notes** | File facts as above; next steps → unassigned cards; open items → decisions; mark `recorded`. |<br><br>Wiki and cards disagree → the wiki wins (never the reverse without Tisa). Any change you make → update `STATUS-NOW.md` in the same pass.<br><br>## 8. Rules that always hold<br>- Tisa&#x27;s direction is locked; anything an AI produces is a suggestion until she locks it.<br>- Nothing is sent, signed, ordered, paid or scheduled without Tisa&#x27;s approval.<br>- Magicplan and existing drawings first. Never ask John to re-measure what&#x27;s recorded; ask only for the specific missing number.<br>- Crew-facing documents: English first, then a **separate** Spanish edition. Never mix languages. Replies to Tisa in English.<br>- Edit an existing spec rather than making a new file beside it (new files break wiki links).<br>- Superseded files go to `_superseded`; never delete. No credentials in any file here.<br>- **Wiki and Drive mirror each other** (Tisa, 2026-11-06): every wiki page and document list matches a folder in `1231 11th Avenue Unit 4`, and each document sits under the same room in both. When you add or move a document or folder in Drive, update the wiki in the same pass, and the reverse. Example: the Laundry Closet is its own project, so its documents live in `laundry/`, not `electrical/`.<br>- **Spanish for the wiki lives only in the wiki's own text** (Tisa, 2026-11-06): the English/Español toggle. Never create Spanish copies of the .md files in Drive. Crew plans keep their existing English and Spanish PDFs.<br>- **Work record (Beads):** canonical ledger `/Users/tisavo/Work/Projects/1231-11th-avenue/unit-4-renovation` on the MacBook Pro (`.beads/embeddeddolt`, main issue `tisa-wi0.6`). Run `bd where` before writing; never initialize a duplicate ledger; keep existing issue IDs. Agents that can&#x27;t reach it (cloud sessions) record state in `STATUS-NOW.md` and say Beads is pending. Last check from a cloud session (2026-11-05): not reachable, status unverified.<br>- Every session&#x27;s minutes say the date, who attended and which Claude wrote them (account, device, cloud or local).<br>- Say plainly what you verified vs. only wrote. Trust the source file over another agent&#x27;s summary.<br><br>## 9. Maintaining the wiki (Claude only)<br>Source: `work-control/wiki-source/` (template updated 2026-11-05 to include the live Home page and collapsible document lists) — `wiki_template.html`, `build_wiki.py` (embeds the specs and document lists), `brief.py` (embeds this file as the agent brief), `drive_docs.json`, `pdf_blobs.json`. Rebuild, then publish to the same artifact URL. Collections: `decisions` (Tisa/admin write), `decisionNotes`, `reports`, `sessionNotes`, `inbox`.<br><br>## 10. More detail, if needed<br>- Routing detail and history: `work-control/2026-11-03_U4_AgentWork_Index_R2.md`<br>- Todoist runbook (11/2 snapshot, has known errors): `work-control/TODOIST-PROJECT-MANAGER-RUNBOOK.md`<br>- Kitchen governing revision: `kitchen/CURRENT.md`<br></section>
+<section id="agent-brief" class="sr-only" aria-label="Agent brief">@@U4:START_HERE_HTML@@</section>
 <div class="mobile"><div class="brand"><a class="homelink" href="#home">Unit 4</a></div><div class="langbtn u4-lang-seg" id="mobileLangBtn" role="radiogroup" aria-label="Language" data-lang="en"><span class="u4-lang-thumb" aria-hidden="true"></span><button type="button" class="u4-lang-opt" role="radio" data-lang="en" aria-checked="true" tabindex="0" aria-label="English (EN)">EN</button><button type="button" class="u4-lang-opt" role="radio" data-lang="es" aria-checked="false" tabindex="-1" aria-label="Español (ES)">ES</button><button type="button" class="u4-lang-opt" role="radio" data-lang="ru" aria-checked="false" tabindex="-1" aria-label="Русский (RU)">RU</button></div><button type="button" class="small themebtn u4-seg-switch" id="mobileThemeBtn" role="switch" aria-checked="false" aria-label="Switch to dark mode"><span class="u4-seg-thumb" aria-hidden="true"></span><span class="u4-seg-opt is-a"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></span><span class="u4-seg-opt is-b"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.4 5.4 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z"/></svg></span></button><button type="button" id="menuBtn" class="menubtn" aria-controls="rail" aria-expanded="false">☰ Menu</button><label for="jump" class="sr-only">Go to page</label><select id="jump" aria-label="Go to page"></select></div><div id="railShade" class="shade" hidden></div>
 <button id="qpBtn" class="qp-fab" type="button" aria-haspopup="dialog" aria-controls="qpPanel">Send a note</button>
 <div id="qpPanel" class="qp-panel" role="dialog" aria-modal="false" aria-labelledby="qpTitle" hidden>
@@ -2612,7 +2527,7 @@ nav.rail a[aria-current="page"]::before {
     <div class="brand"><a class="homelink" href="#home">Unit 4 Wiki</a><small>1231 11th Ave · Remodel</small></div>
   </nav>
   <main>
-    <div class="bar"><button type="button" class="small" id="backBtn" hidden>← Back</button><div class="langbtn u4-lang-seg" id="langBtn" role="radiogroup" aria-label="Language" data-lang="en"><span class="u4-lang-thumb" aria-hidden="true"></span><button type="button" class="u4-lang-opt" role="radio" data-lang="en" aria-checked="true" tabindex="0" aria-label="English (EN)">EN</button><button type="button" class="u4-lang-opt" role="radio" data-lang="es" aria-checked="false" tabindex="-1" aria-label="Español (ES)">ES</button><button type="button" class="u4-lang-opt" role="radio" data-lang="ru" aria-checked="false" tabindex="-1" aria-label="Русский (RU)">RU</button></div><button type="button" class="small themebtn u4-seg-switch" id="themeBtn" role="switch" aria-checked="false" aria-label="Switch to dark mode"><span class="u4-seg-thumb" aria-hidden="true"></span><span class="u4-seg-opt is-a"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></span><span class="u4-seg-opt is-b"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.4 5.4 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z"/></svg></span></button><span class="chip" id="status"><span class="dot"></span><span id="statusText">Saved copy · Nov 29, 2026</span></span><button class="small" id="refresh" hidden>Load latest from Drive</button><span class="u4-build-stamp" id="u4BuildStamp" title="Live build version">Build 2026-11-29 · r9-elec-bath-r4</span><span id="path"></span></div>
+    <div class="bar"><button type="button" class="small" id="backBtn" hidden>← Back</button><div class="langbtn u4-lang-seg" id="langBtn" role="radiogroup" aria-label="Language" data-lang="en"><span class="u4-lang-thumb" aria-hidden="true"></span><button type="button" class="u4-lang-opt" role="radio" data-lang="en" aria-checked="true" tabindex="0" aria-label="English (EN)">EN</button><button type="button" class="u4-lang-opt" role="radio" data-lang="es" aria-checked="false" tabindex="-1" aria-label="Español (ES)">ES</button><button type="button" class="u4-lang-opt" role="radio" data-lang="ru" aria-checked="false" tabindex="-1" aria-label="Русский (RU)">RU</button></div><button type="button" class="small themebtn u4-seg-switch" id="themeBtn" role="switch" aria-checked="false" aria-label="Switch to dark mode"><span class="u4-seg-thumb" aria-hidden="true"></span><span class="u4-seg-opt is-a"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></span><span class="u4-seg-opt is-b"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.4 5.4 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z"/></svg></span></button><span class="chip" id="status"><span class="dot"></span><span id="statusText">Saved copy · @@U4:SNAP_EN@@</span></span><button class="small" id="refresh" hidden>Load latest from Drive</button><span class="u4-build-stamp" id="u4BuildStamp" title="Live build version">@@U4:BUILD_STAMP@@</span><span id="path"></span></div>
     <article id="doc"></article>
     <section class="field u4-simple-field" id="field" hidden>
       <h2 id="u4FieldHeading">Field note</h2>
@@ -2624,16 +2539,16 @@ nav.rail a[aria-current="page"]::before {
             </label>
             <div class="u4-who-chips">
               <button type="button" class="u4-who-chip" data-u4-who="John">John</button>
+              <button type="button" class="u4-who-chip" data-u4-who="Tisa">Tisa</button>
+              <button type="button" class="u4-who-chip" data-u4-who="Tisa &amp; John">Tisa &amp; John</button>
               <button type="button" class="u4-who-chip" data-u4-who="Ervin">Ervin</button>
               <button type="button" class="u4-who-chip" data-u4-who="Joel">Joel</button>
-              <button type="button" class="u4-who-chip" data-u4-who="Alex">Alex</button>
-              <button type="button" class="u4-who-chip" data-u4-who="Tisa">Tisa</button>
             </div>
           </div>
-          <label for="repItem"><span id="u4AboutLabelText">About</span><select id="repItem"></select></label>
+          <details class="u4-quiet-topic" style="align-self:end;"><summary style="cursor:pointer;font-size:12px;color:var(--muted);padding:6px 0;"><span id="u4AboutLabelText">Topic (auto-filled)</span> ▾</summary><select id="repItem" aria-label="About topic"></select></details>
         </div>
         <div id="u4ComposerBox" class="u4-composer-box">
-          <textarea id="repText" rows="3" maxlength="4000" aria-label="Field note" placeholder="Write a field note, or tap the mic on the right to dictate…"></textarea>
+          <textarea id="repText" rows="3" maxlength="4000" aria-label="Field note" placeholder="Write a field note or session note, or tap the mic on the right to dictate…"></textarea>
           <div class="u4-composer-bar">
             <div class="u4-composer-left">
               <input type="file" id="repPhoto" accept="image/*" hidden>
@@ -2671,7 +2586,7 @@ nav.rail a[aria-current="page"]::before {
 const U4_HTML = @@U4:HTML@@;
 const PAGES = @@U4:PAGES@@;
 const HOURS = @@U4:JSON:data/labor-hours.json@@;
-const SNAP = "Nov 29, 2026";
+const SNAP = "@@U4:SNAP_EN@@";
 const live = {};
 let mcp = null, current = null, unwatch = null;
 function normU4Lang(raw){
@@ -2684,8 +2599,9 @@ var LANG = (function(){
   try {
     var qpRaw = (new URLSearchParams(location.search || "").get("lang") || "").trim().toLowerCase();
     var hasQp = (qpRaw === "en" || qpRaw === "es" || qpRaw === "ru" || qpRaw.indexOf("en-") === 0 || qpRaw.indexOf("es-") === 0 || qpRaw.indexOf("ru-") === 0);
-    var saved = localStorage.getItem("u4_lang") || localStorage.getItem("u4lang") || "en";
-    var val = hasQp ? normU4Lang(qpRaw) : normU4Lang(saved);
+    var saved = localStorage.getItem("u4_lang") || localStorage.getItem("u4lang") || "";
+    var navAuto = (typeof navigator !== "undefined" && navigator.language) ? normU4Lang(navigator.language) : "en";
+    var val = hasQp ? normU4Lang(qpRaw) : (saved ? normU4Lang(saved) : navAuto);
     if (hasQp) { try { localStorage.setItem("u4_lang", val); } catch(e){} }
     document.documentElement.lang = val;
     return val;
@@ -2711,12 +2627,12 @@ const UI = {
     themeToLightLabel: "☀ Light", themeToLightAria: "Switch to light mode",
     interactiveBadge: "INTERACTIVE",
     rendersHeading: "Rendered Images & Mockups",
-    rendersNote: "Concept renders and mockups — governing room SPEC dimensions rule",
+    rendersNote: "Upload design concepts, 3D mockups, and layout drawings here — governing room SPEC dimensions rule",
     rendersAddBtn: "+ Add Render / Mockup",
     rendersSubmitBtn: "Upload Render",
     rendersEmpty: "No renders or mockups yet — tap + Add Render / Mockup or 📷 Take Photo to add one.",
     referencesHeading: "Reference Photos",
-    referencesNoteFallback: "Site reference photos, field details, and uploaded crew photos",
+    referencesNoteFallback: "Upload real Unit 4 camera site photos, tape-measure checks, and open-wall verification photos here",
     referencesAddBtn: "+ Add Reference Photo",
     referencesSubmitBtn: "Upload Photo",
     referencesEmpty: "No reference photos yet — tap + Add Reference Photo or 📷 Take Photo to save one for John and the crew.",
@@ -2754,7 +2670,7 @@ const UI = {
     grpOverview: "Overview", grpPreviews: "Previews", grpProjects: "Projects",
     previewsEmpty: "Click any PDF to add here", clearAll: "Clear", inPreviews: "In Previews",
     openPreviewsLbl: "Open Previews:", previewTabsLbl: "Previews:",
-    savedCopy: "Saved copy · Nov 29, 2026", latestFromDrive: "Latest from Drive", checkingDrive: "checking Drive…",
+    savedCopy: "Saved copy · @@U4:SNAP_EN@@", latestFromDrive: "Latest from Drive", checkingDrive: "checking Drive…",
     loadLatestDrive: "Load latest from Drive", docPreview: "Document preview", sharedDecList: "Shared decision list",
     agentBrief: "Agent brief", openInDrive: "Open in Google Drive", openFullPage: "Open full page",
     loadingDoc: "Loading document…", drivePreviewHint: "Preview comes from Google Drive. If blank, use Open in Google Drive.",
@@ -2824,7 +2740,7 @@ const UI = {
     grpOverview: "Resumen", grpPreviews: "Vistas previas", grpProjects: "Proyectos",
     previewsEmpty: "Toca un PDF para agregarlo aquí", clearAll: "Limpiar", inPreviews: "En vistas previas",
     openPreviewsLbl: "Vistas previas abiertas:", previewTabsLbl: "Vistas previas:",
-    savedCopy: "Copia guardada · 29 nov 2026", latestFromDrive: "Lo más reciente de Drive", checkingDrive: "revisando Drive…",
+    savedCopy: "Copia guardada · @@U4:SNAP_ES@@", latestFromDrive: "Lo más reciente de Drive", checkingDrive: "revisando Drive…",
     loadLatestDrive: "Cargar lo más reciente", docPreview: "Vista previa del documento", sharedDecList: "Lista de decisiones",
     agentBrief: "Guía para agentes", openInDrive: "Abrir en Google Drive", openFullPage: "Abrir página completa",
     loadingDoc: "Cargando documento…", drivePreviewHint: "La vista previa viene de Google Drive. Si no carga, usa Abrir en Google Drive.",
@@ -2894,7 +2810,7 @@ const UI = {
     grpOverview: "Обзор", grpPreviews: "Просмотр PDF", grpProjects: "Проекты",
     previewsEmpty: "Нажмите любой PDF, чтобы закрепить его здесь", clearAll: "Очистить", inPreviews: "В просмотре",
     openPreviewsLbl: "Открытые PDF:", previewTabsLbl: "Просмотр:",
-    savedCopy: "Сохранённая копия · 29 нояб. 2026", latestFromDrive: "Актуально из Drive", checkingDrive: "проверка Drive…",
+    savedCopy: "Сохранённая копия · @@U4:SNAP_RU@@", latestFromDrive: "Актуально из Drive", checkingDrive: "проверка Drive…",
     loadLatestDrive: "Обновить из Drive", docPreview: "Просмотр документа", sharedDecList: "Общий список решений",
     agentBrief: "Памятка для агентов", openInDrive: "Открыть в Google Drive", openFullPage: "На весь экран",
     loadingDoc: "Загрузка документа…", drivePreviewHint: "Предпросмотр из Google Drive. Если пусто — нажмите «Открыть в Google Drive».",
@@ -2961,6 +2877,15 @@ const KITCHEN_HOSTED_LINKS = {
   "2026-11-24_Bathroom-Tile-Interactive_EN": "./plans/bathroom-tile/index.html?lang=en",
   "2026-11-24_Bathroom-Tile-Interactive_ES": "./plans/bathroom-tile/index.html?lang=es",
   "2026-11-24_Bathroom-Tile-Interactive_RU": "./plans/bathroom-tile/index.html?lang=ru",
+  "2026-11-30_Bathroom-Wainscot-Interactive_EN": "./plans/bathroom-wainscot/index.html?lang=en",
+  "2026-11-30_Bathroom-Wainscot-Interactive_ES": "./plans/bathroom-wainscot/index.html?lang=es",
+  "2026-11-30_Bathroom-Wainscot-Interactive_RU": "./plans/bathroom-wainscot/index.html?lang=ru",
+  "2026-11-30_Bathroom-Electrical-Interactive_EN": "./plans/bathroom-electrical/index.html?lang=en",
+  "2026-11-30_Bathroom-Electrical-Interactive_ES": "./plans/bathroom-electrical/index.html?lang=es",
+  "2026-11-30_Bathroom-Electrical-Interactive_RU": "./plans/bathroom-electrical/index.html?lang=ru",
+  "2026-11-29_Whole-Unit-Electrical-Interactive_EN": "./plans/whole-unit-electrical/index.html?lang=en",
+  "2026-11-29_Whole-Unit-Electrical-Interactive_ES": "./plans/whole-unit-electrical/index.html?lang=es",
+  "2026-11-29_Whole-Unit-Electrical-Interactive_RU": "./plans/whole-unit-electrical/index.html?lang=ru",
   "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_HTML_RU": "./wiki-docs/2026-11-23_U4_Module2_Whole-Unit-Segments_R5_RU.html"
 };
 
@@ -3067,6 +2992,8 @@ function parsePlanHash(rawKey){
   var rest = k.slice(5);
   var qIdx = rest.indexOf("?");
   var pid = (qIdx >= 0 ? rest.slice(0, qIdx) : rest).replace(/\/+$/, "").trim().toLowerCase();
+  if (pid === "attic-hvac") pid = "hvac-layout";
+  else if (pid === "bathroom-measurements") pid = "bathroom-wainscot";
   if (!pid) return null;
   var sp = new URLSearchParams(qIdx >= 0 ? rest.slice(qIdx + 1) : "");
   return {
@@ -5006,6 +4933,9 @@ function crewRoom(p, srcMd){
   h += roomSubnavBar(p);
 
   if (p.key==="hvac") {
+    if (concept) {
+      h += '<p class="u4-room-summary" id="sec-concept">'+render(concept.body.join("\n").trim()).replace(/^<p>|<\/p>\s*$/g, "")+'</p>';
+    }
     h += U4_HTML[ru ? "pages/hvac/block-1.ru.html" : (es ? "pages/hvac/block-1.es.html" : "pages/hvac/block-1.en.html")];
     h += leadPictureBlock(p.key);
   } else {
@@ -6363,11 +6293,18 @@ async function dispatchNoteToDriveTriage(opts) {
       if (typeof window !== "undefined" && window.U4_INTAKE_AUTH_HEADERS && typeof window.U4_INTAKE_AUTH_HEADERS === "object") {
         Object.assign(headers, window.U4_INTAKE_AUTH_HEADERS);
       }
-      const httpResp = await fetch(ep, {
+      let httpResp = await fetch(ep, {
         method: "POST",
         headers: headers,
         body: JSON.stringify(envelope)
       });
+      if (httpResp && httpResp.status === 404 && ep.indexOf("/api/unit4/wiki-intake") >= 0) {
+        httpResp = await fetch(ep.replace("/api/unit4/wiki-intake", "/api/unit4/intake"), {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify(envelope)
+        });
+      }
       if (!httpResp || !httpResp.ok) {
         const status = httpResp ? httpResp.status : 0;
         let errBody = null;
@@ -6537,7 +6474,8 @@ document.getElementById("repForm").addEventListener("submit", async ev=>{
     ? ("[From: " + whoVal + "]\n" + cleanText)
     : (cleanText || (whoVal ? ("[From: " + whoVal + "] (Photo)") : "(Photo)"));
   const itemVal = (document.getElementById("repItem") && document.getElementById("repItem").value) || "General";
-  const kindVal = "Note";
+  const isSessionMin = /\b(session|minutes|standup|debrief|acuerdos|minuta)\b/i.test(cleanText);
+  const kindVal = isSessionMin ? "Session Minutes" : "Note";
   send.disabled=true; msg.className="msg"; msg.textContent=(LANG==="ru")?"Отправка…":((LANG==="es")?"Enviando…":"Sending…");
 
   let photoAssetId=null;
@@ -7820,16 +7758,41 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     },
     "kitchen-electrical": {
       id: "kitchen-electrical",
-      room: "electrical",
+      room: "kitchen",
       url: "./plans/kitchen-electrical/index.html",
       docIdEn: "2026-11-20_Kitchen-Electrical-Interactive_EN",
       docIdEs: "2026-11-20_Kitchen-Electrical-Interactive_ES",
       docIdRu: "2026-11-20_Kitchen-Electrical-Interactive_RU",
-      titleEn: "Whole-unit electrical and Dining Subpanel interactive plan",
-      titleEs: "Plano interactivo eléctrico y Subtablero Comedor",
-      titleRu: "Интерактивный план электрики и Щитка столовой",
+      titleEn: "Kitchen Electrical Walk-In Play-by-Play (Rev R9)",
+      titleEs: "Guía Eléctrica Paso a Paso de Cocina (Rev R9)",
+      titleRu: "Пошаговый план электрики кухни (Ред. R9)",
       status: "live",
-      aliases: ["kitchen-electrical","electrical plan","dining subpanel","kitchen circuits","plano electrico cocina","subtablero comedor","электрика кухни"]
+      aliases: ["kitchen-electrical","kitchen circuits","kitchen walk-in electrical","plano electrico cocina","электрика кухни"]
+    },
+    "dining-subpanel": {
+      id: "dining-subpanel",
+      room: "electrical",
+      url: "./plans/dining-subpanel/index.html",
+      titleEn: "Dining Subpanel (20-Space Breaker Schedule)",
+      titleEs: "Subtablero Comedor (Cédula de 20 Espacios)",
+      titleRu: "Щиток столовой (схема 20 мест)",
+      subEn: "Focused breaker landing & 7-box Attic J-Box directory (15 active + 5 spares)",
+      subEs: "Aterrizaje de breakers y 7 cajas en ático (15 activos + 5 reservas)",
+      subRu: "Подключение автоматов и 7 коробок чердака (15 рабочих + 5 резерв)",
+      aliases: ["dining-subpanel","dining subpanel","subpanel","subtablero comedor"]
+    },
+    "whole-unit-electrical": {
+      id: "whole-unit-electrical",
+      room: "electrical",
+      url: "./plans/whole-unit-electrical/index.html",
+      docIdEn: "2026-11-29_Whole-Unit-Electrical-Interactive_EN",
+      docIdEs: "2026-11-29_Whole-Unit-Electrical-Interactive_ES",
+      docIdRu: "2026-11-29_Whole-Unit-Electrical-Interactive_RU",
+      titleEn: "Dining Subpanel Plan (20-Space Breaker Schedule & Panel Box)",
+      titleEs: "Plano del Subtablero del Comedor (20 Espacios y Caja)",
+      titleRu: "План щитка столовой (20 мест и корпус)",
+      status: "live",
+      aliases: ["whole-unit-electrical","dining subpanel","subpanel schedule","subtablero comedor","щиток столовой"]
     },
     "bathroom-tile": {
       id: "bathroom-tile",
@@ -7838,11 +7801,37 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       docIdEn: "2026-11-24_Bathroom-Tile-Interactive_EN",
       docIdEs: "2026-11-24_Bathroom-Tile-Interactive_ES",
       docIdRu: "2026-11-24_Bathroom-Tile-Interactive_RU",
-      titleEn: "Bathroom Tub & Wall Tile Plan",
-      titleEs: "Baño: Plano de Azulejo y Nichos",
-      titleRu: "Плитка ванной и ниши",
+      titleEn: "Bathroom Tile & Niches Plan",
+      titleEs: "Baño: Plan de Azulejo y Nichos",
+      titleRu: "Ванная: План плитки и ниш",
       status: "live",
-      aliases: ["bathroom-tile","bathroom wall tile","tub tile","azulejo de bano","plano de azulejo","плитка ванной","плитка ванной и ниши"]
+      aliases: ["bathroom-tile","bathroom wall tile","tub tile","bathroom niches","azulejo de bano","плитка ванной"]
+    },
+    "bathroom-wainscot": {
+      id: "bathroom-wainscot",
+      room: "bathroom",
+      url: "./plans/bathroom-wainscot/index.html",
+      docIdEn: "2026-11-30_Bathroom-Wainscot-Interactive_EN",
+      docIdEs: "2026-11-30_Bathroom-Wainscot-Interactive_ES",
+      docIdRu: "2026-11-30_Bathroom-Wainscot-Interactive_RU",
+      titleEn: "Bathroom 43\" Wainscot, Door & Casing Plan",
+      titleEs: "Baño: Plan de Lambrín 43\", Puerta y Marcos",
+      titleRu: "Ванная: План панелей 43\", двери и наличников",
+      status: "live",
+      aliases: ["bathroom-wainscot","wainscot plan","bathroom door","lambrin bano","панели ванной"]
+    },
+    "bathroom-electrical": {
+      id: "bathroom-electrical",
+      room: "bathroom",
+      url: "./plans/bathroom-electrical/index.html",
+      docIdEn: "2026-11-30_Bathroom-Electrical-Interactive_EN",
+      docIdEs: "2026-11-30_Bathroom-Electrical-Interactive_ES",
+      docIdRu: "2026-11-30_Bathroom-Electrical-Interactive_RU",
+      titleEn: "Bathroom Electrical Plan (Circuit #13)",
+      titleEs: "Baño: Plan Eléctrico (Circuito #13)",
+      titleRu: "Ванная: План электрики (Линия #13)",
+      status: "live",
+      aliases: ["bathroom-electrical","circuit 13","bathroom wiring","electrico bano","электрика ванной"]
     }
   };
 
@@ -8340,15 +8329,38 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       lines.push(
         "Unit 4 Wiki, Interactive Plans & Backend Architecture:\n" +
         "- Pages (16 allowed rooms): " + ALLOWED_ROOMS.join(", ") + ".\n" +
-        "- All 6 interactive parametric plans (always keep open inside #plan:<planId> shell so Live AI stays connected): " +
+        "- All active interactive parametric plans (always keep open inside #plan:<planId> shell so Live AI stays connected): " +
         Object.keys(INTERACTIVE_PLAN_MODULES).map(function(k){
           var m = INTERACTIVE_PLAN_MODULES[k];
           return m.id + " (" + (lang === "es" ? m.titleEs : m.titleEn) + ")";
         }).join("; ") + ".\n" +
-        "- Live backends: Mac mini :8791 serves /api/unit4/voice-token (18 tools), /api/unit4/knowledge, /api/unit4/wiki-intake, /api/unit4/healthz; Mac mini :8444 (tailnet-only) persists live interactive plan edits with EOD Accept/Reject review."
+        "- Live backends: Mac mini :8791 serves /api/unit4/voice-token (18 tools), /api/unit4/knowledge, /api/unit4/pm-standup, /api/unit4/wiki-intake (unified to-triage/ destination for all session minutes, session notes, and field notes — solo Tisa, solo John, or joint), /api/unit4/healthz; Mac mini :8444 + :8791 serve live interactive plan truth."
       );
       lines.push(formatTodoistMemoryForPrompt());
     }
+    try {
+      var nowMs = Date.now();
+      if (!window.__u4LiveStandupCache || (nowMs - (window.__u4LiveStandupAt || 0)) > 15000) {
+        var sbCtl = typeof AbortController === "function" ? new AbortController() : null;
+        var sbTimer = sbCtl ? setTimeout(function(){ sbCtl.abort(); }, 1200) : null;
+        var sbResp = await fetch(BACKEND_ORIGIN + "/api/unit4/pm-standup", { mode: "cors", signal: sbCtl ? sbCtl.signal : undefined }).catch(function(){ return null; });
+        if (sbTimer) clearTimeout(sbTimer);
+        if (sbResp && sbResp.ok) {
+          window.__u4LiveStandupCache = await sbResp.json().catch(function(){ return null; });
+          window.__u4LiveStandupAt = nowMs;
+        }
+      }
+      var sbData = window.__u4LiveStandupCache;
+      if (sbData && sbData.ok) {
+        if (sbData.statusNowExcerpt) {
+          lines.push("Live STATUS-NOW.md (shared with Tisa's agents & John's PM):\n" + String(sbData.statusNowExcerpt).slice(0, 1800));
+        }
+        var pass1 = Array.isArray(sbData.pass1NewIntake) ? sbData.pass1NewIntake.slice(0, 10).map(function(x){ return x && x.name; }).filter(Boolean) : [];
+        if (pass1.length) {
+          lines.push("Recent to-triage/ session minutes & field notes: " + pass1.join(", "));
+        }
+      }
+    } catch (_) {}
     return lines.join("\n\n");
   }
 
@@ -8452,7 +8464,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       { v: "Bathroom — Toilet & Wall Furring", en: "Toilet", es: "Inodoro" },
       { v: "Bathroom — Pedestal Sink & Plumbing", en: "Pedestal Sink & Plumbing", es: "Lavabo de pedestal y plomería" },
       { v: "Bathroom — Ceiling Wiring, Fan & Lights", en: "Ceiling Wiring, Fan & Lights", es: "Cableado de techo, extractor y luces" },
-      { v: "Bathroom — Pocket Door", en: "Pocket Door", es: "Puerta corrediza" },
+      { v: "Bathroom — 28 in Outward-Swing Door & 43 in Wainscot", en: "28 in Outward Door & Wainscot", es: "Puerta abatible de 28 pulg y lambrín" },
       { v: "Bathroom — Mirror, Glass & Accessories", en: "Mirror, Glass & Accessories", es: "Botiquín/espejo, vidrio y accesorios" }
     ],
     bedroom: [
@@ -10650,6 +10662,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
         var bodyTxt = String(d.prompt || d.text || "").trim();
         var combined = spotBits ? ("[" + spotBits + "] " + bodyTxt) : bodyTxt;
         if (mode === "note") {
+          window.__u4PendingDialogNoteMode = true;
           setDialogOpen(true);
           var inpN = document.getElementById("u4VdAskInput");
           if (inpN && combined) inpN.value = combined;
@@ -12011,6 +12024,66 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
         if (ev && ev.preventDefault) ev.preventDefault();
         clearVoiceStagedPhoto();
       });
+      var handleTypedPromptWithoutMic = async function(q, p) {
+        liveState.hasConversationTurns = true;
+        syncFloatingAiUi();
+        var es = currentUiLang() === "es";
+        appendCompleteChatLine("user", q || (p ? (es ? "📷 Foto enviada" : "📷 Sent site photo") : ""), p);
+        var isNoteReq = Boolean(window.__u4PendingDialogNoteMode) || /^(note|field note|session minutes|session note|minutes|debrief|nota|minuta)\s*:/i.test(q);
+        window.__u4PendingDialogNoteMode = false;
+        if (isNoteReq || (p && !q)) {
+          var whoSaved = getSavedSenderName() || "";
+          var rk = activeRoomKey() || "kitchen";
+          var isMin = /\b(session|minutes|debrief|minuta|acuerdos)\b/i.test(q);
+          var noteBody = (whoSaved ? ("[From: " + whoSaved + "]\n") : "") + (q || "(Photo)");
+          var subId = computeSubmissionId("u4-ai-dlg-" + rk, [isMin ? "Session Minutes" : "Note", noteBody]);
+          var trRes = await dispatchNoteToDriveTriage({
+            _dedupeKey: "ai-dlg|" + rk + "|" + noteBody,
+            submissionId: subId,
+            source: "u4VoiceChatDialog",
+            project: rk,
+            roomKey: rk,
+            item: (window.__u4ActivePlanContext && window.__u4ActivePlanContext.planId) || rk,
+            kind: isMin ? "Session Minutes" : "Note",
+            noteType: isMin ? "Session Minutes" : "Note",
+            raw: noteBody,
+            text: noteBody,
+            photo: p || null,
+            photoLabel: p && p.name ? p.name : null,
+            senderName: whoSaved || null,
+            commandSource: "ui_action"
+          });
+          window.__u4LiveStandupAt = 0;
+          appendCompleteChatLine("ai", trRes && trRes.ok
+            ? (es ? "✓ Guardado en to-triage/ para revisión de Tisa, John y el PM." : "✓ Saved directly to to-triage/ (" + (isMin ? "Session minutes" : "Field note") + (whoSaved ? (" · " + whoSaved) : "") + ").")
+            : (es ? "No se pudo conectar con Mac mini en este momento." : "Could not reach Mac mini intake right now — check Tailscale / Local network access."));
+          return;
+        }
+        try {
+          var kOut = await bridgeActions.query_wiki_and_backend_knowledge({ query: q, room: activeRoomKey() || "all", scope: "all" });
+          var ctxWalk = await buildRichWalkthroughContext(null, false);
+          var planLine = (window.__u4ActivePlanContext && window.__u4ActivePlanContext.summary)
+            ? ("📍 " + window.__u4ActivePlanContext.summary)
+            : "";
+          var hits = (kOut && kOut.results) || [];
+          var replyParts = [];
+          if (planLine) replyParts.push(planLine);
+          if (hits.length) {
+            hits.slice(0, 3).forEach(function(h) {
+              replyParts.push("• " + (h.title ? (h.title + ": ") : "") + String(h.snippet || h.excerpt || "").replace(/\s+/g, " ").slice(0, 260));
+            });
+          } else {
+            replyParts.push(String(ctxWalk || "").slice(0, 520));
+          }
+          if (window.__u4LiveStandupCache && window.__u4LiveStandupCache.statusNowExcerpt && /\b(status|session|minute|triage|today|tomorrow|john|tisa|standup|hold|nota|pausa)\b/i.test(q)) {
+            var p1 = Array.isArray(window.__u4LiveStandupCache.pass1NewIntake) ? window.__u4LiveStandupCache.pass1NewIntake.slice(0, 5).map(function(x){ return x && x.name; }).filter(Boolean) : [];
+            replyParts.push("📋 STATUS-NOW: " + String(window.__u4LiveStandupCache.statusNowExcerpt).replace(/\s+/g, " ").slice(0, 340) + (p1.length ? (" | to-triage/: " + p1.join(", ")) : ""));
+          }
+          appendCompleteChatLine("ai", replyParts.join("\n\n"));
+        } catch (_) {
+          appendCompleteChatLine("ai", es ? "Revisa el plano activo arriba o toca Iniciar voz." : "Check the active plan above or tap Start voice for live audio.");
+        }
+      };
       var submitVoicePromptOrPhoto = function(ev) {
         if (ev && ev.preventDefault) ev.preventDefault();
         var inp = document.getElementById("u4VdAskInput");
@@ -12022,11 +12095,14 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
         if (liveState.active) {
           sendPromptToLiveAgent(q, p);
         } else {
-          startGeminiLiveSession(ev, q, p);
+          handleTypedPromptWithoutMic(q, p);
         }
       };
       document.getElementById("u4VdPhotoSendBtn").addEventListener("click", submitVoicePromptOrPhoto);
       document.getElementById("u4VdAskForm").addEventListener("submit", submitVoicePromptOrPhoto);
+      if (typeof navigator !== "undefined" && "serviceWorker" in navigator && location.protocol === "https:") {
+        try { navigator.serviceWorker.register("./sw.js").catch(function(){}); } catch (_) {}
+      }
     }
 
     if (!document.__u4MuteShortcutBound) {
@@ -12393,13 +12469,16 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
   "use strict";
 
   var SIDEBAR_PLANS = [
+    { id: "kitchen-electrical", en: "Kitchen Electrical", es: "Cocina: Eléctrico", ru: "Кухня: Электрика", tagEn: "→", tagEs: "→", tagRu: "→" },
     { id: "kitchen-floor-plan", en: "Kitchen Floor Plan", es: "Cocina: Planta", ru: "Кухня: План этажа", tagEn: "→", tagEs: "→", tagRu: "→" },
     { id: "kitchen-west-ks4", en: "Range & Hood Wall", es: "Estufa y Campana", ru: "Плита и вытяжка", tagEn: "→", tagEs: "→", tagRu: "→" },
-    { id: "kitchen-electrical", en: "Whole-Unit Electrical", es: "Eléctrico: Unidad 4", ru: "Электрика: Квартира 4", tagEn: "→", tagEs: "→", tagRu: "→" },
-    { id: "attic-hatch", en: "Attic Hatch & Walkway", es: "Escotilla y Pasillo", ru: "Люк и мостки", tagEn: "1", tagEs: "1", tagRu: "1" },
-    { id: "hvac-layout", en: "Heating & Ducts", es: "Calefactor y Ductos", ru: "Печь и воздуховоды", tagEn: "2", tagEs: "2", tagRu: "2" },
-    { id: "murphy-door", en: "Murphy Bookcase Door", es: "Puerta Murphy", ru: "Шкаф-дверь Murphy", tagEn: "→", tagEs: "→", tagRu: "→" },
-    { id: "bathroom-tile", en: "Bathroom Master Plan", es: "Baño: Plan Maestro", ru: "Ванная: Мастер-план", tagEn: "→", tagEs: "→", tagRu: "→" }
+    { id: "bathroom-tile", en: "Bathroom Tile & Niches", es: "Baño: Azulejo", ru: "Ванная: Плитка", tagEn: "→", tagEs: "→", tagRu: "→" },
+    { id: "bathroom-wainscot", en: "Bathroom 43\" Wainscot", es: "Baño: Lambrín 43\"", ru: "Ванная: Панели 43\"", tagEn: "→", tagEs: "→", tagRu: "→" },
+    { id: "bathroom-electrical", en: "Bathroom Electrical (#13)", es: "Baño: Eléctrico (#13)", ru: "Ванная: Электрика (#13)", tagEn: "→", tagEs: "→", tagRu: "→" },
+    { id: "dining-subpanel", en: "Dining Subpanel (20-Space)", es: "Subtablero Comedor", ru: "Щиток столовой", tagEn: "→", tagEs: "→", tagRu: "→" },
+    { id: "attic-hatch", en: "Attic Hatch & Walkway", es: "Escotilla y Pasillo", ru: "Люк и мостки", tagEn: "→", tagEs: "→", tagRu: "→" },
+    { id: "hvac-layout", en: "Heating & Ducts", es: "Calefactor y Ductos", ru: "Печь и воздуховоды", tagEn: "→", tagEs: "→", tagRu: "→" },
+    { id: "murphy-door", en: "Murphy Bookcase Door", es: "Puerta Murphy", ru: "Шкаф-дверь Murphy", tagEn: "→", tagEs: "→", tagRu: "→" }
   ];
 
   function getLang() {
@@ -12544,16 +12623,10 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
   var HVAC_SUMMARY_FALLBACK_EN =
     '<div class="u4-plan-launch-grid">' +
       '<a class="u4-plan-launch-card is-primary" href="#plan:hvac-layout">' +
-        '<span class="u4-plan-launch-kicker">Interactive Plan 2 · Heating &amp; Airflow</span>' +
+        '<span class="u4-plan-launch-kicker">Interactive Heating Plan</span>' +
         '<strong class="u4-plan-launch-title">Heating System: Furnace, Ducts &amp; Sidewall Exhaust</strong>' +
         '<span class="u4-plan-launch-desc">Drag the furnace or room registers to test supply runs, central return &amp; horizontal sidewall exhaust (zero roof cuts).</span>' +
         '<span class="u4-plan-launch-cta">Open Heating &amp; Ducts Plan &rarr;</span>' +
-      '</a>' +
-      '<a class="u4-plan-launch-card" href="#plan:attic-hatch">' +
-        '<span class="u4-plan-launch-kicker">Interactive Plan 1 · Carpentry &amp; Framing</span>' +
-        '<strong class="u4-plan-launch-title">Attic Hatch, Wood Walkway &amp; Platform</strong>' +
-        '<span class="u4-plan-launch-desc">24&quot; &times; 36&quot; clear opening outside Front Door 4, ceiling framing hold, uninsulated dust-gasketed lid &amp; 15.8 ft wood walkway.</span>' +
-        '<span class="u4-plan-launch-cta">Open Attic Hatch Plan &rarr;</span>' +
       '</a>' +
     '</div>' +
     '<section id="sec-hvac-summary" class="u4-sec-block">' +
@@ -12585,16 +12658,10 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
   var HVAC_SUMMARY_FALLBACK_ES =
     '<div class="u4-plan-launch-grid">' +
       '<a class="u4-plan-launch-card is-primary" href="#plan:hvac-layout">' +
-        '<span class="u4-plan-launch-kicker">Plano Interactivo 2 · Calefacción y Ductos</span>' +
+        '<span class="u4-plan-launch-kicker">Plano Interactivo de Calefacción</span>' +
         '<strong class="u4-plan-launch-title">Sistema de Calefacción: Calefactor, Ductos y Salida Lateral</strong>' +
         '<span class="u4-plan-launch-desc">Arrastra el calefactor o las rejillas por cuarto para revisar ductos, retorno central y salida lateral (cero cortes en techo).</span>' +
         '<span class="u4-plan-launch-cta">Abrir Plano de Calefacción &rarr;</span>' +
-      '</a>' +
-      '<a class="u4-plan-launch-card" href="#plan:attic-hatch">' +
-        '<span class="u4-plan-launch-kicker">Plano Interactivo 1 · Carpintería y Marco</span>' +
-        '<strong class="u4-plan-launch-title">Escotilla del Ático, Pasillo de Madera y Plataforma</strong>' +
-        '<span class="u4-plan-launch-desc">Abertura libre de 24&quot; &times; 36&quot; afuera de Puerta 4, revisión de vigas y cortafuego, tapa con empaque y pasillo de 15.8 pies.</span>' +
-        '<span class="u4-plan-launch-cta">Abrir Plano de Escotilla &rarr;</span>' +
       '</a>' +
     '</div>' +
     '<section id="sec-hvac-summary" class="u4-sec-block">' +
@@ -12626,16 +12693,10 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
   var HVAC_SUMMARY_FALLBACK_RU =
     '<div class="u4-plan-launch-grid">' +
       '<a class="u4-plan-launch-card is-primary" href="#plan:hvac-layout">' +
-        '<span class="u4-plan-launch-kicker">Интерактивный план 2 · Отопление и воздуховоды</span>' +
+        '<span class="u4-plan-launch-kicker">Интерактивный план отопления</span>' +
         '<strong class="u4-plan-launch-title">Система отопления: Печь, воздуховоды и боковой выброс</strong>' +
         '<span class="u4-plan-launch-desc">Передвигайте печь и решётки по комнатам для проверки подающих трасс, центрального возврата и горизонтального выброса в стену (ноль вырезов в крыше).</span>' +
         '<span class="u4-plan-launch-cta">Открыть план отопления &rarr;</span>' +
-      '</a>' +
-      '<a class="u4-plan-launch-card" href="#plan:attic-hatch">' +
-        '<span class="u4-plan-launch-kicker">Интерактивный план 1 · Столярка и каркас</span>' +
-        '<strong class="u4-plan-launch-title">Чердачный люк, деревянные мостки и площадка</strong>' +
-        '<span class="u4-plan-launch-desc">Чистый световой проём 24&quot; &times; 36&quot; у входной двери №4, пауза до проверки балок, крышка с уплотнителем и мостки 15,8 фута.</span>' +
-        '<span class="u4-plan-launch-cta">Открыть план чердачного люка &rarr;</span>' +
       '</a>' +
     '</div>' +
     '<section id="sec-hvac-summary" class="u4-sec-block">' +
@@ -12836,9 +12897,9 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     if (h.indexOf("plan:") === 0) {
       var slug = h.slice(5).split("?")[0];
       var map = {
-        "bathroom-tile": "bathroom", "bathroom-measurements": "bathroom",
+        "bathroom-tile": "bathroom", "bathroom-wainscot": "bathroom", "bathroom-electrical": "bathroom", "bathroom-measurements": "bathroom",
         "kitchen-west-ks4": "kitchen-oven-range", "kitchen-floor-plan": "kitchen",
-        "kitchen-electrical": "electrical", "attic-hatch": "attic-access",
+        "kitchen-electrical": "kitchen", "dining-subpanel": "electrical", "whole-unit-electrical": "electrical", "attic-hatch": "attic-access",
         "hvac-layout": "hvac", "attic-hvac": "hvac", "murphy-door": "laundry"
       };
       return map[slug] || "general";

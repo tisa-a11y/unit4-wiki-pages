@@ -471,9 +471,9 @@
         "Подрядчик NEXT поставляет и монтирует: горизонтальную чердачную печь, настенный термостат, пленумы и утеплённые воздуховоды (3 притока, 1 обратка в коридоре, 1 переток спальни)."
       ),
       L(
-        "NEXT supplies & installs: horizontal sidewall exhaust out exterior wall (zero flat-roof cuts) + exterior feeder to Unit 4 subpanel at D04.",
-        "NEXT suministra e instala: salida lateral horizontal por muro exterior (cero cortes en el techo plano) + alimentador exterior hacia el subpanel D04.",
-        "Подрядчик NEXT поставляет и монтирует: горизонтальный боковой дымоотвод через наружную стену (ноль проходок плоской кровли) + линию питания к подщиту D04."
+        "NEXT supplies & installs: horizontal sidewall exhaust out exterior wall (zero flat-roof cuts) + exterior feeder to Unit 4 Dining Subpanel.",
+        "NEXT suministra e instala: salida lateral horizontal por muro exterior (cero cortes en el techo plano) + alimentador exterior hacia el Subpanel Comedor.",
+        "Подрядчик NEXT поставляет и монтирует: горизонтальный боковой дымоотвод через наружную стену (ноль проходок плоской кровли) + линию питания к щиту столовой."
       ),
       L(
         'Our crew builds: 24" × 36" clear hatch outside Front Door 4, 15.8 ft continuous 24" wood walkway & level 30" × 30" service platform.',
@@ -561,7 +561,7 @@
       '<text x="' + px(400) + '" y="' + py(222) + '" text-anchor="middle" font-size="8.2" font-weight="700" fill="#5d686d">' + L("Living Room", "Sala", "Гостиная") + "</text>" +
 
       '<rect x="' + (px(147) + 2) + '" y="' + (py(206) - 6) + '" width="34" height="12" rx="2" fill="#ecedea" stroke="#5d686d" stroke-width="0.9"/>' +
-      '<text x="' + (px(147) + 19) + '" y="' + (py(206) + 2.5) + '" text-anchor="middle" font-size="5.2" font-weight="700" fill="#5d686d">' + L("Panel D04", "Panel D04", "Щит D04") + "</text>" +
+      '<text x="' + (px(147) + 19) + '" y="' + (py(206) + 2.5) + '" text-anchor="middle" font-size="5.2" font-weight="700" fill="#5d686d">' + L("Subpanel", "Subpanel", "Щит") + "</text>" +
 
       '<path id="hvacWalkRef" d="' + m.walk.d + '" fill="none" stroke="#cbd5e1" stroke-width="' + +(24 * SC).toFixed(1) + '" stroke-linejoin="round" opacity="0.32"/>' +
       '<rect id="hvacHatchRef" x="' + px(HATCH_DOOR4.x - HATCH_DOOR4.w / 2) + '" y="' + py(HATCH_DOOR4.y - HATCH_DOOR4.h / 2) + '" width="' + +(HATCH_DOOR4.w * SC).toFixed(1) + '" height="' + +(HATCH_DOOR4.h * SC).toFixed(1) + '" rx="2" fill="' + (m.hatchBlocked ? "#f9e6e4" : "#f8fafc") + '" stroke="' + (m.hatchBlocked ? "#a8281c" : "#94a3b8") + '" stroke-width="1.4" stroke-dasharray="3 2"/>' +
@@ -769,6 +769,26 @@
     });
   }
 
+
+  function renderCanonical5SlotSummary(whereTxt, grabTxt, actionsArr, guardTxt, checkTxt, planId) {
+    var rows = actionsArr.map(function (a, i) {
+      return '<div class="u4h-check-row" style="display:flex;gap:8px;align-items:flex-start;padding:6px 8px;margin-bottom:4px;border:1px solid rgba(100,116,139,0.22);border-radius:6px;">' +
+        '<input type="checkbox" data-slot-chk="' + planId + '_' + i + '" style="margin-top:3px;">' +
+        '<span>' + esc(a) + '</span></div>';
+    }).join("");
+    return '<details class="u4h-5slot-summary" style="margin-top:12px;padding:10px 12px;border:1px solid rgba(100,116,139,0.25);border-radius:8px;">' +
+      '<summary style="cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center;">' +
+        '<span>Field Quick-Check Card (Where · Grab · Steps · Guard · Verify)</span>' +
+        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">↻ Refresh</button>' +
+      '</summary>' +
+      '<div data-crew-slot="where" style="margin-top:8px;"><strong>Where &amp; 0&quot; Datum:</strong> ' + esc(whereTxt) + '</div>' +
+      '<div data-crew-slot="grab" style="margin-top:6px;"><strong>Tools &amp; Materials:</strong> ' + esc(grabTxt) + '</div>' +
+      '<div data-crew-slot="actions" style="margin-top:6px;"><strong>Ordered Steps:</strong>' + rows + '</div>' +
+      '<div data-crew-slot="guard" style="margin-top:6px;color:#b91c1c;"><strong>Mistake Guard:</strong> ' + esc(guardTxt) + '</div>' +
+      '<div data-crew-slot="check" style="margin-top:6px;"><strong>Verification Photo Check:</strong> ' + esc(checkTxt) + '</div>' +
+    '</details>';
+  }
+
   function render() {
     var host = document.getElementById("u4hBody");
     var holdEl = document.getElementById("u4hHoldStrip");
@@ -915,7 +935,7 @@
         "</div>" +
         stepPills +
         inner +
-        pager +
+        renderCanonical5SlotSummary("Inspect 66\" flat-roof attic cavity above SW Dining F1 zone (X=174\", Y=258\") and sidewall exhaust termination wall.", "25-ft tape, laser distance meter, Carrier II810SA-05 manual (33.33\" \u00d7 14.19\" \u00d7 29.0\" D, >= 59\" alcove w/ 30\" platform).", ["Verify F1 SW Dining placement (X=174\", Y=258\") with 30\" \u00d7 30\" service platform and GFCI <= 25 ft (#16).", "Confirm sidewall vent path (>= 4 ft from lot line per 2025 SFMC \u00a7802.8) vs sealed PVC direct-vent with NEXT.", "Keep kitchen 6\" rigid metal hood duct independent of NEXT heating scope."], "ZERO FLAT-ROOF PENETRATIONS anywhere, and rebate-reservation-guard active (do not purchase energy equipment before program check).", "Walkthrough clearance & sidewall termination measurements logged before duct rough-in.", "hvac-layout") + pager +
       "</div>";
 
     host.querySelectorAll("[data-step]").forEach(function (b) {
@@ -1007,6 +1027,26 @@
       render();
       return true;
     },
+    applyLiveData: function (data, meta) {
+      if (!data || typeof data !== "object") return false;
+      state.liveSeed = data;
+      state.liveRev = (meta && meta.baseRev) || data.base_rev || data.revision || "";
+      if (data.nodes && typeof data.nodes === "object") {
+        Object.keys(data.nodes).forEach(function (nk) {
+          if (state.nodes[nk] && isFinite(Number(data.nodes[nk].x)) && isFinite(Number(data.nodes[nk].y))) {
+            state.nodes[nk].x = Number(data.nodes[nk].x);
+            state.nodes[nk].y = Number(data.nodes[nk].y);
+          }
+        });
+      }
+      syncBlueprintAndUrl();
+      render();
+      return true;
+    },
+    reloadLiveData: function (truth) {
+      if (truth && truth.data) return window.U4PlanControl.applyLiveData(truth.data, truth.meta);
+      return false;
+    },
     getState: function () {
       var m = computeDucts();
       return {
@@ -1029,7 +1069,8 @@
       window.U4PlanNav.init({
         planId: "hvac-layout",
         headerEl: document.getElementById("u4hTopbar"),
-        onLangChange: function () { render(); if (window.U4LiveAi) window.U4LiveAi.refreshPrompts(); }
+        onLangChange: function () { render(); if (window.U4LiveAi) window.U4LiveAi.refreshPrompts(); },
+        onPlanData: function (d, m) { return window.U4PlanControl.applyLiveData(d, m); }
       });
       var bp = window.U4PlanNav.getBootParams ? window.U4PlanNav.getBootParams() : {};
       if (bp.step) state.step = resolveStep(bp.step);

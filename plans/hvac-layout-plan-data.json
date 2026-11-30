@@ -12,7 +12,7 @@
     "hvac/COMBINED-ATTIC-HVAC-INTERACTIVE-PLAN-SPEC.md",
     "attic/attic-hatch-plan-data.json"
   ],
-  "base_rev": "rev-20261124-hvac-r4",
+  "base_rev": "rev-20261129-hvac-r5",
   "status": "PLANNING_VISIT_RESCHEDULE_REQUESTED",
   "orientation": {
     "north_angle_deg": 0,
@@ -255,32 +255,55 @@
     {
       "id": "clash-hvac-sidewall-vent-code",
       "severity": "HIGH",
-      "en": "Flat Roof + Sidewall Exit Gate: 80% AFUE Category I furnace CANNOT gravity-vent horizontally out a sidewall (Carrier II810SA-05 p. 22). Require listed Sidewall Power Venter (2025 SFMC §802.8 >= 4 ft from interior lot line, >= 1/4\"/ft pitch) OR 95%+ PVC direct-vent / heat pump; use West rear-yard wall if South setback < 4 ft.",
-      "es": "Techo Plano + Salida Lateral: Equipo 80% AFUE Cat I NO puede salir horizontal sin extractor listado (Carrier II810SA-05 p. 22) o cambio a 95%+ PVC directo / bomba de calor; cumplir >= 4 ft a colindancia (SFMC 2025 §802.8) o salir por muro Oeste."
+      "en": "Flat Roof + Sidewall Exit Gate (Pin u4-auto-1795396857428): 80% AFUE Category I furnace CANNOT gravity-vent horizontally out a sidewall (Carrier II810SA-05 p. 22). C-20 HVAC lead must include a listed Sidewall Power Venter (2025 SFMC 802.8: >= 4 ft from interior lot line, >= 1/4\"/ft pitch) OR switch to 95%+ PVC direct-vent / heat pump; use West rear-yard wall if South setback < 4 ft.",
+      "es": "Techo Plano + Salida Lateral (Pin u4-auto-1795396857428): Un equipo 80% AFUE Categoría I NO puede salir horizontal sin tiro mecánico listado (Carrier II810SA-05 p. 22) o cambio a 95%+ PVC directo / bomba de calor; respetar >= 4 ft a colindancia (SFMC 802.8) o salir por muro Oeste al patio trasero."
     },
     {
       "id": "clash-hvac-hatch-fire-offsets",
       "severity": "HIGH",
-      "en": "Door 4 landing 24\"×36\" clear hatch markout, ceiling fire-rating, and joist bay width B remain MEASURE ON SITE before any ceiling cut (15.8 ft <= 20.0 ft 24\" OSB walkway to SW Dining F1). Photograph markout first.",
-      "es": "El trazo de 24\"×36\" libres en Puerta 4, la revisión cortafuego y el claro B entre vigas siguen en MEDIR EN OBRA antes de cortar (pasillo OSB 24\" de 15.8 ft <= 20.0 ft a Comedor SO). Fotografiar primero."
+      "en": "Door 4 landing hatch offsets and ceiling fire-rating check remain MEASURE ON SITE before any ceiling cut or wood purchase (15.8 ft <= 20.0 ft 24\" OSB pathway to SW Dining F1).",
+      "es": "Las medidas exactas de la escotilla en Puerta 4 y la revisión contra fuego del techo siguen pendientes de MEDIR EN OBRA antes de cortar (pasillo 24\" de 15.8 ft <= 20.0 ft hacia F1 en Comedor SO)."
     },
     {
       "id": "clash-hvac-feeder-80v100",
       "severity": "HIGH",
-      "en": "Subpanel D04 & attic light check (rescheduled NEXT planning visit): confirm mounted Eaton BRP20L125G (125A, 20-space) box, exterior feeder entry, 80A feed + conditional 100A main breaker, and switched LED attic light wiring.",
-      "es": "Subpanel D04 y luz de ático (visita NEXT reprogramada): confirmar gabinete Eaton BRP20L125G (125A, 20 espacios) montado, entrada exterior, línea 80A + principal condicional 100A y conexión de luz LED."
+      "en": "Electrical reconciliation required rescheduled HVAC walkthrough: NEXT scope includes 80A (#4 copper) feeder + 125A 20-space panel vs. earlier 100A / onsite panel box note; keep Kitchen West 6\" Savona separate exhaust separate.",
+      "es": "Confirmar el lunes 23 nov con el equipo HVAC C-20: propuesta NEXT trae alimentador 80A (#4 cobre) y tablero 125A frente a nota previa de 100A; ducto de separate exhaust\" de cocina va separado."
     },
     {
       "id": "clash-hvac-roof-leaks",
       "severity": "MEDIUM",
-      "en": "Confirm flat-roof/attic leak repair is dry before closing ceilings, and have NEXT confirm whether the horizontal furnace needs any equipment-specific mounting hardware on the 30\"×30\" platform before buying pads.",
-      "es": "Confirmar seca la reparación de gotera en techo plano antes de cerrar plafones, y validar con NEXT si el calefactor horizontal requiere herraje específico sobre la plataforma 30\"×30\" antes de comprar bases."
+      "en": "Active flat-roof/attic leak repair must be confirmed dry before sealing or insulating around attic hatch and ductwork.",
+      "es": "Confirmar reparación completa de goteras en techo plano y ático antes de sellar o aislar alrededor de ductos y escotilla."
     }
   ],
   "field_overrides": [],
-  "pins": [],
-  "revision": "rev-20261124-hvac-r4",
-  "updated_at": "2026-11-24T23:53:04.858Z",
+  "pins": [
+    {
+      "id": "u4-auto-1795396710261",
+      "author": "Tisa",
+      "timestamp": "2026-11-22T17:18:30-08:00",
+      "intent": "propose_edit",
+      "cx": 0.353,
+      "cy": 0.779,
+      "rx": 0.03,
+      "ry": 0.03,
+      "note": "Reconciled SW Dining platform & furnace location (X=174\", Y=258\"; 15.8 ft <= 20 ft 24\" pathway)"
+    },
+    {
+      "id": "u4-auto-1795396857428",
+      "author": "Tisa",
+      "timestamp": "2026-11-22T17:20:57-08:00",
+      "intent": "flag_problem",
+      "cx": 0.208,
+      "cy": 0.241,
+      "rx": 0.03,
+      "ry": 0.03,
+      "note": "Flat roof (66\" cavity, zero roof penetrations) — exhaust exits horizontally out sidewall per 2025 SFMC 802.8"
+    }
+  ],
+  "revision": "rev-20261123-hvac-r9",
+  "updated_at": "2026-11-29T22:25:00-08:00",
   "vibration_pads_tbd_with_next": true,
   "temp_bedroom_closet_niche_in": {
     "x_min": 315.4,
@@ -314,5 +337,366 @@
       "y": 112
     }
   },
-  "planning_visit_status": "Reschedule requested (original slot Mon, Nov. 23, rescheduled NEXT planning visit PT; NEXT has not confirmed cancellation or a replacement time; planning attic access & heating/electrical fit with Serge & Alex, not inspection or installation)"
+  "planning_visit_status": "Reschedule requested (original slot Mon, Nov. 23, 2–4 p.m. PT; NEXT has not confirmed cancellation or a replacement time; planning attic access & heating/electrical fit with licensed C-20 HVAC team, not inspection or installation)",
+  "planned_hvac_wire_routes": [
+    {
+      "sp": 15,
+      "id": "HVAC",
+      "wire_spec": "12/2 NM-B Yellow (NEXT HVAC Scope)",
+      "medium": "next_hvac_attic",
+      "color": "#1E293B",
+      "bore_band_aff": "Orthogonal Attic joist-side run to SW Dining F1 Disconnect",
+      "waypoints_in": [
+        [
+          147.0,
+          213.75
+        ],
+        [
+          147.0,
+          258.0
+        ],
+        [
+          174.0,
+          258.0
+        ]
+      ],
+      "hold_active": true,
+      "en": "NEXT HVAC licensed scope: dedicated circuit from Dining Subpanel along SW Dining attic joists to a local service disconnect switch mounted in sight of Horizontal Furnace F1 at the 30x30 service platform (zero screws into flat roof deck).",
+      "es": "Alcance contratado NEXT HVAC: circuito dedicado desde el Subtablero Comedor por vigas del ático hacia un desconectador local a la vista del calefactor horizontal F1 junto a la plataforma de 30x30 pulg. (cero tornillos al techo plano).",
+      "ru": "Зона ответственности NEXT HVAC: выделенная линия от щитка по балкам чердака к местному выключателю безопасности в прямой видимости горизонтальной печи F1 у площадки 30x30\" (без саморезов в плоскую кровлю)."
+    },
+    {
+      "sp": 16,
+      "id": "ATTIC-SVC",
+      "wire_spec": "14/2 NM-B White (NEXT HVAC Scope)",
+      "medium": "next_hvac_attic",
+      "color": "#0F766E",
+      "bore_band_aff": "Orthogonal Attic joist-side run + 72 in Hatch guard strips (0 roof screws)",
+      "waypoints_in": [
+        [
+          147.0,
+          213.75
+        ],
+        [
+          174.0,
+          213.75
+        ],
+        [
+          174.0,
+          200.0
+        ],
+        [
+          142.0,
+          200.0
+        ],
+        [
+          142.0,
+          118.0
+        ],
+        [
+          138.0,
+          118.0
+        ],
+        [
+          138.0,
+          74.0
+        ]
+      ],
+      "hold_active": true,
+      "en": "NEXT HVAC scope: feeds 15A TR GFCI <=25 ft from F1 wired LINE-only (stays live when F1 disconnect is off, LOAD taped), 2x enclosed LEDs screwed to horizontal 2x4 blocking >=1-1/2 in below flat roof deck, and Door 4 Hatch Switch with 1x2 guard strips.",
+      "es": "Alcance NEXT HVAC: alimenta GFCI 15A <=25 pies de F1 conectado solo en LINE (sigue vivo al apagar F1, LOAD encintado), 2 luces LED cerradas sobre bloqueo 2x4 >=1-1/2 pulg. bajo el techo plano (cero tornillos al techo) y apagador en Escotilla Puerta 4.",
+      "ru": "Зона NEXT HVAC: питает УЗО 15А <=25 фут. от F1 только на LINE (работает при отключении F1, LOAD изолирован), 2 закрытых LED на перемычках 2x4 >=1-1/2\" ниже плоской крыши и выключатель у люка Двери 4."
+    }
+  ],
+  "cold_start_playbook": {
+    "plan_id": "hvac-layout",
+    "version": "2026-11-29-r5",
+    "supported_languages": [
+      "en",
+      "es",
+      "en+es",
+      "ru"
+    ],
+    "subfloor_delta_in": 0.0,
+    "cold_start_brief": {
+      "already_done": {
+        "en": "NEXT HVAC signed heating + 80A subpanel proposal is on file (installation PAUSED pending rescheduled planning walkthrough with licensed C-20 HVAC team); F1 location is reconciled at SW Dining (174, 258) with S1–S3 supplies, R1 Hallway return, and JD1 Bedroom jump duct.",
+        "es": "Propuesta firmada con NEXT HVAC para calefacción + subtablero 80A (instalación EN PAUSA pendiente de visita de planeación con el equipo HVAC C-20); ubicación de F1 conciliada en Comedor SO (174, 258) con S1–S3, retorno R1 en Pasillo y puente JD1.",
+        "ru": "Договор с NEXT HVAC на отопление + субщит 80А подписан (монтаж НА ПАУЗЕ до визита Сержа и Алекса); точка F1 согласована в ЮЗ столовой (174, 258) с подачами S1–S3, обраткой коридора R1 и перетоком JD1."
+      },
+      "mission": {
+        "en": "Step 1 FIRST at NEXT walkthrough: verify >=4 ft sidewall vent lot-line setback (zero roof penetrations!), BayREN/program review rebate reservation, and 80A/#4 vs 100A/#3 Dining Subpanel feeder; Step 2: set F1 on 30x30 platform, wire #15/#16, strap ducts clear of catwalk, and pass ECC test.",
+        "es": "Paso 1 PRIMERO en visita NEXT: medir >=4 pies a colindancia para tiro lateral (cero cortes en techo plano), confirmar reservación BayREN/program review y conciliar alimentador 80A/#4 vs 100A/#3; Paso 2: montar F1 en 30x30, conectar #15/#16, colgar ductos y aprobar prueba ECC.",
+        "ru": "СНАЧАЛА Шаг 1 на осмотре NEXT: проверить >=4 фут. до границы участка под боковой выброс (ноль проходок крыши!), бронь субсидий BayREN/program review и ввод 80А/#4 или 100А/#3; Шаг 2: поставить F1 на 30x30\", подключить #15/#16, развести каналы и сдать ECC."
+      },
+      "hard_stops": {
+        "en": "STOP: (1) ZERO NEW FLAT-ROOF PENETRATIONS (no roof jacks!); (2) BayREN / EASE / program review Rebate Guard — buy or swap zero equipment before written reservation check; (3) NEXT HVAC is heating ONLY — Kitchen Zephyr 6 in hood exhaust belongs to John/crew.",
+        "es": "ALTO: (1) CERO PERFORACIONES NUEVAS EN TECHO PLANO; (2) Candado de Reembolsos BayREN/program review — no comprar ni cambiar equipo sin confirmar reservación escrita; (3) NEXT HVAC es SOLO calefacción — el ducto 6 pulg. de campana es de John/cuadrilla.",
+        "ru": "СТОП: (1) НОЛЬ НОВЫХ ПРОХОДОК В ПЛОСКОЙ КРЫШЕ; (2) Защита субсидий BayREN/program review — не менять и не закупать оборудование до письменной брони; (3) NEXT HVAC делает ТОЛЬКО отопление — вытяжка кухни 6\" за Джоном."
+      }
+    },
+    "tools_and_prep": {
+      "en": [
+        "NEXT C-20 & Verification Kit: 25 ft tape (exterior lot-line & window setback check), digital manometer, combustion & CO analyzer, ECC (formerly HERS) Duct Blaster, UL-181 mastic, and 1-1/2 in wide duct saddles.",
+        "2025 SFMC §802.8 Setback Rule: Mechanical-draft sidewall vents require >=4 ft to interior property lines and >=3 ft above forced-air inlets within 10 ft (reroute to West rear-yard wall if South setback <4 ft!)."
+      ],
+      "es": [
+        "Equipo C-20 NEXT y Verificación: Cinta de 25 pies (medición exterior a colindancia y ventanas), manómetro digital, analizador de combustión/CO, equipo ECC de hermeticidad de ductos, mastic UL-181 y cintas anchas de 1-1/2 pulg.",
+        "Regla SFMC 2025 §802.8: Tiro mecánico lateral exige >=4 pies a línea de propiedad interior (si el muro Sur tiene <4 pies, redirigir al muro Oeste hacia el patio trasero)."
+      ],
+      "ru": [
+        "Комплект C-20 NEXT: Рулетка 25 фут. (замер отступов снаружи), манометр, газоанализатор CO, установка опрессовки ECC (HERS), мастика UL-181 и подвесы 1-1/2\".",
+        "Норма SFMC 2025 §802.8: Принудительный боковой выброс требует >=4 фут. до границы участка (при <4 фут. на юге — вести на западную стену во двор!)."
+      ]
+    },
+    "steps": [
+      {
+        "step_no": 1,
+        "owner": "Owner + site lead + licensed C-20 HVAC crew",
+        "jump_step": "exhaust",
+        "photo_gate": true,
+        "title": {
+          "en": "Step 1 — Walkthrough Gate: Sidewall Vent Setback, Rebate Lock & Feeder Check",
+          "es": "Paso 1 — Visita NEXT: Salida Lateral >=4 pies, Reembolsos y Alimentador",
+          "ru": "Шаг 1 — Осмотр NEXT: боковой отступ >=4 фут., субсидии и сечение ввода"
+        },
+        "where": {
+          "en": "Inspect exterior South lightwell/side wall and West rear-yard wall + SW Dining attic (174, 258) and Kitchen/Dining Subpanel bay (East 20.25 in N) with licensed C-20 HVAC team.",
+          "es": "Inspeccionar en exterior muro Sur y muro Oeste al patio trasero + ático Comedor SO (174, 258) y bahía del Subtablero Comedor con el equipo HVAC C-20.",
+          "ru": "Осмотреть снаружи южную и западную стены двора + чердак ЮЗ столовой (174, 258) и зону щитка столовой вместе с Сержем и Алексом."
+        },
+        "grab": {
+          "en": [
+            "25 ft tape measure + phone camera for exterior lot-line/window clearances",
+            "Carrier 58SB0A manual (II810SA-05 p. 22) + BayREN/program review reservation checklist",
+            "Onsite Eaton BRP20L125G 20-space subpanel spec sheet"
+          ],
+          "es": [
+            "Cinta de 25 pies + cámara para distancias exteriores a colindancia y ventanas",
+            "Manual Carrier 58SB0A (p. 22) + lista de verificación de reembolso BayREN/program review",
+            "Ficha del Subtablero Eaton BRP20L125G de 20 espacios ya en obra"
+          ],
+          "ru": [
+            "Рулетка 25 фут. + камера для замера расстояний до межи и окон",
+            "Паспорт Carrier 58SB0A (стр. 22) + чек-лист субсидии BayREN/program review",
+            "Спецификация щита Eaton BRP20L125G на 20 модулей на объекте"
+          ]
+        },
+        "actions": [
+          {
+            "id": "hv-s1-c1",
+            "focus": "VENT",
+            "en": "Measure and photograph exterior South and West wall distances to property lines and windows (>=4 ft SFMC 802.8).",
+            "es": "Medir y fotografiar distancias exteriores en muros Sur y Oeste hacia colindancias y ventanas (>=4 pies SFMC 802.8).",
+            "ru": "Измерить и сфотографировать расстояния на южной и западной стенах до границ и окон (>=4 фут. SFMC 802.8)."
+          },
+          {
+            "id": "hv-s1-c2",
+            "focus": "VENT",
+            "en": "Confirm Option A (listed sidewall power venter >=1/4 in/ft pitch) or Option B (95%+ PVC / heat pump) with BayREN check.",
+            "es": "Confirmar Opción A (extractor lateral listado >=1/4 pulg./pie) u Opción B (95%+ PVC / bomba de calor) con BayREN.",
+            "ru": "Утвердить Вариант A (боковой дымосос >=1/4\"/фут) или Вариант B (95%+ ПВХ / тепловой насос) со сверкой BayREN."
+          },
+          {
+            "id": "hv-s1-c3",
+            "focus": "FEEDER",
+            "en": "Reconcile 80A/#4 vs 100A/#3 feeder size, side-entry framing notch, and onsite Eaton BRP20L125G subpanel credit.",
+            "es": "Conciliar calibre de alimentador 80A/#4 vs 100A/#3, muesca lateral y uso del Subtablero Eaton BRP20L125G en obra.",
+            "ru": "Согласовать ввод 80А/#4 или 100А/#3, боковой проход каркаса и зачёт имеющегося щита Eaton BRP20L125G."
+          }
+        ],
+        "guard": {
+          "en": "Category I Gravity Trap: An 80% AFUE Category I furnace CANNOT gravity-vent horizontally through a sidewall (Carrier p. 22) — causes lethal CO backdraft and instant SF DBI fail!",
+          "es": "Trampa Categoría I por Gravedad: Un calefactor 80% AFUE NO puede ventilar horizontalmente sin tiro mecánico listado — provoca retorno letal de CO y rechazo DBI.",
+          "ru": "Ловушка Категории I: Печь 80% AFUE НЕЛЬЗЯ выводить горизонтально в стену без сертифицированного дымососа — опрокидывание тяги CO!"
+        },
+        "check": {
+          "en": "Written NEXT walkthrough sign-off locks sidewall vent exit, protects BayREN/program review eligibility, and releases Door 4 hatch + Subpanel side notch.",
+          "es": "Minuta escrita de visita NEXT define salida lateral, protege BayREN/program review y libera corte de Escotilla 4 y muesca lateral.",
+          "ru": "Письменное согласование NEXT фиксирует точку бокового выброса, сохраняет субсидию BayREN и открывает работы по люку 4."
+        },
+        "instruction": {
+          "en": "Inspect exterior South lightwell/side wall and West rear-yard wall + SW Dining attic (174, 258) and Kitchen/Dining Subpanel bay (East 20.25 in N) with licensed C-20 HVAC team.",
+          "es": "Inspeccionar en exterior muro Sur y muro Oeste al patio trasero + ático Comedor SO (174, 258) y bahía del Subtablero Comedor con el equipo HVAC C-20.",
+          "ru": "Осмотреть снаружи южную и западную стены двора + чердак ЮЗ столовой (174, 258) и зону щитка столовой вместе с Сержем и Алексом."
+        },
+        "field_trap": {
+          "en": "Category I Gravity Trap: An 80% AFUE Category I furnace CANNOT gravity-vent horizontally through a sidewall (Carrier p. 22) — causes lethal CO backdraft and instant SF DBI fail!",
+          "es": "Trampa Categoría I por Gravedad: Un calefactor 80% AFUE NO puede ventilar horizontalmente sin tiro mecánico listado — provoca retorno letal de CO y rechazo DBI.",
+          "ru": "Ловушка Категории I: Печь 80% AFUE НЕЛЬЗЯ выводить горизонтально в стену без сертифицированного дымососа — опрокидывание тяги CO!"
+        },
+        "checklist": [
+          {
+            "id": "hv-s1-c1",
+            "focus": "VENT",
+            "en": "Measure and photograph exterior South and West wall distances to property lines and windows (>=4 ft SFMC 802.8).",
+            "es": "Medir y fotografiar distancias exteriores en muros Sur y Oeste hacia colindancias y ventanas (>=4 pies SFMC 802.8).",
+            "ru": "Измерить и сфотографировать расстояния на южной и западной стенах до границ и окон (>=4 фут. SFMC 802.8)."
+          },
+          {
+            "id": "hv-s1-c2",
+            "focus": "VENT",
+            "en": "Confirm Option A (listed sidewall power venter >=1/4 in/ft pitch) or Option B (95%+ PVC / heat pump) with BayREN check.",
+            "es": "Confirmar Opción A (extractor lateral listado >=1/4 pulg./pie) u Opción B (95%+ PVC / bomba de calor) con BayREN.",
+            "ru": "Утвердить Вариант A (боковой дымосос >=1/4\"/фут) или Вариант B (95%+ ПВХ / тепловой насос) со сверкой BayREN."
+          },
+          {
+            "id": "hv-s1-c3",
+            "focus": "FEEDER",
+            "en": "Reconcile 80A/#4 vs 100A/#3 feeder size, side-entry framing notch, and onsite Eaton BRP20L125G subpanel credit.",
+            "es": "Conciliar calibre de alimentador 80A/#4 vs 100A/#3, muesca lateral y uso del Subtablero Eaton BRP20L125G en obra.",
+            "ru": "Согласовать ввод 80А/#4 или 100А/#3, боковой проход каркаса и зачёт имеющегося щита Eaton BRP20L125G."
+          }
+        ]
+      },
+      {
+        "step_no": 2,
+        "owner": "Licensed C-20 HVAC crew (after site prep)",
+        "jump_step": "ducts",
+        "photo_gate": true,
+        "title": {
+          "en": "Step 2 — Set Horizontal F1 on 30x30 Platform, Wire #15/#16, Strap Ducts & ECC Test",
+          "es": "Paso 2 — Montar F1 en 30x30, Conectar #15/#16, Colgar Ductos y Prueba ECC",
+          "ru": "Шаг 2 — Установка F1 на 30x30\", линии #15/#16, подвеска воздуховодов и тест ECC"
+        },
+        "where": {
+          "en": "Pass F1 (14.19 x 29 in end-first) up through finished 24x36 Door 4 hatch along 24 in OSB catwalk to SW Dining 30x30 platform (174, 258).",
+          "es": "Subir F1 (14.19 x 29 pulg. de punta) por la escotilla terminada de 24x36 sobre el pasillo OSB hasta la plataforma 30x30 en Comedor SO.",
+          "ru": "Поднять F1 (торцом 14.19 x 29\") через готовый люк 24x36\" по мосткам 24\" на площадку 30x30\" в ЮЗ столовой."
+        },
+        "grab": {
+          "en": [
+            "Horizontal F1 + auxiliary drain pan + float switch (if condensing) + gas shutoff & 3 in sediment trap",
+            "#15 12/2 Yellow disconnect + #16 14/2 White LINE-only GFCI (<=25 ft) + 2x enclosed LEDs on 2x4 blocking",
+            "R-6/R-8 insulated S1, S2, S3, R1 (Hallway), JD1 ducts + UL-181 mastic + 1-1/2 in wide straps"
+          ],
+          "es": [
+            "Equipo horizontal F1 + charola secundaria + flotador (si condensa) + llave de gas y trampa de sedimentos 3 pulg.",
+            "Desconectador #15 12/2 + GFCI #16 14/2 solo LINE (<=25 pies) + 2 LEDs cerrados sobre bloqueo 2x4",
+            "Ductos aislados S1–S3, R1 (Pasillo) y JD1 + mastic UL-181 + cintas de carga de 1-1/2 pulg."
+          ],
+          "ru": [
+            "Горизонтальная печь F1 + поддон с поплавком (для конденсационной) + газовый кран и грязевик 3\"",
+            "Выключатель #15 12/2 + УЗО #16 14/2 только LINE (<=25 фут.) + 2 закрытых LED на брусках 2x4",
+            "Утеплённые воздуховоды S1–S3, R1 (коридор), JD1 + мастика UL-181 + подвесы 1-1/2\""
+          ]
+        },
+        "actions": [
+          {
+            "id": "hv-s2-c1",
+            "focus": "F1",
+            "en": "Set F1 on 30x30 platform with 30 in clear service front, gas sediment trap (CPC 1212.9), and zero roof penetrations.",
+            "es": "Instalar F1 en plataforma 30x30 con 30 pulg. libres al frente, trampa de sedimentos de gas y cero cortes en techo.",
+            "ru": "Установить F1 на площадке 30x30\" с зоной доступа 30\", газовым грязевиком и без единой проходки крыши."
+          },
+          {
+            "id": "hv-s2-c2",
+            "focus": "R1",
+            "en": "Hang S1–S3, Hallway return R1 (never Kitchen/Bath/Closet!), and JD1 on 1-1/2 in straps clear of 24x30 catwalk.",
+            "es": "Colgar S1–S3, retorno R1 en Pasillo (jamás Cocina/Baño/Clóset) y JD1 con cintas de 1-1/2 pulg. fuera del pasillo 24x30.",
+            "ru": "Подвесить S1–S3, обратку коридора R1 (не из кухни/ванной/шкафа!) и JD1 на лентах 1-1/2\" вне прохода 24x30\"."
+          },
+          {
+            "id": "hv-s2-c3",
+            "focus": "SVC",
+            "en": "Verify #16 GFCI stays live when #15 F1 disconnect is OFF, mount LEDs on 2x4 blocking, and photograph ECC pass.",
+            "es": "Verificar que GFCI #16 siga vivo al apagar desconectador #15, fijar LEDs en 2x4 y fotografiar aprobación ECC.",
+            "ru": "Проверить питание УЗО #16 при отключённом рубильнике #15, закрепить LED на 2x4 и сфотографировать протокол ECC."
+          }
+        ],
+        "guard": {
+          "en": "Return-Air & Roof-Deck Trap (CMC 311.3): Drawing R1 return air from Kitchen, Bath, or Closet fails code; driving LED or strap screws into the 66 in flat roof pierces waterproofing!",
+          "es": "Trampa Retorno y Techo Plano (CMC 311.3): Tomar retorno de Cocina, Baño o Clóset viola código; ¡jamás atornillar colgadores ni luces hacia arriba al techo plano!",
+          "ru": "Запрет обратки и кровля (CMC 311.3): Забор воздуха R1 из кухни, ванной или шкафа запрещён; ноль саморезов вверх в плоскую крышу!"
+        },
+        "check": {
+          "en": "Commissioned F1 heating test, CO draft test, live #16 GFCI check with #15 off, and signed ECC duct-leakage certificate are on file.",
+          "es": "Prueba de calefacción F1, medición CO, GFCI #16 vivo con #15 apagado y certificado ECC firmados en expediente.",
+          "ru": "Пусконаладка F1, замер тяги и CO, проверка УЗО #16 и подписанный акт герметичности воздуховодов ECC готовы."
+        },
+        "instruction": {
+          "en": "Pass F1 (14.19 x 29 in end-first) up through finished 24x36 Door 4 hatch along 24 in OSB catwalk to SW Dining 30x30 platform (174, 258).",
+          "es": "Subir F1 (14.19 x 29 pulg. de punta) por la escotilla terminada de 24x36 sobre el pasillo OSB hasta la plataforma 30x30 en Comedor SO.",
+          "ru": "Поднять F1 (торцом 14.19 x 29\") через готовый люк 24x36\" по мосткам 24\" на площадку 30x30\" в ЮЗ столовой."
+        },
+        "field_trap": {
+          "en": "Return-Air & Roof-Deck Trap (CMC 311.3): Drawing R1 return air from Kitchen, Bath, or Closet fails code; driving LED or strap screws into the 66 in flat roof pierces waterproofing!",
+          "es": "Trampa Retorno y Techo Plano (CMC 311.3): Tomar retorno de Cocina, Baño o Clóset viola código; ¡jamás atornillar colgadores ni luces hacia arriba al techo plano!",
+          "ru": "Запрет обратки и кровля (CMC 311.3): Забор воздуха R1 из кухни, ванной или шкафа запрещён; ноль саморезов вверх в плоскую крышу!"
+        },
+        "checklist": [
+          {
+            "id": "hv-s2-c1",
+            "focus": "F1",
+            "en": "Set F1 on 30x30 platform with 30 in clear service front, gas sediment trap (CPC 1212.9), and zero roof penetrations.",
+            "es": "Instalar F1 en plataforma 30x30 con 30 pulg. libres al frente, trampa de sedimentos de gas y cero cortes en techo.",
+            "ru": "Установить F1 на площадке 30x30\" с зоной доступа 30\", газовым грязевиком и без единой проходки крыши."
+          },
+          {
+            "id": "hv-s2-c2",
+            "focus": "R1",
+            "en": "Hang S1–S3, Hallway return R1 (never Kitchen/Bath/Closet!), and JD1 on 1-1/2 in straps clear of 24x30 catwalk.",
+            "es": "Colgar S1–S3, retorno R1 en Pasillo (jamás Cocina/Baño/Clóset) y JD1 con cintas de 1-1/2 pulg. fuera del pasillo 24x30.",
+            "ru": "Подвесить S1–S3, обратку коридора R1 (не из кухни/ванной/шкафа!) и JD1 на лентах 1-1/2\" вне прохода 24x30\"."
+          },
+          {
+            "id": "hv-s2-c3",
+            "focus": "SVC",
+            "en": "Verify #16 GFCI stays live when #15 F1 disconnect is OFF, mount LEDs on 2x4 blocking, and photograph ECC pass.",
+            "es": "Verificar que GFCI #16 siga vivo al apagar desconectador #15, fijar LEDs en 2x4 y fotografiar aprobación ECC.",
+            "ru": "Проверить питание УЗО #16 при отключённом рубильнике #15, закрепить LED на 2x4 и сфотографировать протокол ECC."
+          }
+        ]
+      }
+    ],
+    "where_to_start_en": "Start at rescheduled NEXT HVAC planning walkthrough (licensed C-20 HVAC team): measure >=4 ft exterior sidewall vent setback (zero roof penetrations!), check BayREN/program review reservation, and reconcile 80A/#4 vs 100A/#3 Dining Subpanel feeder.",
+    "where_to_start_es": "Iniciar en la visita de planeación NEXT HVAC: medir >=4 pies a colindancia exterior para salida lateral (cero cortes en techo), validar BayREN/program review y conciliar alimentador 80A/#4 vs 100A/#3."
+  },
+  "site_state": {
+    "status_now_watermark": "2026-11-30 12:24 PT",
+    "status_now_sha256": "5a0932ac0a07",
+    "status_now_sha256_12": "5a0932ac0a07",
+    "this_week_crew_owner": "Flat-roof sidewall exhaust path & F1 SW Dining placement (gated on HVAC planning walkthrough)",
+    "installed_on_site": [
+      "**Permanent hatch location & uninsulated landing lid settled (Nov 23, 2026):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing (lid",
+      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (Nov 19, 2026); program review application submitted."
+    ],
+    "verified_installed": [
+      "**Permanent hatch location & uninsulated landing lid settled (Nov 23, 2026):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing (lid",
+      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (Nov 19, 2026); program review application submitted."
+    ],
+    "active_holds": [
+      "**Flat Roof + Sidewall Exhaust Code Gate ([Pin `u4-auto-1795396857428`](https://drive.google.com/file/d/1PvISm9ftxLa74mvec69Gc1Ja5m-goe6r/view?usp=drivesdk)):** Unit 4 has a **flat roof** (`66\"`"
+    ],
+    "pending_triage_count": 0,
+    "pending_triage_notes": [],
+    "untriaged_session_count": 0,
+    "governing_spec": "hvac/SPEC.md",
+    "spec_sha256_12": "b857fd85d10c"
+  },
+  "status_sync": {
+    "status_now_watermark": "2026-11-30 12:24 PT",
+    "status_now_sha256": "5a0932ac0a07",
+    "status_now_sha256_12": "5a0932ac0a07",
+    "this_week_crew_owner": "Flat-roof sidewall exhaust path & F1 SW Dining placement (gated on HVAC planning walkthrough)",
+    "installed_on_site": [
+      "**Permanent hatch location & uninsulated landing lid settled (Nov 23, 2026):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing (lid",
+      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (Nov 19, 2026); program review application submitted."
+    ],
+    "verified_installed": [
+      "**Permanent hatch location & uninsulated landing lid settled (Nov 23, 2026):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing (lid",
+      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (Nov 19, 2026); program review application submitted."
+    ],
+    "active_holds": [
+      "**Flat Roof + Sidewall Exhaust Code Gate ([Pin `u4-auto-1795396857428`](https://drive.google.com/file/d/1PvISm9ftxLa74mvec69Gc1Ja5m-goe6r/view?usp=drivesdk)):** Unit 4 has a **flat roof** (`66\"`"
+    ],
+    "pending_triage_count": 0,
+    "pending_triage_notes": [],
+    "untriaged_session_count": 0,
+    "governing_spec": "hvac/SPEC.md",
+    "spec_sha256_12": "b857fd85d10c"
+  },
+  "active_holds": [
+    "**Flat Roof + Sidewall Exhaust Code Gate ([Pin `u4-auto-1795396857428`](https://drive.google.com/file/d/1PvISm9ftxLa74mvec69Gc1Ja5m-goe6r/view?usp=drivesdk)):** Unit 4 has a **flat roof** (`66\"` clear"
+  ]
 }

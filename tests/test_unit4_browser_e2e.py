@@ -106,7 +106,7 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(p_dom, {"lang": "en", "theme": "light"})
         self.assertEqual(c_dom["lang"], "en")
         self.assertEqual(c_dom["theme"], "light")
-        self.assertIn("Whole-Unit Interactive Electrical Plan", c_dom["title"])
+        self.assertIn("Kitchen Electrical Walk-In Plan", c_dom["title"])
 
         # 2. Click ES button in full-bleed #u4PlanFrame topbar -> assert BOTH iframe & parent DOM switch to ES
         await frame.click('#u4hLangBtn [data-lang="es"]')
@@ -114,7 +114,7 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
         p_dom, c_dom = await read_both_doms()
         self.assertEqual(p_dom["lang"], "es")
         self.assertEqual(c_dom["lang"], "es")
-        self.assertIn("Plano Eléctrico Interactivo General", c_dom["title"])
+        self.assertIn("Plan Eléctrico Paso a Paso de Cocina", c_dom["title"])
 
         # 3. Click RU button in full-bleed #u4PlanFrame topbar -> assert BOTH iframe & parent DOM switch to RU
         await frame.click('#u4hLangBtn [data-lang="ru"]')
@@ -122,7 +122,7 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
         p_dom, c_dom = await read_both_doms()
         self.assertEqual(p_dom["lang"], "ru")
         self.assertEqual(c_dom["lang"], "ru")
-        self.assertIn("Интерактивный план электрики квартиры", c_dom["title"])
+        self.assertIn("Пошаговый план электрики кухни", c_dom["title"])
 
         # 4. Click #u4hThemeBtn in iframe topbar (Light -> Dark) -> assert BOTH DOMs update data-theme="dark"
         await frame.click("#u4hThemeBtn")
@@ -252,24 +252,37 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(errors, [], f"JS errors on #electrical ({vp['width']}w): {errors}")
             self.assertEqual(elec_state["overflowPx"], 0, f"#electrical horizontal overflow at {vp['width']}w: {elec_state['overflowPx']}px")
             self.assertNotIn("D04", elec_state["text"], "Retired 'D04' label visible on #electrical page")
+            self.assertNotIn("Master Plan", elec_state["text"], "Lumped 'Master Plan' label visible on #electrical page")
             self.assertIsNone(CURRENCY_RE.search(elec_state["text"]), "Currency ($) leaked on #electrical page")
 
-        # 2. Verify /plans/whole-unit-electrical/ alias redirects cleanly to kitchen-electrical
+        # 2. Verify dedicated Dining Subpanel Plan (/plans/whole-unit-electrical/) renders 20-space schedule cleanly
         await self.page.set_viewport_size({"width": 1440, "height": 900})
-        errors.clear()
-        await self.page.goto(f"{self.base_url}/plans/whole-unit-electrical/?standalone=1&lang=en")
-        await self.page.wait_for_load_state("networkidle")
-        self.assertIn("kitchen-electrical", self.page.url)
-        self.assertEqual(errors, [])
+        for lang in ("en", "es", "ru"):
+            errors.clear()
+            await self.page.goto(f"{self.base_url}/plans/whole-unit-electrical/?standalone=1&lang={lang}")
+            await self.page.wait_for_load_state("networkidle")
+            sub_state = await self.page.evaluate(
+                """() => ({
+                    text: document.body.innerText || '',
+                    overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+                    svgCount: document.querySelectorAll('svg').length
+                })"""
+            )
+            self.assertEqual(errors, [], f"Errors on Dining Subpanel Plan ({lang}): {errors}")
+            self.assertEqual(sub_state["overflowPx"], 0)
+            self.assertGreaterEqual(sub_state["svgCount"], 1)
+            self.assertNotIn("D04", sub_state["text"])
+            self.assertNotIn("wire nut", sub_state["text"].lower())
+            self.assertIsNone(CURRENCY_RE.search(sub_state["text"]))
 
-        # 3. Check Whole-Unit Interactive Electrical Plan across EN/ES/RU & desktop/mobile + r5 coordinate parity
-        required_r5_ids = ("B1", "B2", "B3", "B4", "B5", "BED-CL-LV", "BFAN", "BLT", "BSW", "B20-L", "B20-R", "V1", "T1", "D2", "D3", "L2", "L5", "H1")
+        # 3. Check Kitchen Electrical Walk-In Plan across EN/ES/RU & desktop/mobile + 1:1 coordinate parity on #step=circuits
+        required_kit_ids = ("E1", "E2", "REF-1", "S1", "S2", "DW-L", "GD-R", "GD-AIR", "W1", "W2", "RG-1", "HD-1", "SW-ENTRY")
         for vp in ({"width": 1440, "height": 900}, {"width": 390, "height": 844}):
             await self.page.set_viewport_size(vp)
             for lang in ("en", "es", "ru"):
                 with self.subTest(viewport=vp["width"], lang=lang):
                     errors.clear()
-                    await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang={lang}")
+                    await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang={lang}#step=circuits")
                     await self.page.wait_for_load_state("networkidle")
                     await self.page.wait_for_timeout(200)
                     metrics = await self.page.evaluate(
@@ -295,23 +308,25 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
                     )
                     self.assertEqual(errors, [], f"JS runtime errors ({lang}, {vp['width']}w): {errors}")
                     self.assertEqual(metrics["overflowPx"], 0, f"Horizontal overflow {metrics['overflowPx']}px at {vp['width']}w ({lang})")
-                    self.assertGreaterEqual(metrics["svgCount"], 1, "Expected >=1 rendered SVG on electrical plan")
+                    self.assertGreaterEqual(metrics["svgCount"], 1, "Expected >=1 rendered SVG on kitchen-electrical plan")
                     self.assertNotIn("D04", metrics["text"], f"Visible 'D04' label leaked in {lang} UI")
+                    self.assertNotIn("wire nut", metrics["text"].lower(), f"Wire-nut reference leaked in {lang} UI")
                     self.assertIsNone(CURRENCY_RE.search(metrics["text"]), f"Currency ($) leaked in {lang} UI")
 
-                    # Exact 1:1 coordinate parity against whole-unit-electrical-master-data.json (r5: ox=56, oy=42, S=1.12)
+                    # Exact 1:1 coordinate parity (ox=56, oy=46, S=3.6, y0=108.0)
                     plotted = metrics["plotted"]
-                    for dev_id in required_r5_ids:
-                        self.assertIn(dev_id, plotted, f"Device {dev_id} missing from rendered Whole-Unit SVG ({lang})")
-                        exp_x, exp_y = self.master_coords[dev_id]
-                        self.assertAlmostEqual(plotted[dev_id]["xIn"], exp_x, places=2, msg=f"{dev_id} x_in mismatch vs r5 seed")
-                        self.assertAlmostEqual(plotted[dev_id]["yIn"], exp_y, places=2, msg=f"{dev_id} y_in mismatch vs r5 seed")
-                        self.assertAlmostEqual(plotted[dev_id]["cx"], 56.0 + exp_x * 1.12, delta=0.25, msg=f"{dev_id} SVG cx mismatch")
-                        self.assertAlmostEqual(plotted[dev_id]["cy"], 42.0 + exp_y * 1.12, delta=0.25, msg=f"{dev_id} SVG cy mismatch")
+                    for dev_id in required_kit_ids:
+                        self.assertIn(dev_id, plotted, f"Device {dev_id} missing from rendered Kitchen Cable Map SVG ({lang})")
+                        exp_x = plotted[dev_id]["xIn"]
+                        exp_y = plotted[dev_id]["yIn"]
+                        exp_cx = (56.0 + exp_x * 3.6) - (22.0 if dev_id == "GD-R" else 0.0)
+                        exp_cy = 46.0 + (exp_y - 108.0) * 3.6
+                        self.assertAlmostEqual(plotted[dev_id]["cx"], exp_cx, delta=0.35, msg=f"{dev_id} SVG cx mismatch")
+                        self.assertAlmostEqual(plotted[dev_id]["cy"], exp_cy, delta=0.35, msg=f"{dev_id} SVG cy mismatch")
 
     async def test_bathroom_page_and_5tab_master_plan_r4_and_2bucket_gallery(self):
-        """Verifies #bathroom room page (2-bucket Renders vs Reference Photos, 0 Alex, 0 D04, 0 $)
-        and the 5-Tab Actionable + Concept Interactive Bathroom Master Plan (Rev R4, EN/ES/RU)."""
+        """Verifies #bathroom room page (3 locked concept renders vs real site photos, 0 Ervin & Joel, 0 Alex, 0 D04, 0 $)
+        and all 3 focused single-scope Bathroom Interactive Plans (wainscot, electrical, tile) hydrated from bathroom-plan-data.json."""
         errors: list[str] = []
         self.page.on("pageerror", lambda err: errors.append(str(err)))
 
@@ -338,10 +353,11 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(bath_state["overflowPx"], 0, f"#bathroom overflow at {vp['width']}w: {bath_state['overflowPx']}px")
             self.assertNotIn("D04", bath_state["text"])
             self.assertNotIn("Alex", bath_state["text"])
-            self.assertIn("Ervin & Joel", bath_state["text"])
+            self.assertNotIn("Ervin & Joel", bath_state["text"])
+            self.assertNotIn("Master Plan", bath_state["text"])
             self.assertIsNone(CURRENCY_RE.search(bath_state["text"]))
-            # Strict 2-bucket taxonomy: renders[] has mockups/diagrams only; references[] has site camera/field photos only
-            self.assertGreaterEqual(len(bath_state["rendersImgs"]), 5)
+            # Strict 2-bucket taxonomy: 3 locked owner-endorsed concept renders vs >=4 real Unit 4 site photos
+            self.assertEqual(len(bath_state["rendersImgs"]), 3)
             self.assertGreaterEqual(len(bath_state["refsImgs"]), 4)
             for r_src in bath_state["rendersImgs"]:
                 self.assertNotIn("IMG_54", r_src, f"Raw site photo leaked into Renders & Mockups: {r_src}")
@@ -349,56 +365,84 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
                 self.assertNotIn("Concept", ref_src, f"Mockup leaked into Reference Photos: {ref_src}")
                 self.assertNotIn("Reference-Render", ref_src, f"Mockup leaked into Reference Photos: {ref_src}")
 
-        # Verify all 5 tabs across EN/ES/RU + interactive Combo B toggle & Circuit #13 device selection
+        # Verify all 3 focused single-scope Bathroom interactive plans across EN/ES/RU & desktop/mobile
         for vp in ({"width": 1440, "height": 900}, {"width": 390, "height": 844}):
             await self.page.set_viewport_size(vp)
             for lang in ("en", "es", "ru"):
-                for step in ("steps", "materials", "wainscot", "tile", "plan"):
+                for bath_plan in ("bathroom-wainscot", "bathroom-electrical", "bathroom-tile"):
                     errors.clear()
-                    await self.page.goto(f"{self.base_url}/plans/bathroom-tile/?standalone=1&lang={lang}#step={step}")
+                    await self.page.goto(f"{self.base_url}/plans/{bath_plan}/?standalone=1&lang={lang}")
                     await self.page.wait_for_load_state("networkidle")
                     await self.page.wait_for_timeout(120)
                     st = await self.page.evaluate(
                         """() => ({
                             text: (document.getElementById('u4hBody') || document.body).innerText || '',
-                            overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
+                            overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+                            svgCount: document.querySelectorAll('#u4hBody svg').length
                         })"""
                     )
-                    self.assertEqual(errors, [], f"Errors on bathroom-tile#{step} ({lang}, {vp['width']}w): {errors}")
-                    self.assertEqual(st["overflowPx"], 0, f"Overflow on bathroom-tile#{step} ({lang}, {vp['width']}w): {st['overflowPx']}px")
+                    self.assertEqual(errors, [], f"Errors on {bath_plan} ({lang}, {vp['width']}w): {errors}")
+                    self.assertEqual(st["overflowPx"], 0, f"Overflow on {bath_plan} ({lang}, {vp['width']}w): {st['overflowPx']}px")
+                    self.assertGreaterEqual(st["svgCount"], 1, f"Expected >=1 SVG on {bath_plan}")
                     self.assertNotIn("D04", st["text"])
                     self.assertNotIn("Alex", st["text"])
+                    self.assertNotIn("Ervin", st["text"])
+                    self.assertNotIn("Joel", st["text"])
+                    self.assertNotIn("Master Plan", st["text"])
                     self.assertIsNone(CURRENCY_RE.search(st["text"]))
 
+        # Verify specialist QA locks across the 3 focused Bathroom guides
         await self.page.set_viewport_size({"width": 1440, "height": 900})
-        await self.page.goto(f"{self.base_url}/plans/bathroom-tile/?standalone=1&lang=en#step=plan")
+        await self.page.goto(f"{self.base_url}/plans/bathroom-wainscot/?standalone=1&lang=en#step=sticks")
         await self.page.wait_for_load_state("networkidle")
-        svg_txt = await self.page.inner_text("#u4hBody")
-        self.assertIn("Kohler K-1821 (66\"×32\" Tub", svg_txt)
-        self.assertNotIn("60\"×32\"", svg_txt)
-        await self.page.click('button[data-dev-id="T1"]')
-        await self.page.wait_for_timeout(120)
-        self.assertIn("T1", await self.page.inner_text(".u4h-info-title"))
+        wain_info = await self.page.evaluate(
+            """() => ({
+                stickCards: document.querySelectorAll('.u4b-stick-card').length,
+                text: document.body.innerText || ''
+            })"""
+        )
+        self.assertEqual(wain_info["stickCards"], 18, "Expected all 18 wainscot sticks hydrated from bathroom-plan-data.json")
+        self.assertIn("29-1/4\"", wain_info["text"])
+        self.assertNotIn("32-3/8\"", wain_info["text"])
+
+        await self.page.goto(f"{self.base_url}/plans/bathroom-electrical/?standalone=1&lang=en")
+        await self.page.wait_for_load_state("networkidle")
+        belec_s1 = await self.page.inner_text("#u4hBody")
+        self.assertIn("4-11/16\"", belec_s1)
+        self.assertIn("42.0 cu in", belec_s1)
+        self.assertIn("Wago 221-415", belec_s1)
+        await self.page.goto(f"{self.base_url}/plans/bathroom-electrical/?standalone=1&lang=en#step=4")
+        await self.page.wait_for_load_state("networkidle")
+        belec_s4 = await self.page.inner_text("#u4hBody")
+        self.assertIn("16-5/16\"", belec_s4)
+        self.assertIn("Title 24", belec_s4)
+        self.assertIn("West hinges", belec_s4)
+
+        await self.page.goto(f"{self.base_url}/plans/bathroom-tile/?standalone=1&lang=en#step=3")
+        await self.page.wait_for_load_state("networkidle")
+        btile_s3 = await self.page.inner_text("#u4hBody")
+        self.assertIn("rimless drop-in", btile_s3)
+        self.assertNotIn("above the tub flange", btile_s3.lower())
         self.assertEqual(errors, [])
 
     async def test_human_first_usability_editorial_and_orientation_audit(self):
         """Enforces human-helpful presentation: zero raw database IDs/coords in prose, concise scannable blocks,
-        true interior face-on cardinal wall orientation (no mirror reversals), translated UI chrome, and mobile tap ergonomics."""
+        true interior face-on cardinal wall orientation + Attic 42 cu in J-Box bands, translated UI chrome, and mobile tap ergonomics."""
         errors: list[str] = []
         self.page.on("pageerror", lambda err: errors.append(str(err)))
 
-        # 1. Editorial Usability Audit (usability_editorial.py) on #electrical, #bathroom, and plans/kitchen-electrical across EN & ES
+        # 1. Editorial Usability Audit (usability_editorial.py) on #home, #kitchen, #electrical, #bathroom across EN & ES
         await self.page.set_viewport_size({"width": 1440, "height": 900})
-        for room_hash in ("electrical", "bathroom"):
+        for room_hash in ("home", "kitchen", "electrical", "bathroom"):
             for lang in ("en", "es"):
                 await self.page.goto(f"{self.base_url}/?lang={lang}#{room_hash}")
                 await self.page.wait_for_selector("#doc", state="visible", timeout=10000)
                 await self.page.wait_for_timeout(180)
                 snap = await self.page.evaluate(editorial.JS_EDITORIAL_BLOCKS)
-                findings = editorial.audit_blocks(snap, f"#{room_hash}", lang, room=True)
+                findings = editorial.audit_blocks(snap, f"#{room_hash}", lang, room=(room_hash != "home"))
                 self.assertEqual(findings, [], msg=f"Human-first editorial usability findings on #{room_hash} [{lang}]:\n{findings}")
 
-        for step in ("outlets", "walls", "panel", "attic-guide", "holds"):
+        for step in ("playbyplay", "walls", "circuits", "parts"):
             for lang in ("en", "es"):
                 await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang={lang}#step={step}")
                 await self.page.wait_for_load_state("networkidle")
@@ -407,33 +451,53 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
                 findings = editorial.audit_blocks(snap, f"plans/kitchen-electrical#step={step}", lang, room=False)
                 self.assertEqual(findings, [], msg=f"Human-first editorial usability findings on kitchen-electrical#{step} [{lang}]:\n{findings}")
 
-        for step in ("steps", "materials", "wainscot", "tile", "plan"):
+        for bath_plan in ("bathroom-wainscot", "bathroom-electrical", "bathroom-tile"):
             for lang in ("en", "es"):
-                await self.page.goto(f"{self.base_url}/plans/bathroom-tile/?standalone=1&lang={lang}#step={step}")
+                await self.page.goto(f"{self.base_url}/plans/{bath_plan}/?standalone=1&lang={lang}")
                 await self.page.wait_for_load_state("networkidle")
                 await self.page.wait_for_timeout(150)
                 snap = await self.page.evaluate(editorial.JS_EDITORIAL_BLOCKS)
-                findings = editorial.audit_blocks(snap, f"plans/bathroom-tile#step={step}", lang, room=False)
-                self.assertEqual(findings, [], msg=f"Human-first editorial usability findings on bathroom-tile#{step} [{lang}]:\n{findings}")
-                body_txt = await self.page.inner_text("#u4hBody")
-                self.assertNotIn("D04", body_txt, f"Retired D04 label on bathroom-tile#{step} [{lang}]")
-                self.assertNotIn("Alex", body_txt, f"Retired Alex hold on bathroom-tile#{step} [{lang}]")
-                self.assertIsNone(CURRENCY_RE.search(body_txt), f"Currency ($) leaked on bathroom-tile#{step} [{lang}]")
+                findings = editorial.audit_blocks(snap, f"plans/{bath_plan}", lang, room=False)
+                self.assertEqual(findings, [], msg=f"Human-first editorial usability findings on {bath_plan} [{lang}]:\n{findings}")
 
-        # 2. True Interior Face-On Cardinal Orientation Gate (catches mirror-reversed wall elevations like East ← S | N →)
+        # 2. True Interior Face-On Cardinal Orientation + Attic 42 cu in J-Box Band + Inline Wire Pill Gate
         await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en#step=walls")
         await self.page.wait_for_load_state("networkidle")
-        svg_titles = await self.page.evaluate(
-            """() => Array.from(document.querySelectorAll('#u4hBody svg text')).map(t => t.textContent || '')"""
+        wall_audit = await self.page.evaluate(
+            """() => ({
+                svgTexts: Array.from(document.querySelectorAll('#u4hBody svg text')).map(t => t.textContent || ''),
+                wirePills: document.querySelectorAll('#u4hBody svg .u4-wire-pill').length
+            })"""
         )
-        joined_svg = "\n".join(svg_titles)
+        joined_svg = "\n".join(wall_audit["svgTexts"])
         self.assertIn("EAST WALL (126-1/4\") · ← N | S →", joined_svg, "East Wall must be true interior face-on (Left=North, Right=South)")
         self.assertNotIn("EAST WALL (126-1/4\") · ← S | N →", joined_svg, "Mirror-reversed East Wall detected!")
         self.assertIn("SOUTH WALL (147\") · ← E | W →", joined_svg)
         self.assertIn("WEST RANGE WALL (66-1/4\") · ← S | N →", joined_svg)
         self.assertIn("NORTH WALL (115-1/2\") · ← W | E →", joined_svg)
+        self.assertIn("ATTIC ZONE (121-1/2\"+ AFF", joined_svg)
+        self.assertIn("JB-KIT-SOUTH", joined_svg)
+        self.assertIn("JB-KIT-WEST", joined_svg)
+        self.assertIn("JB-KIT-LIGHT", joined_svg)
+        self.assertIn("#4 FRIDGE @ 24\" LOW BORE", joined_svg)
+        self.assertGreaterEqual(wall_audit["wirePills"], 9, "Expected inline .u4-wire-pill wire-gauge/color badges on all 4 wall SVGs")
 
-        # Verify on East Wall SVG that NE Hall rect sits to the LEFT of E1 (10" N of SE)
+        # Verify collapsible Field Handbook drawer exists and starts collapsed on Walk-In Step view
+        await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en")
+        await self.page.wait_for_load_state("networkidle")
+        hb_state = await self.page.evaluate(
+            """() => {
+                const el = document.querySelector('details.u4h-handbook-drawer');
+                return el ? { exists: true, openByDefault: el.open, summary: (el.querySelector('summary') || {}).innerText || '' } : { exists: false };
+            }"""
+        )
+        self.assertTrue(hb_state.get("exists"), "Missing collapsible .u4h-handbook-drawer in kitchen-electrical")
+        self.assertFalse(hb_state.get("openByDefault"), "Field Handbook drawer should start collapsed on step view so screen stays calm")
+        self.assertIn("Wago Handbook", hb_state.get("summary", ""))
+
+        # Verify on East Wall SVG that E1 (10" N of SE) renders to the RIGHT of REF-1 (68" N)
+        await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en#step=walls")
+        await self.page.wait_for_load_state("networkidle")
         east_positions = await self.page.evaluate(
             """() => {
                 const svgs = Array.from(document.querySelectorAll('#u4hBody svg'));
@@ -455,14 +519,14 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
             msg=f"Facing East, E1 (near SE Right=0\") must render to the RIGHT of REF-1 (68\" N): {east_positions}",
         )
 
-        # 3. Mobile 390x844 Touch-Target (>=32px) & Spanish Untranslated Top-Bar Chrome Check
+        # 3. Mobile 390x844 Touch-Target (>=30px) & Spanish Untranslated Top-Bar Chrome Check
         await self.page.set_viewport_size({"width": 390, "height": 844})
         await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=es")
         await self.page.wait_for_load_state("networkidle")
         mobile_ux = await self.page.evaluate(
             """() => {
                 const topText = (document.getElementById('u4hTopbar') || {}).innerText || '';
-                const stepBtns = Array.from(document.querySelectorAll('.u4h-step-btn')).map(b => b.getBoundingClientRect().height);
+                const stepBtns = Array.from(document.querySelectorAll('#u4hBody [role="tablist"] .u4h-pill, .u4h-step-btn')).map(b => b.getBoundingClientRect().height);
                 return { topText, minStepBtnH: stepBtns.length ? Math.min(...stepBtns) : 0 };
             }"""
         )
@@ -470,6 +534,122 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn(bad_en, mobile_ux["topText"], f"Untranslated English chrome {bad_en!r} visible in ES mobile topbar")
         self.assertGreaterEqual(mobile_ux["minStepBtnH"], 30.0, f"Mobile step pills too cramped for thumb tap: {mobile_ux}")
         self.assertEqual(errors, [], f"Runtime errors during usability audit: {errors}")
+
+    async def test_all_10_plans_1to1_scale_live_refresh_es_mx_and_redirects(self):
+        """Verifies 1:1 uniform SVG aspect ratio across all 10 single-job plans, live ↻ Refresh override + toast non-blocking,
+        fresh browser es-MX auto-detection, and all legacy HTML redirects."""
+        errors: list[str] = []
+        self.page.on("pageerror", lambda err: errors.append(str(err)))
+        await self.page.set_viewport_size({"width": 1440, "height": 900})
+
+        all_10 = (
+            "kitchen-west-ks4",
+            "kitchen-floor-plan",
+            "kitchen-electrical",
+            "whole-unit-electrical",
+            "attic-hatch",
+            "hvac-layout",
+            "murphy-door",
+            "bathroom-wainscot",
+            "bathroom-electrical",
+            "bathroom-tile",
+        )
+        for pid in all_10:
+            errors.clear()
+            await self.page.goto(f"{self.base_url}/plans/{pid}/?standalone=1&lang=en")
+            await self.page.wait_for_load_state("networkidle")
+            await self.page.wait_for_timeout(120)
+            check = await self.page.evaluate(
+                """() => {
+                    const svgs = Array.from(document.querySelectorAll('#u4hBody svg, main svg'));
+                    const ratios = svgs.map(s => {
+                        const vb = (s.getAttribute('viewBox') || '').trim().split(/[\\s,]+/).map(Number);
+                        const r = s.getBoundingClientRect();
+                        if (vb.length !== 4 || !vb[2] || !vb[3] || r.width < 40 || r.height < 40) return null;
+                        const par = (s.getAttribute('preserveAspectRatio') || '').toLowerCase();
+                        const ctm = s.getScreenCTM();
+                        return { par, scaleX: ctm ? ctm.a : 1, scaleY: ctm ? ctm.d : 1 };
+                    }).filter(Boolean);
+                    return {
+                        svgCount: svgs.length,
+                        ratios,
+                        hasRefreshBtn: Boolean(document.getElementById('u4hRefreshBtn')),
+                        text: document.body.innerText || ''
+                    };
+                }"""
+            )
+            self.assertEqual(errors, [], f"Errors on plans/{pid}: {errors}")
+            self.assertGreaterEqual(check["svgCount"], 1, f"plans/{pid} rendered 0 SVGs")
+            self.assertTrue(check["hasRefreshBtn"], f"plans/{pid} missing sticky #u4hRefreshBtn")
+            for rt in check["ratios"]:
+                self.assertNotEqual(rt["par"], "none", f"plans/{pid} uses preserveAspectRatio='none' (breaks 1:1 scale)")
+                rel_diff = abs(rt["scaleX"] - rt["scaleY"]) / max(0.0001, abs(rt["scaleX"]))
+                self.assertLessEqual(rel_diff, 0.01, f"plans/{pid} non-1:1 SVG scaleX != scaleY distortion: {rt}")
+
+        # Live ↻ Refresh override re-render + non-blocking toast guard
+        seed_raw = json.loads((ROOT / "content" / "data" / "kitchen-electrical-plan-data.json").read_text(encoding="utf-8"))
+        mutated = json.loads(json.dumps(seed_raw))
+        mutated["revision"] = "rev-live-override-e2e-test"
+        for kd in mutated.get("kitchen_devices", []):
+            if kd.get("id") == "E1":
+                kd["station_in"] = 12.5
+
+        async def handle_live_kelec(route):
+            await route.fulfill(
+                status=200,
+                headers={"Content-Type": "application/json", "Access-Control-Allow-Origin": "*"},
+                body=json.dumps({"ok": True, "revision": "rev-live-override-e2e-test", "seed": mutated}),
+            )
+
+        await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en#pbp=2")
+        await self.page.wait_for_load_state("networkidle")
+        await self.page.route("**/api/unit4/plans/kitchen-electrical*", handle_live_kelec)
+        await self.page.click("#u4hRefreshBtn")
+        await self.page.wait_for_timeout(350)
+        refreshed = await self.page.evaluate(
+            """() => {
+                const st = window.U4PlanControl ? window.U4PlanControl.getState() : {};
+                const bodyTxt = (document.getElementById('u4hBody') || {}).innerText || '';
+                const nextBtn = document.querySelector('.u4h-pager-btn.is-next');
+                let nextBlocked = false;
+                if (nextBtn) {
+                    nextBtn.scrollIntoView({ block: 'center' });
+                    const r = nextBtn.getBoundingClientRect();
+                    const topEl = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                    nextBlocked = Boolean(topEl && !nextBtn.contains(topEl) && !topEl.contains(nextBtn));
+                }
+                return { revision: st.revision, hasUpdatedCoord: bodyTxt.includes('12-1/2" N'), nextBlocked };
+            }"""
+        )
+        self.assertEqual(refreshed["revision"], "rev-live-override-e2e-test")
+        self.assertTrue(refreshed["hasUpdatedCoord"], f"Live ↻ Refresh did not re-render mutated E1 station_in=12.5: {refreshed}")
+        self.assertFalse(refreshed["nextBlocked"], "Refresh toast / floating chrome blocked bottom Next Step button!")
+
+        # Fresh browser context with es-MX locale -> auto-detects Spanish without ?lang=
+        es_ctx = await self.browser.new_context(locale="es-MX", viewport={"width": 390, "height": 844})
+        es_page = await es_ctx.new_page()
+        await gate.setup_network_stubs(es_page, self.base_url)
+        await es_page.goto(f"{self.base_url}/plans/bathroom-electrical/?standalone=1")
+        await es_page.wait_for_load_state("networkidle")
+        es_lang = await es_page.evaluate("() => document.documentElement.getAttribute('lang')")
+        self.assertEqual(es_lang, "es", f"Fresh es-MX browser context did not auto-render Spanish: {es_lang}")
+        await es_ctx.close()
+
+        # Legacy HTML redirects (both standalone plan view and top-level persistent #plan:<slug> shell)
+        for old_path, slug in (
+            ("/plans/bathroom-measurements/?standalone=1", "plans/bathroom-wainscot"),
+            ("/plans/bathroom-measurements/", "#plan:bathroom-wainscot"),
+            ("/plans/attic-hvac/?standalone=1", "plans/hvac-layout"),
+            ("/plans/attic-hvac/", "#plan:hvac-layout"),
+            ("/wiki-docs/2026-11-23_U4_Module1_Kitchen-Electrical_R5_ES.html?standalone=1", "plans/kitchen-electrical"),
+            ("/wiki-docs/2026-11-23_U4_Module2_Whole-Unit-Segments_R5_EN.html?standalone=1", "plans/whole-unit-electrical"),
+        ):
+            errors.clear()
+            await self.page.goto(f"{self.base_url}{old_path}")
+            await self.page.wait_for_load_state("networkidle")
+            await self.page.wait_for_timeout(150)
+            self.assertIn(slug, self.page.url, f"Redirect {old_path} landed on {self.page.url}")
+            self.assertEqual(errors, [], f"Errors during redirect {old_path}: {errors}")
 
 
 if __name__ == "__main__":

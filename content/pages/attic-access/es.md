@@ -3,7 +3,8 @@
 ## Concepto
 La escotilla permanente va afuera de Puerta 4, en el descanso no acondicionado, con claro terminado de 24"×36". No cortar el plafón hasta verificar cortafuego, vigas y ruta del equipo.
 
-> **Visita de planeación: reprogramación solicitada — no cortar plafón todavía:** El horario original con NEXT era el lunes 23 de noviembre, de 2:00 a 4:00 p.m. PT (NEXT aún no confirma cancelación ni nuevo horario).
+## Reglas de Carpintería y Planos Interactivos
+> **Visita de planeación: reprogramación solicitada — no cortar plafón todavía:** NEXT aún no confirma el nuevo horario de revisión.
 >
 > La ubicación permanente elegida es el **descanso común no acondicionado afuera de la Puerta Principal 4** (`24" × 36"` libres terminadas — no lleva fibra ni dique de aislante). Fotografiar primero el trazo con Serge y Alex — **no cortar el plafón todavía**.
 

@@ -1,9 +1,9 @@
 # Pasillo
 
 ## Concepto
-El pasillo lleva la escotilla del ático en el techo, molduras de muro y la moldura alrededor de la puerta oculta de la lavandería.
+El pasillo conecta los cuartos mediante molduras de marcos en los muros, la puerta del baño abatible hacia afuera y el contramarco de la puerta librero de lavandería.
 
 ## Lo que corresponde aquí
-- **Escotilla del ático:** no cortar el techo todavía. Ver [Acceso al ático](#attic-access).
-- **Puerta de lavandería:** la puerta está en [Clóset de lavandería](#laundry). Aquí, solo la moldura alrededor.
-- **Antes de resanar y pintar:** dejar listas las instalaciones de contactos, luces y el apagador de la escotilla.
+- **Escotilla del ático:** ubicada afuera de la Puerta 4 en el descanso de la escalera; no cortar plafones todavía. Ver [Acceso al ático](#attic-access).
+- **Puertas de baño y lavandería:** verificar el giro exterior de la puerta de 28" del baño antes de fijar molduras; la puerta librero está en [Clóset de lavandería](#laundry).
+- **Antes de resanar y pintar:** instalar cajas de contactos solo con tubería vacía y medir los claros reales entre contramarcos.
