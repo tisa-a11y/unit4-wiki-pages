@@ -10,9 +10,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 U4_SMB = "/Volumes/tisavo/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4"
-COMPLETENESS_SCRIPT = os.path.expanduser(
-    "~/Agent-Skills/skills/unit4-interactive-plan-builder/scripts/check_interactive_plan_completeness.py"
-)
+COMPLETENESS_SCRIPT = os.path.join(ROOT, "tools", "check_interactive_plan_completeness.py")
 AIRLOCK_SCRIPT = os.path.expanduser(
     "~/Agent-Skills/skills/renovation-inventory-and-accounting/scripts/renovation_accounting.py"
 )

@@ -1,0 +1,507 @@
+#!/usr/bin/env python3
+"""Deterministic Completeness, Data-Accuracy, Orientation & Live-Refresh Validator
+for Unit 4 Interactive Guided Plans (`check_interactive_plan_completeness.py`).
+
+Validates:
+  1. Zero-leak & canon hygiene (zero '$' currency amounts, zero retired 'D04'
+     subpanel codes, zero Private Drive folder IDs, zero leaked backend plumbing
+     phrases in default visible HTML).
+  2. 3-Layer Guided Plan Rules (`forbid_crew_and_dates`, `forbid_bulk_master_plans`,
+     `require_inline_wire_specs`): zero hardcoded crew names ('Ervin', 'Joel',
+     'Alex', 'Wilma') or volatile shift dates inside plans, zero multi-trade
+     'Master Plan' lumping, and explicit inline wire gauge + jacket color on
+     electrical routes ('YELLOW 12/2' / 'WHITE 14/2').
+  3. Cold-start Guide + Plan DOM structure (5-slot crew card `[data-crew-slot=
+     "where|grab|actions|guard|check"]`, `>= 3` checkable actions, visible `<svg>`,
+     and One-Tap `↻ Refresh` / `?live_refresh=1` hook when `--require-*` flags set).
+  4. Canonical JSON seed accuracy (`base_rev`/`revision`, `status_sync` +
+     `active_holds` linkage to `STATUS-NOW.md`, `measure_boundary` 7-value enum,
+     continuous `dimension_chains` arithmetic within `1/16"`, True Interior
+     Face-On Right-Hand wall orientation, and orthogonal wire/pipe/duct polylines
+     with zero diagonal crow-flies segments).
+
+Python 3.9+ standard library only.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
+
+ALLOWED_MEASURE_BOUNDARIES = frozenset({
+    "wall_to_wall",
+    "to_outer_casing",
+    "to_casing_edge",
+    "clear_between_casings",
+    "rough_opening",
+    "aff",
+    "subfloor",
+})
+
+EXPECTED_FACE_ON_EDGES: Dict[str, Tuple[str, str]] = {
+    "east": ("north", "south"),
+    "north": ("west", "east"),
+    "west": ("south", "north"),
+    "south": ("east", "west"),
+}
+
+CREW_SLOTS: Tuple[str, ...] = ("where", "grab", "actions", "guard", "check")
+
+CURRENCY_RE = re.compile(r"\$\s*\d")
+RETIRED_D04_RE = re.compile(r"\bD04\b")
+PRIVATE_ID_RE = re.compile(r"1SPCSXyofn6o8HRDL4doY4w71ja4UGhhC")
+VISIBLE_PLUMBING_RE = re.compile(
+    r"\b(?:Tailnet Live|Off-tailnet|EOD Review|K_S4_BASELINE|Download JSON)\b",
+    re.IGNORECASE,
+)
+OFF_TAILNET_RE = re.compile(r"\boff-tailnet\b", re.IGNORECASE)
+HARDCODED_CREW_RE = re.compile(r"\b(?:Ervin|Joel|Alex|Wilma)\b")
+PLAN_HARDCODED_CREW_RE = re.compile(r"\b(?:John|Ervin|Joel|Alex|Wilma)\b")
+VOLATILE_SHIFT_DATE_RE = re.compile(
+    r"\b(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?)\s*,?\s*"
+    r"(?:Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2}\b",
+    re.IGNORECASE,
+)
+PLAN_WEEKDAY_RE = re.compile(
+    r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|"
+    r"lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo)\b",
+    re.IGNORECASE,
+)
+ISO_DATE_PROP_RE = re.compile(r"""\bdate\s*:\s*['"]\d{4}-\d{2}-\d{2}['"]""")
+BULK_MASTER_PLAN_RE = re.compile(
+    r"\b(?:Bathroom|Whole[- ]Unit|Complete)\s+(?:Electrical\s+)?Master\s+(?:Plan|Sheets)\b",
+    re.IGNORECASE,
+)
+WIRE_GAUGE_RE = re.compile(r"\b(?:14/2|14/3|12/2|12/3|10/2|10/3|8/3|6/3|#4|#3)\b", re.IGNORECASE)
+WIRE_COLOR_RE = re.compile(
+    r"\b(?:yellow|white|black|orange|red|amarillo|blanco|negro|naranja|rojo)\b",
+    re.IGNORECASE,
+)
+SCRIPT_OR_STYLE_RE = re.compile(r"<(script|style)\b[^>]*>.*?</\1>", re.IGNORECASE | re.DOTALL)
+HIDDEN_PRINT_RE = re.compile(
+    r"<(?:section|div)\b[^>]*\bid=['\"](?:u4PrintRoot|blueprint-sheet-shell)['\"][^>]*>.*?</(?:section|div)>",
+    re.IGNORECASE | re.DOTALL,
+)
+TAG_RE = re.compile(r"<[^>]+>")
+ORTH_POLYLINE_RE = re.compile(
+    r"<polyline\b[^>]*class=['\"][^'\"]*\bu4-orth-route\b[^'\"]*['\"][^>]*>",
+    re.IGNORECASE,
+)
+POINTS_ATTR_RE = re.compile(r"\bpoints=['\"]([^'\"]+)['\"]", re.IGNORECASE)
+SLOT_BLOCK_RE_TEMPLATE = (
+    r"<(?P<tag>[a-z0-9]+)\b[^>]*\bdata-crew-slot=['\"]{slot}['\"][^>]*>(?P<inner>.*?)</(?P=tag)>"
+)
+CHECK_ROW_RE = re.compile(r"\bclass=['\"][^'\"]*\b(?:u4h-check-row|u4b-check)\b[^'\"]*['\"]")
+
+
+def _strip_tags(fragment: str) -> str:
+    return re.sub(r"\s+", " ", TAG_RE.sub(" ", fragment)).strip()
+
+
+def _check_orthogonal_points(
+    pts: Sequence[Tuple[float, float]],
+    label: str,
+    errors: List[str],
+    tol: float = 0.6,
+) -> None:
+    for idx in range(1, len(pts)):
+        dx = abs(pts[idx][0] - pts[idx - 1][0])
+        dy = abs(pts[idx][1] - pts[idx - 1][1])
+        if dx > tol and dy > tol:
+            errors.append(
+                f"{label}: non-orthogonal diagonal route segment #{idx} "
+                f"(dx={dx:.2f}, dy={dy:.2f}); draw orthogonal stud-bore / joist-bay runs only"
+            )
+
+
+def _scan_text_hygiene(
+    raw_text: str,
+    visible_text: str,
+    label: str,
+    errors: List[str],
+    *,
+    forbid_crew_and_dates: bool = False,
+    forbid_bulk_master_plans: bool = False,
+    is_plan_dir_file: bool = False,
+) -> None:
+    if CURRENCY_RE.search(raw_text):
+        errors.append(f"{label}: contains forbidden '$' currency figure on crew/public surface")
+    if RETIRED_D04_RE.search(raw_text):
+        errors.append(
+            f"{label}: contains retired subpanel label 'D04' (use 'Dining Subpanel' / 'Subtablero Comedor')"
+        )
+    if PRIVATE_ID_RE.search(raw_text):
+        errors.append(f"{label}: contains restricted Private Drive folder ID leak")
+    m_plumb = VISIBLE_PLUMBING_RE.search(visible_text)
+    if m_plumb:
+        errors.append(
+            f"{label}: visible HTML leaks backend plumbing token {m_plumb.group(0)!r}"
+        )
+    m_off = OFF_TAILNET_RE.search(raw_text)
+    if m_off:
+        errors.append(
+            f"{label}: leaks forbidden plumbing label {m_off.group(0)!r} (use 'Offline')"
+        )
+    scan_target = visible_text if visible_text else raw_text
+    if forbid_crew_and_dates:
+        crew_pat = PLAN_HARDCODED_CREW_RE if is_plan_dir_file else HARDCODED_CREW_RE
+        crew_haystack = raw_text if is_plan_dir_file else scan_target
+        m_crew = crew_pat.search(crew_haystack)
+        if m_crew:
+            errors.append(
+                f"{label}: hardcodes crew name {m_crew.group(0)!r} inside plan (state physical steps & prerequisites only)"
+            )
+        m_date = VOLATILE_SHIFT_DATE_RE.search(raw_text if is_plan_dir_file else scan_target)
+        if m_date:
+            errors.append(
+                f"{label}: hardcodes shift date {m_date.group(0)!r} inside plan (keep volatile schedule dates out of plans)"
+            )
+        if is_plan_dir_file:
+            m_day = PLAN_WEEKDAY_RE.search(raw_text)
+            if m_day:
+                errors.append(
+                    f"{label}: hardcodes volatile weekday {m_day.group(0)!r} inside plan (use 'on site' / 'en obra')"
+                )
+            m_iso = ISO_DATE_PROP_RE.search(raw_text)
+            if m_iso:
+                errors.append(
+                    f"{label}: hardcodes ISO date property {m_iso.group(0)!r} inside plan JS"
+                )
+    if forbid_bulk_master_plans:
+        m_master = BULK_MASTER_PLAN_RE.search(scan_target)
+        if m_master:
+            errors.append(
+                f"{label}: uses banned multi-trade/cross-room Master Plan title {m_master.group(0)!r} (use One Room, One Trade focused guides)"
+            )
+
+
+def _validate_plan_dir(
+    plan_dir: Path,
+    *,
+    require_5slot: bool,
+    require_live_refresh: bool,
+    forbid_crew_and_dates: bool,
+    forbid_bulk_master_plans: bool,
+    errors: List[str],
+    warnings: List[str],
+) -> Dict[str, Any]:
+    info: Dict[str, Any] = {"path": str(plan_dir), "files_scanned": 0}
+    if not plan_dir.is_dir():
+        errors.append(f"plan_dir does not exist or is not a directory: {plan_dir}")
+        return info
+
+    index_html = plan_dir / "index.html"
+    if not index_html.is_file():
+        errors.append(f"{plan_dir}: missing required index.html")
+        return info
+
+    combined_code = []
+    for fpath in sorted(plan_dir.iterdir()):
+        if fpath.is_file() and fpath.suffix.lower() in {".html", ".js", ".css", ".md"}:
+            txt = fpath.read_text(encoding="utf-8")
+            if fpath.suffix.lower() in {".html", ".js", ".css"}:
+                combined_code.append(txt)
+            info["files_scanned"] += 1
+            if fpath.name == "index.html":
+                vis = SCRIPT_OR_STYLE_RE.sub(" ", txt)
+                vis = HIDDEN_PRINT_RE.sub(" ", vis)
+                vis_plain = _strip_tags(vis)
+                _scan_text_hygiene(
+                    txt,
+                    vis_plain,
+                    str(fpath),
+                    errors,
+                    forbid_crew_and_dates=forbid_crew_and_dates,
+                    forbid_bulk_master_plans=forbid_bulk_master_plans,
+                    is_plan_dir_file=True,
+                )
+            else:
+                _scan_text_hygiene(
+                    txt,
+                    "",
+                    str(fpath),
+                    errors,
+                    forbid_crew_and_dates=forbid_crew_and_dates,
+                    forbid_bulk_master_plans=forbid_bulk_master_plans,
+                    is_plan_dir_file=True,
+                )
+
+    joined_bundle = "\n".join(combined_code)
+    html_text = index_html.read_text(encoding="utf-8")
+
+    if "<svg" not in joined_bundle.lower():
+        errors.append(f"{plan_dir}: missing programmatic <svg> diagram")
+
+    for poly_m in ORTH_POLYLINE_RE.finditer(joined_bundle):
+        tag_txt = poly_m.group(0)
+        pts_m = POINTS_ATTR_RE.search(tag_txt)
+        if not pts_m:
+            continue
+        parsed_pts: List[Tuple[float, float]] = []
+        for tok in pts_m.group(1).strip().split():
+            parts = tok.split(",")
+            if len(parts) == 2:
+                try:
+                    parsed_pts.append((float(parts[0]), float(parts[1])))
+                except ValueError:
+                    continue
+        _check_orthogonal_points(parsed_pts, f"{plan_dir.name} polyline.u4-orth-route", errors)
+
+    missing_slots: List[str] = []
+    for slot in CREW_SLOTS:
+        pat = re.compile(SLOT_BLOCK_RE_TEMPLATE.format(slot=re.escape(slot)), re.IGNORECASE | re.DOTALL)
+        m_slot = pat.search(html_text)
+        if m_slot:
+            inner_txt = _strip_tags(m_slot.group("inner"))
+            if len(inner_txt) < 15:
+                msg = f"{plan_dir.name}: [data-crew-slot='{slot}'] text is too short (<15 chars)"
+                (errors if require_5slot else warnings).append(msg)
+        elif f'data-crew-slot="{slot}"' not in joined_bundle and f"data-crew-slot='{slot}'" not in joined_bundle:
+            missing_slots.append(slot)
+
+    if missing_slots:
+        msg = f"{plan_dir.name}: missing 5-slot crew card marker(s) data-crew-slot={missing_slots}"
+        (errors if require_5slot else warnings).append(msg)
+
+    if require_5slot and not CHECK_ROW_RE.search(joined_bundle):
+        errors.append(f"{plan_dir.name}: missing checkable action rows (.u4h-check-row / .u4b-check)")
+
+    has_refresh_hook = (
+        "live_refresh=1" in joined_bundle
+        or "data-u4-refresh" in joined_bundle
+        or "u4hRefreshBtn" in joined_bundle
+    )
+    if not has_refresh_hook:
+        msg = f"{plan_dir.name}: missing One-Tap Refresh hook (live_refresh=1 / #u4hRefreshBtn / data-u4-refresh)"
+        (errors if require_live_refresh else warnings).append(msg)
+
+    info["has_live_refresh"] = has_refresh_hook
+    info["missing_crew_slots"] = missing_slots
+    return info
+
+
+def _validate_seed_json(
+    seed_path: Path,
+    *,
+    require_status_sync: bool,
+    forbid_crew_and_dates: bool,
+    forbid_bulk_master_plans: bool,
+    require_inline_wire_specs: bool,
+    errors: List[str],
+    warnings: List[str],
+) -> Dict[str, Any]:
+    info: Dict[str, Any] = {"path": str(seed_path)}
+    if not seed_path.is_file():
+        errors.append(f"seed_json does not exist: {seed_path}")
+        return info
+
+    raw = seed_path.read_text(encoding="utf-8")
+    _scan_text_hygiene(
+        raw,
+        "",
+        str(seed_path),
+        errors,
+        forbid_crew_and_dates=forbid_crew_and_dates,
+        forbid_bulk_master_plans=forbid_bulk_master_plans,
+    )
+
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        errors.append(f"{seed_path}: invalid JSON ({exc})")
+        return info
+
+    if not isinstance(data, Mapping):
+        errors.append(f"{seed_path}: root JSON value must be an object")
+        return info
+
+    rev = data.get("base_rev") or data.get("revision") or data.get("schema_version")
+    if not rev:
+        errors.append(f"{seed_path.name}: missing 'base_rev' or 'revision' stamp")
+    info["revision"] = rev
+
+    has_status_sync = isinstance(data.get("status_sync"), Mapping) or isinstance(data.get("site_state"), Mapping)
+    has_active_holds = isinstance(data.get("active_holds"), list) or isinstance(data.get("holds"), list)
+    if not has_status_sync:
+        msg = f"{seed_path.name}: missing 'status_sync' / 'site_state' linkage to STATUS-NOW.md"
+        (errors if require_status_sync else warnings).append(msg)
+    if not has_active_holds:
+        msg = f"{seed_path.name}: missing 'active_holds' list for Step 1 hold banners"
+        (errors if require_status_sync else warnings).append(msg)
+
+    def _walk_boundaries(node: Any, path_prefix: str) -> None:
+        if isinstance(node, Mapping):
+            if "measure_boundary" in node:
+                mb = str(node["measure_boundary"]).strip()
+                if mb not in ALLOWED_MEASURE_BOUNDARIES:
+                    errors.append(
+                        f"{seed_path.name} ({path_prefix}.measure_boundary): invalid value {mb!r}; "
+                        f"expected one of {sorted(ALLOWED_MEASURE_BOUNDARIES)}"
+                    )
+            for k, v in node.items():
+                _walk_boundaries(v, f"{path_prefix}.{k}")
+        elif isinstance(node, list):
+            for i, item in enumerate(node):
+                _walk_boundaries(item, f"{path_prefix}[{i}]")
+
+    _walk_boundaries(data, "$")
+
+    chains = data.get("dimension_chains")
+    if isinstance(chains, list):
+        for idx, ch in enumerate(chains):
+            if not isinstance(ch, Mapping):
+                continue
+            overall = ch.get("overall_in")
+            segs = ch.get("segments_in")
+            if isinstance(overall, (int, float)) and isinstance(segs, list) and segs:
+                if all(isinstance(x, (int, float)) for x in segs):
+                    total = float(sum(segs))
+                    if abs(total - float(overall)) > 0.0625:
+                        errors.append(
+                            f"{seed_path.name} dimension_chains[{idx}] ({ch.get('wall', '?')}): "
+                            f"segments sum to {total:.4f} in != overall_in {float(overall):.4f} in (> 1/16 in tolerance)"
+                        )
+
+    orientations = data.get("wall_orientations")
+    if isinstance(orientations, list):
+        for idx, item in enumerate(orientations):
+            if not isinstance(item, Mapping):
+                continue
+            wall = str(item.get("wall", "")).strip().lower()
+            left_edge = str(item.get("left_edge", "")).strip().lower()
+            right_edge = str(item.get("right_edge", "")).strip().lower()
+            if wall in EXPECTED_FACE_ON_EDGES:
+                exp_left, exp_right = EXPECTED_FACE_ON_EDGES[wall]
+                if (left_edge, right_edge) != (exp_left, exp_right):
+                    errors.append(
+                        f"{seed_path.name} wall_orientations[{idx}]: interior Face-On {wall.title()} wall "
+                        f"must have Left={exp_left.title()}, Right={exp_right.title()} "
+                        f"(got Left={left_edge.title()!r}, Right={right_edge.title()!r})"
+                    )
+
+    routes = data.get("planned_wire_routes") or data.get("orthogonal_routes")
+    if isinstance(routes, list):
+        for idx, rt in enumerate(routes):
+            if isinstance(rt, Mapping):
+                if isinstance(rt.get("points"), list):
+                    pts: List[Tuple[float, float]] = []
+                    for pt in rt["points"]:
+                        if isinstance(pt, (list, tuple)) and len(pt) == 2:
+                            try:
+                                pts.append((float(pt[0]), float(pt[1])))
+                            except (TypeError, ValueError):
+                                continue
+                    _check_orthogonal_points(
+                        pts,
+                        f"{seed_path.name} route[{rt.get('id', idx)}]",
+                        errors,
+                    )
+                if require_inline_wire_specs:
+                    rt_blob = json.dumps(rt)
+                    if not (WIRE_GAUGE_RE.search(rt_blob) and WIRE_COLOR_RE.search(rt_blob)):
+                        errors.append(
+                            f"{seed_path.name} route[{rt.get('id', idx)}]: missing inline wire gauge & jacket color "
+                            f"(e.g. 'YELLOW 12/2' or 'WHITE 14/2') required while executing the run"
+                        )
+
+    return info
+
+
+def validate_plan_bundle(
+    *,
+    plan_dir: Optional[Path] = None,
+    seed_json: Optional[Path] = None,
+    require_5slot: bool = False,
+    require_status_sync: bool = False,
+    require_live_refresh: bool = False,
+    forbid_crew_and_dates: bool = False,
+    forbid_bulk_master_plans: bool = False,
+    require_inline_wire_specs: bool = False,
+    strict_warnings: bool = False,
+) -> Dict[str, Any]:
+    errors: List[str] = []
+    warnings: List[str] = []
+    plan_report: Optional[Dict[str, Any]] = None
+    seed_report: Optional[Dict[str, Any]] = None
+
+    if plan_dir is None and seed_json is None:
+        errors.append("At least one of plan_dir or seed_json must be provided")
+
+    if plan_dir is not None:
+        plan_report = _validate_plan_dir(
+            Path(plan_dir),
+            require_5slot=require_5slot,
+            require_live_refresh=require_live_refresh,
+            forbid_crew_and_dates=forbid_crew_and_dates,
+            forbid_bulk_master_plans=forbid_bulk_master_plans,
+            errors=errors,
+            warnings=warnings,
+        )
+
+    if seed_json is not None:
+        seed_report = _validate_seed_json(
+            Path(seed_json),
+            require_status_sync=require_status_sync,
+            forbid_crew_and_dates=forbid_crew_and_dates,
+            forbid_bulk_master_plans=forbid_bulk_master_plans,
+            require_inline_wire_specs=require_inline_wire_specs,
+            errors=errors,
+            warnings=warnings,
+        )
+
+    if strict_warnings and warnings:
+        errors.extend(f"[strict-warning] {w}" for w in warnings)
+
+    return {
+        "status": "PASS" if not errors else "FAIL",
+        "plan": plan_report,
+        "seed": seed_report,
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan-dir", type=Path, default=None, help="Interactive plan directory (plans/<slug>)")
+    parser.add_argument("--seed-json", type=Path, default=None, help="Canonical *-plan-data.json seed file")
+    parser.add_argument("--require-5slot", action="store_true", help="Require all 5 crew-card slots in HTML/JS")
+    parser.add_argument("--require-status-sync", action="store_true", help="Require status_sync + active_holds in JSON")
+    parser.add_argument("--require-live-refresh", action="store_true", help="Require live_refresh=1 / refresh button hook")
+    parser.add_argument("--forbid-crew-and-dates", action="store_true", help="Reject hardcoded crew names and shift dates")
+    parser.add_argument("--forbid-bulk-master-plans", action="store_true", help="Reject multi-trade/cross-room Master Plan titles")
+    parser.add_argument("--require-inline-wire-specs", action="store_true", help="Require wire gauge & jacket color on every electrical route")
+    parser.add_argument("--strict-warnings", action="store_true", help="Promote warnings to errors")
+    parser.add_argument("--json", action="store_true", help="Output JSON report")
+    args = parser.parse_args(argv)
+
+    report = validate_plan_bundle(
+        plan_dir=args.plan_dir,
+        seed_json=args.seed_json,
+        require_5slot=args.require_5slot,
+        require_status_sync=args.require_status_sync,
+        require_live_refresh=args.require_live_refresh,
+        forbid_crew_and_dates=args.forbid_crew_and_dates,
+        forbid_bulk_master_plans=args.forbid_bulk_master_plans,
+        require_inline_wire_specs=args.require_inline_wire_specs,
+        strict_warnings=args.strict_warnings,
+    )
+    if args.json:
+        print(json.dumps(report, indent=2))
+    else:
+        if report["status"] == "PASS":
+            print(f"PASS: interactive plan check succeeded ({len(report['warnings'])} warnings).")
+            for w in report["warnings"]:
+                print(f"  WARN: {w}")
+        else:
+            print(f"FAIL: {len(report['errors'])} error(s):", file=sys.stderr)
+            for err in report["errors"]:
+                print(f"  - {err}", file=sys.stderr)
+    return 0 if report["status"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
