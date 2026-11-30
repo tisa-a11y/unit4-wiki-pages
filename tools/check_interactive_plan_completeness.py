@@ -71,6 +71,7 @@ PLAN_WEEKDAY_RE = re.compile(
     re.IGNORECASE,
 )
 ISO_DATE_PROP_RE = re.compile(r"""\bdate\s*:\s*['"]\d{4}-\d{2}-\d{2}['"]""")
+JB_TAG_RE = re.compile(r"\bJB-[A-Z0-9-]+\b")
 BULK_MASTER_PLAN_RE = re.compile(
     r"\b(?:Bathroom|Whole[- ]Unit|Complete)\s+(?:Electrical\s+)?Master\s+(?:Plan|Sheets)\b",
     re.IGNORECASE,
@@ -348,6 +349,30 @@ def _validate_seed_json(
                 _walk_boundaries(item, f"{path_prefix}[{i}]")
 
     _walk_boundaries(data, "$")
+
+    def _walk_multilingual_jb_parity(node: Any, path_prefix: str) -> None:
+        if isinstance(node, Mapping):
+            if isinstance(node.get("en"), str):
+                en_jbs = set(JB_TAG_RE.findall(node["en"]))
+                if len(en_jbs) >= 2:
+                    for lang_k in ("es", "ru"):
+                        lval = node.get(lang_k)
+                        if isinstance(lval, str):
+                            loc_jbs = set(JB_TAG_RE.findall(lval))
+                            if loc_jbs and loc_jbs != en_jbs:
+                                missing_jb = sorted(en_jbs - loc_jbs)
+                                extra_jb = sorted(loc_jbs - en_jbs)
+                                errors.append(
+                                    f"{seed_path.name} ({path_prefix}.{lang_k}): multilingual JB-* enumeration drift "
+                                    f"vs en (missing={missing_jb}, extra={extra_jb})"
+                                )
+            for k, v in node.items():
+                _walk_multilingual_jb_parity(v, f"{path_prefix}.{k}")
+        elif isinstance(node, list):
+            for i, item in enumerate(node):
+                _walk_multilingual_jb_parity(item, f"{path_prefix}[{i}]")
+
+    _walk_multilingual_jb_parity(data, "$")
 
     chains = data.get("dimension_chains")
     if isinstance(chains, list):
