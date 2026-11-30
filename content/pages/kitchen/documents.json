@@ -37,33 +37,33 @@
   },
   {
     "title": "Interactive-Kitchen-Electrical-D04_EN.html",
-    "titleEn": "Interactive kitchen electrical and panel D04 plan · English",
-    "titleEs": "Plano interactivo eléctrico de cocina y tablero D04 · inglés",
+    "titleEn": "Interactive kitchen electrical and Dining Subpanel plan · English",
+    "titleEs": "Plano interactivo eléctrico de cocina y Subtablero Comedor · inglés",
     "id": "2026-11-20_Kitchen-Electrical-Interactive_EN",
     "path": "6 coupled views, D04 20-space panel & hood box routing (English)",
     "date": "2026-11-20",
     "lang": "en",
     "pairId": "kitchen-electrical-interactive",
     "pin": true,
-    "titleRu": "Интерактивный план электрики кухни и щитка D04 · английский"
+    "titleRu": "Интерактивный план электрики кухни и Щитка столовой · английский"
   },
   {
     "title": "Interactive-Kitchen-Electrical-D04_ES.html",
-    "titleEn": "Interactive kitchen electrical and panel D04 plan · Spanish",
-    "titleEs": "Plano interactivo eléctrico de cocina y tablero D04 · español",
+    "titleEn": "Interactive kitchen electrical and Dining Subpanel plan · Spanish",
+    "titleEs": "Plano interactivo eléctrico de cocina y Subtablero Comedor · español",
     "id": "2026-11-20_Kitchen-Electrical-Interactive_ES",
     "path": "6 vistas acopladas, tablero D04 de 20 espacios y ruta de campana (español)",
     "date": "2026-11-20",
     "lang": "es",
     "pairId": "kitchen-electrical-interactive",
     "pin": true,
-    "titleRu": "Интерактивный план электрики кухни и щитка D04 · испанский"
+    "titleRu": "Интерактивный план электрики кухни и Щитка столовой · испанский"
   },
   {
     "title": "Interactive-Kitchen-Electrical-D04_RU.html",
-    "titleEn": "Interactive kitchen electrical and panel D04 plan · Russian",
-    "titleEs": "Plano interactivo eléctrico de cocina y tablero D04 · ruso",
-    "titleRu": "Интерактивный план электрики кухни и щитка D04 · русский",
+    "titleEn": "Interactive kitchen electrical and Dining Subpanel plan · Russian",
+    "titleEs": "Plano interactivo eléctrico de cocina y Subtablero Comedor · ruso",
+    "titleRu": "Интерактивный план электрики кухни и Щитка столовой · русский",
     "id": "2026-11-20_Kitchen-Electrical-Interactive_RU",
     "path": "6 связанных видов, 20-местный щиток D04 и трасса вытяжки (русский)",
     "date": "2026-11-20",
@@ -243,27 +243,27 @@
   },
   {
     "title": "2026-11-20_U4_kitchen_electrical-d04-interactive_R1_EN.pdf",
-    "titleEn": "Printable kitchen electrical and panel D04 plan · English (older reference)",
-    "titleEs": "Plano imprimible eléctrico de cocina y tablero D04 · inglés (referencia anterior)",
+    "titleEn": "Printable kitchen electrical and Dining Subpanel plan · English (older reference)",
+    "titleEs": "Plano imprimible eléctrico de cocina y Subtablero Comedor · inglés (referencia anterior)",
     "id": "2026-11-20_U4_kitchen_electrical-d04-interactive_R1_EN",
     "path": "Printable 2-page kitchen electrical & D04 plan (English)",
     "date": "2026-11-20",
     "lang": "en",
     "pairId": "kitchen-electrical-printable",
     "history": true,
-    "titleRu": "Печатный план электрики кухни и щитка D04 · английский (архивная версия)"
+    "titleRu": "Печатный план электрики кухни и Щитка столовой · английский (архивная версия)"
   },
   {
     "title": "2026-11-20_U4_kitchen_electrical-d04-interactive_R1_ES.pdf",
-    "titleEn": "Printable kitchen electrical and panel D04 plan · Spanish (older reference)",
-    "titleEs": "Plano imprimible eléctrico de cocina y tablero D04 · español (referencia anterior)",
+    "titleEn": "Printable kitchen electrical and Dining Subpanel plan · Spanish (older reference)",
+    "titleEs": "Plano imprimible eléctrico de cocina y Subtablero Comedor · español (referencia anterior)",
     "id": "2026-11-20_U4_kitchen_electrical-d04-interactive_R1_ES",
     "path": "Plano imprimible eléctrico de cocina y tablero D04 (español)",
     "date": "2026-11-20",
     "lang": "es",
     "pairId": "kitchen-electrical-printable",
     "history": true,
-    "titleRu": "Печатный план электрики кухни и щитка D04 · испанский (архивная версия)"
+    "titleRu": "Печатный план электрики кухни и Щитка столовой · испанский (архивная версия)"
   },
   {
     "title": "2026-11-02_U4_Kitchen_Master-Plan_R2_EN.html",

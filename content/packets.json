@@ -2,13 +2,39 @@
   {
     "key": "interactive-bathroom-tile",
     "room": "bathroom",
-    "titleEn": "Bathroom Tub & Wall Tile Interactive Plan",
-    "titleEs": "Plano Interactivo de Azulejo y Nichos en Baño",
-    "titleRu": "Интерактивный план плитки и ниш ванной",
+    "titleEn": "Complete Bathroom Master Plan — Interactive 5-Tab Guide (Rev R4)",
+    "titleEs": "Plan Maestro Completo del Baño — Guía Interactiva de 5 Pestañas (Rev R4)",
+    "titleRu": "Полный мастер-план ванной — интерактивный гид (5 вкладок, Rev R4)",
     "docEn": "./plans/bathroom-tile/index.html?v=rev010",
     "docEs": "./plans/bathroom-tile/index.html?lang=es&v=rev010",
     "docRu": "./plans/bathroom-tile/index.html?lang=ru&v=rev010",
-    "inMenu": false
+    "inMenu": false,
+    "noteEn": "8-phase sequence (Ervin & Joel Tue Dec 1), 30-SKU BOM, 18-stick 43\" 3-bay wainscot cut map, niches & 1:1 rough-in.",
+    "noteEs": "8 fases (Ervin y Joel mar 1 dic), 30 materiales, corte de 18 tiras para lambrín 43\", nichos y planta 1:1.",
+    "noteRu": "8 этапов (Эрвин и Джоэл со вт 1 дек.), 30 позиций BOM, раскрой 18 реек панелей 43\", ниши и план 1:1."
+  },
+  {
+    "key": "bathroom-master-plan-r4",
+    "id": "bathroom-master-plan-r4",
+    "room": "bathroom",
+    "rev": "R4",
+    "baseRev": "rev-20261129-bath-r4",
+    "date": "2026-11-29",
+    "pages": 6,
+    "titleEn": "Bathroom Complete Master Plan (Rev R4 — 6 Sheets B-01..B-06: 1:1 Plan, BOM, Tile, 3-Bay Wainscot & #13)",
+    "titleEs": "Plan Maestro Completo del Baño (Rev R4 — 6 Hojas B-01..B-06: Planta 1:1, Materiales, Azulejo, Lambrín y #13)",
+    "titleRu": "Полный мастер-план ванной (Rev R4 — 6 листов B-01..B-06: план 1:1, BOM, плитка, панели 43\" и #13)",
+    "noteEn": "Governing 6-page landscape master set: 1:1 floor/ceiling plan, 30-item zero-price BOM, 46 bullnose + 2× 24\"×48\" niche cuts, 18-stick 43\" wainscot shop sheet, and 8-phase crew sequence (Ervin & Joel Tue Dec 1).",
+    "noteEs": "Juego maestro oficial de 6 hojas en español: planta 1:1, lista completa sin precios, 46 boleados + corte de 2 placas 24\"×48\", taller de lambrín 18 tiras y secuencia de 8 fases (Ervin y Joel mar 1 dic).",
+    "noteRu": "Официальный 6-страничный комплект: план 1:1, полная ведомость без цен, раскрой плит 24\"×48\" и 18 реек панелей 43\", график из 8 этапов (Эрвин и Джоэл со вт 1 дек.).",
+    "docEn": "2026-11-29_U4_Bathroom_Master-Plan_RevR4_EN",
+    "docEs": "2026-11-29_U4_Bathroom_Master-Plan_RevR4_ES",
+    "aliases": [
+      "bathroom master plan r4",
+      "bathroom b-01 b-06",
+      "plan maestro bano r4",
+      "мастер план ванной r4"
+    ]
   },
   {
     "key": "bathroom-wall-trim-plan-r3",

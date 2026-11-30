@@ -287,10 +287,29 @@
     function opFor(cirId) { return (flt === "all" || flt === cirId) ? "1" : "0.14"; }
     function isHi(cirId) { return flt === cirId || (flt === "all" && state.selectedCircuit === cirId); }
 
-    function devBox(x, y, cirId, lbl, lx, ly, anchor, tip, col) {
+    var masterCoords = {};
+    if (window.U4_ELECTRICAL_MASTER && window.U4_ELECTRICAL_MASTER.devices_by_room_and_elevation && typeof window.U4_ELECTRICAL_MASTER.devices_by_room_and_elevation === "object") {
+      var byRoom = window.U4_ELECTRICAL_MASTER.devices_by_room_and_elevation;
+      var rmList = Array.isArray(byRoom) ? byRoom : Object.keys(byRoom).map(function (k) { return byRoom[k]; });
+      rmList.forEach(function (rm) {
+        var devArr = Array.isArray(rm) ? rm : (rm && Array.isArray(rm.devices) ? rm.devices : []);
+        devArr.forEach(function (d) {
+          if (d && d.id && typeof d.x_in === "number" && typeof d.y_in === "number") {
+            masterCoords[d.id] = [d.x_in, d.y_in];
+          }
+        });
+      });
+    }
+
+    function devBox(x, y, cirId, lbl, lx, ly, anchor, tip, col, devId) {
+      if (devId && masterCoords[devId]) {
+        x = masterCoords[devId][0];
+        y = masterCoords[devId][1];
+      }
       var op = opFor(cirId);
       var hi = isHi(cirId);
-      return '<g data-cir="' + cirId + '" data-box="' + esc(tip) + '" opacity="' + op + '" style="cursor:pointer">' +
+      var idAttr = devId ? ' data-dev-id="' + esc(devId) + '" data-x-in="' + x + '" data-y-in="' + y + '"' : '';
+      return '<g data-cir="' + cirId + '"' + idAttr + ' data-box="' + esc(tip) + '" opacity="' + op + '" style="cursor:pointer">' +
         '<title>' + esc(tip) + '</title>' +
         '<circle cx="' + ux(x).toFixed(1) + '" cy="' + uy(y).toFixed(1) + '" r="' + (hi ? "5.4" : "4.1") + '" fill="' + (hi ? "#F59E0B" : col) + '" stroke="#0F2537" stroke-width="1.3"/>' +
         '<text x="' + (ux(x) + lx).toFixed(1) + '" y="' + (uy(y) + ly).toFixed(1) + '" text-anchor="' + anchor + '" font-size="6.1" font-weight="800" fill="' + (hi ? "#991B1B" : "#0F2537") + '">' + esc(lbl) + '</text>' +
@@ -395,26 +414,31 @@
       devBox(64,   227.0,  "GD",   "GD #6", 0, -6, "middle", "Under-Sink RIGHT (#6 Disposal 15A GFCI @ 14\" AFF)", "#93C5FD") +
       devBox(141,  108.0,  "LT",   "3-SW #9", -4, -7, "end", "Entry 3-Switch (#9 · 6\" W of NE @ 48\" AFF)", "#FDE68A") +
       // All 7 Bathroom #13 devices (r5 canonical coordinates incl. Tisa's 18:22 PT BFAN pin)
-      devBox(219.5,  15.0,    "BATH", "BFAN #13", 6, 2, "start", "Bath Humidity Fan BFAN (#13 · 219.5\", 15.0\" — Tisa pin)", "#86EFAC") +
-      devBox(243.06, 45.0,    "BATH", "BLT #13", 0, -7, "middle", "Bath Ceiling Main Light BLT (#13 · 243.06\", 45.0\")", "#FEF3C7") +
-      devBox(216.0,  82.125,  "BATH", "BSW #13", 7, -3, "start", "Bath 2-Gang Switch BSW (#13 · South jamb @ 48\" AFF)", "#FCA5A5") +
-      devBox(207.0,  44.5,    "BATH", "B20-L", -6, -1, "end", "Bath Vanity Left Sconce B20-L (#13 · West wall @ 65\" AFF)", "#FEF3C7") +
-      devBox(207.0,  56.0,    "BATH", "V1 #13", -6, 2, "end", "Bath Vanity V1 (#13 · 20A LINE GFCI @ 48\" AFF)", "#86EFAC") +
-      devBox(207.0,  71.0,    "BATH", "B20-R", -6, 4, "end", "Bath Vanity Right Sconce B20-R (#13 · West wall @ 65\" AFF)", "#FEF3C7") +
-      devBox(279.125,73.4375, "BATH", "T1 #13", 6, 2, "start", "Bath Toilet T1 (#13 · 20A LINE GFCI @ 13\" AFF · pre-tile leg)", "#86EFAC") +
-      devBox(315.4,52,     "LAUN", "L14 #14", 7, 2, "start", "Laundry WashTower (#14 · Plain TR East @ 38\" AFF)", "#FDBA74") +
-      devBox(174,  258,    "HVAC", "F1 #15", 0, 12, "middle", "Attic Furnace F1 (#15 · NEXT HVAC @ 174\", 258\")", "#CBD5E1") +
-      devBox(159,  228,    "ATTIC-SVC", "GFCI #16", 7, 3, "start", "Attic Service LINE GFCI (#16 · NEXT HVAC <=25 ft)", "#99F6E4") +
-      // Common-Room New #10 Drops (D2, D3, L2, L5, H1, B1–B5)
-      devBox(265,  88,     "COMMON-R", "H1 #10", 0, -7, "middle", "Hall H1 (#10 · 18\" AFF · HOLD ENT)", "#7DD3FC") +
-      devBox(214,  142,    "COMMON-R", "D2 #10", 0, -7, "middle", "Dining D2 (#10 · 18\" AFF · HOLD ENT)", "#7DD3FC") +
-      devBox(258,  297.75, "COMMON-R", "D3 #10", 0, 13, "middle", "Dining D3 (#10 · 18\" AFF · HOLD ENT)", "#7DD3FC") +
-      devBox(365,  142,    "COMMON-R", "L2 #10", 0, -7, "middle", "Living L2 (#10 · 18\" AFF · HOLD ENT)", "#7DD3FC") +
-      devBox(435,  297.75, "COMMON-R", "L5 #10", 0, 13, "middle", "Living L5 (#10 · 18\" AFF · HOLD ENT)", "#7DD3FC") +
-      devBox(372,  0,      "COMMON-R", "B1 #10", 0, -7, "middle", "Bedroom B1 (#10 · 11.5\" Black Horiz · HOLD ENT)", "#7DD3FC") +
-      devBox(426,  0,      "COMMON-R", "B2 #10", 0, -7, "middle", "Bedroom B2 (#10 · 11.5\" Black Horiz · HOLD ENT)", "#7DD3FC") +
-      devBox(474,  65,     "COMMON-R", "B3 #10", 7, 2, "start", "Bedroom B3 (#10 · 11.5\" Black Horiz · HOLD ENT)", "#7DD3FC") +
-      devBox(415,  136,    "COMMON-R", "B4/B5 #10", 0, 12, "middle", "Bedroom B4–B5 (#10 · 11.5\" Black Horiz · HOLD ENT)", "#7DD3FC") +
+      devBox(219.5,    15.0,    "BATH", "BFAN #13", 6, 2, "start", "Bath Humidity Fan BFAN (#13 · 219.5\", 15.0\" — Tisa pin)", "#86EFAC", "BFAN") +
+      devBox(243.0625, 45.0,    "BATH", "BLT #13", 0, -7, "middle", "Bath Ceiling Main Light BLT (#13 · 243.06\", 45.0\")", "#FEF3C7", "BLT") +
+      devBox(216.0,    82.125,  "BATH", "BSW #13", 7, -3, "start", "Bath 2-Gang Switch BSW (#13 · South jamb @ 48\" AFF)", "#FCA5A5", "BSW") +
+      devBox(207.0,    44.5,    "BATH", "B20-L", -6, -1, "end", "Bath Vanity Left Sconce B20-L (#13 · West wall @ 65\" AFF)", "#FEF3C7", "B20-L") +
+      devBox(207.0,    56.0,    "BATH", "V1 #13", -6, 2, "end", "Bath Vanity V1 (#13 · 20A LINE GFCI @ 48\" AFF)", "#86EFAC", "V1") +
+      devBox(207.0,    71.0,    "BATH", "B20-R", -6, 4, "end", "Bath Vanity Right Sconce B20-R (#13 · West wall @ 65\" AFF)", "#FEF3C7", "B20-R") +
+      devBox(279.125,  73.4375, "BATH", "T1 #13", 6, 2, "start", "Bath Toilet T1 (#13 · 20A LINE GFCI @ 13\" AFF · pre-tile leg)", "#86EFAC", "T1") +
+      devBox(315.4,    44.0,    "LAUN", "LAUN-1 #14", 7, -3, "start", "Laundry WashTower (#14 · Plain TR East @ 38\" AFF)", "#FDBA74", "LAUN-1") +
+      devBox(174.0,    258.0,   "HVAC", "F1 #15", 0, 12, "middle", "Attic Furnace F1 (#15 · NEXT HVAC @ 174\", 258\")", "#CBD5E1", "F1") +
+      devBox(174.0,    210.0,   "ATTIC-SVC", "AREC #16", 7, 3, "start", "Attic Service LINE GFCI (#16 · NEXT HVAC <=25 ft)", "#99F6E4", "AREC") +
+      devBox(138.0,    74.0,    "ATTIC-SVC", "ASW #16", -6, 2, "end", "Attic Hatch Switch ASW (#16 · Outside Door 4)", "#99F6E4", "ASW") +
+      devBox(142.0,    118.0,   "ATTIC-SVC", "ALED-1", -6, 4, "end", "Attic Enclosed LED 1 (#16 · NEXT HVAC)", "#99F6E4", "ALED-1") +
+      devBox(174.0,    200.0,   "ATTIC-SVC", "ALED-2", 7, -2, "start", "Attic Enclosed LED 2 (#16 · NEXT HVAC)", "#99F6E4", "ALED-2") +
+      // Common-Room New #10 Drops (D2, D3, L2, L5, H1, B1–B5) + BED-CL-LV (r5 exact coordinates)
+      devBox(245.0,    142.0,   "COMMON-R", "H1 #10", -4, -7, "end", "Hall H1 (#10 · 18\" AFF · HOLD ENT)", "#7DD3FC", "H1") +
+      devBox(265.0,    142.0,   "COMMON-R", "D2 #10", 4, -7, "start", "Dining D2 (#10 · 18\" AFF · HOLD ENT · #17 leg)", "#7DD3FC", "D2") +
+      devBox(173.0,    297.75,  "COMMON-R", "D3 #10", 0, 13, "middle", "Dining D3 (#10 · 18\" AFF · HOLD ENT · #17 leg)", "#7DD3FC", "D3") +
+      devBox(421.0,    142.0,   "COMMON-R", "L2 #10", 0, -7, "middle", "Living L2 (#10 · 18\" AFF · HOLD ENT)", "#7DD3FC", "L2") +
+      devBox(508.0,    218.0,   "COMMON-R", "L5 #10", 7, 2, "start", "Living L5 (#10 · 18\" AFF · HOLD ENT)", "#7DD3FC", "L5") +
+      devBox(329.4625, 0.0,     "COMMON-R", "B1 #10", 0, -7, "middle", "Bedroom B1 (#10 · 14-1/16\" -47\" Headboard CL · 11.5\" Black Horiz)", "#7DD3FC", "B1") +
+      devBox(423.4625, 0.0,     "COMMON-R", "B2 #10", 0, -7, "middle", "Bedroom B2 (#10 · 108-1/16\" +47\" Headboard CL · 11.5\" Black Horiz)", "#7DD3FC", "B2") +
+      devBox(394.7625, 136.0,   "COMMON-R", "B3 #10", 0, 12, "middle", "Bedroom B3 (#10 · Wall C South 60-5/16\" CL · 11.5\" Black Horiz)", "#7DD3FC", "B3") +
+      devBox(315.4,    46.0,    "COMMON-R", "B4 #10", 7, 4, "start", "Bedroom B4 (#10 · Wall D West 46\" S · 11.5\" Black Horiz)", "#7DD3FC", "B4") +
+      devBox(474.0,    65.0,    "COMMON-R", "B5 #10", 7, 2, "start", "Bedroom B5 (#10 · Wall B East Bay 31\" CL · 11.5\" Black Horiz)", "#7DD3FC", "B5") +
+      devBox(317.0,    70.0,    "COMMON-R", "BED-CL-LV", 7, 3, "start", "NW Closet Low-Voltage Switch Coil BED-CL-LV (48\" AFF -> Attic)", "#FDE68A", "BED-CL-LV") +
 
       // Reused Existing Panel Outlets & Ceiling Lights (0 Subpanel Spaces)
       exDot(182, 142,    "D1", 0, -7, "Dining D1 (Existing Panel · 0 spaces)") +
@@ -502,21 +526,24 @@
     function ey(aff) { return baseY - aff * S; }
     var cH = state.counterH, cHLbl = fmtIn(cH + off());
 
-    var oxE = 24; function exE(s) { return oxE + s * S; }
+    // True Interior Face-On Looking East: Left = North (NE Hall 126-1/4"), Right = South (SE Corner 0")
+    var oxE = 24;
+    function exE(sFromSE) { return oxE + (126.25 - sFromSE) * S; }
+    function exERect(sFromSE, wIn) { return exE(sFromSE + wIn); }
     var eastSvg = '<svg viewBox="0 0 320 282" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="282" fill="#F8FAFC" rx="6"/>' +
-      '<text x="160" y="15" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0F2537">' + esc(t("EAST WALL (126-1/4\") · ← S | N →", "MURO ESTE (126-1/4\") · ← S | N →", "ВОСТОК (126-1/4\") · ← Ю | С →")) + '</text>' +
-      '<rect x="' + exE(0) + '" y="' + ey(ceil).toFixed(1) + '" width="' + (126.25 * S).toFixed(1) + '" height="' + (ceil * S).toFixed(1) + '" fill="#FFFFFF" stroke="#0F2537" stroke-width="1.6"/>' +
-      '<rect x="' + exE(0) + '" y="' + ey(36).toFixed(1) + '" width="' + (36 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#E2E8F0" stroke="#64748B"/>' +
-      '<rect x="' + exE(36) + '" y="' + ey(36).toFixed(1) + '" width="' + (18 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#F1F5F9" stroke="#64748B"/>' +
-      '<rect x="' + exE(54) + '" y="' + ey(70).toFixed(1) + '" width="' + (28 * S).toFixed(1) + '" height="' + (70 * S).toFixed(1) + '" fill="#E2E8F0" stroke="#475569" stroke-width="1.3"/>' +
+      '<text x="160" y="15" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0F2537">' + esc(t("EAST WALL (126-1/4\") · ← N | S →", "MURO ESTE (126-1/4\") · ← N | S →", "ВОСТОК (126-1/4\") · ← С | Ю →")) + '</text>' +
+      '<rect x="' + exERect(0, 126.25).toFixed(1) + '" y="' + ey(ceil).toFixed(1) + '" width="' + (126.25 * S).toFixed(1) + '" height="' + (ceil * S).toFixed(1) + '" fill="#FFFFFF" stroke="#0F2537" stroke-width="1.6"/>' +
+      '<rect x="' + exERect(0, 36).toFixed(1) + '" y="' + ey(36).toFixed(1) + '" width="' + (36 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#E2E8F0" stroke="#64748B"/>' +
+      '<rect x="' + exERect(36, 18).toFixed(1) + '" y="' + ey(36).toFixed(1) + '" width="' + (18 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#F1F5F9" stroke="#64748B"/>' +
+      '<rect x="' + exERect(54, 28).toFixed(1) + '" y="' + ey(70).toFixed(1) + '" width="' + (28 * S).toFixed(1) + '" height="' + (70 * S).toFixed(1) + '" fill="#E2E8F0" stroke="#475569" stroke-width="1.3"/>' +
       '<text x="' + exE(68).toFixed(1) + '" y="' + ey(48).toFixed(1) + '" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1E293B">FRIDGE 28"</text>' +
-      '<rect x="' + exE(96.5) + '" y="' + ey(79).toFixed(1) + '" width="' + (29.5 * S).toFixed(1) + '" height="' + (79 * S).toFixed(1) + '" fill="#EFF6FF" stroke="#1D4ED8" stroke-dasharray="4,2"/>' +
-      '<rect x="' + exE(13) + '" y="' + ey(77).toFixed(1) + '" width="' + (14.5 * S).toFixed(1) + '" height="' + (24 * S).toFixed(1) + '" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3,2"/>' +
+      '<rect x="' + exERect(96.75, 29.5).toFixed(1) + '" y="' + ey(79).toFixed(1) + '" width="' + (29.5 * S).toFixed(1) + '" height="' + (79 * S).toFixed(1) + '" fill="#EFF6FF" stroke="#1D4ED8" stroke-dasharray="4,2"/>' +
+      '<rect x="' + exERect(13, 14.5).toFixed(1) + '" y="' + ey(77).toFixed(1) + '" width="' + (14.5 * S).toFixed(1) + '" height="' + (24 * S).toFixed(1) + '" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="3,2"/>' +
       '<text x="' + exE(20.25).toFixed(1) + '" y="' + ey(65).toFixed(1) + '" text-anchor="middle" font-size="6.4" font-weight="800" fill="#991B1B">NO SCREWS</text>' +
       '<rect x="' + (exE(10) - 4).toFixed(1) + '" y="' + (ey(cH) - 5).toFixed(1) + '" width="8" height="10" rx="1.5" fill="#FEF08A" stroke="#92400E" stroke-width="1.4"/><text x="' + exE(10).toFixed(1) + '" y="' + (ey(cH) - 9).toFixed(1) + '" text-anchor="middle" font-size="6.4" font-weight="800" fill="#0F2537">E1 #1</text>' +
       '<rect x="' + (exE(45) - 4).toFixed(1) + '" y="' + (ey(cH) - 5).toFixed(1) + '" width="8" height="10" rx="1.5" fill="#FEF08A" stroke="#92400E" stroke-width="1.4"/><text x="' + exE(45).toFixed(1) + '" y="' + (ey(cH) - 9).toFixed(1) + '" text-anchor="middle" font-size="6.4" font-weight="800" fill="#0F2537">E2 #1</text>' +
       '<rect x="' + (exE(68) - 4).toFixed(1) + '" y="' + (ey(15) - 5).toFixed(1) + '" width="8" height="10" rx="1.5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.4"/><text x="' + exE(68).toFixed(1) + '" y="' + (ey(15) + 15).toFixed(1) + '" text-anchor="middle" font-size="6.4" font-weight="800" fill="#1D4ED8">REF-1 #4</text>' +
-      '<text x="160" y="274" text-anchor="middle" font-size="6.8" fill="#475569">E1/E2 @ ' + esc(cHLbl) + ' · REF-1 @ ' + esc(fmtIn(15 + off())) + '</text></svg>';
+      '<text x="160" y="274" text-anchor="middle" font-size="6.8" fill="#475569">Facing East (Left=NE Hall, Right=SE 0") · E1/E2 @ ' + esc(cHLbl) + '</text></svg>';
 
     var oxS = 13; function exS(w) { return oxS + w * S; }
     var southSvg = '<svg viewBox="0 0 320 282" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="282" fill="#F8FAFC" rx="6"/>' +
@@ -684,12 +711,13 @@
       '<polygon points="' + polyStr(U4_ROOMS.bedroom, hx, hy) + '" fill="#EEF2FF" stroke="#4338CA" stroke-width="2"/>' +
       '<text x="' + hx(250).toFixed(1) + '" y="' + hy(118).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">' + esc(t("HALLWAY", "PASILLO", "КОРИДОР")) + '</text>' +
       '<text x="' + hx(414).toFixed(1) + '" y="' + hy(70).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="800" fill="#3730A3">' + esc(t("BEDROOM", "RECÁMARA", "СПАЛЬНЯ")) + '</text>' +
-      '<circle cx="' + hx(274).toFixed(1) + '" cy="' + hy(88).toFixed(1) + '" r="6" fill="#DBEAFE" stroke="#0284C7" stroke-width="1.8"/><text x="' + hx(274).toFixed(1) + '" y="' + (hy(88) - 9).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#0369A1">H1 #10 (' + esc(fmtIn(18 + off())) + ')</text>' +
-      '<circle cx="' + hx(372).toFixed(1) + '" cy="' + hy(0).toFixed(1) + '" r="6" fill="#1E293B" stroke="#0284C7" stroke-width="1.8"/><text x="' + hx(372).toFixed(1) + '" y="' + (hy(0) + 16).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1E293B">B1</text>' +
-      '<circle cx="' + hx(426).toFixed(1) + '" cy="' + hy(0).toFixed(1) + '" r="6" fill="#1E293B" stroke="#0284C7" stroke-width="1.8"/><text x="' + hx(426).toFixed(1) + '" y="' + (hy(0) + 16).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1E293B">B2</text>' +
-      '<circle cx="' + hx(474).toFixed(1) + '" cy="' + hy(64).toFixed(1) + '" r="6" fill="#1E293B" stroke="#0284C7" stroke-width="1.8"/><text x="' + (hx(474) - 12).toFixed(1) + '" y="' + (hy(64) + 3).toFixed(1) + '" text-anchor="end" font-size="7.2" font-weight="800" fill="#1E293B">B3</text>' +
-      '<circle cx="' + hx(426).toFixed(1) + '" cy="' + hy(136).toFixed(1) + '" r="6" fill="#1E293B" stroke="#0284C7" stroke-width="1.8"/><text x="' + hx(426).toFixed(1) + '" y="' + (hy(136) + 15).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1E293B">B4</text>' +
-      '<circle cx="' + hx(376).toFixed(1) + '" cy="' + hy(136).toFixed(1) + '" r="6" fill="#1E293B" stroke="#0284C7" stroke-width="1.8"/><text x="' + hx(376).toFixed(1) + '" y="' + (hy(136) + 15).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1E293B">B5</text>' +
+      '<circle cx="' + hx(245).toFixed(1) + '" cy="' + hy(142).toFixed(1) + '" r="6" fill="#DBEAFE" stroke="#0284C7" stroke-width="1.8"/><text x="' + hx(245).toFixed(1) + '" y="' + (hy(142) - 9).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#0369A1">H1 #10 (' + esc(fmtIn(18 + off())) + ')</text>' +
+      '<circle cx="' + hx(329.4625).toFixed(1) + '" cy="' + hy(0).toFixed(1) + '" r="6" fill="#1E293B" stroke="#0284C7" stroke-width="1.8"/><text x="' + hx(329.4625).toFixed(1) + '" y="' + (hy(0) + 16).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1E293B">B1</text>' +
+      '<circle cx="' + hx(423.4625).toFixed(1) + '" cy="' + hy(0).toFixed(1) + '" r="6" fill="#1E293B" stroke="#0284C7" stroke-width="1.8"/><text x="' + hx(423.4625).toFixed(1) + '" y="' + (hy(0) + 16).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1E293B">B2</text>' +
+      '<circle cx="' + hx(394.7625).toFixed(1) + '" cy="' + hy(136).toFixed(1) + '" r="6" fill="#1E293B" stroke="#0284C7" stroke-width="1.8"/><text x="' + hx(394.7625).toFixed(1) + '" y="' + (hy(136) + 15).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1E293B">B3</text>' +
+      '<circle cx="' + hx(315.4).toFixed(1) + '" cy="' + hy(46).toFixed(1) + '" r="6" fill="#1E293B" stroke="#0284C7" stroke-width="1.8"/><text x="' + (hx(315.4) + 10).toFixed(1) + '" y="' + (hy(46) + 3).toFixed(1) + '" text-anchor="start" font-size="7.2" font-weight="800" fill="#1E293B">B4</text>' +
+      '<circle cx="' + hx(474).toFixed(1) + '" cy="' + hy(65).toFixed(1) + '" r="6" fill="#1E293B" stroke="#0284C7" stroke-width="1.8"/><text x="' + (hx(474) - 10).toFixed(1) + '" y="' + (hy(65) + 3).toFixed(1) + '" text-anchor="end" font-size="7.2" font-weight="800" fill="#1E293B">B5</text>' +
+      '<rect x="' + (hx(317) - 5).toFixed(1) + '" y="' + (hy(70) - 5).toFixed(1) + '" width="10" height="10" rx="2" fill="#FDE68A" stroke="#92400E" stroke-width="1.5"/><text x="' + (hx(317) + 10).toFixed(1) + '" y="' + (hy(70) + 3).toFixed(1) + '" text-anchor="start" font-size="6.8" font-weight="800" fill="#92400E">BED-CL-LV</text>' +
       '<text x="290" y="290" text-anchor="middle" font-size="7.4" font-weight="700" fill="#475569">B1–B5 Plain Black TR horiz @ ' + esc(fmtIn(11.5 + off())) + ' · H1 @ ' + esc(fmtIn(18 + off())) + ' (HOLD ENT) · Lights on Existing Panel</text></svg>';
 
     var elevSvg = '<svg viewBox="0 0 360 185" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="185" fill="#F8FAFC" rx="6"/>' +
@@ -814,7 +842,7 @@
     var cur = getCircuitObj(state.selectedCircuit);
     return '<div class="u4h-panel-board">' +
       '<div class="u4h-panel-hdr">' +
-        '<span>EATON BRP20L125G (125A · 20 SPACES · X=147", Y=213.75")</span>' +
+        '<span>EATON BRP20L125G (125A · 20 SPACES · DINING WEST WALL @ 65" CL)</span>' +
         '<span>14 NEW + 6 OPEN SPARES</span>' +
       '</div>' +
       '<div class="u4h-panel-grid">' + rows.join("") + '</div>' +
@@ -839,9 +867,9 @@
       holdEl.className = "u4h-hold-strip";
       holdEl.innerHTML =
         '<strong>' + esc(t("REV R9 MASTER PLAN — ACTIVE HOLDS:", "PLAN MAESTRO REV R9 — PAUSAS ACTIVAS:", "МАСТЕР-ПЛАН РЕД. R9 — АКТИВНЫЕ ПАУЗЫ:")) + '</strong> ' +
-        esc(t("Do NOT pull non-kitchen #10 wire through held ENT (6hvRcQ7Gmh3fG5m7), cut Dining Subpanel side-entry notches (6hvRcQ4XC9mr56g7), or cut the Door 4 attic hatch (6j3RvWmJ329qPCc7) before sign-off & @verification-photo gates.",
-              "NO jalar cable #10 en ENT fuera de cocina (6hvRcQ7Gmh3fG5m7), NO cortar muescas laterales en el Subtablero Comedor (6hvRcQ4XC9mr56g7) ni cortar la escotilla Puerta 4 (6j3RvWmJ329qPCc7) antes de aprobación y fotos.",
-              "НЕ протягивать кабель #10 в гофре ENT вне кухни (6hvRcQ7Gmh3fG5m7), НЕ делать боковые вырезы Щитка столовой (6hvRcQ4XC9mr56g7) и НЕ вырезать люк Двери 4 (6j3RvWmJ329qPCc7) до согласования и фото."));
+        esc(t("Do NOT pull non-kitchen #10 wire through empty ENT, cut Dining Subpanel side-entry notches, or cut the Door 4 attic hatch before inspection/owner sign-off and open-wall verification photos.",
+              "NO jalar cable #10 en ENT fuera de cocina, NO cortar muescas laterales en el Subtablero Comedor ni cortar la escotilla Puerta 4 antes de aprobación y fotos de verificación.",
+              "НЕ протягивать кабель #10 в гофре ENT вне кухни, НЕ делать боковые вырезы Щитка столовой и НЕ вырезать люк Двери 4 до согласования и контрольных фото."));
     }
 
     var stepIdx = STEPS.findIndex(function (s) { return s.id === state.step; });
@@ -974,9 +1002,9 @@
       sub = t("Owner supplies 12 breakers + 1× BRLWCS* + 23 TR outlets · NEXT HVAC supplies #15 & #16 · Reused circuits stay on Existing Panel", "Propietaria suministra 12 pastillas + 1× BRLWCS* + 23 contactos TR · NEXT HVAC #15 y #16 · Reusados en Panel Existente", "Владелец: 12 автоматов + 1× BRLWCS* + 23 розетки TR · NEXT HVAC: #15 и #16 · Старые линии на старом щите");
       inner =
         '<div class="u4h-banner is-warn"><strong>' + esc(t("3 Mandatory Active Holds & Pre-Close-In Gates:", "3 Pausas Activas Obligatorias y Filtros Pre-Cierre:", "3 обязательные активные паузы до зашивки стен:")) + '</strong><ul class="u4h-StatusList" style="margin-top:6px;">' +
-          '<li><strong>1. Non-Kitchen Empty-ENT / No-Wire-Pull-Before-Inspection Hold (6hvRcQ7Gmh3fG5m7):</strong> ' + esc(t("Applies to ALL new #10 closed-wall drops (D2, D3, L2, L5, H1, B1–B5) until owner/C-10 post-inspection release.", "Aplica a TODAS las bajadas nuevas #10 en muros cerrados (D2, D3, L2, L5, H1, B1–B5) hasta liberación post-inspección.", "Относится ко ВСЕМ новым линиям #10 в закрытых стенах (D2, D3, L2, L5, H1, B1–B5) до релиза после инспекции.")) + '</li>' +
-          '<li><strong>2. Dining Subpanel Side-Entry Notch / Framing-Closure Hold (6hvRcQ4XC9mr56g7):</strong> ' + esc(t("Reconcile 80A/#4 Cu vs. 100A/#3 Cu feeder with NEXT HVAC before cutting side-entry notches or closing framing; ZERO screws/boxes 53\"–77\" AFF on Kitchen back (13\"–27-1/2\" N).", "Conciliar alimentador 80A/#4 vs. 100A/#3 con NEXT HVAC antes de cortar muescas o cerrar muro; CERO tornillos 53\"–77\" AFF detrás en Cocina.", "Согласовать ввод 80А/#4 или 100А/#3 с NEXT HVAC до вырезов и зашивки; БЕЗ саморезов 53\"–77\" со стороны кухни.")) + '</li>' +
-          '<li><strong>3. Attic Door-4 Hatch Cut Hold (6j3RvWmJ329qPCc7) &amp; @verification-photo Gate:</strong> ' + esc(t("Do NOT cut outside-Door-4 24\"×36\" hatch before rescheduled NEXT planning markout; verify South window CL (87\" vs 90\" W) before fastening S2 & DW/GD; pull separate pre-tile Toilet T1 12/2 leg; capture @verification-photo before any close-in.", "NO cortar escotilla 24\"×36\" afuera Puerta 4 antes de la visita reprogramada de NEXT; verificar eje ventana Sur (87\"/90\") antes de fijar S2/DW-GD; foto obligatoria antes de cerrar.", "НЕ вырезать люк 24\"×36\" у Двери 4 до переноса визита NEXT; проверить ось южного окна (87\"/90\") до крепежа S2/DW-GD; обязательное фото до зашивки.")) + '</li>' +
+          '<li><strong>1. Non-Kitchen Empty-ENT Hold:</strong> ' + esc(t("Set boxes and empty blue ENT smurf tube only for new #10 closed-wall drops (D2, D3, L2, L5, H1, B1–B5) — pull zero wire until post-inspection release.", "Instalar solo cajas y manguera ENT vacía para bajadas nuevas #10 (D2, D3, L2, L5, H1, B1–B5) — no jalar cable hasta liberación post-inspección.", "Только коробки и пустая гофра ENT для новых линий #10 (D2, D3, L2, L5, H1, B1–B5) — без протяжки кабеля до релиза после инспекции.")) + '</li>' +
+          '<li><strong>2. Dining Subpanel Side-Entry Notch Hold:</strong> ' + esc(t("Confirm 80A/#4 Cu vs. 100A/#3 Cu feeder with NEXT HVAC before cutting side-entry notches or closing framing; keep zero screws 53\"–77\" AFF on Kitchen back (13\"–27-1/2\" N).", "Confirmar alimentador 80A/#4 vs. 100A/#3 con NEXT HVAC antes de cortar muescas o cerrar muro; cero tornillos 53\"–77\" AFF detrás en Cocina.", "Согласовать ввод 80А/#4 или 100А/#3 с NEXT HVAC до вырезов и зашивки; без саморезов 53\"–77\" со стороны кухни.")) + '</li>' +
+          '<li><strong>3. Door-4 Attic Hatch &amp; Pre-Close-In Photo Gate:</strong> ' + esc(t("Hold outside-Door-4 24\"×36\" hatch cuts until NEXT markout; verify South window centerline (87\" vs 90\" W) before fastening S2 & DW/GD; pull separate pre-tile Toilet T1 12/2 leg and photograph open walls.", "Pausar corte de escotilla 24\"×36\" afuera Puerta 4 hasta trazo con NEXT; verificar eje ventana Sur (87\"/90\") antes de fijar S2/DW-GD; tomar fotos con cinta métrica antes de cerrar.", "Не вырезать люк 24\"×36\" у Двери 4 до разметки NEXT; проверить ось южного окна (87\"/90\") до крепежа S2/DW-GD; сфотографировать открытые стены.")) + '</li>' +
         '</ul></div>' +
         '<div class="u4h-card"><h3 style="margin:0 0 8px;font-size:15px;">' + esc(t("Owner-Supplied Eaton Type BR Breakers (12 Total + 1 Handle Lock; NEXT HVAC Supplies #15 & #16)", "Pastillas Eaton Tipo BR Propietaria (12 Total + 1 Bloqueo; NEXT HVAC #15 y #16)", "Автоматы Eaton Type BR от владельца (12 шт. + 1 фиксатор; NEXT HVAC #15 и #16)")) + '</h3><ul class="u4h-StatusList">' +
           '<li><strong>2× 20A Dual-Function AFCI/GFCI (BRN120A1CS / BRP120DF)</strong> — #4 Fridge, #14 WashTower</li>' +
@@ -1034,20 +1062,55 @@
     });
   }
 
+  function syncUrlStep() {
+    var rawHash = (window.location.hash || "").replace(/^#/, "");
+    var hp = new URLSearchParams(rawHash.indexOf("=") >= 0 ? rawHash : (rawHash ? "step=" + rawHash : ""));
+    var sp = new URLSearchParams(window.location.search || "");
+    var wantStep = hp.get("step") || sp.get("step") || "";
+    var wantRoom = hp.get("room") || sp.get("room") || "";
+    var changed = false;
+    if (wantStep) {
+      var n = parseInt(wantStep, 10);
+      if (!isNaN(n) && n >= 1 && n <= STEPS.length && state.step !== STEPS[n - 1].id) {
+        state.step = STEPS[n - 1].id;
+        changed = true;
+      } else {
+        var sm = STEPS.find(function (s) { return s.id === wantStep; });
+        if (sm && state.step !== sm.id) { state.step = sm.id; changed = true; }
+      }
+    }
+    if (wantRoom) {
+      var rm = ROOM_TABS.find(function (rt) { return rt.id === wantRoom; });
+      if (rm) {
+        if (state.step !== "walls") { state.step = "walls"; changed = true; }
+        if (state.roomTab !== rm.id) { state.roomTab = rm.id; changed = true; }
+      }
+    }
+    return changed;
+  }
+
   function wireEvents() {
     var host = document.getElementById("u4hBody");
     if (!host) return;
+    window.addEventListener("hashchange", function () {
+      if (syncUrlStep()) render();
+    });
     host.addEventListener("click", function (ev) {
       if (ev.target.closest("#u4MasterPdfBtn")) { triggerMasterPdf(); return; }
       var btn = ev.target.closest("[data-step],[data-nav],[data-mmode],[data-fl],[data-rtab],[data-cfilt],[data-pslot],[data-jump-cir],[data-afilt],[data-asw],[data-cir]");
       if (!btn) return;
       if (btn.hasAttribute("data-step")) {
         state.step = btn.getAttribute("data-step");
+        if (window.history && window.history.replaceState) window.history.replaceState(null, "", "#step=" + encodeURIComponent(state.step));
         window.scrollTo(0, 0);
       } else if (btn.hasAttribute("data-nav")) {
         var idx = STEPS.findIndex(function (s) { return s.id === state.step; });
         var nxt = idx + parseInt(btn.getAttribute("data-nav"), 10);
-        if (nxt >= 0 && nxt < STEPS.length) { state.step = STEPS[nxt].id; window.scrollTo(0, 0); }
+        if (nxt >= 0 && nxt < STEPS.length) {
+          state.step = STEPS[nxt].id;
+          if (window.history && window.history.replaceState) window.history.replaceState(null, "", "#step=" + encodeURIComponent(state.step));
+          window.scrollTo(0, 0);
+        }
       } else if (btn.hasAttribute("data-mmode")) {
         state.mapMode = btn.getAttribute("data-mmode");
       } else if (btn.hasAttribute("data-fl")) {
@@ -1147,6 +1210,7 @@
       var bp = window.U4PlanNav.getBootParams ? window.U4PlanNav.getBootParams() : {};
       if (bp.step) window.U4PlanControl.showView({ step: bp.step });
     }
+    syncUrlStep();
     if (window.U4LiveAi && typeof window.U4LiveAi.init === "function") {
       window.U4LiveAi.init({
         planId: "kitchen-electrical",
@@ -1161,6 +1225,7 @@
     }).then(function (master) {
       if (master && typeof master === "object") {
         window.U4_ELECTRICAL_MASTER = master;
+        render();
       }
     }).catch(function () {});
     wireEvents();

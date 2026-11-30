@@ -1,44 +1,53 @@
 {
-  "en": "Pictures",
-  "es": "Imágenes",
-  "noteEn": "Tub Surround measurements: full photo with wall, niche and tub dimensions. Approximate readings are marked ≈; open the photo to enlarge.",
-  "noteEs": "Medidas del contorno de la tina: foto completa con medidas del muro, los nichos y la tina. Las aproximaciones llevan ≈; abre la foto para ampliarla.",
+  "en": "Reference Photos",
+  "es": "Fotos de referencia",
+  "ru": "Фото объекта",
+  "noteEn": "Real Unit 4 site camera photos and field tape measurements only (design mockups & shop drawings appear above under Renders & Mockups).",
+  "noteEs": "Únicamente fotos reales de cámara en Unidad 4 y medidas de campo con cinta (las maquetas y planos de taller aparecen arriba en Renders y maquetas).",
+  "noteRu": "Только реальные фотографии объекта Кв. 4 и полевые замеры рулеткой (дизайн-рендеры и рабочие схемы размещены выше в разделе Рендеры и макеты).",
+  "lead": 0,
   "items": [
     {
       "img": "./wiki-images/bathroom-tub-surround-measurements-en.svg",
       "imgEs": "./wiki-images/bathroom-tub-surround-measurements-es.svg",
       "href": "./wiki-images/bathroom-tub-surround-measurements-en.svg",
       "hrefEs": "./wiki-images/bathroom-tub-surround-measurements-es.svg",
-      "en": "Tub Surround measurements",
-      "es": "Medidas del contorno de la tina",
-      "showInReferences": true,
-      "uncropped": true,
-      "ru": "Замеры зоны ванны и ниш"
-    },
-    {
-      "img": "./wiki-images/bathroom-warm-brass-concept.jpg",
-      "href": "./wiki-images/bathroom-warm-brass-concept.jpg",
-      "en": "Bathroom look",
-      "es": "Aspecto del baño",
-      "ru": "Общий вид ванной в тёплой бронзе"
-    },
-    {
-      "img": "./wiki-images/bathroom-pocket-door-mockup-v2-retired.jpg",
-      "href": "./wiki-images/bathroom-pocket-door-mockup-v2-retired.jpg",
-      "en": "Pocket door idea (RETIRED Nov 24 — outward-swing hallway door locked)",
-      "es": "Idea de puerta corrediza (RETIRADA 24 nov — puerta abatible hacia el pasillo confirmada)",
-      "retired": true,
-      "ru": "Идея кассетной двери (ОТМЕНЕНА 24 нояб. — утверждена распашная дверь наружу в коридор)"
+      "en": "Tub alcove & side-by-side niches — field measurements on site photo",
+      "es": "Alcoba de tina y nichos lado a lado — medidas reales sobre foto de obra",
+      "ru": "Ниша ванны и парные ниши — полевые замеры на фото объекта",
+      "uncropped": true
     },
     {
       "img": "./wiki-images/bathroom-tub-surround-source.jpg",
       "href": "./wiki-images/bathroom-tub-surround-source.jpg",
-      "en": "Original tub surround photo — without arrows",
-      "es": "Foto original del contorno de la tina — sin flechas",
-      "ru": "Исходное фото зоны ванны — без размерных стрелок"
+      "en": "North tub surround site photo — Kohler tub, HardieBacker, RedGard seams & NW fan grille",
+      "es": "Foto real de tina Norte — tina Kohler, HardieBacker, juntas RedGard y rejilla NO",
+      "ru": "Фото зоны ванны — ванна Kohler, HardieBacker, швы RedGard и решётка вытяжки СЗ",
+      "showInReferences": true
+    },
+    {
+      "img": "./wiki-images/bathroom-r4/2026-11-24_U4_Bathroom_Site-Photo_West-Wall-Full-Open-Framing_IMG_5491.jpg",
+      "href": "./wiki-images/bathroom-r4/2026-11-24_U4_Bathroom_Site-Photo_West-Wall-Full-Open-Framing_IMG_5491.jpg",
+      "en": "West sink wall open framing — 2×6 blocking, 2\" ABS vent stack & window rough",
+      "es": "Bastidor abierto en muro Oeste — refuerzos 2×6, columna ABS 2\" y vano de ventana",
+      "ru": "Открытый каркас западной стены — закладные 2×6, стояк ABS 2\" и проём окна",
+      "showInReferences": true
+    },
+    {
+      "img": "./wiki-images/bathroom-r4/2026-11-24_U4_Bathroom_Site-Photo_West-Wall-Tape-Studs-Blocking_IMG_5489.jpg",
+      "href": "./wiki-images/bathroom-r4/2026-11-24_U4_Bathroom_Site-Photo_West-Wall-Tape-Studs-Blocking_IMG_5489.jpg",
+      "en": "West wall stud & wood blocking tape measurement before drywall",
+      "es": "Medición con cinta de postes y refuerzos de madera en muro Oeste",
+      "ru": "Замер рулеткой стоек и деревянных закладных западной стены",
+      "showInReferences": true
+    },
+    {
+      "img": "./wiki-images/bathroom-r4/2026-11-24_U4_Bathroom_Site-Photo_West-Wall-Copper-and-ABS-Drain-Offset_IMG_5490.jpg",
+      "href": "./wiki-images/bathroom-r4/2026-11-24_U4_Bathroom_Site-Photo_West-Wall-Copper-and-ABS-Drain-Offset_IMG_5490.jpg",
+      "en": "West sink hot/cold copper stub-outs & offset 2\" ABS sanitary tee measurement",
+      "es": "Salidas de cobre y desfase de tee sanitaria ABS 2\" en lavabo Oeste",
+      "ru": "Выводы меди и смещение тройника слива ABS 2\" западной раковины",
+      "showInReferences": true
     }
-  ],
-  "lead": 1,
-  "ru": "Изображения",
-  "noteRu": "Замеры зоны ванны: полное фото с размерами стены, ниш и ванны. Приблизительные размеры отмечены ≈; откройте фото для увеличения."
+  ]
 }

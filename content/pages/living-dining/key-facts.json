@@ -2,18 +2,18 @@
   {
     "kEn": "Panel wall",
     "kEs": "Muro del tablero",
-    "vEn": "D04, dining side · no outlet by the door swing",
-    "vEs": "D04, lado del comedor · sin contacto junto a la puerta",
+    "vEn": "Dining Subpanel, dining side · no outlet by the door swing",
+    "vEs": "Dining Subpanel, lado del comedor · sin contacto junto a la puerta",
     "kRu": "Стена щитка",
-    "vRu": "D04, со стороны столовой · без розетки у двери"
+    "vRu": "Dining Subpanel, со стороны столовой · без розетки у двери"
   },
   {
     "kEn": "Wall labels",
     "kEs": "Nombres de muros",
-    "vEn": "Dining D01–D04 · Living L01–L06",
-    "vEs": "Comedor D01–D04 · Sala L01–L06",
+    "vEn": "Dining D01–Dining Subpanel · Living L01–L06",
+    "vEs": "Comedor D01–Dining Subpanel · Sala L01–L06",
     "kRu": "Маркировка стен",
-    "vRu": "Столовая D01–D04 · Гостиная L01–L06"
+    "vRu": "Столовая D01–Dining Subpanel · Гостиная L01–L06"
   },
   {
     "kEn": "Outlets",

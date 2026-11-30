@@ -6,14 +6,14 @@
 L-shaped kitchen with dark green lower cabinets, brass hardware and light counters. Tile runs to the ceiling behind the range, with no upper cabinets beside the hood.
 
 ## Interactive Plans &amp; Wall Runs
-- **Whole-kitchen floor plan &amp; electrical:** Open the [Interactive Full Kitchen Floor Plan &amp; Cabinet Schedule](./plans/kitchen-floor-plan/index.html) or the [Interactive Kitchen Electrical &amp; Panel D04 Plan](./plans/kitchen-electrical/index.html) to verify L-shape stations, 6" vs. 12" passage checks, Panel D04 circuits, and all four walls together.
+- **Whole-kitchen floor plan &amp; electrical:** Open the [Interactive Full Kitchen Floor Plan &amp; Cabinet Schedule](./plans/kitchen-floor-plan/index.html) or the [Interactive Kitchen Electrical &amp; Dining Subpanel Plan](./plans/kitchen-electrical/index.html) to verify L-shape stations, 6" vs. 12" passage checks, Dining Subpanel circuits, and all four walls together.
 - **Room:** 147" × 126" (East 126-1/4"). Ceiling 121-1/2".
 - **West wall:** range and hood. See [Oven / Range Run](#kitchen-oven-range) or open the [Interactive Range &amp; Hood Wall Plan](./plans/kitchen-west-ks4/index.html).
 - **Dishwasher (Nov 22 update):** Changed from panel-ready to **finished-front** (new or used; model unselected, no purchase yet). Keep 24" bay planning and exclude dishwasher door panel from cabinet quotes.
-- **Today — Tuesday, Nov 24 (3:00–5:00 p.m.):** NEXT HVAC planning walkthrough rescheduled to today with Serge, John, and Tisa (confirm outside-Door-4 hatch location, route, and D04 panel feed before any cutting).
-- **Crew availability this week:** Alex is unavailable this week, so bathroom wall tile is on hold until he returns. Ervin and Joel are resting and recovering this week.
+- **Today — Tuesday, Nov 24 (3:00–5:00 p.m.):** NEXT HVAC planning walkthrough rescheduled to today with Serge, John, and Tisa (confirm outside-Door-4 hatch location, route, and Dining Subpanel feed before any cutting).
+- **Crew availability this week:** Bathroom wall tile hold is lifted — assigned to Ervin & Joel returning Tuesday, Dec 1 (after window & 1×6 casing). Ervin and Joel are resting and recovering this week.
 - **Drywall delivery rescheduled to Monday, Nov 30:** Held until Ervin and Joel are back to carry it. No receiving commitment this week; close no walls.
-- **John's carry-over & Wednesday, Nov 25:** John finishes remaining bathroom window casing and tile-planning prep (carried over from Monday), then starts eligible electrical work; kitchen full-L/D04 reconciliation and non-kitchen no-wire-before-inspection holds remain active.
+- **John's carry-over & Wednesday, Nov 25:** John finishes remaining bathroom window casing and tile-planning prep (carried over from Monday), then starts eligible electrical work; kitchen full-L / Dining Subpanel reconciliation and non-kitchen no-wire-before-inspection holds remain active.
 - **Kitchen procurement & hood review:** Tisa and John review the 4 hood cover options; John gets Brett’s cabinet quote and coordinates finishes at Daltile; dishwasher is now finished-front (new or used, 24" bay, no door panel).
 
 ## Do not do yet

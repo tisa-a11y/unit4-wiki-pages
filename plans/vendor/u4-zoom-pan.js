@@ -435,6 +435,7 @@
         var hb = document.getElementById("u4hBody");
         var gb = document.getElementById("u4gBody");
         if (hb || gb) {
+          bodyBootstrapObs.disconnect();
           attachAll();
           observeRoot(hb);
           observeRoot(gb);

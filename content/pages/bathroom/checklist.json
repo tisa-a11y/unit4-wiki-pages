@@ -3,39 +3,39 @@
   "steps": [
     {
       "done": true,
-      "en": "Plumbing rough-in, fan duct, tub leak test and floor membrane done",
-      "es": "Plomería en bruto, ducto del extractor, prueba de la tina y membrana de piso listos",
-      "ru": "Черновая сантехника, канал вытяжки, проверка ванны на протечки и гидроизоляция пола выполнены"
-    },
-    {
-      "done": true,
-      "en": "Floor tile laid (not grouted); HardieBoard, niches, towel-bar blocking & marble tub surround installed; window sill made",
-      "es": "Piso instalado (sin boquilla); HardieBoard, nichos, refuerzo de toallero y mármol de tina instalados; alféizar de ventana listo",
-      "ru": "Напольная плитка уложена (без затирки); смонтированы HardieBoard, ниши, закладные под полотенцесушитель и мраморное обрамление ванны; изготовлен подоконник"
+      "en": "Completed plumbing rough-in, fan duct, tub leak test, marble surround, floor tile, HardieBacker, and side-by-side niches",
+      "es": "Plomería en bruto, ducto, prueba de tina, cubierta de mármol, piso, HardieBacker y nichos lado a lado listos",
+      "ru": "Черновая сантехника, воздуховод, тест ванны, мраморный борт, плитка пола, HardieBacker и обе ниши готовы"
     },
     {
       "done": false,
-      "en": "Replace bathroom window and casing (zero tile in casing area) before wall tile; finish rough-in electrical boxes and separate toilet drop",
-      "es": "Reemplazar ventana y marco del baño (cero azulejo en el área del marco) antes del azulejo; terminar cajas eléctricas y bajada separada al inodoro",
-      "ru": "Заменить окно и наличник в ванной (без плитки в зоне оконного наличника) до укладки настенной плитки; завершить подрозетники и отдельный спуск кабеля к унитазу"
+      "en": "Return oversized 20\"×32\" cabinet, verify 10\" flange and 5 tile boxes, and photograph 3 blue-tape layout checks",
+      "es": "Devolver botiquín 20\"×32\", verificar brida de 10\" y 5 cajas de azulejo, y fotografiar 3 trazos con cinta azul",
+      "ru": "Вернуть шкафчик 20\"×32\", проверить фланец 10\" и 5 коробок плитки, сфотографировать 3 разметки синим скотчем"
     },
     {
       "done": false,
-      "en": "Check toilet flange, grout floor (Warm Gray), and set American Olean Ice White 0025 wall tile (on hold until Alex returns)",
-      "es": "Revisar brida del inodoro, emboquillar piso (Warm Gray) y colocar azulejo American Olean Ice White 0025 (en pausa hasta regreso de Alex)",
-      "ru": "Проверить фланец унитаза, затереть пол (Warm Gray) и уложить настенную плитку American Olean Ice White 0025 (на паузе до возвращения Алекса)"
+      "en": "Frame 28\" outward hallway door, replace frosted window with solid pine 1×6 casing, and rough all 7 #13 boxes",
+      "es": "Enmarcar puerta 28\" al pasillo, cambiar ventana con contramarco de pino sólido 1×6 e instalar las 7 cajas #13",
+      "ru": "Собрать проём двери 28\" наружу, заменить окно с сосновым наличником 1×6 и установить все 7 коробок линии #13"
     },
     {
       "done": false,
-      "en": "Attic junction box, close ceiling, prime, paint, and hang outward-swing 28\" hallway door (pocket door retired)",
-      "es": "Caja de conexiones en el ático, cerrar techo, sellar, pintar y colgar puerta abatible de 28\" hacia el pasillo (corrediza retirada)",
-      "ru": "Расключить чердачную коробку, зашить потолок, загрунтовать, покрасить и навесить распашную дверь 28\" наружу в коридор (кассетная дверь отменена)"
+      "en": "Grout 12×24 floor Warm Gray, set 18 bullnose base pieces, and lay AO 0025 3×6 wall tile & niches (Ervin & Joel Tue Dec 1)",
+      "es": "Emboquillar piso Warm Gray, colocar 18 zoclos e instalar azulejo AO 0025 3×6 y nichos (Ervin y Joel mar 1 dic)",
+      "ru": "Затереть пол Warm Gray, поставить 18 плинтусов и уложить плитку AO 0025 3×6 и ниши (Эрвин и Джоэл со вт 1 дек.)"
     },
     {
       "done": false,
-      "en": "Return oversized medicine cabinet; install sink, toilet, bronze trim, glass, replacement cabinet and lights",
-      "es": "Devolver botiquín grande; instalar lavabo, inodoro, accesorios de bronce, vidrio, botiquín de reemplazo y luces",
-      "ru": "Сдать крупногабаритный зеркальный шкафчик; установить раковину, унитаз, бронзовую фурнитуру, стеклянную шторку, новый шкафчик и светильники"
+      "en": "Hang 1/2\" Mold Guard drywall, prime all saw cuts twice, and install 18-stick 43\" 3-bay wainscot on 1/8\" shims",
+      "es": "Colocar tablaroca Mold Guard 1/2\", dar 2 manos de primer en cortes y armar lambrín 43\" de 18 tiras sobre calzas 1/8\"",
+      "ru": "Зашить влагостойкий ГКЛ 1/2\", дважды загрунтовать спилы и смонтировать панели 43\" из 18 реек на клиньях 1/8\""
+    },
+    {
+      "done": false,
+      "en": "Set 10\" toilet, pedestal sink, Arcadia trim, 34\" glass screen, surface cabinet B19, B20 sconces, and test LINE GFCIs",
+      "es": "Instalar WC 10\", lavabo pedestal, maneral Arcadia, mampara 34\", botiquín B19, apliques B20 y probar GFCIs LINE",
+      "ru": "Установить унитаз 10\", раковину, смеситель Arcadia, шторку 34\", шкафчик B19, бра B20 и протестировать УЗО LINE"
     }
   ]
 }

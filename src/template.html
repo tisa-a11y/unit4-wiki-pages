@@ -2612,7 +2612,7 @@ nav.rail a[aria-current="page"]::before {
     <div class="brand"><a class="homelink" href="#home">Unit 4 Wiki</a><small>1231 11th Ave · Remodel</small></div>
   </nav>
   <main>
-    <div class="bar"><button type="button" class="small" id="backBtn" hidden>← Back</button><div class="langbtn u4-lang-seg" id="langBtn" role="radiogroup" aria-label="Language" data-lang="en"><span class="u4-lang-thumb" aria-hidden="true"></span><button type="button" class="u4-lang-opt" role="radio" data-lang="en" aria-checked="true" tabindex="0" aria-label="English (EN)">EN</button><button type="button" class="u4-lang-opt" role="radio" data-lang="es" aria-checked="false" tabindex="-1" aria-label="Español (ES)">ES</button><button type="button" class="u4-lang-opt" role="radio" data-lang="ru" aria-checked="false" tabindex="-1" aria-label="Русский (RU)">RU</button></div><button type="button" class="small themebtn u4-seg-switch" id="themeBtn" role="switch" aria-checked="false" aria-label="Switch to dark mode"><span class="u4-seg-thumb" aria-hidden="true"></span><span class="u4-seg-opt is-a"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></span><span class="u4-seg-opt is-b"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.4 5.4 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z"/></svg></span></button><span class="chip" id="status"><span class="dot"></span><span id="statusText">Saved copy · Nov 19, 2026</span></span><button class="small" id="refresh" hidden>Load latest from Drive</button><span class="u4-build-stamp" id="u4BuildStamp" title="Live build version">Build 2026-11-19 · r3f-usability</span><span id="path"></span></div>
+    <div class="bar"><button type="button" class="small" id="backBtn" hidden>← Back</button><div class="langbtn u4-lang-seg" id="langBtn" role="radiogroup" aria-label="Language" data-lang="en"><span class="u4-lang-thumb" aria-hidden="true"></span><button type="button" class="u4-lang-opt" role="radio" data-lang="en" aria-checked="true" tabindex="0" aria-label="English (EN)">EN</button><button type="button" class="u4-lang-opt" role="radio" data-lang="es" aria-checked="false" tabindex="-1" aria-label="Español (ES)">ES</button><button type="button" class="u4-lang-opt" role="radio" data-lang="ru" aria-checked="false" tabindex="-1" aria-label="Русский (RU)">RU</button></div><button type="button" class="small themebtn u4-seg-switch" id="themeBtn" role="switch" aria-checked="false" aria-label="Switch to dark mode"><span class="u4-seg-thumb" aria-hidden="true"></span><span class="u4-seg-opt is-a"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></span><span class="u4-seg-opt is-b"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.4 5.4 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z"/></svg></span></button><span class="chip" id="status"><span class="dot"></span><span id="statusText">Saved copy · Nov 29, 2026</span></span><button class="small" id="refresh" hidden>Load latest from Drive</button><span class="u4-build-stamp" id="u4BuildStamp" title="Live build version">Build 2026-11-29 · r9-elec-bath-r4</span><span id="path"></span></div>
     <article id="doc"></article>
     <section class="field u4-simple-field" id="field" hidden>
       <h2 id="u4FieldHeading">Field note</h2>
@@ -2661,6 +2661,7 @@ nav.rail a[aria-current="page"]::before {
       </form>
       <div class="reports" id="repList"></div>
     </section>
+    <div id="u4DetailsHost"></div>
   </main>
 </div>
 
@@ -2670,7 +2671,7 @@ nav.rail a[aria-current="page"]::before {
 const U4_HTML = @@U4:HTML@@;
 const PAGES = @@U4:PAGES@@;
 const HOURS = @@U4:JSON:data/labor-hours.json@@;
-const SNAP = "Nov 19, 2026";
+const SNAP = "Nov 29, 2026";
 const live = {};
 let mcp = null, current = null, unwatch = null;
 function normU4Lang(raw){
@@ -4998,19 +4999,20 @@ function crewRoom(p, srcMd){
       + '<span class="u4-crumb-sep" aria-hidden="true">›</span>'
       + '<span class="u4-crumb-cur">'+label+'</span>'
       + '</nav>'
-      + leadPictureBlock(p.key)
       + '<h1>'+label+'</h1>';
   } else {
-    h += leadPictureBlock(p.key) + '<h1>'+label+'</h1>';
+    h += '<h1>'+label+'</h1>';
   }
   h += roomSubnavBar(p);
 
   if (p.key==="hvac") {
     h += U4_HTML[ru ? "pages/hvac/block-1.ru.html" : (es ? "pages/hvac/block-1.es.html" : "pages/hvac/block-1.en.html")];
+    h += leadPictureBlock(p.key);
   } else {
     if (concept) {
       h += '<p class="u4-room-summary" id="sec-concept">'+render(concept.body.join("\n").trim()).replace(/^<p>|<\/p>\s*$/g, "")+'</p>';
     }
+    h += leadPictureBlock(p.key);
     h += keyFactsBlock(p.key);
   }
 
@@ -5566,6 +5568,8 @@ function show(key){
     return;
   }
   closePlanShell();
+  var __topDetHost = document.getElementById("u4DetailsHost");
+  if (__topDetHost) __topDetHost.innerHTML = "";
   const __pk = packetByKey(key);
   if (__pk){
     const __planUrl = packetHostedPlanUrl(__pk);
@@ -5704,7 +5708,17 @@ function show(key){
   if (p.key!=="home" && !isCrew) body += `<div class="src">${LANG==="ru"?"Исходный файл:":(LANG==="es"?"Archivo fuente:":"Source file:")} ${p.path}</div>`;
   document.body.classList.toggle("is-home", p.key==="home");
   document.body.classList.toggle("is-crew", isCrew);
+  var __detHost = document.getElementById("u4DetailsHost");
+  if (__detHost) __detHost.innerHTML = "";
   document.getElementById("doc").innerHTML = body;
+  if (isCrew && __detHost) {
+    var __secDet = document.getElementById("sec-details");
+    var __footPlan = document.querySelector("#doc .u4-room-foot-plan");
+    if (__secDet) __detHost.appendChild(__secDet);
+    if (__footPlan) __detHost.appendChild(__footPlan);
+    enhanceInteractiveLinks(__detHost);
+    enhanceZoomableInlineContent(__detHost);
+  }
   enhanceInteractiveLinks(document.getElementById("doc"));
   enhanceZoomableInlineContent(document.getElementById("doc"));
   stampDocPinAnchors();
@@ -10619,7 +10633,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
           pushLiveContextIfChanged();
         }
       } else if (typ === "u4:sync-pref") {
-        if ((d.lang === "en" || d.lang === "es") && d.lang !== currentUiLang() && typeof setLang === "function") {
+        if ((d.lang === "en" || d.lang === "es" || d.lang === "ru") && d.lang !== currentUiLang() && typeof setLang === "function") {
           setLang(d.lang);
         }
         if ((d.theme === "light" || d.theme === "dark") && d.theme !== currentWikiTheme() && typeof setTheme === "function") {

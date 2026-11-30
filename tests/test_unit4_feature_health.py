@@ -9,6 +9,7 @@ Run full live health verification (GitHub Pages + :8791 + :8444 + SMB/Beads):
 
 from __future__ import annotations
 
+import ast
 import json
 import os
 import re
@@ -34,6 +35,7 @@ REQUIRED_PLANS = [
     "kitchen-west-ks4",
     "kitchen-floor-plan",
     "kitchen-electrical",
+    "whole-unit-electrical",
     "attic-hatch",
     "hvac-layout",
     "murphy-door",
@@ -56,9 +58,27 @@ ALLOWLISTED_8444_PLANS = [
     "laundry",
 ]
 
+EXPECTED_8444_SCHEMA_KEYS = {
+    "room",
+    "roomKey",
+    "plan_id",
+    "planId",
+    "schema_version",
+    "schema",
+    "base_rev",
+    "rev",
+    "revision",
+    "roomWidthIn",
+    "walls",
+    "devices",
+    "meta",
+    "seed",
+    "data",
+}
+
 
 def _http_fetch(url, method="GET", headers=None, data=None, timeout=12):
-    hdrs = {"User-Agent": "unit4-feature-health/2.0"}
+    hdrs = {"User-Agent": "unit4-feature-health/2.1"}
     if headers:
         hdrs.update(headers)
     req = urllib.request.Request(url, data=data, method=method, headers=hdrs)
@@ -67,8 +87,22 @@ def _http_fetch(url, method="GET", headers=None, data=None, timeout=12):
         return resp.status, {k.lower(): v for k, v in resp.headers.items()}, resp.read()
 
 
+def _collect_repo_test_methods() -> set[str]:
+    found: set[str] = set()
+    for py_path in sorted((REPO_ROOT / "tests").glob("test_unit4_*.py")):
+        tree = ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
+        mod_name = py_path.name
+        for node in tree.body:
+            if isinstance(node, ast.ClassDef):
+                for item in node.body:
+                    if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)) and item.name.startswith("test_"):
+                        found.add(f"{mod_name}::{item.name}")
+                        found.add(f"{mod_name}::{node.name}.{item.name}")
+    return found
+
+
 class OfflineRepoContractTests(unittest.TestCase):
-    """Offline Frontend <-> Backend contract & zero-leak tests (stdlib-only, CI-safe)."""
+    """Offline Frontend <-> Backend contract & zero-leak tests (8 tests, stdlib-only, CI-safe)."""
 
     def test_build_check_up_to_date(self):
         r1 = subprocess.run(
@@ -85,6 +119,7 @@ class OfflineRepoContractTests(unittest.TestCase):
         for token in (
             'id="rail"',
             'id="u4PlanShell"',
+            'id="u4PlanFrame"',
             "u4_lang",
             "u4_theme",
             "genieIn",
@@ -93,6 +128,7 @@ class OfflineRepoContractTests(unittest.TestCase):
             "u4VoiceMinBar",
             "u4VoiceChatDialog",
             "u4CameraModal",
+            'd.lang === "ru"',
         ):
             self.assertIn(token, tpl, msg=f"Missing required shell contract token {token!r} in src/template.html")
 
@@ -110,7 +146,7 @@ class OfflineRepoContractTests(unittest.TestCase):
             self.assertTrue(p.is_file(), msg=f"Missing shared vendor asset: {rel}")
             self.assertGreater(p.stat().st_size, 200, msg=f"Unexpectedly empty vendor asset: {rel}")
 
-    def test_all_8_interactive_plans_exist_and_zero_currency_leaks(self):
+    def test_all_interactive_plans_exist_and_zero_currency_leaks(self):
         for plan_id in REQUIRED_PLANS:
             idx = REPO_ROOT / "plans" / plan_id / "index.html"
             self.assertTrue(idx.is_file(), msg=f"Missing interactive plan entrypoint: {idx}")
@@ -142,11 +178,8 @@ class OfflineRepoContractTests(unittest.TestCase):
                 continue
             for field in ("docEn", "docEs", "pdfEn", "pdfEs"):
                 val = entry.get(field)
-                if not isinstance(val, str) or not val.strip():
+                if not isinstance(val, str) or not val.strip() or val.startswith("http"):
                     continue
-                if val.startswith("http"):
-                    continue
-                # Strip query string for local ./plans/... HTML routes
                 clean_path = val.split("?", 1)[0].lstrip("./")
                 if clean_path.endswith(".html"):
                     target = REPO_ROOT / clean_path
@@ -170,7 +203,6 @@ class OfflineRepoContractTests(unittest.TestCase):
         self.assertGreaterEqual(checked_html, 2, msg=f"Expected >=2 interactive HTML routes verified, got {checked_html}")
         self.assertEqual(missing, [], msg="Missing local packet targets:\n" + "\n".join(missing))
 
-        # Explicitly verify latest Bathroom Rev R3 and Electrical Master Rev R9 PDFs
         for rel in (
             "wiki-pdfs/bathroom-wall-trim-plan-r3-en.pdf",
             "wiki-pdfs/bathroom-wall-trim-plan-r3-es.pdf",
@@ -205,7 +237,7 @@ class OfflineRepoContractTests(unittest.TestCase):
                 offenders.append(str(p.relative_to(REPO_ROOT)))
         self.assertEqual(offenders, [], msg=f"Retired 'D04' label found in repo files: {offenders}")
 
-    def test_canonical_docs_and_changelog_present_and_clean(self):
+    def test_canonical_docs_changelog_and_cited_test_ids_exist(self):
         for rel in (
             "CHANGELOG.md",
             "docs/PRODUCT-FEATURES-AND-CONTRACTS.md",
@@ -218,10 +250,22 @@ class OfflineRepoContractTests(unittest.TestCase):
             self.assertGreater(len(txt), 1000, msg=f"Doc unexpectedly short: {rel}")
             self.assertIsNone(CURRENCY_PRICE_RE.search(txt), msg=f"Currency ($) leak in {rel}")
 
+        # Enforce 1:1 truth between docs/PRODUCT-FEATURES-AND-CONTRACTS.md and real runnable repo test IDs
+        matrix_txt = (REPO_ROOT / "docs" / "PRODUCT-FEATURES-AND-CONTRACTS.md").read_text(encoding="utf-8")
+        cited = set(re.findall(r"(test_unit4_[a-z0-9_]+\.py::[A-Za-z0-9_.]+)", matrix_txt))
+        self.assertGreaterEqual(len(cited), 6, msg="Expected >=6 explicit repo test IDs in PRODUCT-FEATURES-AND-CONTRACTS.md")
+        real_tests = _collect_repo_test_methods()
+        nonexistent = sorted(cited - real_tests)
+        self.assertEqual(
+            nonexistent,
+            [],
+            msg=f"PRODUCT-FEATURES-AND-CONTRACTS.md cites nonexistent repo test IDs: {nonexistent}",
+        )
+
 
 @unittest.skipUnless(os.environ.get("UNIT4_LIVE_HEALTH") == "1", "Set UNIT4_LIVE_HEALTH=1 to run live endpoint health checks")
 class LiveServiceHealthTests(unittest.TestCase):
-    """Live HTTP contract verification of GitHub Pages, :8791 Live AI/Gallery, and :8444 Plan Edits."""
+    """Live HTTP contract verification of GitHub Pages, :8791 Live AI/Gallery, and :8444 Plan Edits (4 tests)."""
 
     def test_github_pages_core_and_master_pdfs(self):
         for path, ctype in (
@@ -237,7 +281,7 @@ class LiveServiceHealthTests(unittest.TestCase):
             self.assertIn(ctype, headers.get("content-type", "").lower(), msg=f"{path} wrong Content-Type")
             self.assertGreater(len(body), 1000, msg=f"{path} unexpectedly tiny ({len(body)} B)")
 
-    def test_live_8791_health_voice_knowledge_and_gallery(self):
+    def test_live_8791_health_voice_knowledge_and_2bucket_gallery(self):
         status, headers, body = _http_fetch(f"{LIVE_8791_BASE}/api/unit4/health")
         self.assertEqual(status, 200)
         h = json.loads(body.decode("utf-8"))
@@ -255,8 +299,9 @@ class LiveServiceHealthTests(unittest.TestCase):
         )
         self.assertIn(opt_status, (200, 204), msg=f":8791 OPTIONS preflight returned {opt_status}")
         self.assertEqual(opt_headers.get("access-control-allow-private-network"), "true")
+        self.assertEqual(opt_headers.get("access-control-allow-origin"), "https://tisa-a11y.github.io")
 
-        # Voice token contract check (enforces Origin: https://tisa-a11y.github.io + 18 tools)
+        # Voice token contract check (enforces Origin + 18 tools)
         v_status, _, v_body = _http_fetch(
             f"{LIVE_8791_BASE}/api/unit4/voice-token",
             method="POST",
@@ -279,18 +324,27 @@ class LiveServiceHealthTests(unittest.TestCase):
         self.assertIs(kdata.get("ok"), True)
         self.assertGreaterEqual(kdata.get("totalMatched", 0), 1, msg="Knowledge query 'Bathroom' returned 0 matches")
 
-        # Bathroom dual gallery live check + G-1 attic room alias
+        # Strict 2-Bucket Visual Taxonomy Check on Bathroom Gallery (renders=Mockups/Designs vs references=Real Site Photos)
         g_status, _, g_body = _http_fetch(f"{LIVE_8791_BASE}/api/unit4/gallery?room=bathroom")
         self.assertEqual(g_status, 200)
         g = json.loads(g_body.decode("utf-8"))
-        self.assertGreaterEqual(len(g.get("renders", [])), 4, msg="Bathroom renders gallery missing Rev R3 images")
-        self.assertGreaterEqual(len(g.get("references", [])), 5, msg="Bathroom references gallery incomplete")
+        renders = g.get("renders", [])
+        references = g.get("references", [])
+        self.assertGreaterEqual(len(renders), 5, msg="Bathroom renders gallery missing active Rev R3/R4 mockups/diagrams")
+        self.assertGreaterEqual(len(references), 5, msg="Bathroom references gallery missing real Unit 4 site photos")
+        for r_item in renders:
+            fname = str(r_item.get("filename", ""))
+            self.assertNotIn("IMG_54", fname, msg=f"Raw camera site photo misplaced in renders[]: {fname}")
+            self.assertNotIn("43in-beaded-wa", fname, msg=f"Superseded PVC render still active in renders[]: {fname}")
+        for ref_item in references:
+            fname = str(ref_item.get("filename", ""))
+            self.assertNotIn("RevR3-Locked-3Bay", fname, msg=f"AI design render misplaced in site references[]: {fname}")
+            self.assertNotIn("RevR4-", fname, msg=f"AI shop diagram misplaced in site references[]: {fname}")
 
         a_status, _, a_body = _http_fetch(f"{LIVE_8791_BASE}/api/unit4/gallery?room=attic")
         self.assertEqual(a_status, 200, msg="G-1 attic gallery alias failed")
         self.assertIs(json.loads(a_body.decode("utf-8")).get("ok"), True)
 
-        # G-3 ?q= alias, GET /product-lookup, and /intake/health
         q_status, _, q_body = _http_fetch(f"{LIVE_8791_BASE}/api/unit4/knowledge?q=wainscot")
         self.assertEqual(q_status, 200)
         self.assertGreaterEqual(json.loads(q_body.decode("utf-8")).get("totalMatched", 0), 1)
@@ -303,41 +357,90 @@ class LiveServiceHealthTests(unittest.TestCase):
         self.assertEqual(i_status, 200)
         self.assertIs(json.loads(i_body.decode("utf-8")).get("ok"), True)
 
-    def test_live_8444_all_12_plans_strict_seed_ready_and_payloads(self):
+    def test_live_8444_all_12_plans_strict_seed_ready_schema_and_pna(self):
+        # Verify Chrome 142+ CORS / PNA preflight on :8444
+        opt_status, opt_headers, _ = _http_fetch(
+            f"{LIVE_8444_BASE}/api/unit4/plans/health",
+            method="OPTIONS",
+            headers={
+                "Origin": "https://tisa-a11y.github.io",
+                "Access-Control-Request-Method": "GET",
+                "Access-Control-Request-Private-Network": "true",
+            },
+        )
+        self.assertIn(opt_status, (200, 204), msg=f":8444 OPTIONS preflight returned {opt_status}")
+        self.assertEqual(opt_headers.get("access-control-allow-private-network"), "true")
+        self.assertEqual(opt_headers.get("access-control-allow-origin"), "https://tisa-a11y.github.io")
+
         failures = []
         for pid in ALLOWLISTED_8444_PLANS:
             try:
-                status, headers, body = _http_fetch(f"{LIVE_8444_BASE}/api/unit4/plans/{pid}/health")
+                status, headers, body = _http_fetch(
+                    f"{LIVE_8444_BASE}/api/unit4/plans/{pid}/health",
+                    headers={"Origin": "https://tisa-a11y.github.io"},
+                )
                 data = json.loads(body.decode("utf-8"))
                 if status != 200 or data.get("ok") is not True or data.get("seed_ready") is not True:
                     failures.append(f"{pid}/health: status={status} body={data}")
                     continue
-                p_status, _, p_body = _http_fetch(f"{LIVE_8444_BASE}/api/unit4/plans/{pid}")
+                if headers.get("access-control-allow-origin") != "https://tisa-a11y.github.io":
+                    failures.append(f"{pid}/health missing CORS Allow-Origin header: {headers}")
+                p_status, p_headers, p_body = _http_fetch(
+                    f"{LIVE_8444_BASE}/api/unit4/plans/{pid}",
+                    headers={"Origin": "https://tisa-a11y.github.io"},
+                )
                 p_txt = p_body.decode("utf-8")
                 if CURRENCY_PRICE_RE.search(p_txt):
                     failures.append(f"{pid}: currency leak ($) in payload")
                 p_data = json.loads(p_txt)
-                if p_status != 200 or not isinstance(p_data, dict):
-                    failures.append(f"{pid}: payload status={p_status}")
+                if p_status != 200 or not isinstance(p_data, dict) or len(p_data) < 2:
+                    failures.append(f"{pid}: empty/invalid payload status={p_status} keys={list(p_data) if isinstance(p_data, dict) else type(p_data)}")
+                    continue
+                if not (set(p_data.keys()) & EXPECTED_8444_SCHEMA_KEYS):
+                    failures.append(f"{pid}: payload missing expected schema keys: {list(p_data.keys())}")
             except Exception as exc:
                 failures.append(f"{pid}: {exc}")
         self.assertEqual(failures, [], msg="8444 plan health/payload failures:\n" + "\n".join(failures))
 
-    def test_voice_tools_18_wire_parity_between_server_and_client(self):
+    def test_voice_tools_18_unique_wire_parity_between_server_token_and_client(self):
         status, _, body = _http_fetch(f"{LIVE_8791_BASE}/api/unit4/health")
         self.assertEqual(status, 200)
         h = json.loads(body.decode("utf-8"))
         voice_tools = h.get("voiceTools") or []
-        self.assertGreaterEqual(len(voice_tools), 18, msg=f"Expected >=18 voiceTools, got {len(voice_tools)}")
+        unique_tools = set(voice_tools)
+        self.assertEqual(len(voice_tools), len(unique_tools), msg=f"Duplicate voiceTools in /health: {voice_tools}")
+        self.assertGreaterEqual(len(unique_tools), 18, msg=f"Expected >=18 unique voiceTools, got {len(unique_tools)}")
+
+        # Compare /health.voiceTools against live POST /voice-token setup.tools declarations
+        v_status, _, v_body = _http_fetch(
+            f"{LIVE_8791_BASE}/api/unit4/voice-token",
+            method="POST",
+            headers={"Content-Type": "application/json", "Origin": "https://tisa-a11y.github.io"},
+            data=json.dumps({"uiLanguage": "en", "room": "bathroom"}).encode("utf-8"),
+        )
+        self.assertEqual(v_status, 200)
+        vdata = json.loads(v_body.decode("utf-8"))
+        decls = (((vdata.get("setup") or {}).get("tools") or [{}])[0]).get("functionDeclarations") or []
+        token_tool_names = {d.get("name") for d in decls if isinstance(d, dict) and d.get("name")}
+        self.assertEqual(unique_tools, token_tool_names, msg=f"/health vs /voice-token tool mismatch: {unique_tools ^ token_tool_names}")
+
+        # Verify every declared tool name appears as an explicit string/property dispatch key in client JS
         widget_js = (REPO_ROOT / "plans" / "vendor" / "u4-live-ai-widget.js").read_text(encoding="utf-8")
         tpl_html = (REPO_ROOT / "src" / "template.html").read_text(encoding="utf-8")
-        missing = [t for t in voice_tools if (t not in widget_js and t not in tpl_html)]
-        self.assertEqual(missing, [], msg=f"Server voiceTools missing client handlers: {missing}")
+        combined = widget_js + "\n" + tpl_html
+        missing = []
+        for tool_name in sorted(unique_tools):
+            dispatch_pat = re.compile(
+                rf"""(?:case\s+['"]{re.escape(tool_name)}['"]|['"]?{re.escape(tool_name)}['"]?\s*:|===\s*['"]{re.escape(tool_name)}['"])"""
+            )
+            if not dispatch_pat.search(combined):
+                missing.append(tool_name)
+        self.assertEqual(missing, [], msg=f"Server voiceTools missing client dispatch handlers: {missing}")
 
 
 @unittest.skipUnless(os.environ.get("UNIT4_SMB_CHECK") == "1", "Set UNIT4_SMB_CHECK=1 to run local SMB & Beads governance checks")
 class LocalGovernanceHealthTests(unittest.TestCase):
-    """Verify SMB living docs, hardened agent profiles, zero-D04 lock, and live Beads CLI health."""
+    """Verify SMB living docs, hardened agent profiles, zero-D04 lock, and live Beads CLI health (3 tests)."""
 
     def test_canonical_smb_docs_and_live_beads_cli(self):
         for rel in (

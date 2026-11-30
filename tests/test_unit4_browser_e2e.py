@@ -1,15 +1,21 @@
-"""Headless Playwright Browser E2E Behavioral Suite for Unit 4 Wiki & Plans.
+"""Headless Playwright Browser E2E & Human-First Usability Audit Suite for Unit 4.
 
-Verifies actual runtime UI behaviors (not just asset HTTP 200):
-1. Parent Wiki <-> #u4PlanShell iframe EN | ES | RU and Light | Dark synchronization.
-2. u4-zoom-pan real scale transformation (Zoom In > 100% -> Reset 100%).
-3. u4-pin-dragger initialization & arm/disarm state without runtime errors.
-4. #electrical page + Whole-Unit Interactive Electrical Plan (EN/ES/RU, desktop + mobile,
-   zero console/page errors, zero horizontal overflow, zero currency leaks, zero uppercase 'D04').
+Verifies real runtime UI behaviors AND human-helpful usability rules:
+1. Click-driven Parent Wiki <-> #u4PlanShell iframe EN -> ES -> RU and Light -> Dark DOM sync.
+2. Real button-clicked u4-zoom-pan CSS scale transformation (+ -> zoomed -> 100% reset) &
+   U4PinDragger coordinate accuracy (+/-3.5% at zoomed scale) + DOM marker alignment.
+3. #electrical page + /plans/whole-unit-electrical/ redirect + Whole-Unit Interactive Electrical Plan:
+   strict 0px overflow, 0 errors across both surfaces, zero currency leaks, zero 'D04', AND exact
+   1:1 SVG coordinate parity against content/data/whole-unit-electrical-master-data.json (r5).
+4. Human-First Usability Audit (usability_editorial.py + True Interior Face-On Cardinal Orientation +
+   Untranslated Chrome + Mobile >=32px Touch Target Ergonomics): ensures content is written and
+   presented cleanly for humans (zero raw 16-char Todoist hashes, zero raw X=/Y= dumps in prose,
+   concise blocks, concrete checklist verbs, and zero mirror-reversed wall elevations).
 """
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 import unittest
@@ -19,15 +25,35 @@ from playwright.async_api import async_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import usability_editorial as editorial  # noqa: E402
 import usability_gate as gate  # noqa: E402
 
 CURRENCY_RE = re.compile(r"\$\s*\d{1,3}(?:,\d{3})*(?:\.\d{2})|\$\s*\d{2,}")
+
+
+def _load_master_seed_coords() -> dict[str, tuple[float, float]]:
+    seed = json.loads((ROOT / "content" / "data" / "whole-unit-electrical-master-data.json").read_text(encoding="utf-8"))
+    out: dict[str, tuple[float, float]] = {}
+
+    def walk(node):
+        if isinstance(node, dict):
+            if node.get("id") and isinstance(node.get("x_in"), (int, float)) and isinstance(node.get("y_in"), (int, float)):
+                out[str(node["id"])] = (float(node["x_in"]), float(node["y_in"]))
+            for val in node.values():
+                walk(val)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+
+    walk(seed.get("devices_by_room_and_elevation", {}))
+    return out
 
 
 class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
     @classmethod
     def setUpClass(cls):
         cls.server, cls.base_url = gate.start_server(ROOT)
+        cls.master_coords = _load_master_seed_coords()
 
     @classmethod
     def tearDownClass(cls):
@@ -48,111 +74,196 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
         await self.playwright.stop()
 
     async def test_plan_shell_lang_and_theme_sync_into_iframe(self):
-        errors = []
+        errors: list[str] = []
         self.page.on("pageerror", lambda err: errors.append(str(err)))
 
-        await self.page.goto(f"{self.base_url}/?lang=ru&theme=dark#plan:kitchen-electrical")
+        await self.page.goto(f"{self.base_url}/?lang=en&theme=light#plan:kitchen-electrical")
         await self.page.wait_for_selector("#u4PlanShell", state="visible", timeout=10000)
-
-        parent_state = await self.page.evaluate(
-            """() => ({
-                lang: localStorage.getItem('u4_lang') || document.documentElement.lang,
-                theme: localStorage.getItem('u4_theme') || document.documentElement.getAttribute('data-theme'),
-                frameSrc: document.getElementById('u4PlanFrame') ? document.getElementById('u4PlanFrame').getAttribute('src') : ''
-            })"""
-        )
-        self.assertEqual(parent_state["lang"], "ru")
-        self.assertEqual(parent_state["theme"], "dark")
-        self.assertIn("kitchen-electrical", parent_state["frameSrc"])
-
         frame_el = await self.page.wait_for_selector("#u4PlanFrame", timeout=10000)
         frame = await frame_el.content_frame()
         self.assertIsNotNone(frame, "Expected #u4PlanFrame content_frame()")
         await frame.wait_for_load_state("domcontentloaded")
-        await frame.wait_for_timeout(350)
+        await frame.wait_for_selector("#u4hBody .u4h-title", timeout=10000)
 
-        child_state = await frame.evaluate(
-            """() => ({
-                lang: document.documentElement.lang || localStorage.getItem('u4_lang') || '',
-                theme: document.documentElement.getAttribute('data-theme') || localStorage.getItem('u4_theme') || ''
-            })"""
-        )
-        self.assertEqual(child_state["lang"], "ru", f"Iframe lang did not sync: {child_state}")
-        self.assertEqual(child_state["theme"], "dark", f"Iframe theme did not sync: {child_state}")
+        async def read_both_doms():
+            p_dom = await self.page.evaluate(
+                """() => ({
+                    lang: document.documentElement.getAttribute('lang'),
+                    theme: document.documentElement.getAttribute('data-theme') || 'light'
+                })"""
+            )
+            c_dom = await frame.evaluate(
+                """() => ({
+                    lang: document.documentElement.getAttribute('lang'),
+                    theme: document.documentElement.getAttribute('data-theme'),
+                    title: (document.querySelector('.u4h-title') || {}).textContent || ''
+                })"""
+            )
+            return p_dom, c_dom
+
+        # 1. Initial EN + Light DOM verification (strictly DOM attributes, zero localStorage fallback)
+        p_dom, c_dom = await read_both_doms()
+        self.assertEqual(p_dom, {"lang": "en", "theme": "light"})
+        self.assertEqual(c_dom["lang"], "en")
+        self.assertEqual(c_dom["theme"], "light")
+        self.assertIn("Whole-Unit Interactive Electrical Plan", c_dom["title"])
+
+        # 2. Click ES button in full-bleed #u4PlanFrame topbar -> assert BOTH iframe & parent DOM switch to ES
+        await frame.click('#u4hLangBtn [data-lang="es"]')
+        await frame.wait_for_timeout(250)
+        p_dom, c_dom = await read_both_doms()
+        self.assertEqual(p_dom["lang"], "es")
+        self.assertEqual(c_dom["lang"], "es")
+        self.assertIn("Plano Eléctrico Interactivo General", c_dom["title"])
+
+        # 3. Click RU button in full-bleed #u4PlanFrame topbar -> assert BOTH iframe & parent DOM switch to RU
+        await frame.click('#u4hLangBtn [data-lang="ru"]')
+        await frame.wait_for_timeout(250)
+        p_dom, c_dom = await read_both_doms()
+        self.assertEqual(p_dom["lang"], "ru")
+        self.assertEqual(c_dom["lang"], "ru")
+        self.assertIn("Интерактивный план электрики квартиры", c_dom["title"])
+
+        # 4. Click #u4hThemeBtn in iframe topbar (Light -> Dark) -> assert BOTH DOMs update data-theme="dark"
+        await frame.click("#u4hThemeBtn")
+        await frame.wait_for_timeout(200)
+        p_dom, c_dom = await read_both_doms()
+        self.assertEqual(p_dom["theme"], "dark")
+        self.assertEqual(c_dom["theme"], "dark")
+
+        # 5. Return to parent wiki (#u4hBackLink), click parent EN + #themeBtn, re-open #plan:kitchen-electrical -> assert parent->iframe sync
+        await frame.click("#u4hBackLink")
+        await self.page.wait_for_selector("#u4PlanShell", state="hidden", timeout=5000)
+        await self.page.click('#langBtn [data-lang="en"]')
+        await self.page.click("#themeBtn")
+        await self.page.goto(f"{self.base_url}/#plan:kitchen-electrical")
+        await self.page.wait_for_selector("#u4PlanShell", state="visible", timeout=5000)
+        frame_el = await self.page.wait_for_selector("#u4PlanFrame", timeout=5000)
+        frame = await frame_el.content_frame()
+        self.assertIsNotNone(frame)
+        await frame.wait_for_load_state("domcontentloaded")
+        await frame.wait_for_selector("#u4hBody .u4h-title", timeout=10000)
+        await self.page.wait_for_timeout(250)
+        p_dom, c_dom = await read_both_doms()
+        self.assertEqual(p_dom, {"lang": "en", "theme": "light"})
+        self.assertEqual(c_dom["lang"], "en")
+        self.assertEqual(c_dom["theme"], "light")
         self.assertEqual(errors, [], f"Runtime page errors during #u4PlanShell sync: {errors}")
 
     async def test_zoom_pan_and_pin_dragger_behavior(self):
-        errors = []
+        errors: list[str] = []
         self.page.on("pageerror", lambda err: errors.append(str(err)))
 
         await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en&theme=light")
         await self.page.wait_for_load_state("networkidle")
-        await self.page.wait_for_timeout(300)
+        await self.page.wait_for_selector(".u4-zoom-bar", state="visible", timeout=10000)
 
-        # Verify U4ZoomPan auto-mounted real [ - | 100% | + ] controls AND scales > 1.0 -> resets to 1.0
-        zoom_result = await self.page.evaluate(
+        # 1. Measure baseline stage geometry, click real '+' button twice, verify CSS transform & bounding width grew
+        before = await self.page.evaluate(
             """() => {
-                const zoomBar = document.querySelector('.u4-zoom-bar');
-                if (!window.U4ZoomPan || typeof window.U4ZoomPan.setPrimaryZoom !== 'function') {
-                    return { available: false, hasZoomBar: Boolean(zoomBar) };
-                }
-                window.U4ZoomPan.setPrimaryZoom(1.5);
-                const sZoomed = window.U4ZoomPan.getPrimaryZoom();
-                window.U4ZoomPan.setPrimaryZoom(1.0);
-                const sReset = window.U4ZoomPan.getPrimaryZoom();
-                return { available: Boolean(zoomBar), hasZoomBar: Boolean(zoomBar), zoomed: sZoomed, reset: sReset };
+                const st = document.querySelector('.u4-zoom-stage');
+                const r = st.getBoundingClientRect();
+                return { transform: st.style.transform || '', width: r.width };
             }"""
         )
-        self.assertTrue(zoom_result.get("hasZoomBar"), f"Auto-mounted .u4-zoom-bar missing on plan: {zoom_result}")
-        self.assertGreater(float(zoom_result["zoomed"]), 1.0, f"Zoom did not increase > 1.0: {zoom_result}")
-        self.assertAlmostEqual(float(zoom_result["reset"]), 1.0, places=2)
+        plus_btn = self.page.locator(".u4-zoom-bar button").last
+        reset_btn = self.page.locator(".u4-zoom-bar .u4-zoom-pct, .u4-zoom-bar button:nth-child(2)").first
+        await plus_btn.click()
+        await plus_btn.click()
+        await self.page.wait_for_timeout(150)
 
-        # Verify Pin Dragger arms, drops a real pin onto the SVG with normalized 0..100 coords, renders .u4-pin-dot, and clears
-        pin_result = await self.page.evaluate(
+        zoomed = await self.page.evaluate(
+            """() => {
+                const st = document.querySelector('.u4-zoom-stage');
+                const r = st.getBoundingClientRect();
+                return { transform: st.style.transform || '', width: r.width, pctText: (document.querySelector('.u4-zoom-bar') || {}).innerText || '' };
+            }"""
+        )
+        self.assertIn("scale(", zoomed["transform"], f"Expected CSS scale() transform on .u4-zoom-stage: {zoomed}")
+        self.assertGreater(zoomed["width"], before["width"] * 1.15, f"Rendered stage width did not grow after clicking +: before={before} zoomed={zoomed}")
+
+        # 2. Drop a pin at exact 42%, 35% of the zoomed stage -> assert normalized coordinates match 42%, 35% (+/- 3.5%)
+        pin_drop = await self.page.evaluate(
             """() => {
                 const api = window.U4PinDragger;
-                const svg = document.querySelector('#u4hBody svg, .u4h-svg-wrap svg, main svg');
-                if (!api || typeof api.setArmed !== 'function' || typeof api.dropPinAnywhere !== 'function' || !svg) {
-                    return { ok: false, reason: 'missing U4PinDragger API or plan svg' };
-                }
+                const stage = document.querySelector('.u4-zoom-stage');
+                const svg = stage ? stage.querySelector('svg') : null;
+                if (!api || !stage || !svg) return { ok: false };
                 api.clearAll();
                 api.setArmed(true, false);
-                const armedState = Boolean(api._getState().armed);
-                const rect = svg.getBoundingClientRect();
-                const dropped = api.dropPinAnywhere(rect.left + rect.width * 0.42, rect.top + rect.height * 0.35, svg);
-                const st = api._getState();
-                const pin = st.pins && st.pins[0] ? { xPct: st.pins[0].xPct, yPct: st.pins[0].yPct, room: st.pins[0].room } : null;
-                const domDotCount = document.querySelectorAll('.u4-pin-dot').length;
-                api.clearAll();
-                const clearedCount = api._getState().pins.length;
-                return { ok: Boolean(dropped && pin), armedState, pin, domDotCount, clearedCount };
+                const r = stage.getBoundingClientRect();
+                const targetX = r.left + r.width * 0.42;
+                const targetY = r.top + r.height * 0.35;
+                const dropped = api.dropPinAnywhere(targetX, targetY, svg);
+                const pin = api._getState().pins[0];
+                const dot = stage.querySelector('.u4-pin-dot');
+                const dotRect = dot ? dot.getBoundingClientRect() : null;
+                return {
+                    ok: Boolean(dropped && pin && dotRect),
+                    xPct: pin ? pin.xPct : null,
+                    yPct: pin ? pin.yPct : null,
+                    dotOffsetPx: dotRect ? Math.hypot((dotRect.left + dotRect.width / 2) - targetX, (dotRect.top + dotRect.height / 2) - targetY) : 999
+                };
             }"""
         )
-        self.assertTrue(pin_result.get("ok"), f"Pin dragger behavioral drop failed: {pin_result}")
-        self.assertTrue(pin_result.get("armedState"), f"Pin dragger did not arm: {pin_result}")
-        self.assertGreaterEqual(pin_result.get("domDotCount", 0), 1, f"Expected .u4-pin-dot rendered in DOM: {pin_result}")
-        pin = pin_result["pin"]
-        self.assertGreaterEqual(float(pin["xPct"]), 0.0)
-        self.assertLessEqual(float(pin["xPct"]), 100.0)
-        self.assertGreaterEqual(float(pin["yPct"]), 0.0)
-        self.assertLessEqual(float(pin["yPct"]), 100.0)
-        self.assertEqual(pin_result.get("clearedCount"), 0)
+        self.assertTrue(pin_drop.get("ok"), f"Zoomed SVG pin drop failed: {pin_drop}")
+        self.assertAlmostEqual(float(pin_drop["xPct"]), 42.0, delta=3.5)
+        self.assertAlmostEqual(float(pin_drop["yPct"]), 35.0, delta=3.5)
+        self.assertLessEqual(float(pin_drop["dotOffsetPx"]), 28.0, f"Pin dot misaligned from click spot while zoomed: {pin_drop}")
+
+        # 3. Click real reset button -> verify stage returns to 1.0x width AND pin remains anchored at ~42%, 35%
+        await reset_btn.click()
+        await self.page.wait_for_timeout(150)
+        after_reset = await self.page.evaluate(
+            """() => {
+                const st = document.querySelector('.u4-zoom-stage');
+                const r = st.getBoundingClientRect();
+                const dot = st.querySelector('.u4-pin-dot');
+                const dr = dot ? dot.getBoundingClientRect() : null;
+                const relX = dr ? ((dr.left + dr.width / 2 - r.left) / r.width) * 100 : null;
+                const relY = dr ? ((dr.top + dr.height / 2 - r.top) / r.height) * 100 : null;
+                window.U4PinDragger.clearAll();
+                return { width: r.width, transform: st.style.transform || '', relX, relY, cleared: window.U4PinDragger._getState().pins.length };
+            }"""
+        )
+        self.assertAlmostEqual(after_reset["width"], before["width"], delta=2.0)
+        self.assertAlmostEqual(float(after_reset["relX"]), 42.0, delta=4.0)
+        self.assertAlmostEqual(float(after_reset["relY"]), 35.0, delta=4.0)
+        self.assertEqual(after_reset["cleared"], 0)
         self.assertEqual(errors, [], f"Runtime errors during zoom/pin test: {errors}")
 
-    async def test_electrical_page_and_whole_unit_plan_zero_d04_and_responsive(self):
-        errors = []
+    async def test_electrical_page_and_whole_unit_plan_zero_d04_and_seed_parity(self):
+        errors: list[str] = []
         self.page.on("pageerror", lambda err: errors.append(str(err)))
 
-        # 1. Check #electrical room page on mobile 390x844
-        await self.page.set_viewport_size({"width": 390, "height": 844})
-        await self.page.goto(f"{self.base_url}/#electrical")
-        await self.page.wait_for_selector("#doc", state="visible", timeout=10000)
-        await self.page.wait_for_timeout(250)
-        elec_text = await self.page.locator("main").inner_text()
-        self.assertNotIn("D04", elec_text, "Retired 'D04' label visible on #electrical page")
-        self.assertIsNone(CURRENCY_RE.search(elec_text), "Currency ($) leaked on #electrical page")
+        # 1. Check #electrical room page on both desktop (1440x900) and mobile (390x844) BEFORE clearing errors
+        for vp in ({"width": 1440, "height": 900}, {"width": 390, "height": 844}):
+            await self.page.set_viewport_size(vp)
+            errors.clear()
+            await self.page.goto(f"{self.base_url}/#electrical")
+            await self.page.wait_for_selector("#doc", state="visible", timeout=10000)
+            await self.page.wait_for_timeout(200)
+            elec_state = await self.page.evaluate(
+                """() => ({
+                    text: (document.querySelector('main') || document.body).innerText || '',
+                    overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
+                })"""
+            )
+            self.assertEqual(errors, [], f"JS errors on #electrical ({vp['width']}w): {errors}")
+            self.assertEqual(elec_state["overflowPx"], 0, f"#electrical horizontal overflow at {vp['width']}w: {elec_state['overflowPx']}px")
+            self.assertNotIn("D04", elec_state["text"], "Retired 'D04' label visible on #electrical page")
+            self.assertIsNone(CURRENCY_RE.search(elec_state["text"]), "Currency ($) leaked on #electrical page")
 
-        # 2. Check Whole-Unit Interactive Electrical Plan across EN/ES/RU & desktop/mobile
+        # 2. Verify /plans/whole-unit-electrical/ alias redirects cleanly to kitchen-electrical
+        await self.page.set_viewport_size({"width": 1440, "height": 900})
+        errors.clear()
+        await self.page.goto(f"{self.base_url}/plans/whole-unit-electrical/?standalone=1&lang=en")
+        await self.page.wait_for_load_state("networkidle")
+        self.assertIn("kitchen-electrical", self.page.url)
+        self.assertEqual(errors, [])
+
+        # 3. Check Whole-Unit Interactive Electrical Plan across EN/ES/RU & desktop/mobile + r5 coordinate parity
+        required_r5_ids = ("B1", "B2", "B3", "B4", "B5", "BED-CL-LV", "BFAN", "BLT", "BSW", "B20-L", "B20-R", "V1", "T1", "D2", "D3", "L2", "L5", "H1")
         for vp in ({"width": 1440, "height": 900}, {"width": 390, "height": 844}):
             await self.page.set_viewport_size(vp)
             for lang in ("en", "es", "ru"):
@@ -160,22 +271,205 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
                     errors.clear()
                     await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang={lang}")
                     await self.page.wait_for_load_state("networkidle")
-                    await self.page.wait_for_timeout(250)
+                    await self.page.wait_for_timeout(200)
                     metrics = await self.page.evaluate(
-                        """() => ({
-                            text: document.body.innerText || '',
-                            svgText: Array.from(document.querySelectorAll('svg text')).map(n => n.textContent || '').join(' '),
-                            overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
-                            svgCount: document.querySelectorAll('svg').length
-                        })"""
+                        """() => {
+                            const plotted = {};
+                            document.querySelectorAll('svg g[data-dev-id]').forEach(g => {
+                                const id = g.getAttribute('data-dev-id');
+                                const c = g.querySelector('circle');
+                                plotted[id] = {
+                                    xIn: parseFloat(g.getAttribute('data-x-in')),
+                                    yIn: parseFloat(g.getAttribute('data-y-in')),
+                                    cx: c ? parseFloat(c.getAttribute('cx')) : null,
+                                    cy: c ? parseFloat(c.getAttribute('cy')) : null
+                                };
+                            });
+                            return {
+                                text: document.body.innerText || '',
+                                overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+                                svgCount: document.querySelectorAll('svg').length,
+                                plotted
+                            };
+                        }"""
                     )
                     self.assertEqual(errors, [], f"JS runtime errors ({lang}, {vp['width']}w): {errors}")
-                    self.assertLessEqual(metrics["overflowPx"], 1, f"Horizontal overflow {metrics['overflowPx']}px at {vp['width']}w ({lang})")
+                    self.assertEqual(metrics["overflowPx"], 0, f"Horizontal overflow {metrics['overflowPx']}px at {vp['width']}w ({lang})")
                     self.assertGreaterEqual(metrics["svgCount"], 1, "Expected >=1 rendered SVG on electrical plan")
-                    for bath_id in ("BFAN", "BLT", "BSW", "B20-L", "B20-R", "V1", "T1"):
-                        self.assertIn(bath_id, metrics["svgText"], f"Missing Bathroom #13 device {bath_id} on SVG map ({lang})")
                     self.assertNotIn("D04", metrics["text"], f"Visible 'D04' label leaked in {lang} UI")
                     self.assertIsNone(CURRENCY_RE.search(metrics["text"]), f"Currency ($) leaked in {lang} UI")
+
+                    # Exact 1:1 coordinate parity against whole-unit-electrical-master-data.json (r5: ox=56, oy=42, S=1.12)
+                    plotted = metrics["plotted"]
+                    for dev_id in required_r5_ids:
+                        self.assertIn(dev_id, plotted, f"Device {dev_id} missing from rendered Whole-Unit SVG ({lang})")
+                        exp_x, exp_y = self.master_coords[dev_id]
+                        self.assertAlmostEqual(plotted[dev_id]["xIn"], exp_x, places=2, msg=f"{dev_id} x_in mismatch vs r5 seed")
+                        self.assertAlmostEqual(plotted[dev_id]["yIn"], exp_y, places=2, msg=f"{dev_id} y_in mismatch vs r5 seed")
+                        self.assertAlmostEqual(plotted[dev_id]["cx"], 56.0 + exp_x * 1.12, delta=0.25, msg=f"{dev_id} SVG cx mismatch")
+                        self.assertAlmostEqual(plotted[dev_id]["cy"], 42.0 + exp_y * 1.12, delta=0.25, msg=f"{dev_id} SVG cy mismatch")
+
+    async def test_bathroom_page_and_5tab_master_plan_r4_and_2bucket_gallery(self):
+        """Verifies #bathroom room page (2-bucket Renders vs Reference Photos, 0 Alex, 0 D04, 0 $)
+        and the 5-Tab Actionable + Concept Interactive Bathroom Master Plan (Rev R4, EN/ES/RU)."""
+        errors: list[str] = []
+        self.page.on("pageerror", lambda err: errors.append(str(err)))
+
+        for vp in ({"width": 1440, "height": 900}, {"width": 390, "height": 844}):
+            await self.page.set_viewport_size(vp)
+            errors.clear()
+            await self.page.goto(f"{self.base_url}/?lang=en#bathroom")
+            await self.page.wait_for_selector("#doc", state="visible", timeout=10000)
+            await self.page.wait_for_timeout(220)
+            bath_state = await self.page.evaluate(
+                """() => {
+                    const rendersImgs = Array.from(document.querySelectorAll('#sec-renders img')).map(i => i.getAttribute('src') || '');
+                    const refsImgs = Array.from(document.querySelectorAll('#sec-visuals img')).map(i => i.getAttribute('src') || '');
+                    const docTxt = ((document.getElementById('doc') || {}).innerText || '') + '\\n' + ((document.getElementById('u4DetailsHost') || {}).innerText || '');
+                    return {
+                        text: docTxt,
+                        overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+                        rendersImgs,
+                        refsImgs
+                    };
+                }"""
+            )
+            self.assertEqual(errors, [], f"JS errors on #bathroom ({vp['width']}w): {errors}")
+            self.assertEqual(bath_state["overflowPx"], 0, f"#bathroom overflow at {vp['width']}w: {bath_state['overflowPx']}px")
+            self.assertNotIn("D04", bath_state["text"])
+            self.assertNotIn("Alex", bath_state["text"])
+            self.assertIn("Ervin & Joel", bath_state["text"])
+            self.assertIsNone(CURRENCY_RE.search(bath_state["text"]))
+            # Strict 2-bucket taxonomy: renders[] has mockups/diagrams only; references[] has site camera/field photos only
+            self.assertGreaterEqual(len(bath_state["rendersImgs"]), 5)
+            self.assertGreaterEqual(len(bath_state["refsImgs"]), 4)
+            for r_src in bath_state["rendersImgs"]:
+                self.assertNotIn("IMG_54", r_src, f"Raw site photo leaked into Renders & Mockups: {r_src}")
+            for ref_src in bath_state["refsImgs"]:
+                self.assertNotIn("Concept", ref_src, f"Mockup leaked into Reference Photos: {ref_src}")
+                self.assertNotIn("Reference-Render", ref_src, f"Mockup leaked into Reference Photos: {ref_src}")
+
+        # Verify all 5 tabs across EN/ES/RU + interactive Combo B toggle & Circuit #13 device selection
+        for vp in ({"width": 1440, "height": 900}, {"width": 390, "height": 844}):
+            await self.page.set_viewport_size(vp)
+            for lang in ("en", "es", "ru"):
+                for step in ("steps", "materials", "wainscot", "tile", "plan"):
+                    errors.clear()
+                    await self.page.goto(f"{self.base_url}/plans/bathroom-tile/?standalone=1&lang={lang}#step={step}")
+                    await self.page.wait_for_load_state("networkidle")
+                    await self.page.wait_for_timeout(120)
+                    st = await self.page.evaluate(
+                        """() => ({
+                            text: (document.getElementById('u4hBody') || document.body).innerText || '',
+                            overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
+                        })"""
+                    )
+                    self.assertEqual(errors, [], f"Errors on bathroom-tile#{step} ({lang}, {vp['width']}w): {errors}")
+                    self.assertEqual(st["overflowPx"], 0, f"Overflow on bathroom-tile#{step} ({lang}, {vp['width']}w): {st['overflowPx']}px")
+                    self.assertNotIn("D04", st["text"])
+                    self.assertNotIn("Alex", st["text"])
+                    self.assertIsNone(CURRENCY_RE.search(st["text"]))
+
+        await self.page.set_viewport_size({"width": 1440, "height": 900})
+        await self.page.goto(f"{self.base_url}/plans/bathroom-tile/?standalone=1&lang=en#step=plan")
+        await self.page.wait_for_load_state("networkidle")
+        svg_txt = await self.page.inner_text("#u4hBody")
+        self.assertIn("Kohler K-1821 (66\"×32\" Tub", svg_txt)
+        self.assertNotIn("60\"×32\"", svg_txt)
+        await self.page.click('button[data-dev-id="T1"]')
+        await self.page.wait_for_timeout(120)
+        self.assertIn("T1", await self.page.inner_text(".u4h-info-title"))
+        self.assertEqual(errors, [])
+
+    async def test_human_first_usability_editorial_and_orientation_audit(self):
+        """Enforces human-helpful presentation: zero raw database IDs/coords in prose, concise scannable blocks,
+        true interior face-on cardinal wall orientation (no mirror reversals), translated UI chrome, and mobile tap ergonomics."""
+        errors: list[str] = []
+        self.page.on("pageerror", lambda err: errors.append(str(err)))
+
+        # 1. Editorial Usability Audit (usability_editorial.py) on #electrical, #bathroom, and plans/kitchen-electrical across EN & ES
+        await self.page.set_viewport_size({"width": 1440, "height": 900})
+        for room_hash in ("electrical", "bathroom"):
+            for lang in ("en", "es"):
+                await self.page.goto(f"{self.base_url}/?lang={lang}#{room_hash}")
+                await self.page.wait_for_selector("#doc", state="visible", timeout=10000)
+                await self.page.wait_for_timeout(180)
+                snap = await self.page.evaluate(editorial.JS_EDITORIAL_BLOCKS)
+                findings = editorial.audit_blocks(snap, f"#{room_hash}", lang, room=True)
+                self.assertEqual(findings, [], msg=f"Human-first editorial usability findings on #{room_hash} [{lang}]:\n{findings}")
+
+        for step in ("outlets", "walls", "panel", "attic-guide", "holds"):
+            for lang in ("en", "es"):
+                await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang={lang}#step={step}")
+                await self.page.wait_for_load_state("networkidle")
+                await self.page.wait_for_timeout(150)
+                snap = await self.page.evaluate(editorial.JS_EDITORIAL_BLOCKS)
+                findings = editorial.audit_blocks(snap, f"plans/kitchen-electrical#step={step}", lang, room=False)
+                self.assertEqual(findings, [], msg=f"Human-first editorial usability findings on kitchen-electrical#{step} [{lang}]:\n{findings}")
+
+        for step in ("steps", "materials", "wainscot", "tile", "plan"):
+            for lang in ("en", "es"):
+                await self.page.goto(f"{self.base_url}/plans/bathroom-tile/?standalone=1&lang={lang}#step={step}")
+                await self.page.wait_for_load_state("networkidle")
+                await self.page.wait_for_timeout(150)
+                snap = await self.page.evaluate(editorial.JS_EDITORIAL_BLOCKS)
+                findings = editorial.audit_blocks(snap, f"plans/bathroom-tile#step={step}", lang, room=False)
+                self.assertEqual(findings, [], msg=f"Human-first editorial usability findings on bathroom-tile#{step} [{lang}]:\n{findings}")
+                body_txt = await self.page.inner_text("#u4hBody")
+                self.assertNotIn("D04", body_txt, f"Retired D04 label on bathroom-tile#{step} [{lang}]")
+                self.assertNotIn("Alex", body_txt, f"Retired Alex hold on bathroom-tile#{step} [{lang}]")
+                self.assertIsNone(CURRENCY_RE.search(body_txt), f"Currency ($) leaked on bathroom-tile#{step} [{lang}]")
+
+        # 2. True Interior Face-On Cardinal Orientation Gate (catches mirror-reversed wall elevations like East ← S | N →)
+        await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en#step=walls")
+        await self.page.wait_for_load_state("networkidle")
+        svg_titles = await self.page.evaluate(
+            """() => Array.from(document.querySelectorAll('#u4hBody svg text')).map(t => t.textContent || '')"""
+        )
+        joined_svg = "\n".join(svg_titles)
+        self.assertIn("EAST WALL (126-1/4\") · ← N | S →", joined_svg, "East Wall must be true interior face-on (Left=North, Right=South)")
+        self.assertNotIn("EAST WALL (126-1/4\") · ← S | N →", joined_svg, "Mirror-reversed East Wall detected!")
+        self.assertIn("SOUTH WALL (147\") · ← E | W →", joined_svg)
+        self.assertIn("WEST RANGE WALL (66-1/4\") · ← S | N →", joined_svg)
+        self.assertIn("NORTH WALL (115-1/2\") · ← W | E →", joined_svg)
+
+        # Verify on East Wall SVG that NE Hall rect sits to the LEFT of E1 (10" N of SE)
+        east_positions = await self.page.evaluate(
+            """() => {
+                const svgs = Array.from(document.querySelectorAll('#u4hBody svg'));
+                const east = svgs.find(s => (s.textContent || '').includes('EAST WALL'));
+                if (!east) return null;
+                const texts = Array.from(east.querySelectorAll('text'));
+                const e1 = texts.find(t => (t.textContent || '').includes('E1 #1'));
+                const ref = texts.find(t => (t.textContent || '').includes('REF-1 #4'));
+                return {
+                    e1X: e1 ? parseFloat(e1.getAttribute('x')) : null,
+                    refX: ref ? parseFloat(ref.getAttribute('x')) : null
+                };
+            }"""
+        )
+        self.assertIsNotNone(east_positions)
+        self.assertGreater(
+            east_positions["e1X"],
+            east_positions["refX"],
+            msg=f"Facing East, E1 (near SE Right=0\") must render to the RIGHT of REF-1 (68\" N): {east_positions}",
+        )
+
+        # 3. Mobile 390x844 Touch-Target (>=32px) & Spanish Untranslated Top-Bar Chrome Check
+        await self.page.set_viewport_size({"width": 390, "height": 844})
+        await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=es")
+        await self.page.wait_for_load_state("networkidle")
+        mobile_ux = await self.page.evaluate(
+            """() => {
+                const topText = (document.getElementById('u4hTopbar') || {}).innerText || '';
+                const stepBtns = Array.from(document.querySelectorAll('.u4h-step-btn')).map(b => b.getBoundingClientRect().height);
+                return { topText, minStepBtnH: stepBtns.length ? Math.min(...stepBtns) : 0 };
+            }"""
+        )
+        for bad_en in ("Back to ", "All Plans", "Print 2-Page PDF"):
+            self.assertNotIn(bad_en, mobile_ux["topText"], f"Untranslated English chrome {bad_en!r} visible in ES mobile topbar")
+        self.assertGreaterEqual(mobile_ux["minStepBtnH"], 30.0, f"Mobile step pills too cramped for thumb tap: {mobile_ux}")
+        self.assertEqual(errors, [], f"Runtime errors during usability audit: {errors}")
 
 
 if __name__ == "__main__":

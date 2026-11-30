@@ -3,39 +3,39 @@
   "steps": [
     {
       "done": true,
-      "en": "Eaton 20-space Panel on site; Rev R8 Module 1 (Kitchen) & Module 2 (Whole-Unit) working blueprints published",
-      "es": "Panel Eaton de 20 espacios en obra; planos oficiales Rev R8 Módulo 1 (Cocina) y Módulo 2 (Unidad) publicados",
-      "ru": "20-модульный щиток Eaton на объекте; опубликованы официальные рабочие чертежи Rev R8: Модуль 1 (Кухня) и Модуль 2 (Вся квартира)"
+      "en": "Published Rev R9 Whole-Unit Electrical Master Sheets (E-01 to E-06) with 20-space Eaton Dining Subpanel on site",
+      "es": "Planos maestros eléctricos Rev R9 publicados (E-01 a E-06) con Subtablero Comedor Eaton de 20 espacios instalado en obra",
+      "ru": "Опубликованы мастер-листы электрики Rev R9 (E-01 – E-06), 20-модульный Щиток столовой Eaton на объекте"
     },
     {
       "done": false,
-      "en": "Confirm feeder (80A vs. 100A) with NEXT & hold Panel side-entry notches; keep 30\"×36\"×78\" Dining clear space and zero Kitchen back-zone screws (53\"–77\" AFF)",
-      "es": "Confirmar alimentador (80A vs. 100A) con NEXT y pausar muescas laterales en el Panel; mantener 30\"×36\"×78\" libres en Comedor y cero tornillos traseros (53\"–77\" AFF)",
-      "ru": "Подтвердить сечение ввода (80 А или 100 А) с NEXT и держать на паузе боковые вырезы у щитка; сохранить свободную зону 30\"×36\"×78\" в столовой и ноль саморезов в тыльной зоне со стороны кухни (53\"–77\" от пола)"
+      "en": "Confirm feeder size (80A vs. 100A) with NEXT HVAC, hold side-entry notches, and keep 30\"×36\"×78\" Dining clearance",
+      "es": "Confirmar alimentador (80A vs. 100A) con NEXT HVAC, pausar muescas laterales y mantener 30\"×36\"×78\" libres en Comedor",
+      "ru": "Подтвердить ввод (80 А или 100 А) с NEXT HVAC, держать вырезы на паузе и сохранить зону 30\"×36\"×78\" в столовой"
     },
     {
       "done": false,
-      "en": "Kitchen rough-in (#1–#9, Sheet E-11 to E-14): verify bare-subfloor buildup (+t) & South window CL (87\" vs. 90\"), Under-Sink 2-Gang @ 14\" AFF (2 separate yokes), and Hood 1-gang @ 33\" ± 2-1/4\" N",
-      "es": "Instalación en bruto de Cocina (#1–#9, Hojas E-11 a E-14): verificar espesor de piso (+t) y eje ventana Sur (87\" vs. 90\"), Caja Doble Fregadero a 14\" AFF (2 yugos separados) y Campana a 33\" ± 2-1/4\" N",
-      "ru": "Черновая разводка кухни (#1–#9, листы E-11 – E-14): проверить припуск чистового пола от голого чернового основания (+t) и ось южного окна (87\" или 90\"), двойную коробку под мойкой на 14\" от пола (2 раздельных суппорта / механизма (yoke)) и коробку вытяжки на 33\" ± 2-1/4\" С"
+      "en": "Verify bare-subfloor buildup (+t), South window centerline, Under-Sink 2-gang @ 14\" AFF, and Hood 1-gang @ 83\"–86\" AFF",
+      "es": "Verificar espesor de subpiso (+t), eje ventana Sur, caja doble bajo tarja a 14\" AFF y campana a 83\"–86\" AFF",
+      "ru": "Проверить толщину пола (+t), ось южного окна, двойную коробку мойки на 14\" AFF и коробку вытяжки на 83\"–86\" AFF"
     },
     {
       "done": false,
-      "en": "Bathroom (#13, Sheet E-23) & Laundry (#14, Sheet E-24): run 100% 12/2 Yellow from Bath J-Box including a separate Toilet drop before wall tile (tile on hold until Alex returns; pocket door retired so south stud wall allows switches), and 1 East-wall 20A duplex @ 38\" AFF for WashTower",
-      "es": "Baño (#13, Hoja E-23) y Lavandería (#14, Hoja E-24): tender 100% 12/2 Amarillo desde Caja Baño con bajada separada a Inodoro antes del azulejo de muro (en pausa hasta regreso de Alex; corrediza retirada, muro sur de postes permite apagadores), y 1 contacto doble 20A en muro Este a 38\" AFF",
-      "ru": "Ванная (#13, лист E-23) и прачечная (#14, лист E-24): проложить строго 100% жёлтый кабель 12/2 от чердачной коробки ванной, включая отдельный спуск к унитазу до настенной плитки (плитка на паузе до возвращения Алекса; кассетная дверь отменена — южная стена из стоек допускает выключатели), и 1 двойную розетку 20 А на восточной стене прачечной на высоте 38\" от пола под LG WashTower"
+      "en": "Run 100% 12/2 Yellow for Bathroom #13 (7 devices incl. pre-tile Toilet leg before Tue Dec 1 tile) and Laundry #14 @ 38\" AFF",
+      "es": "Tender 100% 12/2 Amarillo en Baño #13 (7 puntos incl. ramal a inodoro antes del mar 1 dic) y Lavandería #14 a 38\" AFF",
+      "ru": "Проложить 100% кабель 12/2 для ванной #13 (7 точек, включая ветку унитаза до плитки 1 дек.) и прачечной #14 на 38\" AFF"
     },
     {
       "done": false,
-      "en": "Common rooms (#10, #12; #11 Spare, Sheets E-22 & E-24): keep non-kitchen wire pulling on hold (bathroom pocket door retired Nov 24 — standard 28\" hinged outward-swing hallway door locked, south stud wall allows switches); verify every reused wire gauge (14 AWG requires 15A AFCI)",
-      "es": "Cuartos comunes (#10, #12; #11 Spare, Hojas E-22 y E-24): mantener pausa sin jalar cable fuera de cocina (puerta corrediza del baño retirada el 24 nov — puerta abatible estándar de 28\" hacia el pasillo confirmada, muro sur de postes permite apagadores); verificar calibre de cables reusados (14 AWG requiere 15A AFCI)",
-      "ru": "Жилые комнаты (#10, #12; #11 Spare, листы E-22 и E-24): держать протяжку кабеля вне кухни на паузе (кассетная дверь ванной отменена 24 нояб. — утверждена стандартная распашная дверь 28\" наружу в коридор, южная каркасная стена допускает выключатели); проверить калибр каждого сохраняемого провода (при 14 AWG обязателен автомат 15A AFCI)"
+      "en": "Set boxes and empty blue ENT only for new #10 common-room outlets; hold wire pulling until post-inspection release",
+      "es": "Instalar solo cajas y manguera ENT vacía para contactos nuevos #10 en cuartos comunes; pausar cableado hasta inspección",
+      "ru": "Установить только коробки и пустую гофру ENT для новых розеток #10 в жилых комнатах; протяжку держать на паузе"
     },
     {
       "done": false,
-      "en": "Attic & Smoke/CO (#15–#16, Sheet E-25): wire #16 on 15A AFCI-only breaker (unswitched Smoke/COs + LINE-only GFCI <=25 ft from F1), add 72\" hatch guard strips, and flag all 4 Attic J-Boxes",
-      "es": "Ático y Humo/CO (#15–#16, Hoja E-25): conectar #16 en interruptor 15A solo-AFCI (Humo/CO directos + Toma GFCI solo en LINE <=25 pies de F1), listones a 72\" de escotilla y abanderar las 4 Cajas",
-      "ru": "Чердак и датчики дыма/CO (#15–#16, лист E-25): подключить #16 на автомат 15 А только-AFCI (неотключаемые датчики дыма/CO + розетка GFCI только через LINE <=25 футов от F1), набить защитные рейки на 72\" у люка и промаркировать все 4 чердачные коробки"
+      "en": "Coordinate NEXT HVAC Attic #15–#16 rough-in, install 10-year sealed-battery Smoke/CO alarms, and photograph open walls",
+      "es": "Coordinar circuito Ático #15–#16 con NEXT HVAC, instalar detectores Humo/CO de batería 10 años y fotografiar muros abiertos",
+      "ru": "Согласовать линии чердака #15–#16 с NEXT HVAC, поставить 10-летние датчики дыма/CO и сфотографировать открытые стены"
     }
   ]
 }

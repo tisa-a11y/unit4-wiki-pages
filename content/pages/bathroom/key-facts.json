@@ -1,34 +1,34 @@
 [
   {
-    "kEn": "Room size",
-    "kEs": "Medidas",
-    "vEn": "72-1/8\" × 82-1/8\" (back wall 69-5/16\" field note)",
-    "vEs": "72-1/8\" × 82-1/8\" (muro fondo 69-5/16\" nota de campo)",
-    "kRu": "Размеры",
-    "vRu": "72-1/8\" × 82-1/8\" (задняя стена 69-5/16\" по замеру)"
+    "kEn": "Room & outward door",
+    "kEs": "Medidas y puerta",
+    "kRu": "Размеры и дверь",
+    "vEn": "72-1/8\" × 82-1/8\" (69-5/16\" tub wall) · 28\" outward hallway door",
+    "vEs": "72-1/8\" × 82-1/8\" (tina 69-5/16\") · puerta abatible 28\" al pasillo",
+    "vRu": "72-1/8\" × 82-1/8\" (ванна 69-5/16\") · дверь 28\" наружу в коридор"
   },
   {
-    "kEn": "Door (locked Nov 24)",
-    "kEs": "Puerta (fija 24 nov)",
-    "vEn": "28\" outward-swing hallway door · pocket door retired",
-    "vEs": "Puerta abatible 28\" hacia pasillo · corrediza retirada",
-    "kRu": "Дверь (утв. 24 нояб.)",
-    "vRu": "Распашная 28\" наружу в коридор · кассетная отменена"
+    "kEn": "Wet tile (Ervin & Joel Dec 1)",
+    "kEs": "Azulejo (Ervin y Joel 1 dic)",
+    "kRu": "Плитка (Эрвин и Джоэл 1 дек.)",
+    "vEn": "AO Ice White 3×6 to 93-1/4\" AFF · 46 bullnose + C1 + 2× 24×48 niche slabs (after window)",
+    "vEs": "AO Ice White 3×6 a 93-1/4\" AFF · 46 boleados + C1 + 2 placas 24×48 (tras ventana)",
+    "vRu": "AO Ice White 3×6 до 93-1/4\" AFF · 46 булноузов + C1 + 2 плиты 24×48 (после окна)"
   },
   {
-    "kEn": "Wall tile & window",
-    "kEs": "Azulejo y ventana",
-    "vEn": "American Olean Ice White 0025 (hold until Alex returns) · replace window/casing first",
-    "vEs": "American Olean Ice White 0025 (pausa hasta Alex) · cambiar ventana y marco primero",
-    "kRu": "Плитка и окно",
-    "vRu": "American Olean Ice White 0025 (пауза до Алекса) · сначала замена окна/наличника"
+    "kEn": "3-bay 43\" wainscot",
+    "kEs": "Lambrín 43\" (3 bahías)",
+    "kRu": "Панели 43\" (3 секции)",
+    "vEn": "8 portrait bays · 18 sticks (West 45-1/2\", South 32-5/8\", East 47-1/8\") on 1/8\" shims",
+    "vEs": "8 bahías · 18 tiras (Oeste 45-1/2\", Sur 32-5/8\", Este 47-1/8\") sobre calzas 1/8\"",
+    "vRu": "8 рамок · 18 реек (Запад 45-1/2\", Юг 32-5/8\", Восток 47-1/8\") на клиньях 1/8\""
   },
   {
-    "kEn": "Floor & fixtures",
-    "kEs": "Piso y accesorios",
-    "vEn": "Warm Gray grout next · bronze · 10\" toilet · return oversized medicine cabinet",
-    "vEs": "Sigue boquilla Warm Gray · bronce · inodoro 10\" · devolver botiquín grande",
-    "kRu": "Пол и сантехника",
-    "vRu": "Затирка Warm Gray · бронза · унитаз 10\" · сдать крупный шкафчик"
+    "kEn": "Circuit #13 & fixtures",
+    "kEs": "Circuito #13 y muebles",
+    "kRu": "Линия #13 и приборы",
+    "vEn": "Dining Subpanel 20A BR120 (7 devices, BFAN 12.5\"E×15\"S) · B19 16×24 gold cab · return 20×32",
+    "vEs": "Subtablero Comedor 20A BR120 (7 puntos, BFAN 12.5\"E×15\"S) · B19 16×24 · devolver 20×32",
+    "vRu": "Щиток столовой 20А BR120 (7 точек, BFAN 12.5\"В×15\"Ю) · шкафчик B19 16×24 · вернуть 20×32"
   }
 ]
