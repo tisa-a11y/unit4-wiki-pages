@@ -1,12 +1,12 @@
 {
-  "schema_version": "2.2.0",
+  "schema_version": "2.4.0",
   "module_id": "unit4-whole-unit-electrical-master",
   "project": "1231 11th Avenue Unit 4, San Francisco, CA",
   "bead_id": "unit4-oaw",
-  "revision": "2026-11-29-r9-option2-r3",
-  "revision_label": "Rev R9 (Option 2 Wall-Reset Hybrid · Master Seed r3)",
+  "revision": "2026-11-29-r9-option2-r5",
+  "revision_label": "Rev R9 (Option 2 Wall-Reset Hybrid · Master Seed r5 · Tisa Bath Pin u4-auto-1796005338601 + Plain Labels)",
   "status": "PLANNING_AND_MOCKUP_ONLY_HOLDS_ACTIVE",
-  "updated_at": "2026-11-29T18:52:00-08:00",
+  "updated_at": "2026-11-29T19:19:00-08:00",
   "author": "@ag-unit-4-specialists (antigravity:conv:83beabda)",
   "privacy_and_policy": {
     "zero_prices_enforced": true,
@@ -121,7 +121,7 @@
       "es": "● Sólido = Circuito Nuevo en Tablero (#1–#10, #13–#16) · ◌ Punteado = Reusado en Tablero Existente (0 espacios) · ◇ Rombo = Cableado Bajo Voltaje",
       "ru": "● Сплошной = Новая линия щита (#1–#10, #13–#16) · ◌ Пунктир = На существующем щите (0 мест) · ◇ Ромб = Слаботочка"
     },
-    "clean_room_name_only_svg_rule": "Tab 1 & Sheet E-01 room polygons MUST render clean localized room names ONLY (zero circuit numbers, door sizes, or wire gauges inside room shapes; outside-Door-4 hatch labeled HATCH, never D4 or D04)."
+    "clean_room_name_only_svg_rule": "Tab 1 & Sheet E-01 room polygons MUST render clean localized room names ONLY (zero circuit numbers, door sizes, or wire gauges inside room shapes; outside-Door-4 hatch labeled HATCH, never D4 or cryptic panel/door codes)."
   },
   "interactive_controls_contract": {
     "circuit_filter_groups": [
@@ -278,7 +278,7 @@
   "whole_unit_room_polygons_in": [
     {
       "id": "kitchen",
-      "sheet_ref": "E-02",
+      "sheet_ref": "E-03",
       "name": {
         "en": "KITCHEN",
         "es": "COCINA",
@@ -328,7 +328,7 @@
     },
     {
       "id": "stair_landing",
-      "sheet_ref": "E-05",
+      "sheet_ref": "E-06",
       "exterior_common": true,
       "name": {
         "en": "STAIR LANDING",
@@ -367,7 +367,7 @@
     },
     {
       "id": "bathroom",
-      "sheet_ref": "E-04",
+      "sheet_ref": "E-05",
       "name": {
         "en": "BATHROOM",
         "es": "BAÑO",
@@ -407,7 +407,7 @@
     },
     {
       "id": "laundry",
-      "sheet_ref": "E-04",
+      "sheet_ref": "E-05",
       "name": {
         "en": "LAUNDRY",
         "es": "LAVANDERÍA",
@@ -445,7 +445,7 @@
     },
     {
       "id": "bedroom",
-      "sheet_ref": "E-03",
+      "sheet_ref": "E-04",
       "name": {
         "en": "BEDROOM",
         "es": "RECÁMARA",
@@ -503,7 +503,7 @@
     },
     {
       "id": "hallway",
-      "sheet_ref": "E-03",
+      "sheet_ref": "E-04",
       "name": {
         "en": "HALLWAY",
         "es": "PASILLO",
@@ -550,13 +550,13 @@
     },
     {
       "id": "dining",
-      "sheet_ref": "E-03",
+      "sheet_ref": "E-04",
       "name": {
         "en": "DINING ROOM",
         "es": "COMEDOR",
         "ru": "СТОЛОВАЯ"
       },
-      "dimensions_label": "146-11/16\" W × 155-3/4\" D (D04 Subpanel on West wall X=147\")",
+      "dimensions_label": "146-11/16\" W × 155-3/4\" D (Dining Subpanel on West wall X=147\")",
       "interior_dimensions_in": {
         "width": 146.6875,
         "depth": 155.75
@@ -588,7 +588,7 @@
     },
     {
       "id": "living",
-      "sheet_ref": "E-03",
+      "sheet_ref": "E-04",
       "name": {
         "en": "LIVING ROOM",
         "es": "SALA",
@@ -635,8 +635,8 @@
     }
   ],
   "key_landmarks_in": {
-    "subpanel_d04": {
-      "id": "D04",
+    "dining_subpanel": {
+      "id": "DINING-SUBPANEL",
       "label_on_plan": "PANEL",
       "catalog_can": "Eaton BRP20L125G (125A Main-Lug-Only, 20 Full-Size Spaces, Plug-On Neutral)",
       "catalog_cover": "Eaton BRPX2A20L1F (Flush Cover 22\" H × 15.3\" W × 1\" D)",
@@ -682,7 +682,7 @@
       "label_on_plan": "HATCH",
       "never_label_as": [
         "D4",
-        "D04"
+        "HATCH-4"
       ],
       "x_in": 112.0,
       "y_in": 74.0,
@@ -768,7 +768,7 @@
   },
   "exclusion_and_hold_zones": [
     {
-      "id": "HOLD-D04-BACK-NOSCREW",
+      "id": "HOLD-SUBPANEL-BACK-NOSCREW",
       "severity": "HARD_STOP",
       "todoist_id": "6hvRcQ4XC9mr56g7",
       "room": "kitchen",
@@ -788,9 +788,9 @@
         "h": 14.5
       },
       "rule": {
-        "en": "NO SCREWS / NO BOXES / NO BACK ENTRY — Dining Subpanel D04 can sits 1/8\"–5/8\" behind 1/2\" kitchen drywall (mount can at 65\" AFF center / 54\"–76\" cover so it stays inside 53\"–77\" & <=79\" CEC 240.24(A) max handle height). Hold side-entry notches, final closure, and 80A/#4 vs. 100A feeder check with NEXT.",
-        "es": "PROHIBIDO TORNILLOS / CAJAS / ENTRADA TRASERA — El tablero D04 queda a 1/8\"–5/8\" detrás del panel de 1/2\" (centrar a 65\" AFF / tapa 54\"–76\" dentro de 53\"–77\" y <=79\" CEC 240.24(A)). Pausa en muescas laterales, cierre y alimentador 80A/#4 vs. 100A con NEXT.",
-        "ru": "ЗАПРЕЩЕНЫ САМОРЕЗЫ / КОРОБКИ / ЗАДНИЙ ВВОД — корпус D04 в 1/8\"–5/8\" за ГКЛ 1/2\" (центр щита 65\" AFF / крышка 54\"–76\" внутри зоны 53\"–77\" и <=79\" CEC 240.24(A)). Пауза на боковые вырезы, зашивку и сверку ввода 80А/#4 против 100А."
+        "en": "NO SCREWS / NO BOXES / NO BACK ENTRY — Dining Subpanel can sits 1/8\"–5/8\" behind 1/2\" kitchen drywall (mount can at 65\" AFF center / 54\"–76\" cover so it stays inside 53\"–77\" & <=79\" CEC 240.24(A) max handle height). Hold side-entry notches, final closure, and 80A/#4 vs. 100A feeder check with NEXT.",
+        "es": "PROHIBIDO TORNILLOS / CAJAS / ENTRADA TRASERA — El subtablero Comedor queda a 1/8\"–5/8\" detrás del panel de 1/2\" (centrar a 65\" AFF / tapa 54\"–76\" dentro de 53\"–77\" y <=79\" CEC 240.24(A)). Pausa en muescas laterales, cierre y alimentador 80A/#4 vs. 100A con NEXT.",
+        "ru": "ЗАПРЕЩЕНЫ САМОРЕЗЫ / КОРОБКИ / ЗАДНИЙ ВВОД — корпус щита Столовой в 1/8\"–5/8\" за ГКЛ 1/2\" (центр щита 65\" AFF / крышка 54\"–76\" внутри зоны 53\"–77\" и <=79\" CEC 240.24(A)). Пауза на боковые вырезы, зашивку и сверку ввода 80А/#4 против 100А."
       }
     },
     {
@@ -854,9 +854,9 @@
         "h": 36.0
       },
       "rule": {
-        "en": "NO BOXES OR SCREWS IN ~33\" POCKET-DOOR CAVITIES (D6 / L6 HOLD) & NO D5 OUTLET ON D04 PANEL WALL.",
-        "es": "SIN CAJAS NI TORNILLOS EN HUECOS DE PUERTAS CORREDIZAS (~33\", PAUSA D6/L6) Y SIN CONTACTO D5 EN MURO DEL TABLERO D04.",
-        "ru": "БЕЗ КОРОБОК И САМОРЕЗОВ В КАССЕТАХ РАЗДВИЖНЫХ ДВЕРЕЙ (~33\", ПАУЗА D6/L6) И БЕЗ РОЗЕТКИ D5 НА СТЕНЕ ЩИТА D04."
+        "en": "NO BOXES OR SCREWS IN ~33\" POCKET-DOOR CAVITIES (D6 / L6 HOLD) & ZERO OUTLETS ON DINING SUBPANEL WALL.",
+        "es": "SIN CAJAS NI TORNILLOS EN HUECOS DE PUERTAS CORREDIZAS (~33\", PAUSA D6/L6) Y CERO CONTACTOS EN MURO DEL SUBTABLERO COMEDOR.",
+        "ru": "БЕЗ КОРОБОК И САМОРЕЗОВ В КАССЕТАХ РАЗДВИЖНЫХ ДВЕРЕЙ (~33\", ПАУЗА D6/L6) И БЕЗ РОЗЕТОК НА СТЕНЕ ЩИТА СТОЛОВОЙ."
       }
     },
     {
@@ -919,7 +919,7 @@
       ],
       "route_kind": "in_wall_bore_band",
       "bore_band_aff_in": 50.0,
-      "homerun_route": "D04 -> East 50\" bore band (below 53\" D04 no-screw zone) -> E1 (10\" N, LINE) -> E2 (45\" N, LOAD)",
+      "homerun_route": "Dining Subpanel -> East 50\" bore band (below 53\" Dining Subpanel no-screw zone) -> E1 (10\" N, LINE) -> E2 (45\" N, LOAD)",
       "homerun_points_in": [
         [
           147.0,
@@ -963,7 +963,7 @@
       ],
       "route_kind": "in_wall_bore_band",
       "bore_band_aff_in": 30.0,
-      "homerun_route": "D04 -> SE corner in-wall 30\" bore band (behind base cabinets) -> riser to S1 (24\" W, LINE) -> riser to S2 (62\" W* HOLD verify 87\"/90\" CL, LOAD)",
+      "homerun_route": "Dining Subpanel -> SE corner in-wall 30\" bore band (behind base cabinets) -> riser to S1 (24\" W, LINE) -> riser to S2 (62\" W* HOLD verify 87\"/90\" CL, LOAD)",
       "homerun_points_in": [
         [
           147.0,
@@ -1012,7 +1012,7 @@
       "route_kind": "attic_jb_then_in_wall",
       "jbox_id": "JB-KIT",
       "bore_band_aff_in": 50.0,
-      "homerun_route": "D04 up to Attic -> JB-KIT (84\", 152\") -> drop down West X=31.5\" wall to W1 (9\" N, LINE, ~1\" tile ring) -> 50\" bore band -> W2 (57\" N, LOAD, ~1\" tile ring)",
+      "homerun_route": "Dining Subpanel up to Attic -> JB-KIT (84\", 152\") -> drop down West X=31.5\" wall to W1 (9\" N, LINE, ~1\" tile ring) -> 50\" bore band -> W2 (57\" N, LOAD, ~1\" tile ring)",
       "homerun_points_in": [
         [
           147.0,
@@ -1046,7 +1046,7 @@
       "breaker_type": "Dual-Function (AFCI+GFCI) at Panel",
       "eaton_breaker_sku": "BRN120A1CS",
       "eaton_pon_alt_sku": "BRP120DF",
-      "gfci_location": "Subpanel Dual-Function breaker (reset at D04 — behind Haier fridge)",
+      "gfci_location": "Subpanel Dual-Function breaker (reset at Dining Subpanel — behind Haier fridge)",
       "double_gfci_free": true,
       "code_ref": "2025 CEC 210.21(B)(1) & Table 210.21(B)(3): MUST use 15A White TR Recessed DUPLEX OR 20A Single Recessed (5-20R) — NEVER 15A simplex on 20A circuit.",
       "name": {
@@ -1059,7 +1059,7 @@
       ],
       "route_kind": "in_wall_bore_band",
       "bore_band_aff_in": 52.5,
-      "homerun_route": "D04 -> East wall 52.5\" bore band (strictly below 53\" D04 no-screw zone) -> drop to REF-1 (68\" N, 15\" AFF)",
+      "homerun_route": "Dining Subpanel -> East wall 52.5\" bore band (strictly below 53\" Dining Subpanel no-screw zone) -> drop to REF-1 (68\" N, 15\" AFF)",
       "homerun_points_in": [
         [
           147.0,
@@ -1098,7 +1098,7 @@
       ],
       "route_kind": "in_wall_bore_band",
       "bore_band_aff_in": 24.0,
-      "homerun_route": "D04 -> SE corner in-wall 24\" bore band -> Under-Sink 2-Gang LEFT yoke (76\" W* HOLD, 14\" AFF)",
+      "homerun_route": "Dining Subpanel -> SE corner in-wall 24\" bore band -> Under-Sink 2-Gang LEFT yoke (76\" W* HOLD, 14\" AFF)",
       "homerun_points_in": [
         [
           147.0,
@@ -1142,7 +1142,7 @@
       ],
       "route_kind": "in_wall_bore_band",
       "bore_band_aff_in": 26.0,
-      "homerun_route": "D04 -> SE corner in-wall 26\" bore band -> Under-Sink 2-Gang RIGHT yoke (76\" W* HOLD, 14\" AFF) + clear pneumatic air tube to deck button (90\" W*, 36\" deck)",
+      "homerun_route": "Dining Subpanel -> SE corner in-wall 26\" bore band -> Under-Sink 2-Gang RIGHT yoke (76\" W* HOLD, 14\" AFF) + clear pneumatic air tube to deck button (90\" W*, 36\" deck)",
       "homerun_points_in": [
         [
           147.0,
@@ -1173,7 +1173,7 @@
       "eaton_breaker_sku": "BRN115A1CS",
       "eaton_pon_alt_sku": "BRP115DF",
       "eaton_c10_alt_sku": "BRN115AFCS",
-      "gfci_location": "Subpanel Dual-Function breaker (reset at D04 — behind Viking 30\" gas range)",
+      "gfci_location": "Subpanel Dual-Function breaker (reset at Dining Subpanel — behind Viking 30\" gas range)",
       "double_gfci_free": true,
       "code_ref": "2025 CEC 210.8(A)(6), 210.12(B); verify Viking VGCC5304BSS manual p. 4 igniter GFCI note with C-10",
       "name": {
@@ -1186,7 +1186,7 @@
       ],
       "route_kind": "attic_via_jb",
       "jbox_id": "JB-KIT",
-      "homerun_route": "D04 up to Attic -> JB-KIT (84\", 152\") -> drop down West X=31.5\" wall to low Viking pocket RG-1 (33\" N, 3\" AFF)",
+      "homerun_route": "Dining Subpanel up to Attic -> JB-KIT (84\", 152\") -> drop down West X=31.5\" wall to low Viking pocket RG-1 (33\" N, 3\" AFF)",
       "homerun_points_in": [
         [
           147.0,
@@ -1230,7 +1230,7 @@
       ],
       "route_kind": "attic_via_jb",
       "jbox_id": "JB-KIT",
-      "homerun_route": "D04 up to Attic -> JB-KIT (84\", 152\") -> drop down West X=31.5\" wall -> flush 1-gang 2\"×3\" HD-1 (33\" ± 2-1/4\" N, 83\"–86\" AFF, ~1\" proud)",
+      "homerun_route": "Dining Subpanel up to Attic -> JB-KIT (84\", 152\") -> drop down West X=31.5\" wall -> flush 1-gang 2\"×3\" HD-1 (33\" ± 2-1/4\" N, 83\"–86\" AFF, ~1\" proud)",
       "homerun_points_in": [
         [
           147.0,
@@ -1275,7 +1275,7 @@
         "PEND-2"
       ],
       "route_kind": "attic_direct",
-      "homerun_route": "D04 up to Attic -> SW-ENTRY (North wall 6\" W of NE, 48\" AFF) -> L1-MAIN (89\", 159\") + Sink Pendants (75\"/99\" W of SE) + Opt. Under-Cab LEDs",
+      "homerun_route": "Dining Subpanel up to Attic -> SW-ENTRY (North wall 6\" W of NE, 48\" AFF) -> L1-MAIN (89\", 159\") + Sink Pendants (75\"/99\" W of SE) + Opt. Under-Cab LEDs",
       "homerun_points_in": [
         [
           147.0,
@@ -1335,7 +1335,7 @@
       ],
       "route_kind": "attic_via_jb",
       "jbox_id": "JB-COMMON",
-      "homerun_route": "D04 up to Attic -> JB-COMMON (310\", 128\", labeled sub-legs split-ready for Spare #17 Dining SABC & Spare #11 Bedroom) -> empty ENT drops into closed walls (HOLD wire pulls until inspection/release)",
+      "homerun_route": "Dining Subpanel up to Attic -> JB-COMMON (310\", 128\", labeled sub-legs split-ready for Spare #17 Dining SABC & Spare #11 Bedroom) -> empty ENT drops into closed walls (HOLD wire pulls until inspection/release)",
       "homerun_points_in": [
         [
           147.0,
@@ -1412,14 +1412,14 @@
         "V1",
         "T1",
         "BSW",
-        "BCL",
-        "BVL-L",
-        "BVL-R",
+        "BLT",
+        "B20-L",
+        "B20-R",
         "BFAN"
       ],
       "route_kind": "attic_bath_switched",
       "jbox_id": "JB-BATH",
-      "homerun_route": "D04 up to Attic -> JB-BATH (243\", 44\") -> separate LINE-only legs to V1 (48\" AFF West) & T1 (12\"–13\" AFF East, pre-tile split-ready for Spare #19) + South solid-jamb BSW (48\" AFF) -> switched BCL, BVL-L/R & BFAN",
+      "homerun_route": "Dining Subpanel up to Attic -> JB-BATH (243\", 44\") -> separate LINE-only legs to V1 (48\" AFF West) & T1 (12\"–13\" AFF East, pre-tile split-ready for Spare #19) + South solid-jamb BSW (48\" AFF) -> switched BLT, B20-L/R & BFAN",
       "homerun_points_in": [
         [
           147.0,
@@ -1445,7 +1445,7 @@
       "breaker_type": "Dual-Function (AFCI+GFCI) at Panel",
       "eaton_breaker_sku": "BRN120A1CS",
       "eaton_pon_alt_sku": "BRP120DF",
-      "gfci_location": "Subpanel Dual-Function breaker (reset at D04 — behind LG WKG101HVA WashTower)",
+      "gfci_location": "Subpanel Dual-Function breaker (reset at Dining Subpanel — behind LG WKG101HVA WashTower)",
       "double_gfci_free": true,
       "code_ref": "2025 CEC 210.11(C)(2), 210.8(A)(10), 210.12(B), Table 210.21(B)(3) (duplex serving both 120V plugs of LG WKG101HVA)",
       "name": {
@@ -1457,7 +1457,7 @@
         "LAUN-1"
       ],
       "route_kind": "attic_direct",
-      "homerun_route": "D04 up to Attic -> direct drop down Laundry East/Right wall (X=315.4\") to Plain White TR duplex @ 38\" AFF",
+      "homerun_route": "Dining Subpanel up to Attic -> direct drop down Laundry East/Right wall (X=315.4\") to Plain White TR duplex @ 38\" AFF",
       "homerun_points_in": [
         [
           147.0,
@@ -1499,7 +1499,7 @@
         "F1-DISC"
       ],
       "route_kind": "attic_direct",
-      "homerun_route": "D04 up to Attic -> F1 local disconnect at SW Dining platform (174\", 258\") — NEXT HVAC scope",
+      "homerun_route": "Dining Subpanel up to Attic -> F1 local disconnect at SW Dining platform (174\", 258\") — NEXT HVAC scope",
       "homerun_points_in": [
         [
           147.0,
@@ -1539,7 +1539,7 @@
         "ALED-2"
       ],
       "route_kind": "attic_direct",
-      "homerun_route": "D04 up to Attic -> AREC (4.0 ft <= 25 ft of F1, LINE-only independent of F1-DISC) + Hatch Switch outside Door 4 (138\", 74\"; retain landing light untouched) + 2× enclosed rafter LEDs (>=1-1/2\" below flat roof deck)",
+      "homerun_route": "Dining Subpanel up to Attic -> AREC (4.0 ft <= 25 ft of F1, LINE-only independent of F1-DISC) + Hatch Switch outside Door 4 (138\", 74\"; retain landing light untouched) + 2× enclosed rafter LEDs (>=1-1/2\" below flat roof deck)",
       "homerun_points_in": [
         [
           147.0,
@@ -1708,60 +1708,60 @@
     {
       "sheet": "E-01",
       "title": {
-        "en": "Whole-Unit Electrical Master Floor Plan (Clean Room-Name-Only 1:1 + Circuit Legend)",
-        "es": "Planta Eléctrica Maestra de la Unidad (1:1 Nombres Limpios + Leyenda)",
-        "ru": "Общий план электрики квартиры 1:1"
+        "en": "Whole-Unit Electrical Floor Plan & Circuit Homeruns (#1–#16, Clean Room-Name-Only 1:1)",
+        "es": "Planta Eléctrica Maestra y Rutas (#1–#16, Nombres Limpios 1:1)",
+        "ru": "Общий план электрики квартиры и трассы (#1–#16, масштаб 1:1)"
       }
     },
     {
       "sheet": "E-02",
       "title": {
-        "en": "Kitchen Coupled Elevations (East / D04 Back, South Sink Wall, West Range Wall, North Entry) — #1–#9",
-        "es": "Elevaciones Acopladas de Cocina (Este/D04, Sur, Oeste Estufa, Norte) — #1–#9",
-        "ru": "Развёртки стен кухни (Восток/D04, Юг, Запад, Север) — #1–#9"
+        "en": "20-Space Eaton BRP20L125G Dining Subpanel Schedule, Single-Line Riser & Rev R9 Option 2 BOM",
+        "es": "Directorio Subtablero Comedor (20 Espacios), Diagrama Unifilar y Materiales Rev R9",
+        "ru": "Схема щита в Столовой (20 модулей), однолинейная схема и спецификация Rev R9"
       }
     },
     {
       "sheet": "E-03",
       "title": {
-        "en": "Dining (D04 Front Wall), Living, Hallway & Bedroom (#10 New Drops + LV Pre-Wire + Existing Panel Reused)",
-        "es": "Comedor (Muro D04), Sala, Pasillo y Recámara (#10 Nuevos + Cable LV + Tablero Existente)",
-        "ru": "Столовая (стена D04), Гостиная, Коридор и Спальня (#10 новые + слаботочка + старый щит)"
+        "en": "START HERE TOMORROW: Kitchen Coupled Wall Elevations (#1–#9) & Step-by-Step Wiring",
+        "es": "EMPEZAR AQUÍ: Elevaciones de Cocina (#1–#9) y Guía Paso a Paso",
+        "ru": "НАЧАТЬ ЗДЕСЬ: Развёртки стен кухни (#1–#9) и пошаговый монтаж"
       }
     },
     {
       "sheet": "E-04",
       "title": {
-        "en": "Bathroom (#13 All-in-One 100% 12/2) & Laundry Closet (#14 LG WashTower)",
-        "es": "Baño (#13 Todo-en-Uno 100% 12/2) y Lavandería (#14 LG WashTower)",
-        "ru": "Ванная (#13 100% 12/2) и Прачечная (#14 LG WashTower)"
+        "en": "Dining (Subpanel Wall), Living, Hallway & Bedroom Elevations (#10 + LV Pre-Wire + Existing Panel)",
+        "es": "Comedor (Muro Subtablero), Sala, Pasillo y Recámara (#10 + Cable LV + Tablero Existente)",
+        "ru": "Столовая (стена щита), Гостиная, Коридор и Спальня (#10 + слаботочка + старый щит)"
       }
     },
     {
       "sheet": "E-05",
       "title": {
-        "en": "Attic 1:1 Wiring, Door-4 Hatch, F1 Furnace (#15/#16 NEXT HVAC), J-Boxes & 10-Yr Smoke/CO",
-        "es": "Ático 1:1, Escotilla Puerta 4, Calefactor F1 (#15/#16 NEXT HVAC), Cajas y Humo/CO",
-        "ru": "План чердака 1:1, люк Двери 4, печь F1 (#15/#16 NEXT HVAC), коробки и дым/CO"
+        "en": "Bathroom (#13 Aligned to Rev R3 Wainscot) & Laundry Closet (#14 LG WashTower) Elevations",
+        "es": "Baño (#13 Alineado a Lambrín Rev R3) y Lavandería (#14 LG WashTower)",
+        "ru": "Ванная (#13 по панелям Rev R3) и Прачечная (#14 LG WashTower)"
       }
     },
     {
       "sheet": "E-06",
       "title": {
-        "en": "20-Space Subpanel D04 Directory, Rev R9 Option 2 BOM, Cable Takeoff & Mandatory Field Holds",
-        "es": "Directorio Tablero D04 (20 Espacios), Materiales Rev R9, Metraje de Cable y Pausas",
-        "ru": "Схема щита D04 (20 модулей), спецификация Rev R9, расчёт кабеля и паузы"
+        "en": "Attic 1:1 Electrical (#15, #16 NEXT HVAC), Accessible Attic J-Boxes & 10-Yr Smoke/CO Map",
+        "es": "Ático 1:1 (#15, #16 NEXT HVAC), Cajas de Paso y Mapa Humo/CO 10 Años",
+        "ru": "План чердака 1:1 (#15, #16 NEXT HVAC), распаечные коробки и датчики дыма/CO"
       }
     }
   ],
   "devices_by_room_and_elevation": {
     "kitchen": {
-      "sheet": "E-02",
+      "sheet": "E-03",
       "horizontal_bore_bands_aff_in": {
         "east": {
           "sa_a_band_in": 50.0,
           "ref_band_in": 52.5,
-          "warning": "Stay strictly below 53\" D04 no-screw zone & 54-3/8\" D04 sill block"
+          "warning": "Stay strictly below 53\" Dining Subpanel no-screw zone & 54-3/8\" Dining Subpanel sill block"
         },
         "south": {
           "sa_b_band_in": 30.0,
@@ -1855,7 +1855,7 @@
               55.125,
               95.5625
             ],
-            "note": "30\" East upper + diagonal SE corner upper (never anchor in 13\"–27.5\" × 53\"–77\" D04 no-screw zone)"
+            "note": "30\" East upper + diagonal SE corner upper (never anchor in 13\"–27.5\" × 53\"–77\" Dining Subpanel no-screw zone)"
           }
         },
         "south": {
@@ -2023,7 +2023,7 @@
         {
           "id": "E1",
           "circuit": 1,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "east",
           "datum": "N of SE corner",
@@ -2043,7 +2043,7 @@
         {
           "id": "E2",
           "circuit": 1,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "east",
           "datum": "N of SE corner",
@@ -2063,7 +2063,7 @@
         {
           "id": "REF-1",
           "circuit": 4,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "east",
           "datum": "N of SE corner",
@@ -2082,7 +2082,7 @@
         {
           "id": "S1",
           "circuit": 2,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "south",
           "datum": "W of SE corner",
@@ -2102,7 +2102,7 @@
         {
           "id": "S2",
           "circuit": 2,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "south",
           "datum": "W of SE corner",
@@ -2123,7 +2123,7 @@
         {
           "id": "DW-L",
           "circuit": 5,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "south",
           "datum": "W of SE corner",
@@ -2143,7 +2143,7 @@
         {
           "id": "GD-R",
           "circuit": 6,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "south",
           "datum": "W of SE corner",
@@ -2163,7 +2163,7 @@
         {
           "id": "GD-AIR",
           "circuit": 6,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "south",
           "datum": "W of SE corner",
@@ -2184,7 +2184,7 @@
         {
           "id": "W1",
           "circuit": 3,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "west",
           "datum": "N of SW step",
@@ -2204,7 +2204,7 @@
         {
           "id": "W2",
           "circuit": 3,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "west",
           "datum": "N of SW step",
@@ -2224,7 +2224,7 @@
         {
           "id": "RG-1",
           "circuit": 7,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "west",
           "datum": "N of SW step",
@@ -2247,7 +2247,7 @@
         {
           "id": "HD-1",
           "circuit": 8,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "west",
           "datum": "N of SW step",
@@ -2271,7 +2271,7 @@
         {
           "id": "SW-ENTRY",
           "circuit": 9,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "north",
           "datum": "W of NE corner",
@@ -2290,7 +2290,7 @@
         {
           "id": "L1-MAIN",
           "circuit": 9,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "ceiling",
           "datum": "Kitchen floor center",
@@ -2308,7 +2308,7 @@
         {
           "id": "PEND-1",
           "circuit": 9,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "ceiling",
           "datum": "75\" W of SE, 15\" N of S wall",
@@ -2326,7 +2326,7 @@
         {
           "id": "PEND-2",
           "circuit": 9,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "kitchen",
           "wall": "ceiling",
           "datum": "99\" W of SE, 15\" N of S wall",
@@ -2344,7 +2344,7 @@
       ]
     },
     "dining_living": {
-      "sheet": "E-03",
+      "sheet": "E-04",
       "moulding_and_outlet_height_bands_aff_in": {
         "original_baseboard_top_in": 9.5,
         "original_picture_rail_in": 103.0,
@@ -2375,16 +2375,16 @@
         "outlet_height_check": "18\" AFF places vertical outlet inside lower panel (above 13.5\" rail); 11-1/2\" AFF places horizontal outlet in 4\" stile band (9.5\"–13.5\"). Confirm with Tisa before cutting plaster."
       },
       "walls_in": {
-        "dining_west_d04": {
+        "dining_west_subpanel_wall": {
           "length_in": 155.75,
           "x_in": 147.0,
           "datum_corner": "Dining SW corner (0\" -> North)",
           "measure_boundary": "wall_to_wall",
-          "d04_can_station_north_of_sw_in": 84.0,
-          "d04_can_station_south_of_nw_in": 71.75,
-          "d04_cl_from_dining_casing_in": 23.875,
-          "d04_recommended_center_aff_in": 65.0,
-          "d04_cover_aff_in": [
+          "subpanel_can_station_north_of_sw_in": 84.0,
+          "subpanel_can_station_south_of_nw_in": 71.75,
+          "subpanel_cl_from_dining_casing_in": 23.875,
+          "subpanel_recommended_center_aff_in": 65.0,
+          "subpanel_cover_aff_in": [
             54.0,
             76.0
           ],
@@ -2393,7 +2393,7 @@
             "d": 36.0,
             "h": 78.0
           },
-          "no_d5_outlet_locked": true
+          "no_panel_wall_outlet_locked": true
         },
         "shared_pocket_wall": {
           "x_in": 293.7,
@@ -2404,7 +2404,7 @@
             "L6 (Living side)"
           ]
         },
-        "dining_east_buffet_d02": {
+        "dining_east_buffet_wall": {
           "movable_buffet_two_lower_bays": true,
           "fixed_cabinetry": false
         },
@@ -2442,7 +2442,7 @@
         {
           "id": "D2",
           "circuit": 10,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "dining",
           "wall": "north",
           "datum": "E of NW corner",
@@ -2464,7 +2464,7 @@
         {
           "id": "D3",
           "circuit": 10,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "dining",
           "wall": "south",
           "datum": "E of SW corner",
@@ -2524,7 +2524,7 @@
         {
           "id": "L2",
           "circuit": 10,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "living",
           "wall": "north",
           "datum": "E of NW corner",
@@ -2583,7 +2583,7 @@
         {
           "id": "L5",
           "circuit": 10,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "living",
           "wall": "east_bay",
           "datum": "East bay center",
@@ -2678,7 +2678,7 @@
       ]
     },
     "hallway_bedroom": {
-      "sheet": "E-03",
+      "sheet": "E-04",
       "walls_in": {
         "hallway_north": {
           "length_in": 205.4375,
@@ -2722,7 +2722,7 @@
         {
           "id": "H1",
           "circuit": 10,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "hallway",
           "wall": "south",
           "datum": "Between Bath & Murphy doors",
@@ -2742,7 +2742,7 @@
         {
           "id": "B1",
           "circuit": 10,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "bedroom",
           "wall": "north",
           "datum": "E of Wall A NW corner (-47\" from 61-1/16\" CL)",
@@ -2763,7 +2763,7 @@
         {
           "id": "B2",
           "circuit": 10,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "bedroom",
           "wall": "north",
           "datum": "E of Wall A NW corner (+47\" from 61-1/16\" CL)",
@@ -2784,7 +2784,7 @@
         {
           "id": "B3",
           "circuit": 10,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "bedroom",
           "wall": "south",
           "datum": "Wall C South centerline (60-5/16\" on 120-5/8\" ref)",
@@ -2805,7 +2805,7 @@
         {
           "id": "B4",
           "circuit": 10,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "bedroom",
           "wall": "west",
           "datum": "S of NW corner (Wall D desk/closet wall)",
@@ -2826,7 +2826,7 @@
         {
           "id": "B5",
           "circuit": 10,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "bedroom",
           "wall": "east_bay",
           "datum": "Wall B East bay center",
@@ -2978,8 +2978,38 @@
       ]
     },
     "bathroom": {
-      "sheet": "E-04",
+      "sheet": "E-05",
       "door_lock_2026_11_24": "Pocket door permanently RETIRED -> 28\" × 1-3/8\" outward-swing hallway door (solid South stud wall; active switches permitted)",
+      "resolved_triage_pins": [
+        {
+          "submission_id": "u4-auto-1796005338601",
+          "observed_at": "2026-11-29T18:22:18-08:00",
+          "svg_surface": "renderBathroomSvg (viewBox 0 0 560 326, ox=186, oy=46, S=2.6 px/in)",
+          "pin_pct": {
+            "x_pct": 39.0,
+            "y_pct": 26.1
+          },
+          "inverted_local_bath_in": {
+            "x_in": 12.5,
+            "y_in": 15.0
+          },
+          "inverted_whole_unit_in": {
+            "x_in": 219.5,
+            "y_in": 15.0
+          },
+          "verbatim_note": "the fan is actually located here. You're also missing a main light switch and the vanity lights on the side",
+          "resolution": "Moved BFAN to (219.5\", 15.0\") [local (12.5\", 15.0\") over West end of tub near exterior lightwell] and marked BSW, BLT, B20-L, B20-R, BFAN, V1, T1 all plot_on_e01=True with non-overlapping 1:1 coordinates."
+        }
+      ],
+      "e01_mandatory_visible_devices": [
+        "V1",
+        "T1",
+        "BSW",
+        "BLT",
+        "B20-L",
+        "B20-R",
+        "BFAN"
+      ],
       "walls_in": {
         "north_tub_back": {
           "width_in": 72.125,
@@ -2994,6 +3024,16 @@
           "tub_and_tile_stop_in": 35.0,
           "window_sill_aff_in": 43.0,
           "dry_span_door_to_sill_in": 45.5,
+          "vanity_mirror_center_in": 57.75,
+          "b19_surface_cabinet_aff_in": [
+            50.0,
+            73.62
+          ],
+          "b20_sconces_stations_in": [
+            44.5,
+            71.0
+          ],
+          "b20_sconces_aff_in": 65.0,
           "sink_fit_target_in": "24\" W × 16\"–18\" D",
           "surface_med_cab_target_in": "16\"–18\" W × 24\" H × <=4\" D"
         },
@@ -3003,10 +3043,13 @@
           "tub_outer_apron_in": 33.0,
           "locked_tile_stop_in": 35.0,
           "toilet_supply_stub_in": 37.5,
-          "toilet_rough_in_in": 10.0
+          "toilet_rough_in_in": 10.0,
+          "t1_station_in": 73.4375,
+          "t1_aff_in": 13.0
         },
         "south_entry": {
           "width_in": 72.125,
+          "west_solid_pier_in": 32.625,
           "door_slab_in": "28\" × 1-3/8\" outward-swing to hallway",
           "solid_jamb_switches_permitted": true
         }
@@ -3015,143 +3058,174 @@
         {
           "id": "V1",
           "circuit": 13,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "bathroom",
           "wall": "west",
-          "datum": "S of North tub back wall (vanity left sconce bay)",
+          "plot_on_e01": true,
+          "datum": "S of North tub back wall (vanity GFCI)",
           "measure_boundary": "aff",
           "station_in": 56.0,
+          "local_bath_x_in": 0.0,
+          "local_bath_y_in": 56.0,
           "aff_in": 48.0,
           "x_in": 207.0,
           "y_in": 56.0,
           "provenance": "owner-locked",
           "label": {
-            "en": "V1 — 20A White TR Slim LINE-Only GFCI (GFTR2-W; lights/fan stay ON if tripped)",
-            "es": "V1 — GFCI 20A Delgado solo LINE (GFTR2-W; luces/extractor no se apagan)",
-            "ru": "V1 — УЗО 20А розетка только LINE (GFTR2-W; свет и вытяжка не гаснут)"
+            "en": "V1 — 20A White TR Slim LINE-Only GFCI @ 48\" AFF (lights/fan stay ON if tripped)",
+            "es": "V1 — GFCI 20A Delgado solo LINE a 48\" AFF (luces/extractor siguen encendidos)",
+            "ru": "V1 — УЗО 20А розетка только LINE на 48\" AFF (свет и вытяжка не гаснут)"
           }
         },
         {
           "id": "T1",
           "circuit": 13,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "bathroom",
           "wall": "east",
-          "datum": "S of North tub back wall (toilet right wall)",
+          "plot_on_e01": true,
+          "datum": "S of North tub back wall (73-7/16\" > 36\" from tub rim per NEC 406.9(C) Exc. 2)",
           "measure_boundary": "aff",
-          "station_in": 60.0,
-          "aff_in": 12.5,
+          "station_in": 73.4375,
+          "local_bath_x_in": 72.125,
+          "local_bath_y_in": 73.4375,
+          "aff_in": 13.0,
           "allowed_aff_band_in": [
             12.0,
             13.0
           ],
           "x_in": 279.125,
-          "y_in": 60.0,
+          "y_in": 73.4375,
           "split_ready_spare": 19,
           "provenance": "owner-locked",
           "label": {
-            "en": "T1 — 20A Slim LINE-Only GFCI (separate pre-tile 12/2 leg to JB-BATH for future #19 bidet)",
-            "es": "T1 — GFCI 20A solo LINE (ramal 12/2 previo a azulejo para futuro bidet #19)",
-            "ru": "T1 — УЗО 20А только LINE (отдельная линия 12/2 до плитки под резерв #19 биде)"
+            "en": "T1 — 20A Slim LINE-Only GFCI @ 13\" AFF (pre-tile 12/2 leg -> Spare #19 bidet)",
+            "es": "T1 — GFCI 20A solo LINE a 13\" AFF (ramal 12/2 previo a azulejo -> Reserva #19)",
+            "ru": "T1 — УЗО 20А только LINE на 13\" AFF (линия 12/2 до плитки -> Резерв #19)"
           }
         },
         {
           "id": "BSW",
           "circuit": 13,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "bathroom",
           "wall": "south",
-          "datum": "Solid South jamb beside 28\" outward-swing door",
+          "plot_on_e01": true,
+          "datum": "South solid entry stud wall (9\" E of SW corner beside 28\" outward-swing door)",
           "measure_boundary": "aff",
           "station_in": 9.0,
+          "local_bath_x_in": 9.0,
+          "local_bath_y_in": 82.125,
+          "shell_y_in": 88.0,
           "aff_in": 48.0,
           "x_in": 216.0,
-          "y_in": 88.0,
-          "provenance": "owner-locked",
+          "y_in": 82.125,
+          "controls": [
+            "BLT",
+            "B20-L",
+            "B20-R",
+            "BFAN"
+          ],
+          "provenance": "owner-locked (Tisa pin u4-auto-1796005338601)",
           "label": {
-            "en": "BSW — 2-Gang Bath Switches (Lights + Panasonic FV-0511VQC1 Humidity Fan)",
-            "es": "BSW — Caja Doble Apagadores Baño (Luces + Extractor Panasonic)",
-            "ru": "BSW — 2-клавишный выключатель ванной (Свет + вытяжка Panasonic)"
+            "en": "BSW — 2-Gang Main Light/Vanity Dimmer + Fan Switch @ 48\" AFF (South entry stud wall)",
+            "es": "BSW — Caja Doble Apagador Luz Principal/Apliques + Extractor a 48\" AFF (Muro Sur)",
+            "ru": "BSW — 2-постовой выключатель основного света/бра + вытяжки на 48\" AFF (Южная стена)"
           }
         },
         {
-          "id": "BCL",
+          "id": "BLT",
+          "legacy_alias_id": "BCL",
           "circuit": 13,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "bathroom",
           "wall": "ceiling",
-          "datum": "Tub/shower ceiling",
+          "plot_on_e01": true,
+          "datum": "Bathroom ceiling center",
           "measure_boundary": "wall_to_wall",
-          "x_in": 243.0,
-          "y_in": 36.0,
+          "local_bath_x_in": 36.0625,
+          "local_bath_y_in": 45.0,
+          "x_in": 243.0625,
+          "y_in": 45.0,
           "aff_in": 121.5,
-          "provenance": "plan-derived",
+          "provenance": "owner-locked (Tisa pin u4-auto-1796005338601)",
           "label": {
-            "en": "BCL — Damp/Wet-Rated Tub/Shower Ceiling Light",
-            "es": "BCL — Luz Techo Húmedo Tina/Ducha",
-            "ru": "BCL — Влагозащищённый потолочный свет над ванной"
+            "en": "BLT — Bathroom Ceiling Main Light (damp/wet-rated on BSW dimmer)",
+            "es": "BLT — Luz Principal de Techo Baño (apta zona húmeda en BSW)",
+            "ru": "BLT — Основной потолочный свет ванной (влагозащищённый от BSW)"
           }
         },
         {
-          "id": "BVL-L",
+          "id": "B20-L",
+          "legacy_alias_id": "BVL-L",
           "circuit": 13,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "bathroom",
           "wall": "west",
-          "datum": "S of North wall (left of surface cabinet)",
+          "plot_on_e01": true,
+          "datum": "West wall 44-1/2\" S of North back wall (left of B19 mirror/cabinet)",
           "measure_boundary": "aff",
-          "station_in": 50.0,
+          "station_in": 44.5,
+          "local_bath_x_in": 0.0,
+          "local_bath_y_in": 44.5,
           "x_in": 207.0,
-          "y_in": 50.0,
-          "aff_in": 66.0,
-          "provenance": "to_verify_with_cabinet",
+          "y_in": 44.5,
+          "aff_in": 65.0,
+          "provenance": "owner-locked (Rev R3 B20 + Tisa pin u4-auto-1796005338601)",
           "label": {
-            "en": "BVL-L — Vanity Sconce Left (verify w/ 16\"–18\"×24\" surface cabinet)",
-            "es": "BVL-L — Aplique Izq. Lavabo (verificar con botiquín 16\"–18\"×24\")",
-            "ru": "BVL-L — Левое бра у раковины (сверить с навесным шкафом 16\"–18\"×24\")"
+            "en": "B20-L — West Vanity Side Sconce Left @ 65\" AFF (flanking B19 cabinet)",
+            "es": "B20-L — Aplique Lateral Izq. Lavabo a 65\" AFF (flanqueando botiquín B19)",
+            "ru": "B20-L — Левое боковое бра у раковины на 65\" AFF (у шкафа B19)"
           }
         },
         {
-          "id": "BVL-R",
+          "id": "B20-R",
+          "legacy_alias_id": "BVL-R",
           "circuit": 13,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "bathroom",
           "wall": "west",
-          "datum": "S of North wall (right of surface cabinet)",
+          "plot_on_e01": true,
+          "datum": "West wall 71\" S of North back wall (right of B19 mirror/cabinet)",
           "measure_boundary": "aff",
-          "station_in": 66.0,
+          "station_in": 71.0,
+          "local_bath_x_in": 0.0,
+          "local_bath_y_in": 71.0,
           "x_in": 207.0,
-          "y_in": 66.0,
-          "aff_in": 66.0,
-          "provenance": "to_verify_with_cabinet",
+          "y_in": 71.0,
+          "aff_in": 65.0,
+          "provenance": "owner-locked (Rev R3 B20 + Tisa pin u4-auto-1796005338601)",
           "label": {
-            "en": "BVL-R — Vanity Sconce Right (verify w/ 16\"–18\"×24\" surface cabinet)",
-            "es": "BVL-R — Aplique Der. Lavabo (verificar con botiquín 16\"–18\"×24\")",
-            "ru": "BVL-R — Правое бра у раковины (сверить с навесным шкафом 16\"–18\"×24\")"
+            "en": "B20-R — West Vanity Side Sconce Right @ 65\" AFF (flanking B19 cabinet)",
+            "es": "B20-R — Aplique Lateral Der. Lavabo a 65\" AFF (flanqueando botiquín B19)",
+            "ru": "B20-R — Правое боковое бра у раковины на 65\" AFF (у шкафа B19)"
           }
         },
         {
           "id": "BFAN",
           "circuit": 13,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "bathroom",
           "wall": "ceiling",
-          "datum": "Bathroom ceiling",
+          "plot_on_e01": true,
+          "datum": "12-1/2\" E of West window wall, 15\" S of North tub back wall (Tisa pin x_pct=39, y_pct=26.1)",
           "measure_boundary": "wall_to_wall",
-          "x_in": 258.0,
-          "y_in": 44.0,
+          "local_bath_x_in": 12.5,
+          "local_bath_y_in": 15.0,
+          "x_in": 219.5,
+          "y_in": 15.0,
           "aff_in": 121.5,
-          "provenance": "owner-locked",
+          "provenance": "field-verified-pin (Tisa u4-auto-1796005338601 @ x_pct=39.0, y_pct=26.1)",
           "label": {
-            "en": "BFAN — Panasonic FV-0511VQC1 WhisperSense Humidity Fan",
-            "es": "BFAN — Extractor de Humedad Panasonic FV-0511VQC1",
-            "ru": "BFAN — Вытяжной вентилятор Panasonic FV-0511VQC1"
+            "en": "BFAN — Panasonic FV-0511VQC1 Exhaust Fan @ (219.5\", 15.0\") [West tub end per Tisa pin]",
+            "es": "BFAN — Extractor Panasonic FV-0511VQC1 en (219.5\", 15.0\") [extremo Oeste tina según pin]",
+            "ru": "BFAN — Вытяжка Panasonic FV-0511VQC1 в (219.5\", 15.0\") [западный край ванны по пину]"
           }
         }
       ]
     },
     "laundry": {
-      "sheet": "E-04",
+      "sheet": "E-05",
       "appliance_lock": "LG WKG101HVA Gas WashTower (27\" W × 74-3/8\" H × 30-3/8\" D; 55\" open-door depth + 4\" rear; move in BEFORE hanging 8-1/4\" Murphy bookcase door)",
       "walls_in": {
         "north_rear": {
@@ -3177,7 +3251,7 @@
         {
           "id": "LAUN-1",
           "circuit": 14,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "laundry",
           "wall": "east",
           "datum": "East/Right wall centered (38.6\" S of North back wall)",
@@ -3188,15 +3262,15 @@
           "y_in": 44.0,
           "provenance": "owner-locked",
           "label": {
-            "en": "LAUN-1 — 1× Plain White TR Duplex @ 38\" AFF (both 120V LG WKG101HVA plugs; DF at D04 #14; clears 8-1/4\" Murphy door)",
-            "es": "LAUN-1 — 1× Contacto Blanco TR a 38\" AFF (ambos enchufes LG WKG101HVA; DF en D04 #14; libra puerta Murphy 8-1/4\")",
-            "ru": "LAUN-1 — 1× белая розетка TR на 38\" AFF (обе вилки LG WKG101HVA; АВДТ в D04 #14; не мешает двери Murphy 8-1/4\")"
+            "en": "LAUN-1 — 1× Plain White TR Duplex @ 38\" AFF (both 120V LG WKG101HVA plugs; DF at Dining Subpanel #14; clears 8-1/4\" Murphy door)",
+            "es": "LAUN-1 — 1× Contacto Blanco TR a 38\" AFF (ambos enchufes LG WKG101HVA; DF en Subtablero #14; libra puerta Murphy 8-1/4\")",
+            "ru": "LAUN-1 — 1× белая розетка TR на 38\" AFF (обе вилки LG WKG101HVA; АВДТ в щите #14; не мешает двери Murphy 8-1/4\")"
           }
         }
       ]
     },
     "attic_and_jboxes": {
-      "sheet": "E-05",
+      "sheet": "E-06",
       "attic_section_in": {
         "flat_roof_clear_height_in": 66.0,
         "zero_roof_penetrations": true,
@@ -3257,7 +3331,7 @@
         {
           "id": "F1-DISC",
           "circuit": 15,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "x_in": 174.0,
           "y_in": 258.0,
           "aff_in": 131.5,
@@ -3270,7 +3344,7 @@
         {
           "id": "AREC",
           "circuit": 16,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "x_in": 174.0,
           "y_in": 210.0,
           "aff_in": 131.5,
@@ -3284,7 +3358,7 @@
         {
           "id": "ASW",
           "circuit": 16,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "room": "stair_landing",
           "x_in": 138.0,
           "y_in": 74.0,
@@ -3299,7 +3373,7 @@
         {
           "id": "ALED-1",
           "circuit": 16,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "x_in": 142.0,
           "y_in": 118.0,
           "aff_in": 180.0,
@@ -3312,7 +3386,7 @@
         {
           "id": "ALED-2",
           "circuit": 16,
-          "panel": "D04",
+          "panel": "DINING_SUBPANEL",
           "x_in": 174.0,
           "y_in": 200.0,
           "aff_in": 180.0,
@@ -3498,9 +3572,9 @@
       },
       "owner_crew_totals_ft": {
         "12/2": {
-          "net_ft": 573.0,
-          "gross_15pct_ft": 659,
-          "gross_20pct_ft": 688
+          "net_ft": 572.0,
+          "gross_15pct_ft": 658,
+          "gross_20pct_ft": 687
         },
         "14/2": {
           "net_ft": 143.7,
@@ -3515,9 +3589,9 @@
       },
       "whole_unit_incl_next_hvac_totals_ft": {
         "12/2": {
-          "net_ft": 587.4,
-          "gross_15pct_ft": 676,
-          "gross_20pct_ft": 705
+          "net_ft": 586.4,
+          "gross_15pct_ft": 675,
+          "gross_20pct_ft": 704
         },
         "14/2": {
           "net_ft": 208.8,
@@ -3616,8 +3690,8 @@
           "circuit_id": "C13",
           "owner_scope": "OWNER_CREW",
           "cable_type": "12/2",
-          "est_net_ft": 135.9,
-          "est_gross_15pct_ft": 157
+          "est_net_ft": 134.9,
+          "est_gross_15pct_ft": 156
         },
         {
           "space": 14,
