@@ -12,6 +12,34 @@
     "pin": true
   },
   {
+    "title": "2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf",
+    "titleEn": "Dining Subpanel Printable Plan (3 Pages · 20-Space Schedule & 7 Attic J-Boxes · Rev R9) · English",
+    "titleEs": "Plano Imprimible del Subtablero Comedor (3 Hojas · 20 Espacios y 7 Cajas Ático · Rev R9) · inglés",
+    "titleRu": "Печатный план Щитка столовой (3 стр. · 20 автоматов и 7 коробок · Rev R9) · английский",
+    "id": "2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN",
+    "path": "documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf",
+    "date": "2026-11-30",
+    "rev": "R9",
+    "pages": 3,
+    "lang": "en",
+    "pairId": "u4-dining-subpanel-r9-pdf",
+    "pin": true
+  },
+  {
+    "title": "2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf",
+    "titleEn": "Dining Subpanel Printable Plan (3 Pages · 20-Space Schedule & 7 Attic J-Boxes · Rev R9) · Spanish",
+    "titleEs": "Plano Imprimible del Subtablero Comedor (3 Hojas · 20 Espacios y 7 Cajas Ático · Rev R9) · español",
+    "titleRu": "Печатный план Щитка столовой (3 стр. · 20 автоматов и 7 коробок · Rev R9) · испанский",
+    "id": "2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES",
+    "path": "documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf",
+    "date": "2026-11-30",
+    "rev": "R9",
+    "pages": 3,
+    "lang": "es",
+    "pairId": "u4-dining-subpanel-r9-pdf",
+    "pin": true
+  },
+  {
     "title": "2026-11-29_U4_Electrical_Official-Plan-and-Mappings_RevR9",
     "titleEn": "Official Electrical Plan & Two-Mapping Directory (Rev R9 · Google Doc)",
     "titleEs": "Plan Eléctrico Oficial y Directorio de Dos Mapeos (Rev R9 · Google Doc)",

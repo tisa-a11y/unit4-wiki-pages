@@ -36,6 +36,34 @@
     "pin": true
   },
   {
+    "title": "2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_EN.pdf",
+    "titleEn": "Laundry & Doorway B Murphy Bookcase Door Printable Plan (4 Pages · Rev R3) · English",
+    "titleEs": "Plano Imprimible Puerta Librero Murphy en Lavandería (4 Hojas · Rev R3) · inglés",
+    "titleRu": "Печатный план потайной шкаф-двери Murphy в прачечной (4 стр. · Rev R3) · английский",
+    "id": "2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_EN",
+    "path": "documents/laundry/2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_EN.pdf",
+    "date": "2026-11-30",
+    "rev": "R3",
+    "pages": 4,
+    "lang": "en",
+    "pairId": "u4-laundry-murphy-r3-pdf",
+    "pin": true
+  },
+  {
+    "title": "2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_ES.pdf",
+    "titleEn": "Laundry & Doorway B Murphy Bookcase Door Printable Plan (4 Pages · Rev R3) · Spanish",
+    "titleEs": "Plano Imprimible Puerta Librero Murphy en Lavandería (4 Hojas · Rev R3) · español",
+    "titleRu": "Печатный план потайной шкаф-двери Murphy в прачечной (4 стр. · Rev R3) · испанский",
+    "id": "2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_ES",
+    "path": "documents/laundry/2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_ES.pdf",
+    "date": "2026-11-30",
+    "rev": "R3",
+    "pages": 4,
+    "lang": "es",
+    "pairId": "u4-laundry-murphy-r3-pdf",
+    "pin": true
+  },
+  {
     "title": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_EN.pdf",
     "titleEn": "Official Electrical Sheets — Module 2: Sheet E-24: Laundry WashTower @ 38\" AFF (#14) (Rev R5) · English",
     "titleEs": "Hojas Eléctricas Oficiales — Módulo 2: Hoja E-24: Lavandería a 38\" AFF (#14) (Rev R5) · inglés",
@@ -44,8 +72,9 @@
     "date": "2026-11-23",
     "lang": "en",
     "pairId": "u4-elec-mod2-r5-pdf",
-    "pin": true,
-    "titleRu": "Официальные электросхемы — Модуль 2, лист E-24: Прачечная LG WashTower на 38\" от пола (#14, Rev R5) · английский"
+    "pin": false,
+    "titleRu": "Официальные электросхемы — Модуль 2, лист E-24: Прачечная LG WashTower на 38\" от пола (#14, Rev R5) · английский",
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_ES.pdf",
@@ -56,8 +85,9 @@
     "date": "2026-11-23",
     "lang": "es",
     "pairId": "u4-elec-mod2-r5-pdf",
-    "pin": true,
-    "titleRu": "Официальные электросхемы — Модуль 2, лист E-24: Прачечная LG WashTower на 38\" от пола (#14, Rev R5) · испанский"
+    "pin": false,
+    "titleRu": "Официальные электросхемы — Модуль 2, лист E-24: Прачечная LG WashTower на 38\" от пола (#14, Rev R5) · испанский",
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_RU.pdf",
@@ -69,7 +99,8 @@
     "date": "2026-11-23",
     "lang": "ru",
     "pairId": "u4-elec-mod2-r5-pdf",
-    "pin": true
+    "pin": false,
+    "history": true
   },
   {
     "title": "2026-11-24_U4_laundry_murphy-door-interactive_R2_EN.pdf",
@@ -80,8 +111,9 @@
     "date": "2026-11-20",
     "lang": "en",
     "pairId": "murphy-door-printable",
-    "pin": true,
-    "titleRu": "Печатный план двери-стеллажа Murphy R2 · английский · 24 нояб."
+    "pin": false,
+    "titleRu": "Печатный план двери-стеллажа Murphy R2 · английский · 24 нояб.",
+    "history": true
   },
   {
     "title": "2026-11-24_U4_laundry_murphy-door-interactive_R2_ES.pdf",
@@ -92,8 +124,9 @@
     "date": "2026-11-20",
     "lang": "es",
     "pairId": "murphy-door-printable",
-    "pin": true,
-    "titleRu": "Печатный план двери-стеллажа Murphy R2 · испанский · 24 нояб."
+    "pin": false,
+    "titleRu": "Печатный план двери-стеллажа Murphy R2 · испанский · 24 нояб.",
+    "history": true
   },
   {
     "title": "2026-11-02_U4_laundry_murphy-door-drawings_EN_RevA.pdf",

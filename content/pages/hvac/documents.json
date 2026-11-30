@@ -36,6 +36,34 @@
     "pin": true
   },
   {
+    "title": "2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_EN.pdf",
+    "titleEn": "HVAC Furnace, Room Ducts & Sidewall Exhaust Printable Plan (2 Pages · Rev R5) · English",
+    "titleEs": "Plano Imprimible de Calefactor, Ductos y Salida Lateral (2 Hojas · Rev R5) · inglés",
+    "titleRu": "Печатный план печи, воздуховодов и бокового выброса (2 стр. · Rev R5) · английский",
+    "id": "2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_EN",
+    "path": "documents/hvac/2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_EN.pdf",
+    "date": "2026-11-30",
+    "rev": "R5",
+    "pages": 2,
+    "lang": "en",
+    "pairId": "u4-hvac-furnace-r5-pdf",
+    "pin": true
+  },
+  {
+    "title": "2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_ES.pdf",
+    "titleEn": "HVAC Furnace, Room Ducts & Sidewall Exhaust Printable Plan (2 Pages · Rev R5) · Spanish",
+    "titleEs": "Plano Imprimible de Calefactor, Ductos y Salida Lateral (2 Hojas · Rev R5) · español",
+    "titleRu": "Печатный план печи, воздуховодов и бокового выброса (2 стр. · Rev R5) · испанский",
+    "id": "2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_ES",
+    "path": "documents/hvac/2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_ES.pdf",
+    "date": "2026-11-30",
+    "rev": "R5",
+    "pages": 2,
+    "lang": "es",
+    "pairId": "u4-hvac-furnace-r5-pdf",
+    "pin": true
+  },
+  {
     "title": "2026-11-24_U4_hvac_layout_R4_EN.pdf",
     "titleEn": "Attic furnace and ducts layout · English · Nov 22",
     "titleEs": "Plano de calefacción y ductos en ático · inglés · 22 nov",
@@ -44,8 +72,9 @@
     "date": "2026-11-22",
     "lang": "en",
     "pairId": "hvac-layout-printable-current",
-    "pin": true,
-    "titleRu": "План чердачной печи и воздуховодов R4 · английский · 24 нояб."
+    "pin": false,
+    "titleRu": "План чердачной печи и воздуховодов R4 · английский · 24 нояб.",
+    "history": true
   },
   {
     "title": "2026-11-24_U4_hvac_layout_R4_ES.pdf",
@@ -56,8 +85,9 @@
     "date": "2026-11-22",
     "lang": "es",
     "pairId": "hvac-layout-printable-current",
-    "pin": true,
-    "titleRu": "План чердачной печи и воздуховодов R4 · испанский · 24 нояб."
+    "pin": false,
+    "titleRu": "План чердачной печи и воздуховодов R4 · испанский · 24 нояб.",
+    "history": true
   },
   {
     "title": "Attic hatch and walkway build guide (English)",

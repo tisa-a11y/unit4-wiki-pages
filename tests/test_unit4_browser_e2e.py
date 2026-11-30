@@ -651,6 +651,143 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
             self.assertIn(slug, self.page.url, f"Redirect {old_path} landed on {self.page.url}")
             self.assertEqual(errors, [], f"Errors during redirect {old_path}: {errors}")
 
+    async def test_all_10_plans_top_tab_arrows_and_static_printable_pdfs(self):
+        """Verifies all 10 interactive plans expose 1:1 static printable EN/ES PDFs (HTTP 200 %PDF-),
+        direct Print PDF buttons (#u4hPdfBtn + inline .u4h-inline-pdf-btn + #home/#rail/#doc PDF buttons),
+        and working top ← Prev / Next → arrow buttons across every interactive tablist."""
+        errors: list[str] = []
+        self.page.on("pageerror", lambda err: errors.append(str(err)))
+
+        # 1. Verify #home renders 10 paired Interactive + Static PDF quick-launch pills
+        await self.page.set_viewport_size({"width": 1440, "height": 900})
+        await self.page.goto(f"{self.base_url}/?lang=en#home")
+        await self.page.wait_for_selector("#u4-home-plans-strip", state="visible", timeout=10000)
+        home_pdfs = await self.page.evaluate(
+            """() => ({
+                stripPdfs: [...document.querySelectorAll('#u4-home-plans-strip a.u4-home-plan-pdf[data-direct-pdf="1"]')].map(a => a.getAttribute('href')),
+                railPdfs: [...document.querySelectorAll('#u4-rail-plans-grp a.u4-rail-pdf-btn[data-direct-pdf="1"]')].map(a => a.getAttribute('href')),
+                overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
+            })"""
+        )
+        self.assertEqual(len(home_pdfs["stripPdfs"]), 10, f"Expected 10 direct PDF buttons on #home strip: {home_pdfs}")
+        self.assertEqual(len(home_pdfs["railPdfs"]), 10, f"Expected 10 direct PDF buttons in sidebar: {home_pdfs}")
+        self.assertEqual(home_pdfs["overflowPx"], 0)
+
+        # 2. Verify #doc:<id> PDF viewer exposes unmistakable direct Print / Open Static PDF button
+        await self.page.goto(f"{self.base_url}/?lang=en#doc:2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN")
+        await self.page.wait_for_selector("a.u4-direct-pdf-btn[data-direct-pdf='1']", state="visible", timeout=10000)
+        doc_btn_href = await self.page.get_attribute("a.u4-direct-pdf-btn[data-direct-pdf='1']", "href")
+        self.assertTrue(doc_btn_href and doc_btn_href.endswith(".pdf"), f"Unexpected #doc PDF href: {doc_btn_href}")
+
+        # 3. Verify all 10 active interactive plans: static EN/ES PDFs exist on disk (%PDF-) AND top ← Prev / Next → arrows advance & return cleanly
+        all_10_slugs = (
+            "bathroom-electrical",
+            "bathroom-tile",
+            "bathroom-wainscot",
+            "kitchen-electrical",
+            "kitchen-west-ks4",
+            "kitchen-floor-plan",
+            "dining-subpanel",
+            "attic-hatch",
+            "hvac-layout",
+            "murphy-door",
+        )
+        for slug in all_10_slugs:
+            with self.subTest(plan=slug):
+                errors.clear()
+                await self.page.set_viewport_size({"width": 1440, "height": 900})
+                await self.page.goto(f"{self.base_url}/plans/{slug}/?standalone=1&lang=en")
+                await self.page.wait_for_load_state("networkidle")
+                await self.page.wait_for_timeout(180)
+
+                nav_info = await self.page.evaluate(
+                    """() => {
+                        const pair = window.U4PlanNav && window.U4PlanNav.getStaticPdfPair ? window.U4PlanNav.getStaticPdfPair() : null;
+                        const topPdf = document.getElementById('u4hPdfBtn');
+                        const inlinePdf = document.querySelector('.u4h-inline-pdf-btn.is-primary');
+                        const shell = document.querySelector('.u4h-tab-nav-shell');
+                        const prevBtn = shell ? shell.querySelector('.u4h-tab-arrow.is-prev') : null;
+                        const nextBtn = shell ? shell.querySelector('.u4h-tab-arrow.is-next') : null;
+                        const tabs = shell ? [...shell.querySelectorAll('[role="tablist"] .u4h-clickable-tab')] : [];
+                        const activeIdx = tabs.findIndex(b => b.getAttribute('aria-selected') === 'true');
+                        const badgeTxt = (shell && shell.querySelector('.u4h-tab-pos-badge') || {}).textContent || '';
+                        return {
+                            pair,
+                            topPdfHref: topPdf ? topPdf.getAttribute('href') : '',
+                            topPdfTag: topPdf ? topPdf.tagName : '',
+                            inlinePdfHref: inlinePdf ? inlinePdf.getAttribute('href') : '',
+                            hasShell: Boolean(shell && prevBtn && nextBtn),
+                            prevDisabled: prevBtn ? prevBtn.disabled : null,
+                            nextDisabled: nextBtn ? nextBtn.disabled : null,
+                            tabCount: tabs.length,
+                            activeIdx,
+                            badgeTxt,
+                            overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
+                        };
+                    }"""
+                )
+                self.assertEqual(errors, [], f"Runtime errors on {slug}: {errors}")
+                self.assertEqual(nav_info["overflowPx"], 0, f"Desktop overflow on {slug}")
+                self.assertEqual(nav_info["topPdfTag"], "A", f"#u4hPdfBtn must be direct <a> link on {slug}")
+                self.assertTrue(nav_info["topPdfHref"].endswith("_EN.pdf"), f"Expected _EN.pdf on {slug}, got {nav_info['topPdfHref']}")
+                self.assertEqual(nav_info["inlinePdfHref"], nav_info["topPdfHref"])
+                self.assertTrue(nav_info["hasShell"], f"Missing .u4h-tab-nav-shell arrow bar on {slug}: {nav_info}")
+                self.assertGreaterEqual(nav_info["tabCount"], 2, f"Expected >=2 tabs on {slug}")
+                self.assertEqual(nav_info["activeIdx"], 0)
+                self.assertTrue(nav_info["prevDisabled"])
+                self.assertFalse(nav_info["nextDisabled"])
+                self.assertIn(f"Tab 1 of {nav_info['tabCount']}", nav_info["badgeTxt"])
+
+                # Verify both EN and ES static PDFs resolve to real %PDF- files >= 40 KB
+                for lang_key in ("en", "es"):
+                    rel_pdf = nav_info["pair"][lang_key].replace("../../", "")
+                    pdf_disk = ROOT / rel_pdf
+                    self.assertTrue(pdf_disk.is_file(), f"Missing static PDF on disk for {slug} ({lang_key}): {pdf_disk}")
+                    self.assertEqual(pdf_disk.read_bytes()[:5], b"%PDF-")
+                    self.assertGreater(pdf_disk.stat().st_size, 40_000)
+
+                # Click top Next → arrow button -> advances to Tab 2
+                await self.page.click(".u4h-tab-nav-shell .u4h-tab-arrow.is-next")
+                await self.page.wait_for_timeout(140)
+                step2 = await self.page.evaluate(
+                    """() => {
+                        const shell = document.querySelector('.u4h-tab-nav-shell');
+                        const prevBtn = shell.querySelector('.u4h-tab-arrow.is-prev');
+                        const tabs = [...shell.querySelectorAll('[role="tablist"] .u4h-clickable-tab')];
+                        return {
+                            activeIdx: tabs.findIndex(b => b.getAttribute('aria-selected') === 'true'),
+                            prevDisabled: prevBtn.disabled,
+                            badgeTxt: (shell.querySelector('.u4h-tab-pos-badge') || {}).textContent || ''
+                        };
+                    }"""
+                )
+                self.assertEqual(step2["activeIdx"], 1, f"Next → arrow did not advance to Tab 2 on {slug}: {step2}")
+                self.assertFalse(step2["prevDisabled"])
+                self.assertIn(f"Tab 2 of {nav_info['tabCount']}", step2["badgeTxt"])
+
+                # Click top ← Prev arrow button -> returns to Tab 1
+                await self.page.click(".u4h-tab-nav-shell .u4h-tab-arrow.is-prev")
+                await self.page.wait_for_timeout(140)
+                step1_back = await self.page.evaluate(
+                    """() => {
+                        const shell = document.querySelector('.u4h-tab-nav-shell');
+                        const prevBtn = shell.querySelector('.u4h-tab-arrow.is-prev');
+                        const tabs = [...shell.querySelectorAll('[role="tablist"] .u4h-clickable-tab')];
+                        return {
+                            activeIdx: tabs.findIndex(b => b.getAttribute('aria-selected') === 'true'),
+                            prevDisabled: prevBtn.disabled
+                        };
+                    }"""
+                )
+                self.assertEqual(step1_back["activeIdx"], 0, f"← Prev arrow did not return to Tab 1 on {slug}: {step1_back}")
+                self.assertTrue(step1_back["prevDisabled"])
+
+                # Mobile 390px overflow check with new arrow bar & inline PDF group
+                await self.page.set_viewport_size({"width": 390, "height": 844})
+                await self.page.wait_for_timeout(80)
+                mob_overflow = await self.page.evaluate("() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth)")
+                self.assertEqual(mob_overflow, 0, f"Mobile 390px horizontal overflow on {slug}: {mob_overflow}px")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -226,9 +226,9 @@
           },
           {
             id: "p1c",
-            en: "Verify the Kitchen East backside (13\"–27-1/2\" N × 53\"–77\" AFF) is taped RED with zero drywall/cabinet screws.",
-            es: "Verifica que el respaldo Este en Cocina (13\"–27-1/2\" N × 53\"–77\" AFF) esté marcado en ROJO sin tornillos.",
-            ru: "Проверьте красную запретную разметку за щитом со стороны кухни (13\"–27-1/2\" × 53\"–77\" AFF)."
+            en: "Verify the Kitchen East backside (13\"–27-1/2\" N × 53\"–121.5\" AFF) is steel-plated and taped RED with zero drywall/cabinet screws.",
+            es: "Verifica que el respaldo Este en Cocina (13\"–27-1/2\" N × 53\"–121.5\" AFF) lleve placas de acero y marca ROJA sin tornillos.",
+            ru: "Проверьте стальные накладки и красную запретную разметку за щитом со стороны кухни (13\"–27-1/2\" × 53\"–121.5\" AFF)."
           },
           {
             id: "p1d",
