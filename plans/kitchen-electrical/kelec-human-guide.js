@@ -377,7 +377,7 @@
       '<text x="' + ux(232).toFixed(1) + '" y="' + uy(224).toFixed(1) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#075985">' + esc(t("DINING ROOM", "COMEDOR", "СТОЛОВАЯ")) + '</text>' +
       '<text x="' + ux(402).toFixed(1) + '" y="' + uy(224).toFixed(1) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#075985">' + esc(t("LIVING ROOM", "SALA", "ГОСТИНАЯ")) + '</text>' +
       '<text x="' + ux(250).toFixed(1) + '" y="' + uy(122).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#334155">' + esc(t("HALLWAY", "PASILLO", "КОРИДОР")) + '</text>' +
-      '<text x="' + ux(243).toFixed(1) + '" y="' + uy(44).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#166534">' + esc(t("BATHROOM", "BAÑO", "ВАННАЯ")) + '</text>' +
+      '<text x="' + ux(246).toFixed(1) + '" y="' + uy(30).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#166534">' + esc(t("BATHROOM", "BAÑO", "ВАННАЯ")) + '</text>' +
       '<text x="' + ux(297.2).toFixed(1) + '" y="' + uy(44).toFixed(1) + '" text-anchor="middle" font-size="6.4" font-weight="800" fill="#9A3412">' + esc(t("LAUNDRY", "LAV.", "ПРАЧ.")) + '</text>' +
       '<text x="' + ux(414).toFixed(1) + '" y="' + uy(68).toFixed(1) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#3730A3">' + esc(t("BEDROOM", "RECÁMARA", "СПАЛЬНЯ")) + '</text>' +
 
@@ -394,8 +394,14 @@
       devBox(64,   234.25, "DW",   "DW #5", 0, 13, "middle", "Under-Sink LEFT (#5 DW 20A GFCI @ 14\" AFF)", "#93C5FD") +
       devBox(64,   227.0,  "GD",   "GD #6", 0, -6, "middle", "Under-Sink RIGHT (#6 Disposal 15A GFCI @ 14\" AFF)", "#93C5FD") +
       devBox(141,  108.0,  "LT",   "3-SW #9", -4, -7, "end", "Entry 3-Switch (#9 · 6\" W of NE @ 48\" AFF)", "#FDE68A") +
-      devBox(207,  58,     "BATH", "V1 #13", -7, 2, "end", "Bath Vanity V1 (#13 · 20A LINE GFCI @ 48\" AFF)", "#86EFAC") +
-      devBox(279,  60,     "BATH", "T1 #13", 7, 2, "start", "Bath Toilet T1 (#13 · 20A LINE GFCI @ 12\"–13\" AFF)", "#86EFAC") +
+      // All 7 Bathroom #13 devices (r5 canonical coordinates incl. Tisa's 18:22 PT BFAN pin)
+      devBox(219.5,  15.0,    "BATH", "BFAN #13", 6, 2, "start", "Bath Humidity Fan BFAN (#13 · 219.5\", 15.0\" — Tisa pin)", "#86EFAC") +
+      devBox(243.06, 45.0,    "BATH", "BLT #13", 0, -7, "middle", "Bath Ceiling Main Light BLT (#13 · 243.06\", 45.0\")", "#FEF3C7") +
+      devBox(216.0,  82.125,  "BATH", "BSW #13", 7, -3, "start", "Bath 2-Gang Switch BSW (#13 · South jamb @ 48\" AFF)", "#FCA5A5") +
+      devBox(207.0,  44.5,    "BATH", "B20-L", -6, -1, "end", "Bath Vanity Left Sconce B20-L (#13 · West wall @ 65\" AFF)", "#FEF3C7") +
+      devBox(207.0,  56.0,    "BATH", "V1 #13", -6, 2, "end", "Bath Vanity V1 (#13 · 20A LINE GFCI @ 48\" AFF)", "#86EFAC") +
+      devBox(207.0,  71.0,    "BATH", "B20-R", -6, 4, "end", "Bath Vanity Right Sconce B20-R (#13 · West wall @ 65\" AFF)", "#FEF3C7") +
+      devBox(279.125,73.4375, "BATH", "T1 #13", 6, 2, "start", "Bath Toilet T1 (#13 · 20A LINE GFCI @ 13\" AFF · pre-tile leg)", "#86EFAC") +
       devBox(315.4,52,     "LAUN", "L14 #14", 7, 2, "start", "Laundry WashTower (#14 · Plain TR East @ 38\" AFF)", "#FDBA74") +
       devBox(174,  258,    "HVAC", "F1 #15", 0, 12, "middle", "Attic Furnace F1 (#15 · NEXT HVAC @ 174\", 258\")", "#CBD5E1") +
       devBox(159,  228,    "ATTIC-SVC", "GFCI #16", 7, 3, "start", "Attic Service LINE GFCI (#16 · NEXT HVAC <=25 ft)", "#99F6E4") +
@@ -598,28 +604,45 @@
     function bx(x) { return ox + x * S; }
     function by(y) { return oy + y * S; }
     var floorSvg = '<svg viewBox="0 0 560 326" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="326" fill="#F8FAFC" rx="8"/>' +
-      '<text x="280" y="22" text-anchor="middle" font-size="10.4" font-weight="800" fill="#0F2537">' + esc(t("BATHROOM 1:1 PLAN (72-1/8\" × 82-1/8\") · #13 ALL-IN-ONE", "BAÑO 1:1 (72-1/8\" × 82-1/8\") · #13 TODO-EN-UNO", "ВАННАЯ 1:1 (72-1/8\" × 82-1/8\") · #13")) + '</text>' +
+      '<text x="280" y="22" text-anchor="middle" font-size="10.4" font-weight="800" fill="#0F2537">' + esc(t("BATHROOM 1:1 PLAN (72-1/8\" × 82-1/8\") · #13 ALL 7 DEVICES", "BAÑO 1:1 (72-1/8\" × 82-1/8\") · #13 (7 DISPOSITIVOS)", "ВАННАЯ 1:1 (72-1/8\" × 82-1/8\") · #13 (7 ТОЧЕК)")) + '</text>' +
       svgCompass(524, 42) +
       '<rect x="' + bx(0) + '" y="' + by(0) + '" width="' + (72.125 * S).toFixed(1) + '" height="' + (82.125 * S).toFixed(1) + '" fill="#F0FDF4" stroke="#15803D" stroke-width="2.2"/>' +
       '<rect x="' + bx(0) + '" y="' + by(0) + '" width="' + (72.125 * S).toFixed(1) + '" height="' + (32 * S).toFixed(1) + '" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>' +
-      '<text x="' + bx(36).toFixed(1) + '" y="' + by(18).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0369A1">TUB / SHOWER</text>' +
-      '<circle cx="' + bx(0).toFixed(1) + '" cy="' + by(56).toFixed(1) + '" r="6.5" fill="#FEF08A" stroke="#15803D" stroke-width="1.8"/><text x="' + (bx(0) - 10).toFixed(1) + '" y="' + by(56).toFixed(1) + '" text-anchor="end" font-size="7.4" font-weight="800" fill="#166534">V1 LINE GFCI @ ' + esc(fmtIn(48 + off())) + '</text>' +
-      '<circle cx="' + bx(72.125).toFixed(1) + '" cy="' + by(56).toFixed(1) + '" r="6.5" fill="#FEF08A" stroke="#15803D" stroke-width="1.8"/><text x="' + (bx(72.125) + 10).toFixed(1) + '" y="' + by(56).toFixed(1) + '" font-size="7.4" font-weight="800" fill="#166534">T1 LINE GFCI @ ' + esc(fmtIn(12.5 + off())) + '</text>' +
+      '<text x="' + bx(44).toFixed(1) + '" y="' + by(18).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#0369A1">TUB / SHOWER</text>' +
+      // 1. BFAN Humidity Fan (12.5", 15.0" — exact Tisa 18:22 PT pin)
+      '<circle cx="' + bx(12.5).toFixed(1) + '" cy="' + by(15.0).toFixed(1) + '" r="8.5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/>' +
+      '<text x="' + bx(12.5).toFixed(1) + '" y="' + (by(15.0) + 2.4).toFixed(1) + '" text-anchor="middle" font-size="6.0" font-weight="800" fill="#166534">BFAN</text>' +
+      // 2. BLT Ceiling Main Light (36.06", 45.0")
+      '<circle cx="' + bx(36.06).toFixed(1) + '" cy="' + by(45.0).toFixed(1) + '" r="7.0" fill="#FEF3C7" stroke="#A15206" stroke-width="1.6"/>' +
+      '<text x="' + bx(36.06).toFixed(1) + '" y="' + (by(45.0) + 2.3).toFixed(1) + '" text-anchor="middle" font-size="5.8" font-weight="800" fill="#92400E">BLT</text>' +
+      // 3 & 4. West Wall Vanity Sconces B20-L (0, 44.5") & B20-R (0, 71.0") @ 65" AFF
+      '<circle cx="' + bx(0).toFixed(1) + '" cy="' + by(44.5).toFixed(1) + '" r="5.2" fill="#FEF3C7" stroke="#A15206" stroke-width="1.5"/>' +
+      '<text x="' + (bx(0) - 9).toFixed(1) + '" y="' + (by(44.5) + 2).toFixed(1) + '" text-anchor="end" font-size="6.8" font-weight="800" fill="#92400E">B20-L @ ' + esc(fmtIn(65 + off())) + '</text>' +
+      '<circle cx="' + bx(0).toFixed(1) + '" cy="' + by(71.0).toFixed(1) + '" r="5.2" fill="#FEF3C7" stroke="#A15206" stroke-width="1.5"/>' +
+      '<text x="' + (bx(0) - 9).toFixed(1) + '" y="' + (by(71.0) + 2).toFixed(1) + '" text-anchor="end" font-size="6.8" font-weight="800" fill="#92400E">B20-R @ ' + esc(fmtIn(65 + off())) + '</text>' +
+      // 5. West Wall Vanity V1 (0, 56.0") @ 48" AFF
+      '<circle cx="' + bx(0).toFixed(1) + '" cy="' + by(56.0).toFixed(1) + '" r="6.5" fill="#FEF08A" stroke="#15803D" stroke-width="1.8"/>' +
+      '<text x="' + (bx(0) - 10).toFixed(1) + '" y="' + (by(56.0) + 2.2).toFixed(1) + '" text-anchor="end" font-size="7.4" font-weight="800" fill="#166534">V1 LINE GFCI @ ' + esc(fmtIn(48 + off())) + '</text>' +
+      // 6. East Wall Toilet T1 (72.125", 73.4375") @ 13" AFF
+      '<circle cx="' + bx(72.125).toFixed(1) + '" cy="' + by(73.4375).toFixed(1) + '" r="6.5" fill="#FEF08A" stroke="#15803D" stroke-width="1.8"/>' +
+      '<text x="' + (bx(72.125) + 10).toFixed(1) + '" y="' + (by(73.4375) + 2.2).toFixed(1) + '" font-size="7.4" font-weight="800" fill="#166534">T1 LINE GFCI @ ' + esc(fmtIn(13 + off())) + '</text>' +
+      // 7. South Wall 28" Outward Door + BSW 2-Gang Switch (9.0", 82.125") @ 48" AFF
       '<line x1="' + bx(22).toFixed(1) + '" y1="' + by(82.125).toFixed(1) + '" x2="' + bx(50).toFixed(1) + '" y2="' + by(82.125).toFixed(1) + '" stroke="#FFFFFF" stroke-width="4.5"/>' +
       '<path d="M ' + bx(22).toFixed(1) + ',' + by(108).toFixed(1) + ' A ' + (28 * S).toFixed(1) + ',' + (28 * S).toFixed(1) + ' 0 0,0 ' + bx(50).toFixed(1) + ',' + by(82.125).toFixed(1) + '" fill="none" stroke="#15803D" stroke-width="1.2" stroke-dasharray="3,2"/>' +
       '<text x="' + bx(54).toFixed(1) + '" y="' + by(99).toFixed(1) + '" font-size="7.2" font-weight="800" fill="#166534">28" OUTWARD DOOR</text>' +
-      '<rect x="' + (bx(10) - 6).toFixed(1) + '" y="' + (by(82.125) - 4).toFixed(1) + '" width="12" height="8" rx="1.5" fill="#FEE2E2" stroke="#DC2626"/><text x="' + (bx(10) - 10).toFixed(1) + '" y="' + (by(82.125) + 12).toFixed(1) + '" text-anchor="end" font-size="7.2" font-weight="800" fill="#991B1B">2-Gang Sw @ ' + esc(fmtIn(48 + off())) + '</text></svg>';
+      '<rect x="' + (bx(9.0) - 6).toFixed(1) + '" y="' + (by(82.125) - 4).toFixed(1) + '" width="12" height="8" rx="1.5" fill="#FEE2E2" stroke="#DC2626"/>' +
+      '<text x="' + (bx(9.0) - 10).toFixed(1) + '" y="' + (by(82.125) + 12).toFixed(1) + '" text-anchor="end" font-size="7.2" font-weight="800" fill="#991B1B">BSW 2-Gang @ ' + esc(fmtIn(48 + off())) + '</text></svg>';
 
     var elevSvg = '<svg viewBox="0 0 360 210" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="210" fill="#F8FAFC" rx="6"/>' +
       '<text x="180" y="16" text-anchor="middle" font-size="8.4" font-weight="800" fill="#0F2537">' + esc(t("BATHROOM ELEVATION HEIGHTS (#13 · 100% 12/2 YELLOW)", "ALTURAS DE BAÑO (#13 · 100% 12/2 AMARILLO)", "ВЫСОТЫ ВАННОЙ (#13 · 100% 12/2)")) + '</text>' +
       '<rect x="30" y="28" width="140" height="150" fill="#FFFFFF" stroke="#15803D" stroke-width="1.4"/>' +
       '<text x="100" y="42" text-anchor="middle" font-size="7.2" font-weight="800" fill="#166534">WEST VANITY WALL</text>' +
       '<rect x="64" y="102" width="10" height="12" rx="1.5" fill="#FEF08A" stroke="#15803D"/><text x="100" y="112" font-size="6.8" font-weight="800" fill="#0F2537">V1 @ ' + esc(fmtIn(48 + off())) + '</text>' +
-      '<circle cx="72" cy="72" r="5" fill="#FEF3C7" stroke="#A15206"/><circle cx="128" cy="72" r="5" fill="#FEF3C7" stroke="#A15206"/><text x="100" y="62" text-anchor="middle" font-size="6.4" fill="#92400E">2× Sconces</text>' +
+      '<circle cx="72" cy="72" r="5" fill="#FEF3C7" stroke="#A15206"/><circle cx="128" cy="72" r="5" fill="#FEF3C7" stroke="#A15206"/><text x="100" y="62" text-anchor="middle" font-size="6.4" fill="#92400E">B20-L / B20-R @ ' + esc(fmtIn(65 + off())) + '</text>' +
       '<rect x="190" y="28" width="140" height="150" fill="#FFFFFF" stroke="#15803D" stroke-width="1.4"/>' +
       '<text x="260" y="42" text-anchor="middle" font-size="7.2" font-weight="800" fill="#166534">EAST TOILET WALL</text>' +
-      '<rect x="255" y="152" width="10" height="12" rx="1.5" fill="#FEF08A" stroke="#15803D"/><text x="260" y="144" text-anchor="middle" font-size="6.8" font-weight="800" fill="#0F2537">T1 @ ' + esc(fmtIn(12.5 + off())) + ' (Pre-Tile)</text>' +
-      '<text x="180" y="196" text-anchor="middle" font-size="6.8" fill="#475569">Both V1 &amp; T1 wired LINE-only so lights/fan stay ON if GFCI trips</text></svg>';
+      '<rect x="255" y="152" width="10" height="12" rx="1.5" fill="#FEF08A" stroke="#15803D"/><text x="260" y="144" text-anchor="middle" font-size="6.8" font-weight="800" fill="#0F2537">T1 @ ' + esc(fmtIn(13 + off())) + ' (Pre-Tile)</text>' +
+      '<text x="180" y="196" text-anchor="middle" font-size="6.8" fill="#475569">Both V1 &amp; T1 wired LINE-only · BFAN @ (12.5", 15.0") NW over tub</text></svg>';
 
     return '<div class="u4h-svg-wrap">' + floorSvg + '</div><div class="u4h-svg-wrap" style="margin-top:10px">' + elevSvg + '</div>';
   }

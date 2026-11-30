@@ -25,7 +25,7 @@
     "compass_convention": {
       "floor_plan_top": "North (115.5 in entry wall)",
       "floor_plan_bottom": "South (147 in sink/window/rear-door wall)",
-      "floor_plan_right": "East (126.25 in fridge/D04-subpanel-back wall)",
+      "floor_plan_right": "East (126.25 in fridge/dining-subpanel-back wall)",
       "floor_plan_left": "West (66.25 in range run + 31.5 in step + 59.75 in rear-door recess)",
       "origin_datum": "SE inside finished corner = (east_x: 0, south_y: 0)"
     },
@@ -110,8 +110,8 @@
         "exclusion_zones": [
           {
             "id": "d04-panel-back-no-screw",
-            "label_en": "NO SCREWS / NO BOXES / NO BACK ENTRY — Dining Subpanel D04 Can Behind",
-            "label_es": "PROHIBIDO TORNILLOS / CAJAS / PASAR CABLES — Respaldo Tablero D04 (Comedor)",
+            "label_en": "NO SCREWS / NO BOXES / NO BACK ENTRY — Dining Subpanel Can Behind",
+            "label_es": "PROHIBIDO TORNILLOS / CAJAS / PASAR CABLES — Respaldo Subtablero Comedor",
             "s_from_se_start_in": 13.0,
             "s_from_se_end_in": 27.5,
             "panel_cl_from_se_model_in": 20.25,
@@ -133,7 +133,7 @@
             "end_in": 54.0,
             "aff_bottom_in": 55.125,
             "aff_top_in": 95.5625,
-            "note": "30 in East adjacent upper (E-U2 locked Nov 22); never anchor in 53-77 in D04 no-screw zone"
+            "note": "30 in East adjacent upper (E-U2 locked Nov 22); never anchor in 53-77 in Subpanel no-screw zone"
           }
         ]
       },
@@ -359,12 +359,12 @@
       "default": "df_breaker_at_d04",
       "options": {
         "df_breaker_at_d04": {
-          "label_en": "Dual-Function 15A Breaker at D04 (Code-clean; check Viking igniter note)",
-          "label_es": "Interruptor Doble Función 15A en D04"
+          "label_en": "Dual-Function 15A Breaker at Subpanel (Code-clean; check Viking igniter note)",
+          "label_es": "Interruptor Doble Función 15A en Subpanel"
         },
         "afci_breaker_plus_accessible_deadfront_gfci": {
-          "label_en": "15A AFCI Breaker at D04 + Accessible Dead-Front GFCI (Electrician option)",
-          "label_es": "Interruptor AFCI 15A en D04 + GFCI Ciego Accesible"
+          "label_en": "15A AFCI Breaker at Subpanel + Accessible Dead-Front GFCI (Electrician option)",
+          "label_es": "Interruptor AFCI 15A en Subpanel + GFCI Ciego Accesible"
         }
       }
     },
@@ -383,7 +383,7 @@
     }
   },
   "subpanel_d04": {
-    "id": "D04",
+    "id": "Subpanel",
     "catalog_can": "Eaton BRP20L125G (125A Main-Lug-Only, 20 Full-Size Spaces)",
     "catalog_cover": "Eaton BRPX2A20L1F (Flush Cover 22 H x 15.3 W x 1 D in)",
     "can_dimensions_in": {
@@ -392,7 +392,7 @@
       "depth": 3.88
     },
     "stud_bay_clear_in": 14.5,
-    "faces_room": "Dining Room (Wall D04)",
+    "faces_room": "Dining Room (Wall Subpanel)",
     "dining_centerline_formula": "x = W/4 + 1 in north from dining window casing edge (65 in AFF target on F-02; verify vs 70 in AFF note)",
     "kitchen_backside_station_from_se_model_in": 20.25,
     "kitchen_no_screw_band_aff_in": [
@@ -406,7 +406,7 @@
     },
     "planning_gates_project_planning_only": [
       "HOLD 1 — Non-Kitchen Empty-ENT / No-Wire-Pull-Before-Inspection (6hvRcQ7Gmh3fG5m7): Do NOT pull wire through held closed-wall ENT runs for ALL new #10 common-room drops (D2, D3, L2, L5, H1, B1-B5) until owner/C-10 post-inspection release.",
-      "HOLD 2 — D04 Subpanel Side-Entry Notch & Framing-Closure HOLD (6hvRcQ4XC9mr56g7): Reconcile 80A/#4 Cu vs 100A/#3 Cu feeder with NEXT HVAC before cutting side-entry notches or closing framing; ZERO screws/boxes in Kitchen back zone (13\"-27-1/2\" N, 53\"-77\" AFF).",
+      "HOLD 2 — Subpanel Subpanel Side-Entry Notch & Framing-Closure HOLD (6hvRcQ4XC9mr56g7): Reconcile 80A/#4 Cu vs 100A/#3 Cu feeder with NEXT HVAC before cutting side-entry notches or closing framing; ZERO screws/boxes in Kitchen back zone (13\"-27-1/2\" N, 53\"-77\" AFF).",
       "HOLD 3 — Attic Door-4 24\"x36\" Hatch Cut HOLD (6j3RvWmJ329qPCc7) & @verification-photo Pre-Close-In Gate: Do NOT cut hatch or close walls before rescheduled NEXT planning walkthrough markout and required @verification-photo evidence; verify South window CL (87\" vs 90\" W) before fastening South 2 and Under-Sink 2-Gang."
     ],
     "slots_1_to_20": [
@@ -735,8 +735,8 @@
       "box_type": "1-gang new-work deep box (20A TR duplex)",
       "measure_boundary": "aff",
       "provenance": "plan-derived",
-      "crew_note_en": "Side-mount in stud bay south of D04 stud S1 or below 53 in no-screw zone; never attach to D04 can.",
-      "crew_note_es": "Fijar al montante fuera o debajo de la zona prohibida de 53-77 pulg. del tablero D04."
+      "crew_note_en": "Side-mount in stud bay south of Subpanel stud S1 or below 53 in no-screw zone; never attach to Subpanel can.",
+      "crew_note_es": "Fijar al montante fuera o debajo de la zona prohibida de 53-77 pulg. del Subtablero Comedor."
     },
     {
       "id": "E2",
@@ -967,7 +967,7 @@
     "east_wall": {
       "sa_a_band_in": 50.0,
       "ref_band_in": 52.5,
-      "warning": "Check clearance below D04 sill block (54-3/8 in AFF) and never enter 53-77 in D04 can bay"
+      "warning": "Check clearance below Subpanel sill block (54-3/8 in AFF) and never enter 53-77 in Subpanel can bay"
     },
     "south_wall": {
       "sa_b_band_in": 30.0,

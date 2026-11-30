@@ -1,7 +1,7 @@
 /* Unit 4 Kitchen — Coupled Interactive Kitchen Electrical Plan (Module 6 / Wave D)
    Self-contained, offline-first, true-to-scale (scaleX === scaleY) parametric SVG engine.
-   6 Coupled Views: Floor & Cable Routes | South Sink Wall | East Fridge / D04 (+ Dining Flip) |
-                    West Range / HD-1 | North Entry Wall | Interactive D04 20-Space Panel Schedule.
+   6 Coupled Views: Floor & Cable Routes | South Sink Wall | East Fridge / Subpanel (+ Dining Flip) |
+                    West Range / HD-1 | North Entry Wall | Interactive Dining Subpanel 20-Space Panel Schedule.
    Zero external CDN dependencies · Zero browser storage · Strictly Zero Prices · Plain Crew EN/ES. */
 
 (function () {
@@ -44,7 +44,7 @@
     { space: 9, id: 'LT', group: 'kitchen', amps: 15, poles: 1, breaker_en: '15A AFCI', breaker_es: '15A AFCI', cat: 'BRN115AF', cable: '14/2 Cu', gauge: '14/2', serves_en: 'Kitchen Main Light + Sink Task/Pendants + SW-ENTRY 3-Gang', serves_es: 'Luz Principal + Luces Fregadero + Apagador Entrada 3-Gang', route_en: 'Attic to North entry & ceiling', route_es: 'Ático a entrada Norte y techo', boxes: ['SW-ENTRY', 'L1-MAIN', 'T1-T2-T3'], base_ft: 69.3 },
     { space: 10, id: 'HVAC', group: 'unit_other', amps: 15, poles: 1, breaker_en: '15A Standard (verify)', breaker_es: '15A Estándar (verificar)', cat: 'BR115', cable: '14/2 Cu', gauge: '14/2', serves_en: 'Attic Furnace via Disconnect (Heating Only)', serves_es: 'Calefactor en Ático con Desconectador (Solo Calefacción)', route_en: 'Attic overhead', route_es: 'Ático aéreo', boxes: [], base_ft: 31.2 },
     { space: 11, id: 'LIV', group: 'unit_other', amps: 20, poles: 1, breaker_en: '20A AFCI', breaker_es: '20A AFCI', cat: 'BRN120AF', cable: '12/2 Cu (ENT hold)', gauge: '12/2', serves_en: 'Living Outlets L1–L6 + Hall H1 (Empty Tubing Hold)', serves_es: 'Contactos Sala L1–L6 + Pasillo H1 (Solo Tubo Vacío)', route_en: 'Attic junction', route_es: 'Caja de paso ático', boxes: [], base_ft: 196.5 },
-    { space: 12, id: 'DIN', group: 'unit_other', amps: 20, poles: 1, breaker_en: '20A AFCI', breaker_es: '20A AFCI', cat: 'BRN120AF', cable: '12/2 Cu (ENT hold)', gauge: '12/2', serves_en: 'Dining Outlets D1–D4 (No Outlet on D04 Wall)', serves_es: 'Contactos Comedor D1–D4 (Sin Contacto en Muro D04)', route_en: 'Attic junction', route_es: 'Caja de paso ático', boxes: [], base_ft: 147.0 },
+    { space: 12, id: 'SPR', group: 'spare', amps: 0, poles: 1, breaker_en: 'Open Spare', breaker_es: 'Espacio Libre', cat: '—', cable: '—', gauge: '—', serves_en: 'Open Spare (Reused lights/outlets stay on Existing Panel)', serves_es: 'Espacio Libre (Luces/contactos reusados quedan en Tablero Existente)', route_en: '—', route_es: '—', boxes: [], base_ft: 0 },
     { space: 13, id: 'BED', group: 'unit_other', amps: 20, poles: 1, breaker_en: '20A AFCI', breaker_es: '20A AFCI', cat: 'BRN120AF', cable: '12/2 Cu (ENT hold)', gauge: '12/2', serves_en: 'Bedroom Outlets B1–B5 + Closet Light', serves_es: 'Contactos Recámara B1–B5 + Luz Clóset', route_en: 'Attic junction', route_es: 'Caja de paso ático', boxes: [], base_ft: 149.9 },
     { space: 14, id: 'BATH-R', group: 'unit_other', amps: 20, poles: 1, breaker_en: '20A GFCI / DF', breaker_es: '20A GFCI / DF', cat: 'BRN120GF', cable: '12/2 Cu', gauge: '12/2', serves_en: 'Bathroom Vanity + Toilet Outlets', serves_es: 'Contactos Lavabo + Inodoro Baño', route_en: 'Attic junction', route_es: 'Caja de paso ático', boxes: [], base_ft: 64.4 },
     { space: 15, id: 'BATH-L', group: 'unit_other', amps: 15, poles: 1, breaker_en: '15A AFCI', breaker_es: '15A AFCI', cat: 'BRN115AF', cable: '14/2 Cu', gauge: '14/2', serves_en: 'Bathroom Ceiling Light, Vanity & Humidity Fan', serves_es: 'Luz Techo, Lavabo y Extractor de Baño', route_en: 'Attic junction', route_es: 'Caja de paso ático', boxes: [], base_ft: 91.0 },
@@ -82,16 +82,16 @@
       {
         id: 'hold-d04-noscrew',
         severity: 'HIGH',
-        title_en: 'D04 Backside: NO Screws / NO Boxes / NO Back Entry (53"–77")',
-        title_es: 'Respaldo D04: SIN Tornillos / SIN Cajas / SIN Paso Trasero (53"–77")',
-        en: 'Dining subpanel D04 steel can sits 1/8"–5/8" behind East kitchen 1/2" drywall across studs S1–S2 (13"–27-1/2" N of SE, 53"–77" above finished floor). Side-entry notches are ON HOLD — exit vertically through top header or approved below-sill bore bands only.',
-        es: 'El gabinete metálico del tablero D04 (comedor) queda a 1/8"–5/8" detrás de la tablaroca 1/2" de la cocina en montantes S1–S2 (13"–27-1/2" al Norte de SE, 53"–77" sobre piso). Cortes laterales EN ESPERA — salir solo por arriba al ático o debajo de 53".'
+        title_en: 'Subpanel Backside: NO Screws / NO Boxes / NO Back Entry (53"–77")',
+        title_es: 'Respaldo del Subtablero: SIN Tornillos / SIN Cajas / SIN Paso Trasero (53"–77")',
+        en: 'Dining Dining Subpanel steel can sits 1/8"–5/8" behind East kitchen 1/2" drywall across studs S1–S2 (13"–27-1/2" N of SE, 53"–77" above finished floor). Side-entry notches are ON HOLD — exit vertically through top header or approved below-sill bore bands only.',
+        es: 'El gabinete metálico del Subtablero Comedor queda a 1/8"–5/8" detrás de la tablaroca 1/2" de la cocina en montantes S1–S2 (13"–27-1/2" al Norte de SE, 53"–77" sobre piso). Cortes laterales EN ESPERA — salir solo por arriba al ático o debajo de 53".'
       },
       {
         id: 'hold-d04-feeder',
         severity: 'HIGH',
-        title_en: 'NEXT Planning Visit (Reschedule Req.): D04 Feeder & Side-Entry Hold',
-        title_es: 'Recorrido visita NEXT reprogramada: Alimentador D04 y Cortes Laterales',
+        title_en: 'NEXT Planning Visit (Reschedule Req.): Subpanel Feeder & Side-Entry Hold',
+        title_es: 'Recorrido visita NEXT reprogramada: Alimentador del Subtablero y Cortes Laterales',
         en: 'Confirm 80A/#4 Cu vs 100A/#3 Cu feeder and inspect onsite Eaton BRP20L125G box + BRPX2A20L1F flush cover at rescheduled NEXT planning visit. Do NOT pull kitchen wire or close drywall until rough-in release.',
         es: 'Confirmar alimentador 80A/#4 Cu vs 100A/#3 Cu y revisar caja Eaton BRP20L125G + tapa BRPX2A20L1F en obra el visita NEXT reprogramada. NO jalar cable de cocina ni cerrar tablaroca hasta liberar instalación.'
       },
@@ -119,9 +119,9 @@
   /* ── Plain Crew I18N (STRICTLY ZERO R1/R8/RevI/AFF/CEC JARGON CODES) ── */
   const I18N = {
     en: {
-      doc_title: 'Kitchen Electrical & Subpanel D04 Plan — Unit 4',
-      hdr_title: 'Kitchen Electrical & Subpanel D04 Plan',
-      hdr_sub: '6 Coupled True-Scale Views (X = Y) · 9 Kitchen Circuits on Eaton D04 · Zero Prices',
+      doc_title: 'Kitchen Electrical & Dining Subpanel Plan — Unit 4',
+      hdr_title: 'Kitchen Electrical & Dining Subpanel Plan',
+      hdr_sub: '6 Coupled True-Scale Views (X = Y) · 9 Kitchen Circuits on Eaton Subpanel · Zero Prices',
       back_room: '← Back to Kitchen Page',
       link_floor_plan: 'Kitchen Floor Plan →',
       link_west_hood: 'West Range & Hood Wall →',
@@ -130,31 +130,31 @@
       btn_circle_off: 'Drawing Active…',
       btn_export_svg: 'Export SVG',
       btn_download_pdf: 'Download / Print PDF',
-      hold_html: '<strong>PLANNING &amp; MOCKUP ONLY — ROUGH-IN ON HOLD:</strong> Do NOT pull interior kitchen wire, cut subpanel <strong>D04</strong> side-entry notches, or close drywall until Friday layout photos and the NEXT Planning Visit electrical walkthrough confirm exact stations, <strong>D04</strong> feeder size, and box clearances.',
+      hold_html: '<strong>PLANNING &amp; MOCKUP ONLY — ROUGH-IN ON HOLD:</strong> Do NOT pull interior kitchen wire, cut subpanel <strong>Subpanel</strong> side-entry notches, or close drywall until Friday layout photos and the NEXT Planning Visit electrical walkthrough confirm exact stations, <strong>Subpanel</strong> feeder size, and box clearances.',
       conflict_text: 'A newer revision was saved on Tailnet by another editor (HTTP 409). Reload the latest plan before saving again.',
       btn_reload: 'Reload Latest Plan',
       tabs: {
         floor: '1. Floor & Cable Routes',
         south: '2. South Sink Wall',
-        east: '3. East Fridge / D04',
+        east: '3. East Fridge / Subpanel',
         west: '4. West Range / HD-1',
         north: '5. North Entry Wall',
-        panel: '6. D04 Panel Schedule'
+        panel: '6. Dining Subpanel Schedule'
       },
       view_titles: {
         floor: 'View 1 — Top-Down Floor, Ceiling & Cable Routes (147" × 126-1/4")',
         south: 'View 2 — South Sink, Window & Former Pie-Safe Wall (0"–147")',
-        east_kitchen: 'View 3 — East Fridge & D04 Backside Wall (0"–126-1/4")',
-        east_dining: 'View 3 (Flipped) — Dining Room Front of Subpanel D04',
+        east_kitchen: 'View 3 — East Fridge & Subpanel Backside Wall (0"–126-1/4")',
+        east_dining: 'View 3 (Flipped) — Dining Room Front of Dining Subpanel',
         west: 'View 4 — West Range & Hood Wall (0"–66-1/4" · HD-1 Direct Hardwire)',
         north: 'View 5 — North Entry Wall & 3-Gang Switch (115-1/2")',
-        panel: 'View 6 — Interactive Eaton BRP20L125G 20-Space Subpanel D04'
+        panel: 'View 6 — Interactive Eaton BRP20L125G 20-Space Dining Subpanel'
       },
       tgl_routes: 'Cable Routes & Bore Bands',
       tgl_reach: '24" Counter Reach Arcs',
       tgl_ceiling: 'Ceiling Lights & Switches',
       tgl_trim: 'Original Historic Trim',
-      tgl_holds: 'D04 No-Screw & Holds',
+      tgl_holds: 'Subpanel No-Screw & Holds',
       lbl_outlet_h: 'Counter Outlets:',
       btn_h_44: '44" above floor',
       btn_h_41: '41" above floor',
@@ -177,9 +177,9 @@
       lbl_south_drag: 'Drag Former Opening or Sink Base on drawing, or adjust:',
       lbl_piesafe_pos: 'Former Pie-Safe Start (from SE):',
       lbl_sink_pos: '30" Sink Base Start (from SE):',
-      east_desc_kitchen: '<strong>Kitchen Backside:</strong> Red hatched zone (53"–77" above finished floor) = NO screws, NO boxes, NO back entry into Dining Subpanel <strong>D04</strong>.',
+      east_desc_kitchen: '<strong>Kitchen Backside:</strong> Red hatched zone (53"–77" above finished floor) = NO screws, NO boxes, NO back entry into <strong>Dining Subpanel</strong>.',
       east_desc_dining: '<strong>Dining Room Front (Flipped):</strong> Eaton <strong>BRP20L125G</strong> can centered at <strong>W/4 + 1"</strong> north of dining window trim (30"×36" clear working zone). Side-entry notches ON HOLD.',
-      btn_flip_to_dining: 'Flip to Dining Room Side (D04 Front)',
+      btn_flip_to_dining: 'Flip to Dining Room Side (Subpanel Front)',
       btn_flip_to_kitchen: 'Flip Back to Kitchen Side (Fridge Wall)',
       circle_bar_hint: 'Draw a circle around any box or cable path on the drawing (touch or mouse) to attach a callout note.',
       btn_clear_sketch: 'Clear Sketch',
@@ -194,7 +194,7 @@
       photo_west_m: 'WEST RANGE WALL',
       photo_west_r: 'NORTH (Hallway) →',
       photo_callouts_south: [
-        '<li class="callout-alert"><strong>D04 Backside (Left of Photo, East Wall):</strong> Dining subpanel sits behind 1/2" drywall at 53"–77" above finished floor — NEVER drive screws or mount boxes in that band.</li>',
+        '<li class="callout-alert"><strong>Subpanel Backside (Left of Photo, East Wall):</strong> Dining subpanel sits behind 1/2" drywall at 53"–77" above finished floor — NEVER drive screws or mount boxes in that band.</li>',
         '<li><strong>Former Pie-Safe:</strong> Weather-seal and cover. S1 (24") and S2 (65") remain provisional; recheck backing, box locations and clearances at the closed wall before fastening.</li>',
         '<li><strong>DW-GD Inside Sink Base (provisional, 14" high):</strong> 2-gang box inside 30" sink cabinet with <strong>separate neutrals</strong> — NEVER behind the 24" dishwasher bay (48"–72").</li>'
       ],
@@ -204,7 +204,7 @@
         '<li><strong>Low Rear Pocket (RG-1 @ 33", 3" high):</strong> Single 15A receptacle beside 1/2" gas shutoff inside 9/16"–4-15/16" pocket. Owned Viking has low 1" island trim only.</li>'
       ],
       concept_disc: '<strong>Site Photo vs. Scale Plan:</strong> Photo shows the actual open-stud kitchen wall. Always pull box heights and bore bands from this uniform true-scale drawing and confirm finished-floor thickness (+t) before fastening boxes.',
-      panel_sched_title: 'Subpanel D04 — Eaton BRP20L125G 20-Space Schedule (Tap Any Space to Highlight Routes)',
+      panel_sched_title: 'Dining Subpanel — Eaton BRP20L125G 20-Space Schedule (Tap Any Space to Highlight Routes)',
       panel_counts: '9 Kitchen · 10 Unit · 1 Spare',
       flt_all: 'All 20 Spaces',
       flt_kit: 'Kitchen Only (1–9)',
@@ -229,7 +229,7 @@
       trim_badge: 'Edwardian Original',
       trim_note: 'Original historic trim (9-1/2" baseboard, 103" picture rail, door/window casings) stays on its own layer. West range wall uses 1/2" drywall (0.50") to 1/2" HardieBacker (0.42") with NO stud shims (~1/16" skim) and ~1" proud tile rings.',
       lbl_author: 'Editor Name',
-      lbl_dining_w: 'Dining Wall Width W (in, for D04 CL)',
+      lbl_dining_w: 'Dining Wall Width W (in, for Subpanel CL)',
       lbl_trim_base: 'Original Baseboard Height (in)',
       lbl_trim_rail: 'Original Picture Rail Height (in)',
       btn_save: 'Save Live to Tailnet',
@@ -264,21 +264,21 @@
       pending_eod_stamp: 'Field Update · Pending EOD Review',
       not_synced: 'Official Seed R3 (2026-11-24)',
       showing_all_ckts: 'Showing: All 9 Kitchen Circuits',
-      d04_zone_pill: 'D04 Backside: NO SCREWS 53"–77"',
+      d04_zone_pill: 'Subpanel Backside: NO SCREWS 53"–77"',
       scale_pill: 'True Scale 1:1 (X = Y)',
       measure_on_site: 'MEASURE ON SITE',
       verify_on_site: 'VERIFY ON SITE',
-      insp_default_title: 'Tap Any Box, Cable Route, or D04 Breaker Slot',
-      insp_default_body: 'Tap any electrical box on the drawing or any space (1–20) in the Subpanel D04 schedule below to highlight its route, exact heights from bare subfloor (+t) and finished floor, and crew rules.',
+      insp_default_title: 'Tap Any Box, Cable Route, or Subpanel Breaker Slot',
+      insp_default_body: 'Tap any electrical box on the drawing or any space (1–20) in the Dining Subpanel schedule below to highlight its route, exact heights from bare subfloor (+t) and finished floor, and crew rules.',
       voice_status: 'Tap Circle-to-Correct above to circle any box or cable route — each pin gets a visible leader line, mic button, and Send to Agent button.',
-      rg_opt_df: 'Dual-Function 15A Breaker at D04 (BRN115DF)',
+      rg_opt_df: 'Dual-Function 15A Breaker at Subpanel (BRN115DF)',
       rg_opt_afci: '15A AFCI Breaker (BRN115AF) + Accessible Dead-Front GFCI',
       firewall_err: 'Blocked by Private-Data Firewall: never enter currency symbols, prices, quotes, bids, order numbers, or email addresses.'
     },
     es: {
-      doc_title: 'Plano Eléctrico de Cocina y Tablero D04 — Unidad 4',
-      hdr_title: 'Plano Eléctrico de Cocina y Tablero D04',
-      hdr_sub: '6 Vistas Acopladas a Escala Real (X = Y) · 9 Circuitos de Cocina en Eaton D04 · Sin Precios',
+      doc_title: 'Plano Eléctrico de Cocina y Subtablero Comedor — Unidad 4',
+      hdr_title: 'Plano Eléctrico de Cocina y Subtablero Comedor',
+      hdr_sub: '6 Vistas Acopladas a Escala Real (X = Y) · 9 Circuitos de Cocina en Eaton Subpanel · Sin Precios',
       back_room: '← Volver a Página Cocina',
       link_floor_plan: 'Planta de Cocina →',
       link_west_hood: 'Muro Oeste Estufa y Campana →',
@@ -287,31 +287,31 @@
       btn_circle_off: 'Dibujo Activo…',
       btn_export_svg: 'Exportar SVG',
       btn_download_pdf: 'Descargar / Imprimir PDF',
-      hold_html: '<strong>SOLO PLANEACIÓN Y MAQUETA — INSTALACIÓN EN ESPERA:</strong> NO jalar cable interior de cocina, NO cortar entradas laterales en tablero <strong>D04</strong> ni cerrar tablaroca hasta confirmar fotos del trazo del viernes y el recorrido eléctrico del visita NEXT reprogramada.',
+      hold_html: '<strong>SOLO PLANEACIÓN Y MAQUETA — INSTALACIÓN EN ESPERA:</strong> NO jalar cable interior de cocina, NO cortar entradas laterales en tablero <strong>Subpanel</strong> ni cerrar tablaroca hasta confirmar fotos del trazo del viernes y el recorrido eléctrico del visita NEXT reprogramada.',
       conflict_text: 'Otro editor guardó una revisión más reciente en Tailnet (HTTP 409). Recarga el plano más reciente antes de volver a guardar.',
       btn_reload: 'Recargar Plano Actual',
       tabs: {
         floor: '1. Planta y Rutas Cable',
         south: '2. Muro Sur Fregadero',
-        east: '3. Muro Este Refri / D04',
+        east: '3. Muro Este Refri / Subpanel',
         west: '4. Muro Oeste Estufa / HD-1',
         north: '5. Muro Norte Entrada',
-        panel: '6. Tablero D04 (20 Esp.)'
+        panel: '6. Subtablero Comedor (20 Esp.)'
       },
       view_titles: {
         floor: 'Vista 1 — Planta, Techo y Rutas de Cable (147" × 126-1/4")',
         south: 'Vista 2 — Muro Sur Fregadero, Ventana y Alacena Anterior (0"–147")',
-        east_kitchen: 'Vista 3 — Muro Este Refrigerador y Respaldo D04 (0"–126-1/4")',
-        east_dining: 'Vista 3 (Volteada) — Frente del Tablero D04 en Comedor',
+        east_kitchen: 'Vista 3 — Muro Este Refrigerador y Respaldo del Subtablero (0"–126-1/4")',
+        east_dining: 'Vista 3 (Volteada) — Frente del Subtablero Comedor en Comedor',
         west: 'Vista 4 — Muro Oeste Estufa y Campana (0"–66-1/4" · HD-1 Directa)',
         north: 'Vista 5 — Muro Norte Entrada y Apagador Triple (115-1/2")',
-        panel: 'Vista 6 — Tablero Interactivo Eaton BRP20L125G D04 (20 Espacios)'
+        panel: 'Vista 6 — Tablero Interactivo Eaton BRP20L125G Subpanel (20 Espacios)'
       },
       tgl_routes: 'Rutas de Cable y Franjas',
       tgl_reach: 'Arcos Alcance 24" Cubierta',
       tgl_ceiling: 'Luces Techo y Apagadores',
       tgl_trim: 'Molduras Originales',
-      tgl_holds: 'Zona Prohibida D04 y Esperas',
+      tgl_holds: 'Zona Prohibida Subpanel y Esperas',
       lbl_outlet_h: 'Contactos Cubierta:',
       btn_h_44: '44" sobre piso',
       btn_h_41: '41" sobre piso',
@@ -334,9 +334,9 @@
       lbl_south_drag: 'Arrastra Hueco Anterior o Fregadero en el plano, o ajusta:',
       lbl_piesafe_pos: 'Inicio Hueco Anterior (desde SE):',
       lbl_sink_pos: 'Inicio Fregadero 30" (desde SE):',
-      east_desc_kitchen: '<strong>Lado Cocina (Respaldo):</strong> Zona roja rayada (53"–77" sobre piso terminado) = PROHIBIDO tornillos, cajas o pasar cables al Tablero <strong>D04</strong>.',
+      east_desc_kitchen: '<strong>Lado Cocina (Respaldo):</strong> Zona roja rayada (53"–77" sobre piso terminado) = PROHIBIDO tornillos, cajas o pasar cables al Tablero <strong>Subpanel</strong>.',
       east_desc_dining: '<strong>Frente Comedor (Volteado):</strong> Gabinete Eaton <strong>BRP20L125G</strong> centrado en <strong>W/4 + 1"</strong> al norte de la ventana (espacio libre 30"×36"). Cortes laterales EN ESPERA.',
-      btn_flip_to_dining: 'Voltear a Lado Comedor (Frente D04)',
+      btn_flip_to_dining: 'Voltear a Lado Comedor (Frente Subpanel)',
       btn_flip_to_kitchen: 'Volver a Lado Cocina (Muro Refri)',
       circle_bar_hint: 'Dibuja un círculo sobre cualquier caja o ruta en el plano (dedo o ratón) para adjuntar un comentario.',
       btn_clear_sketch: 'Borrar Trazo',
@@ -351,7 +351,7 @@
       photo_west_m: 'MURO OESTE ESTUFA',
       photo_west_r: 'NORTE (Pasillo) →',
       photo_callouts_south: [
-        '<li class="callout-alert"><strong>Respaldo D04 (Izq. de Foto, Muro Este):</strong> El tablero del comedor queda detrás de la tablaroca 1/2" de 53"–77" sobre piso terminado — NUNCA meter tornillos ni cajas ahí.</li>',
+        '<li class="callout-alert"><strong>Respaldo del Subtablero (Izq. de Foto, Muro Este):</strong> El tablero del comedor queda detrás de la tablaroca 1/2" de 53"–77" sobre piso terminado — NUNCA meter tornillos ni cajas ahí.</li>',
         '<li><strong>Alacena anterior:</strong> Sellar contra intemperie y cubrir. S1 (24") y S2 (65") siguen provisionales; revisar respaldo, ubicación y claros de cajas con el muro cerrado antes de fijarlas.</li>',
         '<li><strong>DW-GD Dentro del Fregadero (79", 14" alto):</strong> Caja doble dentro del gabinete de 30" con <strong>neutros separados</strong> — NUNCA detrás del lavavajillas (48"–72").</li>'
       ],
@@ -361,7 +361,7 @@
         '<li><strong>Franja Baja Estufa (RG-1 @ 33", 3" alto):</strong> Contacto sencillo 15A junto a llave gas 1/2" dentro de 9/16"–4-15/16". Viking confirmada con borde trasero bajo 1".</li>'
       ],
       concept_disc: '<strong>Foto de Obra vs. Plano a Escala:</strong> La foto muestra el muro abierto real. Marca siempre alturas de cajas y perforaciones con este plano a escala uniforme confirmando el espesor del piso (+t).',
-      panel_sched_title: 'Tablero D04 — Eaton BRP20L125G 20 Espacios (Toca Cualquier Espacio para Resaltar Rutas)',
+      panel_sched_title: 'Subtablero Comedor — Eaton BRP20L125G 20 Espacios (Toca Cualquier Espacio para Resaltar Rutas)',
       panel_counts: '9 Cocina · 10 Unidad · 1 Reserva',
       flt_all: 'Los 20 Espacios',
       flt_kit: 'Solo Cocina (1–9)',
@@ -386,7 +386,7 @@
       trim_badge: 'Original Eduardiana',
       trim_note: 'Las molduras originales (zoclo 9-1/2", riel 103", chambranas) van en capa aparte. Muro Oeste usa tablaroca 1/2" (0.50") con HardieBacker 1/2" (0.42") SIN calzas (~1/16" pasta) y aros de ~1" para azulejo.',
       lbl_author: 'Nombre del Editor',
-      lbl_dining_w: 'Ancho Muro Comedor W (pulg., eje D04)',
+      lbl_dining_w: 'Ancho Muro Comedor W (pulg., eje Subpanel)',
       lbl_trim_base: 'Altura Zoclo Original (pulg.)',
       lbl_trim_rail: 'Altura Riel Original (pulg.)',
       btn_save: 'Guardar en Vivo a Tailnet',
@@ -421,14 +421,14 @@
       pending_eod_stamp: 'Actualización Obra · Revisión EOD Pendiente',
       not_synced: 'Semilla Oficial R3 (24 Nov 2026)',
       showing_all_ckts: 'Mostrando: Los 9 Circuitos de Cocina',
-      d04_zone_pill: 'Respaldo D04: SIN TORNILLOS 53"–77"',
+      d04_zone_pill: 'Respaldo del Subtablero: SIN TORNILLOS 53"–77"',
       scale_pill: 'Escala Real 1:1 (X = Y)',
       measure_on_site: 'MEDIR EN OBRA',
       verify_on_site: 'VERIFICAR EN OBRA',
-      insp_default_title: 'Toca Cualquier Caja, Ruta o Espacio del Tablero D04',
-      insp_default_body: 'Toca cualquier caja en el plano o cualquier espacio (1–20) en la tabla del tablero D04 abajo para resaltar su ruta, alturas exactas desde subpiso (+t) y piso terminado, y reglas de obra.',
+      insp_default_title: 'Toca Cualquier Caja, Ruta o Espacio del Subtablero Comedor',
+      insp_default_body: 'Toca cualquier caja en el plano o cualquier espacio (1–20) en la tabla del Subtablero Comedor abajo para resaltar su ruta, alturas exactas desde subpiso (+t) y piso terminado, y reglas de obra.',
       voice_status: 'Toca Circular para Corregir arriba para encerrar cualquier caja o ruta — cada pin recibe línea guía, micrófono y botón Enviar al Agente.',
-      rg_opt_df: 'Pastilla Doble Función 15A en D04 (BRN115DF)',
+      rg_opt_df: 'Pastilla Doble Función 15A en Subpanel (BRN115DF)',
       rg_opt_afci: 'Pastilla AFCI 15A (BRN115AF) + GFCI Ciego Accesible',
       firewall_err: 'Bloqueado por Filtro de Privacidad: nunca escribas signos de dinero, precios, cotizaciones, números de pedido ni correos.'
     }
@@ -548,7 +548,7 @@
     const isOptB = state.sink_control_mode === 'option_b_wired_2gang';
 
     const list = [
-      { id: 'E1', ckt: 'SA-A', space: 1, wall: 'east', x: 0, y: 10, z: hCounter, station: 10, gauge: '12/2', boundary: 'above_finished_floor', box_en: '1-gang deep box (20A duplex)', box_es: 'Caja sencilla profunda (contacto 20A)', note_en: 'Below 53" D04 no-screw zone; never attach to D04 steel can.', note_es: 'Debajo de la zona prohibida D04 (53"–77"); nunca fijar al gabinete D04.' },
+      { id: 'E1', ckt: 'SA-A', space: 1, wall: 'east', x: 0, y: 10, z: hCounter, station: 10, gauge: '12/2', boundary: 'above_finished_floor', box_en: '1-gang deep box (20A duplex)', box_es: 'Caja sencilla profunda (contacto 20A)', note_en: 'Below 53" Subpanel no-screw zone; never attach to Subpanel steel can.', note_es: 'Debajo de la zona prohibida Subpanel (53"–77"); nunca fijar al gabinete Subpanel.' },
       { id: 'E2', ckt: 'SA-A', space: 1, wall: 'east', x: 0, y: 45, z: hCounter, station: 45, gauge: '12/2', boundary: 'above_finished_floor', box_en: '1-gang deep box (20A duplex)', box_es: 'Caja sencilla profunda (contacto 20A)', note_en: 'Centered over locked 18" East drawer base (36"–54" N), 9" clear of Haier fridge bay.', note_es: 'Centrado sobre cajonera de 18" (36"–54" N), a 9" del refrigerador Haier.' },
       { id: 'REF-1', ckt: 'REF', space: 4, wall: 'east', x: 0, y: 68, z: 15, station: 68, gauge: '12/2', boundary: 'above_finished_floor', box_en: '1-gang flush box (20A single outlet)', box_es: 'Caja sencilla empotrada (contacto sencillo 20A)', note_en: 'Centered in locked 54"–82" Haier 28" fridge bay; verify rear cord pocket.', note_es: 'Centrado en claro 54"–82" del refrigerador Haier 28"; verificar hueco trasero.' },
       { id: 'S1', ckt: 'SA-B', space: 2, wall: 'south', x: 24, y: 0, z: hCounter, station: 24, gauge: '12/2', boundary: 'above_finished_floor', box_en: '1-gang box (20A duplex)', box_es: 'Caja sencilla (contacto 20A)', note_en: 'Provisional station; weather-seal and cover former pie-safe, then verify box backing and counter clearance on site.', note_es: 'Posición provisional; sellar contra intemperie y cubrir la alacena anterior; verificar respaldo y claro sobre cubierta en obra.' },
@@ -615,34 +615,34 @@
     const wastePct = Math.max(0, Math.min(40, Number(state.waste_pct) || 15));
     const mult = 1 + wastePct / 100;
 
-    const D04 = [0, 20.25, 65];
+    const Subpanel = [0, 20.25, 65];
     const ATTIC_Z = 126;
 
     /* Exact live Manhattan runs per Kitchen Circuit (Spaces 1-9) */
-    const saAFt = manhattanPathFt([D04, [0, 20.25, 50], [0, 10, 50], [0, 10, hC], [0, 10, 50], [0, 48, 50], [0, 48, hC]], 4);
+    const saAFt = manhattanPathFt([Subpanel, [0, 20.25, 50], [0, 10, 50], [0, 10, hC], [0, 10, 50], [0, 48, 50], [0, 48, hC]], 4);
     const saBFt = inWall
-      ? manhattanPathFt([D04, [0, 20.25, 30], [0, 0, 30], [24, 0, 30], [24, 0, hC], [24, 0, 30], [65, 0, 30], [65, 0, hC]], 4)
-      : manhattanPathFt([D04, [0, 20.25, ATTIC_Z], [24, 0, ATTIC_Z], [24, 0, hC], [24, 0, ATTIC_Z], [65, 0, ATTIC_Z], [65, 0, hC]], 4);
-    const saCFt = manhattanPathFt([D04, [0, 20.25, ATTIC_Z], [115.5, 69, ATTIC_Z], [115.5, 69, hC], [115.5, 69, 50], [115.5, 117, 50], [115.5, 117, hC]], 4);
-    const refFt = manhattanPathFt([D04, [0, 20.25, 52.5], [0, 74, 52.5], [0, 74, 15]], 2);
+      ? manhattanPathFt([Subpanel, [0, 20.25, 30], [0, 0, 30], [24, 0, 30], [24, 0, hC], [24, 0, 30], [65, 0, 30], [65, 0, hC]], 4)
+      : manhattanPathFt([Subpanel, [0, 20.25, ATTIC_Z], [24, 0, ATTIC_Z], [24, 0, hC], [24, 0, ATTIC_Z], [65, 0, ATTIC_Z], [65, 0, hC]], 4);
+    const saCFt = manhattanPathFt([Subpanel, [0, 20.25, ATTIC_Z], [115.5, 69, ATTIC_Z], [115.5, 69, hC], [115.5, 69, 50], [115.5, 117, 50], [115.5, 117, hC]], 4);
+    const refFt = manhattanPathFt([Subpanel, [0, 20.25, 52.5], [0, 74, 52.5], [0, 74, 15]], 2);
 
     const dwFt = inWall
-      ? manhattanPathFt([D04, [0, 20.25, 24], [0, 0, 24], [dwX, 0, 24], [dwX, 0, 14]], 2)
-      : manhattanPathFt([D04, [0, 20.25, ATTIC_Z], [dwX, 0, ATTIC_Z], [dwX, 0, 14]], 2);
+      ? manhattanPathFt([Subpanel, [0, 20.25, 24], [0, 0, 24], [dwX, 0, 24], [dwX, 0, 14]], 2)
+      : manhattanPathFt([Subpanel, [0, 20.25, ATTIC_Z], [dwX, 0, ATTIC_Z], [dwX, 0, 14]], 2);
     const gdFt = inWall
       ? (optB
-          ? manhattanPathFt([D04, [0, 20.25, 26], [0, 0, 26], [swX, 0, 26], [swX, 0, 39.5], [swX, 0, 20], [dwX, 0, 20], [dwX, 0, 14]], 4)
-          : manhattanPathFt([D04, [0, 20.25, 26], [0, 0, 26], [dwX, 0, 26], [dwX, 0, 14]], 2))
+          ? manhattanPathFt([Subpanel, [0, 20.25, 26], [0, 0, 26], [swX, 0, 26], [swX, 0, 39.5], [swX, 0, 20], [dwX, 0, 20], [dwX, 0, 14]], 4)
+          : manhattanPathFt([Subpanel, [0, 20.25, 26], [0, 0, 26], [dwX, 0, 26], [dwX, 0, 14]], 2))
       : (optB
-          ? manhattanPathFt([D04, [0, 20.25, ATTIC_Z], [swX, 0, ATTIC_Z], [swX, 0, 39.5], [swX, 0, 20], [dwX, 0, 20], [dwX, 0, 14]], 4)
-          : manhattanPathFt([D04, [0, 20.25, ATTIC_Z], [dwX, 0, ATTIC_Z], [dwX, 0, 14]], 2));
-    const rgFt = manhattanPathFt([D04, [0, 20.25, ATTIC_Z], [115.5, 93, ATTIC_Z], [115.5, 93, 3]], 2);
-    const hdFt = manhattanPathFt([D04, [0, 20.25, ATTIC_Z], [115.5, 95.25, ATTIC_Z], [115.5, 95.25, 84.5]], 2);
+          ? manhattanPathFt([Subpanel, [0, 20.25, ATTIC_Z], [swX, 0, ATTIC_Z], [swX, 0, 39.5], [swX, 0, 20], [dwX, 0, 20], [dwX, 0, 14]], 4)
+          : manhattanPathFt([Subpanel, [0, 20.25, ATTIC_Z], [dwX, 0, ATTIC_Z], [dwX, 0, 14]], 2));
+    const rgFt = manhattanPathFt([Subpanel, [0, 20.25, ATTIC_Z], [115.5, 93, ATTIC_Z], [115.5, 93, 3]], 2);
+    const hdFt = manhattanPathFt([Subpanel, [0, 20.25, ATTIC_Z], [115.5, 95.25, ATTIC_Z], [115.5, 95.25, 84.5]], 2);
 
     const taskPts = threeTask
       ? [[6, 126.25, 48], [6, 126.25, ATTIC_Z], [17.75, 14.5, ATTIC_Z], [53.75, 14.5, ATTIC_Z], [89.75, 14.5, ATTIC_Z]]
       : [[6, 126.25, 48], [6, 126.25, ATTIC_Z], [78, 15, ATTIC_Z], [102, 15, ATTIC_Z]];
-    const ltFeed = manhattanPathFt([D04, [0, 20.25, ATTIC_Z], [6, 126.25, ATTIC_Z], [6, 126.25, 48]], 2);
+    const ltFeed = manhattanPathFt([Subpanel, [0, 20.25, ATTIC_Z], [6, 126.25, ATTIC_Z], [6, 126.25, 48]], 2);
     const ltMain = manhattanPathFt([[6, 126.25, 48], [6, 126.25, ATTIC_Z], [58, 75, ATTIC_Z]], 2);
     const ltTask = manhattanPathFt(taskPts, threeTask ? 4 : 3);
     const ltFt = Number((ltFeed + ltMain + ltTask).toFixed(1));
@@ -801,7 +801,7 @@
     txt(34, y0 + 68, `14/2 Cu: ${takeoff.nm_b_14_2.net_ft}→${takeoff.nm_b_14_2.gross_ft} ft · 14/3: ${takeoff.nm_b_14_3.gross_ft} ft`, { 'font-size': 9.2, 'font-weight': 700, fill: '#1d4ed8' }, svg);
     txt(34, y0 + 85, lang === 'es' ? 'Tablaroca 1/2" a Hardie 0.42" · SIN calzas' : '1/2" Drywall to 0.42" Hardie · NO stud shims', { 'font-size': 8.8, fill: '#2f4f42', 'font-weight': 700 }, svg);
 
-    txt(327, y0 + 18, lang === 'es' ? 'Tablero D04 (Eaton BRP20L125G · 20 Espacios)' : 'Subpanel D04 (Eaton BRP20L125G · 20 Spaces)', { 'font-size': 10.5, 'font-weight': 800, fill: '#15539e' }, svg);
+    txt(327, y0 + 18, lang === 'es' ? 'Subtablero Comedor (Eaton BRP20L125G · 20 Espacios)' : 'Dining Subpanel (Eaton BRP20L125G · 20 Spaces)', { 'font-size': 10.5, 'font-weight': 800, fill: '#15539e' }, svg);
     txt(327, y0 + 35, lang === 'es' ? `Contactos Cubierta: ${fracIn(state.counter_outlet_height_in)} · HD-1: 83"–86"` : `Counter Outlets: ${fracIn(state.counter_outlet_height_in)} · HD-1: 83"–86"`, { 'font-size': 9.2, fill: '#10202b', 'font-weight': 600 }, svg);
     txt(327, y0 + 51, lang === 'es' ? 'SOLO PLANEACIÓN Y MAQUETA — INSTALACIÓN EN ESPERA' : 'PLANNING & MOCKUP ONLY — ROUGH-IN ON HOLD', { 'font-size': 8.8, 'font-weight': 800, fill: '#b91c1c' }, svg);
     el('rect', { x: 327, y: y0 + 60, width: 286, height: 28, rx: 3, fill: '#fffbeb', stroke: '#f59e0b', 'stroke-width': 1 }, svg);
@@ -918,7 +918,7 @@
     if (!titleEl || !bodyEl) return;
     const liveFt = slot.group === 'kitchen' ? takeoff.perCircuit[slot.id] : slot.base_ft;
     const grossFt = Math.ceil((liveFt || 0) * (1 + takeoff.waste_pct / 100));
-    titleEl.textContent = `D04 ${lang === 'es' ? 'Espacio' : 'Space'} ${slot.space} — ${slot.id} (${slot.amps ? slot.amps + 'A' : (lang === 'es' ? 'Libre' : 'Spare')})`;
+    titleEl.textContent = `Subpanel ${lang === 'es' ? 'Espacio' : 'Space'} ${slot.space} — ${slot.id} (${slot.amps ? slot.amps + 'A' : (lang === 'es' ? 'Libre' : 'Spare')})`;
     bodyEl.innerHTML =
       `<div><strong>${lang === 'es' ? 'Alimenta:' : 'Serves:'}</strong> ${lang === 'es' ? slot.serves_es : slot.serves_en}</div>` +
       `<div><strong>${lang === 'es' ? 'Pastilla:' : 'Breaker:'}</strong> ${slot.cat} (${lang === 'es' ? slot.breaker_es : slot.breaker_en})</div>` +
@@ -984,17 +984,17 @@
     el('line', { x1: px(116.4), y1: py(0), x2: px(142.25), y2: py(0), stroke: '#ffffff', 'stroke-width': 4.5 }, svg);
     txt(px(129.3), py(-5), lang === 'es' ? 'PUERTA TRASERA' : 'REAR DOOR', { 'text-anchor': 'middle', 'font-size': 8, 'font-weight': 700, fill: '#475569' }, svg);
 
-    /* Dining-side Subpanel D04 + 30" x 36" Clear Working Zone (east of x=0 wall!) */
+    /* Dining-side Dining Subpanel + 30" x 36" Clear Working Zone (east of x=0 wall!) */
     const d04Cy = py(20.25);
     const d04X = px(0);
     el('rect', { x: d04X + 2, y: py(27.5), width: 14, height: 14.5 * S, fill: '#15539e', stroke: '#10202b', 'stroke-width': 1.5 }, svg);
-    txt(d04X + 9, d04Cy + 3, 'D04', { 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 800, fill: '#ffffff', transform: `rotate(-90 ${d04X + 9} ${d04Cy + 3})` }, svg);
+    txt(d04X + 9, d04Cy + 3, 'Subpanel', { 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 800, fill: '#ffffff', transform: `rotate(-90 ${d04X + 9} ${d04Cy + 3})` }, svg);
     /* 30" wide x 36" deep Dining Working Zone (true scale!) */
     el('rect', { x: d04X + 16, y: py(35.25), width: 36 * S, height: 30 * S, fill: 'url(#pat-workzone)', stroke: '#2563eb', 'stroke-width': 1.4, 'stroke-dasharray': '5,3' }, svg);
-    txt(d04X + 16 + 18 * S, py(23), lang === 'es' ? 'ZONA TRABAJO D04' : 'D04 DINING WORK ZONE', { 'text-anchor': 'middle', 'font-size': 8.2, 'font-weight': 800, fill: '#1d4ed8' }, svg);
+    txt(d04X + 16 + 18 * S, py(23), lang === 'es' ? 'ZONA TRABAJO Subpanel' : 'Subpanel DINING WORK ZONE', { 'text-anchor': 'middle', 'font-size': 8.2, 'font-weight': 800, fill: '#1d4ed8' }, svg);
     txt(d04X + 16 + 18 * S, py(17), lang === 'es' ? '30" AN × 36" PROF × 78" AL' : '30" W × 36" D × 78" H', { 'text-anchor': 'middle', 'font-size': 7.8, 'font-weight': 700, fill: '#1e40af' }, svg);
 
-    /* D04 Kitchen-Side No-Screw Strip */
+    /* Subpanel Kitchen-Side No-Screw Strip */
     if (layers.holds) {
       el('rect', { x: px(5), y: py(27.5), width: 5 * S, height: 14.5 * S, fill: 'url(#pat-noscrew)', stroke: '#dc2626', 'stroke-width': 1.5 }, svg);
     }
@@ -1158,9 +1158,9 @@
     el('circle', { cx: rx + 26, cy: 364, r: 9, fill: 'rgba(22,163,74,0.12)', stroke: '#16a34a', 'stroke-width': 1.5, 'stroke-dasharray': '3,2' }, svg);
     txt(rx + 48, 367, lang === 'es' ? 'Arco 24" alcance (Verde = OK)' : '24" reach arc (Green = OK)', { 'font-size': 9.2, fill: '#15803d', 'font-weight': 700 }, svg);
     el('rect', { x: rx + 14, y: 382, width: 24, height: 12, fill: 'url(#pat-noscrew)', stroke: '#dc2626', 'stroke-width': 1.2 }, svg);
-    txt(rx + 48, 392, lang === 'es' ? 'Respaldo D04 (Sin tornillos)' : 'D04 Backside (No Screws)', { 'font-size': 9.2, fill: '#b91c1c', 'font-weight': 700 }, svg);
+    txt(rx + 48, 392, lang === 'es' ? 'Respaldo del Subtablero (Sin tornillos)' : 'Subpanel Backside (No Screws)', { 'font-size': 9.2, fill: '#b91c1c', 'font-weight': 700 }, svg);
     el('rect', { x: rx + 14, y: 404, width: 24, height: 12, fill: 'url(#pat-workzone)', stroke: '#2563eb', 'stroke-width': 1.2, 'stroke-dasharray': '3,2' }, svg);
-    txt(rx + 48, 414, lang === 'es' ? 'Zona Trabajo D04 30"×36"' : 'D04 Work Space 30"×36"', { 'font-size': 9.2, fill: '#1d4ed8', 'font-weight': 700 }, svg);
+    txt(rx + 48, 414, lang === 'es' ? 'Zona Trabajo Subpanel 30"×36"' : 'Subpanel Work Space 30"×36"', { 'font-size': 9.2, fill: '#1d4ed8', 'font-weight': 700 }, svg);
 
     /* Quick Live Summary Box inside Legend */
     el('line', { x1: rx + 10, y1: 432, x2: rx + 195, y2: 432, stroke: '#cbd5e1', 'stroke-width': 1 }, svg);
@@ -1173,7 +1173,7 @@
 
     /* Bottom Routing Notes Card (y=585..920) */
     el('rect', { x: 48, y: 580, width: 842, height: 325, rx: 6, fill: '#fafbfc', stroke: '#cbd5e1', 'stroke-width': 1.2 }, svg);
-    txt(64, 603, lang === 'es' ? 'RESUMEN DE CIRCUITOS DE COCINA (ESPACIOS 1–9 EN TABLERO EATON D04)' : 'KITCHEN CIRCUIT SUMMARY (SPACES 1–9 IN EATON D04 SUBPANEL)', { 'font-size': 11, 'font-weight': 800, fill: '#15539e' }, svg);
+    txt(64, 603, lang === 'es' ? 'RESUMEN DE CIRCUITOS DE COCINA (ESPACIOS 1–9 EN TABLERO EATON Subpanel)' : 'KITCHEN CIRCUIT SUMMARY (SPACES 1–9 IN EATON Subpanel SUBPANEL)', { 'font-size': 11, 'font-weight': 800, fill: '#15539e' }, svg);
 
     const kitSlots = BASE_SLOTS.slice(0, 9);
     kitSlots.forEach((s, idx) => {
@@ -1371,7 +1371,7 @@
     drawTitleBlock(svg, takeoff, reach);
   }
 
-  /* ── VIEW 3: East Fridge / D04 Backside Wall + 1-Tap Dining D04 Flip ── */
+  /* ── VIEW 3: East Fridge / Subpanel Backside Wall + 1-Tap Dining Subpanel Flip ── */
   function renderViewEast(svg, devs, takeoff, reach) {
     const wallW = 126.25;
     const wallH = 121.5;
@@ -1388,14 +1388,14 @@
     drawSheetFrame(
       svg,
       isDining
-        ? (lang === 'es' ? 'VISTA 3 (VOLTEADA) — FRENTE TABLERO D04 COMEDOR' : 'VIEW 3 (FLIPPED) — DINING FRONT OF SUBPANEL D04')
-        : (lang === 'es' ? 'VISTA 3 — MURO ESTE: REFRIGERADOR Y RESPALDO D04 (0"–126-1/4")' : 'VIEW 3 — EAST FRIDGE & D04 BACKSIDE WALL (0"–126-1/4")'),
+        ? (lang === 'es' ? 'VISTA 3 (VOLTEADA) — FRENTE TABLERO Subpanel COMEDOR' : 'VIEW 3 (FLIPPED) — DINING FRONT OF SUBPANEL Subpanel')
+        : (lang === 'es' ? 'VISTA 3 — MURO ESTE: REFRIGERADOR Y RESPALDO Subpanel (0"–126-1/4")' : 'VIEW 3 — EAST FRIDGE & Subpanel BACKSIDE WALL (0"–126-1/4")'),
       isDining
-        ? (lang === 'es' ? '← NORTE | VENTANA COMEDOR (SUR) → · Eje D04 = W/4 + 1" · Espacio Trabajo 30"×36"×78"' : '← NORTH | DINING WINDOW (SOUTH) → · D04 CL = W/4 + 1" · 30"×36"×78" Working Clearance')
+        ? (lang === 'es' ? '← NORTE | VENTANA COMEDOR (SUR) → · Eje Subpanel = W/4 + 1" · Espacio Trabajo 30"×36"×78"' : '← NORTH | DINING WINDOW (SOUTH) → · Subpanel CL = W/4 + 1" · 30"×36"×78" Working Clearance')
         : (lang === 'es' ? '← ESQ. SE (0" ref) | PASILLO NORTE → · ZONA ROJA 53"–77" PROHIBIDO TORNILLOS / CAJAS' : '← SE CORNER (0" ref) | NORTH HALLWAY → · RED ZONE 53"–77" NO SCREWS / NO BOXES / NO BACK ENTRY'),
       isDining
-        ? (lang === 'es' ? 'D04 COMEDOR · CORTES EN ESPERA' : 'D04 DINING FRONT · SIDE NOTCHES HOLD')
-        : (lang === 'es' ? 'NO TORNILLOS 53"–77" · D04 ATRÁS' : 'NO SCREWS 53"–77" · D04 BEHIND'),
+        ? (lang === 'es' ? 'Subpanel COMEDOR · CORTES EN ESPERA' : 'Subpanel DINING FRONT · SIDE NOTCHES HOLD')
+        : (lang === 'es' ? 'NO TORNILLOS 53"–77" · Subpanel ATRÁS' : 'NO SCREWS 53"–77" · Subpanel BEHIND'),
       false
     );
 
@@ -1410,7 +1410,7 @@
 
       /* Optional Dashed East Uppers (0-60, 55.125-95.5625) */
       el('rect', { x: px(0), y: py(95.5625), width: 60 * S, height: (95.5625 - 55.125) * S, fill: 'none', stroke: '#64748b', 'stroke-width': 1.3, 'stroke-dasharray': '5,4' }, svg);
-      txt(px(42), py(86), lang === 'es' ? 'ALTOS OPC. (NO TORNILLOS EN D04)' : 'OPTIONAL UPPERS (NO SCREWS IN D04)', { 'text-anchor': 'middle', 'font-size': 7.8, 'font-weight': 700, fill: '#475569' }, svg);
+      txt(px(42), py(86), lang === 'es' ? 'ALTOS OPC. (NO TORNILLOS EN Subpanel)' : 'OPTIONAL UPPERS (NO SCREWS IN Subpanel)', { 'text-anchor': 'middle', 'font-size': 7.8, 'font-weight': 700, fill: '#475569' }, svg);
 
       /* Haier Fridge 60"-88", H 69-7/8" (Nothing above!) */
       el('rect', { x: px(60), y: py(69.875), width: 28 * S, height: 69.875 * S, fill: '#e2e8f0', stroke: '#475569', 'stroke-width': 1.8 }, svg);
@@ -1426,11 +1426,11 @@
         el('rect', { x: px(6), y: py(77), width: 32 * S, height: 24 * S, fill: 'rgba(220,38,38,0.08)', stroke: '#ef4444', 'stroke-width': 1.2, 'stroke-dasharray': '4,3' }, svg);
         el('rect', { x: px(13), y: py(77), width: 14.5 * S, height: 24 * S, fill: 'url(#pat-noscrew)', stroke: '#b91c1c', 'stroke-width': 2.5 }, svg);
         el('rect', { x: px(7), y: py(69), width: 26.5 * S, height: 10 * S, rx: 3, fill: '#ffffff', stroke: '#b91c1c', 'stroke-width': 1.3 }, svg);
-        txt(px(20.25), py(65.5), lang === 'es' ? 'D04 SIN TORNILLOS' : 'D04 NO SCREWS', { 'text-anchor': 'middle', 'font-size': 8.2, 'font-weight': 800, fill: '#b91c1c' }, svg);
+        txt(px(20.25), py(65.5), lang === 'es' ? 'Subpanel SIN TORNILLOS' : 'Subpanel NO SCREWS', { 'text-anchor': 'middle', 'font-size': 8.2, 'font-weight': 800, fill: '#b91c1c' }, svg);
         txt(px(20.25), py(61.5), 'S1–S2 · 53"–77"', { 'text-anchor': 'middle', 'font-size': 7.8, 'font-weight': 800, fill: '#991b1b' }, svg);
       }
 
-      /* Bore Bands 50" (SA-A) and 52-1/2" (REF) — safely below 53" D04 no-screw zone */
+      /* Bore Bands 50" (SA-A) and 52-1/2" (REF) — safely below 53" Subpanel no-screw zone */
       if (layers.routes) {
         el('line', { x1: px(10), y1: py(50), x2: px(48), y2: py(50), stroke: '#b45309', 'stroke-width': 2.4, opacity: circuitActive('SA-A') ? 0.95 : 0.2 }, svg);
         el('rect', { x: px(29) - 42, y: py(47.2) - 9, width: 84, height: 11, rx: 2, fill: 'rgba(248,250,252,0.94)' }, svg);
@@ -1451,20 +1451,20 @@
         drawDeviceBox(svg, px(d.station), py(d.z), d, 38, 17, 'bottom');
       });
     } else {
-      /* DINING ROOM FLIP VIEW: Looking West at Dining Wall D04 */
+      /* DINING ROOM FLIP VIEW: Looking West at Dining Wall Subpanel */
       const wDin = Math.max(60, Math.min(180, Number(state.dining_wall_width_in) || 91.5));
       const clFromSouth = Number((wDin / 4 + 1.0).toFixed(2));
       const panelCenterX = wallW - clFromSouth; /* Left = North, Right = South Dining Window Edge */
 
       /* 30" x 78" Front Clear Working Space */
       el('rect', { x: px(panelCenterX - 15), y: py(78), width: 30 * S, height: 78 * S, fill: 'url(#pat-workzone)', stroke: '#2563eb', 'stroke-width': 1.8, 'stroke-dasharray': '6,4' }, svg);
-      txt(px(panelCenterX), py(13), lang === 'es' ? 'ESPACIO LIBRE D04:' : 'CLEAR WORKING SPACE:', { 'text-anchor': 'middle', 'font-size': 8.2, 'font-weight': 800, fill: '#1d4ed8' }, svg);
+      txt(px(panelCenterX), py(13), lang === 'es' ? 'ESPACIO LIBRE Subpanel:' : 'CLEAR WORKING SPACE:', { 'text-anchor': 'middle', 'font-size': 8.2, 'font-weight': 800, fill: '#1d4ed8' }, svg);
       txt(px(panelCenterX), py(9), lang === 'es' ? '30" AN × 78" AL (36" PROF)' : '30" W × 78" H (36" DEEP)', { 'text-anchor': 'middle', 'font-size': 8.0, 'font-weight': 700, fill: '#1e40af' }, svg);
 
       /* Flush Cover (22" H x 15.3" W) & Eaton BRP20L125G Steel Can (21" H x 14.31" W) centered at 65" (verify vs 70") */
       el('rect', { x: px(panelCenterX - 7.65), y: py(76), width: 15.3 * S, height: 22 * S, fill: '#cbd5e1', stroke: '#334155', 'stroke-width': 1.6 }, svg);
       el('rect', { x: px(panelCenterX - 7.15), y: py(75.5), width: 14.31 * S, height: 21 * S, fill: '#1e3a5f', stroke: '#10202b', 'stroke-width': 2 }, svg);
-      txt(px(panelCenterX), py(68), 'EATON D04', { 'text-anchor': 'middle', 'font-size': 10.2, 'font-weight': 800, fill: '#ffffff' }, svg);
+      txt(px(panelCenterX), py(68), 'EATON Subpanel', { 'text-anchor': 'middle', 'font-size': 10.2, 'font-weight': 800, fill: '#ffffff' }, svg);
       txt(px(panelCenterX), py(63), 'BRP20L125G', { 'text-anchor': 'middle', 'font-size': 8.2, 'font-weight': 700, fill: '#bfdbfe' }, svg);
       txt(px(panelCenterX), py(58), lang === 'es' ? '20 ESPACIOS · 125A' : '20 SPACES · 125A', { 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 700, fill: '#fef08a' }, svg);
 
@@ -1504,7 +1504,7 @@
       txt(ox + wallW * S, sy, lang === 'es' ? 'PASILLO NORTE →' : 'NORTH HALLWAY →', { 'text-anchor': 'end', 'font-size': 9.8, 'font-weight': 800, fill: '#15539e' }, svg);
     } else {
       txt(ox, sy, lang === 'es' ? '← NORTE (Comedor)' : '← NORTH (Dining)', { 'font-size': 9.8, 'font-weight': 800, fill: '#15539e' }, svg);
-      txt(ox + (wallW * S) / 2, sy, lang === 'es' ? 'FRENTE COMEDOR D04 (Sin contacto D5 en este muro)' : 'DINING D04 FRONT (No D5 Outlet on Panel Wall)', { 'text-anchor': 'middle', 'font-size': 9.8, 'font-weight': 800, fill: '#10202b' }, svg);
+      txt(ox + (wallW * S) / 2, sy, lang === 'es' ? 'FRENTE COMEDOR Subpanel (Sin contacto D5 en este muro)' : 'DINING Subpanel FRONT (No D5 Outlet on Panel Wall)', { 'text-anchor': 'middle', 'font-size': 9.8, 'font-weight': 800, fill: '#10202b' }, svg);
       txt(ox + wallW * S, sy, lang === 'es' ? 'CHAMBRANA VENTANA SUR →' : 'SOUTH WINDOW CASING →', { 'text-anchor': 'end', 'font-size': 9.8, 'font-weight': 800, fill: '#b91c1c' }, svg);
     }
 
@@ -1724,7 +1724,7 @@
     drawTitleBlock(svg, takeoff, reach);
   }
 
-  /* ── VIEW 6: Interactive Eaton BRP20L125G 20-Space Subpanel D04 Schematic ── */
+  /* ── VIEW 6: Interactive Eaton BRP20L125G 20-Space Dining Subpanel Schematic ── */
   function renderViewPanel(svg, devs, takeoff, reach) {
     /* True-scale physical panel enclosure: 21" H x 14.31" W (Flush Cover 22" x 15.3") at S = 22 px/in */
     const S = 22.0; /* 15.3 * 22 = 336.6 px W; 22 * 22 = 484 px H — strict scaleX === scaleY */
@@ -1732,7 +1732,7 @@
 
     drawSheetFrame(
       svg,
-      lang === 'es' ? 'VISTA 6 — TABLERO INTERACTIVO D04 EATON BRP20L125G (20 ESPACIOS)' : 'VIEW 6 — INTERACTIVE SUBPANEL D04 EATON BRP20L125G (20 SPACES)',
+      lang === 'es' ? 'VISTA 6 — TABLERO INTERACTIVO Subpanel EATON BRP20L125G (20 ESPACIOS)' : 'VIEW 6 — INTERACTIVE SUBPANEL Subpanel EATON BRP20L125G (20 SPACES)',
       lang === 'es' ? 'Escala Uniforme X = Y · Toca Espacios 1–9 (Cocina) o 10–20 (Unidad) · Cero Precios' : 'Uniform True Scale X = Y · Tap Spaces 1–9 (Kitchen) or 10–20 (Unit) to Highlight Routes · Zero Prices',
       selectedCircuit
         ? `${lang === 'es' ? 'ACTIVO:' : 'ACTIVE:'} ${selectedCircuit}`
@@ -1817,22 +1817,22 @@
     });
 
     /* Scale & Compass */
-    drawCompass(svg, 818, 700, lang === 'es' ? 'TABLERO D04' : 'SUBPANEL D04');
+    drawCompass(svg, 818, 700, lang === 'es' ? 'TABLERO Subpanel' : 'SUBPANEL Subpanel');
     txt(80, 646, lang === 'es' ? 'Caja Acero: 14-5/16" × 21" (claro 14-1/2") · Tapa: 15-5/16" × 22"' : 'Steel Can: 14-5/16" × 21" (14-1/2" bay) · Flush Cover: 15-5/16" × 22"', { 'font-size': 9.2, 'font-weight': 700, fill: '#334155' }, svg);
     drawBarScale(svg, 80, 675, S, 1);
 
     /* Active Holds Summary Card at Bottom of Panel View */
     el('rect', { x: 48, y: 745, width: 840, height: 215, rx: 6, fill: '#fef2f2', stroke: '#fca5a5', 'stroke-width': 1.4 }, svg);
-    txt(64, 768, lang === 'es' ? 'ESPERAS ACTIVAS EN TABLERO D04 (NO LIBERAR SIN CONFIRMAR):' : 'ACTIVE SUBPANEL D04 HOLDS (DO NOT RELEASE WITHOUT SIGN-OFF):', { 'font-size': 10.5, 'font-weight': 800, fill: '#b91c1c' }, svg);
+    txt(64, 768, lang === 'es' ? 'ESPERAS ACTIVAS EN TABLERO Subpanel (NO LIBERAR SIN CONFIRMAR):' : 'ACTIVE SUBPANEL Subpanel HOLDS (DO NOT RELEASE WITHOUT SIGN-OFF):', { 'font-size': 10.5, 'font-weight': 800, fill: '#b91c1c' }, svg);
     const holdLines = lang === 'es' ? [
       '• Recorrido visita NEXT reprogramada: Confirmar alimentador 80A/#4 Cu vs 100A/#3 Cu y revisar caja física Eaton BRP20L125G + tapa.',
-      '• Cortes laterales D04 EN ESPERA: Salir solo hacia arriba al ático o debajo de la zona prohibida de 53"–77" (NUNCA por atrás).',
+      '• Cortes laterales Subpanel EN ESPERA: Salir solo hacia arriba al ático o debajo de la zona prohibida de 53"–77" (NUNCA por atrás).',
       '• Circuitos no-cocina (Espacios 11–13): Cajas + tubo vacío ENT solamente — NO jalar cable antes de liberación.',
       '• Circuito HD (Espacio 8): Bloqueo BRLW1 obligatorio + caja sencilla 2"×3" (~83"–86" piso, al ras del acabado).',
       '• Espacios 5 y 6 (DW + GD): Neutros estrictamente separados y etiquetados dentro del gabinete del fregadero (72"–102").'
     ] : [
       '• NEXT Planning Visit (Reschedule Req.): Reconcile 80A/#4 Cu vs 100A/#3 Cu feeder & inspect onsite Eaton BRP20L125G box + flush cover.',
-      '• D04 Side-Entry Notches ON HOLD: Route exits vertically through top header to attic or approved bands — NEVER through back.',
+      '• Subpanel Side-Entry Notches ON HOLD: Route exits vertically through top header to attic or approved bands — NEVER through back.',
       '• Non-Kitchen Circuits (Spaces 11–13): Approved boxes + empty ENT tubing only — NO wire pull before release.',
       '• Circuit HD (Space 8): BRLW1 handle lock-off required + flush 1-gang 2"×3" box (~83"–86" above floor, flush to finished surface).',
       '• Spaces 5 & 6 (DW + GD): Strictly separate labeled neutrals inside sink base (72"–102") — NEVER behind dishwasher.'
@@ -1870,7 +1870,7 @@
     strip.innerHTML =
       `<div class="closure-card ${reach.allPass ? 'ok' : 'fail'}"><strong>${lang === 'es' ? 'Alcance 24" Cubierta' : '24" Counter Reach'}</strong>${reach.allPass ? (lang === 'es' ? 'CUMPLE en Este, Sur y Oeste' : 'PASS on East, South & West') : (lang === 'es' ? 'Revisar cierre o cubierta >12"' : 'Check closure or >12" counter')}</div>` +
       `<div class="closure-card ok"><strong>${lang === 'es' ? 'HD-1 Campana Zephyr' : 'HD-1 Zephyr Hood'}</strong>${lang === 'es' ? 'Caja 2"×3" @ ~83"–86" (+t) · Bloqueo' : 'Flush 1-Gang 2"×3" @ ~83"–86" (+t) · Lock-Off'}</div>` +
-      `<div class="closure-card fail"><strong>${lang === 'es' ? 'Zona D04 (53"–77")' : 'D04 Backside (53"–77")'}</strong>${lang === 'es' ? 'PROHIBIDO tornillos/cajas · Cortes en espera' : 'NO screws/boxes/back entry · Side notches HOLD'}</div>` +
+      `<div class="closure-card fail"><strong>${lang === 'es' ? 'Zona Subpanel (53"–77")' : 'Subpanel Backside (53"–77")'}</strong>${lang === 'es' ? 'PROHIBIDO tornillos/cajas · Cortes en espera' : 'NO screws/boxes/back entry · Side notches HOLD'}</div>` +
       `<div class="closure-card warn"><strong>${lang === 'es' ? 'Subpiso y Tablaroca' : 'Subfloor & Wall Substrate'}</strong>${tVal > 0 ? `+t = ${fracIn(tVal)} (${lang === 'es' ? 'subpiso' : 'bare'})` : (lang === 'es' ? 'Piso instalado (+0")' : 'Finished floor (+0")')} · ${lang === 'es' ? 'Tablaroca 1/2" sin calzas' : '1/2" drywall / no shims'}</div>`;
   }
 

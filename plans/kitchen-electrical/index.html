@@ -78,10 +78,10 @@
           <div class="view-tabs" role="tablist">
             <button type="button" class="view-tab active" data-view="floor" id="tab-floor" role="tab" aria-selected="true">1. Floor &amp; Cable Routes</button>
             <button type="button" class="view-tab" data-view="south" id="tab-south" role="tab" aria-selected="false">2. South Sink Wall</button>
-            <button type="button" class="view-tab" data-view="east" id="tab-east" role="tab" aria-selected="false">3. East Fridge / D04</button>
+            <button type="button" class="view-tab" data-view="east" id="tab-east" role="tab" aria-selected="false">3. East Fridge / Subpanel</button>
             <button type="button" class="view-tab" data-view="west" id="tab-west" role="tab" aria-selected="false">4. West Range / HD-1</button>
             <button type="button" class="view-tab" data-view="north" id="tab-north" role="tab" aria-selected="false">5. North Entry Wall</button>
-            <button type="button" class="view-tab" data-view="panel" id="tab-panel" role="tab" aria-selected="false">6. D04 Panel Schedule</button>
+            <button type="button" class="view-tab" data-view="panel" id="tab-panel" role="tab" aria-selected="false">6. Dining Subpanel Schedule</button>
           </div>
         </div>
 
@@ -92,7 +92,7 @@
             <button type="button" class="toggle-pill-btn on" id="tgl-reach" aria-pressed="true">24&quot; Counter Reach Arcs</button>
             <button type="button" class="toggle-pill-btn on" id="tgl-ceiling" aria-pressed="true">Ceiling Lights &amp; Switches</button>
             <button type="button" class="toggle-pill-btn on" id="tgl-trim" aria-pressed="true">Original Historic Trim</button>
-            <button type="button" class="toggle-pill-btn on-alert" id="tgl-holds" aria-pressed="true">D04 No-Screw &amp; Holds</button>
+            <button type="button" class="toggle-pill-btn on-alert" id="tgl-holds" aria-pressed="true">Subpanel No-Screw &amp; Holds</button>
           </div>
         </div>
 
@@ -153,16 +153,16 @@
           </label>
         </div>
 
-        <!-- View 3 Context Bar: 1-Tap Dining D04 Front Flip -->
+        <!-- View 3 Context Bar: 1-Tap Dining Subpanel Front Flip -->
         <div class="east-flip-bar no-print" id="east-flip-bar" hidden aria-label="East wall kitchen vs dining subpanel flip">
-          <span id="east-flip-desc"><strong>Kitchen Backside:</strong> Red hatched zone (53&quot;–77&quot; above floor) = NO screws, NO boxes, NO back entry into Dining Subpanel <strong>D04</strong>.</span>
-          <button type="button" class="btn btn-sm btn-danger" id="btn-flip-dining" aria-pressed="false">Flip to Dining Room Side (D04 Front)</button>
+          <span id="east-flip-desc"><strong>Kitchen Backside:</strong> Red hatched zone (53&quot;–77&quot; above floor) = NO screws, NO boxes, NO back entry into <strong>Dining Subpanel</strong>.</span>
+          <button type="button" class="btn btn-sm btn-danger" id="btn-flip-dining" aria-pressed="false">Flip to Dining Room Side (Subpanel Front)</button>
         </div>
 
         <!-- Live Verification Status Strip -->
         <div class="status-bar-strip no-print">
           <span id="reach-pill" class="pill pill-pass">24&quot; Counter Reach: PASS</span>
-          <span id="d04-zone-pill" class="pill pill-fail">D04 Backside: NO SCREWS 53&quot;–77&quot;</span>
+          <span id="d04-zone-pill" class="pill pill-fail">Subpanel Backside: NO SCREWS 53&quot;–77&quot;</span>
           <span id="hd1-pill" class="pill pill-pass">HD-1: 1-Gang 2&quot;×3&quot; @ 83&quot;–86&quot;</span>
           <span id="scale-pill" class="pill pill-pass">True Scale 1:1 (X = Y)</span>
           <span id="sync-stamp-pill" class="pill pill-neutral">Baseline Loaded</span>
@@ -172,7 +172,7 @@
           <div class="svg-stage" id="svg-stage">
             <svg id="kitchen-elec-svg" viewBox="0 0 920 1120" width="920" height="1120"
                  xmlns="http://www.w3.org/2000/svg" role="img"
-                 aria-label="Unit 4 Kitchen Coupled True-to-Scale Electrical Plan and Subpanel D04 Views"></svg>
+                 aria-label="Unit 4 Kitchen Coupled True-to-Scale Electrical Plan and Dining Subpanel Views"></svg>
             <canvas id="kitchen-elec-sketch-canvas" aria-label="Circle-to-Correct drawing overlay"></canvas>
           </div>
         </div>
@@ -194,8 +194,8 @@
         </div>
         <div class="photo-body">
           <div id="inspector-box" class="inspector-box no-print">
-            <strong id="insp-title">Tap Any Box, Cable Route, or D04 Breaker Slot</strong>
-            <div id="insp-body">Tap any electrical box on the drawing or any space (1–20) in the Subpanel D04 schedule below to highlight its route, exact heights from bare subfloor (+t) and finished floor, and crew rules.</div>
+            <strong id="insp-title">Tap Any Box, Cable Route, or Subpanel Breaker Slot</strong>
+            <div id="insp-body">Tap any electrical box on the drawing or any space (1–20) in the Dining Subpanel schedule below to highlight its route, exact heights from bare subfloor (+t) and finished floor, and crew rules.</div>
           </div>
 
           <div class="photo-frame">
@@ -216,10 +216,10 @@
       </aside>
     </section>
 
-    <!-- VIEW 6 COMPANION: INTERACTIVE D04 EATON BRP20L125G 20-SPACE PANEL SCHEDULE -->
-    <section class="panel print-panel" id="panel-schedule-section" aria-label="Interactive D04 Eaton 20-space panel schedule">
+    <!-- VIEW 6 COMPANION: INTERACTIVE Subpanel EATON BRP20L125G 20-SPACE PANEL SCHEDULE -->
+    <section class="panel print-panel" id="panel-schedule-section" aria-label="Interactive Subpanel Eaton 20-space panel schedule">
       <div class="panel-head print-keep-head">
-        <h2 id="panel-sched-title">Subpanel D04 — Eaton BRP20L125G 20-Space Schedule (Tap Any Space to Highlight Routes)</h2>
+        <h2 id="panel-sched-title">Dining Subpanel — Eaton BRP20L125G 20-Space Schedule (Tap Any Space to Highlight Routes)</h2>
         <span class="pill pill-info" id="panel-counts-pill">9 Kitchen · 10 Unit · 1 Spare</span>
       </div>
 
@@ -280,7 +280,7 @@
         <div class="takeoff-control-group">
           <label for="sel-rg-gfci" id="lbl-rg-gfci">Gas Range Protection:</label>
           <select id="sel-rg-gfci" aria-label="Gas range circuit protection method">
-            <option value="df_breaker_at_d04">Dual-Function 15A Breaker at D04 (BRN115DF)</option>
+            <option value="df_breaker_at_d04">Dual-Function 15A Breaker at Subpanel (BRN115DF)</option>
             <option value="afci_breaker_plus_accessible_deadfront_gfci">15A AFCI Breaker (BRN115AF) + Accessible Dead-Front GFCI</option>
           </select>
         </div>
@@ -316,7 +316,7 @@
 
               <div class="field-group">
                 <label class="field-label-row" for="inp-dining-w">
-                  <span id="lbl-dining-w">Dining Wall Width W (in, for D04 CL)</span>
+                  <span id="lbl-dining-w">Dining Wall Width W (in, for Subpanel CL)</span>
                   <span class="pill pill-warn" id="prov-dining-w">MEASURE ON SITE</span>
                 </label>
                 <input type="number" id="inp-dining-w" step="0.25" min="60" max="180" value="91.5">

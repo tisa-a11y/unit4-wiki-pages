@@ -412,8 +412,11 @@
     });
   }
 
+  var observedRoots = new WeakSet();
+
   function observeRoot(rootEl) {
-    if (!rootEl || typeof MutationObserver !== "function") return;
+    if (!rootEl || typeof MutationObserver !== "function" || observedRoots.has(rootEl)) return;
+    observedRoots.add(rootEl);
     var obs = new MutationObserver(function () {
       attachAll();
     });
@@ -423,8 +426,23 @@
 
   function boot() {
     attachAll();
-    observeRoot(document.getElementById("u4hBody"));
-    observeRoot(document.getElementById("u4gBody"));
+    var hBody = document.getElementById("u4hBody");
+    var gBody = document.getElementById("u4gBody");
+    observeRoot(hBody);
+    observeRoot(gBody);
+    if (!hBody && !gBody && document.body && typeof MutationObserver === "function") {
+      var bodyBootstrapObs = new MutationObserver(function () {
+        var hb = document.getElementById("u4hBody");
+        var gb = document.getElementById("u4gBody");
+        if (hb || gb) {
+          attachAll();
+          observeRoot(hb);
+          observeRoot(gb);
+        }
+      });
+      bodyBootstrapObs.observe(document.body, { childList: true, subtree: true });
+      observers.push(bodyBootstrapObs);
+    }
     if (typeof MutationObserver === "function") {
       var langObs = new MutationObserver(refreshAllLabels);
       langObs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });

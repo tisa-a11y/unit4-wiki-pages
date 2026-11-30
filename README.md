@@ -8,6 +8,12 @@ Open-access bilingual (**English** / **Español**) site published on GitHub Page
 
 ## Canonical Documentation Index (GitHub + Google Drive + Native Google Docs)
 
+- **Master Product Feature & Frontend–Backend Contract Matrix (`F-01`–`F-30`, Live Health & Falsifiable DoD):**
+  - GitHub 1:1 Mirror: [`docs/PRODUCT-FEATURES-AND-CONTRACTS.md`](./docs/PRODUCT-FEATURES-AND-CONTRACTS.md)
+  - Drive `.md`: `work-control/UNIT4-PRODUCT-FEATURES-AND-CONTRACTS.md`
+  - Automated Verification Suites: `UNIT4_LIVE_HEALTH=1 UNIT4_SMB_CHECK=1 python3 -m unittest tests/test_unit4_feature_health.py -v` (`15` contract/live tests) & `python3 -m unittest tests/test_unit4_browser_e2e.py -v` (`3` Playwright browser E2E behavioral tests)
+- **Wiki & Interactive Plans Changelog (Canonical Release Log):**
+  - GitHub: [`CHANGELOG.md`](./CHANGELOG.md) · Drive `.md`: `work-control/UNIT4-WIKI-CHANGELOG.md`
 - **Frontend Design & Style Guide (Canonical — Mandatory Two-Layer Human-First UI Gate):**
   - GitHub 1:1 Mirror: [`docs/FRONTEND-STYLE-GUIDE.md`](./docs/FRONTEND-STYLE-GUIDE.md)
   - Drive `.md`: `work-control/UNIT4-FRONTEND-STYLE-GUIDE.md` ([Google Drive File](https://drive.google.com/file/d/1aN8nzwwCG5aPqplwR0YZa9N6utYJoSe2/view))

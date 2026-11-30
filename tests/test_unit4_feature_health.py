@@ -7,6 +7,8 @@ Run full live health verification (GitHub Pages + :8791 + :8444 + SMB/Beads):
     UNIT4_LIVE_HEALTH=1 UNIT4_SMB_CHECK=1 python3 -m unittest tests/test_unit4_feature_health.py -v
 """
 
+from __future__ import annotations
+
 import json
 import os
 import re
@@ -180,6 +182,42 @@ class OfflineRepoContractTests(unittest.TestCase):
             self.assertEqual(pdf.read_bytes()[:5], b"%PDF-", msg=f"Invalid PDF header in {rel}")
             self.assertGreater(pdf.stat().st_size, 100_000, msg=f"Master PDF unexpectedly tiny: {rel}")
 
+    def test_zero_d04_across_repo_electrical_surface(self):
+        targets = [
+            REPO_ROOT / "plans" / "kitchen-electrical" / "index.html",
+            REPO_ROOT / "plans" / "kitchen-electrical" / "kelec-human-guide.js",
+            REPO_ROOT / "plans" / "kitchen-electrical" / "kitchen-electrical-renderer.js",
+            REPO_ROOT / "content" / "data" / "whole-unit-electrical-master-data.json",
+            REPO_ROOT / "content" / "data" / "kitchen-electrical-plan-data.json",
+            REPO_ROOT / "content" / "pages" / "electrical" / "en.md",
+            REPO_ROOT / "content" / "pages" / "electrical" / "es.md",
+            REPO_ROOT / "content" / "pages" / "electrical" / "ru.md",
+            REPO_ROOT / "content" / "pages" / "electrical" / "key-facts.json",
+            REPO_ROOT / "content" / "pages" / "electrical" / "documents.json",
+            REPO_ROOT / "documents" / "electrical" / "2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.html",
+            REPO_ROOT / "documents" / "electrical" / "2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.html",
+        ]
+        offenders = []
+        for p in targets:
+            self.assertTrue(p.is_file(), msg=f"Missing electrical repo target: {p}")
+            txt = p.read_text(encoding="utf-8")
+            if "D04" in txt:
+                offenders.append(str(p.relative_to(REPO_ROOT)))
+        self.assertEqual(offenders, [], msg=f"Retired 'D04' label found in repo files: {offenders}")
+
+    def test_canonical_docs_and_changelog_present_and_clean(self):
+        for rel in (
+            "CHANGELOG.md",
+            "docs/PRODUCT-FEATURES-AND-CONTRACTS.md",
+            "docs/FRONTEND-STYLE-GUIDE.md",
+            "docs/BACKEND-ARCHITECTURE.md",
+        ):
+            p = REPO_ROOT / rel
+            self.assertTrue(p.is_file(), msg=f"Missing canonical repo doc: {rel}")
+            txt = p.read_text(encoding="utf-8")
+            self.assertGreater(len(txt), 1000, msg=f"Doc unexpectedly short: {rel}")
+            self.assertIsNone(CURRENCY_PRICE_RE.search(txt), msg=f"Currency ($) leak in {rel}")
+
 
 @unittest.skipUnless(os.environ.get("UNIT4_LIVE_HEALTH") == "1", "Set UNIT4_LIVE_HEALTH=1 to run live endpoint health checks")
 class LiveServiceHealthTests(unittest.TestCase):
@@ -191,6 +229,8 @@ class LiveServiceHealthTests(unittest.TestCase):
             ("/plans/kitchen-electrical/", "text/html"),
             ("/wiki-pdfs/bathroom-wall-trim-plan-r3-en.pdf", "application/pdf"),
             ("/wiki-pdfs/bathroom-wall-trim-plan-r3-es.pdf", "application/pdf"),
+            ("/wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf", "application/pdf"),
+            ("/wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.pdf", "application/pdf"),
         ):
             status, headers, body = _http_fetch(PAGES_BASE + path)
             self.assertEqual(status, 200, msg=f"{path} returned HTTP {status}")
@@ -263,17 +303,36 @@ class LiveServiceHealthTests(unittest.TestCase):
         self.assertEqual(i_status, 200)
         self.assertIs(json.loads(i_body.decode("utf-8")).get("ok"), True)
 
-    def test_live_8444_all_12_plans_strict_seed_ready(self):
+    def test_live_8444_all_12_plans_strict_seed_ready_and_payloads(self):
         failures = []
         for pid in ALLOWLISTED_8444_PLANS:
             try:
                 status, headers, body = _http_fetch(f"{LIVE_8444_BASE}/api/unit4/plans/{pid}/health")
                 data = json.loads(body.decode("utf-8"))
                 if status != 200 or data.get("ok") is not True or data.get("seed_ready") is not True:
-                    failures.append(f"{pid}: status={status} body={data}")
+                    failures.append(f"{pid}/health: status={status} body={data}")
+                    continue
+                p_status, _, p_body = _http_fetch(f"{LIVE_8444_BASE}/api/unit4/plans/{pid}")
+                p_txt = p_body.decode("utf-8")
+                if CURRENCY_PRICE_RE.search(p_txt):
+                    failures.append(f"{pid}: currency leak ($) in payload")
+                p_data = json.loads(p_txt)
+                if p_status != 200 or not isinstance(p_data, dict):
+                    failures.append(f"{pid}: payload status={p_status}")
             except Exception as exc:
                 failures.append(f"{pid}: {exc}")
-        self.assertEqual(failures, [], msg="8444 plan health failures:\n" + "\n".join(failures))
+        self.assertEqual(failures, [], msg="8444 plan health/payload failures:\n" + "\n".join(failures))
+
+    def test_voice_tools_18_wire_parity_between_server_and_client(self):
+        status, _, body = _http_fetch(f"{LIVE_8791_BASE}/api/unit4/health")
+        self.assertEqual(status, 200)
+        h = json.loads(body.decode("utf-8"))
+        voice_tools = h.get("voiceTools") or []
+        self.assertGreaterEqual(len(voice_tools), 18, msg=f"Expected >=18 voiceTools, got {len(voice_tools)}")
+        widget_js = (REPO_ROOT / "plans" / "vendor" / "u4-live-ai-widget.js").read_text(encoding="utf-8")
+        tpl_html = (REPO_ROOT / "src" / "template.html").read_text(encoding="utf-8")
+        missing = [t for t in voice_tools if (t not in widget_js and t not in tpl_html)]
+        self.assertEqual(missing, [], msg=f"Server voiceTools missing client handlers: {missing}")
 
 
 @unittest.skipUnless(os.environ.get("UNIT4_SMB_CHECK") == "1", "Set UNIT4_SMB_CHECK=1 to run local SMB & Beads governance checks")
@@ -289,6 +348,8 @@ class LocalGovernanceHealthTests(unittest.TestCase):
             "electrical/whole-unit-electrical-master-data.json",
             "work-control/safe_unit4_write.py",
             "work-control/UNIT4-PRODUCT-FEATURES-AND-CONTRACTS.md",
+            "work-control/UNIT4-WIKI-CHANGELOG.md",
+            "work-control/gateway-inbox/LATEST-INBOUND.md",
         ):
             p = SMB_ROOT / rel
             self.assertTrue(p.is_file(), msg=f"Missing canonical SMB file: {p}")
