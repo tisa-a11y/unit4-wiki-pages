@@ -128,7 +128,7 @@
           },
           {
             id: "t1b",
-            en: "Check 5 boxes of 3\"×6\" tile, 46 glossy 2\"×6\" bullnose pieces, 2 C1 corners, and 2 slabs on site.",
+            en: "Verify 5 boxes of 3\"×6\" tile, 46 glossy 2\"×6\" bullnose pieces, 2 C1 corners, and 2 slabs on site.",
             es: "Verifica en sitio 5 cajas de azulejo 3\"×6\", 46 boleados brillantes 2\"×6\", 2 esquinas C1 y 2 losas.",
             ru: "Проверьте наличие 5 коробок 3\"×6\", 46 шт. глянцевого булноуза 2\"×6\", 2 углов C1 и 2 плит 24\"×48\"."
           },
@@ -140,8 +140,8 @@
           },
           {
             id: "t1d",
-            en: "Cover cured floor tile, the rimless Kohler tub, and the marble deck before starting wall tile.",
-            es: "Cubre el piso curado, la tina sin pestaña Kohler y la cubierta de mármol antes de azulejar muros.",
+            en: "Protect cured floor tile, the rimless Kohler tub, and the marble deck before starting wall tile.",
+            es: "Proteger el piso curado, la tina sin pestaña Kohler y la cubierta de mármol antes de azulejar muros.",
             ru: "Укройте затёртый пол, безбортную ванну Kohler и мраморную плиту до начала облицовки стен."
           }
         ],
@@ -188,7 +188,7 @@
           {
             id: "t2a",
             en: "Cut seamless 1-piece back panels for the 11\"×19\" and 7.5\"×14\" niches from Slab 1 and polish cut edges smooth.",
-            es: "Corta fondos de 1 pieza para los nichos 11\"×19\" y 7.5\"×14\" de la Losa 1 y pule los cantos.",
+            es: "Cortar fondos de 1 pieza para los nichos 11\"×19\" y 7.5\"×14\" de la Losa 1 y pule los cantos.",
             ru: "Вырежьте цельные задние стенки ниш 11\"×19\" и 7.5\"×14\" из Плиты 1 и отшлифуйте кромки."
           },
           {
@@ -200,13 +200,13 @@
           {
             id: "t2c",
             en: "Set each bottom sill overlapping the back panel with a 1/4\" per foot downward pitch toward the tub.",
-            es: "Coloca cada repisa inferior cubriendo el canto trasero con caída de 1/4\" por pie hacia la tina.",
+            es: "Instalar cada repisa inferior cubriendo el canto trasero con caída de 1/4\" por pie hacia la tina.",
             ru: "Установите нижние полки внахлёст на заднюю стенку с уклоном 1/4\" на фут в сторону ванны."
           },
           {
             id: "t2d",
             en: "Stand left and right jambs on top of the pitched sill, then set the top head last (zero metal trim).",
-            es: "Apoya las jambas laterales sobre la repisa inclinada y coloca el cabezal superior al final (cero metal).",
+            es: "Instalar jambas laterales sobre la repisa inclinada y coloca el cabezal superior al final (cero metal).",
             ru: "Поставьте боковые откосы поверх уклонной полки, а верхнюю перемычку установите последней."
           }
         ],
@@ -245,7 +245,7 @@
           },
           {
             key: t("Deck Joint", "Junta en Mármol", "Шов у мрамора"),
-            val: t("1/8\" horseshoe shims on marble deck + 100% neutral-cure silicone (rimless tub)", "Calzas de 1/8\" sobre mármol + silicón neutro 100% (tina sin pestaña)", "Подкладки 1/8\" на мрамор + 100% нейтральный силикон"),
+            val: t("1/8\" horseshoe shims on marble deck + 100% neutral silicone (rimless drop-in)", "Calzas de 1/8\" sobre mármol + silicón neutro 100% (tina sin pestaña)", "Подкладки 1/8\" на мрамор + 100% нейтральный силикон"),
             tag: t("1/8\" gap", "Junta 1/8\"", "Шов 1/8\"")
           }
         ],
@@ -259,19 +259,19 @@
           {
             id: "t3b",
             en: "Set the 2-5/8\" scribed starter row on 1/8\" shims above the marble deck (never drive screws into waterproofing).",
-            es: "Coloca la hilada inicial de 2-5/8\" sobre calzas de 1/8\" en el mármol (cero tornillos en la membrana).",
+            es: "Instalar la hilada inicial de 2-5/8\" sobre calzas de 1/8\" en el mármol (cero tornillos en la membrana).",
             ru: "Уложите стартовый ряд 2-5/8\" на подкладки 1/8\" над мраморной плитой (без саморезов в мембране)."
           },
           {
             id: "t3c",
             en: "Run 3\"×6\" rows cleanly around both porcelain niche frames up to 91-1/4\" high with a 1/8\" niche joint.",
-            es: "Sube hiladas 3\"×6\" enmarcando ambos nichos hasta 91-1/4\" de alto dejando junta limpia de 1/8\".",
+            es: "Instalar hiladas 3\"×6\" enmarcando ambos nichos hasta 91-1/4\" de alto dejando junta limpia de 1/8\".",
             ru: "Выложите ряды 3\"×6\" вокруг обеих ниш до отметки 91-1/4\" со швом 1/8\"."
           },
           {
             id: "t3d",
-            en: "Cap the top with 12 pieces of Run A 2\"×6\" glossy bullnose to finish dead-level at 93-1/4\" high.",
-            es: "Cierra arriba con 12 piezas de boleado 2\"×6\" (Tramo A) a nivel exacto en 93-1/4\" de alto.",
+            en: "Finish the top with 12 pieces of Run A 2\"×6\" glossy bullnose to finish dead-level at 93-1/4\" high.",
+            es: "Cerrar arriba con 12 piezas de boleado 2\"×6\" (Tramo A) a nivel exacto en 93-1/4\" de alto.",
             ru: "Установите 12 шт. верхнего булноуза 2\"×6\" (Участок A) закруглением вверх до отметки 93-1/4\"."
           }
         ],
@@ -323,20 +323,20 @@
           },
           {
             id: "t4b",
-            en: "Carry 3\"×6\" rows from the North corner to 33\" South (leaving 2\" for Run C), including the narrow apron leg.",
-            es: "Continúa las hiladas 3\"×6\" desde el Norte hasta 33\" Sur (dejando 2\" para Tramo C), bajando junto al faldón.",
+            en: "Run 3\"×6\" rows from the North corner to 33\" South (leaving 2\" for Run C), including the narrow apron leg.",
+            es: "Instalar hiladas 3\"×6\" desde el Norte hasta 33\" Sur (dejando 2\" para Tramo C), bajando junto al faldón.",
             ru: "Продолжите ряды 3\"×6\" от северного угла до 33\" (оставив 2\" под булноуз C), включая участок у ванны."
           },
           {
             id: "t4c",
-            en: "Set 16 pieces of Run C 2\"×6\" bullnose vertically along the 35\" line from floor to 91-1/4\" (curved edge South).",
-            es: "Coloca 16 piezas de boleado 2\"×6\" (Tramo C) verticales en 35\" del piso a 91-1/4\" (canto curvo al Sur).",
+            en: "Set 16 Run C 2\"×6\" bullnose pieces vertically at 35\" from floor to 91-1/4\" (curved edge South).",
+            es: "Instalar 16 piezas de boleado 2\"×6\" (Tramo C) verticales en 35\" del piso a 91-1/4\" (canto curvo al Sur).",
             ru: "Установите 16 шт. булноуза 2\"×6\" (Участок C) вертикально по линии 35\" скруглением на Юг."
           },
           {
             id: "t4d",
-            en: "Set 6 pieces of Run B top bullnose at 93-1/4\" and close the 35\" × 93-1/4\" corner with the 2\"×2\" C1 piece.",
-            es: "Coloca 6 piezas superiores Tramo B a 93-1/4\" y cierra la esquina 35\" × 93-1/4\" con la pieza 2\"×2\" C1.",
+            en: "Set 6 Run B top bullnose pieces at 93-1/4\" and finish the corner with the 2\"×2\" C1 piece.",
+            es: "Instalar 6 piezas superiores Tramo B a 93-1/4\" y cierra la esquina 35\" × 93-1/4\" con la pieza 2\"×2\" C1.",
             ru: "Установите 6 верхних булноузов Участка B на 93-1/4\" и замкните угол элементом 2\"×2\" C1."
           }
         ],
@@ -383,25 +383,25 @@
           {
             id: "t5a",
             en: "Set 3\"×6\" rows on the West 35\" wet zone strictly below the 43\" pine sill (zero tile on window casing).",
-            es: "Coloca hiladas 3\"×6\" en la zona Oeste de 35\" solo debajo de la repisa de pino de 43\" (cero azulejo en marco).",
+            es: "Instalar hiladas 3\"×6\" en la zona Oeste de 35\" solo debajo de la repisa de pino de 43\" (cero azulejo en marco).",
             ru: "Уложите плитку 3\"×6\" на западном участке 35\" строго ниже подоконника 43\" (без плитки на наличнике)."
           },
           {
             id: "t5b",
             en: "Set 8 pieces of Run D 2\"×6\" bullnose vertically along the 35\" stop up to the underside of the 43\" sill.",
-            es: "Coloca 8 piezas de boleado 2\"×6\" (Tramo D) verticales en 35\" hasta tocar bajo la repisa de 43\".",
+            es: "Instalar 8 piezas de boleado 2\"×6\" (Tramo D) verticales en 35\" hasta tocar bajo la repisa de 43\".",
             ru: "Установите 8 шт. булноуза 2\"×6\" (Участок D) вертикально по линии 35\" до низа подоконника 43\"."
           },
           {
             id: "t5c",
             en: "Grout all 3\"×6\" wet walls and both porcelain niches in MAPEI #77 Frost once thinset cures.",
-            es: "Emboquilla los 3 muros húmedos 3\"×6\" y ambos nichos con MAPEI #77 Frost una vez curado el adhesivo.",
+            es: "Aplicar boquilla y sellar los 3 muros húmedos 3\"×6\" y ambos nichos con MAPEI #77 Frost una vez curado el adhesivo.",
             ru: "Затрите стены с плиткой 3\"×6\" и обе ниши составом MAPEI #77 Frost после высыхания клея."
           },
           {
             id: "t5d",
             en: "Seal the 22\" tub deck joint, inside corners, and 43\" sill joint with 100% #77 Frost silicone and take final photo.",
-            es: "Sella perímetro de tina (22\"), esquinas y repisa 43\" con silicón 100% #77 Frost y toma foto final.",
+            es: "Sellar perímetro de tina (22\"), esquinas y repisa 43\" con silicón 100% #77 Frost y toma foto final.",
             ru: "Просиликоньте периметр ванны 22\", углы и шов под подоконником 43\" составом #77 Frost и сделайте фото."
           }
         ],
@@ -638,7 +638,7 @@
       : "../../documents/bathroom/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_EN.pdf";
 
     var top = '<div class="u4h-datum-strip">' +
-      '<span><strong>' + esc(t("Tile Datum:", "Referencia:", "Отметки:")) + '</strong> ' + esc(t("22\" tub rim · 2-5/8\" starter · 58\" niche tops · 93-1/4\" top cap · 35\" E/W stops", "Tina 22\" · inicio 2-5/8\" · nichos 58\" · tope 93-1/4\" · cierre E/O 35\"", "Борт 22\" · старт 2-5/8\" · ниши 58\" · верх 93-1/4\" · края 35\"")) + '</span>' +
+      '<span><strong>' + esc(t("Tile Datum:", "Referencia:", "Отметки:")) + '</strong> ' + esc(t("22\" tub · 2-5/8\" start · 58\" niches · 93-1/4\" cap · 35\" stops", "Tina 22\" · inicio 2-5/8\" · nichos 58\" · tope 93-1/4\" · cierre 35\"", "Борт 22\" · старт 2-5/8\" · ниши 58\" · верх 93-1/4\" · края 35\"")) + '</span>' +
       '<details class="u4h-quiet-opts">' +
         '<summary>' + esc(t("Options & Tile List ▾", "Opciones y Materiales ▾", "Опции и материалы ▾")) + '</summary>' +
         '<div class="u4h-quiet-opts-body">' +

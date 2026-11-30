@@ -433,19 +433,19 @@
           {
             id: "1a", focus: "NOSCREW",
             en: "Mark East 13\"–27-1/2\" from SE (" + shortTapeH(53) + " to ceiling) as NO SCREWS and cover riser with 1/16\" steel plates.",
-            es: "Marca Muro Este 13\"–27-1/2\" desde SE (" + shortTapeH(53) + " al techo) SIN TORNILLOS y pon placas de acero 1/16\".",
+            es: "Marcar Muro Este 13\"–27-1/2\" desde SE (" + shortTapeH(53) + " al techo) SIN TORNILLOS y proteger con placas 1/16\".",
             ru: "Отметьте на Востоке 13\"–27-1/2\" (" + shortTapeH(53) + " до потолка) БЕЗ САМОРЕЗОВ и закройте пластинами 1/16\"."
           },
           {
             id: "1b", focus: "DWZONE",
             en: "Mark South 48\"–72\" from SE as the 24\" Dishwasher bay (zero outlets) and set counter laser at " + cH + ".",
-            es: "Marca Muro Sur 48\"–72\" desde SE como hueco de Lavavajillas 24\" (cero cajas) y pon láser a " + cH + ".",
+            es: "Marcar Muro Sur 48\"–72\" desde SE como hueco de Lavavajillas 24\" (cero cajas) y trazar láser a " + cH + ".",
             ru: "Отметьте на Юге 48\"–72\" под посудомойку 24\" (без розеток) и выставьте лазер на " + cH + "."
           },
           {
             id: "1c", focus: "CHALK",
-            en: "Stage the 3 Kitchen attic metal boxes, Wago 221 lever nuts, 1/2\" drywall rings, and 1\" West tile rings.",
-            es: "Prepara las 3 cajas metálicas de ático, conectores Wago 221, anillos 1/2\" y anillos 1\" para azulejo Oeste.",
+            en: "Prepare the 3 Kitchen attic metal boxes, Wago 221 levers, 1/2\" drywall rings, and 1\" West tile rings.",
+            es: "Preparar las 3 cajas metálicas de ático, conectores Wago 221, anillos 1/2\" y anillos 1\" para azulejo Oeste.",
             ru: "Подготовьте 3 коробки чердака, клеммы Wago 221, кольца 1/2\" под ГКЛ и кольца 1\" под плитку."
           }
         ],
@@ -500,31 +500,31 @@
         actions: [
           {
             id: "2a", focus: "E1",
-            en: "Mount East boxes E1 (" + fmtIn(e1.stationIn) + " N), E2 (" + fmtIn(e2.stationIn) + " N) at " + cH + ", and REF-1 (" + fmtIn(ref1.stationIn) + " N); pull #1 and #4.",
+            en: "Install East boxes E1 (" + fmtIn(e1.stationIn) + " N), E2 (" + fmtIn(e2.stationIn) + " N) at " + cH + ", and REF-1 (" + fmtIn(ref1.stationIn) + " N); pull #1 and #4.",
             es: "Instala en Este E1 (" + fmtIn(e1.stationIn) + " N), E2 (" + fmtIn(e2.stationIn) + " N) a " + cH + " y REF-1 (" + fmtIn(ref1.stationIn) + " N); tiende #1 y #4.",
             ru: "Установите на Востоке E1, E2 на " + cH + " и REF-1 (" + fmtIn(ref1.stationIn) + " N); протяните #1 и #4."
           },
           {
             id: "2b", focus: "NOSCREW",
-            en: "Cover East studs at 13\"–27-1/2\" N above the Subpanel (77\"–121-1/2\") with continuous 1/16\" steel plates.",
-            es: "Cubre los postes Este en 13\"–27-1/2\" N arriba del Subtablero (77\"–121-1/2\") con placas continuas de 1/16\".",
+            en: "Protect East studs at 13\"–27-1/2\" N above the Subpanel (77\"–121-1/2\") with continuous 1/16\" steel plates.",
+            es: "Proteger postes Este en 13\"–27-1/2\" N arriba del Subtablero (77\"–121-1/2\") con placas continuas de 1/16\".",
             ru: "Закройте стойки Востока 13\"–27-1/2\" над щитом (77\"–121-1/2\") стальными пластинами 1/16\"."
           },
           {
             id: "2c", focus: "S1",
-            en: "Mount South attic box JB-KIT-SOUTH; pull #2 YELLOW 12/2 down 24\" W to S1 and jumper to S2* (" + fmtIn(s2.stationIn) + " W).",
-            es: "Fija JB-KIT-SOUTH en ático; baja #2 AMARILLO 12/2 en 24\" O a S1 y puentea a S2* (" + fmtIn(s2.stationIn) + " O).",
+            en: "Install South attic box JB-KIT-SOUTH; pull #2 YELLOW 12/2 down 24\" W to S1 and jumper to S2* (" + fmtIn(s2.stationIn) + " W).",
+            es: "Instalar JB-KIT-SOUTH en ático; tender #2 AMARILLO 12/2 en 24\" O a S1 y conectar S2* (" + fmtIn(s2.stationIn) + " O).",
             ru: "Закрепите JB-KIT-SOUTH; опустите #2 ЖЁЛТЫЙ 12/2 на 24\" к S1 и проведите шлейф к S2*."
           },
           {
             id: "2d", focus: "DWL",
             en: "Pull #5 YELLOW 12/2 and #6 WHITE 14/2 to the " + fmtIn(dwl.stationIn) + "* W under-sink 2-gang box (LINE-only, separate neutrals).",
-            es: "Tiende #5 AMARILLO 12/2 y #6 BLANCO 14/2 a la caja doble bajo tarja en " + fmtIn(dwl.stationIn) + "* O (solo LINE, neutros separados).",
+            es: "Tender #5 AMARILLO 12/2 y #6 BLANCO 14/2 a la caja doble bajo tarja en " + fmtIn(dwl.stationIn) + "* O (solo LINE, neutros separados).",
             ru: "Проведите #5 (12/2) и #6 (14/2) к двойной коробке " + fmtIn(dwl.stationIn) + "* под мойкой (раздельные нули)."
           }
         ],
-        guardEn: "Keep cabinet screws outside 13\"–27-1/2\" N, never drill South window king/jack studs, and never tie #5 and #6 white neutrals together.",
-        guardEs: "Fija gabinetes fuera de 13\"–27-1/2\" N, no perfores postes de ventana Sur y jamás unas los neutros blancos de #5 y #6.",
+        guardEn: "Keep screws out of 13\"–27-1/2\" N, never drill window studs, and keep #5 & #6 neutrals separate.",
+        guardEs: "Fija gabinetes fuera de 13\"–27-1/2\" N, no perfores postes de ventana Sur y separa neutros de #5 y #6.",
         guardRu: "Не крутите шкафы в 13\"–27-1/2\", не сверлите стойки окна и держите нули #5 и #6 раздельно.",
         checkEn: "All 5 East and South runs pulled end-to-end with 1/16\" steel plates on the East riser.",
         checkEs: "Las 5 rutas Este y Sur tendidas completas con placas 1/16\" en la subida Este.",
@@ -569,30 +569,30 @@
         actions: [
           {
             id: "3a", focus: "W1",
-            en: "Mount West attic box JB-KIT-WEST and 4\"×4\" metal boxes W1 (" + fmtIn(w1.stationIn) + " N) & W2 (" + fmtIn(w2.stationIn) + " N) at " + cH + " with 1\" tile rings.",
+            en: "Install West attic box JB-KIT-WEST and 4\"×4\" metal boxes W1 (" + fmtIn(w1.stationIn) + " N) & W2 (" + fmtIn(w2.stationIn) + " N) at " + cH + " with 1\" tile rings.",
             es: "Instala JB-KIT-WEST y cajas metálicas 4\"×4\" W1 (" + fmtIn(w1.stationIn) + " N) y W2 (" + fmtIn(w2.stationIn) + " N) a " + cH + " con anillos de 1\".",
             ru: "Закрепите JB-KIT-WEST и коробки 4\"×4\" W1 и W2 на " + cH + " с кольцами 1\" под плитку."
           },
           {
             id: "3b", focus: "W2",
             en: "Pull #3 YELLOW 12/2 into W1 LINE, then run a 50\" high jumper from W1 LOAD to W2.",
-            es: "Tiende #3 AMARILLO 12/2 hacia W1 LINE y pasa un puente a 50\" de W1 LOAD hacia W2.",
+            es: "Tender #3 AMARILLO 12/2 hacia W1 LINE y conectar puente a 50\" de W1 LOAD hacia W2.",
             ru: "Заведите #3 ЖЁЛТЫЙ 12/2 на W1 LINE и протяните шлейф на высоте 50\" от W1 LOAD к W2."
           },
           {
             id: "3c", focus: "RG-1",
-            en: "Mount recessed range box RG-1 (" + fmtIn(rg1.stationIn) + " N, " + shortTapeH(effAff(rg1)) + " inside low back pocket) and pull #7 WHITE 14/2.",
+            en: "Install recessed range box RG-1 (" + fmtIn(rg1.stationIn) + " N, " + shortTapeH(effAff(rg1)) + " inside low back pocket) and pull #7 WHITE 14/2.",
             es: "Instala caja baja RG-1 (" + fmtIn(rg1.stationIn) + " N, " + shortTapeH(effAff(rg1)) + " en hueco bajo) y tiende #7 BLANCO 14/2.",
             ru: "Установите нижнюю коробку RG-1 (" + fmtIn(rg1.stationIn) + " N, " + shortTapeH(effAff(rg1)) + ") и протяните #7 БЕЛЫЙ 14/2."
           },
           {
             id: "3d", focus: "HD-1",
-            en: "Mount 1-gang hood box HD-1 (1\" proud at " + fmtIn(hd1.stationIn) + " N, " + shortTapeH(effAff(hd1)) + "), pull #8 WHITE 14/2, and stage breaker lock.",
+            en: "Install 1-gang hood box HD-1 (1\" proud at " + fmtIn(hd1.stationIn) + " N, " + shortTapeH(effAff(hd1)) + "), pull #8 WHITE 14/2, and prepare breaker lock.",
             es: "Instala caja 1 módulo HD-1 (1\" afuera en " + fmtIn(hd1.stationIn) + " N, " + shortTapeH(effAff(hd1)) + "), tiende #8 BLANCO 14/2 y prepara seguro.",
             ru: "Установите коробку HD-1 (выступ 1\"), протяните #8 БЕЛЫЙ 14/2 и подготовьте блокиратор автомата."
           }
         ],
-        guardEn: "Use zero stud shims on this wall, put 1\" tile rings on W1/W2/HD-1, keep the 28\"–38\" N 6\" duct chase clear, and keep all 3 neutrals separate.",
+        guardEn: "Zero stud shims here, 1\" tile rings on W1/W2/HD-1, 6\" duct bay (28\"–38\" N) clear, and 3 neutrals separate.",
         guardEs: "Cero calzas en postes, usa anillos de 1\" en W1/W2/HD-1, deja libre el ducto de 6\" (28\"–38\" N) y separa los 3 neutros.",
         guardRu: "Без подкладок на стойках, кольца 1\" на W1/W2/HD-1, канал 6\" свободен, нули всех 3 линий раздельно.",
         checkEn: "All 3 West runs pulled from JB-KIT-WEST, metal boxes grounded, and top plate firestopped.",
@@ -635,26 +635,26 @@
         actions: [
           {
             id: "4a", focus: "SW-ENTRY",
-            en: "Mount attic box JB-KIT-LIGHT and extra-deep 3-gang box SW-ENTRY + 1/2\" ring at " + fmtIn(swE.stationIn) + " W of NE, " + shortTapeH(effAff(swE)) + ".",
+            en: "Install attic box JB-KIT-LIGHT and extra-deep 3-gang box SW-ENTRY + 1/2\" ring at " + fmtIn(swE.stationIn) + " W of NE, " + shortTapeH(effAff(swE)) + ".",
             es: "Instala JB-KIT-LIGHT y caja triple profunda SW-ENTRY + anillo 1/2\" a " + fmtIn(swE.stationIn) + " O de NE, " + shortTapeH(effAff(swE)) + ".",
             ru: "Установите JB-KIT-LIGHT и глубокую тройную коробку SW-ENTRY в " + fmtIn(swE.stationIn) + " от СВ на " + shortTapeH(effAff(swE)) + "."
           },
           {
             id: "4b", focus: "HOMERUN9",
             en: "Pull #9 WHITE 14/2 feed into SW-ENTRY and make up Wago 221 splices (bridge two 5-port Wagos for the 7 grounds).",
-            es: "Tiende llegada #9 BLANCO 14/2 a SW-ENTRY y arma bloques Wago 221 (une dos Wagos de 5 puertos para las 7 tierras).",
+            es: "Tender llegada #9 BLANCO 14/2 a SW-ENTRY y armar bloques Wago 221 (unir dos Wagos de 5 puertos para las 7 tierras).",
             ru: "Заведите #9 БЕЛЫЙ 14/2 в SW-ENTRY и соберите клеммы Wago 221 (соедините 2 клеммы на 7 земель)."
           },
           {
             id: "4c", focus: "CEILING9",
             en: "Run switched WHITE 14/2 legs through JB-KIT-LIGHT to center light L1-MAIN and sink pendants PEND-1/2 (75\"/99\"* W).",
-            es: "Pasa los regresos BLANCO 14/2 por JB-KIT-LIGHT hacia luz central L1-MAIN y colgantes PEND-1/2 (75\"/99\"* O).",
+            es: "Tender regresos BLANCO 14/2 por JB-KIT-LIGHT hacia luz central L1-MAIN y colgantes PEND-1/2 (75\"/99\"* O).",
             ru: "Проведите линии БЕЛЫЙ 14/2 через JB-KIT-LIGHT к центральной точке L1-MAIN и подвесам мойки."
           },
           {
             id: "4d", focus: "UNDERCAB9",
-            en: "Drop the under-cabinet WHITE 14/2 whip down East wall at 36\"–48\" N (55\" high — well North of the Subpanel riser).",
-            es: "Baja el látigo LED BLANCO 14/2 en Muro Este entre 36\"–48\" N (55\" alto — fuera de la subida del Subtablero).",
+            en: "Route the under-cabinet WHITE 14/2 whip down East wall at 36\"–48\" N (55\" high — well North of the Subpanel riser).",
+            es: "Tender látigo LED BLANCO 14/2 en Muro Este entre 36\"–48\" N (55\" alto — fuera de la subida del Subtablero).",
             ru: "Опустите вывод подсветки БЕЛЫЙ 14/2 на Востоке 36\"–48\" N (55\" — в стороне от стояка щита)."
           }
         ],
@@ -702,25 +702,25 @@
           {
             id: "5a", focus: "P1",
             en: "Photograph East Wall: show E1, E2, REF-1, low bores (24\" & 48\"), and 1/16\" steel plates over the 77\"–121-1/2\" riser.",
-            es: "Fotografía Muro Este: mostrar E1, E2, REF-1, barrenos 24\" y 48\", y placas 1/16\" sobre la subida 77\"–121-1/2\".",
+            es: "Fotografiar Muro Este: mostrar E1, E2, REF-1, barrenos 24\" y 48\", y placas 1/16\" sobre la subida 77\"–121-1/2\".",
             ru: "Сфотографируйте Восток: E1, E2, REF-1, проходки 24\" и 48\", и пластины 1/16\" на 77\"–121-1/2\"."
           },
           {
             id: "5b", focus: "P2",
             en: "Photograph South Wall: show JB-KIT-SOUTH drops, S1, empty 48\"–72\" DW bay, intact window studs, S2*, and 2-gang.",
-            es: "Fotografía Muro Sur: mostrar bajadas JB-KIT-SOUTH, S1, hueco 48\"–72\" vacío, postes de ventana, S2* y caja doble.",
+            es: "Fotografiar Muro Sur: mostrar bajadas JB-KIT-SOUTH, S1, hueco 48\"–72\" vacío, postes de ventana, S2* y caja doble.",
             ru: "Сфотографируйте Юг: спуски JB-KIT-SOUTH, S1, пустую нишу ПММ 48\"–72\", стойки окна, S2* и 2-gang."
           },
           {
             id: "5c", focus: "P3",
             en: "Photograph West Tile Wall: show JB-KIT-WEST drops, W1 & W2 (1\" rings), RG-1 (3\" high), HD-1 (1\" proud), and 6\" duct.",
-            es: "Fotografía Muro Oeste: mostrar bajadas JB-KIT-WEST, W1 y W2 (anillos 1\"), RG-1 (3\"), HD-1 (1\" afuera) y ducto 6\".",
+            es: "Fotografiar Muro Oeste: mostrar bajadas JB-KIT-WEST, W1 y W2 (anillos 1\"), RG-1 (3\"), HD-1 (1\" afuera) y ducto 6\".",
             ru: "Сфотографируйте Запад: спуски JB-KIT-WEST, W1 и W2 (кольца 1\"), RG-1 (3\"), HD-1 и канал 6\"."
           },
           {
             id: "5d", focus: "P4",
             en: "Check firestop caulk and 1-1/2\" roof clearance on the 3 attic boxes, then photograph SW-ENTRY and the 9 Subpanel coils.",
-            es: "Verifica cortafuego y 1-1/2\" libres bajo techo en las 3 cajas de ático, y fotografía SW-ENTRY más los 9 rollos.",
+            es: "Verifica cortafuego y 1-1/2\" libres bajo techo en las 3 cajas de ático, y fotografiar SW-ENTRY más los 9 rollos.",
             ru: "Проверьте огнезащиту и зазор 1-1/2\" от кровли у 3 коробок чердака, затем снимите SW-ENTRY и 9 бухт."
           }
         ],
@@ -1311,8 +1311,8 @@
       ? "../../documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf"
       : "../../documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf";
     var datumSummary = state.floorDown
-      ? t("Heights shown from finished floor (AFF) · " + state.counterAff + "\" counters", "Alturas desde piso terminado (AFF) · cubiertas " + state.counterAff + "\"", "Высоты от чистового пола (AFF) · розетки " + state.counterAff + "\"")
-      : t("Heights shown off bare wood subfloor (+" + fmtIn(state.subfloorDeltaIn) + ") · " + state.counterAff + "\" counters", "Alturas desde subpiso de madera (+" + fmtIn(state.subfloorDeltaIn) + ") · cubiertas " + state.counterAff + "\"", "Высоты от чернового пола (+" + fmtIn(state.subfloorDeltaIn) + ") · розетки " + state.counterAff + "\"");
+      ? t("Finished floor (AFF) · " + state.counterAff + "\" counters", "Piso terminado (AFF) · cubiertas " + state.counterAff + "\"", "Чистовой пол (AFF) · розетки " + state.counterAff + "\"")
+      : t("Subfloor (+" + fmtIn(state.subfloorDeltaIn) + ") · " + state.counterAff + "\" counters", "Subpiso (+" + fmtIn(state.subfloorDeltaIn) + ") · cubiertas " + state.counterAff + "\"", "Черновой пол (+" + fmtIn(state.subfloorDeltaIn) + ") · розетки " + state.counterAff + "\"");
 
     var viewBar = '<div class="u4h-pill-group" role="tablist" aria-label="' + esc(t("Kitchen electrical plan views", "Vistas del plan eléctrico de cocina", "Режимы электроплана кухни")) + '">' +
       TABS.map(function (tb, idx) {
@@ -1435,7 +1435,7 @@
     var steps = getPlayByPlaySteps();
     var idx = Math.max(0, Math.min(steps.length - 1, state.pbpIdx));
     var html = '<div class="u4h-card" style="padding:10px 14px;margin-bottom:10px;">' +
-      '<h1 class="u4h-title" style="margin:0 0 8px;">' + esc(t("Kitchen Electrical Plan (Steps 1–5)", "Plan Eléctrico de Cocina (Pasos 1–5)", "План электрики кухни (Шаги 1–5)")) + '</h1>' +
+      '<h1 class="u4h-title" style="margin:0 0 8px;">' + esc(t("Kitchen Electrical Walk-In Plan", "Plan Eléctrico Paso a Paso de Cocina", "Пошаговый план электрики кухни")) + '</h1>' +
       '<div class="u4h-pill-group" role="tablist" aria-label="Ordered walk-in steps">';
     steps.forEach(function (s, i) {
       var active = !state.showAllPbp && i === idx;
@@ -1556,8 +1556,8 @@
     var el = document.getElementById("u4hHoldStrip");
     if (!el) return;
     el.innerHTML = '<strong>' + esc(t("Before Drilling:", "Antes de Perforar:", "Перед сверлением:")) + '</strong> ' +
-      esc(t("Keep East 13\"–27-1/2\" screw-free (1/16\" steel plates over Subpanel riser) · Confirm South 87\"/90\" window center · Snap open-wall photos first.",
-            "Mantén Este 13\"–27-1/2\" sin tornillos (placas 1/16\" en subida) · Confirma eje Sur 87\"/90\" · Toma fotos abiertas antes de cerrar.",
+      esc(t("East 13\"–27-1/2\" = no screws (1/16\" plates) · Check 87\"/90\" window center · Photograph open walls first.",
+            "Este 13\"–27-1/2\" sin tornillos (placas 1/16\") · Confirma eje Sur 87\"/90\" · Toma fotos abiertas primero.",
             "Зона Востока 13\"–27-1/2\" без саморезов (пластины 1/16\") · Сверьте ось окна 87\"/90\" · Сделайте фото до зашивки."));
   }
 

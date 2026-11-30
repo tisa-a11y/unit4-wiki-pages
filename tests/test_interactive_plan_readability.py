@@ -85,7 +85,7 @@ EXTRACT_READABILITY_JS = r"""
       if (node.nodeType !== Node.ELEMENT_NODE) return "";
       const tag = (node.tagName || "").toUpperCase();
       if (tag === "SCRIPT" || tag === "STYLE" || tag === "SVG" || tag === "NOSCRIPT") return "";
-      if (node.matches("#u4hTopbar, .u4h-topbar, #blueprint-sheet-shell, #u4PrintRoot, .u4-live-ai-root, .u4h-steps, .ks4-step-tabs, .sheet-seg-tabs, [role='tablist'], [hidden]")) return "";
+      if (node.matches("#u4hTopbar, .u4h-topbar, .u4h-tab-nav-shell, #blueprint-sheet-shell, #u4PrintRoot, .u4-live-ai-root, .u4h-steps, .ks4-step-tabs, .sheet-seg-tabs, [role='tablist'], [hidden]")) return "";
       const s = getComputedStyle(node);
       if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) return "";
       if (tag === "DETAILS" && !node.open) {

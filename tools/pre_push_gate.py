@@ -143,8 +143,11 @@ def main() -> int:
     run_step("7/8 Offline + SMB Feature Health & Zero-Leak Contracts", [
         sys.executable, "-m", "unittest", "tests/test_unit4_feature_health.py"
     ], env=env_smb)
-    run_step("8/8 Editorial Heuristics & DOM Suite", [
-        sys.executable, "-m", "unittest", "tests/test_usability_editorial.py", "tests/test_editorial_dom.py"
+    run_step("8/8 Editorial Heuristics, DOM & Interactive Plan Readability Suite", [
+        sys.executable, "-m", "unittest",
+        "tests/test_usability_editorial.py",
+        "tests/test_editorial_dom.py",
+        "tests/test_interactive_plan_readability.py",
     ])
     print("[pre-push] ALL 8 GATES PASSED.", flush=True)
     return 0

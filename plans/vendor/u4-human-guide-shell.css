@@ -2480,6 +2480,10 @@ html[data-theme="dark"] .u4h-wire-badge.is-white {
     grid-template-columns: 1fr;
     gap: 3px;
   }
+  .u4h-kv-row .u4h-cut-pill {
+    justify-self: start;
+    margin-top: 2px;
+  }
 }
 
 /* ============================================================================

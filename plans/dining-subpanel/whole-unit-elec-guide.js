@@ -241,7 +241,7 @@
           {
             id: "p1d",
             en: "Hold stud side notches and wall closure until the 80A vs 100A main feeder size is confirmed.",
-            es: "Pausa muescas laterales y cierre del muro hasta confirmar el alimentador principal de 80A vs 100A.",
+            es: "Pausar muescas laterales y cierre del muro hasta confirmar el alimentador principal de 80A vs 100A.",
             ru: "Не делайте боковые вырезы в стойках и не зашивайте стену до сверки фидера 80А/100А."
           }
         ],
@@ -287,26 +287,26 @@
         actions: [
           {
             id: "p2a",
-            en: "Snap Dual-Function AFCI/GFCI breakers ONLY into spaces 4 (Fridge), 7 (Range), and 14 (Laundry).",
-            es: "Coloca breakers Doble Función AFCI/GFCI ÚNICAMENTE en espacios 4 (Refri), 7 (Estufa) y 14 (Lavandería).",
+            en: "Install Dual-Function AFCI/GFCI breakers ONLY into spaces 4 (Fridge), 7 (Range), and 14 (Laundry).",
+            es: "Instalar breakers Doble Función AFCI/GFCI ÚNICAMENTE en espacios 4 (Refri), 7 (Estufa) y 14 (Lavandería).",
             ru: "Установите дифавтоматы АВДТ ТОЛЬКО на места 4 (Холодильник), 7 (Плита) и 14 (Прачечная)."
           },
           {
             id: "p2b",
-            en: "Put AFCI-only breakers on Kitchen counters/DW, Disposal, Hood (add handle lock), Lights, Common, and Smoke/CO.",
-            es: "Coloca breakers solo AFCI en cubiertas/DW, Triturador, Campana (con seguro), Luces, Común y Humo/CO.",
+            en: "Install AFCI-only breakers on Kitchen counters/DW, Disposal, Hood (add handle lock), Lights, Common, and Smoke/CO.",
+            es: "Instalar breakers solo AFCI en cubiertas/DW, Triturador, Campana (con seguro), Luces, Común y Humo/CO.",
             ru: "Установите автоматы AFCI на столешницы/ПММ, измельчитель, вытяжку (с замком), свет и датчики дыма."
           },
           {
             id: "p2c",
-            en: "Put a standard 20A breaker on Bathroom (#13), where GFCI protection sits at the wall outlets.",
-            es: "Coloca un breaker estándar de 20A en Baño (#13), protegido en muro por sus contactos GFCI.",
+            en: "Install a standard 20A breaker on Bathroom (#13), where GFCI protection sits at the wall outlets.",
+            es: "Instalar un breaker estándar de 20A en Baño (#13), protegido en muro por sus contactos GFCI.",
             ru: "Установите обычный автомат 20А на Ванную (#13), где УЗО стоит в розетках на стене."
           },
           {
             id: "p2d",
             en: "Leave the 5 spare spaces open (11 and 17–20); existing room lights stay on the Existing Panel.",
-            es: "Deja libres los 5 espacios de reserva (11 y 17–20); las luces originales siguen en el Panel Existente.",
+            es: "Dejar libres los 5 espacios de reserva (11 y 17–20); las luces originales siguen en el Panel Existente.",
             ru: "Оставьте 5 резервных мест (11 и 17–20) свободными; старый свет остаётся на прежнем щите."
           }
         ],
@@ -354,19 +354,19 @@
           {
             id: "p3b",
             en: "Land bare copper grounds on the ground bar, and put only 1 white neutral wire in each neutral-bar hole.",
-            es: "Conecta tierras desnudas en la barra de tierra y pon solo 1 cable blanco neutro por cada orificio.",
+            es: "Conectar tierras desnudas en la barra de tierra y pon solo 1 cable blanco neutro por cada orificio.",
             ru: "Подключите голую землю на шину PE, а белые нули — строго по 1 проводу в гнездо."
           },
           {
             id: "p3c",
             en: "Land each circuit's white wire on its AFCI breaker LOAD screw and land the white pigtail on the neutral bar.",
-            es: "Conecta el blanco de cada circuito al tornillo LOAD del breaker AFCI y su colilla a la barra de neutros.",
+            es: "Conectar el cable blanco en el panel al tornillo LOAD del breaker AFCI y su colilla a la barra de neutros.",
             ru: "Подключите белый провод линии к клемме LOAD автомата AFCI, а его хвостовик — к шине нуля."
           },
           {
             id: "p3d",
-            en: "Torque all lugs, stick the 1–20 directory inside the door, and photograph the open panel before putting on the cover.",
-            es: "Da torque a terminales, pega el directorio 1–20 en la puerta y fotografía el panel abierto antes de tapar.",
+            en: "Confirm lug torque, place the 1–20 directory inside the door, and photograph the open panel before putting on the cover.",
+            es: "Verificar torque, colocar el directorio 1–20 en la puerta y fotografía el panel abierto antes de tapar.",
             ru: "Протяните клеммы, наклейте таблицу 1–20 на дверцу и снимите открытый щит до крышки."
           }
         ],

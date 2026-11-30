@@ -274,13 +274,13 @@
           {
             id: "w1a",
             en: "Frame South wall for a 28\" outward door (West hinges, East knob beside BSW).",
-            es: "Enmarca muro Sur para puerta abatible de 28\" (bisagras Oeste, perilla Este junto a BSW).",
+            es: "Enmarcar muro Sur para puerta abatible de 28\" (bisagras Oeste, perilla Este junto a BSW).",
             ru: "Соберите проём под дверь 28\" наружу (петли на Западе, ручка на Востоке у BSW)."
           },
           {
             id: "w1b",
-            en: "Fur East dry wall out 1-5/8\" so the toilet drain lands at 10\" finished.",
-            es: "Engrosa 1-5/8\" el muro seco Este para dejar el drenaje a 10\" terminados.",
+            en: "Shim East dry wall out 1-5/8\" so the toilet drain lands at 10\" finished.",
+            es: "Instalar listones de 1-5/8\" en muro seco Este para dejar el drenaje a 10\" terminados.",
             ru: "Набейте обрешётку 1-5/8\" на восточную стену под выпуск унитаза 10\"."
           },
           {
@@ -292,7 +292,7 @@
           {
             id: "w1d",
             en: "Add 2×6 wood blocking for mirror cabinet B19 (50\"–74\"), pedestal sink, and tub glass.",
-            es: "Coloca refuerzos 2×6 para botiquín B19 (50\"–74\"), lavabo de pedestal y mampara.",
+            es: "Instalar refuerzos 2×6 para botiquín B19 (50\"–74\"), lavabo de pedestal y mampara.",
             ru: "Установите закладные 2×6 под шкаф B19 (50\"–74\"), раковину и стекло ванны."
           }
         ],
@@ -340,19 +340,19 @@
           {
             id: "w2b",
             en: "Shoot a 43\" laser line to confirm top cap aligns with window sill below 48\" boxes.",
-            es: "Traza láser a 43\" confirmando que la tapa alinee con la ventana bajo las cajas de 48\".",
+            es: "Trazar láser a 43\" y confirmar que la tapa alinee con la ventana bajo las cajas de 48\".",
             ru: "Проверьте лазером уровень 43\" вровень с подоконником и ниже коробок 48\"."
           },
           {
             id: "w2c",
             en: "Cut all 11 vertical 1×3 stiles at 29-1/4\" (4 West, 4 East, 3 South) plus rails and caps.",
-            es: "Corta los 11 verticales 1×3 a 29-1/4\" (4 Oeste, 4 Este, 3 Sur) más rieles y tapas.",
+            es: "Cortar los 11 verticales 1×3 a 29-1/4\" (4 Oeste, 4 Este, 3 Sur) más rieles y tapas.",
             ru: "Нарежьте 11 стоек 1×3 по 29-1/4\" (4 З, 4 В, 3 Ю), а также базы и карнизы."
           },
           {
             id: "w2d",
-            en: "Brush 2 coats of oil or shellac primer onto every cut end and bottom edge before nailing.",
-            es: "Aplica 2 manos de primer de aceite o goma laca en cada corte y canto inferior.",
+            en: "Paint 2 coats of oil or shellac primer onto every cut end and bottom edge before nailing.",
+            es: "Pintar 2 manos de primer de aceite o goma laca en cada corte y canto inferior.",
             ru: "Нанесите 2 слоя грунта на все торцы и нижние кромки до монтажа."
           }
         ],
@@ -394,25 +394,25 @@
           {
             id: "w3a",
             en: "Set the 45-1/2\" 1×8 base on 1/8\" shims above floor tile (top at 7-1/4\").",
-            es: "Coloca la base 1×8 de 45-1/2\" sobre calzas de 1/8\" encima del piso (arriba a 7-1/4\").",
+            es: "Instalar la base 1×8 de 45-1/2\" sobre calzas de 1/8\" encima del piso (arriba a 7-1/4\").",
             ru: "Установите базу 1×8 (45-1/2\") на клинья 1/8\" над плиткой пола."
           },
           {
             id: "w3b",
             en: "Level the 1×6 top rail and cap nose so top finishes at 43\" flush with window sill.",
-            es: "Nivela el riel 1×6 y la tapa cerrando en 43\" al ras de la repisa de ventana.",
+            es: "Instalar a nivel el riel 1×6 y la tapa cerrando en 43\" al ras de la repisa de ventana.",
             ru: "Выставьте царгу 1×6 и карниз на 43\" вровень с подоконником."
           },
           {
             id: "w3c",
             en: "Mark 4 stile positions (0\" · 14.3\" · 28.7\" · 43.0\") centered on 22-3/4\".",
-            es: "Marca los 4 verticales (0\" · 14.3\" · 28.7\" · 43.0\") centrados en 22-3/4\".",
+            es: "Marcar los 4 verticales (0\" · 14.3\" · 28.7\" · 43.0\") centrados en 22-3/4\".",
             ru: "Разметьте 4 стойки (0\" · 14,3\" · 28,7\" · 43,0\") по оси 22-3/4\"."
           },
           {
             id: "w3d",
             en: "Nail all 4 plumb 29-1/4\" stiles and mitered beads with 18-ga stainless brads.",
-            es: "Clava los 4 verticales de 29-1/4\" y junquillos a plomo con clavos inox cal. 18.",
+            es: "Instalar y anclar los 4 verticales de 29-1/4\" y junquillos a plomo con clavos inox cal. 18.",
             ru: "Закрепите 4 стойки 29-1/4\" и рамки багета нержавеющими шпильками."
           }
         ],
@@ -454,25 +454,25 @@
           {
             id: "w4a",
             en: "Set the 47-1/8\" 1×8 base on 1/8\" shims from the 35\" bullnose stop to SE corner.",
-            es: "Coloca la base 1×8 de 47-1/8\" sobre calzas 1/8\" del boleado 35\" a la esquina SE.",
+            es: "Instalar la base 1×8 de 47-1/8\" sobre calzas 1/8\" del boleado 35\" a la esquina SE.",
             ru: "Установите базу 1×8 (47-1/8\") на клинья 1/8\" от булноуза 35\" до ЮВ угла."
           },
           {
             id: "w4b",
             en: "Level the 47-1/8\" 1×6 top rail and cap at 43\", butting into vertical bullnose Run C.",
-            es: "Nivela el riel 1×6 y la tapa a 43\", topando limpio contra el boleado vertical C.",
+            es: "Instalar a nivel el riel 1×6 y la tapa a 43\", topando limpio contra el boleado vertical C.",
             ru: "Выставьте царгу 1×6 и карниз на 43\" встык к вертикальному булноузу C."
           },
           {
             id: "w4c",
             en: "Mark East stile edges (0\" · 14.9\" · 29.8\" · 44.6\") for 3 equal bays.",
-            es: "Marca los 4 verticales (0\" · 14.9\" · 29.8\" · 44.6\") para 3 bahías iguales.",
+            es: "Marcar los 4 verticales (0\" · 14.9\" · 29.8\" · 44.6\") para 3 bahías iguales.",
             ru: "Разметьте 4 стойки (0\" · 14,9\" · 29,8\" · 44,6\") на 3 равные секции."
           },
           {
             id: "w4d",
             en: "Nail all 4 plumb 29-1/4\" stiles, keeping bidet outlet T1 clear inside the South bay.",
-            es: "Clava los 4 verticales de 29-1/4\" dejando libre el contacto T1 en la bahía Sur.",
+            es: "Instalar y anclar los 4 verticales de 29-1/4\" dejando libre el contacto T1 en la bahía Sur.",
             ru: "Закрепите 4 стойки 29-1/4\", оставив розетку T1 внутри южной секции."
           }
         ],
@@ -520,19 +520,19 @@
           {
             id: "w5b",
             en: "Fill nail holes, sand smooth, and caulk wall seams (leave bottom 1/8\" floor gap open for now).",
-            es: "Resana clavos, lija y calafatea uniones con muro (deja libre el 1/8\" abajo hasta pintar).",
+            es: "Resanar clavos, lija y calafatea uniones con muro (deja libre el 1/8\" abajo hasta pintar).",
             ru: "Зашпаклюйте гвозди, отшлифуйте и пройдите швы (зазор 1/8\" у пола оставьте)."
           },
           {
             id: "w5c",
-            en: "Brush 2 coats of BM OC-65 Chantilly Lace Semi-Gloss on wainscot, window trim, and 28\" door.",
-            es: "Aplica 2 manos de BM OC-65 Chantilly Lace semibrillo en lambrín, ventana y puerta 28\".",
+            en: "Paint 2 coats of BM OC-65 Chantilly Lace Semi-Gloss on wainscot, window trim, and 28\" door.",
+            es: "Pintar 2 manos de BM OC-65 Chantilly Lace semibrillo en lambrín, ventana y puerta 28\".",
             ru: "Нанесите 2 слоя эмали BM OC-65 Chantilly Lace на панели, окно и дверь 28\"."
           },
           {
             id: "w5d",
             en: "Pull 1/8\" shims, seal base-to-tile joint with 100% silicone, and photograph all 3 walls.",
-            es: "Retira calzas 1/8\", sella unión con piso usando silicón 100% y fotografía los 3 muros.",
+            es: "Retirar calzas 1/8\", sella unión con piso usando silicón 100% y fotografía los 3 muros.",
             ru: "Уберите клинья 1/8\", заполните шов у пола 100% силиконом и снимите 3 стены."
           }
         ],
