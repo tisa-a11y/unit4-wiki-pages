@@ -1963,4 +1963,166 @@ html[data-theme="dark"] .u4-lang-seg .u4-seg-opt.is-active {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Whole-Unit Electrical P0 (unit4-oaw): Circuit Filter Chips, Visual 20-Space Panel Schedule & Master PDF Bar */
+.u4h-cir-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.u4h-cir-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.u4h-cir-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.u4h-cir-chip.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--panel);
+}
+
+.u4h-cir-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.u4h-panel-board {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.u4h-panel-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.u4h-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.u4h-panel-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--body);
+  font-size: 12px;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.u4h-panel-slot:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.u4h-panel-slot.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.u4h-panel-slot.is-spare {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.u4h-slot-num {
+  min-width: 26px;
+  height: 22px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.u4h-slot-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.u4h-slot-name {
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.u4h-slot-meta {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.u4h-master-pdf-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .u4h-panel-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 /* U4_SLICE_A_MARGINS_TOPBAR_AND_ROOM_DETAILS_END */

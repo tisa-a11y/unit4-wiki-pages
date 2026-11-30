@@ -150,10 +150,10 @@
   {
     "key": "interactive-kitchen-electrical",
     "room": "electrical",
-    "titleEn": "Interactive Whole-Unit Electrical Plan (All Rooms & Panel)",
-    "titleEs": "Plano Interactivo Eléctrico de Toda la Unidad (Cuartos y Panel)",
-    "noteEn": "All rooms (15 active #1–#10, #12–#16 + 5 spares), Dining+Living+Bed+Hall shared #10 (reused + new), elevations & holds.",
-    "noteEs": "Todos los cuartos (15 activos + 5 reservas), #10 compartido Sala/Comedor/Recámara/Pasillo (reusado + nuevo) y elevaciones.",
+    "titleEn": "Whole-Unit Interactive Electrical Plan (Rev R9)",
+    "titleEs": "Plano Eléctrico Interactivo General (Rev R9)",
+    "noteEn": "Clickable circuit filter (#1–#16 + Existing Panel), all 6 room elevations with +t toggle, and 20-space Eaton Dining Subpanel schedule.",
+    "noteEs": "Filtro interactivo de circuitos (#1–#16 + Tablero Existente), 6 grupos de elevaciones con +t y Subtablero Comedor Eaton.",
     "docEn": "2026-11-20_Kitchen-Electrical-Interactive_EN",
     "docEs": "2026-11-20_Kitchen-Electrical-Interactive_ES",
     "aliases": [
@@ -164,9 +164,32 @@
       "электрика кухни",
       "щиток d04"
     ],
-    "titleRu": "Интерактивный план электрики всей квартиры (все комнаты и щиток)",
-    "noteRu": "Все комнаты (15 активных + 5 резервов), общая линия #10 гостиная/столовая/спальня/коридор (повторное использование + новое).",
+    "titleRu": "Интерактивный план электрики квартиры (Ред. R9)",
+    "noteRu": "Интерактивный фильтр линий (#1–#16 + старый щит), развёртки 6 комнат с +t и Щиток столовой Eaton.",
     "docRu": "2026-11-20_Kitchen-Electrical-Interactive_RU"
+  },
+  {
+    "key": "whole-unit-electrical-master-r9",
+    "id": "whole-unit-electrical-master-r9",
+    "room": "electrical",
+    "rev": "R9",
+    "date": "2026-11-29",
+    "pages": 6,
+    "titleEn": "Whole-Unit Electrical Master Sheets E-01–E-06 (Rev R9 · 6 Pages)",
+    "titleEs": "Hojas Maestras Eléctricas E-01–E-06 (Rev R9 · 6 Páginas)",
+    "titleRu": "Мастер-листы электрики E-01–E-06 (Ред. R9 · 6 стр.)",
+    "noteEn": "Official 6-page Rev R9 Option 2 Wall-Reset Hybrid Master Set: E-01 Whole-Unit Plan, E-02 20-Space Dining Subpanel Schedule, E-03 Kitchen Elevations, E-04 Living/Dining/Bed/Hall, E-05 Bath & Laundry, E-06 Attic & Holds.",
+    "noteEs": "Juego Maestro Oficial Rev R9 de 6 páginas: E-01 Planta General, E-02 Subtablero Comedor 20-Espacios, E-03 Elevaciones Cocina, E-04 Sala/Comedor/Recámara, E-05 Baño y Lavandería, E-06 Ático y Pausas.",
+    "noteRu": "Официальные 6 мастер-листов Ред. R9: E-01 План квартиры, E-02 Щиток столовой на 20 мест, E-03 Развёртки кухни, E-04 Комнаты, E-05 Ванная и прачечная, E-06 Чердак и паузы.",
+    "docEn": "2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN",
+    "docEs": "2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES",
+    "aliases": [
+      "electrical master r9",
+      "e-01",
+      "e-06",
+      "dining subpanel",
+      "plano electrico maestro r9"
+    ]
   },
   {
     "key": "hvac-layout-printable-current",
@@ -215,7 +238,8 @@
     ],
     "titleRu": "Официальные электросхемы — Модуль 1: Кухня (Rev R5)",
     "noteRu": "6 альбомных листов (E-00A – E-14): щиток #1–#20, план 1:1 и все 4 стены.",
-    "docRu": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_RU"
+    "docRu": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_RU",
+    "history": true
   },
   {
     "key": "whole-unit-electrical-printable-current",
@@ -234,7 +258,8 @@
     ],
     "titleRu": "Официальные электросхемы — Модуль 2: Вся квартира (Rev R5)",
     "noteRu": "7 альбомных листов (E-00A – E-25): комнаты, ванная, прачечная, чердак и дым/CO.",
-    "docRu": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_RU"
+    "docRu": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_RU",
+    "history": true
   },
   {
     "key": "kitchen-floor-plan-printable-current",
@@ -384,8 +409,8 @@
     "room": "electrical",
     "titleEn": "Panel wall framing",
     "titleEs": "Bastidor del muro del tablero",
-    "noteEn": "Framing the old doorway for the panel (D04).",
-    "noteEs": "Bastidor de la puerta antigua para el tablero (D04).",
+    "noteEn": "Framing the old doorway for the panel (Dining Subpanel).",
+    "noteEs": "Bastidor de la puerta antigua para el tablero (Dining Subpanel).",
     "docEn": "17_Qe5LTY6OOIiv4-KeQnA79FIm_M2yjO",
     "docEs": "1GsVm7VrFU897ax3yAxypfW5lowapbZKB",
     "aliases": [
@@ -395,7 +420,7 @@
       "muro del tablero"
     ],
     "titleRu": "Каркас стены электрощитка",
-    "noteRu": "Зашивка старого проёма под щиток (D04)."
+    "noteRu": "Зашивка старого проёма под щиток (Dining Subpanel)."
   },
   {
     "key": "bathroom-plan",

@@ -1,10 +1,10 @@
 {
   "items": [
     {
-      "img": "./wiki-images/2026-11-23_U4_floor-plan-proof_EN.png",
-      "imgEs": "./wiki-images/2026-11-23_U4_floor-plan-proof_ES.png",
-      "en": "Unit layout: locate the rooms before opening the electrical sheets.",
-      "es": "Planta de la unidad: ubicar los cuartos antes de abrir los planos eléctricos.",
+      "img": "./wiki-images/2026-11-29_U4_electrical-master-E01_EN.png",
+      "imgEs": "./wiki-images/2026-11-29_U4_electrical-master-E01_ES.png",
+      "en": "Sheet E-01 (Rev R9): Whole-Unit 1:1 Electrical Master Plan — 14 New Subpanel Circuits (#1–#10, #13–#16) + 6 Open Spares.",
+      "es": "Hoja E-01 (Rev R9): Plano Eléctrico Maestro 1:1 de Toda la Unidad — 14 Circuitos Nuevos (#1–#10, #13–#16) + 6 Reservas.",
       "uncropped": true
     }
   ]

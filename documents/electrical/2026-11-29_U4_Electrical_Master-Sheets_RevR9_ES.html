@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Unidad 4 — Planos Maestros Eléctricos de Toda la Unidad (Rev R9 Opción 2 — ES)</title>
+<style>
+@page { size: letter landscape; margin: 0.22in 0.26in; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #ffffff; color: #1a1d1f; font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif; font-size: 8.2pt; line-height: 1.28; }
+.sheet { width: 10.46in; height: 8.04in; padding: 0.04in; display: flex; flex-direction: column; justify-content: space-between; page-break-after: always; overflow: hidden; position: relative; }
+.sheet:last-child { page-break-after: auto; }
+.hdr { display: flex; justify-content: space-between; align-items: center; background: #f4f5f3; border: 1.2px solid #cfd4d0; border-radius: 5px; padding: 5px 10px; margin-bottom: 5px; }
+.hdr-left .kicker { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 7pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #1f5f7a; }
+.hdr-left h1 { margin: 1px 0 0 0; font-size: 11.4pt; line-height: 1.12; color: #111416; }
+.hdr-right { text-align: right; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 7.4pt; color: #3a4045; }
+.sheet-badge { display: inline-block; background: #1f5f7a; color: #ffffff; font-weight: 700; font-size: 9pt; padding: 2px 8px; border-radius: 4px; margin-bottom: 2px; }
+.hold-bar { background: #fcf7eb; border: 1px solid #d9b86c; border-left: 4px solid #9a5b06; border-radius: 4px; padding: 4px 8px; font-size: 7.6pt; margin-bottom: 5px; }
+.danger-bar { background: #fef2f2; border: 1px solid #f5c2c7; border-left: 4px solid #b42318; border-radius: 4px; padding: 4px 8px; font-size: 7.6pt; margin-bottom: 5px; }
+.ok-bar { background: #e8f4ec; border: 1px solid #b8d8c7; border-left: 4px solid #2f6b3f; border-radius: 4px; padding: 4px 8px; font-size: 7.6pt; margin-bottom: 5px; }
+.grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 7px; flex: 1; min-height: 0; }
+.grid-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; flex: 1; min-height: 0; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.card { border: 1px solid #cfd4d0; border-radius: 5px; background: #fafbfa; padding: 5px 7px; display: flex; flex-direction: column; min-height: 0; }
+.card h2 { margin: 0 0 3px 0; font-size: 8.8pt; color: #1f5f7a; border-bottom: 1px solid #d9dedc; padding-bottom: 2px; }
+.svg-box { flex: 1; display: flex; align-items: center; justify-content: center; background: #ffffff; border: 1px solid #dfe3e0; border-radius: 4px; padding: 3px; min-height: 0; }
+.svg-box svg { width: 100%; height: 100%; display: block; }
+table { width: 100%; border-collapse: collapse; font-size: 7pt; }
+th, td { border: 1px solid #cfd4d0; padding: 2.3px 4.5px; text-align: left; vertical-align: top; }
+th { background: #eef2f3; font-weight: 700; color: #1a1d1f; }
+.mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 6.8pt; }
+.pill { display: inline-block; padding: 0.5px 4px; border-radius: 3px; font-weight: 700; font-size: 6.5pt; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+.p-own { background: #e3eef2; color: #1f5f7a; }
+.p-next { background: #f3e8ff; color: #6b21a8; }
+.p-sp { background: #eef0ef; color: #5d686d; }
+.p-df { background: #fde8e8; color: #9b1c1c; }
+.p-wall { background: #e4f0e6; color: #2f6b3f; }
+.steps { margin: 2px 0 0 14px; padding: 0; font-size: 7.4pt; }
+.steps li { margin-bottom: 2px; }
+.ftr { display: flex; justify-content: space-between; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 6.6pt; color: #5d686d; border-top: 1px solid #d9dedc; padding-top: 3px; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ==================== SHEET E-01 ==================== -->
+<section class="sheet">
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="kicker">1231 11TH AVENUE · UNIDAD 4 · PLANOS MAESTROS ELÉCTRICOS REV R9 OPCIÓN 2 (ESPAÑOL MX)</div>
+      <h1>E-01 — Plano Eléctrico General de Toda la Unidad y Circuitos (#1–#16)</h1>
+    </div>
+    <div class="hdr-right">
+      <div class="sheet-badge">E-01 / 6</div>
+      <div>Rev R9 Option 2 · 14 Active + 6 Spares</div>
+    </div>
+  </div>
+  <div class="hold-bar">
+    <strong>PRIORIDAD MAÑANA (COCINA):</strong>
+    Comience en Cocina (#1–#9, ver Hoja E-03) dejando 18" de cable libre en cada caja y enrollando retornos cerca del Subtablero SIN cortar muescas laterales (PAUSA 2). Respete PAUSA 1 (sin cablear ENT #10) y PAUSA 3 (Hatch Puerta 4 y eje de ventana Sur 87" vs 90").
+  </div>
+  <div class="svg-box">
+    <svg viewBox="0 0 760 445" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="hatchRed" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#b42318" stroke-width="1.6"/>
+        </pattern>
+        <marker id="arrBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f5f7a"/>
+        </marker>
+        <marker id="arrPurp" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b21a8"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="760" height="445" fill="#ffffff"/>
+      <!-- Unit Outer Shell (Proportional W-E: Kitchen West -> Dining -> Living East; North Top -> South Bottom) -->
+      <!-- KITCHEN (West-South quadrant) -->
+      <rect x="35" y="190" width="185" height="215" fill="#f7fbfc" stroke="#1a1d1f" stroke-width="2.2"/>
+      <text x="127" y="295" text-anchor="middle" font-size="13" font-weight="700" fill="#1f5f7a">COCINA</text>
+      <text x="127" y="310" text-anchor="middle" font-size="8.5" fill="#5d686d">147" × 126-1/4" · #1–#9</text>
+      <!-- Kitchen West Step -->
+      <rect x="35" y="330" width="38" height="75" fill="#eef2f3" stroke="#1a1d1f" stroke-width="1.4" stroke-dasharray="3,2"/>
+      <text x="54" y="370" text-anchor="middle" font-size="7" fill="#5d686d">31.5"</text>
+      <!-- Kitchen Subpanel No-Screw Back Zone on East Wall -->
+      <rect x="210" y="340" width="10" height="42" fill="url(#hatchRed)" stroke="#b42318" stroke-width="1.2"/>
+      <text x="206" y="363" text-anchor="end" font-size="6.8" font-weight="700" fill="#b42318">NO SCREWS</text>
+
+      <!-- DINING ROOM (Center-South) -->
+      <rect x="220" y="190" width="175" height="215" fill="#fdfdfb" stroke="#1a1d1f" stroke-width="2.2"/>
+      <text x="307" y="295" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1d1f">COMEDOR</text>
+      <text x="307" y="310" text-anchor="middle" font-size="8.5" fill="#5d686d">#10 (D2,D3) · Panel Exist.</text>
+      <!-- Subpanel SUBPANEL -->
+      <rect x="220" y="338" width="14" height="44" fill="#1f5f7a" stroke="#111416" stroke-width="1.4"/>
+      <rect x="234" y="330" width="48" height="60" fill="#e3eef2" fill-opacity="0.55" stroke="#1f5f7a" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="258" y="355" text-anchor="middle" font-size="7" font-weight="700" fill="#1f5f7a">SUBPANEL</text>
+      <text x="258" y="366" text-anchor="middle" font-size="6.3" fill="#1f5f7a">20-SP</text>
+      <text x="258" y="377" text-anchor="middle" font-size="5.8" fill="#1f5f7a">30×36" CLR</text>
+      <!-- Pocket Door L6/D6 Exclusion -->
+      <rect x="389" y="220" width="12" height="62" fill="url(#hatchRed)" stroke="#b42318" stroke-width="1.2"/>
+      <text x="395" y="206" text-anchor="middle" font-size="6.6" font-weight="700" fill="#b42318">L6/D6 POCKET (NO BOX)</text>
+
+      <!-- LIVING ROOM (East-South) -->
+      <rect x="395" y="190" width="215" height="215" fill="#fdfdfb" stroke="#1a1d1f" stroke-width="2.2"/>
+      <text x="502" y="295" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1d1f">SALA</text>
+      <text x="502" y="310" text-anchor="middle" font-size="8.5" fill="#5d686d">#10 (L2,L5) · Panel Exist.</text>
+
+      <!-- HALLWAY (Center-North) -->
+      <rect x="220" y="110" width="210" height="80" fill="#f9faf9" stroke="#1a1d1f" stroke-width="2"/>
+      <text x="325" y="153" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1d1f">PASILLO</text>
+      <text x="325" y="166" text-anchor="middle" font-size="7.5" fill="#5d686d">#10 H1 @ 18" · Puerta Baño 28" Ext.</text>
+
+      <!-- OUTSIDE DOOR 4 LANDING & ATTIC HATCH (North-West of Kitchen) -->
+      <rect x="35" y="110" width="185" height="80" fill="#f4f5f3" stroke="#5d686d" stroke-width="1.6" stroke-dasharray="4,2"/>
+      <text x="127" y="132" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5d686d">DESCANSO EXTERIOR PUERTA 4</text>
+      <rect x="78" y="142" width="76" height="36" fill="#fcf7eb" stroke="#9a5b06" stroke-width="1.6"/>
+      <text x="116" y="158" text-anchor="middle" font-size="8.5" font-weight="700" fill="#9a5b06">HATCH 24×36"</text>
+      <text x="116" y="170" text-anchor="middle" font-size="6.8" fill="#9a5b06">#16 SW (HOLD 3)</text>
+
+      <!-- BATHROOM (North-Center) -->
+      <rect x="220" y="22" width="128" height="88" fill="#eef6f2" stroke="#1a1d1f" stroke-width="2.2"/>
+      <text x="284" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#2f6b3f">BAÑO</text>
+      <text x="284" y="75" text-anchor="middle" font-size="7.5" fill="#2f6b3f">72-1/8" × 82-1/8"</text>
+      <text x="284" y="87" text-anchor="middle" font-size="7.5" font-weight="700" fill="#2f6b3f">#13 BR120 + V1/T1 GFCI</text>
+
+      <!-- LAUNDRY CLOSET (North-Center-East) -->
+      <rect x="348" y="22" width="82" height="88" fill="#eef2fa" stroke="#1a1d1f" stroke-width="2.2"/>
+      <text x="389" y="58" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f5f7a">LAVANDERÍA</text>
+      <text x="389" y="71" text-anchor="middle" font-size="7.2" fill="#1f5f7a">#14 DF 20A</text>
+      <text x="389" y="83" text-anchor="middle" font-size="7" fill="#1f5f7a">LG @ 38" E</text>
+
+      <!-- BEDROOM (North-East) -->
+      <rect x="430" y="22" width="180" height="168" fill="#fdfdfb" stroke="#1a1d1f" stroke-width="2.2"/>
+      <text x="520" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#1a1d1f">RECÁMARA</text>
+      <text x="520" y="116" text-anchor="middle" font-size="7.8" fill="#5d686d">#10 (B1–B5 @ 11-1/2" Negros)</text>
+      <text x="520" y="128" text-anchor="middle" font-size="7.2" fill="#9a5b06">HOLD 1: ENT sin cablear</text>
+
+      <!-- Circuit Devices & Key Callout Dots -->
+      <!-- Kitchen #1-#9 -->
+      <circle cx="212" cy="312" r="4.5" fill="#1f5f7a"/><text x="204" y="315" text-anchor="end" font-size="6.8" font-weight="700" fill="#1f5f7a">#1 E1/E2</text>
+      <circle cx="212" cy="272" r="4.5" fill="#b42318"/><text x="204" y="275" text-anchor="end" font-size="7" font-weight="700" fill="#b42318">#4 REF-1</text>
+      <circle cx="164" cy="397" r="4.5" fill="#1f5f7a"/><text x="164" y="388" text-anchor="middle" font-size="6.6" font-weight="700" fill="#1f5f7a">#2 S1/S2</text>
+      <circle cx="104" cy="397" r="4.5" fill="#2f6b3f"/><text x="104" y="388" text-anchor="middle" font-size="6.6" font-weight="700" fill="#2f6b3f">#5/#6 DW+GD</text>
+      <circle cx="43" cy="260" r="4.5" fill="#b42318"/><text x="51" y="256" font-size="7" font-weight="700" fill="#b42318">#7 RG / #8 HD</text>
+      <circle cx="43" cy="215" r="4.5" fill="#1f5f7a"/><text x="51" y="218" font-size="7" font-weight="700" fill="#1f5f7a">#3 W1/W2</text>
+      <circle cx="195" cy="198" r="4.5" fill="#0f766e"/><text x="190" y="210" text-anchor="end" font-size="7" font-weight="700" fill="#0f766e">#9 3-SW</text>
+
+      <!-- Bathroom #13, Laundry #14, Common #10 -->
+      <circle cx="228" cy="70" r="4.5" fill="#2f6b3f"/><text x="235" y="73" font-size="6.8" font-weight="700" fill="#2f6b3f">V1</text>
+      <circle cx="340" cy="78" r="4.5" fill="#2f6b3f"/><text x="333" y="81" text-anchor="end" font-size="6.8" font-weight="700" fill="#2f6b3f">T1</text>
+      <circle cx="422" cy="96" r="4.5" fill="#1f5f7a"/><text x="414" y="99" text-anchor="end" font-size="6.6" font-weight="700" fill="#1f5f7a">#14</text>
+
+      <!-- Attic Furnace F1 Overlay Badge -->
+      <rect x="262" y="212" width="92" height="32" rx="4" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.4" stroke-dasharray="3,2"/>
+      <text x="308" y="225" text-anchor="middle" font-size="7.5" font-weight="700" fill="#6b21a8">ATTIC F1 (174",258")</text>
+      <text x="308" y="236" text-anchor="middle" font-size="6.8" fill="#6b21a8">#15 / #16 NEXT HVAC</text>
+
+      <!-- Homerun Dashed Arrows to Subpanel -->
+      <path d="M 127 265 Q 175 265 220 355" fill="none" stroke="#1f5f7a" stroke-width="1.3" stroke-dasharray="4,2" marker-end="url(#arrBlue)"/>
+      <path d="M 284 110 Q 250 220 228 338" fill="none" stroke="#2f6b3f" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arrBlue)"/>
+      <path d="M 389 110 Q 320 230 234 345" fill="none" stroke="#1f5f7a" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arrBlue)"/>
+      <path d="M 308 244 L 234 342" fill="none" stroke="#6b21a8" stroke-width="1.3" stroke-dasharray="3,2" marker-end="url(#arrPurp)"/>
+
+      <!-- Legend Box (Right Side) -->
+      <rect x="624" y="22" width="128" height="383" rx="5" fill="#fafbfa" stroke="#cfd4d0" stroke-width="1.2"/>
+      <text x="688" y="38" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f5f7a">LEYENDA REV R9</text>
+      <line x1="632" y1="44" x2="744" y2="44" stroke="#d9dedc"/>
+      <circle cx="638" cy="58" r="4" fill="#1f5f7a"/><text x="647" y="61" font-size="7.2" fill="#1a1d1f">20A AFCI + GFCI Muro</text>
+      <circle cx="638" cy="75" r="4" fill="#b42318"/><text x="647" y="78" font-size="7.2" fill="#1a1d1f">DF en Panel (#4,#7,#14)</text>
+      <circle cx="638" cy="92" r="4" fill="#2f6b3f"/><text x="647" y="95" font-size="7.2" fill="#1a1d1f">Baño #13 / Bajo Tarja</text>
+      <circle cx="638" cy="109" r="4" fill="#0f766e"/><text x="647" y="112" font-size="7.2" fill="#1a1d1f">15A Luces / Campana</text>
+      <rect x="633" y="120" width="10" height="10" fill="#f3e8ff" stroke="#6b21a8"/><text x="647" y="128" font-size="7.2" fill="#6b21a8">NEXT HVAC (#15/#16)</text>
+      <rect x="633" y="137" width="10" height="10" fill="url(#hatchRed)" stroke="#b42318"/><text x="647" y="145" font-size="7.2" fill="#b42318">Zona Prohibida / No Caja</text>
+      <line x1="632" y1="158" x2="744" y2="158" stroke="#d9dedc"/>
+      <text x="633" y="172" font-size="7.2" font-weight="700" fill="#1a1d1f">REGLA PANEL EXISTENTE:</text>
+      <text x="633" y="183" font-size="6.8" fill="#5d686d">Luces/apagadores y</text>
+      <text x="633" y="193" font-size="6.8" fill="#5d686d">contactos existentes:</text>
+      <text x="633" y="203" font-size="7" font-weight="700" fill="#2f6b3f">0 espacios en Subtablero</text>
+      <line x1="632" y1="214" x2="744" y2="214" stroke="#d9dedc"/>
+      <text x="633" y="228" font-size="7.2" font-weight="700" fill="#9a5b06">3 PAUSAS ACTIVAS:</text>
+      <text x="633" y="240" font-size="6.7" fill="#3a4045">1. ENT #10: sin cablear</text>
+      <text x="633" y="251" font-size="6.7" fill="#3a4045">2. Subpanel: pausa muescas</text>
+      <text x="633" y="262" font-size="6.7" fill="#3a4045">3. Hatch y Ventana Sur</text>
+      <line x1="632" y1="274" x2="744" y2="274" stroke="#d9dedc"/>
+      <text x="633" y="288" font-size="7.2" font-weight="700" fill="#1f5f7a">DATUM SUBPISO:</text>
+      <text x="633" y="299" font-size="6.8" fill="#3a4045">H_sub = H_AFF + t</text>
+      <text x="633" y="309" font-size="6.7" fill="#5d686d">(t est. 3/4", confirmar)</text>
+      
+    <g transform="translate(688,365)">
+      <circle cx="0" cy="0" r="18" fill="#ffffff" stroke="#1f5f7a" stroke-width="1.3"/>
+      <polygon points="0,-14 4,-2 0,-5 -4,-2" fill="#1f5f7a"/>
+      <polygon points="0,14 4,2 0,5 -4,2" fill="#cfd4d0"/>
+      <line x1="-13" y1="0" x2="13" y2="0" stroke="#1f5f7a" stroke-width="0.9"/>
+      <text x="0" y="-21" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f5f7a">N</text>
+      <text x="0" y="27" text-anchor="middle" font-size="7.5" font-weight="700" fill="#5d686d">S</text>
+      <text x="23" y="3" text-anchor="start" font-size="7.5" font-weight="700" fill="#5d686d">E</text>
+      <text x="-23" y="3" text-anchor="end" font-size="7.5" font-weight="700" fill="#5d686d">W</text>
+    </g>
+    </svg></div>
+  <div class="ftr"><span>1231 11th Ave Unidad 4 · Rev R9 Opción 2 Híbrido Reset en Muro · 29 Nov 2026 · Base HTML Editable</span><span>Sin precios · 0 espacios del subtablero para Panel Existente · Confirmar +t desde subpiso</span></div>
+</section>
+
+<!-- ==================== SHEET E-02 ==================== -->
+<section class="sheet">
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="kicker">1231 11TH AVENUE · UNIDAD 4 · PLANOS MAESTROS ELÉCTRICOS REV R9 OPCIÓN 2 (ESPAÑOL MX)</div>
+      <h1>E-02 — Directorio de 20 Espacios Eaton BRP20L125G, Diagrama Unifilar y Lista Rev R9</h1>
+    </div>
+    <div class="hdr-right">
+      <div class="sheet-badge">E-02 / 6</div>
+      <div>12 Owner Breakers · 23 TR Outlets · 0 USD</div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h2>Directorio Completo (#1–#20) — Opción 2 Híbrido Reset en Muro (Cero Doble-GFCI)</h2>
+      <table>
+        <thead><tr><th>Sp</th><th>ID</th><th>Amp/Cable</th><th>Interruptor Eaton BR</th><th>Protección</th><th>Alcance</th><th>Circuito y Dispositivos</th></tr></thead>
+        <tbody><tr><td class='mono'><strong>#1</strong></td><td class='mono'>SA-A</td><td class='mono'>20A · 12/2</td><td class='mono'>BRN120AFCS</td><td><span class='pill p-wall'>Wall 20A GFCI</span></td><td><span class='pill p-own'>Owner</span></td><td>Este 1 @ 10" N (LINE) -> Este 2 @ 45" N (LOAD)</td></tr><tr><td class='mono'><strong>#2</strong></td><td class='mono'>SA-B</td><td class='mono'>20A · 12/2</td><td class='mono'>BRN120AFCS</td><td><span class='pill p-wall'>Wall 20A GFCI</span></td><td><span class='pill p-own'>Owner</span></td><td>Sur 1 @ 24" O (LINE) -> Sur 2 @ 62" O* (LOAD)</td></tr><tr><td class='mono'><strong>#3</strong></td><td class='mono'>SA-C</td><td class='mono'>20A · 12/2</td><td class='mono'>BRN120AFCS</td><td><span class='pill p-wall'>Wall 20A GFCI</span></td><td><span class='pill p-own'>Owner</span></td><td>Oeste 1 @ 9" N (LINE) -> Oeste 2 @ 57" N (LOAD, ~1" aros)</td></tr><tr><td class='mono'><strong>#4</strong></td><td class='mono'>REF</td><td class='mono'>20A · 12/2</td><td class='mono'>BRN120A1CS</td><td><span class='pill p-df'>DF at Panel</span></td><td><span class='pill p-own'>Owner</span></td><td>Refri Haier REF-1 @ 68" N, 15" AFF (Doble Emp. 15A TR / 20A 5-20R)</td></tr><tr><td class='mono'><strong>#5</strong></td><td class='mono'>DW</td><td class='mono'>20A · 12/2</td><td class='mono'>BRN120AFCS</td><td><span class='pill p-wall'>Sink 20A LINE</span></td><td><span class='pill p-own'>Owner</span></td><td>Lavavajillas 24" Bajo Tarja IZQ @ 76" O*, 14" AFF (neutro sep.)</td></tr><tr><td class='mono'><strong>#6</strong></td><td class='mono'>GD</td><td class='mono'>15A · 14/2</td><td class='mono'>BRN115AFCS</td><td><span class='pill p-wall'>Sink 15A LINE</span></td><td><span class='pill p-own'>Owner</span></td><td>Triturador Bajo Tarja DER @ 76" O*, 14" AFF + Botón Aire 90"*</td></tr><tr><td class='mono'><strong>#7</strong></td><td class='mono'>RG</td><td class='mono'>15A · 14/2</td><td class='mono'>BRN115A1CS / BRP115DF</td><td><span class='pill p-df'>DF at Panel*</span></td><td><span class='pill p-own'>Owner</span></td><td>Estufa Viking 30" RG-1 @ 33" N, 3" AFF (15A TR Emp.; *p.4 C-10)</td></tr><tr><td class='mono'><strong>#8</strong></td><td class='mono'>HD</td><td class='mono'>15A · 14/2</td><td class='mono'>BRN115AFCS + BRLWCS</td><td><span class='pill p-own'>Lock-Off Only</span></td><td><span class='pill p-own'>Owner</span></td><td>Campana Zephyr directa 1-gang 2"×3" (~1" salida @ 33"±2.25", 83-86")</td></tr><tr><td class='mono'><strong>#9</strong></td><td class='mono'>LT</td><td class='mono'>15A · 14/2</td><td class='mono'>BRN115AFCS</td><td><span class='pill p-own'>AFCI-Only</span></td><td><span class='pill p-own'>Owner</span></td><td>3-Apagadores @ 6" O de NE, 48" AFF -> Principal, Colgantes, Bajo Gab.</td></tr><tr><td class='mono'><strong>#10</strong></td><td class='mono'>COM</td><td class='mono'>20A · 12/2</td><td class='mono'>BRN120AFCS</td><td><span class='pill p-own'>AFCI-Only</span></td><td><span class='pill p-own'>Owner</span></td><td>SOLO nuevos: D2,D3,L2,L5,H1 (18") + B1-B5 (11.5") [PAUSA 1 ENT]</td></tr><tr><td class='mono'><strong>#11-12</strong></td><td class='mono'>SPR</td><td class='mono'>—</td><td class='mono'>Open Spares (2)</td><td><span class='pill p-sp'>—</span></td><td><span class='pill p-sp'>Spare</span></td><td>Futura división Recámara (#11) · Luces originales en Panel Existente (#12)</td></tr><tr><td class='mono'><strong>#13</strong></td><td class='mono'>BATH</td><td class='mono'>20A · 12/2</td><td class='mono'>BR120</td><td><span class='pill p-wall'>2x 20A LINE</span></td><td><span class='pill p-own'>Owner</span></td><td>Baño: V1 (48" O) y T1 (13" E >36" tina) + Apliques, Extractor, Luz</td></tr><tr><td class='mono'><strong>#14</strong></td><td class='mono'>LAUN</td><td class='mono'>20A · 12/2</td><td class='mono'>BRN120A1CS</td><td><span class='pill p-df'>DF at Panel</span></td><td><span class='pill p-own'>Owner</span></td><td>LG WKG101HVA: 1x Contacto Doble Blanco TR Muro Este @ 38" AFF</td></tr><tr><td class='mono'><strong>#15</strong></td><td class='mono'>HVAC</td><td class='mono'>20A · 12/2</td><td class='mono'>15A/20A Nameplate</td><td><span class='pill p-next'>NEXT HVAC</span></td><td><span class='pill p-next'>NEXT</span></td><td>Calefactor Ático F1 + Desconectador Local @ (174", 258")</td></tr><tr><td class='mono'><strong>#16</strong></td><td class='mono'>ATTC</td><td class='mono'>15A · 14/2</td><td class='mono'>15A + LINE GFCI</td><td><span class='pill p-next'>NEXT HVAC</span></td><td><span class='pill p-next'>NEXT</span></td><td>GFCI Ático <=25ft (LOAD encintado), Apagador Puerta 4, 2x LEDs cerrados</td></tr><tr><td class='mono'><strong>#17-20</strong></td><td class='mono'>SPR</td><td class='mono'>—</td><td class='mono'>Open Spares (4)</td><td><span class='pill p-sp'>—</span></td><td><span class='pill p-sp'>Spare</span></td><td>Divisiones futuras desde 4 Cajas Ático (Sala/Com, Rec, Bidet, Exp.)</td></tr></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Esquema Unifilar y Resumen de Materiales (Sin Precios)</h2>
+      <div class="svg-box">
+    <svg viewBox="0 0 360 325" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="360" height="325" fill="#ffffff"/>
+      <text x="180" y="16" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1f5f7a">DIAGRAMA UNIFILAR — OPCIÓN 2 HÍBRIDO</text>
+      <!-- Utility & Existing Panel -->
+      <rect x="12" y="28" width="144" height="40" rx="4" fill="#f4f5f3" stroke="#5d686d" stroke-width="1.4"/>
+      <text x="84" y="44" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1a1d1f">PANEL EXISTENTE UNIDAD 4</text>
+      <text x="84" y="57" text-anchor="middle" font-size="6.1" fill="#5d686d">Luces/Contactos Reusados (0 esp. Subt.)</text>
+      <!-- Feeder Line (HOLD 2) -->
+      <line x1="153" y1="48" x2="205" y2="48" stroke="#9a5b06" stroke-width="2.2" stroke-dasharray="4,2"/>
+      <rect x="155" y="24" width="48" height="17" rx="3" fill="#fcf7eb" stroke="#9a5b06"/>
+      <text x="179" y="35" text-anchor="middle" font-size="6.3" font-weight="700" fill="#9a5b06">80A vs 100A</text>
+      <!-- Eaton Subpanel Subpanel -->
+      <rect x="202" y="26" width="148" height="46" rx="4" fill="#e3eef2" stroke="#1f5f7a" stroke-width="2"/>
+      <text x="276" y="42" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1f5f7a">EATON BRP20L125G SUBPANEL</text>
+      <text x="275" y="54" text-anchor="middle" font-size="6.8" fill="#1a1d1f">125A MLO · 20 Espacios (14 + 6 Libres)</text>
+      <text x="275" y="64" text-anchor="middle" font-size="6.4" fill="#9a5b06">HOLD 2: Confirmar alimentador con NEXT</text>
+      <!-- Bus Trunk -->
+      <line x1="275" y1="72" x2="275" y2="296" stroke="#1f5f7a" stroke-width="2"/>
+      <!-- Branches -->
+      <line x1="275" y1="98" x2="200" y2="98" stroke="#1f5f7a" stroke-width="1.4"/>
+      <rect x="16" y="83" width="184" height="30" rx="3" fill="#fafbfa" stroke="#1f5f7a"/>
+      <text x="22" y="96" font-size="7.2" font-weight="700" fill="#1f5f7a">#1, #2, #3 Cubiertas Cocina (20A)</text>
+      <text x="22" y="107" font-size="6.5" fill="#3a4045">BRN120AFCS + 20A Slim GFCI (LINE -> LOAD)</text>
+
+      <line x1="275" y1="136" x2="200" y2="136" stroke="#b42318" stroke-width="1.4"/>
+      <rect x="16" y="121" width="184" height="30" rx="3" fill="#fef2f2" stroke="#b42318"/>
+      <text x="22" y="134" font-size="7.2" font-weight="700" fill="#9b1c1c">#4 Refri · #7 Estufa · #14 Lavand.</text>
+      <text x="22" y="145" font-size="6.5" fill="#3a4045">ÚNICOS 3 DF en Panel (BRN120A1CS / BRN115A1CS)</text>
+
+      <line x1="275" y1="174" x2="200" y2="174" stroke="#2f6b3f" stroke-width="1.4"/>
+      <rect x="16" y="159" width="184" height="30" rx="3" fill="#e8f4ec" stroke="#2f6b3f"/>
+      <text x="22" y="172" font-size="7.2" font-weight="700" fill="#2f6b3f">#5 DW · #6 GD · #8 Campana · #9 Luces</text>
+      <text x="22" y="183" font-size="6.5" fill="#3a4045">AFCI + Under-Sink LINE GFCIs (#5/#6) · BRLWCS (#8)</text>
+
+      <line x1="275" y1="212" x2="200" y2="212" stroke="#2f6b3f" stroke-width="1.4"/>
+      <rect x="16" y="197" width="184" height="30" rx="3" fill="#e8f4ec" stroke="#2f6b3f"/>
+      <text x="22" y="210" font-size="7.2" font-weight="700" fill="#2f6b3f">#13 Baño Todo-en-Uno (BR120 · 12/2)</text>
+      <text x="22" y="221" font-size="6.5" fill="#3a4045">Exento AFCI (210.12(B)) + 2x 20A Slim LINE GFCI</text>
+
+      <line x1="275" y1="250" x2="200" y2="250" stroke="#9a5b06" stroke-width="1.4"/>
+      <rect x="16" y="235" width="184" height="30" rx="3" fill="#fcf7eb" stroke="#9a5b06"/>
+      <text x="22" y="248" font-size="7.2" font-weight="700" fill="#9a5b06">#10 Contactos Comunes Nuevos (BRN120AFCS)</text>
+      <text x="22" y="259" font-size="6.5" fill="#3a4045">D2,D3,L2,L5,H1 + B1–B5 (HOLD 1 ENT sin cablear)</text>
+
+      <line x1="275" y1="288" x2="200" y2="288" stroke="#6b21a8" stroke-width="1.4"/>
+      <rect x="16" y="273" width="184" height="30" rx="3" fill="#f3e8ff" stroke="#6b21a8"/>
+      <text x="22" y="286" font-size="7.2" font-weight="700" fill="#6b21a8">#15 Calefactor F1 · #16 Servicio Ático</text>
+      <text x="22" y="297" font-size="6.5" fill="#6b21a8">Alcance NEXT HVAC (Humo/CO = batería 10 años)</text>
+
+      <!-- Spares Callout -->
+      <rect x="285" y="135" width="65" height="90" rx="4" fill="#eef0ef" stroke="#5d686d" stroke-dasharray="3,2"/>
+      <text x="317" y="154" text-anchor="middle" font-size="7.2" font-weight="700" fill="#5d686d">6 LIBRES</text>
+      <text x="317" y="168" text-anchor="middle" font-size="7" fill="#5d686d">#11, #12</text>
+      <text x="317" y="180" text-anchor="middle" font-size="7" fill="#5d686d">#17–#20</text>
+      <text x="317" y="196" text-anchor="middle" font-size="6.2" fill="#5d686d">4 Cajas Ático</text>
+      <text x="317" y="208" text-anchor="middle" font-size="6.2" fill="#5d686d">listas p/ dividir</text>
+    </svg></div>
+      <div class="ok-bar" style="margin-top:5px;margin-bottom:0;">
+        <strong>BOM Propietario (Rev R9 Opción 2):</strong>
+        12 interruptores Eaton BR (5x BRN120AFCS, 3x BRN115AFCS, 2x BRN120A1CS, 1x BRN115A1CS/BRP115DF, 1x BR120) + 1x seguro BRLWCS · 23 contactos TR (7x Slim GFCI, 2x Empotrados, 14x Sencillos TR) · NEXT HVAC suministra #15 y #16.
+      </div>
+    </div>
+  </div>
+  <div class="ftr"><span>1231 11th Ave Unidad 4 · Rev R9 Opción 2 Híbrido Reset en Muro · 29 Nov 2026 · Base HTML Editable</span><span>Sin precios · 0 espacios del subtablero para Panel Existente · Confirmar +t desde subpiso</span></div>
+</section>
+
+<!-- ==================== SHEET E-03 ==================== -->
+<section class="sheet">
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="kicker">1231 11TH AVENUE · UNIDAD 4 · PLANOS MAESTROS ELÉCTRICOS REV R9 OPCIÓN 2 (ESPAÑOL MX)</div>
+      <h1>E-03 — EMPIECE AQUÍ MAÑANA: Elevaciones de Cocina (#1–#9) y Orden Exacto de Cableado</h1>
+    </div>
+    <div class="hdr-right">
+      <div class="sheet-badge">E-03 / 6</div>
+      <div>West · South · East/Subpanel · North #9</div>
+    </div>
+  </div>
+  <div class="danger-bar">
+    <strong>REGLAS CRÍTICAS ANTES DE CLAVAR CAJAS:</strong>
+    (1) Subpiso descubierto: sume +t (est. 3/4") a cada altura AFF. (2) Zona Roja Muro Este 13"–27-1/2" N × 53"–77" AFF = CERO tornillos/cajas (respaldo del Subtablero). (3) Verifique eje de ventana Sur (87" vs 90" O) antes de fijar S2 (#2) y Caja Doble Bajo Tarja (#5/#6).
+  </div>
+  <div class="grid-3" style="flex:1;min-height:0;">
+    <div class="card"><div class="svg-box">
+    <svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="320" height="230" fill="#ffffff"/>
+      <text x="160" y="13" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f5f7a">MURO OESTE — ESTUFA Y CAMPANA (0"–66-1/4")</text>
+      <text x="16" y="24" font-size="7" font-weight="700" fill="#5d686d">← Escalón Sur (0")</text>
+      <text x="304" y="24" text-anchor="end" font-size="7" font-weight="700" fill="#5d686d">Esquina Norte (66-1/4") →</text>
+      <!-- Wall outline (x: 24..296 = 66.25in; y: 32..210 = 121.5in) -->
+      <rect x="24" y="32" width="272" height="178" fill="#fafbfa" stroke="#1a1d1f" stroke-width="1.6"/>
+      <!-- Counter line @ 36" AFF -> y = 210 - (36/121.5)*178 = 157 -->
+      <line x1="24" y1="157" x2="296" y2="157" stroke="#5d686d" stroke-width="1.2" stroke-dasharray="3,2"/>
+      <text x="27" y="154" font-size="6.5" fill="#5d686d">36" AFF</text>
+      <!-- Viking 30" Range (18..48 in -> x = 24 + 74..197 = 98..221) -->
+      <rect x="98" y="157" width="123" height="53" fill="#e9ecef" stroke="#1a1d1f" stroke-width="1.3"/>
+      <text x="160" y="182" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1a1d1f">VIKING 30" (1" TRIM)</text>
+      <!-- Zephyr Hood (67.5..82 AFF -> y = 111..90) + Chimney -->
+      <rect x="98" y="92" width="123" height="20" fill="#dbe4e8" stroke="#1f5f7a" stroke-width="1.3"/>
+      <rect x="142" y="32" width="35" height="60" fill="#eef2f3" stroke="#1f5f7a" stroke-width="1.1"/>
+      <text x="160" y="105" text-anchor="middle" font-size="7" font-weight="700" fill="#1f5f7a">ZEPHYR 30" (68" AFF)</text>
+      <!-- #8 HD-1 @ 33" N, 84" AFF -> x=160, y=86 -->
+      <rect x="153" y="80" width="14" height="10" fill="#0f766e" stroke="#111416"/>
+      <text x="180" y="83" font-size="7" font-weight="700" fill="#0f766e">#8 HD-1 (83-86" AFF)</text>
+      <text x="180" y="91" font-size="6.2" fill="#0f766e">1-gang ~1" proud · 14/2</text>
+      <!-- #7 RG-1 @ 33" N, 3" AFF -> x=160, y=204 -->
+      <rect x="153" y="198" width="14" height="9" fill="#b42318" stroke="#111416"/>
+      <text x="160" y="195" text-anchor="middle" font-size="6.8" font-weight="700" fill="#b42318">#7 RG-1 (3" AFF Rec.)</text>
+      <!-- #3 W1 @ 9" N, 44" AFF -> x=61, y=145; W2 @ 57" N -> x=258, y=145 -->
+      <rect x="54" y="140" width="14" height="10" fill="#1f5f7a" stroke="#111416"/>
+      <text x="61" y="136" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1f5f7a">#3 W1 GFCI (9")</text>
+      <rect x="251" y="140" width="14" height="10" fill="#1f5f7a" stroke="#111416"/>
+      <text x="258" y="136" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1f5f7a">#3 W2 LOAD (57")</text>
+      <line x1="68" y1="145" x2="251" y2="145" stroke="#1f5f7a" stroke-width="1.1" stroke-dasharray="3,2"/>
+      <text x="160" y="223" text-anchor="middle" font-size="6.8" fill="#5d686d">1/2" Drywall + 1/2" HardieBacker (0 shims) · ~1" tile mud rings · +t from subfloor</text>
+    </svg></div></div>
+    <div class="card"><div class="svg-box">
+    <svg viewBox="0 0 350 230" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="350" height="230" fill="#ffffff"/>
+      <text x="175" y="13" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f5f7a">MURO SUR — TARJA, LAVAVAJILLAS Y BASURA (0"–147")</text>
+      <text x="16" y="24" font-size="7" font-weight="700" fill="#5d686d">← Esquina SE (0")</text>
+      <text x="334" y="24" text-anchor="end" font-size="7" font-weight="700" fill="#5d686d">Puerta Trasera Oeste (147") →</text>
+      <!-- Wall outline (x: 18..332 = 314px for 147in -> 2.136 px/in; y: 32..210 = 178px for 121.5in) -->
+      <rect x="18" y="32" width="314" height="178" fill="#fafbfa" stroke="#1a1d1f" stroke-width="1.6"/>
+      <!-- Window (72.9..106.7 in -> x = 174..246; sill 46..head 104 -> y = 143..58) -->
+      <rect x="174" y="58" width="72" height="85" fill="#e3eef2" stroke="#1f5f7a" stroke-width="1.3"/>
+      <text x="210" y="98" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1f5f7a">WINDOW</text>
+      <text x="210" y="108" text-anchor="middle" font-size="6.4" fill="#9a5b06">CL 87" vs 90"*</text>
+      <!-- Rear Door (116..142 in -> x = 266..322; h 78.6 -> y = 95..210) -->
+      <rect x="266" y="95" width="56" height="115" fill="#eef0ef" stroke="#5d686d" stroke-width="1.2"/>
+      <text x="294" y="155" text-anchor="middle" font-size="7" fill="#5d686d">REAR DOOR</text>
+      <!-- Base cabs @ 36" AFF (y=157): 36" Corner, 12" Trash, 24" DW, 30" Sink -->
+      <rect x="18" y="157" width="77" height="53" fill="#f0f2f0" stroke="#5d686d"/>
+      <text x="56" y="187" text-anchor="middle" font-size="6.8" fill="#3a4045">36" Corner</text>
+      <rect x="95" y="157" width="26" height="53" fill="#f0f2f0" stroke="#5d686d"/>
+      <text x="108" y="187" text-anchor="middle" font-size="6.2" fill="#3a4045">12" Tr</text>
+      <rect x="121" y="157" width="51" height="53" fill="#e9ecef" stroke="#1a1d1f"/>
+      <text x="146" y="184" text-anchor="middle" font-size="7" font-weight="700" fill="#1a1d1f">24" DW</text>
+      <text x="146" y="194" text-anchor="middle" font-size="6" fill="#b42318">NO BOX</text>
+      <rect x="172" y="157" width="64" height="53" fill="#e8f4ec" stroke="#2f6b3f"/>
+      <text x="204" y="172" text-anchor="middle" font-size="7" font-weight="700" fill="#2f6b3f">30" SINK</text>
+      <!-- #2 S1 @ 24" W (x=69, y=145), S2 @ 62" W* (x=150, y=145) -->
+      <rect x="62" y="140" width="14" height="10" fill="#1f5f7a" stroke="#111416"/>
+      <text x="69" y="136" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1f5f7a">#2 S1 GFCI (24")</text>
+      <rect x="143" y="140" width="14" height="10" fill="#1f5f7a" stroke="#111416"/>
+      <text x="146" y="136" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1f5f7a">#2 S2* (62")</text>
+      <line x1="76" y1="145" x2="143" y2="145" stroke="#1f5f7a" stroke-width="1.1" stroke-dasharray="3,2"/>
+      <!-- #5/#6 Under-Sink 2-Gang @ 76" W*, 14" AFF -> x=180, y=189 -->
+      <rect x="176" y="182" width="22" height="12" fill="#2f6b3f" stroke="#111416"/>
+      <text x="204" y="203" text-anchor="middle" font-size="5.8" font-weight="700" fill="#2f6b3f">#5 DW(L)/#6 GD(R) 14"</text>
+      <!-- Air Button @ 90" W* -->
+      <circle cx="212" cy="157" r="3.5" fill="#0f766e"/>
+      <text x="212" y="152" text-anchor="middle" font-size="6.2" fill="#0f766e">Air Btn 90"*</text>
+      <!-- Bored Bands -->
+      <line x1="18" y1="166" x2="176" y2="166" stroke="#9a5b06" stroke-width="0.9" stroke-dasharray="2,2"/>
+      <text x="175" y="223" text-anchor="middle" font-size="6.8" fill="#5d686d">In-wall bored bands 30/26/24/20" AFF (or via attic) · *Confirm Window CL 87" vs 90" before fastening</text>
+    </svg></div></div>
+    <div class="card"><div class="svg-box">
+    <svg viewBox="0 0 320 230" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="320" height="230" fill="#ffffff"/>
+      <text x="160" y="13" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f5f7a">MURO ESTE (REFRI + SUBTABLERO ATRÁS) Y NORTE (#9)</text>
+      <text x="16" y="24" font-size="7" font-weight="700" fill="#5d686d">← Esquina SE (0")</text>
+      <text x="304" y="24" text-anchor="end" font-size="7" font-weight="700" fill="#5d686d">Vano Pasillo NE (126") →</text>
+      <!-- Wall outline (x: 18..302 = 284px for 126.25in -> 2.25 px/in; y: 32..210 = 178px for 121.5in) -->
+      <rect x="18" y="32" width="284" height="178" fill="#fafbfa" stroke="#1a1d1f" stroke-width="1.6"/>
+      <!-- Subpanel NO SCREW ZONE: 13..27.5 in -> x=47..80; 53..77 AFF -> y=132..97 -->
+      <rect x="47" y="97" width="33" height="35" fill="url(#hatchRed)" stroke="#b42318" stroke-width="1.4"/>
+      <text x="63" y="84" text-anchor="middle" font-size="6.4" font-weight="700" fill="#b42318">SUBPANEL BACK</text>
+      <text x="63" y="93" text-anchor="middle" font-size="6" font-weight="700" fill="#b42318">NO SCREWS 53-77"</text>
+      <!-- Base cabs 0..54 in -> x=18..140 -->
+      <rect x="18" y="157" width="81" height="53" fill="#f0f2f0" stroke="#5d686d"/>
+      <text x="58" y="187" text-anchor="middle" font-size="6.6" fill="#3a4045">36" Corner</text>
+      <rect x="99" y="157" width="41" height="53" fill="#f0f2f0" stroke="#5d686d"/>
+      <text x="119" y="187" text-anchor="middle" font-size="6.4" fill="#3a4045">18" Drw</text>
+      <!-- Haier Fridge 54..82 in -> x=140..203; h 70" -> y=107..210 -->
+      <rect x="140" y="107" width="63" height="103" fill="#e9ecef" stroke="#1a1d1f" stroke-width="1.3"/>
+      <text x="171" y="156" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1a1d1f">HAIER 28"</text>
+      <!-- Hall Opening 96.5..126 in -> x=235..302; h 79" -> y=94..210 -->
+      <rect x="235" y="94" width="67" height="116" fill="#eef0ef" stroke="#5d686d" stroke-dasharray="3,2"/>
+      <text x="268" y="155" text-anchor="middle" font-size="7" fill="#5d686d">HALL 29-1/2"</text>
+      <!-- #1 E1 @ 10" N (x=40, y=145), E2 @ 45" N (x=119, y=145) -->
+      <rect x="33" y="140" width="14" height="10" fill="#1f5f7a" stroke="#111416"/>
+      <text x="40" y="156" text-anchor="middle" font-size="6.5" font-weight="700" fill="#1f5f7a">#1 E1 (10")</text>
+      <rect x="112" y="140" width="14" height="10" fill="#1f5f7a" stroke="#111416"/>
+      <text x="119" y="136" text-anchor="middle" font-size="6.5" font-weight="700" fill="#1f5f7a">#1 E2 (45")</text>
+      <!-- #4 REF-1 @ 68" N, 15" AFF -> x=171, y=188 -->
+      <rect x="164" y="182" width="14" height="10" fill="#b42318" stroke="#111416"/>
+      <text x="171" y="202" text-anchor="middle" font-size="6.6" font-weight="700" fill="#b42318">#4 REF-1 (15" AFF)</text>
+      <!-- #9 North Entry 3-Switch Callout -->
+      <rect x="207" y="128" width="20" height="14" fill="#0f766e" stroke="#111416"/>
+      <text x="217" y="122" text-anchor="middle" font-size="6.1" font-weight="700" fill="#0f766e">#9 3-SW</text>
+      <text x="160" y="223" text-anchor="middle" font-size="6.8" fill="#5d686d">#9 Entry 3-Switch sits on North wall 6" W of NE corner @ 48" AFF · +t from subfloor</text>
+    </svg></div></div>
+  </div>
+  <div class="card" style="margin-top:5px;">
+    <h2>Secuencia Exacta de Cableado para Mañana (Cocina #1–#9) — Fotos @verification-photo con Cinta Métrica Antes de Cerrar</h2>
+    <ol class="steps">
+      <li><strong>Muro Oeste (Abierto y Listo — #8, #7, #3):</strong> #8 Campana 14/2 caja 1-gang ~1" salida @ 33"±2-1/4" N, 83-86" AFF (sin GFCI); #7 Estufa 14/2 empotrada 15A TR @ 33" N, 3" AFF; #3 Cubierta 12/2 W1 GFCI (LINE @ 9" N) -> W2 (LOAD @ 57" N) @ 44" AFF (aros ~1" azulejo).</li>
+      <li><strong>Muro Este (Fuera de Zona Roja Subtablero — #1, #4):</strong> #1 Cubierta 12/2 E1 GFCI (LINE @ 10" N) -> E2 (LOAD @ 45" N) @ 44" AFF; #4 Refri Haier 12/2 REF-1 @ 68" N, 15" AFF (Doble Empotrado 15A TR o Sencillo 20A 5-20R, DF en panel).</li>
+      <li><strong>Muro Norte (#9 Luces de Cocina):</strong> Caja triple Entry 3-Switch @ 6" O de esquina NE, 48" AFF (14/2) -> Principal techo, Colgantes 75"/99" (confirmar ventana Sur), LEDs bajo gabinete.</li>
+      <li><strong>Muro Sur (Confirmar Eje Ventana 87" vs 90" O — #2, #5, #6):</strong> #2 Cubierta 12/2 S1 GFCI (LINE @ 24" O) -> S2 (LOAD @ 62" O*) @ 44" AFF; Caja Doble Bajo Tarja @ 76" O*, 14" AFF = #5 DW (IZQ 12/2 20A Slim GFCI LINE) + #6 GD (DER 14/2 15A Slim GFCI LINE + Botón Aire 90"*, neutros separados).</li>
+      <li><strong>Etiquetar y Enrollar:</strong> Deje >=18" en cada caja, rotule ambos extremos (#1..#9), enrolle retornos cerca del Subtablero (NO corte muescas del Subtablero todavía) y tome fotos con cinta métrica antes de cerrar.</li>
+    </ol>
+  </div>
+  <div class="ftr"><span>1231 11th Ave Unidad 4 · Rev R9 Opción 2 Híbrido Reset en Muro · 29 Nov 2026 · Base HTML Editable</span><span>Sin precios · 0 espacios del subtablero para Panel Existente · Confirmar +t desde subpiso</span></div>
+</section>
+
+<!-- ==================== SHEET E-04 ==================== -->
+<section class="sheet">
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="kicker">1231 11TH AVENUE · UNIDAD 4 · PLANOS MAESTROS ELÉCTRICOS REV R9 OPCIÓN 2 (ESPAÑOL MX)</div>
+      <h1>E-04 — Comedor (Muro Subtablero), Sala, Pasillo y Recámara (#10 + Panel Existente)</h1>
+    </div>
+    <div class="hdr-right">
+      <div class="sheet-badge">E-04 / 6</div>
+      <div>HOLD 1 (ENT) &amp; HOLD 2 (SUBPANEL) Active</div>
+    </div>
+  </div>
+  <div class="hold-bar">
+    <strong>PAUSAS ACTIVAS EN CUARTOS COMUNES:</strong>
+    PAUSA 1 (6hvRcQ7Gmh3fG5m7): Instale cajas y ducto ENT vacío en muros cerrados para #10 (D2, D3, L2, L5, H1, B1–B5) — NO jale cable hasta liberación de inspección. PAUSA 2 (6hvRcQ4XC9mr56g7): NO corte muescas laterales del Subtablero ni cierre el marco hasta conciliar alimentador 80A/#4 vs 100A/#3 con NEXT HVAC.
+  </div>
+  <div class="svg-box">
+    <svg viewBox="0 0 740 270" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="740" height="270" fill="#ffffff"/>
+      <!-- Panel 1: Dining Subpanel Wall -->
+      <rect x="12" y="18" width="230" height="238" rx="4" fill="#fafbfa" stroke="#1a1d1f" stroke-width="1.4"/>
+      <text x="127" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f5f7a">COMEDOR — MURO SUBTABLERO (COMEDOR)</text>
+      <text x="20" y="46" font-size="6.8" fill="#5d686d">← South | North → (Faces East)</text>
+      <!-- 30x78 Working Space -->
+      <rect x="77" y="64" width="100" height="184" fill="#e3eef2" fill-opacity="0.5" stroke="#1f5f7a" stroke-dasharray="4,2"/>
+      <text x="127" y="242" text-anchor="middle" font-size="7" font-weight="700" fill="#1f5f7a">30" W × 36" D × 78" H CLEAR</text>
+      <!-- Eaton Can -->
+      <rect x="103" y="96" width="48" height="72" fill="#1f5f7a" stroke="#111416" stroke-width="1.5"/>
+      <text x="127" y="128" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">SUBPANEL</text>
+      <text x="127" y="140" text-anchor="middle" font-size="6.8" fill="#e3eef2">21"×14.3"</text>
+      <text x="127" y="152" text-anchor="middle" font-size="6.5" fill="#e3eef2">65-70" AFF</text>
+      <text x="127" y="88" text-anchor="middle" font-size="7" font-weight="700" fill="#9a5b06">HOLD 2: NO SIDE NOTCHES YET</text>
+      <text x="127" y="184" text-anchor="middle" font-size="7.2" font-weight="700" fill="#b42318">ZERO OUTLETS ON SUBPANEL WALL</text>
+
+      <!-- Panel 2: Living & Dining Pocket Door + Common Outlets -->
+      <rect x="255" y="18" width="230" height="238" rx="4" fill="#fafbfa" stroke="#1a1d1f" stroke-width="1.4"/>
+      <text x="370" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f5f7a">SALA / COMEDOR / PASILLO (#10)</text>
+      <text x="263" y="46" font-size="6.8" fill="#5d686d">Plain White TR @ 18" AFF (+t)</text>
+      <!-- Pocket cavity -->
+      <rect x="330" y="65" width="80" height="150" fill="url(#hatchRed)" stroke="#b42318" stroke-width="1.4"/>
+      <rect x="336" y="120" width="68" height="36" rx="3" fill="#ffffff" stroke="#b42318"/>
+      <text x="370" y="135" text-anchor="middle" font-size="7.2" font-weight="700" fill="#b42318">L6 / D6 POCKET</text>
+      <text x="370" y="146" text-anchor="middle" font-size="6.5" fill="#b42318">NO BOXES (~33")</text>
+      <!-- Outlets D2/D3/L2/L5/H1 -->
+      <rect x="275" y="196" width="38" height="16" rx="2" fill="#1f5f7a"/>
+      <text x="294" y="207" text-anchor="middle" font-size="7" font-weight="700" fill="#ffffff">D2 / D3</text>
+      <rect x="425" y="196" width="46" height="16" rx="2" fill="#1f5f7a"/>
+      <text x="448" y="207" text-anchor="middle" font-size="7" font-weight="700" fill="#ffffff">L2 / L5 / H1</text>
+      <text x="370" y="236" text-anchor="middle" font-size="7" font-weight="700" fill="#9a5b06">HOLD 1: Empty ENT Only — No Wire Pull</text>
+      <text x="370" y="248" text-anchor="middle" font-size="6.6" fill="#5d686d">Reused lights &amp; switches stay on Existing Panel</text>
+
+      <!-- Panel 3: Bedroom Horizontal Outlets & Closet LV -->
+      <rect x="498" y="18" width="230" height="238" rx="4" fill="#fafbfa" stroke="#1a1d1f" stroke-width="1.4"/>
+      <text x="613" y="34" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f5f7a">RECÁMARA — B1–B5 Y CLÓSET</text>
+      <text x="506" y="46" font-size="6.8" fill="#5d686d">Plain Black Horizontal TR @ 11-1/2" AFF</text>
+      <!-- Baseboard 9.5" + Horizontal Outlets 11.5" -->
+      <rect x="508" y="218" width="210" height="28" fill="#eef0ef" stroke="#5d686d"/>
+      <text x="613" y="235" text-anchor="middle" font-size="7" fill="#5d686d">9-1/2" Edwardian Baseboard</text>
+      <rect x="526" y="196" width="28" height="14" rx="2" fill="#1a1d1f"/>
+      <text x="540" y="206" text-anchor="middle" font-size="6.8" font-weight="700" fill="#ffffff">B1</text>
+      <rect x="572" y="196" width="28" height="14" rx="2" fill="#1a1d1f"/>
+      <text x="586" y="206" text-anchor="middle" font-size="6.8" font-weight="700" fill="#ffffff">B2-B4</text>
+      <rect x="618" y="196" width="28" height="14" rx="2" fill="#1a1d1f"/>
+      <text x="632" y="206" text-anchor="middle" font-size="6.8" font-weight="700" fill="#ffffff">B5</text>
+      <!-- Temp Closet Hatch & LV Switch Cable -->
+      <rect x="652" y="65" width="64" height="90" fill="#fcf7eb" stroke="#9a5b06" stroke-dasharray="3,2"/>
+      <text x="684" y="92" text-anchor="middle" font-size="7" font-weight="700" fill="#9a5b06">NW CLOSET</text>
+      <text x="684" y="104" text-anchor="middle" font-size="6.4" fill="#3a4045">LV switch cable</text>
+      <text x="684" y="114" text-anchor="middle" font-size="6.4" fill="#3a4045">to Attic J-Box</text>
+      <text x="684" y="128" text-anchor="middle" font-size="6.4" font-weight="700" fill="#9a5b06">Keep ceiling</text>
+      <text x="684" y="138" text-anchor="middle" font-size="6.4" font-weight="700" fill="#9a5b06">open for hatch</text>
+      <text x="578" y="178" text-anchor="middle" font-size="6.8" fill="#1a1d1f">11-1/2" AFF (Horizontal Dark Plates)</text>
+    </svg></div>
+  <div class="card" style="margin-top:5px;">
+    <h2>Reglas Clave de Instalación — Comedor, Sala, Pasillo y Recámara</h2>
+    <ul class="steps">
+      <li><strong>Panel Existente (0 Espacios en Subpanel):</strong> Todas las luces de techo, apagadores originales de 3 vías y contactos existentes en buen estado permanecen en el Panel Existente (libera #12 como reserva).</li>
+      <li><strong>#10 Contactos Nuevos (20A AFCI · BRN120AFCS · 12/2):</strong> D2, D3, L2, L5, H1 en blanco TR @ 18" AFF (+t); Recámara B1–B5 en negro horizontal TR @ 11-1/2" AFF (+t). Mantenga cavidades de puerta corrediza L6/D6 (~33") 100% libres de cajas.</li>
+      <li><strong>Clóset Temporal Recámara NW:</strong> Suba cable de bajo voltaje del apagador del nicho a la caja del ático antes de cerrar tablaroca; mantenga abierto el techo temporal hasta terminar el hatch permanente.</li>
+    </ul>
+  </div>
+  <div class="ftr"><span>1231 11th Ave Unidad 4 · Rev R9 Opción 2 Híbrido Reset en Muro · 29 Nov 2026 · Base HTML Editable</span><span>Sin precios · 0 espacios del subtablero para Panel Existente · Confirmar +t desde subpiso</span></div>
+</section>
+
+<!-- ==================== SHEET E-05 ==================== -->
+<section class="sheet">
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="kicker">1231 11TH AVENUE · UNIDAD 4 · PLANOS MAESTROS ELÉCTRICOS REV R9 OPCIÓN 2 (ESPAÑOL MX)</div>
+      <h1>E-05 — Baño (#13 Alineado a Lambrín Rev R3) y Clóset de Lavandería (#14 DF)</h1>
+    </div>
+    <div class="hdr-right">
+      <div class="sheet-badge">E-05 / 6</div>
+      <div>Bathroom #13 · Laundry #14</div>
+    </div>
+  </div>
+  <div class="ok-bar">
+    <strong>DECISIONES BLOQUEADAS (NOV 24–26):</strong>
+    Puerta corrediza de baño RETIRADA permanentemente -> puerta abatible 28" hacia pasillo (muro Sur estándar con apagadores permitidos). Circuito #13 usa BR120 (exento AFCI CEC 210.12(B)) + 2x 20A Slim LINE GFCI. Lavandería #14 usa 1x contacto doble 20A @ 38" AFF (DF BRN120A1CS en panel); meta el LG WashTower ANTES de colgar la puerta Murphy.
+  </div>
+  <div class="svg-box">
+    <svg viewBox="0 0 740 275" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="740" height="275" fill="#ffffff"/>
+      <!-- 1. Bathroom West Sink Wall -->
+      <rect x="10" y="16" width="185" height="248" rx="4" fill="#fafbfa" stroke="#1a1d1f" stroke-width="1.4"/>
+      <text x="102" y="31" text-anchor="middle" font-size="8" font-weight="700" fill="#2f6b3f">BAÑO OESTE — LAVABO (45-1/2")</text>
+      <text x="18" y="42" font-size="6.4" fill="#5d686d">← South (0") | North Sill (45-1/2") →</text>
+      <!-- 43" 3-Bay Wainscot -->
+      <rect x="20" y="164" width="165" height="82" fill="#e8f4ec" stroke="#2f6b3f"/>
+      <line x1="75" y1="164" x2="75" y2="246" stroke="#2f6b3f"/>
+      <line x1="130" y1="164" x2="130" y2="246" stroke="#2f6b3f"/>
+      <text x="102" y="236" text-anchor="middle" font-size="6.6" fill="#2f6b3f">Rev R3 3-Bay Wainscot (0"–43" AFF)</text>
+      <!-- Cabinet B19 & Sconces B20 -->
+      <rect x="76" y="74" width="52" height="62" rx="4" fill="#fcf7eb" stroke="#9a5b06" stroke-width="1.3"/>
+      <text x="102" y="102" text-anchor="middle" font-size="7" font-weight="700" fill="#9a5b06">B19 CAB</text>
+      <text x="102" y="113" text-anchor="middle" font-size="6.2" fill="#9a5b06">50"–73.6" AFF</text>
+      <rect x="42" y="84" width="10" height="36" rx="2" fill="#d97706"/>
+      <rect x="152" y="84" width="10" height="36" rx="2" fill="#d97706"/>
+      <text x="47" y="79" text-anchor="middle" font-size="6.2" font-weight="700" fill="#9a5b06">B20 65"</text>
+      <text x="157" y="79" text-anchor="middle" font-size="6.2" font-weight="700" fill="#9a5b06">B20 65"</text>
+      <!-- V1 20A Slim LINE GFCI @ 48" AFF -->
+      <rect x="34" y="146" width="16" height="11" fill="#2f6b3f" stroke="#111416"/>
+      <text x="55" y="154" text-anchor="start" font-size="6.5" font-weight="700" fill="#2f6b3f">#13 V1 LINE GFCI @ 48" AFF</text>
+
+      <!-- 2. Bathroom South Entry Pier -->
+      <rect x="203" y="16" width="145" height="248" rx="4" fill="#fafbfa" stroke="#1a1d1f" stroke-width="1.4"/>
+      <text x="275" y="31" text-anchor="middle" font-size="8" font-weight="700" fill="#2f6b3f">BAÑO SUR (32-5/8")</text>
+      <text x="210" y="42" font-size="6.4" fill="#5d686d">← Door (28" Outward) | SE →</text>
+      <rect x="215" y="164" width="121" height="82" fill="#e8f4ec" stroke="#2f6b3f"/>
+      <line x1="275" y1="164" x2="275" y2="246" stroke="#2f6b3f"/>
+      <text x="275" y="236" text-anchor="middle" font-size="6.6" fill="#2f6b3f">2-Bay Wainscot</text>
+      <!-- 2-Gang Switch Box @ 48" AFF -->
+      <rect x="261" y="138" width="28" height="16" fill="#2f6b3f" stroke="#111416"/>
+      <text x="275" y="124" text-anchor="middle" font-size="7" font-weight="700" fill="#2f6b3f">#13 2-Gang Dimmers</text>
+      <text x="275" y="133" text-anchor="middle" font-size="6.4" fill="#2f6b3f">@ 48" AFF (Std Stud Wall)</text>
+      <text x="275" y="78" text-anchor="middle" font-size="6.6" fill="#3a4045">Pocket Door RETIRED</text>
+      <text x="275" y="89" text-anchor="middle" font-size="6.6" fill="#3a4045">Active Switches OK</text>
+
+      <!-- 3. Bathroom East Toilet Wall -->
+      <rect x="356" y="16" width="190" height="248" rx="4" fill="#fafbfa" stroke="#1a1d1f" stroke-width="1.4"/>
+      <text x="451" y="31" text-anchor="middle" font-size="8" font-weight="700" fill="#2f6b3f">BAÑO ESTE — INODORO (47-1/8")</text>
+      <text x="364" y="42" font-size="6.4" fill="#5d686d">← 35" Tile Stop | SE Corner (82-1/8") →</text>
+      <!-- Shower Stop Line -->
+      <rect x="366" y="54" width="24" height="192" fill="#e3eef2" stroke="#1f5f7a"/>
+      <text x="378" y="150" text-anchor="middle" font-size="6.4" font-weight="700" fill="#1f5f7a" transform="rotate(-90 378 150)">35" TILE STOP</text>
+      <!-- 3-Bay East Wainscot -->
+      <rect x="390" y="164" width="146" height="82" fill="#e8f4ec" stroke="#2f6b3f"/>
+      <line x1="439" y1="164" x2="439" y2="246" stroke="#2f6b3f"/>
+      <line x1="487" y1="164" x2="487" y2="246" stroke="#2f6b3f"/>
+      <!-- Toilet center bay -->
+      <rect x="447" y="192" width="32" height="54" rx="4" fill="#ffffff" stroke="#1a1d1f"/>
+      <text x="463" y="220" text-anchor="middle" font-size="6.6" font-weight="700">10" WC</text>
+      <!-- T1 Vertical Bidet GFCI @ 13" AFF in far-right South bay -->
+      <rect x="505" y="206" width="12" height="20" fill="#2f6b3f" stroke="#111416"/>
+      <text x="466" y="136" text-anchor="middle" font-size="6.6" font-weight="700" fill="#2f6b3f">#13 T1 Vertical LINE GFCI</text>
+      <text x="466" y="146" text-anchor="middle" font-size="6.1" fill="#2f6b3f">13" AFF @ x=73-7/16" (&gt;36" tub)</text>
+      <text x="466" y="156" text-anchor="middle" font-size="6" fill="#5d686d">Separate 12/2 pre-tile leg</text>
+
+      <!-- 4. Laundry Closet #14 -->
+      <rect x="554" y="16" width="176" height="248" rx="4" fill="#fafbfa" stroke="#1a1d1f" stroke-width="1.4"/>
+      <text x="642" y="31" text-anchor="middle" font-size="8" font-weight="700" fill="#1f5f7a">LAVANDERÍA (#14 DF)</text>
+      <text x="562" y="42" font-size="6.4" fill="#5d686d">East / Right Wall · LG WKG101HVA</text>
+      <!-- LG WashTower silhouette -->
+      <rect x="578" y="88" width="90" height="158" rx="4" fill="#e9ecef" stroke="#1a1d1f" stroke-width="1.3"/>
+      <text x="623" y="138" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1a1d1f">LG WKG101HVA</text>
+      <text x="623" y="150" text-anchor="middle" font-size="6.5" fill="#5d686d">27"W × 74-3/8"H</text>
+      <text x="623" y="162" text-anchor="middle" font-size="6.5" fill="#5d686d">55" open door</text>
+      <!-- #14 Outlet @ 38" AFF -->
+      <rect x="684" y="166" width="18" height="14" fill="#b42318" stroke="#111416"/>
+      <text x="693" y="150" text-anchor="middle" font-size="7" font-weight="700" fill="#b42318">#14 LAUN</text>
+      <text x="693" y="160" text-anchor="middle" font-size="6.4" fill="#b42318">38" AFF</text>
+      <text x="642" y="72" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1f5f7a">1x Plain White TR Duplex (12/2)</text>
+      <text x="642" y="82" text-anchor="middle" font-size="6.4" fill="#b42318">BRN120A1CS DF Reset at Panel</text>
+    </svg></div>
+  <div class="card" style="margin-top:5px;">
+    <h2>Notas de Cableado — Baño (#13 · 100% 12/2 Amarillo) y Lavandería (#14 · 12/2 Amarillo)</h2>
+    <ul class="steps">
+      <li><strong>#13 Baño (V1, T1, Luces y Extractor vía Caja Ático Baño):</strong> Cablee el techo directamente ahora con caja de empalme en ático (sin ENT). V1 (48" AFF Oeste) y T1 (13" AFF vertical Este @ x=73-7/16", >36" de la tina per NEC 406.9(C) Exc. 2) van cableados en LINE-only con ramal separado 12/2 para T1 antes del azulejo (permite dividir a Reserva #19 en el futuro).</li>
+      <li><strong>Bloqueo Previo al Cierre:</strong> Verifique refuerzos para gabinete superficial B19 (50"–73.62" AFF, CL 22-3/4"), apliques B20 (65" AFF), vidrio fijo y lavabo pedestal. Extractor Panasonic FV-0511VQC1: foto de ducto antes de cerrar techo.</li>
+      <li><strong>#14 Lavandería (LG WKG101HVA):</strong> 1x contacto doble blanco TR en muro Este @ 38" AFF sirviendo ambos enchufes 120V; libra la puerta Murphy 8-1/4". Reset GFCI/AFCI en el Subtablero (BRN120A1CS).</li>
+    </ul>
+  </div>
+  <div class="ftr"><span>1231 11th Ave Unidad 4 · Rev R9 Opción 2 Híbrido Reset en Muro · 29 Nov 2026 · Base HTML Editable</span><span>Sin precios · 0 espacios del subtablero para Panel Existente · Confirmar +t desde subpiso</span></div>
+</section>
+
+<!-- ==================== SHEET E-06 ==================== -->
+<section class="sheet">
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="kicker">1231 11TH AVENUE · UNIDAD 4 · PLANOS MAESTROS ELÉCTRICOS REV R9 OPCIÓN 2 (ESPAÑOL MX)</div>
+      <h1>E-06 — Eléctrico en Ático (#15, #16 NEXT HVAC), 4 Cajas de Empalme y Alarmas Humo/CO</h1>
+    </div>
+    <div class="hdr-right">
+      <div class="sheet-badge">E-06 / 6</div>
+      <div>NEXT Scope #15/#16 · HOLD 3 Hatch</div>
+    </div>
+  </div>
+  <div class="hold-bar">
+    <strong>ALCANCE NEXT HVAC Y PAUSA 3 (HATCH):</strong>
+    NEXT HVAC suministra y termina #15 (Calefactor F1 + desconectador) y #16 (GFCI de servicio <=25 pies + apagador fuera de Puerta 4 + 2x LEDs cerrados). NO corte el hatch de 24"×36" fuera de Puerta 4 hasta el recorrido de marcaje con Serge/Alex (PAUSA 3).
+  </div>
+  <div class="svg-box">
+    <svg viewBox="0 0 740 275" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="740" height="275" fill="#ffffff"/>
+      <!-- Attic Outline (Flat Roof 66" Cavity, Zero Roof Penetrations) -->
+      <rect x="18" y="20" width="520" height="238" rx="4" fill="#f9faf9" stroke="#1a1d1f" stroke-width="1.8"/>
+      <text x="278" y="36" text-anchor="middle" font-size="9" font-weight="700" fill="#6b21a8">ÁTICO — TECHO PLANO (CAVIDAD 66", CERO PENETRACIONES DE TECHO)</text>
+      <!-- Outside Door 4 Hatch -->
+      <rect x="44" y="64" width="84" height="44" fill="#fcf7eb" stroke="#9a5b06" stroke-width="1.6"/>
+      <text x="86" y="83" text-anchor="middle" font-size="8" font-weight="700" fill="#9a5b06">HATCH 24×36"</text>
+      <text x="86" y="96" text-anchor="middle" font-size="6.6" fill="#9a5b06">Outside Door 4 (HOLD 3)</text>
+      <!-- #16 Hatch Switch -->
+      <rect x="134" y="76" width="58" height="20" rx="3" fill="#f3e8ff" stroke="#6b21a8"/>
+      <text x="163" y="89" text-anchor="middle" font-size="6.8" font-weight="700" fill="#6b21a8">#16 Hatch SW</text>
+      <!-- 24" OSB Walkway (15.8 ft <= 20 ft) -->
+      <polyline points="86,108 86,178 238,178" fill="none" stroke="#d9b86c" stroke-width="20" stroke-linecap="square"/>
+      <polyline points="86,108 86,178 238,178" fill="none" stroke="#9a5b06" stroke-width="1.2" stroke-dasharray="4,2"/>
+      <text x="162" y="181" text-anchor="middle" font-size="7" font-weight="700" fill="#5c3b00">24" OSB WALKWAY (15.8 ft &lt;= 20 ft)</text>
+      <!-- F1 Furnace + 30x30 Platform @ (174", 258") -->
+      <rect x="238" y="148" width="112" height="58" rx="4" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.8"/>
+      <text x="294" y="170" text-anchor="middle" font-size="8.5" font-weight="700" fill="#6b21a8">F1 FURNACE (174", 258")</text>
+      <text x="294" y="182" text-anchor="middle" font-size="7" fill="#6b21a8">#15 NEXT 20A + Disconnect</text>
+      <text x="294" y="195" text-anchor="middle" font-size="6.8" fill="#6b21a8">30"×30" Service Platform N</text>
+      <!-- #16 Service GFCI <= 25 ft + 2x Enclosed LEDs -->
+      <rect x="228" y="114" width="132" height="24" rx="3" fill="#e8f4ec" stroke="#2f6b3f"/>
+      <text x="294" y="129" text-anchor="middle" font-size="6.4" font-weight="700" fill="#2f6b3f">#16 LINE GFCI &lt;=25ft (LOAD taped)</text>
+      <circle cx="160" cy="135" r="7" fill="#fef08a" stroke="#9a5b06"/><text x="160" y="138" text-anchor="middle" font-size="6.5" font-weight="700">L1</text>
+      <circle cx="294" cy="84" r="7" fill="#fef08a" stroke="#9a5b06"/><text x="294" y="87" text-anchor="middle" font-size="6.5" font-weight="700">L2</text>
+      <text x="275" y="70" text-anchor="middle" font-size="6.1" fill="#5d686d">2x Enclosed LEDs on 2×4 Blocking (&gt;=1.5" below deck)</text>
+
+      <!-- 4 Attic J-Boxes -->
+      <rect x="380" y="64" width="140" height="32" rx="3" fill="#e3eef2" stroke="#1f5f7a"/>
+      <text x="450" y="78" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1f5f7a">J-BOX 1: Bath (#13 / Spare #19)</text>
+      <text x="450" y="89" text-anchor="middle" font-size="6.4" fill="#3a4045">Direct ceiling + fan + pre-tile T1 leg</text>
+
+      <rect x="380" y="106" width="140" height="32" rx="3" fill="#e3eef2" stroke="#1f5f7a"/>
+      <text x="450" y="120" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1f5f7a">J-BOX 2: Bed / Hall (#10 / #11,#18)</text>
+      <text x="450" y="131" text-anchor="middle" font-size="6.4" fill="#3a4045">Split-ready future spare + Closet LV</text>
+
+      <rect x="380" y="148" width="140" height="32" rx="3" fill="#e3eef2" stroke="#1f5f7a"/>
+      <text x="450" y="162" text-anchor="middle" font-size="7.2" font-weight="700" fill="#1f5f7a">J-BOX 3: Living/Dining (#10 / #17)</text>
+      <text x="450" y="173" text-anchor="middle" font-size="6.4" fill="#3a4045">Split-ready future spare via attic</text>
+
+      <rect x="380" y="190" width="140" height="32" rx="3" fill="#eef0ef" stroke="#5d686d" stroke-dasharray="3,2"/>
+      <text x="450" y="204" text-anchor="middle" font-size="7.2" font-weight="700" fill="#5d686d">J-BOX 4: Existing Lights (0 Spaces)</text>
+      <text x="450" y="215" text-anchor="middle" font-size="6.4" fill="#5d686d">Stays on Existing Panel (#12 Spare)</text>
+
+      <!-- Smoke/CO 10-yr Sealed Battery Panel (Right) -->
+      <rect x="550" y="20" width="178" height="238" rx="4" fill="#fafbfa" stroke="#1f5f7a" stroke-width="1.3"/>
+      <text x="639" y="38" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1f5f7a">HUMO Y CO (BATERÍA 10 AÑOS)</text>
+      <line x1="558" y1="45" x2="720" y2="45" stroke="#d9dedc"/>
+      <text x="560" y="60" font-size="7" font-weight="700" fill="#2f6b3f">CRC R314.2.2 / R315.2.2 Exc. 2</text>
+      <text x="560" y="74" font-size="6.8" fill="#3a4045">• Cero cableado 14/3 en techo</text>
+      <text x="560" y="88" font-size="6.8" fill="#3a4045">• Recámara: 1x Humo (interior)</text>
+      <text x="560" y="102" font-size="6.8" fill="#3a4045">• Pasillo: 1x Combo Humo/CO</text>
+      <text x="560" y="116" font-size="6.8" fill="#3a4045">• Sala/Comedor: 1x Combo Humo/CO</text>
+      <text x="560" y="130" font-size="6.8" fill="#3a4045">• >= 10 pies de estufa de gas</text>
+      
+    <g transform="translate(639,200)">
+      <circle cx="0" cy="0" r="18" fill="#ffffff" stroke="#1f5f7a" stroke-width="1.3"/>
+      <polygon points="0,-14 4,-2 0,-5 -4,-2" fill="#1f5f7a"/>
+      <polygon points="0,14 4,2 0,5 -4,2" fill="#cfd4d0"/>
+      <line x1="-13" y1="0" x2="13" y2="0" stroke="#1f5f7a" stroke-width="0.9"/>
+      <text x="0" y="-21" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1f5f7a">N</text>
+      <text x="0" y="27" text-anchor="middle" font-size="7.5" font-weight="700" fill="#5d686d">S</text>
+      <text x="23" y="3" text-anchor="start" font-size="7.5" font-weight="700" fill="#5d686d">E</text>
+      <text x="-23" y="3" text-anchor="end" font-size="7.5" font-weight="700" fill="#5d686d">W</text>
+    </g>
+    </svg></div>
+  <div class="card" style="margin-top:5px;">
+    <h2>Mapa de 4 Cajas de Empalme en Ático, Reservas (#11, #12, #17–#20) y Alarmas Humo/CO</h2>
+    <ul class="steps">
+      <li><strong>#15 Calefactor F1 (20A · 12/2 · NEXT):</strong> Ubicado en (X=174", Y=258") sobre plataforma de servicio 30"×30" al Norte, accesible por pasillo OSB 24" de 15.8 pies (<=20 pies CMC §304.4). Interruptor desconectador local montado junto a F1.</li>
+      <li><strong>#16 Servicio Ático (15A · 14/2 · NEXT):</strong> Contacto GFCI 15A TR en LINE-only (terminales LOAD encintados) a <=25 pies de F1, apagador de luz del ático junto al hatch fuera de Puerta 4, y 2x luminarias LED cerradas sobre bloqueos 2×4 (>=1-1/2" bajo cubierta de techo plano).</li>
+      <li><strong>4 Cajas de Empalme en Ático y Humo/CO:</strong> Las 4 cajas (Baño, Recámara/Pasillo, Sala/Comedor, Luces Existentes) permiten futuras divisiones a las 6 reservas sin demoler muros. Alarmas de Humo/CO: unidades selladas de batería 10 años (cero cableado 14/3 en techo).</li>
+    </ul>
+  </div>
+  <div class="ftr"><span>1231 11th Ave Unidad 4 · Rev R9 Opción 2 Híbrido Reset en Muro · 29 Nov 2026 · Base HTML Editable</span><span>Sin precios · 0 espacios del subtablero para Panel Existente · Confirmar +t desde subpiso</span></div>
+</section>
+
+</body>
+</html>

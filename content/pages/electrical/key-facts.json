@@ -1,34 +1,34 @@
 [
   {
-    "kEn": "Panel",
-    "kEs": "Panel",
-    "vEn": "Eaton 20-space · Dining East face (X=147\")",
-    "vEs": "Eaton 20 espacios · Cara Este Comedor (X=147\")",
-    "kRu": "Щиток",
-    "vRu": "Eaton на 20 мест · восточная сторона в столовой (X=147\")"
+    "kEn": "Dining Subpanel",
+    "kEs": "Subtablero Comedor",
+    "kRu": "Щиток столовой",
+    "vEn": "Eaton BRP20L125G (20-space) · East face into Dining (X=147\", Y=213.75\")",
+    "vEs": "Eaton BRP20L125G (20 espacios) · Cara Este al Comedor (X=147\", Y=213.75\")",
+    "vRu": "Eaton BRP20L125G (20 мест) · Открывается в столовую (X=147\", Y=213.75\")"
   },
   {
-    "kEn": "Active circuits",
-    "kEs": "Circuitos activos",
-    "vEn": "15 active (#1–#10, #12–#16) + 5 open spares (#11, #17–#20)",
-    "vEs": "15 activos (#1–#10, #12–#16) + 5 reservas (#11, #17–#20)",
-    "kRu": "Рабочие линии",
-    "vRu": "15 активных (#1–#10, #12–#16) + 5 резервных (#11, #17–#20)"
+    "kEn": "Subpanel circuits",
+    "kEs": "Circuitos en subtablero",
+    "kRu": "Линии в щитке",
+    "vEn": "14 New (#1–#10, #13–#16) + 6 Open Spares (#11, #12, #17–#20)",
+    "vEs": "14 Nuevos (#1–#10, #13–#16) + 6 Reservas (#11, #12, #17–#20)",
+    "vRu": "14 новых (#1–#10, #13–#16) + 6 резервов (#11, #12, #17–#20)"
   },
   {
-    "kEn": "Working sheets",
-    "kEs": "Planos vigentes",
-    "vEn": "Rev R8 · Module 1 (Kitchen) & Module 2 (Whole Unit)",
-    "vEs": "Rev R8 · Módulo 1 (Cocina) y Módulo 2 (Toda la Unidad)",
-    "kRu": "Чертежи",
-    "vRu": "Rev R8 · Модуль 1 (Кухня) и Модуль 2 (Квартира)"
+    "kEn": "Master Sheets (Rev R9)",
+    "kEs": "Hojas Maestras (Rev R9)",
+    "kRu": "Мастер-листы (Ред. R9)",
+    "vEn": "E-01 to E-06 (6-Page EN/ES PDF) + Whole-Unit Interactive Plan",
+    "vEs": "E-01 a E-06 (PDF 6 páginas EN/ES) + Plano Interactivo General",
+    "vRu": "E-01–E-06 (6-стр. PDF EN/ES) + Интерактивный план квартиры"
   },
   {
     "kEn": "Active holds",
     "kEs": "Pausas activas",
-    "vEn": "Panel feeder/notch · South CL · #10 reused wire gauge",
-    "vEs": "Alimentador Panel · Eje Sur · Calibre cable reusado #10",
     "kRu": "Активные паузы",
-    "vRu": "Ввод щитка · Ось южного окна · Калибр кабеля #10"
+    "vEn": "Non-kitchen #10 ENT · Subpanel feeder/notch · Door 4 hatch & South CL",
+    "vEs": "ENT #10 fuera de cocina · Alimentador/muescas · Escotilla Puerta 4 y Eje Sur",
+    "vRu": "Гофра ENT #10 · Ввод/вырезы щитка · Люк Двери 4 и ось южного окна"
   }
 ]
