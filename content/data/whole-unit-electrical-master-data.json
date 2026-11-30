@@ -1,12 +1,12 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "module_id": "unit4-whole-unit-electrical-master",
   "project": "1231 11th Avenue Unit 4, San Francisco, CA",
   "bead_id": "unit4-oaw",
-  "revision": "2026-11-29-r9-option2-r2",
-  "revision_label": "Rev R9 (Option 2 Wall-Reset Hybrid · Master Seed r2)",
+  "revision": "2026-11-29-r9-option2-r3",
+  "revision_label": "Rev R9 (Option 2 Wall-Reset Hybrid · Master Seed r3)",
   "status": "PLANNING_AND_MOCKUP_ONLY_HOLDS_ACTIVE",
-  "updated_at": "2026-11-29T18:45:00-08:00",
+  "updated_at": "2026-11-29T18:52:00-08:00",
   "author": "@ag-unit-4-specialists (antigravity:conv:83beabda)",
   "privacy_and_policy": {
     "zero_prices_enforced": true,
@@ -19,11 +19,15 @@
     "official_electrical_plan_r9_gdoc": "https://docs.google.com/document/d/176us6L2O7Pr82kI_zuXNnYetME4RIPl_kJyCFNuNLVs/edit",
     "magicplan_master": "https://cloud.magicplan.app/plan/abb2d2c6-aa1c-4a88-a57e-1260847b6410",
     "electrical_spec": "electrical/SPEC.md",
+    "electrical_checklist": "electrical/CHECKLIST.md",
     "kitchen_spec": "kitchen/SPEC.md",
     "bathroom_spec": "bathroom/SPEC.md",
     "laundry_spec": "laundry/SPEC.md",
     "attic_spec": "attic/SPEC.md",
     "hvac_spec": "hvac/SPEC.md",
+    "bedroom_spec": "bedroom/SPEC.md",
+    "hallway_spec": "hallway/SPEC.md",
+    "living_dining_spec": "living-dining/SPEC.md",
     "status_now": "STATUS-NOW.md",
     "kitchen_electrical_seed": "kitchen/kitchen-electrical-plan-data.json",
     "room_seeds": {
@@ -50,10 +54,10 @@
       "roof_type": "flat_roof_zero_penetrations"
     },
     "compass_convention": {
-      "up": "North (Exterior Common Stair Landing / Bath / Laundry / Bedroom)",
-      "down": "South (Kitchen Sink Wall / Dining & Living South Wall)",
-      "right": "East (11th Ave Bay Windows — Bedroom & Living)",
-      "left": "West (Kitchen Range Wall / Rear Yard)",
+      "up": "North (Exterior Common Stair Landing / Bath / Laundry / Bedroom Headboard Wall A)",
+      "down": "South (Kitchen Sink Wall / Dining & Living South Wall / Bedroom Wall C)",
+      "right": "East (11th Ave Bay Windows — Bedroom Wall B & Living)",
+      "left": "West (Kitchen Range Wall / Rear Yard / Bedroom Wall D Closet)",
       "localized": {
         "en": {
           "N": "N",
@@ -113,9 +117,9 @@
       "ru": "Вариант 2 Гибрид (УЗО в стене) · Старый свет и розетки на существующем щите (0 мест) · Датчики дыма/CO на 10 лет"
     },
     "legend": {
-      "en": "● Solid = New Subpanel Circuit (#1–#10, #13–#16) · ◌ Dashed = Reused on Existing Panel (0 subpanel spaces)",
-      "es": "● Sólido = Circuito Nuevo en Tablero (#1–#10, #13–#16) · ◌ Punteado = Reusado en Tablero Existente (0 espacios)",
-      "ru": "● Сплошной = Новая линия щита (#1–#10, #13–#16) · ◌ Пунктир = На существующем щите (0 мест)"
+      "en": "● Solid = New Subpanel Circuit (#1–#10, #13–#16) · ◌ Dashed = Reused on Existing Panel (0 subpanel spaces) · ◇ Diamond = Low-Voltage Pre-Wire",
+      "es": "● Sólido = Circuito Nuevo en Tablero (#1–#10, #13–#16) · ◌ Punteado = Reusado en Tablero Existente (0 espacios) · ◇ Rombo = Cableado Bajo Voltaje",
+      "ru": "● Сплошной = Новая линия щита (#1–#10, #13–#16) · ◌ Пунктир = На существующем щите (0 мест) · ◇ Ромб = Слаботочка"
     },
     "clean_room_name_only_svg_rule": "Tab 1 & Sheet E-01 room polygons MUST render clean localized room names ONLY (zero circuit numbers, door sizes, or wire gauges inside room shapes; outside-Door-4 hatch labeled HATCH, never D4 or D04)."
   },
@@ -139,7 +143,8 @@
           14,
           15,
           16,
-          0
+          0,
+          -1
         ],
         "label": {
           "en": "All Circuits",
@@ -193,12 +198,13 @@
         "id": "COMMON_NEW",
         "color_hex": "#7c3aed",
         "circuits": [
-          10
+          10,
+          -1
         ],
         "label": {
-          "en": "New Room Outlets (#10 HOLD)",
-          "es": "Contactos Nuevos (#10 PAUSA)",
-          "ru": "Новые розетки (#10 ПАУЗА)"
+          "en": "New Room Outlets & LV (#10 HOLD)",
+          "es": "Contactos Nuevos y LV (#10 PAUSA)",
+          "ru": "Новые розетки и слаботочка (#10 ПАУЗА)"
         }
       },
       {
@@ -252,6 +258,11 @@
       "kitchen_counter_height_aff_in": {
         "default": 44.0,
         "alt": 41.0
+      },
+      "common_room_outlet_height_aff_in": {
+        "default": 18.0,
+        "alt": 11.5,
+        "open_question_note": "living-dining/SPEC.md L23 & electrical/SPEC.md L55: 18\" vertical inside lower picture-frame panels (13.5\"–31\"/37\") vs. 11.5\" horizontal in 4\" stile band above 9.5\" baseboard."
       },
       "show_hold_zones": {
         "default": true
@@ -440,8 +451,10 @@
         "es": "RECÁMARA",
         "ru": "СПАЛЬНЯ"
       },
-      "dimensions_label": "155-3/4\" × 142-3/16\" incl. East Bay (140.15 sq ft) + NW Temp Closet 22-5/8\"×82-5/16\"",
+      "dimensions_label": "Wall A North 122-1/8\" · Wall C South 120-5/8\" · East Bay (155-3/4\" × 142-3/16\") + NW Temp Closet 22-5/8\"×82-5/16\"",
       "interior_dimensions_in": {
+        "wall_a_north": 122.125,
+        "wall_c_south": 120.625,
         "width_with_bay": 155.75,
         "depth": 142.1875,
         "nw_closet_width": 22.625,
@@ -455,7 +468,7 @@
           0.0
         ],
         [
-          437.5,
+          437.525,
           0.0
         ],
         [
@@ -467,7 +480,7 @@
           96.0
         ],
         [
-          437.5,
+          437.525,
           136.0
         ],
         [
@@ -632,14 +645,20 @@
         "width": 14.31,
         "depth": 3.88
       },
-      "cover_aff_band_in": [
+      "recommended_can_center_aff_in": 65.0,
+      "cover_aff_band_at_65_in": [
         54.0,
         76.0
       ],
+      "top_breaker_handle_aff_at_65_in": 72.5,
+      "max_code_breaker_handle_aff_in": 79.0,
+      "height_reconciliation_warning": "living-dining/SPEC.md L8 & electrical/SPEC.md L19 mention a 70\" AFF target vs. F-02 65\" AFF target: mounting can center at 65\" AFF (cover 54\"–76\") keeps the 21\" can (54.5\"–75.5\") strictly inside Kitchen 53\"–77\" no-screw band AND keeps highest breaker handle (~72.5\" AFF + t) well below 2025 CEC 240.24(A) 79\" (6 ft 7 in.) max. Centering at 70\" AFF (59.5\"–80.5\" can) would overrun the 77\" Kitchen no-screw band by 3.5\" and risk exceeding 79\" handle height!",
       "x_in": 147.0,
       "y_in": 213.75,
       "opens_into": "Dining Room (East face of shared Kitchen East / Dining West wall)",
       "dining_cl_from_window_casing_in": 23.875,
+      "dining_station_north_of_sw_in": 84.0,
+      "dining_station_south_of_nw_in": 71.75,
       "kitchen_backside_station_north_of_se_in": 20.25,
       "kitchen_no_screw_band_north_of_se_in": [
         13.0,
@@ -673,14 +692,52 @@
       },
       "measure_boundary": "clear_between_casings",
       "guard_strip_radius_in": 72.0,
-      "lid_spec": "Uninsulated 3/4 in plywood lid (25-1/4\" × 37-1/4\") + continuous foam air-seal gasket (unconditioned common landing)",
-      "provenance": "owner-locked (hold cut until rescheduled NEXT visit & field markout)"
+      "unconditioned_landing_ruling_2026_11_23": "Tisa Nov 23 ruling (attic/SPEC.md §2): uninsulated 3/4 in plywood lid (25-1/4\" × 37-1/4\") + 1/2\"×1/8\" closed-cell foam gasket + 3/8\" frame backer rod/sealant; ZERO lid thermal batts, ZERO wire loops, ZERO perimeter insulation dam; retain existing common landing light untouched.",
+      "provenance": "owner-locked (hold cut until rescheduled NEXT visit, fire-rating check & bay width B markout)"
+    },
+    "bedroom_nw_temp_closet": {
+      "id": "NW-TEMP-CLOSET",
+      "label_on_plan": "TEMP ATTIC ACCESS",
+      "points_in": [
+        [
+          315.4,
+          0.0
+        ],
+        [
+          338.025,
+          0.0
+        ],
+        [
+          338.025,
+          82.3125
+        ],
+        [
+          315.4,
+          82.3125
+        ]
+      ],
+      "width_in": 22.625,
+      "depth_in": 82.3125,
+      "three_closure_prerequisites": [
+        "(1) Low-voltage closet light-switch cable (BED-CL-LV) coiled on left wall & routed up into attic",
+        "(2) Permanent 24\"×36\" Door-4 landing hatch completed",
+        "(3) Furnace 33.25\"×14.19\"×29\" passage coordinated with NEXT + roof leak dry-check verified"
+      ],
+      "todoist_ids": [
+        "6j3j3pXFrFWhH2w7",
+        "6j3Rf89g8M6hPPx7"
+      ]
     },
     "attic_furnace_f1": {
       "id": "F1",
       "label_on_plan": "F1 FURNACE",
       "x_in": 174.0,
       "y_in": 258.0,
+      "envelope_in": {
+        "height": 33.25,
+        "width": 14.19,
+        "depth": 29.0
+      },
       "platform_in": {
         "width": 30.0,
         "depth": 30.0,
@@ -689,6 +746,7 @@
         "side": "North of F1"
       },
       "walkway_width_in": 24.0,
+      "walkway_clear_head_width_in": 30.0,
       "walkway_length_ft": 15.8,
       "max_code_walkway_ft": 20.0,
       "walkway_centerline_points_in": [
@@ -730,9 +788,9 @@
         "h": 14.5
       },
       "rule": {
-        "en": "NO SCREWS / NO BOXES / NO BACK ENTRY — Dining Subpanel D04 can sits 1/8\"–5/8\" behind 1/2\" kitchen drywall. Hold D04 side-entry notches & final closure and reconcile 80A/#4 vs. 100A feeder with NEXT HVAC.",
-        "es": "PROHIBIDO TORNILLOS / CAJAS / ENTRADA TRASERA — El tablero D04 está a 1/8\"–5/8\" detrás del panel de 1/2\". Mantener en pausa muescas laterales, cierre final y conciliación de alimentador 80A/#4 vs. 100A con NEXT HVAC.",
-        "ru": "ЗАПРЕЩЕНЫ САМОРЕЗЫ / КОРОБКИ / ЗАДНИЙ ВВОД — корпус щита D04 в 1/8\"–5/8\" за гипсокартоном 1/2\". Пауза на боковые вырезы, зашивку D04 и сверку ввода 80А/#4 против 100А с NEXT HVAC."
+        "en": "NO SCREWS / NO BOXES / NO BACK ENTRY — Dining Subpanel D04 can sits 1/8\"–5/8\" behind 1/2\" kitchen drywall (mount can at 65\" AFF center / 54\"–76\" cover so it stays inside 53\"–77\" & <=79\" CEC 240.24(A) max handle height). Hold side-entry notches, final closure, and 80A/#4 vs. 100A feeder check with NEXT.",
+        "es": "PROHIBIDO TORNILLOS / CAJAS / ENTRADA TRASERA — El tablero D04 queda a 1/8\"–5/8\" detrás del panel de 1/2\" (centrar a 65\" AFF / tapa 54\"–76\" dentro de 53\"–77\" y <=79\" CEC 240.24(A)). Pausa en muescas laterales, cierre y alimentador 80A/#4 vs. 100A con NEXT.",
+        "ru": "ЗАПРЕЩЕНЫ САМОРЕЗЫ / КОРОБКИ / ЗАДНИЙ ВВОД — корпус D04 в 1/8\"–5/8\" за ГКЛ 1/2\" (центр щита 65\" AFF / крышка 54\"–76\" внутри зоны 53\"–77\" и <=79\" CEC 240.24(A)). Пауза на боковые вырезы, зашивку и сверку ввода 80А/#4 против 100А."
       }
     },
     {
@@ -758,9 +816,9 @@
         "B5"
       ],
       "rule": {
-        "en": "NON-KITCHEN EMPTY-ENT HOLD: Install approved boxes + empty ENT (smurf tube) into closed walls ONLY — NO wire pulls on any new #10 drop (D2, D3, L2, L5, H1, B1–B5) before inspection/owner release.",
-        "es": "PAUSA ENT VACÍO (FUERA DE COCINA): Instalar solo cajas aprobadas y tubo ENT vacío en muros cerrados — NO jalar cable en ninguna bajada nueva #10 (D2, D3, L2, L5, H1, B1–B5) antes de inspección/liberación.",
-        "ru": "ПАУЗА НА ПРОТЯЖКУ (ВНЕ КУХНИ): в закрытых стенах только коробки и пустая гофра ENT — НЕ протягивать кабель ни на одну новую линию #10 (D2, D3, L2, L5, H1, B1–B5) до инспекции/разрешения."
+        "en": "NON-KITCHEN EMPTY-ENT HOLD: Install approved boxes + empty ENT (smurf tube) into closed walls ONLY — NO wire pulls on any new #10 drop (D2, D3, L2, L5, H1, B1–B5) before inspection/owner release & Living/Dining 18\" vs. 11-1/2\" height confirmation.",
+        "es": "PAUSA ENT VACÍO (FUERA DE COCINA): Instalar solo cajas aprobadas y tubo ENT vacío en muros cerrados — NO jalar cable en ninguna bajada nueva #10 (D2, D3, L2, L5, H1, B1–B5) antes de inspección/liberación y confirmar altura 18\" vs. 11-1/2\".",
+        "ru": "ПАУЗА НА ПРОТЯЖКУ (ВНЕ КУХНИ): в закрытых стенах только коробки и пустая гофра ENT — НЕ протягивать кабель на новые линии #10 (D2, D3, L2, L5, H1, B1–B5) до инспекции и утверждения высоты 18\" или 11-1/2\"."
       }
     },
     {
@@ -796,16 +854,20 @@
         "h": 36.0
       },
       "rule": {
-        "en": "NO BOXES IN ~33\" POCKET-DOOR CAVITIES (D6 / L6 HOLD) & NO D5 OUTLET ON D04 PANEL WALL.",
-        "es": "SIN CAJAS EN HUECOS DE PUERTAS CORREDIZAS (~33\", PAUSA D6/L6) Y SIN CONTACTO D5 EN MURO DEL TABLERO D04.",
-        "ru": "БЕЗ КОРОБОК В КАССЕТАХ РАЗДВИЖНЫХ ДВЕРЕЙ (~33\", ПАУЗА D6/L6) И БЕЗ РОЗЕТКИ D5 НА СТЕНЕ ЩИТА D04."
+        "en": "NO BOXES OR SCREWS IN ~33\" POCKET-DOOR CAVITIES (D6 / L6 HOLD) & NO D5 OUTLET ON D04 PANEL WALL.",
+        "es": "SIN CAJAS NI TORNILLOS EN HUECOS DE PUERTAS CORREDIZAS (~33\", PAUSA D6/L6) Y SIN CONTACTO D5 EN MURO DEL TABLERO D04.",
+        "ru": "БЕЗ КОРОБОК И САМОРЕЗОВ В КАССЕТАХ РАЗДВИЖНЫХ ДВЕРЕЙ (~33\", ПАУЗА D6/L6) И БЕЗ РОЗЕТКИ D5 НА СТЕНЕ ЩИТА D04."
       }
     },
     {
-      "id": "HOLD-DOOR4-HATCH-CUT",
+      "id": "HOLD-DOOR4-HATCH-AND-TEMP-CLOSET",
       "severity": "HARD_STOP",
       "todoist_id": "6j3RvWmJ329qPCc7",
       "room": "stair_landing",
+      "devices_covered": [
+        "BED-CL-LV",
+        "ASW"
+      ],
       "unit_rect_in": {
         "x": 100.0,
         "y": 56.0,
@@ -813,18 +875,18 @@
         "h": 36.0
       },
       "rule": {
-        "en": "DO NOT CUT Door 4 landing hatch (24\"×36\" clear) or purchase hatch wood until rescheduled NEXT planning visit, landing fire-rating check, and joist-bay field markout are photographed. Keep NW Bedroom Closet ceiling OPEN for LV switch wire & furnace passage.",
-        "es": "NO CORTAR escotilla en descanso Puerta 4 (24\"×36\" libre) hasta la visita reprogramada de NEXT y marcaje de vigas con foto. Mantener abierto el techo del clóset NO de la recámara para cable LV y paso del calefactor.",
-        "ru": "НЕ РЕЗАТЬ люк на площадке у Двери 4 (24\"×36\" в свету) до перенесённого визита NEXT и фото-разметки балок. Потолок СЗ шкафа спальни держать открытым для слаботочки и прохода печи."
+        "en": "DO NOT CUT Door 4 landing hatch (24\"×36\" clear) until rescheduled NEXT planning visit, landing fire-rating check, roof-leak dry check, and bay-width B markout. DO NOT CLOSE NW Bedroom Closet ceiling until BED-CL-LV low-voltage switch wire is coiled into attic AND permanent Door-4 hatch + furnace passage are complete.",
+        "es": "NO CORTAR escotilla en descanso Puerta 4 (24\"×36\" libre) hasta visita NEXT, revisión contra incendio, techo seco y ancho de viga B. NO CERRAR techo del clóset NO de recámara hasta subir cable LV (BED-CL-LV) al ático y completar escotilla permanente y paso del calefactor.",
+        "ru": "НЕ РЕЗАТЬ люк у Двери 4 (24\"×36\" в свету) до визита NEXT, проверки огнестойкости, сухой кровли и замера шага балок B. НЕ ЗАШИВАТЬ потолок СЗ шкафа спальни до вывода слаботочки (BED-CL-LV) на чердак и готовности постоянного люка."
       }
     },
     {
       "id": "GATE-PHOTO-BEFORE-CLOSEIN",
       "severity": "MANDATORY_GATE",
       "rule": {
-        "en": "PRE-CLOSE-IN @verification-photo GATE: Capture clear tape-in-frame photos of every open rough-in box, bore band, nail plate, J-box, and panel entry before drywall or tile concealment.",
-        "es": "PUERTA @verification-photo ANTES DE CERRAR: Tomar fotos con cinta métrica visible de cada caja, perforación, placa protectora y caja de paso antes de cerrar con panel o azulejo.",
-        "ru": "ФОТО-ГЕЙТ @verification-photo ДО ЗАШИВКИ: чёткие фото с рулеткой в кадре каждой коробки, проходки, защитной пластины и распаечной коробки до зашивки гипсокартоном/плиткой."
+        "en": "PRE-CLOSE-IN @verification-photo GATE: Capture clear tape-in-frame photos of every open rough-in box, bore band, nail plate, J-box, LV coil, and panel entry before drywall or tile concealment.",
+        "es": "PUERTA @verification-photo ANTES DE CERRAR: Tomar fotos con cinta métrica visible de cada caja, perforación, placa protectora, cable LV y caja de paso antes de cerrar con panel o azulejo.",
+        "ru": "ФОТО-ГЕЙТ @verification-photo ДО ЗАШИВКИ: чёткие фото с рулеткой в кадре каждой коробки, проходки, защитной пластины, слаботочки и распаечной коробки до зашивки."
       }
     }
   ],
@@ -845,7 +907,7 @@
       "eaton_pon_alt_sku": "BRP120AF",
       "gfci_location": "Wall Slim TR GFCI at East 1 (LINE/LOAD protects East 2)",
       "double_gfci_free": true,
-      "code_ref": "2025 CEC 210.11(C)(1), 210.8(A)(6), 210.12(B)",
+      "code_ref": "2025 CEC 210.11(C)(1), 210.8(A)(6), 210.12(B), Table 210.21(B)(3)",
       "name": {
         "en": "Kitchen East Counter",
         "es": "Cubierta Este Cocina",
@@ -855,8 +917,9 @@
         "E1",
         "E2"
       ],
-      "route_kind": "in_wall",
-      "homerun_route": "D04 -> East 50\" bore band (below 53\" D04 no-screw zone) -> E1 (10\" N) -> E2 (45\" N)",
+      "route_kind": "in_wall_bore_band",
+      "bore_band_aff_in": 50.0,
+      "homerun_route": "D04 -> East 50\" bore band (below 53\" D04 no-screw zone) -> E1 (10\" N, LINE) -> E2 (45\" N, LOAD)",
       "homerun_points_in": [
         [
           147.0,
@@ -888,7 +951,7 @@
       "eaton_pon_alt_sku": "BRP120AF",
       "gfci_location": "Wall Slim TR GFCI at South 1 (LINE/LOAD protects South 2)",
       "double_gfci_free": true,
-      "code_ref": "2025 CEC 210.11(C)(1), 210.8(A)(6), 210.12(B)",
+      "code_ref": "2025 CEC 210.11(C)(1), 210.8(A)(6), 210.12(B), Table 210.21(B)(3)",
       "name": {
         "en": "Kitchen South Counter",
         "es": "Cubierta Sur Cocina",
@@ -898,8 +961,9 @@
         "S1",
         "S2"
       ],
-      "route_kind": "in_wall",
-      "homerun_route": "D04 -> SE corner in-wall 30\" bore band (behind base cabinets) -> S1 (24\" W) -> S2 (62\" W* HOLD verify 87\"/90\" CL)",
+      "route_kind": "in_wall_bore_band",
+      "bore_band_aff_in": 30.0,
+      "homerun_route": "D04 -> SE corner in-wall 30\" bore band (behind base cabinets) -> riser to S1 (24\" W, LINE) -> riser to S2 (62\" W* HOLD verify 87\"/90\" CL, LOAD)",
       "homerun_points_in": [
         [
           147.0,
@@ -935,7 +999,7 @@
       "eaton_pon_alt_sku": "BRP120AF",
       "gfci_location": "Wall Slim TR GFCI at West 1 (LINE/LOAD protects West 2)",
       "double_gfci_free": true,
-      "code_ref": "2025 CEC 210.11(C)(1), 210.8(A)(6), 210.12(B)",
+      "code_ref": "2025 CEC 210.11(C)(1), 210.8(A)(6), 210.12(B), Table 210.21(B)(3)",
       "name": {
         "en": "Kitchen West Counter",
         "es": "Cubierta Oeste Cocina",
@@ -945,9 +1009,10 @@
         "W1",
         "W2"
       ],
-      "route_kind": "attic_via_jb",
+      "route_kind": "attic_jb_then_in_wall",
       "jbox_id": "JB-KIT",
-      "homerun_route": "D04 up to Attic -> JB-KIT (84\", 152\") -> drop down West X=31.5\" wall -> W1 (9\" N, ~1\" tile ring) -> W2 (57\" N, ~1\" tile ring)",
+      "bore_band_aff_in": 50.0,
+      "homerun_route": "D04 up to Attic -> JB-KIT (84\", 152\") -> drop down West X=31.5\" wall to W1 (9\" N, LINE, ~1\" tile ring) -> 50\" bore band -> W2 (57\" N, LOAD, ~1\" tile ring)",
       "homerun_points_in": [
         [
           147.0,
@@ -992,7 +1057,8 @@
       "devices": [
         "REF-1"
       ],
-      "route_kind": "in_wall",
+      "route_kind": "in_wall_bore_band",
+      "bore_band_aff_in": 52.5,
       "homerun_route": "D04 -> East wall 52.5\" bore band (strictly below 53\" D04 no-screw zone) -> drop to REF-1 (68\" N, 15\" AFF)",
       "homerun_points_in": [
         [
@@ -1030,7 +1096,8 @@
       "devices": [
         "DW-L"
       ],
-      "route_kind": "in_wall",
+      "route_kind": "in_wall_bore_band",
+      "bore_band_aff_in": 24.0,
       "homerun_route": "D04 -> SE corner in-wall 24\" bore band -> Under-Sink 2-Gang LEFT yoke (76\" W* HOLD, 14\" AFF)",
       "homerun_points_in": [
         [
@@ -1063,18 +1130,19 @@
       "eaton_pon_alt_sku": "BRP115AF",
       "gfci_location": "Under-Sink deep 2-Gang RIGHT yoke: 15A (5-15R) Slim TR GFCI LINE-only (separate neutral from #5)",
       "double_gfci_free": true,
-      "code_ref": "2025 CEC 210.21(B)(3) (15A 5-15R required on 15A circuit — never 5-20R), 210.8(A)(7)",
+      "code_ref": "2025 CEC 210.21(B)(3) (15A 5-15R required on 15A circuit — never 5-20R), 210.8(A)(7); pneumatic air tube to deck button (zero 120V at sink deck)",
       "name": {
-        "en": "Garbage Disposal (+ Sink-Deck Air Button)",
-        "es": "Triturador (+ Botón de Aire en Cubierta)",
+        "en": "Garbage Disposal (+ Pneumatic Sink-Deck Air Button)",
+        "es": "Triturador (+ Botón Neumático en Cubierta)",
         "ru": "Измельчитель (+ пневмокнопка на мойке)"
       },
       "devices": [
         "GD-R",
         "GD-AIR"
       ],
-      "route_kind": "in_wall",
-      "homerun_route": "D04 -> SE corner in-wall 26\" bore band -> Under-Sink 2-Gang RIGHT yoke (76\" W* HOLD, 14\" AFF) + Air Button (90\" W*, 36\" deck)",
+      "route_kind": "in_wall_bore_band",
+      "bore_band_aff_in": 26.0,
+      "homerun_route": "D04 -> SE corner in-wall 26\" bore band -> Under-Sink 2-Gang RIGHT yoke (76\" W* HOLD, 14\" AFF) + clear pneumatic air tube to deck button (90\" W*, 36\" deck)",
       "homerun_points_in": [
         [
           147.0,
@@ -1107,7 +1175,7 @@
       "eaton_c10_alt_sku": "BRN115AFCS",
       "gfci_location": "Subpanel Dual-Function breaker (reset at D04 — behind Viking 30\" gas range)",
       "double_gfci_free": true,
-      "code_ref": "2025 CEC 210.8(A)(6), 210.12(B); verify Viking VGCC5304BSS manual p. 4 GFCI note with C-10",
+      "code_ref": "2025 CEC 210.8(A)(6), 210.12(B); verify Viking VGCC5304BSS manual p. 4 igniter GFCI note with C-10",
       "name": {
         "en": "Gas Range (Viking VGCC5304BSS)",
         "es": "Estufa de Gas (Viking VGCC5304BSS)",
@@ -1247,7 +1315,7 @@
       "eaton_pon_alt_sku": "BRP120AF",
       "gfci_location": "None required (dry common rooms)",
       "double_gfci_free": true,
-      "code_ref": "2025 CEC 210.12(B), Table 210.21(B)(3) (15A TR duplexes on 20A multi-outlet circuit); EMPTY ENT HOLD 6hvRcQ7Gmh3fG5m7",
+      "code_ref": "Rev R9 unpermitted interior scope combines new drops on #10 (EMPTY ENT HOLD 6hvRcQ7Gmh3fG5m7). CODE ADVISORY (2025 CEC 210.52(B)(1)–(2)): Under full CEC inspection, Dining outlets (D2, D3) must sit on a 20A Small-Appliance Branch Circuit with NO Living/Hall/Bedroom outlets — home-run D2/D3 as a separate labeled leg in JB-COMMON so it splits cleanly onto Spare #17 with zero wall demo; Bedroom B1–B5 leg splits onto Spare #11.",
       "name": {
         "en": "New Common-Room Outlets ONLY (D2, D3, L2, L5, H1, B1–B5)",
         "es": "Contactos Nuevos Comunes SOLAMENTE (D2, D3, L2, L5, H1, B1–B5)",
@@ -1267,7 +1335,7 @@
       ],
       "route_kind": "attic_via_jb",
       "jbox_id": "JB-COMMON",
-      "homerun_route": "D04 up to Attic -> JB-COMMON (310\", 128\", split-ready for Spare #11) -> empty ENT drops into closed walls (HOLD wire pulls until inspection/release)",
+      "homerun_route": "D04 up to Attic -> JB-COMMON (310\", 128\", labeled sub-legs split-ready for Spare #17 Dining SABC & Spare #11 Bedroom) -> empty ENT drops into closed walls (HOLD wire pulls until inspection/release)",
       "homerun_points_in": [
         [
           147.0,
@@ -1288,14 +1356,14 @@
       "color_hex": "#94a3b8",
       "amps": 0,
       "poles": 1,
-      "cable": "None (split-ready from JB-COMMON Attic J-Box)",
+      "cable": "None (B1–B5 leg split-ready at JB-COMMON)",
       "cable_type": "none",
       "breaker_type": "Open Spare Space",
       "eaton_breaker_sku": "Blank",
       "name": {
-        "en": "Open Spare (Future Bedroom / Room Split)",
-        "es": "Reserva Libre (División Futura Recámara)",
-        "ru": "Резерв (будущее разделение спальни)"
+        "en": "Open Spare (Future Bedroom B1–B5 Split)",
+        "es": "Reserva Libre (División Futura Recámara B1–B5)",
+        "ru": "Резерв (будущее выделение спальни B1–B5)"
       },
       "devices": []
     },
@@ -1349,9 +1417,9 @@
         "BVL-R",
         "BFAN"
       ],
-      "route_kind": "attic_via_jb",
+      "route_kind": "attic_bath_switched",
       "jbox_id": "JB-BATH",
-      "homerun_route": "D04 up to Attic -> JB-BATH (243\", 44\") -> separate LINE-only legs to V1 (48\" AFF West) & T1 (12\"–13\" AFF East, pre-tile split-ready for Spare #19) + South solid-jamb BSW (48\" AFF) -> lights/fan",
+      "homerun_route": "D04 up to Attic -> JB-BATH (243\", 44\") -> separate LINE-only legs to V1 (48\" AFF West) & T1 (12\"–13\" AFF East, pre-tile split-ready for Spare #19) + South solid-jamb BSW (48\" AFF) -> switched BCL, BVL-L/R & BFAN",
       "homerun_points_in": [
         [
           147.0,
@@ -1379,7 +1447,7 @@
       "eaton_pon_alt_sku": "BRP120DF",
       "gfci_location": "Subpanel Dual-Function breaker (reset at D04 — behind LG WKG101HVA WashTower)",
       "double_gfci_free": true,
-      "code_ref": "2025 CEC 210.11(C)(2), 210.8(A)(10), 210.12(B), Table 210.21(B)(3) (15A/20A TR duplex serving both 120V plugs of LG WKG101HVA)",
+      "code_ref": "2025 CEC 210.11(C)(2), 210.8(A)(10), 210.12(B), Table 210.21(B)(3) (duplex serving both 120V plugs of LG WKG101HVA)",
       "name": {
         "en": "Laundry Closet (LG WKG101HVA Gas WashTower)",
         "es": "Lavandería (Torre de Gas LG WKG101HVA)",
@@ -1421,7 +1489,7 @@
       "eaton_breaker_sku": "NEXT_HVAC_SUPPLIED",
       "gfci_location": "None (dedicated HVAC equipment)",
       "double_gfci_free": true,
-      "code_ref": "2025 CEC 422.12 (individual branch circuit for central heating equipment), 422.31 local disconnect",
+      "code_ref": "2025 CEC 422.12 (individual branch circuit for central heating equipment), 422.31 local disconnect in sight of F1",
       "name": {
         "en": "Attic Furnace F1 + Local Disconnect (NEXT HVAC)",
         "es": "Calefactor Ático F1 + Desconectador (NEXT HVAC)",
@@ -1454,11 +1522,11 @@
       "poles": 1,
       "cable": "14/2 Cu NM-B (White)",
       "cable_type": "14/2",
-      "breaker_type": "15A AFCI or Standard + LINE-Only 15A TR GFCI (NEXT HVAC Scope)",
+      "breaker_type": "15A AFCI or Standard + LINE-Only 15A TR GFCI (NEXT HVAC Scope — confirm termination split w/ John on 6hvjQJgpw2W5VcQf)",
       "eaton_breaker_sku": "NEXT_HVAC_SUPPLIED",
-      "gfci_location": "Attic LINE-only 15A TR GFCI <=25 ft from F1 (LOAD terminals taped off; lights stay ON if GFCI trips)",
+      "gfci_location": "Attic LINE-only 15A TR GFCI <=25 ft from F1 (wired independent of F1-DISC; LOAD taped off so lights stay ON if GFCI trips)",
       "double_gfci_free": true,
-      "code_ref": "2025 CEC 210.63 (service receptacle <=25 ft), 210.70(A)(3) (switched attic light at entry); optional Laundry closet light if newly added",
+      "code_ref": "2025 CEC 210.63 (service outlet <=25 ft on line side independent of F1 disconnect), 210.8(E), 210.70(A)(3) & CMC 304.4.4 (switched light at hatch; keep common landing light separate)",
       "name": {
         "en": "Attic Service GFCI & Utility Lights (NEXT HVAC)",
         "es": "Servicio GFCI y Luces de Ático (NEXT HVAC)",
@@ -1471,7 +1539,7 @@
         "ALED-2"
       ],
       "route_kind": "attic_direct",
-      "homerun_route": "D04 up to Attic -> AREC (<=25 ft of F1, LINE-only) + Hatch Switch outside Door 4 (138\", 74\") + 2× enclosed rafter LEDs (>=1-1/2\" below flat roof deck)",
+      "homerun_route": "D04 up to Attic -> AREC (4.0 ft <= 25 ft of F1, LINE-only independent of F1-DISC) + Hatch Switch outside Door 4 (138\", 74\"; retain landing light untouched) + 2× enclosed rafter LEDs (>=1-1/2\" below flat roof deck)",
       "homerun_points_in": [
         [
           147.0,
@@ -1496,14 +1564,14 @@
       "color_hex": "#94a3b8",
       "amps": 0,
       "poles": 1,
-      "cable": "None",
+      "cable": "None (D2–D3 Dining SABC leg split-ready at JB-COMMON per CEC 210.52(B))",
       "cable_type": "none",
       "breaker_type": "Open Spare Space",
       "eaton_breaker_sku": "Blank",
       "name": {
-        "en": "Open Spare (Future Living/Dining Split)",
-        "es": "Reserva Libre (División Sala/Comedor)",
-        "ru": "Резерв (Гостиная/Столовая)"
+        "en": "Open Spare (Future Dining 20A SABC Split per CEC 210.52(B))",
+        "es": "Reserva Libre (División Comedor 20A SABC según CEC 210.52(B))",
+        "ru": "Резерв (выделенная линия Столовой 20А по CEC 210.52(B))"
       },
       "devices": []
     },
@@ -1521,9 +1589,9 @@
       "breaker_type": "Open Spare Space",
       "eaton_breaker_sku": "Blank",
       "name": {
-        "en": "Open Spare (Future Bedroom Split)",
-        "es": "Reserva Libre (División Recámara)",
-        "ru": "Резерв (Спальня)"
+        "en": "Open Spare (Future Living Room Split)",
+        "es": "Reserva Libre (División Sala)",
+        "ru": "Резерв (Гостиная)"
       },
       "devices": []
     },
@@ -1656,9 +1724,9 @@
     {
       "sheet": "E-03",
       "title": {
-        "en": "Dining (D04 Front Wall), Living, Hallway & Bedroom (#10 New Drops + Existing Panel Reused + Holds)",
-        "es": "Comedor (Muro D04), Sala, Pasillo y Recámara (#10 Nuevos + Tablero Existente + Pausas)",
-        "ru": "Столовая (стена D04), Гостиная, Коридор и Спальня (#10 новые + старый щит)"
+        "en": "Dining (D04 Front Wall), Living, Hallway & Bedroom (#10 New Drops + LV Pre-Wire + Existing Panel Reused)",
+        "es": "Comedor (Muro D04), Sala, Pasillo y Recámara (#10 Nuevos + Cable LV + Tablero Existente)",
+        "ru": "Столовая (стена D04), Гостиная, Коридор и Спальня (#10 новые + слаботочка + старый щит)"
       }
     },
     {
@@ -2104,12 +2172,13 @@
           "aff_in": 36.0,
           "x_in": 57.0,
           "y_in": 234.0,
+          "control_medium": "pneumatic_air_tube_zero_line_voltage_at_deck",
           "hold": "HOLD verify 87\"/90\" window CL",
           "provenance": "plan-derived",
           "label": {
-            "en": "Sink-Deck Air-Switch Button (Disposal #6)",
-            "es": "Botón de Aire en Cubierta (Triturador #6)",
-            "ru": "Пневмокнопка на мойке (Измельчитель #6)"
+            "en": "Sink-Deck Pneumatic Air Button (clear air tube to #6 module; zero 120V at deck)",
+            "es": "Botón Neumático en Cubierta (tubo de aire a #6; cero 120V en cubierta)",
+            "ru": "Пневмокнопка на мойке (воздушная трубка к #6; без 120В на столешнице)"
           }
         },
         {
@@ -2276,14 +2345,45 @@
     },
     "dining_living": {
       "sheet": "E-03",
+      "moulding_and_outlet_height_bands_aff_in": {
+        "original_baseboard_top_in": 9.5,
+        "original_picture_rail_in": 103.0,
+        "option_a_no_chair_rail": {
+          "lowers": [
+            13.5,
+            37.0
+          ],
+          "uppers": [
+            41.0,
+            99.0
+          ]
+        },
+        "option_b_with_chair_rail": {
+          "lowers": [
+            13.5,
+            31.0
+          ],
+          "chair_rail": [
+            35.0,
+            37.0
+          ],
+          "uppers": [
+            41.0,
+            99.0
+          ]
+        },
+        "outlet_height_check": "18\" AFF places vertical outlet inside lower panel (above 13.5\" rail); 11-1/2\" AFF places horizontal outlet in 4\" stile band (9.5\"–13.5\"). Confirm with Tisa before cutting plaster."
+      },
       "walls_in": {
         "dining_west_d04": {
           "length_in": 155.75,
           "x_in": 147.0,
           "datum_corner": "Dining SW corner (0\" -> North)",
           "measure_boundary": "wall_to_wall",
-          "d04_can_station_in": 84.0,
+          "d04_can_station_north_of_sw_in": 84.0,
+          "d04_can_station_south_of_nw_in": 71.75,
           "d04_cl_from_dining_casing_in": 23.875,
+          "d04_recommended_center_aff_in": 65.0,
           "d04_cover_aff_in": [
             54.0,
             76.0
@@ -2303,6 +2403,10 @@
             "D6 (Dining side)",
             "L6 (Living side)"
           ]
+        },
+        "dining_east_buffet_d02": {
+          "movable_buffet_two_lower_bays": true,
+          "fixed_cabinetry": false
         },
         "living_south_fireplace": {
           "length_in": 179.75,
@@ -2345,14 +2449,16 @@
           "measure_boundary": "aff",
           "station_in": 118.0,
           "aff_in": 18.0,
+          "alt_aff_in": 11.5,
           "x_in": 265.0,
           "y_in": 142.0,
           "hold": "HOLD empty ENT 6hvRcQ7Gmh3fG5m7",
+          "split_ready_spare": 17,
           "provenance": "plan-derived",
           "label": {
-            "en": "D2 — New Plain White TR Duplex (#10 · Empty ENT HOLD)",
-            "es": "D2 — Contacto Nuevo Blanco TR (#10 · PAUSA ENT vacío)",
-            "ru": "D2 — Новая белая розетка TR (#10 · ПАУЗА пустая ENT)"
+            "en": "D2 — New Plain White TR Duplex (#10 Empty ENT HOLD · split-ready #17 SABC)",
+            "es": "D2 — Contacto Nuevo Blanco TR (#10 PAUSA ENT · listo para #17)",
+            "ru": "D2 — Новая белая розетка TR (#10 ПАУЗА ENT · резерв #17)"
           }
         },
         {
@@ -2365,14 +2471,16 @@
           "measure_boundary": "aff",
           "station_in": 26.0,
           "aff_in": 18.0,
+          "alt_aff_in": 11.5,
           "x_in": 173.0,
           "y_in": 297.75,
           "hold": "HOLD empty ENT 6hvRcQ7Gmh3fG5m7",
+          "split_ready_spare": 17,
           "provenance": "plan-derived",
           "label": {
-            "en": "D3 — New Plain White TR Duplex (#10 · Empty ENT HOLD)",
-            "es": "D3 — Contacto Nuevo Blanco TR (#10 · PAUSA ENT vacío)",
-            "ru": "D3 — Новая белая розетка TR (#10 · ПАУЗА пустая ENT)"
+            "en": "D3 — New Plain White TR Duplex (#10 Empty ENT HOLD · split-ready #17 SABC)",
+            "es": "D3 — Contacto Nuevo Blanco TR (#10 PAUSA ENT · listo para #17)",
+            "ru": "D3 — Новая белая розетка TR (#10 ПАУЗА ENT · резерв #17)"
           }
         },
         {
@@ -2423,6 +2531,7 @@
           "measure_boundary": "aff",
           "station_in": 127.0,
           "aff_in": 18.0,
+          "alt_aff_in": 11.5,
           "x_in": 421.0,
           "y_in": 142.0,
           "hold": "HOLD empty ENT 6hvRcQ7Gmh3fG5m7",
@@ -2481,6 +2590,7 @@
           "measure_boundary": "aff",
           "station_in": 40.0,
           "aff_in": 18.0,
+          "alt_aff_in": 11.5,
           "x_in": 508.0,
           "y_in": 218.0,
           "hold": "HOLD empty ENT 6hvRcQ7Gmh3fG5m7",
@@ -2585,16 +2695,27 @@
           "y_in": 142.0,
           "outlet": "H1 @ 18\" AFF between Bath & Murphy"
         },
-        "bedroom_nw_temp_closet": {
-          "width_in": 22.625,
-          "depth_in": 82.3125,
-          "ceiling_open_hold": true,
-          "lv_switch_wire_to_attic": true
+        "bedroom_wall_a_north": {
+          "length_in": 122.125,
+          "center_in": 61.0625,
+          "locked_symmetry": "±47 in from centerline -> B1 @ 14-1/16 in, B2 @ 108-1/16 in (bedroom/SPEC.md L20)"
         },
-        "bedroom_east_bay": {
+        "bedroom_wall_b_east_bay": {
           "x_max_in": 474.0,
           "windows": 3,
+          "no_picture_frame_moulding": true,
           "outlet": "B5 @ 11-1/2\" AFF"
+        },
+        "bedroom_wall_c_south": {
+          "length_in": 120.625,
+          "center_in": 60.3125,
+          "locked_centerline": "B3 on Wall C centerline (bedroom/SPEC.md L22)"
+        },
+        "bedroom_wall_d_west_and_closet": {
+          "nw_closet_width_in": 22.625,
+          "nw_closet_depth_in": 82.3125,
+          "ceiling_open_hold": true,
+          "lv_switch_wire_to_attic": "BED-CL-LV"
         }
       },
       "boxes": [
@@ -2624,18 +2745,19 @@
           "panel": "D04",
           "room": "bedroom",
           "wall": "north",
-          "datum": "E of NW wall",
+          "datum": "E of Wall A NW corner (-47\" from 61-1/16\" CL)",
           "measure_boundary": "aff",
-          "station_in": 63.0,
+          "station_in": 14.0625,
           "aff_in": 11.5,
-          "x_in": 379.0,
+          "x_in": 329.4625,
           "y_in": 0.0,
           "hold": "HOLD post-inspection #10",
-          "provenance": "plan-derived",
+          "split_ready_spare": 11,
+          "provenance": "owner-locked (bedroom/SPEC.md ±47\" CL)",
           "label": {
-            "en": "B1 — New Plain Black TR Horizontal @ 11-1/2\" (#10 HOLD; split-ready #11)",
-            "es": "B1 — Contacto Negro Horizontal TR a 11-1/2\" (#10 PAUSA; listo para #11)",
-            "ru": "B1 — Новая чёрная гориз. розетка TR на 11-1/2\" (#10 ПАУЗА; резерв #11)"
+            "en": "B1 — New Black TR Horizontal @ 11-1/2\" (-47\" from Wall A CL · #10 HOLD)",
+            "es": "B1 — Contacto Negro Horiz. TR a 11-1/2\" (-47\" del eje Muro A · #10 PAUSA)",
+            "ru": "B1 — Чёрная гориз. розетка TR на 11-1/2\" (-47\" от оси стены A · #10 ПАУЗА)"
           }
         },
         {
@@ -2644,18 +2766,19 @@
           "panel": "D04",
           "room": "bedroom",
           "wall": "north",
-          "datum": "E of NW wall",
+          "datum": "E of Wall A NW corner (+47\" from 61-1/16\" CL)",
           "measure_boundary": "aff",
-          "station_in": 105.0,
+          "station_in": 108.0625,
           "aff_in": 11.5,
-          "x_in": 420.0,
+          "x_in": 423.4625,
           "y_in": 0.0,
           "hold": "HOLD post-inspection #10",
-          "provenance": "plan-derived",
+          "split_ready_spare": 11,
+          "provenance": "owner-locked (bedroom/SPEC.md ±47\" CL)",
           "label": {
-            "en": "B2 — New Plain Black TR Horizontal @ 11-1/2\" (#10 HOLD)",
-            "es": "B2 — Contacto Negro Horizontal TR a 11-1/2\" (#10 PAUSA)",
-            "ru": "B2 — Новая чёрная гориз. розетка TR на 11-1/2\" (#10 ПАУЗА)"
+            "en": "B2 — New Black TR Horizontal @ 11-1/2\" (+47\" from Wall A CL · #10 HOLD)",
+            "es": "B2 — Contacto Negro Horiz. TR a 11-1/2\" (+47\" del eje Muro A · #10 PAUSA)",
+            "ru": "B2 — Чёрная гориз. розетка TR на 11-1/2\" (+47\" от оси стены A · #10 ПАУЗА)"
           }
         },
         {
@@ -2664,18 +2787,19 @@
           "panel": "D04",
           "room": "bedroom",
           "wall": "south",
-          "datum": "E of SW door jamb",
+          "datum": "Wall C South centerline (60-5/16\" on 120-5/8\" ref)",
           "measure_boundary": "aff",
-          "station_in": 48.0,
+          "station_in": 60.3125,
           "aff_in": 11.5,
-          "x_in": 400.0,
+          "x_in": 394.7625,
           "y_in": 136.0,
           "hold": "HOLD post-inspection #10",
-          "provenance": "plan-derived",
+          "split_ready_spare": 11,
+          "provenance": "owner-locked (bedroom/SPEC.md Wall C CL)",
           "label": {
-            "en": "B3 — New Plain Black TR Horizontal @ 11-1/2\" (#10 HOLD)",
-            "es": "B3 — Contacto Negro Horizontal TR a 11-1/2\" (#10 PAUSA)",
-            "ru": "B3 — Новая чёрная гориз. розетка TR на 11-1/2\" (#10 ПАУЗА)"
+            "en": "B3 — New Black TR Horizontal @ 11-1/2\" (Wall C Centerline · #10 HOLD)",
+            "es": "B3 — Contacto Negro Horiz. TR a 11-1/2\" (Eje Muro C · #10 PAUSA)",
+            "ru": "B3 — Чёрная гориз. розетка TR на 11-1/2\" (Ось стены C · #10 ПАУЗА)"
           }
         },
         {
@@ -2684,18 +2808,19 @@
           "panel": "D04",
           "room": "bedroom",
           "wall": "west",
-          "datum": "S of NW corner (desk wall)",
+          "datum": "S of NW corner (Wall D desk/closet wall)",
           "measure_boundary": "aff",
           "station_in": 46.0,
           "aff_in": 11.5,
           "x_in": 315.4,
           "y_in": 46.0,
           "hold": "HOLD post-inspection #10",
+          "split_ready_spare": 11,
           "provenance": "plan-derived",
           "label": {
-            "en": "B4 — New Plain Black TR Horizontal @ 11-1/2\" (Desk · #10 HOLD)",
-            "es": "B4 — Contacto Negro Horizontal TR a 11-1/2\" (Escritorio · #10 PAUSA)",
-            "ru": "B4 — Новая чёрная гориз. розетка TR на 11-1/2\" (Стол · #10 ПАУЗА)"
+            "en": "B4 — New Black TR Horizontal @ 11-1/2\" (Wall D Desk · #10 HOLD)",
+            "es": "B4 — Contacto Negro Horiz. TR a 11-1/2\" (Muro D Escritorio · #10 PAUSA)",
+            "ru": "B4 — Чёрная гориз. розетка TR на 11-1/2\" (Стена D стол · #10 ПАУЗА)"
           }
         },
         {
@@ -2704,18 +2829,39 @@
           "panel": "D04",
           "room": "bedroom",
           "wall": "east_bay",
-          "datum": "East bay center",
+          "datum": "Wall B East bay center",
           "measure_boundary": "aff",
           "station_in": 31.0,
           "aff_in": 11.5,
           "x_in": 474.0,
           "y_in": 65.0,
           "hold": "HOLD post-inspection #10",
+          "split_ready_spare": 11,
           "provenance": "plan-derived",
           "label": {
-            "en": "B5 — New Plain Black TR Horizontal @ 11-1/2\" (Bay · #10 HOLD)",
-            "es": "B5 — Contacto Negro Horizontal TR a 11-1/2\" (Bahía · #10 PAUSA)",
-            "ru": "B5 — Новая чёрная гориз. розетка TR на 11-1/2\" (Эркер · #10 ПАУЗА)"
+            "en": "B5 — New Black TR Horizontal @ 11-1/2\" (Wall B Bay · #10 HOLD)",
+            "es": "B5 — Contacto Negro Horiz. TR a 11-1/2\" (Bahía Muro B · #10 PAUSA)",
+            "ru": "B5 — Чёрная гориз. розетка TR на 11-1/2\" (Эркер стены B · #10 ПАУЗА)"
+          }
+        },
+        {
+          "id": "BED-CL-LV",
+          "circuit": -1,
+          "panel": "LOW_VOLTAGE",
+          "room": "bedroom",
+          "wall": "west_closet",
+          "datum": "Left wall of NW Temp Closet -> Attic coil",
+          "measure_boundary": "aff",
+          "station_in": 70.0,
+          "aff_in": 48.0,
+          "x_in": 317.0,
+          "y_in": 70.0,
+          "hold": "MANDATORY BEFORE CLOSING CLOSET CEILING (6j3Rf89g8M6hPPx7)",
+          "provenance": "owner-locked (bedroom/SPEC.md L7 & attic/SPEC.md L47)",
+          "label": {
+            "en": "BED-CL-LV — Low-Voltage Closet Switch Cable (coil left side & route into attic BEFORE ceiling close-in)",
+            "es": "BED-CL-LV — Cable Bajo Voltaje Apagador Clóset (subir al ático ANTES de cerrar techo)",
+            "ru": "BED-CL-LV — Слаботочный кабель выключателя шкафа (вывести на чердак ДО зашивки потолка)"
           }
         },
         {
@@ -2901,6 +3047,7 @@
           ],
           "x_in": 279.125,
           "y_in": 60.0,
+          "split_ready_spare": 19,
           "provenance": "owner-locked",
           "label": {
             "en": "T1 — 20A Slim LINE-Only GFCI (separate pre-tile 12/2 leg to JB-BATH for future #19 bidet)",
@@ -3055,7 +3202,9 @@
         "zero_roof_penetrations": true,
         "rafter_led_min_clearance_below_deck_in": 1.5,
         "arec_to_f1_distance_ft": 4.0,
-        "arec_max_code_distance_ft": 25.0
+        "arec_max_code_distance_ft": 25.0,
+        "arec_line_side_independent_of_f1_disconnect": true,
+        "retain_common_landing_light_untouched": true
       },
       "jboxes": [
         {
@@ -3098,9 +3247,9 @@
             10
           ],
           "label": {
-            "en": "JB-COMMON — Flagged Accessible Attic J-Box (Common-Room #10 · split-ready -> Spare #11)",
-            "es": "JB-COMMON — Caja de Paso Accesible en Ático (Comunes #10 · lista para dividir a Reserva #11)",
-            "ru": "JB-COMMON — Доступная коробка на чердаке (Комнаты #10 · готова под Резерв #11)"
+            "en": "JB-COMMON — Flagged Accessible Attic J-Box (#10 · separate D2/D3 leg -> Spare #17 & B1–B5 leg -> Spare #11)",
+            "es": "JB-COMMON — Caja de Paso Accesible en Ático (#10 · ramales separados D2/D3 -> #17 y B1–B5 -> #11)",
+            "ru": "JB-COMMON — Доступная коробка на чердаке (#10 · отдельные ветки D2/D3 -> #17 и B1–B5 -> #11)"
           }
         }
       ],
@@ -3125,23 +3274,26 @@
           "x_in": 174.0,
           "y_in": 210.0,
           "aff_in": 131.5,
+          "independent_of_f1_disconnect": true,
           "label": {
-            "en": "AREC — LINE-Only 15A TR GFCI (4.0 ft <= 25 ft from F1; LOAD taped — NEXT HVAC)",
-            "es": "AREC — GFCI 15A solo LINE (4.0 pies <= 25 pies de F1; LOAD encintado — NEXT HVAC)",
-            "ru": "AREC — УЗО 15А только LINE (4.0 фута <= 25 футов от F1; LOAD изолирован — NEXT HVAC)"
+            "en": "AREC — LINE-Only 15A TR GFCI (4.0 ft <= 25 ft from F1; live independent of F1-DISC; LOAD taped — NEXT HVAC)",
+            "es": "AREC — GFCI 15A solo LINE (4.0 pies <= 25 pies de F1; independiente de F1-DISC; LOAD encintado — NEXT HVAC)",
+            "ru": "AREC — УЗО 15А только LINE (4.0 фута <= 25 футов от F1; независимо от F1-DISC; LOAD изолирован — NEXT HVAC)"
           }
         },
         {
           "id": "ASW",
           "circuit": 16,
           "panel": "D04",
+          "room": "stair_landing",
           "x_in": 138.0,
           "y_in": 74.0,
           "aff_in": 48.0,
+          "todoist_coord_note": "Confirm termination split between NEXT HVAC (#16) and John (6hvjQJgpw2W5VcQf); retain common landing light untouched.",
           "label": {
-            "en": "ASW — Attic Utility Light Switch outside Front Door 4 beside HATCH (NEXT HVAC)",
-            "es": "ASW — Apagador Luz Ático fuera de Puerta 4 junto a ESCOTILLA (NEXT HVAC)",
-            "ru": "ASW — Выключатель света чердака снаружи у Двери 4 рядом с ЛЮКОМ (NEXT HVAC)"
+            "en": "ASW — Attic Light Switch outside Front Door 4 beside HATCH (retain landing light; confirm NEXT vs. John tie-in)",
+            "es": "ASW — Apagador Luz Ático fuera de Puerta 4 junto a ESCOTILLA (conservar luz descanso; acordar conexión con NEXT)",
+            "ru": "ASW — Выключатель света чердака у Двери 4 рядом с ЛЮКОМ (свет площадки не трогать; согласовать с NEXT)"
           }
         },
         {
@@ -3328,14 +3480,16 @@
       "flush_1gang_2x3_hood_box_hd1": 1,
       "west_tile_1in_mud_rings_w1_w2_hd1": 3,
       "deep_2gang_undersink_box_dw_gd": 1,
+      "pneumatic_sink_deck_air_switch_kit_gd": 1,
       "three_gang_kitchen_entry_switch_box": 1,
       "two_gang_bathroom_switch_box_solid_jamb": 1,
+      "bedroom_closet_lv_switch_prewire_coil": 1,
       "attic_accessible_flagged_jboxes_4x4": 3,
       "sealed_battery_10yr_smoke_co_alarms": 3,
       "hardwired_14_3_smoke_co_pulls": 0
     },
     "cable_takeoff_plan_derived_zero_prices": {
-      "provenance": "plan_derived_orthogonal_from_1to1_coords_verify_on_site",
+      "provenance": "plan_derived_orthogonal_with_bore_band_risers_verify_on_site",
       "assumptions": {
         "ceiling_in": 121.5,
         "joist_in": 10.0,
@@ -3344,12 +3498,12 @@
       },
       "owner_crew_totals_ft": {
         "12/2": {
-          "net_ft": 571.2,
-          "gross_15pct_ft": 657,
-          "gross_20pct_ft": 686
+          "net_ft": 573.0,
+          "gross_15pct_ft": 659,
+          "gross_20pct_ft": 688
         },
         "14/2": {
-          "net_ft": 143.6,
+          "net_ft": 143.7,
           "gross_15pct_ft": 166,
           "gross_20pct_ft": 173
         },
@@ -3361,12 +3515,12 @@
       },
       "whole_unit_incl_next_hvac_totals_ft": {
         "12/2": {
-          "net_ft": 585.6,
-          "gross_15pct_ft": 674,
-          "gross_20pct_ft": 703
+          "net_ft": 587.4,
+          "gross_15pct_ft": 676,
+          "gross_20pct_ft": 705
         },
         "14/2": {
-          "net_ft": 208.7,
+          "net_ft": 208.8,
           "gross_15pct_ft": 241,
           "gross_20pct_ft": 251
         },
@@ -3382,16 +3536,16 @@
           "circuit_id": "C01",
           "owner_scope": "OWNER_CREW",
           "cable_type": "12/2",
-          "est_net_ft": 11.4,
-          "est_gross_15pct_ft": 14
+          "est_net_ft": 12.5,
+          "est_gross_15pct_ft": 15
         },
         {
           "space": 2,
           "circuit_id": "C02",
           "owner_scope": "OWNER_CREW",
           "cable_type": "12/2",
-          "est_net_ft": 14.5,
-          "est_gross_15pct_ft": 17
+          "est_net_ft": 19.3,
+          "est_gross_15pct_ft": 23
         },
         {
           "space": 3,
@@ -3414,7 +3568,7 @@
           "circuit_id": "C05",
           "owner_scope": "OWNER_CREW",
           "cable_type": "12/2",
-          "est_net_ft": 15.2,
+          "est_net_ft": 15.3,
           "est_gross_15pct_ft": 18
         },
         {
@@ -3422,7 +3576,7 @@
           "circuit_id": "C06",
           "owner_scope": "OWNER_CREW",
           "cable_type": "14/2",
-          "est_net_ft": 15.2,
+          "est_net_ft": 15.3,
           "est_gross_15pct_ft": 18
         },
         {
@@ -3454,8 +3608,8 @@
           "circuit_id": "C10",
           "owner_scope": "OWNER_CREW",
           "cable_type": "12/2",
-          "est_net_ft": 297.7,
-          "est_gross_15pct_ft": 343
+          "est_net_ft": 293.5,
+          "est_gross_15pct_ft": 338
         },
         {
           "space": 13,
