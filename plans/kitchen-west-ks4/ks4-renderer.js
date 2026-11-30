@@ -44,8 +44,8 @@
     title_en: 'Kitchen West Vent Hood Wall (K-S4)',
     title_es: 'Muro Oeste de Campana y Estufa (K-S4)',
     governing_spec: 'kitchen/SPEC.md',
-    companion_specialist_plan: '2026-11-19_U4_kitchen_range-wall-full-plan_R1_EN.pdf',
-    companion_mockup_guide: '2026-11-19_U4_kitchen_zephyr-savona-mock-hookup-plan_R3_EN.pdf',
+    companion_specialist_plan: 'kitchen/SPEC.md',
+    companion_mockup_guide: 'kitchen/SPEC.md',
     base_rev: 'rev-20261120-001',
     status: 'MOCKUP_ONLY_HOLD_CLOSEIN',
     orientation: {
@@ -85,85 +85,73 @@
         value: 66.25,
         measure_boundary: 'wall_to_wall',
         verified: 'VERIFY_ON_SITE',
-        source: 'Magicplan MASTER abb2d2c6 + K-S4 R8',
-        date: '2026-11-19'
+        source: 'Magicplan MASTER abb2d2c6 + K-S4 R8'
       },
       ceiling_height_in: {
         value: 121.5,
         measure_boundary: 'aff',
         verified: 'VERIFY_ON_SITE',
-        source: 'Magicplan MASTER abb2d2c6 (10.127 ft)',
-        date: '2026-11-19'
+        source: 'Magicplan MASTER abb2d2c6 (10.127 ft)'
       },
       floor_buildup_t_in: {
         value: 0.75,
         measure_boundary: 'subfloor',
         verified: 'MEASURE_ON_SITE',
-        source: 'kitchen/SPEC.md provisional t (~3/4" TO MEASURE)',
-        date: '2026-11-19'
+        source: 'kitchen/SPEC.md provisional t (~3/4" TO MEASURE)'
       },
       counter_height_in: {
         value: 36.0,
         measure_boundary: 'aff',
         verified: 'LOCKED',
-        source: 'kitchen/SPEC.md',
-        date: '2026-11-19'
+        source: 'kitchen/SPEC.md'
       },
       hood_bottom_aff_in: {
         value: 66.9375,
         measure_boundary: 'aff',
         verified: 'K_S4_BASELINE',
-        source: 'K-S4 baseline 66-15/16" AFF (passes Viking 66"-72" AFF)',
-        date: '2026-11-19'
+        source: 'K-S4 baseline 66-15/16" AFF (passes Viking 66"-72" AFF)'
       },
       left_base_cab_in: {
         value: 18.0,
         measure_boundary: 'wall_to_wall',
         verified: 'K_S4_BASELINE',
-        source: 'K-S4 18" + 30" + 18" = 66" (+1/4" scribe)',
-        date: '2026-11-19'
+        source: 'K-S4 18" + 30" + 18" = 66" (+1/4" scribe)'
       },
       range_opening_in: {
         value: 30.0,
         measure_boundary: 'clear_between_casings',
         verified: 'LOCKED',
-        source: 'Viking VGCC5304BSS 30" range bay',
-        date: '2026-11-19'
+        source: 'Viking VGCC5304BSS 30" range bay'
       },
       right_base_cab_in: {
         value: 18.0,
         measure_boundary: 'wall_to_wall',
         verified: 'K_S4_BASELINE',
-        source: 'K-S4 18" + 30" + 18" = 66" (+1/4" scribe)',
-        date: '2026-11-19'
+        source: 'K-S4 18" + 30" + 18" = 66" (+1/4" scribe)'
       },
       lower_blocking_min_aff_in: {
         value: 68.0,
         measure_boundary: 'aff',
         verified: 'LOCKED',
-        source: 'kitchen/SPEC.md dual-datum backing 68"-86" AFF (+t)',
-        date: '2026-11-19'
+        source: 'kitchen/SPEC.md dual-datum backing 68"-86" AFF (+t)'
       },
       lower_blocking_max_aff_in: {
         value: 86.0,
         measure_boundary: 'aff',
         verified: 'LOCKED',
-        source: 'kitchen/SPEC.md dual-datum backing 68"-86" AFF (+t)',
-        date: '2026-11-19'
+        source: 'kitchen/SPEC.md dual-datum backing 68"-86" AFF (+t)'
       },
       upper_blocking_min_aff_in: {
         value: 104.0,
         measure_boundary: 'aff',
         verified: 'LOCKED',
-        source: 'kitchen/SPEC.md upper backing 104"-121-1/2" AFF (+t), 8"-10" duct bay clear',
-        date: '2026-11-19'
+        source: 'kitchen/SPEC.md upper backing 104"-121-1/2" AFF (+t), 8"-10" duct bay clear'
       },
       left_chase_width_in: {
         value: null,
         measure_boundary: 'wall_to_wall',
         verified: 'MEASURE_ON_SITE',
-        source: 'Site photo P03-IMG_5152.jpeg (framed pipe/flue chase width unmeasured)',
-        date: '2026-11-19'
+        source: 'Site photo P03-IMG_5152.jpeg (framed pipe/flue chase width unmeasured)'
       }
     },
     options: {
@@ -338,7 +326,7 @@
       lbl_hood_aff: 'Hood Bottom Line A (Above Finished Floor, in)',
       help_hood_aff: 'Viking range rule governs: 30"–36" above 36" cooktop (66"–72" above finished floor). 64" FAILS.',
       lbl_left_chase: 'Left Pipe/Flue Chase Width (in)',
-      help_left_chase: 'Leave blank until measured Friday (dashed provisional outline until measured).',
+      help_left_chase: 'Leave blank until measured on site (dashed provisional outline until measured).',
       lbl_left_cab: 'Left Base Cabinet (in)',
       lbl_right_cab: 'Right Base Cabinet (in)',
       lbl_counter_h: 'Countertop Height (Above Finished Floor, in)',
@@ -347,13 +335,13 @@
       opt_trim_1: 'Confirmed Low 1" Island Trim — Tile over HardieBacker non-combustible wall (verify 6" / city approval)',
       opt_trim_8: 'Optional 8" High Backguard (Not on owned unit — 0" rear clearance)',
       lbl_ceil_gap: 'Ceiling Gap Solution (4-1/2"–11-1/2" gap above stock cover)',
-      opt_gap_open: 'OPEN CHOICE — Decide after Friday mockup photos',
+      opt_gap_open: 'OPEN CHOICE — Decide after on-site mockup photos',
       opt_gap_a: 'Option A — Framed & Tiled Soffit Chase at Ceiling (Unapproved)',
       opt_gap_b: 'Option B — Zephyr Z1C-00SA Stainless Extension Kit (Verify SKU)',
       btn_apply_local: 'Apply Live Preview',
       btn_save_tailnet: 'Save Live to Tailnet',
       btn_export_json: 'Export Plan Snapshot',
-      save_hint_off: 'Off-tailnet Read-Only / Local Export mode: live edits update preview & local exports only. Connect to Tisa\'s Tailscale network to save live overrides.',
+      save_hint_off: 'Offline Read-Only / Local Export mode: live edits update preview & local exports only. Connect to Tisa\'s Tailscale network to save live overrides.',
       save_hint_on: 'Connected to Tailnet persistence (:8444). Saves apply immediately with revision stamp + EOD review log.',
       voice_title: 'Attached Comment Callouts & Voice Note',
       lbl_intent: 'Comment Action',
@@ -380,9 +368,9 @@
       btn_accept: 'Accept → Room Spec',
       btn_reject: 'Reject → Revert',
       tailnet_live: 'Tailnet Live',
-      tailnet_off: 'Off-Tailnet · Read-Only / Local Export',
+      tailnet_off: 'Offline · Read-Only / Local Export',
       mode_live: 'Tailnet Live Write Enabled',
-      mode_local: 'Off-Tailnet Read-Only + Local Export',
+      mode_local: 'Offline Read-Only + Local Export',
       measure_on_site: 'MEASURE ON SITE',
       provisional_outline: 'Measure on site — proportion provisional',
       verify_on_site: 'VERIFY ON SITE',
@@ -531,7 +519,7 @@
       lbl_hood_aff: 'Base Campana Línea A (Sobre Piso Terminado, pulg)',
       help_hood_aff: 'La regla Viking rige: 30"–36" sobre parrilla de 36" (66"–72" sobre piso terminado). 64" FALLA.',
       lbl_left_chase: 'Ancho Cajón Izq. Tuberías (pulg)',
-      help_left_chase: 'Dejar vacío hasta medir el viernes (contorno punteado provisional hasta medir).',
+      help_left_chase: 'Dejar vacío hasta medir en obra (contorno punteado provisional hasta medir).',
       lbl_left_cab: 'Gabinete Bajo Izq. (pulg)',
       lbl_right_cab: 'Gabinete Bajo Der. (pulg)',
       lbl_counter_h: 'Altura de Cubierta (Sobre Piso Terminado, pulg)',
@@ -540,7 +528,7 @@
       opt_trim_1: 'Remate Bajo 1" Confirmado — Azulejo sobre HardieBacker no combustible (confirmar 6" / permiso)',
       opt_trim_8: 'Copete Alto 8" Opcional (No incluido en unidad — 0" atrás)',
       lbl_ceil_gap: 'Solución Claro a Techo (claro 4-1/2"–11-1/2" sobre cubreducto)',
-      opt_gap_open: 'DECISIÓN ABIERTA — Definir tras fotos de maqueta del viernes',
+      opt_gap_open: 'DECISIÓN ABIERTA — Definir tras fotos de maqueta en obra',
       opt_gap_a: 'Opción A — Cajillo Enmarcado con Azulejo en Techo (Sin aprobar)',
       opt_gap_b: 'Opción B — Extensión Inox. Zephyr Z1C-00SA (Verificar SKU)',
       btn_apply_local: 'Aplicar Vista Previa',
@@ -650,7 +638,7 @@
     I18N.ru = Object.assign({}, I18N.en, {
       btn_lang: 'Русский (RU)',
       measure_on_site: 'ЗАМЕРИТЬ НА МЕСТЕ',
-      verify_friday: 'ПРОВЕРИТЬ НА МЕСТЕ',
+      verify_on_site: 'ПРОВЕРИТЬ НА МЕСТЕ',
       local_preview: 'Локальный просмотр',
       pending_eod: 'Ожидает проверки',
       synced_label: 'Синхронизировано',
@@ -2178,7 +2166,7 @@
     }
     return es
       ? 'Fuera de Tailnet: conéctate a Tailscale de Tisa para consultar al Agente Unidad 4 en vivo (:8791), o guarda el comentario en tu exportación local.'
-      : 'Off-tailnet: connect to Tisa\'s Tailscale network to query the live Unit 4 Agent (:8791), or keep this note in your local export.';
+      : 'Offline: connect to Tisa\'s Tailscale network to query the live Unit 4 Agent (:8791), or keep this note in your local export.';
   }
 
   async function sendPinToAgent(idx) {
@@ -2212,13 +2200,13 @@
           return;
         }
       } catch (_) {
-        /* graceful off-tailnet fallback below */
+        /* graceful offline fallback below */
       }
       pin.agent_status = 'local_answer';
       pin.agent_reply = buildLocalFallbackAnswer(text);
       renderSvg();
       renderPinsList();
-      showToast(es ? 'Respuesta local (fuera de Tailnet)' : 'Local spec note (Off-Tailnet)', 'ok');
+      showToast(es ? 'Respuesta local (fuera de Tailnet)' : 'Local spec note (Offline)', 'ok');
       return;
     }
 
@@ -2250,7 +2238,7 @@
         : 'Applied in local preview only. Connect to Tisa\'s Tailscale network to send live (:8444).';
       hasUnsyncedLocalEdits = true;
       renderAll();
-      showToast(es ? 'Guardado en vista local (sin Tailnet)' : 'Saved in local preview (Off-Tailnet)', 'ok');
+      showToast(es ? 'Guardado en vista local (sin Tailnet)' : 'Saved in local preview (Offline)', 'ok');
     }
   }
 
@@ -2271,7 +2259,7 @@
         : pin.agent_status === 'sent_applied'
           ? `<span class="pill pill-info">${es ? 'Enviado al Agente' : 'Sent to Agent'}</span>`
           : pin.agent_status === 'local_answer' || pin.agent_status === 'local_only'
-            ? `<span class="pill pill-warn">${es ? 'Local · Sin Tailnet' : 'Local · Off-Tailnet'}</span>`
+            ? `<span class="pill pill-warn">${es ? 'Local · Sin Tailnet' : 'Local · Offline'}</span>`
             : `<span class="pill pill-neutral">${es ? 'Borrador' : 'Draft'}</span>`;
       const cls = pin.agent_status === 'answered' ? 'pin-answered' : pin.agent_status === 'sent_applied' ? 'pin-sent' : '';
       return `

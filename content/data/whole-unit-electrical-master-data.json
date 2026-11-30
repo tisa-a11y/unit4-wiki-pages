@@ -5090,7 +5090,7 @@
       ],
       "ru": [
         "Инструмент: Зелёный лазер, рулетка 25 фут., угловая дрель 3/4\", мультиметр CAT III, тестер УЗО/AFCI и динамометрическая отвёртка.",
-        "Материалы: 657 фут. 12/2 жёлтый, 166 фут. 14/2 белый, синяя гофра ENT 3/4\" с протяжкой, 6 глубоких металлических коробок 4-11/16\"×2-1/8\" для чердака (3 кухня + JB-BATH, JB-LAUNDRY, JB-COMMON) + клеммы Wago 221, пластины 1/16\", огнезащита.",
+        "Материалы: 657 фут. 12/2 жёлтый, 166 фут. 14/2 белый, синяя гофра ENT 3/4\" с протяжкой, 7 глубоких металлических коробок 4-11/16\"×2-1/8\" для чердака (3 кухня + JB-BATH, JB-LAUNDRY, JB-COMMON) + клеммы Wago 221, пластины 1/16\", огнезащита.",
         "Правило чернового пола: Отмерять высоты от досок по формуле Высота от чернового пола = AFF + 3/4\" ориентировочно."
       ]
     },
@@ -5398,9 +5398,9 @@
         "jump_step": "attic-runs",
         "photo_gate": true,
         "title": {
-          "en": "Step 4 — Mount 6 Flagged Deep Metal Attic J-Boxes & Pull Attic Spines (#2, #3, #5–#9, #10, #13, #14)",
-          "es": "Paso 4 — Instalar 6 Cajas Metálicas Profundas en Ático y Troncales (#2, #3, #5–#9, #10, #13, #14)",
-          "ru": "Шаг 4 — Монтаж 6 глубоких металлических коробок на чердаке и магистралей (#2, #3, #5–#9, #10, #13, #14)"
+          "en": "Step 4 — Mount 7 Flagged Deep Metal Attic J-Boxes & Pull Attic Spines (#2, #3, #5–#9, #10, #12, #13, #14)",
+          "es": "Paso 4 — Instalar 7 Cajas Metálicas Profundas en Ático y Troncales (#2, #3, #5–#9, #10, #12, #13, #14)",
+          "ru": "Шаг 4 — Монтаж 7 глубоких металлических коробок на чердаке и магистралей (#2, #3, #5–#9, #10, #12, #13, #14)"
         },
         "where": {
           "en": "Enter 66 in flat-roof attic via open NW Bedroom Closet. Rise from Kitchen East top plate at 33 in N (clear of 13–27.5 in Subpanel header) and run orthogonally along ceiling joist sides.",
@@ -5409,17 +5409,17 @@
         },
         "grab": {
           "en": [
-            "7x 4-11/16 x 4-11/16 x 2-1/8 in deep square metal J-boxes (42.0 cu in) + 6x blank covers + ground screws + NM clamps + Wago 221 lever connectors + bright flags",
+            "7x 4-11/16 x 4-11/16 x 2-1/8 in deep square metal J-boxes (42.0 cu in) + 7x blank covers + ground screws + NM clamps + Wago 221 lever connectors + bright flags",
             "12/2 Yellow (#3 44 ft, #13 157 ft gross / 135.9 ft net (92 ft pre-JB trunk), #14 54 ft) + 14/2 White (#7 38 ft, #8 34 ft, #9 62 ft)",
             "1x2 wood guard strips + red firestop caulk + headlamp"
           ],
           "es": [
-            "7 cajas metálicas cuadradas profundas 4-11/16 x 2-1/8 pulg. (42.0 cu in) con 6 tapas ciegas, tornillos de tierra, conectores NM, Wago 221 y banderas",
+            "7 cajas metálicas cuadradas profundas 4-11/16 x 2-1/8 pulg. (42.0 cu in) con 7 tapas ciegas, tornillos de tierra, conectores NM, Wago 221 y banderas",
             "12/2 Amarillo (#3, #13, #14) + 14/2 Blanco (#7, #8, #9)",
             "Listones protectores 1x2 + sellador cortafuego rojo + lámpara frontal"
           ],
           "ru": [
-            "6 глубоких металлических коробок 4-11/16×2-1/8\" (42.0 cu in) с глухими крышками, винтами заземления, зажимами NM, Wago 221 и флажками",
+            "7 глубоких металлических коробок 4-11/16×2-1/8\" (42.0 cu in) с глухими крышками, винтами заземления, зажимами NM, Wago 221 и флажками",
             "12/2 жёлтый (#3, #13, #14) + 14/2 белый (#7, #8, #9)",
             "Защитные рейки 1x2 + огнестойкий герметик + фонарь"
           ]
@@ -5428,9 +5428,9 @@
           {
             "id": "el-s4-c1",
             "focus": "JB-KIT-WEST",
-            "en": "Install all 6 flagged 4-11/16 in deep metal J-boxes on joist sides above insulation: JB-KIT-WEST (76, 141), JB-KIT-SOUTH (92, 204), JB-KIT-LIGHT (128, 132), JB-BATH (243, 68), JB-LAUNDRY (304, 102), and JB-COMMON (352, 108).",
-            "es": "Instalar las 7 cajas metálicas profundas 4-11/16 pulg. abanderadas al costado de vigas sobre el aislamiento: JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY y JB-COMMON.",
-            "ru": "Смонтировать все 6 глубоких металлических коробок 4-11/16\" с флажками на балках выше утеплителя: JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY и JB-COMMON."
+            "en": "Install all 7 flagged 4-11/16 in deep metal J-boxes on joist sides above insulation: JB-KIT-WEST (76, 141), JB-KIT-SOUTH (92, 204), JB-KIT-LIGHT (128, 132), JB-BATH (243, 68), JB-LAUNDRY (304, 102), JB-COMMON (352, 108), and JB-SMOKE-LT (270, 132).",
+            "es": "Instalar las 7 cajas metálicas profundas 4-11/16 pulg. abanderadas al costado de vigas sobre el aislamiento: JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY, JB-COMMON y JB-SMOKE-LT.",
+            "ru": "Смонтировать все 7 глубоких металлических коробок 4-11/16\" с флажками на балках выше утеплителя: JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY и JB-COMMON."
           },
           {
             "id": "el-s4-c2",
@@ -5453,9 +5453,9 @@
           "ru": "Ловушка плоской крыши 66\": НИКОГДА не крутите саморезы вверх в настил крыши и не кладите кабель поверх балок под мостки 24\"."
         },
         "check": {
-          "en": "All 6 owner-crew deep metal attic J-boxes have blank covers, ground screws, NM clamps, Wago 221 splices, and flags above insulation; zero screws touch the roof deck; top-plate holes are fire-caulked.",
+          "en": "All 7 owner-crew deep metal attic J-boxes have blank covers, ground screws, NM clamps, Wago 221 splices, and flags above insulation; zero screws touch the roof deck; top-plate holes are fire-caulked.",
           "es": "Las 7 cajas metálicas profundas en ático tienen tapa ciega, tierra, conectores NM, empalmes Wago 221 y bandera; cero tornillos tocan el techo y los pases tienen cortafuego.",
-          "ru": "Все 6 глубоких чердачных коробок закрыты крышками, заземлены, оснащены зажимами NM, клеммами Wago 221 и флажками; кровля не задета, проходки герметизированы."
+          "ru": "Все 7 глубоких чердачных коробок закрыты крышками, заземлены, оснащены зажимами NM, клеммами Wago 221 и флажками; кровля не задета, проходки герметизированы."
         },
         "instruction": {
           "en": "Enter 66 in flat-roof attic via open NW Bedroom Closet. Rise from Kitchen East top plate at 33 in N (clear of 13–27.5 in Subpanel header) and run orthogonally along ceiling joist sides.",
@@ -5471,9 +5471,9 @@
           {
             "id": "el-s4-c1",
             "focus": "JB-KIT-WEST",
-            "en": "Install all 6 flagged 4-11/16 in deep metal J-boxes on joist sides above insulation: JB-KIT-WEST (76, 141), JB-KIT-SOUTH (92, 204), JB-KIT-LIGHT (128, 132), JB-BATH (243, 68), JB-LAUNDRY (304, 102), and JB-COMMON (352, 108).",
-            "es": "Instalar las 7 cajas metálicas profundas 4-11/16 pulg. abanderadas al costado de vigas sobre el aislamiento: JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY y JB-COMMON.",
-            "ru": "Смонтировать все 6 глубоких металлических коробок 4-11/16\" с флажками на балках выше утеплителя: JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY и JB-COMMON."
+            "en": "Install all 7 flagged 4-11/16 in deep metal J-boxes on joist sides above insulation: JB-KIT-WEST (76, 141), JB-KIT-SOUTH (92, 204), JB-KIT-LIGHT (128, 132), JB-BATH (243, 68), JB-LAUNDRY (304, 102), JB-COMMON (352, 108), and JB-SMOKE-LT (270, 132).",
+            "es": "Instalar las 7 cajas metálicas profundas 4-11/16 pulg. abanderadas al costado de vigas sobre el aislamiento: JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY, JB-COMMON y JB-SMOKE-LT.",
+            "ru": "Смонтировать все 7 глубоких металлических коробок 4-11/16\" с флажками на балках выше утеплителя: JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY и JB-COMMON."
           },
           {
             "id": "el-s4-c2",

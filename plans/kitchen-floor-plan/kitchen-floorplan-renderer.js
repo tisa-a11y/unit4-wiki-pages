@@ -89,18 +89,18 @@
       { id: 'S-B1', wall: 'South', type: 'Base', order: 1, label_en: 'Shared SE L-Corner Base (Coupled w/ East)', label_es: 'Esquinero en L Sureste (Acoplado con Este)', station_start_in: 0, width_in: 36, depth_in: 24, height_in: 34.5, measure_boundary: 'wall_to_wall', status: 'Verify on Site', editable_width: true, coupled_id: 'E-B1', note_en: 'Shared 36"×36" SE corner base; edits update East wall return automatically.', note_es: 'Esquinero compartido 36"×36" SE; cambios actualizan el muro Este.' },
       { id: 'S-B2', wall: 'South', type: 'Base', order: 2, label_en: 'Trash Pull-Out Base Cabinet', label_es: 'Gabinete Extraíble de Basura', station_start_in: 36, width_in: 12, depth_in: 24, height_in: 34.5, measure_boundary: 'wall_to_wall', status: 'Verify on Site', editable_width: true, note_en: '36–48 inches derived from SE zero beside dishwasher.', note_es: '36–48 pulgadas derivadas desde SE junto a lavavajillas.' },
       { id: 'S-A1', wall: 'South', type: 'Appliance Bay', order: 3, label_en: '24" Dishwasher Bay (Panel-Ready)', label_es: 'Claro Lavavajillas 24" (Panelable)', station_start_in: 48, width_in: 24, depth_in: 24, height_in: 34.5, measure_boundary: 'clear_between_casings', status: 'Verify on Site', editable_width: true, note_en: '48–72 inches derived from SE zero; verify on site (supply & drain in sink base).', note_es: '48–72 pulgadas derivadas desde SE; verificar en obra (agua/drenaje en tarja).' },
-      { id: 'S-B3', wall: 'South', type: 'Base', order: 4, label_en: '30-inch Sink Base (72–102 derived; verify)', label_es: 'Gabinete Tarja30 (72–102 derivadas; verificar)', station_start_in: 72, width_in: 30, depth_in: 24, height_in: 34.5, measure_boundary: 'wall_to_wall', status: 'Verify on Site', editable_width: true, note_en: 'Plan-derived72–102, center87. Verify common SE zero/window/casing/passage before plumbing.', note_es: 'Centrado bajo ventana Sur. Detener plomería hasta conciliar cinta el viernes.' },
+      { id: 'S-B3', wall: 'South', type: 'Base', order: 4, label_en: '30-inch Sink Base (72–102 derived; verify)', label_es: 'Gabinete Tarja30 (72–102 derivadas; verificar)', station_start_in: 72, width_in: 30, depth_in: 24, height_in: 34.5, measure_boundary: 'wall_to_wall', status: 'Verify on Site', editable_width: true, note_en: 'Plan-derived72–102, center87. Verify common SE zero/window/casing/passage before plumbing.', note_es: 'Centrado bajo ventana Sur. Detener plomería hasta conciliar cinta en obra.' },
       { id: 'S-F1', wall: 'South', type: 'Filler', order: 5, label_en: 'South End Pull-Out / Filler (6" vs 12" Option)', label_es: 'Relleno / Extraíble Sur (Opción 6" vs 12")', station_start_in: 102, width_in: 6, depth_in: 24, height_in: 34.5, measure_boundary: 'to_casing_edge', status: 'Open Option', editable_width: true, note_en: 'Toggle 6" vs 12" to check rear door casing (114"/115") & narrowest clear walkway with overhang.', note_es: 'Alterna 6" vs 12" para verificar chambrana (114"/115") y paso libre mínimo con vuelo.' },
-      { id: 'S-U1', wall: 'South', type: 'Wall Closure', order: 6, label_en: 'Weatherproof and cover former pie-safe', label_es: 'Sellar y tapar el nicho de la antigua alacena', station_start_in: 26, width_in: null, depth_in: null, height_in: null, provisional_width_in: 33, provisional_height_in: 44, bottom_aff_in: 36, measure_boundary: 'rough_opening', status: 'Verify on Site', editable_width: true, note_en: 'Verify on Friday mockup / measure on site. Existing opening approx 26"–59" from SE, top approx 80".', note_es: 'Verificar en maqueta viernes / medir en obra. Abertura aprox 26"–59" desde SE, altura ~80".' },
-      { id: 'S-U2', wall: 'South', type: 'Wall Upper', order: 7, label_en: 'Optional South Flanking Wall Upper (TBD)', label_es: 'Gabinete Alto Opcional Sur (Por Definir)', station_start_in: 0, width_in: null, depth_in: 12, height_in: null, provisional_width_in: 24, provisional_height_in: 40.4375, bottom_aff_in: 55.125, measure_boundary: 'to_casing_edge', status: 'Open Option', editable_width: true, note_en: 'Verify on Friday mockup / measure on site.', note_es: 'Verificar en maqueta viernes / medir en obra.' },
+      { id: 'S-U1', wall: 'South', type: 'Wall Closure', order: 6, label_en: 'Weatherproof and cover former pie-safe', label_es: 'Sellar y tapar el nicho de la antigua alacena', station_start_in: 26, width_in: null, depth_in: null, height_in: null, provisional_width_in: 33, provisional_height_in: 44, bottom_aff_in: 36, measure_boundary: 'rough_opening', status: 'Verify on Site', editable_width: true, note_en: 'Verify on mockup / measure on site. Existing opening approx 26"–59" from SE, top approx 80".', note_es: 'Verificar en maqueta / medir en obra. Abertura aprox 26"–59" desde SE, altura ~80".' },
+      { id: 'S-U2', wall: 'South', type: 'Wall Upper', order: 7, label_en: 'Optional South Flanking Wall Upper (TBD)', label_es: 'Gabinete Alto Opcional Sur (Por Definir)', station_start_in: 0, width_in: null, depth_in: 12, height_in: null, provisional_width_in: 24, provisional_height_in: 40.4375, bottom_aff_in: 55.125, measure_boundary: 'to_casing_edge', status: 'Open Option', editable_width: true, note_en: 'Verify on mockup / measure on site.', note_es: 'Verificar en maqueta / medir en obra.' },
       { id: 'E-B1', wall: 'East', type: 'Base', order: 1, label_en: 'Shared SE L-Corner Return (Coupled w/ South)', label_es: 'Retorno Esquinero SE (Acoplado con Sur)', station_start_in: 0, width_in: 36, depth_in: 24, height_in: 34.5, measure_boundary: 'wall_to_wall', status: 'Verify on Site', editable_width: true, coupled_id: 'S-B1', note_en: '0"–36" North from SE. Overlaps Dining Subpanel zone (no screws 53"–77").', note_es: '0"–36" al Norte desde SE. Cruza zona Dining Subpanel (sin tornillos 53"–77").' },
       { id: 'E-B2', wall: 'East', type: 'Base', order: 2, label_en: 'East Drawer Base Cabinet (24")', label_es: 'Gabinete Bajo Cajones Este (24")', station_start_in: 36, width_in: 18, depth_in: 24, height_in: 34.5, measure_boundary: 'wall_to_wall', status: 'Verify on Site', editable_width: true, note_en: '36"–60" North from SE between corner box and fridge.', note_es: '36"–60" al Norte desde SE entre esquinero y refri.' },
       { id: 'E-A1', wall: 'East', type: 'Appliance Bay', order: 3, label_en: 'Haier Counter-Depth Fridge Bay (QJS15HYRFS)', label_es: 'Claro Refrigerador Haier (QJS15HYRFS)', station_start_in: 54, width_in: 28, depth_in: 28.5625, height_in: 69.875, measure_boundary: 'clear_between_casings', status: 'Locked', editable_width: true, note_en: '60"–88" North from SE. 27-9/16" W × 26-9/16" D + 2" rear gap. NOTHING above fridge.', note_es: '60"–88" al Norte desde SE. 27-9/16" × 26-9/16" + 2" atrás. NADA arriba.' },
-      { id: 'E-U1', wall: 'East', type: 'Wall Upper', order: 4, label_en: 'Optional East SE Corner Upper (24")', label_es: 'Gabinete Alto Esquinero Opcional Este (24")', station_start_in: 0, width_in: 24, depth_in: 12, height_in: 40.4375, bottom_aff_in: 55.125, measure_boundary: 'wall_to_wall', status: 'Open Option', editable_width: true, note_en: 'Verify on Friday mockup / measure on site. Check Subpanel no-screw zone 53"–77".', note_es: 'Verificar en maqueta viernes / medir en obra. Revisar zona sin tornillos Subtablero.' },
-      { id: 'E-U2', wall: 'East', type: 'Wall Upper', order: 5, label_en: 'Optional East Adjacent Upper (36")', label_es: 'Gabinete Alto Opcional Este (36")', station_start_in: 24, width_in: 30, depth_in: 12, height_in: 40.4375, bottom_aff_in: 55.125, measure_boundary: 'wall_to_wall', status: 'Open Option', editable_width: true, note_en: 'Verify on Friday mockup / measure on site. Stops at 60" before fridge.', note_es: 'Verificar en maqueta viernes / medir en obra. Termina a 60" antes del refri.' },
+      { id: 'E-U1', wall: 'East', type: 'Wall Upper', order: 4, label_en: 'Optional East SE Corner Upper (24")', label_es: 'Gabinete Alto Esquinero Opcional Este (24")', station_start_in: 0, width_in: 24, depth_in: 12, height_in: 40.4375, bottom_aff_in: 55.125, measure_boundary: 'wall_to_wall', status: 'Open Option', editable_width: true, note_en: 'Verify on mockup / measure on site. Check Subpanel no-screw zone 53"–77".', note_es: 'Verificar en maqueta / medir en obra. Revisar zona sin tornillos Subtablero.' },
+      { id: 'E-U2', wall: 'East', type: 'Wall Upper', order: 5, label_en: 'Optional East Adjacent Upper (36")', label_es: 'Gabinete Alto Opcional Este (36")', station_start_in: 24, width_in: 30, depth_in: 12, height_in: 40.4375, bottom_aff_in: 55.125, measure_boundary: 'wall_to_wall', status: 'Open Option', editable_width: true, note_en: 'Verify on mockup / measure on site. Stops at 60" before fridge.', note_es: 'Verificar en maqueta / medir en obra. Termina a 60" antes del refri.' },
       { id: 'E-U0', wall: 'East', type: 'Wall Upper', order: 6, label_en: 'NO Cabinet Above Refrigerator (Locked)', label_es: 'SIN Gabinete Sobre Refrigerador (Bloqueado)', station_start_in: 54, width_in: 0, depth_in: 0, height_in: 0, measure_boundary: 'clear_between_casings', status: 'Locked', editable_width: false, note_en: 'Owner locked: open space above freestanding Haier fridge.', note_es: 'Fijo: espacio abierto sobre refrigerador Haier.' },
       { id: 'N-B0', wall: 'North', type: 'Base', order: 1, label_en: 'Open North Wall — No Base Cabinets', label_es: 'Muro Norte Abierto — Sin Gabinetes Bajos', station_start_in: 0, width_in: 0, depth_in: 0, height_in: 0, measure_boundary: 'wall_to_wall', status: 'Locked', editable_width: false, note_en: '115-1/2" open wall meeting NE hallway cased opening (29-3/8" × 84").', note_es: 'Muro abierto 115-1/2" hacia acceso a pasillo NE (29-3/8" × 84").' },
-      { id: 'N-U1', wall: 'North', type: 'Wall Upper', order: 2, label_en: 'Optional North Wall Shelving (Verify on Site)', label_es: 'Repisas Opcionales Muro Norte (Verificar)', station_start_in: 36, width_in: null, depth_in: null, height_in: null, provisional_width_in: 36, provisional_height_in: 24, bottom_aff_in: 56, measure_boundary: 'to_casing_edge', status: 'Open Option', editable_width: true, note_en: 'Verify on Friday mockup / measure on site.', note_es: 'Verificar en maqueta viernes / medir en obra.' }
+      { id: 'N-U1', wall: 'North', type: 'Wall Upper', order: 2, label_en: 'Optional North Wall Shelving (Verify on Site)', label_es: 'Repisas Opcionales Muro Norte (Verificar)', station_start_in: 36, width_in: null, depth_in: null, height_in: null, provisional_width_in: 36, provisional_height_in: 24, bottom_aff_in: 56, measure_boundary: 'to_casing_edge', status: 'Open Option', editable_width: true, note_en: 'Verify on mockup / measure on site.', note_es: 'Verificar en maqueta / medir en obra.' }
     ],
     takeoff_settings: {
       waste_pct: 15,
@@ -158,7 +158,7 @@
       btn_circle_off: 'Drawing Active…',
       btn_export_svg: 'Export SVG',
       btn_download_pdf: 'Download / Print PDF',
-      hold_html: '<strong>LAYOUT STAGING HOLD — VERIFY ON FRIDAY MOCKUP PHOTOS:</strong> Verify plan-derived South sink <strong>72–102 inches (center87)</strong> and dishwasher <strong>48–72</strong> from common SE zero, rear door casing span (<strong>114"</strong> vs. <strong>115"</strong>), <strong>6" vs. 12"</strong> passage width, and East <strong>Dining Subpanel</strong> subpanel side-entry hold before relocating sink plumbing, ordering cabinets/stone, or closing drywall.',
+      hold_html: '<strong>LAYOUT STAGING HOLD — VERIFY ON MOCKUP PHOTOS:</strong> Verify plan-derived South sink <strong>72–102 inches (center87)</strong> and dishwasher <strong>48–72</strong> from common SE zero, rear door casing span (<strong>114"</strong> vs. <strong>115"</strong>), <strong>6" vs. 12"</strong> passage width, and East <strong>Dining Subpanel</strong> subpanel side-entry hold before relocating sink plumbing, ordering cabinets/stone, or closing drywall.',
       conflict_text: 'A newer revision was saved on Tailnet by another editor (HTTP 409). Reload the latest plan and re-apply your change.',
       btn_reload: 'Reload Latest Plan',
       view_titles: {
@@ -184,12 +184,12 @@
       btn_clear_sketch: 'Clear Sketch',
       btn_circle_done: 'Exit Circle Mode',
       photo_panel_title: 'South Sink & Pie-Safe Wall (Real Photo)',
-      photo_badge: 'VERIFY FRIDAY',
+      photo_badge: 'VERIFY ON SITE',
       photo_left: '← SE CORNER (0" ref)',
       photo_mid: 'SOUTH SINK WALL',
       photo_right: 'REAR DOOR (SW) →',
       photo_callouts: [
-        '<li class="callout-alert"><strong>Existing Recessed Pie-Safe (~26"–59" from SE):</strong> Blue tape marks 36" counter line. Final width &amp; depth are <strong>Verify on Friday mockup / measure on site</strong>.</li>',
+        '<li class="callout-alert"><strong>Existing Recessed Pie-Safe (~26"–59" from SE):</strong> Blue tape marks 36" counter line. Final width &amp; depth are <strong>Verify on mockup / measure on site</strong>.</li>',
         '<li><strong>South Window &amp; Sink Stubs:</strong> Verify plan-derived sink72–102 (center87) against common SE zero, window and casing before moving plumbing.</li>',
         '<li><strong>Rear Door Casing (Right):</strong> Verify 114" vs. 115" usable span and test 6" vs. 12" box with 1" countertop overhang.</li>'
       ],
@@ -247,9 +247,9 @@
       btn_accept: 'Accept → Room Spec',
       btn_reject: 'Reject → Revert',
       tailnet_live: 'Tailnet Live',
-      tailnet_off: 'Off-Tailnet · Read-Only / Local Export',
+      tailnet_off: 'Offline · Read-Only / Local Export',
       measure_on_site: 'MEASURE ON SITE',
-      verify_friday: 'Verify on Friday mockup / measure on site',
+      verify_on_site: 'Verify on mockup / measure on site',
       provisional_outline: 'Measure on site — proportion provisional',
       not_yet_synced: 'Not Yet Synced (Local Preview)',
       pending_eod_stamp: 'Field Update · Pending EOD Review',
@@ -267,7 +267,7 @@
       btn_circle_off: 'Dibujo Activo…',
       btn_export_svg: 'Exportar SVG',
       btn_download_pdf: 'Descargar / Imprimir PDF',
-      hold_html: '<strong>ESPERA DE TRAZO — VERIFICAR CON FOTOS DEL VIERNES:</strong> Verificar tarja Sur derivada <strong>72–102 pulgadas (eje87)</strong> y lavavajillas <strong>48–72</strong> desde origen SE común, claro a chambrana trasera (<strong>114"</strong> vs. <strong>115"</strong>), paso libre <strong>6" vs. 12"</strong> y subpanel Este <strong>Dining Subpanel</strong> antes de mover plomería, pedir gabinetes/piedra o cerrar tablaroca.',
+      hold_html: '<strong>ESPERA DE TRAZO — VERIFICAR CON FOTOS EN OBRA:</strong> Verificar tarja Sur derivada <strong>72–102 pulgadas (eje87)</strong> y lavavajillas <strong>48–72</strong> desde origen SE común, claro a chambrana trasera (<strong>114"</strong> vs. <strong>115"</strong>), paso libre <strong>6" vs. 12"</strong> y subpanel Este <strong>Dining Subpanel</strong> antes de mover plomería, pedir gabinetes/piedra o cerrar tablaroca.',
       conflict_text: 'Otro editor guardó una revisión más reciente en Tailnet (HTTP 409). Recarga el plano más reciente y vuelve a aplicar tu cambio.',
       btn_reload: 'Recargar Plano Actual',
       view_titles: {
@@ -293,12 +293,12 @@
       btn_clear_sketch: 'Borrar Trazo',
       btn_circle_done: 'Salir de Círculo',
       photo_panel_title: 'Muro Sur de Tarja y Alacena (Foto Real)',
-      photo_badge: 'VERIFICAR VIERNES',
+      photo_badge: 'VERIFICAR EN OBRA',
       photo_left: '← ESQUINA SE (0" ref)',
       photo_mid: 'MURO SUR DE TARJA',
       photo_right: 'PUERTA TRASERA (SO) →',
       photo_callouts: [
-        '<li class="callout-alert"><strong>Alacena Empotrada Existente (~26"–59" de SE):</strong> La cinta azul marca cubierta a 36". Ancho y fondo: <strong>Verificar en maqueta viernes / medir en obra</strong>.</li>',
+        '<li class="callout-alert"><strong>Alacena Empotrada Existente (~26"–59" de SE):</strong> La cinta azul marca cubierta a 36". Ancho y fondo: <strong>Verificar en maqueta / medir en obra</strong>.</li>',
         '<li><strong>Ventana Sur y Salidas de Tarja:</strong> Verificar tarja derivada72–102 (eje87), origen SE, ventana y chambrana antes de mover plomería.</li>',
         '<li><strong>Chambrana Puerta Trasera (Der.):</strong> Confirmar 114" vs. 115" y probar 6" vs. 12" con vuelo de cubierta de 1".</li>'
       ],
@@ -358,7 +358,7 @@
       tailnet_live: 'Tailnet Activo',
       tailnet_off: 'Fuera de Tailnet · Solo Lectura / Exportar',
       measure_on_site: 'MEDIR EN OBRA',
-      verify_friday: 'Verificar en maqueta viernes / medir en obra',
+      verify_on_site: 'Verificar en maqueta / medir en obra',
       provisional_outline: 'Medir en obra — proporción provisional',
       not_yet_synced: 'Sin Sincronizar (Vista Local)',
       pending_eod_stamp: 'Cambio de Obra · Revisión EOD Pendiente',
@@ -373,7 +373,7 @@
     I18N.ru = Object.assign({}, I18N.en, {
       btn_lang: 'Русский (RU)',
       measure_on_site: 'ЗАМЕРИТЬ НА МЕСТЕ',
-      verify_friday: 'ПРОВЕРИТЬ НА МЕСТЕ',
+      verify_on_site: 'ПРОВЕРИТЬ НА МЕСТЕ',
       local_preview: 'Локальный просмотр',
       pending_eod: 'Ожидает проверки',
       synced_label: 'Синхронизировано',
@@ -512,7 +512,7 @@
       let cursor = 0.0;
       list.forEach((c) => {
         if (wallName === 'South' && c.id === 'S-B3' && shiftSouth !== 0) {
-          /* John's taped 72"-102" comparison shifts sink base 3" East (compressing corner/DW bay check) */
+          /* Field-taped 72"-102" comparison shifts sink base 3" East (compressing corner/DW bay check) */
           c.station_start_in = Math.max(0, cursor + shiftSouth);
           cursor = c.station_start_in + (Number(c.width_in) || 0);
         } else {
@@ -760,7 +760,7 @@
 
       <text x="330" y="990" font-size="11.5" font-weight="700" fill="#15539e">${esc(viewLabel)}</text>
       <text x="330" y="1010" font-size="8.4" fill="#10202b">${isEs ? 'Paso Libre Mínimo' : 'Narrowest Walkway'}: ${esc(toFrac16(cl.walkways.narrowest))} · ${isEs ? 'Tramo Sur' : 'South End'}: ${esc(toFrac16(cl.South.withOverhang))} (${isEs ? 'c/ vuelo' : 'w/ overhang'})</text>
-      <text x="330" y="1034" font-size="8.3" font-weight="700" fill="#b91c1c">${isEs ? 'ESPERA DE TRAZO — VERIFICAR EN FOTOS DEL VIERNES' : 'LAYOUT STAGING HOLD — VERIFY FRIDAY MOCKUP PHOTOS'}</text>
+      <text x="330" y="1034" font-size="8.3" font-weight="700" fill="#b91c1c">${isEs ? 'ESPERA DE TRAZO — VERIFICAR EN FOTOS DE OBRA' : 'LAYOUT STAGING HOLD — VERIFY ON SITE MOCKUP PHOTOS'}</text>
       <rect x="330" y="1050" width="310" height="34" rx="3" fill="${hasUnsyncedLocalEdits ? '#fffbeb' : '#e8f1fb'}" stroke="${hasUnsyncedLocalEdits ? '#d97706' : '#15539e'}" stroke-width="1"/>
       <text x="340" y="1064" font-size="7.6" font-weight="700" fill="#10202b">${isEs ? 'SELLO DE REVISIÓN:' : 'REVISION STAMP:'}</text>
       <text x="340" y="1077" font-size="8.0" font-weight="700" fill="${hasUnsyncedLocalEdits ? '#b45309' : '#15539e'}">${esc(stamp)}</text>
@@ -1006,7 +1006,7 @@
           <rect x="${px(roomW).toFixed(1)}" y="${py(roomH - 38).toFixed(1)}" width="11" height="${(32 * S).toFixed(1)}" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="3,2"/>
           <text x="${px(roomW) + 15}" y="${py(roomH - 22).toFixed(1)}" font-size="6.5" font-weight="700" fill="#b91c1c" transform="rotate(-90 ${px(roomW) + 15},${py(roomH - 22).toFixed(1)})">SUBPANEL HOLD (No screws 53–77")</text>
 
-          <!-- Casing Clash Line at 114" (John Tape) / 115" (Scan) -->
+          <!-- Casing Clash Line at 114" (Field Tape) / 115" (Scan) -->
           <line x1="${px(roomW - 114).toFixed(1)}" y1="${py(roomH + 14).toFixed(1)}" x2="${px(roomW - 114).toFixed(1)}" y2="${py(roomH - 30).toFixed(1)}" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="3,2"/>
           <text x="${px(roomW - 114).toFixed(1)}" y="${py(roomH + 24).toFixed(1)}" font-size="6.2" text-anchor="middle" font-weight="700" fill="#b91c1c">114"/115" ${isEs ? 'Chambrana' : 'Casing'}</text>
         </g>`;
@@ -1281,7 +1281,7 @@
     if (c && titleEl && bodyEl) {
       const label = es ? c.label_es : c.label_en;
       const note = es ? c.note_es : c.note_en;
-      const wTxt = c.width_in === null ? I18N[currentLang].verify_friday : toFrac16(c.width_in);
+      const wTxt = c.width_in === null ? I18N[currentLang].verify_on_site : toFrac16(c.width_in);
       const stEnd = c.width_in !== null ? `${toFrac16(c.station_start_in)}–${toFrac16(c.station_start_in + c.width_in)}` : `${toFrac16(c.station_start_in)} + TBD`;
       titleEl.textContent = `${c.id} · ${label} (${c.wall} · ${c.type})`;
       bodyEl.innerHTML = `<strong>${es ? 'Estación:' : 'Station:'}</strong> ${esc(stEnd)} · <strong>${es ? 'Ancho:' : 'Width:'}</strong> ${esc(wTxt)} · <strong>${es ? 'Estado:' : 'Status:'}</strong> ${esc(c.status)}<br>${esc(note)}`;
@@ -1374,7 +1374,7 @@
       ].filter(Boolean).join(' ');
 
       const sizeCell = c.editable_width
-        ? `<input type="number" class="inline-width-input" data-edit-cab="${esc(c.id)}" step="0.25" min="0" max="72" value="${isProv ? '' : c.width_in}" placeholder="TBD" aria-label="Width for ${esc(c.id)}"> × ${esc(dTxt)} × ${esc(hTxt)}${isProv ? `<div style="font-size:10.5px;color:#92400e;">${esc(tr.verify_friday)}</div>` : ''}`
+        ? `<input type="number" class="inline-width-input" data-edit-cab="${esc(c.id)}" step="0.25" min="0" max="72" value="${isProv ? '' : c.width_in}" placeholder="TBD" aria-label="Width for ${esc(c.id)}"> × ${esc(dTxt)} × ${esc(hTxt)}${isProv ? `<div style="font-size:10.5px;color:#92400e;">${esc(tr.verify_on_site)}</div>` : ''}`
         : `${esc(toFrac16(c.width_in))} × ${esc(dTxt)} × ${esc(hTxt)}`;
 
       return `
@@ -1529,8 +1529,8 @@
     const es = currentLang === 'es';
     if (q.includes('fridge') || q.includes('refri') || q.includes('upper') || q.includes('alto')) {
       return es
-        ? 'Muro Oeste (estufa) lleva CERO gabinetes altos (fijo) y el refrigerador Haier en Muro Este lleva NADA arriba (fijo). Los altos en Este/Sur siguen opcionales hasta maqueta del viernes.'
-        : 'West range wall has ZERO wall uppers (locked) and the East Haier fridge has NOTHING above it (locked). East/South wall uppers remain optional pending Friday mockup.';
+        ? 'Muro Oeste (estufa) lleva CERO gabinetes altos (fijo) y el refrigerador Haier en Muro Este lleva NADA arriba (fijo). Los altos en Este/Sur siguen opcionales hasta maqueta en obra.'
+        : 'West range wall has ZERO wall uppers (locked) and the East Haier fridge has NOTHING above it (locked). East/South wall uppers remain optional pending on-site mockup.';
     }
     if (q.includes('walk') || q.includes('paso') || q.includes('12') || q.includes('6')) {
       return es
@@ -1563,12 +1563,12 @@
           showToast(es ? `Comentario #${idx + 1} respondido` : `Comment #${idx + 1} answered`, 'ok');
           return;
         }
-      } catch (_) { /* graceful off-tailnet fallback */ }
+      } catch (_) { /* graceful offline fallback */ }
       pin.agent_status = 'local_answer';
       pin.agent_reply = buildLocalFallbackAnswer(text);
       renderSvg();
       renderPinsList();
-      showToast(es ? 'Respuesta local (fuera de Tailnet)' : 'Local spec note (Off-Tailnet)', 'ok');
+      showToast(es ? 'Respuesta local (fuera de Tailnet)' : 'Local spec note (Offline)', 'ok');
       return;
     }
 
@@ -1591,7 +1591,7 @@
       pin.agent_reply = es ? 'Aplicado en vista previa local. Conéctate a Tailscale de Tisa para enviar en vivo (:8444).' : 'Applied in local preview only. Connect to Tisa\'s Tailscale network to send live (:8444).';
       hasUnsyncedLocalEdits = true;
       renderAll();
-      showToast(es ? 'Guardado en vista local (sin Tailnet)' : 'Saved in local preview (Off-Tailnet)', 'ok');
+      showToast(es ? 'Guardado en vista local (sin Tailnet)' : 'Saved in local preview (Offline)', 'ok');
     }
   }
 
@@ -1609,7 +1609,7 @@
         : pin.agent_status === 'sent_applied'
           ? `<span class="pill pill-info">${es ? 'Enviado al Agente' : 'Sent to Agent'}</span>`
           : pin.agent_status === 'local_answer' || pin.agent_status === 'local_only'
-            ? `<span class="pill pill-warn">${es ? 'Local · Sin Tailnet' : 'Local · Off-Tailnet'}</span>`
+            ? `<span class="pill pill-warn">${es ? 'Local · Sin Tailnet' : 'Local · Offline'}</span>`
             : `<span class="pill pill-neutral">${es ? 'Borrador' : 'Draft'}</span>`;
       const cls = pin.agent_status === 'answered' ? 'pin-answered' : pin.agent_status === 'sent_applied' ? 'pin-sent' : '';
       return `

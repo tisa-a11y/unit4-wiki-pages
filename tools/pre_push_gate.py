@@ -76,59 +76,68 @@ def main() -> int:
             print(f"[pre-push] JS syntax error in {jf}", file=sys.stderr)
             return r.returncode
 
-    if os.path.isdir(U4_SMB):
-        run_step("3/8 Canonical Room Seed Validation", [
-            sys.executable, os.path.join(U4_SMB, "work-control/unit4_pipeline.py"), "validate-seeds"
-        ])
+    if not os.path.isdir(U4_SMB):
+        print(f"[pre-push] FAILED: Canonical SMB mount missing or unreachable: {U4_SMB}", file=sys.stderr)
+        return 2
+    if not os.path.isfile(COMPLETENESS_SCRIPT):
+        print(f"[pre-push] FAILED: Completeness checker script missing: {COMPLETENESS_SCRIPT}", file=sys.stderr)
+        return 2
+    if not os.path.isfile(AIRLOCK_SCRIPT):
+        print(f"[pre-push] FAILED: Airlock checker script missing: {AIRLOCK_SCRIPT}", file=sys.stderr)
+        return 2
 
-    if os.path.isfile(COMPLETENESS_SCRIPT) and os.path.isdir(U4_SMB):
-        print(f"[pre-push] 4/8 Interactive Plan Completeness Gate ({len(EDITABLE_PLAN_PAIRS)} plans)", flush=True)
-        for pdir, sjson, is_elec in EDITABLE_PLAN_PAIRS:
-            cmd = [
-                sys.executable, COMPLETENESS_SCRIPT,
-                "--plan-dir", os.path.join(ROOT, pdir),
-                "--seed-json", os.path.join(U4_SMB, sjson),
-                "--require-5slot", "--require-status-sync", "--require-live-refresh",
-                "--forbid-crew-and-dates", "--forbid-bulk-master-plans",
-            ]
-            if is_elec:
-                cmd.append("--require-inline-wire-specs")
-            r = subprocess.run(cmd, cwd=ROOT)
-            if r.returncode != 0:
-                print(f"[pre-push] FAILED completeness on {pdir}", file=sys.stderr)
-                return r.returncode
-        ks4_cmd = [
+    run_step("3/8 Canonical Room Seed Validation", [
+        sys.executable, os.path.join(U4_SMB, "work-control/unit4_pipeline.py"), "validate-seeds"
+    ])
+
+    print(f"[pre-push] 4/8 Interactive Plan Completeness Gate ({len(EDITABLE_PLAN_PAIRS) + 1} plans)", flush=True)
+    for pdir, sjson, is_elec in EDITABLE_PLAN_PAIRS:
+        cmd = [
             sys.executable, COMPLETENESS_SCRIPT,
-            "--plan-dir", os.path.join(ROOT, "plans/kitchen-west-ks4"),
-            "--seed-json", os.path.join(U4_SMB, "kitchen/kitchen-west-ks4-plan-data.json"),
-            "--require-status-sync", "--forbid-crew-and-dates", "--forbid-bulk-master-plans",
+            "--plan-dir", os.path.join(ROOT, pdir),
+            "--seed-json", os.path.join(U4_SMB, sjson),
+            "--require-5slot", "--require-status-sync", "--require-live-refresh",
+            "--forbid-crew-and-dates", "--forbid-bulk-master-plans",
         ]
-        r_ks4 = subprocess.run(ks4_cmd, cwd=ROOT)
-        if r_ks4.returncode != 0:
-            print("[pre-push] FAILED completeness on plans/kitchen-west-ks4", file=sys.stderr)
-            return r_ks4.returncode
+        if is_elec:
+            cmd.append("--require-inline-wire-specs")
+        r = subprocess.run(cmd, cwd=ROOT)
+        if r.returncode != 0:
+            print(f"[pre-push] FAILED completeness on {pdir}", file=sys.stderr)
+            return r.returncode
+    ks4_cmd = [
+        sys.executable, COMPLETENESS_SCRIPT,
+        "--plan-dir", os.path.join(ROOT, "plans/kitchen-west-ks4"),
+        "--seed-json", os.path.join(U4_SMB, "kitchen/kitchen-west-ks4-plan-data.json"),
+        "--require-status-sync", "--forbid-crew-and-dates", "--forbid-bulk-master-plans",
+    ]
+    r_ks4 = subprocess.run(ks4_cmd, cwd=ROOT)
+    if r_ks4.returncode != 0:
+        print("[pre-push] FAILED completeness on plans/kitchen-west-ks4", file=sys.stderr)
+        return r_ks4.returncode
 
-    if os.path.isfile(AIRLOCK_SCRIPT):
-        print("[pre-push] 5/8 Zero-Price Public Airlock Gate", flush=True)
-        import json as _json
-        plan_or_bom_suffixes = ("-plan-data.json", "cabinet-schedule.json", "electrical-master-data.json", "inventory-ledger.json")
-        for target in sorted(glob.glob(os.path.join(ROOT, "content", "data", "*.json"))):
-            raw_t = open(target, "r", encoding="utf-8").read()
-            _json.loads(raw_t)
-            if re.search(r"\$\s*\d", raw_t) or re.search(r"\bD04\b", raw_t) or "1SPCSXyofn6o8HRDL4doY4w71ja4UGhhC" in raw_t:
-                print(f"[pre-push] Public leak ($ / D04 / Private ID) in {target}", file=sys.stderr)
-                return 2
-            if target.endswith(plan_or_bom_suffixes):
-                r = subprocess.run([sys.executable, AIRLOCK_SCRIPT, "validate-airlock", "--input", target], capture_output=True, text=True)
-                if r.returncode != 0:
-                    print(f"[pre-push] Airlock violation in {target}: {r.stdout} {r.stderr}", file=sys.stderr)
-                    return r.returncode
-        smb_ledger = os.path.join(U4_SMB, "work-control", "UNIT4-PHYSICAL-INVENTORY-LEDGER.json")
-        if os.path.isfile(smb_ledger):
-            r = subprocess.run([sys.executable, AIRLOCK_SCRIPT, "validate-airlock", "--input", smb_ledger], capture_output=True, text=True)
+    print("[pre-push] 5/8 Zero-Price Public Airlock Gate", flush=True)
+    import json as _json
+    plan_or_bom_suffixes = ("-plan-data.json", "cabinet-schedule.json", "electrical-master-data.json", "inventory-ledger.json")
+    for target in sorted(glob.glob(os.path.join(ROOT, "content", "data", "*.json"))):
+        raw_t = open(target, "r", encoding="utf-8").read()
+        _json.loads(raw_t)
+        if re.search(r"\$\s*\d", raw_t) or re.search(r"\bD04\b", raw_t) or "1SPCSXyofn6o8HRDL4doY4w71ja4UGhhC" in raw_t:
+            print(f"[pre-push] Public leak ($ / D04 / Private ID) in {target}", file=sys.stderr)
+            return 2
+        if target.endswith(plan_or_bom_suffixes):
+            r = subprocess.run([sys.executable, AIRLOCK_SCRIPT, "validate-airlock", "--input", target], capture_output=True, text=True)
             if r.returncode != 0:
-                print(f"[pre-push] Airlock violation in {smb_ledger}: {r.stdout} {r.stderr}", file=sys.stderr)
+                print(f"[pre-push] Airlock violation in {target}: {r.stdout} {r.stderr}", file=sys.stderr)
                 return r.returncode
+    smb_ledger = os.path.join(U4_SMB, "work-control", "UNIT4-PHYSICAL-INVENTORY-LEDGER.json")
+    if not os.path.isfile(smb_ledger):
+        print(f"[pre-push] FAILED: Physical inventory ledger missing: {smb_ledger}", file=sys.stderr)
+        return 2
+    r = subprocess.run([sys.executable, AIRLOCK_SCRIPT, "validate-airlock", "--input", smb_ledger], capture_output=True, text=True)
+    if r.returncode != 0:
+        print(f"[pre-push] Airlock violation in {smb_ledger}: {r.stdout} {r.stderr}", file=sys.stderr)
+        return r.returncode
 
     check_printable_playbooks()
 

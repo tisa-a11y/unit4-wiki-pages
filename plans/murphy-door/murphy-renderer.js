@@ -1148,7 +1148,7 @@
           }
         } catch (_) {}
       }
-      /* Graceful off-tailnet or read-only local answer grounded in Murphy/Laundry spec */
+      /* Graceful offline or read-only local answer grounded in Murphy/Laundry spec */
       const m = computeMurphyMetrics();
       const q = (pin.note || '').toLowerCase();
       if (/louver|vent|lg|washtower|rejilla|ventil/.test(q)) {
@@ -1215,7 +1215,7 @@
           sent: ['pill-pass', es ? 'Enviado' : 'Sent to Agent'],
           answered: ['pill-info', es ? 'Respondido' : 'Answered'],
           sending: ['pill-warn', es ? 'Enviando…' : 'Sending…'],
-          off_tailnet_local: ['pill-neutral', es ? 'Solo Local (Sin Tailnet)' : 'Off-Tailnet Preview']
+          off_tailnet_local: ['pill-neutral', es ? 'Solo Local (Sin Tailnet)' : 'Offline Preview']
         };
         const pair = stMap[pin.status] || ['pill-neutral', es ? 'Borrador' : 'Draft Local'];
         st.className = `pill ${pair[0]}`;

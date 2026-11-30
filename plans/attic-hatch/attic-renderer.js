@@ -66,43 +66,37 @@
         value: 24.0,
         measure_boundary: 'clear_between_casings',
         verified: 'LOCKED_NEVER_SHRINK',
-        source: 'attic/SPEC.md (locked 24" × 36" finished clear)',
-        date: '2026-11-19'
+        source: 'attic/SPEC.md (locked 24" × 36" finished clear)'
       },
       finished_clear_length_in: {
         value: 36.0,
         measure_boundary: 'clear_between_casings',
         verified: 'LOCKED_NEVER_SHRINK',
-        source: 'attic/SPEC.md',
-        date: '2026-11-19'
+        source: 'attic/SPEC.md'
       },
       proposed_wood_kit_cut_width_in: {
         value: 27.5,
         measure_boundary: 'rough_opening',
         verified: 'PROPOSED_HOLD_UNTIL_FIRE_AND_JOIST_CHECK',
-        source: 'Wood-kit rough opening (disabled if listed fire-rated assembly required)',
-        date: '2026-11-19'
+        source: 'Wood-kit rough opening (disabled if listed fire-rated assembly required)'
       },
       proposed_wood_kit_cut_length_in: {
         value: 39.5,
         measure_boundary: 'rough_opening',
         verified: 'PROPOSED_HOLD_UNTIL_FIRE_AND_JOIST_CHECK',
-        source: 'Wood-kit rough opening (disabled if listed fire-rated assembly required)',
-        date: '2026-11-19'
+        source: 'Wood-kit rough opening (disabled if listed fire-rated assembly required)'
       },
       joist_bay_width_b_in: {
         value: null,
         measure_boundary: 'rough_opening',
         verified: 'MEASURE_ON_SITE',
-        source: 'Gate 1 (27.5" fits; >27.5" needs solid side backing; <27.5" needs header plan or alternate spot)',
-        date: '2026-11-19'
+        source: 'Gate 1 (27.5" fits; >27.5" needs solid side backing; <27.5" needs header plan or alternate spot)'
       },
       attic_height_in: {
         value: 66.0,
         measure_boundary: 'aff',
         verified: 'CONFIRMED',
-        source: '66" attic height (< 6 ft) caps walkway run at <= 20 ft',
-        date: '2026-11-19'
+        source: '66" attic height (< 6 ft) caps walkway run at <= 20 ft'
       },
       walkway_run_length_ft: {
         value: 15.8,
@@ -110,22 +104,19 @@
         verified: 'VERIFY_ON_SITE',
         max_allowed_ft: 20.0,
         saw_kerf_rule: '1 true 24" strip per 4x8 sheet (<=7ft: 1 sheet, 7-14ft: 2 sheets, 14-20ft: 3 sheets) -> 3 sheets for 15.8 ft SW Dining route',
-        source: 'Reconciled SW Dining F1 (X=174", Y=258") -> 15.8 ft <= 20.0 ft cap (CMC 304.4)',
-        date: '2026-11-19'
+        source: 'Reconciled SW Dining F1 (X=174", Y=258") -> 15.8 ft <= 20.0 ft cap (CMC 304.4)'
       },
       walkway_min_width_in: {
         value: 24.0,
         measure_boundary: 'clear_between_casings',
         verified: 'LOCKED',
-        source: '24" solid walkway with 30" clear unobstructed passage',
-        date: '2026-11-19'
+        source: '24" solid walkway with 30" clear unobstructed passage'
       },
       service_platform_in: {
         value: [30.0, 30.0],
         measure_boundary: 'clear_between_casings',
         verified: 'LOCKED',
-        source: '30" × 30" level service platform (confirm vibration mount requirements w/ NEXT)',
-        date: '2026-11-19'
+        source: '30" × 30" level service platform (confirm vibration mount requirements w/ NEXT)'
       }
     },
     enclosure_rules: {
@@ -323,9 +314,9 @@
       btn_accept: 'Accept → Room Spec',
       btn_reject: 'Reject → Revert',
       tailnet_live: 'Tailnet Live',
-      tailnet_off: 'Off-Tailnet · Read-Only / Local Export',
+      tailnet_off: 'Offline · Read-Only / Local Export',
       mode_live: 'Tailnet Live Write Enabled',
-      mode_local: 'Off-Tailnet Read-Only + Local Export',
+      mode_local: 'Offline Read-Only + Local Export',
       measure_on_site: 'MEASURE ON SITE',
       provisional_outline: 'Measure on site — proportion provisional',
       not_yet_synced: 'Not Yet Synced (Local Preview)',
@@ -1568,13 +1559,13 @@
           return;
         }
       } catch (_) {
-        /* graceful off-tailnet fallback */
+        /* graceful offline fallback */
       }
       pin.agent_status = 'local_answer';
       pin.agent_reply = buildLocalFallbackAnswer(text);
       renderSvg();
       renderPinsList();
-      showToast(es ? 'Respuesta local (fuera de Tailnet)' : 'Local spec note (Off-Tailnet)', 'ok');
+      showToast(es ? 'Respuesta local (fuera de Tailnet)' : 'Local spec note (Offline)', 'ok');
       return;
     }
 
@@ -1599,7 +1590,7 @@
         : 'Applied in local preview only. Connect to Tisa\'s Tailscale network to send live (:8444).';
       hasUnsyncedLocalEdits = true;
       renderAll();
-      showToast(es ? 'Guardado en vista local (sin Tailnet)' : 'Saved in local preview (Off-Tailnet)', 'ok');
+      showToast(es ? 'Guardado en vista local (sin Tailnet)' : 'Saved in local preview (Offline)', 'ok');
     }
   }
 
@@ -1620,7 +1611,7 @@
         : pin.agent_status === 'sent_applied'
           ? `<span class="pill pill-info">${es ? 'Enviado al Agente' : 'Sent to Agent'}</span>`
           : pin.agent_status === 'local_answer' || pin.agent_status === 'local_only'
-            ? `<span class="pill pill-warn">${es ? 'Local · Sin Tailnet' : 'Local · Off-Tailnet'}</span>`
+            ? `<span class="pill pill-warn">${es ? 'Local · Sin Tailnet' : 'Local · Offline'}</span>`
             : `<span class="pill pill-neutral">${es ? 'Borrador' : 'Draft'}</span>`;
       const cls = pin.agent_status === 'answered' ? 'pin-answered' : pin.agent_status === 'sent_applied' ? 'pin-sent' : '';
       return `

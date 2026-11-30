@@ -1707,7 +1707,7 @@
           sent: ['pill-pass', es ? 'Enviado' : 'Sent to Agent'],
           answered: ['pill-info', es ? 'Respondido' : 'Answered'],
           sending: ['pill-warn', es ? 'Enviando…' : 'Sending…'],
-          off_tailnet_local: ['pill-neutral', es ? 'Solo Local (Sin Tailnet)' : 'Off-Tailnet Preview']
+          off_tailnet_local: ['pill-neutral', es ? 'Solo Local (Sin Tailnet)' : 'Offline Preview']
         };
         const pair = stMap[pin.status] || ['pill-neutral', es ? 'Borrador' : 'Draft Local'];
         st.className = `pill ${pair[0]}`;
