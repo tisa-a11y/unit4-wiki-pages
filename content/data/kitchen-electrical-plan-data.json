@@ -4,7 +4,7 @@
   "project": "1231 11th Avenue Unit 4, San Francisco, CA",
   "room": "kitchen",
   "target_delivery_date": "2026-11-21",
-  "revision": "R8",
+  "revision": "2026-11-29-r9",
   "status": "PLANNING_AND_MOCKUP_ONLY_ROUGH_IN_ON_HOLD",
   "governing_sources": {
     "kitchen_spec": "https://drive.google.com/file/d/1iXinIsipgqR6ak5jdWSTmbbL5netZUhS/view",
@@ -16,7 +16,8 @@
     "d04_infill_framing_r1": "https://drive.google.com/file/d/17_Qe5LTY6OOIiv4-KeQnA79FIm_M2yjO/view",
     "whole_unit_wiring_r1": "https://drive.google.com/file/d/1VazWlSTKbc76vCkSMUp4s69SOoEctq95/view",
     "kitchen_romex_takeoff_csv": "https://drive.google.com/file/d/1zKXGLfI31KM3CsUogVu2M3UJDRAqLMeD/view",
-    "ks4_pilot_json": "https://drive.google.com/file/d/1wlsL133iHPsHnMtR1vgxhRkmx5RMGAXe/view"
+    "ks4_pilot_json": "https://drive.google.com/file/d/1wlsL133iHPsHnMtR1vgxhRkmx5RMGAXe/view",
+    "electrical_plan_rev_r9": "https://docs.google.com/document/d/176us6L2O7Pr82kI_zuXNnYetME4RIPl_kJyCFNuNLVs/edit"
   },
   "scale_and_datum_rules": {
     "proportional_true_scale_locked": true,
@@ -34,8 +35,9 @@
       "t_provenance": "to_measure",
       "formula_subfloor_from_aff": "H_subfloor = H_AFF + t",
       "formula_aff_from_subfloor": "H_AFF = H_subfloor - t",
-      "crew_banner_en": "Bare subfloor is currently down. Add finished floor thickness (+t, est. 3/4 in \u2014 confirm before final box fastening) when measuring up from bare wood.",
-      "crew_banner_es": "Actualmente est\u00e1 descubierto el subpiso de madera. Sume el espesor del piso terminado (+t, est. 3/4 pulg. \u2014 confirmar antes de fijar cajas) al medir desde el subpiso."
+      "crew_banner_en": "Bare subfloor is currently down. Add finished floor thickness (+t, est. 3/4 in — confirm before final box fastening) when measuring up from bare wood.",
+      "crew_banner_es": "Actualmente está descubierto el subpiso de madera. Sume el espesor del piso terminado (+t, est. 3/4 pulg. — confirmar antes de fijar cajas) al medir desde el subpiso.",
+      "crew_banner_ru": "Открыт черновой пол — добавляйте +t (предв. 3/4\", уточнить на месте) ко всем высотам AFF от чернового пола."
     },
     "wall_substrate_locks_2026_11_20": {
       "kitchen_drywall_in": 0.5,
@@ -108,8 +110,8 @@
         "exclusion_zones": [
           {
             "id": "d04-panel-back-no-screw",
-            "label_en": "NO SCREWS / NO BOXES / NO BACK ENTRY \u2014 Dining Subpanel D04 Can Behind",
-            "label_es": "PROHIBIDO TORNILLOS / CAJAS / PASAR CABLES \u2014 Respaldo Tablero D04 (Comedor)",
+            "label_en": "NO SCREWS / NO BOXES / NO BACK ENTRY — Dining Subpanel D04 Can Behind",
+            "label_es": "PROHIBIDO TORNILLOS / CAJAS / PASAR CABLES — Respaldo Tablero D04 (Comedor)",
             "s_from_se_start_in": 13.0,
             "s_from_se_end_in": 27.5,
             "panel_cl_from_se_model_in": 20.25,
@@ -154,7 +156,7 @@
             "start_in": 36.0,
             "end_in": 48.0,
             "label_en": "12 in Trash Pullout (Nov 22 locked)",
-            "label_es": "Basura Extra\u00edble 12 pulg. (22 nov)"
+            "label_es": "Basura Extraíble 12 pulg. (22 nov)"
           },
           {
             "id": "cab-s-dw",
@@ -171,7 +173,7 @@
             "end_in": 102.0,
             "center_in": 87.0,
             "status": "hold_field_verify_6hvjQGR85r5gFjg7",
-            "label_en": "30 in Sink Base (C3 \u2014 CL 87 in plan-derived; verify common zero)",
+            "label_en": "30 in Sink Base (C3 — CL 87 in plan-derived; verify common zero)",
             "label_es": "Gabinete Fregadero 30 pulg. (Eje 87 pulg.; verificar en obra)"
           },
           {
@@ -299,13 +301,13 @@
         "44_aff_ke_revi": {
           "aff_in": 44.0,
           "above_counter_in": 8.0,
-          "label_en": "44 in above floor (8 in above counter \u2014 KE Rev I)",
+          "label_en": "44 in above floor (8 in above counter — KE Rev I)",
           "label_es": "44 pulg. sobre piso (8 pulg. sobre cubierta)"
         },
         "41_aff_ks7_r8": {
           "aff_in": 41.0,
           "above_counter_in": 5.0,
-          "label_en": "41 in above floor (5 in above counter \u2014 K-S7 proposal)",
+          "label_en": "41 in above floor (5 in above counter — K-S7 proposal)",
           "label_es": "41 pulg. sobre piso (5 pulg. sobre cubierta)"
         }
       }
@@ -315,13 +317,13 @@
       "options": {
         "air_switch_and_wireless_remote": {
           "label_en": "Counter Air Button (Disposal) + Wireless Remote at S2 (Zero Sink Switch Box)",
-          "label_es": "Bot\u00f3n de Aire en Cubierta (Triturador) + Control Inal\u00e1mbrico en S2 (Sin Caja de Interruptor)",
+          "label_es": "Botón de Aire en Cubierta (Triturador) + Control Inalámbrico en S2 (Sin Caja de Interruptor)",
           "requires_14_3_traveler": false,
           "saves_14_3_ft": 30.3
         },
         "wired_2gang_sink_switch": {
           "label_en": "Wired 2-Gang Switch Box East of Sink @ 70 in (Disposal + 3-Way Task Lights)",
-          "label_es": "Caja Doble Cableada al Este del Fregadero a 70 pulg. (Triturador + Luces 3 V\u00edas)",
+          "label_es": "Caja Doble Cableada al Este del Fregadero a 70 pulg. (Triturador + Luces 3 Vías)",
           "requires_14_3_traveler": true,
           "adds_14_3_ft": 30.3
         }
@@ -338,8 +340,8 @@
             89.75
           ],
           "offset_from_south_wall_in": 14.5,
-          "label_en": "3 Task Lights @ 17-3/4, 53-3/4, 89-3/4 in (positions provisional \u2014 sink CL87 / window alignment HOLD)",
-          "label_es": "3 Luces de Tarea a 17-3/4, 53-3/4, 89-3/4 pulg. (posiciones provisionales \u2014 eje87/ventana EN ESPERA)"
+          "label_en": "3 Task Lights @ 17-3/4, 53-3/4, 89-3/4 in (positions provisional — sink CL87 / window alignment HOLD)",
+          "label_es": "3 Luces de Tarea a 17-3/4, 53-3/4, 89-3/4 pulg. (posiciones provisionales — eje87/ventana EN ESPERA)"
         },
         "two_pendants_sink": {
           "count": 2,
@@ -348,8 +350,8 @@
             102.0
           ],
           "offset_from_south_wall_in": 15.0,
-          "label_en": "2 Pendants @ 78 and 102 in (historical spacing \u2014 revised sink CL87 / alignment HOLD)",
-          "label_es": "2 Colgantes a 78 y 102 pulg. (separaci\u00f3n anterior \u2014 eje87/alineaci\u00f3n EN ESPERA)"
+          "label_en": "2 Pendants @ 78 and 102 in (historical spacing — revised sink CL87 / alignment HOLD)",
+          "label_es": "2 Colgantes a 78 y 102 pulg. (separación anterior — eje87/alineación EN ESPERA)"
         }
       }
     },
@@ -358,7 +360,7 @@
       "options": {
         "df_breaker_at_d04": {
           "label_en": "Dual-Function 15A Breaker at D04 (Code-clean; check Viking igniter note)",
-          "label_es": "Interruptor Doble Funci\u00f3n 15A en D04"
+          "label_es": "Interruptor Doble Función 15A en D04"
         },
         "afci_breaker_plus_accessible_deadfront_gfci": {
           "label_en": "15A AFCI Breaker at D04 + Accessible Dead-Front GFCI (Electrician option)",
@@ -370,12 +372,12 @@
       "default": "in_wall_bored_bands_ke_revi",
       "options": {
         "in_wall_bored_bands_ke_revi": {
-          "label_en": "In-Wall Horizontal Bored Bands Around SE Corner (30/26/24/20 in \u2014 saves ~115 ft Romex)",
+          "label_en": "In-Wall Horizontal Bored Bands Around SE Corner (30/26/24/20 in — saves ~115 ft Romex)",
           "label_es": "En Muro por Franjas Perforadas en Esquina SE (30/26/24/20 pulg.)"
         },
         "via_attic_overhead_e20": {
           "label_en": "Up to Attic & Drop Down South Wall (Use if corner framing blocks boring)",
-          "label_es": "Subir al \u00c1tico y Bajar por Muro Sur"
+          "label_es": "Subir al Ático y Bajar por Muro Sur"
         }
       }
     }
@@ -403,301 +405,290 @@
       "height": 78.0
     },
     "planning_gates_project_planning_only": [
-      "Rescheduled NEXT HVAC/Electrical Walkthrough: Reconcile signed NEXT #5153-3 80A/#4 Cu feeder vs E20-R1 100A/#3 Cu THWN-2 owner target.",
-      "Hold 6hvRcQ4XC9mr56g7: Side-entry notches on D04 on HOLD; route exits vertically through top header to attic or approved in-wall stud bands \u2014 NEVER through panel back.",
-      "Hold 6hvjQ8qJXqR8Cfj7: Do not pull interior kitchen wire or close drywall until rough-in layout and trade release are confirmed."
+      "HOLD 1 — Non-Kitchen Empty-ENT / No-Wire-Pull-Before-Inspection (6hvRcQ7Gmh3fG5m7): Do NOT pull wire through held closed-wall ENT runs for ALL new #10 common-room drops (D2, D3, L2, L5, H1, B1-B5) until owner/C-10 post-inspection release.",
+      "HOLD 2 — D04 Subpanel Side-Entry Notch & Framing-Closure HOLD (6hvRcQ4XC9mr56g7): Reconcile 80A/#4 Cu vs 100A/#3 Cu feeder with NEXT HVAC before cutting side-entry notches or closing framing; ZERO screws/boxes in Kitchen back zone (13\"-27-1/2\" N, 53\"-77\" AFF).",
+      "HOLD 3 — Attic Door-4 24\"x36\" Hatch Cut HOLD (6j3RvWmJ329qPCc7) & @verification-photo Pre-Close-In Gate: Do NOT cut hatch or close walls before rescheduled NEXT planning walkthrough markout and required @verification-photo evidence; verify South window CL (87\" vs 90\" W) before fastening South 2 and Under-Sink 2-Gang."
     ],
     "slots_1_to_20": [
       {
         "space": 1,
         "id": "SA-A",
         "group": "kitchen",
-        "serves_en": "East Counter Outlets (E1, E2)",
-        "serves_es": "Contactos Cubierta Este (E1, E2)",
+        "status": "NEW",
         "amps": 20,
         "poles": 1,
-        "breaker_type": "Dual-Function (AFCI+GFCI)",
-        "eaton_cat": "BRN120DF",
-        "cable": "12/2 Cu NM-B",
-        "route_mode": "in_wall_east_50in_band",
-        "net_ft_ke_revi": 10.5,
-        "allowance_ft_e20": 45.0
+        "breaker_type": "AFCI-Only + Wall 20A Slim GFCI",
+        "eaton_cat": "BRN120AFCS",
+        "cable": "12/2 Cu Yellow",
+        "serves_en": "Kitchen East Counter (East 1 @ 10\" N GFCI -> East 2 @ 45\" N LOAD)",
+        "serves_es": "Cubierta Este Cocina (Este 1 @ 10\" N GFCI -> Este 2 @ 45\" N LOAD)",
+        "serves_ru": "Столешница Восток (East 1 @ 10\" С УЗО -> East 2 @ 45\" С LOAD)"
       },
       {
         "space": 2,
         "id": "SA-B",
         "group": "kitchen",
-        "serves_en": "South Counter Outlets (S1, S2)",
-        "serves_es": "Contactos Cubierta Sur (S1, S2)",
+        "status": "NEW",
         "amps": 20,
         "poles": 1,
-        "breaker_type": "Dual-Function (AFCI+GFCI)",
-        "eaton_cat": "BRN120DF",
-        "cable": "12/2 Cu NM-B",
-        "route_mode": "in_wall_south_30in_band",
-        "net_ft_ke_revi": 16.0,
-        "allowance_ft_e20": 65.0
+        "breaker_type": "AFCI-Only + Wall 20A Slim GFCI",
+        "eaton_cat": "BRN120AFCS",
+        "cable": "12/2 Cu Yellow",
+        "serves_en": "Kitchen South Counter (South 1 @ 24\" W GFCI -> South 2 @ 62\" W* LOAD)",
+        "serves_es": "Cubierta Sur Cocina (Sur 1 @ 24\" O GFCI -> Sur 2 @ 62\" O* LOAD)",
+        "serves_ru": "Столешница Юг (South 1 @ 24\" З УЗО -> South 2 @ 62\" З* LOAD)"
       },
       {
         "space": 3,
         "id": "SA-C",
         "group": "kitchen",
-        "serves_en": "West Range-Wall Counter Outlets (W1, W2)",
-        "serves_es": "Contactos Cubierta Oeste (W1, W2)",
+        "status": "NEW",
         "amps": 20,
         "poles": 1,
-        "breaker_type": "Dual-Function (AFCI+GFCI)",
-        "eaton_cat": "BRN120DF",
-        "cable": "12/2 Cu NM-B",
-        "route_mode": "attic_to_west_50in_band",
-        "net_ft_ke_revi": 39.0,
-        "allowance_ft_e20": 85.0
+        "breaker_type": "AFCI-Only + Wall 20A Slim GFCI",
+        "eaton_cat": "BRN120AFCS",
+        "cable": "12/2 Cu Yellow",
+        "serves_en": "Kitchen West Counter (West 1 @ 9\" N GFCI -> West 2 @ 57\" N LOAD, ~1\" tile rings)",
+        "serves_es": "Cubierta Oeste Cocina (Oeste 1 @ 9\" N GFCI -> Oeste 2 @ 57\" N LOAD, aros ~1\")",
+        "serves_ru": "Столешница Запад (West 1 @ 9\" С УЗО -> West 2 @ 57\" С LOAD, рамки ~1\")"
       },
       {
         "space": 4,
         "id": "REF",
         "group": "kitchen",
-        "serves_en": "Haier Refrigerator (Single Outlet)",
-        "serves_es": "Refrigerador Haier (Contacto Sencillo)",
+        "status": "NEW",
         "amps": 20,
         "poles": 1,
-        "breaker_type": "Dual-Function (AFCI+GFCI)",
-        "eaton_cat": "BRN120DF",
-        "cable": "12/2 Cu NM-B",
-        "route_mode": "in_wall_east_52_5in_band",
-        "net_ft_ke_revi": 10.1,
-        "allowance_ft_e20": 35.0
+        "breaker_type": "Dual-Function AFCI/GFCI at Panel",
+        "eaton_cat": "BRN120A1CS",
+        "cable": "12/2 Cu Yellow",
+        "serves_en": "Haier 28\" Fridge REF-1 @ 68\" N, 15\" AFF — 15A White TR Recessed Duplex (CEC/NEC 210.21(B)(3)) or 20A Single Recessed (5-20R)",
+        "serves_es": "Refrigerador Haier 28\" REF-1 @ 68\" N, 15\" AFF — Doble Empotrado 15A TR Blanco (210.21(B)(3)) o Sencillo 20A (5-20R)",
+        "serves_ru": "Холодильник Haier 28\" REF-1 @ 68\" С, 15\" AFF — двойная утопленная 15А TR (210.21(B)(3)) или одиночная 20А (5-20R)"
       },
       {
         "space": 5,
         "id": "DW",
         "group": "kitchen",
-        "serves_en": "24 in Dishwasher (Sink-Base 2-Gang, Left)",
-        "serves_es": "Lavavajillas 24 pulg. (Caja Doble Bajo Fregadero)",
-        "amps": 15,
+        "status": "NEW",
+        "amps": 20,
         "poles": 1,
-        "breaker_type": "Dual-Function (AFCI+GFCI)",
-        "eaton_cat": "BRN115DF",
-        "cable": "14/2 Cu NM-B",
-        "route_mode": "in_wall_south_24in_band",
-        "net_ft_ke_revi": 13.6,
-        "allowance_ft_e20": 25.0
+        "breaker_type": "AFCI-Only + Under-Sink 20A Slim GFCI (LINE-only)",
+        "eaton_cat": "BRN120AFCS",
+        "cable": "12/2 Cu Yellow",
+        "serves_en": "24\" Finished-Front Dishwasher (Under-Sink 2-Gang LEFT yoke @ 76\" W*, 14\" AFF, separate neutral)",
+        "serves_es": "Lavavajillas 24\" Frente Terminado (Caja Doble Bajo Tarja IZQ. @ 76\" O*, 14\" AFF, neutro separado)",
+        "serves_ru": "Посудомойка 24\" (левый суппорт двойной коробки под мойкой @ 76\" З*, 14\" AFF, отд. нейтраль)"
       },
       {
         "space": 6,
         "id": "GD",
         "group": "kitchen",
-        "serves_en": "Garbage Disposal (Sink-Base 2-Gang, Right)",
-        "serves_es": "Triturador de Basura (Caja Doble Bajo Fregadero)",
+        "status": "NEW",
         "amps": 15,
         "poles": 1,
-        "breaker_type": "Dual-Function (AFCI+GFCI)",
-        "eaton_cat": "BRN115DF",
-        "cable": "14/2 Cu NM-B",
-        "route_mode": "in_wall_south_26in_band",
-        "net_ft_ke_revi": 17.5,
-        "allowance_ft_e20": 35.0
+        "breaker_type": "AFCI-Only + Under-Sink 15A (5-15R) Slim GFCI (LINE-only)",
+        "eaton_cat": "BRN115AFCS",
+        "cable": "14/2 Cu White",
+        "serves_en": "Garbage Disposal (Under-Sink 2-Gang RIGHT yoke @ 76\" W*, 14\" AFF + Air Button @ 90\" W*)",
+        "serves_es": "Triturador (Caja Doble Bajo Tarja DER. @ 76\" O*, 14\" AFF + Botón Aire @ 90\" O*)",
+        "serves_ru": "Измельчитель (правый суппорт под мойкой @ 76\" З*, 14\" AFF + пневмокнопка @ 90\" З*)"
       },
       {
         "space": 7,
         "id": "RG",
         "group": "kitchen",
-        "serves_en": "Viking 30 in Gas Range Igniter/Light",
-        "serves_es": "Estufa de Gas Viking 30 pulg.",
+        "status": "NEW",
         "amps": 15,
         "poles": 1,
-        "breaker_type": "Dual-Function (or AFCI + Dead-Front GFCI per K-E03)",
-        "eaton_cat": "BRN115DF",
-        "cable": "14/2 Cu NM-B",
-        "route_mode": "attic_to_west_low_zone",
-        "net_ft_ke_revi": 34.8,
-        "allowance_ft_e20": 45.0
+        "breaker_type": "Dual-Function AFCI/GFCI at Panel*",
+        "eaton_cat": "BRN115A1CS / BRP115DF",
+        "cable": "14/2 Cu White",
+        "serves_en": "Viking 30\" Gas Range RG-1 (15A White TR Recessed @ West 33\" N, 3\" AFF; *check Viking manual p. 4 with C-10)",
+        "serves_es": "Estufa de Gas Viking 30\" RG-1 (Empotrado 15A TR @ Oeste 33\" N, 3\" AFF; *revisar manual p. 4 con C-10)",
+        "serves_ru": "Газовая плита Viking 30\" RG-1 (утопленная 15А TR @ Запад 33\" С, 3\" AFF; *сверить стр. 4 с C-10)"
       },
       {
         "space": 8,
         "id": "HD",
         "group": "kitchen",
-        "serves_en": "Zephyr Savona Hood (Direct Hardwire @ 83-86 in + Lock-Off)",
-        "serves_es": "Campana Zephyr (Conexi\u00f3n Directa a 83-86 pulg. + Bloqueo)",
+        "status": "NEW",
         "amps": 15,
         "poles": 1,
-        "breaker_type": "AFCI + Breaker Handle Lock-Off",
-        "eaton_cat": "BRN115AF + BRLW1",
-        "cable": "14/2 Cu NM-B",
-        "route_mode": "attic_to_west_84_5in_1gang",
-        "net_ft_ke_revi": 24.6,
-        "allowance_ft_e20": 50.0,
-        "updated_2026_11_20": true
+        "breaker_type": "AFCI-Only + Lock-Off (BRLWCS, confirm vs BRLW1)",
+        "eaton_cat": "BRN115AFCS + BRLWCS",
+        "cable": "14/2 Cu White",
+        "serves_en": "Zephyr Range Hood Hardwired Flush 1-Gang 2\"x3\" (~1\" proud @ West 33\" +/- 2-1/4\" N, 83\"-86\" AFF; zero outlet/GFCI)",
+        "serves_es": "Campana Zephyr Conexión Directa 1-Gang 2\"x3\" (~1\" salida @ Oeste 33\" +/- 2-1/4\" N, 83\"-86\" AFF)",
+        "serves_ru": "Вытяжка Zephyr прямое подключение 1-Gang 2\"x3\" (~1\" выступ @ Запад 33\" +/- 2-1/4\" С, 83\"-86\" AFF)"
       },
       {
         "space": 9,
         "id": "LT",
         "group": "kitchen",
-        "serves_en": "Kitchen Main Light + South Task Lights + Opt. Under-Cab",
-        "serves_es": "Luz Principal + Luces sobre Fregadero + Bajo Gabinete Opc.",
+        "status": "NEW",
         "amps": 15,
         "poles": 1,
-        "breaker_type": "AFCI",
-        "eaton_cat": "BRN115AF",
-        "cable": "14/2 Cu NM-B (+ 14/3 only if wired 3-way)",
-        "route_mode": "attic_to_north_entry_and_ceiling",
-        "net_ft_14_2_ke_revi": 69.3,
-        "net_ft_14_3_optional": 30.3,
-        "allowance_ft_e20": 65.0
+        "breaker_type": "AFCI-Only",
+        "eaton_cat": "BRN115AFCS",
+        "cable": "14/2 Cu White",
+        "serves_en": "Kitchen Lights (Entry 3-Switch @ North 6\" W of NE, 48\" AFF -> Main, Sink Pendants 75\"/99\" W, Under-Cab LEDs)",
+        "serves_es": "Luces de Cocina (3-Apagadores @ Norte 6\" O de NE, 48\" AFF -> Principal, Colgantes 75\"/99\", Bajo Gabinete)",
+        "serves_ru": "Свет кухни (3-выключатель @ Север 6\" З от СВ, 48\" AFF -> основной, подвесы 75\"/99\", подсветка)"
       },
       {
         "space": 10,
-        "id": "HVAC",
-        "group": "unit_other",
-        "serves_en": "Attic Furnace (Carrier/Bryant Legacy 45,000 BTU, 80% AFUE) via Disconnect",
-        "serves_es": "Calefactor en \u00c1tico (Carrier/Bryant Legacy 45,000 BTU) con Desconectador",
-        "amps": 15,
+        "id": "COMMON-R",
+        "group": "unit",
+        "status": "NEW ONLY",
+        "amps": 20,
         "poles": 1,
-        "breaker_type": "Standard (confirm Carrier nameplate MOP at NEXT walkthrough)",
-        "eaton_cat": "BR115",
-        "cable": "14/2 Cu NM-B",
-        "route_mode": "attic",
-        "net_ft_ew2": 31.2
+        "breaker_type": "AFCI-Only",
+        "eaton_cat": "BRN120AFCS",
+        "cable": "12/2 Cu Yellow",
+        "serves_en": "New Common-Room Outlets ONLY (D2, D3, L2, L5, H1 Plain White TR @ 18\" AFF + Bed B1-B5 Plain Black TR @ 11-1/2\" AFF; empty-ENT hold)",
+        "serves_es": "SOLO Contactos Nuevos Comunes (D2, D3, L2, L5, H1 Blancos @ 18\" AFF + Rec B1-B5 Negros @ 11-1/2\" AFF; pausa ENT)",
+        "serves_ru": "ТОЛЬКО новые розетки комнат (D2, D3, L2, L5, H1 белые @ 18\" AFF + спальня B1-B5 чёрные @ 11-1/2\" AFF; пауза ENT)"
       },
       {
         "space": 11,
-        "id": "LIV",
-        "group": "unit_other",
-        "serves_en": "Living Outlets L1-L6 + Hall H1 (ENT hold check)",
-        "serves_es": "Contactos Sala L1-L6 + Pasillo H1",
-        "amps": 20,
+        "id": "SPARE-11",
+        "group": "spare",
+        "status": "SPARE",
+        "amps": 0,
         "poles": 1,
-        "breaker_type": "AFCI",
-        "eaton_cat": "BRN120AF",
-        "cable": "12/2 Cu NM-B (hold 6hvRcQ7Gmh3fG5m7)",
-        "route_mode": "attic_jb_liv",
-        "net_ft_ew2": 196.5
+        "breaker_type": "Open Spare",
+        "eaton_cat": "Open Spare",
+        "cable": "-",
+        "serves_en": "Open Spare (Future Bedroom/Room Split from Attic J-Box)",
+        "serves_es": "Reserva Libre (División futura recámara/cuartos desde Caja Ático)",
+        "serves_ru": "Свободный резерв (будущее разделение спальни из чердачной коробки)"
       },
       {
         "space": 12,
-        "id": "DIN",
-        "group": "unit_other",
-        "serves_en": "Dining Outlets D1-D4 (no D5 on D04; D6 pocket hold)",
-        "serves_es": "Contactos Comedor D1-D4",
-        "amps": 20,
+        "id": "SPARE-12",
+        "group": "spare",
+        "status": "SPARE",
+        "amps": 0,
         "poles": 1,
-        "breaker_type": "AFCI",
-        "eaton_cat": "BRN120AF",
-        "cable": "12/2 Cu NM-B (hold 6hvRcQ7Gmh3fG5m7)",
-        "route_mode": "attic_jb_din",
-        "net_ft_ew2": 147.0
+        "breaker_type": "Open Spare",
+        "eaton_cat": "Open Spare",
+        "cable": "-",
+        "serves_en": "Open Spare (Original Living/Dining/Bed/Hall Lights & Switches Stay on Existing Panel — 0 Spaces)",
+        "serves_es": "Reserva Libre (Luces y apagadores originales quedan en Panel Existente — 0 espacios)",
+        "serves_ru": "Свободный резерв (родной свет и выключатели остаются на старом щите — 0 мест)"
       },
       {
         "space": 13,
-        "id": "BED",
-        "group": "unit_other",
-        "serves_en": "Bedroom Outlets B1-B5 + Closet LV Switch",
-        "serves_es": "Contactos Rec\u00e1mara B1-B5 + Luz Cl\u00f3set",
+        "id": "BATH",
+        "group": "unit",
+        "status": "NEW",
         "amps": 20,
         "poles": 1,
-        "breaker_type": "AFCI",
-        "eaton_cat": "BRN120AF",
-        "cable": "12/2 Cu NM-B (hold 6hvRcQ7Gmh3fG5m7)",
-        "route_mode": "attic_jb_bed",
-        "net_ft_ew2": 149.9
+        "breaker_type": "Standard (AFCI-Exempt CEC 210.12(B)) + 2x 20A Slim LINE GFCIs",
+        "eaton_cat": "BR120",
+        "cable": "100% 12/2 Cu Yellow",
+        "serves_en": "Bathroom All-in-One (V1 48\" AFF West & T1 12\"-13\" AFF East LINE GFCIs + Sconces, Damp/Wet Light, Fan; separate pre-tile T1 leg)",
+        "serves_es": "Baño Todo-en-Uno (V1 48\" AFF Oeste y T1 12\"-13\" AFF Este GFCI LINE + Apliques, Luz, Extractor; ramal T1 separado pre-azulejo)",
+        "serves_ru": "Ванная (V1 48\" Запад и T1 12\"-13\" Восток УЗО LINE + бра, свет, вытяжка; отд. спуск T1 до плитки)"
       },
       {
         "space": 14,
-        "id": "BATH-R",
-        "group": "unit_other",
-        "serves_en": "Bathroom Outlets V1 (Vanity) + T1 (Toilet Bidet)",
-        "serves_es": "Contactos Ba\u00f1o V1 (Lavabo) + T1 (Inodoro)",
+        "id": "LAUN",
+        "group": "unit",
+        "status": "NEW",
         "amps": 20,
         "poles": 1,
-        "breaker_type": "GFCI / Dual-Function",
-        "eaton_cat": "BRN120GF",
-        "cable": "12/2 Cu NM-B",
-        "route_mode": "attic_jb_br",
-        "net_ft_ew2": 64.4
+        "breaker_type": "Dual-Function AFCI/GFCI at Panel",
+        "eaton_cat": "BRN120A1CS",
+        "cable": "12/2 Cu Yellow",
+        "serves_en": "Laundry LG WKG101HVA WashTower (1x Plain White TR Duplex East Wall @ 38\" AFF; clears 8-1/4\" Murphy door)",
+        "serves_es": "Lavandería LG WKG101HVA WashTower (1x Contacto Doble Blanco TR Muro Este @ 38\" AFF; libra puerta Murphy 8-1/4\")",
+        "serves_ru": "Прачечная LG WKG101HVA WashTower (1x белая двойная TR Восток @ 38\" AFF; зазор двери Murphy 8-1/4\")"
       },
       {
         "space": 15,
-        "id": "BATH-L",
-        "group": "unit_other",
-        "serves_en": "Bathroom Ceiling Light, Vanity Light & Humidity Fan",
-        "serves_es": "Luces y Extractor de Humedad de Ba\u00f1o",
-        "amps": 15,
+        "id": "HVAC",
+        "group": "unit",
+        "status": "NEXT HVAC",
+        "amps": 20,
         "poles": 1,
-        "breaker_type": "AFCI / Standard",
-        "eaton_cat": "BRN115AF",
-        "cable": "14/2 Cu NM-B",
-        "route_mode": "attic_jb_bl",
-        "net_ft_ew2": 91.0
+        "breaker_type": "15A/20A per Nameplate (NEXT HVAC Scope)",
+        "eaton_cat": "NEXT HVAC",
+        "cable": "12/2 Cu Yellow",
+        "serves_en": "Attic Furnace F1 + Local Disconnect @ (174\", 258\") — NEXT HVAC supplies & terminates",
+        "serves_es": "Calefactor Ático F1 + Desconectador Local @ (174\", 258\") — Alcance NEXT HVAC",
+        "serves_ru": "Печь на чердаке F1 + рубильник @ (174\", 258\") — зона NEXT HVAC"
       },
       {
         "space": 16,
-        "id": "LAUN-W",
-        "group": "unit_other",
-        "serves_en": "Laundry Closet Washer Receptacle (2-Gang Left)",
-        "serves_es": "Contacto Lavadora (Caja Doble Izq.)",
-        "amps": 20,
+        "id": "ATTIC-SVC",
+        "group": "unit",
+        "status": "NEXT HVAC",
+        "amps": 15,
         "poles": 1,
-        "breaker_type": "Dual-Function",
-        "eaton_cat": "BRN120DF",
-        "cable": "12/2 Cu NM-B",
-        "route_mode": "attic_direct",
-        "net_ft_ew2": 45.5
+        "breaker_type": "15A AFCI/Std + LINE-Only 15A TR GFCI (NEXT HVAC Scope)",
+        "eaton_cat": "NEXT HVAC",
+        "cable": "14/2 Cu White",
+        "serves_en": "Attic Service LINE GFCI <=25 ft (LOAD taped), Hatch Switch outside Door 4, 2x Enclosed LEDs (Smoke/CO = 10-yr sealed battery)",
+        "serves_es": "Servicio Ático GFCI LINE <=25 pies (LOAD encintado), Apagador fuera Puerta 4, 2x LEDs cerrados (Humo/CO batería 10 años)",
+        "serves_ru": "Сервис чердака УЗО LINE <=25 фут. (LOAD изолирован), выкл. у Двери 4, 2x LED (Дым/CO батарея 10 лет)"
       },
       {
         "space": 17,
-        "id": "LTG",
-        "group": "unit_other",
-        "serves_en": "Whole-Unit Ceiling Lights + Interconnected Smoke/CO Alarms",
-        "serves_es": "Luces Generales + Detectores Humo/CO",
-        "amps": 15,
+        "id": "SPARE-17",
+        "group": "spare",
+        "status": "SPARE",
+        "amps": 0,
         "poles": 1,
-        "breaker_type": "AFCI",
-        "eaton_cat": "BRN115AF",
-        "cable": "14/2 + 14/3 Cu NM-B",
-        "route_mode": "attic_jb_lt",
-        "net_ft_ew2": 179.9
+        "breaker_type": "Open Spare",
+        "eaton_cat": "Open Spare",
+        "cable": "-",
+        "serves_en": "Open Spare (Future Living/Dining Split)",
+        "serves_es": "Reserva Libre (División futura Sala/Comedor)",
+        "serves_ru": "Свободный резерв (будущее разделение гостиной/столовой)"
       },
       {
         "space": 18,
-        "id": "LAUN-D",
-        "group": "unit_other",
-        "serves_en": "Laundry Closet Gas Dryer 120V Receptacle (2-Gang Right)",
-        "serves_es": "Contacto Secadora de Gas 120V (Caja Doble Der.)",
-        "amps": 15,
+        "id": "SPARE-18",
+        "group": "spare",
+        "status": "SPARE",
+        "amps": 0,
         "poles": 1,
-        "breaker_type": "Dual-Function",
-        "eaton_cat": "BRN115DF",
-        "cable": "14/2 Cu NM-B",
-        "route_mode": "attic_direct",
-        "net_ft_ew2": 45.5
+        "breaker_type": "Open Spare",
+        "eaton_cat": "Open Spare",
+        "cable": "-",
+        "serves_en": "Open Spare (Future Bedroom Split)",
+        "serves_es": "Reserva Libre (División futura Recámara)",
+        "serves_ru": "Свободный резерв (будущее разделение спальни)"
       },
       {
         "space": 19,
-        "id": "SPARE",
+        "id": "SPARE-19",
         "group": "spare",
-        "serves_en": "Open Spare Space (Reserved for future load)",
-        "serves_es": "Espacio Libre de Reserva",
+        "status": "SPARE",
         "amps": 0,
         "poles": 1,
-        "breaker_type": "Blank / Spare",
-        "eaton_cat": "Filler",
-        "cable": "None",
-        "route_mode": "none",
-        "net_ft_ew2": 0.0
+        "breaker_type": "Open Spare",
+        "eaton_cat": "Open Spare",
+        "cable": "-",
+        "serves_en": "Open Spare (Future Toilet Bidet Split from Bath J-Box)",
+        "serves_es": "Reserva Libre (Futuro Bidet Inodoro desde Caja Baño)",
+        "serves_ru": "Свободный резерв (будущее биде от коробки ванной)"
       },
       {
         "space": 20,
-        "id": "ATTIC",
-        "group": "unit_other",
-        "serves_en": "Attic Service Outlet (<=25 ft of Furnace) + Hatch Switched Light",
-        "serves_es": "Contacto de Servicio en \u00c1tico + Luz con Interruptor en Escotilla",
-        "amps": 15,
+        "id": "SPARE-20",
+        "group": "spare",
+        "status": "SPARE",
+        "amps": 0,
         "poles": 1,
-        "breaker_type": "GFCI / Dual-Function",
-        "eaton_cat": "BRN115DF",
-        "cable": "14/2 Cu NM-B",
-        "route_mode": "attic_direct",
-        "net_ft_ew2": 39.2
+        "breaker_type": "Open Spare",
+        "eaton_cat": "Open Spare",
+        "cable": "-",
+        "serves_en": "Open Spare (Future Expansion)",
+        "serves_es": "Reserva Libre (Expansión futura)",
+        "serves_ru": "Свободный резерв (дальнейшее расширение)"
       }
     ],
     "active_new_subpanel_circuits": 14,
@@ -710,7 +701,22 @@
       19,
       20
     ],
-    "reused_existing_panel_rule": "Reused original room lights/switches and reused common-room outlets stay on Unit 4 Existing Panel (0 spaces used on new 20-space Eaton BRP20L125G subpanel); Space #10 feeds newly pulled 12/2 common-room outlet drops only."
+    "reused_existing_panel_rule": "Reused original room lights/switches and reused common-room outlets stay on Unit 4 Existing Panel (0 spaces used on new 20-space Eaton BRP20L125G subpanel); Space #10 feeds newly pulled 12/2 common-room outlet drops only.",
+    "unit_model_coords_in": {
+      "x": 147.0,
+      "y": 213.75
+    },
+    "protection_architecture": "Option 2 Wall-Reset Hybrid AFCI/GFCI (Zero Double-GFCI)",
+    "trade_scope_split": {
+      "owner_supplied_breakers": 12,
+      "owner_supplied_handle_locks": "1x BRLWCS (confirm vs BRLW1)",
+      "owner_supplied_tr_receptacles": 23,
+      "next_hvac_scope_circuits": [
+        15,
+        16
+      ],
+      "note": "Owner supplies 12 subpanel breakers (#1-#10, #13, #14), 1x BRLWCS hood lock (confirm vs BRLW1), and 23 TR wall outlets. NEXT HVAC supplies and terminates #15 (Attic Furnace F1) and #16 (Attic Service Outlet & Utility Lights)."
+    }
   },
   "kitchen_devices": [
     {
@@ -759,7 +765,7 @@
       "measure_boundary": "aff",
       "provenance": "manual-specified",
       "crew_note_en": "Centered in shifted 54-82 in Haier fridge bay (QJS15HYRFS); confirm rear cord pocket height.",
-      "crew_note_es": "Centrado en la bah\u00eda del refrigerador Haier (54-82 pulg.); confirmar hueco trasero."
+      "crew_note_es": "Centrado en la bahía del refrigerador Haier (54-82 pulg.); confirmar hueco trasero."
     },
     {
       "id": "S1",
@@ -815,7 +821,7 @@
       "measure_boundary": "aff",
       "provenance": "plan-derived placement HOLD",
       "crew_note_en": "Inside 72-102 in sink base, 11 in east of 87 in center drain; NEVER behind 48-72 in dishwasher. Keep separate labeled neutrals.",
-      "crew_note_es": "Dentro del gabinete del fregadero (72-102 pulg.), a 11 pulg. del desag\u00fce en 87 pulg.; NUNCA detr\u00e1s del lavavajillas (48-72 pulg.)."
+      "crew_note_es": "Dentro del gabinete del fregadero (72-102 pulg.), a 11 pulg. del desagüe en 87 pulg.; NUNCA detrás del lavavajillas (48-72 pulg.)."
     },
     {
       "id": "GD-AIR-OR-SW",
@@ -835,7 +841,7 @@
       "measure_boundary": "aff",
       "provenance": "to_confirm_option",
       "crew_note_en": "Default: sink-deck air push button (no wall switch box at sink). Toggleable to wired wall switch @ 70 in.",
-      "crew_note_es": "Por defecto: bot\u00f3n de aire en la cubierta junto a la llave (sin caja en pared)."
+      "crew_note_es": "Por defecto: botón de aire en la cubierta junto a la llave (sin caja en pared)."
     },
     {
       "id": "W1",
@@ -903,8 +909,8 @@
       "measure_boundary": "aff",
       "provenance": "owner-locked (kitchen/SPEC.md 2026-11-20 02:48 PT)",
       "supersedes": "Supersedes K-S7 100 in box, KE-04 104 in box, and Nov 19 4x4 offset box at 100 in",
-      "crew_note_en": "HD-1 flush one-gang ~83\u201386in AFF; Viking1-inch island trim only. Match actual OEM knockout/mounting constraints; old4x4/mud-ring104in instructions retired.",
-      "crew_note_es": "HD-1 caja sencilla al ras ~83\u201386pulg. sobre piso terminado; solo remate Viking de1pulg. Seguir orificio y montaje reales del fabricante; caja4x4/aro a104pulg. retirados."
+      "crew_note_en": "HD-1 flush one-gang ~83–86in AFF; Viking1-inch island trim only. Match actual OEM knockout/mounting constraints; old4x4/mud-ring104in instructions retired.",
+      "crew_note_es": "HD-1 caja sencilla al ras ~83–86pulg. sobre piso terminado; solo remate Viking de1pulg. Seguir orificio y montaje reales del fabricante; caja4x4/aro a104pulg. retirados."
     },
     {
       "id": "SW-ENTRY",
@@ -932,7 +938,7 @@
       "measure_boundary": "wall_to_wall",
       "provenance": "plan-derived",
       "crew_note_en": "Centered in open kitchen work floor between counter fronts.",
-      "crew_note_es": "Centrada en el \u00e1rea libre de trabajo de la cocina."
+      "crew_note_es": "Centrada en el área libre de trabajo de la cocina."
     },
     {
       "id": "T1-T2-T3",
@@ -953,7 +959,7 @@
       "box_type": "ICAT / Ceiling luminaire boxes (JA8 high-efficacy on dimmer + sink remote)",
       "measure_boundary": "wall_to_wall",
       "provenance": "to_confirm_option",
-      "crew_note_en": "T3 aligns with 87 in sink center (verify common zero before rough-in); 2 pendants at 75 & 99 in (\u00b112 in).",
+      "crew_note_en": "T3 aligns with 87 in sink center (verify common zero before rough-in); 2 pendants at 75 & 99 in (±12 in).",
       "crew_note_es": "T3 alineada con eje de 87 pulg. del fregadero; 2 colgantes a 75 y 99 pulg."
     }
   ],
@@ -976,7 +982,7 @@
     }
   },
   "material_takeoff_baseline_zero_prices": {
-    "policy_banner": "Gross Proposed Qty \u2014 Verify On-Hand Stock Before Ordering (Zero Prices / Crew Safe)",
+    "policy_banner": "Gross Proposed Qty — Verify On-Hand Stock Before Ordering (Zero Prices / Crew Safe)",
     "default_waste_pct": 15,
     "alt_waste_pct": 20,
     "tail_allowance_per_box_end_in": 18,
@@ -1054,10 +1060,11 @@
       ],
       "sink_center": 87
     },
-    "basis": "Plan-derived from approved 36+12+24; common SE zero, window/casing and passage require field verification. Electrical placement HELD; old 51\u201375 / 75\u2013105 / CL90 are historical only.",
+    "basis": "Plan-derived from approved 36+12+24; common SE zero, window/casing and passage require field verification. Electrical placement HELD; old 51–75 / 75–105 / CL90 are historical only.",
     "pie_safe": "Weather-seal and cover; no preserved niche or shelves.",
-    "hood": "Viking 1-inch island trim only; HD-1 flush 1-gang approximately83\u201386in AFF; follow OEM and field constraints."
+    "hood": "Viking 1-inch island trim only; HD-1 flush 1-gang approximately83–86in AFF; follow OEM and field constraints."
   },
   "pins": [],
-  "updated_at": "2026-11-25T04:50:00-08:00"
+  "updated_at": "2026-11-29T17:15:00-08:00",
+  "revision_label": "Rev R9"
 }

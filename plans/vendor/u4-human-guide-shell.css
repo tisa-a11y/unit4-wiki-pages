@@ -1845,3 +1845,122 @@ html[data-theme="dark"] .u4-lang-seg .u4-seg-opt.is-active {
 .u4h-siblings a, .u4h-sib-btn {
   white-space: nowrap;
 }
+
+/* U4_SLICE_A_MARGINS_TOPBAR_AND_ROOM_DETAILS_START */
+.u4h-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: 50px;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.u4h-main,
+.u4h-stage {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 24px 92px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .u4h-topbar {
+    min-height: 46px;
+    padding: 8px 12px;
+  }
+  .u4h-main,
+  .u4h-stage {
+    padding: 12px 16px 92px;
+  }
+}
+
+.u4h-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+}
+
+.u4h-banner.is-warn {
+  background: var(--open-soft);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--open);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  color: var(--fg);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.u4h-StatusList {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--fg);
+}
+
+.u4h-StatusList li {
+  margin-bottom: 6px;
+}
+
+.u4h-StatusList li:last-child {
+  margin-bottom: 0;
+}
+
+.u4h-room-elev-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.u4h-room-elev-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.u4h-room-elev-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: #ecefed;
+}
+
+.u4h-room-elev-cap {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 6px 2px 0;
+}
+
+.u4h-datum-strip {
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--fg);
+}
+
+@media (max-width: 720px) {
+  .u4h-room-elev-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* U4_SLICE_A_MARGINS_TOPBAR_AND_ROOM_DETAILS_END */
