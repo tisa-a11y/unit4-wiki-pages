@@ -141,7 +141,7 @@ def main() -> int:
 
     env_smb = dict(os.environ, UNIT4_SMB_CHECK="1") if os.path.isdir(U4_SMB) else None
     run_step("7/8 Offline + SMB Feature Health & Zero-Leak Contracts", [
-        sys.executable, "-m", "unittest", "tests/test_unit4_feature_health.py"
+        sys.executable, "-m", "unittest", "tests/test_unit4_feature_health.py", "tests/test_fast_preflight.py"
     ], env=env_smb)
     venv_py = os.path.join(REPO_ROOT, ".venv", "bin", "python3") if "REPO_ROOT" in globals() else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".venv", "bin", "python3")
     gate_py = venv_py if os.path.isfile(venv_py) else sys.executable

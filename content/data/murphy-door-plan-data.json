@@ -139,13 +139,13 @@
     {
       "id": "clash-murphy-precut-sequence",
       "severity": "HIGH",
-      "en": "Nov 23 Pre-Cut & Sequence Gate: Plan strictly from ordered LG WKG101HVA (55\" depth w/ door open + 4\" rear; legacy Samsung retired). Hold bookcase back/grille cuts until qualified reviewer confirms unobstructed high/low openings using rated free grille area (LG >=48 sq in >=6 ft AFF + >=24 sq in <=1 ft AFF vs. 2025 CMC §504.4.1 100 sq in), and MOVE LG WashTower into closet BEFORE hanging Murphy bookcase door.",
+      "en": "prior check Pre-Cut & Sequence Gate: Plan strictly from ordered LG WKG101HVA (55\" depth w/ door open + 4\" rear; legacy Samsung retired). Hold bookcase back/grille cuts until qualified reviewer confirms unobstructed high/low openings using rated free grille area (LG >=48 sq in >=6 ft AFF + >=24 sq in <=1 ft AFF vs. 2025 CMC §504.4.1 100 sq in), and MOVE LG WashTower into closet BEFORE hanging Murphy bookcase door.",
       "es": "Candado 23 nov: Proyectar solo con LG WKG101HVA (55\" fondo con puerta abierta + 4\" atrás; Samsung retirado). Pausar cortes de respaldo/rejillas hasta confirmar área libre efectiva (LG >=48 sq in >=6 pies NPT + >=24 sq in <=1 pie NPT vs. CMC 2025 §504.4.1 100 sq in) y METER la torre LG al clóset ANTES de colgar la puerta librero Murphy."
     },
     {
       "id": "clash-murphy-pocket-deferred",
       "severity": "MEDIUM",
-      "en": "Older Nov 2 drawings assume a 28\" bathroom pocket door sliding into wall A-B ('no fasteners in pocket cavity'). Per Nov 19 bathroom/SPEC.md, the pocket door is DEFERRED in favor of an outward-swing hinged door — verify actual wall A-B framing on site before placing pivot blocking.",
+      "en": "Older prior check drawings assume a 28\" bathroom pocket door sliding into wall A-B ('no fasteners in pocket cavity'). Per prior check bathroom/SPEC.md, the pocket door is DEFERRED in favor of an outward-swing hinged door — verify actual wall A-B framing on site before placing pivot blocking.",
       "es": "Los planos del 2 nov suponen una puerta corrediza de baño de 28\" dentro del muro A-B. Según bathroom/SPEC.md (19 nov), la corrediza está EN PAUSA — verificar el bastidor real del muro A-B en obra antes de colocar refuerzos de pivote."
     },
     {
@@ -534,33 +534,33 @@
     "where_to_start_es": "Iniciar dentro del Clóset de Lavandería mirando al Este: fotografiar #14 @ 38 pulg. y ducto liso de 4 pulg. sin tornillos, pintar clóset, meter LG WashTower el lunes 14 dic PRIMERO y colgar puerta Murphy AL FINAL."
   },
   "site_state": {
-    "status_now_watermark": "2026-11-30 18:25 PT",
-    "status_now_sha256": "5e16d8217356",
-    "status_now_sha256_12": "5e16d8217356",
+    "status_now_watermark": "2026-12-01 14:48 PT",
+    "status_now_sha256": "fc6e4b3977eb",
+    "status_now_sha256_12": "fc6e4b3977eb",
     "this_week_crew_owner": "Closet paint & Circuit #14 20A outlet -> Move WashTower in BEFORE hanging 5-panel Murphy Door B",
     "installed_on_site": [
-      "Rough-in reported done by Tisa on scheduled date and closed/reconciled on Todoist scheduled date",
-      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired scheduled date)",
+      "Rough-in reported done by Tisa and closed/reconciled on Todoist prior check",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired prior check)",
       "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
-      "Assess the blocking obstructing the gas box — recorded complete by assigned installer scheduled date",
-      "Reposition the gas box and fit its trim — recorded complete by assigned installer scheduled date",
-      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer scheduled date",
-      "scheduled date reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
+      "Assess the blocking obstructing the gas box — recorded complete by assigned installer prior check",
+      "Reposition the gas box and fit its trim — recorded complete by assigned installer prior check",
+      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer prior check",
+      "prior check reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
     ],
     "verified_installed": [
-      "Rough-in reported done by Tisa on scheduled date and closed/reconciled on Todoist scheduled date",
-      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired scheduled date)",
+      "Rough-in reported done by Tisa and closed/reconciled on Todoist prior check",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired prior check)",
       "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
-      "Assess the blocking obstructing the gas box — recorded complete by assigned installer scheduled date",
-      "Reposition the gas box and fit its trim — recorded complete by assigned installer scheduled date",
-      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer scheduled date",
-      "scheduled date reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
+      "Assess the blocking obstructing the gas box — recorded complete by assigned installer prior check",
+      "Reposition the gas box and fit its trim — recorded complete by assigned installer prior check",
+      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer prior check",
+      "prior check reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
     ],
     "active_holds": [
       "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify",
       "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase",
       "**Power (Rev R4/R5 Circuit #14):** Single **20A · YELLOW 12/2 TR duplex receptacle** (never single/simplex) on the East/Right laundry wall at **38\" AFF**",
-      "On scheduled window (10 a.m.–2 p.m. PT) delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector"
+      "On active staging window (10 a.m.–2 p.m. PT) delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector"
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
@@ -569,33 +569,33 @@
     "spec_sha256_12": "d999de692142"
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 18:25 PT",
-    "status_now_sha256": "5e16d8217356",
-    "status_now_sha256_12": "5e16d8217356",
+    "status_now_watermark": "2026-12-01 14:48 PT",
+    "status_now_sha256": "fc6e4b3977eb",
+    "status_now_sha256_12": "fc6e4b3977eb",
     "this_week_crew_owner": "Closet paint & Circuit #14 20A outlet -> Move WashTower in BEFORE hanging 5-panel Murphy Door B",
     "installed_on_site": [
-      "Rough-in reported done by Tisa on scheduled date and closed/reconciled on Todoist scheduled date",
-      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired scheduled date)",
+      "Rough-in reported done by Tisa and closed/reconciled on Todoist prior check",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired prior check)",
       "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
-      "Assess the blocking obstructing the gas box — recorded complete by assigned installer scheduled date",
-      "Reposition the gas box and fit its trim — recorded complete by assigned installer scheduled date",
-      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer scheduled date",
-      "scheduled date reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
+      "Assess the blocking obstructing the gas box — recorded complete by assigned installer prior check",
+      "Reposition the gas box and fit its trim — recorded complete by assigned installer prior check",
+      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer prior check",
+      "prior check reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
     ],
     "verified_installed": [
-      "Rough-in reported done by Tisa on scheduled date and closed/reconciled on Todoist scheduled date",
-      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired scheduled date)",
+      "Rough-in reported done by Tisa and closed/reconciled on Todoist prior check",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired prior check)",
       "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
-      "Assess the blocking obstructing the gas box — recorded complete by assigned installer scheduled date",
-      "Reposition the gas box and fit its trim — recorded complete by assigned installer scheduled date",
-      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer scheduled date",
-      "scheduled date reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
+      "Assess the blocking obstructing the gas box — recorded complete by assigned installer prior check",
+      "Reposition the gas box and fit its trim — recorded complete by assigned installer prior check",
+      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer prior check",
+      "prior check reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
     ],
     "active_holds": [
       "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify",
       "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase",
       "**Power (Rev R4/R5 Circuit #14):** Single **20A · YELLOW 12/2 TR duplex receptacle** (never single/simplex) on the East/Right laundry wall at **38\" AFF**",
-      "On scheduled window (10 a.m.–2 p.m. PT) delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector"
+      "On active staging window (10 a.m.–2 p.m. PT) delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector"
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
@@ -604,8 +604,8 @@
     "spec_sha256_12": "d999de692142"
   },
   "active_holds": [
-    "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify ",
-    "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase ",
+    "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify",
+    "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase",
     "Upon LG WashTower delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector +"
   ]
 }

@@ -181,7 +181,7 @@
           "ceilingHeight": "3.086857",
           "roomType": "Kitchen",
           "ground.color": "FFFFFF00",
-          "notes": "Sink span: 115 inches to casing. Field tape check confirmed Oct 14. 102 in cabinets; 13 in unallocated. Return about 89 in Is an estimate. Room outline remains provisional."
+          "notes": "Sink span: 115 inches to casing. Field tape check confirmed prior check. 102 in cabinets; 13 in unallocated. Return about 89 in Is an estimate. Room outline remains provisional."
         },
         "objects": [
           {
@@ -655,7 +655,7 @@
         "magicplan_uid": "6ac605c4.543943ff",
         "baseline_object_uid": "6ac605c4.543943ff",
         "label": "24 in Dishwasher Bay (Finished-Front Basis)",
-        "status": "switched Nov 22 from panel-ready to finished-front (exclude DW door panel)",
+        "status": "switched prior check from panel-ready to finished-front (exclude DW door panel)",
         "source_id": "magicplan_svg"
       },
       {
@@ -686,24 +686,24 @@
         "id": "6afe1af7.06a6f3ff",
         "magicplan_uid": "6afe1af7.06a6f3ff",
         "baseline_object_uid": "6afe1af7.06a6f3ff",
-        "label": "South Trash Base S-B2 (12 in Locked Nov 22)",
-        "status": "locked 12 in width (updated from 15 in in Magicplan MASTER Nov 22)",
+        "label": "South Trash Base S-B2 (12 in Locked prior check)",
+        "status": "locked 12 in width (updated from 15 in in Magicplan MASTER prior check)",
         "source_id": "magicplan_svg"
       },
       {
         "id": "6b03825c.98944fff",
         "magicplan_uid": "6b03825c.98944fff",
         "baseline_object_uid": "6b03825c.98944fff",
-        "label": "East Drawer Base E-B2 (18 in Locked Nov 22)",
-        "status": "locked 18 in width (updated from 24 in in Magicplan MASTER Nov 22)",
+        "label": "East Drawer Base E-B2 (18 in Locked prior check)",
+        "status": "locked 18 in width (updated from 24 in in Magicplan MASTER prior check)",
         "source_id": "magicplan_svg"
       },
       {
         "id": "6b0381e0.03fe07ff",
         "magicplan_uid": "6b0381e0.03fe07ff",
         "baseline_object_uid": "6b0381e0.03fe07ff",
-        "label": "East Upper Cabinet E-U2 (30 in Locked Nov 22)",
-        "status": "locked 30 in width (updated from 36 in in Magicplan MASTER Nov 22)",
+        "label": "East Upper Cabinet E-U2 (30 in Locked prior check)",
+        "status": "locked 30 in width (updated from 36 in in Magicplan MASTER prior check)",
         "source_id": "magicplan_svg"
       },
       {
@@ -711,7 +711,7 @@
         "magicplan_uid": "6ac6110c.88b43bff",
         "baseline_object_uid": "6ac6110c.88b43bff",
         "label": "Former Pie-Safe Recess (Weather-Seal & Cover Over)",
-        "status": "locked Nov 22: seal/weatherproof exterior openings and cover over",
+        "status": "locked prior check: seal/weatherproof exterior openings and cover over",
         "source_id": "magicplan_svg"
       }
     ],
@@ -831,21 +831,21 @@
       "value": 12.0,
       "measure_boundary": "wall_to_wall",
       "verified": "LOCKED",
-      "source": "Owner lock Nov 22",
+      "source": "Owner lock prior check",
       "date": "2026-11-22"
     },
     "east_drawer_base_eb2_in": {
       "value": 18.0,
       "measure_boundary": "wall_to_wall",
       "verified": "LOCKED",
-      "source": "Owner lock Nov 22",
+      "source": "Owner lock prior check",
       "date": "2026-11-22"
     },
     "east_upper_eu2_in": {
       "value": 30.0,
       "measure_boundary": "wall_to_wall",
       "verified": "LOCKED",
-      "source": "Owner lock Nov 22",
+      "source": "Owner lock prior check",
       "date": "2026-11-22"
     },
     "floor_buildup_t_in": {
@@ -1379,7 +1379,7 @@
     "subfloor_delta_in": 0.75,
     "cold_start_brief": {
       "already_done": {
-        "en": "Tisa locked Nov 22 cabinet widths in Magicplan: 36 in SE diagonal corner + 12 in South trash + 24 in finished-front DW + 30 in sink base = 102 in; East 36 + 18 drawer + 28 Haier fridge = 82 in + 30 in East upper E-U2; zero West uppers; pie-safe covered.",
+        "en": "Tisa locked prior check cabinet widths in Magicplan: 36 in SE diagonal corner + 12 in South trash + 24 in finished-front DW + 30 in sink base = 102 in; East 36 + 18 drawer + 28 Haier fridge = 82 in + 30 in East upper E-U2; zero West uppers; pie-safe covered.",
         "es": "Tisa bloqueó los anchos del 22 nov: esquinero diagonal SE 36 pulg. + basura 12 pulg. + lavavajillas frente terminado 24 pulg. + tarja 30 pulg. = 102 pulg.; Este 36 + cajonera 18 + refri Haier 28 = 82 pulg. + alacena Este 30 pulg.; pie-safe cubierto.",
         "ru": "Утверждены размеры шкафов от 22 ноя: угловая ЮВ 36\" + мусор 12\" + ПММ с готовым фасадом 24\" + мойка 30\" = 102\"; Восток 36 + ящики 18 + холодильник 28 = 82\" + верхний шкаф 30\"; pie-safe зашивается."
       },
@@ -1711,32 +1711,32 @@
     "where_to_start_es": "Iniciar en Esquina SE de Cocina (0 pulg. paño a paño): trazar con cinta azul corridas Sur (102 pulg.) y Este (82 pulg.) y tomar las 5 fotos antes de mover plomería (tablaroca movida al ventana de acopio programada solo acopio)."
   },
   "site_state": {
-    "status_now_watermark": "2026-11-30 18:25 PT",
-    "status_now_sha256": "5e16d8217356",
-    "status_now_sha256_12": "5e16d8217356",
+    "status_now_watermark": "2026-12-01 14:48 PT",
+    "status_now_sha256": "fc6e4b3977eb",
+    "status_now_sha256_12": "fc6e4b3977eb",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "[crew’s scheduled date photos and descriptions](reference-photos/2026-11-21_John_kitchen-sketches-and-site/2026-11-22_1615_Codex_photo-index.md) filed. Sketches and partial site",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by crew",
-      "Earlier layout recorded from crew's Magicplan; full restaging/review now required",
-      "Old pie-safe removal previously reported; former shelf-retention direction superseded scheduled date (seal and cover over)",
+      "[John’s prior check photos and descriptions](reference-photos/2026-11-21_John_kitchen-sketches-and-site/2026-11-22_1615_Codex_photo-index.md) filed. Sketches and partial site",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John",
+      "Earlier layout recorded from John's Magicplan; full restaging/review now required",
+      "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
-      "Earlier markout reported scheduled date; superseded by the full staging/review requirement"
+      "Earlier markout reported prior check; superseded by the full staging/review requirement"
     ],
     "verified_installed": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "[crew’s scheduled date photos and descriptions](reference-photos/2026-11-21_John_kitchen-sketches-and-site/2026-11-22_1615_Codex_photo-index.md) filed. Sketches and partial site",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by crew",
-      "Earlier layout recorded from crew's Magicplan; full restaging/review now required",
-      "Old pie-safe removal previously reported; former shelf-retention direction superseded scheduled date (seal and cover over)",
+      "[John’s prior check photos and descriptions](reference-photos/2026-11-21_John_kitchen-sketches-and-site/2026-11-22_1615_Codex_photo-index.md) filed. Sketches and partial site",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John",
+      "Earlier layout recorded from John's Magicplan; full restaging/review now required",
+      "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
-      "Earlier markout reported scheduled date; superseded by the full staging/review requirement"
+      "Earlier markout reported prior check; superseded by the full staging/review requirement"
     ],
     "active_holds": [
-      "NO Drywall Unload prep phase: Lowe's moved all 43 1/2\" sheets (41 regular + 2 Mold Guard, [6j4MfhQpv35CcJC7](https://app.todoist.com/app/task/6j4MfhQpv35CcJC7)) to scheduled window",
+      "**Drywall Staging Window — tile phase (`8:30 a.m.–12:30 p.m. PT` controlling notice):** Lowe's night-before notice sets all `43` `1/2\"` sheets",
       "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
@@ -1744,35 +1744,35 @@
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
-    "spec_sha256_12": "2cbc4c9600f2"
+    "spec_sha256_12": "5cbc5768ec31"
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 18:25 PT",
-    "status_now_sha256": "5e16d8217356",
-    "status_now_sha256_12": "5e16d8217356",
+    "status_now_watermark": "2026-12-01 14:48 PT",
+    "status_now_sha256": "fc6e4b3977eb",
+    "status_now_sha256_12": "fc6e4b3977eb",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "[crew’s scheduled date photos and descriptions](reference-photos/2026-11-21_John_kitchen-sketches-and-site/2026-11-22_1615_Codex_photo-index.md) filed. Sketches and partial site",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by crew",
-      "Earlier layout recorded from crew's Magicplan; full restaging/review now required",
-      "Old pie-safe removal previously reported; former shelf-retention direction superseded scheduled date (seal and cover over)",
+      "[John’s prior check photos and descriptions](reference-photos/2026-11-21_John_kitchen-sketches-and-site/2026-11-22_1615_Codex_photo-index.md) filed. Sketches and partial site",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John",
+      "Earlier layout recorded from John's Magicplan; full restaging/review now required",
+      "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
-      "Earlier markout reported scheduled date; superseded by the full staging/review requirement"
+      "Earlier markout reported prior check; superseded by the full staging/review requirement"
     ],
     "verified_installed": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "[crew’s scheduled date photos and descriptions](reference-photos/2026-11-21_John_kitchen-sketches-and-site/2026-11-22_1615_Codex_photo-index.md) filed. Sketches and partial site",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by crew",
-      "Earlier layout recorded from crew's Magicplan; full restaging/review now required",
-      "Old pie-safe removal previously reported; former shelf-retention direction superseded scheduled date (seal and cover over)",
+      "[John’s prior check photos and descriptions](reference-photos/2026-11-21_John_kitchen-sketches-and-site/2026-11-22_1615_Codex_photo-index.md) filed. Sketches and partial site",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John",
+      "Earlier layout recorded from John's Magicplan; full restaging/review now required",
+      "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
-      "Earlier markout reported scheduled date; superseded by the full staging/review requirement"
+      "Earlier markout reported prior check; superseded by the full staging/review requirement"
     ],
     "active_holds": [
-      "NO Drywall Unload prep phase: Lowe's moved all 43 1/2\" sheets (41 regular + 2 Mold Guard, [6j4MfhQpv35CcJC7](https://app.todoist.com/app/task/6j4MfhQpv35CcJC7)) to scheduled window",
+      "**Drywall Staging Window — tile phase (`8:30 a.m.–12:30 p.m. PT` controlling notice):** Lowe's night-before notice sets all `43` `1/2\"` sheets",
       "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
@@ -1780,7 +1780,7 @@
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
-    "spec_sha256_12": "2cbc4c9600f2"
+    "spec_sha256_12": "5cbc5768ec31"
   },
   "active_holds": [
     "**NO Drywall Unload prep phase:** Lowe's moved all `43` `1/2\"` sheets (`41` regular + `2` Mold Guard, [`6j4MfhQpv35CcJC7`](https://app.todoist.com/app/task/6j4MfhQpv35CcJC7)) to **scheduled staging window",

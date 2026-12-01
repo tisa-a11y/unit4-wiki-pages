@@ -374,7 +374,7 @@
       "coordinate_system": "tub_side_local",
       "source": "bathroom_spec",
       "measure_boundary": "to_casing_edge",
-      "confidence": "owner-locked Nov 24–26 at 35 in from back wall (~2 in past ~33 in tub apron front)"
+      "confidence": "owner-locked prior check–26 at 35 in from back wall (~2 in past ~33 in tub apron front)"
     },
     "tub_across_left": {
       "x": null,
@@ -1229,7 +1229,7 @@
         ],
         "selected_finish": "AO Color Story 0025 Ice White 2x6 Glossy Surface Bullnose (0025S42691P4, 46 straight pcs) + 2x2 Bullnose Corner (0025SN42691P2, 2 pcs at C1) + 2 custom-cut 24x48 porcelain niche slabs",
         "source_id": "bathroom_spec",
-        "status": "locked Nov 24–25; zero metal/Schluter trim anywhere"
+        "status": "locked prior check–25; zero metal/Schluter trim anywhere"
       }
     },
     "corrections": [
@@ -1436,14 +1436,14 @@
       "value": 72.125,
       "measure_boundary": "wall_to_wall",
       "verified": "LOCKED",
-      "source": "Magicplan MASTER 6ac582a0.dea16fff (accepted Oct 14 baseline)",
+      "source": "Magicplan MASTER 6ac582a0.dea16fff (accepted prior check baseline)",
       "date": "2026-10-14"
     },
     "magicplan_room_depth_in": {
       "value": 82.125,
       "measure_boundary": "wall_to_wall",
       "verified": "LOCKED",
-      "source": "Magicplan MASTER 6ac582a0.dea16fff (accepted Oct 14 baseline)",
+      "source": "Magicplan MASTER 6ac582a0.dea16fff (accepted prior check baseline)",
       "date": "2026-10-14"
     },
     "tub_back_wall_backer_width_in": {
@@ -1492,7 +1492,7 @@
       "value": 35.0,
       "measure_boundary": "wall_to_wall",
       "verified": "LOCKED",
-      "source": "Owner-locked Nov 24–26 at 35 in from back wall (~2 in past ~33 in stone waterfall apron front)",
+      "source": "Owner-locked prior check–26 at 35 in from back wall (~2 in past ~33 in stone waterfall apron front)",
       "date": "2026-11-26"
     }
   },
@@ -1717,7 +1717,7 @@
         "6hvWCPfW9mVgH3Gf"
       ],
       "en": "HOLD 1 — Window & Solid Casing Prerequisite Before Wall Tile: Replace bathroom window + solid primed pine 1×6 casing & 43\" sill tied into waterproofing BEFORE assigned installer sets 3×6 wall tile (zero tile in window-casing zone).",
-      "es": "PAUSA 1 — Ventana y Chambrana Antes del Azulejo: Reemplazar ventana + chambrana pino sólido 1×6 y repisa a 43\" integrada al impermeabilizante ANTES de que assigned installercoloquen azulejo 3×6 (cero azulejo en área de chambrana).",
+      "es": "PAUSA 1 — Ventana y Chambrana Antes del Azulejo: Reemplazar ventana + chambrana pino sólido 1×6 y repisa a 43\" integrada al impermeabilizante ANTES de colocar azulejo 3×6 (cero azulejo en área de chambrana).",
       "ru": "ПАУЗА 1 — Окно и наличники до плитки стен: Заменить окно + цельный сосновый наличник 1×6 и подоконник 43\" с гидроизоляцией ДО укладки плитки 3×6 назначенным плиточником со вторника 1 дек. (ноль плитки в зоне наличника)."
     },
     {
@@ -1969,7 +1969,7 @@
       },
       "status": "on_site_installed_awaiting_photo",
       "notes": {
-        "en": "Set, framed & leak-tested Nov 9; marble surround installed Nov 19. K-1821 is rimless (ZERO tile flange): (1) tie RedGard/membrane + mesh tape continuously onto horizontal stone deck top, (2) protect 3/4\" OSB subdeck from moisture, (3) gun separate 1/8\" 100% silicone at inner stone-to-tub-rim joint + 100% #5077 silicone at upper tile-to-marble joint (0 grout), and (4) verify stone lip vs finished wall plane before Course 1.",
+        "en": "Set, framed & leak-tested prior check; marble surround installed prior check. K-1821 is rimless (ZERO tile flange): (1) tie RedGard/membrane + mesh tape continuously onto horizontal stone deck top, (2) protect 3/4\" OSB subdeck from moisture, (3) gun separate 1/8\" 100% silicone at inner stone-to-tub-rim joint + 100% #5077 silicone at upper tile-to-marble joint (0 grout), and (4) verify stone lip vs finished wall plane before Course 1.",
         "es": "Tina nivelada y probada sin fugas (9 nov); cubierta de mármol instalada (19 nov). K-1821 no tiene ceja (CERO pestaña): (1) ligar membrana RedGard + malla continuamente sobre la cubierta de piedra, (2) proteger subbase OSB 3/4\", (3) sellar con silicón 100% de 1/8\" la unión piedra-tina interior + silicón #5077 entre azulejo y mármol, y (4) verificar volado de piedra antes de Hilada 1.",
         "ru": "Ванна установлена и проверена (9 нояб.); мраморный борт смонтирован (19 нояб.). K-1821 без бортика: (1) завести мембрану RedGard с лентой на горизонтальный камень, (2) защитить OSB 3/4\" от влаги, (3) нанести 100% силикон 1/8\" на внутренний стык камня с ванной и #5077 между плиткой и мрамором, (4) проверить свес камня до 1-го ряда."
       }
@@ -2068,7 +2068,7 @@
       },
       "status": "locked_verify_swing_on_site",
       "notes": {
-        "en": "Pocket door permanently RETIRED Nov 24 (6hvRcQ4pXWvFq8r7). South wall is standard framed 2×4 studs (switches permitted). Field-verify hinge swing direction & hallway clearance before framing lock.",
+        "en": "Pocket door permanently RETIRED prior check (6hvRcQ4pXWvFq8r7). South wall is standard framed 2×4 studs (switches permitted). Field-verify hinge swing direction & hallway clearance before framing lock.",
         "es": "Puerta corrediza RETIRADA definitivamente (24 nov). Muro Sur con montantes estándar 2×4 (apagadores permitidos). Verificar sentido de abatimiento hacia el pasillo antes de cerrar marco.",
         "ru": "Кассетная дверь ОТМЕНЕНА (24 нояб.). Южная стена — каркасная 2×4 (выключатели разрешены). Проверить сторону открывания двери 28\" в коридор до фиксации коробки."
       }
@@ -2187,7 +2187,7 @@
       },
       "status": "verify_stock",
       "notes": {
-        "en": "Towel-bar blocking already installed Nov 19; verify Eldren ELD64-CZ 4-pc set on site before Phase 8 final mounting.",
+        "en": "Towel-bar blocking already installed prior check; verify Eldren ELD64-CZ 4-pc set on site before Phase 8 final mounting.",
         "es": "Refuerzo de toallero instalado (19 nov); verificar juego Eldren ELD64-CZ de 4 piezas en obra antes del montaje final.",
         "ru": "Закладная под полотенцедержатель установлена (19 нояб.); проверить наличие комплекта Eldren ELD64-CZ из 4 предметов."
       }
@@ -2204,7 +2204,7 @@
       "qty_net": "54.4 sq ft (436 pcs)",
       "qty_gross": "5 boxes (500 pcs / 62.5 sq ft +15%)",
       "status": "verify_stock",
-      "notes_en": "Boxes photographed on site; count physical cartons against 5-box takeoff before assigned installerstart tile phase. 50% running bond to 35\" E/W stops & 93-1/4\" AFF.",
+      "notes_en": "Boxes photographed on site; count physical cartons against 5-box takeoff before assigned installer starts tile phase. 50% running bond to 35\" E/W stops & 93-1/4\" AFF.",
       "notes_es": "Cajas fotografiadas en obra; contar cajas físicas contra las 5 requeridas antes de iniciar. Aparejo al 50% hasta 35\" E/O y 93-1/4\" SNPT.",
       "notes_ru": "Коробки есть на объекте; пересчитать фактическое количество против 5 коробок до начала укладки со смещением 50%."
     },
@@ -2316,7 +2316,7 @@
       "qty_net": "Installed on wet walls",
       "qty_gross": "Installed + verify seam/screw membrane coat & white thinset for Ice White tile",
       "status": "verify_stock",
-      "notes_en": "Wet-wall board & niches installed Nov 19; feather ~1/16\" to 1/2\" Mold Guard drywall with ZERO stud shims and photograph full waterproofing before tiling.",
+      "notes_en": "Wet-wall board & niches installed prior check; feather ~1/16\" to 1/2\" Mold Guard drywall with ZERO stud shims and photograph full waterproofing before tiling.",
       "notes_es": "Placas y nichos instalados (19 nov); emparejar ~1/16\" contra panel 1/2\" Mold Guard SIN calzas y fotografiar impermeabilización total antes de pegar azulejo.",
       "notes_ru": "Плиты и ниши смонтированы (19 нояб.); свести ~1/16\" с ГКЛ 1/2\" БЕЗ подкладок на стойки и сфотографировать гидроизоляцию до плитки."
     },
@@ -2414,7 +2414,7 @@
       "qty_net": "1 door assembly + ~32 LF crown",
       "qty_gross": "1 retained slab (on site) + to-buy 1 jamb/hinge/privacy set + ~32 LF 4\" crown",
       "status": "verify_stock",
-      "notes_en": "Pocket door permanently RETIRED Nov 24. Frame standard 2×4 South stud wall (30\"×80-1/2\" RO) & verify hinge swing direction in hallway before close-in.",
+      "notes_en": "Pocket door permanently RETIRED prior check. Frame standard 2×4 South stud wall (30\"×80-1/2\" RO) & verify hinge swing direction in hallway before close-in.",
       "notes_es": "Puerta corrediza RETIRADA (24 nov). Armar muro Sur estándar 2×4 (vano 30\"×80-1/2\") y confirmar sentido de abatimiento en pasillo antes de cerrar.",
       "notes_ru": "Кассетная дверь ОТМЕНЕНА (24 нояб.). Собрать каркас южной стены 2×4 (проём 30\"×80-1/2\") и проверить сторону открывания в коридор до зашивки."
     },
@@ -2428,7 +2428,7 @@
       "qty_net": "Blocking for B19, glass screen, pedestal & towel bar + 2 sheets 1/2\" Mold Guard",
       "qty_gross": "Site framing stock + 2 sheets 1/2\" Mold Guard (prep phase delivery 6j4MfhQpv35CcJC7)",
       "status": "verify_stock",
-      "notes_en": "Towel-bar blocking done Nov 19; verify B19 surface cabinet (48\"–75\" AFF), glass screen (y=32\") & pedestal blocking + J-01 10\" rough-in furring before close-in.",
+      "notes_en": "Towel-bar blocking done prior check; verify B19 surface cabinet (48\"–75\" AFF), glass screen (y=32\") & pedestal blocking + J-01 10\" rough-in furring before close-in.",
       "notes_es": "Refuerzo de toallero listo (19 nov); verificar refuerzos para botiquín B19 (48\"–75\"), mampara (y=32\") y pedestal + tiras J-01 antes de cerrar.",
       "notes_ru": "Закладная под полотенцесушитель готова (19 нояб.); проверить закладные под шкаф B19, стекло (y=32\") и раковину + рейки J-01 до зашивки."
     },
@@ -2442,7 +2442,7 @@
       "qty_net": "1 tub + 1 valve/trim + 1 drain kit",
       "qty_gross": "1 complete tub/shower set (verify drain/overflow trim finish)",
       "status": "on_site",
-      "notes_en": "Tub set & valve tested Nov 9; confirm Champagne Bronze tub drain/overflow trim in boxed stock.",
+      "notes_en": "Tub set & valve tested prior check; confirm Champagne Bronze tub drain/overflow trim in boxed stock.",
       "notes_es": "Tina instalada y válvula probada (9 nov); confirmar acabado Champagne Bronze del desagüe/rebosadero en cajas.",
       "notes_ru": "Ванна стоит, смеситель проверен (9 нояб.); проверить наличие слива-перелива в цвете Champagne Bronze."
     },
@@ -2498,7 +2498,7 @@
       "qty_net": "1 cabinet",
       "qty_gross": "1 cabinet (surface-mounted ONLY at West CL = 22-3/4\", 50\"–73.62\" AFF)",
       "status": "to_buy",
-      "notes_en": "Locked Nov 26 Rev R3 replacement for oversized 20\"×32\" cabinet. Mount strictly surface-mounted on 2×6 wood blocking.",
+      "notes_en": "Locked prior check Rev R3 replacement for oversized 20\"×32\" cabinet. Mount strictly surface-mounted on 2×6 wood blocking.",
       "notes_es": "Selección bloqueada Rev R3 (26 nov) en reemplazo del gabinete 20\"×32\". Montar estrictamente sobrepuesto sobre refuerzo 2×6.",
       "notes_ru": "Утверждённая замена Rev R3 (26 нояб.) вместо крупного шкафа 20\"×32\". Строго накладной монтаж на закладную 2×6."
     },
@@ -2512,7 +2512,7 @@
       "qty_net": "1× 4-pc set",
       "qty_gross": "1× 4-pc set (verify stock on site)",
       "status": "verify_stock",
-      "notes_en": "Towel-bar blocking already installed Nov 19; verify Eldren #5452209 carton on site before Phase 8 final mounting.",
+      "notes_en": "Towel-bar blocking already installed prior check; verify Eldren #5452209 carton on site before Phase 8 final mounting.",
       "notes_es": "Refuerzo de toallero instalado (19 nov); verificar caja Eldren #5452209 en obra antes del montaje final.",
       "notes_ru": "Закладная под полотенцедержатель установлена (19 нояб.); проверить наличие комплекта Eldren #5452209."
     },
@@ -2526,7 +2526,7 @@
       "qty_net": "1 breaker + 135.9 ft 12/2 + 1× 4-11/16\" Metal J-Box + 21 Wago 221 (9× 412, 6× 413, 6× 415)",
       "qty_gross": "1× BR120 (to buy) + 157 ft gross (135.9 ft net) 12/2 + 1× 4-11/16\"×2-1/8\" Deep Metal J-Box + Cover/Clamps (to buy; part of 6 unit-wide attic metal J-boxes)",
       "status": "to_buy",
-      "notes_en": "AFCI-exempt per 2025 CEC 210.12(B); 100% 12/2 Yellow across homerun + JB-BATH (4-11/16\"×2-1/8\" deep metal J-box, 42.0 cu in + blank cover + ground screw + NM clamps; supersedes 4×4×2 PVC #10008 per CEC 314.16) + all 7 Bath points (135.9 ft net / 157 ft gross; 92 ft was pre-JB leg only). Nov 14 Lowe's box check: 6 delivered vs ~22 needed #1051008 1-gang (16 short), 3 delivered vs 6 needed #836204 fixture box (3 short), 0 delivered vs 6 needed 4-11/16\" deep metal attic J-boxes unit-wide (6 to buy; 2× #10008 4×4×2 PVC delivered Nov 14 held unused for multi-cable 12/2 hubs).",
+      "notes_en": "AFCI-exempt per 2025 CEC 210.12(B); 100% 12/2 Yellow across homerun + JB-BATH (4-11/16\"×2-1/8\" deep metal J-box, 42.0 cu in + blank cover + ground screw + NM clamps; supersedes 4×4×2 PVC #10008 per CEC 314.16) + all 7 Bath points (135.9 ft net / 157 ft gross; 92 ft was pre-JB leg only). prior check Lowe's box check: 6 delivered vs ~22 needed #1051008 1-gang (16 short), 3 delivered vs 6 needed #836204 fixture box (3 short), 0 delivered vs 6 needed 4-11/16\" deep metal attic J-boxes unit-wide (6 to buy; 2× #10008 4×4×2 PVC delivered prior check held unused for multi-cable 12/2 hubs).",
       "notes_es": "Exento de AFCI (CEC 210.12(B)); usar 100% calibre 12/2 amarillo en contactos, apagadores, apliques, luz y extractor (CEC 210.11(C)(3) Exc.).",
       "notes_ru": "Не требует AFCI (CEC 210.12(B)); вся линия #13 (розетки, свет, бра и вытяжка) выполняется строго кабелем 12/2 (CEC 210.11(C)(3) Exc.)."
     },
@@ -2589,7 +2589,7 @@
     {
       "id": "MAT-RET-01",
       "category": "returns_and_holds",
-      "name_en": "RETURN ITEM: Oversized 20\"×32\" Gold Mirrored Medicine Cabinet (Delivered Nov 17 — Too Wide & Tall for 3-Bay West Wall)",
+      "name_en": "RETURN ITEM: Oversized 20\"×32\" Gold Mirrored Medicine Cabinet (Delivered prior check — Too Wide & Tall for 3-Bay West Wall)",
       "name_es": "DEVOLUCIÓN PENDIENTE: Botiquín Dorado Grande 20\"×32\" (Entregado 17 nov — Excede el Claro del Muro Oeste)",
       "name_ru": "НА ВОЗВРАТ: Крупный золотой зеркальный шкаф 20\"×32\" (доставлен 17 нояб. — велик по ширине и высоте)",
       "sku_or_model": "Lowe's #6766937 / LW-JSKJG-YJ-5181GD (Todoist 6hvvm9rx4RGHGrGf)",
@@ -2610,7 +2610,7 @@
       "qty_net": "0",
       "qty_gross": "0 (set aside dark grout; retire pocket-door track)",
       "status": "return_pending",
-      "notes_en": "Enforces Tisa's locked zero-metal rule, Nov 24 pocket-door retirement, #93 Warm Gray grout selection, and 16\"–18\" max sink projection.",
+      "notes_en": "Enforces Tisa's locked zero-metal rule, prior check pocket-door retirement, #93 Warm Gray grout selection, and 16\"–18\" max sink projection.",
       "notes_es": "Cumple las reglas bloqueadas: cero metal, retiro de puerta corrediza, boquilla #93 Warm Gray y proyección máx. 16\"–18\" en lavabo.",
       "notes_ru": "Строгий запрет металла, отказ от кассетной двери, переход на затирку #93 Warm Gray и глубина раковины не более 16\"–18\"."
     },
@@ -3505,7 +3505,7 @@
         "id": "BLK-TOWEL-TP",
         "wall": "east_and_west",
         "station_in": "Dry wainscot/upper wall zones",
-        "aff_in": "Towel bar ~48.0\" AFF (installed Nov 19); TP holder 26.0\" AFF",
+        "aff_in": "Towel bar ~48.0\" AFF (installed prior check); TP holder 26.0\" AFF",
         "spec": "2×6 wood blocking",
         "rule": "Supports Eldren ELD64-CZ 4-pc hardware"
       },
@@ -5025,9 +5025,9 @@
     "where_to_start_es": "Iniciar en fase previa (oficio asignado): instalar ventana esmerilada + chambrana pino 1x6 (cero azulejo ahí), tender 7 bajadas #13 12/2 (incl. T1 pre-azulejo) y aprobar foto de impermeabilizante seco ANTES del fase de azulejo condicional."
   },
   "site_state": {
-    "status_now_watermark": "2026-11-30 18:25 PT",
-    "status_now_sha256": "5e16d8217356",
-    "status_now_sha256_12": "5e16d8217356",
+    "status_now_watermark": "2026-12-01 14:48 PT",
+    "status_now_sha256": "fc6e4b3977eb",
+    "status_now_sha256_12": "fc6e4b3977eb",
     "this_week_crew_owner": "Window & casing waterproofing -> Circuit #13 12/2 rough-in -> Floor grout & 3x6 wall tile -> 43-in 3-bay wainscot",
     "installed_on_site": [
       "Demolition and new plumbing rough-in recorded complete",
@@ -5036,12 +5036,12 @@
       "Tub set and framed",
       "Schluter floor waterproofing recorded complete",
       "Calacatta Gem floor and Champagne Bronze valve selected; wall product still needs source reconciliation",
-      "Tub and valve leak-tested with no leaks reported by Tisa and crew on scheduled date",
-      "Finish the bathroom window sill and casing framing before adjacent board (completed scheduled date per scheduled date day debrief & crew Speer Todoist completion)",
+      "Tub and valve leak-tested with no leaks reported by Tisa and John",
+      "Finish the bathroom window sill and casing framing before adjacent board (completed in field debrief)",
       "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door**",
       "**Reconciled Bathroom Tile & Bullnose Takeoff (2026-11-29, [#plan:bathroom-tile](https://tisa-a11y.github.io/unit4-wiki-pages/#plan:bathroom-tile)):** 54.4 sq ft net / 62.5",
-      "scheduled date PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear `Bathroom: ... / Baño: ...` titles, nested `@verification-photo` subtasks added across active",
-      "Towel-bar blocking reported installed in bathroom (scheduled date live debrief with crew)"
+      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear `Bathroom: ... / Baño: ...` titles, nested `@verification-photo` subtasks added across active",
+      "Towel-bar blocking reported installed in bathroom (prior check live debrief with John)"
     ],
     "verified_installed": [
       "Demolition and new plumbing rough-in recorded complete",
@@ -5050,25 +5050,25 @@
       "Tub set and framed",
       "Schluter floor waterproofing recorded complete",
       "Calacatta Gem floor and Champagne Bronze valve selected; wall product still needs source reconciliation",
-      "Tub and valve leak-tested with no leaks reported by Tisa and crew on scheduled date",
-      "Finish the bathroom window sill and casing framing before adjacent board (completed scheduled date per scheduled date day debrief & crew Speer Todoist completion)",
+      "Tub and valve leak-tested with no leaks reported by Tisa and John",
+      "Finish the bathroom window sill and casing framing before adjacent board (completed in field debrief)",
       "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door**",
       "**Reconciled Bathroom Tile & Bullnose Takeoff (2026-11-29, [#plan:bathroom-tile](https://tisa-a11y.github.io/unit4-wiki-pages/#plan:bathroom-tile)):** 54.4 sq ft net / 62.5",
-      "scheduled date PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear `Bathroom: ... / Baño: ...` titles, nested `@verification-photo` subtasks added across active",
-      "Towel-bar blocking reported installed in bathroom (scheduled date live debrief with crew)"
+      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear `Bathroom: ... / Baño: ...` titles, nested `@verification-photo` subtasks added across active",
+      "Towel-bar blocking reported installed in bathroom (prior check live debrief with John)"
     ],
     "active_holds": [
       "**Pre-Cut Field Gate (`@verification-photo`):** Hold cutting the `18` wainscot sticks until `3` tape checks are verified: (1) East dry span after `J-01` `10\"` toilet furring & `35\"` shower bullnose",
       "**Door Configuration:** Permanently **RETIRE** the bathroom pocket door plan (no longer deferred/on hold). Implement a **standard hinged door that swings outward into the hallway**.",
       "**Slab & Framing:** Retain the **`28\" × 1-3/8\"` slab**. Hinges on **West jamb**, knob/latch on **East jamb** (adjacent to the `32-5/8\"` East-pier `BSW` 2-gang switch box; Locked by Tisa 2026-11-30).",
-      "**Drywall Delivery Moved to scheduled window (`11:00 a.m.–3:00 p.m. PT` est., curbside):** Lowe's moved all `43` `1/2\"` drywall sheets (`6j4MfhQpv35CcJC7`) from scheduled date to **scheduled window**",
+      "**Drywall Staging Window — tile phase (`8:30 a.m.–12:30 p.m. PT` controlling notice, inside-home handoff):** Lowe's night-before notice moves all `43` `1/2\"` drywall sheets",
       "**✅ Door — Pocket Door PERMANENTLY RETIRED (`6hvRcQ4pXWvFq8r7`, Tisa locked 2026-11-24 22:24 PT):** The bathroom pocket door plan is permanently **RETIRED** (no longer deferred/on hold). Implement a"
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "bathroom/SPEC.md",
-    "spec_sha256_12": "0cfe79addc0a"
+    "spec_sha256_12": "e834ace37c5b"
   },
   "planned_wire_routes": [
     {
@@ -5971,9 +5971,9 @@
     }
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 18:25 PT",
-    "status_now_sha256": "5e16d8217356",
-    "status_now_sha256_12": "5e16d8217356",
+    "status_now_watermark": "2026-12-01 14:48 PT",
+    "status_now_sha256": "fc6e4b3977eb",
+    "status_now_sha256_12": "fc6e4b3977eb",
     "this_week_crew_owner": "Window & casing waterproofing -> Circuit #13 12/2 rough-in -> Floor grout & 3x6 wall tile -> 43-in 3-bay wainscot",
     "installed_on_site": [
       "Demolition and new plumbing rough-in recorded complete",
@@ -5982,12 +5982,12 @@
       "Tub set and framed",
       "Schluter floor waterproofing recorded complete",
       "Calacatta Gem floor and Champagne Bronze valve selected; wall product still needs source reconciliation",
-      "Tub and valve leak-tested with no leaks reported by Tisa and crew on scheduled date",
-      "Finish the bathroom window sill and casing framing before adjacent board (completed scheduled date per scheduled date day debrief & crew Speer Todoist completion)",
+      "Tub and valve leak-tested with no leaks reported by Tisa and John",
+      "Finish the bathroom window sill and casing framing before adjacent board (completed in field debrief)",
       "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door**",
       "**Reconciled Bathroom Tile & Bullnose Takeoff (2026-11-29, [#plan:bathroom-tile](https://tisa-a11y.github.io/unit4-wiki-pages/#plan:bathroom-tile)):** 54.4 sq ft net / 62.5",
-      "scheduled date PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear `Bathroom: ... / Baño: ...` titles, nested `@verification-photo` subtasks added across active",
-      "Towel-bar blocking reported installed in bathroom (scheduled date live debrief with crew)"
+      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear `Bathroom: ... / Baño: ...` titles, nested `@verification-photo` subtasks added across active",
+      "Towel-bar blocking reported installed in bathroom (prior check live debrief with John)"
     ],
     "verified_installed": [
       "Demolition and new plumbing rough-in recorded complete",
@@ -5996,25 +5996,25 @@
       "Tub set and framed",
       "Schluter floor waterproofing recorded complete",
       "Calacatta Gem floor and Champagne Bronze valve selected; wall product still needs source reconciliation",
-      "Tub and valve leak-tested with no leaks reported by Tisa and crew on scheduled date",
-      "Finish the bathroom window sill and casing framing before adjacent board (completed scheduled date per scheduled date day debrief & crew Speer Todoist completion)",
+      "Tub and valve leak-tested with no leaks reported by Tisa and John",
+      "Finish the bathroom window sill and casing framing before adjacent board (completed in field debrief)",
       "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door**",
       "**Reconciled Bathroom Tile & Bullnose Takeoff (2026-11-29, [#plan:bathroom-tile](https://tisa-a11y.github.io/unit4-wiki-pages/#plan:bathroom-tile)):** 54.4 sq ft net / 62.5",
-      "scheduled date PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear `Bathroom: ... / Baño: ...` titles, nested `@verification-photo` subtasks added across active",
-      "Towel-bar blocking reported installed in bathroom (scheduled date live debrief with crew)"
+      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear `Bathroom: ... / Baño: ...` titles, nested `@verification-photo` subtasks added across active",
+      "Towel-bar blocking reported installed in bathroom (prior check live debrief with John)"
     ],
     "active_holds": [
       "**Pre-Cut Field Gate (`@verification-photo`):** Hold cutting the `18` wainscot sticks until `3` tape checks are verified: (1) East dry span after `J-01` `10\"` toilet furring & `35\"` shower bullnose",
       "**Door Configuration:** Permanently **RETIRE** the bathroom pocket door plan (no longer deferred/on hold). Implement a **standard hinged door that swings outward into the hallway**.",
       "**Slab & Framing:** Retain the **`28\" × 1-3/8\"` slab**. Hinges on **West jamb**, knob/latch on **East jamb** (adjacent to the `32-5/8\"` East-pier `BSW` 2-gang switch box; Locked by Tisa 2026-11-30).",
-      "**Drywall Delivery Moved to scheduled window (`11:00 a.m.–3:00 p.m. PT` est., curbside):** Lowe's moved all `43` `1/2\"` drywall sheets (`6j4MfhQpv35CcJC7`) from scheduled date to **scheduled window**",
+      "**Drywall Staging Window — tile phase (`8:30 a.m.–12:30 p.m. PT` controlling notice, inside-home handoff):** Lowe's night-before notice moves all `43` `1/2\"` drywall sheets",
       "**✅ Door — Pocket Door PERMANENTLY RETIRED (`6hvRcQ4pXWvFq8r7`, Tisa locked 2026-11-24 22:24 PT):** The bathroom pocket door plan is permanently **RETIRED** (no longer deferred/on hold). Implement a"
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "bathroom/SPEC.md",
-    "spec_sha256_12": "0cfe79addc0a"
+    "spec_sha256_12": "e834ace37c5b"
   },
   "tile_installer_status": "UNASSIGNED_TBD"
 }

@@ -58,6 +58,13 @@ VISIBLE_PLUMBING_RE = re.compile(
     re.IGNORECASE,
 )
 OFF_TAILNET_RE = re.compile(r"\boff-tailnet\b", re.IGNORECASE)
+GARBLED_SCRUB_RE = re.compile(
+    r"\bcrew\s+Speer\b"
+    r"|\bscheduled\s+(?:date|window|phase)\s+(?:per\s+scheduled|&\s*scheduled|day\s+debrief|to\s+\*{0,2}scheduled)"
+    r"|\bassigned\s+installer[A-Za-z]+"
+    r"|[A-Za-z]+assigned\s+installer\b",
+    re.IGNORECASE,
+)
 HARDCODED_CREW_RE = re.compile(r"\b(?:Ervin|Joel|Alex|Wilma)\b")
 PLAN_HARDCODED_CREW_RE = re.compile(r"\b(?:John|Ervin|Joel|Alex|Wilma)\b")
 VOLATILE_SHIFT_DATE_RE = re.compile(
@@ -72,6 +79,18 @@ PLAN_WEEKDAY_RE = re.compile(
 )
 ISO_DATE_PROP_RE = re.compile(r"""\bdate\s*:\s*['"]\d{4}-\d{2}-\d{2}['"]""")
 JB_TAG_RE = re.compile(r"\bJB-[A-Z0-9-]+\b")
+ATTIC_JB_RE = re.compile(r"\bJB-(?:KIT|BATH|SMOKE|LAUNDRY|COMMON)[A-Z0-9-]*\b")
+ATTIC_GUARD_RE = re.compile(
+    r"(?:\b1\s*[x×]\s*2\b.{0,160}?(?:furring|guard|liston|wood|madera|cable))|attic_cable_guard",
+    re.IGNORECASE | re.DOTALL,
+)
+GUESSED_FURRING_QTY_RE = re.compile(r"\b8\s*(?:strips|tiras|реек|[x×]\s*8\s*ft)\b", re.IGNORECASE)
+ELECTRICAL_ATTIC_PLAN_SLUGS = frozenset({
+    "kitchen-electrical",
+    "bathroom-electrical",
+    "dining-subpanel",
+    "whole-unit-electrical",
+})
 BULK_MASTER_PLAN_RE = re.compile(
     r"\b(?:Bathroom|Whole[- ]Unit|Complete)\s+(?:Electrical\s+)?Master\s+(?:Plan|Sheets)\b",
     re.IGNORECASE,
@@ -145,6 +164,11 @@ def _scan_text_hygiene(
     if m_off:
         errors.append(
             f"{label}: leaks forbidden plumbing label {m_off.group(0)!r} (use 'Offline')"
+        )
+    m_garb = GARBLED_SCRUB_RE.search(raw_text)
+    if m_garb:
+        errors.append(
+            f"{label}: contains garbled regex-scrub prose {m_garb.group(0)!r} (write clean human English/Spanish instead of mechanical word replacement)"
         )
     scan_target = visible_text if visible_text else raw_text
     if forbid_crew_and_dates:
@@ -445,6 +469,7 @@ def validate_plan_bundle(
     forbid_crew_and_dates: bool = False,
     forbid_bulk_master_plans: bool = False,
     require_inline_wire_specs: bool = False,
+    require_attic_cable_guards: bool = False,
     strict_warnings: bool = False,
 ) -> Dict[str, Any]:
     errors: List[str] = []
@@ -485,6 +510,33 @@ def validate_plan_bundle(
                 if "background: var(--accent)" in blk and re.search(r"color:\s*#fff(?:fff)?\b", blk, re.I):
                     errors.append(f"{fpath.name}: hardcodes white text on background: var(--accent) (2.01:1 contrast in dark mode; use color: var(--panel))")
 
+    # Cross-boundary Attic 1x2 wooden furring cable guard check (CEC 334.23 / 320.23(A))
+    attic_chunks: List[str] = []
+    plan_slug = Path(plan_dir).name if plan_dir is not None else ""
+    if plan_dir is not None and Path(plan_dir).is_dir():
+        for fp in sorted(Path(plan_dir).iterdir()):
+            if fp.is_file() and fp.suffix.lower() in {".html", ".js", ".md"}:
+                attic_chunks.append(fp.read_text(encoding="utf-8", errors="replace"))
+    if seed_json is not None and Path(seed_json).is_file():
+        attic_chunks.append(Path(seed_json).read_text(encoding="utf-8", errors="replace"))
+    attic_haystack = "\n".join(attic_chunks)
+    should_check_attic_guards = require_attic_cable_guards or (
+        plan_slug in ELECTRICAL_ATTIC_PLAN_SLUGS and bool(ATTIC_JB_RE.search(attic_haystack))
+    )
+    if should_check_attic_guards and attic_haystack:
+        lbl = plan_slug or (Path(seed_json).name if seed_json is not None else "plan_bundle")
+        if ATTIC_JB_RE.search(attic_haystack) and not ATTIC_GUARD_RE.search(attic_haystack):
+            errors.append(
+                f"{lbl}: references Attic splice boxes (JB-*) without Attic 1x2 wooden furring cable guard strips "
+                f"(CEC 334.23 / 320.23(A), standing >= cable height, zero roof screws)"
+            )
+        m_guess = GUESSED_FURRING_QTY_RE.search(attic_haystack)
+        if m_guess:
+            errors.append(
+                f"{lbl}: hardcodes guessed furring-strip quantity {m_guess.group(0)!r}; "
+                f"use 'Measure runs' / 'to_measure_verify_stock' unless field-measured"
+            )
+
     if strict_warnings and warnings:
         errors.extend(f"[strict-warning] {w}" for w in warnings)
 
@@ -507,6 +559,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--forbid-crew-and-dates", action="store_true", help="Reject hardcoded crew names and shift dates")
     parser.add_argument("--forbid-bulk-master-plans", action="store_true", help="Reject multi-trade/cross-room Master Plan titles")
     parser.add_argument("--require-inline-wire-specs", action="store_true", help="Require wire gauge & jacket color on every electrical route")
+    parser.add_argument("--require-attic-cable-guards", action="store_true", help="Require 1x2 furring cable guard strips when Attic JB-* boxes are present")
     parser.add_argument("--strict-warnings", action="store_true", help="Promote warnings to errors")
     parser.add_argument("--json", action="store_true", help="Output JSON report")
     args = parser.parse_args(argv)
@@ -520,6 +573,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         forbid_crew_and_dates=args.forbid_crew_and_dates,
         forbid_bulk_master_plans=args.forbid_bulk_master_plans,
         require_inline_wire_specs=args.require_inline_wire_specs,
+        require_attic_cable_guards=args.require_attic_cable_guards,
         strict_warnings=args.strict_warnings,
     )
     if args.json:

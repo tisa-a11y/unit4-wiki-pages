@@ -653,17 +653,17 @@
     "where_to_start_es": "Iniciar en la visita de planeación NEXT HVAC: medir >=4 pies a colindancia exterior para salida lateral (cero cortes en techo), validar BayREN/program review y conciliar alimentador 80A/#4 vs 100A/#3."
   },
   "site_state": {
-    "status_now_watermark": "2026-11-30 18:25 PT",
-    "status_now_sha256": "5e16d8217356",
-    "status_now_sha256_12": "5e16d8217356",
+    "status_now_watermark": "2026-12-01 14:48 PT",
+    "status_now_sha256": "fc6e4b3977eb",
+    "status_now_sha256_12": "fc6e4b3977eb",
     "this_week_crew_owner": "Flat-roof sidewall exhaust path & F1 SW Dining placement (gated on HVAC planning walkthrough)",
     "installed_on_site": [
-      "**Permanent hatch location & uninsulated landing lid settled (scheduled date, 2026):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing",
-      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (scheduled date, 2026); program review application submitted."
+      "**Permanent hatch location & uninsulated landing lid settled (prior check):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing",
+      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (prior check); program review application submitted."
     ],
     "verified_installed": [
-      "**Permanent hatch location & uninsulated landing lid settled (scheduled date, 2026):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing",
-      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (scheduled date, 2026); program review application submitted."
+      "**Permanent hatch location & uninsulated landing lid settled (prior check):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing",
+      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (prior check); program review application submitted."
     ],
     "active_holds": [
       "**Flat Roof + Sidewall Exhaust Code Gate ([Pin `u4-auto-1795396857428`](https://drive.google.com/file/d/1PvISm9ftxLa74mvec69Gc1Ja5m-goe6r/view?usp=drivesdk)):** Unit 4 has a **flat roof**"
@@ -675,17 +675,17 @@
     "spec_sha256_12": "b857fd85d10c"
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 18:25 PT",
-    "status_now_sha256": "5e16d8217356",
-    "status_now_sha256_12": "5e16d8217356",
+    "status_now_watermark": "2026-12-01 14:48 PT",
+    "status_now_sha256": "fc6e4b3977eb",
+    "status_now_sha256_12": "fc6e4b3977eb",
     "this_week_crew_owner": "Flat-roof sidewall exhaust path & F1 SW Dining placement (gated on HVAC planning walkthrough)",
     "installed_on_site": [
-      "**Permanent hatch location & uninsulated landing lid settled (scheduled date, 2026):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing",
-      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (scheduled date, 2026); program review application submitted."
+      "**Permanent hatch location & uninsulated landing lid settled (prior check):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing",
+      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (prior check); program review application submitted."
     ],
     "verified_installed": [
-      "**Permanent hatch location & uninsulated landing lid settled (scheduled date, 2026):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing",
-      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (scheduled date, 2026); program review application submitted."
+      "**Permanent hatch location & uninsulated landing lid settled (prior check):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing",
+      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (prior check); program review application submitted."
     ],
     "active_holds": [
       "**Flat Roof + Sidewall Exhaust Code Gate ([Pin `u4-auto-1795396857428`](https://drive.google.com/file/d/1PvISm9ftxLa74mvec69Gc1Ja5m-goe6r/view?usp=drivesdk)):** Unit 4 has a **flat roof**"
