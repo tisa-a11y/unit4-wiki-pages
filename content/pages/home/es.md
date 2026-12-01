@@ -1,17 +1,13 @@
-# Unidad 4 — Inicio en Obra y Guías por Tarea (30 nov – 4 dic 2026)
+# Unidad 4 — Enfoque de Esta Semana en Obra (30 Nov – 4 Dic, 2026)
 
-## Dónde Empezar al Entrar — Guías Paso a Paso por Muro
-- **1. Preparación de Baño, Puerta y Lambrín 43":** Enmarcar puerta abatible de 28" (bisagras Oeste, perilla Este), engrosar muro Este 1-5/8" para WC de 10", instalar marco de pino 1×6 en ventana y fotografiar 3 trazos con cinta. [Abrir Plan de Lambrín y Preparación →](#plan:bathroom-wainscot)
-- **2. Electricidad de Baño (Circuito #13 · 100% Amarillo 12/2):** Instalar JB-BATH, extractor sobre tina en V1 GFCI LOAD, apagador doble en mocheta Este (1 = luz techo, 2 = arbotantes) y ramal T1 independiente. [Abrir Plan Eléctrico del Baño →](#plan:bathroom-electrical)
-- **3. Electricidad de Cocina (Circuitos #1–#9 · Muro por Muro):** Instalar cajas y jalar cables un muro a la vez (Este -> Sur -> Oeste -> Norte) con calibre Amarillo 12/2 vs. Blanco 14/2 en cada línea. [Abrir Plan Eléctrico de Cocina →](#plan:kitchen-electrical)
-- **4. Azulejo y Nichos del Baño (Instalador y Fecha por Definir):** Boquilla Warm Gray en piso, cortes de 2 placas 24"×48" y azulejo 3×6 tras aprobar ventana e impermeabilización (Ervin y Joel no están asignados a azulejo). [Abrir Plan de Azulejo del Baño →](#plan:bathroom-tile)
+## Enfoque de Esta Semana — Resumen en Obra
+- **1. Baño — Puerta Abatible 28", Ventana y Lambrín 43":** Enmarcar puerta de 28" hacia afuera, engrosar muro Este 1-5/8" para WC de 10", instalar marco de pino 1×6 y fotografiar 3 trazos. [Abrir Plan Lambrín →](#plan:bathroom-wainscot)
+- **2. Baño — Caja en Ático y 7 Cajas en Amarillo 12/2 (#13):** Montar JB-BATH en ático y cablear las 7 cajas del baño en Amarillo 12/2 (extractor en V1 GFCI LOAD; apagador doble sin atenuador). [Abrir Plan Eléctrico →](#plan:bathroom-electrical)
+- **3. Cocina — Cableado Muro por Muro y Foto de Campana (#1–#9):** Verificar trazos en L desde esquina SE, fotografiar espacio al techo de la campana y jalar Circuitos #1–#9 un muro a la vez. [Abrir Plan Cocina →](#plan:kitchen-electrical)
+- **4. Baño — Boquilla de Piso, Nichos y Muros 3×6:** Emboquillar piso Warm Gray, cortar 2 placas de nicho (24"×48") e instalar azulejo 3×6 tras aprobar fotos de ventana e impermeabilización. [Abrir Plan Azulejo →](#plan:bathroom-tile)
 
-## Entregas y Avisos de Programa
-- **Sin Descarga de Tablaroca el Lun 30 Nov — Movida al Lun 7 Dic (11:00 a.m.–3:00 p.m. PT):** Lowe's reprogramó las 43 hojas de 1/2" (41 regulares + 2 Mold Guard) al lunes 7 de diciembre a pie de calle. No planear descarga el 30 nov; estibar bajo techo y no cerrar muros.
-- **Cocina y Entrega del Lun 14 Dic:** Fotografiar separación al techo de la [campana Zephyr](#kitchen-oven-range) para las 4 opciones, cotizar gabinetes con Brett, coordinar en Daltile, elegir lavavajillas de 24" y pintar [lavandería](#laundry) antes de recibir equipos el 14 dic.
-
-## Pausas Vigentes Antes de Cortar o Cerrar
-- **Fotos Obligatorias en Muros Abiertos:** No cubrir bastidores, plomería, impermeabilización ni cableado sin subir y revisar antes las [fotos de verificación](#decisions) con cinta métrica visible.
-- **Subtablero Comedor y Tubería Vacía:** Pausar cortes laterales y cierre del [Subtablero Comedor](#plan:whole-unit-electrical) hasta confirmar alimentador; fuera de cocina, instalar solo cajas y manguera ENT vacía sin jalar cable antes de inspección.
-- **Escotilla del Ático y Visita de NEXT:** Reprogramación solicitada con NEXT para [calefacción](#hvac) y la [escotilla](#attic-access) de 24" × 36" afuera de la Puerta 4. Fotografiar solo el trazo en plafón — no cortar vigas ni azotea.
-- **Puerta Librero Murphy y Lavandería:** Pausar cortes de respaldo y rejillas de la [puerta librero](#plan:murphy-door) hasta aprobar las 9 medidas del vano y ventilación, y meter la torre LG al clóset antes de colgar la puerta.
+## Pausas Activas y Entregas Programadas
+- **Pausa · Todos los Cuartos — Fotos con Cinta Antes de Cerrar Muros:** No cubrir bastidores, impermeabilización ni cableado hasta subir y aprobar fotos con cinta métrica.
+- **Pausa · Ático y Subtablero — Cero Cortes en Vigas, Azotea o Subtablero:** Fotografiar solo el trazo de escotilla en Puerta 4 (cero cortes en vigas o techo); pausar muescas del [Subtablero](#plan:dining-subpanel) y guías ENT fuera de cocina.
+- **Lun 7 Dic (11am–3pm) — Estibar 43 Hojas de Tablaroca 1/2" Bajo Techo:** Estibar las 43 hojas de 1/2" en seco el lunes 7 de diciembre (sin descarga el 30 nov; no colgar hojas aún).
+- **Lun 14 Dic (10am–2pm) — Pintar Lavandería y Meter Torre Antes de Puerta:** Terminar pintura de [lavandería](#laundry) antes del 14 dic y meter la torre LG antes de colgar la [puerta librero Murphy](#plan:murphy-door).

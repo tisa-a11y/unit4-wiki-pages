@@ -22,6 +22,15 @@ RAW_RE = re.compile(
     r"\bmagicplan(?:\s+plan)?\s+[a-f0-9]{7,}\b|\b[a-z]{2,}_[a-z0-9_]{3,}\b|\b6[A-Za-z0-9]{15}\b|\b(?:rev[-_]\d{3,}|todoist(?:\s+(?:task|tarea|id))?\s*[:#=]?\s*[A-Za-z0-9]{8,})\b|"
     r'\b[XYZ]\s*[:=]\s*-?\d+(?:[./-]\d+)?\s*[″"]?\s*,\s*[XYZ]\s*[:=]\s*-?\d+|'
     r'\b[XYZ]\s*[:=]\s*\d+(?:[./-]\d+)?\s*[″"]?\s*(?:->|→|–|—)\s*\d+', re.I)
+# Enforce strict separation between onsite worker Crew Wiki UI and backend PM/purchasing/assignment tracking.
+BACKEND_CLUTTER_RE = re.compile(
+    r"\b(?:collect\s+\w+(?:['’]s)?\s+(?:cabinet\s+)?quote|cotizar\s+gabinetes|"
+    r"coordinate\s+(?:at\s+)?daltile|coordinar\s+en\s+daltile|"
+    r"installer\s*(?:&|and)\s*date\s+open|instalador\s+y\s+fecha|"
+    r"not\s+assigned|no\s+asignad[oa]s?|"
+    r"return\s+oversized|devolver\s+botiqu[ií]n|"
+    r"lowe['’]s\s+rescheduled|lowe['’]s\s+reprogram[oó]|"
+    r"todoist\s+board|tablero\s+todoist|app\.todoist\.com)\b", re.I)
 # A bounded bilingual vocabulary, deliberately including completion verbs. A
 # completed milestone is valid copy; an open item still needs an action.
 VERB_RE = re.compile(
@@ -129,6 +138,13 @@ JS_EDITORIAL_BLOCKS = r"""
     details: at('#sec-details'),
     details_open: !!document.querySelector('#sec-details[open]'),
     checklist_count: root.querySelectorAll('#sec-checklist li').length
+  }, home_rhythm: {
+    focus_week: at('#u4-home-focus-week'),
+    holds_week: at('#u4-home-holds-week'),
+    plans_strip: at('#u4-home-plans-strip'),
+    field_note: at('#sec-field-note, #sec-report, #field'),
+    snapshot_card_count: root.querySelectorAll('#u4-home-focus-week .u4-snapshot-card').length,
+    prose_list_count: root.querySelectorAll('.u4-home-editorial ul.u4-home-list > li').length
   }};
 }
 """
@@ -202,7 +218,10 @@ def audit_blocks(snapshot: Dict[str, Any], page: str, lang: str,
             flag(block, 'Cut filler or meta prose; state the action directly.')
         if RAW_RE.search(text):
             flag(block, 'Move raw coordinates or internal IDs to technical details.')
-        limit = 35 if block.get('checklist') else 55
+        if not page.startswith('#decisions') and BACKEND_CLUTTER_RE.search(text):
+            flag(block, 'Remove backend PM/purchasing/quote/assignment clutter from worker-facing wiki.')
+        is_home_snap = page.startswith('#home') and ('#u4-home-focus-week' in block.get('selector', '') or '#u4-home-holds-week' in block.get('selector', ''))
+        limit = 35 if block.get('checklist') else (28 if is_home_snap else 55)
         if not block['kind'].startswith('h') and len(words) > limit:
             flag(dict(block, text=validation_text), 'Split or shorten block: {} words (limit {}).'.format(len(words), limit))
         if block.get('overview'):
@@ -252,6 +271,22 @@ def audit_blocks(snapshot: Dict[str, Any], page: str, lang: str,
             flag(marker, 'Use overview → hero → checklist → documents → field note → collapsed details.')
         if rhythm.get('details_open'):
             flag(marker, 'Technical details must start collapsed.')
+    if page.startswith('#home') and snapshot.get('home_rhythm') is not None:
+        hr = snapshot.get('home_rhythm') or {}
+        hmarker = dict(selector='#doc', text='Home screen Focus-This-Week & Snapshot schema')
+        if hr.get('focus_week') is None:
+            flag(hmarker, 'Home screen must start with #u4-home-focus-week ("Focus This Week — Onsite Snapshot").')
+        if int(hr.get('snapshot_card_count') or 0) < 3:
+            flag(hmarker, 'Home screen #u4-home-focus-week must render >=3 .u4-snapshot-card summary cards instead of prose blocks.')
+        if int(hr.get('prose_list_count') or 0) > 0:
+            flag(hmarker, 'Home screen must use .u4-snapshot-card summary cards (zero ul.u4-home-list bullet prose walls).')
+        fw = hr.get('focus_week')
+        hw = hr.get('holds_week')
+        ps = hr.get('plans_strip')
+        if fw is not None and hw is not None and fw > hw:
+            flag(hmarker, 'Home screen #u4-home-focus-week must appear BEFORE #u4-home-holds-week.')
+        if fw is not None and ps is not None and ps < fw:
+            flag(hmarker, 'Home screen #u4-home-focus-week ("Focus This Week") MUST be the first block — never push it below #u4-home-plans-strip.')
     return findings
 
 

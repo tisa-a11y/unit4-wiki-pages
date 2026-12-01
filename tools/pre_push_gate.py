@@ -143,13 +143,19 @@ def main() -> int:
     run_step("7/8 Offline + SMB Feature Health & Zero-Leak Contracts", [
         sys.executable, "-m", "unittest", "tests/test_unit4_feature_health.py"
     ], env=env_smb)
-    run_step("8/8 Editorial Heuristics, DOM & Interactive Plan Readability Suite", [
-        sys.executable, "-m", "unittest",
+    venv_py = os.path.join(REPO_ROOT, ".venv", "bin", "python3") if "REPO_ROOT" in globals() else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".venv", "bin", "python3")
+    gate_py = venv_py if os.path.isfile(venv_py) else sys.executable
+    run_step("8/9 Editorial Heuristics, Repair DOM & Interactive Plan Readability Suite", [
+        gate_py, "-m", "unittest",
         "tests/test_usability_editorial.py",
         "tests/test_editorial_dom.py",
         "tests/test_interactive_plan_readability.py",
+        "tests/test_wiki_repair_dom.py",
     ])
-    print("[pre-push] ALL 8 GATES PASSED.", flush=True)
+    run_step("9/9 Full 13-Gate Browser Usability, Dark Contrast, SVG Collision & Parity Suite", [
+        gate_py, "tools/usability_gate.py",
+    ])
+    print("[pre-push] ALL 9 GATES PASSED.", flush=True)
     return 0
 
 

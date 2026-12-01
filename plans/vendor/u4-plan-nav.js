@@ -84,8 +84,8 @@
       roomEn: "Bathroom",
       roomEs: "Baño",
       roomRu: "Ванная",
-      shortEn: "43\" Wainscot & Door",
-      shortEs: "Lambrín 43\" y Puerta",
+      shortEn: "43\" Wainscot",
+      shortEs: "Lambrín 43\"",
       shortRu: "Панели 43\" и дверь",
       labelEn: "Bathroom 43\" Wainscot, Door & Casing Plan",
       labelEs: "Baño: Plan de Lambrín 43\", Puerta y Marcos",
@@ -114,12 +114,12 @@
       roomEn: "Kitchen",
       roomEs: "Cocina",
       roomRu: "Кухня",
-      shortEn: "Kitchen Electrical (Steps 1–6)",
-      shortEs: "Cocina: Eléctrico (Pasos 1–6)",
-      shortRu: "Кухня: Электрика (Шаги 1–6)",
-      labelEn: "Kitchen Electrical Walk-In Plan (Steps 1–6)",
-      labelEs: "Guía Eléctrica Paso a Paso de Cocina (Pasos 1–6)",
-      labelRu: "Пошаговый план электрики кухни (Шаги 1–6)",
+      shortEn: "Electrical (#1–#9)",
+      shortEs: "Eléctrico (#1–#9)",
+      shortRu: "Электрика (#1–#9)",
+      labelEn: "Kitchen Electrical Walk-In Plan (Steps 1–5)",
+      labelEs: "Guía Eléctrica Paso a Paso de Cocina (Pasos 1–5)",
+      labelRu: "Пошаговый план электрики кухни (Шаги 1–5)",
       group: "kitchen"
     },
     {
@@ -129,7 +129,7 @@
       roomEn: "Kitchen",
       roomEs: "Cocina",
       roomRu: "Кухня",
-      shortEn: "Floor Plan & Cabinets",
+      shortEn: "Floor & Cabinets",
       shortEs: "Planta y Gabinetes",
       shortRu: "План и шкафы",
       labelEn: "Kitchen Floor Plan & Cabinet Schedule",
@@ -144,7 +144,7 @@
       roomEn: "Kitchen",
       roomEs: "Cocina",
       roomRu: "Кухня",
-      shortEn: "Range & Hood Wall",
+      shortEn: "Range & Hood",
       shortEs: "Estufa y Campana",
       shortRu: "Плита и вытяжка",
       labelEn: "Kitchen West Range & Hood Wall",
@@ -768,6 +768,7 @@
     if (typeof state.onLangChange === "function") state.onLangChange(state.lang);
     postToParent({ type: "u4:sync-pref", lang: state.lang, theme: state.theme });
     reportPlanContext();
+      if (isEmbedded) postToParent({ type: "u4:query-rail" });
     if (focusCode) {
       var nextBtn = document.querySelector('#u4hLangBtn [data-lang="' + focusCode + '"]');
       if (nextBtn && nextBtn.focus) nextBtn.focus();
@@ -808,9 +809,11 @@
       "</div>" +
     "</div>";
 
-    var backTxt = ru ? ("Назад: " + (cur.roomRu || cur.roomEn)) : (es ? ("Volver a " + cur.roomEs) : ("Back to " + cur.roomEn));
-    var sidebarLbl = ru ? "Меню" : (es ? "Menú" : "Sidebar");
-    var sidebarAria = ru ? "Открыть боковое меню навигации" : (es ? "Abrir barra lateral de navegación" : "Open Wiki navigation sidebar");
+    var isMobViewport = typeof window !== "undefined" && window.innerWidth <= 760;
+    var fullBackTxt = ru ? ("Назад: " + (cur.roomRu || cur.roomEn)) : (es ? ("Volver a " + cur.roomEs) : ("Back to " + cur.roomEn));
+    var backTxt = isMobViewport ? (ru ? (cur.roomRu || cur.roomEn) : (es ? cur.roomEs : cur.roomEn)) : fullBackTxt;
+    var sidebarLbl = ru ? "Меню" : (es ? "Menú" : (isMobViewport ? "Menu" : (state.railOpen && isEmbedded ? "Sidebar" : "Sidebar")));
+    var sidebarAria = ru ? "Боковое меню навигации" : (es ? "Menú de navegación" : "Toggle navigation sidebar");
     var langAria = ru ? "Язык" : (es ? "Idioma" : "Language");
     var themeAria = state.theme === "dark"
       ? (ru ? "Включить светлую тему" : (es ? "Cambiar a modo claro" : "Switch to light mode"))
@@ -824,7 +827,7 @@
     host.innerHTML =
       '<div class="u4h-nav-left">' +
         '<button type="button" id="u4hSidebarBtn" class="u4h-mini-btn u4h-sidebar-btn" aria-expanded="' + (state.railOpen ? "true" : "false") + '" title="' + esc(sidebarAria) + '" aria-label="' + esc(sidebarAria) + '">&#9776; <span>' + esc(sidebarLbl) + "</span></button>" +
-        '<a class="u4h-nav-link" id="u4hBackLink" href="' + esc(wikiBackUrl()) + '">&larr; ' + esc(backTxt) + "</a>" +
+        '<a class="u4h-nav-link" id="u4hBackLink" href="' + esc(wikiBackUrl()) + '" aria-label="' + esc(fullBackTxt) + '">&larr; ' + esc(backTxt) + "</a>" +
         segHtml +
         menuHtml +
       "</div>" +
@@ -1543,7 +1546,28 @@
     if (_enhancingTabs || typeof document === "undefined") return;
     _enhancingTabs = true;
     try {
-      var roots = document.querySelectorAll("#u4hBody [role='tablist'], #u4gBody [role='tablist']");
+      var rawRoots = document.querySelectorAll("#u4hBody [role='tablist'], #u4gBody [role='tablist']");
+      var roots = [];
+      for (var rr = 0; rr < rawRoots.length; rr++) {
+        var cand = rawRoots[rr];
+        if (!cand || cand.closest("#u4hTopbar, #blueprint-sheet-shell, #u4PrintRoot")) continue;
+        if (cand.offsetParent === null && cand.getClientRects().length === 0) continue;
+        if (cand.querySelectorAll("button, [role='tab']").length >= 2) roots.push(cand);
+      }
+      if (roots.length > 1) {
+        // Unwrap/clean upper view-switcher tablists so only the primary step tablist gets the gray arrow stepper shell
+        for (var ui = 0; ui < roots.length - 1; ui++) {
+          var upperTl = roots[ui];
+          upperTl.classList.remove("u4h-enhanced-tablist");
+          upperTl.classList.add("u4h-flat-view-tabs");
+          var oldUpperShell = upperTl.closest(".u4h-tab-nav-shell");
+          if (oldUpperShell && oldUpperShell.parentNode) {
+            oldUpperShell.parentNode.insertBefore(upperTl, oldUpperShell);
+            oldUpperShell.parentNode.removeChild(oldUpperShell);
+          }
+        }
+        roots = [roots[roots.length - 1]];
+      }
       var es = state.lang === "es", ru = state.lang === "ru";
       var pdfPair = getStaticPdfPair(state.planId);
       var primaryPdf = es ? pdfPair.es : pdfPair.en;
@@ -1615,10 +1639,10 @@
         var posEl = shell.querySelector(".u4h-tab-pos-badge");
         if (posEl) {
           var stepWord = ru
-            ? ("Вкладка " + (actIdx + 1) + " из " + tabs.length + " · Нажмите вкладку или стрелки ← / →")
+            ? ("Вкладка " + (actIdx + 1) + " из " + tabs.length)
             : (es
-              ? ("Pestaña " + (actIdx + 1) + " de " + tabs.length + " · Toca una pestaña o usa ← / →")
-              : ("Tab " + (actIdx + 1) + " of " + tabs.length + " · Click any tab or use ← / → arrows"));
+              ? ("Pestaña " + (actIdx + 1) + " de " + tabs.length)
+              : ("Tab " + (actIdx + 1) + " of " + tabs.length));
           posEl.textContent = stepWord;
         }
 

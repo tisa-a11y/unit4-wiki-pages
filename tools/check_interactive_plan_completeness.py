@@ -477,6 +477,14 @@ def validate_plan_bundle(
             warnings=warnings,
         )
 
+    if plan_dir is not None:
+        pdir = Path(plan_dir)
+        for fpath in sorted(pdir.glob("*.css")) + sorted(pdir.glob("*.js")):
+            ftxt = fpath.read_text(encoding="utf-8", errors="replace")
+            for blk in re.findall(r"\{[^{}]{0,400}\}", ftxt):
+                if "background: var(--accent)" in blk and re.search(r"color:\s*#fff(?:fff)?\b", blk, re.I):
+                    errors.append(f"{fpath.name}: hardcodes white text on background: var(--accent) (2.01:1 contrast in dark mode; use color: var(--panel))")
+
     if strict_warnings and warnings:
         errors.extend(f"[strict-warning] {w}" for w in warnings)
 

@@ -168,7 +168,7 @@
 
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Bathroom End-to-End Circuit 13 Route from Dining Subpanel to JB-BATH and All 7 Boxes">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="24" text-anchor="middle" font-size="11.4" font-weight="800" fill="#0f172a">STEP 1 · END-TO-END #13: DINING SUBPANEL -&gt; JB-BATH -&gt; ALL 7 BOXES (100% YELLOW 12/2)</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="23" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0f172a">STEP 1 · #13 ROUTE: SUBPANEL -&gt; JB-BATH -&gt; 7 BOXES (100% YELLOW 12/2)</text>' +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>' +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (32 * S).toFixed(1) + '" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 3"/>' +
       /* Dining Subpanel #13 Origin Badge */
@@ -191,17 +191,17 @@
       '<polyline class="u4-orth-route" points="' + b20Pts + '" fill="none" stroke="#b45309" stroke-width="2.1" stroke-dasharray="4 3"/>' +
       '<circle cx="' + bx(0).toFixed(1) + '" cy="' + by(b20rY).toFixed(1) + '" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>' +
       '<circle cx="' + bx(0).toFixed(1) + '" cy="' + by(b20lY).toFixed(1) + '" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>' +
-      '<rect x="' + (bx(36) - 48).toFixed(1) + '" y="' + (by(39) - 18).toFixed(1) + '" width="96" height="20" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/>' +
-      '<text x="' + bx(36).toFixed(1) + '" y="' + (by(39) - 5).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#713f12">JB-BATH (4-11/16" 42ci)</text>' +
-      '<g data-dev-id="BFAN"><circle cx="' + bx(fan.xIn).toFixed(1) + '" cy="' + by(fan.yIn).toFixed(1) + '" r="11" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>' +
-      '<text x="' + (bx(fan.xIn) + 15).toFixed(1) + '" y="' + (by(fan.yIn) + 3).toFixed(1) + '" font-size="8.8" font-weight="800" fill="#075985">BFAN Sensor (' + esc(fmtIn(fan.xIn)) + ' E × ' + esc(fmtIn(fan.yIn)) + ' S)</text></g>' +
-      '<g data-dev-id="BLT"><circle cx="' + bx(blt.xIn).toFixed(1) + '" cy="' + by(blt.yIn).toFixed(1) + '" r="11" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>' +
-      '<text x="' + (bx(blt.xIn) + 15).toFixed(1) + '" y="' + (by(blt.yIn) + 4).toFixed(1) + '" font-size="8.6" font-weight="800" fill="#115e59">BLT (' + esc(fmtIn(blt.xIn)) + ' E × ' + esc(fmtIn(blt.yIn)) + ' S)</text></g>' +
-      wirePillSvg(bx(20), by(35), "SUBPANEL #13 -> JB-BATH · YELLOW 12/2 · ~45 ft") +
-      wirePillSvg(bx(38), by(54), "JB-BATH (3× WAGO 221-415): BSW + V1 + T1 + BOX GND") +
-      wirePillSvg(bx(26), by(24), "V1 LOAD -> BFAN (GFCI OVER TUB) · YELLOW 12/2 · ~14 ft") +
-      wirePillSvg(bx(46), by(66), "BSW: SW1 VACANCY ON/OFF->BLT · SW2 ON/OFF->B20") +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="' + (svgH - 8) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="#b91c1c">JB-BATH 4-11/16"×2-1/8" METAL (42.0 cu in · &gt;=1-1/2" BELOW ROOF) · ON/OFF SWITCHES ONLY · ZERO 14/2</text>' +
+      '<rect x="' + (bx(36) - 50).toFixed(1) + '" y="' + (by(34.5) - 10).toFixed(1) + '" width="100" height="20" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/>' +
+      '<text x="' + bx(36).toFixed(1) + '" y="' + (by(34.5) + 3).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#713f12">JB-BATH (4-11/16" 42ci)</text>' +
+      '<g data-dev-id="BFAN"><circle cx="' + bx(fan.xIn).toFixed(1) + '" cy="' + by(fan.yIn).toFixed(1) + '" r="10" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>' +
+      '<text x="' + (bx(fan.xIn) + 14).toFixed(1) + '" y="' + (by(fan.yIn) + 3).toFixed(1) + '" font-size="8.4" font-weight="800" fill="#075985">BFAN (' + esc(fmtIn(fan.xIn)) + ' E × ' + esc(fmtIn(fan.yIn)) + ' S)</text></g>' +
+      '<g data-dev-id="BLT"><circle cx="' + bx(blt.xIn).toFixed(1) + '" cy="' + by(blt.yIn).toFixed(1) + '" r="10" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>' +
+      '<text x="' + (bx(blt.xIn) + 13).toFixed(1) + '" y="' + (by(blt.yIn) + 14).toFixed(1) + '" font-size="8.2" font-weight="800" fill="#115e59">BLT (' + esc(fmtIn(blt.xIn)) + ' E × ' + esc(fmtIn(blt.yIn)) + ' S)</text></g>' +
+      wirePillSvg(bx(26), by(24), "V1 LOAD -> BFAN (OVER TUB) · YELLOW 12/2 · ~14 ft") +
+      wirePillSvg(bx(24), by(54.5), "SUBPANEL #13 -> JB-BATH · YELLOW 12/2 · ~45 ft") +
+      wirePillSvg(bx(34), by(64), "JB-BATH (3× WAGO 221-415): BSW + V1 + T1 + GND") +
+      wirePillSvg(bx(36), by(75), "BSW: SW1 VACANCY ON/OFF->BLT · SW2 ON/OFF->B20") +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="' + (svgH - 8) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c">JB-BATH 4-11/16"×2-1/8" (42.0 cu in · &gt;=1-1/2" BELOW ROOF) · ON/OFF ONLY · ZERO 14/2</text>' +
     '</svg></div>';
   }
 

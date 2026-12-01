@@ -56,7 +56,7 @@ ALL_PLAN_IDS = [
     "kitchen-west-ks4",
     "kitchen-floor-plan",
     "kitchen-electrical",
-    "whole-unit-electrical",
+    "dining-subpanel",
     "attic-hatch",
     "hvac-layout",
     "murphy-door",
@@ -895,6 +895,56 @@ async def run_suite(args: argparse.Namespace) -> Dict[str, Any]:
                     if await zoom_pct.count():
                         await zoom_pct.click()
                         await p3.wait_for_timeout(100)
+
+            # 3d. Regular-Wiki vs. Interactive-Plan Navigation, Sidebar & Mobile Above-the-Fold Parity
+            await p3.set_viewport_size({"width": 1440, "height": 900})
+            await p3.goto(f"{base_url}/index.html?lang=en&theme=light#plan:bathroom-electrical", wait_until="networkidle")
+            await p3.wait_for_timeout(450)
+            desk_parity = await p3.evaluate(r'''() => {
+                const rail = document.getElementById('rail');
+                const shell = document.getElementById('u4PlanShell');
+                const rr = rail ? rail.getBoundingClientRect() : null;
+                const sr = shell ? shell.getBoundingClientRect() : null;
+                return {
+                    railVisible: Boolean(rr && rr.width >= 200 && rr.height >= 400),
+                    shellDockedRightOfRail: Boolean(sr && rr && Math.abs(sr.left - rr.width) <= 2),
+                };
+            }''')
+            if not desk_parity["railVisible"] or not desk_parity["shellDockedRightOfRail"]:
+                fail("gate_3_plan_controls_ai_ergonomics", f"Desktop #plan:bathroom-electrical failed persistent left-sidebar docking parity: {desk_parity}")
+
+            # Check mobile 390x844 top-right Menu button, unclipped sibling pills, <=1 tab-stepper box, & above-the-fold SVG across plans
+            await p3.set_viewport_size({"width": 390, "height": 844})
+            for pid in ("bathroom-electrical", "kitchen-electrical", "kitchen-west-ks4", "bathroom-tile"):
+                await p3.goto(f"{base_url}/plans/{pid}/index.html?standalone=1&lang=en&theme=light", wait_until="networkidle")
+                await p3.wait_for_timeout(300)
+                mob_p = await p3.evaluate(r'''() => {
+                    const sb = document.getElementById('u4hSidebarBtn');
+                    const sbRect = sb ? sb.getBoundingClientRect() : null;
+                    const seg = document.querySelector('.u4h-seg-switch');
+                    const firstSeg = seg ? seg.querySelector('.u4h-seg-item') : null;
+                    const segClip = (seg && firstSeg) ? (firstSeg.getBoundingClientRect().left < seg.getBoundingClientRect().left - 2) : false;
+                    const shells = document.querySelectorAll('.u4h-tab-nav-shell');
+                    const visibleShells = Array.from(shells).filter(s => s.offsetWidth > 0 && s.offsetHeight > 0).length;
+                    const svgs = Array.from(document.querySelectorAll('#u4hBody svg, #u4gBody svg')).filter(s => s.getBoundingClientRect().width > 120);
+                    const firstSvgTop = svgs.length ? svgs[0].getBoundingClientRect().top : 9999;
+                    return {
+                        sbRightAligned: Boolean(sbRect && sbRect.left >= 240 && sbRect.top <= 65),
+                        sbHasText: Boolean(sb && sb.innerText.trim().length >= 4),
+                        segClip,
+                        visibleShells,
+                        firstSvgTop,
+                    };
+                }''')
+                if not mob_p["sbRightAligned"] or not mob_p["sbHasText"]:
+                    fail("gate_3_plan_controls_ai_ergonomics", f"Mobile plans/{pid} #u4hSidebarBtn must sit top-right with visible 'Menu' text matching regular pages: {mob_p}")
+                if mob_p["segClip"]:
+                    fail("gate_3_plan_controls_ai_ergonomics", f"Mobile plans/{pid} sibling pill strip clipped on left: {mob_p}")
+                if mob_p["visibleShells"] > 1:
+                    fail("gate_3_plan_controls_ai_ergonomics", f"plans/{pid} rendered {mob_p['visibleShells']} stacked .u4h-tab-nav-shell boxes (expected <= 1)")
+                if mob_p["firstSvgTop"] > 540:
+                    fail("gate_3_plan_controls_ai_ergonomics", f"Mobile 390x844 plans/{pid} primary SVG pushed too far down ({mob_p['firstSvgTop']:.0f}px > 540px fold budget)")
+            await p3.set_viewport_size({"width": 1440, "height": 900})
 
             # 3c. Ask AI popover ergonomics on index.html
             await p3.goto(f"{base_url}/index.html?lang=en&theme=light#kitchen", wait_until="domcontentloaded")

@@ -803,25 +803,35 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
         await self.page.wait_for_timeout(420)
         self.assertFalse(await self.page.evaluate("() => document.body.classList.contains('u4-rail-collapsed')"))
 
-        # Navigate to embedded interactive plan (#plan:bathroom-electrical)
+        # Navigate to embedded interactive plan (#plan:bathroom-electrical) -> Desktop keeps 240px rail docked open!
         await self.page.goto(f"{self.base_url}/#plan:bathroom-electrical", wait_until="networkidle")
         await self.page.wait_for_selector("#u4PlanShell:not([hidden])", timeout=10000)
-        frame_d = self.page.frame_locator("#u4PlanFrame")
-        await frame_d.locator("#u4hSidebarBtn").wait_for(state="visible", timeout=10000)
-        await frame_d.locator("#u4hSidebarBtn").click()
-        await self.page.wait_for_timeout(280)
-        rail_state_d = await self.page.evaluate(
+        docked_d = await self.page.evaluate(
             """() => {
-                const r = document.getElementById('rail');
-                const cs = getComputedStyle(r);
-                return { open: r.classList.contains('open'), zIndex: cs.zIndex, display: cs.display };
+                const r = document.getElementById('rail').getBoundingClientRect();
+                const s = document.getElementById('u4PlanShell').getBoundingClientRect();
+                return { railW: r.width, shellLeft: s.left, collapsed: document.body.classList.contains('u4-rail-collapsed') };
             }"""
         )
-        self.assertTrue(rail_state_d["open"], f"Expected parent #rail.open on desktop plan: {rail_state_d}")
-        self.assertEqual(rail_state_d["zIndex"], "9610")
+        self.assertFalse(docked_d["collapsed"])
+        self.assertEqual(docked_d["railW"], 240)
+        self.assertEqual(docked_d["shellLeft"], 240)
+        # Collapse via #railGenieCloseBtn -> Genie collapses rail and expands plan to left=0
         await self.page.locator("#railGenieCloseBtn").click()
         await self.page.wait_for_timeout(420)
-        self.assertFalse(await self.page.evaluate("() => document.getElementById('rail').classList.contains('open')"))
+        collapsed_d = await self.page.evaluate(
+            """() => ({
+                collapsed: document.body.classList.contains('u4-rail-collapsed'),
+                shellLeft: document.getElementById('u4PlanShell').getBoundingClientRect().left
+            })"""
+        )
+        self.assertTrue(collapsed_d["collapsed"])
+        self.assertEqual(collapsed_d["shellLeft"], 0)
+        # Expand back via #u4hSidebarBtn inside plan iframe -> Genie expands rail back to 240px
+        frame_d = self.page.frame_locator("#u4PlanFrame")
+        await frame_d.locator("#u4hSidebarBtn").click()
+        await self.page.wait_for_timeout(440)
+        self.assertFalse(await self.page.evaluate("() => document.body.classList.contains('u4-rail-collapsed')"))
 
         # 2. Mobile (390x844): Genie #menuBtn on #home + #u4hSidebarBtn inside #plan:bathroom-electrical + ?standalone=1
         await self.page.set_viewport_size({"width": 390, "height": 844})

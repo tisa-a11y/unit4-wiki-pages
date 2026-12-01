@@ -1,17 +1,13 @@
-# Unit 4 — Site Hub & Focused Plans (Nov 30 – Dec 4, 2026)
+# Unit 4 — Focus This Week & Onsite Snapshot (Nov 30 – Dec 4, 2026)
 
-## Walk-In Start Here — Focused Single-Job Guides
-- **1. Bathroom Prep, Door & 43" Wainscot:** Frame the 28" outward hallway door (West hinges, East knob), fur East wall 1-5/8" for 10" toilet rough-in, set solid pine 1×6 window casing, and check 3 blue-tape spans. [Open Bathroom Wainscot & Prep Plan →](#plan:bathroom-wainscot)
-- **2. Bathroom Electrical (Circuit #13 · 100% Yellow 12/2):** Rough in JB-BATH, over-tub fan on V1 GFCI LOAD, East-pier 2-gang switch (1 = ceiling light, 2 = vanity sconces), and dedicated T1 bidet leg. [Open Bathroom Electrical Plan →](#plan:bathroom-electrical)
-- **3. Kitchen Electrical (Circuits #1–#9 · Wall-by-Wall):** Complete boxes and wire pulls one wall at a time (East -> South -> West -> North) with Yellow 12/2 vs. White 14/2 labeled on every run. [Open Kitchen Electrical Plan →](#plan:kitchen-electrical)
-- **4. Bathroom Tile & Custom Niches (Installer & Date Open):** Warm Gray floor grout, 2× 24"×48" porcelain niche cuts, and Ice White 3×6 wet walls after window casing and waterproofing photos clear (Ervin & Joel are not assigned to tile). [Open Bathroom Tile Plan →](#plan:bathroom-tile)
+## Focus This Week — Onsite Snapshot
+- **1. Bathroom — Outward Door, Window Casing & 43" Wainscot:** Frame the 28" outward hallway door, fur East wall 1-5/8" for 10" toilet, install pine 1×6 window casing, and photograph 3 tape spans. [Open Wainscot Plan →](#plan:bathroom-wainscot)
+- **2. Bathroom — Attic Box & 7 Yellow 12/2 Rough-In (#13):** Mount Attic JB-BATH and rough in all 7 Bathroom boxes in Yellow 12/2 (tub fan on V1 GFCI LOAD; non-dimming East 2-gang switch). [Open Bathroom Electrical →](#plan:bathroom-electrical)
+- **3. Kitchen — Wall-by-Wall Boxes, Wire Pulls & Hood Gap Photo (#1–#9):** Check full-L floor marks from SE zero corner, photograph the raised hood ceiling gap, and pull Circuits #1–#9 one wall at a time. [Open Kitchen Electrical →](#plan:kitchen-electrical)
+- **4. Bathroom — Floor Grout, Niche Slabs & 3×6 Wet Walls:** Grout the laid floor Warm Gray, cut 2 porcelain niche slabs (24"×48"), and tile 3×6 wet walls after window and waterproofing photos clear. [Open Tile Plan →](#plan:bathroom-tile)
 
-## Deliveries & Schedule Updates
-- **No Drywall Unload Mon, Nov 30 — Moved to Mon, Dec 7 (11:00 a.m.–3:00 p.m. PT):** Lowe's moved all 43 half-inch sheets (41 regular + 2 Mold Guard) to Monday, Dec 7 curbside. Do not plan a Nov 30 unload; stage dry indoors and close no walls.
-- **Kitchen Cabinet, Hood & Mon, Dec 14 Delivery Prep:** Photograph the raised [Zephyr hood](#kitchen-oven-range) ceiling gap for the 4 cover options, collect Brett's cabinet quote, coordinate at Daltile, select a 24" finished-front dishwasher, and finish [laundry](#laundry) paint before the Dec 14 LG WashTower and Haier fridge delivery.
-
-## Active Holds Before Cutting or Closing
-- **Open-Wall Photo Gate:** Conceal no framing, plumbing, waterproofing, or wiring until [verification photos](#decisions) with a visible tape measure are uploaded and reviewed.
-- **Dining Subpanel & Non-Kitchen Conduit Holds:** Hold [Dining Subpanel](#plan:whole-unit-electrical) side notches and wall closure pending feeder sign-off; outside the kitchen, install boxes and empty conduit only (pull no wire before inspection).
-- **Attic Hatch & NEXT Heating Visit:** Reschedule requested with NEXT for [heating](#hvac) and the 24" × 36" [attic hatch](#attic-access) outside Front Door 4. Photograph ceiling markout only — cut no joists or plaster, and make zero roof penetrations.
-- **Murphy Bookcase Door & Laundry Sequence:** Hold [Murphy bookcase](#plan:murphy-door) back and vent cuts until 9-point doorway measurements and makeup-air free area clear, and move the LG WashTower into the closet before hanging the door.
+## Active Holds & Scheduled Deliveries
+- **Hold · All Rooms — Open-Wall Verification Photos Required:** Cover zero framing, waterproofing, or wiring until open-wall tape-measure photos are uploaded and cleared.
+- **Hold · Attic & Subpanel — No Joist Cuts, Roof Cuts, or Panel Side Notches:** Photograph Door 4 attic hatch markout only (cut zero joists or roof); hold [Dining Subpanel](#plan:dining-subpanel) side notches and non-kitchen conduit pulls.
+- **Mon, Dec 7 (11am–3pm) — Stage 43 Sheets of 1/2" Drywall Indoors:** Stage all 43 half-inch sheets dry indoors on Monday, Dec 7 (no unload Nov 30; hang zero sheets until rough-in clears).
+- **Mon, Dec 14 (10am–2pm) — Laundry Paint & WashTower Before Murphy Door:** Finish [laundry closet](#laundry) paint ahead of Dec 14 delivery, and move the WashTower inside before hanging the [Murphy bookcase door](#plan:murphy-door).

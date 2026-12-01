@@ -196,7 +196,7 @@
     { num: 6, code: "GD", amps: "15A", wire: "14/2 NM-B White", cutFt: 28, breaker: "Eaton BRN115AFCS (15A AFCI)", gfci: "GD-R=15A Slim GFCI LINE-only (LOAD taped, sep. neutral) + air tube", route: "Dining Subpanel -> East riser -> Attic JB-KIT-SOUTH -> 76\"* W drop to GD-R right yoke + air tube to 90\"*", color: "#ea580c", boxes: ["GD-R", "GD-AIR"], tagEn: "#6 DISPOSAL — 14/2 WHITE (15A)", nameEn: "Garbage Disposal", nameEs: "Triturador Tarja", nameRu: "Измельчитель", waypointsIn: [[147, 213.75], [147, 218], [95, 218], [71, 218], [71, 234]] },
     { num: 7, code: "RG", amps: "15A", wire: "14/2 NM-B White", cutFt: 38, breaker: "BRN115A1CS (or Viking p.4 BRN115AFCS + Deadfront GFCI)", gfci: "RG-1=15A Recessed J-Hook @ 3\" AFF inside 4-3/8\" H P30TII pocket", route: "Dining Subpanel -> East riser -> Attic JB-KIT-WEST -> 24\" N drop clear of 28\"–38\" 6\" duct -> RG-1", color: "#9333ea", boxes: ["RG-1"], tagEn: "#7 VIKING IGNITER — 14/2 WHITE (15A)", nameEn: "Viking Gas Igniter", nameEs: "Encendido Viking", nameRu: "Поджиг Viking", waypointsIn: [[147, 213.75], [147, 145], [60, 145], [31.5, 145], [31.5, 141]] },
     { num: 8, code: "HD", amps: "15A", wire: "14/2 NM-B White", cutFt: 34, breaker: "Eaton BRN115AFCS + BRLWCS Lock-Off", gfci: "Direct hardwire whip: 2× Wago 221-412 + 1× 221-413 gnd (@ 84-1/2\" AFF)", route: "Dining Subpanel -> East riser -> Attic JB-KIT-WEST -> 35-1/4\" N drop into 2\"×3\" ~1\" proud HD-1", color: "#be123c", boxes: ["HD-1"], tagEn: "#8 ZEPHYR HOOD — 14/2 WHITE (15A)", nameEn: "Zephyr Range Hood", nameEs: "Campana Zephyr", nameRu: "Вытяжка Zephyr", waypointsIn: [[147, 213.75], [147, 145], [60, 145], [31.5, 145], [31.5, 138.75]] },
-    { num: 9, code: "LT", amps: "15A", wire: "14/2 NM-B White", cutFt: 62, breaker: "Eaton BRN115AFCS (15A AFCI)", gfci: "SW-ENTRY (>=54ci) -> JB-KIT-LIGHT (paired per-leg neutral Wagos: 2× 413 PEND 1->2, 2–4× 412 L1/E-U2 1->1)", route: "Dining Subpanel #9 -> North SW-ENTRY (6\" W of NE) -> Attic JB-KIT-LIGHT -> L1-MAIN, PEND-1/2, E-U2 (36\"–48\" N)", color: "#0f766e", boxes: ["SW-ENTRY"], tagEn: "#9 LIGHTS — 14/2 WHITE (15A)", nameEn: "Kitchen Lights & Pendants", nameEs: "Luces y Colgantes", nameRu: "Свет и подвесы", waypointsIn: [[147, 213.75], [147, 135], [115, 135], [141, 108], [115, 135], [89, 159], [89, 219], [72, 219], [48, 219]] }
+    { num: 9, code: "LT", amps: "15A", wire: "14/2 NM-B White", cutFt: 62, breaker: "Eaton BRN115AFCS (15A AFCI)", gfci: "SW-ENTRY (>=54ci) -> JB-KIT-LIGHT (paired per-leg neutral Wagos: 2× 413 PEND 1->2, 2–4× 412 L1/E-U2 1->1)", route: "Dining Subpanel #9 -> North SW-ENTRY (6\" W of NE) -> Attic JB-KIT-LIGHT -> L1-MAIN, PEND-1/2, E-U2 (36\"–48\" N)", color: "#0f766e", boxes: ["SW-ENTRY"], tagEn: "#9 LIGHTS — 14/2 WHITE (15A)", nameEn: "Kitchen Lights & Pendants", nameEs: "Luces y Colgantes", nameRu: "Свет и подвесы", waypointsIn: [[147, 213.75], [147, 108], [141, 108], [141, 135], [115, 135], [89, 135], [89, 159], [89, 219], [72, 219], [48, 219]] }
   ];
 
   function devById(id) {
@@ -312,7 +312,7 @@
     cirByNum(6).waypointsIn = [[147, 213.75], [147, 218], [95, 218], [dwl.xIn, 218], [dwl.xIn, dwl.yIn]];
     cirByNum(7).waypointsIn = [[147, 213.75], [147, 145], [60, 145], [31.5, 145], [31.5, rg1.yIn]];
     cirByNum(8).waypointsIn = [[147, 213.75], [147, 145], [60, 145], [31.5, 145], [31.5, hd1.yIn]];
-    cirByNum(9).waypointsIn = [[147, 213.75], [147, 135], [115, 135], [swE.xIn, swE.yIn], [115, 135], [89, 159], [89, 219], [72, 219], [48, 219]];
+    cirByNum(9).waypointsIn = [[147, 213.75], [147, swE.yIn], [swE.xIn, swE.yIn], [swE.xIn, 135], [115, 135], [89, 135], [89, 159], [89, 219], [72, 219], [48, 219]];
 
     render();
     return true;
@@ -789,11 +789,15 @@
     var pinsSvg = "";
     DEVICES.forEach(function (d) {
       var cx = kx(d.xIn), cy = ky(d.yIn);
-      var drawX = d.id === "GD-R" ? cx - 25 : (d.id === "GD-AIR" ? cx - 6 : cx);
+      var drawX = d.id === "GD-R" ? cx - 25 : (d.id === "GD-AIR" ? cx - 6 : (d.id === "SW-ENTRY" ? cx - 8 : cx));
+      var drawY = d.id === "HD-1" ? cy - 8 : (d.id === "RG-1" ? cy + 8 : (d.id === "SW-ENTRY" ? cy + 10 : cy));
       var col = d.cir <= 5 ? "#b45309" : "#0f766e";
+      var badgeSvg = d.id.length > 4
+        ? '<rect x="' + (drawX - (d.id.length * 2.35 + 5)).toFixed(1) + '" y="' + (drawY - 8.5).toFixed(1) + '" width="' + (d.id.length * 4.7 + 10).toFixed(1) + '" height="17" rx="8.5" fill="#ffffff" stroke="' + col + '" stroke-width="2"/>'
+        : '<circle cx="' + drawX.toFixed(1) + '" cy="' + drawY.toFixed(1) + '" r="9.5" fill="#ffffff" stroke="' + col + '" stroke-width="2"/>';
       pinsSvg += '<g class="u4k-dev" data-dev-id="' + esc(d.id) + '" style="cursor:pointer;">' +
-        '<circle cx="' + drawX.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="9.5" fill="#ffffff" stroke="' + col + '" stroke-width="2"/>' +
-        '<text x="' + drawX.toFixed(1) + '" y="' + (cy + 2.8).toFixed(1) + '" text-anchor="middle" font-size="6.8" font-weight="800" fill="#0f172a">' + esc(d.id) + '</text>' +
+        badgeSvg +
+        '<text x="' + drawX.toFixed(1) + '" y="' + (drawY + 2.6).toFixed(1) + '" text-anchor="middle" font-size="6.8" font-weight="800" fill="#0f172a">' + esc(d.id) + '</text>' +
       '</g>';
     });
 

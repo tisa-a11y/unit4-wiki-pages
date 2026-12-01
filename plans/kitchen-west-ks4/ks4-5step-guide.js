@@ -1837,27 +1837,11 @@
                   • <b>Высота кожуха:</b> ${ceilingGap > 0 ? `не хватает ${fmtFrac(ceilingGap)}" до потолка — нужен удлинитель или опуск короба до ${fmtFrac(soffitBotAff)}"` : "штатный телескопический кожух достаёт до потолка"}
                 </div>
               ` : (es ? `
-                <div>
-                  <strong>1. Bloque inferior (2×10) — carga la campana:</strong><br>
-                  • <b>2 tornillos:</b> 9-9/16" arriba de la base → <b>${lineBAff}" del piso</b> (${lineBSub}" del subpiso) · 9-27/32" entre sí (~5" a cada lado del centro)<br>
-                  • <b>Madera:</b> un 2×10 horizontal de <b>${fmtFrac(lowBlkBotAff)}" a ${fmtFrac(lowBlkTopAff)}"</b> del piso
-                </div>
-                <div style="padding-top:4px;border-top:1px dashed rgba(27,107,70,0.28);width:100%">
-                  <strong>2. Bloque superior (2×6) — sujeta la chimenea arriba:</strong><br>
-                  • <b>Madera:</b> un 2×6 pegado al techo (<b>116"–121-1/2"</b> del piso / ${upSub} del subpiso)<br>
-                  • <b>Cubierta:</b> ${ceilingGap > 0 ? `falta ${fmtFrac(ceilingGap)}" al techo — usa extensión o cajillo a ${fmtFrac(soffitBotAff)}"` : "la cubierta de fábrica alcanza hasta el techo"}
-                </div>
+                <p style="margin:0"><strong>1. Bloque inferior (2×10):</strong> 2 tornillos a 9-9/16" sobre la base → <b>${lineBAff}" AFF</b> (${lineBSub}" subpiso), a 9-27/32" entre sí; 2×10 de <b>${fmtFrac(lowBlkBotAff)}" a ${fmtFrac(lowBlkTopAff)}"</b> AFF.</p>
+                <p style="margin:4px 0 0;padding-top:4px;border-top:1px dashed rgba(27,107,70,0.28);width:100%"><strong>2. Bloque superior (2×6):</strong> 2×6 al techo (<b>116"–121-1/2"</b> AFF / ${upSub} subpiso). ${ceilingGap > 0 ? `Falta ${fmtFrac(ceilingGap)}" — extensión o cajillo a ${fmtFrac(soffitBotAff)}".` : "Cubierta llega al techo."}</p>
               ` : `
-                <div>
-                  <strong>1. Lower block (2×10) — carries the hood:</strong><br>
-                  • <b>2 screws:</b> 9-9/16" above hood bottom → <b>${lineBAff}" off floor</b> (${lineBSub}" off subfloor) · 9-27/32" apart (~5" each side of center)<br>
-                  • <b>Wood block:</b> one horizontal 2×10 from <b>${fmtFrac(lowBlkBotAff)}"–${fmtFrac(lowBlkTopAff)}"</b> off floor
-                </div>
-                <div style="padding-top:4px;border-top:1px dashed rgba(27,107,70,0.28);width:100%">
-                  <strong>2. Upper block (2×6) — steadies top of chimney:</strong><br>
-                  • <b>Wood block:</b> one 2×6 tight under ceiling (<b>116"–121-1/2"</b> off floor / ${upSub} off subfloor)<br>
-                  • <b>Chimney reach:</b> ${ceilingGap > 0 ? `${fmtFrac(ceilingGap)}" short of ceiling — order extension or drop soffit to ${fmtFrac(soffitBotAff)}"` : "stock cover reaches the full ceiling"}
-                </div>
+                <p style="margin:0"><strong>1. Lower block (2×10):</strong> 2 screws 9-9/16" above hood base → <b>${lineBAff}" AFF</b> (${lineBSub}" subfloor), 9-27/32" apart; set 2×10 from <b>${fmtFrac(lowBlkBotAff)}"–${fmtFrac(lowBlkTopAff)}"</b> AFF.</p>
+                <p style="margin:4px 0 0;padding-top:4px;border-top:1px dashed rgba(27,107,70,0.28);width:100%"><strong>2. Upper block (2×6):</strong> 2×6 tight to ceiling (<b>116"–121-1/2"</b> AFF / ${upSub} subfloor). ${ceilingGap > 0 ? `${fmtFrac(ceilingGap)}" gap — add extension or soffit to ${fmtFrac(soffitBotAff)}".` : "Cover reaches ceiling."}</p>
               `)}
             </div>
           </div>

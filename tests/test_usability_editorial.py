@@ -134,6 +134,20 @@ class EditorialTests(unittest.TestCase):
         bad = dict(good, hero=7, checklist_count=8, details_open=True)
         self.assertEqual(3, len(audit_blocks(dict(blocks=[block('Verify wall clearance.')], rhythm=bad), '#hvac', 'en', room=True)))
 
+    def test_home_focus_first_snapshot_cards_and_backend_airlock(self):
+        good_home = dict(focus_week=100, holds_week=320, plans_strip=560, field_note=740, snapshot_card_count=4, prose_list_count=0)
+        self.assertEqual([], audit_blocks(dict(blocks=[block('Frame the 28-inch outward door.', selector='#u4-home-focus-week p')], home_rhythm=good_home), '#home', 'en'))
+        # Plans strip above Focus This Week or bullet prose wall must fail
+        bad_order = dict(good_home, plans_strip=40, prose_list_count=4)
+        reasons = [x['reason'] for x in audit_blocks(dict(blocks=[block('Frame the 28-inch outward door.', selector='#u4-home-focus-week p')], home_rhythm=bad_order), '#home', 'en')]
+        self.assertTrue(any('FIRST' in r.upper() or 'first block' in r for r in reasons), reasons)
+        self.assertTrue(any('u4-home-list' in r for r in reasons), reasons)
+        # Backend purchasing/quote/assignment/Todoist clutter must fail on worker pages
+        for leak in ("Collect Brett's cabinet quote and coordinate at Daltile.",
+                     "Tile installer & date open (Ervin & Joel not assigned).",
+                     "Open https://app.todoist.com/app/project/123 on the Todoist Board."):
+            self.assertTrue(audit_blocks(dict(blocks=[block(leak)]), '#home', 'en'), leak)
+
     def test_queue_escapes_and_keeps_all_findings(self):
         findings = self.audit(block('See above <script>alert(1)</script>'))
         report = render_queue(findings * 40)

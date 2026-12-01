@@ -8,12 +8,12 @@
     "vRu": "72-1/8\" × 82-1/8\" (ванна 69-5/16\") · дверь 28\" наружу в коридор"
   },
   {
-    "kEn": "Wet tile (installer & date Open)",
-    "kEs": "Azulejo (instalador y fecha abiertos)",
-    "kRu": "Плитка (Эрвин и Джоэл 1 дек.)",
-    "vEn": "AO Ice White 3×6 to 93-1/4\" AFF · 46 bullnose + C1 + 2× 24×48 niche slabs (after window)",
-    "vEs": "AO Ice White 3×6 a 93-1/4\" AFF · 46 boleados + C1 + 2 placas 24×48 (tras ventana)",
-    "vRu": "AO Ice White 3×6 до 93-1/4\" AFF · 46 булноузов + C1 + 2 плиты 24×48 (после окна)"
+    "kEn": "Wet-wall tile & niches",
+    "kEs": "Azulejo y nichos",
+    "kRu": "Плитка и ниши",
+    "vEn": "AO Ice White 3×6 to 93-1/4\" · 46 bullnose + C1 + 2× 24×48 niche slabs (after window)",
+    "vEs": "AO Ice White 3×6 a 93-1/4\" · 46 boleados + C1 + 2 placas 24×48 (tras ventana)",
+    "vRu": "AO Ice White 3×6 до 93-1/4\" · 46 булноузов + C1 + 2 плиты 24×48 (после окна)"
   },
   {
     "kEn": "3-bay 43\" wainscot",
@@ -27,8 +27,8 @@
     "kEn": "Circuit #13 & fixtures",
     "kEs": "Circuito #13 y muebles",
     "kRu": "Линия #13 и приборы",
-    "vEn": "Dining Subpanel 20A BR120 (7 devices, BFAN 12.5\"E×15\"S) · B19 16×24 gold cab · return 20×32",
-    "vEs": "Subtablero Comedor 20A BR120 (7 puntos, BFAN 12.5\"E×15\"S) · B19 16×24 · devolver 20×32",
-    "vRu": "Щиток столовой 20А BR120 (7 точек, BFAN 12.5\"В×15\"Ю) · шкафчик B19 16×24 · вернуть 20×32"
+    "vEn": "Dining Subpanel 20A BR120 (7 boxes, BFAN 12.5\"E×15\"S) · B19 16×24 surface cabinet",
+    "vEs": "Subtablero Comedor 20A BR120 (7 cajas, BFAN 12.5\"E×15\"S) · botiquín B19 16×24",
+    "vRu": "Щиток столовой 20А BR120 (7 точек, BFAN 12.5\"В×15\"Ю) · шкафчик B19 16×24"
   }
 ]

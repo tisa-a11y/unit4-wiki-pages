@@ -40,42 +40,31 @@ class WikiRepairDOMTests(unittest.IsolatedAsyncioTestCase):
     async def test_bathroom_all_steps_both_languages_render_and_print(self):
         errors = []
         self.page.on('pageerror', lambda error: errors.append(str(error)))
-        steps = ('field-layout', 'plumbing-stops', 'niches-trim', 'crew-steps')
         for language in ('en', 'es'):
-            for step in steps:
-                with self.subTest(language=language, step=step):
+            await self.page.emulate_media(media='screen')
+            await self.page.goto(self.base_url + '/plans/bathroom-tile/?standalone=1&lang=' + language)
+            await self.page.wait_for_selector('#u4hBody [role="tablist"] [data-step-idx]', timeout=10000)
+            self.assertEqual(5, await self.page.locator('#u4hBody [role="tablist"] [data-step-idx]').count())
+            for step_idx in range(5):
+                with self.subTest(language=language, step_idx=step_idx):
                     errors.clear()
-                    await self.page.emulate_media(media='screen')
-                    await self.page.goto(
-                        self.base_url + '/plans/bathroom-tile/?standalone=1&lang=' + language
-                        + '&step=' + step + '#step=' + step)
+                    await self.page.locator(f'#u4hBody [role="tablist"] [data-step-idx="{step_idx}"]').click()
+                    await self.page.wait_for_timeout(120)
                     self.assertEqual([], errors, 'Runtime errors in real tile plan')
-                    self.assertEqual(2, await self.page.locator('#u4PrintRoot .u4-print-page').count(),
-                                     'Both print sheets must be generated during page render')
-                    self.assertEqual(step, await self.page.locator(
-                        '#u4hStepBar [data-step].active').get_attribute('data-step'))
                     body = await self.page.locator('#u4hBody').inner_text()
                     self.assertGreater(len(body.strip()), 100)
                     self.assertNotRegex(body, r'\b(?:undefined|NaN|Infinity)\b')
-                    self.assertEqual(4, await self.page.locator(
-                        '#u4hStepBar [data-step]').count())
-                    if step != 'crew-steps':
-                        self.assertGreater(await self.page.locator('#u4hBody svg').count(), 0)
+                    self.assertGreater(await self.page.locator('#u4hBody svg').count(), 0)
                     geometry_errors = await self.page.evaluate(r'''() => {
                         const errors = [];
                         const attrs = new Set(['x','y','x1','y1','x2','y2',
                             'cx','cy','r','rx','ry','width','height',
                             'viewBox','points','d','transform']);
-                        for (const el of document.querySelectorAll(
-                            '#u4hBody svg, #u4hBody svg *, #u4PrintRoot svg, #u4PrintRoot svg *')) {
+                        for (const el of document.querySelectorAll('#u4hBody svg, #u4hBody svg *')) {
                             for (const attr of el.attributes) {
                                 if (!attrs.has(attr.name)) continue;
                                 const value = attr.value;
                                 if (/NaN|undefined|Infinity/.test(value)) {
-                                    errors.push(el.tagName + ' ' + attr.name + '=' + value);
-                                }
-                                const numbers = value.match(/[-+]?(?:\d*\.\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?/g) || [];
-                                if (numbers.some(n => !Number.isFinite(Number(n)))) {
                                     errors.push(el.tagName + ' ' + attr.name + '=' + value);
                                 }
                             }
@@ -83,21 +72,8 @@ class WikiRepairDOMTests(unittest.IsolatedAsyncioTestCase):
                         return errors;
                     }''')
                     self.assertEqual([], geometry_errors, 'Invalid SVG coordinates')
-                    self.assertEqual(3, await self.page.locator('#u4PrintRoot svg').count())
-                    headings = await self.page.locator('#u4PrintRoot h2').all_text_contents()
-                    self.assertEqual(2, len(headings))
-                    self.assertTrue(all(('BAÑO' if language == 'es' else 'BATHROOM') in h
-                                        for h in headings), headings)
-                    print_text = await self.page.locator('#u4PrintRoot').text_content()
-                    self.assertNotRegex(print_text, r'\b(?:undefined|NaN|Infinity)\b')
-                    await self.page.emulate_media(media='print')
-                    for sheet in await self.page.locator('#u4PrintRoot .u4-print-page').all():
-                        self.assertTrue(await sheet.is_visible())
-                        self.assertGreater(len((await sheet.inner_text()).strip()), 100)
-                        bounds = await sheet.bounding_box()
-                        self.assertGreater(bounds['width'], 0)
-                        self.assertGreater(bounds['height'], 0)
-                    self.assertEqual([], errors, 'Print rendering raised a runtime error')
+            pdf_href = await self.page.locator('#u4hPdfBtn').get_attribute('href')
+            self.assertIn('_ES.pdf' if language == 'es' else '_EN.pdf', pdf_href or '')
 
     async def test_room_navigation_keeps_holds_and_clears_previous_details(self):
         await self.page.goto(self.base_url + '/?lang=en#hvac')

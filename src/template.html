@@ -667,22 +667,42 @@ nav.rail a.sub .k,.docs .k{display:block;font-family:var(--mono);font-size:10.5p
   100%{transform:scale(.08,.04);clip-path:polygon(0 0,24% 0,5% 100%,0 100%);opacity:0}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media (min-width:761px){
-  body.u4-rail-collapsed:not(.u4-in-plan) .wrap{grid-template-columns:minmax(0,1fr)}
-  body.u4-rail-collapsed:not(.u4-in-plan) nav.rail{display:none}
-  body:not(.u4-in-plan) nav.rail.genie-expanding{transform-origin:14px 18px;animation:genieLeftIn .42s cubic-bezier(.2,.8,.2,1) both;will-change:transform,clip-path}
-  body:not(.u4-in-plan) nav.rail.genie-collapsing{transform-origin:14px 18px;animation:genieLeftOut .32s cubic-bezier(.6,0,.8,.3) both;will-change:transform,clip-path;pointer-events:none}
+  body.u4-rail-collapsed .wrap{grid-template-columns:minmax(0,1fr)}
+  body.u4-rail-collapsed nav.rail:not(.genie-collapsing){display:none!important}
+  body.u4-in-plan:not(.u4-rail-collapsed) nav.rail{
+    display:block!important;position:fixed!important;top:0;left:0;bottom:0;
+    width:240px;height:100vh!important;z-index:45;overflow-y:auto;
+    background:var(--panel);border-right:1px solid var(--line)
+  }
+  body.u4-in-plan:not(.u4-rail-collapsed) .u4-plan-shell{left:240px!important}
+  body.u4-in-plan.u4-rail-collapsed .u4-plan-shell{left:0!important}
+  nav.rail.genie-expanding{
+    display:block!important;transform-origin:14px 18px;
+    animation:genieLeftIn .42s cubic-bezier(.2,.8,.2,1) both;will-change:transform,clip-path
+  }
+  body.u4-in-plan nav.rail.genie-collapsing{
+    display:block!important;position:fixed!important;top:0;left:0;bottom:0;
+    width:240px;height:100vh!important;z-index:46;background:var(--panel);border-right:1px solid var(--line)
+  }
+  nav.rail.genie-collapsing{
+    transform-origin:14px 18px;
+    animation:genieLeftOut .32s cubic-bezier(.6,0,.8,.3) both;will-change:transform,clip-path;pointer-events:none
+  }
 }
-body.u4-in-plan .shade{z-index:9600}
-body.u4-in-plan .shade:not([hidden]){animation:fadeIn .26s ease both}
-body.u4-in-plan nav.rail{display:none}
-body.u4-in-plan nav.rail.open{
-  display:block!important;position:fixed!important;top:0;left:0;bottom:0;
-  width:min(310px,86vw);height:auto!important;z-index:9610!important;
-  box-shadow:0 12px 38px rgba(0,0,0,.38);padding-top:calc(env(safe-area-inset-top,0px) + 16px);
-  transform-origin:22px 22px!important;animation:genieLeftIn .42s cubic-bezier(.2,.8,.2,1) both!important;will-change:transform,clip-path
-}
-body.u4-in-plan nav.rail.open.closing{
-  animation:genieLeftOut .32s cubic-bezier(.6,0,.8,.3) both!important;pointer-events:none
+@media (max-width:760px){
+  body.u4-in-plan .shade{z-index:9600}
+  body.u4-in-plan .shade:not([hidden]){animation:fadeIn .26s ease both}
+  body.u4-in-plan nav.rail:not(.open){display:none!important}
+  body.u4-in-plan nav.rail.open{
+    display:block!important;position:fixed!important;top:0;left:0;bottom:0;
+    width:min(320px,86vw);height:auto!important;z-index:9610!important;
+    box-shadow:0 0 30px rgba(0,0,0,.38);padding-top:calc(env(safe-area-inset-top,0px) + 16px);
+    --gx:calc(100vw - min(320px,86vw) - 20px);transform-origin:100% 0!important;
+    animation:genieIn .42s cubic-bezier(.2,.8,.2,1) both!important;will-change:transform,clip-path
+  }
+  body.u4-in-plan nav.rail.open.closing{
+    animation:genieOut .32s cubic-bezier(.6,0,.8,.3) both!important;pointer-events:none
+  }
 }
 .rail-brand-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .rail-genie-close{flex:none;min-width:30px;height:30px;padding:0 7px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:700 14px/1 var(--mono);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
@@ -1177,11 +1197,27 @@ nav.rail a.sub.subpage-pinned{margin:2px 0 4px 10px}
   color: #92400e;
 }
 /* Wave 3C: Calm Editorial Home & Human-Readable HVAC Summary */
-.u4-home-editorial{max-width:74ch;margin:0 0 24px}
+.u4-home-editorial{max-width:86ch;margin:0 0 22px}
 .u4-home-sec{padding:14px 0 16px;border-top:1px solid var(--line)}
 .u4-home-sec:first-child{border-top:0;padding-top:4px}
-.u4-home-kicker{font:600 11.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin:0 0 4px}
-.u4-home-sec h2{margin:0 0 8px!important;padding:0!important;border:0!important;font-family:var(--display);font-size:19px;font-weight:650;color:var(--fg)}
+.u4-home-kicker{font:700 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin:0 0 4px}
+.u4-home-sec h2{margin:0 0 10px!important;padding:0!important;border:0!important;font-family:var(--display);font-size:19.5px;font-weight:700;color:var(--fg)}
+.u4-snapshot-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:660px){.u4-snapshot-grid{grid-template-columns:1fr 1fr}}
+.u4-snapshot-card{border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;background:var(--panel);padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+.u4-snapshot-card.is-hold{border-top-color:var(--open)}
+.u4-snapshot-card.is-delivery{border-top-color:var(--lock)}
+.u4-snap-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.u4-snap-room{font:700 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.u4-snap-tag{font:700 10.5px/1.2 var(--mono);padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line);white-space:nowrap}
+.u4-snap-tag.is-warn{background:var(--open-soft);color:var(--open)}
+.u4-snapshot-card h3{margin:0!important;padding:0!important;border:0!important;font-family:var(--display);font-size:15.8px;font-weight:700;line-height:1.25;color:var(--fg)}
+.u4-snapshot-card p{margin:0!important;font-size:13.8px;line-height:1.42;color:var(--fg)}
+.u4-snap-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.u4-snap-btn{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:3px 10px;border-radius:6px;border:1px solid var(--accent);background:var(--panel);color:var(--accent)!important;font:700 12px/1.2 var(--body);text-decoration:none!important;white-space:nowrap}
+.u4-snap-btn:hover{background:var(--accent-soft)}
+.u4-snap-btn.is-primary{background:var(--accent)!important;color:var(--panel)!important}
+.u4-snap-btn.is-primary:hover{opacity:.92}
 .u4-home-list{margin:0;padding-left:18px;display:grid;gap:7px;font-size:15px;line-height:1.5}
 .u4-home-list li{margin:0}
 .u4-hvac-human{max-width:74ch;margin:6px 0 18px;display:grid;gap:16px}
@@ -1207,7 +1243,7 @@ nav.rail a.sub.subpage-pinned{margin:2px 0 4px 10px}
 .mobile .menubtn{flex:0 0 auto;padding:6px 11px;border-radius:8px;font-weight:600}
 .rail-item-row{display:flex;align-items:center;gap:2px;margin:1px 0}
 .rail-item-row.is-child-row{margin:1px 0 1px 12px;padding-left:8px;border-left:1.5px solid var(--line)}
-.rail-item-row > a.rail-room-link{flex:1 1 auto;min-width:0;padding:6px 9px;border-radius:6px;color:var(--fg);text-decoration:none;font-size:13.8px;line-height:1.3;display:flex;align-items:center;justify-content:space-between;transition:background .14s,color .14s}
+.rail-item-row > a.rail-room-link{flex:1 1 auto;min-width:0;padding:6px 9px;border-radius:6px;color:var(--fg);text-decoration:none;font-size:13.8px;line-height:1.3;display:flex;align-items:center;justify-content:flex-start;gap:7px;text-align:left;transition:background .14s,color .14s}
 nav.rail a.subpage-link, .rail-item-row.is-child-row > a.rail-room-link{font-size:13px;padding:5px 8px;color:var(--muted);background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important}
 nav.rail a.subpage-link[aria-current="page"], .rail-item-row.is-child-row > a.rail-room-link[aria-current="page"]{background:var(--accent)!important;color:var(--panel)!important;font-weight:600}
 @media (min-width:761px){.u4-subsec-pills{flex-wrap:wrap;overflow-x:visible}}
@@ -2666,7 +2702,7 @@ nav.rail a.u4-rail-pdf-btn::before {
       </form>
       <div class="reports" id="repList"></div>
     </section>
-    <div id="u4DetailsHost"></div>
+    <div id="roomTechnical"></div>
   </main>
 </div>
 
@@ -3208,8 +3244,7 @@ window.clearAllPreviews = clearAllPreviews;
 
 const LINKS = [
   ["Magicplan MASTER","Plano maestro Magicplan","Мастер-план Magicplan","Measurements & layout","Medidas y distribución","Замеры и планировка","https://cloud.magicplan.app/plan/abb2d2c6-aa1c-4a88-a57e-1260847b6410"],
-  ["Unit 4 Google Drive","Google Drive Unidad 4","Google Диск — Квартира 4","Specs & drawings","Especificaciones y planos","Спецификации и чертежи","https://drive.google.com/drive/folders/1NnUfcuJfnzcjJz3XRvDQDhfvtMkrlSOr"],
-  ["Todoist Board","Tablero Todoist","Доска Todoist","Active tasks & photos","Tareas y fotos","Активные задачи и фото","https://app.todoist.com/app/project/6hcMQpGhXWprg6m7"]
+  ["Unit 4 Google Drive","Google Drive Unidad 4","Google Диск — Квартира 4","Specs & drawings","Especificaciones y planos","Спецификации и чертежи","https://drive.google.com/drive/folders/1NnUfcuJfnzcjJz3XRvDQDhfvtMkrlSOr"]
 ];
 
 function unescapeDrive(s){ return s.replace(/\\([\\`*_{}\[\]()#+\-.!|>~<=])/g,"$1"); }
@@ -4200,14 +4235,17 @@ function u4Snippet(txt, maxLen){
 }
 function stampDocPinAnchors(){
   const docEl = document.getElementById("doc");
+  const techEl = document.getElementById("roomTechnical");
   if (!docEl) return;
   const sel = "figure.u4-lead-pic, section.u4-gal-sec, section.ck li, section.ck, section.docs li, section.docs, .u4-hvac-col, .u4-hvac-facts, .u4-qa-card, .u4-fact-card, details.fulldet, .u4-home-sec, .goals, .tbl";
   let idx = 0;
-  docEl.querySelectorAll(sel).forEach(el => {
-    if (el.closest(".u4-zoom-inline, .viewer")) return;
-    idx++;
-    el.setAttribute("data-u4-pin-anchor", "anchor-" + idx);
-    el.classList.add("u4-pin-host");
+  [docEl, techEl].filter(Boolean).forEach(root => {
+    root.querySelectorAll(sel).forEach(el => {
+      if (el.closest(".u4-zoom-inline, .viewer")) return;
+      idx++;
+      el.setAttribute("data-u4-pin-anchor", "anchor-" + idx);
+      el.classList.add("u4-pin-host");
+    });
   });
   docEl.setAttribute("data-u4-pin-anchor", "doc-root");
   docEl.classList.add("u4-pin-host");
@@ -4289,7 +4327,7 @@ function resolvePinDropTarget(clientX, clientY){
     };
   }
 
-  const docEl = el.closest("#doc");
+  const docEl = el.closest("#doc, #roomTechnical");
   if (docEl) {
     stampDocPinAnchors();
     const anchor = el.closest("[data-u4-pin-anchor]") || docEl;
@@ -4794,7 +4832,7 @@ function ensureGalleryDelegation(){
       openGalleryLightbox([{ fullUrl: leadImg.currentSrc || leadImg.src, thumbUrl: leadImg.src, title: cap, note: "" }], 0, current ? pageLabel(current) : "");
       return;
     }
-    const mdImg = ev.target && ev.target.closest ? ev.target.closest("#doc .mdbody img") : null;
+    const mdImg = ev.target && ev.target.closest ? ev.target.closest("#doc .mdbody img, #roomTechnical .mdbody img") : null;
     if (mdImg && !mdImg.closest("a")) {
       const fig = mdImg.closest("figure");
       const cap = mdImg.alt || (fig && fig.querySelector("figcaption") && fig.querySelector("figcaption").textContent) || (current ? pageLabel(current) : "");
@@ -5056,7 +5094,8 @@ function crewRoom(p, srcMd){
 
   const detail = rest.map(s=>"## "+s.h+"\n"+s.body.join("\n")).join("\n\n");
   if (detail.trim()) {
-    h += '<details class="fulldet" id="sec-details"><summary>'+(p.key==="hvac"?t("techSpecsDetails"):t("fullPlanDetails"))+'</summary><div class="mdbody">'+render(detail)+'</div></details>';
+    const cleanDetHtml = render(detail).replace(/\bid=(["'])sec-details\1/gi, 'data-inner-sec-details="1"');
+    h += '<details class="fulldet" id="sec-details"><summary>'+(p.key==="hvac"?t("techSpecsDetails"):t("fullPlanDetails"))+'</summary><div class="mdbody">'+cleanDetHtml+'</div></details>';
   }
   h += '<p class="u4-room-foot-plan"><a href="#decisions">'+t("openDecisionsLink")+'</a></p>';
   return h;
@@ -5589,7 +5628,7 @@ function show(key){
     return;
   }
   closePlanShell();
-  var __topDetHost = document.getElementById("u4DetailsHost");
+  var __topDetHost = (document.getElementById("roomTechnical") || document.getElementById("u4DetailsHost"));
   if (__topDetHost) __topDetHost.innerHTML = "";
   const __pk = packetByKey(key);
   if (__pk){
@@ -5735,7 +5774,7 @@ function show(key){
   if (p.key!=="home" && !isCrew) body += `<div class="src">${LANG==="ru"?"Исходный файл:":(LANG==="es"?"Archivo fuente:":"Source file:")} ${p.path}</div>`;
   document.body.classList.toggle("is-home", p.key==="home");
   document.body.classList.toggle("is-crew", isCrew);
-  var __detHost = document.getElementById("u4DetailsHost");
+  var __detHost = (document.getElementById("roomTechnical") || document.getElementById("u4DetailsHost"));
   if (__detHost) __detHost.innerHTML = "";
   document.getElementById("doc").innerHTML = body;
   if (isCrew && __detHost) {
@@ -5798,8 +5837,9 @@ function notifyPlanRailState(isOpen){
   } catch (e) {}
 }
 function syncDesktopRailBtnLabel(){
-  if (!desktopRailBtn) return;
   const collapsed = document.body.classList.contains("u4-rail-collapsed");
+  if (window.innerWidth >= 761) notifyPlanRailState(!collapsed);
+  if (!desktopRailBtn) return;
   const es = LANG === "es", ru = LANG === "ru";
   desktopRailBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
   desktopRailBtn.textContent = collapsed
@@ -5874,7 +5914,7 @@ rail.addEventListener("click",e=>{
   if (closeBtn) {
     e.preventDefault();
     e.stopPropagation();
-    if (document.body.classList.contains("u4-in-plan") || window.innerWidth <= 760) setMenu(false);
+    if (window.innerWidth <= 760) setMenu(false);
     else setDesktopRail(false);
     return;
   }
@@ -10804,9 +10844,16 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       var d = ev.data;
       var typ = String(d.type || "");
       if (typ === "u4:toggle-rail") {
-        setMenu(!rail.classList.contains("open"));
+        if (window.innerWidth >= 761) {
+          setDesktopRail(document.body.classList.contains("u4-rail-collapsed"));
+        } else {
+          setMenu(!rail.classList.contains("open"));
+        }
       } else if (typ === "u4:close-rail") {
-        setMenu(false);
+        if (window.innerWidth >= 761) setDesktopRail(false);
+        else setMenu(false);
+      } else if (typ === "u4:query-rail") {
+        notifyPlanRailState(window.innerWidth >= 761 ? !document.body.classList.contains("u4-rail-collapsed") : rail.classList.contains("open"));
       } else if (typ === "u4:nav-wiki") {
         var rKey = resolveRoomOrAlias(d.room || String(d.href || "").replace(/^.*#/, "")) || "home";
         if (typeof closePlanShell === "function") closePlanShell();
@@ -12805,11 +12852,11 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
         }).join("") +
       "</div>";
 
-    var firstHeading = pageHost.querySelector("header.home-head, h1");
-    if (firstHeading && firstHeading.nextSibling) {
-      firstHeading.parentNode.insertBefore(strip, firstHeading.nextSibling);
+    var editorial = pageHost.querySelector(".u4-home-editorial");
+    if (editorial && editorial.parentNode) {
+      editorial.parentNode.insertBefore(strip, editorial.nextSibling);
     } else {
-      pageHost.insertBefore(strip, pageHost.firstChild);
+      pageHost.appendChild(strip);
     }
   }
 
@@ -12840,9 +12887,9 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
           '<div class="u4-phase-badge is-crew">Our Crew Carpentry &amp; Finish Scope</div>' +
           '<h3>Our Crew Builds Access &amp; Repairs Finishes (In Order)</h3>' +
           '<ol>' +
-            '<li><strong>Before NEXT starts:</strong> Keep the bedroom-closet ceiling opening (<a href="https://app.todoist.com/app/task/6j3j3pXFrFWhH2w7" target="_blank" rel="noopener">task</a>) and Dining Subpanel wall (<a href="https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7" target="_blank" rel="noopener">task</a>) open; repair and dry-check the flat-roof leak; keep the ozone machine off and unplugged (<a href="https://app.todoist.com/app/task/6j4MQwqCqp24hX57" target="_blank" rel="noopener">task</a>).</li>' +
-            '<li><strong>Coordinate with NEXT (after Monday sign-off):</strong> Build the permanent <code>24&quot; &times; 36&quot;</code> clear hatch outside Front Door 4 (<a href="https://app.todoist.com/app/task/6j3Rf8FVhMVQ7vQf" target="_blank" rel="noopener">task</a>), the <code>15.8 ft</code> continuous <code>24&quot;</code> wood walkway (<a href="https://app.todoist.com/app/task/6j3RvWq3q6RRFXf7" target="_blank" rel="noopener">task</a>), the level <code>30&quot; &times; 30&quot;</code> wood service platform (<a href="https://app.todoist.com/app/task/6j3j3pqfM4GC53Qf" target="_blank" rel="noopener">task</a>), the <code>120V</code> GFCI outlet within <code>25 ft</code> (<a href="https://app.todoist.com/app/task/6j3RvWhHcpMmCjP7" target="_blank" rel="noopener">task</a>), and the permanent switched LED attic light (<a href="https://app.todoist.com/app/task/6hvjQJgpw2W5VcQf" target="_blank" rel="noopener">task</a>).</li>' +
-            '<li><strong>After testing:</strong> Close the bedroom-closet ceiling only after both the low-voltage thermostat cable and permanent hatch are complete (<a href="https://app.todoist.com/app/task/6j3Rf89g8M6hPPx7" target="_blank" rel="noopener">task</a>), then patch and paint ceilings and the Dining Subpanel wall (<a href="https://app.todoist.com/app/task/6hvj3CgXpVqrJgvf" target="_blank" rel="noopener">task</a>).</li>' +
+            '<li><strong>Before NEXT starts:</strong> Keep the bedroom-closet ceiling opening and Dining Subpanel wall open; repair and dry-check the flat-roof leak; keep the ozone machine off and unplugged.</li>' +
+            '<li><strong>Coordinate with NEXT (after Monday sign-off):</strong> Build the permanent <code>24&quot; &times; 36&quot;</code> clear hatch outside Front Door 4, the <code>15.8 ft</code> continuous <code>24&quot;</code> wood walkway, the level <code>30&quot; &times; 30&quot;</code> wood service platform, the <code>120V</code> GFCI outlet within <code>25 ft</code>, and the permanent switched LED attic light.</li>' +
+            '<li><strong>After testing:</strong> Close the bedroom-closet ceiling only after both the low-voltage thermostat cable and permanent hatch are complete, then patch and paint ceilings and the Dining Subpanel wall.</li>' +
           '</ol>' +
         '</div>' +
       '</div>' +
@@ -12875,9 +12922,9 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
           '<div class="u4-phase-badge is-crew">Alcance de Nuestra Cuadrilla (En Orden)</div>' +
           '<h3>Nuestra Cuadrilla Construye el Acceso y Resana Acabados</h3>' +
           '<ol>' +
-            '<li><strong>Antes de que inicie NEXT:</strong> Mantener abiertos el techo del clóset de recámara (<a href="https://app.todoist.com/app/task/6j3j3pXFrFWhH2w7" target="_blank" rel="noopener">tarea</a>) y el muro del Subtablero Comedor (<a href="https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7" target="_blank" rel="noopener">tarea</a>); reparar y verificar seca la gotera del techo plano; dejar apagado y desconectado el generador de ozono (<a href="https://app.todoist.com/app/task/6j4MQwqCqp24hX57" target="_blank" rel="noopener">tarea</a>).</li>' +
-            '<li><strong>Coordinado con NEXT (tras visto bueno del lunes):</strong> Construir la escotilla permanente de <code>24&quot; &times; 36&quot;</code> libres afuera de Puerta Principal 4 (<a href="https://app.todoist.com/app/task/6j3Rf8FVhMVQ7vQf" target="_blank" rel="noopener">tarea</a>), el pasillo continuo de madera de <code>24&quot;</code> de <code>15.8 pies</code> (<a href="https://app.todoist.com/app/task/6j3RvWq3q6RRFXf7" target="_blank" rel="noopener">tarea</a>), la plataforma nivelada de madera de <code>30&quot; &times; 30&quot;</code> (<a href="https://app.todoist.com/app/task/6j3j3pqfM4GC53Qf" target="_blank" rel="noopener">tarea</a>), el contacto GFCI <code>120V</code> a <code>&le; 25 pies</code> (<a href="https://app.todoist.com/app/task/6j3RvWhHcpMmCjP7" target="_blank" rel="noopener">tarea</a>) y la luz LED con apagador en el ático (<a href="https://app.todoist.com/app/task/6hvjQJgpw2W5VcQf" target="_blank" rel="noopener">tarea</a>).</li>' +
-            '<li><strong>Después de las pruebas:</strong> Cerrar el techo del clóset solo cuando estén listos el cable de bajo voltaje y la escotilla permanente (<a href="https://app.todoist.com/app/task/6j3Rf89g8M6hPPx7" target="_blank" rel="noopener">tarea</a>), y resanar y pintar plafones y el muro del Subtablero Comedor (<a href="https://app.todoist.com/app/task/6hvj3CgXpVqrJgvf" target="_blank" rel="noopener">tarea</a>).</li>' +
+            '<li><strong>Antes de que inicie NEXT:</strong> Mantener abiertos el techo del clóset de recámara y el muro del Subtablero Comedor; reparar y verificar seca la gotera del techo plano; dejar apagado y desconectado el generador de ozono.</li>' +
+            '<li><strong>Coordinado con NEXT (tras visto bueno del lunes):</strong> Construir la escotilla permanente de <code>24&quot; &times; 36&quot;</code> libres afuera de Puerta Principal 4, el pasillo continuo de madera de <code>24&quot;</code> de <code>15.8 pies</code>, la plataforma nivelada de madera de <code>30&quot; &times; 30&quot;</code>, el contacto GFCI <code>120V</code> a <code>&le; 25 pies</code> y la luz LED con apagador en el ático.</li>' +
+            '<li><strong>Después de las pruebas:</strong> Cerrar el techo del clóset solo cuando estén listos el cable de bajo voltaje y la escotilla permanente, y resanar y pintar plafones y el muro del Subtablero Comedor.</li>' +
           '</ol>' +
         '</div>' +
       '</div>' +
@@ -12910,9 +12957,9 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
           '<div class="u4-phase-badge is-crew">Объём работ нашей бригады (по порядку)</div>' +
           '<h3>Наша бригада готовит доступ и восстанавливает отделку</h3>' +
           '<ol>' +
-            '<li><strong>До выхода NEXT:</strong> Оставить открытыми потолок шкафа спальни (<a href="https://app.todoist.com/app/task/6j3j3pXFrFWhH2w7" target="_blank" rel="noopener">задача</a>) и стену Щитка столовой (<a href="https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7" target="_blank" rel="noopener">задача</a>); устранить протечку плоской крыши; держать озонатор выключенным (<a href="https://app.todoist.com/app/task/6j4MQwqCqp24hX57" target="_blank" rel="noopener">задача</a>).</li>' +
-            '<li><strong>Совместно с NEXT (после согласования):</strong> Собрать постоянный люк <code>24&quot; &times; 36&quot;</code> у входной двери 4 (<a href="https://app.todoist.com/app/task/6j3Rf8FVhMVQ7vQf" target="_blank" rel="noopener">задача</a>), сплошные мостки шириной <code>24&quot;</code> длиной <code>15,8 фута</code> (<a href="https://app.todoist.com/app/task/6j3RvWq3q6RRFXf7" target="_blank" rel="noopener">задача</a>), ровную площадку <code>30&quot; &times; 30&quot;</code> (<a href="https://app.todoist.com/app/task/6j3j3pqfM4GC53Qf" target="_blank" rel="noopener">задача</a>), розетку <code>120В</code> GFCI не далее <code>25 футов</code> (<a href="https://app.todoist.com/app/task/6j3RvWhHcpMmCjP7" target="_blank" rel="noopener">задача</a>) и чердачный светильник с выключателем (<a href="https://app.todoist.com/app/task/6hvjQJgpw2W5VcQf" target="_blank" rel="noopener">задача</a>).</li>' +
-            '<li><strong>После испытаний:</strong> Зашить потолок шкафа спальни только после протяжки низковольтного кабеля термостата и готовности люка (<a href="https://app.todoist.com/app/task/6j3Rf89g8M6hPPx7" target="_blank" rel="noopener">задача</a>), затем зашпаклевать и покрасить потолки и стену Щитка столовой (<a href="https://app.todoist.com/app/task/6hvj3CgXpVqrJgvf" target="_blank" rel="noopener">задача</a>).</li>' +
+            '<li><strong>До выхода NEXT:</strong> Оставить открытыми потолок шкафа спальни и стену Щитка столовой; устранить протечку плоской крыши; держать озонатор выключенным.</li>' +
+            '<li><strong>Совместно с NEXT (после согласования):</strong> Собрать постоянный люк <code>24&quot; &times; 36&quot;</code> у входной двери 4, сплошные мостки шириной <code>24&quot;</code> длиной <code>15,8 фута</code>, ровную площадку <code>30&quot; &times; 30&quot;</code>, розетку <code>120В</code> GFCI не далее <code>25 футов</code> и чердачный светильник с выключателем.</li>' +
+            '<li><strong>После испытаний:</strong> Зашить потолок шкафа спальни только после протяжки низковольтного кабеля термостата и готовности люка, затем зашпаклевать и покрасить потолки и стену Щитка столовой.</li>' +
           '</ol>' +
         '</div>' +
       '</div>' +

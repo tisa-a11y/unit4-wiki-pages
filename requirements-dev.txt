@@ -1,0 +1,15 @@
+# Unit 4 Crew Wiki & Tooling — Isolated Test Virtualenv Dependencies
+# Usage (any assistant — Codex, Gemini, Antigravity, Claude):
+#   python3 -m venv .venv
+#   .venv/bin/pip install -r work-control/requirements-dev.txt
+#
+# Architectural Boundary (2026-11-30 Codex PM & Planner Lock):
+# - Install ONLY inside an isolated test virtualenv (.venv), never system-wide.
+# - Pillow>=13.0.0 is required by tools/usability_gate.py (gate_12_visual_baselines_report)
+#   for pixel-diff screenshot comparisons on the Unit 4 Crew Wiki.
+# - Playwright is required by tests/test_unit4_browser_e2e.py for Tier-3 headless browser E2E.
+# - Production daemons (:8791/:8444) and all 18 ChatGPT/Codex Plugin R6 (/mnt/data)
+#   specialist calculators and routers MUST remain 100% zero-dependency Python stdlib.
+
+Pillow>=13.0.0
+playwright>=1.49.0
