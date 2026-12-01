@@ -582,9 +582,9 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-11-30 14:55 PT",
-    "status_now_sha256": "5aef1f8dc6ca",
-    "status_now_sha256_12": "5aef1f8dc6ca",
+    "status_now_watermark": "2026-11-30 17:10 PT",
+    "status_now_sha256": "8b3ab16b5433",
+    "status_now_sha256_12": "8b3ab16b5433",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming"
@@ -846,9 +846,9 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 14:55 PT",
-    "status_now_sha256": "5aef1f8dc6ca",
-    "status_now_sha256_12": "5aef1f8dc6ca",
+    "status_now_watermark": "2026-11-30 17:10 PT",
+    "status_now_sha256": "8b3ab16b5433",
+    "status_now_sha256_12": "8b3ab16b5433",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming"

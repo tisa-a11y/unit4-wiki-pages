@@ -321,32 +321,37 @@
         titleEs: "Instala Caja JB-BATH, Extractor y Luz de Techo",
         titleRu: "Установите JB-BATH, вытяжку и потолочный свет",
         svgFn: buildStep1CeilingSvg,
-        whereEn: "Work overhead in the open ceiling (North = tub wall 0\", West = window wall 0\"). Use only YELLOW 12/2 (20A) wire.",
-        whereEs: "Trabaja en el techo abierto (Norte = tina 0\", Oeste = ventana 0\"). Usa solo cable AMARILLO 12/2 (20A).",
+        whereEn: "Open ceiling (North = tub 0\", West = window 0\"). YELLOW 12/2 only.",
+        whereEs: "Trabaja en techo abierto (Norte = tina 0\", Oeste = ventana 0\"). Usa solo AMARILLO 12/2.",
         whereRu: "Работайте на открытом потолке (Север = ванна 0\", Запад = окно 0\"). Везде только ЖЁЛТЫЙ 12/2 (20А).",
         grabRows: [
           {
-            key: t("Attic Splice Box (JB-BATH)", "Caja en Ático (JB-BATH)", "Коробка чердака (JB-BATH)"),
-            val: t("4-11/16\" deep metal box with blank cover, 3/8\" clamps & ground pigtail", "Caja metálica profunda 4-11/16\" con tapa ciega, conectores 3/8\" y cola a tierra", "Металлическая коробка 4-11/16\" с крышкой и поводком земли"),
+            key: t("Attic Box (JB-BATH)", "Caja en Ático (JB-BATH)", "Коробка чердака (JB-BATH)"),
+            val: t("4-11/16\" metal box, blank cover, 3/8\" clamps & ground pigtail", "Caja metálica profunda 4-11/16\" con tapa ciega, conectores 3/8\" y cola a tierra", "Металлическая коробка 4-11/16\" с крышкой и поводком земли"),
             tag: "1 box"
           },
           {
             key: t("Attic Wago Splices", "Empalmes Wago en Ático", "Клеммы Wago чердака"),
-            val: t("3× 5-port Wago 221-415 (strip 7/16\" — joins #13 feed to BSW, V1 & T1)", "3× Wago 221-415 de 5 puertos (pelar 7/16\" — une alimentación a BSW, V1 y T1)", "3× Wago 221-415 на 5 портов (зачистка 11 мм — к BSW, V1 и T1)"),
+            val: t("3× Wago 221-415 (strip 7/16\" — joins #13 to BSW, V1 & T1)", "3× Wago 221-415 de 5 puertos (pelar 7/16\" — une alimentación a BSW, V1 y T1)", "3× Wago 221-415 на 5 портов (зачистка 11 мм — к BSW, V1 и T1)"),
             tag: "3× 221-415"
           },
           {
-            key: t("YELLOW 12/2 Ceiling Runs", "Tramos Techo AMARILLO 12/2", "Потолок ЖЁЛТЫЙ 12/2"),
-            val: t("Subpanel feed (45 ft) · Tub fan BFAN from V1 LOAD (14 ft) · Ceiling light BLT (16 ft)", "Alimentación (45 pies) · Extractor BFAN de V1 LOAD (14 pies) · Luz BLT (16 pies)", "Ввод от щита (45 фут) · Вытяжка BFAN от V1 LOAD (14 фут) · Свет BLT (16 фут)"),
+            key: t("YELLOW 12/2 Runs", "Tramos Techo AMARILLO 12/2", "Потолок ЖЁЛТЫЙ 12/2"),
+            val: t("Subpanel (45 ft) · Tub fan BFAN (14 ft) · Ceiling BLT (16 ft)", "Alimentación (45 pies) · Extractor BFAN de V1 LOAD (14 pies) · Luz BLT (16 pies)", "Ввод от щита (45 фут) · Вытяжка BFAN от V1 LOAD (14 фут) · Свет BLT (16 фут)"),
             tag: "20A 12/2"
+          },
+          {
+            key: t("1×2 Cable Guard Strips", "Listones 1×2 en Ático", "Бруски 1×2 на чердаке"),
+            val: t("Ordinary 1×2 furring lumber alongside cables (at least cable height, zero roof screws)", "Listones 1×2 junto a cables en ático (altura igual o mayor al cable, cero tornillos al techo)", "Рейки 1×2 вдоль кабелей чердака (не ниже кабеля, без саморезов в кровлю)"),
+            tag: "1×2 wood"
           }
         ],
         actions: [
           {
             id: "e1a",
-            en: "Install metal box JB-BATH at ~36\" E × 44\" S, at least 1-1/2\" below the flat roof deck (keep accessible).",
-            es: "Instalar caja metálica JB-BATH en ~36\" E × 44\" S, al menos 1-1/2\" bajo el techo plano (siempre accesible).",
-            ru: "Закрепите коробку JB-BATH на ~36\" E × 44\" S минимум на 1-1/2\" ниже кровли."
+            en: "Install JB-BATH (~36\" E × 44\" S, 1-1/2\" below roof) and screw 1×2 wood cable guards to joists.",
+            es: "Instalar caja metálica JB-BATH (~36\" E × 44\" S, 1-1/2\" bajo techo) y fijar listones 1×2 sobre las vigas.",
+            ru: "Закрепите коробку JB-BATH (1-1/2\" ниже кровли) и защитные бруски 1×2 по балкам."
           },
           {
             id: "e1b",
@@ -367,11 +372,11 @@
             ru: "Установите коробку BLT и протяните 16 фут ЖЁЛТЫЙ 12/2 к BSW 1."
           }
         ],
-        guardEn: "Strip every wire 7/16\" to the Wago side gauge, and use zero White 14/2 wire anywhere on Circuit #13.",
-        guardEs: "Pela cada cable 7/16\" hasta el tope del Wago, y jamás uses cable blanco 14/2 en el Circuito #13.",
+        guardEn: "Strip wires 7/16\" to Wago stop, screw 1×2 guards into joists only, and use zero White 14/2 wire.",
+        guardEs: "Pela cables 7/16\" al tope Wago, fija listones 1×2 solo a vigas y usa cero cable blanco 14/2.",
         guardRu: "Зачищайте жилы на 11 мм до упора Wago и не используйте белый кабель 14/2.",
-        checkEn: "Attic box JB-BATH plus tub fan and ceiling light are mounted, grounded, and labeled in YELLOW 12/2.",
-        checkEs: "Caja JB-BATH más extractor y luz de techo instalados, aterrizados y rotulados en AMARILLO 12/2.",
+        checkEn: "JB-BATH plus 1×2 guards, tub fan, and ceiling light installed in YELLOW 12/2.",
+        checkEs: "JB-BATH con listones 1×2, extractor y luz de techo instalados en AMARILLO 12/2.",
         checkRu: "JB-BATH, BFAN и BLT установлены, заземлены и подписаны жёлтым кабелем 12/2."
       },
       {
@@ -578,8 +583,9 @@
             esc(t("Strip 7/16\" (11mm) to the side gauge, push copper fully to the clear top stop (0 bare wire outside), snap lever down, and tug-test every wire. Joins 12 AWG solid to fine-stranded fixture leads directly.", "Pelar 7/16\" (11mm) con la guía lateral hasta el tope transparente (0 cobre afuera), bajar palanca y jalar para probar.", "Зачистка 11 мм по боковому шаблону до упора (без голой меди снаружи), проверка рывком.")) + '</li>' +
           '<li style="margin-bottom:5px;"><strong>' + esc(t("2. Slim GFCI Back-Wire Pressure-Plate Clamps (V1 & T1):", "2. Mordazas de Placa en GFCI Delgados (V1 y T1):", "2. Винтовые прижимные пластины УЗО (V1 и T1):")) + '</strong> ' +
             esc(t("Strip 1/2\", insert straight under brass (Hot) and silver (Neutral) screw-driven pressure plates and torque tight — ZERO push-in backstabs! V1: JB-BATH on LINE, BFAN on LOAD. T1: JB-BATH on LINE, tape LOAD shut.", "Pelar 1/2\" bajo placas atornilladas (¡cero inserción trasera!). V1: JB-BATH en LINE, BFAN en LOAD. T1: solo LINE (LOAD encintado).", "Зачистка 1/2\" под винтовые пластины (без самозажимов!). V1: ввод на LINE, BFAN на LOAD; T1: только LINE.")) + '</li>' +
-          '<li style="margin-bottom:5px;"><strong>' + esc(t("3. Metal Box Bonding (4-11/16\" 42 cu in JB-BATH, BLT & Metal Sconce Boxes):", "3. Puesta a Tierra de Cajas Metálicas (JB-BATH 4-11/16\" 42 plg³, BLT y Arbotantes):", "3. Заземление металлических коробок (JB-BATH 42 дюйм³):")) + '</strong> ' +
-            esc(t("Use 3/8\" NM cable clamps on every knockout + #10-32 green ground screw with 6\" solid 12 AWG pigtail landed into one lever of the box's Wago 221-415 / 221-413 ground connector.", "Conector NM 3/8\" en cada entrada + tornillo verde #10-32 con cola 6\" 12 AWG hacia un puerto del Wago de tierras.", "Сальники 3/8\" на вводах + зелёный винт #10-32 с поводком 6\" 12 AWG в порт клеммы Wago земли.")) + '</li>' +
+          '<li style="margin-bottom:5px;"><p style="margin:0 0 2px;"><strong>' + esc(t("3. Metal Box Bonding & 1×2 Attic Guard Strips:", "3. Tierra de Cajas Metálicas y Listones 1×2 en Ático:", "3. Заземление коробок и бруски 1×2 на чердаке:")) + '</strong> ' +
+            esc(t("Use 3/8\" NM cable clamps on every knockout + #10-32 green ground screw with 6\" solid 12 AWG pigtail landed into one lever of the Wago ground connector.", "Conector NM 3/8\" en cada entrada + tornillo verde #10-32 con cola 6\" 12 AWG hacia un puerto del Wago de tierras.", "Сальники 3/8\" на вводах + зелёный винт #10-32 с поводком 6\" 12 AWG в порт клеммы Wago земли.")) + '</p><p style="margin:0;">' +
+            esc(t("Screw ordinary 1×2 wood furring guard strips into joists alongside exposed attic cables (standing at least as high as the cables, zero roof screws).", "Fija listones de madera 1×2 sobre vigas junto a cables expuestos en ático (altura igual o mayor al cable, cero tornillos al techo).", "Закрепите бруски 1×2 по балкам вдоль открытых кабелей чердака (не ниже кабеля, без саморезов в кровлю).")) + '</p></li>' +
           '<li><strong>' + esc(t("4. Title 24 §160.5(a) ON/OFF Switches, Sconce Boxes & Nail Plates:", "4. Apagadores ON/OFF Título 24 §160.5(a), Cajas Octagonales y Placas:", "4. Выключатели Title 24 §160.5(a), коробки бра и пластины:")) + '</strong> ' +
             esc(t("BSW Gang 1 uses a non-dimming Title 24 manual-ON vacancy ON/OFF switch (Lutron MS-VPS2H -> BLT); Gang 2 uses a plain Decora ON/OFF paddle switch (B20). Use 4\"×1-1/2\" (15.5 cu in) metal octagon sconce boxes (0 pancake boxes), keep JB-BATH >=1-1/2\" below flat roof deck, and add 1/16\" steel nail plates wherever <1-1/4\" from stud face.", "BSW 1 usa apagador ON/OFF con sensor de vacancia manual Título 24 (Lutron MS-VPS2H -> BLT) y BSW 2 apagador sencillo Decora ON/OFF (B20). Usa cajas octagonales metálicas 4\"×1-1/2\" (15.5 plg³, 0 cajas planas), mantén JB-BATH >=1-1/2\" bajo techo y pon placas 1/16\" si <1-1/4\".", "Пост 1 BSW — выключатель ВКЛ/ВЫКЛ с датчиком присутствия Lutron MS-VPS2H; Пост 2 — клавишный выключатель ВКЛ/ВЫКЛ. Коробки бра 4\"×1-1/2\" (15.5 дюйм³).")) + '</li>' +
         '</ul>' +
@@ -615,7 +621,8 @@
         '<tr><td><strong>Eaton BR120 + 2× 20A Slim GFCIs</strong></td><td><code>BR120 + V1 (LOAD->BFAN) + T1 (LINE-only)</code></td><td>1 + 2</td></tr>' +
         '<tr><td><strong>BSW Title 24 Vacancy ON/OFF + Plain Decora ON/OFF Switch</strong></td><td><code>Lutron MS-VPS2H (BLT) + Single-Pole Decora ON/OFF (B20)</code></td><td>1 + 1</td></tr>' +
         '<tr><td><strong>Wago 221 Lever Connectors (20A UL)</strong></td><td><code>221-412 (2p) · 221-413 (3p) · 221-415 (5p)</code></td><td>8× 412 · 6× 413 · 6× 415</td></tr>' +
-        '<tr><td><strong>4-11/16"×2-1/8" Metal JB-BATH (42 cu in) + 2× 4"×1-1/2" Octagon + 5 Boxes</strong></td><td><code>Blank cover + #10-32 ground screws (0 pancake boxes)</code></td><td>1 + 7</td></tr>';
+        '<tr><td><strong>4-11/16"×2-1/8" Metal JB-BATH + 2× 4"×1-1/2" Octagon + 5 Boxes</strong></td><td><code>Blank cover + #10-32 ground screws (0 pancake boxes)</code></td><td>1 + 7</td></tr>' +
+        '<tr><td><strong>Ordinary 1×2 × 8 ft Wood Furring Guard Strips</strong></td><td><code>Alongside exposed attic cables (at least cable height · 0 roof screws)</code></td><td>2–3 strips</td></tr>';
     }
     html += '</tbody></table></div></section>';
     return html;

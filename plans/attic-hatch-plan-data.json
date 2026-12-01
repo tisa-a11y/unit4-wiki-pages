@@ -150,7 +150,8 @@
   "electrical_rules": {
     "light": "Entrance-switched enclosed LED utility light (retain landing light; 2025 CMC 304.4.4)",
     "gfci_outlet": "120V GFCI within 25 ft of furnace (at 30\"x30\" North platform, 1.6 ft from F1), wired live on line side independent of furnace disconnect (CEC 210.63)",
-    "furnace_disconnect": "Dedicated furnace circuit + disconnect in sight"
+    "furnace_disconnect": "Dedicated furnace circuit + disconnect in sight",
+    "cable_guard_strips": "Ordinary 1x2 x 8 ft wood furring lumber (3/4 in x 1-1/2 in actual) screwed into ceiling joists ONLY (ZERO roof screws) along BOTH sides of exposed NM-B cables within 72 in (6 ft) of Door-4 24x36 hatch & temporary bedroom-closet opening and across joist-top catwalk/J-box approaches (2025 CEC 334.23 -> 320.23(A)). Installed guards MUST stand at least as high as the cables (3/4 in flat for single flat NM-B; 1-1/2 in on-edge or stacked where cables cross/bundle); their job is physical protection from feet and tools while the cable's own NM-B jacket provides electrical insulation."
   },
   "flagged_clashes": [
     {
@@ -187,7 +188,7 @@
     }
   ],
   "revision": "rev-20261123-attic-r9",
-  "updated_at": "2026-11-29T22:25:00-08:00",
+  "updated_at": "2026-11-30T17:10:00-08:00",
   "lid_insulation": "NONE (unconditioned common stair landing outside Front Door 4 per 2025 CA Energy Code §160.1(a); Tisa 2026-11-23)",
   "insulation_dam": "NONE",
   "lid_spec_en": "Snug 3/4\" plywood lid + continuous 1/2\"×1/8\" closed-cell foam dust gasket on clean 1×2 ledger strips + 4 compression latches outside 24\"×36\" clear (uncaulked seam; listed 24\"×36\" clear fire door if fire-rated)",
@@ -231,7 +232,7 @@
         "RG (#7)",
         "HD (#8)"
       ],
-      "en": "Kitchen Attic J-Box collects West Range Wall #3, #7, and #8 runs above insulation with blank cover and flag.",
+      "en": "Kitchen Attic J-Box collects West Range Wall #3, #7, and #8 runs above insulation with blank cover and flag + 1x2 wood furring cable guard strips along exposed joist-top runs (height >= cable height; 0 roof screws).",
       "es": "Caja Ático Cocina reúne las líneas #3, #7 y #8 del muro Oeste sobre el aislamiento con tapa ciega y bandera.",
       "ru": "Чердачная коробка кухни собирает линии #3, #7 и #8 западной стены выше утеплителя с глухой крышкой и флажком."
     },
@@ -246,7 +247,7 @@
         "BATH (#13)",
         "Future Bidet Split (#19)"
       ],
-      "en": "Bathroom Attic J-Box splits #13 12/2 homerun into V1, BSW/lights/fan, and separate tagged pre-tile T1 bidet leg for Spare #19.",
+      "en": "Bathroom Attic J-Box splits #13 12/2 homerun into V1, BSW/lights/fan, and separate tagged pre-tile T1 bidet leg for Spare #19 + 1x2 wood furring cable guard strips along exposed joist-top runs (height >= cable height; 0 roof screws).",
       "es": "Caja Ático Baño divide la línea #13 calibre 12/2 hacia V1, apagador/luces/extractor y ramal separado T1 pre-azulejo para Reserva #19.",
       "ru": "Чердачная коробка ванной делит ввод #13 12/2 на V1, выключатель/свет/вентилятор и отдельный спуск T1 под будущий автомат #19."
     },
@@ -260,7 +261,7 @@
         "Future Dining Split (#17)",
         "Future Bedroom Split (#11/#18)"
       ],
-      "en": "Common Attic J-Box keeps Trunk 10A (Dining D2/D3 for Spare #17) separate from Trunk 10B (Living, Hall & Bedroom for Spare #11).",
+      "en": "Common Attic J-Box keeps Trunk 10A (Dining D2/D3 for Spare #17) separate from Trunk 10B (Living, Hall & Bedroom for Spare #11) + 1x2 wood furring cable guard strips along exposed joist-top runs (height >= cable height; 0 roof screws).",
       "es": "Caja Ático Comunes separa Troncal 10A (Comedor D2/D3 para Reserva #17) de Troncal 10B (Sala, Pasillo y Recámara para Reserva #11).",
       "ru": "Общая чердачная коробка разделяет ветку 10A (столовая D2/D3 под резерв #17) и ветку 10B (гостиная, коридор и спальня под резерв #11)."
     }
@@ -1012,9 +1013,9 @@
     "where_to_start_es": "Iniciar en el Descanso afuera de Puerta 4 (¡CERO cortes!): marcar con cinta azul el claro 24x36 y entrar por el clóset NO abierto para tomar las 4 fotos previas para NEXT."
   },
   "site_state": {
-    "status_now_watermark": "2026-11-30 14:55 PT",
-    "status_now_sha256": "5aef1f8dc6ca",
-    "status_now_sha256_12": "5aef1f8dc6ca",
+    "status_now_watermark": "2026-11-30 17:10 PT",
+    "status_now_sha256": "8b3ab16b5433",
+    "status_now_sha256_12": "8b3ab16b5433",
     "this_week_crew_owner": "Outside-Door-4 ceiling markout photo only (cut hold active until joist/header & fire-rating check)",
     "installed_on_site": [
       "Permanent hatch location & uninsulated-lid ruling settled (Nov 20 & Nov 23 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair",
@@ -1027,11 +1028,34 @@
       "**Check 5 — RETIRED / NOT APPLICABLE (Nov 23, 2026 00:00 PT Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid"
     ],
     "active_holds": [],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "pending_triage_count": 2,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-11-30_1638_Tisa_Attic-1x2-Wooden-Cable-Guard-Strips-Ruling",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "summary": "> \"Yes—our attic plan specifically calls for 1×2 wooden cable guard strips. They act as raised barriers alongside exposed cables, protecting them from feet, tools and other physica",
+        "mtime": "2026-12-01T01:09:14+00:00"
+      },
+      {
+        "item_id": "2026-11-30_163820_Tisa_Attic-wooden-cable-guard-strips-clarification",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "summary": "Tisa explicitly requested this clarification be saved in to-triage.",
+        "mtime": "2026-12-01T00:38:20+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "attic/SPEC.md",
-    "spec_sha256_12": "809131f7cbe6"
+    "spec_sha256_12": "b0e48d329a84"
   },
   "total_osb_sheets_4x8_net": 4,
   "osb_kerf_and_platform_note": "4 net 4x8 23/32\" OSB sheets total: saw kerf prevents ripping two full 24\" strips from one 48\" sheet, requiring 3 sheets for the 15.8 ft x 24\" walkway + 1 sheet for the 30\"x30\" furnace service platform; hatch outside Front Door 4 uses an uninsulated 3/4\" plywood lid + 1/2\"x1/8\" closed-cell foam gasket.",
@@ -1165,9 +1189,9 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 14:55 PT",
-    "status_now_sha256": "5aef1f8dc6ca",
-    "status_now_sha256_12": "5aef1f8dc6ca",
+    "status_now_watermark": "2026-11-30 17:10 PT",
+    "status_now_sha256": "8b3ab16b5433",
+    "status_now_sha256_12": "8b3ab16b5433",
     "this_week_crew_owner": "Outside-Door-4 ceiling markout photo only (cut hold active until joist/header & fire-rating check)",
     "installed_on_site": [
       "Permanent hatch location & uninsulated-lid ruling settled (Nov 20 & Nov 23 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair",
@@ -1180,11 +1204,34 @@
       "**Check 5 — RETIRED / NOT APPLICABLE (Nov 23, 2026 00:00 PT Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid"
     ],
     "active_holds": [],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "pending_triage_count": 2,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-11-30_1638_Tisa_Attic-1x2-Wooden-Cable-Guard-Strips-Ruling",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "summary": "> \"Yes—our attic plan specifically calls for 1×2 wooden cable guard strips. They act as raised barriers alongside exposed cables, protecting them from feet, tools and other physica",
+        "mtime": "2026-12-01T01:09:14+00:00"
+      },
+      {
+        "item_id": "2026-11-30_163820_Tisa_Attic-wooden-cable-guard-strips-clarification",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "summary": "Tisa explicitly requested this clarification be saved in to-triage.",
+        "mtime": "2026-12-01T00:38:20+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "attic/SPEC.md",
-    "spec_sha256_12": "809131f7cbe6"
+    "spec_sha256_12": "b0e48d329a84"
   },
   "active_holds": [
     {

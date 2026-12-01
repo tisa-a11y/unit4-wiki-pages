@@ -217,6 +217,11 @@
             key: t("Clamps & Riser Plates", "Conectores y Placas", "Сальники и пластины"),
             val: t("3/8\" cable clamps, 1/16\" steel nail plates & Wago 221 lever nuts", "Conectores 3/8\", placas de acero 1/16\" y palancas Wago 221", "Сальники 3/8\", пластины 1/16\" и клеммы Wago 221"),
             tag: "1/16\" steel"
+          },
+          {
+            key: t("1×2 Attic Guard Strips", "Listones 1×2 en Ático", "Бруски 1×2 на чердаке"),
+            val: t("Ordinary 1×2 furring lumber alongside attic cables (at least cable height, zero roof screws)", "Listones 1×2 junto a cables en ático (altura igual o mayor al cable, cero tornillos al techo)", "Рейки 1×2 вдоль кабелей чердака (не ниже кабеля, без саморезов в кровлю)"),
+            tag: "8× 8 ft"
           }
         ],
         actions: [

@@ -1711,9 +1711,9 @@
     "where_to_start_es": "Iniciar en Esquina SE de Cocina (0 pulg. paño a paño): trazar con cinta azul corridas Sur (102 pulg.) y Este (82 pulg.) y tomar las 5 fotos antes de mover plomería (tablaroca movida al ventana de acopio programada solo acopio)."
   },
   "site_state": {
-    "status_now_watermark": "2026-11-30 14:55 PT",
-    "status_now_sha256": "5aef1f8dc6ca",
-    "status_now_sha256_12": "5aef1f8dc6ca",
+    "status_now_watermark": "2026-11-30 17:10 PT",
+    "status_now_sha256": "8b3ab16b5433",
+    "status_now_sha256_12": "8b3ab16b5433",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
@@ -1740,16 +1740,28 @@
       "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "pending_triage_count": 1,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-11-30_1519_Tisa_Kitchen-lighting-and-smoke-circuit-sharing",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "summary": "Tisa: \"smoke alarms and aux lighting dont need their own switches they can be run on the kitchen light\"; follow-up: \"or the light paths\".",
+        "mtime": "2026-11-30T23:19:33+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
     "spec_sha256_12": "2cbc4c9600f2"
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 14:55 PT",
-    "status_now_sha256": "5aef1f8dc6ca",
-    "status_now_sha256_12": "5aef1f8dc6ca",
+    "status_now_watermark": "2026-11-30 17:10 PT",
+    "status_now_sha256": "8b3ab16b5433",
+    "status_now_sha256_12": "8b3ab16b5433",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
@@ -1776,8 +1788,20 @@
       "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "pending_triage_count": 1,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-11-30_1519_Tisa_Kitchen-lighting-and-smoke-circuit-sharing",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "summary": "Tisa: \"smoke alarms and aux lighting dont need their own switches they can be run on the kitchen light\"; follow-up: \"or the light paths\".",
+        "mtime": "2026-11-30T23:19:33+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
     "spec_sha256_12": "2cbc4c9600f2"

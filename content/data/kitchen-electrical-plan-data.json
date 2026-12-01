@@ -1018,10 +1018,10 @@
       },
       "nm_b_14_3_cu": {
         "circuits": [
-          "0 ft needed in Rev R9 (Lutron wireless sink remote + 10-yr sealed-battery Smoke/CO)"
+          "0 ft needed inside Kitchen #9 (Lutron wireless sink remote eliminates 3-way 14/3); 250-ft 14/3 roll Lowe's #6240743 is retained on site for Space #12 SMOKE-LT ceiling-dropped 120V interconnected Smoke/CO chain via JB-SMOKE-LT"
         ],
         "net_ft_default_wireless": 0.0,
-        "return_watch_note": "1x 250 ft roll Lowe's #6240743 delivered Nov 14 is unused (0 ft needed -> return_pending)"
+        "return_watch_note": "0 ft used in Kitchen #9; keep 1x 250 ft roll Lowe's #6240743 on site for Space #12 SMOKE-LT interconnected 120V Smoke/CO drops (SFHC §911)"
       }
     },
     "kitchen_boxes_and_devices": {
@@ -1065,7 +1065,9 @@
       },
       "kitchen_attic_deep_metal_jboxes_4_11_16_42cuin": 3,
       "unit_wide_owner_attic_deep_metal_jboxes_4_11_16_42cuin": 6,
-      "wago_221_lever_connectors_kitchen_est": "~14x 221-412 (2-port), ~8x 221-413 (3-port), ~10x 221-415 (5-port incl. 2x w/ jumper for 7 grounds in SW-ENTRY 3-gang)"
+      "wago_221_lever_connectors_kitchen_est": "~14x 221-412 (2-port), ~8x 221-413 (3-port), ~10x 221-415 (5-port incl. 2x w/ jumper for 7 grounds in SW-ENTRY 3-gang)",
+      "attic_wooden_cable_guard_strips_1x2_furring_8ft": 4,
+      "attic_cable_guard_strip_note": "Ordinary 1x2 x 8 ft wood furring lumber (3/4 in x 1-1/2 in actual, #8 x 1-1/2 in to 2 in wood screws into ceiling joists, ZERO roof screws): raised physical barriers along both sides of exposed Kitchen #2/#3/#5/#6/#7/#8/#9 attic NM-B runs within 72 in of hatches & across joist tops (CEC 334.23 / 320.23(A)); installed guard height MUST be >= cable height (3/4 in flat single; 1-1/2 in on-edge/stacked crossings) while NM-B jacket provides electrical insulation."
     }
   },
   "owner_update_2026_11_22": {
@@ -1094,7 +1096,7 @@
     "hood": "Viking 1-inch island trim only; HD-1 flush 1-gang approximately83–86in AFF; follow OEM and field constraints."
   },
   "pins": [],
-  "updated_at": "2026-11-29T22:25:00-08:00",
+  "updated_at": "2026-11-30T17:10:00-08:00",
   "revision_label": "Rev R9 · Kitchen & Dining Subpanel Orthogonal Wire Routes + Cold-Start Playbook r2",
   "accessible_attic_jboxes": [
     {
@@ -1107,9 +1109,9 @@
         "RG (#7)",
         "HD (#8)"
       ],
-      "en": "Kitchen West/Center Attic J-Box collects West Range Wall #3, #7, and #8 runs above insulation with blank cover, ground screw, NM clamps, and Wago 221 splices.",
-      "es": "Caja Ático Cocina Oeste reúne las líneas #3, #7 y #8 del muro Oeste sobre el aislamiento con tapa ciega, tornillo de tierra, conectores NM y Wago 221.",
-      "ru": "Чердачная коробка кухни (запад) собирает линии #3, #7 и #8 западной стены выше утеплителя с глухой крышкой, заземлением и клеммами Wago 221."
+      "en": "Kitchen West/Center Attic J-Box collects West Range Wall #3, #7, and #8 runs above insulation with blank cover, ground screw, NM clamps, and Wago 221 splices + 1x2 wood furring cable guard strips along exposed joist-top runs (height >= cable height; 0 roof screws).",
+      "es": "Caja Ático Cocina Oeste reúne las líneas #3, #7 y #8 del muro Oeste sobre el aislamiento con tapa ciega, tornillo de tierra, conectores NM y Wago 221 + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
+      "ru": "Чердачная коробка кухни (запад) собирает линии #3, #7 и #8 западной стены выше утеплителя с глухой крышкой, заземлением и клеммами Wago 221 + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
     },
     {
       "id": "JB-KIT-SOUTH",
@@ -1121,9 +1123,9 @@
         "DW (#5)",
         "GD (#6)"
       ],
-      "en": "Kitchen South Sink/Counter Attic J-Box collects #2, #5 (20A 12/2 Yellow), and #6 vertical drops above South wall.",
-      "es": "Caja Ático Cocina Sur reúne las bajadas verticales #2, #5 (20A 12/2 Amarillo) y #6 sobre el muro Sur.",
-      "ru": "Чердачная коробка кухни (юг) собирает вертикальные спуски #2, #5 (20А 12/2 жёлтый) и #6 над южной стеной."
+      "en": "Kitchen South Sink/Counter Attic J-Box collects #2, #5 (20A 12/2 Yellow), and #6 vertical drops above South wall + 1x2 wood furring cable guard strips along exposed joist-top runs (height >= cable height; 0 roof screws).",
+      "es": "Caja Ático Cocina Sur reúne las bajadas verticales #2, #5 (20A 12/2 Amarillo) y #6 sobre el muro Sur + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
+      "ru": "Чердачная коробка кухни (юг) собирает вертикальные спуски #2, #5 (20А 12/2 жёлтый) и #6 над южной стеной + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
     },
     {
       "id": "JB-KIT-LIGHT",
@@ -1133,9 +1135,9 @@
       "circuits_served": [
         "KIT-LT (#9)"
       ],
-      "en": "Kitchen NE Entry Attic J-Box distributes #9 ceiling/lighting splits with Wago 221 lever connectors.",
-      "es": "Caja Ático Entrada NE Cocina distribuye las derivaciones de iluminación #9 con conectores de palanca Wago 221.",
-      "ru": "Чердачная коробка у северо-восточного входа кухни распределяет линии освещения #9 клеммами Wago 221."
+      "en": "Kitchen NE Entry Attic J-Box distributes #9 ceiling/lighting splits with Wago 221 lever connectors + 1x2 wood furring cable guard strips along exposed joist-top runs (height >= cable height; 0 roof screws).",
+      "es": "Caja Ático Entrada NE Cocina distribuye las derivaciones de iluminación #9 con conectores de palanca Wago 221 + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
+      "ru": "Чердачная коробка у северо-восточного входа кухни распределяет линии освещения #9 клеммами Wago 221 + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
     },
     {
       "id": "JB-BATH",
@@ -1148,9 +1150,9 @@
         "BATH (#13)",
         "Future Bidet Split (#19)"
       ],
-      "en": "Bathroom Attic J-Box (@ 36 in E x 44 in S) splits #13 12/2 homerun into V1, BSW/lights/fan, and separate tagged pre-tile T1 bidet leg for Spare #19 using 3x Wago 221-415.",
-      "es": "Caja Ático Baño (@ 36 pulg. E x 44 pulg. S) divide la línea #13 calibre 12/2 hacia V1, apagador/luces/extractor y ramal separado T1 pre-azulejo para Reserva #19 con 3x Wago 221-415.",
-      "ru": "Чердачная коробка ванной делит ввод #13 12/2 на V1, выключатель/свет/вентилятор и отдельный спуск T1 под будущий автомат #19 клеммами Wago 221-415."
+      "en": "Bathroom Attic J-Box (@ 36 in E x 44 in S) splits #13 12/2 homerun into V1, BSW/lights/fan, and separate tagged pre-tile T1 bidet leg for Spare #19 using 3x Wago 221-415 + 1x2 wood furring cable guard strips along exposed joist-top runs (height >= cable height; 0 roof screws).",
+      "es": "Caja Ático Baño (@ 36 pulg. E x 44 pulg. S) divide la línea #13 calibre 12/2 hacia V1, apagador/luces/extractor y ramal separado T1 pre-azulejo para Reserva #19 con 3x Wago 221-415 + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
+      "ru": "Чердачная коробка ванной делит ввод #13 12/2 на V1, выключатель/свет/вентилятор и отдельный спуск T1 под будущий автомат #19 клеммами Wago 221-415 + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
     },
     {
       "id": "JB-LAUNDRY",
@@ -1160,9 +1162,9 @@
       "circuits_served": [
         "LAUNDRY (#14)"
       ],
-      "en": "Hall Laundry Attic J-Box handles #14 20A 12/2 Yellow drop/transition above Laundry closet.",
-      "es": "Caja Ático Lavandería recibe la transición y bajada #14 20A 12/2 Amarillo sobre el clóset de lavandería.",
-      "ru": "Чердачная коробка прачечной принимает переход и спуск #14 20А 12/2 жёлтый над нишей прачечной."
+      "en": "Hall Laundry Attic J-Box handles #14 20A 12/2 Yellow drop/transition above Laundry closet + 1x2 wood furring cable guard strips along exposed joist-top runs (height >= cable height; 0 roof screws).",
+      "es": "Caja Ático Lavandería recibe la transición y bajada #14 20A 12/2 Amarillo sobre el clóset de lavandería + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
+      "ru": "Чердачная коробка прачечной принимает переход и спуск #14 20А 12/2 жёлтый над нишей прачечной + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
     },
     {
       "id": "JB-COMMON",
@@ -1174,9 +1176,9 @@
         "Future Dining Split (#17)",
         "Future Bedroom Split (#11/#18)"
       ],
-      "en": "Catwalk Spine Common Attic J-Box keeps Trunk 10A (Dining D2/D3 split-ready for Spare #17) separate from Trunk 10B (Living, Hall & Bedroom for Spare #11).",
-      "es": "Caja Ático Comunes en Pasarela separa Troncal 10A (Comedor D2/D3 para Reserva #17) de Troncal 10B (Sala, Pasillo y Recámara para Reserva #11).",
-      "ru": "Общая чердачная коробка на мостках разделяет ветку 10A (столовая D2/D3 под резерв #17) и ветку 10B (гостиная, коридор и спальня под резерв #11)."
+      "en": "Catwalk Spine Common Attic J-Box keeps Trunk 10A (Dining D2/D3 split-ready for Spare #17) separate from Trunk 10B (Living, Hall & Bedroom for Spare #11) + 1x2 wood furring cable guard strips along exposed joist-top runs (height >= cable height; 0 roof screws).",
+      "es": "Caja Ático Comunes en Pasarela separa Troncal 10A (Comedor D2/D3 para Reserva #17) de Troncal 10B (Sala, Pasillo y Recámara para Reserva #11) + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
+      "ru": "Общая чердачная коробка на мостках разделяет ветку 10A (столовая D2/D3 под резерв #17) и ветку 10B (гостиная, коридор и спальня под резерв #11) + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
     }
   ],
   "planned_wire_routes": [
@@ -3431,9 +3433,9 @@
     "where_to_start_es": "Iniciar en Cocina mirando al Este (Esquina SE = 0 pulg.): marcar con cinta roja la zona sin tornillos 13–27.5 N x 53–121.5 pulg. AFF detrás del Subtablero Comedor y lanzar láser a 44-3/4 pulg."
   },
   "site_state": {
-    "status_now_watermark": "2026-11-30 14:55 PT",
-    "status_now_sha256": "5aef1f8dc6ca",
-    "status_now_sha256_12": "5aef1f8dc6ca",
+    "status_now_watermark": "2026-11-30 17:10 PT",
+    "status_now_sha256": "8b3ab16b5433",
+    "status_now_sha256_12": "8b3ab16b5433",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
@@ -3460,16 +3462,28 @@
       "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "pending_triage_count": 1,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-11-30_1519_Tisa_Kitchen-lighting-and-smoke-circuit-sharing",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "summary": "Tisa: \"smoke alarms and aux lighting dont need their own switches they can be run on the kitchen light\"; follow-up: \"or the light paths\".",
+        "mtime": "2026-11-30T23:19:33+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
     "spec_sha256_12": "2cbc4c9600f2"
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 14:55 PT",
-    "status_now_sha256": "5aef1f8dc6ca",
-    "status_now_sha256_12": "5aef1f8dc6ca",
+    "status_now_watermark": "2026-11-30 17:10 PT",
+    "status_now_sha256": "8b3ab16b5433",
+    "status_now_sha256_12": "8b3ab16b5433",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
@@ -3496,8 +3510,20 @@
       "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "pending_triage_count": 1,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-11-30_1519_Tisa_Kitchen-lighting-and-smoke-circuit-sharing",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "summary": "Tisa: \"smoke alarms and aux lighting dont need their own switches they can be run on the kitchen light\"; follow-up: \"or the light paths\".",
+        "mtime": "2026-11-30T23:19:33+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
     "spec_sha256_12": "2cbc4c9600f2"

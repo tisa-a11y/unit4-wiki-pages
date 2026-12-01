@@ -418,21 +418,26 @@
         titleEs: "Prepara Cables, Protege Subida Este y Revisa las 9 Rutas",
         titleRu: "Подготовьте кабель, защитите стояк и проверьте 9 трасс",
         svgMode: "ke01-overview",
-        whereEn: "Walk in from the hallway and stand at the Southeast (SE) corner — hook your tape at 0\" here.",
-        whereEs: "Entra por el pasillo y párate en la esquina Sureste (SE) — engancha tu cinta en 0\" aquí.",
+        whereEn: "Stand at SE corner (Tape 0\").",
+        whereEs: "Entra por el pasillo y párate en esquina SE (Cinta 0\").",
         whereRu: "Войдите из коридора и встаньте у ЮВ угла — зацепите рулетку 0\" здесь.",
         grabWireCards: true,
         grabRows: [
           {
             key: t("3 Kitchen Attic Boxes", "3 Cajas en Ático", "3 коробки чердака"),
-            val: t("West, South & Lights (4-11/16\" deep metal + Wago 221 levers, 1-1/2\" below roof)", "Oeste, Sur y Luces (metálicas 4-11/16\" + palancas Wago 221, 1-1/2\" bajo techo)", "Запад, Юг и Свет (4-11/16\" металл + клеммы Wago 221, 1-1/2\" ниже кровли)"),
+            val: t("West, South & Lights (4-11/16\" metal + Wago 221, 1-1/2\" below roof)", "Oeste, Sur y Luces (metálicas 4-11/16\" + palancas Wago 221, 1-1/2\" bajo techo)", "Запад, Юг и Свет (4-11/16\" металл + клеммы Wago 221, 1-1/2\" ниже кровли)"),
             tag: t("3 boxes", "3 cajas", "3 шт.")
+          },
+          {
+            key: t("1×2 Cable Guard Strips", "Listones 1×2 en Ático", "Бруски 1×2 на чердаке"),
+            val: t("Ordinary 1×2 furring lumber alongside cables (at least cable height, zero roof screws)", "Listones 1×2 junto a cables en ático (altura igual o mayor al cable, cero tornillos al techo)", "Рейки 1×2 вдоль кабелей чердака (не ниже кабеля, без саморезов в кровлю)"),
+            tag: t("8 strips", "8 tiras", "8 реек")
           }
         ],
         actions: [
           {
             id: "1a", focus: "NOSCREW",
-            en: "Mark East 13\"–27-1/2\" from SE (" + shortTapeH(53) + " to ceiling) as NO SCREWS and cover riser with 1/16\" steel plates.",
+            en: "Mark East 13\"–27-1/2\" (" + shortTapeH(53) + " to ceiling) NO SCREWS and cover with 1/16\" steel plates.",
             es: "Marcar Muro Este 13\"–27-1/2\" desde SE (" + shortTapeH(53) + " al techo) SIN TORNILLOS y proteger con placas 1/16\".",
             ru: "Отметьте на Востоке 13\"–27-1/2\" (" + shortTapeH(53) + " до потолка) БЕЗ САМОРЕЗОВ и закройте пластинами 1/16\"."
           },
@@ -444,16 +449,16 @@
           },
           {
             id: "1c", focus: "CHALK",
-            en: "Prepare the 3 Kitchen attic metal boxes, Wago 221 levers, 1/2\" drywall rings, and 1\" West tile rings.",
-            es: "Preparar las 3 cajas metálicas de ático, conectores Wago 221, anillos 1/2\" y anillos 1\" para azulejo Oeste.",
-            ru: "Подготовьте 3 коробки чердака, клеммы Wago 221, кольца 1/2\" под ГКЛ и кольца 1\" под плитку."
+            en: "Install 3 Kitchen attic metal boxes, 1×2 wood cable guard strips on joists, and 1/2\" or 1\" rings.",
+            es: "Instalar 3 cajas metálicas en ático, listones de madera 1×2 sobre vigas y anillos de 1/2\" o 1\".",
+            ru: "Установите 3 коробки чердака, защитные бруски 1×2 по балкам и кольца 1/2\" или 1\"."
           }
         ],
-        guardEn: "Panel cables rise right behind the East upper cabinet rail (80\"–86\" high) — armor studs with 1/16\" steel plates and never screw into the roof.",
-        guardEs: "Los cables suben detrás del riel del gabinete alto Este (80\"–86\") — protege postes con placas 1/16\" y jamás atornilles al techo.",
+        guardEn: "Armor East riser behind upper rail (80\"–86\") with 1/16\" steel plates and screw 1×2 guards into joists only (zero roof screws).",
+        guardEs: "Protege la subida Este (80\"–86\") con placas 1/16\" y fija listones 1×2 solo a vigas (cero tornillos al techo).",
         guardRu: "Кабели идут за рейкой верхнего шкафа Востока (80\"–86\") — закройте стойки пластинами 1/16\" и не крутите саморезы в кровлю.",
-        checkEn: "Subpanel no-screw zone taped, 24\" dishwasher bay clear, laser set at " + cH + ", and boxes staged.",
-        checkEs: "Zona sin tornillos marcada, hueco de lavavajillas libre, láser a " + cH + " y cajas listas.",
+        checkEn: "Riser taped, 24\" DW bay clear, laser at " + cH + ", and 1×2 guards ready.",
+        checkEs: "Subida marcada, hueco lavavajillas libre, láser a " + cH + " y listones 1×2 listos.",
         checkRu: "Запретная зона размечена, ниша ПММ свободна, лазер выставлен, коробки готовы."
       },
       {
@@ -719,9 +724,9 @@
           },
           {
             id: "5d", focus: "P4",
-            en: "Check firestop caulk and 1-1/2\" roof clearance on the 3 attic boxes, then photograph SW-ENTRY and the 9 Subpanel coils.",
-            es: "Verifica cortafuego y 1-1/2\" libres bajo techo en las 3 cajas de ático, y fotografiar SW-ENTRY más los 9 rollos.",
-            ru: "Проверьте огнезащиту и зазор 1-1/2\" от кровли у 3 коробок чердака, затем снимите SW-ENTRY и 9 бухт."
+            en: "Check firestop caulk, 1-1/2\" roof clearance, and 1×2 wood cable guards in attic, then photograph SW-ENTRY and 9 coils.",
+            es: "Verificar cortafuego, 1-1/2\" bajo techo y listones 1×2 en ático, y fotografiar SW-ENTRY más los 9 rollos.",
+            ru: "Проверьте огнезащиту, зазор 1-1/2\" от кровли и бруски 1×2 на чердаке, затем снимите SW-ENTRY и 9 бухт."
           }
         ],
         guardEn: "Do NOT cut Dining Subpanel side notches before the feeder check, and hang zero drywall or backer board until photos pass.",
@@ -1301,8 +1306,9 @@
             esc(t("LINE vs LOAD: E1->E2, S1->S2*, W1->W2; Under-Sink DW-L (#5 20A) & GD-R (#6 15A) are LINE-ONLY with yellow LOAD tape left ON.", "LINE vs LOAD: E1->E2, S1->S2*, W1->W2; bajo tarja DW-L (#5) y GD-R (#6) van SOLO EN LINE con cinta en LOAD.", "В E1/S1/W1 выход LOAD на вторую розетку; в DW-L и GD-R строго только LINE.")) + '</p></li>' +
           '<li style="margin-bottom:6px;"><p style="margin:0;"><strong>' + esc(t("3. TR Duplex Clockwise J-Hook (E2, S2*, W2, REF-1, RG-1):", "3. Contactos TR con Gancho J Horario (E2, S2*, W2, REF-1, RG-1):", "3. Розетки TR под винт по часовой стрелке:")) + '</strong> ' +
             esc(t("Wrap copper clockwise 3/4 turn on Brass and Silver screws. On 20A #4 REF-1, install a 15A TR Duplex (CEC 210.21(B)(3)) OR 20A Single 5-20R — NEVER a 15A single!", "Envuelve en sentido horario. En #4 REF-1 (20A) usa doble 15A TR o sencillo 20A 5-20R — ¡jamás sencillo 15A!", "Петля по часовой стрелке. На #4 REF-1 (20А) ставьте двойную 15А TR или 20А 5-20R.")) + '</p></li>' +
-          '<li style="margin-bottom:6px;"><p style="margin:0;"><strong>' + esc(t("4. Metal Box Bonding & 7-Box 42 cu in Attic Spine:", "4. Tierra en Cajas Metálicas y 7 Cajas 42 plg³ en Ático:", "4. Заземление металлических коробок и 7 боксов чердака:")) + '</strong> ' +
-            esc(t("Use UL 3/8\" NM clamps + green #10-32 ground screw w/ 6\" pigtail. Keep all 7 Attic J-Boxes (incl. JB-SMOKE-LT #12) >=1-1/2\" below flat roof deck (0 roof screws).", "Usa conectores NM 3/8\" + tornillo verde #10-32 con cola 6\". Mantén las 7 cajas de Ático (incl. JB-SMOKE-LT #12) >=1-1/2\" bajo el techo plano.", "Сальники 3/8\" + винт #10-32 с поводком 6\". Все 7 коробок чердака >=1-1/2\" ниже кровли.")) + '</p></li>' +
+          '<li style="margin-bottom:6px;"><p style="margin:0 0 2px;"><strong>' + esc(t("4. Metal Box Bonding & 7-Box Attic Spine:", "4. Tierra en Cajas Metálicas y 7 Cajas en Ático:", "4. Заземление металлических коробок и 7 боксов чердака:")) + '</strong> ' +
+            esc(t("Use UL 3/8\" NM clamps + green #10-32 ground screw with 6\" pigtail, and keep all 7 Attic J-Boxes (incl. JB-SMOKE-LT #12) at least 1-1/2\" below the flat roof deck (0 roof screws).", "Usa conectores NM 3/8\" + tornillo verde #10-32 con cola 6\" y mantén las 7 cajas de Ático (incl. JB-SMOKE-LT #12) al menos 1-1/2\" bajo el techo plano.", "Сальники 3/8\" + винт #10-32 с поводком 6\". Все 7 коробок чердака минимум 1-1/2\" ниже кровли.")) + '</p><p style="margin:0;">' +
+            esc(t("Screw ordinary 1×2 wood furring guard strips into joists alongside exposed attic cables (standing at least as high as the cables; cable jacket provides electrical insulation).", "Fija listones de madera 1×2 sobre vigas junto a cables expuestos en ático (altura igual o mayor al cable; el forro del cable da el aislamiento eléctrico).", "Закрепите бруски 1×2 по балкам вдоль открытых кабелей чердака (не ниже кабеля; изоляцию даёт оболочка кабеля).")) + '</p></li>' +
           '<li><p style="margin:0;"><strong>' + esc(t("5. AFCI/GFCI Neutral Separation & 53\"–121-1/2\" Riser Armor:", "5. Separación de Neutros AFCI/GFCI y Placas 53\"–121-1/2\":", "5. Разделение нулей AFCI/GFCI и защита стояка 53\"–121-1/2\":")) + '</strong> ' +
             esc(t("NEVER share White neutrals across circuits (#5/#6 under sink or inside JB-KIT-*). Armor East 13\"–27-1/2\" N × 77\"–121-1/2\" AFF riser behind E-U2 80\"–86\" rail with 1/16\" steel plates.", "¡NUNCA compartas neutros blancos entre circuitos! Protege la subida Este 13\"–27-1/2\" N × 77\"–121-1/2\" AFF detrás del riel E-U2 con placas de acero 1/16\".", "Строго раздельные нули по всем линиям! Закройте стояк 77\"–121-1/2\" стальными пластинами 1/16\".")) + '</p></li>' +
         '</ul>' +
@@ -1545,7 +1551,8 @@
         '<th>' + esc(t("Qty", "Cant.", "Кол-во")) + '</th>' +
         '<th>' + esc(t("Where Used in Kitchen & Subpanel", "Dónde va en Cocina y Subtablero", "Применение")) + '</th>' +
       '</tr></thead><tbody>' +
-        '<tr><td><strong>4-11/16" × 2-1/8" Deep Metal Attic J-Boxes (42.0 cu in)</strong></td><td>3 (+4 Unit = 7)</td><td>' + esc(t("JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT (+ JB-BATH #13, JB-LAUNDRY #14, JB-COMMON #10, JB-SMOKE-LT #12 14/3 Smoke/CO; >=1-1/2\" below roof)", "JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT (+ JB-BATH #13, JB-LAUNDRY #14, JB-COMMON #10, JB-SMOKE-LT #12 Humo/CO 14/3; >=1-1/2\" bajo techo)", "JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT (+ JB-BATH, JB-LAUNDRY, JB-COMMON, JB-SMOKE-LT #12)")) + '</td></tr>' +
+        '<tr><td><strong>4-11/16" × 2-1/8" Deep Metal Attic J-Boxes</strong></td><td>3 (+4 Unit = 7)</td><td>' + esc(t("JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT (+ JB-BATH #13, JB-LAUNDRY #14, JB-COMMON #10, JB-SMOKE-LT #12 14/3 Smoke/CO; 1-1/2\" below roof)", "JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT (+ JB-BATH #13, JB-LAUNDRY #14, JB-COMMON #10, JB-SMOKE-LT #12 Humo/CO 14/3; 1-1/2\" bajo techo)", "JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT (+ JB-BATH, JB-LAUNDRY, JB-COMMON, JB-SMOKE-LT #12)")) + '</td></tr>' +
+        '<tr><td><strong>Ordinary 1×2 × 8 ft Wood Furring Lumber — Attic Cable Guard Strips</strong></td><td>8 strips</td><td>' + esc(t("Screw into ceiling joists alongside exposed attic cables near hatch & walkway (at least cable height for physical protection; 0 roof screws)", "Fijar sobre vigas junto a cables expuestos en ático cerca de escotilla y pasarela (altura igual o mayor al cable; 0 tornillos al techo)", "Крепить к балкам вдоль открытых кабелей чердака у люка и настила (не ниже кабеля; без саморезов в кровлю)")) + '</td></tr>' +
         '<tr><td><strong>Eaton BRN120AFCS (20A AFCI-Only)</strong></td><td>4 Kit (+1 Unit)</td><td>' + esc(t("Dining Subpanel #1 East, #2 South, #3 West counters + #5 Dishwasher (+ #10 Common)", "Subtablero Comedor #1 Este, #2 Sur, #3 Oeste + #5 Lavavajillas (+ #10 Común)", "Щит столовой #1, #2, #3 столешницы + #5 ПММ (+ #10)")) + '</td></tr>' +
         '<tr><td><strong>Eaton BRN120A1CS (20A Dual-Function)</strong></td><td>1 Kit (+1 Unit)</td><td>' + esc(t("Dining Subpanel #4 Haier Fridge (+ #14 Laundry; accessible reset at panel)", "Subtablero Comedor #4 Refri Haier (+ #14 Lavandería; reinicio en tablero)", "Щит столовой #4 Холодильник Haier (+ #14 Прачечная)")) + '</td></tr>' +
         '<tr><td><strong>Eaton BRN115AFCS (15A AFCI) + 1× BRLWCS</strong></td><td>3 Kit (+1 #12)</td><td>' + esc(t("Subpanel #6 Disposal, #8 Zephyr Hood (w/ BRLWCS lock), #9 Lights (+ #12 Smoke/CO via JB-SMOKE-LT)", "Subtablero #6 Triturador, #8 Campana (con seguro BRLWCS), #9 Luces (+ #12 Humo/CO)", "Щит #6 Измельчитель, #8 Вытяжка (BRLWCS), #9 Свет (+ #12 Дым/CO)")) + '</td></tr>' +

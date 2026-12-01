@@ -1542,7 +1542,7 @@
   "bead_id": "unit4-u0l",
   "revision": "2026-11-30-bath-split-r4",
   "revision_label": "Rev R4 · One-Room-JSON -> 3 Single-Trade One-Wall-Per-Page Printable Packets (Electrical BE-01..04 · Tile BT-01..04 · Wainscot BW-01..05)",
-  "updated_at": "2026-11-29T23:20:00-08:00",
+  "updated_at": "2026-11-30T17:10:00-08:00",
   "author": "@ag-unit-4-specialists (antigravity:conv:83beabda)",
   "co_authors": [
     "@gemini-unit4-pm-6deae2 (Google Doc 12IFJpmiblZaR2jUGz_NHz7ojzsGqWbj1MRvwOfemtZk BOM & P1..P8 sequence)",
@@ -2613,6 +2613,20 @@
       "notes_en": "Enforces Tisa's locked zero-metal rule, Nov 24 pocket-door retirement, #93 Warm Gray grout selection, and 16\"–18\" max sink projection.",
       "notes_es": "Cumple las reglas bloqueadas: cero metal, retiro de puerta corrediza, boquilla #93 Warm Gray y proyección máx. 16\"–18\" en lavabo.",
       "notes_ru": "Строгий запрет металла, отказ от кассетной двери, переход на затирку #93 Warm Gray и глубина раковины не более 16\"–18\"."
+    },
+    {
+      "id": "MAT-ELEC-GUARD-1X2",
+      "category": "electrical_circuit_13",
+      "name_en": "Ordinary 1\"×2\" × 8 ft Wood Furring Lumber — Attic Cable Guard Strips (3/4\" × 1-1/2\" actual) + #8 × 1-1/2\"–2\" Wood Screws",
+      "name_es": "Listones Ordinarios de Madera 1\"×2\" × 8 pies para Guardacables en Ático (3/4\" × 1-1/2\" real) + Tornillos para Madera #8 × 1-1/2\"–2\"",
+      "name_ru": "Обычная деревянная рейка 1\"×2\" × 8 фут. — защитные планки кабелей на чердаке (3/4\" × 1-1/2\") + саморезы по дереву #8",
+      "sku_or_model": "Ordinary 1×2 × 8 ft furring lumber (CEC 334.23 / 320.23(A))",
+      "qty_net": "2 pcs 8-ft strips (16 lin ft along #13 JB-BATH approach)",
+      "qty_gross": "3 pcs 8-ft strips (part of 8-pc whole-unit attic furring staging)",
+      "status": "verify_stock",
+      "notes_en": "Screw into ceiling joists ONLY (ZERO flat-roof screws!) along BOTH sides of exposed #13 YELLOW 12/2 attic cable runs within 72\" of hatch/closet openings and across joist tops to JB-BATH. Installed guards MUST stand at least as high as the cables (3/4\" flat for single 12/2; 1-1/2\" on-edge or stacked where cables cross/bundle). Job is physical protection from feet & tools; cable's own NM-B jacket provides electrical insulation.",
+      "notes_es": "Atornillar SOLO a viguetas del techo (¡CERO tornillos al techo plano!) a AMBOS lados del cable 12/2 AMARILLO #13 expuesto dentro de 72\" de escotillas y sobre viguetas hacia JB-BATH. La altura instalada DEBE ser >= al cable (3/4\" plano para 1 cable; 1-1/2\" de canto en cruces). Protección física contra pisadas y herramientas; el forro NM-B da el aislamiento eléctrico.",
+      "notes_ru": "Крепить ТОЛЬКО в потолочные балки (0 саморезов в настил крыши!) по обе стороны открытого кабеля 12/2 #13 в зоне 72\" от люков и по верху балок к JB-BATH. Высота планок >= высоты кабеля (3/4\" плашмя; 1-1/2\" на ребро на пересечениях); механическая защита при электроизоляции оболочкой NM-B."
     }
   ],
   "tile_and_wainscot_specs": {
@@ -5011,9 +5025,9 @@
     "where_to_start_es": "Iniciar en fase previa (oficio asignado): instalar ventana esmerilada + chambrana pino 1x6 (cero azulejo ahí), tender 7 bajadas #13 12/2 (incl. T1 pre-azulejo) y aprobar foto de impermeabilizante seco ANTES del fase de azulejo condicional."
   },
   "site_state": {
-    "status_now_watermark": "2026-11-30 14:55 PT",
-    "status_now_sha256": "5aef1f8dc6ca",
-    "status_now_sha256_12": "5aef1f8dc6ca",
+    "status_now_watermark": "2026-11-30 17:10 PT",
+    "status_now_sha256": "8b3ab16b5433",
+    "status_now_sha256_12": "8b3ab16b5433",
     "this_week_crew_owner": "Window & casing waterproofing -> Circuit #13 12/2 rough-in -> Floor grout & 3x6 wall tile -> 43-in 3-bay wainscot",
     "installed_on_site": [
       "Demolition and new plumbing rough-in recorded complete",
@@ -5957,9 +5971,9 @@
     }
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 14:55 PT",
-    "status_now_sha256": "5aef1f8dc6ca",
-    "status_now_sha256_12": "5aef1f8dc6ca",
+    "status_now_watermark": "2026-11-30 17:10 PT",
+    "status_now_sha256": "8b3ab16b5433",
+    "status_now_sha256_12": "8b3ab16b5433",
     "this_week_crew_owner": "Window & casing waterproofing -> Circuit #13 12/2 rough-in -> Floor grout & 3x6 wall tile -> 43-in 3-bay wainscot",
     "installed_on_site": [
       "Demolition and new plumbing rough-in recorded complete",
