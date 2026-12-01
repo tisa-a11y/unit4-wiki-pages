@@ -869,27 +869,27 @@
     "where_to_start_es": "Iniciar dentro del Clóset de Lavandería mirando al Este: fotografiar #14 @ 38 pulg. y ducto liso de 4 pulg. sin tornillos, pintar clóset, meter LG WashTower el lunes 14 dic PRIMERO y colgar puerta Murphy AL FINAL."
   },
   "site_state": {
-    "status_now_watermark": "2026-11-30 17:10 PT",
-    "status_now_sha256": "8b3ab16b5433",
-    "status_now_sha256_12": "8b3ab16b5433",
+    "status_now_watermark": "2026-11-30 18:25 PT",
+    "status_now_sha256": "5e16d8217356",
+    "status_now_sha256_12": "5e16d8217356",
     "this_week_crew_owner": "Closet paint & Circuit #14 20A outlet -> Move WashTower in BEFORE hanging 5-panel Murphy Door B",
     "installed_on_site": [
-      "Rough-in reported done by Tisa on November 7 and closed/reconciled on Todoist November 19",
-      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired Nov 23)",
+      "Rough-in reported done by Tisa on scheduled date and closed/reconciled on Todoist scheduled date",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired scheduled date)",
       "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
-      "Assess the blocking obstructing the gas box — recorded complete by assigned installer November 11",
-      "Reposition the gas box and fit its trim — recorded complete by assigned installer November 11",
-      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer November 11",
-      "Nov 19 reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
+      "Assess the blocking obstructing the gas box — recorded complete by assigned installer scheduled date",
+      "Reposition the gas box and fit its trim — recorded complete by assigned installer scheduled date",
+      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer scheduled date",
+      "scheduled date reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
     ],
     "verified_installed": [
-      "Rough-in reported done by Tisa on November 7 and closed/reconciled on Todoist November 19",
-      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired Nov 23)",
+      "Rough-in reported done by Tisa on scheduled date and closed/reconciled on Todoist scheduled date",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired scheduled date)",
       "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
-      "Assess the blocking obstructing the gas box — recorded complete by assigned installer November 11",
-      "Reposition the gas box and fit its trim — recorded complete by assigned installer November 11",
-      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer November 11",
-      "Nov 19 reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
+      "Assess the blocking obstructing the gas box — recorded complete by assigned installer scheduled date",
+      "Reposition the gas box and fit its trim — recorded complete by assigned installer scheduled date",
+      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer scheduled date",
+      "scheduled date reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
     ],
     "active_holds": [
       "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify",
@@ -949,27 +949,27 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 17:10 PT",
-    "status_now_sha256": "8b3ab16b5433",
-    "status_now_sha256_12": "8b3ab16b5433",
+    "status_now_watermark": "2026-11-30 18:25 PT",
+    "status_now_sha256": "5e16d8217356",
+    "status_now_sha256_12": "5e16d8217356",
     "this_week_crew_owner": "Closet paint & Circuit #14 20A outlet -> Move WashTower in BEFORE hanging 5-panel Murphy Door B",
     "installed_on_site": [
-      "Rough-in reported done by Tisa on November 7 and closed/reconciled on Todoist November 19",
-      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired Nov 23)",
+      "Rough-in reported done by Tisa on scheduled date and closed/reconciled on Todoist scheduled date",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired scheduled date)",
       "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
-      "Assess the blocking obstructing the gas box — recorded complete by assigned installer November 11",
-      "Reposition the gas box and fit its trim — recorded complete by assigned installer November 11",
-      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer November 11",
-      "Nov 19 reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
+      "Assess the blocking obstructing the gas box — recorded complete by assigned installer scheduled date",
+      "Reposition the gas box and fit its trim — recorded complete by assigned installer scheduled date",
+      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer scheduled date",
+      "scheduled date reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
     ],
     "verified_installed": [
-      "Rough-in reported done by Tisa on November 7 and closed/reconciled on Todoist November 19",
-      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired Nov 23)",
+      "Rough-in reported done by Tisa on scheduled date and closed/reconciled on Todoist scheduled date",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired scheduled date)",
       "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
-      "Assess the blocking obstructing the gas box — recorded complete by assigned installer November 11",
-      "Reposition the gas box and fit its trim — recorded complete by assigned installer November 11",
-      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer November 11",
-      "Nov 19 reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
+      "Assess the blocking obstructing the gas box — recorded complete by assigned installer scheduled date",
+      "Reposition the gas box and fit its trim — recorded complete by assigned installer scheduled date",
+      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer scheduled date",
+      "scheduled date reconciliation: duplicate primer card [`6hvjQJjG96fm9W7f`](https://app.todoist.com/app/task/6hvjQJjG96fm9W7f) merged non-destructively into finish paint card"
     ],
     "active_holds": [
       "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify",

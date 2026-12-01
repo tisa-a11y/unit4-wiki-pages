@@ -1013,46 +1013,23 @@
     "where_to_start_es": "Iniciar en el Descanso afuera de Puerta 4 (¡CERO cortes!): marcar con cinta azul el claro 24x36 y entrar por el clóset NO abierto para tomar las 4 fotos previas para NEXT."
   },
   "site_state": {
-    "status_now_watermark": "2026-11-30 17:10 PT",
-    "status_now_sha256": "8b3ab16b5433",
-    "status_now_sha256_12": "8b3ab16b5433",
+    "status_now_watermark": "2026-11-30 18:25 PT",
+    "status_now_sha256": "5e16d8217356",
+    "status_now_sha256_12": "5e16d8217356",
     "this_week_crew_owner": "Outside-Door-4 ceiling markout photo only (cut hold active until joist/header & fire-rating check)",
     "installed_on_site": [
-      "Permanent hatch location & uninsulated-lid ruling settled (Nov 20 & Nov 23 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair",
-      "**Settled Basis (Tisa, Nov 19):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch",
-      "**Check 5 — RETIRED / NOT APPLICABLE (Nov 23, 2026 00:00 PT Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid"
+      "Permanent hatch location & uninsulated-lid ruling settled (scheduled date & scheduled date 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair",
+      "**Settled Basis (Tisa, scheduled date):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch",
+      "**Check 5 — RETIRED / NOT APPLICABLE (scheduled date, 2026 00:00 PT Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid"
     ],
     "verified_installed": [
-      "Permanent hatch location & uninsulated-lid ruling settled (Nov 20 & Nov 23 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair",
-      "**Settled Basis (Tisa, Nov 19):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch",
-      "**Check 5 — RETIRED / NOT APPLICABLE (Nov 23, 2026 00:00 PT Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid"
+      "Permanent hatch location & uninsulated-lid ruling settled (scheduled date & scheduled date 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair",
+      "**Settled Basis (Tisa, scheduled date):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch",
+      "**Check 5 — RETIRED / NOT APPLICABLE (scheduled date, 2026 00:00 PT Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid"
     ],
     "active_holds": [],
-    "pending_triage_count": 2,
-    "pending_triage_notes": [
-      {
-        "item_id": "2026-11-30_1638_Tisa_Attic-1x2-Wooden-Cable-Guard-Strips-Ruling",
-        "status": "pending_triage",
-        "badge": "PENDING TRIAGE — NOT YET LOCKED",
-        "entry_kind": "field_measurement",
-        "speaker_authority": "tisa_owner",
-        "gate_decision": "review_field_note",
-        "photo_verified": false,
-        "summary": "> \"Yes—our attic plan specifically calls for 1×2 wooden cable guard strips. They act as raised barriers alongside exposed cables, protecting them from feet, tools and other physica",
-        "mtime": "2026-12-01T01:09:14+00:00"
-      },
-      {
-        "item_id": "2026-11-30_163820_Tisa_Attic-wooden-cable-guard-strips-clarification",
-        "status": "pending_triage",
-        "badge": "PENDING TRIAGE — NOT YET LOCKED",
-        "entry_kind": "field_measurement",
-        "speaker_authority": "tisa_owner",
-        "gate_decision": "review_field_note",
-        "photo_verified": false,
-        "summary": "Tisa explicitly requested this clarification be saved in to-triage.",
-        "mtime": "2026-12-01T00:38:20+00:00"
-      }
-    ],
+    "pending_triage_count": 0,
+    "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "attic/SPEC.md",
     "spec_sha256_12": "b0e48d329a84"
@@ -1189,46 +1166,23 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 17:10 PT",
-    "status_now_sha256": "8b3ab16b5433",
-    "status_now_sha256_12": "8b3ab16b5433",
+    "status_now_watermark": "2026-11-30 18:25 PT",
+    "status_now_sha256": "5e16d8217356",
+    "status_now_sha256_12": "5e16d8217356",
     "this_week_crew_owner": "Outside-Door-4 ceiling markout photo only (cut hold active until joist/header & fire-rating check)",
     "installed_on_site": [
-      "Permanent hatch location & uninsulated-lid ruling settled (Nov 20 & Nov 23 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair",
-      "**Settled Basis (Tisa, Nov 19):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch",
-      "**Check 5 — RETIRED / NOT APPLICABLE (Nov 23, 2026 00:00 PT Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid"
+      "Permanent hatch location & uninsulated-lid ruling settled (scheduled date & scheduled date 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair",
+      "**Settled Basis (Tisa, scheduled date):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch",
+      "**Check 5 — RETIRED / NOT APPLICABLE (scheduled date, 2026 00:00 PT Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid"
     ],
     "verified_installed": [
-      "Permanent hatch location & uninsulated-lid ruling settled (Nov 20 & Nov 23 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair",
-      "**Settled Basis (Tisa, Nov 19):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch",
-      "**Check 5 — RETIRED / NOT APPLICABLE (Nov 23, 2026 00:00 PT Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid"
+      "Permanent hatch location & uninsulated-lid ruling settled (scheduled date & scheduled date 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair",
+      "**Settled Basis (Tisa, scheduled date):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch",
+      "**Check 5 — RETIRED / NOT APPLICABLE (scheduled date, 2026 00:00 PT Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid"
     ],
     "active_holds": [],
-    "pending_triage_count": 2,
-    "pending_triage_notes": [
-      {
-        "item_id": "2026-11-30_1638_Tisa_Attic-1x2-Wooden-Cable-Guard-Strips-Ruling",
-        "status": "pending_triage",
-        "badge": "PENDING TRIAGE — NOT YET LOCKED",
-        "entry_kind": "field_measurement",
-        "speaker_authority": "tisa_owner",
-        "gate_decision": "review_field_note",
-        "photo_verified": false,
-        "summary": "> \"Yes—our attic plan specifically calls for 1×2 wooden cable guard strips. They act as raised barriers alongside exposed cables, protecting them from feet, tools and other physica",
-        "mtime": "2026-12-01T01:09:14+00:00"
-      },
-      {
-        "item_id": "2026-11-30_163820_Tisa_Attic-wooden-cable-guard-strips-clarification",
-        "status": "pending_triage",
-        "badge": "PENDING TRIAGE — NOT YET LOCKED",
-        "entry_kind": "field_measurement",
-        "speaker_authority": "tisa_owner",
-        "gate_decision": "review_field_note",
-        "photo_verified": false,
-        "summary": "Tisa explicitly requested this clarification be saved in to-triage.",
-        "mtime": "2026-12-01T00:38:20+00:00"
-      }
-    ],
+    "pending_triage_count": 0,
+    "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "attic/SPEC.md",
     "spec_sha256_12": "b0e48d329a84"

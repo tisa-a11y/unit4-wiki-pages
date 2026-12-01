@@ -3416,7 +3416,7 @@
   "rev_r9_hardware_bom_zero_prices": {
     "policy": "Crew & Procurement Reference ONLY — Zero Prices / Verify On-Hand Stock Before Ordering",
     "owner_supplied_eaton_br_breakers": {
-      "total_breakers": 12,
+      "total_breakers": 13,
       "handle_locks": 1,
       "excludes": [
         "#15 (NEXT HVAC)",
@@ -3460,7 +3460,7 @@
           ]
         },
         {
-          "qty": 3,
+          "qty": 4,
           "amps": 15,
           "type": "AFCI-Only",
           "sku": "BRN115AFCS",
@@ -3468,7 +3468,8 @@
           "spaces": [
             6,
             8,
-            9
+            9,
+            12
           ]
         },
         {
@@ -3491,7 +3492,8 @@
           ],
           "counts_toward_breaker_total": false
         }
-      ]
+      ],
+      "reconciliation_note": "13 owner breakers in current Rev R9.3 schedule (#1-#10, #12, #13, #14); 10 ordered across 4 active Nov 28 Amazon orders (6x BRP120AF [5 needed, 1 extra], 3x BRP115AF [4 needed], 1x BRP120DF [2 needed], 0x BRP115DF [1 needed on #7 pending C-10 check], 0x BR120 [1 needed on #13]; 5 in FLARETEK order 111-8318897-3865812 sold used — inspect labels/condition on arrival). Do NOT treat the 4th 15A AFCI as an unconditional purchase while Tisa's #9 + Smoke/CO circuit-sharing review is open."
     },
     "owner_supplied_tr_outlets": {
       "total_outlets": 23,
@@ -3577,13 +3579,15 @@
       "attic_accessible_flagged_deep_metal_jboxes_4_11_16_42cuin_owner": 7,
       "attic_next_hvac_jboxes_15_16": 2,
       "wago_221_lever_connectors_locked": "Wago 221-412 (2-port), 221-413 (3-port), 221-415 (5-port) — 24-12 AWG, 20A UL (zero twist wire nuts)",
-      "attic_wooden_cable_guard_strips_1x2_furring_8ft": 8,
+      "attic_wooden_cable_guard_strips_1x2_furring_8ft": "to_measure_verify_stock",
       "attic_cable_guard_strip_spec": {
         "material": "Ordinary 1x2 x 8 ft wood furring lumber (3/4 in x 1-1/2 in actual) + #8 x 1-1/2 in to 2 in wood screws into ceiling joists (ZERO roof-deck screws)",
         "code_basis": "2025 CEC 334.23 -> CEC 320.23(A) (Accessible Attics)",
         "height_rule": "Installed wooden guard strips MUST stand at least as high as the cables: 3/4 in flat for single flat NM-B runs; 1-1/2 in on-edge or stacked where cables cross or bundle > 3/4 in.",
         "purpose": "Physical protection from feet, knees, tools, and stored items along both sides of exposed cables within 72 in (6 ft) of Door-4 hatch & temporary closet opening and across joist-top catwalk/J-box approaches; the cable's own NM-B jacket provides electrical insulation.",
-        "gross_qty_8ft_strips": 8
+        "gross_qty_8ft_strips": "to_measure_verify_stock",
+        "label": "1×2 wood cable guard strips — buy as untreated furring strips; attic wire protection",
+        "shopping_sku": "Lowe's item #4511 / model 741262023931 — 1-in x 2-in x 8-ft untreated whitewood furring strip (https://www.lowes.com/pd/1-in-x-2-in-x-8-ft-Whitewood-Furring-Strip/1000427899)"
       }
     },
     "cable_takeoff_plan_derived_zero_prices": {
@@ -3783,11 +3787,11 @@
           "status": "to_buy"
         },
         {
-          "sku": "Ordinary 1x2x8 Wood Furring Strip (3/4 in x 1-1/2 in actual)",
-          "item": "Attic 1x2 wooden cable guard strips (CEC 334.23 / 320.23(A) — guard height >= cable height; physical barrier alongside exposed attic cables while NM-B jacket insulates; screw into ceiling joists only, 0 roof screws)",
+          "sku": "Lowe's #4511 / Model 741262023931 (1-in x 2-in x 8-ft Untreated Whitewood Furring Strip)",
+          "item": "1×2 wood cable guard strips — buy as untreated furring strips; attic wire protection (CEC 334.23 / 320.23(A), guard height >= cable height, 0 roof screws)",
           "delivered_qty": 0,
-          "needed_qty": 8,
-          "shortfall_qty": 8,
+          "needed_qty": "to_measure_verify_stock",
+          "shortfall_qty": "to_measure_verify_stock",
           "status": "verify_stock"
         }
       ],
@@ -5717,77 +5721,53 @@
     "where_to_start_es": "Iniciar en Cocina mirando al Este (Esquina SE = 0 pulg.): marcar con cinta roja la zona sin tornillos 13–27.5 N x 53–121.5 pulg. AFF detrás del Subtablero Comedor y lanzar láser a 44-3/4 pulg."
   },
   "site_state": {
-    "status_now_watermark": "2026-11-30 17:10 PT",
-    "status_now_sha256": "8b3ab16b5433",
-    "status_now_sha256_12": "8b3ab16b5433",
+    "status_now_watermark": "2026-11-30 18:25 PT",
+    "status_now_sha256": "5e16d8217356",
+    "status_now_sha256_12": "5e16d8217356",
     "this_week_crew_owner": "20-space Dining Subpanel rough-in (side-entry feeder gated on HVAC walkthrough)",
     "installed_on_site": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
-      "Panel bought and reported on site by Tisa on November 7",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (Nov 30, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
+      "Panel bought and reported on site by Tisa on scheduled date",
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (scheduled date, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
     ],
     "verified_installed": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
-      "Panel bought and reported on site by Tisa on November 7",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (Nov 30, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
+      "Panel bought and reported on site by Tisa on scheduled date",
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (scheduled date, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
     ],
     "active_holds": [
       "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded"
     ],
-    "pending_triage_count": 1,
-    "pending_triage_notes": [
-      {
-        "item_id": "2026-11-30_1510_Codex_Amazon-breaker-reconciliation",
-        "status": "pending_triage",
-        "badge": "PENDING TRIAGE — NOT YET LOCKED",
-        "entry_kind": "field_measurement",
-        "speaker_authority": "tisa_owner",
-        "gate_decision": "review_field_note",
-        "photo_verified": false,
-        "summary": "Order reconciliation complete. Retained in intake because source-summary corrections below have not been routed/published. Purchase evidence, not a new design decision or verified ",
-        "mtime": "2026-11-30T22:56:38+00:00"
-      }
-    ],
+    "pending_triage_count": 0,
+    "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
     "spec_sha256_12": "4053ca95e6bc"
   },
   "status_sync": {
-    "status_now_watermark": "2026-11-30 17:10 PT",
-    "status_now_sha256": "8b3ab16b5433",
-    "status_now_sha256_12": "8b3ab16b5433",
+    "status_now_watermark": "2026-11-30 18:25 PT",
+    "status_now_sha256": "5e16d8217356",
+    "status_now_sha256_12": "5e16d8217356",
     "this_week_crew_owner": "20-space Dining Subpanel rough-in (side-entry feeder gated on HVAC walkthrough)",
     "installed_on_site": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
-      "Panel bought and reported on site by Tisa on November 7",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (Nov 30, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
+      "Panel bought and reported on site by Tisa on scheduled date",
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (scheduled date, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
     ],
     "verified_installed": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
-      "Panel bought and reported on site by Tisa on November 7",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (Nov 30, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
+      "Panel bought and reported on site by Tisa on scheduled date",
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (scheduled date, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
     ],
     "active_holds": [
       "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded"
     ],
-    "pending_triage_count": 1,
-    "pending_triage_notes": [
-      {
-        "item_id": "2026-11-30_1510_Codex_Amazon-breaker-reconciliation",
-        "status": "pending_triage",
-        "badge": "PENDING TRIAGE — NOT YET LOCKED",
-        "entry_kind": "field_measurement",
-        "speaker_authority": "tisa_owner",
-        "gate_decision": "review_field_note",
-        "photo_verified": false,
-        "summary": "Order reconciliation complete. Retained in intake because source-summary corrections below have not been routed/published. Purchase evidence, not a new design decision or verified ",
-        "mtime": "2026-11-30T22:56:38+00:00"
-      }
-    ],
+    "pending_triage_count": 0,
+    "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
     "spec_sha256_12": "4053ca95e6bc"
