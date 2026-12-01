@@ -430,8 +430,8 @@
           },
           {
             key: t("1×2 Cable Guard Strips", "Listones 1×2 en Ático", "Бруски 1×2 на чердаке"),
-            val: t("Ordinary 1×2 furring lumber alongside cables (at least cable height, zero roof screws)", "Listones 1×2 junto a cables en ático (altura igual o mayor al cable, cero tornillos al techo)", "Рейки 1×2 вдоль кабелей чердака (не ниже кабеля, без саморезов в кровлю)"),
-            tag: t("8 strips", "8 tiras", "8 реек")
+            val: t("Untreated 1×2 furring lumber alongside cables (at least cable height, zero roof screws)", "Listones 1×2 sin tratar junto a cables en ático (altura igual o mayor al cable, cero tornillos al techo)", "Рейки 1×2 вдоль кабелей чердака (не ниже кабеля, без саморезов в кровлю)"),
+            tag: t("1×2 wood", "madera 1×2", "рейка 1×2")
           }
         ],
         actions: [
@@ -1552,7 +1552,7 @@
         '<th>' + esc(t("Where Used in Kitchen & Subpanel", "Dónde va en Cocina y Subtablero", "Применение")) + '</th>' +
       '</tr></thead><tbody>' +
         '<tr><td><strong>4-11/16" × 2-1/8" Deep Metal Attic J-Boxes</strong></td><td>3 (+4 Unit = 7)</td><td>' + esc(t("JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT (+ JB-BATH #13, JB-LAUNDRY #14, JB-COMMON #10, JB-SMOKE-LT #12 14/3 Smoke/CO; 1-1/2\" below roof)", "JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT (+ JB-BATH #13, JB-LAUNDRY #14, JB-COMMON #10, JB-SMOKE-LT #12 Humo/CO 14/3; 1-1/2\" bajo techo)", "JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT (+ JB-BATH, JB-LAUNDRY, JB-COMMON, JB-SMOKE-LT #12)")) + '</td></tr>' +
-        '<tr><td><strong>Ordinary 1×2 × 8 ft Wood Furring Lumber — Attic Cable Guard Strips</strong></td><td>8 strips</td><td>' + esc(t("Screw into ceiling joists alongside exposed attic cables near hatch & walkway (at least cable height for physical protection; 0 roof screws)", "Fijar sobre vigas junto a cables expuestos en ático cerca de escotilla y pasarela (altura igual o mayor al cable; 0 tornillos al techo)", "Крепить к балкам вдоль открытых кабелей чердака у люка и настила (не ниже кабеля; без саморезов в кровлю)")) + '</td></tr>' +
+        '<tr><td><strong>Untreated 1×2 × 8 ft Wood Furring Strips (Lowe\'s #4511) — Attic Cable Guards</strong></td><td>' + esc(t("Measure runs", "Medir tramos", "По замеру")) + '</td><td>' + esc(t("Screw into ceiling joists alongside exposed attic cables near hatch & walkway (at least cable height for physical protection; 0 roof screws)", "Fijar sobre vigas junto a cables expuestos en ático cerca de escotilla y pasarela (altura igual o mayor al cable; 0 tornillos al techo)", "Крепить к балкам вдоль открытых кабелей чердака у люка и настила (не ниже кабеля; без саморезов в кровлю)")) + '</td></tr>' +
         '<tr><td><strong>Eaton BRN120AFCS (20A AFCI-Only)</strong></td><td>4 Kit (+1 Unit)</td><td>' + esc(t("Dining Subpanel #1 East, #2 South, #3 West counters + #5 Dishwasher (+ #10 Common)", "Subtablero Comedor #1 Este, #2 Sur, #3 Oeste + #5 Lavavajillas (+ #10 Común)", "Щит столовой #1, #2, #3 столешницы + #5 ПММ (+ #10)")) + '</td></tr>' +
         '<tr><td><strong>Eaton BRN120A1CS (20A Dual-Function)</strong></td><td>1 Kit (+1 Unit)</td><td>' + esc(t("Dining Subpanel #4 Haier Fridge (+ #14 Laundry; accessible reset at panel)", "Subtablero Comedor #4 Refri Haier (+ #14 Lavandería; reinicio en tablero)", "Щит столовой #4 Холодильник Haier (+ #14 Прачечная)")) + '</td></tr>' +
         '<tr><td><strong>Eaton BRN115AFCS (15A AFCI) + 1× BRLWCS</strong></td><td>3 Kit (+1 #12)</td><td>' + esc(t("Subpanel #6 Disposal, #8 Zephyr Hood (w/ BRLWCS lock), #9 Lights (+ #12 Smoke/CO via JB-SMOKE-LT)", "Subtablero #6 Triturador, #8 Campana (con seguro BRLWCS), #9 Luces (+ #12 Humo/CO)", "Щит #6 Измельчитель, #8 Вытяжка (BRLWCS), #9 Свет (+ #12 Дым/CO)")) + '</td></tr>' +

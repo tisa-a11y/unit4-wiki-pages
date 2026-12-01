@@ -220,8 +220,8 @@
           },
           {
             key: t("1×2 Attic Guard Strips", "Listones 1×2 en Ático", "Бруски 1×2 на чердаке"),
-            val: t("Ordinary 1×2 furring lumber alongside attic cables (at least cable height, zero roof screws)", "Listones 1×2 junto a cables en ático (altura igual o mayor al cable, cero tornillos al techo)", "Рейки 1×2 вдоль кабелей чердака (не ниже кабеля, без саморезов в кровлю)"),
-            tag: "8× 8 ft"
+            val: t("Untreated 1×2 furring lumber alongside attic cables (at least cable height, zero roof screws)", "Listones 1×2 sin tratar junto a cables en ático (altura igual o mayor al cable, cero tornillos al techo)", "Рейки 1×2 вдоль кабелей чердака (не ниже кабеля, без саморезов в кровлю)"),
+            tag: "1×2 wood"
           }
         ],
         actions: [
