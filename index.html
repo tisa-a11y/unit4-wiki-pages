@@ -3719,6 +3719,20 @@ function u4GalExtractKey(raw){
   const base = s.split("?")[0].split("#")[0].split("/").pop() || "";
   return base.toLowerCase();
 }
+function u4GalNormStem(raw){
+  const k = u4GalExtractKey(raw);
+  if (!k) return "";
+  return k
+    .replace(/\.(?:jpe?g|png|webp|svg|gif|heic)$/i, "")
+    .replace(/^\d{8}_[a-z0-9]+_[0-9a-f]{6,12}_/i, "");
+}
+function u4GalStemsMatch(a, b){
+  if (!a || !b) return false;
+  if (a === b) return a.length >= 10;
+  const shorter = a.length <= b.length ? a : b;
+  const longer = a.length <= b.length ? b : a;
+  return shorter.length >= 16 && longer.indexOf(shorter) !== -1;
+}
 function u4GalFormatDate(ts){
   if (!ts) return "";
   try {
@@ -3812,9 +3826,44 @@ function getRoomGalleryState(roomKey){
 function getRoomGalleryMergedItems(roomKey, kind){
   const st = getStaticRoomGalleryItems(roomKey);
   const live = getRoomGalleryState(roomKey);
-  const staticList = kind === "renders" ? st.renders : st.references;
-  const liveList = kind === "renders" ? live.renders : live.references;
-  return (liveList || []).concat(staticList || []);
+  const staticList = (kind === "renders" ? st.renders : st.references) || [];
+  const liveList = (kind === "renders" ? live.renders : live.references) || [];
+  const staticKeys = new Set();
+  const staticStems = [];
+  const addStaticRef = (u) => {
+    const k = u4GalExtractKey(u);
+    if (k) staticKeys.add(k);
+    const stem = u4GalNormStem(u);
+    if (stem && staticStems.indexOf(stem) === -1) staticStems.push(stem);
+  };
+  staticList.forEach(it => {
+    addStaticRef(it.thumbUrl);
+    addStaticRef(it.fullUrl);
+    addStaticRef(it.href);
+  });
+  if (kind !== "renders") {
+    const v0 = UNIFIED_VISUALS[roomKey];
+    const leadI = leadPictureIndex(roomKey);
+    if (v0 && Array.isArray(v0.items) && leadI >= 0 && v0.items[leadI]) {
+      const lead = v0.items[leadI];
+      [lead.img, lead.imgEs, lead.imgRu, lead.href, lead.hrefEs].forEach(addStaticRef);
+    }
+  }
+  const seenLiveUid = new Set();
+  const dedupedLive = liveList.filter(it => {
+    if (!it) return false;
+    if (it.uid && seenLiveUid.has(it.uid)) return false;
+    if (it.uid) seenLiveUid.add(it.uid);
+    const urls = [it.thumbUrl, it.fullUrl, it.href].filter(Boolean);
+    for (let i = 0; i < urls.length; i++) {
+      const k = u4GalExtractKey(urls[i]);
+      if (k && staticKeys.has(k)) return false;
+      const stem = u4GalNormStem(urls[i]);
+      if (stem && staticStems.some(s => u4GalStemsMatch(stem, s))) return false;
+    }
+    return true;
+  });
+  return dedupedLive.concat(staticList);
 }
 function getActiveGalleryAuthor(draft){
   if (draft && draft.author) return draft.author;
