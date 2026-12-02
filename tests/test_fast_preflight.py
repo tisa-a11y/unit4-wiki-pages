@@ -30,6 +30,8 @@ class FastPreflightGuardTests(unittest.TestCase):
     def test_broken_markdown_brief_link_detected(self):
         bad_md = "- **General:** Review of [builder brief](https://drive.google.com/fi\n"
         self.assertEqual(len(fp.check_markdown_brief_links(bad_md)), 1)
+        cutoff_md = "- **General:** **Briefs reviewed; release not verified.** This is a review of the\n"
+        self.assertEqual(len(fp.check_markdown_brief_links(cutoff_md)), 1)
         good_md = "- **General:** Review of [builder brief](https://drive.google.com/file/d/abc/view)\n"
         self.assertEqual(fp.check_markdown_brief_links(good_md), [])
 

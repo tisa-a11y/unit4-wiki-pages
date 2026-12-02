@@ -5025,9 +5025,9 @@
     "where_to_start_es": "Iniciar en fase previa (oficio asignado): instalar ventana esmerilada + chambrana pino 1x6 (cero azulejo ahí), tender 7 bajadas #13 12/2 (incl. T1 pre-azulejo) y aprobar foto de impermeabilizante seco ANTES del fase de azulejo condicional."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-01 14:48 PT",
-    "status_now_sha256": "fc6e4b3977eb",
-    "status_now_sha256_12": "fc6e4b3977eb",
+    "status_now_watermark": "2026-12-01 18:39 PT",
+    "status_now_sha256": "bb4b47d637b3",
+    "status_now_sha256_12": "bb4b47d637b3",
     "this_week_crew_owner": "Window & casing waterproofing -> Circuit #13 12/2 rough-in -> Floor grout & 3x6 wall tile -> 43-in 3-bay wainscot",
     "installed_on_site": [
       "Demolition and new plumbing rough-in recorded complete",
@@ -5039,8 +5039,8 @@
       "Tub and valve leak-tested with no leaks reported by Tisa and John",
       "Finish the bathroom window sill and casing framing before adjacent board (completed in field debrief)",
       "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door**",
-      "**Reconciled Bathroom Tile & Bullnose Takeoff (2026-11-29, [#plan:bathroom-tile](https://tisa-a11y.github.io/unit4-wiki-pages/#plan:bathroom-tile)):** 54.4 sq ft net / 62.5",
-      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear `Bathroom: ... / Baño: ...` titles, nested `@verification-photo` subtasks added across active",
+      "**Reconciled Bathroom Tile & Bullnose Takeoff (`2026-11-29`, `#plan:bathroom-tile`):** `54.4 sq ft` net / `62.5 sq ft` gross (`+15%`), `500 pcs` = `5 boxes` American Olean Ice…",
+      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
       "Towel-bar blocking reported installed in bathroom (prior check live debrief with John)"
     ],
     "verified_installed": [
@@ -5053,22 +5053,22 @@
       "Tub and valve leak-tested with no leaks reported by Tisa and John",
       "Finish the bathroom window sill and casing framing before adjacent board (completed in field debrief)",
       "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door**",
-      "**Reconciled Bathroom Tile & Bullnose Takeoff (2026-11-29, [#plan:bathroom-tile](https://tisa-a11y.github.io/unit4-wiki-pages/#plan:bathroom-tile)):** 54.4 sq ft net / 62.5",
-      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear `Bathroom: ... / Baño: ...` titles, nested `@verification-photo` subtasks added across active",
+      "**Reconciled Bathroom Tile & Bullnose Takeoff (`2026-11-29`, `#plan:bathroom-tile`):** `54.4 sq ft` net / `62.5 sq ft` gross (`+15%`), `500 pcs` = `5 boxes` American Olean Ice…",
+      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
       "Towel-bar blocking reported installed in bathroom (prior check live debrief with John)"
     ],
     "active_holds": [
-      "**Pre-Cut Field Gate (`@verification-photo`):** Hold cutting the `18` wainscot sticks until `3` tape checks are verified: (1) East dry span after `J-01` `10\"` toilet furring & `35\"` shower bullnose",
+      "**Pre-Cut Field Gate (`@verification-photo`):** Hold cutting the `18` wainscot sticks until `3` tape checks are verified: (1) East dry span after `J-01` `10\"` toilet furring & `35\"` shower bullnose…",
       "**Door Configuration:** Permanently **RETIRE** the bathroom pocket door plan (no longer deferred/on hold). Implement a **standard hinged door that swings outward into the hallway**.",
       "**Slab & Framing:** Retain the **`28\" × 1-3/8\"` slab**. Hinges on **West jamb**, knob/latch on **East jamb** (adjacent to the `32-5/8\"` East-pier `BSW` 2-gang switch box; Locked by Tisa 2026-11-30).",
-      "**Drywall Staging Window — tile phase (`8:30 a.m.–12:30 p.m. PT` controlling notice, inside-home handoff):** Lowe's night-before notice moves all `43` `1/2\"` drywall sheets",
-      "**✅ Door — Pocket Door PERMANENTLY RETIRED (`6hvRcQ4pXWvFq8r7`, Tisa locked 2026-11-24 22:24 PT):** The bathroom pocket door plan is permanently **RETIRED** (no longer deferred/on hold). Implement a"
+      "**Drywall Delivery Status & Reopened Hardware/Backing Photo Gate (tile phase):** **Lowe's reports delivered (prior check); onsite count, condition, and dry staging not yet confirmed** for all `43` `1/2\"`…",
+      "**✅ Door — Pocket Door PERMANENTLY RETIRED (`6hvRcQ4pXWvFq8r7`, Tisa locked 2026-11-24 22:24 PT):** The bathroom pocket door plan is permanently **RETIRED** (no longer deferred/on hold)."
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "bathroom/SPEC.md",
-    "spec_sha256_12": "e834ace37c5b"
+    "spec_sha256_12": "b91bcc168598"
   },
   "planned_wire_routes": [
     {
@@ -5971,9 +5971,9 @@
     }
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-01 14:48 PT",
-    "status_now_sha256": "fc6e4b3977eb",
-    "status_now_sha256_12": "fc6e4b3977eb",
+    "status_now_watermark": "2026-12-01 18:39 PT",
+    "status_now_sha256": "bb4b47d637b3",
+    "status_now_sha256_12": "bb4b47d637b3",
     "this_week_crew_owner": "Window & casing waterproofing -> Circuit #13 12/2 rough-in -> Floor grout & 3x6 wall tile -> 43-in 3-bay wainscot",
     "installed_on_site": [
       "Demolition and new plumbing rough-in recorded complete",
@@ -5985,8 +5985,8 @@
       "Tub and valve leak-tested with no leaks reported by Tisa and John",
       "Finish the bathroom window sill and casing framing before adjacent board (completed in field debrief)",
       "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door**",
-      "**Reconciled Bathroom Tile & Bullnose Takeoff (2026-11-29, [#plan:bathroom-tile](https://tisa-a11y.github.io/unit4-wiki-pages/#plan:bathroom-tile)):** 54.4 sq ft net / 62.5",
-      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear `Bathroom: ... / Baño: ...` titles, nested `@verification-photo` subtasks added across active",
+      "**Reconciled Bathroom Tile & Bullnose Takeoff (`2026-11-29`, `#plan:bathroom-tile`):** `54.4 sq ft` net / `62.5 sq ft` gross (`+15%`), `500 pcs` = `5 boxes` American Olean Ice…",
+      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
       "Towel-bar blocking reported installed in bathroom (prior check live debrief with John)"
     ],
     "verified_installed": [
@@ -5999,22 +5999,22 @@
       "Tub and valve leak-tested with no leaks reported by Tisa and John",
       "Finish the bathroom window sill and casing framing before adjacent board (completed in field debrief)",
       "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door**",
-      "**Reconciled Bathroom Tile & Bullnose Takeoff (2026-11-29, [#plan:bathroom-tile](https://tisa-a11y.github.io/unit4-wiki-pages/#plan:bathroom-tile)):** 54.4 sq ft net / 62.5",
-      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear `Bathroom: ... / Baño: ...` titles, nested `@verification-photo` subtasks added across active",
+      "**Reconciled Bathroom Tile & Bullnose Takeoff (`2026-11-29`, `#plan:bathroom-tile`):** `54.4 sq ft` net / `62.5 sq ft` gross (`+15%`), `500 pcs` = `5 boxes` American Olean Ice…",
+      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
       "Towel-bar blocking reported installed in bathroom (prior check live debrief with John)"
     ],
     "active_holds": [
-      "**Pre-Cut Field Gate (`@verification-photo`):** Hold cutting the `18` wainscot sticks until `3` tape checks are verified: (1) East dry span after `J-01` `10\"` toilet furring & `35\"` shower bullnose",
+      "**Pre-Cut Field Gate (`@verification-photo`):** Hold cutting the `18` wainscot sticks until `3` tape checks are verified: (1) East dry span after `J-01` `10\"` toilet furring & `35\"` shower bullnose…",
       "**Door Configuration:** Permanently **RETIRE** the bathroom pocket door plan (no longer deferred/on hold). Implement a **standard hinged door that swings outward into the hallway**.",
       "**Slab & Framing:** Retain the **`28\" × 1-3/8\"` slab**. Hinges on **West jamb**, knob/latch on **East jamb** (adjacent to the `32-5/8\"` East-pier `BSW` 2-gang switch box; Locked by Tisa 2026-11-30).",
-      "**Drywall Staging Window — tile phase (`8:30 a.m.–12:30 p.m. PT` controlling notice, inside-home handoff):** Lowe's night-before notice moves all `43` `1/2\"` drywall sheets",
-      "**✅ Door — Pocket Door PERMANENTLY RETIRED (`6hvRcQ4pXWvFq8r7`, Tisa locked 2026-11-24 22:24 PT):** The bathroom pocket door plan is permanently **RETIRED** (no longer deferred/on hold). Implement a"
+      "**Drywall Delivery Status & Reopened Hardware/Backing Photo Gate (tile phase):** **Lowe's reports delivered (prior check); onsite count, condition, and dry staging not yet confirmed** for all `43` `1/2\"`…",
+      "**✅ Door — Pocket Door PERMANENTLY RETIRED (`6hvRcQ4pXWvFq8r7`, Tisa locked 2026-11-24 22:24 PT):** The bathroom pocket door plan is permanently **RETIRED** (no longer deferred/on hold)."
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "bathroom/SPEC.md",
-    "spec_sha256_12": "e834ace37c5b"
+    "spec_sha256_12": "b91bcc168598"
   },
   "tile_installer_status": "UNASSIGNED_TBD"
 }

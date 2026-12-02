@@ -5721,56 +5721,56 @@
     "where_to_start_es": "Iniciar en Cocina mirando al Este (Esquina SE = 0 pulg.): marcar con cinta roja la zona sin tornillos 13–27.5 N x 53–121.5 pulg. AFF detrás del Subtablero Comedor y lanzar láser a 44-3/4 pulg."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-01 14:48 PT",
-    "status_now_sha256": "fc6e4b3977eb",
-    "status_now_sha256_12": "fc6e4b3977eb",
+    "status_now_watermark": "2026-12-01 18:39 PT",
+    "status_now_sha256": "bb4b47d637b3",
+    "status_now_sha256_12": "bb4b47d637b3",
     "this_week_crew_owner": "20-space Dining Subpanel rough-in (side-entry feeder gated on HVAC walkthrough)",
     "installed_on_site": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
       "Panel bought and reported on site by Tisa",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…"
     ],
     "verified_installed": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
       "Panel bought and reported on site by Tisa",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…"
     ],
     "active_holds": [
-      "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded"
+      "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved."
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
-    "spec_sha256_12": "4053ca95e6bc"
+    "spec_sha256_12": "add4fd497129"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-01 14:48 PT",
-    "status_now_sha256": "fc6e4b3977eb",
-    "status_now_sha256_12": "fc6e4b3977eb",
+    "status_now_watermark": "2026-12-01 18:39 PT",
+    "status_now_sha256": "bb4b47d637b3",
+    "status_now_sha256_12": "bb4b47d637b3",
     "this_week_crew_owner": "20-space Dining Subpanel rough-in (side-entry feeder gated on HVAC walkthrough)",
     "installed_on_site": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
       "Panel bought and reported on site by Tisa",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…"
     ],
     "verified_installed": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
       "Panel bought and reported on site by Tisa",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)** on the"
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…"
     ],
     "active_holds": [
-      "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded"
+      "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved."
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
-    "spec_sha256_12": "4053ca95e6bc"
+    "spec_sha256_12": "add4fd497129"
   },
   "active_holds": [
     "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded ove"

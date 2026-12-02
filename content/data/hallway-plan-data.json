@@ -596,14 +596,14 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-01 14:48 PT",
-    "status_now_sha256": "fc6e4b3977eb",
-    "status_now_sha256_12": "fc6e4b3977eb",
+    "status_now_watermark": "2026-12-01 18:39 PT",
+    "status_now_sha256": "bb4b47d637b3",
+    "status_now_sha256_12": "bb4b47d637b3",
     "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
     "installed_on_site": [],
     "verified_installed": [],
     "active_holds": [
-      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF`",
+      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF`…",
       "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
       "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection)."
     ],
@@ -858,14 +858,14 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-01 14:48 PT",
-    "status_now_sha256": "fc6e4b3977eb",
-    "status_now_sha256_12": "fc6e4b3977eb",
+    "status_now_watermark": "2026-12-01 18:39 PT",
+    "status_now_sha256": "bb4b47d637b3",
+    "status_now_sha256_12": "bb4b47d637b3",
     "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
     "installed_on_site": [],
     "verified_installed": [],
     "active_holds": [
-      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF`",
+      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF`…",
       "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
       "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection)."
     ],

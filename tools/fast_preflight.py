@@ -17,6 +17,10 @@ AIRLOCK_SCRIPT = os.path.expanduser(
     "~/Agent-Skills/skills/renovation-inventory-and-accounting/scripts/renovation_accounting.py"
 )
 BROKEN_MD_LINK_RE = re.compile(r"\[[^\]]+\]\(https?://[^)\s]*$", re.MULTILINE)
+DANGLING_BRIEF_TAIL_RE = re.compile(
+    r"^\s*-\s+\*\*[^*]+\*\*\s+.*\s+\b(?:the|a|an|of|to|for|with|and|or|in|on|at|by|from|is|are|that|which)\s*$",
+    re.IGNORECASE | re.MULTILINE,
+)
 
 EDITABLE_PLAN_PAIRS = [
     ("plans/bathroom-electrical", "bathroom/bathroom-plan-data.json", True),
@@ -33,7 +37,9 @@ EDITABLE_PLAN_PAIRS = [
 
 
 def check_markdown_brief_links(md_text: str) -> list[str]:
-    return [m.group(0) for m in BROKEN_MD_LINK_RE.finditer(md_text)]
+    issues = [m.group(0) for m in BROKEN_MD_LINK_RE.finditer(md_text)]
+    issues.extend(m.group(0).strip() for m in DANGLING_BRIEF_TAIL_RE.finditer(md_text))
+    return issues
 
 
 def main() -> int:

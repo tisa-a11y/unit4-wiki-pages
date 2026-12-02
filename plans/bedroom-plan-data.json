@@ -582,9 +582,9 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-01 14:48 PT",
-    "status_now_sha256": "fc6e4b3977eb",
-    "status_now_sha256_12": "fc6e4b3977eb",
+    "status_now_watermark": "2026-12-01 18:39 PT",
+    "status_now_sha256": "bb4b47d637b3",
+    "status_now_sha256_12": "bb4b47d637b3",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming"
@@ -593,7 +593,7 @@
       "South-wall design direction chosen; use the current Wall C naming"
     ],
     "active_holds": [
-      "**prior check Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains"
+      "**prior check Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting)."
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
@@ -846,9 +846,9 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-01 14:48 PT",
-    "status_now_sha256": "fc6e4b3977eb",
-    "status_now_sha256_12": "fc6e4b3977eb",
+    "status_now_watermark": "2026-12-01 18:39 PT",
+    "status_now_sha256": "bb4b47d637b3",
+    "status_now_sha256_12": "bb4b47d637b3",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming"
@@ -857,7 +857,7 @@
       "South-wall design direction chosen; use the current Wall C naming"
     ],
     "active_holds": [
-      "**prior check Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains"
+      "**prior check Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting)."
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
