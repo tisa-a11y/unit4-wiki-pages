@@ -65,7 +65,26 @@ def check_printable_playbooks() -> None:
         sys.exit(1)
 
 
+def is_pure_delete_push(stdin_text: str) -> bool:
+    """Return True ONLY when git pre-push stdin has >=1 ref line and every line deletes a remote ref (`local_sha == '0'*40`)."""
+    lines = [ln.strip() for ln in (stdin_text or "").splitlines() if ln.strip()]
+    if not lines:
+        return False
+    zero_sha = "0" * 40
+    for ln in lines:
+        parts = ln.split()
+        if len(parts) != 4 or parts[1] != zero_sha:
+            return False
+    return True
+
+
 def main() -> int:
+    if not sys.stdin.isatty():
+        stdin_payload = sys.stdin.read()
+        if is_pure_delete_push(stdin_payload):
+            print("[pre-push] Remote ref deletion only (local_sha=0000...); skipping 9-gate content suite.", flush=True)
+            return 0
+
     run_step("1/8 Deterministic index.html build parity", [sys.executable, "tools/build.py", "--check"])
 
     node_bin = "/opt/homebrew/bin/node" if os.path.exists("/opt/homebrew/bin/node") else "node"

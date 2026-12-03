@@ -263,3 +263,15 @@ To prevent Frontend (`unit4-wiki-pages`) and Backend (`:8791` & `:8444`) from dr
 
 10. **Strictly `1 Room + 1 Focused Job` — Zero Bulk `"Master Plans"` (Locked 2026-11-29 23:11 PT):**
    - Never lump multiple rooms or unrelated trades into one sprawling `"Master Plan"` guide, JSON seed, or multi-trade PDF packet. Every interactive plan, seed, and 2-page PDF must cover **1 Room + 1 Focused Job** so John or a crew member in one room never has to scroll past other rooms or trades.
+
+11. **Fail-Fast Post-Deploy Live & Completion Verification — Zero Skip Masking (`2026-12-02` `unit4-xbp` / `unit4-bjp` Lesson):**
+   - Always run post-deploy verification scripts under `set -euo pipefail` so any failed stage immediately prevents aggregate success or bead closure; never let a subsequent offline/skip-heavy command overwrite a failed live check.
+   - Pass required live-test flags (`UNIT4_LIVE_HEALTH=1 UNIT4_SMB_CHECK=1`) and `--require-zero-skips` directly into `verify_completion_receipt.py` and verify `0` skipped scopes (`Ran 18 tests ... OK`, `tests_skipped == 0`, never `OK (skipped=8)`) before closing a release bead:
+     ```bash
+     set -euo pipefail
+     UNIT4_LIVE_HEALTH=1 UNIT4_SMB_CHECK=1 python3 -m unittest tests/test_unit4_feature_health.py -v
+     UNIT4_LIVE_HEALTH=1 UNIT4_SMB_CHECK=1 python3 ~/Agent-Skills/skills/verification-before-completion/scripts/verify_completion_receipt.py \
+       tests/test_unit4_feature_health.py <bead_id> --beads-dir ~/Code/unit4-beads --unittest --require-zero-skips \
+       --artifact-class visual_svg_ui_or_pdf --author-family <family> \
+       --governing-spec "<Unit4>/<room>/SPEC.md" --rendered-visual <png_or_pdf> --review-file "<04 Reviews/..._PASS.md>"
+     ```

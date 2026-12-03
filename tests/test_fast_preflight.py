@@ -229,6 +229,34 @@ console.log(JSON.stringify({{
         for pos_key in ("changed", "has68WidthSvg", "hasLeft24Rect", "hasRight12Rect", "hasLeft24Label", "hasRight12Label", "hasNoStale18Label", "has120CeilAnd39Center", "hasShiftedCenterline", "hasUpperBlock1145To120", "has40CounterAnd30Clear", "hasDynamic70HoodCrewMark", "hasStep2Center39And114", "hasStep3Center39And120", "hasStep4Edges24And54", "hasStep5AreaAnd40Ctr", "has70Hood", "run36Keeps30HoodParity", "hood36UpdatesAllGeometryAndLabels", "frac16CleanNoUndefined"):
             self.assertTrue(res[pos_key], f"{pos_key} should be True: {res}")
 
+    def test_pre_push_gate_is_pure_delete_push(self):
+        import pre_push_gate as ppg
+        zero = "0" * 40
+        sha_a = "32a8242d8dbfce607867ba1c735f5176e0c2a04c"
+        sha_b = "a878e61e2629ef9be9e857a0983b1c0e88865f44"
+        # Empty stdin (manual CLI run `python3 tools/pre_push_gate.py`) MUST run all gates (False)
+        self.assertFalse(ppg.is_pure_delete_push(""))
+        self.assertFalse(ppg.is_pure_delete_push("   \n  "))
+        # Normal push MUST run all gates (False)
+        self.assertFalse(ppg.is_pure_delete_push(f"refs/heads/main {sha_a} refs/heads/main {sha_b}\n"))
+        # Mixed push + delete MUST run all gates (False)
+        self.assertFalse(
+            ppg.is_pure_delete_push(
+                f"(delete) {zero} refs/heads/old-branch {sha_b}\n"
+                f"refs/heads/main {sha_a} refs/heads/main {sha_b}\n"
+            )
+        )
+        # Malformed line MUST fail closed and run all gates (False)
+        self.assertFalse(ppg.is_pure_delete_push("unexpected-line-without-four-columns\n"))
+        # Pure remote ref deletion(s) (local_sha == 40 zeros) skips redundant 90s suite (True)
+        self.assertTrue(ppg.is_pure_delete_push(f"(delete) {zero} refs/heads/xbp-temp {sha_b}\n"))
+        self.assertTrue(
+            ppg.is_pure_delete_push(
+                f"(delete) {zero} refs/heads/xbp-temp-1 {sha_a}\n"
+                f"(delete) {zero} refs/heads/xbp-temp-2 {sha_b}\n"
+            )
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
