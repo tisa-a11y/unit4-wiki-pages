@@ -57,7 +57,9 @@ function makeEl(id) {{
     getBoundingClientRect(){{ return {{ width: 380, height: 310 }}; }}
   }};
 }}
+// blueprint-sheet-shell starts hidden in default 5-step guide mode
 ['u4hTopbar','u4gToolBar','u4gHoldStrip','u4gBody','u4gToast','dragGhost','u4-5step-app','blueprint-sheet-shell','exportPdfBtn','hoodRange','ks4HoodDragHandle','ks4Svg','ks4SvgWrap','ks4-svg','ks4-sketch-canvas'].forEach(id => els[id] = makeEl(id));
+els['blueprint-sheet-shell'].hidden = true;
 let capturedInit = null;
 global.window = {{
   location: {{ search: '?standalone=1&lang=en', hash: '', pathname: '/plans/kitchen-west-ks4/index.html', href: 'http://localhost/plans/kitchen-west-ks4/index.html' }},
@@ -86,6 +88,8 @@ const nullRes = capturedInit.onRefresh(null);
 const metaOnlyRes = capturedInit.onRefresh({{ ok: true, meta: {{ baseRev: 'rev-meta-only' }}, data: {{ base_rev: 'rev-meta-only' }} }});
 const emptyDimsRes = capturedInit.onRefresh({{ data: {{ dimensions: {{}} }} }});
 const unknownDimRes = capturedInit.onRefresh({{ data: {{ dimensions: {{ unknown_foo_in: {{ value: 42 }} }} }} }});
+const bpOnlyHiddenRes = capturedInit.onRefresh({{ data: {{ dimensions: {{ left_chase_width_in: {{ value: 8 }} }} }} }});
+const overwideRunRes = capturedInit.onRefresh({{ data: {{ dimensions: {{ left_base_cab_in: {{ value: 30 }}, range_opening_in: {{ value: 30 }}, right_base_cab_in: {{ value: 30 }} }} }} }});
 const renEmptyDims = window.U4PLAN.applyLiveData({{ dimensions: {{}} }});
 const renUnknownDim = window.U4PLAN.applyLiveData({{ dimensions: {{ unknown_foo_in: {{ value: 42 }} }} }});
 const renInvalidDim = window.U4PLAN.applyLiveData({{ dimensions: {{ floor_buildup_t_in: {{ value: null }}, wall_width_in: {{ value: '' }} }} }});
@@ -100,6 +104,7 @@ const okRes = capturedInit.onRefresh({{
     dimensions: {{
       wall_width_in: {{ value: 68.0, measure_boundary: 'wall_to_wall' }},
       ceiling_height_in: {{ value: 120.0, measure_boundary: 'aff' }},
+      counter_height_in: {{ value: 40.0, measure_boundary: 'aff' }},
       hood_bottom_aff_in: {{ value: 70.0, measure_boundary: 'aff' }},
       floor_buildup_t_in: {{ value: 0.5, measure_boundary: 'subfloor' }},
       left_base_cab_in: {{ value: 24.0, measure_boundary: 'wall_to_wall' }},
@@ -118,7 +123,7 @@ const afterNullState = window.U4GUIDE.getState();
 const renState = window.U4PLAN.getState();
 
 console.log(JSON.stringify({{
-  emptyRes, nullRes, metaOnlyRes, emptyDimsRes, unknownDimRes,
+  emptyRes, nullRes, metaOnlyRes, emptyDimsRes, unknownDimRes, bpOnlyHiddenRes, overwideRunRes,
   renEmptyDims, renUnknownDim, renInvalidDim,
   okRes, nullFloorRes,
   preservedFloorT: afterNullState.floorT,
@@ -132,20 +137,23 @@ console.log(JSON.stringify({{
   hasLeft24Label: afterHtml.includes('>24"<'),
   hasRight12Label: afterHtml.includes('>12"<'),
   hasNoStale18Label: !afterHtml.includes('>18"<'),
-  has120Ceil: afterHtml.includes('CEILING 120" (120-1/2" subfloor)'),
+  has120CeilAnd39Center: afterHtml.includes('CEILING 120" (120-1/2" subfloor) · CENTER = 39" FROM SOUTH'),
+  hasShiftedCenterline: afterHtml.includes('<line x1="200.8" y1='),
+  hasUpperBlock1145To120: afterHtml.includes('114-1/2"–120" · 1 bay'),
+  has40CounterAnd30Clear: afterHtml.includes('40" counter') && afterHtml.includes('30" clear'),
   has70Hood: afterHtml.includes('>70"<')
 }}));
 """
         proc = _sp.run([node_bin, "-"], input=harness, capture_output=True, text=True, check=True)
         res = _json.loads(proc.stdout.strip().splitlines()[-1])
-        for rej_key in ("emptyRes", "nullRes", "metaOnlyRes", "emptyDimsRes", "unknownDimRes", "renEmptyDims", "renUnknownDim", "renInvalidDim", "nullFloorRes"):
+        for rej_key in ("emptyRes", "nullRes", "metaOnlyRes", "emptyDimsRes", "unknownDimRes", "bpOnlyHiddenRes", "overwideRunRes", "renEmptyDims", "renUnknownDim", "renInvalidDim", "nullFloorRes"):
             self.assertFalse(res[rej_key], f"{rej_key} should be False: {res}")
         self.assertTrue(res["okRes"], res)
         self.assertEqual(res["preservedFloorT"], 0.5, res)
         self.assertFalse(res["preservedUndecided"], res)
         self.assertEqual(res["renWallW"], 68.0, res)
         self.assertEqual(res["renFloorT"], 0.5, res)
-        for pos_key in ("changed", "has68WidthSvg", "hasLeft24Rect", "hasRight12Rect", "hasLeft24Label", "hasRight12Label", "hasNoStale18Label", "has120Ceil", "has70Hood"):
+        for pos_key in ("changed", "has68WidthSvg", "hasLeft24Rect", "hasRight12Rect", "hasLeft24Label", "hasRight12Label", "hasNoStale18Label", "has120CeilAnd39Center", "hasShiftedCenterline", "hasUpperBlock1145To120", "has40CounterAnd30Clear", "has70Hood"):
             self.assertTrue(res[pos_key], f"{pos_key} should be True: {res}")
 
 

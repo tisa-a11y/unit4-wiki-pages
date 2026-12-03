@@ -157,6 +157,7 @@
     hoodAff: 68,
     wallWidthIn: 66.25,
     ceilingHeightIn: 121.5,
+    counterHeightIn: 36,
     leftCabIn: 18,
     rangeOpenIn: 30,
     rightCabIn: 18,
@@ -1476,7 +1477,7 @@
         [ctx.hasTile
           ? L(`Tile ${ctx.tw}"×${ctx.th}" (${ctx.grossSqft} sf + ${state.tileWastePct}% = ${ctx.orderSqft} sf)`, `Azulejo ${ctx.tw}"×${ctx.th}" (${ctx.grossSqft} ft² + ${state.tileWastePct}% = ${ctx.orderSqft} ft²)`, `Плитка ${ctx.tw}"×${ctx.th}" (${ctx.grossSqft} кв.фут + ${state.tileWastePct}% = ${ctx.orderSqft} кв.фут)`)
           : L(`Tile TBD (${ctx.grossSqft} sf wall + ${state.tileWastePct}% = ${ctx.orderSqft} sf)`, `Azulejo por elegir (${ctx.grossSqft} ft² pared + ${state.tileWastePct}% = ${ctx.orderSqft} ft²)`, `Плитка не выбрана (${ctx.grossSqft} кв.фут стены + ${state.tileWastePct}% = ${ctx.orderSqft} кв.фут)`), tileRowQty],
-        [L("Zero-metal edge (Left edge only = 7.1 ft)", "Remate sin metal (solo orilla Izq. = 7.1 ft)", "Кромка без металла (только левый край = 7.1 фута)"), L(ctx.trimShortEn, ctx.trimShortEs, ctx.trimShortRu)],
+        [L(`Zero-metal edge (Left edge only = ${ctx.edgeFt || 7.1} ft)`, `Remate sin metal (solo orilla Izq. = ${ctx.edgeFt || 7.1} ft)`, `Кромка без металла (только левый край = ${ctx.edgeFt || 7.1} фута)`), L(ctx.trimShortEn, ctx.trimShortEs, ctx.trimShortRu)],
         [L("1/2\" HardieBacker 500 (3'×5' sheets)", "HardieBacker 500 1/2\" (hojas 3'×5')", "Цементная плита HardieBacker 500 1/2\" (листы 3'×5')"), `${ctx.hardieSheets} ${L("sheets", "hojas", "листа")}`],
         [L("Transition to purchased 1/2\" drywall (0.42\" vs 0.50\")", "Unión con tablaroca de 1/2\" comprada (0.42\" vs 0.50\")", "Стык с закупленным ГКЛ 1/2\" (0.42\" и 0.50\", без подкладок)"), L("~1/16\" skim/feather", "Emparejar ~1/16\"", "Шпаклёвка ~1/16\"")],
         [L("Modified thinset (2 bags) + grout + color-matched silicone", "Pegazulejo modificado + boquilla + silicón al color", "Эластичный клей (2 мешка) + затирка + силикон в цвет"), L("1 set", "1 juego", "1 компл.")],
@@ -1541,6 +1542,14 @@
     toolEl.hidden = !(active && active.kind === "pdf");
 
     const effT = effectiveFloorT();
+    const ceilInAll = Number(state.ceilingHeightIn) || 121.5;
+    const counterInAll = Number(state.counterHeightIn) || 36;
+    const wallWinAll = Number(state.wallWidthIn) || 66.25;
+    const leftInAll = Number(state.leftCabIn) || 18;
+    const rngInAll = Number(state.rangeOpenIn) || 30;
+    const rightInAll = Number(state.rightCabIn) || 18;
+    const clFromSouthIn = +(leftInAll + rngInAll / 2).toFixed(4);
+    const upBotAffAll = +(ceilInAll - 5.5).toFixed(2);
     const lineBAffNum = state.hoodAff + 9.5625; // Line A + 9-9/16" (Manual p. 4)
     const lineBAff = fmtFrac(lineBAffNum);
     const lineBSub = fmtFrac(lineBAffNum + effT);
@@ -1561,45 +1570,45 @@
       // STRICT 1:1 PROPORTIONAL TRUE SCALE (scaleX === scaleY === 2.15 px/in)
       const S = 2.15;
       const floorY = 285.2;
-      const ceilIn = Number(state.ceilingHeightIn) || 121.5;
-      const wallWinS1 = Number(state.wallWidthIn) || 66.25;
-      const leftIn = Number(state.leftCabIn) || 18;
-      const rngIn = Number(state.rangeOpenIn) || 30;
-      const rightIn = Number(state.rightCabIn) || 18;
+      const ceilIn = ceilInAll;
+      const counterIn = counterInAll;
+      const wallWinS1 = wallWinAll;
+      const leftIn = leftInAll;
+      const rngIn = rngInAll;
+      const rightIn = rightInAll;
       const ceilY = +(floorY - ceilIn * S).toFixed(1);
       const wallW = +(wallWinS1 * S).toFixed(1);
       const wallX0 = +(190 - wallW / 2).toFixed(1);
       const cabW = +(leftIn * S).toFixed(1);
-      const cabH = +(36 * S).toFixed(1);
+      const cabH = +(counterIn * S).toFixed(1);
       const rangeW = +(rngIn * S).toFixed(1);
       const rightCabW = +(rightIn * S).toFixed(1);
       const rangeX = +(wallX0 + cabW).toFixed(1);
       const rightCabX = +(rangeX + rangeW).toFixed(1);
-      const counterY = +(floorY - cabH).toFixed(1);      // 207.8
+      const clX = +(rangeX + rangeW / 2).toFixed(1);
+      const counterY = +(floorY - cabH).toFixed(1);
       const hoodBottomY = +(floorY - state.hoodAff * S).toFixed(1);
       const hoodTopY = +(hoodBottomY - 10.75 * S).toFixed(1);
-      const ductW = +(6 * S).toFixed(1);                 // 12.9
-      const shroudW = +(8.625 * S).toFixed(1);           // 18.5
+      const ductW = +(6 * S).toFixed(1);
+      const shroudW = +(8.625 * S).toFixed(1);
 
-      // COMPACT, REALISTIC STUD-BAY WOOD BLOCKING (strictly inside 30" hood width!)
-      // 1 stud bay centered on C/L = 14.5" wide = 31.2px (174.4..205.6) — FAR narrower than 64.5px hood!
-      const blkW = +(14.5 * S).toFixed(1);               // 31.2px (1 stud bay!)
-      const blkX = +(190 - blkW / 2).toFixed(1);         // 174.4
+      const blkW = +(14.5 * S).toFixed(1);
+      const blkX = +(clX - blkW / 2).toFixed(1);
       const lowBlkBotS1 = Math.max(70, Math.round((lineBAffNum - 4.5) * 4) / 4);
       const lowBlkTopS1 = lowBlkBotS1 + 9.25;
       const lowTopY = +(floorY - lowBlkTopS1 * S).toFixed(1);
       const lowBotY = +(floorY - lowBlkBotS1 * S).toFixed(1);
-      const upBotAffS1 = +(ceilIn - 5.5).toFixed(2);
+      const upBotAffS1 = upBotAffAll;
       const upBotY = +(floorY - upBotAffS1 * S).toFixed(1);
       const lineBY = +(floorY - lineBAffNum * S).toFixed(1);
-      const screwDx = +(4.922 * S).toFixed(1);           // half of 9-27/32" = 10.6px
+      const screwDx = +(4.922 * S).toFixed(1);
       const jboxY = +(floorY - boxHighAff * S).toFixed(1);
-      const jboxH = +(3 * S).toFixed(1);                 // 3" tall 1-gang box = 6.5px
-      const jboxW = +(2 * S).toFixed(1);                 // 2" wide 1-gang box = 4.3px
+      const jboxH = +(3 * S).toFixed(1);
+      const jboxW = +(2 * S).toFixed(1);
       const koDir = state.koSide === "south" ? -1 : 1;
-      const jboxX = +(190 + koDir * (2.25 * S) - jboxW / 2).toFixed(1);
+      const jboxX = +(clX + koDir * (2.25 * S) - jboxW / 2).toFixed(1);
 
-      const clearance = state.hoodAff - 36;
+      const clearance = +(state.hoodAff - counterIn).toFixed(2);
       const subfloorAff = fmtFrac(state.hoodAff + effT);
       const isPass = clearance >= 30 && clearance <= 36;
       const statusCls = clearance < 30 ? "fail" : (isPass ? "pass" : "fail");
@@ -1629,11 +1638,11 @@
               <rect x="${wallX0}" y="${ceilY}" width="${wallW}" height="${(floorY - ceilY).toFixed(1)}" fill="#FFFFFF" stroke="#C2CCD6" stroke-width="1"/>
               <!-- Subtle 16" OC studs behind wall -->
               ${[138.4, 172.8, 207.2, 241.6].map(sx => `<rect x="${sx}" y="${ceilY}" width="3.2" height="${(floorY - ceilY).toFixed(1)}" fill="#F1ECE4" stroke="#DDD3C5" stroke-width="0.6"/>`).join("")}
-              <!-- Centerline C/L = 33" -->
-              <line x1="190" y1="${ceilY}" x2="190" y2="${floorY}" stroke="#184E77" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.6"/>
+              <!-- Centerline C/L -->
+              <line x1="${clX}" y1="${ceilY}" x2="${clX}" y2="${floorY}" stroke="#184E77" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.6"/>
 
               <line x1="16" y1="${ceilY}" x2="364" y2="${ceilY}" stroke="#131A22" stroke-width="1.8"/>
-              <text x="20" y="16" font-size="7.6" font-family="monospace" fill="#485563">${L(`CEILING ${fmtFrac(ceilIn)}" (${fmtFrac(ceilIn + effT)}" subfloor) · CENTER = 33" FROM SOUTH`, `TECHO ${fmtFrac(ceilIn)}" (${fmtFrac(ceilIn + effT)}" subpiso) · CENTRO = 33" DEL SUR`, `ПОТОЛОК ${fmtFrac(ceilIn)}" (${fmtFrac(ceilIn + effT)}" черн.пол) · ОСЬ = 33" ОТ ЮГА`)}</text>
+              <text x="20" y="16" font-size="7.6" font-family="monospace" fill="#485563">${L(`CEILING ${fmtFrac(ceilIn)}" (${fmtFrac(ceilIn + effT)}" subfloor) · CENTER = ${fmtFrac(clFromSouthIn)}" FROM SOUTH`, `TECHO ${fmtFrac(ceilIn)}" (${fmtFrac(ceilIn + effT)}" subpiso) · CENTRO = ${fmtFrac(clFromSouthIn)}" DEL SUR`, `ПОТОЛОК ${fmtFrac(ceilIn)}" (${fmtFrac(ceilIn + effT)}" черн.пол) · ОСЬ = ${fmtFrac(clFromSouthIn)}" ОТ ЮГА`)}</text>
               <line x1="16" y1="${floorY}" x2="364" y2="${floorY}" stroke="#131A22" stroke-width="2.2"/>
               <text x="20" y="300" font-size="7.5" font-family="monospace" fill="#485563">${L(`← SOUTH 0"  |  ${fmtFrac(leftIn)}" BASE · ${fmtFrac(rngIn)}" RANGE · ${fmtFrac(rightIn)}" BASE (${fmtFrac(wallWinS1)}")  |  NORTH →`, `← SUR 0"  |  ${fmtFrac(leftIn)}" BASE · ${fmtFrac(rngIn)}" ESTUFA · ${fmtFrac(rightIn)}" BASE (${fmtFrac(wallWinS1)}")  |  NORTE →`, `← ЮГ 0"  |  ${fmtFrac(leftIn)}" ТУМБА · ${fmtFrac(rngIn)}" ПЛИТА · ${fmtFrac(rightIn)}" ТУМБА (${fmtFrac(wallWinS1)}")  |  СЕВЕР →`)}</text>
 
@@ -1641,7 +1650,7 @@
               <rect x="${blkX}" y="${ceilY}" width="${blkW}" height="${(upBotY - ceilY).toFixed(1)}" fill="url(#woodHatch)" stroke="#A15206" stroke-width="1.2"/>
               <line x1="114" y1="${((ceilY + upBotY) / 2).toFixed(1)}" x2="${blkX}" y2="${((ceilY + upBotY) / 2).toFixed(1)}" stroke="#A15206" stroke-width="0.9"/>
               <text x="110" y="${(ceilY + 12).toFixed(1)}" text-anchor="end" font-size="7.0" font-weight="700" fill="#A15206">${L("2×6 UPPER BLOCK", "BLOQUE 2×6 SUP.", "ЗАКЛАДНАЯ 2×6 ВЕРХ")}</text>
-              <text x="110" y="${(ceilY + 21).toFixed(1)}" text-anchor="end" font-size="6.5" font-family="monospace" fill="#78350F">${L('116"–121.5" · 1 bay', '116"–121.5" · 1 claro', '116"–121.5" · 1 пролёт')}</text>
+              <text x="110" y="${(ceilY + 21).toFixed(1)}" text-anchor="end" font-size="6.5" font-family="monospace" fill="#78350F">${L(`${fmtFrac(upBotAffS1)}"–${fmtFrac(ceilIn)}" · 1 bay`, `${fmtFrac(upBotAffS1)}"–${fmtFrac(ceilIn)}" · 1 claro`, `${fmtFrac(upBotAffS1)}"–${fmtFrac(ceilIn)}" · 1 пролёт`)}</text>
 
               <!-- COMPACT Lower 2x10 Wood Blocking -->
               <rect id="ks4LowerBlkRect" x="${blkX}" y="${lowTopY}" width="${blkW}" height="${(lowBotY - lowTopY).toFixed(1)}" fill="url(#woodHatch)" stroke="#A15206" stroke-width="1.2"/>
@@ -1649,29 +1658,29 @@
               <text id="ks4LowerBlkTxt1" x="110" y="${((lowTopY + lowBotY) / 2 - 1).toFixed(1)}" text-anchor="end" font-size="7.0" font-weight="700" fill="#A15206">${L("2×10 LOWER BLOCK", "BLOQUE 2×10 INF.", "ЗАКЛАДНАЯ 2×10 НИЗ")}</text>
               <text id="ks4LowerBlkTxt2" x="110" y="${((lowTopY + lowBotY) / 2 + 8).toFixed(1)}" text-anchor="end" font-size="6.5" font-family="monospace" fill="#78350F">${fmtFrac(lowBlkBotS1)}"–${fmtFrac(lowBlkTopS1)}" · ${L("1 bay", "1 claro", "1 пролёт")}</text>
 
-              <rect id="ks4ShroudRect" x="${(190 - shroudW / 2).toFixed(1)}" y="${ceilY}" width="${shroudW}" height="${Math.max(20, hoodTopY - ceilY).toFixed(1)}" fill="rgba(220,226,233,0.45)" stroke="#6E7D8C" stroke-dasharray="3 2"/>
-              <rect id="ks4DuctRect" x="${(190 - ductW / 2).toFixed(1)}" y="${ceilY}" width="${ductW}" height="${Math.max(20, hoodTopY - ceilY).toFixed(1)}" fill="#E6F0F8" stroke="#184E77" stroke-width="1.2"/>
-              <rect x="${(190 - shroudW / 2 + 1).toFixed(1)}" y="${(ceilY + 2).toFixed(1)}" width="${(shroudW - 2).toFixed(1)}" height="3" fill="#184E77"/>
+              <rect id="ks4ShroudRect" x="${(clX - shroudW / 2).toFixed(1)}" y="${ceilY}" width="${shroudW}" height="${Math.max(20, hoodTopY - ceilY).toFixed(1)}" fill="rgba(220,226,233,0.45)" stroke="#6E7D8C" stroke-dasharray="3 2"/>
+              <rect id="ks4DuctRect" x="${(clX - ductW / 2).toFixed(1)}" y="${ceilY}" width="${ductW}" height="${Math.max(20, hoodTopY - ceilY).toFixed(1)}" fill="#E6F0F8" stroke="#184E77" stroke-width="1.2"/>
+              <rect x="${(clX - shroudW / 2 + 1).toFixed(1)}" y="${(ceilY + 2).toFixed(1)}" width="${(shroudW - 2).toFixed(1)}" height="3" fill="#184E77"/>
 
               <rect id="ks4JboxRect" x="${jboxX}" y="${jboxY}" width="${jboxW}" height="${jboxH}" fill="#1B6B46" stroke="#FFFFFF" stroke-width="0.7"/>
               <line id="ks4JboxLine" x1="${(Number(jboxX) + Number(jboxW)).toFixed(1)}" y1="${(Number(jboxY) + Number(jboxH) / 2).toFixed(1)}" x2="268" y2="96" stroke="#1B6B46" stroke-width="0.9"/>
               <text x="272" y="94" font-size="7.0" font-weight="700" fill="#1B6B46">${L("1-GANG 15A BOX", "CAJA 1-GANG 15A", "КОРОБКА 1-GANG 15А")}</text>
               <text id="ks4JboxSub" x="272" y="103" font-size="6.5" font-family="monospace" fill="#1B6B46">${boxLowAff}"–${boxHighAff}" ${L("floor · hidden", "piso · oculta", "пол · скрыта")}</text>
 
-              <line x1="${(190 + shroudW / 2).toFixed(1)}" y1="62" x2="268" y2="62" stroke="#184E77" stroke-width="0.9"/>
+              <line x1="${(clX + shroudW / 2).toFixed(1)}" y1="62" x2="268" y2="62" stroke="#184E77" stroke-width="0.9"/>
               <text x="272" y="60" font-size="7.0" font-weight="700" fill="#184E77">${L('8-5/8" CASING', 'CUBIERTA 8-5/8"', 'КОЖУХ 8-5/8"')}</text>
               <text x="272" y="69" font-size="6.5" font-family="monospace" fill="#485563">${L('6" rigid vent centered', 'Ducto 6" al centro', 'Труба 6" по центру')}</text>
 
-              <circle id="ks4ScrewL" cx="${(190 - screwDx).toFixed(1)}" cy="${lineBY}" r="2.4" fill="#B42318" stroke="#FFFFFF" stroke-width="0.8"/>
-              <circle id="ks4ScrewR" cx="${(190 + screwDx).toFixed(1)}" cy="${lineBY}" r="2.4" fill="#B42318" stroke="#FFFFFF" stroke-width="0.8"/>
+              <circle id="ks4ScrewL" cx="${(clX - screwDx).toFixed(1)}" cy="${lineBY}" r="2.4" fill="#B42318" stroke="#FFFFFF" stroke-width="0.8"/>
+              <circle id="ks4ScrewR" cx="${(clX + screwDx).toFixed(1)}" cy="${lineBY}" r="2.4" fill="#B42318" stroke="#FFFFFF" stroke-width="0.8"/>
 
               <g id="ks4HoodDragHandle" class="u4-drag-ns" data-drag-hood="step1" tabindex="0" role="slider" aria-label="${L('Drag Zephyr hood height', 'Arrastrar altura de campana Zephyr', 'Переместить высоту вытяжки Zephyr')}" aria-valuemin="64" aria-valuemax="74" aria-valuenow="${state.hoodAff}">
                 <rect id="ks4HoodHit" x="${(rangeX - 8).toFixed(1)}" y="${(hoodTopY - 8).toFixed(1)}" width="${(rangeW + 16).toFixed(1)}" height="${(hoodBottomY - hoodTopY + 24).toFixed(1)}" fill="transparent"/>
-                <polygon id="ks4HoodPoly" class="u4-drag-grip" points="${(190 - shroudW / 2).toFixed(1)},${hoodTopY} ${(190 + shroudW / 2).toFixed(1)},${hoodTopY} ${(rangeX + rangeW).toFixed(1)},${hoodBottomY} ${rangeX},${hoodBottomY}" fill="rgba(220,226,233,0.86)" stroke="#184E77" stroke-width="1.6"/>
-                <text id="ks4HoodText" x="190" y="${(hoodBottomY - 4).toFixed(1)}" text-anchor="middle" font-size="6.8" font-weight="700" fill="#131A22" pointer-events="none">ZEPHYR 30"</text>
+                <polygon id="ks4HoodPoly" class="u4-drag-grip" points="${(clX - shroudW / 2).toFixed(1)},${hoodTopY} ${(clX + shroudW / 2).toFixed(1)},${hoodTopY} ${(rangeX + rangeW).toFixed(1)},${hoodBottomY} ${rangeX},${hoodBottomY}" fill="rgba(220,226,233,0.86)" stroke="#184E77" stroke-width="1.6"/>
+                <text id="ks4HoodText" x="${clX}" y="${(hoodBottomY - 4).toFixed(1)}" text-anchor="middle" font-size="6.8" font-weight="700" fill="#131A22" pointer-events="none">ZEPHYR ${fmtFrac(rngIn)}"</text>
                 <g id="ks4HoodGrip" pointer-events="none">
-                  <rect x="165" y="${(hoodBottomY + 2.5).toFixed(1)}" width="50" height="11" rx="5.5" fill="#184E77"/>
-                  <text x="190" y="${(hoodBottomY + 10.3).toFixed(1)}" text-anchor="middle" font-size="5.8" font-weight="800" fill="#FFFFFF">${L("↕ DRAG", "↕ MOVER", "↕ ТЯНУТЬ")}</text>
+                  <rect x="${(clX - 25).toFixed(1)}" y="${(hoodBottomY + 2.5).toFixed(1)}" width="50" height="11" rx="5.5" fill="#184E77"/>
+                  <text x="${clX}" y="${(hoodBottomY + 10.3).toFixed(1)}" text-anchor="middle" font-size="5.8" font-weight="800" fill="#FFFFFF">${L("↕ DRAG", "↕ MOVER", "↕ ТЯНУТЬ")}</text>
                 </g>
               </g>
 
@@ -1689,7 +1698,7 @@
               <rect x="${rangeX}" y="${counterY}" width="${rangeW}" height="${cabH}" rx="1.5" fill="#EEF1F5" stroke="#131A22" stroke-width="1.6"/>
               <line x1="${rangeX}" y1="${(counterY + 12).toFixed(1)}" x2="${(rangeX + rangeW).toFixed(1)}" y2="${(counterY + 12).toFixed(1)}" stroke="#131A22" stroke-width="1"/>
               <text x="${(rangeX + rangeW / 2).toFixed(1)}" y="${(counterY + 40).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="#131A22">VIKING ${fmtFrac(rngIn)}"</text>
-              <text x="${(rangeX + rangeW / 2).toFixed(1)}" y="${(counterY + 51).toFixed(1)}" text-anchor="middle" font-size="6.8" fill="#485563">${L('36" counter', 'cubierta 36"', 'столешница 36"')}</text>
+              <text x="${(rangeX + rangeW / 2).toFixed(1)}" y="${(counterY + 51).toFixed(1)}" text-anchor="middle" font-size="6.8" fill="#485563">${L(`${fmtFrac(counterIn)}" counter`, `cubierta ${fmtFrac(counterIn)}"`, `столешница ${fmtFrac(counterIn)}"`)}</text>
 
               <rect x="${rightCabX}" y="${counterY}" width="${rightCabW}" height="${cabH}" fill="#E6EEE8" stroke="#2D4A3E" stroke-width="1.3"/>
               <line x1="${rightCabX}" y1="${(counterY + 14).toFixed(1)}" x2="${(rightCabX + rightCabW).toFixed(1)}" y2="${(counterY + 14).toFixed(1)}" stroke="#2D4A3E" stroke-width="0.9"/>
@@ -1745,12 +1754,12 @@
         const bLow = Math.max(82, Math.round(aff + 15));
         const bHigh = bLow + 3;
         const jbY = +(floorY - bHigh * S).toFixed(1);
-        const clr = aff - 36;
+        const clr = +(aff - counterIn).toFixed(2);
         const ok = clr >= 30 && clr <= 36;
         const col = ok ? "#184E77" : "#B42318";
 
         const poly = document.getElementById("ks4HoodPoly");
-        if (poly) poly.setAttribute("points", `${(190 - shroudW / 2).toFixed(1)},${hTopY} ${(190 + shroudW / 2).toFixed(1)},${hTopY} ${(rangeX + rangeW).toFixed(1)},${hBotY} ${rangeX},${hBotY}`);
+        if (poly) poly.setAttribute("points", `${(clX - shroudW / 2).toFixed(1)},${hTopY} ${(clX + shroudW / 2).toFixed(1)},${hTopY} ${(rangeX + rangeW).toFixed(1)},${hBotY} ${rangeX},${hBotY}`);
         const hTxt = document.getElementById("ks4HoodText");
         if (hTxt) hTxt.setAttribute("y", (hBotY - 4).toFixed(1));
         const hHit = document.getElementById("ks4HoodHit");
@@ -1913,7 +1922,7 @@
               <div class="sheet-title">${L("Wood Blocking & Exact Mounting Points", "Respaldos de Madera y Puntos Exactos de Montaje", "Деревянные закладные и точные точки крепления")}</div>
               <div class="sheet-sub">${L("← South (0\") | North → · Strict 1:1 Scale on C/L 33\" (Zephyr Manual p. 4)", "← Sur (0\") | Norte → · Escala 1:1 real desde centro 33\" (Manual Zephyr p. 4)", "← Юг (0\") | Север → · Масштаб 1:1 от оси 33\" (Паспорт Zephyr стр. 4)")}</div>
             </div>
-            <span class="compass">${L('C/L = 33"', 'C/L = 33"', 'Ось = 33"')}</span>
+            <span class="compass">${L(`C/L = ${fmtFrac(clFromSouthIn)}"`, `C/L = ${fmtFrac(clFromSouthIn)}"`, `Ось = ${fmtFrac(clFromSouthIn)}"`)}</span>
           </div>
 
           ${installStepNavHtml("hood-s1")}
@@ -1931,7 +1940,7 @@
               ${studs.map(sx => `<rect x="${sx.toFixed(1)}" y="${ceilY1}" width="6.3" height="240" fill="#EFE6D8" stroke="#BEA98D" stroke-width="1"/>`).join("")}
 
               <line x1="16" y1="${ceilY1}" x2="364" y2="${ceilY1}" stroke="#131A22" stroke-width="2"/>
-              <text x="190" y="15" text-anchor="middle" font-size="7.5" font-weight="700" font-family="monospace" fill="#184E77">${L('1:1 SCALE · PLUMB CENTERLINE = 33" FROM SOUTH', 'ESCALA 1:1 · LÍNEA CENTRAL = 33" DESDE ESQUINA SUR', 'МАСШТАБ 1:1 · ОСЬ = 33" ОТ ЮЖНОГО УГЛА')}</text>
+              <text x="190" y="15" text-anchor="middle" font-size="7.5" font-weight="700" font-family="monospace" fill="#184E77">${L(`1:1 SCALE · PLUMB CENTERLINE = ${fmtFrac(clFromSouthIn)}" FROM SOUTH`, `ESCALA 1:1 · LÍNEA CENTRAL = ${fmtFrac(clFromSouthIn)}" DESDE ESQUINA SUR`, `МАСШТАБ 1:1 · ОСЬ = ${fmtFrac(clFromSouthIn)}" ОТ ЮЖНОГО УГЛА`)}</text>
               <line x1="190" y1="${ceilY1}" x2="190" y2="264" stroke="#184E77" stroke-width="1.1" stroke-dasharray="5 3"/>
 
               <rect x="171.9" y="${ceilY1}" width="36.2" height="${(hoodBotY - ceilY1).toFixed(1)}" fill="rgba(220,226,233,0.22)" stroke="#6E7D8C" stroke-width="1" stroke-dasharray="3 3"/>
@@ -1946,7 +1955,7 @@
               <rect x="173" y="${ceilY1 + 4}" width="34" height="7" rx="1.5" fill="#184E77"/>
               <circle cx="179" cy="${ceilY1 + 7.5}" r="2" fill="#FFFFFF"/>
               <circle cx="201" cy="${ceilY1 + 7.5}" r="2" fill="#FFFFFF"/>
-              <text x="190" y="59" text-anchor="middle" font-size="6.8" font-weight="700" fill="#78350F">${L(`2×6 UPPER BLOCK (116"–121-1/2" AFF · Sub: ${upSub})`, `BLOQUE 2×6 SUP. (116"–121-1/2" AFF · Sub: ${upSub})`, `ВЕРХНЯЯ 2×6 (116"–121-1/2" · Черн.: ${upSub})`)}</text>
+              <text x="190" y="59" text-anchor="middle" font-size="6.8" font-weight="700" fill="#78350F">${L(`2×6 UPPER BLOCK (${fmtFrac(ceilIn2 - 5.5)}"–${fmtFrac(ceilIn2)}" AFF · Sub: ${upSub})`, `BLOQUE 2×6 SUP. (${fmtFrac(ceilIn2 - 5.5)}"–${fmtFrac(ceilIn2)}" AFF · Sub: ${upSub})`, `ВЕРХНЯЯ 2×6 (${fmtFrac(ceilIn2 - 5.5)}"–${fmtFrac(ceilIn2)}" · Черн.: ${upSub})`)}</text>
               <text x="190" y="69" text-anchor="middle" font-size="6.4" font-family="monospace" fill="#184E77">${L('Holds 8-5/8" top flue bracket', 'Soporte superior de 8-5/8"', 'Верхний кронштейн 8-5/8"')}</text>
 
               <rect x="${blkX0.toFixed(1)}" y="${y1(86)}" width="${blkW.toFixed(1)}" height="${(18 * S1).toFixed(1)}" fill="rgba(161,82,6,0.08)" stroke="#A15206" stroke-width="0.9" stroke-dasharray="3 2"/>
@@ -1972,11 +1981,11 @@
                 <text x="190" y="${lineBY + 28.5}" text-anchor="middle" font-size="6.6" font-weight="800" font-family="monospace" fill="#B42318">↕ ${L('9-27/32" · DRAG', '9-27/32" · MOVER', '9-27/32" · ТЯНУТЬ')}</text>
 
                 <text x="118" y="${lineBY - 3}" text-anchor="end" font-size="6.8" font-weight="700" fill="#B42318">${L("LEFT SCREW", "TORNILLO IZQ.", "ЛЕВЫЙ ВИНТ")}</text>
-                <text x="118" y="${lineBY + 6.5}" text-anchor="end" font-size="6.5" font-family="monospace" fill="#131A22">${L('28-1/16" S', '28-1/16" Sur', '28-1/16" Юг')}</text>
+                <text x="118" y="${lineBY + 6.5}" text-anchor="end" font-size="6.5" font-family="monospace" fill="#131A22">${L(`${fmtFrac(clFromSouthIn - 4.9375)}" S`, `${fmtFrac(clFromSouthIn - 4.9375)}" Sur`, `${fmtFrac(clFromSouthIn - 4.9375)}" Юг`)}</text>
                 <text x="118" y="${lineBY + 15}" text-anchor="end" font-size="6.1" fill="#485563">${L('(C/L − 4-15/16")', '(Eje − 4-15/16")', '(Ось − 4-15/16")')}</text>
 
                 <text x="262" y="${lineBY - 3}" font-size="6.8" font-weight="700" fill="#B42318">${L("RIGHT SCREW", "TORNILLO DER.", "ПРАВЫЙ ВИНТ")}</text>
-                <text x="262" y="${lineBY + 6.5}" font-size="6.5" font-family="monospace" fill="#131A22">${L('37-15/16" S', '37-15/16" Sur', '37-15/16" Юг')}</text>
+                <text x="262" y="${lineBY + 6.5}" font-size="6.5" font-family="monospace" fill="#131A22">${L(`${fmtFrac(clFromSouthIn + 4.9375)}" S`, `${fmtFrac(clFromSouthIn + 4.9375)}" Sur`, `${fmtFrac(clFromSouthIn + 4.9375)}" Юг`)}</text>
                 <text x="262" y="${lineBY + 15}" font-size="6.1" fill="#485563">${L('(C/L + 4-15/16")', '(Eje + 4-15/16")', '(Ось + 4-15/16")')}</text>
               </g>
 
@@ -2012,15 +2021,15 @@
                 </div>
                 <div style="padding-top:4px;border-top:1px dashed rgba(27,107,70,0.28);width:100%">
                   <strong>2. Верхняя закладная (2×6) — держит верх короба:</strong><br>
-                  • <b>Доска:</b> вставка 2×6 вплотную к потолку (<b>116"–121-1/2"</b> от пола / ${upSub} от чернового)<br>
+                  • <b>Доска:</b> вставка 2×6 вплотную к потолку (<b>${fmtFrac(ceilIn2 - 5.5)}"–${fmtFrac(ceilIn2)}"</b> от пола / ${upSub} от чернового)<br>
                   • <b>Высота кожуха:</b> ${ceilingGap > 0 ? `не хватает ${fmtFrac(ceilingGap)}" до потолка — нужен удлинитель или опуск короба до ${fmtFrac(soffitBotAff)}"` : "штатный телескопический кожух достаёт до потолка"}
                 </div>
               ` : (es ? `
                 <p style="margin:0"><strong>1. Bloque inferior (2×10):</strong> 2 tornillos a 9-9/16" sobre la base → <b>${lineBAff}" AFF</b> (${lineBSub}" subpiso), a 9-27/32" entre sí; 2×10 de <b>${fmtFrac(lowBlkBotAff)}" a ${fmtFrac(lowBlkTopAff)}"</b> AFF.</p>
-                <p style="margin:4px 0 0;padding-top:4px;border-top:1px dashed rgba(27,107,70,0.28);width:100%"><strong>2. Bloque superior (2×6):</strong> 2×6 al techo (<b>116"–121-1/2"</b> AFF / ${upSub} subpiso). ${ceilingGap > 0 ? `Falta ${fmtFrac(ceilingGap)}" — extensión o cajillo a ${fmtFrac(soffitBotAff)}".` : "Cubierta llega al techo."}</p>
+                <p style="margin:4px 0 0;padding-top:4px;border-top:1px dashed rgba(27,107,70,0.28);width:100%"><strong>2. Bloque superior (2×6):</strong> 2×6 al techo (<b>${fmtFrac(ceilIn2 - 5.5)}"–${fmtFrac(ceilIn2)}"</b> AFF / ${upSub} subpiso). ${ceilingGap > 0 ? `Falta ${fmtFrac(ceilingGap)}" — extensión o cajillo a ${fmtFrac(soffitBotAff)}".` : "Cubierta llega al techo."}</p>
               ` : `
                 <p style="margin:0"><strong>1. Lower block (2×10):</strong> 2 screws 9-9/16" above hood base → <b>${lineBAff}" AFF</b> (${lineBSub}" subfloor), 9-27/32" apart; set 2×10 from <b>${fmtFrac(lowBlkBotAff)}"–${fmtFrac(lowBlkTopAff)}"</b> AFF.</p>
-                <p style="margin:4px 0 0;padding-top:4px;border-top:1px dashed rgba(27,107,70,0.28);width:100%"><strong>2. Upper block (2×6):</strong> 2×6 tight to ceiling (<b>116"–121-1/2"</b> AFF / ${upSub} subfloor). ${ceilingGap > 0 ? `${fmtFrac(ceilingGap)}" gap — add extension or soffit to ${fmtFrac(soffitBotAff)}".` : "Cover reaches ceiling."}</p>
+                <p style="margin:4px 0 0;padding-top:4px;border-top:1px dashed rgba(27,107,70,0.28);width:100%"><strong>2. Upper block (2×6):</strong> 2×6 tight to ceiling (<b>${fmtFrac(ceilIn2 - 5.5)}"–${fmtFrac(ceilIn2)}"</b> AFF / ${upSub} subfloor). ${ceilingGap > 0 ? `${fmtFrac(ceilingGap)}" gap — add extension or soffit to ${fmtFrac(soffitBotAff)}".` : "Cover reaches ceiling."}</p>
               `)}
             </div>
           </div>
@@ -2031,8 +2040,8 @@
             <div class="u4h-info-title">${L("Mounting Summary", "Resumen de Montaje", "Сводка по креплению")}</div>
             <div class="u4h-kv-grid">
               <div class="u4h-kv-row"><span class="u4h-kv-key">${L("2 Hanging Screws", "2 Tornillos Carga", "2 несущих винта")}</span><span class="u4h-kv-val">${L(`9-9/16" above hood bottom (${lineBAff}" at ${state.hoodAff}" hood), 4-15/16" left & right of center`, `9-9/16" sobre base (${lineBAff}" para campana a ${state.hoodAff}"), 4-15/16" a cada lado`, `9-9/16" выше низа (${lineBAff}"), по 4-15/16" влево и вправо от оси`)}</span><span class="u4h-cut-pill">2×10</span></div>
-              <div class="u4h-kv-row"><span class="u4h-kv-key">${L("Top Bracket Block", "Bloque Superior", "Верхний брусок")}</span><span class="u4h-kv-val">${L(`Short 2×6 under 121-1/2" ceiling (or ${fmtFrac(soffitBotAff)}" drop box) inside 8-5/8" cover`, `2×6 corto bajo techo 121-1/2" (o cajillo ${fmtFrac(soffitBotAff)}") dentro de 8-5/8"`, `Доска 2×6 под потолком 121-1/2" внутри кожуха 8-5/8"`)}</span><span class="u4h-cut-pill">2×6</span></div>
-              <div class="u4h-kv-row"><span class="u4h-kv-key">${L("Centerline Datum", "Eje Central", "Ось 33\"")}</span><span class="u4h-kv-val">${L("Strike plumb line at 33\" from South corner; measure both screws from center, never off studs", "Traza plomo a 33\" desde esquina Sur; mide tornillos desde el centro, nunca de postes", "Отбейте ось 33\" от южного угла; отмеряйте винты от оси, не от стоек")}</span><span class="u4h-cut-pill">33" center</span></div>
+              <div class="u4h-kv-row"><span class="u4h-kv-key">${L("Top Bracket Block", "Bloque Superior", "Верхний брусок")}</span><span class="u4h-kv-val">${L(`Short 2×6 under ${fmtFrac(ceilIn2)}" ceiling (or ${fmtFrac(soffitBotAff)}" drop box) inside 8-5/8" cover`, `2×6 corto bajo techo ${fmtFrac(ceilIn2)}" (o cajillo ${fmtFrac(soffitBotAff)}") dentro de 8-5/8"`, `Доска 2×6 под потолком ${fmtFrac(ceilIn2)}" внутри кожуха 8-5/8"`)}</span><span class="u4h-cut-pill">2×6</span></div>
+              <div class="u4h-kv-row"><span class="u4h-kv-key">${L("Centerline Datum", "Eje Central", `Ось ${fmtFrac(clFromSouthIn)}"`)}</span><span class="u4h-kv-val">${L(`Strike plumb line at ${fmtFrac(clFromSouthIn)}" from South corner; measure both screws from center, never off studs`, `Traza plomo a ${fmtFrac(clFromSouthIn)}" desde esquina Sur; mide tornillos desde el centro, nunca de postes`, `Отбейте ось ${fmtFrac(clFromSouthIn)}" от южного угла; отмеряйте винты от оси, не от стоек`)}</span><span class="u4h-cut-pill">${fmtFrac(clFromSouthIn)}" center</span></div>
             </div>
             <details style="margin-top:8px;"><summary style="cursor:pointer;font-weight:600;font-size:0.84rem;">${L("Manufacturer Manuals", "Manuales de Fábrica", "Инструкции")}</summary>${manualLinksBarHtml()}</details>
           </div>
@@ -2256,7 +2265,7 @@
               <circle cx="190" cy="85" r="36" fill="${dm === 'flex' ? '#FEECEB' : '#E6F0F8'}" stroke="${dm === 'flex' ? '#B42318' : '#184E77'}" stroke-width="2" stroke-dasharray="${dm === 'flex' ? '5 3' : 'none'}"/>
               <text x="190" y="83" text-anchor="middle" font-size="7.8" font-weight="700" fill="${dm === 'flex' ? '#B42318' : '#184E77'}">${L('6" VENT', 'DUCTO 6"', 'ТРУБА 6"')}</text>
               <text x="190" y="93" text-anchor="middle" font-size="6.6" fill="#485563">${L("DEAD CENTER", "AL CENTRO", "СТРОГО ПО ОСИ")}</text>
-              <text x="190" y="102" text-anchor="middle" font-size="6.3" font-family="monospace" fill="#485563">${L('(Center = 33")', '(Centro = 33")', '(Ось = 33")')}</text>
+              <text x="190" y="102" text-anchor="middle" font-size="6.3" font-family="monospace" fill="#485563">${L(`(Center = ${fmtFrac(clFromSouthIn)}")`, `(Centro = ${fmtFrac(clFromSouthIn)}")`, `(Ось = ${fmtFrac(clFromSouthIn)}")`)}</text>
 
               <text x="133" y="90" text-anchor="end" font-size="6.6" fill="#485563">${L('1-5/16" flat', '1-5/16" libre', '1-5/16" сбоку')}</text>
               <text x="133" y="99" text-anchor="end" font-size="6.4" fill="#485563">${L("side gap", "por lado", "до борта")}</text>
@@ -2270,7 +2279,7 @@
               <rect x="20" y="176" width="340" height="44" fill="#F8FAFC" stroke="#DCE2E9" stroke-width="1"/>
               <text x="354" y="187" text-anchor="end" font-size="6.6" font-weight="700" fill="#485563">${L("ATTIC SPACE", "ESPACIO ÁTICO", "ЧЕРДАК")}</text>
               <line x1="20" y1="220" x2="360" y2="220" stroke="#131A22" stroke-width="2"/>
-              <text x="354" y="233" text-anchor="end" font-size="7.0" font-weight="700" fill="#485563">${L('KITCHEN CEILING (121-1/2")', 'TECHO COCINA (121-1/2")', 'ПОТОЛОК КУХНИ (121-1/2")')}</text>
+              <text x="354" y="233" text-anchor="end" font-size="7.0" font-weight="700" fill="#485563">${L(`KITCHEN CEILING (${fmtFrac(ceilInAll)}")`, `TECHO COCINA (${fmtFrac(ceilInAll)}")`, `ПОТОЛОК КУХНИ (${fmtFrac(ceilInAll)}")`)}</text>
 
               <rect x="74" y="176" width="22" height="102" fill="#EFECE6" stroke="#6E7D8C" stroke-width="1.5"/>
               <text x="68" y="248" text-anchor="end" font-size="6.8" font-weight="700" fill="#485563">${L("Old kitchen", "Ducto viejo", "Сущ. стояк")}</text>
@@ -2397,7 +2406,7 @@
               <rect x="65" y="26" width="250" height="122" rx="4" fill="#FAFBFD" stroke="#8C9BAB" stroke-width="1.4" stroke-dasharray="5 3"/>
               <line x1="20" y1="148" x2="360" y2="148" stroke="#131A22" stroke-width="2.2"/>
               <text x="65" y="161" text-anchor="middle" font-size="7.2" fill="#485563">${L('Left edge (18")', 'Borde izq. (18")', 'Лев. край (18")')}</text>
-              <text x="190" y="161" text-anchor="middle" font-size="7.2" font-weight="700" fill="#184E77">${L('Center (33")', 'Centro (33")', 'Ось (33")')}</text>
+              <text x="190" y="161" text-anchor="middle" font-size="7.2" font-weight="700" fill="#184E77">${L(`Center (${fmtFrac(clFromSouthIn)}")`, `Centro (${fmtFrac(clFromSouthIn)}")`, `Ось (${fmtFrac(clFromSouthIn)}")`)}</text>
               <text x="315" y="161" text-anchor="middle" font-size="7.2" fill="#485563">${L('Right edge (48")', 'Borde der. (48")', 'Прав. край (48")')}</text>
 
               <line x1="48" y1="92" x2="332" y2="92" stroke="#B42318" stroke-width="1.8" stroke-dasharray="5 3"/>
@@ -2505,8 +2514,8 @@
       };
 
       // Wall above 36" counter to 121.5" ceiling: 66.25" W x 85.5" H = 39.34 sq ft gross (NO tiled return!)
-      const wallWin = Number(state.wallWidthIn) || 66.25;
-      const wallHin = Math.max(24, +((Number(state.ceilingHeightIn) || 121.5) - 36).toFixed(2));
+      const wallWin = wallWinAll;
+      const wallHin = Math.max(24, +(ceilInAll - counterInAll).toFixed(2));
       const grossSqft = +(wallWin * wallHin / 144).toFixed(1); // 39.3 sq ft
 
       // Neutral common tile sizes ONLY (no hardcoded Zellige/Cloe brand labels!)
@@ -2648,6 +2657,7 @@
 
       const S = 2.6;
       const wx0 = +(190 - (wallWin * S) / 2).toFixed(1);
+      const clX5 = +(wx0 + clFromSouthIn * S).toFixed(1);
       const wpx = +(wallWin * S).toFixed(1);
       const wy0 = 24;
       const hpx = +(wallHin * S).toFixed(1);
@@ -2672,7 +2682,7 @@
               else if (state.tilePattern === "third") offsetIn = (r % 3) * (effW / 3);
               const kMax = Math.ceil(wallWin / effW) + 2;
               for (let k = -kMax; k <= kMax; k++) {
-                const x = +(190 + (k * effW + offsetIn) * S).toFixed(1);
+                const x = +(clX5 + (k * effW + offsetIn) * S).toFixed(1);
                 if (x > wx0 - 1 && x < wx0 + wpx + 1) {
                   gridSvg += `<line x1="${x}" y1="${yTop}" x2="${x}" y2="${yBot}" stroke="#C8B9A6" stroke-width="0.65"/>`;
                 }
@@ -2682,9 +2692,9 @@
         } else if (state.tileOrient === "vertical") {
           const colHalf = Math.ceil((wallWin / 2) / effW) + 2;
           for (let c = -colHalf; c <= colHalf; c++) {
-            const x = +(190 + c * effW * S).toFixed(1);
+            const x = +(clX5 + c * effW * S).toFixed(1);
             gridSvg += `<line x1="${x}" y1="${wy0}" x2="${x}" y2="${counterY}" stroke="#C8B9A6" stroke-width="0.65"/>`;
-            const xNext = +(190 + (c + 1) * effW * S).toFixed(1);
+            const xNext = +(clX5 + (c + 1) * effW * S).toFixed(1);
             let yOffIn = 0;
             if (state.tilePattern === "brick" && Math.abs(c) % 2 === 1) yOffIn = effH / 2;
             else if (state.tilePattern === "third") yOffIn = (((c % 3) + 3) % 3) * (effH / 3);
@@ -2737,7 +2747,7 @@
       const emptyCalloutSvg = hasTile ? "" : `
         <g pointer-events="none">
           <rect x="${(wx0 + 8).toFixed(1)}" y="${(counterY - 58).toFixed(1)}" width="${(wpx - 16).toFixed(1)}" height="32" rx="6" fill="#FFFFFF" fill-opacity="0.97" stroke="#C2CCD6" stroke-width="1"/>
-          <text x="190" y="${(counterY - 44).toFixed(1)}" text-anchor="middle" font-size="6.2" font-weight="800" fill="#184E77">${L('39.3 sq ft — pick a size or product below', '39.3 ft² — elige medida o producto abajo', '39.3 кв. фут — выберите размер плитки ниже')}</text>
+          <text x="190" y="${(counterY - 44).toFixed(1)}" text-anchor="middle" font-size="6.2" font-weight="800" fill="#184E77">${L(`${grossSqft} sq ft — pick a size or product below`, `${grossSqft} ft² — elige medida o producto abajo`, `${grossSqft} кв. фут — выберите размер плитки ниже`)}</text>
           <text x="190" y="${(counterY - 33).toFixed(1)}" text-anchor="middle" font-size="5.8" fill="#485563">${L('to preview the live pattern on this wall', 'para ver el patrón en vivo aquí', 'чтобы увидеть раскладку в масштабе 1:1')}</text>
         </g>
       `;
@@ -2778,7 +2788,7 @@
       const w1X = +(wx0 + 9 * S).toFixed(1);
       const w2X = +(wx0 + 57 * S).toFixed(1);
       const outY = +(counterY - 6 * S).toFixed(1);
-      const screwY = +(counterY - (lineBAffNum - 36) * S).toFixed(1);
+      const screwY = +(counterY - (lineBAffNum - counterInAll) * S).toFixed(1);
       const screwDx = +(4.922 * S).toFixed(1);
       const shroudW = +(8.625 * S).toFixed(1);
       const isCalcOpen = !!state.calcOpenByStep["tile-plan"];
@@ -2788,7 +2798,7 @@
           <div class="sheet-head">
             <div>
               <div class="sheet-title">${L("Step 5 — HardieBacker & Full-Height Tile Plan", "Paso 5 — Plan de HardieBacker y Azulejo al Techo", "Шаг 5 — Основание HardieBacker 1/2\" и раскладка плитки до потолка")}</div>
-              <div class="sheet-sub">${L("39.3 sq ft total wall · pick pattern & size or search a product, then calculate", "Área total 39.3 ft² · elige orientación, medida o busca un producto, y calcula al final", "Общая площадь 39.3 кв. фут · выберите схему, размер или товар, затем откройте расчёт")}</div>
+              <div class="sheet-sub">${L(`${grossSqft} sq ft total wall · pick pattern & size or search a product, then calculate`, `Área total ${grossSqft} ft² · elige orientación, medida o busca un producto, y calcula al final`, `Общая площадь ${grossSqft} кв. фут · выберите схему, размер или товар, затем откройте расчёт`)}</div>
             </div>
             <span class="compass">${grossSqft} ${L("sq ft", "ft²", "кв. фут")}</span>
           </div>
@@ -2800,7 +2810,7 @@
             <div style="padding:7px 9px;border-radius:8px;background:var(--surface);border:1px solid var(--rule)">
               <div style="font-size:10.5px;color:var(--ink-3);font-weight:600;text-transform:uppercase">${L("Total wall area", "Área total pared", "Площадь стены")}</div>
               <div style="font-size:15px;font-weight:800;color:var(--cobalt)">${grossSqft} ${L("sq ft", "ft²", "кв. фут")}</div>
-              <div style="font-size:10.5px;color:var(--ink-2)">66-1/4" × 85-1/2"</div>
+              <div style="font-size:10.5px;color:var(--ink-2)">${fmtFrac(wallWin)}" × ${fmtFrac(wallHin)}"</div>
             </div>
             <div style="padding:7px 9px;border-radius:8px;background:var(--surface);border:1px solid var(--rule)">
               <div style="font-size:10.5px;color:var(--ink-3);font-weight:600;text-transform:uppercase">${L("Selected tile", "Azulejo elegido", "Выбранная плитка")}</div>
@@ -2823,7 +2833,7 @@
               </defs>
 
               <line x1="20" y1="${wy0}" x2="360" y2="${wy0}" stroke="#131A22" stroke-width="1.8"/>
-              <text x="190" y="15" text-anchor="middle" font-size="7.0" font-weight="700" font-family="monospace" fill="#184E77">${hasTile ? L(`CEILING 121-1/2" · ${grossSqft} SQ FT · ${tw}"×${th}" ${orientLabelEn}${patLabelEn ? " · " + patLabelEn : ""}`, `TECHO 121-1/2" · ${grossSqft} FT² · ${tw}"×${th}" ${orientLabelEs}${patLabelEs ? " · " + patLabelEs : ""}`, `ПОТОЛОК 121-1/2" · ${grossSqft} КВ.ФУТ · ${tw}"×${th}" ${orientLabelRu}${patLabelRu ? " · " + patLabelRu : ""}`) : L(`CEILING 121-1/2" · WALL 66-1/4" × 85-1/2" = ${grossSqft} SQ FT`, `TECHO 121-1/2" · PARED 66-1/4" × 85-1/2" = ${grossSqft} FT²`, `ПОТОЛОК 121-1/2" · СТЕНА 66-1/4" × 85-1/2" = ${grossSqft} КВ. ФУТ`)}</text>
+              <text x="190" y="15" text-anchor="middle" font-size="7.0" font-weight="700" font-family="monospace" fill="#184E77">${hasTile ? L(`CEILING ${fmtFrac(ceilInAll)}" · ${grossSqft} SQ FT · ${tw}"×${th}" ${orientLabelEn}${patLabelEn ? " · " + patLabelEn : ""}`, `TECHO ${fmtFrac(ceilInAll)}" · ${grossSqft} FT² · ${tw}"×${th}" ${orientLabelEs}${patLabelEs ? " · " + patLabelEs : ""}`, `ПОТОЛОК ${fmtFrac(ceilInAll)}" · ${grossSqft} КВ.ФУТ · ${tw}"×${th}" ${orientLabelRu}${patLabelRu ? " · " + patLabelRu : ""}`) : L(`CEILING ${fmtFrac(ceilInAll)}" · WALL ${fmtFrac(wallWin)}" × ${fmtFrac(wallHin)}" = ${grossSqft} SQ FT`, `TECHO ${fmtFrac(ceilInAll)}" · PARED ${fmtFrac(wallWin)}" × ${fmtFrac(wallHin)}" = ${grossSqft} FT²`, `ПОТОЛОК ${fmtFrac(ceilInAll)}" · СТЕНА ${fmtFrac(wallWin)}" × ${fmtFrac(wallHin)}" = ${grossSqft} КВ. ФУТ`)}</text>
 
               <rect x="${(wx0 - 24).toFixed(1)}" y="${wy0}" width="24" height="${hpx}" fill="#F3F5F8" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 2"/>
               <text x="${(wx0 - 12).toFixed(1)}" y="135" text-anchor="middle" font-size="5.6" font-weight="700" fill="#64748B" transform="rotate(-90 ${(wx0 - 12).toFixed(1)} 135)">${L("LONG PAINTED FLAT WALL (UNTILED)", "MURO PLANO PINTADO (SIN AZULEJO)", "КРАШЕНАЯ СТЕНА (БЕЗ ПЛИТКИ)")}</text>
@@ -2841,12 +2851,12 @@
               ${state.tileTrimCeiling ? `<line x1="${wx0}" y1="${wy0}" x2="${(wx0 + wpx).toFixed(1)}" y2="${wy0}" stroke="${trimColor}" stroke-width="2.6"/>` : ""}
               <text x="${(wx0 - 28).toFixed(1)}" y="56" text-anchor="end" font-size="6.4" font-weight="700" fill="${trimColor}">${trimSvgLabel}</text>
               <text x="${(wx0 - 28).toFixed(1)}" y="65" text-anchor="end" font-size="6.0" fill="#485563">${L("Left edge (South)", "Orilla Izq. (Sur)", "Левый край (Юг)")}</text>
-              <text x="${(wx0 - 28).toFixed(1)}" y="74" text-anchor="end" font-size="5.8" fill="#485563">${L("Only 1 edge (7.1 ft)", "Solo 1 lado (7.1 ft)", "Только 1 край (7.1 фут)")}</text>
+              <text x="${(wx0 - 28).toFixed(1)}" y="74" text-anchor="end" font-size="5.8" fill="#485563">${L(`Only 1 edge (${+(wallHin / 12).toFixed(1)} ft)`, `Solo 1 lado (${+(wallHin / 12).toFixed(1)} ft)`, `Только 1 край (${+(wallHin / 12).toFixed(1)} фут)`)}</text>
 
-              <rect x="${(190 - shroudW / 2).toFixed(1)}" y="${wy0}" width="${shroudW}" height="${Math.max(30, screwY - wy0).toFixed(1)}" fill="rgba(220,226,233,0.44)" stroke="#6E7D8C" stroke-dasharray="3 2"/>
-              <circle cx="${(190 - screwDx).toFixed(1)}" cy="${screwY}" r="3" fill="#B42318" stroke="#FFFFFF" stroke-width="0.9"/>
-              <circle cx="${(190 + screwDx).toFixed(1)}" cy="${screwY}" r="3" fill="#B42318" stroke="#FFFFFF" stroke-width="0.9"/>
-              <line x1="${(190 + screwDx + 4).toFixed(1)}" y1="${screwY}" x2="294" y2="${screwY}" stroke="#B42318" stroke-width="0.9"/>
+              <rect x="${(clX5 - shroudW / 2).toFixed(1)}" y="${wy0}" width="${shroudW}" height="${Math.max(30, screwY - wy0).toFixed(1)}" fill="rgba(220,226,233,0.44)" stroke="#6E7D8C" stroke-dasharray="3 2"/>
+              <circle cx="${(clX5 - screwDx).toFixed(1)}" cy="${screwY}" r="3" fill="#B42318" stroke="#FFFFFF" stroke-width="0.9"/>
+              <circle cx="${(clX5 + screwDx).toFixed(1)}" cy="${screwY}" r="3" fill="#B42318" stroke="#FFFFFF" stroke-width="0.9"/>
+              <line x1="${(clX5 + screwDx + 4).toFixed(1)}" y1="${screwY}" x2="294" y2="${screwY}" stroke="#B42318" stroke-width="0.9"/>
               <text x="297" y="${screwY - 1}" font-size="6.4" font-weight="700" fill="#B42318">${L("Wet diamond drill", "Broca diamante", "Алмазное сверло")}</text>
               <text x="297" y="${screwY + 8}" font-size="6.0" fill="#78350F">${L("(mount over tile)", "(sobre azulejo)", "(поверх плитки)")}</text>
 
@@ -2864,11 +2874,11 @@
               <text x="297" y="${outY - 2}" font-size="6.6" font-weight="700" fill="#1B6B46">${L("OUTLET W2", 'W2 (57")', 'РОЗЕТКА W2')}</text>
               <text x="297" y="${outY + 7}" font-size="5.8" fill="#485563">${L('57" · 1" mud ring', '20A · anillo 1"', '57" · рамка 1"')}</text>
 
-              <rect x="${wx0}" y="${counterY}" width="${(18 * S).toFixed(1)}" height="12" fill="#E6EEE8" stroke="#2D4A3E" stroke-width="1.3"/>
-              <rect x="${(wx0 + 18 * S).toFixed(1)}" y="${counterY}" width="${(30 * S).toFixed(1)}" height="12" fill="#EEF1F5" stroke="#131A22" stroke-width="1.3"/>
-              <rect x="${(wx0 + 48 * S).toFixed(1)}" y="${counterY}" width="${(18 * S).toFixed(1)}" height="12" fill="#E6EEE8" stroke="#2D4A3E" stroke-width="1.3"/>
+              <rect x="${wx0}" y="${counterY}" width="${(leftInAll * S).toFixed(1)}" height="12" fill="#E6EEE8" stroke="#2D4A3E" stroke-width="1.3"/>
+              <rect x="${(wx0 + leftInAll * S).toFixed(1)}" y="${counterY}" width="${(rngInAll * S).toFixed(1)}" height="12" fill="#EEF1F5" stroke="#131A22" stroke-width="1.3"/>
+              <rect x="${(wx0 + (leftInAll + rngInAll) * S).toFixed(1)}" y="${counterY}" width="${(rightInAll * S).toFixed(1)}" height="12" fill="#E6EEE8" stroke="#2D4A3E" stroke-width="1.3"/>
               <line x1="${wx0}" y1="${counterY}" x2="${(wx0 + wpx).toFixed(1)}" y2="${counterY}" stroke="#1B6B46" stroke-width="2.4"/>
-              <text x="190" y="${(counterY + 24).toFixed(1)}" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1B6B46">${L('FLAT 36" COUNTER — NO 4" STONE CURB (color-matched silicone · drop 1 row behind stove)', 'CUBIERTA PLANA 36" — SIN ZOCLO DE PIEDRA 4" (silicón al color · baja 1 fila atrás de estufa)', 'ПЛОСКАЯ СТОЛЕШНИЦА 36" — БЕЗ БОРТИКА 4" (силикон в цвет · +1 ряд за плитой)')}</text>
+              <text x="190" y="${(counterY + 24).toFixed(1)}" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1B6B46">${L(`FLAT ${fmtFrac(counterInAll)}" COUNTER — NO 4" STONE CURB (color-matched silicone · drop 1 row behind stove)`, `CUBIERTA PLANA ${fmtFrac(counterInAll)}" — SIN ZOCLO DE PIEDRA 4" (silicón al color · baja 1 fila atrás de estufa)`, `ПЛОСКАЯ СТОЛЕШНИЦА ${fmtFrac(counterInAll)}" — БЕЗ БОРТИКА 4" (силикон в цвет · +1 ряд за плитой)`)}</text>
               <text x="190" y="${(counterY + 35).toFixed(1)}" text-anchor="middle" font-size="6.4" fill="#485563">${L('1/2" HardieBacker 500 (0.42") next to purchased 1/2" drywall (0.50") · feather ~1/16" seam', 'HardieBacker 1/2" (0.42") junto a tablaroca 1/2" comprada (0.50") · emparejar ~1/16" en unión', 'HardieBacker 1/2" (0.42") встык с ГКЛ 1/2" (0.50") · без подкладок, шпаклёвка ~1/16"')}</text>
 
               ${emptyCalloutSvg}
@@ -3308,37 +3318,65 @@
       const opts = data.options || null;
       let applied = false;
 
+      const ts = data.takeoff_settings || null;
+      let guideApplied = false;
+
       if (dims && typeof dims === "object") {
-        const ww = readDimVal(dims, "wall_width_in");
-        if (ww !== null && ww >= 36 && ww <= 120) { state.wallWidthIn = ww; applied = true; }
+        const candW = readDimVal(dims, "wall_width_in");
+        const nextW = (candW !== null && candW >= 36 && candW <= 120) ? candW : state.wallWidthIn;
+        const candL = readDimVal(dims, "left_base_cab_in");
+        const candR = readDimVal(dims, "range_opening_in");
+        const candN = readDimVal(dims, "right_base_cab_in");
+        const nextL = (candL !== null && candL >= 6 && candL <= 48) ? candL : state.leftCabIn;
+        const nextR = (candR !== null && candR >= 20 && candR <= 60) ? candR : state.rangeOpenIn;
+        const nextN = (candN !== null && candN >= 6 && candN <= 48) ? candN : state.rightCabIn;
+        const runFits = (nextL + nextR + nextN) <= (nextW + 0.5);
+
+        if (candW !== null && candW >= 36 && candW <= 120 && runFits) { state.wallWidthIn = candW; guideApplied = true; }
+        if (runFits) {
+          if (candL !== null && candL >= 6 && candL <= 48) { state.leftCabIn = candL; guideApplied = true; }
+          if (candR !== null && candR >= 20 && candR <= 60) { state.rangeOpenIn = candR; guideApplied = true; }
+          if (candN !== null && candN >= 6 && candN <= 48) { state.rightCabIn = candN; guideApplied = true; }
+        }
         const ch = readDimVal(dims, "ceiling_height_in");
-        if (ch !== null && ch >= 84 && ch <= 168) { state.ceilingHeightIn = ch; applied = true; }
+        if (ch !== null && ch >= 84 && ch <= 168) { state.ceilingHeightIn = ch; guideApplied = true; }
+        const ctr = readDimVal(dims, "counter_height_in");
+        if (ctr !== null && ctr >= 24 && ctr <= 48) { state.counterHeightIn = ctr; guideApplied = true; }
         const hb = readDimVal(dims, "hood_bottom_aff_in");
-        if (hb !== null && hb >= 60 && hb <= 80) { state.hoodAff = Math.round(hb * 16) / 16; applied = true; }
+        if (hb !== null && hb >= 60 && hb <= 80) { state.hoodAff = Math.round(hb * 16) / 16; guideApplied = true; }
         const ft = readDimVal(dims, "floor_buildup_t_in");
         if (ft !== null && ft >= 0 && ft <= 4) {
           state.floorT = ft;
           const ftRaw = dims.floor_buildup_t_in;
           const isUnmeasured = Boolean(ftRaw && typeof ftRaw === "object" && (ftRaw.verified === "MEASURE_ON_SITE" || ftRaw.verified === "TO_MEASURE" || ftRaw.verified === "UNVERIFIED"));
           if (!isUnmeasured) state.floorUndecided = false;
-          applied = true;
+          guideApplied = true;
         }
-        const lb = readDimVal(dims, "left_base_cab_in");
-        if (lb !== null && lb >= 6 && lb <= 48) { state.leftCabIn = lb; applied = true; }
-        const ro = readDimVal(dims, "range_opening_in");
-        if (ro !== null && ro >= 20 && ro <= 60) { state.rangeOpenIn = ro; applied = true; }
-        const rb = readDimVal(dims, "right_base_cab_in");
-        if (rb !== null && rb >= 6 && rb <= 48) { state.rightCabIn = rb; applied = true; }
       }
       if (opts && typeof opts === "object") {
-        if (opts.floor_condition === "finished_installed") { state.floorInstalled = true; applied = true; }
-        else if (opts.floor_condition === "bare_subfloor") { state.floorInstalled = false; applied = true; }
-        if (opts.stud_layout === "center_stud" || opts.stud_layout === "2bay") { state.studLayout = "2bay"; applied = true; }
-        else if (opts.stud_layout === "one_bay" || opts.stud_layout === "1bay") { state.studLayout = "1bay"; applied = true; }
+        if (opts.floor_condition === "finished_installed") { state.floorInstalled = true; guideApplied = true; }
+        else if (opts.floor_condition === "bare_subfloor") { state.floorInstalled = false; guideApplied = true; }
+        if (opts.stud_layout === "center_stud" || opts.stud_layout === "2bay") { state.studLayout = "2bay"; guideApplied = true; }
+        else if (opts.stud_layout === "one_bay" || opts.stud_layout === "1bay") { state.studLayout = "1bay"; guideApplied = true; }
+        if (opts.rear_trim === "island_trim_1in") { state.vikingTrim = "island1"; guideApplied = true; }
+        else if (opts.rear_trim === "backguard_high") { state.vikingTrim = "high8"; guideApplied = true; }
       }
+      if (ts && typeof ts === "object") {
+        const wp = toFiniteNum(ts.waste_pct);
+        if (wp !== null && wp >= 0 && wp <= 50) { state.tileWastePct = wp; guideApplied = true; }
+        const bs = toFiniteNum(ts.tile_box_sqft);
+        if (bs !== null && bs >= 0.1 && bs <= 200) { state.tileBoxSqft = bs; guideApplied = true; }
+        const trimMap = { ceramic_bullnose: "bullnose", ceramic_pencil: "quarter", painted_wood_trim: "wood", glazed_edge_tile: "glazed" };
+        if (ts.south_edge_trim && trimMap[ts.south_edge_trim]) { state.tileTrim = trimMap[ts.south_edge_trim]; guideApplied = true; }
+        if (typeof ts.cap_ceiling === "boolean") { state.tileTrimCeiling = ts.cap_ceiling; guideApplied = true; }
+      }
+      let renApplied = false;
       if (window.U4PLAN && typeof window.U4PLAN.applyLiveData === "function") {
-        if (window.U4PLAN.applyLiveData(data, meta, truth) === true) applied = true;
+        renApplied = (window.U4PLAN.applyLiveData(data, meta, truth) === true);
       }
+      const bpEl = document.getElementById("blueprint-sheet-shell");
+      const isBlueprintVisible = Boolean(bpEl && !bpEl.hidden);
+      applied = isBlueprintVisible ? (guideApplied || renApplied) : guideApplied;
       if (!applied) return false;
       if (data.base_rev || (meta && meta.baseRev)) {
         state.liveRev = String((meta && meta.baseRev) || data.base_rev);
