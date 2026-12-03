@@ -8360,7 +8360,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       (rm.items || []).forEach(function(it) {
         if (statusFilter === "open" && it.done) return;
         if (statusFilter === "done" && !it.done) return;
-        var hay = [rm.key, rm.title, rm.esTitle, it.en, it.es, (it.todoistTaskIds || []).join(" ")].join(" ").toLowerCase();
+        var hay = [rm.key, rm.title, rm.esTitle, it.en, it.es].join(" ").toLowerCase();
         if (q) {
           var tokens = q.split(/\s+/).filter(Boolean);
           if (!tokens.every(function(tok){ return hay.indexOf(tok) !== -1; })) return;
@@ -8371,7 +8371,6 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
           roomTitle: (currentUiLang() === "es" && rm.esTitle) ? rm.esTitle : rm.title,
           done: Boolean(it.done),
           task: taskText,
-          todoistTaskIds: it.todoistTaskIds || [],
           checklistPath: it.checklistPath || (rm.key + "/CHECKLIST.md")
         });
       });

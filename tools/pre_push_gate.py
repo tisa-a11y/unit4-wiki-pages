@@ -139,8 +139,19 @@ def main() -> int:
     run_step("7/8 Offline + SMB Feature Health & Zero-Leak Contracts", [
         sys.executable, "-m", "unittest", "tests/test_unit4_feature_health.py", "tests/test_fast_preflight.py"
     ], env=env_smb)
-    venv_py = os.path.join(REPO_ROOT, ".venv", "bin", "python3") if "REPO_ROOT" in globals() else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".venv", "bin", "python3")
-    gate_py = venv_py if os.path.isfile(venv_py) else sys.executable
+    _py_candidates = [
+        os.path.join(ROOT, ".venv", "bin", "python3"),
+        os.path.expanduser("~/Code/unit4-wiki-pages/.venv/bin/python3"),
+        "/opt/homebrew/bin/python3",
+        sys.executable,
+    ]
+    gate_py = sys.executable
+    for _cand in _py_candidates:
+        if os.path.isfile(_cand):
+            _probe = subprocess.run([_cand, "-c", "import playwright"], capture_output=True)
+            if _probe.returncode == 0:
+                gate_py = _cand
+                break
     run_step("8/9 Editorial Heuristics, Repair DOM & Interactive Plan Readability Suite", [
         gate_py, "-m", "unittest",
         "tests/test_usability_editorial.py",

@@ -3,7 +3,7 @@ name: Build wiki
 on:
   push:
     branches: [main]
-    paths: ["content/**", "src/**", "tools/build.py", "wiki-docs/todoist-sync-index.json"]
+    paths: ["content/**", "src/**", "tools/build.py"]
 permissions:
   contents: write
 concurrency: build-wiki

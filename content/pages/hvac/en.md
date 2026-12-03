@@ -41,12 +41,12 @@ The attic furnace needs a permanent Door 4 hatch, service walkway and sidewall e
       <div class="u4-phase-badge is-crew">Our Crew (VPS) Scope — In 3 Phases</div>
       <h3>What Our Crew Does Before, With &amp; After NEXT</h3>
       <ol>
-        <li><strong>Before NEXT starts:</strong> Keep the temporary NW bedroom-closet ceiling opening and Dining Subpanel wall open; clear room and hallway obstructions. <a href="https://app.todoist.com/app/task/6j3j3pXFrFWhH2w7" target="_blank" rel="noopener">Closet access task</a> · <a href="https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7" target="_blank" rel="noopener">Panel preparation task</a>.</li>
-        <li><strong>Before attic work:</strong> Repair the flat-roof leak and verify it is dry. Keep the ozone machine off and unplugged. <a href="https://app.todoist.com/app/task/6j4MQwqCqp24hX57" target="_blank" rel="noopener">Site preparation task</a>.</li>
-        <li><strong>After NEXT’s walkthrough sign-off:</strong> Build the <code>24&quot; × 36&quot;</code> clear hatch outside Front Door 4 on the unconditioned stair landing: snug <code>3/4&quot;</code> plywood lid, foam dust gasket, no lid batts or dam. <a href="https://app.todoist.com/app/task/6j3Rf8FVhMVQ7vQf" target="_blank" rel="noopener">Hatch task</a>.</li>
-        <li><strong>Walkway and service platform:</strong> After walkthrough sign-off, build a continuous <code>24&quot;</code> wood walkway, <code>15.8 ft</code> long, and level <code>30&quot; × 30&quot;</code> wood platform. NEXT must confirm equipment-specific vibration/mounting hardware before anyone buys or installs pads. <a href="https://app.todoist.com/app/task/6j3RvWq3q6RRFXf7" target="_blank" rel="noopener">Walkway task</a> · <a href="https://app.todoist.com/app/task/6j3j3pqfM4GC53Qf" target="_blank" rel="noopener">Platform task</a>.</li>
-        <li><strong>Service electrical:</strong> After walkthrough sign-off, provide the <code>120V</code> GFCI outlet within <code>25 ft</code> and permanent switched LED attic light; agree with NEXT’s electrician who connects it. <a href="https://app.todoist.com/app/task/6j3RvWhHcpMmCjP7" target="_blank" rel="noopener">Outlet task</a> · <a href="https://app.todoist.com/app/task/6hvjQJgpw2W5VcQf" target="_blank" rel="noopener">Light task</a>.</li>
-        <li><strong>After installation:</strong> Patch, finish and paint ceiling openings and the Dining Subpanel wall. Close the temporary NW bedroom-closet ceiling only after both the low-voltage thermostat cable and permanent hatch are ready. <a href="https://app.todoist.com/app/task/6hvj3CgXpVqrJgvf" target="_blank" rel="noopener">Finish task</a> · <a href="https://app.todoist.com/app/task/6j3Rf89g8M6hPPx7" target="_blank" rel="noopener">Closet close-in task</a>.</li>
+        <li><strong>Before NEXT starts:</strong> Keep the temporary NW bedroom-closet ceiling opening and Dining Subpanel wall open; clear room and hallway obstructions.</li>
+        <li><strong>Before attic work:</strong> Repair the flat-roof leak and verify it is dry. Keep the ozone machine off and unplugged.</li>
+        <li><strong>After NEXT’s walkthrough sign-off:</strong> Build the <code>24&quot; × 36&quot;</code> clear hatch outside Front Door 4 on the unconditioned stair landing: snug <code>3/4&quot;</code> plywood lid, foam dust gasket, no lid batts or dam.</li>
+        <li><strong>Walkway and service platform:</strong> After walkthrough sign-off, build a continuous <code>24&quot;</code> wood walkway, <code>15.8 ft</code> long, and level <code>30&quot; × 30&quot;</code> wood platform. NEXT must confirm equipment-specific vibration/mounting hardware before anyone buys or installs pads.</li>
+        <li><strong>Service electrical:</strong> After walkthrough sign-off, provide the <code>120V</code> GFCI outlet within <code>25 ft</code> and permanent switched LED attic light; agree with NEXT’s electrician who connects it.</li>
+        <li><strong>After installation:</strong> Patch, finish and paint ceiling openings and the Dining Subpanel wall. Close the temporary NW bedroom-closet ceiling only after both the low-voltage thermostat cable and permanent hatch are ready.</li>
       </ol>
     </div>
   </div>
@@ -58,8 +58,8 @@ The attic furnace needs a permanent Door 4 hatch, service walkway and sidewall e
 
 ## Questions for Serge and Alex at the Planning Visit
 
-- **Hatch:** Confirm the 24"×36" clear markout outside Door 4, joists and ceiling fire protection. Photograph the markout; do not cut yet. Check the furnace’s 14.19"×29" end-first carry route and duct access ([hatch task](https://app.todoist.com/app/task/6j3RvWmJ329qPCc7)).
-- **Panel:** Confirm NEXT can use John’s mounted Eaton 125A Dining Subpanel box and identify feeder entry. Obtain electrician sign-off for the 80A feed and conditional 100A main breaker before wiring or closing the wall ([panel task](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)).
+- **Hatch:** Confirm the 24"×36" clear markout outside Door 4, joists and ceiling fire protection. Photograph the markout; do not cut yet. Check the furnace’s 14.19"×29" end-first carry route and duct access.
+- **Panel:** Confirm NEXT can use John’s mounted Eaton 125A Dining Subpanel box and identify feeder entry. Obtain electrician sign-off for the 80A feed and conditional 100A main breaker before wiring or closing the wall.
 - **Exhaust:** Confirm horizontal sidewall clearance: ≥4 ft to the lot line, comparing South wall with West rear-yard wall. No flat-roof cuts.
 - **Light and mounting:** Agree who connects the permanent switched LED attic light and when. Confirm furnace-specific mounting/vibration hardware before buying pads, and list attic/wall preparations needed before NEXT starts.
 

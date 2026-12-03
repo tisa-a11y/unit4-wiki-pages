@@ -4450,8 +4450,29 @@
       let appliedCount = 0;
       const srcDims = d.dimensions || d.measured_dimensions;
       if (srcDims && typeof srcDims === 'object') {
+        const RUN_KEYS = ['wall_width_in', 'left_base_cab_in', 'range_opening_in', 'right_base_cab_in'];
+        const candRun = {};
+        let anyRunProvided = false;
+        let anyRunInvalid = false;
+        RUN_KEYS.forEach((rk) => {
+          if (Object.prototype.hasOwnProperty.call(srcDims, rk)) {
+            anyRunProvided = true;
+            const u = srcDims[rk];
+            const rv = (u && typeof u === 'object') ? u.value : u;
+            const vv = validFinite(rv, DIM_BOUNDS[rk]);
+            if (vv === null) anyRunInvalid = true;
+            else candRun[rk] = vv;
+          }
+        });
+        const effW = ('wall_width_in' in candRun) ? candRun.wall_width_in : (Number(state.dimensions.wall_width_in.value) || 66.25);
+        const effL = ('left_base_cab_in' in candRun) ? candRun.left_base_cab_in : (Number(state.dimensions.left_base_cab_in.value) || 18);
+        const effR = ('range_opening_in' in candRun) ? candRun.range_opening_in : (Number(state.dimensions.range_opening_in.value) || 30);
+        const effN = ('right_base_cab_in' in candRun) ? candRun.right_base_cab_in : (Number(state.dimensions.right_base_cab_in.value) || 18);
+        const runValidAndFits = !anyRunProvided || (!anyRunInvalid && (effL + effR + effN) <= (effW + 0.5));
+
         Object.keys(srcDims).forEach((k) => {
           if (!Object.prototype.hasOwnProperty.call(DIM_BOUNDS, k) || !state.dimensions[k]) return;
+          if (RUN_KEYS.includes(k) && !runValidAndFits) return;
           const upd = srcDims[k];
           const rawV = (upd && typeof upd === 'object') ? upd.value : upd;
           const v = validFinite(rawV, DIM_BOUNDS[k]);

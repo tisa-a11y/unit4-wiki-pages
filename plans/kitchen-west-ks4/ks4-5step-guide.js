@@ -401,151 +401,70 @@
     `;
   }
 
-  const KS4_CREW_SLOTS = {
-    "ks4-live": {
-        "where": [
-            "Stand in Kitchen facing West Range Wall (0\" at South step corner; 33\" C/L).",
-            "Párate en Cocina frente al Muro Oeste (0\" en esquina Sur; eje 33\")."
+  function buildKs4CrewSlots() {
+    const lIn = fmtFrac(Number(state.leftCabIn) || 18);
+    const rIn = fmtFrac(Number(state.rangeOpenIn) || 30);
+    const nIn = fmtFrac(Number(state.rightCabIn) || 18);
+    const rEnd = fmtFrac((Number(state.leftCabIn) || 18) + (Number(state.rangeOpenIn) || 30));
+    const clIn = fmtFrac((Number(state.leftCabIn) || 18) + (Number(state.rangeOpenIn) || 30) / 2);
+    const cH = fmtFrac(Number(state.ceilingHeightIn) || 121.5);
+    const ctrH = fmtFrac(Number(state.counterHeightIn) || 36);
+    return {
+      "ks4-live": {
+        where: [`Stand in Kitchen facing West Range Wall (0" at South step corner; ${clIn}" C/L).`, `Párate en Cocina frente al Muro Oeste (0" en esquina Sur; eje ${clIn}").`],
+        actions: [
+          [`Mark the ${clIn}" vertical hood and range centerline from the South wall corner.`, `Marcar el eje vertical de campana y estufa a ${clIn}" del muro Sur.`],
+          ['Measure and mark the 67"–68" hood base height off the subfloor (+t).', 'Medir y marcar la altura de campana a 67"–68" desde el subpiso (+t).'],
+          [`Verify ${lIn}" South cabinet, ${rIn}" range opening, and ${nIn}" North cabinet widths.`, `Verificar ancho de gabinete Sur ${lIn}", vano de estufa ${rIn}" y gabinete Norte ${nIn}".`]
         ],
-        "actions": [
-            [
-                "Mark the 33\" vertical hood and range centerline from the South wall corner.",
-                "Marcar el eje vertical de campana y estufa a 33\" del muro Sur."
-            ],
-            [
-                "Measure and mark the 67\"–68\" hood base height off the subfloor (+t).",
-                "Medir y marcar la altura de campana a 67\"–68\" desde el subpiso (+t)."
-            ],
-            [
-                "Verify 18\" South cabinet, 30\" range opening, and 18\" North cabinet widths.",
-                "Verificar ancho de gabinete Sur 18\", vano de estufa 30\" y gabinete Norte 18\"."
-            ]
+        guard: ['Hold wallboard until rough-in framing, duct, gas, and wire photos pass.', 'Mantener muro abierto hasta revisar fotos de refuerzo, ducto, gas y contacto.'],
+        check: [`Photograph tape measure on the ${clIn}" centerline and hood base mark.`, `Fotografiar cinta en el eje de ${clIn}" y marca de campana en el muro.`]
+      },
+      "hood-s1": {
+        where: [`West Range Wall open stud cavity centered on ${clIn}" hood axis.`, `Postes abiertos del Muro Oeste centrados en el eje de ${clIn}".`],
+        actions: [
+          ['Fasten 3" structural screws through each stud end into the 2×10 hood blocking.', 'Asegurar tornillos estructurales de 3" en cada poste del refuerzo 2×10 de campana.'],
+          [`Anchor the upper 2×6 chimney frame block tight under the ${cH}" ceiling plate.`, `Anclar el refuerzo 2×6 superior de chimenea bajo el techo de ${cH}".`],
+          [`Plumb and level stud and blocking faces within 1/8" across the ${rIn}" hood zone.`, 'Revisar con regla de 4 pies que postes y refuerzo queden planos (máx. 1/8") en el muro.']
         ],
-        "guard": [
-            "Hold wallboard until rough-in framing, duct, gas, and wire photos pass.",
-            "Mantener muro abierto hasta revisar fotos de refuerzo, ducto, gas y contacto."
+        guard: ['Keep wood blocking flush with stud faces before 1/2" backer board.', 'Mantener refuerzos al ras del poste antes de instalar placa de 1/2".'],
+        check: ['Photograph installed 2×10 and 2×6 blocking with tape measure in frame.', 'Fotografiar refuerzos 2×10 y 2×6 con cinta métrica en el muro abierto.']
+      },
+      "hood-s2": {
+        where: ['Upper West Range Wall inside the 8-5/8" × 7-1/2" chimney shroud zone.', 'Parte alta del Muro Oeste dentro del trazo de chimenea de 8-5/8" × 7-1/2".'],
+        actions: [
+          ['Set the flush 1-gang hood outlet box with 1" tile ring at 83"–86" AFF.', 'Instalar caja eléctrica 1-gang de campana con anillo de 1" a 83"–86" del piso.'],
+          ['Pull dedicated 14/2 copper cable (#8 15A) with 18" whip and panel breaker lock.', 'Tender cable 14/2 (#8 15A) al contacto de campana con punta de 18" y seguro.'],
+          ['Connect and seal the 6" rigid metal exhaust duct with UL-181 foil tape.', 'Conectar y sellar el ducto metálico rígido de 6" de campana con cinta UL-181.']
         ],
-        "check": [
-            "Photograph tape measure on the 33\" centerline and hood base mark.",
-            "Fotografiar cinta en el eje de 33\" y marca de campana en el muro."
-        ]
-    },
-    "hood-s1": {
-        "where": [
-            "West Range Wall open stud cavity centered on 33\" hood axis.",
-            "Postes abiertos del Muro Oeste centrados en el eje de 33\"."
+        guard: ['Avoid flexible duct; keep kitchen hood exhaust separate from furnace ducting.', 'Evitar ducto flexible y mantener el ducto de campana separado de calefacción.'],
+        check: ['Photograph 6" rigid duct joint, 1" mud ring projection, and labeled #8 cable.', 'Fotografiar unión del ducto de 6", anillo de 1" y cable #8 en el muro.']
+      },
+      "range-gas": {
+        where: [`Lower West Range Wall inside the ${rIn}" rear range pocket (${lIn}"–${rEnd}" N).`, `Parte baja del Muro Oeste detrás de la estufa de ${rIn}" (${lIn}"–${rEnd}" Norte).`],
+        actions: [
+          ['Install the 1/2" gas shutoff valve at 9/16"–4-15/16" height (max 2" from wall).', 'Instalar válvula de gas de 1/2" a 9/16"–4-15/16" del piso (máx. 2" del muro).'],
+          ['Install the dedicated 120V/15A grounded range outlet (#7 14/2) in the low pocket.', 'Instalar contacto dedicado 120V/15A de estufa (#7 14/2) en la parte baja del muro.'],
+          ['Test threaded gas joints with leak-detection solution before sliding range back.', 'Probar uniones de gas detrás de la estufa con solución jabonosa antes de cerrar.']
         ],
-        "actions": [
-            [
-                "Fasten 3\" structural screws through each stud end into the 2×10 hood blocking.",
-                "Asegurar tornillos estructurales de 3\" en cada poste del refuerzo 2×10 de campana."
-            ],
-            [
-                "Anchor the upper 2×6 chimney frame block tight under the 121-1/2\" ceiling plate.",
-                "Anclar el refuerzo 2×6 superior de chimenea bajo el techo de 121-1/2\"."
-            ],
-            [
-                "Plumb and level stud and blocking faces within 1/8\" across the 30\" hood zone.",
-                "Revisar con regla de 4 pies que postes y refuerzo queden planos (<= 1/8\") en el muro."
-            ]
+        guard: ['Do not wire a 240V range receptacle; Viking gas range uses 120V/15A.', 'Evitar contacto de 240V; la estufa Viking usa contacto 120V/15A en muro.'],
+        check: ['Photograph tape measure confirming max 2" gas valve depth and low 120V outlet.', 'Fotografiar cinta confirmando válvula máx. 2" del muro y contacto 120V.']
+      },
+      "tile-plan": {
+        where: [`West Range Wall above the ${ctrH}" counter up to the ${cH}" ceiling.`, `Muro Oeste sobre cubierta de ${ctrH}" hasta el techo de ${cH}".`],
+        actions: [
+          ['Fasten 1/2" cement backer board directly to studs with zero stud shims.', 'Instalar placa de cemento de 1/2" directo a postes del muro sin calzas.'],
+          ['Set W1 and W2 counter outlet boxes with 1" tile mud rings at 44" height.', 'Instalar contactos W1 y W2 de cubierta con anillos de 1" para azulejo a 44".'],
+          [`Lay out centered wall tile on the ${clIn}" axis with ceramic bullnose left edge.`, `Trazar azulejo centrado en el eje de ${clIn}" con remate cerámico en el muro.`]
         ],
-        "guard": [
-            "Keep wood blocking flush with stud faces before 1/2\" backer board.",
-            "Mantener refuerzos al ras del poste antes de instalar placa de 1/2\"."
-        ],
-        "check": [
-            "Photograph installed 2×10 and 2×6 blocking with tape measure in frame.",
-            "Fotografiar refuerzos 2×10 y 2×6 con cinta métrica en el muro abierto."
-        ]
-    },
-    "hood-s2": {
-        "where": [
-            "Upper West Range Wall inside the 8-5/8\" × 7-1/2\" chimney shroud zone.",
-            "Parte alta del Muro Oeste dentro del trazo de chimenea de 8-5/8\" × 7-1/2\"."
-        ],
-        "actions": [
-            [
-                "Set the flush 1-gang hood outlet box with 1\" tile ring at 83\"–86\" AFF.",
-                "Instalar caja eléctrica 1-gang de campana con anillo de 1\" a 83\"–86\" del piso."
-            ],
-            [
-                "Pull dedicated 14/2 copper cable (#8 15A) with 18\" whip and panel breaker lock.",
-                "Tender cable 14/2 (#8 15A) al contacto de campana con punta de 18\" y seguro."
-            ],
-            [
-                "Connect and seal the 6\" rigid metal exhaust duct with UL-181 foil tape.",
-                "Conectar y sellar el ducto metálico rígido de 6\" de campana con cinta UL-181."
-            ]
-        ],
-        "guard": [
-            "Avoid flexible duct; keep kitchen hood exhaust separate from furnace ducting.",
-            "Evitar ducto flexible y mantener el ducto de campana separado de calefacción."
-        ],
-        "check": [
-            "Photograph 6\" rigid duct joint, 1\" mud ring projection, and labeled #8 cable.",
-            "Fotografiar unión del ducto de 6\", anillo de 1\" y cable #8 en el muro."
-        ]
-    },
-    "range-gas": {
-        "where": [
-            "Lower West Range Wall inside the 30\" rear range pocket (18\"–48\" N).",
-            "Parte baja del Muro Oeste detrás de la estufa de 30\" (18\"–48\" Norte)."
-        ],
-        "actions": [
-            [
-                "Install the 1/2\" gas shutoff valve at 9/16\"–4-15/16\" height (<= 2\" from wall).",
-                "Instalar válvula de gas de 1/2\" a 9/16\"–4-15/16\" del piso (<= 2\" del muro)."
-            ],
-            [
-                "Install the dedicated 120V/15A grounded range outlet (#7 14/2) in the low pocket.",
-                "Instalar contacto dedicado 120V/15A de estufa (#7 14/2) en la parte baja del muro."
-            ],
-            [
-                "Test threaded gas joints with leak-detection solution before sliding range back.",
-                "Probar uniones de gas detrás de la estufa con solución jabonosa antes de cerrar."
-            ]
-        ],
-        "guard": [
-            "Do not wire a 240V range receptacle; Viking gas range uses 120V/15A.",
-            "Evitar contacto de 240V; la estufa Viking usa contacto 120V/15A en muro."
-        ],
-        "check": [
-            "Photograph tape measure confirming <= 2\" gas valve depth and low 120V outlet.",
-            "Fotografiar cinta confirmando válvula <= 2\" del muro y contacto 120V."
-        ]
-    },
-    "tile-plan": {
-        "where": [
-            "West Range Wall above the 36\" counter up to the 121-1/2\" ceiling.",
-            "Muro Oeste sobre cubierta de 36\" hasta el techo de 121-1/2\"."
-        ],
-        "actions": [
-            [
-                "Fasten 1/2\" cement backer board directly to studs with zero stud shims.",
-                "Instalar placa de cemento de 1/2\" directo a postes del muro sin calzas."
-            ],
-            [
-                "Set W1 and W2 counter outlet boxes with 1\" tile mud rings at 44\" height.",
-                "Instalar contactos W1 y W2 de cubierta con anillos de 1\" para azulejo a 44\"."
-            ],
-            [
-                "Lay out centered wall tile on the 33\" axis with ceramic bullnose left edge.",
-                "Trazar azulejo centrado en el eje de 33\" con remate cerámico en el muro."
-            ]
-        ],
-        "guard": [
-            "Avoid metal or Schluter tile edge strips, 45° miters, and 4\" counter curbs.",
-            "Evitar perfiles metálicos en azulejo, cortes 45° y zoclo de 4\" en cubierta."
-        ],
-        "check": [
-            "Photograph centered tile layout, 1\" W1/W2 rings, and zero-metal left edge.",
-            "Fotografiar trazo de azulejo centrado, anillos 1\" y orilla sin metal."
-        ]
-    }
-};
+        guard: ['Avoid metal or Schluter tile edge strips, 45° miters, and 4" counter curbs.', 'Evitar perfiles metálicos en azulejo, cortes 45° y zoclo de 4" en cubierta.'],
+        check: ['Photograph centered tile layout, 1" W1/W2 rings, and zero-metal left edge.', 'Fotografiar trazo de azulejo centrado, anillos 1" y orilla sin metal.']
+      }
+    };
+  }
 
   function renderKs4CrewSlots(planId) {
-    const cfg = KS4_CREW_SLOTS[planId];
+    const cfg = buildKs4CrewSlots()[planId];
     if (!cfg) return "";
     state.stepChecks = state.stepChecks || {};
     return `
@@ -1947,7 +1866,7 @@
               <text x="213" y="96" font-size="6.8" fill="#485563">${L('8-5/8" flue cover', 'cubierta 8-5/8"', 'кожух 8-5/8"')}</text>
 
               <rect x="127" y="${hoodTopY}" width="126" height="${(hoodBotY - hoodTopY).toFixed(1)}" fill="none" stroke="#131A22" stroke-width="1.1" stroke-dasharray="4 3"/>
-              <text x="258" y="${(hoodBotY - 12).toFixed(1)}" font-size="6.8" font-weight="700" fill="#131A22">${L('30" hood width', 'campana 30"', 'вытяжка 30"')}</text>
+              <text x="258" y="${(hoodBotY - 12).toFixed(1)}" font-size="6.8" font-weight="700" fill="#131A22">${L(`${fmtFrac(rngInAll)}" hood width`, `campana ${fmtFrac(rngInAll)}"`, `вытяжка ${fmtFrac(rngInAll)}"`)}</text>
               <text x="258" y="${(hoodBotY - 3).toFixed(1)}" font-size="6.2" fill="#485563">${L('(blocking inside)', '(madera dentro)', '(доска внутри)')}</text>
 
               <rect x="${blkX0.toFixed(1)}" y="${ceilY1}" width="${blkW.toFixed(1)}" height="${upBlkH}" fill="url(#woodHatchS1)" stroke="#A15206" stroke-width="1.7"/>
@@ -2391,7 +2310,7 @@
           <div class="sheet-head">
             <div>
               <div class="sheet-title">${L("Step 4 — Stove Gas Pipe & Outlet Check", "Paso 4 — Posición del Gas y Contacto de la Estufa", "Шаг 4 — Проверка газового вывода и розетки плиты")}</div>
-              <div class="sheet-sub">${L("Just 2 things to check behind the 30\" Viking: 4-15/16\" max height & gas pokes out 2\" max", "Solo 2 cosas que verificar atrás de la Viking de 30\": altura máx. 4-15/16\" y que el gas no salga más de 2\"", "Две главные проверки за плитой Viking 30\": высота макс. 4-15/16\" и вылет газа не более 2\"")}</div>
+              <div class="sheet-sub">${L(`Just 2 things to check behind the ${fmtFrac(rngInAll)}" Viking: 4-15/16" max height & gas pokes out 2" max`, `Solo 2 cosas que verificar atrás de la Viking de ${fmtFrac(rngInAll)}": altura máx. 4-15/16" y que el gas no salga más de 2"`, `Две главные проверки за плитой Viking ${fmtFrac(rngInAll)}": высота макс. 4-15/16" и вылет газа не более 2"`)}</div>
             </div>
             <span class="compass">${L('MAX 4-15/16"', 'MÁX 4-15/16"', 'МАКС. 4-15/16"')}</span>
           </div>
@@ -2401,13 +2320,13 @@
 
           <div class="ks4-svg-wrap" id="s4SvgWrap">
             <svg class="ks4-svg" id="s4Svg" viewBox="0 0 380 288" xmlns="http://www.w3.org/2000/svg">
-              <text x="190" y="16" text-anchor="middle" font-size="8.0" font-weight="700" fill="#184E77">${L('BACK WALL BEHIND THE 30" STOVE', 'MURO TRASERO DETRÁS DE LA ESTUFA DE 30"', 'СТЕНА ЗА ГАЗОВОЙ ПЛИТОЙ 30"')}</text>
+              <text x="190" y="16" text-anchor="middle" font-size="8.0" font-weight="700" fill="#184E77">${L(`BACK WALL BEHIND THE ${fmtFrac(rngInAll)}" STOVE`, `MURO TRASERO DETRÁS DE LA ESTUFA DE ${fmtFrac(rngInAll)}"`, `СТЕНА ЗА ГАЗОВОЙ ПЛИТОЙ ${fmtFrac(rngInAll)}"`)}</text>
 
               <rect x="65" y="26" width="250" height="122" rx="4" fill="#FAFBFD" stroke="#8C9BAB" stroke-width="1.4" stroke-dasharray="5 3"/>
               <line x1="20" y1="148" x2="360" y2="148" stroke="#131A22" stroke-width="2.2"/>
-              <text x="65" y="161" text-anchor="middle" font-size="7.2" fill="#485563">${L('Left edge (18")', 'Borde izq. (18")', 'Лев. край (18")')}</text>
+              <text x="65" y="161" text-anchor="middle" font-size="7.2" fill="#485563">${L(`Left edge (${fmtFrac(leftInAll)}")`, `Borde izq. (${fmtFrac(leftInAll)}")`, `Лев. край (${fmtFrac(leftInAll)}")`)}</text>
               <text x="190" y="161" text-anchor="middle" font-size="7.2" font-weight="700" fill="#184E77">${L(`Center (${fmtFrac(clFromSouthIn)}")`, `Centro (${fmtFrac(clFromSouthIn)}")`, `Ось (${fmtFrac(clFromSouthIn)}")`)}</text>
-              <text x="315" y="161" text-anchor="middle" font-size="7.2" fill="#485563">${L('Right edge (48")', 'Borde der. (48")', 'Прав. край (48")')}</text>
+              <text x="315" y="161" text-anchor="middle" font-size="7.2" fill="#485563">${L(`Right edge (${fmtFrac(leftInAll + rngInAll)}")`, `Borde der. (${fmtFrac(leftInAll + rngInAll)}")`, `Прав. край (${fmtFrac(leftInAll + rngInAll)}")`)}</text>
 
               <line x1="48" y1="92" x2="332" y2="92" stroke="#B42318" stroke-width="1.8" stroke-dasharray="5 3"/>
               <rect x="64" y="42" width="252" height="44" rx="4" fill="#FEECEB" stroke="#B42318" stroke-width="1"/>
@@ -3322,21 +3241,30 @@
       let guideApplied = false;
 
       if (dims && typeof dims === "object") {
-        const candW = readDimVal(dims, "wall_width_in");
-        const nextW = (candW !== null && candW >= 36 && candW <= 120) ? candW : state.wallWidthIn;
-        const candL = readDimVal(dims, "left_base_cab_in");
-        const candR = readDimVal(dims, "range_opening_in");
-        const candN = readDimVal(dims, "right_base_cab_in");
-        const nextL = (candL !== null && candL >= 6 && candL <= 48) ? candL : state.leftCabIn;
-        const nextR = (candR !== null && candR >= 20 && candR <= 60) ? candR : state.rangeOpenIn;
-        const nextN = (candN !== null && candN >= 6 && candN <= 48) ? candN : state.rightCabIn;
-        const runFits = (nextL + nextR + nextN) <= (nextW + 0.5);
+        const RUN_SPECS = { wall_width_in: [36, 120], left_base_cab_in: [6, 48], range_opening_in: [20, 60], right_base_cab_in: [6, 48] };
+        let anyRunProvided = false;
+        let anyRunInvalid = false;
+        const candRun = {};
+        Object.keys(RUN_SPECS).forEach((rk) => {
+          if (Object.prototype.hasOwnProperty.call(dims, rk)) {
+            anyRunProvided = true;
+            const v = readDimVal(dims, rk);
+            const b = RUN_SPECS[rk];
+            if (v === null || v < b[0] || v > b[1]) anyRunInvalid = true;
+            else candRun[rk] = v;
+          }
+        });
+        const nextW = ("wall_width_in" in candRun) ? candRun.wall_width_in : state.wallWidthIn;
+        const nextL = ("left_base_cab_in" in candRun) ? candRun.left_base_cab_in : state.leftCabIn;
+        const nextR = ("range_opening_in" in candRun) ? candRun.range_opening_in : state.rangeOpenIn;
+        const nextN = ("right_base_cab_in" in candRun) ? candRun.right_base_cab_in : state.rightCabIn;
+        const runFits = !anyRunProvided || (!anyRunInvalid && (nextL + nextR + nextN) <= (nextW + 0.5));
 
-        if (candW !== null && candW >= 36 && candW <= 120 && runFits) { state.wallWidthIn = candW; guideApplied = true; }
         if (runFits) {
-          if (candL !== null && candL >= 6 && candL <= 48) { state.leftCabIn = candL; guideApplied = true; }
-          if (candR !== null && candR >= 20 && candR <= 60) { state.rangeOpenIn = candR; guideApplied = true; }
-          if (candN !== null && candN >= 6 && candN <= 48) { state.rightCabIn = candN; guideApplied = true; }
+          if ("wall_width_in" in candRun) { state.wallWidthIn = candRun.wall_width_in; guideApplied = true; }
+          if ("left_base_cab_in" in candRun) { state.leftCabIn = candRun.left_base_cab_in; guideApplied = true; }
+          if ("range_opening_in" in candRun) { state.rangeOpenIn = candRun.range_opening_in; guideApplied = true; }
+          if ("right_base_cab_in" in candRun) { state.rightCabIn = candRun.right_base_cab_in; guideApplied = true; }
         }
         const ch = readDimVal(dims, "ceiling_height_in");
         if (ch !== null && ch >= 84 && ch <= 168) { state.ceilingHeightIn = ch; guideApplied = true; }

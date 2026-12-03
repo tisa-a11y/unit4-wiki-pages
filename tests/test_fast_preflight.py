@@ -78,6 +78,7 @@ global.document = {{
   querySelector(){{ return null; }}, querySelectorAll(){{ return []; }}
 }};
 global.navigator = {{ language: 'en-US' }};
+global.requestAnimationFrame = () => {{}};
 global.URLSearchParams = URLSearchParams;
 eval(fs.readFileSync({_json.dumps(ks4_ren_path)}, 'utf8'));
 eval(fs.readFileSync({_json.dumps(ks4_guide_path)}, 'utf8'));
@@ -89,7 +90,12 @@ const metaOnlyRes = capturedInit.onRefresh({{ ok: true, meta: {{ baseRev: 'rev-m
 const emptyDimsRes = capturedInit.onRefresh({{ data: {{ dimensions: {{}} }} }});
 const unknownDimRes = capturedInit.onRefresh({{ data: {{ dimensions: {{ unknown_foo_in: {{ value: 42 }} }} }} }});
 const bpOnlyHiddenRes = capturedInit.onRefresh({{ data: {{ dimensions: {{ left_chase_width_in: {{ value: 8 }} }} }} }});
-const overwideRunRes = capturedInit.onRefresh({{ data: {{ dimensions: {{ left_base_cab_in: {{ value: 30 }}, range_opening_in: {{ value: 30 }}, right_base_cab_in: {{ value: 30 }} }} }} }});
+const overwideHiddenRes = capturedInit.onRefresh({{ data: {{ dimensions: {{ left_base_cab_in: {{ value: 30 }}, range_opening_in: {{ value: 30 }}, right_base_cab_in: {{ value: 30 }} }} }} }});
+const afterOverwideGuideLeft = window.U4GUIDE.getState().leftCabIn;
+const afterOverwideRenLeft = window.U4PLAN.getState().dimensions.left_base_cab_in.value;
+els['blueprint-sheet-shell'].hidden = false;
+const overwideVisibleRes = capturedInit.onRefresh({{ data: {{ dimensions: {{ left_base_cab_in: {{ value: 30 }}, range_opening_in: {{ value: 30 }}, right_base_cab_in: {{ value: 30 }} }} }} }});
+els['blueprint-sheet-shell'].hidden = true;
 const renEmptyDims = window.U4PLAN.applyLiveData({{ dimensions: {{}} }});
 const renUnknownDim = window.U4PLAN.applyLiveData({{ dimensions: {{ unknown_foo_in: {{ value: 42 }} }} }});
 const renInvalidDim = window.U4PLAN.applyLiveData({{ dimensions: {{ floor_buildup_t_in: {{ value: null }}, wall_width_in: {{ value: '' }} }} }});
@@ -114,6 +120,15 @@ const okRes = capturedInit.onRefresh({{
   }}
 }});
 const afterHtml = els['u4gBody'].innerHTML;
+window.U4GUIDE.openStep('hood-s1');
+const s2Html = els['u4gBody'].innerHTML;
+window.U4GUIDE.openStep('hood-s2');
+const s3Html = els['u4gBody'].innerHTML;
+window.U4GUIDE.openStep('range-gas');
+const s4Html = els['u4gBody'].innerHTML;
+window.U4GUIDE.openStep('tile-plan');
+const s5Html = els['u4gBody'].innerHTML;
+window.U4GUIDE.openStep('ks4-live');
 
 // 3. Subsequent null/empty floor_buildup_t_in MUST be rejected and preserve floorT=0.5 (never erase to 0!)
 const nullFloorRes = capturedInit.onRefresh({{
@@ -123,7 +138,7 @@ const afterNullState = window.U4GUIDE.getState();
 const renState = window.U4PLAN.getState();
 
 console.log(JSON.stringify({{
-  emptyRes, nullRes, metaOnlyRes, emptyDimsRes, unknownDimRes, bpOnlyHiddenRes, overwideRunRes,
+  emptyRes, nullRes, metaOnlyRes, emptyDimsRes, unknownDimRes, bpOnlyHiddenRes, overwideHiddenRes, overwideVisibleRes, afterOverwideGuideLeft, afterOverwideRenLeft,
   renEmptyDims, renUnknownDim, renInvalidDim,
   okRes, nullFloorRes,
   preservedFloorT: afterNullState.floorT,
@@ -141,19 +156,25 @@ console.log(JSON.stringify({{
   hasShiftedCenterline: afterHtml.includes('<line x1="200.8" y1='),
   hasUpperBlock1145To120: afterHtml.includes('114-1/2"–120" · 1 bay'),
   has40CounterAnd30Clear: afterHtml.includes('40" counter') && afterHtml.includes('30" clear'),
+  hasStep2Center39And114: s2Html.includes('CENTERLINE = 39"') && s2Html.includes('114-1/2"–120"'),
+  hasStep3Center39And120: s3Html.includes('(Center = 39")') && s3Html.includes('KITCHEN CEILING (120")'),
+  hasStep4Edges24And54: s4Html.includes('Left edge (24")') && s4Html.includes('Center (39")') && s4Html.includes('Right edge (54")') && !s4Html.includes('Left edge (18")') && !s4Html.includes('Right edge (48")'),
+  hasStep5AreaAnd40Ctr: s5Html.includes('37.8 sq ft') && s5Html.includes('68" × 80"') && s5Html.includes('FLAT 40" COUNTER'),
   has70Hood: afterHtml.includes('>70"<')
 }}));
 """
         proc = _sp.run([node_bin, "-"], input=harness, capture_output=True, text=True, check=True)
         res = _json.loads(proc.stdout.strip().splitlines()[-1])
-        for rej_key in ("emptyRes", "nullRes", "metaOnlyRes", "emptyDimsRes", "unknownDimRes", "bpOnlyHiddenRes", "overwideRunRes", "renEmptyDims", "renUnknownDim", "renInvalidDim", "nullFloorRes"):
+        for rej_key in ("emptyRes", "nullRes", "metaOnlyRes", "emptyDimsRes", "unknownDimRes", "bpOnlyHiddenRes", "overwideHiddenRes", "overwideVisibleRes", "renEmptyDims", "renUnknownDim", "renInvalidDim", "nullFloorRes"):
             self.assertFalse(res[rej_key], f"{rej_key} should be False: {res}")
         self.assertTrue(res["okRes"], res)
+        self.assertEqual(res["afterOverwideGuideLeft"], 18, res)
+        self.assertEqual(res["afterOverwideRenLeft"], 18, res)
         self.assertEqual(res["preservedFloorT"], 0.5, res)
         self.assertFalse(res["preservedUndecided"], res)
         self.assertEqual(res["renWallW"], 68.0, res)
         self.assertEqual(res["renFloorT"], 0.5, res)
-        for pos_key in ("changed", "has68WidthSvg", "hasLeft24Rect", "hasRight12Rect", "hasLeft24Label", "hasRight12Label", "hasNoStale18Label", "has120CeilAnd39Center", "hasShiftedCenterline", "hasUpperBlock1145To120", "has40CounterAnd30Clear", "has70Hood"):
+        for pos_key in ("changed", "has68WidthSvg", "hasLeft24Rect", "hasRight12Rect", "hasLeft24Label", "hasRight12Label", "hasNoStale18Label", "has120CeilAnd39Center", "hasShiftedCenterline", "hasUpperBlock1145To120", "has40CounterAnd30Clear", "hasStep2Center39And114", "hasStep3Center39And120", "hasStep4Edges24And54", "hasStep5AreaAnd40Ctr", "has70Hood"):
             self.assertTrue(res[pos_key], f"{pos_key} should be True: {res}")
 
 
