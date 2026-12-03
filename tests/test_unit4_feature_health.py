@@ -260,7 +260,7 @@ class OfflineRepoContractTests(unittest.TestCase):
             re.UNICODE,
         )
         sched_re = re.compile(
-            r"(?:app\.todoist\.com|return oversized|November\s+23|23\s+de\s+noviembre|\bNov\.?\s+23\b|\bNov\.?\s+24\b"
+            r"(?:app\.todoist\.com|\bTodoist\b|return oversized|November\s+23|23\s+de\s+noviembre|\bNov\.?\s+23\b|\bNov\.?\s+24\b"
             r"|Installer\s*&\s*Date\s*Open|\bnot\s+assigned\b|\bassigned\s+(?:on\s+|for\s+|to\s+)?(?:November|Nov|December|Dec|\d)(?:\s+\d{1,2})?\b)",
             re.IGNORECASE | re.UNICODE,
         )
@@ -268,7 +268,7 @@ class OfflineRepoContractTests(unittest.TestCase):
             "href", "img", "src", "url", "pdf", "pdfEn", "pdfEs",
             "pathEn", "pathEs", "pathRu", "file", "asset", "id",
             "docEn", "docEs", "fileId", "key", "room", "parent", "group",
-            "pairId", "schema", "lang", "date", "updatedAt",
+            "pairId", "schema", "lang", "date", "updatedAt", "todoistBoard",
         })
         violations = []
 
@@ -321,17 +321,21 @@ class OfflineRepoContractTests(unittest.TestCase):
             raw_json = m.group(1).replace("<\\/script", "</script").replace("<\\!--", "<!--")
             walk_display(json.loads(raw_json), f"index.html[{var_name}]")
 
-        dec_block = re.search(r"const\s+DEFAULT_OPEN_DECISIONS\s*=\s*\[.*?\n\];", idx_clean, flags=re.DOTALL)
-        if dec_block:
-            check_text("index.html[DEFAULT_OPEN_DECISIONS]", dec_block.group(0))
-
-        ui_block = re.search(r"const\s+UI\s*=\s*\{.*?\n\};", idx_clean, flags=re.DOTALL)
-        if ui_block:
-            check_text("index.html[UI]", ui_block.group(0))
-
-        agenda_block = re.search(r"function\s+renderAgenda\b.*?\n\}", idx_clean, flags=re.DOTALL)
-        if agenda_block:
-            check_text("index.html[renderAgenda]", agenda_block.group(0))
+        # 2b. Fail-closed scan of all display-producing JS constants & functions in compiled index.html
+        required_script_blocks = (
+            ("DEFAULT_OPEN_DECISIONS", r"(?:const|var)\s+DEFAULT_OPEN_DECISIONS\s*=\s*\[.*?\n\];"),
+            ("UI", r"const\s+UI\s*=\s*\{.*?\n\};"),
+            ("decAgendaHTML", r"function\s+decAgendaHTML\s*\([^)]*\)\s*\{.*?\n\}"),
+            ("renderSessionNotes", r"function\s+renderSessionNotes\s*\([^)]*\)\s*\{.*?\n\}"),
+            ("renderInbox", r"function\s+renderInbox\s*\([^)]*\)\s*\{.*?\n\}"),
+            ("drawQueue", r"function\s+drawQueue\s*\([^)]*\)\s*\{.*?\n\}"),
+        )
+        for blk_name, blk_pat in required_script_blocks:
+            m_blk = re.search(blk_pat, idx_clean, flags=re.DOTALL)
+            if not m_blk:
+                violations.append(f"index.html: missing required script block {blk_name}")
+            else:
+                check_text(f"index.html[{blk_name}]", m_blk.group(0))
 
         # 3. Inspect source metadata & page files (including packets.json, documents.json, visuals.json)
         if repo_root is not None:
@@ -394,7 +398,42 @@ class OfflineRepoContractTests(unittest.TestCase):
         v_emb = self._collect_public_airlock_violations(mut_html_3)
         self.assertTrue(any("index.html[PACKETS]" in v and "John" in v for v in v_emb), msg=f"Expected embedded PACKETS leak caught, got {v_emb}")
 
-        # 4. Source packet / document / visual metadata display leaks must fail while href/img paths pass
+        # 4. Restored agenda text in decAgendaHTML must fail
+        mut_html_agenda = compiled_html.replace(
+            "Next-up decisions where field site checks matter",
+            "Next-up decisions where John's site knowledge matters",
+            1,
+        )
+        self.assertNotEqual(mut_html_agenda, compiled_html)
+        v_ag = self._collect_public_airlock_violations(mut_html_agenda)
+        self.assertTrue(
+            any("index.html[decAgendaHTML]: crew/vendor name" in v for v in v_ag),
+            msg=f"Expected decAgendaHTML crew violation, got {v_ag}",
+        )
+
+        # 5. Restored session-note placeholder / Todoist copy in renderSessionNotes must fail
+        mut_html_sess = compiled_html.replace(
+            'placeholder="e.g. Frame the hall-door infill once electrical rough-in passes"',
+            'placeholder="e.g. John: frame the hall-door infill once the panel is here"',
+            1,
+        )
+        self.assertNotEqual(mut_html_sess, compiled_html)
+        v_sess = self._collect_public_airlock_violations(mut_html_sess)
+        self.assertTrue(
+            any("index.html[renderSessionNotes]: crew/vendor name" in v for v in v_sess),
+            msg=f"Expected renderSessionNotes crew violation, got {v_sess}",
+        )
+
+        # 6. Renaming a required display-producing function must fail closed (never silently skip)
+        mut_html_missing = compiled_html.replace("function decAgendaHTML(", "function renamedAgendaFn(", 1)
+        self.assertNotEqual(mut_html_missing, compiled_html)
+        v_miss = self._collect_public_airlock_violations(mut_html_missing)
+        self.assertTrue(
+            any("index.html: missing required script block decAgendaHTML" in v for v in v_miss),
+            msg=f"Expected fail-closed missing script block violation, got {v_miss}",
+        )
+
+        # 7. Source packet / document / visual metadata display leaks must fail while href/img paths pass
         v3 = self._collect_public_airlock_violations(
             compiled_html,
             extra_metadata_objs=[
