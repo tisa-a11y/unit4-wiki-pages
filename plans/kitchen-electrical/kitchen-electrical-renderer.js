@@ -1380,20 +1380,25 @@
     const isDining = state.east_view_side === 'dining';
     const ox = 98;
     const oy = 108;
-    const px = (st) => ox + st * S;
+    /* True Interior Face-On Right-Hand Orientation:
+       - Kitchen side (FACING EAST): Left = North (126-1/4" NE), Right = South (0" SE) -> px(stFromSE) = ox + (wallW - stFromSE) * S
+       - Dining side (FACING WEST):  Left = South (0" Window Casing), Right = North    -> pxDin(stFromSouth) = ox + stFromSouth * S */
+    const px = (st) => ox + (wallW - st) * S;
+    const spanX = (stStart, wIn) => ox + (wallW - (stStart + wIn)) * S;
+    const pxDin = (stSouth) => ox + stSouth * S;
     const py = (h) => oy + (wallH - h) * S;
     const tVal = effectiveFloorT();
 
     drawSheetFrame(
       svg,
       isDining
-        ? (lang === 'es' ? 'VISTA 3 (VOLTEADA) — FRENTE SUBTABLERO COMEDOR' : 'VIEW 3 (FLIPPED) — DINING FRONT OF DINING SUBPANEL')
-        : (lang === 'es' ? 'VISTA 3 — MURO ESTE: REFRIGERADOR Y RESPALDO SUBTABLERO (0"–126-1/4")' : 'VIEW 3 — EAST FRIDGE & SUBPANEL BACKSIDE WALL (0"–126-1/4")'),
+        ? (lang === 'es' ? 'VISTA 3 (VOLTEADA) — FRENTE SUBTABLERO COMEDOR (MIRANDO OESTE)' : 'VIEW 3 (FLIPPED) — DINING FRONT OF DINING SUBPANEL (FACING WEST)')
+        : (lang === 'es' ? 'VISTA 3 — MURO ESTE: REFRIGERADOR Y RESPALDO SUBTABLERO (MIRANDO ESTE)' : 'VIEW 3 — EAST FRIDGE & SUBPANEL BACKSIDE WALL (FACING EAST)'),
       isDining
-        ? (lang === 'es' ? '← NORTE | VENTANA COMEDOR (SUR) → · Eje Subtablero = W/4 + 1" · Espacio Trabajo 30"×36"×78"' : '← NORTH | DINING WINDOW (SOUTH) → · Subpanel CL = W/4 + 1" · 30"×36"×78" Working Clearance')
-        : (lang === 'es' ? '← ESQ. SE (0" ref) | PASILLO NORTE → · ZONA ROJA 53"–121-1/2" SIN TORNILLOS / PLACAS 1/16"' : '← SE CORNER (0" ref) | NORTH HALLWAY → · RED ZONE 53"–121-1/2" NO SCREWS + 1/16" RISER PLATES'),
+        ? (lang === 'es' ? '← VENTANA COMEDOR (SUR 0") | NORTE (COMEDOR) → · Eje Subtablero = W/4 + 1" · Alimentador 80A (#4 Cu)' : '← DINING WINDOW (SOUTH 0") | NORTH (DINING) → · Subpanel CL = W/4 + 1" · Locked 80A (#4 Cu) Feeder')
+        : (lang === 'es' ? '← PASILLO NORTE (126-1/4" NE) | ESQ. SE (0" ref) → · ZONA ROJA 53"–121-1/2" SIN TORNILLOS + PLACAS 1/16"' : '← NORTH HALLWAY (126-1/4" NE) | SE CORNER (0" ref) → · RED ZONE 53"–121-1/2" NO SCREWS + 1/16" PLATES'),
       isDining
-        ? (lang === 'es' ? 'SUBTABLERO COMEDOR · CORTES EN ESPERA' : 'DINING SUBPANEL · SIDE NOTCHES HOLD')
+        ? (lang === 'es' ? 'SUBTABLERO COMEDOR · 80A (#4 Cu) · MUESCAS EN PAUSA' : 'DINING SUBPANEL · 80A (#4 Cu) · NOTCHES HOLD')
         : (lang === 'es' ? 'PROTEGER 53"–121-1/2" · PLACAS 1/16"' : 'PROTECT 53"–121-1/2" · 1/16" PLATES'),
       false
     );
@@ -1401,34 +1406,36 @@
     el('rect', { x: ox, y: oy, width: wallW * S, height: wallH * S, fill: '#f8fafc', stroke: '#10202b', 'stroke-width': 2.2 }, svg);
 
     if (!isDining) {
-      /* KITCHEN FACE: Corner Base 0-36, Drawer 36-60, Haier Fridge 60-88, Hall Opening 96.5-126 */
-      el('rect', { x: px(0), y: py(36), width: 36 * S, height: 36 * S, fill: '#e6efe9', stroke: '#2f4f42', 'stroke-width': 1.4 }, svg);
+      /* KITCHEN FACE (FACING EAST: Left = North 126-1/4" NE -> Right = South 0" SE):
+         Hall Opening 96.5-126 N (Left), Haier Fridge 54-82 N, Drawers E-B2 36-54 N, Corner Return E-B1 0-36 N (Right) */
+      el('rect', { x: spanX(0, 36), y: py(36), width: 36 * S, height: 36 * S, fill: '#e6efe9', stroke: '#2f4f42', 'stroke-width': 1.4 }, svg);
       txt(px(18), py(18), lang === 'es' ? 'ESQ. 36"' : 'CORNER 36"', { 'text-anchor': 'middle', 'font-size': 9.2, 'font-weight': 700, fill: '#2f4f42' }, svg);
-      el('rect', { x: px(36), y: py(36), width: 18 * S, height: 36 * S, fill: '#e6efe9', stroke: '#2f4f42', 'stroke-width': 1.4 }, svg);
+      el('rect', { x: spanX(36, 18), y: py(36), width: 18 * S, height: 36 * S, fill: '#e6efe9', stroke: '#2f4f42', 'stroke-width': 1.4 }, svg);
       txt(px(45), py(18), lang === 'es' ? 'CAJONES 18"' : 'DRAWERS 18"', { 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, fill: '#2f4f42' }, svg);
 
-      /* Optional Dashed East Uppers (0-60, 55.125-95.5625) */
-      el('rect', { x: px(0), y: py(95.5625), width: 60 * S, height: (95.5625 - 55.125) * S, fill: 'none', stroke: '#64748b', 'stroke-width': 1.3, 'stroke-dasharray': '5,4' }, svg);
-      txt(px(44), py(86), lang === 'es' ? 'ALACENA E-U2 (FIJAR FUERA DE 13"–27.5")' : 'E-U2 UPPER (ANCHOR OUTSIDE 13"–27.5")', { 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 700, fill: '#475569' }, svg);
+      /* Locked East Upper E-U2 (24"-54" N, 55.125-95.5625 AFF) + Optional Corner Upper E-U1 (0"-24" N) */
+      el('rect', { x: spanX(24, 30), y: py(95.5625), width: 30 * S, height: (95.5625 - 55.125) * S, fill: 'none', stroke: '#475569', 'stroke-width': 1.5, 'stroke-dasharray': '5,4' }, svg);
+      el('rect', { x: spanX(0, 24), y: py(95.5625), width: 24 * S, height: (95.5625 - 55.125) * S, fill: 'none', stroke: '#94a3b8', 'stroke-width': 1.1, 'stroke-dasharray': '4,4' }, svg);
+      txt(px(39), py(86), lang === 'es' ? 'E-U2 30" (24"–54" N · RIEL FUERA DE 13"–27.5")' : 'E-U2 30" (24"–54" N · ANCHOR OUTSIDE 13"–27.5")', { 'text-anchor': 'middle', 'font-size': 7.2, 'font-weight': 700, fill: '#334155' }, svg);
 
-      /* Haier Fridge 60"-88", H 69-7/8" (Nothing above!) */
-      el('rect', { x: px(60), y: py(69.875), width: 28 * S, height: 69.875 * S, fill: '#e2e8f0', stroke: '#475569', 'stroke-width': 1.8 }, svg);
-      txt(px(74), py(84), lang === 'es' ? 'NADA ARRIBA (FIJO)' : 'NOTHING ABOVE (LOCKED)', { 'text-anchor': 'middle', 'font-size': 8.2, 'font-weight': 800, fill: '#2f4f42' }, svg);
+      /* Haier Fridge 54"-82" N, H 69-7/8" (Nothing above!) */
+      el('rect', { x: spanX(54, 28), y: py(69.875), width: 28 * S, height: 69.875 * S, fill: '#e2e8f0', stroke: '#475569', 'stroke-width': 1.8 }, svg);
+      txt(px(68), py(84), lang === 'es' ? 'NADA ARRIBA (FIJO)' : 'NOTHING ABOVE (LOCKED)', { 'text-anchor': 'middle', 'font-size': 8.2, 'font-weight': 800, fill: '#2f4f42' }, svg);
 
-      /* Hall Opening 96.5"-126", H 79" */
-      el('rect', { x: px(96.5), y: py(79), width: 29.5 * S, height: 79 * S, fill: '#ffffff', stroke: '#15539e', 'stroke-width': 1.8 }, svg);
+      /* Hall Opening 96.5"-126" N (Left side when facing East), H 79" */
+      el('rect', { x: spanX(96.5, 29.5), y: py(79), width: 29.5 * S, height: 79 * S, fill: '#ffffff', stroke: '#15539e', 'stroke-width': 1.8 }, svg);
       txt(px(111.25), py(44), lang === 'es' ? 'VANO PASILLO' : 'HALL OPENING', { 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 800, fill: '#15539e' }, svg);
       txt(px(111.25), py(36), '29-1/2" × 79"', { 'text-anchor': 'middle', 'font-size': 8.2, fill: '#475569' }, svg);
 
-      /* HARD RED HATCHED EXCLUSION & STEEL-PLATE RISER ZONE: FULL 53"-121.5" AFF x 13"-27.5" N */
+      /* HARD RED HATCHED EXCLUSION & STEEL-PLATE RISER ZONE: FULL 53"-121.5" AFF x 13"-27.5" N (Right side near SE 0") */
       if (layers.holds) {
-        el('rect', { x: px(6), y: py(121.5), width: 32 * S, height: (121.5 - 53) * S, fill: 'rgba(220,38,38,0.06)', stroke: '#ef4444', 'stroke-width': 1.2, 'stroke-dasharray': '4,3' }, svg);
-        el('rect', { x: px(13), y: py(121.5), width: 14.5 * S, height: (121.5 - 77) * S, fill: 'url(#pat-block)', stroke: '#dc2626', 'stroke-width': 2.2 }, svg);
-        el('rect', { x: px(13), y: py(77), width: 14.5 * S, height: 24 * S, fill: 'url(#pat-noscrew)', stroke: '#b91c1c', 'stroke-width': 2.5 }, svg);
-        el('rect', { x: px(5.5), y: py(109), width: 29.5 * S, height: 10.5 * S, rx: 3, fill: '#fffbeb', stroke: '#dc2626', 'stroke-width': 1.3 }, svg);
+        el('rect', { x: spanX(6, 32), y: py(121.5), width: 32 * S, height: (121.5 - 53) * S, fill: 'rgba(220,38,38,0.06)', stroke: '#ef4444', 'stroke-width': 1.2, 'stroke-dasharray': '4,3' }, svg);
+        el('rect', { x: spanX(13, 14.5), y: py(121.5), width: 14.5 * S, height: (121.5 - 77) * S, fill: 'url(#pat-block)', stroke: '#dc2626', 'stroke-width': 2.2 }, svg);
+        el('rect', { x: spanX(13, 14.5), y: py(77), width: 14.5 * S, height: 24 * S, fill: 'url(#pat-noscrew)', stroke: '#b91c1c', 'stroke-width': 2.5 }, svg);
+        el('rect', { x: spanX(5.5, 29.5), y: py(109), width: 29.5 * S, height: 10.5 * S, rx: 3, fill: '#fffbeb', stroke: '#dc2626', 'stroke-width': 1.3 }, svg);
         txt(px(20.25), py(105.2), lang === 'es' ? '77"–121.5": 15 CABLES SUBIDA' : '77"–121.5": 15-CABLE RISER', { 'text-anchor': 'middle', 'font-size': 7.6, 'font-weight': 800, fill: '#991b1b' }, svg);
         txt(px(20.25), py(101.2), lang === 'es' ? 'PLACAS ACERO 1/16" (RIEL E-U2)' : '1/16" STEEL PLATES (E-U2 RAIL)', { 'text-anchor': 'middle', 'font-size': 7.1, 'font-weight': 800, fill: '#b45309' }, svg);
-        el('rect', { x: px(7), y: py(69), width: 26.5 * S, height: 10 * S, rx: 3, fill: '#ffffff', stroke: '#b91c1c', 'stroke-width': 1.3 }, svg);
+        el('rect', { x: spanX(7, 26.5), y: py(69), width: 26.5 * S, height: 10 * S, rx: 3, fill: '#ffffff', stroke: '#b91c1c', 'stroke-width': 1.3 }, svg);
         txt(px(20.25), py(65.5), lang === 'es' ? 'SUBTABLERO SIN TORNILLOS' : 'SUBPANEL NO SCREWS', { 'text-anchor': 'middle', 'font-size': 8.0, 'font-weight': 800, fill: '#b91c1c' }, svg);
         txt(px(20.25), py(61.5), '13"–27.5" N · 53"–121-1/2"', { 'text-anchor': 'middle', 'font-size': 7.4, 'font-weight': 800, fill: '#991b1b' }, svg);
       }
@@ -1438,57 +1445,61 @@
         el('line', { x1: px(10), y1: py(50), x2: px(48), y2: py(50), stroke: '#b45309', 'stroke-width': 2.4, opacity: circuitActive('SA-A') ? 0.95 : 0.2 }, svg);
         el('rect', { x: px(29) - 42, y: py(47.2) - 9, width: 84, height: 11, rx: 2, fill: 'rgba(248,250,252,0.94)' }, svg);
         txt(px(29), py(47.2), '50" SA-A (12/2)', { 'text-anchor': 'middle', 'font-size': 8.2, 'font-weight': 800, fill: '#b45309' }, svg);
-        el('line', { x1: px(20.25), y1: py(52.5), x2: px(74), y2: py(52.5), stroke: '#b45309', 'stroke-width': 2.0, 'stroke-dasharray': '5,3', opacity: circuitActive('REF') ? 0.9 : 0.2 }, svg);
-        el('line', { x1: px(74), y1: py(52.5), x2: px(74), y2: py(15), stroke: '#b45309', 'stroke-width': 2.0, 'stroke-dasharray': '5,3', opacity: circuitActive('REF') ? 0.9 : 0.2 }, svg);
-        el('rect', { x: px(55) - 44, y: py(55.0) - 9, width: 88, height: 11, rx: 2, fill: 'rgba(248,250,252,0.94)' }, svg);
-        txt(px(55), py(55.0), '52-1/2" REF (12/2)', { 'text-anchor': 'middle', 'font-size': 8, 'font-weight': 800, fill: '#92400e' }, svg);
+        el('line', { x1: px(20.25), y1: py(52.5), x2: px(68), y2: py(52.5), stroke: '#b45309', 'stroke-width': 2.0, 'stroke-dasharray': '5,3', opacity: circuitActive('REF') ? 0.9 : 0.2 }, svg);
+        el('line', { x1: px(68), y1: py(52.5), x2: px(68), y2: py(15), stroke: '#b45309', 'stroke-width': 2.0, 'stroke-dasharray': '5,3', opacity: circuitActive('REF') ? 0.9 : 0.2 }, svg);
+        el('rect', { x: px(50) - 44, y: py(55.0) - 9, width: 88, height: 11, rx: 2, fill: 'rgba(248,250,252,0.94)' }, svg);
+        txt(px(50), py(55.0), '52-1/2" REF (12/2)', { 'text-anchor': 'middle', 'font-size': 8, 'font-weight': 800, fill: '#92400e' }, svg);
       }
 
       /* Draw Fridge Labels Over REF Wire w/ Solid Pills */
-      el('rect', { x: px(74) - 52, y: py(46) - 10, width: 104, height: 24, rx: 3, fill: '#e2e8f0' }, svg);
-      txt(px(74), py(46), 'HAIER FRIDGE', { 'text-anchor': 'middle', 'font-size': 9.8, 'font-weight': 800, fill: '#1e293b' }, svg);
-      txt(px(74), py(43.2), 'QJS15HYRFS (60"–88")', { 'text-anchor': 'middle', 'font-size': 8.1, fill: '#475569' }, svg);
+      el('rect', { x: px(68) - 52, y: py(46) - 10, width: 104, height: 24, rx: 3, fill: '#e2e8f0' }, svg);
+      txt(px(68), py(46), 'HAIER FRIDGE', { 'text-anchor': 'middle', 'font-size': 9.8, 'font-weight': 800, fill: '#1e293b' }, svg);
+      txt(px(68), py(43.2), 'QJS15HYRFS (54"–82" N)', { 'text-anchor': 'middle', 'font-size': 8.0, fill: '#475569' }, svg);
 
-      /* East Wall Devices: E1 @ 10", E2 @ 48", REF-1 @ 68" */
+      /* East Wall Devices: E1 @ 10", E2 @ 45"/48", REF-1 @ 68" */
       devs.filter((d) => d.wall === 'east').forEach((d) => {
         drawDeviceBox(svg, px(d.station), py(d.z), d, 38, 17, 'bottom');
       });
     } else {
-      /* DINING ROOM FLIP VIEW: Looking West at Dining Wall Subpanel */
+      /* DINING ROOM FLIP VIEW: Standing in Dining Room FACING WEST (Left = South Window Casing 0", Right = North) */
       const wDin = Math.max(60, Math.min(180, Number(state.dining_wall_width_in) || 91.5));
       const clFromSouth = Number((wDin / 4 + 1.0).toFixed(2));
-      const panelCenterX = wallW - clFromSouth; /* Left = North, Right = South Dining Window Edge */
+      const panelCenterX = clFromSouth; /* Measured Rightward from Left (South Dining Window Casing 0") */
+
+      /* Dining West Option A Picture-Frame Upper Moulding (41"-99" AFF, NO chair rail) */
+      el('rect', { x: pxDin(panelCenterX + 18), y: py(99), width: 42 * S, height: 58 * S, fill: 'none', stroke: '#94a3b8', 'stroke-width': 1.2, 'stroke-dasharray': '4,3' }, svg);
+      txt(pxDin(panelCenterX + 39), py(94), lang === 'es' ? 'Marco Opción A (41"–99" · sin riel)' : 'Option A Upper Frame (41"–99" · no rail)', { 'text-anchor': 'middle', 'font-size': 7.2, fill: '#64748b' }, svg);
 
       /* 30" x 78" Front Clear Working Space */
-      el('rect', { x: px(panelCenterX - 15), y: py(78), width: 30 * S, height: 78 * S, fill: 'url(#pat-workzone)', stroke: '#2563eb', 'stroke-width': 1.8, 'stroke-dasharray': '6,4' }, svg);
-      txt(px(panelCenterX), py(13), lang === 'es' ? 'ESPACIO LIBRE Subpanel:' : 'CLEAR WORKING SPACE:', { 'text-anchor': 'middle', 'font-size': 8.2, 'font-weight': 800, fill: '#1d4ed8' }, svg);
-      txt(px(panelCenterX), py(9), lang === 'es' ? '30" AN × 78" AL (36" PROF)' : '30" W × 78" H (36" DEEP)', { 'text-anchor': 'middle', 'font-size': 8.0, 'font-weight': 700, fill: '#1e40af' }, svg);
+      el('rect', { x: pxDin(panelCenterX - 15), y: py(78), width: 30 * S, height: 78 * S, fill: 'url(#pat-workzone)', stroke: '#2563eb', 'stroke-width': 1.8, 'stroke-dasharray': '6,4' }, svg);
+      txt(pxDin(panelCenterX), py(13), lang === 'es' ? 'ESPACIO LIBRE SUBPANEL:' : 'CLEAR WORKING SPACE:', { 'text-anchor': 'middle', 'font-size': 8.2, 'font-weight': 800, fill: '#1d4ed8' }, svg);
+      txt(pxDin(panelCenterX), py(9), lang === 'es' ? '30" AN × 78" AL (36" PROF)' : '30" W × 78" H (36" DEEP)', { 'text-anchor': 'middle', 'font-size': 8.0, 'font-weight': 700, fill: '#1e40af' }, svg);
 
-      /* Flush Cover (22" H x 15.3" W) & Eaton BRP20L125G Steel Can (21" H x 14.31" W) centered at 65" (verify vs 70") */
-      el('rect', { x: px(panelCenterX - 7.65), y: py(76), width: 15.3 * S, height: 22 * S, fill: '#cbd5e1', stroke: '#334155', 'stroke-width': 1.6 }, svg);
-      el('rect', { x: px(panelCenterX - 7.15), y: py(75.5), width: 14.31 * S, height: 21 * S, fill: '#1e3a5f', stroke: '#10202b', 'stroke-width': 2 }, svg);
-      txt(px(panelCenterX), py(68), 'EATON Subpanel', { 'text-anchor': 'middle', 'font-size': 10.2, 'font-weight': 800, fill: '#ffffff' }, svg);
-      txt(px(panelCenterX), py(63), 'BRP20L125G', { 'text-anchor': 'middle', 'font-size': 8.2, 'font-weight': 700, fill: '#bfdbfe' }, svg);
-      txt(px(panelCenterX), py(58), lang === 'es' ? '20 ESPACIOS · 125A' : '20 SPACES · 125A', { 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 700, fill: '#fef08a' }, svg);
+      /* Flush Cover (22" H x 15.3" W) & Eaton BRP20L125G Steel Can (21" H x 14.31" W) centered at 65" AFF */
+      el('rect', { x: pxDin(panelCenterX - 7.65), y: py(76), width: 15.3 * S, height: 22 * S, fill: '#cbd5e1', stroke: '#334155', 'stroke-width': 1.6 }, svg);
+      el('rect', { x: pxDin(panelCenterX - 7.15), y: py(75.5), width: 14.31 * S, height: 21 * S, fill: '#1e3a5f', stroke: '#10202b', 'stroke-width': 2 }, svg);
+      txt(pxDin(panelCenterX), py(68), 'DINING SUBPANEL', { 'text-anchor': 'middle', 'font-size': 9.6, 'font-weight': 800, fill: '#ffffff' }, svg);
+      txt(pxDin(panelCenterX), py(63), 'Eaton BRP20L125G', { 'text-anchor': 'middle', 'font-size': 8.0, 'font-weight': 700, fill: '#bfdbfe' }, svg);
+      txt(pxDin(panelCenterX), py(58), lang === 'es' ? '20 ESPACIOS · ALIM. 80A (#4 Cu)' : '20 SPACES · 80A (#4 Cu) FEEDER', { 'text-anchor': 'middle', 'font-size': 7.1, 'font-weight': 700, fill: '#fef08a' }, svg);
 
       /* Top Header Vertical Conduit/Cable Exit (Attic Route) vs Side-Entry Hold */
-      el('line', { x1: px(panelCenterX), y1: oy, x2: px(panelCenterX), y2: py(75.5), stroke: '#16a34a', 'stroke-width': 3.5, 'stroke-dasharray': '6,3' }, svg);
-      el('rect', { x: px(panelCenterX) - 76, y: py(96) - 10, width: 152, height: 13, rx: 3, fill: '#ffffff', stroke: '#86efac', 'stroke-width': 1 }, svg);
-      txt(px(panelCenterX), py(96), lang === 'es' ? '✓ SALIDA VERTICAL AL ÁTICO' : '✓ VERTICAL EXIT TO ATTIC', { 'text-anchor': 'middle', 'font-size': 8.4, 'font-weight': 800, fill: '#15803d' }, svg);
+      el('line', { x1: pxDin(panelCenterX), y1: oy, x2: pxDin(panelCenterX), y2: py(75.5), stroke: '#16a34a', 'stroke-width': 3.5, 'stroke-dasharray': '6,3' }, svg);
+      el('rect', { x: pxDin(panelCenterX) - 78, y: py(96) - 10, width: 156, height: 13, rx: 3, fill: '#ffffff', stroke: '#86efac', 'stroke-width': 1 }, svg);
+      txt(pxDin(panelCenterX), py(96), lang === 'es' ? '✓ SALIDA VERTICAL AL ÁTICO (15 CIRCUITOS)' : '✓ VERTICAL EXIT TO ATTIC (15 CIRCUITS)', { 'text-anchor': 'middle', 'font-size': 8.0, 'font-weight': 800, fill: '#15803d' }, svg);
 
-      /* Side-entry Hold Badge w/ Leader Arrow to Panel Side */
-      const badgeW = 28 * S;
-      const badgeX = Math.max(ox + 8, px(panelCenterX - 38));
+      /* Side-entry Hold Badge w/ Leader Arrow to Right Side of Panel */
+      const badgeW = 30 * S;
+      const badgeX = pxDin(panelCenterX + 12);
       el('rect', { x: badgeX, y: py(71), width: badgeW, height: 11 * S, rx: 4, fill: '#fef2f2', stroke: '#dc2626', 'stroke-width': 1.5 }, svg);
-      el('line', { x1: badgeX + badgeW, y1: py(65.5), x2: px(panelCenterX - 7.65), y2: py(65.5), stroke: '#dc2626', 'stroke-width': 1.6, 'stroke-dasharray': '3,2' }, svg);
-      txt(badgeX + badgeW / 2, py(65), lang === 'es' ? 'CORTES LATERALES EN ESPERA' : 'SIDE NOTCHES ON HOLD', { 'text-anchor': 'middle', 'font-size': 7.8, 'font-weight': 800, fill: '#b91c1c' }, svg);
+      el('line', { x1: pxDin(panelCenterX + 7.65), y1: py(65.5), x2: badgeX, y2: py(65.5), stroke: '#dc2626', 'stroke-width': 1.6, 'stroke-dasharray': '3,2' }, svg);
+      txt(badgeX + badgeW / 2, py(65), lang === 'es' ? 'ALIM. 80A FIJO · MUESCAS EN PAUSA' : '80A FEEDER LOCKED · NOTCHES HOLD', { 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 800, fill: '#b91c1c' }, svg);
 
-      /* Formula Dimension Line from Right Edge (Dining Window Casing) */
-      el('line', { x1: px(panelCenterX), y1: py(42), x2: px(wallW), y2: py(42), stroke: '#15539e', 'stroke-width': 1.6 }, svg);
-      el('line', { x1: px(panelCenterX), y1: py(40), x2: px(panelCenterX), y2: py(44), stroke: '#15539e', 'stroke-width': 1.6 }, svg);
-      el('line', { x1: px(wallW), y1: py(40), x2: px(wallW), y2: py(44), stroke: '#15539e', 'stroke-width': 1.6 }, svg);
-      el('rect', { x: px(wallW) - 186, y: py(44.8) - 9.5, width: 182, height: 12, rx: 2, fill: 'rgba(248,250,252,0.94)' }, svg);
-      txt(px(wallW) - 6, py(44.8), `CL = W/4 + 1" = ${fracIn(clFromSouth)} (W=${fracIn(wDin)})`, { 'text-anchor': 'end', 'font-size': 8.4, 'font-weight': 800, fill: '#15539e' }, svg);
+      /* Formula Dimension Line from Left Edge (0" South Dining Window Casing) */
+      el('line', { x1: pxDin(0), y1: py(42), x2: pxDin(panelCenterX), y2: py(42), stroke: '#15539e', 'stroke-width': 1.6 }, svg);
+      el('line', { x1: pxDin(0), y1: py(40), x2: pxDin(0), y2: py(44), stroke: '#15539e', 'stroke-width': 1.6 }, svg);
+      el('line', { x1: pxDin(panelCenterX), y1: py(40), x2: pxDin(panelCenterX), y2: py(44), stroke: '#15539e', 'stroke-width': 1.6 }, svg);
+      el('rect', { x: pxDin(0) + 4, y: py(44.8) - 9.5, width: 186, height: 12, rx: 2, fill: 'rgba(248,250,252,0.94)' }, svg);
+      txt(pxDin(0) + 8, py(44.8), `CL = W/4 + 1" = ${fracIn(clFromSouth)} (W=${fracIn(wDin)})`, { 'text-anchor': 'start', 'font-size': 8.2, 'font-weight': 800, fill: '#15539e' }, svg);
     }
 
     /* Original Trim Layer */
@@ -1502,13 +1513,13 @@
 
     const sy = oy + wallH * S + 18;
     if (!isDining) {
-      txt(ox, sy, lang === 'es' ? '← ESQ. SE (0" ref)' : '← SE CORNER (0" ref)', { 'font-size': 9.8, 'font-weight': 800, fill: '#b91c1c' }, svg);
-      txt(ox + (wallW * S) / 2, sy, lang === 'es' ? 'MURO ESTE: 126-1/4" [wall_to_wall]' : 'EAST WALL: 126-1/4" [wall_to_wall]', { 'text-anchor': 'middle', 'font-size': 9.8, 'font-weight': 800, fill: '#10202b' }, svg);
-      txt(ox + wallW * S, sy, lang === 'es' ? 'PASILLO NORTE →' : 'NORTH HALLWAY →', { 'text-anchor': 'end', 'font-size': 9.8, 'font-weight': 800, fill: '#15539e' }, svg);
+      txt(ox, sy, lang === 'es' ? '← PASILLO NORTE (126-1/4" NE)' : '← NORTH HALLWAY (126-1/4" NE)', { 'font-size': 9.8, 'font-weight': 800, fill: '#15539e' }, svg);
+      txt(ox + (wallW * S) / 2, sy, lang === 'es' ? 'MURO ESTE (MIRANDO ESTE): 126-1/4" [wall_to_wall]' : 'EAST WALL (FACING EAST): 126-1/4" [wall_to_wall]', { 'text-anchor': 'middle', 'font-size': 9.8, 'font-weight': 800, fill: '#10202b' }, svg);
+      txt(ox + wallW * S, sy, lang === 'es' ? 'ESQ. SE (0" ref) →' : 'SE CORNER (0" ref) →', { 'text-anchor': 'end', 'font-size': 9.8, 'font-weight': 800, fill: '#b91c1c' }, svg);
     } else {
-      txt(ox, sy, lang === 'es' ? '← NORTE (Comedor)' : '← NORTH (Dining)', { 'font-size': 9.8, 'font-weight': 800, fill: '#15539e' }, svg);
-      txt(ox + (wallW * S) / 2, sy, lang === 'es' ? 'FRENTE COMEDOR Subpanel (Sin contacto D5 en este muro)' : 'DINING Subpanel FRONT (No D5 Outlet on Panel Wall)', { 'text-anchor': 'middle', 'font-size': 9.8, 'font-weight': 800, fill: '#10202b' }, svg);
-      txt(ox + wallW * S, sy, lang === 'es' ? 'CHAMBRANA VENTANA SUR →' : 'SOUTH WINDOW CASING →', { 'text-anchor': 'end', 'font-size': 9.8, 'font-weight': 800, fill: '#b91c1c' }, svg);
+      txt(ox, sy, lang === 'es' ? '← CHAMBRANA VENTANA SUR (0")' : '← SOUTH WINDOW CASING (0")', { 'font-size': 9.8, 'font-weight': 800, fill: '#b91c1c' }, svg);
+      txt(ox + (wallW * S) / 2, sy, lang === 'es' ? 'FRENTE COMEDOR SUBTABLERO (MIRANDO OESTE · 80A #4 Cu)' : 'DINING SUBPANEL FRONT (FACING WEST · 80A #4 Cu)', { 'text-anchor': 'middle', 'font-size': 9.6, 'font-weight': 800, fill: '#10202b' }, svg);
+      txt(ox + wallW * S, sy, lang === 'es' ? 'NORTE (Comedor) →' : 'NORTH (Dining) →', { 'text-anchor': 'end', 'font-size': 9.8, 'font-weight': 800, fill: '#15539e' }, svg);
     }
 
     drawCompass(svg, 838, 175, isDining ? (lang === 'es' ? 'MIRANDO OESTE' : 'FACING WEST') : (lang === 'es' ? 'MIRANDO ESTE' : 'FACING EAST'));

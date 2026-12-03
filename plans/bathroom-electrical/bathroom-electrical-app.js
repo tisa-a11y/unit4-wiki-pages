@@ -18,7 +18,7 @@
     lang: "en",
     view: "steps",
     stepIdx: 0,
-    floorDown: false,
+    floorDown: true,
     subfloorDeltaIn: 0.75,
     showAll: false,
     huddle: false,
@@ -143,173 +143,277 @@
     '</g>';
   }
 
+  function compassRoseSvg(cx, cy) {
+    return '<g transform="translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')">' +
+      '<circle cx="0" cy="0" r="16" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>' +
+      '<text x="0" y="-5.5" text-anchor="middle" font-size="8.6" font-weight="800" fill="#0f172a">' + esc(t("N", "N", "С")) + '</text>' +
+      '<text x="0" y="11.5" text-anchor="middle" font-size="8.0" fill="#475569">' + esc(t("S", "S", "Ю")) + '</text>' +
+      '<text x="9.5" y="3" text-anchor="middle" font-size="8.0" fill="#475569">' + esc(t("E", "E", "В")) + '</text>' +
+      '<text x="-9.5" y="3" text-anchor="middle" font-size="8.0" fill="#475569">' + esc(t("W", "O", "З")) + '</text>' +
+    '</g>';
+  }
+
   /* ── 4 SINGLE-SECTION 1:1 SVGS WITH INLINE YELLOW 12/2 CALLOUTS ── */
   function buildStep1CeilingSvg() {
-    var S = 4.2, ox = 84, oy = 40, W = 72.125, H = 82.125;
-    var svgW = Math.round(ox * 2 + W * S + 16), svgH = Math.round(oy + (H + 32) * S + 28);
+    var S = 4.5, ox = 132, oy = 52, W = 72.125, H = 82.125;
+    var svgW = 604, svgH = 592;
     function bx(x) { return ox + x * S; }
     function by(y) { return oy + y * S; }
     var fan = state.devs.BFAN, blt = state.devs.BLT, bsw = state.devs.BSW;
-    var v1Y = H - state.devs.V1.stIn;
+    var v1Y = 56.0;
+    var b20SouthY = 71.0, b20NorthY = 44.5;
     var doorHingeX = 7.5, doorLatchX = 35.5;
+    var jbX = 36.0, jbDrawY = 37.5;
 
-    var b20rY = H - state.devs.B20R.stIn, b20lY = H - state.devs.B20L.stIn;
-    var jbX = 50, jbY = 33;
     var hrPts = [
-      bx(jbX).toFixed(1) + "," + (by(H) + 18).toFixed(1),
-      bx(jbX).toFixed(1) + "," + by(jbY).toFixed(1)
+      bx(50).toFixed(1) + "," + by(H + 23).toFixed(1),
+      bx(50).toFixed(1) + "," + by(jbDrawY).toFixed(1),
+      bx(jbX).toFixed(1) + "," + by(jbDrawY).toFixed(1)
     ].join(" ");
-    var jbToBswPts = [bx(jbX).toFixed(1) + "," + by(jbY).toFixed(1), bx(bsw.xIn).toFixed(1) + "," + by(jbY).toFixed(1), bx(bsw.xIn).toFixed(1) + "," + by(H).toFixed(1)].join(" ");
-    var jbToV1Pts = [bx(jbX).toFixed(1) + "," + by(jbY).toFixed(1), bx(20).toFixed(1) + "," + by(jbY).toFixed(1), bx(20).toFixed(1) + "," + by(v1Y).toFixed(1), bx(0).toFixed(1) + "," + by(v1Y).toFixed(1)].join(" ");
-    var jbToT1Pts = [bx(jbX).toFixed(1) + "," + by(jbY).toFixed(1), bx(W).toFixed(1) + "," + by(jbY).toFixed(1), bx(W).toFixed(1) + "," + by(73.4375).toFixed(1)].join(" ");
-    var fanPts = [bx(0).toFixed(1) + "," + by(v1Y).toFixed(1), bx(fan.xIn).toFixed(1) + "," + by(v1Y).toFixed(1), bx(fan.xIn).toFixed(1) + "," + by(fan.yIn).toFixed(1)].join(" ");
-    var bltPts = [bx(bsw.xIn).toFixed(1) + "," + by(H).toFixed(1), bx(bsw.xIn).toFixed(1) + "," + by(blt.yIn).toFixed(1), bx(blt.xIn).toFixed(1) + "," + by(blt.yIn).toFixed(1)].join(" ");
-    var b20Pts = [bx(bsw.xIn).toFixed(1) + "," + by(H).toFixed(1), bx(bsw.xIn).toFixed(1) + "," + by(H - 3).toFixed(1), bx(3).toFixed(1) + "," + by(H - 3).toFixed(1), bx(3).toFixed(1) + "," + by(b20rY).toFixed(1), bx(0).toFixed(1) + "," + by(b20rY).toFixed(1), bx(3).toFixed(1) + "," + by(b20rY).toFixed(1), bx(3).toFixed(1) + "," + by(b20lY).toFixed(1), bx(0).toFixed(1) + "," + by(b20lY).toFixed(1)].join(" ");
-    var swingArc = "M " + bx(doorLatchX).toFixed(1) + " " + by(H).toFixed(1) + " A " + (28 * S).toFixed(1) + " " + (28 * S).toFixed(1) + " 0 0 1 " + bx(doorHingeX).toFixed(1) + " " + by(H + 28).toFixed(1);
+    var jbToBswPts = [
+      bx(jbX).toFixed(1) + "," + by(jbDrawY).toFixed(1),
+      bx(jbX).toFixed(1) + "," + by(73).toFixed(1),
+      bx(bsw.xIn).toFixed(1) + "," + by(73).toFixed(1),
+      bx(bsw.xIn).toFixed(1) + "," + by(H).toFixed(1)
+    ].join(" ");
+    var jbToV1Pts = [
+      bx(jbX).toFixed(1) + "," + by(jbDrawY).toFixed(1),
+      bx(20).toFixed(1) + "," + by(jbDrawY).toFixed(1),
+      bx(20).toFixed(1) + "," + by(v1Y).toFixed(1),
+      bx(0).toFixed(1) + "," + by(v1Y).toFixed(1)
+    ].join(" ");
+    var jbToT1Pts = [
+      bx(jbX).toFixed(1) + "," + by(jbDrawY).toFixed(1),
+      bx(W).toFixed(1) + "," + by(jbDrawY).toFixed(1),
+      bx(W).toFixed(1) + "," + by(state.devs.T1.yIn).toFixed(1)
+    ].join(" ");
+    var fanPts = [
+      bx(0).toFixed(1) + "," + by(v1Y).toFixed(1),
+      bx(fan.xIn).toFixed(1) + "," + by(v1Y).toFixed(1),
+      bx(fan.xIn).toFixed(1) + "," + by(fan.yIn).toFixed(1)
+    ].join(" ");
+    var bltPts = [
+      bx(bsw.xIn).toFixed(1) + "," + by(H).toFixed(1),
+      bx(bsw.xIn).toFixed(1) + "," + by(blt.yIn).toFixed(1),
+      bx(blt.xIn).toFixed(1) + "," + by(blt.yIn).toFixed(1)
+    ].join(" ");
+    var b20Pts = [
+      bx(bsw.xIn).toFixed(1) + "," + by(H).toFixed(1),
+      bx(bsw.xIn).toFixed(1) + "," + by(H - 3.5).toFixed(1),
+      bx(3.2).toFixed(1) + "," + by(H - 3.5).toFixed(1),
+      bx(3.2).toFixed(1) + "," + by(b20SouthY).toFixed(1),
+      bx(0).toFixed(1) + "," + by(b20SouthY).toFixed(1),
+      bx(3.2).toFixed(1) + "," + by(b20SouthY).toFixed(1),
+      bx(3.2).toFixed(1) + "," + by(b20NorthY).toFixed(1),
+      bx(0).toFixed(1) + "," + by(b20NorthY).toFixed(1)
+    ].join(" ");
+    var swingArc = "M " + bx(doorLatchX).toFixed(1) + " " + by(H).toFixed(1) +
+      " A " + (28 * S).toFixed(1) + " " + (28 * S).toFixed(1) + " 0 0 1 " +
+      bx(doorHingeX).toFixed(1) + " " + by(H + 28).toFixed(1);
 
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Bathroom Circuit 13 Ceiling and Attic JB-BATH Layout Across All 7 Boxes">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="23" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0f172a">STEP 1 · CIRCUIT #13 ATTIC JB-BATH -&gt; 7 BATHROOM BOXES (100% YELLOW 12/2)</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="20" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">STEP 1 · CIRCUIT #13 ATTIC JB-BATH &amp; ALL 7 BATHROOM BOXES (1:1 · YELLOW 12/2)</text>' +
+      '<text x="' + bx(W / 2).toFixed(1) + '" y="41" text-anchor="middle" font-size="8.4" font-weight="700" fill="#334155">← 72-1/8" Width (69-5/16" Tub Backer) · 82-1/8" Depth →</text>' +
+      compassRoseSvg(572, 74) +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>' +
-      '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (32 * S).toFixed(1) + '" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 3"/>' +
+      '<rect x="' + ox + '" y="' + oy + '" width="' + (66 * S).toFixed(1) + '" height="' + (32 * S).toFixed(1) + '" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.6"/>' +
+      '<rect x="' + bx(4).toFixed(1) + '" y="' + by(3.5).toFixed(1) + '" width="' + (58 * S).toFixed(1) + '" height="' + (25 * S).toFixed(1) + '" rx="18" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1.1"/>' +
+      '<rect x="' + bx(66).toFixed(1) + '" y="' + oy + '" width="' + (6.125 * S).toFixed(1) + '" height="' + (32 * S).toFixed(1) + '" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 2"/>' +
+      '<text x="' + bx(46).toFixed(1) + '" y="' + by(8.5).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#0369a1">Kohler 66"×32" Tub</text>' +
+      '<rect x="' + (ox - 4).toFixed(1) + '" y="' + by(6).toFixed(1) + '" width="8" height="' + (24 * S).toFixed(1) + '" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>' +
+      '<text x="' + (ox - 10).toFixed(1) + '" y="' + by(18).toFixed(1) + '" text-anchor="end" font-size="8.0" font-weight="700" fill="#0369a1">43" Window</text>' +
+      '<rect x="' + bx(0.5).toFixed(1) + '" y="' + by(49).toFixed(1) + '" width="' + (17 * S).toFixed(1) + '" height="' + (18 * S).toFixed(1) + '" rx="7" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 2"/>' +
+      '<rect x="' + bx(W - 18).toFixed(1) + '" y="' + by(51).toFixed(1) + '" width="' + (17.5 * S).toFixed(1) + '" height="' + (15 * S).toFixed(1) + '" rx="5" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 2"/>' +
       '<line x1="' + bx(doorHingeX).toFixed(1) + '" y1="' + by(H).toFixed(1) + '" x2="' + bx(doorLatchX).toFixed(1) + '" y2="' + by(H).toFixed(1) + '" stroke="#ffffff" stroke-width="5"/>' +
+      '<rect x="' + bx(doorHingeX - 5.25).toFixed(1) + '" y="' + (by(H) - 3).toFixed(1) + '" width="' + (5.25 * S).toFixed(1) + '" height="6" fill="#fde68a" stroke="#b45309" stroke-width="1"/>' +
+      '<rect x="' + bx(doorLatchX).toFixed(1) + '" y="' + (by(H) - 3).toFixed(1) + '" width="' + (5.25 * S).toFixed(1) + '" height="6" fill="#fde68a" stroke="#b45309" stroke-width="1"/>' +
       '<line x1="' + bx(doorHingeX).toFixed(1) + '" y1="' + by(H).toFixed(1) + '" x2="' + bx(doorHingeX).toFixed(1) + '" y2="' + by(H + 28).toFixed(1) + '" stroke="#15803d" stroke-width="3"/>' +
       '<path d="' + swingArc + '" fill="none" stroke="#15803d" stroke-width="1.6" stroke-dasharray="5 3"/>' +
       '<circle cx="' + bx(doorLatchX - 2).toFixed(1) + '" cy="' + by(H + 2).toFixed(1) + '" r="3.5" fill="#b45309"/>' +
-      '<text x="' + bx(24).toFixed(1) + '" y="' + by(H + 16).toFixed(1) + '" font-size="8" font-weight="800" fill="#166534">28" Outward Door (West Hinges · East Knob)</text>' +
-      '<rect x="' + (bx(bsw.xIn) - 12).toFixed(1) + '" y="' + (by(H) - 10).toFixed(1) + '" width="24" height="10" rx="2" fill="#0f766e"/>' +
-      '<text x="' + bx(bsw.xIn).toFixed(1) + '" y="' + (by(H) + 12).toFixed(1) + '" text-anchor="middle" font-size="8" font-weight="800" fill="#0f766e">BSW ON/OFF (East Pier ' + esc(fmtIn(bsw.fromSeIn)) + ' from SE)</text>' +
-      '<polyline class="u4-orth-route" points="' + hrPts + '" fill="none" stroke="#ca8a04" stroke-width="3" stroke-dasharray="7 3"/>' +
-      '<text x="' + bx(jbX).toFixed(1) + '" y="' + (by(H) + 28).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#713f12">↑ #13 Attic Feed (20A 12/2)</text>' +
+      '<text x="' + bx(21.5).toFixed(1) + '" y="' + by(H + 15).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#166534">28" Outward Door (W Hinges)</text>' +
+      '<rect x="' + (bx(50) - 9).toFixed(1) + '" y="' + by(jbDrawY).toFixed(1) + '" width="4.5" height="' + ((H + 16 - jbDrawY) * S).toFixed(1) + '" fill="#fed7aa" stroke="#c2410c" stroke-width="1"/>' +
+      '<rect x="' + (bx(50) + 4.5).toFixed(1) + '" y="' + by(jbDrawY).toFixed(1) + '" width="4.5" height="' + ((H + 16 - jbDrawY) * S).toFixed(1) + '" fill="#fed7aa" stroke="#c2410c" stroke-width="1"/>' +
+      '<text x="' + (bx(W) + 10).toFixed(1) + '" y="' + by(41).toFixed(1) + '" text-anchor="start" font-size="7.8" font-weight="800" fill="#9a3412">1×2 Wood Guards</text>' +
+      '<text x="' + (bx(W) + 10).toFixed(1) + '" y="' + (by(41) + 10).toFixed(1) + '" text-anchor="start" font-size="7.2" font-weight="700" fill="#9a3412">(Joists only · 0 roof screws)</text>' +
+      '<polyline class="u4-orth-route" points="' + hrPts + '" fill="none" stroke="#ca8a04" stroke-width="3.0" stroke-dasharray="7 3"/>' +
       '<polyline class="u4-orth-route" points="' + jbToBswPts + '" fill="none" stroke="#d97706" stroke-width="2.2"/>' +
       '<polyline class="u4-orth-route" points="' + jbToV1Pts + '" fill="none" stroke="#d97706" stroke-width="2.2"/>' +
       '<polyline class="u4-orth-route" points="' + jbToT1Pts + '" fill="none" stroke="#d97706" stroke-width="2.2"/>' +
       '<polyline class="u4-orth-route" points="' + fanPts + '" fill="none" stroke="#0284c7" stroke-width="2.3" stroke-dasharray="6 3"/>' +
       '<polyline class="u4-orth-route" points="' + bltPts + '" fill="none" stroke="#0f766e" stroke-width="2.3" stroke-dasharray="6 3"/>' +
       '<polyline class="u4-orth-route" points="' + b20Pts + '" fill="none" stroke="#b45309" stroke-width="2.1" stroke-dasharray="4 3"/>' +
-      '<circle cx="' + bx(0).toFixed(1) + '" cy="' + by(b20rY).toFixed(1) + '" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>' +
-      '<circle cx="' + bx(0).toFixed(1) + '" cy="' + by(b20lY).toFixed(1) + '" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>' +
+      '<rect x="' + (bx(50) - 96).toFixed(1) + '" y="' + by(H + 22).toFixed(1) + '" width="192" height="24" rx="5" fill="#fef08a" stroke="#b45309" stroke-width="1.8"/>' +
+      '<text x="' + bx(50).toFixed(1) + '" y="' + (by(H + 22) + 10).toFixed(1) + '" text-anchor="middle" font-size="7.7" font-weight="800" fill="#713f12">↑ FROM DINING SUBPANEL #13 (BR120 20A)</text>' +
+      '<text x="' + bx(50).toFixed(1) + '" y="' + (by(H + 22) + 19.5).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="700" fill="#92400e">~45 ft Attic Run (Hallway SE — Not in Bathroom)</text>' +
       '<g data-dev-id="JB-BATH">' +
-      '<rect x="' + (bx(jbX) - 13).toFixed(1) + '" y="' + (by(jbY) - 13).toFixed(1) + '" width="26" height="26" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="2.6"/>' +
-      '<line x1="' + (bx(jbX) - 9).toFixed(1) + '" y1="' + (by(jbY) - 9).toFixed(1) + '" x2="' + (bx(jbX) + 9).toFixed(1) + '" y2="' + (by(jbY) + 9).toFixed(1) + '" stroke="#92400e" stroke-width="1.6"/>' +
-      '<line x1="' + (bx(jbX) + 9).toFixed(1) + '" y1="' + (by(jbY) - 9).toFixed(1) + '" x2="' + (bx(jbX) - 9).toFixed(1) + '" y2="' + (by(jbY) + 9).toFixed(1) + '" stroke="#92400e" stroke-width="1.6"/>' +
-      '<rect x="' + (bx(jbX) - 54).toFixed(1) + '" y="' + (by(jbY + 8.2) - 9).toFixed(1) + '" width="108" height="18" rx="4" fill="#fef08a" stroke="#b45309" stroke-width="1.8"/>' +
-      '<text x="' + bx(jbX).toFixed(1) + '" y="' + (by(jbY + 8.2) + 3).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#713f12">JB-BATH (4-11/16" 42ci)</text>' +
+      '<line x1="' + bx(jbX).toFixed(1) + '" y1="' + by(jbDrawY).toFixed(1) + '" x2="' + bx(36).toFixed(1) + '" y2="' + by(44).toFixed(1) + '" stroke="#b45309" stroke-width="1.4" stroke-dasharray="2 2"/>' +
+      '<rect x="' + (bx(jbX) - 11.5).toFixed(1) + '" y="' + (by(jbDrawY) - 11.5).toFixed(1) + '" width="23" height="23" rx="2.5" fill="#fef08a" stroke="#b45309" stroke-width="2.5"/>' +
+      '<circle cx="' + (bx(jbX) - 8).toFixed(1) + '" cy="' + (by(jbDrawY) - 8).toFixed(1) + '" r="1.5" fill="#78350f"/>' +
+      '<circle cx="' + (bx(jbX) + 8).toFixed(1) + '" cy="' + (by(jbDrawY) + 8).toFixed(1) + '" r="1.5" fill="#78350f"/>' +
+      '<line x1="' + (bx(jbX) - 7).toFixed(1) + '" y1="' + (by(jbDrawY) - 7).toFixed(1) + '" x2="' + (bx(jbX) + 7).toFixed(1) + '" y2="' + (by(jbDrawY) + 7).toFixed(1) + '" stroke="#92400e" stroke-width="1.6"/>' +
+      '<line x1="' + (bx(jbX) + 7).toFixed(1) + '" y1="' + (by(jbDrawY) - 7).toFixed(1) + '" x2="' + (bx(jbX) - 7).toFixed(1) + '" y2="' + (by(jbDrawY) + 7).toFixed(1) + '" stroke="#92400e" stroke-width="1.6"/>' +
+      '<rect x="' + (bx(jbX) - 76).toFixed(1) + '" y="' + (by(30.2) - 8.5).toFixed(1) + '" width="152" height="17" rx="4" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>' +
+      '<text x="' + bx(jbX).toFixed(1) + '" y="' + (by(30.2) + 3).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#713f12">JB-BATH · 36"E×44"S Attic (4-11/16")</text>' +
       '</g>' +
-      '<g data-dev-id="BFAN"><circle cx="' + bx(fan.xIn).toFixed(1) + '" cy="' + by(fan.yIn).toFixed(1) + '" r="10" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>' +
-      '<text x="' + (bx(fan.xIn) + 14).toFixed(1) + '" y="' + (by(fan.yIn) + 3).toFixed(1) + '" font-size="8.4" font-weight="800" fill="#075985">BFAN (' + esc(fmtIn(fan.xIn)) + ' E × ' + esc(fmtIn(fan.yIn)) + ' S)</text></g>' +
-      '<g data-dev-id="BLT"><circle cx="' + bx(blt.xIn).toFixed(1) + '" cy="' + by(blt.yIn).toFixed(1) + '" r="10" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>' +
-      '<text x="' + (bx(blt.xIn) - 13).toFixed(1) + '" y="' + (by(blt.yIn) + 4).toFixed(1) + '" text-anchor="end" font-size="8.2" font-weight="800" fill="#115e59">BLT (' + esc(fmtIn(blt.xIn)) + ' E × ' + esc(fmtIn(blt.yIn)) + ' S)</text></g>' +
-      wirePillSvg(bx(26), by(23), "V1 LOAD -> BFAN (OVER TUB) · YELLOW 12/2 · ~14 ft") +
-      wirePillSvg(bx(34), by(57), "JB-BATH (3× WAGO 221-415): SPLITS #13 -> BSW + V1 + T1") +
-      wirePillSvg(bx(36), by(67), "BSW: SW1 VACANCY ON/OFF->BLT · SW2 ON/OFF->B20") +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="' + (svgH - 8) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c">JB-BATH 4-11/16"×2-1/8" (42.0 cu in · &gt;=1-1/2" BELOW ROOF) · ON/OFF ONLY · ZERO 14/2</text>' +
+      '<g data-dev-id="BFAN"><rect x="' + (bx(fan.xIn) - 10).toFixed(1) + '" y="' + (by(fan.yIn) - 10).toFixed(1) + '" width="20" height="20" rx="3" fill="#0284c7" stroke="#ffffff" stroke-width="1.8"/>' +
+      '<circle cx="' + bx(fan.xIn).toFixed(1) + '" cy="' + by(fan.yIn).toFixed(1) + '" r="6" fill="none" stroke="#ffffff" stroke-width="1.4"/>' +
+      '<text x="' + (bx(fan.xIn) + 14).toFixed(1) + '" y="' + (by(fan.yIn) + 3).toFixed(1) + '" font-size="8.2" font-weight="800" fill="#075985">BFAN (' + esc(fmtIn(fan.xIn)) + 'E × ' + esc(fmtIn(fan.yIn)) + 'S)</text></g>' +
+      '<g data-dev-id="BLT"><circle cx="' + bx(blt.xIn).toFixed(1) + '" cy="' + by(blt.yIn).toFixed(1) + '" r="9.5" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>' +
+      '<rect x="' + (bx(blt.xIn) - 108).toFixed(1) + '" y="' + (by(blt.yIn) - 7).toFixed(1) + '" width="96" height="14" rx="3" fill="#ffffff" fill-opacity="0.96" stroke="#99f6e4" stroke-width="1"/>' +
+      '<text x="' + (bx(blt.xIn) - 13).toFixed(1) + '" y="' + (by(blt.yIn) + 3).toFixed(1) + '" text-anchor="end" font-size="7.6" font-weight="800" fill="#115e59">BLT (' + esc(fmtIn(blt.xIn)) + 'E×' + esc(fmtIn(blt.yIn)) + 'S)</text></g>' +
+      '<g data-dev-id="BSW"><rect x="' + (bx(bsw.xIn) - 12).toFixed(1) + '" y="' + (by(H) - 10).toFixed(1) + '" width="24" height="10" rx="2" fill="#0f766e"/>' +
+      '<text x="' + bx(bsw.xIn + 2).toFixed(1) + '" y="' + (by(H) + 14).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0f766e">BSW 2-Gang (' + esc(fmtIn(bsw.fromSeIn)) + ' W of SE)</text></g>' +
+      '<g data-dev-id="V1"><rect x="' + (ox - 5).toFixed(1) + '" y="' + (by(v1Y) - 7).toFixed(1) + '" width="11" height="14" rx="2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>' +
+      '<text x="' + (ox - 10).toFixed(1) + '" y="' + (by(v1Y) + 3).toFixed(1) + '" text-anchor="end" font-size="7.9" font-weight="800" fill="#1e3a8a">V1 GFCI (48" AFF)</text></g>' +
+      '<g data-dev-id="B20-L"><circle cx="' + ox.toFixed(1) + '" cy="' + by(b20NorthY).toFixed(1) + '" r="5.5" fill="#b45309" stroke="#ffffff" stroke-width="1.4"/>' +
+      '<text x="' + (ox - 10).toFixed(1) + '" y="' + (by(b20NorthY) + 3).toFixed(1) + '" text-anchor="end" font-size="7.8" font-weight="800" fill="#7c2d12">Right Sconce (38")</text></g>' +
+      '<g data-dev-id="B20-R"><circle cx="' + ox.toFixed(1) + '" cy="' + by(b20SouthY).toFixed(1) + '" r="5.5" fill="#b45309" stroke="#ffffff" stroke-width="1.4"/>' +
+      '<text x="' + (ox - 10).toFixed(1) + '" y="' + (by(b20SouthY) + 3).toFixed(1) + '" text-anchor="end" font-size="7.8" font-weight="800" fill="#7c2d12">Left Sconce (7-1/2")</text></g>' +
+      '<g data-dev-id="T1"><rect x="' + (bx(W) - 6).toFixed(1) + '" y="' + (by(state.devs.T1.yIn) - 7).toFixed(1) + '" width="11" height="14" rx="2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>' +
+      '<text x="' + (bx(W) + 10).toFixed(1) + '" y="' + (by(state.devs.T1.yIn) + 3).toFixed(1) + '" text-anchor="start" font-size="7.9" font-weight="800" fill="#1e3a8a">T1 GFCI (13" AFF)</text></g>' +
+      wirePillSvg(bx(39), by(21.5), "V1 LOAD -> BFAN · YELLOW 12/2 · 14 ft") +
+      wirePillSvg(bx(36), by(55.0), "JB-BATH (3× WAGO): #13 -> BSW + V1 + T1") +
+      wirePillSvg(bx(36), by(64.5), "BSW: SW1 VACANCY->BLT · SW2->SCONCES") +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="' + (svgH - 8) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c">0" AFF = LAID 12×24 FLOOR TILE · JB-BATH 4-11/16" (42 cu in) · ZERO 14/2 WIRE</text>' +
     '</svg></div>';
   }
 
   function buildStep2WestWallSvg() {
-    var S = 4.4, ox = 92, oy = 38, W = 45.5, H = 96.0;
-    var svgW = Math.round(ox * 2 + W * S + 76), svgH = Math.round(oy + H * S + 44);
+    var S = 4.2, ox = 78, oy = 42, W = 58.0, H = 96.0;
+    var svgW = Math.round(ox + W * S + 150), svgH = Math.round(oy + H * S + 46);
     function wx(st) { return ox + st * S; }
     function wy(aff) { return oy + (H - aff) * S; }
-    var v1 = state.devs.V1, br = state.devs.B20R, bl = state.devs.B20L;
+    var v1 = state.devs.V1, bLeft = state.devs.B20R, bRight = state.devs.B20L;
 
     var v1LinePts = [wx(v1.stIn - 2).toFixed(1) + "," + oy.toFixed(1), wx(v1.stIn - 2).toFixed(1) + "," + wy(v1.affIn).toFixed(1)].join(" ");
     var v1LoadPts = [wx(v1.stIn + 2.5).toFixed(1) + "," + wy(v1.affIn).toFixed(1), wx(v1.stIn + 2.5).toFixed(1) + "," + oy.toFixed(1)].join(" ");
-    var scPts = [wx(0).toFixed(1) + "," + wy(68).toFixed(1), wx(br.stIn).toFixed(1) + "," + wy(68).toFixed(1), wx(br.stIn).toFixed(1) + "," + wy(br.affIn).toFixed(1), wx(br.stIn).toFixed(1) + "," + wy(68).toFixed(1), wx(bl.stIn).toFixed(1) + "," + wy(68).toFixed(1), wx(bl.stIn).toFixed(1) + "," + wy(bl.affIn).toFixed(1)].join(" ");
+    var scPts = [
+      wx(0).toFixed(1) + "," + wy(68).toFixed(1),
+      wx(bLeft.stIn).toFixed(1) + "," + wy(68).toFixed(1),
+      wx(bLeft.stIn).toFixed(1) + "," + wy(bLeft.affIn).toFixed(1),
+      wx(bLeft.stIn).toFixed(1) + "," + wy(68).toFixed(1),
+      wx(bRight.stIn).toFixed(1) + "," + wy(68).toFixed(1),
+      wx(bRight.stIn).toFixed(1) + "," + wy(bRight.affIn).toFixed(1)
+    ].join(" ");
 
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 2 Face-On West Sink Wall Electrical Elevation">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">WEST SINK WALL (45-1/2" · CL = 22-3/4") · ← S 0" | N 45-1/2" →</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">WEST SINK WALL (1:1) · ← SOUTH 0" Casing | CL 22-3/4" | NORTH Window →</text>' +
+      compassRoseSvg(svgW - 34, 66) +
+      '<rect x="' + (ox - 5.25 * S).toFixed(1) + '" y="' + wy(80).toFixed(1) + '" width="' + (5.25 * S).toFixed(1) + '" height="' + (80 * S).toFixed(1) + '" fill="#fde68a" stroke="#b45309" stroke-width="1.4"/>' +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>' +
-      '<rect x="' + (wx(v1.stIn - 2) - 42).toFixed(1) + '" y="' + (oy - 14).toFixed(1) + '" width="84" height="15" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>' +
-      '<text x="' + wx(v1.stIn - 2).toFixed(1) + '" y="' + (oy - 4).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#713f12">JB-BATH (Attic)</text>' +
-      '<rect x="' + ox + '" y="' + wy(43).toFixed(1) + '" width="' + (W * S).toFixed(1) + '" height="' + (43 * S).toFixed(1) + '" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>' +
-      '<text x="' + wx(22.75).toFixed(1) + '" y="' + wy(20).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">43" 3-Bay Wainscot Zone</text>' +
-      '<rect x="' + wx(14.75).toFixed(1) + '" y="' + wy(73.6).toFixed(1) + '" width="' + (16 * S).toFixed(1) + '" height="' + (23.6 * S).toFixed(1) + '" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>' +
-      '<text x="' + wx(22.75).toFixed(1) + '" y="' + wy(61).toFixed(1) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">16"×24" B19 Mirror</text>' +
+      '<rect x="' + wx(45.5).toFixed(1) + '" y="' + wy(82).toFixed(1) + '" width="' + (5.25 * S).toFixed(1) + '" height="' + (39 * S).toFixed(1) + '" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>' +
+      '<rect x="' + wx(50.75).toFixed(1) + '" y="' + wy(79).toFixed(1) + '" width="' + (7.25 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>' +
+      '<text x="' + (wx(58) + 8).toFixed(1) + '" y="' + wy(62).toFixed(1) + '" font-size="7.8" font-weight="700" fill="#0369a1">43" Window +</text>' +
+      '<text x="' + (wx(58) + 8).toFixed(1) + '" y="' + (wy(62) + 10).toFixed(1) + '" font-size="7.5" font-weight="700" fill="#92400e">1×6 Pine Trim</text>' +
+      '<rect x="' + ox + '" y="' + wy(43).toFixed(1) + '" width="' + (45.5 * S).toFixed(1) + '" height="' + (43 * S).toFixed(1) + '" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>' +
+      [0, 14.3, 28.7, 43.0].map(function (sx) {
+        return '<rect x="' + wx(sx).toFixed(1) + '" y="' + wy(39.5).toFixed(1) + '" width="' + (2.5 * S).toFixed(1) + '" height="' + (32.25 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.9"/>';
+      }).join("") +
+      '<path d="M ' + wx(12.75).toFixed(1) + ' ' + wy(34).toFixed(1) + ' L ' + wx(32.75).toFixed(1) + ' ' + wy(34).toFixed(1) + ' L ' + wx(29.5).toFixed(1) + ' ' + wy(27).toFixed(1) + ' L ' + wx(25.5).toFixed(1) + ' ' + wy(0).toFixed(1) + ' L ' + wx(20.0).toFixed(1) + ' ' + wy(0).toFixed(1) + ' L ' + wx(16.0).toFixed(1) + ' ' + wy(27).toFixed(1) + ' Z" fill="rgba(224,242,254,0.55)" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="4 2"/>' +
+      '<text x="' + wx(22.75).toFixed(1) + '" y="' + wy(14).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="700" fill="#075985">Sink CL 22-3/4" (3-Bay 43" Wainscot)</text>' +
+      '<rect x="' + wx(13.5).toFixed(1) + '" y="' + wy(74).toFixed(1) + '" width="' + (18.5 * S).toFixed(1) + '" height="' + (24 * S).toFixed(1) + '" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-dasharray="3 2"/>' +
+      '<rect x="' + wx(14.88).toFixed(1) + '" y="' + wy(73.62).toFixed(1) + '" width="' + (15.75 * S).toFixed(1) + '" height="' + (23.62 * S).toFixed(1) + '" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>' +
+      '<text x="' + wx(22.75).toFixed(1) + '" y="' + wy(63).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#334155">B19 (15.75"×23.62")</text>' +
+      '<text x="' + wx(22.75).toFixed(1) + '" y="' + wy(57).toFixed(1) + '" text-anchor="middle" font-size="7.1" font-weight="700" fill="#92400e">2×6 Backing 50"–74"</text>' +
+      '<rect x="' + (wx(v1.stIn) - 44).toFixed(1) + '" y="' + (oy - 15).toFixed(1) + '" width="88" height="15" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>' +
+      '<text x="' + wx(v1.stIn).toFixed(1) + '" y="' + (oy - 4.5).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#713f12">JB-BATH (Attic)</text>' +
       '<polyline class="u4-orth-route" points="' + v1LinePts + '" fill="none" stroke="#ca8a04" stroke-width="2.6"/>' +
       '<polyline class="u4-orth-route" points="' + v1LoadPts + '" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5 3"/>' +
       '<polyline class="u4-orth-route" points="' + scPts + '" fill="none" stroke="#eab308" stroke-width="2.4" stroke-dasharray="6 3"/>' +
-      wirePillSvg(wx(23), wy(91), "JB-BATH (ATTIC) -> V1 LINE · YELLOW 12/2 · ~18 ft") +
-      wirePillSvg(wx(23), wy(84), "V1 LOAD -> BFAN OVER TUB · YELLOW 12/2 (20A) · ~14 ft") +
-      wirePillSvg(wx(23), wy(76), "BSW SW 2 (PLAIN ON/OFF) -> B20-R -> B20-L · ~26 ft") +
-      '<g data-dev-id="V1"><circle cx="' + wx(v1.stIn).toFixed(1) + '" cy="' + wy(v1.affIn).toFixed(1) + '" r="9.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>' +
-      '<text x="' + (wx(v1.stIn) + 13).toFixed(1) + '" y="' + (wy(v1.affIn) + 4).toFixed(1) + '" font-size="8.4" font-weight="800" fill="#1e3a8a">V1 20A GFCI (' + esc(fmtIn(v1.stIn)) + ' · ' + esc(shortTapeH(v1.affIn)) + ' · LOAD->BFAN)</text></g>' +
-      '<g data-dev-id="B20-R"><circle cx="' + wx(br.stIn).toFixed(1) + '" cy="' + wy(br.affIn).toFixed(1) + '" r="8.5" fill="#b45309" stroke="#ffffff" stroke-width="2"/>' +
-      '<text x="' + wx(br.stIn).toFixed(1) + '" y="' + (wy(br.affIn) + 19).toFixed(1) + '" text-anchor="middle" font-size="8.1" font-weight="800" fill="#7c2d12">B20-R 4"×1-1/2" Oct (' + esc(fmtIn(br.stIn)) + ')</text></g>' +
-      '<g data-dev-id="B20-L"><circle cx="' + wx(bl.stIn).toFixed(1) + '" cy="' + wy(bl.affIn).toFixed(1) + '" r="8.5" fill="#b45309" stroke="#ffffff" stroke-width="2"/>' +
-      '<text x="' + wx(bl.stIn).toFixed(1) + '" y="' + (wy(bl.affIn) + 19).toFixed(1) + '" text-anchor="middle" font-size="8.1" font-weight="800" fill="#7c2d12">B20-L 4"×1-1/2" Oct (' + esc(fmtIn(bl.stIn)) + ' · ' + esc(shortTapeH(bl.affIn)) + ')</text></g>' +
-      '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.5" font-weight="800" fill="#b91c1c">← SW Door Casing = Tape 0"</text>' +
-      '<text x="' + (ox + W * S).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.5" font-weight="700" fill="#334155">35" Wet-Zone Stop →</text>' +
+      wirePillSvg(wx(26), wy(91), "JB-BATH -> V1 LINE · YELLOW 12/2 · 18 ft") +
+      wirePillSvg(wx(26), wy(84), "V1 LOAD -> BFAN OVER TUB · YELLOW 12/2 · 14 ft") +
+      wirePillSvg(wx(26), wy(77), "BSW SW2 -> LEFT (7-1/2\") -> RIGHT (38\") · 26 ft") +
+      '<g data-dev-id="V1"><circle cx="' + wx(v1.stIn).toFixed(1) + '" cy="' + wy(v1.affIn).toFixed(1) + '" r="8.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>' +
+      '<text x="' + (wx(v1.stIn) + 12).toFixed(1) + '" y="' + (wy(v1.affIn) + 3).toFixed(1) + '" font-size="8.1" font-weight="800" fill="#1e3a8a">V1 GFCI (' + esc(fmtIn(v1.stIn)) + ' · ' + esc(shortTapeH(v1.affIn)) + ')</text></g>' +
+      '<g data-dev-id="B20-R"><circle cx="' + wx(bLeft.stIn).toFixed(1) + '" cy="' + wy(bLeft.affIn).toFixed(1) + '" r="8" fill="#b45309" stroke="#ffffff" stroke-width="2"/>' +
+      '<text x="' + wx(bLeft.stIn).toFixed(1) + '" y="' + (wy(bLeft.affIn) + 18).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#7c2d12">Left (' + esc(fmtIn(bLeft.stIn)) + ')</text></g>' +
+      '<g data-dev-id="B20-L"><circle cx="' + wx(bRight.stIn).toFixed(1) + '" cy="' + wy(bRight.affIn).toFixed(1) + '" r="8" fill="#b45309" stroke="#ffffff" stroke-width="2"/>' +
+      '<text x="' + wx(bRight.stIn + 2).toFixed(1) + '" y="' + (wy(bRight.affIn) + 18).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#7c2d12">Right (' + esc(fmtIn(bRight.stIn)) + ' · ' + esc(shortTapeH(bRight.affIn)) + ')</text></g>' +
+      '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.0" font-weight="800" fill="#b91c1c">← SW 1×6 Door Casing = Tape 0"</text>' +
+      '<text x="' + wx(45.5).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.0" font-weight="700" fill="#334155">45-1/2" Sill / 35" Wet Stop →</text>' +
     '</svg></div>';
   }
 
   function buildStep3EastWallSvg() {
-    var S = 4.4, ox = 92, oy = 38, W = 47.125, H = 96.0;
-    var svgW = Math.round(ox * 2 + W * S + 60), svgH = Math.round(oy + H * S + 44);
-    function ex(yFromN) { return ox + (yFromN - 35.0) * S; }
+    var S = 4.2, ox = 86, oy = 42, W = 57.125, H = 96.0;
+    var svgW = Math.round(ox + W * S + 110), svgH = Math.round(oy + H * S + 46);
+    function ex(yFromN) { return ox + (yFromN - 25.0) * S; }
     function ey(aff) { return oy + (H - aff) * S; }
     var t1 = state.devs.T1;
     var t1Pts = [ex(t1.yIn).toFixed(1) + "," + oy.toFixed(1), ex(t1.yIn).toFixed(1) + "," + ey(t1.affIn).toFixed(1)].join(" ");
 
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 3 Face-On East Toilet Wall T1 Dedicated Leg">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">EAST TOILET WALL (35"->82-1/8" S) · ← N 35" Stop | S 82-1/8" →</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">EAST TOILET WALL (1:1 · J-01 1-5/8" Furred) · ← N 35" Tile Stop | S 82-1/8" →</text>' +
+      compassRoseSvg(svgW - 34, 66) +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>' +
-      '<rect x="' + (ex(t1.yIn) - 42).toFixed(1) + '" y="' + (oy - 14).toFixed(1) + '" width="84" height="15" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>' +
-      '<text x="' + ex(t1.yIn).toFixed(1) + '" y="' + (oy - 4).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#713f12">JB-BATH (Attic)</text>' +
-      '<rect x="' + ox + '" y="' + ey(43).toFixed(1) + '" width="' + (W * S).toFixed(1) + '" height="' + (43 * S).toFixed(1) + '" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>' +
-      '<rect x="' + ex(48).toFixed(1) + '" y="' + ey(30).toFixed(1) + '" width="' + (18 * S).toFixed(1) + '" height="' + (30 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>' +
-      '<text x="' + ex(57).toFixed(1) + '" y="' + ey(16).toFixed(1) + '" text-anchor="middle" font-size="8.8" font-weight="800" fill="#075985">10" Rough-In WC</text>' +
+      '<rect x="' + ex(25).toFixed(1) + '" y="' + ey(93.25).toFixed(1) + '" width="' + (10 * S).toFixed(1) + '" height="' + (71.25 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>' +
+      '<rect x="' + ex(25).toFixed(1) + '" y="' + ey(22).toFixed(1) + '" width="' + (8 * S).toFixed(1) + '" height="' + (22 * S).toFixed(1) + '" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>' +
+      '<line x1="' + ex(32).toFixed(1) + '" y1="' + ey(80.25).toFixed(1) + '" x2="' + ex(32).toFixed(1) + '" y2="' + ey(22).toFixed(1) + '" stroke="#0369a1" stroke-width="2.2" stroke-dasharray="5 3"/>' +
+      '<text x="' + ex(30).toFixed(1) + '" y="' + ey(85).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#0369a1">32" Glass</text>' +
+      '<rect x="' + ex(35).toFixed(1) + '" y="' + ey(43).toFixed(1) + '" width="' + (47.125 * S).toFixed(1) + '" height="' + (43 * S).toFixed(1) + '" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>' +
+      [35.0, 49.875, 64.75, 79.625].map(function (sy) {
+        return '<rect x="' + ex(sy).toFixed(1) + '" y="' + ey(39.5).toFixed(1) + '" width="' + (2.5 * S).toFixed(1) + '" height="' + (32.25 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.9"/>';
+      }).join("") +
+      '<rect x="' + ex(50.0625).toFixed(1) + '" y="' + ey(30).toFixed(1) + '" width="' + (17 * S).toFixed(1) + '" height="' + (30 * S).toFixed(1) + '" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>' +
+      '<text x="' + ex(58.5625).toFixed(1) + '" y="' + ey(16).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#075985">10" WC (CL 58-9/16" S)</text>' +
+      '<rect x="' + (ex(t1.yIn) - 44).toFixed(1) + '" y="' + (oy - 15).toFixed(1) + '" width="88" height="15" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>' +
+      '<text x="' + ex(t1.yIn).toFixed(1) + '" y="' + (oy - 4.5).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#713f12">JB-BATH (Attic)</text>' +
       '<polyline class="u4-orth-route" points="' + t1Pts + '" fill="none" stroke="#ca8a04" stroke-width="2.8"/>' +
-      wirePillSvg(ex(58), ey(64), "JB-BATH (ATTIC) -> T1 · YELLOW 12/2 · ~22 ft") +
-      wirePillSvg(ex(58), ey(52), "T1 = LINE-ONLY · TAG \"T1 BIDET 12/2 — SPARE #19 READY\"") +
-      '<g data-dev-id="T1"><rect x="' + (ex(t1.yIn) - 7).toFixed(1) + '" y="' + (ey(t1.affIn) - 10).toFixed(1) + '" width="14" height="20" rx="3" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>' +
-      '<text x="' + (ex(t1.yIn) - 12).toFixed(1) + '" y="' + (ey(t1.affIn) + 4).toFixed(1) + '" text-anchor="end" font-size="8.6" font-weight="800" fill="#1e3a8a">T1 20A GFCI LINE-ONLY (' + esc(fmtIn(t1.yIn)) + ' S · ' + esc(shortTapeH(t1.affIn)) + ')</text></g>' +
-      '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.5" font-weight="800" fill="#0f766e">← 35" Tile Plumb Stop (&gt;36" to T1)</text>' +
-      '<text x="' + (ox + W * S).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.5" font-weight="800" fill="#334155">SE Corner (82-1/8" S) →</text>' +
+      wirePillSvg(ex(58), ey(68), "JB-BATH (ATTIC) -> T1 · YELLOW 12/2 · 22 ft") +
+      wirePillSvg(ex(58), ey(56), "T1 LINE-ONLY · TAG \"T1 BIDET 12/2 — SPARE #19\"") +
+      '<g data-dev-id="T1"><rect x="' + (ex(t1.yIn) - 6.5).toFixed(1) + '" y="' + (ey(t1.affIn) - 9.5).toFixed(1) + '" width="13" height="19" rx="3" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>' +
+      '<text x="' + (ex(t1.yIn) - 10).toFixed(1) + '" y="' + (ey(t1.affIn) + 3.5).toFixed(1) + '" text-anchor="end" font-size="8.2" font-weight="800" fill="#1e3a8a">T1 GFCI (' + esc(fmtIn(t1.yIn)) + ' S · ' + esc(shortTapeH(t1.affIn)) + ')</text></g>' +
+      '<text x="' + ex(35).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="8.8" font-weight="800" fill="#0f766e">← 35" Bullnose Stop (&gt;36" Clear to T1)</text>' +
+      '<text x="' + ex(82.125).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="8.8" font-weight="800" fill="#334155">SE Corner (82-1/8" S) →</text>' +
     '</svg></div>';
   }
 
   function buildStep4SouthWallSvg() {
-    var S = 4.2, ox = 86, oy = 38, W = 72.125, H = 96.0;
-    var svgW = Math.round(ox * 2 + W * S + 16), svgH = Math.round(oy + H * S + 44);
+    var S = 4.2, ox = 72, oy = 42, W = 72.125, H = 96.0;
+    var svgW = Math.round(ox * 2 + W * S + 36), svgH = Math.round(oy + H * S + 46);
     function sx(xFromW) { return ox + (W - xFromW) * S; }
     function sy(aff) { return oy + (H - aff) * S; }
     var bsw = state.devs.BSW;
-    var doorEastLatchX = 35.5, doorWestHingeX = 7.5;
+    var doorEastLatchX = 34.25, doorWestHingeX = 6.25;
     var feedPts = [sx(bsw.xIn - 2).toFixed(1) + "," + oy.toFixed(1), sx(bsw.xIn - 2).toFixed(1) + "," + sy(bsw.affIn).toFixed(1)].join(" ");
     var bltLegPts = [sx(bsw.xIn).toFixed(1) + "," + sy(bsw.affIn).toFixed(1), sx(bsw.xIn).toFixed(1) + "," + oy.toFixed(1)].join(" ");
     var b20LegPts = [sx(bsw.xIn + 2).toFixed(1) + "," + sy(bsw.affIn).toFixed(1), sx(bsw.xIn + 2).toFixed(1) + "," + oy.toFixed(1)].join(" ");
 
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 4 Face-On South Door Wall BSW 2-Gang Switch on East Pier">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">SOUTH DOOR WALL (72-1/8") · ← EAST SE 0" (32-5/8" Pier) | WEST SW →</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">SOUTH DOOR WALL (72-1/8" · 1:1) · ← EAST SE 0" (32-5/8" Pier) | WEST SW →</text>' +
+      compassRoseSvg(svgW - 32, 66) +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>' +
-      '<rect x="' + (sx(bsw.xIn) - 42).toFixed(1) + '" y="' + (oy - 14).toFixed(1) + '" width="84" height="15" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>' +
-      '<text x="' + sx(bsw.xIn).toFixed(1) + '" y="' + (oy - 4).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#713f12">JB-BATH (Attic)</text>' +
+      '<rect x="' + (sx(bsw.xIn) - 44).toFixed(1) + '" y="' + (oy - 15).toFixed(1) + '" width="88" height="15" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>' +
+      '<text x="' + sx(bsw.xIn).toFixed(1) + '" y="' + (oy - 4.5).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#713f12">JB-BATH (Attic)</text>' +
       '<rect x="' + ox + '" y="' + sy(43).toFixed(1) + '" width="' + (32.625 * S).toFixed(1) + '" height="' + (43 * S).toFixed(1) + '" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>' +
-      '<text x="' + (ox + 16.3125 * S).toFixed(1) + '" y="' + sy(20).toFixed(1) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">32-5/8" East Pier (2 Wainscot Bays)</text>' +
+      [0, 15.0625, 30.125].map(function (px) {
+        return '<rect x="' + (ox + px * S).toFixed(1) + '" y="' + sy(39.5).toFixed(1) + '" width="' + (2.5 * S).toFixed(1) + '" height="' + (32.25 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.9"/>';
+      }).join("") +
+      '<text x="' + (ox + 16.3125 * S).toFixed(1) + '" y="' + sy(16).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="700" fill="#475569">32-5/8" East Pier (2 Bays)</text>' +
+      '<rect x="' + (ox + 32.625 * S).toFixed(1) + '" y="' + sy(85.25).toFixed(1) + '" width="' + (38.5 * S).toFixed(1) + '" height="' + (85.25 * S).toFixed(1) + '" fill="#fde68a" stroke="#b45309" stroke-width="1.4"/>' +
       '<rect x="' + sx(doorEastLatchX).toFixed(1) + '" y="' + sy(80).toFixed(1) + '" width="' + (28 * S).toFixed(1) + '" height="' + (80 * S).toFixed(1) + '" fill="#ecfdf5" stroke="#15803d" stroke-width="2"/>' +
+      '<text x="' + sx(20.25).toFixed(1) + '" y="' + sy(66).toFixed(1) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="#92400e">1×6 (5-1/4") Door Casing</text>' +
       '<polyline points="' + sx(doorWestHingeX).toFixed(1) + ',' + sy(78).toFixed(1) + ' ' + sx(doorEastLatchX).toFixed(1) + ',' + sy(36).toFixed(1) + ' ' + sx(doorWestHingeX).toFixed(1) + ',' + sy(2).toFixed(1) + '" fill="none" stroke="#15803d" stroke-width="1.4" stroke-dasharray="5 3"/>' +
       '<circle cx="' + (sx(doorEastLatchX) + 10).toFixed(1) + '" cy="' + sy(36).toFixed(1) + '" r="4.5" fill="#b45309" stroke="#ffffff" stroke-width="1.4"/>' +
-      '<text x="' + (sx(doorEastLatchX) + 18).toFixed(1) + '" y="' + (sy(36) + 3).toFixed(1) + '" font-size="8" font-weight="800" fill="#92400e">Knob (Left / East)</text>' +
+      '<text x="' + sx(20.25).toFixed(1) + '" y="' + sy(52).toFixed(1) + '" text-anchor="middle" font-size="8.8" font-weight="800" fill="#166534">28" Outward Door</text>' +
+      '<text x="' + sx(20.25).toFixed(1) + '" y="' + sy(43).toFixed(1) + '" text-anchor="middle" font-size="7.6" font-weight="700" fill="#166534">Knob Left (E) · Hinges Right (W)</text>' +
       '<rect x="' + (sx(doorWestHingeX) - 3).toFixed(1) + '" y="' + sy(70).toFixed(1) + '" width="5" height="10" fill="#166534"/>' +
       '<rect x="' + (sx(doorWestHingeX) - 3).toFixed(1) + '" y="' + sy(42).toFixed(1) + '" width="5" height="10" fill="#166534"/>' +
       '<rect x="' + (sx(doorWestHingeX) - 3).toFixed(1) + '" y="' + sy(14).toFixed(1) + '" width="5" height="10" fill="#166534"/>' +
-      '<text x="' + sx(21.5).toFixed(1) + '" y="' + sy(56).toFixed(1) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#166534">28" Outward Door</text>' +
-      '<text x="' + sx(21.5).toFixed(1) + '" y="' + sy(47).toFixed(1) + '" text-anchor="middle" font-size="8" font-weight="700" fill="#166534">Hinges Right (West) · Knob Left (East)</text>' +
       '<polyline class="u4-orth-route" points="' + feedPts + '" fill="none" stroke="#ca8a04" stroke-width="2.8"/>' +
       '<polyline class="u4-orth-route" points="' + bltLegPts + '" fill="none" stroke="#eab308" stroke-width="2.2" stroke-dasharray="5 3"/>' +
       '<polyline class="u4-orth-route" points="' + b20LegPts + '" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4 3"/>' +
-      wirePillSvg(sx(38), sy(90), "JB-BATH (ATTIC) -> BSW · YELLOW 12/2 · ~16 ft") +
-      wirePillSvg(sx(38), sy(82), "SW1 VACANCY ON/OFF -> BLT (~16') · SW2 PLAIN ON/OFF -> B20 (~26')") +
-      wirePillSvg(sx(38), sy(74), "ON/OFF ONLY · LIGHTS 100% OFF GFCI LOAD · BFAN ON V1 LOAD") +
-      '<g data-dev-id="BSW"><rect x="' + (sx(bsw.xIn) - 14).toFixed(1) + '" y="' + (sy(bsw.affIn) - 9).toFixed(1) + '" width="28" height="18" rx="4" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>' +
-      '<text x="' + (sx(bsw.xIn) + 18).toFixed(1) + '" y="' + (sy(bsw.affIn) + 4).toFixed(1) + '" text-anchor="start" font-size="8.6" font-weight="800" fill="#115e59">BSW 2-Gang (' + esc(fmtIn(bsw.fromSeIn)) + ' W of SE · ' + esc(shortTapeH(bsw.affIn)) + ')</text></g>' +
-      '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.5" font-weight="800" fill="#b91c1c">← SE Corner = Tape 0" (' + esc(fmtIn(bsw.fromSeIn)) + ' to BSW)</text>' +
-      '<text x="' + (ox + W * S).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.5" font-weight="700" fill="#334155">SW Corner (West Hinges) →</text>' +
+      wirePillSvg(sx(47), sy(91), "JB-BATH -> BSW · YELLOW 12/2 · 16 ft") +
+      wirePillSvg(sx(47), sy(84), "SW1 VACANCY -> BLT (16') · SW2 -> SCONCES (26')") +
+      wirePillSvg(sx(47), sy(77), "ON/OFF ONLY · LIGHTS OFF GFCI LOAD") +
+      '<g data-dev-id="BSW"><rect x="' + (sx(bsw.xIn) - 13).toFixed(1) + '" y="' + (sy(bsw.affIn) - 9).toFixed(1) + '" width="26" height="18" rx="4" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>' +
+      '<text x="' + sx(bsw.xIn).toFixed(1) + '" y="' + sy(56.5).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#115e59">BSW 2-Gang (' + esc(fmtIn(bsw.fromSeIn)) + ' W of SE · ' + esc(shortTapeH(bsw.affIn)) + ')</text></g>' +
+      '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.0" font-weight="800" fill="#b91c1c">← SE Corner = Tape 0" (' + esc(fmtIn(bsw.fromSeIn)) + ' to BSW)</text>' +
+      '<text x="' + (ox + W * S).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.0" font-weight="700" fill="#334155">SW Corner (West Hinges) →</text>' +
     '</svg></div>';
   }
 
@@ -409,7 +513,7 @@
             tag: "18 ft"
           },
           {
-            key: t("2 Sconce Boxes (B20-R & B20-L)", "2 Cajas Arbotantes (B20-R y B20-L)", "2 коробки бра (B20-R и B20-L)"),
+            key: t("2 Sconce Boxes (Left & Right)", "2 Cajas Arbotantes (Izq. y Der.)", "2 коробки бра (лев. и прав.)"),
             val: t("4\"×1-1/2\" metal octagon boxes (zero shallow pancake boxes) + ground pigtails", "Cajas octagonales metálicas 4\"×1-1/2\" (cero cajas planas) + colas a tierra", "Металлические восьмигранные 4\"×1-1/2\" (без плоских коробок)"),
             tag: "26 ft"
           },
@@ -434,15 +538,15 @@
           },
           {
             id: "e2c",
-            en: "Install 4\"×1-1/2\" metal octagon boxes B20-R (" + fmtIn(br.stIn) + ") and B20-L (" + fmtIn(bl.stIn) + ") at " + shortTapeH(br.affIn) + ".",
-            es: "Instala cajas octagonales 4\"×1-1/2\" B20-R (" + fmtIn(br.stIn) + ") y B20-L (" + fmtIn(bl.stIn) + ") a " + shortTapeH(br.affIn) + ".",
-            ru: "Установите коробки 4\"×1-1/2\" B20-R и B20-L на высоте " + shortTapeH(br.affIn) + "."
+            en: "Install 4\"×1-1/2\" metal octagon boxes for left sconce (" + fmtIn(br.stIn) + ") and right sconce (" + fmtIn(bl.stIn) + ") at " + shortTapeH(br.affIn) + ".",
+            es: "Instala cajas octagonales 4\"×1-1/2\" para arbotante izq. (" + fmtIn(br.stIn) + ") y der. (" + fmtIn(bl.stIn) + ") a " + shortTapeH(br.affIn) + ".",
+            ru: "Установите коробки 4\"×1-1/2\" для левого (" + fmtIn(br.stIn) + ") и правого (" + fmtIn(bl.stIn) + ") бра на " + shortTapeH(br.affIn) + "."
           },
           {
             id: "e2d",
-            en: "Pull 26 ft YELLOW 12/2 from BSW Switch 2 through right sconce B20-R over to left sconce B20-L.",
-            es: "Tender 26 pies AMARILLO 12/2 desde BSW 2 pasando por B20-R hasta el arbotante izquierdo B20-L.",
-            ru: "Протяните 26 фут ЖЁЛТЫЙ 12/2 от BSW 2 через правое бра B20-R к левому B20-L."
+            en: "Pull 26 ft YELLOW 12/2 from BSW Switch 2 through left sconce (" + fmtIn(br.stIn) + ") over to right sconce (" + fmtIn(bl.stIn) + ").",
+            es: "Tender 26 pies AMARILLO 12/2 desde BSW 2 pasando por el arbotante izq. (" + fmtIn(br.stIn) + ") al der. (" + fmtIn(bl.stIn) + ").",
+            ru: "Протяните 26 фут ЖЁЛТЫЙ 12/2 от BSW 2 через левое бра (" + fmtIn(br.stIn) + ") к правому (" + fmtIn(bl.stIn) + ")."
           }
         ],
         guardEn: "Never use shallow 1/2\" pancake boxes on #12 wire, and keep sconces off V1 LOAD (only the tub fan uses V1 LOAD).",
@@ -630,7 +734,7 @@
         '<tr><td><strong>BSW Title 24 Vacancy ON/OFF + Plain Decora ON/OFF Switch</strong></td><td><code>Lutron MS-VPS2H (BLT) + Single-Pole Decora ON/OFF (B20)</code></td><td>1 + 1</td></tr>' +
         '<tr><td><strong>Wago 221 Lever Connectors (20A UL)</strong></td><td><code>221-412 (2p) · 221-413 (3p) · 221-415 (5p)</code></td><td>8× 412 · 6× 413 · 6× 415</td></tr>' +
         '<tr><td><strong>4-11/16"×2-1/8" Metal JB-BATH + 2× 4"×1-1/2" Octagon + 5 Boxes</strong></td><td><code>Blank cover + #10-32 ground screws (0 pancake boxes)</code></td><td>1 + 7</td></tr>' +
-        '<tr><td><strong>Ordinary 1×2 × 8 ft Wood Furring Guard Strips</strong></td><td><code>Alongside exposed attic cables (at least cable height · 0 roof screws)</code></td><td>2–3 strips</td></tr>';
+        '<tr><td><strong>Ordinary 1×2 × 8 ft Wood Furring Guard Strips</strong></td><td><code>Alongside exposed attic cables (at least cable height · 0 roof screws)</code></td><td>Measure runs / verify stock</td></tr>';
     }
     html += '</tbody></table></div></section>';
     return html;

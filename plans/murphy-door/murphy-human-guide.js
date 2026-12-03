@@ -442,13 +442,25 @@
       '<text x="' + (closetX - 17) + '" y="' + ((closetY + wallTopY) / 2 + 12).toFixed(1) + '" text-anchor="end" font-size="6.2" fill="#5d686d">' + L("true depth", "fondo real", "глубина") + "</text>" +
 
       '<rect x="' + washX + '" y="' + washY + '" width="' + washW + '" height="' + washD + '" rx="3" fill="#e3eef2" stroke="#1f5f7a" stroke-width="1.6"/>' +
-      '<text x="' + (washX + washW / 2).toFixed(1) + '" y="' + (washY + 24).toFixed(1) + '" text-anchor="middle" font-size="7" font-weight="800" fill="#1f5f7a">LG</text>' +
-      '<text x="' + (washX + washW / 2).toFixed(1) + '" y="' + (washY + 34).toFixed(1) + '" text-anchor="middle" font-size="6.6" font-weight="700" fill="#1d2326">WashTower</text>' +
-      '<text x="' + (washX + washW / 2).toFixed(1) + '" y="' + (washY + 45).toFixed(1) + '" text-anchor="middle" font-size="6" fill="#5d686d">27"×30-3/8"</text>' +
+      '<text x="' + (washX + washW / 2).toFixed(1) + '" y="' + (washY + 21).toFixed(1) + '" text-anchor="middle" font-size="6.9" font-weight="800" fill="#1f5f7a">LG</text>' +
+      '<text x="' + (washX + washW / 2).toFixed(1) + '" y="' + (washY + 31).toFixed(1) + '" text-anchor="middle" font-size="6.4" font-weight="700" fill="#1d2326">WashTower</text>' +
+      '<text x="' + (washX + washW / 2).toFixed(1) + '" y="' + (washY + 41).toFixed(1) + '" text-anchor="middle" font-size="5.8" fill="#5d686d">27"×30-3/8"</text>' +
 
-      '<rect x="' + (closetX + 6) + '" y="' + (clearFrontTop + 12).toFixed(1) + '" width="' + (closetW - 12).toFixed(1) + '" height="' + (wallTopY - clearFrontTop - 22).toFixed(1) + '" rx="4" fill="#e4f0e6" fill-opacity="0.55" stroke="#2f6b3f" stroke-width="1" stroke-dasharray="3 2"/>' +
-      '<text x="' + (closetX + closetW / 2).toFixed(1) + '" y="' + ((clearFrontTop + wallTopY) / 2 - 2).toFixed(1) + '" text-anchor="middle" font-size="6.8" font-weight="800" fill="#2f6b3f">~4 ' + L("ft", "pies", "фут.") + ' (' + Math.round(clearFrontIn) + '")</text>' +
-      '<text x="' + (closetX + closetW / 2).toFixed(1) + '" y="' + ((clearFrontTop + wallTopY) / 2 + 8).toFixed(1) + '" text-anchor="middle" font-size="6.0" font-weight="700" fill="#2f6b3f">' + L("clear floor", "libre al frente", "свободно") + "</text>" +
+      '<!-- 4" rear dryer exhaust + recessed gas box + East-wall #14 20A TR (38" AFF) -->' +
+      '<circle cx="' + (washX + washW / 2).toFixed(1) + '" cy="' + (closetY + 4).toFixed(1) + '" r="3.4" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>' +
+      '<rect x="' + (closetX + closetW - 5.5).toFixed(1) + '" y="' + (washY + 12).toFixed(1) + '" width="5.5" height="12" rx="1" fill="#fde047" stroke="#854d0e" stroke-width="1.1"/>' +
+      '<text x="' + (closetX + closetW + 4).toFixed(1) + '" y="' + (washY + 20).toFixed(1) + '" font-size="5.6" font-weight="800" fill="#854d0e">#14 20A</text>' +
+      '<text x="' + (closetX + closetW + 4).toFixed(1) + '" y="' + (washY + 28).toFixed(1) + '" font-size="5.2" fill="#5d686d">38" AFF</text>' +
+      '<rect x="' + (closetX + 0.5).toFixed(1) + '" y="' + (washY + 12).toFixed(1) + '" width="5.5" height="11" rx="1" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.1"/>' +
+
+      '<!-- 55" open-door WashTower envelope (4" rear + 55" = 59" from N wall -> 23-5/8" clear to S jamb) -->' +
+      '<rect x="' + washX + '" y="' + clearFrontTop + '" width="' + washW + '" height="' + ((55.0 - washDIn) * S).toFixed(1) + '" rx="2" fill="#fef3c7" fill-opacity="0.38" stroke="#9a5b06" stroke-width="1.1" stroke-dasharray="3 2"/>' +
+      '<text x="' + (washX + washW / 2).toFixed(1) + '" y="' + (clearFrontTop + 17).toFixed(1) + '" text-anchor="middle" font-size="5.9" font-weight="800" fill="#9a5b06">' + L('55" open door', '55" puerta abierta', '55" откр. люк') + '</text>' +
+      '<text x="' + (washX + washW / 2).toFixed(1) + '" y="' + (clearFrontTop + 26).toFixed(1) + '" text-anchor="middle" font-size="5.4" fill="#9a5b06">' + L('(23-5/8" clear)', '(23-5/8" libre)', '(23-5/8" своб.)') + '</text>' +
+
+      '<rect x="' + (closetX + 6) + '" y="' + (closetY + 59.0 * S + 4).toFixed(1) + '" width="' + (closetW - 12).toFixed(1) + '" height="' + (wallTopY - (closetY + 59.0 * S) - 8).toFixed(1) + '" rx="4" fill="#e4f0e6" fill-opacity="0.55" stroke="#2f6b3f" stroke-width="1" stroke-dasharray="3 2"/>' +
+      '<text x="' + (closetX + closetW / 2).toFixed(1) + '" y="' + ((closetY + 59.0 * S + wallTopY) / 2 - 2).toFixed(1) + '" text-anchor="middle" font-size="6.3" font-weight="800" fill="#2f6b3f">~4 ' + L("ft", "pies", "фут.") + ' (' + Math.round(clearFrontIn) + '")</text>' +
+      '<text x="' + (closetX + closetW / 2).toFixed(1) + '" y="' + ((closetY + 59.0 * S + wallTopY) / 2 + 7).toFixed(1) + '" text-anchor="middle" font-size="5.6" font-weight="700" fill="#2f6b3f">' + L("closed clear", "libre cerrada", "свободно закр.") + "</text>" +
 
       '<rect x="20" y="' + wallTopY + '" width="' + (openX - 20).toFixed(1) + '" height="' + (wallBotY - wallTopY).toFixed(1) + '" fill="#d9dedc" stroke="#1d2326" stroke-width="1.6"/>' +
       '<rect x="' + openX2 + '" y="' + wallTopY + '" width="' + (254 - openX2).toFixed(1) + '" height="' + (wallBotY - wallTopY).toFixed(1) + '" fill="#d9dedc" stroke="#1d2326" stroke-width="1.6"/>' +
@@ -491,24 +503,29 @@
   }
 
   function renderVentsSvg() {
-    return '<svg viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg">' +
-      '<text x="230" y="18" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1f5f7a">' +
+    return '<svg viewBox="0 0 520 228" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(L("LG Gas WashTower louver makeup-air vents and inside safety release diagram", "Diagrama de rejillas de aire LG WashTower y apertura interior", "Схема вентиляционных решёток газовой колонны LG и внутренней ручки")) + '">' +
+      '<text x="260" y="18" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1f5f7a">' +
         L("LG GAS WASHTOWER LOUVER VENTS & INSIDE SAFETY RELEASE", "REJILLAS DE VENTILACIÓN LG WASHTOWER (GAS) Y APERTURA INTERIOR", "РЕШЁТКИ ВЕНТИЛЯЦИИ ГАЗОВОЙ КОЛОННЫ LG И ВНУТРЕННЯЯ РУЧКА") + "</text>" +
-      '<rect x="150" y="30" width="120" height="170" rx="4" fill="#fbfcfb" stroke="#1f5f7a" stroke-width="2"/>' +
-      '<rect x="168" y="42" width="84" height="28" rx="3" fill="#e4f0e6" stroke="#2f6b3f" stroke-width="1.8"/>' +
-      '<text x="210" y="54" text-anchor="middle" font-size="7.4" font-weight="800" fill="#2f6b3f">' + L("Upper Vent", "Rejilla alta", "Верхняя решётка") + "</text>" +
-      '<text x="210" y="65" text-anchor="middle" font-size="6.8" font-weight="700" fill="#2f6b3f">' + L("≥ 48 sq in net", "≥ 48 pulg² netas", "≥ 48 кв. дюйм.") + '</text>' +
-      '<text x="282" y="58" font-size="7.4" font-weight="800" fill="#2f6b3f">' + L('Height ≥ 72" (plan 72-1/2")', 'Altura ≥ 72" (plan 72-1/2")', 'Высота ≥ 72" (план 72-1/2")') + "</text>" +
-      '<rect x="234" y="106" width="22" height="10" rx="3" fill="#a8281c"/>' +
-      '<text x="282" y="114" font-size="7.4" font-weight="800" fill="#a8281c">' + L('Inside safety release (~40" high)', 'Manija interior de emergencia (~40")', 'Внутр. ручка открывания (~40")') + "</text>" +
-      '<rect x="168" y="160" width="84" height="28" rx="3" fill="#e4f0e6" stroke="#2f6b3f" stroke-width="1.8"/>' +
-      '<text x="210" y="172" text-anchor="middle" font-size="7.4" font-weight="800" fill="#2f6b3f">' + L("Lower Vent", "Rejilla baja", "Нижняя решётка") + "</text>" +
-      '<text x="210" y="183" text-anchor="middle" font-size="6.8" font-weight="700" fill="#2f6b3f">' + L("≥ 24 sq in net", "≥ 24 pulg² netas", "≥ 24 кв. дюйм.") + '</text>' +
-      '<text x="282" y="176" text-anchor="middle" font-size="7.4" font-weight="800" fill="#2f6b3f" transform="translate(52,0)">' + L('Top ≤ 12" (plan 7")', 'Tope ≤ 12" (plan 7")', 'Верх ≤ 12" (план 7")') + "</text>" +
-      '<rect x="18" y="84" width="118" height="58" rx="7" fill="#e3eef2" stroke="#1f5f7a" stroke-width="1.2"/>' +
-      '<text x="77" y="104" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1f5f7a">' + L("TOTAL MINIMUM", "TOTAL MÍNIMO", "ОБЩИЙ МИНИМУМ") + "</text>" +
-      '<text x="77" y="120" text-anchor="middle" font-size="10.2" font-weight="800" fill="#2f6b3f">' + L("≥ 100 sq in net (~170–200 sq in gross wood louver)", "≥ 100 pulg²", "≥ 100 кв. д.") + '</text>' +
-      '<text x="77" y="133" text-anchor="middle" font-size="6.8" fill="#5d686d">' + L("net free airflow", "área libre neta", "живое сечение") + "</text>" +
+      '<rect x="14" y="62" width="154" height="96" rx="7" fill="#e3eef2" stroke="#1f5f7a" stroke-width="1.3"/>' +
+      '<text x="91" y="82" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1f5f7a">' + L("TOTAL MINIMUM", "TOTAL MÍNIMO", "ОБЩИЙ МИНИМУМ") + "</text>" +
+      '<text x="91" y="102" text-anchor="middle" font-size="9.6" font-weight="800" fill="#2f6b3f">' + L("≥ 100 sq in net", "≥ 100 pulg² netas", "≥ 100 кв. дюйм.") + '</text>' +
+      '<text x="91" y="118" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1f5f7a">' + L("(~170–200 sq in", "(~170–200 pulg²", "(~170–200 кв. д.") + "</text>" +
+      '<text x="91" y="130" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1f5f7a">' + L("gross wood louver)", "celosía bruta)", "жалюзи брутто)") + "</text>" +
+      '<text x="91" y="146" text-anchor="middle" font-size="6.4" fill="#5d686d">' + L("net free airflow", "área libre neta", "живое сечение") + "</text>" +
+
+      '<rect x="184" y="30" width="122" height="176" rx="4" fill="#fbfcfb" stroke="#1f5f7a" stroke-width="2"/>' +
+      '<rect x="202" y="42" width="86" height="30" rx="3" fill="#e4f0e6" stroke="#2f6b3f" stroke-width="1.8"/>' +
+      '<text x="245" y="54" text-anchor="middle" font-size="7.3" font-weight="800" fill="#2f6b3f">' + L("Upper Vent", "Rejilla alta", "Верхняя решётка") + "</text>" +
+      '<text x="245" y="66" text-anchor="middle" font-size="6.7" font-weight="700" fill="#2f6b3f">' + L("≥ 48 sq in net", "≥ 48 pulg² netas", "≥ 48 кв. дюйм.") + '</text>' +
+      '<text x="318" y="58" font-size="7.3" font-weight="800" fill="#2f6b3f">' + L('Height ≥ 72" (plan 72-1/2")', 'Altura ≥ 72" (plan 72-1/2")', 'Высота ≥ 72" (план 72-1/2")') + "</text>" +
+
+      '<rect x="268" y="110" width="22" height="10" rx="3" fill="#a8281c"/>' +
+      '<text x="318" y="118" font-size="7.3" font-weight="800" fill="#a8281c">' + L('Inside safety release (~40" high)', 'Manija interior emergencia (~40")', 'Внутр. ручка открывания (~40")') + "</text>" +
+
+      '<rect x="202" y="164" width="86" height="30" rx="3" fill="#e4f0e6" stroke="#2f6b3f" stroke-width="1.8"/>' +
+      '<text x="245" y="176" text-anchor="middle" font-size="7.3" font-weight="800" fill="#2f6b3f">' + L("Lower Vent", "Rejilla baja", "Нижняя решётка") + "</text>" +
+      '<text x="245" y="188" text-anchor="middle" font-size="6.7" font-weight="700" fill="#2f6b3f">' + L("≥ 24 sq in net", "≥ 24 pulg² netas", "≥ 24 кв. дюйм.") + '</text>' +
+      '<text x="318" y="182" font-size="7.3" font-weight="800" fill="#2f6b3f">' + L('Top ≤ 12" (plan 7")', 'Tope ≤ 12" (plan 7")', 'Верх ≤ 12" (план 7")') + "</text>" +
     "</svg>";
   }
 
@@ -691,16 +708,16 @@
     }).join("");
     return '<details class="u4h-5slot-summary" style="margin-top:12px;padding:10px 12px;border:1px solid rgba(100,116,139,0.25);border-radius:8px;">' +
       '<summary style="cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center;">' +
-        '<span>Field Quick-Check Card (Where · Grab · Steps · Guard · Verify)</span>' +
+        '<span>' + L("Field Quick-Check Card (Where · Grab · Steps · Guard · Verify)", "Tarjeta Rápida de Campo (Dónde · Equipo · Pasos · Cuidado · Foto)", "Карточка проверки на месте") + '</span>' +
       '</summary>' +
       '<div style="margin-top:8px;display:flex;justify-content:flex-end;">' +
-        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">↻ Refresh</button>' +
+        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">' + L("↻ Refresh", "↻ Actualizar", "↻ Обновить") + '</button>' +
       '</div>' +
-      '<div data-crew-slot="where" style="margin-top:8px;"><strong>Where &amp; 0&quot; Datum:</strong> ' + esc(whereTxt) + '</div>' +
-      '<div data-crew-slot="grab" style="margin-top:6px;"><strong>Tools &amp; Materials:</strong> ' + esc(grabTxt) + '</div>' +
-      '<div data-crew-slot="actions" style="margin-top:6px;"><strong>Ordered Steps:</strong>' + rows + '</div>' +
-      '<div data-crew-slot="guard" style="margin-top:6px;color:#b91c1c;"><strong>Mistake Guard:</strong> ' + esc(guardTxt) + '</div>' +
-      '<div data-crew-slot="check" style="margin-top:6px;"><strong>Verification Photo Check:</strong> ' + esc(checkTxt) + '</div>' +
+      '<div data-crew-slot="where" style="margin-top:8px;"><strong>' + L('Where & 0" Datum:', 'Dónde y Cero 0":', 'Место и база 0":') + '</strong> ' + esc(whereTxt) + '</div>' +
+      '<div data-crew-slot="grab" style="margin-top:6px;"><strong>' + L("Tools & Materials:", "Herramientas y Materiales:", "Инструменты и материалы:") + '</strong> ' + esc(grabTxt) + '</div>' +
+      '<div data-crew-slot="actions" style="margin-top:6px;"><strong>' + L("Ordered Steps:", "Pasos en Orden:", "Шаги по порядку:") + '</strong>' + rows + '</div>' +
+      '<div data-crew-slot="guard" style="margin-top:6px;color:#b91c1c;"><strong>' + L("Mistake Guard:", "Evitar Errores:", "Защита от ошибок:") + '</strong> ' + esc(guardTxt) + '</div>' +
+      '<div data-crew-slot="check" style="margin-top:6px;"><strong>' + L("Verification Photo Check:", "Foto de Verificación:", "Фото-проверка:") + '</strong> ' + esc(checkTxt) + '</div>' +
     '</details>';
   }
 
@@ -884,7 +901,18 @@
         "</div>" +
         stepPills +
         inner +
-        renderCanonical5SlotSummary("Stand in Middle Hallway facing Doorway B (35-3/8\" \u00d7 80-7/8\" RO; West/Left pivot hinge, out-swing into hallway).", "Inside-jamb tape/laser for 9-point B7\u2013B15 check, Murphy Door 89FMHD pivot kit, Sugatsune ML-ZN80 latch, ~40\" inside release.", ["Record all 9 inside-jamb measurements (B7\u2013B15) on Middle Doorway B (never Bathroom Door A) and test dual-door swing.", "Verify >= 100 sq in net free makeup air (~170\u2013200 sq in gross wood louver cutout; >=48 sq in high + >=24 sq in low).", "Receive and move LG WKG101HVA into finished closet BEFORE hanging Murphy bookcase door."], "HOLD back-panel/louver cuts until free-area calculation clears, and NEVER hang bookcase door before LG WashTower is inside closet.", "9-point B7\u2013B15 worksheet and dual-door clearance check verified before cutting bookcase parts.", "murphy-door") + pager +
+        renderCanonical5SlotSummary(
+          L('Stand in Middle Hallway facing Doorway B (35-3/8" × 80-7/8" RO; West/Left pivot hinge, out-swing into hallway).', 'Párate en el Pasillo frente a Puerta B (vano 35-3/8" × 80-7/8"; pivote izquierdo, abre hacia el pasillo).', 'Встаньте в коридоре лицом к проёму B (35-3/8" × 80-7/8"; левая петля, открывание наружу).'),
+          L('Inside-jamb tape and laser for 9-point B7–B15 check, Murphy Door pivot kit, Sugatsune ML-ZN80 latch, 40" inside release.', 'Cinta y láser para las 9 medidas B7–B15, kit de pivote Murphy Door, seguro Sugatsune ML-ZN80 y manija interior a 40".', 'Рулетка и лазер для 9 замеров B7–B15, петли Murphy Door, защёлка Sugatsune ML-ZN80, ручка на 40".'),
+          [
+            L('Record all 9 inside-jamb measurements (B7–B15) on Middle Doorway B (never Bathroom Door A) and test dual-door swing.', 'Registrar las 9 medidas interiores (B7–B15) en Puerta Central B (nunca Puerta A) y probar giro con ambas puertas.', 'Снять все 9 замеров (B7–B15) среднего проёма B (не двери A) и проверить открывание.'),
+            L('Verify min 100 sq in net free makeup air (~170–200 sq in wood louver cutout; min 48 sq in high and 24 sq in low).', 'Verificar mín. 100 pulg² libres netas de aire (~170–200 pulg² en celosía; mín. 48 pulg² arriba y 24 pulg² abajo).', 'Проверить мин. 100 кв. дюйм. живого сечения (~170–200 кв. дюйм. жалюзи: 48+ вверху и 24+ внизу).'),
+            L('Receive and move LG WKG101HVA into finished closet before hanging Murphy bookcase door.', 'Recibir y meter la LG WKG101HVA al clóset terminado antes de colgar la puerta librero.', 'Установить LG WKG101HVA в готовую нишу строго до навески шкаф-двери.')
+          ],
+          L('Hold back-panel and louver cuts until free-area check clears, and never hang bookcase door before LG WashTower is inside.', 'Pausar cortes de respaldo y rejillas hasta validar área libre, y nunca colgar la puerta antes de meter la LG WashTower.', 'Не резать заднюю стенку до проверки сечения решёток и не вешать дверь до завоза LG WashTower.'),
+          L('Verify 9-point B7–B15 worksheet and full-size cardboard swing check before cutting bookcase parts.', 'Verificar hoja de 9 puntos B7–B15 y plantilla de cartón a escala real antes de cortar piezas.', 'Проверить лист 9 замеров B7–B15 и картонный шаблон до раскроя деталей.'),
+          "murphy-door"
+        ) + pager +
       "</div>";
 
     host.querySelectorAll("[data-step]").forEach(function (b) {

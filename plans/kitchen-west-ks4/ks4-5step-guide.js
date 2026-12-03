@@ -328,19 +328,6 @@
         { titleEn: "Low Rear Gas Line & Shutoff Valve (≤ 2\" Max Poke-Out)", titleEs: "Tubería de Gas Baja y Llave de Paso (Máx. 2\" de Salida)", titleRu: "Низкий вывод газа и кран (вылет не более 2\")", bodyEn: "1/2\" rigid gas stub + accessible manual T-handle shutoff valve placed very low (9/16\" to 4-15/16\" off finished floor), recessed in a wall box or poking out 2\" max so the stove pushes back flush. Air-seal all wall and floor holes behind the range and pressure-test before closing the wall.", bodyEs: "Tubería rígida de gas de 1/2\" con llave de paso manual accesible colocada muy baja (entre 9/16\" y 4-15/16\" del piso terminado), empotrada en caja o saliendo máximo 2\" para que la estufa entre al ras. Sellar todos los huecos detrás de la estufa y hacer prueba de presión antes de cerrar el muro.", bodyRu: "Жёсткий газовый вывод 1/2\" с доступным ручным краном ставится в самом низу (от 9/16\" до макс. 4-15/16\" от чистого пола) в утопленном коробе или с вылетом не более 2\" от стены, чтобы плита встала вплотную. Загерметизируйте проходы в стене и полу и проведите опрессовку до зашивки." },
         { titleEn: "Standard 120V / 15A Plug Outlet (14/2 Wire — No 240V)", titleEs: "Contacto Normal 120V / 15A (Cable 14/2 — Sin 240V)", titleRu: "Стандартная розетка 120В / 15А (кабель 14/2 — НЕ 240В)", bodyEn: "All-gas range: needs a standard grounded 120V 3-prong outlet on its own dedicated 15A circuit run with 14/2 copper wire with ground (factory 4-ft cord plugs straight in for igniters, light, and fan). Place side-by-side with the gas stub in that same low strip, clear of the anti-tip bracket at 25-3/4\" from the South corner.", bodyEs: "Estufa 100% a gas: solo requiere contacto normal aterrizado de 120V (3 patas) en circuito dedicado de 15A con cable de cobre 14/2 con tierra (su cable de fábrica de 4 pies conecta directo para chisperos, luz y ventilador). Colocar junto al gas en la misma franja baja, libre del soporte antivuelco a 25-3/4\" de la esquina Sur.", bodyRu: "Полностью газовая плита: требуется обычная заземлённая розетка 120В (3 контакта) на выделенной линии 15А медным кабелем 14/2 (штатный шнур 4 фута питает розжиг, подсветку и конвекцию). Размещается рядом с газом в нижней полосе, не перекрывая антиопрокидывающий кронштейн на 25-3/4\" от южного угла." }
       ]
-    },
-    "bedroom-r2": {
-      id: "bedroom-r2",
-      tabEn: "Bedroom Trim Guide",
-      tabEs: "Guía Molduras Recámara",
-      titleEn: "Bedroom Wall Moulding Guide (Walls A–D)",
-      titleEs: "Guía de Molduras en Recámara (Muros A–D)",
-      subEn: "Wall A–D elevations, 9-1/2\" baseboard alignment, 99\" high trim line",
-      subEs: "Elevaciones Muros A–D, zoclo 9-1/2\", línea superior 99\"",
-      kind: "pdf",
-      pages: [
-        { title: "Wall A (North) & Wall C (South) — Centerline Tape-Fit", body: "Align lower frames to existing 9-1/2\" baseboard and upper line to 99\" AFF. Keep Wall B (East bay window) frame-free." }
-      ]
     }
   };
 
@@ -489,8 +476,8 @@
     if (holdEl) {
       holdEl.innerHTML = L(
         "<strong>MOCKUP &amp; PLANNING ONLY:</strong> Pre-drywall mockup guide. <strong>NOT</strong> final gas/electrical tie-in and <strong>NOT</strong> drywall close-in permission.",
-        "<strong>SOLO MAQUETA Y PLANEACIÓN:</strong> Referencia pre-tablaroca (entrega tablaroca lun 7 dic). <strong>NO</strong> autoriza conexión final de gas/electricidad ni cierre de muro.",
-        "<strong>ТОЛЬКО РАЗМЕТКА И ПРОВЕРКА ДО ГКЛ:</strong> Руководство для примерки по открытому каркасу (доставка ГКЛ — пн 7 дек.). <strong>НЕ</strong> является разрешением на финальное подключение газа/электрики или зашивку стены."
+        "<strong>SOLO MAQUETA Y PLANEACIÓN:</strong> Referencia pre-tablaroca. <strong>NO</strong> autoriza conexión final de gas/electricidad ni cierre de muro.",
+        "<strong>ТОЛЬКО РАЗМЕТКА И ПРОВЕРКА ДО ГКЛ:</strong> Руководство для примерки по открытому каркасу. <strong>НЕ</strong> является разрешением на финальное подключение газа/электрики или зашивку стены."
       );
     }
     if (retLbl) retLbl.textContent = L("Viewing Technical Print Blueprint", "Viendo plano técnico de impresión", "Просмотр технического чертежа для печати");
@@ -1717,22 +1704,30 @@
       const ceilingGap = Math.max(0, +(121.5 - stockMaxReach).toFixed(2));
       const soffitBotAff = +(121.5 - ceilingGap).toFixed(2);
 
-      // Zoomed true horizontal scale: 5.4 px/in centered at x=190 (C/L = 33" from South)
-      // 30" hood = 162px (109..271); 8-5/8" chimney = 46.6px (166.7..213.3); 9-27/32" screws = 53.2px (163.4..216.6)
-      // 16" OC stud spacing = 86.4px; stud width = 1.5" = 8.1px
+      // Strict 1:1 true scale (scaleX === scaleY === 4.2 px/in) centered at x=190 (C/L = 33" from South)
+      // 30" hood = 126px (127..253); 8-5/8" chimney = 36.2px (171.9..208.1); 9-27/32" screws = 41.34px (169.3..210.7)
+      // 16" OC stud spacing = 67.2px; 1.5" stud = 6.3px; 2x10 (9-1/4") = 38.85px; 2x6 (5-1/2") = 23.1px
+      const S1 = 4.2;
+      const ceilY1 = 24.0;
+      const y1 = (aff) => +(ceilY1 + (121.5 - aff) * S1).toFixed(1);
       const studs = is2Bay
-        ? [100, 186, 272]             // stud dead on C/L -> 2 bays spanning inside 30" hood (108..272 = 30.4")
-        : [57, 143, 229, 315];        // centered bay -> 1 bay (151..229 = 14.5" clear inside 30" hood!)
-      const blkX0 = is2Bay ? 108 : 151;
-      const blkW = is2Bay ? 164 : 78;
-      const lineBY = Math.max(150, Math.min(204, Math.round(176 - (state.hoodAff - 68) * 3.5)));
+        ? [119.65, 186.85, 254.05]    // stud dead on C/L -> 2 bays spanning inside 30" hood
+        : [86.05, 153.25, 220.45, 287.65]; // centered 14.5" clear bay inside 30" hood
+      const blkX0 = is2Bay ? 125.95 : 159.55;
+      const blkW = is2Bay ? 128.1 : 60.9;
+      const lineBY = y1(lineBAffNum);
+      const lowBlkY = y1(lowBlkTopAff);
+      const lowBlkH = +(y1(lowBlkBotAff) - lowBlkY).toFixed(1);
+      const upBlkH = +(5.5 * S1).toFixed(1);
+      const hoodTopY = y1(state.hoodAff + 27);
+      const hoodBotY = y1(state.hoodAff);
 
       bodyEl.innerHTML = `
         <div class="sheet-card">
           <div class="sheet-head">
             <div>
               <div class="sheet-title">${L("Wood Blocking & Exact Mounting Points", "Respaldos de Madera y Puntos Exactos de Montaje", "Деревянные закладные и точные точки крепления")}</div>
-              <div class="sheet-sub">${L("← South (0\") | North → · Exact Screw Coordinates on C/L 33\" (Zephyr Manual p. 4)", "← Sur (0\") | Norte → · Medidas reales desde centro 33\" (Manual Zephyr p. 4)", "← Юг (0\") | Север → · Точные координаты винтов от оси 33\" (Паспорт Zephyr стр. 4)")}</div>
+              <div class="sheet-sub">${L("← South (0\") | North → · Strict 1:1 Scale on C/L 33\" (Zephyr Manual p. 4)", "← Sur (0\") | Norte → · Escala 1:1 real desde centro 33\" (Manual Zephyr p. 4)", "← Юг (0\") | Север → · Масштаб 1:1 от оси 33\" (Паспорт Zephyr стр. 4)")}</div>
             </div>
             <span class="compass">${L('C/L = 33"', 'C/L = 33"', 'Ось = 33"')}</span>
           </div>
@@ -1741,69 +1736,69 @@
           ${topDragBarHtml()}
 
           <div class="ks4-svg-wrap" id="s1SvgWrap">
-            <svg class="ks4-svg" id="s1Svg" viewBox="0 0 380 310" xmlns="http://www.w3.org/2000/svg">
+            <svg class="ks4-svg" id="s1Svg" viewBox="0 0 380 296" data-scale-x="4.2" data-scale-y="4.2" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <pattern id="woodHatchS1" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                   <line x1="0" y1="0" x2="0" y2="7" stroke="#A15206" stroke-width="1.3" stroke-opacity="0.48"/>
                 </pattern>
               </defs>
 
-              <!-- 16" OC Vertical Wall Studs -->
-              ${studs.map(sx => `<rect x="${sx}" y="22" width="8" height="264" fill="#EFE6D8" stroke="#BEA98D" stroke-width="1"/>`).join("")}
+              <!-- 16" OC Vertical Wall Studs (1:1 6.3px = 1-1/2") -->
+              ${studs.map(sx => `<rect x="${sx.toFixed(1)}" y="${ceilY1}" width="6.3" height="240" fill="#EFE6D8" stroke="#BEA98D" stroke-width="1"/>`).join("")}
 
-              <line x1="16" y1="22" x2="364" y2="22" stroke="#131A22" stroke-width="2"/>
-              <text x="190" y="14" text-anchor="middle" font-size="7.8" font-weight="700" font-family="monospace" fill="#184E77">${L('PLUMB CENTERLINE = 33" FROM SOUTH CORNER', 'LÍNEA CENTRAL A PLOMO = 33" DESDE ESQUINA SUR', 'ВЕРТИКАЛЬНАЯ ОСЬ = 33" ОТ ЮЖНОГО УГЛА')}</text>
-              <line x1="190" y1="22" x2="190" y2="286" stroke="#184E77" stroke-width="1.1" stroke-dasharray="5 3"/>
+              <line x1="16" y1="${ceilY1}" x2="364" y2="${ceilY1}" stroke="#131A22" stroke-width="2"/>
+              <text x="190" y="15" text-anchor="middle" font-size="7.5" font-weight="700" font-family="monospace" fill="#184E77">${L('1:1 SCALE · PLUMB CENTERLINE = 33" FROM SOUTH', 'ESCALA 1:1 · LÍNEA CENTRAL = 33" DESDE ESQUINA SUR', 'МАСШТАБ 1:1 · ОСЬ = 33" ОТ ЮЖНОГО УГЛА')}</text>
+              <line x1="190" y1="${ceilY1}" x2="190" y2="264" stroke="#184E77" stroke-width="1.1" stroke-dasharray="5 3"/>
 
-              <rect x="166.7" y="22" width="46.6" height="232" fill="rgba(220,226,233,0.22)" stroke="#6E7D8C" stroke-width="1" stroke-dasharray="3 3"/>
-              <text x="219" y="108" font-size="7.0" fill="#485563">${L('8-5/8" casing outline', 'cubierta 8-5/8"', 'контур кожуха 8-5/8"')}</text>
+              <rect x="171.9" y="${ceilY1}" width="36.2" height="${(hoodBotY - ceilY1).toFixed(1)}" fill="rgba(220,226,233,0.22)" stroke="#6E7D8C" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="213" y="96" font-size="6.8" fill="#485563">${L('8-5/8" flue cover', 'cubierta 8-5/8"', 'кожух 8-5/8"')}</text>
 
-              <rect x="109" y="128" width="162" height="126" fill="none" stroke="#131A22" stroke-width="1" stroke-dasharray="4 3"/>
-              <text x="275" y="246" font-size="7.0" font-weight="700" fill="#131A22">${L('30" hood width', 'ancho campana 30"', 'ширина вытяжки 30"')}</text>
-              <text x="275" y="255" font-size="6.5" fill="#485563">${L('(blocking stays inside)', '(madera queda dentro)', '(доска строго внутри)')}</text>
+              <rect x="127" y="${hoodTopY}" width="126" height="${(hoodBotY - hoodTopY).toFixed(1)}" fill="none" stroke="#131A22" stroke-width="1.1" stroke-dasharray="4 3"/>
+              <text x="258" y="${(hoodBotY - 12).toFixed(1)}" font-size="6.8" font-weight="700" fill="#131A22">${L('30" hood width', 'campana 30"', 'вытяжка 30"')}</text>
+              <text x="258" y="${(hoodBotY - 3).toFixed(1)}" font-size="6.2" fill="#485563">${L('(blocking inside)', '(madera dentro)', '(доска внутри)')}</text>
 
-              <rect x="${blkX0}" y="22" width="${blkW}" height="34" fill="url(#woodHatchS1)" stroke="#A15206" stroke-width="1.7"/>
-              ${is2Bay ? `<rect x="186" y="22" width="8" height="34" fill="#EFE6D8" stroke="#BEA98D" stroke-width="1"/>` : ""}
-              <rect x="169" y="27" width="42" height="8" rx="1.5" fill="#184E77"/>
-              <circle cx="176" cy="31" r="2.2" fill="#FFFFFF"/>
-              <circle cx="204" cy="31" r="2.2" fill="#FFFFFF"/>
-              <text x="190" y="67" text-anchor="middle" font-size="7.1" font-weight="700" fill="#78350F">${L(`2×6 UPPER BLOCK (116"–121-1/2" off floor · Subfloor: ${upSub})`, `BLOQUE 2×6 SUP. (116"–121-1/2" piso · Subpiso: ${upSub})`, `ВЕРХНЯЯ 2×6 (116"–121-1/2" от пола · Черн.: ${upSub})`)}</text>
-              <text x="190" y="77" text-anchor="middle" font-size="6.8" font-family="monospace" fill="#184E77">${L('Holds narrow 8-5/8" ceiling chimney bracket', 'Sostiene el soporte superior de 8-5/8" junto al techo', 'Держит верхний кронштейн кожуха 8-5/8" у потолка')}</text>
+              <rect x="${blkX0.toFixed(1)}" y="${ceilY1}" width="${blkW.toFixed(1)}" height="${upBlkH}" fill="url(#woodHatchS1)" stroke="#A15206" stroke-width="1.7"/>
+              ${is2Bay ? `<rect x="186.85" y="${ceilY1}" width="6.3" height="${upBlkH}" fill="#EFE6D8" stroke="#BEA98D" stroke-width="1"/>` : ""}
+              <rect x="173" y="${ceilY1 + 4}" width="34" height="7" rx="1.5" fill="#184E77"/>
+              <circle cx="179" cy="${ceilY1 + 7.5}" r="2" fill="#FFFFFF"/>
+              <circle cx="201" cy="${ceilY1 + 7.5}" r="2" fill="#FFFFFF"/>
+              <text x="190" y="59" text-anchor="middle" font-size="6.8" font-weight="700" fill="#78350F">${L(`2×6 UPPER BLOCK (116"–121-1/2" AFF · Sub: ${upSub})`, `BLOQUE 2×6 SUP. (116"–121-1/2" AFF · Sub: ${upSub})`, `ВЕРХНЯЯ 2×6 (116"–121-1/2" · Черн.: ${upSub})`)}</text>
+              <text x="190" y="69" text-anchor="middle" font-size="6.4" font-family="monospace" fill="#184E77">${L('Holds 8-5/8" top flue bracket', 'Soporte superior de 8-5/8"', 'Верхний кронштейн 8-5/8"')}</text>
 
-              <line x1="22" y1="98" x2="150" y2="98" stroke="#DCE2E9" stroke-dasharray="2 3"/>
-              <text x="24" y="94" font-size="6.8" fill="#6E7D8C">${L('No wood blocking needed (83"–116")', 'Sin madera necesaria aquí (83"–116")', 'Закладная не требуется (83"–116")')}</text>
+              <rect x="${blkX0.toFixed(1)}" y="${y1(86)}" width="${blkW.toFixed(1)}" height="${(18 * S1).toFixed(1)}" fill="rgba(161,82,6,0.08)" stroke="#A15206" stroke-width="0.9" stroke-dasharray="3 2"/>
+              <text x="20" y="${y1(84.5)}" font-size="6.3" font-weight="700" fill="#78350F">${L('68"–86" AFF spec band', 'Banda 68"–86" AFF', 'Зона 68"–86"')}</text>
 
-              <rect x="${blkX0}" y="140" width="${blkW}" height="68" fill="url(#woodHatchS1)" stroke="#A15206" stroke-width="1.8"/>
-              ${is2Bay ? `<rect x="186" y="140" width="8" height="68" fill="#EFE6D8" stroke="#BEA98D" stroke-width="1"/>` : ""}
-              <rect x="70" y="121" width="240" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.96"/>
-              <text id="s1LowBlockText" x="190" y="131.5" text-anchor="middle" font-size="6.8" font-weight="700" fill="#78350F">${L(`2×10 LOWER BLOCK: ${fmtFrac(lowBlkBotAff)}"–${fmtFrac(lowBlkTopAff)}" floor (Sub: ${lowSub})`, `BLOQUE 2×10 INF.: ${fmtFrac(lowBlkBotAff)}"–${fmtFrac(lowBlkTopAff)}" piso (Sub: ${lowSub})`, `НИЖНЯЯ 2×10: ${fmtFrac(lowBlkBotAff)}"–${fmtFrac(lowBlkTopAff)}" от пола (Черн.: ${lowSub})`)}</text>
+              <rect id="s1LowBlkRect" x="${blkX0.toFixed(1)}" y="${lowBlkY}" width="${blkW.toFixed(1)}" height="${lowBlkH}" fill="url(#woodHatchS1)" stroke="#A15206" stroke-width="1.8"/>
+              ${is2Bay ? `<rect id="s1MidStudLow" x="186.85" y="${lowBlkY}" width="6.3" height="${lowBlkH}" fill="#EFE6D8" stroke="#BEA98D" stroke-width="1"/>` : ""}
+              <rect x="58" y="114" width="264" height="14" rx="3" fill="#FFFFFF" fill-opacity="0.95"/>
+              <text id="s1LowBlockText" x="190" y="123.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#78350F">${L(`2×10 LOWER BLOCK: ${fmtFrac(lowBlkBotAff)}"–${fmtFrac(lowBlkTopAff)}" (68"–86" band · Sub: ${lowSub})`, `BLOQUE 2×10 INF.: ${fmtFrac(lowBlkBotAff)}"–${fmtFrac(lowBlkTopAff)}" (banda 68"–86" · Sub: ${lowSub})`, `НИЖНЯЯ 2×10: ${fmtFrac(lowBlkBotAff)}"–${fmtFrac(lowBlkTopAff)}" (зона 68"–86" · Черн.: ${lowSub})`)}</text>
 
               <g id="s1ScrewDragHandle" class="u4-drag-ns" data-drag-hood="step2" tabindex="0" role="slider" aria-label="${L('Drag hood hanging screw height', 'Arrastrar altura de tornillos de carga', 'Переместить высоту несущих винтов вытяжки')}" aria-valuemin="66" aria-valuemax="72" aria-valuenow="${Math.max(66, Math.min(72, state.hoodAff))}" transform="translate(0, 0)">
-                <rect x="108" y="${lineBY - 16}" width="164" height="54" fill="transparent"/>
-                <line x1="112" y1="${lineBY}" x2="268" y2="${lineBY}" stroke="#B42318" stroke-width="1.4" stroke-dasharray="3 2"/>
-                <circle class="u4-drag-grip" cx="163.4" cy="${lineBY}" r="5.5" fill="rgba(180,35,24,0.18)" stroke="#B42318" stroke-width="1.8"/>
-                <circle cx="163.4" cy="${lineBY}" r="2" fill="#B42318"/>
-                <circle class="u4-drag-grip" cx="216.6" cy="${lineBY}" r="5.5" fill="rgba(180,35,24,0.18)" stroke="#B42318" stroke-width="1.8"/>
-                <circle cx="216.6" cy="${lineBY}" r="2" fill="#B42318"/>
+                <rect x="120" y="${lineBY - 14}" width="140" height="48" fill="transparent"/>
+                <line x1="128" y1="${lineBY}" x2="252" y2="${lineBY}" stroke="#B42318" stroke-width="1.4" stroke-dasharray="3 2"/>
+                <circle class="u4-drag-grip" cx="169.3" cy="${lineBY}" r="5" fill="rgba(180,35,24,0.18)" stroke="#B42318" stroke-width="1.8"/>
+                <circle cx="169.3" cy="${lineBY}" r="2" fill="#B42318"/>
+                <circle class="u4-drag-grip" cx="210.7" cy="${lineBY}" r="5" fill="rgba(180,35,24,0.18)" stroke="#B42318" stroke-width="1.8"/>
+                <circle cx="210.7" cy="${lineBY}" r="2" fill="#B42318"/>
 
-                <line x1="163.4" y1="${lineBY + 17}" x2="216.6" y2="${lineBY + 17}" stroke="#B42318" stroke-width="1.4"/>
-                <line x1="163.4" y1="${lineBY + 12}" x2="163.4" y2="${lineBY + 22}" stroke="#B42318" stroke-width="1.4"/>
-                <line x1="216.6" y1="${lineBY + 12}" x2="216.6" y2="${lineBY + 22}" stroke="#B42318" stroke-width="1.4"/>
-                <rect x="135" y="${lineBY + 21}" width="110" height="15" rx="4" fill="#FEECEB" stroke="#B42318" stroke-width="1.1"/>
-                <text x="190" y="${lineBY + 31.2}" text-anchor="middle" font-size="6.9" font-weight="800" font-family="monospace" fill="#B42318">↕ ${L('9-27/32" · DRAG', '9-27/32" · MOVER', '9-27/32" · ТЯНУТЬ')}</text>
+                <line x1="169.3" y1="${lineBY + 15}" x2="210.7" y2="${lineBY + 15}" stroke="#B42318" stroke-width="1.3"/>
+                <line x1="169.3" y1="${lineBY + 11}" x2="169.3" y2="${lineBY + 19}" stroke="#B42318" stroke-width="1.3"/>
+                <line x1="210.7" y1="${lineBY + 11}" x2="210.7" y2="${lineBY + 19}" stroke="#B42318" stroke-width="1.3"/>
+                <rect x="137" y="${lineBY + 19}" width="106" height="14" rx="4" fill="#FEECEB" stroke="#B42318" stroke-width="1.1"/>
+                <text x="190" y="${lineBY + 28.5}" text-anchor="middle" font-size="6.6" font-weight="800" font-family="monospace" fill="#B42318">↕ ${L('9-27/32" · DRAG', '9-27/32" · MOVER', '9-27/32" · ТЯНУТЬ')}</text>
 
-                <text x="104" y="${lineBY - 3}" text-anchor="end" font-size="7.0" font-weight="700" fill="#B42318">${L("LEFT SCREW", "TORNILLO IZQ.", "ЛЕВЫЙ ВИНТ")}</text>
-                <text x="104" y="${lineBY + 7}" text-anchor="end" font-size="6.8" font-family="monospace" fill="#131A22">${L('28-1/16" from S', '28-1/16" del Sur', '28-1/16" от Юга')}</text>
-                <text x="104" y="${lineBY + 16}" text-anchor="end" font-size="6.5" fill="#485563">${L('(Center − 4-15/16")', '(Centro − 4-15/16")', '(Ось − 4-15/16")')}</text>
+                <text x="118" y="${lineBY - 3}" text-anchor="end" font-size="6.8" font-weight="700" fill="#B42318">${L("LEFT SCREW", "TORNILLO IZQ.", "ЛЕВЫЙ ВИНТ")}</text>
+                <text x="118" y="${lineBY + 6.5}" text-anchor="end" font-size="6.5" font-family="monospace" fill="#131A22">${L('28-1/16" S', '28-1/16" Sur', '28-1/16" Юг')}</text>
+                <text x="118" y="${lineBY + 15}" text-anchor="end" font-size="6.1" fill="#485563">${L('(C/L − 4-15/16")', '(Eje − 4-15/16")', '(Ось − 4-15/16")')}</text>
 
-                <text x="276" y="${lineBY - 3}" font-size="7.0" font-weight="700" fill="#B42318">${L("RIGHT SCREW", "TORNILLO DER.", "ПРАВЫЙ ВИНТ")}</text>
-                <text x="276" y="${lineBY + 7}" font-size="6.8" font-family="monospace" fill="#131A22">${L('37-15/16" from S', '37-15/16" del Sur', '37-15/16" от Юга')}</text>
-                <text x="276" y="${lineBY + 16}" font-size="6.5" fill="#485563">${L('(Center + 4-15/16")', '(Centro + 4-15/16")', '(Ось + 4-15/16")')}</text>
+                <text x="262" y="${lineBY - 3}" font-size="6.8" font-weight="700" fill="#B42318">${L("RIGHT SCREW", "TORNILLO DER.", "ПРАВЫЙ ВИНТ")}</text>
+                <text x="262" y="${lineBY + 6.5}" font-size="6.5" font-family="monospace" fill="#131A22">${L('37-15/16" S', '37-15/16" Sur', '37-15/16" Юг')}</text>
+                <text x="262" y="${lineBY + 15}" font-size="6.1" fill="#485563">${L('(C/L + 4-15/16")', '(Eje + 4-15/16")', '(Ось + 4-15/16")')}</text>
               </g>
 
-              <line x1="109" y1="254" x2="271" y2="254" stroke="#184E77" stroke-width="1.6"/>
-              <text id="s1FooterReadout" x="190" y="267" text-anchor="middle" font-size="7.1" font-weight="700" font-family="monospace" fill="#184E77">${L(`HOOD BOTTOM: ${state.hoodAff}" off floor · 2 SCREWS: ${lineBAff}" (${lineBSub}" subfloor)`, `BASE CAMPANA: ${state.hoodAff}" piso · 2 TORNILLOS: ${lineBAff}" (${lineBSub}" subpiso)`, `НИЗ ВЫТЯЖКИ: ${state.hoodAff}" от пола · 2 ВИНТА: ${lineBAff}" (${lineBSub}" черн.)`)}</text>
-              <text x="190" y="280" text-anchor="middle" font-size="6.9" fill="#485563">${L('Flush w/ studs for 1/2" HardieBacker + tile (~1" buildup) · use 2-1/2"–3" screws', 'Al ras de postes para HardieBacker 1/2" + azulejo (~1") · tornillos 2-1/2"–3"', 'Заподлицо со стойками под HardieBacker 1/2" + плитку (~1") · винты 2-1/2"–3"')}</text>
+              <line x1="127" y1="${hoodBotY}" x2="253" y2="${hoodBotY}" stroke="#184E77" stroke-width="1.6"/>
+              <text id="s1FooterReadout" x="190" y="274" text-anchor="middle" font-size="6.9" font-weight="700" font-family="monospace" fill="#184E77">${L(`HOOD BASE: ${state.hoodAff}" AFF · 2 SCREWS: ${lineBAff}" (${lineBSub}" subfloor)`, `BASE CAMPANA: ${state.hoodAff}" AFF · 2 TORNILLOS: ${lineBAff}" (${lineBSub}" subpiso)`, `НИЗ ВЫТЯЖКИ: ${state.hoodAff}" · 2 ВИНТА: ${lineBAff}" (${lineBSub}" черн.)`)}</text>
+              <text x="190" y="286" text-anchor="middle" font-size="6.5" fill="#485563">${L('Flush w/ studs for 1/2" HardieBacker + tile (~1" buildup) · 2-1/2"–3" screws', 'Al ras de postes para HardieBacker 1/2" + azulejo (~1") · tornillos 2-1/2"–3"', 'Заподлицо со стойками под HardieBacker 1/2" + плитку (~1") · винты 2-1/2"–3"')}</text>
 
               ${svgMarksHtml("hood-s1")}
             </svg>
@@ -1867,27 +1862,31 @@
       function updateKs4Step2Live(newAff) {
         const aff = Math.max(66, Math.min(72, Math.round(newAff)));
         state.hoodAff = aff;
-        const targetY = Math.max(150, Math.min(204, Math.round(176 - (aff - 68) * 3.5)));
-        const dy = targetY - s1InitLineBY;
+        const lbNum = aff + 9.5625;
+        const targetY = y1(lbNum);
+        const dy = +(targetY - s1InitLineBY).toFixed(1);
         const gEl = document.getElementById("s1ScrewDragHandle");
         if (gEl) {
           gEl.setAttribute("transform", `translate(0, ${dy})`);
           gEl.setAttribute("aria-valuenow", String(aff));
         }
-        const lbNum = aff + 9.5625;
         const lbA = fmtFrac(lbNum);
         const lbS = fmtFrac(lbNum + effT);
         const lbBot = Math.max(70, Math.round((lbNum - 4.5) * 4) / 4);
         const lbTop = lbBot + 9.25;
         const lSub = `${fmtFrac(lbBot + effT)}"–${fmtFrac(lbTop + effT)}"`;
+        const lbR = document.getElementById("s1LowBlkRect");
+        if (lbR) { lbR.setAttribute("y", y1(lbTop)); lbR.setAttribute("height", (y1(lbBot) - y1(lbTop)).toFixed(1)); }
+        const mSt = document.getElementById("s1MidStudLow");
+        if (mSt) { mSt.setAttribute("y", y1(lbTop)); mSt.setAttribute("height", (y1(lbBot) - y1(lbTop)).toFixed(1)); }
         const rng = document.getElementById("s1HoodRange");
         if (rng) rng.value = String(aff);
         const ro = document.getElementById("s1HoodReadout");
         if (ro) ro.textContent = `${aff}" ${L("off floor", "piso", "от пола")}`;
         const lbl = document.getElementById("s1LowBlockText");
-        if (lbl) lbl.textContent = L(`2×10 LOWER BLOCK: ${fmtFrac(lbBot)}"–${fmtFrac(lbTop)}" floor (Sub: ${lSub})`, `BLOQUE 2×10 INF.: ${fmtFrac(lbBot)}"–${fmtFrac(lbTop)}" piso (Sub: ${lSub})`, `НИЖНЯЯ 2×10: ${fmtFrac(lbBot)}"–${fmtFrac(lbTop)}" от пола (Черн.: ${lSub})`);
+        if (lbl) lbl.textContent = L(`2×10 LOWER BLOCK: ${fmtFrac(lbBot)}"–${fmtFrac(lbTop)}" (68"–86" band · Sub: ${lSub})`, `BLOQUE 2×10 INF.: ${fmtFrac(lbBot)}"–${fmtFrac(lbTop)}" (banda 68"–86" · Sub: ${lSub})`, `НИЖНЯЯ 2×10: ${fmtFrac(lbBot)}"–${fmtFrac(lbTop)}" (зона 68"–86" · Черн.: ${lSub})`);
         const ft = document.getElementById("s1FooterReadout");
-        if (ft) ft.textContent = L(`HOOD BOTTOM: ${aff}" off floor · 2 SCREWS: ${lbA}" (${lbS}" subfloor)`, `BASE CAMPANA: ${aff}" piso · 2 TORNILLOS: ${lbA}" (${lbS}" subpiso)`, `НИЗ ВЫТЯЖКИ: ${aff}" от пола · 2 ВИНТА: ${lbA}" (${lbS}" черн.)`);
+        if (ft) ft.textContent = L(`HOOD BASE: ${aff}" AFF · 2 SCREWS: ${lbA}" (${lbS}" subfloor)`, `BASE CAMPANA: ${aff}" AFF · 2 TORNILLOS: ${lbA}" (${lbS}" subpiso)`, `НИЗ ВЫТЯЖКИ: ${aff}" · 2 ВИНТА: ${lbA}" (${lbS}" черн.)`);
       }
 
       const s1RangeEl = document.getElementById("s1HoodRange");
@@ -1916,7 +1915,7 @@
           function onMove(ev) {
             if (ev.pointerId !== pointerId) return;
             const deltaSvgY = (ev.clientY - startClientY) / (pxPerSvgY || 1);
-            const deltaIn = -deltaSvgY / 3.5;
+            const deltaIn = -deltaSvgY / S1;
             updateKs4Step2Live(startAff + deltaIn);
           }
           function finish(ev) {

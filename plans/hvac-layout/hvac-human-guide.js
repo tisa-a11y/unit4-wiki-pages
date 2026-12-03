@@ -471,9 +471,9 @@
         "Подрядчик NEXT поставляет и монтирует: горизонтальную чердачную печь, настенный термостат, пленумы и утеплённые воздуховоды (3 притока, 1 обратка в коридоре, 1 переток спальни)."
       ),
       L(
-        "NEXT supplies & installs: horizontal sidewall exhaust out exterior wall (zero flat-roof cuts) + exterior feeder to Unit 4 Dining Subpanel.",
-        "NEXT suministra e instala: salida lateral horizontal por muro exterior (cero cortes en el techo plano) + alimentador exterior hacia el Subpanel Comedor.",
-        "Подрядчик NEXT поставляет и монтирует: горизонтальный боковой дымоотвод через наружную стену (ноль проходок плоской кровли) + линию питания к щиту столовой."
+        "NEXT supplies & installs: horizontal sidewall exhaust out exterior wall (zero flat-roof cuts) + locked 80A (#4 AWG Cu in 1\" EMT) exterior feeder to Unit 4 Dining Subpanel.",
+        "NEXT suministra e instala: salida lateral horizontal por muro exterior (cero cortes en el techo plano) + alimentador exterior 80A (#4 AWG Cu en EMT 1\") hacia el Subpanel Comedor.",
+        "Подрядчик NEXT поставляет и монтирует: горизонтальный боковой дымоотвод через наружную стену (ноль проходок плоской кровли) + линию питания 80A (#4 AWG Cu в трубе 1\") к щиту столовой."
       ),
       L(
         'Our crew builds: 24" × 36" clear hatch outside Front Door 4, 15.8 ft continuous 24" wood walkway & level 30" × 30" service platform.',
@@ -543,8 +543,8 @@
       '<path d="M ' + px(147) + " " + py(58) + " L " + px(207) + " " + py(58) + " L " + px(207) + " " + py(88) + " L " + px(352) + " " + py(88) + " L " + px(352) + " " + py(142) + " L " + px(147) + " " + py(142) + ' Z" fill="#f4f5f3" stroke="#8a969b" stroke-width="1.2"/>' +
       '<text x="' + px(214) + '" y="' + py(137) + '" text-anchor="middle" font-size="7.0" font-weight="700" fill="#5d686d">' + L("Hallway", "Pasillo", "Коридор") + "</text>" +
 
-      '<rect x="' + px(207) + '" y="' + py(0) + '" width="' + +(72.1 * SC).toFixed(1) + '" height="' + +(88 * SC).toFixed(1) + '" fill="#fbfcfb" stroke="#8a969b" stroke-width="1.3"/>' +
-      '<text x="' + px(243) + '" y="' + py(44) + '" text-anchor="middle" font-size="7.2" font-weight="700" fill="#5d686d">' + L("Bathroom", "Baño", "Ванная") + "</text>" +
+      '<rect x="' + px(207) + '" y="' + py(0) + '" width="' + +(72.1 * SC).toFixed(1) + '" height="' + +(82.125 * SC).toFixed(1) + '" fill="#fbfcfb" stroke="#8a969b" stroke-width="1.3"/>' +
+      '<text x="' + px(243) + '" y="' + py(42) + '" text-anchor="middle" font-size="7.2" font-weight="700" fill="#5d686d">' + L("Bathroom", "Baño", "Ванная") + "</text>" +
 
       '<rect x="' + px(279.1) + '" y="' + py(5.4) + '" width="' + +(36.3 * SC).toFixed(1) + '" height="' + +(82.6 * SC).toFixed(1) + '" fill="#fbfcfb" stroke="#8a969b" stroke-width="1.3"/>' +
       '<text x="' + px(297.2) + '" y="' + py(46) + '" text-anchor="middle" font-size="6.0" font-weight="700" fill="#5d686d">' + L("Laundry", "Lav.", "Прач.") + "</text>" +
@@ -560,8 +560,8 @@
       '<path d="M ' + px(293.7) + " " + py(142) + " L " + px(473.5) + " " + py(142) + " L " + px(508) + " " + py(178) + " L " + px(508) + " " + py(258) + " L " + px(473.5) + " " + py(297.75) + " L " + px(293.7) + " " + py(297.75) + ' Z" fill="#fbfcfb" stroke="#8a969b" stroke-width="1.3"/>' +
       '<text x="' + px(400) + '" y="' + py(222) + '" text-anchor="middle" font-size="8.2" font-weight="700" fill="#5d686d">' + L("Living Room", "Sala", "Гостиная") + "</text>" +
 
-      '<rect x="' + (px(147) + 2) + '" y="' + (py(206) - 6) + '" width="34" height="12" rx="2" fill="#ecedea" stroke="#5d686d" stroke-width="0.9"/>' +
-      '<text x="' + (px(147) + 19) + '" y="' + (py(206) + 2.5) + '" text-anchor="middle" font-size="5.2" font-weight="700" fill="#5d686d">' + L("Subpanel", "Subpanel", "Щит") + "</text>" +
+      '<rect x="' + (px(147) + 2) + '" y="' + (py(213.75) - 6.5).toFixed(1) + '" width="44" height="13" rx="2" fill="#ecedea" stroke="#1f5f7a" stroke-width="1.1"/>' +
+      '<text x="' + (px(147) + 24) + '" y="' + (py(213.75) + 2.3).toFixed(1) + '" text-anchor="middle" font-size="5.1" font-weight="800" fill="#1f5f7a">' + L("Subpanel 80A", "Subpanel 80A", "Щит 80A") + "</text>" +
 
       '<path id="hvacWalkRef" d="' + m.walk.d + '" fill="none" stroke="#cbd5e1" stroke-width="' + +(24 * SC).toFixed(1) + '" stroke-linejoin="round" opacity="0.32"/>' +
       '<rect id="hvacHatchRef" x="' + px(HATCH_DOOR4.x - HATCH_DOOR4.w / 2) + '" y="' + py(HATCH_DOOR4.y - HATCH_DOOR4.h / 2) + '" width="' + +(HATCH_DOOR4.w * SC).toFixed(1) + '" height="' + +(HATCH_DOOR4.h * SC).toFixed(1) + '" rx="2" fill="' + (m.hatchBlocked ? "#f9e6e4" : "#f8fafc") + '" stroke="' + (m.hatchBlocked ? "#a8281c" : "#94a3b8") + '" stroke-width="1.4" stroke-dasharray="3 2"/>' +
@@ -778,16 +778,16 @@
     }).join("");
     return '<details class="u4h-5slot-summary" style="margin-top:12px;padding:10px 12px;border:1px solid rgba(100,116,139,0.25);border-radius:8px;">' +
       '<summary style="cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center;">' +
-        '<span>Field Quick-Check Card (Where · Grab · Steps · Guard · Verify)</span>' +
+        '<span>' + L("Field Quick-Check Card (Where · Grab · Steps · Guard · Verify)", "Tarjeta Rápida de Campo (Dónde · Equipo · Pasos · Cuidado · Foto)", "Карточка проверки на месте") + '</span>' +
       '</summary>' +
       '<div style="margin-top:8px;display:flex;justify-content:flex-end;">' +
-        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">↻ Refresh</button>' +
+        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">' + L("↻ Refresh", "↻ Actualizar", "↻ Обновить") + '</button>' +
       '</div>' +
-      '<div data-crew-slot="where" style="margin-top:8px;"><strong>Where &amp; 0&quot; Datum:</strong> ' + esc(whereTxt) + '</div>' +
-      '<div data-crew-slot="grab" style="margin-top:6px;"><strong>Tools &amp; Materials:</strong> ' + esc(grabTxt) + '</div>' +
-      '<div data-crew-slot="actions" style="margin-top:6px;"><strong>Ordered Steps:</strong>' + rows + '</div>' +
-      '<div data-crew-slot="guard" style="margin-top:6px;color:#b91c1c;"><strong>Mistake Guard:</strong> ' + esc(guardTxt) + '</div>' +
-      '<div data-crew-slot="check" style="margin-top:6px;"><strong>Verification Photo Check:</strong> ' + esc(checkTxt) + '</div>' +
+      '<div data-crew-slot="where" style="margin-top:8px;"><strong>' + L('Where & 0" Datum:', 'Dónde y Cero 0":', 'Место и база 0":') + '</strong> ' + esc(whereTxt) + '</div>' +
+      '<div data-crew-slot="grab" style="margin-top:6px;"><strong>' + L("Tools & Materials:", "Herramientas y Materiales:", "Инструменты и материалы:") + '</strong> ' + esc(grabTxt) + '</div>' +
+      '<div data-crew-slot="actions" style="margin-top:6px;"><strong>' + L("Ordered Steps:", "Pasos en Orden:", "Шаги по порядку:") + '</strong>' + rows + '</div>' +
+      '<div data-crew-slot="guard" style="margin-top:6px;color:#b91c1c;"><strong>' + L("Mistake Guard:", "Evitar Errores:", "Защита от ошибок:") + '</strong> ' + esc(guardTxt) + '</div>' +
+      '<div data-crew-slot="check" style="margin-top:6px;"><strong>' + L("Verification Photo Check:", "Foto de Verificación:", "Фото-проверка:") + '</strong> ' + esc(checkTxt) + '</div>' +
     '</details>';
   }
 
@@ -937,7 +937,18 @@
         "</div>" +
         stepPills +
         inner +
-        renderCanonical5SlotSummary("Inspect 66\" flat-roof attic cavity above SW Dining F1 zone (X=174\", Y=258\") and sidewall exhaust termination wall.", "25-ft tape, laser distance meter, Carrier II810SA-05 manual (33.33\" \u00d7 14.19\" \u00d7 29.0\" D, >= 59\" alcove w/ 30\" platform).", ["Verify F1 SW Dining placement (X=174\", Y=258\") with 30\" \u00d7 30\" service platform and GFCI <= 25 ft (#16).", "Confirm sidewall vent path (>= 4 ft from lot line per 2025 SFMC \u00a7802.8) vs sealed PVC direct-vent with NEXT.", "Keep kitchen 6\" rigid metal hood duct independent of NEXT heating scope."], "ZERO FLAT-ROOF PENETRATIONS anywhere, and rebate-reservation-guard active (do not purchase energy equipment before program check).", "Walkthrough clearance & sidewall termination measurements logged before duct rough-in.", "hvac-layout") + pager +
+        renderCanonical5SlotSummary(
+          L('Inspect 66" flat-roof attic cavity above Southwest Dining F1 zone (X=174", Y=258") and sidewall exhaust wall.', 'Inspeccionar cavidad de 66" en ático sobre Comedor SO F1 (X=174", Y=258") y muro de salida lateral.', 'Осмотреть чердак высотой 66" над ЮЗ столовой F1 (X=174", Y=258") и стену бокового выброса.'),
+          L('25-ft tape, laser meter, Carrier II810SA-05 manual (33.33" × 14.19" × 29.0" D, min 59" alcove with 30" platform).', 'Cinta de 25 pies, medidor láser, manual Carrier II810SA-05 (33.33" × 14.19" × 29.0" fondo, claro mín. 59" con plataforma 30").', 'Рулетка 25 футов, лазерный дальномер, паспорт Carrier II810SA-05 (мин. 59" с площадкой 30").'),
+          [
+            L('Verify F1 Southwest Dining spot (X=174", Y=258") with 30" × 30" platform and 120V GFCI within 25 ft on #16.', 'Verificar ubicación F1 en Comedor SO (X=174", Y=258") con plataforma 30" × 30" y GFCI 120V a máx. 25 pies en #16.', 'Проверить точку F1 (X=174", Y=258") с площадкой 30" × 30" и розеткой GFCI до 25 футов (#16).'),
+            L('Confirm sidewall vent path (min 4 ft from property line) vs sealed PVC direct-vent with NEXT.', 'Confirmar ruta de salida lateral (mín. 4 pies a colindancia) o PVC sellado directo con NEXT.', 'Согласовать боковой выброс (мин. 4 фута от границы) или герметичный ПВХ с NEXT.'),
+            L('Keep kitchen 6" rigid metal hood exhaust duct independent of NEXT heating scope.', 'Mantener el ducto rígido metálico de 6" de campana de cocina independiente del alcance de calefacción NEXT.', 'Держать жёсткий воздуховод кухонной вытяжки 6" отдельно от контура отопления NEXT.')
+          ],
+          L('Zero flat-roof penetrations anywhere; confirm written BayREN rebate reservation before purchasing energy equipment.', 'Cero cortes en techo plano; confirmar reserva escrita BayREN antes de comprar equipo de energía.', 'Ноль проходок плоской крыши; подтвердить бронь BayREN до покупки оборудования.'),
+          L('Log sidewall termination clearance and platform measurements before starting duct rough-in.', 'Registrar medidas de salida lateral y plataforma antes de tender ductos.', 'Зафиксировать отступы бокового выброса и размеры площадки до прокладки воздуховодов.'),
+          "hvac-layout"
+        ) + pager +
       "</div>";
 
     host.querySelectorAll("[data-step]").forEach(function (b) {

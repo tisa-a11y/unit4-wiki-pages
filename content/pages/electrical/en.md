@@ -32,5 +32,5 @@ Option 2 Wall-Reset Hybrid centered on the 20-space Eaton Dining Subpanel (15 ac
 
 ## Active Holds Before Fastening or Pulling Wire
 - **Non-Kitchen Empty-ENT Hold:** Set boxes and empty blue ENT tubing only for new #10 closed-wall drops until post-inspection sign-off.
-- **Dining Subpanel Side-Entry Notch Hold:** Confirm 80A/#4 Cu vs. 100A/#3 Cu feeder with NEXT HVAC before cutting side notches or closing framing.
+- **Dining Subpanel Side-Entry Notch Hold:** Feeder is locked at 80A (#4 AWG Cu in 1" EMT); hold side-entry notches and wall closure until service and main/feeder breaker details clear.
 - **Door 4 Hatch & Open-Wall Photo Gate:** Hold outside-Door-4 hatch cuts until NEXT markout, verify bare-subfloor buildup (+3/4"), and photograph every open wall with a tape measure before closing.

@@ -17,47 +17,47 @@
   var PLAN_SEED_MAP = {
     "kitchen-electrical": {
       apiSlug: "kitchen-electrical",
-      localUrls: ["../../content/data/kitchen-electrical-plan-data.json", "../kitchen-electrical-plan-data.json"]
+      localUrls: ["../../content/data/kitchen-electrical-plan-data.json"]
     },
     "whole-unit-electrical": {
       apiSlug: "whole-unit-electrical",
-      localUrls: ["../../content/data/whole-unit-electrical-master-data.json", "../whole-unit-electrical-master-data.json"]
+      localUrls: ["../../content/data/whole-unit-electrical-master-data.json"]
     },
     "dining-subpanel": {
       apiSlug: "whole-unit-electrical",
-      localUrls: ["../../content/data/whole-unit-electrical-master-data.json", "../whole-unit-electrical-master-data.json"]
+      localUrls: ["../../content/data/whole-unit-electrical-master-data.json"]
     },
     "kitchen-floor-plan": {
       apiSlug: "kitchen-floor-plan",
-      localUrls: ["../../content/data/kitchen-cabinet-schedule.json", "../kitchen-cabinet-schedule.json"]
+      localUrls: ["../../content/data/kitchen-cabinet-schedule.json"]
     },
     "kitchen-west-ks4": {
       apiSlug: "kitchen-west-ks4",
-      localUrls: ["../../content/data/kitchen-west-ks4-plan-data.json", "../kitchen-west-ks4-plan-data.json"]
+      localUrls: ["../../content/data/kitchen-west-ks4-plan-data.json"]
     },
     "bathroom-tile": {
       apiSlug: "bathroom",
-      localUrls: ["../../content/data/bathroom-plan-data.json", "./bathroom-plan-data.json"]
+      localUrls: ["../../content/data/bathroom-plan-data.json"]
     },
     "bathroom-wainscot": {
       apiSlug: "bathroom",
-      localUrls: ["../../content/data/bathroom-plan-data.json", "../bathroom-tile/bathroom-plan-data.json"]
+      localUrls: ["../../content/data/bathroom-plan-data.json"]
     },
     "bathroom-electrical": {
       apiSlug: "bathroom",
-      localUrls: ["../../content/data/bathroom-plan-data.json", "../bathroom-tile/bathroom-plan-data.json"]
+      localUrls: ["../../content/data/bathroom-plan-data.json"]
     },
     "attic-hatch": {
       apiSlug: "attic-hatch",
-      localUrls: ["../../content/data/attic-hatch-plan-data.json", "../attic-hatch-plan-data.json"]
+      localUrls: ["../../content/data/attic-hatch-plan-data.json"]
     },
     "hvac-layout": {
       apiSlug: "hvac-layout",
-      localUrls: ["../../content/data/hvac-layout-plan-data.json", "../hvac-layout-plan-data.json"]
+      localUrls: ["../../content/data/hvac-layout-plan-data.json"]
     },
     "murphy-door": {
       apiSlug: "murphy-door",
-      localUrls: ["../../content/data/murphy-door-plan-data.json", "../murphy-door-plan-data.json"]
+      localUrls: ["../../content/data/murphy-door-plan-data.json"]
     }
   };
 
@@ -317,13 +317,15 @@
   var initialTheme = resolveInitialTheme(params);
   var isTopLevel = false;
   try { isTopLevel = (window.self === window.top); } catch (_) { isTopLevel = false; }
-  var isEmbedded = !isTopLevel || params.has("embedded");
+  var isEmbedded = !isTopLevel || params.has("embedded") || params.has("embed") || params.has("u4_shell");
 
   if (
     isTopLevel &&
     !params.has("print") &&
     !params.has("standalone") &&
     !params.has("embedded") &&
+    !params.has("embed") &&
+    !params.has("u4_shell") &&
     window.location.hash !== "#view=blueprint" &&
     window.location.protocol !== "file:"
   ) {

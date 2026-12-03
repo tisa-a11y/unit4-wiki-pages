@@ -153,9 +153,9 @@
         en: "East Corner Return (Dining Subpanel Behind Wall)",
         es: "Retorno Esquinero Este (Subpanel Comedor Atrás)",
         ru: "Восточное крыло угла (за стеной щит столовой)",
-        noteEn: "STOP: Dining Subpanel sits behind wall 6\"–38\" from SE. NO screws 53\"–77\" off finished floor!",
-        noteEs: "ALTO: Subpanel Comedor está atrás entre 6\"–38\" desde SE. ¡CERO tornillos entre 53\" y 77\" de altura!",
-        noteRu: "СТОП: Щит столовой находится за стеной на 6\"–38\" от ЮВ. НИКАКИХ саморезов на высоте 53\"–77\" от чистового пола!" },
+        noteEn: "STOP: Dining Subpanel & 15-cable riser sit behind wall 13\"–27-1/2\" N from SE. NO screws 53\"–121-1/2\" high (1/16\" steel plates)!",
+        noteEs: "ALTO: Subtablero Comedor y subida están atrás entre 13\"–27-1/2\" N desde SE. ¡CERO tornillos entre 53\" y 121-1/2\" (placas 1/16\")!",
+        noteRu: "СТОП: Щит столовой и стояк находятся за стеной на 13\"–27-1/2\" С от ЮВ. БЕЗ саморезов на высоте 53\"–121-1/2\" (стальные пластины 1/16\")!" },
       { id: "E-B2", wall: "East", start: 36, w: 18, d: 24, status: "locked",
         en: "18\" East Drawer Base Cabinet",
         es: "Gabinete Bajo de Cajones Este (18\")",
@@ -311,8 +311,11 @@
             " L " + (xEast - 24 * S).toFixed(1) + " " + (ySouth - 24 * S).toFixed(1) + ' Z" fill="' + cabColor + '" stroke="' + selStroke("S-B1", "#2D4A3E") + '" stroke-width="' + selWidth("S-B1") + '"/>' +
           '<text x="' + (xEast - 17 * S).toFixed(1) + '" y="' + (ySouth - 10 * S).toFixed(1) + '" text-anchor="middle" font-size="8" font-weight="800" fill="#131A22">' + L('SE 36"', 'SE 36"', 'ЮВ 36"') + '</text>' +
         "</g>" +
-        '<line x1="' + (xEast + 3).toFixed(1) + '" y1="' + (ySouth - 38 * S).toFixed(1) + '" x2="' + (xEast + 3).toFixed(1) + '" y2="' + (ySouth - 6 * S).toFixed(1) + '" stroke="#B42318" stroke-width="3.5"/>' +
-        '<text x="' + (xEast + 11).toFixed(1) + '" y="' + (ySouth - 22 * S).toFixed(1) + '" font-size="7.2" font-weight="800" fill="#B42318">PANEL</text>' +
+        '<g class="kfp-hit" data-cab="E-U2" style="cursor:pointer">' +
+          '<rect x="' + (xEast - 12 * S).toFixed(1) + '" y="' + (ySouth - 54 * S).toFixed(1) + '" width="' + (12 * S).toFixed(1) + '" height="' + (30 * S).toFixed(1) + '" fill="none" stroke="' + selStroke("E-U2", "#2D4A3E") + '" stroke-width="1.3" stroke-dasharray="3 2"/>' +
+        "</g>" +
+        '<line x1="' + (xEast + 3).toFixed(1) + '" y1="' + (ySouth - 27.5 * S).toFixed(1) + '" x2="' + (xEast + 3).toFixed(1) + '" y2="' + (ySouth - 13 * S).toFixed(1) + '" stroke="#B42318" stroke-width="4"/>' +
+        '<text x="' + (xEast + 8).toFixed(1) + '" y="' + (ySouth - 20.25 * S).toFixed(1) + '" font-size="7.2" font-weight="800" fill="#B42318">PANEL</text>' +
 
         '<g class="kfp-hit" data-cab="S-B2" style="cursor:pointer">' +
           '<rect x="' + sx(36, m.trashW).toFixed(1) + '" y="' + (ySouth - 24 * S).toFixed(1) + '" width="' + (m.trashW * S).toFixed(1) + '" height="' + (24 * S).toFixed(1) + '" fill="' + cabColor + '" stroke="' + selStroke("S-B2", "#2D4A3E") + '" stroke-width="' + selWidth("S-B2") + '"/>' +
@@ -358,130 +361,148 @@
   }
 
   function renderWallElevationSvg(m) {
+    /* STRICT 1:1 PROPORTIONAL TRUE SCALE ACROSS ALL 4 WALL ELEVATIONS (scaleX === scaleY === 1.9 px/in) */
+    var S = 1.9, ceilH = 121.5, oy = 44;
+    var floorY = +(oy + ceilH * S).toFixed(1);
+    function wy(aff) { return +(oy + (ceilH - aff) * S).toFixed(1); }
     var offNote = state.floorDown
-      ? L("From finished floor", "Desde piso terminado", "От чистового пола")
-      : L("From bare subfloor (+3/4\" added)", "Desde subpiso (+3/4\" incluido)", "От чернового пола (+3/4\" добавлено)");
+      ? L("1:1 Scale · From finished floor", "Escala 1:1 · Desde piso terminado", "Масштаб 1:1 · От чистового пола")
+      : L("1:1 Scale · Bare subfloor (+3/4\")", "Escala 1:1 · Subpiso (+3/4\")", "Масштаб 1:1 · Черновой пол (+3/4\")");
     var ctrH = 36 + m.floorOffset;
     var d04Low = 53 + m.floorOffset;
     var d04High = 77 + m.floorOffset;
 
     if (state.wallTab === "west") {
+      var oxW = 167, wW = 66.25;
+      function wx(st) { return +(oxW + st * S).toFixed(1); }
       var hoodLow = 68 + m.floorOffset;
       var hoodHigh = 72 + m.floorOffset;
-      return '<svg viewBox="0 0 460 250" xmlns="http://www.w3.org/2000/svg">' +
+      return '<svg viewBox="0 0 460 302" xmlns="http://www.w3.org/2000/svg">' +
         '<text x="230" y="18" text-anchor="middle" font-size="9.6" font-weight="800" fill="#184E77">' +
-          L('WEST WALL — RANGE & HOOD (66-1/4" SOUTH → NORTH)', 'MURO OESTE — ESTUFA Y CAMPANA (66-1/4" DE SUR A NORTE)', 'ЗАПАДНАЯ СТЕНА — ПЛИТА И ВЫТЯЖКА (66-1/4" С ЮГА НА СЕВЕР)') + "</text>" +
-        '<text x="230" y="31" text-anchor="middle" font-size="8.0" font-weight="700" fill="#485563">' + esc(offNote) + ' · ' + L("Ceiling 121-1/2\" · NO UPPER CABINETS", "Techo 121-1/2\" · SIN GABINETES ALTOS", "Потолок 121-1/2\" · БЕЗ ВЕРХНИХ ШКАФОВ") + "</text>" +
-        '<line x1="35" y1="44" x2="425" y2="44" stroke="#131A22" stroke-width="1.8"/>' +
-        '<line x1="35" y1="214" x2="425" y2="214" stroke="#131A22" stroke-width="2.2"/>' +
-        '<rect x="64" y="44" width="332" height="170" fill="#FAFBFD" stroke="#D9DEDC" stroke-width="1"/>' +
-        '<text x="122" y="88" text-anchor="middle" font-size="7.4" font-weight="700" fill="#2f6b3f">' + L("FULL-HEIGHT TILE", "AZULEJO HASTA TECHO", "ПЛИТКА ДО ПОТОЛКА") + "</text>" +
-        '<text x="338" y="88" text-anchor="middle" font-size="7.4" font-weight="700" fill="#2f6b3f">' + L("NO UPPERS (LOCKED)", "SIN ALTOS (FIJO)", "БЕЗ ВЕРХНИХ (УТВ.)") + "</text>" +
-        '<rect x="208" y="44" width="44" height="58" fill="#E3EEF2" stroke="#1f5f7a" stroke-width="1.4"/>' +
-        '<polygon points="208,102 252,102 305,126 155,126" fill="#DCE4E8" stroke="#1f5f7a" stroke-width="1.8"/>' +
-        '<text x="230" y="118" text-anchor="middle" font-size="8.2" font-weight="800" fill="#1d2326">ZEPHYR 30"</text>' +
-        '<text x="230" y="75" text-anchor="middle" font-size="7" font-weight="700" fill="#1f5f7a">8-5/8"</text>' +
-        '<text x="230" y="142" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1f5f7a">' +
-          L("Hood bottom: ", "Borde campana: ", "Низ вытяжки: ") + fmtIn(hoodLow) + "–" + fmtIn(hoodHigh) + "</text>" +
-        '<rect x="64" y="158" width="90" height="56" fill="#EEF4F0" stroke="#2D4A3E" stroke-width="1.5"/>' +
-        '<text x="109" y="189" text-anchor="middle" font-size="8.2" font-weight="800" fill="#131A22">' + L('18" Base (S)', '18" Bajo (S)', '18" тумба (Ю)') + '</text>' +
-        '<rect x="154" y="158" width="150" height="56" fill="#E6F0F8" stroke="#184E77" stroke-width="1.8"/>' +
-        '<text x="229" y="184" text-anchor="middle" font-size="9.2" font-weight="800" fill="#184E77">VIKING 30"</text>' +
-        '<text x="229" y="198" text-anchor="middle" font-size="7.4" fill="#485563">' + L('Center 33" from South', 'Eje 33" desde Sur', 'Ось 33" от Юга') + "</text>" +
-        '<rect x="304" y="158" width="92" height="56" fill="#EEF4F0" stroke="#2D4A3E" stroke-width="1.5"/>' +
-        '<text x="350" y="189" text-anchor="middle" font-size="8.2" font-weight="800" fill="#131A22">' + L('18" Base (N)', '18" Bajo (N)', '18" тумба (С)') + '</text>' +
-        '<text x="64" y="232" font-size="8.2" font-weight="800" fill="#184E77">0" (' + L("South", "Sur", "Юг") + ")</text>" +
-        '<text x="229" y="232" text-anchor="middle" font-size="8" font-weight="700" fill="#485563">33" ' + L("CL", "Eje", "ось") + '</text>' +
-        '<text x="396" y="232" text-anchor="end" font-size="8.2" font-weight="800" fill="#184E77">66-1/4" (' + L("North", "Norte", "Север") + ")</text>" +
+          L('WEST WALL (66-1/4" · 1:1) · ← SOUTH 0" | NORTH 66-1/4" →', 'MURO OESTE (66-1/4" · 1:1) · ← SUR 0" | NORTE 66-1/4" →', 'ЗАПАДНАЯ СТЕНА (66-1/4" · 1:1) · ← ЮГ 0" | СЕВЕР 66-1/4" →') + "</text>" +
+        '<text x="230" y="31" text-anchor="middle" font-size="8.0" font-weight="700" fill="#485563">' + esc(offNote) + ' · ' + L('Ceiling 121-1/2" · NO UPPER CABINETS', 'Techo 121-1/2" · SIN GABINETES ALTOS', 'Потолок 121-1/2" · БЕЗ ВЕРХНИХ ШКАФОВ') + "</text>" +
+        '<line x1="40" y1="' + oy + '" x2="420" y2="' + oy + '" stroke="#131A22" stroke-width="1.8"/>' +
+        '<line x1="40" y1="' + floorY + '" x2="420" y2="' + floorY + '" stroke="#131A22" stroke-width="2.2"/>' +
+        '<rect x="' + wx(0) + '" y="' + oy + '" width="' + (wW * S).toFixed(1) + '" height="' + (ceilH * S).toFixed(1) + '" fill="#FAFBFD" stroke="#8C9BAB" stroke-width="1.4"/>' +
+        '<rect x="' + wx(28.69) + '" y="' + oy + '" width="' + (8.625 * S).toFixed(1) + '" height="' + ((ceilH - 78.75) * S).toFixed(1) + '" fill="#E3EEF2" stroke="#1f5f7a" stroke-width="1.4"/>' +
+        '<polygon points="' + wx(28.69) + ',' + wy(78.75) + ' ' + wx(37.31) + ',' + wy(78.75) + ' ' + wx(48) + ',' + wy(68) + ' ' + wx(18) + ',' + wy(68) + '" fill="#DCE4E8" stroke="#1f5f7a" stroke-width="1.8"/>' +
+        '<text x="' + wx(33) + '" y="' + (wy(68) - 4).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1d2326">ZEPHYR 30"</text>' +
+        '<text x="158" y="92" text-anchor="end" font-size="7.8" font-weight="800" fill="#2f6b3f">' + L("Full-Height Tile", "Azulejo hasta techo", "Плитка до потолка") + "</text>" +
+        '<text x="158" y="104" text-anchor="end" font-size="7.4" font-weight="700" fill="#485563">' + L("Zero uppers (locked)", "Sin altos (fijo)", "Без верхних шкафов") + "</text>" +
+        '<text x="302" y="92" text-anchor="start" font-size="7.8" font-weight="800" fill="#1f5f7a">8-5/8" ' + L("Chimney", "Cubierta", "Кожух") + "</text>" +
+        '<text x="302" y="104" text-anchor="start" font-size="7.4" font-weight="700" fill="#485563">' + L("Hood: ", "Campana: ", "Низ: ") + fmtIn(hoodLow) + "–" + fmtIn(hoodHigh) + "</text>" +
+        '<rect x="' + wx(0) + '" y="' + wy(36) + '" width="' + (18 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#EEF4F0" stroke="#2D4A3E" stroke-width="1.5"/>' +
+        '<text x="' + wx(9) + '" y="' + wy(17) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#131A22">18"</text>' +
+        '<rect x="' + wx(18) + '" y="' + wy(36) + '" width="' + (30 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#E6F0F8" stroke="#184E77" stroke-width="1.8"/>' +
+        '<text x="' + wx(33) + '" y="' + wy(19) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#184E77">VIKING 30"</text>' +
+        '<text x="' + wx(33) + '" y="' + wy(11) + '" text-anchor="middle" font-size="6.8" fill="#485563">CL 33"</text>' +
+        '<rect x="' + wx(48) + '" y="' + wy(36) + '" width="' + (18 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#EEF4F0" stroke="#2D4A3E" stroke-width="1.5"/>' +
+        '<text x="' + wx(57) + '" y="' + wy(17) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#131A22">18"</text>' +
+        '<text x="' + wx(0) + '" y="291" text-anchor="end" font-size="8.0" font-weight="800" fill="#184E77">← 0" (' + L("South", "Sur", "Юг") + ")</text>" +
+        '<text x="' + wx(33) + '" y="291" text-anchor="middle" font-size="7.8" font-weight="700" fill="#485563">33"</text>' +
+        '<text x="' + wx(wW) + '" y="291" text-anchor="start" font-size="8.0" font-weight="800" fill="#184E77">66-1/4" (' + L("North", "Norte", "Север") + ") →</text>" +
       "</svg>";
     }
 
     if (state.wallTab === "north") {
-      return '<svg viewBox="0 0 460 250" xmlns="http://www.w3.org/2000/svg">' +
+      var oxN = 120, wN = 115.5;
+      function nx(fromW) { return +(oxN + fromW * S).toFixed(1); }
+      return '<svg viewBox="0 0 460 302" xmlns="http://www.w3.org/2000/svg">' +
         '<text x="230" y="18" text-anchor="middle" font-size="9.4" font-weight="800" fill="#184E77">' +
-          L('NORTH WALL (115-1/2" · BORDERS EXTERIOR LANDING & HALLWAY)', 'MURO NORTE (115-1/2" · COLINDA CON DESCANSO EXTERIOR Y PASILLO)', 'СЕВЕРНАЯ СТЕНА (115-1/2" · ГРАНИЧИТ С ПЛОЩАДКОЙ И КОРИДОРОМ)') + "</text>" +
+          L('NORTH WALL (115-1/2" SOLID · 1:1) · ← WEST 115-1/2" | EAST NE 0" →', 'MURO NORTE (115-1/2" SÓLIDO · 1:1) · ← OESTE 115-1/2" | ESTE NE 0" →', 'СЕВЕРНАЯ СТЕНА (115-1/2" · 1:1) · ← ЗАПАД 115-1/2" | ВОСТОК СВ 0" →') + "</text>" +
         '<text x="230" y="31" text-anchor="middle" font-size="8.0" font-weight="700" fill="#485563">' +
-          L("No cabinets on North wall · Open entry into Hallway / Dining on East", "Sin gabinetes · Paso libre hacia Pasillo / Comedor (lado Este)", "Без шкафов на северной стене · Открытый вход в коридор / столовую") + "</text>" +
-        '<line x1="35" y1="44" x2="425" y2="44" stroke="#131A22" stroke-width="1.8"/>' +
-        '<line x1="35" y1="214" x2="425" y2="214" stroke="#131A22" stroke-width="2.2"/>' +
-        '<rect x="44" y="158" width="76" height="56" fill="#EEF4F0" stroke="#2D4A3E" stroke-width="1.5"/>' +
-        '<text x="82" y="184" text-anchor="middle" font-size="7.8" font-weight="800" fill="#131A22">' + L("West Return", "Retorno", "Торец Запада") + "</text>" +
-        '<text x="82" y="196" text-anchor="middle" font-size="7.4" fill="#485563">24" ' + L("D", "F", "Г") + '</text>' +
-        '<rect x="120" y="54" width="188" height="160" fill="#F4F5F3" stroke="#9AA5B1" stroke-width="1.3" stroke-dasharray="4 3"/>' +
-        '<text x="214" y="114" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1d2326">' + L("OPEN NORTH WALL", "MURO NORTE LIBRE", "СВОБОДНАЯ СЕВЕРНАЯ СТЕНА") + "</text>" +
-        '<text x="214" y="130" text-anchor="middle" font-size="7.5" fill="#5d686d">' + L("Behind: Exterior Front Door 4 landing", "Atrás: descanso exterior Puerta 4", "За стеной: площадка у двери 4") + "</text>" +
-        '<text x="214" y="144" text-anchor="middle" font-size="7.3" fill="#5d686d">' + L("(Zero cabinets — clear walkway)", "(Sin gabinetes — paso limpio)", "(Ноль шкафов — свободный проход)") + "</text>" +
-        '<rect x="308" y="66" width="104" height="148" fill="#E4F0E6" stroke="#2f6b3f" stroke-width="1.6"/>' +
-        '<text x="360" y="132" text-anchor="middle" font-size="8.6" font-weight="800" fill="#2f6b3f">' + L("OPEN TO", "PASO AL", "ПРОХОД В") + "</text>" +
-        '<text x="360" y="146" text-anchor="middle" font-size="8.6" font-weight="800" fill="#2f6b3f">' + L("HALLWAY", "PASILLO", "КОРИДОР") + "</text>" +
-        '<text x="360" y="162" text-anchor="middle" font-size="7.1" fill="#2f6b3f">' + L("Next to Fridge (E)", "Junto a Refri (E)", "У холодильника (В)") + "</text>" +
-        '<text x="44" y="232" font-size="8.2" font-weight="800" fill="#184E77">' + L("← West (Range)", "← Oeste (Estufa)", "← Запад (Плита)") + "</text>" +
-        '<text x="412" y="232" text-anchor="end" font-size="8.2" font-weight="800" fill="#184E77">' + L("East (Hall) →", "Este (Pasillo) →", "Восток (Коридор) →") + "</text>" +
+          L('Zero North cabinets · SW-ENTRY 3-switch @ 6" W of NE · Hallway opening is on East wall', 'Sin gabinetes · Apagador triple a 6" O de NE · El paso al pasillo está en Muro Este', 'Без шкафов · Тройной выключатель 6" от СВ · Проём коридора на восточной стене') + "</text>" +
+        '<line x1="40" y1="' + oy + '" x2="420" y2="' + oy + '" stroke="#131A22" stroke-width="1.8"/>' +
+        '<line x1="40" y1="' + floorY + '" x2="420" y2="' + floorY + '" stroke="#131A22" stroke-width="2.2"/>' +
+        '<rect x="' + nx(0) + '" y="' + oy + '" width="' + (wN * S).toFixed(1) + '" height="' + (ceilH * S).toFixed(1) + '" fill="#FAFBFD" stroke="#8C9BAB" stroke-width="1.5"/>' +
+        /* 24" Side Return of West Base W-B2 on Left */
+        '<rect x="' + nx(0) + '" y="' + wy(36) + '" width="' + (24 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#EEF4F0" stroke="#2D4A3E" stroke-width="1.5"/>' +
+        '<text x="' + nx(12) + '" y="' + wy(18) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#131A22">' + L("24\" Return", "Retorno 24\"", "Торец 24\"") + "</text>" +
+        '<text x="' + nx(60) + '" y="' + wy(72) + '" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1d2326">' + L("SOLID NORTH PARTITION (ZERO CABINETS)", "MURO NORTE SÓLIDO (SIN GABINETES)", "СПЛОШНАЯ СЕВЕРНАЯ СТЕНА (БЕЗ ШКАФОВ)") + "</text>" +
+        '<text x="' + nx(60) + '" y="' + wy(62) + '" text-anchor="middle" font-size="7.4" fill="#5d686d">' + L("Exterior Door-4 stair landing sits behind this wall", "Detrás queda el descanso exterior de Puerta 4", "За стеной — площадка у входной двери 4") + "</text>" +
+        /* SW-ENTRY 3-Gang Switch @ 6" W of NE, 48" AFF */
+        '<rect x="' + (nx(wN - 6) - 9).toFixed(1) + '" y="' + (wy(48) - 6).toFixed(1) + '" width="18" height="12" rx="2.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>' +
+        '<text x="' + (nx(wN - 6) - 12).toFixed(1) + '" y="' + (wy(48) + 3).toFixed(1) + '" text-anchor="end" font-size="7.4" font-weight="800" fill="#0f766e">SW-ENTRY (6" W · 48")</text>' +
+        '<text x="' + (nx(wN) + 8).toFixed(1) + '" y="' + wy(54) + '" font-size="7.5" font-weight="800" fill="#1B6B46">' + L("Turns into", "Gira a", "Поворот в") + "</text>" +
+        '<text x="' + (nx(wN) + 8).toFixed(1) + '" y="' + wy(46) + '" font-size="7.5" font-weight="800" fill="#1B6B46">' + L('29-1/2" Hall', 'vano 29-1/2"', 'проём 29-1/2"') + "</text>" +
+        '<text x="' + (nx(wN) + 8).toFixed(1) + '" y="' + wy(38) + '" font-size="7.2" fill="#485563">' + L("(East wall) →", "(Muro Este) →", "(Восток) →") + "</text>" +
+        '<text x="' + nx(0) + '" y="291" text-anchor="start" font-size="8.0" font-weight="800" fill="#184E77">' + L('← West Corner (115-1/2")', '← Esquina Oeste (115-1/2")', '← Запад (115-1/2")') + "</text>" +
+        '<text x="' + nx(wN) + '" y="291" text-anchor="end" font-size="8.0" font-weight="800" fill="#184E77">' + L('NE Hall Corner = 0" →', 'Esquina NE = 0" →', 'СВ угол = 0" →') + "</text>" +
       "</svg>";
     }
 
     if (state.wallTab === "east") {
-      return '<svg viewBox="0 0 460 250" xmlns="http://www.w3.org/2000/svg">' +
-        '<text x="230" y="18" text-anchor="middle" font-size="9.6" font-weight="800" fill="#184E77">' +
-          L('EAST WALL (88" USABLE FROM SE CORNER 0" → NORTH)', 'MURO ESTE (88" ÚTILES DESDE ESQUINA SE 0" → NORTE)', 'ВОСТОЧНАЯ СТЕНА (88" ПОЛЕЗНЫХ ОТ УГЛА ЮВ 0" → СЕВЕР)') + "</text>" +
-        '<text x="230" y="31" text-anchor="middle" font-size="8.2" font-weight="700" fill="#485563">' + esc(offNote) + "</text>" +
-        '<line x1="35" y1="44" x2="425" y2="44" stroke="#131A22" stroke-width="1.8"/>' +
-        '<line x1="35" y1="214" x2="425" y2="214" stroke="#131A22" stroke-width="2.2"/>' +
-        '<rect x="65" y="96" width="128" height="44" fill="#FEECEB" stroke="#B42318" stroke-width="1.6" stroke-dasharray="5 3"/>' +
-        '<text x="129" y="114" text-anchor="middle" font-size="8.4" font-weight="800" fill="#B42318">' + L("DINING SUBPANEL BEHIND", "SUBPANEL COMEDOR ATRÁS", "ЩИТ СТОЛОВОЙ ЗА СТЕНОЙ") + "</text>" +
-        '<text x="129" y="127" text-anchor="middle" font-size="7.6" font-weight="700" fill="#B42318">' +
-          L("NO SCREWS ", "SIN TORNILLOS ", "БЕЗ САМОРЕЗОВ ") + fmtIn(d04Low) + "–" + fmtIn(d04High) + "</text>" +
-        '<rect x="40" y="160" width="144" height="54" fill="#EEF4F0" stroke="#2D4A3E" stroke-width="1.5"/>' +
-        '<text x="112" y="190" text-anchor="middle" font-size="8.6" font-weight="800" fill="#131A22">' + L('SE Corner 36"', 'Esquina SE 36"', 'Угол ЮВ 36"') + '</text>' +
-        '<rect x="184" y="160" width="72" height="54" fill="#EEF4F0" stroke="#2D4A3E" stroke-width="1.5"/>' +
-        '<text x="220" y="190" text-anchor="middle" font-size="8.6" font-weight="800" fill="#131A22">18" ' + L("Drawers", "Cajones", "ящики") + "</text>" +
-        '<rect x="256" y="108" width="112" height="106" fill="#E6F0F8" stroke="#184E77" stroke-width="1.8"/>' +
-        '<text x="312" y="156" text-anchor="middle" font-size="9.5" font-weight="800" fill="#184E77">HAIER 28"</text>' +
-        '<text x="312" y="170" text-anchor="middle" font-size="7.6" fill="#485563">69-7/8" ' + L("H", "Alto", "В") + '</text>' +
-        '<rect x="136" y="64" width="120" height="71" fill="#EEF4F0" stroke="#2D4A3E" stroke-width="1.5"/>' +
-        '<text x="196" y="101" text-anchor="middle" font-size="8.2" font-weight="800" fill="#131A22">' + L('30" UPPER', 'ALTO 30"', 'ВЕРХНИЙ 30"') + "</text>" +
-        '<rect x="260" y="56" width="104" height="36" rx="6" fill="#E5F4EC" stroke="#1B6B46" stroke-width="1.2" stroke-dasharray="4 2"/>' +
-        '<text x="312" y="72" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1B6B46">' + L("NOTHING ABOVE", "NADA ARRIBA", "ПУСТО СВЕРХУ") + "</text>" +
-        '<text x="312" y="83" text-anchor="middle" font-size="6.8" fill="#1B6B46">' + L("(Owner locked)", "(Decisión fija)", "(Утверждено)") + "</text>" +
-        '<text x="40" y="232" font-size="8.2" font-weight="800" fill="#184E77">0" (' + L("SE", "SE", "ЮВ") + ')</text>' +
-        '<text x="184" y="232" text-anchor="middle" font-size="8" fill="#485563">36"</text>' +
-        '<text x="256" y="232" text-anchor="middle" font-size="8" fill="#485563">54"</text>' +
-        '<text x="368" y="232" text-anchor="end" font-size="8.2" font-weight="800" fill="#184E77">82" (' + L("calculated", "calculadas", "расчёт") + ")</text>" +
-        '<text x="418" y="164" text-anchor="end" font-size="7.5" font-weight="700" fill="#485563">' + fmtIn(ctrH) + "</text>" +
+      /* TRUE FACE-ON EAST ORIENTATION: Left = North (126-1/4" NE), Right = South (0" SE) at 1:1 */
+      var oxE = 110, wE = 126.25;
+      function ex(nFromSE) { return +(oxE + (wE - nFromSE) * S).toFixed(1); }
+      return '<svg viewBox="0 0 460 302" xmlns="http://www.w3.org/2000/svg">' +
+        '<text x="230" y="18" text-anchor="middle" font-size="9.5" font-weight="800" fill="#184E77">' +
+          L('EAST WALL (126-1/4" · 1:1) · ← NORTH 126-1/4" NE | SOUTH 0" SE →', 'MURO ESTE (126-1/4" · 1:1) · ← NORTE 126-1/4" NE | SUR 0" SE →', 'ВОСТОЧНАЯ СТЕНА (126-1/4" · 1:1) · ← СЕВЕР 126-1/4" | ЮГ 0" ЮВ →') + "</text>" +
+        '<text x="230" y="31" text-anchor="middle" font-size="8.0" font-weight="700" fill="#485563">' + esc(offNote) + ' · ' + L('Subpanel + Riser 13"–27.5" N (53"–121.5" No-Screw)', 'Subtablero + Subida 13"–27.5" N (53"–121.5" 0 Tornillos)', 'Щит + стояк 13"–27.5" (53"–121.5" без саморезов)') + "</text>" +
+        '<line x1="36" y1="' + oy + '" x2="424" y2="' + oy + '" stroke="#131A22" stroke-width="1.8"/>' +
+        '<line x1="36" y1="' + floorY + '" x2="424" y2="' + floorY + '" stroke="#131A22" stroke-width="2.2"/>' +
+        '<rect x="' + oxE + '" y="' + oy + '" width="' + (wE * S).toFixed(1) + '" height="' + (ceilH * S).toFixed(1) + '" fill="#FAFBFD" stroke="#8C9BAB" stroke-width="1.5"/>' +
+        /* 96.5"-126" N: 29-1/2" x 79" Hallway Entry Opening on Left (North) */
+        '<rect x="' + ex(126) + '" y="' + wy(79) + '" width="' + (29.5 * S).toFixed(1) + '" height="' + (79 * S).toFixed(1) + '" fill="#E5F4EC" stroke="#1B6B46" stroke-width="1.8"/>' +
+        '<text x="' + ex(111.25) + '" y="' + wy(44) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1B6B46">' + L('Hall 29-1/2"', 'Vano 29-1/2"', 'Вход 29-1/2"') + "</text>" +
+        /* 54"-82" N: 28" Haier Fridge + NOTHING ABOVE FRIDGE */
+        '<rect x="' + ex(82) + '" y="' + wy(70) + '" width="' + (28 * S).toFixed(1) + '" height="' + (70 * S).toFixed(1) + '" fill="#E6F0F8" stroke="#184E77" stroke-width="1.8"/>' +
+        '<text x="' + ex(68) + '" y="' + wy(38) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#184E77">HAIER 28"</text>' +
+        '<text x="' + ex(68) + '" y="' + wy(28) + '" text-anchor="middle" font-size="6.9" fill="#485563">54"–82" N</text>' +
+        '<rect x="' + ex(81) + '" y="' + wy(108) + '" width="' + (26 * S).toFixed(1) + '" height="' + (28 * S).toFixed(1) + '" rx="4" fill="#E5F4EC" stroke="#1B6B46" stroke-width="1.1" stroke-dasharray="3 2"/>' +
+        '<text x="' + ex(68) + '" y="' + wy(94) + '" text-anchor="middle" font-size="6.0" font-weight="800" fill="#1B6B46">' + L("NOTHING ABOVE", "NADA ARRIBA", "ПУСТО СВЕРХУ") + "</text>" +
+        /* 13"-27.5" N x 53"-121.5" AFF: Subpanel (53"-77") + 15-Cable Steel-Plated Riser (77"-121.5") */
+        '<rect x="' + ex(27.5) + '" y="' + wy(121.5) + '" width="' + (14.5 * S).toFixed(1) + '" height="' + (44.5 * S).toFixed(1) + '" fill="#FEF3C7" stroke="#B42318" stroke-width="1.6" stroke-dasharray="4 2"/>' +
+        '<rect x="' + ex(27.5) + '" y="' + wy(77) + '" width="' + (14.5 * S).toFixed(1) + '" height="' + (24 * S).toFixed(1) + '" fill="#FEECEB" stroke="#B42318" stroke-width="2"/>' +
+        /* 24"-54" N: E-U2 30" Upper Cabinet (55"-95.5" AFF) */
+        '<rect x="' + ex(54) + '" y="' + wy(95.5) + '" width="' + (30 * S).toFixed(1) + '" height="' + (40.5 * S).toFixed(1) + '" fill="rgba(238,244,240,0.82)" stroke="#2D4A3E" stroke-width="1.5"/>' +
+        '<text x="' + ex(39) + '" y="' + wy(76) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="#131A22">E-U2 30"</text>' +
+        '<text x="' + ex(39) + '" y="' + wy(67) + '" text-anchor="middle" font-size="6.7" fill="#2D4A3E">24"–54" N</text>' +
+        /* 36"-54" N: 18" Drawer Base E-B2 + 0"-36" N: SE 36" Base Return */
+        '<rect x="' + ex(54) + '" y="' + wy(36) + '" width="' + (18 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#EEF4F0" stroke="#2D4A3E" stroke-width="1.5"/>' +
+        '<text x="' + ex(45) + '" y="' + wy(17) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#131A22">18"</text>' +
+        '<rect x="' + ex(36) + '" y="' + wy(36) + '" width="' + (36 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#EEF4F0" stroke="#2D4A3E" stroke-width="1.5"/>' +
+        '<text x="' + ex(18) + '" y="' + wy(17) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#131A22">' + L('SE 36"', 'SE 36"', 'ЮВ 36"') + '</text>' +
+        /* Right margin callout for Subpanel + Riser */
+        '<text x="356" y="88" font-size="7.4" font-weight="800" fill="#B42318">77"–121.5" ' + L("Riser", "Subida", "Стояк") + "</text>" +
+        '<text x="356" y="99" font-size="6.9" font-weight="700" fill="#A15206">1/16" ' + L("steel plates", "placas acero", "пластины") + "</text>" +
+        '<text x="356" y="148" font-size="7.4" font-weight="800" fill="#B42318">' + fmtIn(d04Low) + "–" + fmtIn(d04High) + "</text>" +
+        '<text x="356" y="159" font-size="6.9" font-weight="700" fill="#B42318">' + L("0 Screws (Panel)", "0 Tornillos", "Без саморезов") + "</text>" +
+        '<text x="' + oxE + '" y="291" text-anchor="start" font-size="8.0" font-weight="800" fill="#1B6B46">← 126-1/4" (' + L("NE Hall", "NE Pasillo", "СВ вход") + ")</text>" +
+        '<text x="' + ex(54) + '" y="291" text-anchor="middle" font-size="7.5" fill="#485563">54"</text>' +
+        '<text x="' + ex(0) + '" y="291" text-anchor="end" font-size="8.0" font-weight="800" fill="#184E77">0" (' + L("SE Corner", "Esquina SE", "Угол ЮВ") + ") →</text>" +
       "</svg>";
     }
 
-    var Sx = 3.2;
-    var x0 = 42;
-    return '<svg viewBox="0 0 460 255" xmlns="http://www.w3.org/2000/svg">' +
+    var oxS = 90, wS = 147.0;
+    function sxE(fromSE) { return +(oxS + fromSE * S).toFixed(1); }
+    return '<svg viewBox="0 0 460 302" xmlns="http://www.w3.org/2000/svg">' +
       '<text x="230" y="18" text-anchor="middle" font-size="9.4" font-weight="800" fill="#184E77">' +
-        L('SOUTH WALL (SE CORNER 0" → WEST TO REAR DOOR CASING)', 'MURO SUR (DE ESQUINA SE 0" → OESTE HASTA PUERTA TRASERA)', 'ЮЖНАЯ СТЕНА (ОТ УГЛА ЮВ 0" → НА ЗАПАД ДО НАЛИЧНИКА ДВЕРИ)') + "</text>" +
-      '<text x="230" y="31" text-anchor="middle" font-size="8.2" font-weight="700" fill="#485563">' + esc(offNote) + ' · ' + L("Countertop at ", "Cubierta a ", "Столешница на ") + fmtIn(ctrH) + "</text>" +
-      '<line x1="32" y1="44" x2="432" y2="44" stroke="#131A22" stroke-width="1.8"/>' +
-      '<line x1="32" y1="216" x2="432" y2="216" stroke="#131A22" stroke-width="2.2"/>' +
-      '<rect x="' + (x0 + 26 * Sx).toFixed(1) + '" y="94" width="' + (33 * Sx).toFixed(1) + '" height="66" fill="#FDF2E4" stroke="#A15206" stroke-width="1.4" stroke-dasharray="4 3"/>' +
-      '<text x="' + (x0 + 42.5 * Sx).toFixed(1) + '" y="122" text-anchor="middle" font-size="7.8" font-weight="800" fill="#A15206">' + L("SEAL AND COVER RECESS", "SELLAR Y TAPAR NICHO", "ЗАШИТЬ БЫВШУЮ НИШУ") + "</text>" +
-      '<text x="' + (x0 + 42.5 * Sx).toFixed(1) + '" y="135" text-anchor="middle" font-size="7.2" fill="#A15206">~26"–59" (' + L("measure", "medir", "замерить") + ")</text>" +
-      '<rect x="' + (x0 + 72.87 * Sx).toFixed(1) + '" y="62" width="' + (33.81 * Sx).toFixed(1) + '" height="86" fill="#E6F0F8" stroke="#184E77" stroke-width="1.6"/>' +
-      '<line x1="' + (x0 + 89.78 * Sx).toFixed(1) + '" y1="56" x2="' + (x0 + 89.78 * Sx).toFixed(1) + '" y2="160" stroke="#184E77" stroke-width="1" stroke-dasharray="3 2"/>' +
-      '<text x="' + (x0 + 89.78 * Sx).toFixed(1) + '" y="106" text-anchor="middle" font-size="8.4" font-weight="800" fill="#184E77">' + L("SOUTH WINDOW", "VENTANA SUR", "ЮЖНОЕ ОКНО") + "</text>" +
-      '<text x="' + (x0 + 89.78 * Sx).toFixed(1) + '" y="118" text-anchor="middle" font-size="7.2" fill="#485563">' + L('Center 89-3/4"', 'Eje 89-3/4"', 'Ось 89-3/4"') + "</text>" +
-      '<rect x="' + x0 + '" y="160" width="' + (36 * Sx).toFixed(1) + '" height="56" fill="#EEF4F0" stroke="#2D4A3E" stroke-width="1.4"/>' +
-      '<text x="' + (x0 + 18 * Sx).toFixed(1) + '" y="191" text-anchor="middle" font-size="8.4" font-weight="800" fill="#131A22">' + L('SE 36"', 'SE 36"', 'ЮВ 36"') + '</text>' +
-      '<rect x="' + (x0 + 36 * Sx).toFixed(1) + '" y="160" width="' + (m.trashW * Sx).toFixed(1) + '" height="56" fill="#EEF4F0" stroke="#2D4A3E" stroke-width="1.4"/>' +
-      '<text x="' + (x0 + (36 + m.trashW / 2) * Sx).toFixed(1) + '" y="191" text-anchor="middle" font-size="7.6" font-weight="800" fill="#131A22">' + m.trashW + '"</text>' +
-      '<rect x="' + (x0 + m.dwStart * Sx).toFixed(1) + '" y="160" width="' + (24 * Sx).toFixed(1) + '" height="56" fill="#E6F0F8" stroke="#184E77" stroke-width="1.4"/>' +
-      '<text x="' + (x0 + (m.dwStart + 12) * Sx).toFixed(1) + '" y="191" text-anchor="middle" font-size="8.2" font-weight="800" fill="#184E77">' + L('DW 24"', 'LV 24"', 'ПММ 24"') + '</text>' +
-      '<rect x="' + (x0 + m.sinkStart * Sx).toFixed(1) + '" y="160" width="' + (30 * Sx).toFixed(1) + '" height="56" fill="#FDF2E4" stroke="#A15206" stroke-width="1.6"/>' +
-      '<text x="' + (x0 + (m.sinkStart + 15) * Sx).toFixed(1) + '" y="191" text-anchor="middle" font-size="8.4" font-weight="800" fill="#A15206">' + L('SINK 30"', 'TARJA 30"', 'МОЙКА 30"') + "</text>" +
-      '<rect x="' + (x0 + m.endStart * Sx).toFixed(1) + '" y="160" width="' + (m.endW * Sx).toFixed(1) + '" height="56" fill="' + (m.casingPass114 ? "#E5F4EC" : "#FEECEB") + '" stroke="' + (m.casingPass114 ? "#1B6B46" : "#B42318") + '" stroke-width="1.6"/>' +
-      '<text x="' + (x0 + (m.endStart + m.endW / 2) * Sx).toFixed(1) + '" y="191" text-anchor="middle" font-size="7.8" font-weight="800" fill="' + (m.casingPass114 ? "#1B6B46" : "#B42318") + '">' + m.endW + '"</text>' +
-      '<line x1="' + (x0 + 114 * Sx).toFixed(1) + '" y1="54" x2="' + (x0 + 114 * Sx).toFixed(1) + '" y2="224" stroke="#B42318" stroke-width="1.8" stroke-dasharray="4 3"/>' +
-      '<text x="' + (x0 + 114 * Sx + 4).toFixed(1) + '" y="70" font-size="7.6" font-weight="800" fill="#B42318">114"</text>' +
-      '<text x="' + (x0 + 114 * Sx + 4).toFixed(1) + '" y="80" font-size="7" fill="#B42318">' + L("Door", "Puerta", "Дверь") + "</text>" +
-      '<text x="' + x0 + '" y="234" font-size="8" font-weight="800" fill="#184E77">' + L('SE 0"', 'SE 0"', 'ЮВ 0"') + '</text>' +
-      '<text x="' + (x0 + m.sinkStart * Sx).toFixed(1) + '" y="234" text-anchor="middle" font-size="7.6" fill="#A15206">' + m.sinkStart + '"</text>' +
-      '<text x="' + (x0 + m.sinkEnd * Sx).toFixed(1) + '" y="234" text-anchor="middle" font-size="7.6" fill="#A15206">' + m.sinkEnd + '"</text>' +
+        L('SOUTH WALL (147" · 1:1) · ← EAST SE 0" | WEST 147" REAR DOOR →', 'MURO SUR (147" · 1:1) · ← ESTE SE 0" | OESTE 147" PUERTA →', 'ЮЖНАЯ СТЕНА (147" · 1:1) · ← ВОСТОК ЮВ 0" | ЗАПАД 147" ДВЕРЬ →') + "</text>" +
+      '<text x="230" y="31" text-anchor="middle" font-size="8.0" font-weight="700" fill="#485563">' + esc(offNote) + ' · ' + L("Countertop at ", "Cubierta a ", "Столешница на ") + fmtIn(ctrH) + "</text>" +
+      '<line x1="36" y1="' + oy + '" x2="424" y2="' + oy + '" stroke="#131A22" stroke-width="1.8"/>' +
+      '<line x1="36" y1="' + floorY + '" x2="424" y2="' + floorY + '" stroke="#131A22" stroke-width="2.2"/>' +
+      '<rect x="' + oxS + '" y="' + oy + '" width="' + (wS * S).toFixed(1) + '" height="' + (ceilH * S).toFixed(1) + '" fill="#FAFBFD" stroke="#8C9BAB" stroke-width="1.5"/>' +
+      '<rect x="' + sxE(26) + '" y="' + wy(80) + '" width="' + (33 * S).toFixed(1) + '" height="' + (37 * S).toFixed(1) + '" fill="#FDF2E4" stroke="#A15206" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+      '<text x="' + sxE(42.5) + '" y="' + wy(64) + '" text-anchor="middle" font-size="6.9" font-weight="800" fill="#A15206">' + L("SEAL RECESS", "TAPAR NICHO", "ЗАШИТЬ НИШУ") + "</text>" +
+      '<rect x="' + sxE(72.87) + '" y="' + wy(104) + '" width="' + (33.81 * S).toFixed(1) + '" height="' + (58 * S).toFixed(1) + '" fill="#E6F0F8" stroke="#184E77" stroke-width="1.6"/>' +
+      '<text x="' + sxE(89.78) + '" y="' + wy(76) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#184E77">' + L("WINDOW", "VENTANA", "ОКНО") + "</text>" +
+      '<text x="' + sxE(89.78) + '" y="' + wy(66) + '" text-anchor="middle" font-size="6.7" fill="#485563">CL 89-3/4"</text>' +
+      '<rect x="' + sxE(116.38) + '" y="' + wy(78.63) + '" width="' + (25.88 * S).toFixed(1) + '" height="' + (78.63 * S).toFixed(1) + '" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>' +
+      '<text x="' + sxE(129.3) + '" y="' + wy(44) + '" text-anchor="middle" font-size="7.1" font-weight="700" fill="#334155">' + L("Door", "Puerta", "Дверь") + "</text>" +
+      '<rect x="' + sxE(0) + '" y="' + wy(36) + '" width="' + (36 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#EEF4F0" stroke="#2D4A3E" stroke-width="1.4"/>' +
+      '<text x="' + sxE(18) + '" y="' + wy(17) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="#131A22">' + L('SE 36"', 'SE 36"', 'ЮВ 36"') + '</text>' +
+      '<rect x="' + sxE(36) + '" y="' + wy(36) + '" width="' + (m.trashW * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#EEF4F0" stroke="#2D4A3E" stroke-width="1.4"/>' +
+      '<text x="' + sxE(36 + m.trashW / 2) + '" y="' + wy(17) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#131A22">' + m.trashW + '"</text>' +
+      '<rect x="' + sxE(m.dwStart) + '" y="' + wy(36) + '" width="' + (24 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#E6F0F8" stroke="#184E77" stroke-width="1.4"/>' +
+      '<text x="' + sxE(m.dwStart + 12) + '" y="' + wy(17) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#184E77">' + L('DW 24"', 'LV 24"', 'ПММ 24"') + '</text>' +
+      '<rect x="' + sxE(m.sinkStart) + '" y="' + wy(36) + '" width="' + (30 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#FDF2E4" stroke="#A15206" stroke-width="1.6"/>' +
+      '<text x="' + sxE(m.sinkStart + 15) + '" y="' + wy(17) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="#A15206">' + L('SINK 30"', 'TARJA 30"', 'МОЙКА 30"') + "</text>" +
+      '<rect x="' + sxE(m.endStart) + '" y="' + wy(36) + '" width="' + (m.endW * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="' + (m.casingPass114 ? "#E5F4EC" : "#FEECEB") + '" stroke="' + (m.casingPass114 ? "#1B6B46" : "#B42318") + '" stroke-width="1.6"/>' +
+      '<line x1="' + sxE(114) + '" y1="' + wy(92) + '" x2="' + sxE(114) + '" y2="' + floorY + '" stroke="#B42318" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+      '<text x="' + sxE(0) + '" y="291" text-anchor="start" font-size="8.0" font-weight="800" fill="#184E77">← ' + L('SE 0"', 'SE 0"', 'ЮВ 0"') + '</text>' +
+      '<text x="' + sxE(m.sinkStart + 15) + '" y="291" text-anchor="middle" font-size="7.4" fill="#A15206">' + m.sinkStart + '"–' + m.sinkEnd + '"</text>' +
+      '<text x="' + (sxE(114) + 4).toFixed(1) + '" y="291" text-anchor="start" font-size="7.6" font-weight="800" fill="#B42318">114" ' + L("Stop →", "Tope →", "Стоп →") + "</text>" +
     "</svg>";
   }
 
@@ -697,11 +718,11 @@
           ? '<div class="u4h-info-box">' +
               '<div class="u4h-info-title">' + L("North Wall (115-1/2\") — Adjacent Landing & Entry", "Muro Norte (115-1/2\") — Colindancia y Paso", "Северная стена (115-1/2\") — Смежная площадка и вход") + "</div>" +
               '<ul class="u4h-info-list">' +
-                "<li><strong>" + L("Open Hallway entry:", "Paso abierto al Pasillo:", "Открытый проход в коридор:") + "</strong> " +
+                "<li><strong>" + L("Solid North partition (zero cabinets):", "Muro Norte sólido (sin gabinetes):", "Сплошная северная перегородка (без шкафов):") + "</strong> " +
                   L(
-                    "Clear wall with zero cabinets to keep unobstructed circulation between range, fridge, and main hallway.",
-                    "Muro libre sin gabinetes para mantener paso amplio entre estufa, refrigerador y pasillo principal.",
-                    "Свободная стена без шкафов для удобного прохода между плитой, холодильником и главным коридором."
+                    "SW-ENTRY 3-gang light switch sits 6\" West of NE corner (48\" high); the 29-1/2\" Hallway opening is around the corner on the East wall.",
+                    "El apagador triple SW-ENTRY queda a 6\" al Oeste de la esquina NE (48\" alto); el paso de 29-1/2\" al pasillo está en el Muro Este.",
+                    "Тройной выключатель SW-ENTRY расположен в 6\" к западу от СВ угла (высота 48\"); проём 29-1/2\" в коридор находится на восточной стене."
                   ) + "</li>" +
                 "<li><strong>" + L("Behind North wall:", "Atrás del muro:", "За северной стеной:") + "</strong> " +
                   L(
@@ -714,13 +735,13 @@
           : '<div class="u4h-info-box">' +
               '<div class="u4h-info-title">' + L("Critical East Wall Rules", "Reglas críticas del Muro Este", "Критические правила восточной стены") + "</div>" +
               '<ul class="u4h-info-list">' +
-                "<li><strong>" + L("Dining Subpanel (SE corner):", "Subpanel Comedor (esquina SE):", "Щит столовой (юго-восточный угол):") + "</strong> " +
+                "<li><strong>" + L("Dining Subpanel & Riser (13\"–27-1/2\" N):", "Subtablero y Subida (13\"–27-1/2\" N):", "Щит и стояк (13\"–27-1/2\" С):") + "</strong> " +
                   L(
-                    "Sits behind the wall 6\"–38\" from SE. Never drive cabinet screws between 53\" and 77\" above finished floor.",
-                    "Está atrás del muro entre 6\" y 38\" desde SE. Prohibido meter tornillos de gabinete entre 53\" y 77\" sobre piso terminado.",
-                    "Расположен с обратной стороны стены на 6\"–38\" от угла ЮВ. Категорически запрещено крутить саморезы на высоте 53\"–77\" от чистового пола."
+                    "Armor 77\"–121-1/2\" riser in 1/16\" steel plates and drive zero screws between 53\" and 121-1/2\" high.",
+                    "Protege la subida 77\"–121-1/2\" con placas de acero 1/16\" y mete cero tornillos entre 53\" y 121-1/2\".",
+                    "Закройте стояк 77\"–121-1/2\" стальными пластинами 1/16\"; без саморезов на высоте 53\"–121-1/2\"."
                   ) + "</li>" +
-                "<li><strong>" + L("Haier Fridge (60\"–88\"):", "Refrigerador Haier (60\"–88\"):", "Холодильник Haier (54\"–82\" расчёт / ниша 28\"):") + "</strong> " +
+                "<li><strong>" + L("Haier Fridge (54\"–82\" N):", "Refrigerador Haier (54\"–82\" N):", "Холодильник Haier (54\"–82\" ниша 28\"):") + "</strong> " +
                   L(
                     "Measures 27-9/16\" W × 26-9/16\" D (+2\" rear gap). Freestanding — NOTHING above fridge (owner locked).",
                     "Mide 27-9/16\" de ancho × 26-9/16\" fondo (+2\" atrás). Nada de gabinetes arriba (decisión fija de Tisa).",

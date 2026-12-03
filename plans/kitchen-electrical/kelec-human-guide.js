@@ -819,13 +819,23 @@
       '<text x="' + (kx(147) - 22).toFixed(1) + '" y="' + ky(204.6).toFixed(1) + '" text-anchor="end" font-size="7.4" font-weight="700" fill="#991b1b">' + esc(t('Subpanel + Riser (13"–27.5" N)', 'Subtablero + Subida (13"–27.5" N)', 'Щит + стояк (13"–27.5" С)')) + '</text>' +
       '<rect x="' + kx(75).toFixed(1) + '" y="' + ky(210).toFixed(1) + '" width="' + (24 * S).toFixed(1) + '" height="' + (24 * S).toFixed(1) + '" fill="#fef3c7" stroke="#d97706" stroke-width="' + (f === "DWZONE" ? 3.4 : 2) + '" stroke-dasharray="6 3"/>' +
       '<text x="' + kx(87).toFixed(1) + '" y="' + ky(221).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#92400e">' + esc(t('48"–72" W: DW (0 BOXES)', '48"–72" O: LAVAVAJ. (0 CAJAS)', '48"–72": ПММ (0 КОРОБОК)')) + '</text>' +
+      /* 1x2 Wood Furring Attic Guard Strips along Kitchen Attic Trunk */
+      '<rect x="' + kx(60).toFixed(1) + '" y="' + (ky(141) - 11).toFixed(1) + '" width="' + (82 * S).toFixed(1) + '" height="4" fill="#fed7aa" stroke="#c2410c" stroke-width="0.9"/>' +
+      '<rect x="' + kx(60).toFixed(1) + '" y="' + (ky(141) + 7).toFixed(1) + '" width="' + (82 * S).toFixed(1) + '" height="4" fill="#fed7aa" stroke="#c2410c" stroke-width="0.9"/>' +
       routesSvg +
-      '<rect x="' + (kx(60) - 66).toFixed(1) + '" y="' + (ky(145) - 10).toFixed(1) + '" width="132" height="19" rx="4" fill="#eef2ff" stroke="#4338ca" stroke-width="1.8"/>' +
-      '<text x="' + kx(60).toFixed(1) + '" y="' + (ky(145) + 3).toFixed(1) + '" text-anchor="middle" font-size="7.5" font-weight="800" fill="#312e81">JB-KIT-WEST (#3, #7, #8)</text>' +
-      '<rect x="' + (kx(78) - 70).toFixed(1) + '" y="' + (ky(191) - 10).toFixed(1) + '" width="140" height="19" rx="4" fill="#eef2ff" stroke="#4338ca" stroke-width="1.8"/>' +
-      '<text x="' + kx(78).toFixed(1) + '" y="' + (ky(191) + 3).toFixed(1) + '" text-anchor="middle" font-size="7.5" font-weight="800" fill="#312e81">JB-KIT-SOUTH (#2, #5, #6)</text>' +
-      '<rect x="' + (kx(115) - 60).toFixed(1) + '" y="' + (ky(135) - 10).toFixed(1) + '" width="120" height="19" rx="4" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>' +
-      '<text x="' + kx(115).toFixed(1) + '" y="' + (ky(135) + 3).toFixed(1) + '" text-anchor="middle" font-size="7.5" font-weight="800" fill="#115e59">JB-KIT-LIGHT (#9 Lights)</text>' +
+      /* Mounted 4-11/16" Square Metal Attic J-Boxes Connected Directly to Wire Junctions */
+      '<rect x="' + (kx(76) - 9).toFixed(1) + '" y="' + (ky(141) - 9).toFixed(1) + '" width="18" height="18" rx="2" fill="#fef08a" stroke="#b45309" stroke-width="2.2"/>' +
+      '<rect x="' + (kx(56) - 66).toFixed(1) + '" y="' + (ky(127) - 9.5).toFixed(1) + '" width="132" height="18" rx="4" fill="#eef2ff" stroke="#4338ca" stroke-width="1.8"/>' +
+      '<text x="' + kx(56).toFixed(1) + '" y="' + (ky(127) + 3).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#312e81">JB-KIT-WEST (#3, #7, #8)</text>' +
+      '<line x1="' + kx(56).toFixed(1) + '" y1="' + (ky(127) + 8.5).toFixed(1) + '" x2="' + kx(76).toFixed(1) + '" y2="' + (ky(141) - 9).toFixed(1) + '" stroke="#4338ca" stroke-width="1.4" stroke-dasharray="3 2"/>' +
+      '<rect x="' + (kx(95) - 9).toFixed(1) + '" y="' + (ky(218) - 9).toFixed(1) + '" width="18" height="18" rx="2" fill="#fef08a" stroke="#b45309" stroke-width="2.2"/>' +
+      '<line x1="' + kx(95).toFixed(1) + '" y1="' + (ky(218) - 9).toFixed(1) + '" x2="' + kx(95).toFixed(1) + '" y2="' + (ky(196) + 9).toFixed(1) + '" stroke="#4338ca" stroke-width="1.5" stroke-dasharray="3 2"/>' +
+      '<rect x="' + (kx(95) - 70).toFixed(1) + '" y="' + (ky(196) - 9.5).toFixed(1) + '" width="140" height="18" rx="4" fill="#eef2ff" stroke="#4338ca" stroke-width="1.8"/>' +
+      '<text x="' + kx(95).toFixed(1) + '" y="' + (ky(196) + 3).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#312e81">JB-KIT-SOUTH (#2, #5, #6)</text>' +
+      '<rect x="' + (kx(115) - 9).toFixed(1) + '" y="' + (ky(135) - 9).toFixed(1) + '" width="18" height="18" rx="2" fill="#fef08a" stroke="#0f766e" stroke-width="2.2"/>' +
+      '<line x1="' + kx(96).toFixed(1) + '" y1="' + (ky(121) + 8.5).toFixed(1) + '" x2="' + kx(115).toFixed(1) + '" y2="' + (ky(135) - 9).toFixed(1) + '" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="3 2"/>' +
+      '<rect x="' + (kx(96) - 60).toFixed(1) + '" y="' + (ky(121) - 9.5).toFixed(1) + '" width="120" height="18" rx="4" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.8"/>' +
+      '<text x="' + kx(96).toFixed(1) + '" y="' + (ky(121) + 3).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#115e59">JB-KIT-LIGHT (#9 Lights)</text>' +
       pinsSvg +
       '<circle cx="' + kx(147).toFixed(1) + '" cy="' + ky(234).toFixed(1) + '" r="6" fill="#dc2626"/>' +
       '<text x="' + kx(147).toFixed(1) + '" y="' + (ky(234) + 15).toFixed(1) + '" text-anchor="end" font-size="8.6" font-weight="800" fill="#b91c1c">' + esc(t('SE Corner — Hook Tape 0"', 'Esquina SE — Cinta 0"', 'Угол ЮВ — Рулетка 0"')) + '</text>' +
@@ -929,9 +939,9 @@
       '<text x="' + ex(111.25).toFixed(1) + '" y="' + uy(42).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#166534">' + esc(t('NE Hall 29-1/2"', 'Vano NE 29-1/2"', 'СВ проём 29-1/2"')) + '</text>' +
       '<rect x="' + ex(82).toFixed(1) + '" y="' + uy(70).toFixed(1) + '" width="' + (28 * S).toFixed(1) + '" height="' + (70 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>' +
       '<text x="' + ex(68).toFixed(1) + '" y="' + uy(56).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="700" fill="#075985">' + esc(t('28" Haier Fridge', 'Refri Haier 28"', 'Холодильник 28"')) + '</text>' +
-      '<rect x="' + ex(66).toFixed(1) + '" y="' + uy(95.5).toFixed(1) + '" width="' + (30 * S).toFixed(1) + '" height="' + (40.5 * S).toFixed(1) + '" fill="#f8fafc" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>' +
-      '<rect x="' + ex(66).toFixed(1) + '" y="' + uy(86).toFixed(1) + '" width="' + (30 * S).toFixed(1) + '" height="' + (6 * S).toFixed(1) + '" fill="#fde68a" opacity="0.75"/>' +
-      '<text x="' + ex(51).toFixed(1) + '" y="' + uy(81.5).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#334155">' + esc(t('E-U2 80"–86" Rail', 'Riel E-U2 80"–86"', 'Рейка E-U2 80"–86"')) + '</text>' +
+      '<rect x="' + ex(54).toFixed(1) + '" y="' + uy(95.5).toFixed(1) + '" width="' + (30 * S).toFixed(1) + '" height="' + (40.5 * S).toFixed(1) + '" fill="#f8fafc" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+      '<rect x="' + ex(54).toFixed(1) + '" y="' + uy(86).toFixed(1) + '" width="' + (30 * S).toFixed(1) + '" height="' + (6 * S).toFixed(1) + '" fill="#fde68a" opacity="0.75"/>' +
+      '<text x="' + ex(39).toFixed(1) + '" y="' + uy(81.5).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#334155">' + esc(t('E-U2 24"–54"N (80"–86" Rail)', 'E-U2 24"–54"N (Riel 80"–86")', 'E-U2 24"–54" (рейка 80"–86")')) + '</text>' +
       '<rect x="' + ex(54).toFixed(1) + '" y="' + uy(36).toFixed(1) + '" width="' + (18 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>' +
       '<rect x="' + ex(36).toFixed(1) + '" y="' + uy(36).toFixed(1) + '" width="' + (36 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>' +
       /* CRITICAL 53"–121.5" AFF SUBPANEL TUB + 15-CABLE RISER STEEL-PLATE PROTECTION ZONE */

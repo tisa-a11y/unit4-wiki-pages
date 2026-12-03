@@ -89,31 +89,35 @@
 
   /* ── 5 SINGLE-SECTION 1:1 PROGRAMMATIC SVGS (scaleX === scaleY) ── */
   function buildStep1PrepSvg() {
-    var S = 4.0, ox = 84, oy = 40, W = 72.125, H = 82.125;
-    var svgW = Math.round(ox * 2 + W * S + 16), svgH = Math.round(oy + (H + 32) * S + 28);
+    var S = 4.0, ox = 84, oy = 42, W = 72.125, H = 82.125;
+    var svgW = Math.round(ox * 2 + W * S + 24), svgH = Math.round(oy + (H + 32) * S + 30);
     function bx(x) { return ox + x * S; }
     function by(y) { return oy + y * S; }
     var doorHingeX = 7.5, doorLatchX = 35.5, bswX = 55.8125;
     var swingArc = "M " + bx(doorLatchX).toFixed(1) + " " + by(H).toFixed(1) + " A " + (28 * S).toFixed(1) + " " + (28 * S).toFixed(1) + " 0 0 1 " + bx(doorHingeX).toFixed(1) + " " + by(H + 28).toFixed(1);
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Bathroom Door, J-01 Furring, Casing and Blocking Plan">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">STEP 1 · DOOR, J-01 WC FURRING, 1×6 CASING &amp; BLOCKING (1:1)</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="24" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0f172a">STEP 1 · DOOR, J-01 WC FURRING, 1×6 CASING &amp; BLOCKING (1:1)</text>' +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>' +
-      '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (32 * S).toFixed(1) + '" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>' +
-      '<rect x="' + (ox - 6) + '" y="' + by(4).toFixed(1) + '" width="12" height="' + (26 * S).toFixed(1) + '" fill="#fde68a" stroke="#b45309" stroke-width="2"/>' +
-      '<text x="' + bx(24).toFixed(1) + '" y="' + by(18).toFixed(1) + '" font-size="8.8" font-weight="800" fill="#92400e">Frosted Window + Solid 1×6 Pine Casing (43" Sill)</text>' +
+      '<rect x="' + ox + '" y="' + oy + '" width="' + (66 * S).toFixed(1) + '" height="' + (32 * S).toFixed(1) + '" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>' +
+      '<rect x="' + bx(66).toFixed(1) + '" y="' + oy + '" width="' + (6.125 * S).toFixed(1) + '" height="' + (32 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 2"/>' +
+      '<text x="' + bx(33).toFixed(1) + '" y="' + by(10).toFixed(1) + '" text-anchor="middle" font-size="8.4" font-weight="800" fill="#475569">Kohler 66"×32" Tub + East Valve Pocket</text>' +
+      '<rect x="' + (ox - 6) + '" y="' + by(6).toFixed(1) + '" width="12" height="' + (24 * S).toFixed(1) + '" fill="#fde68a" stroke="#b45309" stroke-width="2"/>' +
+      '<text x="' + bx(34).toFixed(1) + '" y="' + by(22).toFixed(1) + '" text-anchor="middle" font-size="8.4" font-weight="800" fill="#92400e">Frosted Window + Solid 1×6 Pine Casing (43" Sill)</text>' +
       '<rect x="' + (ox - 5) + '" y="' + by(42).toFixed(1) + '" width="10" height="' + (28 * S).toFixed(1) + '" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>' +
-      '<text x="' + bx(6).toFixed(1) + '" y="' + by(55).toFixed(1) + '" font-size="8.6" font-weight="800" fill="#166534">2×6 Blocking: 16"×24" B19 + Pedestal</text>' +
+      '<text x="' + bx(6).toFixed(1) + '" y="' + by(48).toFixed(1) + '" font-size="8.2" font-weight="800" fill="#166534">2×6 Blocking: B19 (15.75"×23.62") + Sink</text>' +
       '<rect x="' + (bx(W) - 1.625 * S).toFixed(1) + '" y="' + by(35).toFixed(1) + '" width="' + (1.625 * S).toFixed(1) + '" height="' + (47.125 * S).toFixed(1) + '" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>' +
-      badgeSvg(bx(47), by(57), "J-01 EAST FURRING 1-5/8\": 12\" -> 10-3/8\" ROUGH / 10\" FINISHED", "#dc2626", "#ffffff") +
+      badgeSvg(bx(39), by(59), "J-01 EAST FURRING 1-5/8\": 12\" -> 10\" FINISHED WC", "#dc2626", "#ffffff") +
       '<line x1="' + bx(doorHingeX).toFixed(1) + '" y1="' + by(H).toFixed(1) + '" x2="' + bx(doorLatchX).toFixed(1) + '" y2="' + by(H).toFixed(1) + '" stroke="#ffffff" stroke-width="5"/>' +
+      '<rect x="' + bx(doorHingeX - 5.25).toFixed(1) + '" y="' + (by(H) - 3).toFixed(1) + '" width="' + (5.25 * S).toFixed(1) + '" height="6" fill="#fde68a" stroke="#b45309" stroke-width="1"/>' +
+      '<rect x="' + bx(doorLatchX).toFixed(1) + '" y="' + (by(H) - 3).toFixed(1) + '" width="' + (5.25 * S).toFixed(1) + '" height="6" fill="#fde68a" stroke="#b45309" stroke-width="1"/>' +
       '<line x1="' + bx(doorHingeX).toFixed(1) + '" y1="' + by(H).toFixed(1) + '" x2="' + bx(doorHingeX).toFixed(1) + '" y2="' + by(H + 28).toFixed(1) + '" stroke="#15803d" stroke-width="3"/>' +
       '<path d="' + swingArc + '" fill="none" stroke="#15803d" stroke-width="1.6" stroke-dasharray="5 3"/>' +
       '<circle cx="' + bx(doorLatchX - 2).toFixed(1) + '" cy="' + by(H + 2).toFixed(1) + '" r="3.5" fill="#b45309"/>' +
       '<rect x="' + (bx(bswX) - 11).toFixed(1) + '" y="' + (by(H) - 10).toFixed(1) + '" width="22" height="10" rx="2" fill="#0f766e"/>' +
-      '<text x="' + bx(bswX).toFixed(1) + '" y="' + (by(H) - 14).toFixed(1) + '" text-anchor="middle" font-size="8" font-weight="800" fill="#0f766e">BSW 2-Gang (16-5/16" W of SE)</text>' +
+      '<text x="' + bx(bswX).toFixed(1) + '" y="' + (by(H) + 14).toFixed(1) + '" text-anchor="middle" font-size="8" font-weight="800" fill="#0f766e">BSW 2-Gang (16-5/16" W of SE)</text>' +
       badgeSvg(bx(36), by(73), "28\" OUTWARD DOOR · WEST HINGES / EAST KNOB BESIDE BSW", "#15803d", "#ffffff") +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="' + (svgH - 8) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#475569">Return oversized 20"×32" mirror oversized mirror · Hang 1/2" Mold-Guard only after photo check</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="' + (svgH - 8) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="#475569">Hang 1/2" Mold-Guard Drywall Only After Framing, Blocking &amp; Rough-In Photos Pass</text>' +
     '</svg></div>';
   }
 
@@ -129,11 +133,13 @@
       '<rect x="' + ox + '" y="' + sy(42.25).toFixed(1) + '" width="' + (24 * S).toFixed(1) + '" height="' + (5.75 * S).toFixed(1) + '" fill="#cbd5e1" stroke="#334155" stroke-width="1.4"/>' +
       '<text x="' + (ox + 26 * S).toFixed(1) + '" y="' + (sy(39.4) + 4).toFixed(1) + '" font-size="9" font-weight="700" fill="#334155">36-1/2"–42-1/4" Top Rail: 1×6 + Cove (#8167)</text>' +
       '<rect x="' + ox + '" y="' + sy(36.5).toFixed(1) + '" width="' + (2.5 * S).toFixed(1) + '" height="' + (29.25 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>' +
+      '<rect x="' + (ox + 3.875 * S).toFixed(1) + '" y="' + sy(35.125).toFixed(1) + '" width="' + (5.5 * S).toFixed(1) + '" height="' + (26.5 * S).toFixed(1) + '" fill="none" stroke="#0f766e" stroke-width="1.2"/>' +
       '<rect x="' + (ox + 10.75 * S).toFixed(1) + '" y="' + sy(36.5).toFixed(1) + '" width="' + (2.5 * S).toFixed(1) + '" height="' + (29.25 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>' +
+      '<rect x="' + (ox + 14.625 * S).toFixed(1) + '" y="' + sy(35.125).toFixed(1) + '" width="' + (5.5 * S).toFixed(1) + '" height="' + (26.5 * S).toFixed(1) + '" fill="none" stroke="#0f766e" stroke-width="1.2"/>' +
       '<rect x="' + (ox + 21.5 * S).toFixed(1) + '" y="' + sy(36.5).toFixed(1) + '" width="' + (2.5 * S).toFixed(1) + '" height="' + (29.25 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>' +
-      '<text x="' + (ox + 26 * S).toFixed(1) + '" y="' + sy(25).toFixed(1) + '" font-size="9.1" font-weight="800" fill="#0f172a">Stiles: 1×3 × 29-1/4" (11 Total: 4 W + 4 E + 3 S)</text>' +
-      '<text x="' + (ox + 26 * S).toFixed(1) + '" y="' + sy(19.5).toFixed(1) + '" font-size="8.6" font-weight="700" fill="#0369a1">3 × 29-1/4" = 87-3/4" &lt;= 96" Stick · Blue-Tape Check First!</text>' +
-      '<text x="' + (ox + 26 * S).toFixed(1) + '" y="' + sy(14).toFixed(1) + '" font-size="8.7" font-weight="800" fill="#b91c1c">2 Coats Oil/Shellac Primer on ALL Cut Ends</text>' +
+      '<text x="' + (ox + 26 * S).toFixed(1) + '" y="' + sy(25.5).toFixed(1) + '" font-size="9.0" font-weight="800" fill="#0f172a">Stiles: 1×3 × 29-1/4" (11 Total) + Inner Bead Frames</text>' +
+      '<text x="' + (ox + 26 * S).toFixed(1) + '" y="' + sy(19.8).toFixed(1) + '" font-size="8.6" font-weight="700" fill="#0369a1">3 × 29-1/4" = 87-3/4" &lt;= 96" Stick · Blue-Tape Check First!</text>' +
+      '<text x="' + (ox + 26 * S).toFixed(1) + '" y="' + sy(14.2).toFixed(1) + '" font-size="8.7" font-weight="800" fill="#b91c1c">2 Coats Oil/Shellac Primer on ALL Cut Ends</text>' +
       '<rect x="' + ox + '" y="' + sy(7.25).toFixed(1) + '" width="' + (24 * S).toFixed(1) + '" height="' + (7.125 * S).toFixed(1) + '" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>' +
       '<text x="' + (ox + 26 * S).toFixed(1) + '" y="' + sy(4).toFixed(1) + '" font-size="9" font-weight="700" fill="#334155">1/8"–7-1/4" Base: 1×8 (7-1/8" Net) on 1/8" Shims</text>' +
       '<line x1="' + (ox - 8) + '" y1="' + sy(0).toFixed(1) + '" x2="' + (ox + 24 * S + 8).toFixed(1) + '" y2="' + sy(0).toFixed(1) + '" stroke="#0f172a" stroke-width="2.5"/>' +
@@ -141,100 +147,124 @@
   }
 
   function buildSingleWainscotWallSvg(title, spanIn, bays, edgeLeft, edgeRight, ticksLabel, extraSvg) {
-    var S = 5.4, ox = 72, oy = 44, H = 48.0;
-    var svgW = Math.round(ox * 2 + spanIn * S + 40), svgH = Math.round(oy + H * S + 46);
+    var S = 4.6, ox = 72, oy = 42, H = 78.0;
+    var svgW = Math.round(ox * 2 + spanIn * S + 48), svgH = Math.round(oy + H * S + 44);
     function wx(x) { return ox + x * S; }
     function wy(aff) { return oy + (H - aff) * S; }
-    var stileW = 2.5;
+    var stileW = 2.5, reveal = 1.0625;
     var clearBay = (spanIn - (bays + 1) * stileW) / bays;
-    var stilesSvg = "";
+    var stilesSvg = "", beadsSvg = "";
     for (var i = 0; i <= bays; i++) {
-      var sx0 = i * ( stileW + clearBay );
+      var sx0 = i * (stileW + clearBay);
       stilesSvg += '<rect x="' + wx(sx0).toFixed(1) + '" y="' + wy(36.5).toFixed(1) + '" width="' + (stileW * S).toFixed(1) + '" height="' + (29.25 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>' +
-        '<text x="' + wx(sx0 + stileW / 2).toFixed(1) + '" y="' + (wy(43) - 6).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f766e">' + sx0.toFixed(1) + '"</text>';
+        '<text x="' + wx(sx0 + stileW / 2).toFixed(1) + '" y="' + (wy(43) - 5).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#0f766e">' + sx0.toFixed(1) + '"</text>';
+      if (i < bays) {
+        var bx0 = sx0 + stileW + reveal;
+        var bw = Math.max(4, clearBay - 2 * reveal);
+        beadsSvg += '<rect x="' + wx(bx0).toFixed(1) + '" y="' + wy(35.4375).toFixed(1) + '" width="' + (bw * S).toFixed(1) + '" height="' + (27.125 * S).toFixed(1) + '" fill="none" stroke="#0f766e" stroke-width="1.3"/>';
+      }
     }
 
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="' + esc(title) + '">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">' + esc(title) + '</text>' +
-      '<rect x="' + ox + '" y="' + wy(43).toFixed(1) + '" width="' + (spanIn * S).toFixed(1) + '" height="' + (42.875 * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">' + esc(title) + '</text>' +
+      '<rect x="' + ox + '" y="' + oy + '" width="' + (spanIn * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
+      '<rect x="' + ox + '" y="' + wy(43).toFixed(1) + '" width="' + (spanIn * S).toFixed(1) + '" height="' + (42.875 * S).toFixed(1) + '" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>' +
       '<rect x="' + ox + '" y="' + wy(43).toFixed(1) + '" width="' + (spanIn * S).toFixed(1) + '" height="' + (0.75 * S).toFixed(1) + '" fill="#0f766e"/>' +
       '<rect x="' + ox + '" y="' + wy(42.25).toFixed(1) + '" width="' + (spanIn * S).toFixed(1) + '" height="' + (5.75 * S).toFixed(1) + '" fill="#cbd5e1" stroke="#334155" stroke-width="1.4"/>' +
       stilesSvg +
+      beadsSvg +
       '<rect x="' + ox + '" y="' + wy(7.25).toFixed(1) + '" width="' + (spanIn * S).toFixed(1) + '" height="' + (7.125 * S).toFixed(1) + '" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>' +
       (extraSvg ? extraSvg(wx, wy) : "") +
       badgeSvg(ox + spanIn * S / 2, wy(22), ticksLabel, "#0f172a", "#ffffff") +
       '<line x1="' + (ox - 10) + '" y1="' + wy(0).toFixed(1) + '" x2="' + (ox + spanIn * S + 10).toFixed(1) + '" y2="' + wy(0).toFixed(1) + '" stroke="#0f172a" stroke-width="2.6"/>' +
-      '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.5" font-weight="800" fill="#b91c1c">' + esc(edgeLeft) + '</text>' +
-      '<text x="' + (ox + spanIn * S).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.5" font-weight="800" fill="#334155">' + esc(edgeRight) + '</text>' +
+      '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.2" font-weight="800" fill="#b91c1c">' + esc(edgeLeft) + '</text>' +
+      '<text x="' + (ox + spanIn * S).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.2" font-weight="800" fill="#334155">' + esc(edgeRight) + '</text>' +
     '</svg></div>';
   }
 
   function buildStep3WestWainscotSvg() {
     return buildSingleWainscotWallSvg(
-      'WEST SINK WALL · 3 BAYS (45-1/2" SPAN · CL = 22-3/4") · ← S 0" | N 45-1/2" →',
+      'WEST SINK WALL · 3 BAYS (45-1/2" · 1:1) · ← S 0" Casing | CL 22-3/4" | N 45-1/2" →',
       45.5, 3,
-      '← SW Door Casing = Tape 0"',
-      '35" Tile Stop (45-1/2") →',
-      '3 Equal Bays (~11-13/16" Clear) · 1/8" Floor Shims',
+      '← SW 1×6 Door Casing = Tape 0"',
+      '45-1/2" Sill / 35" Wet Stop →',
+      '3 Equal Bays (~11-13/16" Clear · 9-11/16"×27-1/8" Beads)',
       function (wx, wy) {
-        return '<circle cx="' + wx(24.5).toFixed(1) + '" cy="' + wy(46.5).toFixed(1) + '" r="6" fill="#1d4ed8"/>' +
-          '<text x="' + wx(24.5).toFixed(1) + '" y="' + (wy(46.5) - 8).toFixed(1) + '" text-anchor="middle" font-size="8" font-weight="800" fill="#1e3a8a">V1 @ 48" AFF (Above 43" Cap)</text>';
+        return '<rect x="' + wx(14.88).toFixed(1) + '" y="' + wy(73.62).toFixed(1) + '" width="' + (15.75 * 4.6).toFixed(1) + '" height="' + (23.62 * 4.6).toFixed(1) + '" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 2"/>' +
+          '<text x="' + wx(22.75).toFixed(1) + '" y="' + wy(61.5).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#334155">B19 (15.75"×23.62")</text>' +
+          '<circle cx="' + wx(7.5).toFixed(1) + '" cy="' + wy(65).toFixed(1) + '" r="6.5" fill="#b45309"/>' +
+          '<text x="' + wx(7.5).toFixed(1) + '" y="' + (wy(65) + 16).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#7c2d12">Left 7-1/2"</text>' +
+          '<circle cx="' + wx(38.0).toFixed(1) + '" cy="' + wy(65).toFixed(1) + '" r="6.5" fill="#b45309"/>' +
+          '<text x="' + wx(38.0).toFixed(1) + '" y="' + (wy(65) + 16).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#7c2d12">Right 38"</text>' +
+          '<circle cx="' + wx(24.5).toFixed(1) + '" cy="' + wy(48).toFixed(1) + '" r="6.5" fill="#1d4ed8"/>' +
+          '<text x="' + (wx(24.5) + 10).toFixed(1) + '" y="' + (wy(48) + 3).toFixed(1) + '" font-size="7.8" font-weight="800" fill="#1e3a8a">V1 @ 48" AFF</text>';
       }
     );
   }
 
   function buildStep4EastWainscotSvg() {
     return buildSingleWainscotWallSvg(
-      'EAST TOILET WALL · 3 BAYS (47-1/8" SPAN ON J-01 FURRING) · ← N 35" | S 82-1/8" →',
+      'EAST TOILET WALL · 3 BAYS (47-1/8" · 1:1 ON J-01 FURRING) · ← N 35" | S 82-1/8" →',
       47.125, 3,
       '← 35" Tile Stop = Tape 0"',
       'SE Corner (47-1/8" Span) →',
-      '3 Equal Bays (~12-3/8" Clear) · T1 Centered in South Bay',
+      '3 Equal Bays (~12-3/8" Clear · 10-1/4"×27-1/8" Beads)',
       function (wx, wy) {
-        return '<rect x="' + (wx(38.4) - 6).toFixed(1) + '" y="' + (wy(13) - 9).toFixed(1) + '" width="12" height="18" rx="2" fill="#1d4ed8"/>' +
-          '<text x="' + wx(38.4).toFixed(1) + '" y="' + (wy(13) - 13).toFixed(1) + '" text-anchor="middle" font-size="8" font-weight="800" fill="#1e3a8a">T1 @ 13"</text>';
+        return '<rect x="' + wx(15.0625).toFixed(1) + '" y="' + wy(30).toFixed(1) + '" width="' + (17 * 4.6).toFixed(1) + '" height="' + (30 * 4.6).toFixed(1) + '" rx="4" fill="rgba(224,242,254,0.48)" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="4 2"/>' +
+          '<text x="' + wx(23.5625).toFixed(1) + '" y="' + wy(52).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#075985">10" WC Centered in Middle Bay (58-9/16" S)</text>' +
+          '<rect x="' + (wx(38.4375) - 6).toFixed(1) + '" y="' + (wy(13) - 9).toFixed(1) + '" width="12" height="18" rx="2" fill="#1d4ed8"/>' +
+          '<text x="' + wx(38.4375).toFixed(1) + '" y="' + (wy(13) - 13).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1e3a8a">T1 @ 13" AFF</text>';
       }
     );
   }
 
   function buildStep5SouthWainscotSvg() {
-    var S = 4.4, ox = 72, oy = 38, W = 72.125, H = 86.0;
+    var S = 4.4, ox = 72, oy = 40, W = 72.125, H = 86.0;
     var svgW = Math.round(ox * 2 + W * S + 16), svgH = Math.round(oy + H * S + 44);
     function wx(xFromSE) { return ox + xFromSE * S; }
     function wy(aff) { return oy + (H - aff) * S; }
-    var pierW = 32.625, stileW = 2.5, clearBay = (pierW - 3 * stileW) / 2;
-    var stilesSvg = "";
+    var pierW = 32.625, stileW = 2.5, reveal = 1.0625, clearBay = (pierW - 3 * stileW) / 2;
+    var stilesSvg = "", beadsSvg = "";
     for (var i = 0; i <= 2; i++) {
       var sx0 = i * (stileW + clearBay);
       stilesSvg += '<rect x="' + wx(sx0).toFixed(1) + '" y="' + wy(36.5).toFixed(1) + '" width="' + (stileW * S).toFixed(1) + '" height="' + (29.25 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>';
+      if (i < 2) {
+        var bx0 = sx0 + stileW + reveal;
+        var bw = clearBay - 2 * reveal;
+        beadsSvg += '<rect x="' + wx(bx0).toFixed(1) + '" y="' + wy(35.4375).toFixed(1) + '" width="' + (bw * S).toFixed(1) + '" height="' + (27.125 * S).toFixed(1) + '" fill="none" stroke="#0f766e" stroke-width="1.3"/>';
+      }
     }
-    var doorLeftX = 36.625, doorRightX = 64.625;
+    var doorLeftX = 37.875, doorRightX = 65.875;
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 5 South Door Wall 32-5/8 East Pier 2 Bays, BSW Switch and 28-Inch Outward Door">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">SOUTH DOOR WALL · EAST PIER (2 BAYS + BSW @ 48") &amp; 28" DOOR · ← E 0" | W →</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.4" font-weight="800" fill="#0f172a">SOUTH DOOR WALL · 32-5/8" EAST PIER (2 BAYS + BSW @ 48") &amp; 28" DOOR (1:1)</text>' +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
       '<rect x="' + ox + '" y="' + wy(43).toFixed(1) + '" width="' + (pierW * S).toFixed(1) + '" height="' + (0.75 * S).toFixed(1) + '" fill="#0f766e"/>' +
       '<rect x="' + ox + '" y="' + wy(42.25).toFixed(1) + '" width="' + (pierW * S).toFixed(1) + '" height="' + (5.75 * S).toFixed(1) + '" fill="#cbd5e1" stroke="#334155" stroke-width="1.4"/>' +
       stilesSvg +
+      beadsSvg +
       '<rect x="' + ox + '" y="' + wy(7.25).toFixed(1) + '" width="' + (pierW * S).toFixed(1) + '" height="' + (7.125 * S).toFixed(1) + '" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>' +
       '<rect x="' + (wx(16.3125) - 13).toFixed(1) + '" y="' + (wy(48) - 9).toFixed(1) + '" width="26" height="18" rx="3" fill="#0f766e" stroke="#ffffff" stroke-width="1.8"/>' +
-      '<text x="' + wx(16.3125).toFixed(1) + '" y="' + (wy(48) - 13).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f766e">BSW 2-Gang @ 48" AFF (Centered on East Pier)</text>' +
-      badgeSvg(wx(16.3125), wy(22), "2 Bays · Tape Clear Span (~24-1/4\"–25-1/4\" Net After 1×6 & J-01)", "#0f172a", "#ffffff") +
+      '<text x="' + wx(16.3125).toFixed(1) + '" y="' + (wy(48) - 13).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#0f766e">BSW 2-Gang @ 48" AFF (16-5/16" W of SE)</text>' +
+      badgeSvg(wx(16.3125), wy(22), "32-5/8\" Pier = 2 Bays (12-9/16\" Clear)", "#0f172a", "#ffffff") +
+      /* 1x6 (5-1/4") Door Casings + 28"x80" Outward Door */
+      '<rect x="' + wx(pierW).toFixed(1) + '" y="' + wy(85.25).toFixed(1) + '" width="' + (38.5 * S).toFixed(1) + '" height="' + (85.25 * S).toFixed(1) + '" fill="#fde68a" stroke="#b45309" stroke-width="1.4"/>' +
       '<rect x="' + wx(doorLeftX).toFixed(1) + '" y="' + wy(80).toFixed(1) + '" width="' + (28 * S).toFixed(1) + '" height="' + (80 * S).toFixed(1) + '" fill="#ecfdf5" stroke="#15803d" stroke-width="2"/>' +
-      '<polyline points="' + wx(doorRightX).toFixed(1) + ',' + wy(78).toFixed(1) + ' ' + wx(doorLeftX).toFixed(1) + ',' + wy(36).toFixed(1) + ' ' + wx(doorRightX).toFixed(1) + ',' + wy(2).toFixed(1) + '" fill="none" stroke="#15803d" stroke-width="1.4" stroke-dasharray="5 3"/>' +
+      '<text x="' + wx(51.875).toFixed(1) + '" y="' + wy(68).toFixed(1) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="#92400e">1×6 (5-1/4") Door Casing</text>' +
+      '<polyline points="' + wx(doorRightX).toFixed(1) + ',' + wy(78).toFixed(1) + ' ' + wx(doorLeftX).toFixed(1) + ',' + wy(36).toFixed(1) + ' ' + wx(doorRightX).toFixed(1) + ',' + syDoorBot(wy) + '" fill="none" stroke="#15803d" stroke-width="1.4" stroke-dasharray="5 3"/>' +
       '<circle cx="' + (wx(doorLeftX) + 10).toFixed(1) + '" cy="' + wy(36).toFixed(1) + '" r="4.5" fill="#b45309" stroke="#ffffff" stroke-width="1.4"/>' +
-      '<text x="' + (wx(doorLeftX) + 18).toFixed(1) + '" y="' + (wy(36) + 3).toFixed(1) + '" font-size="8" font-weight="800" fill="#92400e">Knob (East / Left)</text>' +
       '<rect x="' + (wx(doorRightX) - 3).toFixed(1) + '" y="' + wy(70).toFixed(1) + '" width="5" height="10" fill="#166534"/>' +
       '<rect x="' + (wx(doorRightX) - 3).toFixed(1) + '" y="' + wy(42).toFixed(1) + '" width="5" height="10" fill="#166534"/>' +
       '<rect x="' + (wx(doorRightX) - 3).toFixed(1) + '" y="' + wy(14).toFixed(1) + '" width="5" height="10" fill="#166534"/>' +
-      '<text x="' + wx(50.625).toFixed(1) + '" y="' + wy(56).toFixed(1) + '" text-anchor="middle" font-size="8.8" font-weight="800" fill="#166534">28" Outward Door</text>' +
-      '<text x="' + wx(50.625).toFixed(1) + '" y="' + wy(47).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="700" fill="#166534">Hinges Right (West) · Knob Left (East)</text>' +
+      '<text x="' + wx(51.875).toFixed(1) + '" y="' + wy(54).toFixed(1) + '" text-anchor="middle" font-size="8.8" font-weight="800" fill="#166534">28" Outward Door</text>' +
+      '<text x="' + wx(51.875).toFixed(1) + '" y="' + wy(45).toFixed(1) + '" text-anchor="middle" font-size="7.6" font-weight="700" fill="#166534">Knob Left (E) · Hinges Right (W)</text>' +
       '<line x1="' + (ox - 10) + '" y1="' + wy(0).toFixed(1) + '" x2="' + (ox + W * S + 10).toFixed(1) + '" y2="' + wy(0).toFixed(1) + '" stroke="#0f172a" stroke-width="2.6"/>' +
-      '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.5" font-weight="800" fill="#b91c1c">← SE Corner = Tape 0" (Verify Clear Pier Span)</text>' +
-      '<text x="' + (ox + W * S).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.5" font-weight="800" fill="#334155">SW Corner (West Hinges) →</text>' +
+      '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.2" font-weight="800" fill="#b91c1c">← SE Corner = Tape 0" (32-5/8" to 1×6 Casing)</text>' +
+      '<text x="' + (ox + W * S).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.2" font-weight="800" fill="#334155">SW Corner (West Hinges) →</text>' +
     '</svg></div>';
   }
+  function syDoorBot(wy) { return wy(2).toFixed(1); }
 
   function getSteps() {
     return [
@@ -315,8 +345,8 @@
         titleEs: "Mide los 3 Claros con Cinta, Corta 18 Tiras y Sella Cortes",
         titleRu: "Проверьте 3 пролёта, нарежьте 18 реек и загрунтуйте спилы",
         svgFn: buildStep2StackAndSawSvg,
-        whereEn: "Measure clear drywall spans first (West ~45-1/2\", East ~47-1/8\", South pier ~24-3/4\"), then cut.",
-        whereEs: "Mide primero los claros reales sobre yeso (Oeste ~45-1/2\", Este ~47-1/8\", Sur ~24-3/4\") y luego corta.",
+        whereEn: "Measure clear drywall spans first (West ~45-1/2\", East ~47-1/8\", South pier ~32-5/8\"), then cut.",
+        whereEs: "Mide primero los claros reales sobre yeso (Oeste ~45-1/2\", Este ~47-1/8\", Sur ~32-5/8\") y luego corta.",
         whereRu: "Сначала замерьте чистые пролёты по ГКЛ (Запад, Восток, Юг), затем пилите.",
         grabRows: [
           {
@@ -495,9 +525,9 @@
         titleEs: "Arma Mocheta Sur de 2 Bahías, Pinta OC-65 y Sella Piso",
         titleRu: "Соберите 2 секции Юга, покрасьте OC-65 и просиликоньте пол",
         svgFn: buildStep5SouthWainscotSvg,
-        whereEn: "Face SOUTH (Left = SE corner 0\", Right = East 1×6 door casing). Measure clear pier span (~24-3/4\").",
-        whereEs: "Mira al SUR (Izquierda = esquina SE 0\", Derecha = marco 1×6 puerta). Mide el claro real (~24-3/4\").",
-        whereRu: "Лицом на ЮГ (слева — ЮВ угол 0\", справа — наличник двери 1×6). Замерьте пролёт (~24-3/4\").",
+        whereEn: "Face SOUTH (Left = SE corner 0\", Right = East 1×6 door casing). Tape-verify clear pier span (~32-5/8\").",
+        whereEs: "Mira al SUR (Izquierda = esquina SE 0\", Derecha = marco 1×6 puerta). Verifica el claro real (~32-5/8\").",
+        whereRu: "Лицом на ЮГ (слева — ЮВ угол 0\", справа — наличник двери 1×6). Замерьте пролёт (~32-5/8\").",
         grabRows: [
           {
             key: t("South Pier Trim Set", "Juego Mocheta Sur", "Комплект Юга"),
@@ -553,6 +583,8 @@
     var sticks = ws.sticks_1_to_18_yield_map || ws.stick_by_stick_cuts || [];
     var bom = (state.data && Array.isArray(state.data.materials_bom)) ? state.data.materials_bom : [];
     var carpRows = bom.filter(function (m) {
+      var nmAll = String((m && m.name_en) || "") + " " + String((m && m.status) || "");
+      if (/return|oversized|20.?[x×].?32/i.test(nmAll)) return false;
       return m && (m.category === "wainscot_and_trim_carpentry" || m.category === "framing_door_window_blocking" || String(m.id || "").indexOf("MAT-WAIN") === 0 || String(m.id || "").indexOf("MAT-FRM") === 0);
     });
 

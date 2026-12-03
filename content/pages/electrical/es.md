@@ -32,5 +32,5 @@ Esquema híbrido Opción 2 centrado en el Subtablero Comedor Eaton de 20 espacio
 
 ## Pausas Activas Obligatorias
 - **Pausa ENT Vacía Fuera de Cocina:** Instalar solo cajas y manguera ENT vacía para bajadas nuevas #10 hasta liberación post-inspección.
-- **Pausa Muescas Subtablero Comedor:** Confirmar alimentador 80A/#4 vs. 100A/#3 con NEXT HVAC antes de cortar muescas o cerrar muro.
+- **Pausa Muescas Subtablero Comedor:** Alimentador fijo en 80A (#4 AWG Cu en EMT 1"); pausar muescas laterales y cierre de muro hasta confirmar interruptor principal.
 - **Pausa Escotilla Puerta 4 y Fotos Abiertas:** No cortar escotilla antes del trazo con NEXT, verificar subpiso (+3/4") y fotografiar cada muro abierto con cinta métrica.

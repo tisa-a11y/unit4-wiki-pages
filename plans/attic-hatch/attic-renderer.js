@@ -2166,7 +2166,7 @@
   async function hydrateFromLocalJson() {
     if (window.location.protocol === 'file:') return;
     try {
-      const res = await fetch('../attic-hatch-plan-data.json', { cache: 'no-store' });
+      const res = await fetch('../../content/data/attic-hatch-plan-data.json', { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
       if (data && data.dimensions && data.room_id === 'attic') {

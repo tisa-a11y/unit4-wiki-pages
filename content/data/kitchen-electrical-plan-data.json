@@ -2807,7 +2807,7 @@
       },
       "mission": {
         "en": "Rough in 14 new circuits (#1–#10, #13–#16) along orthogonal bore bands and attic joist spines while leaving 5 open spares (#11, #17–#20; #12 = SMOKE-LT via JB-SMOKE-LT) and zero double-GFCI conflicts.",
-        "es": "Instalar 14 circuitos nuevos (#1–#10, #13–#16) por franjas ortogonales y vigas del ático dejando 6 reservas libres (#11, #12, #17–#20) y cero doble GFCI.",
+        "es": "Instalar 15 circuitos activos (#1–#10, #12 SMOKE-LT, #13–#16) por franjas ortogonales y vigas del ático dejando 5 reservas libres (#11, #17–#20) y cero doble GFCI.",
         "ru": "Проложить 14 новых линий (#1–#10, #13–#16) по ортогональным трассам стоек и балкам чердака, оставив 6 резервов (#11, #12, #17–#20)."
       },
       "hard_stops": {

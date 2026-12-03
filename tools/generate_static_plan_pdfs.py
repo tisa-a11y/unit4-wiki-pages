@@ -118,8 +118,25 @@ EXTRACT_TAB_JS = r"""
 () => {
   const root = document.getElementById('u4hBody') || document.getElementById('u4gBody') || document.body;
   const holdEl = document.getElementById('u4hHoldStrip') || document.getElementById('u4gHoldStrip');
-  let holdText = holdEl ? holdEl.innerText.replace(/\s+/g, ' ').trim() : '';
-  holdText = holdText.replace(/\s*Need (?:ductwork|framing)[^.]*→\s*$/i, '').replace(/\s*¿Necesitas[^?]*\?[^→]*→\s*$/i, '').trim();
+
+  function isVisible(el) {
+    if (!el || el.hidden || el.hasAttribute('hidden') || el.closest('[hidden], details:not([open])')) return false;
+    const cs = window.getComputedStyle(el);
+    return cs && cs.display !== 'none' && cs.visibility !== 'hidden';
+  }
+
+  function spacedText(node) {
+    if (!node) return '';
+    const c = node.cloneNode(true);
+    c.querySelectorAll('button, .u4h-pager-btn, [hidden], script, style').forEach(b => b.remove());
+    c.querySelectorAll('div, p, li, h1, h2, h3, h4, tr, td, th, .u4h-kv-key, .u4h-kv-val, .u4h-cut-pill, .u4h-item-name, .u4h-item-meta, .u4h-item-note').forEach(b => {
+      b.appendChild(document.createTextNode(' '));
+    });
+    return (c.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  let holdText = holdEl ? spacedText(holdEl) : '';
+  holdText = holdText.replace(/\s*(?:Need (?:ductwork|framing)|1\. Hatch|2\. Furnace)[^.]*→\s*$/i, '').replace(/\s*(?:¿Necesitas|1\. Escotilla|2\. Calefactor)[^→]*→\s*$/i, '').trim();
 
   function cleanStaticCopy(s) {
     return String(s || '')
@@ -128,12 +145,17 @@ EXTRACT_TAB_JS = r"""
       .trim();
   }
 
+  // Open any closed breaker-schedule details so DS-02 captures the 20-space table cleanly
+  root.querySelectorAll('details').forEach(d => {
+    if (d.querySelector('table.u4b-table')) d.open = true;
+  });
+
   // Find primary visible SVG inside content root (excluding tiny icons/QR/zoom buttons)
   let bestSvg = '';
   const svgs = [...root.querySelectorAll('svg')];
   let bestArea = 0;
   for (const s of svgs) {
-    if (s.closest('.u4-zoom-bar, .u4h-topbar, .u4h-print-qr-stamp, .u4h-tab-nav-shell, button')) continue;
+    if (s.closest('.u4-zoom-bar, .u4h-topbar, .u4h-print-qr-stamp, .u4h-tab-nav-shell, button, details:not([open])')) continue;
     const r = s.getBoundingClientRect();
     const vb = s.getAttribute('viewBox') || '';
     let area = r.width * r.height;
@@ -144,15 +166,17 @@ EXTRACT_TAB_JS = r"""
     if (area > bestArea) {
       bestArea = area;
       const clone = s.cloneNode(true);
-      clone.querySelectorAll('#ks4HoodGrip, #ks4HoodHit, .no-print').forEach(n => n.remove());
+      clone.querySelectorAll('#ks4HoodGrip, #ks4HoodHit, .no-print, .mur-svg-pill').forEach(n => n.remove());
       clone.querySelectorAll('text').forEach(tx => {
         const t = (tx.textContent || '').trim();
         if (/^(?:DRAG|ARRASTRAR|Tap any point|Toca un punto|DRAG FURNACE)/i.test(t) || t.indexOf('↕ DRAG') >= 0) {
           tx.remove();
-        } else if (t.indexOf('· DRAG ') >= 0) {
-          tx.textContent = t.split('· DRAG ')[0].trim();
-        } else if (t.indexOf('· ARRASTRA ') >= 0) {
-          tx.textContent = t.split('· ARRASTRA ')[0].trim();
+        } else if (t.indexOf('· DRAG') >= 0) {
+          tx.textContent = t.split('· DRAG')[0].trim();
+        } else if (t.indexOf('· MOVER') >= 0) {
+          tx.textContent = t.split('· MOVER')[0].trim();
+        } else if (t.indexOf('· ARRASTRA') >= 0) {
+          tx.textContent = t.split('· ARRASTRA')[0].trim();
         }
       });
       clone.removeAttribute('style');
@@ -165,46 +189,61 @@ EXTRACT_TAB_JS = r"""
   }
 
   // Title & subtitle
-  const hEl = root.querySelector('.sheet-title, h2.u4h-title, h1.u4h-title, h2, h1');
+  const hEl = root.querySelector('.sheet-title, h2.u4h-title, h1.u4h-title, .u4h-title, h2, h1');
   const subEl = root.querySelector('.sheet-sub, .u4h-sub, .u4h-datum-strip > span');
-  const stepTitle = hEl ? cleanStaticCopy(hEl.innerText) : '';
-  const stepSub = subEl ? cleanStaticCopy(subEl.innerText) : '';
+  const stepTitle = hEl ? cleanStaticCopy(spacedText(hEl)) : '';
+  const stepSub = subEl ? cleanStaticCopy(spacedText(subEl)) : '';
 
-  // Structured sections: KPIs, 5-slot crew blocks, checklist items, tables, callouts
-  const kpis = [...root.querySelectorAll('.u4h-kpi, .ks4-readout-item, .stat-pill')].slice(0, 4).map(k => ({
-    lbl: (k.querySelector('.u4h-kpi-lbl, .stat-lbl') || {}).innerText || '',
-    val: (k.querySelector('.u4h-kpi-val, .stat-val') || {}).innerText || '',
-    sub: (k.querySelector('.u4h-kpi-sub, .stat-sub') || {}).innerText || ''
+  const isEsDoc = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+
+  // Structured sections: KPIs (skip interactive 0/9 form counters when printable field table exists)
+  const hasFieldGrid = root.querySelectorAll('.u4h-input-grid .u4h-field').length >= 6;
+  const kpis = hasFieldGrid ? [] : [...root.querySelectorAll('.u4h-kpi, .ks4-readout-item, .stat-pill')].filter(isVisible).slice(0, 4).map(k => ({
+    lbl: spacedText(k.querySelector('.u4h-kpi-lbl, .stat-lbl')),
+    val: spacedText(k.querySelector('.u4h-kpi-val, .stat-val')),
+    sub: spacedText(k.querySelector('.u4h-kpi-sub, .stat-sub'))
   })).filter(x => x.lbl || x.val);
 
   const slots = [];
   for (const slotName of ['where', 'grab', 'guard', 'check']) {
     const el = root.querySelector(`[data-crew-slot="${slotName}"]`);
-    if (el) {
+    if (el && isVisible(el)) {
       const c = el.cloneNode(true);
-      c.querySelectorAll('button, .u4h-pager-btn').forEach(b => b.remove());
-      const kEl = c.querySelector('.u4h-slot-k, strong, .slot-lbl');
+      c.querySelectorAll('button, .u4h-pager-btn, [hidden]').forEach(b => b.remove());
+      const kEl = c.querySelector('.u4h-slot-k, .u4h-info-title, strong, .slot-lbl');
       let txt = '';
       if (kEl) {
-        const kTxt = kEl.innerText.replace(/\s+/g, ' ').replace(/:$/, '').trim();
+        const kTxt = spacedText(kEl).replace(/:$/, '').trim();
         kEl.remove();
-        const vTxt = c.innerText.replace(/\s+/g, ' ').trim();
+        const kvRows = [...c.querySelectorAll('.u4h-kv-row')];
+        let vTxt = '';
+        if (kvRows.length > 0) {
+          vTxt = kvRows.map(r => {
+            const rk = spacedText(r.querySelector('.u4h-kv-key'));
+            const rv = spacedText(r.querySelector('.u4h-kv-val'));
+            return rk && rv ? `${rk}: ${rv}` : (rk || rv);
+          }).filter(Boolean).join(' · ');
+        } else {
+          vTxt = spacedText(c);
+        }
         txt = kTxt && vTxt ? `${kTxt}: ${vTxt}` : (kTxt || vTxt);
       } else {
-        txt = c.innerText.replace(/\s+/g, ' ').trim();
+        txt = spacedText(c);
       }
       if (txt) slots.push({ kind: slotName, text: txt });
     }
   }
 
-  const actions = [...root.querySelectorAll('.u4h-check-row, label.u4b-check, .step-check-item, .check-row')].slice(0, 10).map(a =>
-    a.innerText.replace(/\s+/g, ' ').trim()
-  ).filter(Boolean);
+  const actions = [...root.querySelectorAll('.u4h-check-row, label.u4b-check, .step-check-item, .check-row')]
+    .filter(isVisible)
+    .slice(0, 10)
+    .map(a => spacedText(a))
+    .filter(Boolean);
 
-  // Extract up to 2 clean data tables (converting inputs/selects to static values)
-  const tables = [...root.querySelectorAll('table')].slice(0, 2).map(tbl => {
+  // Extract up to 2 clean data tables (up to 23 rows so all 20 subpanel spaces fit)
+  const tables = [...root.querySelectorAll('table')].filter(isVisible).slice(0, 2).map(tbl => {
     const rows = [];
-    for (const tr of [...tbl.querySelectorAll('tr')].slice(0, 22)) {
+    for (const tr of [...tbl.querySelectorAll('tr')].slice(0, 23)) {
       const cells = [...tr.querySelectorAll('th, td')].map(td => {
         const clone = td.cloneNode(true);
         clone.querySelectorAll('input').forEach(inp => {
@@ -220,7 +259,7 @@ EXTRACT_TAB_JS = r"""
         clone.querySelectorAll('button').forEach(b => b.remove());
         return {
           tag: td.tagName.toLowerCase(),
-          text: clone.innerText.replace(/\s+/g, ' ').trim()
+          text: spacedText(clone)
         };
       });
       if (cells.some(c => c.text)) rows.push(cells);
@@ -228,16 +267,78 @@ EXTRACT_TAB_JS = r"""
     return rows;
   }).filter(r => r.length > 0);
 
-  // Fallback bullet/callout notes (including KS4 .key-facts li and .calc-row)
+  // Convert .u4h-item-list > .u4h-item-card (KF-03 Cabinet Schedule & KF-04 Site Checks) into structured table
+  if (tables.length === 0) {
+    const itemCards = [...root.querySelectorAll('.u4h-item-list > .u4h-item-card')].filter(isVisible);
+    if (itemCards.length >= 2) {
+      const hasMeta = itemCards.some(ic => ic.querySelector('.u4h-item-meta'));
+      const hdr = hasMeta
+        ? [
+            { tag: 'th', text: isEsDoc ? 'Gabinete / Equipo' : 'Cabinet / Appliance' },
+            { tag: 'th', text: isEsDoc ? 'Muro y Estación (desde 0")' : 'Wall & Station (from 0")' },
+            { tag: 'th', text: isEsDoc ? 'Notas de Campo' : 'Field Notes' },
+            { tag: 'th', text: isEsDoc ? 'Estado' : 'Status' }
+          ]
+        : [
+            { tag: 'th', text: isEsDoc ? 'Verificación en Sitio' : 'On-Site Tape-Measure Check' },
+            { tag: 'th', text: isEsDoc ? 'Instrucción y Criterio de Aprobación' : 'Tape Path & Hold Requirement' }
+          ];
+      const cardRows = [hdr];
+      for (const ic of itemCards.slice(0, 20)) {
+        const nm = spacedText(ic.querySelector('.u4h-item-name'));
+        const mt = spacedText(ic.querySelector('.u4h-item-meta'));
+        const nt = spacedText(ic.querySelector('.u4h-item-note'));
+        const bd = spacedText(ic.querySelector('.u4h-badge'));
+        if (hasMeta) {
+          cardRows.push([
+            { tag: 'td', text: nm },
+            { tag: 'td', text: mt },
+            { tag: 'td', text: nt },
+            { tag: 'td', text: bd || '—' }
+          ]);
+        } else {
+          cardRows.push([
+            { tag: 'td', text: '☐ ' + nm },
+            { tag: 'td', text: nt }
+          ]);
+        }
+      }
+      tables.push(cardRows);
+    }
+  }
+
+  // Convert .u4h-input-grid > .u4h-field (MD-01 9-point Doorway B worksheet) into clean printable write-in table
+  if (tables.length === 0 && hasFieldGrid) {
+    const fields = [...root.querySelectorAll('.u4h-input-grid .u4h-field')].filter(isVisible);
+    const fRows = [[
+      { tag: 'th', text: isEsDoc ? 'Punto de Medición (Puerta B)' : 'Doorway B Measurement Point' },
+      { tag: 'th', text: isEsDoc ? 'Referencia' : 'Nominal Ref.' },
+      { tag: 'th', text: isEsDoc ? 'Lectura en Obra (1/16")' : 'Field Reading (to 1/16")' }
+    ]];
+    for (const f of fields) {
+      const lbl = spacedText(f.querySelector('label'));
+      const inp = f.querySelector('input');
+      const ph = inp ? (inp.getAttribute('placeholder') || '') : '';
+      fRows.push([
+        { tag: 'td', text: lbl },
+        { tag: 'td', text: ph },
+        { tag: 'td', text: '____________ "' }
+      ]);
+    }
+    tables.push(fRows);
+  }
+
+  // Fallback bullet/callout notes (strictly visible elements only — never hidden error banners!)
   const seenB = new Set();
-  const bullets = [...root.querySelectorAll('.key-facts li, .u4h-callout, .u4h-status, .status-strip, .calc-row, .equip-card, .u4h-info-box li, .sheet-card li')]
-    .map(el => el.innerText.replace(/\s+/g, ' ').trim())
+  const bullets = [...root.querySelectorAll('.key-facts li, .u4h-callout, .u4h-status, .status-strip, .calc-row, .equip-card, .u4h-info-box li, .u4h-info-list li, .u4h-photo-cap, .sheet-card li')]
+    .filter(isVisible)
+    .map(el => spacedText(el))
     .filter(t => {
       if (t.length <= 6 || t.length >= 520 || seenB.has(t)) return false;
       seenB.add(t);
       return true;
     })
-    .slice(0, 9);
+    .slice(0, 8);
 
   const qrSvg = (window.U4PlanNav && typeof window.U4PlanNav.generateQrSvg === 'function')
     ? window.U4PlanNav.generateQrSvg('https://tisa-a11y.github.io/unit4-wiki-pages/#plan:' + window.U4PlanNav.getPlanId(), 40)
@@ -337,6 +438,9 @@ html, body {
 table { width: 100%; border-collapse: collapse; font-size: 6.7pt; margin-bottom: 4px; }
 th, td { border: 1px solid #cbd5e1; padding: 2.3px 4px; text-align: left; vertical-align: top; line-height: 1.2; }
 th { background: #e3eef2; font-weight: 800; color: #0f172a; font-size: 6.6pt; }
+table.compact-tbl { font-size: 5.55pt; margin-bottom: 2px; }
+table.compact-tbl th, table.compact-tbl td { padding: 1.25px 3.2px; line-height: 1.13; }
+table.compact-tbl th { font-size: 5.65pt; }
 .ftr {
   display: flex; justify-content: space-between; align-items: center;
   font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -347,6 +451,16 @@ th { background: #e3eef2; font-weight: 800; color: #0f172a; font-size: 6.6pt; }
 
 def esc(s: Any) -> str:
     return html.escape(str(s or ""), quote=True)
+
+
+def word_cap(s: Any, max_len: int) -> str:
+    txt = str(s or "").strip()
+    if len(txt) <= max_len:
+        return txt
+    cut = txt[:max_len]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" ·,-;:") + "…"
 
 
 def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any]]) -> str:
@@ -371,11 +485,13 @@ def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any
 
         hold_html = ""
         if p.get("holdText"):
-            hold_html = f'<div class="hold-bar">{esc(p["holdText"][:340])}</div>'
+            hold_html = f'<div class="hold-bar">{esc(word_cap(p["holdText"], 380))}</div>'
 
-        # Right-hand specification column
+        # Right-hand specification column (when a tall >=15-row breaker table shares a split SVG page, keep top summary concise so #1-#20 never clip)
+        has_svg = bool(p.get("bestSvg"))
+        has_tall_table = has_svg and any(len(t) >= 15 for t in p.get("tables", []))
         rhs_parts: List[str] = []
-        if p.get("kpis"):
+        if p.get("kpis") and not has_tall_table:
             k_cells = "".join(
                 f'<div class="kpi-cell"><div class="kpi-lbl">{esc(k["lbl"])}</div>'
                 f'<div class="kpi-val">{esc(k["val"])}</div>'
@@ -384,31 +500,32 @@ def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any
             )
             rhs_parts.append(f'<div class="kpi-row">{k_cells}</div>')
 
-        for sl in p.get("slots", []):
+        slots_to_show = [s for s in p.get("slots", []) if s["kind"] in ("guard",)] if has_tall_table else p.get("slots", [])
+        for sl in slots_to_show:
             cls = "slot-box is-guard" if sl["kind"] == "guard" else ("slot-box is-where" if sl["kind"] == "where" else "slot-box")
-            rhs_parts.append(f'<div class="{cls}">{esc(sl["text"][:320])}</div>')
+            rhs_parts.append(f'<div class="{cls}">{esc(word_cap(sl["text"], 480))}</div>')
 
-        if p.get("actions"):
+        if p.get("actions") and not has_tall_table:
             hdr_act = "Pasos en Orden Exacto" if is_es else "Step-by-Step Execution Order"
-            items = "".join(f"<li>☐ {esc(a[:220])}</li>" for a in p["actions"][:8])
+            items = "".join(f"<li>☐ {esc(word_cap(a, 280))}</li>" for a in p["actions"][:8])
             rhs_parts.append(f'<div><strong>{hdr_act}:</strong><ul class="chk-list">{items}</ul></div>')
 
         for tbl in p.get("tables", []):
+            is_compact = len(tbl) >= 14
+            tbl_cls = ' class="compact-tbl"' if is_compact else ""
             t_rows = []
-            for r in tbl[:18]:
-                cells_h = "".join(f'<{c["tag"]}>{esc(c["text"][:110])}</{c["tag"]}>' for c in r)
+            for r in tbl[:23]:
+                cells_h = "".join(f'<{c["tag"]}>{esc(word_cap(c["text"], 160))}</{c["tag"]}>' for c in r)
                 t_rows.append(f"<tr>{cells_h}</tr>")
-            rhs_parts.append(f"<table>{''.join(t_rows)}</table>")
+            rhs_parts.append(f"<table{tbl_cls}>{''.join(t_rows)}</table>")
 
         if not p.get("actions") and not p.get("tables") and p.get("bullets"):
-            items_b = "".join(f"<li>{esc(b[:380])}</li>" for b in p["bullets"][:7])
+            items_b = "".join(f"<li>{esc(word_cap(b, 420))}</li>" for b in p["bullets"][:7])
             rhs_parts.append(f'<ul class="bul-list">{items_b}</ul>')
-
-        has_svg = bool(p.get("bestSvg"))
         if has_svg:
             draw_hdr = f"{tab_lbl} — {'Plano Escala 1:1' if is_es else '1:1 Scale Drawing'}"
             if p.get("stepSub"):
-                draw_hdr += f" · {p['stepSub'][:95]}"
+                draw_hdr += f" · {word_cap(p['stepSub'], 115)}"
             spec_hdr = "Especificaciones, Medidas y Verificación" if is_es else "Specifications, Measurements & Field Checks"
             grid_html = (
                 f'<div class="main-grid">'
@@ -453,20 +570,22 @@ def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any
     )
 
 
-def render_pdf_with_chrome(html_path: Path, pdf_path: Path) -> None:
+async def render_pdf_with_browser(browser: Any, html_path: Path, pdf_path: Path) -> None:
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [
-        CHROME_BIN,
-        "--headless=new",
-        "--disable-gpu",
-        "--no-pdf-header-footer",
-        "--print-to-pdf-no-header",
-        f"--print-to-pdf={pdf_path}",
-        html_path.resolve().as_uri(),
-    ]
-    res = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
-    if res.returncode != 0 or not pdf_path.is_file() or pdf_path.stat().st_size < 4096:
-        raise RuntimeError(f"Chrome PDF print failed for {html_path}: rc={res.returncode} stderr={res.stderr[:400]}")
+    pdf_page = await browser.new_page()
+    try:
+        await pdf_page.goto(html_path.resolve().as_uri(), wait_until="load")
+        await pdf_page.pdf(
+            path=str(pdf_path),
+            landscape=True,
+            format="Letter",
+            print_background=True,
+            margin={"top": "0.28in", "right": "0.28in", "bottom": "0.28in", "left": "0.28in"},
+        )
+    finally:
+        await pdf_page.close()
+    if not pdf_path.is_file() or pdf_path.stat().st_size < 4096:
+        raise RuntimeError(f"Playwright PDF print failed for {html_path}")
 
 
 def copy_or_inplace(src: Path, dst: Path) -> None:
@@ -494,10 +613,10 @@ async def capture_all() -> None:
 
             for spec in PLAN_SPECS:
                 for lang in ("en", "es"):
-                    url = f"{base_url}{spec['url_path']}?standalone=1&lang={lang}&theme=light"
+                    url = f"{base_url}{spec['url_path']}?u4_shell=1&embed=1&standalone=1&lang={lang}&theme=light"
                     await page.goto(url)
                     await page.wait_for_load_state("networkidle")
-                    await page.wait_for_timeout(220)
+                    await page.wait_for_timeout(240)
 
                     # Locate primary tablist buttons
                     tab_count = await page.evaluate(
@@ -522,9 +641,35 @@ async def capture_all() -> None:
                             ti,
                         )
                         await page.wait_for_timeout(160)
-                        snap = await page.evaluate(EXTRACT_TAB_JS)
-                        snap["tab_label"] = tab_lbl
-                        captured_pages.append(snap)
+                        # Ensure full schedule ("All") is selected on multi-wall cabinet lists, and expand per-wall subtabs (1-Wall-Per-Page)
+                        wall_btns_count = await page.evaluate(
+                            """() => {
+                                const allBtn = document.querySelector('[data-list-wall="All"]');
+                                if (allBtn) allBtn.click();
+                                return document.querySelectorAll('[data-wall]').length;
+                            }"""
+                        )
+                        if wall_btns_count >= 2:
+                            for wi in range(wall_btns_count):
+                                w_lbl = await page.evaluate(
+                                    """(wIdx) => {
+                                        const wBtns = [...document.querySelectorAll('[data-wall]')];
+                                        if (!wBtns[wIdx]) return '';
+                                        wBtns[wIdx].click();
+                                        return wBtns[wIdx].innerText.replace(/\\s+/g, ' ').trim();
+                                    }""",
+                                    wi,
+                                )
+                                await page.wait_for_timeout(120)
+                                snap = await page.evaluate(EXTRACT_TAB_JS)
+                                snap["tab_label"] = f"{tab_lbl} ({w_lbl})" if w_lbl else tab_lbl
+                                snap["stepTitle"] = w_lbl or snap["stepTitle"]
+                                captured_pages.append(snap)
+                        else:
+                            await page.wait_for_timeout(80)
+                            snap = await page.evaluate(EXTRACT_TAB_JS)
+                            snap["tab_label"] = tab_lbl
+                            captured_pages.append(snap)
 
                     lang_up = lang.upper()
                     out_dir = ROOT / "documents" / spec["doc_subdir"]
@@ -534,11 +679,11 @@ async def capture_all() -> None:
 
                     html_str = build_static_html(spec, lang, captured_pages)
                     html_file.write_text(html_str, encoding="utf-8")
-                    render_pdf_with_chrome(html_file, pdf_file)
+                    await render_pdf_with_browser(browser, html_file, pdf_file)
 
-                    # Mirror to wiki-pdfs/ and SMB <room>/
+                    # Mirror to wiki-pdfs/ (and SMB <room>/ only when --sync-smb is explicitly passed)
                     copy_or_inplace(pdf_file, ROOT / "wiki-pdfs" / pdf_file.name)
-                    if SMB_ROOT.is_dir():
+                    if "--sync-smb" in sys.argv and SMB_ROOT.is_dir():
                         copy_or_inplace(pdf_file, SMB_ROOT / spec["smb_subdir"] / pdf_file.name)
 
                     print(f"[OK] {pdf_file.relative_to(ROOT)} ({len(captured_pages)} pages, {pdf_file.stat().st_size:,} bytes)")

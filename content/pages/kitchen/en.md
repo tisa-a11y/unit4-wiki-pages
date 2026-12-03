@@ -28,7 +28,7 @@ L-shaped 147" × 126-1/4" kitchen with dark green lower cabinets, brass hardware
 - **Wall-by-Wall Electrical Rough-In (#1–#9):** Follow the [Kitchen Electrical Plan](#plan:kitchen-electrical) after full-L floor mockup photos reconcile. Keep zero screws in the East subpanel back zone (13"–27-1/2" N, 53"–77" AFF) and keep the 48"–72" W dishwasher bay empty (wire #5 and #6 inside the 30" sink base at 14" AFF).
 - **West Range & Hood Enclosure Review:** Tisa and John will choose 1 of 4 Zephyr hood ceiling-cover options (Savona extension, custom stainless cover, small cream ceiling box, or curved cream arch) after measuring the raised ceiling gap; no option is approved yet.
 - **Cabinets, Finished-Front Dishwasher & Window:** Collect Brett's factory-finished cabinet quote (excluding a dishwasher door panel for the 24" finished-front dishwasher), coordinate counter/tile at Daltile, and keep kitchen window casing separate as a non-blocker.
-- **Drywall & Appliance Deliveries:** Lowe's moved the 43 half-inch drywall sheets to Monday, Dec 7 (11:00 a.m.–3:00 p.m. PT, curbside — staging only, close no walls). Haier 28" fridge delivers Monday, Dec 14 (10:00 a.m.–2:00 p.m. PT).
+- **Drywall Staging & Appliance Delivery:** Confirm onsite sheet count and dry flat staging outside the kitchen for the 43 half-inch drywall sheets reported delivered Dec 1 (staging only, close no walls). Haier 28" fridge delivers Monday, Dec 14 (10:00 a.m.–2:00 p.m. PT).
 
 ## Active Holds Before Closing
 - **Hold Sink Cabinet, Panel Wall & Orders:** Do not set the sink base cabinet, close the Dining Subpanel wall, or place cabinet/countertop orders until mockup photos and Tisa's approvals clear.

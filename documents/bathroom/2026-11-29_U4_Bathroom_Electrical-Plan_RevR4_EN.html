@@ -210,27 +210,30 @@ th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 7.0pt; }
       <circle cx="192.00" cy="50.00" r="4.0" fill="#dc2626"/>
 
       <!-- ==================== ORTHOGONAL YELLOW 12/2 ATTIC/CEILING RUNS ==================== -->
-      <!-- 1. Homerun (~45 ft YELLOW 12/2): Dining Subpanel #13 -> JB-BATH (36", 44") -->
-      <rect x="4" y="255.0" width="44" height="36" rx="3" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.2"/>
-      <text x="26" y="270.0" text-anchor="middle" font-size="5.6" font-weight="800" fill="#ffffff">SUBPANEL</text>
-      <text x="26" y="279.0" text-anchor="middle" font-size="5.5" font-weight="800" fill="#fef08a">#13 BR120</text>
-      <polyline points="48,273.48 267.50,273.48 267.50,182.88 300.72,182.88"
+      <!-- 1. Homerun (~45 ft YELLOW 12/2): Enters from South/East Hallway Attic (Dining Subpanel #13) -> JB-BATH (48"E, 34"S) -->
+      <rect x="462" y="314" width="124" height="32" rx="3" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.2"/>
+      <text x="524" y="328" text-anchor="middle" font-size="5.6" font-weight="800" fill="#ffffff">DINING SUBPANEL #13</text>
+      <text x="524" y="339" text-anchor="middle" font-size="5.3" font-weight="800" fill="#fef08a">Hallway Attic Entry (BR120)</text>
+      <line x1="428" y1="322" x2="458" y2="322" stroke="#7c4d12" stroke-width="2.0" stroke-dasharray="5,2"/>
+      <line x1="428" y1="338" x2="458" y2="338" stroke="#7c4d12" stroke-width="2.0" stroke-dasharray="5,2"/>
+      <text x="524" y="357" text-anchor="middle" font-size="5.3" font-weight="800" fill="#7c4d12">1×2 Wood Cable Guards (0 roof screws)</text>
+      <polyline points="462,330 337.00,330 337.00,162.70"
                 fill="none" stroke="#eab308" stroke-width="3.3" marker-end="url(#be01_en_arrYel)"/>
-      <polyline points="48,273.48 267.50,273.48 267.50,182.88 300.72,182.88"
+      <polyline points="462,330 337.00,330 337.00,162.70"
                 fill="none" stroke="#854d0e" stroke-width="1.05" stroke-dasharray="6,3"/>
 
-      <!-- 2. JB-BATH -> West V1 LINE (~18 ft) + V1 LOAD -> BFAN Continuous GFCI (~14 ft) -->
-      <polyline points="300.72,182.88 300.72,219.12 192.00,219.12"
+      <!-- 2. JB-BATH (337, 152.7) -> West V1 LINE (~18 ft) + V1 LOAD -> BFAN Continuous GFCI (~14 ft) -->
+      <polyline points="327.00,152.70 250.00,152.70 250.00,219.12 192.00,219.12"
                 fill="none" stroke="#15803d" stroke-width="1.8" stroke-dasharray="3.5,2.5" marker-end="url(#be01_en_arrGrn)"/>
       <polyline points="192.00,207.04 229.75,207.04 229.75,95.30"
                 fill="none" stroke="#15803d" stroke-width="2.5" marker-end="url(#be01_en_arrGrn)"/>
 
       <!-- 3. JB-BATH -> East Pier BSW Hot Feed (~16 ft) -->
-      <polyline points="300.72,182.88 353.57,182.88 353.57,298.02"
+      <polyline points="337.00,162.70 358.00,162.70 358.00,298.02"
                 fill="none" stroke="#1d4ed8" stroke-width="2.1" marker-end="url(#be01_en_arrBlu)"/>
 
       <!-- 4. BSW Switch 1 Vacancy ON/OFF -> BLT Ceiling Light (~16 ft) + Switch 2 Plain ON/OFF -> B20-R -> B20-L (~26 ft) -->
-      <polyline points="366.56,298.02 366.56,240.26 300.91,240.26 300.91,191.20"
+      <polyline points="366.56,298.02 366.56,240.26 300.91,240.26 300.91,208.40"
                 fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,2.5"/>
       <polyline points="352.55,294.00 198.00,294.00 198.00,275.37 192.00,275.37 198.00,275.37 198.00,183.26 192.00,183.26"
                 fill="none" stroke="#ca8a04" stroke-width="1.9" stroke-dasharray="4,2.5"/>
@@ -238,7 +241,7 @@ th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 7.0pt; }
       <circle cx="192.00" cy="183.26" r="4.0" fill="#f59e0b" stroke="#78350f" stroke-width="1.1"/>
 
       <!-- 5. Pre-Tile T1 Dedicated Leg (~22 ft): East T1 -> JB-BATH -->
-      <polyline points="409.82,271.78 394.34,271.78 394.34,182.88 300.72,182.88"
+      <polyline points="409.82,271.78 394.34,271.78 394.34,152.70 347.00,152.70"
                 fill="none" stroke="#7e22ce" stroke-width="1.8" stroke-dasharray="3.5,2.5"/>
 
       <!-- ==================== CEILING, ATTIC & SOUTH PIER BOXES ==================== -->
@@ -246,9 +249,11 @@ th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 7.0pt; }
       <rect x="220.75" y="86.30" width="18" height="18" rx="3" fill="#15803d" stroke="#ffffff" stroke-width="1.4"/>
       <circle cx="229.75" cy="95.30" r="5.5" fill="none" stroke="#ffffff" stroke-width="1.2"/>
 
-      <!-- JB-BATH (36"E x 44"S Attic) -->
-      <rect x="291.72" y="173.88" width="18" height="18" rx="2.5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.0"/>
-      <text x="300.72" y="185.38" text-anchor="middle" font-size="6.4" font-weight="800" fill="#1e40af">JB</text>
+      <!-- Physical 4-11/16" Square Metal JB-BATH in Attic (48"E x 34"S, completely clear of BLT!) -->
+      <rect x="326.00" y="141.70" width="22" height="22" rx="2" fill="#fef08a" stroke="#1d4ed8" stroke-width="2.2"/>
+      <circle cx="329.0" cy="144.7" r="1.3" fill="#1d4ed8"/>
+      <circle cx="345.0" cy="159.7" r="1.3" fill="#1d4ed8"/>
+      <text x="337.00" y="155.00" text-anchor="middle" font-size="6.1" font-weight="800" fill="#1e40af">JB-BATH</text>
 
       <!-- BLT (36.06"E x 45"S Ceiling) -->
       <circle cx="300.91" cy="200.90" r="7.5" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
@@ -281,11 +286,11 @@ th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 7.0pt; }
       <g><rect x="53.79" y="90.50" width="124.02" height="11.30" rx="3.0" fill="#f0fdf4" fill-opacity="0.98" stroke="#15803d" stroke-width="0.95"/><text x="172.41" y="97.80" text-anchor="end" font-size="6.1" font-weight="800" fill="#166534">BFAN: 2× 221-412 + 1× 221-413</text></g>
       <g><rect x="37.81" y="142.46" width="139.60" height="11.20" rx="3.0" fill="#fef9c3" fill-opacity="0.98" stroke="#eab308" stroke-width="0.95"/><text x="172.41" y="149.66" text-anchor="end" font-size="6.0" font-weight="800" fill="#713f12">YELLOW 12/2 · ~14 ft (V1 LOAD-&gt;BFAN)</text></g>
       <g><rect x="55.91" y="214.22" width="121.90" height="11.40" rx="3.0" fill="#f0fdf4" fill-opacity="0.98" stroke="#86efac" stroke-width="0.95"/><text x="172.41" y="221.62" text-anchor="end" font-size="6.2" font-weight="800" fill="#166534">V1 GFCI (~18ft LINE · BE-02)</text></g>
-      <g><rect x="50.29" y="269.20" width="127.12" height="11.30" rx="3.0" fill="#fef9c3" fill-opacity="0.98" stroke="#eab308" stroke-width="0.95"/><text x="172.41" y="276.50" text-anchor="end" font-size="6.1" font-weight="800" fill="#713f12">HOMERUN: 12/2 · ~45 ft (#13-&gt;JB)</text></g>
+      <g><rect x="448.0" y="296.0" width="146.0" height="11.5" rx="3.0" fill="#fef9c3" fill-opacity="0.98" stroke="#eab308" stroke-width="0.95"/><text x="521.0" y="303.6" text-anchor="middle" font-size="5.8" font-weight="800" fill="#713f12">HOMERUN: YELLOW 12/2 · ~45 ft (#13->JB)</text></g>
       <g><rect x="65.51" y="326.58" width="112.30" height="11.30" rx="3.0" fill="#fffbeb" fill-opacity="0.98" stroke="#d97706" stroke-width="0.95"/><text x="172.41" y="333.88" text-anchor="end" font-size="6.1" font-weight="800" fill="#92400e">28&quot; Door: Hinge W / Knob E</text></g>
 
       <g><rect x="237.46" y="114.07" width="156.72" height="10.90" rx="3.0" fill="#eff6ff" fill-opacity="0.98" stroke="#2563eb" stroke-width="0.95"/><text x="315.82" y="120.97" text-anchor="middle" font-size="5.7" font-weight="800" fill="#1e40af">JB-BATH 4-11/16&quot;×2-1/8&quot; Metal (42 cu in)</text></g>
-      <g><rect x="241.52" y="141.45" width="148.60" height="10.70" rx="3.0" fill="#fef9c3" fill-opacity="0.98" stroke="#eab308" stroke-width="0.95"/><text x="315.82" y="148.15" text-anchor="middle" font-size="5.5" font-weight="800" fill="#713f12">3× WAGO 221-415: 4 Blk, 4 Wht, 4+Box=5 Gnd</text></g>
+      <g><rect x="241.52" y="127.80" width="148.60" height="10.70" rx="3.0" fill="#fef9c3" fill-opacity="0.98" stroke="#eab308" stroke-width="0.95"/><text x="315.82" y="134.50" text-anchor="middle" font-size="5.5" font-weight="800" fill="#713f12">3× WAGO 221-415: 4 Blk, 4 Wht, 4+Box=5 Gnd</text></g>
       <g><rect x="181.57" y="196.90" width="114.74" height="11.00" rx="3.0" fill="#fffbeb" fill-opacity="0.98" stroke="#f59e0b" stroke-width="0.95"/><text x="290.91" y="203.90" text-anchor="end" font-size="5.8" font-weight="800" fill="#92400e">BLT: 2× 221-412 + 1× 221-413</text></g>
 
       <g><rect x="426.01" y="266.38" width="74.29" height="11.40" rx="3.0" fill="#faf5ff" fill-opacity="0.98" stroke="#a855f7" stroke-width="0.95"/><text x="431.41" y="273.78" text-anchor="start" font-size="6.2" font-weight="800" fill="#6b21a8">T1 ~22ft (BE-03)</text></g>

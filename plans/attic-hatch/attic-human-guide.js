@@ -46,7 +46,7 @@
       y: isFinite(initFy) && initFy >= 140 && initFy <= 274 ? Math.round(initFy) : 258
     },
     preset: "sw_dining",
-    ceilingType: "hold",
+    ceilingType: "non_rated",
     joistBay: "unknown",
     checks: {},
     dragActive: false
@@ -139,6 +139,7 @@
       { col: "#1f5f7a", lbl: L('24"×36" Clear Hatch (Outside Door 4)', 'Escotilla 24"×36" (Afuera Puerta 4)', 'Чистовой люк 24"×36" (у двери 4)') },
       { col: "#d99b52", lbl: L('24" Continuous Wood Walkway', 'Pasillo Continuo Madera 24"', 'Сплошные деревянные мостки 24"') },
       { col: "#2f6b3f", lbl: L('30"×30" Wood Service Platform', 'Plataforma Servicio 30"×30"', 'Сервисная площадка 30"×30"') },
+      { col: "#7c4d12", lbl: L('1×2 Wood Cable Guards (0 roof screws)', 'Guardacables madera 1×2 (0 tornillos techo)', 'Ограждение кабелей 1×2 (0 винтов в крышу)') },
       { col: "#9a5b06", lbl: L("NW Temp. Closet (Keep Open)", "Clóset NO Temp. (Mantener Abierto)", "Врем. проём шкафа СЗ (не закрывать)") }
     ];
     return '<div class="u4h-legend-row">' +
@@ -224,6 +225,8 @@
 
       '<rect x="' + px(66) + '" y="' + py(34) + '" width="' + +(81 * SC).toFixed(1) + '" height="' + +(74 * SC).toFixed(1) + '" rx="3" fill="#fdf6e7" stroke="#9a5b06" stroke-width="1.4" stroke-dasharray="5 3"/>' +
       '<text x="' + px(106.5) + '" y="' + py(44) + '" text-anchor="middle" font-size="5.8" font-weight="800" fill="#9a5b06">' + L("DOOR 4 LANDING", "DESCANSO PUERTA 4", "ПЛОЩАДКА ДВЕРИ 4") + "</text>" +
+      '<line x1="' + px(147) + '" y1="' + py(58) + '" x2="' + px(147) + '" y2="' + py(94) + '" stroke="#1f5f7a" stroke-width="2.4"/>' +
+      '<path d="M ' + px(147) + " " + py(94) + " A " + +(26 * SC).toFixed(1) + " " + +(26 * SC).toFixed(1) + " 0 0 0 " + px(173) + " " + py(58) + '" fill="none" stroke="#1f5f7a" stroke-width="1" stroke-dasharray="3 2"/>' +
 
       '<path d="M ' + px(31.5) + " " + py(108) + " L " + px(147) + " " + py(108) + " L " + px(147) + " " + py(234) + " L " + px(0) + " " + py(234) + " L " + px(0) + " " + py(174) + " L " + px(31.5) + " " + py(174) + ' Z" fill="#fbfcfb" stroke="#8a969b" stroke-width="1.2"/>' +
       '<text x="' + px(88) + '" y="' + py(174) + '" text-anchor="middle" font-size="8.0" font-weight="700" fill="#5d686d">' + L("Kitchen", "Cocina", "Кухня") + "</text>" +
@@ -231,8 +234,14 @@
       '<path d="M ' + px(147) + " " + py(58) + " L " + px(207) + " " + py(58) + " L " + px(207) + " " + py(88) + " L " + px(352) + " " + py(88) + " L " + px(352) + " " + py(142) + " L " + px(147) + " " + py(142) + ' Z" fill="#f4f5f3" stroke="#8a969b" stroke-width="1.2"/>' +
       '<text x="' + px(256) + '" y="' + py(120) + '" text-anchor="middle" font-size="7.4" font-weight="700" fill="#5d686d">' + L("Central Hallway", "Pasillo Central", "Центральный коридор") + "</text>" +
 
-      '<rect x="' + px(207) + '" y="' + py(0) + '" width="' + +(72.1 * SC).toFixed(1) + '" height="' + +(88 * SC).toFixed(1) + '" fill="#fbfcfb" stroke="#8a969b" stroke-width="1.2"/>' +
-      '<text x="' + px(243) + '" y="' + py(45) + '" text-anchor="middle" font-size="7.2" font-weight="700" fill="#5d686d">' + L("Bathroom", "Baño", "Ванная") + "</text>" +
+      '<rect x="' + px(207) + '" y="' + py(0) + '" width="' + +(72.1 * SC).toFixed(1) + '" height="' + +(82.125 * SC).toFixed(1) + '" fill="#fbfcfb" stroke="#8a969b" stroke-width="1.2"/>' +
+      '<text x="' + px(243) + '" y="' + py(43) + '" text-anchor="middle" font-size="7.2" font-weight="700" fill="#5d686d">' + L("Bathroom", "Baño", "Ванная") + "</text>" +
+
+      '<!-- Untreated 1x2 wood furring cable guard strips within 6 ft of hatch/NW closet + catwalk (0 roof screws) -->' +
+      '<line x1="' + px(140) + '" y1="' + py(64) + '" x2="' + px(198) + '" y2="' + py(64) + '" stroke="#7c4d12" stroke-width="2.0" stroke-dasharray="6 2"/>' +
+      '<line x1="' + px(140) + '" y1="' + py(84) + '" x2="' + px(198) + '" y2="' + py(84) + '" stroke="#7c4d12" stroke-width="2.0" stroke-dasharray="6 2"/>' +
+      '<line x1="' + px(294) + '" y1="' + py(96) + '" x2="' + px(352) + '" y2="' + py(96) + '" stroke="#7c4d12" stroke-width="2.0" stroke-dasharray="6 2"/>' +
+      '<text x="' + px(188) + '" y="' + py(52) + '" text-anchor="middle" font-size="5.3" font-weight="800" fill="#7c4d12">' + L("1×2 wood guards (0 roof screws)", "Guardacables 1×2 (0 tornillos techo)", "Бруски 1×2 (0 винтов в крышу)") + "</text>" +
 
       '<rect x="' + px(279.1) + '" y="' + py(5.4) + '" width="' + +(36.3 * SC).toFixed(1) + '" height="' + +(82.6 * SC).toFixed(1) + '" fill="#fbfcfb" stroke="#8a969b" stroke-width="1.2"/>' +
       '<text x="' + px(297.2) + '" y="' + py(47) + '" text-anchor="middle" font-size="6.0" font-weight="700" fill="#5d686d">' + L("Laundry", "Lav.", "Прач.") + "</text>" +
@@ -466,16 +475,16 @@
     }).join("");
     return '<details class="u4h-5slot-summary" style="margin-top:12px;padding:10px 12px;border:1px solid rgba(100,116,139,0.25);border-radius:8px;">' +
       '<summary style="cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center;">' +
-        '<span>Field Quick-Check Card (Where · Grab · Steps · Guard · Verify)</span>' +
+        '<span>' + L("Field Quick-Check Card (Where · Grab · Steps · Guard · Verify)", "Tarjeta Rápida de Campo (Dónde · Equipo · Pasos · Cuidado · Foto)", "Карточка проверки на месте") + '</span>' +
       '</summary>' +
       '<div style="margin-top:8px;display:flex;justify-content:flex-end;">' +
-        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">↻ Refresh</button>' +
+        '<button type="button" id="u4hRefreshBtn" class="u4h-btn" data-u4-refresh="1" onclick="if(window.U4PlanNav&&window.U4PlanNav.loadPlanTruth){window.U4PlanNav.loadPlanTruth(\'' + planId + '\',{liveRefresh:true,query:\'live_refresh=1\'});}event.stopPropagation();" style="padding:3px 8px;font-size:0.76rem;">' + L("↻ Refresh", "↻ Actualizar", "↻ Обновить") + '</button>' +
       '</div>' +
-      '<div data-crew-slot="where" style="margin-top:8px;"><strong>Where &amp; 0&quot; Datum:</strong> ' + esc(whereTxt) + '</div>' +
-      '<div data-crew-slot="grab" style="margin-top:6px;"><strong>Tools &amp; Materials:</strong> ' + esc(grabTxt) + '</div>' +
-      '<div data-crew-slot="actions" style="margin-top:6px;"><strong>Ordered Steps:</strong>' + rows + '</div>' +
-      '<div data-crew-slot="guard" style="margin-top:6px;color:#b91c1c;"><strong>Mistake Guard:</strong> ' + esc(guardTxt) + '</div>' +
-      '<div data-crew-slot="check" style="margin-top:6px;"><strong>Verification Photo Check:</strong> ' + esc(checkTxt) + '</div>' +
+      '<div data-crew-slot="where" style="margin-top:8px;"><strong>' + L('Where & 0" Datum:', 'Dónde y Cero 0":', 'Место и база 0":') + '</strong> ' + esc(whereTxt) + '</div>' +
+      '<div data-crew-slot="grab" style="margin-top:6px;"><strong>' + L("Tools & Materials:", "Herramientas y Materiales:", "Инструменты и материалы:") + '</strong> ' + esc(grabTxt) + '</div>' +
+      '<div data-crew-slot="actions" style="margin-top:6px;"><strong>' + L("Ordered Steps:", "Pasos en Orden:", "Шаги по порядку:") + '</strong>' + rows + '</div>' +
+      '<div data-crew-slot="guard" style="margin-top:6px;color:#b91c1c;"><strong>' + L("Mistake Guard:", "Evitar Errores:", "Защита от ошибок:") + '</strong> ' + esc(guardTxt) + '</div>' +
+      '<div data-crew-slot="check" style="margin-top:6px;"><strong>' + L("Verification Photo Check:", "Foto de Verificación:", "Фото-проверка:") + '</strong> ' + esc(checkTxt) + '</div>' +
     '</details>';
   }
 
@@ -665,6 +674,7 @@
               "<li>" + m.walkSheets + L(' sheets 4×8 of 23/32" OSB or 3/4" structural plywood for the 24" walkway (' + m.walkFt + ' ft; never 3/8").', ' hojas 4×8 de OSB 23/32" o triplay estructural 3/4" para el pasillo de 24" (' + m.walkFt + ' pies; nunca usar 3/8").', ' лист. 4×8 плиты OSB 23/32" или конструкционной фанеры 3/4" для мостков 24" (' + m.walkFt + ' фут.; фанеру 3/8" не брать).') + "</li>" +
               "<li>" + L('1 additional 4×8 sheet for the level 30" × 30" North service platform and removable hatch lid.', '1 hoja 4×8 adicional para la plataforma nivelada de 30" × 30" (lado Norte) y la tapa removible.', '1 дополнительный лист 4×8 для ровной сервисной площадки 30" × 30" с севера и съёмной крышки люка.') + "</li>" +
               "<li>" + L("Circuit #16 attic service: switched enclosed LED light at hatch + 120V GFCI outlet within 25 ft using Wago 221 levers.", "Circuito #16 en ático: lámpara LED cerrada con apagador en escotilla + contacto GFCI 120V a máx. 25 pies con Wago 221.", "Линия #16 чердака: закрытый светильник LED у люка + розетка GFCI 120В до 25 футов на клеммах Wago 221.") + "</li>" +
+              "<li>" + L("Untreated 1×2 wood furring cable guard strips within 6 ft of hatch or closet opening (at least cable height, zero roof screws, measure runs on site).", "Tiras de madera 1×2 sin tratar como guardacables a menos de 6 pies de escotilla o clóset (altura mínima del cable, cero tornillos al techo, medir tramos en sitio).", "Необработанные бруски 1×2 для защиты кабелей ближе 6 футов от люка (не ниже кабеля, ноль винтов в крышу, замер на месте).") + "</li>" +
               "<li>" + L("Keep temporary NW bedroom-closet opening open until both thermostat cable and permanent hatch are finished.", "Mantener abierta la abertura temporal del clóset NO de recámara hasta terminar el cable de termostato y la escotilla.", "Оставить открытым временный проём в потолке шкафа СЗ спальни до завершения протяжки кабеля термостата и монтажа постоянного люка.") + "</li>" +
             "</ul>" +
           "</div>" +
@@ -769,7 +779,18 @@
         "</div>" +
         stepPills +
         inner +
-        renderCanonical5SlotSummary("Stand on unconditioned landing outside Front Door 4; mark 24\" \u00d7 36\" finished-clear ceiling opening with 0\" from hall framing.", "Stud finder, chalk/blue tape, 4 sheets 4\u00d78 3/4\" OSB (3 walkway strips + 1 platform/lid), foam weatherstrip gasket.", ["Mark and photograph 24\" \u00d7 36\" ceiling outline outside Door 4 ONLY (cut zero joists/plaster).", "Verify joist direction, header framing, and CBC \u00a7711/714 common-landing fire-rating requirements at HVAC walkthrough.", "Stage 4\u00d7 4\u00d78 OSB sheets for 24\" catwalk + 30\"\u00d730\" service platform (>= 1-1/2\" clear below flat roof deck)."], "ACTIVE HOLD (6j3RvWmJ329qPCc7): Cut ZERO joists or ceiling plaster until HVAC walkthrough and landing rating check pass.", "Ceiling markout photo with tape measure saved to to-triage before any saw cut.", "attic-hatch") + pager +
+        renderCanonical5SlotSummary(
+          L('Stand on unconditioned 1906 landing outside Front Door 4; mark 24" × 36" finished-clear ceiling opening with 0" from hall framing.', 'Párate en el descanso común afuera de Puerta 4; traza abertura libre de 24" × 36" midiendo 0" desde el marco.', 'Встаньте на площадке снаружи двери 4; разметьте просвет 24" × 36" от 0" каркаса.'),
+          L('Stud finder, blue tape, 4 sheets 4×8 3/4" OSB, foam gasket, and untreated 1×2 wood furring cable guards (measure runs).', 'Detector de vigas, cinta azul, 4 hojas OSB 3/4" 4×8, empaque de espuma y tiras 1×2 guardacables (medir tramos).', 'Детектор балок, лента, 4 листа OSB 3/4" 4×8, уплотнитель и бруски 1×2 (по замеру).'),
+          [
+            L('Mark and photograph 24" × 36" ceiling outline outside Door 4 only; cut zero joists or plaster yet.', 'Trazar y fotografiar contorno de 24" × 36" afuera de Puerta 4 únicamente; no cortar vigas ni yeso aún.', 'Разметить и сфотографировать контур 24" × 36" у двери 4; балки и штукатурку пока не резать.'),
+            L('Confirm clear joist bay width and route obstructions before building uninsulated 3/4" plywood lid kit.', 'Confirmar separación libre entre vigas y obstáculos antes de armar tapa de triplay 3/4" sin aislante.', 'Проверить шаг балок и препятствия перед сборкой неутеплённой крышки 3/4".'),
+            L('Stage 4 sheets 4×8 OSB for 24" walkway and 30"×30" platform plus 1×2 wood cable guards (zero roof screws).', 'Preparar 4 hojas OSB 4×8 para pasillo de 24" y plataforma 30"×30" más tiras 1×2 guardacables (cero tornillos al techo).', 'Подготовить 4 листа OSB 4×8 для мостков 24" и площадки 30"×30" и бруски 1×2 (ноль винтов в крышу).')
+          ],
+          L('Active ceiling-cut hold: unrated 1906 landing confirmed, but cut zero joists or plaster until joist-bay and route photos pass.', 'Candado de corte activo: plafón 1906 no cortafuego confirmado, pero no cortar vigas ni yeso hasta validar fotos de vigas y ruta.', 'Пауза на вырез: потолок 1906 неогнестойкий, но балки не резать до проверки фото пролёта.'),
+          L('Upload ceiling markout photo with tape measure before making any saw cut.', 'Subir foto del trazo en plafón con cinta métrica antes de cualquier corte.', 'Загрузить фото разметки потолка с рулеткой до начала резки.'),
+          "attic-hatch"
+        ) + pager +
       "</div>";
 
     host.querySelectorAll("[data-step]").forEach(function (b) {

@@ -9,5 +9,5 @@
 ## Pausas Activas y Entregas Programadas
 - **Pausa · Todos los Cuartos — Fotos con Cinta Antes de Cerrar Muros:** No cubrir bastidores, impermeabilización ni cableado hasta subir y aprobar fotos con cinta métrica.
 - **Pausa · Ático y Subtablero — Cero Cortes en Vigas, Azotea o Subtablero:** Fotografiar solo el trazo de escotilla en Puerta 4 (cero cortes en vigas o techo); pausar muescas del [Subtablero](#plan:dining-subpanel) y guías ENT fuera de cocina.
-- **Lun 7 Dic (11am–3pm) — Estibar 43 Hojas de Tablaroca 1/2" Bajo Techo:** Estibar las 43 hojas de 1/2" en seco el lunes 7 de diciembre (sin descarga el 30 nov; no colgar hojas aún).
+- **Entrega Reportada Mar 1 Dic — Verificar 43 Hojas Tablaroca 1/2":** Confirmar conteo en obra, estado seco y estiba plana fuera de cocina (solo estiba — no colgar hojas aún).
 - **Lun 14 Dic (10am–2pm) — Pintar Lavandería y Meter Torre Antes de Puerta:** Terminar pintura de [lavandería](#laundry) antes del 14 dic y meter la torre LG antes de colgar la [puerta librero Murphy](#plan:murphy-door).

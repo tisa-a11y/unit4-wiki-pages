@@ -422,123 +422,186 @@
       '<text x="' + x.toFixed(1) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="middle" font-size="8.4" font-weight="800" font-family="ui-monospace,monospace" fill="' + (fg || "#ffffff") + '">' + esc(txt) + '</text></g>';
   }
 
+  function compassRoseTileSvg(cx, cy) {
+    return '<g transform="translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ')">' +
+      '<circle cx="0" cy="0" r="15" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>' +
+      '<text x="0" y="-5" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">' + esc(t("N", "N", "С")) + '</text>' +
+      '<text x="0" y="11" text-anchor="middle" font-size="7.8" fill="#475569">' + esc(t("S", "S", "Ю")) + '</text>' +
+      '<text x="9" y="3" text-anchor="middle" font-size="7.8" fill="#475569">' + esc(t("E", "E", "В")) + '</text>' +
+      '<text x="-9" y="3" text-anchor="middle" font-size="7.8" fill="#475569">' + esc(t("W", "O", "З")) + '</text>' +
+    '</g>';
+  }
+
   function buildStep1FloorSvg() {
-    var S = 4.2, ox = 84, oy = 42, W = 72.125, H = 82.125;
-    var svgW = Math.round(ox * 2 + W * S), svgH = Math.round(oy + H * S + 44);
+    var S = 4.2, ox = 86, oy = 48, W = 72.125, H = 82.125;
+    var svgW = Math.round(ox * 2 + W * S + 28), svgH = Math.round(oy + (H + 28) * S + 28);
+    function bx(x) { return ox + x * S; }
+    function by(y) { return oy + y * S; }
+    var doorHingeX = 7.5, doorLatchX = 35.5;
+    var swingArc = "M " + bx(doorLatchX).toFixed(1) + " " + by(H).toFixed(1) + " A " + (28 * S).toFixed(1) + " " + (28 * S).toFixed(1) + " 0 0 1 " + bx(doorHingeX).toFixed(1) + " " + by(H + 28).toFixed(1);
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 1:1 Bathroom Floor Grout and 3x12 Base Plan">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">STEP 1 · FLOOR GROUT (#93 WARM GRAY) &amp; 3"×12" BASE (1:1)</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0f172a">STEP 1 · FLOOR GROUT (#93 WARM GRAY) &amp; 3"×12" BASE (1:1)</text>' +
+      '<text x="' + bx(W / 2).toFixed(1) + '" y="40" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">← 72-1/8" Width (66"×32" Tub + East Valve Pocket) · 82-1/8" Depth →</text>' +
+      compassRoseTileSvg(svgW - 32, 70) +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.6"/>' +
-      '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (32 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
-      '<text x="' + (ox + W * S / 2).toFixed(1) + '" y="' + (oy + 17 * S).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#075985">Kohler 66"×32" Tub (Protect w/ Blanket)</text>' +
-      '<line x1="' + ox + '" y1="' + (oy + 56 * S).toFixed(1) + '" x2="' + (ox + W * S).toFixed(1) + '" y2="' + (oy + 56 * S).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.2"/>' +
-      '<line x1="' + (ox + 24 * S).toFixed(1) + '" y1="' + (oy + 32 * S).toFixed(1) + '" x2="' + (ox + 24 * S).toFixed(1) + '" y2="' + (oy + H * S).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.2"/>' +
-      '<line x1="' + (ox + 48 * S).toFixed(1) + '" y1="' + (oy + 32 * S).toFixed(1) + '" x2="' + (ox + 48 * S).toFixed(1) + '" y2="' + (oy + H * S).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.2"/>' +
-      '<polyline class="u4-orth-route" points="' + ox + ',' + (oy + 35 * S).toFixed(1) + ' ' + ox + ',' + (oy + H * S).toFixed(1) + ' ' + (ox + W * S).toFixed(1) + ',' + (oy + H * S).toFixed(1) + ' ' + (ox + W * S).toFixed(1) + ',' + (oy + 35 * S).toFixed(1) + '" fill="none" stroke="#0f766e" stroke-width="4"/>' +
-      badgeSvg(ox + W * S / 2, oy + 47 * S, "12\"×24\" FLOOR -> #93 WARM GRAY GROUT", "#334155", "#ffffff") +
-      badgeSvg(ox + W * S / 2, oy + 63 * S, "DRY PERIMETER -> 18 pcs 3\"×12\" BULLNOSE BASE", "#0f766e", "#ffffff") +
-      badgeSvg(ox + W * S / 2, oy + 74 * S, "COVER FULL FLOOR IN TAPED RAM BOARD", "#b45309", "#ffffff") +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">South 28" Outward Door (Finish Grouting Out Through Threshold) · N ↑</text>' +
+      '<rect x="' + ox + '" y="' + oy + '" width="' + (66 * S).toFixed(1) + '" height="' + (32 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
+      '<rect x="' + bx(66).toFixed(1) + '" y="' + oy + '" width="' + (6.125 * S).toFixed(1) + '" height="' + (32 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4 2"/>' +
+      '<text x="' + bx(33).toFixed(1) + '" y="' + by(17).toFixed(1) + '" text-anchor="middle" font-size="10.0" font-weight="800" fill="#075985">Kohler 66"×32" Tub (Protect w/ Blanket)</text>' +
+      '<line x1="' + ox + '" y1="' + by(56).toFixed(1) + '" x2="' + bx(W).toFixed(1) + '" y2="' + by(56).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.2"/>' +
+      '<line x1="' + bx(24).toFixed(1) + '" y1="' + by(32).toFixed(1) + '" x2="' + bx(24).toFixed(1) + '" y2="' + by(H).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.2"/>' +
+      '<line x1="' + bx(48).toFixed(1) + '" y1="' + by(32).toFixed(1) + '" x2="' + bx(48).toFixed(1) + '" y2="' + by(H).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.2"/>' +
+      /* 3x12 Bullnose Base broken cleanly at 28" South doorway */
+      '<polyline class="u4-orth-route" points="' + ox + ',' + by(35).toFixed(1) + ' ' + ox + ',' + by(H).toFixed(1) + ' ' + bx(doorHingeX).toFixed(1) + ',' + by(H).toFixed(1) + '" fill="none" stroke="#0f766e" stroke-width="4.2"/>' +
+      '<polyline class="u4-orth-route" points="' + bx(doorLatchX).toFixed(1) + ',' + by(H).toFixed(1) + ' ' + bx(W).toFixed(1) + ',' + by(H).toFixed(1) + ' ' + bx(W).toFixed(1) + ',' + by(35).toFixed(1) + '" fill="none" stroke="#0f766e" stroke-width="4.2"/>' +
+      '<line x1="' + bx(doorHingeX).toFixed(1) + '" y1="' + by(H).toFixed(1) + '" x2="' + bx(doorLatchX).toFixed(1) + '" y2="' + by(H).toFixed(1) + '" stroke="#ffffff" stroke-width="5"/>' +
+      '<line x1="' + bx(doorHingeX).toFixed(1) + '" y1="' + by(H).toFixed(1) + '" x2="' + bx(doorHingeX).toFixed(1) + '" y2="' + by(H + 28).toFixed(1) + '" stroke="#15803d" stroke-width="2.8"/>' +
+      '<path d="' + swingArc + '" fill="none" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5 3"/>' +
+      '<text x="' + bx(23).toFixed(1) + '" y="' + by(H + 15).toFixed(1) + '" text-anchor="middle" font-size="8.4" font-weight="800" fill="#166534">28" Outward Door (Grout Out Threshold · Base Stops at Jambs)</text>' +
+      badgeSvg(bx(W / 2), by(45.5), "12\"×24\" FLOOR -> #93 WARM GRAY GROUT", "#334155", "#ffffff") +
+      badgeSvg(bx(W / 2), by(60), "DRY PERIMETER -> 18 pcs 3\"×12\" BULLNOSE BASE", "#0f766e", "#ffffff") +
+      badgeSvg(bx(W / 2), by(73), "COVER FULL FLOOR IN TAPED RAM BOARD", "#b45309", "#ffffff") +
     '</svg></div>';
   }
 
   function buildStep2NicheSawSvg() {
-    var S = 4.0, ox = 42, oy = 46;
-    var svgW = 560, svgH = 290;
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 2 1:1 2x 24x48 Porcelain Niche Slab Cut Map">' +
+    var S = 3.8, ox = 36, oy = 48;
+    var svgW = 580, svgH = 304;
+    var s2Y = oy + 31 * S;
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 2 1:1 2x 24x48 Porcelain Niche Slab Cut Map and Cross Section">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="280" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">STEP 2 · 2× 24"×48" SLAB CUTS &amp; 4-STEP HIDDEN-EDGE ORDER (1:1)</text>' +
-      '<rect x="' + ox + '" y="' + oy + '" width="' + (48 * S).toFixed(1) + '" height="' + (24 * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
-      '<text x="' + (ox + 24 * S).toFixed(1) + '" y="' + (oy - 7) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">SLAB 1 (24"×48") — SEAMLESS 1-PIECE BACKS</text>' +
-      '<rect x="' + (ox + 8) + '" y="' + (oy + 8) + '" width="' + (19 * S).toFixed(1) + '" height="' + (11 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>' +
-      '<text x="' + (ox + 8 + 9.5 * S).toFixed(1) + '" y="' + (oy + 8 + 6 * S).toFixed(1) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#075985">1. Back: 11"×19"</text>' +
-      '<rect x="' + (ox + 22 * S).toFixed(1) + '" y="' + (oy + 8) + '" width="' + (14 * S).toFixed(1) + '" height="' + (7.5 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>' +
-      '<text x="' + (ox + 29 * S).toFixed(1) + '" y="' + (oy + 8 + 4.5 * S).toFixed(1) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="#075985">1. Back: 7.5"×14"</text>' +
-      '<rect x="' + ox + '" y="' + (oy + 29 * S).toFixed(1) + '" width="' + (48 * S).toFixed(1) + '" height="' + (24 * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
-      '<text x="' + (ox + 24 * S).toFixed(1) + '" y="' + (oy + 29 * S - 6).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">SLAB 2 (24"×48") — SILLS, JAMBS &amp; HEADS</text>' +
-      '<text x="' + (ox + 24 * S).toFixed(1) + '" y="' + (oy + 36 * S).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">2. Sills (1/4"/ft Pitch) · 3. Jambs ON Sill · 4. Top Heads</text>' +
-      '<rect x="274" y="46" width="256" height="214" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>' +
-      '<text x="402" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f766e">4-STEP HIDDEN-EDGE SECTION</text>' +
-      '<text x="290" y="96" font-size="9.5" font-weight="700" fill="#0f172a">1. Set 1-pc Back flat into RedGard</text>' +
-      '<text x="290" y="122" font-size="9.5" font-weight="700" fill="#0284c7">2. Set Sill overlapping Back (1/4"/ft pitch)</text>' +
-      '<text x="290" y="148" font-size="9.5" font-weight="700" fill="#0f766e">3. Stand Side Jambs ON TOP of Sill</text>' +
-      '<text x="290" y="174" font-size="9.5" font-weight="700" fill="#334155">4. Set Top Head last (measure framed opening)</text>' +
-      badgeSvg(402, 224, "ZERO METAL / ZERO SCHLUTER TRIM", "#dc2626", "#ffffff") +
+      '<text x="290" y="22" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0f172a">STEP 2 · 2× 24"×48" SLAB CUTS (1:1) &amp; 4-STEP HIDDEN-EDGE SECTION</text>' +
+      /* Slab 1 (1:1 48"x24"): Seamless 1-piece backs */
+      '<rect x="' + ox + '" y="' + oy + '" width="' + (48 * S).toFixed(1) + '" height="' + (24 * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.0"/>' +
+      '<text x="' + (ox + 24 * S).toFixed(1) + '" y="' + (oy - 6) + '" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">SLAB 1 (24"×48" · 1:1) — 1-PIECE BACKS</text>' +
+      '<rect x="' + (ox + 6) + '" y="' + (oy + 7) + '" width="' + (19 * S).toFixed(1) + '" height="' + (11 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>' +
+      '<text x="' + (ox + 6 + 9.5 * S).toFixed(1) + '" y="' + (oy + 7 + 6.2 * S).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#075985">Back 1: 11"×19"</text>' +
+      '<rect x="' + (ox + 22 * S).toFixed(1) + '" y="' + (oy + 7) + '" width="' + (14 * S).toFixed(1) + '" height="' + (7.5 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>' +
+      '<text x="' + (ox + 29 * S).toFixed(1) + '" y="' + (oy + 7 + 4.4 * S).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#075985">Back 2: 7.5"×14"</text>' +
+      /* Slab 2 (1:1 48"x24"): True-scale cut pieces for 2 sills, 4 jambs, 2 heads */
+      '<rect x="' + ox + '" y="' + s2Y.toFixed(1) + '" width="' + (48 * S).toFixed(1) + '" height="' + (24 * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.0"/>' +
+      '<text x="' + (ox + 24 * S).toFixed(1) + '" y="' + (s2Y - 6).toFixed(1) + '" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0f172a">SLAB 2 (24"×48" · 1:1) — SILLS, JAMBS &amp; HEADS</text>' +
+      '<rect x="' + (ox + 5) + '" y="' + (s2Y + 5).toFixed(1) + '" width="' + (19 * S).toFixed(1) + '" height="' + (4.25 * S).toFixed(1) + '" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.3"/>' +
+      '<rect x="' + (ox + 5) + '" y="' + (s2Y + 5 + 4.8 * S).toFixed(1) + '" width="' + (19 * S).toFixed(1) + '" height="' + (4.25 * S).toFixed(1) + '" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.3"/>' +
+      '<text x="' + (ox + 5 + 9.5 * S).toFixed(1) + '" y="' + (s2Y + 5 + 3.0 * S).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#115e59">2× Jambs 19"</text>' +
+      '<rect x="' + (ox + 21.5 * S).toFixed(1) + '" y="' + (s2Y + 5).toFixed(1) + '" width="' + (14 * S).toFixed(1) + '" height="' + (4.25 * S).toFixed(1) + '" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.3"/>' +
+      '<rect x="' + (ox + 21.5 * S).toFixed(1) + '" y="' + (s2Y + 5 + 4.8 * S).toFixed(1) + '" width="' + (14 * S).toFixed(1) + '" height="' + (4.25 * S).toFixed(1) + '" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.3"/>' +
+      '<text x="' + (ox + 28.5 * S).toFixed(1) + '" y="' + (s2Y + 5 + 3.0 * S).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#115e59">2× Jambs 14"</text>' +
+      '<rect x="' + (ox + 5) + '" y="' + (s2Y + 15.2 * S).toFixed(1) + '" width="' + (11 * S).toFixed(1) + '" height="' + (4.5 * S).toFixed(1) + '" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>' +
+      '<rect x="' + (ox + 13 * S).toFixed(1) + '" y="' + (s2Y + 15.2 * S).toFixed(1) + '" width="' + (7.5 * S).toFixed(1) + '" height="' + (4.5 * S).toFixed(1) + '" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>' +
+      '<rect x="' + (ox + 22 * S).toFixed(1) + '" y="' + (s2Y + 15.2 * S).toFixed(1) + '" width="' + (11 * S).toFixed(1) + '" height="' + (4.25 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#475569" stroke-width="1.3"/>' +
+      '<rect x="' + (ox + 34.5 * S).toFixed(1) + '" y="' + (s2Y + 15.2 * S).toFixed(1) + '" width="' + (7.5 * S).toFixed(1) + '" height="' + (4.25 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#475569" stroke-width="1.3"/>' +
+      '<text x="' + (ox + 24 * S).toFixed(1) + '" y="' + (s2Y + 22.8 * S).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#78350f">2× Sills (1/4"/ft Pitch) + 2× Heads</text>' +
+      /* Right Side: True Geometric Cross-Section Diagram of 4-Step Hidden-Edge Assembly */
+      '<rect x="242" y="42" width="320" height="242" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>' +
+      '<text x="402" y="61" text-anchor="middle" font-size="9.8" font-weight="800" fill="#0f766e">NICHE SIDE SECTION (HIDDEN RAW EDGES)</text>' +
+      /* Backer + RedGard cavity */
+      '<path d="M 278 74 L 278 228 L 352 228 L 352 198 L 296 198 L 296 102 L 352 102 L 352 74 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>' +
+      /* 1. Back piece */
+      '<rect x="298" y="104" width="10" height="92" fill="#bae6fd" stroke="#0284c7" stroke-width="1.6"/>' +
+      /* 4. Top Head */
+      '<rect x="308" y="104" width="44" height="9" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>' +
+      /* 3. Side Jamb standing ON Sill */
+      '<rect x="310" y="113" width="38" height="75" fill="rgba(204,251,241,0.55)" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 2"/>' +
+      /* 2. Pitched Sill (sloped 1/4"/ft forward into tub) */
+      '<polygon points="308,188 358,192 358,200 308,196" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>' +
+      /* Face wall tile overlapping front */
+      '<rect x="352" y="76" width="9" height="28" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>' +
+      '<rect x="352" y="200" width="9" height="28" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>' +
+      '<text x="372" y="96" font-size="8.2" font-weight="800" fill="#334155">4. Top Head (last)</text>' +
+      '<text x="372" y="132" font-size="8.2" font-weight="800" fill="#075985">1. Seamless Back (first)</text>' +
+      '<text x="372" y="160" font-size="8.2" font-weight="800" fill="#0f766e">3. Jamb stands ON Sill</text>' +
+      '<text x="372" y="194" font-size="8.2" font-weight="800" fill="#b45309">2. Sill: 1/4"/ft pitch →</text>' +
+      '<text x="372" y="218" font-size="7.8" font-weight="700" fill="#b91c1c">RedGard membrane behind</text>' +
+      badgeSvg(402, 260, "ZERO METAL / ZERO SCHLUTER TRIM", "#dc2626", "#ffffff") +
     '</svg></div>';
   }
 
   function buildStep3NorthWallSvg() {
-    var S = 4.4, ox = 76, oy = 40, W = 69.3125, H = 71.25;
+    var S = 4.3, ox = 76, oy = 54, W = 69.3125, H = 71.25;
     var svgW = Math.round(ox * 2 + W * S), svgH = Math.round(oy + H * S + 48);
     var lgTopY = oy + (93.25 - 58.0) * S;
     var smTopY = oy + (93.25 - 58.0) * S;
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 3 1:1 North Tub Back Wall Tile Elevation">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="23" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">NORTH TUB BACK WALL (69-5/16") · ← W 0" | E 69-5/16" →</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="20" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0f172a">NORTH TUB BACK WALL (69-5/16" · 1:1) · ← W 0" | E 69-5/16" →</text>' +
+      badgeSvg(ox + W * S / 2, 39, "RUN A TOP: 12 pcs 2\"×6\" GLOSSY BULLNOSE @ 93-1/4\" AFF", "#0f766e", "#ffffff") +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>' +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (2 * S).toFixed(1) + '" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>' +
-      badgeSvg(ox + W * S / 2, oy - 1, "RUN A TOP: 12 pcs 2\"×6\" GLOSSY BULLNOSE @ 93-1/4\" AFF", "#0f766e", "#ffffff") +
       '<rect x="' + (ox + 19 * S).toFixed(1) + '" y="' + lgTopY.toFixed(1) + '" width="' + (11 * S).toFixed(1) + '" height="' + (19 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>' +
-      '<text x="' + (ox + 24.5 * S).toFixed(1) + '" y="' + (lgTopY + 9.5 * S).toFixed(1) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#075985">11"×19"</text>' +
+      '<text x="' + (ox + 24.5 * S).toFixed(1) + '" y="' + (lgTopY + 8.5 * S).toFixed(1) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="#075985">11"×19"</text>' +
+      '<text x="' + (ox + 24.5 * S).toFixed(1) + '" y="' + (lgTopY + 11.5 * S).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0369a1">19"–30"</text>' +
       '<rect x="' + (ox + 37.5 * S).toFixed(1) + '" y="' + smTopY.toFixed(1) + '" width="' + (7.5 * S).toFixed(1) + '" height="' + (14 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>' +
-      '<text x="' + (ox + 41.25 * S).toFixed(1) + '" y="' + (smTopY + 7 * S).toFixed(1) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="#075985">7.5×14</text>' +
-      '<text x="' + (ox + W * S / 2).toFixed(1) + '" y="' + (lgTopY - 6).toFixed(1) + '" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0369a1">Side-by-Side Framed Niches (~39"–58" &amp; ~44"–58" AFF · Aligned @ 58" Head)</text>' +
+      '<text x="' + (ox + 41.25 * S).toFixed(1) + '" y="' + (smTopY + 6.2 * S).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#075985">7.5×14</text>' +
+      '<text x="' + (ox + 41.25 * S).toFixed(1) + '" y="' + (smTopY + 9.0 * S).toFixed(1) + '" text-anchor="middle" font-size="6.9" font-weight="700" fill="#0369a1">37.5"–45"</text>' +
+      '<text x="' + (ox + W * S / 2).toFixed(1) + '" y="' + (lgTopY - 7).toFixed(1) + '" text-anchor="middle" font-size="8.4" font-weight="800" fill="#0369a1">Staggered Niches (~39"–58" &amp; ~44"–58" AFF · Aligned @ 58" Head)</text>' +
       '<rect x="' + ox + '" y="' + (oy + (H - 2.625) * S).toFixed(1) + '" width="' + (W * S).toFixed(1) + '" height="' + (2.625 * S).toFixed(1) + '" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>' +
-      badgeSvg(ox + W * S / 2, oy + H * S - 22, "STARTER: 2-5/8\" ON 1/8\" SHIMS OVER MARBLE DECK (RIMLESS K-1821)", "#b45309", "#ffffff") +
+      badgeSvg(ox + W * S / 2, oy + H * S - 24, "STARTER: 2-5/8\" ON 1/8\" SHIMS OVER 22\" TUB DECK", "#b45309", "#ffffff") +
       '<line x1="' + (ox - 10) + '" y1="' + (oy + H * S).toFixed(1) + '" x2="' + (ox + W * S + 10).toFixed(1) + '" y2="' + (oy + H * S).toFixed(1) + '" stroke="#0f172a" stroke-width="3.2"/>' +
-      '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.5" font-weight="800" fill="#334155">← West Window Corner (0")</text>' +
-      '<text x="' + (ox + W * S).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.5" font-weight="800" fill="#334155">East Valve Corner (69-5/16") →</text>' +
+      '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.2" font-weight="800" fill="#334155">← West Window Corner (0")</text>' +
+      '<text x="' + (ox + W * S).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.2" font-weight="800" fill="#334155">East Valve Corner (69-5/16") →</text>' +
     '</svg></div>';
   }
 
   function buildStep4EastValveSvg() {
-    var S = 4.0, ox = 95, oy = 38, W = 50.0, H = 93.25;
-    var svgW = Math.round(ox * 2 + W * S + 70), svgH = Math.round(oy + H * S + 44);
+    var S = 4.0, ox = 86, oy = 54, W = 54.0, H = 93.25;
+    var svgW = Math.round(ox * 2 + W * S + 68), svgH = Math.round(oy + H * S + 46);
     function ey(aff) { return oy + (H - aff) * S; }
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 4 1:1 East Valve Wet Wall Tile Elevation">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">EAST VALVE WET WALL (0"–35" STOP) · ← N 0" | S →</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="20" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0f172a">EAST VALVE WET WALL (0"–35" STOP · 1:1) · ← N 0" | S →</text>' +
+      badgeSvg(ox + 22 * S, 39, "RUN B: 6 pcs 2\"×6\" @ 93-1/4\" + C1 2\"×2\" CORNER", "#0f766e", "#ffffff") +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>' +
       '<rect x="' + ox + '" y="' + ey(93.25).toFixed(1) + '" width="' + (35 * S).toFixed(1) + '" height="' + (71.25 * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
+      '<rect x="' + (ox + 35 * S).toFixed(1) + '" y="' + ey(43).toFixed(1) + '" width="' + (19 * S).toFixed(1) + '" height="' + (43 * S).toFixed(1) + '" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>' +
+      '<text x="' + (ox + 44.5 * S).toFixed(1) + '" y="' + ey(20).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">43" Dry Wainscot</text>' +
       '<rect x="' + (ox + 32 * S).toFixed(1) + '" y="' + ey(22).toFixed(1) + '" width="' + (3 * S).toFixed(1) + '" height="' + (22 * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>' +
-      '<rect x="' + ox + '" y="' + ey(22).toFixed(1) + '" width="' + (32 * S).toFixed(1) + '" height="' + (22 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>' +
-      '<text x="' + (ox + 16 * S).toFixed(1) + '" y="' + ey(10).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">32" Tub End</text>' +
+      /* 32" Tub End + 33" Stone Apron + 32" Halo Glass Screen / Wood Blocking Line (22"-80.25" AFF) */
+      '<rect x="' + ox + '" y="' + ey(22).toFixed(1) + '" width="' + (33 * S).toFixed(1) + '" height="' + (22 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>' +
+      '<text x="' + (ox + 16.5 * S).toFixed(1) + '" y="' + ey(10).toFixed(1) + '" text-anchor="middle" font-size="9.0" font-weight="800" fill="#334155">32" Tub + 33" Apron</text>' +
+      '<line x1="' + (ox + 32 * S).toFixed(1) + '" y1="' + ey(80.25).toFixed(1) + '" x2="' + (ox + 32 * S).toFixed(1) + '" y2="' + ey(22).toFixed(1) + '" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="6 3"/>' +
+      '<text x="' + (ox + 30.5 * S).toFixed(1) + '" y="' + ey(66).toFixed(1) + '" text-anchor="end" font-size="7.6" font-weight="800" fill="#0369a1">32" Glass Screen / Blocking</text>' +
       '<rect x="' + ox + '" y="' + ey(93.25).toFixed(1) + '" width="' + (33 * S).toFixed(1) + '" height="' + (2 * S).toFixed(1) + '" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>' +
       '<rect x="' + (ox + 33 * S).toFixed(1) + '" y="' + ey(91.25).toFixed(1) + '" width="' + (2 * S).toFixed(1) + '" height="' + (91.25 * S).toFixed(1) + '" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>' +
       '<rect x="' + (ox + 33 * S).toFixed(1) + '" y="' + ey(93.25).toFixed(1) + '" width="' + (2 * S).toFixed(1) + '" height="' + (2 * S).toFixed(1) + '" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>' +
       '<circle cx="' + (ox + 16 * S).toFixed(1) + '" cy="' + ey(46).toFixed(1) + '" r="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/>' +
       '<text x="' + (ox + 16 * S).toFixed(1) + '" y="' + (ey(46) + 3).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#92400e">Delta</text>' +
       '<circle cx="' + (ox + 16 * S).toFixed(1) + '" cy="' + ey(80).toFixed(1) + '" r="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>' +
-      badgeSvg(ox + 17 * S, oy - 2, "RUN B: 6 pcs 2\"×6\" @ 93-1/4\" + C1 2\"×2\" CORNER", "#0f766e", "#ffffff") +
-      badgeSvg(ox + 44 * S, ey(54), "RUN C: 16 pcs 2\"×6\" @ 35\"", "#0f172a", "#ffffff") +
-      '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.5" font-weight="800" fill="#b91c1c">← North Corner = Tape 0"</text>' +
-      '<text x="' + (ox + 35 * S).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">35" Plumb Stop →</text>' +
+      badgeSvg(ox + 45.5 * S, ey(56), "RUN C: 16 pcs 2\"×6\" @ 35\"", "#0f172a", "#ffffff") +
+      '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.2" font-weight="800" fill="#b91c1c">← North Corner = Tape 0"</text>' +
+      '<text x="' + (ox + 35 * S).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f766e">35" Plumb Stop →</text>' +
     '</svg></div>';
   }
 
   function buildStep5WestWindowSvg() {
-    var S = 4.0, ox = 95, oy = 38, W = 50.0, H = 93.25;
-    var svgW = Math.round(ox * 2 + W * S + 70), svgH = Math.round(oy + H * S + 44);
+    var S = 4.0, ox = 86, oy = 50, W = 54.0, H = 93.25;
+    var svgW = Math.round(ox * 2 + W * S + 68), svgH = Math.round(oy + H * S + 46);
     function wy(aff) { return oy + (H - aff) * S; }
     function wx(fromNorth) { return ox + (W - fromNorth) * S; }
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 5 1:1 West Window Wet Wall Below 43 Inch Sill">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">WEST WINDOW WET WALL (BELOW 43" SILL ONLY) · ← S | N 0" →</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0f172a">WEST WINDOW WET WALL (BELOW 43" SILL · 1:1) · ← S | N 0" →</text>' +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>' +
-      '<rect x="' + wx(33).toFixed(1) + '" y="' + wy(82).toFixed(1) + '" width="' + (28 * S).toFixed(1) + '" height="' + (39 * S).toFixed(1) + '" fill="#fee2e2" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/>' +
-      '<text x="' + wx(19).toFixed(1) + '" y="' + wy(64).toFixed(1) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#991b1b">Frosted Window + 1×6 Pine Casing</text>' +
-      '<text x="' + wx(19).toFixed(1) + '" y="' + wy(54).toFixed(1) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="#b91c1c">ZERO WALL TILE ABOVE 43" SILL</text>' +
-      '<line x1="' + wx(36).toFixed(1) + '" y1="' + wy(43).toFixed(1) + '" x2="' + wx(0).toFixed(1) + '" y2="' + wy(43).toFixed(1) + '" stroke="#0f172a" stroke-width="3.2"/>' +
+      /* Left of 35" stop: Dry 43" Wainscot Cap aligning directly into 43" Window Sill */
+      '<rect x="' + wx(54).toFixed(1) + '" y="' + wy(43).toFixed(1) + '" width="' + (19 * S).toFixed(1) + '" height="' + (43 * S).toFixed(1) + '" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>' +
+      '<text x="' + wx(44.5).toFixed(1) + '" y="' + wy(14).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="700" fill="#475569">43" Dry Wainscot</text>' +
+      /* Frosted Window + 5-1/4" (1x6) Solid Pine Casing whose South/Left outer edge aligns with 35" Sill/Tile Stop */
+      '<rect x="' + wx(35).toFixed(1) + '" y="' + wy(84.25).toFixed(1) + '" width="' + (34.25 * S).toFixed(1) + '" height="' + (41.25 * S).toFixed(1) + '" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>' +
+      '<rect x="' + wx(29.75).toFixed(1) + '" y="' + wy(79).toFixed(1) + '" width="' + (23.75 * S).toFixed(1) + '" height="' + (36 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>' +
+      '<text x="' + wx(17.875).toFixed(1) + '" y="' + wy(64).toFixed(1) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="#075985">Frosted Window + 5-1/4" Pine Casing</text>' +
+      '<text x="' + wx(17.875).toFixed(1) + '" y="' + wy(54).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#b91c1c">ZERO WALL TILE ABOVE 43" SILL</text>' +
+      /* Continuous 43" Sill / Wainscot Cap datum + 35" Wet Tile Zone Below Sill */
+      '<line x1="' + wx(54).toFixed(1) + '" y1="' + wy(43).toFixed(1) + '" x2="' + wx(0).toFixed(1) + '" y2="' + wy(43).toFixed(1) + '" stroke="#0f172a" stroke-width="3.0"/>' +
       '<rect x="' + wx(35).toFixed(1) + '" y="' + wy(43).toFixed(1) + '" width="' + (35 * S).toFixed(1) + '" height="' + (21 * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
       '<rect x="' + wx(35).toFixed(1) + '" y="' + wy(22).toFixed(1) + '" width="' + (3 * S).toFixed(1) + '" height="' + (22 * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>' +
       '<rect x="' + wx(35).toFixed(1) + '" y="' + wy(43).toFixed(1) + '" width="' + (2 * S).toFixed(1) + '" height="' + (43 * S).toFixed(1) + '" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>' +
       '<rect x="' + wx(32).toFixed(1) + '" y="' + wy(22).toFixed(1) + '" width="' + (32 * S).toFixed(1) + '" height="' + (22 * S).toFixed(1) + '" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>' +
-      '<text x="' + wx(16).toFixed(1) + '" y="' + wy(10).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">32" Tub End</text>' +
-      badgeSvg(wx(17.5), wy(33), "3\"×6\" TILE STOPS AT 43\" SILL", "#0284c7", "#ffffff") +
-      badgeSvg(wx(42), wy(25), "RUN D: 8 pcs 2\"×6\" @ 35\"", "#0f766e", "#ffffff") +
-      badgeSvg(wx(25), wy(88), "WET WALL GROUT: #77 FROST + 100% SILICONE", "#0f172a", "#ffffff") +
-      '<text x="' + wx(35).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f766e">← 35" Plumb Stop</text>' +
-      '<text x="' + wx(0).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.5" font-weight="800" fill="#b91c1c">North Corner = Tape 0" →</text>' +
+      '<text x="' + wx(16).toFixed(1) + '" y="' + wy(10).toFixed(1) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#334155">32" Tub End</text>' +
+      badgeSvg(wx(16.5), wy(33), "3\"×6\" TILE STOPS AT 43\" SILL", "#0284c7", "#ffffff") +
+      badgeSvg(wx(44.5), wy(27), "RUN D: 8 pcs 2\"×6\" @ 35\"", "#0f766e", "#ffffff") +
+      badgeSvg(wx(25), wy(90), "WET WALL GROUT: #77 FROST + 100% SILICONE", "#0f172a", "#ffffff") +
+      '<text x="' + wx(35).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f766e">← 35" Sill &amp; Bullnose Stop</text>' +
+      '<text x="' + wx(0).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.2" font-weight="800" fill="#b91c1c">North Corner = Tape 0" →</text>' +
     '</svg></div>';
   }
 

@@ -1478,7 +1478,7 @@
 
   async function hydrateFromLocalJson() {
     try {
-      const resp = await fetch('../hvac-layout-plan-data.json', { cache: 'no-store' });
+      const resp = await fetch('../../content/data/hvac-layout-plan-data.json', { cache: 'no-store' });
       if (resp.ok) {
         const j = await resp.json();
         state = mergeServerData(j);

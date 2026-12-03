@@ -119,74 +119,129 @@
   }
 
   function buildStep1CanSvg() {
-    var S = 3.8, ox = 74, oy = 38, W = 54.0, H = 84.0;
-    var svgW = 540, svgH = Math.round(oy + H * S + 40);
+    var S = 2.9, ox = 52, oy = 38, W = 54.0, H = 104.0;
+    var svgW = 560, svgH = Math.round(oy + H * S + 38);
     function py(aff) { return oy + (H - aff) * S; }
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Dining Subpanel Mounting and Wall Clearance">' +
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Dining Subpanel Mounting, Option A Trim, and Shared Cavity Cutaway">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="270" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">STEP 1 · DINING SUBPANEL BOX (EATON BRP20L125G · 1:1)</text>' +
+      '<text x="280" y="22" text-anchor="middle" font-size="11.4" font-weight="800" fill="#0f172a">STEP 1 · DINING SUBPANEL (EATON BRP20L125G · 1:1) &amp; 80A FEEDER HOLD</text>' +
+      /* Left: 1:1 Dining West Wall Elevation w/ Option A Frame (41"-99" AFF, NO chair rail) */
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
-      '<rect x="' + (ox + 12 * S).toFixed(1) + '" y="' + py(78).toFixed(1) + '" width="' + (30 * S).toFixed(1) + '" height="' + (78 * S).toFixed(1) + '" fill="#ecfdf5" stroke="#15803d" stroke-width="1.6" stroke-dasharray="5 3"/>' +
-      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(14).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#166534">30"W × 36"D × 78"H Clear Space</text>' +
-      '<rect x="' + (ox + 19.8 * S).toFixed(1) + '" y="' + py(75.5).toFixed(1) + '" width="' + (14.31 * S).toFixed(1) + '" height="' + (21 * S).toFixed(1) + '" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.4"/>' +
-      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(66).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">BRP20L125G</text>' +
-      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(50).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="700" fill="#334155">Center 65" AFF (&lt;=79" Top)</text>' +
-      '<rect x="312" y="54" width="206" height="240" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>' +
-      '<text x="415" y="76" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">SHARED STUD CAVITY CUTAWAY</text>' +
-      '<text x="324" y="104" font-size="9" font-weight="700" fill="#0f172a">• Can Depth: 3-7/8" in 4-1/2" studs</text>' +
-      '<text x="324" y="128" font-size="9" font-weight="800" fill="#b91c1c">• Kitchen East Back Gap: 1/8"–5/8"</text>' +
-      '<text x="324" y="152" font-size="9" font-weight="700" fill="#991b1b">• ZERO screws / back entries behind!</text>' +
-      '<text x="324" y="176" font-size="9" font-weight="700" fill="#0369a1">• Zero Dining outlets on panel wall</text>' +
-      '<text x="324" y="200" font-size="9" font-weight="800" fill="#b45309">• HOLD side notches until 80A/#4</text>' +
-      '<text x="324" y="216" font-size="9" font-weight="800" fill="#b45309">  vs 100A/#3 feeder check clears</text>' +
-      '<text x="270" y="' + (oy + H * S + 22) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Dining Side (Faces Room) · Top Breaker Handle Strictly &lt;= 79" AFF (CEC 240.24)</text>' +
+      '<rect x="' + (ox + 6 * S).toFixed(1) + '" y="' + py(99).toFixed(1) + '" width="' + (42 * S).toFixed(1) + '" height="' + (58 * S).toFixed(1) + '" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 2"/>' +
+      '<rect x="' + (ox + 6 * S).toFixed(1) + '" y="' + py(37).toFixed(1) + '" width="' + (42 * S).toFixed(1) + '" height="' + (23.5 * S).toFixed(1) + '" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 2"/>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(94.5).toFixed(1) + '" text-anchor="middle" font-size="6.9" font-weight="700" fill="#475569">Option A Upper Frame</text>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(90.5).toFixed(1) + '" text-anchor="middle" font-size="6.7" font-weight="700" fill="#475569">41"–99" (No Chair Rail)</text>' +
+      '<rect x="' + (ox + 12 * S).toFixed(1) + '" y="' + py(78).toFixed(1) + '" width="' + (30 * S).toFixed(1) + '" height="' + (78 * S).toFixed(1) + '" fill="rgba(236,253,245,0.65)" stroke="#15803d" stroke-width="1.6" stroke-dasharray="5 3"/>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(21).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#166534">30"W × 36"D Clear</text>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(16.5).toFixed(1) + '" text-anchor="middle" font-size="6.9" font-weight="700" fill="#166534">78"H Working Space</text>' +
+      '<rect x="' + (ox + 19.8 * S).toFixed(1) + '" y="' + py(75.5).toFixed(1) + '" width="' + (14.31 * S).toFixed(1) + '" height="' + (21 * S).toFixed(1) + '" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.2"/>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(66).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">BRP20L125G</text>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(48.5).toFixed(1) + '" text-anchor="middle" font-size="6.8" font-weight="700" fill="#334155">65" CL (54"–76" Cover)</text>' +
+      /* Right: Side-Section Cutaway of Shared 4-1/2" Dining/Kitchen Wall + 77"-121.5" Riser */
+      '<rect x="234" y="42" width="308" height="292" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>' +
+      '<text x="388" y="61" text-anchor="middle" font-size="9.6" font-weight="800" fill="#991b1b">SHARED 4-1/2" STUD CAVITY SECTION</text>' +
+      /* Stud bay graphic (x=254..322) */
+      '<rect x="252" y="74" width="8" height="214" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>' +
+      '<rect x="260" y="74" width="54" height="92" fill="#fef3c7" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 2"/>' +
+      '<rect x="314" y="74" width="5" height="92" fill="#dc2626"/>' +
+      '<rect x="260" y="168" width="46.5" height="96" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>' +
+      '<rect x="306.5" y="168" width="7.5" height="96" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>' +
+      '<rect x="319" y="74" width="8" height="214" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>' +
+      '<text x="256" y="302" text-anchor="middle" font-size="7.2" font-weight="800" fill="#0f172a">Dining</text>' +
+      '<text x="323" y="302" text-anchor="middle" font-size="7.2" font-weight="800" fill="#991b1b">Kitchen</text>' +
+      /* Callouts */
+      '<text x="338" y="96" font-size="8.2" font-weight="800" fill="#991b1b">77"–121.5" AFF: 15-Cable Riser</text>' +
+      '<text x="338" y="110" font-size="7.8" font-weight="700" fill="#b45309">1/16" steel plates (behind E-U2)</text>' +
+      '<text x="338" y="138" font-size="8.2" font-weight="800" fill="#0369a1">Feeder Locked: 80A (#4 Cu / 1" EMT)</text>' +
+      '<text x="338" y="152" font-size="7.6" font-weight="700" fill="#475569">(100A / #3 Cu retired Dec 2)</text>' +
+      '<text x="338" y="186" font-size="8.2" font-weight="800" fill="#0f172a">3-7/8" Can in 4-1/2" Studs</text>' +
+      '<text x="338" y="202" font-size="8.0" font-weight="800" fill="#b91c1c">1/8"–5/8" Kitchen Back Gap</text>' +
+      '<text x="338" y="218" font-size="7.8" font-weight="700" fill="#991b1b">ZERO screws / boxes 53"–121.5"!</text>' +
+      '<text x="338" y="246" font-size="8.0" font-weight="800" fill="#b45309">HOLD side notches &amp; wall close</text>' +
+      '<text x="338" y="260" font-size="7.5" font-weight="700" fill="#92400e">pending PG&amp;E / main breaker check</text>' +
+      '<text x="280" y="' + (oy + H * S + 22) + '" text-anchor="middle" font-size="8.8" font-weight="700" fill="#334155">Dining West Wall (23-7/8" N of Window Casing) · Top Breaker Handle &lt;= 79" AFF</text>' +
     '</svg></div>';
   }
 
   function buildStep2BusSvg() {
-    var svgW = 580, svgH = 390;
+    var svgW = 580, svgH = 454;
     var rowsSvg = "";
     for (var r = 0; r < 10; r++) {
       var leftSp = SLOTS[r * 2];
       var rightSp = SLOTS[r * 2 + 1];
-      var y = 56 + r * 31;
+      var y = 54 + r * 30;
       [leftSp, rightSp].forEach(function (sl, side) {
         var x = side === 0 ? 34 : 298;
         var isSel = state.selSlot === sl.sp;
         var fill = sl.spare ? "#f8fafc" : (sl.df ? "#fef3c7" : "#f0fdfa");
         var stroke = isSel ? "#0f172a" : (sl.spare ? "#cbd5e1" : (sl.df ? "#d97706" : "#0f766e"));
+        var wCompact = String(sl.wire || "").replace(/^100%\s*/i, "").replace(/\s*homerun.*$/i, "").replace(/\s*[—\-]\s*EMT.*$/i, " EMT").replace(/\s*\+\s*14\/3.*$/i, "+14/3").slice(0, 26);
         rowsSvg += '<g data-slot="' + sl.sp + '" style="cursor:pointer;">' +
-          '<rect x="' + x + '" y="' + y + '" width="248" height="26" rx="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (isSel ? 2.6 : 1.4) + '"/>' +
-          '<text x="' + (x + 10) + '" y="' + (y + 17) + '" font-size="9.2" font-weight="800" font-family="ui-monospace,monospace" fill="#0f172a">#' + sl.sp + ' ' + esc(sl.code) + ' (' + esc(sl.amps) + ' · ' + esc(sl.wire) + ')</text>' +
+          '<rect x="' + x + '" y="' + y + '" width="248" height="25" rx="5" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (isSel ? 2.6 : 1.4) + '"/>' +
+          '<text x="' + (x + 8) + '" y="' + (y + 16.5) + '" font-size="8.6" font-weight="800" font-family="ui-monospace,monospace" fill="#0f172a">#' + sl.sp + ' ' + esc(sl.code) + ' (' + esc(sl.amps) + ' · ' + esc(wCompact) + ')</text>' +
         '</g>';
       });
     }
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 2 20-Space Eaton BRP20L125G Breaker Map">' +
+    var jbs = [
+      ["KIT-W", "#3,#7,#8"], ["KIT-S", "#2,#5,#6"], ["KIT-LT", "#9"],
+      ["BATH", "#13"], ["LAUN", "#14"], ["COMMON", "#10"], ["SMOKE", "#12"]
+    ];
+    var jbSvg = '<rect x="24" y="362" width="532" height="80" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.6"/>' +
+      '<text x="290" y="378" text-anchor="middle" font-size="8.4" font-weight="800" fill="#312e81">7 ATTIC 4-11/16" METAL J-BOX SPINE + JOIST-MOUNTED 1×2 WOOD CABLE GUARDS (0 ROOF SCREWS)</text>';
+    jbs.forEach(function (jb, idx) {
+      var jx = 34 + idx * 74;
+      jbSvg += '<rect x="' + jx + '" y="388" width="68" height="44" rx="4" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>' +
+        '<text x="' + (jx + 34) + '" y="404" text-anchor="middle" font-size="7.3" font-weight="800" fill="#713f12">JB-' + jb[0] + '</text>' +
+        '<text x="' + (jx + 34) + '" y="421" text-anchor="middle" font-size="7.0" font-weight="700" fill="#92400e">' + jb[1] + '</text>';
+    });
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 2 20-Space Eaton BRP20L125G Breaker Map and 7 Attic J-Boxes">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="290" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">EATON BRP20L125G · 20-SPACE BREAKER DIRECTORY (TAP ANY SPACE)</text>' +
-      '<text x="290" y="42" text-anchor="middle" font-size="9.2" font-weight="700" fill="#475569">15 Active Circuits (#1–#10, #12 SMOKE-LT, #13–#16) + 5 Open Spares (#11, #17–#20) · 7 Attic Metal J-Boxes</text>' +
+      '<text x="290" y="23" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0f172a">EATON BRP20L125G · 20-SPACE DIRECTORY (80A / #4 CU FEEDER · TAP ANY SPACE)</text>' +
+      '<text x="290" y="40" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">15 Active Circuits (#1–#10, #12 SMOKE-LT, #13–#16) + 5 Open Spares (#11, #17–#20)</text>' +
       rowsSvg +
+      jbSvg +
     '</svg></div>';
   }
 
   function buildStep3BusbarSvg() {
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 560 270" role="img" aria-label="Step 3 Subpanel Floating Neutral and Ground Bar Separation">' +
-      '<rect x="0" y="0" width="560" height="270" fill="#f8fafc" rx="8"/>' +
-      '<text x="280" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">STEP 3 · SUBPANEL FLOATING NEUTRAL vs. BONDED GROUND (Isolated Neutral)</text>' +
-      '<rect x="34" y="44" width="234" height="196" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="2.2"/>' +
-      '<text x="151" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="#075985">FLOATING NEUTRAL BAR (ISOLATED)</text>' +
-      '<text x="48" y="96" font-size="9.2" font-weight="700" fill="#0f172a">• DO NOT install green bonding screw!</text>' +
-      '<text x="48" y="120" font-size="9.2" font-weight="700" fill="#0f172a">• Land 1 white neutral per hole ONLY</text>' +
-      '<text x="48" y="144" font-size="9.2" font-weight="700" fill="#0f172a">• AFCI/DF white pigtails -> Neutral bar</text>' +
-      '<text x="48" y="168" font-size="9.2" font-weight="700" fill="#0369a1">• Branch circuit white -> Breaker LOAD N</text>' +
-      '<text x="48" y="192" font-size="9.2" font-weight="800" fill="#b91c1c">• Keep #5 DW &amp; #6 GD neutrals separate</text>' +
-      '<rect x="292" y="44" width="234" height="196" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2.2"/>' +
-      '<text x="409" y="68" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">EQUIPMENT GROUND BAR (BONDED)</text>' +
-      '<text x="306" y="96" font-size="9.2" font-weight="700" fill="#0f172a">• Bonded directly to steel BRP20L125G can</text>' +
-      '<text x="306" y="120" font-size="9.2" font-weight="700" fill="#0f172a">• Land bare Cu branch grounds here</text>' +
-      '<text x="306" y="144" font-size="9.2" font-weight="700" fill="#0f172a">• Torque lugs to Eaton door label spec</text>' +
-      '<text x="306" y="168" font-size="9.2" font-weight="700" fill="#15803d">• Install BRLWCS lock-off on #8 Hood</text>' +
-      '<text x="306" y="192" font-size="9.2" font-weight="800" fill="#0f766e">• Snap open-cover photo before closing</text>' +
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 560 286" role="img" aria-label="Step 3 Subpanel Floating Neutral, AFCI Pigtail, and Bonded Ground Bar Schematic">' +
+      '<rect x="0" y="0" width="560" height="286" fill="#f8fafc" rx="8"/>' +
+      '<text x="280" y="22" text-anchor="middle" font-size="11.4" font-weight="800" fill="#0f172a">STEP 3 · ISOLATED NEUTRAL BAR, AFCI PIGTAILS &amp; BONDED GROUND SCHEMATIC</text>' +
+      /* Outer steel subpanel enclosure */
+      '<rect x="28" y="36" width="504" height="234" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>' +
+      '<text x="280" y="54" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e3a8a">80A / #4 AWG CU INCOMING FEEDER (L1 · L2 · N · EGC IN 1" EXTERIOR EMT)</text>' +
+      /* Left: Isolated Floating Neutral Bar */
+      '<rect x="48" y="72" width="142" height="178" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>' +
+      '<text x="119" y="90" text-anchor="middle" font-size="8.6" font-weight="800" fill="#075985">FLOATING NEUTRAL</text>' +
+      '<text x="119" y="103" text-anchor="middle" font-size="7.4" font-weight="800" fill="#dc2626">(ISOLATED ON INSULATORS)</text>' +
+      '<rect x="98" y="114" width="42" height="92" rx="3" fill="#e2e8f0" stroke="#0284c7" stroke-width="1.6"/>' +
+      [126, 144, 162, 180, 196].map(function (cy) {
+        return '<circle cx="119" cy="' + cy + '" r="4.2" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>';
+      }).join("") +
+      '<text x="119" y="222" text-anchor="middle" font-size="7.5" font-weight="800" fill="#b91c1c">NO Green Bond Screw!</text>' +
+      '<text x="119" y="236" text-anchor="middle" font-size="7.3" font-weight="700" fill="#0f172a">1 White Wire Per Hole</text>' +
+      /* Center: AFCI / Dual-Func Breaker + Coiled Pigtail + Branch Load N */
+      '<rect x="214" y="88" width="132" height="132" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
+      '<text x="280" y="108" text-anchor="middle" font-size="8.4" font-weight="800" fill="#92400e">AFCI / DF BREAKER</text>' +
+      '<text x="280" y="122" text-anchor="middle" font-size="7.3" font-weight="700" fill="#78350f">(#8 Hood: Add BRLWCS Lock)</text>' +
+      '<polyline class="u4-orth-route" points="214,144 140,144" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="4 2"/>' +
+      '<text x="280" y="147" text-anchor="middle" font-size="7.4" font-weight="800" fill="#0369a1">← White Pigtail to N Bar</text>' +
+      '<polyline class="u4-orth-route" points="256,220 256,256" fill="none" stroke="#0f172a" stroke-width="2.4"/>' +
+      '<polyline class="u4-orth-route" points="304,220 304,256" fill="none" stroke="#0284c7" stroke-width="2.4"/>' +
+      '<text x="280" y="176" text-anchor="middle" font-size="7.4" font-weight="800" fill="#0f172a">Branch White -&gt; LOAD N</text>' +
+      '<text x="280" y="192" text-anchor="middle" font-size="7.4" font-weight="800" fill="#b91c1c">#5 DW &amp; #6 GD Separate</text>' +
+      '<text x="280" y="264" text-anchor="middle" font-size="7.5" font-weight="800" fill="#334155">↓ Branch Hot &amp; Neutral Out</text>' +
+      /* Right: Bonded Equipment Ground Bar */
+      '<rect x="370" y="72" width="142" height="178" rx="6" fill="#ecfdf5" stroke="#15803d" stroke-width="2"/>' +
+      '<text x="441" y="90" text-anchor="middle" font-size="8.6" font-weight="800" fill="#166534">GROUND BAR (EGC)</text>' +
+      '<text x="441" y="103" text-anchor="middle" font-size="7.4" font-weight="800" fill="#15803d">(BONDED TO STEEL CAN)</text>' +
+      '<rect x="420" y="114" width="42" height="92" rx="3" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>' +
+      [126, 144, 162, 180, 196].map(function (cy) {
+        return '<circle cx="441" cy="' + cy + '" r="4.2" fill="#166534" stroke="#ffffff" stroke-width="1.1"/>';
+      }).join("") +
+      '<polyline class="u4-orth-route" points="441,206 441,256" fill="none" stroke="#15803d" stroke-width="2.4"/>' +
+      '<text x="441" y="224" text-anchor="middle" font-size="7.4" font-weight="800" fill="#166534">Bare Cu Grounds Here</text>' +
+      '<text x="441" y="238" text-anchor="middle" font-size="7.2" font-weight="700" fill="#0f172a">Torque to Door Chart</text>' +
     '</svg></div>';
   }
 
@@ -245,9 +300,9 @@
           },
           {
             id: "p1d",
-            en: "Hold stud side notches and wall closure until the 80A vs 100A main feeder size is confirmed.",
-            es: "Pausar muescas laterales y cierre del muro hasta confirmar el alimentador principal de 80A vs 100A.",
-            ru: "Не делайте боковые вырезы в стойках и не зашивайте стену до сверки фидера 80А/100А."
+            en: "Hold stud side notches and wall closure until the 80A feeder routing and main breaker details clear.",
+            es: "Pausar muescas laterales y cierre del muro hasta confirmar ruta y breaker del alimentador de 80A.",
+            ru: "Не делайте боковые вырезы в стойках и не зашивайте стену до сверки трассы и автомата фидера 80А."
           }
         ],
         guardEn: "Do NOT cut stud side notches, bring cables through the panel back, or close the wall before feeder sign-off.",
@@ -482,7 +537,7 @@
       : "../../wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf";
 
     var top = '<div class="u4h-datum-strip">' +
-      '<span><strong>' + esc(t("Enclosure:", "Gabinete:", "Щит:")) + '</strong> Eaton BRP20L125G (20 Spaces: 15 Active + 5 Spares) · Top handle max 79" high</span>' +
+      '<span><strong>' + esc(t("Enclosure:", "Gabinete:", "Щит:")) + '</strong> ' + esc(t('Eaton BRP20L125G (20 Spaces: 15 Active + 5 Spares) · Top handle max 79" high', 'Eaton BRP20L125G (20 Espacios: 15 Activos + 5 Libres) · Manija superior máx. 79" alto', 'Eaton BRP20L125G (20 мест: 15 рабочих + 5 резерв) · Верхний рычаг макс. 79"')) + '</span>' +
       '<details class="u4h-quiet-opts">' +
         '<summary>' + esc(t("Options & Room Plans ▾", "Opciones y Cuartos ▾", "Опции и комнаты ▾")) + '</summary>' +
         '<div class="u4h-quiet-opts-body">' +

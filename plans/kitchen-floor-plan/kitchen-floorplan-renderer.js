@@ -93,11 +93,11 @@
       { id: 'S-F1', wall: 'South', type: 'Filler', order: 5, label_en: 'South End Pull-Out / Filler (6" vs 12" Option)', label_es: 'Relleno / Extraíble Sur (Opción 6" vs 12")', station_start_in: 102, width_in: 6, depth_in: 24, height_in: 34.5, measure_boundary: 'to_casing_edge', status: 'Open Option', editable_width: true, note_en: 'Toggle 6" vs 12" to check rear door casing (114"/115") & narrowest clear walkway with overhang.', note_es: 'Alterna 6" vs 12" para verificar chambrana (114"/115") y paso libre mínimo con vuelo.' },
       { id: 'S-U1', wall: 'South', type: 'Wall Closure', order: 6, label_en: 'Weatherproof and cover former pie-safe', label_es: 'Sellar y tapar el nicho de la antigua alacena', station_start_in: 26, width_in: null, depth_in: null, height_in: null, provisional_width_in: 33, provisional_height_in: 44, bottom_aff_in: 36, measure_boundary: 'rough_opening', status: 'Verify on Site', editable_width: true, note_en: 'Verify on mockup / measure on site. Existing opening approx 26"–59" from SE, top approx 80".', note_es: 'Verificar en maqueta / medir en obra. Abertura aprox 26"–59" desde SE, altura ~80".' },
       { id: 'S-U2', wall: 'South', type: 'Wall Upper', order: 7, label_en: 'Optional South Flanking Wall Upper (TBD)', label_es: 'Gabinete Alto Opcional Sur (Por Definir)', station_start_in: 0, width_in: null, depth_in: 12, height_in: null, provisional_width_in: 24, provisional_height_in: 40.4375, bottom_aff_in: 55.125, measure_boundary: 'to_casing_edge', status: 'Open Option', editable_width: true, note_en: 'Verify on mockup / measure on site.', note_es: 'Verificar en maqueta / medir en obra.' },
-      { id: 'E-B1', wall: 'East', type: 'Base', order: 1, label_en: 'Shared SE L-Corner Return (Coupled w/ South)', label_es: 'Retorno Esquinero SE (Acoplado con Sur)', station_start_in: 0, width_in: 36, depth_in: 24, height_in: 34.5, measure_boundary: 'wall_to_wall', status: 'Verify on Site', editable_width: true, coupled_id: 'S-B1', note_en: '0"–36" North from SE. Overlaps Dining Subpanel zone (no screws 53"–77").', note_es: '0"–36" al Norte desde SE. Cruza zona Dining Subpanel (sin tornillos 53"–77").' },
-      { id: 'E-B2', wall: 'East', type: 'Base', order: 2, label_en: 'East Drawer Base Cabinet (24")', label_es: 'Gabinete Bajo Cajones Este (24")', station_start_in: 36, width_in: 18, depth_in: 24, height_in: 34.5, measure_boundary: 'wall_to_wall', status: 'Verify on Site', editable_width: true, note_en: '36"–60" North from SE between corner box and fridge.', note_es: '36"–60" al Norte desde SE entre esquinero y refri.' },
-      { id: 'E-A1', wall: 'East', type: 'Appliance Bay', order: 3, label_en: 'Haier Counter-Depth Fridge Bay (QJS15HYRFS)', label_es: 'Claro Refrigerador Haier (QJS15HYRFS)', station_start_in: 54, width_in: 28, depth_in: 28.5625, height_in: 69.875, measure_boundary: 'clear_between_casings', status: 'Locked', editable_width: true, note_en: '60"–88" North from SE. 27-9/16" W × 26-9/16" D + 2" rear gap. NOTHING above fridge.', note_es: '60"–88" al Norte desde SE. 27-9/16" × 26-9/16" + 2" atrás. NADA arriba.' },
-      { id: 'E-U1', wall: 'East', type: 'Wall Upper', order: 4, label_en: 'Optional East SE Corner Upper (24")', label_es: 'Gabinete Alto Esquinero Opcional Este (24")', station_start_in: 0, width_in: 24, depth_in: 12, height_in: 40.4375, bottom_aff_in: 55.125, measure_boundary: 'wall_to_wall', status: 'Open Option', editable_width: true, note_en: 'Verify on mockup / measure on site. Check Subpanel no-screw zone 53"–77".', note_es: 'Verificar en maqueta / medir en obra. Revisar zona sin tornillos Subtablero.' },
-      { id: 'E-U2', wall: 'East', type: 'Wall Upper', order: 5, label_en: 'Optional East Adjacent Upper (36")', label_es: 'Gabinete Alto Opcional Este (36")', station_start_in: 24, width_in: 30, depth_in: 12, height_in: 40.4375, bottom_aff_in: 55.125, measure_boundary: 'wall_to_wall', status: 'Open Option', editable_width: true, note_en: 'Verify on mockup / measure on site. Stops at 60" before fridge.', note_es: 'Verificar en maqueta / medir en obra. Termina a 60" antes del refri.' },
+      { id: 'E-B1', wall: 'East', type: 'Base', order: 1, label_en: 'Shared SE L-Corner Return (Coupled w/ South)', label_es: 'Retorno Esquinero SE (Acoplado con Sur)', station_start_in: 0, width_in: 36, depth_in: 24, height_in: 34.5, measure_boundary: 'wall_to_wall', status: 'Verify on Site', editable_width: true, coupled_id: 'S-B1', note_en: '0"–36" North from SE. Overlaps Dining Subpanel & riser zone (no screws 53"–121-1/2").', note_es: '0"–36" al Norte desde SE. Cruza zona Dining Subpanel (sin tornillos 53"–121-1/2").' },
+      { id: 'E-B2', wall: 'East', type: 'Base', order: 2, label_en: 'East Drawer Base Cabinet (18")', label_es: 'Gabinete Bajo Cajones Este (18")', station_start_in: 36, width_in: 18, depth_in: 24, height_in: 34.5, measure_boundary: 'wall_to_wall', status: 'Verify on Site', editable_width: true, note_en: '36"–54" North from SE between corner box and fridge.', note_es: '36"–54" al Norte desde SE entre esquinero y refri.' },
+      { id: 'E-A1', wall: 'East', type: 'Appliance Bay', order: 3, label_en: 'Haier Counter-Depth Fridge Bay (QJS15HYRFS)', label_es: 'Claro Refrigerador Haier (QJS15HYRFS)', station_start_in: 54, width_in: 28, depth_in: 28.5625, height_in: 69.875, measure_boundary: 'clear_between_casings', status: 'Locked', editable_width: true, note_en: '54"–82" North from SE. 27-9/16" W × 26-9/16" D + 2" rear gap. NOTHING above fridge.', note_es: '54"–82" al Norte desde SE. 27-9/16" × 26-9/16" + 2" atrás. NADA arriba.' },
+      { id: 'E-U1', wall: 'East', type: 'Wall Upper', order: 4, label_en: 'Optional East SE Corner Upper (24")', label_es: 'Gabinete Alto Esquinero Opcional Este (24")', station_start_in: 0, width_in: 24, depth_in: 12, height_in: 40.4375, bottom_aff_in: 55.125, measure_boundary: 'wall_to_wall', status: 'Open Option', editable_width: true, note_en: 'Verify on mockup / measure on site. Check Subpanel & riser no-screw zone 53"–121-1/2".', note_es: 'Verificar en maqueta / medir en obra. Revisar zona sin tornillos 53"–121-1/2".' },
+      { id: 'E-U2', wall: 'East', type: 'Wall Upper', order: 5, label_en: 'East Adjacent Upper (30")', label_es: 'Gabinete Alto Este (30")', station_start_in: 24, width_in: 30, depth_in: 12, height_in: 40.4375, bottom_aff_in: 55.125, measure_boundary: 'wall_to_wall', status: 'Verify on Site', editable_width: true, note_en: '24"–54" North from SE; anchor hanging rail outside 13"–27-1/2" N steel-plated riser zone.', note_es: '24"–54" al Norte desde SE; fijar riel fuera de subida protegida 13"–27-1/2" N.' },
       { id: 'E-U0', wall: 'East', type: 'Wall Upper', order: 6, label_en: 'NO Cabinet Above Refrigerator (Locked)', label_es: 'SIN Gabinete Sobre Refrigerador (Bloqueado)', station_start_in: 54, width_in: 0, depth_in: 0, height_in: 0, measure_boundary: 'clear_between_casings', status: 'Locked', editable_width: false, note_en: 'Owner locked: open space above freestanding Haier fridge.', note_es: 'Fijo: espacio abierto sobre refrigerador Haier.' },
       { id: 'N-B0', wall: 'North', type: 'Base', order: 1, label_en: 'Open North Wall — No Base Cabinets', label_es: 'Muro Norte Abierto — Sin Gabinetes Bajos', station_start_in: 0, width_in: 0, depth_in: 0, height_in: 0, measure_boundary: 'wall_to_wall', status: 'Locked', editable_width: false, note_en: '115-1/2" open wall meeting NE hallway cased opening (29-3/8" × 84").', note_es: 'Muro abierto 115-1/2" hacia acceso a pasillo NE (29-3/8" × 84").' },
       { id: 'N-U1', wall: 'North', type: 'Wall Upper', order: 2, label_en: 'Optional North Wall Shelving (Verify on Site)', label_es: 'Repisas Opcionales Muro Norte (Verificar)', station_start_in: 36, width_in: null, depth_in: null, height_in: null, provisional_width_in: 36, provisional_height_in: 24, bottom_aff_in: 56, measure_boundary: 'to_casing_edge', status: 'Open Option', editable_width: true, note_en: 'Verify on mockup / measure on site.', note_es: 'Verificar en maqueta / medir en obra.' }
@@ -126,12 +126,12 @@
         es: "El claro útil al Sur hasta la chambrana marca 114\" en fotos vs. 115\" en escaneo (sin chambranas). Un gabinete de 12\" + 1\" de vuelo choca con la chambrana si no se recorre la tarja o se mantiene 6\"."
       },
       {
-        id: 'clash-east-d04-subpanel',
+        id: 'clash-east-dining-subpanel',
         severity: 'HIGH',
-        title_en: "East Wall D 04 Subpanel Infill Hold (No Screws 53\"–77\")",
-        title_es: "Espera Relleno Subpanel D 04 Muro Este (Sin Tornillos 53\"–77\")",
-        en: "Dining-side subpanel D 04 sits behind East SE corner (est. 6\"–38\" from SE). Side-entry framing hold active — never route behind panel or drive cabinet screws in 53\"–77\" zone.",
-        es: "El subpanel D 04 está detrás del muro Este cerca de esquina SE (aprox. 6\"–38\"). Espera activa de entrada lateral — nunca abrir por atrás ni meter tornillos en 53\"–77\"."
+        title_en: "East Wall Dining Subpanel & Riser Hold (No Screws 53\"–121-1/2\")",
+        title_es: "Espera Subpanel Comedor Muro Este (Sin Tornillos 53\"–121-1/2\")",
+        en: "Dining Subpanel (80A #4 Cu feeder locked; side notches held) & 15 vertical home runs sit at 13\"–27-1/2\" N × 53\"–121-1/2\" AFF — armor in 1/16\" steel plates and drive zero screws.",
+        es: "El Subpanel Comedor (alimentador 80A #4 Cu fijo; muescas en pausa) y 15 subidas quedan en 13\"–27-1/2\" N × 53\"–121-1/2\" AFF — cubrir con placas 1/16\" y cero tornillos."
       },
       {
         id: 'clash-west-alcove-and-chase',
@@ -1140,7 +1140,12 @@
 
     const ox = 100 + Math.max(0, (720 - spanIn * S) / 2);
     const fy = 780;
+    const isEastFaceOn = wallName === 'East';
+    /* True Interior Face-On Right-Hand Orientation:
+       Facing East => Left = North (126-1/4" NE), Right = South (0" SE) */
     const sx = (xIn) => ox + xIn * S;
+    const ptX = (stIn) => isEastFaceOn ? ox + (spanIn - stIn) * S : ox + stIn * S;
+    const boxX = (stStart, wIn) => isEastFaceOn ? ox + (spanIn - (stStart + wIn)) * S : ox + stStart * S;
     const sy = (hIn) => fy - hIn * S;
 
     const wallCabs = state.cabinets.filter((c) => c.wall === wallName);
@@ -1180,15 +1185,17 @@
         <text x="${sx(114).toFixed(1)}" y="${(sy(ceilH) - 6).toFixed(1)}" font-size="7.2" text-anchor="middle" font-weight="700" fill="#b91c1c">114"/115" ${isEs ? 'Chambrana' : 'Casing'}</text>
       `;
     } else if (wallName === 'East') {
-      /* NE Hall Opening at far right (from SE 96.875 to 126.25) + Dining Subpanel hold at SE 6..38 */
+      /* True Interior Face-On (Facing East: Left = North 126-1/4" NE, Right = South 0" SE):
+         NE Hall Opening on LEFT (96.875..126.25 N) + Dining Subpanel & 15-cable riser hold on RIGHT (13..27.5 N × 53..121.5 AFF) */
       const hallStart = spanIn - g.ne_hall_opening.width_in;
       elemSvg += `
-        <rect x="${sx(hallStart).toFixed(1)}" y="${sy(g.ne_hall_opening.height_in).toFixed(1)}" width="${(g.ne_hall_opening.width_in * S).toFixed(1)}" height="${(g.ne_hall_opening.height_in * S).toFixed(1)}"
+        <rect x="${boxX(hallStart, g.ne_hall_opening.width_in).toFixed(1)}" y="${sy(g.ne_hall_opening.height_in).toFixed(1)}" width="${(g.ne_hall_opening.width_in * S).toFixed(1)}" height="${(g.ne_hall_opening.height_in * S).toFixed(1)}"
               fill="#f8fafc" stroke="#15539e" stroke-width="1.8"/>
-        <text x="${sx(hallStart + g.ne_hall_opening.width_in / 2).toFixed(1)}" y="${sy(44).toFixed(1)}" font-size="7.6" text-anchor="middle" font-weight="700" fill="#15539e">${isEs ? 'PASILLO 29-3/8"×84"' : 'HALL 29-3/8"×84"'}</text>
-        <rect x="${sx(6).toFixed(1)}" y="${sy(77).toFixed(1)}" width="${(32 * S).toFixed(1)}" height="${(24 * S).toFixed(1)}"
-              fill="#fee2e2" fill-opacity="0.55" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="4,2"/>
-        <text x="${sx(22).toFixed(1)}" y="${sy(65).toFixed(1)}" font-size="7.2" text-anchor="middle" font-weight="700" fill="#b91c1c">SUBPANEL NO-SCREW 53"–77"</text>
+        <text x="${ptX(hallStart + g.ne_hall_opening.width_in / 2).toFixed(1)}" y="${sy(44).toFixed(1)}" font-size="7.6" text-anchor="middle" font-weight="700" fill="#15539e">${isEs ? 'PASILLO 29-3/8"×84"' : 'HALL 29-3/8"×84"'}</text>
+        <rect x="${boxX(13, 14.5).toFixed(1)}" y="${sy(121.5).toFixed(1)}" width="${(14.5 * S).toFixed(1)}" height="${((121.5 - 53) * S).toFixed(1)}"
+              fill="#fee2e2" fill-opacity="0.58" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <text x="${ptX(20.25).toFixed(1)}" y="${sy(105).toFixed(1)}" font-size="6.8" text-anchor="middle" font-weight="800" fill="#991b1b">${isEs ? '15 CABLES + PLACAS 1/16"' : '15-CABLE RISER + 1/16" PLATES'}</text>
+        <text x="${ptX(20.25).toFixed(1)}" y="${sy(65).toFixed(1)}" font-size="7.0" text-anchor="middle" font-weight="800" fill="#b91c1c">SUBPANEL NO-SCREW 53"–121-1/2"</text>
       `;
     } else if (wallName === 'West') {
       /* Zephyr Savona Hood on West Wall (NO UPPERS) */
@@ -1223,10 +1230,10 @@
 
       elemSvg += `
         <rect data-cab-id="${esc(c.id)}" data-elem="elev-${esc(c.id)}" data-provisional="${isProv}"
-              x="${sx(xStart).toFixed(1)}" y="${sy(botIn + hIn).toFixed(1)}" width="${(wIn * S).toFixed(1)}" height="${(hIn * S).toFixed(1)}"
+              x="${boxX(xStart, wIn).toFixed(1)}" y="${sy(botIn + hIn).toFixed(1)}" width="${(wIn * S).toFixed(1)}" height="${(hIn * S).toFixed(1)}"
               fill="${hiFill(c.id, fill)}" fill-opacity="${isUpper ? '0.68' : '1'}" stroke="${hiStroke(c.id, stroke)}" stroke-width="${hiWidth(c.id, '1.7')}" ${dash}/>
-        <text x="${sx(xStart + wIn / 2).toFixed(1)}" y="${sy(botIn + hIn / 2 + 2).toFixed(1)}" font-size="7.6" text-anchor="middle" font-weight="700" fill="${stroke}">${esc(c.id)} · ${esc(isProv ? I18N[currentLang].measure_on_site : toFrac16(wIn))}</text>
-        ${isProv ? `<text x="${sx(xStart + wIn / 2).toFixed(1)}" y="${sy(botIn + hIn / 2 - 5).toFixed(1)}" font-size="6.2" text-anchor="middle" fill="#92400e">${esc(I18N[currentLang].provisional_outline)}</text>` : ''}
+        <text x="${ptX(xStart + wIn / 2).toFixed(1)}" y="${sy(botIn + hIn / 2 + 2).toFixed(1)}" font-size="7.6" text-anchor="middle" font-weight="700" fill="${stroke}">${esc(c.id)} · ${esc(isProv ? I18N[currentLang].measure_on_site : toFrac16(wIn))}</text>
+        ${isProv ? `<text x="${ptX(xStart + wIn / 2).toFixed(1)}" y="${sy(botIn + hIn / 2 - 5).toFixed(1)}" font-size="6.2" text-anchor="middle" fill="#92400e">${esc(I18N[currentLang].provisional_outline)}</text>` : ''}
       `;
     });
 
@@ -1239,7 +1246,7 @@
       <rect x="10" y="10" width="900" height="1100" fill="#ffffff" stroke="#10202b" stroke-width="1.8"/>
       <rect x="10" y="10" width="900" height="54" fill="#f8fafc" stroke="#10202b" stroke-width="1.4"/>
       <text x="24" y="32" font-size="13.2" font-weight="700" fill="#10202b">${esc(I18N[currentLang].view_titles[wallKey])}</text>
-      <text x="24" y="49" font-size="8.6" fill="#4b5c69">${esc(isEs ? state.walls[wallName].zero_corner_es : state.walls[wallName].zero_corner_en)} · ${isEs ? 'Escala Real Uniforme X = Y · Sin Precios' : 'Uniform True Scale X = Y · Zero Prices'}</text>
+      <text x="24" y="49" font-size="8.6" fill="#4b5c69">${esc(isEastFaceOn ? (isEs ? 'Mirando Este: ← Norte 126-1/4" NE | Sur 0" SE →' : 'Facing East: ← North 126-1/4" NE | South 0" SE →') : (isEs ? state.walls[wallName].zero_corner_es : state.walls[wallName].zero_corner_en))} · ${isEs ? 'Escala Real Uniforme X = Y · Sin Precios' : 'Uniform True Scale X = Y · Zero Prices'}</text>
 
       <!-- Wall Outline -->
       <rect data-elem="elev-wall-outline" x="${sx(0).toFixed(1)}" y="${sy(ceilH).toFixed(1)}" width="${(spanIn * S).toFixed(1)}" height="${(ceilH * S).toFixed(1)}"
@@ -1248,8 +1255,8 @@
       ${elemSvg}
 
       <!-- Left & Right Corner Labels & Overall Span -->
-      <text x="${sx(0).toFixed(1)}" y="${(fy + 20).toFixed(1)}" font-size="8.4" font-weight="700" fill="#b91c1c">0" ${esc(isEs ? state.walls[wallName].zero_corner_es : state.walls[wallName].zero_corner_en)}</text>
-      <text x="${sx(spanIn).toFixed(1)}" y="${(fy + 20).toFixed(1)}" font-size="8.4" text-anchor="end" font-weight="700" fill="#15539e">${esc(toFrac16(spanIn))} [wall_to_wall]</text>
+      <text x="${sx(0).toFixed(1)}" y="${(fy + 20).toFixed(1)}" font-size="8.4" font-weight="700" fill="${isEastFaceOn ? '#15539e' : '#b91c1c'}">${isEastFaceOn ? (isEs ? '← 126-1/4" NE (Pasillo) [wall_to_wall]' : '← 126-1/4" NE (Hallway) [wall_to_wall]') : `0" ${esc(isEs ? state.walls[wallName].zero_corner_es : state.walls[wallName].zero_corner_en)}`}</text>
+      <text x="${sx(spanIn).toFixed(1)}" y="${(fy + 20).toFixed(1)}" font-size="8.4" text-anchor="end" font-weight="700" fill="${isEastFaceOn ? '#b91c1c' : '#15539e'}">${isEastFaceOn ? (isEs ? '0" Esquina SE →' : '0" SE Corner →') : `${esc(toFrac16(spanIn))} [wall_to_wall]`}</text>
       <text x="${(sx(0) - 10).toFixed(1)}" y="${sy(ceilH).toFixed(1)}" font-size="7.4" text-anchor="end" font-weight="700" fill="#10202b">${esc(toFrac16(ceilH))}${getFloorDatum().floorInstalled ? '' : ` (${esc(toFrac16(ceilH + getFloorDatum().floorT))} SF)`}</text>
       <text x="${(sx(0) - 10).toFixed(1)}" y="${sy(36).toFixed(1)}" font-size="7.4" text-anchor="end" font-weight="700" fill="#2f4f42">36"${getFloorDatum().floorInstalled ? '' : ` (${esc(toFrac16(36 + getFloorDatum().floorT))} SF)`}</text>
       <text x="${(sx(0) - 10).toFixed(1)}" y="${fy.toFixed(1)}" font-size="7.4" text-anchor="end" font-weight="700" fill="#10202b">${getFloorDatum().floorInstalled ? '0" FF' : `0" (${esc(toFrac16(getFloorDatum().floorT))} SF)`}</text>
@@ -2044,7 +2051,7 @@
 
   async function hydrateFromLocalJson() {
     if (window.location.protocol === 'file:') return;
-    const candidates = ['../kitchen-cabinet-schedule.json', '../../content/data/kitchen-cabinet-schedule.json'];
+    const candidates = ['../../content/data/kitchen-cabinet-schedule.json'];
     for (let i = 0; i < candidates.length; i++) {
       try {
         const res = await fetch(candidates[i], { cache: 'no-store' });

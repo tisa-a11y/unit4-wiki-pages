@@ -9,5 +9,5 @@
 ## Active Holds & Scheduled Deliveries
 - **Hold · All Rooms — Open-Wall Verification Photos Required:** Cover zero framing, waterproofing, or wiring until open-wall tape-measure photos are uploaded and cleared.
 - **Hold · Attic & Subpanel — No Joist Cuts, Roof Cuts, or Panel Side Notches:** Photograph Door 4 attic hatch markout only (cut zero joists or roof); hold [Dining Subpanel](#plan:dining-subpanel) side notches and non-kitchen conduit pulls.
-- **Mon, Dec 7 (11am–3pm) — Stage 43 Sheets of 1/2" Drywall Indoors:** Stage all 43 half-inch sheets dry indoors on Monday, Dec 7 (no unload Nov 30; hang zero sheets until rough-in clears).
+- **Reported Tue, Dec 1 — Verify 43 Sheets of 1/2" Drywall:** Confirm onsite sheet count, dry condition, and flat staging outside kitchen (staging only — hang zero sheets until rough-in clears).
 - **Mon, Dec 14 (10am–2pm) — Laundry Paint & WashTower Before Murphy Door:** Finish [laundry closet](#laundry) paint ahead of Dec 14 delivery, and move the WashTower inside before hanging the [Murphy bookcase door](#plan:murphy-door).

@@ -2969,7 +2969,7 @@
   async function hydrateFromLocalJson() {
     if (window.location.protocol === 'file:') return;
     try {
-      const res = await fetch('../kitchen-west-ks4-plan-data.json', { cache: 'no-store' });
+      const res = await fetch('../../content/data/kitchen-west-ks4-plan-data.json', { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
       if (data && data.dimensions && data.wall_id === 'K-S4') {

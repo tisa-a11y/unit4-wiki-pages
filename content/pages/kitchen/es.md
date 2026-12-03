@@ -28,7 +28,7 @@ Cocina en L de 147" × 126-1/4" con gabinetes bajos verde oscuro, herrajes de la
 - **Cableado Muro por Muro (#1–#9):** Seguir el [Plan Eléctrico de Cocina](#plan:kitchen-electrical) tras conciliar las fotos del trazo en L. Dejar cero tornillos detrás del Subtablero Comedor (13"–27-1/2" N, 53"–77" AFF) y dejar libre el hueco de 48"–72" O del lavavajillas (circuitos #5 y #6 bajo tarja a 14" AFF).
 - **Revisión de Cubierta de Campana Zephyr:** Tisa y John elegirán 1 de las 4 opciones de cubierta al techo (extensión Savona, cubierta inoxidable, cajillo crema o arco crema) tras medir la separación real; ninguna opción está aprobada aún.
 - **Gabinetes, Lavavajillas 24" y Ventana:** Cotizar gabinetes preacabados con Brett (sin panel de puerta para lavavajillas de 24" frente terminado), coordinar cubiertas en Daltile y mantener aparte el contramarco de ventana sin bloquear otros trabajos.
-- **Entregas de Tablaroca y Refrigerador:** Lowe's reprogramó las 43 hojas de tablaroca de 1/2" al lunes 7 de diciembre (11:00 a.m.–3:00 p.m. PT, a pie de calle — solo estibar, no cerrar muros). Refrigerador Haier 28" llega el lunes 14 de dic.
+- **Estiba de Tablaroca y Entrega de Refrigerador:** Confirmar conteo en obra y estiba plana en seco fuera de la cocina para las 43 hojas de tablaroca de 1/2" reportadas el 1 dic (solo estibar, no cerrar muros). Refrigerador Haier 28" llega el lunes 14 de dic.
 
 ## Pausas Activas Antes de Cerrar
 - **Pausar Tarja, Muro del Tablero y Pedidos:** No fijar el gabinete de tarja, no cerrar el muro del Subtablero Comedor ni ordenar gabinetes o cubiertas antes de aprobar fotos y selección final.
