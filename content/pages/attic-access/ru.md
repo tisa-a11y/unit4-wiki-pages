@@ -1,6 +1,6 @@
 # Люк на чердак, ходовой настил и сервисная площадка
 
-> **Плановый обход во вторник, 24 нояб. (15:00–17:00 PT) — все пропилы потолка на паузе:** обход с NEXT HVAC перенесён на вторник, 24 нояб., 15:00–17:00 PT (Серж, Джон и Тиса). Выбранное постоянное место — **неотапливаемая общая лестничная площадка перед входной дверью №4** (чистый световой проём `24" × 36"` — утеплитель крышки и теплоизоляционный бортик не требуются). Сфотографируйте разметку во время обхода — **потолок пока не резать**.
+> **Пауза на фото балок и маршрута — потолок пока не резать:** Лестничная площадка 1906 года перед входной дверью №4 подтверждена как неотапливаемая и ненормированная по огнестойкости (чистый световой проём `24" × 36"` — применяется деревянный короб с неутеплённой фанерной крышкой `3/4"` и уплотнителем). Сфотографируйте разметку, балки сверху и маршрут до `20 футов` — **потолок пока не резать**.
 
 <div class="u4-plan-launch-grid">
   <a class="u4-plan-launch-card is-primary" href="#plan:attic-hatch">
@@ -47,6 +47,6 @@
   <ul>
     <li>Сохранить без повреждений оригинальный картинный молдинг на высоте <code>103&quot;</code>, плинтус <code>9-1/2&quot;</code>, потолочный светильник и наличники двери №4 и лестничного окна — обрамление люка не должно затрагивать исторические профили.</li>
     <li>См. <a href="#hvac/sec-hvac-summary">разделение работ NEXT и нашей бригады</a> для полной координации отопления и щитка.</li>
-    <li><strong>Печатные PDF (обновлено 24 нояб. 2026 — R4 и R6):</strong> <a href="./wiki-pdfs/2026-11-24_U4_attic_hatch_R4_EN.pdf" target="_blank" rel="noopener">План чердачного люка и настила на 2 стр. R4 (EN PDF)</a> &middot; <a href="./wiki-pdfs/2026-11-24_U4_attic_hatch_R4_ES.pdf" target="_blank" rel="noopener">Версия R4 (ES PDF)</a> &middot; <a href="./wiki-docs/attic-hatch-r6/Attic-hatch-practical-guide_R6_EN.pdf" target="_blank" rel="noopener">Практическое руководство на 8 стр. R6 (EN PDF)</a> &middot; <a href="./wiki-docs/attic-hatch-r6/Attic-hatch-practical-guide_R6_ES.pdf" target="_blank" rel="noopener">Руководство R6 (ES PDF)</a>.</li>
+    <li><strong>Печатные PDF (R4 и R6):</strong> <a href="./wiki-pdfs/2026-11-24_U4_attic_hatch_R4_EN.pdf" target="_blank" rel="noopener">План чердачного люка и настила на 2 стр. R4 (EN PDF)</a> &middot; <a href="./wiki-pdfs/2026-11-24_U4_attic_hatch_R4_ES.pdf" target="_blank" rel="noopener">Версия R4 (ES PDF)</a> &middot; <a href="./wiki-docs/attic-hatch-r6/Attic-hatch-practical-guide_R6_EN.pdf" target="_blank" rel="noopener">Практическое руководство на 8 стр. R6 (EN PDF)</a> &middot; <a href="./wiki-docs/attic-hatch-r6/Attic-hatch-practical-guide_R6_ES.pdf" target="_blank" rel="noopener">Руководство R6 (ES PDF)</a>.</li>
   </ul>
 </details>

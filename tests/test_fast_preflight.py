@@ -164,6 +164,9 @@ const s2Hood36Html = els['u4gBody'].innerHTML;
 window.U4GUIDE.openStep('hood-s2');
 const s3Hood36Html = els['u4gBody'].innerHTML;
 const renAfterHood36 = window.U4PLAN.getState();
+window.U4PLAN.setView('coupled');
+const coupledHood36Svg = els['ks4-svg'].innerHTML;
+window.U4PLAN.setView('elevation');
 
 // 6. Oversized hood (> wall width) is rejected & 15/16" fractions (66.9375, 37.9375) never emit 'undefined'
 const overHoodRes = capturedInit.onRefresh({{
@@ -201,10 +204,10 @@ console.log(JSON.stringify({{
   hasStep2Center39And114: s2Html.includes('CENTERLINE = 39"') && s2Html.includes('114-1/2"–120"'),
   hasStep3Center39And120: s3Html.includes('(Center = 39")') && s3Html.includes('KITCHEN CEILING (120")') && s3Html.includes('36-3/4"') && s3Html.includes('41-1/4"') && s3Html.includes('84"–87" AFF (84-1/2"–87-1/2" subfloor)'),
   hasStep4Edges24And54: s4Html.includes('Left edge (24")') && s4Html.includes('Center (39")') && s4Html.includes('Right edge (54")') && !s4Html.includes('Left edge (18")') && !s4Html.includes('Right edge (48")'),
-  hasStep5AreaAnd40Ctr: s5Html.includes('37.8 sq ft') && s5Html.includes('68" × 80"') && s5Html.includes('FLAT 40" COUNTER') && s5Html.includes('48" AFF (48-1/2" subfloor)'),
+  hasStep5AreaAnd40Ctr: s5Html.includes('37.8 sq ft') && s5Html.includes('68" × 80"') && s5Html.includes('FLAT 40" COUNTER') && s5Html.includes('48" AFF (48-1/2" subfloor)') && s5Html.includes('cy="211.2"') && s5Html.includes('y1="232"'),
   has70Hood: afterHtml.includes('>70"<'),
   run36Keeps30HoodParity: s2Run36Html.includes('x="127"') && s2Run36Html.includes('width="126"') && s2Run36Html.includes('30" hood width') && !s2Run36Html.includes('36" hood width'),
-  hood36UpdatesAllGeometryAndLabels: s1Hood36Html.includes('ZEPHYR 36"') && s2Hood36Html.includes('x="114.4"') && s2Hood36Html.includes('width="151.2"') && s2Hood36Html.includes('36" hood width') && s3Hood36Html.includes('ZEPHYR 36" HOOD'),
+  hood36UpdatesAllGeometryAndLabels: s1Hood36Html.includes('ZEPHYR 36"') && s2Hood36Html.includes('x="114.4"') && s2Hood36Html.includes('width="151.2"') && s2Hood36Html.includes('36" hood width') && s3Hood36Html.includes('ZEPHYR 36" HOOD') && coupledHood36Svg.includes('height="95.40"'),
   frac16CleanNoUndefined: s1FracHtml.includes('66-15/16"') && s2FracHtml.includes('37-15/16"') && !s1FracHtml.includes('undefined') && !s2FracHtml.includes('undefined')
 }}));
 """

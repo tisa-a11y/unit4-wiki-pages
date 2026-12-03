@@ -1,15 +1,15 @@
 # Unidad 4 — Ruta de trabajo
-Actualizado el 24 de noviembre de 2026. Cómo va cada cuarto, qué sigue y qué no tocar por ahora.
+Cómo va cada cuarto, qué sigue y qué se mantiene en pausa hasta verificar.
 
 | Cuarto | Cómo va | Sigue | Todavía no hacer |
 |---|---|---|---|
-| **Cocina** | Trazo en revisión; guía de la campana y plan del muro de la estufa publicados | Despejar el cuarto, terminar el marco de la ventana, fotografiar la L completa y colgar la campana de prueba | Colocar el gabinete de la tarja, cerrar el muro del tablero, pedir gabinetes y cubiertas |
-| **Baño** | Tina probada; azulejo de piso, HardieBoard y nichos puestos; puerta abatible de 28" hacia el pasillo confirmada | Moldura original de la ventana y dos cajas GFCI | Azulejo de muro antes de la moldura; boquilla del piso antes de revisar la brida del inodoro |
-| **HVAC** | Trabajo de NEXT HVAC definido | Visita de planeación reprogramada con NEXT (Serge y Alex) | Cualquier instalación antes de la visita y de preparar el ático |
-| **Acceso al ático** | Tamaño de la escotilla definido; guía de la escotilla publicada | 4 fotos de día del lugar de la escotilla; medir el clóset de la recámara | Cortar el techo antes de la revisión contra fuego y de vigas |
-| **Electricidad** | Muro del tablero elegido; tablero Eaton en obra | Alimentador fijo en 80A (#4 Cu); confirmar detalles de servicio PG&E y breaker principal | Cerrar el muro del tablero; cablear los circuitos de la cocina |
-| **Lavandería** | Instalaciones listas; caja de gas movida; la WashTower llega el lun 14 dic (10 a.m.–2 p.m. PT) | Revisar la abertura del contacto; fotografiar el muro abierto | Cerrar el muro antes de las fotos |
-| **Recámara** | Nombres de muros definidos; paquete de molduras en borrador | Dejar abierto el techo del clóset para el cable y la escotilla | Cortar molduras; cerrar el techo del clóset |
-| **Sala y comedor** | Maqueta del muro del tablero y plan de acabados de muro publicados | Confirmar altura de contactos y elección de moldura | Cortar molduras; jalar cable |
-| **Pasillo** | Escotilla en planeación; la puerta de lavandería está en Lavandería | 4 fotos de día del lugar de la escotilla | Cortar el techo antes de las revisiones |
-| **Pintura y pisos** | Piso del baño colocado; sigue la boquilla | Confirmar el espesor del piso de la cocina | Colores de pintura y azulejo de cocina sin elegir |
+| **Cocina** | Guías de trazo y electricidad publicadas; 43 hojas de tablaroca de 1/2" estibadas fuera de cocina | Conciliar fotos de la L completa, medir claro de campana al techo y cablear Circuitos #1–#9 | Colocar el gabinete de tarja, cerrar el muro del tablero o instalar tablaroca |
+| **Baño** | Tina probada; azulejo de piso, HardieBoard y nichos puestos; puerta abatible de 28" hacia el pasillo confirmada | Ventana esmerilada con contramarco de pino 1×6, Circuito #13 y pruebas con cinta del lambrín de 43" | Azulejo de muro antes del marco e impermeabilización; boquilla antes de revisar brida |
+| **HVAC** | Recorrido completado; base de salida lateral horizontal y posición SO de caldera definidas | Confirmar opción de salida lateral (>= 4 pies del lindero) y herrajes de montaje | Cualquier corte en techo plano o montaje antes de preparar escotilla y plataforma |
+| **Acceso al ático** | Escotilla libre de 24"×36" afuera de Puerta 4 y plafón 1906 sin clasificación de fuego confirmados | Fotografiar trazo en Puerta 4, separación de vigas, obstáculos y ruta <= 20 pies | Cortar el plafón antes de aprobar fotos de vigas y ruta |
+| **Electricidad** | Subtablero Eaton de 20 espacios en obra; alimentador fijo en 80A (#4 AWG Cu / EMT 1"); 15 activos + 5 reservas | Confirmar detalles de servicio PG&E y breaker principal; proteger franja Este 53"–121.5" con placas 1/16" | Ranurar postes o cerrar muro del Subtablero Comedor; jalar cable en ENT fuera de cocina |
+| **Lavandería** | Instalaciones y caja de gas listas; torre a gas LG WKG101HVA pedida | Terminar pintura del clóset, verificar contacto doble 20A a 38" NPT y tomar 9 medidas en Puerta B | Cerrar muro Este antes de revisar placa/fotos; colgar puerta Murphy antes de meter la WashTower |
+| **Recámara** | Muros definidos; Opción B con guardasilla de 2" (35"–37" AFF) y moldura comercial listas | Comparar muestra de perfil 1-1/4" contra moldura original; dejar abierto techo del clóset NO | Cortar molduras antes de elegir perfil; cerrar el techo del clóset NO |
+| **Sala y comedor** | Opción A sin guardasilla (13-1/2"–37" bajos, 41"–99" altos) y moldura comercial definidas | Comparar muestra de perfil 1-1/4" y presentar marcos con cinta desde ejes centrales | Cortar molduras antes de elegir perfil; jalar cable en ENT vacío |
+| **Pasillo** | Puerta abatible de 28" del baño y base de escotilla definidas; trazo R3 en revisión | Fotografiar trazo de escotilla en Puerta 4 y medir paños libres entre chambranas | Cortar plafón o molduras del pasillo antes de aprobar verificaciones |
+| **Pintura y pisos** | Piso del baño colocado; 43 hojas de tablaroca de 1/2" por verificar conteo y estiba seca | Confirmar espesor del piso de cocina (+t ~ 3/4") y estiba plana fuera de cocina | Cerrar muros abiertos antes de aprobar instalaciones y fotos |

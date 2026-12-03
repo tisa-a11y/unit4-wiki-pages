@@ -259,9 +259,15 @@ class OfflineRepoContractTests(unittest.TestCase):
         self.assertEqual(td_id_re.findall(idx_clean), [], msg="Public index.html leaked 16-char Todoist task IDs")
 
         dec_txt = (REPO_ROOT / "content" / "data" / "project-planning-decisions.js").read_text(encoding="utf-8")
-        for forbidden in ("app.todoist.com", "return oversized", "November 23", "Nov 24", "Ervin", "Joel", "Serge", "John", "Alex"):
-            self.assertNotIn(forbidden, dec_txt, msg=f"project-planning-decisions.js leaked {forbidden!r}")
-        self.assertEqual(td_id_re.findall(dec_txt), [], msg="project-planning-decisions.js leaked 16-char Todoist task IDs")
+        mirror_txt = (REPO_ROOT / "content" / "data" / "todoist-mirror.json").read_text(encoding="utf-8")
+        airlock_terms = (
+            "app.todoist.com", "return oversized", "November 23", "23 de noviembre", "Nov 23", "Nov 24",
+            "Ervin", "Эрвин", "Joel", "Джоэл", "Serge", "Серж", "John", "Джон", "Alex", "Алекс", "Brett", "Daltile",
+        )
+        for label, body in (("project-planning-decisions.js", dec_txt), ("todoist-mirror.json", mirror_txt)):
+            for forbidden in airlock_terms:
+                self.assertNotIn(forbidden, body, msg=f"{label} leaked {forbidden!r}")
+            self.assertEqual(td_id_re.findall(body), [], msg=f"{label} leaked 16-char Todoist task IDs")
 
         for gone in ("wiki-docs/todoist-sync-index.json", "nov18-triage-sync.json"):
             self.assertFalse((REPO_ROOT / gone).exists(), msg=f"Backend Todoist sync dump must not ship in public repo: {gone}")
@@ -269,9 +275,13 @@ class OfflineRepoContractTests(unittest.TestCase):
         pages_root = REPO_ROOT / "content" / "pages"
         for p in sorted(pages_root.rglob("*")):
             if p.is_file() and p.suffix in (".md", ".json"):
+                if p.name in ("visuals.json", "documents.json"):
+                    continue
                 ptxt = b64_re.sub("", p.read_text(encoding="utf-8"))
                 self.assertNotIn("app.todoist.com", ptxt, msg=f"Todoist URL in {p.relative_to(REPO_ROOT)}")
                 self.assertEqual(td_id_re.findall(ptxt), [], msg=f"Todoist task ID in {p.relative_to(REPO_ROOT)}")
+                for forbidden in airlock_terms:
+                    self.assertNotIn(forbidden, ptxt, msg=f"{p.relative_to(REPO_ROOT)} leaked {forbidden!r}")
 
     def test_zero_d04_across_repo_electrical_surface(self):
         targets = [

@@ -24,11 +24,11 @@
 ## Concept
 L-shaped 147" × 126-1/4" kitchen with dark green lower cabinets, brass hardware, and light countertops. Tile runs to the 121-1/2" ceiling behind the 30" Viking range, with no upper cabinets beside the Zephyr hood.
 
-## Layout, Electrical & Procurement Status
-- **Wall-by-Wall Electrical Rough-In (#1–#9):** Follow the [Kitchen Electrical Plan](#plan:kitchen-electrical) after full-L floor mockup photos reconcile. Keep zero screws in the East subpanel back zone (13"–27-1/2" N, 53"–77" AFF) and keep the 48"–72" W dishwasher bay empty (wire #5 and #6 inside the 30" sink base at 14" AFF).
-- **West Range & Hood Enclosure Review:** Tisa and John will choose 1 of 4 Zephyr hood ceiling-cover options (Savona extension, custom stainless cover, small cream ceiling box, or curved cream arch) after measuring the raised ceiling gap; no option is approved yet.
-- **Cabinets, Finished-Front Dishwasher & Window:** Collect Brett's factory-finished cabinet quote (excluding a dishwasher door panel for the 24" finished-front dishwasher), coordinate counter/tile at Daltile, and keep kitchen window casing separate as a non-blocker.
-- **Drywall Staging & Appliance Delivery:** Confirm onsite sheet count and dry flat staging outside the kitchen for the 43 half-inch drywall sheets reported delivered Dec 1 (staging only, close no walls). Haier 28" fridge delivers Monday, Dec 14 (10:00 a.m.–2:00 p.m. PT).
+## Layout, Electrical & Rough-In Status
+- **Wall-by-Wall Electrical Rough-In (#1–#9):** Follow the [Kitchen Electrical Plan](#plan:kitchen-electrical) after full-L floor mockup photos reconcile. Keep zero screws in the full-height East subpanel riser zone (13"–27-1/2" N, 53"–121-1/2" AFF with 1/16" steel plates behind the 30" upper rail) and keep the 48"–72" W dishwasher bay empty (wire #5 and #6 inside the 30" sink base at 14" AFF).
+- **West Range & Hood Enclosure Review:** Measure and photograph the exact assembled-cover-to-ceiling gap on the Zephyr Savona ZSA-E30AS hood before selecting 1 of 4 ceiling-cover options (Z1C-00SA extension, custom stainless cover, small cream ceiling box, or curved cream arch).
+- **Cabinets, 24" Finished-Front Dishwasher & Window:** Factory-finished cabinet run uses a 36" diagonal SE corner, 12" trash pull-out, 24" finished-front dishwasher bay (no cabinet door panel), 30" sink base, 18" East drawers, and 30" East upper; keep kitchen window casing separate as a non-blocker.
+- **Drywall Staging & Appliance Delivery:** Confirm onsite sheet count and dry flat staging outside the kitchen for the 43 half-inch drywall sheets (staging only — close no walls). Verify physical rating plates when the 28" Haier refrigerator arrives.
 
 ## Active Holds Before Closing
-- **Hold Sink Cabinet, Panel Wall & Orders:** Do not set the sink base cabinet, close the Dining Subpanel wall, or place cabinet/countertop orders until mockup photos and Tisa's approvals clear.
+- **Hold Sink Cabinet, Panel Wall & Close-In:** Do not set the sink base cabinet, notch or close the Dining Subpanel wall, or hang drywall until full-L mockup photos and rough-in checks clear.

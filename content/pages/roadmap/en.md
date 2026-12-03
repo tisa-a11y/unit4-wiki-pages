@@ -1,15 +1,15 @@
 # Unit 4 — Roadmap
-Updated Nov 24, 2026. Where each room stands, what comes next, and what to leave alone for now.
+Where each room stands, what comes next, and what stays on hold until verified.
 
 | Room | Where it stands | Next | Do not do yet |
 |---|---|---|---|
-| **Kitchen** | Layout under review; hood guide and range-wall plan posted | Clear the room, finish the window framing, photograph the full L, test-hang the hood | Setting the sink cabinet, closing the panel wall, ordering cabinets and countertops |
-| **Bathroom** | Tub tested; floor tile, HardieBoard and niches up; 28" outward-swing hallway door locked | Original window trim and two GFCI boxes | Wall tile before the trim; floor grout before the toilet flange check |
-| **HVAC** | NEXT HVAC's work is defined | Rescheduled NEXT planning walkthrough with Serge and Alex | Any install before the walkthrough and attic prep |
-| **Attic Access** | Hatch size settled; hatch guide posted | 4 daylight photos of the hatch spot; measure the bedroom closet | Cutting the ceiling before the fire-rating and joist check |
-| **Electrical** | Panel wall chosen; Eaton panel on site | Confirm an 80 or 100-amp feeder with NEXT at rescheduled walkthrough | Closing the panel wall; kitchen circuit wiring |
-| **Laundry** | Rough-in done; gas box moved; WashTower arrives Mon, Dec 14 (10 a.m.–2 p.m. PT) | Check the outlet opening; photograph the open wall | Closing the wall before the photos |
-| **Bedroom** | Wall names set; moulding packet drafted | Keep the closet ceiling open for the cable and the hatch | Cutting moulding; closing the closet ceiling |
-| **Living & Dining** | Panel-wall mockup and wall-treatment plan posted | Confirm outlet height and moulding choice | Cutting moulding; pulling wire |
-| **Hallway** | Hatch being planned; laundry door is on the Laundry page | 4 daylight photos of the hatch spot | Cutting the ceiling before the checks |
-| **Paint & Floors** | Bathroom floor laid; grout is next | Confirm kitchen floor thickness | Paint colors and kitchen tile are not chosen |
+| **Kitchen** | Layout & electrical guides posted; 43 half-inch drywall sheets staged outside kitchen | Reconcile full-L mockup photos, measure assembled hood-cover ceiling gap, rough in Circuits #1–#9 | Setting the sink cabinet, closing the panel wall, hanging drywall |
+| **Bathroom** | Tub tested; floor tile, HardieBoard and niches up; 28" outward-swing hallway door locked | Frosted window + solid pine 1×6 casing, Circuit #13 rough-in, and 3-bay 43" wainscot tape checks | Wall tile before window casing & tub waterproofing; floor grout before toilet flange check |
+| **HVAC** | Walkthrough completed; horizontal sidewall exhaust basis & F1 SW Dining placement set | Confirm sidewall vent option (>= 4 ft from lot line) and furnace mounting hardware | Any flat-roof cuts or attic equipment install before hatch & platform prep |
+| **Attic Access** | 24"×36" clear hatch outside Front Door 4 & unrated 1906 landing ceiling confirmed | Photograph Door 4 taped markout, joist bay spacing, obstructions & <= 20 ft carry route | Cutting the landing ceiling before framing & route photos pass |
+| **Electrical** | Eaton 20-space Dining Subpanel on site; 80A (#4 AWG Cu / 1" EMT) feeder locked; 15 active + 5 spares | Confirm PG&E service & main/feeder breaker details; protect 53"–121.5" East riser with 1/16" steel plates | Notching studs or closing the Dining Subpanel wall; pulling wire in non-kitchen ENT before inspection |
+| **Laundry** | Rough-in & gas-box relocation done; LG WKG101HVA gas WashTower ordered | Finish closet paint, verify 20A duplex outlet at 38" AFF & record 9-point Doorway B measurements | Closing East wall before nameplate/photo check; hanging Murphy door before moving WashTower in |
+| **Bedroom** | Wall names set; Option B with 2" chair rail (35"–37" AFF) & ready-made trim stock locked | Match 1-1/4" profile sample at trim counter; keep NW closet ceiling open for thermostat cable | Cutting moulding before profile SKU check; closing NW closet ceiling |
+| **Living & Dining** | Option A with no chair rail (13-1/2"–37" lowers, 41"–99" uppers) & ready-made trim stock locked | Match 1-1/4" profile sample at trim counter and tape-fit frames from wall centerlines | Cutting moulding before profile SKU check; pulling wire in empty ENT |
+| **Hallway** | 28" outward-swing bathroom door & Door 4 hatch basis set; R3 trim layout drafted | Photograph Door 4 hatch markout and measure finished casing-to-casing hallway piers | Cutting the landing ceiling or hallway moulding before checks clear |
+| **Paint & Floors** | Bathroom floor laid; 43 sheets of 1/2" drywall staged for count/condition check | Confirm kitchen finished-floor thickness (+t ~ 3/4") and verify dry flat drywall staging | Closing any open wall cavity before rough-in & photo sign-offs |

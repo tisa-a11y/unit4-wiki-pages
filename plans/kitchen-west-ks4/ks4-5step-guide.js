@@ -2764,7 +2764,7 @@
       const w2In = +(leftInAll + rngInAll + rightInAll / 2).toFixed(4);
       const w1X = +(wx0 + w1In * S).toFixed(1);
       const w2X = +(wx0 + w2In * S).toFixed(1);
-      const outY = +(counterY - 6 * S).toFixed(1);
+      const outY = +(counterY - 8 * S).toFixed(1);
       const screwY = +(counterY - (lineBAffNum - counterInAll) * S).toFixed(1);
       const screwDx = +(4.922 * S).toFixed(1);
       const shroudW = +(8.625 * S).toFixed(1);

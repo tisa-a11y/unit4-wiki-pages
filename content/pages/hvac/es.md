@@ -4,9 +4,9 @@
 El calefactor del ático necesita acceso permanente en Puerta 4, pasillo de servicio y salida lateral (NEXT realiza calefacción y alimentador exterior; nuestra cuadrilla prepara carpintería, eléctrico y resanes). No cortar plafones, no cortar el techo plano ni meter cable al subpanel todavía.
 
 ## Alcance y Planos Interactivos
-> **Visita de planeación: reprogramación solicitada.** NEXT aún no ha confirmado el nuevo horario de revisión.
+> **Recorrido completado — alimentador de 80A definido; pausar cortes y cierre:** El alimentador del Subtablero Comedor queda definido en `80A` (`#4 AWG Cu` en EMT de `1"`) y el plafón de 1906 afuera de Puerta 4 está confirmado sin clasificación cortafuego.
 >
-> La próxima visita con Serge y Alex es para planear el acceso al ático y revisar cómo cabrán la calefacción y el trabajo eléctrico; no es inspección ni instalación — mantener en pausa cortes de plafón, techo plano y cableado del subpanel.
+> Mantener en pausa cortes de plafón, techo plano (cero cortes permitidos) y muescas laterales o cierre del Subtablero Comedor hasta verificar fotos de vigas, ruta lateral y detalles PG&E.
 
 <div class="u4-plan-launch-grid">
   <a class="u4-plan-launch-card is-primary" href="#plan:hvac-layout">
@@ -33,7 +33,7 @@ El calefactor del ático necesita acceso permanente en Puerta 4, pasillo de serv
       <ul>
         <li><strong>Calefactor, termostato y ductos:</strong> Suministra, instala y prueba el calefactor horizontal de gas en el ático, el termostato de pared y los ductos aislados (<code>3</code> inyecciones por cuarto, <code>1</code> retorno central en pasillo y <code>1</code> ducto de transferencia en recámara).</li>
         <li><strong>Salida lateral horizontal:</strong> Saca el escape del calefactor horizontalmente por muro exterior (<strong>cero cortes en el techo plano</strong>).</li>
-        <li><strong>Alimentador exterior y subpanel (<code>Dining Subpanel</code>):</strong> Corre la línea exterior nueva desde el servicio principal hasta el subpanel de Unidad 4 en <code>Dining Subpanel</code> y realiza las conexiones (<strong>alimentación de <code>80A</code> a Unidad 4</strong> con <strong>interruptor principal condicional de <code>100A</code></strong> si el servicio existente lo permite).</li>
+        <li><strong>Alimentador exterior y subpanel (<code>Dining Subpanel</code>):</strong> Corre la línea exterior nueva desde el servicio principal hasta el subpanel de Unidad 4 en <code>Dining Subpanel</code> y realiza las conexiones (<strong>alimentación definida de <code>80A</code> en <code>#4 AWG Cu</code> / EMT <code>1&quot;</code></strong>; pausar muescas laterales y cierre pendiente detalles PG&amp;E/breaker).</li>
         <li><strong>Permisos, prueba HERS e inspecciones:</strong> Tramita los permisos mecánicos y eléctricos de NEXT y completa la prueba HERS e inspecciones municipales.</li>
       </ul>
     </div>
@@ -56,12 +56,12 @@ El calefactor del ático necesita acceso permanente en Puerta 4, pasillo de serv
   </div>
 </section>
 
-## Preguntas para Serge y Alex en la Visita
+## Verificaciones Abiertas Antes de Cortar o Cerrar
 
-- **Escotilla:** Confirmar trazo libre de 24"×36" afuera de Puerta 4, vigas y protección cortafuego. Fotografiar sin cortar. Revisar ruta del calefactor de punta (14.19"×29") y acceso de ductos.
-- **Subpanel:** Confirmar que NEXT pueda usar el gabinete Eaton 125A montado por John en Dining Subpanel y ubicar entrada del alimentador. Obtener visto bueno del electricista para línea 80A y principal condicional 100A antes de cablear o cerrar.
-- **Escape:** Confirmar claro de salida lateral horizontal: ≥4 pies a colindancia, comparando muro Sur con muro Oeste al patio trasero. Cero cortes en techo plano.
-- **Luz y montaje:** Acordar quién conecta la lámpara LED permanente con apagador y cuándo. Confirmar herrajes específicos de montaje/vibración antes de comprar bases y listar preparaciones de ático/muros necesarias antes de NEXT.
+- **Escotilla:** Verificar separación de vigas, obstáculos y ruta de subida de punta (14.19"×29", `<= 20 pies`) en el trazo libre de 24"×36" afuera de Puerta 4. Fotografiar sin cortar.
+- **Subpanel:** Confirmar ruta de entrada del alimentador, capacidad PG&E y detalles de breaker para la línea definida de 80A (`#4 AWG Cu` / EMT `1"`) en Dining Subpanel antes de ranurar o cerrar.
+- **Escape:** Confirmar claro de salida lateral horizontal (`>= 4 pies` a colindancia, comparando Opción A tiro mecánico lateral frente a Opción B ventilación directa sellada en PVC o bomba de calor). Cero cortes en techo plano.
+- **Luz y montaje:** Confirmar conexión de la lámpara LED permanente con apagador y herrajes de montaje/vibración antes de comprar bases.
 
 <section id="sec-subpages" class="u4-sec-block">
   <h2>Acceso al Ático y Planos Interactivos</h2>
@@ -88,6 +88,6 @@ El calefactor del ático necesita acceso permanente en Puerta 4, pasillo de serv
     <li><strong>Paso del equipo (<code>33.25&quot; &times; 14.19&quot; &times; 29&quot;</code>):</strong> Sube de punta (<code>14.19&quot; &times; 29&quot;</code>) por el claro libre completo de <code>24&quot; &times; 36&quot;</code>. Evitar puertas metálicas nominales de <code>24&quot;&times;36&quot;</code> cuyo marco reduzca el paso libre.</li>
     <li><strong>Madera de pasillo y plataforma:</strong> Con <code>66&quot;</code> de altura bajo techo plano, el pasillo continuo de <code>24&quot;</code> mide <code>20 pies</code> o menos (<code>15.8 pies</code> a Comedor Suroeste). Usar <code>3</code> hojas de OSB <code>23/32&quot;</code> o triplay estructural <code>3/4&quot;</code> para el pasillo (<code>1</code> tira por hoja; nunca triplay <code>3/8&quot;</code>) más <code>1</code> hoja para la plataforma de <code>30&quot; &times; 30&quot;</code> y la tapa (sin fibra ni dique sobre el descanso común no acondicionado).</li>
     <li><strong>Planos interactivos:</strong> Abrir <a href="#plan:attic-hatch">Plano 1: Escotilla del Ático, Pasillo y Plataforma</a> para marco y tapa, o <a href="#plan:hvac-layout">Plano 2: Sistema de Calefacción &mdash; Calefactor, Ductos y Salida Lateral</a> para ductos y salida lateral.</li>
-    <li><strong>PDFs para imprimir (actualizados 24 nov 2026):</strong> <a href="./wiki-pdfs/2026-11-24_U4_hvac_layout_R4_ES.pdf" target="_blank" rel="noopener">Plano Calefacción y Ductos R4 (ES PDF)</a> &middot; <a href="./wiki-pdfs/2026-11-24_U4_hvac_layout_R4_EN.pdf" target="_blank" rel="noopener">English R4 PDF</a> &middot; <a href="./wiki-pdfs/2026-11-24_U4_attic_hatch_R4_ES.pdf" target="_blank" rel="noopener">Plano Escotilla y Pasillo R4 (ES PDF)</a> &middot; <a href="./wiki-pdfs/2026-11-24_U4_attic_hatch_R4_EN.pdf" target="_blank" rel="noopener">English R4 PDF</a> &middot; <a href="./wiki-docs/attic-hatch-r6/Attic-hatch-practical-guide_R6_ES.pdf" target="_blank" rel="noopener">Guía Práctica R6 (8 págs. ES PDF)</a>.</li>
+    <li><strong>PDFs para imprimir (R4 y R6):</strong> <a href="./wiki-pdfs/2026-11-24_U4_hvac_layout_R4_ES.pdf" target="_blank" rel="noopener">Plano Calefacción y Ductos R4 (ES PDF)</a> &middot; <a href="./wiki-pdfs/2026-11-24_U4_hvac_layout_R4_EN.pdf" target="_blank" rel="noopener">English R4 PDF</a> &middot; <a href="./wiki-pdfs/2026-11-24_U4_attic_hatch_R4_ES.pdf" target="_blank" rel="noopener">Plano Escotilla y Pasillo R4 (ES PDF)</a> &middot; <a href="./wiki-pdfs/2026-11-24_U4_attic_hatch_R4_EN.pdf" target="_blank" rel="noopener">English R4 PDF</a> &middot; <a href="./wiki-docs/attic-hatch-r6/Attic-hatch-practical-guide_R6_ES.pdf" target="_blank" rel="noopener">Guía Práctica R6 (8 págs. ES PDF)</a>.</li>
   </ul>
 </details>

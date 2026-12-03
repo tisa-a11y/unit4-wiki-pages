@@ -1145,14 +1145,14 @@
       <text x="${px(31.5 + 12).toFixed(2)}" y="${py((wRunStart + wCab1End) / 2 + 2).toFixed(2)}" font-size="7.4" text-anchor="middle" font-weight="700" fill="#2f4f42">${esc(toFrac16(m.leftCab))}×24"</text>
 
       <rect data-elem="range-bay" x="${px(31.5).toFixed(2)}" y="${py(wRangeEnd).toFixed(2)}" width="${(rangeDepth * planScale).toFixed(2)}" height="${(m.rangeW * planScale).toFixed(2)}" fill="#f1f5f9" stroke="#10202b" stroke-width="1.9"/>
-      <text x="${px(31.5 + rangeDepth / 2).toFixed(2)}" y="${py((wCab1End + wRangeEnd) / 2 - 2).toFixed(2)}" font-size="7.6" text-anchor="middle" font-weight="700" fill="#10202b">VIKING 30"</text>
+      <text x="${px(31.5 + rangeDepth / 2).toFixed(2)}" y="${py((wCab1End + wRangeEnd) / 2 - 2).toFixed(2)}" font-size="7.6" text-anchor="middle" font-weight="700" fill="#10202b">${m.rangeW === 30 ? 'VIKING 30"' : esc(toFrac16(m.rangeW)) + ' RANGE'}</text>
       <text x="${px(31.5 + rangeDepth / 2).toFixed(2)}" y="${py((wCab1End + wRangeEnd) / 2 + 8).toFixed(2)}" font-size="6.5" text-anchor="middle" fill="#475569">28-1/16" D</text>
 
       <rect data-elem="right-cab" x="${px(31.5).toFixed(2)}" y="${py(wCab2End).toFixed(2)}" width="${(cabDepth * planScale).toFixed(2)}" height="${(m.rightCab * planScale).toFixed(2)}" fill="#e6efe9" stroke="#2f4f42" stroke-width="1.6"/>
       <text x="${px(31.5 + 12).toFixed(2)}" y="${py((wRangeEnd + wCab2End) / 2 + 2).toFixed(2)}" font-size="7.4" text-anchor="middle" font-weight="700" fill="#2f4f42">${esc(toFrac16(m.rightCab))}×24"</text>
 
       <!-- Overhead Zephyr Hood footprint (dashed, 19-7/16" deep — NO UPPERS) -->
-      <rect data-elem="hood-canopy" x="${px(31.5).toFixed(2)}" y="${py(wClY - 14.9375).toFixed(2)}" width="${(hoodDepth * planScale).toFixed(2)}" height="${(29.875 * planScale).toFixed(2)}"
+      <rect data-elem="hood-canopy" x="${px(31.5).toFixed(2)}" y="${py(wClY - ((Number(state.appliances.hood.width_in) || 29.875) / 2)).toFixed(2)}" width="${(hoodDepth * planScale).toFixed(2)}" height="${(((Number(state.appliances.hood.width_in) || 29.875)) * planScale).toFixed(2)}"
             fill="none" stroke="#15539e" stroke-width="1.3" stroke-dasharray="4,3"/>
       <line x1="${px(22).toFixed(2)}" y1="${py(wClY).toFixed(2)}" x2="${px(66).toFixed(2)}" y2="${py(wClY).toFixed(2)}" stroke="#15539e" stroke-width="1" stroke-dasharray="6,2,2,2"/>
       <text x="${px(68).toFixed(2)}" y="${(py(wClY) + 3).toFixed(2)}" font-size="7.2" font-weight="700" fill="#15539e">C/L ${esc(toFrac16(m.clX))} (${isEs ? 'SIN ALTOS' : 'NO UPPERS'})</text>
