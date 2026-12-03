@@ -155,6 +155,12 @@
     activeTab: "range-hood-plan",
     installStep: "ks4-live",
     hoodAff: 68,
+    wallWidthIn: 66.25,
+    ceilingHeightIn: 121.5,
+    leftCabIn: 18,
+    rangeOpenIn: 30,
+    rightCabIn: 18,
+    liveRev: "rev-20261120-001",
     floorInstalled: false,
     floorUndecided: true,
     floorT: 0.75,
@@ -1555,14 +1561,20 @@
       // STRICT 1:1 PROPORTIONAL TRUE SCALE (scaleX === scaleY === 2.15 px/in)
       const S = 2.15;
       const floorY = 285.2;
-      const ceilY = +(floorY - 121.5 * S).toFixed(1);   // 24.0
-      const wallW = +(66.25 * S).toFixed(1);             // 142.4
-      const wallX0 = +(190 - wallW / 2).toFixed(1);      // 118.8
-      const cabW = +(18 * S).toFixed(1);                 // 38.7
-      const cabH = +(36 * S).toFixed(1);                 // 77.4
-      const rangeW = +(30 * S).toFixed(1);               // 64.5
-      const rangeX = +(wallX0 + cabW).toFixed(1);        // 157.5
-      const rightCabX = +(rangeX + rangeW).toFixed(1);   // 222.0
+      const ceilIn = Number(state.ceilingHeightIn) || 121.5;
+      const wallWinS1 = Number(state.wallWidthIn) || 66.25;
+      const leftIn = Number(state.leftCabIn) || 18;
+      const rngIn = Number(state.rangeOpenIn) || 30;
+      const rightIn = Number(state.rightCabIn) || 18;
+      const ceilY = +(floorY - ceilIn * S).toFixed(1);
+      const wallW = +(wallWinS1 * S).toFixed(1);
+      const wallX0 = +(190 - wallW / 2).toFixed(1);
+      const cabW = +(leftIn * S).toFixed(1);
+      const cabH = +(36 * S).toFixed(1);
+      const rangeW = +(rngIn * S).toFixed(1);
+      const rightCabW = +(rightIn * S).toFixed(1);
+      const rangeX = +(wallX0 + cabW).toFixed(1);
+      const rightCabX = +(rangeX + rangeW).toFixed(1);
       const counterY = +(floorY - cabH).toFixed(1);      // 207.8
       const hoodBottomY = +(floorY - state.hoodAff * S).toFixed(1);
       const hoodTopY = +(hoodBottomY - 10.75 * S).toFixed(1);
@@ -1577,7 +1589,8 @@
       const lowBlkTopS1 = lowBlkBotS1 + 9.25;
       const lowTopY = +(floorY - lowBlkTopS1 * S).toFixed(1);
       const lowBotY = +(floorY - lowBlkBotS1 * S).toFixed(1);
-      const upBotY = +(floorY - 116.0 * S).toFixed(1);   // 2x6 bottom (116" AFF) -> 11.8px tall!
+      const upBotAffS1 = +(ceilIn - 5.5).toFixed(2);
+      const upBotY = +(floorY - upBotAffS1 * S).toFixed(1);
       const lineBY = +(floorY - lineBAffNum * S).toFixed(1);
       const screwDx = +(4.922 * S).toFixed(1);           // half of 9-27/32" = 10.6px
       const jboxY = +(floorY - boxHighAff * S).toFixed(1);
@@ -1620,9 +1633,9 @@
               <line x1="190" y1="${ceilY}" x2="190" y2="${floorY}" stroke="#184E77" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.6"/>
 
               <line x1="16" y1="${ceilY}" x2="364" y2="${ceilY}" stroke="#131A22" stroke-width="1.8"/>
-              <text x="20" y="16" font-size="7.6" font-family="monospace" fill="#485563">${L(`CEILING 121-1/2" (${fmtFrac(121.5 + effT)}" subfloor) · CENTER = 33" FROM SOUTH`, `TECHO 121-1/2" (${fmtFrac(121.5 + effT)}" subpiso) · CENTRO = 33" DEL SUR`, `ПОТОЛОК 121-1/2" (${fmtFrac(121.5 + effT)}" черн.пол) · ОСЬ = 33" ОТ ЮГА`)}</text>
+              <text x="20" y="16" font-size="7.6" font-family="monospace" fill="#485563">${L(`CEILING ${fmtFrac(ceilIn)}" (${fmtFrac(ceilIn + effT)}" subfloor) · CENTER = 33" FROM SOUTH`, `TECHO ${fmtFrac(ceilIn)}" (${fmtFrac(ceilIn + effT)}" subpiso) · CENTRO = 33" DEL SUR`, `ПОТОЛОК ${fmtFrac(ceilIn)}" (${fmtFrac(ceilIn + effT)}" черн.пол) · ОСЬ = 33" ОТ ЮГА`)}</text>
               <line x1="16" y1="${floorY}" x2="364" y2="${floorY}" stroke="#131A22" stroke-width="2.2"/>
-              <text x="20" y="300" font-size="7.5" font-family="monospace" fill="#485563">${L('← SOUTH 0"  |  18" BASE · 30" RANGE · 18" BASE (66-1/4")  |  NORTH →', '← SUR 0"  |  18" BASE · 30" ESTUFA · 18" BASE (66-1/4")  |  NORTE →', '← ЮГ 0"  |  18" ТУМБА · 30" ПЛИТА · 18" ТУМБА (66-1/4")  |  СЕВЕР →')}</text>
+              <text x="20" y="300" font-size="7.5" font-family="monospace" fill="#485563">${L(`← SOUTH 0"  |  ${fmtFrac(leftIn)}" BASE · ${fmtFrac(rngIn)}" RANGE · ${fmtFrac(rightIn)}" BASE (${fmtFrac(wallWinS1)}")  |  NORTH →`, `← SUR 0"  |  ${fmtFrac(leftIn)}" BASE · ${fmtFrac(rngIn)}" ESTUFA · ${fmtFrac(rightIn)}" BASE (${fmtFrac(wallWinS1)}")  |  NORTE →`, `← ЮГ 0"  |  ${fmtFrac(leftIn)}" ТУМБА · ${fmtFrac(rngIn)}" ПЛИТА · ${fmtFrac(rightIn)}" ТУМБА (${fmtFrac(wallWinS1)}")  |  СЕВЕР →`)}</text>
 
               <!-- COMPACT Upper 2x6 Wood Blocking -->
               <rect x="${blkX}" y="${ceilY}" width="${blkW}" height="${(upBotY - ceilY).toFixed(1)}" fill="url(#woodHatch)" stroke="#A15206" stroke-width="1.2"/>
@@ -1678,7 +1691,7 @@
               <text x="190" y="${(counterY + 40).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="#131A22">VIKING 30"</text>
               <text x="190" y="${(counterY + 51).toFixed(1)}" text-anchor="middle" font-size="6.8" fill="#485563">${L('36" counter', 'cubierta 36"', 'столешница 36"')}</text>
 
-              <rect x="${rightCabX}" y="${counterY}" width="${cabW}" height="${cabH}" fill="#E6EEE8" stroke="#2D4A3E" stroke-width="1.3"/>
+              <rect x="${rightCabX}" y="${counterY}" width="${rightCabW}" height="${cabH}" fill="#E6EEE8" stroke="#2D4A3E" stroke-width="1.3"/>
               <line x1="${rightCabX}" y1="${(counterY + 14).toFixed(1)}" x2="${(rightCabX + cabW).toFixed(1)}" y2="${(counterY + 14).toFixed(1)}" stroke="#2D4A3E" stroke-width="0.9"/>
               <text x="${(rightCabX + cabW / 2).toFixed(1)}" y="${(counterY + 42).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="#2D4A3E">18"</text>
               <text x="${(rightCabX + cabW / 2).toFixed(1)}" y="${(counterY + 53).toFixed(1)}" text-anchor="middle" font-size="6.5" fill="#485563">${L("BASE (N)", "BASE (N)", "ТУМБА (С)")}</text>
@@ -1869,17 +1882,18 @@
       const lowBlkBotAff = Math.max(70, Math.round((lineBAffNum - 4.5) * 4) / 4);
       const lowBlkTopAff = lowBlkBotAff + 9.25; // exact 2x10 height (9-1/4") centered on Line B!
       const lowSub = `${fmtFrac(lowBlkBotAff + effT)}"–${fmtFrac(lowBlkTopAff + effT)}"`;
-      const upSub = `${fmtFrac(116 + effT)}"–${fmtFrac(121.5 + effT)}"`;
+      const ceilIn2 = Number(state.ceilingHeightIn) || 121.5;
+      const upSub = `${fmtFrac(ceilIn2 - 5.5 + effT)}"–${fmtFrac(ceilIn2 + effT)}"`;
       const stockMaxReach = state.hoodAff + 10.75 + 44; // canopy 10-3/4" + stock 44" chimney cover
-      const ceilingGap = Math.max(0, +(121.5 - stockMaxReach).toFixed(2));
-      const soffitBotAff = +(121.5 - ceilingGap).toFixed(2);
+      const ceilingGap = Math.max(0, +(ceilIn2 - stockMaxReach).toFixed(2));
+      const soffitBotAff = +(ceilIn2 - ceilingGap).toFixed(2);
 
       // Strict 1:1 true scale (scaleX === scaleY === 4.2 px/in) centered at x=190 (C/L = 33" from South)
       // 30" hood = 126px (127..253); 8-5/8" chimney = 36.2px (171.9..208.1); 9-27/32" screws = 41.34px (169.3..210.7)
       // 16" OC stud spacing = 67.2px; 1.5" stud = 6.3px; 2x10 (9-1/4") = 38.85px; 2x6 (5-1/2") = 23.1px
       const S1 = 4.2;
       const ceilY1 = 24.0;
-      const y1 = (aff) => +(ceilY1 + (121.5 - aff) * S1).toFixed(1);
+      const y1 = (aff) => +(ceilY1 + (ceilIn2 - aff) * S1).toFixed(1);
       const studs = is2Bay
         ? [119.65, 186.85, 254.05]    // stud dead on C/L -> 2 bays spanning inside 30" hood
         : [86.05, 153.25, 220.45, 287.65]; // centered 14.5" clear bay inside 30" hood
@@ -2491,8 +2505,8 @@
       };
 
       // Wall above 36" counter to 121.5" ceiling: 66.25" W x 85.5" H = 39.34 sq ft gross (NO tiled return!)
-      const wallWin = 66.25;
-      const wallHin = 85.5;
+      const wallWin = Number(state.wallWidthIn) || 66.25;
+      const wallHin = Math.max(24, +((Number(state.ceilingHeightIn) || 121.5) - 36).toFixed(2));
       const grossSqft = +(wallWin * wallHin / 144).toFixed(1); // 39.3 sq ft
 
       // Neutral common tile sizes ONLY (no hardcoded Zellige/Cloe brand labels!)
@@ -2534,8 +2548,8 @@
       // Left (South, 0") = tile stops against a long flat painted return wall (ONLY 1 edge = 85-1/2" = 7.1 ft!)
       const validTrims = ["bullnose", "quarter", "wood", "glazed"];
       if (!validTrims.includes(state.tileTrim)) state.tileTrim = "quarter";
-      const edgeBaseIn = 85.5;
-      const trimTotalIn = state.tileTrimCeiling ? (edgeBaseIn + 66.25) : edgeBaseIn;
+      const edgeBaseIn = wallHin;
+      const trimTotalIn = state.tileTrimCeiling ? (edgeBaseIn + wallWin) : edgeBaseIn;
       const trimTotalFt = +(trimTotalIn / 12).toFixed(1);
 
       let trimShortEn = "", trimShortEs = "", trimShortRu = "", trimCost = 0, trimWarnEn = "", trimWarnEs = "", trimWarnRu = "";
@@ -3270,20 +3284,81 @@
       }, 20);
     });
 
+    function readDimVal(dims, key) {
+      if (!dims || typeof dims !== "object" || !(key in dims)) return null;
+      const raw = dims[key];
+      const v = (raw && typeof raw === "object") ? Number(raw.value) : Number(raw);
+      return Number.isFinite(v) ? v : null;
+    }
+
+    function applyLiveKs4Data(payload, meta, truth) {
+      const data = (payload && payload.data && typeof payload.data === "object" && !payload.dimensions && !payload.measured_dimensions)
+        ? payload.data
+        : payload;
+      if (!data || typeof data !== "object") return false;
+      const dims = data.dimensions || data.measured_dimensions || null;
+      const opts = data.options || null;
+      let applied = false;
+
+      if (dims && typeof dims === "object") {
+        const ww = readDimVal(dims, "wall_width_in");
+        if (ww != null && ww >= 36 && ww <= 120) { state.wallWidthIn = ww; applied = true; }
+        const ch = readDimVal(dims, "ceiling_height_in");
+        if (ch != null && ch >= 84 && ch <= 168) { state.ceilingHeightIn = ch; applied = true; }
+        const hb = readDimVal(dims, "hood_bottom_aff_in");
+        if (hb != null && hb >= 60 && hb <= 80) { state.hoodAff = Math.round(hb * 16) / 16; applied = true; }
+        const ft = readDimVal(dims, "floor_buildup_t_in");
+        if (ft != null && ft >= 0 && ft <= 4) { state.floorT = ft; state.floorUndecided = false; applied = true; }
+        const lb = readDimVal(dims, "left_base_cab_in");
+        if (lb != null && lb > 0 && lb <= 48) { state.leftCabIn = lb; applied = true; }
+        const ro = readDimVal(dims, "range_opening_in");
+        if (ro != null && ro >= 20 && ro <= 60) { state.rangeOpenIn = ro; applied = true; }
+        const rb = readDimVal(dims, "right_base_cab_in");
+        if (rb != null && rb > 0 && rb <= 48) { state.rightCabIn = rb; applied = true; }
+      }
+      if (opts && typeof opts === "object") {
+        if (opts.floor_condition === "finished_installed") { state.floorInstalled = true; applied = true; }
+        else if (opts.floor_condition === "bare_subfloor") { state.floorInstalled = false; applied = true; }
+        if (opts.stud_layout === "center_stud" || opts.stud_layout === "2bay") { state.studLayout = "2bay"; applied = true; }
+        else if (opts.stud_layout === "one_bay" || opts.stud_layout === "1bay") { state.studLayout = "1bay"; applied = true; }
+      }
+      if (data.base_rev || (meta && meta.baseRev)) {
+        state.liveRev = String((meta && meta.baseRev) || data.base_rev);
+        applied = true;
+      }
+      if (window.U4PLAN && typeof window.U4PLAN.applyLiveData === "function") {
+        if (window.U4PLAN.applyLiveData(data, meta, truth)) applied = true;
+      }
+      if (!applied) return false;
+      renderAll();
+      return true;
+    }
+
+    async function reloadLiveKs4() {
+      const urls = [
+        "/api/unit4/plans/kitchen-west-ks4?live_refresh=1",
+        "../../content/data/kitchen-west-ks4-plan-data.json?t=" + Date.now()
+      ];
+      for (const u of urls) {
+        try {
+          const res = await fetch(u, { cache: "no-store" });
+          if (res && res.ok) {
+            const payload = await res.json();
+            if (applyLiveKs4Data(payload, null, { source: u.indexOf("/api/") === 0 ? "live-8444" : "local-seed" })) {
+              return true;
+            }
+          }
+        } catch (_) {}
+      }
+      return false;
+    }
+
     if (window.U4PlanNav && document.getElementById("u4hTopbar")) {
       window.U4PlanNav.init({
         planId: "kitchen-west-ks4",
         headerEl: document.getElementById("u4hTopbar"),
-        onRefresh: async () => {
-          try {
-            const res = await fetch("/api/unit4/plans/kitchen-west-ks4?live_refresh=1", { cache: "no-store" });
-            if (res.ok) { renderAll(); return; }
-          } catch (_) {}
-          try {
-            await fetch("../../content/data/kitchen-west-ks4-plan-data.json?t=" + Date.now(), { cache: "no-store" });
-          } catch (_) {}
-          renderAll();
-        },
+        onPlanData: (data, meta, truth) => applyLiveKs4Data(data, meta, truth),
+        onRefresh: (truth) => applyLiveKs4Data(truth, truth && truth.meta, truth),
         onLangChange: (l) => {
           state.lang = normLang(l);
           if (window.U4PLAN && typeof window.U4PLAN.setLang === "function") window.U4PLAN.setLang(state.lang);
@@ -3325,7 +3400,10 @@
       getStep: () => state.activeTab === "range-hood-plan" ? state.installStep : state.activeTab,
       openStep: (id) => openPlan(id),
       setLang: (l) => { state.lang = normLang(l); if (window.U4PLAN) window.U4PLAN.setLang(state.lang); renderAll(); },
-      setMode: (m) => setAppMode(m)
+      setMode: (m) => setAppMode(m),
+      applyLiveData: (data, meta, truth) => applyLiveKs4Data(data, meta, truth),
+      reloadLive: () => reloadLiveKs4(),
+      getState: () => Object.assign({}, state)
     };
 
     function applyKs4View(args) {

@@ -4421,6 +4421,16 @@
     applyLocalPatch(patch) {
       applyPatchToLocalState(patch);
     },
+    applyLiveData(payload) {
+      const d = payload && payload.data && typeof payload.data === 'object' && !payload.dimensions ? payload.data : payload;
+      if (!d || typeof d !== 'object' || (!d.dimensions && !d.options && !d.takeoff_settings && !d.existing_original_trim)) {
+        return false;
+      }
+      applyPatchToLocalState(d);
+      syncFormFromState();
+      renderAll();
+      return true;
+    },
     render() {
       renderAll();
     }
