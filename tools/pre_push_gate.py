@@ -65,15 +65,37 @@ def check_printable_playbooks() -> None:
         sys.exit(1)
 
 
-def is_pure_delete_push(stdin_text: str) -> bool:
-    """Return True ONLY when git pre-push stdin has >=1 ref line and every line deletes a remote ref (`local_sha == '0'*40`)."""
-    lines = [ln.strip() for ln in (stdin_text or "").splitlines() if ln.strip()]
-    if not lines:
+_HEX_OID_RE = re.compile(r"^[0-9a-f]+$")
+
+
+def _is_valid_remote_ref(ref: str) -> bool:
+    if not ref.startswith("refs/") or len(ref) <= len("refs/"):
         return False
-    zero_sha = "0" * 40
-    for ln in lines:
-        parts = ln.split()
-        if len(parts) != 4 or parts[1] != zero_sha:
+    if ".." in ref or "//" in ref or "@{" in ref or ref.endswith(("/", ".lock", ".")):
+        return False
+    for ch in ref:
+        if ord(ch) <= 32 or ord(ch) == 127 or ch in "~^:?*[\\":
+            return False
+    return True
+
+
+def is_pure_delete_push(stdin_text: str) -> bool:
+    """Return True ONLY when git pre-push stdin has >=1 valid deletion line (`(delete) <0*40|64> refs/... <hex_oid>`) and nothing else."""
+    raw_lines = [ln.rstrip("\r") for ln in (stdin_text or "").splitlines() if ln.strip()]
+    if not raw_lines:
+        return False
+    for ln in raw_lines:
+        parts = ln.split(" ")
+        if len(parts) != 4:
+            return False
+        local_ref, local_oid, remote_ref, remote_oid = parts
+        if local_ref != "(delete)":
+            return False
+        if local_oid not in ("0" * 40, "0" * 64):
+            return False
+        if not _is_valid_remote_ref(remote_ref):
+            return False
+        if len(remote_oid) != len(local_oid) or remote_oid == local_oid or not _HEX_OID_RE.fullmatch(remote_oid):
             return False
     return True
 

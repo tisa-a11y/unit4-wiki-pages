@@ -248,12 +248,19 @@ console.log(JSON.stringify({{
         )
         # Malformed line MUST fail closed and run all gates (False)
         self.assertFalse(ppg.is_pure_delete_push("unexpected-line-without-four-columns\n"))
-        # Pure remote ref deletion(s) (local_sha == 40 zeros) skips redundant 90s suite (True)
+        # Four-column malformed / non-(delete) / non-refs / all-zero remote_oid / non-hex remote_oid MUST return False (Codex R1 Finding 6)
+        self.assertFalse(ppg.is_pure_delete_push(f"nonsense {zero} nonsense nonsense\n"))
+        self.assertFalse(ppg.is_pure_delete_push(f"refs/heads/main {zero} refs/heads/main {sha_b}\n"))
+        self.assertFalse(ppg.is_pure_delete_push(f"(delete) {zero} badref {sha_b}\n"))
+        self.assertFalse(ppg.is_pure_delete_push(f"(delete) {zero} refs/heads/old {zero}\n"))
+        self.assertFalse(ppg.is_pure_delete_push(f"(delete) {zero} refs/heads/old {'g' * 40}\n"))
+        # Pure remote ref deletion(s) (`(delete) <40|64 zeros> refs/... <hex_oid>`) skips redundant 90s suite (True)
         self.assertTrue(ppg.is_pure_delete_push(f"(delete) {zero} refs/heads/xbp-temp {sha_b}\n"))
+        self.assertTrue(ppg.is_pure_delete_push(f"(delete) {'0' * 64} refs/heads/xbp-sha256 {'f' * 64}\n"))
         self.assertTrue(
             ppg.is_pure_delete_push(
                 f"(delete) {zero} refs/heads/xbp-temp-1 {sha_a}\n"
-                f"(delete) {zero} refs/heads/xbp-temp-2 {sha_b}\n"
+                f"(delete) {zero} refs/tags/v0-old {sha_b}\n"
             )
         )
 
