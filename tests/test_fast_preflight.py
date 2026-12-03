@@ -254,8 +254,15 @@ console.log(JSON.stringify({{
         self.assertFalse(ppg.is_pure_delete_push(f"(delete) {zero} badref {sha_b}\n"))
         self.assertFalse(ppg.is_pure_delete_push(f"(delete) {zero} refs/heads/old {zero}\n"))
         self.assertFalse(ppg.is_pure_delete_push(f"(delete) {zero} refs/heads/old {'g' * 40}\n"))
+        # Invalid remote-ref components (.hidden, intermediate .lock, ..) MUST fail closed -> False (Codex R2 Finding 3)
+        self.assertFalse(ppg.is_pure_delete_push(f"(delete) {zero} refs/heads/.hidden {sha_b}\n"))
+        self.assertFalse(ppg.is_pure_delete_push(f"(delete) {zero} refs/.hidden/branch {sha_b}\n"))
+        self.assertFalse(ppg.is_pure_delete_push(f"(delete) {zero} refs/heads/x.lock/branch {sha_b}\n"))
+        self.assertFalse(ppg.is_pure_delete_push(f"(delete) {zero} refs/heads/foo..bar {sha_b}\n"))
+        self.assertFalse(ppg.is_pure_delete_push(f"(delete) {zero} refs/heads/foo.lock {sha_b}\n"))
         # Pure remote ref deletion(s) (`(delete) <40|64 zeros> refs/... <hex_oid>`) skips redundant 90s suite (True)
         self.assertTrue(ppg.is_pure_delete_push(f"(delete) {zero} refs/heads/xbp-temp {sha_b}\n"))
+        self.assertTrue(ppg.is_pure_delete_push(f"(delete) {zero} refs/heads/v1.0-old {sha_b}\n"))
         self.assertTrue(ppg.is_pure_delete_push(f"(delete) {'0' * 64} refs/heads/xbp-sha256 {'f' * 64}\n"))
         self.assertTrue(
             ppg.is_pure_delete_push(

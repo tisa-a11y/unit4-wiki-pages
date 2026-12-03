@@ -69,12 +69,18 @@ _HEX_OID_RE = re.compile(r"^[0-9a-f]+$")
 
 
 def _is_valid_remote_ref(ref: str) -> bool:
-    if not ref.startswith("refs/") or len(ref) <= len("refs/"):
+    if not ref.startswith("refs/"):
         return False
-    if ".." in ref or "//" in ref or "@{" in ref or ref.endswith(("/", ".lock", ".")):
+    if ".." in ref or "@{" in ref or ref.endswith("."):
         return False
     for ch in ref:
         if ord(ch) <= 32 or ord(ch) == 127 or ch in "~^:?*[\\":
+            return False
+    parts = ref.split("/")
+    if len(parts) < 2 or parts[0] != "refs":
+        return False
+    for comp in parts:
+        if not comp or comp.startswith(".") or comp.endswith(".lock"):
             return False
     return True
 
