@@ -2761,7 +2761,7 @@ const UI = {
     referencesNoteFallback: "Upload real Unit 4 camera site photos, tape-measure checks, and open-wall verification photos here",
     referencesAddBtn: "+ Add Reference Photo",
     referencesSubmitBtn: "Upload Photo",
-    referencesEmpty: "No reference photos yet — tap + Add Reference Photo or 📷 Take Photo to save one for John and the crew.",
+    referencesEmpty: "No reference photos yet — tap + Add Reference Photo or 📷 Take Photo to save one for the field team.",
     galUploading: "Uploading…",
     galUploaded: "Photo uploaded and saved for this room.",
     galCaptionPlaceholder: "Add a short caption (optional)…",
@@ -6898,24 +6898,24 @@ function decAgendaHTML(open){
     return `<div class="agenda"><div class="k">Повестка встречи · около 60 минут</div><ol>
     <li><span class="t">5 мин</span> — Что изменилось: новые заметки с объекта и обновления спецификаций.</li>
     <li><span class="t">25 мин</span> — Решения, блокирующие работы (открыто: ${p1}). Утвердить каждое или указать недостающий замер.</li>
-    <li><span class="t">15 мин</span> — Следующие решения, где важен осмотр Джона на объекте (открыто: ${p2}).</li>
-    <li><span class="t">10 мин</span> — Вопросы и замечания Джона из полевых отчётов.</li>
-    <li><span class="t">5 мин</span> — Подтвердить план работ бригады на эту неделю.</li></ol></div>`;
+    <li><span class="t">15 мин</span> — Следующие решения, где важен осмотр на объекте (открыто: ${p2}).</li>
+    <li><span class="t">10 мин</span> — Вопросы и замечания из полевых отчётов.</li>
+    <li><span class="t">5 мин</span> — Подтвердить план работ на эту неделю.</li></ol></div>`;
   }
   if (es) {
     return `<div class="agenda"><div class="k">Agenda de la sesión · unos 60 minutos</div><ol>
     <li><span class="t">5 min</span> — Qué cambió: reportes de obra nuevos y cambios a las especificaciones.</li>
     <li><span class="t">25 min</span> — Decisiones que bloquean trabajo (${p1} abiertas). Definir cada una o indicar el dato faltante.</li>
-    <li><span class="t">15 min</span> — Siguientes decisiones donde importa la revisión de obra de John (${p2} abiertas).</li>
-    <li><span class="t">10 min</span> — Preguntas y hallazgos de John en los reportes de obra.</li>
-    <li><span class="t">5 min</span> — Confirmar el trabajo de la cuadrilla esta semana.</li></ol></div>`;
+    <li><span class="t">15 min</span> — Siguientes decisiones donde importa la revisión en obra (${p2} abiertas).</li>
+    <li><span class="t">10 min</span> — Preguntas y hallazgos en los reportes de obra.</li>
+    <li><span class="t">5 min</span> — Confirmar las prioridades en obra de esta semana.</li></ol></div>`;
   }
   return `<div class="agenda"><div class="k">Session agenda · about 60 minutes</div><ol>
   <li><span class="t">5 min</span> — What changed: new field reports and spec updates since last time.</li>
   <li><span class="t">25 min</span> — Decisions that are blocking work (${p1} open). Lock each one or name exactly what's missing.</li>
-  <li><span class="t">15 min</span> — Next-up decisions where John's site knowledge matters (${p2} open).</li>
-  <li><span class="t">10 min</span> — John's questions and problems from the field reports.</li>
-  <li><span class="t">5 min</span> — Confirm this week's crew work. Agents turn locked decisions into spec updates and Todoist cards after the session.</li></ol></div>`;
+  <li><span class="t">15 min</span> — Next-up decisions where field site checks matter (${p2} open).</li>
+  <li><span class="t">10 min</span> — Open questions and findings from the field reports.</li>
+  <li><span class="t">5 min</span> — Confirm this week's onsite priorities. Locked decisions update room specs and checklists after the session.</li></ol></div>`;
 }
 function renderDecisions(){
   const doc=document.getElementById("doc");
@@ -7058,13 +7058,13 @@ function renderDecisions(){
 function renderSessionNotes(doc){
   const today=new Date(); const iso=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
   const box=document.createElement("div"); box.className="field"; box.style.marginTop="0";
-  box.innerHTML=`<h2>Send session notes</h2><p class="hint">After a session or a site walk-through: what you went over, what you agreed, what's still open. Agents turn these into spec updates and Todoist cards. Tisa still locks decisions on the cards above.</p>
+  box.innerHTML=`<h2>Send session notes</h2><p class="hint">After a session or a site walk-through: what you went over, what you agreed, what's still open. Agents route these into spec and checklist updates. Tisa still locks decisions on the cards above.</p>
   <form id="sessForm" novalidate>
     <div class="row2"><label for="sessDate">Session date<input type="text" id="sessDate" value="${iso}" inputmode="numeric"></label>
     <label for="sessTopic">Topic<input type="text" id="sessTopic" maxlength="120" placeholder="e.g. Kitchen framing walk-through"></label></div>
     <label for="sessAgreed">What we agreed<textarea id="sessAgreed" maxlength="3000" placeholder="One line per item"></textarea></label>
     <label for="sessOpen">Still open / questions<textarea id="sessOpen" maxlength="3000"></textarea></label>
-    <label for="sessNext">Next steps (who does what)<textarea id="sessNext" maxlength="3000" placeholder="e.g. John: frame the hall-door infill once the panel is here"></textarea></label>
+    <label for="sessNext">Next steps<textarea id="sessNext" maxlength="3000" placeholder="e.g. Frame the hall-door infill once electrical rough-in passes"></textarea></label>
     <label for="sessPhoto" id="sessPhotoWrap">Photo or whiteboard shot (optional)<input type="file" id="sessPhoto" accept="image/*"></label>
     <div class="cbar"><button class="btn" id="sessSend" type="submit">Send notes</button></div>
     <div class="msg" id="sessMsg" role="status"></div>
@@ -7391,7 +7391,7 @@ function renderInbox(){
   const doc=document.getElementById("qpBody"); if(!doc) return;
   const keep={}; doc.querySelectorAll("textarea[id],input[type=text][id],select[id]").forEach(el=>{ if(el.value) keep[el.id]=el.value; });
   queueMicrotask(()=>Object.entries(keep).forEach(([id,v])=>{ const el=document.getElementById(id); if(el) el.value=v; }));
-  doc.innerHTML=`<p class="hint" style="margin:0 0 8px">Tasks, measurements, problems, questions — anything. Claude sorts it; an agent checks it and files it. Nothing goes to Todoist without an agent.</p>
+  doc.innerHTML=`<p class="hint" style="margin:0 0 8px">Tasks, measurements, problems, questions — anything. An agent checks and routes it through to-triage/ before updating specs or checklists.</p>
   <div><form id="inForm" novalidate>
     <button class="btn" id="inSpeak" type="button" style="font-size:17px;padding:14px 20px">Speak</button>
     <p class="hint" id="inHint" hidden style="margin:0"><span class="dict-touch">Tap the <b>microphone on your keyboard</b> and talk. Tap it again when done, then press <b>Sort it</b>.</span><span class="dict-desk">Click in the box, then start dictation: <b>Mac: press Fn (🌐) twice</b> · <b>Windows: ⊞ Win + H</b>.<br>Talk, stop dictation when done, then press <b>Sort it</b>.</span></p>
@@ -7559,7 +7559,6 @@ function drawQueue(){
     div.appendChild(meta); const tt=document.createElement("div"); tt.className="txt"; tt.style.fontWeight="600"; tt.textContent=r.title||""; div.appendChild(tt);
     if(r.details && r.details!==r.title){ const dt=document.createElement("div"); dt.className="txt"; dt.textContent=r.details; div.appendChild(dt); }
     if(r.agentNote){ const an=document.createElement("div"); an.className="msg"; an.textContent="Agent: "+r.agentNote; div.appendChild(an); }
-    if(r.todoistUrl && /^https:\/\/(app\.)?todoist\.com\//.test(r.todoistUrl)){ const a=document.createElement("a"); a.href=r.todoistUrl; a.target="_blank"; a.rel="noopener"; a.textContent="Open in Todoist"; div.appendChild(a); }
     list.appendChild(div); });
 }
 function wireInbox(){

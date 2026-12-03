@@ -638,8 +638,8 @@
     "room": "bathroom",
     "titleEn": "Bathroom plan",
     "titleEs": "Plan del baño",
-    "noteEn": "The plan given to John.",
-    "noteEs": "El plan entregado a John.",
+    "noteEn": "Earlier bathroom working plan reference.",
+    "noteEs": "Referencia anterior del plan de trabajo del baño.",
     "docEn": "1taIg19r1lPEztEDybHcrDh_H702WusVy",
     "docEs": "1NY9eaXvYK_oICJBK8FrMnkw5iCx5lVuQ",
     "aliases": [
@@ -648,7 +648,7 @@
       "план ванной"
     ],
     "titleRu": "План ванной комнаты",
-    "noteRu": "Рабочий план, переданный Джону."
+    "noteRu": "Предыдущий рабочий план ванной комнаты (справочно)."
   },
   {
     "key": "bathroom-blocking",

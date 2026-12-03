@@ -153,30 +153,30 @@
     "history": true
   },
   {
-    "title": "Unit 4 Bathroom - Plan for John - English.pdf",
-    "titleEn": "Historical — Bathroom plan for John · English",
-    "titleEs": "Histórico — Plan del baño para John · inglés",
+    "title": "Unit 4 Bathroom - Historical Working Plan - English.pdf",
+    "titleEn": "Historical — Earlier bathroom working plan · English",
+    "titleEs": "Histórico — Plan de trabajo anterior del baño · inglés",
     "id": "1taIg19r1lPEztEDybHcrDh_H702WusVy",
-    "path": "Plan for John (shared with John) · English",
+    "path": "Historical working plan reference · English",
     "date": "2026-10-14",
     "lang": "en",
-    "pairId": "bathroom-plan-for-john",
+    "pairId": "bathroom-plan-historical",
     "pin": false,
     "history": true,
-    "titleRu": "Рабочий план ванной для Джона · английский"
+    "titleRu": "Исторический рабочий план ванной · английский"
   },
   {
-    "title": "Bano Unidad 4 - Plan para John - Espanol.pdf",
-    "titleEn": "Historical — Bathroom plan for John · Spanish",
-    "titleEs": "Histórico — Plan del baño para John · español",
+    "title": "Bano Unidad 4 - Plan Historico de Trabajo - Espanol.pdf",
+    "titleEn": "Historical — Earlier bathroom working plan · Spanish",
+    "titleEs": "Histórico — Plan de trabajo anterior del baño · español",
     "id": "1NY9eaXvYK_oICJBK8FrMnkw5iCx5lVuQ",
-    "path": "Plan para John (compartido con John) · Español",
+    "path": "Referencia histórica del plan de trabajo · Español",
     "date": "2026-10-14",
     "lang": "es",
-    "pairId": "bathroom-plan-for-john",
+    "pairId": "bathroom-plan-historical",
     "pin": false,
     "history": true,
-    "titleRu": "Рабочий план ванной для Джона · испанский"
+    "titleRu": "Исторический рабочий план ванной · испанский"
   },
   {
     "title": "Unit4-Bathroom-Surfaces-R1-EN.pdf",

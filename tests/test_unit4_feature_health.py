@@ -250,38 +250,160 @@ class OfflineRepoContractTests(unittest.TestCase):
         ):
             self.assertFalse((REPO_ROOT / retired).exists(), msg=f"Retired lumped Master Plan PDF must be purged: {retired}")
 
-    def test_compiled_index_html_has_zero_embedded_todoist_backend_records(self):
+    @staticmethod
+    def _collect_public_airlock_violations(compiled_html, repo_root=None, extra_metadata_objs=None):
         b64_re = re.compile(r"data:image/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/=]+")
         td_id_re = re.compile(r"\b6[A-Za-z0-9]{15}\b")
-        idx_clean = b64_re.sub("", (REPO_ROOT / "index.html").read_text(encoding="utf-8"))
-        for forbidden in ('"cardsById"', '"assigneeId"', '"todoistTaskIds"', "app.todoist.com"):
-            self.assertNotIn(forbidden, idx_clean, msg=f"Public index.html leaked Todoist backend token: {forbidden}")
-        self.assertEqual(td_id_re.findall(idx_clean), [], msg="Public index.html leaked 16-char Todoist task IDs")
-
-        dec_txt = (REPO_ROOT / "content" / "data" / "project-planning-decisions.js").read_text(encoding="utf-8")
-        mirror_txt = (REPO_ROOT / "content" / "data" / "todoist-mirror.json").read_text(encoding="utf-8")
-        airlock_terms = (
-            "app.todoist.com", "return oversized", "November 23", "23 de noviembre", "Nov 23", "Nov 24",
-            "Ervin", "Эрвин", "Joel", "Джоэл", "Serge", "Серж", "John", "Джон", "Alex", "Алекс", "Brett", "Daltile",
+        crew_re = re.compile(
+            r"\b(?:John|Ervin|Joel|Alex|Wilma|Serge|Brett|Daltile)\b"
+            r"|(?:Джон\w*|Эрвин\w*|Джоэл\w*|Алекс\w*|Вилм\w*|Серж\w*|Бретт\w*)",
+            re.UNICODE,
         )
-        for label, body in (("project-planning-decisions.js", dec_txt), ("todoist-mirror.json", mirror_txt)):
-            for forbidden in airlock_terms:
-                self.assertNotIn(forbidden, body, msg=f"{label} leaked {forbidden!r}")
-            self.assertEqual(td_id_re.findall(body), [], msg=f"{label} leaked 16-char Todoist task IDs")
+        sched_re = re.compile(
+            r"(?:app\.todoist\.com|return oversized|November\s+23|23\s+de\s+noviembre|\bNov\.?\s+23\b|\bNov\.?\s+24\b"
+            r"|Installer\s*&\s*Date\s*Open|\bnot\s+assigned\b|\bassigned\s+(?:on\s+|for\s+|to\s+)?(?:November|Nov|December|Dec|\d)(?:\s+\d{1,2})?\b)",
+            re.IGNORECASE | re.UNICODE,
+        )
+        non_display_keys = frozenset({
+            "href", "img", "src", "url", "pdf", "pdfEn", "pdfEs",
+            "pathEn", "pathEs", "pathRu", "file", "asset", "id",
+            "docEn", "docEs", "fileId", "key", "room", "parent", "group",
+            "pairId", "schema", "lang", "date", "updatedAt",
+        })
+        violations = []
+
+        def check_text(label, text):
+            clean = b64_re.sub("", text or "")
+            for hit in crew_re.findall(clean):
+                violations.append(f"{label}: crew/vendor name {hit!r}")
+            for hit in sched_re.findall(clean):
+                violations.append(f"{label}: scheduling/backend prose {hit!r}")
+            for hit in td_id_re.findall(clean):
+                violations.append(f"{label}: 16-char Todoist ID {hit!r}")
+
+        def walk_display(obj, label):
+            if isinstance(obj, dict):
+                if obj.get("key") == "agents":
+                    return
+                for k, v in obj.items():
+                    if k in non_display_keys:
+                        continue
+                    walk_display(v, f"{label}.{k}")
+            elif isinstance(obj, list):
+                for idx, item in enumerate(obj):
+                    walk_display(item, f"{label}[{idx}]")
+            elif isinstance(obj, str):
+                check_text(label, obj)
+
+        idx_clean = b64_re.sub("", compiled_html)
+        for tok in ('"cardsById"', '"assigneeId"', '"todoistTaskIds"', "app.todoist.com"):
+            if tok in idx_clean:
+                violations.append(f"index.html: leaked backend token {tok}")
+        for tid in td_id_re.findall(idx_clean):
+            violations.append(f"index.html: leaked 16-char Todoist ID {tid}")
+
+        # 1. Inspect visible static HTML outside <head>, <style>, <script>, hidden #agent-brief, and identity chips
+        vis_html = re.sub(r"<!--.*?-->", " ", idx_clean, flags=re.DOTALL)
+        vis_html = re.sub(r"<head\b[^>]*>.*?</head>", " ", vis_html, flags=re.DOTALL | re.IGNORECASE)
+        vis_html = re.sub(r"<style\b[^>]*>.*?</style>", " ", vis_html, flags=re.DOTALL | re.IGNORECASE)
+        vis_html = re.sub(r"<script\b[^>]*>.*?</script>", " ", vis_html, flags=re.DOTALL | re.IGNORECASE)
+        vis_html = re.sub(r'<section\s+id="agent-brief"[^>]*>.*?</section>', " ", vis_html, flags=re.DOTALL | re.IGNORECASE)
+        vis_html = re.sub(r"<button\b[^>]*\bdata-u4-who=[^>]*>.*?</button>", " ", vis_html, flags=re.DOTALL | re.IGNORECASE)
+        vis_text = re.sub(r"<[^>]+>", " ", vis_html)
+        check_text("index.html[visible-dom]", vis_text)
+
+        # 2. Extract and inspect embedded public display datasets inside compiled index.html
+        for var_name in ("U4_HTML", "PAGES", "DOCS", "UNIFIED_VISUALS", "PACKETS", "U4_TODOIST_MEMORY"):
+            m = re.search(rf"(?:const|var)\s+{var_name}\s*=\s*(\{{.*\}}|\[.*\]);", idx_clean)
+            if not m:
+                violations.append(f"index.html: missing expected embedded dataset {var_name}")
+                continue
+            raw_json = m.group(1).replace("<\\/script", "</script").replace("<\\!--", "<!--")
+            walk_display(json.loads(raw_json), f"index.html[{var_name}]")
+
+        dec_block = re.search(r"const\s+DEFAULT_OPEN_DECISIONS\s*=\s*\[.*?\n\];", idx_clean, flags=re.DOTALL)
+        if dec_block:
+            check_text("index.html[DEFAULT_OPEN_DECISIONS]", dec_block.group(0))
+
+        ui_block = re.search(r"const\s+UI\s*=\s*\{.*?\n\};", idx_clean, flags=re.DOTALL)
+        if ui_block:
+            check_text("index.html[UI]", ui_block.group(0))
+
+        agenda_block = re.search(r"function\s+renderAgenda\b.*?\n\}", idx_clean, flags=re.DOTALL)
+        if agenda_block:
+            check_text("index.html[renderAgenda]", agenda_block.group(0))
+
+        # 3. Inspect source metadata & page files (including packets.json, documents.json, visuals.json)
+        if repo_root is not None:
+            packets_path = repo_root / "content" / "packets.json"
+            walk_display(json.loads(packets_path.read_text(encoding="utf-8")), "content/packets.json")
+            check_text(
+                "content/data/project-planning-decisions.js",
+                (repo_root / "content" / "data" / "project-planning-decisions.js").read_text(encoding="utf-8"),
+            )
+            walk_display(
+                json.loads((repo_root / "content" / "data" / "todoist-mirror.json").read_text(encoding="utf-8")),
+                "content/data/todoist-mirror.json",
+            )
+            pages_root = repo_root / "content" / "pages"
+            for p in sorted(pages_root.rglob("*")):
+                if not p.is_file():
+                    continue
+                rel = str(p.relative_to(repo_root))
+                if rel.startswith("content/pages/agents/"):
+                    continue
+                if p.suffix == ".json":
+                    walk_display(json.loads(p.read_text(encoding="utf-8")), rel)
+                elif p.suffix in (".md", ".html"):
+                    check_text(rel, p.read_text(encoding="utf-8"))
+
+        for label, obj in (extra_metadata_objs or []):
+            walk_display(obj, label)
+
+        return violations
+
+    def test_compiled_index_html_has_zero_embedded_todoist_backend_records(self):
+        compiled_html = (REPO_ROOT / "index.html").read_text(encoding="utf-8")
+        violations = self._collect_public_airlock_violations(compiled_html, repo_root=REPO_ROOT)
+        self.assertEqual(violations, [], msg=f"Public shell/metadata airlock violations: {violations[:10]}")
 
         for gone in ("wiki-docs/todoist-sync-index.json", "nov18-triage-sync.json"):
             self.assertFalse((REPO_ROOT / gone).exists(), msg=f"Backend Todoist sync dump must not ship in public repo: {gone}")
 
-        pages_root = REPO_ROOT / "content" / "pages"
-        for p in sorted(pages_root.rglob("*")):
-            if p.is_file() and p.suffix in (".md", ".json"):
-                if p.name in ("visuals.json", "documents.json"):
-                    continue
-                ptxt = b64_re.sub("", p.read_text(encoding="utf-8"))
-                self.assertNotIn("app.todoist.com", ptxt, msg=f"Todoist URL in {p.relative_to(REPO_ROOT)}")
-                self.assertEqual(td_id_re.findall(ptxt), [], msg=f"Todoist task ID in {p.relative_to(REPO_ROOT)}")
-                for forbidden in airlock_terms:
-                    self.assertNotIn(forbidden, ptxt, msg=f"{p.relative_to(REPO_ROOT)} leaked {forbidden!r}")
+    def test_public_shell_airlock_rejects_injected_html_and_metadata_leaks(self):
+        compiled_html = (REPO_ROOT / "index.html").read_text(encoding="utf-8")
+
+        # 1. Exact Codex R8 reproducer: visible crew + scheduling prose injected into compiled HTML must fail
+        mut_html_1 = compiled_html.replace("</main>", "<p>Ervin and Joel assigned November 23</p></main>", 1)
+        v1 = self._collect_public_airlock_violations(mut_html_1)
+        self.assertTrue(any("Ervin" in v for v in v1), msg=f"Expected Ervin violation, got {v1}")
+        self.assertTrue(any("Joel" in v for v in v1), msg=f"Expected Joel violation, got {v1}")
+        self.assertTrue(any("November 23" in v for v in v1), msg=f"Expected November 23 violation, got {v1}")
+
+        # 2. Wilma crew name injected into compiled HTML must fail
+        mut_html_2 = compiled_html.replace("</main>", "<p>Wilma scheduled for trim prep</p></main>", 1)
+        v2 = self._collect_public_airlock_violations(mut_html_2)
+        self.assertTrue(any("Wilma" in v for v in v2), msg=f"Expected Wilma violation, got {v2}")
+
+        # 3. Embedded PACKETS display string inside compiled index.html must fail
+        mut_html_3 = compiled_html.replace(
+            "Earlier bathroom working plan reference.",
+            "The plan given to John.",
+            1,
+        )
+        v_emb = self._collect_public_airlock_violations(mut_html_3)
+        self.assertTrue(any("index.html[PACKETS]" in v and "John" in v for v in v_emb), msg=f"Expected embedded PACKETS leak caught, got {v_emb}")
+
+        # 4. Source packet / document / visual metadata display leaks must fail while href/img paths pass
+        v3 = self._collect_public_airlock_violations(
+            compiled_html,
+            extra_metadata_objs=[
+                ("content/packets.json", [{"key": "bathroom-plan", "noteEn": "The plan given to John."}]),
+                ("content/pages/bathroom/documents.json", [{"titleEn": "Historical — Bathroom plan for John · English", "href": "./keep-path.pdf"}]),
+                ("content/pages/hallway/visuals.json", {"items": [{"img": "./John-original-landing-photo.jpg", "en": "Joel's photo of the hatch"}]}),
+            ],
+        )
+        self.assertEqual(len(v3), 3, msg=f"Expected all 3 metadata display leaks caught (while ignoring href/img), got {v3}")
 
     def test_zero_d04_across_repo_electrical_surface(self):
         targets = [

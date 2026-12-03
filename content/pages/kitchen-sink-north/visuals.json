@@ -1,8 +1,8 @@
 {
   "en": "Pictures",
   "es": "Imágenes",
-  "noteEn": "John’s site photos and sketches from Nov 21. Verify dimensions and passage on site before cutting or ordering.",
-  "noteEs": "Fotos de obra y croquis de John del 21 de noviembre. Verificar medidas y paso libre en obra antes de cortar o pedir material.",
+  "noteEn": "Site photos and field sketches (Nov 21). Verify dimensions and passage on site before cutting or ordering.",
+  "noteEs": "Fotos de obra y croquis de campo (21 de noviembre). Verificar medidas y paso libre en obra antes de cortar o pedir material.",
   "items": [
     {
       "img": "./wiki-images/kitchen-john-nov21-6104.jpg",
@@ -63,5 +63,5 @@
   ],
   "lead": 0,
   "ru": "Изображения",
-  "noteRu": "Фото с площадки и эскизы Джона от 21 ноября. Проверьте размеры и проход на месте перед резкой или заказом материалов."
+  "noteRu": "Фото с площадки и полевые эскизы (21 ноября). Проверьте размеры и проход на месте перед резкой или заказом материалов."
 }
