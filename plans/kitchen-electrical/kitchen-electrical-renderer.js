@@ -90,10 +90,10 @@
       {
         id: 'hold-subpanel-feeder',
         severity: 'HIGH',
-        title_en: 'NEXT Planning Visit: Dining Subpanel Feeder & Side-Entry Hold',
-        title_es: 'Visita Técnica NEXT: Alimentador del Subtablero Comedor y Cortes Laterales',
-        en: 'Confirm 80A/#4 Cu vs 100A/#3 Cu feeder and inspect onsite Eaton BRP20L125G box + BRPX2A20L1F flush cover before terminating subpanel feeders or cutting side notches.',
-        es: 'Confirmar alimentador 80A/#4 Cu vs 100A/#3 Cu y revisar caja Eaton BRP20L125G + tapa BRPX2A20L1F en obra antes de conectar alimentador o abrir cortes laterales.'
+        title_en: 'Dining Subpanel 80A Feeder Locked & Side-Entry Hold',
+        title_es: 'Alimentador 80A del Subtablero Comedor Fijo y Cortes Laterales en Espera',
+        en: 'Feeder is locked at 80A (#4 AWG Cu in 1" EMT); hold side-entry notches and wall closure pending PG&E service and main/feeder breaker details.',
+        es: 'Alimentador fijo en 80A (#4 AWG Cu en EMT 1"); pausar cortes laterales y cierre del muro pendiente de servicio PG&E y detalles de breaker principal.'
       },
       {
         id: 'hold-hd1-box',
@@ -1839,16 +1839,16 @@
     el('rect', { x: 48, y: 745, width: 840, height: 215, rx: 6, fill: '#fef2f2', stroke: '#fca5a5', 'stroke-width': 1.4 }, svg);
     txt(64, 768, lang === 'es' ? 'ESPERAS ACTIVAS EN TABLERO Subpanel (NO LIBERAR SIN CONFIRMAR):' : 'ACTIVE SUBPANEL Subpanel HOLDS (DO NOT RELEASE WITHOUT SIGN-OFF):', { 'font-size': 10.5, 'font-weight': 800, fill: '#b91c1c' }, svg);
     const holdLines = lang === 'es' ? [
-      '• Recorrido visita NEXT reprogramada: Confirmar alimentador 80A/#4 Cu vs 100A/#3 Cu y revisar caja física Eaton BRP20L125G + tapa.',
+      '• Alimentador fijo en 80A (#4 AWG Cu / EMT 1"): Mantener pausa en muescas laterales pendiente de PG&E y breaker principal.',
       '• Cortes laterales Subtablero EN ESPERA: Salir hacia arriba (placas 1/16" en 77"–121-1/2") o debajo de 53" (NUNCA por atrás).',
-      '• Circuitos no-cocina (Espacios 11–13): Cajas + tubo vacío ENT solamente — NO jalar cable antes de liberación.',
-      '• Circuito HD (Espacio 8): Bloqueo BRLW1 obligatorio + caja sencilla 2"×3" (~83"–86" piso, al ras del acabado).',
+      '• Circuitos no-cocina (#10): Cajas + tubo vacío ENT solamente — NO jalar cable antes de inspección.',
+      '• Circuito HD (Espacio 8): Bloqueo BRLWCS obligatorio + caja sencilla 2"×3" (~83"–86" piso, ~1" salida p/ azulejo).',
       '• Espacios 5 y 6 (DW + GD): Neutros estrictamente separados y etiquetados dentro del gabinete del fregadero (72"–102").'
     ] : [
-      '• NEXT Planning Visit (Reschedule Req.): Reconcile 80A/#4 Cu vs 100A/#3 Cu feeder & inspect onsite Eaton BRP20L125G box + flush cover.',
-      '• Subpanel Side-Entry Notches ON HOLD: Route exits vertically through top header to attic or approved bands — NEVER through back.',
-      '• Non-Kitchen Circuits (Spaces 11–13): Approved boxes + empty ENT tubing only — NO wire pull before release.',
-      '• Circuit HD (Space 8): BRLW1 handle lock-off required + flush 1-gang 2"×3" box (~83"–86" above floor, flush to finished surface).',
+      '• Feeder Locked at 80A (#4 AWG Cu / 1" EMT): Keep side-entry notches & wall closure held pending PG&E / main breaker details.',
+      '• Subpanel Side-Entry Notches ON HOLD: Route exits vertically through armored 77"–121-1/2" riser or below 53" — NEVER through back.',
+      '• Non-Kitchen Circuits (#10): Approved boxes + empty ENT tubing only — NO wire pull before inspection.',
+      '• Circuit HD (Space 8): BRLWCS handle lock-off required + flush 1-gang 2"×3" box (~83"–86" above floor, ~1" tile ring).',
       '• Spaces 5 & 6 (DW + GD): Strictly separate labeled neutrals inside sink base (72"–102") — NEVER behind dishwasher.'
     ];
     holdLines.forEach((ln, i) => {

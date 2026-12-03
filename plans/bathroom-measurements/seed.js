@@ -1107,7 +1107,7 @@ window.U4_BATHROOM_SEED = {
         "installed": null
       },
       "medicine_cabinet": {
-        "action": "return oversized cabinet",
+        "action": "surface-mount 15.75x23.62 in B19 cabinet on 2x6 blocking",
         "status": "owner_directed",
         "source_id": "bathroom_spec",
         "date": "2026-11-24",

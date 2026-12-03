@@ -11,7 +11,12 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-U4_SMB = "/Volumes/tisavo/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4"
+_SMB_CANDIDATES = [
+    "/Volumes/tisavo/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4",
+    os.path.expanduser("~/Tisa AI/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4"),
+    os.path.expanduser("~/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4"),
+]
+U4_SMB = next((p for p in _SMB_CANDIDATES if os.path.isdir(p)), _SMB_CANDIDATES[0])
 COMPLETENESS_SCRIPT = os.path.join(ROOT, "tools", "check_interactive_plan_completeness.py")
 AIRLOCK_SCRIPT = os.path.expanduser(
     "~/Agent-Skills/skills/renovation-inventory-and-accounting/scripts/renovation_accounting.py"
@@ -28,6 +33,7 @@ EDITABLE_PLAN_PAIRS = [
     ("plans/bathroom-wainscot", "bathroom/bathroom-plan-data.json", False),
     ("plans/kitchen-electrical", "kitchen/kitchen-electrical-plan-data.json", True),
     ("plans/kitchen-floor-plan", "kitchen/kitchen-cabinet-schedule.json", False),
+    ("plans/kitchen-west-ks4", "kitchen/kitchen-west-ks4-plan-data.json", True),
     ("plans/dining-subpanel", "electrical/whole-unit-electrical-master-data.json", True),
     ("plans/whole-unit-electrical", "electrical/whole-unit-electrical-master-data.json", True),
     ("plans/attic-hatch", "attic/attic-hatch-plan-data.json", False),

@@ -394,6 +394,169 @@
     `;
   }
 
+  const KS4_CREW_SLOTS = {
+    "ks4-live": {
+        "where": [
+            "Stand in Kitchen facing West Range Wall (0\" at South step corner; 33\" C/L).",
+            "Párate en Cocina frente al Muro Oeste (0\" en esquina Sur; eje 33\")."
+        ],
+        "actions": [
+            [
+                "Mark the 33\" vertical hood and range centerline from the South wall corner.",
+                "Marcar el eje vertical de campana y estufa a 33\" del muro Sur."
+            ],
+            [
+                "Measure and mark the 67\"–68\" hood base height off the subfloor (+t).",
+                "Medir y marcar la altura de campana a 67\"–68\" desde el subpiso (+t)."
+            ],
+            [
+                "Verify 18\" South cabinet, 30\" range opening, and 18\" North cabinet widths.",
+                "Verificar ancho de gabinete Sur 18\", vano de estufa 30\" y gabinete Norte 18\"."
+            ]
+        ],
+        "guard": [
+            "Hold wallboard until rough-in framing, duct, gas, and wire photos pass.",
+            "Mantener muro abierto hasta revisar fotos de refuerzo, ducto, gas y contacto."
+        ],
+        "check": [
+            "Photograph tape measure on the 33\" centerline and hood base mark.",
+            "Fotografiar cinta en el eje de 33\" y marca de campana en el muro."
+        ]
+    },
+    "hood-s1": {
+        "where": [
+            "West Range Wall open stud cavity centered on 33\" hood axis.",
+            "Postes abiertos del Muro Oeste centrados en el eje de 33\"."
+        ],
+        "actions": [
+            [
+                "Fasten 3\" structural screws through each stud end into the 2×10 hood blocking.",
+                "Asegurar tornillos estructurales de 3\" en cada poste del refuerzo 2×10 de campana."
+            ],
+            [
+                "Anchor the upper 2×6 chimney frame block tight under the 121-1/2\" ceiling plate.",
+                "Anclar el refuerzo 2×6 superior de chimenea bajo el techo de 121-1/2\"."
+            ],
+            [
+                "Plumb and level stud and blocking faces within 1/8\" across the 30\" hood zone.",
+                "Revisar con regla de 4 pies que postes y refuerzo queden planos (<= 1/8\") en el muro."
+            ]
+        ],
+        "guard": [
+            "Keep wood blocking flush with stud faces before 1/2\" backer board.",
+            "Mantener refuerzos al ras del poste antes de instalar placa de 1/2\"."
+        ],
+        "check": [
+            "Photograph installed 2×10 and 2×6 blocking with tape measure in frame.",
+            "Fotografiar refuerzos 2×10 y 2×6 con cinta métrica en el muro abierto."
+        ]
+    },
+    "hood-s2": {
+        "where": [
+            "Upper West Range Wall inside the 8-5/8\" × 7-1/2\" chimney shroud zone.",
+            "Parte alta del Muro Oeste dentro del trazo de chimenea de 8-5/8\" × 7-1/2\"."
+        ],
+        "actions": [
+            [
+                "Set the flush 1-gang hood outlet box with 1\" tile ring at 83\"–86\" AFF.",
+                "Instalar caja eléctrica 1-gang de campana con anillo de 1\" a 83\"–86\" del piso."
+            ],
+            [
+                "Pull dedicated 14/2 copper cable (#8 15A) with 18\" whip and panel breaker lock.",
+                "Tender cable 14/2 (#8 15A) al contacto de campana con punta de 18\" y seguro."
+            ],
+            [
+                "Connect and seal the 6\" rigid metal exhaust duct with UL-181 foil tape.",
+                "Conectar y sellar el ducto metálico rígido de 6\" de campana con cinta UL-181."
+            ]
+        ],
+        "guard": [
+            "Avoid flexible duct; keep kitchen hood exhaust separate from furnace ducting.",
+            "Evitar ducto flexible y mantener el ducto de campana separado de calefacción."
+        ],
+        "check": [
+            "Photograph 6\" rigid duct joint, 1\" mud ring projection, and labeled #8 cable.",
+            "Fotografiar unión del ducto de 6\", anillo de 1\" y cable #8 en el muro."
+        ]
+    },
+    "range-gas": {
+        "where": [
+            "Lower West Range Wall inside the 30\" rear range pocket (18\"–48\" N).",
+            "Parte baja del Muro Oeste detrás de la estufa de 30\" (18\"–48\" Norte)."
+        ],
+        "actions": [
+            [
+                "Install the 1/2\" gas shutoff valve at 9/16\"–4-15/16\" height (<= 2\" from wall).",
+                "Instalar válvula de gas de 1/2\" a 9/16\"–4-15/16\" del piso (<= 2\" del muro)."
+            ],
+            [
+                "Install the dedicated 120V/15A grounded range outlet (#7 14/2) in the low pocket.",
+                "Instalar contacto dedicado 120V/15A de estufa (#7 14/2) en la parte baja del muro."
+            ],
+            [
+                "Test threaded gas joints with leak-detection solution before sliding range back.",
+                "Probar uniones de gas detrás de la estufa con solución jabonosa antes de cerrar."
+            ]
+        ],
+        "guard": [
+            "Do not wire a 240V range receptacle; Viking gas range uses 120V/15A.",
+            "Evitar contacto de 240V; la estufa Viking usa contacto 120V/15A en muro."
+        ],
+        "check": [
+            "Photograph tape measure confirming <= 2\" gas valve depth and low 120V outlet.",
+            "Fotografiar cinta confirmando válvula <= 2\" del muro y contacto 120V."
+        ]
+    },
+    "tile-plan": {
+        "where": [
+            "West Range Wall above the 36\" counter up to the 121-1/2\" ceiling.",
+            "Muro Oeste sobre cubierta de 36\" hasta el techo de 121-1/2\"."
+        ],
+        "actions": [
+            [
+                "Fasten 1/2\" cement backer board directly to studs with zero stud shims.",
+                "Instalar placa de cemento de 1/2\" directo a postes del muro sin calzas."
+            ],
+            [
+                "Set W1 and W2 counter outlet boxes with 1\" tile mud rings at 44\" height.",
+                "Instalar contactos W1 y W2 de cubierta con anillos de 1\" para azulejo a 44\"."
+            ],
+            [
+                "Lay out centered wall tile on the 33\" axis with ceramic bullnose left edge.",
+                "Trazar azulejo centrado en el eje de 33\" con remate cerámico en el muro."
+            ]
+        ],
+        "guard": [
+            "Avoid metal or Schluter tile edge strips, 45° miters, and 4\" counter curbs.",
+            "Evitar perfiles metálicos en azulejo, cortes 45° y zoclo de 4\" en cubierta."
+        ],
+        "check": [
+            "Photograph centered tile layout, 1\" W1/W2 rings, and zero-metal left edge.",
+            "Fotografiar trazo de azulejo centrado, anillos 1\" y orilla sin metal."
+        ]
+    }
+};
+
+  function renderKs4CrewSlots(planId) {
+    const cfg = KS4_CREW_SLOTS[planId];
+    if (!cfg) return "";
+    state.stepChecks = state.stepChecks || {};
+    return `
+      <details class="key-facts" style="margin-top:8px;"><summary style="cursor:pointer;font-weight:700;font-size:0.84rem;">${L("Step Field Checklist ▾", "Lista de Verificación del Paso ▾", "Чек-лист шага ▾")}</summary>
+        <div data-crew-slot="where" style="font-size:12px;margin:8px 0 6px;"><strong>${L("Where:", "Dónde:", "Где:")}</strong> ${L(cfg.where[0], cfg.where[1], cfg.where[0])}</div>
+        <div data-crew-slot="actions" style="display:grid;gap:4px;margin-bottom:6px;">
+          ${cfg.actions.map((pair, i) => {
+            const cid = planId + "-chk-" + i;
+            const on = !!state.stepChecks[cid];
+            return `<label class="u4h-check-row" style="display:flex;gap:7px;align-items:flex-start;font-size:12px;cursor:pointer;"><input type="checkbox" data-ks4-chk="${cid}" ${on ? "checked" : ""}><span>${L(pair[0], pair[1], pair[0])}</span></label>`;
+          }).join("")}
+        </div>
+        <div data-crew-slot="guard" style="font-size:11.8px;color:#b42318;margin-bottom:4px;"><strong>${L("Watch Out:", "Cuidado:", "Важно:")}</strong> ${L(cfg.guard[0], cfg.guard[1], cfg.guard[0])}</div>
+        <div data-crew-slot="check" style="font-size:11.8px;color:#184e77;"><strong>${L("Photo Check:", "Foto de Control:", "Фотоконтроль:")}</strong> ${L(cfg.check[0], cfg.check[1], cfg.check[0])}</div>
+      </details>
+    `;
+  }
+
   function renderSheetPager(planId) {
     const idx = SHEET_ORDER.indexOf(planId);
     if (idx < 0) return "";
@@ -403,6 +566,7 @@
     const next = nextId ? PLANS[nextId] : null;
     const isStep = INSTALL_STEPS.includes(planId);
     return `
+      ${isStep ? renderKs4CrewSlots(planId) : ""}
       <div class="binder-pager">
         <button class="pager-btn" ${prevId ? `data-jump-sheet="${prevId}"` : "disabled"} type="button">← ${prev ? L(prev.tabEn, prev.tabEs, prev.tabRu) : L("Prev", "Anterior", "Назад")}</button>
         <span class="pager-meta">${isStep ? L(`Step ${INSTALL_STEPS.indexOf(planId) + 1} of 5`, `Paso ${INSTALL_STEPS.indexOf(planId) + 1} de 5`, `Шаг ${INSTALL_STEPS.indexOf(planId) + 1} из 5`) : L("Manual", "Manual", "Паспорт")}</span>
@@ -1320,7 +1484,7 @@
     }
 
     return `
-      <div class="calc-mat-wrap">
+      <div class="calc-mat-wrap" data-crew-slot="grab">
         <button class="calc-mat-btn ${isOpen ? "open" : ""}" data-calc-step="${stepId}" type="button" aria-expanded="${isOpen}">
           🔧 ${isOpen
             ? L("Hide Equipment & Supplies ▴", "Ocultar equipo y suministros ▴", "Скрыть оборудование и материалы ▴")
@@ -1343,6 +1507,12 @@
   }
 
   function wireCalcMaterials() {
+    document.querySelectorAll("[data-ks4-chk]").forEach(inp => {
+      inp.onchange = () => {
+        state.stepChecks = state.stepChecks || {};
+        state.stepChecks[inp.dataset.ks4Chk] = !!inp.checked;
+      };
+    });
     document.querySelectorAll("[data-calc-step]").forEach(btn => {
       btn.onclick = () => {
         const sid = btn.dataset.calcStep;
@@ -3104,6 +3274,16 @@
       window.U4PlanNav.init({
         planId: "kitchen-west-ks4",
         headerEl: document.getElementById("u4hTopbar"),
+        onRefresh: async () => {
+          try {
+            const res = await fetch("/api/unit4/plans/kitchen-west-ks4?live_refresh=1", { cache: "no-store" });
+            if (res.ok) { renderAll(); return; }
+          } catch (_) {}
+          try {
+            await fetch("../../content/data/kitchen-west-ks4-plan-data.json?t=" + Date.now(), { cache: "no-store" });
+          } catch (_) {}
+          renderAll();
+        },
         onLangChange: (l) => {
           state.lang = normLang(l);
           if (window.U4PLAN && typeof window.U4PLAN.setLang === "function") window.U4PLAN.setLang(state.lang);

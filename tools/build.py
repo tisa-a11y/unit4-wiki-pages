@@ -10,7 +10,6 @@ import os
 import re
 import subprocess
 import sys
-import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = os.path.join(ROOT, "content")
@@ -263,18 +262,13 @@ if not errors:
         errors.append("template: main <script> block not found")
     else:
         for idx_sc, sc_body in enumerate(inline_scripts, 1):
-            with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f:
-                f.write(sc_body)
-                tmp = f.name
             try:
                 node_bin = "/opt/homebrew/bin/node" if os.path.exists("/opt/homebrew/bin/node") else ("/usr/local/bin/node" if os.path.exists("/usr/local/bin/node") else "node")
-                r = subprocess.run([node_bin, "--check", tmp], capture_output=True, text=True)
+                r = subprocess.run([node_bin, "--input-type=commonjs", "--check"], input=sc_body, capture_output=True, text=True)
                 if r.returncode:
                     errors.append("inline <script> #" + str(idx_sc) + " JavaScript syntax error:\n" + r.stderr.strip()[:600])
             except FileNotFoundError:
                 warnings.append("node not installed: JavaScript syntax check skipped")
-            finally:
-                os.unlink(tmp)
 
 for x in warnings:
     print("warning:", x)

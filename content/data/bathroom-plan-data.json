@@ -1107,7 +1107,7 @@
         "installed": null
       },
       "medicine_cabinet": {
-        "action": "return oversized 20x32 cabinet (Lowe's #6766937); locked Ebern Designs 16x24 (23.62 in H x 15.75 in W x 3.54 in D) Vintage Arched Baroque Gold Metal Frame (Wayfair SKU W117828521) strictly surface-mounted at West CL = 22-3/4 in (50 to 73.62 in AFF)",
+        "action": "locked Ebern Designs 16x24 (23.62 in H x 15.75 in W x 3.54 in D) Vintage Arched Baroque Gold Metal Frame (Wayfair SKU W117828521) strictly surface-mounted at West CL = 22-3/4 in (50 to 73.62 in AFF)",
         "status": "locked_owner_decision",
         "source_id": "bathroom_spec",
         "date": "2026-11-26",
@@ -1729,17 +1729,6 @@
       "en": "HOLD 2 — 3 Blue-Tape & Span Checks Before Sawing 18 Wainscot Sticks (@verification-photo): (1) East dry span after J-01 10\" toilet furring & 35\" bullnose stop; (2) West (45-1/2\" nom.) & South (32-5/8\" nom.) clear spans after 1×6 casings; (3) Blue-tape West CL=22-3/4\" (15.75\"×23.62\" Gold mirror + 2× 16\"×5\" sconces @ x=7-1/2\" & 38\", 65\" AFF) + 28\" outward door swing.",
       "es": "PAUSA 2 — 3 Revisiones con Cinta Azul Antes de Cortar las 18 Tiras (@verification-photo): (1) Claro Este tras enrasado J-01 de 10\" y remate de 35\"; (2) Claros reales Oeste (45-1/2\" nom.) y Sur (32-5/8\" nom.) tras chambranas 1×6; (3) Cinta azul en Oeste CL=22-3/4\" (espejo 15.75\"×23.62\" + 2 arbotantes 16\"×5\" en x=7-1/2\" y 38\", 65\" SNPT) + abatimiento puerta 28\".",
       "ru": "ПАУЗА 2 — 3 замера и синий скотч до нарезки 18 реек (@verification-photo): (1) Чистый пролёт Востока после обрешётки J-01 под 10\" унитаз и стопа плитки 35\"; (2) Чистые пролёты Запада (45-1/2\") и Юга (32-5/8\") после наличников 1×6; (3) Разметка скотчем Запада CL=22-3/4\" (зеркало 15.75\"×23.62\" + 2 бра 16\"×5\" на x=7-1/2\" и 38\", 65\" AFF) + открывание двери 28\"."
-    },
-    {
-      "id": "hold-plumbing-flange-return",
-      "tasks": [
-        "6hvmgmwXPqRGRfXf",
-        "6hvvm9rx4RGHGrGf",
-        "6hvvhq7mHF83Qwc7"
-      ],
-      "en": "HOLD 3 — Flange, Pedestal Pipe Fit & Oversized Cabinet Return: Confirm 10\" rough-in toilet flange stock on site, verify owned pedestal sink conceals copper/waste stubs (before unlocking any shallow 16\"–18\" vanity), and return oversized 20\"×32\" cabinet (#6766937).",
-      "es": "PAUSA 3 — Brida 10\", Pedestal y Devolución de Gabinete: Confirmar brida de inodoro 10\" en obra, verificar que el pedestal cubra tuberías de cobre/desagüe y devolver el gabinete grande 20\"×32\" (#6766937).",
-      "ru": "ПАУЗА 3 — Фланец 10\", пьедестал и возврат шкафчика: Проверить наличие фланца унитаза 10\" на объекте, убедиться что пьедестал скрывает трубы воды/слива, и вернуть крупный шкафчик 20\"×32\" (#6766937)."
     }
   ],
   "sheets_index_b01_to_b06": [
@@ -2119,33 +2108,6 @@
         "en": "Centers over open middle West wainscot bay (CL = 22-3/4\" from SW casing = 57-3/4\" S of North wall). Test owned pedestal concealment of copper/waste stubs first before any shallow 16\"–18\" vanity fallback.",
         "es": "Centrado en el tablero central abierto Oeste (CL = 22-3/4\" desde chambrana SO = 57-3/4\" desde muro Norte). Probar pedestal propio contra tuberías antes de evaluar mueble de 16\"–18\".",
         "ru": "По центру открытой средней западной секции (ось 22-3/4\" от наличника ЮЗ = 57-3/4\" от северной стены). Сначала примерить имеющийся пьедестал по трубам."
-      }
-    },
-    {
-      "id": "B19-MED-CAB",
-      "wall": "west",
-      "model": "Ebern Designs 16\"×24\" Vintage Arched Baroque Gold Surface-Mounted Medicine Cabinet (Wayfair W117828521)",
-      "dimensions_in": {
-        "width": 15.75,
-        "height": 23.62,
-        "depth": 3.54,
-        "aff_bottom": 50.0,
-        "aff_top": 73.62,
-        "west_elev_cl_in": 22.75,
-        "west_elev_edges_in": [
-          14.88,
-          30.63
-        ]
-      },
-      "local_pos_in": {
-        "x": 1.77,
-        "y": 57.75
-      },
-      "status": "to_buy_locked",
-      "notes": {
-        "en": "STRICTLY SURFACE-MOUNTED on solid 2×6 wood blocking (NEVER cut/recess wall). Edges (14.88\" & 30.63\") land directly above the 2 interior 1×3 wainscot stiles. Return oversized 20\"×32\" Lowe's #6766937.",
-        "es": "ESTRICTAMENTE SOBREPUESTO sobre refuerzo 2×6 (NUNCA empotrar). Sus bordes (14.88\" y 30.63\") caen exactos sobre los 2 montantes interiores 1×3. Devolver gabinete grande 20\"×32\" Lowe's #6766937.",
-        "ru": "СТРОГО НАКЛАДНОЙ монтаж на закладную 2×6 (НЕ врезать в стену). Края (14.88\" и 30.63\") точно над внутренними стойками 1×3. Вернуть крупный шкаф 20\"×32\" Lowe's #6766937."
       }
     },
     {
@@ -2585,20 +2547,6 @@
       "notes_en": "Locked by Tisa (2026-11-30): Mount BSW @ 55-13/16\" E (16-5/16\" W of SE) centered over 32-5/8\" 2-bay East pier at 48\" AFF beside East-knob 28\" outward door (West hinges). Switch 1 = BLT ceiling light; Switch 2 = B20 vanity sconces; BFAN powered continuously via V1 GFCI LOAD.",
       "notes_es": "Bloqueado por Tisa: Fijar BSW a 55-13/16\" E (16-5/16\" O de SE) centrado en mocheta Este de 32-5/8\" a 48\" SNPT junto a cerradura Este de puerta abatible 28\" (bisagras Oeste). Apagador 1 = BLT, Apagador 2 = arbotantes B20; BFAN en V1 GFCI LOAD.",
       "notes_ru": "Установить BSW на 48\" AFF в каркасной южной стене (уточнить сторону ручки двери 28\" наружного открывания до крепежа коробки)."
-    },
-    {
-      "id": "MAT-RET-01",
-      "category": "returns_and_holds",
-      "name_en": "RETURN ITEM: Oversized 20\"×32\" Gold Mirrored Medicine Cabinet (Delivered prior check — Too Wide & Tall for 3-Bay West Wall)",
-      "name_es": "DEVOLUCIÓN PENDIENTE: Botiquín Dorado Grande 20\"×32\" (Entregado 17 nov — Excede el Claro del Muro Oeste)",
-      "name_ru": "НА ВОЗВРАТ: Крупный золотой зеркальный шкаф 20\"×32\" (доставлен 17 нояб. — велик по ширине и высоте)",
-      "sku_or_model": "Lowe's #6766937 / LW-JSKJG-YJ-5181GD (Todoist 6hvvm9rx4RGHGrGf)",
-      "qty_net": "1 cabinet to return",
-      "qty_gross": "1 boxed unit on return watch",
-      "status": "return_pending",
-      "notes_en": "Do NOT unbox or mount; complete Lowe's return within return window. Replaced by locked Ebern 15.75\"×23.62\"×3.54\" surface cabinet (B19).",
-      "notes_es": "NO instalar; devolver a Lowe's dentro del plazo. Reemplazado por el botiquín sobrepuesto Ebern 15.75\"×23.62\"×3.54\" (B19).",
-      "notes_ru": "НЕ монтировать; оформить возврат в Lowe's в срок. Заменён накладным шкафом Ebern 15.75\"×23.62\"×3.54\" (B19)."
     },
     {
       "id": "MAT-RET-02",
@@ -3592,42 +3540,6 @@
     ]
   },
   "steps_8_phase": [
-    {
-      "phase": 1,
-      "id": "PHASE-01-STAGING-RETURNS-FIT",
-      "title_en": "Phase 1 — Staging, Stock Count, Oversized Cabinet Return & 3 Fit Checks",
-      "title_es": "Fase 1 — Conteo en Obra, Devolución de Botiquín Grande y 3 Pruebas de Ajuste",
-      "title_ru": "Этап 1 — Ревизия материалов, возврат крупного шкафа и 3 примерки на месте",
-      "owner": "Pre-work check",
-      "todoist_ids": [
-        "6hvvm9rx4RGHGrGf",
-        "6hvmgmwXPqRGRfXf",
-        "6hvvhq7mHF83Qwc7",
-        "6hvRcQ4pXWvFq8r7",
-        "6j4MfhQpv35CcJC7"
-      ],
-      "active_blocker": "None — immediate prerequisite for ordering remaining bullnose, grouts & Rev R3/R4 fixtures",
-      "steps_en": [
-        "Count physical cartons of AO 0025 3×6 tile (36MOD1P4) against the 5-box takeoff, unbox/inspect Halo 34\"×58.25\" glass screen (#3636015) & DeerValley 10\" toilet (DV-1F52636R / #7848630), and check 10\" closet flange + 3×12 floor bullnose (#5005577887) stock.",
-        "Keep oversized 20\"×32\" gold cabinet (Lowe's #6766937) boxed and return within window; procure #93 Warm Gray (#672472) & #77 Frost grouts/silicones, 46 straight 2×6 bullnose + 2 corners, 2× 24×48 niche slabs, B19 cabinet (W117828521) & B20 sconces (W009505111 + #5013822141).",
-        "Test owned pedestal sink (~24\"×18\") over copper/waste stubs from SW doorway finished-edge datum, confirm 28\" outward-swing door hinge side in hallway, and blue-tape B19 (15.75\"×23.62\") + B20 sconces at West CL = 22-3/4\"."
-      ],
-      "steps_es": [
-        "Contar cajas físicas de azulejo AO 0025 3×6 (36MOD1P4) contra las 5 requeridas, revisar mampara Halo 34\"×58.25\" (#3636015) e inodoro DeerValley 10\" (#7848630), y verificar brida sanitaria y zoclo 3×12 (#5005577887) en obra.",
-        "Mantener empacado el botiquín grande 20\"×32\" (Lowe's #6766937) para devolución; adquirir boquillas/silicones #93 Warm Gray (#672472) y #77 Frost, 46 bullnose 2×6 + 2 esquinas, 2 placas 24×48 para nichos y luminarias B19/B20.",
-        "Presentar el pedestal propio (~24\"×18\") sobre tuberías de cobre/desagüe desde el borde terminado de puerta, definir bisagras de la puerta abatible de 28\" y marcar con cinta azul B19 + B20 en eje Oeste CL = 22-3/4\"."
-      ],
-      "steps_ru": [
-        "Пересчитать коробки плитки AO 0025 3×6 (норма 5 коробок), осмотреть шторку Halo 34\"×58.25\" (#3636015) и унитаз DeerValley 10\" (#7848630), проверить наличие фланца и плинтуса 3×12 (#5005577887).",
-        "Вернуть крупный шкаф 20\"×32\" (Lowe's #6766937); закупить затирки/силиконы #93 Warm Gray и #77 Frost, 46 бордюров 2×6 + 2 угла, 2 плиты 24×48 для ниш, шкаф B19 и бра B20.",
-        "Примерить имеющийся пьедестал (~24\"×18\") по трубам, определить сторону петель двери 28\" наружного открывания и разметить скотчем B19 + B20 по оси CL = 22-3/4\"."
-      ],
-      "verification_photo_gate": {
-        "en": "@verification-photo: Upload 3 tape-in-frame photos showing (1) copper/waste centers vs. pedestal shroud, (2) 28\" outward door swing + toilet clearance, and (3) West CL=22-3/4\" blue-tape mockup.",
-        "es": "@verification-photo: Subir 3 fotos con cinta métrica: (1) centros de cobre/desagüe vs. pedestal, (2) abatimiento de puerta 28\" y (3) cinta azul en eje Oeste CL=22-3/4\".",
-        "ru": "@verification-photo: 3 фото с рулеткой: (1) центры труб относительно пьедестала, (2) открывание двери 28\" и (3) разметка скотчем оси Запада CL=22-3/4\"."
-      }
-    },
     {
       "phase": 2,
       "id": "PHASE-02-FRAMING-ROUGHIN-CIRCUIT13",

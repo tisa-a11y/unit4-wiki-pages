@@ -119,47 +119,58 @@
   }
 
   function buildStep1CanSvg() {
-    var S = 2.9, ox = 52, oy = 38, W = 54.0, H = 104.0;
-    var svgW = 560, svgH = Math.round(oy + H * S + 38);
+    /* Left: Strict 1:1 Elevation (scaleX === scaleY === 2.45 px/in across full 54" W x 121.5" H)
+       Right: Strict 1:1 Top-Down Horizontal Plan Section (scaleX === scaleY === 9.0 px/in across 17.5" x 5.5" stud bay) */
+    var S = 2.45, ox = 46, oy = 36, W = 54.0, H = 121.5;
+    var svgW = 560, svgH = Math.round(oy + H * S + 34);
     function py(aff) { return oy + (H - aff) * S; }
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Dining Subpanel Mounting, Option A Trim, and Shared Cavity Cutaway">' +
+    var Sp = 9.0, px0 = 309.25, py0 = 86.0; /* 17.5" * 9 = 157.5px centered around x=388; 5.5" * 9 = 49.5px */
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Dining Subpanel 1:1 Elevation and 1:1 Stud-Bay Plan Section">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="280" y="22" text-anchor="middle" font-size="11.4" font-weight="800" fill="#0f172a">STEP 1 · DINING SUBPANEL (EATON BRP20L125G · 1:1) &amp; 80A FEEDER HOLD</text>' +
-      /* Left: 1:1 Dining West Wall Elevation w/ Option A Frame (41"-99" AFF, NO chair rail) */
+      '<text x="280" y="21" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">STEP 1 · DINING SUBPANEL (EATON BRP20L125G · 1:1) &amp; 80A FEEDER HOLD</text>' +
+      /* Left: Strict 1:1 Dining West Wall Elevation (54" x 121.5" @ 2.45 px/in) */
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
+      /* 77"-121.5" AFF: 14.5" x 44.5" 15-Cable Riser Behind Wall (exact 1:1) */
+      '<rect x="' + (ox + 19.75 * S).toFixed(1) + '" y="' + py(121.5).toFixed(1) + '" width="' + (14.5 * S).toFixed(1) + '" height="' + (44.5 * S).toFixed(1) + '" fill="#fef3c7" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 2"/>' +
+      /* Option A Frames: 41"-99" Upper & 13.5"-37" Lower (No Chair Rail) */
       '<rect x="' + (ox + 6 * S).toFixed(1) + '" y="' + py(99).toFixed(1) + '" width="' + (42 * S).toFixed(1) + '" height="' + (58 * S).toFixed(1) + '" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 2"/>' +
       '<rect x="' + (ox + 6 * S).toFixed(1) + '" y="' + py(37).toFixed(1) + '" width="' + (42 * S).toFixed(1) + '" height="' + (23.5 * S).toFixed(1) + '" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 2"/>' +
-      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(94.5).toFixed(1) + '" text-anchor="middle" font-size="6.9" font-weight="700" fill="#475569">Option A Upper Frame</text>' +
-      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(90.5).toFixed(1) + '" text-anchor="middle" font-size="6.7" font-weight="700" fill="#475569">41"–99" (No Chair Rail)</text>' +
-      '<rect x="' + (ox + 12 * S).toFixed(1) + '" y="' + py(78).toFixed(1) + '" width="' + (30 * S).toFixed(1) + '" height="' + (78 * S).toFixed(1) + '" fill="rgba(236,253,245,0.65)" stroke="#15803d" stroke-width="1.6" stroke-dasharray="5 3"/>' +
-      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(21).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#166534">30"W × 36"D Clear</text>' +
-      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(16.5).toFixed(1) + '" text-anchor="middle" font-size="6.9" font-weight="700" fill="#166534">78"H Working Space</text>' +
-      '<rect x="' + (ox + 19.8 * S).toFixed(1) + '" y="' + py(75.5).toFixed(1) + '" width="' + (14.31 * S).toFixed(1) + '" height="' + (21 * S).toFixed(1) + '" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.2"/>' +
-      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(66).toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">BRP20L125G</text>' +
-      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(48.5).toFixed(1) + '" text-anchor="middle" font-size="6.8" font-weight="700" fill="#334155">65" CL (54"–76" Cover)</text>' +
-      /* Right: Side-Section Cutaway of Shared 4-1/2" Dining/Kitchen Wall + 77"-121.5" Riser */
-      '<rect x="234" y="42" width="308" height="292" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>' +
-      '<text x="388" y="61" text-anchor="middle" font-size="9.6" font-weight="800" fill="#991b1b">SHARED 4-1/2" STUD CAVITY SECTION</text>' +
-      /* Stud bay graphic (x=254..322) */
-      '<rect x="252" y="74" width="8" height="214" fill="#e2e8f0" stroke="#64748b" stroke-width="1.2"/>' +
-      '<rect x="260" y="74" width="54" height="92" fill="#fef3c7" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 2"/>' +
-      '<rect x="314" y="74" width="5" height="92" fill="#dc2626"/>' +
-      '<rect x="260" y="168" width="46.5" height="96" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>' +
-      '<rect x="306.5" y="168" width="7.5" height="96" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>' +
-      '<rect x="319" y="74" width="8" height="214" fill="#f8fafc" stroke="#475569" stroke-width="1.2"/>' +
-      '<text x="256" y="302" text-anchor="middle" font-size="7.2" font-weight="800" fill="#0f172a">Dining</text>' +
-      '<text x="323" y="302" text-anchor="middle" font-size="7.2" font-weight="800" fill="#991b1b">Kitchen</text>' +
-      /* Callouts */
-      '<text x="338" y="96" font-size="8.2" font-weight="800" fill="#991b1b">77"–121.5" AFF: 15-Cable Riser</text>' +
-      '<text x="338" y="110" font-size="7.8" font-weight="700" fill="#b45309">1/16" steel plates (behind E-U2)</text>' +
-      '<text x="338" y="138" font-size="8.2" font-weight="800" fill="#0369a1">Feeder Locked: 80A (#4 Cu / 1" EMT)</text>' +
-      '<text x="338" y="152" font-size="7.6" font-weight="700" fill="#475569">(100A / #3 Cu retired Dec 2)</text>' +
-      '<text x="338" y="186" font-size="8.2" font-weight="800" fill="#0f172a">3-7/8" Can in 4-1/2" Studs</text>' +
-      '<text x="338" y="202" font-size="8.0" font-weight="800" fill="#b91c1c">1/8"–5/8" Kitchen Back Gap</text>' +
-      '<text x="338" y="218" font-size="7.8" font-weight="700" fill="#991b1b">ZERO screws / boxes 53"–121.5"!</text>' +
-      '<text x="338" y="246" font-size="8.0" font-weight="800" fill="#b45309">HOLD side notches &amp; wall close</text>' +
-      '<text x="338" y="260" font-size="7.5" font-weight="700" fill="#92400e">pending PG&amp;E / main breaker check</text>' +
-      '<text x="280" y="' + (oy + H * S + 22) + '" text-anchor="middle" font-size="8.8" font-weight="700" fill="#334155">Dining West Wall (23-7/8" N of Window Casing) · Top Breaker Handle &lt;= 79" AFF</text>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(93.5).toFixed(1) + '" text-anchor="middle" font-size="6.6" font-weight="700" fill="#475569">Option A Upper</text>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(89.0).toFixed(1) + '" text-anchor="middle" font-size="6.4" font-weight="700" fill="#475569">41"–99" (0 Rail)</text>' +
+      '<rect x="' + (ox + 12 * S).toFixed(1) + '" y="' + py(78).toFixed(1) + '" width="' + (30 * S).toFixed(1) + '" height="' + (78 * S).toFixed(1) + '" fill="rgba(236,253,245,0.55)" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5 3"/>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(22).toFixed(1) + '" text-anchor="middle" font-size="6.8" font-weight="800" fill="#166534">30"W × 36"D Clear</text>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(17).toFixed(1) + '" text-anchor="middle" font-size="6.5" font-weight="700" fill="#166534">78"H Working Space</text>' +
+      '<rect x="' + (ox + 19.845 * S).toFixed(1) + '" y="' + py(75.5).toFixed(1) + '" width="' + (14.31 * S).toFixed(1) + '" height="' + (21 * S).toFixed(1) + '" fill="#cbd5e1" stroke="#0f172a" stroke-width="2.1"/>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(66).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#0f172a">BRP20L125G</text>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(48).toFixed(1) + '" text-anchor="middle" font-size="6.5" font-weight="700" fill="#334155">65" CL (54"–76")</text>' +
+      /* Right: Strict 1:1 Top-Down Horizontal Plan Cutaway of 14.5" x 4.5" Stud Bay (scaleX === scaleY === 9.0 px/in) */
+      '<rect x="216" y="38" width="326" height="296" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>' +
+      '<text x="379" y="56" text-anchor="middle" font-size="9.2" font-weight="800" fill="#991b1b">TOP-DOWN STUD BAY PLAN SECTION (TRUE 1:1 · 9 px/in)</text>' +
+      '<text x="388" y="76" text-anchor="middle" font-size="7.3" font-weight="700" fill="#0f172a">Dining Side (1/2" Drywall · Flush Cover)</text>' +
+      /* 1/2" Dining Drywall (17.5" x 0.5" = 157.5 x 4.5 px) */
+      '<rect x="' + px0.toFixed(1) + '" y="' + py0.toFixed(1) + '" width="' + (17.5 * Sp).toFixed(1) + '" height="' + (0.5 * Sp).toFixed(1) + '" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>' +
+      /* Left & Right 2x4 Studs (1.5" x 4.5" = 13.5 x 40.5 px each) */
+      '<rect x="' + px0.toFixed(1) + '" y="' + (py0 + 0.5 * Sp).toFixed(1) + '" width="' + (1.5 * Sp).toFixed(1) + '" height="' + (4.5 * Sp).toFixed(1) + '" fill="#fde68a" stroke="#92400e" stroke-width="1.3"/>' +
+      '<rect x="' + (px0 + 16.0 * Sp).toFixed(1) + '" y="' + (py0 + 0.5 * Sp).toFixed(1) + '" width="' + (1.5 * Sp).toFixed(1) + '" height="' + (4.5 * Sp).toFixed(1) + '" fill="#fde68a" stroke="#92400e" stroke-width="1.3"/>' +
+      /* 14.31" x 3.88" Eaton BRP20L125G Can (128.8 x 34.9 px at exact 9.0 px/in!) + 0.62" (5.6 px) Kitchen Back Gap */
+      '<rect x="' + (px0 + 1.595 * Sp).toFixed(1) + '" y="' + (py0 + 0.5 * Sp).toFixed(1) + '" width="' + (14.31 * Sp).toFixed(1) + '" height="' + (3.88 * Sp).toFixed(1) + '" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.9"/>' +
+      '<text x="388" y="' + (py0 + 2.72 * Sp).toFixed(1) + '" text-anchor="middle" font-size="7.0" font-weight="800" fill="#0f172a">14.31" × 3.88" Can (1:1)</text>' +
+      '<rect x="' + (px0 + 1.5 * Sp).toFixed(1) + '" y="' + (py0 + 4.38 * Sp).toFixed(1) + '" width="' + (14.5 * Sp).toFixed(1) + '" height="' + (0.62 * Sp).toFixed(1) + '" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>' +
+      /* 1/16" Steel Riser Plates along Kitchen Face + 1/2" Kitchen Drywall */
+      '<line x1="' + px0.toFixed(1) + '" y1="' + (py0 + 5.0 * Sp).toFixed(1) + '" x2="' + (px0 + 17.5 * Sp).toFixed(1) + '" y2="' + (py0 + 5.0 * Sp).toFixed(1) + '" stroke="#dc2626" stroke-width="2.4"/>' +
+      '<rect x="' + px0.toFixed(1) + '" y="' + (py0 + 5.0 * Sp).toFixed(1) + '" width="' + (17.5 * Sp).toFixed(1) + '" height="' + (0.5 * Sp).toFixed(1) + '" fill="#f8fafc" stroke="#475569" stroke-width="1"/>' +
+      '<text x="388" y="' + (py0 + 5.5 * Sp + 12).toFixed(1) + '" text-anchor="middle" font-size="7.3" font-weight="800" fill="#991b1b">Kitchen Side: 5/8" Gap + 1/16" Steel Plates (53"–121.5" No-Screw)</text>' +
+      /* Concise Spec Bullets Inside Right Card */
+      '<text x="234" y="176" font-size="8.2" font-weight="800" fill="#0369a1">• Feeder Locked: 80A (#4 AWG Cu in 1" Exterior EMT)</text>' +
+      '<text x="234" y="194" font-size="8.0" font-weight="800" fill="#b45309">• HOLD Side Notches &amp; Wall Closure (PG&amp;E / Breaker Check)</text>' +
+      '<text x="234" y="214" font-size="8.0" font-weight="800" fill="#991b1b">• 77"–121.5" AFF: 15-Cable Riser Behind E-U2 (1/16" Plates)</text>' +
+      '<text x="234" y="234" font-size="8.0" font-weight="700" fill="#0f172a">• 3-7/8" Can in 4-1/2" Studs = 1/8"–5/8" Kitchen Back Gap</text>' +
+      '<text x="234" y="254" font-size="8.0" font-weight="800" fill="#b91c1c">• ZERO Screws or Outlet Boxes Across 53"–121.5" AFF!</text>' +
+      '<rect x="234" y="274" width="' + (12 * S).toFixed(1) + '" height="5" fill="#0f172a"/>' +
+      '<text x="270" y="280" font-size="7.0" font-weight="700" fill="#475569">Left = 12" (2.45 px/in 1:1)</text>' +
+      '<rect x="392" y="274" width="' + (4 * Sp).toFixed(1) + '" height="5" fill="#991b1b"/>' +
+      '<text x="434" y="280" font-size="7.0" font-weight="700" fill="#475569">Plan = 4" (9 px/in 1:1)</text>' +
+      '<text x="280" y="' + (oy + H * S + 21) + '" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">Dining West Wall (23-7/8" N of Window Casing) · Top Breaker Handle &lt;= 79" AFF</text>' +
     '</svg></div>';
   }
 
