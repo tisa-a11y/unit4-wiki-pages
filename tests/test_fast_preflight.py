@@ -137,14 +137,55 @@ const nullFloorRes = capturedInit.onRefresh({{
 const afterNullState = window.U4GUIDE.getState();
 const renState = window.U4PLAN.getState();
 
+// 4. 18"/36"/18" run on 72" wall WITHOUT hood_width_in keeps 30" hood in both Step 2 geometry (126px) & label ('30" hood width')
+const run36Res = capturedInit.onRefresh({{
+  data: {{
+    dimensions: {{
+      wall_width_in: {{ value: 72.0 }},
+      left_base_cab_in: {{ value: 18.0 }},
+      range_opening_in: {{ value: 36.0 }},
+      right_base_cab_in: {{ value: 18.0 }}
+    }}
+  }}
+}});
+window.U4GUIDE.openStep('hood-s1');
+const s2Run36Html = els['u4gBody'].innerHTML;
+
+// 5. Explicit 36" hood_width_in updates Step 1, Step 2 (151.2px at 4.2 px/in + '36" hood width'), Step 3, & ks4-renderer
+const hood36Res = capturedInit.onRefresh({{
+  data: {{
+    dimensions: {{ hood_width_in: {{ value: 36.0 }} }}
+  }}
+}});
+window.U4GUIDE.openStep('ks4-live');
+const s1Hood36Html = els['u4gBody'].innerHTML;
+window.U4GUIDE.openStep('hood-s1');
+const s2Hood36Html = els['u4gBody'].innerHTML;
+window.U4GUIDE.openStep('hood-s2');
+const s3Hood36Html = els['u4gBody'].innerHTML;
+const renAfterHood36 = window.U4PLAN.getState();
+
+// 6. Oversized hood (> wall width) is rejected & 15/16" fractions (66.9375, 37.9375) never emit 'undefined'
+const overHoodRes = capturedInit.onRefresh({{
+  data: {{ dimensions: {{ hood_width_in: {{ value: 78.0 }} }} }}
+}});
+const frac16Res = capturedInit.onRefresh({{
+  data: {{ dimensions: {{ hood_bottom_aff_in: {{ value: 66.9375 }}, left_base_cab_in: {{ value: 18.0 }}, range_opening_in: {{ value: 30.0 }}, right_base_cab_in: {{ value: 18.0 }} }} }}
+}});
+window.U4GUIDE.openStep('ks4-live');
+const s1FracHtml = els['u4gBody'].innerHTML;
+window.U4GUIDE.openStep('hood-s1');
+const s2FracHtml = els['u4gBody'].innerHTML;
+
 console.log(JSON.stringify({{
   emptyRes, nullRes, metaOnlyRes, emptyDimsRes, unknownDimRes, bpOnlyHiddenRes, overwideHiddenRes, overwideVisibleRes, afterOverwideGuideLeft, afterOverwideRenLeft,
   renEmptyDims, renUnknownDim, renInvalidDim,
-  okRes, nullFloorRes,
+  okRes, nullFloorRes, run36Res, hood36Res, overHoodRes, frac16Res,
   preservedFloorT: afterNullState.floorT,
   preservedUndecided: afterNullState.floorUndecided,
   renWallW: renState.dimensions.wall_width_in.value,
   renFloorT: renState.dimensions.floor_buildup_t_in.value,
+  renHoodWidthAfter36: renAfterHood36.appliances.hood.width_in,
   changed: beforeHtml !== afterHtml,
   has68WidthSvg: afterHtml.includes('width="146.2"'),
   hasLeft24Rect: afterHtml.includes('width="51.6"'),
@@ -156,25 +197,33 @@ console.log(JSON.stringify({{
   hasShiftedCenterline: afterHtml.includes('<line x1="200.8" y1='),
   hasUpperBlock1145To120: afterHtml.includes('114-1/2"–120" · 1 bay'),
   has40CounterAnd30Clear: afterHtml.includes('40" counter') && afterHtml.includes('30" clear'),
+  hasDynamic70HoodCrewMark: afterHtml.includes('Mark 70" AFF hood base (70-1/2" off bare subfloor with +1/2" floor allowance).') && !afterHtml.includes('67"–68"'),
   hasStep2Center39And114: s2Html.includes('CENTERLINE = 39"') && s2Html.includes('114-1/2"–120"'),
-  hasStep3Center39And120: s3Html.includes('(Center = 39")') && s3Html.includes('KITCHEN CEILING (120")'),
+  hasStep3Center39And120: s3Html.includes('(Center = 39")') && s3Html.includes('KITCHEN CEILING (120")') && s3Html.includes('36-3/4"') && s3Html.includes('41-1/4"') && s3Html.includes('84"–87" AFF (84-1/2"–87-1/2" subfloor)'),
   hasStep4Edges24And54: s4Html.includes('Left edge (24")') && s4Html.includes('Center (39")') && s4Html.includes('Right edge (54")') && !s4Html.includes('Left edge (18")') && !s4Html.includes('Right edge (48")'),
-  hasStep5AreaAnd40Ctr: s5Html.includes('37.8 sq ft') && s5Html.includes('68" × 80"') && s5Html.includes('FLAT 40" COUNTER'),
-  has70Hood: afterHtml.includes('>70"<')
+  hasStep5AreaAnd40Ctr: s5Html.includes('37.8 sq ft') && s5Html.includes('68" × 80"') && s5Html.includes('FLAT 40" COUNTER') && s5Html.includes('48" AFF (48-1/2" subfloor)'),
+  has70Hood: afterHtml.includes('>70"<'),
+  run36Keeps30HoodParity: s2Run36Html.includes('x="127"') && s2Run36Html.includes('width="126"') && s2Run36Html.includes('30" hood width') && !s2Run36Html.includes('36" hood width'),
+  hood36UpdatesAllGeometryAndLabels: s1Hood36Html.includes('ZEPHYR 36"') && s2Hood36Html.includes('x="114.4"') && s2Hood36Html.includes('width="151.2"') && s2Hood36Html.includes('36" hood width') && s3Hood36Html.includes('ZEPHYR 36" HOOD'),
+  frac16CleanNoUndefined: s1FracHtml.includes('66-15/16"') && s2FracHtml.includes('37-15/16"') && !s1FracHtml.includes('undefined') && !s2FracHtml.includes('undefined')
 }}));
 """
         proc = _sp.run([node_bin, "-"], input=harness, capture_output=True, text=True, check=True)
         res = _json.loads(proc.stdout.strip().splitlines()[-1])
-        for rej_key in ("emptyRes", "nullRes", "metaOnlyRes", "emptyDimsRes", "unknownDimRes", "bpOnlyHiddenRes", "overwideHiddenRes", "overwideVisibleRes", "renEmptyDims", "renUnknownDim", "renInvalidDim", "nullFloorRes"):
+        for rej_key in ("emptyRes", "nullRes", "metaOnlyRes", "emptyDimsRes", "unknownDimRes", "bpOnlyHiddenRes", "overwideHiddenRes", "overwideVisibleRes", "renEmptyDims", "renUnknownDim", "renInvalidDim", "nullFloorRes", "overHoodRes"):
             self.assertFalse(res[rej_key], f"{rej_key} should be False: {res}")
         self.assertTrue(res["okRes"], res)
+        self.assertTrue(res["run36Res"], res)
+        self.assertTrue(res["hood36Res"], res)
+        self.assertTrue(res["frac16Res"], res)
         self.assertEqual(res["afterOverwideGuideLeft"], 18, res)
         self.assertEqual(res["afterOverwideRenLeft"], 18, res)
         self.assertEqual(res["preservedFloorT"], 0.5, res)
         self.assertFalse(res["preservedUndecided"], res)
         self.assertEqual(res["renWallW"], 68.0, res)
         self.assertEqual(res["renFloorT"], 0.5, res)
-        for pos_key in ("changed", "has68WidthSvg", "hasLeft24Rect", "hasRight12Rect", "hasLeft24Label", "hasRight12Label", "hasNoStale18Label", "has120CeilAnd39Center", "hasShiftedCenterline", "hasUpperBlock1145To120", "has40CounterAnd30Clear", "hasStep2Center39And114", "hasStep3Center39And120", "hasStep4Edges24And54", "hasStep5AreaAnd40Ctr", "has70Hood"):
+        self.assertEqual(res["renHoodWidthAfter36"], 36.0, res)
+        for pos_key in ("changed", "has68WidthSvg", "hasLeft24Rect", "hasRight12Rect", "hasLeft24Label", "hasRight12Label", "hasNoStale18Label", "has120CeilAnd39Center", "hasShiftedCenterline", "hasUpperBlock1145To120", "has40CounterAnd30Clear", "hasDynamic70HoodCrewMark", "hasStep2Center39And114", "hasStep3Center39And120", "hasStep4Edges24And54", "hasStep5AreaAnd40Ctr", "has70Hood", "run36Keeps30HoodParity", "hood36UpdatesAllGeometryAndLabels", "frac16CleanNoUndefined"):
             self.assertTrue(res[pos_key], f"{pos_key} should be True: {res}")
 
 

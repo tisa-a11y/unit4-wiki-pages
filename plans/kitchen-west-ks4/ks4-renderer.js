@@ -2027,7 +2027,7 @@
         name: es ? 'Línea A — Base Campana (30"–36" sobre estufa)' : 'Line A — Hood Bottom (30"–36" above cooktop)',
         aff: `${toFrac16(m.hoodA)} (${m.vikingPass ? (es ? 'CUMPLE' : 'PASS') : (es ? 'FALLA' : 'FAIL')})`,
         sf: toFrac16(m.hoodA + m.floorT),
-        horiz: `C/L ${toFrac16(m.clX)} (${toFrac16(m.clX - 14.9375)}–${toFrac16(m.clX + 14.9375)})`,
+        horiz: `C/L ${toFrac16(m.clX)} (${toFrac16(m.clX - (state.appliances.hood.width_in || 29.875) / 2)}–${toFrac16(m.clX + (state.appliances.hood.width_in || 29.875) / 2)})`,
         boundary: d.hood_bottom_aff_in.measure_boundary,
         prov: d.hood_bottom_aff_in.verified,
         rowClass: m.vikingPass ? '' : 'row-fail'
@@ -2668,6 +2668,11 @@
           if (upd.date) state.dimensions[k].date = upd.date;
         }
       });
+    }
+    if (patch.appliances && patch.appliances.hood && typeof patch.appliances.hood === 'object') {
+      if (Number.isFinite(patch.appliances.hood.width_in)) {
+        state.appliances.hood.width_in = patch.appliances.hood.width_in;
+      }
     }
     if (patch.options) {
       if (patch.options.rear_trim) state.options.rear_trim = patch.options.rear_trim;
@@ -4468,7 +4473,12 @@
         const effL = ('left_base_cab_in' in candRun) ? candRun.left_base_cab_in : (Number(state.dimensions.left_base_cab_in.value) || 18);
         const effR = ('range_opening_in' in candRun) ? candRun.range_opening_in : (Number(state.dimensions.range_opening_in.value) || 30);
         const effN = ('right_base_cab_in' in candRun) ? candRun.right_base_cab_in : (Number(state.dimensions.right_base_cab_in.value) || 18);
-        const runValidAndFits = !anyRunProvided || (!anyRunInvalid && (effL + effR + effN) <= (effW + 0.5));
+        const candAppHw = (d.appliances && d.appliances.hood && typeof d.appliances.hood === 'object' && 'width_in' in d.appliances.hood)
+          ? validFinite(d.appliances.hood.width_in, [24, 60])
+          : (Object.prototype.hasOwnProperty.call(srcDims, 'hood_width_in')
+            ? validFinite((srcDims.hood_width_in && typeof srcDims.hood_width_in === 'object') ? srcDims.hood_width_in.value : srcDims.hood_width_in, [24, 60])
+            : (Number(state.appliances.hood.width_in) || 29.875));
+        const runValidAndFits = !anyRunProvided || (!anyRunInvalid && (effL + effR + effN) <= (effW + 0.5) && candAppHw !== null && candAppHw <= (effW + 0.5));
 
         Object.keys(srcDims).forEach((k) => {
           if (!Object.prototype.hasOwnProperty.call(DIM_BOUNDS, k) || !state.dimensions[k]) return;
@@ -4486,6 +4496,28 @@
           };
           appliedCount++;
         });
+        if (Object.prototype.hasOwnProperty.call(srcDims, 'hood_width_in')) {
+          const updHw = srcDims.hood_width_in;
+          const rawHw = (updHw && typeof updHw === 'object') ? updHw.value : updHw;
+          const vHw = validFinite(rawHw, [24, 60]);
+          const checkW = (cleanPatch.dimensions && cleanPatch.dimensions.wall_width_in)
+            ? cleanPatch.dimensions.wall_width_in.value
+            : (Number(state.dimensions.wall_width_in.value) || 66.25);
+          if (vHw !== null && vHw <= checkW + 0.5) {
+            cleanPatch.appliances = { hood: { width_in: vHw } };
+            appliedCount++;
+          }
+        }
+      }
+      if (d.appliances && d.appliances.hood && typeof d.appliances.hood === 'object') {
+        const vAppHw = validFinite(d.appliances.hood.width_in, [24, 60]);
+        const checkW2 = (cleanPatch.dimensions && cleanPatch.dimensions.wall_width_in)
+          ? cleanPatch.dimensions.wall_width_in.value
+          : (Number(state.dimensions.wall_width_in.value) || 66.25);
+        if (vAppHw !== null && vAppHw <= checkW2 + 0.5) {
+          cleanPatch.appliances = { hood: { width_in: vAppHw } };
+          appliedCount++;
+        }
       }
       if (d.options && typeof d.options === 'object') {
         const co = {};
