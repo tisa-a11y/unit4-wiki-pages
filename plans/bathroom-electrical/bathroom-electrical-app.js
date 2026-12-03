@@ -154,27 +154,24 @@
     var doorHingeX = 7.5, doorLatchX = 35.5;
 
     var b20rY = H - state.devs.B20R.stIn, b20lY = H - state.devs.B20L.stIn;
+    var jbX = 50, jbY = 33;
     var hrPts = [
-      (ox - 54).toFixed(1) + "," + by(44).toFixed(1),
-      bx(36).toFixed(1) + "," + by(44).toFixed(1)
+      bx(jbX).toFixed(1) + "," + (by(H) + 18).toFixed(1),
+      bx(jbX).toFixed(1) + "," + by(jbY).toFixed(1)
     ].join(" ");
-    var jbToBswPts = [bx(36).toFixed(1) + "," + by(44).toFixed(1), bx(36).toFixed(1) + "," + by(72).toFixed(1), bx(bsw.xIn).toFixed(1) + "," + by(72).toFixed(1), bx(bsw.xIn).toFixed(1) + "," + by(H).toFixed(1)].join(" ");
-    var jbToV1Pts = [bx(36).toFixed(1) + "," + by(44).toFixed(1), bx(36).toFixed(1) + "," + by(v1Y).toFixed(1), bx(0).toFixed(1) + "," + by(v1Y).toFixed(1)].join(" ");
-    var jbToT1Pts = [bx(36).toFixed(1) + "," + by(44).toFixed(1), bx(W).toFixed(1) + "," + by(44).toFixed(1), bx(W).toFixed(1) + "," + by(73.4375).toFixed(1)].join(" ");
+    var jbToBswPts = [bx(jbX).toFixed(1) + "," + by(jbY).toFixed(1), bx(bsw.xIn).toFixed(1) + "," + by(jbY).toFixed(1), bx(bsw.xIn).toFixed(1) + "," + by(H).toFixed(1)].join(" ");
+    var jbToV1Pts = [bx(jbX).toFixed(1) + "," + by(jbY).toFixed(1), bx(20).toFixed(1) + "," + by(jbY).toFixed(1), bx(20).toFixed(1) + "," + by(v1Y).toFixed(1), bx(0).toFixed(1) + "," + by(v1Y).toFixed(1)].join(" ");
+    var jbToT1Pts = [bx(jbX).toFixed(1) + "," + by(jbY).toFixed(1), bx(W).toFixed(1) + "," + by(jbY).toFixed(1), bx(W).toFixed(1) + "," + by(73.4375).toFixed(1)].join(" ");
     var fanPts = [bx(0).toFixed(1) + "," + by(v1Y).toFixed(1), bx(fan.xIn).toFixed(1) + "," + by(v1Y).toFixed(1), bx(fan.xIn).toFixed(1) + "," + by(fan.yIn).toFixed(1)].join(" ");
     var bltPts = [bx(bsw.xIn).toFixed(1) + "," + by(H).toFixed(1), bx(bsw.xIn).toFixed(1) + "," + by(blt.yIn).toFixed(1), bx(blt.xIn).toFixed(1) + "," + by(blt.yIn).toFixed(1)].join(" ");
     var b20Pts = [bx(bsw.xIn).toFixed(1) + "," + by(H).toFixed(1), bx(bsw.xIn).toFixed(1) + "," + by(H - 3).toFixed(1), bx(3).toFixed(1) + "," + by(H - 3).toFixed(1), bx(3).toFixed(1) + "," + by(b20rY).toFixed(1), bx(0).toFixed(1) + "," + by(b20rY).toFixed(1), bx(3).toFixed(1) + "," + by(b20rY).toFixed(1), bx(3).toFixed(1) + "," + by(b20lY).toFixed(1), bx(0).toFixed(1) + "," + by(b20lY).toFixed(1)].join(" ");
     var swingArc = "M " + bx(doorLatchX).toFixed(1) + " " + by(H).toFixed(1) + " A " + (28 * S).toFixed(1) + " " + (28 * S).toFixed(1) + " 0 0 1 " + bx(doorHingeX).toFixed(1) + " " + by(H + 28).toFixed(1);
 
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Bathroom End-to-End Circuit 13 Route from Dining Subpanel to JB-BATH and All 7 Boxes">' +
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Bathroom Circuit 13 Ceiling and Attic JB-BATH Layout Across All 7 Boxes">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="23" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0f172a">STEP 1 · #13 ROUTE: SUBPANEL -&gt; JB-BATH -&gt; 7 BOXES (100% YELLOW 12/2)</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="23" text-anchor="middle" font-size="9.6" font-weight="800" fill="#0f172a">STEP 1 · CIRCUIT #13 ATTIC JB-BATH -&gt; 7 BATHROOM BOXES (100% YELLOW 12/2)</text>' +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>' +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (32 * S).toFixed(1) + '" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 3"/>' +
-      /* Dining Subpanel #13 Origin Badge */
-      '<rect x="8" y="' + (by(44) - 18).toFixed(1) + '" width="66" height="36" rx="4" fill="#1e3a8a" stroke="#0f172a" stroke-width="1.6"/>' +
-      '<text x="41" y="' + (by(44) - 4).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#ffffff">SUBPANEL</text>' +
-      '<text x="41" y="' + (by(44) + 7).toFixed(1) + '" text-anchor="middle" font-size="7.0" font-weight="800" fill="#fef08a">#13 BR120</text>' +
       '<line x1="' + bx(doorHingeX).toFixed(1) + '" y1="' + by(H).toFixed(1) + '" x2="' + bx(doorLatchX).toFixed(1) + '" y2="' + by(H).toFixed(1) + '" stroke="#ffffff" stroke-width="5"/>' +
       '<line x1="' + bx(doorHingeX).toFixed(1) + '" y1="' + by(H).toFixed(1) + '" x2="' + bx(doorHingeX).toFixed(1) + '" y2="' + by(H + 28).toFixed(1) + '" stroke="#15803d" stroke-width="3"/>' +
       '<path d="' + swingArc + '" fill="none" stroke="#15803d" stroke-width="1.6" stroke-dasharray="5 3"/>' +
@@ -182,7 +179,8 @@
       '<text x="' + bx(24).toFixed(1) + '" y="' + by(H + 16).toFixed(1) + '" font-size="8" font-weight="800" fill="#166534">28" Outward Door (West Hinges · East Knob)</text>' +
       '<rect x="' + (bx(bsw.xIn) - 12).toFixed(1) + '" y="' + (by(H) - 10).toFixed(1) + '" width="24" height="10" rx="2" fill="#0f766e"/>' +
       '<text x="' + bx(bsw.xIn).toFixed(1) + '" y="' + (by(H) + 12).toFixed(1) + '" text-anchor="middle" font-size="8" font-weight="800" fill="#0f766e">BSW ON/OFF (East Pier ' + esc(fmtIn(bsw.fromSeIn)) + ' from SE)</text>' +
-      '<polyline class="u4-orth-route" points="' + hrPts + '" fill="none" stroke="#ca8a04" stroke-width="3"/>' +
+      '<polyline class="u4-orth-route" points="' + hrPts + '" fill="none" stroke="#ca8a04" stroke-width="3" stroke-dasharray="7 3"/>' +
+      '<text x="' + bx(jbX).toFixed(1) + '" y="' + (by(H) + 28).toFixed(1) + '" text-anchor="middle" font-size="7.8" font-weight="800" fill="#713f12">↑ #13 Attic Feed (20A 12/2)</text>' +
       '<polyline class="u4-orth-route" points="' + jbToBswPts + '" fill="none" stroke="#d97706" stroke-width="2.2"/>' +
       '<polyline class="u4-orth-route" points="' + jbToV1Pts + '" fill="none" stroke="#d97706" stroke-width="2.2"/>' +
       '<polyline class="u4-orth-route" points="' + jbToT1Pts + '" fill="none" stroke="#d97706" stroke-width="2.2"/>' +
@@ -191,16 +189,20 @@
       '<polyline class="u4-orth-route" points="' + b20Pts + '" fill="none" stroke="#b45309" stroke-width="2.1" stroke-dasharray="4 3"/>' +
       '<circle cx="' + bx(0).toFixed(1) + '" cy="' + by(b20rY).toFixed(1) + '" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>' +
       '<circle cx="' + bx(0).toFixed(1) + '" cy="' + by(b20lY).toFixed(1) + '" r="4.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>' +
-      '<rect x="' + (bx(36) - 50).toFixed(1) + '" y="' + (by(34.5) - 10).toFixed(1) + '" width="100" height="20" rx="4" fill="#fef08a" stroke="#ca8a04" stroke-width="2.2"/>' +
-      '<text x="' + bx(36).toFixed(1) + '" y="' + (by(34.5) + 3).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#713f12">JB-BATH (4-11/16" 42ci)</text>' +
+      '<g data-dev-id="JB-BATH">' +
+      '<rect x="' + (bx(jbX) - 13).toFixed(1) + '" y="' + (by(jbY) - 13).toFixed(1) + '" width="26" height="26" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="2.6"/>' +
+      '<line x1="' + (bx(jbX) - 9).toFixed(1) + '" y1="' + (by(jbY) - 9).toFixed(1) + '" x2="' + (bx(jbX) + 9).toFixed(1) + '" y2="' + (by(jbY) + 9).toFixed(1) + '" stroke="#92400e" stroke-width="1.6"/>' +
+      '<line x1="' + (bx(jbX) + 9).toFixed(1) + '" y1="' + (by(jbY) - 9).toFixed(1) + '" x2="' + (bx(jbX) - 9).toFixed(1) + '" y2="' + (by(jbY) + 9).toFixed(1) + '" stroke="#92400e" stroke-width="1.6"/>' +
+      '<rect x="' + (bx(jbX) - 54).toFixed(1) + '" y="' + (by(jbY + 8.2) - 9).toFixed(1) + '" width="108" height="18" rx="4" fill="#fef08a" stroke="#b45309" stroke-width="1.8"/>' +
+      '<text x="' + bx(jbX).toFixed(1) + '" y="' + (by(jbY + 8.2) + 3).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#713f12">JB-BATH (4-11/16" 42ci)</text>' +
+      '</g>' +
       '<g data-dev-id="BFAN"><circle cx="' + bx(fan.xIn).toFixed(1) + '" cy="' + by(fan.yIn).toFixed(1) + '" r="10" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>' +
       '<text x="' + (bx(fan.xIn) + 14).toFixed(1) + '" y="' + (by(fan.yIn) + 3).toFixed(1) + '" font-size="8.4" font-weight="800" fill="#075985">BFAN (' + esc(fmtIn(fan.xIn)) + ' E × ' + esc(fmtIn(fan.yIn)) + ' S)</text></g>' +
       '<g data-dev-id="BLT"><circle cx="' + bx(blt.xIn).toFixed(1) + '" cy="' + by(blt.yIn).toFixed(1) + '" r="10" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>' +
-      '<text x="' + (bx(blt.xIn) + 13).toFixed(1) + '" y="' + (by(blt.yIn) + 14).toFixed(1) + '" font-size="8.2" font-weight="800" fill="#115e59">BLT (' + esc(fmtIn(blt.xIn)) + ' E × ' + esc(fmtIn(blt.yIn)) + ' S)</text></g>' +
-      wirePillSvg(bx(26), by(24), "V1 LOAD -> BFAN (OVER TUB) · YELLOW 12/2 · ~14 ft") +
-      wirePillSvg(bx(24), by(54.5), "SUBPANEL #13 -> JB-BATH · YELLOW 12/2 · ~45 ft") +
-      wirePillSvg(bx(34), by(64), "JB-BATH (3× WAGO 221-415): BSW + V1 + T1 + GND") +
-      wirePillSvg(bx(36), by(75), "BSW: SW1 VACANCY ON/OFF->BLT · SW2 ON/OFF->B20") +
+      '<text x="' + (bx(blt.xIn) - 13).toFixed(1) + '" y="' + (by(blt.yIn) + 4).toFixed(1) + '" text-anchor="end" font-size="8.2" font-weight="800" fill="#115e59">BLT (' + esc(fmtIn(blt.xIn)) + ' E × ' + esc(fmtIn(blt.yIn)) + ' S)</text></g>' +
+      wirePillSvg(bx(26), by(23), "V1 LOAD -> BFAN (OVER TUB) · YELLOW 12/2 · ~14 ft") +
+      wirePillSvg(bx(34), by(57), "JB-BATH (3× WAGO 221-415): SPLITS #13 -> BSW + V1 + T1") +
+      wirePillSvg(bx(36), by(67), "BSW: SW1 VACANCY ON/OFF->BLT · SW2 ON/OFF->B20") +
       '<text x="' + (svgW / 2).toFixed(1) + '" y="' + (svgH - 8) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c">JB-BATH 4-11/16"×2-1/8" (42.0 cu in · &gt;=1-1/2" BELOW ROOF) · ON/OFF ONLY · ZERO 14/2</text>' +
     '</svg></div>';
   }
@@ -220,6 +222,8 @@
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
       '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">WEST SINK WALL (45-1/2" · CL = 22-3/4") · ← S 0" | N 45-1/2" →</text>' +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>' +
+      '<rect x="' + (wx(v1.stIn - 2) - 42).toFixed(1) + '" y="' + (oy - 14).toFixed(1) + '" width="84" height="15" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>' +
+      '<text x="' + wx(v1.stIn - 2).toFixed(1) + '" y="' + (oy - 4).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#713f12">JB-BATH (Attic)</text>' +
       '<rect x="' + ox + '" y="' + wy(43).toFixed(1) + '" width="' + (W * S).toFixed(1) + '" height="' + (43 * S).toFixed(1) + '" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>' +
       '<text x="' + wx(22.75).toFixed(1) + '" y="' + wy(20).toFixed(1) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">43" 3-Bay Wainscot Zone</text>' +
       '<rect x="' + wx(14.75).toFixed(1) + '" y="' + wy(73.6).toFixed(1) + '" width="' + (16 * S).toFixed(1) + '" height="' + (23.6 * S).toFixed(1) + '" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>' +
@@ -227,7 +231,7 @@
       '<polyline class="u4-orth-route" points="' + v1LinePts + '" fill="none" stroke="#ca8a04" stroke-width="2.6"/>' +
       '<polyline class="u4-orth-route" points="' + v1LoadPts + '" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-dasharray="5 3"/>' +
       '<polyline class="u4-orth-route" points="' + scPts + '" fill="none" stroke="#eab308" stroke-width="2.4" stroke-dasharray="6 3"/>' +
-      wirePillSvg(wx(23), wy(91), "SUBPANEL #13 -> JB-BATH -> V1 LINE · 12/2 · ~18 ft") +
+      wirePillSvg(wx(23), wy(91), "JB-BATH (ATTIC) -> V1 LINE · YELLOW 12/2 · ~18 ft") +
       wirePillSvg(wx(23), wy(84), "V1 LOAD -> BFAN OVER TUB · YELLOW 12/2 (20A) · ~14 ft") +
       wirePillSvg(wx(23), wy(76), "BSW SW 2 (PLAIN ON/OFF) -> B20-R -> B20-L · ~26 ft") +
       '<g data-dev-id="V1"><circle cx="' + wx(v1.stIn).toFixed(1) + '" cy="' + wy(v1.affIn).toFixed(1) + '" r="9.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>' +
@@ -253,11 +257,13 @@
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
       '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">EAST TOILET WALL (35"->82-1/8" S) · ← N 35" Stop | S 82-1/8" →</text>' +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>' +
+      '<rect x="' + (ex(t1.yIn) - 42).toFixed(1) + '" y="' + (oy - 14).toFixed(1) + '" width="84" height="15" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>' +
+      '<text x="' + ex(t1.yIn).toFixed(1) + '" y="' + (oy - 4).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#713f12">JB-BATH (Attic)</text>' +
       '<rect x="' + ox + '" y="' + ey(43).toFixed(1) + '" width="' + (W * S).toFixed(1) + '" height="' + (43 * S).toFixed(1) + '" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>' +
       '<rect x="' + ex(48).toFixed(1) + '" y="' + ey(30).toFixed(1) + '" width="' + (18 * S).toFixed(1) + '" height="' + (30 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>' +
       '<text x="' + ex(57).toFixed(1) + '" y="' + ey(16).toFixed(1) + '" text-anchor="middle" font-size="8.8" font-weight="800" fill="#075985">10" Rough-In WC</text>' +
       '<polyline class="u4-orth-route" points="' + t1Pts + '" fill="none" stroke="#ca8a04" stroke-width="2.8"/>' +
-      wirePillSvg(ex(58), ey(64), "SUBPANEL #13 -> JB-BATH -> T1 · YELLOW 12/2 · ~22 ft") +
+      wirePillSvg(ex(58), ey(64), "JB-BATH (ATTIC) -> T1 · YELLOW 12/2 · ~22 ft") +
       wirePillSvg(ex(58), ey(52), "T1 = LINE-ONLY · TAG \"T1 BIDET 12/2 — SPARE #19 READY\"") +
       '<g data-dev-id="T1"><rect x="' + (ex(t1.yIn) - 7).toFixed(1) + '" y="' + (ey(t1.affIn) - 10).toFixed(1) + '" width="14" height="20" rx="3" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>' +
       '<text x="' + (ex(t1.yIn) - 12).toFixed(1) + '" y="' + (ey(t1.affIn) + 4).toFixed(1) + '" text-anchor="end" font-size="8.6" font-weight="800" fill="#1e3a8a">T1 20A GFCI LINE-ONLY (' + esc(fmtIn(t1.yIn)) + ' S · ' + esc(shortTapeH(t1.affIn)) + ')</text></g>' +
@@ -281,6 +287,8 @@
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
       '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">SOUTH DOOR WALL (72-1/8") · ← EAST SE 0" (32-5/8" Pier) | WEST SW →</text>' +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>' +
+      '<rect x="' + (sx(bsw.xIn) - 42).toFixed(1) + '" y="' + (oy - 14).toFixed(1) + '" width="84" height="15" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>' +
+      '<text x="' + sx(bsw.xIn).toFixed(1) + '" y="' + (oy - 4).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#713f12">JB-BATH (Attic)</text>' +
       '<rect x="' + ox + '" y="' + sy(43).toFixed(1) + '" width="' + (32.625 * S).toFixed(1) + '" height="' + (43 * S).toFixed(1) + '" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>' +
       '<text x="' + (ox + 16.3125 * S).toFixed(1) + '" y="' + sy(20).toFixed(1) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#475569">32-5/8" East Pier (2 Wainscot Bays)</text>' +
       '<rect x="' + sx(doorEastLatchX).toFixed(1) + '" y="' + sy(80).toFixed(1) + '" width="' + (28 * S).toFixed(1) + '" height="' + (80 * S).toFixed(1) + '" fill="#ecfdf5" stroke="#15803d" stroke-width="2"/>' +
@@ -295,7 +303,7 @@
       '<polyline class="u4-orth-route" points="' + feedPts + '" fill="none" stroke="#ca8a04" stroke-width="2.8"/>' +
       '<polyline class="u4-orth-route" points="' + bltLegPts + '" fill="none" stroke="#eab308" stroke-width="2.2" stroke-dasharray="5 3"/>' +
       '<polyline class="u4-orth-route" points="' + b20LegPts + '" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4 3"/>' +
-      wirePillSvg(sx(38), sy(90), "SUBPANEL #13 -> JB-BATH -> BSW · YELLOW 12/2 · ~16 ft") +
+      wirePillSvg(sx(38), sy(90), "JB-BATH (ATTIC) -> BSW · YELLOW 12/2 · ~16 ft") +
       wirePillSvg(sx(38), sy(82), "SW1 VACANCY ON/OFF -> BLT (~16') · SW2 PLAIN ON/OFF -> B20 (~26')") +
       wirePillSvg(sx(38), sy(74), "ON/OFF ONLY · LIGHTS 100% OFF GFCI LOAD · BFAN ON V1 LOAD") +
       '<g data-dev-id="BSW"><rect x="' + (sx(bsw.xIn) - 14).toFixed(1) + '" y="' + (sy(bsw.affIn) - 9).toFixed(1) + '" width="28" height="18" rx="4" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>' +

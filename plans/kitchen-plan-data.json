@@ -1711,9 +1711,9 @@
     "where_to_start_es": "Iniciar en Esquina SE de Cocina (0 pulg. paño a paño): trazar con cinta azul corridas Sur (102 pulg.) y Este (82 pulg.) y tomar las 5 fotos antes de mover plomería (tablaroca movida al ventana de acopio programada solo acopio)."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-01 18:39 PT",
-    "status_now_sha256": "bb4b47d637b3",
-    "status_now_sha256_12": "bb4b47d637b3",
+    "status_now_watermark": "2026-12-02 17:04 PT",
+    "status_now_sha256": "2933f386117a",
+    "status_now_sha256_12": "2933f386117a",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
@@ -1747,9 +1747,9 @@
     "spec_sha256_12": "17031f6ee799"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-01 18:39 PT",
-    "status_now_sha256": "bb4b47d637b3",
-    "status_now_sha256_12": "bb4b47d637b3",
+    "status_now_watermark": "2026-12-02 17:04 PT",
+    "status_now_sha256": "2933f386117a",
+    "status_now_sha256_12": "2933f386117a",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",

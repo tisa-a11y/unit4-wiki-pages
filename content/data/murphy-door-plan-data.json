@@ -534,9 +534,9 @@
     "where_to_start_es": "Iniciar dentro del Clóset de Lavandería mirando al Este: fotografiar #14 @ 38 pulg. y ducto liso de 4 pulg. sin tornillos, pintar clóset, meter LG WashTower el lunes 14 dic PRIMERO y colgar puerta Murphy AL FINAL."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-01 18:39 PT",
-    "status_now_sha256": "bb4b47d637b3",
-    "status_now_sha256_12": "bb4b47d637b3",
+    "status_now_watermark": "2026-12-02 17:04 PT",
+    "status_now_sha256": "2933f386117a",
+    "status_now_sha256_12": "2933f386117a",
     "this_week_crew_owner": "Closet paint & Circuit #14 20A outlet -> Move WashTower in BEFORE hanging 5-panel Murphy Door B",
     "installed_on_site": [
       "Rough-in reported done by Tisa and closed/reconciled on Todoist prior check",
@@ -569,9 +569,9 @@
     "spec_sha256_12": "d999de692142"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-01 18:39 PT",
-    "status_now_sha256": "bb4b47d637b3",
-    "status_now_sha256_12": "bb4b47d637b3",
+    "status_now_watermark": "2026-12-02 17:04 PT",
+    "status_now_sha256": "2933f386117a",
+    "status_now_sha256_12": "2933f386117a",
     "this_week_crew_owner": "Closet paint & Circuit #14 20A outlet -> Move WashTower in BEFORE hanging 5-panel Murphy Door B",
     "installed_on_site": [
       "Rough-in reported done by Tisa and closed/reconciled on Todoist prior check",

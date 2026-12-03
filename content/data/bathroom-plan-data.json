@@ -5025,9 +5025,9 @@
     "where_to_start_es": "Iniciar en fase previa (oficio asignado): instalar ventana esmerilada + chambrana pino 1x6 (cero azulejo ahí), tender 7 bajadas #13 12/2 (incl. T1 pre-azulejo) y aprobar foto de impermeabilizante seco ANTES del fase de azulejo condicional."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-01 18:39 PT",
-    "status_now_sha256": "bb4b47d637b3",
-    "status_now_sha256_12": "bb4b47d637b3",
+    "status_now_watermark": "2026-12-02 17:04 PT",
+    "status_now_sha256": "2933f386117a",
+    "status_now_sha256_12": "2933f386117a",
     "this_week_crew_owner": "Window & casing waterproofing -> Circuit #13 12/2 rough-in -> Floor grout & 3x6 wall tile -> 43-in 3-bay wainscot",
     "installed_on_site": [
       "Demolition and new plumbing rough-in recorded complete",
@@ -5971,9 +5971,9 @@
     }
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-01 18:39 PT",
-    "status_now_sha256": "bb4b47d637b3",
-    "status_now_sha256_12": "bb4b47d637b3",
+    "status_now_watermark": "2026-12-02 17:04 PT",
+    "status_now_sha256": "2933f386117a",
+    "status_now_sha256_12": "2933f386117a",
     "this_week_crew_owner": "Window & casing waterproofing -> Circuit #13 12/2 rough-in -> Floor grout & 3x6 wall tile -> 43-in 3-bay wainscot",
     "installed_on_site": [
       "Demolition and new plumbing rough-in recorded complete",

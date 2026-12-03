@@ -13,7 +13,7 @@
     "attic/attic-hatch-plan-data.json"
   ],
   "base_rev": "rev-20261129-hvac-r5",
-  "status": "PLANNING_VISIT_RESCHEDULE_REQUESTED",
+  "status": "WALKTHROUGH_COMPLETED_80A_FEEDER_LOCKED_HOLD_CUTS_AND_SIDEWALL_SIGN_OFF",
   "orientation": {
     "north_angle_deg": 0,
     "compass_required": true,
@@ -153,7 +153,7 @@
         24.0,
         36.0
       ],
-      "fire_rating_gate": "UNVERIFIED_HOLD",
+      "fire_rating_gate": "CLEARED_UNRATED_1906_LANDING_CEILING",
       "exact_offsets": "MEASURE_ON_SITE"
     },
     "furnace_unit": {
@@ -261,14 +261,14 @@
     {
       "id": "clash-hvac-hatch-fire-offsets",
       "severity": "HIGH",
-      "en": "Door 4 landing hatch offsets and ceiling fire-rating check remain MEASURE ON SITE before any ceiling cut or wood purchase (15.8 ft <= 20.0 ft 24\" OSB pathway to SW Dining F1).",
-      "es": "Las medidas exactas de la escotilla en Puerta 4 y la revisión contra fuego del techo siguen pendientes de MEDIR EN OBRA antes de cortar (pasillo 24\" de 15.8 ft <= 20.0 ft hacia F1 en Comedor SO)."
+      "en": "Door 4 landing hatch ceiling is confirmed unrated 1906 ceiling (wood kit applies); exact wall offsets and joist bay width B remain MEASURE ON SITE before any ceiling cut (15.8 ft <= 20.0 ft 24\" OSB pathway to SW Dining F1).",
+      "es": "El plafón 1906 en Puerta 4 está confirmado sin clasificación contra fuego (aplica kit de madera); las medidas a muros y el claro entre vigas B siguen pendientes de MEDIR EN OBRA antes de cortar."
     },
     {
       "id": "clash-hvac-feeder-80v100",
       "severity": "HIGH",
-      "en": "Electrical reconciliation required rescheduled HVAC walkthrough: NEXT scope includes 80A (#4 copper) feeder + 125A 20-space panel vs. earlier 100A / onsite panel box note; keep Kitchen West 6\" Savona separate exhaust separate.",
-      "es": "Confirmar el lunes 23 nov con el equipo HVAC C-20: propuesta NEXT trae alimentador 80A (#4 cobre) y tablero 125A frente a nota previa de 100A; ducto de separate exhaust\" de cocina va separado."
+      "en": "Dining Subpanel feeder is LOCKED at 80A (#4 AWG copper in 1 in exterior EMT — 100A / #3 Cu retired); keep side-entry notches & wall closure held pending PG&E service and main/feeder breaker details, and keep Kitchen West 6 in hood exhaust separate.",
+      "es": "Alimentador al Subtablero Comedor CONFIRMADO en 80A (#4 AWG cobre en EMT 1 pulg. — 100A / #3 Cu retirado); mantener pausa en muescas laterales pendiente de detalles PG&E/interruptores y ducto 6 pulg. de cocina separado."
     },
     {
       "id": "clash-hvac-roof-leaks",
@@ -337,7 +337,7 @@
       "y": 112
     }
   },
-  "planning_visit_status": "Reschedule requested (original slot Mon, Nov. 23, 2–4 p.m. PT; NEXT has not confirmed cancellation or a replacement time; planning attic access & heating/electrical fit with licensed C-20 HVAC team, not inspection or installation)",
+  "planning_visit_status": "HVAC planning walkthrough completed: Dining Subpanel feeder locked at 80A (#4 AWG Cu / 1 in EMT, retiring 100A / #3 Cu) and Door-4 1906 landing ceiling confirmed unrated; PG&E/breaker details, sidewall vent Option A vs B, and joist bay B photos remain open.",
   "planned_hvac_wire_routes": [
     {
       "sp": 15,
@@ -420,14 +420,14 @@
     "subfloor_delta_in": 0.0,
     "cold_start_brief": {
       "already_done": {
-        "en": "NEXT HVAC signed heating + 80A subpanel proposal is on file (installation PAUSED pending rescheduled planning walkthrough with licensed C-20 HVAC team); F1 location is reconciled at SW Dining (174, 258) with S1–S3 supplies, R1 Hallway return, and JD1 Bedroom jump duct.",
-        "es": "Propuesta firmada con NEXT HVAC para calefacción + subtablero 80A (instalación EN PAUSA pendiente de visita de planeación con el equipo HVAC C-20); ubicación de F1 conciliada en Comedor SO (174, 258) con S1–S3, retorno R1 en Pasillo y puente JD1.",
-        "ru": "Договор с NEXT HVAC на отопление + субщит 80А подписан (монтаж НА ПАУЗЕ до визита Сержа и Алекса); точка F1 согласована в ЮЗ столовой (174, 258) с подачами S1–S3, обраткой коридора R1 и перетоком JD1."
+        "en": "HVAC walkthrough completed & Dining Subpanel feeder locked at 80A (#4 AWG Cu / 1 in EMT); Door-4 1906 landing ceiling confirmed unrated; F1 reconciled at SW Dining (174, 258) with S1–S3 supplies, R1 Hallway return, and JD1 Bedroom jump duct.",
+        "es": "Visita HVAC realizada y alimentador al Subtablero Comedor confirmado en 80A (#4 AWG Cu / EMT 1 pulg.); plafón 1906 en Puerta 4 sin clasificación contra fuego; F1 conciliado en Comedor SO (174, 258) con S1–S3, retorno R1 y puente JD1.",
+        "ru": "Осмотр HVAC проведён, ввод щита столовой утверждён на 80А (#4 Cu / 1\" EMT); потолок 1906 г. у Двери 4 без огнестойкости; точка F1 согласована в ЮЗ столовой (174, 258) с S1–S3, обраткой R1 и перетоком JD1."
       },
       "mission": {
-        "en": "Step 1 FIRST at NEXT walkthrough: verify >=4 ft sidewall vent lot-line setback (zero roof penetrations!), BayREN/program review rebate reservation, and 80A/#4 vs 100A/#3 Dining Subpanel feeder; Step 2: set F1 on 30x30 platform, wire #15/#16, strap ducts clear of catwalk, and pass ECC test.",
-        "es": "Paso 1 PRIMERO en visita NEXT: medir >=4 pies a colindancia para tiro lateral (cero cortes en techo plano), confirmar reservación BayREN/program review y conciliar alimentador 80A/#4 vs 100A/#3; Paso 2: montar F1 en 30x30, conectar #15/#16, colgar ductos y aprobar prueba ECC.",
-        "ru": "СНАЧАЛА Шаг 1 на осмотре NEXT: проверить >=4 фут. до границы участка под боковой выброс (ноль проходок крыши!), бронь субсидий BayREN/program review и ввод 80А/#4 или 100А/#3; Шаг 2: поставить F1 на 30x30\", подключить #15/#16, развести каналы и сдать ECC."
+        "en": "Step 1 FIRST before equipment install: confirm >=4 ft sidewall vent lot-line setback (zero roof penetrations!), BayREN/program review rebate reservation, and PG&E/breaker details for the locked 80A (#4 Cu / 1 in EMT) Dining Subpanel feeder; Step 2: set F1 on 30x30 platform, wire #15/#16, strap ducts clear of catwalk, and pass ECC test.",
+        "es": "Paso 1 PRIMERO antes de instalar: medir >=4 pies a colindancia para tiro lateral (cero cortes en techo plano), confirmar reservación BayREN/program review y detalles PG&E/interruptores para el alimentador bloqueado de 80A (#4 Cu / EMT 1 pulg.); Paso 2: montar F1 en 30x30, conectar #15/#16, colgar ductos y aprobar prueba ECC.",
+        "ru": "СНАЧАЛА Шаг 1 до монтажа: проверить >=4 фут. до границы участка под боковой выброс (ноль проходок крыши!), бронь субсидий BayREN и детали PG&E/автоматов для ввода 80А (#4 Cu / 1\" EMT); Шаг 2: поставить F1 на 30x30\", подключить #15/#16, развести каналы и сдать ECC."
       },
       "hard_stops": {
         "en": "STOP: (1) ZERO NEW FLAT-ROOF PENETRATIONS (no roof jacks!); (2) BayREN / EASE / program review Rebate Guard — buy or swap zero equipment before written reservation check; (3) NEXT HVAC is heating ONLY — Kitchen Zephyr 6 in hood exhaust belongs to John/crew.",
@@ -463,7 +463,7 @@
         "where": {
           "en": "Inspect exterior South lightwell/side wall and West rear-yard wall + SW Dining attic (174, 258) and Kitchen/Dining Subpanel bay (East 20.25 in N) with licensed C-20 HVAC team.",
           "es": "Inspeccionar en exterior muro Sur y muro Oeste al patio trasero + ático Comedor SO (174, 258) y bahía del Subtablero Comedor con el equipo HVAC C-20.",
-          "ru": "Осмотреть снаружи южную и западную стены двора + чердак ЮЗ столовой (174, 258) и зону щитка столовой вместе с Сержем и Алексом."
+          "ru": "Осмотреть снаружи южную и западную стены двора + чердак ЮЗ столовой (174, 258) и зону щитка столовой вместе с лицензированной бригадой HVAC C-20."
         },
         "grab": {
           "en": [
@@ -500,9 +500,9 @@
           {
             "id": "hv-s1-c3",
             "focus": "FEEDER",
-            "en": "Reconcile 80A/#4 vs 100A/#3 feeder size, side-entry framing notch, and onsite Eaton BRP20L125G subpanel credit.",
-            "es": "Conciliar calibre de alimentador 80A/#4 vs 100A/#3, muesca lateral y uso del Subtablero Eaton BRP20L125G en obra.",
-            "ru": "Согласовать ввод 80А/#4 или 100А/#3, боковой проход каркаса и зачёт имеющегося щита Eaton BRP20L125G."
+            "en": "Finalize PG&E service capacity, main/feeder breaker details, side-entry framing notch, and onsite Eaton BRP20L125G coordination for the locked 80A (#4 AWG Cu / 1 in EMT) feeder.",
+            "es": "Definir capacidad PG&E, interruptores principal/alimentador, muesca lateral y uso del Subtablero Eaton BRP20L125G en obra para el alimentador bloqueado de 80A (#4 AWG Cu / EMT 1 pulg.).",
+            "ru": "Уточнить ввод PG&E, номиналы автоматов, боковой проход каркаса и зачёт щита Eaton BRP20L125G для утверждённого ввода 80А (#4 AWG Cu / 1\" EMT)."
           }
         ],
         "guard": {
@@ -518,7 +518,7 @@
         "instruction": {
           "en": "Inspect exterior South lightwell/side wall and West rear-yard wall + SW Dining attic (174, 258) and Kitchen/Dining Subpanel bay (East 20.25 in N) with licensed C-20 HVAC team.",
           "es": "Inspeccionar en exterior muro Sur y muro Oeste al patio trasero + ático Comedor SO (174, 258) y bahía del Subtablero Comedor con el equipo HVAC C-20.",
-          "ru": "Осмотреть снаружи южную и западную стены двора + чердак ЮЗ столовой (174, 258) и зону щитка столовой вместе с Сержем и Алексом."
+          "ru": "Осмотреть снаружи южную и западную стены двора + чердак ЮЗ столовой (174, 258) и зону щитка столовой вместе с лицензированной бригадой HVAC C-20."
         },
         "field_trap": {
           "en": "Category I Gravity Trap: An 80% AFUE Category I furnace CANNOT gravity-vent horizontally through a sidewall (Carrier p. 22) — causes lethal CO backdraft and instant SF DBI fail!",
@@ -543,9 +543,9 @@
           {
             "id": "hv-s1-c3",
             "focus": "FEEDER",
-            "en": "Reconcile 80A/#4 vs 100A/#3 feeder size, side-entry framing notch, and onsite Eaton BRP20L125G subpanel credit.",
-            "es": "Conciliar calibre de alimentador 80A/#4 vs 100A/#3, muesca lateral y uso del Subtablero Eaton BRP20L125G en obra.",
-            "ru": "Согласовать ввод 80А/#4 или 100А/#3, боковой проход каркаса и зачёт имеющегося щита Eaton BRP20L125G."
+            "en": "Finalize PG&E service capacity, main/feeder breaker details, side-entry framing notch, and onsite Eaton BRP20L125G coordination for the locked 80A (#4 AWG Cu / 1 in EMT) feeder.",
+            "es": "Definir capacidad PG&E, interruptores principal/alimentador, muesca lateral y uso del Subtablero Eaton BRP20L125G en obra para el alimentador bloqueado de 80A (#4 AWG Cu / EMT 1 pulg.).",
+            "ru": "Уточнить ввод PG&E, номиналы автоматов, боковой проход каркаса и зачёт щита Eaton BRP20L125G для утверждённого ввода 80А (#4 AWG Cu / 1\" EMT)."
           }
         ]
       },
@@ -649,52 +649,60 @@
         ]
       }
     ],
-    "where_to_start_en": "Start at rescheduled NEXT HVAC planning walkthrough (licensed C-20 HVAC team): measure >=4 ft exterior sidewall vent setback (zero roof penetrations!), check BayREN/program review reservation, and reconcile 80A/#4 vs 100A/#3 Dining Subpanel feeder.",
-    "where_to_start_es": "Iniciar en la visita de planeación NEXT HVAC: medir >=4 pies a colindancia exterior para salida lateral (cero cortes en techo), validar BayREN/program review y conciliar alimentador 80A/#4 vs 100A/#3."
+    "where_to_start_en": "Start with exterior sidewall vent >=4 ft setback check (zero roof penetrations!), BayREN/program review reservation check, and PG&E/breaker details for the locked 80A (#4 AWG Cu / 1 in EMT) Dining Subpanel feeder.",
+    "where_to_start_es": "Iniciar con verificación exterior >=4 pies para salida lateral (cero cortes en techo), reservación BayREN/program review y detalles PG&E/interruptores para el alimentador bloqueado de 80A (#4 AWG Cu / EMT 1 pulg.)."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-01 18:39 PT",
-    "status_now_sha256": "bb4b47d637b3",
-    "status_now_sha256_12": "bb4b47d637b3",
+    "status_now_watermark": "2026-12-02 17:04 PT",
+    "status_now_sha256": "2933f386117a",
+    "status_now_sha256_12": "2933f386117a",
     "this_week_crew_owner": "Flat-roof sidewall exhaust path & F1 SW Dining placement (gated on HVAC planning walkthrough)",
     "installed_on_site": [
       "**Permanent hatch location & uninsulated landing lid settled (prior check):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing",
-      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (prior check); program review application submitted."
+      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (prior check); program review application submitted.",
+      "**NEXT HVAC planning walkthrough completed & `80A` feeder locked (prior check):** `Dining Subpanel` feeder locked at `80A` (`#4 AWG Cu` / `1\"` EMT — `100A / #3 Cu` retired)…"
     ],
     "verified_installed": [
       "**Permanent hatch location & uninsulated landing lid settled (prior check):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing",
-      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (prior check); program review application submitted."
+      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (prior check); program review application submitted.",
+      "**NEXT HVAC planning walkthrough completed & `80A` feeder locked (prior check):** `Dining Subpanel` feeder locked at `80A` (`#4 AWG Cu` / `1\"` EMT — `100A / #3 Cu` retired)…"
     ],
     "active_holds": [
-      "**Flat Roof + Sidewall Exhaust Code Gate (Pin `u4-auto-1795396857428`):** Unit 4 has a **flat roof**"
+      "**Flat Roof + Sidewall Exhaust Code Gate (Pin `u4-auto-1795396857428`):** Unit 4 has a **flat roof**",
+      "**Joist bay `B` & framing release (`Open Hold 6j3RvWmJ329qPCc7`):** Complete John's attic-side joist bay width `B`, obstruction, and `<= 20 ft` route photos before cutting the landing ceiling.",
+      "**PG&E service & main/feeder breaker details (`Open Hold 6hvRcQ4XC9mr56g7`):** Finalize PG&E service capacity, main/feeder breaker details, onsite `Eaton BRP20L125G` coordination, and side-entry…"
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "hvac/SPEC.md",
-    "spec_sha256_12": "b857fd85d10c"
+    "spec_sha256_12": "019765e3d6b0"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-01 18:39 PT",
-    "status_now_sha256": "bb4b47d637b3",
-    "status_now_sha256_12": "bb4b47d637b3",
+    "status_now_watermark": "2026-12-02 17:04 PT",
+    "status_now_sha256": "2933f386117a",
+    "status_now_sha256_12": "2933f386117a",
     "this_week_crew_owner": "Flat-roof sidewall exhaust path & F1 SW Dining placement (gated on HVAC planning walkthrough)",
     "installed_on_site": [
       "**Permanent hatch location & uninsulated landing lid settled (prior check):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing",
-      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (prior check); program review application submitted."
+      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (prior check); program review application submitted.",
+      "**NEXT HVAC planning walkthrough completed & `80A` feeder locked (prior check):** `Dining Subpanel` feeder locked at `80A` (`#4 AWG Cu` / `1\"` EMT — `100A / #3 Cu` retired)…"
     ],
     "verified_installed": [
       "**Permanent hatch location & uninsulated landing lid settled (prior check):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing",
-      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (prior check); program review application submitted."
+      "Combined HVAC + 80A Subpanel Estimate `#NEXT HVAC scope` signed (prior check); program review application submitted.",
+      "**NEXT HVAC planning walkthrough completed & `80A` feeder locked (prior check):** `Dining Subpanel` feeder locked at `80A` (`#4 AWG Cu` / `1\"` EMT — `100A / #3 Cu` retired)…"
     ],
     "active_holds": [
-      "**Flat Roof + Sidewall Exhaust Code Gate (Pin `u4-auto-1795396857428`):** Unit 4 has a **flat roof**"
+      "**Flat Roof + Sidewall Exhaust Code Gate (Pin `u4-auto-1795396857428`):** Unit 4 has a **flat roof**",
+      "**Joist bay `B` & framing release (`Open Hold 6j3RvWmJ329qPCc7`):** Complete John's attic-side joist bay width `B`, obstruction, and `<= 20 ft` route photos before cutting the landing ceiling.",
+      "**PG&E service & main/feeder breaker details (`Open Hold 6hvRcQ4XC9mr56g7`):** Finalize PG&E service capacity, main/feeder breaker details, onsite `Eaton BRP20L125G` coordination, and side-entry…"
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "hvac/SPEC.md",
-    "spec_sha256_12": "b857fd85d10c"
+    "spec_sha256_12": "019765e3d6b0"
   },
   "active_holds": [
     "**Flat Roof + Sidewall Exhaust Code Gate ([Pin `u4-auto-1795396857428`](https://drive.google.com/file/d/1PvISm9ftxLa74mvec69Gc1Ja5m-goe6r/view?usp=drivesdk)):** Unit 4 has a **flat roof**"

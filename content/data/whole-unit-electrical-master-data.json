@@ -681,7 +681,7 @@
         "height": 78.0,
         "code_ref": "2025 CEC / NEC 110.26(A)"
       },
-      "feeder_reconciliation_note": "Reconcile NEXT HVAC signed 80A/#4 Cu feeder vs. E20-R1 100A/#3 Cu owner target at rescheduled walkthrough.",
+      "feeder_reconciliation_note": "Feeder locked at 80A (#4 AWG Cu in 1 in exterior EMT — retiring 100A / #3 Cu); keep side-entry notches & wall closure on hold pending PG&E service and main/feeder breaker details.",
       "provenance": "owner-locked"
     },
     "attic_hatch_door4": {
@@ -700,7 +700,7 @@
       "measure_boundary": "clear_between_casings",
       "guard_strip_radius_in": 72.0,
       "unconditioned_landing_ruling_2026_11_23": "Tisa prior check ruling (attic/SPEC.md §2): uninsulated 3/4 in plywood lid (25-1/4\" × 37-1/4\") + 1/2\"×1/8\" closed-cell foam gasket + 3/8\" frame backer rod/sealant; ZERO lid thermal batts, ZERO wire loops, ZERO perimeter insulation dam; retain existing common landing light untouched.",
-      "provenance": "owner-locked (hold cut until rescheduled NEXT visit, fire-rating check & bay width B markout)"
+      "provenance": "owner-locked (1906 landing ceiling confirmed unrated — custom uninsulated 3/4 in plywood lid + foam gasket applies; hold ceiling cut pending joist bay B & <=20 ft route photos)"
     },
     "bedroom_nw_temp_closet": {
       "id": "NW-TEMP-CLOSET",
@@ -795,9 +795,9 @@
         "h": 14.5
       },
       "rule": {
-        "en": "NO SCREWS / NO BOXES / NO BACK ENTRY — Dining Subpanel can sits 1/8\"–5/8\" behind 1/2\" kitchen drywall (mount can at 65\" AFF center / 54\"–76\" cover so it stays inside 53\"–77\" & <=79\" CEC 240.24(A) max handle height). Hold side-entry notches, final closure, and 80A/#4 vs. 100A feeder check with NEXT.",
-        "es": "PROHIBIDO TORNILLOS / CAJAS / ENTRADA TRASERA — El subtablero Comedor queda a 1/8\"–5/8\" detrás del panel de 1/2\" (centrar a 65\" AFF / tapa 54\"–76\" dentro de 53\"–77\" y <=79\" CEC 240.24(A)). Pausa en muescas laterales, cierre y alimentador 80A/#4 vs. 100A con NEXT.",
-        "ru": "ЗАПРЕЩЕНЫ САМОРЕЗЫ / КОРОБКИ / ЗАДНИЙ ВВОД — корпус щита Столовой в 1/8\"–5/8\" за ГКЛ 1/2\" (центр щита 65\" AFF / крышка 54\"–76\" внутри зоны 53\"–77\" и <=79\" CEC 240.24(A)). Пауза на боковые вырезы, зашивку и сверку ввода 80А/#4 против 100А."
+        "en": "NO SCREWS / NO BOXES / NO BACK ENTRY — Dining Subpanel can sits 1/8\"–5/8\" behind 1/2\" kitchen drywall (mount can at 65\" AFF center / 54\"–76\" cover <=79\" CEC 240.24(A); 80A / #4 AWG Cu / 1\" EMT feeder locked). Hold side-entry notches and final wall closure pending PG&E service and main/feeder breaker details.",
+        "es": "PROHIBIDO TORNILLOS / CAJAS / ENTRADA TRASERA — El Subtablero Comedor queda a 1/8\"–5/8\" detrás del panel de 1/2\" (centrar a 65\" AFF / tapa 54\"–76\" <=79\" CEC 240.24(A); alimentador 80A / #4 AWG Cu / EMT 1\" confirmado). Pausa en muescas laterales y cierre pendiente de PG&E e interruptores.",
+        "ru": "ЗАПРЕЩЕНЫ САМОРЕЗЫ / КОРОБКИ / ЗАДНИЙ ВВОД — корпус щита Столовой в 1/8\"–5/8\" за ГКЛ 1/2\" (центр щита 65\" AFF / крышка 54\"–76\" <=79\" CEC 240.24(A); ввод 80А / #4 Cu / 1\" EMT утверждён). Пауза на боковые вырезы и зашивку до уточнения PG&E и автоматов."
       }
     },
     {
@@ -882,9 +882,9 @@
         "h": 36.0
       },
       "rule": {
-        "en": "DO NOT CUT Door 4 landing hatch (24\"×36\" clear) until rescheduled NEXT planning visit, landing fire-rating check, roof-leak dry check, and bay-width B markout. DO NOT CLOSE NW Bedroom Closet ceiling until BED-CL-LV low-voltage switch wire is coiled into attic AND permanent Door-4 hatch + furnace passage are complete.",
-        "es": "NO CORTAR escotilla en descanso Puerta 4 (24\"×36\" libre) hasta visita NEXT, revisión contra incendio, techo seco y ancho de viga B. NO CERRAR techo del clóset NO de recámara hasta subir cable LV (BED-CL-LV) al ático y completar escotilla permanente y paso del calefactor.",
-        "ru": "НЕ РЕЗАТЬ люк у Двери 4 (24\"×36\" в свету) до визита NEXT, проверки огнестойкости, сухой кровли и замера шага балок B. НЕ ЗАШИВАТЬ потолок СЗ шкафа спальни до вывода слаботочки (BED-CL-LV) на чердак и готовности постоянного люка."
+        "en": "DO NOT CUT Door 4 landing hatch (24\"×36\" clear; 1906 landing ceiling confirmed unrated — 3/4\" plywood lid + foam gasket applies) until joist bay width B, obstruction, <=20 ft route photos, and roof-leak dry check clear. DO NOT CLOSE NW Bedroom Closet ceiling until BED-CL-LV low-voltage switch wire is coiled into attic AND permanent Door-4 hatch + furnace passage are complete.",
+        "es": "NO CORTAR escotilla en descanso Puerta 4 (24\"×36\" libre; plafón 1906 confirmado sin clasificación contra fuego — aplica tapa de triplay 3/4\" + empaque) hasta confirmar ancho entre vigas B, ruta <=20 pies y techo seco. NO CERRAR techo del clóset NO hasta subir cable BED-CL-LV y completar escotilla permanente y paso del calefactor.",
+        "ru": "НЕ РЕЗАТЬ люк у Двери 4 (24\"×36\" в свету; потолок 1906 г. без огнестойкости — крышка из фанеры 3/4\" с уплотнителем) до фото шага балок B, маршрута <=20 фут. и сухой кровли. НЕ ЗАШИВАТЬ потолок СЗ шкафа спальни до вывода слаботочки (BED-CL-LV) и готовности постоянного люка."
       }
     },
     {
@@ -2387,7 +2387,8 @@
             99.0
           ]
         },
-        "outlet_height_check": "18\" AFF places vertical outlet inside lower panel (above 13.5\" rail); 11-1/2\" AFF places horizontal outlet in 4\" stile band (9.5\"–13.5\"). Confirm with Tisa before cutting plaster."
+        "outlet_height_check": "18\" AFF places vertical outlet inside lower panel (above 13.5\" rail); 11-1/2\" AFF places horizontal outlet in 4\" stile band (9.5\"–13.5\"). Confirm with Tisa before cutting plaster.",
+        "locked_room_split": "Living & Dining LOCKED on Option A (no chair rail: lowers 13.5–37 in, 4 in gap, uppers 41–99 in); Bedroom LOCKED separately on Option B (with 2 in chair rail at 35–37 in AFF)."
       },
       "walls_in": {
         "dining_west_subpanel_wall": {
@@ -5721,56 +5722,62 @@
     "where_to_start_es": "Iniciar en Cocina mirando al Este (Esquina SE = 0 pulg.): marcar con cinta roja la zona sin tornillos 13–27.5 N x 53–121.5 pulg. AFF detrás del Subtablero Comedor y lanzar láser a 44-3/4 pulg."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-01 18:39 PT",
-    "status_now_sha256": "bb4b47d637b3",
-    "status_now_sha256_12": "bb4b47d637b3",
+    "status_now_watermark": "2026-12-02 17:04 PT",
+    "status_now_sha256": "2933f386117a",
+    "status_now_sha256_12": "2933f386117a",
     "this_week_crew_owner": "20-space Dining Subpanel rough-in (side-entry feeder gated on HVAC walkthrough)",
     "installed_on_site": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
       "Panel bought and reported on site by Tisa",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…"
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…",
+      "**`Dining Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, prior check):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
     ],
     "verified_installed": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
       "Panel bought and reported on site by Tisa",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…"
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…",
+      "**`Dining Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, prior check):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
     ],
     "active_holds": [
+      "**✅ `Dining Subpanel` `80A` Feeder Locked at prior check NEXT Walkthrough (`2026-12-02 15:37 PT` — PG&E / Breaker & Side-Entry Hold `6hvRcQ4XC9mr56g7` Active):** Following the prior check NEXT HVAC walkthrough…",
       "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved."
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
-    "spec_sha256_12": "add4fd497129"
+    "spec_sha256_12": "8b50bcd96101"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-01 18:39 PT",
-    "status_now_sha256": "bb4b47d637b3",
-    "status_now_sha256_12": "bb4b47d637b3",
+    "status_now_watermark": "2026-12-02 17:04 PT",
+    "status_now_sha256": "2933f386117a",
+    "status_now_sha256_12": "2933f386117a",
     "this_week_crew_owner": "20-space Dining Subpanel rough-in (side-entry feeder gated on HVAC walkthrough)",
     "installed_on_site": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
       "Panel bought and reported on site by Tisa",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…"
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…",
+      "**`Dining Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, prior check):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
     ],
     "verified_installed": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
       "Panel bought and reported on site by Tisa",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…"
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…",
+      "**`Dining Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, prior check):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
     ],
     "active_holds": [
+      "**✅ `Dining Subpanel` `80A` Feeder Locked at prior check NEXT Walkthrough (`2026-12-02 15:37 PT` — PG&E / Breaker & Side-Entry Hold `6hvRcQ4XC9mr56g7` Active):** Following the prior check NEXT HVAC walkthrough…",
       "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved."
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
-    "spec_sha256_12": "add4fd497129"
+    "spec_sha256_12": "8b50bcd96101"
   },
   "active_holds": [
     "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded ove"

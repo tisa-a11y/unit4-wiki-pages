@@ -563,7 +563,10 @@
     }
   },
   "options": {
-    "non_kitchen_ent_wire_pull_hold": true
+    "non_kitchen_ent_wire_pull_hold": true,
+    "moulding_option_locked": "OPTION_B_WITH_2IN_CHAIR_RAIL",
+    "frames_net_lf": 143.17,
+    "chair_rail_net_lf": 20.23
   },
   "flagged_clashes": [
     {
@@ -582,15 +585,17 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-01 18:39 PT",
-    "status_now_sha256": "bb4b47d637b3",
-    "status_now_sha256_12": "bb4b47d637b3",
+    "status_now_watermark": "2026-12-02 17:04 PT",
+    "status_now_sha256": "2933f386117a",
+    "status_now_sha256_12": "2933f386117a",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
-      "South-wall design direction chosen; use the current Wall C naming"
+      "South-wall design direction chosen; use the current Wall C naming",
+      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, prior check):** `143.17 LF` frames + `20.23 LF` rail"
     ],
     "verified_installed": [
-      "South-wall design direction chosen; use the current Wall C naming"
+      "South-wall design direction chosen; use the current Wall C naming",
+      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, prior check):** `143.17 LF` frames + `20.23 LF` rail"
     ],
     "active_holds": [
       "**prior check Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting)."
@@ -599,7 +604,7 @@
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "bedroom/SPEC.md",
-    "spec_sha256_12": "e0c5511e6a40"
+    "spec_sha256_12": "4d39f269b0ca"
   },
   "cold_start_playbook": {
     "plan_id": "bedroom",
@@ -615,14 +620,14 @@
     "where_to_start_es": "Iniciar en el techo abierto del clóset NO en Muro D Oeste: subir cable BED-CL-LV al ático y mantener el techo ABIERTO hasta terminar Escotilla 4 y paso de calefactor.",
     "cold_start_brief": {
       "already_done": {
-        "en": "Canonical walls locked: Wall A = North headboard (122-1/8 in, B1/B2 ±47 in symmetry), Wall B = East bay window (zero frames), Wall C = South (120-5/8 in), Wall D = West entry + open NW Closet temporary attic access.",
+        "en": "Canonical walls & Option B trim locked: Wall A = North headboard (122-1/8 in from niche opening, B1/B2 ±47 in symmetry), Wall B = East bay (zero frames), Wall C = South (120-5/8 in), Wall D = West entry + open NW Closet; Option B WITH 2 in chair rail (143.17 LF frames + 20.23 LF rail: 13-1/2 to 31 in lowers, 35 to 37 in rail, 41 to 99 in uppers).",
         "es": "Muros definidos: Muro A = cabecera Norte (122-1/8 pulg., simetría ±47 pulg. B1/B2), Muro B = ventana Este (sin marcos), Muro C = Sur (120-5/8 pulg.), Muro D = entrada Oeste + clóset NO abierto.",
         "ru": "Стены утверждены: Стена A = север изголовья (122-1/8\", симметрия B1/B2 ±47\"), Стена B = эркер восток, Стена C = юг (120-5/8\"), Стена D = вход запад и открытый шкаф СЗ."
       },
       "mission": {
-        "en": "Keep NW Closet ceiling open while routing BED-CL-LV and empty 3/4 in blue ENT for horizontal black outlets B1–B5 (11-1/2 in AFF); hold moulding cuts until Tisa locks Option A vs B (staged 1/2 in drywall delivery is staging only).",
-        "es": "Mantener abierto el techo del clóset NO al subir cable BED-CL-LV y manguera ENT vacía 3/4 pulg. para contactos B1–B5 (11-1/2 pulg. AFF); pausar cortes de moldura hasta decisión A vs B.",
-        "ru": "Держать потолок шкафа СЗ открытым для вывода BED-CL-LV и пустой гофры ENT 3/4\" к розеткам B1–B5 (11-1/2\" AFF); не резать молдинги до выбора Варианта A или B."
+        "en": "Keep NW Closet ceiling open while routing BED-CL-LV and empty 3/4 in blue ENT for horizontal black outlets B1–B5 (11-1/2 in AFF); hold Option B stick cuts until profile SKU & Wall A/C endpoint tape checks clear (staged 1/2 in drywall is staging only).",
+        "es": "Mantener abierto el techo del clóset NO al subir cable BED-CL-LV y manguera ENT vacía 3/4 pulg. para contactos B1–B5 (11-1/2 pulg. AFF); pausar cortes de moldura Opción B (con riel de 2 pulg.) hasta definir perfil y medir extremos A/C.",
+        "ru": "Держать потолок шкафа СЗ открытым для вывода BED-CL-LV и пустой гофры ENT 3/4\" к розеткам B1–B5 (11-1/2\" AFF); не резать молдинги Варианта B (с молдингом 2\") до выбора профиля и проверки стен A/C."
       },
       "hard_stops": {
         "en": "STOP: (1) NEVER close NW Closet ceiling until BED-CL-LV cable, permanent 24x36 Door 4 hatch, AND NEXT furnace passage all finish; (2) Pull ZERO wire inside #10 ENT before rough inspection; (3) Hold trim cuts (tape-fit on wall only, no R2 jig).",
@@ -696,8 +701,8 @@
             "id": "bd-s1-c3",
             "focus": "CLOSET",
             "en": "Keep NW Closet ceiling 100% open until Door 4 hatch and furnace passage finish (staged 1/2 in drywall delivery is staging only).",
-            "es": "Mantener 100% abierto el techo del clóset NO hasta concluir Escotilla 4 y paso de calefactor (tablaroca 7 dic solo acopio).",
-            "ru": "Оставить потолок шкафа СЗ полностью открытым до готовности люка 4 и заноса печи (ГКЛ 7 дек только складирование)."
+            "es": "Mantener 100% abierto el techo del clóset NO hasta concluir Escotilla 4 y paso de calefactor (tablaroca 1/2 pulg. solo acopio).",
+            "ru": "Оставить потолок шкафа СЗ полностью открытым до готовности люка 4 и заноса печи (ГКЛ 1/2\" только складирование)."
           }
         ],
         "guard": {
@@ -739,8 +744,8 @@
             "id": "bd-s1-c3",
             "focus": "CLOSET",
             "en": "Keep NW Closet ceiling 100% open until Door 4 hatch and furnace passage finish (staged 1/2 in drywall delivery is staging only).",
-            "es": "Mantener 100% abierto el techo del clóset NO hasta concluir Escotilla 4 y paso de calefactor (tablaroca 7 dic solo acopio).",
-            "ru": "Оставить потолок шкафа СЗ полностью открытым до готовности люка 4 и заноса печи (ГКЛ 7 дек только складирование)."
+            "es": "Mantener 100% abierto el techo del clóset NO hasta concluir Escotilla 4 y paso de calefactor (tablaroca 1/2 pulg. solo acopio).",
+            "ru": "Оставить потолок шкафа СЗ полностью открытым до готовности люка 4 и заноса печи (ГКЛ 1/2\" только складирование)."
           }
         ]
       },
@@ -846,15 +851,17 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-01 18:39 PT",
-    "status_now_sha256": "bb4b47d637b3",
-    "status_now_sha256_12": "bb4b47d637b3",
+    "status_now_watermark": "2026-12-02 17:04 PT",
+    "status_now_sha256": "2933f386117a",
+    "status_now_sha256_12": "2933f386117a",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
-      "South-wall design direction chosen; use the current Wall C naming"
+      "South-wall design direction chosen; use the current Wall C naming",
+      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, prior check):** `143.17 LF` frames + `20.23 LF` rail"
     ],
     "verified_installed": [
-      "South-wall design direction chosen; use the current Wall C naming"
+      "South-wall design direction chosen; use the current Wall C naming",
+      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, prior check):** `143.17 LF` frames + `20.23 LF` rail"
     ],
     "active_holds": [
       "**prior check Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting)."
@@ -863,7 +870,7 @@
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "bedroom/SPEC.md",
-    "spec_sha256_12": "e0c5511e6a40"
+    "spec_sha256_12": "4d39f269b0ca"
   },
   "active_holds": [
     "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on"
