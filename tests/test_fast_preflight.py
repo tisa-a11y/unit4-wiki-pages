@@ -40,37 +40,58 @@ class FastPreflightGuardTests(unittest.TestCase):
         import os as _os
         import subprocess as _sp
         node_bin = "/opt/homebrew/bin/node" if _os.path.exists("/opt/homebrew/bin/node") else "node"
-        ks4_path = str(ROOT / "plans" / "kitchen-west-ks4" / "ks4-5step-guide.js")
+        ks4_ren_path = str(ROOT / "plans" / "kitchen-west-ks4" / "ks4-renderer.js")
+        ks4_guide_path = str(ROOT / "plans" / "kitchen-west-ks4" / "ks4-5step-guide.js")
         harness = f"""
 const fs = require('fs');
 const els = {{}};
 function makeEl(id) {{
   return {{
-    id, innerHTML: '', textContent: '', hidden: false, value: '68', style: {{}}, dataset: {{}},
+    id, innerHTML: '', textContent: '', hidden: false, value: '68', checked: true, options: [], children: [], style: {{}}, dataset: {{}},
     classList: {{ add(){{}}, remove(){{}}, toggle(){{}}, contains(){{ return false; }} }},
-    setAttribute(){{}}, removeAttribute(){{}}, addEventListener(){{}}, removeEventListener(){{}},
-    querySelector(){{ return null; }}, querySelectorAll(){{ return []; }}, getBoundingClientRect(){{ return {{ width: 380, height: 310 }}; }}
+    setAttribute(){{}}, removeAttribute(){{}}, getAttribute(){{ return null; }},
+    addEventListener(){{}}, removeEventListener(){{}},
+    appendChild(){{}}, replaceChildren(){{}},
+    getContext(){{ return {{ clearRect(){{}}, beginPath(){{}}, moveTo(){{}}, lineTo(){{}}, stroke(){{}} }}; }},
+    querySelector(){{ return null; }}, querySelectorAll(){{ return []; }},
+    getBoundingClientRect(){{ return {{ width: 380, height: 310 }}; }}
   }};
 }}
-['u4hTopbar','u4gToolBar','u4gHoldStrip','u4gBody','u4gToast','dragGhost','u4-5step-app','blueprint-sheet-shell','exportPdfBtn','hoodRange','ks4HoodDragHandle','ks4Svg','ks4SvgWrap'].forEach(id => els[id] = makeEl(id));
+['u4hTopbar','u4gToolBar','u4gHoldStrip','u4gBody','u4gToast','dragGhost','u4-5step-app','blueprint-sheet-shell','exportPdfBtn','hoodRange','ks4HoodDragHandle','ks4Svg','ks4SvgWrap','ks4-svg','ks4-sketch-canvas'].forEach(id => els[id] = makeEl(id));
 let capturedInit = null;
 global.window = {{
   location: {{ search: '?standalone=1&lang=en', hash: '', pathname: '/plans/kitchen-west-ks4/index.html', href: 'http://localhost/plans/kitchen-west-ks4/index.html' }},
-  localStorage: {{ getItem(){{ return null; }}, setItem(){{}} }},
+  localStorage: {{ getItem(){{ return null; }}, setItem(){{}}, removeItem(){{}} }},
   addEventListener(){{}}, removeEventListener(){{}}, scrollTo(){{}},
+  fetch: async () => ({{ ok: false }}),
   U4PlanNav: {{ init(cfg){{ capturedInit = cfg; }}, getLang(){{ return 'en'; }}, getTheme(){{ return 'light'; }} }}
 }};
+global.fetch = global.window.fetch;
 global.document = {{
   documentElement: makeEl('html'), body: makeEl('body'),
+  createElement(tag){{ return makeEl(tag); }},
+  createElementNS(ns, tag){{ return makeEl(tag); }},
+  addEventListener(){{}}, removeEventListener(){{}},
   getElementById(id){{ if (!els[id]) els[id] = makeEl(id); return els[id]; }},
   querySelector(){{ return null; }}, querySelectorAll(){{ return []; }}
 }};
 global.navigator = {{ language: 'en-US' }};
 global.URLSearchParams = URLSearchParams;
-eval(fs.readFileSync({_json.dumps(ks4_path)}, 'utf8'));
-const beforeHtml = els['u4gBody'].innerHTML;
+eval(fs.readFileSync({_json.dumps(ks4_ren_path)}, 'utf8'));
+eval(fs.readFileSync({_json.dumps(ks4_guide_path)}, 'utf8'));
+
+// 1. Rejection cases across BOTH U4PLAN (renderer) and U4GUIDE / onRefresh (guide)
 const emptyRes = capturedInit.onRefresh({{}});
 const nullRes = capturedInit.onRefresh(null);
+const metaOnlyRes = capturedInit.onRefresh({{ ok: true, meta: {{ baseRev: 'rev-meta-only' }}, data: {{ base_rev: 'rev-meta-only' }} }});
+const emptyDimsRes = capturedInit.onRefresh({{ data: {{ dimensions: {{}} }} }});
+const unknownDimRes = capturedInit.onRefresh({{ data: {{ dimensions: {{ unknown_foo_in: {{ value: 42 }} }} }} }});
+const renEmptyDims = window.U4PLAN.applyLiveData({{ dimensions: {{}} }});
+const renUnknownDim = window.U4PLAN.applyLiveData({{ dimensions: {{ unknown_foo_in: {{ value: 42 }} }} }});
+const renInvalidDim = window.U4PLAN.applyLiveData({{ dimensions: {{ floor_buildup_t_in: {{ value: null }}, wall_width_in: {{ value: '' }} }} }});
+
+// 2. Valid update (sets floorT = 0.5, left=24, range=30, right=12, wall=68, ceil=120, hood=70)
+const beforeHtml = els['u4gBody'].innerHTML;
 const okRes = capturedInit.onRefresh({{
   ok: true,
   source: 'live-8444',
@@ -80,30 +101,52 @@ const okRes = capturedInit.onRefresh({{
       wall_width_in: {{ value: 68.0, measure_boundary: 'wall_to_wall' }},
       ceiling_height_in: {{ value: 120.0, measure_boundary: 'aff' }},
       hood_bottom_aff_in: {{ value: 70.0, measure_boundary: 'aff' }},
-      floor_buildup_t_in: {{ value: 0.5, measure_boundary: 'subfloor' }}
+      floor_buildup_t_in: {{ value: 0.5, measure_boundary: 'subfloor' }},
+      left_base_cab_in: {{ value: 24.0, measure_boundary: 'wall_to_wall' }},
+      range_opening_in: {{ value: 30.0, measure_boundary: 'clear_between_casings' }},
+      right_base_cab_in: {{ value: 12.0, measure_boundary: 'wall_to_wall' }}
     }}
   }}
 }});
 const afterHtml = els['u4gBody'].innerHTML;
+
+// 3. Subsequent null/empty floor_buildup_t_in MUST be rejected and preserve floorT=0.5 (never erase to 0!)
+const nullFloorRes = capturedInit.onRefresh({{
+  data: {{ dimensions: {{ floor_buildup_t_in: {{ value: null }} }} }}
+}});
+const afterNullState = window.U4GUIDE.getState();
+const renState = window.U4PLAN.getState();
+
 console.log(JSON.stringify({{
-  emptyRes, nullRes, okRes,
+  emptyRes, nullRes, metaOnlyRes, emptyDimsRes, unknownDimRes,
+  renEmptyDims, renUnknownDim, renInvalidDim,
+  okRes, nullFloorRes,
+  preservedFloorT: afterNullState.floorT,
+  preservedUndecided: afterNullState.floorUndecided,
+  renWallW: renState.dimensions.wall_width_in.value,
+  renFloorT: renState.dimensions.floor_buildup_t_in.value,
   changed: beforeHtml !== afterHtml,
   has68WidthSvg: afterHtml.includes('width="146.2"'),
-  has68Label: afterHtml.includes('(68")'),
+  hasLeft24Rect: afterHtml.includes('width="51.6"'),
+  hasRight12Rect: afterHtml.includes('width="25.8"'),
+  hasLeft24Label: afterHtml.includes('>24"<'),
+  hasRight12Label: afterHtml.includes('>12"<'),
+  hasNoStale18Label: !afterHtml.includes('>18"<'),
   has120Ceil: afterHtml.includes('CEILING 120" (120-1/2" subfloor)'),
   has70Hood: afterHtml.includes('>70"<')
 }}));
 """
         proc = _sp.run([node_bin, "-"], input=harness, capture_output=True, text=True, check=True)
         res = _json.loads(proc.stdout.strip().splitlines()[-1])
-        self.assertFalse(res["emptyRes"])
-        self.assertFalse(res["nullRes"])
-        self.assertTrue(res["okRes"])
-        self.assertTrue(res["changed"])
-        self.assertTrue(res["has68WidthSvg"], res)
-        self.assertTrue(res["has68Label"], res)
-        self.assertTrue(res["has120Ceil"], res)
-        self.assertTrue(res["has70Hood"], res)
+        for rej_key in ("emptyRes", "nullRes", "metaOnlyRes", "emptyDimsRes", "unknownDimRes", "renEmptyDims", "renUnknownDim", "renInvalidDim", "nullFloorRes"):
+            self.assertFalse(res[rej_key], f"{rej_key} should be False: {res}")
+        self.assertTrue(res["okRes"], res)
+        self.assertEqual(res["preservedFloorT"], 0.5, res)
+        self.assertFalse(res["preservedUndecided"], res)
+        self.assertEqual(res["renWallW"], 68.0, res)
+        self.assertEqual(res["renFloorT"], 0.5, res)
+        for pos_key in ("changed", "has68WidthSvg", "hasLeft24Rect", "hasRight12Rect", "hasLeft24Label", "hasRight12Label", "hasNoStale18Label", "has120Ceil", "has70Hood"):
+            self.assertTrue(res[pos_key], f"{pos_key} should be True: {res}")
 
 
 if __name__ == "__main__":

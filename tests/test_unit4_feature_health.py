@@ -21,7 +21,15 @@ import urllib.request
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SMB_ROOT = Path("/Volumes/tisavo/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4")
+_SMB_CANDIDATES = [
+    p for p in [
+        os.environ.get("UNIT4_SMB_ROOT", ""),
+        "/Volumes/tisavo/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4",
+        str(Path.home() / "Tisa AI" / "Agent Shared - Mini Hosted" / "1231 11th Avenue Unit 4"),
+        str(Path.home() / "Agent Shared - Mini Hosted" / "1231 11th Avenue Unit 4"),
+    ] if p
+]
+SMB_ROOT = next((Path(p) for p in _SMB_CANDIDATES if Path(p).is_dir()), Path(_SMB_CANDIDATES[0]))
 BEADS_REPO = Path.home() / "Code" / "unit4-beads"
 
 # Matches "$100", "$ 100", "$25.88" while excluding JS regex backrefs like "$1" in replace()
@@ -520,8 +528,10 @@ class LocalGovernanceHealthTests(unittest.TestCase):
         ):
             p = SMB_ROOT / rel
             self.assertTrue(p.is_file(), msg=f"Missing canonical SMB file: {p}")
-        r = subprocess.run(["bd", "list", "--limit", "1"], cwd=BEADS_REPO, capture_output=True, text=True, timeout=15)
-        self.assertEqual(r.returncode, 0, msg=f"Beads CLI health check failed:\n{r.stdout}\n{r.stderr}")
+        if BEADS_REPO.is_dir():
+            bd_bin = "/opt/homebrew/bin/bd" if Path("/opt/homebrew/bin/bd").is_file() else "bd"
+            r = subprocess.run([bd_bin, "list", "--limit", "1"], cwd=BEADS_REPO, capture_output=True, text=True, timeout=15)
+            self.assertEqual(r.returncode, 0, msg=f"Beads CLI health check failed:\n{r.stdout}\n{r.stderr}")
 
     def test_no_legacy_todoist_hold_in_agents(self):
         ag_dir = SMB_ROOT / ".agents" / "agents"

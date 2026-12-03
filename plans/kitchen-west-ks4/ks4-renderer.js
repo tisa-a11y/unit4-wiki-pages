@@ -4422,13 +4422,87 @@
       applyPatchToLocalState(patch);
     },
     applyLiveData(payload) {
-      const d = payload && payload.data && typeof payload.data === 'object' && !payload.dimensions ? payload.data : payload;
-      if (!d || typeof d !== 'object' || (!d.dimensions && !d.options && !d.takeoff_settings && !d.existing_original_trim)) {
-        return false;
+      const d = payload && payload.data && typeof payload.data === 'object' && !payload.dimensions && !payload.measured_dimensions ? payload.data : payload;
+      if (!d || typeof d !== 'object') return false;
+      const DIM_BOUNDS = {
+        wall_width_in: [36, 120],
+        ceiling_height_in: [84, 168],
+        floor_buildup_t_in: [0, 4],
+        counter_height_in: [24, 48],
+        hood_bottom_aff_in: [60, 80],
+        left_base_cab_in: [6, 48],
+        range_opening_in: [20, 60],
+        right_base_cab_in: [6, 48],
+        lower_blocking_min_aff_in: [48, 120],
+        lower_blocking_max_aff_in: [48, 120],
+        upper_blocking_min_aff_in: [72, 168],
+        left_chase_width_in: [1, 48]
+      };
+      function validFinite(rawVal, bounds) {
+        if (rawVal === null || rawVal === undefined || typeof rawVal === 'boolean' || typeof rawVal === 'object') return null;
+        if (typeof rawVal === 'string' && rawVal.trim() === '') return null;
+        const num = Number(rawVal);
+        if (!Number.isFinite(num)) return null;
+        if (bounds && (num < bounds[0] || num > bounds[1])) return null;
+        return num;
       }
-      applyPatchToLocalState(d);
-      syncFormFromState();
-      renderAll();
+      const cleanPatch = {};
+      let appliedCount = 0;
+      const srcDims = d.dimensions || d.measured_dimensions;
+      if (srcDims && typeof srcDims === 'object') {
+        Object.keys(srcDims).forEach((k) => {
+          if (!Object.prototype.hasOwnProperty.call(DIM_BOUNDS, k) || !state.dimensions[k]) return;
+          const upd = srcDims[k];
+          const rawV = (upd && typeof upd === 'object') ? upd.value : upd;
+          const v = validFinite(rawV, DIM_BOUNDS[k]);
+          if (v === null) return;
+          if (!cleanPatch.dimensions) cleanPatch.dimensions = {};
+          cleanPatch.dimensions[k] = {
+            value: v,
+            measure_boundary: (upd && typeof upd === 'object' && upd.measure_boundary) ? upd.measure_boundary : state.dimensions[k].measure_boundary,
+            verified: (upd && typeof upd === 'object' && upd.verified) ? upd.verified : state.dimensions[k].verified,
+            date: (upd && typeof upd === 'object' && upd.date) ? upd.date : state.dimensions[k].date
+          };
+          appliedCount++;
+        });
+      }
+      if (d.options && typeof d.options === 'object') {
+        const co = {};
+        if (d.options.rear_trim === 'island_trim_1in' || d.options.rear_trim === 'backguard_high') { co.rear_trim = d.options.rear_trim; appliedCount++; }
+        if (['open_tbd', 'z1c_extension', 'custom_stainless', 'soffit_box', 'curved_arch'].includes(d.options.ceiling_gap_solution)) { co.ceiling_gap_solution = d.options.ceiling_gap_solution; appliedCount++; }
+        if (d.options.floor_condition === 'bare_subfloor' || d.options.floor_condition === 'finished_installed') { co.floor_condition = d.options.floor_condition; appliedCount++; }
+        if (d.options.stud_layout === 'one_bay' || d.options.stud_layout === 'center_stud') { co.stud_layout = d.options.stud_layout; appliedCount++; }
+        if (Object.keys(co).length > 0) cleanPatch.options = co;
+      }
+      if (d.takeoff_settings && typeof d.takeoff_settings === 'object') {
+        const ts = {};
+        const wp = validFinite(d.takeoff_settings.waste_pct, [0, 50]);
+        if (wp !== null) { ts.waste_pct = wp; appliedCount++; }
+        const bs = validFinite(d.takeoff_settings.tile_box_sqft, [0.1, 200]);
+        if (bs !== null) { ts.tile_box_sqft = bs; appliedCount++; }
+        if (typeof d.takeoff_settings.deduct_chimney === 'boolean') { ts.deduct_chimney = d.takeoff_settings.deduct_chimney; appliedCount++; }
+        if (ZERO_METAL_ALLOWED.includes(d.takeoff_settings.south_edge_trim)) { ts.south_edge_trim = d.takeoff_settings.south_edge_trim; appliedCount++; }
+        if (Object.keys(ts).length > 0) cleanPatch.takeoff_settings = ts;
+      }
+      if (d.existing_original_trim && typeof d.existing_original_trim === 'object' && state.existing_original_trim) {
+        const et = {};
+        Object.keys(d.existing_original_trim).forEach((k) => {
+          if (!state.existing_original_trim[k] || typeof state.existing_original_trim[k] !== 'object') return;
+          const upd = d.existing_original_trim[k];
+          const v = validFinite(upd && typeof upd === 'object' ? upd.value : upd, [0.0625, 24]);
+          if (v === null) return;
+          et[k] = { value: v, verified: (upd && typeof upd === 'object' && upd.verified) ? upd.verified : state.existing_original_trim[k].verified };
+          appliedCount++;
+        });
+        if (Object.keys(et).length > 0) cleanPatch.existing_original_trim = et;
+      }
+      if (appliedCount === 0) return false;
+      applyPatchToLocalState(cleanPatch);
+      if (cleanPatch.options && cleanPatch.options.stud_layout) {
+        state.options.stud_layout = cleanPatch.options.stud_layout;
+        syncFormFromState();
+        renderAll();
+      }
       return true;
     },
     render() {

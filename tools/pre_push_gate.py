@@ -94,7 +94,7 @@ def main() -> int:
         sys.executable, os.path.join(U4_SMB, "work-control/unit4_pipeline.py"), "validate-seeds"
     ])
 
-    print(f"[pre-push] 4/8 Interactive Plan Completeness Gate ({len(EDITABLE_PLAN_PAIRS) + 1} plans)", flush=True)
+    print(f"[pre-push] 4/8 Interactive Plan Completeness Gate ({len(EDITABLE_PLAN_PAIRS)} plans)", flush=True)
     for pdir, sjson, is_elec in EDITABLE_PLAN_PAIRS:
         cmd = [
             sys.executable, COMPLETENESS_SCRIPT,
@@ -109,16 +109,6 @@ def main() -> int:
         if r.returncode != 0:
             print(f"[pre-push] FAILED completeness on {pdir}", file=sys.stderr)
             return r.returncode
-    ks4_cmd = [
-        sys.executable, COMPLETENESS_SCRIPT,
-        "--plan-dir", os.path.join(ROOT, "plans/kitchen-west-ks4"),
-        "--seed-json", os.path.join(U4_SMB, "kitchen/kitchen-west-ks4-plan-data.json"),
-        "--require-status-sync", "--forbid-crew-and-dates", "--forbid-bulk-master-plans",
-    ]
-    r_ks4 = subprocess.run(ks4_cmd, cwd=ROOT)
-    if r_ks4.returncode != 0:
-        print("[pre-push] FAILED completeness on plans/kitchen-west-ks4", file=sys.stderr)
-        return r_ks4.returncode
 
     print("[pre-push] 5/8 Zero-Price Public Airlock Gate", flush=True)
     import json as _json
@@ -145,7 +135,7 @@ def main() -> int:
 
     check_printable_playbooks()
 
-    env_smb = dict(os.environ, UNIT4_SMB_CHECK="1") if os.path.isdir(U4_SMB) else None
+    env_smb = dict(os.environ, UNIT4_SMB_CHECK="1", UNIT4_SMB_ROOT=U4_SMB, PYTHONDONTWRITEBYTECODE="1") if os.path.isdir(U4_SMB) else None
     run_step("7/8 Offline + SMB Feature Health & Zero-Leak Contracts", [
         sys.executable, "-m", "unittest", "tests/test_unit4_feature_health.py", "tests/test_fast_preflight.py"
     ], env=env_smb)

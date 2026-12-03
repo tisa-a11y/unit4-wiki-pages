@@ -1610,7 +1610,7 @@
           <div class="sheet-head">
             <div>
               <div class="sheet-title">${L("Range Wall Elevation — Full West Wall", "Alzado Muro Oeste — Estufa y Campana", "Развёртка западной стены — Плита и вытяжка")}</div>
-              <div class="sheet-sub">${L("← South (0\") | North → · Strict 1:1 Scale (18\" | 30\" | 18\") · Compact Blocking", "← Sur (0\") | Norte → · Escala 1:1 (18\" | 30\" | 18\") · Respaldos compactos", "← Юг (0\") | Север → · Масштаб 1:1 (18\" | 30\" | 18\") · Компактные закладные")}</div>
+              <div class="sheet-sub">${L(`← South (0") | North → · Strict 1:1 Scale (${fmtFrac(leftIn)}" | ${fmtFrac(rngIn)}" | ${fmtFrac(rightIn)}") · Compact Blocking`, `← Sur (0") | Norte → · Escala 1:1 (${fmtFrac(leftIn)}" | ${fmtFrac(rngIn)}" | ${fmtFrac(rightIn)}") · Respaldos compactos`, `← Юг (0") | Север → · Масштаб 1:1 (${fmtFrac(leftIn)}" | ${fmtFrac(rngIn)}" | ${fmtFrac(rightIn)}") · Компактные закладные`)}</div>
             </div>
             <span class="compass">${L("N ↑ · 1:1", "N ↑ · 1:1", "С ↑ · 1:1")}</span>
           </div>
@@ -1683,18 +1683,18 @@
 
               <rect x="${wallX0}" y="${counterY}" width="${cabW}" height="${cabH}" fill="#E6EEE8" stroke="#2D4A3E" stroke-width="1.3"/>
               <line x1="${wallX0}" y1="${(counterY + 14).toFixed(1)}" x2="${(wallX0 + cabW).toFixed(1)}" y2="${(counterY + 14).toFixed(1)}" stroke="#2D4A3E" stroke-width="0.9"/>
-              <text x="${(wallX0 + cabW / 2).toFixed(1)}" y="${(counterY + 42).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="#2D4A3E">18"</text>
+              <text x="${(wallX0 + cabW / 2).toFixed(1)}" y="${(counterY + 42).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="#2D4A3E">${fmtFrac(leftIn)}"</text>
               <text x="${(wallX0 + cabW / 2).toFixed(1)}" y="${(counterY + 53).toFixed(1)}" text-anchor="middle" font-size="6.5" fill="#485563">${L("BASE (S)", "BASE (S)", "ТУМБА (Ю)")}</text>
 
               <rect x="${rangeX}" y="${counterY}" width="${rangeW}" height="${cabH}" rx="1.5" fill="#EEF1F5" stroke="#131A22" stroke-width="1.6"/>
               <line x1="${rangeX}" y1="${(counterY + 12).toFixed(1)}" x2="${(rangeX + rangeW).toFixed(1)}" y2="${(counterY + 12).toFixed(1)}" stroke="#131A22" stroke-width="1"/>
-              <text x="190" y="${(counterY + 40).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="#131A22">VIKING 30"</text>
-              <text x="190" y="${(counterY + 51).toFixed(1)}" text-anchor="middle" font-size="6.8" fill="#485563">${L('36" counter', 'cubierta 36"', 'столешница 36"')}</text>
+              <text x="${(rangeX + rangeW / 2).toFixed(1)}" y="${(counterY + 40).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="#131A22">VIKING ${fmtFrac(rngIn)}"</text>
+              <text x="${(rangeX + rangeW / 2).toFixed(1)}" y="${(counterY + 51).toFixed(1)}" text-anchor="middle" font-size="6.8" fill="#485563">${L('36" counter', 'cubierta 36"', 'столешница 36"')}</text>
 
               <rect x="${rightCabX}" y="${counterY}" width="${rightCabW}" height="${cabH}" fill="#E6EEE8" stroke="#2D4A3E" stroke-width="1.3"/>
-              <line x1="${rightCabX}" y1="${(counterY + 14).toFixed(1)}" x2="${(rightCabX + cabW).toFixed(1)}" y2="${(counterY + 14).toFixed(1)}" stroke="#2D4A3E" stroke-width="0.9"/>
-              <text x="${(rightCabX + cabW / 2).toFixed(1)}" y="${(counterY + 42).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="#2D4A3E">18"</text>
-              <text x="${(rightCabX + cabW / 2).toFixed(1)}" y="${(counterY + 53).toFixed(1)}" text-anchor="middle" font-size="6.5" fill="#485563">${L("BASE (N)", "BASE (N)", "ТУМБА (С)")}</text>
+              <line x1="${rightCabX}" y1="${(counterY + 14).toFixed(1)}" x2="${(rightCabX + rightCabW).toFixed(1)}" y2="${(counterY + 14).toFixed(1)}" stroke="#2D4A3E" stroke-width="0.9"/>
+              <text x="${(rightCabX + rightCabW / 2).toFixed(1)}" y="${(counterY + 42).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="700" fill="#2D4A3E">${fmtFrac(rightIn)}"</text>
+              <text x="${(rightCabX + rightCabW / 2).toFixed(1)}" y="${(counterY + 53).toFixed(1)}" text-anchor="middle" font-size="6.5" fill="#485563">${L("BASE (N)", "BASE (N)", "ТУМБА (С)")}</text>
 
               ${svgMarksHtml("ks4-live")}
             </svg>
@@ -3284,11 +3284,19 @@
       }, 20);
     });
 
+    function toFiniteNum(rawVal) {
+      if (rawVal === null || rawVal === undefined || typeof rawVal === "boolean" || typeof rawVal === "object") return null;
+      if (typeof rawVal === "string" && rawVal.trim() === "") return null;
+      const n = Number(rawVal);
+      return Number.isFinite(n) ? n : null;
+    }
+
     function readDimVal(dims, key) {
       if (!dims || typeof dims !== "object" || !(key in dims)) return null;
       const raw = dims[key];
-      const v = (raw && typeof raw === "object") ? Number(raw.value) : Number(raw);
-      return Number.isFinite(v) ? v : null;
+      if (raw === null || raw === undefined) return null;
+      if (typeof raw === "object") return toFiniteNum(raw.value);
+      return toFiniteNum(raw);
     }
 
     function applyLiveKs4Data(payload, meta, truth) {
@@ -3302,19 +3310,25 @@
 
       if (dims && typeof dims === "object") {
         const ww = readDimVal(dims, "wall_width_in");
-        if (ww != null && ww >= 36 && ww <= 120) { state.wallWidthIn = ww; applied = true; }
+        if (ww !== null && ww >= 36 && ww <= 120) { state.wallWidthIn = ww; applied = true; }
         const ch = readDimVal(dims, "ceiling_height_in");
-        if (ch != null && ch >= 84 && ch <= 168) { state.ceilingHeightIn = ch; applied = true; }
+        if (ch !== null && ch >= 84 && ch <= 168) { state.ceilingHeightIn = ch; applied = true; }
         const hb = readDimVal(dims, "hood_bottom_aff_in");
-        if (hb != null && hb >= 60 && hb <= 80) { state.hoodAff = Math.round(hb * 16) / 16; applied = true; }
+        if (hb !== null && hb >= 60 && hb <= 80) { state.hoodAff = Math.round(hb * 16) / 16; applied = true; }
         const ft = readDimVal(dims, "floor_buildup_t_in");
-        if (ft != null && ft >= 0 && ft <= 4) { state.floorT = ft; state.floorUndecided = false; applied = true; }
+        if (ft !== null && ft >= 0 && ft <= 4) {
+          state.floorT = ft;
+          const ftRaw = dims.floor_buildup_t_in;
+          const isUnmeasured = Boolean(ftRaw && typeof ftRaw === "object" && (ftRaw.verified === "MEASURE_ON_SITE" || ftRaw.verified === "TO_MEASURE" || ftRaw.verified === "UNVERIFIED"));
+          if (!isUnmeasured) state.floorUndecided = false;
+          applied = true;
+        }
         const lb = readDimVal(dims, "left_base_cab_in");
-        if (lb != null && lb > 0 && lb <= 48) { state.leftCabIn = lb; applied = true; }
+        if (lb !== null && lb >= 6 && lb <= 48) { state.leftCabIn = lb; applied = true; }
         const ro = readDimVal(dims, "range_opening_in");
-        if (ro != null && ro >= 20 && ro <= 60) { state.rangeOpenIn = ro; applied = true; }
+        if (ro !== null && ro >= 20 && ro <= 60) { state.rangeOpenIn = ro; applied = true; }
         const rb = readDimVal(dims, "right_base_cab_in");
-        if (rb != null && rb > 0 && rb <= 48) { state.rightCabIn = rb; applied = true; }
+        if (rb !== null && rb >= 6 && rb <= 48) { state.rightCabIn = rb; applied = true; }
       }
       if (opts && typeof opts === "object") {
         if (opts.floor_condition === "finished_installed") { state.floorInstalled = true; applied = true; }
@@ -3322,14 +3336,13 @@
         if (opts.stud_layout === "center_stud" || opts.stud_layout === "2bay") { state.studLayout = "2bay"; applied = true; }
         else if (opts.stud_layout === "one_bay" || opts.stud_layout === "1bay") { state.studLayout = "1bay"; applied = true; }
       }
-      if (data.base_rev || (meta && meta.baseRev)) {
-        state.liveRev = String((meta && meta.baseRev) || data.base_rev);
-        applied = true;
-      }
       if (window.U4PLAN && typeof window.U4PLAN.applyLiveData === "function") {
-        if (window.U4PLAN.applyLiveData(data, meta, truth)) applied = true;
+        if (window.U4PLAN.applyLiveData(data, meta, truth) === true) applied = true;
       }
       if (!applied) return false;
+      if (data.base_rev || (meta && meta.baseRev)) {
+        state.liveRev = String((meta && meta.baseRev) || data.base_rev);
+      }
       renderAll();
       return true;
     }
