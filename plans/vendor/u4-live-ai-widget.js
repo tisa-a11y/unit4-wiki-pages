@@ -546,6 +546,33 @@
     zeroGain.connect(ctx.destination);
   }
 
+  // W3 (P5, 2026-12-04): this standalone plan page acts only on the tools below.
+  // The shared backend setup declares the full wiki-shell set; declare and accept
+  // only what this page really does, and answer anything else as unsupported.
+  var STANDALONE_SUPPORTED_TOOLS = [
+    "show_plan_view", "update_plan_state", "capture_screen_snapshot", "capture_snapshot",
+    "query_wiki_and_backend_knowledge", "search_project_knowledge", "query_todoist_cards",
+    "get_pm_standup_brief", "show_room_renders", "set_language", "navigate_room",
+    "read_active_document", "fill_draft_note", "submit_voice_memo",
+    "propose_wiki_or_plan_edit", "log_field_note", "log_session_minutes"
+  ];
+  var WIKI_SHELL_ONLY_TOOLS = ["open_document", "focus_section", "go_to_document_page", "load_pm_skill", "apply_pm_action"];
+
+  function isStandaloneSupportedTool(name) {
+    return STANDALONE_SUPPORTED_TOOLS.indexOf(String(name || "")) >= 0;
+  }
+
+  function filterSetupToolsForStandalone(setupPayload) {
+    if (!setupPayload || !Array.isArray(setupPayload.tools)) return setupPayload;
+    setupPayload.tools = setupPayload.tools.map(function (t) {
+      if (!t || !Array.isArray(t.functionDeclarations)) return t;
+      return Object.assign({}, t, {
+        functionDeclarations: t.functionDeclarations.filter(function (fd) { return fd && isStandaloneSupportedTool(fd.name); })
+      });
+    }).filter(function (t) { return !(t && Array.isArray(t.functionDeclarations) && !t.functionDeclarations.length); });
+    return setupPayload;
+  }
+
   async function executeToolCall(fc, ws) {
     var name = String(fc.name || "");
     var args = (fc.args && typeof fc.args === "object") ? fc.args : {};
@@ -651,7 +678,7 @@
         var dr = String(args.room || "home");
         setTimeout(function () { window.location.href = "../../index.html?lang=" + encodeURIComponent(state.lang) + "#" + encodeURIComponent(dr); }, 250);
         respObj = { ok: true, navigatingToRoom: dr };
-      } else if (name === "read_active_document" || name === "focus_section" || name === "open_document" || name === "go_to_document_page") {
+      } else if (name === "read_active_document") {
         var mEl = document.querySelector("main") || document.body;
         respObj = { ok: true, context: buildSingleLangContext(), screenText: String((mEl && mEl.innerText) || "").replace(/\s+/g, " ").slice(0, 2000) };
       } else if (name === "fill_draft_note") {
@@ -693,7 +720,17 @@
           respObj = { ok: iRes.ok, status: iRes.status, destination: "to-triage" };
         }
       } else {
-        respObj = { ok: true, context: buildSingleLangContext() };
+        var shellOnly = WIKI_SHELL_ONLY_TOOLS.indexOf(name) >= 0;
+        respObj = {
+          ok: false,
+          code: "UNSUPPORTED_ON_STANDALONE_PLAN",
+          action: name,
+          performed: false,
+          message: shellOnly
+            ? "This standalone plan page cannot do that. Say so, and offer navigate_room to return to the wiki, where documents and PM actions are available."
+            : "This action is not available on this page. Say so; do not report it as done.",
+          supportedActions: STANDALONE_SUPPORTED_TOOLS.slice()
+        };
       }
     } catch (err) {
       respObj = { ok: false, error: String(err && err.message ? err.message : err) };
@@ -764,7 +801,7 @@
       var setupDone = false;
 
       ws.onopen = function () {
-        var setupPayload = tokData.setup ? Object.assign({}, tokData.setup) : { model: tokData.model || "models/gemini-3.8-live" };
+        var setupPayload = filterSetupToolsForStandalone(tokData.setup ? Object.assign({}, tokData.setup) : { model: tokData.model || "models/gemini-3.8-live" });
         setupPayload.generationConfig = Object.assign({}, setupPayload.generationConfig || {});
         if (!setupPayload.generationConfig.speechConfig) {
           setupPayload.generationConfig.speechConfig = { languageCode: speechLocale };

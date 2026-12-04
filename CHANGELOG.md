@@ -5,6 +5,13 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## [2026-12-04 — P5 W2/W3: embedded Ask keeps the question; standalone helper reports only what it can do (`jg-gcl.61` P5)]
+- **W2 embedded cold-start Ask (`src/template.html`, `index.html` rebuilt):** a question forwarded from an embedded plan without a trusted tap no longer calls `startGeminiLiveSession(null)` (which returned silently). The question stays in the ask box with an EN/ES hint: tap ↑ for a written wiki answer (existing text-first route) or Start voice. Start voice sends it only if the box still holds that exact text; a connecting session queues it; a trusted tap starts as before. No synthetic-gesture exception. Pin "Ask" status now says "Opened in AI Helper", not "Sent".
+- **W3 standalone plan helper (`plans/vendor/u4-live-ai-widget.js`):** declares to Gemini only the 13 tools this page handles (filters the shared setup); `open_document`/`focus_section`/`go_to_document_page`/`load_pm_skill`/`apply_pm_action` and unknown names return `ok:false`, `UNSUPPORTED_ON_STANDALONE_PLAN`, `performed:false` instead of `ok:true` with context. Parent-shell handlers unchanged.
+- **Why:** companion wiki feature assessment R1 (W2, W3) via root P5 amendment. **Evidence:** build `--check` up to date; bounded node check of the changed functions 16/16. Live voice/question events not yet performed (pending rows under root).
+
+---
+
 ## [2026-12-02 — Pre-Push Zero-SHA Delete-Ref Fast Path & Contract Rule 11 Zero-Skip Parity (`unit4-bjp`)]
 - **`pre_push_gate.py` Remote Branch Deletion Fast Path & Rule 11 Contract Sync (`unit4-bjp`):** Added `is_pure_delete_push()` (`tests/test_fast_preflight.py`) so `git push origin --delete <branch>` (`local_sha == "0"*40` across all ref lines) skips the 90s 9-gate browser/PDF suite while normal pushes, mixed push+delete payloads, malformed lines, and manual TTY invocations run all 9 fail-closed gates. Synced §3 Rule 11 (`Fail-Fast Post-Deploy Live & Completion Verification — Zero Skip Masking` with `--require-zero-skips`) into `docs/PRODUCT-FEATURES-AND-CONTRACTS.md` matching SMB `work-control/UNIT4-PRODUCT-FEATURES-AND-CONTRACTS.md` 1:1.
 
