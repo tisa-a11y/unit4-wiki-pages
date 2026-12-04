@@ -22,6 +22,7 @@ from __future__ import annotations
 import asyncio
 import html
 import json
+import math
 import os
 import re
 from pathlib import Path
@@ -64,6 +65,59 @@ PLAN_SPECS: List[Dict[str, Any]] = [
         "title_es": "Unidad 4 Cocina — Plano Muro Oeste de Estufa y Campana (proporción real)",
         "kicker_en": "1231 11th Ave Unit 4 · Kitchen West Wall Reference Plan (Viking 30\" Range + Zephyr ZSA-E30AS Hood)",
         "kicker_es": "1231 11th Ave Unidad 4 · Plano Imprimible Muro Oeste Cocina (Estufa Viking 30\" + Campana Zephyr)",
+        "fact_bindings": {
+            "file": "kitchen-west-ks4-plan-data.json",
+            "derive": "ks4",
+            "facts": [
+                {"id": "wall_w", "path": "dimensions.wall_width_in.value"},
+                {"id": "ceil_h", "path": "dimensions.ceiling_height_in.value"},
+                {"id": "counter_h", "path": "dimensions.counter_height_in.value"},
+                {"id": "floor_t", "path": "dimensions.floor_buildup_t_in.value"},
+                {"id": "hood_aff", "path": "dimensions.hood_bottom_aff_in.value"},
+                {"id": "left_cab", "path": "dimensions.left_base_cab_in.value"},
+                {"id": "range_open", "path": "dimensions.range_opening_in.value"},
+                {"id": "right_cab", "path": "dimensions.right_base_cab_in.value"},
+                {"id": "low_min", "path": "dimensions.lower_blocking_min_aff_in.value"},
+                {"id": "low_max", "path": "dimensions.lower_blocking_max_aff_in.value"},
+                {"id": "up_min", "path": "dimensions.upper_blocking_min_aff_in.value"},
+                {"id": "left_chase", "path": "dimensions.left_chase_width_in.value"},
+                {"id": "clr_min", "path": "appliances.range.clearance_min_in"},
+                {"id": "clr_max", "path": "appliances.range.clearance_max_in"},
+                {"id": "box_min", "path": "appliances.hood.electrical_box.aff_min_in"},
+                {"id": "box_max", "path": "appliances.hood.electrical_box.aff_max_in"},
+                {"id": "chim_w", "path": "appliances.hood.chimney_width_in"},
+                {"id": "chim_d", "path": "appliances.hood.chimney_depth_in"},
+                {"id": "duct_d", "path": "appliances.hood.duct_diameter_in"},
+                {"id": "line_b", "path": "appliances.hood.line_b_offset_above_a_in"},
+            ],
+            # names, not measurements: they decide whether the model-specific sheets are reconciled
+            "text_facts": [
+                {"id": "hood_model", "path": "appliances.hood.model"},
+                {"id": "range_model", "path": "appliances.range.model"},
+            ],
+            "computed_facts": {"tile_h": ["ceil_h", "counter_h"]},
+            "derived": ["run_fit", "hood_clearance", "lower_band", "upper_band", "box_band", "hood_model", "range_model", "tile_area"],
+            # the bracket/chimney/duct/box sheets and the Viking gas limits were drawn for these
+            "model_basis": {"hood_model": "Zephyr Savona ZSA-E30AS", "chim_w": 8.625, "chim_d": 7.5, "duct_d": 6, "line_b": 9.5625,
+                            "range_model": "Viking VGCC5304BSS"},
+            "holds_path": "active_holds",
+            "geometry": [
+                {"what": "elevation: wall width / ceiling height", "num": ["ks4-wall", "width"], "den": ["ks4-wall", "height"], "facts": ["wall_w", "ceil_h"]},
+                {"what": "elevation: left base / wall width", "num": ["ks4-base-left", "width"], "den": ["ks4-wall", "width"], "facts": ["left_cab", "wall_w"]},
+                {"what": "elevation: range opening / wall width", "num": ["ks4-range", "width"], "den": ["ks4-wall", "width"], "facts": ["range_open", "wall_w"]},
+                {"what": "elevation: right base / wall width", "num": ["ks4-base-right", "width"], "den": ["ks4-wall", "width"], "facts": ["right_cab", "wall_w"]},
+                {"what": "elevation: counter / ceiling height", "num": ["ks4-base-left", "height"], "den": ["ks4-wall", "height"], "facts": ["counter_h", "ceil_h"]},
+                {"what": "elevation: hood bottom / ceiling height", "num": ["ks4-hood-aff", "height"], "den": ["ks4-wall", "height"], "facts": ["hood_aff", "ceil_h"]},
+                {"what": "chimney cutaway: width / depth", "num": ["ks4-casing", "width"], "den": ["ks4-casing", "height"], "facts": ["chim_w", "chim_d"]},
+                {"what": "tile wall: width / tiled height", "num": ["ks4-tile-wall", "width"], "den": ["ks4-tile-wall", "height"], "facts": ["wall_w", "tile_h"]},
+            ],
+            # a changed value must not leave its built-in literal printed anywhere on the sheets
+            "baseline_literals": [
+                {"fact": "wall_w", "baseline": 66.25, "text": '66-1/4"'},
+                {"fact": "ceil_h", "baseline": 121.5, "text": '121-1/2"'},
+                {"fact": "hood_aff", "baseline": 66.9375, "text": '66-15/16"'},
+            ],
+        },
     },
     {
         "plan_id": "kitchen-floor-plan",
@@ -164,7 +218,7 @@ PLAN_SPECS: List[Dict[str, Any]] = [
 OBSERVE_FACTS_JS = r"""
 () => {
   // What the printed view actually shows for each bound fact (text slots, hold slots, drawing attributes).
-  const scope = [document.getElementById('u4hHoldStrip'), document.getElementById('u4hBody')].filter(Boolean);
+  const scope = [document.getElementById('u4hHoldStrip'), document.getElementById('u4hBody'), document.getElementById('u4gHoldStrip'), document.getElementById('u4gBody')].filter(Boolean);
   const all = sel => scope.flatMap(r => [...r.querySelectorAll(sel)]);
   const txt = el => (el.textContent || '').replace(/\s+/g, ' ').trim();
   const geom = {};
@@ -1014,7 +1068,14 @@ def input_acceptance_problems(served: List[Dict[str, Any]], accepted: List[Dict[
 INCH_RE = re.compile(r'([+\-−]?)(\d+(?:\.\d+)?)(?:-(\d+)/(\d+))?\s*"')
 
 
+FRACTION_RE = re.compile(r'^\s*([-−]?)(\d+)/(\d+)\s*"')
+
+
 def parse_inches(text: str) -> float | None:
+    f = FRACTION_RE.match(text or "")   # a bare fraction such as 3/4"
+    if f:
+        v = int(f.group(2)) / int(f.group(3))
+        return -v if f.group(1) else v
     m = INCH_RE.search(text or "")
     if not m:
         return None
@@ -1047,6 +1108,40 @@ def attic_derived_states(e: Dict[str, Any], basis: Dict[str, float]) -> Dict[str
     ml = None if None in (hl, fd) else hl - fd
     fur = "fail" if (mw is not None and mw <= 0) or (ml is not None and ml <= 0) else ("unresolved" if None in (mw, ml) else "pass")
     return {"kit_state": kit, "bay_decision": bay, "furnace_pass": fur}
+
+
+def ks4_derived_states(e: Dict[str, Any], basis: Dict[str, Any]) -> Dict[str, str]:
+    """The K-S4 guide's printed conclusions, recomputed from the input with the same relationships: run vs wall
+    (scribe >= 0 fits); hood bottom minus counter inside the range maker's clearance; the lower 2x10 centred on
+    Line B (bottom >= 70", 9-1/4" tall) inside the lower band; the 2x6 under the ceiling above the upper band
+    start; the 1-gang box (3" above the canopy, 3" tall) inside the box band; models reconciled with the drawings."""
+    def near(a: Any, b: Any) -> bool:
+        return a is not None and b is not None and abs(float(a) - float(b)) < 1 / 32
+    g = e.get
+    run = [g("left_cab"), g("range_open"), g("right_cab")]
+    run_fit = "unresolved" if g("wall_w") is None or None in run else ("fits" if g("wall_w") - sum(run) >= -1e-9 else "over")
+    hood = g("hood_aff")
+    if None in (hood, g("counter_h"), g("clr_min"), g("clr_max")):
+        clear = "unresolved"
+    else:
+        c = round(hood - g("counter_h"), 4)
+        clear = "low" if c < g("clr_min") else ("high" if c > g("clr_max") else "pass")
+    if None in (hood, g("line_b"), g("low_min"), g("low_max")):
+        low = "unresolved"
+    else:
+        bot = max(70.0, math.floor((hood + g("line_b") - 4.5) * 4 + 0.5) / 4)
+        low = "within" if bot >= g("low_min") and bot + 9.25 <= g("low_max") else "outside"
+    up = "unresolved" if None in (g("ceil_h"), g("up_min")) else ("within" if g("ceil_h") - 5.5 >= g("up_min") else "outside")
+    if None in (hood, g("box_min"), g("box_max")):
+        box = "unresolved"
+    else:
+        lo = max(g("box_min"), math.ceil(hood + 10.75 + 3))
+        box = "within" if lo + 3 <= g("box_max") else "outside"
+    hood_model = "reconciled" if g("hood_model") == basis.get("hood_model") and all(near(g(k), basis.get(k)) for k in ("chim_w", "chim_d", "duct_d", "line_b")) else "not-reconciled"
+    range_model = "reconciled" if g("range_model") == basis.get("range_model") else "not-reconciled"
+    area = "unresolved" if None in (g("wall_w"), g("ceil_h"), g("counter_h")) else "known"
+    return {"run_fit": run_fit, "hood_clearance": clear, "lower_band": low, "upper_band": up, "box_band": box,
+            "hood_model": hood_model, "range_model": range_model, "tile_area": area}
 
 
 def json_path(data: Any, path: str) -> tuple:
@@ -1082,6 +1177,13 @@ def fact_binding_problems(spec: Dict[str, Any], served: List[Dict[str, Any]], pa
             problems.append(f"input {f['path']} missing or not a number")
             continue
         expected[f["id"]] = v
+    for f in fb.get("text_facts", []):
+        ok, v = json_path(data, f["path"])
+        if not ok or not (v is None or isinstance(v, str)):
+            problems.append(f"input {f['path']} missing or not a name")
+            continue
+        expected[f["id"]] = v.strip() if isinstance(v, str) else None
+    text_ids = {f["id"] for f in fb.get("text_facts", [])}
     for cid, (a, b) in (fb.get("computed_facts") or {}).items():
         if a in expected and b in expected:
             expected[cid] = None if expected[a] is None or expected[b] is None else float(expected[a]) - float(expected[b])
@@ -1094,6 +1196,8 @@ def fact_binding_problems(spec: Dict[str, Any], served: List[Dict[str, Any]], pa
     if stale:
         problems.append(f"printed view says it was not refreshed: {stale[0]}")
     for fid, v in expected.items():
+        if fid in text_ids or fid in (fb.get("computed_facts") or {}):
+            continue
         slots = [s for s in obs_slots if s["fact"] == fid]
         bad = []
         for s in slots:
@@ -1118,6 +1222,7 @@ def fact_binding_problems(spec: Dict[str, Any], served: List[Dict[str, Any]], pa
         problems.append(f"input {fb['holds_path']} missing or not a list (a missing hold list is not 'no holds')")
         raw_holds = []
     holds = [h for h in raw_holds if isinstance(h, dict) and "HOLD" in str(h.get("status", ""))]
+    holds += [{"id": f"hold-{i + 1}", "en": h, "es": h} for i, h in enumerate(raw_holds) if isinstance(h, str)]
     for h in holds:
         want = str(h.get("es") if lang == "es" else h.get("en") or "").strip()
         seen = [o for o in obs_holds if o["id"] == str(h.get("id"))]
@@ -1125,7 +1230,8 @@ def fact_binding_problems(spec: Dict[str, Any], served: List[Dict[str, Any]], pa
         if not seen or not any(want and want in o["text"] for o in seen):
             problems.append(f"active hold {h.get('id')} is not printed with its {lang.upper()} input text")
     if fb.get("derived"):
-        want_states = attic_derived_states(expected, fb.get("kit_basis") or {})
+        want_states = (ks4_derived_states(expected, fb.get("model_basis") or {}) if fb.get("derive") == "ks4"
+                       else attic_derived_states(expected, fb.get("kit_basis") or {}))
         summary["derived"] = {}
         if "walkway_limit" in fb["derived"]:
             want_states["walkway_limit"] = "unresolved" if any(expected.get(k) is None for k in fb.get("route_inputs", [])) else "known"
@@ -1182,6 +1288,10 @@ def fact_binding_problems(spec: Dict[str, Any], served: List[Dict[str, Any]], pa
         w, l = bp["baseline"]
         if re.search(rf'(?<![\d./-]){w}"\s*[×x]\s*{l}"', text):
             problems.append(f"the sheet still prints the built-in {w}\" × {l}\" although the input says {vals[0]} × {vals[1]}")
+    for bl in fb.get("baseline_literals", []):
+        v = expected.get(bl["fact"])
+        if v is not None and abs(float(v) - float(bl["baseline"])) > 1 / 32 and bl["text"] in text:
+            problems.append(f"the sheet still prints the built-in {bl['text']} although the input {bl['fact']} is {v}")
     return problems, summary
 
 
