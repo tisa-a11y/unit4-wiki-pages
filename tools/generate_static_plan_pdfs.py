@@ -741,6 +741,38 @@ async def render_pdf_with_browser(browser: Any, html_path: Path, pdf_path: Path,
     return report
 
 
+def issued_roots() -> List[Path]:
+    return [(ROOT / "documents").resolve(), (ROOT / "wiki-pdfs").resolve()]
+
+
+def _within(path: Path, roots: List[Path]) -> bool:
+    return any(path == r or r in path.parents for r in roots)
+
+
+def check_stage_outputs(stage: Path, specs: List[Dict[str, Any]]) -> None:
+    """Before rendering: every staged output path (after resolving directory and file symlinks) must stay
+    out of the issued trees, so a preview or stage can never write documents/ or wiki-pdfs/."""
+    roots = issued_roots()
+    for spec in specs:
+        d = stage / spec["doc_subdir"]
+        names = [f"{spec['base_name']}_{L}.{ext}" for L in ("EN", "ES") for ext in ("html", "pdf")] + [f"{spec['base_name']}.manifest.json"]
+        for n in names:
+            target = (d / n).resolve()
+            if _within(target, roots):
+                raise SystemExit(f"staged output {d / n} resolves into the issued tree ({target}); refusing to render")
+
+
+def check_issue_destinations(writes: List[tuple]) -> None:
+    """Before publishing: each destination must be a regular path inside documents/ or wiki-pdfs/ after
+    resolution; a symlinked file or directory that points elsewhere is refused."""
+    roots = issued_roots()
+    for dst, _ in writes:
+        if dst.is_symlink():
+            raise RuntimeError(f"issued destination {dst} is a symlink; refusing to publish")
+        if not _within(dst.resolve(), roots):
+            raise RuntimeError(f"issued destination {dst} resolves outside documents/ and wiki-pdfs/ ({dst.resolve()})")
+
+
 def publish_with_rollback(writes: List[tuple]) -> None:
     """Write (destination, bytes) in order, in place, reading each back. On any failure, restore every
     destination whose bytes changed (or remove it if it did not exist) and raise, naming any restore that failed."""
@@ -852,7 +884,10 @@ async def setup_declared_input_routes(page: Any, base_url: str, snapshot: Dict[s
                 return
             disk = ROOT / "content" / "data" / name
             if disk.is_file():
-                served.append({"file": f"content/data/{name}", "source": "repo", "sha256": sha256_bytes(disk.read_bytes()), "body": disk.read_bytes()})
+                body = disk.read_bytes()  # one read: these exact bytes are hashed, checked and served
+                served.append({"file": f"content/data/{name}", "source": "repo", "sha256": sha256_bytes(body), "body": body})
+                await route.fulfill(status=200, content_type="application/json", body=body)
+                return
             await route.continue_()
             return
         if url.startswith(base_url) or url.startswith("data:") or url.startswith("blob:") or "cdnjs.cloudflare.com" in url:
@@ -886,8 +921,10 @@ def bilingual_gaps(o: Any, path: str = "$") -> List[str]:
 
 
 def input_acceptance_problems(served: List[Dict[str, Any]], accepted: List[Dict[str, Any]]) -> List[str]:
-    """A fetched input counts only when the renderer reports it applied that file at that revision
-    (window.U4AcceptedInput, set by each plan renderer after its own validation) and its text is bilingual."""
+    """A fetched input counts only when the component whose content is printed (the guide in #u4hBody) reports
+    it applied that file at that revision (window.U4AcceptedInput, component "printed-guide", set after the
+    component's own validation), and its text is bilingual. A hidden plan renderer accepting the input is recorded
+    but is not enough: the printed view would still show its own built-in content."""
     problems: List[str] = []
     if not served:
         return ["no declared input was read; the page shows only its embedded baseline"]
@@ -899,8 +936,12 @@ def input_acceptance_problems(served: List[Dict[str, Any]], accepted: List[Dict[
             problems.append(f"{name}: not valid JSON")
             continue
         rev = str((data.get("base_rev") or data.get("revision") or "") if isinstance(data, dict) else "")
-        if not any(a.get("file") == name and str(a.get("base_rev")) == rev for a in accepted):
-            problems.append(f"{name} (revision {rev or 'none'}) was not accepted by the renderer; it kept another source")
+        hits = [a for a in accepted if a.get("file") == name and str(a.get("base_rev")) == rev]
+        if not any(a.get("component") == "printed-guide" for a in hits):
+            if hits:
+                problems.append(f"{name} (revision {rev}) was applied only by the hidden plan renderer; the printed guide does not use it yet (S3), so this pair is preview only")
+            else:
+                problems.append(f"{name} (revision {rev or 'none'}) was not accepted by the renderer; it kept another source")
         gaps = bilingual_gaps(data)
         if gaps:
             problems.append(f"{name}: {len(gaps)} English text(s) without Spanish, e.g. {', '.join(gaps[:3])}")
@@ -956,7 +997,10 @@ async def render_plan_pair(browser: Any, page: Any, base_url: str, spec: Dict[st
             out_dir.mkdir(parents=True, exist_ok=True)
             html_file = out_dir / f"{spec['base_name']}_{lang_up}.html"
             pdf_file = out_dir / f"{spec['base_name']}_{lang_up}.pdf"
-            html_file.write_text(build_static_html(spec, lang, captured_pages, source_note(lang, rec["rendered_revision"], input_decl)), encoding="utf-8")
+            note = source_note(lang, rec["rendered_revision"], input_decl)
+            if rec["input_problems"]:
+                note = ("VISTA PREVIA, no emitido · " if lang == "es" else "PREVIEW, not issued · ") + note
+            html_file.write_text(build_static_html(spec, lang, captured_pages, note), encoding="utf-8")
             expected = expected_item_count(captured_pages)
             report = await render_pdf_with_browser(browser, html_file, pdf_file, expected)
             rec.update({
@@ -1074,6 +1118,7 @@ async def capture_all(argv: List[str] | None = None) -> int:
          "as_of": snapshot["as_of"], "source": snapshot["source"], "files": sorted(snapshot["files"])}
         if snapshot else {"kind": "repo", "git_commit": ident["git_commit"], "uncommitted_render_sources": ident["uncommitted_render_sources"]}
     )
+    check_stage_outputs(stage, [s_ for s_ in PLAN_SPECS if not only or s_["plan_id"] in only])
     served: List[Dict[str, Any]] = []
     entries: List[Dict[str, Any]] = []
     server, base_url = gate.start_server(ROOT)
@@ -1139,6 +1184,7 @@ async def capture_all(argv: List[str] | None = None) -> int:
     for e in entries:
         writes.append((ROOT / "documents" / e["doc_subdir"] / f"{e['base_name']}.manifest.json", manifest_bytes(e, "issued")))
     try:
+        check_issue_destinations(writes)
         publish_with_rollback(writes)
     except RuntimeError as exc:
         write_stage_manifests("not_issued", f"publication failed: {exc}")

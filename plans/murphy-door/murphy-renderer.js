@@ -1344,7 +1344,7 @@
         const j = await resp.json();
         if (j && typeof j === 'object' && j.element_id === 'MURPHY-DOOR-B') {
           state = mergeServerData(j);
-          window.U4AcceptedInput = (window.U4AcceptedInput || []).concat([{ file: 'murphy-door-plan-data.json', base_rev: String(j.base_rev || j.revision || '') }]); /* P4 S2: the input this renderer actually applied */
+          window.U4AcceptedInput = (window.U4AcceptedInput || []).concat([{ file: 'murphy-door-plan-data.json', base_rev: String(j.base_rev || j.revision || ''), component: 'plan-renderer' }]); /* P4 S2: the input this renderer applied; the printed guide (#u4hBody) does not read it yet (S3) */
         }
       }
     } catch (_) {}

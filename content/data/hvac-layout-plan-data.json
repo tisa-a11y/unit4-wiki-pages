@@ -148,6 +148,7 @@
   "movable_nodes": {
     "attic_hatch": {
       "label_en": "Permanent Attic Hatch (24\" x 36\" Finished Clear)",
+      "label_es": "Escotilla permanente de ático (24\" x 36\" libres terminados)",
       "location": "Right outside front door (Door 4 landing, X=112\", Y=74\")",
       "locked_clear_in": [
         24.0,
@@ -158,6 +159,7 @@
     },
     "furnace_unit": {
       "label_en": "Attic Gas Furnace (Carrier/Bryant Legacy 45k BTU, 80% AFUE, Low NOx — or 95%+ Cat IV PVC / Heat Pump)",
+      "label_es": "Calefactor de gas en ático (Carrier/Bryant Legacy 45k BTU, 80% AFUE, bajo NOx — o 95%+ Cat IV PVC / bomba de calor)",
       "cabinet_in": {
         "height": 33.25,
         "width": 14.19,
@@ -178,6 +180,7 @@
     },
     "walkway_route": {
       "label_en": "Continuous 24\" Solid Wood Walkway (30\" Clear Passage, 2025 CMC 304.4)",
+      "label_es": "Pasillo continuo de madera sólida de 24\" (paso libre de 30\", CMC 2025 304.4)",
       "placement_state": "RECONCILED_ORTHOGONAL_15_8_FT_PASS",
       "attic_height_in": 66.0,
       "reconciled_run_ft": 15.8,
@@ -223,6 +226,7 @@
       "return_intake": {
         "id": "return-1",
         "label_en": "Central Hall Return Air Intake + Filter Grille (R1)",
+        "label_es": "Retorno de aire central del pasillo + rejilla con filtro (R1)",
         "boot_in": [
           248,
           114
@@ -232,6 +236,7 @@
       "jump_duct": {
         "id": "jump-1",
         "label_en": "Acoustic Jump Duct Bedroom-to-Hall (JD-1)",
+        "label_es": "Ducto de paso acústico de recámara a pasillo (JD-1)",
         "boot_in": [
           334,
           80

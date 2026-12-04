@@ -21,7 +21,13 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
     - `--out-dir` inside `documents/` or `wiki-pdfs/` is refused;
     - issuing writes the whole set with readback and restores every changed file on failure;
     - the issued manifests are written last.
-  - **Current data:** hvac-layout is `incomplete` until its 5 `label_es` gaps are translated.
+- **Review R2 corrections:**
+  - **Printed view:** only acceptance by the component that is printed (the guide in `#u4hBody`, recorded as `printed-guide`) counts.
+    - The five plans whose visible guide still shows built-in content (attic, both kitchens, hvac, murphy) are preview only until S3 connects their guides to the data. Their sheets say "PREVIEW, not issued".
+    - dining-subpanel's guide applies its data and can issue.
+  - **Inputs:** each repo input is read once, and those exact bytes are hashed, checked and served.
+  - **Destinations:** staged outputs and issued destinations are checked after resolving symlinks. A stage path resolving into `documents/` or `wiki-pdfs/` is refused before rendering, and an issued destination that is a symlink or resolves outside them is refused before publishing.
+  - **HVAC data:** the 5 missing `label_es` (movable nodes) are added to `content/data/hvac-layout-plan-data.json`.
 - **Not changed:** S1 pagination and item counts; the issued PDFs in this commit (none regenerated).
 
 ## [2026-12-04 — Verification photos are requested, not required (`jg-gcl.61.3`)]

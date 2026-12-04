@@ -2059,7 +2059,7 @@
         const data = await res.json();
         if (data && Array.isArray(data.cabinets)) {
           state = ensureStateDefaults(deepClone(data));
-          window.U4AcceptedInput = (window.U4AcceptedInput || []).concat([{ file: 'kitchen-cabinet-schedule.json', base_rev: String(data.base_rev || data.revision || '') }]); /* P4 S2: the input this renderer actually applied */
+          window.U4AcceptedInput = (window.U4AcceptedInput || []).concat([{ file: 'kitchen-cabinet-schedule.json', base_rev: String(data.base_rev || data.revision || ''), component: 'plan-renderer' }]); /* P4 S2: the input this renderer applied; the printed guide (#u4hBody) does not read it yet (S3) */
           return;
         }
       } catch (_) { /* try next */ }
