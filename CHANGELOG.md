@@ -5,6 +5,24 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## [2026-12-04 — Attic printed guide bound to the plan data; producer checks the printed slots (P4 S3, `jg-gcl.61.4`)]
+- **What:**
+  - `plans/attic-hatch/attic-human-guide.js`: a declared fact adapter (hatch clear width and length, walkway minimum width, platform, attic height, joist bay B, active holds, data revision). The guide's text, checks, KPI cards and true-scale map (hatch box, walkway band, platform) now state these from the accepted input, in EN/ES/RU. The walkway width stays its own field when it shares a number with the hatch width. A `null` input prints "measure on site" and draws the hatch dashed. A refresh applies one revision to all facts together, or keeps the previous values and says "Not refreshed".
+  - Photo wording in the attic checks and quick card: mark-out is the hold; a photo is requested, not required.
+  - `plans/vendor/u4-plan-nav.js`: a new optional `onRefreshFailed` callback; a refresh that loads no plan data now says so instead of "Plan view is already up to date".
+  - `tools/generate_static_plan_pdfs.py`: `fact_bindings` for attic-hatch, read back from the printed view (`data-u4-fact`, `data-u4-hold`, `data-u4-geom`, sheet text) and compared with the served input; results in each manifest's `printed_fact_check`. The attic sheet title and kicker no longer hard-code 24" × 36".
+- **Why:** root's S3 decision (`P4-S3-ROOT-DECISION.md`): the printed guide must show the accepted facts, checked in the printed output rather than by the guide's own report.
+- **Review R1 corrections (`P4-S3-ATTIC-SOURCE-REVIEW-R1.md`):**
+  - Conclusions that depend on the facts now come from the same input. The proposed wood kit (data) counts as reconciled only with the clear opening it was proposed for (R6: 24" × 36"); otherwise the guide says "not reconciled: re-derive before cutting". The joist bay gate (B equal to the kit width fits, wider needs side backing, narrower needs a header) uses the measured B from the data; a local what-if is labelled and never outlives a new measured value. Furnace pass and clear margins are recomputed from the furnace width and depth in the data. The walkway route uses the platform and furnace depth from the data. An unresolved platform is drawn dashed.
+  - A missing `active_holds` list rejects the input; an explicit empty list means no holds.
+  - Shared nav: a page that refuses a loaded payload calls `U4PlanNav.rejectPlanData(reason)`. The shared revision, context and print stamp then stay on the last accepted payload, no other component applies it, and the toast says "loaded but not accepted".
+  - The producer recomputes the printed conclusions (kit state, bay decision, furnace pass) and the margins from the input and compares them with the printed page.
+- **Review R2 corrections (`P4-S3-ATTIC-SOURCE-REVIEW-R2.md`):**
+  - The walkway route keeps track of whether its inputs (hatch width, platform size, furnace depth) are known. If any is unknown, the drawn route is labelled provisional (≈ length), sheet counts are approximate, and no 20 ft verdict is printed.
+  - The framing drawing is now proportional: kit, clear opening and furnace come from the data at one common scale, with unknown sizes dashed and marked. Joist lines are drawn only once bay B is measured.
+  - The producer also checks the route verdict (unresolved when a route input is unknown; otherwise it must agree with its printed length) and five framing ratios.
+- **Checked:** attic with repo data and with the 26.75" width case are both complete, with the hatch slots and drawing at 26.75 and the walkway at 24; a `null` width prints unresolved; an input missing a declared field is incomplete and the sheet says "Not refreshed". Next/Back reaches all 4 steps in order; refresh applies a new revision and a failed refresh is reported. All six plans previewed once (shared nav changed): attic and dining complete, the other four preview only.
+
 ## [2026-12-04 — Printable plan PDFs: declared input, per-pair manifest, issue only when complete (P4 S2, `jg-gcl.61.4`)]
 - **What:** `tools/generate_static_plan_pdfs.py`
   - renders offline from a declared input (repo `content/data/` at the recorded commit, or `--snapshot`), replacing the test mock that answered backend calls with success;
