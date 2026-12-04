@@ -5,6 +5,31 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## [2026-12-04 — Printable plan PDFs: declared input, per-pair manifest, issue only when complete (P4 S2, `jg-gcl.61.4`)]
+- **What:** `tools/generate_static_plan_pdfs.py`
+  - renders offline from a declared input (repo `content/data/` at the recorded commit, or `--snapshot`), replacing the test mock that answered backend calls with success;
+  - writes `<base_name>.manifest.json` per EN/ES pair: input bytes actually read, rendered data revision, selected versus printed items, `complete`/`incomplete`;
+  - prints the data revision and "printed offline" on every sheet, in place of the old footer slogan;
+  - replaces `documents/` and `wiki-pdfs/` only when every requested pair is complete, and leaves the issued files untouched otherwise;
+  - retires `--sync-smb` (project copies go through the pipeline's validated publication step).
+- `plans/generate_official_pdfs.py` (an unstaged second producer of superseded 2026-11-20 names, with no code callers) is removed; git history keeps it.
+- **Why:** P4 S2 of the plan creation and test repair plan (companion `Plan-Publication-Route-Assessment-R2` `e19b30b4`; root amendment in `P5-WIKI-PRODUCT-AND-EXECUTION-AMENDMENT.md`).
+- **Review R1 corrections:**
+  - **Acceptance:** a pair is complete only if each plan renderer reports it applied the read input at its revision (`window.U4AcceptedInput`, added to the six plan renderers after their existing identity checks; hvac and murphy gain an `element_id` check), and the input has Spanish wherever it has English.
+  - **Manifest:** binds the renderer, shared-script and producer hashes, plus the scope and editions.
+  - **Publication:**
+    - `--out-dir` inside `documents/` or `wiki-pdfs/` is refused;
+    - issuing writes the whole set with readback and restores every changed file on failure;
+    - the issued manifests are written last.
+- **Review R2 corrections:**
+  - **Printed view:** only acceptance by the component that is printed (the guide in `#u4hBody`, recorded as `printed-guide`) counts.
+    - The five plans whose visible guide still shows built-in content (attic, both kitchens, hvac, murphy) are preview only until S3 connects their guides to the data. Their sheets say "PREVIEW, not issued".
+    - dining-subpanel's guide applies its data and can issue.
+  - **Inputs:** each repo input is read once, and those exact bytes are hashed, checked and served.
+  - **Destinations:** staged outputs and issued destinations are checked after resolving symlinks. A stage path resolving into `documents/` or `wiki-pdfs/` is refused before rendering, and an issued destination that is a symlink or resolves outside them is refused before publishing.
+  - **HVAC data:** the 5 missing `label_es` (movable nodes) are added to `content/data/hvac-layout-plan-data.json`.
+- **Not changed:** S1 pagination and item counts; the issued PDFs in this commit (none regenerated).
+
 ## [2026-12-04 — Verification photos are requested, not required (`jg-gcl.61.3`)]
 - **What:**
   - **Home "This week":** the hold card ("Open-Wall Verification Photos Required") becomes a request in EN/ES/RU, and states that required inspections and holds still apply.

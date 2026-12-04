@@ -2171,6 +2171,7 @@
       const data = await res.json();
       if (data && data.dimensions && data.room_id === 'attic') {
         state = ensureStateDefaults(deepClone(data));
+        window.U4AcceptedInput = (window.U4AcceptedInput || []).concat([{ file: 'attic-hatch-plan-data.json', base_rev: String(data.base_rev || data.revision || ''), component: 'plan-renderer' }]); /* P4 S2: the input this renderer applied; the printed guide (#u4hBody) does not read it yet (S3) */
       }
     } catch (_) {
       /* Embedded baseline fallback stays active */

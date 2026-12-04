@@ -327,6 +327,21 @@ To eliminate drift between `STATUS-NOW.md`, room specs, interactive guides, and 
 3. **Layer 3 — Issued Builder Sheets & Printable Teaching Units (`?print=1&snapshot=1&lang=en|es` -> `_EN.pdf` / `_ES.pdf`) & `<200ms` `?live_refresh=1`:**
    - Generates clean single-trade reference PDFs from the same room spec and wall-by-wall logic (`1` clean wall/section per page with readable callouts, cut maps, and that trade's materials check — never a lumped multi-trade dump).
    - `GET :8444/api/unit4/plans/<plan_id>?live_refresh=1` (`Cache-Control: no-store`) swaps `planData` in memory and re-renders all SVGs, dimensions, routes, and Step-1 holds in `<200ms` while preserving `#step=`, `u4_lang`, `u4_theme`, subfloor toggle, and zoom/pan state. It does not regenerate already-issued PDFs or a deployed static export; those are regenerated and published separately and verified as such.
+   - **Issued PDF route (P4 S2, `jg-gcl.61.4`):** `tools/generate_static_plan_pdfs.py` is the one producer of the issued EN/ES plan pairs.
+     - It renders offline from a declared input: the repo `content/data/` files at the recorded commit, or an explicit `--snapshot` file (`unit4-plan-input-snapshot/1`). Backend calls get an honest offline reply, never a mock success.
+     - **What counts as complete:** a fetched file is not enough. Components record the input they actually applied, after their own identity check (`window.U4AcceptedInput`: file, revision and component). A pair is `complete` only when the printed component (the guide in `#u4hBody`, `printed-guide`) applied every input it read at that file's revision, and the input has Spanish text wherever it has English. Until S3 connects their guides to the data, attic, both kitchens, hvac and murphy are preview only; dining-subpanel can issue. Otherwise it is `incomplete`, and can only be previewed.
+     - Each pair gets `<base_name>.manifest.json` (`unit4-plan-pdf-pair/1`). It records:
+       - the input bytes read and the inputs accepted;
+       - `render_generation` (hashes of the plan's renderer files, the shared plan scripts and this producer);
+       - the scope and the EN and ES editions;
+       - the output hashes;
+       - the S1 item counts (labelled as selected-content preservation only);
+       - `status`.
+     - **Reusing an issued pair** needs matching input hashes, matching `render_generation`, the same plan, scope and edition, and matching output hashes. A repo commit or revision label alone is not enough.
+     - Every sheet prints its data revision and says it is an offline print.
+     - `--out-dir` stages a preview and touches no issued file. It refuses a folder inside `documents/` or `wiki-pdfs/`.
+     - **Issuing:** without `--out-dir`, `documents/` and `wiki-pdfs/` are written only when every requested pair is complete. The whole set is written in sequence, each file read back, with the issued manifests last. On any failure, every changed file is restored and the run reports not issued (exit 4). These are sequential writes, not atomic ones. The wiki copies are published by PR.
+     - Project copies are written only by `unit4_pipeline.py`'s validated publication step, from a staged pair whose manifest says `complete` for both languages. Missing HTML or a missing Spanish edition is an unresolved result, never a title-only page or English relabelled Spanish. (`--sync-smb` and `plans/generate_official_pdfs.py` are retired.)
 
 ---
 

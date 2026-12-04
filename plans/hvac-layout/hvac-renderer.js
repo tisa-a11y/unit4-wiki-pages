@@ -1481,7 +1481,10 @@
       const resp = await fetch('../../content/data/hvac-layout-plan-data.json', { cache: 'no-store' });
       if (resp.ok) {
         const j = await resp.json();
-        state = mergeServerData(j);
+        if (j && typeof j === 'object' && j.element_id === 'HVAC-ATTIC-LAYOUT-01') {
+          state = mergeServerData(j);
+          window.U4AcceptedInput = (window.U4AcceptedInput || []).concat([{ file: 'hvac-layout-plan-data.json', base_rev: String(j.base_rev || j.revision || ''), component: 'plan-renderer' }]); /* P4 S2: the input this renderer applied; the printed guide (#u4hBody) does not read it yet (S3) */
+        }
       }
     } catch (_) {}
   }
