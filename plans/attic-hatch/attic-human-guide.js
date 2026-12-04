@@ -36,8 +36,17 @@
     { id: "walk_w",   path: ["dimensions", "walkway_min_width_in", "value"],     base: 24 },
     { id: "platform", path: ["dimensions", "service_platform_in", "value"],      base: 30 },
     { id: "attic_h",  path: ["dimensions", "attic_height_in", "value"],          base: 66 },
-    { id: "joist_b",  path: ["dimensions", "joist_bay_width_b_in", "value"],     base: null }
+    { id: "joist_b",  path: ["dimensions", "joist_bay_width_b_in", "value"],     base: null },
+    { id: "kit_w",    path: ["dimensions", "proposed_wood_kit_cut_width_in", "value"],  base: 27.5 },
+    { id: "kit_l",    path: ["dimensions", "proposed_wood_kit_cut_length_in", "value"], base: 39.5 },
+    { id: "fur_w",    path: ["equipment_basis", "furnace", "width_in"],  base: 14.19 },
+    { id: "fur_d",    path: ["equipment_basis", "furnace", "depth_in"],  base: 29 },
+    { id: "fur_h",    path: ["equipment_basis", "furnace", "height_in"], base: 33.25 }
   ];
+  /* The proposed wood kit (rough opening) in the plan data was proposed for this finished clear opening
+     (Attic Practical Guide R6). With any other clear opening the kit is "not reconciled": nothing here
+     re-derives it. */
+  var KIT_BASIS = { hatch_w: 24, hatch_l: 36, kit_w: 27.5, kit_l: 39.5 };
   var FACTS = {};
   FACT_DECL.forEach(function (d) { FACTS[d.id] = d.base; });
   var factInput = { rev: "", source: "embedded", holds: [], applied: false, staleReason: "" };
@@ -66,15 +75,18 @@
       });
     }
     var holds = [];
-    if (!problems.length && Array.isArray(data.active_holds)) {
+    if (!problems.length && !Array.isArray(data.active_holds)) problems.push("active_holds missing or not a list");
+    if (!problems.length) {
       data.active_holds.forEach(function (h) {
         if (h && h.id && String(h.status || "").indexOf("HOLD") >= 0) holds.push({ id: String(h.id), en: String(h.en || ""), es: String(h.es || "") });
       });
     }
     if (problems.length) {
       factInput.staleReason = problems.join("; ");
+      if (window.U4PlanNav && typeof window.U4PlanNav.rejectPlanData === "function") window.U4PlanNav.rejectPlanData(factInput.staleReason);
       return { ok: false, problems: problems };
     }
+    if (next.joist_b !== FACTS.joist_b) state.joistBay = "unknown";   /* local what-if never outlives a new measured value */
     FACT_DECL.forEach(function (d) { FACTS[d.id] = next[d.id]; });
     factInput.rev = String((meta && meta.baseRev) || data.base_rev || data.revision || "");
     factInput.source = (meta && meta.source) || "local";
@@ -84,6 +96,56 @@
     HATCH_DOOR4.w = FACTS.hatch_w != null ? FACTS.hatch_w : 24;   /* unresolved: drawn dashed at the nominal size, labelled "measure on site" */
     HATCH_DOOR4.h = FACTS.hatch_l != null ? FACTS.hatch_l : 36;
     return { ok: true, problems: [] };
+  }
+
+  function near(a, b) { return a != null && b != null && Math.abs(a - b) < 1 / 32; }
+  /* Kit: reconciled only for the clear opening it was proposed for; never re-derived here. */
+  function kitState() {
+    var f = FACTS;
+    if (f.hatch_w == null || f.hatch_l == null || f.kit_w == null || f.kit_l == null) return "unresolved";
+    if (f.kit_w <= f.hatch_w || f.kit_l <= f.hatch_l) return "short";
+    return (near(f.hatch_w, KIT_BASIS.hatch_w) && near(f.hatch_l, KIT_BASIS.hatch_l) && near(f.kit_w, KIT_BASIS.kit_w) && near(f.kit_l, KIT_BASIS.kit_l)) ? "reconciled" : "not-reconciled";
+  }
+  /* Joist bay gate from the plan data: B equal to the kit width fits; wider needs solid side backing; narrower
+     needs a structural header plan or another spot. The measured B governs; a local what-if is labelled. */
+  function bayDecision() {
+    var measured = FACTS.joist_b;
+    var whatIf = state.joistBay === "unknown" ? null : parseFloat(state.joistBay);
+    var bay = measured != null ? measured : whatIf;
+    var d = { bay: bay, basis: measured != null ? "measured" : (whatIf != null ? "what-if" : "none"), kit: kitState() };
+    if (bay == null || FACTS.kit_w == null || d.kit !== "reconciled") d.state = "unresolved";
+    else if (near(bay, FACTS.kit_w)) d.state = "fits";
+    else d.state = bay > FACTS.kit_w ? "backing" : "header";
+    return d;
+  }
+  /* Furnace passes end-first when its width and depth are both inside the clear opening. */
+  function furnacePass() {
+    var f = FACTS;
+    var mw = f.hatch_w == null || f.fur_w == null ? null : f.hatch_w - f.fur_w;
+    var ml = f.hatch_l == null || f.fur_d == null ? null : f.hatch_l - f.fur_d;
+    if ((mw != null && mw <= 0) || (ml != null && ml <= 0)) return { state: "fail", mw: mw, ml: ml };
+    return { state: mw == null || ml == null ? "unresolved" : "pass", mw: mw, ml: ml };
+  }
+  function derivedSpan(id, st, txt, svg) {
+    var tag = svg ? "tspan" : "span";
+    return "<" + tag + ' data-u4-derived="' + id + '" data-u4-state="' + st + '">' + esc(txt) + "</" + tag + ">";
+  }
+  function marginTxt(v) { return v == null ? fmtIn(null) : (v < 0 ? "-" : "+") + fmtIn(Math.abs(v)); }
+  function kitPair() { return fmtIn(FACTS.kit_w) + " × " + fmtIn(FACTS.kit_l); }
+  function kitNoteTxt(ks) {
+    return ks === "reconciled" ? L("proposed kit (hold until joist bay B is checked)", "marco propuesto (en espera hasta revisar el claro B)", "предлагаемая рама (ждать проверки просвета B)")
+      : ks === "short" ? L("kit is not larger than the clear opening: not usable", "el marco no es mayor que el claro libre: no sirve", "рама не больше просвета: не годится")
+      : ks === "not-reconciled" ? L("kit not reconciled with this clear opening: re-derive before cutting", "marco no conciliado con este claro libre: recalcular antes de cortar", "рама не согласована с этим просветом: пересчитать до резки")
+      : L("kit size unresolved", "medida del marco sin resolver", "размер рамы не определён");
+  }
+  function bayTxt(bd) {
+    var src = bd.basis === "measured" ? L(" (measured, plan data)", " (medido, datos del plano)", " (замер, данные плана)") : L(" (what-if, not measured)", " (supuesto, no medido)", " (допущение, не замер)");
+    if (bd.bay == null) return L("Joist bay B: measure on site before cutting", "Claro entre vigas B: medir en obra antes de cortar", "Просвет балок B: замерить на месте до резки");
+    var head = L("Joist bay B = ", "Claro entre vigas B = ", "Просвет балок B = ") + fmtIn(bd.bay) + src;
+    if (bd.state === "fits") return head + L(" — kit fits between joists", " — el marco calza entre vigas", " — рама входит между балками");
+    if (bd.state === "backing") return head + L(" — add solid side backing", " — agregar respaldo lateral sólido", " — добавить боковые вкладыши");
+    if (bd.state === "header") return head + L(" — structural header plan or another spot", " — plan de cabezal estructural u otro lugar", " — несущая перемычка или другое место");
+    return head + L(" — no decision: " + kitNoteTxt(bd.kit), " — sin decisión: " + kitNoteTxt(bd.kit), " — решения нет: " + kitNoteTxt(bd.kit));
   }
 
   function fmtIn(v) {
@@ -142,7 +204,9 @@
       " · " + L("Walkway min. width", "Ancho mín. pasillo", "Мин. ширина мостков") + ": " + FV("walk_w") +
       " · " + L("Platform", "Plataforma", "Площадка") + ": " + FV("platform") +
       " · " + L("Attic height", "Altura del ático", "Высота чердака") + ": " + FV("attic_h") +
-      " · " + L("Joist bay B", "Claro entre vigas B", "Просвет балок B") + ": " + FV("joist_b") + ".</div>" +
+      " · " + L("Joist bay B", "Claro entre vigas B", "Просвет балок B") + ": " + FV("joist_b") +
+      " · " + L("Proposed kit (rough opening)", "Marco propuesto (vano rústico)", "Предлагаемая рама (черновой проём)") + ": " + FV("kit_w") + " × " + FV("kit_l") +
+      " · " + L("Furnace W × D × H", "Calefactor an. × fondo × alto", "Печь Ш × Г × В") + ": " + FV("fur_w") + " × " + FV("fur_d") + " × " + FV("fur_h") + ".</div>" +
       holds + stale + "</div>" + '<div class="u4h-hold-lead">';
   }
 
@@ -201,9 +265,11 @@
 
   function computeWalkway(fPos) {
     var h = HATCH_DOOR4;
-    var platCenterY = fPos.y - 29.5;
+    var halfP = (FACTS.platform != null ? FACTS.platform : 30) / 2;
+    var halfD = (FACTS.fur_d != null ? FACTS.fur_d : 29) / 2;
+    var platCenterY = fPos.y - (halfD + halfP);
     var hallSpineY = 108;
-    var platEdgeY = platCenterY <= hallSpineY ? Math.min(fPos.y - 14.5, platCenterY + 15) : platCenterY - 15;
+    var platEdgeY = platCenterY <= hallSpineY ? Math.min(fPos.y - halfD, platCenterY + halfP) : platCenterY - halfP;
     var hatchEastX = h.x + h.w / 2;
     var hatchMidY = h.y;
     var pts;
@@ -321,8 +387,8 @@
     var hw = +(h.w * SC).toFixed(1), hh = +(h.h * SC).toFixed(1);
     var fx = px(state.furnacePos.x);
     var fy = py(state.furnacePos.y);
-    var fW = +(33.25 * SC).toFixed(1);
-    var fH = +(29 * SC).toFixed(1);
+    var fW = +((FACTS.fur_h != null ? FACTS.fur_h : 33.25) * SC).toFixed(1);
+    var fH = +((FACTS.fur_d != null ? FACTS.fur_d : 29) * SC).toFixed(1);
     var pS = +((FACTS.platform != null ? FACTS.platform : 30) * SC).toFixed(1);
     var walkW = FACTS.walk_w != null ? FACTS.walk_w : 24;
     var walkCol = m.walkPass ? "#2f6b3f" : "#a8281c";
@@ -330,7 +396,7 @@
     var clX = px(315.4), clY = py(5.4), clW = +(36.6 * SC).toFixed(1), clH = +(82.6 * SC).toFixed(1);
     var clMidX = +(clX + clW / 2).toFixed(1);
 
-    return '<svg id="atticWalkwaySvg" viewBox="0 0 516 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(L("True-scale map of " + FX("hatch") + " hatch outside Door 4, pinned NW bedroom closet, " + FX("walk_w") + "-inch" + " wood walkway and " + FX("platform") + " service platform", "Mapa a escala de escotilla " + FX("hatch") + " afuera de Puerta 4, clóset NO temporal, pasillo de madera de 24 pulgadas y plataforma de " + FX("platform") + "", "Карта чердака в масштабе 1:1: люк " + FX("hatch") + " у двери 4, временный проём шкафа СЗ, мостки 24 дюйма и площадка " + FX("platform") + "")) + '" style="touch-action:none">' +
+    return '<svg id="atticWalkwaySvg" viewBox="0 0 516 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(L("True-scale map of " + FX("hatch") + " hatch outside Door 4, pinned NW bedroom closet, " + FX("walk_w") + "-inch" + " wood walkway and " + FX("platform") + " service platform", "Mapa a escala de escotilla " + FX("hatch") + " afuera de Puerta 4, clóset NO temporal, pasillo de madera de " + FX("walk_w") + " pulgadas y plataforma de " + FX("platform") + "", "Карта чердака в масштабе 1:1: люк " + FX("hatch") + " у двери 4, временный проём шкафа СЗ, мостки " + FX("walk_w") + " дюйма и площадка " + FX("platform") + "")) + '" style="touch-action:none">' +
       '<text x="14" y="18" font-size="8.0" font-weight="800" fill="#1f5f7a">' +
         L(
           'TRUE-SCALE ATTIC MAP · ' + FS("hatch") + ' HATCH (OUTSIDE DOOR 4) + ' + FS("walk_w") + ' WALKWAY + ' + FS("platform") + ' PLATFORM',
@@ -396,12 +462,12 @@
       "</g>" +
 
       '<g id="atticPlatformDrag" class="u4-drag-move" tabindex="0" role="application" aria-label="' + esc(L("Drag " + FX("platform") + " wood service platform and furnace footprint", "Arrastrar plataforma de servicio de " + FX("platform") + " y huella del calefactor", "Перетащить сервисную площадку " + FX("platform") + " и контур печи")) + '" transform="translate(0, 0)">' +
-        '<rect data-u4-geom="platform" x="' + (fx - pS / 2).toFixed(1) + '" y="' + (fy - fH / 2 - pS).toFixed(1) + '" width="' + pS + '" height="' + pS + '" rx="3" fill="#e4f0e6" stroke="#2f6b3f" stroke-width="2.1"/>' +
+        '<rect data-u4-geom="platform"' + (FACTS.platform == null ? ' data-u4-unresolved="1" stroke-dasharray="4 2"' : '') + ' x="' + (fx - pS / 2).toFixed(1) + '" y="' + (fy - fH / 2 - pS).toFixed(1) + '" width="' + pS + '" height="' + pS + '" rx="3" fill="#e4f0e6" stroke="#2f6b3f" stroke-width="2.1"/>' +
         '<rect x="' + (fx + pS / 2 + 5).toFixed(1) + '" y="' + (fy - fH / 2 - pS / 2 - 8.5).toFixed(1) + '" width="76" height="17" rx="4" fill="#e4f0e6" stroke="#2f6b3f" stroke-width="1.2"/>' +
         '<text x="' + (fx + pS / 2 + 43).toFixed(1) + '" y="' + (fy - fH / 2 - pS / 2 + 2.2).toFixed(1) + '" text-anchor="middle" font-size="5.7" font-weight="800" fill="#1f512c" pointer-events="none">' + L('' + FS("platform") + ' Platform', 'Plataforma ' + FS("platform") + '', 'Площадка ' + FS("platform") + '') + "</text>" +
         '<rect class="u4-drag-grip" x="' + (fx - fW / 2).toFixed(1) + '" y="' + (fy - fH / 2).toFixed(1) + '" width="' + fW + '" height="' + fH + '" rx="3.5" fill="#1d2326" stroke="#ffffff" stroke-width="1.5"/>' +
         '<rect x="' + (fx + fW / 2 + 5).toFixed(1) + '" y="' + (fy - 8.5).toFixed(1) + '" width="76" height="17" rx="4" fill="#1d2326"/>' +
-        '<text x="' + (fx + fW / 2 + 43).toFixed(1) + '" y="' + (fy + 2.2).toFixed(1) + '" text-anchor="middle" font-size="5.7" font-weight="800" fill="#ffffff" pointer-events="none">' + L('Furnace 33"×29"', 'Calefactor 33"×29"', 'Печь 33"×29"') + "</text>" +
+        '<text x="' + (fx + fW / 2 + 43).toFixed(1) + '" y="' + (fy + 2.2).toFixed(1) + '" text-anchor="middle" font-size="5.7" font-weight="800" fill="#ffffff" pointer-events="none">' + L('Furnace ', 'Calefactor ', 'Печь ') + FS("fur_h") + " × " + FS("fur_d") + "</text>" +
       "</g>" +
 
       '<rect id="atticWalkPill" x="14" y="313" width="488" height="21" rx="5" fill="' + walkFill + '" stroke="' + walkCol + '" stroke-width="1.1"/>' +
@@ -412,23 +478,24 @@
   }
 
   function renderFramingSvg() {
-    var bayVal = state.joistBay === "unknown" ? null : parseFloat(state.joistBay);
-    var bayOk = bayVal === 27.5;
-    var bayNarrow = bayVal != null && bayVal < 27.5;
-    var bayWide = bayVal != null && bayVal > 27.5;
+    var bd = bayDecision();
+    var fp = furnacePass();
     var isFire = state.ceilingType === "fire_rated";
     var isHold = state.ceilingType === "hold";
-    var frameStroke = isFire ? "#a8281c" : (isHold ? "#9a5b06" : (bayOk ? "#2f6b3f" : "#9a5b06"));
+    var frameStroke = isFire ? "#a8281c" : (isHold ? "#9a5b06" : (bd.state === "fits" && bd.basis === "measured" ? "#2f6b3f" : "#9a5b06"));
     var frameLabel = isFire
       ? L('ORDER LISTED FIRE-RATED DOOR (FULL ' + FP("hatch") + ' CLEAR)', 'PUERTA CORTAFUEGO LISTADA (MANTENER ' + FP("hatch") + ' LIBRES)', 'ЗАКАЗАТЬ СЕРТИФИЦИРОВАННЫЙ ПРОТИВОПОЖАРНЫЙ ЛЮК (' + FP("hatch") + ' В СВЕТУ)')
       : isHold
         ? L("HOLD BEFORE CUTTING: VERIFY FIRE-RATING & JOISTS ON SITE", "CANDADO ACTIVO: VERIFICAR CORTAFUEGO Y VIGAS ANTES DE CORTAR", "СТОП ДО РЕЗКИ: ПРОВЕРИТЬ ОГНЕСТОЙКОСТЬ И ШАГ БАЛОК НА ОБЪЕКТЕ")
-        : L('Non-rated ceiling confirmed: 27-1/2" × 39-1/2" wood frame eligible', 'Plafón no cortafuego confirmado: corte 27-1/2" × 39-1/2" elegible', 'Неогнестойкий потолок подтверждён: деревянная рама 27-1/2" × 39-1/2" допустима');
-    var bayNote = bayVal == null
-      ? L("Existing ceiling joist bay width: measure on site before cutting", "Separación de vigas existentes: medir en sitio antes de cortar", "Просвет между потолочными балками: замерить на месте до резки")
-      : L('Clear bay between joists = ' + bayVal + '"', 'Espacio libre entre vigas = ' + bayVal + '"', 'Чистый просвет между балками = ' + bayVal + '"');
+        : L("Non-rated ceiling: wood frame allowed · " + kitPair() + " " + kitNoteTxt(bd.kit), "Plafón no cortafuego: se permite marco de madera · " + kitPair() + " " + kitNoteTxt(bd.kit), "Неогнестойкий потолок: деревянная рама допустима · " + kitPair() + " " + kitNoteTxt(bd.kit));
+    var furCol = fp.state === "pass" ? "#2f6b3f" : (fp.state === "fail" ? "#a8281c" : "#9a5b06");
+    var furHead = fp.state === "pass" ? L("FURNACE PASSES END-FIRST ✓", "CALEFACTOR SUBE DE PUNTA ✓", "ПЕЧЬ ПРОХОДИТ ТОРЦОМ ✓")
+      : fp.state === "fail" ? L("FURNACE DOES NOT PASS END-FIRST ✗", "EL CALEFACTOR NO PASA DE PUNTA ✗", "ПЕЧЬ НЕ ПРОХОДИТ ТОРЦОМ ✗")
+      : L("FURNACE PASS: UNRESOLVED", "PASO DEL CALEFACTOR: SIN RESOLVER", "ПРОХОД ПЕЧИ: НЕ ОПРЕДЕЛЁН");
+    var mW = '<tspan data-u4-fact="fur_margin_w"' + (fp.mw == null ? ' data-u4-unresolved="1"' : "") + ">" + esc(marginTxt(fp.mw)) + "</tspan>";
+    var mL = '<tspan data-u4-fact="fur_margin_l"' + (fp.ml == null ? ' data-u4-unresolved="1"' : "") + ">" + esc(marginTxt(fp.ml)) + "</tspan>";
 
-    return '<svg viewBox="0 0 480 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(L("Diagram of " + FX("hatch", " by ") + " inch" + " finished clear opening outside Door 4 and end-first furnace pass", "Diagrama de abertura libre de 24 por 36 pulgadas afuera de Puerta 4 y paso del calefactor de punta", "Схема чистового проёма 24 на 36 дюймов снаружи двери 4 и прохода печи торцом")) + '">' +
+    return '<svg viewBox="0 0 480 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(L("Diagram of " + FX("hatch", " by ") + " inch" + " finished clear opening outside Door 4 and end-first furnace pass", "Diagrama de abertura libre de " + FX("hatch", " por ") + " pulgadas afuera de Puerta 4 y paso del calefactor de punta", "Схема чистового проёма " + FX("hatch", " на ") + " дюймов снаружи двери 4 и прохода печи торцом")) + '">' +
       '<text x="14" y="18" font-size="8.2" font-weight="800" fill="#1f5f7a">' +
         L('OUTSIDE FRONT DOOR 4 · FULL ' + FS("hatch") + ' FINISHED CLEAR OPENING', 'ABERTURA AFUERA DE PUERTA 4 · ' + FS("hatch") + ' LIBRES TERMINADAS (NO REDUCIR)', 'ПЛОЩАДКА У ДВЕРИ 4 · ПОЛНЫЙ ЧИСТОВОЙ ПРОСВЕТ ' + FS("hatch") + ' (НЕ ЗАУЖАТЬ)') + "</text>" +
       '<rect x="30" y="32" width="420" height="184" rx="6" fill="#fbfcfb" stroke="#c5ccc9" stroke-width="1.3"/>' +
@@ -437,15 +504,15 @@
       '<text x="40" y="47" font-size="7.1" font-weight="700" fill="#5d686d">' + L("← Stairs & Window (West)", "← Escaleras y Ventana (Oeste)", "← Лестница и окно (Запад)") + "</text>" +
       '<text x="440" y="47" text-anchor="end" font-size="7.1" font-weight="800" fill="#1f5f7a">' + L("Front Door 4 →", "Puerta Principal 4 →", "Входная дверь 4 →") + "</text>" +
       '<rect x="98" y="54" width="284" height="140" fill="#f7ecd9" fill-opacity="0.48" stroke="' + frameStroke + '" stroke-width="2" stroke-dasharray="6 4"/>' +
-      '<text x="240" y="67" text-anchor="middle" font-size="6.4" font-weight="800" fill="' + frameStroke + '">' + esc(frameLabel) + "</text>" +
+      '<text x="240" y="67" text-anchor="middle" font-size="6.4" font-weight="800" fill="' + frameStroke + '">' + derivedSpan("kit_state", bd.kit, frameLabel, true) + "</text>" +
       '<rect x="128" y="75" width="224" height="106" fill="#e3eef2" stroke="#1f5f7a" stroke-width="2.3"/>' +
-      '<rect x="152" y="94" width="176" height="68" rx="4" fill="#e4f0e6" stroke="#2f6b3f" stroke-width="2"/>' +
-      '<text x="240" y="116" text-anchor="middle" font-size="8.4" font-weight="800" fill="#2f6b3f">' + L("FURNACE PASSES END-FIRST ✓", "CALEFACTOR SUBE DE PUNTA ✓", "ПЕЧЬ ПРОХОДИТ ТОРЦОМ ✓") + "</text>" +
-      '<text x="240" y="131" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1d2326">' + L('14-3/16" × 29" profile inside ' + FS("hatch") + ' clear', 'Perfil 14-3/16" × 29" dentro de ' + FS("hatch") + ' libres', 'Профиль 14-3/16" × 29" внутри ' + FS("hatch") + ' в свету') + "</text>" +
-      '<text x="240" y="145" text-anchor="middle" font-size="7.0" font-weight="700" fill="#2f6b3f">' + L('+9-3/4" & +7" clear margin to spare', '+9-3/4" y +7" de holgura libre', 'Запас +9-3/4" и +7" по сторонам') + "</text>" +
+      '<rect x="152" y="94" width="176" height="68" rx="4" fill="' + (fp.state === "pass" ? "#e4f0e6" : "#fdf3e1") + '" stroke="' + furCol + '" stroke-width="2"/>' +
+      '<text x="240" y="116" text-anchor="middle" font-size="8.4" font-weight="800" fill="' + furCol + '">' + derivedSpan("furnace_pass", fp.state, furHead, true) + "</text>" +
+      '<text x="240" y="131" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1d2326">' + L(FS("fur_w") + ' × ' + FS("fur_d") + ' profile inside ' + FS("hatch") + ' clear', 'Perfil ' + FS("fur_w") + ' × ' + FS("fur_d") + ' dentro de ' + FS("hatch") + ' libres', 'Профиль ' + FS("fur_w") + ' × ' + FS("fur_d") + ' внутри ' + FS("hatch") + ' в свету') + "</text>" +
+      '<text x="240" y="145" text-anchor="middle" font-size="7.0" font-weight="700" fill="' + furCol + '">' + L("Clear margin: " + mW + " (width) & " + mL + " (length)", "Holgura: " + mW + " (ancho) y " + mL + " (largo)", "Запас: " + mW + " (ширина) и " + mL + " (длина)") + "</text>" +
       '<text x="240" y="208" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1f5f7a">' + L('' + FS("hatch") + ' IS FINISHED CLEAR · MOUNT LATCHES OUTSIDE OPENING', '' + FS("hatch") + ' ES MEDIDA LIBRE TERMINADA · BROCHES FUERA DEL CLARO', '' + FS("hatch") + ' — ЧИСТОВОЙ ПРОСВЕТ · ЗАЩЁЛКИ СТАВИТЬ СНАРУЖИ') + "</text>" +
-      '<text x="240" y="244" text-anchor="middle" font-size="7.5" font-weight="800" fill="' + (bayNarrow ? "#a8281c" : (bayOk ? "#2f6b3f" : "#9a5b06")) + '">' +
-        esc(bayNote + (bayOk ? L(" — Direct bay fit", " — Calza entre vigas", " — Входит между балками") : bayWide ? L(" — Add solid side backing", " — Agregar respaldo lateral sólido", " — Добавить боковые вкладыши") : bayNarrow ? L(" — Frame structural double header", " — Requiere cabezal doble estructural", " — Установить сдвоенные перемычки") : "")) +
+      '<text x="240" y="244" text-anchor="middle" font-size="7.5" font-weight="800" fill="' + (bd.state === "header" ? "#a8281c" : (bd.state === "fits" && bd.basis === "measured" ? "#2f6b3f" : "#9a5b06")) + '">' +
+        derivedSpan("bay_decision", bd.state, bayTxt(bd), true) +
       "</text>" +
     "</svg>";
   }
@@ -702,7 +769,8 @@
         '' + FP("hatch") + ' — чистовой размер в свету (не черновой вырез); до резки проверить огнестойкость и шаг балок'
       );
 
-      var fCls = (state.ceilingType === "non_rated" && state.joistBay === "27.5") ? "is-pass" : "is-warn";
+      var bdF = bayDecision();
+      var fCls = (state.ceilingType === "non_rated" && bdF.state === "fits" && bdF.basis === "measured") ? "is-pass" : "is-warn";
       var fTxt = state.ceilingType === "fire_rated"
         ? L(
             'Fire-rated ceiling: order a listed fire door keeping a full ' + FP("hatch") + ' clear opening (do not build wood kit).',
@@ -715,23 +783,16 @@
               'Candado activo: trazar afuera de Puerta 4 y confirmar cortafuego y vigas antes de cortar (se pide una foto del trazo; no es obligatoria).',
               'Пауза: разметить снаружи у двери 4 и подтвердить огнестойкость и шаг балок до резки (фото разметки желательно, но не обязательно).'
             )
-          : (state.joistBay === "14.5" || state.joistBay === "22.5")
-            ? L(
-                'A ' + state.joistBay + '" joist bay requires structural double-header framing so the finished opening stays a full ' + FP("hatch") + ' clear.',
-                'Espacio entre vigas de ' + state.joistBay + '": armar cabezal doble estructural para mantener las ' + FP("hatch") + ' libres completas.',
-                'Просвет между балками ' + state.joistBay + '" требует устройства сдвоенных несущих перемычек, чтобы чистовой проём остался полными ' + FP("hatch") + '.'
-              )
-            : state.joistBay === "27.5"
-              ? L(
-                  '✓ Non-rated ceiling + 27-1/2" joist bay: wood frame fits directly with a full ' + FP("hatch") + ' clear opening.',
-                  '✓ Plafón no cortafuego + vigas a 27-1/2": el marco de madera calza directo dejando ' + FP("hatch") + ' libres.',
-                  '✓ Неогнестойкий потолок + просвет 27-1/2": деревянная рама встаёт напрямую с полным просветом ' + FP("hatch") + '.'
-                )
-              : L(
-                  'Non-rated ceiling selected — measure the clear bay between joists before cutting.',
-                  'Plafón no cortafuego seleccionado — mide ahora el espacio libre entre vigas antes de cortar.',
-                  'Выбран неогнестойкий потолок — измерьте чистый просвет между балками перед вырезом.'
-                );
+          : bdF.state === "unresolved"
+            ? (bdF.kit !== "reconciled"
+                ? L("The proposed kit " + kitPair() + ": " + kitNoteTxt(bdF.kit) + ". The clear opening is " + FP("hatch") + ".", "Marco propuesto " + kitPair() + ": " + kitNoteTxt(bdF.kit) + ". El claro libre es " + FP("hatch") + ".", "Предлагаемая рама " + kitPair() + ": " + kitNoteTxt(bdF.kit) + ". Просвет " + FP("hatch") + ".")
+                : L("Non-rated ceiling — measure joist bay B on site before cutting.", "Plafón no cortafuego — medir el claro entre vigas B en obra antes de cortar.", "Неогнестойкий потолок — замерьте просвет балок B на месте перед вырезом."))
+            : (bdF.basis === "what-if" ? L("What-if, not measured: ", "Supuesto, no medido: ", "Допущение, не замер: ") : "") +
+              (bdF.state === "fits"
+                ? L("joist bay B " + fmtIn(bdF.bay) + ": the " + kitPair() + " kit fits directly with a full " + FP("hatch") + " clear opening.", "claro B " + fmtIn(bdF.bay) + ": el marco " + kitPair() + " calza directo dejando " + FP("hatch") + " libres.", "просвет B " + fmtIn(bdF.bay) + ": рама " + kitPair() + " встаёт напрямую с полным просветом " + FP("hatch") + ".")
+                : bdF.state === "backing"
+                  ? L("joist bay B " + fmtIn(bdF.bay) + " is wider than the " + fmtIn(FACTS.kit_w) + " kit: add solid side backing; the opening stays " + FP("hatch") + " clear.", "claro B " + fmtIn(bdF.bay) + " es mayor que el marco de " + fmtIn(FACTS.kit_w) + ": agregar respaldo lateral sólido; el claro sigue en " + FP("hatch") + ".", "просвет B " + fmtIn(bdF.bay) + " шире рамы " + fmtIn(FACTS.kit_w) + ": добавить боковые вкладыши; проём остаётся " + FP("hatch") + ".")
+                  : L("joist bay B " + fmtIn(bdF.bay) + " is narrower than the " + fmtIn(FACTS.kit_w) + " kit: structural header plan or another spot, so the opening stays " + FP("hatch") + " clear.", "claro B " + fmtIn(bdF.bay) + " es menor que el marco de " + fmtIn(FACTS.kit_w) + ": plan de cabezal estructural u otro lugar, para mantener " + FP("hatch") + " libres.", "просвет B " + fmtIn(bdF.bay) + " уже рамы " + fmtIn(FACTS.kit_w) + ": несущая перемычка или другое место, чтобы проём остался " + FP("hatch") + "."));
 
       inner =
         '<div class="u4h-svg-wrap">' + renderFramingSvg() + "</div>" +
@@ -745,14 +806,16 @@
             "</div>" +
           "</div>" +
           '<div class="u4h-ctrl-row">' +
-            '<span class="u4h-ctrl-lbl">' + L("Clear bay between joists:", "Espacio libre entre vigas:", "Чистый просвет между балками:") + "</span>" +
+            '<span class="u4h-ctrl-lbl">' + (FACTS.joist_b != null
+              ? L("Joist bay B (measured, plan data): ", "Claro B (medido, datos del plano): ", "Просвет B (замер, данные плана): ") + esc(fmtIn(FACTS.joist_b)) + L(" · what-if below is ignored", " · el supuesto de abajo no se usa", " · допущение ниже не используется")
+              : L("Joist bay B what-if (not measured):", "Supuesto del claro B (no medido):", "Допущение просвета B (не замер):")) + "</span>" +
             '<div class="u4h-pill-group">' +
               [
                 ["unknown", L("Measure on site", "Por medir", "Замерить на месте")],
                 ["14.5", L('14-1/2" (16" OC)', '14-1/2" (16" eje)', '14-1/2" (шаг 16")')],
                 ["22.5", L('22-1/2" (24" OC)', '22-1/2" (24" eje)', '22-1/2" (шаг 24")')],
-                ["27.5", '27-1/2"'],
-                ["30", '> 27-1/2"']
+                [String(FACTS.kit_w), fmtIn(FACTS.kit_w) + L(" (= kit)", " (= marco)", " (= рама)")],
+                [String((FACTS.kit_w || 27.5) + 2.5), "> " + fmtIn(FACTS.kit_w)]
               ].map(function (opt) {
                 return '<button type="button" class="u4h-pill' + (state.joistBay === opt[0] ? " is-active" : "") + '" data-bay="' + opt[0] + '">' + opt[1] + "</button>";
               }).join("") +

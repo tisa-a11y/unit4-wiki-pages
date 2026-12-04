@@ -355,6 +355,7 @@
     onPlanData: null,
     onRefresh: null,
     onRefreshFailed: null,
+    pendingRejection: null,
     liveData: null,
     liveMeta: null,
     lastRefreshAt: 0,
@@ -1219,26 +1220,46 @@
         btnAfter.removeAttribute("aria-busy");
       }
       var appliedToView = false;
+      var rejectedReason = null;
       if (unwrapped) {
+        /* P4 S3: the shown page must accept the payload before its revision becomes the shared current one.
+           A page that validates and refuses it calls U4PlanNav.rejectPlanData(reason) from its callback. */
+        var prevData = state.liveData, prevMeta = state.liveMeta;
+        state.pendingRejection = null;
         state.liveData = unwrapped;
         state.liveMeta = meta;
-        renderPrintQrStamp();
+        var applySteps = [];
         if (typeof state.onPlanData === "function") {
-          try { if (state.onPlanData(unwrapped, meta, truth) !== false) appliedToView = true; } catch (_) {}
+          applySteps.push(function () { return state.onPlanData(unwrapped, meta, truth); });
         }
         if (typeof state.onRefresh === "function") {
-          try { if (state.onRefresh(truth) !== false) appliedToView = true; } catch (_) {}
+          applySteps.push(function () { return state.onRefresh(truth); });
         }
         if (window.U4PlanControl && typeof window.U4PlanControl.reloadLiveData === "function") {
-          try { if (window.U4PlanControl.reloadLiveData(truth) !== false) appliedToView = true; } catch (_) {}
+          applySteps.push(function () { return window.U4PlanControl.reloadLiveData(truth); });
         }
         if (window.U4PlanControl && typeof window.U4PlanControl.applyLiveData === "function") {
-          try { if (window.U4PlanControl.applyLiveData(unwrapped, meta, truth) !== false) appliedToView = true; } catch (_) {}
+          applySteps.push(function () { return window.U4PlanControl.applyLiveData(unwrapped, meta, truth); });
         }
         if (window.U4PLAN && typeof window.U4PLAN.applyLiveData === "function") {
-          try { if (window.U4PLAN.applyLiveData(unwrapped, meta, truth) !== false) appliedToView = true; } catch (_) {}
+          applySteps.push(function () { return window.U4PLAN.applyLiveData(unwrapped, meta, truth); });
         } else if (manual && window.U4PLAN && typeof window.U4PLAN.reloadLive === "function") {
-          try { if (window.U4PLAN.reloadLive() !== false) appliedToView = true; } catch (_) {}
+          applySteps.push(function () { return window.U4PLAN.reloadLive(); });
+        }
+        for (var si = 0; si < applySteps.length; si++) {
+          try { if (applySteps[si]() !== false) appliedToView = true; } catch (_) {}
+          if (state.pendingRejection) break;   /* never let another (hidden) component apply what the shown page refused */
+        }
+        if (state.pendingRejection) {
+          rejectedReason = state.pendingRejection;
+          state.pendingRejection = null;
+          state.liveData = prevData;
+          state.liveMeta = prevMeta;
+          appliedToView = false;
+          truth.ok = false;
+          truth.rejected = rejectedReason;
+        } else {
+          renderPrintQrStamp();
         }
         if (appliedToView) {
           try {
@@ -1258,6 +1279,8 @@
             ? (ru ? "✓ План обновлён актуальными замерами" : (es ? "✓ Plano actualizado con las últimas medidas" : "✓ Plan refreshed with latest site measurements"))
             : (ru ? "✓ План обновлён из сохранённой базы" : (es ? "✓ Plano actualizado desde la base guardada" : "✓ Plan refreshed from latest saved plan data"));
           showRefreshToast(msg);
+        } else if (rejectedReason) {
+          showRefreshToast(ru ? "Данные плана загружены, но не приняты — показана последняя принятая версия" : (es ? "Se cargaron datos del plano pero no se aceptaron; se muestra la última versión aceptada" : "Plan data loaded but not accepted — showing the last accepted revision"));
         } else if (!unwrapped) {
           showRefreshToast(ru ? "Не удалось загрузить данные плана — показана последняя загруженная версия" : (es ? "No se pudieron cargar los datos del plano; se muestra la última versión cargada" : "Could not load plan data — showing the last loaded revision"));
         } else {
@@ -1796,6 +1819,7 @@
     getLiveData: function () { return state.liveData; },
     getLastPlanRev: function () { return (state.liveMeta && state.liveMeta.baseRev) || ""; },
     loadPlanTruth: loadPlanTruth,
+    rejectPlanData: function (reason) { state.pendingRejection = String(reason || "rejected by the page"); },
     refreshPlanData: refreshPlanData,
     generateQrSvg: generateQrSvg,
     renderPrintQrStamp: renderPrintQrStamp,

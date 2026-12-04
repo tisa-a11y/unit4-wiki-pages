@@ -100,7 +100,18 @@ PLAN_SPECS: List[Dict[str, Any]] = [
                 {"id": "platform", "path": "dimensions.service_platform_in.value"},
                 {"id": "attic_h", "path": "dimensions.attic_height_in.value"},
                 {"id": "joist_b", "path": "dimensions.joist_bay_width_b_in.value"},
+                {"id": "kit_w", "path": "dimensions.proposed_wood_kit_cut_width_in.value"},
+                {"id": "kit_l", "path": "dimensions.proposed_wood_kit_cut_length_in.value"},
+                {"id": "fur_w", "path": "equipment_basis.furnace.width_in"},
+                {"id": "fur_d", "path": "equipment_basis.furnace.depth_in"},
+                {"id": "fur_h", "path": "equipment_basis.furnace.height_in"},
             ],
+            # values the guide computes from the facts above (established relationships only)
+            "computed_facts": {"fur_margin_w": ["hatch_w", "fur_w"], "fur_margin_l": ["hatch_l", "fur_d"]},
+            # printed conclusions; expected states are recomputed here from the input (attic_derived_states)
+            "derived": ["kit_state", "bay_decision", "furnace_pass"],
+            # the R6 wood kit was proposed for this clear opening; any other pairing is "not reconciled"
+            "kit_basis": {"hatch_w": 24, "hatch_l": 36, "kit_w": 27.5, "kit_l": 39.5},
             "holds_path": "active_holds",
             # drawing: ratios are scale-free, so a proportional drawing is checked without claiming actual size
             "geometry": [
@@ -157,6 +168,7 @@ OBSERVE_FACTS_JS = r"""
   return {
     slots: all('[data-u4-fact]').map(el => ({ fact: el.getAttribute('data-u4-fact'), text: txt(el), unresolved: el.getAttribute('data-u4-unresolved') === '1' })),
     holds: all('[data-u4-hold]').map(el => ({ id: el.getAttribute('data-u4-hold'), text: txt(el) })),
+    derived: all('[data-u4-derived]').map(el => ({ id: el.getAttribute('data-u4-derived'), state: el.getAttribute('data-u4-state'), text: txt(el) })),
     stale: all('[data-u4-stale]').map(txt),
     geom,
   };
@@ -992,17 +1004,42 @@ def input_acceptance_problems(served: List[Dict[str, Any]], accepted: List[Dict[
     return problems
 
 
-INCH_RE = re.compile(r'(\d+(?:\.\d+)?)(?:-(\d+)/(\d+))?\s*"')
+INCH_RE = re.compile(r'([+\-−]?)(\d+(?:\.\d+)?)(?:-(\d+)/(\d+))?\s*"')
 
 
 def parse_inches(text: str) -> float | None:
     m = INCH_RE.search(text or "")
     if not m:
         return None
-    v = float(m.group(1))
-    if m.group(2):
-        v += int(m.group(2)) / int(m.group(3))
-    return v
+    v = float(m.group(2))
+    if m.group(3):
+        v += int(m.group(3)) / int(m.group(4))
+    return -v if m.group(1) in ("-", "−") else v
+
+
+def attic_derived_states(e: Dict[str, Any], basis: Dict[str, float]) -> Dict[str, str]:
+    """The attic guide's printed conclusions, recomputed from the input with the same declared relationships:
+    kit reconciled only for its R6 clear opening; joist bay gate B vs kit width (equal fits, wider backing,
+    narrower header) from the measured B only; furnace passes when width and depth fit the clear opening."""
+    def near(a: Any, b: Any) -> bool:
+        return a is not None and b is not None and abs(float(a) - float(b)) < 1 / 32
+    hw, hl, kw, kl = e.get("hatch_w"), e.get("hatch_l"), e.get("kit_w"), e.get("kit_l")
+    if None in (hw, hl, kw, kl):
+        kit = "unresolved"
+    elif kw <= hw or kl <= hl:
+        kit = "short"
+    else:
+        kit = "reconciled" if all(near(e.get(k), basis[k]) for k in ("hatch_w", "hatch_l", "kit_w", "kit_l")) else "not-reconciled"
+    b = e.get("joist_b")
+    if b is None or kw is None or kit != "reconciled":
+        bay = "unresolved"
+    else:
+        bay = "fits" if near(b, kw) else ("backing" if b > kw else "header")
+    fw, fd = e.get("fur_w"), e.get("fur_d")
+    mw = None if None in (hw, fw) else hw - fw
+    ml = None if None in (hl, fd) else hl - fd
+    fur = "fail" if (mw is not None and mw <= 0) or (ml is not None and ml <= 0) else ("unresolved" if None in (mw, ml) else "pass")
+    return {"kit_state": kit, "bay_decision": bay, "furnace_pass": fur}
 
 
 def json_path(data: Any, path: str) -> tuple:
@@ -1038,7 +1075,11 @@ def fact_binding_problems(spec: Dict[str, Any], served: List[Dict[str, Any]], pa
             problems.append(f"input {f['path']} missing or not a number")
             continue
         expected[f["id"]] = v
+    for cid, (a, b) in (fb.get("computed_facts") or {}).items():
+        if a in expected and b in expected:
+            expected[cid] = None if expected[a] is None or expected[b] is None else float(expected[a]) - float(expected[b])
     obs_slots = [s for p in pages for s in (p.get("facts_observed") or {}).get("slots", [])]
+    obs_derived = [d for p in pages for d in (p.get("facts_observed") or {}).get("derived", [])]
     obs_holds = [h for p in pages for h in (p.get("facts_observed") or {}).get("holds", [])]
     stale = [t for p in pages for t in (p.get("facts_observed") or {}).get("stale", [])]
     geoms = [(p.get("facts_observed") or {}).get("geom", {}) for p in pages]
@@ -1065,13 +1106,28 @@ def fact_binding_problems(spec: Dict[str, Any], served: List[Dict[str, Any]], pa
     rev_slots = [s["text"] for s in obs_slots if s["fact"] == "rev"]
     if not rev_slots or any(t != rev for t in rev_slots):
         problems.append(f"printed data revision {rev_slots[:1]} does not equal the input revision {rev!r}")
-    holds = [h for h in (data.get(fb.get("holds_path", ""), []) or []) if isinstance(h, dict) and "HOLD" in str(h.get("status", ""))]
+    raw_holds = data.get(fb["holds_path"]) if fb.get("holds_path") else []
+    if fb.get("holds_path") and not isinstance(raw_holds, list):
+        problems.append(f"input {fb['holds_path']} missing or not a list (a missing hold list is not 'no holds')")
+        raw_holds = []
+    holds = [h for h in raw_holds if isinstance(h, dict) and "HOLD" in str(h.get("status", ""))]
     for h in holds:
         want = str(h.get("es") if lang == "es" else h.get("en") or "").strip()
         seen = [o for o in obs_holds if o["id"] == str(h.get("id"))]
         summary["holds"][str(h.get("id"))] = bool(seen)
         if not seen or not any(want and want in o["text"] for o in seen):
             problems.append(f"active hold {h.get('id')} is not printed with its {lang.upper()} input text")
+    if fb.get("derived"):
+        want_states = attic_derived_states(expected, fb.get("kit_basis") or {})
+        summary["derived"] = {}
+        for did in fb["derived"]:
+            seen = [d for d in obs_derived if d["id"] == did]
+            got = sorted({d["state"] for d in seen})
+            summary["derived"][did] = {"input_state": want_states.get(did), "printed_states": got}
+            if not seen:
+                problems.append(f"conclusion {did}: not printed")
+            elif got != [want_states.get(did)]:
+                problems.append(f"conclusion {did}: input gives {want_states.get(did)!r} but the sheet prints {got}")
     for g in fb.get("geometry", []):
         first = next((x for x in geoms if g["num"][0] in x and g["den"][0] in x), None)
         a, b = (expected.get(g["facts"][0]), expected.get(g["facts"][1]))
