@@ -919,16 +919,23 @@
     const prod = cfg.selected_tile_product || null;
     const matchTrimArr = prod && Array.isArray(prod.matching_trim_parts) ? prod.matching_trim_parts : [];
     const bullMatch = matchTrimArr.find((p) => /bullnose/i.test(String(p.type || p.name || '')) && Number(p.length_in) > 0);
-    const bullLenIn = (bullMatch && Number(bullMatch.length_in)) || (prod && Number(prod.bullnose_length_in) > 0 ? Number(prod.bullnose_length_in) : 8.0);
-    const bullNetPcs = Math.max(1, Math.ceil(edgeHeightIn / bullLenIn));
-    const bullGrossPcs = Math.ceil(bullNetPcs * (1 + wastePct / 100.0));
+    /* A selected product's bullnose count uses only its own listed matching part or bullnose length. If that length is not
+       established, or bullnose is listed as not available, the count is unresolved. With no selected product the 8" piece is a stated assumption. */
+    const bullLenIn = prod
+      ? (prod.bullnose_available === false ? null : ((bullMatch && Number(bullMatch.length_in)) || (Number(prod.bullnose_length_in) > 0 ? Number(prod.bullnose_length_in) : null)))
+      : 8.0;
+    const bullAssumed = !prod;
+    const bullWhyEn = prod && prod.bullnose_available === false ? 'bullnose listed as not available for this tile' : 'matching bullnose length not listed';
+    const bullWhyEs = prod && prod.bullnose_available === false ? 'bullnose listado como no disponible para este azulejo' : 'largo del bullnose no listado';
+    const bullNetPcs = bullLenIn ? Math.max(1, Math.ceil(edgeHeightIn / bullLenIn)) : null;
+    const bullGrossPcs = bullNetPcs ? Math.ceil(bullNetPcs * (1 + wastePct / 100.0)) : null;
     const pencilSticks12 = Math.max(1, Math.ceil(edgeGrossLF));
     const capSuffixEn = capCeiling ? ' (incl. ceiling cap)' : '';
     const capSuffixEs = capCeiling ? ' (incl. remate techo)' : '';
     let southEdgeLabelEn = 'Ceramic Bullnose';
     let southEdgeLabelEs = 'Bullnose Cerámico';
-    let southEdgeQtyEn = `${bullGrossPcs} pcs (${bullLenIn}" ea · ${edgeNetLF} LF net${capSuffixEn})`;
-    let southEdgeQtyEs = `${bullGrossPcs} pzas (${bullLenIn}" c/u · ${edgeNetLF} LF neto${capSuffixEs})`;
+    let southEdgeQtyEn = bullGrossPcs ? `${bullGrossPcs} pcs (${bullLenIn}" ea${bullAssumed ? ', assumed' : ''} · ${edgeNetLF} LF net${capSuffixEn})` : `count unresolved: ${bullWhyEn} (${edgeNetLF} LF net${capSuffixEn})`;
+    let southEdgeQtyEs = bullGrossPcs ? `${bullGrossPcs} pzas (${bullLenIn}" c/u${bullAssumed ? ', supuesto' : ''} · ${edgeNetLF} LF neto${capSuffixEs})` : `cantidad sin resolver: ${bullWhyEs} (${edgeNetLF} LF neto${capSuffixEs})`;
     if (southEdgeKey === 'ceramic_pencil') {
       southEdgeLabelEn = 'Ceramic Pencil / Quarter-Round';
       southEdgeLabelEs = 'Lápiz / Cuarto de Redondo Cerámico';
@@ -1342,11 +1349,17 @@
 
     /* Live Tile Layout Preview (ONLY drawn when user selects a neutral tile size or looks up a product — blank on startup!) */
     let tilePreviewMarkup = '';
+    /* A selected product draws with its own size. If its size is unknown, nothing is drawn for it; a size the user picks
+       afterwards is drawn as their own sketch and labelled as not the product's size. */
+    let tileSketchOnly = false;
+    const tkSel = (state.takeoff_settings || {}).selected_tile_product || null;
+    const selSizeUnknown = !!(tkSel && !(Number(tkSel.width_in) > 0 && Number(tkSel.height_in) > 0));
     const tileDims = (() => {
       const tk = state.takeoff_settings || {};
       if (tk.selected_tile_product && Number(tk.selected_tile_product.width_in) > 0 && Number(tk.selected_tile_product.height_in) > 0) {
         return [Number(tk.selected_tile_product.width_in), Number(tk.selected_tile_product.height_in)];
       }
+      if (selSizeUnknown) tileSketchOnly = true;
       if (tk.tile_size_key && /^\d+(?:\.\d+)?x\d+(?:\.\d+)?$/.test(tk.tile_size_key)) {
         const parts = tk.tile_size_key.split('x').map(Number);
         return [parts[0], parts[1]];
@@ -1685,6 +1698,9 @@
       <rect data-elem="wall-outline" x="${x0.toFixed(2)}" y="${yCeil.toFixed(2)}" width="${wTot.toFixed(2)}" height="${(fy - yCeil).toFixed(2)}" fill="none" stroke="none"/>
       <rect x="${x0.toFixed(2)}" y="${yCeil.toFixed(2)}" width="${wTot.toFixed(2)}" height="${(yCtr - yCeil).toFixed(2)}" fill="${tilePreviewMarkup ? '#f8fafc' : 'url(#tileGrid)'}" stroke="#475569" stroke-width="0.9"/>
       ${tilePreviewMarkup}
+      ${selSizeUnknown ? `<text x="${(x0 + wTot / 2).toFixed(2)}" y="${(yCtr - 8).toFixed(2)}" text-anchor="middle" font-size="8" font-weight="700" fill="#92400e">${esc(tileSketchOnly && tilePreviewMarkup
+        ? (currentLang === 'es' ? 'Boceto con la medida que elegiste: no es la medida del producto seleccionado (desconocida)' : 'Sketch at the size you chose: not the selected product\'s size (unknown)')
+        : (currentLang === 'es' ? 'Medida del producto seleccionado desconocida: patrón no dibujado' : 'Selected product size unknown: pattern not drawn'))}</text>` : ''}
       <rect x="${x0.toFixed(2)}" y="${yCtr.toFixed(2)}" width="${wTot.toFixed(2)}" height="${(fy - yCtr).toFixed(2)}" fill="#ffffff" stroke="#475569" stroke-width="0.9"/>
 
       ${framingMarkup}
@@ -3449,6 +3465,7 @@
      trim and waste unchanged. Unknown fields stay null; booleans are tri-state. Metal trim parts are kept as product
      evidence and flagged against the project's zero-metal trim rule rather than removed or reworded. */
   const LOOKUP_OUTCOMES = ['matched', 'ambiguous', 'no_match', 'unavailable'];
+  const LOOKUP_SCHEMA = 'unit4-product-lookup/2';
   function triBool(v) {
     if (v === true || v === false) return v;
     if (typeof v === 'string') {
@@ -3499,7 +3516,8 @@
       sku: cleanText(raw.sku) || null,
       kind,
       category,
-      is_tile: kind ? kind === 'tile' : (category ? /tile/i.test(category) : null),
+      /* kind: 'tile' = tile; 'unspecified' = the source did not state a kind (unknown, still selectable); any other kind is not a tile. */
+      is_tile: kind ? (kind === 'tile' ? true : (kind === 'unspecified' ? null : false)) : (category ? /tile/i.test(category) : null),
       identification: ident,
       unknown_fields: Array.isArray(raw.unknown_fields) ? raw.unknown_fields.map((f) => cleanText(f)).filter(Boolean) : [],
       invalid_fields: Array.isArray(raw.invalid_fields) ? raw.invalid_fields.map((f) => cleanText(f && f.field)).filter(Boolean) : [],
@@ -3537,14 +3555,15 @@
       guidance: d.zero_metal_trim_guidance ? String(d.zero_metal_trim_guidance) : null,
       url_not_retrieved: !!(d.input && d.input.url_supplied && d.input.url_retrieved === false)
     };
-    if (LOOKUP_OUTCOMES.includes(d.outcome)) {
+    /* Only a declared unit4-product-lookup/2 result is read as a contract outcome; anything else is an unconfirmed legacy result. */
+    if (d.schema === LOOKUP_SCHEMA && LOOKUP_OUTCOMES.includes(d.outcome)) {
       let outcome = d.outcome;
       let product = outcome === 'matched' ? sanitizeTileProduct(d.product) : null;
       if (outcome === 'matched' && !keepTile(product)) { outcome = 'no_match'; product = null; }
       if (outcome === 'matched' && !product) outcome = 'no_match';
       return Object.assign({ outcome, method, source, proposal: product, candidates: cands, contract: true }, extra);
     }
-    const legacy = d.ok && d.product ? [sanitizeTileProduct(d.product)].filter(keepTile) : [];
+    const legacy = d.product && d.ok !== false && d.outcome !== 'no_match' && d.outcome !== 'unavailable' ? [sanitizeTileProduct(d.product)].filter(keepTile) : [];
     const all = legacy.concat(cands);
     return Object.assign({ outcome: all.length ? 'unconfirmed' : 'unavailable', method, source, proposal: null, candidates: all, contract: false }, extra);
   }
@@ -3759,7 +3778,7 @@
     if (closeupWrap) {
       const edgeMeta = {
         ceramic_bullnose: {
-          badge: es ? `BULLNOSE CERÁMICO (${tk.south_edge_bullnose_pcs} PZAS)` : `CERAMIC BULLNOSE (${tk.south_edge_bullnose_pcs} PCS)`,
+          badge: tk.south_edge_bullnose_pcs ? (es ? `BULLNOSE CERÁMICO (${tk.south_edge_bullnose_pcs} PZAS)` : `CERAMIC BULLNOSE (${tk.south_edge_bullnose_pcs} PCS)`) : (es ? 'BULLNOSE CERÁMICO (CANTIDAD SIN RESOLVER)' : 'CERAMIC BULLNOSE (COUNT UNRESOLVED)'),
           sub1: es ? 'Borde cerámico redondeado · cero metal' : 'Rounded factory glazed edge · zero metal',
           sub2: es ? 'Se integra limpio al muro pintado liso' : 'Softly curves down to the painted drywall',
           note: es
@@ -4147,6 +4166,8 @@
     };
     state.takeoff_settings.selected_tile_product = clean;
     state.takeoff_settings.tile_box_sqft = clean.sqft_per_box;
+    /* The previous size sketch is not this product's size: clear it, so an unknown size stays unknown in the drawing. */
+    if ('tile_size_key' in state.takeoff_settings) state.takeoff_settings.tile_size_key = null;
     hasUnsyncedLocalEdits = true;
     syncFormFromState();
     renderAll();
@@ -4181,6 +4202,15 @@
     } catch (_) {
       result = null;
     }
+    /* The backend's own attempt facts (reason, link not opened, conflicts, guidance) are kept even when offline suggestions are shown. */
+    const backendFacts = result ? {
+      unavailable_reason: result.unavailable_reason || null,
+      url_not_retrieved: !!result.url_not_retrieved,
+      conflicts: Array.isArray(result.conflicts) ? result.conflicts : [],
+      guidance: result.guidance || null,
+      backend_method: result.method || null,
+      backend_source: result.source || null
+    } : null;
     if (!result || result.outcome === 'unavailable') {
       /* Backend unavailable: offer offline catalog suggestions for typed text only. A photo cannot be matched offline. */
       const text = `${body.query || ''} ${body.url || ''}`.trim();
@@ -4188,6 +4218,7 @@
         outcome: 'unavailable', method: null, source: null, proposal: null, candidates: [], contract: false
       };
       result.backendUnavailable = true;
+      if (backendFacts) Object.assign(result, backendFacts);
       if (result.outcome === 'no_match') result.outcome = 'unavailable';
     }
     showLookupOutcome(result);
