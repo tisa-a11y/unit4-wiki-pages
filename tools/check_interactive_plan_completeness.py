@@ -25,6 +25,7 @@ Python 3.9+ standard library only.
 from __future__ import annotations
 
 import argparse
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
@@ -87,21 +88,25 @@ ASSIGNMENT_FIELDS = frozenset({
     "lead_owner_on_site",
 })
 SCHEDULE_FIELDS = frozenset({"scheduled_date", "scheduled_for", "shift", "shift_date", "start_date", "due_date"})
-# Authored action records in a seed: every string they hold (outside provenance) is crew-facing instruction text.
+# Authored action records in a seed. Inside a record only its instruction fields are crew-facing instructions; its
+# guard, hold, check, title and context fields carry facts and constraints (a recorded negative decision, a dated
+# delivery) and are not read as assignments. Explicit assignment/schedule fields keep their role anywhere.
 ACTION_RECORD_PATHS = (
     re.compile(r"^cold_start_playbook\.steps\[\d+\]$"),
-    re.compile(r"^cold_start_playbook\.where_to_start_(?:en|es|ru)$"),
     re.compile(r"^steps_8_phase\[\d+\]$"),
 )
+INSTRUCTION_TEXT_PATHS = (re.compile(r"^cold_start_playbook\.where_to_start_(?:en|es|ru)$"),)
+INSTRUCTION_FIELDS = frozenset({
+    "text", "instruction", "instructions", "actions", "where", "grab", "steps", "steps_en", "steps_es", "steps_ru",
+})
 DERIVED_SEED_KEYS = frozenset({"site_state", "status_sync"})
 PROVENANCE_KEYS = frozenset({"source", "sources", "provenance", "evidence", "history", "revision_history"})
 ISO_DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
-# Plan files: the crew-facing action surface is the 5-slot crew card; explicit assignment/schedule properties are
-# structured. Both are matched by role (element attribute / property name), not by nearby words.
-PLAN_SLOT_BLOCK_RE = re.compile(
-    r"<(?P<tag>[a-z0-9]+)\b[^>]*\bdata-crew-slot=['\"](?:where|grab|actions|guard|check)['\"][^>]*>(?P<inner>.*?)</(?P=tag)>",
-    re.IGNORECASE | re.DOTALL,
-)
+# Plan files: the crew-facing instruction surface is the static 5-slot crew card's where/grab/actions slots (guard and
+# check slots carry holds and verification facts); explicit assignment/schedule properties are structured. Both are
+# matched by role (element attribute / property name), not by nearby words. Slots are read from plan HTML files with
+# a nesting-aware parser, so a nested element's close does not end the slot.
+INSTRUCTION_SLOTS = frozenset({"where", "grab", "actions"})
 _PLAN_ROLE_NAMES = "|".join(sorted(ASSIGNMENT_FIELDS | SCHEDULE_FIELDS, key=len, reverse=True))
 PLAN_ROLE_PROP_RE = re.compile(
     r"""(?:\b(?P<k>""" + _PLAN_ROLE_NAMES + r""")["']?\s*[:=]\s*"""
@@ -109,33 +114,41 @@ PLAN_ROLE_PROP_RE = re.compile(
     r"""(?P<q>["'`])(?P<v>[^"'`]*)(?P=q)"""
 )
 CREW_DATE_COVERAGE_PLAN = (
-    "crew/date rule (plan files): machine-checked = static data-crew-slot blocks and explicit assignment/schedule "
-    "properties; other plan text (labels, notes, provenance, script-built text) is not machine-classified and needs "
-    "content review"
+    "crew/date rule (plan files): machine-checked = the where/grab/actions data-crew-slot elements of plan HTML files "
+    "and explicit assignment/schedule properties; guard/check slots and other plan text (labels, notes, provenance, "
+    "script-built text) are not machine-classified and need content review"
 )
 CREW_DATE_COVERAGE_SEED = (
-    "crew/date rule (seed JSON): machine-checked = assignment/schedule fields and authored action records "
-    "(cold_start_playbook steps and where_to_start, steps_8_phase); holds, decisions, measurements, sources and the "
-    "derived site_state/status_sync are facts and are not checked"
+    "crew/date rule (seed JSON): machine-checked = assignment/schedule fields and the instruction fields of authored "
+    "action records (cold_start_playbook steps and where_to_start, steps_8_phase: actions/instruction/text/where/grab/"
+    "steps_*); guard/check/hold/title/context fields, holds, decisions, measurements, sources and the derived "
+    "site_state/status_sync are not machine-classified"
 )
 
 
 def _role_strings(node: Any, path: str, role: str) -> List[Tuple[str, str, str]]:
-    """(role, path, text) for every string under a role-bound node; provenance subtrees skipped, and a nested
-    assignment/schedule field keeps its own role."""
+    """(role, path, text) for checked strings under a node. Provenance subtrees are skipped; an assignment/schedule
+    field takes its own role; an instruction field inside a record becomes 'action'; anything else inherits the
+    current role, and strings with no role are not checked."""
     if isinstance(node, str):
-        return [(role, path, node)]
+        return [(role, path, node)] if role else []
     if isinstance(node, Mapping):
-        return [x for k, v in node.items() if str(k) not in PROVENANCE_KEYS
-                for x in _role_strings(v, f"{path}.{k}", "schedule" if str(k) in SCHEDULE_FIELDS
-                                       else "assignment" if str(k) in ASSIGNMENT_FIELDS else role)]
+        out: List[Tuple[str, str, str]] = []
+        for k, v in node.items():
+            k = str(k)
+            if k in PROVENANCE_KEYS:
+                continue
+            sub_role = ("schedule" if k in SCHEDULE_FIELDS else "assignment" if k in ASSIGNMENT_FIELDS
+                        else "action" if k in INSTRUCTION_FIELDS and not role else role)
+            out.extend(_role_strings(v, f"{path}.{k}", sub_role))
+        return out
     if isinstance(node, list):
         return [x for i, v in enumerate(node) for x in _role_strings(v, f"{path}[{i}]", role)]
     return []
 
 
 def _seed_crew_date_targets(node: Any, path: str = "") -> List[Tuple[str, str, str]]:
-    """(role, path, text) for assignment/schedule fields and authored action records; derived and provenance skipped."""
+    """(role, path, text) for assignment/schedule fields and the instruction fields of authored action records."""
     out: List[Tuple[str, str, str]] = []
     if isinstance(node, Mapping):
         for k, v in node.items():
@@ -143,25 +156,69 @@ def _seed_crew_date_targets(node: Any, path: str = "") -> List[Tuple[str, str, s
             if (not path and k in DERIVED_SEED_KEYS) or k in PROVENANCE_KEYS:
                 continue
             sub = f"{path}.{k}" if path else k
-            role = ("schedule" if k in SCHEDULE_FIELDS else "assignment" if k in ASSIGNMENT_FIELDS
-                    else "action" if any(r.match(sub) for r in ACTION_RECORD_PATHS) else "")
-            if role:
-                out.extend(_role_strings(v, sub, role))
+            if k in SCHEDULE_FIELDS or k in ASSIGNMENT_FIELDS:
+                out.extend(_role_strings(v, sub, "schedule" if k in SCHEDULE_FIELDS else "assignment"))
+            elif any(r.match(sub) for r in INSTRUCTION_TEXT_PATHS):
+                out.extend(_role_strings(v, sub, "action"))
             else:
                 out.extend(_seed_crew_date_targets(v, sub))
     elif isinstance(node, list):
         for i, v in enumerate(node):
             sub = f"{path}[{i}]"
             if any(r.match(sub) for r in ACTION_RECORD_PATHS):
-                out.extend(_role_strings(v, sub, "action"))
+                out.extend(_role_strings(v, sub, ""))
             else:
                 out.extend(_seed_crew_date_targets(v, sub))
     return out
 
 
-def _plan_crew_date_targets(raw_text: str) -> List[Tuple[str, str]]:
-    """(role, text) for static crew-slot blocks and explicit assignment/schedule properties in one plan file."""
-    out: List[Tuple[str, str]] = [("action", _strip_tags(m.group("inner"))) for m in PLAN_SLOT_BLOCK_RE.finditer(raw_text)]
+_VOID_TAGS = frozenset({"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source",
+                        "track", "wbr"})
+
+
+class _CrewSlotExtractor(HTMLParser):
+    """Collects the full text of each data-crew-slot element, closing it at its matching end tag."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.stack: List[Tuple[str, Optional[str]]] = []
+        self.slots: List[Tuple[str, List[str]]] = []
+        self._open: List[int] = []
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+        if tag in _VOID_TAGS:
+            return
+        self.handle_data(" ")
+        slot = dict(attrs).get("data-crew-slot")
+        self.stack.append((tag, slot))
+        if slot is not None:
+            self.slots.append((slot.strip().lower(), []))
+            self._open.append(len(self.slots) - 1)
+
+    def handle_endtag(self, tag: str) -> None:
+        if not any(t == tag for t, _ in self.stack):
+            return
+        self.handle_data(" ")
+        while self.stack:
+            t, slot = self.stack.pop()
+            if slot is not None:
+                self._open.pop()
+            if t == tag:
+                break
+
+    def handle_data(self, data: str) -> None:
+        for i in self._open:
+            self.slots[i][1].append(data)
+
+
+def _plan_crew_date_targets(raw_text: str, *, is_html: bool) -> List[Tuple[str, str]]:
+    """(role, text) for instruction crew-slot elements (plan HTML files) and explicit assignment/schedule properties."""
+    out: List[Tuple[str, str]] = []
+    if is_html:
+        parser = _CrewSlotExtractor()
+        parser.feed(raw_text)
+        parser.close()
+        out.extend(("action", " ".join("".join(parts).split())) for slot, parts in parser.slots if slot in INSTRUCTION_SLOTS)
     for m in PLAN_ROLE_PROP_RE.finditer(raw_text):
         name = (m.group("k") or m.group("a") or "").replace("-", "_")
         out.append(("schedule" if name in SCHEDULE_FIELDS else "assignment", m.group("v")))
@@ -262,7 +319,7 @@ def _scan_text_hygiene(
         )
     scan_target = visible_text if visible_text else raw_text
     if forbid_crew_and_dates and is_plan_dir_file:
-        for role, txt in _plan_crew_date_targets(raw_text):
+        for role, txt in _plan_crew_date_targets(raw_text, is_html=label.lower().endswith((".html", ".htm"))):
             m_crew = PLAN_HARDCODED_CREW_RE.search(txt)
             if m_crew:
                 errors.append(
