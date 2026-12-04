@@ -376,7 +376,7 @@ flowchart LR
    - `code-design-and-pm-governance`: `closein_gate_and_scale_datum_calc.py`, `inventory_and_takeoff_calc.py`
 4. **Canonical Build & Validation Commands:**
    - Validate isolation & schemas: `python3 work-control/specialist_suite.py validate` (`status: "PASS"`, `207` files, `0` errors) & `python3 work-control/test_specialist_suites.py` (`4/4` tests `OK`).
-   - Rebuild Unified `R6` Plugin (`391` files): `python3 work-control/build_chatgpt_specialist_plugin.py`.
+   - Unit 4 specialist plugin: built from master-library (`tools/unit4-specialist-plugin/build_v634.py` plus its `overlay/`) by the package owner (6d), and installed through the reviewed installer. The current release line is 6.3.x, with 6.3.7 pending. The former `work-control/build_chatgpt_specialist_plugin.py` was retired on 2026-12-04 (reversible archive `~/.local/share/retired/20261204-unit4-ugk-r6-plugin-builder`); do not recreate it.
    - Rebuild Consumer Gemini Notebook Handbooks (`8` handbooks): `python3 work-control/build_gemini_notebook_corpus.py`.
    - **Isolated Test Virtualenv Dependencies (`work-control/requirements-dev.txt`, `2026-11-30` Codex PM Note):** Crew Wiki pixel screenshot-comparison gates (`tools/usability_gate.py` `gate_12_visual_baselines_report`) and browser E2E (`tests/test_unit4_browser_e2e.py`) require `Pillow>=13.0.0` and `playwright>=1.49.0` installed inside an **isolated `.venv`** (`python3 -m venv .venv && .venv/bin/pip install -r work-control/requirements-dev.txt` — never system-wide). All `:8791`/`:8444` runtime servers and all `18` ChatGPT/Codex Plugin `R6` (`/mnt/data`) calculators remain `100%` zero-dependency Python stdlib.
 
