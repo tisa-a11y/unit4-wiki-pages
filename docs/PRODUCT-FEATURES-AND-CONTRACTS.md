@@ -74,8 +74,8 @@ Per cross-family review (`gpt-6-astra`), **asset availability (`HEAD 200`) is ne
 | :--- | :--- | :--- | :--- |
 | Live wiki and plan assets | Published page read; the pin and AI-helper scripts are byte-identical to the repo source | Deployed | None for availability |
 | Voice/intake service | `GET /api/unit4/health`: HTTP 200, `r9-voice-18tools-persistent-live-ai`, voice token configured, triage folder ready, 18 tool names | Deployed | A successful live audio turn and each advertised tool's behaviour are **unverified** (root) |
-| Ask about a spot (embedded plan) | Source read | Deployed with a known limit: from a cold start the question is placed in the helper but the assistant does not start | Fix W2 implemented in source (unit4-wiki-pages PR #1), **not yet deployed** (root integration) |
-| Stand-alone plan helper actions | Source read | Deployed with a known limit: some actions report success without acting | Fix W3 implemented in source (PR #1), **not yet deployed** |
+| Ask about a spot (embedded plan) | Source review (root R3 PASS); deployed bytes read back equal to `main` 17c85bd on 2026-12-04 | Deployed (W2): the question waits in the helper box until the person taps ↑ or **Start voice**, and a failed start keeps it | A real use from a phone is **unverified** |
+| Stand-alone plan helper actions | Same review and readback | Deployed (W3): each page offers only the actions it can carry out; refused or unsupported actions report `performed: false` | A real use is **unverified** |
 | Pin correction completion | An existing job returns `completed`; the page treats only `pushed`/`applied` as success | Deployed with a known limit | W1 waits on the backend result contract (405, `unit4-bi4.3`) |
 | New question, correction or voice turn end to end | Not performed (no browser/microphone available to the reviewer; no test construction records created) | **Unverified** | One real authorized event each (root) |
 | Physical iPhone/iPad microphone and camera permission (D-1) | Not performed | **Unverified** | On-device check |
@@ -117,7 +117,7 @@ This is the wiki's own Gemini Live bridge through the Mac mini, not the Gemini a
 | PM tasks | Wiki shell only: `load_pm_skill`, and PIN-gated `apply_pm_action`, which stages task content through its backend action | Not general control of project tools. |
 | Remembering | Submitted intake records persist | A conversation alone is not a durable record unless an actual logging step returns a receipt. |
 
-**Embedded versus stand-alone.** Inside the wiki shell, plan pages forward questions to the shell's helper. A stand-alone plan page runs its own helper and offers only the actions that page can carry out; once W3 is deployed, anything else is answered as not available there. **Ask** from a plan: today, from a cold start the question is placed in the helper but the assistant does not start (known limit). With W2 deployed, the question waits in the box until the person taps ↑ for a written wiki answer or **Start voice**. Pin dictation uses the browser's speech recognition, which is separate from Gemini Live.
+**Embedded versus stand-alone.** Inside the wiki shell, plan pages forward questions to the shell's helper. A stand-alone plan page runs its own helper and offers only the actions that page can carry out; anything else is answered as not available there (W3, deployed 2026-12-04). **Ask** from a plan (W2, deployed 2026-12-04): the question waits in the helper box until the person taps ↑ for a written wiki answer or **Start voice**; a failed start keeps it. Pin dictation uses the browser's speech recognition, which is separate from Gemini Live.
 
 ---
 
