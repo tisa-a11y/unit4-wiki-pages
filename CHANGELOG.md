@@ -5,6 +5,14 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-04 — K-S4 printed sheets: readable holds; no on-screen directions on paper (`jg-gcl.61.4`)
+
+- **What:** two print regions from root's visual readback of the delivered R7 sheets (`P4-KS4-FINAL-DELIVERED-READABILITY-R1.md`, `fb5ae186`).
+  - **Holds:** the hold header shows authored hold Markdown as words with real links. A link labelled only by a Todoist ID reads "Todoist card" / "tarjeta de Todoist", other labels stay, and `**` and backticks are formatting. On paper, each row (plan data, each hold, notes) is its own line in the hold bar (`hold_lines`, K-S4 only), and the PDF keeps the links. The governing hold text is unchanged. The printed-hold check applies the same transform to the input text, and the manifest records every hold's original link labels and URLs (`printed_fact_check.hold_links`).
+  - **Sheet 5:** with no tile chosen, paper says "tile not chosen" and "choose size or product in the live plan" (ES: "azulejo sin elegir" / "elige azulejo en el plano en vivo"), and the step heading says the tile is not chosen on paper. The "pick … below" / "search a product, then calculate" directions stay on the live page only (`no-print` in drawings, the new `u4-live-only` in headings; `u4-print-only` holds the paper wording). Nothing is chosen and no quantity is released.
+  - **8 pt floor:** a raised drawing label is never rounded below the floor; this applies only where normal rounding would land under 8 pt.
+- **Checked** (repo data, offline): K-S4 EN+ES complete, 5 sheets, 19/19, smallest drawing text 8.0017 pt. No raw Markdown or bare Todoist IDs in the hold bars; no live-only directions on paper. The attic output is identical apart from the producer script embedded in it.
+
 ## 2026-12-04 — P4 S3 kitchen K-S4: printed guide bound to the plan data
 
 - **What:**
