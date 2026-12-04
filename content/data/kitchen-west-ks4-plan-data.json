@@ -209,7 +209,7 @@
     "active_holds": [
       "**Drywall Delivery Status & Reopened Layout/Plumbing Photo Gate — tile phase (`6j4MfhQpv35CcJC7`):** **Lowe's reports delivered (prior check); onsite count, condition, and dry staging not yet confirmed**…",
       "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
-      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
+      "✅ Subpanel location at **`Subpanel` (dining-side wall)** — side-entry details and blocking on `Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
@@ -245,7 +245,7 @@
     "active_holds": [
       "**Drywall Delivery Status & Reopened Layout/Plumbing Photo Gate — tile phase (`6j4MfhQpv35CcJC7`):** **Lowe's reports delivered (prior check); onsite count, condition, and dry staging not yet confirmed**…",
       "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
-      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
+      "✅ Subpanel location at **`Subpanel` (dining-side wall)** — side-entry details and blocking on `Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
@@ -256,6 +256,6 @@
   "active_holds": [
     "Drywall delivery is indoor staging only (41 regular 1/2\" + 2 Mold Guard 1/2\" sheets, [6j4MfhQpv35CcJC7](https://app.todoist.com/app/task/6j4MfhQpv35CcJC7)) — close zero walls until rough-in and open-wall tape-measure verification photos pass; see STATUS-NOW.md for current delivery window.",
     "Kitchen West & Whole-Unit Rough-In Gate: Reconcile full-L kitchen floor/wall mockup photos ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and verify post-raise Zephyr ZSA-E30AS hood ceiling gap ([6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7)) before duct tie-in or wall closure; see STATUS-NOW.md for active sequence.",
-    "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel."
+    "Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel."
   ]
 }

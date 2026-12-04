@@ -25,6 +25,8 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
   - `README.md` states source versus copies.
   - Repo rule 3 (`AGENTS.md` / `CLAUDE.md`) is updated for Subpanel wording.
   - The P5 draft `d3a81b63` (builder → DIY → onsite; 1:1, page-count, title-block, word-limit and publication-evidence contradictions) is folded into the style guide and backend docs.
+- **Subpanel wording (Tisa: one subpanel, so call it Subpanel):** 662 display-text replacements in 74 repo files (content pages and data, plan renderers, the template, docs, the PDF generator titles, and test/checker messages). "Dining Subpanel" / "Subtablero (del) Comedor" become "Subpanel" / "Subtablero". `build.py` maps retired `D04` to "Subpanel". Plan ID `dining-subpanel`, element IDs, file names and circuit/equipment identifiers are unchanged. History sections and `CHANGELOG.md` are kept as written. Published PDFs are not regenerated here; they are re-rendered at publication. The governing project records with the old wording go through their owners' routes.
+- **Todoist (Tisa, 2026-12-04):** spec §2.11 states the human-trigger policy and the current implementation gap (`stage_new_task` has no trusted human binding yet; containment is 405's).
 - **Why:** P5 content plan r2 13cd6469 accepted with constraints P5-6D-1..4 (P5-WIKI-CONTENT-PLAN-ACCEPTANCE 10a97fdd).
 - **Evidence:** `build.py --check`. Help block rendered at 390 px and 1440 px in EN and ES, with no horizontal overflow; dialog link labels checked.
 

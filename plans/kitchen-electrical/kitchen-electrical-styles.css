@@ -429,7 +429,7 @@ textarea:focus-visible {
 .south-drag-bar[hidden] { display: none; }
 .south-drag-bar input[type="range"] { width: 110px; accent-color: var(--blueprint); }
 
-/* East Wall Dining Subpanel Flip Bar (visible on East view) */
+/* East Wall Subpanel Flip Bar (visible on East view) */
 .east-flip-bar {
   padding: 7px 12px;
   background: #fef2f2;
@@ -1019,7 +1019,7 @@ textarea:focus-visible {
   .svg-stage { max-width: 7.9in; border: none; }
   #kitchen-elec-svg { width: 100%; max-height: 9.75in; }
 
-  /* Page 2: Dining Subpanel 20-Space Schedule + Active Holds + Live Manhattan Cable & Material Takeoff (Strictly 2 Letter Pages) */
+  /* Page 2: Subpanel 20-Space Schedule + Active Holds + Live Manhattan Cable & Material Takeoff (Strictly 2 Letter Pages) */
   .photo-panel { display: none !important; }
   .print-panel { border: 1px solid #cbd5e1; border-radius: 4px; margin-bottom: 2pt; break-inside: avoid; }
   .print-keep-head { display: flex !important; padding: 1.6pt 5pt; }

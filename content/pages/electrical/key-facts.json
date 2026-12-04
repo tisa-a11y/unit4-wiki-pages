@@ -1,7 +1,7 @@
 [
   {
-    "kEn": "Dining Subpanel",
-    "kEs": "Subtablero Comedor",
+    "kEn": "Subpanel",
+    "kEs": "Subtablero",
     "kRu": "Щиток столовой",
     "vEn": "Eaton BRP20L125G (20-space) · East face into Dining (84\" N of SW, 65\" CL)",
     "vEs": "Eaton BRP20L125G (20 espacios) · Cara Este al Comedor (84\" N de SO, eje 65\")",
@@ -19,8 +19,8 @@
     "kEn": "Reference Sheets (Rev R9)",
     "kEs": "Hojas de Referencia (Rev R9)",
     "kRu": "Справочные листы (Ред. R9)",
-    "vEn": "E-01 to E-06 (6-Page EN/ES PDF) + Dining Subpanel Plan",
-    "vEs": "E-01 a E-06 (PDF 6 páginas EN/ES) + Plan del Subtablero Comedor",
+    "vEn": "E-01 to E-06 (6-Page EN/ES PDF) + Subpanel Plan",
+    "vEs": "E-01 a E-06 (PDF 6 páginas EN/ES) + Plan del Subtablero",
     "vRu": "E-01–E-06 (6-стр. PDF EN/ES) + План щитка столовой"
   },
   {

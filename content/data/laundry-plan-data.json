@@ -409,7 +409,7 @@
         "source_id": "laundry_precut_review_20261123"
       },
       "electrical_circuit_14": {
-        "action": "Single 20A 12/2 duplex on East/Right wall @ 38 in AFF with GFCI at Dining Subpanel (supersedes two-circuit LAUN-W/LAUN-D)",
+        "action": "Single 20A 12/2 duplex on East/Right wall @ 38 in AFF with GFCI at Subpanel (supersedes two-circuit LAUN-W/LAUN-D)",
         "status": "LOCKED",
         "source_id": "laundry_precut_review_20261123"
       }
@@ -520,7 +520,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from Dining Subpanel BRN120A1CS (Panel DF) rises into Attic -> runs orthogonally East along Hallway joists to Laundry East wall -> drops to 1x Plain White TR Duplex @ 38 in AFF serving both 120V plugs of LG WashTower while clearing the 8-1/4 in Murphy frame.",
+      "en": "Dedicated 12/2 Yellow from Subpanel BRN120A1CS (Panel DF) rises into Attic -> runs orthogonally East along Hallway joists to Laundry East wall -> drops to 1x Plain White TR Duplex @ 38 in AFF serving both 120V plugs of LG WashTower while clearing the 8-1/4 in Murphy frame.",
       "es": "Línea dedicada 12/2 Amarillo desde BRN120A1CS sube al ático -> corre ortogonalmente al Este por vigas hasta el muro Este de Lavandería -> baja a 1 contacto doble blanco TR @ 38 pulg. AFF para ambos enchufes 120V de la LG WashTower librando las 8-1/4 pulg. del marco Murphy.",
       "ru": "Выделенный 12/2 жёлтый от BRN120A1CS по чердаку на восток до восточной стены прачечной -> спуск к 1 двойной белой розетке TR @ 38\" AFF для обеих вилок 120В LG WashTower вне зоны 8-1/4\" двери Murphy."
     }
@@ -941,7 +941,7 @@
         "y_in": 44.0,
         "provenance": "owner-locked",
         "label": {
-          "en": "LAUN-1 — 1× Plain White TR Duplex @ 38\" AFF (both 120V LG WKG101HVA plugs; DF at Dining Subpanel #14; clears 8-1/4\" Murphy door)",
+          "en": "LAUN-1 — 1× Plain White TR Duplex @ 38\" AFF (both 120V LG WKG101HVA plugs; DF at Subpanel #14; clears 8-1/4\" Murphy door)",
           "es": "LAUN-1 — 1× Contacto Blanco TR a 38\" AFF (ambos enchufes LG WKG101HVA; DF en Subtablero #14; libra puerta Murphy 8-1/4\")",
           "ru": "LAUN-1 — 1× белая розетка TR на 38\" AFF (обе вилки LG WKG101HVA; АВДТ в щите #14; не мешает двери Murphy 8-1/4\")"
         }

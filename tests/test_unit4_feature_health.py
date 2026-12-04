@@ -755,7 +755,7 @@ class LocalGovernanceHealthTests(unittest.TestCase):
             p = SMB_ROOT / rel
             self.assertTrue(p.is_file(), msg=f"Missing electrical master doc: {rel}")
             txt = p.read_text(encoding="utf-8")
-            self.assertNotIn("D04", txt, msg=f"Retired 'D04' label found in {rel} (must use Dining Subpanel / Subpanel / Subtablero)")
+            self.assertNotIn("D04", txt, msg=f"Retired 'D04' label found in {rel} (must use Subpanel / Subpanel / Subtablero)")
 
 
 if __name__ == "__main__":

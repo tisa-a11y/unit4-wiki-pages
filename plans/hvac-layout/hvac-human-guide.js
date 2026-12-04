@@ -471,7 +471,7 @@
         "Подрядчик NEXT поставляет и монтирует: горизонтальную чердачную печь, настенный термостат, пленумы и утеплённые воздуховоды (3 притока, 1 обратка в коридоре, 1 переток спальни)."
       ),
       L(
-        "NEXT supplies & installs: horizontal sidewall exhaust out exterior wall (zero flat-roof cuts) + locked 80A (#4 AWG Cu in 1\" EMT) exterior feeder to Unit 4 Dining Subpanel.",
+        "NEXT supplies & installs: horizontal sidewall exhaust out exterior wall (zero flat-roof cuts) + locked 80A (#4 AWG Cu in 1\" EMT) exterior feeder to Unit 4 Subpanel.",
         "NEXT suministra e instala: salida lateral horizontal por muro exterior (cero cortes en el techo plano) + alimentador exterior 80A (#4 AWG Cu en EMT 1\") hacia el Subpanel Comedor.",
         "Подрядчик NEXT поставляет и монтирует: горизонтальный боковой дымоотвод через наружную стену (ноль проходок плоской кровли) + линию питания 80A (#4 AWG Cu в трубе 1\") к щиту столовой."
       ),

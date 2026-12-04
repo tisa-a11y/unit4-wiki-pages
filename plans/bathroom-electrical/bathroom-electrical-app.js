@@ -244,7 +244,7 @@
       '<polyline class="u4-orth-route" points="' + bltPts + '" fill="none" stroke="#0f766e" stroke-width="2.3" stroke-dasharray="6 3"/>' +
       '<polyline class="u4-orth-route" points="' + b20Pts + '" fill="none" stroke="#b45309" stroke-width="2.1" stroke-dasharray="4 3"/>' +
       '<rect x="' + (bx(50) - 96).toFixed(1) + '" y="' + by(H + 22).toFixed(1) + '" width="192" height="24" rx="5" fill="#fef08a" stroke="#b45309" stroke-width="1.8"/>' +
-      '<text x="' + bx(50).toFixed(1) + '" y="' + (by(H + 22) + 10).toFixed(1) + '" text-anchor="middle" font-size="7.7" font-weight="800" fill="#713f12">↑ FROM DINING SUBPANEL #13 (BR120 20A)</text>' +
+      '<text x="' + bx(50).toFixed(1) + '" y="' + (by(H + 22) + 10).toFixed(1) + '" text-anchor="middle" font-size="7.7" font-weight="800" fill="#713f12">↑ FROM SUBPANEL #13 (BR120 20A)</text>' +
       '<text x="' + bx(50).toFixed(1) + '" y="' + (by(H + 22) + 19.5).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="700" fill="#92400e">~45 ft Attic Run (Hallway SE — Not in Bathroom)</text>' +
       '<g data-dev-id="JB-BATH">' +
       '<line x1="' + bx(jbX).toFixed(1) + '" y1="' + by(jbDrawY).toFixed(1) + '" x2="' + bx(36).toFixed(1) + '" y2="' + by(44).toFixed(1) + '" stroke="#b45309" stroke-width="1.4" stroke-dasharray="2 2"/>' +
@@ -467,7 +467,7 @@
           },
           {
             id: "e1b",
-            en: "Pull 45 ft YELLOW 12/2 from Dining Subpanel #13 to JB-BATH and splice BSW, V1, and T1 legs in 3× Wago 221-415.",
+            en: "Pull 45 ft YELLOW 12/2 from Subpanel #13 to JB-BATH and splice BSW, V1, and T1 legs in 3× Wago 221-415.",
             es: "Tender 45 pies de AMARILLO 12/2 del Subtablero #13 a JB-BATH y conectar BSW, V1 y T1 con 3× Wago 221-415.",
             ru: "Протяните 45 фут ЖЁЛТЫЙ 12/2 от щита #13 в JB-BATH и соедините BSW, V1 и T1 через 3× Wago 221-415."
           },

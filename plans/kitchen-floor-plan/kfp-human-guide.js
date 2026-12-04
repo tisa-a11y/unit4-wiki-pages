@@ -150,11 +150,11 @@
           ? "Заканчивается на " + southWithOverhang + "\" со свесом столешницы 1\" — не задевает наличник задней двери (114\")."
           : "Заканчивается на " + southWithOverhang + "\" со свесом 1\" — УПИРАЕТСЯ в наличник двери (114\")! Выберите модуль 6\" или проверьте рулеткой." },
       { id: "E-B1", wall: "East", start: 0, w: 36, d: 24, status: "hold",
-        en: "East Corner Return (Dining Subpanel Behind Wall)",
+        en: "East Corner Return (Subpanel Behind Wall)",
         es: "Retorno Esquinero Este (Subpanel Comedor Atrás)",
         ru: "Восточное крыло угла (за стеной щит столовой)",
-        noteEn: "STOP: Dining Subpanel & 15-cable riser sit behind wall 13\"–27-1/2\" N from SE. NO screws 53\"–121-1/2\" high (1/16\" steel plates)!",
-        noteEs: "ALTO: Subtablero Comedor y subida están atrás entre 13\"–27-1/2\" N desde SE. ¡CERO tornillos entre 53\" y 121-1/2\" (placas 1/16\")!",
+        noteEn: "STOP: Subpanel & 15-cable riser sit behind wall 13\"–27-1/2\" N from SE. NO screws 53\"–121-1/2\" high (1/16\" steel plates)!",
+        noteEs: "ALTO: Subtablero y subida están atrás entre 13\"–27-1/2\" N desde SE. ¡CERO tornillos entre 53\" y 121-1/2\" (placas 1/16\")!",
         noteRu: "СТОП: Щит столовой и стояк находятся за стеной на 13\"–27-1/2\" С от ЮВ. БЕЗ саморезов на высоте 53\"–121-1/2\" (стальные пластины 1/16\")!" },
       { id: "E-B2", wall: "East", start: 36, w: 18, d: 24, status: "locked",
         en: "18\" East Drawer Base Cabinet",
@@ -668,7 +668,7 @@
     } else if (state.step === "walls") {
       titleTxt = L("Elevation by Wall & Site Photo", "Elevación por Muro y Foto Real", "Развёртки по стенам и фото объекта");
       subTxt = L(
-        "Switch walls to check window center, former pie-safe closure and Dining Subpanel electrical no-screw zone",
+        "Switch walls to check window center, former pie-safe closure and Subpanel electrical no-screw zone",
         "Cambia de muro para ver ventana, alacena existente y zona sin tornillos del Subpanel Comedor",
         "Переключайте стены для проверки оси окна, зашивки прежней ниши и запретной зоны щита столовой"
       );
@@ -734,7 +734,7 @@
           : '<div class="u4h-info-box">' +
               '<div class="u4h-info-title">' + L("Critical East Wall Rules", "Reglas críticas del Muro Este", "Критические правила восточной стены") + "</div>" +
               '<ul class="u4h-info-list">' +
-                "<li><strong>" + L("Dining Subpanel & Riser (13\"–27-1/2\" N):", "Subtablero y Subida (13\"–27-1/2\" N):", "Щит и стояк (13\"–27-1/2\" С):") + "</strong> " +
+                "<li><strong>" + L("Subpanel & Riser (13\"–27-1/2\" N):", "Subtablero y Subida (13\"–27-1/2\" N):", "Щит и стояк (13\"–27-1/2\" С):") + "</strong> " +
                   L(
                     "Armor 77\"–121-1/2\" riser in 1/16\" steel plates and drive zero screws between 53\" and 121-1/2\" high.",
                     "Protege la subida 77\"–121-1/2\" con placas de acero 1/16\" y mete cero tornillos entre 53\" y 121-1/2\".",
@@ -827,7 +827,7 @@
         },
         {
           k: "c4",
-          en: "4. East Wall Dining Subpanel & Riser Zone (NO Screws 53\"–121-1/2\" High)",
+          en: "4. East Wall Subpanel & Riser Zone (NO Screws 53\"–121-1/2\" High)",
           es: "4. Subtablero y Subida Muro Este (CERO Tornillos 53\"–121-1/2\" de Altura)",
           ru: "4. Запретная зона щита и стояка Востока (БЕЗ саморезов 53\"–121-1/2\" от пола)",
           dEn: "Mark 13\"–27-1/2\" from SE with painter's tape and 1/16\" steel plates before hanging East cabinets.",
@@ -873,7 +873,7 @@
         "</div>" +
         stepPills +
         inner +
-        renderCanonical5SlotSummary("Stand inside Kitchen; measure East & South runs from SE inside corner 0\" and West range wall from SW jog 0\" (+t off bare subfloor).", "Laser level, 25-ft tape, blue painter's tape, story pole, and 1/16\" steel protection plates for East 13\"\u201327.5\" N \u00d7 53\"\u2013121.5\" AFF.", ["Blue-tape full L-layout (36\" corner, 12\" trash, 24\" finished-front DW, 30\" sink, 18\" E-B2, 28\" fridge).", "Verify >= 32\"\u201336\" clear walkway and South casing clearance <= 114\" W.", "Armor East 13\"\u201327.5\" N \u00d7 53\"\u2013121.5\" AFF subpanel & riser zone before hanging E-U2."], "Never drive cabinet or drywall screws into East 13\"\u201327.5\" N \u00d7 53\"\u2013121.5\" AFF behind Dining Subpanel and its 15 vertical home runs.", "Full-L blue-tape mockup and South window centerline photographed with readable tape measure.", "kitchen-floor-plan") + pager +
+        renderCanonical5SlotSummary("Stand inside Kitchen; measure East & South runs from SE inside corner 0\" and West range wall from SW jog 0\" (+t off bare subfloor).", "Laser level, 25-ft tape, blue painter's tape, story pole, and 1/16\" steel protection plates for East 13\"\u201327.5\" N \u00d7 53\"\u2013121.5\" AFF.", ["Blue-tape full L-layout (36\" corner, 12\" trash, 24\" finished-front DW, 30\" sink, 18\" E-B2, 28\" fridge).", "Verify >= 32\"\u201336\" clear walkway and South casing clearance <= 114\" W.", "Armor East 13\"\u201327.5\" N \u00d7 53\"\u2013121.5\" AFF subpanel & riser zone before hanging E-U2."], "Never drive cabinet or drywall screws into East 13\"\u201327.5\" N \u00d7 53\"\u2013121.5\" AFF behind Subpanel and its 15 vertical home runs.", "Full-L blue-tape mockup and South window centerline photographed with readable tape measure.", "kitchen-floor-plan") + pager +
       "</div>";
 
     host.querySelectorAll("[data-step]").forEach(function (b) {
@@ -1097,7 +1097,7 @@
           }
           return lang === "es"
             ? ["¿Cabe la caja de 12\" junto a la puerta?", "¿Dónde está la zona sin tornillos del subpanel?", "¿Por qué está en pausa la plomería de tarja?"]
-            : ["Does the 12\" end box clear the rear door?", "Where is the Dining Subpanel no-screw zone?", "Why is South sink plumbing on hold?"];
+            : ["Does the 12\" end box clear the rear door?", "Where is the Subpanel no-screw zone?", "Why is South sink plumbing on hold?"];
         }
       });
     }

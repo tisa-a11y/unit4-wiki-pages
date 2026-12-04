@@ -32,8 +32,8 @@
         },
         {
           "done": false,
-          "en": "Hold electrical, plumbing and gas placement until the revised cabinet layout is reconciled; frame the Dining Subpanel panel wall with its side-entry hold",
-          "es": "Esperar para ubicar instalaciones eléctricas, plomería y gas hasta conciliar gabinetes revisados; enmarcar muro Dining Subpanel conservando espera de entrada lateral",
+          "en": "Hold electrical, plumbing and gas placement until the revised cabinet layout is reconciled; frame the Subpanel panel wall with its side-entry hold",
+          "es": "Esperar para ubicar instalaciones eléctricas, plomería y gas hasta conciliar gabinetes revisados; enmarcar muro Subpanel conservando espera de entrada lateral",
           "checklistPath": "kitchen/CHECKLIST.md"
         },
         {
@@ -118,8 +118,8 @@
         },
         {
           "done": false,
-          "en": "Inspect, weatherproof and cover the former pie-safe recess, plus North-wall 3-gang switch & Dining Subpanel subpanel bay framing",
-          "es": "Revisar, sellar y tapar el nicho de la alacena anterior, más caja de 3 apagadores en muro norte y vano de subpanel Dining Subpanel",
+          "en": "Inspect, weatherproof and cover the former pie-safe recess, plus North-wall 3-gang switch & Subpanel subpanel bay framing",
+          "es": "Revisar, sellar y tapar el nicho de la alacena anterior, más caja de 3 apagadores en muro norte y vano de subpanel Subpanel",
           "checklistPath": "kitchen/CHECKLIST.md"
         },
         {
@@ -198,7 +198,7 @@
         },
         {
           "done": false,
-          "en": "Confirm furnace spot, horizontal sidewall exhaust path, 24\"×36\" hatch joist bay & 80A (#4 AWG Cu) Dining Subpanel feeder details",
+          "en": "Confirm furnace spot, horizontal sidewall exhaust path, 24\"×36\" hatch joist bay & 80A (#4 AWG Cu) Subpanel feeder details",
           "es": "Confirmar posición de caldera, salida lateral horizontal, vigas de escotilla 24\"×36\" y detalles del alimentador 80A (#4 AWG Cu)",
           "checklistPath": "hvac/CHECKLIST.md"
         },
@@ -266,14 +266,14 @@
       "items": [
         {
           "done": true,
-          "en": "Subpanel location settled at Dining Subpanel dining-side wall (centered in upper-left moulding frame; no D5 outlet on door-swing wall)",
-          "es": "Ubicación del subpanel definida en muro Dining Subpanel lado comedor (centrado en el marco superior izquierdo; sin contacto D5)",
+          "en": "Subpanel location settled at Subpanel dining-side wall (centered in upper-left moulding frame; no D5 outlet on door-swing wall)",
+          "es": "Ubicación del subpanel definida en muro Subpanel lado comedor (centrado en el marco superior izquierdo; sin contacto D5)",
           "checklistPath": "electrical/CHECKLIST.md"
         },
         {
           "done": false,
-          "en": "Frame Dining Subpanel bay (80A / #4 AWG Cu feeder locked; hold side-entry notches & wall closure pending PG&E/breaker details)",
-          "es": "Enmarcar vano del Subtablero Comedor (alimentador 80A / #4 AWG Cu definido; pausar muescas laterales y cierre pendiente PG&E)",
+          "en": "Frame Subpanel bay (80A / #4 AWG Cu feeder locked; hold side-entry notches & wall closure pending PG&E/breaker details)",
+          "es": "Enmarcar vano del Subtablero (alimentador 80A / #4 AWG Cu definido; pausar muescas laterales y cierre pendiente PG&E)",
           "checklistPath": "electrical/CHECKLIST.md"
         },
         {
@@ -383,20 +383,20 @@
       "items": [
         {
           "done": true,
-          "en": "Dining Subpanel dining-side wall selected for subpanel bay (centered inside upper-left moulding frame; no D5 outlet on door-swing wall)",
-          "es": "Muro Dining Subpanel lado comedor elegido para subpanel (centrado en el marco superior izquierdo; sin contacto D5)",
+          "en": "Subpanel dining-side wall selected for subpanel bay (centered inside upper-left moulding frame; no D5 outlet on door-swing wall)",
+          "es": "Muro Subpanel lado comedor elegido para subpanel (centrado en el marco superior izquierdo; sin contacto D5)",
           "checklistPath": "living/CHECKLIST.md"
         },
         {
           "done": false,
-          "en": "Frame Dining Subpanel doorway infill & subpanel bay with solid backing and side-entry routing",
-          "es": "Enmarcar relleno de puerta Dining Subpanel y vano de subpanel con refuerzos y entradas laterales",
+          "en": "Frame Subpanel doorway infill & subpanel bay with solid backing and side-entry routing",
+          "es": "Enmarcar relleno de puerta Subpanel y vano de subpanel con refuerzos y entradas laterales",
           "checklistPath": "living/CHECKLIST.md"
         },
         {
           "done": false,
-          "en": "Install outlet boxes & empty ENT smurf tube across D01–Dining Subpanel and L01–L06 walls (clear of pocket-door cavities)",
-          "es": "Instalar cajas de contactos y tubo smurf (ENT vacío) en muros D01–Dining Subpanel y L01–L06 (fuera de puertas corredizas)",
+          "en": "Install outlet boxes & empty ENT smurf tube across D01–Subpanel and L01–L06 walls (clear of pocket-door cavities)",
+          "es": "Instalar cajas de contactos y tubo smurf (ENT vacío) en muros D01–Subpanel y L01–L06 (fuera de puertas corredizas)",
           "checklistPath": "living/CHECKLIST.md"
         },
         {

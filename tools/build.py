@@ -212,7 +212,7 @@ def compute_snap_info():
 
 def load_sanitized_start_here():
     raw = read("start-here.md") if exists("start-here.md") else "# START HERE — Unit 4 Remodel\n"
-    raw = raw.replace("D04", "Dining Subpanel").replace("w/ Alex hold removed", "w/ prior hold removed").replace("Alex", "crew")
+    raw = raw.replace("D04", "Subpanel").replace("w/ Alex hold removed", "w/ prior hold removed").replace("Alex", "crew")
     raw = re.sub(r"\$\s*\d[\d,.]*", "[redacted]", raw)
     return raw
 

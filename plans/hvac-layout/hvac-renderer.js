@@ -85,8 +85,8 @@
       {
         id: 'clash-hvac-feeder-80v100',
         severity: 'HIGH',
-        en: 'Dining Subpanel 80A (#4 AWG Cu / 1" EMT) feeder locked; hold side-entry notches & wall closure pending PG&E service and main/feeder breaker details.',
-        es: 'Alimentador 80A (#4 AWG Cu / EMT 1") del Subtablero Comedor fijo; pausar muescas laterales pendiente de PG&E y breaker principal.'
+        en: 'Subpanel 80A (#4 AWG Cu / 1" EMT) feeder locked; hold side-entry notches & wall closure pending PG&E service and main/feeder breaker details.',
+        es: 'Alimentador 80A (#4 AWG Cu / EMT 1") del Subtablero fijo; pausar muescas laterales pendiente de PG&E y breaker principal.'
       },
       {
         id: 'clash-hvac-roof-leaks',
@@ -1333,11 +1333,11 @@
         ? '<li class="callout-alert"><strong>Arrastrar en Planta:</strong> Arrastra Equipo, Inyecciones (S1–S3), Retorno (RET), Paso, GFCI o Escape Tipo B en el SVG para probar largo del pasillo y cruces.</li>' +
           '<li><strong>Tope por Altura 66":</strong> El pasillo continuo de 24" máximo mide <strong>20 ft</strong> con 30" de paso libre y <strong>1 tira real de 24" por hoja 4×8</strong> (corte de sierra).</li>' +
           '<li><strong>rescheduled NEXT planning visit:</strong> El equipo de obra arma solo la plataforma nivelada de 30" × 30" — <strong>confirmar primero con NEXT antes de comprar bases antivibración</strong>.</li>' +
-          '<li><strong>Dining Subpanel y Luz Ático:</strong> Alimentador fijo en 80A (#4 AWG Cu / EMT 1"); pausar muescas laterales y cierre pendiente de PG&E y breaker principal.</li>'
+          '<li><strong>Subpanel y Luz Ático:</strong> Alimentador fijo en 80A (#4 AWG Cu / EMT 1"); pausar muescas laterales y cierre pendiente de PG&E y breaker principal.</li>'
         : '<li class="callout-alert"><strong>Drag on Plan:</strong> Drag Furnace, Supply Boots (S1–S3), Return (RET), Jump Duct, GFCI, or Type B Flue directly on the SVG to test walkway length and clashes.</li>' +
           '<li><strong>66&quot; Attic Height Cap:</strong> Continuous 24&quot; wood walkway is capped at <strong>20 ft max</strong> with a 30&quot; clear passage and <strong>1 true 24&quot; strip per 4×8 sheet</strong> (saw kerf).</li>' +
           '<li><strong>rescheduled NEXT planning visit:</strong> Our crew builds the level 30&quot; × 30&quot; solid platform only — <strong>confirm vibration mounts w/ NEXT first</strong>.</li>' +
-          '<li><strong>Dining Subpanel &amp; Attic Light:</strong> Feeder locked at 80A (#4 AWG Cu / 1" EMT); hold side-entry notches and wall closure pending PG&E and main breaker details.</li>';
+          '<li><strong>Subpanel &amp; Attic Light:</strong> Feeder locked at 80A (#4 AWG Cu / 1" EMT); hold side-entry notches and wall closure pending PG&E and main breaker details.</li>';
     }
     const tb = document.getElementById('tailnet-badge');
     if (tb && tailnetState.checked) {
@@ -1645,8 +1645,8 @@
           : 'Local Spec Answer (Attic HVAC): Our crew builds the level 30" × 30" platform; confirm with NEXT at the planning visit whether the horizontal furnace needs any equipment-specific mounting hardware before buying pads.';
       } else if (/feeder|80a|100a|panel|electr|gfci|tablero|aliment/.test(q)) {
         pin.answer = currentLang === 'es'
-          ? `Respuesta local (Spec HVAC): Alimentador al Subtablero Comedor fijo en 80A (#4 AWG cobre en EMT 1"); mantener pausa en muescas laterales pendiente de PG&E y breaker principal.`
-          : `Local Spec Answer (Attic HVAC): Dining Subpanel feeder is locked at 80A (#4 AWG copper in 1" EMT); keep side-entry notches held pending PG&E and main breaker details.`;
+          ? `Respuesta local (Spec HVAC): Alimentador al Subtablero fijo en 80A (#4 AWG cobre en EMT 1"); mantener pausa en muescas laterales pendiente de PG&E y breaker principal.`
+          : `Local Spec Answer (Attic HVAC): Subpanel feeder is locked at 80A (#4 AWG copper in 1" EMT); keep side-entry notches held pending PG&E and main breaker details.`;
       } else if (/walk|sheet|ply|osb|kerf|pasillo|hoja|corte/.test(q)) {
         pin.answer = currentLang === 'es'
           ? `Respuesta local (Spec HVAC): Con 66" de altura (<6 ft), el pasillo continuo de 24" máximo mide 20 ft (actual ${m.walkFt} ft) con 30" libres y 1 tira real de 24" por hoja 4×8 (corte de sierra) = ${m.sawKerfSheets} hojas.`

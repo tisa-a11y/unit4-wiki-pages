@@ -2,7 +2,7 @@
   "use strict";
 
   /* ═══════════════════════════════════════════════════════════════════════════
-   * UNIT 4 — DINING SUBPANEL PLAN (20-Space Eaton BRP20L125G Schedule & Box)
+   * UNIT 4 — SUBPANEL PLAN (20-Space Eaton BRP20L125G Schedule & Box)
    * Focused 3-Step Subpanel Guide hydrated from whole-unit-electrical-master-data.json:
    *   Step 1: Panel Box Mounting, NEC 110.26 Clear Space & Side-Entry Hold
    *   Step 2: Interactive 20-Space Breaker Schedule (Spaces 1–20 + Exact SKUs)
@@ -125,9 +125,9 @@
     var svgW = 560, svgH = Math.round(oy + H * S + 34);
     function py(aff) { return oy + (H - aff) * S; }
     var Sp = 9.0, px0 = 309.25, py0 = 86.0; /* 17.5" * 9 = 157.5px centered around x=388; 5.5" * 9 = 49.5px */
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Dining Subpanel 1:1 Elevation and 1:1 Stud-Bay Plan Section">' +
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Subpanel 1:1 Elevation and 1:1 Stud-Bay Plan Section">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="280" y="21" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">STEP 1 · DINING SUBPANEL (EATON BRP20L125G · 1:1) &amp; 80A FEEDER HOLD</text>' +
+      '<text x="280" y="21" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">STEP 1 · SUBPANEL (EATON BRP20L125G · 1:1) &amp; 80A FEEDER HOLD</text>' +
       /* Left: Strict 1:1 Dining West Wall Elevation (54" x 121.5" @ 2.45 px/in) */
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
       /* 77"-121.5" AFF: 14.5" x 44.5" 15-Cable Riser Behind Wall (exact 1:1) */
@@ -293,8 +293,8 @@
         actions: [
           {
             id: "p1a",
-            en: "Confirm 30\" wide × 36\" deep × 78\" high clear working space in front of the Dining Subpanel.",
-            es: "Confirma espacio libre de trabajo de 30\" ancho × 36\" fondo × 78\" alto frente al Subtablero Comedor.",
+            en: "Confirm 30\" wide × 36\" deep × 78\" high clear working space in front of the Subpanel.",
+            es: "Confirma espacio libre de trabajo de 30\" ancho × 36\" fondo × 78\" alto frente al Subtablero.",
             ru: "Проверьте свободную рабочую зону 30\" × 36\" × 78\" перед щитом столовой."
           },
           {
@@ -400,7 +400,7 @@
         titleEs: "Mantén Neutro Flotante, Conecta Colillas y Toma Foto Abierta",
         titleRu: "Оставьте ноль изолированным, подключите выводы и снимите фото",
         svgFn: buildStep3BusbarSvg,
-        whereEn: "Work inside the de-energized Dining Subpanel ONLY after the main feeder is landed and inspected.",
+        whereEn: "Work inside the de-energized Subpanel ONLY after the main feeder is landed and inspected.",
         whereEs: "Trabaja dentro del Subtablero sin energía SOLO después de conectar y aprobar el alimentador principal.",
         whereRu: "Собирайте обесточенный щит ТОЛЬКО после подключения и проверки вводного кабеля.",
         grabRows: [
@@ -563,7 +563,7 @@
     '</div>';
 
     var headerCard = '<div class="u4h-card" style="padding:10px 14px;margin-bottom:10px;">' +
-      '<h1 class="u4h-title" style="margin:0 0 8px;">' + esc(t("Dining Subpanel Plan — 20-Space Schedule & Box (Steps 1–3)", "Plano del Subtablero del Comedor — 20 Espacios y Caja (Pasos 1–3)", "План щитка столовой — 20 мест и монтаж (Шаги 1–3)")) + '</h1>' +
+      '<h1 class="u4h-title" style="margin:0 0 8px;">' + esc(t("Subpanel Plan — 20-Space Schedule & Box (Steps 1–3)", "Plano del Subtablero — 20 Espacios y Caja (Pasos 1–3)", "План щитка столовой — 20 мест и монтаж (Шаги 1–3)")) + '</h1>' +
       '<div class="u4h-pill-group" role="tablist" aria-label="Ordered subpanel steps">' +
         steps.map(function (s, i) {
           return '<button type="button" class="u4h-pill' + (!state.showAll && i === idx ? " is-active" : "") + '" data-step-idx="' + i + '">' + esc(t(s.pillEn, s.pillEs, s.pillRu)) + '</button>';
@@ -592,7 +592,7 @@
       window.U4PlanNav.reportPlanContext({
         step: "step-" + cur.num,
         pbpStep: cur.num,
-        summary: "Dining Subpanel Plan (Eaton BRP20L125G 20-Space) · Step " + cur.num + "/3: " + cur.titleEn
+        summary: "Subpanel Plan (Eaton BRP20L125G 20-Space) · Step " + cur.num + "/3: " + cur.titleEn
       });
     }
   }
@@ -608,7 +608,7 @@
         liveSource: state.liveSource,
         step: "step-" + cur.num,
         selectedSpace: state.selSlot,
-        summary: "Dining Subpanel Plan (20-Space) · Step " + cur.num + "/3 (" + cur.titleEn + ")"
+        summary: "Subpanel Plan (20-Space) · Step " + cur.num + "/3 (" + cur.titleEn + ")"
       };
     },
     setLang: function (l) { state.lang = normLang(l); render(); },
@@ -653,8 +653,8 @@
       window.U4LiveAi.init({
         planId: "dining-subpanel",
         room: "electrical",
-        titleEn: "Dining Subpanel Plan (20-Space Schedule)",
-        titleEs: "Plano del Subtablero del Comedor (20 Espacios)",
+        titleEn: "Subpanel Plan (20-Space Schedule)",
+        titleEs: "Plano del Subtablero (20 Espacios)",
         titleRu: "План щитка столовой (20 мест)",
         getContext: function () { return window.U4PLAN.getState().summary; }
       });

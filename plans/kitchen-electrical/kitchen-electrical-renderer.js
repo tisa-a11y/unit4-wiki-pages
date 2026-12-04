@@ -1,7 +1,7 @@
 /* Unit 4 Kitchen — Coupled Interactive Kitchen Electrical Plan (Module 6 / Wave D)
    Self-contained, offline-first, true-to-scale (scaleX === scaleY) parametric SVG engine.
    6 Coupled Views: Floor & Cable Routes | South Sink Wall | East Fridge / Subpanel (+ Dining Flip) |
-                    West Range / HD-1 | North Entry Wall | Interactive Dining Subpanel 20-Space Panel Schedule.
+                    West Range / HD-1 | North Entry Wall | Interactive Subpanel 20-Space Panel Schedule.
    Zero external CDN dependencies · Zero browser storage · Strictly Zero Prices · Plain Crew EN/ES. */
 
 (function () {
@@ -84,14 +84,14 @@
         severity: 'HIGH',
         title_en: 'East 13"–27-1/2" N: NO Screws & 1/16" Steel Riser Plates (53"–121-1/2" AFF)',
         title_es: 'Muro Este 13"–27-1/2" N: SIN Tornillos y Placas 1/16" en Subida (53"–121-1/2")',
-        en: 'Dining Subpanel steel can sits 1/8"–5/8" behind East kitchen 1/2" drywall at 53"–77" above floor, and all 15 vertical home runs rise from 77" to 121-1/2" directly behind E-U2 80"–86" hanging rail. Armor 13"–27-1/2" N × 77"–121-1/2" with 1/16" steel plates, anchor E-U2 into flanking studs outside 13"–27-1/2" N, and keep East bores <= 48".',
-        es: 'El gabinete metálico del Subtablero Comedor queda detrás de tablaroca 1/2" (53"–77") y las 15 líneas suben de 77" a 121-1/2" detrás del riel de E-U2 (80"–86"). Proteger 13"–27-1/2" N × 77"–121-1/2" con placas de acero 1/16", fijar E-U2 fuera de 13"–27-1/2" N y mantener barrenos <= 48".'
+        en: 'Subpanel steel can sits 1/8"–5/8" behind East kitchen 1/2" drywall at 53"–77" above floor, and all 15 vertical home runs rise from 77" to 121-1/2" directly behind E-U2 80"–86" hanging rail. Armor 13"–27-1/2" N × 77"–121-1/2" with 1/16" steel plates, anchor E-U2 into flanking studs outside 13"–27-1/2" N, and keep East bores <= 48".',
+        es: 'El gabinete metálico del Subtablero queda detrás de tablaroca 1/2" (53"–77") y las 15 líneas suben de 77" a 121-1/2" detrás del riel de E-U2 (80"–86"). Proteger 13"–27-1/2" N × 77"–121-1/2" con placas de acero 1/16", fijar E-U2 fuera de 13"–27-1/2" N y mantener barrenos <= 48".'
       },
       {
         id: 'hold-subpanel-feeder',
         severity: 'HIGH',
-        title_en: 'Dining Subpanel 80A Feeder Locked & Side-Entry Hold',
-        title_es: 'Alimentador 80A del Subtablero Comedor Fijo y Cortes Laterales en Espera',
+        title_en: 'Subpanel 80A Feeder Locked & Side-Entry Hold',
+        title_es: 'Alimentador 80A del Subtablero Fijo y Cortes Laterales en Espera',
         en: 'Feeder is locked at 80A (#4 AWG Cu in 1" EMT); hold side-entry notches and wall closure pending PG&E service and main/feeder breaker details.',
         es: 'Alimentador fijo en 80A (#4 AWG Cu en EMT 1"); pausar cortes laterales y cierre del muro pendiente de servicio PG&E y detalles de breaker principal.'
       },
@@ -119,7 +119,7 @@
   /* ── Plain Crew I18N (STRICTLY ZERO R1/R8/RevI/AFF/CEC JARGON CODES) ── */
   const I18N = {
     en: {
-      doc_title: 'Kitchen Electrical & Dining Subpanel Plan — Unit 4',
+      doc_title: 'Kitchen Electrical & Subpanel Plan — Unit 4',
       hdr_title: 'Kitchen Electrical Walk-In Plan (Rev R9)',
       hdr_sub: 'True 1:1 Unit 4 Geometry · 15 Active Subpanel Circuits (#1–#10, #12–#16) + 5 Open Spares (#11, #17–#20)',
       back_room: '← Back to Kitchen Page',
@@ -130,7 +130,7 @@
       btn_circle_off: 'Drawing Active…',
       btn_export_svg: 'Export SVG',
       btn_download_pdf: 'Download / Print PDF',
-      hold_html: '<strong>PLANNING &amp; MOCKUP GATES:</strong> Do NOT cut <strong>Dining Subpanel</strong> side-entry notches or close drywall until full-L layout photos and the electrical walkthrough confirm exact stations, feeder size, and open-wall verification photos.',
+      hold_html: '<strong>PLANNING &amp; MOCKUP GATES:</strong> Do NOT cut <strong>Subpanel</strong> side-entry notches or close drywall until full-L layout photos and the electrical walkthrough confirm exact stations, feeder size, and open-wall verification photos.',
       conflict_text: 'A newer revision was saved on Tailnet by another editor (HTTP 409). Reload the latest plan before saving again.',
       btn_reload: 'Reload Latest Plan',
       tabs: {
@@ -139,16 +139,16 @@
         east: '3. East Fridge / Subpanel',
         west: '4. West Range / HD-1',
         north: '5. North Entry Wall',
-        panel: '6. Dining Subpanel Schedule'
+        panel: '6. Subpanel Schedule'
       },
       view_titles: {
         floor: 'View 1 — Top-Down Floor, Ceiling & Cable Routes (147" × 126-1/4")',
         south: 'View 2 — South Sink, Window & Former Pie-Safe Wall (0"–147")',
         east_kitchen: 'View 3 — East Fridge & Subpanel Backside Wall (0"–126-1/4")',
-        east_dining: 'View 3 (Flipped) — Dining Room Front of Dining Subpanel',
+        east_dining: 'View 3 (Flipped) — Dining Room Front of Subpanel',
         west: 'View 4 — West Range & Hood Wall (0"–66-1/4" · HD-1 Direct Hardwire)',
         north: 'View 5 — North Entry Wall & 3-Gang Switch (115-1/2")',
-        panel: 'View 6 — Interactive Eaton BRP20L125G 20-Space Dining Subpanel'
+        panel: 'View 6 — Interactive Eaton BRP20L125G 20-Space Subpanel'
       },
       tgl_routes: 'Cable Routes & Bore Bands',
       tgl_reach: '24" Counter Reach Arcs',
@@ -177,7 +177,7 @@
       lbl_south_drag: 'Drag Former Opening or Sink Base on drawing, or adjust:',
       lbl_piesafe_pos: 'Former Pie-Safe Start (from SE):',
       lbl_sink_pos: '30" Sink Base Start (from SE):',
-      east_desc_kitchen: '<strong>Kitchen Backside:</strong> Red hatched zone (13"–27-1/2" N × 53"–121-1/2" above floor) = NO screws in 53"–77" <strong>Dining Subpanel</strong> tub + 1/16" steel plates across 77"–121-1/2" 15-cable riser behind E-U2 80"–86" rail.',
+      east_desc_kitchen: '<strong>Kitchen Backside:</strong> Red hatched zone (13"–27-1/2" N × 53"–121-1/2" above floor) = NO screws in 53"–77" <strong>Subpanel</strong> tub + 1/16" steel plates across 77"–121-1/2" 15-cable riser behind E-U2 80"–86" rail.',
       east_desc_dining: '<strong>Dining Room Front (Flipped):</strong> Eaton <strong>BRP20L125G</strong> can centered at <strong>W/4 + 1"</strong> north of dining window trim (30"×36" clear working zone). Side-entry notches ON HOLD.',
       btn_flip_to_dining: 'Flip to Dining Room Side (Subpanel Front)',
       btn_flip_to_kitchen: 'Flip Back to Kitchen Side (Fridge Wall)',
@@ -204,7 +204,7 @@
         '<li><strong>Low Rear Pocket (RG-1 @ 33", 3" high):</strong> Single 15A receptacle beside 1/2" gas shutoff inside 9/16"–4-15/16" pocket. Owned Viking has low 1" island trim only.</li>'
       ],
       concept_disc: '<strong>Site Photo vs. Scale Plan:</strong> Photo shows the actual open-stud kitchen wall. Always pull box heights and bore bands from this uniform true-scale drawing and confirm finished-floor thickness (+t) before fastening boxes.',
-      panel_sched_title: 'Dining Subpanel — Eaton BRP20L125G 20-Space Schedule (Tap Any Space to Highlight Routes)',
+      panel_sched_title: 'Subpanel — Eaton BRP20L125G 20-Space Schedule (Tap Any Space to Highlight Routes)',
       panel_counts: '9 Kitchen · 6 Unit · 5 Spares',
       flt_all: 'All 20 Spaces',
       flt_kit: 'Kitchen Only (1–9)',
@@ -269,14 +269,14 @@
       measure_on_site: 'MEASURE ON SITE',
       verify_on_site: 'VERIFY ON SITE',
       insp_default_title: 'Tap Any Box, Cable Route, or Subpanel Breaker Slot',
-      insp_default_body: 'Tap any electrical box on the drawing or any space (1–20) in the Dining Subpanel schedule below to highlight its route, exact heights from bare subfloor (+t) and finished floor, and crew rules.',
+      insp_default_body: 'Tap any electrical box on the drawing or any space (1–20) in the Subpanel schedule below to highlight its route, exact heights from bare subfloor (+t) and finished floor, and crew rules.',
       voice_status: 'Tap Circle-to-Correct above to circle any box or cable route — each pin gets a visible leader line, mic button, and Send to Agent button.',
-      rg_opt_df: 'Dual-Function 15A Breaker at Dining Subpanel (BRN115A1CS)',
+      rg_opt_df: 'Dual-Function 15A Breaker at Subpanel (BRN115A1CS)',
       rg_opt_afci: '15A AFCI Breaker (BRN115AFCS) + Accessible Dead-Front GFCI (Viking p.4)',
       firewall_err: 'Blocked by Private-Data Firewall: never enter currency symbols, prices, quotes, bids, order numbers, or email addresses.'
     },
     es: {
-      doc_title: 'Plano Eléctrico de Cocina y Subtablero Comedor — Unidad 4',
+      doc_title: 'Plano Eléctrico de Cocina y Subtablero — Unidad 4',
       hdr_title: 'Plan Eléctrico Paso a Paso de Cocina (Rev R9)',
       hdr_sub: 'Escala Real 1:1 · 15 Circuitos Activos en Subtablero (#1–#10, #12–#16) + 5 Espacios Libres (#11, #17–#20)',
       back_room: '← Volver a Página Cocina',
@@ -287,7 +287,7 @@
       btn_circle_off: 'Dibujo Activo…',
       btn_export_svg: 'Exportar SVG',
       btn_download_pdf: 'Descargar / Imprimir PDF',
-      hold_html: '<strong>CANDADOS DE PLANEACIÓN Y MAQUETA:</strong> NO cortar entradas laterales en <strong>Subtablero Comedor</strong> ni cerrar tablaroca hasta confirmar fotos del trazo, alimentador y fotos a muro abierto.',
+      hold_html: '<strong>CANDADOS DE PLANEACIÓN Y MAQUETA:</strong> NO cortar entradas laterales en <strong>Subtablero</strong> ni cerrar tablaroca hasta confirmar fotos del trazo, alimentador y fotos a muro abierto.',
       conflict_text: 'Otro editor guardó una revisión más reciente en Tailnet (HTTP 409). Recarga el plano más reciente antes de volver a guardar.',
       btn_reload: 'Recargar Plano Actual',
       tabs: {
@@ -296,13 +296,13 @@
         east: '3. Muro Este Refri / Subpanel',
         west: '4. Muro Oeste Estufa / HD-1',
         north: '5. Muro Norte Entrada',
-        panel: '6. Subtablero Comedor (20 Esp.)'
+        panel: '6. Subtablero (20 Esp.)'
       },
       view_titles: {
         floor: 'Vista 1 — Planta, Techo y Rutas de Cable (147" × 126-1/4")',
         south: 'Vista 2 — Muro Sur Fregadero, Ventana y Alacena Anterior (0"–147")',
         east_kitchen: 'Vista 3 — Muro Este Refrigerador y Respaldo del Subtablero (0"–126-1/4")',
-        east_dining: 'Vista 3 (Volteada) — Frente del Subtablero Comedor en Comedor',
+        east_dining: 'Vista 3 (Volteada) — Frente del Subtablero en Comedor',
         west: 'Vista 4 — Muro Oeste Estufa y Campana (0"–66-1/4" · HD-1 Directa)',
         north: 'Vista 5 — Muro Norte Entrada y Apagador Triple (115-1/2")',
         panel: 'Vista 6 — Tablero Interactivo Eaton BRP20L125G Subpanel (20 Espacios)'
@@ -334,7 +334,7 @@
       lbl_south_drag: 'Arrastra Hueco Anterior o Fregadero en el plano, o ajusta:',
       lbl_piesafe_pos: 'Inicio Hueco Anterior (desde SE):',
       lbl_sink_pos: 'Inicio Fregadero 30" (desde SE):',
-      east_desc_kitchen: '<strong>Lado Cocina (Respaldo):</strong> Zona roja rayada (13"–27-1/2" N × 53"–121-1/2" sobre piso) = PROHIBIDO tornillos en 53"–77" <strong>Subtablero Comedor</strong> + placas de acero 1/16" en subida de 15 cables (77"–121-1/2") detrás del riel E-U2 (80"–86").',
+      east_desc_kitchen: '<strong>Lado Cocina (Respaldo):</strong> Zona roja rayada (13"–27-1/2" N × 53"–121-1/2" sobre piso) = PROHIBIDO tornillos en 53"–77" <strong>Subtablero</strong> + placas de acero 1/16" en subida de 15 cables (77"–121-1/2") detrás del riel E-U2 (80"–86").',
       east_desc_dining: '<strong>Frente Comedor (Volteado):</strong> Gabinete Eaton <strong>BRP20L125G</strong> centrado en <strong>W/4 + 1"</strong> al norte de la ventana (espacio libre 30"×36"). Cortes laterales EN ESPERA.',
       btn_flip_to_dining: 'Voltear a Lado Comedor (Frente Subpanel)',
       btn_flip_to_kitchen: 'Volver a Lado Cocina (Muro Refri)',
@@ -361,7 +361,7 @@
         '<li><strong>Franja Baja Estufa (RG-1 @ 33", 3" alto):</strong> Contacto sencillo 15A junto a llave gas 1/2" dentro de 9/16"–4-15/16". Viking confirmada con borde trasero bajo 1".</li>'
       ],
       concept_disc: '<strong>Foto de Obra vs. Plano a Escala:</strong> La foto muestra el muro abierto real. Marca siempre alturas de cajas y perforaciones con este plano a escala uniforme confirmando el espesor del piso (+t).',
-      panel_sched_title: 'Subtablero Comedor — Eaton BRP20L125G 20 Espacios (Toca Cualquier Espacio para Resaltar Rutas)',
+      panel_sched_title: 'Subtablero — Eaton BRP20L125G 20 Espacios (Toca Cualquier Espacio para Resaltar Rutas)',
       panel_counts: '9 Cocina · 6 Unidad · 5 Reservas',
       flt_all: 'Los 20 Espacios',
       flt_kit: 'Solo Cocina (1–9)',
@@ -425,10 +425,10 @@
       scale_pill: 'Escala Real 1:1 (X = Y)',
       measure_on_site: 'MEDIR EN OBRA',
       verify_on_site: 'VERIFICAR EN OBRA',
-      insp_default_title: 'Toca Cualquier Caja, Ruta o Espacio del Subtablero Comedor',
-      insp_default_body: 'Toca cualquier caja en el plano o cualquier espacio (1–20) en la tabla del Subtablero Comedor abajo para resaltar su ruta, alturas exactas desde subpiso (+t) y piso terminado, y reglas de obra.',
+      insp_default_title: 'Toca Cualquier Caja, Ruta o Espacio del Subtablero',
+      insp_default_body: 'Toca cualquier caja en el plano o cualquier espacio (1–20) en la tabla del Subtablero abajo para resaltar su ruta, alturas exactas desde subpiso (+t) y piso terminado, y reglas de obra.',
       voice_status: 'Toca Circular para Corregir arriba para encerrar cualquier caja o ruta — cada pin recibe línea guía, micrófono y botón Enviar al Agente.',
-      rg_opt_df: 'Pastilla Doble Función 15A en Subtablero Comedor (BRN115A1CS)',
+      rg_opt_df: 'Pastilla Doble Función 15A en Subtablero (BRN115A1CS)',
       rg_opt_afci: 'Pastilla AFCI 15A (BRN115AFCS) + GFCI Ciego Accesible (Viking p.4)',
       firewall_err: 'Bloqueado por Filtro de Privacidad: nunca escribas signos de dinero, precios, cotizaciones, números de pedido ni correos.'
     }
@@ -800,7 +800,7 @@
     txt(34, y0 + 68, `14/2 Cu: ${takeoff.nm_b_14_2.net_ft}→${takeoff.nm_b_14_2.gross_ft} ft · 14/3: ${takeoff.nm_b_14_3.gross_ft} ft`, { 'font-size': 9.2, 'font-weight': 700, fill: '#1d4ed8' }, svg);
     txt(34, y0 + 85, lang === 'es' ? 'Tablaroca 1/2" a Hardie 0.42" · SIN calzas' : '1/2" Drywall to 0.42" Hardie · NO stud shims', { 'font-size': 8.8, fill: '#2f4f42', 'font-weight': 700 }, svg);
 
-    txt(327, y0 + 18, lang === 'es' ? 'Subtablero Comedor (Eaton BRP20L125G · 20 Espacios)' : 'Dining Subpanel (Eaton BRP20L125G · 20 Spaces)', { 'font-size': 10.5, 'font-weight': 800, fill: '#15539e' }, svg);
+    txt(327, y0 + 18, lang === 'es' ? 'Subtablero (Eaton BRP20L125G · 20 Espacios)' : 'Subpanel (Eaton BRP20L125G · 20 Spaces)', { 'font-size': 10.5, 'font-weight': 800, fill: '#15539e' }, svg);
     txt(327, y0 + 35, lang === 'es' ? `Contactos Cubierta: ${fracIn(state.counter_outlet_height_in)} · HD-1: 83"–86"` : `Counter Outlets: ${fracIn(state.counter_outlet_height_in)} · HD-1: 83"–86"`, { 'font-size': 9.2, fill: '#10202b', 'font-weight': 600 }, svg);
     txt(327, y0 + 51, lang === 'es' ? 'SOLO PLANEACIÓN Y MAQUETA — INSTALACIÓN EN ESPERA' : 'PLANNING & MOCKUP ONLY — ROUGH-IN ON HOLD', { 'font-size': 8.8, 'font-weight': 800, fill: '#b91c1c' }, svg);
     el('rect', { x: 327, y: y0 + 60, width: 286, height: 28, rx: 3, fill: '#fffbeb', stroke: '#f59e0b', 'stroke-width': 1 }, svg);
@@ -983,7 +983,7 @@
     el('line', { x1: px(116.4), y1: py(0), x2: px(142.25), y2: py(0), stroke: '#ffffff', 'stroke-width': 4.5 }, svg);
     txt(px(129.3), py(-5), lang === 'es' ? 'PUERTA TRASERA' : 'REAR DOOR', { 'text-anchor': 'middle', 'font-size': 8, 'font-weight': 700, fill: '#475569' }, svg);
 
-    /* Dining-side Dining Subpanel + 30" x 36" Clear Working Zone (east of x=0 wall!) */
+    /* Dining-side Subpanel + 30" x 36" Clear Working Zone (east of x=0 wall!) */
     const subpanelCy = py(20.25);
     const subpanelX = px(0);
     el('rect', { x: subpanelX + 2, y: py(27.5), width: 14, height: 14.5 * S, fill: '#15539e', stroke: '#10202b', 'stroke-width': 1.5 }, svg);
@@ -1370,7 +1370,7 @@
     drawTitleBlock(svg, takeoff, reach);
   }
 
-  /* ── VIEW 3: East Fridge / Subpanel Backside Wall + 1-Tap Dining Subpanel Flip ── */
+  /* ── VIEW 3: East Fridge / Subpanel Backside Wall + 1-Tap Subpanel Flip ── */
   function renderViewEast(svg, devs, takeoff, reach) {
     const wallW = 126.25;
     const wallH = 121.5;
@@ -1392,13 +1392,13 @@
     drawSheetFrame(
       svg,
       isDining
-        ? (lang === 'es' ? 'VISTA 3 (VOLTEADA) — FRENTE SUBTABLERO COMEDOR (MIRANDO OESTE)' : 'VIEW 3 (FLIPPED) — DINING FRONT OF DINING SUBPANEL (FACING WEST)')
+        ? (lang === 'es' ? 'VISTA 3 (VOLTEADA) — FRENTE SUBTABLERO (MIRANDO OESTE)' : 'VIEW 3 (FLIPPED) — DINING FRONT OF SUBPANEL (FACING WEST)')
         : (lang === 'es' ? 'VISTA 3 — MURO ESTE: REFRIGERADOR Y RESPALDO SUBTABLERO (MIRANDO ESTE)' : 'VIEW 3 — EAST FRIDGE & SUBPANEL BACKSIDE WALL (FACING EAST)'),
       isDining
         ? (lang === 'es' ? '← VENTANA COMEDOR (SUR 0") | NORTE (COMEDOR) → · Eje Subtablero = W/4 + 1" · Alimentador 80A (#4 Cu)' : '← DINING WINDOW (SOUTH 0") | NORTH (DINING) → · Subpanel CL = W/4 + 1" · Locked 80A (#4 Cu) Feeder')
         : (lang === 'es' ? '← PASILLO NORTE (126-1/4" NE) | ESQ. SE (0" ref) → · ZONA ROJA 53"–121-1/2" SIN TORNILLOS + PLACAS 1/16"' : '← NORTH HALLWAY (126-1/4" NE) | SE CORNER (0" ref) → · RED ZONE 53"–121-1/2" NO SCREWS + 1/16" PLATES'),
       isDining
-        ? (lang === 'es' ? 'SUBTABLERO COMEDOR · 80A (#4 Cu) · MUESCAS EN PAUSA' : 'DINING SUBPANEL · 80A (#4 Cu) · NOTCHES HOLD')
+        ? (lang === 'es' ? 'SUBTABLERO · 80A (#4 Cu) · MUESCAS EN PAUSA' : 'SUBPANEL · 80A (#4 Cu) · NOTCHES HOLD')
         : (lang === 'es' ? 'PROTEGER 53"–121-1/2" · PLACAS 1/16"' : 'PROTECT 53"–121-1/2" · 1/16" PLATES'),
       false
     );
@@ -1478,7 +1478,7 @@
       /* Flush Cover (22" H x 15.3" W) & Eaton BRP20L125G Steel Can (21" H x 14.31" W) centered at 65" AFF */
       el('rect', { x: pxDin(panelCenterX - 7.65), y: py(76), width: 15.3 * S, height: 22 * S, fill: '#cbd5e1', stroke: '#334155', 'stroke-width': 1.6 }, svg);
       el('rect', { x: pxDin(panelCenterX - 7.15), y: py(75.5), width: 14.31 * S, height: 21 * S, fill: '#1e3a5f', stroke: '#10202b', 'stroke-width': 2 }, svg);
-      txt(pxDin(panelCenterX), py(68), 'DINING SUBPANEL', { 'text-anchor': 'middle', 'font-size': 9.6, 'font-weight': 800, fill: '#ffffff' }, svg);
+      txt(pxDin(panelCenterX), py(68), 'SUBPANEL', { 'text-anchor': 'middle', 'font-size': 9.6, 'font-weight': 800, fill: '#ffffff' }, svg);
       txt(pxDin(panelCenterX), py(63), 'Eaton BRP20L125G', { 'text-anchor': 'middle', 'font-size': 8.0, 'font-weight': 700, fill: '#bfdbfe' }, svg);
       txt(pxDin(panelCenterX), py(58), lang === 'es' ? '20 ESPACIOS · ALIM. 80A (#4 Cu)' : '20 SPACES · 80A (#4 Cu) FEEDER', { 'text-anchor': 'middle', 'font-size': 7.1, 'font-weight': 700, fill: '#fef08a' }, svg);
 
@@ -1518,7 +1518,7 @@
       txt(ox + wallW * S, sy, lang === 'es' ? 'ESQ. SE (0" ref) →' : 'SE CORNER (0" ref) →', { 'text-anchor': 'end', 'font-size': 9.8, 'font-weight': 800, fill: '#b91c1c' }, svg);
     } else {
       txt(ox, sy, lang === 'es' ? '← CHAMBRANA VENTANA SUR (0")' : '← SOUTH WINDOW CASING (0")', { 'font-size': 9.8, 'font-weight': 800, fill: '#b91c1c' }, svg);
-      txt(ox + (wallW * S) / 2, sy, lang === 'es' ? 'FRENTE COMEDOR SUBTABLERO (MIRANDO OESTE · 80A #4 Cu)' : 'DINING SUBPANEL FRONT (FACING WEST · 80A #4 Cu)', { 'text-anchor': 'middle', 'font-size': 9.6, 'font-weight': 800, fill: '#10202b' }, svg);
+      txt(ox + (wallW * S) / 2, sy, lang === 'es' ? 'FRENTE COMEDOR SUBTABLERO (MIRANDO OESTE · 80A #4 Cu)' : 'SUBPANEL FRONT (FACING WEST · 80A #4 Cu)', { 'text-anchor': 'middle', 'font-size': 9.6, 'font-weight': 800, fill: '#10202b' }, svg);
       txt(ox + wallW * S, sy, lang === 'es' ? 'NORTE (Comedor) →' : 'NORTH (Dining) →', { 'text-anchor': 'end', 'font-size': 9.8, 'font-weight': 800, fill: '#15539e' }, svg);
     }
 
@@ -1738,7 +1738,7 @@
     drawTitleBlock(svg, takeoff, reach);
   }
 
-  /* ── VIEW 6: Interactive Eaton BRP20L125G 20-Space Dining Subpanel Schematic ── */
+  /* ── VIEW 6: Interactive Eaton BRP20L125G 20-Space Subpanel Schematic ── */
   function renderViewPanel(svg, devs, takeoff, reach) {
     /* True-scale physical panel enclosure: 21" H x 14.31" W (Flush Cover 22" x 15.3") at S = 22 px/in */
     const S = 22.0; /* 15.3 * 22 = 336.6 px W; 22 * 22 = 484 px H — strict scaleX === scaleY */

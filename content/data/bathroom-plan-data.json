@@ -1693,12 +1693,12 @@
     {
       "id": "circuit-13",
       "en": {
-        "label": "CIRCUIT #13 (DINING SUBPANEL)",
+        "label": "CIRCUIT #13 (SUBPANEL)",
         "value": "20A BR120 · 100% 12/2 (7 Devices)",
         "sub": "BFAN (12-1/2\" E × 15\" S) · BLT · BSW 48\" · 2× B20 Sconces 65\" · V1 48\" & T1 13\" 20A Slim LINE GFCIs"
       },
       "es": {
-        "label": "CIRCUITO #13 (SUBTABLERO COMEDOR)",
+        "label": "CIRCUITO #13 (SUBTABLERO)",
         "value": "20A BR120 · 100% 12/2 (7 Equipos)",
         "sub": "BFAN (12-1/2\" E × 15\" S) · BLT · BSW 48\" · 2× Arbotantes B20 65\" · V1 48\" y T1 13\" GFCI LINE"
       },
@@ -2481,8 +2481,8 @@
     {
       "id": "MAT-ELC-01",
       "category": "electrical_circuit_13",
-      "name_en": "Eaton BR120 20A 1-Pole Standard Breaker (#13 at Dining Subpanel) + 12/2 Cu NM-B Yellow (#70111) + 4-11/16\"×4-11/16\"×2-1/8\" Deep Square Metal Attic J-Box JB-BATH (42.0 cu in) + Wago 221 Lever Connectors",
-      "name_es": "Interruptor Estándar Eaton BR120 20A (#13 en Subtablero Comedor) + Cable 12/2 NM-B Amarillo (#70111) + Caja Metálica Cuadrada Profunda 4-11/16\"×2-1/8\" JB-BATH (42.0 cu in) + Conectores Wago 221",
+      "name_en": "Eaton BR120 20A 1-Pole Standard Breaker (#13 at Subpanel) + 12/2 Cu NM-B Yellow (#70111) + 4-11/16\"×4-11/16\"×2-1/8\" Deep Square Metal Attic J-Box JB-BATH (42.0 cu in) + Wago 221 Lever Connectors",
+      "name_es": "Interruptor Estándar Eaton BR120 20A (#13 en Subtablero) + Cable 12/2 NM-B Amarillo (#70111) + Caja Metálica Cuadrada Profunda 4-11/16\"×2-1/8\" JB-BATH (42.0 cu in) + Conectores Wago 221",
       "name_ru": "Автомат Eaton BR120 20А (#13 в щите Столовой) + кабель 12/2 NM-B жёлтый (#70111) + глубокая металлическая коробка 4-11/16\"×2-1/8\" JB-BATH (42.0 cu in) + клеммы Wago 221",
       "sku_or_model": "Eaton BR120 + 12/2 Cu NM-B (#70111) + 4-11/16\"×2-1/8\" Deep Metal J-Box (42.0 cu in) + Blank Cover/Ground Screw/NM Clamps + Wago 221-412/413/415 + Rough Boxes (#836205, #1051008, #836204)",
       "qty_net": "1 breaker + 135.9 ft 12/2 + 1× 4-11/16\" Metal J-Box + 21 Wago 221 (9× 412, 6× 413, 6× 415)",
@@ -2819,7 +2819,7 @@
     }
   },
   "electrical_circuit_13": {
-    "panel": "Dining Subpanel (Eaton BRP20L125G, 20 Spaces @ Whole-Unit X=147\", Y=213.75\")",
+    "panel": "Subpanel (Eaton BRP20L125G, 20 Spaces @ Whole-Unit X=147\", Y=213.75\")",
     "space": 13,
     "circuit_id": "C13",
     "architecture": "Rev R9 Option 2 Wall-Reset Hybrid (Zero Double-GFCI)",
@@ -3558,7 +3558,7 @@
       "active_blocker": "Mount South BSW 2-gang on East 32-5/8\" pier @ 55-13/16\" E / 48\" AFF (West door hinges / East knob); pull T1 leg before East wall tile",
       "steps_en": [
         "Frame South entry wall as standard 2×4 studs for the 28\"×1-3/8\" outward-swing door (retire pocket track), verify screwed J-01 toilet furring strips (12\" bare -> 10\" finished rough-in), and install solid 2×6 blocking for B19 cabinet (48\"–75\" AFF), Halo glass screen (y=32\") & pedestal.",
-        "Mount accessible 4-11/16\"×2-1/8\" Metal JB-BATH (42 cu in) in attic and pull 100% 12/2 Yellow Romex (#13) to all 7 points: BFAN @ (12.5\", 15.0\"), BLT @ (36.06\", 45.0\"), BSW 2-gang @ 48\" AFF South wall, B20-L/R @ 65\" AFF West wall (x_elev=7.5\" & 38\"), V1 @ 48\" AFF West, and dedicated pre-tile 12/2 leg to vertical T1 @ 13\" AFF East (y=73-7/16\" >36\" tub); coil homerun at Dining Subpanel.",
+        "Mount accessible 4-11/16\"×2-1/8\" Metal JB-BATH (42 cu in) in attic and pull 100% 12/2 Yellow Romex (#13) to all 7 points: BFAN @ (12.5\", 15.0\"), BLT @ (36.06\", 45.0\"), BSW 2-gang @ 48\" AFF South wall, B20-L/R @ 65\" AFF West wall (x_elev=7.5\" & 38\"), V1 @ 48\" AFF West, and dedicated pre-tile 12/2 leg to vertical T1 @ 13\" AFF East (y=73-7/16\" >36\" tub); coil homerun at Subpanel.",
         "Verify Delta Arcadia 144892-CZ-HS shower valve depth against finished tile plane and document tub support + leak-free supply/waste joints."
       ],
       "steps_es": [
@@ -3760,16 +3760,16 @@
         "6hvvm9rx4RGHGrGf",
         "6hvRcQ4pXWvFq8r7"
       ],
-      "active_blocker": "Energize #13 (BR120) only after Dining Subpanel feeder/panel inspection & hold release",
+      "active_blocker": "Energize #13 (BR120) only after Subpanel feeder/panel inspection & hold release",
       "steps_en": [
         "Terminate T1 (13\" AFF East) 20A Slim TR GFCI on LINE-only (LOAD taped) and V1 (48\" AFF West) LINE from JB-BATH with LOAD feeding BFAN over tub ONLY; mount B20-L & B20-R Evelien sconces (@ 65\" AFF), BLT main ceiling light, BFAN WhisperSense grille, and East-pier BSW 2-gang (55-13/16\" E, 48\" AFF: Sw 1 = BLT, Sw 2 = B20).",
         "Surface-mount Ebern Baroque Gold 15.75\"×23.62\"×3.54\" cabinet (B19, W117828521) into West 2×6 blocking at CL = 22-3/4\" (50\"–73.62\" AFF over interior stiles), mount Eldren ELD64-CZ 4-pc hardware (#5452209), and hang the 28\"×1-3/8\" outward-swing hallway door.",
-        "Land #13 12/2 homerun on Eaton BR120 (20A) in Dining Subpanel (leaving labeled T1 split-ready leg in JB-BATH for Spare #19). Press TEST/RESET on BOTH V1 and T1 while lights & fan are ON — proving lights & fan stay ON when either GFCI trips — and upload closeout photos to to-triage/ -> STATUS-NOW.md."
+        "Land #13 12/2 homerun on Eaton BR120 (20A) in Subpanel (leaving labeled T1 split-ready leg in JB-BATH for Spare #19). Press TEST/RESET on BOTH V1 and T1 while lights & fan are ON — proving lights & fan stay ON when either GFCI trips — and upload closeout photos to to-triage/ -> STATUS-NOW.md."
       ],
       "steps_es": [
         "Conectar los GFCI delgados de 20A V1 (48\" Oeste) y T1 (13\" Este) estrictamente en terminales LINE (LOAD encintado), montar arbotantes Evelien B20-L y B20-R (65\" SNPT con 4 focos T10 2700K #5013822141), luz BLT, rejilla BFAN y apagador doble BSW.",
         "Montar sobrepuesto el botiquín dorado Ebern 15.75\"×23.62\"×3.54\" (B19, W117828521) al refuerzo 2×6 en CL = 22-3/4\" (50\"–73.62\" SNPT sobre los montantes interiores), instalar juego Eldren ELD64-CZ (#5452209) y colgar la puerta abatible de 28\".",
-        "Conectar #13 al interruptor Eaton BR120 (20A) en el Subtablero Comedor (dejando identificado el ramal de T1 en JB-BATH para Reserva #19). Presionar TEST/RESET en V1 y T1 con luces encendidas — comprobando que luces y extractor NO se apagan — y subir fotos finales a to-triage/ -> STATUS-NOW.md."
+        "Conectar #13 al interruptor Eaton BR120 (20A) en el Subtablero (dejando identificado el ramal de T1 en JB-BATH para Reserva #19). Presionar TEST/RESET en V1 y T1 con luces encendidas — comprobando que luces y extractor NO se apagan — y subir fotos finales a to-triage/ -> STATUS-NOW.md."
       ],
       "steps_ru": [
         "Подключить узкие розетки УЗО 20А V1 (48\" Запад) и T1 (13\" Восток) строго на клеммы LINE (LOAD изолировать), установить бра Evelien B20-L и B20-R (65\" AFF с 4 лампами T10 2700K #5013822141), свет BLT, решётку BFAN и выключатель BSW.",
@@ -5423,8 +5423,8 @@
         "aff_in": 121.5
       },
       "subpanel_feed": {
-        "panel_en": "Dining Subpanel",
-        "panel_es": "Subtablero Comedor",
+        "panel_en": "Subpanel",
+        "panel_es": "Subtablero",
         "space": 13,
         "breaker": "Eaton BR120 (20A 1-Pole Std, AFCI-exempt CEC 210.12(B))",
         "wire_mandate_en": "20A Circuit #13 -> Use ONLY YELLOW 12/2 Cu NM-B on EVERY run (NEVER 14/2 White!) + WAGO 221 Lever Connectors ONLY (221-412 / 413 / 415 · 20A 12 AWG · Strip 7/16\" / 11 mm — ZERO twist connectors!)",
@@ -5441,7 +5441,7 @@
           "wire_en": "YELLOW 12/2 Cu NM-B (20A)",
           "wire_es": "AMARILLO 12/2 Cu NM-B (20A)",
           "cut_ft": 45,
-          "from": "Dining Subpanel #13 (BR120)",
+          "from": "Subpanel #13 (BR120)",
           "to": "JB-BATH (4-11/16\"×2-1/8\" Metal 42 cu in @ 36\"E×44\"S)",
           "tag": "BATH #13 HOMERUN — 12/2"
         },

@@ -31,4 +31,4 @@ L-shaped 147" × 126-1/4" kitchen with dark green lower cabinets, brass hardware
 - **Drywall Staging & Appliance Delivery:** Confirm onsite sheet count and dry flat staging outside the kitchen for the 43 half-inch drywall sheets (staging only — close no walls). Verify physical rating plates when the 28" Haier refrigerator arrives.
 
 ## Active Holds Before Closing
-- **Hold Sink Cabinet, Panel Wall & Close-In:** Do not set the sink base cabinet, notch or close the Dining Subpanel wall, or hang drywall until full-L mockup photos and rough-in checks clear.
+- **Hold Sink Cabinet, Panel Wall & Close-In:** Do not set the sink base cabinet, notch or close the Subpanel wall, or hang drywall until full-L mockup photos and rough-in checks clear.

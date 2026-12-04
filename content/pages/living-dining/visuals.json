@@ -1,16 +1,16 @@
 {
   "en": "Pictures",
   "es": "Imágenes",
-  "noteEn": "The Dining Subpanel sits in the upper-left moulding frame on the dining wall.",
-  "noteEs": "El Subtablero Comedor queda en el marco de moldura superior izquierdo del muro del comedor.",
+  "noteEn": "The Subpanel sits in the upper-left moulding frame on the dining wall.",
+  "noteEs": "El Subtablero queda en el marco de moldura superior izquierdo del muro del comedor.",
   "items": [
     {
       "img": "./wiki-images/living-dining-d04-concept-en.jpg",
       "imgEs": "./wiki-images/living-dining-d04-concept-es.jpg",
       "href": "./wiki-images/living-dining-d04-concept-en.jpg",
       "hrefEs": "./wiki-images/living-dining-d04-concept-es.jpg",
-      "en": "Dining Subpanel wall with mouldings",
-      "es": "Muro del Subtablero Comedor con molduras",
+      "en": "Subpanel wall with mouldings",
+      "es": "Muro del Subtablero con molduras",
       "ru": "Стена Щитка столовой с настенными молдингами"
     }
   ],

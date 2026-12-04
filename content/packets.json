@@ -115,8 +115,8 @@
     "rev": "R9",
     "date": "2026-11-30",
     "pages": 3,
-    "titleEn": "Dining Subpanel Plan — 20-Space Breaker Schedule & 7 Attic J-Boxes (Static PDF · Rev R9)",
-    "titleEs": "Plano del Subtablero Comedor — 20 Espacios y 7 Cajas en Ático (PDF Imprimible · Rev R9)",
+    "titleEn": "Subpanel Plan — 20-Space Breaker Schedule & 7 Attic J-Boxes (Static PDF · Rev R9)",
+    "titleEs": "Plano del Subtablero — 20 Espacios y 7 Cajas en Ático (PDF Imprimible · Rev R9)",
     "titleRu": "План Щитка столовой — 20 автоматов и 7 коробок на чердаке (Печатный PDF · Rev R9)",
     "noteEn": "3-page static printable Letter PDF: 1:1 panel enclosure & working space, 15 active + 5 spare breakers, and 7 Attic metal J-Boxes.",
     "noteEs": "PDF imprimible de 3 hojas: gabinete escala 1:1, tabla de 15 circuitos activos + 5 libres y mapa de 7 cajas metálicas en ático.",
@@ -363,16 +363,16 @@
   {
     "key": "interactive-whole-unit-electrical",
     "room": "electrical",
-    "titleEn": "Dining Subpanel Plan (Eaton BRP20L125G · 20-Space Breaker Schedule & Panel Box)",
-    "titleEs": "Plan del Subtablero Comedor (Eaton BRP20L125G · 20 Espacios)",
-    "noteEn": "Clickable circuit filter (#1–#16 + Existing Panel), all 6 room elevations with +t toggle, and 20-space Eaton Dining Subpanel schedule.",
-    "noteEs": "Filtro interactivo de circuitos (#1–#16 + Tablero Existente), 6 grupos de elevaciones con +t y Subtablero Comedor Eaton.",
+    "titleEn": "Subpanel Plan (Eaton BRP20L125G · 20-Space Breaker Schedule & Panel Box)",
+    "titleEs": "Plan del Subtablero (Eaton BRP20L125G · 20 Espacios)",
+    "noteEn": "Clickable circuit filter (#1–#16 + Existing Panel), all 6 room elevations with +t toggle, and 20-space Eaton Subpanel schedule.",
+    "noteEs": "Filtro interactivo de circuitos (#1–#16 + Tablero Existente), 6 grupos de elevaciones con +t y Subtablero Eaton.",
     "docEn": "./plans/whole-unit-electrical/index.html",
     "docEs": "./plans/whole-unit-electrical/index.html?lang=es",
     "aliases": [
       "whole-unit electrical",
-      "dining subpanel interactive",
-      "subtablero comedor",
+      "subpanel interactive",
+      "subtablero",
       "щиток столовой"
     ],
     "titleRu": "План Щитка столовой (Eaton BRP20L125G · 20 мест)",
@@ -389,8 +389,8 @@
     "titleEn": "Whole-Unit Electrical Master Sheets E-01–E-06 (Rev R9 · 6 Pages)",
     "titleEs": "Hojas Maestras Eléctricas E-01–E-06 (Rev R9 · 6 Páginas)",
     "titleRu": "Мастер-листы электрики E-01–E-06 (Ред. R9 · 6 стр.)",
-    "noteEn": "Official 6-page Rev R9 Option 2 Wall-Reset Hybrid Master Set: E-01 Whole-Unit Plan, E-02 20-Space Dining Subpanel Schedule, E-03 Kitchen Elevations, E-04 Living/Dining/Bed/Hall, E-05 Bath & Laundry, E-06 Attic & Holds.",
-    "noteEs": "Juego Maestro Oficial Rev R9 de 6 páginas: E-01 Planta General, E-02 Subtablero Comedor 20-Espacios, E-03 Elevaciones Cocina, E-04 Sala/Comedor/Recámara, E-05 Baño y Lavandería, E-06 Ático y Pausas.",
+    "noteEn": "Official 6-page Rev R9 Option 2 Wall-Reset Hybrid Master Set: E-01 Whole-Unit Plan, E-02 20-Space Subpanel Schedule, E-03 Kitchen Elevations, E-04 Living/Dining/Bed/Hall, E-05 Bath & Laundry, E-06 Attic & Holds.",
+    "noteEs": "Juego Maestro Oficial Rev R9 de 6 páginas: E-01 Planta General, E-02 Subtablero 20-Espacios, E-03 Elevaciones Cocina, E-04 Sala/Comedor/Recámara, E-05 Baño y Lavandería, E-06 Ático y Pausas.",
     "noteRu": "Официальные 6 мастер-листов Ред. R9: E-01 План квартиры, E-02 Щиток столовой на 20 мест, E-03 Развёртки кухни, E-04 Комнаты, E-05 Ванная и прачечная, E-06 Чердак и паузы.",
     "docEn": "2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN",
     "docEs": "2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES",
@@ -398,7 +398,7 @@
       "electrical master r9",
       "e-01",
       "e-06",
-      "dining subpanel",
+      "subpanel",
       "plano electrico maestro r9"
     ]
   },
@@ -620,18 +620,18 @@
     "room": "electrical",
     "titleEn": "Panel wall framing",
     "titleEs": "Bastidor del muro del tablero",
-    "noteEn": "Framing the old doorway for the panel (Dining Subpanel).",
-    "noteEs": "Bastidor de la puerta antigua para el tablero (Dining Subpanel).",
+    "noteEn": "Framing the old doorway for the panel (Subpanel).",
+    "noteEs": "Bastidor de la puerta antigua para el tablero (Subpanel).",
     "docEn": "17_Qe5LTY6OOIiv4-KeQnA79FIm_M2yjO",
     "docEs": "1GsVm7VrFU897ax3yAxypfW5lowapbZKB",
     "aliases": [
-      "dining subpanel",
-      "dining subpanel framing",
+      "subpanel",
+      "subpanel framing",
       "panel wall",
       "muro del tablero"
     ],
     "titleRu": "Каркас стены электрощитка",
-    "noteRu": "Зашивка старого проёма под щиток (Dining Subpanel)."
+    "noteRu": "Зашивка старого проёма под щиток (Subpanel)."
   },
   {
     "key": "bathroom-plan",

@@ -5130,7 +5130,7 @@ function crewRoom(p, srcMd){
   if (p.key==="kitchen") {
     h += '<div class="u4-subpage-dir" id="sec-subpages">'
       + '<a class="u4-subpage-row" href="#kitchen-oven-range"><div><span class="u4-subpage-row-title">'+(ru?"Кухня › Зона плиты и вытяжки":(es?"Cocina › Tramo de estufa y campana":"Kitchen › Oven / Range Run"))+'</span><span class="u4-subpage-row-desc">'+(ru?"Плита Viking 30&quot;, вытяжка Zephyr (высота 66&quot;–72&quot;), коробка прямого ввода, интерактивный план и 4 проверочных листа.":(es?"Estufa Viking 30&quot;, campana Zephyr (66&quot;–72&quot; alto), caja directa, plano interactivo y 4 láminas de prueba.":"Viking 30&quot; range, Zephyr hood (66&quot;–72&quot; height), direct hardwire box, interactive plan &amp; 4 test-hang sheets."))+'</span></div><span class="u4-subpage-row-arrow" aria-hidden="true">→</span></a>'
-      + '<a class="u4-subpage-row" href="#kitchen-sink-north"><div><span class="u4-subpage-row-title">'+(ru?"Кухня › Мойка и северная стена":(es?"Cocina › Fregadero y muro norte":"Kitchen › Sink &amp; North Wall Runs"))+'</span><span class="u4-subpage-row-desc">'+(ru?"Южный ряд (0&quot;–115&quot;), полки pie-safe, восточный поворот Haier и стена Щитка столовой.":(es?"Tramo sur (0&quot;–115&quot;), repisas pie-safe, retorno este Haier y muro del Subtablero Comedor.":"South run (0&quot;–115&quot;), pie-safe shelves, East Haier return &amp; Dining Subpanel wall."))+'</span></div><span class="u4-subpage-row-arrow" aria-hidden="true">→</span></a>'
+      + '<a class="u4-subpage-row" href="#kitchen-sink-north"><div><span class="u4-subpage-row-title">'+(ru?"Кухня › Мойка и северная стена":(es?"Cocina › Fregadero y muro norte":"Kitchen › Sink &amp; North Wall Runs"))+'</span><span class="u4-subpage-row-desc">'+(ru?"Южный ряд (0&quot;–115&quot;), полки pie-safe, восточный поворот Haier и стена Щитка столовой.":(es?"Tramo sur (0&quot;–115&quot;), repisas pie-safe, retorno este Haier y muro del Subtablero.":"South run (0&quot;–115&quot;), pie-safe shelves, East Haier return &amp; Subpanel wall."))+'</span></div><span class="u4-subpage-row-arrow" aria-hidden="true">→</span></a>'
       + '</div>';
   }
   if (p.key==="hvac") {
@@ -8034,13 +8034,13 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       id: "dining-subpanel",
       room: "electrical",
       url: "./plans/dining-subpanel/index.html",
-      titleEn: "Dining Subpanel (20-Space Breaker Schedule)",
-      titleEs: "Subtablero Comedor (Cédula de 20 Espacios)",
+      titleEn: "Subpanel (20-Space Breaker Schedule)",
+      titleEs: "Subtablero (Cédula de 20 Espacios)",
       titleRu: "Щиток столовой (схема 20 мест)",
       subEn: "Focused breaker landing & 7-box Attic J-Box directory (15 active + 5 spares)",
       subEs: "Aterrizaje de breakers y 7 cajas en ático (15 activos + 5 reservas)",
       subRu: "Подключение автоматов и 7 коробок чердака (15 рабочих + 5 резерв)",
-      aliases: ["dining-subpanel","dining subpanel","subpanel","subtablero comedor"]
+      aliases: ["dining-subpanel","subpanel","subpanel","subtablero"]
     },
     "whole-unit-electrical": {
       id: "whole-unit-electrical",
@@ -8049,11 +8049,11 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       docIdEn: "2026-11-29_Whole-Unit-Electrical-Interactive_EN",
       docIdEs: "2026-11-29_Whole-Unit-Electrical-Interactive_ES",
       docIdRu: "2026-11-29_Whole-Unit-Electrical-Interactive_RU",
-      titleEn: "Dining Subpanel Plan (20-Space Breaker Schedule & Panel Box)",
-      titleEs: "Plano del Subtablero del Comedor (20 Espacios y Caja)",
+      titleEn: "Subpanel Plan (20-Space Breaker Schedule & Panel Box)",
+      titleEs: "Plano del Subtablero (20 Espacios y Caja)",
       titleRu: "План щитка столовой (20 мест и корпус)",
       status: "live",
-      aliases: ["whole-unit-electrical","dining subpanel","subpanel schedule","subtablero comedor","щиток столовой"]
+      aliases: ["whole-unit-electrical","subpanel","subpanel schedule","subtablero","щиток столовой"]
     },
     "bathroom-tile": {
       id: "bathroom-tile",
@@ -8699,7 +8699,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       { v: "Sink & North Wall — 30 in Sink Base & Window Centerline", en: "Sink cabinet and window", es: "Gabinete de tarja y ventana" },
       { v: "Sink & North Wall — Pie-Safe Built-In Shelves", en: "Pie-safe shelves", es: "Repisas pie-safe" },
       { v: "Sink & North Wall — East Refrigerator Run (Haier)", en: "Refrigerator wall", es: "Muro del refrigerador" },
-      { v: "Sink & North Wall — North Wall Switches & Dining Subpanel Interface", en: "North wall switches and panel wall", es: "Apagadores del muro norte y muro del tablero" }
+      { v: "Sink & North Wall — North Wall Switches & Subpanel Interface", en: "North wall switches and panel wall", es: "Apagadores del muro norte y muro del tablero" }
     ],
     "kitchen-oven-range": [
       { v: "Range & Hood — General", en: "Range & Hood — General", es: "Estufa y campana — General" },
@@ -8714,7 +8714,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       { v: "Kitchen — Appliances (Range, Hood, Fridge, DW)", en: "Appliances", es: "Equipos" },
       { v: "Kitchen — Sink, Faucet & Plumbing", en: "Sink, Faucet & Plumbing", es: "Fregadero, llave y plomería" },
       { v: "Kitchen — Countertops & Range-Wall Tile", en: "Countertops & Range-Wall Tile", es: "Cubiertas y azulejo del muro de la estufa" },
-      { v: "Kitchen — Dining Subpanel Wall & Kitchen Wiring", en: "Panel wall and kitchen wiring", es: "Muro del tablero y cableado de cocina" },
+      { v: "Kitchen — Subpanel Wall & Kitchen Wiring", en: "Panel wall and kitchen wiring", es: "Muro del tablero y cableado de cocina" },
       { v: "Kitchen — Framing & Measurements", en: "Framing & Measurements", es: "Enmarcado y medidas" }
     ],
     bathroom: [
@@ -8737,7 +8737,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     "living-dining": [
       { v: "Living & Dining — General", en: "Living & Dining — General", es: "Sala y comedor — General" },
       { v: "Living & Dining — Wall Moulding & Picture Frames", en: "Wall Moulding & Picture Frames", es: "Molduras y marcos de pared" },
-      { v: "Living & Dining — Dining Subpanel (Dining Wall)", en: "Electrical panel wall", es: "Muro del tablero eléctrico" },
+      { v: "Living & Dining — Subpanel (Dining Wall)", en: "Electrical panel wall", es: "Muro del tablero eléctrico" },
       { v: "Living & Dining — Outlets & Smurf Tube", en: "Outlets and conduit", es: "Contactos y tubo" },
       { v: "Living & Dining — Windows, Trim & Lighting", en: "Windows, Trim & Lighting", es: "Ventanas, molduras e iluminación" }
     ],
@@ -8756,7 +8756,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     ],
     electrical: [
       { v: "Electrical — General", en: "Electrical — General", es: "Electricidad — General" },
-      { v: "Electrical — Eaton Dining Subpanel", en: "Electrical panel", es: "Tablero eléctrico" },
+      { v: "Electrical — Eaton Subpanel", en: "Electrical panel", es: "Tablero eléctrico" },
       { v: "Electrical — Kitchen 9 Circuits (Romex)", en: "Kitchen circuits", es: "Circuitos de cocina" },
       { v: "Electrical — Non-Kitchen Boxes & Smurf Tube (ENT)", en: "Outlet boxes and conduit in the rooms", es: "Cajas y tubo en los cuartos" },
       { v: "Electrical — Bathroom Ceiling & Attic Junctions", en: "Bathroom ceiling wiring", es: "Cableado del techo del baño" },
@@ -12761,7 +12761,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     { id: "bathroom-tile", en: "Bathroom Tile & Niches", es: "Baño: Azulejo", ru: "Ванная: Плитка", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/bathroom/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_EN.pdf", pdfEs: "./documents/bathroom/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_ES.pdf" },
     { id: "bathroom-wainscot", en: "Bathroom 43\" Wainscot", es: "Baño: Lambrín 43\"", ru: "Ванная: Панели 43\"", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/bathroom/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_EN.pdf", pdfEs: "./documents/bathroom/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_ES.pdf" },
     { id: "bathroom-electrical", en: "Bathroom Electrical (#13)", es: "Baño: Eléctrico (#13)", ru: "Ванная: Электрика (#13)", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/bathroom/2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_EN.pdf", pdfEs: "./documents/bathroom/2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_ES.pdf" },
-    { id: "dining-subpanel", en: "Dining Subpanel (20-Space)", es: "Subtablero Comedor", ru: "Щиток столовой", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf", pdfEs: "./documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf" },
+    { id: "dining-subpanel", en: "Subpanel (20-Space)", es: "Subtablero", ru: "Щиток столовой", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf", pdfEs: "./documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf" },
     { id: "attic-hatch", en: "Attic Hatch & Walkway", es: "Escotilla y Pasillo", ru: "Люк и мостки", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/attic/2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_EN.pdf", pdfEs: "./documents/attic/2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_ES.pdf" },
     { id: "hvac-layout", en: "Heating & Ducts", es: "Calefactor y Ductos", ru: "Печь и воздуховоды", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/hvac/2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_EN.pdf", pdfEs: "./documents/hvac/2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_ES.pdf" },
     { id: "murphy-door", en: "Murphy Bookcase Door", es: "Puerta Murphy", ru: "Шкаф-дверь Murphy", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/laundry/2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_EN.pdf", pdfEs: "./documents/laundry/2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_ES.pdf" }
@@ -12942,7 +12942,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
           '<ul>' +
             '<li><strong>Furnace, thermostat &amp; heating ducts:</strong> Supplies and installs the horizontal attic gas furnace, wall thermostat, and insulated heating ducts (<code>3</code> room supply runs, <code>1</code> central hallway return, and <code>1</code> bedroom air-transfer duct).</li>' +
             '<li><strong>Horizontal sidewall exhaust:</strong> Routes the furnace exhaust horizontally out an exterior sidewall (<strong>zero flat-roof cuts</strong>).</li>' +
-            '<li><strong>Exterior power feeder &amp; Dining Subpanel:</strong> Runs the new exterior feeder from the main building service to the Unit 4 Dining Subpanel and lands the panel connections (<strong><code>80</code>-amp feed to Unit 4</strong> with a <strong>conditional <code>100</code>-amp main breaker</strong> if existing service supports it).</li>' +
+            '<li><strong>Exterior power feeder &amp; Subpanel:</strong> Runs the new exterior feeder from the main building service to the Unit 4 Subpanel and lands the panel connections (<strong><code>80</code>-amp feed to Unit 4</strong> with a <strong>conditional <code>100</code>-amp main breaker</strong> if existing service supports it).</li>' +
             '<li><strong>Permits, HERS test &amp; City inspections:</strong> Pulls NEXT&apos;s mechanical and electrical permits and completes HERS testing and City sign-offs.</li>' +
           '</ul>' +
         '</div>' +
@@ -12950,9 +12950,9 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
           '<div class="u4-phase-badge is-crew">Our Crew Carpentry &amp; Finish Scope</div>' +
           '<h3>Our Crew Builds Access &amp; Repairs Finishes (In Order)</h3>' +
           '<ol>' +
-            '<li><strong>Before NEXT starts:</strong> Keep the bedroom-closet ceiling opening and Dining Subpanel wall open; repair and dry-check the flat-roof leak; keep the ozone machine off and unplugged.</li>' +
+            '<li><strong>Before NEXT starts:</strong> Keep the bedroom-closet ceiling opening and Subpanel wall open; repair and dry-check the flat-roof leak; keep the ozone machine off and unplugged.</li>' +
             '<li><strong>Coordinate with NEXT (after Monday sign-off):</strong> Build the permanent <code>24&quot; &times; 36&quot;</code> clear hatch outside Front Door 4, the <code>15.8 ft</code> continuous <code>24&quot;</code> wood walkway, the level <code>30&quot; &times; 30&quot;</code> wood service platform, the <code>120V</code> GFCI outlet within <code>25 ft</code>, and the permanent switched LED attic light.</li>' +
-            '<li><strong>After testing:</strong> Close the bedroom-closet ceiling only after both the low-voltage thermostat cable and permanent hatch are complete, then patch and paint ceilings and the Dining Subpanel wall.</li>' +
+            '<li><strong>After testing:</strong> Close the bedroom-closet ceiling only after both the low-voltage thermostat cable and permanent hatch are complete, then patch and paint ceilings and the Subpanel wall.</li>' +
           '</ol>' +
         '</div>' +
       '</div>' +
@@ -12977,7 +12977,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
           '<ul>' +
             '<li><strong>Calefactor, termostato y ductos:</strong> Suministra e instala el calefactor horizontal de gas en el ático, el termostato de pared y los ductos aislados (<code>3</code> inyecciones por cuarto, <code>1</code> retorno central en pasillo y <code>1</code> ducto de transferencia en recámara).</li>' +
             '<li><strong>Salida lateral horizontal:</strong> Saca el escape del calefactor horizontalmente por muro exterior (<strong>cero cortes en el techo plano</strong>).</li>' +
-            '<li><strong>Alimentador exterior y Subtablero Comedor:</strong> Corre la línea exterior nueva desde el servicio principal hasta el Subtablero Comedor de Unidad 4 y realiza las conexiones (<strong>alimentación de <code>80A</code> a Unidad 4</strong> con <strong>interruptor principal condicional de <code>100A</code></strong> si el servicio existente lo permite).</li>' +
+            '<li><strong>Alimentador exterior y Subtablero:</strong> Corre la línea exterior nueva desde el servicio principal hasta el Subtablero de Unidad 4 y realiza las conexiones (<strong>alimentación de <code>80A</code> a Unidad 4</strong> con <strong>interruptor principal condicional de <code>100A</code></strong> si el servicio existente lo permite).</li>' +
             '<li><strong>Permisos, prueba HERS e inspecciones:</strong> Tramita los permisos mecánicos y eléctricos de NEXT y completa la prueba HERS e inspecciones municipales.</li>' +
           '</ul>' +
         '</div>' +
@@ -12985,9 +12985,9 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
           '<div class="u4-phase-badge is-crew">Alcance de Nuestra Cuadrilla (En Orden)</div>' +
           '<h3>Nuestra Cuadrilla Construye el Acceso y Resana Acabados</h3>' +
           '<ol>' +
-            '<li><strong>Antes de que inicie NEXT:</strong> Mantener abiertos el techo del clóset de recámara y el muro del Subtablero Comedor; reparar y verificar seca la gotera del techo plano; dejar apagado y desconectado el generador de ozono.</li>' +
+            '<li><strong>Antes de que inicie NEXT:</strong> Mantener abiertos el techo del clóset de recámara y el muro del Subtablero; reparar y verificar seca la gotera del techo plano; dejar apagado y desconectado el generador de ozono.</li>' +
             '<li><strong>Coordinado con NEXT (tras visto bueno del lunes):</strong> Construir la escotilla permanente de <code>24&quot; &times; 36&quot;</code> libres afuera de Puerta Principal 4, el pasillo continuo de madera de <code>24&quot;</code> de <code>15.8 pies</code>, la plataforma nivelada de madera de <code>30&quot; &times; 30&quot;</code>, el contacto GFCI <code>120V</code> a <code>&le; 25 pies</code> y la luz LED con apagador en el ático.</li>' +
-            '<li><strong>Después de las pruebas:</strong> Cerrar el techo del clóset solo cuando estén listos el cable de bajo voltaje y la escotilla permanente, y resanar y pintar plafones y el muro del Subtablero Comedor.</li>' +
+            '<li><strong>Después de las pruebas:</strong> Cerrar el techo del clóset solo cuando estén listos el cable de bajo voltaje y la escotilla permanente, y resanar y pintar plafones y el muro del Subtablero.</li>' +
           '</ol>' +
         '</div>' +
       '</div>' +
