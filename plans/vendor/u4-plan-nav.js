@@ -354,6 +354,7 @@
     onThemeChange: null,
     onPlanData: null,
     onRefresh: null,
+    onRefreshFailed: null,
     liveData: null,
     liveMeta: null,
     lastRefreshAt: 0,
@@ -1245,6 +1246,9 @@
           } catch (_) {}
         }
         reportPlanContext();
+      } else if (typeof state.onRefreshFailed === "function") {
+        /* P4 S3: no plan data could be loaded; the page says it is showing its previous revision */
+        try { state.onRefreshFailed(truth); } catch (_) {}
       }
       if (manual) {
         var es = state.lang === "es", ru = state.lang === "ru";
@@ -1254,6 +1258,8 @@
             ? (ru ? "✓ План обновлён актуальными замерами" : (es ? "✓ Plano actualizado con las últimas medidas" : "✓ Plan refreshed with latest site measurements"))
             : (ru ? "✓ План обновлён из сохранённой базы" : (es ? "✓ Plano actualizado desde la base guardada" : "✓ Plan refreshed from latest saved plan data"));
           showRefreshToast(msg);
+        } else if (!unwrapped) {
+          showRefreshToast(ru ? "Не удалось загрузить данные плана — показана последняя загруженная версия" : (es ? "No se pudieron cargar los datos del plano; se muestra la última versión cargada" : "Could not load plan data — showing the last loaded revision"));
         } else {
           showRefreshToast(ru ? "План уже актуален" : (es ? "El plano ya está al día" : "Plan view is already up to date"));
         }
@@ -1753,6 +1759,7 @@
       if (opts.onThemeChange) state.onThemeChange = opts.onThemeChange;
       if (opts.onPlanData) state.onPlanData = opts.onPlanData;
       if (opts.onRefresh) state.onRefresh = opts.onRefresh;
+      if (opts.onRefreshFailed) state.onRefreshFailed = opts.onRefreshFailed;
 
       var retBtn = document.getElementById("u4gBpReturnBtn");
       if (retBtn) retBtn.addEventListener("click", function () { setMode("human"); });

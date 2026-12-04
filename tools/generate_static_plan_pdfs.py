@@ -86,10 +86,34 @@ PLAN_SPECS: List[Dict[str, Any]] = [
         "base_name": "2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6",
         "sheet_prefix": "AH",
         "rev_label": "Rev R6 · 2026-11-30",
-        "title_en": "Unit 4 Attic Access — Door 4 Hatch, 24\" Walkway & 4-Sheet OSB Cut Plan",
-        "title_es": "Unidad 4 Acceso Ático — Escotilla Puerta 4, Pasillo 24\" y Corte 4 Hojas OSB",
-        "kicker_en": "1231 11th Ave Unit 4 · Attic Hatch & Catwalk Reference Plan (24\" × 36\" Clear · Cut Hold Active)",
-        "kicker_es": "1231 11th Ave Unidad 4 · Plano Imprimible Escotilla del Ático y Pasillo (24\" × 36\" Libres)",
+        "title_en": "Unit 4 Attic Access — Door 4 Hatch, Walkway & OSB Cut Plan",
+        "title_es": "Unidad 4 Acceso Ático — Escotilla Puerta 4, Pasillo y Corte de Hojas OSB",
+        "kicker_en": "1231 11th Ave Unit 4 · Attic Hatch & Catwalk Reference Plan (dimensions from the plan data printed on each sheet)",
+        "kicker_es": "1231 11th Ave Unidad 4 · Plano Imprimible Escotilla del Ático y Pasillo (medidas de los datos del plano en cada hoja)",
+        # P4 S3: the printed guide binds these input facts; acceptance observes the printed slots and drawing.
+        "fact_bindings": {
+            "file": "attic-hatch-plan-data.json",
+            "facts": [
+                {"id": "hatch_w", "path": "dimensions.finished_clear_width_in.value"},
+                {"id": "hatch_l", "path": "dimensions.finished_clear_length_in.value"},
+                {"id": "walk_w", "path": "dimensions.walkway_min_width_in.value"},
+                {"id": "platform", "path": "dimensions.service_platform_in.value"},
+                {"id": "attic_h", "path": "dimensions.attic_height_in.value"},
+                {"id": "joist_b", "path": "dimensions.joist_bay_width_b_in.value"},
+            ],
+            "holds_path": "active_holds",
+            # drawing: ratios are scale-free, so a proportional drawing is checked without claiming actual size
+            "geometry": [
+                {"what": "hatch clear opening W/L", "num": ["hatch-clear", "width"], "den": ["hatch-clear", "height"], "facts": ["hatch_w", "hatch_l"]},
+                {"what": "walkway band width / hatch width", "num": ["walkway-band", "stroke-width"], "den": ["hatch-clear", "width"], "facts": ["walk_w", "hatch_w"]},
+                {"what": "platform side / hatch width", "num": ["platform", "width"], "den": ["hatch-clear", "width"], "facts": ["platform", "hatch_w"]},
+            ],
+            # a changed value must not leave its built-in pair printed anywhere on the sheet
+            "baseline_pairs": [
+                {"facts": ["hatch_w", "hatch_l"], "baseline": [24, 36]},
+                {"facts": ["platform", "platform"], "baseline": [30, 30]},
+            ],
+        },
     },
     {
         "plan_id": "hvac-layout",
@@ -118,6 +142,26 @@ PLAN_SPECS: List[Dict[str, Any]] = [
         "kicker_es": "1231 11th Ave Unidad 4 · Plano Imprimible Puerta Librero Murphy (Meter WashTower Antes de Colgar)",
     },
 ]
+
+OBSERVE_FACTS_JS = r"""
+() => {
+  // What the printed view actually shows for each bound fact (text slots, hold slots, drawing attributes).
+  const scope = [document.getElementById('u4hHoldStrip'), document.getElementById('u4hBody')].filter(Boolean);
+  const all = sel => scope.flatMap(r => [...r.querySelectorAll(sel)]);
+  const txt = el => (el.textContent || '').replace(/\s+/g, ' ').trim();
+  const geom = {};
+  for (const el of all('[data-u4-geom]')) {
+    const k = el.getAttribute('data-u4-geom');
+    if (!geom[k]) geom[k] = { width: el.getAttribute('width'), height: el.getAttribute('height'), 'stroke-width': el.getAttribute('stroke-width'), unresolved: el.getAttribute('data-u4-unresolved') === '1' };
+  }
+  return {
+    slots: all('[data-u4-fact]').map(el => ({ fact: el.getAttribute('data-u4-fact'), text: txt(el), unresolved: el.getAttribute('data-u4-unresolved') === '1' })),
+    holds: all('[data-u4-hold]').map(el => ({ id: el.getAttribute('data-u4-hold'), text: txt(el) })),
+    stale: all('[data-u4-stale]').map(txt),
+    geom,
+  };
+}
+"""
 
 EXTRACT_TAB_JS = r"""
 () => {
@@ -939,13 +983,124 @@ def input_acceptance_problems(served: List[Dict[str, Any]], accepted: List[Dict[
         hits = [a for a in accepted if a.get("file") == name and str(a.get("base_rev")) == rev]
         if not any(a.get("component") == "printed-guide" for a in hits):
             if hits:
-                problems.append(f"{name} (revision {rev}) was applied only by the hidden plan renderer; the printed guide does not use it yet (S3), so this pair is preview only")
+                problems.append(f"{name} (revision {rev}) was applied only by the hidden plan renderer, not by the printed guide, so this pair is preview only")
             else:
                 problems.append(f"{name} (revision {rev or 'none'}) was not accepted by the renderer; it kept another source")
         gaps = bilingual_gaps(data)
         if gaps:
             problems.append(f"{name}: {len(gaps)} English text(s) without Spanish, e.g. {', '.join(gaps[:3])}")
     return problems
+
+
+INCH_RE = re.compile(r'(\d+(?:\.\d+)?)(?:-(\d+)/(\d+))?\s*"')
+
+
+def parse_inches(text: str) -> float | None:
+    m = INCH_RE.search(text or "")
+    if not m:
+        return None
+    v = float(m.group(1))
+    if m.group(2):
+        v += int(m.group(2)) / int(m.group(3))
+    return v
+
+
+def json_path(data: Any, path: str) -> tuple:
+    cur = data
+    for k in path.split("."):
+        if not isinstance(cur, dict) or k not in cur:
+            return (False, None)
+        cur = cur[k]
+    return (True, cur)
+
+
+def printed_text(html_text: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", html_text)))
+
+
+def fact_binding_problems(spec: Dict[str, Any], served: List[Dict[str, Any]], pages: List[Dict[str, Any]],
+                          lang: str, static_html: str) -> tuple:
+    """S3 acceptance for a plan whose printed guide binds input facts. It reads what the printed view shows
+    (data-u4-fact slots, hold slots, drawing attributes, the final sheet text) and compares it with the input
+    bytes this run served. The guide's own acceptance record is not evidence of visible application."""
+    fb = spec.get("fact_bindings")
+    if not fb:
+        return [], {}
+    src = next((x for x in served if x["file"].endswith("/" + fb["file"])), None)
+    if src is None:
+        return [f"{fb['file']} was not read, so no printed fact can be checked"], {}
+    data = json.loads(src["body"])
+    problems: List[str] = []
+    expected: Dict[str, Any] = {}
+    for f in fb["facts"]:
+        ok, v = json_path(data, f["path"])
+        if not ok or not (v is None or isinstance(v, (int, float))):
+            problems.append(f"input {f['path']} missing or not a number")
+            continue
+        expected[f["id"]] = v
+    obs_slots = [s for p in pages for s in (p.get("facts_observed") or {}).get("slots", [])]
+    obs_holds = [h for p in pages for h in (p.get("facts_observed") or {}).get("holds", [])]
+    stale = [t for p in pages for t in (p.get("facts_observed") or {}).get("stale", [])]
+    geoms = [(p.get("facts_observed") or {}).get("geom", {}) for p in pages]
+    summary: Dict[str, Any] = {"input": fb["file"], "facts": {}, "holds": {}, "geometry": {}}
+    if stale:
+        problems.append(f"printed view says it was not refreshed: {stale[0]}")
+    for fid, v in expected.items():
+        slots = [s for s in obs_slots if s["fact"] == fid]
+        bad = []
+        for s in slots:
+            if v is None:
+                if not s["unresolved"]:
+                    bad.append(s["text"])
+            else:
+                got = parse_inches(s["text"])
+                if s["unresolved"] or got is None or abs(got - float(v)) > 1 / 32:
+                    bad.append(s["text"])
+        summary["facts"][fid] = {"input": v, "printed_slots": len(slots), "mismatched": bad[:3]}
+        if not slots:
+            problems.append(f"fact {fid}: no printed slot shows it")
+        elif bad:
+            problems.append(f"fact {fid}: input {v} but printed {bad[0]!r}")
+    rev = str(data.get("base_rev") or data.get("revision") or "")
+    rev_slots = [s["text"] for s in obs_slots if s["fact"] == "rev"]
+    if not rev_slots or any(t != rev for t in rev_slots):
+        problems.append(f"printed data revision {rev_slots[:1]} does not equal the input revision {rev!r}")
+    holds = [h for h in (data.get(fb.get("holds_path", ""), []) or []) if isinstance(h, dict) and "HOLD" in str(h.get("status", ""))]
+    for h in holds:
+        want = str(h.get("es") if lang == "es" else h.get("en") or "").strip()
+        seen = [o for o in obs_holds if o["id"] == str(h.get("id"))]
+        summary["holds"][str(h.get("id"))] = bool(seen)
+        if not seen or not any(want and want in o["text"] for o in seen):
+            problems.append(f"active hold {h.get('id')} is not printed with its {lang.upper()} input text")
+    for g in fb.get("geometry", []):
+        first = next((x for x in geoms if g["num"][0] in x and g["den"][0] in x), None)
+        a, b = (expected.get(g["facts"][0]), expected.get(g["facts"][1]))
+        if first is None:
+            problems.append(f"drawing check '{g['what']}': the printed drawing has no {g['num'][0]}/{g['den'][0]} element")
+            continue
+        try:
+            got = float(first[g["num"][0]][g["num"][1]]) / float(first[g["den"][0]][g["den"][1]])
+        except (TypeError, ValueError, ZeroDivisionError):
+            problems.append(f"drawing check '{g['what']}': unreadable attributes")
+            continue
+        if a is None or b is None:
+            if not (first[g["num"][0]].get("unresolved") or first[g["den"][0]].get("unresolved")):
+                problems.append(f"drawing check '{g['what']}': input unresolved but the drawing is not marked unresolved")
+            summary["geometry"][g["what"]] = {"printed_ratio": round(got, 4), "input_ratio": None}
+            continue
+        want = float(a) / float(b)
+        summary["geometry"][g["what"]] = {"printed_ratio": round(got, 4), "input_ratio": round(want, 4)}
+        if abs(got - want) > 0.02 * want:
+            problems.append(f"drawing check '{g['what']}': printed ratio {got:.3f}, input {want:.3f}")
+    text = printed_text(static_html)
+    for bp in fb.get("baseline_pairs", []):
+        vals = [expected.get(f) for f in bp["facts"]]
+        if None in vals or [float(x) for x in vals] == [float(x) for x in bp["baseline"]]:
+            continue
+        w, l = bp["baseline"]
+        if re.search(rf'(?<![\d./-]){w}"\s*[×x]\s*{l}"', text):
+            problems.append(f"the sheet still prints the built-in {w}\" × {l}\" although the input says {vals[0]} × {vals[1]}")
+    return problems, summary
 
 
 def renderer_identity(spec: Dict[str, Any]) -> Dict[str, str]:
@@ -1000,7 +1155,14 @@ async def render_plan_pair(browser: Any, page: Any, base_url: str, spec: Dict[st
             note = source_note(lang, rec["rendered_revision"], input_decl)
             if rec["input_problems"]:
                 note = ("VISTA PREVIA, no emitido · " if lang == "es" else "PREVIEW, not issued · ") + note
-            html_file.write_text(build_static_html(spec, lang, captured_pages, note), encoding="utf-8")
+            draft = build_static_html(spec, lang, captured_pages, note)
+            fact_probs, rec["printed_fact_check"] = fact_binding_problems(spec, served, captured_pages, lang, draft)
+            if fact_probs:
+                rec["input_problems"] = rec["input_problems"] + fact_probs
+                if not note.startswith(("PREVIEW", "VISTA")):
+                    note = ("VISTA PREVIA, no emitido · " if lang == "es" else "PREVIEW, not issued · ") + note
+                draft = build_static_html(spec, lang, captured_pages, note)
+            html_file.write_text(draft, encoding="utf-8")
             expected = expected_item_count(captured_pages)
             report = await render_pdf_with_browser(browser, html_file, pdf_file, expected)
             rec.update({
@@ -1070,12 +1232,14 @@ async def capture_plan_pages(page: Any) -> List[Dict[str, Any]]:
                 )
                 await page.wait_for_timeout(120)
                 snap = await page.evaluate(EXTRACT_TAB_JS)
+                snap["facts_observed"] = await page.evaluate(OBSERVE_FACTS_JS)
                 snap["tab_label"] = f"{tab_lbl} ({w_lbl})" if w_lbl else tab_lbl
                 snap["stepTitle"] = w_lbl or snap["stepTitle"]
                 captured_pages.append(snap)
         else:
             await page.wait_for_timeout(80)
             snap = await page.evaluate(EXTRACT_TAB_JS)
+            snap["facts_observed"] = await page.evaluate(OBSERVE_FACTS_JS)
             snap["tab_label"] = tab_lbl
             captured_pages.append(snap)
     return captured_pages

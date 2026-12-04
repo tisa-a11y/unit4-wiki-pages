@@ -1207,3 +1207,10 @@ body.print-mode .page-shell {
 body.print-mode .visual-hero {
   display: block;
 }
+
+/* P4 S3: plan facts bound from the accepted attic input (shown above the hold text on every step) */
+.u4h-fact-strip { font-size: 0.86em; line-height: 1.45; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid rgba(100,116,139,0.25); }
+.u4h-fact-strip .u4h-fact { font-weight: 700; white-space: nowrap; }
+.u4h-fact-strip [data-u4-unresolved="1"] { color: #9a5b06; font-style: italic; }
+.u4h-fact-hold { margin-top: 3px; }
+.u4h-fact-stale { margin-top: 3px; color: #a8281c; font-weight: 700; }
