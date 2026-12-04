@@ -98,6 +98,7 @@
       || (data.subpanel_dining && (data.subpanel_dining.slots_1_to_20 || data.subpanel_dining.schedule_20_spaces || data.subpanel_dining))
       || (data.subpanel_d04 && data.subpanel_d04.slots_1_to_20);
     if (Array.isArray(sched)) {
+      window.U4AcceptedInput = (window.U4AcceptedInput || []).concat([{ file: "whole-unit-electrical-master-data.json", base_rev: String(data.revision || data.base_rev || "") }]); /* P4 S2: the input this renderer actually applied */
       sched.forEach(function (row) {
         var spNum = Number(row.space || row.slot);
         var target = SLOTS[spNum - 1];

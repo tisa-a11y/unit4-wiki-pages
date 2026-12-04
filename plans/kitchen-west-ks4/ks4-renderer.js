@@ -2979,6 +2979,7 @@
       const data = await res.json();
       if (data && data.dimensions && data.wall_id === 'K-S4') {
         state = ensureStateDefaults(deepClone(data));
+        window.U4AcceptedInput = (window.U4AcceptedInput || []).concat([{ file: 'kitchen-west-ks4-plan-data.json', base_rev: String(data.base_rev || data.revision || '') }]); /* P4 S2: the input this renderer actually applied */
       }
     } catch (_) {
       /* Embedded baseline fallback stays active */

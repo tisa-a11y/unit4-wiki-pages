@@ -2059,6 +2059,7 @@
         const data = await res.json();
         if (data && Array.isArray(data.cabinets)) {
           state = ensureStateDefaults(deepClone(data));
+          window.U4AcceptedInput = (window.U4AcceptedInput || []).concat([{ file: 'kitchen-cabinet-schedule.json', base_rev: String(data.base_rev || data.revision || '') }]); /* P4 S2: the input this renderer actually applied */
           return;
         }
       } catch (_) { /* try next */ }

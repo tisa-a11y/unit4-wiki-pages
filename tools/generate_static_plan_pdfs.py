@@ -741,18 +741,42 @@ async def render_pdf_with_browser(browser: Any, html_path: Path, pdf_path: Path,
     return report
 
 
-def copy_or_inplace(src: Path, dst: Path) -> None:
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    data = src.read_bytes()
-    if dst.is_file() and not dst.is_symlink():
-        ino0 = dst.stat().st_ino
-        with open(dst, "r+b") as f:
-            f.seek(0)
-            f.write(data)
-            f.truncate()
-        assert dst.stat().st_ino == ino0
-    else:
-        dst.write_bytes(data)
+def publish_with_rollback(writes: List[tuple]) -> None:
+    """Write (destination, bytes) in order, in place, reading each back. On any failure, restore every
+    destination whose bytes changed (or remove it if it did not exist) and raise, naming any restore that failed."""
+    originals = {dst: (dst.read_bytes() if dst.is_file() else None) for dst, _ in writes}
+    try:
+        for dst, data in writes:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            if dst.is_file() and not dst.is_symlink():
+                with open(dst, "r+b") as f:
+                    f.seek(0)
+                    f.write(data)
+                    f.truncate()
+            else:
+                dst.write_bytes(data)
+            if dst.read_bytes() != data:
+                raise IOError(f"readback mismatch after writing {dst}")
+    except BaseException as exc:
+        unresolved: List[str] = []
+        for dst, b0 in originals.items():
+            try:
+                now = dst.read_bytes() if dst.is_file() else None
+                if now == b0:
+                    continue
+                if b0 is None:
+                    dst.unlink()
+                else:
+                    with open(dst, "r+b") as f:
+                        f.seek(0)
+                        f.write(b0)
+                        f.truncate()
+                    if dst.read_bytes() != b0:
+                        unresolved.append(str(dst))
+            except Exception as rexc:
+                unresolved.append(f"{dst} ({rexc})")
+        tail = f"; RESTORE FAILED for {unresolved}" if unresolved else "; every changed file was restored"
+        raise RuntimeError(f"write failed ({exc}){tail}") from exc
 
 
 # ── Declared input, offline rendering and the per-pair manifest (P4 S2) ──────────────────
@@ -823,12 +847,12 @@ async def setup_declared_input_routes(page: Any, base_url: str, snapshot: Dict[s
             name = url[len(data_prefix):].split("?", 1)[0]
             if snapshot and name in snapshot["_bytes"]:
                 body = snapshot["_bytes"][name]
-                served.append({"file": f"content/data/{name}", "source": "snapshot", "sha256": sha256_bytes(body)})
+                served.append({"file": f"content/data/{name}", "source": "snapshot", "sha256": sha256_bytes(body), "body": body})
                 await route.fulfill(status=200, content_type="application/json", body=body)
                 return
             disk = ROOT / "content" / "data" / name
             if disk.is_file():
-                served.append({"file": f"content/data/{name}", "source": "repo", "sha256": sha256_bytes(disk.read_bytes())})
+                served.append({"file": f"content/data/{name}", "source": "repo", "sha256": sha256_bytes(disk.read_bytes()), "body": disk.read_bytes()})
             await route.continue_()
             return
         if url.startswith(base_url) or url.startswith("data:") or url.startswith("blob:") or "cdnjs.cloudflare.com" in url:
@@ -839,9 +863,58 @@ async def setup_declared_input_routes(page: Any, base_url: str, snapshot: Dict[s
     await page.route("**/*", handle_route)
 
 
+def bilingual_gaps(o: Any, path: str = "$") -> List[str]:
+    """English text in the input with no Spanish counterpart (x_en/x_es, xEn/xEs, {en, es}). The renderer would
+    otherwise keep an older Spanish string or fall back silently, so the pair cannot be issued as bilingual."""
+    out: List[str] = []
+    if isinstance(o, dict):
+        def present(v: Any) -> bool:
+            return isinstance(v, str) and bool(v.strip())
+        for k, v in o.items():
+            if present(v):
+                for a, b in (("_en", "_es"), ("En", "Es")):
+                    if k.endswith(a) and not present(o.get(k[: -len(a)] + b)):
+                        out.append(f"{path}.{k[: -len(a)] + b}")
+        if present(o.get("en")) and not present(o.get("es")):
+            out.append(f"{path}.es")
+        for k, v in o.items():
+            out += bilingual_gaps(v, f"{path}.{k}")
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            out += bilingual_gaps(v, f"{path}[{i}]")
+    return out
+
+
+def input_acceptance_problems(served: List[Dict[str, Any]], accepted: List[Dict[str, Any]]) -> List[str]:
+    """A fetched input counts only when the renderer reports it applied that file at that revision
+    (window.U4AcceptedInput, set by each plan renderer after its own validation) and its text is bilingual."""
+    problems: List[str] = []
+    if not served:
+        return ["no declared input was read; the page shows only its embedded baseline"]
+    for x in {x["file"]: x for x in served}.values():
+        name = x["file"].split("/")[-1]
+        try:
+            data = json.loads(x["body"])
+        except Exception:
+            problems.append(f"{name}: not valid JSON")
+            continue
+        rev = str((data.get("base_rev") or data.get("revision") or "") if isinstance(data, dict) else "")
+        if not any(a.get("file") == name and str(a.get("base_rev")) == rev for a in accepted):
+            problems.append(f"{name} (revision {rev or 'none'}) was not accepted by the renderer; it kept another source")
+        gaps = bilingual_gaps(data)
+        if gaps:
+            problems.append(f"{name}: {len(gaps)} English text(s) without Spanish, e.g. {', '.join(gaps[:3])}")
+    return problems
+
+
 def renderer_identity(spec: Dict[str, Any]) -> Dict[str, str]:
+    """Full hashes of everything that shapes this pair besides its data: the plan's own renderer files, the
+    shared plan vendor scripts and this producer (its print template). Reuse of an issued pair must match these."""
     d = ROOT / spec["url_path"].strip("/")
-    return {str(f.relative_to(ROOT)): sha256_bytes(f.read_bytes())[:16] for f in sorted(d.glob("*")) if f.is_file() and f.suffix in (".html", ".js", ".css")}
+    files = [f for f in sorted(d.glob("*")) if f.is_file() and f.suffix in (".html", ".js", ".css")]
+    files += [f for f in sorted((ROOT / "plans" / "vendor").glob("*")) if f.is_file() and f.suffix in (".js", ".css")]
+    files.append(Path(__file__).resolve())
+    return {str(f.relative_to(ROOT)): sha256_bytes(f.read_bytes()) for f in files}
 
 
 def source_note(lang: str, rendered_rev: Any, input_decl: Dict[str, Any]) -> str:
@@ -859,7 +932,9 @@ def source_note(lang: str, rendered_rev: Any, input_decl: Dict[str, Any]) -> str
 async def render_plan_pair(browser: Any, page: Any, base_url: str, spec: Dict[str, Any], stage: Path,
                            input_decl: Dict[str, Any], served: List[Dict[str, Any]]) -> Dict[str, Any]:
     entry: Dict[str, Any] = {"plan_id": spec["plan_id"], "base_name": spec["base_name"], "doc_subdir": spec["doc_subdir"],
-                             "issue_label": spec["rev_label"], "renderer_files": renderer_identity(spec), "languages": {}, "problems": []}
+                             "issue_label": spec["rev_label"],
+                             "scope": "builder reference print: every tab and wall sheet of the plan, EN and ES editions",
+                             "render_generation": renderer_identity(spec), "languages": {}, "problems": []}
     for lang in ("en", "es"):
         lang_up = lang.upper()
         rec: Dict[str, Any] = {}
@@ -873,6 +948,9 @@ async def render_plan_pair(browser: Any, page: Any, base_url: str, spec: Dict[st
             rec["inputs_consumed"] = sorted({(x["file"], x["source"], x["sha256"]) for x in served})
             rec["inputs_consumed"] = [dict(zip(("file", "source", "sha256"), t)) for t in rec["inputs_consumed"]]
             rec["rendered_revision"] = await page.evaluate("() => { const b = document.getElementById('rev-badge'); return b ? b.innerText.trim() : null; }")
+            accepted = await page.evaluate("() => window.U4AcceptedInput || []")
+            rec["inputs_accepted"] = accepted
+            rec["input_problems"] = input_acceptance_problems(served, accepted)
             captured_pages = await capture_plan_pages(page)
             out_dir = stage / spec["doc_subdir"]
             out_dir.mkdir(parents=True, exist_ok=True)
@@ -886,12 +964,16 @@ async def render_plan_pair(browser: Any, page: Any, base_url: str, spec: Dict[st
                 "pdf": str(pdf_file.relative_to(stage)), "pdf_sha256": sha256_bytes(pdf_file.read_bytes()), "pdf_bytes": pdf_file.stat().st_size,
                 "steps": len(captured_pages), "sheets": report["sheets"], "continuation_sheets": report["continuations"],
                 "selected_items": expected, "printed_items": report["itemsAfter"],
+                "item_check_scope": "selected page content preserved in print (S1); not proof of bilingual or factual completeness",
             })
             print(f"[OK] {spec['plan_id']} {lang_up}: {len(captured_pages)} steps -> {report['sheets']} sheets, "
                   f"{report['itemsAfter']}/{expected} items, {pdf_file.stat().st_size:,} bytes")
         except Exception as exc:  # one failed language never yields a half-issued pair
             entry["problems"].append(f"{lang_up}: {exc}")
             print(f"[FAIL] {spec['plan_id']} {lang_up}: {exc}")
+    for lang_key, rec in entry["languages"].items():
+        for prob in rec.get("input_problems", []):
+            entry["problems"].append(f"{lang_key.upper()}: {prob}")
     en_in = entry["languages"]["en"].get("inputs_consumed")
     es_in = entry["languages"]["es"].get("inputs_consumed")
     if en_in is not None and es_in is not None and en_in != es_in:
@@ -980,6 +1062,11 @@ async def capture_all(argv: List[str] | None = None) -> int:
         raise SystemExit(f"--only: unknown plan_id(s) {sorted(unknown)}; known: {[s['plan_id'] for s in PLAN_SPECS]}")
     snapshot = load_snapshot(args.snapshot) if args.snapshot else None
     preview_dir = Path(args.out_dir).resolve() if args.out_dir else None
+    if preview_dir:
+        for issued in (ROOT / "documents", ROOT / "wiki-pdfs"):
+            issued_r = issued.resolve()
+            if preview_dir == issued_r or issued_r in preview_dir.parents:
+                raise SystemExit(f"--out-dir {preview_dir} is inside the issued tree {issued_r}; stage previews elsewhere")
     stage = preview_dir or Path(tempfile.mkdtemp(prefix="u4-plan-pdf-stage-"))
     ident = repo_identity()
     input_decl: Dict[str, Any] = (
@@ -1015,29 +1102,48 @@ async def capture_all(argv: List[str] | None = None) -> int:
             print(f"[WARN] snapshot file {n} was not read by any rendered plan")
 
     all_complete = bool(entries) and all(e["status"] == "complete" for e in entries)
-    issue_state = "preview" if preview_dir else ("issued" if all_complete else "not_issued")
     generated_at = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(timespec="seconds")
-    for e in entries:
-        manifest = {"schema": MANIFEST_SCHEMA, "generated_at": generated_at, "generator": {"path": "tools/generate_static_plan_pdfs.py", **ident},
-                    "input": input_decl, "offline_render": True, "live_freshness": "not claimed; rendered from the declared input only",
-                    "issue_state": issue_state, **e}
-        mpath = stage / e["doc_subdir"] / f"{e['base_name']}.manifest.json"
-        mpath.parent.mkdir(parents=True, exist_ok=True)
-        mpath.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-        e["_manifest"] = mpath
+
+    def manifest_bytes(e: Dict[str, Any], issue_state: str, note: str = "") -> bytes:
+        body = {k: v for k, v in e.items() if not k.startswith("_")}
+        for rec in body.get("languages", {}).values():
+            rec.pop("input_problems", None)
+        m = {"schema": MANIFEST_SCHEMA, "generated_at": generated_at, "generator": {"path": "tools/generate_static_plan_pdfs.py", **ident},
+             "input": input_decl, "offline_render": True, "live_freshness": "not claimed; rendered from the declared input only",
+             "issue_state": issue_state, **({"issue_note": note} if note else {}), **body}
+        return (json.dumps(m, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
+
+    def write_stage_manifests(state: str, note: str = "") -> None:
+        for e in entries:
+            mpath = stage / e["doc_subdir"] / f"{e['base_name']}.manifest.json"
+            mpath.parent.mkdir(parents=True, exist_ok=True)
+            mpath.write_bytes(manifest_bytes(e, state, note))
 
     if preview_dir:
+        write_stage_manifests("preview")
         print(f"[PREVIEW] {len(entries)} pair(s) staged in {stage}; {'all complete' if all_complete else 'INCOMPLETE — see manifests'}")
         return 0 if all_complete else 3
     if not all_complete:
+        write_stage_manifests("not_issued", "incomplete pair(s); issued files unchanged")
         print(f"[NOT ISSUED] incomplete pair(s); issued documents/ and wiki-pdfs/ files left unchanged. Staged output: {stage}")
         return 3
+
+    # Publication: the whole requested set, with preimages kept, each write read back, and every changed file
+    # restored on any failure. Sequential writes, not atomic visibility. The issued manifests are written last.
+    writes: List[tuple] = []
     for e in entries:
         for l in e["languages"].values():
             for key in ("html", "pdf"):
-                copy_or_inplace(stage / l[key], ROOT / "documents" / l[key])
-            copy_or_inplace(stage / l["pdf"], ROOT / "wiki-pdfs" / Path(l["pdf"]).name)
-        copy_or_inplace(e["_manifest"], ROOT / "documents" / e["doc_subdir"] / e["_manifest"].name)
+                writes.append((ROOT / "documents" / l[key], (stage / l[key]).read_bytes()))
+            writes.append((ROOT / "wiki-pdfs" / Path(l["pdf"]).name, (stage / l["pdf"]).read_bytes()))
+    for e in entries:
+        writes.append((ROOT / "documents" / e["doc_subdir"] / f"{e['base_name']}.manifest.json", manifest_bytes(e, "issued")))
+    try:
+        publish_with_rollback(writes)
+    except RuntimeError as exc:
+        write_stage_manifests("not_issued", f"publication failed: {exc}")
+        print(f"[NOT ISSUED] {exc}. Staged output kept: {stage}")
+        return 4
     shutil.rmtree(stage, ignore_errors=True)
     print(f"[ISSUED] {len(entries)} complete pair(s) to documents/ and wiki-pdfs/ (publish by PR).")
     return 0

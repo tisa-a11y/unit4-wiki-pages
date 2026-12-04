@@ -14,6 +14,14 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
   - retires `--sync-smb` (project copies go through the pipeline's validated publication step).
 - `plans/generate_official_pdfs.py` (an unstaged second producer of superseded 2026-11-20 names, with no code callers) is removed; git history keeps it.
 - **Why:** P4 S2 of the plan creation and test repair plan (companion `Plan-Publication-Route-Assessment-R2` `e19b30b4`; root amendment in `P5-WIKI-PRODUCT-AND-EXECUTION-AMENDMENT.md`).
+- **Review R1 corrections:**
+  - **Acceptance:** a pair is complete only if each plan renderer reports it applied the read input at its revision (`window.U4AcceptedInput`, added to the six plan renderers after their existing identity checks; hvac and murphy gain an `element_id` check), and the input has Spanish wherever it has English.
+  - **Manifest:** binds the renderer, shared-script and producer hashes, plus the scope and editions.
+  - **Publication:**
+    - `--out-dir` inside `documents/` or `wiki-pdfs/` is refused;
+    - issuing writes the whole set with readback and restores every changed file on failure;
+    - the issued manifests are written last.
+  - **Current data:** hvac-layout is `incomplete` until its 5 `label_es` gaps are translated.
 - **Not changed:** S1 pagination and item counts; the issued PDFs in this commit (none regenerated).
 
 ## [2026-12-04 — Verification photos are requested, not required (`jg-gcl.61.3`)]
