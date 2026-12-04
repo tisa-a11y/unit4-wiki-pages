@@ -91,6 +91,10 @@ PLAN_SPECS: List[Dict[str, Any]] = [
         "kicker_en": "1231 11th Ave Unit 4 · Attic Hatch & Catwalk Reference Plan (dimensions from the plan data printed on each sheet)",
         "kicker_es": "1231 11th Ave Unidad 4 · Plano Imprimible Escotilla del Ático y Pasillo (medidas de los datos del plano en cada hoja)",
         # P4 S3: the printed guide binds these input facts; acceptance observes the printed slots and drawing.
+        # the attic map is wide and its notes column short: give the drawing the width so callouts stay legible
+        "diagram_ratio": 2.3,
+        # crew Letter print: every needed printed text at least 8 pt (root composition decision, review R2)
+        "min_text_pt": 8.0,
         "fact_bindings": {
             "file": "attic-hatch-plan-data.json",
             "facts": [
@@ -109,7 +113,11 @@ PLAN_SPECS: List[Dict[str, Any]] = [
             # values the guide computes from the facts above (established relationships only)
             "computed_facts": {"fur_margin_w": ["hatch_w", "fur_w"], "fur_margin_l": ["hatch_l", "fur_d"]},
             # printed conclusions; expected states are recomputed here from the input (attic_derived_states)
-            "derived": ["kit_state", "bay_decision", "furnace_pass", "walkway_limit"],
+            "derived": ["kit_state", "bay_decision", "furnace_pass", "walkway_limit", "fire_gate"],
+            # the ceiling fire-rating gate is read from the plan data, not assumed by the guide
+            "fire_gate_path": "enclosure_rules.fire_rating_gate",
+            # explicit supported statuses (the same table as the guide); any other value is a hold
+            "fire_gate_status": {"CLEARED_UNRATED_1906_LANDING_CEILING": "non_rated"},
             # the R6 wood kit was proposed for this clear opening; any other pairing is "not reconciled"
             "kit_basis": {"hatch_w": 24, "hatch_l": 36, "kit_w": 27.5, "kit_l": 39.5},
             "holds_path": "active_holds",
@@ -332,9 +340,13 @@ EXTRACT_TAB_JS = r"""
     }
   }
 
+  // An action authored as a title plus an explanation keeps that boundary ("title\nexplanation").
   const actions = [...root.querySelectorAll('.u4h-check-row, label.u4b-check, .step-check-item, .check-row')]
     .filter(isVisible)
-    .map(a => spacedText(a))
+    .map(a => {
+      const t = a.querySelector('.u4h-check-title'), d = a.querySelector('.u4h-check-desc');
+      return t && d ? (spacedText(t) + '\n' + spacedText(d)).trim() : spacedText(a);
+    })
     .filter(Boolean);
 
   // Extract every visible data table and every row (P4 S1: paginate, never cap)
@@ -507,6 +519,7 @@ html, body {
 .main-grid {
   display: grid; grid-template-columns: 1.38fr 1fr; gap: 7px; flex: 1; min-height: 0;
 }
+.pg-action-body { display: block; margin: 1px 0 2px 12px; color: #334155; }
 .main-grid.full-table {
   grid-template-columns: 1fr;
 }
@@ -557,6 +570,37 @@ th { background: #e3eef2; font-weight: 800; color: #0f172a; font-size: 6.6pt; }
 # table rows, repeating the table head) moves to continuation sheets that repeat the
 # header and hold bar; sheets are then renumbered. window.__u4PaginationReport lets the
 # caller refuse a PDF if a single unsplittable block still overflows or an item is lost.
+# P4 S3: an optional per-plan minimum printed text size. CSS raises the sheet's HTML text; the script measures
+# each drawing's fitted scale on the printed page (pt per viewBox unit) and raises any SVG label that would print
+# smaller. Geometry and content are untouched.
+def min_text_css(pt: float) -> str:
+    sel = (".hdr-left .kicker, .hdr-right, .qr-cap, .hold-bar, .kpi-lbl, .kpi-sub, .slot-box, .chk-list, .bul-list, "
+           "table, th, td, .ftr, .pg-action-body")
+    return f"\n{sel} {{ font-size: {pt:.1f}pt !important; }}\n"
+
+
+MIN_TEXT_JS = r"""
+(function () {
+  var min = parseFloat(document.body.getAttribute('data-min-text-pt') || '0');
+  if (!min) return;
+  var raised = 0, smallest = null;
+  Array.prototype.forEach.call(document.querySelectorAll('.svg-box > svg'), function (svg) {
+    var vb = svg.viewBox && svg.viewBox.baseVal;
+    if (!vb || !vb.width || !vb.height) return;
+    var r = svg.getBoundingClientRect();
+    var ptPerUnit = Math.min(r.width / vb.width, r.height / vb.height) * 0.75;   /* CSS px -> pt */
+    Array.prototype.forEach.call(svg.querySelectorAll('text, tspan'), function (t) {
+      var fs = parseFloat(t.getAttribute('font-size'));
+      if (!fs) return;
+      if (fs * ptPerUnit < min) { t.setAttribute('font-size', (min / ptPerUnit).toFixed(2)); raised++; }
+      var eff = parseFloat(t.getAttribute('font-size')) * ptPerUnit;
+      if (smallest === null || eff < smallest) smallest = eff;
+    });
+  });
+  window.__u4MinText = { min: min, raised: raised, smallestSvgPt: smallest };
+})();
+"""
+
 PAGINATE_JS = r"""
 (function () {
   var uid = 0;
@@ -672,7 +716,16 @@ def esc(s: Any) -> str:
     return html.escape(no_scale_claim(s), quote=True)
 
 
+def fmt_action(a: str) -> str:
+    """One printed action: a bold title over its explanation when the guide authored both."""
+    title, _, body = a.partition("\n")
+    if body.strip():
+        return f'<li class="pg-item">☐ <strong>{esc(title)}</strong><br><span class="pg-action-body">{esc(body)}</span></li>'
+    return f'<li class="pg-item">☐ {esc(a)}</li>'
+
+
 def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any]], source_note: str = "") -> str:
+    min_pt = float(spec.get("min_text_pt") or 0)
     is_es = lang == "es"
     doc_title = spec["title_es"] if is_es else spec["title_en"]
     kicker = spec["kicker_es"] if is_es else spec["kicker_en"]
@@ -715,7 +768,7 @@ def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any
 
         if p.get("actions"):
             hdr_act = "Pasos en Orden Exacto" if is_es else "Step-by-Step Execution Order"
-            items = "".join(f'<li class="pg-item">☐ {esc(a)}</li>' for a in p["actions"])
+            items = "".join(fmt_action(a) for a in p["actions"])
             rhs_parts.append(f'<div class="pg-list"><strong>{hdr_act}:</strong><ul class="chk-list">{items}</ul></div>')
 
         for tbl in p.get("tables", []):
@@ -735,8 +788,10 @@ def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any
             if p.get("stepSub"):
                 draw_hdr += f" · {p['stepSub']}"
             spec_hdr = "Especificaciones, Medidas y Verificación" if is_es else "Specifications, Measurements & Field Checks"
+            ratio = spec.get("diagram_ratio")
+            grid_style = f' style="grid-template-columns: {float(ratio):.2f}fr 1fr"' if ratio else ""
             grid_html = (
-                f'<div class="main-grid">'
+                f'<div class="main-grid"{grid_style}>'
                 f'<div class="card"><h2>{esc(draw_hdr)}</h2><div class="svg-box">{p["bestSvg"]}</div></div>'
                 f'<div class="card spec" data-cont-title="{esc(spec_hdr)}"><h2>{esc(spec_hdr)}</h2>{"".join(rhs_parts)}</div>'
                 f'</div>'
@@ -772,8 +827,10 @@ def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any
     return (
         f"<!DOCTYPE html>\n<html lang=\"{lang}\">\n<head>\n<meta charset=\"utf-8\">\n"
         f"<title>{esc(doc_title)} ({lang.upper()})</title>\n"
-        f"<style>{STATIC_SHEET_CSS}</style>\n</head>\n<body data-cont-word=\"{'continuación' if is_es else 'continued'}\">\n"
+        f"<style>{STATIC_SHEET_CSS}{min_text_css(min_pt) if min_pt else ''}</style>\n</head>\n"
+        f"<body data-cont-word=\"{'continuación' if is_es else 'continued'}\"{f' data-min-text-pt=\"{min_pt:.1f}\"' if min_pt else ''}>\n"
         + "\n".join(sheets_html)
+        + (f"\n<script>{MIN_TEXT_JS}</script>" if min_pt else "")
         + f"\n<script>{PAGINATE_JS}</script>\n</body>\n</html>\n"
     )
 
@@ -786,6 +843,7 @@ async def render_pdf_with_browser(browser: Any, html_path: Path, pdf_path: Path,
         await pdf_page.goto(html_path.resolve().as_uri(), wait_until="load")
         await pdf_page.wait_for_function("window.__u4Paginated === true", timeout=20000)
         report = await pdf_page.evaluate("window.__u4PaginationReport")
+        report["min_text"] = await pdf_page.evaluate("window.__u4MinText || null")
         if report["overflow"]:
             raise RuntimeError(f"{html_path.name}: content still overflows after pagination on {report['overflow']}")
         if report["itemsAfter"] != report["itemsBefore"] or (expected_items >= 0 and report["itemsBefore"] != expected_items):
@@ -1127,6 +1185,9 @@ def fact_binding_problems(spec: Dict[str, Any], served: List[Dict[str, Any]], pa
     if fb.get("derived"):
         want_states = attic_derived_states(expected, fb.get("kit_basis") or {})
         summary["derived"] = {}
+        if "fire_gate" in fb["derived"]:
+            _, g = json_path(data, fb.get("fire_gate_path", ""))
+            want_states["fire_gate"] = (fb.get("fire_gate_status") or {}).get(str(g or "").strip(), "hold")
         if "walkway_limit" in fb["derived"]:
             want_states["walkway_limit"] = "unresolved" if any(expected.get(k) is None for k in fb.get("route_inputs", [])) else "known"
         for did in fb["derived"]:
@@ -1252,6 +1313,7 @@ async def render_plan_pair(browser: Any, page: Any, base_url: str, spec: Dict[st
                 "pdf": str(pdf_file.relative_to(stage)), "pdf_sha256": sha256_bytes(pdf_file.read_bytes()), "pdf_bytes": pdf_file.stat().st_size,
                 "steps": len(captured_pages), "sheets": report["sheets"], "continuation_sheets": report["continuations"],
                 "selected_items": expected, "printed_items": report["itemsAfter"],
+                "min_text": report.get("min_text"),
                 "item_check_scope": "selected page content preserved in print (S1); not proof of bilingual or factual completeness",
             })
             print(f"[OK] {spec['plan_id']} {lang_up}: {len(captured_pages)} steps -> {report['sheets']} sheets, "
