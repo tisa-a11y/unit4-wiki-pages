@@ -12143,7 +12143,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
   function sendPromptToLiveAgent(promptText, photoObj) {
     var clean = String(promptText || "").trim();
     var p = photoObj && photoObj.rawBase64 ? photoObj : null;
-    if ((!clean && !p) || !liveState.active || !liveState.ws || liveState.ws.readyState !== WebSocket.OPEN) return;
+    if ((!clean && !p) || !liveState.active || !liveState.ws || liveState.ws.readyState !== WebSocket.OPEN) return false;
     liveState.hasConversationTurns = true;
     stopPlaybackQueue();
     var es = currentUiLang() === "es";
@@ -12167,6 +12167,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       }
     }));
     syncFloatingAiUi();
+    return true;
   }
 
   function handleMicFloatSamples(ch) {
@@ -12434,8 +12435,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
               var pNow = liveState.pendingPhoto;
               liveState.pendingPrompt = "";
               liveState.pendingPhoto = null;
-              sendPromptToLiveAgent(qNow, pNow);
-              settleAskDraft(qNow);
+              if (sendPromptToLiveAgent(qNow, pNow)) settleAskDraft(qNow);
             }
           }).catch(function(){});
           return;

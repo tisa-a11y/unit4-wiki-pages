@@ -571,6 +571,29 @@
     return standaloneCapabilities().indexOf(String(name || "")) >= 0;
   }
 
+  // A controller result counts as success unless it explicitly says otherwise: false, or
+  // an object with ok/success/applied === false. undefined (legacy) and state objects succeed.
+  function controllerSucceeded(ret) {
+    if (ret === false) return false;
+    if (ret && typeof ret === "object" && (ret.ok === false || ret.success === false || ret.applied === false)) return false;
+    return true;
+  }
+
+  function rejectedResult(name, ret) {
+    return {
+      ok: false,
+      code: "PLAN_REJECTED_CHANGE",
+      action: name,
+      performed: false,
+      controllerResult: (ret && typeof ret === "object") ? ret : false,
+      message: "The plan did not accept that change (for example an unknown step, wall, action or value). Say so; do not report it as done."
+    };
+  }
+
+  function currentPlanState() {
+    return (window.U4PlanControl && typeof window.U4PlanControl.getState === "function") ? window.U4PlanControl.getState() : { planId: cfg.planId };
+  }
+
   function unsupportedResult(name, message) {
     return {
       ok: false,
@@ -612,37 +635,42 @@
           respObj = { ok: true, navigating: args.plan, url: targetUrl };
           setTimeout(function () { window.location.href = targetUrl; }, 250);
         } else {
-          var shown = false;
+          var viewTried = false, viewOk = false, viewRet, zoomOk = null;
           if (window.U4PlanControl && typeof window.U4PlanControl.showView === "function") {
-            window.U4PlanControl.showView(args);
-            shown = true;
+            viewTried = true;
+            viewRet = window.U4PlanControl.showView(args);
+            viewOk = controllerSucceeded(viewRet);
           }
           if (args.zoom != null && args.zoom !== "" && window.U4ZoomPan && typeof window.U4ZoomPan.setPrimaryZoom === "function") {
-            window.U4ZoomPan.setPrimaryZoom(args.zoom);
-            shown = true;
+            zoomOk = window.U4ZoomPan.setPrimaryZoom(args.zoom) !== false;
           }
-          respObj = shown ? {
-            ok: true,
-            performed: true,
-            state: (window.U4PlanControl && typeof window.U4PlanControl.getState === "function") ? window.U4PlanControl.getState() : { planId: cfg.planId }
-          } : unsupportedResult(name, "This page cannot change its view that way; only the controls shown on it are available.");
+          if (viewOk || zoomOk) {
+            respObj = { ok: true, performed: true, viewApplied: viewTried ? viewOk : null, zoomApplied: zoomOk, state: currentPlanState() };
+          } else if (viewTried || zoomOk === false) {
+            respObj = rejectedResult(name, viewRet);
+          } else {
+            respObj = unsupportedResult(name, "This page cannot change its view that way; only the controls shown on it are available.");
+          }
         }
       } else if (name === "update_plan_state") {
-        var changed = false;
         var wantsZoom = String(args.action || "").toLowerCase() === "zoom" || String(args.target || "").toLowerCase() === "zoom";
+        var ctrlTried = false, ctrlOk = false, ctrlRet, zoomDone = null;
         if (window.U4PlanControl && typeof window.U4PlanControl.applyChange === "function") {
-          window.U4PlanControl.applyChange(args);
-          changed = true;
+          ctrlTried = true;
+          ctrlRet = window.U4PlanControl.applyChange(args);
+          ctrlOk = controllerSucceeded(ctrlRet);
         }
         if (wantsZoom && window.U4ZoomPan && typeof window.U4ZoomPan.setPrimaryZoom === "function") {
-          window.U4ZoomPan.setPrimaryZoom(args.value);
-          changed = true;
+          zoomDone = window.U4ZoomPan.setPrimaryZoom(args.value) !== false;
         }
-        respObj = changed ? {
-          ok: true,
-          performed: true,
-          state: (window.U4PlanControl && typeof window.U4PlanControl.getState === "function") ? window.U4PlanControl.getState() : { planId: cfg.planId }
-        } : unsupportedResult(name, "This page cannot change that plan state; only zoom works here. Say so; do not report it as done.");
+        if (ctrlOk || zoomDone) {
+          // Controller and zoom fallback are reported separately.
+          respObj = { ok: true, performed: true, controllerApplied: ctrlTried ? ctrlOk : null, zoomApplied: zoomDone, state: currentPlanState() };
+        } else if (ctrlTried || zoomDone === false) {
+          respObj = rejectedResult(name, ctrlRet);
+        } else {
+          respObj = unsupportedResult(name, "This page cannot change that plan state; only zoom works here. Say so; do not report it as done.");
+        }
       } else if (name === "capture_screen_snapshot" || name === "capture_snapshot") {
         if (window.U4PlanNav && typeof window.U4PlanNav.captureActivePlanSnapshot === "function") {
           var snap = await window.U4PlanNav.captureActivePlanSnapshot(args);
