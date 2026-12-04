@@ -9748,6 +9748,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     lastContextSignature: null,
     pendingPrompt: "",
     pendingAskPrompt: "",
+    askDraft: "",
     pendingPhoto: null,
     stagedPhoto: null,
     lastSentPhoto: null,
@@ -10305,13 +10306,34 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
   // W2 (P5, 2026-12-04): a question forwarded without a trusted tap (embedded plan
   // bridge, cold start) waits in the ask box. A later explicit Start voice tap sends it
   // only if the box still holds that exact text; otherwise the person's edit wins.
+  // The box keeps an owned question until the live session actually sends it
+  // (settleAskDraft); a failed or cancelled start puts it back (restoreUnsentAskDraft)
+  // without overwriting anything the person typed since.
   function takePendingAskPrompt() {
     var p = liveState.pendingAskPrompt || "";
     liveState.pendingAskPrompt = "";
     var inp = document.getElementById("u4VdAskInput");
     if (!p || !inp || String(inp.value || "").trim() !== p) return "";
-    inp.value = "";
+    liveState.askDraft = p;
     return p;
+  }
+
+  function settleAskDraft(sentText) {
+    var d = liveState.askDraft || "";
+    if (!d || String(sentText || "").trim() !== d) return;
+    liveState.askDraft = "";
+    var inp = document.getElementById("u4VdAskInput");
+    if (inp && String(inp.value || "").trim() === d) inp.value = "";
+  }
+
+  function restoreUnsentAskDraft() {
+    var d = liveState.askDraft || "";
+    liveState.askDraft = "";
+    if (!d) return;
+    var inp = document.getElementById("u4VdAskInput");
+    if (!inp) return;
+    if (!String(inp.value || "").trim()) inp.value = d;
+    if (String(inp.value || "").trim() === d) liveState.pendingAskPrompt = d;
   }
 
   var lastVoiceSubmitAt = 0;
@@ -12256,6 +12278,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     liveState.connecting = false;
     liveState.muted = false;
     liveState.lastContextSignature = null;
+    restoreUnsentAskDraft();
     liveState.pendingPrompt = "";
     liveState.pendingPhoto = null;
     liveState.lastSentPhoto = null;
@@ -12412,6 +12435,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
               liveState.pendingPrompt = "";
               liveState.pendingPhoto = null;
               sendPromptToLiveAgent(qNow, pNow);
+              settleAskDraft(qNow);
             }
           }).catch(function(){});
           return;
@@ -12780,6 +12804,10 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
         var p = liveState.stagedPhoto || null;
         if (!q && !p) return;
         liveState.pendingAskPrompt = "";
+        if (q && q === liveState.askDraft) {
+          if (liveState.pendingPrompt === q) liveState.pendingPrompt = "";
+          liveState.askDraft = "";
+        }
         if (inp) inp.value = "";
         if (p) clearVoiceStagedPhoto();
         if (liveState.active) {
@@ -13144,11 +13172,13 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
         if (inp) inp.value = clean;
         appendNavEventChip(clean);
         if (ev && ev.isTrusted) {
-          try { startGeminiLiveSession(ev, clean); } catch (e) {}
+          liveState.askDraft = clean;
+          try { startGeminiLiveSession(ev, clean); } catch (e) { restoreUnsentAskDraft(); }
         } else if (liveState.connecting) {
-          // A voice session the person already started is connecting: it sends this on connect.
+          // A voice session the person already started is connecting: it sends this on
+          // connect; the box keeps the question until then.
           liveState.pendingPrompt = clean;
-          if (inp) inp.value = "";
+          liveState.askDraft = clean;
         } else {
           // No trusted tap: keep the question, never start the mic or claim it was sent.
           liveState.pendingAskPrompt = clean;
