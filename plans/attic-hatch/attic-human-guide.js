@@ -130,6 +130,11 @@
     var tag = svg ? "tspan" : "span";
     return "<" + tag + ' data-u4-derived="' + id + '" data-u4-state="' + st + '"' + (value != null ? ' data-u4-value="' + esc(value) + '"' : "") + ">" + esc(txt) + "</" + tag + ">";
   }
+  function walkSummary(m) {
+    return m.walkKnown
+      ? m.walkFt + "ft " + m.walkState + " 20ft limit (" + m.walkSheets + " walkway sheets + 1 platform/lid sheet)"
+      : "unresolved (provisional ≈" + m.walkFt + "ft, ≈" + m.walkSheets + " walkway sheets + 1 platform/lid sheet; measure on site: " + m.walkUnknown.join(", ") + ")";
+  }
   function walkColors(m) {
     return m.walkState === "within" ? ["#2f6b3f", "#e4f0e6", "is-ok", "is-pass"] : m.walkState === "over" ? ["#a8281c", "#f9e6e4", "is-fail", "is-fail"] : ["#9a5b06", "#fdf3e1", "is-warn", "is-warn"];
   }
@@ -892,7 +897,7 @@
           '<div class="u4h-info-box" style="margin:0">' +
             '<div class="u4h-info-title">' + L("Walkway Lumber & Attic Electrical", "Madera y Eléctrico en Ático", "Пиломатериалы мостков и электрика чердака") + "</div>" +
             '<ul class="u4h-info-list">' +
-              "<li>" + m.sheetsTxt + L(' sheets 4×8 of 23/32" OSB or 3/4" structural plywood for the ' + FV("walk_w") + ' walkway (' + m.lenTxt + '; never 3/8").', ' hojas 4×8 de OSB 23/32" o triplay estructural 3/4" para el pasillo de ' + FV("walk_w") + ' (' + m.walkFt + ' pies; nunca usar 3/8").', ' лист. 4×8 плиты OSB 23/32" или конструкционной фанеры 3/4" для мостков ' + FV("walk_w") + ' (' + m.walkFt + ' фут.; фанеру 3/8" не брать).') + "</li>" +
+              "<li>" + m.sheetsTxt + L(' sheets 4×8 of 23/32" OSB or 3/4" structural plywood for the ' + FV("walk_w") + ' walkway (' + m.lenTxt + '; never 3/8").', ' hojas 4×8 de OSB 23/32" o triplay estructural 3/4" para el pasillo de ' + FV("walk_w") + ' (' + m.lenTxt.replace(" ft", " pies") + '; nunca usar 3/8").', ' лист. 4×8 плиты OSB 23/32" или конструкционной фанеры 3/4" для мостков ' + FV("walk_w") + ' (' + m.lenTxt.replace(" ft", " фут.") + '; фанеру 3/8" не брать).') + "</li>" +
               "<li>" + L('1 additional 4×8 sheet for the level ' + FV("platform") + ' North service platform and removable hatch lid.', '1 hoja 4×8 adicional para la plataforma nivelada de ' + FV("platform") + ' (lado Norte) y la tapa removible.', '1 дополнительный лист 4×8 для ровной сервисной площадки ' + FV("platform") + ' с севера и съёмной крышки люка.') + "</li>" +
               "<li>" + L("Circuit #16 attic service: switched enclosed LED light at hatch + 120V GFCI outlet within 25 ft using Wago 221 levers.", "Circuito #16 en ático: lámpara LED cerrada con apagador en escotilla + contacto GFCI 120V a máx. 25 pies con Wago 221.", "Линия #16 чердака: закрытый светильник LED у люка + розетка GFCI 120В до 25 футов на клеммах Wago 221.") + "</li>" +
               "<li>" + L("Untreated 1×2 wood furring cable guard strips within 6 ft of hatch or closet opening (at least cable height, zero roof screws, measure runs on site).", "Tiras de madera 1×2 sin tratar como guardacables a menos de 6 pies de escotilla o clóset (altura mínima del cable, cero tornillos al techo, medir tramos en sitio).", "Необработанные бруски 1×2 для защиты кабелей ближе 6 футов от люка (не ниже кабеля, ноль винтов в крышу, замер на месте).") + "</li>" +
@@ -1119,9 +1124,12 @@
         tempClosetNicheIn: { xMin: 315.4, xMax: 352.0, yMin: 5.4, yMax: 88.0 },
         ceilingType: state.ceilingType,
         joistBay: state.joistBay,
-        walkFt: m.walkFt,
-        totalSheets: m.totalSheets,
-        summary: "Plan 1 Attic Hatch & Walkway: view=" + state.step + ", spot=door4 (" + FX("hatch") + " clear, uninsulated lid), nwCloset=(315.4..352, 5.4..88), walkway=" + m.walkFt + "ft (" + m.totalSheets + " sheets total), fireGate=" + state.ceilingType + "."
+        walkFt: m.walkFt,               /* numeric, kept for API compatibility; provisional unless walkKnown */
+        totalSheets: m.totalSheets,     /* same */
+        walkKnown: m.walkKnown,
+        walkState: m.walkState,         /* within | over | unresolved */
+        walkUnknownInputs: m.walkUnknown,
+        summary: "Plan 1 Attic Hatch & Walkway: view=" + state.step + ", spot=door4 (" + FX("hatch") + " clear, uninsulated lid), nwCloset=(315.4..352, 5.4..88), walkway=" + walkSummary(m) + ", fireGate=" + state.ceilingType + "."
       };
     }
   };
@@ -1154,7 +1162,7 @@
         titleRu: "Чердачный люк, деревянные мостки и площадка",
         getContext: function () {
           var m = computeWalkway(state.furnacePos);
-          return "Plan1=attic-hatch, View=" + state.step + ", Hatch=Outside Front Door 4 (" + FX("hatch") + "in finished clear on unconditioned landing, uninsulated 3/4 plywood lid + foam gasket, zero batts/dam), NWTempCloset=(315.4..352.0, 5.4..88.0), Walkway=" + m.walkFt + "ft (" + m.walkSheets + " walkway sheets + 1 platform/lid sheet), FireGate=" + state.ceilingType + ", JoistBay=" + state.joistBay + ".";
+          return "Plan1=attic-hatch, View=" + state.step + ", Hatch=Outside Front Door 4 (" + FX("hatch") + "in finished clear on unconditioned landing, uninsulated 3/4 plywood lid + foam gasket, zero batts/dam), NWTempCloset=(315.4..352.0, 5.4..88.0), Walkway=" + walkSummary(m) + ", FireGate=" + state.ceilingType + ", JoistBay=" + state.joistBay + ".";
         },
         quickPrompts: function (lang) {
           if (lang === "ru") {
