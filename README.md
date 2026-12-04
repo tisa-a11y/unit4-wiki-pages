@@ -8,19 +8,21 @@ Open-access bilingual (**English** / **Español**) site published on GitHub Page
 
 ## Canonical Documentation Index (GitHub + Google Drive + Native Google Docs)
 
-- **Master Product Feature & Frontend–Backend Contract Matrix (`F-01`–`F-30`, Live Health & Falsifiable DoD):**
-  - GitHub 1:1 Mirror: [`docs/PRODUCT-FEATURES-AND-CONTRACTS.md`](./docs/PRODUCT-FEATURES-AND-CONTRACTS.md)
-  - Drive `.md`: `work-control/UNIT4-PRODUCT-FEATURES-AND-CONTRACTS.md`
+**Source and copies.** The files in this repo's `docs/` and `CHANGELOG.md` are the source. The `work-control/UNIT4-*.md` files are byte-identical project copies, refreshed after each merge. Native Google Docs are reading copies. To find the current specification and its known limits, open `docs/PRODUCT-FEATURES-AND-CONTRACTS.md` §0.3 (status) and §1 (current evidence).
+
+- **Master Product Feature & Frontend–Backend Contract Matrix (`F-01`–`F-32`, status, current evidence and known limits):**
+  - Source: [`docs/PRODUCT-FEATURES-AND-CONTRACTS.md`](./docs/PRODUCT-FEATURES-AND-CONTRACTS.md)
+  - Project copy: `work-control/UNIT4-PRODUCT-FEATURES-AND-CONTRACTS.md`
   - Automated Verification Suites: `UNIT4_LIVE_HEALTH=1 UNIT4_SMB_CHECK=1 python3 -m unittest tests/test_unit4_feature_health.py -v` (`15` contract/live tests) & `python3 -m unittest tests/test_unit4_browser_e2e.py -v` (`3` Playwright browser E2E behavioral tests)
 - **Wiki & Interactive Plans Changelog (Canonical Release Log):**
   - GitHub: [`CHANGELOG.md`](./CHANGELOG.md) · Drive `.md`: `work-control/UNIT4-WIKI-CHANGELOG.md`
-- **Frontend Design & Style Guide (Canonical — Mandatory Two-Layer Human-First UI Gate):**
-  - GitHub 1:1 Mirror: [`docs/FRONTEND-STYLE-GUIDE.md`](./docs/FRONTEND-STYLE-GUIDE.md)
-  - Drive `.md`: `work-control/UNIT4-FRONTEND-STYLE-GUIDE.md` ([Google Drive File](https://drive.google.com/file/d/1aN8nzwwCG5aPqplwR0YZa9N6utYJoSe2/view))
+- **Frontend Design & Style Guide (Mandatory Two-Layer Human-First UI Gate):**
+  - Source: [`docs/FRONTEND-STYLE-GUIDE.md`](./docs/FRONTEND-STYLE-GUIDE.md)
+  - Project copy: `work-control/UNIT4-FRONTEND-STYLE-GUIDE.md` ([Google Drive File](https://drive.google.com/file/d/1aN8nzwwCG5aPqplwR0YZa9N6utYJoSe2/view))
   - Native Google Doc: [`Unit 4 — Frontend Design & Style Guide (Canonical)`](https://docs.google.com/document/d/1q33pExsA-nOdAtcUwA02in85_Vc4oA1ZM5Mw4G5iXaQ/edit)
-- **Backend Architecture, APIs & Operations Runbook (Canonical):**
-  - GitHub 1:1 Mirror: [`docs/BACKEND-ARCHITECTURE.md`](./docs/BACKEND-ARCHITECTURE.md)
-  - Drive `.md`: `work-control/UNIT4-BACKEND-ARCHITECTURE-AND-RUNBOOK.md` ([Google Drive File](https://drive.google.com/file/d/1JobQpG496kHmBWP0CCo_3H3Ps9kMsB4_/view))
+- **Backend Architecture, APIs & Operations Runbook:**
+  - Source: [`docs/BACKEND-ARCHITECTURE.md`](./docs/BACKEND-ARCHITECTURE.md)
+  - Project copy: `work-control/UNIT4-BACKEND-ARCHITECTURE-AND-RUNBOOK.md` ([Google Drive File](https://drive.google.com/file/d/1JobQpG496kHmBWP0CCo_3H3Ps9kMsB4_/view))
   - Native Google Doc: [`Unit 4 — Backend Architecture, APIs & Operations Runbook`](https://docs.google.com/document/d/1dWd8TlHsd_fg4tUqVBAKQYYcV3NnsnFjSpj_pba9Big/edit)
   - Companion Mac mini Service Runbook Folders in Drive: [`unit4-gemini-live-mini-r5`](https://drive.google.com/drive/folders/15KU_mZ8E5A6jezOf3yfWK1Eqk8njs_0E) (`:8791` Funnel) · [`unit4-plan-edits-r1`](https://drive.google.com/drive/folders/10C_TwKp93ausTbLALD5LwsZDlH1zsiIx) (`:8444` -> `:8792` Tailnet-Only)
 - **Wiki Editing Rules & Content Map:** [`content/README.md`](./content/README.md) · Project Start-Here (`START-HERE.md`)

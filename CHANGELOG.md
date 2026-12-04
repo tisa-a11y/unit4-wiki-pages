@@ -5,6 +5,31 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## [2026-12-04 — P5: product specification, help and agent docs (`jg-gcl.61.3`)]
+- **`docs/PRODUCT-FEATURES-AND-CONTRACTS.md`:**
+  - **Header and authority:** the header names the repo as source and the project copy as byte-identical; PIDs and test counts are replaced by runbook and health-endpoint pointers.
+  - **§0 opening:** who it is for.
+  - **§0.2:** the content model (governing facts → builder plan → DIY teaching units → onsite steps), with per-plan source routes.
+  - **§0.3:** status vocabulary (intended / implemented / deployed / verified / known limits). "Live & Verified" now reads *Deployed*.
+  - **§1:** a dated current-evidence table (2026-12-04), with W1/W2/W3 and live audio marked pending.
+  - **§2.2:** a voice capability and limits table.
+  - **§2.4:** the input-to-outcome lifecycle; triaged ≠ done.
+  - **§2.10:** access.
+  - **§2.11:** the settled PM operations contract.
+  - **§3 rules 12–13:** honest action results; Subpanel wording.
+  - **§4:** maintenance and release, with rollback by release receipts.
+  - **History:** the 2026-11-29 rollup moves here.
+- **Help:** Home "How this wiki works" in EN/ES/RU (`content/pages/home/about.*.html`), using the deployed button labels, plus a "How this works" link in the AI Helper dialog. No new menu item.
+- **Agent docs:**
+  - `content/README.md` gains "Where a change belongs".
+  - `README.md` states source versus copies.
+  - Repo rule 3 (`AGENTS.md` / `CLAUDE.md`) is updated for Subpanel wording.
+  - The P5 draft `d3a81b63` (builder → DIY → onsite; 1:1, page-count, title-block, word-limit and publication-evidence contradictions) is folded into the style guide and backend docs.
+- **Why:** P5 content plan r2 13cd6469 accepted with constraints P5-6D-1..4 (P5-WIKI-CONTENT-PLAN-ACCEPTANCE 10a97fdd).
+- **Evidence:** `build.py --check`. Help block rendered at 390 px and 1440 px in EN and ES, with no horizontal overflow; dialog link labels checked.
+
+---
+
 ## [2026-12-02 — Pre-Push Zero-SHA Delete-Ref Fast Path & Contract Rule 11 Zero-Skip Parity (`unit4-bjp`)]
 - **`pre_push_gate.py` Remote Branch Deletion Fast Path & Rule 11 Contract Sync (`unit4-bjp`):** Added `is_pure_delete_push()` (`tests/test_fast_preflight.py`) so `git push origin --delete <branch>` (`local_sha == "0"*40` across all ref lines) skips the 90s 9-gate browser/PDF suite while normal pushes, mixed push+delete payloads, malformed lines, and manual TTY invocations run all 9 fail-closed gates. Synced §3 Rule 11 (`Fail-Fast Post-Deploy Live & Completion Verification — Zero Skip Masking` with `--require-zero-skips`) into `docs/PRODUCT-FEATURES-AND-CONTRACTS.md` matching SMB `work-control/UNIT4-PRODUCT-FEATURES-AND-CONTRACTS.md` 1:1.
 

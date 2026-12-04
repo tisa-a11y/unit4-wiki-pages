@@ -2457,6 +2457,7 @@ body:has(#u4VoiceChatDialog:not([hidden])) #u4AiFloatingDock {
 #u4VoiceChatDialog #u4VdAskForm [hidden] {
   display: none !important;
 }
+#u4VoiceChatDialog .u4-vd-how { display: inline-block; margin: 4px 2px 0; font-size: 12px; text-decoration: underline; }
 #u4VoiceChatDialog #u4VdAskInput.u4-vd-ask-inp {
   order: 1 !important;
   flex: 1 0 100% !important;
@@ -11561,6 +11562,8 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     if (askInp) {
       askInp.placeholder = es ? "Pregunta o navega…" : "Ask or navigate…";
     }
+    var howLink = document.getElementById("u4VdHowLink");
+    if (howLink) howLink.textContent = currentUiLang() === "ru" ? "Как это работает" : (es ? "Cómo funciona" : "How this works");
     var vdPhotoBtn = document.getElementById("u4VdPhotoBtn");
     if (vdPhotoBtn) vdPhotoBtn.title = es ? "Adjuntar foto" : "Attach photo";
     var vdCamBtn = document.getElementById("u4VdCameraBtn");
@@ -12187,6 +12190,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
             '<input id="u4VdAskInput" class="u4-vd-ask-inp" type="text" autocomplete="off" placeholder="Ask or navigate\u2026">' +
             '<button type="submit" class="u4-vd-ask-send" aria-label="Ask AI Helper"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12.5V3.5M4.2 7.2 8 3.5l3.8 3.7"/></svg></button>' +
           '</form>' +
+          '<a id="u4VdHowLink" class="u4-vd-how" href="#home">How this works</a>' +
         '</div>';
 
       document.body.appendChild(dialog);
@@ -12369,6 +12373,18 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
         }
       };
       document.getElementById("u4VdPhotoSendBtn").addEventListener("click", submitVoicePromptOrPhoto);
+      // P5 help: open the Home "How this wiki works" block (content/pages/home/about.*.html).
+      document.getElementById("u4VdHowLink").addEventListener("click", function(ev) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        setDialogOpen(false);
+        if (location.hash !== "#home") location.hash = "#home";
+        var tries = 0;
+        (function openHelp() {
+          var d = document.getElementById("u4HowItWorks");
+          if (d) { d.open = true; if (d.scrollIntoView) d.scrollIntoView({ block: "start" }); return; }
+          if (++tries < 20) setTimeout(openHelp, 100);
+        })();
+      });
       document.getElementById("u4VdAskForm").addEventListener("submit", submitVoicePromptOrPhoto);
       if (typeof navigator !== "undefined" && "serviceWorker" in navigator && location.protocol === "https:") {
         try { navigator.serviceWorker.register("./sw.js").catch(function(){}); } catch (_) {}

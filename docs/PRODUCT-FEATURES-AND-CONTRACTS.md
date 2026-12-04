@@ -1,19 +1,10 @@
 # Unit 4 Product Features & Frontend–Backend Contract Matrix
 
-- **Canonical Path:** `/Volumes/tisavo/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4/work-control/UNIT4-PRODUCT-FEATURES-AND-CONTRACTS.md`
-- **Mirrored Repo Path:** `~/Code/unit4-wiki-pages/docs/PRODUCT-FEATURES-AND-CONTRACTS.md`
-- **Governing Project Root (SMB):** `/Volumes/tisavo/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4/`
-- **Live Frontend Origin (GitHub Pages):** `https://tisa-a11y.github.io/unit4-wiki-pages/` (`~/Code/unit4-wiki-pages`)
-- **Live Voice, Intake, Gallery & Knowledge Backend (`:8791`):** `https://mac-mini.tailcf4007.ts.net` -> `http://127.0.0.1:8791` (`com.tisa.unit4-wiki-intake`, `PID 66525`, release `r9-voice-18tools-persistent-live-ai`)
-- **Live Tailscale-Only Plan Edits Backend (`:8444` -> `:8792`):** `https://mac-mini.tailcf4007.ts.net:8444` -> `http://127.0.0.1:8792` (`com.tisa.unit4-plan-edits`, `PID 170`, release `unit4-plan-edits-all-rooms-v3`)
-- **Live `#unit-4` -> Drive Inbox Sync Daemon:** `com.tisa.unit4-gateway-inbox-sync` (`PID 3419` on Mac mini, `/Users/tisavo/.local/share/unit4-intake/unit4_gateway_inbox_sync.py` -> `work-control/gateway-inbox/LATEST-INBOUND.md`, `ino: 41881071`, zero LLM tokens)
-- **Automated Regression Suites:**
-  - `~/Code/unit4-wiki-pages/tests/test_unit4_feature_health.py` (`15` tests: `8` offline repo contracts + `4` live HTTP `:8791`/`:8444`/Pages + `3` SMB/Beads governance) & `tests/test_unit4_browser_e2e.py` (`5` Playwright E2E + Human-First Usability Audit tests = `20` total)
-  - `~/Code/unit4-wiki-pages/tools/smoke_test.py` (`17` pages x `2` languages + headless Chrome E2E)
-  - `work-control/unit4-gemini-live-mini-r5/test_voice_r8_server.py` (`8/8` `:8791` TDD tests)
-  - `work-control/unit4-plan-edits-r1/test_mini_unit4_plan_edits_server.py` (`5/5` `:8444` TDD tests)
-- **Beads Ledger:** `~/Code/unit4-beads` (Beads `unit4-u0l`, `unit4-yth`, `unit4-wrv`, `unit4-oaw`, `unit4-421`, `unit4-15n`)
-- **Last Live Health Audit:** `2026-11-29 19:09 PT` (`@ag-unit-4-backend`, `e32a9ccf-d861-4bf4-91c1-3dd0b7cefea9`)
+- **Source:** repo `tisa-a11y/unit4-wiki-pages`, `docs/PRODUCT-FEATURES-AND-CONTRACTS.md`. **Project copy:** `work-control/UNIT4-PRODUCT-FEATURES-AND-CONTRACTS.md`, byte-identical, refreshed after each merge through the existing safe writer. Edit the source only.
+- **Live wiki:** https://tisa-a11y.github.io/unit4-wiki-pages/
+- **Services, hosts and how to check them:** `docs/BACKEND-ARCHITECTURE.md` (runbook) and the live `GET /api/unit4/health` endpoint. Process IDs and test counts are not kept here; they change. Last direct read on 2026-12-04: HTTP 200, version `r9-voice-18tools-persistent-live-ai`, 18 advertised tool names. A healthy endpoint shows reachability and configuration, not that a feature works end to end.
+- **Work record:** Unit 4 Beads (`u4bd`); this documentation task is `jg-gcl.61.3`. Software and agent task state lives in Beads; `STATUS-NOW.md` holds project and crew state.
+- **Tests:** named per feature below. A passing test proves only what it checks (§1).
 - **Firewall Invariant:** Zero dollar figures, zero contractor bid totals, zero loan/account numbers, zero retired `"D04"` circuit labels, and zero Private folder File IDs on any frontend asset, seed JSON, or API response.
 
 ---
@@ -23,9 +14,11 @@
 > **Why This Document Exists (Separated Cleanly From Construction `STATUS-NOW.md`):**
 > Physical renovation progress, room specs, and crew schedules live in `STATUS-NOW.md` and `<room>/SPEC.md`. **All Unit 4 software platform features** — Crew Wiki, Cold-Start Interactive Plans, Mac mini `:8791`/`:8444` Backends, `to-triage/` Pipeline, John's `R5` PM Plugin, and Automated QA/Watchdogs — are managed, tracked, and verified **right here in one place**.
 
+**Who this is for.** Tisa, for decisions and oversight. John and the crew, working on site. Specialists, producing correct and usable plans. Agents, maintaining the software. The aim is one coherent project, the context a task needs, and as little effort as possible for the person doing the work.
+
 ### 0.1 Top Product Map — Where Every Software Platform Document Lives
 
-| Software Domain | Canonical SMB / Google Drive Path | Repo / Google Doc Mirror | What Lives Here |
+| Software Domain | Project Copy (SMB / Drive) | Source (Repo) / Google Doc Copy | What Lives Here |
 | :--- | :--- | :--- | :--- |
 | **1. Product Hub, Feature Registry & Roadmap (THIS DOC)** | `work-control/UNIT4-PRODUCT-FEATURES-AND-CONTRACTS.md` | `docs/PRODUCT-FEATURES-AND-CONTRACTS.md` | Master feature lifecycle (`Live` / `In Progress` / `Planned`), user stories, frontend-backend wire contracts (`F-01`–`F-32`), Bead IDs, and exact automated test IDs. |
 | **2. Frontend UX/UI & Guide-First Style Guide** | `work-control/UNIT4-FRONTEND-STYLE-GUIDE.md` ([Drive](https://drive.google.com/file/d/1aN8nzwwCG5aPqplwR0YZa9N6utYJoSe2/view)) | `docs/FRONTEND-STYLE-GUIDE.md` · [Google Doc](https://docs.google.com/document/d/1q33pExsA-nOdAtcUwA02in85_Vc4oA1ZM5Mw4G5iXaQ/edit) | Zero-Extra-Steps crew simplicity principle, Classic Old Wiki tokens, 5-slot Cold-Start Playbook UI, 2-bucket visuals, zoom/pin, and usability gates. |
@@ -35,32 +28,38 @@
 
 ### 0.2 Product Principles & Explicit Anti-Goals (Locked by Tisa, `2026-11-29`)
 
-1. **3-Layer Architecture (`Master Room Spec` -> `Wall-by-Wall Interactive Guided Plan` -> `Per-Trade Reference PDF`):**
-   - **Layer 1 (`<room>/SPEC.md` + `<room>/<room>-plan-data.json`):** One master spec per room keeps room dimensions consistent across trades while keeping rooms independent (**Anti-goal:** never force someone working in the Bathroom to open a Kitchen or Whole-Unit sheet).
-   - **Layer 2 (`plans/*` = Hands-On Site Deployment):** `#home` opens with a **"Walk-In — Where to Start"** `1 -> 2 -> 3` card; every interactive guide covers **one room and one focused trade** (`bathroom-electrical`, `bathroom-tile`, `bathroom-wainscot`; `kitchen-west-ks4`, `kitchen-electrical`, `kitchen-floor-plan`; `murphy-door`; `attic-hatch`; `hvac-layout`; `dining-subpanel` strictly for landing breakers at the subpanel). Inside each guide, **1 Step = 1 Wall or 1 Immediate Section**, showing **ONE straight-on `1:1` SVG of ONLY that wall/section** and **100% of immediate task info inline while doing it** (`0"` tape corner, `1/2"` vs `1"` ring depth, **exact wire size & color per run e.g. `YELLOW 12/2 (20A)` vs `WHITE 14/2 (15A)` + cut length + both ends + Sharpie tag**, mistake guard, photo check) -> `Done — Next Step →`. **Anti-goal:** **Zero multi-trade or cross-room "Master Plans"** (never lump Electrical + Tile + Wainscot into one Bathroom Master Plan, and never ship passive catalog tables).
-   - **Layer 3 (`_EN.pdf` / `_ES.pdf` = Clean Per-Trade Reference Materials):** Generated from the same room spec with the same single-trade, wall-by-wall logic (`1` clean wall/section per page + cut maps + that trade's materials check — never a multi-trade dump).
+1. **Content model: governing facts → builder plan → DIY teaching units → onsite steps (Amendment 3, 2026-12-04):**
+   - **Governing facts and decisions:** each room's `SPEC.md` and its maintained plan data, plus Tisa's decisions. Everything below presents these facts; nothing below is a competing source of construction truth.
+   - **Complete builder plan:** technically complete drawings and schedules for one room and one trade, with every needed dimension, hold and detail.
+   - **Illustrated DIY teaching units:** each explains one piece of work with purposeful diagrams, tips, checks and holds, and links its builder detail.
+   - **Bite-size onsite steps:** the immediate action, diagram, working values and hold, with the fuller explanation one tap away.
+   - **Authoring is upstream.** Source geometry and viewpoint, specialist co-authoring, unresolved choices and the necessary dimensions, holds and context are settled when the plan is authored. Outputs are regenerated from their source, never hand-patched.
+   - **Not one universal route.** Some plans and printable PDFs are generated from room/plan JSON; others are standalone authoritative static plans with their own sources. A producer resolves the actual source and render targets for the plan in hand before editing (§4).
+   - **Anti-goal (kept):** never force someone working in one room to open another room's or a whole-unit sheet.
 2. **Zero Hardcoded Crew Names or Shift Dates & Zero Unapproved Locks:** Plans, interactive guides, and reference PDFs state **only physical steps, execution order, dimensions, materials, wire sizes/colors, and trade prerequisites** — **Anti-goal:** never hardcode crew names (`Ervin`, `Joel`, `Alex`, `Wilma`) or volatile shift dates into plans, and never mark a crew assignment or schedule item locked without Tisa's explicit ruling.
 3. **Zero Extra Steps or Buttons for Crew (Adoption > Feature Count):** Calm default screen rhythm (`Step X of N` -> Single-Wall `1:1` Diagram -> Inline `Where / Grab / 1-2-3 Actions / Guard` -> `Done — Next Step →`). Spanish phones auto-open in `es`, phone unlock silently refreshes `?live_refresh=1` and resumes `#step=`, and pin/photo notes take **2 taps (`Tap -> Speak/Snap -> Send`)** with zero dropdowns.
 4. **Deterministic Math, `1:1` Programmatic SVGs & Event-Driven `to-triage/` Sync:** Compute all coordinates, orthogonal wire/pipe routes, stick yields, and carton counts in code (zero AI raster cartoons for technical plans; zero LLM mental math). Route 100% of session minutes, field notes, pins, and completed-task checks through `to-triage/` -> `STATUS-NOW.md` + `CURRENT-UNIT4-BRIEF.{md,json}` + `<room>-plan-data.json` -> `to-triage/_done/` (`sessions/` = frozen historical archive only).
 5. **Strict Private-vs-Crew Cost Firewall:** Keep receipts, unit prices, payroll, and IRS Schedule E tax ledgers strictly inside `Private/` (`1SPCSXyofn6o8HRDL4doY4w71ja4UGhhC`), exporting only zero-price stock statuses (`on_site | verify_stock | to_buy | return_pending`) to shared/public plans.
 
-### 0.3 High-Level Product Feature Lifecycle Summary (`Live` · `In Progress` · `Planned`)
+### 0.3 High-Level Product Feature Lifecycle Summary
+
+**Status vocabulary (2026-12-04).** Each row states one of: **intended** (agreed, not built), **implemented** (in source, not live), **deployed** (live on the wiki or service), **verified** (deployed, and shown to work for its users with dated evidence), or **known limits**. The 2026-11-29 label "Live & Verified" is now read as **deployed**: its evidence was mostly HTTP availability, configuration or unit tests, which §1 does not count as end-to-end proof. A row moves to **verified** only with its own dated evidence.
 
 | Capability Area | Status | Who It Helps (User Story) | Owning Doc & Code | Bead ID | Primary Automated Verification |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Trilingual Crew Wiki Shell (`16` Rooms), `#home` Walk-In Start Card & 2-Bucket Galleries** | **`Live & Verified`** | Gives Tisa, John, and EN/ES/RU crew one open-access visual hub separating Mockups (`renders[]`) from Real Site Photos (`references[]`). | `docs/FRONTEND-STYLE-GUIDE.md` · `src/template.html` | `unit4-yth` · `unit4-wrv` | `test_unit4_feature_health.py::test_template_shell_required_contract_ids` · `test_unit4_feature_health.py::test_live_8791_health_voice_knowledge_and_2bucket_gallery` |
+| **Trilingual Crew Wiki Shell (`16` Rooms), `#home` Walk-In Start Card & 2-Bucket Galleries** | **`Deployed`** | Gives Tisa, John, and EN/ES/RU crew one open-access visual hub separating Mockups (`renders[]`) from Real Site Photos (`references[]`). | `docs/FRONTEND-STYLE-GUIDE.md` · `src/template.html` | `unit4-yth` · `unit4-wrv` | `test_unit4_feature_health.py::test_template_shell_required_contract_ids` · `test_unit4_feature_health.py::test_live_8791_health_voice_knowledge_and_2bucket_gallery` |
 | **Focused Per-Trade Wall-by-Wall Guided Plans (`1 Step = 1 Wall/Section` + Inline Wire Gauge/Color & Orthogonal Routes)** | **`In Progress` (Finalizing Tonight)** | Lets builders walk in cold knowing exact wall order, `0"` tape corner, `YELLOW 12/2` vs `WHITE 14/2` per run, mud-ring depth, and mistake guards with zero multi-trade clutter. | `docs/FRONTEND-STYLE-GUIDE.md §0, §10–§12` · `plans/*` | `unit4-845` · `unit4-oaw` · `unit4-u0l` | `test_unit4_browser_e2e.py::test_human_first_usability_editorial_and_orientation_audit` · `test_unit4_browser_e2e.py::test_electrical_page_and_whole_unit_plan_zero_d04_and_seed_parity` |
-| **2-Tap Drag-Pin + Field Measurement/Note + Silent/1-Tap `?live_refresh=1` Re-Render** | **`Live & Verified`** | Lets Tisa/John pin any spot, speak/type a field fix with zero dropdowns, and see updated `1:1` diagrams in `<200ms`. | `docs/FRONTEND-STYLE-GUIDE.md §6, §12` · `work-control/pin_autofix_router.py` | `unit4-845` · `unit4-yth` | `test_unit4_browser_e2e.py::test_zoom_pan_and_pin_dragger_behavior` · `test_unit4_feature_health.py::test_live_8444_all_12_plans_strict_seed_ready_schema_and_pna` |
-| **Persistent `:8791` R9 Gemini Live Voice Helper (`18` Tools) & `#unit-4` Zero-Token Inbox Mirror** | **`Live & Verified`** | Hands-free bilingual Q&A, plan navigation, camera inspection, and verbatim voice-note intake grounded on live specs. | `docs/BACKEND-ARCHITECTURE.md §2` · `mini_unit4_live_server.py` | `unit4-wrv` · `unit4-yth` | `test_unit4_feature_health.py::test_voice_tools_18_unique_wire_parity_between_server_token_and_client` |
-| **Unified `unit4_pipeline.py` (`to-triage/` -> `STATUS-NOW` + `CURRENT-UNIT4-BRIEF` + Per-Trade PDF + Zero-Token Watchdog)** | **`Live & Verified`** | Keeps Tisa's agents, John's PM, and `:8791` Wiki AI Helper in 1:1 parity, archives handled items to `to-triage/_done/`, and flags conflict copies or >24h untriaged notes. | `docs/BACKEND-ARCHITECTURE.md §6–§7` · `work-control/unit4_pipeline.py` | `unit4-bi4.1` · `tisa-wi0.6` | `test_unit4_feature_health.py::test_canonical_smb_docs_and_live_beads_cli` · `unit4_pipeline.py health` |
-| **John Speer `R5` Standalone PM Plugin (`v0.5.1`, ChatGPT / Cloud Codex / Claude)** | **`Live & Verified`** | Gives John a 1-click Drive+Todoist PM partner that captures his spoken field updates into `to-triage/` with zero manual filing. | `work-control/2026-11-29_U4_John-PM-Package_R5/` (`1d7Xt5Ncf8rFtu2QVKQmhrmi1BaRPdCd7`) | `tisa-wi0.6` | `PACKAGE-INTEGRITY.json` SHA-256 & `st_ino` Drive parity check |
-| **Hierarchical Trade Specialist Suites `v2.0`, Two-Ring Context Isolation & Unified `R6` Plugin (`8` Suites · `22` Subspecs · `18` Calculators)** | **`Live & Verified`** | Bridges generalist crews to master-trade execution (`22` unique playbooks, `18` stdlib `--json` calculators, `49` `%PDF-` OEM manuals (`26` models)) with `0` Unit 4 leaks in Ring-1 files + single `R6` ChatGPT/Claude plugin & `8` Gemini Notebook handbooks. | `docs/BACKEND-ARCHITECTURE.md §8` · `.agents/suites/` · `work-control/{specialist_suite.py,2026-11-30_U4_PM-and-Specialist-Suite_Plugin_R6.zip,notebook-sources-v2/}` | `unit4-dqo` · `unit4-ff4` | `test_specialist_suites.py::TestSpecialistSuitesArchitecture` (`4/4`) · `specialist_suite.py validate` (`207/207` `PASS`) |
-| **Renovation Accounting, Payroll & Deterministic Inventory/Takeoff Engine (`renovation-inventory-and-accounting`)** | **`Live & Verified`** | Deterministic 1D/2D/3D takeoffs, cross-room 5-state stock & `return_by_date` alerts (incl. Wago 221 & `6×` `4-11/16"` Attic Metal J-Boxes), Private Payroll + Subcontractor + Rebate + IRS Schedule E ledger, and `exit 2` `$0` crew airlock. | `work-control/2026-11-29_Unit4_Renovation-Accounting-Payroll-and-Inventory-Spec_R1.md` · `work-control/UNIT4-PHYSICAL-INVENTORY-LEDGER.{json,md}` · `~/Agent-Skills/skills/renovation-inventory-and-accounting/` | `unit4-ctx` · `tisa-wi0.6` | `test_renovation_accounting.py::TestRenovationAccounting` (`28/28`) · `test_inventory_and_takeoff_calc.py::TestInventoryAndTakeoffCalc` (`6/6`) · `renovation_accounting.py validate-airlock` (`38/38` `exit 0`) |
+| **2-Tap Drag-Pin + Field Measurement/Note + Silent/1-Tap `?live_refresh=1` Re-Render** | **`Deployed`** | Lets Tisa/John pin any spot and speak/type a field fix with zero dropdowns. **Known limits (2026-12-04):** submitting a correction creates an intake job; it does not by itself change or publish a diagram. The completion message does not yet distinguish accepted, held, applied and published (W1, pending the backend result contract; see §2.4 lifecycle). | `docs/FRONTEND-STYLE-GUIDE.md §6, §12` · `work-control/pin_autofix_router.py` | `unit4-845` · `unit4-yth` | `test_unit4_browser_e2e.py::test_zoom_pan_and_pin_dragger_behavior` · `test_unit4_feature_health.py::test_live_8444_all_12_plans_strict_seed_ready_schema_and_pna` |
+| **Persistent `:8791` R9 Gemini Live Voice Helper (`18` Tools) & `#unit-4` Zero-Token Inbox Mirror** | **`Deployed`** | Hands-free bilingual Q&A, plan navigation, camera inspection, and verbatim voice-note intake grounded on live specs. | `docs/BACKEND-ARCHITECTURE.md §2` · `mini_unit4_live_server.py` | `unit4-wrv` · `unit4-yth` | `test_unit4_feature_health.py::test_voice_tools_18_unique_wire_parity_between_server_token_and_client` |
+| **Unified `unit4_pipeline.py` (`to-triage/` -> `STATUS-NOW` + `CURRENT-UNIT4-BRIEF` + Per-Trade PDF + Zero-Token Watchdog)** | **`Deployed`** | Keeps Tisa's agents, John's PM, and `:8791` Wiki AI Helper in 1:1 parity, archives handled items to `to-triage/_done/`, and flags conflict copies or >24h untriaged notes. | `docs/BACKEND-ARCHITECTURE.md §6–§7` · `work-control/unit4_pipeline.py` | `unit4-bi4.1` · `tisa-wi0.6` | `test_unit4_feature_health.py::test_canonical_smb_docs_and_live_beads_cli` · `unit4_pipeline.py health` |
+| **John Speer `R5` Standalone PM Plugin (`v0.5.1`, ChatGPT / Cloud Codex / Claude)** | **`Deployed`** | Gives John a 1-click Drive+Todoist PM partner that captures his spoken field updates into `to-triage/` with zero manual filing. | `work-control/2026-11-29_U4_John-PM-Package_R5/` (`1d7Xt5Ncf8rFtu2QVKQmhrmi1BaRPdCd7`) | `tisa-wi0.6` | `PACKAGE-INTEGRITY.json` SHA-256 & `st_ino` Drive parity check |
+| **Hierarchical Trade Specialist Suites `v2.0`, Two-Ring Context Isolation & Unified `R6` Plugin (`8` Suites · `22` Subspecs · `18` Calculators)** | **`Deployed`** | Bridges generalist crews to master-trade execution (`22` unique playbooks, `18` stdlib `--json` calculators, `49` `%PDF-` OEM manuals (`26` models)) with `0` Unit 4 leaks in Ring-1 files + single `R6` ChatGPT/Claude plugin & `8` Gemini Notebook handbooks. | `docs/BACKEND-ARCHITECTURE.md §8` · `.agents/suites/` · `work-control/{specialist_suite.py,2026-11-30_U4_PM-and-Specialist-Suite_Plugin_R6.zip,notebook-sources-v2/}` | `unit4-dqo` · `unit4-ff4` | `test_specialist_suites.py::TestSpecialistSuitesArchitecture` (`4/4`) · `specialist_suite.py validate` (`207/207` `PASS`) |
+| **Renovation Accounting, Payroll & Deterministic Inventory/Takeoff Engine (`renovation-inventory-and-accounting`)** | **`Deployed`** | Deterministic 1D/2D/3D takeoffs, cross-room 5-state stock & `return_by_date` alerts (incl. Wago 221 & `6×` `4-11/16"` Attic Metal J-Boxes), Private Payroll + Subcontractor + Rebate + IRS Schedule E ledger, and `exit 2` `$0` crew airlock. | `work-control/2026-11-29_Unit4_Renovation-Accounting-Payroll-and-Inventory-Spec_R1.md` · `work-control/UNIT4-PHYSICAL-INVENTORY-LEDGER.{json,md}` · `~/Agent-Skills/skills/renovation-inventory-and-accounting/` | `unit4-ctx` · `tisa-wi0.6` | `test_renovation_accounting.py::TestRenovationAccounting` (`28/28`) · `test_inventory_and_takeoff_calc.py::TestInventoryAndTakeoffCalc` (`6/6`) · `renovation_accounting.py validate-airlock` (`38/38` `exit 0`) |
 | **Repo `pre-push` Blocking Usability, Completeness & Zero-Leak Hook + Full Non-Bathroom Gallery Ingestion** | **`Planned / Next Up`** | Blocks unverified pushes automatically before GitHub Pages deploy and populates remaining room `renders[]`/`references[]` galleries (`C-1`). | `docs/PRODUCT-FEATURES-AND-CONTRACTS.md §1` (`Gap C-1`, `Gap D-1`) | `unit4-wrv` | `test_unit4_feature_health.py::test_canonical_docs_changelog_and_cited_test_ids_exist` |
 
 ---
 
-## 1. Epistemic Verification Tiers & Executive Summary (`2026-11-29 19:09 PT`)
+## 1. Epistemic Verification Tiers & Current Evidence
 
 Per cross-family review (`gpt-6-astra`), **asset availability (`HEAD 200`) is never conflated with end-to-end behavioral proof**. Every feature row `F-01`..`F-30` in Section 2 explicitly declares its highest verified proof tier, automated test ID, falsifiable Definition of Done (DoD), and any remaining content or physical-device gap:
 
@@ -69,17 +68,19 @@ Per cross-family review (`gpt-6-astra`), **asset availability (`HEAD 200`) is ne
 3. **`Tier 3 — Browser E2E Behavior`:** Headless Chrome / Playwright execution (`1440x900` desktop & `390x844` mobile across `EN | ES | RU` and Light/Dark themes) verifying rendered DOM state, interactive controls, SVG geometry, `0` console/page/network errors, `0px` horizontal overflow, `0` dollar signs, and `0` retired `"D04"` strings. *(Isolated Test Venv Setup: `python3 -m venv .venv && .venv/bin/pip install -r work-control/requirements-dev.txt` installs `Pillow>=13.0.0` for `tools/usability_gate.py` `gate_12_visual_baselines_report` pixel comparisons and `playwright>=1.49.0` in an isolated `.venv` so every assistant gets them automatically without global installs, while plugin `/mnt/data` calculators remain 100% Python stdlib.)*
 4. **`Tier 4 — Open Content / Physical Device Gap`:** Explicitly flags what automated tests do **not** yet prove (e.g., physical iPhone Safari microphone/camera OS permission sheet, unpopulated non-bathroom room gallery folders, or legacy rollup PDF paths).
 
-### Live Health Rollup (`30` Features `F-01`..`F-30`)
-- **`VERIFIED LIVE` (`30/30` Core Contracts & Features Live):**
-  - **Whole-Unit & Kitchen Electrical Master Plan (`F-16` & `F-23`, Bead `unit4-oaw`):** Shipped to `origin/main` (`7632150` -> `38fe835` -> `36e07ec`, Stage 3 QA `PASS` with `0` Blocking / `0` Non-blocking findings). Includes 1:1 whole-unit floor plan, clickable `#1–#16` + Existing Panel circuit filter, 6-room elevations with `+t` subfloor toggle, interactive 20-space Eaton Dining Subpanel schedule, visual-first `#electrical` page with Hero `E-01` diagram + Rev R9 Master Sheets `E-01`–`E-06` (`EN`/`ES`), and synced `whole-unit-electrical-master-data.json` (`schema 2.2.0`, `sha256: 302d5776dfda`, `0` `"D04"` across all 18 states). *(Note: R2 builder-grade sheet polish continues under `unit4-oaw`.)*
-  - **`:8791` Contract Gaps G-1, G-2, G-3 (`com.tisa.unit4-wiki-intake` `PID 66525`):** All 3 patched and verified live (`GET /api/unit4/gallery?room=attic` -> `200 OK` `room:"attic-access"`; `/api/unit4/knowledge` `interactivePlans` maps all 9 canonical plan keys and indexes Bathroom Rev R3; `/api/unit4/knowledge` accepts both `?q=` and `?query=`; `/api/unit4/product-lookup` accepts both `GET ?q=` and `POST`; `/api/unit4/intake/health` returns `200 OK`).
-  - **`:8444` v3 12-Plan Service (`com.tisa.unit4-plan-edits` `PID 170`):** All `12/12` allowlisted plans (`6` trade modules + `6` `RoomModel v1` room seeds, including `bathroom` at `rev-20261129-bath-r3`) return `seed_ready: true`.
-  - **Zero-Token `#unit-4` -> Drive Inbox Sync (`F-30`, `com.tisa.unit4-gateway-inbox-sync` `PID 3419`):** Live on Mac mini, mirroring the latest 25 `#unit-4` messages from `127.0.0.1:8787` into `work-control/gateway-inbox/LATEST-INBOUND.md` in-place (`ino: 41881071` preserved, `36,430` B, updated `2026-11-30_030837 UTC` with today's Nov 29 `#unit-4` posts and both Gemini check-ins).
-- **Remaining `Tier 4 — Open Content / Device Gaps` Tracked Transparently:**
-  - **Content Gap C-1 (Non-Bathroom Room Galleries Empty):** `bathroom` has `9` live JPEGs (`4` renders, `5` references); `kitchen`, `bedroom`, `living-dining`, `hallway`, `laundry`, `hvac`, and `attic-access` return `HTTP 200 OK` with `rendersCount: 0, referencesCount: 0` until existing room renders/photos are uploaded into `room-gallery/<room>/`.
-  - **Resolved Pin `u4-auto-1796005338601` & Strict 2-Bucket Gallery (`2026-11-29 20:00 PT`):** Tisa's Bathroom electrical pin (`BFAN`, `BLT`, `BSW`, `B20-L/R`) is plotted across `r5` JSON (`aeac820570ae`), R2 Master Sheets `E-01`/`E-05`, and `kelec-human-guide.js`; `:8791` `bathroom` gallery now enforces strict separation (`6` active Mockups/Designs in `renders[]` vs `5` real Unit 4 camera site photos in `references[]`).
-  - **Device Gap D-1 (Physical iPhone/iPad Safari Mic & Camera Permission Sheet):** Backend 16kHz PCM -> `models/gemini-3.8-live` audio turns and camera upload endpoints are verified via automated WebSocket/HTTP tests, while physical iOS Safari `getUserMedia` prompt UX requires on-device human check.
+### Current evidence (read 2026-12-04)
 
+| What | Evidence | State | Gap and owner |
+| :--- | :--- | :--- | :--- |
+| Live wiki and plan assets | Published page read; the pin and AI-helper scripts are byte-identical to the repo source | Deployed | None for availability |
+| Voice/intake service | `GET /api/unit4/health`: HTTP 200, `r9-voice-18tools-persistent-live-ai`, voice token configured, triage folder ready, 18 tool names | Deployed | A successful live audio turn and each advertised tool's behaviour are **unverified** (root) |
+| Ask about a spot (embedded plan) | Source read | Deployed with a known limit: from a cold start the question is placed in the helper but the assistant does not start | Fix W2 implemented in source (unit4-wiki-pages PR #1), **not yet deployed** (root integration) |
+| Stand-alone plan helper actions | Source read | Deployed with a known limit: some actions report success without acting | Fix W3 implemented in source (PR #1), **not yet deployed** |
+| Pin correction completion | An existing job returns `completed`; the page treats only `pushed`/`applied` as success | Deployed with a known limit | W1 waits on the backend result contract (405, `unit4-bi4.3`) |
+| New question, correction or voice turn end to end | Not performed (no browser/microphone available to the reviewer; no test construction records created) | **Unverified** | One real authorized event each (root) |
+| Physical iPhone/iPad microphone and camera permission (D-1) | Not performed | **Unverified** | On-device check |
+
+The 2026-11-29 rollup is kept under **History** at the end of this document.
 ---
 
 ## 2. Master Product Feature & Frontend–Backend Contract Matrix
@@ -102,6 +103,22 @@ Per cross-family review (`gpt-6-astra`), **asset availability (`HEAD 200`) is ne
 | **F-05: 16kHz PCM Audio Capture, High-Sensitivity VAD & 1-Tap Mute** | **Owner:** `@ag-unit-4-wiki-frontend`<br>**Files:** `plans/vendor/u4-live-ai-widget.js`<br>**Contract:** Web Audio API `16000 Hz` mono 16-bit PCM capture -> `wsUrl` `realtimeInput.mediaChunks`, `24000 Hz` PCM playback, 1-tap mic mute, and text chat input. | **Owner:** `@ag-unit-4-backend`<br>**Contract:** `setup.realtimeInputConfig.automaticActivityDetection` (`START_SENSITIVITY_HIGH`, `END_SENSITIVITY_HIGH`, `prefixPaddingMs: 100`, `silenceDurationMs: 450`) + automatic HTTP 400 retry fallback. | `mini_unit4_live_server.py` + `test_voice_r8_server.py` | **Tiers:** `Tier 1 (Offline)` + `Tier 2 (Live WebSocket PCM Probe)` + `Tier 4 (Device Gap D-1)`<br>**Tests:** `test_voice_r8_server.py::test_08` + live 16kHz PCM WebSocket turn probe<br>**Falsifiable DoD:** Ephemeral token connects to `wsUrl`, accepts `setup`, streams `16000 Hz` PCM speech frames, and receives `24000 Hz` `audio/pcm` + `turnComplete: true` without WebSocket close `1007`/`1008`. *(Physical iOS Safari mic permission prompt is Tier 4 Device Gap D-1.)* | **VERIFIED LIVE**<br>Automated 16kHz PCM WebSocket turn against `models/gemini-3.8-live` completed with `turnComplete: true` (`8/8` tests `OK`). |
 | **F-06: 18 Live Voice Tools & Client/Backend Action Bridge** | **Owner:** `@ag-unit-4-wiki-frontend`<br>**Files:** `src/template.html`, `plans/vendor/u4-live-ai-widget.js`<br>**18 Tools:** `query_todoist_cards`, `navigate_room`, `focus_section`, `open_document`, `go_to_document_page`, `read_active_document`, `set_language`, `fill_draft_note`, `submit_voice_memo`, `show_room_renders`, `get_pm_standup_brief`, `load_pm_skill`, `apply_pm_action`, `query_wiki_and_backend_knowledge`, `propose_wiki_or_plan_edit`, `show_plan_view`, `update_plan_state`, `capture_screen_snapshot` | **Owner:** `@ag-unit-4-backend`<br>**Contract:** `GET :8791/api/unit4/health` advertises all `18` `voiceTools` in lockstep with `VOICE_TOOLS_DECLARATION` and frontend tool handlers. | `mini_unit4_live_server.py` (`VOICE_TOOLS_DECLARATION`) & `plans/vendor/u4-live-ai-widget.js` | **Tiers:** `Tier 1 (Offline)` + `Tier 2 (Live HTTP)`<br>**Tests:** `test_voice_r8_server.py::test_01`, `test_08`, `test_unit4_feature_health.py::test_voice_tools_18_unique_wire_parity_between_server_token_and_client`, `test_06`<br>**Falsifiable DoD:** Exact set equality (`18/18` tool names) between `:8791/api/unit4/health.voiceTools`, `voice-token` `setup.tools[0].functionDeclarations`, and frontend handler dispatch table in `u4-live-ai-widget.js`. | **VERIFIED LIVE**<br>`GET :8791/api/unit4/health` -> `HTTP 200 OK`, `version: "r9-voice-18tools-persistent-live-ai"`, `18/18` tools matched. |
 
+#### What the voice helper can and cannot do (2026-12-04)
+
+This is the wiki's own Gemini Live bridge through the Mac mini, not the Gemini app or an Antigravity session.
+
+| Capability | How it works | Limits |
+| :--- | :--- | :--- |
+| Talk and hear replies | Browser microphone, a short-lived token from the Mini, then a Gemini Live connection | Needs a real tap and microphone permission. A successful live audio turn is not yet verified. |
+| Ask about project work | Retrieves wiki/backend knowledge, the PM brief and Todoist cards | Context is selected and excerpted: not the whole project, every notebook, or guaranteed-current truth. |
+| Navigate and explain plans | Wiki shell: room, document, view and step actions, the active-document context and plan snapshots | A stand-alone plan page can do less (below). |
+| Photos and camera | Photos the person stages, and supported plan snapshots | Not an always-on camera or an autonomous site inspection. |
+| Notes and proposed corrections | Drafts, read-back, voice memos and edit proposals go to `to-triage/` | Capture is not approval, implementation or publication. |
+| PM tasks | Wiki shell only: `load_pm_skill`, and PIN-gated `apply_pm_action`, which stages task content through its backend action | Not general control of project tools. |
+| Remembering | Submitted intake records persist | A conversation alone is not a durable record unless an actual logging step returns a receipt. |
+
+**Embedded versus stand-alone.** Inside the wiki shell, plan pages forward questions to the shell's helper. A stand-alone plan page runs its own helper and offers only the actions that page can carry out; once W3 is deployed, anything else is answered as not available there. **Ask** from a plan: today, from a cold start the question is placed in the helper but the assistant does not start (known limit). With W2 deployed, the question waits in the box until the person taps ↑ for a written wiki answer or **Start voice**. Pin dictation uses the browser's speech recognition, which is separate from Gemini Live.
+
 ---
 
 ### 2.3 Field Notes, Photo, Camera & Audio Dictation Intake (`:8791` -> `to-triage/`)
@@ -119,6 +136,21 @@ Per cross-family review (`gpt-6-astra`), **asset availability (`HEAD 200`) is ne
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **F-09: Universal `100%–300%` Zoom & Drag-to-Pan (`u4-zoom-pan`)** | **Owner:** `@ag-unit-4-wiki-frontend`<br>**Files:** `plans/vendor/u4-zoom-pan.js` (`18,702` B), `plans/vendor/u4-zoom-pan.css` (`4,522` B)<br>**Contract:** Mounts `100%`–`300%` zoom controls (`+`, `-`, `Reset`, pinch, pan) on interactive plan SVG viewports and PDF sheets while keeping pin coordinates zoom-invariant. | Viewport transform is client-side; normalized coordinates (`x_norm`, `y_norm` in `[0.0, 1.0]` on `:8444`; `x_pct`, `y_pct` in `[0.0, 100.0]` on `:8791`) are scale-independent. | `~/Code/unit4-wiki-pages/plans/vendor/u4-zoom-pan.js` & `.css` | **Tiers:** `Tier 1 (Offline)` + `Tier 2 (Live HTTP)` + `Tier 3 (Browser E2E)`<br>**Tests:** `test_unit4_feature_health.py::test_vendor_shared_assets_present_and_clean`, `test_unit4_browser_e2e.py::test_zoom_pan_and_pin_dragger_behavior`<br>**Falsifiable DoD:** `u4-zoom-pan.js` & `.css` load with `HTTP 200`, pass `node --check`, and expose `100%`–`300%` zoom controls in every interactive plan without clipping the top bar (`Slice A` `e4e1f05`). | **VERIFIED LIVE**<br>`HEAD /plans/vendor/u4-zoom-pan.{js,css}` -> `HTTP 200 OK`; `test_03` `PASS`. |
 | **F-10: Universal Pin/Circle Dragger (`u4-pin-dragger` & `submitPinCorrection()`)** | **Owner:** `@ag-unit-4-wiki-frontend`<br>**Files:** `plans/vendor/u4-pin-dragger.js` (`34,817` B), `plans/vendor/u4-pin-dragger.css` (`8,743` B)<br>**Contract:**<br>1. **SVG Plans (`:8444`):** `POST :8444/api/unit4/plans/<plan_id>/override` (`patch.pin = {id, x_norm, y_norm, r_norm, target, intent, note}`).<br>2. **PDF Sheets (`:8791`):** `submitPinCorrection()` -> `POST :8791/api/unit4/wiki-intake` (`{roomKey, document_id, pdf_page, x_pct, y_pct, who, note}`). | **Owner:** `@ag-unit-4-backend`<br>1. `:8444` validates `x_norm, y_norm in [0.0, 1.0]`, `r_norm in [0.005, 0.5]`, updates `<plan>-plan-data.json` in-place, and writes EOD triage JSON to `to-triage/`.<br>2. `:8791` writes pin correction `.json` + `.md` into `to-triage/`. | `plans/vendor/u4-pin-dragger.js` + `mini_unit4_plan_edits_server.py` + `mini_unit4_live_server.py` | **Tiers:** `Tier 1 (Offline)` + `Tier 2 (Live HTTP)` + `Tier 3 (Browser E2E)`<br>**Tests:** `test_unit4_browser_e2e.py::test_zoom_pan_and_pin_dragger_behavior`, `test_mini_unit4_plan_edits_server.py::test_02`, `test_voice_r8_server.py::test_07`<br>**Falsifiable DoD:** Submitting a pin on an SVG plan or PDF sheet persists exact coordinates into `to-triage/` (proven today in production by Tisa's 18:22 PT pin `u4-auto-1796005338601` at `(39, 26.1)` in `to-triage/`). | **VERIFIED LIVE**<br>`u4-pin-dragger.{js,css}` `HTTP 200 OK`; `:8444` `test_unit4_feature_health.py::test_voice_tools_18_unique_wire_parity_between_server_token_and_client`, `:8791` `test_unit4_feature_health.py::test_live_8444_all_12_plans_strict_seed_ready_schema_and_pna`, and live production pin `u4-auto-1796005338601` verified in `to-triage/`. |
+
+#### Input-to-outcome lifecycle (question, correction, note)
+
+| Step | Question (pin → Ask) | Correction (pin → Fix) | Note / photo (*Send a note*) |
+| :--- | :--- | :--- | :--- |
+| Captured | Plan, step, pinned text and position, plus the question | Plan, step, pinned text and position, plus the correction text | Room, sender, text and optional photo |
+| Goes to | The AI helper (shell or stand-alone page). It is not an intake record. | `POST /api/unit4/wiki-intake`, `edit_kind: pin_correction`; returns a job ID | The intake endpoint → `to-triage/` |
+| Identity | Chat turn only | Job ID; the page polls it | Submission ID with duplicate protection |
+| Who handles it | The helper answers | Triage and promotion (405, `unit4-bi4.3`), then the room's source owner | Triage (PM / agents) |
+| Can it change the plan? | No | Only after the correction is accepted and applied to the plan's actual source, then re-rendered and published | Only through triage into the governing record |
+| What the person sees | The answer | Today: a sent message, then "Applied" only for `pushed`/`applied`. Pending the 405 result contract (W1): accepted, pending review, held, failed, applied to source, and published with an actual-effect readback, each distinct | A receipt line |
+
+- **Failures:** a failed send keeps the person's text so they can retry.
+- **Stale plans:** a phone that wakes refreshes plan data. A correction that was never applied leaves the plan unchanged.
+- **Not the same thing:** triaged is not done. Intake reaching `to-triage/` or `_done/` does not mean the work, order or correction is finished.
 
 ---
 
@@ -186,6 +218,30 @@ Per cross-family review (`gpt-6-astra`), **asset availability (`HEAD 200`) is ne
 | **F-36: Hierarchical Trade Specialist Suites `v2.0`, 18 Deterministic Calculators, Removable `project-context/` Overlay & Unified `R6` Plugin (`unit4-dqo` / `unit4-ff4`)** | **Owner:** `@ag-unit-4-specialists`<br>**Surfaces:** Crew Wiki `:8791` (`POST /api/unit4/specialist-support` w/ `.heic`->`JPEG` `sips`, `GET /api/unit4/manuals`, `64KB` `/pm-skill` hydration), Unified `R6` Plugin (`2026-11-30_U4_PM-and-Specialist-Suite_Plugin_R6.zip`), & Consumer Gemini Notebook (`8357fb12-0da7-4b24-ad21-eda98239c0cc`, `8` Master Handbooks) | **Owner:** `@ag-unit-4-specialists`<br>**Files:** `work-control/{specialist_suite.py,build_chatgpt_specialist_plugin.py,build_gemini_notebook_corpus.py}`, `.agents/suites/{schemas,catalog,research}/*` (`v2.0.0`), `22` unique `references/*.md` playbooks, `18` `scripts/*.py` calculators | **Ring 1 (`0` Unit 4 strings):** `.agents/suites/` + reusable `.agents/skills/*` + `69` `.agents/agents/*.md`<br>**Ring 2 (Unit 4 Overlay):** `work-control/project-context/unit4-context-overlay.json` (`27` `unit4-*` skills) + `manuals/UNIT4-OEM-MANUALS-INDEX.json` (`49` `%PDF-` manuals / `26` models) | **Tiers:** `Tier 1 (Cross-Python 3.9/3.14 Calculator Unittests + 207-File Zero-Leakage Regex & `--no-overlay` Simulation Gate)`<br>**Tests:** `work-control/test_specialist_suites.py` (`4/4` `OK`), `.agents/skills/*/tests/test_*.py` (`100%` `OK` on Python `3.9.6` & `3.14`), `specialist_suite.py validate`<br>**Falsifiable DoD:** `specialist_suite.py validate` returns `"status": "PASS"` across `8` suites, `22` subspecializations (`22/22` unique playbooks, `22/22` calculator-backed), `71` mapped agents, and `207` scanned reusable files with `overlay_removal_simulation_pass: true` and `errors: []`; `R6` zip (`391` files) and `8` Notebook handbooks build cleanly with `0` currency or Private leaks. | **VERIFIED LIVE (`2026-11-30 05:12 PT`)**<br>`207/207` reusable files `PASS` (`0` Unit 4 leaks); all calculators `OK` on Py `3.9.6` & `3.14`; `R6` zip (`74ec3c05220bb275`) & `8` `v2` handbooks generated. |
 
 ---
+
+### 2.10 Who can do what
+
+| Person or agent | Can | Cannot |
+| :--- | :--- | :--- |
+| Public reader | Read the wiki, plans and PDFs; ask the helper | See private records or internal hosts |
+| Crew member | Submit notes, photos, pins and corrections, which go to intake | Change a governing record directly |
+| Tisa / PM | Decide; use the PIN-gated PM action from the wiki shell | |
+| Agents and services | Maintain sources through their declared routes, with receipts | Bypass the governing records or the private firewall |
+
+These describe the existing boundaries; no new permission step is introduced, and user help never names credentials or host details.
+
+### 2.11 PM operations (settled contract; runtime owned elsewhere)
+
+PM operations cover stock and inventory; orders, deliveries and returns; receipts and accounting; labor and payment; and scheduling, dependencies and follow-up. The settled behaviour:
+- Known fields and evidence are prepared before a specific, timely prompt.
+- The person answers with one small action: confirm, correct or defer.
+- Deferred work is kept, and follow-through happens after the response.
+- No duplicate cards or repeated entry.
+- Private financial sources stay private: no fabricated balances, no crew exposure.
+- Triage complete does not mean operations complete.
+- A software bug or correction becomes prepared software backlog, never a construction fact.
+
+Runtime ownership stays with the existing owners: PM operations integration `unit4-d34` (root), the backend `unit4-bi4.3` (405) and the Todoist audit `unit4-axc`. No separate PM folder or view is part of this specification.
 
 ## 3. Locked Frontend ↔ Backend Contract Rules (Never Break These)
 
@@ -275,3 +331,37 @@ To prevent Frontend (`unit4-wiki-pages`) and Backend (`:8791` & `:8444`) from dr
        --artifact-class visual_svg_ui_or_pdf --author-family <family> \
        --governing-spec "<Unit4>/<room>/SPEC.md" --rendered-visual <png_or_pdf> --review-file "<04 Reviews/..._PASS.md>"
      ```
+
+12. **An action result reports what actually happened:** a tool or bridge action returns `performed: true` only when it acted. An unsupported or rejected action returns `ok: false` with `performed: false` and a reason; it is never `ok: true` with context.
+13. **Subpanel wording:** crew-facing text calls the single subpanel **Subpanel** (ES: **Subtablero**), adding the location only where it helps someone find it. Machine IDs (plan ID `dining-subpanel`, element IDs, file names) and real electrical identifiers are unchanged. Retired codes stay banned.
+
+---
+
+## 4. Maintenance and release
+
+- **Source and copies:** repo `docs/` is the source; `work-control/UNIT4-*.md` are byte-identical copies refreshed after merge.
+- **Per-plan source map:** before editing, resolve whether the plan or PDF is generated from room/plan data or is a stand-alone static source (§0.2). Use the existing mapping (`tools/fast_preflight.py` `EDITABLE_PLAN_PAIRS`, the plan's own `index.html`/renderer, and `tools/generate_static_plan_pdfs.py` `PLAN_SPECS`); there is no universal rebuild route.
+- **Rebuild:** wiki pages are built with `tools/build.py` from `src/template.html` and `content/`; never hand-edit `index.html`. A generated plan's data change requires its rebuild and re-render.
+- **Release record:** one entry in `CHANGELOG.md` (what, why, task, evidence). Affected agent instructions and skills change in the same release.
+- **Rollback:** revert to the accepted Pages/source commit, plus the backend release/configuration receipts of the release being reverted (`docs/BACKEND-ARCHITECTURE.md`). A service plist alone is not a backend rollback.
+- **Acceptance:** read the published page or output directly, and have one receiving agent make one normal change using these docs.
+
+---
+
+## History
+
+### 2026-11-29 live health rollup (superseded 2026-12-04; kept as written)
+
+The statuses below were recorded under the earlier "Live & Verified" label; §0.3 and §1 explain how to read them now.
+
+#### Live Health Rollup (`30` Features `F-01`..`F-30`)
+- **`VERIFIED LIVE` (`30/30` Core Contracts & Features Live):**
+  - **Whole-Unit & Kitchen Electrical Master Plan (`F-16` & `F-23`, Bead `unit4-oaw`):** Shipped to `origin/main` (`7632150` -> `38fe835` -> `36e07ec`, Stage 3 QA `PASS` with `0` Blocking / `0` Non-blocking findings). Includes 1:1 whole-unit floor plan, clickable `#1–#16` + Existing Panel circuit filter, 6-room elevations with `+t` subfloor toggle, interactive 20-space Eaton Dining Subpanel schedule, visual-first `#electrical` page with Hero `E-01` diagram + Rev R9 Master Sheets `E-01`–`E-06` (`EN`/`ES`), and synced `whole-unit-electrical-master-data.json` (`schema 2.2.0`, `sha256: 302d5776dfda`, `0` `"D04"` across all 18 states). *(Note: R2 builder-grade sheet polish continues under `unit4-oaw`.)*
+  - **`:8791` Contract Gaps G-1, G-2, G-3 (`com.tisa.unit4-wiki-intake` `PID 66525`):** All 3 patched and verified live (`GET /api/unit4/gallery?room=attic` -> `200 OK` `room:"attic-access"`; `/api/unit4/knowledge` `interactivePlans` maps all 9 canonical plan keys and indexes Bathroom Rev R3; `/api/unit4/knowledge` accepts both `?q=` and `?query=`; `/api/unit4/product-lookup` accepts both `GET ?q=` and `POST`; `/api/unit4/intake/health` returns `200 OK`).
+  - **`:8444` v3 12-Plan Service (`com.tisa.unit4-plan-edits` `PID 170`):** All `12/12` allowlisted plans (`6` trade modules + `6` `RoomModel v1` room seeds, including `bathroom` at `rev-20261129-bath-r3`) return `seed_ready: true`.
+  - **Zero-Token `#unit-4` -> Drive Inbox Sync (`F-30`, `com.tisa.unit4-gateway-inbox-sync` `PID 3419`):** Live on Mac mini, mirroring the latest 25 `#unit-4` messages from `127.0.0.1:8787` into `work-control/gateway-inbox/LATEST-INBOUND.md` in-place (`ino: 41881071` preserved, `36,430` B, updated `2026-11-30_030837 UTC` with today's Nov 29 `#unit-4` posts and both Gemini check-ins).
+- **Remaining `Tier 4 — Open Content / Device Gaps` Tracked Transparently:**
+  - **Content Gap C-1 (Non-Bathroom Room Galleries Empty):** `bathroom` has `9` live JPEGs (`4` renders, `5` references); `kitchen`, `bedroom`, `living-dining`, `hallway`, `laundry`, `hvac`, and `attic-access` return `HTTP 200 OK` with `rendersCount: 0, referencesCount: 0` until existing room renders/photos are uploaded into `room-gallery/<room>/`.
+  - **Resolved Pin `u4-auto-1796005338601` & Strict 2-Bucket Gallery (`2026-11-29 20:00 PT`):** Tisa's Bathroom electrical pin (`BFAN`, `BLT`, `BSW`, `B20-L/R`) is plotted across `r5` JSON (`aeac820570ae`), R2 Master Sheets `E-01`/`E-05`, and `kelec-human-guide.js`; `:8791` `bathroom` gallery now enforces strict separation (`6` active Mockups/Designs in `renders[]` vs `5` real Unit 4 camera site photos in `references[]`).
+  - **Device Gap D-1 (Physical iPhone/iPad Safari Mic & Camera Permission Sheet):** Backend 16kHz PCM -> `models/gemini-3.8-live` audio turns and camera upload endpoints are verified via automated WebSocket/HTTP tests, while physical iOS Safari `getUserMedia` prompt UX requires on-device human check.
+

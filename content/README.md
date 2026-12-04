@@ -62,6 +62,17 @@ In `.html` blocks put one element per line; line breaks between tags are ignored
 
 `src/template.html` is the layout, styles and code (menu, voice helper, field notes, interface wording). Change it only for design or behavior.
 
+## Where a change belongs
+
+The full product contract is `docs/PRODUCT-FEATURES-AND-CONTRACTS.md`. Its §0.2 describes the content model, §1 the current evidence and §4 maintenance. Read it before changing behaviour; do not copy it here.
+
+1. **A construction fact or decision** (a dimension, material, hold or choice) changes in the room's governing `SPEC.md` or its plan data first, through that record's owner route. The wiki page, plan and PDF follow from it.
+2. **Wiki words** live in `content/pages/<page>/`. **Layout and behaviour** live in `src/template.html`. Build with `python3 tools/build.py`; never edit `index.html`.
+3. **A plan** has its own source. Find out whether it is generated from plan data (`tools/fast_preflight.py` `EDITABLE_PLAN_PAIRS`) or is a stand-alone static plan, and edit that source. Then re-render its outputs. Printable PDFs come from `tools/generate_static_plan_pdfs.py`; preview with `--only <plan> --out-dir <tmp>` before publishing.
+4. **Notes, pins and corrections from the site** go to intake (`to-triage/`). Triage and promotion are the backend owner's (`unit4-bi4.3`). Reaching triage does not mean the work is done.
+5. **Software and agent tasks** are recorded in Beads (`u4bd`). `STATUS-NOW.md` is project and crew state, not a software task list.
+6. **Publishing:** merge to `main`, which deploys GitHub Pages. Then read the published page or PDF itself. A build or test pass alone does not show the published result. Record what changed in `CHANGELOG.md`.
+
 ## If someone edits index.html by hand anyway
 
 Run `python3 tools/extract_from_index.py` to pull their edits back into `content/` and `src/`, then build.
