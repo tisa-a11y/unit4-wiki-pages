@@ -5,6 +5,18 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-04 — Home weekly overview; agent brief refreshed (`unit4-d34` / P5)
+
+- **What:**
+  - **Home:** the weekly area is now about four plain-language focus lines from `content/pages/home/<lang>.md`, each linking one level down to the room or plan. The literal card fragments `this-week.{en,es,ru}.html` (eight task cards plus a holds and deliveries grid) are removed. `goalsBlock()` renders the bundled home source, not the live STATUS feed. The weekly lines no longer show the drywall delivery, which Tisa reported as already verified.
+  - **Rule:** written once as F-37 in `docs/PRODUCT-FEATURES-AND-CONTRACTS.md`.
+  - **Editorial gate:** the home rules now check that the focus comes first, that each line links, and that there are no cards or holds grid on Home. The old card-count rule is gone.
+  - **Agent brief:** `content/start-here.md` (the hidden agent-brief build input) is refreshed from the installed project `START-HERE.md` R5 (`3fe27a82`), above its generated tail. It no longer carries the old mandatory-photo / reopen / Handbook R10 / 4-target rollout instructions.
+- **Why:** Tisa, 2026-12-04: "the weekly priority should be a human read list that then links to relevant cards somewhere else, or to a plan", higher level than a task list ("maybe 3 or 4 summary lines"). Oversight trace: the home branch rendered literal card fragments, not a maintained source.
+- **Checked:**
+  - Home renders EN, ES and RU at desktop and mobile widths: focus first, 4 lines, all 10 links resolve, no cards or holds grid, 0 editorial findings, no page errors.
+  - Build and smoke test pass, and the editorial unit tests pass.
+
 ## 2026-12-04 — K-S4 printed sheets: readable holds; no on-screen directions on paper (`jg-gcl.61.4`)
 
 - **What:** two print regions from root's visual readback of the delivered R7 sheets (`P4-KS4-FINAL-DELIVERED-READABILITY-R1.md`, `fb5ae186`).

@@ -134,14 +134,16 @@ class EditorialTests(unittest.TestCase):
         bad = dict(good, hero=7, checklist_count=8, details_open=True)
         self.assertEqual(3, len(audit_blocks(dict(blocks=[block('Verify wall clearance.')], rhythm=bad), '#hvac', 'en', room=True)))
 
-    def test_home_focus_first_snapshot_cards_and_backend_airlock(self):
-        good_home = dict(focus_week=100, holds_week=320, plans_strip=560, field_note=740, snapshot_card_count=4, prose_list_count=0)
-        self.assertEqual([], audit_blocks(dict(blocks=[block('Frame the 28-inch outward door.', selector='#u4-home-focus-week p')], home_rhythm=good_home), '#home', 'en'))
-        # Plans strip above Focus This Week or bullet prose wall must fail
-        bad_order = dict(good_home, plans_strip=40, prose_list_count=4)
-        reasons = [x['reason'] for x in audit_blocks(dict(blocks=[block('Frame the 28-inch outward door.', selector='#u4-home-focus-week p')], home_rhythm=bad_order), '#home', 'en')]
+    def test_home_weekly_focus_lines_and_backend_airlock(self):
+        good_home = dict(focus_week=100, holds_week=None, plans_strip=560, field_note=740, snapshot_card_count=0,
+                         focus_line_count=4, focus_lines_without_link=0)
+        self.assertEqual([], audit_blocks(dict(blocks=[block('Bathroom: getting ready for tile.', selector='#u4-home-focus-week li')], home_rhythm=good_home), '#home', 'en'))
+        # Task cards or a holds grid on Home, a focus line without a link, or the plans strip above the focus must fail
+        bad = dict(good_home, plans_strip=40, snapshot_card_count=8, holds_week=320, focus_lines_without_link=1)
+        reasons = [x['reason'] for x in audit_blocks(dict(blocks=[block('Bathroom: getting ready for tile.', selector='#u4-home-focus-week li')], home_rhythm=bad), '#home', 'en')]
         self.assertTrue(any('FIRST' in r.upper() or 'first block' in r for r in reasons), reasons)
-        self.assertTrue(any('u4-home-list' in r for r in reasons), reasons)
+        self.assertTrue(any('task cards' in r for r in reasons), reasons)
+        self.assertTrue(any('must link' in r for r in reasons), reasons)
         # Backend purchasing/quote/assignment/Todoist clutter must fail on worker pages
         for leak in ("Collect Brett's cabinet quote and coordinate at Daltile.",
                      "Tile installer & date open (Ervin & Joel not assigned).",

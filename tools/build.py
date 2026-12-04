@@ -214,6 +214,9 @@ def load_sanitized_start_here():
     raw = read("start-here.md") if exists("start-here.md") else "# START HERE — Unit 4 Remodel\n"
     raw = raw.replace("D04", "Subpanel").replace("w/ Alex hold removed", "w/ prior hold removed").replace("Alex", "crew")
     raw = re.sub(r"\$\s*\d[\d,.]*", "[redacted]", raw)
+    # The agent brief is public: Todoist links and IDs stay in the project records, not the published shell.
+    raw = re.sub(r"https?://(?:app\.)?todoist\.com/[^\s)`>\]]*", "[Todoist link]", raw)
+    raw = re.sub(r"\b6[A-Za-z0-9]{15}\b", "[Todoist ID]", raw)
     return raw
 
 
