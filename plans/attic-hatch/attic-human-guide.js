@@ -395,9 +395,9 @@
         'Чистые опорные бруски 1×2 + сплошной пылезащитный уплотнитель из закрытоячеистой пены 1/2" × 1/8" + шнур 3/8" и герметик по контуру неподвижной рамы.'
       ),
       L(
-        '4 compression latches mounted outside the ' + FP("hatch") + ' clear opening (or listed ' + FP("hatch") + ' clear fire door if ceiling is fire-rated).',
-        '4 broches de compresión montados fuera del claro libre de ' + FP("hatch") + ' (o puerta cortafuego listada de ' + FP("hatch") + ' libres si aplica).',
-        '4 прижимные защёлки снаружи чистового просвета ' + FP("hatch") + ' (или сертифицированный противопожарный люк с просветом ' + FP("hatch") + ', если потолок противопожарный).'
+        '4 compression latches mounted outside the ' + FP("hatch") + ' clear opening' + (factInput.fireGate === "non_rated" ? '.' : ' (or listed ' + FP("hatch") + ' clear fire door if ceiling is fire-rated).'),
+        '4 broches de compresión montados fuera del claro libre de ' + FP("hatch") + (factInput.fireGate === "non_rated" ? '.' : ' (o puerta cortafuego listada de ' + FP("hatch") + ' libres si aplica).'),
+        '4 прижимные защёлки снаружи чистового просвета ' + FP("hatch") + (factInput.fireGate === "non_rated" ? '.' : ' (или сертифицированный противопожарный люк с просветом ' + FP("hatch") + ', если потолок противопожарный).')
       ),
       L(
         '1 permanent switched enclosed LED utility light near hatch + 1 line-side 120V GFCI outlet within 25 ft of furnace.',
@@ -615,9 +615,9 @@
         ) + "</text>" +
       '<text x="235" y="191" text-anchor="middle" font-size="7.0" font-weight="600" fill="#5d686d">' +
         L(
-          "If landing ceiling is fire-rated: use listed fire-rated access door preserving full " + FS("hatch") + " clear",
-          "Si el descanso requiere plafón cortafuego: instalar puerta cortafuego listada con " + FS("hatch") + " libres reales",
-          "Если потолок площадки противопожарный: ставить сертифицированный люк с полным просветом " + FS("hatch") + ""
+          factInput.fireGate === "non_rated" ? "Landing ceiling recorded unrated (1906): wood frame, keep the full " + FS("hatch") + " clear" : "If landing ceiling is fire-rated: use listed fire-rated access door preserving full " + FS("hatch") + " clear",
+          factInput.fireGate === "non_rated" ? "Plafón del descanso registrado sin clasificación (1906): marco de madera, conservar " + FS("hatch") + " libres" : "Si el descanso requiere plafón cortafuego: instalar puerta cortafuego listada con " + FS("hatch") + " libres reales",
+          factInput.fireGate === "non_rated" ? "Потолок площадки без класса (1906): деревянная рама, сохранить просвет " + FS("hatch") : "Если потолок площадки противопожарный: ставить сертифицированный люк с полным просветом " + FS("hatch") + ""
         ) + "</text>" +
     "</svg>";
   }
@@ -911,7 +911,7 @@
               "<li>" + L("Unconditioned common landing outside Door 4: NO lid insulation, wire loops, screw eyes, or perimeter dam.", "Descanso común no acondicionado afuera de Puerta 4: NO instalar aislante en tapa, alambres, armellas ni dique perimetral.", "Площадка снаружи двери 4 не отапливается: НЕ крепить к крышке минвату, проволоку, проушины и не ставить бортик утеплителя.") + "</li>" +
               "<li>" + L('Caulk fixed outer frame perimeter using 3/8" backer rod and paintable sealant.', 'Sellar el marco fijo exterior con cordón de respaldo de 3/8" y sellador pintable.', 'Загерметизировать неподвижную внешнюю раму уплотнительным шнуром 3/8" и окрашиваемым герметиком.') + "</li>" +
               "<li>" + L('Continuous 1/2" × 1/8" closed-cell foam gasket on clean 1×2 ledger strips + leave removable 3/4" lid seam UNCAULKED (test-open twice).', 'Empaque continuo de espuma cerrada de 1/2" × 1/8" sobre tiras limpias de 1×2 + dejar junta de tapa SIN sellador (probar abrir 2 veces).', 'Наклеить сплошной пеноуплотнитель 1/2" × 1/8" на бруски 1×2 + оставить съёмный стык крышки 3/4" БЕЗ герметика (дважды проверить открывание).') + "</li>" +
-              "<li>" + L('Mount 4 compression latches outside the ' + FV("hatch") + ' clear opening (or listed ' + FV("hatch") + ' clear fire door if ceiling is fire-rated).', 'Montar 4 broches de compresión fuera del claro de ' + FV("hatch") + ' (o puerta cortafuego listada de ' + FV("hatch") + ' libres si aplica).', 'Установить 4 прижимные защёлки снаружи чистового проёма ' + FV("hatch") + ' (или сертифицированный противопожарный люк ' + FV("hatch") + ' в свету).') + "</li>" +
+              "<li>" + L('Mount 4 compression latches outside the ' + FV("hatch") + ' clear opening' + (factInput.fireGate === "non_rated" ? '.' : ' (or listed ' + FV("hatch") + ' clear fire door if ceiling is fire-rated).'), 'Montar 4 broches de compresión fuera del claro de ' + FV("hatch") + (factInput.fireGate === "non_rated" ? '.' : ' (o puerta cortafuego listada de ' + FV("hatch") + ' libres si aplica).'), 'Установить 4 прижимные защёлки снаружи чистового проёма ' + FV("hatch") + (factInput.fireGate === "non_rated" ? '.' : ' (или сертифицированный противопожарный люк ' + FV("hatch") + ' в свету).')) + "</li>" +
             "</ul>" +
           "</div>" +
           '<div class="u4h-info-box" style="margin:0">' +
