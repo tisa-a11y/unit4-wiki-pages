@@ -5,6 +5,21 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-04 — P4 S3 kitchen K-S4: printed guide bound to the plan data
+
+- **What:**
+  - **Data handling:** the K-S4 range-wall guide validates one plan input and applies it all-or-nothing. That covers 20 dimension, appliance and band facts plus the model names. A missing hold list or field rejects the input through `U4PlanNav.rejectPlanData`, and the guide keeps the last accepted revision.
+  - **Fact strip:** it leads the printed hold bar on every sheet. It shows the revision, each fact with its verify/provisional status, the run verdict, model notes and holds.
+  - **Conclusions recomputed from the facts:** run vs wall (scribe or over), hood clearance against the range maker's minimum and maximum, the lower/upper block bands, the 1-gang box band, and the tile area. Unknown inputs print "measure on site", "≈" and "unresolved". A dragged hood height is a labelled what-if.
+  - **Drawings:** the elevation, chimney cutaway and tile wall carry geometry markers, so their proportions are checked. Studs are drawn relative to the centreline.
+  - **Model-specific sheets** (bracket/chimney/duct/box, Viking gas limits) print "not reconciled" when the data names another model or value.
+- **Producer:** K-S4 `fact_bindings`, `ks4_derived_states`, string holds bound by position, the `#u4gBody`/`#u4gHoldStrip` observer scope, `baseline_literals`, and bare-fraction parsing.
+- **Checked:**
+  - repo data, an asymmetric run longer than a 64" wall with a new ceiling and hood, an unknown wall and hood height, another hood model, and a too-low hood: all complete, with each printed conclusion equal to the producer's recomputation;
+  - a missing hold list: rejected;
+  - browser: accepted, rejected and failed refresh each report correctly.
+- **Known boundary:** the hidden blueprint renderer (ks4-renderer.js, S2) still loads the local data file on its own. It is not printed, and only the printed guide's acceptance counts.
+
 ## [2026-12-04 — Attic printed guide bound to the plan data; producer checks the printed slots (P4 S3, `jg-gcl.61.4`)]
 - **What:**
   - `plans/attic-hatch/attic-human-guide.js`: a declared fact adapter (hatch clear width and length, walkway minimum width, platform, attic height, joist bay B, active holds, data revision). The guide's text, checks, KPI cards and true-scale map (hatch box, walkway band, platform) now state these from the accepted input, in EN/ES/RU. The walkway width stays its own field when it shares a number with the hatch width. A `null` input prints "measure on site" and draws the hatch dashed. A refresh applies one revision to all facts together, or keeps the previous values and says "Not refreshed".
