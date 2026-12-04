@@ -109,7 +109,9 @@ PLAN_SPECS: List[Dict[str, Any]] = [
             # values the guide computes from the facts above (established relationships only)
             "computed_facts": {"fur_margin_w": ["hatch_w", "fur_w"], "fur_margin_l": ["hatch_l", "fur_d"]},
             # printed conclusions; expected states are recomputed here from the input (attic_derived_states)
-            "derived": ["kit_state", "bay_decision", "furnace_pass", "walkway_limit"],
+            "derived": ["kit_state", "bay_decision", "furnace_pass", "walkway_limit", "fire_gate"],
+            # the ceiling fire-rating gate is read from the plan data, not assumed by the guide
+            "fire_gate_path": "enclosure_rules.fire_rating_gate",
             # the R6 wood kit was proposed for this clear opening; any other pairing is "not reconciled"
             "kit_basis": {"hatch_w": 24, "hatch_l": 36, "kit_w": 27.5, "kit_l": 39.5},
             "holds_path": "active_holds",
@@ -1127,6 +1129,11 @@ def fact_binding_problems(spec: Dict[str, Any], served: List[Dict[str, Any]], pa
     if fb.get("derived"):
         want_states = attic_derived_states(expected, fb.get("kit_basis") or {})
         summary["derived"] = {}
+        if "fire_gate" in fb["derived"]:
+            _, g = json_path(data, fb.get("fire_gate_path", ""))
+            g = str(g or "").upper()
+            want_states["fire_gate"] = ("non_rated" if re.search(r"UNRATED|NON_RATED|NONRATED", g)
+                                        else ("fire_rated" if re.search(r"FIRE_RATED|RATED_REQUIRED|LISTED", g) else "hold"))
         if "walkway_limit" in fb["derived"]:
             want_states["walkway_limit"] = "unresolved" if any(expected.get(k) is None for k in fb.get("route_inputs", [])) else "known"
         for did in fb["derived"]:

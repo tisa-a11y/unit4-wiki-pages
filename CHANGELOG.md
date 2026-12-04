@@ -5,6 +5,12 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-04 — P4 S3 attic: fire-rating gate from the plan data
+
+- **What:** the attic guide reads the ceiling fire-rating gate from `enclosure_rules.fire_rating_gate` in the plan data. With the recorded `CLEARED_UNRATED_1906_LANDING_CEILING`, the hold strip, framing subtitle and pre-cut check 2 say "unrated ceiling; measure joist bay B before cutting", not "confirm fire-rating". A missing or unknown gate stays a hold, and the on-page buttons are a local what-if. The producer recomputes the gate (`fire_gate`) and checks the printed state.
+- **Why:** Tisa's ruling RUL-20261202-03 (attic SPEC: Gate 1 cleared); 405 observed the stale line in the first published pair.
+- **Checked:** repo data complete, printing `non_rated` with 0 "confirm fire-rating" phrases. The gate-missing case is complete and prints `hold`. The merged guide (88e2be0) is incomplete under the new check.
+
 ## [2026-12-04 — Attic printed guide bound to the plan data; producer checks the printed slots (P4 S3, `jg-gcl.61.4`)]
 - **What:**
   - `plans/attic-hatch/attic-human-guide.js`: a declared fact adapter (hatch clear width and length, walkway minimum width, platform, attic height, joist bay B, active holds, data revision). The guide's text, checks, KPI cards and true-scale map (hatch box, walkway band, platform) now state these from the accepted input, in EN/ES/RU. The walkway width stays its own field when it shares a number with the hatch width. A `null` input prints "measure on site" and draws the hatch dashed. A refresh applies one revision to all facts together, or keeps the previous values and says "Not refreshed".

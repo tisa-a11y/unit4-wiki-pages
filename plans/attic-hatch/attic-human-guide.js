@@ -49,7 +49,15 @@
   var KIT_BASIS = { hatch_w: 24, hatch_l: 36, kit_w: 27.5, kit_l: 39.5 };
   var FACTS = {};
   FACT_DECL.forEach(function (d) { FACTS[d.id] = d.base; });
-  var factInput = { rev: "", source: "embedded", holds: [], applied: false, staleReason: "" };
+  var factInput = { rev: "", source: "embedded", holds: [], applied: false, staleReason: "", fireGate: "hold" };
+  /* Ceiling fire-rating gate from the plan data (enclosure_rules.fire_rating_gate). Missing or unknown stays a
+     hold; the on-page buttons are a labelled local what-if and never outlive a new revision. */
+  function fireGateOf(data) {
+    var g = String((data && data.enclosure_rules && data.enclosure_rules.fire_rating_gate) || "").toUpperCase();
+    if (/UNRATED|NON_RATED|NONRATED/.test(g)) return "non_rated";
+    if (/FIRE_RATED|RATED_REQUIRED|LISTED/.test(g)) return "fire_rated";
+    return "hold";
+  }
 
   function factOf(data, path) {
     var cur = data;
@@ -91,6 +99,8 @@
     factInput.rev = String((meta && meta.baseRev) || data.base_rev || data.revision || "");
     factInput.source = (meta && meta.source) || "local";
     factInput.holds = holds;
+    factInput.fireGate = fireGateOf(data);
+    state.ceilingType = factInput.fireGate;
     factInput.applied = true;
     factInput.staleReason = "";
     HATCH_DOOR4.w = FACTS.hatch_w != null ? FACTS.hatch_w : 24;   /* unresolved: drawn dashed at the nominal size, labelled "measure on site" */
@@ -129,6 +139,16 @@
   function derivedSpan(id, st, txt, svg, value) {
     var tag = svg ? "tspan" : "span";
     return "<" + tag + ' data-u4-derived="' + id + '" data-u4-state="' + st + '"' + (value != null ? ' data-u4-value="' + esc(value) + '"' : "") + ">" + esc(txt) + "</" + tag + ">";
+  }
+  /* Printed wording for the data's fire-rating gate (with its derived slot for the producer check). */
+  function fireGateLead(lang) {
+    var g = factInput.fireGate;
+    var t = g === "non_rated"
+      ? { en: "measure joist bay B first (fire rating cleared: unrated 1906 landing ceiling).", es: "mide primero el claro B entre vigas (cortafuego descartado: plafón 1906 sin clasificación).", ru: "сначала замерьте просвет балок B (огнестойкость не требуется: потолок 1906 г. без класса)." }
+      : g === "fire_rated"
+        ? { en: "order a listed fire-rated door first (rated ceiling).", es: "pide primero una puerta cortafuego listada (plafón clasificado).", ru: "сначала закажите сертифицированный противопожарный люк." }
+        : { en: "confirm fire-rating &amp; joist bay first.", es: "verifica vigas y cortafuego primero.", ru: "подтвердите огнестойкость и шаг балок." };
+    return '<span data-u4-derived="fire_gate" data-u4-state="' + g + '">' + t[lang] + "</span>";
   }
   function walkSummary(m) {
     return m.walkKnown
@@ -726,9 +746,9 @@
     if (holdEl) {
       holdEl.className = "u4h-hold-strip";
       holdEl.innerHTML = factStripHtml() + L(
-        '<strong>Before Cutting Ceiling:</strong> Mark <code>' + FV("hatch") + '</code> clear opening outside <strong>Front Door 4</strong> and confirm fire-rating &amp; joist bay first. <a href="' + esc(hvacHref) + '">2. Furnace &amp; Ducts &rarr;</a>',
-        '<strong>Antes de Cortar Plafón:</strong> Traza <code>' + FV("hatch") + '</code> libres afuera de <strong>Puerta 4</strong> y verifica vigas y cortafuego primero. <a href="' + esc(hvacHref) + '">2. Calefactor y Ductos &rarr;</a>',
-        '<strong>До выреза потолка:</strong> Разметьте <code>' + FV("hatch") + '</code> снаружи у <strong>двери 4</strong> и подтвердите огнестойкость и шаг балок. <a href="' + esc(hvacHref) + '">2. Печь и воздуховоды &rarr;</a>'
+        '<strong>Before Cutting Ceiling:</strong> Mark <code>' + FV("hatch") + '</code> clear opening outside <strong>Front Door 4</strong> and ' + fireGateLead("en") + ' <a href="' + esc(hvacHref) + '">2. Furnace &amp; Ducts &rarr;</a>',
+        '<strong>Antes de Cortar Plafón:</strong> Traza <code>' + FV("hatch") + '</code> libres afuera de <strong>Puerta 4</strong> y ' + fireGateLead("es") + ' <a href="' + esc(hvacHref) + '">2. Calefactor y Ductos &rarr;</a>',
+        '<strong>До выреза потолка:</strong> Разметьте <code>' + FV("hatch") + '</code> снаружи у <strong>двери 4</strong> и ' + fireGateLead("ru") + ' <a href="' + esc(hvacHref) + '">2. Печь и воздуховоды &rarr;</a>'
       ) + "</div>";
     }
 
@@ -804,9 +824,9 @@
     } else if (state.step === "framing") {
       titleTxt = L('Door 4 Landing Framing & ' + FP("hatch") + ' Clear Opening', 'Marco en Descanso de Puerta 4 y Claro Libre de ' + FP("hatch") + '', 'Обвязка проёма у двери 4 и чистовой просвет ' + FP("hatch") + '');
       subTxt = L(
-        '' + FP("hatch") + ' is finished clear (not rough cut) — verify ceiling fire-rating and joist bay before cutting',
-        '' + FP("hatch") + ' es paso libre terminado (no corte rústico) — verificar cortafuego y vigas antes de cortar',
-        '' + FP("hatch") + ' — чистовой размер в свету (не черновой вырез); до резки проверить огнестойкость и шаг балок'
+        '' + FP("hatch") + ' is finished clear (not rough cut) — ' + (factInput.fireGate === "non_rated" ? "unrated ceiling; verify joist bay B before cutting" : "verify ceiling fire-rating and joist bay before cutting"),
+        '' + FP("hatch") + ' es paso libre terminado (no corte rústico) — ' + (factInput.fireGate === "non_rated" ? "plafón sin clasificación; verificar claro B antes de cortar" : "verificar cortafuego y vigas antes de cortar"),
+        '' + FP("hatch") + ' — чистовой размер в свету (не черновой вырез); ' + (factInput.fireGate === "non_rated" ? "потолок без класса; до резки проверить просвет балок B" : "до резки проверить огнестойкость и шаг балок")
       );
 
       var bdF = bayDecision();
@@ -927,12 +947,12 @@
         },
         {
           id: "fire_joist",
-          tEn: "2. Confirm ceiling fire-rating & joist bay width",
-          tEs: "2. Confirmar clasificación cortafuego y separación entre vigas",
-          tRu: "2. Подтвердить огнестойкость потолка и просвет между балками",
-          dEn: 'Confirm non-rated ceiling before cutting wood frame, or order a listed fire door.',
-          dEs: 'Confirmar plafón no cortafuego antes de cortar, o pedir puerta cortafuego listada.',
-          dRu: 'Подтвердить неогнестойкий потолок до выреза; иначе заказать противопожарный люк.'
+          tEn: factInput.fireGate === "non_rated" ? "2. Measure joist bay width B (fire rating cleared: unrated ceiling)" : "2. Confirm ceiling fire-rating & joist bay width",
+          tEs: factInput.fireGate === "non_rated" ? "2. Medir el claro B entre vigas (cortafuego descartado: plafón sin clasificación)" : "2. Confirmar clasificación cortafuego y separación entre vigas",
+          tRu: factInput.fireGate === "non_rated" ? "2. Замерить просвет балок B (огнестойкость не требуется)" : "2. Подтвердить огнестойкость потолка и просвет между балками",
+          dEn: factInput.fireGate === "non_rated" ? "The plan data records the 1906 landing ceiling as unrated, so a wood frame is allowed; measure bay B before cutting." : 'Confirm non-rated ceiling before cutting wood frame, or order a listed fire door.',
+          dEs: factInput.fireGate === "non_rated" ? "Los datos registran el plafón de 1906 sin clasificación: se permite marco de madera; medir el claro B antes de cortar." : 'Confirmar plafón no cortafuego antes de cortar, o pedir puerta cortafuego listada.',
+          dRu: factInput.fireGate === "non_rated" ? "По данным плана потолок 1906 г. без класса: деревянная рама допустима; до резки замерить просвет B." : 'Подтвердить неогнестойкий потолок до выреза; иначе заказать противопожарный люк.'
         },
         {
           id: "roof_dry",
@@ -1087,7 +1107,7 @@
       } else if (act === "reset") {
         state.furnacePos = { x: 174, y: 258 };
         state.preset = "sw_dining";
-        state.ceilingType = "hold";
+        state.ceilingType = factInput.fireGate;
         state.joistBay = "unknown";
       } else {
         return false;
