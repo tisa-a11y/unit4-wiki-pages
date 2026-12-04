@@ -12,6 +12,45 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
   - **Sheet 5:** with no tile chosen, paper says "tile not chosen" and "choose size or product in the live plan" (ES: "azulejo sin elegir" / "elige azulejo en el plano en vivo"), and the step heading says the tile is not chosen on paper. The "pick … below" / "search a product, then calculate" directions stay on the live page only (`no-print` in drawings, the new `u4-live-only` in headings; `u4-print-only` holds the paper wording). Nothing is chosen and no quantity is released.
   - **8 pt floor:** a raised drawing label is never rounded below the floor; this applies only where normal rounding would land under 8 pt.
 - **Checked** (repo data, offline): K-S4 EN+ES complete, 5 sheets, 19/19, smallest drawing text 8.0017 pt. No raw Markdown or bare Todoist IDs in the hold bars; no live-only directions on paper. The attic output is identical apart from the producer script embedded in it.
+## 2026-12-04 — P5 product contract: current requirements separated from history (`jg-gcl.61.3`)
+
+- **What:** `docs/PRODUCT-FEATURES-AND-CONTRACTS.md` §2 now gives one current contract per feature: supported input → outcome and failure behaviour, producer/consumer/source, task or evidence pointer, and known limits with an owner. The 2026-11-29 rows move whole (commands, owner and source cells, DoD, evidence) to History, after their still-intended outcomes were mapped into the current rows.
+  - **F-17:** the fire-rating gate follows the data's recorded ceiling status; only `CLEARED_UNRATED_1906_LANDING_CEILING` clears it, and the framing, joist bay B, route and inspection holds stay.
+  - **F-22:** acceptance is the requested completeness and readable text (8 pt where the plan declares it), not a page count or file size.
+  - **F-04, F-31, F-32:** timing figures are dated observations, not requirements. **F-06, F-08:** tool-name parity and dictation endpoint checks are configuration evidence, not a tool effect or a correct transcript.
+  - **Sources:** §0.1, §0.3 and F-36 point to master-library `tools/unit4-specialist-plugin/` and the project `START-HERE.md` instead of the R5/R6 package text. F-29, F-31 and §3 rules 7 and 9 use the accepted skill routing, `u4bd` and the per-plan source/render map (`PLAN_SPECS`, or a stand-alone static source) instead of the prototype router, room-JSON hydration, five layers and adjacent HTML for every PDF.
+  - **§2.11:** installed changes (T1a, optional photos, intake) point to their receipts; T1b, T3 and ordinary use stay open (405; root coordinates).
+  - Versions, PIDs and release state point to `u4bd`, release receipts, `work-control/project-manager-state/CURRENT.md` and `START-HERE.md`. F-25's current contract keeps its meaning.
+- **Why:** Product-Contract-Current-vs-History-Repair-Plan-R1 (PC1–PC3, `ccca52cc`), accepted in the P5 amendment ("Product contract table — current requirements and historical evidence").
+- **Checked:** every line of the previous document is kept verbatim (current text or History) except the deliberately rewritten ones (header, §0 intro, §0.1 row 1, §1 intro, F-25 cells, §2.11 implementation state, §3 intro); all tables keep consistent column counts. No service, browser or model run.
+  - **Also:** §3 rule 4 no longer states fixed room and plan counts; the rule 11 example no longer names the old `~/Code/unit4-beads` ledger path; F-04 names the voice result fields that are pending release.
+  - **Conformance R1 (248392dd):** rule 11 runs the selected checks once through the verifier (the standalone unittest run is removed) and §4 adds "Checks by impact"; the historical F-25 row is restored whole from `dae6706a`; F-36 names the maintained notebook producer `tools/unit4-notebook-corpus/build_corpus_v3.py` and states the Ring-1 boundary semantically, with the 6.3.10 validator PASS and its coverage.
+
+## 2026-12-04 — P5 product lookup: results are proposals; no-match keeps the current tile
+
+- **What:** the three kitchen lookup callers (`ks4-renderer.js`, `kitchen-floorplan-renderer.js`, `ks4-5step-guide.js`) read the backend's `unit4-product-lookup/2` result (405 contract R1 `0e91aea5`).
+  - **Never automatic:** a lookup never changes the selection by itself. A match shows as a proposal with "Use this tile". `ambiguous`, `no_match`, `unavailable`, an error, and any response without the declared `unit4-product-lookup/2` schema (read as an unconfirmed legacy result) all leave the current tile, box coverage, trim and waste unchanged.
+  - **Deliberate use:** "Use this tile" or a picked suggestion fills only the product's known fields. Unknown fields stay unknown instead of keeping the previous tile's values, trim and waste choices are left alone, and saving remains a separate step.
+  - **Offline suggestions:** need a positive match and are labelled "suggestions (not identified)". A photo is never matched offline.
+  - **Fields:** nullable fields and tri-state booleans; "false" strings no longer read as true. A stated non-tile `kind` never matches a tile request; `kind: "unspecified"` (kind not stated by the source) stays unknown, is shown as such and can still be chosen deliberately. Metal trim parts stay visible, flagged against the zero-metal rule, and are no longer removed or reworded.
+  - **Labels:** come from `source`, `method.used` and `identification` (verified catalog record or unverified model extraction), plus unknown/invalid fields, `unavailable_reason`, "link not opened" and project conflicts. Titles and hints in EN/ES no longer promise auto-fill.
+  - `docs/PRODUCT-FEATURES-AND-CONTRACTS.md` F-25: current contract and acceptance (identity, status, source and caller selection preservation); the historical evidence column stays dated history.
+  - **Source review R1 corrections (`1f46d2a3`):**
+    - **F1:** all three callers keep `kind: "unspecified"` products as unknown, selectable proposals. Only a declared `/2` schema is read as a contract outcome.
+    - **F2:** a selected product's own facts govern its dependent outputs.
+      - The renderer clears the previous size sketch on selection. An unknown-size product is not drawn ("Selected product size unknown: pattern not drawn"), and a size the user picks afterwards is labelled as their sketch, not the product's size.
+      - A selected product's bullnose count uses only its listed matching bullnose part or `bullnose_length_in`. When neither is listed, or bullnose is listed as not available, the count prints as unresolved.
+      - Without a selected product, the renderers' 8" piece and the guide's tile-long-side piece are labelled "assumed".
+      - The guide no longer clamps looked-up sizes to 1–24": a 24"×48" product is calculated as 24"×48". The pattern grid is not drawn below 1".
+      - The user's trim and waste choices are unchanged.
+    - **F3:** when the backend is unavailable, its reason, "link not opened", conflicts and guidance stay with the offline suggestions in the renderers. The guide keeps SKU, source URL, thickness, matching trim parts (with metal conflicts), source trim suggestions and invalid fields, and shows brand, SKU, parts and unknown fields. Its choice buttons add SKU and size, so same-name products are distinguishable.
+    - **R2 follow-up:** the guide keeps the chosen product as committed state (`tileSelected`), separate from lookup attempts. A later failed, ambiguous or unapplied lookup no longer changes the chosen product or its bullnose count (known or unresolved); only "Use this tile", a preset or a typed size changes it. Both renderers match a bullnose part on its type and name together, so a part typed "edge" but named "…bullnose…" counts.
+    - **Checked:** headless browser, lookup endpoint mocked, no real lookup.
+      - 33 of 33 focused checks pass, covering the R2 lifecycle and type/name matcher cases, unspecified kind, missing schema, size cleared and unknown-size label, sketch label, unresolved/assumed/12" bullnose, 24"×48" unclamped, SKU-distinguished candidates, and the reason and link fact kept with offline suggestions.
+      - The earlier R1 checks still pass.
+      - The K-S4 printed guide is byte-identical to the previous head except for its source stamp: EN+ES complete, 19/19.
+- **Why:** root decision (P5 amendment, product lookup fact integrity) and oversight plan R1 `ec3e3c9b`.
+- **Checked** (headless browser, lookup endpoint mocked; no real lookup or model call): all 3 callers keep the selection on no-match, unavailable, legacy, appliance and an unapplied match; offline suggestions only on a positive match; "Use this tile" sets the known fields and leaves box/bullnose unknown (no 10 sq ft / "available" carry-over); an unrelated photo leaves the guide's tile unchanged; the metal conflict is visible. K-S4 printed guide still complete EN+ES.
 
 ## 2026-12-04 — P4 S3 kitchen K-S4: printed guide bound to the plan data
 
