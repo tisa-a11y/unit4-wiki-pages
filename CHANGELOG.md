@@ -5,6 +5,17 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## [2026-12-04 — Printable plan PDFs: declared input, per-pair manifest, issue only when complete (P4 S2, `jg-gcl.61.4`)]
+- **What:** `tools/generate_static_plan_pdfs.py`
+  - renders offline from a declared input (repo `content/data/` at the recorded commit, or `--snapshot`), replacing the test mock that answered backend calls with success;
+  - writes `<base_name>.manifest.json` per EN/ES pair: input bytes actually read, rendered data revision, selected versus printed items, `complete`/`incomplete`;
+  - prints the data revision and "printed offline" on every sheet, in place of the old footer slogan;
+  - replaces `documents/` and `wiki-pdfs/` only when every requested pair is complete, and leaves the issued files untouched otherwise;
+  - retires `--sync-smb` (project copies go through the pipeline's validated publication step).
+- `plans/generate_official_pdfs.py` (an unstaged second producer of superseded 2026-11-20 names, with no code callers) is removed; git history keeps it.
+- **Why:** P4 S2 of the plan creation and test repair plan (companion `Plan-Publication-Route-Assessment-R2` `e19b30b4`; root amendment in `P5-WIKI-PRODUCT-AND-EXECUTION-AMENDMENT.md`).
+- **Not changed:** S1 pagination and item counts; the issued PDFs in this commit (none regenerated).
+
 ## [2026-12-04 — Verification photos are requested, not required (`jg-gcl.61.3`)]
 - **What:**
   - **Home "This week":** the hold card ("Open-Wall Verification Photos Required") becomes a request in EN/ES/RU, and states that required inspections and holds still apply.

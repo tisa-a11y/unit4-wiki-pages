@@ -87,7 +87,7 @@ Printable EN/ES plan PDFs come from `tools/generate_static_plan_pdfs.py`, which 
 python3 tools/generate_static_plan_pdfs.py --only <plan_id> --out-dir <tmp_dir>
 ```
 
-Running it without `--out-dir` writes `documents/` and `wiki-pdfs/`. `plans/generate_official_pdfs.py` is an older compatibility route without staging guarantees; consolidating publication into one reviewed route is P4 S2 (`jg-gcl.61.4`).
+Each pair gets a `<base_name>.manifest.json` recording its input, data revision, languages and completeness. `--snapshot <file>` renders from an explicit frozen input instead of the repo `content/data/` files. Without `--out-dir`, `documents/` and `wiki-pdfs/` are replaced only when every requested pair is complete; publish them by PR. Unit 4 project copies are published by the backend pipeline from a complete staged pair, not by this tool. See `docs/BACKEND-ARCHITECTURE.md` §7, Layer 3.
 
 ---
 

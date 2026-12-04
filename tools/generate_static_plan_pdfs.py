@@ -10,14 +10,18 @@ for the 6 interactive plans that lacked up-to-date dedicated static PDFs in `doc
   5. hvac-layout        -> documents/hvac/2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_{EN,ES}.pdf
   6. murphy-door        -> documents/laundry/2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_{EN,ES}.pdf
 
-Captures each tab's live true-proportion programmatic <svg> directly from the plan renderer in headless Chromium
-(unwrapped inside .svg-box for 100% full-card vector scaling), pairs it with clean static step/table
-specifications + scannable QR stamp, and prints via Google Chrome headless.
+Captures each tab's true-proportion <svg> from the plan renderer in headless Chromium, pairs it with the
+complete step/table content (S1: paginated, never truncated) and a QR link to the live plan, and prints it.
+
+P4 S2: rendering is offline from a declared input (repo content/data at the recorded commit, or --snapshot);
+each pair gets <base_name>.manifest.json; issued copies change only when every requested pair is complete.
+See docs/BACKEND-ARCHITECTURE.md §7 Layer 3 for the caller contract.
 """
 from __future__ import annotations
 
 import asyncio
 import html
+import json
 import os
 import re
 from pathlib import Path
@@ -605,7 +609,7 @@ def esc(s: Any) -> str:
     return html.escape(no_scale_claim(s), quote=True)
 
 
-def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any]]) -> str:
+def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any]], source_note: str = "") -> str:
     is_es = lang == "es"
     doc_title = spec["title_es"] if is_es else spec["title_en"]
     kicker = spec["kicker_es"] if is_es else spec["kicker_en"]
@@ -683,7 +687,7 @@ def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any
             )
 
         ftr_left = (
-            f"1231 11th Ave Unit 4 · {doc_title} · {'Cero precios · Cero nombres/fechas fijas' if is_es else 'Zero prices · Zero hardcoded crew/dates'}"
+            source_note or f"1231 11th Ave Unit 4 · {doc_title}"
         )
         ftr_right = f"{'Hoja' if is_es else 'Sheet'} {idx} / {total} · {live_url}"
 
@@ -751,112 +755,293 @@ def copy_or_inplace(src: Path, dst: Path) -> None:
         dst.write_bytes(data)
 
 
-def _arg_value(flag: str) -> str:
-    if flag in sys.argv:
-        i = sys.argv.index(flag)
-        if i + 1 < len(sys.argv):
-            return sys.argv[i + 1]
-    return ""
+# ── Declared input, offline rendering and the per-pair manifest (P4 S2) ──────────────────
+# The plans read their factual seed from content/data/*.json and only use the live backend
+# when its health check says tailnet_verified. Print rendering is offline by design: every
+# /api/unit4/ call gets an honest "offline" 503 (never a mock success), so the page renders
+# exactly the declared input. That input is either the repo files at the recorded commit or an
+# explicit --snapshot file; the manifest records which bytes each page actually fetched.
+
+MANIFEST_SCHEMA = "unit4-plan-pdf-pair/1"
+SNAPSHOT_SCHEMA = "unit4-plan-input-snapshot/1"
 
 
-async def capture_all() -> None:
-    # --only <plan_id>[,<plan_id>] limits the run; --out-dir <dir> writes a preview set there
-    # and skips the wiki-pdfs/ and SMB mirrors (no published file is touched).
-    only = {x for x in _arg_value("--only").split(",") if x}
-    preview_dir = Path(_arg_value("--out-dir")).resolve() if _arg_value("--out-dir") else None
+def sha256_bytes(b: bytes) -> str:
+    import hashlib
+    return hashlib.sha256(b).hexdigest()
+
+
+def _git(*args: str) -> str:
+    try:
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, check=True).stdout.strip()
+    except Exception:
+        return ""
+
+
+def repo_identity() -> Dict[str, Any]:
+    dirty = _git("status", "--porcelain", "--", "plans", "content/data", "src", "tools/generate_static_plan_pdfs.py")
+    return {"git_commit": _git("rev-parse", "HEAD"), "uncommitted_render_sources": bool(dirty)}
+
+
+def load_snapshot(path: str) -> Dict[str, Any]:
+    """An explicit, frozen plan input. Shape:
+    {"schema": "unit4-plan-input-snapshot/1", "snapshot_id": str, "as_of": ISO time, "source": str,
+     "files": {"<content/data file name>.json": <JSON object>, ...}}
+    Each file replaces the repo's content/data file of the same name for this render only."""
+    raw = Path(path).read_bytes()
+    snap = json.loads(raw)
+    problems = []
+    if snap.get("schema") != SNAPSHOT_SCHEMA:
+        problems.append(f"schema must be {SNAPSHOT_SCHEMA!r}")
+    for k in ("snapshot_id", "as_of", "source"):
+        if not str(snap.get(k) or "").strip():
+            problems.append(f"missing {k}")
+    files = snap.get("files")
+    if not isinstance(files, dict) or not files:
+        problems.append("files must be a non-empty object")
+    else:
+        for name, body in files.items():
+            if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*\.json", name) or not isinstance(body, dict):
+                problems.append(f"bad file entry {name!r}")
+    if problems:
+        raise SystemExit(f"--snapshot {path}: " + "; ".join(problems))
+    snap["_sha256"] = sha256_bytes(raw)
+    snap["_bytes"] = {n: (json.dumps(b, ensure_ascii=False, indent=2) + "\n").encode("utf-8") for n, b in files.items()}
+    return snap
+
+
+async def setup_declared_input_routes(page: Any, base_url: str, snapshot: Dict[str, Any] | None, served: List[Dict[str, Any]]) -> None:
+    data_prefix = f"{base_url}/content/data/"
+
+    async def handle_route(route: Any) -> None:
+        url = route.request.url
+        if "/api/unit4/" in url:
+            await route.fulfill(status=503, content_type="application/json",
+                                body=json.dumps({"ok": False, "offline": True, "reason": "static print render uses its declared input; no live backend"}))
+            return
+        if url.startswith(data_prefix):
+            name = url[len(data_prefix):].split("?", 1)[0]
+            if snapshot and name in snapshot["_bytes"]:
+                body = snapshot["_bytes"][name]
+                served.append({"file": f"content/data/{name}", "source": "snapshot", "sha256": sha256_bytes(body)})
+                await route.fulfill(status=200, content_type="application/json", body=body)
+                return
+            disk = ROOT / "content" / "data" / name
+            if disk.is_file():
+                served.append({"file": f"content/data/{name}", "source": "repo", "sha256": sha256_bytes(disk.read_bytes())})
+            await route.continue_()
+            return
+        if url.startswith(base_url) or url.startswith("data:") or url.startswith("blob:") or "cdnjs.cloudflare.com" in url:
+            await route.continue_()
+            return
+        await route.abort()
+
+    await page.route("**/*", handle_route)
+
+
+def renderer_identity(spec: Dict[str, Any]) -> Dict[str, str]:
+    d = ROOT / spec["url_path"].strip("/")
+    return {str(f.relative_to(ROOT)): sha256_bytes(f.read_bytes())[:16] for f in sorted(d.glob("*")) if f.is_file() and f.suffix in (".html", ".js", ".css")}
+
+
+def source_note(lang: str, rendered_rev: Any, input_decl: Dict[str, Any]) -> str:
+    """Printed on every sheet: which data revision this is and that it is an offline print, not a live view."""
+    es = lang == "es"
+    rev = f"{'Datos' if es else 'Data'} {rendered_rev}" if rendered_rev else ""
+    if input_decl["kind"] == "snapshot":
+        src = f"{'instantánea' if es else 'snapshot'} {input_decl['snapshot_id']} ({'al' if es else 'as of'} {input_decl['as_of'][:10]})"
+    else:
+        src = f"{'fuente del wiki' if es else 'wiki source'} {input_decl['git_commit'][:7]}"
+    offline = "impreso sin conexión; ver el plano en vivo para cambios" if es else "printed offline; check the live plan for later changes"
+    return " · ".join(x for x in (rev, src, offline) if x)
+
+
+async def render_plan_pair(browser: Any, page: Any, base_url: str, spec: Dict[str, Any], stage: Path,
+                           input_decl: Dict[str, Any], served: List[Dict[str, Any]]) -> Dict[str, Any]:
+    entry: Dict[str, Any] = {"plan_id": spec["plan_id"], "base_name": spec["base_name"], "doc_subdir": spec["doc_subdir"],
+                             "issue_label": spec["rev_label"], "renderer_files": renderer_identity(spec), "languages": {}, "problems": []}
+    for lang in ("en", "es"):
+        lang_up = lang.upper()
+        rec: Dict[str, Any] = {}
+        entry["languages"][lang] = rec
+        try:
+            served.clear()
+            url = f"{base_url}{spec['url_path']}?u4_shell=1&embed=1&standalone=1&lang={lang}&theme=light"
+            await page.goto(url)
+            await page.wait_for_load_state("networkidle")
+            await page.wait_for_timeout(240)
+            rec["inputs_consumed"] = sorted({(x["file"], x["source"], x["sha256"]) for x in served})
+            rec["inputs_consumed"] = [dict(zip(("file", "source", "sha256"), t)) for t in rec["inputs_consumed"]]
+            rec["rendered_revision"] = await page.evaluate("() => { const b = document.getElementById('rev-badge'); return b ? b.innerText.trim() : null; }")
+            captured_pages = await capture_plan_pages(page)
+            out_dir = stage / spec["doc_subdir"]
+            out_dir.mkdir(parents=True, exist_ok=True)
+            html_file = out_dir / f"{spec['base_name']}_{lang_up}.html"
+            pdf_file = out_dir / f"{spec['base_name']}_{lang_up}.pdf"
+            html_file.write_text(build_static_html(spec, lang, captured_pages, source_note(lang, rec["rendered_revision"], input_decl)), encoding="utf-8")
+            expected = expected_item_count(captured_pages)
+            report = await render_pdf_with_browser(browser, html_file, pdf_file, expected)
+            rec.update({
+                "html": str(html_file.relative_to(stage)), "html_sha256": sha256_bytes(html_file.read_bytes()),
+                "pdf": str(pdf_file.relative_to(stage)), "pdf_sha256": sha256_bytes(pdf_file.read_bytes()), "pdf_bytes": pdf_file.stat().st_size,
+                "steps": len(captured_pages), "sheets": report["sheets"], "continuation_sheets": report["continuations"],
+                "selected_items": expected, "printed_items": report["itemsAfter"],
+            })
+            print(f"[OK] {spec['plan_id']} {lang_up}: {len(captured_pages)} steps -> {report['sheets']} sheets, "
+                  f"{report['itemsAfter']}/{expected} items, {pdf_file.stat().st_size:,} bytes")
+        except Exception as exc:  # one failed language never yields a half-issued pair
+            entry["problems"].append(f"{lang_up}: {exc}")
+            print(f"[FAIL] {spec['plan_id']} {lang_up}: {exc}")
+    en_in = entry["languages"]["en"].get("inputs_consumed")
+    es_in = entry["languages"]["es"].get("inputs_consumed")
+    if en_in is not None and es_in is not None and en_in != es_in:
+        entry["problems"].append("EN and ES pages consumed different input bytes")
+    entry["status"] = "complete" if not entry["problems"] else "incomplete"
+    return entry
+
+
+async def capture_plan_pages(page: Any) -> List[Dict[str, Any]]:
+    """Walk every primary tab (and every wall sub-tab) of the loaded plan and extract its printable content."""
+    tab_count = await page.evaluate(
+        """() => {
+            const tl = document.querySelector('#u4hBody [role="tablist"], #u4gBody [role="tablist"], [role="tablist"]');
+            if (!tl) return 0;
+            return tl.querySelectorAll('button, [role="tab"]').length;
+        }"""
+    )
+    captured_pages: List[Dict[str, Any]] = []
+    for ti in range(max(1, int(tab_count))):
+        tab_lbl = await page.evaluate(
+            """(idx) => {
+                const tl = document.querySelector('#u4hBody [role="tablist"], #u4gBody [role="tablist"], [role="tablist"]');
+                if (!tl) return 'Sheet ' + (idx + 1);
+                const btns = [...tl.querySelectorAll('button, [role="tab"]')];
+                if (!btns[idx]) return 'Sheet ' + (idx + 1);
+                btns[idx].click();
+                return btns[idx].innerText.replace(/\\s+/g, ' ').trim();
+            }""",
+            ti,
+        )
+        await page.wait_for_timeout(160)
+        # Select the full ("All") schedule on multi-wall cabinet lists, then one page per wall.
+        wall_btns_count = await page.evaluate(
+            """() => {
+                const allBtn = document.querySelector('[data-list-wall="All"]');
+                if (allBtn) allBtn.click();
+                return document.querySelectorAll('[data-wall]').length;
+            }"""
+        )
+        if wall_btns_count >= 2:
+            for wi in range(wall_btns_count):
+                w_lbl = await page.evaluate(
+                    """(wIdx) => {
+                        const wBtns = [...document.querySelectorAll('[data-wall]')];
+                        if (!wBtns[wIdx]) return '';
+                        wBtns[wIdx].click();
+                        return wBtns[wIdx].innerText.replace(/\\s+/g, ' ').trim();
+                    }""",
+                    wi,
+                )
+                await page.wait_for_timeout(120)
+                snap = await page.evaluate(EXTRACT_TAB_JS)
+                snap["tab_label"] = f"{tab_lbl} ({w_lbl})" if w_lbl else tab_lbl
+                snap["stepTitle"] = w_lbl or snap["stepTitle"]
+                captured_pages.append(snap)
+        else:
+            await page.wait_for_timeout(80)
+            snap = await page.evaluate(EXTRACT_TAB_JS)
+            snap["tab_label"] = tab_lbl
+            captured_pages.append(snap)
+    return captured_pages
+
+
+def parse_args(argv: List[str]) -> Any:
+    import argparse
+    ap = argparse.ArgumentParser(description="Render complete EN/ES static plan PDFs from a declared input.")
+    ap.add_argument("--only", default="", help="comma-separated plan_ids (default: all)")
+    ap.add_argument("--out-dir", default="", help="preview/staging: write the pair(s) and manifests here; no issued file is touched")
+    ap.add_argument("--snapshot", default="", help=f"explicit frozen input ({SNAPSHOT_SCHEMA}); default: repo content/data at HEAD")
+    ap.add_argument("--sync-smb", action="store_true", help=argparse.SUPPRESS)
+    a = ap.parse_args(argv)
+    if a.sync_smb:
+        raise SystemExit("--sync-smb is retired: this tool no longer writes Unit 4 project folders. Stage with --out-dir and "
+                         "publish project copies through unit4_pipeline.py's validated publication step (docs/BACKEND-ARCHITECTURE.md, P4 S2).")
+    return a
+
+
+async def capture_all(argv: List[str] | None = None) -> int:
+    """Stage every requested pair, write one manifest per pair, then (issue mode only) replace the
+    documents/ and wiki-pdfs/ copies — and only when every requested pair is complete."""
+    import tempfile
+    args = parse_args(sys.argv[1:] if argv is None else argv)
+    only = {x for x in args.only.split(",") if x}
+    unknown = only - {s["plan_id"] for s in PLAN_SPECS}
+    if unknown:
+        raise SystemExit(f"--only: unknown plan_id(s) {sorted(unknown)}; known: {[s['plan_id'] for s in PLAN_SPECS]}")
+    snapshot = load_snapshot(args.snapshot) if args.snapshot else None
+    preview_dir = Path(args.out_dir).resolve() if args.out_dir else None
+    stage = preview_dir or Path(tempfile.mkdtemp(prefix="u4-plan-pdf-stage-"))
+    ident = repo_identity()
+    input_decl: Dict[str, Any] = (
+        {"kind": "snapshot", "snapshot_id": snapshot["snapshot_id"], "snapshot_sha256": snapshot["_sha256"],
+         "as_of": snapshot["as_of"], "source": snapshot["source"], "files": sorted(snapshot["files"])}
+        if snapshot else {"kind": "repo", "git_commit": ident["git_commit"], "uncommitted_render_sources": ident["uncommitted_render_sources"]}
+    )
+    served: List[Dict[str, Any]] = []
+    entries: List[Dict[str, Any]] = []
     server, base_url = gate.start_server(ROOT)
     try:
         async with async_playwright() as pw:
             executable = gate.find_chromium_executable()
             browser = await pw.chromium.launch(**({"executable_path": executable} if executable else {}))
             page = await browser.new_page(viewport={"width": 1440, "height": 960})
-            await gate.setup_network_stubs(page, base_url)
-
+            await setup_declared_input_routes(page, base_url, snapshot, served)
             for spec in PLAN_SPECS:
                 if only and spec["plan_id"] not in only:
                     continue
-                for lang in ("en", "es"):
-                    url = f"{base_url}{spec['url_path']}?u4_shell=1&embed=1&standalone=1&lang={lang}&theme=light"
-                    await page.goto(url)
-                    await page.wait_for_load_state("networkidle")
-                    await page.wait_for_timeout(240)
-
-                    # Locate primary tablist buttons
-                    tab_count = await page.evaluate(
-                        """() => {
-                            const tl = document.querySelector('#u4hBody [role="tablist"], #u4gBody [role="tablist"], [role="tablist"]');
-                            if (!tl) return 0;
-                            return tl.querySelectorAll('button, [role="tab"]').length;
-                        }"""
-                    )
-                    captured_pages: List[Dict[str, Any]] = []
-                    count = max(1, int(tab_count))
-                    for ti in range(count):
-                        tab_lbl = await page.evaluate(
-                            """(idx) => {
-                                const tl = document.querySelector('#u4hBody [role="tablist"], #u4gBody [role="tablist"], [role="tablist"]');
-                                if (!tl) return 'Sheet ' + (idx + 1);
-                                const btns = [...tl.querySelectorAll('button, [role="tab"]')];
-                                if (!btns[idx]) return 'Sheet ' + (idx + 1);
-                                btns[idx].click();
-                                return btns[idx].innerText.replace(/\\s+/g, ' ').trim();
-                            }""",
-                            ti,
-                        )
-                        await page.wait_for_timeout(160)
-                        # Ensure full schedule ("All") is selected on multi-wall cabinet lists, and expand per-wall subtabs (1-Wall-Per-Page)
-                        wall_btns_count = await page.evaluate(
-                            """() => {
-                                const allBtn = document.querySelector('[data-list-wall="All"]');
-                                if (allBtn) allBtn.click();
-                                return document.querySelectorAll('[data-wall]').length;
-                            }"""
-                        )
-                        if wall_btns_count >= 2:
-                            for wi in range(wall_btns_count):
-                                w_lbl = await page.evaluate(
-                                    """(wIdx) => {
-                                        const wBtns = [...document.querySelectorAll('[data-wall]')];
-                                        if (!wBtns[wIdx]) return '';
-                                        wBtns[wIdx].click();
-                                        return wBtns[wIdx].innerText.replace(/\\s+/g, ' ').trim();
-                                    }""",
-                                    wi,
-                                )
-                                await page.wait_for_timeout(120)
-                                snap = await page.evaluate(EXTRACT_TAB_JS)
-                                snap["tab_label"] = f"{tab_lbl} ({w_lbl})" if w_lbl else tab_lbl
-                                snap["stepTitle"] = w_lbl or snap["stepTitle"]
-                                captured_pages.append(snap)
-                        else:
-                            await page.wait_for_timeout(80)
-                            snap = await page.evaluate(EXTRACT_TAB_JS)
-                            snap["tab_label"] = tab_lbl
-                            captured_pages.append(snap)
-
-                    lang_up = lang.upper()
-                    out_dir = (preview_dir / spec["doc_subdir"]) if preview_dir else (ROOT / "documents" / spec["doc_subdir"])
-                    out_dir.mkdir(parents=True, exist_ok=True)
-                    html_file = out_dir / f"{spec['base_name']}_{lang_up}.html"
-                    pdf_file = out_dir / f"{spec['base_name']}_{lang_up}.pdf"
-
-                    html_str = build_static_html(spec, lang, captured_pages)
-                    html_file.write_text(html_str, encoding="utf-8")
-                    report = await render_pdf_with_browser(browser, html_file, pdf_file, expected_item_count(captured_pages))
-
-                    # Mirror to wiki-pdfs/ (and SMB <room>/ only when --sync-smb is explicitly passed)
-                    if not preview_dir:
-                        copy_or_inplace(pdf_file, ROOT / "wiki-pdfs" / pdf_file.name)
-                    if not preview_dir and "--sync-smb" in sys.argv and SMB_ROOT.is_dir():
-                        copy_or_inplace(pdf_file, SMB_ROOT / spec["smb_subdir"] / pdf_file.name)
-
-                    print(f"[OK] {pdf_file} ({len(captured_pages)} steps -> {report['sheets']} sheets, {report['continuations']} continuation, {report['itemsAfter']} items, {pdf_file.stat().st_size:,} bytes)")
-
+                entries.append(await render_plan_pair(browser, page, base_url, spec, stage, input_decl, served))
             await browser.close()
     finally:
         server.shutdown()
         server.server_close()
 
+    if snapshot:
+        used = {i["file"].split("/")[-1] for e in entries for l in e["languages"].values() for i in l.get("inputs_consumed", []) if i["source"] == "snapshot"}
+        for e in entries:
+            if not any(i["source"] == "snapshot" for l in e["languages"].values() for i in l.get("inputs_consumed", [])):
+                e["problems"].append("declared snapshot was not consumed by this plan (it reads no snapshot file)")
+                e["status"] = "incomplete"
+        for n in sorted(set(snapshot["files"]) - used):
+            print(f"[WARN] snapshot file {n} was not read by any rendered plan")
+
+    all_complete = bool(entries) and all(e["status"] == "complete" for e in entries)
+    issue_state = "preview" if preview_dir else ("issued" if all_complete else "not_issued")
+    generated_at = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(timespec="seconds")
+    for e in entries:
+        manifest = {"schema": MANIFEST_SCHEMA, "generated_at": generated_at, "generator": {"path": "tools/generate_static_plan_pdfs.py", **ident},
+                    "input": input_decl, "offline_render": True, "live_freshness": "not claimed; rendered from the declared input only",
+                    "issue_state": issue_state, **e}
+        mpath = stage / e["doc_subdir"] / f"{e['base_name']}.manifest.json"
+        mpath.parent.mkdir(parents=True, exist_ok=True)
+        mpath.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        e["_manifest"] = mpath
+
+    if preview_dir:
+        print(f"[PREVIEW] {len(entries)} pair(s) staged in {stage}; {'all complete' if all_complete else 'INCOMPLETE — see manifests'}")
+        return 0 if all_complete else 3
+    if not all_complete:
+        print(f"[NOT ISSUED] incomplete pair(s); issued documents/ and wiki-pdfs/ files left unchanged. Staged output: {stage}")
+        return 3
+    for e in entries:
+        for l in e["languages"].values():
+            for key in ("html", "pdf"):
+                copy_or_inplace(stage / l[key], ROOT / "documents" / l[key])
+            copy_or_inplace(stage / l["pdf"], ROOT / "wiki-pdfs" / Path(l["pdf"]).name)
+        copy_or_inplace(e["_manifest"], ROOT / "documents" / e["doc_subdir"] / e["_manifest"].name)
+    shutil.rmtree(stage, ignore_errors=True)
+    print(f"[ISSUED] {len(entries)} complete pair(s) to documents/ and wiki-pdfs/ (publish by PR).")
+    return 0
+
 
 if __name__ == "__main__":
-    asyncio.run(capture_all())
+    sys.exit(asyncio.run(capture_all()))
