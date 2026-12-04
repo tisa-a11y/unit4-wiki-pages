@@ -20,6 +20,20 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
   - browser: accepted, rejected and failed refresh each report correctly.
 - **Known boundary:** the hidden blueprint renderer (ks4-renderer.js, S2) still loads the local data file on its own. It is not printed, and only the printed guide's acceptance counts.
 
+## 2026-12-04 — P4 S3 attic: fire-rating gate from the plan data
+
+- **What:** the attic guide reads the ceiling fire-rating gate from `enclosure_rules.fire_rating_gate` in the plan data. With the recorded `CLEARED_UNRATED_1906_LANDING_CEILING`, the hold strip, framing subtitle and pre-cut check 2 say "unrated ceiling; measure joist bay B before cutting", not "confirm fire-rating". A missing or unknown gate stays a hold, and the on-page buttons are a local what-if. The producer recomputes the gate (`fire_gate`) and checks the printed state.
+- **Why:** Tisa's ruling RUL-20261202-03 (attic SPEC: Gate 1 cleared); 405 observed the stale line in the first published pair.
+- **Print composition (delivered PDF review R1, 79f39a12):**
+  - AH-04 checks print the title in bold over its explanation. The guide marks `u4h-check-title` and `u4h-check-desc`, and the producer keeps that boundary.
+  - The attic opts in to a wider drawing column (`diagram_ratio` 2.3).
+  - **Minimum printed text (review R2, root's ≥8pt decision):** a plan may declare `min_text_pt`; the attic declares 8.0. The producer raises the sheet's HTML text to that size. A print-time script measures each drawing's fitted scale and raises any SVG label that would print smaller, recording the result in the manifest (`min_text`). The attic map, framing and lid labels are laid out for that size: two-line map title, rotated Laundry label, one closet label above its box, wider equipment labels, a larger compass, a two-line walkway ribbon, and AH-02/AH-03 captions moved clear of the drawings. Geometry and content are unchanged.
+  - The cable-guard label moves to two lines in the hallway, clear of the room and landing labels.
+  - Other plans keep their layout; the dining HTML is byte-identical.
+- **Fire gate status (review R2):** the guide and the producer use one explicit table of supported statuses. Only `CLEARED_UNRATED_1906_LANDING_CEILING` clears the gate; any other value, including `UNRATED_PENDING_CONFIRMATION`, stays a hold.
+- **Fire wording:** the fire-door alternatives (lid hardware, lumber list, framing notes) also follow the data's fire-rating gate.
+- **Checked:** EN and ES complete, 4 sheets, 19/19 items; smallest printed text 8.0pt (HTML and SVG) on both. Repo data complete, printing `non_rated` with 0 "confirm fire-rating" phrases. The gate-missing case is complete and prints `hold`. The merged guide (88e2be0) is incomplete under the new check.
+
 ## [2026-12-04 — Attic printed guide bound to the plan data; producer checks the printed slots (P4 S3, `jg-gcl.61.4`)]
 - **What:**
   - `plans/attic-hatch/attic-human-guide.js`: a declared fact adapter (hatch clear width and length, walkway minimum width, platform, attic height, joist bay B, active holds, data revision). The guide's text, checks, KPI cards and true-scale map (hatch box, walkway band, platform) now state these from the accepted input, in EN/ES/RU. The walkway width stays its own field when it shares a number with the hatch width. A `null` input prints "measure on site" and draws the hatch dashed. A refresh applies one revision to all facts together, or keeps the previous values and says "Not refreshed".
