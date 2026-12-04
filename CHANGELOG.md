@@ -27,6 +27,12 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
   - The P5 draft `d3a81b63` (builder → DIY → onsite; 1:1, page-count, title-block, word-limit and publication-evidence contradictions) is folded into the style guide and backend docs.
 - **Subpanel wording (Tisa: one subpanel, so call it Subpanel):** 662 display-text replacements in 74 repo files (content pages and data, plan renderers, the template, docs, the PDF generator titles, and test/checker messages). "Dining Subpanel" / "Subtablero (del) Comedor" become "Subpanel" / "Subtablero". `build.py` maps retired `D04` to "Subpanel". Plan ID `dining-subpanel`, element IDs, file names and circuit/equipment identifiers are unchanged. History sections and `CHANGELOG.md` are kept as written. Published PDFs are not regenerated here; they are re-rendered at publication. The governing project records with the old wording go through their owners' routes.
 - **Todoist (Tisa, 2026-12-04):** spec §2.11 states the human-trigger policy and the current implementation gap (`stage_new_task` has no trusted human binding yet; containment is 405's).
+- **Root conformance R1 corrections (P5-CONTENT-CONFORMANCE-R1):**
+  - **F1:** the reviewed P4 S1 producer is merged in, so the documented `--only`/`--out-dir` preview exists. The README PDF route points to it, with the older generator named as a compatibility route.
+  - **F2:** the legacy plan-lookup aliases (`dining subpanel`, `subtablero comedor`) are kept beside the new ones; display text stays Subpanel/Subtablero.
+  - **F3:** the blanket verification gates and the "exact 2-page" and "strictly 1:1" wording in `AGENTS.md`/`CLAUDE.md`, the style guide, `README.md` and spec rules 9–11 are replaced in place by impact-based checks, legibility pagination and true proportion. Enforced hooks are unchanged.
+  - **F4:** the §2 evidence column is labelled historical; F-06/F-32/F-34/F-36 carry dated **Now** notes; the lifecycle row no longer says "Finalizing Tonight".
+  - **F5:** the backend runbook and the README name the repo as source and the project file as a derived copy; the spec names Beads, not this document, for task state.
 - **Why:** P5 content plan r2 13cd6469 accepted with constraints P5-6D-1..4 (P5-WIKI-CONTENT-PLAN-ACCEPTANCE 10a97fdd).
 - **Evidence:** `build.py --check`. Help block rendered at 390 px and 1440 px in EN and ES, with no horizontal overflow; dialog link labels checked.
 ## [2026-12-04 — P4 S1: printable plans paginate instead of truncating (`jg-gcl.61.4`)]

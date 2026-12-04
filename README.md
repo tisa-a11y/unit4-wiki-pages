@@ -29,14 +29,14 @@ Open-access bilingual (**English** / **Español**) site published on GitHub Page
 
 ### Locked Two-Layer Rule (Specialists Engineering vs. Human-First Wiki UI)
 
-1. Keep and incorporate **ALL** Specialist engineering work (`scaleX === scaleY` SVG geometry, `*-plan-data.json`, `window.U4PLAN`, `:8444`/`:8791` contracts, and 2-page EN/ES print PDFs inside `#blueprint-sheet-shell` for `?print=1` / `@media print`).
+1. Keep and incorporate **ALL** Specialist engineering work (`scaleX === scaleY` SVG geometry, `*-plan-data.json`, `window.U4PLAN`, `:8444`/`:8791` contracts, and complete EN/ES print PDFs, paginated for legibility, inside `#blueprint-sheet-shell` for `?print=1` / `@media print`).
 2. **NEVER** ship raw CAD/engineering workbenches as the default screen on GitHub Pages. Every interactive plan opens on a clean Human-First UI (`plans/vendor/u4-human-guide-shell.css`, `u4-plan-nav.js`, `u4-live-ai-widget.{js,css}`) with zero exposed Tailnet/EOD/baseline plumbing, collapsed `🔧 Equipment & Supplies ▾`, bare subfloor toggle, prominent `English (EN)` / `Español (MX)` switch, `Light / Dark` theme, and `Print / PDF`.
 
 ---
 
 ## Architecture & Build Pipeline
 
-- **`docs/`** — Canonical `FRONTEND-STYLE-GUIDE.md` & `BACKEND-ARCHITECTURE.md` (1:1 synced from Drive `work-control/`).
+- **`docs/`** — the source for `PRODUCT-FEATURES-AND-CONTRACTS.md`, `FRONTEND-STYLE-GUIDE.md` and `BACKEND-ARCHITECTURE.md`. After each merge they are safe-written byte-identical to `work-control/UNIT4-*.md` in the project, which readers then consume.
 - **`content/`** — Modular page content and shared data:
   - `content/site.json` — Page order (`pages`) and per-page configuration.
   - `content/pages/<page>/` — Per-room/topic Markdown (`en.md`, `es.md`), metadata (`page.json`), milestones (`checklist.json`), key-facts cards (`key-facts.json`), visuals (`visuals.json`), links (`documents.json`), and bilingual `.en.html` / `.es.html` blocks.
@@ -81,11 +81,13 @@ All **6 interactive modules** share the Human-First shell, Live AI Guidance widg
    - Path: [`plans/murphy-door/`](./plans/murphy-door/index.html) · Seed JSON: `plans/murphy-door-plan-data.json` & `content/data/murphy-door-plan-data.json`.
    - Official R1 Letter PDFs (`2` pages each): `wiki-pdfs/2026-11-20_U4_laundry_murphy-door-interactive_R1_EN.pdf` & `_ES.pdf`.
 
-Regenerate all 12 official 2-page EN/ES PDFs directly from the interactive plans via headless Chrome:
+Printable EN/ES plan PDFs come from `tools/generate_static_plan_pdfs.py`, which paginates complete content. Preview first; this writes only to the given folder and touches no published file:
 
 ```sh
-python3 plans/generate_official_pdfs.py --all
+python3 tools/generate_static_plan_pdfs.py --only <plan_id> --out-dir <tmp_dir>
 ```
+
+Running it without `--out-dir` writes `documents/` and `wiki-pdfs/`. `plans/generate_official_pdfs.py` is an older compatibility route without staging guarantees; consolidating publication into one reviewed route is P4 S2 (`jg-gcl.61.4`).
 
 ---
 
