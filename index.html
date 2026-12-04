@@ -5060,7 +5060,7 @@ function mountUniversalPinUi(){
         if (window.U4GeminiLiveAssistant && typeof window.U4GeminiLiveAssistant.askSpot === "function") {
           window.U4GeminiLiveAssistant.askSpot(promptTxt, ev);
         }
-        u4PinState.statusMsg = LANG === "ru" ? "Отправлено ИИ-помощнику." : (LANG === "es" ? "Abierto en Asistente de IA." : "Sent to AI Helper.");
+        u4PinState.statusMsg = LANG === "ru" ? "Открыто в ИИ-помощнике." : (LANG === "es" ? "Abierto en Asistente de IA." : "Opened in AI Helper.");
         u4PinState.statusKind = "ok";
         renderActivePinSteer();
       } else if (ev.target.closest("[data-u4-ps-send]") && m) {
@@ -9748,6 +9748,8 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     activeSources: [],
     lastContextSignature: null,
     pendingPrompt: "",
+    pendingAskPrompt: "",
+    askDraft: "",
     pendingPhoto: null,
     stagedPhoto: null,
     lastSentPhoto: null,
@@ -10300,6 +10302,39 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     row.appendChild(pill);
     log.appendChild(row);
     scrollChatToBottom();
+  }
+
+  // W2 (P5, 2026-12-04): a question forwarded without a trusted tap (embedded plan
+  // bridge, cold start) waits in the ask box. A later explicit Start voice tap sends it
+  // only if the box still holds that exact text; otherwise the person's edit wins.
+  // The box keeps an owned question until the live session actually sends it
+  // (settleAskDraft); a failed or cancelled start puts it back (restoreUnsentAskDraft)
+  // without overwriting anything the person typed since.
+  function takePendingAskPrompt() {
+    var p = liveState.pendingAskPrompt || "";
+    liveState.pendingAskPrompt = "";
+    var inp = document.getElementById("u4VdAskInput");
+    if (!p || !inp || String(inp.value || "").trim() !== p) return "";
+    liveState.askDraft = p;
+    return p;
+  }
+
+  function settleAskDraft(sentText) {
+    var d = liveState.askDraft || "";
+    if (!d || String(sentText || "").trim() !== d) return;
+    liveState.askDraft = "";
+    var inp = document.getElementById("u4VdAskInput");
+    if (inp && String(inp.value || "").trim() === d) inp.value = "";
+  }
+
+  function restoreUnsentAskDraft() {
+    var d = liveState.askDraft || "";
+    liveState.askDraft = "";
+    if (!d) return;
+    var inp = document.getElementById("u4VdAskInput");
+    if (!inp) return;
+    if (!String(inp.value || "").trim()) inp.value = d;
+    if (String(inp.value || "").trim() === d) liveState.pendingAskPrompt = d;
   }
 
   var lastVoiceSubmitAt = 0;
@@ -12111,7 +12146,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
   function sendPromptToLiveAgent(promptText, photoObj) {
     var clean = String(promptText || "").trim();
     var p = photoObj && photoObj.rawBase64 ? photoObj : null;
-    if ((!clean && !p) || !liveState.active || !liveState.ws || liveState.ws.readyState !== WebSocket.OPEN) return;
+    if ((!clean && !p) || !liveState.active || !liveState.ws || liveState.ws.readyState !== WebSocket.OPEN) return false;
     liveState.hasConversationTurns = true;
     stopPlaybackQueue();
     var es = currentUiLang() === "es";
@@ -12135,6 +12170,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       }
     }));
     syncFloatingAiUi();
+    return true;
   }
 
   function handleMicFloatSamples(ch) {
@@ -12246,6 +12282,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     liveState.connecting = false;
     liveState.muted = false;
     liveState.lastContextSignature = null;
+    restoreUnsentAskDraft();
     liveState.pendingPrompt = "";
     liveState.pendingPhoto = null;
     liveState.lastSentPhoto = null;
@@ -12401,7 +12438,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
               var pNow = liveState.pendingPhoto;
               liveState.pendingPrompt = "";
               liveState.pendingPhoto = null;
-              sendPromptToLiveAgent(qNow, pNow);
+              if (sendPromptToLiveAgent(qNow, pNow)) settleAskDraft(qNow);
             }
           }).catch(function(){});
           return;
@@ -12607,7 +12644,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
           setDialogOpen(!liveState.dialogOpen);
         } else {
           setDialogOpen(true);
-          startGeminiLiveSession(ev, "");
+          startGeminiLiveSession(ev, takePendingAskPrompt());
         }
       };
 
@@ -12666,7 +12703,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
         if (liveState.active || liveState.connecting) {
           stopGeminiLiveSession();
         } else {
-          startGeminiLiveSession(ev, "");
+          startGeminiLiveSession(ev, takePendingAskPrompt());
         }
       });
 
@@ -12770,6 +12807,11 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
         var q = inp ? String(inp.value || "").trim() : "";
         var p = liveState.stagedPhoto || null;
         if (!q && !p) return;
+        liveState.pendingAskPrompt = "";
+        if (q && q === liveState.askDraft) {
+          if (liveState.pendingPrompt === q) liveState.pendingPrompt = "";
+          liveState.askDraft = "";
+        }
         if (inp) inp.value = "";
         if (p) clearVoiceStagedPhoto();
         if (liveState.active) {
@@ -13145,7 +13187,23 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       } else {
         if (inp) inp.value = clean;
         appendNavEventChip(clean);
-        try { startGeminiLiveSession(ev || null, clean); } catch (e) {}
+        if (ev && ev.isTrusted) {
+          liveState.askDraft = clean;
+          try { startGeminiLiveSession(ev, clean); } catch (e) { restoreUnsentAskDraft(); }
+        } else if (liveState.connecting) {
+          // A voice session the person already started is connecting: it sends this on
+          // connect; the box keeps the question until then.
+          liveState.pendingPrompt = clean;
+          liveState.askDraft = clean;
+        } else {
+          // No trusted tap: keep the question, never start the mic or claim it was sent.
+          liveState.pendingAskPrompt = clean;
+          var esAsk = currentUiLang() === "es";
+          appendNavEventChip(esAsk
+            ? "Pregunta lista abajo. Toca \u2191 para una respuesta escrita de la wiki, o Iniciar voz para preguntarla en voz alta."
+            : "Question ready below. Tap \u2191 for a written answer from the wiki, or Start voice to ask it aloud.");
+          if (inp && inp.focus) { try { inp.focus(); } catch (e) {} }
+        }
       }
     },
     buildContext: buildRichWalkthroughContext,
