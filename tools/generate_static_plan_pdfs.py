@@ -10,7 +10,7 @@ for the 6 interactive plans that lacked up-to-date dedicated static PDFs in `doc
   5. hvac-layout        -> documents/hvac/2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_{EN,ES}.pdf
   6. murphy-door        -> documents/laundry/2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_{EN,ES}.pdf
 
-Captures each tab's live 1:1 programmatic <svg> directly from the plan renderer in headless Chromium
+Captures each tab's live true-proportion programmatic <svg> directly from the plan renderer in headless Chromium
 (unwrapped inside .svg-box for 100% full-card vector scaling), pairs it with clean static step/table
 specifications + scannable QR stamp, and prints via Google Chrome headless.
 """
@@ -19,6 +19,7 @@ from __future__ import annotations
 import asyncio
 import html
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -55,8 +56,8 @@ PLAN_SPECS: List[Dict[str, Any]] = [
         "base_name": "2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4",
         "sheet_prefix": "KS4",
         "rev_label": "Rev R4 · 2026-11-30",
-        "title_en": "Unit 4 Kitchen — West Range & Vent Hood Wall Plan (1:1 Scale)",
-        "title_es": "Unidad 4 Cocina — Plano Muro Oeste de Estufa y Campana (Escala 1:1)",
+        "title_en": "Unit 4 Kitchen — West Range & Vent Hood Wall Plan (true proportion)",
+        "title_es": "Unidad 4 Cocina — Plano Muro Oeste de Estufa y Campana (proporción real)",
         "kicker_en": "1231 11th Ave Unit 4 · Kitchen West Wall Reference Plan (Viking 30\" Range + Zephyr ZSA-E30AS Hood)",
         "kicker_es": "1231 11th Ave Unidad 4 · Plano Imprimible Muro Oeste Cocina (Estufa Viking 30\" + Campana Zephyr)",
     },
@@ -70,7 +71,7 @@ PLAN_SPECS: List[Dict[str, Any]] = [
         "rev_label": "Rev R4 · 2026-11-30",
         "title_en": "Unit 4 Kitchen — Floor Plan, Wall Elevations & Cabinet Schedule",
         "title_es": "Unidad 4 Cocina — Planta, Alzados por Muro y Lista de Gabinetes",
-        "kicker_en": "1231 11th Ave Unit 4 · Kitchen Layout & Cabinetry Reference Plan (147\" × 126-1/4\" · 1:1 Scale)",
+        "kicker_en": "1231 11th Ave Unit 4 · Kitchen Layout & Cabinetry Reference Plan (147\" × 126-1/4\" · true proportion)",
         "kicker_es": "1231 11th Ave Unidad 4 · Plano Imprimible de Planta y Gabinetes de Cocina (147\" × 126-1/4\")",
     },
     {
@@ -178,6 +179,36 @@ EXTRACT_TAB_JS = r"""
         } else if (t.indexOf('· ARRASTRA') >= 0) {
           tx.textContent = t.split('· ARRASTRA')[0].trim();
         }
+      });
+      // P4 S1: the sheet is fitted, so labels must not claim a print scale.
+      const fixScale = (t0, up) => t0
+          .replace(/ESCALA\s*1:1/gi, up ? 'PROPORCIÓN REAL' : 'proporción real')
+          .replace(/(TRUE\s+)?1:1\s*SCALE/gi, up ? 'TRUE PROPORTION' : 'true proportion')
+          .replace(/TRUE\s+1:1/gi, up ? 'TRUE PROPORTION' : 'true proportion')
+          .replace(/\(\s*1:1\s*\)/g, up ? '(TRUE PROPORTION)' : '(true proportion)')
+          .replace(/1:1/g, up ? 'PROPORTIONAL' : 'proportional');
+      [clone, ...clone.querySelectorAll('*')].forEach(el => {
+        ['aria-label', 'title'].forEach(a => {
+          const v = el.getAttribute && el.getAttribute(a);
+          if (v && v.indexOf('1:1') >= 0) el.setAttribute(a, fixScale(v, v === v.toUpperCase()));
+        });
+      });
+      clone.querySelectorAll('title, desc').forEach(tx => {
+        const v = tx.textContent || '';
+        if (v.indexOf('1:1') >= 0) tx.textContent = fixScale(v, v === v.toUpperCase());
+      });
+      clone.querySelectorAll('text, tspan').forEach(tx => {
+        if (tx.children && tx.children.length) return;
+        const t0 = tx.textContent || '';
+        if (t0.indexOf('1:1') < 0) return;
+        const up = t0 === t0.toUpperCase();
+        let t1 = t0
+          .replace(/ESCALA\s*1:1/gi, up ? 'PROPORCIÓN REAL' : 'proporción real')
+          .replace(/(TRUE\s+)?1:1\s*SCALE/gi, up ? 'TRUE PROPORTION' : 'true proportion')
+          .replace(/TRUE\s+1:1/gi, up ? 'TRUE PROPORTION' : 'true proportion')
+          .replace(/\(\s*1:1\s*\)/g, up ? '(TRUE PROPORTION)' : '(true proportion)')
+          .replace(/1:1/g, up ? 'PROPORTIONAL' : 'proportional');
+        tx.textContent = t1;
       });
       clone.removeAttribute('style');
       clone.removeAttribute('width');
@@ -333,16 +364,27 @@ EXTRACT_TAB_JS = r"""
     .filter(isVisible)
     .map(el => spacedText(el))
     .filter(t => {
-      if (t.length <= 6 || t.length >= 520 || seenB.has(t)) return false;
+      if (t.length <= 6 || seenB.has(t)) return false;
       seenB.add(t);
       return true;
     });
+  // Keep a note unless it only repeats text printed elsewhere on the sheet.
+  const norm = x => String(x || '').toLowerCase().replace(/[\s·•☐]+/g, ' ').trim();
+  const printed = [holdText, ...slots.map(x => x.text), ...actions, ...kpis.map(k => [k.lbl, k.val, k.sub].join(' ')),
+    ...tables.flat().flat().map(c => c.text)].map(norm).filter(x => x.length > 6);
+  const notes = bullets.filter(b => {
+    const nb = norm(b);
+    if (printed.some(p => p.indexOf(nb) >= 0)) return false;
+    let rest = nb;
+    printed.forEach(p => { if (p.length > 12 && rest.indexOf(p) >= 0) rest = rest.split(p).join(' '); });
+    return rest.replace(/[^a-z0-9áéíóúñ]+/gi, '').length >= 20;
+  });
 
   const qrSvg = (window.U4PlanNav && typeof window.U4PlanNav.generateQrSvg === 'function')
     ? window.U4PlanNav.generateQrSvg('https://tisa-a11y.github.io/unit4-wiki-pages/#plan:' + window.U4PlanNav.getPlanId(), 40)
     : '';
 
-  return { holdText, bestSvg, stepTitle, stepSub, kpis, slots, actions, tables, bullets, qrSvg };
+  return { holdText, bestSvg, stepTitle, stepSub, kpis, slots, actions, tables, bullets: notes, qrSvg };
 }
 """
 
@@ -543,13 +585,25 @@ def expected_item_count(pages: List[Dict[str, Any]]) -> int:
         n += len(p.get("actions", []))
         for t in p.get("tables", []):
             n += sum(1 for ri, r in enumerate(t) if not (ri == 0 and all(c["tag"] == "th" for c in r)))
-        if not p.get("actions") and not p.get("tables"):
-            n += len(p.get("bullets", []))
+        n += len(p.get("bullets", []))
     return n
 
 
+def no_scale_claim(txt: Any) -> str:
+    """The printed sheet is fitted to the page, so printed text never claims a print scale."""
+    t = str(txt or "")
+    if "1:1" not in t:
+        return t
+    up = t == t.upper()
+    t = re.sub(r"(?i)escala\s*1:1", "PROPORCIÓN REAL" if up else "proporción real", t)
+    t = re.sub(r"(?i)(true\s+)?1:1\s*scale", "TRUE PROPORTION" if up else "true proportion", t)
+    t = re.sub(r"(?i)true\s+1:1", "TRUE PROPORTION" if up else "true proportion", t)
+    t = re.sub(r"\(\s*1:1\s*\)", "(TRUE PROPORTION)" if up else "(true proportion)", t)
+    return t.replace("1:1", "PROPORTIONAL" if up else "proportional")
+
+
 def esc(s: Any) -> str:
-    return html.escape(str(s or ""), quote=True)
+    return html.escape(no_scale_claim(s), quote=True)
 
 
 def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any]]) -> str:
@@ -606,9 +660,10 @@ def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any
                 t_rows.append(f'<tr class="{"pg-head" if is_head else "pg-row"}">{cells_h}</tr>')
             rhs_parts.append(f"<table class=\"pg-table\">{''.join(t_rows)}</table>")
 
-        if not p.get("actions") and not p.get("tables") and p.get("bullets"):
+        if p.get("bullets"):
+            hdr_n = "Notas" if is_es else "Notes"
             items_b = "".join(f'<li class="pg-item">{esc(b)}</li>' for b in p["bullets"])
-            rhs_parts.append(f'<div class="pg-list"><ul class="bul-list">{items_b}</ul></div>')
+            rhs_parts.append(f'<div class="pg-list"><strong>{hdr_n}:</strong><ul class="bul-list">{items_b}</ul></div>')
         if has_svg:
             draw_hdr = f"{tab_lbl} — {'Dibujo en proporción real, ajustado a la hoja (no a escala de impresión)' if is_es else 'Drawing in true proportion, fitted to the sheet (not to print scale)'}"
             if p.get("stepSub"):
