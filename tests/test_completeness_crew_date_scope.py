@@ -1,7 +1,9 @@
-"""Scope of the crew/date rule in check_interactive_plan_completeness (root R2 context fidelity, 928e9d79).
+"""Scope of the crew/date rule in check_interactive_plan_completeness.
 
-Source-attributed facts (a recorded date, a negative crew decision), holds and issue/provenance stamps stay;
-a crew name or shift date the plan authors as an assignment or schedule is flagged.
+Root R2 context-fidelity contract (928e9d79) and Home PR11 code review R1, F1: the rule is bound to schema and
+surface roles. Recorded facts, negative crew decisions, measurement sources and issue stamps stay; an authored
+assignment or schedule is flagged wherever it sits in an assignment field or an authored action record, including
+after an "Updated plan:" prefix. Plan text outside those roles is reported as not machine-classified.
 """
 import json
 import sys
@@ -13,50 +15,76 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import check_interactive_plan_completeness as cipc
 
-
-def _seed(extra):
-    base = {
-        "base_rev": "rev-test",
-        "active_holds": ["Close no walls until rough-in checks are recorded."],
-        "site_state": {"active_holds": ["Drywall delivered Tue, Dec 1; Ervin & Joel are NOT doing bathroom tile."]},
-        "status_sync": {"note": "Reported Tue, Dec 1 by John."},
-    }
-    base.update(extra)
-    return base
+FACT = "Drywall delivered Tuesday, Dec 1; Ervin & Joel are NOT doing bathroom tile."
 
 
-def _errors(seed):
+def _seed_report(extra):
+    seed = {"base_rev": "rev-test", "active_holds": ["Close no walls until rough-in checks are recorded."],
+            "site_state": {"active_holds": [FACT]}, "status_sync": {"note": "Reported Tue, Dec 1 by Ervin."}}
+    seed.update(extra)
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "x-plan-data.json"
         p.write_text(json.dumps(seed), encoding="utf-8")
-        rep = cipc.validate_plan_bundle(seed_json=p, forbid_crew_and_dates=True)
-    return [e for e in rep["errors"] if "crew name" in e or "shift date" in e]
+        return cipc.validate_plan_bundle(seed_json=p, forbid_crew_and_dates=True)
 
 
-class CrewDateScopeTests(unittest.TestCase):
-    def test_attributed_dates_negative_decisions_and_derived_copies_stay(self):
-        seed = _seed({"active_holds": [
-            "Bathroom tile installer open; Ervin & Joel are NOT doing bathroom tile (Tisa & John).",
-            "Delivery of the 43-sheet order verified (Tisa, Dec 4; delivered Tue, Dec 1).",
-        ]})
-        self.assertEqual([], _errors(seed))
+def _crew_date(errors):
+    return [e for e in errors if "crew name" in e or "shift date" in e or "weekday" in e]
 
-    def test_authored_assignment_and_schedule_fields_are_flagged(self):
-        seed = _seed({"cold_start_playbook": {"steps": [{"owner": "Ervin", "text": "Hang board"},
-                                                         {"scheduled_date": "Tue, Dec 1", "text": "Tile"}]}})
-        errs = _errors(seed)
-        self.assertTrue(any("owner" in e and "Ervin" in e for e in errs), errs)
-        self.assertTrue(any("scheduled_date" in e for e in errs), errs)
 
-    def test_plan_file_issue_stamp_passes_but_authored_shift_date_fails(self):
-        stamp = []
-        cipc._scan_text_hygiene("Issued Tue, Dec 1 · Rev R4", "", "plan.js", stamp,
-                                forbid_crew_and_dates=True, is_plan_dir_file=True)
-        self.assertFalse(any("shift date" in e or "weekday" in e for e in stamp), stamp)
-        authored = []
-        cipc._scan_text_hygiene("Hang drywall Tue, Dec 1 after lunch", "", "plan.js", authored,
-                                forbid_crew_and_dates=True, is_plan_dir_file=True)
-        self.assertTrue(any("shift date" in e for e in authored), authored)
+def _plan_errors(text):
+    errs = []
+    cipc._scan_text_hygiene(text, "", "plan.js", errs, forbid_crew_and_dates=True, is_plan_dir_file=True)
+    return _crew_date(errs)
+
+
+class SeedCrewDateScopeTests(unittest.TestCase):
+    def test_recorded_fact_negative_decision_and_measurement_source_stay(self):
+        rep = _seed_report({
+            "active_holds": [FACT],
+            "measurements": [{"value_in": 82, "source": {"who": "Ervin", "date": "Tue, Dec 1"}}],
+            "room_model": {"decisions": {"sink": {"date": "2026-11-24", "note": FACT}}},
+        })
+        self.assertEqual([], _crew_date(rep["errors"]))
+
+    def test_authored_action_text_is_flagged_with_and_without_updated_prefix(self):
+        for text in ("Ervin hangs board Tuesday, Dec 1", "Updated plan: Ervin hangs board Tuesday, Dec 1"):
+            errs = _crew_date(_seed_report({"cold_start_playbook": {"steps": [{"text": text}]}})["errors"])
+            self.assertTrue(any("cold_start_playbook.steps[0].text" in e and "Ervin" in e for e in errs), (text, errs))
+            self.assertTrue(any("cold_start_playbook.steps[0].text" in e and "Tuesday, Dec 1" in e for e in errs), (text, errs))
+
+    def test_explicit_owner_and_scheduled_date_are_flagged(self):
+        errs = _crew_date(_seed_report({"cold_start_playbook": {"steps": [
+            {"owner": "Ervin", "actions": ["Hang board"]}, {"scheduled_date": "2026-12-01", "actions": ["Tile"]}]}})["errors"])
+        self.assertTrue(any("steps[0].owner" in e and "Ervin" in e for e in errs), errs)
+        self.assertTrue(any("steps[1].scheduled_date" in e and "2026-12-01" in e for e in errs), errs)
+
+    def test_action_record_provenance_stays(self):
+        rep = _seed_report({"steps_8_phase": [{"steps_en": ["Hang board"], "source": {"who": "Ervin", "date": "Tue, Dec 1"}}]})
+        self.assertEqual([], _crew_date(rep["errors"]))
+
+    def test_report_states_bounded_coverage(self):
+        self.assertTrue(any("seed JSON" in c and "not checked" in c for c in _seed_report({})["coverage"]))
+
+
+class PlanFileCrewDateScopeTests(unittest.TestCase):
+    def test_recorded_fact_outside_action_roles_is_not_treated_as_assignment(self):
+        self.assertEqual([], _plan_errors(f"const note = \"{FACT}\"; // Issued Tue, Dec 1 · Rev R4"))
+
+    def test_crew_slot_schedule_flagged_with_and_without_updated_prefix(self):
+        for text in ("Hang drywall Tue, Dec 1 after lunch", "Updated plan: Hang drywall Tue, Dec 1 after lunch"):
+            errs = _plan_errors(f'<li data-crew-slot="actions">{text}</li>')
+            self.assertTrue(any("shift date 'Tue, Dec 1'" in e for e in errs), (text, errs))
+
+    def test_explicit_assignment_and_schedule_properties_flagged(self):
+        errs = _plan_errors('const step = { owner: "Ervin", scheduled_date: "2026-12-01" };')
+        self.assertTrue(any("crew name 'Ervin'" in e for e in errs), errs)
+        self.assertTrue(any("'2026-12-01'" in e for e in errs), errs)
+
+    def test_plan_report_states_bounded_coverage(self):
+        with tempfile.TemporaryDirectory() as d:
+            rep = cipc.validate_plan_bundle(plan_dir=Path(d), forbid_crew_and_dates=True)
+        self.assertTrue(any("not machine-classified" in c for c in rep["coverage"]), rep["coverage"])
 
 
 if __name__ == "__main__":
