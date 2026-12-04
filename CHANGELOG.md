@@ -5,6 +5,13 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## [2026-12-04 — P4 S1: printable plans paginate instead of truncating (`jg-gcl.61.4`)]
+- **`tools/generate_static_plan_pdfs.py`:** removed every count and length cap on printed content: actions (10/8), tables (2) and rows (23), cabinet cards (20), fallback notes (8/7), KPIs (4/3), and the `word_cap` cuts on holds, crew slots, actions, cells and subtitles. Removed the 5.55pt compact table and the rule that hid crew slots/actions/KPIs on tall-table pages. An in-page paginator moves overflow (whole blocks, list items or table rows with a repeated head) to continuation sheets that repeat the header and hold bar, then renumbers the sheets. The run refuses a PDF if any block still overflows, or if the printed item count differs from the selected source count. Drawing header: "true proportion, fitted to the sheet (not to print scale)" instead of "1:1 Scale Drawing". New `--only <plan_id>` and `--out-dir <dir>` options give a preview without touching published files.
+- **Why:** companion plan-creation repair plan R1 (T3) and addendum I3: the generator cut actions, holds and schedule rows before anyone could inspect them.
+- **Evidence:** preview of dining-subpanel and kitchen-floor-plan, EN and ES. Dining-subpanel: 3 steps → 4 sheets (the 20-space schedule continues onto one sheet), 44/44 items. Kitchen-floor-plan: 7 sheets, 25/25 items. Pages were inspected directly. Published PDFs are not regenerated here; that happens through the maintained publication route (P4 S2).
+
+---
+
 ## [2026-12-02 — Pre-Push Zero-SHA Delete-Ref Fast Path & Contract Rule 11 Zero-Skip Parity (`unit4-bjp`)]
 - **`pre_push_gate.py` Remote Branch Deletion Fast Path & Rule 11 Contract Sync (`unit4-bjp`):** Added `is_pure_delete_push()` (`tests/test_fast_preflight.py`) so `git push origin --delete <branch>` (`local_sha == "0"*40` across all ref lines) skips the 90s 9-gate browser/PDF suite while normal pushes, mixed push+delete payloads, malformed lines, and manual TTY invocations run all 9 fail-closed gates. Synced §3 Rule 11 (`Fail-Fast Post-Deploy Live & Completion Verification — Zero Skip Masking` with `--require-zero-skips`) into `docs/PRODUCT-FEATURES-AND-CONTRACTS.md` matching SMB `work-control/UNIT4-PRODUCT-FEATURES-AND-CONTRACTS.md` 1:1.
 
