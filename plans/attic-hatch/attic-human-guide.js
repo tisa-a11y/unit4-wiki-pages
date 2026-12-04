@@ -126,9 +126,12 @@
     if ((mw != null && mw <= 0) || (ml != null && ml <= 0)) return { state: "fail", mw: mw, ml: ml };
     return { state: mw == null || ml == null ? "unresolved" : "pass", mw: mw, ml: ml };
   }
-  function derivedSpan(id, st, txt, svg) {
+  function derivedSpan(id, st, txt, svg, value) {
     var tag = svg ? "tspan" : "span";
-    return "<" + tag + ' data-u4-derived="' + id + '" data-u4-state="' + st + '">' + esc(txt) + "</" + tag + ">";
+    return "<" + tag + ' data-u4-derived="' + id + '" data-u4-state="' + st + '"' + (value != null ? ' data-u4-value="' + esc(value) + '"' : "") + ">" + esc(txt) + "</" + tag + ">";
+  }
+  function walkColors(m) {
+    return m.walkState === "within" ? ["#2f6b3f", "#e4f0e6", "is-ok", "is-pass"] : m.walkState === "over" ? ["#a8281c", "#f9e6e4", "is-fail", "is-fail"] : ["#9a5b06", "#fdf3e1", "is-warn", "is-warn"];
   }
   function marginTxt(v) { return v == null ? fmtIn(null) : (v < 0 ? "-" : "+") + fmtIn(Math.abs(v)); }
   function kitPair() { return fmtIn(FACTS.kit_w) + " × " + fmtIn(FACTS.kit_l); }
@@ -296,7 +299,14 @@
       lenIn += Math.abs(pts[i].x - pts[i - 1].x) + Math.abs(pts[i].y - pts[i - 1].y);
     }
     var walkFt = +(lenIn / 12).toFixed(1);
-    var walkPass = walkFt <= 20.0;
+    /* The route's endpoints depend on the hatch width, platform size and furnace depth. If any is unknown the
+       drawn route is provisional: no definite length and no 20 ft verdict. */
+    var unknown = [];
+    if (FACTS.hatch_w == null) unknown.push(L("hatch width", "ancho de escotilla", "ширина люка"));
+    if (FACTS.platform == null) unknown.push(L("platform size", "tamaño de plataforma", "размер площадки"));
+    if (FACTS.fur_d == null) unknown.push(L("furnace depth", "fondo del calefactor", "глубина печи"));
+    var walkKnown = unknown.length === 0;
+    var walkPass = walkKnown ? walkFt <= 20.0 : null;
     var walkSheets = walkFt <= 7 ? 1 : (walkFt <= 14 ? 2 : (walkFt <= 20 ? 3 : Math.ceil(walkFt / 7)));
     var dStr = pts.map(function (pt, idx) {
       return (idx === 0 ? "M " : " L ") + px(pt.x) + " " + py(pt.y);
@@ -307,6 +317,11 @@
       d: dStr,
       walkFt: walkFt,
       walkPass: walkPass,
+      walkKnown: walkKnown,
+      walkUnknown: unknown,
+      walkState: walkKnown ? (walkPass ? "within" : "over") : "unresolved",
+      lenTxt: walkKnown ? walkFt + " ft" : "≈" + walkFt + " ft " + L("(provisional)", "(provisional)", "(предварительно)"),
+      sheetsTxt: walkKnown ? String(walkSheets) : "≈" + walkSheets,
       walkSheets: walkSheets,
       totalSheets: walkSheets + 1
     };
@@ -340,9 +355,9 @@
   function renderEquipDrawer(m) {
     var rows = [
       L(
-        m.walkSheets + ' sheets (4×8) of 23/32" rated OSB or 3/4" structural plywood for the ' + FP("walk_w") + ' walkway (1 strip per sheet; never 3/8" ply).',
-        m.walkSheets + ' hojas 4×8 de OSB estructural 23/32" o triplay CDX 3/4" para el pasillo de ' + FP("walk_w") + ' (1 tira por hoja; nunca triplay 3/8").',
-        m.walkSheets + ' лист. (4×8 футов) конструкционной плиты OSB 23/32" или фанеры CDX 3/4" для мостков шириной ' + FP("walk_w") + ' (1 полоса с листа; фанеру 3/8" не применять).'
+        m.sheetsTxt + ' sheets (4×8) of 23/32" rated OSB or 3/4" structural plywood for the ' + FP("walk_w") + ' walkway (1 strip per sheet; never 3/8" ply).',
+        m.sheetsTxt + ' hojas 4×8 de OSB estructural 23/32" o triplay CDX 3/4" para el pasillo de ' + FP("walk_w") + ' (1 tira por hoja; nunca triplay 3/8").',
+        m.sheetsTxt + ' лист. (4×8 футов) конструкционной плиты OSB 23/32" или фанеры CDX 3/4" для мостков шириной ' + FP("walk_w") + ' (1 полоса с листа; фанеру 3/8" не применять).'
       ),
       L(
         '1 additional 4×8 sheet of 3/4" plywood for the level ' + FP("platform") + ' North service platform and removable lid (no lid batts or dam above unconditioned Door 4 landing).',
@@ -375,9 +390,9 @@
 
   function walkPillText(m) {
     return L(
-      'Continuous ' + FP("walk_w") + ' wood walkway: ' + m.walkFt + ' ft (20 ft max) · ' + m.walkSheets + ' walkway sheets + 1 sheet ' + FP("platform") + ' platform',
-      'Pasillo continuo ' + FP("walk_w") + ': ' + m.walkFt + ' pies (máx. 20 pies) · ' + m.walkSheets + ' hojas pasillo + 1 hoja plataforma ' + FP("platform") + '',
-      'Сплошные мостки ' + FP("walk_w") + ': ' + m.walkFt + ' фут. (макс. 20 фут.) · ' + m.walkSheets + ' лист. мостки + 1 лист площадка ' + FP("platform") + ''
+      'Continuous ' + FP("walk_w") + ' wood walkway: ' + m.lenTxt + ' (20 ft max) · ' + m.sheetsTxt + ' walkway sheets + 1 sheet ' + FP("platform") + ' platform',
+      'Pasillo continuo ' + FP("walk_w") + ': ' + m.lenTxt.replace(" ft", " pies") + ' (máx. 20 pies) · ' + m.sheetsTxt + ' hojas pasillo + 1 hoja plataforma ' + FP("platform") + '',
+      'Сплошные мостки ' + FP("walk_w") + ': ' + m.lenTxt.replace(" ft", " фут.") + ' (макс. 20 фут.) · ' + m.sheetsTxt + ' лист. мостки + 1 лист площадка ' + FP("platform") + ''
     );
   }
 
@@ -391,8 +406,8 @@
     var fH = +((FACTS.fur_d != null ? FACTS.fur_d : 29) * SC).toFixed(1);
     var pS = +((FACTS.platform != null ? FACTS.platform : 30) * SC).toFixed(1);
     var walkW = FACTS.walk_w != null ? FACTS.walk_w : 24;
-    var walkCol = m.walkPass ? "#2f6b3f" : "#a8281c";
-    var walkFill = m.walkPass ? "#e4f0e6" : "#f9e6e4";
+    var walkCol = walkColors(m)[0];
+    var walkFill = walkColors(m)[1];
     var clX = px(315.4), clY = py(5.4), clW = +(36.6 * SC).toFixed(1), clH = +(82.6 * SC).toFixed(1);
     var clMidX = +(clX + clW / 2).toFixed(1);
 
@@ -493,22 +508,36 @@
       : fp.state === "fail" ? L("FURNACE DOES NOT PASS END-FIRST ✗", "EL CALEFACTOR NO PASA DE PUNTA ✗", "ПЕЧЬ НЕ ПРОХОДИТ ТОРЦОМ ✗")
       : L("FURNACE PASS: UNRESOLVED", "PASO DEL CALEFACTOR: SIN RESOLVER", "ПРОХОД ПЕЧИ: НЕ ОПРЕДЕЛЁН");
     var mW = '<tspan data-u4-fact="fur_margin_w"' + (fp.mw == null ? ' data-u4-unresolved="1"' : "") + ">" + esc(marginTxt(fp.mw)) + "</tspan>";
+    /* Proportional plan view: kit, clear opening and furnace drawn from the data at one common scale (length
+       left-right, width top-bottom). An unknown size is drawn dashed at its nominal value and marked unresolved. */
+    var NOM = { hatch_w: 24, hatch_l: 36, kit_w: 27.5, kit_l: 39.5, fur_w: 14.19, fur_d: 29 };
+    function dim(id) { return FACTS[id] != null ? FACTS[id] : NOM[id]; }
+    var gs = Math.min(340 / Math.max(dim("kit_l"), dim("hatch_l"), dim("fur_d")), 136 / Math.max(dim("kit_w"), dim("hatch_w"), dim("fur_w"), FACTS.joist_b || 0));
+    var gcx = 240, gcy = 126;
+    function frameRect(geom, l, w, unresolved, attrs) {
+      var W = dim(l) * gs, H = dim(w) * gs;
+      return '<rect data-u4-geom="' + geom + '"' + (unresolved ? ' data-u4-unresolved="1"' : "") + ' x="' + (gcx - W / 2).toFixed(2) + '" y="' + (gcy - H / 2).toFixed(2) + '" width="' + W.toFixed(2) + '" height="' + H.toFixed(2) + '" ' + attrs + (unresolved && attrs.indexOf("dasharray") < 0 ? ' stroke-dasharray="4 2"' : "") + "/>";
+    }
+    var kitTop = gcy - dim("kit_w") * gs / 2;
+    var joists = FACTS.joist_b != null
+      ? ['<line x1="30" y1="' + (gcy - FACTS.joist_b * gs / 2).toFixed(2) + '" x2="450" y2="' + (gcy - FACTS.joist_b * gs / 2).toFixed(2) + '" stroke="#d9a86c" stroke-width="4" stroke-dasharray="10 4" opacity="0.55"/>',
+         '<line x1="30" y1="' + (gcy + FACTS.joist_b * gs / 2).toFixed(2) + '" x2="450" y2="' + (gcy + FACTS.joist_b * gs / 2).toFixed(2) + '" stroke="#d9a86c" stroke-width="4" stroke-dasharray="10 4" opacity="0.55"/>'].join("")
+      : "";   /* joist positions are not drawn until bay B is measured */
     var mL = '<tspan data-u4-fact="fur_margin_l"' + (fp.ml == null ? ' data-u4-unresolved="1"' : "") + ">" + esc(marginTxt(fp.ml)) + "</tspan>";
 
     return '<svg viewBox="0 0 480 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(L("Diagram of " + FX("hatch", " by ") + " inch" + " finished clear opening outside Door 4 and end-first furnace pass", "Diagrama de abertura libre de " + FX("hatch", " por ") + " pulgadas afuera de Puerta 4 y paso del calefactor de punta", "Схема чистового проёма " + FX("hatch", " на ") + " дюймов снаружи двери 4 и прохода печи торцом")) + '">' +
       '<text x="14" y="18" font-size="8.2" font-weight="800" fill="#1f5f7a">' +
         L('OUTSIDE FRONT DOOR 4 · FULL ' + FS("hatch") + ' FINISHED CLEAR OPENING', 'ABERTURA AFUERA DE PUERTA 4 · ' + FS("hatch") + ' LIBRES TERMINADAS (NO REDUCIR)', 'ПЛОЩАДКА У ДВЕРИ 4 · ПОЛНЫЙ ЧИСТОВОЙ ПРОСВЕТ ' + FS("hatch") + ' (НЕ ЗАУЖАТЬ)') + "</text>" +
       '<rect x="30" y="32" width="420" height="184" rx="6" fill="#fbfcfb" stroke="#c5ccc9" stroke-width="1.3"/>' +
-      '<line x1="30" y1="60" x2="450" y2="60" stroke="#d9a86c" stroke-width="6" stroke-dasharray="10 4" opacity="0.55"/>' +
-      '<line x1="30" y1="188" x2="450" y2="188" stroke="#d9a86c" stroke-width="6" stroke-dasharray="10 4" opacity="0.55"/>' +
-      '<text x="40" y="47" font-size="7.1" font-weight="700" fill="#5d686d">' + L("← Stairs & Window (West)", "← Escaleras y Ventana (Oeste)", "← Лестница и окно (Запад)") + "</text>" +
-      '<text x="440" y="47" text-anchor="end" font-size="7.1" font-weight="800" fill="#1f5f7a">' + L("Front Door 4 →", "Puerta Principal 4 →", "Входная дверь 4 →") + "</text>" +
-      '<rect x="98" y="54" width="284" height="140" fill="#f7ecd9" fill-opacity="0.48" stroke="' + frameStroke + '" stroke-width="2" stroke-dasharray="6 4"/>' +
-      '<text x="240" y="67" text-anchor="middle" font-size="6.4" font-weight="800" fill="' + frameStroke + '">' + derivedSpan("kit_state", bd.kit, frameLabel, true) + "</text>" +
-      '<rect x="128" y="75" width="224" height="106" fill="#e3eef2" stroke="#1f5f7a" stroke-width="2.3"/>' +
-      '<rect x="152" y="94" width="176" height="68" rx="4" fill="' + (fp.state === "pass" ? "#e4f0e6" : "#fdf3e1") + '" stroke="' + furCol + '" stroke-width="2"/>' +
+      joists +
+      '<text x="40" y="44" font-size="7.1" font-weight="700" fill="#5d686d">' + L("← Stairs & Window (West)", "← Escaleras y Ventana (Oeste)", "← Лестница и окно (Запад)") + "</text>" +
+      '<text x="440" y="44" text-anchor="end" font-size="7.1" font-weight="800" fill="#1f5f7a">' + L("Front Door 4 →", "Puerta Principal 4 →", "Входная дверь 4 →") + "</text>" +
+      frameRect("frame-kit", "kit_l", "kit_w", FACTS.kit_w == null || FACTS.kit_l == null, 'fill="#f7ecd9" fill-opacity="0.48" stroke="' + frameStroke + '" stroke-width="2" stroke-dasharray="6 4"') +
+      '<text x="240" y="' + (kitTop - 3).toFixed(1) + '" text-anchor="middle" font-size="6.4" font-weight="800" fill="' + frameStroke + '">' + derivedSpan("kit_state", bd.kit, frameLabel, true) + "</text>" +
+      frameRect("frame-opening", "hatch_l", "hatch_w", FACTS.hatch_w == null || FACTS.hatch_l == null, 'fill="#e3eef2" stroke="#1f5f7a" stroke-width="2.3"') +
+      frameRect("frame-furnace", "fur_d", "fur_w", FACTS.fur_w == null || FACTS.fur_d == null, 'rx="4" fill="' + (fp.state === "pass" ? "#e4f0e6" : "#fdf3e1") + '" stroke="' + furCol + '" stroke-width="2"') +
       '<text x="240" y="116" text-anchor="middle" font-size="8.4" font-weight="800" fill="' + furCol + '">' + derivedSpan("furnace_pass", fp.state, furHead, true) + "</text>" +
-      '<text x="240" y="131" text-anchor="middle" font-size="7.5" font-weight="700" fill="#1d2326">' + L(FS("fur_w") + ' × ' + FS("fur_d") + ' profile inside ' + FS("hatch") + ' clear', 'Perfil ' + FS("fur_w") + ' × ' + FS("fur_d") + ' dentro de ' + FS("hatch") + ' libres', 'Профиль ' + FS("fur_w") + ' × ' + FS("fur_d") + ' внутри ' + FS("hatch") + ' в свету') + "</text>" +
+      '<text x="240" y="131" text-anchor="middle" font-size="6.4" font-weight="700" fill="#1d2326">' + L(FS("fur_w") + ' × ' + FS("fur_d") + ' profile inside ' + FS("hatch") + ' clear', 'Perfil ' + FS("fur_w") + ' × ' + FS("fur_d") + ' dentro de ' + FS("hatch") + ' libres', 'Профиль ' + FS("fur_w") + ' × ' + FS("fur_d") + ' внутри ' + FS("hatch") + ' в свету') + "</text>" +
       '<text x="240" y="145" text-anchor="middle" font-size="7.0" font-weight="700" fill="' + furCol + '">' + L("Clear margin: " + mW + " (width) & " + mL + " (length)", "Holgura: " + mW + " (ancho) y " + mL + " (largo)", "Запас: " + mW + " (ширина) и " + mL + " (длина)") + "</text>" +
       '<text x="240" y="208" text-anchor="middle" font-size="7.4" font-weight="800" fill="#1f5f7a">' + L('' + FS("hatch") + ' IS FINISHED CLEAR · MOUNT LATCHES OUTSIDE OPENING', '' + FS("hatch") + ' ES MEDIDA LIBRE TERMINADA · BROCHES FUERA DEL CLARO', '' + FS("hatch") + ' — ЧИСТОВОЙ ПРОСВЕТ · ЗАЩЁЛКИ СТАВИТЬ СНАРУЖИ') + "</text>" +
       '<text x="240" y="244" text-anchor="middle" font-size="7.5" font-weight="800" fill="' + (bd.state === "header" ? "#a8281c" : (bd.state === "fits" && bd.basis === "measured" ? "#2f6b3f" : "#9a5b06")) + '">' +
@@ -595,8 +624,8 @@
       handle.setAttribute("transform", "translate(" + dxPx + ", " + dyPx + ")");
 
       var m = computeWalkway(state.furnacePos);
-      var walkCol = m.walkPass ? "#2f6b3f" : "#a8281c";
-      var walkFill = m.walkPass ? "#e4f0e6" : "#f9e6e4";
+      var walkCol = walkColors(m)[0];
+      var walkFill = walkColors(m)[1];
       var halo = document.getElementById("atticWalkHalo");
       var band = document.getElementById("atticWalkBand");
       var cntr = document.getElementById("atticWalkCenter");
@@ -614,11 +643,11 @@
 
       var kpiLen = document.getElementById("atticKpiLen");
       if (kpiLen) {
-        kpiLen.className = "u4h-kpi-val " + (m.walkPass ? "is-ok" : "is-fail");
-        kpiLen.textContent = m.walkFt + L(" ft / 20 ft", " pies / 20", " фут. / 20 фут.");
+        kpiLen.className = "u4h-kpi-val " + walkColors(m)[2];
+        kpiLen.innerHTML = derivedSpan("walkway_limit", m.walkState, m.lenTxt + L(" / 20 ft", " / 20 pies", " / 20 фут."), false, m.walkFt);
       }
       var kpiSht = document.getElementById("atticKpiSheets");
-      if (kpiSht) kpiSht.textContent = m.totalSheets + L(" sheets 4×8 total", " hojas 4×8 total", " лист. 4×8 всего");
+      if (kpiSht) kpiSht.textContent = (m.walkKnown ? m.totalSheets : "≈" + m.totalSheets) + L(" sheets 4×8 total", " hojas 4×8 total", " лист. 4×8 всего");
     }
 
     handle.addEventListener("pointerdown", function (ev) {
@@ -714,8 +743,14 @@
     var inner = "";
 
     if (state.step === "map") {
-      var stCls = m.walkPass ? "is-pass" : "is-fail";
-      var stTxt = m.walkPass
+      var stCls = walkColors(m)[3];
+      var stTxt = !m.walkKnown
+        ? L(
+            "Walkway route not resolved: " + m.walkUnknown.join(", ") + " to measure on site. The drawn route (" + m.lenTxt + ") is provisional and the 20 ft limit is not checked.",
+            "Ruta del pasillo sin resolver: medir en obra " + m.walkUnknown.join(", ") + ". La ruta dibujada (" + m.lenTxt.replace(" ft", " pies") + ") es provisional y no se revisa el límite de 20 pies.",
+            "Маршрут мостков не определён: замерить на месте " + m.walkUnknown.join(", ") + ". Нарисованный маршрут (" + m.lenTxt.replace(" ft", " фут.") + ") предварительный, лимит 20 футов не проверен."
+          )
+        : m.walkPass
         ? L(
             '✓ Within 20 ft limit: Continuous ' + FP("walk_w") + ' wood walkway measures ' + m.walkFt + ' ft at ' + FP("attic_h") + ' flat-roof attic height.',
             '✓ Dentro del límite: Pasillo continuo de madera de ' + FP("walk_w") + ' mide ' + m.walkFt + ' pies (máx. 20 pies con ' + FP("attic_h") + ' de altura en ático).',
@@ -736,19 +771,19 @@
           "</div>" +
           '<div class="u4h-kpi">' +
             '<div class="u4h-kpi-lbl">' + L('' + FV("walk_w") + ' Wood Walkway', 'Pasillo Madera ' + FV("walk_w") + '', 'Деревянные мостки ' + FV("walk_w") + '') + "</div>" +
-            '<div id="atticKpiLen" class="u4h-kpi-val ' + (m.walkPass ? "is-ok" : "is-fail") + '">' + m.walkFt + L(" ft / 20 ft", " pies / 20", " фут. / 20 фут.") + "</div>" +
+            '<div id="atticKpiLen" class="u4h-kpi-val ' + walkColors(m)[2] + '">' + derivedSpan("walkway_limit", m.walkState, m.lenTxt + L(" / 20 ft", " / 20 pies", " / 20 фут."), false, m.walkFt) + "</div>" +
             '<div class="u4h-kpi-sub">' + L('30" clear height above walkway', '30" libres de altura sobre pasillo', 'Мин. 30" в свету над мостками') + "</div>" +
           "</div>" +
           '<div class="u4h-kpi">' +
             '<div class="u4h-kpi-lbl">' + L('23/32" OSB or 3/4" Plywood', 'OSB 23/32" o Triplay 3/4"', 'Плита OSB 23/32" или фанера 3/4"') + "</div>" +
-            '<div id="atticKpiSheets" class="u4h-kpi-val is-ok">' + m.totalSheets + L(" sheets 4×8 total", " hojas 4×8 total", " лист. 4×8 всего") + "</div>" +
-            '<div class="u4h-kpi-sub">' + m.walkSheets + L(" walkway + 1 platform/lid", " pasillo + 1 plataforma/tapa", " мостки + 1 площадка/крышка") + "</div>" +
+            '<div id="atticKpiSheets" class="u4h-kpi-val ' + (m.walkKnown ? "is-ok" : "is-warn") + '">' + (m.walkKnown ? m.totalSheets : "≈" + m.totalSheets) + L(" sheets 4×8 total", " hojas 4×8 total", " лист. 4×8 всего") + "</div>" +
+            '<div class="u4h-kpi-sub">' + m.sheetsTxt + L(" walkway + 1 platform/lid", " pasillo + 1 plataforma/tapa", " мостки + 1 площадка/крышка") + "</div>" +
           "</div>" +
         "</div>" +
         renderMapLegend() +
         '<div class="u4h-svg-wrap">' + renderCarpentryMapSvg(m) + "</div>" +
         '<div class="u4h-svg-hint">' + L('Tip: Drag the ' + FV("platform") + ' platform on the map, or tap the ' + FV("hatch") + ' hatch to inspect ceiling framing.', 'Consejo: Arrastra la plataforma ' + FV("platform") + ' en el plano, o toca la escotilla ' + FV("hatch") + ' para ver el marco y vigas.', 'Подсказка: перетащите площадку ' + FV("platform") + ' по карте или нажмите на люк ' + FV("hatch") + ', чтобы открыть схему обвязки балок.') + "</div>" +
-        '<div class="u4h-status ' + stCls + '">' + esc(stTxt) + "</div>" +
+        '<div class="u4h-status ' + stCls + '">' + derivedSpan("walkway_limit", m.walkState, stTxt, false, m.walkFt) + "</div>" +
         '<div class="u4h-controls">' +
           '<div class="u4h-ctrl-row">' +
             '<span class="u4h-ctrl-lbl">' + L('' + FV("platform") + ' Platform spot:', 'Posición de plataforma ' + FV("platform") + ':', 'Точка площадки ' + FV("platform") + ':') + "</span>" +
@@ -857,7 +892,7 @@
           '<div class="u4h-info-box" style="margin:0">' +
             '<div class="u4h-info-title">' + L("Walkway Lumber & Attic Electrical", "Madera y Eléctrico en Ático", "Пиломатериалы мостков и электрика чердака") + "</div>" +
             '<ul class="u4h-info-list">' +
-              "<li>" + m.walkSheets + L(' sheets 4×8 of 23/32" OSB or 3/4" structural plywood for the ' + FV("walk_w") + ' walkway (' + m.walkFt + ' ft; never 3/8").', ' hojas 4×8 de OSB 23/32" o triplay estructural 3/4" para el pasillo de ' + FV("walk_w") + ' (' + m.walkFt + ' pies; nunca usar 3/8").', ' лист. 4×8 плиты OSB 23/32" или конструкционной фанеры 3/4" для мостков ' + FV("walk_w") + ' (' + m.walkFt + ' фут.; фанеру 3/8" не брать).') + "</li>" +
+              "<li>" + m.sheetsTxt + L(' sheets 4×8 of 23/32" OSB or 3/4" structural plywood for the ' + FV("walk_w") + ' walkway (' + m.lenTxt + '; never 3/8").', ' hojas 4×8 de OSB 23/32" o triplay estructural 3/4" para el pasillo de ' + FV("walk_w") + ' (' + m.walkFt + ' pies; nunca usar 3/8").', ' лист. 4×8 плиты OSB 23/32" или конструкционной фанеры 3/4" для мостков ' + FV("walk_w") + ' (' + m.walkFt + ' фут.; фанеру 3/8" не брать).') + "</li>" +
               "<li>" + L('1 additional 4×8 sheet for the level ' + FV("platform") + ' North service platform and removable hatch lid.', '1 hoja 4×8 adicional para la plataforma nivelada de ' + FV("platform") + ' (lado Norte) y la tapa removible.', '1 дополнительный лист 4×8 для ровной сервисной площадки ' + FV("platform") + ' с севера и съёмной крышки люка.') + "</li>" +
               "<li>" + L("Circuit #16 attic service: switched enclosed LED light at hatch + 120V GFCI outlet within 25 ft using Wago 221 levers.", "Circuito #16 en ático: lámpara LED cerrada con apagador en escotilla + contacto GFCI 120V a máx. 25 pies con Wago 221.", "Линия #16 чердака: закрытый светильник LED у люка + розетка GFCI 120В до 25 футов на клеммах Wago 221.") + "</li>" +
               "<li>" + L("Untreated 1×2 wood furring cable guard strips within 6 ft of hatch or closet opening (at least cable height, zero roof screws, measure runs on site).", "Tiras de madera 1×2 sin tratar como guardacables a menos de 6 pies de escotilla o clóset (altura mínima del cable, cero tornillos al techo, medir tramos en sitio).", "Необработанные бруски 1×2 для защиты кабелей ближе 6 футов от люка (не ниже кабеля, ноль винтов в крышу, замер на месте).") + "</li>" +

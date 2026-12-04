@@ -17,6 +17,10 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
   - A missing `active_holds` list rejects the input; an explicit empty list means no holds.
   - Shared nav: a page that refuses a loaded payload calls `U4PlanNav.rejectPlanData(reason)`. The shared revision, context and print stamp then stay on the last accepted payload, no other component applies it, and the toast says "loaded but not accepted".
   - The producer recomputes the printed conclusions (kit state, bay decision, furnace pass) and the margins from the input and compares them with the printed page.
+- **Review R2 corrections (`P4-S3-ATTIC-SOURCE-REVIEW-R2.md`):**
+  - The walkway route keeps track of whether its inputs (hatch width, platform size, furnace depth) are known. If any is unknown, the drawn route is labelled provisional (≈ length), sheet counts are approximate, and no 20 ft verdict is printed.
+  - The framing drawing is now proportional: kit, clear opening and furnace come from the data at one common scale, with unknown sizes dashed and marked. Joist lines are drawn only once bay B is measured.
+  - The producer also checks the route verdict (unresolved when a route input is unknown; otherwise it must agree with its printed length) and five framing ratios.
 - **Checked:** attic with repo data and with the 26.75" width case are both complete, with the hatch slots and drawing at 26.75 and the walkway at 24; a `null` width prints unresolved; an input missing a declared field is incomplete and the sheet says "Not refreshed". Next/Back reaches all 4 steps in order; refresh applies a new revision and a failed refresh is reported. All six plans previewed once (shared nav changed): attic and dining complete, the other four preview only.
 
 ## [2026-12-04 — Printable plan PDFs: declared input, per-pair manifest, issue only when complete (P4 S2, `jg-gcl.61.4`)]

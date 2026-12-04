@@ -109,7 +109,7 @@ PLAN_SPECS: List[Dict[str, Any]] = [
             # values the guide computes from the facts above (established relationships only)
             "computed_facts": {"fur_margin_w": ["hatch_w", "fur_w"], "fur_margin_l": ["hatch_l", "fur_d"]},
             # printed conclusions; expected states are recomputed here from the input (attic_derived_states)
-            "derived": ["kit_state", "bay_decision", "furnace_pass"],
+            "derived": ["kit_state", "bay_decision", "furnace_pass", "walkway_limit"],
             # the R6 wood kit was proposed for this clear opening; any other pairing is "not reconciled"
             "kit_basis": {"hatch_w": 24, "hatch_l": 36, "kit_w": 27.5, "kit_l": 39.5},
             "holds_path": "active_holds",
@@ -118,7 +118,14 @@ PLAN_SPECS: List[Dict[str, Any]] = [
                 {"what": "hatch clear opening W/L", "num": ["hatch-clear", "width"], "den": ["hatch-clear", "height"], "facts": ["hatch_w", "hatch_l"]},
                 {"what": "walkway band width / hatch width", "num": ["walkway-band", "stroke-width"], "den": ["hatch-clear", "width"], "facts": ["walk_w", "hatch_w"]},
                 {"what": "platform side / hatch width", "num": ["platform", "width"], "den": ["hatch-clear", "width"], "facts": ["platform", "hatch_w"]},
+                {"what": "framing: clear opening W/L", "num": ["frame-opening", "height"], "den": ["frame-opening", "width"], "facts": ["hatch_w", "hatch_l"]},
+                {"what": "framing: kit W/L", "num": ["frame-kit", "height"], "den": ["frame-kit", "width"], "facts": ["kit_w", "kit_l"]},
+                {"what": "framing: furnace W/D", "num": ["frame-furnace", "height"], "den": ["frame-furnace", "width"], "facts": ["fur_w", "fur_d"]},
+                {"what": "framing: opening length / kit length", "num": ["frame-opening", "width"], "den": ["frame-kit", "width"], "facts": ["hatch_l", "kit_l"]},
+                {"what": "framing: furnace depth / opening length", "num": ["frame-furnace", "width"], "den": ["frame-opening", "width"], "facts": ["fur_d", "hatch_l"]},
             ],
+            # the walkway route's endpoints depend on these; any unknown makes the route verdict unresolved
+            "route_inputs": ["hatch_w", "platform", "fur_d"],
             # a changed value must not leave its built-in pair printed anywhere on the sheet
             "baseline_pairs": [
                 {"facts": ["hatch_w", "hatch_l"], "baseline": [24, 36]},
@@ -168,7 +175,7 @@ OBSERVE_FACTS_JS = r"""
   return {
     slots: all('[data-u4-fact]').map(el => ({ fact: el.getAttribute('data-u4-fact'), text: txt(el), unresolved: el.getAttribute('data-u4-unresolved') === '1' })),
     holds: all('[data-u4-hold]').map(el => ({ id: el.getAttribute('data-u4-hold'), text: txt(el) })),
-    derived: all('[data-u4-derived]').map(el => ({ id: el.getAttribute('data-u4-derived'), state: el.getAttribute('data-u4-state'), text: txt(el) })),
+    derived: all('[data-u4-derived]').map(el => ({ id: el.getAttribute('data-u4-derived'), state: el.getAttribute('data-u4-state'), value: el.getAttribute('data-u4-value'), text: txt(el) })),
     stale: all('[data-u4-stale]').map(txt),
     geom,
   };
@@ -1120,8 +1127,27 @@ def fact_binding_problems(spec: Dict[str, Any], served: List[Dict[str, Any]], pa
     if fb.get("derived"):
         want_states = attic_derived_states(expected, fb.get("kit_basis") or {})
         summary["derived"] = {}
+        if "walkway_limit" in fb["derived"]:
+            want_states["walkway_limit"] = "unresolved" if any(expected.get(k) is None for k in fb.get("route_inputs", [])) else "known"
         for did in fb["derived"]:
             seen = [d for d in obs_derived if d["id"] == did]
+            if did == "walkway_limit" and want_states[did] == "known":
+                # inputs known: each printed verdict must agree with its own printed length (20 ft limit)
+                bad = []
+                for d in seen:
+                    try:
+                        v = float(d.get("value"))
+                    except (TypeError, ValueError):
+                        bad.append(d)
+                        continue
+                    if d["state"] != ("within" if v <= 20.0 else "over"):
+                        bad.append(d)
+                summary["derived"][did] = {"input_state": "known", "printed_states": sorted({d["state"] for d in seen})}
+                if not seen:
+                    problems.append("conclusion walkway_limit: not printed")
+                elif bad:
+                    problems.append(f"conclusion walkway_limit: printed {bad[0]['state']!r} disagrees with its length {bad[0].get('value')}")
+                continue
             got = sorted({d["state"] for d in seen})
             summary["derived"][did] = {"input_state": want_states.get(did), "printed_states": got}
             if not seen:
