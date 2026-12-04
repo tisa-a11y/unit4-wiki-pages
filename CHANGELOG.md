@@ -17,6 +17,7 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 - **Why:** Product-Contract-Current-vs-History-Repair-Plan-R1 (PC1–PC3, `ccca52cc`), accepted in the P5 amendment ("Product contract table — current requirements and historical evidence").
 - **Checked:** every line of the previous document is kept verbatim (current text or History) except the deliberately rewritten ones (header, §0 intro, §0.1 row 1, §1 intro, F-25 cells, §2.11 implementation state, §3 intro); all tables keep consistent column counts. No service, browser or model run.
   - **Also:** §3 rule 4 no longer states fixed room and plan counts; the rule 11 example no longer names the old `~/Code/unit4-beads` ledger path; F-04 names the voice result fields that are pending release.
+  - **Conformance R1 (248392dd):** rule 11 runs the selected checks once through the verifier (the standalone unittest run is removed) and §4 adds "Checks by impact"; the historical F-25 row is restored whole from `dae6706a`; F-36 names the maintained notebook producer `tools/unit4-notebook-corpus/build_corpus_v3.py` and states the Ring-1 boundary semantically, with the 6.3.10 validator PASS and its coverage.
 
 ## 2026-12-04 — P5 product lookup: results are proposals; no-match keeps the current tile
 
