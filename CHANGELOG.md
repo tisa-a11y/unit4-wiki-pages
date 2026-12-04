@@ -5,6 +5,20 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-04 — P5 product contract: current requirements separated from history (`jg-gcl.61.3`)
+
+- **What:** `docs/PRODUCT-FEATURES-AND-CONTRACTS.md` §2 now gives one current contract per feature: supported input → outcome and failure behaviour, producer/consumer/source, task or evidence pointer, and known limits with an owner. The 2026-11-29 rows move whole (commands, owner and source cells, DoD, evidence) to History, after their still-intended outcomes were mapped into the current rows.
+  - **F-17:** the fire-rating gate follows the data's recorded ceiling status; only `CLEARED_UNRATED_1906_LANDING_CEILING` clears it, and the framing, joist bay B, route and inspection holds stay.
+  - **F-22:** acceptance is the requested completeness and readable text (8 pt where the plan declares it), not a page count or file size.
+  - **F-04, F-31, F-32:** timing figures are dated observations, not requirements. **F-06, F-08:** tool-name parity and dictation endpoint checks are configuration evidence, not a tool effect or a correct transcript.
+  - **Sources:** §0.1, §0.3 and F-36 point to master-library `tools/unit4-specialist-plugin/` and the project `START-HERE.md` instead of the R5/R6 package text. F-29, F-31 and §3 rules 7 and 9 use the accepted skill routing, `u4bd` and the per-plan source/render map (`PLAN_SPECS`, or a stand-alone static source) instead of the prototype router, room-JSON hydration, five layers and adjacent HTML for every PDF.
+  - **§2.11:** installed changes (T1a, optional photos, intake) point to their receipts; T1b, T3 and ordinary use stay open (405; root coordinates).
+  - Versions, PIDs and release state point to `u4bd`, release receipts, `work-control/project-manager-state/CURRENT.md` and `START-HERE.md`. F-25's current contract keeps its meaning.
+- **Why:** Product-Contract-Current-vs-History-Repair-Plan-R1 (PC1–PC3, `ccca52cc`), accepted in the P5 amendment ("Product contract table — current requirements and historical evidence").
+- **Checked:** every line of the previous document is kept verbatim (current text or History) except the deliberately rewritten ones (header, §0 intro, §0.1 row 1, §1 intro, F-25 cells, §2.11 implementation state, §3 intro); all tables keep consistent column counts. No service, browser or model run.
+  - **Also:** §3 rule 4 no longer states fixed room and plan counts; the rule 11 example no longer names the old `~/Code/unit4-beads` ledger path; F-04 names the voice result fields that are pending release.
+  - **Conformance R1 (248392dd):** rule 11 runs the selected checks once through the verifier (the standalone unittest run is removed) and §4 adds "Checks by impact"; the historical F-25 row is restored whole from `dae6706a`; F-36 names the maintained notebook producer `tools/unit4-notebook-corpus/build_corpus_v3.py` and states the Ring-1 boundary semantically, with the 6.3.10 validator PASS and its coverage.
+
 ## 2026-12-04 — P5 product lookup: results are proposals; no-match keeps the current tile
 
 - **What:** the three kitchen lookup callers (`ks4-renderer.js`, `kitchen-floorplan-renderer.js`, `ks4-5step-guide.js`) read the backend's `unit4-product-lookup/2` result (405 contract R1 `0e91aea5`).
