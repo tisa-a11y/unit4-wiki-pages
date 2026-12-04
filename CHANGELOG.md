@@ -5,6 +5,26 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-04 — P4 S3 kitchen K-S4: printed guide bound to the plan data
+
+- **What:**
+  - **Data handling:** the K-S4 range-wall guide validates one plan input and applies it all-or-nothing. That covers 20 dimension, appliance and band facts plus the model names. A missing hold list or field rejects the input through `U4PlanNav.rejectPlanData`, and the guide keeps the last accepted revision.
+  - **Fact strip:** it leads the printed hold bar on every sheet. It shows the revision, each fact with its verify/provisional status, the run verdict, model notes and holds.
+  - **Conclusions recomputed from the facts:** run vs wall (scribe or over), hood clearance against the range maker's minimum and maximum, the lower/upper block bands, the 1-gang box band, and the tile area. Unknown inputs print "measure on site", "≈" and "unresolved". A dragged hood height is a labelled what-if.
+  - **Drawings:** the elevation, chimney cutaway and tile wall carry geometry markers, so their proportions are checked. Studs are drawn relative to the centreline.
+  - **Model-specific sheets** (bracket/chimney/duct/box, Viking gas limits) print "not reconciled" when the data names another model or value.
+- **Producer:** K-S4 `fact_bindings`, `ks4_derived_states`, string holds bound by position, the `#u4gBody`/`#u4gHoldStrip` observer scope, `baseline_literals`, and bare-fraction parsing.
+- **Checked:**
+  - repo data, an asymmetric run longer than a 64" wall with a new ceiling and hood, an unknown wall and hood height, another hood model, and a too-low hood: all complete, with each printed conclusion equal to the producer's recomputation;
+  - a missing hold list: rejected;
+  - browser: accepted, rejected and failed refresh each report correctly.
+- **Review R1 corrections (d1b98783):**
+  - **F1:** the hood box band in the drawing, the Step 3 status and the key-facts row now use the same derived record as the fact checks. An unknown hood height or box band prints "≈… (unresolved)" with Step 3 UNRESOLVED (amber), never PASS; a band outside the hood's range prints CHECK. An accepted zero floor build-up stays zero (`effectiveFloorT`).
+  - **F2:** the producer prints authored key/value rows outside the crew slots (e.g. key-facts: pressure test, anti-tip, box 1" proud for tile) as a two-column table under their title, in authored order; they count as printed items (K-S4 now 19/19).
+  - **F3:** K-S4 opts into the 8pt print minimum (`min_text_pt`); the box sub-label moves to two lines.
+  - Checked: repo data, box band 90–96 (prints 90"–93" + PASS everywhere), unknown hood (≈83"–86" unresolved), zero build-up (subfloor = AFF): all complete EN+ES, 5 sheets, 19/19.
+- **Known boundary:** the hidden blueprint renderer (ks4-renderer.js, S2) still loads the local data file on its own. It is not printed, and only the printed guide's acceptance counts.
+
 ## 2026-12-04 — P4 S3 attic: fire-rating gate from the plan data
 
 - **What:** the attic guide reads the ceiling fire-rating gate from `enclosure_rules.fire_rating_gate` in the plan data. With the recorded `CLEARED_UNRATED_1906_LANDING_CEILING`, the hold strip, framing subtitle and pre-cut check 2 say "unrated ceiling; measure joist bay B before cutting", not "confirm fire-rating". A missing or unknown gate stays a hold, and the on-page buttons are a local what-if. The producer recomputes the gate (`fire_gate`) and checks the printed state.
