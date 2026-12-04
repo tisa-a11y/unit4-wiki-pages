@@ -5,6 +5,32 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-04 — P5 product lookup: results are proposals; no-match keeps the current tile
+
+- **What:** the three kitchen lookup callers (`ks4-renderer.js`, `kitchen-floorplan-renderer.js`, `ks4-5step-guide.js`) read the backend's `unit4-product-lookup/2` result (405 contract R1 `0e91aea5`).
+  - **Never automatic:** a lookup never changes the selection by itself. A match shows as a proposal with "Use this tile". `ambiguous`, `no_match`, `unavailable`, an error, and any response without the declared `unit4-product-lookup/2` schema (read as an unconfirmed legacy result) all leave the current tile, box coverage, trim and waste unchanged.
+  - **Deliberate use:** "Use this tile" or a picked suggestion fills only the product's known fields. Unknown fields stay unknown instead of keeping the previous tile's values, trim and waste choices are left alone, and saving remains a separate step.
+  - **Offline suggestions:** need a positive match and are labelled "suggestions (not identified)". A photo is never matched offline.
+  - **Fields:** nullable fields and tri-state booleans; "false" strings no longer read as true. A stated non-tile `kind` never matches a tile request; `kind: "unspecified"` (kind not stated by the source) stays unknown, is shown as such and can still be chosen deliberately. Metal trim parts stay visible, flagged against the zero-metal rule, and are no longer removed or reworded.
+  - **Labels:** come from `source`, `method.used` and `identification` (verified catalog record or unverified model extraction), plus unknown/invalid fields, `unavailable_reason`, "link not opened" and project conflicts. Titles and hints in EN/ES no longer promise auto-fill.
+  - `docs/PRODUCT-FEATURES-AND-CONTRACTS.md` F-25: current contract and acceptance (identity, status, source and caller selection preservation); the historical evidence column stays dated history.
+  - **Source review R1 corrections (`1f46d2a3`):**
+    - **F1:** all three callers keep `kind: "unspecified"` products as unknown, selectable proposals. Only a declared `/2` schema is read as a contract outcome.
+    - **F2:** a selected product's own facts govern its dependent outputs.
+      - The renderer clears the previous size sketch on selection. An unknown-size product is not drawn ("Selected product size unknown: pattern not drawn"), and a size the user picks afterwards is labelled as their sketch, not the product's size.
+      - A selected product's bullnose count uses only its listed matching bullnose part or `bullnose_length_in`. When neither is listed, or bullnose is listed as not available, the count prints as unresolved.
+      - Without a selected product, the renderers' 8" piece and the guide's tile-long-side piece are labelled "assumed".
+      - The guide no longer clamps looked-up sizes to 1–24": a 24"×48" product is calculated as 24"×48". The pattern grid is not drawn below 1".
+      - The user's trim and waste choices are unchanged.
+    - **F3:** when the backend is unavailable, its reason, "link not opened", conflicts and guidance stay with the offline suggestions in the renderers. The guide keeps SKU, source URL, thickness, matching trim parts (with metal conflicts), source trim suggestions and invalid fields, and shows brand, SKU, parts and unknown fields. Its choice buttons add SKU and size, so same-name products are distinguishable.
+    - **R2 follow-up:** the guide keeps the chosen product as committed state (`tileSelected`), separate from lookup attempts. A later failed, ambiguous or unapplied lookup no longer changes the chosen product or its bullnose count (known or unresolved); only "Use this tile", a preset or a typed size changes it. Both renderers match a bullnose part on its type and name together, so a part typed "edge" but named "…bullnose…" counts.
+    - **Checked:** headless browser, lookup endpoint mocked, no real lookup.
+      - 33 of 33 focused checks pass, covering the R2 lifecycle and type/name matcher cases, unspecified kind, missing schema, size cleared and unknown-size label, sketch label, unresolved/assumed/12" bullnose, 24"×48" unclamped, SKU-distinguished candidates, and the reason and link fact kept with offline suggestions.
+      - The earlier R1 checks still pass.
+      - The K-S4 printed guide is byte-identical to the previous head except for its source stamp: EN+ES complete, 19/19.
+- **Why:** root decision (P5 amendment, product lookup fact integrity) and oversight plan R1 `ec3e3c9b`.
+- **Checked** (headless browser, lookup endpoint mocked; no real lookup or model call): all 3 callers keep the selection on no-match, unavailable, legacy, appliance and an unapplied match; offline suggestions only on a positive match; "Use this tile" sets the known fields and leaves box/bullnose unknown (no 10 sq ft / "available" carry-over); an unrelated photo leaves the guide's tile unchanged; the metal conflict is visible. K-S4 printed guide still complete EN+ES.
+
 ## 2026-12-04 — P4 S3 kitchen K-S4: printed guide bound to the plan data
 
 - **What:**

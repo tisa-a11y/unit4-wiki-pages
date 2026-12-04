@@ -4,6 +4,151 @@
   const params = new URLSearchParams(window.location.search);
   const U4_PRODUCT_LOOKUP_URL = (params.get("lookup_api") || "https://mac-mini.tailcf4007.ts.net").replace(/\/$/, "") + "/api/unit4/product-lookup";
 
+  /* P5 product lookup (root decision 957a68df; 405 contract unit4-product-lookup/2, R1 0e91aea5).
+     A lookup result is a proposal: it never becomes the tile selection by itself, and a no-match, ambiguous or
+     unavailable result leaves the current tile unchanged. A deliberate "Use this tile" or picked suggestion fills only
+     the product's known fields; unknown fields stay unknown instead of keeping the previous tile's values. */
+  function ks4Esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function ks4Tri(v) { if (v === true || v === false) return v; if (typeof v === "string") { const t = v.trim().toLowerCase(); if (t === "true") return true; if (t === "false") return false; } return null; }
+  function ks4Num(v) { if (v === null || v === undefined || v === "") return null; const n = Number(v); return Number.isFinite(n) && n > 0 ? n : null; }
+  function ks4LookupProduct(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const id = raw.identification && typeof raw.identification === "object" ? raw.identification : null;
+    const kind = raw.kind ? String(raw.kind) : null;
+    const METAL = /\b(schluter|jolly|metal|alumin(?:um|ium)|stainless|brass|chrome|nickel)\b/i;
+    const parts = Array.isArray(raw.matching_trim_parts) ? raw.matching_trim_parts.filter((x) => x && typeof x === "object").map((x) => ({
+      type: x.type ? String(x.type) : null, name: x.name ? String(x.name) : null, length_in: ks4Num(x.length_in), sku: x.sku ? String(x.sku) : null,
+      conflicts_zero_metal_rule: METAL.test(`${x.type || ""} ${x.name || ""}`)
+    })) : [];
+    return {
+      name: raw.name || raw.title ? String(raw.name || raw.title) : null,
+      brand: raw.brand ? String(raw.brand) : null,
+      sku: raw.sku ? String(raw.sku) : null,
+      source_url: raw.source_url && /^https?:\/\//i.test(String(raw.source_url)) ? String(raw.source_url) : null,
+      thickness_in: ks4Num(raw.thickness_in),
+      matching_trim_parts: parts,
+      recommended_trim_options: Array.isArray(raw.recommended_trim_options) ? raw.recommended_trim_options.filter(Boolean).map(String) : [],
+      invalid_fields: Array.isArray(raw.invalid_fields) ? raw.invalid_fields.map((f) => String((f && f.field) || f)).filter(Boolean) : [],
+      kind,
+      width_in: ks4Num(raw.width_in), height_in: ks4Num(raw.height_in), sqft_per_box: ks4Num(raw.sqft_per_box),
+      bullnose_available: ks4Tri(raw.bullnose_available), bullnose_length_in: ks4Num(raw.bullnose_length_in),
+      glazed_edge_available: ks4Tri(raw.glazed_edge_available),
+      recommended_pattern: raw.recommended_pattern ? String(raw.recommended_pattern) : null,
+      notes: raw.notes ? String(raw.notes) : null,
+      verified: !!(id && id.verified === true),
+      id_method: id && id.method ? String(id.method) : null,
+      provenance: id && id.provenance ? String(id.provenance) : null,
+      unknown_fields: Array.isArray(raw.unknown_fields) ? raw.unknown_fields.map(String) : [],
+      offline: !!raw.offline
+    };
+  }
+  function ks4NormalizeLookup(d) {
+    d = d && typeof d === "object" ? d : {};
+    /* "tile" and "unspecified" (kind not stated: unknown, still selectable) are kept; any other stated kind is not a tile. */
+    const isTile = (x) => x && (x.kind === null || x.kind === undefined || x.kind === "tile" || x.kind === "unspecified");
+    const cands = (Array.isArray(d.candidates) ? d.candidates : []).map(ks4LookupProduct).filter((x) => x && isTile(x));
+    const base = {
+      method: d.method && typeof d.method === "object" ? (d.method.used || null) : (d.method || null),
+      source: d.source && d.source !== "none" ? String(d.source) : null,
+      reason: d.unavailable_reason ? String(d.unavailable_reason) : null,
+      conflicts: Array.isArray(d.project_conflicts) ? d.project_conflicts.filter(Boolean).map((c) => String(c.detail || c.field || "")) : [],
+      guidance: d.zero_metal_trim_guidance ? String(d.zero_metal_trim_guidance) : null,
+      urlNotRetrieved: !!(d.input && d.input.url_supplied && d.input.url_retrieved === false)
+    };
+    /* Only a declared unit4-product-lookup/2 result is read as a contract outcome; anything else is an unconfirmed legacy result. */
+    if (d.schema === "unit4-product-lookup/2" && ["matched", "ambiguous", "no_match", "unavailable"].includes(d.outcome)) {
+      let prod = d.outcome === "matched" ? ks4LookupProduct(d.product) : null;
+      let outcome = d.outcome;
+      if (outcome === "matched" && (!prod || !isTile(prod))) { outcome = "no_match"; prod = null; }
+      return Object.assign(base, { outcome, proposal: prod, candidates: cands });
+    }
+    const legacy = d.product && d.ok !== false && d.outcome !== "no_match" && d.outcome !== "unavailable" ? [ks4LookupProduct(d.product)].filter((x) => x && isTile(x)) : [];
+    const all = legacy.concat(cands);
+    return Object.assign(base, { outcome: all.length ? "unconfirmed" : "unavailable", proposal: null, candidates: all });
+  }
+  function ks4OfflineTileSuggestions(txt) {
+    const low = String(txt || "").toLowerCase();
+    const out = [];
+    const ex = (name, w, h, box, bn, gl) => ({ name, kind: "tile", width_in: w, height_in: h, sqft_per_box: box, bullnose_available: bn, bullnose_length_in: null, glazed_edge_available: gl, recommended_pattern: null, notes: null, verified: false, id_method: "offline_catalog", provenance: null, unknown_fields: [], offline: true });
+    if (low.includes("zellige") || low.includes("cletile")) out.push(ex('Handmade Square 4"×4"', 4, 4, 5.4, false, true));
+    if (low.includes("cloe") || low.includes("bedrosians")) out.push(ex('Bedrosians Cloe 2.5"×8"', 2.5, 8, 10.8, true, null));
+    if (low.includes("fireclay")) out.push(ex('Fireclay 3"×12"', 3, 12, 10.0, true, true));
+    if (low.includes("heath")) out.push(ex('Heath 2"×6"', 2, 6, 10.0, false, true));
+    if (low.includes("subway") || low.includes("daltile")) out.push(ex('Ceramic Subway 3"×6"', 3, 6, 10.0, true, null));
+    const dm = low.match(/(\d+(?:[.\-]\d+)?)\s*(?:in\.?|-in-|-inch-|")?\s*(?:x|×|by|-x-)\s*(\d+(?:[.\-]\d+)?)/);
+    if (dm) {
+      const pw = parseFloat(dm[1].replace("-", ".")), ph = parseFloat(dm[2].replace("-", "."));
+      if (pw >= 1 && pw <= 24 && ph >= 1 && ph <= 24) {
+        const t = ex(`Size typed in the search: ${pw}"×${ph}"`, pw, ph, null, null, null);
+        t.id_method = "typed_size"; t.unknown_fields = ["sqft_per_box", "bullnose_available", "glazed_edge_available"];
+        out.push(t);
+      }
+    }
+    return out;
+  }
+  function ks4LookupNote(r, lang) {
+    const T = (en, es, ru) => (lang === "es" ? es : (lang === "ru" ? (ru || en) : en));
+    if (!r) return "";
+    const how = [...new Set([r.method, r.source].filter(Boolean))].map(ks4Esc).join(" · ");
+    const head = {
+      matched: T(`<b>Match found</b>${how ? ` (${how})` : ""} — not applied; use it only if it is the right tile.`, `<b>Coincidencia encontrada</b>${how ? ` (${how})` : ""} — no aplicada; úsala solo si es el azulejo correcto.`, `<b>Найдено совпадение</b>${how ? ` (${how})` : ""} — не применено.`),
+      ambiguous: T("<b>Several possible matches</b> — pick one below or refine the search. Current tile unchanged.", "<b>Varias coincidencias posibles</b> — elige una abajo o refina la búsqueda. El azulejo actual no cambió.", "<b>Несколько вариантов</b> — выберите ниже. Текущая плитка не изменена."),
+      no_match: T("<b>No match</b> — current tile unchanged.", "<b>Sin coincidencia</b> — el azulejo actual no cambió.", "<b>Нет совпадения</b> — текущая плитка не изменена."),
+      unavailable: T("<b>Lookup unavailable</b> — current tile unchanged.", "<b>Búsqueda no disponible</b> — el azulejo actual no cambió.", "<b>Поиск недоступен</b> — текущая плитка не изменена."),
+      unconfirmed: T("<b>Result not confirmed as a match</b> — pick it only if it is right. Current tile unchanged.", "<b>Resultado no confirmado</b> — elígelo solo si es correcto. El azulejo actual no cambió.", "<b>Результат не подтверждён</b> — текущая плитка не изменена."),
+      offline_suggestions: T("<b>Lookup unavailable</b> · suggestions from this page's examples (not identified). Current tile unchanged.", "<b>Búsqueda no disponible</b> · sugerencias de los ejemplos de esta página (no identificadas). El azulejo actual no cambió.", "<b>Поиск недоступен</b> · примеры на странице (не определены).")
+    }[r.outcome] || ks4Esc(r.outcome);
+    const lines = [head];
+    if (r.reason) lines.push(T("Reason: ", "Motivo: ", "Причина: ") + ks4Esc(r.reason));
+    if (r.urlNotRetrieved) lines.push(T("The link was not opened; the result does not come from that page.", "El enlace no se abrió; el resultado no viene de esa página.", "Ссылка не открывалась."));
+    if (r.proposal) lines.push(ks4ProductLine(r.proposal, lang));
+    r.conflicts.forEach((c) => lines.push(T("Conflicts with the zero-metal trim rule: ", "Choca con la regla sin metal: ", "Противоречит правилу без металла: ") + ks4Esc(c)));
+    if (r.guidance) lines.push(ks4Esc(r.guidance));
+    if (r.selected) lines.push(T("<b>Using</b> ", "<b>Usando</b> ", "<b>Выбрано</b> ") + ks4ProductLine(r.selected, lang) + T(" — local proposal, not saved.", " — propuesta local, sin guardar.", " — локально, не сохранено."));
+    return lines.join("<br>");
+  }
+  function ks4ProductLine(p, lang) {
+    const T = (en, es, ru) => (lang === "es" ? es : (lang === "ru" ? (ru || en) : en));
+    const tri = (v, y, n, u) => (v === true ? y : (v === false ? n : u));
+    const size = p.width_in && p.height_in ? `${p.width_in}"×${p.height_in}"` : T("size unknown", "medida desconocida", "размер неизвестен");
+    const box = p.sqft_per_box ? T(`${p.sqft_per_box} sf/box`, `${p.sqft_per_box} ft²/caja`, `${p.sqft_per_box} кв.фут/кор.`) : T("sf/box unknown", "ft²/caja desconocido", "кв.фут/кор. неизвестно");
+    const bn = tri(p.bullnose_available, T(`bullnose listed${p.bullnose_length_in ? ` (${p.bullnose_length_in}")` : ""}`, `bullnose listado${p.bullnose_length_in ? ` (${p.bullnose_length_in}")` : ""}`, "булноуз есть"), T("bullnose listed as not available", "bullnose listado como no disponible", "булноуза нет"), T("bullnose unknown", "bullnose desconocido", "булноуз неизвестен"));
+    const gl = tri(p.glazed_edge_available, T("glazed edge listed", "canto esmaltado listado", "глазурованный край есть"), T("glazed edge not available", "canto esmaltado no disponible", "глазурованного края нет"), T("glazed edge unknown", "canto esmaltado desconocido", "глазурованный край неизвестен"));
+    const id = p.offline ? T("offline example, not verified for your product", "ejemplo sin conexión, no verificado para tu producto", "офлайн-пример")
+      : (p.verified ? T("verified catalog record", "registro de catálogo verificado", "проверенная запись") + (p.provenance ? ` · ${ks4Esc(p.provenance)}` : "")
+        : (p.id_method === "model_extraction" ? T("model extraction (unverified)", "extracción del modelo (sin verificar)", "извлечено моделью (не проверено)") : T("no recorded provenance", "sin procedencia registrada", "без источника")));
+    const who = [p.brand, p.sku ? `SKU ${p.sku}` : null].filter(Boolean).map(ks4Esc).join(" · ");
+    const kindTxt = p.kind === "unspecified" ? T("; kind not stated by the source", "; tipo no indicado por la fuente", "; тип не указан") : "";
+    const unk = (p.unknown_fields || []).concat(p.invalid_fields || []);
+    const unkTxt = unk.length ? `<br><span>${T("Unknown: ", "Desconocido: ", "Неизвестно: ")}${unk.map(ks4Esc).join(", ")}</span>` : "";
+    const partsTxt = (p.matching_trim_parts || []).length ? `<br><span>${T("Trim parts listed: ", "Piezas de remate listadas: ", "Детали: ")}${p.matching_trim_parts.map((x) => `${ks4Esc(x.name || x.type || "?")}${x.length_in ? ` (${x.length_in}")` : ""}${x.sku ? ` ${ks4Esc(x.sku)}` : ""}${x.conflicts_zero_metal_rule ? T(" — conflicts with the zero-metal rule", " — choca con la regla sin metal", " — противоречит правилу") : ""}`).join(" · ")}</span>` : "";
+    const recTxt = (p.recommended_trim_options || []).length ? `<br><span>${T("Source trim suggestions: ", "Remates sugeridos por la fuente: ", "Рекомендации: ")}${p.recommended_trim_options.map(ks4Esc).join(", ")}</span>` : "";
+    return `<b>${ks4Esc(p.name || T("Unnamed product", "Producto sin nombre", "Без названия"))}</b>${who ? ` · ${who}` : ""} (${size}, ${box}; ${bn}; ${gl}; ${id}${kindTxt})${p.notes ? `<br><span>${ks4Esc(p.notes)}</span>` : ""}${partsTxt}${recTxt}${unkTxt}`;
+  }
+  function ks4LookupButtonsHtml() {
+    const r = state.tileLookup;
+    if (!r) return "";
+    const b = [];
+    if (r.proposal) b.push(`<button class="mini-btn primary" type="button" data-tlk="use">${L("Use this tile", "Usar este azulejo", "Использовать")}</button>`);
+    (r.candidates || []).slice(0, 4).forEach((c, i) => b.push(`<button class="mini-btn" type="button" data-tlk="c${i}">${ks4Esc(c.name || `${L("Option", "Opción", "Вариант")} ${i + 1}`)}${c.sku ? ` · ${ks4Esc(c.sku)}` : ""}${c.width_in && c.height_in ? ` · ${c.width_in}"×${c.height_in}"` : ""}</button>`));
+    return b.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${(r.candidates || []).length ? `<span style="align-self:center">${r.outcome === "matched" ? L("Other options:", "Otras opciones:", "Другие:") : L("Suggestions (not identified):", "Sugerencias (no identificadas):", "Варианты (не определены):")}</span>` : ""}${b.join("")}</div>` : "";
+  }
+  function ks4UseLookupProduct(p, how) {
+    if (!p) return;
+    state.tileProductKey = "lookup";
+    /* The chosen product is committed state, kept apart from later lookup attempts: only a deliberate use, a preset or a typed size changes it. */
+    state.tileSelected = p;
+    state.tileCustomName = p.name || "";
+    state.tileW = p.width_in;
+    state.tileH = p.height_in;
+    state.tileBoxSqft = p.sqft_per_box;
+    state.tilePriceSqft = null;
+    state.tileLookup = Object.assign({}, state.tileLookup, { selected: p, selectedHow: how, proposal: null, candidates: [] });
+    state.tileLookupNoteEn = ks4LookupNote(state.tileLookup, "en");
+    state.tileLookupNoteEs = ks4LookupNote(state.tileLookup, "es");
+    state.tileLookupNoteRu = ks4LookupNote(state.tileLookup, "ru");
+  }
+
   const I18N = {
     en: {
       brandTitle: "Unit 4 Binder",
@@ -190,6 +335,8 @@
     tileLookupNoteEn: "",
     tileLookupNoteEs: "",
     tileLookupNoteRu: "",
+    tileLookup: null,
+    tileSelected: null,
     tileSnapPreview: "",
     prevPlanBeforeManual: null,
     calcOpenByStep: {},
@@ -2776,8 +2923,9 @@
       };
 
       const hasTile = !!(Number(state.tileW) > 0 && Number(state.tileH) > 0);
-      const tw = hasTile ? Math.max(1, Math.min(24, Number(state.tileW))) : null;
-      const th = hasTile ? Math.max(1, Math.min(24, Number(state.tileH))) : null;
+      /* Use the size as given (a looked-up 24"×48" stays 24"×48"); the pattern grid is not drawn below 1" (see drawGrid). */
+      const tw = hasTile ? Number(state.tileW) : null;
+      const th = hasTile ? Number(state.tileH) : null;
       const shortSide = hasTile ? Math.min(tw, th) : 3;
       const longSide = hasTile ? Math.max(tw, th) : 6;
       const isSquare = hasTile ? (Math.abs(longSide - shortSide) < 0.05) : false;
@@ -2811,12 +2959,17 @@
       let edgeDescEn = "", edgeDescEs = "", edgeDescRu = "", cornerDetailSvg = "";
 
       if (state.tileTrim === "bullnose") {
-        const bnLen = Math.max(4, longSide);
-        const bnPcs = Math.ceil((trimTotalIn / bnLen) * 1.15);
+        /* A looked-up product uses only its own listed bullnose part or length; otherwise the count is unresolved.
+           A size preset or typed size has no product data, so its piece length is a stated assumption (tile long side). */
+        const selP = state.tileProductKey === "lookup" ? state.tileSelected : null;
+        const bnPart = selP && (selP.matching_trim_parts || []).find((x) => /bullnose/i.test(`${x.type || ""} ${x.name || ""}`) && x.length_in);
+        const bnLen = selP ? (selP.bullnose_available === false ? null : ((bnPart && bnPart.length_in) || selP.bullnose_length_in || null)) : Math.max(4, longSide);
+        const bnPcs = bnLen ? Math.ceil((trimTotalIn / bnLen) * 1.15) : null;
+        const bnWhy = selP && selP.bullnose_available === false ? L("bullnose listed as not available", "bullnose listado como no disponible", "булноуза нет") : L("matching bullnose length not listed", "largo del bullnose no listado", "длина булноуза не указана");
         trimCost = 0;
-        trimShortEn = `${bnPcs} bullnose pcs (${bnLen}")`;
-        trimShortEs = `${bnPcs} pzs bullnose (${bnLen}")`;
-        trimShortRu = `${bnPcs} шт. булноуз (${bnLen}")`;
+        trimShortEn = bnPcs ? `${bnPcs} bullnose pcs (${bnLen}"${selP ? "" : ", assumed"})` : `bullnose count unresolved: ${bnWhy}`;
+        trimShortEs = bnPcs ? `${bnPcs} pzs bullnose (${bnLen}"${selP ? "" : ", supuesto"})` : `cantidad de bullnose sin resolver: ${bnWhy}`;
+        trimShortRu = bnPcs ? `${bnPcs} шт. булноуз (${bnLen}")` : `количество булноуза не определено: ${bnWhy}`;
         edgeDescEn = "Factory rounded glazed bullnose finishes the Left edge cleanly right where the tile stops against the long flat painted wall — soft glazed edge, zero metal.";
         edgeDescEs = "El bullnose cerámico redondeado remata limpio el borde izquierdo justo donde termina el azulejo contra el muro plano pintado — borde curvo esmaltado, cero metal.";
         edgeDescRu = "Керамический булноуз со скруглённым глазурованным краем аккуратно завершает левый (южный) край плитки на плоской окрашенной стене — без металлических уголков.";
@@ -2829,7 +2982,7 @@
           <rect x="136" y="17" width="62" height="8" fill="#F4E3CA" stroke="#A15206" stroke-width="1.2"/>
           <path d="M 106 25 L 106 21 Q 106 17 112 17 L 136 17 L 136 25 Z" fill="#E8B878" stroke="#A15206" stroke-width="1.6"/>
           <text x="152" y="12" text-anchor="middle" font-size="6.6" font-weight="700" fill="#A15206">${L("ROUNDED BULLNOSE", "BULLNOSE CERÁMICO", "КЕРАМИЧЕСКИЙ БУЛНОУЗ")}</text>
-          <text x="210" y="24" font-size="7.0" font-weight="700" fill="#A15206">${L(`CERAMIC BULLNOSE (${bnPcs} PCS)`, `BULLNOSE (${bnPcs} PZS)`, `БУЛНОУЗ (${bnPcs} ШТ.)`)}</text>
+          <text x="210" y="24" font-size="7.0" font-weight="700" fill="#A15206">${bnPcs ? L(`CERAMIC BULLNOSE (${bnPcs} PCS)`, `BULLNOSE (${bnPcs} PZS)`, `БУЛНОУЗ (${bnPcs} ШТ.)`) : L("CERAMIC BULLNOSE (COUNT UNRESOLVED)", "BULLNOSE (CANTIDAD SIN RESOLVER)", "БУЛНОУЗ (КОЛ-ВО НЕ ОПРЕДЕЛЕНО)")}</text>
           <text x="210" y="35" font-size="6.3" fill="#485563">${L("Curved glazed edge · zero metal", "Borde esmaltado curvo · cero metal", "Глазурованный край · без металла")}</text>
           <text x="210" y="46" font-size="6.3" fill="#485563">${L("Stops cleanly on flat painted wall", "Termina limpio en el muro pintado", "Чистое примыкание к крашеной стене")}</text>
           <text x="60" y="51" text-anchor="middle" font-size="5.9" fill="#485563">${L("LONG PAINTED WALL", "MURO PLANO PINTADO", "КРАШЕНАЯ СТЕНА")}</text>
@@ -2911,7 +3064,8 @@
       const wallMidY = +(wy0 + hpx / 2).toFixed(1);
 
       let gridSvg = "";
-      if (hasTile) {
+      const drawGrid = hasTile && shortSide >= 1;
+      if (drawGrid) {
         const effW = (state.tileOrient === "vertical") ? shortSide : longSide;
         const effH = (state.tileOrient === "vertical") ? longSide : shortSide;
 
@@ -3183,7 +3337,7 @@
             ` : ""}
 
             <div style="font-size:11.5px;font-weight:700;color:var(--cobalt);margin-top:2px">
-              ${L("Product lookup (name, URL, or camera — checks trim parts too):", "Buscar producto (nombre, URL o cámara — revisa piezas de remate):", "Поиск плитки (название, ссылка или камера — проверяет доборные элементы):")}
+              ${L("Product lookup (name, URL or photo — shows a result for you to confirm; nothing changes until you use it):", "Buscar producto (nombre, URL o foto — muestra un resultado para que lo confirmes; nada cambia hasta que lo usas):", "Поиск плитки (название, ссылка или фото — результат нужно подтвердить; ничего не меняется, пока вы его не выберете):")}
             </div>
             <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
               <input id="tileUrlIn" type="text" value="${state.tileUrlInput.replace(/"/g, "&quot;")}" placeholder="${L("Paste store product URL or type tile name / SKU...", "Pega link de tienda o escribe nombre / SKU del azulejo...", "Вставьте ссылку магазина или введите название / артикул плитки…")}" style="flex:1;min-width:170px;height:31px;padding:0 9px;border-radius:6px;border:1px solid var(--rule-strong);background:var(--surface);font-size:12px;color:var(--ink)">
@@ -3194,7 +3348,7 @@
             ${(state.tileLookupNoteEn || state.tileSnapPreview) ? `
               <div style="display:flex;align-items:flex-start;gap:8px;padding:7px 9px;border-radius:6px;background:var(--surface);border:1px solid var(--rule);font-size:11.5px;color:var(--ink-2);line-height:1.45">
                 ${state.tileSnapPreview ? `<img src="${state.tileSnapPreview}" alt="${L("Tile label scan", "Escaneo de etiqueta", "Скан этикетки плитки")}" style="width:42px;height:42px;object-fit:cover;border-radius:5px;border:1px solid var(--rule);flex-shrink:0">` : ""}
-                <div>${L(state.tileLookupNoteEn, state.tileLookupNoteEs, state.tileLookupNoteRu || state.tileLookupNoteEn)}</div>
+                <div>${L(state.tileLookupNoteEn, state.tileLookupNoteEs, state.tileLookupNoteRu || state.tileLookupNoteEn)}${ks4LookupButtonsHtml()}</div>
               </div>
             ` : ""}
 
@@ -3268,6 +3422,7 @@
           const p = TILE_PRESETS[k];
           if (!p) return;
           state.tileProductKey = k;
+          state.tileSelected = null;
           state.tileW = p.w;
           state.tileH = p.h;
           state.tileBoxSqft = p.box;
@@ -3279,6 +3434,7 @@
           state.tileLookupNoteEn = "";
           state.tileLookupNoteEs = "";
           state.tileLookupNoteRu = "";
+          state.tileLookup = null;
           renderDrawer();
         };
       });
@@ -3288,110 +3444,37 @@
         renderDrawer();
       };
 
-      // Live Backend-Wired Product Search / URL Fetch / Camera Vision Lookup (with include_retail_estimate: true + trim parts check!)
+      // Product lookup: the result is shown as a proposal; nothing is applied until "Use this tile" or a picked suggestion.
       async function runProductLookup(payload, rawInput, fileName) {
         state.tileLookupBusy = true;
         renderDrawer();
-
+        let r = null;
         try {
           const ctrl = new AbortController();
           const timer = setTimeout(() => ctrl.abort(), 14000);
           const resp = await fetch(U4_PRODUCT_LOOKUP_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(Object.assign({
-              category: "tile",
-              check_matching_trim_parts: true
-            }, payload)),
+            body: JSON.stringify(Object.assign({ category: "tile", check_matching_trim_parts: true }, payload)),
             signal: ctrl.signal
           });
           clearTimeout(timer);
-          if (resp.ok) {
-            const data = await resp.json();
-            if (data && data.ok && data.product) {
-              const p = data.product;
-              state.tileProductKey = "backend";
-              state.tileCustomName = p.name || rawInput || fileName || "Product";
-              if (Number(p.width_in) > 0) state.tileW = Number(p.width_in);
-              if (Number(p.height_in) > 0) state.tileH = Number(p.height_in);
-              if (Number(p.sqft_per_box) > 0) state.tileBoxSqft = Number(p.sqft_per_box);
-              state.tilePriceSqft = null;
-              if (p.recommended_pattern && ["stacked", "brick", "third"].includes(p.recommended_pattern)) state.tilePattern = p.recommended_pattern;
-
-              const hasBn = !!p.bullnose_available;
-              const hasGl = !!p.glazed_edge_available;
-              const partsEn = hasBn
-                ? `<b>Matching parts found:</b> Ceramic bullnose available${p.bullnose_length_in ? ` (${p.bullnose_length_in}")` : ""}${hasGl ? " · Glazed-edge pieces available" : ""}.`
-                : (hasGl
-                  ? `<b>Matching parts check:</b> No matching bullnose listed — factory <b>glazed-edge</b> pieces available. Other zero-metal options: ceramic pencil/quarter-round or painted Edwardian wood trim.`
-                  : `<b>No matching trim pieces found for this tile:</b> Skip metal trim — use <b>painted Edwardian wood trim</b>, a coordinated <b>ceramic pencil / quarter-round</b>, or ask if <b>factory glazed-edge</b> is offered (a 45° mitered edge only works if wrapping an outside corner with a return strip).`);
-              const partsEs = hasBn
-                ? `<b>Piezas de remate encontradas:</b> Bullnose cerámico disponible${p.bullnose_length_in ? ` (${p.bullnose_length_in}")` : ""}${hasGl ? " · Canto esmaltado disponible" : ""}.`
-                : (hasGl
-                  ? `<b>Revisión de remates:</b> Sin bullnose — hay piezas con <b>canto esmaltado</b> de fábrica. Otras opciones sin metal: lápiz/cuarto bocel cerámico o madera pintada.`
-                  : `<b>No se encontraron molduras a juego para este azulejo:</b> Sin metal — usa <b>madera pintada Edwardian</b>, un <b>lápiz / cuarto bocel cerámico</b> que combine o pregunta por <b>canto esmaltado</b> (el corte 45° solo aplica si envuelve una esquina exterior con retorno).`);
-
-              const priceTxt = "";
-              state.tileLookupNoteEn = `<b>Live lookup (${data.source || "backend"}):</b> ${state.tileCustomName} (${state.tileW}"×${state.tileH}"${state.tileBoxSqft ? `, ${state.tileBoxSqft} sf/box` : ""}${priceTxt}).<br>${partsEn}${p.notes ? `<br><span>${p.notes}</span>` : ""}`;
-              state.tileLookupNoteEs = `<b>Búsqueda en vivo (${data.source || "backend"}):</b> ${state.tileCustomName} (${state.tileW}"×${state.tileH}"${state.tileBoxSqft ? `, ${state.tileBoxSqft} ft²/caja` : ""}${priceTxt}).<br>${partsEs}${p.notes ? `<br><span>${p.notes}</span>` : ""}`;
-              state.tileLookupBusy = false;
-              renderDrawer();
-              return;
-            }
-          }
+          if (resp.ok) r = ks4NormalizeLookup(await resp.json());
         } catch (_) {
-          // Graceful fallback below if offline or preview sandbox blocks network
+          r = null;
         }
-
-        const txt = (rawInput || fileName || "").trim();
-        const low = txt.toLowerCase();
-        let matchedName = "", w = state.tileW, h = state.tileH, box = state.tileBoxSqft, price = state.tilePriceSqft;
-        let bnAvail = true, glAvail = false;
-
-        if (low.includes("zellige") || low.includes("cletile")) {
-          w = 4; h = 4; box = 5.4; bnAvail = false; glAvail = true; matchedName = 'Handmade Square 4"×4"';
-        } else if (low.includes("cloe") || low.includes("bedrosians")) {
-          w = 2.5; h = 8; box = 10.8; bnAvail = true; matchedName = 'Bedrosians Cloe 2.5"×8"';
-        } else if (low.includes("fireclay")) {
-          w = 3; h = 12; box = 10.0; bnAvail = true; glAvail = true; matchedName = 'Fireclay 3"×12"';
-        } else if (low.includes("heath")) {
-          w = 2; h = 6; box = 10.0; bnAvail = false; glAvail = true; matchedName = 'Heath 2"×6"';
-        } else if (low.includes("subway") || low.includes("homedepot") || low.includes("daltile") || low.includes("lowes")) {
-          w = 3; h = 6; box = 10.0; bnAvail = true; matchedName = 'Ceramic Subway 3"×6"';
+        if (!r || r.outcome === "unavailable") {
+          const off = (rawInput || "").trim() ? ks4OfflineTileSuggestions(rawInput) : [];
+          r = Object.assign({ outcome: "unavailable", proposal: null, candidates: [], method: null, source: null, reason: null, conflicts: [], guidance: null, urlNotRetrieved: false }, r || {});
+          if (off.length) Object.assign(r, { outcome: "offline_suggestions", candidates: off, backendMethod: r.method || null, method: "offline_catalog" });
         }
-
-        const dimMatch = low.match(/(\d+(?:[.\-]\d+)?)\s*(?:in\.?|-in-|-inch-)?\s*(?:x|by|-x-)\s*(\d+(?:[.\-]\d+)?)/);
-        if (dimMatch) {
-          const pw = parseFloat(dimMatch[1].replace("-", "."));
-          const ph = parseFloat(dimMatch[2].replace("-", "."));
-          if (pw >= 1 && pw <= 24 && ph >= 1 && ph <= 24) {
-            w = pw; h = ph;
-            if (!matchedName) matchedName = `${txt.slice(0, 34)} (${w}"×${h}")`;
-          }
-        }
-        if (!matchedName) matchedName = fileName ? `Photo (${fileName})` : (txt.slice(0, 38) || "Custom tile");
-
-        state.tileProductKey = "url";
-        state.tileCustomName = matchedName;
-        if (w) state.tileW = w;
-        if (h) state.tileH = h;
-        if (box) state.tileBoxSqft = box;
-        state.tilePriceSqft = null;
+        /* A new lookup is only an attempt or proposal: it never replaces the committed selection or its dependent figures. */
+        if (state.tileProductKey === "lookup" && state.tileSelected) r.selected = state.tileSelected;
+        state.tileLookup = r;
+        state.tileLookupNoteEn = ks4LookupNote(r, "en");
+        state.tileLookupNoteEs = ks4LookupNote(r, "es");
+        state.tileLookupNoteRu = ks4LookupNote(r, "ru");
         state.tileLookupBusy = false;
-
-        const fallbackTrimEn = bnAvail
-          ? `<b>Trim parts check:</b> Matching ceramic bullnose / quarter-round typically available — verify SKU on store page.`
-          : `<b>No matching bullnose typically made for this tile:</b> Use <b>painted wood trim</b>, a coordinated <b>ceramic pencil/quarter-round</b>, or order <b>glazed-edge</b> pieces (a 45° miter only works if wrapping an outside corner).`;
-        const fallbackTrimEs = bnAvail
-          ? `<b>Revisión de remates:</b> Suele tener bullnose / cuarto bocel cerámico a juego — confirma en la ficha del producto.`
-          : `<b>Suele NO tener bullnose a juego:</b> Usa <b>madera pintada Edwardian</b>, un <b>lápiz / cuarto bocel cerámico</b> o pide <b>canto esmaltado</b> (el corte 45° solo aplica si envuelve una esquina exterior).`;
-
-        const fallbackTrimRu = bnAvail
-          ? `<b>Проверка доборов:</b> В серии обычно есть керамический булноуз / четверть круга — уточните артикул на карточке товара.`
-          : `<b>В серии обычно НЕТ булноуза:</b> Используйте <b>крашеную планку Edwardian</b>, <b>керамический карандаш</b> или <b>глазурованный торец</b>.`;
-        state.tileLookupNoteEn = `<b>${matchedName}</b>${w && h ? ` (${w}"×${h}"${box ? `, ${box} sf/box` : ""})` : ""}.<br>${fallbackTrimEn}`;
-        state.tileLookupNoteEs = `<b>${matchedName}</b>${w && h ? ` (${w}"×${h}"${box ? `, ${box} ft²/caja` : ""})` : ""}.<br>${fallbackTrimEs}`;
-        state.tileLookupNoteRu = `<b>${matchedName}</b>${w && h ? ` (${w}"×${h}"${box ? `, ${box} кв.фут/кор.` : ""})` : ""}.<br>${fallbackTrimRu}`;
         renderDrawer();
       }
 
@@ -3421,13 +3504,24 @@
         reader.readAsDataURL(f);
       };
 
+      document.querySelectorAll("[data-tlk]").forEach((btn) => {
+        btn.onclick = () => {
+          const r = state.tileLookup;
+          if (!r) return;
+          const k = btn.dataset.tlk;
+          if (k === "use") ks4UseLookupProduct(r.proposal, "used lookup match");
+          else ks4UseLookupProduct((r.candidates || [])[Number(k.slice(1))], "picked suggestion");
+          renderDrawer();
+        };
+      });
+
       // Wire custom inputs (only mounted when + Add custom is toggled open)
       const wIn = document.getElementById("tileWIn");
       const hIn = document.getElementById("tileHIn");
       const bIn = document.getElementById("tileBoxIn");
       const pIn = document.getElementById("tilePriceIn");
-      if (wIn) wIn.onchange = (e) => { state.tileW = e.target.value ? Number(e.target.value) : null; state.tileProductKey = "custom"; state.tileCustomName = ""; renderDrawer(); };
-      if (hIn) hIn.onchange = (e) => { state.tileH = e.target.value ? Number(e.target.value) : null; state.tileProductKey = "custom"; state.tileCustomName = ""; renderDrawer(); };
+      if (wIn) wIn.onchange = (e) => { state.tileW = e.target.value ? Number(e.target.value) : null; state.tileProductKey = "custom"; state.tileSelected = null; state.tileCustomName = ""; renderDrawer(); };
+      if (hIn) hIn.onchange = (e) => { state.tileH = e.target.value ? Number(e.target.value) : null; state.tileProductKey = "custom"; state.tileSelected = null; state.tileCustomName = ""; renderDrawer(); };
       if (bIn) bIn.onchange = (e) => { state.tileBoxSqft = e.target.value ? Number(e.target.value) : null; renderDrawer(); };
       if (pIn) pIn.onchange = (e) => { state.tilePriceSqft = e.target.value ? Number(e.target.value) : null; renderDrawer(); };
 
