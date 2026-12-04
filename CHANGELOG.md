@@ -11,11 +11,13 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 - **Why:** Tisa's ruling RUL-20261202-03 (attic SPEC: Gate 1 cleared); 405 observed the stale line in the first published pair.
 - **Print composition (delivered PDF review R1, 79f39a12):**
   - AH-04 checks print the title in bold over its explanation. The guide marks `u4h-check-title` and `u4h-check-desc`, and the producer keeps that boundary.
-  - The attic opts in to a wider drawing column (`diagram_ratio` 2.3). With the map's smallest callouts raised to about 7 units, map labels print at about 7–8pt, up from 4.2–5.8pt.
+  - The attic opts in to a wider drawing column (`diagram_ratio` 2.3).
+  - **Minimum printed text (review R2, root's ≥8pt decision):** a plan may declare `min_text_pt`; the attic declares 8.0. The producer raises the sheet's HTML text to that size. A print-time script measures each drawing's fitted scale and raises any SVG label that would print smaller, recording the result in the manifest (`min_text`). The attic map, framing and lid labels are laid out for that size: two-line map title, rotated Laundry label, one closet label above its box, wider equipment labels, a larger compass, a two-line walkway ribbon, and AH-02/AH-03 captions moved clear of the drawings. Geometry and content are unchanged.
   - The cable-guard label moves to two lines in the hallway, clear of the room and landing labels.
-  - Other plans keep their layout.
+  - Other plans keep their layout; the dining HTML is byte-identical.
+- **Fire gate status (review R2):** the guide and the producer use one explicit table of supported statuses. Only `CLEARED_UNRATED_1906_LANDING_CEILING` clears the gate; any other value, including `UNRATED_PENDING_CONFIRMATION`, stays a hold.
 - **Fire wording:** the fire-door alternatives (lid hardware, lumber list, framing notes) also follow the data's fire-rating gate.
-- **Checked:** repo data complete, printing `non_rated` with 0 "confirm fire-rating" phrases. The gate-missing case is complete and prints `hold`. The merged guide (88e2be0) is incomplete under the new check.
+- **Checked:** EN and ES complete, 4 sheets, 19/19 items; smallest printed text 8.0pt (HTML and SVG) on both. Repo data complete, printing `non_rated` with 0 "confirm fire-rating" phrases. The gate-missing case is complete and prints `hold`. The merged guide (88e2be0) is incomplete under the new check.
 
 ## [2026-12-04 — Attic printed guide bound to the plan data; producer checks the printed slots (P4 S3, `jg-gcl.61.4`)]
 - **What:**
