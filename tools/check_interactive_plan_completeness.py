@@ -78,6 +78,59 @@ PLAN_WEEKDAY_RE = re.compile(
     re.IGNORECASE,
 )
 ISO_DATE_PROP_RE = re.compile(r"""\bdate\s*:\s*['"]\d{4}-\d{2}-\d{2}['"]""")
+# Scope of the crew/date rule (root R2 context-fidelity contract, 928e9d79): it targets dates and crew names a plan
+# AUTHORS as a schedule or assignment. A source-attributed fact (a recorded date, a negative crew decision such as
+# "Ervin & Joel are NOT doing tile"), a hold, and issue/provenance stamps are facts, not assignments, and stay.
+# Seed JSON: only authored assignment/scheduling fields are checked; derived site_state/status_sync are skipped.
+ASSIGNMENT_KEY_RE = re.compile(
+    r"^(?:owner|owners|assignee|assignees|assigned_to|assigned|crew|crew_lead|installer|who|"
+    r"scheduled_date|scheduled_for|scheduled_day|schedule|shift|shift_date|start_date|due|due_date|date)$",
+    re.IGNORECASE,
+)
+DERIVED_SEED_KEYS = {"site_state", "status_sync"}
+# Plan files: a date right after an issue/provenance word is a stamp, not a volatile shift date.
+PROVENANCE_CONTEXT_RE = re.compile(
+    r"(?:issued?|issue\s+date|rev(?:ision)?\b|source|recorded|as\s+of|updated|generated|provenance|"
+    r"read\s*back|readback|reported|built|published|emitido|revisi[oó]n|fuente|actualizado)[^\n]{0,40}$",
+    re.IGNORECASE,
+)
+
+
+def _first_unstamped(pattern: "re.Pattern[str]", text: str) -> "Optional[re.Match[str]]":
+    """First match of a date pattern that is not an issue/provenance stamp."""
+    for m in pattern.finditer(text):
+        if not PROVENANCE_CONTEXT_RE.search(text[max(0, m.start() - 60):m.start()]):
+            return m
+    return None
+
+
+def _authored_assignment_values(node: Any, path: str = "") -> List[Tuple[str, str]]:
+    """(path, text) for every string in an authored assignment/scheduling field, outside derived copies."""
+    out: List[Tuple[str, str]] = []
+    if isinstance(node, Mapping):
+        for k, v in node.items():
+            if not path and k in DERIVED_SEED_KEYS:
+                continue
+            sub = f"{path}.{k}" if path else str(k)
+            if ASSIGNMENT_KEY_RE.match(str(k)):
+                for _, txt in _all_strings(v, sub):
+                    out.append((sub, txt))
+            else:
+                out.extend(_authored_assignment_values(v, sub))
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            out.extend(_authored_assignment_values(v, f"{path}[{i}]"))
+    return out
+
+
+def _all_strings(node: Any, path: str) -> List[Tuple[str, str]]:
+    if isinstance(node, str):
+        return [(path, node)]
+    if isinstance(node, Mapping):
+        return [x for k, v in node.items() for x in _all_strings(v, f"{path}.{k}")]
+    if isinstance(node, list):
+        return [x for i, v in enumerate(node) for x in _all_strings(v, f"{path}[{i}]")]
+    return []
 JB_TAG_RE = re.compile(r"\bJB-[A-Z0-9-]+\b")
 ATTIC_JB_RE = re.compile(r"\bJB-(?:KIT|BATH|SMOKE|LAUNDRY|COMMON)[A-Z0-9-]*\b")
 ATTIC_GUARD_RE = re.compile(
@@ -179,18 +232,18 @@ def _scan_text_hygiene(
             errors.append(
                 f"{label}: hardcodes crew name {m_crew.group(0)!r} inside plan (state physical steps & prerequisites only)"
             )
-        m_date = VOLATILE_SHIFT_DATE_RE.search(raw_text if is_plan_dir_file else scan_target)
+        m_date = _first_unstamped(VOLATILE_SHIFT_DATE_RE, raw_text if is_plan_dir_file else scan_target)
         if m_date:
             errors.append(
                 f"{label}: hardcodes shift date {m_date.group(0)!r} inside plan (keep volatile schedule dates out of plans)"
             )
         if is_plan_dir_file:
-            m_day = PLAN_WEEKDAY_RE.search(raw_text)
+            m_day = _first_unstamped(PLAN_WEEKDAY_RE, raw_text)
             if m_day:
                 errors.append(
                     f"{label}: hardcodes volatile weekday {m_day.group(0)!r} inside plan (use 'on site' / 'en obra')"
                 )
-            m_iso = ISO_DATE_PROP_RE.search(raw_text)
+            m_iso = _first_unstamped(ISO_DATE_PROP_RE, raw_text)
             if m_iso:
                 errors.append(
                     f"{label}: hardcodes ISO date property {m_iso.group(0)!r} inside plan JS"
@@ -324,12 +377,13 @@ def _validate_seed_json(
         return info
 
     raw = seed_path.read_text(encoding="utf-8")
+    # Every other hygiene check still reads the whole seed; the crew/date rule is scoped below.
     _scan_text_hygiene(
         raw,
         "",
         str(seed_path),
         errors,
-        forbid_crew_and_dates=forbid_crew_and_dates,
+        forbid_crew_and_dates=False,
         forbid_bulk_master_plans=forbid_bulk_master_plans,
     )
 
@@ -338,6 +392,19 @@ def _validate_seed_json(
     except json.JSONDecodeError as exc:
         errors.append(f"{seed_path}: invalid JSON ({exc})")
         return info
+
+    if forbid_crew_and_dates:
+        for fpath, txt in _authored_assignment_values(data):
+            m_crew = HARDCODED_CREW_RE.search(txt)
+            if m_crew:
+                errors.append(
+                    f"{seed_path}: {fpath} assigns crew name {m_crew.group(0)!r} in an authored plan field (state physical steps & prerequisites only)"
+                )
+            m_date = _first_unstamped(VOLATILE_SHIFT_DATE_RE, txt)
+            if m_date:
+                errors.append(
+                    f"{seed_path}: {fpath} schedules shift date {m_date.group(0)!r} in an authored plan field (keep volatile schedule dates out of plans)"
+                )
 
     if not isinstance(data, Mapping):
         errors.append(f"{seed_path}: root JSON value must be an object")

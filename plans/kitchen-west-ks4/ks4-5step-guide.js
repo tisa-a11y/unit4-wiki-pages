@@ -1595,7 +1595,7 @@
      backticks are formatting. The governing hold text itself is not changed. */
   function ks4HoldHtml(text) {
     const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
-    const fmt = (seg) => ks4Esc(seg).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "$1");
+    const fmt = (seg) => ks4Esc(seg).replace(/\*\*(.+?)\*\*/g, (_, t) => "<strong>" + t + "</strong>").replace(/`([^`]+)`/g, (_, t) => t);
     let out = "", last = 0, m;
     while ((m = LINK.exec(text))) {
       out += fmt(text.slice(last, m.index));
