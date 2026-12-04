@@ -91,6 +91,8 @@ PLAN_SPECS: List[Dict[str, Any]] = [
         "kicker_en": "1231 11th Ave Unit 4 · Attic Hatch & Catwalk Reference Plan (dimensions from the plan data printed on each sheet)",
         "kicker_es": "1231 11th Ave Unidad 4 · Plano Imprimible Escotilla del Ático y Pasillo (medidas de los datos del plano en cada hoja)",
         # P4 S3: the printed guide binds these input facts; acceptance observes the printed slots and drawing.
+        # the attic map is wide and its notes column short: give the drawing the width so callouts stay legible
+        "diagram_ratio": 2.3,
         "fact_bindings": {
             "file": "attic-hatch-plan-data.json",
             "facts": [
@@ -334,9 +336,13 @@ EXTRACT_TAB_JS = r"""
     }
   }
 
+  // An action authored as a title plus an explanation keeps that boundary ("title\nexplanation").
   const actions = [...root.querySelectorAll('.u4h-check-row, label.u4b-check, .step-check-item, .check-row')]
     .filter(isVisible)
-    .map(a => spacedText(a))
+    .map(a => {
+      const t = a.querySelector('.u4h-check-title'), d = a.querySelector('.u4h-check-desc');
+      return t && d ? (spacedText(t) + '\n' + spacedText(d)).trim() : spacedText(a);
+    })
     .filter(Boolean);
 
   // Extract every visible data table and every row (P4 S1: paginate, never cap)
@@ -509,6 +515,7 @@ html, body {
 .main-grid {
   display: grid; grid-template-columns: 1.38fr 1fr; gap: 7px; flex: 1; min-height: 0;
 }
+.pg-action-body { display: block; margin: 1px 0 2px 12px; color: #334155; }
 .main-grid.full-table {
   grid-template-columns: 1fr;
 }
@@ -674,6 +681,14 @@ def esc(s: Any) -> str:
     return html.escape(no_scale_claim(s), quote=True)
 
 
+def fmt_action(a: str) -> str:
+    """One printed action: a bold title over its explanation when the guide authored both."""
+    title, _, body = a.partition("\n")
+    if body.strip():
+        return f'<li class="pg-item">☐ <strong>{esc(title)}</strong><br><span class="pg-action-body">{esc(body)}</span></li>'
+    return f'<li class="pg-item">☐ {esc(a)}</li>'
+
+
 def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any]], source_note: str = "") -> str:
     is_es = lang == "es"
     doc_title = spec["title_es"] if is_es else spec["title_en"]
@@ -717,7 +732,7 @@ def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any
 
         if p.get("actions"):
             hdr_act = "Pasos en Orden Exacto" if is_es else "Step-by-Step Execution Order"
-            items = "".join(f'<li class="pg-item">☐ {esc(a)}</li>' for a in p["actions"])
+            items = "".join(fmt_action(a) for a in p["actions"])
             rhs_parts.append(f'<div class="pg-list"><strong>{hdr_act}:</strong><ul class="chk-list">{items}</ul></div>')
 
         for tbl in p.get("tables", []):
@@ -737,8 +752,10 @@ def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any
             if p.get("stepSub"):
                 draw_hdr += f" · {p['stepSub']}"
             spec_hdr = "Especificaciones, Medidas y Verificación" if is_es else "Specifications, Measurements & Field Checks"
+            ratio = spec.get("diagram_ratio")
+            grid_style = f' style="grid-template-columns: {float(ratio):.2f}fr 1fr"' if ratio else ""
             grid_html = (
-                f'<div class="main-grid">'
+                f'<div class="main-grid"{grid_style}>'
                 f'<div class="card"><h2>{esc(draw_hdr)}</h2><div class="svg-box">{p["bestSvg"]}</div></div>'
                 f'<div class="card spec" data-cont-title="{esc(spec_hdr)}"><h2>{esc(spec_hdr)}</h2>{"".join(rhs_parts)}</div>'
                 f'</div>'

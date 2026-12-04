@@ -453,7 +453,7 @@
       "</g>" +
 
       '<rect x="' + px(66) + '" y="' + py(34) + '" width="' + +(81 * SC).toFixed(1) + '" height="' + +(74 * SC).toFixed(1) + '" rx="3" fill="#fdf6e7" stroke="#9a5b06" stroke-width="1.4" stroke-dasharray="5 3"/>' +
-      '<text x="' + px(106.5) + '" y="' + py(44) + '" text-anchor="middle" font-size="5.8" font-weight="800" fill="#9a5b06">' + L("DOOR 4 LANDING", "DESCANSO PUERTA 4", "ПЛОЩАДКА ДВЕРИ 4") + "</text>" +
+      '<text x="' + px(99) + '" y="' + py(44) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#9a5b06">' + L("DOOR 4 LANDING", "DESCANSO PUERTA 4", "ПЛОЩАДКА ДВЕРИ 4") + "</text>" +
       '<line x1="' + px(147) + '" y1="' + py(58) + '" x2="' + px(147) + '" y2="' + py(94) + '" stroke="#1f5f7a" stroke-width="2.4"/>' +
       '<path d="M ' + px(147) + " " + py(94) + " A " + +(26 * SC).toFixed(1) + " " + +(26 * SC).toFixed(1) + " 0 0 0 " + px(173) + " " + py(58) + '" fill="none" stroke="#1f5f7a" stroke-width="1" stroke-dasharray="3 2"/>' +
 
@@ -470,15 +470,16 @@
       '<line x1="' + px(140) + '" y1="' + py(64) + '" x2="' + px(198) + '" y2="' + py(64) + '" stroke="#7c4d12" stroke-width="2.0" stroke-dasharray="6 2"/>' +
       '<line x1="' + px(140) + '" y1="' + py(84) + '" x2="' + px(198) + '" y2="' + py(84) + '" stroke="#7c4d12" stroke-width="2.0" stroke-dasharray="6 2"/>' +
       '<line x1="' + px(294) + '" y1="' + py(96) + '" x2="' + px(352) + '" y2="' + py(96) + '" stroke="#7c4d12" stroke-width="2.0" stroke-dasharray="6 2"/>' +
-      '<text x="' + px(188) + '" y="' + py(52) + '" text-anchor="middle" font-size="5.3" font-weight="800" fill="#7c4d12">' + L("1×2 wood guards (0 roof screws)", "Guardacables 1×2 (0 tornillos techo)", "Бруски 1×2 (0 винтов в крышу)") + "</text>" +
+      '<text x="' + px(203) + '" y="' + py(93) + '" text-anchor="start" font-size="7.4" font-weight="800" fill="#7c4d12">' + L("1×2 wood guards", "Guardacables 1×2", "Бруски 1×2") + "</text>" +
+      '<text x="' + px(203) + '" y="' + py(102) + '" text-anchor="start" font-size="7.0" font-weight="700" fill="#7c4d12">' + L("(0 roof screws)", "(0 tornillos al techo)", "(0 винтов в крышу)") + "</text>" +
 
       '<rect x="' + px(279.1) + '" y="' + py(5.4) + '" width="' + +(36.3 * SC).toFixed(1) + '" height="' + +(82.6 * SC).toFixed(1) + '" fill="#fbfcfb" stroke="#8a969b" stroke-width="1.2"/>' +
-      '<text x="' + px(297.2) + '" y="' + py(47) + '" text-anchor="middle" font-size="6.0" font-weight="700" fill="#5d686d">' + L("Laundry", "Lav.", "Прач.") + "</text>" +
+      '<text x="' + px(297.2) + '" y="' + py(47) + '" text-anchor="middle" font-size="7.2" font-weight="700" fill="#5d686d">' + L("Laundry", "Lav.", "Прач.") + "</text>" +
 
       '<rect x="' + clX + '" y="' + clY + '" width="' + clW + '" height="' + clH + '" rx="2.5" fill="#fdf6e7" stroke="#9a5b06" stroke-width="1.5" stroke-dasharray="4 2"/>' +
-      '<text x="' + clMidX + '" y="' + (clY + 26).toFixed(1) + '" text-anchor="middle" font-size="5.4" font-weight="800" fill="#9a5b06">' + L("Temp.", "Clóset", "Врем.") + "</text>" +
-      '<text x="' + clMidX + '" y="' + (clY + 34).toFixed(1) + '" text-anchor="middle" font-size="5.4" font-weight="800" fill="#9a5b06">' + L("Closet", "temp.", "шкаф") + "</text>" +
-      '<text x="' + clMidX + '" y="' + (clY + 42).toFixed(1) + '" text-anchor="middle" font-size="5.0" font-weight="700" fill="#9a5b06">' + L("(Open)", "(Abierto)", "(откр.)") + "</text>" +
+      '<text x="' + clMidX + '" y="' + (clY + 26).toFixed(1) + '" text-anchor="middle" font-size="6.8" font-weight="800" fill="#9a5b06">' + L("Temp.", "Clóset", "Врем.") + "</text>" +
+      '<text x="' + clMidX + '" y="' + (clY + 34).toFixed(1) + '" text-anchor="middle" font-size="6.8" font-weight="800" fill="#9a5b06">' + L("Closet", "temp.", "шкаф") + "</text>" +
+      '<text x="' + clMidX + '" y="' + (clY + 42).toFixed(1) + '" text-anchor="middle" font-size="6.0" font-weight="700" fill="#9a5b06">' + L("(Open)", "(Abierto)", "(откр.)") + "</text>" +
 
       '<path d="M ' + px(352) + " " + py(0) + " L " + px(437.5) + " " + py(0) + " L " + px(474) + " " + py(34) + " L " + px(474) + " " + py(96) + " L " + px(437.5) + " " + py(136) + " L " + px(352) + " " + py(136) + ' Z" fill="#fbfcfb" stroke="#8a969b" stroke-width="1.2"/>' +
       '<text x="' + px(410) + '" y="' + py(66) + '" text-anchor="middle" font-size="8.0" font-weight="700" fill="#5d686d">' + L("Bedroom", "Recámara", "Спальня") + "</text>" +
@@ -496,18 +497,18 @@
       '<g id="atticHatchBox" style="cursor:pointer">' +
         '<rect data-u4-geom="hatch-clear"' + (FACTS.hatch_w == null || FACTS.hatch_l == null ? ' data-u4-unresolved="1" stroke-dasharray="4 2"' : '') + ' x="' + (hx - hw / 2).toFixed(1) + '" y="' + (hy - hh / 2).toFixed(1) + '" width="' + hw + '" height="' + hh + '" rx="2.5" fill="#e3eef2" stroke="#1f5f7a" stroke-width="2.3"/>' +
         '<line x1="' + (hx - hw / 2).toFixed(1) + '" y1="' + hy + '" x2="' + (hx - hw / 2 - 12).toFixed(1) + '" y2="' + hy + '" stroke="#1f5f7a" stroke-width="1.4"/>' +
-        '<rect x="14" y="' + (hy - 11).toFixed(1) + '" width="86" height="22" rx="4" fill="#1f5f7a"/>' +
-        '<text x="57" y="' + (hy - 1.5).toFixed(1) + '" text-anchor="middle" font-size="6.0" font-weight="800" fill="#ffffff">' + L('' + FS("hatch") + ' Hatch', 'Escotilla ' + FS("hatch") + '', 'Люк ' + FS("hatch") + '') + "</text>" +
-        '<text x="57" y="' + (hy + 6.8).toFixed(1) + '" text-anchor="middle" font-size="5.3" font-weight="700" fill="#d8eff8">' + L("Outside Door 4", "Afuera Puerta 4", "У входной двери 4") + "</text>" +
+        '<rect x="4" y="' + (hy - 14).toFixed(1) + '" width="98" height="28" rx="4" fill="#1f5f7a"/>' +
+        '<text x="53" y="' + (hy - 2).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#ffffff">' + L('' + FS("hatch") + ' Hatch', 'Escotilla ' + FS("hatch") + '', 'Люк ' + FS("hatch") + '') + "</text>" +
+        '<text x="53" y="' + (hy + 8.5).toFixed(1) + '" text-anchor="middle" font-size="6.6" font-weight="700" fill="#d8eff8">' + L("Outside Door 4", "Afuera Puerta 4", "У входной двери 4") + "</text>" +
       "</g>" +
 
       '<g id="atticPlatformDrag" class="u4-drag-move" tabindex="0" role="application" aria-label="' + esc(L("Drag " + FX("platform") + " wood service platform and furnace footprint", "Arrastrar plataforma de servicio de " + FX("platform") + " y huella del calefactor", "Перетащить сервисную площадку " + FX("platform") + " и контур печи")) + '" transform="translate(0, 0)">' +
         '<rect data-u4-geom="platform"' + (FACTS.platform == null ? ' data-u4-unresolved="1" stroke-dasharray="4 2"' : '') + ' x="' + (fx - pS / 2).toFixed(1) + '" y="' + (fy - fH / 2 - pS).toFixed(1) + '" width="' + pS + '" height="' + pS + '" rx="3" fill="#e4f0e6" stroke="#2f6b3f" stroke-width="2.1"/>' +
-        '<rect x="' + (fx + pS / 2 + 5).toFixed(1) + '" y="' + (fy - fH / 2 - pS / 2 - 8.5).toFixed(1) + '" width="76" height="17" rx="4" fill="#e4f0e6" stroke="#2f6b3f" stroke-width="1.2"/>' +
-        '<text x="' + (fx + pS / 2 + 43).toFixed(1) + '" y="' + (fy - fH / 2 - pS / 2 + 2.2).toFixed(1) + '" text-anchor="middle" font-size="5.7" font-weight="800" fill="#1f512c" pointer-events="none">' + L('' + FS("platform") + ' Platform', 'Plataforma ' + FS("platform") + '', 'Площадка ' + FS("platform") + '') + "</text>" +
+        '<rect x="' + (fx + pS / 2 + 5).toFixed(1) + '" y="' + (fy - fH / 2 - pS / 2 - 10.5).toFixed(1) + '" width="96" height="21" rx="4" fill="#e4f0e6" stroke="#2f6b3f" stroke-width="1.2"/>' +
+        '<text x="' + (fx + pS / 2 + 53).toFixed(1) + '" y="' + (fy - fH / 2 - pS / 2 + 2.6).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1f512c" pointer-events="none">' + L('' + FS("platform") + ' Platform', 'Plataforma ' + FS("platform") + '', 'Площадка ' + FS("platform") + '') + "</text>" +
         '<rect class="u4-drag-grip" x="' + (fx - fW / 2).toFixed(1) + '" y="' + (fy - fH / 2).toFixed(1) + '" width="' + fW + '" height="' + fH + '" rx="3.5" fill="#1d2326" stroke="#ffffff" stroke-width="1.5"/>' +
-        '<rect x="' + (fx + fW / 2 + 5).toFixed(1) + '" y="' + (fy - 8.5).toFixed(1) + '" width="76" height="17" rx="4" fill="#1d2326"/>' +
-        '<text x="' + (fx + fW / 2 + 43).toFixed(1) + '" y="' + (fy + 2.2).toFixed(1) + '" text-anchor="middle" font-size="5.7" font-weight="800" fill="#ffffff" pointer-events="none">' + L('Furnace ', 'Calefactor ', 'Печь ') + FS("fur_h") + " × " + FS("fur_d") + "</text>" +
+        '<rect x="' + (fx + fW / 2 + 5).toFixed(1) + '" y="' + (fy - 10.5).toFixed(1) + '" width="110" height="21" rx="4" fill="#1d2326"/>' +
+        '<text x="' + (fx + fW / 2 + 60).toFixed(1) + '" y="' + (fy + 2.6).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#ffffff" pointer-events="none">' + L('Furnace ', 'Calefactor ', 'Печь ') + FS("fur_h") + " × " + FS("fur_d") + "</text>" +
       "</g>" +
 
       '<rect id="atticWalkPill" x="14" y="313" width="488" height="21" rx="5" fill="' + walkFill + '" stroke="' + walkCol + '" stroke-width="1.1"/>' +
@@ -1001,7 +1002,7 @@
             var ck = !!state.checks[g.id];
             return '<label class="u4h-check-row' + (ck ? " is-checked" : "") + '">' +
               '<input type="checkbox" data-gate-check="' + g.id + '"' + (ck ? " checked" : "") + ">" +
-              '<span class="u4h-check-body"><strong>' + esc(L(g.tEn, g.tEs, g.tRu)) + "</strong><span>" + esc(L(g.dEn, g.dEs, g.dRu)) + "</span></span>" +
+              '<span class="u4h-check-body"><strong class="u4h-check-title">' + esc(L(g.tEn, g.tEs, g.tRu)) + '</strong> <span class="u4h-check-desc">' + esc(L(g.dEn, g.dEs, g.dRu)) + "</span></span>" +
             "</label>";
           }).join("") +
         "</div>" +

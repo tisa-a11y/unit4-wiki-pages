@@ -9,6 +9,12 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 - **What:** the attic guide reads the ceiling fire-rating gate from `enclosure_rules.fire_rating_gate` in the plan data. With the recorded `CLEARED_UNRATED_1906_LANDING_CEILING`, the hold strip, framing subtitle and pre-cut check 2 say "unrated ceiling; measure joist bay B before cutting", not "confirm fire-rating". A missing or unknown gate stays a hold, and the on-page buttons are a local what-if. The producer recomputes the gate (`fire_gate`) and checks the printed state.
 - **Why:** Tisa's ruling RUL-20261202-03 (attic SPEC: Gate 1 cleared); 405 observed the stale line in the first published pair.
+- **Print composition (delivered PDF review R1, 79f39a12):**
+  - AH-04 checks print the title in bold over its explanation. The guide marks `u4h-check-title` and `u4h-check-desc`, and the producer keeps that boundary.
+  - The attic opts in to a wider drawing column (`diagram_ratio` 2.3). With the map's smallest callouts raised to about 7 units, map labels print at about 7–8pt, up from 4.2–5.8pt.
+  - The cable-guard label moves to two lines in the hallway, clear of the room and landing labels.
+  - Other plans keep their layout.
+- **Fire wording:** the fire-door alternatives (lid hardware, lumber list, framing notes) also follow the data's fire-rating gate.
 - **Checked:** repo data complete, printing `non_rated` with 0 "confirm fire-rating" phrases. The gate-missing case is complete and prints `hold`. The merged guide (88e2be0) is incomplete under the new check.
 
 ## [2026-12-04 — Attic printed guide bound to the plan data; producer checks the printed slots (P4 S3, `jg-gcl.61.4`)]
