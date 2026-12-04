@@ -5,6 +5,17 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## [2026-12-04 — Verification photos are requested, not required (`jg-gcl.61.3`)]
+- **What:**
+  - **Home "This week":** the hold card ("Open-Wall Verification Photos Required") becomes a request in EN/ES/RU, and states that required inspections and holds still apply.
+  - **Electrical page:** the open-wall photo becomes "if you can"; the hatch hold is kept.
+  - **Spec §2.11:** gains the photo rule and the state of the backend legacy hold (405 is removing it).
+  - **F-26, style guide (final step, check slot, crew needs) and backend runbook (Lane A, step 2 heading):** these stop treating photos as gates.
+- **Why:** Tisa, 2026-12-04: "verification photo should be requested in the instructions as part of the checklist, but remove it as a requirement" (Todoist-Reporting-Test-Contract-Addendum-R2 9214be45).
+- **Evidence:** `build.py --check`; `fast_preflight` ok. No test asserts the old card text.
+
+---
+
 ## [2026-12-04 — P5: product specification, help and agent docs (`jg-gcl.61.3`)]
 - **`docs/PRODUCT-FEATURES-AND-CONTRACTS.md`:**
   - **Header and authority:** the header names the repo as source and the project copy as byte-identical; PIDs and test counts are replaced by runbook and health-endpoint pointers.
