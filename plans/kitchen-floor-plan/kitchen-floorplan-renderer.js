@@ -689,9 +689,9 @@
         height_in: prod.height_in != null ? Number(prod.height_in) : null,
         thickness_in: prod.thickness_in != null ? Number(prod.thickness_in) : null,
         sqft_per_box: prod.sqft_per_box != null ? Number(prod.sqft_per_box) : null,
-        bullnose_available: !!prod.bullnose_available,
+        bullnose_available: prod.bullnose_available === true ? true : (prod.bullnose_available === false ? false : null),
         bullnose_length_in: prod.bullnose_length_in != null ? Number(prod.bullnose_length_in) : null,
-        glazed_edge_available: !!prod.glazed_edge_available,
+        glazed_edge_available: prod.glazed_edge_available === true ? true : (prod.glazed_edge_available === false ? false : null),
         recommended_pattern: prod.recommended_pattern || null
       } : null
     };
@@ -2303,7 +2303,7 @@
   const METAL_BAN_RE = /schluter|metal|aluminum|aluminium|steel|brass|chrome|j-?trim|l-?trim|miter|45\s*°|45\s*deg/i;
   const METAL_TEXT_STRIP_RE = /(?<!zero[\s-])(?<!no\s)\b(schluter(?:\s+[a-z0-9-]+)?|metal\s+edge(?:\s+trim)?|metal\s+trim|j-?trim|l-?trim)\b/gi;
   let activeLookupMode = 'query';
-  let activeLookupMeta = { source: null, isFallback: false, candidates: [], error: null };
+  let activeLookupMeta = { outcome: null, method: null, source: null, proposal: null, candidates: [], error: null, contract: false };
   let activeCamStream = null;
   let activeCamFacing = 'environment';
   let capturedCamDataUrl = null;
@@ -2374,41 +2374,109 @@
     return out.length ? out : ZERO_METAL_ALLOWED.slice();
   }
 
+  /* P5 product lookup (root decision 957a68df): a lookup result is shown as a proposal and never becomes the
+     selection by itself. No-match, ambiguous, unavailable or error results leave the current selection, quantities,
+     trim and waste unchanged. Unknown fields stay null; booleans are tri-state. Metal trim parts are kept as product
+     evidence and flagged against the project's zero-metal trim rule rather than removed or reworded. */
+  const LOOKUP_OUTCOMES = ['matched', 'ambiguous', 'no_match', 'unavailable'];
+  function triBool(v) {
+    if (v === true || v === false) return v;
+    if (typeof v === 'string') {
+      const t = v.trim().toLowerCase();
+      if (t === 'true') return true;
+      if (t === 'false') return false;
+    }
+    return null;
+  }
+
   function sanitizeTileProduct(raw) {
     if (!raw || typeof raw !== 'object') return null;
     const cleanText = (v) => String(v == null ? '' : v).replace(/[$€£¥]\s*[\d,]+(?:\.\d{1,2})?/g, '').trim();
     const numOrNull = (v) => {
+      if (v === null || v === undefined || v === '') return null;
       const n = Number(v);
       return Number.isFinite(n) && n > 0 ? Number(n.toFixed(4)) : null;
     };
+    const isMetal = (s) => METAL_BAN_RE.test(String(s || ''));
     const trimParts = Array.isArray(raw.matching_trim_parts)
       ? raw.matching_trim_parts
-        .filter((p) => p && typeof p === 'object' && !METAL_BAN_RE.test(`${p.type || ''} ${p.name || ''}`))
+        .filter((p) => p && typeof p === 'object')
         .map((p) => ({
-          type: cleanText(p.type || 'trim'),
-          name: cleanText(p.name || 'Zero-metal trim part'),
+          type: cleanText(p.type) || null,
+          name: cleanText(p.name) || null,
           length_in: numOrNull(p.length_in),
-          sku: cleanText(p.sku || '')
+          sku: cleanText(p.sku) || null,
+          conflicts_zero_metal_rule: isMetal(`${p.type || ''} ${p.name || ''}`)
         }))
       : [];
+    const kind = cleanText(raw.kind) || null;
+    const category = cleanText(raw.category || raw.product_type || '') || null;
+    const ident = raw.identification && typeof raw.identification === 'object' ? {
+      method: cleanText(raw.identification.method) || null,
+      score: Number.isFinite(Number(raw.identification.score)) && raw.identification.score !== null ? Number(raw.identification.score) : null,
+      verified: raw.identification.verified === true,
+      provenance: cleanText(raw.identification.provenance) || null
+    } : null;
+    const sel = raw.selection && typeof raw.selection === 'object' ? {
+      how: cleanText(raw.selection.how) || null,
+      method: cleanText(raw.selection.method) || null,
+      source: cleanText(raw.selection.source) || null,
+      at: cleanText(raw.selection.at) || null
+    } : null;
     return {
-      name: cleanText(raw.name || raw.title || 'Selected Tile'),
-      brand: cleanText(raw.brand || ''),
-      sku: cleanText(raw.sku || ''),
+      name: cleanText(raw.name || raw.title) || null,
+      brand: cleanText(raw.brand) || null,
+      sku: cleanText(raw.sku) || null,
+      kind,
+      category,
+      is_tile: kind ? kind === 'tile' : (category ? /tile/i.test(category) : null),
+      identification: ident,
+      unknown_fields: Array.isArray(raw.unknown_fields) ? raw.unknown_fields.map((f) => cleanText(f)).filter(Boolean) : [],
+      invalid_fields: Array.isArray(raw.invalid_fields) ? raw.invalid_fields.map((f) => cleanText(f && f.field)).filter(Boolean) : [],
       width_in: numOrNull(raw.width_in),
       height_in: numOrNull(raw.height_in),
       thickness_in: numOrNull(raw.thickness_in),
       sqft_per_box: numOrNull(raw.sqft_per_box),
-      bullnose_available: !!raw.bullnose_available,
+      bullnose_available: triBool(raw.bullnose_available),
       bullnose_length_in: numOrNull(raw.bullnose_length_in),
-      glazed_edge_available: !!raw.glazed_edge_available,
+      glazed_edge_available: triBool(raw.glazed_edge_available),
       matching_trim_parts: trimParts,
-      zero_metal_trim_guidance: cleanText(raw.zero_metal_trim_guidance || '').replace(METAL_TEXT_STRIP_RE, 'zero-metal trim') || null,
-      recommended_trim_options: sanitizeZeroMetalOptions(raw.recommended_trim_options),
-      recommended_pattern: cleanText(raw.recommended_pattern || '').toLowerCase() || null,
+      zero_metal_trim_guidance: cleanText(raw.zero_metal_trim_guidance) || null,
+      recommended_trim_options: Array.isArray(raw.recommended_trim_options)
+        ? raw.recommended_trim_options.map((s) => cleanText(s)).filter(Boolean) : [],
+      recommended_pattern: cleanText(raw.recommended_pattern).toLowerCase() || null,
       source_url: raw.source_url && /^https?:\/\//i.test(String(raw.source_url)) ? String(raw.source_url) : null,
-      notes: cleanText(raw.notes || '').replace(METAL_TEXT_STRIP_RE, 'zero-metal trim')
+      notes: cleanText(raw.notes) || null,
+      selection: sel
     };
+  }
+
+  /* Reads the versioned lookup result. A legacy response without an outcome (ok:true + product) is not a
+     confirmed match: its product is offered only as an unconfirmed suggestion. A non-tile product never
+     matches a tile request. */
+  function normalizeLookupResponse(data) {
+    const d = data && typeof data === 'object' ? data : {};
+    const keepTile = (p) => p && p.is_tile !== false;
+    const cands = (Array.isArray(d.candidates) ? d.candidates : []).map(sanitizeTileProduct).filter(keepTile);
+    /* unit4-product-lookup/2 (405 contract R1 0e91aea5): source = actual method; method = {requested, attempted, used, model}. */
+    const method = d.method && typeof d.method === 'object' ? (d.method.used ? String(d.method.used) : null) : (d.method ? String(d.method) : null);
+    const source = d.source && d.source !== 'none' ? String(d.source) : null;
+    const extra = {
+      unavailable_reason: d.unavailable_reason ? String(d.unavailable_reason) : null,
+      conflicts: Array.isArray(d.project_conflicts) ? d.project_conflicts.filter((c) => c && typeof c === 'object').map((c) => ({ field: String(c.field || ''), rule: String(c.rule || ''), detail: String(c.detail || '') })) : [],
+      guidance: d.zero_metal_trim_guidance ? String(d.zero_metal_trim_guidance) : null,
+      url_not_retrieved: !!(d.input && d.input.url_supplied && d.input.url_retrieved === false)
+    };
+    if (LOOKUP_OUTCOMES.includes(d.outcome)) {
+      let outcome = d.outcome;
+      let product = outcome === 'matched' ? sanitizeTileProduct(d.product) : null;
+      if (outcome === 'matched' && !keepTile(product)) { outcome = 'no_match'; product = null; }
+      if (outcome === 'matched' && !product) outcome = 'no_match';
+      return Object.assign({ outcome, method, source, proposal: product, candidates: cands, contract: true }, extra);
+    }
+    const legacy = d.ok && d.product ? [sanitizeTileProduct(d.product)].filter(keepTile) : [];
+    const all = legacy.concat(cands);
+    return Object.assign({ outcome: all.length ? 'unconfirmed' : 'unavailable', method, source, proposal: null, candidates: all, contract: false }, extra);
   }
 
   function matchLocalTileFallback(queryText, urlText) {
@@ -2420,7 +2488,15 @@
       if (hay.includes('subway') || hay.includes('3x6')) { if (item.sku === 'SUBWAY-3X6') score += 10; }
       return { item, score };
     }).sort((a, b) => b.score - a.score);
-    return { product: deepClone(scored[0].item), candidates: scored.slice(1).map((x) => deepClone(x.item)) };
+    const hits = scored.filter((x) => x.score > 0);
+    return {
+      outcome: hits.length ? 'offline_suggestions' : 'no_match',
+      method: 'offline_catalog',
+      source: 'catalog built into this page',
+      proposal: null,
+      candidates: hits.map((x) => sanitizeTileProduct(deepClone(x.item))).filter(Boolean),
+      contract: false
+    };
   }
 
   function renderSubfloorBar() {
@@ -2652,8 +2728,8 @@
     const es = currentLang === 'es';
     const setText = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
     setText('pl-title', es
-      ? 'Buscador de Azulejo — Auto-Llena Medida, Rendimiento por Caja y Remate Sin Metal (0 Precios)'
-      : 'Tile Product Lookup — Auto-Fill Size, Box Coverage & Zero-Metal Trim (Zero Prices)');
+      ? 'Buscador de Azulejo — resultados para que los confirmes (0 precios)'
+      : 'Tile Product Lookup — results shown for you to confirm (zero prices)');
     setText('pl-tab-query', es ? 'Buscar Nombre / SKU' : 'Search Name / SKU');
     setText('pl-tab-url', es ? 'URL del Producto' : 'Product URL');
     setText('pl-tab-camera', es ? 'Cámara / Foto de Caja' : 'Camera / Box Photo');
@@ -2662,8 +2738,8 @@
     setText('btn-pl-camera', es ? 'Escanear Etiqueta con Cámara' : 'Scan Label w/ Camera');
     setText('btn-pl-upload', es ? 'Subir Foto de Caja/Etiqueta' : 'Upload Box / Tag Photo');
     setText('pl-camera-hint', es
-      ? 'Toma o sube foto de la etiqueta de la caja para llenar medidas, pies²/caja y piezas sin metal.'
-      : 'Snap or upload the tile carton label to auto-fill dimensions, sq ft/box, and zero-metal trim parts.');
+      ? 'Toma o sube la foto de la etiqueta para buscarla. El resultado se muestra para revisarlo; nada cambia hasta que eliges “Usar este azulejo”.'
+      : 'Snap or upload the carton label to look it up. The result is shown for you to check; nothing changes until you choose “Use this tile”.');
 
     ['query', 'url', 'camera'].forEach((mode) => {
       const tab = document.getElementById(`pl-tab-${mode}`);
@@ -2674,64 +2750,106 @@
     });
 
     const prod = state.takeoff_settings.selected_tile_product;
+    const meta = activeLookupMeta;
     const resBox = document.getElementById('pl-result-box');
     const candRow = document.getElementById('pl-candidates-row');
     const srcPill = document.getElementById('pl-source-pill');
+    const how = [...new Set([meta.method, meta.source].filter(Boolean))].join(' · ');
+    const OUTCOME_TXT = {
+      matched: es ? `Coincidencia encontrada${how ? ` · ${how}` : ''} — revisa y usa si es correcta` : `Match found${how ? ` · ${how}` : ''} — review, then use it if right`,
+      ambiguous: es ? 'Varias coincidencias posibles — elige una o refina la búsqueda' : 'Several possible matches — pick one or refine the search',
+      no_match: es ? 'Sin coincidencia — la selección actual no cambió' : 'No match — current selection unchanged',
+      unavailable: es ? 'Búsqueda no disponible — la selección actual no cambió' : 'Lookup unavailable — current selection unchanged',
+      unconfirmed: es ? 'Resultado no confirmado como coincidencia — elige solo si es correcto' : 'Result not confirmed as a match — pick only if it is right',
+      offline_suggestions: es ? 'Búsqueda no disponible · sugerencias del catálogo de esta página (no identificadas)' : 'Lookup unavailable · suggestions from this page\'s catalog (not identified)'
+    };
     if (srcPill) {
-      if (activeLookupMeta.source) {
-        srcPill.className = `pill ${activeLookupMeta.isFallback ? 'pill-warn' : 'pill-pass'}`;
-        srcPill.textContent = activeLookupMeta.isFallback
-          ? (es ? 'Referencia Local (Verificar en Caja)' : 'Local Fallback (Verify on Box)')
-          : (es ? `Cargado · ${activeLookupMeta.source}` : `Loaded · ${activeLookupMeta.source}`);
+      if (meta.outcome) {
+        srcPill.className = `pill ${meta.outcome === 'matched' ? 'pill-pass' : 'pill-warn'}`;
+        srcPill.textContent = OUTCOME_TXT[meta.outcome] || meta.outcome;
       } else {
         srcPill.className = 'pill pill-info';
         srcPill.textContent = es ? 'Listo · Nombre, URL o Foto' : 'Ready · Name, URL, or Box Photo';
       }
     }
+    const tri = (v, yes, no, unk) => (v === true ? yes : (v === false ? no : unk));
+    const productHtml = (p) => {
+      const dims = p.width_in && p.height_in
+        ? `${p.width_in}" × ${p.height_in}"${p.thickness_in ? ` · ${p.thickness_in}" ${es ? 'espesor' : 'thick'}` : ''}`
+        : (es ? 'Medida desconocida — confirmar en la caja' : 'Size unknown — confirm on the box');
+      const boxTxt = p.sqft_per_box
+        ? `${p.sqft_per_box} sq ft/${es ? 'caja' : 'box'}`
+        : (es ? 'pies²/caja desconocido' : 'sq ft/box unknown');
+      const trimTxt = [
+        tri(p.bullnose_available,
+          es ? `Bullnose listado${p.bullnose_length_in ? ` (${p.bullnose_length_in}")` : ''}` : `Bullnose listed${p.bullnose_length_in ? ` (${p.bullnose_length_in}")` : ''}`,
+          es ? 'Bullnose listado como no disponible' : 'Bullnose listed as not available',
+          es ? 'Bullnose: desconocido' : 'Bullnose: unknown'),
+        tri(p.glazed_edge_available,
+          es ? 'Borde esmaltado listado' : 'Glazed edge listed',
+          es ? 'Borde esmaltado listado como no disponible' : 'Glazed edge listed as not available',
+          es ? 'Borde esmaltado: desconocido' : 'Glazed edge: unknown')
+      ].join(' · ');
+      const parts = (p.matching_trim_parts || []).map((pt) => `${esc(pt.name || pt.type || '?')}${pt.length_in ? ` (${pt.length_in}")` : ''}${pt.sku ? ` <span class="boundary-tag">${esc(pt.sku)}</span>` : ''}${pt.conflicts_zero_metal_rule ? ` <span class="boundary-tag">${es ? 'metal — choca con la regla sin metal' : 'metal — conflicts with the zero-metal rule'}</span>` : ''}`);
+      const partsHtml = parts.length ? `<div style="margin-top:4px;"><strong>${es ? 'Piezas de remate listadas:' : 'Trim parts listed:'}</strong> ${parts.join(' · ')}</div>` : '';
+      const recs = [];
+      if (p.recommended_pattern) recs.push(`${es ? 'patrón' : 'pattern'}: ${esc(p.recommended_pattern)}`);
+      if (p.recommended_trim_options && p.recommended_trim_options.length) recs.push(`${es ? 'remate' : 'trim'}: ${p.recommended_trim_options.map(esc).join(', ')}`);
+      const id = p.identification;
+      const idTxt = id ? (id.verified
+        ? (es ? `Registro de catálogo verificado${id.provenance ? ` · ${esc(id.provenance)}` : ''}` : `Verified catalog record${id.provenance ? ` · ${esc(id.provenance)}` : ''}`)
+        : (id.method === 'model_extraction'
+          ? (es ? 'Extracción del modelo (sin verificar)' : 'Model extraction (unverified)')
+          : (es ? `${esc(id.method || 'catálogo')} (sin procedencia registrada)` : `${esc(id.method || 'catalog')} (no recorded provenance)`))) : '';
+      const unk = (p.unknown_fields || []).concat(p.invalid_fields || []);
+      const sel = p.selection ? `<div style="color:#4b5c69;margin-top:2px;">${es ? 'Elegido' : 'Chosen'}: ${esc(p.selection.how || '')}${p.selection.method || p.selection.source ? ` · ${esc([p.selection.method, p.selection.source].filter(Boolean).join(' · '))}` : ''}</div>` : '';
+      return `
+          <div><strong>${esc(p.name || p.sku || (es ? 'Producto sin nombre' : 'Unnamed product'))}</strong>${p.brand ? ` · ${esc(p.brand)}` : ''}${p.sku ? ` <span class="boundary-tag">${esc(p.sku)}</span>` : ''}</div>
+          <div>${esc(dims)} · ${esc(boxTxt)}</div>
+          <div style="color:#2f4f42;font-weight:600;">${esc(trimTxt)}</div>
+          ${partsHtml}
+          ${recs.length ? `<div style="color:#4b5c69;margin-top:2px;">${es ? 'Recomendado por la fuente (no aplicado)' : 'Source recommends (not applied)'}: ${recs.join(' · ')}</div>` : ''}
+          ${p.zero_metal_trim_guidance ? `<div style="color:#2f4f42;margin-top:3px;">${esc(p.zero_metal_trim_guidance)}</div>` : ''}
+          ${p.notes ? `<div style="color:#4b5c69;margin-top:2px;">${esc(p.notes)}</div>` : ''}
+          ${idTxt ? `<div style="color:#4b5c69;margin-top:2px;">${idTxt}</div>` : ''}
+          ${unk.length ? `<div style="color:#9a5b06;margin-top:2px;">${es ? 'Desconocido o no válido' : 'Unknown or invalid'}: ${unk.map(esc).join(', ')}</div>` : ''}
+          ${sel}`;
+    };
     if (resBox) {
       const tk = computeTakeoff();
+      resBox.hidden = false;
+      const parts = [];
       if (prod) {
-        resBox.hidden = false;
-        resBox.className = `pl-result-box${activeLookupMeta.isFallback ? ' pl-fallback' : ''}`;
-        const dims = prod.width_in && prod.height_in
-          ? `${prod.width_in}" × ${prod.height_in}"${prod.thickness_in ? ` · ${prod.thickness_in}" ${es ? 'espesor' : 'thick'}` : ''}`
-          : (es ? 'Medida por confirmar en caja' : 'Confirm tile size on box');
-        const boxTxt = prod.sqft_per_box
-          ? `${prod.sqft_per_box} sq ft/${es ? 'caja' : 'box'}${tk.tile_boxes_proposed ? ` → <strong>${tk.tile_boxes_proposed} ${es ? 'cajas' : 'boxes'}</strong>` : ''}`
-          : (es ? 'Verificar pies²/caja' : 'Verify sq ft/box');
-        const partsHtml = Array.isArray(prod.matching_trim_parts) && prod.matching_trim_parts.length
-          ? `<div style="margin-top:4px;"><strong>${es ? 'Piezas de remate sin metal de fábrica:' : 'Matching zero-metal factory trim parts:'}</strong> ${prod.matching_trim_parts.map((pt) => `${esc(pt.name)}${pt.length_in ? ` (${pt.length_in}")` : ''}${pt.sku ? ` <span class="boundary-tag">${esc(pt.sku)}</span>` : ''}`).join(' · ')}</div>`
-          : '';
-        const guidanceHtml = prod.zero_metal_trim_guidance
-          ? `<div style="color:#2f4f42;margin-top:3px;">${esc(prod.zero_metal_trim_guidance)}</div>`
-          : '';
-        resBox.innerHTML = `
-          <div><strong>${esc(prod.name)}</strong>${prod.brand ? ` · ${esc(prod.brand)}` : ''}${prod.sku ? ` <span class="boundary-tag">${esc(prod.sku)}</span>` : ''}</div>
-          <div>${esc(dims)} · ${boxTxt}</div>
-          <div style="color:#2f4f42;font-weight:600;">${es ? 'Cero moldura metálica · Sin Schluter · Sin inglete 45°' : 'Zero metal trim · No Schluter · No 45° miter'}</div>
-          ${partsHtml}
-          ${guidanceHtml}
-          ${prod.notes ? `<div style="color:#4b5c69;margin-top:2px;">${esc(prod.notes)}</div>` : ''}
-        `;
+        parts.push(`<div style="font-size:0.78rem;color:#4b5c69;">${es ? 'Selección actual (local hasta guardar)' : 'Current selection (local until saved)'}${tk.tile_boxes_proposed ? ` · <strong>${tk.tile_boxes_proposed} ${es ? 'cajas' : 'boxes'}</strong>` : ''}</div>${productHtml(prod)}`);
       } else {
-        resBox.hidden = false;
-        resBox.className = 'pl-result-box';
-        resBox.innerHTML = es
-          ? `<strong>Muro Oeste: ${tk.west_tile_sqft} pies² · Total combinado: ${tk.tile_net_sqft} pies² netos</strong> (${tk.tile_gross_sqft} pies² con +${tk.waste_pct}%) · Ningún azulejo seleccionado aún — busca por nombre, pega un enlace o escanea la etiqueta.`
-          : `<strong>West wall: ${tk.west_tile_sqft} sq ft · Wrap-around net: ${tk.tile_net_sqft} sq ft</strong> (${tk.tile_gross_sqft} sq ft w/ +${tk.waste_pct}% waste) · No tile selected yet — search by name, paste a URL, or scan a tile label.`;
+        parts.push(es
+          ? `<strong>Área del muro: ${tk.tile_net_sqft} pies² netos</strong> (${tk.tile_gross_sqft} pies² con +${tk.waste_pct}% margen) · Ningún azulejo seleccionado aún — busca por nombre, pega un enlace o escanea la etiqueta de la caja.`
+          : `<strong>Wall area: ${tk.tile_net_sqft} sq ft net</strong> (${tk.tile_gross_sqft} sq ft w/ +${tk.waste_pct}% waste) · No tile selected yet — search by name, paste a URL, or scan a tile label.`);
       }
+      if (meta.proposal) {
+        parts.push(`<div style="margin-top:6px;border-top:1px dashed #cbd5e1;padding-top:4px;"><div style="font-size:0.78rem;color:#4b5c69;">${es ? 'Resultado de la búsqueda (no aplicado)' : 'Lookup result (not applied)'}</div>${productHtml(meta.proposal)}</div>`);
+      }
+      if (meta.unavailable_reason) parts.push(`<div style="margin-top:4px;">${es ? 'Motivo' : 'Reason'}: ${esc(meta.unavailable_reason)}</div>`);
+      if (meta.url_not_retrieved) parts.push(`<div style="margin-top:4px;color:#4b5c69;">${es ? 'El enlace no se abrió; el resultado no viene de esa página.' : 'The link was not opened; the result does not come from that page.'}</div>`);
+      (meta.conflicts || []).forEach((c) => parts.push(`<div style="margin-top:4px;color:#9a5b06;">${es ? 'Choca con una regla del proyecto' : 'Conflicts with a project rule'} (${esc(c.rule)}): ${esc(c.detail || c.field)}</div>`));
+      if (meta.guidance) parts.push(`<div style="color:#2f4f42;margin-top:3px;">${esc(meta.guidance)}</div>`);
+      if (meta.error) parts.push(`<div style="margin-top:4px;">${esc(meta.error)}</div>`);
+      resBox.className = `pl-result-box${meta.outcome && meta.outcome !== 'matched' ? ' pl-fallback' : ''}`;
+      resBox.innerHTML = parts.join('');
     }
     if (candRow) {
-      const cands = activeLookupMeta.candidates || [];
-      if (cands.length) {
+      const cands = meta.candidates || [];
+      const btns = [];
+      if (meta.proposal) btns.push(`<button type="button" class="pl-cand-btn" data-pl-use="1"><strong>${es ? 'Usar este azulejo' : 'Use this tile'}</strong></button>`);
+      cands.slice(0, 4).forEach((c, idx) => btns.push(`<button type="button" class="pl-cand-btn" data-pl-cand="${idx}">${esc(c.name || c.sku || `${es ? 'Opción' : 'Option'} ${idx + 1}`)}</button>`));
+      if (btns.length) {
         candRow.hidden = false;
-        candRow.innerHTML = `<span>${es ? 'Otras opciones:' : 'Other matches:'}</span>` + cands.slice(0, 4).map((c, idx) =>
-          `<button type="button" class="pl-cand-btn" data-pl-cand="${idx}">${esc(c.name || c.sku || `Option ${idx + 1}`)}</button>`
-        ).join('');
+        candRow.innerHTML = (cands.length ? `<span>${meta.outcome === 'matched' ? (es ? 'Otras opciones:' : 'Other options:') : (es ? 'Sugerencias (no identificadas):' : 'Suggestions (not identified):')}</span>` : '') + btns.join('');
+        candRow.querySelector('[data-pl-use]')?.addEventListener('click', () => selectLookupProduct(meta.proposal, 'used lookup match'));
         candRow.querySelectorAll('[data-pl-cand]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const picked = cands[Number(btn.getAttribute('data-pl-cand'))];
-            if (picked) applyProductLookupResult(picked, activeLookupMeta.source || 'candidate', activeLookupMeta.isFallback, cands);
+            if (picked) selectLookupProduct(picked, 'picked suggestion');
           });
         });
       } else {
@@ -2740,26 +2858,44 @@
     }
   }
 
-  function applyProductLookupResult(rawProd, source, isFallback, candidates) {
-    const clean = sanitizeTileProduct(rawProd);
+  function showLookupOutcome(result) {
+    activeLookupMeta = {
+      outcome: result.outcome || null,
+      method: result.method || null,
+      source: result.source || null,
+      proposal: result.proposal || null,
+      candidates: Array.isArray(result.candidates) ? result.candidates : [],
+      error: result.error || null,
+      contract: !!result.contract,
+      unavailable_reason: result.unavailable_reason || null,
+      conflicts: Array.isArray(result.conflicts) ? result.conflicts : [],
+      guidance: result.guidance || null,
+      url_not_retrieved: !!result.url_not_retrieved
+    };
+    renderAll();
+  }
+
+  /* Deliberate choice only (the "Use this tile" button or a picked suggestion). Fills the product's known fields as a
+     visible local proposal; unknown fields stay unknown instead of keeping the previous tile's values. Trim and waste
+     choices are left as they are; the product's recommendations are shown beside them. Saving is a separate step. */
+  function selectLookupProduct(prod, how) {
+    const clean = sanitizeTileProduct(prod);
     if (!clean) return;
     ensureStateDefaults(state);
-    state.takeoff_settings.selected_tile_product = clean;
-    if (clean.sqft_per_box) state.takeoff_settings.tile_box_sqft = clean.sqft_per_box;
-    if (clean.recommended_pattern) state.takeoff_settings.waste_pct = /straight|grid|stack/i.test(clean.recommended_pattern) ? 10 : 15;
-    if (clean.bullnose_available) state.takeoff_settings.south_edge_trim = 'ceramic_bullnose';
-    else if (clean.glazed_edge_available) state.takeoff_settings.south_edge_trim = 'glazed_edge_tile';
-    else if (clean.recommended_trim_options && clean.recommended_trim_options.length) state.takeoff_settings.south_edge_trim = clean.recommended_trim_options[0];
-    activeLookupMeta = {
-      source: source || 'product_lookup',
-      isFallback: !!isFallback,
-      candidates: Array.isArray(candidates) ? candidates.map(sanitizeTileProduct).filter(Boolean) : [],
-      error: null
+    clean.selection = {
+      how: how || 'picked',
+      method: activeLookupMeta.method || null,
+      source: activeLookupMeta.source || null,
+      at: new Date().toISOString()
     };
+    state.takeoff_settings.selected_tile_product = clean;
+    state.takeoff_settings.tile_box_sqft = clean.sqft_per_box;
     hasUnsyncedLocalEdits = true;
     syncFormFromState();
     renderAll();
-    showToast(currentLang === 'es' ? `Azulejo cargado: ${clean.name}` : `Tile loaded: ${clean.name}`, 'ok');
+    const es = currentLang === 'es';
+    const nm = clean.name || clean.sku || (es ? 'producto sin nombre' : 'unnamed product');
+    showToast(es ? `Propuesta local: ${nm} (sin guardar)` : `Local proposal: ${nm} (not saved)`, 'ok');
   }
 
   /* Calls POST https://mac-mini.tailcf4007.ts.net/api/unit4/product-lookup (check_matching_trim_parts: true, WITHOUT include_retail_estimate; strict 0 $) */
@@ -2773,23 +2909,32 @@
       body.image_mime = payload.image_mime || 'image/jpeg';
     }
     const pill = document.getElementById('pl-source-pill');
-    if (pill) { pill.className = 'pill pill-warn'; pill.textContent = es ? 'Buscando especificaciones…' : 'Looking up tile specs…'; }
+    if (pill) {
+      pill.className = 'pill pill-warn';
+      pill.textContent = es ? 'Buscando especificaciones…' : 'Looking up tile specs…';
+    }
+    let result = null;
     try {
       const res = await fetchJsonWithTimeout(`${lookupOrigin}/api/unit4/product-lookup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body)
       }, 8000);
-      if (res.ok && res.data && res.data.ok && res.data.product) {
-        applyProductLookupResult(res.data.product, res.data.source || 'backend', false, res.data.candidates || []);
-        return { ok: true, fallback: false, product: state.takeoff_settings.selected_tile_product };
-      }
+      if (res.ok && res.data) result = normalizeLookupResponse(res.data);
     } catch (_) {
-      /* Graceful offline fallback below */
+      result = null;
     }
-    const fb = matchLocalTileFallback(body.query, body.url);
-    applyProductLookupResult(fb.product, body.image_base64 ? 'local_camera_fallback' : 'local_fallback', true, fb.candidates);
-    return { ok: true, fallback: true, product: state.takeoff_settings.selected_tile_product };
+    if (!result || result.outcome === 'unavailable') {
+      /* Backend unavailable: offer offline catalog suggestions for typed text only. A photo cannot be matched offline. */
+      const text = `${body.query || ''} ${body.url || ''}`.trim();
+      result = text ? matchLocalTileFallback(body.query, body.url) : {
+        outcome: 'unavailable', method: null, source: null, proposal: null, candidates: [], contract: false
+      };
+      result.backendUnavailable = true;
+      if (result.outcome === 'no_match') result.outcome = 'unavailable';
+    }
+    showLookupOutcome(result);
+    return { outcome: result.outcome, method: result.method, source: result.source, proposal: result.proposal, candidates: result.candidates };
   }
 
   function compressImageFileToBase64(file) {

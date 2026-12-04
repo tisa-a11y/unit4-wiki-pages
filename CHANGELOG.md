@@ -5,6 +5,18 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-04 — P5 product lookup: results are proposals; no-match keeps the current tile
+
+- **What:** the three kitchen lookup callers (`ks4-renderer.js`, `kitchen-floorplan-renderer.js`, `ks4-5step-guide.js`) read the backend's `unit4-product-lookup/2` result (405 contract R1 `0e91aea5`).
+  - **Never automatic:** a lookup never changes the selection by itself. A match shows as a proposal with "Use this tile". `ambiguous`, `no_match`, `unavailable`, an error, and a legacy response without `outcome` all leave the current tile, box coverage, trim and waste unchanged.
+  - **Deliberate use:** "Use this tile" or a picked suggestion fills only the product's known fields. Unknown fields stay unknown instead of keeping the previous tile's values, trim and waste choices are left alone, and saving remains a separate step.
+  - **Offline suggestions:** need a positive match and are labelled "suggestions (not identified)". A photo is never matched offline.
+  - **Fields:** nullable fields and tri-state booleans; "false" strings no longer read as true. A non-tile `kind` never matches a tile request. Metal trim parts stay visible, flagged against the zero-metal rule, and are no longer removed or reworded.
+  - **Labels:** come from `source`, `method.used` and `identification` (verified catalog record or unverified model extraction), plus unknown/invalid fields, `unavailable_reason`, "link not opened" and project conflicts. Titles and hints in EN/ES no longer promise auto-fill.
+  - `docs/PRODUCT-FEATURES-AND-CONTRACTS.md` F-25: current contract and acceptance (identity, status, source and caller selection preservation); the historical evidence column stays dated history.
+- **Why:** root decision (P5 amendment, product lookup fact integrity) and oversight plan R1 `ec3e3c9b`.
+- **Checked** (headless browser, lookup endpoint mocked; no real lookup or model call): all 3 callers keep the selection on no-match, unavailable, legacy, appliance and an unapplied match; offline suggestions only on a positive match; "Use this tile" sets the known fields and leaves box/bullnose unknown (no 10 sq ft / "available" carry-over); an unrelated photo leaves the guide's tile unchanged; the metal conflict is visible. K-S4 printed guide still complete EN+ES.
+
 ## 2026-12-04 — P4 S3 kitchen K-S4: printed guide bound to the plan data
 
 - **What:**
