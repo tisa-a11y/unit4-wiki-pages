@@ -28,6 +28,7 @@ import re
 from pathlib import Path
 import shutil
 import subprocess
+import urllib.parse
 import sys
 from typing import Any, Dict, List
 
@@ -1265,12 +1266,28 @@ def printed_text(html_text: str) -> str:
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
 
 
+def is_todoist_card_link(label: str, url: str) -> bool:
+    """Same rule as the guide: a todoist.com task link whose label is that task's own ID."""
+    u = urllib.parse.urlsplit(url)
+    host = (u.hostname or "").lower()
+    if not (host == "todoist.com" or host.endswith(".todoist.com")):
+        return False
+    seg = [x for x in u.path.split("/") if x]
+    if len(seg) >= 2 and seg[-2] == "task":
+        tid = seg[-1].split("-")[-1]
+    elif u.path.lower().endswith("/showtask"):
+        tid = (urllib.parse.parse_qs(u.query).get("id") or [""])[0]
+    else:
+        tid = ""
+    return bool(tid) and label == tid
+
+
 def printed_hold_text(src: str, lang: str) -> str:
-    """The words a hold prints as: the guide shows Markdown links as their labels (a bare Todoist ID as
-    "Todoist card"), drops ** and backticks, and keeps every other word. The input text is not changed."""
+    """The words a hold prints as: the guide shows Markdown links as their labels (a Todoist task link labelled
+    with its own ID as "Todoist card"), drops ** and backticks, and keeps every other word. The input text is not changed."""
     def lab(m: "re.Match[str]") -> str:
         label = m.group(1).replace("`", "").strip()
-        if re.fullmatch(r"[A-Za-z0-9]{10,}", label):
+        if is_todoist_card_link(label, m.group(2)):
             return "tarjeta de Todoist" if lang == "es" else "Todoist card"
         return label
     t = MD_LINK_RE.sub(lab, src).replace("**", "").replace("`", "")
