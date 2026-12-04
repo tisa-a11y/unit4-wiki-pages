@@ -18,6 +18,11 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
   - repo data, an asymmetric run longer than a 64" wall with a new ceiling and hood, an unknown wall and hood height, another hood model, and a too-low hood: all complete, with each printed conclusion equal to the producer's recomputation;
   - a missing hold list: rejected;
   - browser: accepted, rejected and failed refresh each report correctly.
+- **Review R1 corrections (d1b98783):**
+  - **F1:** the hood box band in the drawing, the Step 3 status and the key-facts row now use the same derived record as the fact checks. An unknown hood height or box band prints "≈… (unresolved)" with Step 3 UNRESOLVED (amber), never PASS; a band outside the hood's range prints CHECK. An accepted zero floor build-up stays zero (`effectiveFloorT`).
+  - **F2:** the producer prints authored key/value rows outside the crew slots (e.g. key-facts: pressure test, anti-tip, box 1" proud for tile) as a two-column table under their title, in authored order; they count as printed items (K-S4 now 19/19).
+  - **F3:** K-S4 opts into the 8pt print minimum (`min_text_pt`); the box sub-label moves to two lines.
+  - Checked: repo data, box band 90–96 (prints 90"–93" + PASS everywhere), unknown hood (≈83"–86" unresolved), zero build-up (subfloor = AFF): all complete EN+ES, 5 sheets, 19/19.
 - **Known boundary:** the hidden blueprint renderer (ks4-renderer.js, S2) still loads the local data file on its own. It is not printed, and only the printed guide's acceptance counts.
 
 ## 2026-12-04 — P4 S3 attic: fire-rating gate from the plan data

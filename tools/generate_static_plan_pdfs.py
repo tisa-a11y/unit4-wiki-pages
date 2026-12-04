@@ -60,6 +60,8 @@ PLAN_SPECS: List[Dict[str, Any]] = [
         "smb_subdir": "kitchen",
         "base_name": "2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4",
         "sheet_prefix": "KS4",
+        # crew Letter print: every needed printed text at least 8 pt (root decision; K-S4 review R1 F3)
+        "min_text_pt": 8.0,
         "rev_label": "Rev R4 · 2026-11-30",
         "title_en": "Unit 4 Kitchen — West Range & Vent Hood Wall Plan (true proportion)",
         "title_es": "Unidad 4 Cocina — Plano Muro Oeste de Estufa y Campana (proporción real)",
@@ -489,6 +491,24 @@ EXTRACT_TAB_JS = r"""
       ]);
     }
     tables.push(fRows);
+  }
+
+  // Authored key/value reference rows outside the crew slots (e.g. K-S4 key-facts: pressure test, anti-tip, box
+  // proud for tile) print as a two-column table under their own title, in authored order (K-S4 review R1 F2).
+  const kvGroups = new Map();
+  for (const r of [...root.querySelectorAll('.u4h-kv-row')].filter(isVisible)) {
+    if (r.closest('[data-crew-slot]')) continue;
+    const group = r.closest('.key-facts, .u4h-info-box') || r.parentElement;
+    const titleEl = group ? group.querySelector('.u4h-info-title') : null;
+    const k = spacedText(r.querySelector('.u4h-kv-key'));
+    const v = spacedText(r.querySelector('.u4h-kv-val'));
+    const pill = spacedText(r.querySelector('.u4h-cut-pill'));
+    if (!k && !v) continue;
+    if (!kvGroups.has(group)) kvGroups.set(group, { title: titleEl ? spacedText(titleEl) : '', rows: [] });
+    kvGroups.get(group).rows.push([{ tag: 'td', text: k }, { tag: 'td', text: pill ? `${v} [${pill}]` : v }]);
+  }
+  for (const g of kvGroups.values()) {
+    tables.push([[{ tag: 'th', text: g.title || (isEsDoc ? 'Referencia' : 'Reference') }, { tag: 'th', text: isEsDoc ? 'Detalle' : 'Detail' }], ...g.rows]);
   }
 
   // Fallback bullet/callout notes (strictly visible elements only — never hidden error banners!)

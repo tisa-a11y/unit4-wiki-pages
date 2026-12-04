@@ -1469,7 +1469,10 @@
   }
 
   function effectiveFloorT() {
-    return state.floorInstalled ? 0 : (Number(state.floorT) || 0.75);
+    /* an accepted zero stays zero; only a missing value falls back to the nominal 3/4" (marked provisional elsewhere) */
+    if (state.floorInstalled) return 0;
+    const t = Number(state.floorT);
+    return state.floorT === null || state.floorT === undefined || state.floorT === "" || !Number.isFinite(t) ? 0.75 : t;
   }
 
   function foldBoxHtml(key, cls, titleHtml, bodyHtml) {
@@ -1751,8 +1754,13 @@
     const lineBAff = ap(["hood_aff", "line_b"]) + fmtFrac(lineBAffNum);
     const lineBSub = ap(["hood_aff", "line_b"]) + fmtFrac(lineBAffNum + effT);
     const canopyTopAff = state.hoodAff + 10.75; // 10-3/4" hood canopy height (Manual p. 3)
-    const boxLowAff = Math.max(83, Math.ceil(canopyTopAff + 3));
+    /* The hood box band is the same derived record the printed checks use (ks4Derived().box). While the hood height or
+       the box band is unknown, the box is drawn at a nominal position, marked "≈" and stated unresolved. */
+    const boxKnown = dv.box.state !== "unresolved";
+    const boxLowAff = boxKnown ? dv.box.lo : Math.max(83, Math.ceil(canopyTopAff + 3));
     const boxHighAff = boxLowAff + 3;
+    const boxAp = boxKnown ? "" : "≈";
+    const boxBandTxt = `${boxAp}${boxLowAff}"–${boxHighAff}"` + (boxKnown ? (dv.box.state === "outside" ? L(" (outside the box band)", " (fuera de la banda)", " (вне зоны)") : "") : L(" (unresolved)", " (sin resolver)", " (не определено)"));
     const koSouthIn = fmtFrac(clFromSouthIn - 2.25);
     const koNorthIn = fmtFrac(clFromSouthIn + 2.25);
     const koFromSouth = state.koSide === "south" ? `${koSouthIn}"` : `${koNorthIn}"`;
@@ -1872,7 +1880,8 @@
               <rect id="ks4JboxRect" x="${jboxX}" y="${jboxY}" width="${jboxW}" height="${jboxH}" fill="#1B6B46" stroke="#FFFFFF" stroke-width="0.7"/>
               <line id="ks4JboxLine" x1="${(Number(jboxX) + Number(jboxW)).toFixed(1)}" y1="${(Number(jboxY) + Number(jboxH) / 2).toFixed(1)}" x2="268" y2="96" stroke="#1B6B46" stroke-width="0.9"/>
               <text x="272" y="94" font-size="7.0" font-weight="700" fill="#1B6B46">${L("1-GANG 15A BOX", "CAJA 1-GANG 15A", "КОРОБКА 1-GANG 15А")}</text>
-              <text id="ks4JboxSub" x="272" y="103" font-size="6.5" font-family="monospace" fill="#1B6B46">${ap(["hood_aff"])}${boxLowAff}"–${boxHighAff}" ${L("floor", "piso", "пол")} · ${ks4DerivedSpan("box_band", dv.box.state, dv.box.state === "within" ? L("in box band", "en banda", "в зоне") : (dv.box.state === "outside" ? L("OUTSIDE box band", "FUERA de banda", "ВНЕ зоны") : L("unresolved", "sin resolver", "не определено")), true)}</text>
+              <text id="ks4JboxSub" x="272" y="103" font-size="6.5" font-family="monospace" fill="#1B6B46">${boxAp}${boxLowAff}"–${boxHighAff}" ${L("floor", "piso", "пол")}</text>
+              <text x="272" y="112" font-size="6.5" font-family="monospace" fill="#1B6B46">${ks4DerivedSpan("box_band", dv.box.state, dv.box.state === "within" ? L("in box band", "en banda", "в зоне") : (dv.box.state === "outside" ? L("OUTSIDE box band", "FUERA de banda", "ВНЕ зоны") : L("unresolved", "sin resolver", "не определено")), true)}</text>
 
               <line x1="${(clX + shroudW / 2).toFixed(1)}" y1="62" x2="268" y2="62" stroke="#184E77" stroke-width="0.9"/>
               <text x="272" y="60" font-size="7.0" font-weight="700" fill="#184E77">${L('8-5/8" CASING', 'CUBIERTA 8-5/8"', 'КОЖУХ 8-5/8"')}</text>
@@ -2385,17 +2394,32 @@
           <path d="M ${boxCx} 42 L ${boxCx} 51 L ${koDir > 0 ? boxCx - 6 : boxCx + 6} 55" fill="none" stroke="#1B6B46" stroke-width="2.4" stroke-linecap="round"/>
           <text x="${boxCx}" y="31" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1B6B46">2"×3"</text>
           <text x="${koDir > 0 ? 248 : 132}" y="54" text-anchor="${koDir > 0 ? 'start' : 'end'}" font-size="7.2" font-weight="700" fill="#1B6B46">${(dv.hoodModel === "reconciled" ? "✓ " : "? ") + L("1-GANG HARDWIRE", "1-GANG DIRECTO", "1-GANG НАПРЯМУЮ")}</text>
-          <text x="${koDir > 0 ? 248 : 132}" y="64" text-anchor="${koDir > 0 ? 'start' : 'end'}" font-size="6.6" font-family="monospace" fill="#131A22">${boxLowAff}"–${boxHighAff}" ${L("floor", "piso", "пол")} · ${koFromSouth}</text>
+          <text x="${koDir > 0 ? 248 : 132}" y="64" text-anchor="${koDir > 0 ? 'start' : 'end'}" font-size="6.6" font-family="monospace" fill="#131A22">${boxAp}${boxLowAff}"–${boxHighAff}" ${L("floor", "piso", "пол")} · ${koFromSouth}</text>
           <text x="${koDir > 0 ? 248 : 132}" y="73" text-anchor="${koDir > 0 ? 'start' : 'end'}" font-size="6.4" fill="#1B6B46">${L('11/16" inside · clears pipe', '11/16" oculta · libra tubo', 'скрыта на 11/16" · мимо трубы')}</text>
         `;
-        boxStatus = {
+        /* The model fit (2"×3" box inside the casing) is independent; the vertical placement follows the derived band. */
+        boxStatus = dv.box.state === "within" ? {
           cls: "pass",
           text: L(
             `PASS · 1-gang box (2"×3", 2-3/4" cover + 90° whip) at ${boxLowAff}"–${boxHighAff}" off floor, ${koFromSouth} from South — hidden 11/16" inside ${KP("chim_w")} casing`,
             `OK · Caja 1-gang (2"×3") a ${boxLowAff}"–${boxHighAff}" del piso, ${koFromSouth} del Sur — oculta 11/16" dentro de ${KP("chim_w")} y libra el ducto`,
             `НОРМА · Коробка 1-gang (2"×3", угловой ввод 90°) на ${boxLowAff}"–${boxHighAff}" от пола (${koFromSouth} от Юга) — полностью скрыта внутри кожуха ${KP("chim_w")}`
           )
-        };
+        } : (dv.box.state === "outside" ? {
+          cls: "fail",
+          text: L(
+            `CHECK · 1-gang box (2"×3") fits inside the ${KP("chim_w")} casing, but ${boxLowAff}"–${boxHighAff}" off floor is outside the hood's box band (${KV("box_min")}–${KV("box_max")}) — resolve the hood height or box position first`,
+            `REVISAR · La caja 1-gang (2"×3") cabe dentro de ${KP("chim_w")}, pero ${boxLowAff}"–${boxHighAff}" del piso queda fuera de la banda de la campana (${KV("box_min")}–${KV("box_max")}) — resuelve la altura de la campana o la caja primero`,
+            `ПРОВЕРИТЬ · Коробка 1-gang помещается в кожух ${KP("chim_w")}, но ${boxLowAff}"–${boxHighAff}" вне зоны (${KV("box_min")}–${KV("box_max")})`
+          )
+        } : {
+          cls: "warn",
+          text: L(
+            `UNRESOLVED · 1-gang box (2"×3") fits inside the ${KP("chim_w")} casing; its height is not set yet (drawn at ≈${boxLowAff}"–${boxHighAff}" nominal) because the hood height or the box band is unknown — measure before setting the box`,
+            `SIN RESOLVER · La caja 1-gang (2"×3") cabe dentro de ${KP("chim_w")}; su altura aún no se fija (dibujada a ≈${boxLowAff}"–${boxHighAff}" nominal) porque falta la altura de la campana o la banda — mide antes de poner la caja`,
+            `НЕ ОПРЕДЕЛЕНО · Коробка 1-gang помещается в кожух ${KP("chim_w")}; высота ещё не задана (≈${boxLowAff}"–${boxHighAff}" номинально)`
+          )
+        });
       } else if (jm === "outlet1gang") {
         boxSvg = `
           <rect x="${(boxCx - 12).toFixed(1)}" y="18" width="24" height="22" fill="#FDF2E4" stroke="#A15206" stroke-width="1.8"/>
@@ -2451,6 +2475,7 @@
       }
 
       const overallFail = boxStatus.cls === "fail" || dm === "flex" || dv.hoodModel !== "reconciled";
+      const overallWarn = !overallFail && boxStatus.cls === "warn";
       if (dv.hoodModel !== "reconciled") boxStatus.text = ks4ModelNote(dv)[0];
       boxStatus.text = ks4DerivedSpan("hood_model", dv.hoodModel, boxStatus.text, false);
       const finalStatusTxt = dm === "flex"
@@ -2565,7 +2590,7 @@
                 <button class="intent-btn ${dm === 'flex' ? 'active' : ''}" data-duct="flex" type="button">${L("Flex Duct (Fail)", "Flexible (Falla)", "Гибкая гофра (запрет)")}</button>
               </div>
             </div>
-            <div class="status-strip ${overallFail ? "fail" : "pass"}">
+            <div class="status-strip ${overallFail ? "fail" : (overallWarn ? "warn" : "pass")}">
               <span>${finalStatusTxt}</span>
             </div>
           </div>
@@ -2576,7 +2601,7 @@
             <div class="u4h-info-title">${L("Chimney Box & Duct Summary", "Resumen de Caja y Ducto", "Сводка по коробке и трубе")}</div>
             <div class="u4h-kv-grid">
               <div class="u4h-kv-row"><span class="u4h-kv-key">${L("Chimney Space", `Cubierta ${KP("chim_w")}`, `Кожух ${KP("chim_w")}`)}</span><span class="u4h-kv-val">${L(`${KV("chim_w")} × ${KV("chim_d")} cover around ${KV("duct_d")} round duct; never use a 4"×4" box (sticks onto tile)`, `Cubierta ${KV("chim_w")} × ${KV("chim_d")} con tubo de ${KV("duct_d")}; nunca uses caja 4"×4" (sale al azulejo)`, `Кожух ${KV("chim_w")} × ${KV("chim_d")} вокруг трубы ${KV("duct_d")}; коробка 4"×4" не поместится`)}</span><span class="u4h-cut-pill">1-gang only</span></div>
-              <div class="u4h-kv-row"><span class="u4h-kv-key">${L("15A Hood Box", "Caja 15A Campana", "Коробка 15А")}</span><span class="u4h-kv-val">${L(`Recessed 1-gang at ${boxLowAff}"–${boxHighAff}" high, 2-1/4" ${sideLabel} of center, 1" proud for tile`, `1-gang empotrada a ${boxLowAff}"–${boxHighAff}", 2-1/4" a ${sideLabel}, salida 1" para azulejo`, `1-gang на ${boxLowAff}"–${boxHighAff}", смещение 2-1/4", вылет 1" под плитку`)}</span><span class="u4h-cut-pill">WHITE 14/2</span></div>
+              <div class="u4h-kv-row"><span class="u4h-kv-key">${L("15A Hood Box", "Caja 15A Campana", "Коробка 15А")}</span><span class="u4h-kv-val">${L(`Recessed 1-gang at ${boxBandTxt} high, 2-1/4" ${sideLabel} of center, 1" proud for tile`, `1-gang empotrada a ${boxBandTxt}, 2-1/4" a ${sideLabel}, salida 1" para azulejo`, `1-gang на ${boxBandTxt}, смещение 2-1/4", вылет 1" под плитку`)}</span><span class="u4h-cut-pill">WHITE 14/2</span></div>
               <div class="u4h-kv-row"><span class="u4h-kv-key">${L("6\" Metal Duct", "Ducto Liso 6\"", "Труба Ø6\"")}</span><span class="u4h-kv-val">${L("Dedicated kitchen hood pipe only; confirm 6\" min diameter and tie in above ceiling with two 45° elbows", "Tubo exclusivo de campana; confirma 6\" mín. y conecta en ático con dos codos de 45°", "Отдельный стояк вытяжки; проверьте мин. 6\" и соедините на чердаке двумя отводами 45°")}</span><span class="u4h-cut-pill">6" rigid</span></div>
             </div>
             <details style="margin-top:8px;"><summary style="cursor:pointer;font-weight:600;font-size:0.84rem;">${L("Manufacturer Manuals", "Manuales de Fábrica", "Инструкции")}</summary>${manualLinksBarHtml()}</details>
