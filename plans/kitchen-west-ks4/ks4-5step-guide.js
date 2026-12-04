@@ -1579,9 +1579,37 @@
     }]);
   }
 
+  /* A link is a Todoist card only when its destination is a todoist.com task link and its label is that task's ID. */
+  function ks4IsTodoistCardLink(label, url) {
+    let u;
+    try { u = new URL(url); } catch (e) { return false; }
+    if (!/(^|\.)todoist\.com$/i.test(u.hostname)) return false;
+    const seg = u.pathname.split("/").filter(Boolean);
+    const id = (seg.length >= 2 && seg[seg.length - 2] === "task") ? seg[seg.length - 1].split("-").pop()
+      : (/\/showTask$/i.test(u.pathname) ? (u.searchParams.get("id") || "") : "");
+    return !!id && label === id;
+  }
+
+  /* Hold text is authored Markdown. Show it as words with real links: a Todoist task link labelled with its own task ID
+     reads "Todoist card" (the hold's own sentence says what it is for); every other label stays as authored; ** and
+     backticks are formatting. The governing hold text itself is not changed. */
+  function ks4HoldHtml(text) {
+    const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+    const fmt = (seg) => ks4Esc(seg).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "$1");
+    let out = "", last = 0, m;
+    while ((m = LINK.exec(text))) {
+      out += fmt(text.slice(last, m.index));
+      const label = m[1].replace(/`/g, "").trim();
+      const isId = ks4IsTodoistCardLink(label, m[2]);
+      out += '<a href="' + ks4Esc(m[2]) + '" data-u4-ref="' + ks4Esc(label) + '">' + (isId ? L("Todoist card", "tarjeta de Todoist", "карточка Todoist") : fmt(label)) + "</a>";
+      last = LINK.lastIndex;
+    }
+    return out + fmt(text.slice(last));
+  }
+
   function ks4FactStripHtml() {
     const dv = ks4Derived();
-    const holds = ks4Input.holds.map((h) => '<div class="u4h-fact-hold" data-u4-hold="' + ks4Esc(h.id) + '"><strong>' + L("Active hold", "Candado activo", "Активная пауза") + ":</strong> " + ks4Esc(state.lang === "es" ? h.es : h.en) + "</div>").join("");
+    const holds = ks4Input.holds.map((h) => '<div class="u4h-fact-hold" data-u4-hold="' + ks4Esc(h.id) + '"><strong>' + L("Active hold", "Candado activo", "Активная пауза") + ":</strong> " + ks4HoldHtml(state.lang === "es" ? h.es : h.en) + "</div>").join("");
     const stale = ks4Input.staleReason
       ? '<div class="u4h-fact-stale" data-u4-stale="1"><strong>' + L("Not refreshed", "No actualizado", "Не обновлено") + ":</strong> " + ks4Esc(ks4Input.staleReason) + " · " + L("showing", "mostrando", "показано") + " " + ks4Esc(ks4Input.rev || L("built-in values", "valores integrados", "встроенные значения")) + "</div>"
       : "";
@@ -2923,6 +2951,8 @@
       };
 
       const hasTile = !!(Number(state.tileW) > 0 && Number(state.tileH) > 0);
+      /* Paper wording follows the actual state: a size or product chosen, a product chosen without a stated size, or nothing chosen. */
+      const paperSizeUnknown = !hasTile && !!(state.tileProductKey === "lookup" && state.tileSelected);
       /* Use the size as given (a looked-up 24"×48" stays 24"×48"); the pattern grid is not drawn below 1" (see drawGrid). */
       const tw = hasTile ? Number(state.tileW) : null;
       const th = hasTile ? Number(state.tileH) : null;
@@ -3147,8 +3177,10 @@
       const emptyCalloutSvg = hasTile ? "" : `
         <g pointer-events="none">
           <rect x="${(wx0 + 8).toFixed(1)}" y="${(counterY - 58).toFixed(1)}" width="${(wpx - 16).toFixed(1)}" height="32" rx="6" fill="#FFFFFF" fill-opacity="0.97" stroke="#C2CCD6" stroke-width="1"/>
-          <text x="190" y="${(counterY - 44).toFixed(1)}" text-anchor="middle" font-size="6.2" font-weight="800" fill="#184E77">${L(`${areaShow} sq ft — pick a size or product below`, `${areaShow} ft² — elige medida o producto abajo`, `${areaShow} кв. фут — выберите размер плитки ниже`)}</text>
-          <text x="190" y="${(counterY - 33).toFixed(1)}" text-anchor="middle" font-size="5.8" fill="#485563">${L('to preview the live pattern on this wall', 'para ver el patrón en vivo aquí', 'чтобы увидеть раскладку в масштабе 1:1')}</text>
+          <text class="no-print" x="190" y="${(counterY - 44).toFixed(1)}" text-anchor="middle" font-size="6.2" font-weight="800" fill="#184E77">${L(`${areaShow} sq ft — pick a size or product below`, `${areaShow} ft² — elige medida o producto abajo`, `${areaShow} кв. фут — выберите размер плитки ниже`)}</text>
+          <text class="u4-print-only" style="display:none" x="190" y="${(counterY - 44).toFixed(1)}" text-anchor="middle" font-size="6.2" font-weight="800" fill="#184E77">${paperSizeUnknown ? L(`${areaShow} sq ft — size not stated`, `${areaShow} ft² — medida sin indicar`, `${areaShow} кв. фут — размер не указан`) : L(`${areaShow} sq ft — tile not chosen`, `${areaShow} ft² — azulejo sin elegir`, `${areaShow} кв. фут — плитка не выбрана`)}</text>
+          <text class="no-print" x="190" y="${(counterY - 33).toFixed(1)}" text-anchor="middle" font-size="5.8" fill="#485563">${L('to preview the live pattern on this wall', 'para ver el patrón en vivo aquí', 'чтобы увидеть раскладку в масштабе 1:1')}</text>
+          <text class="u4-print-only" style="display:none" x="190" y="${(counterY - 33).toFixed(1)}" text-anchor="middle" font-size="5.8" fill="#485563">${paperSizeUnknown ? L('pattern not drawn; see live plan', 'sin patrón; ver plano en vivo', 'раскладка не показана') : L('choose size or product in the live plan', 'elige azulejo en el plano en vivo', 'выберите в живом плане')}</text>
         </g>
       `;
 
@@ -3200,7 +3232,9 @@
           <div class="sheet-head">
             <div>
               <div class="sheet-title">${L("Step 5 — HardieBacker & Full-Height Tile Plan", "Paso 5 — Plan de HardieBacker y Azulejo al Techo", "Шаг 5 — Основание HardieBacker 1/2\" и раскладка плитки до потолка")}</div>
-              <div class="sheet-sub">${ks4DerivedSpan("tile_area", dv.area.state, areaShow + " sq ft", false, dv.area.value)} · ${L(`${areaShow} sq ft total wall · pick pattern & size or search a product, then calculate`, `Área total ${areaShow} ft² · elige orientación, medida o busca un producto, y calcula al final`, `Общая площадь ${areaShow} кв. фут · выберите схему, размер или товар, затем откройте расчёт`)}</div>
+              <div class="sheet-sub">${ks4DerivedSpan("tile_area", dv.area.state, areaShow + " sq ft", false, dv.area.value)} · ${L(`${areaShow} sq ft total wall`, `Área total ${areaShow} ft²`, `Общая площадь ${areaShow} кв. фут`)}<span class="u4-live-only">${L(" · pick pattern & size or search a product, then calculate", " · elige orientación, medida o busca un producto, y calcula al final", " · выберите схему, размер или товар, затем откройте расчёт")}</span>${hasTile ? "" : `<span class="u4-print-only" style="display:none">${paperSizeUnknown
+                ? L(" · product chosen, size not stated: pattern and quantities not drawn", " · producto elegido, medida no indicada: sin patrón ni cantidades", " · товар выбран, размер не указан: раскладка и количество не рассчитаны")
+                : L(" · tile not chosen on paper; choose it in the live plan", " · azulejo sin elegir en papel; elígelo en el plano en vivo", " · плитка не выбрана; выберите в живом плане")}</span>`}</div>
             </div>
             <span class="compass">${areaShow} ${L("sq ft", "ft²", "кв. фут")}</span>
           </div>

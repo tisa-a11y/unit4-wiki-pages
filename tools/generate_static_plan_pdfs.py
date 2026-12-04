@@ -28,6 +28,7 @@ import re
 from pathlib import Path
 import shutil
 import subprocess
+import urllib.parse
 import sys
 from typing import Any, Dict, List
 
@@ -60,6 +61,7 @@ PLAN_SPECS: List[Dict[str, Any]] = [
         "smb_subdir": "kitchen",
         "base_name": "2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4",
         "sheet_prefix": "KS4",
+        "hold_lines": True,
         # crew Letter print: every needed printed text at least 8 pt (root decision; K-S4 review R1 F3)
         "min_text_pt": 8.0,
         "rev_label": "Rev R4 · 2026-11-30",
@@ -260,7 +262,7 @@ EXTRACT_TAB_JS = r"""
   function spacedText(node) {
     if (!node) return '';
     const c = node.cloneNode(true);
-    c.querySelectorAll('button, .u4h-pager-btn, [hidden], script, style').forEach(b => b.remove());
+    c.querySelectorAll('button, .u4h-pager-btn, [hidden], script, style, .u4-live-only').forEach(b => b.remove());   // .u4-print-only stays (its text is the paper wording)
     c.querySelectorAll('div, p, li, h1, h2, h3, h4, tr, td, th, .u4h-kv-key, .u4h-kv-val, .u4h-cut-pill, .u4h-item-name, .u4h-item-meta, .u4h-item-note').forEach(b => {
       b.appendChild(document.createTextNode(' '));
     });
@@ -268,6 +270,22 @@ EXTRACT_TAB_JS = r"""
   }
 
   let holdText = holdEl ? spacedText(holdEl) : '';
+  // One readable line per fact-strip row (plan data, each hold, notes), keeping only text, bold and http(s) links.
+  function safeHtml(node) {
+    let out = '';
+    node.childNodes.forEach(n => {
+      if (n.nodeType === 3) { out += n.textContent.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); return; }
+      if (n.nodeType !== 1 || n.matches('button, [hidden], script, style')) return;
+      const inner = safeHtml(n);
+      const href = n.tagName === 'A' ? (n.getAttribute('href') || '') : '';
+      if (/^https?:\/\//i.test(href)) out += '<a href="' + href.replace(/"/g, '&quot;') + '">' + inner + '</a>';
+      else if (/^(STRONG|B)$/.test(n.tagName)) out += '<strong>' + inner + '</strong>';
+      else out += inner;
+    });
+    return out;
+  }
+  const holdLines = holdEl ? [...holdEl.querySelectorAll('.u4h-fact-strip > div')].filter(isVisible)
+    .map(d => safeHtml(d).replace(/\s+/g, ' ').trim()).filter(Boolean) : [];
   holdText = holdText.replace(/\s*(?:Need (?:ductwork|framing)|1\. Hatch|2\. Furnace)[^.]*→\s*$/i, '').replace(/\s*(?:¿Necesitas|1\. Escotilla|2\. Calefactor)[^→]*→\s*$/i, '').trim();
 
   function cleanStaticCopy(s) {
@@ -299,6 +317,7 @@ EXTRACT_TAB_JS = r"""
       bestArea = area;
       const clone = s.cloneNode(true);
       clone.querySelectorAll('#ks4HoodGrip, #ks4HoodHit, .no-print, .mur-svg-pill').forEach(n => n.remove());
+      clone.querySelectorAll('.u4-print-only').forEach(n => { n.style.display = ''; if (!n.getAttribute('style')) n.removeAttribute('style'); });
       clone.querySelectorAll('text').forEach(tx => {
         const t = (tx.textContent || '').trim();
         if (/^(?:DRAG|ARRASTRAR|Tap any point|Toca un punto|DRAG FURNACE)/i.test(t) || t.indexOf('↕ DRAG') >= 0) {
@@ -536,7 +555,7 @@ EXTRACT_TAB_JS = r"""
     ? window.U4PlanNav.generateQrSvg('https://tisa-a11y.github.io/unit4-wiki-pages/#plan:' + window.U4PlanNav.getPlanId(), 40)
     : '';
 
-  return { holdText, bestSvg, stepTitle, stepSub, kpis, slots, actions, tables, bullets: notes, qrSvg };
+  return { holdText, holdLines, bestSvg, stepTitle, stepSub, kpis, slots, actions, tables, bullets: notes, qrSvg };
 }
 """
 
@@ -590,6 +609,8 @@ html, body {
   background: #fffbeb; border: 1.1px solid #e5b869; border-left: 5px solid #b45309;
   border-radius: 4px; padding: 3.5px 8px; font-size: 7.2pt; margin-bottom: 4px; flex-shrink: 0;
 }
+.hold-bar.hold-lines .hold-line { margin: 0.5px 0; }
+.hold-bar a { color: inherit; text-decoration: underline; }
 .main-grid {
   display: grid; grid-template-columns: 1.38fr 1fr; gap: 7px; flex: 1; min-height: 0;
 }
@@ -666,7 +687,11 @@ MIN_TEXT_JS = r"""
     Array.prototype.forEach.call(svg.querySelectorAll('text, tspan'), function (t) {
       var fs = parseFloat(t.getAttribute('font-size'));
       if (!fs) return;
-      if (fs * ptPerUnit < min) { t.setAttribute('font-size', (min / ptPerUnit).toFixed(2)); raised++; }
+      if (fs * ptPerUnit < min) {
+        var v = (min / ptPerUnit).toFixed(2);
+        if (parseFloat(v) * ptPerUnit < min) v = (Math.ceil((min / ptPerUnit) * 100) / 100).toFixed(2);   /* never round below the floor */
+        t.setAttribute('font-size', v); raised++;
+      }
       var eff = parseFloat(t.getAttribute('font-size')) * ptPerUnit;
       if (smallest === null || eff < smallest) smallest = eff;
     });
@@ -820,7 +845,10 @@ def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any
             )
 
         hold_html = ""
-        if p.get("holdText"):
+        if spec.get("hold_lines") and p.get("holdLines"):
+            # holdLines come from the page's own sanitizer: escaped text, <strong> and http(s) links only.
+            hold_html = '<div class="hold-bar hold-lines">' + "".join(f'<div class="hold-line">{h}</div>' for h in p["holdLines"]) + "</div>"
+        elif p.get("holdText"):
             hold_html = f'<div class="hold-bar">{esc(p["holdText"])}</div>'
 
         # Right-hand specification column. Everything selected is printed; the in-page
@@ -1235,6 +1263,37 @@ def printed_text(html_text: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", html_text)))
 
 
+MD_LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+
+
+def is_todoist_card_link(label: str, url: str) -> bool:
+    """Same rule as the guide: a todoist.com task link whose label is that task's own ID."""
+    u = urllib.parse.urlsplit(url)
+    host = (u.hostname or "").lower()
+    if not (host == "todoist.com" or host.endswith(".todoist.com")):
+        return False
+    seg = [x for x in u.path.split("/") if x]
+    if len(seg) >= 2 and seg[-2] == "task":
+        tid = seg[-1].split("-")[-1]
+    elif u.path.lower().endswith("/showtask"):
+        tid = (urllib.parse.parse_qs(u.query).get("id") or [""])[0]
+    else:
+        tid = ""
+    return bool(tid) and label == tid
+
+
+def printed_hold_text(src: str, lang: str) -> str:
+    """The words a hold prints as: the guide shows Markdown links as their labels (a Todoist task link labelled
+    with its own ID as "Todoist card"), drops ** and backticks, and keeps every other word. The input text is not changed."""
+    def lab(m: "re.Match[str]") -> str:
+        label = m.group(1).replace("`", "").strip()
+        if is_todoist_card_link(label, m.group(2)):
+            return "tarjeta de Todoist" if lang == "es" else "Todoist card"
+        return label
+    t = MD_LINK_RE.sub(lab, src).replace("**", "").replace("`", "")
+    return re.sub(r"\s+", " ", t).strip()
+
+
 def fact_binding_problems(spec: Dict[str, Any], served: List[Dict[str, Any]], pages: List[Dict[str, Any]],
                           lang: str, static_html: str) -> tuple:
     """S3 acceptance for a plan whose printed guide binds input facts. It reads what the printed view shows
@@ -1302,7 +1361,9 @@ def fact_binding_problems(spec: Dict[str, Any], served: List[Dict[str, Any]], pa
     holds = [h for h in raw_holds if isinstance(h, dict) and "HOLD" in str(h.get("status", ""))]
     holds += [{"id": f"hold-{i + 1}", "en": h, "es": h} for i, h in enumerate(raw_holds) if isinstance(h, str)]
     for h in holds:
-        want = str(h.get("es") if lang == "es" else h.get("en") or "").strip()
+        src = str(h.get("es") if lang == "es" else h.get("en") or "").strip()
+        summary.setdefault("hold_links", {})[str(h.get("id"))] = [{"label": a, "url": u} for a, u in MD_LINK_RE.findall(src)]
+        want = printed_hold_text(src, lang)
         seen = [o for o in obs_holds if o["id"] == str(h.get("id"))]
         summary["holds"][str(h.get("id"))] = bool(seen)
         if not seen or not any(want and want in o["text"] for o in seen):
