@@ -15,9 +15,20 @@
     if (!raw || typeof raw !== "object") return null;
     const id = raw.identification && typeof raw.identification === "object" ? raw.identification : null;
     const kind = raw.kind ? String(raw.kind) : null;
+    const METAL = /\b(schluter|jolly|metal|alumin(?:um|ium)|stainless|brass|chrome|nickel)\b/i;
+    const parts = Array.isArray(raw.matching_trim_parts) ? raw.matching_trim_parts.filter((x) => x && typeof x === "object").map((x) => ({
+      type: x.type ? String(x.type) : null, name: x.name ? String(x.name) : null, length_in: ks4Num(x.length_in), sku: x.sku ? String(x.sku) : null,
+      conflicts_zero_metal_rule: METAL.test(`${x.type || ""} ${x.name || ""}`)
+    })) : [];
     return {
       name: raw.name || raw.title ? String(raw.name || raw.title) : null,
       brand: raw.brand ? String(raw.brand) : null,
+      sku: raw.sku ? String(raw.sku) : null,
+      source_url: raw.source_url && /^https?:\/\//i.test(String(raw.source_url)) ? String(raw.source_url) : null,
+      thickness_in: ks4Num(raw.thickness_in),
+      matching_trim_parts: parts,
+      recommended_trim_options: Array.isArray(raw.recommended_trim_options) ? raw.recommended_trim_options.filter(Boolean).map(String) : [],
+      invalid_fields: Array.isArray(raw.invalid_fields) ? raw.invalid_fields.map((f) => String((f && f.field) || f)).filter(Boolean) : [],
       kind,
       width_in: ks4Num(raw.width_in), height_in: ks4Num(raw.height_in), sqft_per_box: ks4Num(raw.sqft_per_box),
       bullnose_available: ks4Tri(raw.bullnose_available), bullnose_length_in: ks4Num(raw.bullnose_length_in),
@@ -33,7 +44,8 @@
   }
   function ks4NormalizeLookup(d) {
     d = d && typeof d === "object" ? d : {};
-    const isTile = (x) => x && x.kind !== null && x.kind !== undefined ? x.kind === "tile" : true;
+    /* "tile" and "unspecified" (kind not stated: unknown, still selectable) are kept; any other stated kind is not a tile. */
+    const isTile = (x) => x && (x.kind === null || x.kind === undefined || x.kind === "tile" || x.kind === "unspecified");
     const cands = (Array.isArray(d.candidates) ? d.candidates : []).map(ks4LookupProduct).filter((x) => x && isTile(x));
     const base = {
       method: d.method && typeof d.method === "object" ? (d.method.used || null) : (d.method || null),
@@ -43,13 +55,14 @@
       guidance: d.zero_metal_trim_guidance ? String(d.zero_metal_trim_guidance) : null,
       urlNotRetrieved: !!(d.input && d.input.url_supplied && d.input.url_retrieved === false)
     };
-    if (["matched", "ambiguous", "no_match", "unavailable"].includes(d.outcome)) {
+    /* Only a declared unit4-product-lookup/2 result is read as a contract outcome; anything else is an unconfirmed legacy result. */
+    if (d.schema === "unit4-product-lookup/2" && ["matched", "ambiguous", "no_match", "unavailable"].includes(d.outcome)) {
       let prod = d.outcome === "matched" ? ks4LookupProduct(d.product) : null;
       let outcome = d.outcome;
       if (outcome === "matched" && (!prod || !isTile(prod))) { outcome = "no_match"; prod = null; }
       return Object.assign(base, { outcome, proposal: prod, candidates: cands });
     }
-    const legacy = d.ok && d.product ? [ks4LookupProduct(d.product)].filter((x) => x && isTile(x)) : [];
+    const legacy = d.product && d.ok !== false && d.outcome !== "no_match" && d.outcome !== "unavailable" ? [ks4LookupProduct(d.product)].filter((x) => x && isTile(x)) : [];
     const all = legacy.concat(cands);
     return Object.assign(base, { outcome: all.length ? "unconfirmed" : "unavailable", proposal: null, candidates: all });
   }
@@ -104,14 +117,20 @@
     const id = p.offline ? T("offline example, not verified for your product", "ejemplo sin conexión, no verificado para tu producto", "офлайн-пример")
       : (p.verified ? T("verified catalog record", "registro de catálogo verificado", "проверенная запись") + (p.provenance ? ` · ${ks4Esc(p.provenance)}` : "")
         : (p.id_method === "model_extraction" ? T("model extraction (unverified)", "extracción del modelo (sin verificar)", "извлечено моделью (не проверено)") : T("no recorded provenance", "sin procedencia registrada", "без источника")));
-    return `<b>${ks4Esc(p.name || T("Unnamed product", "Producto sin nombre", "Без названия"))}</b> (${size}, ${box}; ${bn}; ${gl}; ${id})${p.notes ? `<br><span>${ks4Esc(p.notes)}</span>` : ""}`;
+    const who = [p.brand, p.sku ? `SKU ${p.sku}` : null].filter(Boolean).map(ks4Esc).join(" · ");
+    const kindTxt = p.kind === "unspecified" ? T("; kind not stated by the source", "; tipo no indicado por la fuente", "; тип не указан") : "";
+    const unk = (p.unknown_fields || []).concat(p.invalid_fields || []);
+    const unkTxt = unk.length ? `<br><span>${T("Unknown: ", "Desconocido: ", "Неизвестно: ")}${unk.map(ks4Esc).join(", ")}</span>` : "";
+    const partsTxt = (p.matching_trim_parts || []).length ? `<br><span>${T("Trim parts listed: ", "Piezas de remate listadas: ", "Детали: ")}${p.matching_trim_parts.map((x) => `${ks4Esc(x.name || x.type || "?")}${x.length_in ? ` (${x.length_in}")` : ""}${x.sku ? ` ${ks4Esc(x.sku)}` : ""}${x.conflicts_zero_metal_rule ? T(" — conflicts with the zero-metal rule", " — choca con la regla sin metal", " — противоречит правилу") : ""}`).join(" · ")}</span>` : "";
+    const recTxt = (p.recommended_trim_options || []).length ? `<br><span>${T("Source trim suggestions: ", "Remates sugeridos por la fuente: ", "Рекомендации: ")}${p.recommended_trim_options.map(ks4Esc).join(", ")}</span>` : "";
+    return `<b>${ks4Esc(p.name || T("Unnamed product", "Producto sin nombre", "Без названия"))}</b>${who ? ` · ${who}` : ""} (${size}, ${box}; ${bn}; ${gl}; ${id}${kindTxt})${p.notes ? `<br><span>${ks4Esc(p.notes)}</span>` : ""}${partsTxt}${recTxt}${unkTxt}`;
   }
   function ks4LookupButtonsHtml() {
     const r = state.tileLookup;
     if (!r) return "";
     const b = [];
     if (r.proposal) b.push(`<button class="mini-btn primary" type="button" data-tlk="use">${L("Use this tile", "Usar este azulejo", "Использовать")}</button>`);
-    (r.candidates || []).slice(0, 4).forEach((c, i) => b.push(`<button class="mini-btn" type="button" data-tlk="c${i}">${ks4Esc(c.name || `${L("Option", "Opción", "Вариант")} ${i + 1}`)}</button>`));
+    (r.candidates || []).slice(0, 4).forEach((c, i) => b.push(`<button class="mini-btn" type="button" data-tlk="c${i}">${ks4Esc(c.name || `${L("Option", "Opción", "Вариант")} ${i + 1}`)}${c.sku ? ` · ${ks4Esc(c.sku)}` : ""}${c.width_in && c.height_in ? ` · ${c.width_in}"×${c.height_in}"` : ""}</button>`));
     return b.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${(r.candidates || []).length ? `<span style="align-self:center">${r.outcome === "matched" ? L("Other options:", "Otras opciones:", "Другие:") : L("Suggestions (not identified):", "Sugerencias (no identificadas):", "Варианты (не определены):")}</span>` : ""}${b.join("")}</div>` : "";
   }
   function ks4UseLookupProduct(p, how) {
@@ -2901,8 +2920,9 @@
       };
 
       const hasTile = !!(Number(state.tileW) > 0 && Number(state.tileH) > 0);
-      const tw = hasTile ? Math.max(1, Math.min(24, Number(state.tileW))) : null;
-      const th = hasTile ? Math.max(1, Math.min(24, Number(state.tileH))) : null;
+      /* Use the size as given (a looked-up 24"×48" stays 24"×48"); the pattern grid is not drawn below 1" (see drawGrid). */
+      const tw = hasTile ? Number(state.tileW) : null;
+      const th = hasTile ? Number(state.tileH) : null;
       const shortSide = hasTile ? Math.min(tw, th) : 3;
       const longSide = hasTile ? Math.max(tw, th) : 6;
       const isSquare = hasTile ? (Math.abs(longSide - shortSide) < 0.05) : false;
@@ -2936,12 +2956,17 @@
       let edgeDescEn = "", edgeDescEs = "", edgeDescRu = "", cornerDetailSvg = "";
 
       if (state.tileTrim === "bullnose") {
-        const bnLen = Math.max(4, longSide);
-        const bnPcs = Math.ceil((trimTotalIn / bnLen) * 1.15);
+        /* A looked-up product uses only its own listed bullnose part or length; otherwise the count is unresolved.
+           A size preset or typed size has no product data, so its piece length is a stated assumption (tile long side). */
+        const selP = state.tileProductKey === "lookup" && state.tileLookup ? state.tileLookup.selected : null;
+        const bnPart = selP && (selP.matching_trim_parts || []).find((x) => /bullnose/i.test(`${x.type || ""} ${x.name || ""}`) && x.length_in);
+        const bnLen = selP ? (selP.bullnose_available === false ? null : ((bnPart && bnPart.length_in) || selP.bullnose_length_in || null)) : Math.max(4, longSide);
+        const bnPcs = bnLen ? Math.ceil((trimTotalIn / bnLen) * 1.15) : null;
+        const bnWhy = selP && selP.bullnose_available === false ? L("bullnose listed as not available", "bullnose listado como no disponible", "булноуза нет") : L("matching bullnose length not listed", "largo del bullnose no listado", "длина булноуза не указана");
         trimCost = 0;
-        trimShortEn = `${bnPcs} bullnose pcs (${bnLen}")`;
-        trimShortEs = `${bnPcs} pzs bullnose (${bnLen}")`;
-        trimShortRu = `${bnPcs} шт. булноуз (${bnLen}")`;
+        trimShortEn = bnPcs ? `${bnPcs} bullnose pcs (${bnLen}"${selP ? "" : ", assumed"})` : `bullnose count unresolved: ${bnWhy}`;
+        trimShortEs = bnPcs ? `${bnPcs} pzs bullnose (${bnLen}"${selP ? "" : ", supuesto"})` : `cantidad de bullnose sin resolver: ${bnWhy}`;
+        trimShortRu = bnPcs ? `${bnPcs} шт. булноуз (${bnLen}")` : `количество булноуза не определено: ${bnWhy}`;
         edgeDescEn = "Factory rounded glazed bullnose finishes the Left edge cleanly right where the tile stops against the long flat painted wall — soft glazed edge, zero metal.";
         edgeDescEs = "El bullnose cerámico redondeado remata limpio el borde izquierdo justo donde termina el azulejo contra el muro plano pintado — borde curvo esmaltado, cero metal.";
         edgeDescRu = "Керамический булноуз со скруглённым глазурованным краем аккуратно завершает левый (южный) край плитки на плоской окрашенной стене — без металлических уголков.";
@@ -2954,7 +2979,7 @@
           <rect x="136" y="17" width="62" height="8" fill="#F4E3CA" stroke="#A15206" stroke-width="1.2"/>
           <path d="M 106 25 L 106 21 Q 106 17 112 17 L 136 17 L 136 25 Z" fill="#E8B878" stroke="#A15206" stroke-width="1.6"/>
           <text x="152" y="12" text-anchor="middle" font-size="6.6" font-weight="700" fill="#A15206">${L("ROUNDED BULLNOSE", "BULLNOSE CERÁMICO", "КЕРАМИЧЕСКИЙ БУЛНОУЗ")}</text>
-          <text x="210" y="24" font-size="7.0" font-weight="700" fill="#A15206">${L(`CERAMIC BULLNOSE (${bnPcs} PCS)`, `BULLNOSE (${bnPcs} PZS)`, `БУЛНОУЗ (${bnPcs} ШТ.)`)}</text>
+          <text x="210" y="24" font-size="7.0" font-weight="700" fill="#A15206">${bnPcs ? L(`CERAMIC BULLNOSE (${bnPcs} PCS)`, `BULLNOSE (${bnPcs} PZS)`, `БУЛНОУЗ (${bnPcs} ШТ.)`) : L("CERAMIC BULLNOSE (COUNT UNRESOLVED)", "BULLNOSE (CANTIDAD SIN RESOLVER)", "БУЛНОУЗ (КОЛ-ВО НЕ ОПРЕДЕЛЕНО)")}</text>
           <text x="210" y="35" font-size="6.3" fill="#485563">${L("Curved glazed edge · zero metal", "Borde esmaltado curvo · cero metal", "Глазурованный край · без металла")}</text>
           <text x="210" y="46" font-size="6.3" fill="#485563">${L("Stops cleanly on flat painted wall", "Termina limpio en el muro pintado", "Чистое примыкание к крашеной стене")}</text>
           <text x="60" y="51" text-anchor="middle" font-size="5.9" fill="#485563">${L("LONG PAINTED WALL", "MURO PLANO PINTADO", "КРАШЕНАЯ СТЕНА")}</text>
@@ -3036,7 +3061,8 @@
       const wallMidY = +(wy0 + hpx / 2).toFixed(1);
 
       let gridSvg = "";
-      if (hasTile) {
+      const drawGrid = hasTile && shortSide >= 1;
+      if (drawGrid) {
         const effW = (state.tileOrient === "vertical") ? shortSide : longSide;
         const effH = (state.tileOrient === "vertical") ? longSide : shortSide;
 
@@ -3436,7 +3462,7 @@
         if (!r || r.outcome === "unavailable") {
           const off = (rawInput || "").trim() ? ks4OfflineTileSuggestions(rawInput) : [];
           r = Object.assign({ outcome: "unavailable", proposal: null, candidates: [], method: null, source: null, reason: null, conflicts: [], guidance: null, urlNotRetrieved: false }, r || {});
-          if (off.length) Object.assign(r, { outcome: "offline_suggestions", candidates: off, method: "offline_catalog" });
+          if (off.length) Object.assign(r, { outcome: "offline_suggestions", candidates: off, backendMethod: r.method || null, method: "offline_catalog" });
         }
         state.tileLookup = r;
         state.tileLookupNoteEn = ks4LookupNote(r, "en");
