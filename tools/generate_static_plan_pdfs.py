@@ -364,7 +364,7 @@ EXTRACT_TAB_JS = r"""
     .filter(isVisible)
     .map(el => spacedText(el))
     .filter(t => {
-      if (t.length <= 6 || seenB.has(t)) return false;
+      if (!t.trim() || seenB.has(t)) return false;
       seenB.add(t);
       return true;
     });
@@ -372,12 +372,11 @@ EXTRACT_TAB_JS = r"""
   const norm = x => String(x || '').toLowerCase().replace(/[\s·•☐]+/g, ' ').trim();
   const printed = [holdText, ...slots.map(x => x.text), ...actions, ...kpis.map(k => [k.lbl, k.val, k.sub].join(' ')),
     ...tables.flat().flat().map(c => c.text)].map(norm).filter(x => x.length > 6);
+  // Omit a note only when its whole text is already printed on this sheet; any note
+  // with content of its own is kept complete, however short.
   const notes = bullets.filter(b => {
     const nb = norm(b);
-    if (printed.some(p => p.indexOf(nb) >= 0)) return false;
-    let rest = nb;
-    printed.forEach(p => { if (p.length > 12 && rest.indexOf(p) >= 0) rest = rest.split(p).join(' '); });
-    return rest.replace(/[^a-z0-9áéíóúñ]+/gi, '').length >= 20;
+    return nb.length > 0 && !printed.some(p => p.indexOf(nb) >= 0);
   });
 
   const qrSvg = (window.U4PlanNav && typeof window.U4PlanNav.generateQrSvg === 'function')
