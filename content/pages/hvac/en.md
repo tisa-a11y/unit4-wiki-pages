@@ -4,9 +4,9 @@
 The attic furnace needs a permanent Door 4 hatch, service walkway and sidewall exhaust (NEXT handles heating and the exterior feeder; our crew handles carpentry, electrical and patching). Hold pre-walkthrough cuts: do not cut ceilings, cut the flat roof, or pull subpanel wire yet.
 
 ## Scope & Interactive Plans
-> **Walkthrough completed — 80A feeder locked; hold cuts & wall closure:** The Dining Subpanel feeder is locked at `80A` (`#4 AWG Cu` in `1"` EMT) and the 1906 Door 4 landing ceiling is confirmed unrated.
+> **Walkthrough completed — 80A feeder locked; hold cuts & wall closure:** The Subpanel feeder is locked at `80A` (`#4 AWG Cu` in `1"` EMT) and the 1906 Door 4 landing ceiling is confirmed unrated.
 >
-> Hold ceiling cuts, flat-roof penetrations (zero roof cuts permitted), and Dining Subpanel side-entry notches/wall closure until joist-bay photos, sidewall vent path, and PG&E breaker details clear.
+> Hold ceiling cuts, flat-roof penetrations (zero roof cuts permitted), and Subpanel side-entry notches/wall closure until the joist-bay layout, sidewall vent path and PG&E breaker details are confirmed (photos requested).
 
 <div class="u4-plan-launch-grid">
   <a class="u4-plan-launch-card is-primary" href="#plan:hvac-layout">
@@ -33,7 +33,7 @@ The attic furnace needs a permanent Door 4 hatch, service walkway and sidewall e
       <ul>
         <li><strong>Furnace, thermostat &amp; heating ducts:</strong> Supplies, installs, and tests the horizontal attic gas furnace, wall thermostat, and insulated heating ducts (<code>3</code> room supply runs, <code>1</code> central hallway return, and <code>1</code> bedroom jump/transfer duct).</li>
         <li><strong>Horizontal sidewall exhaust:</strong> Routes the furnace exhaust horizontally out an exterior sidewall (<strong>zero flat-roof cuts</strong>).</li>
-        <li><strong>Exterior power feeder &amp; subpanel (<code>Dining Subpanel</code>):</strong> Runs the new exterior feeder from the main building service to the Unit 4 subpanel at <code>Dining Subpanel</code> and lands the panel connections (<strong>locked <code>80</code>-amp <code>#4 AWG Cu</code> / <code>1&quot;</code> EMT feed to Unit 4</strong>; hold side notches and wall closure pending PG&amp;E/breaker details).</li>
+        <li><strong>Exterior power feeder &amp; subpanel (<code>Subpanel</code>):</strong> Runs the new exterior feeder from the main building service to the Unit 4 subpanel at <code>Subpanel</code> and lands the panel connections (<strong>locked <code>80</code>-amp <code>#4 AWG Cu</code> / <code>1&quot;</code> EMT feed to Unit 4</strong>; hold side notches and wall closure pending PG&amp;E/breaker details).</li>
         <li><strong>Permits, HERS test &amp; City inspections:</strong> Pulls NEXT&apos;s mechanical and electrical permits and completes HERS testing and City sign-offs.</li>
       </ul>
     </div>
@@ -41,12 +41,12 @@ The attic furnace needs a permanent Door 4 hatch, service walkway and sidewall e
       <div class="u4-phase-badge is-crew">Our Crew (VPS) Scope — In 3 Phases</div>
       <h3>What Our Crew Does Before, With &amp; After NEXT</h3>
       <ol>
-        <li><strong>Before NEXT starts:</strong> Keep the temporary NW bedroom-closet ceiling opening and Dining Subpanel wall open; clear room and hallway obstructions.</li>
+        <li><strong>Before NEXT starts:</strong> Keep the temporary NW bedroom-closet ceiling opening and Subpanel wall open; clear room and hallway obstructions.</li>
         <li><strong>Before attic work:</strong> Repair the flat-roof leak and verify it is dry. Keep the ozone machine off and unplugged.</li>
         <li><strong>After NEXT’s walkthrough sign-off:</strong> Build the <code>24&quot; × 36&quot;</code> clear hatch outside Front Door 4 on the unconditioned stair landing: snug <code>3/4&quot;</code> plywood lid, foam dust gasket, no lid batts or dam.</li>
         <li><strong>Walkway and service platform:</strong> After walkthrough sign-off, build a continuous <code>24&quot;</code> wood walkway, <code>15.8 ft</code> long, and level <code>30&quot; × 30&quot;</code> wood platform. NEXT must confirm equipment-specific vibration/mounting hardware before anyone buys or installs pads.</li>
         <li><strong>Service electrical:</strong> After walkthrough sign-off, provide the <code>120V</code> GFCI outlet within <code>25 ft</code> and permanent switched LED attic light; agree with NEXT’s electrician who connects it.</li>
-        <li><strong>After installation:</strong> Patch, finish and paint ceiling openings and the Dining Subpanel wall. Close the temporary NW bedroom-closet ceiling only after both the low-voltage thermostat cable and permanent hatch are ready.</li>
+        <li><strong>After installation:</strong> Patch, finish and paint ceiling openings and the Subpanel wall. Close the temporary NW bedroom-closet ceiling only after both the low-voltage thermostat cable and permanent hatch are ready.</li>
       </ol>
     </div>
   </div>
@@ -59,7 +59,7 @@ The attic furnace needs a permanent Door 4 hatch, service walkway and sidewall e
 ## Open Coordination Checks Before Cutting or Closing
 
 - **Hatch:** Verify joist bay spacing, obstructions, and the furnace’s 14.19"×29" end-first carry route (`<= 20 ft`) at the 24"×36" clear markout outside Door 4. Photograph the markout; do not cut yet.
-- **Panel:** Confirm feeder entry routing, PG&E service capacity, and main/feeder breaker details for the locked 80A (`#4 AWG Cu` / `1"` EMT) Dining Subpanel feeder before notching studs or closing the wall.
+- **Panel:** Confirm feeder entry routing, PG&E service capacity, and main/feeder breaker details for the locked 80A (`#4 AWG Cu` / `1"` EMT) Subpanel feeder before notching studs or closing the wall.
 - **Exhaust:** Confirm horizontal sidewall clearance (`>= 4 ft` to the property line, comparing Option A listed mechanical-draft power venter vs. Option B sealed PVC direct-vent / heat pump). Zero flat-roof cuts.
 - **Light and mounting:** Confirm permanent switched LED attic light tie-in and furnace vibration/mounting hardware before buying pads.
 

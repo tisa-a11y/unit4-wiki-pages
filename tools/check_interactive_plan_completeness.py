@@ -151,7 +151,7 @@ def _scan_text_hygiene(
         errors.append(f"{label}: contains forbidden '$' currency figure on crew/public surface")
     if RETIRED_D04_RE.search(raw_text):
         errors.append(
-            f"{label}: contains retired subpanel label 'D04' (use 'Dining Subpanel' / 'Subtablero Comedor')"
+            f"{label}: contains retired subpanel label 'D04' (use 'Subpanel' / 'Subtablero')"
         )
     if PRIVATE_ID_RE.search(raw_text):
         errors.append(f"{label}: contains restricted Private Drive folder ID leak")

@@ -331,8 +331,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White from RG-1 (33 in N, 3 in AFF recessed box inside low Viking rear pocket on BRN115A1CS Panel DF) rises straight up open West stud bay (>=6 in clear of 6 in hood duct) -> Kitchen Attic J-Box -> East along joists -> Dining Subpanel.",
-      "es": "Línea dedicada 14/2 Blanco desde RG-1 (33 pulg. N, 3 pulg. AFF empotrado tras estufa Viking en BRN115A1CS) sube vertical por muro Oeste (>=6 pulg. lejos del ducto de 6 pulg.) -> Caja Ático Cocina -> vigas al Este -> Subtablero Comedor.",
+      "en": "Dedicated 14/2 White from RG-1 (33 in N, 3 in AFF recessed box inside low Viking rear pocket on BRN115A1CS Panel DF) rises straight up open West stud bay (>=6 in clear of 6 in hood duct) -> Kitchen Attic J-Box -> East along joists -> Subpanel.",
+      "es": "Línea dedicada 14/2 Blanco desde RG-1 (33 pulg. N, 3 pulg. AFF empotrado tras estufa Viking en BRN115A1CS) sube vertical por muro Oeste (>=6 pulg. lejos del ducto de 6 pulg.) -> Caja Ático Cocina -> vigas al Este -> Subtablero.",
       "ru": "Выделенный 14/2 белый от RG-1 (33\" С, 3\" AFF в нижней нише плиты Viking) поднимается по западу (>=6\" от воздуховода 6\") -> Kitchen JB -> по балкам на восток -> к щиту."
     },
     {
@@ -365,8 +365,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White from HD-1 flush 1-gang 2x3 box (~1 in proud @ 33 ± 2-1/4 in N, 83–86 in AFF inside 8-5/8 in Zephyr chimney) rises into Attic (keeping 8–10 in center duct bay clear) -> Kitchen Attic J-Box -> Dining Subpanel (BRN115AFC + BRLWCS lock-off).",
-      "es": "Línea dedicada 14/2 Blanco desde caja 1-gang 2x3 (~1 pulg. afuera @ 33 ± 2-1/4 pulg. N, 83–86 pulg. AFF dentro del cubreducto Zephyr) sube al ático (dejando libre el claro central de 8–10 pulg.) -> Caja Cocina -> Subtablero Comedor (bloqueo BRLWCS).",
+      "en": "Dedicated 14/2 White from HD-1 flush 1-gang 2x3 box (~1 in proud @ 33 ± 2-1/4 in N, 83–86 in AFF inside 8-5/8 in Zephyr chimney) rises into Attic (keeping 8–10 in center duct bay clear) -> Kitchen Attic J-Box -> Subpanel (BRN115AFC + BRLWCS lock-off).",
+      "es": "Línea dedicada 14/2 Blanco desde caja 1-gang 2x3 (~1 pulg. afuera @ 33 ± 2-1/4 pulg. N, 83–86 pulg. AFF dentro del cubreducto Zephyr) sube al ático (dejando libre el claro central de 8–10 pulg.) -> Caja Cocina -> Subtablero (bloqueo BRLWCS).",
       "ru": "Выделенный 14/2 белый от коробки 1-gang 2x3 (~1\" выступ @ 33 ± 2-1/4\" С, 83–86\" AFF внутри кожуха Zephyr) уходит на чердак (не перекрывая шахту 8–10\") -> Kitchen JB -> к щиту (фиксатор BRLWCS)."
     },
     {
@@ -411,8 +411,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Homerun 14/2 White rises from Dining Subpanel into Attic -> North along East partition (1x2 guard strip within 72 in of Door 4 hatch) -> drops to Entry 3-Switch (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light, Sink Pendants (75/99 in W*), and Under-Cab LEDs.",
-      "es": "Alimentación 14/2 Blanco sube del Subtablero Comedor al ático -> Norte por muro Este (listón protector 1x2 a 72 pulg. de Escotilla 4) -> baja a 3-Apagadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central, Colgantes y LEDs.",
+      "en": "Homerun 14/2 White rises from Subpanel into Attic -> North along East partition (1x2 guard strip within 72 in of Door 4 hatch) -> drops to Entry 3-Switch (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light, Sink Pendants (75/99 in W*), and Under-Cab LEDs.",
+      "es": "Alimentación 14/2 Blanco sube del Subtablero al ático -> Norte por muro Este (listón protector 1x2 a 72 pulg. de Escotilla 4) -> baja a 3-Apagadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central, Colgantes y LEDs.",
       "ru": "Ввод 14/2 белый от щита через чердак на север вдоль восточной перегородки (защитная планка 1x2 в зоне 72\" у люка) -> спуск к 3-выключателю (6\" З от СВ, 48\" AFF) и ортогональные линии на свет, подвесы и подсветку."
     },
     {
@@ -596,7 +596,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from Dining Subpanel BRN120A1CS (Panel DF) rises into Attic -> runs orthogonally East along Hallway joists to Laundry East wall -> drops to 1x Plain White TR Duplex @ 38 in AFF serving both 120V plugs of LG WashTower while clearing the 8-1/4 in Murphy frame.",
+      "en": "Dedicated 12/2 Yellow from Subpanel BRN120A1CS (Panel DF) rises into Attic -> runs orthogonally East along Hallway joists to Laundry East wall -> drops to 1x Plain White TR Duplex @ 38 in AFF serving both 120V plugs of LG WashTower while clearing the 8-1/4 in Murphy frame.",
       "es": "Línea dedicada 12/2 Amarillo desde BRN120A1CS sube al ático -> corre ortogonalmente al Este por vigas hasta el muro Este de Lavandería -> baja a 1 contacto doble blanco TR @ 38 pulg. AFF para ambos enchufes 120V de la LG WashTower librando las 8-1/4 pulg. del marco Murphy.",
       "ru": "Выделенный 12/2 жёлтый от BRN120A1CS по чердаку на восток до восточной стены прачечной -> спуск к 1 двойной белой розетке TR @ 38\" AFF для обеих вилок 120В LG WashTower вне зоны 8-1/4\" двери Murphy."
     },
@@ -622,8 +622,8 @@
         ]
       ],
       "hold_active": true,
-      "en": "NEXT HVAC licensed scope: dedicated circuit from Dining Subpanel along SW Dining attic joists to a local service disconnect switch mounted in sight of Horizontal Furnace F1 at the 30x30 service platform (zero screws into flat roof deck).",
-      "es": "Alcance contratado NEXT HVAC: circuito dedicado desde el Subtablero Comedor por vigas del ático hacia un desconectador local a la vista del calefactor horizontal F1 junto a la plataforma de 30x30 pulg. (cero tornillos al techo plano).",
+      "en": "NEXT HVAC licensed scope: dedicated circuit from Subpanel along SW Dining attic joists to a local service disconnect switch mounted in sight of Horizontal Furnace F1 at the 30x30 service platform (zero screws into flat roof deck).",
+      "es": "Alcance contratado NEXT HVAC: circuito dedicado desde el Subtablero por vigas del ático hacia un desconectador local a la vista del calefactor horizontal F1 junto a la plataforma de 30x30 pulg. (cero tornillos al techo plano).",
       "ru": "Зона ответственности NEXT HVAC: выделенная линия от щитка по балкам чердака к местному выключателю безопасности в прямой видимости горизонтальной печи F1 у площадки 30x30\" (без саморезов в плоскую кровлю)."
     },
     {

@@ -4,9 +4,9 @@
 El calefactor del ático necesita acceso permanente en Puerta 4, pasillo de servicio y salida lateral (NEXT realiza calefacción y alimentador exterior; nuestra cuadrilla prepara carpintería, eléctrico y resanes). No cortar plafones, no cortar el techo plano ni meter cable al subpanel todavía.
 
 ## Alcance y Planos Interactivos
-> **Recorrido completado — alimentador de 80A definido; pausar cortes y cierre:** El alimentador del Subtablero Comedor queda definido en `80A` (`#4 AWG Cu` en EMT de `1"`) y el plafón de 1906 afuera de Puerta 4 está confirmado sin clasificación cortafuego.
+> **Recorrido completado — alimentador de 80A definido; pausar cortes y cierre:** El alimentador del Subtablero queda definido en `80A` (`#4 AWG Cu` en EMT de `1"`) y el plafón de 1906 afuera de Puerta 4 está confirmado sin clasificación cortafuego.
 >
-> Mantener en pausa cortes de plafón, techo plano (cero cortes permitidos) y muescas laterales o cierre del Subtablero Comedor hasta verificar fotos de vigas, ruta lateral y detalles PG&E.
+> Mantener en pausa cortes de plafón, techo plano (cero cortes permitidos) y muescas laterales o cierre del Subtablero hasta confirmar vigas, ruta lateral y detalles PG&E (fotos si puedes).
 
 <div class="u4-plan-launch-grid">
   <a class="u4-plan-launch-card is-primary" href="#plan:hvac-layout">
@@ -33,7 +33,7 @@ El calefactor del ático necesita acceso permanente en Puerta 4, pasillo de serv
       <ul>
         <li><strong>Calefactor, termostato y ductos:</strong> Suministra, instala y prueba el calefactor horizontal de gas en el ático, el termostato de pared y los ductos aislados (<code>3</code> inyecciones por cuarto, <code>1</code> retorno central en pasillo y <code>1</code> ducto de transferencia en recámara).</li>
         <li><strong>Salida lateral horizontal:</strong> Saca el escape del calefactor horizontalmente por muro exterior (<strong>cero cortes en el techo plano</strong>).</li>
-        <li><strong>Alimentador exterior y subpanel (<code>Dining Subpanel</code>):</strong> Corre la línea exterior nueva desde el servicio principal hasta el subpanel de Unidad 4 en <code>Dining Subpanel</code> y realiza las conexiones (<strong>alimentación definida de <code>80A</code> en <code>#4 AWG Cu</code> / EMT <code>1&quot;</code></strong>; pausar muescas laterales y cierre pendiente detalles PG&amp;E/breaker).</li>
+        <li><strong>Alimentador exterior y subpanel (<code>Subpanel</code>):</strong> Corre la línea exterior nueva desde el servicio principal hasta el subpanel de Unidad 4 en <code>Subpanel</code> y realiza las conexiones (<strong>alimentación definida de <code>80A</code> en <code>#4 AWG Cu</code> / EMT <code>1&quot;</code></strong>; pausar muescas laterales y cierre pendiente detalles PG&amp;E/breaker).</li>
         <li><strong>Permisos, prueba HERS e inspecciones:</strong> Tramita los permisos mecánicos y eléctricos de NEXT y completa la prueba HERS e inspecciones municipales.</li>
       </ul>
     </div>
@@ -41,12 +41,12 @@ El calefactor del ático necesita acceso permanente en Puerta 4, pasillo de serv
       <div class="u4-phase-badge is-crew">Alcance de Nuestra Cuadrilla (VPS) — En 3 Fases</div>
       <h3>Qué Hace Nuestra Cuadrilla Antes, Con y Después de NEXT</h3>
       <ol>
-        <li><strong>Antes de NEXT:</strong> Mantener abiertos el acceso temporal del clóset NO de recámara y el muro Dining Subpanel del subpanel; despejar cuartos y pasillo.</li>
+        <li><strong>Antes de NEXT:</strong> Mantener abiertos el acceso temporal del clóset NO de recámara y el muro Subpanel del subpanel; despejar cuartos y pasillo.</li>
         <li><strong>Antes de trabajar en ático:</strong> Reparar la gotera del techo plano y verificar que esté seca. Dejar apagado y desconectado el generador de ozono.</li>
         <li><strong>Tras visto bueno de NEXT:</strong> Construir escotilla de <code>24&quot; × 36&quot;</code> libres afuera de Puerta 4, en descanso no acondicionado: tapa ajustada de triplay <code>3/4&quot;</code> y empaque de espuma, sin fibra ni dique.</li>
         <li><strong>Pasillo y plataforma:</strong> Tras aprobar el recorrido, construir pasillo continuo de madera de <code>24&quot;</code> por <code>15.8 pies</code> y plataforma nivelada de <code>30&quot; × 30&quot;</code>. NEXT confirmará herrajes específicos de montaje/vibración antes de comprar o instalar bases.</li>
         <li><strong>Eléctrico de servicio:</strong> Tras aprobar el recorrido, instalar contacto GFCI <code>120V</code> a <code>≤25 pies</code> y lámpara LED permanente con apagador; acordar con electricista NEXT quién conecta la lámpara.</li>
-        <li><strong>Después de instalar:</strong> Resanar, detallar y pintar aberturas de plafón y muro Dining Subpanel. Cerrar el techo temporal del clóset NO solo cuando estén listos tanto el cable de termostato de bajo voltaje como la escotilla permanente.</li>
+        <li><strong>Después de instalar:</strong> Resanar, detallar y pintar aberturas de plafón y muro Subpanel. Cerrar el techo temporal del clóset NO solo cuando estén listos tanto el cable de termostato de bajo voltaje como la escotilla permanente.</li>
       </ol>
     </div>
   </div>
@@ -59,7 +59,7 @@ El calefactor del ático necesita acceso permanente en Puerta 4, pasillo de serv
 ## Verificaciones Abiertas Antes de Cortar o Cerrar
 
 - **Escotilla:** Verificar separación de vigas, obstáculos y ruta de subida de punta (14.19"×29", `<= 20 pies`) en el trazo libre de 24"×36" afuera de Puerta 4. Fotografiar sin cortar.
-- **Subpanel:** Confirmar ruta de entrada del alimentador, capacidad PG&E y detalles de breaker para la línea definida de 80A (`#4 AWG Cu` / EMT `1"`) en Dining Subpanel antes de ranurar o cerrar.
+- **Subpanel:** Confirmar ruta de entrada del alimentador, capacidad PG&E y detalles de breaker para la línea definida de 80A (`#4 AWG Cu` / EMT `1"`) en Subpanel antes de ranurar o cerrar.
 - **Escape:** Confirmar claro de salida lateral horizontal (`>= 4 pies` a colindancia, comparando Opción A tiro mecánico lateral frente a Opción B ventilación directa sellada en PVC o bomba de calor). Cero cortes en techo plano.
 - **Luz y montaje:** Confirmar conexión de la lámpara LED permanente con apagador y herrajes de montaje/vibración antes de comprar bases.
 

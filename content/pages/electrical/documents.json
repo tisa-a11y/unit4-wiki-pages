@@ -2,8 +2,8 @@
   {
     "id": "interactive-whole-unit-electrical",
     "title": "whole-unit-electrical.html",
-    "titleEn": "Dining Subpanel Interactive Plan (Eaton BRP20L125G · 20-Space Breaker Schedule & Panel Box)",
-    "titleEs": "Plan Interactivo del Subtablero Comedor (Eaton BRP20L125G · 20 Espacios)",
+    "titleEn": "Subpanel Interactive Plan (Eaton BRP20L125G · 20-Space Breaker Schedule & Panel Box)",
+    "titleEs": "Plan Interactivo del Subtablero (Eaton BRP20L125G · 20 Espacios)",
     "titleRu": "Интерактивный план Щитка столовой (Eaton BRP20L125G · 20 автоматов)",
     "path": "./plans/whole-unit-electrical/index.html",
     "pathEs": "./plans/whole-unit-electrical/index.html?lang=es",
@@ -13,8 +13,8 @@
   },
   {
     "title": "2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf",
-    "titleEn": "Dining Subpanel Printable Plan (3 Pages · 20-Space Schedule & 7 Attic J-Boxes · Rev R9) · English",
-    "titleEs": "Plano Imprimible del Subtablero Comedor (3 Hojas · 20 Espacios y 7 Cajas Ático · Rev R9) · inglés",
+    "titleEn": "Subpanel Printable Plan (3 Pages · 20-Space Schedule & 7 Attic J-Boxes · Rev R9) · English",
+    "titleEs": "Plano Imprimible del Subtablero (3 Hojas · 20 Espacios y 7 Cajas Ático · Rev R9) · inglés",
     "titleRu": "Печатный план Щитка столовой (3 стр. · 20 автоматов и 7 коробок · Rev R9) · английский",
     "id": "2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN",
     "path": "documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf",
@@ -27,8 +27,8 @@
   },
   {
     "title": "2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf",
-    "titleEn": "Dining Subpanel Printable Plan (3 Pages · 20-Space Schedule & 7 Attic J-Boxes · Rev R9) · Spanish",
-    "titleEs": "Plano Imprimible del Subtablero Comedor (3 Hojas · 20 Espacios y 7 Cajas Ático · Rev R9) · español",
+    "titleEn": "Subpanel Printable Plan (3 Pages · 20-Space Schedule & 7 Attic J-Boxes · Rev R9) · Spanish",
+    "titleEs": "Plano Imprimible del Subtablero (3 Hojas · 20 Espacios y 7 Cajas Ático · Rev R9) · español",
     "titleRu": "Печатный план Щитка столовой (3 стр. · 20 автоматов и 7 коробок · Rev R9) · испанский",
     "id": "2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES",
     "path": "documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf",
@@ -295,7 +295,7 @@
     "pin": false
   },
   {
-    "title": "2026-11-02_U4_Kitchen-Dining Subpanel_Doorway-Infill-Framing_R1.pdf",
+    "title": "2026-11-02_U4_Kitchen-Subpanel_Doorway-Infill-Framing_R1.pdf",
     "titleEn": "Panel wall framing plan · English (older reference)",
     "titleEs": "Plan de enmarcado del muro del tablero · inglés (referencia anterior)",
     "id": "17_Qe5LTY6OOIiv4-KeQnA79FIm_M2yjO",
@@ -308,7 +308,7 @@
     "pin": false
   },
   {
-    "title": "2026-11-02_U4_Kitchen-Dining Subpanel_Doorway-Infill-Framing_R1_ES.pdf",
+    "title": "2026-11-02_U4_Kitchen-Subpanel_Doorway-Infill-Framing_R1_ES.pdf",
     "titleEn": "Panel wall framing plan · Spanish (older reference)",
     "titleEs": "Plan de enmarcado del muro del tablero · español (referencia anterior)",
     "id": "1GsVm7VrFU897ax3yAxypfW5lowapbZKB",

@@ -25,10 +25,10 @@
 Cocina en L de 147" × 126-1/4" con gabinetes bajos verde oscuro, herrajes de latón y cubiertas claras. El azulejo sube hasta el techo de 121-1/2" detrás de la estufa Viking de 30", sin gabinetes altos junto a la campana Zephyr.
 
 ## Trazo, Electricidad e Instalaciones
-- **Cableado Muro por Muro (#1–#9):** Seguir el [Plan Eléctrico de Cocina](#plan:kitchen-electrical) tras conciliar las fotos del trazo en L. Dejar cero tornillos en toda la franja vertical detrás del Subtablero Comedor (13"–27-1/2" N, 53"–121-1/2" AFF con placas de acero de 1/16") y dejar libre el hueco de 48"–72" O del lavavajillas (circuitos #5 y #6 bajo tarja a 14" AFF).
+- **Cableado Muro por Muro (#1–#9):** Seguir el [Plan Eléctrico de Cocina](#plan:kitchen-electrical) tras conciliar el trazo en L. Dejar cero tornillos en toda la franja vertical detrás del Subtablero (13"–27-1/2" N, 53"–121-1/2" AFF con placas de acero de 1/16") y dejar libre el hueco de 48"–72" O del lavavajillas (circuitos #5 y #6 bajo tarja a 14" AFF).
 - **Revisión de Cubierta de Campana Zephyr:** Medir y fotografiar la separación exacta entre la cubierta armada y el techo terminado antes de definir 1 de las 4 opciones (extensión Z1C-00SA, cubierta inoxidable, cajillo crema o arco crema).
 - **Gabinetes, Lavavajillas 24" y Ventana:** El tren de gabinetes usa esquinero diagonal SE de 36", gabinete de 12", lavavajillas de 24" con frente terminado (sin panel de puerta), tarja de 30", cajonera Este de 18" y alacena Este de 30"; mantener aparte el contramarco de ventana.
 - **Estiba de Tablaroca y Refrigerador:** Confirmar conteo en obra y estiba plana en seco fuera de la cocina para las 43 hojas de tablaroca de 1/2" (solo estibar, no cerrar muros). Verificar placa de datos al recibir el refrigerador Haier de 28".
 
 ## Pausas Activas Antes de Cerrar
-- **Pausar Tarja, Muro del Tablero y Cierre:** No fijar el gabinete de tarja, no ranurar ni cerrar el muro del Subtablero Comedor ni colocar tablaroca antes de aprobar fotos e instalaciones abiertas.
+- **Pausar Tarja, Muro del Tablero y Cierre:** No fijar el gabinete de tarja, no ranurar ni cerrar el muro del Subtablero ni colocar tablaroca antes de aprobar las instalaciones abiertas (fotos si puedes).

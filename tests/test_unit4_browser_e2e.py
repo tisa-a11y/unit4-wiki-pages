@@ -255,7 +255,7 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn("Master Plan", elec_state["text"], "Lumped 'Master Plan' label visible on #electrical page")
             self.assertIsNone(CURRENCY_RE.search(elec_state["text"]), "Currency ($) leaked on #electrical page")
 
-        # 2. Verify dedicated Dining Subpanel Plan (/plans/whole-unit-electrical/) renders 20-space schedule cleanly
+        # 2. Verify dedicated Subpanel Plan (/plans/whole-unit-electrical/) renders 20-space schedule cleanly
         await self.page.set_viewport_size({"width": 1440, "height": 900})
         for lang in ("en", "es", "ru"):
             errors.clear()
@@ -268,7 +268,7 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
                     svgCount: document.querySelectorAll('svg').length
                 })"""
             )
-            self.assertEqual(errors, [], f"Errors on Dining Subpanel Plan ({lang}): {errors}")
+            self.assertEqual(errors, [], f"Errors on Subpanel Plan ({lang}): {errors}")
             self.assertEqual(sub_state["overflowPx"], 0)
             self.assertGreaterEqual(sub_state["svgCount"], 1)
             self.assertNotIn("D04", sub_state["text"])

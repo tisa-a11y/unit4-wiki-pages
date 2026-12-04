@@ -3,9 +3,9 @@
   "steps": [
     {
       "done": true,
-      "en": "Rough-in & gas-box corrections completed and reconciled (open-wall verification photos still required before closing walls)",
-      "es": "Instalado ajuste oculto y de caja de gas; fotografiar muros abiertos antes de cerrar",
-      "ru": "Черновая разводка и перенос газового короба выполнены и сверены (11/19 нояб.; до зашивки стен обязательна фотофиксация открытого каркаса)"
+      "en": "Rough-in & gas-box corrections completed and reconciled (open-wall photos requested before closing walls, not required)",
+      "es": "Instalado ajuste oculto y de caja de gas; fotografiar muros abiertos antes de cerrar, si puedes",
+      "ru": "Черновая разводка и перенос газового короба выполнены и сверены (11/19 нояб.; до зашивки стен — по возможности фото открытого каркаса)"
     },
     {
       "done": true,
@@ -15,7 +15,7 @@
     },
     {
       "done": false,
-      "en": "Prepare East laundry outlet opening at 38\" AFF for Circuit #14 (1× 20A · 12/2 duplex for both 120V cords, GFCI at Dining Subpanel; confirm cord reach)",
+      "en": "Prepare East laundry outlet opening at 38\" AFF for Circuit #14 (1× 20A · 12/2 duplex for both 120V cords, GFCI at Subpanel; confirm cord reach)",
       "es": "Preparar caja de contacto Este a 38\" NPT para Circuito #14 (1× doble 20A · 12/2 para ambas clavijas 120V, GFCI en Subtablero; confirmar alcance)",
       "ru": "Подготовить отверстие под розетку на восточной/правой стене прачечной на высоте 38\" от пола для линии #14 Rev R5 (1× двойная розетка 20 А · 12/2 под обе вилки 120 В, сброс GFCI в щитке; проверить базу и длину шнуров до реза)"
     },

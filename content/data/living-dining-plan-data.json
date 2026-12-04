@@ -53,7 +53,7 @@
       "kind": "governing_record",
       "path": "electrical/SPEC.md",
       "drive_id": "1BBfkV0Pu0qd1J_aGVJaHW8WsMwb3ptGn",
-      "note": "Dining Subpanel (Eaton BRP20L125G, 125A 20-space, 65 in AFF center; 80A / #4 AWG Cu feeder in 1 in EMT locked) mounts on Dining-side NW partition wall backing Kitchen East wall; back is mudded over with kitchen cabinet behind — keep side-entry notches & wall closure held pending PG&E and breaker details."
+      "note": "Subpanel (Eaton BRP20L125G, 125A 20-space, 65 in AFF center; 80A / #4 AWG Cu feeder in 1 in EMT locked) mounts on Dining-side NW partition wall backing Kitchen East wall; back is mudded over with kitchen cabinet behind — keep side-entry notches & wall closure held pending PG&E and breaker details."
     }
   },
   "points": {
@@ -131,7 +131,7 @@
       "coordinate_system": "dining_west_subpanel_local",
       "source": "dining_subpanel_spec",
       "measure_boundary": "wall_to_wall",
-      "confidence": "Eaton BRP20L125G mounted in Dining Subpanel bay; exact station & side-entry conduit to confirm at NEXT visit",
+      "confidence": "Eaton BRP20L125G mounted in Subpanel bay; exact station & side-entry conduit to confirm at NEXT visit",
       "precedence": "owner"
     }
   },
@@ -593,7 +593,7 @@
         ],
         "frame": "dining_west_subpanel_local",
         "room_registration": null,
-        "role": "Dining Subpanel bay on Dining West wall (hold closure until NEXT walkthrough)"
+        "role": "Subpanel bay on Dining West wall (hold closure until NEXT walkthrough)"
       }
     },
     "decisions": {
@@ -623,7 +623,7 @@
         "source_id": "governing_spec"
       },
       "dining_subpanel_hold": {
-        "action": "Dining Subpanel feeder locked at 80A (#4 AWG Cu / 1 in EMT); hold side-entry notches & wall closure (6hvRcQ4XC9mr56g7) pending PG&E service and main/feeder breaker details",
+        "action": "Subpanel feeder locked at 80A (#4 AWG Cu / 1 in EMT); hold side-entry notches & wall closure (6hvRcQ4XC9mr56g7) pending PG&E service and main/feeder breaker details",
         "status": "LOCKED_HOLD",
         "source_id": "dining_subpanel_spec"
       }
@@ -688,8 +688,8 @@
     {
       "id": "clash-dining-subpanel-hold",
       "severity": "HIGH",
-      "en": "Hold Dining Subpanel wall closure (6hvRcQ4XC9mr56g7) until NEXT confirms side-entry feeder route (never route through mudded rear wall behind kitchen cabinets).",
-      "es": "Mantener abierto el muro del Subtablero Comedor (6hvRcQ4XC9mr56g7) hasta confirmar entrada lateral con NEXT (jamás entrar por detrás hacia gabinetes de cocina)."
+      "en": "Hold Subpanel wall closure (6hvRcQ4XC9mr56g7) until NEXT confirms side-entry feeder route (never route through mudded rear wall behind kitchen cabinets).",
+      "es": "Mantener abierto el muro del Subtablero (6hvRcQ4XC9mr56g7) hasta confirmar entrada lateral con NEXT (jamás entrar por detrás hacia gabinetes de cocina)."
     }
   ],
   "field_overrides": [],
@@ -698,7 +698,7 @@
     "status_now_watermark": "2026-12-02 17:04 PT",
     "status_now_sha256": "2933f386117a",
     "status_now_sha256_12": "2933f386117a",
-    "this_week_crew_owner": "Dining Subpanel working clearance & pocket-door cavity no-screw protection",
+    "this_week_crew_owner": "Subpanel working clearance & pocket-door cavity no-screw protection",
     "installed_on_site": [
       "Wall-treatment design direction chosen",
       "**Living & Dining Option A NO chair rail locked (Tisa, prior check):** `187.38 LF` Living + `231.97 LF` Dining = `419.35 LF` net frames"
@@ -710,7 +710,7 @@
     "active_holds": [
       "**Locked Option A Elevation Bands:** Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and upper frames (`41\"–99\"` AFF).",
       "Dining-side doorway infill holds the **Eaton `BRP20L125G` electrical subpanel**",
-      "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3."
+      "**Phases:** 1. Recover clear wall spans & clear `Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3."
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
@@ -728,17 +728,17 @@
       "ru"
     ],
     "subfloor_delta_in": 0.0,
-    "where_to_start_en": "Start at Dining West Wall infill (Eaton BRP20L125G Dining Subpanel @ 23-7/8 in from casing, 65 in AFF center; 80A feeder locked): protect L02/D03 pocket-door walls (zero boxes!) and run empty ENT for D2, D3, L2, L5.",
-    "where_to_start_es": "Iniciar en relleno Oeste de Comedor (Subtablero Comedor Eaton BRP20L125G @ 23-7/8 pulg. de chambrana, 65 pulg. AFF; alimentador 80A): proteger muros de puertas corredizas L02/D03 (cero cajas) y tender ENT vacío.",
+    "where_to_start_en": "Start at Dining West Wall infill (Eaton BRP20L125G Subpanel @ 23-7/8 in from casing, 65 in AFF center; 80A feeder locked): protect L02/D03 pocket-door walls (zero boxes!) and run empty ENT for D2, D3, L2, L5.",
+    "where_to_start_es": "Iniciar en relleno Oeste de Comedor (Subtablero Eaton BRP20L125G @ 23-7/8 pulg. de chambrana, 65 pulg. AFF; alimentador 80A): proteger muros de puertas corredizas L02/D03 (cero cajas) y tender ENT vacío.",
     "cold_start_brief": {
       "already_done": {
-        "en": "Dining West infill houses the locked Eaton BRP20L125G 20-space Dining Subpanel (65 in AFF, 80A #4 Cu feeder, zero D5 outlet); Option A NO chair rail locked (419.35 LF net / 31 frames / 61 sticks: 13-1/2 to 37 in lowers, 4 in gap, 41 to 99 in uppers); L02/D03 pocket doors protected.",
-        "es": "El relleno Oeste de Comedor aloja el Subtablero Comedor Eaton BRP20L125G de 20 espacios (sin contacto D5); luces y contactos originales siguen en Tablero Existente; puertas corredizas L02/D03 protegidas.",
+        "en": "Dining West infill houses the locked Eaton BRP20L125G 20-space Subpanel (65 in AFF, 80A #4 Cu feeder, zero D5 outlet); Option A NO chair rail locked (419.35 LF net / 31 frames / 61 sticks: 13-1/2 to 37 in lowers, 4 in gap, 41 to 99 in uppers); L02/D03 pocket doors protected.",
+        "es": "El relleno Oeste de Comedor aloja el Subtablero Eaton BRP20L125G de 20 espacios (sin contacto D5); luces y contactos originales siguen en Tablero Existente; puertas corredizas L02/D03 protegidas.",
         "ru": "Зашитый проём запада столовой вмещает щит Eaton BRP20L125G на 20 мест (розетка D5 отменена); старый свет и розетки на существующем щите; пеналы раздвижных дверей защищены."
       },
       "mission": {
-        "en": "Verify Dining Subpanel framing & future hinged art-cover bay (hold side notches pending PG&E/breaker details), fish empty 3/4 in ENT for D2, D3 (Trunk 10A -> Spare #17) & L2, L5 (Trunk 10B), and tape-verify clear wall spans before Option A (no chair rail) frame cuts.",
-        "es": "Verificar marco del Subtablero Comedor para futura cubierta artística (pausar muescas laterales hasta visita NEXT), tender ENT vacío 3/4 pulg. en D2, D3 y L2, L5, y medir paños con cinta.",
+        "en": "Verify Subpanel framing & future hinged art-cover bay (hold side notches pending PG&E/breaker details), fish empty 3/4 in ENT for D2, D3 (Trunk 10A -> Spare #17) & L2, L5 (Trunk 10B), and tape-verify clear wall spans before Option A (no chair rail) frame cuts.",
+        "es": "Verificar marco del Subtablero para futura cubierta artística (pausar muescas laterales hasta visita NEXT), tender ENT vacío 3/4 pulg. en D2, D3 y L2, L5, y medir paños con cinta.",
         "ru": "Проверить каркас щита столовой под откидную картину (не резать боковые вводы до NEXT), проложить пустую гофру ENT 3/4\" для D2, D3 и L2, L5 и промерить простенки."
       },
       "hard_stops": {
@@ -768,8 +768,8 @@
         "jump_step": "subpanel",
         "photo_gate": true,
         "title": {
-          "en": "Step 1 — Verify Dining Subpanel Bay (70 in AFF) & Mark Pocket-Door No-Drill Zones",
-          "es": "Paso 1 — Verificar Bahía del Subtablero Comedor (70 pulg.) y Marcar Puertas Corredizas",
+          "en": "Step 1 — Verify Subpanel Bay (70 in AFF) & Mark Pocket-Door No-Drill Zones",
+          "es": "Paso 1 — Verificar Bahía del Subtablero (70 pulg.) y Marcar Puertas Corredizas",
           "ru": "Шаг 1 — Проверка ниши щита столовой (70\" AFF) и защита пеналов раздвижных дверей"
         },
         "where": {
@@ -823,8 +823,8 @@
           "ru": "Повреждение раздвижной двери: Один саморез или пропил в зоне L02/D03 поцарапает и заклинит историческое полотно 1908 г.!"
         },
         "check": {
-          "en": "Dining Subpanel bay photo, taped pocket-door keep-out zones, and clear casing-to-casing span measurements are logged.",
-          "es": "Foto del Subtablero Comedor, zonas corredizas protegidas y medidas entre chambranas registradas.",
+          "en": "Subpanel bay photo, taped pocket-door keep-out zones, and clear casing-to-casing span measurements are logged.",
+          "es": "Foto del Subtablero, zonas corredizas protegidas y medidas entre chambranas registradas.",
           "ru": "Зафиксированы фото ниши щита, разметка пеналов дверей и чистовые замеры простенков."
         },
         "instruction": {
@@ -966,7 +966,7 @@
     "status_now_watermark": "2026-12-02 17:04 PT",
     "status_now_sha256": "2933f386117a",
     "status_now_sha256_12": "2933f386117a",
-    "this_week_crew_owner": "Dining Subpanel working clearance & pocket-door cavity no-screw protection",
+    "this_week_crew_owner": "Subpanel working clearance & pocket-door cavity no-screw protection",
     "installed_on_site": [
       "Wall-treatment design direction chosen",
       "**Living & Dining Option A NO chair rail locked (Tisa, prior check):** `187.38 LF` Living + `231.97 LF` Dining = `419.35 LF` net frames"
@@ -978,7 +978,7 @@
     "active_holds": [
       "**Locked Option A Elevation Bands:** Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and upper frames (`41\"–99\"` AFF).",
       "Dining-side doorway infill holds the **Eaton `BRP20L125G` electrical subpanel**",
-      "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3."
+      "**Phases:** 1. Recover clear wall spans & clear `Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3."
     ],
     "pending_triage_count": 0,
     "pending_triage_notes": [],
@@ -989,6 +989,6 @@
   "active_holds": [
     "**Locked Option A Elevation Bands:** Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and upper frames (`41\"–99\"` AFF).",
     "Dining-side doorway infill holds the **Eaton `BRP20L125G` electrical subpanel**",
-    "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3."
+    "**Phases:** 1. Recover clear wall spans & clear `Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3."
   ]
 }

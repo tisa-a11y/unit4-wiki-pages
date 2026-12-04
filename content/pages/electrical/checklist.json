@@ -3,14 +3,14 @@
   "steps": [
     {
       "done": true,
-      "en": "Installed 20-space Eaton Dining Subpanel box on site and published Rev R9 circuit directory",
-      "es": "Instalado gabinete Subtablero Comedor Eaton de 20 espacios en obra y publicado directorio Rev R9",
+      "en": "Installed 20-space Eaton Subpanel box on site and published Rev R9 circuit directory",
+      "es": "Instalado gabinete Subtablero Eaton de 20 espacios en obra y publicado directorio Rev R9",
       "ru": "Установлен корпус 20-модульного Щитка столовой Eaton на объекте и опубликована схема Rev R9"
     },
     {
       "done": false,
-      "en": "Hold Dining Subpanel side-entry notches & closure (80A / #4 Cu feeder locked; pending PG&E & main breaker details), and keep 30\"×36\"×78\" Dining clearance",
-      "es": "Pausar muescas laterales y cierre del Subtablero Comedor (alimentador 80A / #4 Cu fijo; pendiente PG&E y breaker principal) y mantener 30\"×36\"×78\" libres en Comedor",
+      "en": "Hold Subpanel side-entry notches & closure (80A / #4 Cu feeder locked; pending PG&E & main breaker details), and keep 30\"×36\"×78\" Dining clearance",
+      "es": "Pausar muescas laterales y cierre del Subtablero (alimentador 80A / #4 Cu fijo; pendiente PG&E y breaker principal) y mantener 30\"×36\"×78\" libres en Comedor",
       "ru": "Подтвердить ввод (80 А или 100 А) с NEXT HVAC, держать вырезы на паузе и сохранить зону 30\"×36\"×78\" в столовой"
     },
     {

@@ -26,7 +26,7 @@
           <div class="u4h-check-row">Mark the East 13&quot;–27-1/2&quot; Subpanel zone as NO SCREWS and cover the cable riser with 1/16&quot; steel plates.</div>
         </div>
         <div data-crew-slot="guard">Never drive screws into the East Subpanel zone (13&quot;–27-1/2&quot; from SE) or up into the flat roof deck.</div>
-        <div data-crew-slot="check">Verify all 9 Kitchen circuits from the Dining Subpanel to their wall boxes before hanging drywall.</div>
+        <div data-crew-slot="check">Verify all 9 Kitchen circuits from the Subpanel to their wall boxes before hanging drywall.</div>
       </div>
     </main>
   </div>
@@ -67,7 +67,7 @@
 
   <main class="page-shell">
     <div id="hold-banner" class="hold-banner" role="status">
-      <strong>PLANNING &amp; MOCKUP GATES:</strong> Do NOT cut Dining Subpanel side-entry notches or close drywall until full-L layout photos and the electrical walkthrough confirm exact stations, panel feeder size, and open-wall verification photos.
+      <strong>PLANNING &amp; MOCKUP GATES:</strong> Do NOT cut Subpanel side-entry notches or close drywall until full-L layout photos and the electrical walkthrough confirm exact stations, panel feeder size, and open-wall verification photos.
     </div>
 
     <div id="conflict-banner" class="conflict-banner no-print" hidden role="alert">
@@ -91,7 +91,7 @@
             <button type="button" class="view-tab" data-view="east" id="tab-east" role="tab" aria-selected="false">3. East Fridge / Subpanel</button>
             <button type="button" class="view-tab" data-view="west" id="tab-west" role="tab" aria-selected="false">4. West Range / HD-1</button>
             <button type="button" class="view-tab" data-view="north" id="tab-north" role="tab" aria-selected="false">5. North Entry Wall</button>
-            <button type="button" class="view-tab" data-view="panel" id="tab-panel" role="tab" aria-selected="false">6. Dining Subpanel Schedule</button>
+            <button type="button" class="view-tab" data-view="panel" id="tab-panel" role="tab" aria-selected="false">6. Subpanel Schedule</button>
           </div>
         </div>
 
@@ -163,9 +163,9 @@
           </label>
         </div>
 
-        <!-- View 3 Context Bar: 1-Tap Dining Subpanel Front Flip -->
-        <div class="east-flip-bar no-print" id="east-flip-bar" hidden aria-label="East wall kitchen vs dining subpanel flip">
-          <span id="east-flip-desc"><strong>Kitchen Backside:</strong> Red hatched zone (13&quot;–27-1/2&quot; N × 53&quot;–121-1/2&quot; AFF) = NO screws in 53&quot;–77&quot; <strong>Dining Subpanel</strong> tub + 1/16&quot; steel plates across 77&quot;–121-1/2&quot; 15-cable riser behind E-U2 80&quot;–86&quot; rail.</span>
+        <!-- View 3 Context Bar: 1-Tap Subpanel Front Flip -->
+        <div class="east-flip-bar no-print" id="east-flip-bar" hidden aria-label="East wall kitchen vs subpanel flip">
+          <span id="east-flip-desc"><strong>Kitchen Backside:</strong> Red hatched zone (13&quot;–27-1/2&quot; N × 53&quot;–121-1/2&quot; AFF) = NO screws in 53&quot;–77&quot; <strong>Subpanel</strong> tub + 1/16&quot; steel plates across 77&quot;–121-1/2&quot; 15-cable riser behind E-U2 80&quot;–86&quot; rail.</span>
           <button type="button" class="btn btn-sm btn-danger" id="btn-flip-dining" aria-pressed="false">Flip to Dining Room Side (Subpanel Front)</button>
         </div>
 
@@ -182,7 +182,7 @@
           <div class="svg-stage" id="svg-stage">
             <svg id="kitchen-elec-svg" viewBox="0 0 920 1120" width="920" height="1120"
                  xmlns="http://www.w3.org/2000/svg" role="img"
-                 aria-label="Unit 4 Kitchen Coupled True-to-Scale Electrical Plan and Dining Subpanel Views"></svg>
+                 aria-label="Unit 4 Kitchen Coupled True-to-Scale Electrical Plan and Subpanel Views"></svg>
             <canvas id="kitchen-elec-sketch-canvas" aria-label="Circle-to-Correct drawing overlay"></canvas>
           </div>
         </div>
@@ -205,7 +205,7 @@
         <div class="photo-body">
           <div id="inspector-box" class="inspector-box no-print">
             <strong id="insp-title">Tap Any Box, Cable Route, or Subpanel Breaker Slot</strong>
-            <div id="insp-body">Tap any electrical box on the drawing or any space (1–20) in the Dining Subpanel schedule below to highlight its route, exact heights from bare subfloor (+t) and finished floor, and crew rules.</div>
+            <div id="insp-body">Tap any electrical box on the drawing or any space (1–20) in the Subpanel schedule below to highlight its route, exact heights from bare subfloor (+t) and finished floor, and crew rules.</div>
           </div>
 
           <div class="photo-frame">
@@ -229,7 +229,7 @@
     <!-- VIEW 6 COMPANION: INTERACTIVE Subpanel EATON BRP20L125G 20-SPACE PANEL SCHEDULE -->
     <section class="panel print-panel" id="panel-schedule-section" aria-label="Interactive Subpanel Eaton 20-space panel schedule">
       <div class="panel-head print-keep-head">
-        <h2 id="panel-sched-title">Dining Subpanel — Eaton BRP20L125G 20-Space Schedule (Tap Any Space to Highlight Routes)</h2>
+        <h2 id="panel-sched-title">Subpanel — Eaton BRP20L125G 20-Space Schedule (Tap Any Space to Highlight Routes)</h2>
         <span class="pill pill-info" id="panel-counts-pill">9 Kitchen · 6 Other Unit · 5 Spares</span>
       </div>
 
@@ -290,7 +290,7 @@
         <div class="takeoff-control-group">
           <label for="sel-rg-gfci" id="lbl-rg-gfci">Gas Range Protection:</label>
           <select id="sel-rg-gfci" aria-label="Gas range circuit protection method">
-            <option value="df_breaker_at_dining_subpanel">Dual-Function 15A Breaker at Dining Subpanel (BRN115A1CS)</option>
+            <option value="df_breaker_at_dining_subpanel">Dual-Function 15A Breaker at Subpanel (BRN115A1CS)</option>
             <option value="afci_breaker_plus_accessible_deadfront_gfci">15A AFCI Breaker (BRN115AFCS) + Accessible Dead-Front GFCI (Viking p.4)</option>
           </select>
         </div>

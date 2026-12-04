@@ -5,6 +5,58 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## [2026-12-04 — Verification photos are requested, not required (`jg-gcl.61.3`)]
+- **What:**
+  - **Home "This week":** the hold card ("Open-Wall Verification Photos Required") becomes a request in EN/ES/RU, and states that required inspections and holds still apply.
+  - **Electrical page:** the open-wall photo becomes "if you can"; the hatch hold is kept.
+  - **Spec §2.11:** gains the photo rule and the state of the backend legacy hold (405 is removing it).
+  - **F-26, style guide (final step, check slot, crew needs) and backend runbook (Lane A, step 2 heading):** these stop treating photos as gates.
+- **Why:** Tisa, 2026-12-04: "verification photo should be requested in the instructions as part of the checklist, but remove it as a requirement" (Todoist-Reporting-Test-Contract-Addendum-R2 9214be45).
+- **Conformance R1 residuals:** photo prerequisites in maintained page sources are replaced by the actual check, with the photo requested, in EN/ES/RU:
+  - Home (`en/es/ru.md` holds and the tile step; the `this-week` tile card);
+  - Bathroom (rough-in close; tile after window and waterproofing checks);
+  - HVAC and Electrical-RU (hold notes, checklist);
+  - Kitchen (mockup reconcile, close-in hold, checklist);
+  - Kitchen sink north and laundry checklists;
+  - Roadmap "don't" column;
+  - Attic access;
+  - the Project Planning decision text.
+
+  The real holds (joists, route, PG&E, inspections, rough-in sign-off) are kept. The generated `index.html` was read back with 0 remaining prerequisite phrases.
+- **Evidence:** `build.py --check`; `fast_preflight` ok. No test asserts the old card text.
+
+---
+
+## [2026-12-04 — P5: product specification, help and agent docs (`jg-gcl.61.3`)]
+- **`docs/PRODUCT-FEATURES-AND-CONTRACTS.md`:**
+  - **Header and authority:** the header names the repo as source and the project copy as byte-identical; PIDs and test counts are replaced by runbook and health-endpoint pointers.
+  - **§0 opening:** who it is for.
+  - **§0.2:** the content model (governing facts → builder plan → DIY teaching units → onsite steps), with per-plan source routes.
+  - **§0.3:** status vocabulary (intended / implemented / deployed / verified / known limits). "Live & Verified" now reads *Deployed*.
+  - **§1:** a dated current-evidence table (2026-12-04), with W1/W2/W3 and live audio marked pending.
+  - **§2.2:** a voice capability and limits table.
+  - **§2.4:** the input-to-outcome lifecycle; triaged ≠ done.
+  - **§2.10:** access.
+  - **§2.11:** the settled PM operations contract.
+  - **§3 rules 12–13:** honest action results; Subpanel wording.
+  - **§4:** maintenance and release, with rollback by release receipts.
+  - **History:** the 2026-11-29 rollup moves here.
+- **Help:** Home "How this wiki works" in EN/ES/RU (`content/pages/home/about.*.html`), using the deployed button labels, plus a "How this works" link in the AI Helper dialog. No new menu item.
+- **Agent docs:**
+  - `content/README.md` gains "Where a change belongs".
+  - `README.md` states source versus copies.
+  - Repo rule 3 (`AGENTS.md` / `CLAUDE.md`) is updated for Subpanel wording.
+  - The P5 draft `d3a81b63` (builder → DIY → onsite; 1:1, page-count, title-block, word-limit and publication-evidence contradictions) is folded into the style guide and backend docs.
+- **Subpanel wording (Tisa: one subpanel, so call it Subpanel):** 662 display-text replacements in 74 repo files (content pages and data, plan renderers, the template, docs, the PDF generator titles, and test/checker messages). "Dining Subpanel" / "Subtablero (del) Comedor" become "Subpanel" / "Subtablero". `build.py` maps retired `D04` to "Subpanel". Plan ID `dining-subpanel`, element IDs, file names and circuit/equipment identifiers are unchanged. History sections and `CHANGELOG.md` are kept as written. Published PDFs are not regenerated here; they are re-rendered at publication. The governing project records with the old wording go through their owners' routes.
+- **Todoist (Tisa, 2026-12-04):** spec §2.11 states the human-trigger policy and the current implementation gap (`stage_new_task` has no trusted human binding yet; containment is 405's).
+- **Root conformance R1 corrections (P5-CONTENT-CONFORMANCE-R1):**
+  - **F1:** the reviewed P4 S1 producer is merged in, so the documented `--only`/`--out-dir` preview exists. The README PDF route points to it, with the older generator named as a compatibility route.
+  - **F2:** the legacy plan-lookup aliases (`dining subpanel`, `subtablero comedor`) are kept beside the new ones; display text stays Subpanel/Subtablero.
+  - **F3:** the blanket verification gates and the "exact 2-page" and "strictly 1:1" wording in `AGENTS.md`/`CLAUDE.md`, the style guide, `README.md` and spec rules 9–11 are replaced in place by impact-based checks, legibility pagination and true proportion. Enforced hooks are unchanged.
+  - **F4:** the §2 evidence column is labelled historical; F-06/F-32/F-34/F-36 carry dated **Now** notes; the lifecycle row no longer says "Finalizing Tonight".
+  - **F5:** the backend runbook and the README name the repo as source and the project file as a derived copy; the spec names Beads, not this document, for task state.
+- **Why:** P5 content plan r2 13cd6469 accepted with constraints P5-6D-1..4 (P5-WIKI-CONTENT-PLAN-ACCEPTANCE 10a97fdd).
+- **Evidence:** `build.py --check`. Help block rendered at 390 px and 1440 px in EN and ES, with no horizontal overflow; dialog link labels checked.
 ## [2026-12-04 — P4 S1: printable plans paginate instead of truncating (`jg-gcl.61.4`)]
 - **`tools/generate_static_plan_pdfs.py`:** removed every count and length cap on printed content: actions (10/8), tables (2) and rows (23), cabinet cards (20), fallback notes (8/7), KPIs (4/3), and the `word_cap` cuts on holds, crew slots, actions, cells and subtitles. Removed the 5.55pt compact table and the rule that hid crew slots/actions/KPIs on tall-table pages. An in-page paginator moves overflow (whole blocks, list items or table rows with a repeated head) to continuation sheets that repeat the header and hold bar, then renumbers the sheets. The run refuses a PDF if any block still overflows, or if the printed item count differs from the selected source count. Drawing header: "true proportion, fitted to the sheet (not to print scale)" instead of "1:1 Scale Drawing". New `--only <plan_id>` and `--out-dir <dir>` options give a preview without touching published files.
 - **Root review fixes (P4-S1-SOURCE-REVIEW 6e807a99):**

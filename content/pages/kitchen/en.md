@@ -25,10 +25,10 @@
 L-shaped 147" × 126-1/4" kitchen with dark green lower cabinets, brass hardware, and light countertops. Tile runs to the 121-1/2" ceiling behind the 30" Viking range, with no upper cabinets beside the Zephyr hood.
 
 ## Layout, Electrical & Rough-In Status
-- **Wall-by-Wall Electrical Rough-In (#1–#9):** Follow the [Kitchen Electrical Plan](#plan:kitchen-electrical) after full-L floor mockup photos reconcile. Keep zero screws in the full-height East subpanel riser zone (13"–27-1/2" N, 53"–121-1/2" AFF with 1/16" steel plates behind the 30" upper rail) and keep the 48"–72" W dishwasher bay empty (wire #5 and #6 inside the 30" sink base at 14" AFF).
+- **Wall-by-Wall Electrical Rough-In (#1–#9):** Follow the [Kitchen Electrical Plan](#plan:kitchen-electrical) after the full-L floor mockup is reconciled. Keep zero screws in the full-height East subpanel riser zone (13"–27-1/2" N, 53"–121-1/2" AFF with 1/16" steel plates behind the 30" upper rail) and keep the 48"–72" W dishwasher bay empty (wire #5 and #6 inside the 30" sink base at 14" AFF).
 - **West Range & Hood Enclosure Review:** Measure and photograph the exact assembled-cover-to-ceiling gap on the Zephyr Savona ZSA-E30AS hood before selecting 1 of 4 ceiling-cover options (Z1C-00SA extension, custom stainless cover, small cream ceiling box, or curved cream arch).
 - **Cabinets, 24" Finished-Front Dishwasher & Window:** Factory-finished cabinet run uses a 36" diagonal SE corner, 12" trash pull-out, 24" finished-front dishwasher bay (no cabinet door panel), 30" sink base, 18" East drawers, and 30" East upper; keep kitchen window casing separate as a non-blocker.
 - **Drywall Staging & Appliance Delivery:** Confirm onsite sheet count and dry flat staging outside the kitchen for the 43 half-inch drywall sheets (staging only — close no walls). Verify physical rating plates when the 28" Haier refrigerator arrives.
 
 ## Active Holds Before Closing
-- **Hold Sink Cabinet, Panel Wall & Close-In:** Do not set the sink base cabinet, notch or close the Dining Subpanel wall, or hang drywall until full-L mockup photos and rough-in checks clear.
+- **Hold Sink Cabinet, Panel Wall & Close-In:** Do not set the sink base cabinet, notch or close the Subpanel wall, or hang drywall until the full-L mockup and rough-in checks clear (photos requested).

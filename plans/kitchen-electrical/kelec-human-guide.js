@@ -3,11 +3,11 @@
 
   /* ═══════════════════════════════════════════════════════════════════════════
    * UNIT 4 — KITCHEN ELECTRICAL END-TO-END UNFOLDED CIRCUIT-ROUTE GUIDE (Rev R9)
-   * Every circuit run (#1–#9) is visible in its entirety from Dining Subpanel to end box:
+   * Every circuit run (#1–#9) is visible in its entirety from Subpanel to end box:
    *   Step 1 (KE-01): Walk-In Overview, 7-Box Attic Spine & All 9 Complete Routes
    *   Step 2 (KE-02): Unfolded East + South L-Wall (126-1/4" + 147" @ SE 0") — #1, #4, #2, #5, #6
-   *   Step 3 (KE-03): Dining Subpanel -> Attic JB-KIT-WEST -> West Tile Wall — #3, #7, #8
-   *   Step 4 (KE-04): Dining Subpanel #9 -> North SW-ENTRY -> Attic JB-KIT-LIGHT -> 4 Light Loads
+   *   Step 3 (KE-03): Subpanel -> Attic JB-KIT-WEST -> West Tile Wall — #3, #7, #8
+   *   Step 4 (KE-04): Subpanel #9 -> North SW-ENTRY -> Attic JB-KIT-LIGHT -> 4 Light Loads
    *   Step 5 (KE-05): Visual Wago 221 / Riser Armor Reference & 12-Point Pre-Drywall Photo Gate
    * Hydrated live from U4PlanNav.loadPlanTruth("kitchen-electrical") (?live_refresh=1).
    * Zero crew names, zero shift dates, zero prices, zero retired panel codes.
@@ -71,7 +71,7 @@
       nameEn: "Haier Fridge — Recessed 15A TR Duplex or 20A Single 5-20R",
       nameEs: "Refrigerador Haier — Empotrado Doble 15A TR o Sencillo 20A",
       nameRu: "Холодильник Haier — Утопленная двойная 15А или 20А",
-      noteEn: "Recessed box in 28\" Haier bay (54\"–82\" N); pull #4 YELLOW 12/2 (~16 ft) via 24\" AFF low bore (<53\" panel) to Dining Subpanel #4.",
+      noteEn: "Recessed box in 28\" Haier bay (54\"–82\" N); pull #4 YELLOW 12/2 (~16 ft) via 24\" AFF low bore (<53\" panel) to Subpanel #4.",
       noteEs: "Caja empotrada en nicho Haier 28\" (54\"–82\" N); tiende #4 AMARILLO 12/2 (~16 pies) por banda baja 24\" AFF al Subtablero #4.",
       noteRu: "В нише холодильника 28\"; кабель ЖЁЛТЫЙ 12/2 (~16 фут) по нижней трассе 24\" AFF к щиту #4."
     },
@@ -82,7 +82,7 @@
       nameEn: "South Counter 1 — 20A Slim GFCI (LINE -> S2*)",
       nameEs: "Cubierta Sur 1 — GFCI 20A Delgado (LINE -> S2*)",
       nameRu: "Юг 1 — УЗО 20А розетка (LINE -> S2*)",
-      noteEn: "Drop #2 YELLOW 12/2 (~30 ft) from Dining Subpanel -> Attic JB-KIT-SOUTH -> 24\" W vertical drop to S1 LINE + 1× 221-413 -> 30\" jumper to S2*.",
+      noteEn: "Drop #2 YELLOW 12/2 (~30 ft) from Subpanel -> Attic JB-KIT-SOUTH -> 24\" W vertical drop to S1 LINE + 1× 221-413 -> 30\" jumper to S2*.",
       noteEs: "Baja #2 AMARILLO 12/2 (~30 pies) de Subtablero -> Ático JB-KIT-SOUTH -> 24\" O a S1 LINE + 1× 221-413 -> puente 30\" a S2*.",
       noteRu: "Спуск #2 ЖЁЛТЫЙ 12/2 из JB-KIT-SOUTH на 24\" в S1 LINE + 1× 221-413 -> шлейф к S2*."
     },
@@ -188,15 +188,15 @@
   ];
 
   var CIRCUITS = [
-    { num: 1, code: "SA-A", amps: "20A", wire: "12/2 NM-B Yellow", cutFt: 18, breaker: "Eaton BRN120AFCS (20A AFCI)", gfci: "E1=20A Slim GFCI Pressure-Plate LINE->LOAD + 1× 221-413 gnd -> E2=20A TR J-Hook", route: "Dining Subpanel -> East 48\" AFF bore (<53\" tub) -> E1 -> E2", color: "#1d4ed8", boxes: ["E1", "E2"], tagEn: "#1 EAST COUNTER — 12/2 YELLOW (20A)", nameEn: "East Counter", nameEs: "Cubierta Este", nameRu: "Столешница Восток", waypointsIn: [[147, 213.75], [143.5, 213.75], [143.5, 224], [143.5, 189]] },
-    { num: 2, code: "SA-B", amps: "20A", wire: "12/2 NM-B Yellow", cutFt: 30, breaker: "Eaton BRN120AFCS (20A AFCI)", gfci: "S1=20A Slim GFCI LINE->LOAD + 1× 221-413 gnd -> S2*=20A TR J-Hook", route: "Dining Subpanel -> 77\"–121.5\" armored East riser -> Attic JB-KIT-SOUTH -> 24\" W drop to S1 -> 30\" jumper to S2*", color: "#2563eb", boxes: ["S1", "S2"], tagEn: "#2 SOUTH COUNTER — 12/2 YELLOW (20A)", nameEn: "South Counter", nameEs: "Cubierta Sur", nameRu: "Столешница Юг", waypointsIn: [[147, 213.75], [147, 218], [95, 218], [123, 218], [123, 234], [85, 234]] },
-    { num: 3, code: "SA-C", amps: "20A", wire: "12/2 NM-B Yellow", cutFt: 44, breaker: "Eaton BRN120AFCS (20A AFCI)", gfci: "W1=20A Slim GFCI LINE->LOAD + 1× 221-415 gnd -> W2=20A TR + 1× 221-413 gnd", route: "Dining Subpanel -> East riser -> Attic JB-KIT-WEST -> 9\" N drop to W1 -> 50\" AFF jumper to W2", color: "#3b82f6", boxes: ["W1", "W2"], tagEn: "#3 WEST COUNTER — 12/2 YELLOW (20A)", nameEn: "West Range Counter", nameEs: "Cubierta Oeste", nameRu: "Столешница Запад", waypointsIn: [[147, 213.75], [147, 145], [60, 145], [31.5, 145], [31.5, 165], [31.5, 117]] },
-    { num: 4, code: "REF", amps: "20A", wire: "12/2 NM-B Yellow", cutFt: 16, breaker: "Eaton BRN120A1CS (20A Dual-Function)", gfci: "At Dining Subpanel breaker · REF-1=15A TR Duplex or 20A 5-20R (0 Wagos)", route: "Dining Subpanel -> East 24\" AFF low bore (<53\" tub) -> REF-1", color: "#b45309", boxes: ["REF-1"], tagEn: "#4 HAIER FRIDGE — 12/2 YELLOW (20A)", nameEn: "Haier Refrigerator", nameEs: "Refrigerador Haier", nameRu: "Холодильник Haier", waypointsIn: [[147, 213.75], [141, 213.75], [141, 166]] },
-    { num: 5, code: "DW", amps: "20A", wire: "12/2 NM-B Yellow", cutFt: 28, breaker: "Eaton BRN120AFCS (20A AFCI)", gfci: "DW-L=20A Slim GFCI LINE-only (LOAD taped, sep. neutral) + 1× 221-415 shared gnd", route: "Dining Subpanel -> East riser -> Attic JB-KIT-SOUTH -> 76\"* W drop to DW-L left yoke (48\"–72\" DW empty)", color: "#d97706", boxes: ["DW-L"], tagEn: "#5 DW — 12/2 YELLOW (20A)", nameEn: "24\" Dishwasher", nameEs: "Lavavajillas 24\"", nameRu: "Посудомойка 24\"", waypointsIn: [[147, 213.75], [147, 218], [95, 218], [71, 218], [71, 234]] },
-    { num: 6, code: "GD", amps: "15A", wire: "14/2 NM-B White", cutFt: 28, breaker: "Eaton BRN115AFCS (15A AFCI)", gfci: "GD-R=15A Slim GFCI LINE-only (LOAD taped, sep. neutral) + air tube", route: "Dining Subpanel -> East riser -> Attic JB-KIT-SOUTH -> 76\"* W drop to GD-R right yoke + air tube to 90\"*", color: "#ea580c", boxes: ["GD-R", "GD-AIR"], tagEn: "#6 DISPOSAL — 14/2 WHITE (15A)", nameEn: "Garbage Disposal", nameEs: "Triturador Tarja", nameRu: "Измельчитель", waypointsIn: [[147, 213.75], [147, 218], [95, 218], [71, 218], [71, 234]] },
-    { num: 7, code: "RG", amps: "15A", wire: "14/2 NM-B White", cutFt: 38, breaker: "BRN115A1CS (or Viking p.4 BRN115AFCS + Deadfront GFCI)", gfci: "RG-1=15A Recessed J-Hook @ 3\" AFF inside 4-3/8\" H P30TII pocket", route: "Dining Subpanel -> East riser -> Attic JB-KIT-WEST -> 24\" N drop clear of 28\"–38\" 6\" duct -> RG-1", color: "#9333ea", boxes: ["RG-1"], tagEn: "#7 VIKING IGNITER — 14/2 WHITE (15A)", nameEn: "Viking Gas Igniter", nameEs: "Encendido Viking", nameRu: "Поджиг Viking", waypointsIn: [[147, 213.75], [147, 145], [60, 145], [31.5, 145], [31.5, 141]] },
-    { num: 8, code: "HD", amps: "15A", wire: "14/2 NM-B White", cutFt: 34, breaker: "Eaton BRN115AFCS + BRLWCS Lock-Off", gfci: "Direct hardwire whip: 2× Wago 221-412 + 1× 221-413 gnd (@ 84-1/2\" AFF)", route: "Dining Subpanel -> East riser -> Attic JB-KIT-WEST -> 35-1/4\" N drop into 2\"×3\" ~1\" proud HD-1", color: "#be123c", boxes: ["HD-1"], tagEn: "#8 ZEPHYR HOOD — 14/2 WHITE (15A)", nameEn: "Zephyr Range Hood", nameEs: "Campana Zephyr", nameRu: "Вытяжка Zephyr", waypointsIn: [[147, 213.75], [147, 145], [60, 145], [31.5, 145], [31.5, 138.75]] },
-    { num: 9, code: "LT", amps: "15A", wire: "14/2 NM-B White", cutFt: 62, breaker: "Eaton BRN115AFCS (15A AFCI)", gfci: "SW-ENTRY (>=54ci) -> JB-KIT-LIGHT (paired per-leg neutral Wagos: 2× 413 PEND 1->2, 2–4× 412 L1/E-U2 1->1)", route: "Dining Subpanel #9 -> North SW-ENTRY (6\" W of NE) -> Attic JB-KIT-LIGHT -> L1-MAIN, PEND-1/2, E-U2 (36\"–48\" N)", color: "#0f766e", boxes: ["SW-ENTRY"], tagEn: "#9 LIGHTS — 14/2 WHITE (15A)", nameEn: "Kitchen Lights & Pendants", nameEs: "Luces y Colgantes", nameRu: "Свет и подвесы", waypointsIn: [[147, 213.75], [147, 108], [141, 108], [141, 135], [115, 135], [89, 135], [89, 159], [89, 219], [72, 219], [48, 219]] }
+    { num: 1, code: "SA-A", amps: "20A", wire: "12/2 NM-B Yellow", cutFt: 18, breaker: "Eaton BRN120AFCS (20A AFCI)", gfci: "E1=20A Slim GFCI Pressure-Plate LINE->LOAD + 1× 221-413 gnd -> E2=20A TR J-Hook", route: "Subpanel -> East 48\" AFF bore (<53\" tub) -> E1 -> E2", color: "#1d4ed8", boxes: ["E1", "E2"], tagEn: "#1 EAST COUNTER — 12/2 YELLOW (20A)", nameEn: "East Counter", nameEs: "Cubierta Este", nameRu: "Столешница Восток", waypointsIn: [[147, 213.75], [143.5, 213.75], [143.5, 224], [143.5, 189]] },
+    { num: 2, code: "SA-B", amps: "20A", wire: "12/2 NM-B Yellow", cutFt: 30, breaker: "Eaton BRN120AFCS (20A AFCI)", gfci: "S1=20A Slim GFCI LINE->LOAD + 1× 221-413 gnd -> S2*=20A TR J-Hook", route: "Subpanel -> 77\"–121.5\" armored East riser -> Attic JB-KIT-SOUTH -> 24\" W drop to S1 -> 30\" jumper to S2*", color: "#2563eb", boxes: ["S1", "S2"], tagEn: "#2 SOUTH COUNTER — 12/2 YELLOW (20A)", nameEn: "South Counter", nameEs: "Cubierta Sur", nameRu: "Столешница Юг", waypointsIn: [[147, 213.75], [147, 218], [95, 218], [123, 218], [123, 234], [85, 234]] },
+    { num: 3, code: "SA-C", amps: "20A", wire: "12/2 NM-B Yellow", cutFt: 44, breaker: "Eaton BRN120AFCS (20A AFCI)", gfci: "W1=20A Slim GFCI LINE->LOAD + 1× 221-415 gnd -> W2=20A TR + 1× 221-413 gnd", route: "Subpanel -> East riser -> Attic JB-KIT-WEST -> 9\" N drop to W1 -> 50\" AFF jumper to W2", color: "#3b82f6", boxes: ["W1", "W2"], tagEn: "#3 WEST COUNTER — 12/2 YELLOW (20A)", nameEn: "West Range Counter", nameEs: "Cubierta Oeste", nameRu: "Столешница Запад", waypointsIn: [[147, 213.75], [147, 145], [60, 145], [31.5, 145], [31.5, 165], [31.5, 117]] },
+    { num: 4, code: "REF", amps: "20A", wire: "12/2 NM-B Yellow", cutFt: 16, breaker: "Eaton BRN120A1CS (20A Dual-Function)", gfci: "At Subpanel breaker · REF-1=15A TR Duplex or 20A 5-20R (0 Wagos)", route: "Subpanel -> East 24\" AFF low bore (<53\" tub) -> REF-1", color: "#b45309", boxes: ["REF-1"], tagEn: "#4 HAIER FRIDGE — 12/2 YELLOW (20A)", nameEn: "Haier Refrigerator", nameEs: "Refrigerador Haier", nameRu: "Холодильник Haier", waypointsIn: [[147, 213.75], [141, 213.75], [141, 166]] },
+    { num: 5, code: "DW", amps: "20A", wire: "12/2 NM-B Yellow", cutFt: 28, breaker: "Eaton BRN120AFCS (20A AFCI)", gfci: "DW-L=20A Slim GFCI LINE-only (LOAD taped, sep. neutral) + 1× 221-415 shared gnd", route: "Subpanel -> East riser -> Attic JB-KIT-SOUTH -> 76\"* W drop to DW-L left yoke (48\"–72\" DW empty)", color: "#d97706", boxes: ["DW-L"], tagEn: "#5 DW — 12/2 YELLOW (20A)", nameEn: "24\" Dishwasher", nameEs: "Lavavajillas 24\"", nameRu: "Посудомойка 24\"", waypointsIn: [[147, 213.75], [147, 218], [95, 218], [71, 218], [71, 234]] },
+    { num: 6, code: "GD", amps: "15A", wire: "14/2 NM-B White", cutFt: 28, breaker: "Eaton BRN115AFCS (15A AFCI)", gfci: "GD-R=15A Slim GFCI LINE-only (LOAD taped, sep. neutral) + air tube", route: "Subpanel -> East riser -> Attic JB-KIT-SOUTH -> 76\"* W drop to GD-R right yoke + air tube to 90\"*", color: "#ea580c", boxes: ["GD-R", "GD-AIR"], tagEn: "#6 DISPOSAL — 14/2 WHITE (15A)", nameEn: "Garbage Disposal", nameEs: "Triturador Tarja", nameRu: "Измельчитель", waypointsIn: [[147, 213.75], [147, 218], [95, 218], [71, 218], [71, 234]] },
+    { num: 7, code: "RG", amps: "15A", wire: "14/2 NM-B White", cutFt: 38, breaker: "BRN115A1CS (or Viking p.4 BRN115AFCS + Deadfront GFCI)", gfci: "RG-1=15A Recessed J-Hook @ 3\" AFF inside 4-3/8\" H P30TII pocket", route: "Subpanel -> East riser -> Attic JB-KIT-WEST -> 24\" N drop clear of 28\"–38\" 6\" duct -> RG-1", color: "#9333ea", boxes: ["RG-1"], tagEn: "#7 VIKING IGNITER — 14/2 WHITE (15A)", nameEn: "Viking Gas Igniter", nameEs: "Encendido Viking", nameRu: "Поджиг Viking", waypointsIn: [[147, 213.75], [147, 145], [60, 145], [31.5, 145], [31.5, 141]] },
+    { num: 8, code: "HD", amps: "15A", wire: "14/2 NM-B White", cutFt: 34, breaker: "Eaton BRN115AFCS + BRLWCS Lock-Off", gfci: "Direct hardwire whip: 2× Wago 221-412 + 1× 221-413 gnd (@ 84-1/2\" AFF)", route: "Subpanel -> East riser -> Attic JB-KIT-WEST -> 35-1/4\" N drop into 2\"×3\" ~1\" proud HD-1", color: "#be123c", boxes: ["HD-1"], tagEn: "#8 ZEPHYR HOOD — 14/2 WHITE (15A)", nameEn: "Zephyr Range Hood", nameEs: "Campana Zephyr", nameRu: "Вытяжка Zephyr", waypointsIn: [[147, 213.75], [147, 145], [60, 145], [31.5, 145], [31.5, 138.75]] },
+    { num: 9, code: "LT", amps: "15A", wire: "14/2 NM-B White", cutFt: 62, breaker: "Eaton BRN115AFCS (15A AFCI)", gfci: "SW-ENTRY (>=54ci) -> JB-KIT-LIGHT (paired per-leg neutral Wagos: 2× 413 PEND 1->2, 2–4× 412 L1/E-U2 1->1)", route: "Subpanel #9 -> North SW-ENTRY (6\" W of NE) -> Attic JB-KIT-LIGHT -> L1-MAIN, PEND-1/2, E-U2 (36\"–48\" N)", color: "#0f766e", boxes: ["SW-ENTRY"], tagEn: "#9 LIGHTS — 14/2 WHITE (15A)", nameEn: "Kitchen Lights & Pendants", nameEs: "Luces y Colgantes", nameRu: "Свет и подвесы", waypointsIn: [[147, 213.75], [147, 108], [141, 108], [141, 135], [115, 135], [89, 135], [89, 159], [89, 219], [72, 219], [48, 219]] }
   ];
 
   function devById(id) {
@@ -623,7 +623,7 @@
         grabRows: [
           {
             key: t("#9 Main Feed (WHITE 14/2)", "#9 Alimentación (BLANCO 14/2)", "#9 Ввод света (БЕЛЫЙ 14/2)"),
-            val: t("Dining Subpanel #9 to extra-deep 3-gang box SW-ENTRY (6\" W of NE)", "Subtablero #9 a caja triple profunda SW-ENTRY (6\" O de NE)", "От щита #9 в глубокую 3-постовую коробку SW-ENTRY (6\" от СВ)"),
+            val: t("Subpanel #9 to extra-deep 3-gang box SW-ENTRY (6\" W of NE)", "Subtablero #9 a caja triple profunda SW-ENTRY (6\" O de NE)", "От щита #9 в глубокую 3-постовую коробку SW-ENTRY (6\" от СВ)"),
             tag: c9.cutFt + " ft total"
           },
           {
@@ -683,7 +683,7 @@
         titleEs: "Revisa Palancas Wago, Placas de Acero y Toma Fotos Abiertas",
         titleRu: "Проверьте клеммы Wago, стальные пластины и снимите фото стен",
         svgMode: "ke05-wago-photos",
-        whereEn: "Check the 9 labeled 36\" coils at the Dining Subpanel, check the 3 attic boxes, and walk all 4 walls with a tape and camera.",
+        whereEn: "Check the 9 labeled 36\" coils at the Subpanel, check the 3 attic boxes, and walk all 4 walls with a tape and camera.",
         whereEs: "Revisa los 9 rollos rotulados de 36\" en el Subtablero, las 3 cajas en ático y recorre los 4 muros con cinta y cámara.",
         whereRu: "Проверьте 9 подписанных бухт 36\" у щита, 3 коробки чердака и обойдите 4 стены с рулеткой и камерой.",
         grabRows: [
@@ -729,7 +729,7 @@
             ru: "Проверьте огнезащиту, зазор 1-1/2\" от кровли и бруски 1×2 на чердаке, затем снимите SW-ENTRY и 9 бухт."
           }
         ],
-        guardEn: "Do NOT cut Dining Subpanel side notches before the feeder check, and hang zero drywall or backer board until photos pass.",
+        guardEn: "Do NOT cut Subpanel side notches before the feeder check, and hang zero drywall or backer board until photos pass.",
         guardEs: "NO cortes muescas laterales del Subtablero antes de revisar el alimentador, ni cuelgues tablaroca sin aprobar fotos.",
         guardRu: "Не режьте боковые вводы щита до сверки фидера и не зашивайте стены до проверки фото.",
         checkEn: "All 9 Kitchen circuits verified end-to-end with steel plates and open-wall tape photos saved.",
@@ -808,7 +808,7 @@
 
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="' + esc(t("Kitchen Electrical Top-Down Route Map for Circuits 1 through 9", "Mapa de las 9 Rutas Eléctricas de Cocina desde el Subtablero", "Карта всех 9 трасс кухни от щита столовой")) + '">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2 - 18).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0f172a">' + esc(t("KITCHEN ELECTRICAL · ALL 9 CIRCUIT ROUTES FROM DINING SUBPANEL (1:1)", "ELÉCTRICO DE COCINA · LAS 9 RUTAS DESDE EL SUBTABLERO COMEDOR (1:1)", "ЭЛЕКТРИКА КУХНИ · ВСЕ 9 ТРАСС ОТ ЩИТА СТОЛОВОЙ (1:1)")) + '</text>' +
+      '<text x="' + (svgW / 2 - 18).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0f172a">' + esc(t("KITCHEN ELECTRICAL · ALL 9 CIRCUIT ROUTES FROM SUBPANEL (1:1)", "ELÉCTRICO DE COCINA · LAS 9 RUTAS DESDE EL SUBTABLERO (1:1)", "ЭЛЕКТРИКА КУХНИ · ВСЕ 9 ТРАСС ОТ ЩИТА СТОЛОВОЙ (1:1)")) + '</text>' +
       '<polygon points="' + polyPts + '" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>' +
       '<line x1="' + kx(147).toFixed(1) + '" y1="' + ky(108.25).toFixed(1) + '" x2="' + kx(147).toFixed(1) + '" y2="' + ky(137.75).toFixed(1) + '" stroke="#16a34a" stroke-width="6"/>' +
       '<text x="' + kx(143).toFixed(1) + '" y="' + ky(121).toFixed(1) + '" text-anchor="end" font-size="8.6" font-weight="800" fill="#15803d">' + esc(t('WALK IN NE (29-1/2")', 'ENTRA NE (29-1/2")', 'ВХОД СВ (29-1/2")')) + '</text>' +
@@ -865,7 +865,7 @@
     var f = state.activeFocusId;
     var jbSouthX = sx(52);
 
-    /* Unbroken orthogonal routes starting directly at Dining Subpanel (13"–27.5" N, 53"–77" AFF) */
+    /* Unbroken orthogonal routes starting directly at Subpanel (13"–27.5" N, 53"–77" AFF) */
     var orth1Pts = [
       ex(19).toFixed(1) + "," + uy(53).toFixed(1),
       ex(19).toFixed(1) + "," + uy(48).toFixed(1),
@@ -1024,7 +1024,7 @@
     '</svg></div>';
   }
 
-  /* KE-03 SVG: 1:1 END-TO-END ROUTE FROM DINING SUBPANEL RISER -> ATTIC JB-KIT-WEST -> WEST TILE WALL (#3, #7, #8) */
+  /* KE-03 SVG: 1:1 END-TO-END ROUTE FROM SUBPANEL RISER -> ATTIC JB-KIT-WEST -> WEST TILE WALL (#3, #7, #8) */
   function renderEndToEndWestSvg() {
     var S = 4.0, ox = 210, oy = 38, W = 66.25, H = 121.5, AH = 24.0, TH = H + AH;
     function wx(stIn) { return ox + stIn * S; }
@@ -1061,13 +1061,13 @@
       wx(hd1.stationIn).toFixed(1) + "," + wy(hdAff).toFixed(1)
     ].join(" ");
 
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="' + esc(t("KE-03 Complete End-to-End Route from Dining Subpanel to Attic JB-KIT-WEST and West Range Wall", "KE-03 Ruta Completa desde Subtablero Comedor a JB-KIT-WEST y Muro Oeste de Estufa", "KE-03 Полная трасса от щита к JB-KIT-WEST и западной стене")) + '">' +
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="' + esc(t("KE-03 Complete End-to-End Route from Subpanel to Attic JB-KIT-WEST and West Range Wall", "KE-03 Ruta Completa desde Subtablero a JB-KIT-WEST y Muro Oeste de Estufa", "KE-03 Полная трасса от щита к JB-KIT-WEST и западной стене")) + '">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
       '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0f172a">' + esc(t('WEST RANGE WALL (66-1/4") · ← S | N → · COMPLETE ROUTE FROM SUBPANEL', 'MURO OESTE ESTUFA (66-1/4") · ← S | N → · RUTA COMPLETA DESDE SUBTABLERO', 'ЗАПАДНАЯ СТЕНА ПЛИТЫ (66-1/4") · ← Ю | С → · ТРАССА ОТ ЩИТА')) + '</text>' +
       /* Continuous Attic Trunk Band Across Origin + West Wall */
       '<rect x="20" y="' + wy(TH).toFixed(1) + '" width="' + (svgW - 44).toFixed(1) + '" height="' + (AH * S).toFixed(1) + '" fill="#eef2ff" stroke="#4338ca" stroke-width="1.8" stroke-dasharray="6 3"/>' +
       '<text x="28" y="' + (wy(TH) + 12).toFixed(1) + '" font-size="7.7" font-weight="800" fill="#312e81">' + esc(t("ATTIC ZONE (121-1/2\"+ AFF · >=1-1/2\" BELOW FLAT ROOF · 0 ROOF SCREWS · SUBPANEL -> JB-KIT-WEST)", "ZONA ÁTICO (121-1/2\"+ AFF · >=1-1/2\" BAJO TECHO · 0 TORNILLOS · SUBTABLERO -> JB-KIT-WEST)", "ЗОНА ЧЕРДАКА (121-1/2\"+ · >=1-1/2\" ОТ КРОВЛИ · ЩИТ -> JB-KIT-WEST)")) + '</text>' +
-      /* Left Origin Column: Dining Subpanel + 77"–121.5" Armored East Riser */
+      /* Left Origin Column: Subpanel + 77"–121.5" Armored East Riser */
       '<rect x="24" y="' + wy(121.5).toFixed(1) + '" width="72" height="' + ((121.5 - 77) * S).toFixed(1) + '" fill="#fef3c7" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3"/>' +
       '<text x="60" y="' + wy(102).toFixed(1) + '" text-anchor="middle" font-size="7.1" font-weight="800" fill="#991b1b">' + esc(t('77"–121.5" RISER', 'SUBIDA 77"–121.5"', 'СТОЯК 77"–121.5"')) + '</text>' +
       '<text x="60" y="' + wy(94).toFixed(1) + '" text-anchor="middle" font-size="6.9" font-weight="800" fill="#b45309">' + esc(t('1/16" PLATES', 'PLACAS 1/16"', 'ПЛАСТИНЫ 1/16"')) + '</text>' +
@@ -1119,7 +1119,7 @@
     '</svg></div>';
   }
 
-  /* KE-04 SVG: 1:1 END-TO-END ROUTE FROM DINING SUBPANEL #9 -> NORTH SW-ENTRY -> ATTIC JB-KIT-LIGHT -> ALL 4 LIGHT LOADS */
+  /* KE-04 SVG: 1:1 END-TO-END ROUTE FROM SUBPANEL #9 -> NORTH SW-ENTRY -> ATTIC JB-KIT-LIGHT -> ALL 4 LIGHT LOADS */
   function renderEndToEndNorthSvg() {
     var S = 3.5, ox = 42, oy = 38, W = 115.5, H = 121.5, AH = 25.0, TH = H + AH;
     function nx(stIn) { return ox + (W - stIn) * S; }
@@ -1154,7 +1154,7 @@
       (subX - 38).toFixed(1) + "," + ny(55).toFixed(1)
     ].join(" ");
 
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="' + esc(t("KE-04 Complete End-to-End Lighting Route 9 from Dining Subpanel to SW-ENTRY, JB-KIT-LIGHT, and 4 Loads", "KE-04 Ruta Completa de Iluminación #9 desde Subtablero a SW-ENTRY, JB-KIT-LIGHT y 4 Cargas", "KE-04 Полная трасса освещения #9 от щита к SW-ENTRY, JB-KIT-LIGHT и 4 нагрузкам")) + '">' +
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="' + esc(t("KE-04 Complete End-to-End Lighting Route 9 from Subpanel to SW-ENTRY, JB-KIT-LIGHT, and 4 Loads", "KE-04 Ruta Completa de Iluminación #9 desde Subtablero a SW-ENTRY, JB-KIT-LIGHT y 4 Cargas", "KE-04 Полная трасса освещения #9 от щита к SW-ENTRY, JB-KIT-LIGHT и 4 нагрузкам")) + '">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
       '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0f172a">' + esc(t('NORTH WALL (115-1/2") · ← W | E → · COMPLETE #9 ROUTE FROM SUBPANEL', 'MURO NORTE (115-1/2") · ← O | E → · RUTA COMPLETA #9 DESDE SUBTABLERO', 'СЕВЕРНАЯ СТЕНА (115-1/2") · ← З | В → · ПОЛНАЯ ТРАССА #9 ОТ ЩИТА')) + '</text>' +
       /* Attic Zone Band */
@@ -1162,7 +1162,7 @@
       '<text x="' + (ox + 8) + '" y="' + (ny(TH) + 12).toFixed(1) + '" font-size="7.6" font-weight="800" fill="#115e59">' + esc(t("ATTIC ZONE (121-1/2\"+ AFF · >=1-1/2\" BELOW FLAT ROOF · PAIRED PER-LEG WAGOS IN JB-KIT-LIGHT)", "ZONA ÁTICO (121-1/2\"+ AFF · >=1-1/2\" BAJO TECHO · WAGOS PAREADOS POR RAMA EN JB-KIT-LIGHT)", "ЗОНА ЧЕРДАКА (121-1/2\"+ · >=1-1/2\" ОТ КРОВЛИ · ПАРНЫЕ WAGO В JB-KIT-LIGHT)")) + '</text>' +
       /* North Wall Shell */
       '<rect x="' + ox + '" y="' + ny(H).toFixed(1) + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>' +
-      /* Right Side: Adjacent East Wall Strip w/ Dining Subpanel #9 + E-U2 Whip */
+      /* Right Side: Adjacent East Wall Strip w/ Subpanel #9 + E-U2 Whip */
       '<rect x="' + (subX - 28).toFixed(1) + '" y="' + ny(121.5).toFixed(1) + '" width="68" height="' + ((121.5 - 77) * S).toFixed(1) + '" fill="#fef3c7" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4 3"/>' +
       '<rect x="' + (subX - 28).toFixed(1) + '" y="' + ny(77).toFixed(1) + '" width="68" height="' + (24 * S).toFixed(1) + '" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>' +
       '<text x="' + (subX + 6).toFixed(1) + '" y="' + ny(67).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="800" fill="#991b1b">' + esc(t("SUBPANEL #9", "SUBTABLERO #9", "ЩИТ #9")) + '</text>' +
@@ -1483,7 +1483,7 @@
   function renderWallsTab() {
     var html = renderBackToStepsStrip() + '<section class="u4h-card">' +
       '<h1 class="u4h-title">' + esc(t("Unfolded End-to-End Kitchen Wall Elevations & Box Coordinates", "Elevaciones Desplegadas de Principio a Fin y Coordenadas Exactas", "Развёртки стен кухни с полными маршрутами и привязками")) + '</h1>' +
-      '<p class="u4h-sub">' + esc(t("East + South unfold side-by-side across the SE 0\" corner hinge, and West + North show the complete unbroken run from Dining Subpanel through Attic 42 cu in J-Boxes to every box.", "Este + Sur se despliegan juntos en la esquina SE 0\", y Oeste + Norte muestran la ruta continua desde el Subtablero Comedor vía cajas de Ático de 42 plg³ hasta cada caja.", "Восток + Юг развёрнуты по углу ЮВ 0\", а Запад и Север показывают полный путь от щита до каждой коробки.")) + '</p>' +
+      '<p class="u4h-sub">' + esc(t("East + South unfold side-by-side across the SE 0\" corner hinge, and West + North show the complete unbroken run from Subpanel through Attic 42 cu in J-Boxes to every box.", "Este + Sur se despliegan juntos en la esquina SE 0\", y Oeste + Norte muestran la ruta continua desde el Subtablero vía cajas de Ático de 42 plg³ hasta cada caja.", "Восток + Юг развёрнуты по углу ЮВ 0\", а Запад и Север показывают полный путь от щита до каждой коробки.")) + '</p>' +
       '<div style="display:grid;gap:14px;margin-top:10px;">' +
         renderUnfoldedEastSouthSvg() +
         renderEndToEndWestSvg() +
@@ -1512,8 +1512,8 @@
   function renderCircuitsTab() {
     var activeDev = devById(state.selectedDevice);
     var html = renderBackToStepsStrip() + '<section class="u4h-card">' +
-      '<h1 class="u4h-title">' + esc(t("Kitchen Cable Pull Map & Circuits #1–#9 (Dining Subpanel)", "Mapa de Tendido de Cables y Circuitos #1–#9 (Subtablero Comedor)", "Карта протяжки кабелей и линии #1–#9")) + '</h1>' +
-      '<p class="u4h-sub">' + esc(t("Tap any circuit pill below to isolate its complete orthogonal path from Dining Subpanel (15 Active + 5 Spares) through Attic 42 cu in J-Boxes to final boxes.", "Toca un circuito para aislar su ruta ortogonal completa desde el Subtablero Comedor (15 Activos + 5 Libres) hasta sus cajas.", "Выберите номер линии для подсветки полной трассы от щита.")) + '</p>' +
+      '<h1 class="u4h-title">' + esc(t("Kitchen Cable Pull Map & Circuits #1–#9 (Subpanel)", "Mapa de Tendido de Cables y Circuitos #1–#9 (Subtablero)", "Карта протяжки кабелей и линии #1–#9")) + '</h1>' +
+      '<p class="u4h-sub">' + esc(t("Tap any circuit pill below to isolate its complete orthogonal path from Subpanel (15 Active + 5 Spares) through Attic 42 cu in J-Boxes to final boxes.", "Toca un circuito para aislar su ruta ortogonal completa desde el Subtablero (15 Activos + 5 Libres) hasta sus cajas.", "Выберите номер линии для подсветки полной трассы от щита.")) + '</p>' +
       '<div class="u4h-pill-group" style="margin:10px 0;">' +
         '<button type="button" class="u4h-pill' + (state.circuitFilter === "ALL" ? " is-active" : "") + '" data-cfilt="ALL">' + esc(t("All 9 Circuits", "Los 9 Circuitos", "Все 9 линий")) + '</button>';
     CIRCUITS.forEach(function (c) {
@@ -1550,7 +1550,7 @@
       '<div class="u4h-info-box" style="margin-top:10px;border-left:4px solid #dc2626;">' +
         '<div class="u4h-info-title">' + esc(t("3 Active Kitchen Hold Gates", "3 Pausas Activas en Cocina", "3 активных ограничения кухни")) + '</div>' +
         '<ul style="margin:6px 0 0 18px;padding:0;">' +
-          '<li style="margin-bottom:5px;">' + esc(t("Hold 1 — Dining Subpanel & Riser Bay (13\"–27-1/2\" N × 53\"–121-1/2\" AFF): Zero screws in 53\"–77\" tub, armor 77\"–121-1/2\" 15-cable riser w/ 1/16\" steel plates behind E-U2 80\"–86\" rail, and hold side notches.", "Pausa 1 — Subtablero y Subida (13\"–27-1/2\" N × 53\"–121-1/2\" AFF): Cero tornillos en 53\"–77\", placas de acero 1/16\" en subida 77\"–121-1/2\" detrás del riel E-U2 y espera en muescas laterales.", "Пауза 1 — Щит и стояк (13\"–27-1/2\" × 53\"–121-1/2\" AFF): Без саморезов в 53\"–77\" и пластины 1/16\" на 77\"–121-1/2\".")) + '</li>' +
+          '<li style="margin-bottom:5px;">' + esc(t("Hold 1 — Subpanel & Riser Bay (13\"–27-1/2\" N × 53\"–121-1/2\" AFF): Zero screws in 53\"–77\" tub, armor 77\"–121-1/2\" 15-cable riser w/ 1/16\" steel plates behind E-U2 80\"–86\" rail, and hold side notches.", "Pausa 1 — Subtablero y Subida (13\"–27-1/2\" N × 53\"–121-1/2\" AFF): Cero tornillos en 53\"–77\", placas de acero 1/16\" en subida 77\"–121-1/2\" detrás del riel E-U2 y espera en muescas laterales.", "Пауза 1 — Щит и стояк (13\"–27-1/2\" × 53\"–121-1/2\" AFF): Без саморезов в 53\"–77\" и пластины 1/16\" на 77\"–121-1/2\".")) + '</li>' +
           '<li style="margin-bottom:5px;">' + esc(t("Hold 2 — South Sink & Window Centerline (87\" vs 90\" W of SE): Confirm tape markout before permanently fastening S2*, under-sink 2-gang, and pendants.", "Pausa 2 — Eje Sur de Ventana y Tarja (87\" vs 90\" desde SE): Confirma trazo con cinta antes de fijar definitivamente S2*, caja bajo tarja y colgantes.", "Пауза 2 — Ось южного окна и мойки (87\" или 90\" от ЮВ): Подтвердите разметку до крепежа S2* и коробки под мойкой.")) + '</li>' +
           '<li>' + esc(t("Hold 3 — Drywall Close-In Gate (43 half-inch sheets): Indoor dry staging only — zero Kitchen wall close-in until all open-wall tape photos and riser steel plates are verified.", "Pausa 3 — Cierre de Tablaroca (43 hojas de 1/2\"): Solo acopio seco interior — cero cierre sin aprobar fotos a muro abierto y placas de acero en subida.", "Пауза 3 — Зашивка ГКЛ (43 листа 1/2\"): Не закрывать стены до проверки всех открытых фото и стальных пластин.")) + '</li>' +
         '</ul>' +
@@ -1563,8 +1563,8 @@
       '</tr></thead><tbody>' +
         '<tr><td><strong>4-11/16" × 2-1/8" Deep Metal Attic J-Boxes</strong></td><td>3 (+4 Unit = 7)</td><td>' + esc(t("JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT (+ JB-BATH #13, JB-LAUNDRY #14, JB-COMMON #10, JB-SMOKE-LT #12 14/3 Smoke/CO; 1-1/2\" below roof)", "JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT (+ JB-BATH #13, JB-LAUNDRY #14, JB-COMMON #10, JB-SMOKE-LT #12 Humo/CO 14/3; 1-1/2\" bajo techo)", "JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT (+ JB-BATH, JB-LAUNDRY, JB-COMMON, JB-SMOKE-LT #12)")) + '</td></tr>' +
         '<tr><td><strong>Untreated 1×2 × 8 ft Wood Furring Strips (Lowe\'s #4511) — Attic Cable Guards</strong></td><td>' + esc(t("Measure runs", "Medir tramos", "По замеру")) + '</td><td>' + esc(t("Screw into ceiling joists alongside exposed attic cables near hatch & walkway (at least cable height for physical protection; 0 roof screws)", "Fijar sobre vigas junto a cables expuestos en ático cerca de escotilla y pasarela (altura igual o mayor al cable; 0 tornillos al techo)", "Крепить к балкам вдоль открытых кабелей чердака у люка и настила (не ниже кабеля; без саморезов в кровлю)")) + '</td></tr>' +
-        '<tr><td><strong>Eaton BRN120AFCS (20A AFCI-Only)</strong></td><td>4 Kit (+1 Unit)</td><td>' + esc(t("Dining Subpanel #1 East, #2 South, #3 West counters + #5 Dishwasher (+ #10 Common)", "Subtablero Comedor #1 Este, #2 Sur, #3 Oeste + #5 Lavavajillas (+ #10 Común)", "Щит столовой #1, #2, #3 столешницы + #5 ПММ (+ #10)")) + '</td></tr>' +
-        '<tr><td><strong>Eaton BRN120A1CS (20A Dual-Function)</strong></td><td>1 Kit (+1 Unit)</td><td>' + esc(t("Dining Subpanel #4 Haier Fridge (+ #14 Laundry; accessible reset at panel)", "Subtablero Comedor #4 Refri Haier (+ #14 Lavandería; reinicio en tablero)", "Щит столовой #4 Холодильник Haier (+ #14 Прачечная)")) + '</td></tr>' +
+        '<tr><td><strong>Eaton BRN120AFCS (20A AFCI-Only)</strong></td><td>4 Kit (+1 Unit)</td><td>' + esc(t("Subpanel #1 East, #2 South, #3 West counters + #5 Dishwasher (+ #10 Common)", "Subtablero #1 Este, #2 Sur, #3 Oeste + #5 Lavavajillas (+ #10 Común)", "Щит столовой #1, #2, #3 столешницы + #5 ПММ (+ #10)")) + '</td></tr>' +
+        '<tr><td><strong>Eaton BRN120A1CS (20A Dual-Function)</strong></td><td>1 Kit (+1 Unit)</td><td>' + esc(t("Subpanel #4 Haier Fridge (+ #14 Laundry; accessible reset at panel)", "Subtablero #4 Refri Haier (+ #14 Lavandería; reinicio en tablero)", "Щит столовой #4 Холодильник Haier (+ #14 Прачечная)")) + '</td></tr>' +
         '<tr><td><strong>Eaton BRN115AFCS (15A AFCI) + 1× BRLWCS</strong></td><td>3 Kit (+1 #12)</td><td>' + esc(t("Subpanel #6 Disposal, #8 Zephyr Hood (w/ BRLWCS lock), #9 Lights (+ #12 Smoke/CO via JB-SMOKE-LT)", "Subtablero #6 Triturador, #8 Campana (con seguro BRLWCS), #9 Luces (+ #12 Humo/CO)", "Щит #6 Измельчитель, #8 Вытяжка (BRLWCS), #9 Свет (+ #12 Дым/CO)")) + '</td></tr>' +
         '<tr><td><strong>Eaton BRN115A1CS (or BRN115AFCS + Deadfront GFCI)</strong></td><td>1</td><td>' + esc(t("Subpanel #7 Viking Gas Igniter (panel DF or Viking p.4 AFCI + accessible deadfront GFCI)", "Subtablero #7 Encendido Viking (DF en tablero o Viking p.4 AFCI + GFCI ciego accesible)", "Щит #7 Поджиг Viking (АВДТ или AFCI + глухое УЗО)")) + '</td></tr>' +
         '<tr><td><strong>20A & 15A Slim White TR Self-Test GFCIs</strong></td><td>4× 20A + 1× 15A</td><td>' + esc(t("E1, S1, W1 (LINE->LOAD) + Under-sink DW-L (20A) & GD-R (15A, LINE-only, separate neutrals)", "E1, S1, W1 (LINE->LOAD) + Bajo tarja DW-L (20A) y GD-R (15A, solo LINE, neutros separados)", "E1, S1, W1 + под мойкой DW-L (20А) и GD-R (15А, раздельные нули)")) + '</td></tr>' +
