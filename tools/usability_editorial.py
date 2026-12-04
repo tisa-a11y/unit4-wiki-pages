@@ -143,8 +143,9 @@ JS_EDITORIAL_BLOCKS = r"""
     holds_week: at('#u4-home-holds-week'),
     plans_strip: at('#u4-home-plans-strip'),
     field_note: at('#sec-field-note, #sec-report, #field'),
-    snapshot_card_count: root.querySelectorAll('#u4-home-focus-week .u4-snapshot-card').length,
-    prose_list_count: root.querySelectorAll('.u4-home-editorial ul.u4-home-list > li').length
+    snapshot_card_count: root.querySelectorAll('.u4-snapshot-card').length,
+    focus_line_count: root.querySelectorAll('#u4-home-focus-week li').length,
+    focus_lines_without_link: [...root.querySelectorAll('#u4-home-focus-week li')].filter(li => !li.querySelector('a[href]')).length
   }};
 }
 """
@@ -273,13 +274,17 @@ def audit_blocks(snapshot: Dict[str, Any], page: str, lang: str,
             flag(marker, 'Technical details must start collapsed.')
     if page.startswith('#home') and snapshot.get('home_rhythm') is not None:
         hr = snapshot.get('home_rhythm') or {}
-        hmarker = dict(selector='#doc', text='Home screen Focus-This-Week & Snapshot schema')
+        hmarker = dict(selector='#doc', text='Home screen weekly focus schema')
+        # Tisa, 2026-12-04: Home carries a few plain-language weekly focus lines, each linking one level down to the
+        # room, plan or tasks. Task cards, step lists and holds grids belong on those pages, not on Home.
         if hr.get('focus_week') is None:
-            flag(hmarker, 'Home screen must start with #u4-home-focus-week ("Focus This Week — Onsite Snapshot").')
-        if int(hr.get('snapshot_card_count') or 0) < 3:
-            flag(hmarker, 'Home screen #u4-home-focus-week must render >=3 .u4-snapshot-card summary cards instead of prose blocks.')
-        if int(hr.get('prose_list_count') or 0) > 0:
-            flag(hmarker, 'Home screen must use .u4-snapshot-card summary cards (zero ul.u4-home-list bullet prose walls).')
+            flag(hmarker, 'Home screen must start with the weekly focus (#u4-home-focus-week).')
+        if int(hr.get('focus_line_count') or 0) == 0:
+            flag(hmarker, 'Home weekly focus needs its focus lines (#u4-home-focus-week li).')
+        if int(hr.get('focus_lines_without_link') or 0) > 0:
+            flag(hmarker, 'Each Home weekly focus line must link to its room, plan or tasks.')
+        if int(hr.get('snapshot_card_count') or 0) > 0 or hr.get('holds_week') is not None:
+            flag(hmarker, 'Home must not show task cards or a holds grid; keep them on room and plan pages.')
         fw = hr.get('focus_week')
         hw = hr.get('holds_week')
         ps = hr.get('plans_strip')

@@ -25,6 +25,7 @@ Python 3.9+ standard library only.
 from __future__ import annotations
 
 import argparse
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
@@ -77,7 +78,153 @@ PLAN_WEEKDAY_RE = re.compile(
     r"lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo)\b",
     re.IGNORECASE,
 )
-ISO_DATE_PROP_RE = re.compile(r"""\bdate\s*:\s*['"]\d{4}-\d{2}-\d{2}['"]""")
+# Crew/date rule scope (root R2 context-fidelity contract 928e9d79; Home PR11 code review R1, F1).
+# The rule detects crew names and shift dates that a plan AUTHORS as an assignment or a schedule. It is bound to
+# schema and surface roles, never to words near a date or to a leaf named who/date: recorded facts, holds, decisions,
+# measurement sources and issue stamps are not assignments, so "Drywall delivered Tue, Dec 1; Ervin & Joel are NOT
+# doing tile" stays. Text outside those roles is not machine-classified; the report says so (coverage notes).
+ASSIGNMENT_FIELDS = frozenset({
+    "owner", "assignee", "assignees", "assigned_to", "crew", "crew_lead", "installer", "installer_assignment",
+    "lead_owner_on_site",
+})
+SCHEDULE_FIELDS = frozenset({"scheduled_date", "scheduled_for", "shift", "shift_date", "start_date", "due_date"})
+# Authored action records in a seed. Inside a record only its instruction fields are crew-facing instructions; its
+# guard, hold, check, title and context fields carry facts and constraints (a recorded negative decision, a dated
+# delivery) and are not read as assignments. Explicit assignment/schedule fields keep their role anywhere.
+ACTION_RECORD_PATHS = (
+    re.compile(r"^cold_start_playbook\.steps\[\d+\]$"),
+    re.compile(r"^steps_8_phase\[\d+\]$"),
+)
+INSTRUCTION_TEXT_PATHS = (re.compile(r"^cold_start_playbook\.where_to_start_(?:en|es|ru)$"),)
+INSTRUCTION_FIELDS = frozenset({
+    "text", "instruction", "instructions", "actions", "where", "grab", "steps", "steps_en", "steps_es", "steps_ru",
+})
+DERIVED_SEED_KEYS = frozenset({"site_state", "status_sync"})
+PROVENANCE_KEYS = frozenset({"source", "sources", "provenance", "evidence", "history", "revision_history"})
+ISO_DATE_RE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
+# Plan files: the crew-facing instruction surface is the static 5-slot crew card's where/grab/actions slots (guard and
+# check slots carry holds and verification facts); explicit assignment/schedule properties are structured. Both are
+# matched by role (element attribute / property name), not by nearby words. Slots are read from plan HTML files with
+# a nesting-aware parser, so a nested element's close does not end the slot.
+INSTRUCTION_SLOTS = frozenset({"where", "grab", "actions"})
+_PLAN_ROLE_NAMES = "|".join(sorted(ASSIGNMENT_FIELDS | SCHEDULE_FIELDS, key=len, reverse=True))
+PLAN_ROLE_PROP_RE = re.compile(
+    r"""(?:\b(?P<k>""" + _PLAN_ROLE_NAMES + r""")["']?\s*[:=]\s*"""
+    r"""|\bdata-(?P<a>owner|assignee|crew|installer|scheduled-date|shift-date|start-date|due-date)\s*=\s*)"""
+    r"""(?P<q>["'`])(?P<v>[^"'`]*)(?P=q)"""
+)
+CREW_DATE_COVERAGE_PLAN = (
+    "crew/date rule (plan files): machine-checked = the where/grab/actions data-crew-slot elements of plan HTML files "
+    "and explicit assignment/schedule properties; guard/check slots and other plan text (labels, notes, provenance, "
+    "script-built text) are not machine-classified and need content review"
+)
+CREW_DATE_COVERAGE_SEED = (
+    "crew/date rule (seed JSON): machine-checked = assignment/schedule fields and the instruction fields of authored "
+    "action records (cold_start_playbook steps and where_to_start, steps_8_phase: actions/instruction/text/where/grab/"
+    "steps_*); guard/check/hold/title/context fields, holds, decisions, measurements, sources and the derived "
+    "site_state/status_sync are not machine-classified"
+)
+
+
+def _role_strings(node: Any, path: str, role: str) -> List[Tuple[str, str, str]]:
+    """(role, path, text) for checked strings under a node. Provenance subtrees are skipped; an assignment/schedule
+    field takes its own role; an instruction field inside a record becomes 'action'; anything else inherits the
+    current role, and strings with no role are not checked."""
+    if isinstance(node, str):
+        return [(role, path, node)] if role else []
+    if isinstance(node, Mapping):
+        out: List[Tuple[str, str, str]] = []
+        for k, v in node.items():
+            k = str(k)
+            if k in PROVENANCE_KEYS:
+                continue
+            sub_role = ("schedule" if k in SCHEDULE_FIELDS else "assignment" if k in ASSIGNMENT_FIELDS
+                        else "action" if k in INSTRUCTION_FIELDS and not role else role)
+            out.extend(_role_strings(v, f"{path}.{k}", sub_role))
+        return out
+    if isinstance(node, list):
+        return [x for i, v in enumerate(node) for x in _role_strings(v, f"{path}[{i}]", role)]
+    return []
+
+
+def _seed_crew_date_targets(node: Any, path: str = "") -> List[Tuple[str, str, str]]:
+    """(role, path, text) for assignment/schedule fields and the instruction fields of authored action records."""
+    out: List[Tuple[str, str, str]] = []
+    if isinstance(node, Mapping):
+        for k, v in node.items():
+            k = str(k)
+            if (not path and k in DERIVED_SEED_KEYS) or k in PROVENANCE_KEYS:
+                continue
+            sub = f"{path}.{k}" if path else k
+            if k in SCHEDULE_FIELDS or k in ASSIGNMENT_FIELDS:
+                out.extend(_role_strings(v, sub, "schedule" if k in SCHEDULE_FIELDS else "assignment"))
+            elif any(r.match(sub) for r in INSTRUCTION_TEXT_PATHS):
+                out.extend(_role_strings(v, sub, "action"))
+            else:
+                out.extend(_seed_crew_date_targets(v, sub))
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            sub = f"{path}[{i}]"
+            if any(r.match(sub) for r in ACTION_RECORD_PATHS):
+                out.extend(_role_strings(v, sub, ""))
+            else:
+                out.extend(_seed_crew_date_targets(v, sub))
+    return out
+
+
+_VOID_TAGS = frozenset({"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source",
+                        "track", "wbr"})
+
+
+class _CrewSlotExtractor(HTMLParser):
+    """Collects the full text of each data-crew-slot element, closing it at its matching end tag."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.stack: List[Tuple[str, Optional[str]]] = []
+        self.slots: List[Tuple[str, List[str]]] = []
+        self._open: List[int] = []
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+        if tag in _VOID_TAGS:
+            return
+        self.handle_data(" ")
+        slot = dict(attrs).get("data-crew-slot")
+        self.stack.append((tag, slot))
+        if slot is not None:
+            self.slots.append((slot.strip().lower(), []))
+            self._open.append(len(self.slots) - 1)
+
+    def handle_endtag(self, tag: str) -> None:
+        if not any(t == tag for t, _ in self.stack):
+            return
+        self.handle_data(" ")
+        while self.stack:
+            t, slot = self.stack.pop()
+            if slot is not None:
+                self._open.pop()
+            if t == tag:
+                break
+
+    def handle_data(self, data: str) -> None:
+        for i in self._open:
+            self.slots[i][1].append(data)
+
+
+def _plan_crew_date_targets(raw_text: str, *, is_html: bool) -> List[Tuple[str, str]]:
+    """(role, text) for instruction crew-slot elements (plan HTML files) and explicit assignment/schedule properties."""
+    out: List[Tuple[str, str]] = []
+    if is_html:
+        parser = _CrewSlotExtractor()
+        parser.feed(raw_text)
+        parser.close()
+        out.extend(("action", " ".join("".join(parts).split())) for slot, parts in parser.slots if slot in INSTRUCTION_SLOTS)
+    for m in PLAN_ROLE_PROP_RE.finditer(raw_text):
+        name = (m.group("k") or m.group("a") or "").replace("-", "_")
+        out.append(("schedule" if name in SCHEDULE_FIELDS else "assignment", m.group("v")))
+    return out
+
+
 JB_TAG_RE = re.compile(r"\bJB-[A-Z0-9-]+\b")
 ATTIC_JB_RE = re.compile(r"\bJB-(?:KIT|BATH|SMOKE|LAUNDRY|COMMON)[A-Z0-9-]*\b")
 ATTIC_GUARD_RE = re.compile(
@@ -171,29 +318,22 @@ def _scan_text_hygiene(
             f"{label}: contains garbled regex-scrub prose {m_garb.group(0)!r} (write clean human English/Spanish instead of mechanical word replacement)"
         )
     scan_target = visible_text if visible_text else raw_text
-    if forbid_crew_and_dates:
-        crew_pat = PLAN_HARDCODED_CREW_RE if is_plan_dir_file else HARDCODED_CREW_RE
-        crew_haystack = raw_text if is_plan_dir_file else scan_target
-        m_crew = crew_pat.search(crew_haystack)
-        if m_crew:
-            errors.append(
-                f"{label}: hardcodes crew name {m_crew.group(0)!r} inside plan (state physical steps & prerequisites only)"
-            )
-        m_date = VOLATILE_SHIFT_DATE_RE.search(raw_text if is_plan_dir_file else scan_target)
-        if m_date:
-            errors.append(
-                f"{label}: hardcodes shift date {m_date.group(0)!r} inside plan (keep volatile schedule dates out of plans)"
-            )
-        if is_plan_dir_file:
-            m_day = PLAN_WEEKDAY_RE.search(raw_text)
+    if forbid_crew_and_dates and is_plan_dir_file:
+        for role, txt in _plan_crew_date_targets(raw_text, is_html=label.lower().endswith((".html", ".htm"))):
+            m_crew = PLAN_HARDCODED_CREW_RE.search(txt)
+            if m_crew:
+                errors.append(
+                    f"{label}: {role} text hardcodes crew name {m_crew.group(0)!r} inside plan (state physical steps & prerequisites only)"
+                )
+            m_date = VOLATILE_SHIFT_DATE_RE.search(txt) or (ISO_DATE_RE.search(txt) if role == "schedule" else None)
+            if m_date:
+                errors.append(
+                    f"{label}: {role} text hardcodes shift date {m_date.group(0)!r} inside plan (keep volatile schedule dates out of plans)"
+                )
+            m_day = PLAN_WEEKDAY_RE.search(txt)
             if m_day:
                 errors.append(
-                    f"{label}: hardcodes volatile weekday {m_day.group(0)!r} inside plan (use 'on site' / 'en obra')"
-                )
-            m_iso = ISO_DATE_PROP_RE.search(raw_text)
-            if m_iso:
-                errors.append(
-                    f"{label}: hardcodes ISO date property {m_iso.group(0)!r} inside plan JS"
+                    f"{label}: {role} text hardcodes volatile weekday {m_day.group(0)!r} inside plan (use 'on site' / 'en obra')"
                 )
     if forbid_bulk_master_plans:
         m_master = BULK_MASTER_PLAN_RE.search(scan_target)
@@ -214,6 +354,8 @@ def _validate_plan_dir(
     warnings: List[str],
 ) -> Dict[str, Any]:
     info: Dict[str, Any] = {"path": str(plan_dir), "files_scanned": 0}
+    if forbid_crew_and_dates:
+        info["crew_date_scope"] = CREW_DATE_COVERAGE_PLAN
     if not plan_dir.is_dir():
         errors.append(f"plan_dir does not exist or is not a directory: {plan_dir}")
         return info
@@ -324,12 +466,13 @@ def _validate_seed_json(
         return info
 
     raw = seed_path.read_text(encoding="utf-8")
+    # Every other hygiene check still reads the whole seed; the crew/date rule is scoped below.
     _scan_text_hygiene(
         raw,
         "",
         str(seed_path),
         errors,
-        forbid_crew_and_dates=forbid_crew_and_dates,
+        forbid_crew_and_dates=False,
         forbid_bulk_master_plans=forbid_bulk_master_plans,
     )
 
@@ -342,6 +485,20 @@ def _validate_seed_json(
     if not isinstance(data, Mapping):
         errors.append(f"{seed_path}: root JSON value must be an object")
         return info
+
+    if forbid_crew_and_dates:
+        info["crew_date_scope"] = CREW_DATE_COVERAGE_SEED
+        for role, fpath, txt in _seed_crew_date_targets(data):
+            m_crew = HARDCODED_CREW_RE.search(txt)
+            if m_crew:
+                errors.append(
+                    f"{seed_path}: {fpath} ({role}) assigns crew name {m_crew.group(0)!r} in an authored plan field (state physical steps & prerequisites only)"
+                )
+            m_date = VOLATILE_SHIFT_DATE_RE.search(txt) or (ISO_DATE_RE.search(txt) if role == "schedule" else None)
+            if m_date:
+                errors.append(
+                    f"{seed_path}: {fpath} ({role}) schedules shift date {m_date.group(0)!r} in an authored plan field (keep volatile schedule dates out of plans)"
+                )
 
     rev = data.get("base_rev") or data.get("revision") or data.get("schema_version")
     if not rev:
@@ -546,6 +703,7 @@ def validate_plan_bundle(
         "seed": seed_report,
         "errors": errors,
         "warnings": warnings,
+        "coverage": [r["crew_date_scope"] for r in (plan_report, seed_report) if r and r.get("crew_date_scope")],
     }
 
 
@@ -583,10 +741,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print(f"PASS: interactive plan check succeeded ({len(report['warnings'])} warnings).")
             for w in report["warnings"]:
                 print(f"  WARN: {w}")
+            for note in report["coverage"]:
+                print(f"  COVERAGE: {note}")
         else:
             print(f"FAIL: {len(report['errors'])} error(s):", file=sys.stderr)
             for err in report["errors"]:
                 print(f"  - {err}", file=sys.stderr)
+            for note in report["coverage"]:
+                print(f"  COVERAGE: {note}", file=sys.stderr)
     return 0 if report["status"] == "PASS" else 1
 
 

@@ -1201,6 +1201,9 @@ nav.rail a.sub.subpage-pinned{margin:2px 0 4px 10px}
 .u4-home-sec{padding:14px 0 16px;border-top:1px solid var(--line)}
 .u4-home-sec:first-child{border-top:0;padding-top:4px}
 .u4-home-kicker{font:700 11px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin:0 0 4px}
+.u4-home-focus ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.u4-home-focus li{margin:0;padding:0 0 0 12px;border-left:3px solid var(--accent);font-size:15px;line-height:1.45}
+.u4-home-focus li a{white-space:nowrap}
 .u4-home-sec h2{margin:0 0 10px!important;padding:0!important;border:0!important;font-family:var(--display);font-size:19.5px;font-weight:700;color:var(--fg)}
 .u4-snapshot-grid{display:grid;grid-template-columns:1fr;gap:10px}
 @media (min-width:660px){.u4-snapshot-grid{grid-template-columns:1fr 1fr}}
@@ -3339,7 +3342,14 @@ function linksBlock(){
   const es = LANG==="es", ru = LANG==="ru";
   return `<h2>${t("whereThingsLive")}</h2><div class="links">${LINKS.map(([tEn,tEs,tRu,dEn,dEs,dRu,u])=>`<a href="${u}" target="_blank" rel="noopener"><b>${ru?tRu:(es?tEs:tEn)}</b><span>${ru?dRu:(es?dEs:dEn)}</span></a>`).join("")}</div>`;
 }
-function goalsBlock(){ return U4_HTML[LANG==="ru" ? "pages/home/this-week.ru.html" : (LANG==="es" ? "pages/home/this-week.es.html" : "pages/home/this-week.en.html")]; }
+// Home's weekly focus: a few plain-language lines from the maintained home page source (content/pages/home/<lang>.md),
+// each linking one level down to the room, plan or tasks. Detail and holds stay on those pages. The bundled source is used,
+// not the live STATUS-NOW feed, so Home never shows the whole status file.
+function goalsBlock(){
+  const p = PAGES.find(x=>x.key==="home") || {};
+  const md = LANG==="ru" ? (p.mdRu || p.md) : (LANG==="es" ? (p.mdEs || p.md) : p.md);
+  return '<div class="u4-home-editorial"><section id="u4-home-focus-week" class="u4-home-sec u4-home-focus">' + render(md || "") + '</section></div>';
+}
 function aboutBlock(){ return U4_HTML[LANG==="ru" ? "pages/home/about.ru.html" : (LANG==="es" ? "pages/home/about.es.html" : "pages/home/about.en.html")]; }
 function homeHeader(){
   const titleTxt = LANG==="ru" ? "Вики Квартиры 4" : (LANG==="es" ? "Wiki Unidad 4" : "Unit 4 Wiki");
