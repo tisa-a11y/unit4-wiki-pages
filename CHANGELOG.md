@@ -37,8 +37,9 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
       - The guide no longer clamps looked-up sizes to 1–24": a 24"×48" product is calculated as 24"×48". The pattern grid is not drawn below 1".
       - The user's trim and waste choices are unchanged.
     - **F3:** when the backend is unavailable, its reason, "link not opened", conflicts and guidance stay with the offline suggestions in the renderers. The guide keeps SKU, source URL, thickness, matching trim parts (with metal conflicts), source trim suggestions and invalid fields, and shows brand, SKU, parts and unknown fields. Its choice buttons add SKU and size, so same-name products are distinguishable.
+    - **R2 follow-up:** the guide keeps the chosen product as committed state (`tileSelected`), separate from lookup attempts. A later failed, ambiguous or unapplied lookup no longer changes the chosen product or its bullnose count (known or unresolved); only "Use this tile", a preset or a typed size changes it. Both renderers match a bullnose part on its type and name together, so a part typed "edge" but named "…bullnose…" counts.
     - **Checked:** headless browser, lookup endpoint mocked, no real lookup.
-      - 28 of 28 focused checks pass, covering unspecified kind, missing schema, size cleared and unknown-size label, sketch label, unresolved/assumed/12" bullnose, 24"×48" unclamped, SKU-distinguished candidates, and the reason and link fact kept with offline suggestions.
+      - 33 of 33 focused checks pass, covering the R2 lifecycle and type/name matcher cases, unspecified kind, missing schema, size cleared and unknown-size label, sketch label, unresolved/assumed/12" bullnose, 24"×48" unclamped, SKU-distinguished candidates, and the reason and link fact kept with offline suggestions.
       - The earlier R1 checks still pass.
       - The K-S4 printed guide is byte-identical to the previous head except for its source stamp: EN+ES complete, 19/19.
 - **Why:** root decision (P5 amendment, product lookup fact integrity) and oversight plan R1 `ec3e3c9b`.

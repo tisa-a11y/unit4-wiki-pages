@@ -918,7 +918,7 @@
     const edgeGrossLF = Math.ceil(edgeNetLF * (1 + wastePct / 100.0));
     const prod = cfg.selected_tile_product || null;
     const matchTrimArr = prod && Array.isArray(prod.matching_trim_parts) ? prod.matching_trim_parts : [];
-    const bullMatch = matchTrimArr.find((p) => /bullnose/i.test(String(p.type || p.name || '')) && Number(p.length_in) > 0);
+    const bullMatch = matchTrimArr.find((p) => /bullnose/i.test(`${p.type || ''} ${p.name || ''}`) && Number(p.length_in) > 0);
     /* A selected product's bullnose count uses only its own listed matching part or bullnose length. If that length is not
        established, or bullnose is listed as not available, the count is unresolved. With no selected product the 8" piece is a stated assumption. */
     const bullLenIn = prod

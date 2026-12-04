@@ -136,6 +136,8 @@
   function ks4UseLookupProduct(p, how) {
     if (!p) return;
     state.tileProductKey = "lookup";
+    /* The chosen product is committed state, kept apart from later lookup attempts: only a deliberate use, a preset or a typed size changes it. */
+    state.tileSelected = p;
     state.tileCustomName = p.name || "";
     state.tileW = p.width_in;
     state.tileH = p.height_in;
@@ -334,6 +336,7 @@
     tileLookupNoteEs: "",
     tileLookupNoteRu: "",
     tileLookup: null,
+    tileSelected: null,
     tileSnapPreview: "",
     prevPlanBeforeManual: null,
     calcOpenByStep: {},
@@ -2958,7 +2961,7 @@
       if (state.tileTrim === "bullnose") {
         /* A looked-up product uses only its own listed bullnose part or length; otherwise the count is unresolved.
            A size preset or typed size has no product data, so its piece length is a stated assumption (tile long side). */
-        const selP = state.tileProductKey === "lookup" && state.tileLookup ? state.tileLookup.selected : null;
+        const selP = state.tileProductKey === "lookup" ? state.tileSelected : null;
         const bnPart = selP && (selP.matching_trim_parts || []).find((x) => /bullnose/i.test(`${x.type || ""} ${x.name || ""}`) && x.length_in);
         const bnLen = selP ? (selP.bullnose_available === false ? null : ((bnPart && bnPart.length_in) || selP.bullnose_length_in || null)) : Math.max(4, longSide);
         const bnPcs = bnLen ? Math.ceil((trimTotalIn / bnLen) * 1.15) : null;
@@ -3419,6 +3422,7 @@
           const p = TILE_PRESETS[k];
           if (!p) return;
           state.tileProductKey = k;
+          state.tileSelected = null;
           state.tileW = p.w;
           state.tileH = p.h;
           state.tileBoxSqft = p.box;
@@ -3464,6 +3468,8 @@
           r = Object.assign({ outcome: "unavailable", proposal: null, candidates: [], method: null, source: null, reason: null, conflicts: [], guidance: null, urlNotRetrieved: false }, r || {});
           if (off.length) Object.assign(r, { outcome: "offline_suggestions", candidates: off, backendMethod: r.method || null, method: "offline_catalog" });
         }
+        /* A new lookup is only an attempt or proposal: it never replaces the committed selection or its dependent figures. */
+        if (state.tileProductKey === "lookup" && state.tileSelected) r.selected = state.tileSelected;
         state.tileLookup = r;
         state.tileLookupNoteEn = ks4LookupNote(r, "en");
         state.tileLookupNoteEs = ks4LookupNote(r, "es");
@@ -3514,8 +3520,8 @@
       const hIn = document.getElementById("tileHIn");
       const bIn = document.getElementById("tileBoxIn");
       const pIn = document.getElementById("tilePriceIn");
-      if (wIn) wIn.onchange = (e) => { state.tileW = e.target.value ? Number(e.target.value) : null; state.tileProductKey = "custom"; state.tileCustomName = ""; renderDrawer(); };
-      if (hIn) hIn.onchange = (e) => { state.tileH = e.target.value ? Number(e.target.value) : null; state.tileProductKey = "custom"; state.tileCustomName = ""; renderDrawer(); };
+      if (wIn) wIn.onchange = (e) => { state.tileW = e.target.value ? Number(e.target.value) : null; state.tileProductKey = "custom"; state.tileSelected = null; state.tileCustomName = ""; renderDrawer(); };
+      if (hIn) hIn.onchange = (e) => { state.tileH = e.target.value ? Number(e.target.value) : null; state.tileProductKey = "custom"; state.tileSelected = null; state.tileCustomName = ""; renderDrawer(); };
       if (bIn) bIn.onchange = (e) => { state.tileBoxSqft = e.target.value ? Number(e.target.value) : null; renderDrawer(); };
       if (pIn) pIn.onchange = (e) => { state.tilePriceSqft = e.target.value ? Number(e.target.value) : null; renderDrawer(); };
 
