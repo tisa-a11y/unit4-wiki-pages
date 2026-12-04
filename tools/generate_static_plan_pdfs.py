@@ -10,7 +10,7 @@ for the 6 interactive plans that lacked up-to-date dedicated static PDFs in `doc
   5. hvac-layout        -> documents/hvac/2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_{EN,ES}.pdf
   6. murphy-door        -> documents/laundry/2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_{EN,ES}.pdf
 
-Captures each tab's live 1:1 programmatic <svg> directly from the plan renderer in headless Chromium
+Captures each tab's live true-proportion programmatic <svg> directly from the plan renderer in headless Chromium
 (unwrapped inside .svg-box for 100% full-card vector scaling), pairs it with clean static step/table
 specifications + scannable QR stamp, and prints via Google Chrome headless.
 """
@@ -19,6 +19,7 @@ from __future__ import annotations
 import asyncio
 import html
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -55,8 +56,8 @@ PLAN_SPECS: List[Dict[str, Any]] = [
         "base_name": "2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4",
         "sheet_prefix": "KS4",
         "rev_label": "Rev R4 · 2026-11-30",
-        "title_en": "Unit 4 Kitchen — West Range & Vent Hood Wall Plan (1:1 Scale)",
-        "title_es": "Unidad 4 Cocina — Plano Muro Oeste de Estufa y Campana (Escala 1:1)",
+        "title_en": "Unit 4 Kitchen — West Range & Vent Hood Wall Plan (true proportion)",
+        "title_es": "Unidad 4 Cocina — Plano Muro Oeste de Estufa y Campana (proporción real)",
         "kicker_en": "1231 11th Ave Unit 4 · Kitchen West Wall Reference Plan (Viking 30\" Range + Zephyr ZSA-E30AS Hood)",
         "kicker_es": "1231 11th Ave Unidad 4 · Plano Imprimible Muro Oeste Cocina (Estufa Viking 30\" + Campana Zephyr)",
     },
@@ -70,7 +71,7 @@ PLAN_SPECS: List[Dict[str, Any]] = [
         "rev_label": "Rev R4 · 2026-11-30",
         "title_en": "Unit 4 Kitchen — Floor Plan, Wall Elevations & Cabinet Schedule",
         "title_es": "Unidad 4 Cocina — Planta, Alzados por Muro y Lista de Gabinetes",
-        "kicker_en": "1231 11th Ave Unit 4 · Kitchen Layout & Cabinetry Reference Plan (147\" × 126-1/4\" · 1:1 Scale)",
+        "kicker_en": "1231 11th Ave Unit 4 · Kitchen Layout & Cabinetry Reference Plan (147\" × 126-1/4\" · true proportion)",
         "kicker_es": "1231 11th Ave Unidad 4 · Plano Imprimible de Planta y Gabinetes de Cocina (147\" × 126-1/4\")",
     },
     {
@@ -179,6 +180,36 @@ EXTRACT_TAB_JS = r"""
           tx.textContent = t.split('· ARRASTRA')[0].trim();
         }
       });
+      // P4 S1: the sheet is fitted, so labels must not claim a print scale.
+      const fixScale = (t0, up) => t0
+          .replace(/ESCALA\s*1:1/gi, up ? 'PROPORCIÓN REAL' : 'proporción real')
+          .replace(/(TRUE\s+)?1:1\s*SCALE/gi, up ? 'TRUE PROPORTION' : 'true proportion')
+          .replace(/TRUE\s+1:1/gi, up ? 'TRUE PROPORTION' : 'true proportion')
+          .replace(/\(\s*1:1\s*\)/g, up ? '(TRUE PROPORTION)' : '(true proportion)')
+          .replace(/1:1/g, up ? 'PROPORTIONAL' : 'proportional');
+      [clone, ...clone.querySelectorAll('*')].forEach(el => {
+        ['aria-label', 'title'].forEach(a => {
+          const v = el.getAttribute && el.getAttribute(a);
+          if (v && v.indexOf('1:1') >= 0) el.setAttribute(a, fixScale(v, v === v.toUpperCase()));
+        });
+      });
+      clone.querySelectorAll('title, desc').forEach(tx => {
+        const v = tx.textContent || '';
+        if (v.indexOf('1:1') >= 0) tx.textContent = fixScale(v, v === v.toUpperCase());
+      });
+      clone.querySelectorAll('text, tspan').forEach(tx => {
+        if (tx.children && tx.children.length) return;
+        const t0 = tx.textContent || '';
+        if (t0.indexOf('1:1') < 0) return;
+        const up = t0 === t0.toUpperCase();
+        let t1 = t0
+          .replace(/ESCALA\s*1:1/gi, up ? 'PROPORCIÓN REAL' : 'proporción real')
+          .replace(/(TRUE\s+)?1:1\s*SCALE/gi, up ? 'TRUE PROPORTION' : 'true proportion')
+          .replace(/TRUE\s+1:1/gi, up ? 'TRUE PROPORTION' : 'true proportion')
+          .replace(/\(\s*1:1\s*\)/g, up ? '(TRUE PROPORTION)' : '(true proportion)')
+          .replace(/1:1/g, up ? 'PROPORTIONAL' : 'proportional');
+        tx.textContent = t1;
+      });
       clone.removeAttribute('style');
       clone.removeAttribute('width');
       clone.removeAttribute('height');
@@ -198,7 +229,7 @@ EXTRACT_TAB_JS = r"""
 
   // Structured sections: KPIs (skip interactive 0/9 form counters when printable field table exists)
   const hasFieldGrid = root.querySelectorAll('.u4h-input-grid .u4h-field').length >= 6;
-  const kpis = hasFieldGrid ? [] : [...root.querySelectorAll('.u4h-kpi, .ks4-readout-item, .stat-pill')].filter(isVisible).slice(0, 4).map(k => ({
+  const kpis = hasFieldGrid ? [] : [...root.querySelectorAll('.u4h-kpi, .ks4-readout-item, .stat-pill')].filter(isVisible).map(k => ({
     lbl: spacedText(k.querySelector('.u4h-kpi-lbl, .stat-lbl')),
     val: spacedText(k.querySelector('.u4h-kpi-val, .stat-val')),
     sub: spacedText(k.querySelector('.u4h-kpi-sub, .stat-sub'))
@@ -236,14 +267,13 @@ EXTRACT_TAB_JS = r"""
 
   const actions = [...root.querySelectorAll('.u4h-check-row, label.u4b-check, .step-check-item, .check-row')]
     .filter(isVisible)
-    .slice(0, 10)
     .map(a => spacedText(a))
     .filter(Boolean);
 
-  // Extract up to 2 clean data tables (up to 23 rows so all 20 subpanel spaces fit)
-  const tables = [...root.querySelectorAll('table')].filter(isVisible).slice(0, 2).map(tbl => {
+  // Extract every visible data table and every row (P4 S1: paginate, never cap)
+  const tables = [...root.querySelectorAll('table')].filter(isVisible).map(tbl => {
     const rows = [];
-    for (const tr of [...tbl.querySelectorAll('tr')].slice(0, 23)) {
+    for (const tr of [...tbl.querySelectorAll('tr')]) {
       const cells = [...tr.querySelectorAll('th, td')].map(td => {
         const clone = td.cloneNode(true);
         clone.querySelectorAll('input').forEach(inp => {
@@ -284,7 +314,7 @@ EXTRACT_TAB_JS = r"""
             { tag: 'th', text: isEsDoc ? 'Instrucción y Criterio de Aprobación' : 'Tape Path & Hold Requirement' }
           ];
       const cardRows = [hdr];
-      for (const ic of itemCards.slice(0, 20)) {
+      for (const ic of itemCards) {
         const nm = spacedText(ic.querySelector('.u4h-item-name'));
         const mt = spacedText(ic.querySelector('.u4h-item-meta'));
         const nt = spacedText(ic.querySelector('.u4h-item-note'));
@@ -334,17 +364,26 @@ EXTRACT_TAB_JS = r"""
     .filter(isVisible)
     .map(el => spacedText(el))
     .filter(t => {
-      if (t.length <= 6 || t.length >= 520 || seenB.has(t)) return false;
+      if (!t.trim() || seenB.has(t)) return false;
       seenB.add(t);
       return true;
-    })
-    .slice(0, 8);
+    });
+  // Keep a note unless it only repeats text printed elsewhere on the sheet.
+  const norm = x => String(x || '').toLowerCase().replace(/[\s·•☐]+/g, ' ').trim();
+  const printed = [holdText, ...slots.map(x => x.text), ...actions, ...kpis.map(k => [k.lbl, k.val, k.sub].join(' ')),
+    ...tables.flat().flat().map(c => c.text)].map(norm).filter(x => x.length > 6);
+  // Omit a note only when its whole text is already printed on this sheet; any note
+  // with content of its own is kept complete, however short.
+  const notes = bullets.filter(b => {
+    const nb = norm(b);
+    return nb.length > 0 && !printed.some(p => p.indexOf(nb) >= 0);
+  });
 
   const qrSvg = (window.U4PlanNav && typeof window.U4PlanNav.generateQrSvg === 'function')
     ? window.U4PlanNav.generateQrSvg('https://tisa-a11y.github.io/unit4-wiki-pages/#plan:' + window.U4PlanNav.getPlanId(), 40)
     : '';
 
-  return { holdText, bestSvg, stepTitle, stepSub, kpis, slots, actions, tables, bullets, qrSvg };
+  return { holdText, bestSvg, stepTitle, stepSub, kpis, slots, actions, tables, bullets: notes, qrSvg };
 }
 """
 
@@ -438,9 +477,6 @@ html, body {
 table { width: 100%; border-collapse: collapse; font-size: 6.7pt; margin-bottom: 4px; }
 th, td { border: 1px solid #cbd5e1; padding: 2.3px 4px; text-align: left; vertical-align: top; line-height: 1.2; }
 th { background: #e3eef2; font-weight: 800; color: #0f172a; font-size: 6.6pt; }
-table.compact-tbl { font-size: 5.55pt; margin-bottom: 2px; }
-table.compact-tbl th, table.compact-tbl td { padding: 1.25px 3.2px; line-height: 1.13; }
-table.compact-tbl th { font-size: 5.65pt; }
 .ftr {
   display: flex; justify-content: space-between; align-items: center;
   font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -449,18 +485,124 @@ table.compact-tbl th { font-size: 5.65pt; }
 """
 
 
+# P4 S1 (I3/T3): complete selected content is paginated, never truncated. Runs in the
+# print browser after layout: overflowing spec-card content (whole blocks, list items or
+# table rows, repeating the table head) moves to continuation sheets that repeat the
+# header and hold bar; sheets are then renumbered. window.__u4PaginationReport lets the
+# caller refuse a PDF if a single unsplittable block still overflows or an item is lost.
+PAGINATE_JS = r"""
+(function () {
+  var uid = 0;
+  function over(card) { return card.scrollHeight > card.clientHeight + 1; }
+  function content(card) { return Array.prototype.filter.call(card.children, function (c) { return c.tagName !== 'H2'; }); }
+  function countItems() { return document.querySelectorAll('.pg-row, .pg-item, .pg-block').length; }
+  Array.prototype.forEach.call(document.querySelectorAll('.card.spec > *'), function (el) { el.dataset.uid = 'u' + (uid++); });
+  var before = countItems(), overflow = [], conts = 0;
+  var contWord = document.body.getAttribute('data-cont-word') || 'continued';
+  function makeCont(sheet) {
+    var cont = document.createElement('section');
+    cont.className = 'sheet-page is-cont';
+    var hdr = sheet.querySelector('.hdr').cloneNode(true);
+    var h1 = hdr.querySelector('h1');
+    if (h1 && h1.textContent.indexOf('(' + contWord + ')') < 0) h1.textContent += ' (' + contWord + ')';
+    cont.appendChild(hdr);
+    var hold = sheet.querySelector('.hold-bar');
+    if (hold) cont.appendChild(hold.cloneNode(true));
+    var grid = document.createElement('div'); grid.className = 'main-grid full-table';
+    var spec = sheet.querySelector('.card.spec');
+    var card = document.createElement('div'); card.className = 'card spec';
+    card.setAttribute('data-cont-title', spec.getAttribute('data-cont-title') || '');
+    var h2 = document.createElement('h2'); h2.textContent = (spec.getAttribute('data-cont-title') || '') + ' (' + contWord + ')';
+    card.appendChild(h2); grid.appendChild(card); cont.appendChild(grid);
+    cont.appendChild(sheet.querySelector('.ftr').cloneNode(true));
+    sheet.parentNode.insertBefore(cont, sheet.nextSibling);
+    conts++;
+    return card;
+  }
+  function firstContent(card) { return content(card)[0] || null; }
+  function moveOne(spec, card) {
+    var units = content(spec);
+    var u = units[units.length - 1];
+    if (!u) return false;
+    var head = firstContent(card);
+    if (u.tagName === 'TABLE' && u.querySelectorAll('tr.pg-row').length > 1) {
+      var rows = u.querySelectorAll('tr.pg-row'), r = rows[rows.length - 1];
+      var t = (head && head.dataset.uid === u.dataset.uid) ? head : null;
+      if (!t) {
+        t = document.createElement('table'); t.className = u.className; t.dataset.uid = u.dataset.uid;
+        var hr = u.querySelector('tr.pg-head'); if (hr) t.appendChild(hr.cloneNode(true));
+        card.insertBefore(t, head);
+      }
+      var hr2 = t.querySelector('tr.pg-head');
+      t.insertBefore(r, hr2 ? hr2.nextSibling : t.firstChild);
+      return true;
+    }
+    if (u.classList.contains('pg-list') && u.querySelectorAll('li.pg-item').length > 1) {
+      var items = u.querySelectorAll('li.pg-item'), li = items[items.length - 1];
+      var w = (head && head.dataset.uid === u.dataset.uid) ? head : null;
+      if (!w) {
+        w = u.cloneNode(true); w.dataset.uid = u.dataset.uid;
+        Array.prototype.forEach.call(w.querySelectorAll('li'), function (x) { x.remove(); });
+        var st = w.querySelector('strong'); if (st) st.textContent = st.textContent.replace(/:$/, '') + ' (' + contWord + '):';
+        card.insertBefore(w, head);
+      }
+      var ul = w.querySelector('ul'); ul.insertBefore(li, ul.firstChild);
+      return true;
+    }
+    if (units.length > 1) { card.insertBefore(u, head); return true; }
+    return false;
+  }
+  var sheets = Array.prototype.slice.call(document.querySelectorAll('.sheet-page'));
+  for (var i = 0; i < sheets.length; i++) {
+    var sheet = sheets[i];
+    var spec = sheet.querySelector('.card.spec');
+    while (spec && over(spec)) {
+      var card = makeCont(sheet), moved = false;
+      while (over(spec) && moveOne(spec, card)) moved = true;
+      if (over(spec)) overflow.push((sheet.querySelector('h1') || {}).textContent || ('sheet ' + i));
+      if (!moved) break;
+      sheet = card.closest('.sheet-page'); spec = card;
+    }
+  }
+  var all = document.querySelectorAll('.sheet-page'), n = all.length;
+  Array.prototype.forEach.call(all, function (sh, k) {
+    var b = sh.querySelector('.sheet-badge'); if (b) b.textContent = (b.getAttribute('data-code') || '') + ' (' + (k + 1) + '/' + n + ')';
+    var f = sh.querySelector('.ftr-right'); if (f) f.textContent = f.getAttribute('data-sheet-word') + ' ' + (k + 1) + ' / ' + n + ' · ' + f.getAttribute('data-live-url');
+  });
+  window.__u4PaginationReport = { sheets: n, continuations: conts, itemsBefore: before, itemsAfter: countItems(), overflow: overflow };
+  window.__u4Paginated = true;
+})();
+"""
+
+
+def expected_item_count(pages: List[Dict[str, Any]]) -> int:
+    """Items build_static_html prints for these pages (rows, actions, slots, KPI row, bullets)."""
+    n = 0
+    for p in pages:
+        n += 1 if p.get("kpis") else 0
+        n += len(p.get("slots", []))
+        n += len(p.get("actions", []))
+        for t in p.get("tables", []):
+            n += sum(1 for ri, r in enumerate(t) if not (ri == 0 and all(c["tag"] == "th" for c in r)))
+        n += len(p.get("bullets", []))
+    return n
+
+
+def no_scale_claim(txt: Any) -> str:
+    """The printed sheet is fitted to the page, so printed text never claims a print scale."""
+    t = str(txt or "")
+    if "1:1" not in t:
+        return t
+    up = t == t.upper()
+    t = re.sub(r"(?i)escala\s*1:1", "PROPORCIÓN REAL" if up else "proporción real", t)
+    t = re.sub(r"(?i)(true\s+)?1:1\s*scale", "TRUE PROPORTION" if up else "true proportion", t)
+    t = re.sub(r"(?i)true\s+1:1", "TRUE PROPORTION" if up else "true proportion", t)
+    t = re.sub(r"\(\s*1:1\s*\)", "(TRUE PROPORTION)" if up else "(true proportion)", t)
+    return t.replace("1:1", "PROPORTIONAL" if up else "proportional")
+
+
 def esc(s: Any) -> str:
-    return html.escape(str(s or ""), quote=True)
-
-
-def word_cap(s: Any, max_len: int) -> str:
-    txt = str(s or "").strip()
-    if len(txt) <= max_len:
-        return txt
-    cut = txt[:max_len]
-    if " " in cut:
-        cut = cut.rsplit(" ", 1)[0]
-    return cut.rstrip(" ·,-;:") + "…"
+    return html.escape(no_scale_claim(s), quote=True)
 
 
 def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any]]) -> str:
@@ -485,59 +627,58 @@ def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any
 
         hold_html = ""
         if p.get("holdText"):
-            hold_html = f'<div class="hold-bar">{esc(word_cap(p["holdText"], 380))}</div>'
+            hold_html = f'<div class="hold-bar">{esc(p["holdText"])}</div>'
 
-        # Right-hand specification column (when a tall >=15-row breaker table shares a split SVG page, keep top summary concise so #1-#20 never clip)
+        # Right-hand specification column. Everything selected is printed; the in-page
+        # paginator (PAGINATE_JS) moves overflow to continuation sheets instead of clipping.
         has_svg = bool(p.get("bestSvg"))
-        has_tall_table = has_svg and any(len(t) >= 15 for t in p.get("tables", []))
         rhs_parts: List[str] = []
-        if p.get("kpis") and not has_tall_table:
+        if p.get("kpis"):
             k_cells = "".join(
                 f'<div class="kpi-cell"><div class="kpi-lbl">{esc(k["lbl"])}</div>'
                 f'<div class="kpi-val">{esc(k["val"])}</div>'
                 f'<div class="kpi-sub">{esc(k["sub"])}</div></div>'
-                for k in p["kpis"][:3]
+                for k in p["kpis"]
             )
-            rhs_parts.append(f'<div class="kpi-row">{k_cells}</div>')
+            rhs_parts.append(f'<div class="kpi-row pg-block">{k_cells}</div>')
 
-        slots_to_show = [s for s in p.get("slots", []) if s["kind"] in ("guard",)] if has_tall_table else p.get("slots", [])
-        for sl in slots_to_show:
+        for sl in p.get("slots", []):
             cls = "slot-box is-guard" if sl["kind"] == "guard" else ("slot-box is-where" if sl["kind"] == "where" else "slot-box")
-            rhs_parts.append(f'<div class="{cls}">{esc(word_cap(sl["text"], 480))}</div>')
+            rhs_parts.append(f'<div class="{cls} pg-block">{esc(sl["text"])}</div>')
 
-        if p.get("actions") and not has_tall_table:
+        if p.get("actions"):
             hdr_act = "Pasos en Orden Exacto" if is_es else "Step-by-Step Execution Order"
-            items = "".join(f"<li>☐ {esc(word_cap(a, 280))}</li>" for a in p["actions"][:8])
-            rhs_parts.append(f'<div><strong>{hdr_act}:</strong><ul class="chk-list">{items}</ul></div>')
+            items = "".join(f'<li class="pg-item">☐ {esc(a)}</li>' for a in p["actions"])
+            rhs_parts.append(f'<div class="pg-list"><strong>{hdr_act}:</strong><ul class="chk-list">{items}</ul></div>')
 
         for tbl in p.get("tables", []):
-            is_compact = len(tbl) >= 14
-            tbl_cls = ' class="compact-tbl"' if is_compact else ""
             t_rows = []
-            for r in tbl[:23]:
-                cells_h = "".join(f'<{c["tag"]}>{esc(word_cap(c["text"], 160))}</{c["tag"]}>' for c in r)
-                t_rows.append(f"<tr>{cells_h}</tr>")
-            rhs_parts.append(f"<table{tbl_cls}>{''.join(t_rows)}</table>")
+            for ri, r in enumerate(tbl):
+                cells_h = "".join(f'<{c["tag"]}>{esc(c["text"])}</{c["tag"]}>' for c in r)
+                is_head = ri == 0 and all(c["tag"] == "th" for c in r)
+                t_rows.append(f'<tr class="{"pg-head" if is_head else "pg-row"}">{cells_h}</tr>')
+            rhs_parts.append(f"<table class=\"pg-table\">{''.join(t_rows)}</table>")
 
-        if not p.get("actions") and not p.get("tables") and p.get("bullets"):
-            items_b = "".join(f"<li>{esc(word_cap(b, 420))}</li>" for b in p["bullets"][:7])
-            rhs_parts.append(f'<ul class="bul-list">{items_b}</ul>')
+        if p.get("bullets"):
+            hdr_n = "Notas" if is_es else "Notes"
+            items_b = "".join(f'<li class="pg-item">{esc(b)}</li>' for b in p["bullets"])
+            rhs_parts.append(f'<div class="pg-list"><strong>{hdr_n}:</strong><ul class="bul-list">{items_b}</ul></div>')
         if has_svg:
-            draw_hdr = f"{tab_lbl} — {'Plano Escala 1:1' if is_es else '1:1 Scale Drawing'}"
+            draw_hdr = f"{tab_lbl} — {'Dibujo en proporción real, ajustado a la hoja (no a escala de impresión)' if is_es else 'Drawing in true proportion, fitted to the sheet (not to print scale)'}"
             if p.get("stepSub"):
-                draw_hdr += f" · {word_cap(p['stepSub'], 115)}"
+                draw_hdr += f" · {p['stepSub']}"
             spec_hdr = "Especificaciones, Medidas y Verificación" if is_es else "Specifications, Measurements & Field Checks"
             grid_html = (
                 f'<div class="main-grid">'
                 f'<div class="card"><h2>{esc(draw_hdr)}</h2><div class="svg-box">{p["bestSvg"]}</div></div>'
-                f'<div class="card"><h2>{esc(spec_hdr)}</h2>{"".join(rhs_parts)}</div>'
+                f'<div class="card spec" data-cont-title="{esc(spec_hdr)}"><h2>{esc(spec_hdr)}</h2>{"".join(rhs_parts)}</div>'
                 f'</div>'
             )
         else:
             spec_hdr = f"{tab_lbl} — {'Tabla y Verificación Completa' if is_es else 'Complete Schedule & Verification'}"
             grid_html = (
                 f'<div class="main-grid full-table">'
-                f'<div class="card"><h2>{esc(spec_hdr)}</h2>{"".join(rhs_parts)}</div>'
+                f'<div class="card spec" data-cont-title="{esc(spec_hdr)}"><h2>{esc(spec_hdr)}</h2>{"".join(rhs_parts)}</div>'
                 f'</div>'
             )
 
@@ -552,29 +693,36 @@ def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any
             f'<div class="hdr-left"><div class="kicker">{esc(kicker)}</div>'
             f'<h1>{esc(code)} · {esc(st_title)}</h1></div>'
             f'<div class="hdr-right-wrap"><div class="hdr-right">'
-            f'<span class="sheet-badge">{esc(code)} ({idx}/{total})</span><br>'
+            f'<span class="sheet-badge" data-code="{esc(code)}">{esc(code)} ({idx}/{total})</span><br>'
             f'{esc(spec["rev_label"])} · {lang.upper()}</div>{qr_block}</div>'
             f'</header>'
             f'{hold_html}'
             f'{grid_html}'
-            f'<footer class="ftr"><span>{esc(ftr_left)}</span><span>{esc(ftr_right)}</span></footer>'
+            f'<footer class="ftr"><span>{esc(ftr_left)}</span><span class="ftr-right" data-sheet-word="{"Hoja" if is_es else "Sheet"}" data-live-url="{esc(live_url)}">{esc(ftr_right)}</span></footer>'
             f'</section>'
         )
 
     return (
         f"<!DOCTYPE html>\n<html lang=\"{lang}\">\n<head>\n<meta charset=\"utf-8\">\n"
         f"<title>{esc(doc_title)} ({lang.upper()})</title>\n"
-        f"<style>{STATIC_SHEET_CSS}</style>\n</head>\n<body>\n"
+        f"<style>{STATIC_SHEET_CSS}</style>\n</head>\n<body data-cont-word=\"{'continuación' if is_es else 'continued'}\">\n"
         + "\n".join(sheets_html)
-        + "\n</body>\n</html>\n"
+        + f"\n<script>{PAGINATE_JS}</script>\n</body>\n</html>\n"
     )
 
 
-async def render_pdf_with_browser(browser: Any, html_path: Path, pdf_path: Path) -> None:
+async def render_pdf_with_browser(browser: Any, html_path: Path, pdf_path: Path, expected_items: int = -1) -> Dict[str, Any]:
     pdf_path.parent.mkdir(parents=True, exist_ok=True)
     pdf_page = await browser.new_page()
     try:
+        await pdf_page.emulate_media(media="print")
         await pdf_page.goto(html_path.resolve().as_uri(), wait_until="load")
+        await pdf_page.wait_for_function("window.__u4Paginated === true", timeout=20000)
+        report = await pdf_page.evaluate("window.__u4PaginationReport")
+        if report["overflow"]:
+            raise RuntimeError(f"{html_path.name}: content still overflows after pagination on {report['overflow']}")
+        if report["itemsAfter"] != report["itemsBefore"] or (expected_items >= 0 and report["itemsBefore"] != expected_items):
+            raise RuntimeError(f"{html_path.name}: printed items {report['itemsBefore']}->{report['itemsAfter']} != selected {expected_items}")
         await pdf_page.pdf(
             path=str(pdf_path),
             landscape=True,
@@ -586,6 +734,7 @@ async def render_pdf_with_browser(browser: Any, html_path: Path, pdf_path: Path)
         await pdf_page.close()
     if not pdf_path.is_file() or pdf_path.stat().st_size < 4096:
         raise RuntimeError(f"Playwright PDF print failed for {html_path}")
+    return report
 
 
 def copy_or_inplace(src: Path, dst: Path) -> None:
@@ -602,7 +751,19 @@ def copy_or_inplace(src: Path, dst: Path) -> None:
         dst.write_bytes(data)
 
 
+def _arg_value(flag: str) -> str:
+    if flag in sys.argv:
+        i = sys.argv.index(flag)
+        if i + 1 < len(sys.argv):
+            return sys.argv[i + 1]
+    return ""
+
+
 async def capture_all() -> None:
+    # --only <plan_id>[,<plan_id>] limits the run; --out-dir <dir> writes a preview set there
+    # and skips the wiki-pdfs/ and SMB mirrors (no published file is touched).
+    only = {x for x in _arg_value("--only").split(",") if x}
+    preview_dir = Path(_arg_value("--out-dir")).resolve() if _arg_value("--out-dir") else None
     server, base_url = gate.start_server(ROOT)
     try:
         async with async_playwright() as pw:
@@ -612,6 +773,8 @@ async def capture_all() -> None:
             await gate.setup_network_stubs(page, base_url)
 
             for spec in PLAN_SPECS:
+                if only and spec["plan_id"] not in only:
+                    continue
                 for lang in ("en", "es"):
                     url = f"{base_url}{spec['url_path']}?u4_shell=1&embed=1&standalone=1&lang={lang}&theme=light"
                     await page.goto(url)
@@ -672,21 +835,22 @@ async def capture_all() -> None:
                             captured_pages.append(snap)
 
                     lang_up = lang.upper()
-                    out_dir = ROOT / "documents" / spec["doc_subdir"]
+                    out_dir = (preview_dir / spec["doc_subdir"]) if preview_dir else (ROOT / "documents" / spec["doc_subdir"])
                     out_dir.mkdir(parents=True, exist_ok=True)
                     html_file = out_dir / f"{spec['base_name']}_{lang_up}.html"
                     pdf_file = out_dir / f"{spec['base_name']}_{lang_up}.pdf"
 
                     html_str = build_static_html(spec, lang, captured_pages)
                     html_file.write_text(html_str, encoding="utf-8")
-                    await render_pdf_with_browser(browser, html_file, pdf_file)
+                    report = await render_pdf_with_browser(browser, html_file, pdf_file, expected_item_count(captured_pages))
 
                     # Mirror to wiki-pdfs/ (and SMB <room>/ only when --sync-smb is explicitly passed)
-                    copy_or_inplace(pdf_file, ROOT / "wiki-pdfs" / pdf_file.name)
-                    if "--sync-smb" in sys.argv and SMB_ROOT.is_dir():
+                    if not preview_dir:
+                        copy_or_inplace(pdf_file, ROOT / "wiki-pdfs" / pdf_file.name)
+                    if not preview_dir and "--sync-smb" in sys.argv and SMB_ROOT.is_dir():
                         copy_or_inplace(pdf_file, SMB_ROOT / spec["smb_subdir"] / pdf_file.name)
 
-                    print(f"[OK] {pdf_file.relative_to(ROOT)} ({len(captured_pages)} pages, {pdf_file.stat().st_size:,} bytes)")
+                    print(f"[OK] {pdf_file} ({len(captured_pages)} steps -> {report['sheets']} sheets, {report['continuations']} continuation, {report['itemsAfter']} items, {pdf_file.stat().st_size:,} bytes)")
 
             await browser.close()
     finally:
