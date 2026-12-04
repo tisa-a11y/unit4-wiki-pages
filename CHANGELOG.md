@@ -12,6 +12,17 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
   - **Spec §2.11:** gains the photo rule and the state of the backend legacy hold (405 is removing it).
   - **F-26, style guide (final step, check slot, crew needs) and backend runbook (Lane A, step 2 heading):** these stop treating photos as gates.
 - **Why:** Tisa, 2026-12-04: "verification photo should be requested in the instructions as part of the checklist, but remove it as a requirement" (Todoist-Reporting-Test-Contract-Addendum-R2 9214be45).
+- **Conformance R1 residuals:** photo prerequisites in maintained page sources are replaced by the actual check, with the photo requested, in EN/ES/RU:
+  - Home (`en/es/ru.md` holds and the tile step; the `this-week` tile card);
+  - Bathroom (rough-in close; tile after window and waterproofing checks);
+  - HVAC and Electrical-RU (hold notes, checklist);
+  - Kitchen (mockup reconcile, close-in hold, checklist);
+  - Kitchen sink north and laundry checklists;
+  - Roadmap "don't" column;
+  - Attic access;
+  - the Project Planning decision text.
+
+  The real holds (joists, route, PG&E, inspections, rough-in sign-off) are kept. The generated `index.html` was read back with 0 remaining prerequisite phrases.
 - **Evidence:** `build.py --check`; `fast_preflight` ok. No test asserts the old card text.
 
 ---

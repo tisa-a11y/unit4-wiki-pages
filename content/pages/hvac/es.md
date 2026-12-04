@@ -6,7 +6,7 @@ El calefactor del ático necesita acceso permanente en Puerta 4, pasillo de serv
 ## Alcance y Planos Interactivos
 > **Recorrido completado — alimentador de 80A definido; pausar cortes y cierre:** El alimentador del Subtablero queda definido en `80A` (`#4 AWG Cu` en EMT de `1"`) y el plafón de 1906 afuera de Puerta 4 está confirmado sin clasificación cortafuego.
 >
-> Mantener en pausa cortes de plafón, techo plano (cero cortes permitidos) y muescas laterales o cierre del Subtablero hasta verificar fotos de vigas, ruta lateral y detalles PG&E.
+> Mantener en pausa cortes de plafón, techo plano (cero cortes permitidos) y muescas laterales o cierre del Subtablero hasta confirmar vigas, ruta lateral y detalles PG&E (fotos si puedes).
 
 <div class="u4-plan-launch-grid">
   <a class="u4-plan-launch-card is-primary" href="#plan:hvac-layout">

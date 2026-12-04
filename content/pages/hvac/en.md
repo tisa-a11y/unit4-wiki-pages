@@ -6,7 +6,7 @@ The attic furnace needs a permanent Door 4 hatch, service walkway and sidewall e
 ## Scope & Interactive Plans
 > **Walkthrough completed — 80A feeder locked; hold cuts & wall closure:** The Subpanel feeder is locked at `80A` (`#4 AWG Cu` in `1"` EMT) and the 1906 Door 4 landing ceiling is confirmed unrated.
 >
-> Hold ceiling cuts, flat-roof penetrations (zero roof cuts permitted), and Subpanel side-entry notches/wall closure until joist-bay photos, sidewall vent path, and PG&E breaker details clear.
+> Hold ceiling cuts, flat-roof penetrations (zero roof cuts permitted), and Subpanel side-entry notches/wall closure until the joist-bay layout, sidewall vent path and PG&E breaker details are confirmed (photos requested).
 
 <div class="u4-plan-launch-grid">
   <a class="u4-plan-launch-card is-primary" href="#plan:hvac-layout">

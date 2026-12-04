@@ -31,6 +31,6 @@ Piso Calacatta Gem 12"×24" con boquilla Warm Gray, azulejo blanco 3"×6" hasta 
 
 ## Secuencia por Oficio y Compuertas Previas
 - **Ventana, Contramarco 1×6 y Tablaroca en Obra:** Reemplazar ventana esmerilada e instalar contramarco de pino sólido 1×6 + repisa a 43" integrada al impermeabilizante antes del azulejo (cero MDF; cero azulejo en contramarco). Verificar hojas Mold Guard 1/2" estibadas en seco sin cerrar muros.
-- **Azulejo 3×6 Cero Metal y Nichos:** Tras aprobar fotos de ventana e impermeabilización, emboquillar piso 12×24 (#93 Warm Gray), colocar azulejo 3×6 hasta 93-1/4" AFF con 46 boleados 2"×6" (42 enteros + 4 reserva) + 2 esquinas C1 2"×2" y cortar 2 placas 24"×48" para nichos.
+- **Azulejo 3×6 Cero Metal y Nichos:** Tras aprobar la revisión de ventana e impermeabilización (fotos si puedes), emboquillar piso 12×24 (#93 Warm Gray), colocar azulejo 3×6 hasta 93-1/4" AFF con 46 boleados 2"×6" (42 enteros + 4 reserva) + 2 esquinas C1 2"×2" y cortar 2 placas 24"×48" para nichos.
 - **Lambrín 43" de 18 Tiras:** Pausar cortes hasta aprobar 3 trazos con cinta azul. Armar 8 bahías (Oeste 45-1/2" = 3, Este 47-1/8" = 3, mocheta Sur Este 32-5/8" = 2) sobre calzas de 1/8" con 2 manos de primer aceite/goma laca en cada corte.
 - **Circuito #13 (Subtablero · 20A Amarillo 12/2):** Pastilla estándar 20A alimentando 100% cable Amarillo 12/2 vía JB-BATH: V1 LINE a 48" con extractor BFAN conectado en V1 LOAD sobre tina; T1 solo LINE; BSW en mocheta Este con Gang 1 = luz techo BLT y Gang 2 = arbotantes (luces fuera de GFCI LOAD).
