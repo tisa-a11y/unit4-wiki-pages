@@ -5,6 +5,12 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-05 — K-S4 data copy: match the project seed after the 03:37Z refresh
+- **What:** `content/data/kitchen-west-ks4-plan-data.json` goes from `4377fbac` to the project seed `dbf7adc1`.
+  - Only the status projection changed: the watermark, the status SHA and the source generation, in `site_state` and `status_sync`.
+  - No plan content changed.
+- **Why:** the triage install moved STATUS-NOW to `42f4e5ff`, and 405's refresh re-stamped every plan seed (receipt `33f0616b`).
+
 ## 2026-12-05 — K-S4 served copies: published EN/ES PDFs and current plan data
 - **What:** the wiki now serves 405's Dec 5 K-S4 publication (EN `1a36fab1`, ES `810ff65e`) in both alias copies (`documents/kitchen/` and `wiki-pdfs/`). `content/data/kitchen-west-ks4-plan-data.json` is replaced with the current project seed after its privacy-key fix and status re-stamp (`4377fbac`).
   - **What this fixes on the public plan page:** before this, the stale data copy showed the ceiling gap as OPEN and the old hold wording ("before cutting the ceiling"), and the route clause fell back to the built-in text.
