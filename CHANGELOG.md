@@ -5,6 +5,14 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-05 — F-35: inventory store and shopping view marked planned, not installed
+- **What:** the F-35 product-map row and its current contract row now separate two things.
+  - **Deployed:** the calculator and airlock.
+  - **Planned, not installed:** the inventory store and the generated shopping view (`unit4-d34.6`).
+  - **Contract wording:** with unknown stock, `net_to_buy` is a planning upper bound. The rows point to the new `references/inventory-and-shopping.md` workflow and the project map `work-control/inventory/README.md`. The current stock record stays the physical-inventory ledger until the store is released.
+  - **Unchanged:** the History rows.
+- **Why:** oversight plan `PM-INVENTORY-AND-SHOPPING-SYSTEM-PLAN-R1.md` (3d9a6e9f), accepted by root (unit4-d34.6). The project copy follows through 405's refresh.
+
 ## 2026-12-05 — K-S4 Step 3: hood field status (ceiling hole drilled, box installed)
 - **What:** Step 3 now says, as owner-reported and not verified, that the 6" ceiling hole is already drilled and the hood box is installed.
   - **Instructions:** they no longer call for a first ceiling cut or setting the box. They ask the crew to measure the existing hole and the installed box's position.
