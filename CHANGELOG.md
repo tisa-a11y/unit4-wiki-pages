@@ -5,6 +5,15 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-04 — Bathroom wall-trim reference R3 reissued (B19 status; zero dimmers)
+- **What:** reissued the Rev R3 bathroom wall-trim reference PDFs and their HTML copies, in EN and ES. Both alias families carry the same bytes: `documents/bathroom/Unit4-Bathroom-Wall-Trim-Plan_R3_{EN,ES}.pdf` and `wiki-pdfs/bathroom-wall-trim-plan-r3-{en,es}.pdf`. The document and packet `date` is now 2026-12-04, and the `index.html` is regenerated. URLs are unchanged.
+- **Why:**
+  - The medicine cabinet (B19) was still shown as LOCKED. The replacement is not selected, so the R3 cabinet is now named as a candidate only, and the clearances that depend on it are marked to recheck.
+  - The pre-cut checks now say photos are requested, not required.
+  - The Figure 1 caption now says the drawing shows an unselected cabinet.
+  - EN keeps the Dec 2 zero-dimmer switch wording (from `d3d1829`), which matches Tisa's Nov 30 lock. That wording is now also carried into the project source.
+- **Bead:** unit4-d34.2. **Source:** the project `bathroom/` R3 HTML, released by 49c (EN `724b5a6c`, then the zero-dimmer follow-up `c770a03b`; ES `b83b4acf`). PDFs: EN `45abc7df`, ES `986e360e`. The previous bytes stay in git history: `d3773d45`/`8351f9e1` (EN) and `39e2b1c5` (ES).
+
 ## 2026-12-04 — Home weekly overview; agent brief refreshed (`unit4-d34` / P5)
 
 - **What:**
