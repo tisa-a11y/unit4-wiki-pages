@@ -1071,9 +1071,9 @@
         "B5"
       ],
       "rule": {
-        "en": "No #10 wire pull before inspection/release. Raceway material and installation method await an applicable permitted selection.",
-        "es": "No jalar cable del #10 antes de inspección y liberación. La selección de la canalización y su instalación siguen pendientes.",
-        "ru": "Кабель линии №10 не протягивать до проверки и разрешения. Материал и метод монтажа трассы ещё не выбраны."
+        "en": "No wire pull for #10, #17 and #18 room outlets before inspection/release. Raceway material and installation method await an applicable permitted selection.",
+        "es": "No jalar cable de los contactos del #10, #17 y #18 antes de inspección y liberación. La selección de la canalización y su instalación siguen pendientes.",
+        "ru": "Кабель к комнатным розеткам линий №10, №17 и №18 не протягивать до проверки и разрешения. Материал и метод монтажа трассы ещё не выбраны."
       }
     },
     {
@@ -2804,7 +2804,7 @@
           "aff_in": null,
           "x_in": 265.0,
           "y_in": 142.0,
-          "hold": "HOLD #10 wire pull and raceway material selection · 6hvRcQ7Gmh3fG5m7",
+          "hold": "HOLD #17 wire pull and raceway material selection · 6hvRcQ7Gmh3fG5m7",
           "split_ready_spare": 17,
           "provenance": "plan-derived",
           "label": {
@@ -2828,7 +2828,7 @@
           "aff_in": null,
           "x_in": 173.0,
           "y_in": 297.75,
-          "hold": "HOLD #10 wire pull and raceway material selection · 6hvRcQ7Gmh3fG5m7",
+          "hold": "HOLD #17 wire pull and raceway material selection · 6hvRcQ7Gmh3fG5m7",
           "split_ready_spare": 17,
           "provenance": "plan-derived",
           "label": {
@@ -2899,7 +2899,7 @@
           "aff_in": null,
           "x_in": 421.0,
           "y_in": 142.0,
-          "hold": "HOLD #10 wire pull and raceway material selection · 6hvRcQ7Gmh3fG5m7",
+          "hold": "HOLD #18 wire pull and raceway material selection · 6hvRcQ7Gmh3fG5m7",
           "provenance": "plan-derived",
           "label": {
             "en": "L2 · proposed #18",
@@ -2969,7 +2969,7 @@
           "aff_in": null,
           "x_in": 508.0,
           "y_in": 218.0,
-          "hold": "HOLD #10 wire pull and raceway material selection · 6hvRcQ7Gmh3fG5m7",
+          "hold": "HOLD #18 wire pull and raceway material selection · 6hvRcQ7Gmh3fG5m7",
           "provenance": "plan-derived",
           "label": {
             "en": "L5 · proposed #18",
@@ -6305,9 +6305,9 @@
           {
             "id": "el-s6-c1",
             "focus": "COMMON",
-            "en": "No #10 wire pull before inspection/release. Raceway material and installation method await an applicable permitted selection.",
-            "es": "No jalar cable del #10 antes de inspección y liberación. La selección de la canalización y su instalación siguen pendientes.",
-            "ru": "Кабель линии №10 не протягивать до проверки и разрешения. Материал и метод монтажа трассы ещё не выбраны."
+            "en": "No wire pull for #10, #17 and #18 room outlets before inspection/release. Raceway material and installation method await an applicable permitted selection.",
+            "es": "No jalar cable de los contactos del #10, #17 y #18 antes de inspección y liberación. La selección de la canalización y su instalación siguen pendientes.",
+            "ru": "Кабель к комнатным розеткам линий №10, №17 и №18 не протягивать до проверки и разрешения. Материал и метод монтажа трассы ещё не выбраны."
           },
           {
             "id": "el-s6-c2",
@@ -6348,9 +6348,9 @@
           {
             "id": "el-s6-c1",
             "focus": "COMMON",
-            "en": "No #10 wire pull before inspection/release. Raceway material and installation method await an applicable permitted selection.",
-            "es": "No jalar cable del #10 antes de inspección y liberación. La selección de la canalización y su instalación siguen pendientes.",
-            "ru": "Кабель линии №10 не протягивать до проверки и разрешения. Материал и метод монтажа трассы ещё не выбраны."
+            "en": "No wire pull for #10, #17 and #18 room outlets before inspection/release. Raceway material and installation method await an applicable permitted selection.",
+            "es": "No jalar cable de los contactos del #10, #17 y #18 antes de inspección y liberación. La selección de la canalización y su instalación siguen pendientes.",
+            "ru": "Кабель к комнатным розеткам линий №10, №17 и №18 не протягивать до проверки и разрешения. Материал и метод монтажа трассы ещё не выбраны."
           },
           {
             "id": "el-s6-c2",
