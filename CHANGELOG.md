@@ -5,6 +5,45 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-05 — K-S4 served copies: published EN/ES PDFs and current plan data
+- **What:** the wiki now serves 405's Dec 5 K-S4 publication (EN `1a36fab1`, ES `810ff65e`) in both alias copies (`documents/kitchen/` and `wiki-pdfs/`). `content/data/kitchen-west-ks4-plan-data.json` is replaced with the current project seed after its privacy-key fix and status re-stamp (`4377fbac`).
+  - **What this fixes on the public plan page:** before this, the stale data copy showed the ceiling gap as OPEN and the old hold wording ("before cutting the ceiling"), and the route clause fell back to the built-in text.
+  - **Unchanged:** `document-dates.json`, because the reissued PDFs still print "Rev R4 · 2026-11-30".
+- **Why:** the d34.4 served readback found that the live wiki still served Dec 2 PDFs and a pre-hood data copy.
+
+## 2026-12-05 — F-35: inventory store and shopping view marked planned, not installed
+- **What:** the F-35 product-map row and its current contract row now separate two things.
+  - **Deployed:** the calculator and airlock.
+  - **Planned, not installed:** the inventory store and the generated shopping view (`unit4-d34.6`).
+  - **Contract wording:** with unknown stock, `net_to_buy` is a planning upper bound. The rows point to the new `references/inventory-and-shopping.md` workflow and the project map `work-control/inventory/README.md`. The current stock record stays the physical-inventory ledger until the store is released.
+  - **Unchanged:** the History rows.
+- **Why:** oversight plan `PM-INVENTORY-AND-SHOPPING-SYSTEM-PLAN-R1.md` (3d9a6e9f), accepted by root (unit4-d34.6). The project copy follows through 405's refresh.
+
+## 2026-12-05 — K-S4 Step 3: hood field status (ceiling hole drilled, box installed)
+- **What:** Step 3 now says, as owner-reported and not verified, that the 6" ceiling hole is already drilled and the hood box is installed.
+  - **Instructions:** they no longer call for a first ceiling cut or setting the box. They ask the crew to measure the existing hole and the installed box's position.
+  - **Survey drawer:** a first step says to measure the existing hole and not cut a second one. Status: "no further cut, roof opening or final hookup".
+  - **Drawing:** the drawing labels the hole "drilled (reported)".
+  - **Materials (root review):** the hood box is "installed (reported), excluded from buying". The ring, clamp, cable and lock-off are checked against stock and what is already fitted, not assumed. Ceiling-opening treatment (as the actual assembly requires, no second cut) stays listed with roof penetration treatment, because drilling the hole does not complete its treatment.
+  - **Unchanged:** position, clearance, roof opening and duct remain unknown, and the remaining route and roof checks are kept.
+- **Why:** Tisa's Dec 4 field report via root (unit4-d34.4). Seed leaves are staged separately for 49c: `appliances.hood.field_reports`, plus vent_route and hold wording.
+
+## 2026-12-04 — K-S4 Step 3: hood exhaust through the roof (hood-venting portion only)
+- **What:**
+  - **Step 3 drawing:** the guide's Step 3 replaces the old existing-duct options (attic tie-in, side takeoff, flex) with one dedicated roof route, drawn bottom-up: 6" outlet, painted ceiling box, attic, flashing, roof cap and damper. The old left-chase duct is drawn separately, with no connection to the new run.
+  - **Step 3 inputs and text:** new fields for the measured run (straight feet and elbows, plus 30 ft for the roof cap) check the manual's 100 equivalent-ft budget. The check never shows "pass"; it reads "survey only" until a run is entered and states that entered values are not a field approval. The route clause comes from `appliances.hood.vent_route` in the plan data, and the three survey steps (hood, attic, roof) are in EN/ES/RU.
+  - **Old route notes:** a note asking for an old route now changes nothing and says why. The toast no longer claims "applied" for answered notes.
+  - **Materials and tools:** duct, roof and penetration items read "measure first, not estimated", and the hole saw is replaced by tape and light.
+  - **Renderer:** the left-chase callouts now describe it as the former hood duct, kept separate. The ceiling-gap choice `option_a_soffit` is labelled as the selected painted rectangular box, adds no tile, and is accepted by the patch filter.
+  - **Unchanged:** the electrical cutaway, box controls, other steps, title and URLs.
+- **Root review R1 corrections:**
+  - **Run fields:** five explicit fields: straight feet, 90° and 45° elbows, and the manual's two transition types (1 ft and 5 ft). Counts must be whole numbers of zero or more, with 0 entered where there are none. Missing or invalid values are listed, and no total appears until all five are valid.
+  - **Source links:** the source line links to the served project copies of the manual (SHA-256 `ca84927a`) and spec sheet (`8a82a9aa`), from `unit4-oem-manuals-index.json`.
+  - **Option label:** the ceiling-gap "open" option no longer says a decision waits on mockup photos.
+  - **Readability:** the route text, survey steps and budget moved into a collapsed drawer, so the readability test reports no new violations.
+- **Why:** Tisa's Dec 4 instruction to vent the hood through the roof instead of the existing duct, limited to the K-S4 hood-venting portion (unit4-d34.4; root handoff `e6947afa`; technical contribution `INTEGRATION.md` `4f3f5533`).
+- **Bead:** unit4-d34.4. **Plan data:** project seed field-level update staged for 49c (`944d4573` → `19618278`). The wiki data copy follows through 405's refresh.
+
 ## 2026-12-04 — Bathroom wall-trim reference R3 reissued (B19 status; zero dimmers)
 - **What:** reissued the Rev R3 bathroom wall-trim reference PDFs and their HTML copies, in EN and ES. Both alias families carry the same bytes: `documents/bathroom/Unit4-Bathroom-Wall-Trim-Plan_R3_{EN,ES}.pdf` and `wiki-pdfs/bathroom-wall-trim-plan-r3-{en,es}.pdf`. The document and packet `date` is now 2026-12-04, and the `index.html` is regenerated. URLs are unchanged.
 - **Why:**
