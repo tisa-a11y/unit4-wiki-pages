@@ -613,12 +613,12 @@
       "hood-s2": {
         where: ['Upper West Range Wall inside the 8-5/8" × 7-1/2" chimney shroud zone.', 'Parte alta del Muro Oeste dentro del trazo de chimenea de 8-5/8" × 7-1/2".'],
         actions: [
-          [`Set the flush 1-gang hood box with 1" tile ring at ${jbSpanEn}.`, `Instalar caja 1-gang de campana con anillo de 1" a ${jbSpanEs}.`],
+          [`The hood box is reported installed: record its measured height and offset against the plan band ${jbSpanEn}; do not set a second box.`, `La caja de la campana ya está instalada (reportado): anotar su altura y desfase medidos contra la franja del plano ${jbSpanEs}; no instalar otra caja.`],
           ['Pull dedicated 14/2 copper cable (#8 15A) with 18" whip and panel breaker lock.', 'Tender cable 14/2 (#8 15A) al contacto de campana con punta de 18" y seguro.'],
-          ['Survey the dedicated 6" rigid-metal roof route from the hood\'s top outlet through the attic; no ceiling or roof cut and no final connection yet.', 'Revisar la ruta del ducto exclusivo de metal rígido de 6" desde la salida superior por el ático; sin cortar plafón ni azotea y sin conexión final todavía.']
+          ['The 6" ceiling hole is reported drilled (position and size not yet verified). Survey the rest of the roof route through the attic; no further cut, no roof opening and no final connection yet.', 'El hoyo de 6" en el plafón ya está hecho (reportado; posición y medida sin verificar). Revisar el resto de la ruta por el ático; sin más cortes, sin abrir la azotea y sin conexión final todavía.']
         ],
         guard: ['Rigid smooth metal only; keep the new run separate from the old left-chase duct and from furnace ducting.', 'Solo metal rígido liso; mantener el ducto nuevo separado del ducto viejo del cajón izquierdo y de la calefacción.'],
-        check: ['Record the post-raise gap and the measured straight run and fittings; photograph the 1" mud ring and labeled #8 cable (photos requested, not required).', 'Anotar el espacio después de subir la campana y los tramos y codos medidos; fotografiar el anillo de 1" y el cable #8 (se piden fotos, no son obligatorias).']
+        check: ['Record the existing ceiling hole\'s position and diameter, the post-raise gap, and the measured straight run and fittings; photograph the 1" mud ring and labeled #8 cable (photos requested, not required).', 'Anotar la posición y el diámetro del hoyo existente en el plafón, el espacio después de subir la campana y los tramos y codos medidos; fotografiar el anillo de 1" y el cable #8 (se piden fotos, no son obligatorias).']
       },
       "range-gas": {
         where: [`Lower West Range Wall inside the ${rIn}" rear range pocket (${lIn}"–${rEnd}" N).`, `Parte baja del Muro Oeste detrás de la estufa de ${rIn}" (${lIn}"–${rEnd}" Norte).`],
@@ -1820,11 +1820,12 @@
     } else if (stepId === "hood-s2") {
       rows = [
         [L("6\" round smooth rigid metal duct, fittings, roof cap/damper and flashing", "Ducto metálico rígido liso 6\", codos, tapa/compuerta y tapajuntas", "Жёсткий гладкий воздуховод Ø6\", фитинги, колпак/клапан и примыкание"), L("Measure the route first — not estimated", "Medir la ruta primero — sin estimar", "Сначала замер трассы — без оценки")],
-        [L("1-gang (2\"×3\") box + 1\" tile ring + 90° clamp", "Caja metálica 1-gang (2\"×3\") + anillo 1\" + conector 90°", "Металлическая коробка 1-gang (2\"×3\") + кольцо 1\" + ввод 90°"), L("1 set", "1 juego", "1 компл.")],
-        [L("14/2 copper NM-B wire (dedicated 15A) + breaker lock", "Cable cobre 14/2 NM-B (circuito dedicado 15A) + seguro breaker", "Медный кабель 14/2 NM-B (линия 15А) + блокиратор автомата"), L("1 run + 1 lock-off", "1 tramo + 1 seguro", "1 линия + 1 блокиратор")],
-        [L("Ceiling and roof penetration treatment", "Tratamiento del paso por plafón y azotea", "Обработка проходов через потолок и кровлю"), L("Depends on the actual assembly — not estimated", "Depende del ensamble real — sin estimar", "Зависит от фактической конструкции — без оценки")]
+        [L("1-gang (2\"×3\") hood box", "Caja metálica 1-gang (2\"×3\") de la campana", "Металлическая коробка 1-gang (2\"×3\") вытяжки"), L("Installed (reported) — excluded from buying", "Instalada (reportado) — no comprar", "Установлена (со слов) — не покупать")],
+        [L("1\" tile ring + 90° clamp", "Anillo 1\" + conector 90°", "Кольцо 1\" + ввод 90°"), L("Check stock and what is already fitted — not assumed", "Revisar existencias y lo ya instalado — no se asume", "Проверить наличие и что уже стоит — не предполагать")],
+        [L("14/2 copper NM-B wire (dedicated 15A) + breaker lock", "Cable cobre 14/2 NM-B (circuito dedicado 15A) + seguro breaker", "Медный кабель 14/2 NM-B (линия 15А) + блокиратор автомата"), L("1 run + 1 lock-off — check what is already in place", "1 tramo + 1 seguro — revisar lo ya instalado", "1 линия + 1 блокиратор — проверить, что уже есть")],
+        [L("Ceiling-opening treatment (as the actual assembly requires; no second cut) and roof penetration treatment", "Tratamiento del hoyo del plafón (según el ensamble real; sin otro corte) y del paso por la azotea", "Обработка проёма в потолке (по фактической конструкции; без второго реза) и прохода через кровлю"), L("Depends on the actual assembly — not estimated", "Depende del ensamble real — sin estimar", "Зависит от фактической конструкции — без оценки")]
       ];
-      estNote = L("Quantities for the 15A box only — duct and roof parts follow the measured route (zero prices).", "Cantidades solo para la caja 15A — el ducto y la azotea siguen la ruta medida (sin precios).", "Количество только для коробки 15А — воздуховод и кровля по замеру трассы (без цен).");
+      estNote = L("Box reported installed, so it is excluded from buying; check ring, clamp, cable and lock-off against stock and what is already fitted. Duct, ceiling-opening and roof parts follow the measured route and actual assembly (zero prices).", "La caja ya está instalada (reportado) y no se compra; revisar anillo, conector, cable y seguro contra existencias y lo ya instalado. Ducto, hoyo del plafón y azotea siguen la ruta medida y el ensamble real (sin precios).", "Коробка уже установлена (со слов) — не покупать; кольцо, ввод, кабель и блокиратор сверить с наличием и тем, что уже стоит. Воздуховод, проём в потолке и кровля — по замеру и фактической конструкции (без цен).");
     } else if (stepId === "range-gas") {
       rows = [
         [L("1/2\" black iron nipple + manual T-handle shutoff", "Tubo hierro negro 1/2\" + válvula de cierre manual tipo T", "Стальной сгон 1/2\" + ручной газовый кран с Т-ручкой"), L("1 set (≤ 2\" poke-out)", "1 juego (sale ≤ 2\")", "1 компл. (вылет ≤ 2\")")],
@@ -2570,9 +2571,9 @@
       const vState = vEq !== null ? (vEq > 100 ? "over" : "entered") : (vAnyEntered ? "incomplete" : "unmeasured");
       const ventStatus = vState === "unmeasured" ? {
         cls: "warn",
-        text: L("Survey only. No ceiling or roof cut and no final hookup until the route and permit are resolved.",
-                "Solo revisión. Sin cortar plafón ni azotea ni conexión final hasta resolver ruta y permiso.",
-                "Только обследование. Без резов и окончательного подключения до решения по трассе и разрешению.")
+        text: L("Survey only. Ceiling hole reported drilled; no further cut, roof opening or final hookup until the route and permit are resolved.",
+                "Solo revisión. Hoyo del plafón ya hecho (reportado); sin más cortes, sin abrir la azotea ni conexión final hasta resolver ruta y permiso.",
+                "Только обследование. Отверстие в потолке уже сделано (со слов); без новых резов, проёма в кровле и подключения до решения по трассе и разрешению.")
       } : vState === "incomplete" ? {
         cls: "warn",
         text: (vBad.length ? L(`Not a whole number ≥ 0: ${vBad.join(", ")}. `, `No es un número entero ≥ 0: ${vBad.join(", ")}. `, `Не целое число ≥ 0: ${vBad.join(", ")}. `) : "")
@@ -2775,6 +2776,7 @@
                 <text x="243" y="222" fill="#485563">${L("bay & offsets unknown", "claro y desvíos sin medir", "пролёт и смещения — неизвестны")}</text>
                 <line x1="210" y1="245" x2="240" y2="245" stroke="#5C6B72" stroke-width="0.8"/>
                 <text x="243" y="245" font-weight="700" fill="#9C682C">${L("Painted ceiling box", "Caja pintada al plafón", "Окрашенный короб")}</text>
+                <text x="243" y="261" fill="#A15206">${L("6\" ceiling hole drilled (reported)", "hoyo de 6\" hecho (reportado)", "отверстие 6\" сделано (со слов)")}</text>
                 <text x="243" y="253" fill="#485563">${L("measure post-raise gap", "medir espacio tras subir", "замер зазора после подъёма")}</text>
                 <line x1="196" y1="270" x2="240" y2="270" stroke="#5C6B72" stroke-width="0.8"/>
                 <text x="243" y="270" font-weight="700" fill="#131A22">${L(`${KS("duct_d")} vertical outlet`, `Salida vertical ${KS("duct_d")}`, `Вертикальный патрубок ${KS("duct_d")}`)}</text>
@@ -2824,10 +2826,12 @@
 
           <div class="key-facts" data-ks4-vent-route="${ks4Input.ventRoute ? "plan-data" : "built-in"}">
             <div class="u4h-info-title">${L("Hood exhaust through the roof (Tisa, Dec 4)", "Ducto de campana a la azotea (Tisa, 4 dic)", "Вытяжка через кровлю (Tisa, 4 дек.)")}</div>
+            <p style="margin:4px 0 6px;font-size:12.5px;line-height:1.45" data-ks4-hood-field-status="reported">${L("Reported done: 6\" ceiling hole drilled · hood box installed. Not yet verified: their position, size and clearances.", "Reportado hecho: hoyo de 6\" en el plafón · caja de la campana instalada. Sin verificar: posición, medida y holguras.", "Со слов сделано: отверстие 6\" в потолке · коробка вытяжки установлена. Не проверено: положение, размер, зазоры.")}</p>
             <details style="margin-top:4px;">
               <summary style="cursor:pointer;font-weight:600;font-size:0.84rem;">${L("Survey steps, duct budget & source", "Pasos de revisión, límite del ducto y fuente", "Шаги обследования, лимит воздуховода, источник")}</summary>
               <p style="margin:6px 0;font-size:12.5px;line-height:1.45">${ks4Esc(ventClause)}</p>
               <ol style="margin:0 0 6px;padding-left:1.2rem;font-size:12.5px;line-height:1.45">
+                <li>${L("<strong>Existing ceiling hole:</strong> measure its position and diameter against the hood outlet and framing. Do not cut a second one.", "<strong>Hoyo existente en el plafón:</strong> medir su posición y diámetro contra la salida de la campana y las vigas. No cortar otro.", "<strong>Существующее отверстие:</strong> замерить положение и диаметр относительно патрубка и балок. Второе не вырезать.")}</li>
                 <li>${L("<strong>At the hood:</strong> check the label and outlet. Measure cover top to finished ceiling, and cooktop to hood bottom.", "<strong>En la campana:</strong> revisar etiqueta y salida. Medir de la cubierta al plafón terminado y de la parrilla a la campana.", "<strong>У вытяжки:</strong> табличка и патрубок; замер от кожуха до потолка и от варочной панели до вытяжки.")}</li>
                 <li>${L("<strong>Ceiling box:</strong> keep the duct and the electrical access clear inside the painted box.", "<strong>Caja del plafón:</strong> dejar libres el ducto y el acceso eléctrico dentro de la caja pintada.", "<strong>Короб:</strong> воздуховод и доступ к электрике внутри — свободны.")}</li>
                 <li>${L("<strong>In the attic:</strong> locate the outlet from two fixed references. Note framing, wiring, pipes and any rated assembly on the path.", "<strong>En el ático:</strong> ubicar la salida con dos referencias fijas. Anotar vigas, cables, tubos y ensambles clasificados en la ruta.", "<strong>На чердаке:</strong> привязка выхода к двум ориентирам; балки, проводка, трубы и огнестойкие узлы на пути.")}</li>
