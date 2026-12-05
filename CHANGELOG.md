@@ -5,6 +5,12 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-05 — K-S4 served copies: published EN/ES PDFs and current plan data
+- **What:** the wiki now serves 405's Dec 5 K-S4 publication (EN `1a36fab1`, ES `810ff65e`) in both alias copies (`documents/kitchen/` and `wiki-pdfs/`). `content/data/kitchen-west-ks4-plan-data.json` is replaced with the current project seed after its privacy-key fix and status re-stamp (`4377fbac`).
+  - **What this fixes on the public plan page:** before this, the stale data copy showed the ceiling gap as OPEN and the old hold wording ("before cutting the ceiling"), and the route clause fell back to the built-in text.
+  - **Unchanged:** `document-dates.json`, because the reissued PDFs still print "Rev R4 · 2026-11-30".
+- **Why:** the d34.4 served readback found that the live wiki still served Dec 2 PDFs and a pre-hood data copy.
+
 ## 2026-12-05 — F-35: inventory store and shopping view marked planned, not installed
 - **What:** the F-35 product-map row and its current contract row now separate two things.
   - **Deployed:** the calculator and airlock.
