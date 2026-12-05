@@ -13,6 +13,11 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
   - **Materials and tools:** duct, roof and penetration items read "measure first, not estimated", and the hole saw is replaced by tape and light.
   - **Renderer:** the left-chase callouts now describe it as the former hood duct, kept separate. The ceiling-gap choice `option_a_soffit` is labelled as the selected painted rectangular box, adds no tile, and is accepted by the patch filter.
   - **Unchanged:** the electrical cutaway, box controls, other steps, title and URLs.
+- **Root review R1 corrections:**
+  - **Run fields:** five explicit fields: straight feet, 90° and 45° elbows, and the manual's two transition types (1 ft and 5 ft). Counts must be whole numbers of zero or more, with 0 entered where there are none. Missing or invalid values are listed, and no total appears until all five are valid.
+  - **Source links:** the source line links to the served project copies of the manual (SHA-256 `ca84927a`) and spec sheet (`8a82a9aa`), from `unit4-oem-manuals-index.json`.
+  - **Option label:** the ceiling-gap "open" option no longer says a decision waits on mockup photos.
+  - **Readability:** the route text, survey steps and budget moved into a collapsed drawer, so the readability test reports no new violations.
 - **Why:** Tisa's Dec 4 instruction to vent the hood through the roof instead of the existing duct, limited to the K-S4 hood-venting portion (unit4-d34.4; root handoff `e6947afa`; technical contribution `INTEGRATION.md` `4f3f5533`).
 - **Bead:** unit4-d34.4. **Plan data:** project seed field-level update staged for 49c (`944d4573` → `19618278`). The wiki data copy follows through 405's refresh.
 
