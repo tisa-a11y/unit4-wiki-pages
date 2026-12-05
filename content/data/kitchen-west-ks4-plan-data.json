@@ -237,9 +237,9 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-02 22:42 PT",
-    "status_now_sha256": "b73ce853a54d",
-    "status_now_sha256_12": "b73ce853a54d",
+    "status_now_watermark": "2026-12-04 17:15 PT",
+    "status_now_sha256": "0a7c33c8fc0d",
+    "status_now_sha256_12": "0a7c33c8fc0d",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
@@ -401,12 +401,12 @@
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
     "spec_sha256_12": "70a34ccb36c1",
-    "source_generation": "43dcfa90976984e2"
+    "source_generation": "9bf7fdbf3b452af0"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-02 22:42 PT",
-    "status_now_sha256": "b73ce853a54d",
-    "status_now_sha256_12": "b73ce853a54d",
+    "status_now_watermark": "2026-12-04 17:15 PT",
+    "status_now_sha256": "0a7c33c8fc0d",
+    "status_now_sha256_12": "0a7c33c8fc0d",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
@@ -568,7 +568,7 @@
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
     "spec_sha256_12": "70a34ccb36c1",
-    "source_generation": "43dcfa90976984e2"
+    "source_generation": "9bf7fdbf3b452af0"
   },
   "active_holds": [
     {
