@@ -6373,62 +6373,184 @@
     "where_to_start_es": "Iniciar en Cocina mirando al Este (Esquina SE = 0 pulg.): marcar con cinta roja la zona sin tornillos 13–27.5 N x 53–121.5 pulg. AFF detrás del Subtablero y lanzar láser a 44-3/4 pulg."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
-    "this_week_crew_owner": "20-space Subpanel rough-in (side-entry feeder gated on HVAC walkthrough)",
+    "status_now_watermark": "2026-12-02 22:42 PT",
+    "status_now_sha256": "b73ce853a54d",
+    "status_now_sha256_12": "b73ce853a54d",
+    "this_week_crew_owner": "20-space Dining Subpanel rough-in (80A / #4 AWG Cu / 1-in EMT feeder locked; side notches & wall closure held on PG&E/breaker details)",
     "installed_on_site": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
-      "Panel bought and reported on site by Tisa",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…",
-      "**`Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, prior check):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
+      "Panel bought and reported on site by Tisa on November 7",
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (Nov 30, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…",
+      "**`Dining Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, Dec 2, 2026 15:37 PT):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
     ],
-    "verified_installed": [
+    "reported_installed": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
-      "Panel bought and reported on site by Tisa",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…",
-      "**`Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, prior check):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
+      "Panel bought and reported on site by Tisa on November 7",
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (Nov 30, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…",
+      "**`Dining Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, Dec 2, 2026 15:37 PT):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
+    ],
+    "verified_installed": [],
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "hold:electrical:5e0b4333",
+        "text": "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded ove",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:electrical/whole-unit-electrical-master-data.json"
+        ],
+        "plan_ids": [
+          "electrical/whole-unit-electrical-master-data.json"
+        ]
+      },
+      {
+        "id": "hold:electrical:850c64af",
+        "text": "**Label, Coil & Photo:** Leave `>= 18\"` box tails, sharpie-label every Romex jacket (`#1 SA-A`..`#9 LT`) at box & panel ends, coil home runs near `Dining Subpanel` (hold side-entry cuts), and record open-wall tape measurements (photos with the tape readable are requested, not required).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:f8d3f0d2",
+        "text": "**✅ `Dining Subpanel` `80A` Feeder Locked at Dec 2 NEXT Walkthrough (`2026-12-02 15:37 PT` — PG&E / Breaker & Side-Entry Hold `6hvRcQ4XC9mr56g7` Active):** Following the Dec 2 NEXT HVAC walkthrough, the feeder to **`Dining Subpanel`** (`Eaton BRP20L125G` 125A 20-space) is **locked at `80A` (`#4 AWG` copper: `2× #4` hot, `1× #4` neutral, `1× #8` ground in `1\"` exterior EMT — retiring the earlier `100A / #3 Cu` assumption)**. PG&E service details and main/feeder breaker details (including conditional `40A -> 100A` main-breaker capacity check, side-entry conduit routing into `Dining Subpanel`, onsite `BRP20L125G` / `BRPX2A20L1F` cover coordination, and permanent attic light tie-in) remain in progress — **keep `Dining Subpanel` side-entry notches and wall closure (`6hvRcQ4XC9mr56g7`) on hold**.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:8f69ca16",
+        "text": "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded over with a kitchen cabinet planned behind it — **do NOT plan work through the back**.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:a831fbd2",
+        "text": "**`JB-COMMON` (along Attic Catwalk Spine):** Consolidates `#10` (`20A` `YELLOW 12/2`) common-room branches (`L2/L5/H1`, `B1–B5`, and separate labeled Dining `D2/D3` leg split-ready onto `Spare #17`; hold `6hvRcQ7Gmh3fG5m7` remains active on closed-wall ENT pulls).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:15f69195",
+        "text": "Current data still show `D2, D3, L2, L5, H1` vertical at `18\"` and `B1–B5` horizontal at `11-1/2\"`; the general-room device correction belongs to the root-assigned drawing author `whole_unit_electrical_update`. **No device height is changed by this record.** The reuse-or-band choice per location belongs to the electrical and room-trim owners (`unit4-xtm`). The `6hvRcQ7Gmh3fG5m7` empty-ENT hold is unchanged.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
     "active_holds": [
-      "**✅ `Subpanel` `80A` Feeder Locked at prior check NEXT Walkthrough (`2026-12-02 15:37 PT` — PG&E / Breaker & Side-Entry Hold `6hvRcQ4XC9mr56g7` Active):** Following the prior check NEXT HVAC walkthrough…",
-      "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Subpanel` are resolved. No notch dimensions or cutting method are approved."
+      "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded ove",
+      "**Label, Coil & Photo:** Leave `>= 18\"` box tails, sharpie-label every Romex jacket (`#1 SA-A`..`#9 LT`) at box & panel ends, coil home runs near `Dining Subpanel` (hold side-entry cuts), and record open-wall tape measurements (photos with the tape readable are requested, not required).",
+      "**✅ `Dining Subpanel` `80A` Feeder Locked at Dec 2 NEXT Walkthrough (`2026-12-02 15:37 PT` — PG&E / Breaker & Side-Entry Hold `6hvRcQ4XC9mr56g7` Active):** Following the Dec 2 NEXT HVAC walkthrough, the feeder to **`Dining Subpanel`** (`Eaton BRP20L125G` 125A 20-space) is **locked at `80A` (`#4 AWG` copper: `2× #4` hot, `1× #4` neutral, `1× #8` ground in `1\"` exterior EMT — retiring the earlier `100A / #3 Cu` assumption)**. PG&E service details and main/feeder breaker details (including conditional `40A -> 100A` main-breaker capacity check, side-entry conduit routing into `Dining Subpanel`, onsite `BRP20L125G` / `BRPX2A20L1F` cover coordination, and permanent attic light tie-in) remain in progress — **keep `Dining Subpanel` side-entry notches and wall closure (`6hvRcQ4XC9mr56g7`) on hold**.",
+      "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded over with a kitchen cabinet planned behind it — **do NOT plan work through the back**.",
+      "**`JB-COMMON` (along Attic Catwalk Spine):** Consolidates `#10` (`20A` `YELLOW 12/2`) common-room branches (`L2/L5/H1`, `B1–B5`, and separate labeled Dining `D2/D3` leg split-ready onto `Spare #17`; hold `6hvRcQ7Gmh3fG5m7` remains active on closed-wall ENT pulls).",
+      "Current data still show `D2, D3, L2, L5, H1` vertical at `18\"` and `B1–B5` horizontal at `11-1/2\"`; the general-room device correction belongs to the root-assigned drawing author `whole_unit_electrical_update`. **No device height is changed by this record.** The reuse-or-band choice per location belongs to the electrical and room-trim owners (`unit4-xtm`). The `6hvRcQ7Gmh3fG5m7` empty-ENT hold is unchanged."
     ],
+    "active_holds_count": 6,
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
-    "spec_sha256_12": "8b50bcd96101"
+    "spec_sha256_12": "0c310f6da0fc",
+    "source_generation": "43dcfa90976984e2"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
-    "this_week_crew_owner": "20-space Subpanel rough-in (side-entry feeder gated on HVAC walkthrough)",
+    "status_now_watermark": "2026-12-02 22:42 PT",
+    "status_now_sha256": "b73ce853a54d",
+    "status_now_sha256_12": "b73ce853a54d",
+    "this_week_crew_owner": "20-space Dining Subpanel rough-in (80A / #4 AWG Cu / 1-in EMT feeder locked; side notches & wall closure held on PG&E/breaker details)",
     "installed_on_site": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
-      "Panel bought and reported on site by Tisa",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…",
-      "**`Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, prior check):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
+      "Panel bought and reported on site by Tisa on November 7",
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (Nov 30, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…",
+      "**`Dining Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, Dec 2, 2026 15:37 PT):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
     ],
-    "verified_installed": [
+    "reported_installed": [
       "Eaton 20-space panel selected",
       "Dining-side panel location selected",
-      "Panel bought and reported on site by Tisa",
-      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (prior check):** **`15` Active `Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…",
-      "**`Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, prior check):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
+      "Panel bought and reported on site by Tisa on November 7",
+      "**Locked Whole-Unit Panel Schedule `Rev R9.3` (Nov 30, 2026):** **`15` Active `Dining Subpanel` Circuits (`#1–#10`, `#12–#16`) + `5` Open Spares (`#11`, `#17–#20`)**…",
+      "**`Dining Subpanel` `80A` feeder locked (Tisa / NEXT walkthrough, Dec 2, 2026 15:37 PT):** `80A` (`#4 AWG Cu` in `1\"` EMT — `100A / #3 Cu` retired)"
+    ],
+    "verified_installed": [],
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "hold:electrical:5e0b4333",
+        "text": "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded ove",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:electrical/whole-unit-electrical-master-data.json"
+        ],
+        "plan_ids": [
+          "electrical/whole-unit-electrical-master-data.json"
+        ]
+      },
+      {
+        "id": "hold:electrical:850c64af",
+        "text": "**Label, Coil & Photo:** Leave `>= 18\"` box tails, sharpie-label every Romex jacket (`#1 SA-A`..`#9 LT`) at box & panel ends, coil home runs near `Dining Subpanel` (hold side-entry cuts), and record open-wall tape measurements (photos with the tape readable are requested, not required).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:f8d3f0d2",
+        "text": "**✅ `Dining Subpanel` `80A` Feeder Locked at Dec 2 NEXT Walkthrough (`2026-12-02 15:37 PT` — PG&E / Breaker & Side-Entry Hold `6hvRcQ4XC9mr56g7` Active):** Following the Dec 2 NEXT HVAC walkthrough, the feeder to **`Dining Subpanel`** (`Eaton BRP20L125G` 125A 20-space) is **locked at `80A` (`#4 AWG` copper: `2× #4` hot, `1× #4` neutral, `1× #8` ground in `1\"` exterior EMT — retiring the earlier `100A / #3 Cu` assumption)**. PG&E service details and main/feeder breaker details (including conditional `40A -> 100A` main-breaker capacity check, side-entry conduit routing into `Dining Subpanel`, onsite `BRP20L125G` / `BRPX2A20L1F` cover coordination, and permanent attic light tie-in) remain in progress — **keep `Dining Subpanel` side-entry notches and wall closure (`6hvRcQ4XC9mr56g7`) on hold**.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:8f69ca16",
+        "text": "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded over with a kitchen cabinet planned behind it — **do NOT plan work through the back**.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:a831fbd2",
+        "text": "**`JB-COMMON` (along Attic Catwalk Spine):** Consolidates `#10` (`20A` `YELLOW 12/2`) common-room branches (`L2/L5/H1`, `B1–B5`, and separate labeled Dining `D2/D3` leg split-ready onto `Spare #17`; hold `6hvRcQ7Gmh3fG5m7` remains active on closed-wall ENT pulls).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:electrical:15f69195",
+        "text": "Current data still show `D2, D3, L2, L5, H1` vertical at `18\"` and `B1–B5` horizontal at `11-1/2\"`; the general-room device correction belongs to the root-assigned drawing author `whole_unit_electrical_update`. **No device height is changed by this record.** The reuse-or-band choice per location belongs to the electrical and room-trim owners (`unit4-xtm`). The `6hvRcQ7Gmh3fG5m7` empty-ENT hold is unchanged.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
     "active_holds": [
-      "**✅ `Subpanel` `80A` Feeder Locked at prior check NEXT Walkthrough (`2026-12-02 15:37 PT` — PG&E / Breaker & Side-Entry Hold `6hvRcQ4XC9mr56g7` Active):** Following the prior check NEXT HVAC walkthrough…",
-      "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Subpanel` are resolved. No notch dimensions or cutting method are approved."
+      "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded ove",
+      "**Label, Coil & Photo:** Leave `>= 18\"` box tails, sharpie-label every Romex jacket (`#1 SA-A`..`#9 LT`) at box & panel ends, coil home runs near `Dining Subpanel` (hold side-entry cuts), and record open-wall tape measurements (photos with the tape readable are requested, not required).",
+      "**✅ `Dining Subpanel` `80A` Feeder Locked at Dec 2 NEXT Walkthrough (`2026-12-02 15:37 PT` — PG&E / Breaker & Side-Entry Hold `6hvRcQ4XC9mr56g7` Active):** Following the Dec 2 NEXT HVAC walkthrough, the feeder to **`Dining Subpanel`** (`Eaton BRP20L125G` 125A 20-space) is **locked at `80A` (`#4 AWG` copper: `2× #4` hot, `1× #4` neutral, `1× #8` ground in `1\"` exterior EMT — retiring the earlier `100A / #3 Cu` assumption)**. PG&E service details and main/feeder breaker details (including conditional `40A -> 100A` main-breaker capacity check, side-entry conduit routing into `Dining Subpanel`, onsite `BRP20L125G` / `BRPX2A20L1F` cover coordination, and permanent attic light tie-in) remain in progress — **keep `Dining Subpanel` side-entry notches and wall closure (`6hvRcQ4XC9mr56g7`) on hold**.",
+      "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded over with a kitchen cabinet planned behind it — **do NOT plan work through the back**.",
+      "**`JB-COMMON` (along Attic Catwalk Spine):** Consolidates `#10` (`20A` `YELLOW 12/2`) common-room branches (`L2/L5/H1`, `B1–B5`, and separate labeled Dining `D2/D3` leg split-ready onto `Spare #17`; hold `6hvRcQ7Gmh3fG5m7` remains active on closed-wall ENT pulls).",
+      "Current data still show `D2, D3, L2, L5, H1` vertical at `18\"` and `B1–B5` horizontal at `11-1/2\"`; the general-room device correction belongs to the root-assigned drawing author `whole_unit_electrical_update`. **No device height is changed by this record.** The reuse-or-band choice per location belongs to the electrical and room-trim owners (`unit4-xtm`). The `6hvRcQ7Gmh3fG5m7` empty-ENT hold is unchanged."
     ],
+    "active_holds_count": 6,
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
-    "spec_sha256_12": "8b50bcd96101"
+    "spec_sha256_12": "0c310f6da0fc",
+    "source_generation": "43dcfa90976984e2"
   },
   "active_holds": [
     "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded ove"
