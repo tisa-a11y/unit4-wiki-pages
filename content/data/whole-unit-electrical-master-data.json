@@ -693,7 +693,7 @@
       "feeder_reconciliation_note": "Feeder locked at 80A (#4 AWG Cu in 1 in exterior EMT — retiring 100A / #3 Cu); keep side-entry notches & wall closure on hold pending PG&E service and main/feeder breaker details.",
       "provenance": "owner-locked",
       "cable_entry_coordination": {
-        "source_receipt": "to-triage/2026-12-04_1607_agent_attic-electrical-spine-and-circuit-retirement-receipt.md",
+        "source_record": "to-triage/2026-12-04_1607_agent_attic-electrical-spine-and-circuit-retirement-receipt.md",
         "source_status": "owner_direction",
         "connector_capacity_preference": [
           1,
