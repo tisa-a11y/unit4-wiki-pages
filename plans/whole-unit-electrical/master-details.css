@@ -75,3 +75,8 @@ u4-master-details h2{margin:0 0 .6rem;font-size:1.1rem}
 .master-detail-body .lighting-tree .tree-loads{padding:0}}
 
 .master-detail-body .lighting-tree .tree-source,.master-detail-body .lighting-tree li:nth-child(even){color:#203b30}
+
+.master-detail-body.kitchen-route-atlas .kitchen-planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.master-detail-body.kitchen-route-atlas .kitchen-planes svg{min-width:0;width:100%;height:auto;max-height:17rem}
+.master-detail-body.kitchen-route-atlas article{border-top:2px solid #698171;padding-top:.4rem}
+@media(max-width:800px){.master-detail-body.kitchen-route-atlas .kitchen-planes{grid-template-columns:1fr}}

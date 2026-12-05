@@ -1216,27 +1216,36 @@
         "S1",
         "S2"
       ],
-      "route_kind": "in_wall_bore_band",
+      "route_kind": "attic_via_jb",
       "bore_band_aff_in": 30.0,
-      "homerun_route": "Subpanel -> SE corner in-wall 30\" bore band (behind base cabinets) -> riser to S1 (24\" W, LINE) -> riser to S2 (62\" W* HOLD verify 87\"/90\" CL, LOAD)",
+      "homerun_route": "From the Dining Subpanel via accessible JB-KIT-SOUTH, then vertically down to S1. Check framing and the full-L measurements. S1 GFCI receives feed at LINE; its LOAD feeds the protected S2 receptacle.",
       "homerun_points_in": [
         [
           147.0,
           213.75
         ],
         [
-          147.0,
-          234.0
+          147,
+          204
+        ],
+        [
+          92,
+          204
         ],
         [
           123.0,
-          234.0
+          204
         ],
         [
-          85.0,
-          234.0
+          123,
+          234
+        ],
+        [
+          85,
+          234
         ]
-      ]
+      ],
+      "jbox_id": "JB-KIT-SOUTH"
     },
     {
       "space": 3,
@@ -1265,9 +1274,9 @@
         "W2"
       ],
       "route_kind": "attic_jb_then_in_wall",
-      "jbox_id": "JB-KIT",
+      "jbox_id": "JB-KIT-WEST",
       "bore_band_aff_in": 50.0,
-      "homerun_route": "Subpanel up to Attic -> JB-KIT (84\", 152\") -> drop down West X=31.5\" wall to W1 (9\" N, LINE, ~1\" tile ring) -> 50\" bore band -> W2 (57\" N, LOAD, ~1\" tile ring)",
+      "homerun_route": "Subpanel up to Attic -> JB-KIT-WEST -> drop down West X=31.5\" wall to W1 (9\" N, LINE, ~1\" tile ring) -> 50\" bore band -> W2 (57\" N, LOAD, ~1\" tile ring)",
       "homerun_points_in": [
         [
           147.0,
@@ -1351,23 +1360,32 @@
       "devices": [
         "DW-L"
       ],
-      "route_kind": "in_wall_bore_band",
+      "route_kind": "attic_via_jb",
       "bore_band_aff_in": 24.0,
-      "homerun_route": "Subpanel -> SE corner in-wall 24\" bore band -> Under-Sink 2-Gang LEFT yoke (76\" W* HOLD, 14\" AFF)",
+      "homerun_route": "Dining Subpanel → accessible JB-KIT-SOUTH → vertical drop to left dishwasher GFCI LINE. Framing and full-L dimensions still need field verification.",
       "homerun_points_in": [
         [
           147.0,
           213.75
         ],
         [
-          147.0,
-          234.0
+          147,
+          204
+        ],
+        [
+          92,
+          204
         ],
         [
           71.0,
-          234.0
+          204
+        ],
+        [
+          71,
+          234
         ]
-      ]
+      ],
+      "jbox_id": "JB-KIT-SOUTH"
     },
     {
       "space": 6,
@@ -1395,23 +1413,32 @@
         "GD-R",
         "GD-AIR"
       ],
-      "route_kind": "in_wall_bore_band",
+      "route_kind": "attic_via_jb",
       "bore_band_aff_in": 26.0,
-      "homerun_route": "Subpanel -> SE corner in-wall 26\" bore band -> Under-Sink 2-Gang RIGHT yoke (76\" W* HOLD, 14\" AFF) + clear pneumatic air tube to deck button (90\" W*, 36\" deck)",
+      "homerun_route": "Dining Subpanel → accessible JB-KIT-SOUTH → vertical drop to right disposal GFCI LINE. Framing and full-L dimensions still need field verification.",
       "homerun_points_in": [
         [
           147.0,
           213.75
         ],
         [
-          147.0,
-          234.0
+          147,
+          204
+        ],
+        [
+          92,
+          204
         ],
         [
           71.0,
-          234.0
+          204
+        ],
+        [
+          71,
+          234
         ]
-      ]
+      ],
+      "jbox_id": "JB-KIT-SOUTH"
     },
     {
       "space": 7,
@@ -1440,8 +1467,8 @@
         "RG-1"
       ],
       "route_kind": "attic_via_jb",
-      "jbox_id": "JB-KIT",
-      "homerun_route": "Subpanel up to Attic -> JB-KIT (84\", 152\") -> drop down West X=31.5\" wall to low Viking pocket RG-1 (33\" N, 3\" AFF)",
+      "jbox_id": "JB-KIT-WEST",
+      "homerun_route": "Subpanel up to Attic -> JB-KIT-WEST -> drop down West X=31.5\" wall to low Viking pocket RG-1 (33\" N, 3\" AFF)",
       "homerun_points_in": [
         [
           147.0,
@@ -1484,8 +1511,8 @@
         "HD-1"
       ],
       "route_kind": "attic_via_jb",
-      "jbox_id": "JB-KIT",
-      "homerun_route": "Subpanel up to Attic -> JB-KIT (84\", 152\") -> drop down West X=31.5\" wall -> flush 1-gang 2\"×3\" HD-1 (33\" ± 2-1/4\" N, 83\"–86\" AFF, ~1\" proud)",
+      "jbox_id": "JB-KIT-WEST",
+      "homerun_route": "Subpanel up to Attic -> JB-KIT-WEST -> drop down West X=31.5\" wall -> flush 1-gang 2\"×3\" HD-1 (33\" ± 2-1/4\" N, 83\"–86\" AFF, ~1\" proud)",
       "homerun_points_in": [
         [
           147.0,
@@ -1567,7 +1594,8 @@
         ]
       ],
       "allocation_status": "design_proposal_installation_unverified",
-      "homerun_points_state": "Legacy drawing coordinates apply to the original route only; new routes are schematic pending field mapping."
+      "homerun_points_state": "Legacy drawing coordinates apply to the original route only; new routes are schematic pending field mapping.",
+      "jbox_id": "JB-KIT-LIGHT"
     },
     {
       "space": 10,
@@ -4400,7 +4428,32 @@
         11,
         19,
         20
-      ]
+      ],
+      "kitchen_interface": {
+        "source_revision": "4bea53d35ba8a69c083ce4afe677b0912e9a7aae",
+        "source": "kitchen-electrical-plan-data.json · planned_wire_routes, accessible_attic_jboxes, kitchen_devices",
+        "east_in_wall": [
+          1,
+          4
+        ],
+        "attic_groups": {
+          "JB-KIT-WEST": [
+            3,
+            7,
+            8
+          ],
+          "JB-KIT-SOUTH": [
+            2,
+            5,
+            6
+          ],
+          "JB-KIT-LIGHT": [
+            9
+          ]
+        },
+        "staging_status": "Recorded design routes. Exposed framing, box positions, bore/drop locations and shared-path coincidence with the non-kitchen spine require field coordination.",
+        "lighting": "#9 kitchen control branch shares the planned non-bathroom lighting circuit. JB-KIT-LIGHT remains its kitchen junction."
+      }
     }
   },
   "owner_direction_2026_12_04_outlet_band_and_wall_access": {
@@ -4728,55 +4781,63 @@
       "sp": 2,
       "id": "SA-B",
       "wire_spec": "12/2 NM-B Yellow (20A)",
-      "medium": "open_stud_bore",
+      "medium": "attic_drop",
       "color": "#B45309",
-      "bore_band_aff": "30 in AFF (30-3/4 in off bare subfloor) low cabinet-back bore band",
+      "bore_band_aff": null,
       "waypoints_in": [
         [
           147.0,
           213.75
         ],
         [
-          144.5,
-          213.75
+          147,
+          204
         ],
         [
-          144.5,
-          231.5
+          92,
+          204
         ],
         [
           123.0,
-          231.5
+          204
         ],
         [
-          85.0,
-          231.5
+          123,
+          234
+        ],
+        [
+          85,
+          234
         ]
       ],
       "hold_active": true,
-      "en": "Route at 30 in AFF (30-3/4 in bare wood) behind base cabinets from lower Subpanel bay around SE corner (0 in) along South studs to South 1 (24 in W, LINE GFCI @ 44 in) -> LOAD to South 2 (62 in W*). Hold S2 fastening until South window centerline clears.",
-      "es": "Tender a 30 pulg. AFF (30-3/4 pulg. desde subpiso) tras gabinetes bajos dando vuelta en esquina SE (0 pulg.) por muro Sur hacia Sur 1 (24 pulg. O, GFCI LINE @ 44 pulg.) -> LOAD a Sur 2 (62 pulg. O*). Pausar S2 hasta confirmar eje de ventana.",
-      "ru": "Трасса на 30\" AFF за нижними тумбами от щита через угол ЮВ (0\") вдоль южной стены к South 1 (24\" З, УЗО LINE @ 44\") -> LOAD к South 2 (62\" З*). Не крепить S2 до проверки оси окна.",
+      "en": "From the Dining Subpanel via accessible JB-KIT-SOUTH, then vertically down to S1. Check framing and the full-L measurements. S1 GFCI receives feed at LINE; its LOAD feeds the protected S2 receptacle.",
+      "es": "Del subtablero por JB-KIT-SOUTH accesible; bajada vertical a S1. Verifica la estructura y las cotas de la L. S1: alimentación a LINE del GFCI; su salida LOAD alimenta el contacto protegido S2.",
+      "ru": "От щита через доступную JB-KIT-SOUTH вертикально к S1. Сверьте каркас и замеры. S1: ввод LINE GFCI; его выход LOAD питает защищённую розетку S2.",
       "waypoints": [
         [
           147.0,
           213.75
         ],
         [
-          144.5,
-          213.75
+          147,
+          204
         ],
         [
-          144.5,
-          231.5
+          92,
+          204
         ],
         [
           123.0,
-          231.5
+          204
         ],
         [
-          85.0,
-          231.5
+          123,
+          234
+        ],
+        [
+          85,
+          234
         ]
       ],
       "wire_gauge_awg": "12/2",
@@ -4785,7 +4846,7 @@
       "cut_length_ft": 26.0,
       "box_type": "Deep 1-gang 22 cu in",
       "mud_ring_in": "1/2\" drywall",
-      "from_node": "Subpanel (#2)",
+      "from_node": "Dining Subpanel (#2)",
       "to_node": "Kitchen South Counter S1 -> S2",
       "wall_id": "south"
     },
@@ -4823,7 +4884,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Rise through East top plate at 33 in N (clear of Subpanel header) -> strap West along ceiling joists to Kitchen Attic J-Box -> drop to West 1 (9 in N, LINE GFCI) -> LOAD bore at 50 in AFF to West 2 (57 in N, 1 in rings).",
+      "en": "Rise through East top plate at 33 in N (clear of Subpanel header) -> strap West along ceiling joists to JB-KIT-WEST -> drop to West 1 (9 in N, LINE GFCI) -> LOAD bore at 50 in AFF to West 2 (57 in N, 1 in rings).",
       "es": "Subir por solera Este en 33 pulg. N (fuera del cabezal 13–27.5 pulg. del Subtablero) -> engrapar al Oeste por vigas hacia Caja Ático Cocina -> bajar por muro Oeste a Oeste 1 (9 pulg. N, GFCI LINE) -> LOAD a 50 pulg. AFF hacia Oeste 2 (57 pulg. N, aros 1 pulg.).",
       "ru": "Подъём через верхнюю обвязку востока на 33\" С -> по балкам в Kitchen JB -> спуск по западу к West 1 (9\" С, УЗО LINE) -> LOAD на 50\" AFF к West 2 (57\" С, рамки 1\" под плитку).",
       "waypoints": [
@@ -4915,47 +4976,55 @@
       "sp": 5,
       "id": "DW",
       "wire_spec": "12/2 NM-B Yellow (20A)",
-      "medium": "open_stud_bore",
+      "medium": "attic_drop",
       "color": "#2563EB",
-      "bore_band_aff": "24 in AFF (24-3/4 in off bare subfloor) South low bore band",
+      "bore_band_aff": null,
       "waypoints_in": [
         [
           147.0,
           213.75
         ],
         [
-          142.0,
-          213.75
+          147,
+          204
         ],
         [
-          142.0,
-          234.25
+          92,
+          204
         ],
         [
           71.0,
-          234.25
+          204
+        ],
+        [
+          71,
+          234
         ]
       ],
       "hold_active": true,
-      "en": "Dedicated 12/2 Yellow from Under-Sink 2-Gang LEFT yoke (76 in W*, 14 in AFF, 20A Slim GFCI LINE-only) bores East along South studs at 24 in AFF (clear of 48–72 in DW bay and plumbing) around SE corner to Subpanel.",
-      "es": "Línea dedicada 12/2 Amarillo desde caja doble bajo tarja lado IZQ. (76 pulg. O*, 14 pulg. AFF, GFCI 20A solo LINE) corre al Este a 24 pulg. AFF (fuera del claro 48–72 pulg. de lavavajillas) hacia el Subtablero.",
-      "ru": "Выделенный 12/2 жёлтый от двойной коробки под мойкой ЛЕВ. (76\" З*, 14\" AFF, УЗО 20А только LINE) идёт на восток на 24\" AFF мимо ниши ПММ через угол ЮВ к щиту.",
+      "en": "Dining Subpanel → accessible JB-KIT-SOUTH → vertical drop to left dishwasher GFCI LINE. Framing and full-L dimensions still need field verification.",
+      "es": "Subtablero del comedor → JB-KIT-SOUTH accesible → bajada vertical a GFCI izquierdo del lavavajillas. Verificar estructura y L completa.",
+      "ru": "Щит столовой → JB-KIT-SOUTH → вертикальный спуск. Сверьте каркас и замеры.",
       "waypoints": [
         [
           147.0,
           213.75
         ],
         [
-          142.0,
-          213.75
+          147,
+          204
         ],
         [
-          142.0,
-          234.25
+          92,
+          204
         ],
         [
           71.0,
-          234.25
+          204
+        ],
+        [
+          71,
+          234
         ]
       ],
       "wire_gauge_awg": "12/2",
@@ -4964,7 +5033,7 @@
       "cut_length_ft": 24.0,
       "box_type": "Deep 2-gang 34 cu in",
       "mud_ring_in": "1/2\" drywall",
-      "from_node": "Subpanel (#5)",
+      "from_node": "Dining Subpanel (#5)",
       "to_node": "Under-Sink 2-Gang Left Yoke (DW)",
       "wall_id": "south"
     },
@@ -4972,47 +5041,55 @@
       "sp": 6,
       "id": "GD",
       "wire_spec": "14/2 NM-B White (15A)",
-      "medium": "open_stud_bore",
+      "medium": "attic_drop",
       "color": "#3B82F6",
-      "bore_band_aff": "22 in AFF (22-3/4 in off bare subfloor) South low bore band — separate neutral",
+      "bore_band_aff": null,
       "waypoints_in": [
         [
           147.0,
           213.75
         ],
         [
-          142.5,
-          213.75
+          147,
+          204
         ],
         [
-          142.5,
-          234.25
+          92,
+          204
         ],
         [
           71.0,
-          234.25
+          204
+        ],
+        [
+          71,
+          234
         ]
       ],
       "hold_active": true,
-      "en": "Dedicated 14/2 White (100% separate neutral from #5!) from Under-Sink 2-Gang RIGHT yoke (76 in W*, 14 in AFF, 15A Slim GFCI LINE-only) bores East at 22 in AFF around SE corner to Subpanel; air tube goes to 90 in W* counter button.",
-      "es": "Línea dedicada 14/2 Blanco (neutro 100% separado de #5) desde caja doble lado DER. (76 pulg. O*, 14 pulg. AFF, GFCI 15A solo LINE) corre al Este a 22 pulg. AFF al Subtablero; manguera de aire sube al botón en 90 pulg. O*.",
-      "ru": "Выделенный 14/2 белый (отдельная нейтраль от #5!) от двойной коробки ПРАВ. (76\" З*, 14\" AFF, УЗО 15А только LINE) идёт на 22\" AFF вдоль юга к щиту; пневмокнопка на 90\" З*.",
+      "en": "Dining Subpanel → accessible JB-KIT-SOUTH → vertical drop to right disposal GFCI LINE. Framing and full-L dimensions still need field verification.",
+      "es": "Subtablero del comedor → JB-KIT-SOUTH accesible → bajada vertical a GFCI derecho del triturador. Verificar estructura y L completa.",
+      "ru": "Щит столовой → JB-KIT-SOUTH → вертикальный спуск. Сверьте каркас и замеры.",
       "waypoints": [
         [
           147.0,
           213.75
         ],
         [
-          142.5,
-          213.75
+          147,
+          204
         ],
         [
-          142.5,
-          234.25
+          92,
+          204
         ],
         [
           71.0,
-          234.25
+          204
+        ],
+        [
+          71,
+          234
         ]
       ],
       "wire_gauge_awg": "14/2",
@@ -5021,7 +5098,7 @@
       "cut_length_ft": 24.0,
       "box_type": "Deep 2-gang 34 cu in",
       "mud_ring_in": "1/2\" drywall",
-      "from_node": "Subpanel (#6)",
+      "from_node": "Dining Subpanel (#6)",
       "to_node": "Under-Sink 2-Gang Right Yoke (GD)",
       "wall_id": "south"
     },
@@ -5051,7 +5128,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White from RG-1 (33 in N, 3 in AFF recessed box inside low Viking rear pocket on BRN115A1CS Panel DF) rises straight up open West stud bay (>=6 in clear of 6 in hood duct) -> Kitchen Attic J-Box -> East along joists -> Subpanel.",
+      "en": "Dedicated 14/2 White from RG-1 (33 in N, 3 in AFF recessed box inside low Viking rear pocket on BRN115A1CS Panel DF) rises straight up open West stud bay (>=6 in clear of 6 in hood duct) -> JB-KIT-WEST -> East along joists -> Subpanel.",
       "es": "Línea dedicada 14/2 Blanco desde RG-1 (33 pulg. N, 3 pulg. AFF empotrado tras estufa Viking en BRN115A1CS) sube vertical por muro Oeste (>=6 pulg. lejos del ducto de 6 pulg.) -> Caja Ático Cocina -> vigas al Este -> Subtablero.",
       "ru": "Выделенный 14/2 белый от RG-1 (33\" С, 3\" AFF в нижней нише плиты Viking) поднимается по западу (>=6\" от воздуховода 6\") -> Kitchen JB -> по балкам на восток -> к щиту.",
       "waypoints": [
@@ -5112,7 +5189,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White from HD-1 flush 1-gang 2x3 box (~1 in proud @ 33 ± 2-1/4 in N, 83–86 in AFF inside 8-5/8 in Zephyr chimney) rises into Attic (keeping 8–10 in center duct bay clear) -> Kitchen Attic J-Box -> Subpanel (BRN115AFC + BRLWCS lock-off).",
+      "en": "Dedicated 14/2 White from HD-1 flush 1-gang 2x3 box (~1 in proud @ 33 ± 2-1/4 in N, 83–86 in AFF inside 8-5/8 in Zephyr chimney) rises into Attic (keeping 8–10 in center duct bay clear) -> JB-KIT-WEST -> Subpanel (BRN115AFC + BRLWCS lock-off).",
       "es": "Línea dedicada 14/2 Blanco desde caja 1-gang 2x3 (~1 pulg. afuera @ 33 ± 2-1/4 pulg. N, 83–86 pulg. AFF dentro del cubreducto Zephyr) sube al ático (dejando libre el claro central de 8–10 pulg.) -> Caja Cocina -> Subtablero (bloqueo BRLWCS).",
       "ru": "Выделенный 14/2 белый от коробки 1-gang 2x3 (~1\" выступ @ 33 ± 2-1/4\" С, 83–86\" AFF внутри кожуха Zephyr) уходит на чердак (не перекрывая шахту 8–10\") -> Kitchen JB -> к щиту (фиксатор BRLWCS).",
       "waypoints": [
