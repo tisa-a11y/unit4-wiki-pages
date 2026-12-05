@@ -1,0 +1,14 @@
+u4-master-details{display:block;margin:.8rem 0 1rem;padding:1rem;background:var(--card-bg, Canvas);color:var(--text,CanvasText);border:1px solid #82938c;border-radius:.55rem}
+u4-master-details h2{margin:0 0 .6rem;font-size:1.1rem}
+.master-detail-nav{display:flex;gap:.4rem;flex-wrap:wrap}
+.master-detail-nav button[aria-expanded=true]{outline:2px solid currentColor}
+.master-detail-region:not(:empty){margin-top:1rem}
+.master-detail-body{display:block;max-width:100%;overflow:auto}
+.master-detail-body h1{font-size:1.3rem;line-height:1.2}
+.master-detail-body p,.master-detail-body h2{margin:.6rem 0}
+.master-detail-body svg{width:100%;height:auto;min-width:28rem;background:white;border-radius:4px}
+.master-detail-body .detail-locator svg{min-width:0;max-width:40rem}
+.master-detail-body table{border-collapse:collapse;min-width:28rem;width:100%;font-size:.9rem}
+.master-detail-body th,.master-detail-body td{border:1px solid #87968f;text-align:left;padding:.35rem}
+.master-detail-body select{display:block;max-width:100%;margin:.6rem 0;padding:.4rem;font:inherit}
+.master-detail-body footer{font-size:.8rem;margin:1rem 0}

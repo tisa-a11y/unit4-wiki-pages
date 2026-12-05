@@ -267,9 +267,12 @@
         "alt": 41.0
       },
       "common_room_outlet_height_aff_in": {
-        "default": 18.0,
-        "alt": 11.5,
-        "open_question_note": "living-dining/SPEC.md L23 & electrical/SPEC.md L55: 18\" vertical inside lower picture-frame panels (13.5\"–31\"/37\") vs. 11.5\" horizontal in 4\" stile band above 9.5\" baseboard."
+        "rule_ref": "owner_direction_2026_12_04_outlet_band_and_wall_access.outlet_band",
+        "finished_gap_in": 4,
+        "reference": "finished baseboard top and lower trim edge at outlet",
+        "modeled_center_aff_in_if_matching_edges": 11.5,
+        "per_device_application": "Identify actual trim band; field height remains unverified. No global toggle or alternate applies.",
+        "laundry_only_aff_in": 18
       },
       "show_hold_zones": {
         "default": true
@@ -682,7 +685,50 @@
         "code_ref": "2025 CEC / NEC 110.26(A)"
       },
       "feeder_reconciliation_note": "Feeder locked at 80A (#4 AWG Cu in 1 in exterior EMT — retiring 100A / #3 Cu); keep side-entry notches & wall closure on hold pending PG&E service and main/feeder breaker details.",
-      "provenance": "owner-locked"
+      "provenance": "owner-locked",
+      "cable_entry_coordination": {
+        "source_receipt": "to-triage/2026-12-04_1607_agent_attic-electrical-spine-and-circuit-retirement-receipt.md",
+        "source_status": "owner_direction",
+        "connector_capacity_preference": [
+          1,
+          2
+        ],
+        "ko_availability": "Owner reports sufficient available knockouts; counts and physical positions have not been verified.",
+        "physical_ko_assignments": null,
+        "installed_connector_models": null,
+        "actual_neutral_and_ground_terminal_ratings": null,
+        "coordination_sheet": "E-02A",
+        "source_manufacturer_links": [
+          "https://www.eaton.com/us/en-us/skuPage.BRP20L125G.html",
+          "https://www.aifittings.com/media/spec-sheets/NM942.pdf"
+        ],
+        "ordered_snap_in_connector_trade_sizes_in": [
+          0.5,
+          0.75
+        ],
+        "ordered_items_status": "Ordered; model, quantities and receipt unverified.",
+        "future_wiring_access": {
+          "direction": "Provide an empty spare raceway to the Subpanel for future wiring without reopening finished walls.",
+          "actor": "Tisa",
+          "evidence": "Direct owner direction December 4, 2026, relayed during plan authoring.",
+          "endpoint_at_panel": "Subpanel",
+          "far_endpoint": null,
+          "possible_far_endpoint": "An accessible pull point at the attic spine is a design option only.",
+          "route": null,
+          "quantity": null,
+          "trade_size": null,
+          "length": null,
+          "fittings": null,
+          "support": null,
+          "future_capacity": null,
+          "coordination": "Map reserved entries and spare breaker spaces at the actual enclosure. Confirm route access, pull allowances, approved fittings and locally applicable installation conditions. Keep tube empty through inspection. No circuit assignment or purchased tube is recorded.",
+          "material_selected": null,
+          "owner_term": "smurf tubes",
+          "material_basis": "San Francisco Electrical Code section 362.10 does not establish ENT as allowed on the proposed wood-frame route. Select a permitted raceway after verifying the actual route, location, fittings and listing.",
+          "material_source": "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_building/0-0-0-85001",
+          "intended_future_cable": "NM-B (Romex), per Tisa. Future cable dimensions, count, bends and pull allowances remain to be established. No wire installation or order now."
+        }
+      }
     },
     "attic_hatch_door4": {
       "id": "HATCH",
@@ -1388,9 +1434,9 @@
       "breaker_type": "15A 1P Combination AFCI (Zero GFCI)",
       "eaton_breaker_sku": "BRN115AFCS",
       "name": {
-        "en": "Hardwired 120V Interconnected Smoke/CO Alarms + Aux Attic Light Split via JB-SMOKE-LT (Existing K&T Switches Untouched)",
-        "es": "Detectores Humo/CO 120V Interconectados 14/3 + Luz Auxiliar vía JB-SMOKE-LT (Apagadores K&T Intactos)",
-        "ru": "Проводные датчики дыма/CO 120В (14/3) + доп. свет через JB-SMOKE-LT (существующие выключатели без изменений)"
+        "en": "Hardwired 120V Interconnected Smoke/CO Alarms + Aux Attic Light Split via JB-SMOKE-LT",
+        "es": "Detectores Humo/CO 120V Interconectados 14/3 + Luz Auxiliar vía JB-SMOKE-LT",
+        "ru": "Проводные датчики дыма/CO 120В (14/3) + доп. свет через JB-SMOKE-LT"
       },
       "devices": [
         "JB-SMOKE-LT",
@@ -1652,9 +1698,9 @@
     "subpanel_spaces_used": 0,
     "marker_style": "dashed_circle",
     "summary": {
-      "en": "All reused pre-existing room outlets (D1, D4, L1, L3, L4) and original ceiling lights / 3-way switches in Living, Dining, Bedroom, and Hallway remain on the Existing Panel (0 spaces on new 20-space Eaton subpanel).",
-      "es": "Todos los contactos existentes reusados (D1, D4, L1, L3, L4) y luces/apagadores originales en Sala, Comedor, Recámara y Pasillo siguen en el Tablero Existente (0 espacios en el nuevo tablero Eaton).",
-      "ru": "Все сохранённые розетки (D1, D4, L1, L3, L4) и старый свет/проходные выключатели в Гостиной, Столовой, Спальне и Коридоре остаются на существующем щите (0 мест в новом щите Eaton)."
+      "en": "Current direction (Tisa, 2026-12-04): retire all existing (old-panel) circuits except the existing laundry-closet light circuit (breaker label and trace unverified). Nothing is de-energized or disconnected by this record. Re-feed of the formerly reused devices is unresolved; no new circuit or subpanel space is assigned. The labels below are the historical, pending re-feed mapping list.",
+      "es": "Dirección actual (Tisa, 2026-12-04): retirar todos los circuitos existentes (tablero viejo) excepto el circuito existente de la luz del clóset de lavandería (número de pastilla y trazado sin verificar). Este registro no desenergiza ni desconecta nada. La nueva alimentación de los dispositivos antes reutilizados está pendiente; no se asigna ningún circuito ni espacio nuevo. Las etiquetas de abajo son la lista histórica pendiente de mapeo.",
+      "ru": "Текущее решение (Тиса, 2026-12-04): вывести из работы все существующие линии старого щита, кроме существующей линии света в кладовой прачечной (номер автомата и трасса не проверены). Эта запись ничего не обесточивает и не отключает. Новое питание ранее сохранённых устройств не определено; новые линии и места в щите не назначены. Метки ниже — исторический список для будущего сопоставления."
     },
     "reused_outlets": [
       "D1",
@@ -1674,7 +1720,29 @@
       "HL2",
       "HSW1",
       "HSW2"
-    ]
+    ],
+    "direction_2026_12_04": {
+      "status": "owner_direction_reported_not_executed",
+      "source": "Tisa direct report 2026-12-04 via PM/oversight route; receipt to-triage/2026-12-04_1607_agent_attic-electrical-spine-and-circuit-retirement-receipt.md",
+      "quote": [
+        "we've decided to retire all the circuits except for the one serving the closet",
+        "the laundry closet room. that one is the only one where the light is being kept."
+      ],
+      "en": "Current direction: retire all existing (old-panel) circuits except the existing laundry-closet light circuit. The blanket reuse in `summary` and the reused_outlets / reused_lighting_and_switches labels is stale and is not evidence for the kept circuit. Nothing is de-energized, disconnected, retired or re-fed by this note.",
+      "retained_existing_circuit": {
+        "serves": "laundry closet light (existing)",
+        "breaker_label": null,
+        "physical_trace": null,
+        "distinct_from": "new #14 LAUN LG WashTower circuit (not an old circuit)",
+        "other_devices_retained": "none stated"
+      },
+      "unresolved": [
+        "breaker number/label and physical trace of the kept laundry-closet light circuit",
+        "how the formerly reused devices are fed after retirement (no new circuit, space, J-box or branch assigned)",
+        "actual retirement / de-energization (not done by this note)"
+      ]
+    },
+    "labels_status": "historical_superseded_2026_12_04_pending_refeed_mapping"
   },
   "life_safety_smoke_co": {
     "subpanel_spaces_used": 1,
@@ -2387,7 +2455,7 @@
             99.0
           ]
         },
-        "outlet_height_check": "18\" AFF places vertical outlet inside lower panel (above 13.5\" rail); 11-1/2\" AFF places horizontal outlet in 4\" stile band (9.5\"–13.5\"). Confirm with Tisa before cutting plaster.",
+        "outlet_height_check": "Tisa 2026-12-04: outlets in the band between the finished baseboard top and the lower trim edge are horizontal, visible faceplate centred in that finished clear gap (modeled 9.5\"–13.5\" gives 11.5\" only if the finished edges match). Not the 37\"–41\" frame gap. Per-outlet application and field positions are open; device heights are unchanged by this note.",
         "locked_room_split": "Living & Dining LOCKED on Option A (no chair rail: lowers 13.5–37 in, 4 in gap, uppers 41–99 in); Bedroom LOCKED separately on Option B (with 2 in chair rail at 35–37 in AFF)."
       },
       "walls_in": {
@@ -2464,8 +2532,7 @@
           "datum": "E of NW corner",
           "measure_boundary": "aff",
           "station_in": 118.0,
-          "aff_in": 18.0,
-          "alt_aff_in": 11.5,
+          "aff_in": null,
           "x_in": 265.0,
           "y_in": 142.0,
           "hold": "HOLD empty ENT 6hvRcQ7Gmh3fG5m7",
@@ -2475,7 +2542,8 @@
             "en": "D2 — New Plain White TR Duplex (#10 Empty ENT HOLD · split-ready #17 SABC)",
             "es": "D2 — Contacto Nuevo Blanco TR (#10 PAUSA ENT · listo para #17)",
             "ru": "D2 — Новая белая розетка TR (#10 ПАУЗА ENT · резерв #17)"
-          }
+          },
+          "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only."
         },
         {
           "id": "D3",
@@ -2486,8 +2554,7 @@
           "datum": "E of SW corner",
           "measure_boundary": "aff",
           "station_in": 26.0,
-          "aff_in": 18.0,
-          "alt_aff_in": 11.5,
+          "aff_in": null,
           "x_in": 173.0,
           "y_in": 297.75,
           "hold": "HOLD empty ENT 6hvRcQ7Gmh3fG5m7",
@@ -2497,7 +2564,8 @@
             "en": "D3 — New Plain White TR Duplex (#10 Empty ENT HOLD · split-ready #17 SABC)",
             "es": "D3 — Contacto Nuevo Blanco TR (#10 PAUSA ENT · listo para #17)",
             "ru": "D3 — Новая белая розетка TR (#10 ПАУЗА ENT · резерв #17)"
-          }
+          },
+          "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only."
         },
         {
           "id": "D4",
@@ -2546,8 +2614,7 @@
           "datum": "E of NW corner",
           "measure_boundary": "aff",
           "station_in": 127.0,
-          "aff_in": 18.0,
-          "alt_aff_in": 11.5,
+          "aff_in": null,
           "x_in": 421.0,
           "y_in": 142.0,
           "hold": "HOLD empty ENT 6hvRcQ7Gmh3fG5m7",
@@ -2556,7 +2623,8 @@
             "en": "L2 — New Plain White TR Duplex (#10 · Empty ENT HOLD)",
             "es": "L2 — Contacto Nuevo Blanco TR (#10 · PAUSA ENT vacío)",
             "ru": "L2 — Новая белая розетка TR (#10 · ПАУЗА пустая ENT)"
-          }
+          },
+          "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only."
         },
         {
           "id": "L3",
@@ -2605,8 +2673,7 @@
           "datum": "East bay center",
           "measure_boundary": "aff",
           "station_in": 40.0,
-          "aff_in": 18.0,
-          "alt_aff_in": 11.5,
+          "aff_in": null,
           "x_in": 508.0,
           "y_in": 218.0,
           "hold": "HOLD empty ENT 6hvRcQ7Gmh3fG5m7",
@@ -2615,7 +2682,8 @@
             "en": "L5 — New Plain White TR Duplex in Bay (#10 · Empty ENT HOLD)",
             "es": "L5 — Contacto Nuevo Blanco TR en Bahía (#10 · PAUSA ENT vacío)",
             "ru": "L5 — Новая белая розетка TR в эркере (#10 · ПАУЗА пустая ENT)"
-          }
+          },
+          "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only."
         },
         {
           "id": "DNL",
@@ -2709,7 +2777,7 @@
         "hallway_south": {
           "length_in": 205.4375,
           "y_in": 142.0,
-          "outlet": "H1 @ 18\" AFF between Bath & Murphy"
+          "outlet": "H1 on south wall; verify trim treatment at the planned location. Apply the horizontal finished-band rule where the band exists. Model is not a cut mark."
         },
         "bedroom_wall_a_north": {
           "length_in": 122.125,
@@ -2744,7 +2812,7 @@
           "datum": "Between Bath & Murphy doors",
           "measure_boundary": "aff",
           "station_in": 98.0,
-          "aff_in": 18.0,
+          "aff_in": null,
           "x_in": 245.0,
           "y_in": 142.0,
           "hold": "HOLD empty ENT 6hvRcQ7Gmh3fG5m7",
@@ -2753,7 +2821,8 @@
             "en": "H1 — New Plain White TR Duplex (#10 · Empty ENT HOLD)",
             "es": "H1 — Contacto Nuevo Blanco TR (#10 · PAUSA ENT vacío)",
             "ru": "H1 — Новая белая розетка TR (#10 · ПАУЗА пустая ENT)"
-          }
+          },
+          "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only."
         },
         {
           "id": "B1",
@@ -5781,5 +5850,176 @@
   },
   "active_holds": [
     "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded ove"
-  ]
+  ],
+  "non_kitchen_attic_spine_field_plan_2026_12_04": {
+    "id": "NON-KITCHEN-ATTIC-SPINE-FIELD-PLAN-2026-12-04",
+    "status": "john_planned_user_reported",
+    "installation_status": "not_established_by_report",
+    "field_measurement_status": "not_established_by_report",
+    "relation_to_modeled_catwalk_spine": "planned pathway for the non-kitchen attic runs; coincidence with the modeled spine geometry not established",
+    "source": "Tisa direct report 2026-12-04 via PM/oversight route; receipt to-triage/2026-12-04_1607_agent_attic-electrical-spine-and-circuit-retirement-receipt.md",
+    "en": "John plans an electrical spine down the middle of the unit for the NON-KITCHEN areas, basically above the shared Hallway/Dining walls in the attic, branching off to each destination. It is the intended real-world pathway for the non-kitchen attic runs that the modeled Attic Catwalk Spine (JB-COMMON, JB-SMOKE-LT) already represents; coincidence with the modeled geometry is not established. A shared pathway, not one shared circuit.",
+    "existing_scheme_refs": {
+      "jboxes": [
+        "JB-COMMON",
+        "JB-SMOKE-LT",
+        "JB-BATH",
+        "JB-LAUNDRY"
+      ],
+      "routes": [
+        "COMMON-R (#10)",
+        "SMOKE-LT (#12)",
+        "BATH (#13)",
+        "LAUN (#14)"
+      ],
+      "next_hvac_scope": [
+        "#15",
+        "#16"
+      ],
+      "spares": [
+        "#11",
+        "#17",
+        "#18",
+        "#19"
+      ]
+    },
+    "kitchen_scope": "This report does not reroute kitchen #1-#9 or JB-KIT-* (unit4-d34.3; interface is Dining Subpanel supply only) and does not establish whether kitchen cables share any attic pathway.",
+    "unchanged": [
+      "circuit count",
+      "breaker spaces",
+      "cable types and sizes",
+      "neutrals",
+      "cut lengths / takeoff",
+      "J-box count",
+      "modeled x_in/y_in (plan-derived, not field-verified)",
+      "holds",
+      "attic 1x2 guard rule"
+    ],
+    "junction_box_question": "and also where junction boxes belong",
+    "unresolved": [
+      "exact spine line on site",
+      "position of each non-kitchen J-box along the planned line",
+      "which existing routes (#13, #14, #15/#16) follow it",
+      "J-box / feed / branch mapping for devices leaving retired existing circuits"
+    ]
+  },
+  "owner_direction_2026_12_04_outlet_band_and_wall_access": {
+    "status": "owner_direction_reported_not_field_measured",
+    "source": "Tisa direct statements 2026-12-04 via PM/oversight route; receipt to-triage/2026-12-04_1607_agent_attic-electrical-spine-and-circuit-retirement-receipt.md",
+    "outlet_band": {
+      "quote": "also that outlets should be horizontal and centered in the 4-inch space margin between the baseboard and start of the trim.",
+      "rule": "Outlets placed in the band between the finished retained-baseboard top and the lower trim edge: horizontal; visible faceplate centred vertically in the finished clear gap (not nominal box midpoint or generic AFF).",
+      "excludes": [
+        "37-41 in gap between lower and upper frames",
+        "kitchen counter/appliance outlets",
+        "bathroom outlets",
+        "laundry outlet"
+      ],
+      "modeled_band_in": [
+        9.5,
+        13.5
+      ],
+      "modeled_midpoint_in": 11.5,
+      "modeled_midpoint_valid_only_if": "finished baseboard top and lower trim edge match the modeled values",
+      "current_model": {
+        "horizontal_11_5": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5"
+        ],
+        "vertical_18": [
+          "D2",
+          "D3",
+          "L2",
+          "L5",
+          "H1"
+        ]
+      },
+      "device_heights_changed": false,
+      "conflict_rule": "If a box or faceplate does not fit the finished gap, show the conflict; never resize the gap or guess geometry."
+    },
+    "wall_access_lath_and_plaster": {
+      "walls": "existing walls are lath and plaster",
+      "methods": [
+        "attic_drill_down",
+        "controlled_local_opening_with_patch"
+      ],
+      "rule": "Per location, in order: (1) establish the room-side faceplate position; (2) identify the same stud bay / entry point above it from verified references or inspection; (3) only then choose attic drill-down or controlled local opening (both ordinary planned methods). No general attic-down preference; no clear-bay, default long-bit or no-damage claim. The existing 'fish up to Common Attic J-Box' route text is neither a per-location choice nor a preference.",
+      "per_location": {
+        "D2": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "D3": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "L2": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "L5": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "H1": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "B1": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "B2": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "B3": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "B4": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "B5": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        }
+      },
+      "refeed_of_retiring_existing_devices": "unresolved",
+      "mark_in": [
+        "electrical/SPEC.md",
+        "electrical/whole-unit-electrical-master-data.json",
+        "room wall-trim plans (unit4-xtm)"
+      ]
+    },
+    "cutout_tool": {
+      "owner": "John",
+      "tool": "John's Fein attachment (receptacle-size cutouts)",
+      "tisa_quote": "john’s attachment is fine",
+      "status": "owner_confirmed_accepted"
+    },
+    "accessories_lookup_owner": "oversight (no purchase by this record)",
+    "existing_or_new_opening": {
+      "source": "Tisa, 2026-12-04",
+      "existing_opening": "Inspect actual condition, position and orientation including baseboard openings. Reuse a suitable opening where appropriate.",
+      "new_or_relocated_in_band": "Horizontal visible faceplate centered between actual finished edges of the 4-inch band.",
+      "per_location_selection": null,
+      "takeoff": "Count only confirmed new boxes, openings and patches. Reuse does not authorize keeping an old circuit.",
+      "existing_materials": "Owner reports many new-work and old-work boxes on hand. Counts, sizes, types and volumes await inventory. Match actual box to each location; check attic junction-box requirements independently."
+    }
+  }
 }
