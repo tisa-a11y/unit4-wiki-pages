@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kitchen Electrical Walk-In Play-by-Play (Rev R9) — Unit 4</title>
+  <title>Kitchen Electrical Field Guide — Unit 4</title>
   <link rel="icon" type="image/png" href="../../wiki-images/favicon-32.png">
   <link rel="stylesheet" href="./kitchen-electrical-styles.css">
+  <link rel="stylesheet" href="./editions.css">
   <link rel="stylesheet" href="../vendor/u4-human-guide-shell.css?v=rev017">
   <link rel="stylesheet" href="../vendor/u4-live-ai-widget.css">
   <link rel="stylesheet" href="../vendor/u4-zoom-pan.css">
@@ -19,25 +20,20 @@
     </header>
     <main class="u4h-main">
       <div id="u4hHoldStrip" class="u4h-hold-strip" role="status"></div>
-      <div id="u4hBody">
-        <div data-crew-slot="where">Walk in from the hallway and hook Tape 0&quot; at the Southeast (SE) inside corner.</div>
-        <div data-crew-slot="grab">YELLOW 12/2 wire (20A: #1–#5) + WHITE 14/2 wire (15A: #6–#9) + 3 deep metal attic splice boxes + Wago 221 levers.</div>
-        <div data-crew-slot="actions">
-          <div class="u4h-check-row">Mark the East 13&quot;–27-1/2&quot; Subpanel zone as NO SCREWS and cover the cable riser with 1/16&quot; steel plates.</div>
-        </div>
-        <div data-crew-slot="guard">Never drive screws into the East Subpanel zone (13&quot;–27-1/2&quot; from SE) or up into the flat roof deck.</div>
-        <div data-crew-slot="check">Verify all 9 Kitchen circuits from the Subpanel to their wall boxes before hanging drywall.</div>
-      </div>
+      <div id="u4hBody"><div data-crew-slot="where">Start at the inside southeast corner of the kitchen.</div><div data-crew-slot="grab">Bring a tape measure, pencil and removable tape.</div><div data-crew-slot="actions">Mark one common zero for the east and south walls.</div><div data-crew-slot="guard">Keep the Subpanel back and protected riser clear of fasteners.</div><div data-crew-slot="check">Record the two lengths and the window casing edges.</div><p><a href="diy-en.html">Open the illustrated guide</a> · <a href="diy-es.html">Abrir la guía ilustrada</a></p></div>
     </main>
   </div>
 
-  <!-- HIDDEN PRINT & TECHNICAL BLUEPRINT ENGINE (?print=1 / 2-Page Letter PDF / window.U4PLAN) -->
+  <!-- Builder sheets and layout-comparison tools -->
   <div id="blueprint-sheet-shell" hidden>
     <div class="u4g-bp-return-bar no-print">
       <span id="u4gBpReturnLabel">Viewing Technical Print Blueprint</span>
       <button type="button" id="u4gBpReturnBtn" class="u4g-bp-return-btn">&larr; Back to Interactive Guide</button>
     </div>
 
+  <div id="current-builder"></div>
+  <details id="comparison-tools" class="noprint"><summary>Layout comparison &amp; field edit tools · Herramientas de comparación y edición</summary>
+  <p class="note">Comparison workspace. Floor thickness, cabinet options and cut lengths here are scenarios. The builder sheets above carry the coordinated design. / Área de comparación. Los espesores, variantes y longitudes aquí son escenarios. Los planos técnicos de arriba contienen el diseño coordinado.</p>
   <header class="app-header no-print">
     <nav class="top-jump-bar" aria-label="Cross-plan navigation">
       <a id="link-back-room" class="jump-link" href="../../#kitchen">&larr; Back to Kitchen Page</a>
@@ -50,7 +46,7 @@
       <div class="brand-block">
         <h1 id="hdr-title">Kitchen Electrical Walk-In Plan (Rev R9)</h1>
         <div class="brand-meta">
-          <span id="hdr-sub">True 1:1 Unit 4 Geometry · Option 2 Wall-Reset Hybrid · 15 Active Subpanel Circuits (#1–#10, #12–#16) + 5 Open Spares (#11, #17–#20)</span>
+          <span id="hdr-sub">Proportional Unit 4 Geometry · Option 2 Wall-Reset Hybrid · 15 Active Subpanel Circuits (#1–#10, #12–#16) + 5 Open Spares (#11, #17–#20)</span>
           <span id="tailnet-badge" class="pill pill-neutral">Checking Sync…</span>
           <span id="rev-badge" class="pill pill-info">2026-11-30-kelec-r9</span>
         </div>
@@ -60,14 +56,14 @@
         <button type="button" id="btn-lang" class="btn" aria-label="Switch language">Español (MX)</button>
         <button type="button" id="btn-circle-toggle" class="btn">Circle-to-Correct</button>
         <button type="button" id="btn-export-svg" class="btn">Export SVG</button>
-        <button type="button" id="btn-download-pdf" class="btn btn-primary">Download / Print PDF</button>
+        <button type="button" id="btn-download-pdf" class="btn btn-primary">Print comparison</button>
       </div>
     </div>
   </header>
 
   <main class="page-shell">
     <div id="hold-banner" class="hold-banner" role="status">
-      <strong>PLANNING &amp; MOCKUP GATES:</strong> Do NOT cut Subpanel side-entry notches or close drywall until full-L layout photos and the electrical walkthrough confirm exact stations, panel feeder size, and open-wall verification photos.
+      <strong>PLANNING &amp; MOCKUP GATES:</strong> Do NOT cut Subpanel side-entry notches or close drywall until the full-L layout and side-entry detail are resolved and the required open-wall checks and inspection are complete. Photos are optional.
     </div>
 
     <div id="conflict-banner" class="conflict-banner no-print" hidden role="alert">
@@ -414,7 +410,7 @@
 
   <div id="status-toast" class="status-toast" hidden role="status" aria-live="polite"></div>
 
-    </div>
+    </details></div>
 
   <script src="../vendor/jspdf.umd.min.js"></script>
   <script src="../vendor/svg2pdf.umd.min.js"></script>
@@ -424,6 +420,8 @@
   <script src="../vendor/u4-live-ai-widget.js"></script>
   <script src="../vendor/u4-zoom-pan.js"></script>
   <script src="../vendor/u4-pin-dragger.js"></script>
-  <script src="./kelec-human-guide.js?v=rev017"></script>
+  <script src="./artwork.js"></script><script src="./builder.js"></script><script src="./details.js"></script><script src="./wiring.js"></script><script src="./teaching.js"></script>
+  <script id="ke-issued" type="application/json">{"module_id":"unit4-kitchen-electrical-coupled-plan","revision":"2026-12-04-ke-r10","governing_sources":{"kitchen_spec":"https://drive.google.com/file/d/1iXinIsipgqR6ak5jdWSTmbbL5netZUhS/view","electrical_spec":"https://drive.google.com/file/d/1BBfkV0Pu0qd1J_aGVJaHW8WsMwb3ptGn/view"},"room_geometry_in":{"ceiling_height_aff":121.5,"counter_height_aff":36,"walls":{"north":{"length_in":115.5},"east":{"length_in":126.25,"zones_from_se_north_in":[{"id":"cab-e-corner","type":"base_cabinet","start_in":0,"end_in":36},{"id":"cab-e-drawer","type":"base_cabinet","start_in":36,"end_in":54},{"id":"app-fridge","type":"appliance","start_in":54,"end_in":82,"height_in":69.875},{"id":"east-hall-gap","type":"clearance","start_in":82,"end_in":96.5},{"id":"east-hall-open","type":"opening","start_in":96.5,"end_in":126}],"exclusion_zones":[{"id":"dining-subpanel-back-no-screw","s_from_se_start_in":13,"s_from_se_end_in":27.5,"aff_bottom_in":53,"aff_top_in":77}]},"south":{"length_in":147,"zones_from_se_west_in":[{"id":"cab-s-corner","type":"base_cabinet","start_in":0,"end_in":36},{"id":"cab-s-trash","type":"base_cabinet","start_in":36,"end_in":48},{"id":"cab-s-dw","type":"appliance","start_in":48,"end_in":72},{"id":"cab-s-sink","type":"base_cabinet","start_in":72,"end_in":102},{"id":"cab-s-filler","type":"base_cabinet","start_in":102,"end_in":108},{"id":"south-door-walk","type":"clearance","start_in":111.9375,"end_in":147}],"wall_features_from_se_west_in":[{"id":"pie-safe-niche"},{"id":"south-window","start_in":72.875,"end_in":106.6875,"sill_aff_in":45.9375,"head_aff_in":104.0625},{"id":"rear-door","start_in":116.375,"end_in":142.25,"height_aff_in":78.625}]},"west":{"range_run_length_in":66.25,"recess_step_depth_in":31.5,"recess_wall_length_in":59.75,"zones_from_south_step_north_in":[{"id":"cab-w-left","type":"base_cabinet","start_in":0,"end_in":18},{"id":"app-range","type":"appliance","start_in":18,"end_in":48},{"id":"cab-w-right","type":"base_cabinet","start_in":48,"end_in":66}],"hood_and_chase":{"center_from_south_step_in":33}}}},"subpanel_dining":{"active_new_subpanel_circuits":15,"open_spares":5,"kitchen_backside_station_from_se_model_in":20.25},"kitchen_devices":[{"id":"E1","wall":"east","space":1,"station_in":10,"aff_in":44},{"id":"E2","wall":"east","space":1,"station_in":45,"aff_in":44},{"id":"REF-1","wall":"east","space":4,"station_in":68,"aff_in":15},{"id":"S1","wall":"south","space":2,"station_in":24,"aff_in":44},{"id":"S2","wall":"south","space":2,"station_in":62,"aff_in":44},{"id":"DW-GD","wall":"south","space":[5,6],"station_in":76,"aff_in":14},{"id":"GD-AIR-OR-SW","wall":"south","space":[6],"station_in":90,"aff_in":36},{"id":"W1","wall":"west","space":3,"station_in":9,"aff_in":44},{"id":"W2","wall":"west","space":3,"station_in":57,"aff_in":44},{"id":"RG-1","wall":"west","space":7,"station_in":33,"aff_in":3},{"id":"HD-1","wall":"west","space":8,"station_in":35.25,"aff_in":84.5},{"id":"SW-ENTRY","wall":"north","space":9,"station_in":6,"aff_in":48,"project_box_capacity_target_cuin":54},{"id":"L1-MAIN","wall":"ceiling","space":9,"east_west_x_in":58,"south_north_y_in":75},{"id":"T1-T2-T3","wall":"ceiling","space":9,"stations_from_se_in":[75,99]}],"planned_wire_routes":[{"sp":1,"cut_length_ft":18,"wire_gauge_awg":"12/2","breaker_amps":20},{"sp":2,"cut_length_ft":30,"alternate_in_wall_length_ft":26,"wire_gauge_awg":"12/2","breaker_amps":20},{"sp":3,"cut_length_ft":44,"wire_gauge_awg":"12/2","breaker_amps":20},{"sp":4,"cut_length_ft":16,"wire_gauge_awg":"12/2","breaker_amps":20},{"sp":5,"cut_length_ft":28,"alternate_in_wall_length_ft":24,"wire_gauge_awg":"12/2","breaker_amps":20},{"sp":6,"cut_length_ft":28,"alternate_in_wall_length_ft":24,"wire_gauge_awg":"14/2","breaker_amps":15},{"sp":7,"cut_length_ft":38,"wire_gauge_awg":"14/2","breaker_amps":15},{"sp":8,"cut_length_ft":34,"wire_gauge_awg":"14/2","breaker_amps":15},{"sp":9,"cut_length_ft":62,"wire_gauge_awg":"14/2","breaker_amps":15}],"accessible_attic_jboxes":[{"id":"JB-KIT-WEST","x_in":76,"y_in":141},{"id":"JB-KIT-SOUTH","x_in":92,"y_in":204},{"id":"JB-KIT-LIGHT","x_in":128,"y_in":132}]}</script>
+  <script src="./kelec-human-guide.js?v=r10"></script>
 </body>
 </html>

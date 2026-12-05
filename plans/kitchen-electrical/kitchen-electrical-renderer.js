@@ -58,13 +58,13 @@
   const DEFAULT_STATE = {
     schema_version: '1.0.0',
     plan_id: PLAN_ID,
-    base_rev: '2026-11-30-kelec-r9',
+    base_rev: '',
     status: 'PLANNING_AND_MOCKUP_ONLY_ROUGH_IN_ON_HOLD',
     floor_condition: 'bare_subfloor',
     floor_buildup_t_in: 0.75,
     counter_outlet_height_in: 44.0,
     sink_control_mode: 'option_a_air_wireless',
-    south_task_light_mode: 'three_task_lights',
+    south_task_light_mode: 'two_pendants',
     south_routing_mode: 'via_attic',
     range_gfci_method: 'df_breaker_at_dining_subpanel',
     east_view_side: 'kitchen',
@@ -130,7 +130,7 @@
       btn_circle_off: 'Drawing Active…',
       btn_export_svg: 'Export SVG',
       btn_download_pdf: 'Download / Print PDF',
-      hold_html: '<strong>PLANNING &amp; MOCKUP GATES:</strong> Do NOT cut <strong>Subpanel</strong> side-entry notches or close drywall until full-L layout photos and the electrical walkthrough confirm exact stations, feeder size, and open-wall verification photos.',
+      hold_html: '<strong>Physical holds:</strong> Keep panel side entry and closure on hold; verify the full L and required open-wall measurements. Photos optional.',
       conflict_text: 'A newer revision was saved on Tailnet by another editor (HTTP 409). Reload the latest plan before saving again.',
       btn_reload: 'Reload Latest Plan',
       tabs: {
@@ -287,7 +287,7 @@
       btn_circle_off: 'Dibujo Activo…',
       btn_export_svg: 'Exportar SVG',
       btn_download_pdf: 'Descargar / Imprimir PDF',
-      hold_html: '<strong>CANDADOS DE PLANEACIÓN Y MAQUETA:</strong> NO cortar entradas laterales en <strong>Subtablero</strong> ni cerrar tablaroca hasta confirmar fotos del trazo, alimentador y fotos a muro abierto.',
+      hold_html: '<strong>Restricciones:</strong> Sigue pendiente la entrada lateral y el cierre; verifica la L completa, medidas e inspección. Fotos opcionales.',
       conflict_text: 'Otro editor guardó una revisión más reciente en Tailnet (HTTP 409). Recarga el plano más reciente antes de volver a guardar.',
       btn_reload: 'Recargar Plano Actual',
       tabs: {
@@ -539,6 +539,9 @@
   }
 
   /* ── Live Device Coordinates & 24" Counter Reach Engine ── */
+  function comparisonSeed() {
+    return window.KitchenComparisonSeed || JSON.parse(document.getElementById('ke-issued').textContent);
+  }
   function getLiveDevices() {
     const hCounter = Number(state.counter_outlet_height_in) || 44.0;
     const sinkStart = Number(state.sink_base_start_in) || 72.0;
@@ -561,6 +564,18 @@
       { id: 'SW-ENTRY', ckt: 'LT', space: 9, wall: 'north', x: 6, y: 126.25, z: 48, station: 6, gauge: '14/2', boundary: 'above_finished_floor', box_en: '3-gang switch box (Main Dimmer | Sink Lights Dimmer | Under-Cab / Spare)', box_es: 'Caja triple de apagadores (Luz Principal | Fregadero | Bajo Gabinete / Reserva)', note_en: '6" west of NE hallway opening on right side entering kitchen; clear of 29-1/2" × 79" hall opening.', note_es: 'A 6" al oeste de esquina NE entrando del pasillo; libre del vano de 29-1/2" × 79".' },
       { id: 'L1-MAIN', ckt: 'LT', space: 9, wall: 'ceiling', x: 58, y: 75, z: 121.5, station: 58, gauge: '14/2', boundary: 'wall_to_wall', box_en: 'Ceiling main light box (high-efficiency dimmer)', box_es: 'Caja luz principal de techo (con atenuador)', note_en: 'Centered over open kitchen work floor (58" W of East wall, 75" N of South wall).', note_es: 'Centrada en el piso libre de cocina (58" desde muro Este, 75" desde muro Sur).' }
     ];
+    const seed=comparisonSeed();
+    for(const dev of list) {
+      const id=dev.id==='DW-GD-2G'?'DW-GD':dev.id;
+      const v=seed.kitchen_devices.find(item=>item.id===id);
+      if(!v || !Number.isFinite(v.station_in)) continue;
+      const updated=v.station_in+(dev.id==='DW-GD'||dev.id==='GD-AIR-OR-SW'?sinkStart-72:0);
+      const delta=updated-dev.station;
+      if(dev.wall==='south'||dev.wall==='north')dev.x+=delta;
+      else dev.y+=delta;
+      dev.station=updated;
+      if(!['E1','E2','S1','S2','W1','W2'].includes(id) && Number.isFinite(v.aff_in))dev.z=v.aff_in;
+    }
     return list;
   }
 
@@ -570,15 +585,20 @@
     const pieStart = Number(state.pie_safe_start_in) || 26.0;
     const pieEnd = pieStart + (Number(state.pie_safe_width_in) || 33.0);
 
-    const eastMax = Math.max(10, (48 - 10) / 2, 60 - 48); /* 19" */
-    const westLeftMax = Math.max(9, 18 - 9); /* 9" */
-    const westRightMax = Math.max(57 - 48, 66 - 57); /* 9" */
-    const southLeftMax = Math.max(24, (65 - 24) / 2, Math.abs(sinkStart - 65));
-    const southRightCounterW = Math.max(0, 112 - sinkEnd); /* counter right of sink before rear door */
-    const southRightNeedsOutlet = southRightCounterW >= 12.0;
-
-    const pieClashS1 = pieStart <= 25.5;
-    const pieClashS2 = pieEnd >= 63.5;
+    const d=comparisonSeed(), walls=d.room_geometry_in.walls;
+    const at=id=>d.kitchen_devices.find(v=>v.id===id).station_in;
+    const span=(start,end,...positions)=>Math.max(positions[0]-start,end-positions.at(-1),...positions.slice(1).map((v,i)=>(v-positions[i])/2));
+    const eastEnd=walls.east.zones_from_se_north_in.find(v=>v.id==='app-fridge').start_in;
+    const range=walls.west.zones_from_south_step_north_in.find(v=>v.id==='app-range');
+    const southEnd=walls.south.zones_from_se_west_in.find(v=>v.id==='cab-s-filler').end_in;
+    const eastMax=span(0,eastEnd,at('E1'),at('E2'));
+    const westLeftMax=span(0,range.start_in,at('W1'));
+    const westRightMax=span(range.end_in,walls.west.range_run_length_in,at('W2'));
+    const southLeftMax=span(0,sinkStart,at('S1'),at('S2'));
+    const southRightCounterW=Math.max(0,southEnd-sinkEnd);
+    const southRightNeedsOutlet=southRightCounterW>=12;
+    const conflicts=station=>station+1.5>=pieStart&&station-1.5<=pieEnd;
+    const pieClashS1=conflicts(at('S1')),pieClashS2=conflicts(at('S2'));
 
     const segments = [
       { id: 'east', wall: 'east', maxDist: eastMax, pass: eastMax <= 24.0 },
@@ -808,7 +828,7 @@
     txt(335, y0 + 83, `${state.base_rev} · ${floorTxt}`, { 'font-size': 8.5, 'font-weight': 700, fill: '#10202b' }, svg);
 
     txt(637, y0 + 18, lang === 'es' ? 'ESCALA: Uniforme Real (scaleX = scaleY)' : 'SCALE: Uniform True Scale (scaleX = scaleY)', { 'font-size': 10, 'font-weight': 800, fill: '#10202b' }, svg);
-    txt(637, y0 + 35, lang === 'es' ? `Alcance 24" Cubierta: ${reach.allPass ? 'CUMPLE' : 'REVISAR'}` : `24" Counter Reach: ${reach.allPass ? 'PASS' : 'CHECK CLASH'}`, { 'font-size': 9.2, 'font-weight': 700, fill: reach.allPass ? '#2f4f42' : '#b91c1c' }, svg);
+    txt(637, y0 + 35, lang === 'es' ? `Alcance 24" Cubierta: ${reach.allPass ? 'MODELO ≤24″' : 'REVISAR'}` : `24" Counter Reach: ${reach.allPass ? 'MODEL ≤24″' : 'CHECK CLASH'}`, { 'font-size': 9.2, 'font-weight': 700, fill: reach.allPass ? '#2f4f42' : '#b91c1c' }, svg);
     txt(637, y0 + 52, lang === 'es' ? 'Límites: wall_to_wall · clear_between_casings' : 'Boundaries: wall_to_wall · clear_between_casings', { 'font-size': 8.4, fill: '#4b5c69' }, svg);
     txt(637, y0 + 68, lang === 'es' ? 'to_casing_edge · above_finished_floor · subfloor' : 'to_casing_edge · above_finished_floor · subfloor', { 'font-size': 8.4, fill: '#4b5c69' }, svg);
     txt(637, y0 + 85, lang === 'es' ? 'Inglés Rige · Verificar todas las medidas en obra' : 'English Governs · Measure & verify on site', { 'font-size': 8.8, 'font-weight': 700, fill: '#15539e' }, svg);
@@ -942,7 +962,7 @@
       lang === 'es' ? 'VISTA 1 — PLANTA ELÉCTRICA, TECHO Y RUTAS DE CABLE (147" × 126-1/4")' : 'VIEW 1 — TOP-DOWN FLOOR, CEILING & CABLE ROUTES (147" × 126-1/4")',
       lang === 'es' ? 'Escala Uniforme X = Y · Sólido = En Muro · Punteado = Por Ático · Arcos Alcance 24" · Sin Precios' : 'Uniform True Scale X = Y · Solid = In-Wall Bore Band · Dashed = Attic Home Run · Live 24" Reach · Zero Prices',
       reach.allPass
-        ? (lang === 'es' ? 'ALCANCE 24": CUMPLE · ESCALA 1:1' : '24" COUNTER REACH: PASS · 1:1')
+        ? (lang === 'es' ? 'MODELO: ALCANCE ≤24″' : 'MODEL: REACH ≤24″')
         : (lang === 'es' ? 'ALCANCE 24": REVISAR CHOQUE' : '24" COUNTER REACH: CHECK'),
       reach.allPass
     );
@@ -1882,7 +1902,7 @@
     if (!strip) return;
     const tVal = effectiveFloorT();
     strip.innerHTML =
-      `<div class="closure-card ${reach.allPass ? 'ok' : 'fail'}"><strong>${lang === 'es' ? 'Alcance 24" Cubierta' : '24" Counter Reach'}</strong>${reach.allPass ? (lang === 'es' ? 'CUMPLE en Este, Sur y Oeste' : 'PASS on East, South & West') : (lang === 'es' ? 'Revisar cierre o cubierta >12"' : 'Check closure or >12" counter')}</div>` +
+      `<div class="closure-card ${reach.allPass ? 'ok' : 'fail'}"><strong>${lang === 'es' ? 'Alcance 24" Cubierta' : '24" Counter Reach'}</strong>${reach.allPass ? (lang === 'es' ? 'Dentro del rango modelado en los tres muros' : 'Within modeled span on all three walls') : (lang === 'es' ? 'Revisar cierre o cubierta >12"' : 'Check closure or >12" counter')}</div>` +
       `<div class="closure-card ok"><strong>${lang === 'es' ? 'HD-1 Campana Zephyr' : 'HD-1 Zephyr Hood'}</strong>${lang === 'es' ? 'Caja 2"×3" @ ~83"–86" (+t) · Bloqueo' : 'Flush 1-Gang 2"×3" @ ~83"–86" (+t) · Lock-Off'}</div>` +
       `<div class="closure-card fail"><strong>${lang === 'es' ? 'Zona Este 13"–27.5" N (53"–121.5")' : 'East 13"–27.5" N (53"–121.5")'}</strong>${lang === 'es' ? 'SIN tornillos + placas 1/16" subida' : 'NO screws + 1/16" riser steel plates'}</div>` +
       `<div class="closure-card warn"><strong>${lang === 'es' ? 'Subpiso y Tablaroca' : 'Subfloor & Wall Substrate'}</strong>${tVal > 0 ? `+t = ${fracIn(tVal)} (${lang === 'es' ? 'subpiso' : 'bare'})` : (lang === 'es' ? 'Piso instalado (+0")' : 'Finished floor (+0")')} · ${lang === 'es' ? 'Tablaroca 1/2" sin calzas' : '1/2" drywall / no shims'}</div>`;
@@ -2149,7 +2169,7 @@
     if ($('reach-pill')) {
       $('reach-pill').className = 'pill ' + (reach.allPass ? 'pill-pass' : 'pill-fail');
       $('reach-pill').textContent = reach.allPass
-        ? (lang === 'es' ? 'Alcance 24" Cubierta: CUMPLE' : '24" Counter Reach: PASS')
+        ? (lang === 'es' ? 'Alcance modelado ≤24″' : 'Modeled counter reach ≤24″')
         : (lang === 'es' ? 'Alcance 24" Cubierta: REVISAR' : '24" Counter Reach: CHECK');
     }
     const zpEl = $('dining-subpanel-zone-pill');
@@ -2605,13 +2625,8 @@
   }
 
   function triggerPdfExport() {
-    if (window.U4PlanPdfExport && typeof window.U4PlanPdfExport.exportPdf === 'function') {
-      return window.U4PlanPdfExport.exportPdf();
-    }
-    if (window.U4KS4PdfExport && typeof window.U4KS4PdfExport.exportPdf === 'function') {
-      return window.U4KS4PdfExport.exportPdf();
-    }
-    window.print();
+    const edition=window.U4PlanNav?.getLang()==='es'?'es':'en';
+    window.open('./builder-'+edition+'.pdf','_blank','noopener');
   }
 
   /* ── Programmatic Patch (Immutable flagged_clashes & strict zero-price guard) ── */
@@ -2935,6 +2950,9 @@
     render();
     resizeSketchCanvas();
     // Official PDFs use the reviewed checked-in seed, never a later live edit.
-    if (params.get('snapshot') !== '1') probeTailnet();
+    const comparison=document.getElementById('comparison-tools');
+    comparison?.addEventListener('toggle',()=>{
+      if(comparison.open && params.get('snapshot') !== '1') probeTailnet();
+    },{once:true});
   });
 })();
