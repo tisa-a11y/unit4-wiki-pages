@@ -5,6 +5,14 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-05 — K-S4 Step 3: hood field status (ceiling hole drilled, box installed)
+- **What:** Step 3 now says, as owner-reported and not verified, that the 6" ceiling hole is already drilled and the hood box is installed.
+  - **Instructions:** they no longer call for a first ceiling cut or setting the box. They ask the crew to measure the existing hole and the installed box's position.
+  - **Survey drawer:** a first step says to measure the existing hole and not cut a second one. Status: "no further cut, roof opening or final hookup".
+  - **Drawing and materials:** the drawing labels the hole "drilled (reported)". The materials row is now roof penetration only.
+  - **Unchanged:** position, clearance, roof opening and duct remain unknown, and the remaining route and roof checks are kept.
+- **Why:** Tisa's Dec 4 field report via root (unit4-d34.4). Seed leaves are staged separately for 49c: `appliances.hood.field_reports`, plus vent_route and hold wording.
+
 ## 2026-12-04 — K-S4 Step 3: hood exhaust through the roof (hood-venting portion only)
 - **What:**
   - **Step 3 drawing:** the guide's Step 3 replaces the old existing-duct options (attic tie-in, side takeoff, flex) with one dedicated roof route, drawn bottom-up: 6" outlet, painted ceiling box, attic, flashing, roof cap and damper. The old left-chase duct is drawn separately, with no connection to the new run.
