@@ -5,6 +5,12 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-04 — Whole-unit electrical master sheets RevR9 corrected (hold scope, hall light circuit, panel spares)
+- **What:** in the EN and ES HTML masters `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_{EN,ES}.html` and in `content/data/whole-unit-electrical-master-data.json`: HOLD 1 now names the #10, #17 and #18 room outlets (it named only #10); the hall light label on E-01 reads HL1(#9), not #18; the E-02A directory lists spaces 11, 19 and 20 as spares, not 17 and 18. Device hold strings for D2, D3 (#17) and L2, L5 (#18) name their own circuit. PDFs in `wiki-pdfs/` are re-derived from the HTML masters.
+- **Why:** a skill-backed electrician check of the candidate found the three sheet errors; the held dining and living outlets had moved to #17 and #18 while the hold text still named #10. The hold itself is unchanged: no wire pull before inspection or release.
+- **Bead:** unit4-d34. **SHA:** `a503490` (sheets, data rule, PDFs) and the following commit (device hold strings, this entry).
+- **Not changed, still open:** AFCI note for #17 and #18; attic spine bundling limit; Spanish sheets still carry some English labels and the E-04 panel 1 title overruns its frame in Spanish.
+
 ## 2026-12-04 — Bathroom wall-trim reference R3 reissued (B19 status; zero dimmers)
 - **What:** reissued the Rev R3 bathroom wall-trim reference PDFs and their HTML copies, in EN and ES. Both alias families carry the same bytes: `documents/bathroom/Unit4-Bathroom-Wall-Trim-Plan_R3_{EN,ES}.pdf` and `wiki-pdfs/bathroom-wall-trim-plan-r3-{en,es}.pdf`. The document and packet `date` is now 2026-12-04, and the `index.html` is regenerated. URLs are unchanged.
 - **Why:**
