@@ -43,7 +43,7 @@
         this.currentSection = id;
         chosen.set(selectionKey, id);
         nav.querySelectorAll("button").forEach(button => {
-          button.setAttribute("aria-expanded", String(button.dataset.section === id));
+          button.setAttribute("aria-expanded", String(button.dataset.section === id || (button.dataset.section === "E-06A" && ["E-06A-branches","E-06A-routes"].includes(id))));
         });
         region.replaceChildren();
         if (!id) return;
@@ -56,7 +56,7 @@
           const doc = await sourceDocument(url);
           if (!this.isConnected || this.currentSection !== id) return;
           const sheet = doc.getElementById(id);
-          if (!sheet || !sheet.matches("section.field-detail") || !sheet.querySelector("svg, table")) {
+          if (!sheet || !sheet.matches("section.field-detail") || !sheet.querySelector("svg, table, .route-list")) {
             throw new Error("Missing sheet");
           }
           const body = document.importNode(sheet, true);
@@ -79,6 +79,16 @@
               body.querySelector("footer")?.remove();
               body.append(disclosure);
             }
+          }
+          if (id === "E-06A") body.classList.add("branch-overview");
+          if (id === "E-06A-branches") body.classList.add("branch-traces");
+          if (id === "E-06A-routes") body.classList.add("branch-layout");
+          for (const anchor of body.querySelectorAll("a[data-draw-to]")) {
+            anchor.addEventListener("click", event => {
+              event.preventDefault();
+              draw(anchor.dataset.drawTo);
+              nav.scrollIntoView({block:"start"});
+            });
           }
           const table = body.querySelector("table");
           if (table) {
@@ -132,6 +142,8 @@
             const meanings = {
               "E-02A": "Маркируйте кабели по цепи и назначению. Фактические вводы и клеммы ещё предстоит определить. Вводы на один или два кабеля подбираются по маркировке. Заказаны вводы ½ и ¾ дюйма, модель и получение не подтверждены. Сейчас канал до щита остаётся пустым. Позднее предусмотрен кабель NM-B (Romex). Материал пока не выбран. Раздел 362.10 Сан-Франциско не подтверждает допустимость ENT для предложенного пути в деревянном каркасе. Количество, размеры, маршрут и доступные концы ещё не определены.",
               "E-04A": "Сначала проверьте, можно ли сохранить существующее отверстие, особенно в плинтусе. Для нового отверстия в полосе 4 дюйма расположите лицевую пластину горизонтально между фактическими краями. Сначала отметьте розетку и найдите ту же полость сверху; затем выберите проход с чердака или местное вскрытие. Высота 18 дюймов относится только к розетке в шкафу прачечной.",
+              "E-06A-routes": "На схемах показаны независимые линии розеток, ванной, прачечной и чердачного оборудования.",
+              "E-06A-branches": "Назначение групп розеток и освещения показано как проектное предложение. Цепь 12 служит датчикам дыма/CO, цепь 16 — сервисной розетке на чердаке, а цепь 9 — освещению вне ванной.",
               "E-06A": "Отдельные цепи за пределами кухни запланированы над общей стеной столовой и коридора. Коробки показаны по модели, положение необходимо проверить. Из старых цепей сохраняется только освещение шкафа прачечной. Питание стиральной машины №14 — отдельная новая цепь."
             };
             summary.textContent = meanings[id] + " Подробный чертёж ниже — на английском.";

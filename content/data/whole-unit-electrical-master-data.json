@@ -4,7 +4,7 @@
   "project": "1231 11th Avenue Unit 4, San Francisco, CA",
   "bead_id": "unit4-oaw",
   "revision": "R9.3",
-  "revision_label": "Rev R9.3 — Subpanel 15 Active (#1-#10, #12 SMOKE-LT, #13-#16) + 5 Spares & 7 Attic J-Boxes",
+  "revision_label": "Subpanel and attic branch coordination proposal · 17 proposed circuits, 3 spare spaces · actual breaker mapping unverified",
   "status": "PLANNING_AND_MOCKUP_ONLY_HOLDS_ACTIVE",
   "updated_at": "2026-11-30T17:10:00-08:00",
   "author": "@ag-unit-4-specialists (antigravity:conv:83beabda)",
@@ -114,19 +114,19 @@
   },
   "ui_chrome_i18n": {
     "title": {
-      "en": "Subpanel 20-Space Breaker Schedule (Rev R9 · 15 Active + 5 Open Spares)",
-      "es": "Plan Eléctrico Maestro de la Unidad (Rev R9 · 15 Activos + 5 Reservas)",
-      "ru": "Мастер-план электрики квартиры (Ред. R9 · 15 линий + 5 резерв)"
+      "en": "Subpanel · 17 proposed circuits + 3 spares",
+      "es": "Subpanel · 17 circuitos propuestos y 3 reservas",
+      "ru": "Щит: 17 предлагаемых линий и 3 резервных места"
     },
     "subtitle": {
-      "en": "Option 2 Wall-Reset Hybrid · Reused room lights & outlets stay on Existing Panel (0 spaces) · Space #12 SMOKE-LT -> 7th Attic JB-SMOKE-LT -> 14/3 120V Smoke/CO",
-      "es": "Opción 2 Híbrida (Reinicio en Muro) · Luces y contactos existentes en Tablero Existente (0 espacios) · Espacio #12 SMOKE-LT -> 7a Caja JB-SMOKE-LT -> 14/3 Humo/CO 120V",
-      "ru": "Вариант 2 Гибрид (УЗО в стене) · Старый свет и розетки на существующем щите (0 мест) · Датчики дыма/CO на 10 лет"
+      "en": "One proposed non-bathroom lighting circuit. Bathroom lighting on its own bathroom branch. Trace the old laundry light before transition.",
+      "es": "Un circuito de alumbrado fuera del baño; luces del baño en su propio ramal. Rastrear la antigua luz del clóset antes de la transición.",
+      "ru": "Одна предлагаемая линия освещения вне ванной. Свет ванной на линии ванной. До перевода проследить прежнюю линию света прачечной."
     },
     "legend": {
-      "en": "● Solid = New Subpanel Circuit (#1–#10, #12–#16) · ◌ Dashed = Reused on Existing Panel (0 subpanel spaces) · ◇ Diamond = Low-Voltage Pre-Wire",
-      "es": "● Sólido = Circuito Nuevo en Tablero (#1–#10, #12–#16) · ◌ Punteado = Reusado en Tablero Existente (0 espacios) · ◇ Rombo = Cableado Bajo Voltaje",
-      "ru": "● Сплошной = Новая линия щита (#1–#10, #12–#16) · ◌ Пунктир = На существующем щите (0 мест) · ◇ Ромб = Слаботочка"
+      "en": "Proposed connections shown on E-02A and E-06A. Existing markers locate devices requiring tracing.",
+      "es": "Conexiones propuestas en E-02A y E-06A. Rastrear los equipos existentes.",
+      "ru": "Предлагаемые подключения на E-02A и E-06A. Существующие устройства требуют трассировки."
     },
     "clean_room_name_only_svg_rule": "Tab 1 & Sheet E-01 room polygons MUST render clean localized room names ONLY (zero circuit numbers, door sizes, or wire gauges inside room shapes; outside-Door-4 hatch labeled HATCH, never D4 or cryptic panel/door codes)."
   },
@@ -146,10 +146,13 @@
           8,
           9,
           10,
+          12,
           13,
           14,
           15,
           16,
+          17,
+          18,
           0,
           -1
         ],
@@ -196,9 +199,9 @@
           9
         ],
         "label": {
-          "en": "Kitchen Lights (#9)",
-          "es": "Luces Cocina (#9)",
-          "ru": "Свет кухни (#9)"
+          "en": "Non-bathroom lighting (#9)",
+          "es": "Alumbrado fuera del baño (#9)",
+          "ru": "Освещение вне ванной (№9)"
         }
       },
       {
@@ -206,12 +209,14 @@
         "color_hex": "#7c3aed",
         "circuits": [
           10,
+          17,
+          18,
           -1
         ],
         "label": {
-          "en": "New Room Outlets & LV (#10 HOLD)",
-          "es": "Contactos Nuevos y LV (#10 PAUSA)",
-          "ru": "Новые розетки и слаботочка (#10 ПАУЗА)"
+          "en": "Room outlets and low-voltage provision",
+          "es": "Contactos de cuartos y previsión de baja tensión",
+          "ru": "Розетки комнат и слаботочная подготовка"
         }
       },
       {
@@ -247,9 +252,9 @@
           0
         ],
         "label": {
-          "en": "Existing Panel Reused (0 spaces)",
-          "es": "Tablero Existente (0 espacios)",
-          "ru": "Существующий щит (0 мест)"
+          "en": "Existing panel · retain laundry light during transition",
+          "es": "Tablero anterior · conservar luz de lavandería durante la transición",
+          "ru": "Старый щит: сохранить свет прачечной на переходный период"
         }
       }
     ],
@@ -267,6 +272,7 @@
         "alt": 41.0
       },
       "common_room_outlet_height_aff_in": {
+        "open_question_note": "18 in applies only to the laundry-closet receptacle. For room outlets reuse a suitable existing opening or center the horizontal faceplate in the actual finished 4 in band. Resolve the associated laundry device and its height against the WashTower plan before construction.",
         "rule_ref": "owner_direction_2026_12_04_outlet_band_and_wall_access.outlet_band",
         "finished_gap_in": 4,
         "reference": "finished baseboard top and lower trim edge at outlet",
@@ -731,7 +737,7 @@
         "branch_placement_proposal": {
           "scope": "Proposal for the main-lug Eaton BRP20L125G, X2 enclosure. Face west from the dining room. Drawing E-02A. Read the actual cover orientation, slot labels, occupied spaces and any paired breakers before installation.",
           "manufacturer_model": "https://www.eaton.com/us/en-us/skuPage.BRP20L125G.html",
-          "manufacturer_case_pattern": "https://www.eaton.com/content/dam/eaton/products/low-voltage-power-distribution-controls-systems/loadcenters-and-circuit-breakers-v1-t1-ca08100002e.pdf#page=75",
+          "manufacturer_case_pattern": "https://www.eaton.com/content/dam/eaton/products/low-voltage-power-distribution-controls-systems/loadcenters-and-circuit-breakers-v1-t1-ca08100002e.pdf#page=79",
           "installed_breaker_mapping": null,
           "installed_two_pole_pairs": null,
           "feeder": "Main lugs at this Subpanel. Feeder side entry has an independent hold; no branch spaces allocated to the feeder in this proposal.",
@@ -870,17 +876,17 @@
               "proposed_physical_space": 17,
               "front_row": 9,
               "front_bank": "left",
-              "logical_circuit": null,
-              "proposed_poles": null,
-              "entry_zone": null
+              "logical_circuit": "C17",
+              "proposed_poles": 1,
+              "entry_zone": "rooms_and_attic_upper_right"
             },
             {
               "proposed_physical_space": 18,
               "front_row": 9,
               "front_bank": "right",
-              "logical_circuit": null,
-              "proposed_poles": null,
-              "entry_zone": null
+              "logical_circuit": "C18",
+              "proposed_poles": 1,
+              "entry_zone": "rooms_and_attic_upper_right"
             },
             {
               "proposed_physical_space": 19,
@@ -898,7 +904,31 @@
               "proposed_poles": null,
               "entry_zone": null
             }
-          ]
+          ],
+          "manufacturer_case_identification": "https://www.eaton.com/content/dam/eaton/products/low-voltage-power-distribution-controls-systems/loadcenters-and-circuit-breakers-v1-t1-ca08100002e.pdf#page=53",
+          "proposed_room_groups": {
+            "10": [
+              "B1",
+              "B2",
+              "B3",
+              "B4",
+              "B5",
+              "H1"
+            ],
+            "17": [
+              "D1",
+              "D2",
+              "D3",
+              "D4"
+            ],
+            "18": [
+              "L1",
+              "L2",
+              "L3",
+              "L4",
+              "L5"
+            ]
+          }
         }
       }
     },
@@ -1476,7 +1506,7 @@
       "circuit_id": "C09",
       "status": "ACTIVE_NEW",
       "owner_scope": "OWNER_CREW",
-      "room_group": "kitchen",
+      "room_group": "non_bathroom_lighting",
       "color_hex": "#0f766e",
       "amps": 15,
       "poles": 1,
@@ -1489,18 +1519,31 @@
       "double_gfci_free": true,
       "code_ref": "2025 CEC 210.12(B), CA Title 24 JA8 high-efficacy + dimmer",
       "name": {
-        "en": "Kitchen Lights (Entry 3-Switch + Ceiling + Sink Pendants)",
-        "es": "Luces de Cocina (Apagador Triple + Techo + Colgantes)",
-        "ru": "Свет кухни (3-кл. выключатель + потолок + подвесы)"
+        "en": "Non-bathroom lighting",
+        "es": "Alumbrado fuera del baño",
+        "ru": "Всё освещение вне ванной"
       },
       "devices": [
         "SW-ENTRY",
         "L1-MAIN",
         "PEND-1",
-        "PEND-2"
+        "PEND-2",
+        "BDS",
+        "BDL",
+        "DNS",
+        "DNL",
+        "LVS",
+        "LVL",
+        "HSW1",
+        "HSW2",
+        "HL1",
+        "HL2",
+        "ASW",
+        "ALED-1",
+        "ALED-2"
       ],
       "route_kind": "attic_direct",
-      "homerun_route": "Subpanel up to Attic -> SW-ENTRY (North wall 6\" W of NE, 48\" AFF) -> L1-MAIN (89\", 159\") + Sink Pendants (75\"/99\" W of SE) + Opt. Under-Cab LEDs",
+      "homerun_route": "Subpanel to accessible lighting junction on planned spine; individual branches to Bedroom, Dining, Living, Hall, attic switch/LEDs and existing kitchen lighting JB. Final laundry-light transition unresolved.",
       "homerun_points_in": [
         [
           147.0,
@@ -1522,7 +1565,9 @@
           48.0,
           219.0
         ]
-      ]
+      ],
+      "allocation_status": "design_proposal_installation_unverified",
+      "homerun_points_state": "Legacy drawing coordinates apply to the original route only; new routes are schematic pending field mapping."
     },
     {
       "space": 10,
@@ -1540,27 +1585,23 @@
       "eaton_pon_alt_sku": "BRP120AF",
       "gfci_location": "None required (dry common rooms)",
       "double_gfci_free": true,
-      "code_ref": "Rev R9 unpermitted interior scope combines new drops on #10 (RACEWAY / WIRE-PULL HOLD 6hvRcQ7Gmh3fG5m7). CODE ADVISORY (2025 CEC 210.52(B)(1)–(2)): Under full CEC inspection, Dining outlets (D2, D3) must sit on a 20A Small-Appliance Branch Circuit with NO Living/Hall/Bedroom outlets — home-run D2/D3 as a separate labeled leg in JB-COMMON so it splits cleanly onto Spare #17 with zero wall demo; Bedroom B1–B5 leg splits onto Spare #11.",
+      "code_ref": "Room convenience outlets only; proposed dining small-appliance branch separately identified as C17. Verify field layout, protective devices and current adopted-code coverage.",
       "name": {
-        "en": "New Common-Room Outlets ONLY (D2, D3, L2, L5, H1, B1–B5)",
-        "es": "Contactos Nuevos Comunes SOLAMENTE (D2, D3, L2, L5, H1, B1–B5)",
-        "ru": "ТОЛЬКО новые розетки комнат (D2, D3, L2, L5, H1, B1–B5)"
+        "en": "Bedroom and hall outlets",
+        "es": "Contactos de recámara y pasillo",
+        "ru": "Розетки спальни и коридора"
       },
       "devices": [
-        "D2",
-        "D3",
-        "L2",
-        "L5",
-        "H1",
         "B1",
         "B2",
         "B3",
         "B4",
-        "B5"
+        "B5",
+        "H1"
       ],
       "route_kind": "attic_via_jb",
       "jbox_id": "JB-COMMON",
-      "homerun_route": "Subpanel to modeled JB-COMMON; individual room branches along planned attic spine. Locate endpoints and confirm the permitted wall access and raceway before any wire pull. Future split spaces are unassigned.",
+      "homerun_route": "Subpanel to JB-COMMON then Bedroom/Hall receptacles; independently protected circuit.",
       "homerun_points_in": [
         [
           147.0,
@@ -1570,7 +1611,9 @@
           310.0,
           128.0
         ]
-      ]
+      ],
+      "allocation_status": "design_proposal_installation_unverified",
+      "homerun_points_state": "Legacy drawing coordinates apply to the original route only; new routes are schematic pending field mapping."
     },
     {
       "space": 11,
@@ -1586,9 +1629,9 @@
       "breaker_type": "Open Spare Space",
       "eaton_breaker_sku": "Blank",
       "name": {
-        "en": "Open Spare (Future Bedroom B1–B5 Split)",
-        "es": "Reserva Libre (División Futura Recámara B1–B5)",
-        "ru": "Резерв (будущее выделение спальни B1–B5)"
+        "en": "Open spare",
+        "es": "Reserva libre",
+        "ru": "Свободное место"
       },
       "devices": []
     },
@@ -1606,16 +1649,18 @@
       "breaker_type": "15A 1P Combination AFCI (Zero GFCI)",
       "eaton_breaker_sku": "BRN115AFCS",
       "name": {
-        "en": "Hardwired 120V Interconnected Smoke/CO Alarms + Aux Attic Light Split via JB-SMOKE-LT",
-        "es": "Detectores Humo/CO 120V Interconectados 14/3 + Luz Auxiliar vía JB-SMOKE-LT",
-        "ru": "Проводные датчики дыма/CO 120В (14/3) + доп. свет через JB-SMOKE-LT"
+        "en": "Unswitched smoke/CO alarms",
+        "es": "Alarmas de humo/CO sin apagador",
+        "ru": "Постоянное питание датчиков дыма/CO"
       },
       "devices": [
         "JB-SMOKE-LT",
         "SM-HALL",
         "SM-BED",
         "SM-LIV"
-      ]
+      ],
+      "homerun_route": "Subpanel to JB-SMOKE-LT then interconnected 120 V alarm chain; unswitched.",
+      "allocation_status": "design_proposal_installation_unverified"
     },
     {
       "space": 13,
@@ -1687,7 +1732,7 @@
         "LAUN-1"
       ],
       "route_kind": "attic_direct",
-      "homerun_route": "Subpanel up to Attic -> direct drop down Laundry East/Right wall (X=315.4\") to Plain White TR duplex @ 38\" AFF",
+      "homerun_route": "Subpanel to JB-LAUNDRY then dedicated laundry WashTower duplex on east wall; 18/38-inch device identity/height unresolved.",
       "homerun_points_in": [
         [
           147.0,
@@ -1701,7 +1746,8 @@
           315.4,
           44.0
         ]
-      ]
+      ],
+      "jbox_id": "JB-LAUNDRY"
     },
     {
       "space": 15,
@@ -1754,22 +1800,19 @@
       "cable_type": "14/2",
       "breaker_type": "15A AFCI or Standard + LINE-Only 15A TR GFCI (NEXT HVAC Scope — confirm termination split w/ John on 6hvjQJgpw2W5VcQf)",
       "eaton_breaker_sku": "NEXT_HVAC_SUPPLIED",
-      "gfci_location": "Attic LINE-only 15A TR GFCI <=25 ft from F1 (wired independent of F1-DISC; LOAD taped off so lights stay ON if GFCI trips)",
+      "gfci_location": "Attic service GFCI independent of furnace disconnect. Other attic lighting is on the proposed non-bathroom lighting circuit.",
       "double_gfci_free": true,
       "code_ref": "2025 CEC 210.63 (service outlet <=25 ft on line side independent of F1 disconnect), 210.8(E), 210.70(A)(3) & CMC 304.4.4 (switched light at hatch; keep common landing light separate)",
       "name": {
-        "en": "Attic Service GFCI & Utility Lights (NEXT HVAC)",
-        "es": "Servicio GFCI y Luces de Ático (NEXT HVAC)",
-        "ru": "Сервисная розетка УЗО и свет чердака (NEXT HVAC)"
+        "en": "Attic service receptacle",
+        "es": "Contacto de servicio del ático",
+        "ru": "Сервисная розетка чердака"
       },
       "devices": [
-        "AREC",
-        "ASW",
-        "ALED-1",
-        "ALED-2"
+        "AREC"
       ],
       "route_kind": "attic_direct",
-      "homerun_route": "Subpanel up to Attic -> AREC (4.0 ft <= 25 ft of F1, LINE-only independent of F1-DISC) + Hatch Switch outside Door 4 (138\", 74\"; retain landing light untouched) + 2× enclosed rafter LEDs (>=1-1/2\" below flat roof deck)",
+      "homerun_route": "Subpanel to attic service GFCI only. Independent of furnace disconnect and lighting circuit.",
       "homerun_points_in": [
         [
           147.0,
@@ -1783,47 +1826,66 @@
           138.0,
           74.0
         ]
-      ]
+      ],
+      "allocation_status": "design_proposal_installation_unverified",
+      "homerun_points_state": "Legacy drawing coordinates apply to the original route only; new routes are schematic pending field mapping."
     },
     {
       "space": 17,
-      "circuit_id": "SPARE-17",
-      "status": "OPEN_SPARE",
-      "owner_scope": "FUTURE",
-      "room_group": "spare",
-      "color_hex": "#94a3b8",
-      "amps": 0,
+      "circuit_id": "C17",
+      "status": "PROPOSED_NEW",
+      "owner_scope": "SCOPE_PENDING",
+      "room_group": "dining",
+      "color_hex": "#84613a",
+      "amps": 20,
       "poles": 1,
-      "cable": "None (D2–D3 Dining SABC leg split-ready at JB-COMMON per CEC 210.52(B))",
-      "cable_type": "none",
-      "breaker_type": "Open Spare Space",
-      "eaton_breaker_sku": "Blank",
+      "cable": "12/2 Cu NM-B proposed; route and protection pending verification",
+      "cable_type": "12/2",
+      "breaker_type": "Proposed 20A single-pole; confirm required protection and compatible model",
+      "eaton_breaker_sku": null,
       "name": {
-        "en": "Open Spare (Future Dining 20A SABC Split per CEC 210.52(B))",
-        "es": "Reserva Libre (División Comedor 20A SABC según CEC 210.52(B))",
-        "ru": "Резерв (выделенная линия Столовой 20А по CEC 210.52(B))"
+        "en": "Dining room outlets",
+        "es": "Contactos del comedor",
+        "ru": "Розетки столовой"
       },
-      "devices": []
+      "devices": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ],
+      "room_junction_status": "proposed_accessible; position and fit unresolved",
+      "homerun_route": "Subpanel to accessible designated dining junction on spine, then dining small-appliance receptacles only.",
+      "allocation_status": "design_proposal_installation_unverified"
     },
     {
       "space": 18,
-      "circuit_id": "SPARE-18",
-      "status": "OPEN_SPARE",
-      "owner_scope": "FUTURE",
-      "room_group": "spare",
-      "color_hex": "#94a3b8",
-      "amps": 0,
+      "circuit_id": "C18",
+      "status": "PROPOSED_NEW",
+      "owner_scope": "SCOPE_PENDING",
+      "room_group": "living",
+      "color_hex": "#3b6773",
+      "amps": 20,
       "poles": 1,
-      "cable": "None",
-      "cable_type": "none",
-      "breaker_type": "Open Spare Space",
-      "eaton_breaker_sku": "Blank",
+      "cable": "12/2 Cu NM-B proposed; route and protection pending verification",
+      "cable_type": "12/2",
+      "breaker_type": "Proposed 20A single-pole; confirm required protection and compatible model",
+      "eaton_breaker_sku": null,
       "name": {
-        "en": "Open Spare (Future Living Room Split)",
-        "es": "Reserva Libre (División Sala)",
-        "ru": "Резерв (Гостиная)"
+        "en": "Living room outlets",
+        "es": "Contactos de la sala",
+        "ru": "Розетки гостиной"
       },
-      "devices": []
+      "devices": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "room_junction_status": "proposed_accessible; position and fit unresolved",
+      "homerun_route": "Subpanel to accessible designated living junction on spine, then living room receptacles.",
+      "allocation_status": "design_proposal_installation_unverified"
     },
     {
       "space": 19,
@@ -1893,6 +1955,7 @@
       "HSW1",
       "HSW2"
     ],
+    "labels_status": "historical_superseded_2026_12_04_pending_refeed_mapping",
     "direction_2026_12_04": {
       "status": "owner_direction_reported_not_executed",
       "source": "Tisa direct report 2026-12-04 via PM/oversight route; receipt to-triage/2026-12-04_1607_agent_attic-electrical-spine-and-circuit-retirement-receipt.md",
@@ -1913,8 +1976,7 @@
         "how the formerly reused devices are fed after retirement (no new circuit, space, J-box or branch assigned)",
         "actual retirement / de-energization (not done by this note)"
       ]
-    },
-    "labels_status": "historical_superseded_2026_12_04_pending_refeed_mapping"
+    }
   },
   "life_safety_smoke_co": {
     "subpanel_spaces_used": 1,
@@ -1987,9 +2049,9 @@
     {
       "sheet": "E-04",
       "title": {
-        "en": "Dining (Subpanel Wall), Living, Hallway & Bedroom Elevations (#10 + LV Pre-Wire + Existing Panel)",
-        "es": "Comedor (Muro Subtablero), Sala, Pasillo y Recámara (#10 + Cable LV + Tablero Existente)",
-        "ru": "Столовая (стена щита), Гостиная, Коридор и Спальня (#10 + слаботочка + старый щит)"
+        "en": "Room outlets and wall access",
+        "es": "Contactos de cuartos y acceso a muros",
+        "ru": "Розетки комнат и доступ через стены"
       }
     },
     {
@@ -2540,7 +2602,8 @@
             "en": "Entry 3-Switch (Main Dimmer | Sink Pendants | Under-Cab LEDs)",
             "es": "Apagador Triple Entrada (Principal | Colgantes | Bajo Gabinete)",
             "ru": "3-клавишный выключатель у входа (Основной | Подвесы | Подсветка)"
-          }
+          },
+          "proposed_circuit": 9
         },
         {
           "id": "L1-MAIN",
@@ -2558,7 +2621,8 @@
             "en": "Kitchen Main Ceiling Light (JA8 dimmer)",
             "es": "Luz Principal Techo Cocina (atenuador JA8)",
             "ru": "Основной потолочный свет кухни (диммер JA8)"
-          }
+          },
+          "proposed_circuit": 9
         },
         {
           "id": "PEND-1",
@@ -2576,7 +2640,8 @@
             "en": "Sink Pendant East (#9)",
             "es": "Colgante Fregadero Este (#9)",
             "ru": "Подвес над мойкой Восток (#9)"
-          }
+          },
+          "proposed_circuit": 9
         },
         {
           "id": "PEND-2",
@@ -2594,7 +2659,8 @@
             "en": "Sink Pendant West (#9)",
             "es": "Colgante Fregadero Oeste (#9)",
             "ru": "Подвес над мойкой Запад (#9)"
-          }
+          },
+          "proposed_circuit": 9
         }
       ]
     },
@@ -2627,7 +2693,7 @@
             99.0
           ]
         },
-        "outlet_height_check": "Tisa 2026-12-04: outlets in the band between the finished baseboard top and the lower trim edge are horizontal, visible faceplate centred in that finished clear gap (modeled 9.5\"–13.5\" gives 11.5\" only if the finished edges match). Not the 37\"–41\" frame gap. Per-outlet application and field positions are open; device heights are unchanged by this note.",
+        "outlet_height_check": "Tisa 2026-12-04: per location, reuse an existing suitable opening (especially an existing baseboard hole) at its evidenced position/orientation, or for a new/relocated opening mount it horizontal with the visible faceplate centred in the actual finished gap between baseboard top and lower trim edge (modeled 9.5\"–13.5\"; no universal 11.5\"). Not the 37\"–41\" frame gap. 18\" was the laundry-closet receptacle only. Device heights unchanged by this note.",
         "locked_room_split": "Living & Dining LOCKED on Option A (no chair rail: lowers 13.5–37 in, 4 in gap, uppers 41–99 in); Bedroom LOCKED separately on Option B (with 2 in chair rail at 35–37 in AFF)."
       },
       "walls_in": {
@@ -2678,8 +2744,8 @@
       "boxes": [
         {
           "id": "D1",
-          "circuit": 0,
-          "panel": "EXISTING",
+          "circuit": 17,
+          "panel": "DINING_SUBPANEL",
           "room": "dining",
           "wall": "north",
           "datum": "E of NW corner",
@@ -2690,15 +2756,17 @@
           "y_in": 142.0,
           "provenance": "existing_reused",
           "label": {
-            "en": "D1 · Existing outlet opening; new feed unresolved",
-            "es": "D1 · Hueco de contacto existente; nueva alimentación por definir",
-            "ru": "D1 · Существующее отверстие; новое питание не определено"
+            "en": "D1 · proposed #17",
+            "es": "D1 · propuesto #17",
+            "ru": "D1 · предлагается №17"
           },
-          "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation."
+          "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation.",
+          "proposed_circuit": 17,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "D2",
-          "circuit": 10,
+          "circuit": 17,
           "panel": "DINING_SUBPANEL",
           "room": "dining",
           "wall": "north",
@@ -2712,15 +2780,17 @@
           "split_ready_spare": 17,
           "provenance": "plan-derived",
           "label": {
-            "en": "D2 — New Plain White TR Duplex (#10 wire pull held · split-ready #17 SABC)",
-            "es": "D2 — Contacto Nuevo Blanco TR (#10 PAUSA ENT · listo para #17)",
-            "ru": "D2 — Новая белая розетка TR (#10 протяжка отложена · резерв #17)"
+            "en": "D2 · proposed #17",
+            "es": "D2 · propuesto #17",
+            "ru": "D2 · предлагается №17"
           },
-          "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only."
+          "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only.",
+          "proposed_circuit": 17,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "D3",
-          "circuit": 10,
+          "circuit": 17,
           "panel": "DINING_SUBPANEL",
           "room": "dining",
           "wall": "south",
@@ -2734,17 +2804,19 @@
           "split_ready_spare": 17,
           "provenance": "plan-derived",
           "label": {
-            "en": "D3 — New Plain White TR Duplex (#10 wire pull held · split-ready #17 SABC)",
-            "es": "D3 — Contacto Nuevo Blanco TR (#10 PAUSA ENT · listo para #17)",
-            "ru": "D3 — Новая белая розетка TR (#10 протяжка отложена · резерв #17)"
+            "en": "D3 · proposed #17",
+            "es": "D3 · propuesto #17",
+            "ru": "D3 · предлагается №17"
           },
           "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only.",
-          "station_status": "Design puts D3 east; electrical model puts D3 west. Neither bay is field-established."
+          "station_status": "Design puts D3 east; electrical model puts D3 west. Neither bay is field-established.",
+          "proposed_circuit": 17,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "D4",
-          "circuit": 0,
-          "panel": "EXISTING",
+          "circuit": 17,
+          "panel": "DINING_SUBPANEL",
           "room": "dining",
           "wall": "south",
           "datum": "E of SW corner",
@@ -2755,17 +2827,19 @@
           "y_in": 297.75,
           "provenance": "existing_reused",
           "label": {
-            "en": "D4 · Existing outlet opening; new feed unresolved",
-            "es": "D4 · Hueco de contacto existente; nueva alimentación por definir",
-            "ru": "D4 · Существующее отверстие; новое питание не определено"
+            "en": "D4 · proposed #17",
+            "es": "D4 · propuesto #17",
+            "ru": "D4 · предлагается №17"
           },
           "station_status": "Design puts D4 west; electrical model puts D4 east. Locate the existing opening.",
-          "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation."
+          "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation.",
+          "proposed_circuit": 17,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "L1",
-          "circuit": 0,
-          "panel": "EXISTING",
+          "circuit": 18,
+          "panel": "DINING_SUBPANEL",
           "room": "living",
           "wall": "north",
           "datum": "E of NW corner",
@@ -2776,16 +2850,18 @@
           "y_in": 142.0,
           "provenance": "existing_reused",
           "label": {
-            "en": "L1 · Existing outlet opening; new feed unresolved",
-            "es": "L1 · Hueco de contacto existente; nueva alimentación por definir",
-            "ru": "L1 · Существующее отверстие; новое питание не определено"
+            "en": "L1 · proposed #18",
+            "es": "L1 · propuesto #18",
+            "ru": "L1 · предлагается №18"
           },
           "station_status": "Electrical model falls in the Hall opening. Locate the actual outlet.",
-          "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation."
+          "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation.",
+          "proposed_circuit": 18,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "L2",
-          "circuit": 10,
+          "circuit": 18,
           "panel": "DINING_SUBPANEL",
           "room": "living",
           "wall": "north",
@@ -2798,17 +2874,19 @@
           "hold": "HOLD #10 wire pull and raceway material selection · 6hvRcQ7Gmh3fG5m7",
           "provenance": "plan-derived",
           "label": {
-            "en": "L2 — New Plain White TR Duplex (#10 · wire pull held)",
-            "es": "L2 — Contacto Nuevo Blanco TR (#10 · tendido pendiente)",
-            "ru": "L2 — Новая белая розетка TR (#10 · протяжка отложена)"
+            "en": "L2 · proposed #18",
+            "es": "L2 · propuesto #18",
+            "ru": "L2 · предлагается №18"
           },
           "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only.",
-          "station_status": "Electrical corner datum and trim casing datum disagree. Resolve on the wall."
+          "station_status": "Electrical corner datum and trim casing datum disagree. Resolve on the wall.",
+          "proposed_circuit": 18,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "L3",
-          "circuit": 0,
-          "panel": "EXISTING",
+          "circuit": 18,
+          "panel": "DINING_SUBPANEL",
           "room": "living",
           "wall": "south",
           "datum": "E of SW corner",
@@ -2819,17 +2897,19 @@
           "y_in": 297.75,
           "provenance": "existing_reused",
           "label": {
-            "en": "L3 · Existing outlet opening; new feed unresolved",
-            "es": "L3 · Hueco de contacto existente; nueva alimentación por definir",
-            "ru": "L3 · Существующее отверстие; новое питание не определено"
+            "en": "L3 · proposed #18",
+            "es": "L3 · propuesto #18",
+            "ru": "L3 · предлагается №18"
           },
           "station_status": "South-wall east/west bay conflicts between the model and the trim study. Locate existing outlet.",
-          "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation."
+          "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation.",
+          "proposed_circuit": 18,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "L4",
-          "circuit": 0,
-          "panel": "EXISTING",
+          "circuit": 18,
+          "panel": "DINING_SUBPANEL",
           "room": "living",
           "wall": "south",
           "datum": "E of SW corner",
@@ -2840,16 +2920,18 @@
           "y_in": 297.75,
           "provenance": "existing_reused",
           "label": {
-            "en": "L4 · Existing outlet opening; new feed unresolved",
-            "es": "L4 · Hueco de contacto existente; nueva alimentación por definir",
-            "ru": "L4 · Существующее отверстие; новое питание не определено"
+            "en": "L4 · proposed #18",
+            "es": "L4 · propuesto #18",
+            "ru": "L4 · предлагается №18"
           },
           "station_status": "South-wall east/west bay conflicts between the model and the trim study. Locate existing outlet.",
-          "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation."
+          "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation.",
+          "proposed_circuit": 18,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "L5",
-          "circuit": 10,
+          "circuit": 18,
           "panel": "DINING_SUBPANEL",
           "room": "living",
           "wall": "east_bay",
@@ -2862,17 +2944,19 @@
           "hold": "HOLD #10 wire pull and raceway material selection · 6hvRcQ7Gmh3fG5m7",
           "provenance": "plan-derived",
           "label": {
-            "en": "L5 — New Plain White TR Duplex in Bay (#10 · wire pull held)",
-            "es": "L5 — Contacto Nuevo Blanco TR en Bahía (#10 · tendido pendiente)",
-            "ru": "L5 — Новая белая розетка TR в эркере (#10 · протяжка отложена)"
+            "en": "L5 · proposed #18",
+            "es": "L5 · propuesto #18",
+            "ru": "L5 · предлагается №18"
           },
           "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only.",
-          "station_status": "Paint-only bay wall. No trim band."
+          "station_status": "Paint-only bay wall. No trim band.",
+          "proposed_circuit": 18,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "DNL",
-          "circuit": 0,
-          "panel": "EXISTING",
+          "circuit": 9,
+          "panel": "DINING_SUBPANEL",
           "room": "dining",
           "wall": "ceiling",
           "datum": "Room center",
@@ -2882,15 +2966,17 @@
           "aff_in": 121.5,
           "provenance": "existing_reused",
           "label": {
-            "en": "Dining Ceiling Light (Reused Existing Panel)",
-            "es": "Luz Techo Comedor (Tablero Existente)",
-            "ru": "Потолочный свет Столовой (существующий щит)"
-          }
+            "en": "DNL · proposed #9",
+            "es": "DNL · propuesto #9",
+            "ru": "DNL · предлагается №9"
+          },
+          "proposed_circuit": 9,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "DNS",
-          "circuit": 0,
-          "panel": "EXISTING",
+          "circuit": 9,
+          "panel": "DINING_SUBPANEL",
           "room": "dining",
           "wall": "north",
           "datum": "E of NW corner",
@@ -2901,15 +2987,17 @@
           "y_in": 142.0,
           "provenance": "existing_reused",
           "label": {
-            "en": "Dining Wall Switch (Reused Existing Panel)",
-            "es": "Apagador Comedor (Tablero Existente)",
-            "ru": "Выключатель Столовой (существующий щит)"
-          }
+            "en": "DNS · proposed #9",
+            "es": "DNS · propuesto #9",
+            "ru": "DNS · предлагается №9"
+          },
+          "proposed_circuit": 9,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "LVL",
-          "circuit": 0,
-          "panel": "EXISTING",
+          "circuit": 9,
+          "panel": "DINING_SUBPANEL",
           "room": "living",
           "wall": "ceiling",
           "datum": "Room center",
@@ -2919,15 +3007,17 @@
           "aff_in": 121.5,
           "provenance": "existing_reused",
           "label": {
-            "en": "Living Ceiling Light (Reused Existing Panel)",
-            "es": "Luz Techo Sala (Tablero Existente)",
-            "ru": "Потолочный свет Гостиной (существующий щит)"
-          }
+            "en": "LVL · proposed #9",
+            "es": "LVL · propuesto #9",
+            "ru": "LVL · предлагается №9"
+          },
+          "proposed_circuit": 9,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "LVS",
-          "circuit": 0,
-          "panel": "EXISTING",
+          "circuit": 9,
+          "panel": "DINING_SUBPANEL",
           "room": "living",
           "wall": "north",
           "datum": "E of NW corner",
@@ -2938,10 +3028,12 @@
           "y_in": 142.0,
           "provenance": "existing_reused",
           "label": {
-            "en": "Living Wall Switch (Reused Existing Panel)",
-            "es": "Apagador Sala (Tablero Existente)",
-            "ru": "Выключатель Гостиной (существующий щит)"
-          }
+            "en": "LVS · proposed #9",
+            "es": "LVS · propuesto #9",
+            "ru": "LVS · предлагается №9"
+          },
+          "proposed_circuit": 9,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         }
       ]
     },
@@ -3007,7 +3099,8 @@
             "ru": "H1 — Новая белая розетка TR (#10 · протяжка отложена)"
           },
           "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only.",
-          "station_status": "The hallway face was inferred and its station is unresolved."
+          "station_status": "The hallway face was inferred and its station is unresolved.",
+          "proposed_circuit": 10
         },
         {
           "id": "B1",
@@ -3029,7 +3122,8 @@
             "es": "B1 — Contacto Negro Horiz. TR (-47\" del eje Muro A · #10 PAUSA)",
             "ru": "B1 — Чёрная гориз. розетка TR (-47\" от оси стены A · #10 ПАУЗА)"
           },
-          "height_status": "No field height recorded. If located in the finished trim band, center the visible horizontal plate between the actual edges."
+          "height_status": "No field height recorded. If located in the finished trim band, center the visible horizontal plate between the actual edges.",
+          "proposed_circuit": 10
         },
         {
           "id": "B2",
@@ -3051,7 +3145,8 @@
             "es": "B2 — Contacto Negro Horiz. TR (+47\" del eje Muro A · #10 PAUSA)",
             "ru": "B2 — Чёрная гориз. розетка TR (+47\" от оси стены A · #10 ПАУЗА)"
           },
-          "height_status": "No field height recorded. If located in the finished trim band, center the visible horizontal plate between the actual edges."
+          "height_status": "No field height recorded. If located in the finished trim band, center the visible horizontal plate between the actual edges.",
+          "proposed_circuit": 10
         },
         {
           "id": "B3",
@@ -3073,7 +3168,8 @@
             "es": "B3 — Contacto Negro Horiz. TR (Eje Muro C · #10 PAUSA)",
             "ru": "B3 — Чёрная гориз. розетка TR (Ось стены C · #10 ПАУЗА)"
           },
-          "height_status": "No field height recorded. If located in the finished trim band, center the visible horizontal plate between the actual edges."
+          "height_status": "No field height recorded. If located in the finished trim band, center the visible horizontal plate between the actual edges.",
+          "proposed_circuit": 10
         },
         {
           "id": "B4",
@@ -3095,7 +3191,8 @@
             "es": "B4 — Contacto Negro Horiz. TR (Muro D Escritorio · #10 PAUSA)",
             "ru": "B4 — Чёрная гориз. розетка TR (Стена D стол · #10 ПАУЗА)"
           },
-          "height_status": "No field height recorded. If located in the finished trim band, center the visible horizontal plate between the actual edges."
+          "height_status": "No field height recorded. If located in the finished trim band, center the visible horizontal plate between the actual edges.",
+          "proposed_circuit": 10
         },
         {
           "id": "B5",
@@ -3117,7 +3214,8 @@
             "es": "B5 — Contacto Negro Horiz. TR (Bahía Muro B · #10 PAUSA)",
             "ru": "B5 — Чёрная гориз. розетка TR (Эркер стены B · #10 ПАУЗА)"
           },
-          "height_status": "No field height recorded. Paint-only bay has no trim band."
+          "height_status": "No field height recorded. Paint-only bay has no trim band.",
+          "proposed_circuit": 10
         },
         {
           "id": "BED-CL-LV",
@@ -3141,8 +3239,8 @@
         },
         {
           "id": "HL1",
-          "circuit": 0,
-          "panel": "EXISTING",
+          "circuit": 9,
+          "panel": "DINING_SUBPANEL",
           "room": "hallway",
           "wall": "ceiling",
           "datum": "West hallway ceiling",
@@ -3152,15 +3250,17 @@
           "aff_in": 121.5,
           "provenance": "existing_reused",
           "label": {
-            "en": "Hall Light 1 (Reused Existing Panel)",
-            "es": "Luz Pasillo 1 (Tablero Existente)",
-            "ru": "Свет коридора 1 (существующий щит)"
-          }
+            "en": "HL1 · proposed #9",
+            "es": "HL1 · propuesto #9",
+            "ru": "HL1 · предлагается №9"
+          },
+          "proposed_circuit": 9,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "HL2",
-          "circuit": 0,
-          "panel": "EXISTING",
+          "circuit": 9,
+          "panel": "DINING_SUBPANEL",
           "room": "hallway",
           "wall": "ceiling",
           "datum": "East hallway ceiling",
@@ -3170,15 +3270,17 @@
           "aff_in": 121.5,
           "provenance": "existing_reused",
           "label": {
-            "en": "Hall Light 2 (Reused Existing Panel)",
-            "es": "Luz Pasillo 2 (Tablero Existente)",
-            "ru": "Свет коридора 2 (существующий щит)"
-          }
+            "en": "HL2 · proposed #9",
+            "es": "HL2 · propuesto #9",
+            "ru": "HL2 · предлагается №9"
+          },
+          "proposed_circuit": 9,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "HSW1",
-          "circuit": 0,
-          "panel": "EXISTING",
+          "circuit": 9,
+          "panel": "DINING_SUBPANEL",
           "room": "hallway",
           "wall": "west",
           "datum": "Inside Door 4 entry",
@@ -3189,15 +3291,17 @@
           "y_in": 96.0,
           "provenance": "existing_reused",
           "label": {
-            "en": "Hall 3-Way Switch Entry End (Reused Existing Panel)",
-            "es": "Apagador 3 Vías Pasillo Entrada (Tablero Existente)",
-            "ru": "Проходной выключатель коридора у входа (существующий щит)"
-          }
+            "en": "HSW1 · proposed #9",
+            "es": "HSW1 · propuesto #9",
+            "ru": "HSW1 · предлагается №9"
+          },
+          "proposed_circuit": 9,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "HSW2",
-          "circuit": 0,
-          "panel": "EXISTING",
+          "circuit": 9,
+          "panel": "DINING_SUBPANEL",
           "room": "hallway",
           "wall": "east",
           "datum": "Bedroom end of hallway",
@@ -3208,15 +3312,17 @@
           "y_in": 120.0,
           "provenance": "existing_reused",
           "label": {
-            "en": "Hall 3-Way Switch Bedroom End (Reused Existing Panel)",
-            "es": "Apagador 3 Vías Pasillo Recámara (Tablero Existente)",
-            "ru": "Проходной выключатель коридора у спальни (существующий щит)"
-          }
+            "en": "HSW2 · proposed #9",
+            "es": "HSW2 · propuesto #9",
+            "ru": "HSW2 · предлагается №9"
+          },
+          "proposed_circuit": 9,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "BDL",
-          "circuit": 0,
-          "panel": "EXISTING",
+          "circuit": 9,
+          "panel": "DINING_SUBPANEL",
           "room": "bedroom",
           "wall": "ceiling",
           "datum": "Room center",
@@ -3226,15 +3332,17 @@
           "aff_in": 121.5,
           "provenance": "existing_reused",
           "label": {
-            "en": "Bedroom Ceiling Light (Reused Existing Panel)",
-            "es": "Luz Techo Recámara (Tablero Existente)",
-            "ru": "Потолочный свет Спальни (существующий щит)"
-          }
+            "en": "BDL · proposed #9",
+            "es": "BDL · propuesto #9",
+            "ru": "BDL · предлагается №9"
+          },
+          "proposed_circuit": 9,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "BDS",
-          "circuit": 0,
-          "panel": "EXISTING",
+          "circuit": 9,
+          "panel": "DINING_SUBPANEL",
           "room": "bedroom",
           "wall": "south",
           "datum": "Inside Door C entry",
@@ -3245,10 +3353,12 @@
           "y_in": 134.0,
           "provenance": "existing_reused",
           "label": {
-            "en": "Bedroom Wall Switch (Reused Existing Panel)",
-            "es": "Apagador Recámara (Tablero Existente)",
-            "ru": "Выключатель Спальни (существующий щит)"
-          }
+            "en": "BDS · proposed #9",
+            "es": "BDS · propuesto #9",
+            "ru": "BDS · предлагается №9"
+          },
+          "proposed_circuit": 9,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         }
       ]
     },
@@ -3595,9 +3705,9 @@
             10
           ],
           "label": {
-            "en": "JB-COMMON — Flagged Accessible Attic J-Box (#10 · separate D2/D3 leg -> Spare #17 & B1–B5 leg -> Spare #11)",
-            "es": "JB-COMMON — Caja de Paso Accesible en Ático (#10 · ramales separados D2/D3 -> #17 y B1–B5 -> #11)",
-            "ru": "JB-COMMON — Доступная коробка на чердаке (#10 · отдельные ветки D2/D3 -> #17 и B1–B5 -> #11)"
+            "en": "JB-COMMON · proposed Bedroom/Hall receptacles (#10)",
+            "es": "JB-COMMON · contactos propuestos recámara/pasillo (#10)",
+            "ru": "JB-COMMON · предлагаемые розетки спальни и коридора (№10)"
           }
         }
       ],
@@ -3627,11 +3737,12 @@
             "en": "AREC — LINE-Only 15A TR GFCI (4.0 ft <= 25 ft from F1; live independent of F1-DISC; LOAD taped — NEXT HVAC)",
             "es": "AREC — GFCI 15A solo LINE (4.0 pies <= 25 pies de F1; independiente de F1-DISC; LOAD encintado — NEXT HVAC)",
             "ru": "AREC — УЗО 15А только LINE (4.0 фута <= 25 футов от F1; независимо от F1-DISC; LOAD изолирован — NEXT HVAC)"
-          }
+          },
+          "proposed_circuit": 16
         },
         {
           "id": "ASW",
-          "circuit": 16,
+          "circuit": 9,
           "panel": "DINING_SUBPANEL",
           "room": "stair_landing",
           "x_in": 138.0,
@@ -3639,36 +3750,42 @@
           "aff_in": 48.0,
           "todoist_coord_note": "Confirm termination split between NEXT HVAC (#16) and John (6hvjQJgpw2W5VcQf); retain common landing light untouched.",
           "label": {
-            "en": "ASW — Attic Light Switch outside Front Door 4 beside HATCH (retain landing light; confirm NEXT vs. John tie-in)",
-            "es": "ASW — Apagador Luz Ático fuera de Puerta 4 junto a ESCOTILLA (conservar luz descanso; acordar conexión con NEXT)",
-            "ru": "ASW — Выключатель света чердака у Двери 4 рядом с ЛЮКОМ (свет площадки не трогать; согласовать с NEXT)"
-          }
+            "en": "ASW · proposed #9",
+            "es": "ASW · propuesto #9",
+            "ru": "ASW · предлагается №9"
+          },
+          "proposed_circuit": 9,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "ALED-1",
-          "circuit": 16,
+          "circuit": 9,
           "panel": "DINING_SUBPANEL",
           "x_in": 142.0,
           "y_in": 118.0,
           "aff_in": 180.0,
           "label": {
-            "en": "ALED-1 — Enclosed Rafter LED #1 (>=1-1/2\" below flat roof deck; zero roof-deck screws)",
-            "es": "ALED-1 — LED Cerrado en Viga #1 (>=1-1/2\" bajo cubierta; cero tornillos al techo)",
-            "ru": "ALED-1 — Закрытый LED #1 на стропиле (>=1-1/2\" ниже кровли; ноль саморезов в крышу)"
-          }
+            "en": "ALED-1 · proposed #9",
+            "es": "ALED-1 · propuesto #9",
+            "ru": "ALED-1 · предлагается №9"
+          },
+          "proposed_circuit": 9,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         },
         {
           "id": "ALED-2",
-          "circuit": 16,
+          "circuit": 9,
           "panel": "DINING_SUBPANEL",
           "x_in": 174.0,
           "y_in": 200.0,
           "aff_in": 180.0,
           "label": {
-            "en": "ALED-2 — Enclosed Rafter LED #2 at F1 Platform (>=1-1/2\" below flat roof deck)",
-            "es": "ALED-2 — LED Cerrado en Viga #2 en Plataforma F1 (>=1-1/2\" bajo cubierta)",
-            "ru": "ALED-2 — Закрытый LED #2 у платформы F1 (>=1-1/2\" ниже кровли)"
-          }
+            "en": "ALED-2 · proposed #9",
+            "es": "ALED-2 · propuesto #9",
+            "ru": "ALED-2 · предлагается №9"
+          },
+          "proposed_circuit": 9,
+          "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         }
       ]
     }
@@ -4141,13 +4258,11 @@
       "y_in": 108.0,
       "mount": "4-11/16 in x 4-11/16 in x 2-1/8 in deep square metal box (42.0 cu in) + blank cover + ground screw + NM clamps on Catwalk Spine above insulation with blue flag",
       "circuits_served": [
-        "COMMON-R (#10)",
-        "Future Dining Split (#17)",
-        "Future Bedroom Split (#11/#18)"
+        "Bedroom and Hall outlets (#10)"
       ],
-      "en": "Catwalk Spine Common Attic J-Box keeps Trunk 10A (Dining D2/D3 split-ready for Spare #17) separate from Trunk 10B (Living, Hall & Bedroom for Spare #11) + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
-      "es": "Caja Ático Comunes en Pasarela separa Troncal 10A (Comedor D2/D3 para Reserva #17) de Troncal 10B (Sala, Pasillo y Recámara para Reserva #11) + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
-      "ru": "Общая чердачная коробка на мостках разделяет ветку 10A (столовая D2/D3 под резерв #17) и ветку 10B (гостиная, коридор и спальня под резерв #11) + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
+      "en": "Proposed Bedroom/Hall receptacle junction on the spine. Dining and Living have separate proposed feeds and accessible branch points; field-select enclosures and check fill.",
+      "es": "Caja propuesta para recámara/pasillo. Comedor y sala llevan alimentaciones separadas y puntos de derivación accesibles por definir en obra.",
+      "ru": "Предлагаемая коробка спальни и коридора. Для столовой и гостиной — отдельные линии и доступные точки ответвления."
     },
     {
       "id": "JB-SMOKE-LT",
@@ -4157,11 +4272,400 @@
       "circuits_served": [
         "SMOKE-LT (#12)"
       ],
-      "en": "7th Owner Attic J-Box (Red Flag): splits Space #12 WHITE 14/2 homerun via 3x Wago 221-415 to ceiling-dropped 14/3 interconnected 120V Smoke/CO chain (SFHC §911) + aux attic light reserve, leaving all existing K&T wall switches untouched + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
-      "es": "7a Caja Metálica en Ático (Bandera Roja): divide el homerun BLANCO 14/2 del Espacio #12 con 3x Wago 221-415 hacia la cadena 14/3 de Humo/CO 120V en techo + reserva de luz auxiliar, dejando intactos los apagadores K&T existentes + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
-      "ru": "7-я чердачная коробка (красный флажок): делит линию 14/2 автомата #12 через 3x Wago 221-415 на потолочный шлейф 14/3 датчиков дыма/CO 120В + резерв света, не трогая старые выключатели + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
+      "en": "Unswitched alarm junction for #12, independent of attic utility lighting. Preserve circuit identity to every detector.",
+      "es": "Caja del #12 para alarmas sin apagador, independiente del alumbrado del ático.",
+      "ru": "Коробка линии №12: только датчики дыма/CO; питание постоянное."
     }
   ],
+  "non_kitchen_attic_spine_field_plan_2026_12_04": {
+    "id": "NON-KITCHEN-ATTIC-SPINE-FIELD-PLAN-2026-12-04",
+    "status": "john_planned_user_reported",
+    "installation_status": "not_established_by_report",
+    "field_measurement_status": "not_established_by_report",
+    "relation_to_modeled_catwalk_spine": "planned pathway for the non-kitchen attic runs; coincidence with the modeled spine geometry not established",
+    "source": "Tisa direct report 2026-12-04 via PM/oversight route; receipt to-triage/2026-12-04_1607_agent_attic-electrical-spine-and-circuit-retirement-receipt.md",
+    "en": "John plans an electrical spine down the middle of the unit for the NON-KITCHEN areas, basically above the shared Hallway/Dining walls in the attic, branching off to each destination. It is the intended real-world pathway for the non-kitchen attic runs that the modeled Attic Catwalk Spine (JB-COMMON, JB-SMOKE-LT) already represents; coincidence with the modeled geometry is not established. A shared pathway, not one shared circuit.",
+    "existing_scheme_refs": {
+      "jboxes": [
+        "JB-COMMON",
+        "JB-SMOKE-LT",
+        "JB-BATH",
+        "JB-LAUNDRY"
+      ],
+      "routes": [
+        "COMMON-R (#10)",
+        "SMOKE-LT (#12)",
+        "BATH (#13)",
+        "LAUN (#14)"
+      ],
+      "next_hvac_scope": [
+        "#15",
+        "#16"
+      ],
+      "spares": [
+        "#11",
+        "#17",
+        "#18",
+        "#19"
+      ]
+    },
+    "kitchen_scope": "This report does not reroute kitchen #1-#9 or JB-KIT-* (unit4-d34.3; interface is Dining Subpanel supply only) and does not establish whether kitchen cables share any attic pathway.",
+    "unchanged": [
+      "circuit count",
+      "breaker spaces",
+      "cable types and sizes",
+      "neutrals",
+      "cut lengths / takeoff",
+      "J-box count",
+      "modeled x_in/y_in (plan-derived, not field-verified)",
+      "holds",
+      "attic 1x2 guard rule"
+    ],
+    "junction_box_question": "and also where junction boxes belong",
+    "unresolved": [
+      "exact spine line on site",
+      "position of each non-kitchen J-box along the planned line",
+      "which existing routes (#13, #14, #15/#16) follow it",
+      "J-box / feed / branch mapping for devices leaving retired existing circuits"
+    ],
+    "proposed_distribution": {
+      "source": "Owner directions of Dec 4 and room circuit planning; see E-02A and E-06A. Physical positions are proposed and subject to conductor routing, loading, breaker protection, box fill and field identification.",
+      "convenience_groups": {
+        "10": [
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "B5",
+          "H1"
+        ],
+        "17": [
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ],
+        "18": [
+          "L1",
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lighting": {
+        "circuit_study": 9,
+        "junction": "accessible lighting junction on planned attic pathway; actual enclosure/location(s) pending",
+        "controls": {
+          "BDS": [
+            "BDL"
+          ],
+          "DNS": [
+            "DNL"
+          ],
+          "LVS": [
+            "LVL"
+          ],
+          "HSW1/HSW2": [
+            "HL1",
+            "HL2"
+          ],
+          "SW-ENTRY": [
+            "L1-MAIN",
+            "PEND-1",
+            "PEND-2",
+            "under-cabinet provision"
+          ],
+          "ASW": [
+            "ALED-1",
+            "ALED-2"
+          ]
+        },
+        "fixture_position_basis": "Tisa reports BDL, DNL and LVL centered; coordinates and switch locations are from the model.",
+        "laundry_light_transition": "Retain its old circuit for now. Final transfer into the single non-bathroom lighting circuit or exception remains unresolved."
+      },
+      "switch_feed_method": "Model proposes always-hot, neutral and ground to switch locations and switched feed, neutral and ground onward. Verify actual multi-location controls and applicable cable layout.",
+      "alarm_service_split": {
+        "12": "unswitched interconnected alarm chain only",
+        "16": "service GFCI only"
+      },
+      "bathroom": "Circuit 13 only; JB-BATH to V1/fan, T1, BSW/BLT/B20 pair",
+      "laundry": {
+        "dedicated_receptacle": 14,
+        "junction": "JB-LAUNDRY",
+        "outlet": "LAUN-1",
+        "identity_hold": "38-in east-wall appliance record vs 18-in laundry-closet receptacle direction. Determine whether same outlet; no second outlet/circuit counted."
+      },
+      "remaining_spares": [
+        11,
+        19,
+        20
+      ]
+    }
+  },
+  "owner_direction_2026_12_04_outlet_band_and_wall_access": {
+    "status": "owner_direction_reported_not_field_measured",
+    "source": "Tisa direct statements 2026-12-04 via PM/oversight route; receipt to-triage/2026-12-04_1607_agent_attic-electrical-spine-and-circuit-retirement-receipt.md",
+    "outlet_band": {
+      "quote": "also that outlets should be horizontal and centered in the 4-inch space margin between the baseboard and start of the trim.",
+      "rule": "Per location: reuse an existing suitable opening (especially an existing baseboard hole) at its actual evidenced position and orientation, OR for a new/relocated opening mount it horizontal with the visible faceplate centred vertically in the actual finished gap between the retained baseboard top and the lower trim edge. Existing outlets are not forced into the band; location reuse does not retain old circuits.",
+      "excludes": [
+        "37-41 in gap between lower and upper frames",
+        "kitchen counter/appliance outlets",
+        "bathroom outlets"
+      ],
+      "modeled_band_in": [
+        9.5,
+        13.5
+      ],
+      "current_model": {
+        "applicable_outlet_heights": "Unmeasured. Use actual finished trim edges for a new opening in the band, or measure any existing opening that will be kept. No trim band at the paint-only bay walls.",
+        "quantitative_midpoint": "11.5 inches is only the worked example from modeled finished edges at 9.5 and 13.5 inches."
+      },
+      "device_heights_changed": true,
+      "conflict_rule": "If a box or faceplate does not fit the finished gap, show the conflict; never resize the gap or guess geometry.",
+      "correction_2026_12_04": "Tisa: either the 4-inch band rule or reuse of existing suitable openings, especially existing baseboard holes; 18 in AFF was the laundry-closet receptacle only.",
+      "no_universal_aff": "No universal 11.5 in AFF: the centre is the actual finished gap's centre.",
+      "laundry_closet_receptacle_18_in": {
+        "source": "Tisa 2026-12-04: 18 in AFF was for the laundry-closet receptacle only",
+        "not_for": [
+          "D2",
+          "D3",
+          "L2",
+          "L5",
+          "H1",
+          "whole-unit default"
+        ],
+        "distinct_from": [
+          "retained old laundry-closet light circuit",
+          "new #14 circuit"
+        ],
+        "schedule_conflict": "current #14 schedule shows a 38 in WashTower receptacle; identity with the 18 in laundry-closet receptacle unresolved; neither moved or equated"
+      },
+      "general_room_device_correction_owner": "whole_unit_electrical_update (root-assigned drawing author)",
+      "per_location_choice": {
+        "D2": "reuse_or_band_not_chosen",
+        "D3": "reuse_or_band_not_chosen",
+        "L2": "reuse_or_band_not_chosen",
+        "L5": "reuse_or_band_not_chosen",
+        "H1": "reuse_or_band_not_chosen",
+        "B1": "reuse_or_band_not_chosen",
+        "B2": "reuse_or_band_not_chosen",
+        "B3": "reuse_or_band_not_chosen",
+        "B4": "reuse_or_band_not_chosen",
+        "B5": "reuse_or_band_not_chosen"
+      }
+    },
+    "wall_access_lath_and_plaster": {
+      "walls": "existing walls are lath and plaster",
+      "methods": [
+        "attic_drill_down",
+        "controlled_local_opening_with_patch"
+      ],
+      "rule": "Per location, in order: (1) establish the room-side faceplate position; (2) identify the same stud bay / entry point above it from verified references or inspection; (3) only then choose attic drill-down or controlled local opening (both ordinary planned methods). No general attic-down preference; no clear-bay, default long-bit or no-damage claim. The existing 'fish up to Common Attic J-Box' route text is neither a per-location choice nor a preference.",
+      "per_location": {
+        "D2": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "D3": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "L2": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "L5": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "H1": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "B1": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "B2": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "B3": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "B4": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        },
+        "B5": {
+          "faceplate_position": "not_established",
+          "same_bay_entry_above": "not_identified",
+          "method": "not_chosen"
+        }
+      },
+      "refeed_of_retiring_existing_devices": "unresolved",
+      "mark_in": [
+        "electrical/SPEC.md",
+        "electrical/whole-unit-electrical-master-data.json",
+        "room wall-trim plans (unit4-xtm)"
+      ]
+    },
+    "cutout_tool": {
+      "owner": "John",
+      "tool": "John's Fein attachment (receptacle-size cutouts)",
+      "tisa_quote": "john’s attachment is fine",
+      "status": "owner_confirmed_accepted",
+      "availability": "already available; confirmed suitable"
+    },
+    "accessories_lookup_owner": "oversight (no purchase by this record)",
+    "reported_orders_2026_12_04": {
+      "status": "ordered_not_received_not_installed",
+      "items": [
+        {
+          "item": "snap-in cable connectors 1/2 in",
+          "count": null,
+          "model": null,
+          "delivery": null
+        },
+        {
+          "item": "snap-in cable connectors 3/4 in",
+          "count": null,
+          "model": null,
+          "delivery": null
+        },
+        {
+          "item": "aeaarvged Wall Plate Spacer for Electrical Outlets, 10 Pack Metal",
+          "asin": "B0HJ7S8S4D",
+          "url": "https://www.amazon.com/dp/B0HJ7S8S4D",
+          "suitability": "listing claims not verified"
+        }
+      ],
+      "shopping_list_owner": "oversight"
+    },
+    "future_wire_spare_raceway_to_subpanel_2026_12_04": {
+      "status": "owner_direction_to_be_designed",
+      "direction": "Run EMPTY spare raceway to the Dining Subpanel now so walls need not be reopened; future NM-B (Romex) cable later.",
+      "tisa_quote": "we will run proper romex later.",
+      "cable_now": "none (no cable installed, no extra wire purchase now)",
+      "not_assumed": [
+        "individual conductors",
+        "one raceway per spare breaker",
+        "attic/spine endpoint (proposal only)",
+        "blue ENT",
+        "automatic PVC"
+      ],
+      "material": "unresolved (SFEC 2025 362.10 as adopted by Ord. 228-25 restricts ordinary ENT uses; metal raceway is a candidate only)",
+      "code_refs": [
+        "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_building/0-0-0-84963",
+        "https://sfbos.org/sites/default/files/o0228-25.pdf"
+      ],
+      "to_be_designed": [
+        "route",
+        "endpoints",
+        "count",
+        "size",
+        "fittings",
+        "access",
+        "support"
+      ],
+      "field_verified": false,
+      "purchased": false,
+      "existing_ent_history": "kept as reported; no uninspected violation or removal inferred",
+      "panel_detail_owner": "whole_unit_electrical_update",
+      "holds_unchanged": [
+        "6hvRcQ7Gmh3fG5m7 empty-ENT",
+        "6hvRcQ4XC9mr56g7 side-entry",
+        "inspection",
+        "local/OEM applicability"
+      ],
+      "shopping_row_owner": "oversight (quantity/size pending)"
+    },
+    "field_facts_2026_12_04": {
+      "hd1_hood_box": "John installed the HD-1 vent-hood rough-in electrical box (owner-reported; ring, connector, device, breaker and dimensions not established)",
+      "hood_ceiling_hole": "the team drilled the 6 in hood-duct ceiling hole (owner-reported; roof hole, verified position/diameter/clearance and duct install not established)",
+      "rough_in_box_stock": "many new-work and old-work rough-in boxes on hand (counts, types, volumes not inventoried; unknown is not zero); fit to the specified attic J-box is unknown"
+    },
+    "centered_ceiling_lights_2026_12_04": {
+      "source": "Tisa (2026-12-04), owner-reported, via oversight",
+      "fact": "The bedroom, dining room and living room each have a centered ceiling light to account for: three distinct current ceiling lighting points.",
+      "existing_device_ids": {
+        "bedroom": "BDL",
+        "dining": "DNL",
+        "living": "LVL"
+      },
+      "position": "owner-reported centered; no measured coordinates recorded",
+      "circuit": "old circuits retire; proposed new feed is the one non-bathroom lighting circuit (latest direction; study by whole_unit_electrical_update); physical point reuse and new feed are separate; no circuit number assigned here",
+      "unresolved": [
+        "new feed",
+        "switching",
+        "junction-box relationships"
+      ],
+      "drawing_owner": "whole_unit_electrical_update"
+    },
+    "e06a_non_kitchen_distribution_requirement_2026_12_04": {
+      "source": "Tisa (2026-12-04), via root/oversight",
+      "requirement": "Sheet E-06A must show the full non-kitchen circuit distribution: outlets, the three centered ceiling lights (BDL, DNL, LVL), switches, the bathroom J-box, and a SEPARATE laundry RECEPTACLE feed.",
+      "kept_old_circuit": "the earlier retention of the old laundry-closet LIGHT circuit must be explicitly reconciled with the one non-bathroom lighting circuit direction (no silent permanent exception); the laundry RECEPTACLE feed stays separate",
+      "unresolved": "electrical/SPEC.md establishes dedicated #14 (20A) for the 38 in WashTower duplex; it does not establish whether the 18 in laundry-closet receptacle is that same device. This local conflict stays explicit; no second feed is counted",
+      "owner": "whole_unit_electrical_update (actual topology revision, not just labels)",
+      "this_record": "requirement only; no circuit numbers, routes or device data are changed here"
+    },
+    "spaces_12_16_duplicate_owner_correction_2026_12_04": {
+      "source": "Tisa (2026-12-04), direct, via root; resolved from electrical/SPEC.md schedule rows 12/16, lines ~100-101 and JB-SMOKE-LT item 7 (root accepted)",
+      "quote": "spaces 12 and 16 are duplicates",
+      "duplicate": "space 12 carried an auxiliary attic-light leg via JB-SMOKE-LT while space 16 already feeds the Door-4 switch and two enclosed attic LEDs",
+      "resolution": "space 12 = hardwired interconnected smoke/CO alarms only; the duplicated auxiliary attic-light leg on 12 is removed. The same-day allocation of the attic lights to space 16 is superseded by latest_lighting_and_circuit_direction_2026_12_04.",
+      "not_changed": [
+        "no breaker freed or reassigned",
+        "installed breaker identity not inferred",
+        "no new load added"
+      ],
+      "applied_here": "electrical/SPEC.md schedule row 12, the #12 bullet and JB-SMOKE-LT item 7",
+      "model_owner": "whole_unit_electrical_update updates the subpanel schedule model (space 12 name still lists the aux attic light here) and drawings"
+    },
+    "latest_lighting_and_circuit_direction_2026_12_04": {
+      "source": "Tisa, relayed by root (2026-12-05 session); supersedes the same-day 12/16 lighting allocation",
+      "status": "design_target_not_installed",
+      "non_bathroom_lighting": "one circuit for all non-bathroom lighting",
+      "bathroom_lighting": "separate",
+      "lighting_junction_box": "explicit accessible lighting J-box; more only if the topology needs them",
+      "proposed_assignments_not_installed": {
+        "9": "shared-lighting study",
+        "12": "smoke/CO alarms only",
+        "16": "attic service receptacle"
+      },
+      "laundry_closet_light": "the earlier retention of the old laundry-closet light circuit must be explicitly reconciled with this direction (no silent permanent exception)",
+      "convenience_receptacle_groups_proposed": [
+        "Bedroom+Hall",
+        "Living",
+        "Dining"
+      ],
+      "existing_locations": "all re-fed",
+      "portable_heaters": "none",
+      "owner": "whole_unit_electrical_update (coherent topology study, schedule model and drawings)",
+      "this_record": "direction with provenance only; no physical conversion, circuit number, breaker or device change is claimed"
+    },
+    "existing_or_new_opening": {
+      "source": "Tisa, 2026-12-04",
+      "existing_opening": "Inspect actual condition, position and orientation including baseboard openings. Reuse a suitable opening where appropriate.",
+      "new_or_relocated_in_band": "Horizontal visible faceplate centered between actual finished edges of the 4-inch band.",
+      "per_location_selection": null,
+      "takeoff": "Count only confirmed new boxes, openings and patches. Reuse does not authorize keeping an old circuit.",
+      "existing_materials": "Owner reports many new-work and old-work boxes on hand. Counts, sizes, types and volumes await inventory. Match actual box to each location; check attic junction-box requirements independently."
+    }
+  },
   "planned_wire_routes": [
     {
       "sp": 1,
@@ -4650,152 +5154,48 @@
       "medium": "attic_and_open_stud",
       "color": "#A16207",
       "bore_band_aff": "North Entry 48 in AFF -> orthogonal Attic ceiling drops",
-      "waypoints_in": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          147.0,
-          108.0
-        ],
-        [
-          141.0,
-          108.0
-        ],
-        [
-          89.0,
-          108.0
-        ],
-        [
-          89.0,
-          162.0
-        ],
-        [
-          89.0,
-          222.0
-        ],
-        [
-          72.0,
-          222.0
-        ],
-        [
-          48.0,
-          222.0
-        ]
-      ],
+      "waypoints_in": [],
       "hold_active": false,
-      "en": "Homerun 14/2 White rises from Subpanel into Attic -> North along East partition (1x2 guard strip within 72 in of Door 4 hatch) -> drops to Entry 3-Switch (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light, Sink Pendants (75/99 in W*), and Under-Cab LEDs.",
-      "es": "Alimentación 14/2 Blanco sube del Subtablero al ático -> Norte por muro Este (listón protector 1x2 a 72 pulg. de Escotilla 4) -> baja a 3-Apagadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central, Colgantes y LEDs.",
-      "ru": "Ввод 14/2 белый от щита через чердак на север вдоль восточной перегородки (защитная планка 1x2 в зоне 72\" у люка) -> спуск к 3-выключателю (6\" З от СВ, 48\" AFF) и ортогональные линии на свет, подвесы и подсветку.",
-      "waypoints": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          147.0,
-          108.0
-        ],
-        [
-          141.0,
-          108.0
-        ],
-        [
-          89.0,
-          108.0
-        ],
-        [
-          89.0,
-          162.0
-        ],
-        [
-          89.0,
-          222.0
-        ],
-        [
-          72.0,
-          222.0
-        ],
-        [
-          48.0,
-          222.0
-        ]
-      ],
+      "en": "Non-bathroom lighting · E-06A",
+      "es": "Alumbrado fuera del baño · E-06A",
+      "ru": "Всё освещение вне ванной · E-06A",
+      "waypoints": [],
       "wire_gauge_awg": "14/2",
       "jacket_color": "White",
       "breaker_amps": 15,
-      "cut_length_ft": 62.0,
+      "cut_length_ft": null,
       "box_type": "Deep 3-gang 44 cu in",
       "mud_ring_in": "1/2\" drywall",
       "from_node": "Subpanel (#9)",
-      "to_node": "NE Entry 3-Gang Switch -> Kitchen Lights",
-      "wall_id": "north"
+      "to_node": "Subpanel to accessible lighting junction on planned spine; individual branches to Bedroom, Dining, Living, Hall, attic switch/LEDs and existing kitchen lighting JB. Final laundry-light transition unresolved.",
+      "wall_id": "north",
+      "route_status": "design_proposal_field_path_pending",
+      "cut_length_status": "Prior route estimate superseded for ordering; remeasure the selected run."
     },
     {
       "sp": 10,
       "id": "COMMON-R",
-      "wire_spec": "12/2 NM-B Yellow in Attic + Empty 3/4 in Blue ENT in Closed Walls",
-      "medium": "closed_wall_empty_ent",
+      "wire_spec": "12/2 Cu NM-B proposed; permitted raceway and access method pending",
+      "medium": "attic_spine_and_wall_access_pending",
       "color": "#0284C7",
-      "bore_band_aff": "Attic spine -> Empty 3/4 in ENT drops (NO WIRE PULL IN ENT YET)",
-      "waypoints_in": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          147.0,
-          118.0
-        ],
-        [
-          352.0,
-          118.0
-        ],
-        [
-          352.0,
-          108.0
-        ],
-        [
-          421.0,
-          108.0
-        ]
-      ],
+      "bore_band_aff": "Per-site opening and actual trim datums; field locate both ends.",
+      "waypoints_in": [],
       "hold_active": true,
-      "en": "Orthogonal Attic spine to Common J-Box with 2 split-ready trunks: Trunk 10A (Dining D2, D3 tagged for Spare #17) and Trunk 10B (Living L2/L5, Hall H1 @ 18 in, Bed B1–B5 @ 11-1/2 in black horizontal tagged for Spare #11). HOLD: set boxes + empty 3/4 in ENT + pull string ONLY before inspection!",
-      "es": "Troncal ortogonal en ático hacia Caja Comunes con 2 ramales listos para dividir: 10A (Comedor D2, D3 para Reserva #17) y 10B (Sala L2/L5, Pasillo H1 @ 18 pulg., Recámara B1–B5 @ 11-1/2 pulg. para Reserva #11). PAUSA: solo cajas + manguera ENT 3/4 pulg. vacía con guía antes de inspección.",
-      "ru": "Ортогональная магистраль чердака к Common JB с 2 ветками: 10A (столовая D2, D3 под резерв #17) и 10B (гостиная L2/L5, коридор H1 @ 18\", спальня B1–B5 @ 11-1/2\" под резерв #11). ПАУЗА: только коробки и пустая гофра ENT 3/4\" с протяжкой до инспекции!",
-      "waypoints": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          147.0,
-          118.0
-        ],
-        [
-          352.0,
-          118.0
-        ],
-        [
-          352.0,
-          108.0
-        ],
-        [
-          421.0,
-          108.0
-        ]
-      ],
+      "en": "Bedroom and hall outlets · E-06A",
+      "es": "Contactos de recámara y pasillo · E-06A",
+      "ru": "Розетки спальни и коридора · E-06A",
+      "waypoints": [],
       "wire_gauge_awg": "12/2",
       "jacket_color": "Yellow",
       "breaker_amps": 20,
-      "cut_length_ft": 85.0,
+      "cut_length_ft": null,
       "box_type": "4-in square 30.3 cu in J-box",
       "mud_ring_in": "1/2\" drywall",
       "from_node": "Subpanel (#10)",
-      "to_node": "Attic Common J-Box -> Held ENT Drops",
-      "wall_id": "north"
+      "to_node": "Subpanel to JB-COMMON then Bedroom/Hall receptacles; independently protected circuit.",
+      "wall_id": "north",
+      "route_status": "design_proposal_field_path_pending",
+      "cut_length_status": "Prior route estimate superseded for ordering; remeasure the selected run."
     },
     {
       "sp": 13,
@@ -4960,55 +5360,23 @@
       "medium": "attic_and_open_stud",
       "color": "#C2410C",
       "bore_band_aff": "Attic spine -> East Laundry partition @ 38 in AFF (+3/4 in bare wood)",
-      "waypoints_in": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          147.0,
-          118.0
-        ],
-        [
-          315.4,
-          118.0
-        ],
-        [
-          315.4,
-          44.0
-        ]
-      ],
+      "waypoints_in": [],
       "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from Subpanel BRN120A1CS (Panel DF) rises into Attic -> runs orthogonally East along Hallway joists to Laundry East wall -> drops to 1x Plain White TR Duplex @ 38 in AFF serving both 120V plugs of LG WashTower while clearing the 8-1/4 in Murphy frame.",
-      "es": "Línea dedicada 12/2 Amarillo desde BRN120A1CS sube al ático -> corre ortogonalmente al Este por vigas hasta el muro Este de Lavandería -> baja a 1 contacto doble blanco TR @ 38 pulg. AFF para ambos enchufes 120V de la LG WashTower librando las 8-1/4 pulg. del marco Murphy.",
-      "ru": "Выделенный 12/2 жёлтый от BRN120A1CS по чердаку на восток до восточной стены прачечной -> спуск к 1 двойной белой розетке TR @ 38\" AFF для обеих вилок 120В LG WashTower вне зоны 8-1/4\" двери Murphy.",
-      "waypoints": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          147.0,
-          118.0
-        ],
-        [
-          315.4,
-          118.0
-        ],
-        [
-          315.4,
-          44.0
-        ]
-      ],
+      "en": "Laundry Closet (LG WKG101HVA Gas WashTower) · E-06A",
+      "es": "Lavandería (Torre de Gas LG WKG101HVA) · E-06A",
+      "ru": "Прачечная (газовая колонна LG WKG101HVA) · E-06A",
+      "waypoints": [],
       "wire_gauge_awg": "12/2",
       "jacket_color": "Yellow",
       "breaker_amps": 20,
-      "cut_length_ft": 54.0,
+      "cut_length_ft": null,
       "box_type": "Deep 1-gang 22 cu in",
       "mud_ring_in": "1/2\" drywall",
       "from_node": "Subpanel (#14)",
-      "to_node": "Laundry WashTower 20A Outlet L-WT",
-      "wall_id": "east"
+      "to_node": "Subpanel to JB-LAUNDRY then dedicated laundry WashTower duplex on east wall; 18/38-inch device identity/height unresolved.",
+      "wall_id": "east",
+      "route_status": "design_proposal_field_path_pending",
+      "cut_length_status": "Prior route estimate superseded for ordering; remeasure the selected run."
     },
     {
       "sp": 15,
@@ -5066,79 +5434,23 @@
       "medium": "next_hvac_attic",
       "color": "#0F766E",
       "bore_band_aff": "Orthogonal Attic joist-side run + 72 in Hatch guard strips (0 roof screws)",
-      "waypoints_in": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          174.0,
-          213.75
-        ],
-        [
-          174.0,
-          200.0
-        ],
-        [
-          142.0,
-          200.0
-        ],
-        [
-          142.0,
-          118.0
-        ],
-        [
-          138.0,
-          118.0
-        ],
-        [
-          138.0,
-          74.0
-        ]
-      ],
+      "waypoints_in": [],
       "hold_active": true,
-      "en": "NEXT HVAC scope: feeds 15A TR GFCI <=25 ft from F1 wired LINE-only (stays live when F1 disconnect is off, LOAD taped), 2x enclosed LEDs screwed to horizontal 2x4 blocking >=1-1/2 in below flat roof deck, and Door 4 Hatch Switch with 1x2 guard strips.",
-      "es": "Alcance NEXT HVAC: alimenta GFCI 15A <=25 pies de F1 conectado solo en LINE (sigue vivo al apagar F1, LOAD encintado), 2 luces LED cerradas sobre bloqueo 2x4 >=1-1/2 pulg. bajo el techo plano (cero tornillos al techo) y apagador en Escotilla Puerta 4.",
-      "ru": "Зона NEXT HVAC: питает УЗО 15А <=25 фут. от F1 только на LINE (работает при отключении F1, LOAD изолирован), 2 закрытых LED на перемычках 2x4 >=1-1/2\" ниже плоской крыши и выключатель у люка Двери 4.",
-      "waypoints": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          174.0,
-          213.75
-        ],
-        [
-          174.0,
-          200.0
-        ],
-        [
-          142.0,
-          200.0
-        ],
-        [
-          142.0,
-          118.0
-        ],
-        [
-          138.0,
-          118.0
-        ],
-        [
-          138.0,
-          74.0
-        ]
-      ],
+      "en": "Attic service receptacle · E-06A",
+      "es": "Contacto de servicio del ático · E-06A",
+      "ru": "Сервисная розетка чердака · E-06A",
+      "waypoints": [],
       "wire_gauge_awg": "14/2",
       "jacket_color": "White",
       "breaker_amps": 15,
-      "cut_length_ft": 46.0,
+      "cut_length_ft": null,
       "box_type": "4-in square utility box",
       "mud_ring_in": "1/2\" drywall",
       "from_node": "Subpanel (#16)",
-      "to_node": "Attic Service GFCI & Entrance Light",
-      "wall_id": "west"
+      "to_node": "Subpanel to attic service GFCI only. Independent of furnace disconnect and lighting circuit.",
+      "wall_id": "west",
+      "route_status": "design_proposal_field_path_pending",
+      "cut_length_status": "Prior route estimate superseded for ordering; remeasure the selected run."
     }
   ],
   "circuit_pull_cut_tag_schedule": [
@@ -5235,24 +5547,26 @@
       "id": "LT",
       "breaker_sku": "Eaton BRN115AFC (15A AFCI)",
       "wire_gauge_color": "14/2 NM-B White",
-      "est_cut_length_ft": 62,
-      "mud_ring_or_box": "3-gang @ 6 in W of NE, 48 in AFF",
+      "est_cut_length_ft": null,
+      "mud_ring_or_box": "Accessible lighting junction(s) and controls; verify actual conductor count, equipment grounding, box fill and fit.",
       "yoke_termination": "3x Dimmers/Switches -> Main, Pendants, Under-Cab",
-      "sharpie_tag_en": "#9 LT KITCHEN 3-SWITCH & CEILING LIGHTS",
-      "sharpie_tag_es": "#9 LT 3-APAGADORES Y LUCES COCINA"
+      "sharpie_tag_en": "#9 Non-bathroom lighting",
+      "sharpie_tag_es": "#9 Alumbrado fuera del baño",
+      "estimate_status": "Re-estimate after route, fill and material confirmation."
     },
     {
       "sp": 10,
       "id": "COMMON-R",
       "breaker_sku": "Eaton BRN120AFCS (20A AFCI-Only)",
-      "wire_gauge_color": "12/2 Yellow Attic + Empty 3/4 in ENT",
-      "est_cut_length_ft": 85,
-      "mud_ring_or_box": "Old-work/ENT boxes (H1 18 in, B1–B5 11.5 in)",
-      "yoke_termination": "HOLD WIRE IN ENT UNTIL ROUGH INSPECTION",
-      "sharpie_tag_en": "#10 COMMON-R (10A->#17 DINING / 10B->#11 BED)",
-      "sharpie_tag_es": "#10 COMUNES (10A->#17 COMEDOR / 10B->#11 REC)",
-      "est_post_inspection_full_cut_ft": 338,
-      "footage_reconciliation_note": "85 ft pre-inspection attic homerun/spine stub to JB-COMMON (359.0 ft owner 12/2 net pre-inspection while ENT is held empty); 293.5 ft net / 338 ft gross full #10 circuit after SF DBI rough-in inspection release (572.0–573.0 ft owner 12/2 full net)."
+      "wire_gauge_color": "12/2 Cu NM-B proposed; permitted raceway to be determined",
+      "est_cut_length_ft": null,
+      "mud_ring_or_box": "Select per retained opening or actual finished band and listed box",
+      "yoke_termination": "Wire-pull hold pending release",
+      "sharpie_tag_en": "#10 Bedroom and hall outlets",
+      "sharpie_tag_es": "#10 Contactos de recámara y pasillo",
+      "est_post_inspection_full_cut_ft": null,
+      "footage_reconciliation_note": "Prior combined-room quantities are superseded for the revised group layout.",
+      "estimate_status": "Re-estimate after route, fill and material confirmation."
     },
     {
       "sp": 12,
@@ -5305,11 +5619,12 @@
       "id": "ATTIC-SVC",
       "breaker_sku": "Eaton BR115 (15A Standard, NEXT Scope)",
       "wire_gauge_color": "14/2 NM-B White (NEXT Scope)",
-      "est_cut_length_ft": 46,
-      "mud_ring_or_box": "GFCI <=25 ft of F1 + 2x Enclosed LEDs + Hatch SW",
+      "est_cut_length_ft": null,
+      "mud_ring_or_box": "Listed enclosure for attic service GFCI.",
       "yoke_termination": "15A TR GFCI LINE-ONLY (stays live w/ F1 off)",
-      "sharpie_tag_en": "#16 ATTIC SERVICE GFCI + 2 LEDS (NEXT)",
-      "sharpie_tag_es": "#16 SERVICIO ÁTICO GFCI + 2 LEDS (NEXT)"
+      "sharpie_tag_en": "#16 Attic service receptacle",
+      "sharpie_tag_es": "#16 Contacto de servicio del ático",
+      "estimate_status": "Re-estimate after route, fill and material confirmation."
     }
   ],
   "collision_cutaways": [
@@ -6040,164 +6355,5 @@
   },
   "active_holds": [
     "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded ove"
-  ],
-  "non_kitchen_attic_spine_field_plan_2026_12_04": {
-    "id": "NON-KITCHEN-ATTIC-SPINE-FIELD-PLAN-2026-12-04",
-    "status": "john_planned_user_reported",
-    "installation_status": "not_established_by_report",
-    "field_measurement_status": "not_established_by_report",
-    "relation_to_modeled_catwalk_spine": "planned pathway for the non-kitchen attic runs; coincidence with the modeled spine geometry not established",
-    "source": "Tisa direct report 2026-12-04 via PM/oversight route; receipt to-triage/2026-12-04_1607_agent_attic-electrical-spine-and-circuit-retirement-receipt.md",
-    "en": "John plans an electrical spine down the middle of the unit for the NON-KITCHEN areas, basically above the shared Hallway/Dining walls in the attic, branching off to each destination. It is the intended real-world pathway for the non-kitchen attic runs that the modeled Attic Catwalk Spine (JB-COMMON, JB-SMOKE-LT) already represents; coincidence with the modeled geometry is not established. A shared pathway, not one shared circuit.",
-    "existing_scheme_refs": {
-      "jboxes": [
-        "JB-COMMON",
-        "JB-SMOKE-LT",
-        "JB-BATH",
-        "JB-LAUNDRY"
-      ],
-      "routes": [
-        "COMMON-R (#10)",
-        "SMOKE-LT (#12)",
-        "BATH (#13)",
-        "LAUN (#14)"
-      ],
-      "next_hvac_scope": [
-        "#15",
-        "#16"
-      ],
-      "spares": [
-        "#11",
-        "#17",
-        "#18",
-        "#19"
-      ]
-    },
-    "kitchen_scope": "This report does not reroute kitchen #1-#9 or JB-KIT-* (unit4-d34.3; interface is Dining Subpanel supply only) and does not establish whether kitchen cables share any attic pathway.",
-    "unchanged": [
-      "circuit count",
-      "breaker spaces",
-      "cable types and sizes",
-      "neutrals",
-      "cut lengths / takeoff",
-      "J-box count",
-      "modeled x_in/y_in (plan-derived, not field-verified)",
-      "holds",
-      "attic 1x2 guard rule"
-    ],
-    "junction_box_question": "and also where junction boxes belong",
-    "unresolved": [
-      "exact spine line on site",
-      "position of each non-kitchen J-box along the planned line",
-      "which existing routes (#13, #14, #15/#16) follow it",
-      "J-box / feed / branch mapping for devices leaving retired existing circuits"
-    ]
-  },
-  "owner_direction_2026_12_04_outlet_band_and_wall_access": {
-    "status": "owner_direction_reported_not_field_measured",
-    "source": "Tisa direct statements 2026-12-04 via PM/oversight route; receipt to-triage/2026-12-04_1607_agent_attic-electrical-spine-and-circuit-retirement-receipt.md",
-    "outlet_band": {
-      "quote": "also that outlets should be horizontal and centered in the 4-inch space margin between the baseboard and start of the trim.",
-      "rule": "Outlets placed in the band between the finished retained-baseboard top and the lower trim edge: horizontal; visible faceplate centred vertically in the finished clear gap (not nominal box midpoint or generic AFF).",
-      "excludes": [
-        "37-41 in gap between lower and upper frames",
-        "kitchen counter/appliance outlets",
-        "bathroom outlets",
-        "laundry outlet"
-      ],
-      "modeled_band_in": [
-        9.5,
-        13.5
-      ],
-      "modeled_midpoint_in": 11.5,
-      "modeled_midpoint_valid_only_if": "finished baseboard top and lower trim edge match the modeled values",
-      "current_model": {
-        "applicable_outlet_heights": "Unmeasured. Use actual finished trim edges for a new opening in the band, or measure any existing opening that will be kept. No trim band at the paint-only bay walls.",
-        "quantitative_midpoint": "11.5 inches is only the worked example from modeled finished edges at 9.5 and 13.5 inches."
-      },
-      "device_heights_changed": true,
-      "conflict_rule": "If a box or faceplate does not fit the finished gap, show the conflict; never resize the gap or guess geometry."
-    },
-    "wall_access_lath_and_plaster": {
-      "walls": "existing walls are lath and plaster",
-      "methods": [
-        "attic_drill_down",
-        "controlled_local_opening_with_patch"
-      ],
-      "rule": "Per location, in order: (1) establish the room-side faceplate position; (2) identify the same stud bay / entry point above it from verified references or inspection; (3) only then choose attic drill-down or controlled local opening (both ordinary planned methods). No general attic-down preference; no clear-bay, default long-bit or no-damage claim. The existing 'fish up to Common Attic J-Box' route text is neither a per-location choice nor a preference.",
-      "per_location": {
-        "D2": {
-          "faceplate_position": "not_established",
-          "same_bay_entry_above": "not_identified",
-          "method": "not_chosen"
-        },
-        "D3": {
-          "faceplate_position": "not_established",
-          "same_bay_entry_above": "not_identified",
-          "method": "not_chosen"
-        },
-        "L2": {
-          "faceplate_position": "not_established",
-          "same_bay_entry_above": "not_identified",
-          "method": "not_chosen"
-        },
-        "L5": {
-          "faceplate_position": "not_established",
-          "same_bay_entry_above": "not_identified",
-          "method": "not_chosen"
-        },
-        "H1": {
-          "faceplate_position": "not_established",
-          "same_bay_entry_above": "not_identified",
-          "method": "not_chosen"
-        },
-        "B1": {
-          "faceplate_position": "not_established",
-          "same_bay_entry_above": "not_identified",
-          "method": "not_chosen"
-        },
-        "B2": {
-          "faceplate_position": "not_established",
-          "same_bay_entry_above": "not_identified",
-          "method": "not_chosen"
-        },
-        "B3": {
-          "faceplate_position": "not_established",
-          "same_bay_entry_above": "not_identified",
-          "method": "not_chosen"
-        },
-        "B4": {
-          "faceplate_position": "not_established",
-          "same_bay_entry_above": "not_identified",
-          "method": "not_chosen"
-        },
-        "B5": {
-          "faceplate_position": "not_established",
-          "same_bay_entry_above": "not_identified",
-          "method": "not_chosen"
-        }
-      },
-      "refeed_of_retiring_existing_devices": "unresolved",
-      "mark_in": [
-        "electrical/SPEC.md",
-        "electrical/whole-unit-electrical-master-data.json",
-        "room wall-trim plans (unit4-xtm)"
-      ]
-    },
-    "cutout_tool": {
-      "owner": "John",
-      "tool": "John's Fein attachment (receptacle-size cutouts)",
-      "tisa_quote": "john’s attachment is fine",
-      "status": "owner_confirmed_accepted"
-    },
-    "accessories_lookup_owner": "oversight (no purchase by this record)",
-    "existing_or_new_opening": {
-      "source": "Tisa, 2026-12-04",
-      "existing_opening": "Inspect actual condition, position and orientation including baseboard openings. Reuse a suitable opening where appropriate.",
-      "new_or_relocated_in_band": "Horizontal visible faceplate centered between actual finished edges of the 4-inch band.",
-      "per_location_selection": null,
-      "takeoff": "Count only confirmed new boxes, openings and patches. Reuse does not authorize keeping an old circuit.",
-      "existing_materials": "Owner reports many new-work and old-work boxes on hand. Counts, sizes, types and volumes await inventory. Match actual box to each location; check attic junction-box requirements independently."
-    }
-  }
+  ]
 }
