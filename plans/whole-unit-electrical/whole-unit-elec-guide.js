@@ -22,7 +22,7 @@
     { sp: 7, code: "RG", amps: "15A", wire: "WHITE 14/2", sku: "BRN115A1CS (Dual-Func)", servesEn: "Viking 30\" Range Igniter RG-1 @ 3\" AFF (Reset at Panel)", servesEs: "Encendido Estufa Viking RG-1 a 3\" (Reinicio en Tablero)", servesRu: "Поджиг плиты Viking (АВДТ в щите)", df: true },
     { sp: 8, code: "HD", amps: "15A", wire: "WHITE 14/2", sku: "BRN115AFCS + BRLWCS", servesEn: "Zephyr Hood Hardwired 2\"×3\" @ 84-1/2\" (+ Breaker Lock)", servesEs: "Campana Zephyr Directa 2\"×3\" a 84-1/2\" (+ Seguro BRLWCS)", servesRu: "Вытяжка Zephyr (+ блокиратор BRLWCS)" },
     { sp: 9, code: "LT", amps: "15A", wire: "WHITE 14/2", sku: "BRN115AFCS (AFCI)", servesEn: "Kitchen Lights (Entry 3-Switch -> Main, Pendants, LED)", servesEs: "Luces Cocina (Apagador Triple -> Central, Colgantes, LED)", servesRu: "Свет кухни (тройной выключатель)" },
-    { sp: 10, code: "COMMON", amps: "20A", wire: "YELLOW 12/2", sku: "BRN120AFCS (AFCI)", servesEn: "New Common Drops ONLY (D2/D3, L2/L5, H1, B1–B5 · ENT Hold)", servesEs: "SOLO Contactos Nuevos Comunes (Pausa manguera ENT)", servesRu: "ТОЛЬКО новые розетки комнат (пауза ENT)" },
+    { sp: 10, code: "COMMON", amps: "20A", wire: "YELLOW 12/2", sku: "BRN120AFCS (AFCI)", servesEn: "New Common Drops ONLY (D2/D3, L2/L5, H1, B1–B5 · hold wire pull)", servesEs: "SOLO Contactos Nuevos Comunes (tendido pendiente)", servesRu: "ТОЛЬКО новые розетки комнат (протяжка отложена)" },
     { sp: 11, code: "SPARE", amps: "—", wire: "Open Spare", sku: "Open Space", servesEn: "Open Spare (Future Bed/Hall Split from Attic J-Box)", servesEs: "Reserva Libre (División futura Recámara/Pasillo)", servesRu: "Свободный резерв", spare: true },
     { sp: 12, code: "SMOKE-LT", amps: "15A", wire: "WHITE 14/2 -> 14/3", sku: "BRN115AFCS (AFCI)", servesEn: "Hardwired 120V Interconnected Smoke/CO + Aux Attic Light via 7th Attic J-Box JB-SMOKE-LT", servesEs: "Detectores Humo/CO 120V (14/3) + Luz Auxiliar vía 7a Caja JB-SMOKE-LT", servesRu: "Датчики дыма/CO 120В (14/3) через 7-ю коробку JB-SMOKE-LT" },
     { sp: 13, code: "BATH", amps: "20A", wire: "YELLOW 12/2", sku: "BR120 (Standard 20A)", servesEn: "Bathroom All-in-One (100% 12/2 · V1 & T1 LINE GFCIs)", servesEs: "Baño Todo-en-Uno (100% 12/2 · V1 y T1 GFCI LINE)", servesRu: "Ванная (100% 12/2 · УЗО V1 и T1 LINE)" },
@@ -333,8 +333,8 @@
         pillEn: "2. 20-Space Schedule",
         pillEs: "2. Los 20 Espacios",
         pillRu: "2. Схема 20 мест",
-        badgeEn: "Step 2 of 3 · 20-Space Breaker Map (15 Active + 5 Spares)",
-        badgeEs: "Paso 2 de 3 · Mapa de 20 Espacios (15 Activos + 5 Libres)",
+        badgeEn: "Step 2 of 3 · 20-Space Breaker Map (15 planned + 5 spares)",
+        badgeEs: "Paso 2 de 3 · Mapa de 20 Espacios (15 propuestos + 5 libres)",
         badgeRu: "Шаг 2 из 3 · Распределение 20 мест (15 рабочих + 5 резерв)",
         titleEn: "Snap Breakers Into Spaces 1–20 (Zero Stacked GFCI)",
         titleEs: "Coloca Cada Breaker en los Espacios 1–20 (Cero Doble GFCI)",
@@ -472,10 +472,10 @@
     var sv = state.lang === "es" ? sl.servesEs : (state.lang === "ru" ? sl.servesRu : sl.servesEn);
     return '<details id="u4-circuit-inspector" class="u4h-card"' + (state.inspectorOpen ? " open" : "") + ' style="margin-top:12px;padding:10px 14px;">' +
       '<summary style="cursor:pointer;font-weight:700;color:var(--accent);">📋 ' +
-        esc(t("Selected Space #" + sl.sp + " (" + sl.code + ") & Full 20-Space Breaker Table ▾", "Espacio #" + sl.sp + " (" + sl.code + ") y Tabla Completa de 20 Espacios ▾", "Выбранное место #" + sl.sp + " и полная таблица 20 мест ▾")) +
+        esc(t("Proposed space #" + sl.sp + " (" + sl.code + ") & Full 20-Space Breaker Table ▾", "Espacio propuesto #" + sl.sp + " (" + sl.code + ") y Tabla Completa de 20 Espacios ▾", "Предложенное место #" + sl.sp + " и полная таблица 20 мест ▾")) +
       '</summary>' +
       '<div class="u4h-info-box" style="margin:10px 0 12px;border-left:4px solid #0f766e;">' +
-        '<div class="u4h-info-title">Space #' + sl.sp + ' (' + esc(sl.code) + ') · ' + esc(sl.amps) + ' · ' + esc(sl.wire) + ' · ' + esc(sl.sku) + '</div>' +
+        '<div class="u4h-info-title">' + esc(t("Proposed space #", "Espacio propuesto #", "Предложенное место #")) + sl.sp + ' (' + esc(sl.code) + ') · ' + esc(sl.amps) + ' · ' + esc(sl.wire) + ' · ' + esc(sl.sku) + '</div>' +
         '<p style="margin:4px 0 0;">' + esc(sv) + '</p>' +
       '</div>' +
       '<div class="u4b-table-wrap"><table class="u4b-table"><thead><tr>' +
@@ -539,9 +539,9 @@
     var holdEl = document.getElementById("u4hHoldStrip");
     if (holdEl) {
       holdEl.innerHTML = '<strong>' + esc(t("Subpanel Holds:", "Pausas Subtablero:", "Паузы щита:")) + '</strong> ' +
-        esc(t("Hold side-entry notches & wall closure until feeder check · Keep #10 ENT empty · Keep neutral bar unbonded.",
-              "Pausa muescas laterales y cierre hasta revisar alimentador · Deja #10 ENT vacío · Neutro aislado sin tornillo verde.",
-              "Пауза боковых вводов до сверки фидера · Трубы #10 ENT пустые · Шина нуля изолирована."));
+        esc(t("Hold side-entry notches & wall closure until feeder check · Hold #10 wire pull; raceway material unresolved · Keep neutral bar unbonded.",
+              "Pausa muescas laterales y cierre hasta revisar alimentador · No jalar cable del #10; canalización por definir · Neutro aislado sin tornillo verde.",
+              "Пауза боковых вводов до сверки фидера · Протяжка №10 отложена; материал не выбран · Шина нуля изолирована."));
     }
 
     var host = document.getElementById("u4hBody");
@@ -553,7 +553,7 @@
       : "../../wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf";
 
     var top = '<div class="u4h-datum-strip">' +
-      '<span><strong>' + esc(t("Enclosure:", "Gabinete:", "Щит:")) + '</strong> ' + esc(t('Eaton BRP20L125G (20 Spaces: 15 Active + 5 Spares) · Top handle max 79" high', 'Eaton BRP20L125G (20 Espacios: 15 Activos + 5 Libres) · Manija superior máx. 79" alto', 'Eaton BRP20L125G (20 мест: 15 рабочих + 5 резерв) · Верхний рычаг макс. 79"')) + '</span>' +
+      '<span><strong>' + esc(t("Enclosure:", "Gabinete:", "Щит:")) + '</strong> ' + esc(t('Eaton BRP20L125G (20 Spaces: 15 planned + 5 spares) · Top handle max 79" high', 'Eaton BRP20L125G (20 Espacios: 15 propuestos + 5 libres) · Manija superior máx. 79" alto', 'Eaton BRP20L125G (20 мест: 15 рабочих + 5 резерв) · Верхний рычаг макс. 79"')) + '</span>' +
       '<details class="u4h-quiet-opts">' +
         '<summary>' + esc(t("Options & Room Plans ▾", "Opciones y Cuartos ▾", "Опции и комнаты ▾")) + '</summary>' +
         '<div class="u4h-quiet-opts-body">' +

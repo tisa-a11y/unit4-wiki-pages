@@ -12,3 +12,32 @@ u4-master-details h2{margin:0 0 .6rem;font-size:1.1rem}
 .master-detail-body th,.master-detail-body td{border:1px solid #87968f;text-align:left;padding:.35rem}
 .master-detail-body select{display:block;max-width:100%;margin:.6rem 0;padding:.4rem;font:inherit}
 .master-detail-body footer{font-size:.8rem;margin:1rem 0}
+
+.master-detail-body.panel-map-sheet .panel-knockouts{display:grid;grid-template-columns:minmax(160px,40%) 1fr;gap:.7rem;align-items:center;border-bottom:1px solid #87968f}
+.master-detail-body.panel-map-sheet .panel-banks{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.master-detail-body.panel-map-sheet .panel-front-map{background:#fff;color:#203d34;padding:.4rem}
+.master-detail-body.panel-map-sheet .panel-front-map svg{min-width:0;width:100%;height:auto}
+.master-detail-body.panel-map-sheet .panel-map-notes{display:grid;gap:.7rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.master-detail-body.panel-map-sheet .panel-find{display:block;font-weight:650;margin:.6rem 0}
+.master-detail-body.panel-map-sheet .panel-find select{width:100%;max-width:40rem}
+.master-detail-body.panel-map-sheet .panel-find-result:empty{display:none}
+.master-detail-body.panel-map-sheet .panel-selected rect:first-child,
+.master-detail-body.panel-map-sheet .panel-selected rect[width="67"]{stroke:#153a31;stroke-width:2;fill:#f4e7b9}
+.master-detail-body.panel-map-sheet .panel-selected path[fill="none"]{stroke:#173b32;stroke-width:3}
+.master-detail-body.panel-map-sheet .panel-selected text{font-weight:800}
+.master-detail-body.panel-map-sheet .panel-directory{margin:1rem 0;max-width:100%;overflow:auto}
+.master-detail-body.panel-map-sheet .panel-directory summary{cursor:pointer;font-weight:700}
+@media(max-width:650px){
+  .master-detail-body.panel-map-sheet .panel-knockouts,.master-detail-body.panel-map-sheet .panel-banks,.master-detail-body.panel-map-sheet .panel-map-notes{grid-template-columns:1fr}
+  .master-detail-body.panel-map-sheet .panel-banks{gap:.6rem}
+  .master-detail-body.panel-map-sheet .panel-knockouts svg{max-height:82px}
+}
+
+.master-detail-body .future-entry{display:inline-block;border:1px dashed currentColor;padding:.1rem .3rem;font-weight:650}
+
+@media(max-width:650px){
+  .panel-front-map[data-selected-bank="right"] .panel-bank:first-child,
+  .panel-front-map[data-selected-bank="left"] .panel-bank:last-child{display:none}
+  .master-detail-body.panel-map-sheet .panel-bank text[font-size="15"]{font-size:18px}
+  .master-detail-body.panel-map-sheet .panel-bank text[font-size="11.6"]{font-size:14px}
+}

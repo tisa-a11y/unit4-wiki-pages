@@ -727,6 +727,178 @@
           "material_basis": "San Francisco Electrical Code section 362.10 does not establish ENT as allowed on the proposed wood-frame route. Select a permitted raceway after verifying the actual route, location, fittings and listing.",
           "material_source": "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_building/0-0-0-85001",
           "intended_future_cable": "NM-B (Romex), per Tisa. Future cable dimensions, count, bends and pull allowances remain to be established. No wire installation or order now."
+        },
+        "branch_placement_proposal": {
+          "scope": "Proposal for the main-lug Eaton BRP20L125G, X2 enclosure. Face west from the dining room. Drawing E-02A. Read the actual cover orientation, slot labels, occupied spaces and any paired breakers before installation.",
+          "manufacturer_model": "https://www.eaton.com/us/en-us/skuPage.BRP20L125G.html",
+          "manufacturer_case_pattern": "https://www.eaton.com/content/dam/eaton/products/low-voltage-power-distribution-controls-systems/loadcenters-and-circuit-breakers-v1-t1-ca08100002e.pdf#page=75",
+          "installed_breaker_mapping": null,
+          "installed_two_pole_pairs": null,
+          "feeder": "Main lugs at this Subpanel. Feeder side entry has an independent hold; no branch spaces allocated to the feeder in this proposal.",
+          "spare_raceway": "No breaker assignment or knockout location selected.",
+          "entries": "Upper left X2 knockout group proposed for kitchen; upper right proposed for rooms and attic. Multiple cable connectors may occupy a zone. Use the exact listing if cables share a fitting; no shared circuit or shared neutral follows.",
+          "spaces": [
+            {
+              "proposed_physical_space": 1,
+              "front_row": 1,
+              "front_bank": "left",
+              "logical_circuit": "C01",
+              "proposed_poles": 1,
+              "entry_zone": "kitchen_upper_left"
+            },
+            {
+              "proposed_physical_space": 2,
+              "front_row": 1,
+              "front_bank": "right",
+              "logical_circuit": "C02",
+              "proposed_poles": 1,
+              "entry_zone": "kitchen_upper_left"
+            },
+            {
+              "proposed_physical_space": 3,
+              "front_row": 2,
+              "front_bank": "left",
+              "logical_circuit": "C03",
+              "proposed_poles": 1,
+              "entry_zone": "kitchen_upper_left"
+            },
+            {
+              "proposed_physical_space": 4,
+              "front_row": 2,
+              "front_bank": "right",
+              "logical_circuit": "C04",
+              "proposed_poles": 1,
+              "entry_zone": "kitchen_upper_left"
+            },
+            {
+              "proposed_physical_space": 5,
+              "front_row": 3,
+              "front_bank": "left",
+              "logical_circuit": "C05",
+              "proposed_poles": 1,
+              "entry_zone": "kitchen_upper_left"
+            },
+            {
+              "proposed_physical_space": 6,
+              "front_row": 3,
+              "front_bank": "right",
+              "logical_circuit": "C06",
+              "proposed_poles": 1,
+              "entry_zone": "kitchen_upper_left"
+            },
+            {
+              "proposed_physical_space": 7,
+              "front_row": 4,
+              "front_bank": "left",
+              "logical_circuit": "C07",
+              "proposed_poles": 1,
+              "entry_zone": "kitchen_upper_left"
+            },
+            {
+              "proposed_physical_space": 8,
+              "front_row": 4,
+              "front_bank": "right",
+              "logical_circuit": "C08",
+              "proposed_poles": 1,
+              "entry_zone": "kitchen_upper_left"
+            },
+            {
+              "proposed_physical_space": 9,
+              "front_row": 5,
+              "front_bank": "left",
+              "logical_circuit": "C09",
+              "proposed_poles": 1,
+              "entry_zone": "kitchen_upper_left"
+            },
+            {
+              "proposed_physical_space": 10,
+              "front_row": 5,
+              "front_bank": "right",
+              "logical_circuit": "C10",
+              "proposed_poles": 1,
+              "entry_zone": "rooms_and_attic_upper_right"
+            },
+            {
+              "proposed_physical_space": 11,
+              "front_row": 6,
+              "front_bank": "left",
+              "logical_circuit": null,
+              "proposed_poles": null,
+              "entry_zone": null
+            },
+            {
+              "proposed_physical_space": 12,
+              "front_row": 6,
+              "front_bank": "right",
+              "logical_circuit": "SMOKE-LT",
+              "proposed_poles": 1,
+              "entry_zone": "rooms_and_attic_upper_right"
+            },
+            {
+              "proposed_physical_space": 13,
+              "front_row": 7,
+              "front_bank": "left",
+              "logical_circuit": "C13",
+              "proposed_poles": 1,
+              "entry_zone": "rooms_and_attic_upper_right"
+            },
+            {
+              "proposed_physical_space": 14,
+              "front_row": 7,
+              "front_bank": "right",
+              "logical_circuit": "C14",
+              "proposed_poles": 1,
+              "entry_zone": "rooms_and_attic_upper_right"
+            },
+            {
+              "proposed_physical_space": 15,
+              "front_row": 8,
+              "front_bank": "left",
+              "logical_circuit": "C15",
+              "proposed_poles": 1,
+              "entry_zone": "rooms_and_attic_upper_right"
+            },
+            {
+              "proposed_physical_space": 16,
+              "front_row": 8,
+              "front_bank": "right",
+              "logical_circuit": "C16",
+              "proposed_poles": 1,
+              "entry_zone": "rooms_and_attic_upper_right"
+            },
+            {
+              "proposed_physical_space": 17,
+              "front_row": 9,
+              "front_bank": "left",
+              "logical_circuit": null,
+              "proposed_poles": null,
+              "entry_zone": null
+            },
+            {
+              "proposed_physical_space": 18,
+              "front_row": 9,
+              "front_bank": "right",
+              "logical_circuit": null,
+              "proposed_poles": null,
+              "entry_zone": null
+            },
+            {
+              "proposed_physical_space": 19,
+              "front_row": 10,
+              "front_bank": "left",
+              "logical_circuit": null,
+              "proposed_poles": null,
+              "entry_zone": null
+            },
+            {
+              "proposed_physical_space": 20,
+              "front_row": 10,
+              "front_bank": "right",
+              "logical_circuit": null,
+              "proposed_poles": null,
+              "entry_zone": null
+            }
+          ]
         }
       }
     },
@@ -869,9 +1041,9 @@
         "B5"
       ],
       "rule": {
-        "en": "NON-KITCHEN EMPTY-ENT HOLD: Install approved boxes + empty ENT (smurf tube) into closed walls ONLY — NO wire pulls on any new #10 drop (D2, D3, L2, L5, H1, B1–B5) before inspection/owner release & Living/Dining 18\" vs. 11-1/2\" height confirmation.",
-        "es": "PAUSA ENT VACÍO (FUERA DE COCINA): Instalar solo cajas aprobadas y tubo ENT vacío en muros cerrados — NO jalar cable en ninguna bajada nueva #10 (D2, D3, L2, L5, H1, B1–B5) antes de inspección/liberación y confirmar altura 18\" vs. 11-1/2\".",
-        "ru": "ПАУЗА НА ПРОТЯЖКУ (ВНЕ КУХНИ): в закрытых стенах только коробки и пустая гофра ENT — НЕ протягивать кабель на новые линии #10 (D2, D3, L2, L5, H1, B1–B5) до инспекции и утверждения высоты 18\" или 11-1/2\"."
+        "en": "No #10 wire pull before inspection/release. Raceway material and installation method await an applicable permitted selection.",
+        "es": "No jalar cable del #10 antes de inspección y liberación. La selección de la canalización y su instalación siguen pendientes.",
+        "ru": "Кабель линии №10 не протягивать до проверки и разрешения. Материал и метод монтажа трассы ещё не выбраны."
       }
     },
     {
@@ -1361,14 +1533,14 @@
       "color_hex": "#7c3aed",
       "amps": 20,
       "poles": 1,
-      "cable": "12/2 Cu NM-B (Yellow) — EMPTY ENT HOLD 6hvRcQ7Gmh3fG5m7",
+      "cable": "12/2 Cu NM-B (Yellow) — RACEWAY / WIRE-PULL HOLD 6hvRcQ7Gmh3fG5m7",
       "cable_type": "12/2",
       "breaker_type": "AFCI-Only",
       "eaton_breaker_sku": "BRN120AFCS",
       "eaton_pon_alt_sku": "BRP120AF",
       "gfci_location": "None required (dry common rooms)",
       "double_gfci_free": true,
-      "code_ref": "Rev R9 unpermitted interior scope combines new drops on #10 (EMPTY ENT HOLD 6hvRcQ7Gmh3fG5m7). CODE ADVISORY (2025 CEC 210.52(B)(1)–(2)): Under full CEC inspection, Dining outlets (D2, D3) must sit on a 20A Small-Appliance Branch Circuit with NO Living/Hall/Bedroom outlets — home-run D2/D3 as a separate labeled leg in JB-COMMON so it splits cleanly onto Spare #17 with zero wall demo; Bedroom B1–B5 leg splits onto Spare #11.",
+      "code_ref": "Rev R9 unpermitted interior scope combines new drops on #10 (RACEWAY / WIRE-PULL HOLD 6hvRcQ7Gmh3fG5m7). CODE ADVISORY (2025 CEC 210.52(B)(1)–(2)): Under full CEC inspection, Dining outlets (D2, D3) must sit on a 20A Small-Appliance Branch Circuit with NO Living/Hall/Bedroom outlets — home-run D2/D3 as a separate labeled leg in JB-COMMON so it splits cleanly onto Spare #17 with zero wall demo; Bedroom B1–B5 leg splits onto Spare #11.",
       "name": {
         "en": "New Common-Room Outlets ONLY (D2, D3, L2, L5, H1, B1–B5)",
         "es": "Contactos Nuevos Comunes SOLAMENTE (D2, D3, L2, L5, H1, B1–B5)",
@@ -1388,7 +1560,7 @@
       ],
       "route_kind": "attic_via_jb",
       "jbox_id": "JB-COMMON",
-      "homerun_route": "Subpanel up to Attic -> JB-COMMON (310\", 128\", labeled sub-legs split-ready for Spare #17 Dining SABC & Spare #11 Bedroom) -> empty ENT drops into closed walls (HOLD wire pulls until inspection/release)",
+      "homerun_route": "Subpanel to modeled JB-COMMON; individual room branches along planned attic spine. Locate endpoints and confirm the permitted wall access and raceway before any wire pull. Future split spaces are unassigned.",
       "homerun_points_in": [
         [
           147.0,
@@ -2513,15 +2685,16 @@
           "datum": "E of NW corner",
           "measure_boundary": "aff",
           "station_in": 69.0,
-          "aff_in": 18.0,
+          "aff_in": null,
           "x_in": 216.0,
           "y_in": 142.0,
           "provenance": "existing_reused",
           "label": {
-            "en": "D1 — Reused Existing-Panel Outlet (0 subpanel spaces)",
-            "es": "D1 — Contacto Reusado Tablero Existente (0 espacios)",
-            "ru": "D1 — Старая розетка на существующем щите (0 мест)"
-          }
+            "en": "D1 · Existing outlet opening; new feed unresolved",
+            "es": "D1 · Hueco de contacto existente; nueva alimentación por definir",
+            "ru": "D1 · Существующее отверстие; новое питание не определено"
+          },
+          "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation."
         },
         {
           "id": "D2",
@@ -2535,13 +2708,13 @@
           "aff_in": null,
           "x_in": 265.0,
           "y_in": 142.0,
-          "hold": "HOLD empty ENT 6hvRcQ7Gmh3fG5m7",
+          "hold": "HOLD #10 wire pull and raceway material selection · 6hvRcQ7Gmh3fG5m7",
           "split_ready_spare": 17,
           "provenance": "plan-derived",
           "label": {
-            "en": "D2 — New Plain White TR Duplex (#10 Empty ENT HOLD · split-ready #17 SABC)",
+            "en": "D2 — New Plain White TR Duplex (#10 wire pull held · split-ready #17 SABC)",
             "es": "D2 — Contacto Nuevo Blanco TR (#10 PAUSA ENT · listo para #17)",
-            "ru": "D2 — Новая белая розетка TR (#10 ПАУЗА ENT · резерв #17)"
+            "ru": "D2 — Новая белая розетка TR (#10 протяжка отложена · резерв #17)"
           },
           "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only."
         },
@@ -2557,15 +2730,16 @@
           "aff_in": null,
           "x_in": 173.0,
           "y_in": 297.75,
-          "hold": "HOLD empty ENT 6hvRcQ7Gmh3fG5m7",
+          "hold": "HOLD #10 wire pull and raceway material selection · 6hvRcQ7Gmh3fG5m7",
           "split_ready_spare": 17,
           "provenance": "plan-derived",
           "label": {
-            "en": "D3 — New Plain White TR Duplex (#10 Empty ENT HOLD · split-ready #17 SABC)",
+            "en": "D3 — New Plain White TR Duplex (#10 wire pull held · split-ready #17 SABC)",
             "es": "D3 — Contacto Nuevo Blanco TR (#10 PAUSA ENT · listo para #17)",
-            "ru": "D3 — Новая белая розетка TR (#10 ПАУЗА ENT · резерв #17)"
+            "ru": "D3 — Новая белая розетка TR (#10 протяжка отложена · резерв #17)"
           },
-          "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only."
+          "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only.",
+          "station_status": "Design puts D3 east; electrical model puts D3 west. Neither bay is field-established."
         },
         {
           "id": "D4",
@@ -2576,15 +2750,17 @@
           "datum": "E of SW corner",
           "measure_boundary": "aff",
           "station_in": 136.0,
-          "aff_in": 18.0,
+          "aff_in": null,
           "x_in": 283.0,
           "y_in": 297.75,
           "provenance": "existing_reused",
           "label": {
-            "en": "D4 — Reused Existing-Panel Outlet (0 subpanel spaces)",
-            "es": "D4 — Contacto Reusado Tablero Existente (0 espacios)",
-            "ru": "D4 — Старая розетка на существующем щите (0 мест)"
-          }
+            "en": "D4 · Existing outlet opening; new feed unresolved",
+            "es": "D4 · Hueco de contacto existente; nueva alimentación por definir",
+            "ru": "D4 · Существующее отверстие; новое питание не определено"
+          },
+          "station_status": "Design puts D4 west; electrical model puts D4 east. Locate the existing opening.",
+          "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation."
         },
         {
           "id": "L1",
@@ -2595,15 +2771,17 @@
           "datum": "E of NW corner",
           "measure_boundary": "aff",
           "station_in": 38.0,
-          "aff_in": 18.0,
+          "aff_in": null,
           "x_in": 332.0,
           "y_in": 142.0,
           "provenance": "existing_reused",
           "label": {
-            "en": "L1 — Reused Existing-Panel Outlet (0 subpanel spaces)",
-            "es": "L1 — Contacto Reusado Tablero Existente (0 espacios)",
-            "ru": "L1 — Старая розетка на существующем щите (0 мест)"
-          }
+            "en": "L1 · Existing outlet opening; new feed unresolved",
+            "es": "L1 · Hueco de contacto existente; nueva alimentación por definir",
+            "ru": "L1 · Существующее отверстие; новое питание не определено"
+          },
+          "station_status": "Electrical model falls in the Hall opening. Locate the actual outlet.",
+          "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation."
         },
         {
           "id": "L2",
@@ -2617,14 +2795,15 @@
           "aff_in": null,
           "x_in": 421.0,
           "y_in": 142.0,
-          "hold": "HOLD empty ENT 6hvRcQ7Gmh3fG5m7",
+          "hold": "HOLD #10 wire pull and raceway material selection · 6hvRcQ7Gmh3fG5m7",
           "provenance": "plan-derived",
           "label": {
-            "en": "L2 — New Plain White TR Duplex (#10 · Empty ENT HOLD)",
-            "es": "L2 — Contacto Nuevo Blanco TR (#10 · PAUSA ENT vacío)",
-            "ru": "L2 — Новая белая розетка TR (#10 · ПАУЗА пустая ENT)"
+            "en": "L2 — New Plain White TR Duplex (#10 · wire pull held)",
+            "es": "L2 — Contacto Nuevo Blanco TR (#10 · tendido pendiente)",
+            "ru": "L2 — Новая белая розетка TR (#10 · протяжка отложена)"
           },
-          "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only."
+          "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only.",
+          "station_status": "Electrical corner datum and trim casing datum disagree. Resolve on the wall."
         },
         {
           "id": "L3",
@@ -2635,15 +2814,17 @@
           "datum": "E of SW corner",
           "measure_boundary": "aff",
           "station_in": 50.0,
-          "aff_in": 18.0,
+          "aff_in": null,
           "x_in": 344.0,
           "y_in": 297.75,
           "provenance": "existing_reused",
           "label": {
-            "en": "L3 — Reused Existing-Panel Outlet (0 subpanel spaces)",
-            "es": "L3 — Contacto Reusado Tablero Existente (0 espacios)",
-            "ru": "L3 — Старая розетка на существующем щите (0 мест)"
-          }
+            "en": "L3 · Existing outlet opening; new feed unresolved",
+            "es": "L3 · Hueco de contacto existente; nueva alimentación por definir",
+            "ru": "L3 · Существующее отверстие; новое питание не определено"
+          },
+          "station_status": "South-wall east/west bay conflicts between the model and the trim study. Locate existing outlet.",
+          "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation."
         },
         {
           "id": "L4",
@@ -2654,15 +2835,17 @@
           "datum": "E of SW corner",
           "measure_boundary": "aff",
           "station_in": 159.0,
-          "aff_in": 18.0,
+          "aff_in": null,
           "x_in": 453.0,
           "y_in": 297.75,
           "provenance": "existing_reused",
           "label": {
-            "en": "L4 — Reused Existing-Panel Outlet (0 subpanel spaces)",
-            "es": "L4 — Contacto Reusado Tablero Existente (0 espacios)",
-            "ru": "L4 — Старая розетка на существующем щите (0 мест)"
-          }
+            "en": "L4 · Existing outlet opening; new feed unresolved",
+            "es": "L4 · Hueco de contacto existente; nueva alimentación por definir",
+            "ru": "L4 · Существующее отверстие; новое питание не определено"
+          },
+          "station_status": "South-wall east/west bay conflicts between the model and the trim study. Locate existing outlet.",
+          "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation."
         },
         {
           "id": "L5",
@@ -2676,14 +2859,15 @@
           "aff_in": null,
           "x_in": 508.0,
           "y_in": 218.0,
-          "hold": "HOLD empty ENT 6hvRcQ7Gmh3fG5m7",
+          "hold": "HOLD #10 wire pull and raceway material selection · 6hvRcQ7Gmh3fG5m7",
           "provenance": "plan-derived",
           "label": {
-            "en": "L5 — New Plain White TR Duplex in Bay (#10 · Empty ENT HOLD)",
-            "es": "L5 — Contacto Nuevo Blanco TR en Bahía (#10 · PAUSA ENT vacío)",
-            "ru": "L5 — Новая белая розетка TR в эркере (#10 · ПАУЗА пустая ENT)"
+            "en": "L5 — New Plain White TR Duplex in Bay (#10 · wire pull held)",
+            "es": "L5 — Contacto Nuevo Blanco TR en Bahía (#10 · tendido pendiente)",
+            "ru": "L5 — Новая белая розетка TR в эркере (#10 · протяжка отложена)"
           },
-          "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only."
+          "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only.",
+          "station_status": "Paint-only bay wall. No trim band."
         },
         {
           "id": "DNL",
@@ -2777,7 +2961,7 @@
         "hallway_south": {
           "length_in": 205.4375,
           "y_in": 142.0,
-          "outlet": "H1 on south wall; verify trim treatment at the planned location. Apply the horizontal finished-band rule where the band exists. Model is not a cut mark."
+          "outlet": "H1 wall face and station are inferred and unresolved. Verify the face, doors and trim on site before marking the point."
         },
         "bedroom_wall_a_north": {
           "length_in": 122.125,
@@ -2788,7 +2972,7 @@
           "x_max_in": 474.0,
           "windows": 3,
           "no_picture_frame_moulding": true,
-          "outlet": "B5 @ 11-1/2\" AFF"
+          "outlet": "B5 at bay center in the model. Paint-only wall with no trim gap; actual outlet height unmeasured."
         },
         "bedroom_wall_c_south": {
           "length_in": 120.625,
@@ -2815,14 +2999,15 @@
           "aff_in": null,
           "x_in": 245.0,
           "y_in": 142.0,
-          "hold": "HOLD empty ENT 6hvRcQ7Gmh3fG5m7",
+          "hold": "HOLD #10 wire pull and raceway material selection · 6hvRcQ7Gmh3fG5m7",
           "provenance": "plan-derived",
           "label": {
-            "en": "H1 — New Plain White TR Duplex (#10 · Empty ENT HOLD)",
-            "es": "H1 — Contacto Nuevo Blanco TR (#10 · PAUSA ENT vacío)",
-            "ru": "H1 — Новая белая розетка TR (#10 · ПАУЗА пустая ENT)"
+            "en": "H1 — New Plain White TR Duplex (#10 · wire pull held)",
+            "es": "H1 — Contacto Nuevo Blanco TR (#10 · tendido pendiente)",
+            "ru": "H1 — Новая белая розетка TR (#10 · протяжка отложена)"
           },
-          "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only."
+          "height_status": "Unmeasured. Verify the applicable trim detail; where a finished 4-inch band exists, center the horizontal visible plate between its actual edges. 18 inches is a laundry-closet receptacle direction only.",
+          "station_status": "The hallway face was inferred and its station is unresolved."
         },
         {
           "id": "B1",
@@ -2833,17 +3018,18 @@
           "datum": "E of Wall A NW corner (-47\" from 61-1/16\" CL)",
           "measure_boundary": "aff",
           "station_in": 14.0625,
-          "aff_in": 11.5,
+          "aff_in": null,
           "x_in": 329.4625,
           "y_in": 0.0,
           "hold": "HOLD post-inspection #10",
           "split_ready_spare": 11,
           "provenance": "owner-locked (bedroom/SPEC.md ±47\" CL)",
           "label": {
-            "en": "B1 — New Black TR Horizontal @ 11-1/2\" (-47\" from Wall A CL · #10 HOLD)",
-            "es": "B1 — Contacto Negro Horiz. TR a 11-1/2\" (-47\" del eje Muro A · #10 PAUSA)",
-            "ru": "B1 — Чёрная гориз. розетка TR на 11-1/2\" (-47\" от оси стены A · #10 ПАУЗА)"
-          }
+            "en": "B1 — New Black TR Horizontal (-47\" from Wall A CL · #10 HOLD)",
+            "es": "B1 — Contacto Negro Horiz. TR (-47\" del eje Muro A · #10 PAUSA)",
+            "ru": "B1 — Чёрная гориз. розетка TR (-47\" от оси стены A · #10 ПАУЗА)"
+          },
+          "height_status": "No field height recorded. If located in the finished trim band, center the visible horizontal plate between the actual edges."
         },
         {
           "id": "B2",
@@ -2854,17 +3040,18 @@
           "datum": "E of Wall A NW corner (+47\" from 61-1/16\" CL)",
           "measure_boundary": "aff",
           "station_in": 108.0625,
-          "aff_in": 11.5,
+          "aff_in": null,
           "x_in": 423.4625,
           "y_in": 0.0,
           "hold": "HOLD post-inspection #10",
           "split_ready_spare": 11,
           "provenance": "owner-locked (bedroom/SPEC.md ±47\" CL)",
           "label": {
-            "en": "B2 — New Black TR Horizontal @ 11-1/2\" (+47\" from Wall A CL · #10 HOLD)",
-            "es": "B2 — Contacto Negro Horiz. TR a 11-1/2\" (+47\" del eje Muro A · #10 PAUSA)",
-            "ru": "B2 — Чёрная гориз. розетка TR на 11-1/2\" (+47\" от оси стены A · #10 ПАУЗА)"
-          }
+            "en": "B2 — New Black TR Horizontal (+47\" from Wall A CL · #10 HOLD)",
+            "es": "B2 — Contacto Negro Horiz. TR (+47\" del eje Muro A · #10 PAUSA)",
+            "ru": "B2 — Чёрная гориз. розетка TR (+47\" от оси стены A · #10 ПАУЗА)"
+          },
+          "height_status": "No field height recorded. If located in the finished trim band, center the visible horizontal plate between the actual edges."
         },
         {
           "id": "B3",
@@ -2875,17 +3062,18 @@
           "datum": "Wall C South centerline (60-5/16\" on 120-5/8\" ref)",
           "measure_boundary": "aff",
           "station_in": 60.3125,
-          "aff_in": 11.5,
+          "aff_in": null,
           "x_in": 394.7625,
           "y_in": 136.0,
           "hold": "HOLD post-inspection #10",
           "split_ready_spare": 11,
           "provenance": "owner-locked (bedroom/SPEC.md Wall C CL)",
           "label": {
-            "en": "B3 — New Black TR Horizontal @ 11-1/2\" (Wall C Centerline · #10 HOLD)",
-            "es": "B3 — Contacto Negro Horiz. TR a 11-1/2\" (Eje Muro C · #10 PAUSA)",
-            "ru": "B3 — Чёрная гориз. розетка TR на 11-1/2\" (Ось стены C · #10 ПАУЗА)"
-          }
+            "en": "B3 — New Black TR Horizontal (Wall C Centerline · #10 HOLD)",
+            "es": "B3 — Contacto Negro Horiz. TR (Eje Muro C · #10 PAUSA)",
+            "ru": "B3 — Чёрная гориз. розетка TR (Ось стены C · #10 ПАУЗА)"
+          },
+          "height_status": "No field height recorded. If located in the finished trim band, center the visible horizontal plate between the actual edges."
         },
         {
           "id": "B4",
@@ -2896,17 +3084,18 @@
           "datum": "S of NW corner (Wall D desk/closet wall)",
           "measure_boundary": "aff",
           "station_in": 46.0,
-          "aff_in": 11.5,
+          "aff_in": null,
           "x_in": 315.4,
           "y_in": 46.0,
           "hold": "HOLD post-inspection #10",
           "split_ready_spare": 11,
           "provenance": "plan-derived",
           "label": {
-            "en": "B4 — New Black TR Horizontal @ 11-1/2\" (Wall D Desk · #10 HOLD)",
-            "es": "B4 — Contacto Negro Horiz. TR a 11-1/2\" (Muro D Escritorio · #10 PAUSA)",
-            "ru": "B4 — Чёрная гориз. розетка TR на 11-1/2\" (Стена D стол · #10 ПАУЗА)"
-          }
+            "en": "B4 — New Black TR Horizontal (Wall D Desk · #10 HOLD)",
+            "es": "B4 — Contacto Negro Horiz. TR (Muro D Escritorio · #10 PAUSA)",
+            "ru": "B4 — Чёрная гориз. розетка TR (Стена D стол · #10 ПАУЗА)"
+          },
+          "height_status": "No field height recorded. If located in the finished trim band, center the visible horizontal plate between the actual edges."
         },
         {
           "id": "B5",
@@ -2917,17 +3106,18 @@
           "datum": "Wall B East bay center",
           "measure_boundary": "aff",
           "station_in": 31.0,
-          "aff_in": 11.5,
+          "aff_in": null,
           "x_in": 474.0,
           "y_in": 65.0,
           "hold": "HOLD post-inspection #10",
           "split_ready_spare": 11,
           "provenance": "plan-derived",
           "label": {
-            "en": "B5 — New Black TR Horizontal @ 11-1/2\" (Wall B Bay · #10 HOLD)",
-            "es": "B5 — Contacto Negro Horiz. TR a 11-1/2\" (Bahía Muro B · #10 PAUSA)",
-            "ru": "B5 — Чёрная гориз. розетка TR на 11-1/2\" (Эркер стены B · #10 ПАУЗА)"
-          }
+            "en": "B5 — New Black TR Horizontal (Wall B Bay · #10 HOLD)",
+            "es": "B5 — Contacto Negro Horiz. TR (Bahía Muro B · #10 PAUSA)",
+            "ru": "B5 — Чёрная гориз. розетка TR (Эркер стены B · #10 ПАУЗА)"
+          },
+          "height_status": "No field height recorded. Paint-only bay has no trim band."
         },
         {
           "id": "BED-CL-LV",
@@ -5693,29 +5883,29 @@
         "jump_step": "holds",
         "photo_gate": true,
         "title": {
-          "en": "Step 6 — Closed-Wall Empty ENT (#10 HOLD), Photo Gate & Torque Test",
-          "es": "Paso 6 — Manguera ENT Vacía (#10 PAUSA), Fotos y Prueba de Torque/GFCI",
-          "ru": "Шаг 6 — Пустая гофра ENT (#10 ПАУЗА), фото открытых стен и тест момента/УЗО"
+          "en": "Closed-wall access for #10 and electrical checks",
+          "es": "Acceso a muros cerrados del #10 y comprobaciones eléctricas",
+          "ru": "Доступ в закрытые стены для №10 и электрические проверки"
         },
         "where": {
-          "en": "In Dining, Living, Hall, and Bedroom closed plaster walls, fish up to Common Attic J-Box (352, 108); keep NW Bedroom Closet ceiling open for BED-CL-LV.",
-          "es": "En muros cerrados de Comedor, Sala, Pasillo y Recámara, subir hacia Caja Ático Comunes (352, 108); dejar abierto el techo del clóset NO para BED-CL-LV.",
-          "ru": "В закрытых стенах столовой, гостиной, коридора и спальни вести трассы к Common JB (352, 108); потолок шкафа СЗ держать открытым."
+          "en": "Dining, Living, Hall and Bedroom. Identify the outlet and attic bay first; preserve NW bedroom closet ceiling access for BED-CL-LV.",
+          "es": "Comedor, sala, pasillo y recámara. Identificar primero el contacto y el mismo hueco en el ático; conservar acceso al plafón del clóset NO para BED-CL-LV.",
+          "ru": "Столовая, гостиная, коридор и спальня. Сначала определить розетку и полость стены со стороны чердака; оставить доступ для BED-CL-LV."
         },
         "grab": {
           "en": [
-            "3/4 in blue ENT smurf tube + listed ENT connectors + pull string (ZERO Romex inside ENT!)",
-            "Black horizontal outlets for Bedroom B1–B5 (11-1/2 in AFF) + BED-CL-LV cable",
+            "Site-specific pathway and box layout; raceway material, size and fittings unselected.",
+            "Bedroom outlet layout and BED-CL-LV cable. Confirm the finished edges at each applicable trim-band opening.",
             "Calibrated torque screwdriver + GFCI/AFCI plug tester"
           ],
           "es": [
-            "Manguera ENT azul 3/4 pulg. + conectores listados + guía (¡CERO cable Romex adentro!)",
-            "Contactos negros horizontales B1–B5 (11-1/2 pulg. AFF) + cable BED-CL-LV",
+            "Croquis de la ruta y cajas; canalización, tamaño y accesorios por definir.",
+            "Plano de contactos de recámara y cable BED-CL-LV. Comprobar bordes terminados de la franja donde corresponda.",
             "Desarmador dinamométrico calibrado + probador GFCI/AFCI"
           ],
           "ru": [
-            "Синяя гофра ENT 3/4\" + муфты + протяжка (БЕЗ кабеля внутри!)",
-            "Чёрные горизонтальные розетки B1–B5 (11-1/2\" AFF) + кабель BED-CL-LV",
+            "Схема трассы и коробок. Материал, размер и фитинги пока не выбраны.",
+            "Схема розеток спальни и кабель BED-CL-LV. Сверить фактические края отделки там, где применяется полоса.",
             "Динамометрическая отвёртка + тестер УЗО/AFCI"
           ]
         },
@@ -5723,9 +5913,9 @@
           {
             "id": "el-s6-c1",
             "focus": "COMMON",
-            "en": "Install empty 3/4 in blue ENT with pull string only for D2, D3, L2, L5, H1 (18 in), and B1–B5 (11-1/2 in).",
-            "es": "Instalar solo manguera ENT azul de 3/4 pulg. vacía con guía para D2, D3, L2, L5, H1 (18 pulg.) y B1–B5 (11-1/2 pulg.).",
-            "ru": "Установить только пустую гофру ENT 3/4\" с протяжкой для D2, D3, L2, L5, H1 (18\") и B1–B5 (11-1/2\")."
+            "en": "No #10 wire pull before inspection/release. Raceway material and installation method await an applicable permitted selection.",
+            "es": "No jalar cable del #10 antes de inspección y liberación. La selección de la canalización y su instalación siguen pendientes.",
+            "ru": "Кабель линии №10 не протягивать до проверки и разрешения. Материал и метод монтажа трассы ещё не выбраны."
           },
           {
             "id": "el-s6-c2",
@@ -5743,9 +5933,9 @@
           }
         ],
         "guard": {
-          "en": "Pocket-Door & LINE-Only Trap: Zero boxes in ~33 in L6/D6 pocket-door walls; NEVER land Bath lights/fan on V1 LOAD (trips room dark) or pull wire in ENT before inspection!",
-          "es": "Trampa Puertas Corredizas y LINE: Cero cajas en muros de puertas corredizas (~33 pulg.); jamás conectar luces de baño en LOAD de V1 ni meter cable en ENT antes de inspección.",
-          "ru": "Ловушка пеналов дверей и LINE: Ноль коробок в стенах раздвижных дверей (~33\"); не сажать свет ванной на LOAD V1 и не тянуть кабель в ENT до инспекции."
+          "en": "Pocket-Door & LINE-Only Trap: Zero boxes in ~33 in L6/D6 pocket-door walls; NEVER land Bath lights/fan on V1 LOAD (trips room dark) or pull wire on #10 before inspection!",
+          "es": "Trampa Puertas Corredizas y LINE: Cero cajas en muros de puertas corredizas (~33 pulg.); jamás conectar luces de baño en LOAD de V1 ni meter cable del #10 antes de inspección.",
+          "ru": "Ловушка пеналов дверей и LINE: Ноль коробок в стенах раздвижных дверей (~33\"); не сажать свет ванной на LOAD V1 и не тянуть кабель линии №10 до инспекции."
         },
         "check": {
           "en": "Open-wall tape photos are uploaded for every bay, ENT raceways have pull strings only, and all 14 breakers pass calibrated torque + TEST trip.",
@@ -5766,9 +5956,9 @@
           {
             "id": "el-s6-c1",
             "focus": "COMMON",
-            "en": "Install empty 3/4 in blue ENT with pull string only for D2, D3, L2, L5, H1 (18 in), and B1–B5 (11-1/2 in).",
-            "es": "Instalar solo manguera ENT azul de 3/4 pulg. vacía con guía para D2, D3, L2, L5, H1 (18 pulg.) y B1–B5 (11-1/2 pulg.).",
-            "ru": "Установить только пустую гофру ENT 3/4\" с протяжкой для D2, D3, L2, L5, H1 (18\") и B1–B5 (11-1/2\")."
+            "en": "No #10 wire pull before inspection/release. Raceway material and installation method await an applicable permitted selection.",
+            "es": "No jalar cable del #10 antes de inspección y liberación. La selección de la canalización y su instalación siguen pendientes.",
+            "ru": "Кабель линии №10 не протягивать до проверки и разрешения. Материал и метод монтажа трассы ещё не выбраны."
           },
           {
             "id": "el-s6-c2",
@@ -5922,22 +6112,10 @@
       "modeled_midpoint_in": 11.5,
       "modeled_midpoint_valid_only_if": "finished baseboard top and lower trim edge match the modeled values",
       "current_model": {
-        "horizontal_11_5": [
-          "B1",
-          "B2",
-          "B3",
-          "B4",
-          "B5"
-        ],
-        "vertical_18": [
-          "D2",
-          "D3",
-          "L2",
-          "L5",
-          "H1"
-        ]
+        "applicable_outlet_heights": "Unmeasured. Use actual finished trim edges for a new opening in the band, or measure any existing opening that will be kept. No trim band at the paint-only bay walls.",
+        "quantitative_midpoint": "11.5 inches is only the worked example from modeled finished edges at 9.5 and 13.5 inches."
       },
-      "device_heights_changed": false,
+      "device_heights_changed": true,
       "conflict_rule": "If a box or faceplate does not fit the finished gap, show the conflict; never resize the gap or guess geometry."
     },
     "wall_access_lath_and_plaster": {

@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   const sections = [
-    ["E-02A", "Cable entries", "Entradas de cable", "Кабельные вводы"],
+    ["E-02A", "Cable and breaker map", "Mapa de cables y espacios", "Кабели и места автоматов"],
     ["E-04A", "Outlets and wall access", "Contactos y acceso al muro", "Розетки и доступ к стене"],
     ["E-06A", "Attic branches", "Ramales en el ático", "Чердачные ответвления"],
   ];
@@ -30,7 +30,7 @@
       const number = lang === "ru" ? 3 : lang === "es" ? 2 : 1;
       const translate = (en, es, ru) => [en, es, ru][number - 1];
       const selectionKey = this.getAttribute("data-route") || location.pathname;
-      const previous = chosen.get(selectionKey);
+      const previous = chosen.has(selectionKey) ? chosen.get(selectionKey) : "E-02A";
       const nav = document.createElement("div");
       nav.className = "master-detail-nav";
       const heading = document.createElement("h2");
@@ -63,6 +63,23 @@
           body.removeAttribute("id");
           body.className = "master-detail-body";
           body.lang = lang === "es" ? "es" : "en";
+          if (id === "E-02A") {
+            body.classList.add("panel-map-sheet");
+            const directory = doc.getElementById("E-02A-directory");
+            if (directory) {
+              const disclosure = document.createElement("details");
+              disclosure.className = "panel-directory";
+              const caption = document.createElement("summary");
+              caption.textContent = translate("Circuit directory and field knockout record", "Directorio y registro de orificios en obra", "Перечень цепей и запись фактических вводов");
+              disclosure.append(caption);
+              for (const part of directory.children) {
+                if (!part.matches("header, footer")) disclosure.append(document.importNode(part, true));
+              }
+              body.querySelector("a[href='#E-02A-directory']")?.parentElement.remove();
+              body.querySelector("footer")?.remove();
+              body.append(disclosure);
+            }
+          }
           const table = body.querySelector("table");
           if (table) {
             const picker = document.createElement("select");
@@ -70,12 +87,44 @@
             picker.add(new Option(translate("All rows", "Todas las filas", "Все строки"), ""));
             const rows = Array.from(table.tBodies[0].rows);
             rows.forEach((row, index) => {
-              picker.add(new Option(row.cells[0].textContent + " · " + row.cells[1].textContent, String(index)));
+              const label = id === "E-02A"
+                ? row.cells[1].textContent + " · " + row.cells[0].textContent
+                : row.cells[0].textContent + " · " + row.cells[1].textContent;
+              picker.add(new Option(label, String(index)));
             });
             picker.addEventListener("change", () => {
               rows.forEach((row, i) => { row.hidden = picker.value !== "" && Number(picker.value) !== i; });
             });
-            table.before(picker);
+            if (id === "E-02A") {
+              const map = body.querySelector(".panel-front-map");
+              const label = document.createElement("label");
+              label.className = "panel-find";
+              label.append(translate("Find a room or device", "Buscar un cuarto o equipo", "Найти помещение или прибор"), picker);
+              const result = document.createElement("p");
+              result.className = "panel-find-result";
+              result.setAttribute("aria-live", "polite");
+              map.before(label, result);
+              picker.addEventListener("change", () => {
+                const row = rows[Number(picker.value)];
+                const space = picker.value === "" ? null : Number(row.dataset.panelRow);
+                for (const trace of map.querySelectorAll("[data-panel-space]")) {
+                  trace.classList.toggle("panel-selected", Number(trace.dataset.panelSpace) === space);
+                }
+                result.textContent = "";
+                if (space === null) {
+                  delete map.dataset.selectedBank;
+                  return;
+                }
+                map.dataset.selectedBank = space % 2 ? "left" : "right";
+                const bank = space % 2 ? translate("left", "izquierda", "слева") : translate("right", "derecha", "справа");
+                const zone = space <= 9 ? translate("upper kitchen entry zone △", "zona superior de cocina △", "верхняя зона кухни △") : translate("upper room/attic entry zone □", "zona superior de cuartos y ático □", "верхняя зона комнат и чердака □");
+                result.textContent = row.cells[1].textContent.split(" · ")[0] + " → " + zone + " → " +
+                  translate("proposed row ", "fila propuesta ", "предлагаемый ряд ") + Math.ceil(space / 2) + ", " + bank + " · " +
+                  translate("space ", "espacio ", "место ") + space;
+              });
+            } else {
+              table.before(picker);
+            }
           }
           region.prepend(body);
           if (lang === "ru") {
