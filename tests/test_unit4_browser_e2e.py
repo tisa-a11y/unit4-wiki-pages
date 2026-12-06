@@ -83,7 +83,7 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
         frame = await frame_el.content_frame()
         self.assertIsNotNone(frame, "Expected #u4PlanFrame content_frame()")
         await frame.wait_for_load_state("domcontentloaded")
-        await frame.wait_for_selector("#u4hBody .u4h-title", timeout=10000)
+        await frame.wait_for_selector("#u4hBody article.job h1", timeout=10000)
 
         async def read_both_doms():
             p_dom = await self.page.evaluate(
@@ -96,7 +96,7 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
                 """() => ({
                     lang: document.documentElement.getAttribute('lang'),
                     theme: document.documentElement.getAttribute('data-theme'),
-                    title: (document.querySelector('.u4h-title') || {}).textContent || ''
+                    title: (document.querySelector('#u4hBody article.job h1') || {}).textContent || ''
                 })"""
             )
             return p_dom, c_dom
@@ -106,7 +106,7 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(p_dom, {"lang": "en", "theme": "light"})
         self.assertEqual(c_dom["lang"], "en")
         self.assertEqual(c_dom["theme"], "light")
-        self.assertIn("Kitchen Electrical Walk-In Plan", c_dom["title"])
+        self.assertIn("Find your starting corner", c_dom["title"])  # R10 step 1 heading
 
         # 2. Click ES button in full-bleed #u4PlanFrame topbar -> assert BOTH iframe & parent DOM switch to ES
         await frame.click('#u4hLangBtn [data-lang="es"]')
@@ -114,7 +114,7 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
         p_dom, c_dom = await read_both_doms()
         self.assertEqual(p_dom["lang"], "es")
         self.assertEqual(c_dom["lang"], "es")
-        self.assertIn("Plan Eléctrico Paso a Paso de Cocina", c_dom["title"])
+        self.assertIn("Encuentra la esquina de referencia", c_dom["title"])
 
         # 3. Click RU button in full-bleed #u4PlanFrame topbar -> assert BOTH iframe & parent DOM switch to RU
         await frame.click('#u4hLangBtn [data-lang="ru"]')
@@ -122,7 +122,7 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
         p_dom, c_dom = await read_both_doms()
         self.assertEqual(p_dom["lang"], "ru")
         self.assertEqual(c_dom["lang"], "ru")
-        self.assertIn("Пошаговый план электрики кухни", c_dom["title"])
+        self.assertIn("Найдите исходный угол", c_dom["title"])
 
         # 4. Click #u4hThemeBtn in iframe topbar (Light -> Dark) -> assert BOTH DOMs update data-theme="dark"
         await frame.click("#u4hThemeBtn")
@@ -142,7 +142,7 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
         frame = await frame_el.content_frame()
         self.assertIsNotNone(frame)
         await frame.wait_for_load_state("domcontentloaded")
-        await frame.wait_for_selector("#u4hBody .u4h-title", timeout=10000)
+        await frame.wait_for_selector("#u4hBody article.job h1", timeout=10000)
         await self.page.wait_for_timeout(250)
         p_dom, c_dom = await read_both_doms()
         self.assertEqual(p_dom, {"lang": "en", "theme": "light"})
@@ -275,54 +275,81 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn("wire nut", sub_state["text"].lower())
             self.assertIsNone(CURRENCY_RE.search(sub_state["text"]))
 
-        # 3. Check Kitchen Electrical Walk-In Plan across EN/ES/RU & desktop/mobile + 1:1 coordinate parity on #step=circuits
-        required_kit_ids = ("E1", "E2", "REF-1", "S1", "S2", "DW-L", "GD-R", "GD-AIR", "W1", "W2", "RG-1", "HD-1", "SW-ENTRY")
+        # 3. Kitchen Electrical R10 guide across EN/ES/RU & desktop/mobile: each face-on wall step plots every
+        #    wall device from content/data at one uniform scale (R10 replaced the R9 "#step=circuits" cable map).
+        kit_seed = json.loads((ROOT / "content" / "data" / "kitchen-electrical-plan-data.json").read_text(encoding="utf-8"))
+        kit_geo = kit_seed["room_geometry_in"]
+        kit_h = float(kit_geo["ceiling_height_aff"])
+        kit_scale = min(2.65, 292.0 / kit_h)
+        kit_labels = {"GD-AIR-OR-SW": "AIR", "DW-GD": "DW/GD", "SW-ENTRY": "LT"}
+        kit_walls = {
+            "east": ("east", ("← N", "S →"), True),
+            "south": ("south", ("← E", "W →"), False),
+            "west": ("west", ("← S", "N →"), False),
+            "lights": ("north", ("← W", "E →"), True),
+        }
+        required_kit_tags = {"E1", "E2", "REF", "S1", "S2", "DW/GD", "AIR", "W1", "W2", "RG", "HD", "LT"}
         for vp in ({"width": 1440, "height": 900}, {"width": 390, "height": 844}):
             await self.page.set_viewport_size(vp)
             for lang in ("en", "es", "ru"):
                 with self.subTest(viewport=vp["width"], lang=lang):
-                    errors.clear()
-                    await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang={lang}#step=circuits")
-                    await self.page.wait_for_load_state("networkidle")
-                    await self.page.wait_for_timeout(200)
-                    metrics = await self.page.evaluate(
-                        """() => {
-                            const plotted = {};
-                            document.querySelectorAll('svg g[data-dev-id]').forEach(g => {
-                                const id = g.getAttribute('data-dev-id');
-                                const c = g.querySelector('circle');
-                                plotted[id] = {
-                                    xIn: parseFloat(g.getAttribute('data-x-in')),
-                                    yIn: parseFloat(g.getAttribute('data-y-in')),
-                                    cx: c ? parseFloat(c.getAttribute('cx')) : null,
-                                    cy: c ? parseFloat(c.getAttribute('cy')) : null
+                    seen_tags: set[str] = set()
+                    for step, (wall, dirs, reversed_x) in kit_walls.items():
+                        errors.clear()
+                        await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang={lang}&step={step}")
+                        await self.page.wait_for_load_state("networkidle")
+                        await self.page.wait_for_timeout(200)
+                        metrics = await self.page.evaluate(
+                            """() => {
+                                const svg = document.querySelector('#u4hBody article.job figure svg');
+                                const plotted = {};
+                                if (svg) svg.querySelectorAll('rect.symbol').forEach(r => {
+                                    const tag = r.nextElementSibling;
+                                    if (!tag || !tag.classList.contains('tag')) return;
+                                    plotted[(tag.textContent || '').trim()] = {
+                                        cx: parseFloat(r.getAttribute('x')) + parseFloat(r.getAttribute('width')) / 2,
+                                        cy: parseFloat(r.getAttribute('y')) + parseFloat(r.getAttribute('height')) / 2
+                                    };
+                                });
+                                return {
+                                    shown: (document.querySelector('#u4hBody article.job') || { dataset: {} }).dataset.step || '',
+                                    text: document.body.innerText || '',
+                                    overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+                                    svgCount: document.querySelectorAll('#u4hBody article.job svg').length,
+                                    datums: svg ? Array.from(svg.querySelectorAll('text.datum')).map(t => (t.textContent || '').trim()) : [],
+                                    plotted
                                 };
-                            });
-                            return {
-                                text: document.body.innerText || '',
-                                overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
-                                svgCount: document.querySelectorAll('svg').length,
-                                plotted
-                            };
-                        }"""
-                    )
-                    self.assertEqual(errors, [], f"JS runtime errors ({lang}, {vp['width']}w): {errors}")
-                    self.assertEqual(metrics["overflowPx"], 0, f"Horizontal overflow {metrics['overflowPx']}px at {vp['width']}w ({lang})")
-                    self.assertGreaterEqual(metrics["svgCount"], 1, "Expected >=1 rendered SVG on kitchen-electrical plan")
-                    self.assertNotIn("D04", metrics["text"], f"Visible 'D04' label leaked in {lang} UI")
-                    self.assertNotIn("wire nut", metrics["text"].lower(), f"Wire-nut reference leaked in {lang} UI")
-                    self.assertIsNone(CURRENCY_RE.search(metrics["text"]), f"Currency ($) leaked in {lang} UI")
+                            }"""
+                        )
+                        where = f"{step} ({lang}, {vp['width']}w)"
+                        self.assertEqual(errors, [], f"JS runtime errors on {where}: {errors}")
+                        self.assertEqual(metrics["shown"], step, f"Requested step {step} but page shows {metrics['shown']!r}")
+                        self.assertEqual(metrics["overflowPx"], 0, f"Horizontal overflow {metrics['overflowPx']}px on {where}")
+                        self.assertGreaterEqual(metrics["svgCount"], 1, f"Expected >=1 rendered SVG on {where}")
+                        self.assertNotIn("D04", metrics["text"], f"Visible 'D04' label leaked on {where}")
+                        self.assertNotIn("wire nut", metrics["text"].lower(), f"Wire-nut reference leaked on {where}")
+                        self.assertIsNone(CURRENCY_RE.search(metrics["text"]), f"Currency ($) leaked on {where}")
+                        # True interior face-on orientation labels (never mirror-reversed)
+                        for direction in dirs:
+                            self.assertIn(direction, metrics["datums"], f"Missing face-on direction {direction!r} on {where}: {metrics['datums']}")
 
-                    # Exact 1:1 coordinate parity (ox=56, oy=46, S=3.6, y0=108.0)
-                    plotted = metrics["plotted"]
-                    for dev_id in required_kit_ids:
-                        self.assertIn(dev_id, plotted, f"Device {dev_id} missing from rendered Kitchen Cable Map SVG ({lang})")
-                        exp_x = plotted[dev_id]["xIn"]
-                        exp_y = plotted[dev_id]["yIn"]
-                        exp_cx = (56.0 + exp_x * 3.6) - (22.0 if dev_id == "GD-R" else 0.0)
-                        exp_cy = 46.0 + (exp_y - 108.0) * 3.6
-                        self.assertAlmostEqual(plotted[dev_id]["cx"], exp_cx, delta=0.35, msg=f"{dev_id} SVG cx mismatch")
-                        self.assertAlmostEqual(plotted[dev_id]["cy"], exp_cy, delta=0.35, msg=f"{dev_id} SVG cy mismatch")
+                        # Uniform-scale parity against content/data: x = ox + station*S (mirrored on east/north), y = oy + (H - AFF)*S
+                        wall_geo = kit_geo["walls"][wall]
+                        wall_w = float(wall_geo.get("length_in") or wall_geo["range_run_length_in"])
+                        ox = (478.0 - wall_w * kit_scale) / 2.0
+                        plotted = metrics["plotted"]
+                        wall_devices = [d for d in kit_seed["kitchen_devices"] if d.get("wall") == wall]
+                        self.assertTrue(wall_devices, f"No model devices on {wall} wall")
+                        for dev in wall_devices:
+                            tag = kit_labels.get(dev["id"], dev["id"].replace("-1", ""))
+                            self.assertIn(tag, plotted, f"Device {dev['id']} ({tag}) missing from the {wall} elevation on {where}")
+                            station = float(dev["station_in"])
+                            exp_cx = ox + ((wall_w - station) if reversed_x else station) * kit_scale
+                            exp_cy = 42.0 + (kit_h - float(dev["aff_in"])) * kit_scale
+                            self.assertAlmostEqual(plotted[tag]["cx"], exp_cx, delta=0.35, msg=f"{dev['id']} SVG x mismatch on {where}")
+                            self.assertAlmostEqual(plotted[tag]["cy"], exp_cy, delta=0.35, msg=f"{dev['id']} SVG y mismatch on {where}")
+                            seen_tags.add(tag)
+                    self.assertEqual(seen_tags, required_kit_tags, f"Wall-device tags plotted across the four wall steps ({lang}, {vp['width']}w)")
 
     async def test_bathroom_page_and_5tab_master_plan_r4_and_2bucket_gallery(self):
         """Verifies #bathroom room page (3 locked concept renders vs real site photos, 0 Ervin & Joel, 0 Alex, 0 D04, 0 $)
@@ -442,14 +469,24 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
                 findings = editorial.audit_blocks(snap, f"#{room_hash}", lang, room=(room_hash != "home"))
                 self.assertEqual(findings, [], msg=f"Human-first editorial usability findings on #{room_hash} [{lang}]:\n{findings}")
 
-        for step in ("playbyplay", "walls", "circuits", "parts"):
+        # R10 replaced the four R9 views (playbyplay / walls / circuits / parts) with a 13-step guide.
+        kit_steps = ("orient", "datum", "east", "south", "west", "lights", "boxes", "fish", "feed", "split", "light-legs", "dedicated", "walk")
+        for step in kit_steps:
             for lang in ("en", "es"):
-                await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang={lang}#step={step}")
+                await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang={lang}&step={step}")
                 await self.page.wait_for_load_state("networkidle")
                 await self.page.wait_for_timeout(150)
+                shown = await self.page.evaluate("() => (document.querySelector('#u4hBody article.job') || { dataset: {} }).dataset.step || ''")
+                self.assertEqual(shown, step, f"kitchen-electrical ?step={step} [{lang}] rendered step {shown!r}")
                 snap = await self.page.evaluate(editorial.JS_EDITORIAL_BLOCKS)
-                findings = editorial.audit_blocks(snap, f"plans/kitchen-electrical#step={step}", lang, room=False)
-                self.assertEqual(findings, [], msg=f"Human-first editorial usability findings on kitchen-electrical#{step} [{lang}]:\n{findings}")
+                findings = editorial.audit_blocks(snap, f"plans/kitchen-electrical?step={step}", lang, room=False)
+                self.assertEqual(findings, [], msg=f"Human-first editorial usability findings on kitchen-electrical?step={step} [{lang}]:\n{findings}")
+
+        # Hash deep links (#step=<id>) still open the named step
+        await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en#step=lights")
+        await self.page.wait_for_load_state("networkidle")
+        await self.page.wait_for_timeout(150)
+        self.assertEqual(await self.page.evaluate("() => document.querySelector('#u4hBody article.job').dataset.step"), "lights")
 
         for bath_plan in ("bathroom-wainscot", "bathroom-electrical", "bathroom-tile"):
             for lang in ("en", "es"):
@@ -460,52 +497,101 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
                 findings = editorial.audit_blocks(snap, f"plans/{bath_plan}", lang, room=False)
                 self.assertEqual(findings, [], msg=f"Human-first editorial usability findings on {bath_plan} [{lang}]:\n{findings}")
 
-        # 2. True Interior Face-On Cardinal Orientation + Attic 42 cu in J-Box Band + Inline Wire Pill Gate
-        await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en#step=walls")
+        # 2. True Interior Face-On Cardinal Orientation + accessible attic boxes + circuit route strips (R10 guide)
+        face_on = {"east": ("← N", "S →"), "south": ("← E", "W →"), "west": ("← S", "N →"), "lights": ("← W", "E →")}
+        mirrored = {"east": "← S", "south": "← W", "west": "← N", "lights": "← E"}
+        for step, dirs in face_on.items():
+            await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en&step={step}")
+            await self.page.wait_for_load_state("networkidle")
+            datums = await self.page.evaluate(
+                "() => Array.from(document.querySelectorAll('#u4hBody article.job figure svg text.datum')).map(t => (t.textContent || '').trim())"
+            )
+            for direction in dirs:
+                self.assertIn(direction, datums, f"{step} elevation must be true interior face-on ({dirs}): {datums}")
+            self.assertNotIn(mirrored[step], datums, f"Mirror-reversed {step} elevation detected: {datums}")
+
+        await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en&step=boxes")
         await self.page.wait_for_load_state("networkidle")
-        wall_audit = await self.page.evaluate(
+        boxes_svg = await self.page.evaluate(
+            "() => Array.from(document.querySelectorAll('#u4hBody article.job figure svg text')).map(t => t.textContent || '').join('\\n')"
+        )
+        for box_word in ("WEST", "SOUTH", "LIGHT"):
+            self.assertIn(box_word, boxes_svg, f"Attic box {box_word} missing from the boxes step drawing")
+
+        # Circuit route strip: #4 refrigerator starts at the Dining Subpanel with its cable named
+        await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en&step=east")
+        await self.page.wait_for_load_state("networkidle")
+        await self.page.click('[data-ke-circuit="4"]')
+        await self.page.wait_for_timeout(150)
+        route4 = await self.page.evaluate(
             """() => ({
-                svgTexts: Array.from(document.querySelectorAll('#u4hBody svg text')).map(t => t.textContent || ''),
-                wirePills: document.querySelectorAll('#u4hBody svg .u4-wire-pill').length
+                text: (document.querySelector('#u4hBody article.job .route') || {}).innerText || '',
+                first: (document.querySelector('#u4hBody article.job .route .strip span') || {}).textContent || ''
             })"""
         )
-        joined_svg = "\n".join(wall_audit["svgTexts"])
-        self.assertIn("EAST WALL (126-1/4\") · ← N | S →", joined_svg, "East Wall must be true interior face-on (Left=North, Right=South)")
-        self.assertNotIn("EAST WALL (126-1/4\") · ← S | N →", joined_svg, "Mirror-reversed East Wall detected!")
-        self.assertIn("SOUTH WALL (147\") · ← E | W →", joined_svg)
-        self.assertIn("WEST RANGE WALL (66-1/4\") · ← S | N →", joined_svg)
-        self.assertIn("NORTH WALL (115-1/2\") · ← W | E →", joined_svg)
-        self.assertIn("ATTIC ZONE (121-1/2\"+ AFF", joined_svg)
-        self.assertIn("JB-KIT-SOUTH", joined_svg)
-        self.assertIn("JB-KIT-WEST", joined_svg)
-        self.assertIn("JB-KIT-LIGHT", joined_svg)
-        self.assertIn("#4 FRIDGE @ 24\" LOW BORE", joined_svg)
-        self.assertGreaterEqual(wall_audit["wirePills"], 9, "Expected inline .u4-wire-pill wire-gauge/color badges on all 4 wall SVGs")
+        self.assertIn("#4", route4["text"])
+        self.assertIn("12/2 Cu NM-B", route4["text"])
+        self.assertEqual(route4["first"].strip(), "Dining Subpanel")
 
-        # Verify collapsible Field Handbook drawer exists and starts collapsed on Walk-In Step view
+        # Circuit #9 is the unit's one lighting circuit: the kitchen sheets start at the feed-in, print no run length
+        await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en&step=lights")
+        await self.page.wait_for_load_state("networkidle")
+        await self.page.click('[data-ke-circuit="9"]')
+        await self.page.wait_for_timeout(150)
+        route9 = await self.page.evaluate(
+            """() => ({
+                text: (document.querySelector('#u4hBody article.job .route') || {}).innerText || '',
+                first: (document.querySelector('#u4hBody article.job .route .strip span') || {}).textContent || '',
+                hold: (document.querySelector('#u4hBody article.job .route .hold') || {}).innerText || ''
+            })"""
+        )
+        self.assertEqual(route9["first"].strip(), "#9 feed in · whole-unit electrical set")
+        self.assertIn("run length not measured", route9["text"])
+        self.assertNotIn("62", route9["text"], "The old 62 ft whole-circuit allowance must not print as a #9 run length")
+        self.assertIn("whole-unit electrical set", route9["hold"])
+        self.assertIn("not measured", route9["hold"])
+
+        # #12 is smoke/CO alarms only: no auxiliary-light wording anywhere in the rendered page (all three products)
+        page_text = (await self.page.evaluate("() => document.body.textContent || ''")).lower()
+        for banned in ("auxiliary", "aux attic light", "auxiliar"):
+            self.assertNotIn(banned, page_text, f"Auxiliary-light wording {banned!r} is back on kitchen-electrical")
+
+        # R10 keeps the step view calm: step details and the comparison workspace start collapsed, and the
+        # Wago 221 connector table lives on the builder "connections" sheet (the R9 handbook drawer is gone).
         await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en")
         await self.page.wait_for_load_state("networkidle")
-        hb_state = await self.page.evaluate(
+        calm = await self.page.evaluate(
             """() => {
-                const el = document.querySelector('details.u4h-handbook-drawer');
-                return el ? { exists: true, openByDefault: el.open, summary: (el.querySelector('summary') || {}).innerText || '' } : { exists: false };
+                const det = document.querySelector('#u4hBody article.job details');
+                const cmp = document.querySelector('#comparison-tools');
+                const conn = document.querySelector('#current-builder #connections');
+                return {
+                    detailsExists: Boolean(det),
+                    detailsOpen: det ? det.open : null,
+                    summary: det ? ((det.querySelector('summary') || {}).innerText || '') : '',
+                    comparisonExists: Boolean(cmp),
+                    comparisonOpen: cmp ? Boolean(cmp.open) : null,
+                    wagoTable: conn ? (conn.textContent || '').includes('221-412 / 413 / 415') : false
+                };
             }"""
         )
-        self.assertTrue(hb_state.get("exists"), "Missing collapsible .u4h-handbook-drawer in kitchen-electrical")
-        self.assertFalse(hb_state.get("openByDefault"), "Field Handbook drawer should start collapsed on step view so screen stays calm")
-        self.assertIn("Wago Handbook", hb_state.get("summary", ""))
+        self.assertTrue(calm["detailsExists"], "Missing collapsible step details in kitchen-electrical")
+        self.assertFalse(calm["detailsOpen"], "Step details should start collapsed so the screen stays calm")
+        self.assertIn("Tools, tip", calm["summary"])
+        self.assertTrue(calm["comparisonExists"], "Missing #comparison-tools workspace")
+        self.assertFalse(calm["comparisonOpen"], "Comparison workspace should start collapsed")
+        self.assertTrue(calm["wagoTable"], "Wago 221 connector table missing from the builder connections sheet")
 
-        # Verify on East Wall SVG that E1 (10" N of SE) renders to the RIGHT of REF-1 (68" N)
-        await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en#step=walls")
+        # Verify on the East elevation that E1 (10" N of SE) renders to the RIGHT of REF (68" N)
+        await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en&step=east")
         await self.page.wait_for_load_state("networkidle")
         east_positions = await self.page.evaluate(
             """() => {
-                const svgs = Array.from(document.querySelectorAll('#u4hBody svg'));
-                const east = svgs.find(s => (s.textContent || '').includes('EAST WALL'));
-                if (!east) return null;
-                const texts = Array.from(east.querySelectorAll('text'));
-                const e1 = texts.find(t => (t.textContent || '').includes('E1 #1'));
-                const ref = texts.find(t => (t.textContent || '').includes('REF-1 #4'));
+                const svg = document.querySelector('#u4hBody article.job figure svg');
+                if (!svg) return null;
+                const tags = Array.from(svg.querySelectorAll('text.tag'));
+                const e1 = tags.find(t => (t.textContent || '').trim() === 'E1');
+                const ref = tags.find(t => (t.textContent || '').trim() === 'REF');
                 return {
                     e1X: e1 ? parseFloat(e1.getAttribute('x')) : null,
                     refX: ref ? parseFloat(ref.getAttribute('x')) : null
@@ -513,10 +599,12 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
             }"""
         )
         self.assertIsNotNone(east_positions)
+        self.assertIsNotNone(east_positions["e1X"])
+        self.assertIsNotNone(east_positions["refX"])
         self.assertGreater(
             east_positions["e1X"],
             east_positions["refX"],
-            msg=f"Facing East, E1 (near SE Right=0\") must render to the RIGHT of REF-1 (68\" N): {east_positions}",
+            msg=f"Facing East, E1 (near SE Right=0\") must render to the RIGHT of REF (68\" N): {east_positions}",
         )
 
         # 3. Mobile 390x844 Touch-Target (>=30px) & Spanish Untranslated Top-Bar Chrome Check
@@ -526,13 +614,13 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
         mobile_ux = await self.page.evaluate(
             """() => {
                 const topText = (document.getElementById('u4hTopbar') || {}).innerText || '';
-                const stepBtns = Array.from(document.querySelectorAll('#u4hBody [role="tablist"] .u4h-pill, .u4h-step-btn')).map(b => b.getBoundingClientRect().height);
+                const stepBtns = Array.from(document.querySelectorAll('#u4hBody .stepsnav select, #u4hBody .stepsnav button')).map(b => b.getBoundingClientRect().height);
                 return { topText, minStepBtnH: stepBtns.length ? Math.min(...stepBtns) : 0 };
             }"""
         )
         for bad_en in ("Back to ", "All Plans", "Print 2-Page PDF"):
             self.assertNotIn(bad_en, mobile_ux["topText"], f"Untranslated English chrome {bad_en!r} visible in ES mobile topbar")
-        self.assertGreaterEqual(mobile_ux["minStepBtnH"], 30.0, f"Mobile step pills too cramped for thumb tap: {mobile_ux}")
+        self.assertGreaterEqual(mobile_ux["minStepBtnH"], 30.0, f"Mobile step controls too cramped for thumb tap: {mobile_ux}")
         self.assertEqual(errors, [], f"Runtime errors during usability audit: {errors}")
 
     async def test_all_10_plans_1to1_scale_live_refresh_es_mx_and_redirects(self):
@@ -601,7 +689,7 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
                 body=json.dumps({"ok": True, "revision": "rev-live-override-e2e-test", "seed": mutated}),
             )
 
-        await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en#pbp=2")
+        await self.page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en&step=east")
         await self.page.wait_for_load_state("networkidle")
         await self.page.route("**/api/unit4/plans/kitchen-electrical*", handle_live_kelec)
         await self.page.click("#u4hRefreshBtn")
@@ -609,8 +697,8 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
         refreshed = await self.page.evaluate(
             """() => {
                 const st = window.U4PlanControl ? window.U4PlanControl.getState() : {};
-                const bodyTxt = (document.getElementById('u4hBody') || {}).innerText || '';
-                const nextBtn = document.querySelector('.u4h-pager-btn.is-next');
+                const bodyTxt = (document.querySelector('#u4hBody article.job') || {}).textContent || '';
+                const nextBtn = document.querySelector('#u4hBody [data-ke-move="1"]');
                 let nextBlocked = false;
                 if (nextBtn) {
                     nextBtn.scrollIntoView({ block: 'center' });
@@ -618,12 +706,13 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
                     const topEl = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
                     nextBlocked = Boolean(topEl && !nextBtn.contains(topEl) && !topEl.contains(nextBtn));
                 }
-                return { revision: st.revision, hasUpdatedCoord: bodyTxt.includes('12-1/2" N'), nextBlocked };
+                return { revision: st.revision, hasUpdatedCoord: bodyTxt.includes('12 ½″'), hasNext: Boolean(nextBtn), nextBlocked };
             }"""
         )
         self.assertEqual(refreshed["revision"], "rev-live-override-e2e-test")
         self.assertTrue(refreshed["hasUpdatedCoord"], f"Live ↻ Refresh did not re-render mutated E1 station_in=12.5: {refreshed}")
-        self.assertFalse(refreshed["nextBlocked"], "Refresh toast / floating chrome blocked bottom Next Step button!")
+        self.assertTrue(refreshed["hasNext"], "Missing R10 next-step control [data-ke-move=\"1\"]")
+        self.assertFalse(refreshed["nextBlocked"], "Refresh toast / floating chrome blocked the Next Step button!")
 
         # Fresh browser context with es-MX locale -> auto-detects Spanish without ?lang=
         es_ctx = await self.browser.new_context(locale="es-MX", viewport={"width": 390, "height": 844})
@@ -729,6 +818,58 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(errors, [], f"Runtime errors on {slug}: {errors}")
                 self.assertEqual(nav_info["overflowPx"], 0, f"Desktop overflow on {slug}")
                 self.assertEqual(nav_info["topPdfTag"], "A", f"#u4hPdfBtn must be direct <a> link on {slug}")
+                if slug == "kitchen-electrical":
+                    # R10: plan-local editions (diy-*.pdf illustrated guide, builder-*.pdf sheets) and a step
+                    # selector with previous/next buttons replace the _EN/_ES pair and the tab-arrow shell.
+                    plan_dir = ROOT / "plans" / "kitchen-electrical"
+                    self.assertTrue(nav_info["topPdfHref"].endswith("diy-en.pdf"), f"Expected diy-en.pdf, got {nav_info['topPdfHref']}")
+                    self.assertEqual(nav_info["pair"]["en"], nav_info["topPdfHref"])
+                    self.assertTrue(nav_info["pair"]["es"].endswith("diy-es.pdf"), f"Expected diy-es.pdf, got {nav_info['pair']}")
+                    for rel_pdf in (nav_info["pair"]["en"], nav_info["pair"]["es"], "builder-en.pdf", "builder-es.pdf"):
+                        pdf_disk = (plan_dir / rel_pdf).resolve()
+                        self.assertTrue(pdf_disk.is_file(), f"Missing kitchen-electrical edition on disk: {pdf_disk}")
+                        self.assertEqual(pdf_disk.read_bytes()[:5], b"%PDF-")
+                        self.assertGreater(pdf_disk.stat().st_size, 40_000)
+
+                    async def ke_nav():
+                        return await self.page.evaluate(
+                            """() => {
+                                const sel = document.querySelector('#u4hBody #ke-step');
+                                const prev = document.querySelector('#u4hBody [data-ke-move="-1"]');
+                                const next = document.querySelector('#u4hBody [data-ke-move="1"]');
+                                return {
+                                    index: sel ? sel.selectedIndex : -1,
+                                    options: sel ? sel.options.length : 0,
+                                    shown: (document.querySelector('#u4hBody article.job') || { dataset: {} }).dataset.step || '',
+                                    hasButtons: Boolean(prev && next),
+                                    prevDisabled: prev ? prev.disabled : null,
+                                    nextDisabled: next ? next.disabled : null
+                                };
+                            }"""
+                        )
+
+                    ke1 = await ke_nav()
+                    self.assertTrue(ke1["hasButtons"], f"Missing R10 previous/next step buttons: {ke1}")
+                    self.assertEqual(ke1["options"], 13, f"Expected the 13 R10 steps in #ke-step: {ke1}")
+                    self.assertEqual((ke1["index"], ke1["shown"]), (0, "orient"))
+                    self.assertTrue(ke1["prevDisabled"])
+                    self.assertFalse(ke1["nextDisabled"])
+                    await self.page.click('#u4hBody [data-ke-move="1"]')
+                    await self.page.wait_for_timeout(140)
+                    ke2 = await ke_nav()
+                    self.assertEqual((ke2["index"], ke2["shown"]), (1, "datum"), f"Next did not advance to step 2: {ke2}")
+                    self.assertFalse(ke2["prevDisabled"])
+                    await self.page.click('#u4hBody [data-ke-move="-1"]')
+                    await self.page.wait_for_timeout(140)
+                    ke3 = await ke_nav()
+                    self.assertEqual((ke3["index"], ke3["shown"]), (0, "orient"), f"Previous did not return to step 1: {ke3}")
+                    self.assertTrue(ke3["prevDisabled"])
+                    await self.page.set_viewport_size({"width": 390, "height": 844})
+                    await self.page.wait_for_timeout(80)
+                    mob_overflow = await self.page.evaluate("() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth)")
+                    self.assertEqual(mob_overflow, 0, f"Mobile 390px horizontal overflow on {slug}: {mob_overflow}px")
+                    self.assertEqual(errors, [], f"Runtime errors on {slug}: {errors}")
+                    continue
                 self.assertTrue(nav_info["topPdfHref"].endswith("_EN.pdf"), f"Expected _EN.pdf on {slug}, got {nav_info['topPdfHref']}")
                 self.assertEqual(nav_info["inlinePdfHref"], nav_info["topPdfHref"])
                 self.assertTrue(nav_info["hasShell"], f"Missing .u4h-tab-nav-shell arrow bar on {slug}: {nav_info}")

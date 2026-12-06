@@ -11,7 +11,7 @@
     6:{wall:'south',name:['Disposal','Triturador','Измельчитель'],stops:['JB-KIT-SOUTH','GD · LINE']},
     7:{wall:'west',name:['Range ignition','Encendido de estufa','Розжиг плиты'],stops:['JB-KIT-WEST','RG']},
     8:{wall:'west',name:['Hood','Campana','Вытяжка'],stops:['JB-KIT-WEST','HD']},
-    9:{wall:'north',name:['Kitchen lights','Luces de cocina','Освещение кухни'],stops:['SW-ENTRY','JB-KIT-LIGHT','MAIN / PEND / LED']}
+    9:{wall:'north',name:['Kitchen lights','Luces de cocina','Освещение кухни'],stops:['SW-ENTRY','JB-KIT-LIGHT','MAIN / PEND / LED'],upstream:true}
   };
   const wallNotes={
     east:[
@@ -45,14 +45,25 @@
     return tx(l,...paths[wall]);
   }
   function lengths(d,n){const r=d.planned_wire_routes.find(r=>r.sp===n);return {main:r.cut_length_ft,alt:r.alternate_in_wall_length_ft};}
+  /* #9 is the unit's one lighting circuit (bathroom and laundry-closet light excepted). Its run to SW-ENTRY belongs to the whole-unit electrical set and is not measured. */
+  function upstreamHold(l) {
+    const a=tx.bind(null,l);
+    return '<div class="hold"><strong>'+a('Hold · #9 run to this entry box','Pendiente · tramo del #9 hasta esta caja','Удержание · участок #9 до этой коробки')+'</strong><p>'+a('#9 is the unit’s one lighting circuit: all lighting except the bathroom and the laundry-closet light (owner direction, 4 Dec 2026; design target, not installed). The run from the Dining Subpanel to this entry box is shown in the whole-unit electrical set, now being redrawn. Its length is not measured; measure before cutting.','El #9 es el único circuito de alumbrado de la unidad, salvo baño y luz del clóset de lavado (indicación del 4 dic 2026; meta de diseño, sin instalar). Su tramo del Subtablero del comedor a esta caja está en el juego eléctrico de toda la unidad, en redibujo. Sin medir: mide antes de cortar.','#9 — единая цепь освещения квартиры: весь свет, кроме ванной и света шкафа постирочной (указание владелицы, 04.12.2026; проектная цель, не смонтировано). Участок от щита столовой до этой входной коробки показан в общем комплекте электрики квартиры, который сейчас перерисовывается. Его длина не измерена; измерьте перед резкой.')+'</p></div>';
+  }
   function route(d,n,l) {
     const r=d.planned_wire_routes.find(r=>r.sp===n),rr=circuits[n],a=tx.bind(null,l),len=lengths(d,n);
-    const stops=[a('Dining Subpanel','Subtablero del comedor','Щит столовой'),...rr.stops.map((stop)=>{
+    const origin=rr.upstream?a('#9 feed in · whole-unit electrical set','Llegada del #9 · juego eléctrico de toda la unidad','Ввод #9 · общий комплект электрики'):a('Dining Subpanel','Subtablero del comedor','Щит столовой');
+    const length=rr.upstream?a('run length not measured','longitud sin medir','длина не измерена'):'≈ '+num(len.main)+' ft';
+    const stops=[origin,...rr.stops.map((stop)=>{
       if(n>3||stop.startsWith('JB-'))return stop;
       if(stop.endsWith('1'))return stop+' · '+a('GFCI: feed to LINE; onward from LOAD','GFCI: alimentación a LINE; salida desde LOAD','GFCI: ввод LINE; выход LOAD');
       return stop+' · '+a('protected downstream outlet','contacto protegido aguas abajo','защищённая розетка далее');
     })];
-    return '<div class="route"><strong>#'+n+' · '+tx(l,...rr.name)+'</strong> · '+esc(r.wire_gauge_awg)+' Cu NM-B · '+r.breaker_amps+' A <small> · ≈ '+num(len.main)+' ft</small><div class="strip">'+stops.map((v,i)=>(i?'<i aria-hidden="true">→</i>':'')+'<span>'+esc(v)+'</span>').join('')+'</div></div>';
+    return '<div class="route"><strong>#'+n+' · '+tx(l,...rr.name)+'</strong> · '+esc(r.wire_gauge_awg)+' Cu NM-B · '+r.breaker_amps+' A <small> · '+length+'</small><div class="strip">'+stops.map((v,i)=>(i?'<i aria-hidden="true">→</i>':'')+'<span>'+esc(v)+'</span>').join('')+'</div>'+(rr.upstream?upstreamHold(l):'')+'</div>';
+  }
+  function rangeAnswer(l) {
+    const a=tx.bind(null,l);
+    return '<div class="note"><strong>'+a('#7 range protection','Protección del #7 (estufa)','Защита цепи #7 (плита)')+'</strong><p>'+a('Use the dual-function breaker at the Dining Subpanel and a tamper-resistant receptacle without GFCI at RG. Recommended by the electrical specialist. Basis: the Electrical SPEC panel schedule; the reset stays reachable at the panel, not behind the range. Viking p. 4 prefers a receptacle-type GFI. Tisa has not accepted it yet.','Usa el interruptor de doble función del Subtablero del comedor y un contacto TR sin GFCI en RG. Recomendado por el especialista eléctrico. Base: tabla del tablero (SPEC eléctrica); el restablecimiento queda en el tablero, no detrás de la estufa. Viking (p. 4) prefiere GFI de contacto. Tisa aún no lo ha aceptado.','Поставьте автомат двойной функции в щите столовой и розетку TR без GFCI в точке RG. Рекомендация специалиста-электрика. Основание: таблица щита в Electrical SPEC; сброс остаётся доступным в щите, а не за плитой. Viking (с. 4) предпочитает GFI-розетку. Tisa пока не приняла это решение.')+'</p></div>';
   }
   function guarded(d,l) {
     return tx(l,'Keep panel side-entry, final box positions and wall closure on hold. Mark and measure freely. The permit holder controls electrical installation and inspection before cover. Photos are welcome; record the actual measurements and inspection disposition.',
@@ -61,13 +72,13 @@
   }
   function layout(d,l,id,heading,lead,body,teaching=false) {
     const a=tx.bind(null,l);
-    return '<section class="sheet" id="'+id+'"><div class="kicker"><span>'+a('1231 11th Avenue · Unit 4','1231 11th Avenue · Unidad 4','1231 11th Avenue · кв. 4')+'</span><span>'+a('Planning issue · 04 Dec 2026','Edición de planeación · 04 dic 2026','Проектная версия · 04.12.2026')+'</span></div><h1>'+heading+'</h1><p class="intro">'+lead+'</p>'+body+'<footer><span>'+a('Kitchen electrical','Instalación eléctrica de cocina','Электрика кухни')+' / '+(teaching?a('Illustrated guide','Guía ilustrada','Пошаговое руководство'):a('Builder sheets','Planos técnicos','Рабочие чертежи'))+'</span><span>'+esc(d.revision)+' · '+id+'</span></footer></section>';
+    return '<section class="sheet" id="'+id+'"><div class="kicker"><span>'+a('1231 11th Avenue · Unit 4','1231 11th Avenue · Unidad 4','1231 11th Avenue · кв. 4')+'</span><span>'+a('Planning issue · 06 Dec 2026','Edición de planeación · 06 dic 2026','Проектная версия · 06.12.2026')+'</span></div><h1>'+heading+'</h1><p class="intro">'+lead+'</p>'+body+'<footer><span>'+a('Kitchen electrical','Instalación eléctrica de cocina','Электрика кухни')+' / '+(teaching?a('Illustrated guide','Guía ilustrada','Пошаговое руководство'):a('Builder sheets','Planos técnicos','Рабочие чертежи'))+'</span><span>'+esc(d.revision)+' · '+id+'</span></footer></section>';
   }
   const fig=(s,cap)=>'<figure>'+s+'<figcaption>'+cap+'</figcaption></figure>';
   function wallSheet(d,w,l) {
     const a=tx.bind(null,l),ids=Object.keys(circuits).map(Number).filter(n=>circuits[n].wall===w);
     const wall=d.room_geometry_in.walls[w],details=wallNotes[w];
-    let info='<h2>'+a('From the Subpanel','Desde el subtablero','От щита')+'</h2>'+ids.map(n=>route(d,n,l)).join('');
+    let info='<h2>'+(w==='north'?a('Lighting feed','Llegada del alumbrado','Ввод освещения'):a('From the Subpanel','Desde el subtablero','От щита'))+'</h2>'+ids.map(n=>route(d,n,l)).join('');
     if(w==='east'){const z=wall.exclusion_zones[0];info+='<div class="hold"><strong>'+a('Protected strip','Franja protegida','Защитная полоса')+'</strong><p>'+num(z.s_from_se_start_in)+'–'+num(z.s_from_se_end_in)+'″ '+a('north of SE','N de SE','к северу от SE')+' · '+num(z.aff_bottom_in)+'–'+num(d.room_geometry_in.ceiling_height_aff)+'″ AFF.</p></div>';}
     if(w==='south')info+='<p class="legend">'+a('Overhead design via JB-KIT-SOUTH. An earlier in-wall alternative estimated 26 / 24 / 24 ft for #2 / #5 / #6. It needs a field decision before use. Measure the chosen run before cutting.','Proyecto por ático vía JB-KIT-SOUTH. La alternativa anterior por muro estimaba 26 / 24 / 24 ft para #2 / #5 / #6. Requiere decisión en obra. Mide la ruta elegida antes de cortar.','Проект — через JB-KIT-SOUTH. Альтернатива в стене оценивалась в 26 / 24 / 24 ft для #2 / #5 / #6. Нужна согласованная проверка на месте. Перед резкой измерьте трассу.')+'</p>';
     if(w==='west')info+='<p class="legend">'+a('HD supply target 83–86″ AFF inside the shroud; the knockout side is open. The painted rectangular ceiling box was selected. Its dimensions and finish color are open.','HD: objetivo 83–86″ sobre piso dentro de la chimenea; falta verificar el lado de entrada. Se eligió cajillo rectangular pintado; faltan medidas y color.','HD: проектная высота 83–86″. Сторону ввода уточните. Принят окрашенный прямоугольный короб; размер и цвет не определены.')+'</p>';
@@ -79,6 +90,6 @@
     return layout(d,l,'orientation',a('Kitchen electrical','Instalación eléctrica de cocina','Электрика кухни'),a('Builder drawings for the nine kitchen circuits. Read the floor plan first, then use the face-on sheet at the wall you are marking.','Planos técnicos de los nueve circuitos. Ubícate en la planta y usa la elevación del muro que vas a trazar.','Рабочие чертежи девяти цепей. Найдите стену на плане, затем откройте её развёртку.'),'<div class="two">'+fig(keyplan(d,l),a('Plan view · north up. SE is the shared zero for the east and south walls.','Planta · norte arriba. SE es el cero común de los muros este y sur.','План · север вверху. SE — общий ноль восточной и южной стен.'))+'<div><h2>'+a('Find your wall','Ubica tu muro','Найдите стену')+'</h2><ul class="route-list">'+Object.keys(wallNames()).map(w=>'<li><a href="#wall-'+w+'">'+title(l,w)+'</a> · '+Object.entries(circuits).filter(([,r])=>r.wall===w).map(([n])=>'#'+n).join(' / ')+'</li>').join('')+'</ul><p class="legend">'+a('Drawn to equal proportions. Read labeled inches; use a tape for field layout.','Geometría proporcional. Lee las cotas en pulgadas y verifica en obra con cinta.','Пропорции едины. Пользуйтесь подписанными размерами и рулеткой.')+'</p></div></div><h2>'+a('Set the two datums','Define los dos ceros','Два начала отсчёта')+'</h2><p>'+a('Horizontal: use the inside corner named on each elevation. Vertical: the plan uses finished-floor height (AFF). From exposed subfloor, mark AFF + t. The ¾″ build-up is an estimate; measure the actual assembly first.','Horizontal: usa la esquina interior indicada en la elevación. Vertical: se mide desde piso terminado (AFF). Desde el subpiso descubierto marca AFF + t. El espesor de ¾″ es estimado; mide la composición real.','Горизонтально — от указанного внутреннего угла. Вертикально — от чистого пола (AFF). На черновом полу добавьте измеренную толщину t; ¾″ пока оценка.')+'</p><div class="hold">'+guarded(d,l)+'</div><p class="legend">'+a('Wall lengths from the model: east','Longitudes de modelo: este','Длины по модели: восток')+' '+num(walls.east.length_in)+'″ · '+a('south','sur','юг')+' '+num(walls.south.length_in)+'″ · '+a('north','norte','север')+' '+num(walls.north.length_in)+'″ · '+a('west range run','tramo de estufa al oeste','запад у плиты')+' '+num(walls.west.range_run_length_in)+'″.</p>');
   }
   function wallNames(){return D.wallNames;}
-  const API={circuits,wallNotes,access,lengths,route,guarded,layout,fig,front,wallSheet};
+  const API={circuits,wallNotes,access,lengths,route,upstreamHold,rangeAnswer,guarded,layout,fig,front,wallSheet};
   if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.KitchenBuilder=API;
 })(typeof window==='undefined'?globalThis:window);

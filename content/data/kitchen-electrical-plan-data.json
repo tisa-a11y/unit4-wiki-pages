@@ -4,7 +4,7 @@
   "project": "1231 11th Avenue Unit 4, San Francisco, CA",
   "room": "kitchen",
   "target_delivery_date": "2026-11-21",
-  "revision": "2026-12-04-ke-r10",
+  "revision": "2026-12-06-ke-r10c1",
   "status": "PLANNING_AND_MOCKUP_ONLY_ROUGH_IN_ON_HOLD",
   "governing_sources": {
     "kitchen_spec": "https://drive.google.com/file/d/1iXinIsipgqR6ak5jdWSTmbbL5netZUhS/view",
@@ -574,9 +574,9 @@
         "breaker_type": "15A 1P Combination AFCI (Zero GFCI)",
         "eaton_cat": "BRN115AFCS",
         "cable": "14/2 NM-B White homerun -> JB-SMOKE-LT -> ceiling-dropped 14/3 interconnected 120V Smoke/CO chain",
-        "serves_en": "Hardwired interconnected smoke/CO alarms and auxiliary attic light via JB-SMOKE-LT.",
-        "serves_es": "Alarmas de humo/CO interconectadas y luz auxiliar del ático por JB-SMOKE-LT.",
-        "serves_ru": "Соединённые проводом извещатели дыма/CO и вспомогательный чердачный свет через JB-SMOKE-LT."
+        "serves_en": "Hardwired interconnected smoke/CO alarms only, via JB-SMOKE-LT.",
+        "serves_es": "Solo alarmas de humo/CO interconectadas, por JB-SMOKE-LT.",
+        "serves_ru": "Только соединённые проводом извещатели дыма/CO, через JB-SMOKE-LT."
       },
       {
         "space": 13,
@@ -700,7 +700,7 @@
       19,
       20
     ],
-    "reused_existing_panel_rule": "Tisa is keeping the existing laundry-closet light. Trace its existing feed and breaker before disconnection. New subpanel circuit #14 supplies the WashTower. Other old circuits are planned for retirement; physical retirement is unverified.",
+    "reused_existing_panel_rule": "Laundry-closet light: stays on its own existing circuit and is not on the one lighting circuit (owner direction 2026-12-04). Which existing circuit feeds it is unknown until traced; trace its feed and breaker before any disconnection. New subpanel circuit #14 supplies the WashTower. Other old circuits are planned for retirement; physical retirement is unverified.",
     "unit_model_coords_in": {
       "x": 147.0,
       "y": 213.75
@@ -1096,8 +1096,8 @@
     "hood": "Viking 1-inch island trim only; HD-1 flush 1-gang approximately83–86in AFF; follow OEM and field constraints."
   },
   "pins": [],
-  "updated_at": "2026-12-04T16:12:00-08:00",
-  "revision_label": "R10 · Kitchen builder drawings, illustrated guide and interactive electrical steps",
+  "updated_at": "2026-12-06T15:30:00-08:00",
+  "revision_label": "R10 correction 1 · Kitchen builder drawings, illustrated guide and interactive electrical steps",
   "accessible_attic_jboxes": [
     {
       "id": "JB-KIT-WEST",
@@ -1188,9 +1188,9 @@
       "circuits_served": [
         "SMOKE-LT (#12)"
       ],
-      "en": "7th Owner Attic J-Box (Red Flag): splits Space #12 WHITE 14/2 homerun via 3x Wago 221-415 to ceiling-dropped 14/3 interconnected 120V Smoke/CO chain (SFHC §911) + aux attic light reserve, leaving all existing K&T wall switches untouched + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
-      "es": "7a Caja Metálica en Ático (Bandera Roja): divide el homerun BLANCO 14/2 del Espacio #12 con 3x Wago 221-415 hacia la cadena 14/3 de Humo/CO 120V en techo + reserva de luz auxiliar, dejando intactos los apagadores K&T existentes + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
-      "ru": "7-я чердачная коробка (красный флажок): делит линию 14/2 автомата #12 через 3x Wago 221-415 на потолочный шлейф 14/3 датчиков дыма/CO 120В + резерв света, не трогая старые выключатели + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
+      "en": "7th Owner Attic J-Box (Red Flag): splits Space #12 WHITE 14/2 homerun via 3x Wago 221-415 to ceiling-dropped 14/3 interconnected 120V Smoke/CO chain (SFHC §911) — smoke/CO alarms only, no lighting load on #12 (owner direction 2026-12-04); #12 taps no existing K&T room switch + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
+      "es": "7a Caja Metálica en Ático (Bandera Roja): divide el homerun BLANCO 14/2 del Espacio #12 con 3x Wago 221-415 hacia la cadena 14/3 de Humo/CO 120V en techo — solo alarmas de humo/CO, sin carga de alumbrado en el #12 (indicación de la propietaria 2026-12-04); el #12 no toma ningún apagador K&T existente + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
+      "ru": "7-я чердачная коробка (красный флажок): делит линию 14/2 автомата #12 через 3x Wago 221-415 на потолочный шлейф 14/3 датчиков дыма/CO 120В — только извещатели дыма/CO, без осветительной нагрузки на #12 (указание владелицы 2026-12-04); #12 не подключается к старым выключателям + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
     }
   ],
   "planned_wire_routes": [
@@ -1666,7 +1666,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White from HD-1 flush 1-gang 2x3 box (~1 in proud @ 33 ± 2-1/4 in N, 83–86 in AFF inside 8-5/8 in Zephyr chimney) rises into Attic (keeping 8–10 in center duct bay clear) -> Kitchen Attic J-Box -> Dining Subpanel (BRN115AFC + BRLWCS lock-off).",
+      "en": "Dedicated 14/2 White from HD-1 flush 1-gang 2x3 box (~1 in proud @ 33 ± 2-1/4 in N, 83–86 in AFF inside 8-5/8 in Zephyr chimney) rises into Attic (keeping 8–10 in center duct bay clear) -> Kitchen Attic J-Box -> Dining Subpanel (BRN115AFCS + BRLWCS lock-off).",
       "es": "Línea dedicada 14/2 Blanco desde caja 1-gang 2x3 (~1 pulg. afuera @ 33 ± 2-1/4 pulg. N, 83–86 pulg. AFF dentro del cubreducto Zephyr) sube al ático (dejando libre el claro central de 8–10 pulg.) -> Caja Cocina -> Subtablero Comedor (bloqueo BRLWCS).",
       "ru": "Выделенный 14/2 белый от коробки 1-gang 2x3 (~1\" выступ @ 33 ± 2-1/4\" С, 83–86\" AFF внутри кожуха Zephyr) уходит на чердак (не перекрывая шахту 8–10\") -> Kitchen JB -> к щиту (фиксатор BRLWCS).",
       "waypoints": [
@@ -1743,9 +1743,9 @@
         ]
       ],
       "hold_active": false,
-      "en": "Homerun 14/2 White rises from Dining Subpanel into Attic -> North along East partition (1x2 guard strip within 72 in of Door 4 hatch) -> drops to Entry 3-Switch (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light, Sink Pendants (75/99 in W*), and Under-Cab LEDs.",
-      "es": "Alimentación 14/2 Blanco sube del Subtablero Comedor al ático -> Norte por muro Este (listón protector 1x2 a 72 pulg. de Escotilla 4) -> baja a 3-Apagadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central, Colgantes y LEDs.",
-      "ru": "Ввод 14/2 белый от щита через чердак на север вдоль восточной перегородки (защитная планка 1x2 в зоне 72\" у люка) -> спуск к 3-выключателю (6\" З от СВ, 48\" AFF) и ортогональные линии на свет, подвесы и подсветку.",
+      "en": "#9 is the unit's one lighting circuit (all lighting except the bathroom and the laundry-closet light; owner direction 2026-12-04; design target, not installed). The run from the Dining Subpanel to the kitchen entry is shown in the whole-unit electrical set (being redrawn); its length is not measured. In the kitchen: one 14/2 White feed drops to Entry 3-Switch (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light, Sink Pendants (75/99 in W*), and Under-Cab LEDs. Attic 1x2 guard strips apply within 72 in of the Door 4 hatch.",
+      "es": "El #9 es el único circuito de alumbrado de la unidad (toda la iluminación salvo el baño y la luz del clóset de lavado; indicación de la propietaria 2026-12-04; meta de diseño, sin instalar). El tramo del Subtablero Comedor a la entrada de cocina se muestra en el juego eléctrico de toda la unidad (en redibujo); longitud sin medir. En cocina: una alimentación 14/2 Blanco baja a 3-Apagadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central, Colgantes y LEDs. Listón protector 1x2 a 72 pulg. de Escotilla 4.",
+      "ru": "#9 — единая цепь освещения квартиры (весь свет, кроме ванной и света шкафа постирочной; указание владелицы 2026-12-04; проектная цель, не смонтировано). Участок от щита столовой до входа на кухню показан в общем комплекте электрики квартиры (перерисовывается); длина не измерена. На кухне: один ввод 14/2 белый спускается к 3-выключателю (6\" З от СВ, 48\" AFF) и ортогональные линии на свет, подвесы и подсветку. Защитная планка 1x2 в зоне 72\" у люка.",
       "waypoints": [
         [
           147.0,
@@ -1784,9 +1784,10 @@
       "jacket_color": "White",
       "breaker_amps": 15,
       "cut_length_ft": 62.0,
+      "cut_length_basis": "R9 plan allowance for the whole former kitchen-only #9 circuit (home run plus switched and fixture legs). Not a measured run and not the Dining Subpanel to SW-ENTRY distance; do not print it as a run length. The run that reaches SW-ENTRY is shown in the whole-unit electrical set (being redrawn); its length is not measured.",
       "box_type": "3-gang, ≥54 cu in planning target; verify actual box, devices, wiring and fill",
       "mud_ring_in": "1/2\" drywall",
-      "from_node": "Dining Subpanel (#9)",
+      "from_node": "#9 lighting feed (upstream run in the whole-unit electrical set; not measured)",
       "to_node": "NE Entry 3-Gang Switch -> Kitchen Lights",
       "wall_id": "north"
     }
@@ -2198,7 +2199,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White from HD-1 flush 1-gang 2x3 box (~1 in proud @ 33 ± 2-1/4 in N, 83–86 in AFF inside 8-5/8 in Zephyr chimney) rises into Attic (keeping 8–10 in center duct bay clear) -> Kitchen Attic J-Box -> Dining Subpanel (BRN115AFC + BRLWCS lock-off).",
+      "en": "Dedicated 14/2 White from HD-1 flush 1-gang 2x3 box (~1 in proud @ 33 ± 2-1/4 in N, 83–86 in AFF inside 8-5/8 in Zephyr chimney) rises into Attic (keeping 8–10 in center duct bay clear) -> Kitchen Attic J-Box -> Dining Subpanel (BRN115AFCS + BRLWCS lock-off).",
       "es": "Línea dedicada 14/2 Blanco desde caja 1-gang 2x3 (~1 pulg. afuera @ 33 ± 2-1/4 pulg. N, 83–86 pulg. AFF dentro del cubreducto Zephyr) sube al ático (dejando libre el claro central de 8–10 pulg.) -> Caja Cocina -> Subtablero Comedor (bloqueo BRLWCS).",
       "ru": "Выделенный 14/2 белый от коробки 1-gang 2x3 (~1\" выступ @ 33 ± 2-1/4\" С, 83–86\" AFF внутри кожуха Zephyr) уходит на чердак (не перекрывая шахту 8–10\") -> Kitchen JB -> к щиту (фиксатор BRLWCS).",
       "waypoints": [
@@ -2266,9 +2267,9 @@
         ]
       ],
       "hold_active": false,
-      "en": "Homerun 14/2 White rises from Dining Subpanel into Attic -> North along East partition (1x2 guard strip within 72 in of Door 4 hatch) -> drops to Entry 3-Switch (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light, Sink Pendants (75/99 in W*), and Under-Cab LEDs.",
-      "es": "Alimentación 14/2 Blanco sube del Subtablero Comedor al ático -> Norte por muro Este (listón protector 1x2 a 72 pulg. de Escotilla 4) -> baja a 3-Apagadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central, Colgantes y LEDs.",
-      "ru": "Ввод 14/2 белый от щита через чердак на север вдоль восточной перегородки (защитная планка 1x2 в зоне 72\" у люка) -> спуск к 3-выключателю (6\" З от СВ, 48\" AFF) и ортогональные линии на свет, подвесы и подсветку.",
+      "en": "#9 is the unit's one lighting circuit (all lighting except the bathroom and the laundry-closet light; owner direction 2026-12-04; design target, not installed). The run from the Dining Subpanel to the kitchen entry is shown in the whole-unit electrical set (being redrawn); its length is not measured. In the kitchen: one 14/2 White feed drops to Entry 3-Switch (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light, Sink Pendants (75/99 in W*), and Under-Cab LEDs. Attic 1x2 guard strips apply within 72 in of the Door 4 hatch.",
+      "es": "El #9 es el único circuito de alumbrado de la unidad (toda la iluminación salvo el baño y la luz del clóset de lavado; indicación de la propietaria 2026-12-04; meta de diseño, sin instalar). El tramo del Subtablero Comedor a la entrada de cocina se muestra en el juego eléctrico de toda la unidad (en redibujo); longitud sin medir. En cocina: una alimentación 14/2 Blanco baja a 3-Apagadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central, Colgantes y LEDs. Listón protector 1x2 a 72 pulg. de Escotilla 4.",
+      "ru": "#9 — единая цепь освещения квартиры (весь свет, кроме ванной и света шкафа постирочной; указание владелицы 2026-12-04; проектная цель, не смонтировано). Участок от щита столовой до входа на кухню показан в общем комплекте электрики квартиры (перерисовывается); длина не измерена. На кухне: один ввод 14/2 белый спускается к 3-выключателю (6\" З от СВ, 48\" AFF) и ортогональные линии на свет, подвесы и подсветку. Защитная планка 1x2 в зоне 72\" у люка.",
       "waypoints": [
         [
           147.0,
@@ -2727,7 +2728,7 @@
     {
       "sp": 6,
       "id": "GD",
-      "breaker_sku": "Eaton BRN115AFC (15A AFCI)",
+      "breaker_sku": "Eaton BRN115AFCS (15A AFCI)",
       "wire_gauge_color": "14/2 NM-B White",
       "est_cut_length_ft": 28,
       "mud_ring_or_box": "Deep 2-gang under-sink RIGHT @ 14 in AFF",
@@ -2749,7 +2750,7 @@
     {
       "sp": 8,
       "id": "HD",
-      "breaker_sku": "Eaton BRN115AFC + BRLWCS Lock-Off",
+      "breaker_sku": "Eaton BRN115AFCS + BRLWCS Lock-Off",
       "wire_gauge_color": "14/2 NM-B White",
       "est_cut_length_ft": 34,
       "mud_ring_or_box": "Flush 1-gang 2x3 ~1 in proud @ 83–86 in AFF",
@@ -2760,9 +2761,10 @@
     {
       "sp": 9,
       "id": "LT",
-      "breaker_sku": "Eaton BRN115AFC (15A AFCI)",
+      "breaker_sku": "Eaton BRN115AFCS (15A AFCI)",
       "wire_gauge_color": "14/2 NM-B White",
       "est_cut_length_ft": 62,
+      "est_cut_length_basis": "R9 plan allowance for the whole former kitchen-only #9 circuit (home run plus switched and fixture legs). Not a measured run and not the Dining Subpanel to SW-ENTRY distance; do not print it as a run length. The run that reaches SW-ENTRY is shown in the whole-unit electrical set (being redrawn); its length is not measured.",
       "mud_ring_or_box": "Three-gang, ≥54 cu in project target; confirm marked volume and actual fill.",
       "yoke_termination": "3x Dimmers/Switches -> Main, Pendants, Under-Cab",
       "sharpie_tag_en": "#9 LT KITCHEN 3-SWITCH & CEILING LIGHTS",
@@ -2865,7 +2867,7 @@
   ],
   "cold_start_playbook": {
     "plan_id": "kitchen-electrical",
-    "version": "2026-12-04-ke-r10",
+    "version": "2026-12-06-ke-r10c1",
     "supported_languages": [
       "en",
       "es",
@@ -2966,12 +2968,12 @@
         ],
         "guard": {
           "en": "Record both wall lengths and the two window casing edges from that zero. Keep conflicting measurements side by side.",
-          "es": "Anota ambas longitudes y ambos bordes de la moldura de la ventana desde ese cero. Conserva las diferencias.",
+          "es": "Mide y anota ambas longitudes y ambos bordes de la moldura de la ventana desde ese cero. Conserva las diferencias.",
           "ru": "Запишите длины обеих стен и края обрамления окна от одного нуля. Расхождения сохраните."
         },
         "check": {
           "en": "Record both wall lengths and the two window casing edges from that zero. Keep conflicting measurements side by side.",
-          "es": "Anota ambas longitudes y ambos bordes de la moldura de la ventana desde ese cero. Conserva las diferencias.",
+          "es": "Mide y anota ambas longitudes y ambos bordes de la moldura de la ventana desde ese cero. Conserva las diferencias.",
           "ru": "Запишите длины обеих стен и края обрамления окна от одного нуля. Расхождения сохраните."
         },
         "instruction": {
@@ -2989,7 +2991,7 @@
             "id": "ke-orient",
             "focus": "kitchen",
             "en": "Record both wall lengths and the two window casing edges from that zero. Keep conflicting measurements side by side.",
-            "es": "Anota ambas longitudes y ambos bordes de la moldura de la ventana desde ese cero. Conserva las diferencias.",
+            "es": "Mide y anota ambas longitudes y ambos bordes de la moldura de la ventana desde ese cero. Conserva las diferencias.",
             "ru": "Запишите длины обеих стен и края обрамления окна от одного нуля. Расхождения сохраните."
           }
         ]
@@ -3031,12 +3033,12 @@
         ],
         "guard": {
           "en": "Write the measured build-up and the datum used alongside the marks. Keep the trial marks movable until the floor assembly is confirmed.",
-          "es": "Anota el espesor medido y la referencia junto a las marcas. Déjalas móviles hasta confirmar todas las capas.",
+          "es": "Anota el espesor medido del piso y la referencia junto a las marcas. Déjalas móviles hasta confirmar todas las capas.",
           "ru": "Запишите измеренную толщину и базу у отметок. Делайте пробные метки съёмными до подтверждения пола."
         },
         "check": {
           "en": "Write the measured build-up and the datum used alongside the marks. Keep the trial marks movable until the floor assembly is confirmed.",
-          "es": "Anota el espesor medido y la referencia junto a las marcas. Déjalas móviles hasta confirmar todas las capas.",
+          "es": "Anota el espesor medido del piso y la referencia junto a las marcas. Déjalas móviles hasta confirmar todas las capas.",
           "ru": "Запишите измеренную толщину и базу у отметок. Делайте пробные метки съёмными до подтверждения пола."
         },
         "instruction": {
@@ -3054,7 +3056,7 @@
             "id": "ke-datum",
             "focus": "kitchen",
             "en": "Write the measured build-up and the datum used alongside the marks. Keep the trial marks movable until the floor assembly is confirmed.",
-            "es": "Anota el espesor medido y la referencia junto a las marcas. Déjalas móviles hasta confirmar todas las capas.",
+            "es": "Anota el espesor medido del piso y la referencia junto a las marcas. Déjalas móviles hasta confirmar todas las capas.",
             "ru": "Запишите измеренную толщину и базу у отметок. Делайте пробные метки съёмными до подтверждения пола."
           }
         ]
@@ -3226,12 +3228,12 @@
         ],
         "guard": {
           "en": "The low range plug and gas shutoff fit the rear recess. Keep hood mockup, new roof-exhaust coordination, final hookup and wiring release distinct.",
-          "es": "La clavija baja y la llave de gas caben en el hueco trasero. Coordina por separado el ensayo de campana, el escape al techo y la conexión definitiva.",
+          "es": "Verifica que la clavija baja y la llave de gas quepan en el hueco trasero. Coordina por separado el ensayo de campana, el escape al techo y la conexión definitiva.",
           "ru": "Проверьте место вилки и газового крана в задней нише. Макет вытяжки, проект выпуска через крышу и финальное подключение согласуются отдельно."
         },
         "check": {
           "en": "The low range plug and gas shutoff fit the rear recess. Keep hood mockup, new roof-exhaust coordination, final hookup and wiring release distinct.",
-          "es": "La clavija baja y la llave de gas caben en el hueco trasero. Coordina por separado el ensayo de campana, el escape al techo y la conexión definitiva.",
+          "es": "Verifica que la clavija baja y la llave de gas quepan en el hueco trasero. Coordina por separado el ensayo de campana, el escape al techo y la conexión definitiva.",
           "ru": "Проверьте место вилки и газового крана в задней нише. Макет вытяжки, проект выпуска через крышу и финальное подключение согласуются отдельно."
         },
         "instruction": {
@@ -3249,7 +3251,7 @@
             "id": "ke-west",
             "focus": "kitchen",
             "en": "The low range plug and gas shutoff fit the rear recess. Keep hood mockup, new roof-exhaust coordination, final hookup and wiring release distinct.",
-            "es": "La clavija baja y la llave de gas caben en el hueco trasero. Coordina por separado el ensayo de campana, el escape al techo y la conexión definitiva.",
+            "es": "Verifica que la clavija baja y la llave de gas quepan en el hueco trasero. Coordina por separado el ensayo de campana, el escape al techo y la conexión definitiva.",
             "ru": "Проверьте место вилки и газового крана в задней нише. Макет вытяжки, проект выпуска через крышу и финальное подключение согласуются отдельно."
           }
         ]
@@ -3305,9 +3307,9 @@
           "ru": "У входа встаньте лицом на север. От северо-восточного угла отметьте выключатели, затем основной свет, два подвеса и подсветку шкафа."
         },
         "field_trap": {
-          "en": "New kitchen lighting uses #9. The old laundry-closet light stays; the electrician must trace its existing feed. New #14 is the WashTower supply. Record the breaker and field route separately.",
-          "es": "La luz nueva de cocina va en #9. Conserva la luz existente del clóset de lavado; el electricista rastrea su alimentación. El nuevo #14 alimenta la WashTower. Registra el interruptor y el recorrido real.",
-          "ru": "Новый свет кухни на #9. Сохраните старый свет шкафа постирочной, пока электромонтажник не проследит его питание. Новая цепь #14 питает WashTower. Запишите автомат и фактическую трассу."
+          "en": "Kitchen lighting is on #9, the unit’s one lighting circuit. The bathroom and the laundry-closet light are not on it. The laundry-closet light stays on its own existing circuit; which circuit is unknown until the electrician traces it. New #14 is the WashTower supply. Record the breaker and field route separately.",
+          "es": "La luz de cocina va en #9, circuito único de alumbrado. Baño y luz del clóset de lavado quedan fuera. La luz del clóset sigue en su propio circuito existente; no se sabe cuál hasta que el electricista lo rastree. El nuevo #14 alimenta la WashTower. Registra interruptor y recorrido real.",
+          "ru": "Свет кухни — на #9, единой цепи освещения квартиры. Ванная и свет шкафа постирочной в неё не входят. Свет шкафа остаётся на своей существующей цепи; какая это цепь, неизвестно, пока электромонтажник её не проследит. Новая цепь #14 питает WashTower. Запишите автомат и фактическую трассу."
         },
         "checklist": [
           {
@@ -3356,12 +3358,12 @@
         ],
         "guard": {
           "en": "Lids stay accessible, vertical drops clear plumbing and the duct, and no screw penetrates the roof deck. The mapped points are approximate.",
-          "es": "Las tapas quedan accesibles; las bajadas libran tuberías y ducto. Ningún tornillo atraviesa la cubierta. Los puntos dibujados son aproximados.",
+          "es": "Confirma que las tapas quedan accesibles y que las bajadas libran tuberías y ducto. Ningún tornillo atraviesa la cubierta. Los puntos dibujados son aproximados.",
           "ru": "Крышки доступны, опуски вне труб и канала, крепёж не входит в настил кровли. Точки на плане ориентировочные."
         },
         "check": {
           "en": "Lids stay accessible, vertical drops clear plumbing and the duct, and no screw penetrates the roof deck. The mapped points are approximate.",
-          "es": "Las tapas quedan accesibles; las bajadas libran tuberías y ducto. Ningún tornillo atraviesa la cubierta. Los puntos dibujados son aproximados.",
+          "es": "Confirma que las tapas quedan accesibles y que las bajadas libran tuberías y ducto. Ningún tornillo atraviesa la cubierta. Los puntos dibujados son aproximados.",
           "ru": "Крышки доступны, опуски вне труб и канала, крепёж не входит в настил кровли. Точки на плане ориентировочные."
         },
         "instruction": {
@@ -3379,7 +3381,7 @@
             "id": "ke-boxes",
             "focus": "kitchen",
             "en": "Lids stay accessible, vertical drops clear plumbing and the duct, and no screw penetrates the roof deck. The mapped points are approximate.",
-            "es": "Las tapas quedan accesibles; las bajadas libran tuberías y ducto. Ningún tornillo atraviesa la cubierta. Los puntos dibujados son aproximados.",
+            "es": "Confirma que las tapas quedan accesibles y que las bajadas libran tuberías y ducto. Ningún tornillo atraviesa la cubierta. Los puntos dibujados son aproximados.",
             "ru": "Крышки доступны, опуски вне труб и канала, крепёж не входит в настил кровли. Точки на плане ориентировочные."
           }
         ]
@@ -3420,13 +3422,13 @@
           }
         ],
         "guard": {
-          "en": "Record circuit, bay and top entry. Mark the outlet cutout and any separately required opening on the wall sheet; identify its patch finish. Leave the access choice open while an obstruction or existing feed is unidentified.",
-          "es": "Registra circuito, hueco y entrada superior. Marca en la elevación el corte para el contacto y cualquier abertura adicional con su resane. Deja pendiente la ruta mientras falte identificar un obstáculo o circuito.",
+          "en": "Record circuit, bay and top entry. Mark the outlet cutout and any separately required opening on the wall sheet; identify its patch finish. Leave the access choice open while an obstruction or feed is unidentified.",
+          "es": "Verifica y registra circuito, hueco y entrada superior. Marca en la elevación el corte para el contacto y cualquier abertura adicional con su resane. Deja pendiente la ruta mientras falte identificar un obstáculo o circuito.",
           "ru": "Запишите цепь, ячейку и ввод. Отметьте на развёртке вырез под розетку и необходимый отдельный ремонтный доступ с отделкой. Если препятствие или старая линия не определены, путь остаётся открытым вопросом."
         },
         "check": {
-          "en": "Record circuit, bay and top entry. Mark the outlet cutout and any separately required opening on the wall sheet; identify its patch finish. Leave the access choice open while an obstruction or existing feed is unidentified.",
-          "es": "Registra circuito, hueco y entrada superior. Marca en la elevación el corte para el contacto y cualquier abertura adicional con su resane. Deja pendiente la ruta mientras falte identificar un obstáculo o circuito.",
+          "en": "Record circuit, bay and top entry. Mark the outlet cutout and any separately required opening on the wall sheet; identify its patch finish. Leave the access choice open while an obstruction or feed is unidentified.",
+          "es": "Verifica y registra circuito, hueco y entrada superior. Marca en la elevación el corte para el contacto y cualquier abertura adicional con su resane. Deja pendiente la ruta mientras falte identificar un obstáculo o circuito.",
           "ru": "Запишите цепь, ячейку и ввод. Отметьте на развёртке вырез под розетку и необходимый отдельный ремонтный доступ с отделкой. Если препятствие или старая линия не определены, путь остаётся открытым вопросом."
         },
         "instruction": {
@@ -3443,8 +3445,8 @@
           {
             "id": "ke-fish",
             "focus": "kitchen",
-            "en": "Record circuit, bay and top entry. Mark the outlet cutout and any separately required opening on the wall sheet; identify its patch finish. Leave the access choice open while an obstruction or existing feed is unidentified.",
-            "es": "Registra circuito, hueco y entrada superior. Marca en la elevación el corte para el contacto y cualquier abertura adicional con su resane. Deja pendiente la ruta mientras falte identificar un obstáculo o circuito.",
+            "en": "Record circuit, bay and top entry. Mark the outlet cutout and any separately required opening on the wall sheet; identify its patch finish. Leave the access choice open while an obstruction or feed is unidentified.",
+            "es": "Verifica y registra circuito, hueco y entrada superior. Marca en la elevación el corte para el contacto y cualquier abertura adicional con su resane. Deja pendiente la ruta mientras falte identificar un obstáculo o circuito.",
             "ru": "Запишите цепь, ячейку и ввод. Отметьте на развёртке вырез под розетку и необходимый отдельный ремонтный доступ с отделкой. Если препятствие или старая линия не определены, путь остаётся открытым вопросом."
           }
         ]
@@ -3616,12 +3618,12 @@
         ],
         "guard": {
           "en": "Trace each switched hot through the accessible lighting box. After release, test each group separately and verify both pendants respond to their one control.",
-          "es": "Sigue cada retorno por la caja accesible de luz. Después de la liberación prueba cada grupo y confirma que ambos colgantes responden al mismo control.",
+          "es": "Sigue cada retorno por la caja accesible de luz del ático. Después de la liberación prueba cada grupo y confirma que ambos colgantes responden al mismo control.",
           "ru": "Проследите три управляемые линии через доступную коробку. После допуска проверьте отдельно группы и совместную работу двух подвесов."
         },
         "check": {
           "en": "Trace each switched hot through the accessible lighting box. After release, test each group separately and verify both pendants respond to their one control.",
-          "es": "Sigue cada retorno por la caja accesible de luz. Después de la liberación prueba cada grupo y confirma que ambos colgantes responden al mismo control.",
+          "es": "Sigue cada retorno por la caja accesible de luz del ático. Después de la liberación prueba cada grupo y confirma que ambos colgantes responden al mismo control.",
           "ru": "Проследите три управляемые линии через доступную коробку. После допуска проверьте отдельно группы и совместную работу двух подвесов."
         },
         "instruction": {
@@ -3639,7 +3641,7 @@
             "id": "ke-light-legs",
             "focus": "kitchen",
             "en": "Trace each switched hot through the accessible lighting box. After release, test each group separately and verify both pendants respond to their one control.",
-            "es": "Sigue cada retorno por la caja accesible de luz. Después de la liberación prueba cada grupo y confirma que ambos colgantes responden al mismo control.",
+            "es": "Sigue cada retorno por la caja accesible de luz del ático. Después de la liberación prueba cada grupo y confirma que ambos colgantes responden al mismo control.",
             "ru": "Проследите три управляемые линии через доступную коробку. После допуска проверьте отдельно группы и совместную работу двух подвесов."
           }
         ]

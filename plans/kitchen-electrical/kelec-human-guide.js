@@ -57,10 +57,15 @@
     return '<div class="stepsnav"><label>'+labels('Step','Paso','Шаг')+' <select id="ke-step">'+opts+'</select></label><span class="eyebrow">'+(step+1)+' / '+T.units.length+'</span></div>';
   }
   function textAside(u){
-    let s=(u.method?'<p data-ke-method>'+labels(...u.method)+'</p>':'')+'<h2>'+labels('Check before continuing','Comprueba antes de seguir','Перед следующим шагом')+'</h2><div data-crew-slot="check"><label class="u4h-check-row"><input type="checkbox" id="ke-check" '+(checks[u.id]?'checked':'')+'> '+labels(...u.check)+'</label></div>';
+    let s=(u.method?G.paragraphs(labels(...u.method),' data-ke-method'):'')+'<h2>'+labels('Check before continuing','Comprueba antes de seguir','Перед следующим шагом')+'</h2><div data-crew-slot="check"><label class="u4h-check-row"><input type="checkbox" id="ke-check" '+(checks[u.id]?'checked':'')+'> '+labels(...u.check)+'</label></div>';
     if(u.id==='east')s+='<p class="hold" data-crew-slot="guard">'+T.zone(data,lang)+'</p>';
     if(u.id==='lights')s+='<p class="note">'+T.pendants(data,lang)+'</p>';
-    if(u.id==='orient')s+='<p class="hold" data-crew-slot="guard">'+B.guarded(data,lang)+'</p>';
+    if(u.id==='dedicated')s+=B.rangeAnswer(lang);
+    if(u.id==='orient'){
+      /* Same guarded text as the builder sheet, shown as two short hold paragraphs so each stays scannable onsite. */
+      const parts=B.guarded(data,lang).match(/[^.]+\.(?:\s+|$)/g)||[B.guarded(data,lang)],cut=Math.min(2,parts.length-1)||parts.length;
+      s+=[parts.slice(0,cut),parts.slice(cut)].filter(x=>x.length).map(x=>'<p class="hold" data-crew-slot="guard">'+x.join('').trim()+'</p>').join('');
+    }
     return s;
   }
   function draw(builderToo=false){
@@ -70,7 +75,7 @@
     const diagram=selected?G.trace(data,circuit,lang):T.graph(data,lang,u);
     const routePicker=(u.circuits||[]).map(n=>'<button type="button" data-ke-circuit="'+n+'" aria-pressed="'+(n===circuit)+'">#'+n+' · '+D.tx(lang,...B.circuits[n].name)+'</button>').join('');
     body.innerHTML='<article class="job" data-step="'+u.id+'">'+toolbar(u)+'<h1 tabindex="-1">'+labels(...u.title)+'</h1><p class="intro" data-crew-slot="actions">'+labels(...u.act)+'</p>'+
-      '<div class="two"><figure class="u4h-svg-wrap" data-wall="'+(u.wall||'floor')+'">'+diagram+'<figcaption data-crew-slot="where">'+ (selected?labels('Route schematic · trace by circuit','Esquema de ruta · sigue el circuito','Схема трассы по цепи'):u.id==='fish'?labels('Wall section · existing lath and plaster','Sección de muro · listón y yeso existentes','Разрез стены · штукатурка по дранке'):u.wiring?window.KitchenWiring.legend(lang):u.id==='boxes'?labels('Attic box locations · diagrammatic','Ubicaciones propuestas en el ático','Схема размещения чердачных коробок'):u.id==='datum'?labels('Floor section','Sección de piso','Разрез пола'):u.wall?D.title(lang,u.wall):labels('Orientation plan','Planta de ubicación','План ориентации'))+'</figcaption></figure><div>'+textAside(u)+'</div></div>'+
+      '<div class="two"><figure class="u4h-svg-wrap" data-wall="'+(u.wall||'floor')+'">'+diagram+'<figcaption data-crew-slot="where">'+ (selected?(B.circuits[circuit].upstream?labels('Route schematic · kitchen part only · feed-in point not located','Esquema de ruta · solo el tramo de cocina · llegada sin ubicar','Схема трассы · только кухонная часть · точка ввода не определена'):labels('Route schematic · trace by circuit','Esquema de ruta · sigue el circuito','Схема трассы по цепи')):u.id==='fish'?labels('Wall section · existing lath and plaster','Sección de muro · listón y yeso existentes','Разрез стены · штукатурка по дранке'):u.wiring?window.KitchenWiring.legend(lang):u.id==='boxes'?labels('Attic box locations · diagrammatic','Ubicaciones propuestas en el ático','Схема размещения чердачных коробок'):u.id==='datum'?labels('Floor section','Sección de piso','Разрез пола'):u.wall?D.title(lang,u.wall):labels('Orientation plan','Planta de ubicación','План ориентации'))+'</figcaption></figure><div>'+textAside(u)+'</div></div>'+
       (routePicker?'<h2>'+labels('Follow a circuit','Sigue un circuito','Проследите цепь')+'</h2><div class="circuit-picks">'+routePicker+'</div>'+(selected?B.route(data,circuit,lang):''):'')+
       '<details><summary>'+labels('Tools, tip & marking dimensions','Herramientas, consejo y cotas','Инструменты, советы и размеры')+'</summary><p data-crew-slot="grab"><strong>'+labels('Bring','Lleva','Подготовьте')+'</strong> · '+labels(...u.tools)+'</p><p>'+labels(...u.tip)+'</p>'+(u.wall&&u.id!=='datum'?D.schedule(data,lang,u.wall)+'<p>'+B.access(lang,u.wall)+'</p>':'')+'</details>'+
       '<div class="stepsnav"><button type="button" data-ke-move="-1" '+(!step?'disabled':'')+'>'+labels('← Previous','← Anterior','← Назад')+'</button><button type="button" data-ke-move="1" '+(step===T.units.length-1?'disabled':'')+'>'+labels('Next →','Siguiente →','Далее →')+'</button></div><div class="techlinks"><a href="builder-'+locLang+'.html#'+u.sheet+'">'+labels('Builder drawing','Plano técnico','Рабочий чертёж (EN)')+'</a><a href="diy-'+locLang+'.html#step-'+(step+1)+'">'+labels('Illustrated guide','Guía ilustrada','Печатная памятка (EN)')+'</a><button type="button" id="ke-compare">'+labels('Layout tools','Comparar trazos','Сравнить варианты')+'</button></div><small aria-live="polite">'+D.esc(notice||data.revision)+'</small></article>';
@@ -94,7 +99,10 @@
       }return false;
     }};
   function boot(){
-    const urlStep=chooseStep(params.get('step')||params.get('view'));let saved=-1;
+    /* Older links carried the step in the hash (#step=…, #pbp=N); accept both forms. */
+    const fromHash=()=>{const h=new URLSearchParams(location.hash.replace(/^#/,''));return h.get('step')||h.get('pbp')||'';};
+    const urlStep=chooseStep(params.get('step')||params.get('view')||fromHash());let saved=-1;
+    window.addEventListener('hashchange',()=>{const i=chooseStep(fromHash());if(i>=0&&i!==step)stepTo(i);});
     try{saved=chooseStep(sessionStorage.getItem('ke-r10-step'));}catch(_){}
     step=urlStep>=0?urlStep:saved>=0?saved:0;
     if(window.U4PlanNav?.STATIC_PDF_MAP)window.U4PlanNav.STATIC_PDF_MAP['kitchen-electrical']={en:'./diy-en.pdf',es:'./diy-es.pdf'};
