@@ -5,6 +5,25 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-06 — Kitchen electrical R10: builder sheets, illustrated guide, onsite steps; correction 1 (`unit4-d34.3`)
+
+- **What:**
+  - **R10 (`46b426d`, follow-up `debbe6b`):** `plans/kitchen-electrical/` now holds three products from one model: builder sheets (`builder-{en,es}.html` and PDFs), an illustrated static guide (`diy-{en,es}.html` and PDFs) and the onsite thirteen-step guide (`index.html`, EN/ES/RU). `render-editions.cjs` derives the four HTML editions and the onsite snapshot from `artwork.js`, `builder.js`, `details.js`, `wiring.js` and `teaching.js`.
+  - **Correction 1 (`2ab8464`, model revision `2026-12-06-ke-r10c1`):**
+    - **#9:** the unit's one lighting circuit. The kitchen sheets draw it from the SW-ENTRY box onward and print no run length. The run from the Dining Subpanel belongs to the whole-unit electrical set, which is being redrawn; its length is not measured. The R9 62 ft figure stays in the model only as a labelled whole-circuit allowance.
+    - **#12:** smoke/CO alarms only. The auxiliary-light wording is removed. The laundry-closet light stays on its own existing circuit; which circuit is unknown until traced.
+    - **Release checks sheet:** each citation names a source that exists and what it supports (Kitchen SPEC sections 1, 3 and 5 and the Nov 22 owner decisions; Electrical SPEC by heading name; the whole-unit set Rev R9; KE01–05 Rev I; handbook Table 3A; Zephyr p. 3; Viking pp. 4, 12, 13; 2025 SF Electrical Code §§ 89.120 and 89.127). The reference line now prints in Spanish and Russian.
+    - **#7 range protection:** one answer, labelled as recommended by the electrical specialist and not yet accepted by the owner. The existing hold wording stays.
+    - **Onsite guide:** `#step=<id>` hash links open the named step again. The first-step hold shows as two short paragraphs.
+    - **Model:** five breaker strings corrected from `BRN115AFC` to `BRN115AFCS`.
+    - **Tests:** the kitchen-electrical cases in `tests/test_unit4_browser_e2e.py` test the R10 guide (step ids, face-on wall elevations at one scale against `content/data`, route strips, collapsed details, Wago table on the builder connections sheet, `diy-*.pdf` and `builder-*.pdf`, step selector with previous/next). The R9 handbook drawer, the four R9 views, the cable map and the tab-arrow bar no longer exist on this page.
+- **Why:** Tisa, 2026-12-04: "i want a kitchen electrical plan clean up and update as well"; "All the lighting should be on one circuit"; "spaces 12 and 16 are duplicates"; "laundry closet light left to its own circuit". The independent review of R10 found no wiring error and held publication for the #9 and #12 wording, the citations, this changelog entry and the stale browser test.
+- **Checked:**
+  - `tools/fast_preflight.py` passes. `tests/test_unit4_browser_e2e.py`: 7 of 8 pass; the one failure is the bathroom-electrical "42.0 cu in" assertion, which fails the same way before this change and is outside this plan.
+  - Editorial sweep of the thirteen onsite steps in English and Spanish: 0 findings. The first-step readability findings for this plan went from 2 to 0.
+  - Four PDFs printed through Chrome and read back: 17, 17, 13 and 13 Letter pages, no text beyond the page. Changed sheets and onsite steps rasterized and inspected.
+  - Not released for site work. The live project model is still R9; promotion of the model keys and the refresh are separate steps.
+
 ## 2026-12-04 — Home weekly overview; agent brief refreshed (`unit4-d34` / P5)
 
 - **What:**
