@@ -48,10 +48,10 @@ confirmed a count above one or a size.
 |---|---|---|---|---|---|
 | Whole-unit electrical master set (EN) | `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.html` | `607dc5ba13c5e06567618535229810b5a614a38ae21c07e9c7b79b8e94c8447a` | `wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` | 16 | `f8b3b4fd158c7cbfa0a49b6358fe3a2baaaa36e246874ca8af61e5510b4b2216` |
 | Dining Subpanel plan (EN) | `documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.html` | `8611b39bd62435cb1226293b41dee66a680dbe39a3a5c1387d13478ed2b65c7b` | `wiki-pdfs/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf`<br>`documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf` | 7 | `95ff7cab7095366a7028679abd30bd31517d0228438096d604dbe1fe3cb66419` |
-| Kitchen walk-in electrical playbook (EN) | `documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.html` | `abeaee67ae7351f5f61578994937d02a31b14fc9fff5fda7aa15d2eeefea8833` | `wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf`<br>`documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf` | 5 | `8938e5ee60c133f3be531c82bcd459b203d437de0aacaec2f4c67577eba2debe` |
+| Kitchen walk-in electrical playbook (EN), marked superseded on KE-01 (2026-12-06) | `documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.html` | `5f87cdaf15f6b892785813085e77c89eba9cc6a38a14966978be95c05177c678` | `wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf`<br>`documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf` | 5 | `c647a0831c2299e0af95f9e07b9d5276f002493ca5d556f2350bf4a9f07544dc` |
 | Whole-unit electrical master set (ES) | `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.html` | `52c2c69efdedd435025f5e2802689da48c168aa0771250ed4ed9509074889815` | `wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.pdf` | 16 | `0010193cf2c9896cf985c14e7b102272e8e9ccf6c209e0ff7b81389a888c31ac` |
 | Dining Subpanel plan (ES) | `documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.html` | `f4daada1ec3d084c7e8f78cd3695dbc3c4ee4ac5d92366eda1fa8648641f8e6d` | `wiki-pdfs/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf`<br>`documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf` | 7 | `78b55aae2e6b74662e2795ccb63a712e0f5fa7e26e450792346153d59b4e07c4` |
-| Kitchen walk-in electrical playbook (ES) | `documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.html` | `d83cac567469be25b21368d94c4e7256f8a06da2fa4148de5b884b7e14b6c6af` | `wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf`<br>`documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf` | 5 | `b60aa950f3d9fdfd5ef9afe20434ccd430753fa29eb620345289dbb78c49513b` |
+| Kitchen walk-in electrical playbook (ES), marked superseded on KE-01 (2026-12-06) | `documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.html` | `278fa1e526303aac95c1e8e28e1577ce09215323732ac62bf5ef6fda1fe8255c` | `wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf`<br>`documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf` | 5 | `4741b7b97d12b42d61319c1bb6f86880fae02fb43b2b8a317449b057e5d64fec` |
 
 A rebuilt PDF has a new sha256 every time (the file carries its creation time). Compare page counts and look at the pages.
 
@@ -193,7 +193,76 @@ vacío); `electrical/CHECKLIST.md` lines 28, 40 (empty ENT); `STATUS-NOW.md` lin
 - Interactive plan guide strings and the master data carry the same hold sentences ("before rough inspection").
 - `docs/FIELD-ELECTRICAL-GUIDE-HANDBOOK.md` line 25: "NO wire pull before SF DBI electrical rough-in inspection sign-off".
 
-## 9. Hand edits not yet in the data
+## 9. Packets (regrouping of the same sheets, staged)
+
+Owner, 2026-12-06: "51 pages is a LOT. Package them into more manageable groupings". The Dining Subpanel plan and the
+master sheets are also printed as six packets of one job each. A packet is a cover page, then whole sheets copied byte
+for byte from the full-set HTML. Nothing on a sheet changes. The full sets in section 3 stay as they are until the owner
+says to retire them.
+
+Files: `documents/electrical/packets/`. Manifest: `documents/electrical/packets/packets.json` (each packet's key,
+English and Spanish titles, who it is for, its sheet ids in order, its page counts). One-page index: `index-en.pdf`,
+`index-es.pdf`.
+
+| Packet | Title | Sheets | Pages EN | Pages ES | PDF |
+|---|---|---|---|---|---|
+| E-1 | Dining Subpanel | DS-01, DS-02, DS-05, DS-06, DS-07 | 6 | 6 | `e-1-en.pdf`, `e-1-es.pdf` |
+| E-2 | Owner decisions and open items | DS-03, DS-04 | 3 | 3 | `e-2-en.pdf`, `e-2-es.pdf` |
+| E-3 | Whole-unit overview | E-01, E-02, E-06 | 4 | 4 | `e-3-en.pdf`, `e-3-es.pdf` |
+| E-4 | Room outlets and room lights | E-04, E-04A, E-06A, E-06A-routes, E-06A-branches | 6 | 6 | `e-4-en.pdf`, `e-4-es.pdf` |
+| E-5 | Bathroom and laundry | E-05 | 2 | 2 | `e-5-en.pdf`, `e-5-es.pdf` |
+| E-6 | Kitchen from the panel | E-03, E-06A-kitchen | 3 | 3 | `e-6-en.pdf`, `e-6-es.pdf` |
+| Index | Whole-unit electrical · packets | (new page) | 1 | 1 | `index-en.pdf`, `index-es.pdf` |
+
+Page counts include each packet's cover page: 24 pages in six packets, plus the index, against 28 pages in the three
+full sets.
+
+Not carried into a packet:
+- The master set's own copy of the five Dining Subpanel sheets (E-02A, sheets 1 to 5). The same sheets print once, as
+  DS-01 to DS-05 in E-1 and E-2. Compared line by line, the copies differ from the DS sheets only in their header and in
+  one footer line each, which restates what the DS sheet already says (for example DS-05 already says to switch off the
+  feeding breaker and test that the panel is dead before the cover comes off).
+- The older Kitchen walk-in electrical playbook (KE-01 to KE-05). The Kitchen electrical builder drawings replace it. Its
+  first page now carries one line, "SUPERSEDED: the Kitchen electrical builder drawings (plans/kitchen-electrical/)
+  replace this playbook. Kept for reference; do not build from it." (Spanish: "REEMPLAZADO: ..."). Its PDFs were
+  reprinted with Chrome to both paths in section 3; still 5 pages each. Nothing else on it changed; it is not deleted.
+
+Each cover prints: what the packet is for; its sheets; the lines on those sheets that cite an owner ruling ("[RUL-...]")
+and the "OPEN: recommended ...; not yet accepted" lines on those sheets, copied word for word; where the full list is
+(DS-03 and DS-04, packet E-2); and which packet to open next. E-2's cover points to its own two sheets instead of
+repeating them. The cover headings and "For" lines are new wording, in `tools/build_plan_packets.py` (`WORDS`) and
+`packets.json`; their Spanish is agent-written and has not been read by a native speaker.
+
+### Rebuild the packets
+
+From the repo root, after the full sets are rebuilt (section 4):
+
+`python3 tools/build_plan_packets.py documents/electrical/packets/packets.json`
+
+It writes every packet HTML and the index, prints each PDF with Chrome, writes the page counts into `packets.json` and
+runs the checks. Python 3 and Google Chrome only. `--no-pdf` writes the HTML only; `--check` checks without writing.
+Without Python: open a packet HTML in Chrome, Print, Save as PDF, "Headers and footers" off, "Background graphics" on.
+A hand edit to a packet HTML is lost on the next run: edit the full-set HTML or the data (section 4), then rebuild.
+To move a sheet to another packet, move its id between `sheets` lists in `packets.json` and run the command.
+
+### Checks run on the packets (2026-12-06)
+
+| Check | Result |
+|---|---|
+| Sheet tally | Each of the 7 DS sheets and 11 master sheets is in exactly one packet; the 5 E-02A sheets are listed as not carried |
+| Page cap | Every packet 10 pages or fewer, English and Spanish; each index one page |
+| Same words | Each packet page after the cover matches, word for word, one page of a fresh Chrome print of its full set. DS 7 of 7 pages (EN and ES); master 11 of 16, the 5 left over being exactly the E-02A pages |
+| Same sheets | Each sheet in a packet HTML is byte for byte the sheet in the full-set HTML |
+| `python3 -m unittest tests/test_plan_packets.py` | 7 pass: airlock (no crew or vendor name, no currency price, no D04, no scheduling prose, no Todoist id) on every packet and index file, fail closed on a missing file and on injection; tally; page cap; byte-for-byte sheets; committed HTML matches a fresh build. One exact phrase is allowed: E-05's heading "LOCKED DECISIONS (NOV 24–26)" / "DECISIONES BLOQUEADAS (NOV 24–26)", the dates the decisions were locked, which the shell's scheduling pattern would otherwise read as a shift date |
+| `python3 tests/test_panel_view.py`, `python3 tools/panel_view.py check` | pass |
+| `python3 -m unittest tests/test_unit4_feature_health.py` | 18 pass (8 live-service tests skipped by design) |
+| `python3 tools/fast_preflight.py` | ok, 29 scripts |
+| Pages looked at | The cover of every packet and both indexes, English and Spanish (14 pages); one body page of each packet (E-1 EN p2, E-2 ES p3, E-3 EN p2, E-4 ES p4, E-5 EN p2, E-6 ES p2); KE-01 of the playbook, EN and ES, with the superseded line |
+
+Found while checking, not changed here: section 2 above says open item 6 (sink pendants) shows on "lighting sheet
+E-06A", but no E-06A sheet prints it as an "OPEN: recommended" line. It prints on DS-04 (packet E-2).
+
+## 10. Hand edits not yet in the data
 
 None at this save point. Every generated block and drawing matches the data (the check passes).
 

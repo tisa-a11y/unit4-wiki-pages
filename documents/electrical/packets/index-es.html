@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Instalación eléctrica de toda la unidad · paquetes</title>
+<style>
+@page { size: letter landscape; margin: 0.28in; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; background: #ffffff; color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 8.1pt; line-height: 1.28;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet-page {
+  width: 10.44in; height: 7.92in; padding: 0.02in;
+  display: flex; flex-direction: column; justify-content: space-between;
+  page-break-after: always; break-after: page; overflow: hidden; position: relative;
+}
+.sheet-page:last-child { page-break-after: auto; break-after: auto; }
+.hdr {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #f1f6f3; border: 1.3px solid #b9cec2; border-radius: 5px;
+  padding: 4px 9px; margin-bottom: 4px; flex-shrink: 0; gap: 10px;
+}
+.hdr-left { flex: 1; min-width: 0; }
+.hdr-left .kicker {
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 6.2pt; font-weight: 800; letter-spacing: 0.03em;
+  text-transform: uppercase; color: #1e3a2f;
+}
+.hdr-left h1 { margin: 1.5px 0 0 0; font-size: 10.2pt; line-height: 1.15; color: #0f172a; }
+.hdr-right-wrap { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.hdr-right {
+  text-align: right; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 6.3pt; color: #334155; line-height: 1.22;
+}
+.sheet-badge {
+  display: inline-block; background: #1f5f7a; color: #ffffff;
+  font-weight: 800; font-size: 8.0pt; padding: 1px 7px; border-radius: 4px; margin-bottom: 1.5px;
+}
+.qr-box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: #ffffff; border: 1.1px solid #1f5f7a; border-radius: 4px; padding: 1.5px;
+  text-decoration: none; flex-shrink: 0;
+}
+.qr-box svg { width: 38px; height: 38px; display: block; }
+.qr-cap {
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 4.5pt; font-weight: 800; color: #1f5f7a; line-height: 1; margin-top: 1px;
+}
+.hold-bar {
+  background: #fffbeb; border: 1.1px solid #e5b869; border-left: 5px solid #b45309;
+  border-radius: 4px; padding: 3.5px 8px; font-size: 7.2pt; margin-bottom: 4px; flex-shrink: 0;
+}
+.main-grid {
+  display: grid; grid-template-columns: 1.38fr 1fr; gap: 7px; flex: 1; min-height: 0;
+}
+.main-grid.full-table {
+  grid-template-columns: 1fr;
+}
+.card {
+  border: 1px solid #cbd5e1; border-radius: 5px; background: #fafbfa;
+  padding: 5px 7px; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+}
+.card h2 {
+  margin: 0 0 4px 0; font-size: 8.5pt; color: #1f5f7a;
+  border-bottom: 1.1px solid #dce3e8; padding-bottom: 2px; flex-shrink: 0;
+}
+.svg-box {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  background: #ffffff; border: 1px solid #dde3e7; border-radius: 4px;
+  padding: 3px; min-height: 0; overflow: hidden;
+}
+.svg-box > svg { width: 100%; height: 100%; max-height: 6.15in; display: block; }
+.kpi-row {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-bottom: 5px; flex-shrink: 0;
+}
+.kpi-cell {
+  background: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 3px 5px;
+}
+.kpi-lbl { font-size: 5.8pt; font-weight: 800; text-transform: uppercase; color: #475569; font-family: monospace; }
+.kpi-val { font-size: 8.8pt; font-weight: 800; color: #0f172a; }
+.kpi-sub { font-size: 6.0pt; color: #64748b; }
+.slot-box {
+  background: #ffffff; border: 1px solid #cbd5e1; border-left: 3.5px solid #1f5f7a;
+  border-radius: 4px; padding: 3.5px 6px; margin-bottom: 4px; font-size: 7.1pt;
+}
+.slot-box.is-guard { border-left-color: #b91c1c; background: #fef2f2; }
+.slot-box.is-where { border-left-color: #15803d; }
+.chk-list, .bul-list { margin: 2px 0 4px 0; padding-left: 14px; font-size: 7.1pt; }
+.chk-list li, .bul-list li { margin-bottom: 2.5px; line-height: 1.24; }
+table { width: 100%; border-collapse: collapse; font-size: 6.7pt; margin-bottom: 4px; }
+th, td { border: 1px solid #cbd5e1; padding: 2.3px 4px; text-align: left; vertical-align: top; line-height: 1.2; }
+th { background: #e3eef2; font-weight: 800; color: #0f172a; font-size: 6.6pt; }
+table.compact-tbl { font-size: 5.55pt; margin-bottom: 2px; }
+table.compact-tbl th, table.compact-tbl td { padding: 1.25px 3.2px; line-height: 1.13; }
+table.compact-tbl th { font-size: 5.65pt; }
+.ftr {
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 6.0pt; color: #475569; border-top: 1px solid #cbd5e1; padding-top: 2.5px; margin-top: 3px; flex-shrink: 0;
+}
+/* PANEL-VIEW:BEGIN css */
+.pv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.12in;align-items:start}
+.pv-grid svg{width:100%;height:auto;display:block}
+.pv-legend{display:flex;flex-wrap:wrap;gap:2pt 12pt;font-size:8.2pt;line-height:1.2;align-items:center;border-top:1px solid #92a398;padding-top:3pt}
+.pv-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.2pt;line-height:1.14}
+.pv-sheet .pv-table th,.pv-sheet .pv-table td,.pv-table th,.pv-table td{border:1px solid #9fb0a8;padding:1.1pt 4pt;text-align:left;vertical-align:top;font-size:8.2pt;line-height:1.14}
+.pv-table th{background:#e7eeea;font-size:8.2pt}
+.pv-table td.pv-n{font-weight:700;font-size:10pt;text-align:center}
+.pv-table tr.pv-spare td{color:#48524e}
+.pv-table .pv-sku{font-size:8pt;color:#3b4541;white-space:nowrap}
+.pv-table td:nth-child(6){white-space:nowrap}
+.pv-table th:nth-child(1){width:4.3%}.pv-table th:nth-child(2){width:20%}.pv-table th:nth-child(3){width:5.2%}.pv-table th:nth-child(4){width:17.2%}
+.pv-table th:nth-child(5){width:7.6%}.pv-table th:nth-child(6){width:10.8%}.pv-table th:nth-child(7){width:8.2%}
+.pv-count{font-size:9pt;line-height:1.25;margin:0}
+.pv-swipe{display:none}
+.pv-body{display:flex;flex-direction:column;gap:4pt;flex:1;min-height:0}
+.pv-count .pv-row{font-size:8pt;color:#3b4541}
+.pv-notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.2in;align-items:start}
+.pv-notes h2{font-size:10.5pt;line-height:1.2;margin:0 0 2pt;color:#193c33}
+.pv-notes div>h2:not(:first-child){margin-top:6pt}
+.pv-notes p,.pv-notes li{font-size:9pt;line-height:1.24;margin:0 0 2pt}
+.pv-notes ul,.pv-notes ol{margin:0 0 2pt;padding-left:14pt}
+.pv-notes .pv-row{font-size:8pt;color:#3b4541;overflow-wrap:anywhere}
+.pv-notes .pv-rec{border:1.4px dashed #6b4e00;padding:2pt 4pt;margin:3pt 0}
+.pv-steps{columns:2;column-gap:.22in;margin:3pt 0;padding-left:15pt}
+.pv-steps li{font-size:9pt;line-height:1.24;margin:0 0 4pt;break-inside:avoid}
+.pv-race{font-size:9pt;line-height:1.25;border:1.4px dashed #6b4e00;padding:3pt 5pt;margin:2pt 0 4pt}
+.pv-race .pv-row{font-size:8pt;color:#3b4541;overflow-wrap:anywhere}
+.pv-blank{display:block;height:10pt;border-bottom:1px solid #59635f;margin:0 0 3pt}
+.pv-sheet-h1{font-size:15pt!important;line-height:1.12!important;margin:2pt 0!important}
+.pv-sheet>header small,.pv-sheet>footer,.pv-sheet .kicker,.pv-sheet .hdr-right,.pv-sheet .ftr span{font-size:8pt!important;line-height:1.15!important}
+.pv-sheet .qr-cap{font-size:8pt!important;line-height:1!important;letter-spacing:0!important;white-space:nowrap}
+@media screen and (max-width:650px){
+  .pv-sheet{width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;padding:.7rem!important;box-sizing:border-box}
+  .pv-grid,.pv-notes{grid-template-columns:minmax(0,1fr)}
+  .pv-grid{gap:1rem}
+  .pv-cell{overflow-x:auto}
+  .pv-swipe{display:block;font-size:12px;margin:0 0 4px}
+  .pv-grid svg{min-width:540px}
+  .pv-steps{columns:1}
+  .pv-table-wrap{overflow-x:auto}
+  .pv-table{min-width:700px}
+  .pv-legend,.pv-notes p,.pv-notes li,.pv-steps li,.pv-count,.pv-race,.pv-table th,.pv-table td{font-size:12px}
+}
+/* PANEL-VIEW:END css */
+</style>
+<style id="pk-style">
+.pk-nav{max-width:950px;margin:0 auto;padding:12px 24px;display:flex;gap:16px;flex-wrap:wrap;font:15px/1.4 system-ui,sans-serif}
+.pk-nav a{color:#0e6159}
+.pk-cover{max-width:950px;margin:0 auto 22px;background:#fffefa;border-top:3px solid #116e66;padding:30px 36px;font:16px/1.42 system-ui,sans-serif;color:#172d2c;box-sizing:border-box}
+.pk-cover .pk-kicker,.pk-cover .pk-foot{display:flex;justify-content:space-between;gap:20px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#465c5a;font-weight:650}
+.pk-cover h1{font-family:Georgia,serif;font-weight:500;font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:12px 0 8px;color:#172d2c}
+.pk-cover h2{font-size:17px;margin:16px 0 6px;color:#172d2c}
+.pk-cover p{margin:6px 0}
+.pk-cover .pk-lead{font-size:18px}
+.pk-cover ol,.pk-cover ul{margin:4px 0;padding-left:1.4em}
+.pk-cover li{margin:3px 0}
+.pk-cover .pk-id{color:#465c5a;font-size:.85em}
+.pk-cover .pk-item{list-style:none;margin:6px 0 6px -1.4em;padding:6px 10px;border-left:4px solid #8a6a1f;background:#fbf6e6}
+.pk-cover .pk-item.pk-locked{border-color:#116e66;background:#eef4ee}
+.pk-cover .pk-foot{border-top:1px solid #b6c9c5;margin-top:18px;padding-top:9px;font-size:10px}
+.pk-cover table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+.pk-cover th,.pk-cover td{text-align:left;padding:6px 5px;vertical-align:top;border-bottom:1px solid #b6c9c5}
+.pk-cover thead{background:#e9efea}
+@media print{
+  .pk-nav{display:none!important}
+  .pk-cover{max-width:none;margin:0;padding:6px 0 0;box-shadow:none;break-after:page;page-break-after:always;font-size:10pt;line-height:1.3}
+  .pk-cover h1{font-size:22pt;margin:8px 0 6px}
+  .pk-cover h2{font-size:12pt;margin:9px 0 3px}
+  .pk-cover .pk-lead{font-size:11pt}
+  .pk-cover li{margin:2px 0}
+  .pk-cover .pk-item{margin:3px 0 3px -1.4em;padding:3px 8px}
+  .pk-cover .pk-foot{margin-top:10px;padding-top:6px;font-size:8pt}
+  .pk-cover table{font-size:9.5pt}
+  .pk-cover *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head>
+<body>
+<!-- PANEL-VIEW:BEGIN ds-panel -->
+<nav class="pk-nav" aria-label="paquetes"><a href="index-es.html">Índice</a> · <a href="index-es.pdf">PDF</a> · <a href="index-en.html">English</a></nav><div class="pk-cover pk-index" data-packet-index="1"><div class="pk-kicker"><span>1231 11th Avenue · Unidad 4</span><span>Instalación eléctrica de toda la unidad</span></div><h1>Instalación eléctrica de toda la unidad · paquetes</h1><p class="pk-lead">El plano del Subtablero del Comedor y las hojas maestras eléctricas, reagrupados en paquetes de un trabajo cada uno. Mismas hojas, mismo texto y mismos dibujos que los juegos completos.</p><p>Un paquete es un trabajo para una visita. Cada paquete empieza con una portada que dice para qué sirve, qué está fijado, qué sigue abierto y qué paquete sigue.</p><h2>Plano del Subtablero del Comedor</h2><table><thead><tr><th>Paquete</th><th>Para</th><th>Hojas</th><th>Páginas</th></tr></thead><tbody><tr><th><a href="e-1-es.html">E-1</a> · Subtablero del Comedor</th><td>Quien trabaja en el tablero: frente y entradas de cable, tabla, verificaciones en obra, ubicación, neutro y tierra.</td><td>5</td><td>6</td></tr><tr><th><a href="e-2-es.html">E-2</a> · Decisiones de la dueña y puntos abiertos</th><td>La dueña.</td><td>2</td><td>3</td></tr></tbody></table><p>Juego completo, sin cambios: 2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf (7 páginas)</p><h2>Hojas maestras eléctricas</h2><table><thead><tr><th>Paquete</th><th>Para</th><th>Hojas</th><th>Páginas</th></tr></thead><tbody><tr><th><a href="e-3-es.html">E-3</a> · Vista general de la unidad</th><td>Primera lectura: distribución, tabla corta y diagrama unifilar, distribución del ático.</td><td>3</td><td>4</td></tr><tr><th><a href="e-4-es.html">E-4</a> · Contactos y luces de los cuartos</th><td>Obra negra en la recámara, el pasillo, la sala y el comedor.</td><td>5</td><td>6</td></tr><tr><th><a href="e-5-es.html">E-5</a> · Baño y lavandería</th><td>Obra negra en el baño y el clóset de lavandería.</td><td>1</td><td>2</td></tr><tr><th><a href="e-6-es.html">E-6</a> · Cocina desde el tablero</th><td>Los circuitos de cocina desde el Subtablero del Comedor. El trabajo dentro de la cocina está en los paquetes de instalación eléctrica de cocina.</td><td>2</td><td>3</td></tr></tbody></table><p>Juego completo, sin cambios: 2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.pdf (16 páginas)</p><h2>No pasa a ningún paquete</h2><ul><li>La copia propia de las hojas maestras de las cinco hojas del Subtablero del Comedor (E-02A, hojas 1 a 5). Las mismas hojas se imprimen una sola vez, como DS-01 a DS-05 en los paquetes E-1 y E-2.</li><li>El manual anterior de recorrido eléctrico de la cocina (KE-01 a KE-05). Lo sustituyen los planos técnicos de instalación eléctrica de cocina. Está marcado como reemplazado en su primera página y se conserva.</li></ul><p>24 páginas en total, con portadas.</p><div class="pk-foot"><span>Índice de paquetes</span><span>Instalación eléctrica de toda la unidad</span></div></div>
+</body>
+</html>

@@ -49,8 +49,16 @@ def visible(html: str) -> str:
     return re.sub(r"<[^>]+>", " ", s)
 
 
+# Printed sheet text carried byte for byte from a full set, matched by a pattern above but not what the pattern guards:
+# master sheet E-05 heads its owner decisions "LOCKED DECISIONS (NOV 24–26)" (Spanish "DECISIONES BLOQUEADAS
+# (NOV 24–26)"), the dates the decisions were locked, not a crew shift. Exact phrases only; anything else still fails.
+ALLOWED = (re.compile(r"(?:LOCKED DECISIONS|DECISIONES BLOQUEADAS) \(NOV 24[–-]26\)"),)
+
+
 def airlock(label: str, html: str) -> list[str]:
     text = visible(html)
+    for rx in ALLOWED:
+        text = rx.sub(" ", text)
     out = []
     for name, rx in (("crew/vendor name", CREW_RE), ("scheduling prose", SCHED_RE), ("currency price", PRICE_RE),
                      ("retired D04 code", D04_RE), ("Todoist id", TODOIST_RE)):
