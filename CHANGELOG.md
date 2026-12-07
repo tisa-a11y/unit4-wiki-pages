@@ -5,6 +5,12 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-06 — Trim plan sheets: staged save point (not published)
+- **What:** the new folder `plans/trim-sheets/` holds the Unit 4 trim plan as three paged PDFs (Living and Dining 22 pages, Bedroom 12, Hallway 10), the static HTML each PDF is printed from, and the source that makes them (`src/data/*.json` and `src/*.py`).
+  - **Status:** staged for Tisa's review. Not a cut, order or install release. Nothing on the live wiki links to it.
+  - **How to rebuild or change it:** `plans/trim-sheets/SAVE-POINT.md`. Plain Python writes the HTML; Chrome prints the PDF.
+  - **Unchanged:** every other file in the repo.
+- **Why:** Tisa asked for one complete edition as a save point that another editor can build on [RUL-20261206-26], with the HTML of PDF plans kept in this repo [RUL-20261206-33]. Bead `unit4-xtm`.
 ## 2026-12-07 — K-S4 and attic: plan measurements get their own panel; the hold bar keeps only the hold
 - **What:** in `plans/kitchen-west-ks4` and `plans/attic-hatch`, the fact strip from P4 S3 moves out of the hold bar into a collapsed **"Plan measurements and active holds (N)"** panel (`#u4PlanFacts`; ES "Medidas del plano y candados activos (N)"), once per page under the hold bar.
   - **What the panel holds:** the same facts, conclusions, model notes and active holds as before, bound to the accepted revision and re-rendered on every refresh.

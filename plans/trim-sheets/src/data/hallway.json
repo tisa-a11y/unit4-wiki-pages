@@ -1,0 +1,829 @@
+{
+  "room": "hallway",
+  "title": "Hallway",
+  "revision": "R4 draft",
+  "issue_date": "2026-12-06",
+  "geometry_basis": "interior-design/hallway-three-wall-review-R3/sources/build_review_r3.py and verified-wall-map.json — R3 composition and study values reused unchanged",
+  "datums": {
+    "base_top": 9.5,
+    "high_under": 103.0,
+    "high_face_symbol": 2.0,
+    "ceiling": 121.53,
+    "reveal": 4.0,
+    "frame_face_nominal": 1.25,
+    "study_rail_top": 42,
+    "study_rail_face": 2.5,
+    "study_frame": [
+      13.5,
+      35.5
+    ],
+    "casing_symbol": 2.0,
+    "note": "9-1/2 and 103 are guide values carried from other rooms; hallway trim heights are not measured. Casing bands are a 2 in. drawing symbol, not a width."
+  },
+  "walls": {
+    "E": {
+      "id": "H-E",
+      "sheet": "H-E",
+      "title": "Face E — entry face, seen from Door 4",
+      "facing": "E",
+      "left_dir": "NORTH",
+      "right_dir": "SOUTH",
+      "length": 40.577,
+      "length_class": "model",
+      "frame_status": "study",
+      "crown": true,
+      "length_label": "≈40-9/16\" model face, P7 to P0 · finished width not taped",
+      "station0": "0 = P7, inside corner at the lightwell-window wall",
+      "badge": [
+        "prop",
+        "STUDY — NOTHING SELECTED"
+      ],
+      "end_left": {
+        "kind": "inside-corner",
+        "label": "P7 · inside corner"
+      },
+      "end_right": {
+        "kind": "outside-corner",
+        "label": "P0 · projecting corner to face L (rail end open, see H-D2)"
+      },
+      "high_label": "RETAINED rail ≈103\"",
+      "base_label": "RETAINED baseboard",
+      "frames": [
+        {
+          "id": "E-1",
+          "x0": 4,
+          "x1": 36.577,
+          "y0": 13.5,
+          "y1": 35.5,
+          "label_lines": [
+            "E-1",
+            "single outline",
+            "width open"
+          ]
+        }
+      ],
+      "rails": [
+        {
+          "id": "RAIL-E",
+          "x0": 0,
+          "x1": 40.577,
+          "y0": 39.5,
+          "y1": 42,
+          "label": "STUDY rail 39-1/2–42"
+        }
+      ],
+      "bands": [
+        {
+          "x0": 3,
+          "x1": 37.577,
+          "y0": 58,
+          "y1": 92,
+          "outline": false,
+          "lines": [
+            "CLEAR UPPER",
+            "GALLERY",
+            "no new frames"
+          ]
+        }
+      ],
+      "ladder": [
+        0,
+        9.5,
+        13.5,
+        35.5,
+        39.5,
+        42,
+        103
+      ],
+      "pieces": [
+        0,
+        9.5,
+        13.5,
+        35.5,
+        39.5,
+        42,
+        103
+      ],
+      "chain_edges": [
+        0,
+        4,
+        36.577,
+        40.577
+      ],
+      "runs_to": "the projecting corner P0",
+      "source_line": "Sizes on this wall are from the scan model, not a tape. The face is 40-9/16 in. on the scan model.",
+      "sheet_notes": [
+        "{{prop|OPEN}} Recommended: rail from 39-1/2 to 42 in., one lower panel from 13-1/2 to 35-1/2 in., with a single outline like every other frame in the unit. Not yet accepted.",
+        "{{inf}} The earlier study drew a second outline 2 in. inside the first. With a 1-1/4 in. moulding that leaves 3/4 in. of wall between the two lines.",
+        "{{unk|WRITE IN}} P7 to P0 = ____ · floor to baseboard top = ____ · floor to high-rail underside = ____.",
+        "{{unk}} Baseboard top 9-1/2 and rail underside 103 are borrowed from the other rooms. Neither is taped here."
+      ],
+      "tags": [
+        {
+          "x": 2,
+          "h": 108.6,
+          "word": "OPEN",
+          "kind": "prop"
+        }
+      ],
+      "length_label_print": "≈40-9/16\" scan face, P7 to P0",
+      "station0_print": "0 = P7, inside corner"
+    },
+    "L": {
+      "id": "H-L",
+      "sheet": "H-L",
+      "title": "Face L — doorway wall: one frame on the wide pier",
+      "facing": "N",
+      "left_dir": "WEST",
+      "right_dir": "EAST",
+      "length": 145.454,
+      "length_class": "model",
+      "frame_status": "study",
+      "crown": true,
+      "length_label": "≈145-7/16\" model face, P0 to P1, door openings included",
+      "station0": "0 = P0, projecting corner at face E",
+      "end_left": {
+        "kind": "outside-corner",
+        "label": "P0 · projecting corner"
+      },
+      "end_right": {
+        "kind": "inside-corner",
+        "label": "P1 · inside corner at the Bedroom-door wall"
+      },
+      "high_label": "RETAINED upper rail ≈103\" and crown · profiles not recorded",
+      "base_label": "RETAINED baseboard · 9-1/2\" guide",
+      "rails": [
+        {
+          "id": "RAIL-L",
+          "x0": 0,
+          "x1": 145.454,
+          "y0": 39.5,
+          "y1": 42,
+          "segments": [
+            [
+              0,
+              8.919
+            ],
+            [
+              40.919,
+              86.405
+            ],
+            [
+              118.842,
+              145.454
+            ]
+          ],
+          "label": "STUDY rail 39-1/2–42",
+          "label_x": 86.405
+        }
+      ],
+      "ladder": [
+        0,
+        9.5,
+        13.5,
+        35.5,
+        39.5,
+        42,
+        103
+      ],
+      "pieces": [
+        0,
+        9.5,
+        13.5,
+        35.5,
+        39.5,
+        42,
+        103
+      ],
+      "chain_edges": [
+        0,
+        10.919,
+        38.919,
+        88.405,
+        116.842,
+        145.454
+      ],
+      "openings": [
+        {
+          "x0": 10.919,
+          "x1": 38.919,
+          "h": 79.31,
+          "casing": 2,
+          "kind": "door",
+          "hinge": "left",
+          "lines": [
+            "A · BATH DOOR",
+            "28\" slab, swings",
+            "into the hall",
+            "hinge WEST (rec.)"
+          ]
+        },
+        {
+          "x0": 88.405,
+          "x1": 116.842,
+          "h": 80.41,
+          "casing": 2,
+          "kind": "door",
+          "lines": [
+            "B · LAUNDRY",
+            "Murphy door",
+            "pivot side",
+            "not recorded"
+          ]
+        }
+      ],
+      "badge": [
+        "prop",
+        "STUDY — NOTHING SELECTED"
+      ],
+      "notes_on_wall": [
+        {
+          "x": 4.46,
+          "h": 26,
+          "lines": [
+            "rail",
+            "only"
+          ],
+          "bold": false,
+          "size": 10
+        },
+        {
+          "x": 131.15,
+          "h": 26,
+          "lines": [
+            "L-P3",
+            "rail only"
+          ]
+        },
+        {
+          "x": 63.66,
+          "h": 50,
+          "lines": [
+            "L-P2 · ≈49-1/2\" scan pier"
+          ]
+        }
+      ],
+      "bands": [
+        {
+          "x0": 42,
+          "x1": 86,
+          "y0": 62,
+          "y1": 98,
+          "outline": false,
+          "lines": [
+            "CLEAR UPPER GALLERY",
+            "no new frames above the rail"
+          ]
+        }
+      ],
+      "runs_to": "the corner P1",
+      "source_line": "Sizes on this wall are from the scan model, not a tape. Door casings are drawn as a 2 in. symbol. The real casings are wider, with cornice heads, so the wall between doors is narrower than drawn.",
+      "sheet_notes": [
+        "{{prop|OPEN}} Recommended: rail from 39-1/2 to 42 in. on the fixed piers. One frame, 13-1/2 to 35-1/2 in., on the wide pier between the Bath and Laundry doors (L-P2). The other piers get rail only. Not yet accepted.",
+        "{{inf}} Honest limit of that scheme: the rail top sits 1 in. above the Living room’s upper-frame line.",
+        "{{model|SCAN}} Chain on the scan model: 10-15/16 · 28 (Bath door) · 49-1/2 · 28-7/16 (Laundry door) · 28-5/8. Door heads 79-5/16 and 80-7/16.",
+        "{{obs|PHOTO}} An opened plaster patch on the middle pier (14 Oct) is not drawn.",
+        "{{unk|WRITE IN}} Each pier, casing edge to casing edge = ____ · ____ · ____ · casing face width = ____ · Laundry door pivot side = ____.",
+        "{{unk}} Baseboard top 9-1/2 and rail underside 103 are borrowed from the other rooms. Neither is taped here."
+      ],
+      "frames": [
+        {
+          "id": "L-P2",
+          "x0": 44.919,
+          "x1": 82.405,
+          "y0": 13.5,
+          "y1": 35.5,
+          "size_label": "frame · width open"
+        }
+      ],
+      "tags": [
+        {
+          "x": 42,
+          "h": 113.5,
+          "word": "OPEN",
+          "kind": "prop",
+          "text": "one frame on the wide pier"
+        }
+      ]
+    },
+    "L1": {
+      "id": "H-L1",
+      "sheet": "H-L1",
+      "title": "Reading 1 (R3 main view): frame on L-P2, L-P3 plain",
+      "facing": "N",
+      "left_dir": "WEST",
+      "right_dir": "EAST",
+      "length": 145.454,
+      "length_class": "model",
+      "frame_status": "study",
+      "crown": true,
+      "length_label": "≈145-7/16\" model face, P0 to P1, door openings included",
+      "station0": "0 = P0, projecting corner at face E",
+      "end_left": {
+        "kind": "outside-corner",
+        "label": "P0 · projecting corner"
+      },
+      "end_right": {
+        "kind": "inside-corner",
+        "label": "P1 · inside corner at the Bedroom-door wall"
+      },
+      "high_label": "RETAINED upper rail ≈103\" and crown · profiles not recorded",
+      "base_label": "RETAINED baseboard · 9-1/2\" guide",
+      "rails": [
+        {
+          "id": "RAIL-L",
+          "x0": 0,
+          "x1": 145.454,
+          "y0": 39.5,
+          "y1": 42,
+          "segments": [
+            [
+              0,
+              8.919
+            ],
+            [
+              40.919,
+              86.405
+            ],
+            [
+              118.842,
+              145.454
+            ]
+          ]
+        }
+      ],
+      "ladder": [
+        0,
+        9.5,
+        13.5,
+        35.5,
+        39.5,
+        42,
+        103
+      ],
+      "pieces": [
+        0,
+        9.5,
+        13.5,
+        35.5,
+        39.5,
+        42,
+        103
+      ],
+      "chain_edges": [
+        0,
+        10.919,
+        38.919,
+        88.405,
+        116.842,
+        145.454
+      ],
+      "crop_h": 50,
+      "openings": [
+        {
+          "x0": 10.919,
+          "x1": 38.919,
+          "h": 79.31,
+          "casing": 2,
+          "kind": "door",
+          "hinge": "left",
+          "lines": [
+            "A · BATH",
+            "hinge WEST"
+          ]
+        },
+        {
+          "x0": 88.405,
+          "x1": 116.842,
+          "h": 80.41,
+          "casing": 2,
+          "kind": "door",
+          "lines": [
+            "B · LAUNDRY",
+            "Murphy door"
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "id": "L-P2",
+          "x0": 44.919,
+          "x1": 82.405,
+          "y0": 13.5,
+          "y1": 35.5,
+          "size_label": "frame · width open"
+        }
+      ],
+      "notes_on_wall": [
+        {
+          "x": 131.15,
+          "h": 26,
+          "lines": [
+            "PLAIN"
+          ],
+          "fill": "#a8281c"
+        },
+        {
+          "x": 4.46,
+          "h": 26,
+          "lines": [
+            "rail",
+            "only"
+          ],
+          "bold": false,
+          "size": 10
+        }
+      ],
+      "badge": [
+        "prop",
+        "READING 1 — NOT SELECTED"
+      ],
+      "runs_to": "the corner P1",
+      "source_line": "Sizes on this wall are from the scan model, not a tape. Door casings are drawn as a 2 in. symbol. The real casings are wider, with cornice heads, so the wall between doors is narrower than drawn."
+    },
+    "L2": {
+      "id": "H-L2",
+      "sheet": "H-L2",
+      "title": "The other reading, not recommended: frame on the narrow pier L-P3",
+      "facing": "N",
+      "left_dir": "WEST",
+      "right_dir": "EAST",
+      "length": 145.454,
+      "length_class": "model",
+      "frame_status": "study",
+      "crown": true,
+      "length_label": "≈145-7/16\" model face, P0 to P1, door openings included",
+      "station0": "0 = P0, projecting corner at face E",
+      "end_left": {
+        "kind": "outside-corner",
+        "label": "P0 · projecting corner"
+      },
+      "end_right": {
+        "kind": "inside-corner",
+        "label": "P1 · inside corner at the Bedroom-door wall"
+      },
+      "high_label": "RETAINED upper rail ≈103\" and crown · profiles not recorded",
+      "base_label": "RETAINED baseboard · 9-1/2\" guide",
+      "rails": [
+        {
+          "id": "RAIL-L",
+          "x0": 0,
+          "x1": 145.454,
+          "y0": 39.5,
+          "y1": 42,
+          "segments": [
+            [
+              0,
+              8.919
+            ],
+            [
+              40.919,
+              86.405
+            ],
+            [
+              118.842,
+              145.454
+            ]
+          ]
+        }
+      ],
+      "ladder": [
+        0,
+        9.5,
+        13.5,
+        35.5,
+        39.5,
+        42,
+        103
+      ],
+      "pieces": [
+        0,
+        9.5,
+        13.5,
+        35.5,
+        39.5,
+        42,
+        103
+      ],
+      "chain_edges": [
+        0,
+        10.919,
+        38.919,
+        88.405,
+        116.842,
+        145.454
+      ],
+      "crop_h": 50,
+      "openings": [
+        {
+          "x0": 10.919,
+          "x1": 38.919,
+          "h": 79.31,
+          "casing": 2,
+          "kind": "door",
+          "hinge": "left",
+          "lines": [
+            "A · BATH",
+            "hinge WEST"
+          ]
+        },
+        {
+          "x0": 88.405,
+          "x1": 116.842,
+          "h": 80.41,
+          "casing": 2,
+          "kind": "door",
+          "lines": [
+            "B · LAUNDRY",
+            "Murphy door"
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "id": "L-P3",
+          "x0": 122.842,
+          "x1": 141.454,
+          "y0": 13.5,
+          "y1": 35.5,
+          "size_label": "width open"
+        }
+      ],
+      "notes_on_wall": [
+        {
+          "x": 63.66,
+          "h": 26,
+          "lines": [
+            "PLAIN"
+          ],
+          "fill": "#a8281c"
+        },
+        {
+          "x": 4.46,
+          "h": 26,
+          "lines": [
+            "rail",
+            "only"
+          ],
+          "bold": false,
+          "size": 10
+        }
+      ],
+      "badge": [
+        "prop",
+        "READING 2 — NOT SELECTED"
+      ],
+      "runs_to": "the corner P1",
+      "source_line": "Sizes on this wall are from the scan model, not a tape. Door casings are drawn as a 2 in. symbol. The real casings are wider, with cornice heads, so the wall between doors is narrower than drawn."
+    },
+    "R": {
+      "id": "H-R",
+      "sheet": "H-R",
+      "title": "Face R — long wall: three equal lower panels",
+      "facing": "S",
+      "left_dir": "EAST",
+      "right_dir": "WEST",
+      "length": 151.617,
+      "face_span": [
+        0,
+        106.324
+      ],
+      "length_class": "model",
+      "frame_status": "study",
+      "crown": true,
+      "length_label": "≈106-5/16\" model: P4 corner to the Dining-door jamb (casing not deducted)",
+      "station0": "0 = P4, projecting corner at the Living return",
+      "badge": [
+        "prop",
+        "STUDY — NOTHING SELECTED"
+      ],
+      "end_left": {
+        "kind": "outside-corner",
+        "label": "P4 · projecting corner · the ≈13-7/16\" return is outside this face"
+      },
+      "end_right": {
+        "kind": "inside-corner",
+        "label": "P5 · entry wall"
+      },
+      "high_label": "RETAINED upper rail ≈103\" and crown · profiles not recorded",
+      "base_label": "RETAINED baseboard · 9-1/2\" guide",
+      "openings": [
+        {
+          "x0": 106.324,
+          "x1": 140.008,
+          "h": 79.85,
+          "casing": 2,
+          "kind": "door",
+          "lines": [
+            "DINING DOOR",
+            "scan jamb",
+            "at ≈106-5/16\""
+          ],
+          "transom": {
+            "top": 97.0,
+            "bar": 2.0,
+            "lines": [
+              "TRANSOM",
+              "(photo) top = ____"
+            ],
+            "basis": "A transom over the Dining door is in the 14 Oct photos. Its height is not on record; the dashed outline is a placeholder."
+          }
+        }
+      ],
+      "rails": [
+        {
+          "id": "RAIL-R",
+          "x0": 0,
+          "x1": 104.324,
+          "y0": 39.5,
+          "y1": 42,
+          "label": "STUDY rail 39-1/2–42",
+          "label_x": 104.324
+        }
+      ],
+      "frames": [
+        {
+          "id": "R-1",
+          "x0": 4.0,
+          "x1": 33.441,
+          "y0": 13.5,
+          "y1": 35.5,
+          "size_label": "width open"
+        },
+        {
+          "id": "R-2",
+          "x0": 37.441,
+          "x1": 66.883,
+          "y0": 13.5,
+          "y1": 35.5,
+          "size_label": "width open"
+        },
+        {
+          "id": "R-3",
+          "x0": 70.883,
+          "x1": 100.324,
+          "y0": 13.5,
+          "y1": 35.5,
+          "size_label": "width open"
+        }
+      ],
+      "bands": [
+        {
+          "x0": 8,
+          "x1": 98,
+          "y0": 62,
+          "y1": 98,
+          "outline": false,
+          "lines": [
+            "CLEAR UPPER GALLERY",
+            "no new frames · wall left open for art"
+          ]
+        }
+      ],
+      "notes_on_wall": [
+        {
+          "x": 145.8,
+          "h": 62,
+          "lines": [
+            "outside",
+            "face R"
+          ],
+          "bold": false,
+          "italic": true,
+          "size": 10
+        }
+      ],
+      "ladder": [
+        0,
+        9.5,
+        13.5,
+        35.5,
+        39.5,
+        42,
+        103
+      ],
+      "pieces": [
+        0,
+        9.5,
+        13.5,
+        35.5,
+        39.5,
+        42,
+        103
+      ],
+      "chain_edges": [
+        0,
+        106.324,
+        140.008,
+        151.617
+      ],
+      "devices": [
+        {
+          "id": "H1",
+          "x": 53.4,
+          "aff": 11.5,
+          "orient": "h",
+          "status": "unknown",
+          "record": "new outlet: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch) (electrical data places it on the hallway south wall, between the Bath and Laundry doors; plan-derived)",
+          "station_basis": "inferred: electrical data x 245 in. converted through the Dining-door east jamb (model 192.08 in. = face R station 106.324)",
+          "height": "no fixed AFF; if lower panels are adopted, centred in the finished gap above the baseboard (Tisa, 2026-12-04). 18 in. was for the laundry-closet receptacle only.",
+          "access": {
+            "faceplate_position": "not established",
+            "same_bay_entry_above": "not identified",
+            "method": "not chosen (attic drill-down or controlled local opening)",
+            "opening_or_patch": "none marked"
+          }
+        },
+        {
+          "id": "box",
+          "label": "open device box (photo) · place ____",
+          "x": 78.0,
+          "status": "existing",
+          "zone": [
+            44.0,
+            52.0
+          ],
+          "record": "An open device box with wires at about switch height on the blank run, in the 14 Oct photos (two site photos in the scan project). Station and height not measured; drawn as a dotted zone only.",
+          "label_left": true
+        }
+      ],
+      "runs_to": "the west corner, past the Dining door",
+      "source_line": "Sizes on this wall are from the scan model, not a tape. Door casings are drawn as a 2 in. symbol. The real casings are wider, with cornice heads, so the wall between doors is narrower than drawn.",
+      "sheet_notes": [
+        "{{prop|OPEN}} Recommended: rail from 39-1/2 to 42 in. and three equal lower panels, 13-1/2 to 35-1/2 in., from the projecting corner P4 to the Dining-door casing. Not yet accepted.",
+        "{{obs|PHOTO}} A transom is over the Dining door (14 Oct photos). Its height is not on record, so it is dashed: floor to top of the transom casing = ____.",
+        "{{obs|PHOTO}} An open device box with wires is on the blank run at about switch height. It is a dotted zone because its station is not measured: east corner to box = ____ · floor to box = ____.",
+        "{{unk}} Outlet H1: the electrical data places it on the hallway south wall “between the Bath and Laundry doors”, which are on the other face. Which face it belongs on is for the electrical record to settle.",
+        "{{unk|WRITE IN}} P4 corner to the Dining-door casing edge = ____ · casing face width = ____ · floor to baseboard top = ____ · floor to rail underside = ____ (9-1/2 and 103 are borrowed from the other rooms)."
+      ],
+      "tags": [
+        {
+          "x": 2,
+          "h": 108.6,
+          "word": "OPEN",
+          "kind": "prop",
+          "text": "three equal lower panels"
+        }
+      ]
+    }
+  },
+  "model": {
+    "corridor_in": 41.93,
+    "bath_leaf_in": 28.0,
+    "bath_hinge_m": [
+      -0.117,
+      -0.0426
+    ],
+    "murphy_jambs_m": [
+      [
+        1.8511,
+        -0.0426
+      ],
+      [
+        2.5734,
+        -0.0426
+      ]
+    ],
+    "murphy_leaf_in": 28.437,
+    "pier_LP1_in": 10.919,
+    "pier_LP2_in": 49.486,
+    "pier_LP3_in": 28.612
+  },
+  "sources": [
+    {
+      "path": "hallway/SPEC.md",
+      "sha256": "81d7463ed674d0183e8f23f37c8b0f75dad671616ac420d6a99b87e12c8ba651",
+      "used_for": "face naming, door interfaces, open rail choice, no pooling with the bedroom rail"
+    },
+    {
+      "path": "interior-design/hallway-three-wall-review-R3/sources/build_review_r3.py",
+      "sha256": "e45bc566c0c40d973d342b4d5b97eabfee21ce5e4fcc4ae5da111869c919475d",
+      "used_for": "R3 composition, study heights, both L readings, E double outline, R three panels"
+    },
+    {
+      "path": "interior-design/hallway-three-wall-review-R3/sources/verified-wall-map.json",
+      "sha256": "f916249316503f06e694efb04bda03d0654426a8a278c78246ec8af9acb2fb4f",
+      "used_for": "wall lengths, door openings, corner points"
+    },
+    {
+      "path": "interior-design/hallway-three-wall-review-R3/README.md",
+      "sha256": "95ec377f6a2fc54ae04dc3647e54116cf04e08b07576e492f4977e58550ef8fc",
+      "used_for": "Tisa's Nov 25 direction as relayed; what stays unresolved"
+    },
+    {
+      "path": "interior-design/hallway-three-wall-review-R1/sources/live-master-floorplan.svg",
+      "sha256": "2c3d3c43775cf4bb8df6b2b219e9aec68fd00561d1557fa89d84050134fb93c4",
+      "used_for": "key plan outline"
+    },
+    {
+      "path": "electrical/SPEC.md",
+      "sha256": "0c310f6da0fc9c8eeb7942222d8428a48d4a28888c561b3c52431fa51cedd3d9",
+      "used_for": "outlet IDs and circuit-10 record; Owner Direction of 2026-12-04 (outlet band rule, lath-and-plaster access table, existing circuits to be retired)"
+    },
+    {
+      "path": "electrical/whole-unit-electrical-master-data.json",
+      "sha256": "17fe7614047a7f7fdc2ca2d078fb6a6e37654d3bab9a15aa79d11b10c28aab2a",
+      "used_for": "H1: hallway south wall, between the Bath and Laundry doors (plan-derived model); no coordinate adopted"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Checks on the built sheet sets (the static sheets HTML and its PDF). Prints findings; exit 1 if any check fails.
+
+    python3 -B src/tools/check_sheet_sets.py [--json out.json]
+
+Needs Google Chrome only. The PDF page count and page size are read from the PDF file itself, in plain Python.
+Checked in Chrome, sheet by sheet:
+  fit        every block, drawing and title block lies inside its sheet; nothing is clipped; no title-block line is cut short
+  lettering  every HTML text and every drawing label prints at 8 pt (10.66 CSS px) or more
+  overlap    no two labels inside one drawing overlap each other, and none runs off its drawing
+  content    no picture, link or script; no price, no retired wording, no crew name
+  pdf        one PDF page per sheet, each page 11 x 8.5 in.
+"""
+import html as htmllib
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+OUT = ROOT / 'trim-update' if (ROOT / 'trim-update').is_dir() else ROOT
+SETS = [('living-dining', 'Unit4-Living-Dining-Trim-Plan-Sheets_R2_EN'),
+        ('bedroom', 'Unit4-Bedroom-Trim-Plan-Sheets_R3_EN'),
+        ('hallway', 'Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN')]
+BANNED = [r'\$\s?\d', r'\bhutch', r'French window', r'empty conduit', r'\bENT\b', r'endorsed', r'\bJohn\b', r'\bErvin\b', r'Todoist',
+          r'\bD0[1-4]\b', r'\bL0[1-4]\b', r'wire-free', r'no wire before', r'magicplan\.app', r'drive\.google']
+
+JS = r'''
+() => {
+  const out = [];
+  const R = (el) => el.getBoundingClientRect();
+  const inside = (r, b, t = 0.8) => r.left >= b.left - t && r.top >= b.top - t && r.right <= b.right + t && r.bottom <= b.bottom + t;
+  document.querySelectorAll('.sheet').forEach((sheet, i) => {
+    const sid = sheet.dataset.sid, sr = R(sheet), f = [];
+    const body = sheet.querySelector('.body');
+    const conts = body.classList.contains('elev') ? [body.querySelector('.side'), body.querySelector('.elevfig')] : [body];
+    for (const c of conts) for (const b of c.children) if (!inside(R(b), R(c))) f.push('fit: block outside its area: ' + (b.id || b.tagName));
+    const tb = sheet.querySelector('.tb');
+    if (!inside(R(tb), sr)) f.push('fit: title block outside the sheet');
+    for (const sel of ['.tb-title', '.tb-hold', '.tb-sid'])
+      { const e = tb.querySelector(sel); if (e && e.scrollWidth > e.clientWidth + 1) f.push('fit: title block text cut short: ' + sel + ' "' + e.textContent.slice(0, 60) + '"'); }
+    for (const cell of tb.children) if (cell.scrollHeight > cell.clientHeight + 1) f.push('fit: title block cell too tall: ' + cell.className);
+    // lettering, HTML
+    let minHtml = 99;
+    const walker = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const n = walker.currentNode; if (!n.textContent.trim()) continue;
+      const pe = n.parentElement; if (pe.closest('svg')) continue;
+      const fs = parseFloat(getComputedStyle(pe).fontSize); minHtml = Math.min(minHtml, fs);
+      if (fs < 10.66) f.push('lettering: HTML text ' + fs.toFixed(2) + 'px: "' + n.textContent.trim().slice(0, 40) + '"');
+    }
+    // lettering and overlap, drawings
+    let minSvg = 99, nText = 0;
+    sheet.querySelectorAll('svg').forEach(svg => {
+      const vb = svg.viewBox.baseVal, r = R(svg); if (!vb || !vb.width) return;
+      const k = r.width / vb.width;
+      if (!inside(r, sr)) f.push('fit: drawing outside the sheet: ' + svg.id);
+      const texts = Array.from(svg.querySelectorAll('text')).map(t => ({t, r: R(t), s: t.textContent, fs: parseFloat(t.getAttribute('font-size') || getComputedStyle(t).fontSize) * k}));
+      nText += texts.length;
+      for (const a of texts) {
+        if (!a.s.trim()) continue;
+        minSvg = Math.min(minSvg, a.fs);
+        if (a.fs < 10.66) f.push('lettering: drawing label ' + a.fs.toFixed(2) + 'px in ' + svg.id + ': "' + a.s.slice(0, 40) + '"');
+        if (!inside(a.r, r, 1.5)) f.push('overlap: label runs off its drawing in ' + svg.id + ': "' + a.s.slice(0, 50) + '"');
+      }
+      for (let x = 0; x < texts.length; x++) for (let y = x + 1; y < texts.length; y++) {
+        const a = texts[x], b = texts[y];
+        if (!a.s.trim() || !b.s.trim()) continue;
+        if (a.s === b.s && Math.abs(a.r.left - b.r.left) < 0.6 && Math.abs(a.r.top - b.r.top) < 0.6) continue;   // a halo copy
+        const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+        // glyph boxes carry about 2.5 px of empty leading above and below: ignore that band
+        if (w > 2.5 && h > 5.5) f.push('overlap: labels overlap in ' + svg.id + ': "' + a.s.slice(0, 34) + '" / "' + b.s.slice(0, 34) + '" (' + w.toFixed(0) + '×' + h.toFixed(0) + ')');
+      }
+    });
+    if (sheet.querySelector('img, a[href], script, iframe, object, embed')) f.push('content: picture, link or script present');
+    out.push({page: i + 1, sid, title: sheet.dataset.title, minHtml: +minHtml.toFixed(2), minSvg: minSvg === 99 ? null : +minSvg.toFixed(2), labels: nText, findings: f});
+  });
+  return out;
+}
+'''
+
+
+CHROME = (os.environ.get('CHROME') or next((c for c in ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome']
+                                            + [shutil.which(n) or '' for n in ('google-chrome', 'chromium', 'chromium-browser', 'chrome')]
+                                            if c and pathlib.Path(c).exists()), ''))
+
+
+def pdf_pages(path):
+    """Page count and the size of each page in points, read from the PDF bytes (Chrome writes these uncompressed)."""
+    data = path.read_bytes()
+    pages = len(re.findall(rb'/Type\s*/Page(?![A-Za-z])', data))
+    sizes = sorted({(m.group(1).decode(), m.group(2).decode()) for m in re.finditer(rb'/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]', data)})
+    return pages, sizes
+
+
+def in_chrome(html_path):
+    """Run the checks inside headless Chrome on a copy of the page; the page itself stays script-free."""
+    if not CHROME:
+        raise SystemExit('Google Chrome was not found. Set CHROME=/path/to/chrome.')
+    run = ('document.fonts.ready.then(() => { const r = (' + JS + ')(); const e = document.createElement("script"); '
+           'e.type = "application/json"; e.id = "report"; e.textContent = JSON.stringify(r); document.body.appendChild(e); });')
+    text = html_path.read_text().replace('</body></html>', f'<script>{run}</script></body></html>')
+    with tempfile.TemporaryDirectory() as td:
+        tmp = pathlib.Path(td) / 'check.html'
+        tmp.write_text(text)
+        dom = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', f'--user-data-dir={td}/profile',
+                              '--window-size=1200,900', '--virtual-time-budget=8000', '--dump-dom', tmp.as_uri()],
+                             check=True, capture_output=True, text=True, timeout=240).stdout
+    m = re.search(r'<script type="application/json" id="report">(.*?)</script>', dom, flags=re.S)
+    if not m:
+        raise SystemExit(f'Chrome returned no check report for {html_path.name}')
+    return json.loads(htmllib.unescape(m.group(1)))
+
+
+def main():
+    report, bad = [], 0
+    for folder, stem in SETS:
+        html = OUT / folder / f'{stem}.html'
+        pdf = html.with_suffix('.pdf')
+        text = html.read_text()
+        sheets = in_chrome(html)
+        static = [t for t in ('<script', '<img', '<iframe', '<link', 'href=', 'src=') if t in text]
+        plain = re.sub(r'<[^>]+>', ' ', re.sub(r'<style.*?</style>', ' ', text, flags=re.S))
+        words = sorted({m.group(0) for pat in BANNED for m in re.finditer(pat, plain)})
+        pages, size = (None, None)
+        if pdf.exists():
+            pages, sizes = pdf_pages(pdf)
+            size = sizes[0] if len(sizes) == 1 else tuple(sizes)
+        fnd = [(s_['sid'], x) for s_ in sheets for x in s_['findings']]
+        setbad = len(fnd) + len(words) + len(static) + (0 if pages in (None, len(sheets)) else 1) + (0 if size in (None, ('792', '612')) else 1)
+        bad += setbad
+        print(f"{stem}: {len(sheets)} sheets · PDF pages {pages} · page size {size} pt · smallest HTML text "
+              f"{min(s_['minHtml'] for s_ in sheets)} px · smallest drawing label {min(s_['minSvg'] for s_ in sheets if s_['minSvg'])} px · "
+              f"{sum(s_['labels'] for s_ in sheets)} drawing labels · outside files or script {static or 'none'} · banned words {words or 'none'} · findings {len(fnd)}")
+        for sid, x in fnd:
+            print(f'   {sid}: {x}')
+        report.append(dict(set=stem, sheets=sheets, pdf_pages=pages, pdf_page_size_pt=size, banned_words=words, outside=static))
+    if '--json' in sys.argv:
+        pathlib.Path(sys.argv[sys.argv.index('--json') + 1]).write_text(json.dumps(report, indent=1))
+    print('CHECKS', 'PASS' if bad == 0 else f'FAIL ({bad})')
+    return 0 if bad == 0 else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
