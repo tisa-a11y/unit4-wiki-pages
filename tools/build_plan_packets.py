@@ -229,15 +229,33 @@ def open_lines(chunks: list[str], lang: str) -> list[str]:
     return out
 
 
+def svg_lines(fragment: str) -> list[str]:
+    """Drawing text as sentences: each SVG's <text> runs in document order, a run joined to the next while it does
+    not end a sentence (a drawing wraps one sentence over several <text> lines)."""
+    out = []
+    for svg in re.findall(r"<svg\b.*?</svg>", fragment, flags=re.S | re.I):
+        runs = [re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", "", t))).strip()
+                for t in re.findall(r"<text\b[^>]*>.*?</text>", svg, flags=re.S | re.I)]
+        cur = ""
+        for r in (x for x in runs if x):
+            cur = f"{cur} {r}".strip()
+            if not re.search(r"[,;:(\[–-]$", cur):
+                out.append(cur)
+                cur = ""
+        if cur:
+            out.append(cur)
+    return out
+
+
 def locked_lines(chunks: list[str], lang: str, line_re: str | None = None) -> list[str]:
     """Locked decisions as the sheets print them: a <strong>... LOCKED: accepted ...</strong> heading, or, with
-    line_re, every text line that cites an owner ruling and is not itself an open item."""
+    line_re, every text line that cites an owner ruling and is not itself an open item, drawing text included."""
     seen, out = set(), []
     for chunk in chunks:
         found = [re.sub(r"\s+", " ", htmllib.unescape(m.group(1))).strip() for m in LOCKED_RE.finditer(chunk)]
         if line_re:
-            found += [l for l in visible_text(chunk, keep_svg=False).split("\n")
-                      if re.search(line_re, l) and not OPEN_RE[lang].search(l)]
+            lines = visible_text(chunk, keep_svg=False).split("\n") + svg_lines(chunk)
+            found += [l for l in lines if re.search(line_re, l) and not OPEN_RE[lang].search(l)]
         for t in found:
             if t not in seen:
                 seen.add(t)

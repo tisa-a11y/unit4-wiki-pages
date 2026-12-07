@@ -1,0 +1,182 @@
+{
+  "schema": "unit4-plan-packets/1",
+  "set": "whole-unit-electrical",
+  "titleEn": "Whole-unit electrical",
+  "titleEs": "Instalación eléctrica de toda la unidad",
+  "noteEn": "The Dining Subpanel plan and the electrical master sheets, regrouped into packets of one job each. Same sheets, same words, same drawings as the full sets.",
+  "noteEs": "El plano del Subtablero del Comedor y las hojas maestras eléctricas, reagrupados en paquetes de un trabajo cada uno. Mismas hojas, mismo texto y mismos dibujos que los juegos completos.",
+  "langs": [
+    "en",
+    "es"
+  ],
+  "outDir": "documents/electrical/packets",
+  "chain": "all",
+  "coverListsSummaryPacket": false,
+  "lockedLineRegex": "\\[RUL-\\d{8}-\\d+",
+  "sources": {
+    "ds": {
+      "titleEn": "Dining Subpanel plan",
+      "titleEs": "Plano del Subtablero del Comedor",
+      "en": "documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.html",
+      "es": "documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.html",
+      "summarySheets": [
+        "DS-03",
+        "DS-04"
+      ],
+      "pages": {
+        "en": 7,
+        "es": 7
+      }
+    },
+    "master": {
+      "titleEn": "Electrical master sheets",
+      "titleEs": "Hojas maestras eléctricas",
+      "en": "documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.html",
+      "es": "documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.html",
+      "pdfEn": "wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf",
+      "pdfEs": "wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.pdf",
+      "sheetCodeRegex": "E-0\\d[A-Z]?",
+      "summarySheets": [
+        "ds:DS-03",
+        "ds:DS-04"
+      ],
+      "pages": {
+        "en": 16,
+        "es": 16
+      }
+    }
+  },
+  "dropped": [
+    {
+      "sheet": "master:E-02A"
+    },
+    {
+      "sheet": "master:E-02A-directory"
+    },
+    {
+      "sheet": "master:E-02A-notes"
+    },
+    {
+      "sheet": "master:E-02A-open"
+    },
+    {
+      "sheet": "master:E-02A-field"
+    },
+    {
+      "noteEn": "The master set's own copy of the five Dining Subpanel sheets (E-02A, sheets 1 to 5). The same sheets print once, as DS-01 to DS-05 in packets E-1 and E-2.",
+      "noteEs": "La copia propia de las hojas maestras de las cinco hojas del Subtablero del Comedor (E-02A, hojas 1 a 5). Las mismas hojas se imprimen una sola vez, como DS-01 a DS-05 en los paquetes E-1 y E-2."
+    },
+    {
+      "noteEn": "The older Kitchen walk-in electrical playbook (KE-01 to KE-05) is not carried into a packet. OPEN: recommended the Kitchen electrical builder drawings replace it; not yet accepted.",
+      "noteEs": "El manual anterior de recorrido eléctrico de la cocina (KE-01 a KE-05) no pasa a ningún paquete. ABIERTO: se recomienda que lo sustituyan los planos técnicos de instalación eléctrica de cocina; aún no aceptado."
+    }
+  ],
+  "packets": [
+    {
+      "key": "E-1",
+      "source": "ds",
+      "titleEn": "Dining Subpanel",
+      "titleEs": "Subtablero del Comedor",
+      "noteEn": "Whoever works at the panel: front and cable entries, schedule, field checks, location, neutral and ground.",
+      "noteEs": "Quien trabaja en el tablero: frente y entradas de cable, tabla, verificaciones en obra, ubicación, neutro y tierra.",
+      "sheets": [
+        "DS-01",
+        "DS-02",
+        "DS-05",
+        "DS-06",
+        "DS-07"
+      ],
+      "pages": {
+        "en": 6,
+        "es": 6
+      }
+    },
+    {
+      "key": "E-2",
+      "source": "ds",
+      "titleEn": "Owner decisions and open items",
+      "titleEs": "Decisiones de la dueña y puntos abiertos",
+      "noteEn": "The owner.",
+      "noteEs": "La dueña.",
+      "sheets": [
+        "DS-03",
+        "DS-04"
+      ],
+      "pages": {
+        "en": 3,
+        "es": 3
+      }
+    },
+    {
+      "key": "E-3",
+      "source": "master",
+      "titleEn": "Whole-unit overview",
+      "titleEs": "Vista general de la unidad",
+      "noteEn": "A first read: layout, short schedule and riser, attic layout.",
+      "noteEs": "Primera lectura: distribución, tabla corta y diagrama unifilar, distribución del ático.",
+      "sheets": [
+        "E-01",
+        "E-02",
+        "E-06"
+      ],
+      "pages": {
+        "en": 4,
+        "es": 4
+      }
+    },
+    {
+      "key": "E-4",
+      "source": "master",
+      "titleEn": "Room outlets and room lights",
+      "titleEs": "Contactos y luces de los cuartos",
+      "noteEn": "Rough-in in the bedroom, hall, living and dining rooms.",
+      "noteEs": "Obra negra en la recámara, el pasillo, la sala y el comedor.",
+      "sheets": [
+        "E-04",
+        "E-04A",
+        "E-06A",
+        "E-06A-routes",
+        "E-06A-branches"
+      ],
+      "pages": {
+        "en": 6,
+        "es": 6
+      }
+    },
+    {
+      "key": "E-5",
+      "source": "master",
+      "titleEn": "Bathroom and laundry",
+      "titleEs": "Baño y lavandería",
+      "noteEn": "Rough-in in the bathroom and the laundry closet.",
+      "noteEs": "Obra negra en el baño y el clóset de lavandería.",
+      "sheets": [
+        "E-05"
+      ],
+      "pages": {
+        "en": 2,
+        "es": 2
+      }
+    },
+    {
+      "key": "E-6",
+      "source": "master",
+      "titleEn": "Kitchen from the panel",
+      "titleEs": "Cocina desde el tablero",
+      "noteEn": "The kitchen circuits from the Dining Subpanel. The work inside the kitchen is in the Kitchen electrical packets.",
+      "noteEs": "Los circuitos de cocina desde el Subtablero del Comedor. El trabajo dentro de la cocina está en los paquetes de instalación eléctrica de cocina.",
+      "sheets": [
+        "E-03",
+        "E-06A-kitchen"
+      ],
+      "pages": {
+        "en": 3,
+        "es": 3
+      }
+    }
+  ],
+  "indexPages": {
+    "en": 1,
+    "es": 1
+  }
+}

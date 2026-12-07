@@ -206,7 +206,76 @@ vacío); `electrical/CHECKLIST.md` lines 28, 40 (empty ENT); `STATUS-NOW.md` lin
 - Interactive plan guide strings and the master data carry the same hold sentences ("before rough inspection").
 - `docs/FIELD-ELECTRICAL-GUIDE-HANDBOOK.md` line 25: "NO wire pull before SF DBI electrical rough-in inspection sign-off".
 
-## 9. Hand edits not yet in the data
+## 9. Packets (regrouping of the same sheets, staged)
+
+Owner, 2026-12-06: "51 pages is a LOT. Package them into more manageable groupings". The Dining Subpanel plan and the
+master sheets are also printed as six packets of one job each. A packet is a cover page, then whole sheets copied byte
+for byte from the full-set HTML. Nothing on a sheet changes. The full sets in section 3 stay as they are until the owner
+says to retire them.
+
+Files: `documents/electrical/packets/`. Manifest: `documents/electrical/packets/packets.json` (each packet's key,
+English and Spanish titles, who it is for, its sheet ids in order, its page counts). One-page index: `index-en.pdf`,
+`index-es.pdf`.
+
+| Packet | Title | Sheets | Pages EN | Pages ES | PDF |
+|---|---|---|---|---|---|
+| E-1 | Dining Subpanel | DS-01, DS-02, DS-05, DS-06, DS-07 | 6 | 6 | `e-1-en.pdf`, `e-1-es.pdf` |
+| E-2 | Owner decisions and open items | DS-03, DS-04 | 3 | 3 | `e-2-en.pdf`, `e-2-es.pdf` |
+| E-3 | Whole-unit overview | E-01, E-02, E-06 | 4 | 4 | `e-3-en.pdf`, `e-3-es.pdf` |
+| E-4 | Room outlets and room lights | E-04, E-04A, E-06A, E-06A-routes, E-06A-branches | 6 | 6 | `e-4-en.pdf`, `e-4-es.pdf` |
+| E-5 | Bathroom and laundry | E-05 | 2 | 2 | `e-5-en.pdf`, `e-5-es.pdf` |
+| E-6 | Kitchen from the panel | E-03, E-06A-kitchen | 3 | 3 | `e-6-en.pdf`, `e-6-es.pdf` |
+| Index | Whole-unit electrical · packets | (new page) | 1 | 1 | `index-en.pdf`, `index-es.pdf` |
+
+Page counts include each packet's cover page: 24 pages in six packets, plus the index, against 28 pages in the three
+full sets.
+
+Not carried into a packet:
+- The master set's own copy of the five Dining Subpanel sheets (E-02A, sheets 1 to 5). The same sheets print once, as
+  DS-01 to DS-05 in E-1 and E-2. Compared line by line, the copies differ from the DS sheets only in their header and in
+  one footer line each, which restates what the DS sheet already says (for example DS-05 already says to switch off the
+  feeding breaker and test that the panel is dead before the cover comes off).
+- The older Kitchen walk-in electrical playbook (KE-01 to KE-05). It is not regrouped and not changed by this job: its
+  files equal the save-point branch. Whether the Kitchen electrical builder drawings supersede it is a recommendation
+  not yet accepted by the owner; nothing on the playbook says so.
+
+Each cover prints: what the packet is for; its sheets; the lines on those sheets that cite an owner ruling ("[RUL-...]")
+and the "OPEN: recommended ...; not yet accepted" lines on those sheets, copied word for word, drawing (SVG) text
+included (a sentence a drawing wraps over several lines is read as one); where the full list is
+(DS-03 and DS-04, packet E-2); and which packet to open next. E-2's cover points to its own two sheets instead of
+repeating them. The cover headings and "For" lines are new wording, in `tools/build_plan_packets.py` (`WORDS`) and
+`packets.json`; their Spanish is agent-written and has not been read by a native speaker.
+
+### Rebuild the packets
+
+From the repo root, after the full sets are rebuilt (section 4):
+
+`python3 tools/build_plan_packets.py documents/electrical/packets/packets.json`
+
+It writes every packet HTML and the index, prints each PDF with Chrome, writes the page counts into `packets.json` and
+runs the checks. Python 3 and Google Chrome only. `--no-pdf` writes the HTML only; `--check` checks without writing.
+Without Python: open a packet HTML in Chrome, Print, Save as PDF, "Headers and footers" off, "Background graphics" on.
+A hand edit to a packet HTML is lost on the next run: edit the full-set HTML or the data (section 4), then rebuild.
+To move a sheet to another packet, move its id between `sheets` lists in `packets.json` and run the command.
+
+### Checks run on the packets (2026-12-06)
+
+| Check | Result |
+|---|---|
+| Sheet tally | Each of the 7 DS sheets and 11 master sheets is in exactly one packet; the 5 E-02A sheets are listed as not carried |
+| Page cap | Every packet 10 pages or fewer, English and Spanish; each index one page |
+| Same words | Each packet page after the cover matches, word for word, one page of a fresh Chrome print of its full set. DS 7 of 7 pages (EN and ES); master 11 of 16, the 5 left over being exactly the E-02A pages |
+| Same sheets | Each sheet in a packet HTML is byte for byte the sheet in the full-set HTML |
+| `python3 -m unittest tests/test_plan_packets.py` | 8 pass (new: a ruling tag and an OPEN line inside a drawing reach the cover): airlock (no crew or vendor name, no currency price, no retired panel code, no scheduling prose, no Todoist id) on every packet and index file, fail closed on a missing file and on injection; tally; page cap; byte-for-byte sheets; committed HTML matches a fresh build. One exact phrase is allowed: E-05's heading "LOCKED DECISIONS (NOV 24–26)" / "DECISIONES BLOQUEADAS (NOV 24–26)", the dates the decisions were locked, which the shell's scheduling pattern would otherwise read as a shift date |
+| `python3 tests/test_panel_view.py`, `python3 tools/panel_view.py check` | pass |
+| `python3 -m unittest tests/test_unit4_feature_health.py` | 18 pass (8 live-service tests skipped by design) |
+| `python3 tools/fast_preflight.py` | ok, 29 scripts |
+| Pages looked at | The cover of every packet and both indexes, English and Spanish (14 pages); one body page of each packet (E-1 EN p2, E-2 ES p3, E-3 EN p2, E-4 ES p4, E-5 EN p2, E-6 ES p2). Rebuilt after the review fixes: covers of E-1, E-3, E-4, E-6 looked at again; they now list the drawing ruling on DS-01 and the OPEN lines printed on their sheets |
+
+Fixed after review: open item 6 (sink pendants) now prints as an OPEN line on E-03, the E-06A sheets and KE-04, so the
+E-4 and E-6 covers list it.
+
+## 10. Hand edits not yet in the data
 
 None at this save point. Every generated block and drawing matches the data (the check passes). The 2026-12-06 review
 fixes to the generated sheets were made in the master data and in `tools/panel_view.py`, then regenerated.
