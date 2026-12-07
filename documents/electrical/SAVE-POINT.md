@@ -235,13 +235,13 @@ Not carried into a packet:
   DS-01 to DS-05 in E-1 and E-2. Compared line by line, the copies differ from the DS sheets only in their header and in
   one footer line each, which restates what the DS sheet already says (for example DS-05 already says to switch off the
   feeding breaker and test that the panel is dead before the cover comes off).
-- The older Kitchen walk-in electrical playbook (KE-01 to KE-05). The Kitchen electrical builder drawings replace it. Its
-  first page now carries one line, "SUPERSEDED: the Kitchen electrical builder drawings (plans/kitchen-electrical/)
-  replace this playbook. Kept for reference; do not build from it." (Spanish: "REEMPLAZADO: ..."). Its PDFs were
-  reprinted with Chrome to both paths in section 3; still 5 pages each. Nothing else on it changed; it is not deleted.
+- The older Kitchen walk-in electrical playbook (KE-01 to KE-05). It is not regrouped and not changed by this job: its
+  files equal the save-point branch. Whether the Kitchen electrical builder drawings supersede it is a recommendation
+  not yet accepted by the owner; nothing on the playbook says so.
 
 Each cover prints: what the packet is for; its sheets; the lines on those sheets that cite an owner ruling ("[RUL-...]")
-and the "OPEN: recommended ...; not yet accepted" lines on those sheets, copied word for word; where the full list is
+and the "OPEN: recommended ...; not yet accepted" lines on those sheets, copied word for word, drawing (SVG) text
+included (a sentence a drawing wraps over several lines is read as one); where the full list is
 (DS-03 and DS-04, packet E-2); and which packet to open next. E-2's cover points to its own two sheets instead of
 repeating them. The cover headings and "For" lines are new wording, in `tools/build_plan_packets.py` (`WORDS`) and
 `packets.json`; their Spanish is agent-written and has not been read by a native speaker.
@@ -266,14 +266,14 @@ To move a sheet to another packet, move its id between `sheets` lists in `packet
 | Page cap | Every packet 10 pages or fewer, English and Spanish; each index one page |
 | Same words | Each packet page after the cover matches, word for word, one page of a fresh Chrome print of its full set. DS 7 of 7 pages (EN and ES); master 11 of 16, the 5 left over being exactly the E-02A pages |
 | Same sheets | Each sheet in a packet HTML is byte for byte the sheet in the full-set HTML |
-| `python3 -m unittest tests/test_plan_packets.py` | 7 pass: airlock (no crew or vendor name, no currency price, no retired panel code, no scheduling prose, no Todoist id) on every packet and index file, fail closed on a missing file and on injection; tally; page cap; byte-for-byte sheets; committed HTML matches a fresh build. One exact phrase is allowed: E-05's heading "LOCKED DECISIONS (NOV 24–26)" / "DECISIONES BLOQUEADAS (NOV 24–26)", the dates the decisions were locked, which the shell's scheduling pattern would otherwise read as a shift date |
+| `python3 -m unittest tests/test_plan_packets.py` | 8 pass (new: a ruling tag and an OPEN line inside a drawing reach the cover): airlock (no crew or vendor name, no currency price, no retired panel code, no scheduling prose, no Todoist id) on every packet and index file, fail closed on a missing file and on injection; tally; page cap; byte-for-byte sheets; committed HTML matches a fresh build. One exact phrase is allowed: E-05's heading "LOCKED DECISIONS (NOV 24–26)" / "DECISIONES BLOQUEADAS (NOV 24–26)", the dates the decisions were locked, which the shell's scheduling pattern would otherwise read as a shift date |
 | `python3 tests/test_panel_view.py`, `python3 tools/panel_view.py check` | pass |
 | `python3 -m unittest tests/test_unit4_feature_health.py` | 18 pass (8 live-service tests skipped by design) |
 | `python3 tools/fast_preflight.py` | ok, 29 scripts |
-| Pages looked at | The cover of every packet and both indexes, English and Spanish (14 pages); one body page of each packet (E-1 EN p2, E-2 ES p3, E-3 EN p2, E-4 ES p4, E-5 EN p2, E-6 ES p2); KE-01 of the playbook, EN and ES, with the superseded line |
+| Pages looked at | The cover of every packet and both indexes, English and Spanish (14 pages); one body page of each packet (E-1 EN p2, E-2 ES p3, E-3 EN p2, E-4 ES p4, E-5 EN p2, E-6 ES p2). Rebuilt after the review fixes: covers of E-1, E-3, E-4, E-6 looked at again; they now list the drawing ruling on DS-01 and the OPEN lines printed on their sheets |
 
-Found while checking, not changed here: section 2 above says open item 6 (sink pendants) shows on "lighting sheet
-E-06A", but no E-06A sheet prints it as an "OPEN: recommended" line. It prints on DS-04 (packet E-2).
+Fixed after review: open item 6 (sink pendants) now prints as an OPEN line on E-03, the E-06A sheets and KE-04, so the
+E-4 and E-6 covers list it.
 
 ## 10. Hand edits not yet in the data
 
