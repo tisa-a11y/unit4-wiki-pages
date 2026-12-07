@@ -3,8 +3,8 @@
     {
       "img": "./wiki-images/2026-11-29_U4_electrical-master-E01_EN.png",
       "imgEs": "./wiki-images/2026-11-29_U4_electrical-master-E01_ES.png",
-      "en": "Sheet E-01 (Rev R9): Subpanel & Circuit Directory Overview — 15 Active Subpanel Circuits (#1–#10, #12 SMOKE-LT, #13–#16) + 5 Open Spares.",
-      "es": "Hoja E-01 (Rev R9.3): Vista General del Subtablero y Circuitos — 15 Circuitos Activos (#1–#10, #12 SMOKE-LT, #13–#16) + 5 Reservas.",
+      "en": "Whole-unit electrical layout. See E-02A for cable entry, E-04A for outlets in the trim band and E-06A for the planned attic branches.",
+      "es": "Distribución eléctrica de la unidad. Ver E-02A para entradas de cables, E-04A para contactos en la franja de moldura y E-06A para ramales previstos en el ático.",
       "uncropped": true
     }
   ]

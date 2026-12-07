@@ -21,18 +21,18 @@
     { sp: 6, code: "GD", amps: "15A", wire: "WHITE 14/2", sku: "BRN115AFCS (AFCI)", servesEn: "Garbage Disposal (Under-Sink RIGHT 15A GFCI LINE)", servesEs: "Triturador (Bajo Tarja DER GFCI 15A LINE)", servesRu: "Измельчитель (правое УЗО 15А)" },
     { sp: 7, code: "RG", amps: "15A", wire: "WHITE 14/2", sku: "BRN115A1CS (Dual-Func)", servesEn: "Viking 30\" Range Igniter RG-1 @ 3\" AFF (Reset at Panel)", servesEs: "Encendido Estufa Viking RG-1 a 3\" (Reinicio en Tablero)", servesRu: "Поджиг плиты Viking (АВДТ в щите)", df: true },
     { sp: 8, code: "HD", amps: "15A", wire: "WHITE 14/2", sku: "BRN115AFCS + BRLWCS", servesEn: "Zephyr Hood Hardwired 2\"×3\" @ 84-1/2\" (+ Breaker Lock)", servesEs: "Campana Zephyr Directa 2\"×3\" a 84-1/2\" (+ Seguro BRLWCS)", servesRu: "Вытяжка Zephyr (+ блокиратор BRLWCS)" },
-    { sp: 9, code: "LT", amps: "15A", wire: "WHITE 14/2", sku: "BRN115AFCS (AFCI)", servesEn: "Kitchen Lights (Entry 3-Switch -> Main, Pendants, LED)", servesEs: "Luces Cocina (Apagador Triple -> Central, Colgantes, LED)", servesRu: "Свет кухни (тройной выключатель)" },
-    { sp: 10, code: "COMMON", amps: "20A", wire: "YELLOW 12/2", sku: "BRN120AFCS (AFCI)", servesEn: "New Common Drops ONLY (D2/D3, L2/L5, H1, B1–B5 · ENT Hold)", servesEs: "SOLO Contactos Nuevos Comunes (Pausa manguera ENT)", servesRu: "ТОЛЬКО новые розетки комнат (пауза ENT)" },
-    { sp: 11, code: "SPARE", amps: "—", wire: "Open Spare", sku: "Open Space", servesEn: "Open Spare (Future Bed/Hall Split from Attic J-Box)", servesEs: "Reserva Libre (División futura Recámara/Pasillo)", servesRu: "Свободный резерв", spare: true },
-    { sp: 12, code: "SMOKE-LT", amps: "15A", wire: "WHITE 14/2 -> 14/3", sku: "BRN115AFCS (AFCI)", servesEn: "Hardwired 120V Interconnected Smoke/CO + Aux Attic Light via 7th Attic J-Box JB-SMOKE-LT (K&T Switches Untouched)", servesEs: "Detectores Humo/CO 120V (14/3) + Luz Auxiliar vía 7a Caja JB-SMOKE-LT (Apagadores K&T Intactos)", servesRu: "Датчики дыма/CO 120В (14/3) через 7-ю коробку JB-SMOKE-LT (старые выключатели без изменений)" },
+    { sp: 9, code: "LT", amps: "15A", wire: "WHITE 14/2", sku: "BRN115AFCS (AFCI)", servesEn: "Non-bathroom lighting", servesEs: "Alumbrado fuera del baño", servesRu: "Всё освещение вне ванной" },
+    { sp: 10, code: "COMMON", amps: "20A", wire: "YELLOW 12/2", sku: "BRN120AFCS (AFCI)", servesEn: "Bedroom and hall outlets", servesEs: "Contactos de recámara y pasillo", servesRu: "Розетки спальни и коридора" },
+    { sp: 11, code: "SPARE", amps: "—", wire: "Open Spare", sku: "Open Space", servesEn: "Open spare", servesEs: "Reserva libre", servesRu: "Свободное место", spare: true },
+    { sp: 12, code: "SMOKE-LT", amps: "15A", wire: "WHITE 14/2 -> 14/3", sku: "BRN115AFCS (AFCI)", servesEn: "Unswitched smoke/CO alarms", servesEs: "Alarmas de humo/CO sin apagador", servesRu: "Постоянное питание датчиков дыма/CO" },
     { sp: 13, code: "BATH", amps: "20A", wire: "YELLOW 12/2", sku: "BR120 (Standard 20A)", servesEn: "Bathroom All-in-One (100% 12/2 · V1 & T1 LINE GFCIs)", servesEs: "Baño Todo-en-Uno (100% 12/2 · V1 y T1 GFCI LINE)", servesRu: "Ванная (100% 12/2 · УЗО V1 и T1 LINE)" },
-    { sp: 14, code: "LAUN", amps: "20A", wire: "YELLOW 12/2", sku: "BRN120A1CS (Dual-Func)", servesEn: "Laundry LG WashTower Duplex @ 38\" AFF East (Reset at Panel)", servesEs: "Lavandería LG WashTower a 38\" Este (Reinicio en Tablero)", servesRu: "Прачечная LG WashTower (АВДТ в щите)", df: true },
+    { sp: 14, code: "LAUN", amps: "20A", wire: "YELLOW 12/2", sku: "BRN120A1CS (Dual-Func)", servesEn: "WashTower LAUN-1, new #14. See E-05 for the laundry receptacle height check.", servesEs: "WashTower LAUN-1, nuevo #14. Ver la comprobación de altura en E-05.", servesRu: "Прачечная LG WashTower (АВДТ в щите)", df: true },
     { sp: 15, code: "HVAC", amps: "20A", wire: "YELLOW 12/2", sku: "NEXT HVAC Scope", servesEn: "Attic Gas Furnace F1 + Local Disconnect (NEXT HVAC)", servesEs: "Calefactor de Gas en Ático F1 + Desconectador (NEXT)", servesRu: "Чердачная печь F1 (подрядчик NEXT)" },
-    { sp: 16, code: "ATTIC", amps: "15A", wire: "WHITE 14/2", sku: "NEXT HVAC Scope", servesEn: "Attic Service GFCI (<=25 ft) + Hatch Switch & 2 LEDs", servesEs: "GFCI de Servicio en Ático (<=25') + Escotilla y 2 LEDs", servesRu: "Сервисная розетка чердака + свет люка" },
-    { sp: 17, code: "SPARE", amps: "—", wire: "Open Spare", sku: "Open Space", servesEn: "Open Spare (Split-Ready Dining D2/D3 Leg)", servesEs: "Reserva Libre (Lista para dividir Comedor D2/D3)", servesRu: "Свободный резерв (столовая D2/D3)", spare: true },
-    { sp: 18, code: "SPARE", amps: "—", wire: "Open Spare", sku: "Open Space", servesEn: "Open Spare (Future Split)", servesEs: "Reserva Libre", servesRu: "Свободный резерв", spare: true },
+    { sp: 16, code: "ATTIC", amps: "15A", wire: "WHITE 14/2", sku: "NEXT HVAC Scope", servesEn: "Attic service receptacle", servesEs: "Contacto de servicio del ático", servesRu: "Сервисная розетка чердака" },
+    { sp: 17, code: "C17", amps: "20A", wire: "12/2 proposed", sku: "Model pending", servesEn: "Dining room outlets", servesEs: "Contactos del comedor", servesRu: "Розетки столовой" },
+    { sp: 18, code: "C18", amps: "20A", wire: "12/2 proposed", sku: "Model pending", servesEn: "Living room outlets", servesEs: "Contactos de la sala", servesRu: "Розетки гостиной" },
     { sp: 19, code: "SPARE", amps: "—", wire: "Open Spare", sku: "Open Space", servesEn: "Open Spare (Split-Ready Bathroom T1 Bidet Leg)", servesEs: "Reserva Libre (Lista para ramal T1 Bidet del Baño)", servesRu: "Свободный резерв (ветка биде T1)", spare: true },
-    { sp: 20, code: "SPARE", amps: "—", wire: "Open Spare", sku: "Open Space", servesEn: "Open Spare (5 Total Open Spaces (#11, #17–#20))", servesEs: "Reserva Libre (5 Espacios Libres en Total (#11, #17–#20))", servesRu: "Свободный резерв (всего 5 мест (#11, #17–#20))", spare: true }
+    { sp: 20, code: "SPARE", amps: "—", wire: "Open Spare", sku: "Open Space", servesEn: "Open Spare (Unassigned)", servesEs: "Reserva Libre (Sin asignar)", servesRu: "Резерв (Свободно)", spare: true }
   ];
 
   var state = {
@@ -113,6 +113,11 @@
         if (row.name && row.name.es) target.servesEs = String(row.name.es);
         else if (row.serves_es) target.servesEs = String(row.serves_es);
         if (row.name && row.name.ru) target.servesRu = String(row.name.ru);
+        if (spNum === 12 && /Existing K&T Switches Untouched/i.test(target.servesEn)) {
+          target.servesEn = "Smoke/CO alarms via JB-SMOKE-LT. Former room feeds are unresolved.";
+          target.servesEs = "Alarmas de humo/CO por JB-SMOKE-LT. Falta definir la realimentación de los cuartos.";
+          target.servesRu = "Датчики дыма/CO через JB-SMOKE-LT. Питание прежних групп ещё не определено.";
+        }
       });
     }
     render();
@@ -209,7 +214,7 @@
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 2 20-Space Eaton BRP20L125G Breaker Map and 7 Attic J-Boxes">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
       '<text x="290" y="23" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0f172a">EATON BRP20L125G · 20-SPACE DIRECTORY (80A / #4 CU FEEDER · TAP ANY SPACE)</text>' +
-      '<text x="290" y="40" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">15 Active Circuits (#1–#10, #12 SMOKE-LT, #13–#16) + 5 Open Spares (#11, #17–#20)</text>' +
+      '<text x="290" y="40" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">17 proposed circuits · spare spaces 11, 19 and 20</text>' +
       rowsSvg +
       jbSvg +
     '</svg></div>';
@@ -218,7 +223,7 @@
   function buildStep3BusbarSvg() {
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 560 286" role="img" aria-label="Step 3 Subpanel Floating Neutral, AFCI Pigtail, and Bonded Ground Bar Schematic">' +
       '<rect x="0" y="0" width="560" height="286" fill="#f8fafc" rx="8"/>' +
-      '<text x="280" y="22" text-anchor="middle" font-size="11.4" font-weight="800" fill="#0f172a">STEP 3 · ISOLATED NEUTRAL BAR, AFCI PIGTAILS &amp; BONDED GROUND SCHEMATIC</text>' +
+      '<text x="280" y="22" text-anchor="middle" font-size="11.4" font-weight="800" fill="#0f172a">STEP 3 · SCHEMATIC EXAMPLE · VERIFY ACTUAL BREAKER NEUTRAL AND TERMINAL LABELS</text>' +
       /* Outer steel subpanel enclosure */
       '<rect x="28" y="36" width="504" height="234" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>' +
       '<text x="280" y="54" text-anchor="middle" font-size="8.4" font-weight="800" fill="#1e3a8a">80A / #4 AWG CU INCOMING FEEDER (L1 · L2 · N · EGC IN 1" EXTERIOR EMT)</text>' +
@@ -282,7 +287,7 @@
           },
           {
             key: t("Clamps & Riser Plates", "Conectores y Placas", "Сальники и пластины"),
-            val: t("3/8\" cable clamps, 1/16\" steel nail plates & Wago 221 lever nuts", "Conectores 3/8\", placas de acero 1/16\" y palancas Wago 221", "Сальники 3/8\", пластины 1/16\" и клеммы Wago 221"),
+            val: t("Listed one- or two-cable connectors matched to the actual knockout, 1/16\" steel nail plates & Wago 221 lever nuts", "Conectores listados para uno o dos cables según el orificio real, placas de acero 1/16\" y palancas Wago 221", "Вводы на один или два кабеля по маркировке и размеру отверстия, пластины 1/16\" и клеммы Wago 221"),
             tag: "1/16\" steel"
           },
           {
@@ -329,9 +334,9 @@
         pillEn: "2. 20-Space Schedule",
         pillEs: "2. Los 20 Espacios",
         pillRu: "2. Схема 20 мест",
-        badgeEn: "Step 2 of 3 · 20-Space Breaker Map (15 Active + 5 Spares)",
-        badgeEs: "Paso 2 de 3 · Mapa de 20 Espacios (15 Activos + 5 Libres)",
-        badgeRu: "Шаг 2 из 3 · Распределение 20 мест (15 рабочих + 5 резерв)",
+        badgeEn: "Step 2 of 3 · 20-Space Breaker Map (17 proposed + 3 spares)",
+        badgeEs: "Paso 2 de 3 · Mapa de 20 Espacios (17 propuestos + 3 libres)",
+        badgeRu: "Шаг 2 из 3 · Распределение 20 мест (17 предлагаемых + 3 резервных)",
         titleEn: "Snap Breakers Into Spaces 1–20 (Zero Stacked GFCI)",
         titleEs: "Coloca Cada Breaker en los Espacios 1–20 (Cero Doble GFCI)",
         titleRu: "Установите автоматы по местам 1–20 (без двойного УЗО)",
@@ -351,9 +356,9 @@
             tag: "9 spaces"
           },
           {
-            key: t("Bath, HVAC & 5 Open Spares", "Baño, Clima y 5 Reservas", "Ванная, HVAC и 5 резервов"),
-            val: t("Standard 20A on Bathroom (#13) · HVAC supplies #15–#16 · Leave 5 spaces open", "Estándar 20A en Baño (#13) · Clima pone #15–#16 · Deja 5 espacios libres", "Обычный 20А на Ванную (#13) · #15–#16 от HVAC · 5 мест свободны"),
-            tag: "1 + 2 + 5"
+            key: t("Bath, HVAC & 3 Open Spares", "Baño, Clima y 3 Reservas", "Ванная, HVAC и 3 резерва"),
+            val: t("Standard 20A on Bathroom (#13) · HVAC supplies #15–#16 · Three proposed spare spaces", "Estándar 20A en Baño (#13) · Clima pone #15–#16 · Tres espacios propuestos libres", "Обычный 20А на Ванную (#13) · #15–#16 от HVAC · Три места резервные"),
+            tag: "1 + 2 + 3"
           }
         ],
         actions: [
@@ -377,29 +382,29 @@
           },
           {
             id: "p2d",
-            en: "Leave the 5 spare spaces open (11 and 17–20); existing room lights stay on the Existing Panel.",
-            es: "Dejar libres los 5 espacios de reserva (11 y 17–20); las luces originales siguen en el Panel Existente.",
-            ru: "Оставьте 5 резервных мест (11 и 17–20) свободными; старый свет остаётся на прежнем щите."
+            en: "Compare the proposed room circuits to E-06A. Keep spaces 11, 19 and 20 spare. Trace the old laundry-closet light before planning its transition.",
+            es: "Comparar los circuitos propuestos con E-06A. Reservar 11, 19 y 20. Rastrear la luz anterior del clóset antes de resolver su transición.",
+            ru: "Сверьте предлагаемые линии с E-06A. Места 11, 19 и 20 резервные. Перед переводом света прачечной проследите старую цепь."
           }
         ],
         guardEn: "Never put a Dual-Function breaker on a circuit that already has a wall GFCI — stacked GFCIs cause nuisance trips.",
         guardEs: "Nunca pongas breaker Doble Función donde ya hay contacto GFCI en muro — dos GFCIs en serie causan disparos falsos.",
         guardRu: "Не ставьте дифавтомат перед розетками со встроенным УЗО во избежание ложных срабатываний.",
-        checkEn: "All 13 owner breakers + hood lock match the schedule below, spaces 15–16 held for HVAC, and 5 spares open.",
-        checkEs: "Los 13 breakers + seguro de campana coinciden con la tabla, 15–16 para clima y 5 reservas abiertas.",
-        checkRu: "Все 13 автоматов соответствуют таблице ниже, 15–16 под HVAC, 5 мест в резерве."
+        checkEn: "Compare the actual can, branch labels and protective devices to the proposed directory before installation.",
+        checkEs: "Comparar el gabinete, etiquetas y protecciones reales con el directorio propuesto antes de instalar.",
+        checkRu: "Сверьте корпус, метки и аппараты защиты с предлагаемой схемой до монтажа."
       },
       {
         num: 3,
         pillEn: "3. Neutral & Landing",
         pillEs: "3. Neutro y Conexión",
         pillRu: "3. Ноль и сборка",
-        badgeEn: "Step 3 of 3 · Isolated Neutral, Grounds & Photo Check",
-        badgeEs: "Paso 3 de 3 · Neutro Aislado, Tierras y Foto",
-        badgeRu: "Шаг 3 из 3 · Изолированный ноль, земля и фото",
-        titleEn: "Keep Neutral Floating, Land Pigtails & Snap Open-Panel Photo",
-        titleEs: "Mantén Neutro Flotante, Conecta Colillas y Toma Foto Abierta",
-        titleRu: "Оставьте ноль изолированным, подключите выводы и снимите фото",
+        badgeEn: "Step 3 of 3 · Cable entry and terminal identification",
+        badgeEs: "Paso 3 de 3 · Entradas y bornes",
+        badgeRu: "Шаг 3 из 3 · Кабельные вводы и клеммы",
+        titleEn: "Identify cable entries, neutral paths and grounds",
+        titleEs: "Identificar entradas, neutros y tierras",
+        titleRu: "Обозначьте кабельные вводы, нейтрали и заземление",
         svgFn: buildStep3BusbarSvg,
         whereEn: "Work inside the de-energized Subpanel ONLY after the main feeder is landed and inspected.",
         whereEs: "Trabaja dentro del Subtablero sin energía SOLO después de conectar y aprobar el alimentador principal.",
@@ -431,23 +436,23 @@
           },
           {
             id: "p3c",
-            en: "Land each circuit's white wire on its AFCI breaker LOAD screw and land the white pigtail on the neutral bar.",
-            es: "Conectar el cable blanco en el panel al tornillo LOAD del breaker AFCI y su colilla a la barra de neutros.",
-            ru: "Подключите белый провод линии к клемме LOAD автомата AFCI, а его хвостовик — к шине нуля."
+            en: "Identify the actual breaker model for each circuit. Use its marked load-neutral terminal or neutral path as applicable; a plug-on-neutral breaker and a pigtail breaker have different connections.",
+            es: "Identificar el modelo de cada interruptor. Seguir la conexión de neutro indicada en su etiqueta; los modelos con neutro enchufable y los de chicote se conectan de manera distinta.",
+            ru: "Определите модель автомата. Используйте подключение нейтрали по его маркировке; схемы plug-on-neutral и с выводом различаются."
           },
           {
             id: "p3d",
-            en: "Confirm lug torque, place the 1–20 directory inside the door, and photograph the open panel before putting on the cover.",
-            es: "Verificar torque, colocar el directorio 1–20 en la puerta y fotografía el panel abierto antes de tapar.",
-            ru: "Протяните клеммы, наклейте таблицу 1–20 на дверцу и снимите открытый щит до крышки."
+            en: "Match the cable label to its circuit and destination. Record the actual KO, listed connector and terminal assignment in the directory. An open-panel photo is optional.",
+            es: "Vincular la etiqueta del cable con su circuito y destino. Anotar el orificio, conector listado y borne reales en el directorio. La foto del tablero abierto es opcional.",
+            ru: "Сопоставьте метку кабеля с цепью и потребителем. Занесите в перечень фактический ввод, подходящий кабельный зажим и клемму. Фото открытого щита по желанию."
           }
         ],
-        guardEn: "Never bond neutral to ground inside a subpanel — it puts current on metal pipes and trips AFCI/GFCI breakers immediately.",
-        guardEs: "Jamás unas neutro con tierra en un subtablero — electrifica tuberías y dispara de inmediato los breakers AFCI/GFCI.",
-        guardRu: "Не объединяйте ноль и землю в субщите — это вызывает мгновенное срабатывание автоматов AFCI/УЗО.",
-        checkEn: "Neutral bar isolated, hood breaker lock installed, directory attached, and open-panel photo saved.",
-        checkEs: "Barra de neutros aislada, seguro en campana puesto, directorio pegado y foto abierta guardada.",
-        checkRu: "Ноль изолирован, земля на корпусе, замок #8 стоит, опись наклеена, фото сохранено."
+        guardEn: "Keep the Subpanel neutral isolated and equipment grounds bonded to the enclosure. Terminal arrangement, ratings and torque come from the actual panel, bar and breaker labels.",
+        guardEs: "Aislar los neutros y unir la barra de tierra al gabinete. Identificar disposición, capacidad y par de apriete en las etiquetas reales del tablero, barra e interruptores.",
+        guardRu: "Нейтраль субщита изолирована, защитная шина соединена с корпусом. Расположение, допустимые жилы и момент затяжки сверяются с маркировкой фактического оборудования.",
+        checkEn: "Circuit directory, entry map, terminal ratings and side-entry clearance checked at the actual enclosure. A photo can document the check.",
+        checkEs: "Verificar directorio, entradas, bornes y espacio lateral en el gabinete real. Una foto puede documentar la revisión.",
+        checkRu: "Сверьте перечень цепей, вводы, клеммы и боковой зазор на самом щите. Можно приложить фото."
       }
     ];
   }
@@ -466,12 +471,12 @@
   function renderSlotInspector() {
     var sl = SLOTS[state.selSlot - 1] || SLOTS[0];
     var sv = state.lang === "es" ? sl.servesEs : (state.lang === "ru" ? sl.servesRu : sl.servesEn);
-    return '<details class="u4h-card" style="margin-top:12px;padding:10px 14px;">' +
+    return '<details id="u4-circuit-inspector" class="u4h-card"' + (state.inspectorOpen ? " open" : "") + ' style="margin-top:12px;padding:10px 14px;">' +
       '<summary style="cursor:pointer;font-weight:700;color:var(--accent);">📋 ' +
-        esc(t("Selected Space #" + sl.sp + " (" + sl.code + ") & Full 20-Space Breaker Table ▾", "Espacio #" + sl.sp + " (" + sl.code + ") y Tabla Completa de 20 Espacios ▾", "Выбранное место #" + sl.sp + " и полная таблица 20 мест ▾")) +
+        esc(t("Proposed space #" + sl.sp + " (" + sl.code + ") & Full 20-Space Breaker Table ▾", "Espacio propuesto #" + sl.sp + " (" + sl.code + ") y Tabla Completa de 20 Espacios ▾", "Предложенное место #" + sl.sp + " и полная таблица 20 мест ▾")) +
       '</summary>' +
       '<div class="u4h-info-box" style="margin:10px 0 12px;border-left:4px solid #0f766e;">' +
-        '<div class="u4h-info-title">Space #' + sl.sp + ' (' + esc(sl.code) + ') · ' + esc(sl.amps) + ' · ' + esc(sl.wire) + ' · ' + esc(sl.sku) + '</div>' +
+        '<div class="u4h-info-title">' + esc(t("Proposed space #", "Espacio propuesto #", "Предложенное место #")) + sl.sp + ' (' + esc(sl.code) + ') · ' + esc(sl.amps) + ' · ' + esc(sl.wire) + ' · ' + esc(sl.sku) + '</div>' +
         '<p style="margin:4px 0 0;">' + esc(sv) + '</p>' +
       '</div>' +
       '<div class="u4b-table-wrap"><table class="u4b-table"><thead><tr>' +
@@ -480,7 +485,7 @@
       SLOTS.map(function (s) {
         var desc = state.lang === "es" ? s.servesEs : (state.lang === "ru" ? s.servesRu : s.servesEn);
         return '<tr data-slot="' + s.sp + '" style="cursor:pointer;' + (s.sp === state.selSlot ? "background:rgba(15,118,110,0.09);" : "") + '">' +
-          '<td><strong>#' + s.sp + '</strong></td><td>' + esc(s.amps + " · " + s.wire) + '</td><td><code>' + esc(s.sku) + '</code></td><td>' + esc(desc) + '</td></tr>';
+          '<td><button type="button" data-slot="' + s.sp + '">#' + s.sp + '</button></td><td>' + esc(s.amps + " · " + s.wire) + '</td><td><code>' + esc(s.sku) + '</code></td><td>' + esc(desc) + '</td></tr>';
       }).join("") +
       '</tbody></table></div></details>';
   }
@@ -535,9 +540,9 @@
     var holdEl = document.getElementById("u4hHoldStrip");
     if (holdEl) {
       holdEl.innerHTML = '<strong>' + esc(t("Subpanel Holds:", "Pausas Subtablero:", "Паузы щита:")) + '</strong> ' +
-        esc(t("Hold side-entry notches & wall closure until feeder check · Keep #10 ENT empty · Keep neutral bar unbonded.",
-              "Pausa muescas laterales y cierre hasta revisar alimentador · Deja #10 ENT vacío · Neutro aislado sin tornillo verde.",
-              "Пауза боковых вводов до сверки фидера · Трубы #10 ENT пустые · Шина нуля изолирована."));
+        esc(t("Hold side-entry notches & wall closure until feeder check · Hold #10 wire pull; raceway material unresolved · Keep neutral bar unbonded.",
+              "Pausa muescas laterales y cierre hasta revisar alimentador · No jalar cable del #10; canalización por definir · Neutro aislado sin tornillo verde.",
+              "Пауза боковых вводов до сверки фидера · Протяжка №10 отложена; материал не выбран · Шина нуля изолирована."));
     }
 
     var host = document.getElementById("u4hBody");
@@ -549,7 +554,7 @@
       : "../../wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf";
 
     var top = '<div class="u4h-datum-strip">' +
-      '<span><strong>' + esc(t("Enclosure:", "Gabinete:", "Щит:")) + '</strong> ' + esc(t('Eaton BRP20L125G (20 Spaces: 15 Active + 5 Spares) · Top handle max 79" high', 'Eaton BRP20L125G (20 Espacios: 15 Activos + 5 Libres) · Manija superior máx. 79" alto', 'Eaton BRP20L125G (20 мест: 15 рабочих + 5 резерв) · Верхний рычаг макс. 79"')) + '</span>' +
+      '<span><strong>' + esc(t("Enclosure:", "Gabinete:", "Щит:")) + '</strong> ' + esc(t('Eaton BRP20L125G (20 Spaces: 17 proposed + 3 spares) · Top handle max 79" high', 'Eaton BRP20L125G (20 Espacios: 17 propuestos + 3 libres) · Manija superior máx. 79" alto', 'Eaton BRP20L125G (20 мест: 17 предлагаемых + 3 резервных) · Верхний рычаг макс. 79"')) + '</span>' +
       '<details class="u4h-quiet-opts">' +
         '<summary>' + esc(t("Options & Room Plans ▾", "Opciones y Cuartos ▾", "Опции и комнаты ▾")) + '</summary>' +
         '<div class="u4h-quiet-opts-body">' +
@@ -571,6 +576,8 @@
         }).join("") +
       '</div></div>';
 
+    var priorInspector = host.querySelector("#u4-circuit-inspector");
+    if (priorInspector) state.inspectorOpen = priorInspector.open;
     var body = "";
     if (state.showAll) {
       steps.forEach(function (s, i) { body += renderSingleStep(s, i, steps.length); });
@@ -580,7 +587,7 @@
       if (idx === 1) body += renderSlotInspector();
     }
 
-    host.innerHTML = top + headerCard + body;
+    host.innerHTML = top + headerCard + '<u4-master-details lang="' + esc(state.lang) + '"></u4-master-details>' + body;
 
     if (window.U4ZoomPan && typeof window.U4ZoomPan.attach === "function") {
       try { window.U4ZoomPan.attach(); } catch (_) {}
