@@ -10,8 +10,8 @@ Status: staged for the owner's review. Not published, not released for site work
 
 | Edition | Source of the print | PDF | Pages | sha256 (first 12) |
 |---|---|---|---|---|
-| Builder drawings, English | `builder-en.html` | `builder-en.pdf` | 26 | `22c529faa977` |
-| Builder drawings, Spanish | `builder-es.html` | `builder-es.pdf` | 26 | `a5cb7716c4cb` |
+| Builder drawings, English | `builder-en.html` | `builder-en.pdf` | 26 | `223f2e3c0d1e` |
+| Builder drawings, Spanish | `builder-es.html` | `builder-es.pdf` | 26 | `78c9fbf8170b` |
 | Illustrated guide, English | `diy-en.html` | `diy-en.pdf` | 20 | `c12fb6759c5a` |
 | Illustrated guide, Spanish | `diy-es.html` | `diy-es.pdf` | 20 | `e5595441c579` |
 

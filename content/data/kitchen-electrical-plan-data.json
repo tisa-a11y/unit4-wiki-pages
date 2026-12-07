@@ -1019,10 +1019,10 @@
       },
       "nm_b_14_3_cu": {
         "circuits": [
-          "0 ft needed inside Kitchen #9 (Lutron wireless sink remote eliminates 3-way 14/3); the 250-ft 14/3 roll on site is kept for Space #12 SMOKE-LT ceiling-dropped 120V interconnected Smoke/CO chain via JB-SMOKE-LT"
+          "0 ft needed inside Kitchen #9 (Lutron wireless sink remote eliminates 3-way 14/3); the 250-ft 14/3 roll on site is kept for Space #12 smoke/CO alarms ceiling-dropped 120V interconnected Smoke/CO chain via JB-SMOKE-LT"
         ],
         "net_ft_default_wireless": 0.0,
-        "on_site_note": "0 ft used in Kitchen #9; keep the 250 ft 14/3 roll on site for Space #12 SMOKE-LT interconnected 120V Smoke/CO drops (SFHC §911)"
+        "on_site_note": "0 ft used in Kitchen #9; keep the 250 ft 14/3 roll on site for Space #12 smoke/CO alarms interconnected 120V Smoke/CO drops (SFHC §911)"
       }
     },
     "kitchen_boxes_and_devices": {
@@ -2791,8 +2791,8 @@
       "est_cut_length_ft": 38,
       "mud_ring_or_box": "4-11/16 x 2-1/8 Metal JB-SMOKE-LT + Ceiling Round Boxes",
       "yoke_termination": "3x Wago 221-415 in JB-SMOKE-LT; Red 14/3 interconnect strictly between 120V Smoke/CO heads",
-      "sharpie_tag_en": "#12 SMOKE-LT 15A -> JB-SMOKE-LT",
-      "sharpie_tag_es": "#12 HUMO-LUZ 15A -> JB-SMOKE-LT"
+      "sharpie_tag_en": "#12 smoke/CO alarms 15A -> JB-SMOKE-LT",
+      "sharpie_tag_es": "#12 alarmas humo/CO 15A -> JB-SMOKE-LT"
     },
     {
       "sp": 13,
