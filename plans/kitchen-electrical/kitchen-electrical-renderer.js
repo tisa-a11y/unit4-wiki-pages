@@ -84,8 +84,8 @@
         severity: 'HIGH',
         title_en: 'East 13"–27-1/2" N: NO Screws & 1/16" Steel Riser Plates (53"–121-1/2" AFF)',
         title_es: 'Muro Este 13"–27-1/2" N: SIN Tornillos y Placas 1/16" en Subida (53"–121-1/2")',
-        en: 'Subpanel steel can sits 1/8"–5/8" behind East kitchen 1/2" drywall at 53"–77" above floor, and all 15 vertical home runs rise from 77" to 121-1/2" directly behind E-U2 80"–86" hanging rail. Armor 13"–27-1/2" N × 77"–121-1/2" with 1/16" steel plates, anchor E-U2 into flanking studs outside 13"–27-1/2" N, and keep East bores <= 48".',
-        es: 'El gabinete metálico del Subtablero queda detrás de tablaroca 1/2" (53"–77") y las 15 líneas suben de 77" a 121-1/2" detrás del riel de E-U2 (80"–86"). Proteger 13"–27-1/2" N × 77"–121-1/2" con placas de acero 1/16", fijar E-U2 fuera de 13"–27-1/2" N y mantener barrenos <= 48".'
+        en: 'Subpanel steel can sits 1/8"–5/8" behind East kitchen 1/2" drywall at 53"–77" above floor, and all vertical home runs rise from 77" to 121-1/2" directly behind E-U2 80"–86" hanging rail. Armor 13"–27-1/2" N × 77"–121-1/2" with 1/16" steel plates, anchor E-U2 into flanking studs outside 13"–27-1/2" N, and keep East bores <= 48".',
+        es: 'El gabinete metálico del Subtablero queda detrás de tablaroca 1/2" (53"–77") y las líneas suben de 77" a 121-1/2" detrás del riel de E-U2 (80"–86"). Proteger 13"–27-1/2" N × 77"–121-1/2" con placas de acero 1/16", fijar E-U2 fuera de 13"–27-1/2" N y mantener barrenos <= 48".'
       },
       {
         id: 'hold-subpanel-feeder',
@@ -121,7 +121,7 @@
     en: {
       doc_title: 'Kitchen Electrical & Subpanel Plan — Unit 4',
       hdr_title: 'Kitchen Electrical Walk-In Plan (Rev R9)',
-      hdr_sub: 'True 1:1 Unit 4 Geometry · 16 Subpanel circuits (#1–#10, #12–#17; #17 proposed) + 4 spares (#11, #18–#20)',
+      hdr_sub: 'True 1:1 Unit 4 Geometry · 16 Subpanel circuits (#1–#10, #12–#17) + 4 spares (#11, #18–#20)',
       back_room: '← Back to Kitchen Page',
       link_floor_plan: 'Kitchen Floor Plan →',
       link_west_hood: 'West Range & Hood Wall →',
@@ -278,7 +278,7 @@
     es: {
       doc_title: 'Plano Eléctrico de Cocina y Subtablero — Unidad 4',
       hdr_title: 'Plan Eléctrico Paso a Paso de Cocina (Rev R9)',
-      hdr_sub: 'Escala Real 1:1 · 16 circuitos en el Subtablero (#1–#10, #12–#17; #17 propuesto) + 4 reservas (#11, #18–#20)',
+      hdr_sub: 'Escala Real 1:1 · 16 circuitos en el Subtablero (#1–#10, #12–#17) + 4 reservas (#11, #18–#20)',
       back_room: '← Volver a Página Cocina',
       link_floor_plan: 'Planta de Cocina →',
       link_west_hood: 'Muro Oeste Estufa y Campana →',

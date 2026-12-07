@@ -29,7 +29,7 @@
     {"sp": 14, "code": "Laundry", "codeEs": "Lavandería", "codeRu": "Прачечная", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120A1CS", "servesEn": "Laundry closet receptacle, on its own circuit", "servesEs": "Contacto del clóset de lavandería, en circuito propio", "servesRu": "Розетка кладовой прачечной, отдельная линия", "spare": false, "df": true},
     {"sp": 15, "code": "Furnace", "codeEs": "Calefactor", "codeRu": "Печь", "status": "BY OTHERS (NEXT)", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "NEXT_HVAC_SUPPLIED", "servesEn": "Attic furnace", "servesEs": "Calefactor del ático", "servesRu": "Печь на чердаке", "spare": false, "df": false},
     {"sp": 16, "code": "Attic outlet", "codeEs": "Contacto ático", "codeRu": "Розетка чердака", "status": "BY OTHERS (NEXT)", "amps": "15A", "wire": "14/2 NM-B (white)", "wshort": "14/2", "sku": "NEXT_HVAC_SUPPLIED", "servesEn": "Attic service receptacle only", "servesEs": "Solo el contacto de servicio del ático", "servesRu": "Только сервисная розетка чердака", "spare": false, "df": false},
-    {"sp": 17, "code": "Dining outlets", "codeEs": "Contactos comedor", "codeRu": "Розетки столовой", "status": "PROPOSED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "", "servesEn": "Dining room receptacles", "servesEs": "Contactos del comedor", "servesRu": "Розетки столовой", "spare": false, "df": false},
+    {"sp": 17, "code": "Dining outlets", "codeEs": "Contactos comedor", "codeRu": "Розетки столовой", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "", "servesEn": "Dining room receptacles", "servesEs": "Contactos del comedor", "servesRu": "Розетки столовой", "spare": false, "df": false},
     {"sp": 18, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Spare", "servesEs": "Reserva", "servesRu": "Резерв", "spare": true, "df": false},
     {"sp": 19, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Spare", "servesEs": "Reserva", "servesRu": "Резерв", "spare": true, "df": false},
     {"sp": 20, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Spare", "servesEs": "Reserva", "servesRu": "Резерв", "spare": true, "df": false}
@@ -403,9 +403,9 @@
           },
           {
             id: "p2d",
-            en: "Compare the room receptacle circuits (10 and proposed 17) to E-06A. Keep the spare spaces empty. The laundry closet light stays on its own existing circuit; trace its breaker.",
-            es: "Comparar los circuitos de contactos (10 y 17 propuesto) con E-06A. Dejar vacíos los espacios de reserva. La luz del clóset de lavandería se queda en su propio circuito existente; rastrear su interruptor.",
-            ru: "Сверьте розеточные линии (10 и предлагаемую 17) с E-06A. Резервные места оставьте пустыми. Свет кладовой прачечной остаётся на своей существующей линии; найдите её автомат."
+            en: "Compare the room receptacle circuits (10 and 17) to E-06A. Keep the spare spaces empty. The laundry closet light stays on its own existing circuit; trace its breaker.",
+            es: "Comparar los circuitos de contactos (10 y 17) con E-06A. Dejar vacíos los espacios de reserva. La luz del clóset de lavandería se queda en su propio circuito existente; rastrear su interruptor.",
+            ru: "Сверьте розеточные линии (10 и 17) с E-06A. Резервные места оставьте пустыми. Свет кладовой прачечной остаётся на своей существующей линии; найдите её автомат."
           }
         ],
         guardEn: "Never put a Dual-Function breaker on a circuit that already has a wall GFCI — stacked GFCIs cause nuisance trips.",
@@ -561,9 +561,9 @@
     var holdEl = document.getElementById("u4hHoldStrip");
     if (holdEl) {
       holdEl.innerHTML = '<strong>' + esc(t("Subpanel Holds:", "Pausas Subtablero:", "Паузы щита:")) + '</strong> ' +
-        esc(t("Hold side-entry notches & wall closure until feeder check · Hold wire pull for #10 and proposed #17 · New room outlets: Romex fished into old-work boxes, no empty tube (recommended, not yet accepted) · Spare raceway: one 1-1/2 in. EMT, empty, recommended, not yet accepted · Keep neutral bar unbonded.",
-              "Pausa muescas laterales y cierre hasta revisar alimentador · No jalar cable del #10 ni del #17 propuesto · Contactos nuevos: Romex guiado a cajas de remodelación, sin tubo vacío (recomendado, aún no aceptado) · Tubo de reserva: un EMT de 1-1/2 pulg., vacío, recomendado, aún no aceptado · Neutro aislado sin tornillo verde.",
-              "Пауза боковых вводов до сверки фидера · Протяжка №10 и предлагаемой №17 отложена · Новые розетки: Romex в ремонтные коробки, без пустой трубы (рекомендовано, ещё не принято) · Резервная труба: одна труба EMT 1-1/2 дюйма, пустая, рекомендовано, ещё не принято · Шина нуля изолирована."));
+        esc(t("Hold side-entry notches & wall closure until feeder check · Hold wire pull for #10 and #17 · Owner, 2026-12-06 16:30 PT: Romex to the ten new room outlets pulled to the junction box now, not connected · New room outlets: Romex fished into old-work boxes, no empty tube · Spare conduits: more than one (owner); OPEN: recommended two 1-1/4 in. EMT; not yet accepted · Keep neutral bar unbonded.",
+              "Pausa muescas laterales y cierre hasta revisar alimentador · No jalar cable del #10 ni del #17 · Dueña, 2026-12-06 16:30 PT: el Romex de los diez contactos nuevos se tiende a la caja de conexiones ya, sin conectar · Contactos nuevos: Romex guiado a cajas de remodelación, sin tubo vacío · Tubos de reserva: más de uno (dueña); ABIERTO: se recomiendan dos EMT de 1-1/4 pulg.; aún no aceptado · Neutro aislado sin tornillo verde.",
+              "Пауза боковых вводов до сверки фидера · Протяжка №10 и №17 отложена · Владелица, 2026-12-06 16:30 PT: Romex к десяти новым розеткам протянуть до коробки сейчас, не подключать · Новые розетки: Romex в ремонтные коробки, без пустой трубы · Резервные трубы: больше одной (владелица); ОТКРЫТО: рекомендуются две трубы EMT 1-1/4 дюйма; ещё не принято · Шина нуля изолирована."));
     }
 
     var host = document.getElementById("u4hBody");

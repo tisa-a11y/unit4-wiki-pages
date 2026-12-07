@@ -2806,8 +2806,8 @@
         "ru": "Корпус щита столовой Eaton BRP20L125G (20 мест) на объекте; стены кухни открыты до стоек при черновом поле; старый свет и розетки остаются на существующем щите."
       },
       "mission": {
-        "en": "Rough in the Dining Subpanel circuits in the one panel schedule (whole-unit electrical sheet E-02A): spaces 1 to 10 and 12 to 14 by the crew, 15 and 16 by NEXT, and proposed space 17. Spare spaces stay empty. Zero double-GFCI conflicts.",
-        "es": "Instalar en obra negra los circuitos del Subtablero del Comedor según la única tabla del tablero (hoja E-02A del plano eléctrico): espacios 1 a 10 y 12 a 14 por la cuadrilla, 15 y 16 por NEXT, y el espacio 17 propuesto. Los espacios de reserva quedan vacíos. Cero doble GFCI.",
+        "en": "Rough in the Dining Subpanel circuits in the one panel schedule (whole-unit electrical sheet E-02A): spaces 1 to 10 and 12 to 14 by the crew, 15 and 16 by NEXT, and space 17. Spare spaces stay empty. Zero double-GFCI conflicts.",
+        "es": "Instalar en obra negra los circuitos del Subtablero del Comedor según la única tabla del tablero (hoja E-02A del plano eléctrico): espacios 1 a 10 y 12 a 14 por la cuadrilla, 15 y 16 por NEXT, y el espacio 17. Los espacios de reserva quedan vacíos. Cero doble GFCI.",
         "ru": "Черновой монтаж линий щитка столовой по единой таблице щитка (лист E-02A): места 1–10 и 12–14 — бригада, 15 и 16 — NEXT, место 17 — предложение. Резервные места остаются пустыми."
       },
       "hard_stops": {
