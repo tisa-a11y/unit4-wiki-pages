@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Paquete E-3 · Vista general de la unidad · Instalación eléctrica de toda la unidad</title>
+<style>
+@page { size: letter landscape; margin: 0.20in 0.24in; }
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; background: #ffffff; color: #15181a;
+  font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 8pt; line-height: 1.26;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet {
+  width: 10.50in; height: 8.08in; padding: 0.03in;
+  display: flex; flex-direction: column; justify-content: space-between;
+  page-break-after: always; overflow: hidden; position: relative;
+}
+.sheet:last-child { page-break-after: auto; }
+.hdr {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #f3f5f4; border: 1.2px solid #c5ccd0; border-radius: 5px;
+  padding: 4px 10px; margin-bottom: 4px;
+}
+.hdr-left .kicker {
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 6.8pt; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; color: #1b5670;
+}
+.hdr-left h1 { margin: 1px 0 0 0; font-size: 10.9pt; line-height: 1.12; color: #111416; }
+.hdr-right {
+  text-align: right; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 7.1pt; color: #363d42;
+}
+.sheet-badge {
+  display: inline-block; background: #1b5670; color: #ffffff;
+  font-weight: 700; font-size: 8.8pt; padding: 1.5px 8px; border-radius: 4px; margin-bottom: 2px;
+}
+.hold-bar {
+  background: #fcf7eb; border: 1px solid #d9b86c; border-left: 4px solid #9a5b06;
+  border-radius: 4px; padding: 3.5px 8px; font-size: 7.3pt; margin-bottom: 4px;
+}
+.danger-bar {
+  background: #fef2f2; border: 1px solid #f3b8be; border-left: 4px solid #b42318;
+  border-radius: 4px; padding: 3.5px 8px; font-size: 7.3pt; margin-bottom: 4px;
+}
+.ok-bar {
+  background: #eaf4ee; border: 1px solid #b5d6c3; border-left: 4px solid #2b673c;
+  border-radius: 4px; padding: 3.5px 8px; font-size: 7.3pt; margin-bottom: 4px;
+}
+.grid-2 { display: grid; grid-template-columns: 1.36fr 1fr; gap: 7px; flex: 1; min-height: 0; }
+.grid-4-kit { display: grid; grid-template-columns: 1.02fr 1.08fr 0.78fr 1.26fr; gap: 5px; flex: 1; min-height: 0; }
+.card {
+  border: 1px solid #c9d0d3; border-radius: 5px; background: #fafbfa;
+  padding: 4px 6px; display: flex; flex-direction: column; min-height: 0;
+}
+.card h2 {
+  margin: 0 0 3px 0; font-size: 8.4pt; color: #1b5670;
+  border-bottom: 1px solid #d7dde0; padding-bottom: 2px;
+}
+.svg-box {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  background: #ffffff; border: 1px solid #dce1e3; border-radius: 4px;
+  padding: 2px; min-height: 0;
+}
+.svg-box svg { width: 100%; height: 100%; display: block; }
+table { width: 100%; border-collapse: collapse; font-size: 6.85pt; }
+th, td { border: 1px solid #cbd2d5; padding: 2.1px 4px; text-align: left; vertical-align: top; }
+th { background: #ebf0f2; font-weight: 700; color: #15181a; }
+.mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 6.6pt; }
+.pill {
+  display: inline-block; padding: 0.5px 3.5px; border-radius: 3px;
+  font-weight: 700; font-size: 6.3pt; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+.p-own { background: #e1edf2; color: #1b5670; }
+.p-next { background: #f3e8ff; color: #6b21a8; }
+.p-sp { background: #edf0f1; color: #525d63; }
+.p-df { background: #fde8e8; color: #9b1c1c; }
+.p-wall { background: #e3f1e7; color: #2b673c; }
+.steps { margin: 2px 0 0 14px; padding: 0; font-size: 7.15pt; }
+.steps li { margin-bottom: 1.8px; }
+.ftr {
+  display: flex; justify-content: space-between; white-space: nowrap;
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 6.25pt; color: #525d63; border-top: 1px solid #d7dde0;
+  padding-top: 2.5px; margin-top: 3px;
+}
+
+.field-detail{justify-content:flex-start;gap:.09in;padding:.14in .19in;border-top:5px solid #365953;color:#17352e}
+.field-detail header{border-bottom:1px solid #768782;padding-bottom:.08in}
+.field-detail h1{font-size:19pt;line-height:1.12;margin:3pt 0;color:#193c33}
+.field-detail small,.field-detail footer{font-family:ui-monospace,Menlo,monospace;font-size:7.7pt}
+.field-detail h2{font-size:11pt;line-height:1.2;margin:0 0 3pt}
+.field-detail p{font-size:9pt;line-height:1.3;margin:0}
+.field-detail td,.field-detail th{font-size:8.2pt;line-height:1.12;padding:2.2pt 4pt}
+.field-detail table{width:100%;border-collapse:collapse}
+.field-detail svg{max-width:100%;width:100%;display:block;flex:none}
+.detail-columns{display:grid;grid-template-columns:1fr 1fr;gap:.2in}
+.detail-locator{display:grid;grid-template-columns:1fr 1fr;gap:.2in;align-items:center}
+.detail-locator h2:not(:first-child),.detail-locator div>div+div{margin-top:.1in}
+.field-detail footer{margin-top:auto;border-top:1px solid #adb9b5;padding-top:3pt}
+.field-detail .refs{font-size:8pt}
+#E-02A{gap:.055in}
+#E-02A>svg{height:.92in}
+#E-04A>svg{height:1.13in}
+#E-04A{gap:.034in}
+#E-04A td,#E-04A th{padding:.7pt 4pt}
+#E-02A td,#E-02A th{padding:1.5pt 4pt}
+
+.panel-map-sheet .panel-knockouts{display:grid;grid-template-columns:40% 1fr;align-items:center;background:#f5f7f3;border-bottom:1px solid #92a398;padding:0 .09in;gap:.10in}
+.panel-map-sheet .panel-knockouts svg{max-height:.82in}
+.panel-map-sheet .panel-banks{display:grid;grid-template-columns:1fr 1fr;gap:0;width:100%}
+.panel-map-sheet .panel-bank{height:auto;width:100%;display:block}
+.panel-map-sheet .panel-map-notes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.15in;border-top:1px solid #74887c;padding-top:.08in}
+.panel-map-sheet .panel-map-notes h2{font-size:10pt}
+.panel-map-sheet .panel-map-notes p{font-size:8.5pt}
+#E-02A-directory{gap:.08in}
+
+@media screen and (max-width:650px){
+  .panel-map-sheet{width:100%;height:auto;min-height:0;padding:.8rem;box-sizing:border-box}
+  .panel-map-sheet .panel-knockouts,.panel-map-sheet .panel-banks,.panel-map-sheet .panel-map-notes{grid-template-columns:1fr}
+  .panel-map-sheet .panel-banks{gap:1rem}
+}
+.future-entry{display:inline-block;border:1px dashed #59776b;padding:1px 4px;margin:2px 0;font-weight:650}
+.room-light-key{border-top:1px solid #71857a;padding-top:3pt}.room-light-pairs{display:grid;grid-template-columns:repeat(3,1fr);margin:2pt 0 3pt;gap:.1in;font-size:8.6pt}.room-light-pairs div{border-left:2px solid #726042;padding-left:5px}
+
+.branch-overview .detail-locator{grid-template-columns:1.25fr 1fr;align-items:start}
+.branch-overview .detail-locator svg{height:auto;max-height:3.02in}
+.branch-overview .light-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:.12in}
+.branch-overview .light-flow>div{border-top:3px solid #385d4c;padding:5px 4px}
+.branch-overview .light-flow b,.branch-overview .light-flow span{display:block}
+.branch-overview .light-flow b{font-size:11pt}.branch-overview .light-flow span{font-size:9.4pt}
+.branch-overview .map-notes p{margin-bottom:5pt}
+.branch-overview .feed-origin,.branch-traces .feed-origin{background:#e8f0ea;color:#203c31;padding:5pt 7pt;font-weight:650}
+.branch-traces .route-list{display:grid;gap:.055in}
+.branch-traces .route{display:grid;grid-template-columns:1.1fr 1fr 2.6fr;border-bottom:1px solid #bdc9c0;align-items:stretch}
+.branch-traces .route>div{padding:3pt 7pt 3pt 0;position:relative}
+.branch-traces .route .via,.branch-traces .route .ends{border-left:2px solid #597260;padding-left:12pt}
+.branch-traces .route .via:before,.branch-traces .route .ends:before{content:'›';position:absolute;left:2pt;top:3pt;font-weight:bold}
+.branch-traces .route b,.branch-traces .route small,.branch-traces .route span{display:block}
+.branch-traces .route b{font-size:10pt}.branch-traces .route small{font:7.6pt Arial,sans-serif;margin-top:2pt}
+.branch-traces .route span{font-size:8.4pt;line-height:1.16;margin:1pt 0}
+.branch-traces .route.conditional{border-left:3px dashed #817355;padding-left:4pt}
+.branch-layout .route-planes{display:grid;grid-template-columns:1fr 1fr;gap:.18in}.branch-layout .route-planes>div{border-top:2px solid #597260;padding-top:5px}.branch-layout .run-legend p{padding:2px 0}.branch-layout .route-planes svg{margin:.08in 0} #E-02A-directory{gap:.045in}#E-02A-directory td,#E-02A-directory th{padding:1.5pt 3pt}
+
+.lighting-tree{display:grid;grid-template-columns:1.08fr 4.6fr;align-items:center;gap:0;margin:2pt 0}
+.lighting-tree .tree-source{border:1.3pt solid #365746;padding:5pt;background:#eff4ef;font-size:9pt;text-align:center}
+.lighting-tree .tree-source span,.lighting-tree .tree-loads b{display:block}
+.lighting-tree .tree-legs{padding:0;margin:0;list-style:none}
+.lighting-tree .tree-legs li{display:grid;grid-template-columns:.82fr 1.4fr 2.3fr;position:relative;padding:2pt 0 2pt 15pt;align-items:center;font-size:8.5pt;line-height:1.12;border-left:1.5pt solid #506957}
+.lighting-tree .tree-legs li:before{position:absolute;left:0;top:50%;width:11pt;border-top:1.2pt solid #506957;content:''}
+.lighting-tree .tree-legs li:nth-child(even){background:#eff2ed}
+.lighting-tree .tree-loads{padding-left:4pt}.lighting-tree .tree-loads:before{content:'→ ';font-weight:700}
+.branch-overview .transition{border-left:2px dashed #877553;padding:2pt 6pt}
+.kitchen-route-atlas .kitchen-planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.15in}
+.kitchen-route-atlas .kitchen-planes article{border-top:2px solid #496457;padding-top:5pt}
+.kitchen-route-atlas .kitchen-planes h2{font-size:11pt}.kitchen-route-atlas .kitchen-planes svg{height:2.30in;width:100%}
+.kitchen-route-atlas .kitchen-planes p{margin:4pt 0;font-size:8.9pt}
+.kitchen-route-atlas .coverage-lines{display:grid;grid-template-columns:1fr 1fr;gap:.1in}
+.kitchen-route-atlas .coverage-lines div{border-left:2px solid #728977;padding-left:5pt}
+/* PANEL-VIEW:BEGIN css */
+.pv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.12in;align-items:start}
+.pv-grid svg{width:100%;height:auto;display:block}
+.pv-legend{display:flex;flex-wrap:wrap;gap:2pt 12pt;font-size:8.2pt;line-height:1.2;align-items:center;border-top:1px solid #92a398;padding-top:3pt}
+.pv-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8pt;line-height:1.1}
+.pv-sheet .pv-table th,.pv-sheet .pv-table td,.pv-table th,.pv-table td{border:1px solid #9fb0a8;padding:.5pt 3.5pt;text-align:left;vertical-align:top;font-size:8pt;line-height:1.1}
+.pv-table th{background:#e7eeea;font-size:8pt}
+.pv-table td.pv-n{font-weight:700;font-size:10pt;text-align:center}
+.pv-table tr.pv-spare td{color:#48524e}
+.pv-table .pv-sku{font-size:8pt;color:#3b4541;white-space:nowrap}
+.pv-table td:nth-child(6){white-space:nowrap}
+.pv-table th:nth-child(1){width:4.3%}.pv-table th:nth-child(2){width:17%}.pv-table th:nth-child(3){width:5.2%}.pv-table th:nth-child(4){width:16.2%}
+.pv-table th:nth-child(5){width:7%}.pv-table th:nth-child(6){width:10.2%}.pv-table th:nth-child(7){width:8.2%}
+.pv-count{font-size:9pt;line-height:1.25;margin:0}
+.pv-swipe{display:none}
+.pv-body{display:flex;flex-direction:column;gap:4pt;flex:1;min-height:0}
+.pv-count .pv-row{font-size:8pt;color:#3b4541}
+.pv-notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.2in;align-items:start}
+.pv-notes h2{font-size:10.5pt;line-height:1.2;margin:0 0 2pt;color:#193c33}
+.pv-notes div>h2:not(:first-child){margin-top:6pt}
+.pv-notes p,.pv-notes li{font-size:9pt;line-height:1.24;margin:0 0 2pt}
+.pv-notes ul,.pv-notes ol{margin:0 0 2pt;padding-left:14pt}
+.pv-notes .pv-row{font-size:8pt;color:#3b4541;overflow-wrap:anywhere}
+.pv-notes .pv-rec{border:1.4px dashed #6b4e00;padding:2pt 4pt;margin:3pt 0}
+.pv-notes ul.pv-open li{font-size:8.5pt;line-height:1.18;margin:0 0 1.5pt}
+.pv-steps{columns:2;column-gap:.22in;margin:3pt 0;padding-left:15pt}
+.pv-steps li{font-size:9pt;line-height:1.24;margin:0 0 4pt;break-inside:avoid}
+.pv-race{font-size:9pt;line-height:1.25;border:1.4px dashed #6b4e00;padding:3pt 5pt;margin:2pt 0 4pt}
+.pv-race .pv-row{font-size:8pt;color:#3b4541;overflow-wrap:anywhere}
+.pv-blank{display:block;height:10pt;border-bottom:1px solid #59635f;margin:0 0 3pt}
+.pv-sheet-h1{font-size:15pt!important;line-height:1.12!important;margin:2pt 0!important}
+.pv-sheet>header small,.pv-sheet>footer,.pv-sheet .kicker,.pv-sheet .hdr-right,.pv-sheet .ftr span{font-size:8pt!important;line-height:1.15!important}
+.pv-sheet .qr-cap{font-size:8pt!important;line-height:1!important;letter-spacing:0!important;white-space:nowrap}
+@media screen and (max-width:650px){
+  .pv-sheet{width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;padding:.7rem!important;box-sizing:border-box}
+  .pv-grid,.pv-notes{grid-template-columns:minmax(0,1fr)}
+  .pv-grid{gap:1rem}
+  .pv-cell{overflow-x:auto}
+  .pv-swipe{display:block;font-size:12px;margin:0 0 4px}
+  .pv-grid svg{min-width:540px}
+  .pv-steps{columns:1}
+  .pv-table-wrap{overflow-x:auto}
+  .pv-table{min-width:700px}
+  .pv-legend,.pv-notes p,.pv-notes li,.pv-steps li,.pv-count,.pv-race,.pv-table th,.pv-table td{font-size:12px}
+}
+/* PANEL-VIEW:END css */
+
+/* 8 pt minimum on the E-04A and E-06A sheets (save point 2026-12-06). Printed size = font-size x drawing scale. */
+.field-detail small,.field-detail footer,.field-detail .route small,.branch-traces small{font-size:8pt!important}
+#E-06A svg text[font-size="9"],#E-06A svg text[font-size="10"]{font-size:11.5px}
+#E-06A-routes svg text[font-size="11"]{font-size:11.9px}
+#E-06A-kitchen svg text[font-size="6.2"]{font-size:6.5px}
+</style>
+<style id="pk-style">
+.pk-nav{max-width:950px;margin:0 auto;padding:12px 24px;display:flex;gap:16px;flex-wrap:wrap;font:15px/1.4 system-ui,sans-serif}
+.pk-nav a{color:#0e6159}
+.pk-cover{max-width:950px;margin:0 auto 22px;background:#fffefa;border-top:3px solid #116e66;padding:30px 36px;font:16px/1.42 system-ui,sans-serif;color:#172d2c;box-sizing:border-box}
+.pk-cover .pk-kicker,.pk-cover .pk-foot{display:flex;justify-content:space-between;gap:20px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#465c5a;font-weight:650}
+.pk-cover h1{font-family:Georgia,serif;font-weight:500;font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:12px 0 8px;color:#172d2c}
+.pk-cover h2{font-size:17px;margin:16px 0 6px;color:#172d2c}
+.pk-cover p{margin:6px 0}
+.pk-cover .pk-lead{font-size:18px}
+.pk-cover ol,.pk-cover ul{margin:4px 0;padding-left:1.4em}
+.pk-cover li{margin:3px 0}
+.pk-cover .pk-id{color:#465c5a;font-size:.85em}
+.pk-cover .pk-item{list-style:none;margin:6px 0 6px -1.4em;padding:6px 10px;border-left:4px solid #8a6a1f;background:#fbf6e6}
+.pk-cover .pk-item.pk-locked{border-color:#116e66;background:#eef4ee}
+.pk-cover .pk-foot{border-top:1px solid #b6c9c5;margin-top:18px;padding-top:9px;font-size:10px}
+.pk-cover table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+.pk-cover th,.pk-cover td{text-align:left;padding:6px 5px;vertical-align:top;border-bottom:1px solid #b6c9c5}
+.pk-cover thead{background:#e9efea}
+@media print{
+  .pk-nav{display:none!important}
+  .pk-cover{max-width:none;margin:0;padding:6px 0 0;box-shadow:none;break-after:page;page-break-after:always;font-size:10pt;line-height:1.3}
+  .pk-cover h1{font-size:22pt;margin:8px 0 6px}
+  .pk-cover h2{font-size:12pt;margin:9px 0 3px}
+  .pk-cover .pk-lead{font-size:11pt}
+  .pk-cover li{margin:2px 0}
+  .pk-cover .pk-item{margin:3px 0 3px -1.4em;padding:3px 8px}
+  .pk-cover .pk-foot{margin-top:10px;padding-top:6px;font-size:8pt}
+  .pk-cover table{font-size:9.5pt}
+  .pk-cover *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head>
+<body>
+
+<!-- ==================== SHEET E-01 ==================== -->
+<nav class="pk-nav" aria-label="paquetes"><a href="index-es.html">Índice</a> · <a href="e-2-es.html">Anterior: E-2</a> · <a href="e-4-es.html">Siguiente: E-4</a> · <a href="e-3-es.pdf">PDF</a> · <a href="e-3-en.html">English</a></nav><div class="pk-cover" data-packet-cover="E-3"><div class="pk-kicker"><span>1231 11th Avenue · Unidad 4</span><span>Instalación eléctrica de toda la unidad · Hojas maestras eléctricas</span></div><h1>Paquete E-3 · Vista general de la unidad</h1><p class="pk-lead"><strong>Para:</strong> Primera lectura: distribución, tabla corta y diagrama unifilar, distribución del ático.</p><h2>Hojas de este paquete</h2><ol><li>E-01 — Distribución eléctrica de la unidad y clave de circuitos <span class="pk-id">· E-01</span></li><li>E-02 — Directorio de 20 Espacios (Subtablero Comedor Eaton BRP20L125G), Unifilar y BOM <span class="pk-id">· E-02</span></li><li>E-06 — Distribución modelada del ático · servicio, cajas y humo/CO <span class="pk-id">· E-06</span></li></ol><h2>Fijado en estas hojas</h2><p>Ninguno se imprime en estas hojas.</p><h2>Abierto en estas hojas</h2><ul><li class="pk-item">ABIERTO: se recomienda realimentar los existentes L1, L3, L4 en el #10 y D1, D4 en el #17; aún no aceptado</li><li class="pk-item">ABIERTO: se recomienda falla de arco (AFCI) para el 17; aún no aceptado</li><li class="pk-item">ABIERTO: se recomienda para el #17 el mismo tipo de falla de arco que el #10; aún no aceptado</li><li class="pk-item">ABIERTO: se recomiendan hasta tres cajas más en el ático (alumbrado, comedor y sala, E-06A); aún no aceptado</li></ul><p>Todos los puntos abiertos y las decisiones fijadas, completos: paquete E-2, hojas “DS-03 · Subtablero del Comedor: decisiones de la dueña y pausas” y “DS-04 · Subtablero del Comedor: puntos abiertos, diez contactos nuevos y tubos de reserva”.</p><h2>Siguiente</h2><p>Abre después: paquete E-4 · Contactos y luces de los cuartos.</p><div class="pk-foot"><span>Portada del paquete · no es una hoja de dibujo</span><span>E-3</span></div></div><section class="sheet">
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="kicker">1231 11TH AVENUE · UNIDAD 4 · PLANOS ELÉCTRICOS / COORDINACIÓN EN OBRA</div>
+      <h1>E-01 — Distribución eléctrica de la unidad y clave de circuitos</h1>
+    </div>
+    <div class="hdr-right">
+      <div class="sheet-badge">E-01</div>
+      <div>Distribución modelada · ver E-02A / E-04A / E-06A</div>
+    </div>
+  </div>
+  <div class="hold-bar">El encargado de obra prevé tendidos independientes fuera de cocina sobre el muro pasillo/comedor. Los símbolos discontinuos de equipos anteriores indican realimentación pendiente. Conservar solo la luz anterior del clóset de lavandería; faltan interruptor y recorrido. El #14 alimenta la WashTower. Ver ramales en E-06A. <b>ABIERTO: se recomienda realimentar los existentes L1, L3, L4 en el #10 y D1, D4 en el #17; aún no aceptado.</b> El #10 está programado solo para los ocho contactos nuevos.</div>
+  <div class="svg-box">
+    <svg viewBox="0 0 780 426" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="hatchRed" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#b42318" stroke-width="1.5"/>
+        </pattern>
+        <marker id="arrBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b5670"/>
+        </marker>
+        <marker id="arrPurp" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b21a8"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="780" height="426" fill="#ffffff"/>
+      <polygon points="68.7,146.8 195.7,146.8 195.7,285.4 34.0,285.4 34.0,219.4 68.7,219.4" fill="#f5fafc" stroke="#15181a" stroke-width="2.1"/><polygon points="113.2,69.8 195.7,69.8 195.7,146.8 113.2,146.8" fill="#f3f4f3" stroke="#646e73" stroke-width="1.4" stroke-dasharray="4,2"/><polygon points="261.7,28.0 341.0,28.0 341.0,124.8 261.7,124.8" fill="#eef7f1" stroke="#15181a" stroke-width="2.1"/><polygon points="341.0,33.9 380.9,33.9 380.9,124.8 341.0,124.8" fill="#eef2fa" stroke="#15181a" stroke-width="2.1"/><polygon points="380.9,28.0 515.3,28.0 555.4,65.4 555.4,133.6 515.3,177.6 421.2,177.6 421.2,124.8 380.9,124.8" fill="#fdfdfb" stroke="#15181a" stroke-width="2.1"/><polygon points="195.7,91.8 261.7,91.8 261.7,124.8 421.6,124.8 421.6,184.2 195.7,184.2" fill="#f8f9f8" stroke="#15181a" stroke-width="1.9"/><polygon points="195.7,184.2 357.1,184.2 357.1,355.5 195.7,355.5" fill="#fdfdfb" stroke="#15181a" stroke-width="2.1"/><polygon points="357.1,184.2 554.7,184.2 592.8,223.8 592.8,311.8 554.7,355.5 357.1,355.5" fill="#fdfdfb" stroke="#15181a" stroke-width="2.1"/><polygon points="380.9,28.0 405.8,28.0 405.8,118.5 380.9,118.5" fill="#fcf7eb" fill-opacity="0.65" stroke="#9a5b06" stroke-width="1.1" stroke-dasharray="3,2"/><rect x="34.0" y="146.8" width="34.7" height="72.6" fill="#eef1f2" stroke="#8a9499" stroke-width="1" stroke-dasharray="3,2"/>
+      <rect x="189.1" y="255.2" width="6.6" height="16.0" fill="url(#hatchRed)" stroke="#b42318" stroke-width="1.1"/><rect x="353.0" y="287.6" width="8.2" height="39.6" fill="url(#hatchRed)" stroke="#b42318" stroke-width="1.2"/><rect x="144.0" y="89.6" width="26.4" height="39.6" fill="#fcf7eb" stroke="#9a5b06" stroke-width="1.5"/><text x="157.2" y="106.1" text-anchor="middle" font-size="6.3" font-weight="700" fill="#9a5b06">HATCH</text><text x="157.2" y="114.9" text-anchor="middle" font-size="5.6" fill="#9a5b06">24×36"</text><rect x="195.7" y="246.6" width="39.6" height="33.0" fill="#e1edf2" fill-opacity="0.55" stroke="#1b5670" stroke-width="1" stroke-dasharray="3,2"/><rect x="195.7" y="255.2" width="5.5" height="16.0" fill="#1b5670" stroke="#111416" stroke-width="1.2"/><polyline points="157.2,109.4 225.4,109.4 225.4,279.4" fill="none" stroke="#d9b86c" stroke-width="4.5" stroke-opacity="0.45"/><rect x="208.9" y="295.9" width="33.0" height="31.9" rx="2" fill="#f3e8ff" fill-opacity="0.7" stroke="#6b21a8" stroke-width="1.2" stroke-dasharray="3,2"/><line x1="353.0" y1="307.4" x2="328.8" y2="307.4" stroke="#b42318" stroke-width="0.9"/><g><rect x="259.1" y="302.9" width="86.5" height="9.2" rx="2.5" fill="#fef2f2" fill-opacity="0.97" stroke="#b42318" stroke-width="0.75"/><text x="302.4" y="309.6" text-anchor="middle" font-size="5.7" font-weight="700" fill="#b42318">BOLSA L6/D6 (SIN CAJA)</text></g><g><rect x="173.0" y="281.3" width="85.0" height="8.8" rx="2.5" fill="#e1edf2" fill-opacity="0.97" stroke="#1b5670" stroke-width="0.75"/><text x="215.5" y="287.6" text-anchor="middle" font-size="5.4" font-weight="700" fill="#1b5670">SUBTABLERO DEL COMEDOR</text></g>
+      <text x="135.2" y="234.8" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b5670">COCINA</text><text x="135.2" y="244.0" text-anchor="middle" font-size="6.0" fill="#525d63">147"×126-1/4" (#1–#9)</text><text x="155.0" y="80.8" text-anchor="middle" font-size="6.5" font-weight="700" fill="#525d63">DESCANSO P.4</text><text x="307.9" y="55.5" text-anchor="middle" font-size="6.7" font-weight="700" fill="#2b673c">BAÑO (#13)</text><text x="307.9" y="64.7" text-anchor="middle" font-size="6.0" fill="#525d63">72-1/8"×82-1/8"</text><text x="361.0" y="50.0" text-anchor="middle" font-size="6.0" font-weight="700" fill="#1b5670">LAV. #14</text><text x="469.6" y="58.8" text-anchor="middle" font-size="9.0" font-weight="700" fill="#15181a">RECÁMARA (#10)</text><text x="469.6" y="68.0" text-anchor="middle" font-size="6.0" fill="#525d63">122-1/8" N · B1–B5</text><text x="317.8" y="140.2" text-anchor="middle" font-size="7.8" font-weight="700" fill="#15181a">PASILLO</text><text x="293.6" y="223.8" text-anchor="middle" font-size="9.2" font-weight="700" fill="#15181a">COMEDOR</text><text x="293.6" y="233.0" text-anchor="middle" font-size="6.0" fill="#525d63">#17 · D2, D3 nuevos</text><text x="480.6" y="221.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15181a">SALA</text><text x="480.6" y="230.8" text-anchor="middle" font-size="6.0" fill="#525d63">#10 · L2, L5 nuevos</text>
+      <path d="M 126.4 195.2 Q 163.8 254.6 195.7 260.1" fill="none" stroke="#1b5670" stroke-width="1.2" stroke-dasharray="4,2" marker-end="url(#arrBlue)"/><path d="M 304.6 76.4 C 243.0 109.4, 210.0 190.8, 197.9 254.6" fill="none" stroke="#2b673c" stroke-width="1.15" stroke-dasharray="4,2" marker-end="url(#arrBlue)"/><path d="M 378.3 76.4 C 325.5 116.0, 218.8 173.2, 199.0 257.9" fill="none" stroke="#b42318" stroke-width="1.1" stroke-dasharray="4,2" marker-end="url(#arrBlue)"/><path d="M 375.0 168.8 C 287.0 175.4, 215.5 206.2, 200.1 261.2" fill="none" stroke="#9a5b06" stroke-width="1.15" stroke-dasharray="4,2" marker-end="url(#arrBlue)"/><path d="M 225.4 303.0 Q 207.8 287.6 199.0 267.8" fill="none" stroke="#6b21a8" stroke-width="1.2" stroke-dasharray="3,2" marker-end="url(#arrPurp)"/>
+      <circle cx="195.7" cy="274.4" r="3.7" fill="#1b5670" stroke="#ffffff" stroke-width="0.8"/><circle cx="195.7" cy="235.9" r="3.7" fill="#1b5670" stroke="#ffffff" stroke-width="0.8"/><circle cx="195.7" cy="210.6" r="3.7" fill="#b42318" stroke="#ffffff" stroke-width="0.8"/><circle cx="169.3" cy="285.4" r="3.7" fill="#1b5670" stroke="#ffffff" stroke-width="0.8"/><circle cx="127.5" cy="285.4" r="3.7" fill="#1b5670" stroke="#ffffff" stroke-width="0.8"/><circle cx="114.3" cy="285.4" r="3.6" fill="#2b673c" stroke="#ffffff" stroke-width="0.8"/><circle cx="109.9" cy="285.4" r="3.6" fill="#2b673c" stroke="#ffffff" stroke-width="0.8"/><circle cx="96.7" cy="285.4" r="3.6" fill="#2b673c" stroke="#ffffff" stroke-width="0.8"/><circle cx="68.7" cy="209.5" r="3.7" fill="#1b5670" stroke="#ffffff" stroke-width="0.8"/><circle cx="68.7" cy="156.7" r="3.7" fill="#1b5670" stroke="#ffffff" stroke-width="0.8"/><circle cx="68.7" cy="185.6" r="3.7" fill="#b42318" stroke="#ffffff" stroke-width="0.8"/><circle cx="68.7" cy="178.1" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="0.8"/><circle cx="189.1" cy="146.8" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="0.8"/><circle cx="131.9" cy="202.9" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="0.8"/><circle cx="113.2" cy="268.9" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="0.8"/><circle cx="86.8" cy="268.9" r="3.6" fill="#0f766e" stroke="#ffffff" stroke-width="0.8"/><circle cx="271.6" cy="184.2" r="3.5" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/><circle cx="325.5" cy="184.2" r="3.7" fill="#1b5670" stroke="#ffffff" stroke-width="0.8"/><circle cx="224.3" cy="355.5" r="3.7" fill="#1b5670" stroke="#ffffff" stroke-width="0.8"/><circle cx="345.3" cy="355.5" r="3.5" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/><circle cx="399.2" cy="184.2" r="3.5" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/><circle cx="497.1" cy="184.2" r="3.7" fill="#1b5670" stroke="#ffffff" stroke-width="0.8"/><circle cx="412.4" cy="355.5" r="3.5" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/><circle cx="532.3" cy="355.5" r="3.5" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/><circle cx="592.8" cy="267.8" r="3.7" fill="#1b5670" stroke="#ffffff" stroke-width="0.8"/><circle cx="276.0" cy="270.0" r="4.2" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/><line x1="273.4" y1="270.0" x2="278.6" y2="270.0" stroke="#525d63" stroke-width="0.8"/><circle cx="254.0" cy="184.2" r="3.5" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/><circle cx="469.6" cy="270.0" r="4.2" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/><line x1="467.0" y1="270.0" x2="472.2" y2="270.0" stroke="#525d63" stroke-width="0.8"/><circle cx="393.7" cy="184.2" r="3.5" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/><circle cx="303.5" cy="184.2" r="3.7" fill="#1b5670" stroke="#ffffff" stroke-width="0.8"/><rect x="392.2" y="25.3" width="8.4" height="5.4" rx="1" fill="#15181a" stroke="#ffffff" stroke-width="0.7"/><rect x="495.6" y="25.3" width="8.4" height="5.4" rx="1" fill="#15181a" stroke="#ffffff" stroke-width="0.7"/><rect x="464.0" y="174.9" width="8.4" height="5.4" rx="1" fill="#15181a" stroke="#ffffff" stroke-width="0.7"/><rect x="378.9" y="77.4" width="8.4" height="5.4" rx="1" fill="#15181a" stroke="#ffffff" stroke-width="0.7"/><rect x="551.2" y="96.8" width="8.4" height="5.4" rx="1" fill="#15181a" stroke="#ffffff" stroke-width="0.7"/><polygon points="382.7,100.8 386.9,105.0 382.7,109.2 378.5,105.0" fill="#fcf7eb" stroke="#9a5b06" stroke-width="1.3"/><circle cx="259.5" cy="154.5" r="4.2" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/><line x1="256.9" y1="154.5" x2="262.1" y2="154.5" stroke="#525d63" stroke-width="0.8"/><circle cx="380.5" cy="154.5" r="4.2" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/><line x1="377.9" y1="154.5" x2="383.1" y2="154.5" stroke="#525d63" stroke-width="0.8"/><circle cx="201.2" cy="133.6" r="3.5" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/><circle cx="416.8" cy="160.0" r="3.5" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/><circle cx="469.6" cy="102.8" r="4.2" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/><line x1="467.0" y1="102.8" x2="472.2" y2="102.8" stroke="#525d63" stroke-width="0.8"/><circle cx="430.0" cy="175.4" r="3.5" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/><circle cx="261.7" cy="89.6" r="3.6" fill="#2b673c" stroke="#ffffff" stroke-width="0.8"/><circle cx="341.0" cy="108.8" r="3.6" fill="#2b673c" stroke="#ffffff" stroke-width="0.8"/><circle cx="271.6" cy="118.3" r="3.6" fill="#2b673c" stroke="#ffffff" stroke-width="0.8"/><circle cx="297.9" cy="77.5" r="3.6" fill="#2b673c" stroke="#ffffff" stroke-width="0.8"/><circle cx="261.7" cy="77.0" r="3.6" fill="#2b673c" stroke="#ffffff" stroke-width="0.8"/><circle cx="261.7" cy="106.1" r="3.6" fill="#2b673c" stroke="#ffffff" stroke-width="0.8"/><circle cx="275.5" cy="44.5" r="3.6" fill="#2b673c" stroke="#ffffff" stroke-width="0.8"/><circle cx="378.7" cy="74.9" r="3.7" fill="#b42318" stroke="#ffffff" stroke-width="0.8"/><rect x="221.8" y="308.2" width="7.2" height="7.2" rx="1.4" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.3"/><rect x="221.8" y="255.4" width="7.2" height="7.2" rx="1.4" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.3"/><rect x="182.2" y="105.8" width="7.2" height="7.2" rx="1.4" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.3"/><rect x="186.6" y="154.2" width="7.2" height="7.2" rx="1.4" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.3"/><rect x="221.8" y="244.4" width="7.2" height="7.2" rx="1.4" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.3"/>
+      <circle cx="320.8" cy="147.5" r="4.3" fill="#fef08a" stroke="#9a5b06" stroke-width="1.1"/><g><rect x="326.2" y="144.8" width="26.1" height="7.2" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="326.8" y="149.5" text-anchor="start" font-size="5.2" font-weight="700" fill="#9a5b06">SM-HALL</text></g><circle cx="489.2" cy="112.8" r="4.3" fill="#fef08a" stroke="#9a5b06" stroke-width="1.1"/><g><rect x="494.6" y="110.1" width="22.7" height="7.2" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="495.2" y="114.8" text-anchor="start" font-size="5.2" font-weight="700" fill="#9a5b06">SM-BED</text></g><circle cx="495.6" cy="277.8" r="4.3" fill="#fef08a" stroke="#9a5b06" stroke-width="1.1"/><g><rect x="501.0" y="275.1" width="22.7" height="7.2" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="501.6" y="279.8" text-anchor="start" font-size="5.2" font-weight="700" fill="#9a5b06">SM-LIV</text></g>
+      <g><rect x="167.7" y="272.5" width="23.7" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="190.7" y="277.4" text-anchor="end" font-size="5.35" font-weight="700" fill="#1b5670">E1(#1)</text></g><g><rect x="167.7" y="234.0" width="23.7" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="190.7" y="238.9" text-anchor="end" font-size="5.35" font-weight="700" fill="#1b5670">E2(#1)</text></g><g><rect x="157.3" y="208.7" width="34.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="190.7" y="213.6" text-anchor="end" font-size="5.35" font-weight="700" fill="#b42318">REF-1(#4)</text></g><g><rect x="157.5" y="290.5" width="23.7" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="169.3" y="295.4" text-anchor="middle" font-size="5.35" font-weight="700" fill="#1b5670">S1(#2)</text></g><g><rect x="132.8" y="290.5" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="133.5" y="295.4" text-anchor="start" font-size="5.35" font-weight="700" fill="#1b5670">S2*(#2)</text></g><g><rect x="83.3" y="299.5" width="61.9" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="114.3" y="304.4" text-anchor="middle" font-size="5.35" font-weight="700" fill="#2b673c">DW-L(#5)/GD-R(#6)</text></g><g><rect x="55.8" y="290.5" width="37.6" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="92.7" y="295.4" text-anchor="end" font-size="5.35" font-weight="700" fill="#2b673c">GD-AIR(#6)</text></g><g><rect x="40.7" y="207.6" width="23.7" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="63.7" y="212.5" text-anchor="end" font-size="5.35" font-weight="700" fill="#1b5670">W1(#3)</text></g><g><rect x="40.7" y="154.8" width="23.7" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="63.7" y="159.7" text-anchor="end" font-size="5.35" font-weight="700" fill="#1b5670">W2(#3)</text></g><g><rect x="33.7" y="186.7" width="30.6" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="63.7" y="191.6" text-anchor="end" font-size="5.35" font-weight="700" fill="#b42318">RG-1(#7)</text></g><g><rect x="33.7" y="170.2" width="30.6" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="63.7" y="175.1" text-anchor="end" font-size="5.35" font-weight="700" fill="#0f766e">HD-1(#8)</text></g><g><rect x="141.3" y="151.9" width="44.5" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="185.1" y="156.8" text-anchor="end" font-size="5.35" font-weight="700" fill="#0f766e">SW-ENTRY(#9)</text></g><g><rect x="86.5" y="207.0" width="41.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="126.9" y="211.9" text-anchor="end" font-size="5.35" font-weight="700" fill="#0f766e">L1-MAIN(#9)</text></g><g><rect x="117.5" y="259.0" width="23.7" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="118.2" y="263.9" text-anchor="start" font-size="5.35" font-weight="700" fill="#0f766e">PEND-1</text></g><g><rect x="45.9" y="259.0" width="37.6" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="82.8" y="263.9" text-anchor="end" font-size="5.35" font-weight="700" fill="#0f766e">PEND-2(#9)</text></g><g><rect x="273.9" y="190.3" width="33.0" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="274.6" y="195.2" text-anchor="start" font-size="5.35" font-weight="700" fill="#525d63">D1 ABIERTO</text></g><g><rect x="311.9" y="190.3" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="325.5" y="195.2" text-anchor="middle" font-size="5.35" font-weight="700" fill="#1b5670">D2(#17)</text></g><g><rect x="210.7" y="361.6" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="224.3" y="366.5" text-anchor="middle" font-size="5.35" font-weight="700" fill="#1b5670">D3(#17)</text></g><g><rect x="328.8" y="361.6" width="33.0" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="345.3" y="366.5" text-anchor="middle" font-size="5.35" font-weight="700" fill="#525d63">D4 ABIERTO</text></g><g><rect x="403.5" y="190.3" width="33.0" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="404.2" y="195.2" text-anchor="start" font-size="5.35" font-weight="700" fill="#525d63">L1 ABIERTO</text></g><g><rect x="483.5" y="190.3" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="497.1" y="195.2" text-anchor="middle" font-size="5.35" font-weight="700" fill="#1b5670">L2(#10)</text></g><g><rect x="395.9" y="361.6" width="33.0" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="412.4" y="366.5" text-anchor="middle" font-size="5.35" font-weight="700" fill="#525d63">L3 ABIERTO</text></g><g><rect x="515.8" y="361.6" width="33.0" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="532.3" y="366.5" text-anchor="middle" font-size="5.35" font-weight="700" fill="#525d63">L4 ABIERTO</text></g><g><rect x="560.4" y="265.9" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="586.8" y="270.8" text-anchor="end" font-size="5.35" font-weight="700" fill="#1b5670">L5(#10)</text></g><g data-center-light="DNL"><title>Comedor · DNL</title><rect x="249.0" y="276.1" width="54" height="7.6" rx="2" fill="#fff9df"/><text x="276.0" y="281.0" text-anchor="middle" font-size="5.35" font-weight="700" fill="#503c1b">Luz central DNL</text></g><g><rect x="224.6" y="190.3" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="251.0" y="195.2" text-anchor="end" font-size="5.35" font-weight="700" fill="#525d63">DNS(#9)</text></g><g data-center-light="LVL"><title>Sala · LVL</title><rect x="409.6" y="276.1" width="54" height="7.6" rx="2" fill="#fff9df"/><text x="463.6" y="281.0" text-anchor="end" font-size="5.35" font-weight="700" fill="#503c1b">Luz central LVL</text></g><g><rect x="363.3" y="190.3" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="389.7" y="195.2" text-anchor="end" font-size="5.35" font-weight="700" fill="#525d63">LVS(#9)</text></g><g><rect x="289.9" y="173.3" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="303.5" y="178.2" text-anchor="middle" font-size="5.35" font-weight="700" fill="#1b5670">H1(#10)</text></g><g><rect x="382.8" y="17.1" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="396.4" y="22.0" text-anchor="middle" font-size="5.35" font-weight="700" fill="#15181a">B1(#10)</text></g><g><rect x="486.2" y="17.1" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="499.8" y="22.0" text-anchor="middle" font-size="5.35" font-weight="700" fill="#15181a">B2(#10)</text></g><g><rect x="454.7" y="183.7" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="468.2" y="188.6" text-anchor="middle" font-size="5.35" font-weight="700" fill="#15181a">B3(#10)</text></g><g><rect x="387.4" y="78.2" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="388.1" y="83.1" text-anchor="start" font-size="5.35" font-weight="700" fill="#15181a">B4(#10)</text></g><g><rect x="523.0" y="97.6" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="549.4" y="102.5" text-anchor="end" font-size="5.35" font-weight="700" fill="#15181a">B5(#10)</text></g><g><rect x="387.0" y="104.1" width="34.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="387.7" y="109.0" text-anchor="start" font-size="5.35" font-weight="700" fill="#9a5b06">BED-CL-LV</text></g><g><rect x="245.9" y="143.6" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="259.5" y="148.5" text-anchor="middle" font-size="5.35" font-weight="700" fill="#525d63">HL1(#9)</text></g><g><rect x="366.9" y="143.6" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="380.5" y="148.5" text-anchor="middle" font-size="5.35" font-weight="700" fill="#525d63">HL2(#9)</text></g><g><rect x="205.5" y="131.7" width="30.6" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="206.2" y="136.6" text-anchor="start" font-size="5.35" font-weight="700" fill="#525d63">HSW1(#9)</text></g><g><rect x="381.9" y="153.1" width="30.6" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="411.8" y="158.0" text-anchor="end" font-size="5.35" font-weight="700" fill="#525d63">HSW2(#9)</text></g><g data-center-light="BDL"><title>Recámara · BDL</title><rect x="409.6" y="108.9" width="54" height="7.6" rx="2" fill="#fff9df"/><text x="463.6" y="113.8" text-anchor="end" font-size="5.35" font-weight="700" fill="#503c1b">Luz central BDL</text></g><g><rect x="434.3" y="165.5" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="435.0" y="170.4" text-anchor="start" font-size="5.35" font-weight="700" fill="#525d63">BDS(#9)</text></g><g><rect x="230.3" y="87.7" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="256.7" y="92.6" text-anchor="end" font-size="5.35" font-weight="700" fill="#2b673c">V1(#13)</text></g><g><rect x="309.6" y="106.9" width="27.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="336.0" y="111.8" text-anchor="end" font-size="5.35" font-weight="700" fill="#2b673c">T1(#13)</text></g><g><rect x="276.9" y="115.4" width="30.6" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="277.6" y="120.3" text-anchor="start" font-size="5.35" font-weight="700" fill="#2b673c">BSW(#13)</text></g><g><rect x="261.9" y="74.6" width="30.6" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="291.9" y="79.5" text-anchor="end" font-size="5.35" font-weight="700" fill="#2b673c">BLT(#13)</text></g><g><rect x="237.2" y="70.0" width="20.2" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="256.7" y="75.0" text-anchor="end" font-size="5.35" font-weight="700" fill="#2b673c">B20-L</text></g><g><rect x="237.2" y="105.2" width="20.2" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="256.7" y="110.1" text-anchor="end" font-size="5.35" font-weight="700" fill="#2b673c">B20-R</text></g><g><rect x="258.4" y="33.6" width="34.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="275.5" y="38.5" text-anchor="middle" font-size="5.35" font-weight="700" fill="#2b673c">BFAN(#13)</text></g><g><rect x="333.4" y="67.0" width="41.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="373.7" y="71.9" text-anchor="end" font-size="5.35" font-weight="700" fill="#b42318">LAUN-1(#14)</text></g><g><rect x="203.1" y="319.9" width="44.5" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="225.4" y="324.8" text-anchor="middle" font-size="5.35" font-weight="700" fill="#6b21a8">F1+DISC(#15)</text></g><g><rect x="230.7" y="257.1" width="34.1" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="231.4" y="262.0" text-anchor="start" font-size="5.35" font-weight="700" fill="#6b21a8">AREC(#16)</text></g><g><rect x="190.1" y="106.5" width="30.6" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="190.8" y="111.4" text-anchor="start" font-size="5.35" font-weight="700" fill="#6b21a8">ASW(#9)</text></g><g><rect x="194.5" y="155.9" width="23.7" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="195.2" y="160.8" text-anchor="start" font-size="5.35" font-weight="700" fill="#6b21a8">ALED-1</text></g><g><rect x="230.7" y="240.1" width="23.7" height="7.4" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="231.4" y="245.0" text-anchor="start" font-size="5.35" font-weight="700" fill="#6b21a8">ALED-2</text></g>
+      
+    <g>
+      <text x="34.0" y="392.0" font-size="6.2" font-weight="700" fill="#1b5670">
+        PLANTA PROPORCIONAL · GEOMETRÍA MODELADA · USAR ESCALA GRÁFICA
+      </text>
+      <rect x="34.0" y="398.0" width="52.8" height="5" fill="#1b5670" stroke="#15181a" stroke-width="0.7"/>
+      <rect x="86.8" y="398.0" width="52.8" height="5" fill="#ffffff" stroke="#15181a" stroke-width="0.7"/>
+      <rect x="139.6" y="398.0" width="52.8" height="5" fill="#1b5670" stroke="#15181a" stroke-width="0.7"/>
+      <text x="34.0" y="411.0" font-size="5.8" fill="#363d42">0</text>
+      <text x="86.8" y="411.0" text-anchor="middle" font-size="5.8" fill="#363d42">4 ft (48")</text>
+      <text x="139.6" y="411.0" text-anchor="middle" font-size="5.8" fill="#363d42">8 ft (96")</text>
+      <text x="192.4" y="411.0" text-anchor="middle" font-size="5.8" fill="#363d42">12 ft (144")</text>
+    </g>
+      
+    <g>
+      <rect data-jbox="JB-KIT-WEST" x="114.40" y="179.90" width="6.4" height="6.4" rx="1" fill="#fff" stroke="#146258" stroke-width="1.4"><title>JB-KIT-WEST</title></rect><rect data-jbox="JB-KIT-SOUTH" x="132.00" y="249.20" width="6.4" height="6.4" rx="1" fill="#fff" stroke="#146258" stroke-width="1.4"><title>JB-KIT-SOUTH</title></rect><rect data-jbox="JB-KIT-LIGHT" x="171.60" y="170.00" width="6.4" height="6.4" rx="1" fill="#fff" stroke="#146258" stroke-width="1.4"><title>JB-KIT-LIGHT</title></rect><rect data-jbox="JB-BATH" x="298.10" y="99.60" width="6.4" height="6.4" rx="1" fill="#fff" stroke="#146258" stroke-width="1.4"><title>JB-BATH</title></rect><rect data-jbox="JB-LAUNDRY" x="365.20" y="137.00" width="6.4" height="6.4" rx="1" fill="#fff" stroke="#146258" stroke-width="1.4"><title>JB-LAUNDRY</title></rect><rect data-jbox="JB-COMMON" x="418.00" y="143.60" width="6.4" height="6.4" rx="1" fill="#fff" stroke="#146258" stroke-width="1.4"><title>JB-COMMON</title></rect><rect data-jbox="JB-SMOKE-LT" x="325.60" y="148.00" width="6.4" height="6.4" rx="1" fill="#fff" stroke="#146258" stroke-width="1.4"><title>Caja de alarmas de humo y CO</title></rect>
+<rect x="612" y="10" width="160" height="408" rx="5" fill="#fafbfa" stroke="#c9d0d3" stroke-width="1.2"/>
+      <text x="692" y="25" text-anchor="middle" font-size="8.0" font-weight="700" fill="#1b5670">LEYENDA 58 DISPOSITIVOS</text>
+      <line x1="620" y1="31" x2="764" y2="31" stroke="#d7dde0"/>
+
+      <circle cx="627" cy="44" r="3.8" fill="#1b5670"/>
+      <text x="636" y="46.5" font-size="6.5" fill="#15181a">Circuitos previstos de contactos</text>
+
+      <rect x="623" y="55" width="8.4" height="5.4" rx="1" fill="#15181a"/>
+      <text x="636" y="60.5" font-size="6.5" fill="#15181a">Placas en franja · E-04A</text>
+
+      <circle cx="627" cy="72" r="3.8" fill="#b42318"/>
+      <text x="636" y="74.5" font-size="6.5" fill="#15181a">DF en Subtablero (#4,#7,#14)</text>
+
+      <circle cx="627" cy="86" r="3.8" fill="#2b673c"/>
+      <text x="636" y="88.5" font-size="6.5" fill="#15181a">Baño #13 / Bajo Tarja #5,#6</text>
+
+      <circle cx="627" cy="100" r="3.8" fill="#0f766e"/>
+      <text x="636" y="102.5" font-size="6.5" fill="#15181a">Campana #8 / Alumbrado #9</text>
+
+      <circle cx="627" cy="115" r="3.8" fill="#ffffff" stroke="#525d63" stroke-width="1.2" stroke-dasharray="2,1.3"/>
+      <text x="636" y="117.5" font-size="6.5" font-weight="700" fill="#525d63">Alimentación anterior · por definir</text>
+
+      <rect x="623" y="126" width="8" height="8" rx="1.2" fill="#e1edf2" stroke="#1b5670" stroke-width="1.2"/>
+      <text x="636" y="133" font-size="6.5" fill="#1b5670">7 cajas en ático · E-06A</text>
+
+      <rect x="623" y="140" width="7.5" height="7.5" rx="1.2" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.2"/>
+      <text x="636" y="146.5" font-size="6.5" fill="#6b21a8">NEXT HVAC (#15 F1 / #16 Ático)</text>
+
+      <polygon points="627,153 631,157 627,161 623,157" fill="#fcf7eb" stroke="#9a5b06" stroke-width="1.2"/>
+      <text x="636" y="159.5" font-size="6.5" fill="#9a5b06">Bajo Voltaje Clóset (BED-CL-LV)</text>
+
+      <circle cx="627" cy="171" r="4.0" fill="#fef08a" stroke="#9a5b06" stroke-width="1.1"/>
+      <text x="636" y="173.5" font-size="6.5" fill="#9a5b06">Humo/CO interconectado #12</text>
+
+      <rect x="622" y="182" width="10" height="8" fill="url(#hatchRed)" stroke="#b42318"/>
+      <text x="636" y="188.5" font-size="6.5" fill="#b42318">Zona Sin Tornillos / Sin Caja</text>
+
+      <line x1="620" y1="198" x2="764" y2="198" stroke="#d7dde0"/>
+      <text x="621" y="210" font-size="6.7" font-weight="700" fill="#15181a">CIRCUITOS POR RASTREAR:</text>
+      <text x="621" y="220" font-size="6.2" fill="#525d63">D1, D4, L1, L3, L4 + DNL/DNS,</text>
+      <text x="621" y="229" font-size="6.2" fill="#525d63">LVL/LVS, BDL/BDS, HL1/2, HSW1/2</text>
+
+      <line x1="620" y1="238" x2="764" y2="238" stroke="#d7dde0"/>
+      <text x="621" y="250" font-size="6.7" font-weight="700" fill="#9a5b06">3 PAUSAS ACTIVAS:</text>
+      <text x="621" y="258.5" font-size="6.2" fill="#363d42">1. Contactos del #10 y #17:</text><text x="629" y="266" font-size="6.2" fill="#363d42">aún no tender cable</text>
+      <text x="621" y="274" font-size="6.2" fill="#363d42">2. Subtablero: pausa muescas</text>
+      <text x="621" y="282" font-size="6.2" fill="#363d42">3. Escotilla P.4 y CL ventana sur</text>
+
+      <line x1="620" y1="290" x2="764" y2="290" stroke="#d7dde0"/>
+      <text x="621" y="302" font-size="6.7" font-weight="700" fill="#1b5670">DATUM SUBPISO (+t):</text>
+      <text x="621" y="312" font-size="6.2" fill="#363d42">H_subfloor = H_AFF + t (est. 3/4")</text>
+
+      
+    <g transform="translate(692,366)">
+      <circle cx="0" cy="0" r="15" fill="#ffffff" stroke="#1b5670" stroke-width="1.3"/>
+      <polygon points="0,-12 3.5,-2 0,-4.5 -3.5,-2" fill="#1b5670"/>
+      <polygon points="0,12 3.5,2 0,4.5 -3.5,2" fill="#cbd2d5"/>
+      <line x1="-11" y1="0" x2="11" y2="0" stroke="#1b5670" stroke-width="0.9"/>
+      <text x="0" y="-18" text-anchor="middle" font-size="8" font-weight="700" fill="#1b5670">N</text>
+      <text x="0" y="24" text-anchor="middle" font-size="7.2" font-weight="700" fill="#525d63">S</text>
+      <text x="19" y="2.5" text-anchor="start" font-size="7.2" font-weight="700" fill="#525d63">E</text>
+      <text x="-19" y="2.5" text-anchor="end" font-size="7.2" font-weight="700" fill="#525d63">O</text>
+    </g>
+    </g>
+    </svg></div>
+  <div class="ftr"><span>1231 11th Ave · Unidad 4 · 4 dic 2026 · Planeación / restricciones vigentes · Dibujos de esta hoja: fuente modelo y especificación, no cinta.</span><span>Confirmar en obra las medidas indicadas en el plano.</span></div>
+</section><section class="sheet">
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="kicker">1231 11TH AVENUE · UNIDAD 4 · PLANOS ELÉCTRICOS / COORDINACIÓN EN OBRA</div>
+      <h1>E-02 — Directorio de 20 Espacios (Subtablero Comedor Eaton BRP20L125G), Unifilar y BOM</h1>
+    </div>
+    <div class="hdr-right">
+      <div class="sheet-badge">E-02</div>
+      <div>Sin Precios · 0 Espacios Tablero Existente</div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h2>Tabla del Subtablero del Comedor, los 20 espacios (forma corta; tabla completa en E-02A)</h2>
+      <!-- PANEL-VIEW:BEGIN e02-table -->
+<table class="pv-e02"><thead><tr><th>Esp</th><th>Circuito</th><th>Amperes / cable</th><th>Interruptor</th><th>Estado</th></tr></thead><tbody><tr data-panel-row="1"><td><b>1</b></td><td>Contactos de la cubierta este de la cocina</td><td>20 A · 12/2</td><td>Falla de arco (AFCI) · Eaton BRN120AFCS</td><td><b>DEFINIDO</b></td></tr><tr data-panel-row="2"><td><b>2</b></td><td>Contactos de la cubierta sur de la cocina</td><td>20 A · 12/2</td><td>Falla de arco (AFCI) · Eaton BRN120AFCS</td><td><b>DEFINIDO</b></td></tr><tr data-panel-row="3"><td><b>3</b></td><td>Contactos de la cubierta oeste de la cocina</td><td>20 A · 12/2</td><td>Falla de arco (AFCI) · Eaton BRN120AFCS</td><td><b>DEFINIDO</b></td></tr><tr data-panel-row="4"><td><b>4</b></td><td>Refrigerador</td><td>20 A · 12/2</td><td>Falla de arco + tierra (doble función) · Eaton BRN120A1CS</td><td><b>DEFINIDO</b></td></tr><tr data-panel-row="5"><td><b>5</b></td><td>Lavavajillas</td><td>20 A · 12/2</td><td>Falla de arco (AFCI) · Eaton BRN120AFCS</td><td><b>DEFINIDO</b></td></tr><tr data-panel-row="6"><td><b>6</b></td><td>Triturador de basura</td><td>15 A · 14/2</td><td>Falla de arco (AFCI) · Eaton BRN115AFCS</td><td><b>DEFINIDO</b></td></tr><tr data-panel-row="7"><td><b>7</b></td><td>Estufa de gas</td><td>15 A · 14/2</td><td>Falla de arco + tierra (doble función) · Eaton BRN115A1CS</td><td><b>DEFINIDO</b></td></tr><tr data-panel-row="8"><td><b>8</b></td><td>Campana de la estufa</td><td>15 A · 14/2</td><td>Falla de arco (AFCI) con seguro de manija · Eaton BRN115AFCS</td><td><b>DEFINIDO</b></td></tr><tr data-panel-row="9"><td><b>9</b></td><td>Todo el alumbrado excepto el baño y la luz del clóset de lavandería</td><td>15 A · 14/2</td><td>Falla de arco (AFCI) · Eaton BRN115AFCS</td><td><b>DEFINIDO</b></td></tr><tr data-panel-row="10"><td><b>10</b></td><td>Contactos de recámara, pasillo y sala</td><td>20 A · 12/2</td><td>Falla de arco (AFCI) · Eaton BRN120AFCS</td><td><b>DEFINIDO</b></td></tr><tr data-panel-row="11"><td><b>11</b></td><td>Reserva</td><td>—</td><td>—</td><td><b>RESERVA</b></td></tr><tr data-panel-row="12"><td><b>12</b></td><td>Solo alarmas de humo y monóxido (CO)</td><td>15 A · 14/2</td><td>Falla de arco (AFCI) · Eaton BRN115AFCS</td><td><b>DEFINIDO</b></td></tr><tr data-panel-row="13"><td><b>13</b></td><td>Baño: contactos, luces y extractor</td><td>20 A · 12/2</td><td>Estándar. Falla a tierra (GFCI) en los contactos · Eaton BR120</td><td><b>DEFINIDO</b></td></tr><tr data-panel-row="14"><td><b>14</b></td><td>Contacto del clóset de lavandería, en circuito propio</td><td>20 A · 12/2</td><td>Falla de arco + tierra (doble función) · Eaton BRN120A1CS</td><td><b>DEFINIDO</b></td></tr><tr data-panel-row="15"><td><b>15</b></td><td>Calefactor del ático</td><td>15 o 20 A · 12/2</td><td>A cargo de NEXT, según la placa del calefactor</td><td><b>POR NEXT</b></td></tr><tr data-panel-row="16"><td><b>16</b></td><td>Solo el contacto de servicio del ático</td><td>15 A · 14/2</td><td>A cargo de NEXT. Falla a tierra (GFCI) en el contacto</td><td><b>POR NEXT</b></td></tr><tr data-panel-row="17"><td><b>17</b></td><td>Contactos del comedor</td><td>20 A · 12/2</td><td>ABIERTO: se recomienda falla de arco (AFCI) para el 17; aún no aceptado</td><td><b>DEFINIDO</b></td></tr><tr data-panel-row="18"><td><b>18</b></td><td>Reserva</td><td>—</td><td>—</td><td><b>RESERVA</b></td></tr><tr data-panel-row="19"><td><b>19</b></td><td>Reserva</td><td>—</td><td>—</td><td><b>RESERVA</b></td></tr><tr data-panel-row="20"><td><b>20</b></td><td>Reserva</td><td>—</td><td>—</td><td><b>RESERVA</b></td></tr></tbody></table>
+<!-- PANEL-VIEW:END e02-table -->
+    </div>
+    <div class="card">
+      <h2>Esquema Unifilar y Resumen de Materiales (Sin Precios)</h2>
+      <div class="svg-box">
+    <svg viewBox="0 0 376 320" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="376" height="320" fill="#ffffff"/>
+      <text x="188" y="15" text-anchor="middle" font-size="9.0" font-weight="700" fill="#1b5670">
+        DIAGRAMA UNIFILAR — OPCIÓN 2 HÍBRIDO
+      </text>
+      <!-- Unit 4 Existing Panel (Left: x=8..134) -->
+      <rect x="8" y="30" width="126" height="42" rx="4" fill="#f3f5f4" stroke="#525d63" stroke-width="1.4"/>
+      <text x="71" y="46" text-anchor="middle" font-size="7.2" font-weight="700" fill="#15181a">
+        TABLERO EXISTENTE U4
+      </text>
+      <text x="71" y="58" text-anchor="middle" font-size="5.8" fill="#525d63">
+        Solo conservar luz de lavandería
+      </text>
+
+      <!-- Feeder dashed line (x=134..212, y=54) + cleanly separated pill ABOVE at y=24..40 -->
+      <line x1="134" y1="55" x2="212" y2="55" stroke="#9a5b06" stroke-width="2.2" stroke-dasharray="5,3"/>
+      <rect x="142" y="25" width="62" height="17" rx="3.5" fill="#fcf7eb" stroke="#9a5b06" stroke-width="1.1"/>
+      <text x="173" y="36" text-anchor="middle" font-size="6.4" font-weight="700" fill="#9a5b06">80A (#4 Cu)</text>
+      <text x="173" y="66" text-anchor="middle" font-size="5.6" fill="#9a5b06">HOLD 2</text>
+
+      <!-- Dining Subpanel (Right: x=212..368) -->
+      <rect x="212" y="26" width="156" height="48" rx="4" fill="#e1edf2" stroke="#1b5670" stroke-width="2.0"/>
+      <text x="290" y="41" text-anchor="middle" font-size="7.4" font-weight="700" fill="#1b5670">
+        SUBTABLERO COMEDOR (EATON)
+      </text>
+      <text x="290" y="53" text-anchor="middle" font-size="6.4" fill="#15181a">
+        BRP20L125G · 125A · 20 Esp.
+      </text>
+      <text x="290" y="64" text-anchor="middle" font-size="5.9" fill="#9a5b06">
+        16 circuitos · 4 reservas
+      </text>
+
+      <!-- Bus Trunk -->
+      <line x1="286" y1="74" x2="286" y2="296" stroke="#1b5670" stroke-width="2.0"/>
+
+      <!-- 6 Branch Groups -->
+      <line x1="286" y1="98" x2="204" y2="98" stroke="#1b5670" stroke-width="1.4"/>
+      <rect x="10" y="83" width="194" height="29" rx="3" fill="#fafbfa" stroke="#1b5670"/>
+      <text x="16" y="95.5" font-size="7.0" font-weight="700" fill="#1b5670">#1, #2, #3 Cubiertas Cocina (20A)</text>
+      <text x="16" y="106" font-size="6.2" fill="#363d42">BRN120AFCS + 20A Slim GFCI (LINE -> LOAD)</text>
+
+      <line x1="286" y1="135" x2="204" y2="135" stroke="#b42318" stroke-width="1.4"/>
+      <rect x="10" y="120" width="194" height="29" rx="3" fill="#fef2f2" stroke="#b42318"/>
+      <text x="16" y="132.5" font-size="7.0" font-weight="700" fill="#9b1c1c">#4 Refri · #7 Estufa · #14 Lavand.</text>
+      <text x="16" y="143" font-size="6.2" fill="#363d42">ÚNICOS 3 DF en Subtablero (BRN120A1CS/115A1CS)</text>
+
+      <line x1="286" y1="172" x2="204" y2="172" stroke="#2b673c" stroke-width="1.4"/>
+      <rect x="10" y="157" width="194" height="29" rx="3" fill="#eaf4ee" stroke="#2b673c"/>
+      <text x="16" y="169.5" font-size="7.0" font-weight="700" fill="#2b673c">#5 DW · #6 GD · #8 Campana · #9/#12</text>
+      <text x="16" y="180" font-size="6.2" fill="#363d42">AFCI + Sink LINE GFCIs (#5/#6) · BRLWCS (#8)</text>
+
+      <line x1="286" y1="209" x2="204" y2="209" stroke="#2b673c" stroke-width="1.4"/>
+      <rect x="10" y="194" width="194" height="29" rx="3" fill="#eaf4ee" stroke="#2b673c"/>
+      <text x="16" y="206.5" font-size="7.0" font-weight="700" fill="#2b673c">#13 Baño Todo-en-Uno (BR120 · 12/2)</text>
+      <text x="16" y="217" font-size="6.2" fill="#363d42">Exento AFCI (210.12(B)) + V1/T1 20A LINE GFCI</text>
+
+      <line x1="286" y1="246" x2="204" y2="246" stroke="#9a5b06" stroke-width="1.4"/>
+      <rect x="10" y="231" width="194" height="29" rx="3" fill="#fcf7eb" stroke="#9a5b06"/>
+      <text x="16" y="243.5" font-size="7.0" font-weight="700" fill="#9a5b06">#10 Rec/Pas/Sala · #17 Comedor</text>
+      <text x="16" y="254" font-size="6.2" fill="#363d42">Dos circuitos (dueña, 6 dic.) · tendido en pausa</text>
+
+      <line x1="286" y1="283" x2="204" y2="283" stroke="#6b21a8" stroke-width="1.4"/>
+      <rect x="10" y="268" width="194" height="29" rx="3" fill="#f3e8ff" stroke="#6b21a8"/>
+      <text x="16" y="280.5" font-size="7.0" font-weight="700" fill="#6b21a8">#15 Calefactor F1 · #16 Servicio Ático</text>
+      <text x="16" y="291" font-size="6.2" fill="#6b21a8">Alcance NEXT HVAC · Alim. 80A (#4 Cu)</text>
+
+      <!-- Spares Box -->
+      <rect x="296" y="132" width="72" height="96" rx="4" fill="#edf0f1" stroke="#525d63" stroke-dasharray="3,2"/>
+      <text x="332" y="150" text-anchor="middle" font-size="7.0" font-weight="700" fill="#525d63">4 RESERVAS</text>
+      <text x="332" y="164" text-anchor="middle" font-size="6.8" fill="#15181a">#11, #18–#20</text>
+      <text x="332" y="193" text-anchor="middle" font-size="5.9" fill="#525d63">7 Cajas 4-11/16"</text>
+      <text x="332" y="203" text-anchor="middle" font-size="5.9" fill="#525d63">EN ÁTICO</text>
+      <text x="332" y="214" text-anchor="middle" font-size="5.9" font-weight="700" fill="#1b5670">listas p/ dividir</text>
+    </svg></div>
+      <div class="ok-bar" style="margin-top:4px;margin-bottom:0;">
+        <strong>BOM Propietario (Rev R9 Opción 2):</strong>
+        Interruptores para los espacios definidos: 13 interruptores Eaton BR (5x BRN120AFCS, 4x BRN115AFCS incl. #12 alarmas, 2x BRN120A1CS, 1x BRN115A1CS, 1x BR120; el del #17 no está en el registro de materiales; ABIERTO: se recomienda para el #17 el mismo tipo de falla de arco que el #10; aún no aceptado) + 1x BRLWCS · 7 cajas 4-11/16" en ático + tiras madera 1×2 guardacables (medir tramos, 0 tornillos techo) · Conservar rollo 250 pies 14/3 para #12 Humo/CO · NEXT suministra alimentador 80A (#4 Cu) + #15 y #16.
+      </div>
+    </div>
+  </div>
+  <div class="ftr"><span>1231 11th Ave · Unidad 4 · 4 dic 2026 · Planeación / restricciones vigentes · Dibujos de esta hoja: fuente modelo y especificación, no cinta.</span><span>Confirmar en obra las medidas indicadas en el plano.</span></div>
+</section><section class="sheet">
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="kicker">1231 11TH AVENUE · UNIDAD 4 · PLANOS ELÉCTRICOS / COORDINACIÓN EN OBRA</div>
+      <h1>E-06 — Distribución modelada del ático · servicio, cajas y humo/CO</h1>
+    </div>
+    <div class="hdr-right">
+      <div class="sheet-badge">E-06</div>
+      <div>NEXT Scope #15/#16 · HOLD 3 Hatch</div>
+    </div>
+  </div>
+  <div class="hold-bar">NEXT conserva el alcance #15/#16. Revisar estructura, acceso y recorrido en Puerta 4 antes del corte. La línea discontinua ubica el muro bajo el paso propuesto; confirmar en obra las cajas y desplazamientos. Ver E-06A.</div>
+  <div class="svg-box">
+    <svg viewBox="0 0 748 272" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="748" height="272" fill="#ffffff"/>
+      <!-- 1:1 Attic Footprint Card -->
+      <rect x="8" y="8" width="544" height="256" rx="4" fill="#f8f9f8" stroke="#15181a" stroke-width="1.6"/>
+      <text x="280" y="23" text-anchor="middle" font-size="8.1" font-weight="700" fill="#6b21a8">MODELO DEL ÁTICO · MURO PASILLO/COMEDOR EN LÍNEA DISCONTINUA</text>
+
+      <!-- True 1:1 Unit 4 Room Polygons Below Attic (scaleX === scaleY = 0.66 px/in) -->
+      <polygon points="143.5,65.1 193.0,65.1 193.0,111.3 143.5,111.3" fill="#f3f4f3" stroke="#646e73" stroke-width="1.1" stroke-dasharray="3,2"/>
+      <polygon points="116.8,111.3 193.0,111.3 193.0,194.4 96.0,194.4 96.0,154.8 116.8,154.8" fill="#f3f8fb" stroke="#64748b" stroke-width="1.2"/>
+      <rect x="96.0" y="111.3" width="20.8" height="43.6" fill="#eef1f2" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="2.5,2"/>
+      <polygon points="232.6,40.0 280.2,40.0 280.2,98.1 232.6,98.1" fill="#eef7f1" stroke="#64748b" stroke-width="1.2"/>
+      <polygon points="280.2,43.6 304.2,43.6 304.2,98.1 280.2,98.1" fill="#eef2fa" stroke="#64748b" stroke-width="1.1"/>
+      <polygon points="304.2,40.0 384.8,40.0 408.8,62.4 408.8,103.4 384.8,129.8 328.3,129.8 328.3,98.1 304.2,98.1" fill="#fdfdfb" stroke="#64748b" stroke-width="1.2"/>
+      <polygon points="304.2,40.0 319.1,40.0 319.1,94.3 304.2,94.3" fill="#fcf7eb" fill-opacity="0.7" stroke="#9a5b06" stroke-width="1.0" stroke-dasharray="3,2"/>
+      <polygon points="193.0,78.3 232.6,78.3 232.6,98.1 328.6,98.1 328.6,133.7 193.0,133.7" fill="#fafafa" stroke="#64748b" stroke-width="1.1"/>
+      <polygon points="193.0,133.7 289.8,133.7 289.8,236.5 193.0,236.5" fill="#fdfdfb" stroke="#64748b" stroke-width="1.2"/>
+      <polygon points="289.8,133.7 408.4,133.7 431.3,157.5 431.3,210.3 408.4,236.5 289.8,236.5" fill="#fdfdfb" stroke="#64748b" stroke-width="1.2"/>
+
+      <path d="M193 133.7 H289.8" fill="none" stroke="#a24e23" stroke-width="3.5" stroke-dasharray="4 3"/>
+      <rect data-jbox="JB-KIT-WEST" x="142.96" y="129.86" width="6.4" height="6.4" rx="1" fill="#fff" stroke="#146258" stroke-width="1.4"><title>JB-KIT-WEST</title></rect><rect data-jbox="JB-KIT-SOUTH" x="153.52" y="171.44" width="6.4" height="6.4" rx="1" fill="#fff" stroke="#146258" stroke-width="1.4"><title>JB-KIT-SOUTH</title></rect><rect data-jbox="JB-KIT-LIGHT" x="177.28" y="123.92" width="6.4" height="6.4" rx="1" fill="#fff" stroke="#146258" stroke-width="1.4"><title>JB-KIT-LIGHT</title></rect><rect data-jbox="JB-BATH" x="253.18" y="81.68" width="6.4" height="6.4" rx="1" fill="#fff" stroke="#146258" stroke-width="1.4"><title>JB-BATH</title></rect><rect data-jbox="JB-LAUNDRY" x="293.44" y="104.12" width="6.4" height="6.4" rx="1" fill="#fff" stroke="#146258" stroke-width="1.4"><title>JB-LAUNDRY</title></rect><rect data-jbox="JB-COMMON" x="325.12" y="108.08" width="6.4" height="6.4" rx="1" fill="#fff" stroke="#146258" stroke-width="1.4"><title>JB-COMMON</title></rect><rect data-jbox="JB-SMOKE-LT" x="269.68" y="110.72" width="6.4" height="6.4" rx="1" fill="#fff" stroke="#146258" stroke-width="1.4"><title>Caja de alarmas de humo y CO</title></rect>
+<!-- Faint Room Context Watermarks -->
+      <text x="128.0" y="176.0" text-anchor="middle" font-size="6.8" font-weight="700" fill="#64748b">COCINA</text>
+      <text x="168.3" y="60.8" text-anchor="middle" font-size="5.1" font-weight="700" fill="#646e73">DESCANSO P.4</text>
+      <text x="256.4" y="51.9" text-anchor="middle" font-size="5.6" font-weight="700" fill="#2b673c">BAÑO</text>
+      <text x="292.0" y="54.5" text-anchor="middle" font-size="5.0" font-weight="700" fill="#475569">LAV.</text>
+      <text x="357.4" y="57.2" text-anchor="middle" font-size="6.4" font-weight="700" fill="#64748b">RECÁMARA</text>
+      <text x="259.7" y="107.3" text-anchor="middle" font-size="5.8" font-weight="700" fill="#64748b">PASILLO</text>
+      <text x="262.0" y="167.0" text-anchor="middle" font-size="6.8" font-weight="700" fill="#64748b">COMEDOR</text>
+      <text x="357.4" y="170.0" text-anchor="middle" font-size="6.8" font-weight="700" fill="#64748b">SALA</text>
+
+      <!-- TRUE 1:1 24" OSB WALKWAY: EAST FIRST (124",74" -> 174",74"), THEN SOUTH (174",74" -> 174",213.5") ONTO NORTH PLATFORM! -->
+      <polyline points="177.8,88.8 210.8,88.8 210.8,180.9" fill="none" stroke="#d9b86c" stroke-width="15.8" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="0.82"/>
+      <polyline points="177.8,88.8 210.8,88.8 210.8,180.9" fill="none" stroke="#9a5b06" stroke-width="1.2" stroke-dasharray="4,2"/>
+
+      <!-- Outside Door 4 24"x36" Clear Hatch at (112", 74") NW + Left Callout -->
+      <rect x="162.0" y="77.0" width="15.8" height="23.8" fill="#fcf7eb" stroke="#9a5b06" stroke-width="1.6"/>
+      <line x1="92" y1="88.8" x2="162.0" y2="88.8" stroke="#9a5b06" stroke-width="1.0"/>
+      <rect x="13" y="64" width="79" height="31" rx="3" fill="#fcf7eb" stroke="#9a5b06" stroke-width="1.0"/>
+      <text x="52.5" y="73.5" text-anchor="middle" font-size="5.9" font-weight="700" fill="#9a5b06">ESCOTILLA 24×36"</text>
+      <text x="52.5" y="81.8" text-anchor="middle" font-size="5.1" font-weight="700" fill="#7c2d12">Afuera P.4 (PAUSA 3)</text>
+      <text x="52.5" y="89.8" text-anchor="middle" font-size="4.8" fill="#525d63">Tapa 3/4" + empaque (0 fibra)</text>
+
+      <!-- #9 ASW Hatch Switch at (138", 74") + Top Pill -->
+      <rect x="183.6" y="85.3" width="7.0" height="7.0" rx="1.3" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.3"/>
+      <line x1="187.1" y1="85.3" x2="187.1" y2="45" stroke="#6b21a8" stroke-width="0.9"/>
+      <rect x="150" y="32" width="74" height="13" rx="2.5" fill="#f3e8ff" stroke="#6b21a8" stroke-width="0.85"/>
+      <text x="187.0" y="40.6" text-anchor="middle" font-size="5.6" font-weight="700" fill="#6b21a8">#9 ASW Apagador</text>
+
+      <!-- JB-KIT (84", 152") IN KITCHEN ON WEST (LEFT OF HATCH & LEFT OF F1!) + West Callout -->
+
+
+<line x1="108" y1="140.3" x2="146.16" y2="133.06" stroke="#1b5670" stroke-width="1.0"/>
+      <rect x="13" y="124" width="95" height="31" rx="3" fill="#e1edf2" stroke="#1b5670" stroke-width="1.0"/>
+      <text x="60.5" y="133.5" text-anchor="middle" font-size="5.8" font-weight="700" fill="#1b5670">Zona de cocina · ver E-06A</text>
+      <text x="60.5" y="141.8" text-anchor="middle" font-size="5.1" fill="#1e293b">Cajas oeste / sur / iluminación</text>
+      <text x="60.5" y="149.8" text-anchor="middle" font-size="5.0" font-weight="700" fill="#1b5670">-&gt; Subtablero Comedor</text>
+
+      <!-- Dining Subpanel Reference on Dining West Wall (147", 213.75") -->
+      <rect x="193.0" y="176.0" width="4.8" height="11.0" fill="#1b5670" stroke="#111416" stroke-width="0.9"/>
+      <line x1="92" y1="181.5" x2="193.0" y2="181.5" stroke="#1b5670" stroke-width="0.8" stroke-dasharray="2,1.5"/>
+      <rect x="13" y="169" width="79" height="14" rx="2.5" fill="#e1edf2" stroke="#1b5670" stroke-width="0.8"/>
+      <text x="52.5" y="178.0" text-anchor="middle" font-size="5.2" font-weight="700" fill="#1b5670">SUBTABLERO DEL COMEDOR</text>
+
+      <!-- 30"x30" North Service Platform (174", 228.5") + F1 Furnace (174", 258") in SW Dining -->
+      <rect x="200.9" y="180.9" width="19.8" height="19.8" rx="2" fill="#ede9fe" stroke="#6b21a8" stroke-width="1.2" stroke-dasharray="3,1.8"/>
+      <rect x="200.9" y="200.7" width="19.8" height="19.1" rx="2.5" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.6"/>
+      <text x="210.8" y="212.3" text-anchor="middle" font-size="5.5" font-weight="700" fill="#6b21a8">F1</text>
+      <path d="M 200.9 210.3 Q 196.3 202.4 195.4 187.0" fill="none" stroke="#6b21a8" stroke-width="1.1" stroke-dasharray="3,2"/>
+
+      <!-- Platform & F1 Callouts (Cleanly Stacked in Dining Right of F1 — Zero Line Collision) -->
+      <line x1="220.7" y1="186.9" x2="232" y2="184" stroke="#6b21a8" stroke-width="0.9"/>
+      <rect x="232" y="177" width="96" height="13" rx="2.5" fill="#ede9fe" stroke="#6b21a8" stroke-width="0.8"/>
+      <text x="280.0" y="185.6" text-anchor="middle" font-size="5.4" font-weight="700" fill="#6b21a8">Plataforma Norte 30"×30"</text>
+
+      <!-- #16 AREC GFCI at Service Platform -->
+      <rect x="218.1" y="185.9" width="6.6" height="6.6" rx="1.2" fill="#eaf4ee" stroke="#2b673c" stroke-width="1.3"/>
+      <line x1="224.7" y1="189.2" x2="232" y2="199" stroke="#2b673c" stroke-width="0.9"/>
+      <rect x="232" y="192" width="142" height="13" rx="2.5" fill="#eaf4ee" stroke="#2b673c" stroke-width="0.8"/>
+      <text x="303.0" y="200.6" text-anchor="middle" font-size="5.2" font-weight="700" fill="#2b673c">#16 AREC GFCI (&lt;=25ft, LINE, LOAD encintado)</text>
+
+      <!-- F1 + F1-DISC (#15) Callout -->
+      <line x1="220.7" y1="210.3" x2="232" y2="218" stroke="#6b21a8" stroke-width="1.0"/>
+      <rect x="232" y="208" width="132" height="24" rx="3" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.1"/>
+      <text x="298.0" y="217.8" text-anchor="middle" font-size="5.9" font-weight="700" fill="#6b21a8">F1 CALEFACTOR (174", 258")</text>
+      <text x="298.0" y="226.5" text-anchor="middle" font-size="5.1" fill="#6b21a8">#15 NEXT 20A + F1-DISC (SO Comedor)</text>
+
+      <!-- Walkway Callout Pill + ALED-1 / ALED-2 -->
+      <circle cx="199.0" cy="88.8" r="4.6" fill="#fef08a" stroke="#9a5b06" stroke-width="1.0"/>
+      <text x="199.0" y="90.6" text-anchor="middle" font-size="4.6" font-weight="700" fill="#15181a">L1</text>
+      <rect x="187.0" y="94.8" width="25" height="8" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+      <text x="199.0" y="100.6" text-anchor="middle" font-size="4.9" font-weight="700" fill="#9a5b06">ALED-1</text>
+
+      <circle cx="210.8" cy="163.0" r="4.6" fill="#fef08a" stroke="#9a5b06" stroke-width="1.0"/>
+      <text x="210.8" y="164.8" text-anchor="middle" font-size="4.6" font-weight="700" fill="#15181a">L2</text>
+      <rect x="216.8" y="159.0" width="26" height="8.5" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+      <text x="229.8" y="165.0" text-anchor="middle" font-size="4.9" font-weight="700" fill="#9a5b06">ALED-2</text>
+
+      <line x1="210.8" y1="138.0" x2="234" y2="145.5" stroke="#9a5b06" stroke-width="0.9"/>
+      <rect x="234" y="139" width="196" height="13" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="#9a5b06" stroke-width="0.8"/>
+      <text x="332.0" y="147.6" text-anchor="middle" font-size="5.0" font-weight="700" fill="#5c3b00">PASILLO OSB 24" (Este -&gt; Sur · 15.8 pies &lt;= 20 pies CMC §304.4)</text>
+
+      <!-- JB-BATH (243", 44") in Bathroom +JB-COMMON (310", 128") in Hallway + BED-CL-LV + Right Callout Stack -->
+
+
+      <polygon points="311.2,86.2 315.2,90.2 311.2,94.2 307.2,90.2" fill="#fcf7eb" stroke="#9a5b06" stroke-width="1.2"/>
+
+<line x1="256.38" y1="84.88" x2="420" y2="52" stroke="#2b673c" stroke-width="0.85" stroke-dasharray="3,1.8"/>
+      <rect x="420" y="38" width="126" height="27" rx="3" fill="#eaf4ee" stroke="#2b673c" stroke-width="0.95"/>
+      <text x="483.0" y="48.5" text-anchor="middle" font-size="5.5" font-weight="700" fill="#2b673c">JB-BATH · #13 · #19 libre</text>
+      <text x="483.0" y="57.8" text-anchor="middle" font-size="5.0" fill="#363d42">BLT + BFAN + ramal T1 sep.</text>
+
+      <line x1="328.32" y1="111.28" x2="420" y2="88" stroke="#9a5b06" stroke-width="0.85" stroke-dasharray="3,1.8"/>
+      <rect x="420" y="70" width="126" height="34" rx="3" fill="#fcf7eb" stroke="#9a5b06" stroke-width="0.95"/>
+      <text x="483.0" y="80.2" text-anchor="middle" font-size="5.4" font-weight="700" fill="#9a5b06">JB-COMMON · #10 (modelo)</text>
+      <text x="483.0" y="89.0" text-anchor="middle" font-size="4.9" fill="#363d42">Comedor #17 · Rec/Pas #10</text>
+      <text x="483.0" y="97.8" text-anchor="middle" font-size="4.9" font-weight="700" fill="#9a5b06">+ BED-CL-LV (Clóset NO abierto)</text>
+
+      <rect x="420" y="109" width="126" height="25" rx="3" fill="#edf0f1" stroke="#525d63" stroke-width="0.9" stroke-dasharray="3,2"/>
+      <text x="483.0" y="119.2" text-anchor="middle" font-size="5.2" font-weight="700" fill="#525d63">Luces anteriores: rastrear</text>
+      <text x="483.0" y="128.0" text-anchor="middle" font-size="4.9" fill="#525d63">Conservar solo luz antigua de lavandería</text>
+
+      <!-- 10-Yr Sealed Smoke/CO Markers at True 1:1 Coordinates -->
+      <circle cx="259.7" cy="115.9" r="4.1" fill="#fef08a" stroke="#9a5b06" stroke-width="1.1"/>
+      <rect x="264.7" y="111.9" width="27" height="7.5" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+      <text x="265.7" y="117.5" font-size="4.9" font-weight="700" fill="#9a5b06">SM-HALL</text>
+
+      <circle cx="354.7" cy="84.9" r="4.1" fill="#fef08a" stroke="#9a5b06" stroke-width="1.1"/>
+      <rect x="324.7" y="80.9" width="25" height="7.5" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+      <text x="348.7" y="86.5" text-anchor="end" font-size="4.9" font-weight="700" fill="#9a5b06">SM-BED</text>
+
+      <circle cx="357.4" cy="183.9" r="4.1" fill="#fef08a" stroke="#9a5b06" stroke-width="1.1"/>
+      <rect x="362.4" y="179.9" width="25" height="7.5" rx="2" fill="#ffffff" fill-opacity="0.95"/>
+      <text x="363.4" y="185.5" font-size="4.9" font-weight="700" fill="#9a5b06">SM-LIV</text>
+
+      <!-- True 1:1 Graphical Scale Bar & LED Blocking Note -->
+      <rect x="16" y="246" width="31.7" height="4.2" fill="#1b5670" stroke="#15181a" stroke-width="0.6"/>
+      <rect x="47.7" y="246" width="31.7" height="4.2" fill="#ffffff" stroke="#15181a" stroke-width="0.6"/>
+      <rect x="79.4" y="246" width="31.7" height="4.2" fill="#1b5670" stroke="#15181a" stroke-width="0.6"/>
+      <text x="16" y="258" font-size="5.0" fill="#363d42">0</text>
+      <text x="47.7" y="258" text-anchor="middle" font-size="5.0" fill="#363d42">4 ft</text>
+      <text x="79.4" y="258" text-anchor="middle" font-size="5.0" fill="#363d42">8 ft</text>
+      <text x="111.1" y="258" text-anchor="middle" font-size="5.0" fill="#363d42">12 ft</text>
+      <text x="126" y="254" font-size="5.2" font-weight="700" fill="#1b5670">ESCALA 1:1 (scaleX===scaleY)</text>
+      <text x="396" y="254" text-anchor="middle" font-size="5.1" fill="#525d63">2x LEDs cerrados en 2×4 (&gt;=1.5" bajo techo)</text>
+
+      <!-- 10-Yr Sealed Smoke/CO Panel (Right) -->
+      <rect x="560" y="8" width="180" height="256" rx="4" fill="#fafbfa" stroke="#1b5670" stroke-width="1.3"/>
+      <text x="650" y="25" text-anchor="middle" font-size="8.0" font-weight="700" fill="#1b5670">#12 HUMO Y CO 120V (14/3)</text>
+      <line x1="568" y1="32" x2="732" y2="32" stroke="#d7dde0"/>
+      <text x="570" y="47" font-size="6.8" font-weight="700" fill="#2b673c">2025 SFHC §911 · BRN115AFCS</text>
+      <text x="570" y="61" font-size="6.4" fill="#363d42">• Caja de alarmas -> bajadas 14/3 techo</text>
+      <text x="570" y="75" font-size="6.4" fill="#363d42">• SM-BED: Recámara (392", 68")</text>
+      <text x="570" y="89" font-size="6.4" fill="#363d42">• SM-HALL: Pasillo (248", 115")</text>
+      <text x="570" y="103" font-size="6.4" fill="#363d42">• SM-LIV: Sala (396", 218")</text>
+      <text x="570" y="117" font-size="6.4" fill="#363d42">• &gt;= 10 pies de estufa de gas</text>
+      <g transform="translate(650,196)">
+        <circle cx="0" cy="0" r="15" fill="#ffffff" stroke="#1b5670" stroke-width="1.3"/>
+        <polygon points="0,-12 3.5,-2 0,-4.5 -3.5,-2" fill="#1b5670"/>
+        <polygon points="0,12 3.5,2 0,4.5 -3.5,2" fill="#cbd2d5"/>
+        <line x1="-11" y1="0" x2="11" y2="0" stroke="#1b5670" stroke-width="0.9"/>
+        <text x="0" y="-18" text-anchor="middle" font-size="8" font-weight="700" fill="#1b5670">N</text>
+        <text x="0" y="24" text-anchor="middle" font-size="7.2" font-weight="700" fill="#525d63">S</text>
+        <text x="19" y="2.5" text-anchor="start" font-size="7.2" font-weight="700" fill="#525d63">E</text>
+        <text x="-19" y="2.5" text-anchor="end" font-size="7.2" font-weight="700" fill="#525d63">O</text>
+      </g>
+    </svg></div>
+  <div class="card" style="margin-top:4px;">
+    <h2>Cajas modeladas, ramales propuestos y alarmas interconectadas #12</h2>
+    <ul class="steps">
+      <li><strong>#15 Calefactor F1 (20A · 12/2 · NEXT):</strong> Ubicado en (X=174", Y=258") con plataforma Norte 30"×30" y pasillo OSB 24" de 15.8 pies (<=20 pies CMC §304.4). Desconectador local F1-DISC junto al equipo.</li>
+      <li><strong>Contactos y luces del ático.</strong> #16 alimenta el contacto AREC de servicio independientemente de F1. #9 alimenta el apagador ASW y las dos luces del ático. Conservar aparte la luz del descanso común.</li>
+      <li><strong>Tiras Guardacables 1×2 (CEC 334.23 / 320.23(A)):</strong> Fijar tiras de madera 1×2 sin tratar solo en vigas de plafón (0 tornillos al techo, altura >= cable, medir tramos en obra).</li><li><strong>7 Cajas Ático y #12 Humo/CO 120V:</strong> JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY, JB-COMMON y la caja de alarmas (7ª) son las siete cajas modeladas (siete fijadas); verificar capacidad y acceso. <b>ABIERTO: se recomiendan hasta tres cajas más en el ático (alumbrado, comedor y sala, E-06A); aún no aceptado.</b> Circuito #12 (BRN115AFCS) alimenta alarmas 120V con 14/3 por techo (SM-BED, SM-HALL, SM-LIV según SFHC §911).</li>
+    </ul>
+  </div>
+  <div class="ftr"><span>1231 11th Ave · Unidad 4 · 4 dic 2026 · Planeación / restricciones vigentes · Dibujos de esta hoja: fuente modelo y especificación, no cinta.</span><span>Confirmar en obra las medidas indicadas en el plano.</span></div>
+</section>
+
+</body>
+</html>

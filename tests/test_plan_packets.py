@@ -146,6 +146,24 @@ class PlanPacketTests(unittest.TestCase):
                 f = ps.out / f"index-{lang}.html"
                 self.assertEqual(f.read_text(encoding="utf-8"), ps.index_html(lang), msg=f"{f.name} is stale")
 
+    def test_cover_reads_rulings_and_open_items_inside_drawings(self):
+        """A ruling tag or an OPEN line printed only inside an SVG drawing, wrapped over several <text> lines,
+        reaches the cover; plain HTML lines still do; an OPEN line is not listed as locked."""
+        sheet = ('<section id="X-01"><h1>Sheet</h1><p>Two dimmers [RUL-20261206-24].</p>'
+                 '<svg viewBox="0 0 10 10"><text x="1" y="1">Top 9 and 10: Spare conduits: more than one (owner,</text>'
+                 '<text x="1" y="2">[RUL-20261206-22]).</text>'
+                 '<text x="1" y="3">OPEN: recommended two 1-1/4 in. EMT, sized by the electrician; not yet</text>'
+                 '<text x="1" y="4">accepted.</text><text x="1" y="5">ABIERTO</text></svg></section>')
+        locked = bpp.locked_lines([sheet], "en", r"\[RUL-\d{8}-\d+")
+        self.assertIn("Two dimmers [RUL-20261206-24].", locked)
+        self.assertIn("Top 9 and 10: Spare conduits: more than one (owner, [RUL-20261206-22]).", locked)
+        self.assertFalse(any("OPEN: recommended" in t for t in locked), locked)
+        self.assertEqual(bpp.open_lines([sheet], "en"),
+                         ["OPEN: recommended two 1-1/4 in. EMT, sized by the electrician; not yet accepted"])
+        no_svg = sheet.split("<svg")[0] + "</section>"
+        self.assertNotIn("Top 9 and 10: Spare conduits: more than one (owner, [RUL-20261206-22]).",
+                         bpp.locked_lines([no_svg], "en", r"\[RUL-\d{8}-\d+"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,516 @@
+{
+ "2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.html": {
+  "sheets": 16,
+  "not_fit": [],
+  "small": {
+   "min_svg_font_css_px": 11.11,
+   "min_svg_font_pt": 8.33,
+   "text": "Seen from the dining room. Your left is south."
+  },
+  "fonts": [
+   {
+    "i": 1,
+    "id": "",
+    "min_pt": 4.98,
+    "below_8pt": 107,
+    "texts": 113,
+    "sample": "SM-HALL"
+   },
+   {
+    "i": 2,
+    "id": "",
+    "min_pt": 4.49,
+    "below_8pt": 136,
+    "texts": 140,
+    "sample": "HOLD 2"
+   },
+   {
+    "i": 3,
+    "id": "E-02A",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 174,
+    "sample": "Unit 4 · E-02A · Dining Subpanel · sheet"
+   },
+   {
+    "i": 4,
+    "id": "E-02A-directory",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 185,
+    "sample": "Unit 4 · E-02A · Dining Subpanel · sheet"
+   },
+   {
+    "i": 5,
+    "id": "E-02A-notes",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 46,
+    "sample": "Unit 4 · E-02A · Dining Subpanel · sheet"
+   },
+   {
+    "i": 6,
+    "id": "E-02A-open",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 32,
+    "sample": "Unit 4 · E-02A · Dining Subpanel · sheet"
+   },
+   {
+    "i": 7,
+    "id": "E-02A-field",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 40,
+    "sample": "Unit 4 · E-02A · Dining Subpanel · sheet"
+   },
+   {
+    "i": 8,
+    "id": "",
+    "min_pt": 3.55,
+    "below_8pt": 68,
+    "texts": 71,
+    "sample": "13\"–27.5\" N × 53\"–121.5\" NO SCREWS + PLA"
+   },
+   {
+    "i": 9,
+    "id": "",
+    "min_pt": 4.92,
+    "below_8pt": 60,
+    "texts": 63,
+    "sample": "20 spaces"
+   },
+   {
+    "i": 10,
+    "id": "E-04A",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 82,
+    "sample": "1231 11th Avenue · Unit 4   /   E-04A   "
+   },
+   {
+    "i": 11,
+    "id": "",
+    "min_pt": 5.29,
+    "below_8pt": 48,
+    "texts": 51,
+    "sample": "Via JB-BATH (Tisa Pin Verified)"
+   },
+   {
+    "i": 12,
+    "id": "",
+    "min_pt": 4.6,
+    "below_8pt": 64,
+    "texts": 70,
+    "sample": "L1"
+   },
+   {
+    "i": 13,
+    "id": "E-06A",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 52,
+    "sample": "1231 11th Avenue · Unit 4   /   E-06A   "
+   },
+   {
+    "i": 14,
+    "id": "E-06A-routes",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 38,
+    "sample": "1231 11th Avenue · Unit 4 / E-06A / 2026"
+   },
+   {
+    "i": 15,
+    "id": "E-06A-branches",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 60,
+    "sample": "1231 11th Avenue · Unit 4 / E-06A / 2026"
+   },
+   {
+    "i": 16,
+    "id": "E-06A-kitchen",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 49,
+    "sample": "1231 11th Avenue · Unit 4 / E-06A / 2026"
+   }
+  ]
+ },
+ "2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.html": {
+  "sheets": 16,
+  "not_fit": [],
+  "small": {
+   "min_svg_font_css_px": 11.11,
+   "min_svg_font_pt": 8.33,
+   "text": "Visto desde el comedor. Tu izquierda es el sur."
+  },
+  "fonts": [
+   {
+    "i": 1,
+    "id": "",
+    "min_pt": 4.98,
+    "below_8pt": 107,
+    "texts": 113,
+    "sample": "SM-HALL"
+   },
+   {
+    "i": 2,
+    "id": "",
+    "min_pt": 4.49,
+    "below_8pt": 136,
+    "texts": 140,
+    "sample": "HOLD 2"
+   },
+   {
+    "i": 3,
+    "id": "E-02A",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 177,
+    "sample": "Unidad 4 · E-02A · Subtablero del Comedo"
+   },
+   {
+    "i": 4,
+    "id": "E-02A-directory",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 185,
+    "sample": "Unidad 4 · E-02A · Subtablero del Comedo"
+   },
+   {
+    "i": 5,
+    "id": "E-02A-notes",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 46,
+    "sample": "Unidad 4 · E-02A · Subtablero del Comedo"
+   },
+   {
+    "i": 6,
+    "id": "E-02A-open",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 33,
+    "sample": "Unidad 4 · E-02A · Subtablero del Comedo"
+   },
+   {
+    "i": 7,
+    "id": "E-02A-field",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 40,
+    "sample": "Unidad 4 · E-02A · Subtablero del Comedo"
+   },
+   {
+    "i": 8,
+    "id": "",
+    "min_pt": 3.55,
+    "below_8pt": 68,
+    "texts": 71,
+    "sample": "13\"–27.5\" N of SE × 53\"–121.5\" NO SCREWS"
+   },
+   {
+    "i": 9,
+    "id": "",
+    "min_pt": 4.92,
+    "below_8pt": 60,
+    "texts": 63,
+    "sample": "20 espacios"
+   },
+   {
+    "i": 10,
+    "id": "E-04A",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 82,
+    "sample": "1231 11th Avenue · Unit 4   /   E-04A   "
+   },
+   {
+    "i": 11,
+    "id": "",
+    "min_pt": 5.29,
+    "below_8pt": 50,
+    "texts": 53,
+    "sample": "Via JB-BATH (Tisa Pin Verified)"
+   },
+   {
+    "i": 12,
+    "id": "",
+    "min_pt": 4.6,
+    "below_8pt": 64,
+    "texts": 70,
+    "sample": "L1"
+   },
+   {
+    "i": 13,
+    "id": "E-06A",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 52,
+    "sample": "1231 11th Avenue · Unit 4   /   E-06A   "
+   },
+   {
+    "i": 14,
+    "id": "E-06A-routes",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 38,
+    "sample": "1231 11th Avenue · Unit 4 / E-06A / 2026"
+   },
+   {
+    "i": 15,
+    "id": "E-06A-branches",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 60,
+    "sample": "1231 11th Avenue · Unit 4 / E-06A / 2026"
+   },
+   {
+    "i": 16,
+    "id": "E-06A-kitchen",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 49,
+    "sample": "1231 11th Avenue · Unit 4 / E-06A / 2026"
+   }
+  ]
+ },
+ "2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.html": {
+  "sheets": 7,
+  "not_fit": [],
+  "small": {
+   "min_svg_font_css_px": 11.42,
+   "min_svg_font_pt": 8.57,
+   "text": "Seen from the dining room. Your left is south."
+  },
+  "fonts": [
+   {
+    "i": 1,
+    "id": "DS-01",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 177,
+    "sample": "1231 11th Ave Unit 4 · Dining Subpanel p"
+   },
+   {
+    "i": 2,
+    "id": "DS-02",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 189,
+    "sample": "1231 11th Ave Unit 4 · Dining Subpanel p"
+   },
+   {
+    "i": 3,
+    "id": "DS-03",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 50,
+    "sample": "1231 11th Ave Unit 4 · Dining Subpanel p"
+   },
+   {
+    "i": 4,
+    "id": "DS-04",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 36,
+    "sample": "1231 11th Ave Unit 4 · Dining Subpanel p"
+   },
+   {
+    "i": 5,
+    "id": "DS-05",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 44,
+    "sample": "1231 11th Ave Unit 4 · Dining Subpanel p"
+   },
+   {
+    "i": 6,
+    "id": "DS-06",
+    "min_pt": 4.5,
+    "below_8pt": 32,
+    "texts": 38,
+    "sample": "LIVE PLAN"
+   },
+   {
+    "i": 7,
+    "id": "DS-07",
+    "min_pt": 4.5,
+    "below_8pt": 31,
+    "texts": 37,
+    "sample": "LIVE PLAN"
+   }
+  ]
+ },
+ "2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.html": {
+  "sheets": 7,
+  "not_fit": [],
+  "small": {
+   "min_svg_font_css_px": 11.42,
+   "min_svg_font_pt": 8.57,
+   "text": "Visto desde el comedor. Tu izquierda es el sur."
+  },
+  "fonts": [
+   {
+    "i": 1,
+    "id": "DS-01",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 180,
+    "sample": "1231 11th Ave Unidad 4 · Plano del Subta"
+   },
+   {
+    "i": 2,
+    "id": "DS-02",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 189,
+    "sample": "1231 11th Ave Unidad 4 · Plano del Subta"
+   },
+   {
+    "i": 3,
+    "id": "DS-03",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 50,
+    "sample": "1231 11th Ave Unidad 4 · Plano del Subta"
+   },
+   {
+    "i": 4,
+    "id": "DS-04",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 37,
+    "sample": "1231 11th Ave Unidad 4 · Plano del Subta"
+   },
+   {
+    "i": 5,
+    "id": "DS-05",
+    "min_pt": 8,
+    "below_8pt": 0,
+    "texts": 44,
+    "sample": "1231 11th Ave Unidad 4 · Plano del Subta"
+   },
+   {
+    "i": 6,
+    "id": "DS-06",
+    "min_pt": 4.5,
+    "below_8pt": 32,
+    "texts": 38,
+    "sample": "VER EN VIVO"
+   },
+   {
+    "i": 7,
+    "id": "DS-07",
+    "min_pt": 4.5,
+    "below_8pt": 31,
+    "texts": 37,
+    "sample": "VER EN VIVO"
+   }
+  ]
+ },
+ "2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.html": {
+  "sheets": 5,
+  "not_fit": [],
+  "small": {
+   "min_svg_font_css_px": 99,
+   "min_svg_font_pt": 74.25,
+   "text": ""
+  },
+  "fonts": [
+   {
+    "i": 1,
+    "id": "ke-01",
+    "min_pt": 4.35,
+    "below_8pt": 60,
+    "texts": 65,
+    "sample": "E1"
+   },
+   {
+    "i": 2,
+    "id": "ke-02",
+    "min_pt": 3.32,
+    "below_8pt": 65,
+    "texts": 70,
+    "sample": "NO HORIZ. STUD BORE"
+   },
+   {
+    "i": 3,
+    "id": "ke-03",
+    "min_pt": 4.5,
+    "below_8pt": 53,
+    "texts": 59,
+    "sample": "LIVE GUIDE"
+   },
+   {
+    "i": 4,
+    "id": "ke-04",
+    "min_pt": 4.5,
+    "below_8pt": 45,
+    "texts": 50,
+    "sample": "LIVE GUIDE"
+   },
+   {
+    "i": 5,
+    "id": "ke-05",
+    "min_pt": 4.5,
+    "below_8pt": 44,
+    "texts": 49,
+    "sample": "LIVE GUIDE"
+   }
+  ]
+ },
+ "2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.html": {
+  "sheets": 5,
+  "not_fit": [],
+  "small": {
+   "min_svg_font_css_px": 99,
+   "min_svg_font_pt": 74.25,
+   "text": ""
+  },
+  "fonts": [
+   {
+    "i": 1,
+    "id": "ke-01",
+    "min_pt": 4.35,
+    "below_8pt": 60,
+    "texts": 65,
+    "sample": "E1"
+   },
+   {
+    "i": 2,
+    "id": "ke-02",
+    "min_pt": 3.27,
+    "below_8pt": 65,
+    "texts": 70,
+    "sample": "53\"–121.5\" 0 TORN."
+   },
+   {
+    "i": 3,
+    "id": "ke-03",
+    "min_pt": 4.5,
+    "below_8pt": 53,
+    "texts": 59,
+    "sample": "LIVE GUIDE"
+   },
+   {
+    "i": 4,
+    "id": "ke-04",
+    "min_pt": 4.5,
+    "below_8pt": 45,
+    "texts": 50,
+    "sample": "LIVE GUIDE"
+   },
+   {
+    "i": 5,
+    "id": "ke-05",
+    "min_pt": 4.5,
+    "below_8pt": 44,
+    "texts": 49,
+    "sample": "LIVE GUIDE"
+   }
+  ]
+ }
+}

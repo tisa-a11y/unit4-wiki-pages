@@ -130,8 +130,8 @@
         severity: 'HIGH',
         title_en: "East Wall Subpanel & Riser Hold (No Screws 53\"–121-1/2\")",
         title_es: "Espera Subpanel Comedor Muro Este (Sin Tornillos 53\"–121-1/2\")",
-        en: "Subpanel (80A #4 Cu feeder locked; side notches held) & 15 vertical home runs sit at 13\"–27-1/2\" N × 53\"–121-1/2\" AFF — armor in 1/16\" steel plates and drive zero screws.",
-        es: "El Subpanel Comedor (alimentador 80A #4 Cu fijo; muescas en pausa) y 15 subidas quedan en 13\"–27-1/2\" N × 53\"–121-1/2\" AFF — cubrir con placas 1/16\" y cero tornillos."
+        en: "Subpanel (80A #4 Cu feeder locked; side notches held) & the vertical home runs sit at 13\"–27-1/2\" N × 53\"–121-1/2\" AFF — armor in 1/16\" steel plates and drive zero screws.",
+        es: "El Subpanel Comedor (alimentador 80A #4 Cu fijo; muescas en pausa) y las subidas quedan en 13\"–27-1/2\" N × 53\"–121-1/2\" AFF — cubrir con placas 1/16\" y cero tornillos."
       },
       {
         id: 'clash-west-alcove-and-chase',

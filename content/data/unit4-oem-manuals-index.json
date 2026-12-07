@@ -763,7 +763,7 @@
       "source_kind": "official_manufacturer_pdf",
       "official_url": "https://www.eaton.com/us/en-us/skuPage.BRP20L125G.html",
       "download_url": "https://www.crescentelectric.com/globalassets/catalogs/enterprise-catalog/resources/140453_eaton_brp20l125g_specification_sheet.pdf",
-      "unit4_rough_in_notes": "Subpanel: 20 spaces (15 active #1–#10, #12 SMOKE-LT, #13–#16 + 5 spares #11,#17–#20); 65\" AFF centerline (54\"–76\" cover); Kitchen backside 13\"–27-1/2\" N x 53\"–121-1/2\" AFF RED NO-SCREW & STEEL-PLATE RISER ZONE.",
+      "unit4_rough_in_notes": "Subpanel: 20 spaces (panel schedule: whole-unit electrical sheet E-02A); 65\" AFF centerline (54\"–76\" cover); Kitchen backside 13\"–27-1/2\" N x 53\"–121-1/2\" AFF RED NO-SCREW & STEEL-PLATE RISER ZONE.",
       "smb_path": "manuals/Eaton-BRP20L125G-Spec-Sheet.pdf",
       "wiki_path": "./documents/manuals/Eaton-BRP20L125G-Spec-Sheet.pdf",
       "wiki_public_url": "https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Eaton-BRP20L125G-Spec-Sheet.pdf",

@@ -719,9 +719,9 @@
               '<ul class="u4h-info-list">' +
                 "<li><strong>" + L("Solid North partition (zero cabinets):", "Muro Norte sólido (sin gabinetes):", "Сплошная северная перегородка (без шкафов):") + "</strong> " +
                   L(
-                    "SW-ENTRY 3-gang light switch sits 6\" West of NE corner (48\" high); the 29-1/2\" Hallway opening is around the corner on the East wall.",
-                    "El apagador triple SW-ENTRY queda a 6\" al Oeste de la esquina NE (48\" alto); el paso de 29-1/2\" al pasillo está en el Muro Este.",
-                    "Тройной выключатель SW-ENTRY расположен в 6\" к западу от СВ угла (высота 48\"); проём 29-1/2\" в коридор находится на восточной стене."
+                    "SW-ENTRY 2-gang box, two dimmers (main ceiling light, sink pendants), sits 6\" West of NE corner (48\" high); the 29-1/2\" Hallway opening is around the corner on the East wall.",
+                    "La caja doble SW-ENTRY con dos atenuadores (luz principal del techo, colgantes del fregadero) queda a 6\" al Oeste de la esquina NE (48\" alto); el paso de 29-1/2\" al pasillo está en el Muro Este.",
+                    "Двойная коробка SW-ENTRY с двумя диммерами (основной потолочный свет, подвесы над мойкой) расположена в 6\" к западу от СВ угла (высота 48\"); проём 29-1/2\" в коридор находится на восточной стене."
                   ) + "</li>" +
                 "<li><strong>" + L("Behind North wall:", "Atrás del muro:", "За северной стеной:") + "</strong> " +
                   L(
@@ -873,7 +873,7 @@
         "</div>" +
         stepPills +
         inner +
-        renderCanonical5SlotSummary("Stand inside Kitchen; measure East & South runs from SE inside corner 0\" and West range wall from SW jog 0\" (+t off bare subfloor).", "Laser level, 25-ft tape, blue painter's tape, story pole, and 1/16\" steel protection plates for East 13\"\u201327.5\" N \u00d7 53\"\u2013121.5\" AFF.", ["Blue-tape full L-layout (36\" corner, 12\" trash, 24\" finished-front DW, 30\" sink, 18\" E-B2, 28\" fridge).", "Verify >= 32\"\u201336\" clear walkway and South casing clearance <= 114\" W.", "Armor East 13\"\u201327.5\" N \u00d7 53\"\u2013121.5\" AFF subpanel & riser zone before hanging E-U2."], "Never drive cabinet or drywall screws into East 13\"\u201327.5\" N \u00d7 53\"\u2013121.5\" AFF behind Subpanel and its 15 vertical home runs.", "Full-L blue-tape mockup and South window centerline photographed with readable tape measure.", "kitchen-floor-plan") + pager +
+        renderCanonical5SlotSummary("Stand inside Kitchen; measure East & South runs from SE inside corner 0\" and West range wall from SW jog 0\" (+t off bare subfloor).", "Laser level, 25-ft tape, blue painter's tape, story pole, and 1/16\" steel protection plates for East 13\"\u201327.5\" N \u00d7 53\"\u2013121.5\" AFF.", ["Blue-tape full L-layout (36\" corner, 12\" trash, 24\" finished-front DW, 30\" sink, 18\" E-B2, 28\" fridge).", "Verify >= 32\"\u201336\" clear walkway and South casing clearance <= 114\" W.", "Armor East 13\"\u201327.5\" N \u00d7 53\"\u2013121.5\" AFF subpanel & riser zone before hanging E-U2."], "Never drive cabinet or drywall screws into East 13\"\u201327.5\" N \u00d7 53\"\u2013121.5\" AFF behind Subpanel and its vertical home runs.", "Full-L blue-tape mockup and South window centerline photographed with readable tape measure.", "kitchen-floor-plan") + pager +
       "</div>";
 
     host.querySelectorAll("[data-step]").forEach(function (b) {
