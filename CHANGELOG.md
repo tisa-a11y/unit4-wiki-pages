@@ -5,6 +5,17 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-06 — Kitchen electrical save point: review fixes (PR 20 review, three blocking) (`unit4-d34.3`)
+
+- **What:**
+  - **Panel (blocking 1):** two room-outlet breakers per the owner's answer. `#10` feeds Bedroom, Hall and Living outlets only; `#17` (DINING-R, 20 A, 12/2) feeds Dining Room outlets D1 to D4. 16 active spaces, 4 open spares (#11, #18 to #20). Source: `details.js` (EN/ES/RU note) and `subpanel_dining` in the plan data; mirrored in the onsite page header, the panel-count pill and the layout-comparison workspace (`kitchen-electrical-renderer.js`). The #17 breaker supplier stays open in the plan data, as in the spec. Builder PDFs rebuilt: 26 and 26 pages, page 11 changed only; guide PDFs unchanged (20, 20).
+  - **Comparison workspace and plan data (blocking 2):** the entry box is a 2-gang box with two dimmers (main light, sink pendants), with no under-cabinet light anywhere; room outlets are 12/2 Romex fished from old-work boxes to JB-COMMON and left unconnected there, with no empty tube in any wall (slot text, whole-unit route #10, JB-COMMON, the tag schedule, the panel hold card, and the workspace box count, which no longer adds a 3-gang box). `E-U2` survives only as the east upper cabinet name.
+  - **Public airlock (blocking 3):** raw task ids, the task link, store and contractor names and store-return/delivery notes are gone from the plan data and the renderer. Holds print as text with no raw id. Two unread data keys renamed with them (`on_site_note`, `on_hand_70111_ft`, `rough_box_shortfalls_unit_wide`, `hvac_contractor_scope_circuits`, `medium: hvac_contractor_attic`); no code reads them.
+  - **Test:** `tests/test_kitchen_electrical_public_airlock.py` adds a backend-leak airlock over all 13 kitchen electrical consumers (the plan data, renderer and onsite page named): raw task ids (including one glued to a snake_case word, which a `\b` pattern misses), task links, vendor names, return and delivery notes. It fails closed on a missing or emptied consumer and on injection into every consumer; fixtures are assembled at run time.
+  - `SAVE-POINT.md`: branch name, builder PDF hashes and three stale known-gap lines corrected.
+- **Why:** Gemini-Carbon PR 20 review (2026-12-06), Blocking 1 to 3; owner rulings RUL-20261206-21, -22, -24, -25; `electrical/SPEC.md`; CLAUDE.md rule 3.
+- **Unchanged:** permit and inspection wording; the six open items.
+
 ## 2026-12-06 — Kitchen electrical R10 correction 2: save point (`unit4-d34.3`)
 
 - **What (`767c25b`, model revision `2026-12-06-ke-r10c2`):**

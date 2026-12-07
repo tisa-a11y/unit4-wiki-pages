@@ -1,6 +1,6 @@
 # Kitchen electrical plan: save point
 
-Model revision `2026-12-06-ke-r10c2` (R10 correction 2). Branch `codex/kitchen-electrical-update-20261204`. Bead `unit4-d34.3`.
+Model revision `2026-12-06-ke-r10c2` (R10 correction 2). Branch `codex/kitchen-electrical-save-point-public-20261206` (PR 20). Bead `unit4-d34.3`.
 
 This file is the pick-up point. It says what the plan holds now, how to change it and how to rebuild it. The commit that carries this file is the save point; read `git log -3` for its id.
 
@@ -10,8 +10,8 @@ Status: staged for the owner's review. Not published, not released for site work
 
 | Edition | Source of the print | PDF | Pages | sha256 (first 12) |
 |---|---|---|---|---|
-| Builder drawings, English | `builder-en.html` | `builder-en.pdf` | 26 | `0430c105332d` |
-| Builder drawings, Spanish | `builder-es.html` | `builder-es.pdf` | 26 | `a1a987342f60` |
+| Builder drawings, English | `builder-en.html` | `builder-en.pdf` | 26 | `22c529faa977` |
+| Builder drawings, Spanish | `builder-es.html` | `builder-es.pdf` | 26 | `a5cb7716c4cb` |
 | Illustrated guide, English | `diy-en.html` | `diy-en.pdf` | 20 | `c12fb6759c5a` |
 | Illustrated guide, Spanish | `diy-es.html` | `diy-es.pdf` | 20 | `e5595441c579` |
 
@@ -118,11 +118,11 @@ Two files are never hand-edited:
 
 - Blank area: builder west sheet ends on a third page that is about 85% blank (page 8); the guide's step 12 ends on a page about 70% blank (page 17); junction-box, circuit 9 and several text sheets leave the lower half blank. The north elevation is mostly empty wall because it has one device.
 - Every wall length and fixed-object position is from the Magicplan model, not a dated tape. The field cross-check figures on record have no date or method. The sheets say so; a taped set of wall lengths would replace the source lines.
-- The governing electrical SPEC on the project share (`electrical/SPEC.md`, lines 28, 53 and 130) still describes a 3-gang entry switch and an under-cabinet light. This work did not change it. Repo rule 4 puts the SPEC first for construction facts, so the SPEC needs the two owner rulings (`RUL-20261206-24`, `RUL-20261206-25`) written into it before this plan is published.
+- The governing electrical SPEC on the project share (`electrical/SPEC.md`) now carries the two owner rulings (`RUL-20261206-24`, `RUL-20261206-25`): a 2-gang entry box with two dimmers and no under-cabinet light (spec change installed on the owner's word, `RUL-20261206-35`).
 - The live project model is still R9. Promotion of the model keys and the refresh are separate steps (see `project-candidate/RELEASE-MAP.md`).
-- The live project's `site_state` and `status_sync` text still carries crew first names (12 lines) and the public model still carries five task ids that predate this work (lines 125, 175, 3811, 3847, 3858). The names are reworded in the public model on this branch; a refresh from the live project would bring them back and fail the new test until the projection rewords them.
+- The live project's `site_state` and `status_sync` text still carries crew first names (12 lines) and task ids. The public model on this branch carries neither: names are reworded, and holds print as text with no task id, vendor name or delivery note. A refresh from the live project would bring them back and fail `tests/test_kitchen_electrical_public_airlock.py` until the projection rewords them.
 - The private candidate (`project-candidate/`) still holds crew names and task ids. It is not a wiki consumer. It is tracked only on the local working branch `codex/kitchen-electrical-update-20261204` and must not go to a public remote as it stands. The local branch `codex/kitchen-electrical-save-point-public-20261206` carries the same commits without that folder; everything in this file works from it, and `tools/sync_kitchen_electrical_playbook.cjs` skips the private file when it is absent.
-- The older R9 workspace script loaded by the onsite page (`kitchen-electrical-renderer.js`) still says "3-Gang Switch" in its hidden layout-comparison pane. Other plans (whole-unit electrical, dining subpanel, kitchen floor plan, cabinet schedule) still describe three entry switches and an under-cabinet light.
+- The older R9 workspace script loaded by the onsite page (`kitchen-electrical-renderer.js`) now shows the 2-gang dimmer box, two room-outlet breakers (#10, #17) and fished Romex in its layout-comparison pane. Other plans (whole-unit electrical, dining subpanel, kitchen floor plan, cabinet schedule) still describe three entry switches and an under-cabinet light.
 - The onsite page keeps its compact elevations; only the print editions use the page-width elevation.
 - Guide step 13 highlights the east wall only. The fishing figure's studs and plate are not labelled. Route trace mini-plans carry no wall names.
 - The kitchen Wago estimate in the takeoff was adjusted by arithmetic for the smaller entry box only, and `ceiling_light_boxes: 4` in the takeoff was not reviewed; an electrician's count has not replaced either.

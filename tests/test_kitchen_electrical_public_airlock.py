@@ -143,6 +143,106 @@ class KitchenElectricalCrewNameAirlockTests(unittest.TestCase):
         self.assertTrue(any("'Serge'" in v for v in collect(poisoned_ui)), msg="Crew name in a UI renderer block was not caught")
 
 
+# Rule 3 backend leaks other than crew names: raw Todoist task ids, Todoist links, vendor (store or contractor)
+# names and return or delivery note. Holds print as text with no raw id (the pattern main uses for crew
+# pages). Scanned as raw text, so data inside <script> blocks and JSON is read too.
+BACKEND_LEAK_PATTERNS = (
+    # Not \b: an id glued to a snake_case word ("..._verify_<id>") has no word boundary before it.
+    ("raw Todoist id", re.compile(r"(?<![A-Za-z0-9])6[A-Za-z0-9]{15}(?![A-Za-z0-9])")),
+    ("Todoist link", re.compile(r"todoist\.com", re.IGNORECASE)),
+    ("vendor name", re.compile(r"(?<![A-Za-z0-9])(?:Lowe['\u2019]?s|next[ _]hvac)(?![A-Za-z0-9])", re.IGNORECASE)),
+    ("return or delivery note", re.compile(
+        r"return[_]watch|\breturn[ -](?:by|policy|trip|label)\b|\breturn window\b(?!\.)|\bstore[- ]return"
+        r"|\breturns? (?:it |them )?to (?:the )?store|\brestock|\breports? delivered|\bdelivery (?:status|window|date)\b",
+        re.IGNORECASE)),
+)
+# The three consumers the PR 20 review named, then every other kitchen electrical consumer.
+BACKEND_LEAK_REQUIRED = ("public plan model", "renderer legacy workspace", "onsite page (compiled DOM + embedded snapshot)")
+
+
+def backend_leak_hits(text: str) -> list[tuple[str, str]]:
+    return [(kind, hit if isinstance(hit, str) else "".join(hit)) for kind, rx in BACKEND_LEAK_PATTERNS for hit in rx.findall(text)]
+
+
+def scan_backend_leaks(texts: dict[str, str]) -> list[str]:
+    """Fail closed: a missing or empty consumer is a violation, and so is any id, link, vendor or return/delivery note."""
+    violations = []
+    for label in KE_TEXT_CONSUMERS:
+        text = texts.get(label)
+        if not text:
+            violations.append(f"{label}: consumer missing or empty")
+            continue
+        for kind, hit in backend_leak_hits(text):
+            violations.append(f"{label}: {kind} {hit!r}")
+    return violations
+
+
+def _fixtures() -> dict[str, list[str]]:
+    """Injected strings, assembled at run time so no forbidden literal sits in this file."""
+    task_id = "6" + "".join("hVq3K9xZp2Lm7Rt"[i] for i in range(15))
+    store = "Lo" + "we" + "\u2019s"
+    contractor = "NE" + "XT" + " " + "HV" + "AC"
+    return {
+        "raw Todoist id": [f" hold ({task_id}) ", f'"status":"hold_field_verify_{task_id}"'],
+        "Todoist link": [" https://app." + "todo" + "ist.com/app/task/" + task_id + " "],
+        "vendor name": [f" {store} reports the roll. ", f" {contractor} supplies and terminates. ", " " + "next" + "_" + "hvac" + "_attic "],
+        "return or delivery note": [' "return' + '_watch_note": "x" ', " Drywall delivery " + "status: " + "reports" + " delivered. ",
+                                             " keep the box inside the return " + "window for now "],
+    }
+
+
+class KitchenElectricalBackendLeakAirlockTests(unittest.TestCase):
+    """CLAUDE.md rule 3 on the plan data, the legacy workspace renderer and the onsite page (PR 20 review, blocking 3)."""
+
+    def _texts(self) -> dict[str, str]:
+        return {label: (path.read_text(encoding="utf-8") if path.is_file() else "") for label, path in KE_TEXT_CONSUMERS.items()}
+
+    def test_required_consumers_are_declared(self):
+        for label in BACKEND_LEAK_REQUIRED:
+            self.assertIn(label, KE_TEXT_CONSUMERS)
+        self.assertEqual(KE_TEXT_CONSUMERS["public plan model"].name, "kitchen-electrical-plan-data.json")
+        self.assertEqual(KE_TEXT_CONSUMERS["renderer legacy workspace"].name, "kitchen-electrical-renderer.js")
+        self.assertEqual(KE_TEXT_CONSUMERS["onsite page (compiled DOM + embedded snapshot)"].relative_to(REPO_ROOT).as_posix(), "plans/kitchen-electrical/index.html")
+
+    def test_no_task_id_link_vendor_or_return_note_in_any_consumer(self):
+        self.assertEqual(scan_backend_leaks(self._texts()), [])
+
+    def test_plan_model_holds_carry_text_not_ids(self):
+        data = json.loads(KE_TEXT_CONSUMERS["public plan model"].read_text(encoding="utf-8"))
+        holds = list(data["active_holds"]) + list(data["site_state"]["active_holds"]) + list(data["status_sync"]["active_holds"])
+        self.assertTrue(holds, msg="hold lists vanished (fail closed)")
+        for hold in holds:
+            self.assertTrue(hold.strip(), msg="empty hold")
+            self.assertEqual(backend_leak_hits(hold), [], msg=hold)
+
+    def test_backend_leak_mutation_fails_closed_in_every_consumer(self):
+        clean = self._texts()
+        self.assertEqual(scan_backend_leaks(clean), [], msg="Baseline must be clean before mutating")
+        for label in KE_TEXT_CONSUMERS:
+            for kind, injections in _fixtures().items():
+                for injected in injections:
+                    mutated = dict(clean)
+                    cut = len(mutated[label]) // 2
+                    mutated[label] = mutated[label][:cut] + injected + mutated[label][cut:]
+                    found = scan_backend_leaks(mutated)
+                    self.assertTrue(any(v.startswith(f"{label}: {kind}") for v in found), msg=f"{kind} injected into {label} was not caught: {injected!r}")
+        for label in BACKEND_LEAK_REQUIRED:
+            missing = {k: v for k, v in clean.items() if k != label}
+            self.assertIn(f"{label}: consumer missing or empty", scan_backend_leaks(missing))
+            self.assertIn(f"{label}: consumer missing or empty", scan_backend_leaks(dict(clean, **{label: ""})))
+        # A hold restored with its raw id inside the onsite page's embedded snapshot is caught as data.
+        label = "onsite page (compiled DOM + embedded snapshot)"
+        marker = '<script id="ke-issued" type="application/json">{'
+        task_id = _fixtures()["raw Todoist id"][0].strip()[1:-1]
+        mutated = dict(clean, **{label: clean[label].replace(marker, marker + '"hold":"side-entry (' + task_id + ')",', 1)})
+        self.assertTrue(any(v.startswith(label + ": raw Todoist id") for v in scan_backend_leaks(mutated)))
+
+    def test_harmless_code_is_not_a_false_positive(self):
+        # JavaScript that merely looks similar must stay clean, or the gate would be switched off in anger.
+        for benign in ("return window.KitchenComparisonSeed;", "String(x).toLowerCase()", '"target_delivery_date": "2026-11-21"', "returned to zero"):
+            self.assertEqual(backend_leak_hits(benign), [], msg=benign)
+
+
 class KitchenElectricalCableJacketBadgeTests(unittest.TestCase):
     """R9 printed the cable jacket colour inline on every route (wire badges). R10 dropped them; this restores the requirement."""
 
