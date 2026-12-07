@@ -83,8 +83,8 @@ listed at the bottom of this file under "Hand edits not yet in the data", becaus
 
 | To change | Edit this | Then |
 |---|---|---|
-| A breaker row (name, amps, breaker, cable, status, where the cable goes) | `content/data/whole-unit-electrical-master-data.json`, list `subpanel_schedule_20_spaces`, the row with that `space` number. Printed fields: `name`, `amps`, `breaker_plain`, `eaton_breaker_sku`, `cable`, `status`, `knockout`, `goes_next` (has `en` and `es`), `panel_label`, `short_label`. | Run the generator, then rebuild the PDFs. |
-| A cable entry (which knockout, which pair of circuits, the order) | Same file, `key_landmarks_in` → `dining_subpanel` → `panel_view` → `entries`. | Same. |
+| A breaker row (name, amps, breaker, cable, status, where the cable goes) | `content/data/whole-unit-electrical-master-data.json`, list `subpanel_schedule_20_spaces`, the row with that `space` number. Printed fields: `name`, `short_label`, `panel_label`, `breaker_plain`, `breaker_short`, `goes_next` (each of these holds the English under `en` and the Spanish under `es`; change both), `amps`, `eaton_breaker_sku`, `cable`, `cable_short`, `status`, and `knockout` (the `id` of a cable entry, such as `TOP-G`; the entries list gives it its printed name, such as "Top 7"). | Run the generator, then rebuild the PDFs. |
+| A cable entry (which knockout, which pair of circuits, the order) | Same file, `key_landmarks_in` → `dining_subpanel` → `panel_view` → `entries` (`id`, `order`, `spaces`, `crew_name` with `en` and `es`, `toward`). A circuit moves to another entry by changing its row's `knockout` and both entries' `spaces`. | Same. |
 | An open item | Same place, `open_items`. Each has `en` and `es` and must start "OPEN: recommended" (Spanish: "ABIERTO: se recomienda"). When the owner decides one, remove it there and add the decision with its row to `settled_owner_notes`. | Same. |
 | The spare conduit label | Same place, `entries`, the entry with `id` `TOP-RACEWAY`. | Same. |
 | A field step | Same place, `field_steps`. | Same. |
