@@ -156,7 +156,7 @@ To move a sheet to another packet: edit its id in the `sheets` list of `packets.
 | Page cap | Every packet 10 pages or fewer, English and Spanish; each index one page |
 | Same words | Each packet page after the cover matches, word for word, one page of a fresh Chrome print of the full edition. All 26, 26, 20 and 20 pages matched, none left over |
 | Same sheets | Each sheet in a packet HTML is byte for byte the sheet in the full-edition HTML |
-| `python3 -m unittest tests/test_plan_packets.py` | 7 pass: airlock (no crew or vendor name, no currency price, no D04, no scheduling prose, no Todoist id) on every packet and index file, fail closed on a missing file and on injection; tally; page cap; byte-for-byte sheets; committed HTML matches a fresh build |
+| `python3 -m unittest tests/test_plan_packets.py` | 7 pass: airlock (no crew or vendor name, no currency price, no retired panel code, no scheduling prose, no Todoist id) on every packet and index file, fail closed on a missing file and on injection; tally; page cap; byte-for-byte sheets; committed HTML matches a fresh build |
 | `python3 -m unittest tests/test_kitchen_electrical_public_airlock.py` | 7 pass |
 | `python3 tools/fast_preflight.py` | ok, 33 scripts |
 | Pages looked at | The cover of every packet and both indexes, English and Spanish (18 pages); one body page of each packet (K-0 p2, K-1 p2, K-2 ES p2, K-3 p3, K-4 ES p3, D-1 p2, D-2 ES p4, D-3 p7) |
