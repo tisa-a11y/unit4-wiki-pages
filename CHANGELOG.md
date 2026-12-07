@@ -6,7 +6,7 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 ---
 
 ## 2026-12-06 — Whole-unit electrical publish fixes: hero images, electrical checklist and roadmap (staged, not published)
-- **What:** the two E-01 preview images on the electrical page are re-rendered from the fixed E-01 sheet (no crew name, Dining Subpanel, room outlets on 10 and 17, 18 a spare, re-feeds OPEN); the Spanish E-01 and E-06 drawings say "SUBTABLERO DEL COMEDOR" instead of "SUBTABLERO (20-ESP)" (master ES PDF rebuilt, 16 pages). The electrical checklist and the roadmap no longer call for empty tube or ENT on 10: boxes for the new room outlets on 10 and 17, 12/2 Romex fished later; the laundry 14 line prints 38 in on the schedule, 18 in reported, OPEN. Hold and inspection words on those lines unchanged.
+- **What:** the two E-01 preview images on the electrical page are re-rendered from the fixed E-01 sheet (no crew name, Dining Subpanel, room outlets on 10 and 17, 18 a spare, re-feeds OPEN); the Spanish E-01 and E-06 drawings say "SUBTABLERO DEL COMEDOR" instead of "SUBTABLERO (20-ESP)" (master ES PDF rebuilt, 16 pages). The electrical checklist and the roadmap no longer call for empty tube or ENT on 10: boxes for the new room outlets on 10 and 17, 12/2 Romex fished later; the laundry 14 line prints height OPEN: 38 in on the schedule, 18 in reported. Hold and inspection words on those lines unchanged.
 - **Why:** re-review of PR 19, findings 1 and 2 (publish scope); [RUL-20261206-21], [RUL-20261206-26].
 - **Bead:** unit4-d34.3. **SHA:** the commit that contains this entry.
 
