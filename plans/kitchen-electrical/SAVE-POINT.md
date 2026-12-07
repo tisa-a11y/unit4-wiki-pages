@@ -114,6 +114,53 @@ Two files are never hand-edited:
 | Every page of `builder-en.pdf` (26) and `diy-en.pdf` (20) rendered to PNG and looked at; Spanish pages with changed figures looked at | no struck label, no unlabelled object found |
 | Not run | `tools/pre_push_gate.py`, `tools/usability_gate.py`, live-service checks, a phone-width look at the onsite page beyond the e2e test, any site measurement |
 
+## Packets (regrouping of the same sheets, staged)
+
+Owner, 2026-12-06: "51 pages is a LOT. Package them into more manageable groupings". The two editions are also printed as eight packets of one job each. A packet is a cover page, then whole sheets copied byte for byte from `builder-en.html`, `builder-es.html`, `diy-en.html` or `diy-es.html`. Nothing on a sheet changes. The full editions above stay as they are until the owner says to retire them.
+
+The packet files are in `plans/kitchen-electrical/packets/`. The manifest is `packets.json` in that folder. It lists each packet with its key, English and Spanish titles, who it is for, its sheet ids in order and its page counts. The one-page index is `index-en.pdf` and `index-es.pdf`.
+
+| Packet | Title | Sheets | Pages EN | Pages ES | PDF |
+|---|---|---|---|---|---|
+| K-0 | Start here and open items | orientation, open-items | 4 | 4 | `k-0-en.pdf`, `k-0-es.pdf` |
+| K-1 | The four walls | wall-east, wall-south, wall-west, wall-north | 10 | 10 | `k-1-en.pdf`, `k-1-es.pdf` |
+| K-2 | Panel, attic boxes and routes | panel, attic-boxes, routes-1, routes-3, routes-5, routes-7, routes-9 | 8 | 8 | `k-2-en.pdf`, `k-2-es.pdf` |
+| K-3 | Connections | connections, wiring-feed, wiring-split, wiring-light-legs, wiring-dedicated | 6 | 6 | `k-3-en.pdf`, `k-3-es.pdf` |
+| K-4 | Field checks and wall access | field, wall-access | 3 | 3 | `k-4-en.pdf`, `k-4-es.pdf` |
+| D-1 | Guide steps 1 to 4: mark the east and sink walls | step-1, step-2, step-3, step-4 | 7 | 7 | `d-1-en.pdf`, `d-1-es.pdf` |
+| D-2 | Guide steps 5 to 9: range wall, lights, attic boxes, fish and feed | step-5, step-6, step-7, step-8, step-9 | 8 | 8 | `d-2-en.pdf`, `d-2-es.pdf` |
+| D-3 | Guide steps 10 to 13 and open items | step-10, step-11, step-12, step-13, open-items | 8 | 8 | `d-3-en.pdf`, `d-3-es.pdf` |
+| Index | Kitchen electrical · packets | (new page) | 1 | 1 | `index-en.pdf`, `index-es.pdf` |
+
+Page counts include each packet's cover page. Builder 26 pages become 31 in five packets; the guide's 20 become 23 in three. K-1 is at the 10-page cap.
+
+The cover page of each packet prints, in this order: what the packet is for; its sheets; the locked decisions and the "OPEN: recommended ...; not yet accepted" lines that print on those sheets, copied word for word from them; where the full open-items sheet is; and which packet to open next. The cover's own headings and the "For" lines are new wording, in `tools/build_plan_packets.py` (`WORDS`) and in `packets.json`. Their Spanish is agent-written and has not been read by a native speaker.
+
+### Rebuild the packets
+
+Run from the repo root, after the full editions are rebuilt (steps 1 to 3 above):
+
+`python3 tools/build_plan_packets.py plans/kitchen-electrical/packets/packets.json`
+
+It writes every packet HTML and the index, prints each PDF with Chrome, writes the page counts into `packets.json`, then runs the checks. Python 3 and Google Chrome only. `--no-pdf` writes the HTML only; `--check` checks without writing.
+
+Without Python: open a packet HTML in Chrome, File > Print, Save as PDF, "Headers and footers" off, "Background graphics" on. A hand edit to a packet HTML is lost on the next run; edit the source named in "Which file to edit" instead.
+
+To move a sheet to another packet: edit its id in the `sheets` list of `packets.json`, then run the command. The check fails if a sheet is in two packets or in none.
+
+### Checks run on the packets (2026-12-06)
+
+| Check | Result |
+|---|---|
+| Sheet tally | Every one of the 20 builder sheets and 14 guide sheets is in exactly one packet |
+| Page cap | Every packet 10 pages or fewer, English and Spanish; each index one page |
+| Same words | Each packet page after the cover matches, word for word, one page of a fresh Chrome print of the full edition. All 26, 26, 20 and 20 pages matched, none left over |
+| Same sheets | Each sheet in a packet HTML is byte for byte the sheet in the full-edition HTML |
+| `python3 -m unittest tests/test_plan_packets.py` | 7 pass: airlock (no crew or vendor name, no currency price, no retired panel code, no scheduling prose, no Todoist id) on every packet and index file, fail closed on a missing file and on injection; tally; page cap; byte-for-byte sheets; committed HTML matches a fresh build |
+| `python3 -m unittest tests/test_kitchen_electrical_public_airlock.py` | 7 pass |
+| `python3 tools/fast_preflight.py` | ok, 33 scripts |
+| Pages looked at | The cover of every packet and both indexes, English and Spanish (18 pages); one body page of each packet (K-0 p2, K-1 p2, K-2 ES p2, K-3 p3, K-4 ES p3, D-1 p2, D-2 ES p4, D-3 p7) |
+
 ## Known gaps (recorded, not fixed here)
 
 - Blank area: builder west sheet ends on a third page that is about 85% blank (page 8); the guide's step 12 ends on a page about 70% blank (page 17); junction-box, circuit 9 and several text sheets leave the lower half blank. The north elevation is mostly empty wall because it has one device.
