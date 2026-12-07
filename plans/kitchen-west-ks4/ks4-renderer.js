@@ -156,7 +156,7 @@
     },
     options: {
       rear_trim: 'island_trim_1in',
-      ceiling_gap_solution: 'open_tbd'
+      ceiling_gap_solution: 'option_a_soffit'
     },
     existing_original_trim: {
       baseboard_height_in: {
@@ -224,10 +224,10 @@
       {
         id: 'clash-left-chase',
         severity: 'MEDIUM',
-        title_en: 'Dedicated Left-Chase Hood Duct (>= 6") — NEXT HVAC Is Heating Only',
-        title_es: 'Ducto Izq. Exclusivo de Campana (>= 6") — NEXT HVAC Solo Calefacción',
-        en: 'Existing left-chase duct IS dedicated to kitchen hood exhaust (nothing else connected) — measure chase width & verify >= 6" rigid smooth metal diameter. NEXT HVAC is FURNACE/HEATING ONLY — do NOT route kitchen range hood exhaust to NEXT HVAC.',
-        es: 'El ducto existente en el cajón izquierdo ES exclusivo para la campana de cocina (nada más conectado) — medir ancho del cajón y verificar diámetro >= 6" rígido liso. NEXT HVAC es SOLO CALEFACCIÓN — NO conectar extracción de campana a NEXT HVAC.'
+        title_en: 'Left Chase = Former Hood Duct, Kept Separate — New Hood Vent Goes Through the Roof',
+        title_es: 'Cajón Izq. = Ducto Viejo de Campana, Aparte — El Ducto Nuevo Sale por la Azotea',
+        en: 'Existing left-side framed chase holds the former kitchen hood duct (kitchen/SPEC.md). The new hood exhaust is a separate dedicated run through the roof (Step 3); do not connect it to the old duct. Chase width is MEASURE ON SITE; trace and document the old duct\'s route and roof opening before deciding its closure. NEXT HVAC is furnace/heating only.',
+        es: 'El cajón izquierdo existente contiene el ducto anterior de la campana de cocina (kitchen/SPEC.md). El nuevo ducto de la campana es exclusivo y sale por la azotea (Paso 3); no conectarlo al ducto viejo. Ancho del cajón: MEDIR EN OBRA; trazar y documentar la ruta y la abertura en la azotea del ducto viejo antes de decidir cómo cerrarlo. NEXT HVAC es solo calefacción.'
       }
     ],
     field_overrides: [],
@@ -278,7 +278,7 @@
       photo_mid: 'WEST RANGE WALL',
       photo_right: 'NORTH (Hallway) →',
       photo_callouts: [
-        '<li class="callout-alert"><strong>Dedicated Left-Chase Hood Duct:</strong> Existing duct IS dedicated to kitchen hood exhaust (nothing else connected) — measure chase width &amp; verify &ge; 6&quot; diameter. <strong>NEXT HVAC is furnace/heating ONLY</strong> (do NOT route hood exhaust to NEXT HVAC).</li>',
+        '<li class="callout-alert"><strong>Hood Vent Through the Roof (Dec 4):</strong> A new dedicated 6&quot; rigid-metal run goes from the hood&rsquo;s top outlet through the attic to a roof cap (Step 3). The left-chase duct is the former hood duct: keep it separate, measure the chase width and trace the old duct before deciding its closure. <strong>NEXT HVAC is furnace/heating ONLY.</strong></li>',
         '<li><strong>South Step Corner (Left = 0"):</strong> All horizontal marks measure right (North) from this fixed corner.</li>',
         '<li><strong>Zephyr Direct Hardwire (Manual p. 3):</strong> 1-gang 2"&times;3" box at ~83"–86" above finished floor (C/L &plusmn; 2-1/4", ~1" proud for 1/2" HardieBacker + tile inside 8-5/8"&times;7-1/2" casing — replaces conflicting 4&times;4 box at 100").</li>',
         '<li><strong>Gas Tee &amp; Lower Framing:</strong> Relocate into rear 18"–48" bay at 0-9/16"–4-15/16" above finished floor (+t) with licensed plumber.</li>'
@@ -334,10 +334,10 @@
       lbl_rear_trim: 'Viking Rear Trim (Confirmed: Low Trim Only — No 8" Backguard)',
       opt_trim_1: 'Confirmed Low 1" Island Trim — Tile over HardieBacker non-combustible wall (verify 6" / city approval)',
       opt_trim_8: 'Optional 8" High Backguard (Not on owned unit — 0" rear clearance)',
-      lbl_ceil_gap: 'Ceiling Gap Solution (4-1/2"–11-1/2" gap above stock cover)',
-      opt_gap_open: 'OPEN CHOICE — Decide after on-site mockup photos',
-      opt_gap_a: 'Option A — Framed & Tiled Soffit Chase at Ceiling (Unapproved)',
-      opt_gap_b: 'Option B — Zephyr Z1C-00SA Stainless Extension Kit (Verify SKU)',
+      lbl_ceil_gap: 'Ceiling Gap Solution (measure the post-raise gap above the cover)',
+      opt_gap_open: 'Not chosen',
+      opt_gap_a: 'Selected — Painted Rectangular Ceiling Box (color & size open)',
+      opt_gap_b: 'Not selected — Zephyr Z1C-00SA Stainless Extension Kit',
       btn_apply_local: 'Apply Live Preview',
       btn_save_tailnet: 'Save Live to Tailnet',
       btn_export_json: 'Export Plan Snapshot',
@@ -399,9 +399,9 @@
         clash_ks7: 'NO 4×4 BOX AT 100"!',
         clash_ks7_sub: 'Use 1-gang 2"×3" @ 83"–86"',
         canopy_box: '1-Gang 2"×3" (~83"–86", ±2-1/4", ~1" proud)',
-        left_chase_null: 'HOOD DUCT CHASE: MEASURE',
+        left_chase_null: 'OLD HOOD DUCT CHASE: MEASURE',
         left_chase_prov: 'Measure on site — proportion provisional',
-        left_chase_val: 'HOOD CHASE',
+        left_chase_val: 'OLD HOOD CHASE',
         orig_rail_lbl: 'Original Picture Rail',
         orig_base_lbl: 'Orig. Base',
         fail64_line: '64" (28" clear) — FAILS Viking 30" min',
@@ -414,7 +414,7 @@
         callouts_title: 'LIVE MEASUREMENTS & TAKEOFF SUMMARY',
         legend_title: 'SYMBOLS & MEASURE BOUNDARIES',
         leg_blk: 'Solid 2× / 3/4" ply backing (68"–86" & 104"–Ceil)',
-        leg_duct: 'Dedicated >=6" hood duct (NEXT HVAC = furnace only)',
+        leg_duct: 'Dedicated 6" hood duct through the roof (NEXT HVAC = furnace only)',
         leg_valid: 'Valid Viking 30"–36" hood mount zone (66"–72" Fin. Floor)',
         leg_clash: 'DEPRECATED 4×4 box at 100" (collides w/ 6" duct)',
         leg_canopy: '1-gang 2"×3" direct hardwire (~83"–86", C/L ±2-1/4", ~1" proud)',
@@ -423,7 +423,7 @@
         holds_title: 'CLASHES, HOLDS & ATTACHED CALLOUTS',
         holds_l1: '• NO upper cabinets on West range wall (locked).',
         holds_l2: '• Zephyr direct hardwire: 1-gang 2"×3" @ ~83"–86" (no 4×4 @ 100").',
-        holds_l3: '• Left-chase duct = hood ONLY (>=6"); NEXT HVAC = furnace ONLY.',
+        holds_l3: '• Hood vents through the roof (new run); left-chase duct = old, separate.',
         holds_l4: '• 685 CFM makeup-air + licensed multi-unit gas/elec tie-in.',
         scale_lbl: 'BAR SCALE (Uniform True Scale X = Y)',
         tb_proj: '1231 11th Ave · Unit 4 · Kitchen',
@@ -471,7 +471,7 @@
       photo_mid: 'MURO OESTE DE ESTUFA',
       photo_right: 'NORTE (Pasillo) →',
       photo_callouts: [
-        '<li class="callout-alert"><strong>Ducto Izquierdo Exclusivo de Campana:</strong> El ducto existente ES exclusivo para la campana (nada más conectado) — medir ancho del cajón y verificar diámetro &ge; 6". <strong>NEXT HVAC es SOLO calefacción</strong> (NO conectar campana a NEXT HVAC).</li>',
+        '<li class="callout-alert"><strong>Ducto de Campana a la Azotea (4 dic):</strong> Un ducto exclusivo nuevo de metal rígido de 6" va desde la salida superior de la campana por el ático hasta una tapa en la azotea (Paso 3). El ducto del cajón izquierdo es el ducto viejo: mantenerlo aparte, medir el ancho del cajón y trazar el ducto viejo antes de decidir su cierre. <strong>NEXT HVAC es SOLO calefacción.</strong></li>',
         '<li><strong>Esquina Escalonada Sur (Izq. = 0"):</strong> Todas las cotas horizontales corren hacia la derecha (Norte) desde esta esquina fija.</li>',
         '<li><strong>Cableado Directo Zephyr (Manual p. 3):</strong> Caja sencilla 2"&times;3" a ~83"–86" sobre piso terminado (eje &plusmn; 2-1/4", ~1" salida para HardieBacker 1/2" + azulejo dentro del cubreducto 8-5/8"&times;7-1/2" — reemplaza caja 4&times;4 a 100").</li>',
         '<li><strong>Te de Gas y Enmarcado Bajo:</strong> Reubicar en vano trasero 18"–48" a 0-9/16"–4-15/16" sobre piso terminado (+t) con plomero con licencia.</li>'
@@ -527,10 +527,10 @@
       lbl_rear_trim: 'Remate Trasero Viking (Confirmado: Solo Remate Bajo — Sin Copete 8")',
       opt_trim_1: 'Remate Bajo 1" Confirmado — Azulejo sobre HardieBacker no combustible (confirmar 6" / permiso)',
       opt_trim_8: 'Copete Alto 8" Opcional (No incluido en unidad — 0" atrás)',
-      lbl_ceil_gap: 'Solución Claro a Techo (claro 4-1/2"–11-1/2" sobre cubreducto)',
-      opt_gap_open: 'DECISIÓN ABIERTA — Definir tras fotos de maqueta en obra',
-      opt_gap_a: 'Opción A — Cajillo Enmarcado con Azulejo en Techo (Sin aprobar)',
-      opt_gap_b: 'Opción B — Extensión Inox. Zephyr Z1C-00SA (Verificar SKU)',
+      lbl_ceil_gap: 'Solución Claro a Techo (medir el espacio sobre el cubreducto tras subir la campana)',
+      opt_gap_open: 'Sin elegir',
+      opt_gap_a: 'Elegida — Caja Rectangular Pintada al Plafón (color y medidas por definir)',
+      opt_gap_b: 'No elegida — Extensión Inox. Zephyr Z1C-00SA',
       btn_apply_local: 'Aplicar Vista Previa',
       btn_save_tailnet: 'Guardar en Tailnet',
       btn_export_json: 'Exportar Copia',
@@ -592,9 +592,9 @@
         clash_ks7: '¡NO CAJA 4×4 A 100"!',
         clash_ks7_sub: 'Usar caja 2"×3" @ 83"–86"',
         canopy_box: 'Caja 2"×3" (~83"–86", ±2-1/4", ~1" salida)',
-        left_chase_null: 'DUCTO CAMPANA: MEDIR',
+        left_chase_null: 'DUCTO VIEJO CAMPANA: MEDIR',
         left_chase_prov: 'Medir en obra — proporción provisional',
-        left_chase_val: 'CAJÓN CAMPANA',
+        left_chase_val: 'CAJÓN DUCTO VIEJO',
         orig_rail_lbl: 'Moldura Alta Original',
         orig_base_lbl: 'Zoclo Orig.',
         fail64_line: '64" (28" libre) — NO CUMPLE mín. 30" Viking',
@@ -607,7 +607,7 @@
         callouts_title: 'MEDIDAS EN VIVO Y RESUMEN DE MATERIALES',
         legend_title: 'SIMBOLOGÍA Y LÍMITES (measure_boundary)',
         leg_blk: 'Refuerzo 2× / triplay 3/4" (68"–86" y 104"–Techo)',
-        leg_duct: 'Ducto exclusivo >=6" campana (NEXT HVAC = solo calefacción)',
+        leg_duct: 'Ducto exclusivo 6" de campana a la azotea (NEXT HVAC = solo calefacción)',
         leg_valid: 'Zona válida Viking 30"–36" (66"–72" Piso Term.)',
         leg_clash: 'Caja 4×4 a 100" DESCARTADA (choca con ducto 6")',
         leg_canopy: 'Caja sencilla 2"×3" directa (~83"–86", eje ±2-1/4", ~1" salida)',
@@ -616,7 +616,7 @@
         holds_title: 'CHOQUES, SUSPENSIONES Y COMENTARIOS ADJUNTOS',
         holds_l1: '• SIN gabinetes altos en el muro oeste (bloqueado).',
         holds_l2: '• Zephyr directo: caja sencilla 2"×3" @ ~83"–86" (no 4×4 @ 100").',
-        holds_l3: '• Ducto izq. = SOLO campana (>=6"); NEXT HVAC = SOLO calefacción.',
+        holds_l3: '• Campana sale por la azotea (ducto nuevo); ducto izq. = viejo, aparte.',
         holds_l4: '• 685 CFM aire reposición + técnicos con licencia gas/eléc.',
         scale_lbl: 'ESCALA GRÁFICA (Escala Real Uniforme X = Y)',
         tb_proj: '1231 11th Ave · Unidad 4 · Cocina',
@@ -876,9 +876,8 @@
     const grossWallSqFt = (m.wallW * tileHeightIn) / 144.0;
 
     /* Option A tiled soffit adds 2 tiled side returns (9.5" deep × ceiling gap height) */
-    const soffitSideSqFt = state.options.ceiling_gap_solution === 'option_a_soffit' && m.gapMax > 0
-      ? (2 * 9.5 * m.gapMax) / 144.0
-      : 0;
+    /* unit4-d34.4: the selected ceiling box is painted, not tiled, so it adds no tile area (its size is still open) */
+    const soffitSideSqFt = 0;
 
     const chimHeightIn = Math.max(0, Math.min(m.ceilH, m.coverTopSpec) - (m.hoodA + 10.75));
     const chimneyDeductSqFt = deductChimney ? (state.appliances.hood.chimney_width_in * chimHeightIn) / 144.0 : 0;
@@ -1482,7 +1481,7 @@
           <rect x="${soffitX.toFixed(2)}" y="${yCeil.toFixed(2)}" width="${soffitW.toFixed(2)}" height="${(yCoverTop - yCeil + 6).toFixed(2)}"
                 fill="url(#soffitDash)" fill-opacity="0.48" stroke="#15539e" stroke-width="1.6"/>
           <rect x="${(xCl - 58).toFixed(2)}" y="${((yCeil + yCoverTop) / 2 - 7).toFixed(2)}" width="116" height="14" rx="2" fill="#ffffff" fill-opacity="0.93" stroke="#15539e" stroke-width="0.8"/>
-          <text x="${xCl.toFixed(2)}" y="${((yCeil + yCoverTop) / 2 + 3).toFixed(2)}" font-size="6.9" text-anchor="middle" font-weight="700" fill="#15539e">${isEs ? 'OPC A: CAJILLO' : 'OPT A: SOFFIT'} (${esc(toFrac16(m.gapMax))})</text>`;
+          <text x="${xCl.toFixed(2)}" y="${((yCeil + yCoverTop) / 2 + 3).toFixed(2)}" font-size="6.9" text-anchor="middle" font-weight="700" fill="#15539e">${isEs ? 'CAJA PINTADA' : 'PAINTED BOX'} (${esc(toFrac16(m.gapMax))})</text>`;
       } else if (gapMode === 'option_b_ext_z1c00sa') {
         ceilGapSvg = `
           <rect x="${chimX.toFixed(2)}" y="${yCeil.toFixed(2)}" width="${chimW.toFixed(2)}" height="${(yCoverTop - yCeil).toFixed(2)}"
@@ -1649,7 +1648,7 @@
       : `${toFrac16(m.clearance)} (${isEs ? 'FALLA por' : 'FAILS by'} ${toFrac16(m.vikingDelta)})`;
 
     const gapChoiceLbl = gapMode === 'option_a_soffit'
-      ? (isEs ? 'Opc. A Cajillo' : 'Opt A Soffit')
+      ? (isEs ? 'Caja pintada' : 'Painted box')
       : gapMode === 'option_b_ext_z1c00sa'
         ? (isEs ? 'Opc. B Z1C-00SA' : 'Opt B Z1C-00SA')
         : (isEs ? 'ABIERTO' : 'OPEN CHOICE');
@@ -1917,7 +1916,7 @@
     if (gapPill) {
       const opt = state.options.ceiling_gap_solution;
       gapPill.className = `pill ${opt === 'open_tbd' ? 'pill-warn' : 'pill-info'}`;
-      const tag = opt === 'option_a_soffit' ? 'Opt A' : opt === 'option_b_ext_z1c00sa' ? 'Opt B' : (currentLang === 'es' ? 'ABIERTO' : 'OPEN');
+      const tag = opt === 'option_a_soffit' ? (currentLang === 'es' ? 'Caja pintada' : 'Painted box') : opt === 'option_b_ext_z1c00sa' ? 'Z1C-00SA' : (currentLang === 'es' ? 'ABIERTO' : 'OPEN');
       gapPill.textContent = `${currentLang === 'es' ? 'Claro Techo' : 'Ceiling Gap'}: ${toFrac16(m.gapMin)}–${toFrac16(m.gapMax)} (${tag})`;
     }
 
@@ -4671,7 +4670,7 @@
       if (d.options && typeof d.options === 'object') {
         const co = {};
         if (d.options.rear_trim === 'island_trim_1in' || d.options.rear_trim === 'backguard_high') { co.rear_trim = d.options.rear_trim; appliedCount++; }
-        if (['open_tbd', 'z1c_extension', 'custom_stainless', 'soffit_box', 'curved_arch'].includes(d.options.ceiling_gap_solution)) { co.ceiling_gap_solution = d.options.ceiling_gap_solution; appliedCount++; }
+        if (['open_tbd', 'option_a_soffit', 'option_b_ext_z1c00sa', 'z1c_extension', 'custom_stainless', 'soffit_box', 'curved_arch'].includes(d.options.ceiling_gap_solution)) { co.ceiling_gap_solution = d.options.ceiling_gap_solution; appliedCount++; }
         if (d.options.floor_condition === 'bare_subfloor' || d.options.floor_condition === 'finished_installed') { co.floor_condition = d.options.floor_condition; appliedCount++; }
         if (d.options.stud_layout === 'one_bay' || d.options.stud_layout === 'center_stud') { co.stud_layout = d.options.stud_layout; appliedCount++; }
         if (Object.keys(co).length > 0) cleanPatch.options = co;

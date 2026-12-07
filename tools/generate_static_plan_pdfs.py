@@ -230,7 +230,10 @@ PLAN_SPECS: List[Dict[str, Any]] = [
 OBSERVE_FACTS_JS = r"""
 () => {
   // What the printed view actually shows for each bound fact (text slots, hold slots, drawing attributes).
-  const scope = [document.getElementById('u4hHoldStrip'), document.getElementById('u4hBody'), document.getElementById('u4gHoldStrip'), document.getElementById('u4gBody')].filter(Boolean);
+  // The "Plan measurements" panel (#u4PlanFacts) carries the fact strip on screen; print reads it open.
+  const factPanel = document.getElementById('u4PlanFacts');
+  if (factPanel) factPanel.open = true;
+  const scope = [factPanel, document.getElementById('u4hHoldStrip'), document.getElementById('u4hBody'), document.getElementById('u4gHoldStrip'), document.getElementById('u4gBody')].filter(Boolean);
   const all = sel => scope.flatMap(r => [...r.querySelectorAll(sel)]);
   const txt = el => (el.textContent || '').replace(/\s+/g, ' ').trim();
   const geom = {};
@@ -252,6 +255,10 @@ EXTRACT_TAB_JS = r"""
 () => {
   const root = document.getElementById('u4hBody') || document.getElementById('u4gBody') || document.body;
   const holdEl = document.getElementById('u4hHoldStrip') || document.getElementById('u4gHoldStrip');
+  // The fact strip sits in its own "Plan measurements" panel on screen; the printed hold bar still leads with it.
+  const factPanel = document.getElementById('u4PlanFacts');
+  if (factPanel) factPanel.open = true;
+  const factStrip = factPanel ? factPanel.querySelector('.u4h-fact-strip') : null;
 
   function isVisible(el) {
     if (!el || el.hidden || el.hasAttribute('hidden') || el.closest('[hidden], details:not([open])')) return false;
@@ -269,7 +276,7 @@ EXTRACT_TAB_JS = r"""
     return (c.textContent || '').replace(/\s+/g, ' ').trim();
   }
 
-  let holdText = holdEl ? spacedText(holdEl) : '';
+  let holdText = [factStrip ? spacedText(factStrip) : '', holdEl ? spacedText(holdEl) : ''].filter(Boolean).join(' ');
   // One readable line per fact-strip row (plan data, each hold, notes), keeping only text, bold and http(s) links.
   function safeHtml(node) {
     let out = '';
@@ -284,7 +291,7 @@ EXTRACT_TAB_JS = r"""
     });
     return out;
   }
-  const holdLines = holdEl ? [...holdEl.querySelectorAll('.u4h-fact-strip > div')].filter(isVisible)
+  const holdLines = (factStrip || holdEl) ? [...(factStrip ? factStrip.querySelectorAll(':scope > div') : holdEl.querySelectorAll('.u4h-fact-strip > div'))].filter(isVisible)
     .map(d => safeHtml(d).replace(/\s+/g, ' ').trim()).filter(Boolean) : [];
   holdText = holdText.replace(/\s*(?:Need (?:ductwork|framing)|1\. Hatch|2\. Furnace)[^.]*→\s*$/i, '').replace(/\s*(?:¿Necesitas|1\. Escotilla|2\. Calefactor)[^→]*→\s*$/i, '').trim();
 

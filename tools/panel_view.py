@@ -512,22 +512,22 @@ NOTES = {
      ('Space 12 is the smoke and CO alarms only. Space 16 is the attic service receptacle only. The hatch switch and the two attic lights are on lighting circuit 9.', 'RUL-20261204-14'),
      ('One lighting circuit (9) for everything except the bathroom. The laundry receptacle has its own circuit (14).', 'RUL-20261204-13'),
      ('{laundry_light}', 'RUL-20261204-26'),
-     ('The laundry closet receptacle is one receptacle at 18 in above the floor, roughed in. Owner-reported; not field-verified by an agent.', 'RUL-20261204-26'),
+     ('The laundry closet receptacle is one receptacle at 18 in above the floor, roughed in. Owner-reported; not field-verified by an agent. Whether it is the WashTower receptacle on circuit 14 (schedule: 38 in) is open (sheet 4).', 'RUL-20261204-26'),
      ('One or two cables in each knockout, with a plan for the knockouts and for the layout of the panel.', 'RUL-20261204-11'),
      ('Wiring is NM cable (Romex). The existing hold on pulling the room receptacle circuits is unchanged.', 'RUL-20261204-31'),
      ('Spare conduits to the Dining Subpanel: more than one. Her words: “we may want to have more than one conduit”. Metal conduit: “we will probably need metal conduit then. include this in the plan”. Sized as two 1-1/4 in. EMT by the electrician; size not yet confirmed by her. Labels: sheet 4. Field step: sheet 5.', 'RUL-20261206-22; RUL-20261206-23; RUL-20261206-12'),
      ('{kitchen_entry}', 'RUL-20261206-24; RUL-20261206-25'),
-     ('There is one subpanel. Its only name is Dining Subpanel.', 'RUL-20261204-12'),
+     ('There is one subpanel. Its only name is Dining Subpanel.', ''),
    ], [
      ('El espacio 12 es solo para las alarmas de humo y CO. El espacio 16 es solo el contacto de servicio del ático. El apagador de la escotilla y las dos luces del ático van en el circuito de alumbrado 9.', 'RUL-20261204-14'),
      ('Un circuito de alumbrado (9) para todo excepto el baño. El contacto de lavandería tiene su propio circuito (14).', 'RUL-20261204-13'),
      ('{laundry_light}', 'RUL-20261204-26'),
-     ('El contacto del clóset de lavandería es un solo contacto a 18 pulg. del piso, ya en obra negra. Lo reporta la dueña; ningún agente lo verificó en sitio.', 'RUL-20261204-26'),
+     ('El contacto del clóset de lavandería es un solo contacto a 18 pulg. del piso, ya en obra negra. Lo reporta la dueña; ningún agente lo verificó en sitio. Si es el contacto de la WashTower del circuito 14 (tabla: 38 pulg.) queda abierto (hoja 4).', 'RUL-20261204-26'),
      ('Uno o dos cables por orificio, con un plan para los orificios y para el acomodo del tablero.', 'RUL-20261204-11'),
      ('El cableado es cable NM (Romex). La pausa existente de tender los circuitos de contactos no cambia.', 'RUL-20261204-31'),
      ('Tubos de reserva al Subtablero del Comedor: más de uno. Sus palabras: “we may want to have more than one conduit”. Conduit metálico: “we will probably need metal conduit then. include this in the plan”. Dimensionados como dos EMT de 1-1/4 pulg. por el electricista; tamaño aún sin confirmar por ella. Rótulos: hoja 4. Paso en sitio: hoja 5.', 'RUL-20261206-22; RUL-20261206-23; RUL-20261206-12'),
      ('{kitchen_entry}', 'RUL-20261206-24; RUL-20261206-25'),
-     ('Hay un solo subtablero. Su único nombre es Subtablero del Comedor.', 'RUL-20261204-12'),
+     ('Hay un solo subtablero. Su único nombre es Subtablero del Comedor.', ''),
    ]),
  'hold_pull': ('No wire pull yet for the room receptacle circuits (10 and 17). This is the existing hold 1; these sheets do not change it.',
                'Aún no tender cable de los circuitos de contactos (10 y 17). Es la pausa 1 existente; estas hojas no la cambian.'),
@@ -551,7 +551,7 @@ def notes_html(rows, pv, lang):
     o.append(f'<div><h2>{esc(NOTES["h_dec"][i])}</h2><ul>')
     for txt, rid in NOTES['dec'][i]:
         txt = txt.replace('{laundry_light}', pv['laundry_closet_light'][lang]).replace('{kitchen_entry}', pv['kitchen_entry_controls'][lang])
-        o.append(f'<li>{esc(txt)} <span class="pv-row">[{esc(rid)}]</span></li>')
+        o.append(f'<li>{esc(txt)} <span class="pv-row">[{esc(rid)}]</span></li>' if rid else f'<li>{esc(txt)}</li>')
     o.append('</ul></div><div>' + holds_sources_html(rows, pv, lang))
     noted = [r for r in rows if r.get('row_note')]
     if noted:
@@ -634,14 +634,14 @@ CSS = """
 .pv-grid svg{width:100%;height:auto;display:block}
 .pv-legend{display:flex;flex-wrap:wrap;gap:2pt 12pt;font-size:8.2pt;line-height:1.2;align-items:center;border-top:1px solid #92a398;padding-top:3pt}
 .pv-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.2pt;line-height:1.14}
-.pv-sheet .pv-table th,.pv-sheet .pv-table td,.pv-table th,.pv-table td{border:1px solid #9fb0a8;padding:1.1pt 4pt;text-align:left;vertical-align:top;font-size:8.2pt;line-height:1.14}
+.pv-sheet .pv-table th,.pv-sheet .pv-table td,.pv-table th,.pv-table td{border:1px solid #9fb0a8;padding:.7pt 3.5pt;text-align:left;vertical-align:top;font-size:8.2pt;line-height:1.12}
 .pv-table th{background:#e7eeea;font-size:8.2pt}
 .pv-table td.pv-n{font-weight:700;font-size:10pt;text-align:center}
 .pv-table tr.pv-spare td{color:#48524e}
 .pv-table .pv-sku{font-size:8pt;color:#3b4541;white-space:nowrap}
 .pv-table td:nth-child(6){white-space:nowrap}
-.pv-table th:nth-child(1){width:4.3%}.pv-table th:nth-child(2){width:20%}.pv-table th:nth-child(3){width:5.2%}.pv-table th:nth-child(4){width:17.2%}
-.pv-table th:nth-child(5){width:7.6%}.pv-table th:nth-child(6){width:10.8%}.pv-table th:nth-child(7){width:8.2%}
+.pv-table th:nth-child(1){width:4.3%}.pv-table th:nth-child(2){width:18%}.pv-table th:nth-child(3){width:5.2%}.pv-table th:nth-child(4){width:16.2%}
+.pv-table th:nth-child(5){width:7%}.pv-table th:nth-child(6){width:10.2%}.pv-table th:nth-child(7){width:8.2%}
 .pv-count{font-size:9pt;line-height:1.25;margin:0}
 .pv-swipe{display:none}
 .pv-body{display:flex;flex-direction:column;gap:4pt;flex:1;min-height:0}
@@ -653,6 +653,7 @@ CSS = """
 .pv-notes ul,.pv-notes ol{margin:0 0 2pt;padding-left:14pt}
 .pv-notes .pv-row{font-size:8pt;color:#3b4541;overflow-wrap:anywhere}
 .pv-notes .pv-rec{border:1.4px dashed #6b4e00;padding:2pt 4pt;margin:3pt 0}
+.pv-notes ul.pv-open li{font-size:8.5pt;line-height:1.18;margin:0 0 1.5pt}
 .pv-steps{columns:2;column-gap:.22in;margin:3pt 0;padding-left:15pt}
 .pv-steps li{font-size:9pt;line-height:1.24;margin:0 0 4pt;break-inside:avoid}
 .pv-race{font-size:9pt;line-height:1.25;border:1.4px dashed #6b4e00;padding:3pt 5pt;margin:2pt 0 4pt}
@@ -849,7 +850,8 @@ STALE_IN_PLANS = [
     (r'\bD-?0?04\b', 'D004 is not a name for anything'),
     (r'SMOKE-LT', 'crew-facing code for the alarm circuit'),
     (r'(?:3/4 in|3/4 pulg\.?|3/4") (?:blue |azul )?ENT|blue ENT|ENT azul|Keep #10 ENT|#10 ENT', 'old ENT wording'),
-    (r'38 ?(?:in|pulg\.?|") AFF|@ 38 in|@ 38"|38 in \(', 'laundry receptacle is at 18 in'),
+    (r'^(?!.*(?:OPEN|ABIERT|ОТКРЫТ)).*?(?:38 ?(?:in|pulg\.?|") AFF|@ 38 in|@ 38"|38 in \()',
+     'laundry receptacle height: 38 in prints only beside OPEN; whether the 18 in receptacle is the #14 one is unresolved (electrical/SPEC.md line 150)'),
     (r'ENT per owner|ENT según la dueña|DBI answer pending|respuesta de DBI pendiente|ответ DBI|[Ee]mpty ENT|ENT vacío|tubo vacío ENT', 'the spare raceway is metal conduit (owner, 2026-12-06)'),
     (r'\bJohn\b', 'no crew names on crew-facing pages'),
     (r'three feeds|Contactos de cuartos · tres circuitos|Convenience circuit proposal|Propuesta de contactos: separar', 'three room-receptacle circuits were rejected (RUL-20261204-25)'),

@@ -39,13 +39,14 @@ def test_stale_patterns_catch_superseded_claims():
     for text in bad_anywhere:
         assert any(re.search(p, text) for p, _ in pv.STALE_ANYWHERE), text
     bad_in_plans = ['D004', 'blue ENT', 'empty ENT', 'recommended, not yet accepted', 'one circuit or two',
-                    'Under-Cabinet LEDs', '3-gang', 'three switched cables']
+                    'Under-Cabinet LEDs', '3-gang', 'three switched cables', '#14 Laundry 20A duplex at 38" AFF']
     for text in bad_in_plans:
         assert any(re.search(p, text) for p, _ in pv.STALE_IN_PLANS), text
 
 
 def test_accepted_wording_is_not_flagged():
-    ok = ['No under-cabinet lighting [RUL-20261206-25]', 'Space 17 · settled', 'Spares 11, 18, 19, 20: no cable']
+    ok = ['No under-cabinet lighting [RUL-20261206-25]', 'Space 17 · settled', 'Spares 11, 18, 19, 20: no cable',
+          '#14 WashTower duplex, 38" AFF on the schedule; whether they are the same is OPEN: recommended a site check; not yet accepted']
     for text in ok:
         cleaned = pv.NEG_OK.sub('', text)
         assert not any(re.search(p, cleaned) for p, _ in pv.STALE_ANYWHERE + pv.STALE_IN_PLANS), text

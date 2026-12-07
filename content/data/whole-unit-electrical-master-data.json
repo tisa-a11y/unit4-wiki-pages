@@ -1331,19 +1331,26 @@
               "B4",
               "B5",
               "H1",
-              "L1",
               "L2",
-              "L3",
-              "L4",
               "L5"
             ],
             "circuit_17": [
-              "D1",
               "D2",
-              "D3",
-              "D4"
+              "D3"
             ],
-            "total": 15
+            "total_new": 10,
+            "open_refeed": {
+              "circuit_10": [
+                "L1",
+                "L3",
+                "L4"
+              ],
+              "circuit_17": [
+                "D1",
+                "D4"
+              ],
+              "status": "OPEN: recommended re-fed on these circuits; not yet accepted (electrical/SPEC.md lines 41, 99)"
+            }
           },
           "floor_area": {
             "bedroom_sqft": 128.2,
@@ -1388,8 +1395,8 @@
             "full_sentence": "ugh fine 1. 2 breakers 2. one spare pipe, for the new circuits we will just fish the wire"
           },
           "serves": {
-            "en": "Circuit 17: the four dining room receptacles (D1 to D4). Circuit 10: the other eleven (B1 to B5, H1, L1 to L5).",
-            "es": "Circuito 17: los cuatro contactos del comedor (D1 a D4). Circuito 10: los otros once (B1 a B5, H1, L1 a L5)."
+            "en": "Circuit 10: the eight new outlets B1 to B5, H1, L2, L5. Circuit 17: the new dining outlets D2, D3. Existing L1, L3, L4 and D1, D4: re-feed OPEN (sheet 4).",
+            "es": "Circuito 10: los ocho contactos nuevos B1 a B5, H1, L2, L5. Circuito 17: los nuevos del comedor D2, D3. Existentes L1, L3, L4 y D1, D4: realimentación ABIERTA (hoja 4)."
           },
           "history_note": "Before 2026-12-06 16:29 PT this block printed a specialist recommendation of two circuits inside the owner range of one or two (RUL-20261204-25). The owner then accepted two (RUL-20261206-21). The one-circuit alternative and the rejected three-circuit proposal are no longer printed."
         },
@@ -1701,8 +1708,8 @@
           {
             "id": "space_17_breaker",
             "where": {
-              "en": "sheet 2, space 17",
-              "es": "hoja 2, espacio 17"
+              "en": "sheet 2; E-02",
+              "es": "hoja 2; E-02"
             },
             "en": "OPEN: recommended the same arc-fault breaker type as space 10 for space 17; not yet accepted. No breaker for space 17 is on the materials record.",
             "es": "ABIERTO: se recomienda para el espacio 17 el mismo tipo de interruptor de falla de arco que el espacio 10; aún no aceptado. No hay interruptor para el espacio 17 en el registro de materiales."
@@ -1710,11 +1717,47 @@
           {
             "id": "sink_pendants",
             "where": {
-              "en": "lighting sheet E-06A",
-              "es": "hoja de alumbrado E-06A"
+              "en": "E-03; E-06A; KE-04",
+              "es": "E-03; E-06A; KE-04"
             },
             "en": "OPEN: recommended both sink pendants on one of the two kitchen entry dimmers, as drawn; not yet accepted. Her words say “pendant light”.",
             "es": "ABIERTO: se recomiendan las dos lámparas colgantes del fregadero en uno de los dos atenuadores de la entrada, como se dibuja; aún no aceptado. Ella dijo “pendant light”."
+          },
+          {
+            "id": "laundry_14_height",
+            "where": {
+              "en": "sheet 2; E-04A; E-05; E-06A",
+              "es": "hoja 2; E-04A; E-05; E-06A"
+            },
+            "en": "OPEN: recommended a site check of whether the roughed-in 18 in laundry closet receptacle is the WashTower receptacle on circuit 14 (schedule: 38 in); not yet accepted.",
+            "es": "ABIERTO: se recomienda revisar en sitio si el contacto de 18 pulg. del clóset de lavandería es el de la WashTower del circuito 14 (tabla: 38 pulg.); aún no aceptado."
+          },
+          {
+            "id": "existing_refeeds",
+            "where": {
+              "en": "sheet 2; E-01; E-04; E-06A",
+              "es": "hoja 2; E-01; E-04; E-06A"
+            },
+            "en": "OPEN: recommended re-feeding existing L1, L3, L4 on circuit 10 and D1, D4 on circuit 17; not yet accepted. Circuit 10 is scheduled for its eight new outlets.",
+            "es": "ABIERTO: se recomienda realimentar los existentes L1, L3, L4 en el circuito 10 y D1, D4 en el 17; aún no aceptado. El 10 está programado para sus ocho contactos nuevos."
+          },
+          {
+            "id": "lighting_junction",
+            "where": {
+              "en": "sheet 2; E-03; E-06A; KE-04",
+              "es": "hoja 2; E-03; E-06A; KE-04"
+            },
+            "en": "OPEN: recommended circuit 9 runs first to a lighting junction box on the attic spine; not yet accepted. Scheduled route: space 9 to the kitchen entry switches.",
+            "es": "ABIERTO: se recomienda que el circuito 9 vaya primero a una caja de alumbrado sobre la troncal del ático; aún no aceptado. Ruta programada: espacio 9 a los apagadores de la entrada."
+          },
+          {
+            "id": "attic_boxes_beyond_seven",
+            "where": {
+              "en": "E-06; E-06A",
+              "es": "E-06; E-06A"
+            },
+            "en": "OPEN: recommended up to three attic boxes beyond the seven locked ones (lighting, dining, living junctions); not yet accepted.",
+            "es": "ABIERTO: se recomiendan hasta tres cajas de ático además de las siete fijadas (alumbrado, comedor, sala); aún no aceptado."
           }
         ],
         "kitchen_entry_controls": {
@@ -2576,7 +2619,7 @@
         "ALED-2"
       ],
       "route_kind": "attic_direct",
-      "homerun_route": "Dining Subpanel to the accessible lighting junction box on the attic spine; branches to kitchen (through JB-KIT-LIGHT), hall, bedroom, dining, living, hatch switch and the two attic lights. The laundry closet light is not on this circuit (owner, 2026-12-04 19:52 PT).",
+      "homerun_route": "Scheduled route (electrical/SPEC.md lines 28, 53, 132): Dining Subpanel space 9 by the east riser to SW-ENTRY and JB-KIT-LIGHT. OPEN: recommended an accessible lighting junction box on the attic spine first, branching to the kitchen (through JB-KIT-LIGHT), hall, bedroom, dining, living, hatch switch and the two attic lights; not yet accepted (SPEC.md line 171: design target, not reconciled into the schedule). The laundry closet light is not on this circuit (owner, 2026-12-04 19:52 PT).",
       "homerun_points_in": [
         [
           147.0,
@@ -2613,8 +2656,8 @@
       },
       "knockout": "TOP-F",
       "goes_next": {
-        "en": "Attic lighting junction box (not placed), then room lights and switches, the hatch switch and the two attic lights.",
-        "es": "Ático, caja de alumbrado (sin ubicar), luego luces y apagadores de los cuartos, apagador de la escotilla y las dos luces del ático."
+        "en": "Kitchen light box (JB-KIT-LIGHT), then the entry switches. OPEN: recommended an attic lighting junction box first; not yet accepted.",
+        "es": "Caja de luz de la cocina (JB-KIT-LIGHT), luego apagadores. ABIERTO: se recomienda antes una caja de alumbrado en el ático; aún no aceptado."
       },
       "excludes": [
         "bathroom lighting (circuit 13)",
@@ -2659,15 +2702,12 @@
         "B4",
         "B5",
         "H1",
-        "L1",
         "L2",
-        "L3",
-        "L4",
         "L5"
       ],
       "route_kind": "attic_via_jb",
       "jbox_id": "JB-COMMON",
-      "homerun_route": "Dining Subpanel to JB-COMMON on the attic spine, then bedroom, hall and living room receptacles.",
+      "homerun_route": "Dining Subpanel to JB-COMMON on the attic spine, then the eight new drops B1 to B5, H1, L2, L5 (electrical/SPEC.md lines 54, 100, 135). Re-feed of existing L1, L3, L4: OPEN, recommended on this circuit; not yet accepted (SPEC.md lines 41, 99).",
       "homerun_points_in": [
         [
           147.0,
@@ -2691,8 +2731,8 @@
       },
       "knockout": "TOP-G",
       "goes_next": {
-        "en": "Attic room receptacle box: B1 to B5, H1, L1 to L5. No wire pull yet (hold). Owner, Dec 6: pull to the box now, connect later (sheet 4).",
-        "es": "Ático, caja de contactos: B1 a B5, H1, L1 a L5. Aún no tender cable (pausa). Dueña, 6 dic.: tender a la caja ya, conectar después (hoja 4)."
+        "en": "Attic room receptacle box: new B1 to B5, H1, L2, L5. OPEN: recommended re-feeding L1, L3, L4; not yet accepted. No wire pull yet (hold). Owner, Dec 6: pull to the box now, connect later.",
+        "es": "Ático, caja de contactos: nuevos B1 a B5, H1, L2, L5. ABIERTO: se recomienda realimentar L1, L3, L4; aún no aceptado. Aún no tender cable (pausa). Dueña, 6 dic.: tender a la caja ya, conectar después."
       },
       "room_split_status": "SETTLED: two room-outlet circuits, owner RUL-20261206-21; split by room by the electrical specialist",
       "breaker_short": {
@@ -2703,7 +2743,12 @@
         "en": "Bedroom, hall and living room receptacles",
         "es": "Contactos de recámara, pasillo y sala"
       },
-      "cable_short": "12/2"
+      "cable_short": "12/2",
+      "devices_open_refeed": [
+        "L1",
+        "L3",
+        "L4"
+      ]
     },
     {
       "space": 11,
@@ -2888,7 +2933,7 @@
         "LAUN-1"
       ],
       "route_kind": "attic_direct",
-      "homerun_route": "Dining Subpanel to JB-LAUNDRY, then the one laundry closet receptacle on the east wall at 18 in AFF.",
+      "homerun_route": "Dining Subpanel to JB-LAUNDRY, then the WashTower receptacle on the east wall. Height OPEN: the schedule shows 38 in AFF (electrical/SPEC.md lines 58, 97, 134); the owner reports a laundry closet receptacle roughed in at 18 in AFF (RUL-20261204-26). Whether they are the same receptacle is unresolved (SPEC.md line 150); neither is moved or equated.",
       "homerun_points_in": [
         [
           147.0,
@@ -2916,10 +2961,10 @@
       },
       "knockout": "TOP-H",
       "goes_next": {
-        "en": "Attic laundry junction box, then the one receptacle at 18 in (roughed in, owner-reported).",
-        "es": "Ático, caja de lavandería, luego el contacto a 18 pulg. (obra negra, según la dueña)."
+        "en": "Attic laundry box, then the WashTower receptacle. OPEN: recommended a site check: is the 18 in receptacle this one (schedule 38 in)? Not yet accepted.",
+        "es": "Ático, caja de lavandería, contacto de la WashTower. ABIERTO: se recomienda revisar si el de 18 pulg. es este (tabla 38 pulg.); aún no aceptado."
       },
-      "name_detail": "One receptacle (LAUN-1) for the LG WKG101HVA WashTower at 18 in AFF; roughed in, owner-reported 2026-12-04, not field-verified by an agent.",
+      "name_detail": "One receptacle (LAUN-1) for the LG WKG101HVA WashTower. Height OPEN: 38 in AFF on the schedule; a laundry closet receptacle at 18 in AFF is roughed in (owner-reported 2026-12-04, not field-verified by an agent). Whether they are the same receptacle is unresolved.",
       "breaker_short": {
         "en": "dual function",
         "es": "doble función"
@@ -3085,13 +3130,11 @@
         "ru": "Розетки столовой"
       },
       "devices": [
-        "D1",
         "D2",
-        "D3",
-        "D4"
+        "D3"
       ],
       "room_junction_status": "D2 and D3 cables are pulled to the room receptacle junction box on the attic spine now, not connected (RUL-20261206-22); the splice point for circuit 17 is at or beside that box; position on the attic view is phase 2",
-      "homerun_route": "Dining Subpanel to the attic spine, at or beside the room receptacle junction box (position: attic view, phase 2), then D1 to D4.",
+      "homerun_route": "Dining Subpanel to the attic spine, at or beside the room receptacle junction box (position: attic view, phase 2), then the new drops D2, D3. Re-feed of existing D1, D4: OPEN, recommended on this circuit; not yet accepted (electrical/SPEC.md line 41).",
       "status_basis": "Owner, 2026-12-06 16:29 PT, RUL-20261206-21: \"2 breakers\" (two room-outlet circuits, inside her range of one or two, RUL-20261204-25). Which rooms each serves is the electrical specialist's split: CEC 210.52(B)(1) and (B)(2), 220.41, 210.12(B) (carried, code text not opened)",
       "short_label": {
         "en": "Dining outlets",
@@ -3099,24 +3142,28 @@
         "ru": "Розетки столовой"
       },
       "breaker_plain": {
-        "en": "Arc-fault (AFCI)",
-        "es": "Falla de arco (AFCI)"
+        "en": "OPEN: recommended arc-fault (AFCI) as space 10; not yet accepted",
+        "es": "ABIERTO: se recomienda falla de arco (AFCI) como el 10; aún no aceptado"
       },
       "knockout": "TOP-G",
       "goes_next": {
-        "en": "Attic box on the spine, then D1 to D4. No wire pull yet (hold). Owner, Dec 6: see row 10.",
-        "es": "Ático, caja sobre la troncal: D1 a D4. Aún no tender cable (pausa). Dueña, 6 dic.: ver fila 10."
+        "en": "Attic box on the spine: new D2, D3. OPEN: recommended re-feeding D1, D4; not yet accepted. No wire pull yet (hold). Owner, Dec 6: see row 10.",
+        "es": "Ático, caja en la troncal: nuevos D2, D3. ABIERTO: se recomienda realimentar D1, D4; aún no aceptado. Aún no tender cable (pausa). Dueña, 6 dic.: ver fila 10."
       },
       "code_ref": "Electrician's note, code text not opened in this session: 2025 CEC 210.52(B)(1) and (B)(2) (dining room wall receptacles on a 20 A small-appliance circuit that serves no other rooms); 210.12(B) AFCI. Also cited in electrical/SPEC.md line 54.",
       "breaker_short": {
-        "en": "arc-fault",
-        "es": "falla de arco"
+        "en": "breaker OPEN",
+        "es": "interruptor ABIERTO"
       },
       "panel_label": {
         "en": "Dining room receptacles",
         "es": "Contactos del comedor"
       },
-      "cable_short": "12/2"
+      "cable_short": "12/2",
+      "devices_open_refeed": [
+        "D1",
+        "D4"
+      ]
     },
     {
       "space": 18,
@@ -4073,9 +4120,9 @@
           "y_in": 142.0,
           "provenance": "existing_reused",
           "label": {
-            "en": "D1 · #17",
-            "es": "D1 · propuesto #17",
-            "ru": "D1 · предлагается №17"
+            "en": "D1 · re-feed OPEN (rec. #17)",
+            "es": "D1 · realimentación ABIERTA (rec. #17)",
+            "ru": "D1 · подключение ОТКРЫТО (рек. №17)"
           },
           "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation.",
           "proposed_circuit": 17,
@@ -4144,9 +4191,9 @@
           "y_in": 297.75,
           "provenance": "existing_reused",
           "label": {
-            "en": "D4 · #17",
-            "es": "D4 · propuesto #17",
-            "ru": "D4 · предлагается №17"
+            "en": "D4 · re-feed OPEN (rec. #17)",
+            "es": "D4 · realimentación ABIERTA (rec. #17)",
+            "ru": "D4 · подключение ОТКРЫТО (рек. №17)"
           },
           "station_status": "Design puts D4 west; electrical model puts D4 east. Locate the existing opening.",
           "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation.",
@@ -4167,9 +4214,9 @@
           "y_in": 142.0,
           "provenance": "existing_reused",
           "label": {
-            "en": "L1 · proposed #10",
-            "es": "L1 · propuesto #10",
-            "ru": "L1 · предлагается №10"
+            "en": "L1 · re-feed OPEN (rec. #10)",
+            "es": "L1 · realimentación ABIERTA (rec. #10)",
+            "ru": "L1 · подключение ОТКРЫТО (рек. №10)"
           },
           "station_status": "Electrical model falls in the Hall opening. Locate the actual outlet.",
           "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation.",
@@ -4214,9 +4261,9 @@
           "y_in": 297.75,
           "provenance": "existing_reused",
           "label": {
-            "en": "L3 · proposed #10",
-            "es": "L3 · propuesto #10",
-            "ru": "L3 · предлагается №10"
+            "en": "L3 · re-feed OPEN (rec. #10)",
+            "es": "L3 · realimentación ABIERTA (rec. #10)",
+            "ru": "L3 · подключение ОТКРЫТО (рек. №10)"
           },
           "station_status": "South-wall east/west bay conflicts between the model and the trim study. Locate existing outlet.",
           "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation.",
@@ -4237,9 +4284,9 @@
           "y_in": 297.75,
           "provenance": "existing_reused",
           "label": {
-            "en": "L4 · proposed #10",
-            "es": "L4 · propuesto #10",
-            "ru": "L4 · предлагается №10"
+            "en": "L4 · re-feed OPEN (rec. #10)",
+            "es": "L4 · realimentación ABIERTA (rec. #10)",
+            "ru": "L4 · подключение ОТКРЫТО (рек. №10)"
           },
           "station_status": "South-wall east/west bay conflicts between the model and the trim study. Locate existing outlet.",
           "height_status": "Existing opening, actual center height and orientation unmeasured. Check location before reuse or relocation.",
@@ -4963,9 +5010,9 @@
           "y_in": 44.0,
           "provenance": "owner-reported",
           "label": {
-            "en": "LAUN-1 — one white TR duplex at 18\" AFF (circuit 14, own circuit; roughed in, owner-reported, not field-verified by an agent)",
-            "es": "LAUN-1 — un contacto blanco TR a 18\" AFF (circuito 14, circuito propio; ya en obra negra según la dueña, sin verificar por un agente)",
-            "ru": "LAUN-1 — одна белая розетка TR на 18\" AFF (линия 14, отдельная; черновой монтаж выполнен со слов владелицы, агентом не проверено)"
+            "en": "LAUN-1 — WashTower receptacle, circuit 14 (own circuit). Height OPEN: 38\" AFF on the schedule; a laundry closet receptacle at 18\" AFF is roughed in (owner-reported, not field-verified by an agent). Same receptacle or not: unresolved.",
+            "es": "LAUN-1 — contacto de la WashTower, circuito 14 (circuito propio). Altura ABIERTA: 38\" AFF en la tabla; hay un contacto del clóset de lavandería a 18\" AFF en obra negra (según la dueña, sin verificar por un agente). Si es el mismo contacto: sin resolver.",
+            "ru": "LAUN-1 — розетка WashTower, линия 14 (отдельная). Высота ОТКРЫТА: 38\" AFF по таблице; со слов владелицы, розетка кладовой прачечной на 18\" AFF уже смонтирована (агентом не проверено). Одна ли это розетка — не решено."
           },
           "rough_in_status": "roughed in (owner-reported 2026-12-04 19:52 PT, RUL-20261204-26; not field-verified by an agent)"
         }
