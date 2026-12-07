@@ -5,6 +5,12 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-06 — Kitchen electrical: the two editions regrouped into packets (staged)
+
+- **What:** `plans/kitchen-electrical/packets/` holds eight packets of one job each, English and Spanish, plus a one-page index: K-0 start here and open items (4 pages), K-1 the four walls (10), K-2 panel, attic boxes and routes (8), K-3 connections (6), K-4 field checks and wall access (3), D-1 guide steps 1 to 4 (7), D-2 steps 5 to 9 (8), D-3 steps 10 to 13 and open items (8). Each packet is a cover page, then whole sheets copied byte for byte from the full editions. No fact, number, wording or drawing on a sheet changed; the full editions are unchanged. Manifest `packets/packets.json`; builder `tools/build_plan_packets.py` (Python stdlib and Chrome); PDF reader `tools/pdf_pages.js` (macOS PDFKit through osascript) for the word-for-word check; test `tests/test_plan_packets.py`.
+- **Why:** owner, 2026-12-06: "51 pages is a LOT. Package them into more manageable groupings". Groupings from `work-control/PLAN-PDF-PACKET-GROUPING-PLAN.md` section 3, recommended and not yet accepted by the owner.
+- **Checked:** every sheet in exactly one packet; every packet 10 pages or fewer; every packet page after the cover matches one page of a fresh full-edition print word for word (26, 26, 20, 20 pages, none left over); `tests/test_plan_packets.py` 7 pass; `tests/test_kitchen_electrical_public_airlock.py` 7 pass; `tools/fast_preflight.py` ok. Every cover and index page, and one body page of each packet, looked at as a picture. Staged on a draft pull request into the kitchen electrical save-point branch; not published.
+
 ## 2026-12-06 — Kitchen electrical R10 correction 2: save point (`unit4-d34.3`)
 
 - **What (`767c25b`, model revision `2026-12-06-ke-r10c2`):**
