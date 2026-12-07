@@ -719,9 +719,9 @@
               '<ul class="u4h-info-list">' +
                 "<li><strong>" + L("Solid North partition (zero cabinets):", "Muro Norte sólido (sin gabinetes):", "Сплошная северная перегородка (без шкафов):") + "</strong> " +
                   L(
-                    "SW-ENTRY 3-gang light switch sits 6\" West of NE corner (48\" high); the 29-1/2\" Hallway opening is around the corner on the East wall.",
-                    "El apagador triple SW-ENTRY queda a 6\" al Oeste de la esquina NE (48\" alto); el paso de 29-1/2\" al pasillo está en el Muro Este.",
-                    "Тройной выключатель SW-ENTRY расположен в 6\" к западу от СВ угла (высота 48\"); проём 29-1/2\" в коридор находится на восточной стене."
+                    "SW-ENTRY 2-gang box, two dimmers (main ceiling light, sink pendants), sits 6\" West of NE corner (48\" high); the 29-1/2\" Hallway opening is around the corner on the East wall.",
+                    "La caja doble SW-ENTRY con dos atenuadores (luz principal del techo, colgantes del fregadero) queda a 6\" al Oeste de la esquina NE (48\" alto); el paso de 29-1/2\" al pasillo está en el Muro Este.",
+                    "Двойная коробка SW-ENTRY с двумя диммерами (основной потолочный свет, подвесы над мойкой) расположена в 6\" к западу от СВ угла (высота 48\"); проём 29-1/2\" в коридор находится на восточной стене."
                   ) + "</li>" +
                 "<li><strong>" + L("Behind North wall:", "Atrás del muro:", "За северной стеной:") + "</strong> " +
                   L(
