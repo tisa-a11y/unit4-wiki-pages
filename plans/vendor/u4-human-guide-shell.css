@@ -3072,3 +3072,32 @@ button#u4hRefreshBtn.u4h-btn:hover {
     white-space: nowrap !important;
   }
 }
+
+/* Plan measurements panel (K-S4, attic): the bound plan facts, conclusions and active holds of the accepted
+   revision, once per page under the hold bar; the hold bar keeps only the hold. Printed sheets carry the same
+   lines through tools/generate_static_plan_pdfs.py. */
+.u4-plan-facts {
+  margin: 0 0 12px;
+  border: 1px solid var(--line, #d9dedc);
+  border-radius: 8px;
+  background: var(--panel, #ffffff);
+  color: var(--fg, #1d2326);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.u4-plan-facts:empty { display: none; }
+.u4-plan-facts > summary {
+  cursor: pointer;
+  padding: 9px 12px;
+  min-height: 36px;
+  box-sizing: border-box;
+  font-weight: 700;
+}
+.u4-plan-facts a { color: var(--accent, #1f5f7a); }
+.u4-plan-facts-body { padding: 0 12px 10px; }
+.u4-plan-facts .u4h-fact-strip > div + div { margin-top: 4px; }
+.u4-plan-facts .u4h-fact { font-weight: 700; }
+.u4-plan-facts [data-u4-unresolved="1"] { color: #9a5b06; font-style: italic; }
+.u4-plan-facts .u4h-fact-stale { color: #a8281c; font-weight: 700; }
+html[data-theme="dark"] .u4-plan-facts [data-u4-unresolved="1"] { color: #f2b45c; }
+html[data-theme="dark"] .u4-plan-facts .u4h-fact-stale { color: #ff8a7a; }

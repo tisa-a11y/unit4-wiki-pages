@@ -235,7 +235,18 @@
       " · " + L("Joist bay B", "Claro entre vigas B", "Просвет балок B") + ": " + FV("joist_b") +
       " · " + L("Proposed kit (rough opening)", "Marco propuesto (vano rústico)", "Предлагаемая рама (черновой проём)") + ": " + FV("kit_w") + " × " + FV("kit_l") +
       " · " + L("Furnace W × D × H", "Calefactor an. × fondo × alto", "Печь Ш × Г × В") + ": " + FV("fur_w") + " × " + FV("fur_d") + " × " + FV("fur_h") + ".</div>" +
-      holds + stale + "</div>" + '<div class="u4h-hold-lead">';
+      holds + stale + "</div>";
+  }
+  /* The fact strip has its own "Plan measurements" panel, once per page, beside the hold bar (which keeps only
+     the hold). The printed sheets still carry it (generate_static_plan_pdfs). */
+  function factPanelHtml() {
+    var n = factInput.holds.length;
+    var flag = factInput.staleReason ? " · " + L("Not refreshed", "No actualizado", "Не обновлено") : "";
+    return "<summary>" + (n
+      ? L("Plan measurements and active holds (" + n + ")", "Medidas del plano y candados activos (" + n + ")", "Размеры плана и активные паузы (" + n + ")")
+      : L("Plan measurements", "Medidas del plano", "Размеры плана")) +
+      esc(flag) + "</summary>" +
+      '<div class="u4-plan-facts-body">' + factStripHtml() + "</div>";
   }
 
 
@@ -753,7 +764,9 @@
 
     if (holdEl) {
       holdEl.className = "u4h-hold-strip";
-      holdEl.innerHTML = factStripHtml() + L(
+      var factPanel = document.getElementById("u4PlanFacts");
+      if (factPanel) factPanel.innerHTML = factPanelHtml();
+      holdEl.innerHTML = '<div class="u4h-hold-lead">' + L(
         '<strong>Before Cutting Ceiling:</strong> Mark <code>' + FV("hatch") + '</code> clear opening outside <strong>Front Door 4</strong> and ' + fireGateLead("en") + ' <a href="' + esc(hvacHref) + '">2. Furnace &amp; Ducts &rarr;</a>',
         '<strong>Antes de Cortar Plafón:</strong> Traza <code>' + FV("hatch") + '</code> libres afuera de <strong>Puerta 4</strong> y ' + fireGateLead("es") + ' <a href="' + esc(hvacHref) + '">2. Calefactor y Ductos &rarr;</a>',
         '<strong>До выреза потолка:</strong> Разметьте <code>' + FV("hatch") + '</code> снаружи у <strong>двери 4</strong> и ' + fireGateLead("ru") + ' <a href="' + esc(hvacHref) + '">2. Печь и воздуховоды &rarr;</a>'

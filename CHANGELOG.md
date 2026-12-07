@@ -5,6 +5,15 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-07 — K-S4 and attic: plan measurements get their own panel; the hold bar keeps only the hold
+- **What:** in `plans/kitchen-west-ks4` and `plans/attic-hatch`, the fact strip from P4 S3 moves out of the hold bar into a collapsed **"Plan measurements and active holds (N)"** panel (`#u4PlanFacts`; ES "Medidas del plano y candados activos (N)"), once per page under the hold bar.
+  - **What the panel holds:** the same facts, conclusions, model notes and active holds as before, bound to the accepted revision and re-rendered on every refresh.
+  - **What its title shows:** "Not refreshed" or "models not reconciled" when they apply.
+  - **Unchanged:** no fact, number, hold text or plan data changed.
+  - **Print:** `tools/generate_static_plan_pdfs.py` reads the strip from the panel, so the printed EN/ES sheets are byte-identical to before (preview render compared).
+  - **Styling:** in `plans/vendor/u4-human-guide-shell.css`.
+- **Why:** the strip pushed the hold bar to 113–331 words and steps to 484–634 words, over the crew readability caps (26/30 words per block, 320/355 per step; root decision: conform, don't exempt).
+
 ## 2026-12-07 — Pre-push gate: K-S4 refresh test follows the F-14 contract
 - **What:** `tests/test_fast_preflight.py::test_ks4_live_refresh_applies_changed_measurements_to_rendered_view` is rewritten to the root-decided refresh contract (F-14 and the plan-refresh paragraph in `docs/PRODUCT-FEATURES-AND-CONTRACTS.md`):
   - A refresh is a whole K-S4 revision, built from the bundled `content/data` copy.

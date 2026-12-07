@@ -65,7 +65,7 @@ function makeEl(id) {
   };
 }
 // blueprint-sheet-shell starts hidden in default 5-step guide mode
-['u4hTopbar','u4gToolBar','u4gHoldStrip','u4gBody','u4gToast','dragGhost','u4-5step-app','blueprint-sheet-shell','exportPdfBtn','hoodRange','ks4HoodDragHandle','ks4Svg','ks4SvgWrap','ks4-svg','ks4-sketch-canvas'].forEach(id => els[id] = makeEl(id));
+['u4hTopbar','u4gToolBar','u4gHoldStrip','u4PlanFacts','u4gBody','u4gToast','dragGhost','u4-5step-app','blueprint-sheet-shell','exportPdfBtn','hoodRange','ks4HoodDragHandle','ks4Svg','ks4SvgWrap','ks4-svg','ks4-sketch-canvas'].forEach(id => els[id] = makeEl(id));
 els['blueprint-sheet-shell'].hidden = true;
 let capturedInit = null;
 global.window = {
@@ -101,7 +101,10 @@ function rev(baseRev, dims, appliances) {
 // Printed text as the crew reads it (fact values are wrapped in data-u4-fact spans).
 const plain = (h) => String(h || '').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ');
 const raw = (h) => String(h || '').replace(/&quot;/g, '"');
-const strip = () => els['u4gHoldStrip'].injectedHtml || '';
+// The fact strip lives in its own "Plan measurements" panel (#u4PlanFacts); the hold bar keeps only the hold.
+const strip = () => els['u4PlanFacts'].innerHTML || '';
+const holdBar = () => els['u4gHoldStrip'].innerHTML || '';
+const summary = (h) => plain((String(h).match(/<summary>([\s\S]*?)<\/summary>/) || [])[1]).trim();
 const body = () => els['u4gBody'].innerHTML;
 function step(id) { window.U4GUIDE.openStep(id); return body(); }
 const r = {};
@@ -119,6 +122,8 @@ const okState = window.U4GUIDE.getState();
 r.changed = beforeHtml !== s1;
 r.okStripFacts = plain(okStrip).includes('Plan data: rev-test-002') && plain(okStrip).includes('Wall: 68"') && plain(okStrip).includes('Ceiling: 120"') && plain(okStrip).includes('Counter: 40"') && plain(okStrip).includes('Run: 24" + 30" + 12"') && plain(okStrip).includes('Hood bottom: 70" AFF');
 r.okStripHolds = (okStrip.match(/data-u4-hold=/g) || []).length === SEED.active_holds.length && !okStrip.includes('data-u4-stale');
+r.okPanelPlacement = okStrip.includes('data-u4-facts="kitchen-west-ks4"') && summary(okStrip) === 'Plan measurements and active holds (' + SEED.active_holds.length + ')' && plain(okStrip).includes('Plan data: rev-test-002')
+  && !holdBar().includes('data-u4-facts') && !holdBar().includes('data-u4-hold') && plain(holdBar()).includes('MOCKUP & PLANNING ONLY');
 r.okRunFits = okStrip.includes('data-u4-derived="run_fit" data-u4-state="fits"') && plain(okStrip).includes('Run fits the wall · 2" scribe');
 r.okState = okState.wallWidthIn === 68 && okState.floorT === 0.5 && okState.leftCabIn === 24 && okState.rightCabIn === 12;
 r.has68WidthSvg = s1.includes('width="146.2"');
@@ -150,7 +155,7 @@ r.nonNumericFactRes = capturedInit.onRefresh(rev('rev-bad-wall', { wall_width_in
 const rejState = window.U4GUIDE.getState();
 const rejStrip = strip();
 r.rejectKeepsLastAccepted = rejState.wallWidthIn === 68 && rejState.leftCabIn === 24 && rejState.floorT === 0.5;
-r.rejectSaysNotRefreshed = rejStrip.includes('data-u4-stale="1"') && plain(rejStrip).includes('Not refreshed:') && plain(rejStrip).includes('showing rev-test-002') && plain(rejStrip).includes('Wall: 68"');
+r.rejectSaysNotRefreshed = rejStrip.includes('data-u4-stale="1"') && plain(rejStrip).includes('Not refreshed:') && plain(rejStrip).includes('showing rev-test-002') && plain(rejStrip).includes('Wall: 68"') && summary(rejStrip) === 'Plan measurements and active holds (' + SEED.active_holds.length + ') · Not refreshed';
 r.renEmptyDims = window.U4PLAN.applyLiveData({ dimensions: {} });
 r.renUnknownDim = window.U4PLAN.applyLiveData({ dimensions: { unknown_foo_in: { value: 42 } } });
 r.renInvalidDim = window.U4PLAN.applyLiveData({ dimensions: { floor_buildup_t_in: { value: null }, wall_width_in: { value: '' } } });
@@ -186,7 +191,7 @@ r.hood36UpdatesGuideGeometryAndLabels = plain(s1Hood36).includes('ZEPHYR 36"') &
 
 // 8. Another hood model is printed as not reconciled
 r.otherModelRes = capturedInit.onRefresh(rev('rev-other-hood', {}, { hood: { model: 'Other Hood X30' } }));
-r.otherModelNotReconciled = plain(strip()).includes('the plan data now names Other Hood X30: not reconciled');
+r.otherModelNotReconciled = plain(strip()).includes('the plan data now names Other Hood X30: not reconciled') && summary(strip()) === 'Plan measurements and active holds (' + SEED.active_holds.length + ') · models not reconciled';
 
 // 9. 15/16" fractions (66.9375, 37.9375) never emit 'undefined'
 r.frac16Res = capturedInit.onRefresh(rev('rev-frac16', { hood_bottom_aff_in: 66.9375, left_base_cab_in: 18.0, range_opening_in: 30.0, right_base_cab_in: 18.0 }));
@@ -207,7 +212,7 @@ console.log(JSON.stringify(r));
             self.assertFalse(res[rej_key], f"{rej_key} should be False: {res}")
         for acc_key in ("okRes", "nullFloorRes", "overwideRes", "lowHoodRes", "highHoodRes", "run36Res", "hood36Res", "otherModelRes", "frac16Res"):
             self.assertTrue(res[acc_key], f"{acc_key} should be True: {res}")
-        for pos_key in ("changed", "okStripFacts", "okStripHolds", "okRunFits", "okState",
+        for pos_key in ("changed", "okStripFacts", "okStripHolds", "okPanelPlacement", "okRunFits", "okState",
                         "has68WidthSvg", "hasLeft24Rect", "hasRight12Rect", "hasLeft24Label", "hasRight12Label", "hasNoStale18Label",
                         "has120CeilAnd39Center", "hasShiftedCenterline", "hasUpperBlock1145To120", "has40CounterAnd30Clear", "hasClearancePass",
                         "hasDynamic70HoodCrewMark", "has70Hood", "hasStep2Center39And114", "hasStep3Center39And120", "hasStep4Edges24And54",
