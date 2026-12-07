@@ -10,7 +10,7 @@
   "pdf": [
    "wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf"
   ],
-  "pdf_sha256": "090e9f4512e11909b16b745381bc65b3596391f177a962375994482071f9b173",
+  "pdf_sha256": "438b7145b5bf6bf9e6bd0dd1e1163761674fa0bc22ead9d2ee66ceefc39d3c7f",
   "png": {
    "E-02A": ".field-review/panel-view-r1/E-02A-EN.png",
    "E-02A-directory": ".field-review/panel-view-r1/E-02A-directory-EN.png",
@@ -18,6 +18,9 @@
    "E-02A-field": ".field-review/panel-view-r1/E-02A-field-EN.png",
    "E-01": ".field-review/panel-view-r1/E-01-EN.png",
    "E-02": ".field-review/panel-view-r1/E-02-EN.png",
+   "E-04A": ".field-review/panel-view-r1/E-04A-EN.png",
+   "E-06A-routes": ".field-review/panel-view-r1/E-06A-routes-EN.png",
+   "E-06A-branches": ".field-review/panel-view-r1/E-06A-branches-EN.png",
    "E-02A-phone": ".field-review/panel-view-r1/E-02A-EN-phone.png"
   },
   "phone": {
@@ -37,14 +40,17 @@
   "pdf": [
    "wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.pdf"
   ],
-  "pdf_sha256": "cf5e9c5500d3cb31763f206d3e3e421a44340eb503bccedfceeb947189780254",
+  "pdf_sha256": "0bc45fa18a6c826fd0df4c98d90c2edcb50f27f032153ca0300393b794d135bd",
   "png": {
    "E-02A": ".field-review/panel-view-r1/E-02A-ES.png",
    "E-02A-directory": ".field-review/panel-view-r1/E-02A-directory-ES.png",
    "E-02A-notes": ".field-review/panel-view-r1/E-02A-notes-ES.png",
    "E-02A-field": ".field-review/panel-view-r1/E-02A-field-ES.png",
    "E-01": ".field-review/panel-view-r1/E-01-ES.png",
-   "E-02": ".field-review/panel-view-r1/E-02-ES.png"
+   "E-02": ".field-review/panel-view-r1/E-02-ES.png",
+   "E-04A": ".field-review/panel-view-r1/E-04A-ES.png",
+   "E-06A-routes": ".field-review/panel-view-r1/E-06A-routes-ES.png",
+   "E-06A-branches": ".field-review/panel-view-r1/E-06A-branches-ES.png"
   }
  },
  "2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.html": {
@@ -59,7 +65,7 @@
    "wiki-pdfs/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf",
    "documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf"
   ],
-  "pdf_sha256": "fbca513ad6bee485f2134f65757d5545739c43be62549d404811f9abf5afc93a",
+  "pdf_sha256": "00d7f0042039c9165278452870dccee4e30a52e6f90f82684da2545ac1d1d4b8",
   "png": {
    "DS-01": ".field-review/panel-view-r1/DS-01-EN.png",
    "DS-02": ".field-review/panel-view-r1/DS-02-EN.png",
@@ -87,7 +93,7 @@
    "wiki-pdfs/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf",
    "documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf"
   ],
-  "pdf_sha256": "d50695ca42f44aeaf06394598120398c9ad6253211b32e7563b0eeff1bdfed0b",
+  "pdf_sha256": "b6560a5568f056e1271f98857f7e0dd38810036721410e8fdd74948b4de4b530",
   "png": {
    "DS-01": ".field-review/panel-view-r1/DS-01-ES.png",
    "DS-02": ".field-review/panel-view-r1/DS-02-ES.png",
@@ -109,7 +115,7 @@
    "wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf",
    "documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf"
   ],
-  "pdf_sha256": "65270ff61686b5d6b8cf0bff219217e47f414db3a4f3bdafd454c3ff1786f330",
+  "pdf_sha256": "d6fd6a5bbf3649c64e7f19da1651887ebf7af9a168b34f2f752ddf9e89bd151c",
   "png": {}
  },
  "2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.html": {
@@ -124,7 +130,7 @@
    "wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf",
    "documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf"
   ],
-  "pdf_sha256": "3f07d3c2f0842d5cbbd415e6ce4f39688df793307b6d8da59a4a081d13a6718a",
+  "pdf_sha256": "5c66250124451833308cb6878823a00acf1a4a9051dcdfc82d53fd36a8f5e2c7",
   "png": {}
  }
 }
