@@ -21,15 +21,15 @@
     },
     {
       "done": false,
-      "en": "Run 100% Yellow 12/2 for Bathroom #13 via Attic JB-BATH (BFAN on V1 LOAD, East-pier BSW, pre-tile T1 leg) and Laundry #14 @ 38\"",
-      "es": "Tender 100% Amarillo 12/2 en Baño #13 vía JB-BATH (BFAN en V1 LOAD, BSW en mocheta Este, ramal T1) y Lavandería #14 a 38\"",
+      "en": "Run 100% Yellow 12/2 for Bathroom #13 via Attic JB-BATH (BFAN on V1 LOAD, East-pier BSW, pre-tile T1 leg) and Laundry #14 height OPEN: recommended a site check (38\" schedule, 18\" reported); not yet accepted",
+      "es": "Tender 100% Amarillo 12/2 en Baño #13 vía JB-BATH (BFAN en V1 LOAD, BSW en mocheta Este, ramal T1) y Lavandería #14 altura ABIERTA: se recomienda revisar en obra (38\" en la tabla, 18\" reportado); aún no aceptado",
       "ru": "Проложить 100% жёлтый 12/2 в ванной #13 через JB-BATH (BFAN на V1 LOAD, BSW на восточном простенке, ветка T1) и прачечной #14"
     },
     {
       "done": false,
-      "en": "Set boxes and empty blue ENT only for new #10 common-room outlets; hold wire pulling until post-inspection release",
-      "es": "Instalar solo cajas y manguera ENT vacía para contactos nuevos #10 en cuartos comunes; pausar cableado hasta inspección",
-      "ru": "Установить только коробки и пустую гофру ENT для новых розеток #10 в жилых комнатах; протяжку держать на паузе"
+      "en": "Set boxes only for the new room outlets on #10 and #17 (12/2 Romex fished later, no empty tube); hold wire pulling until post-inspection release",
+      "es": "Instalar solo cajas para los contactos nuevos #10 y #17 (Romex 12/2 guiado después, sin tubo vacío); pausar cableado hasta inspección",
+      "ru": "Установить только коробки для новых розеток #10 и #17 (Romex 12/2 протянуть позже, без пустой трубы); протяжку держать на паузе"
     },
     {
       "done": false,
