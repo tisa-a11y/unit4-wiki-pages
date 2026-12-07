@@ -402,9 +402,15 @@
           },
           {
             id: "p2d",
-            en: "Compare the room receptacle circuits (10 and 17) to E-06A. Keep the spare spaces empty. The laundry closet light stays on its own existing circuit; trace its breaker.",
-            es: "Comparar los circuitos de contactos (10 y 17) con E-06A. Dejar vacíos los espacios de reserva. La luz del clóset de lavandería se queda en su propio circuito existente; rastrear su interruptor.",
-            ru: "Сверьте розеточные линии (10 и 17) с E-06A. Резервные места оставьте пустыми. Свет кладовой прачечной остаётся на своей существующей линии; найдите её автомат."
+            en: "Compare the room receptacle circuits (10 and 17) to E-06A. Keep the spare spaces empty.",
+            es: "Comparar los circuitos de contactos (10 y 17) con E-06A. Dejar vacíos los espacios de reserva.",
+            ru: "Сверьте розеточные линии (10 и 17) с E-06A. Резервные места оставьте пустыми."
+          },
+          {
+            id: "p2e",
+            en: "The laundry closet light stays on its own existing circuit; trace its breaker.",
+            es: "La luz del clóset de lavandería se queda en su propio circuito existente; rastrear su interruptor.",
+            ru: "Свет кладовой прачечной остаётся на своей существующей линии; найдите её автомат."
           }
         ],
         guardEn: "Never put a Dual-Function breaker on a circuit that already has a wall GFCI — stacked GFCIs cause nuisance trips.",
@@ -456,15 +462,27 @@
           },
           {
             id: "p3c",
-            en: "Identify the actual breaker model for each circuit. Use its marked load-neutral terminal or neutral path as applicable; a plug-on-neutral breaker and a pigtail breaker have different connections.",
-            es: "Identificar el modelo de cada interruptor. Seguir la conexión de neutro indicada en su etiqueta; los modelos con neutro enchufable y los de chicote se conectan de manera distinta.",
-            ru: "Определите модель автомата. Используйте подключение нейтрали по его маркировке; схемы plug-on-neutral и с выводом различаются."
+            en: "Identify the actual breaker model for each circuit.",
+            es: "Identificar el modelo de cada interruptor.",
+            ru: "Определите модель автомата."
+          },
+          {
+            id: "p3c2",
+            en: "Use its marked load-neutral terminal or neutral path as applicable; a plug-on-neutral breaker and a pigtail breaker have different connections.",
+            es: "Seguir la conexión de neutro indicada en su etiqueta; los modelos con neutro enchufable y los de chicote se conectan de manera distinta.",
+            ru: "Используйте подключение нейтрали по его маркировке; схемы plug-on-neutral и с выводом различаются."
           },
           {
             id: "p3d",
-            en: "Match the cable label to its circuit and destination. Record the actual KO, listed connector and terminal assignment in the directory. An open-panel photo is optional.",
-            es: "Vincular la etiqueta del cable con su circuito y destino. Anotar el orificio, conector listado y borne reales en el directorio. La foto del tablero abierto es opcional.",
-            ru: "Сопоставьте метку кабеля с цепью и потребителем. Занесите в перечень фактический ввод, подходящий кабельный зажим и клемму. Фото открытого щита по желанию."
+            en: "Match the cable label to its circuit and destination.",
+            es: "Vincular la etiqueta del cable con su circuito y destino.",
+            ru: "Сопоставьте метку кабеля с цепью и потребителем."
+          },
+          {
+            id: "p3d2",
+            en: "Record the actual KO, listed connector and terminal assignment in the directory. An open-panel photo is optional.",
+            es: "Anotar el orificio, conector listado y borne reales en el directorio. La foto del tablero abierto es opcional.",
+            ru: "Занесите в перечень фактический ввод, подходящий кабельный зажим и клемму. Фото открытого щита по желанию."
           }
         ],
         guardEn: "Keep the Subpanel neutral isolated and equipment grounds bonded to the enclosure. Terminal arrangement, ratings and torque come from the actual panel, bar and breaker labels.",
@@ -526,7 +544,7 @@
         renderKvRows(st.grabRows) +
       '</div>' +
       '<div data-crew-slot="actions" style="margin-top:12px;">' +
-        '<h3 class="u4h-section-title" style="margin:0 0 8px;">' + esc(t("Steps", "Pasos en Orden", "Пошагово")) + '</h3>';
+        '<h3 class="u4h-section-title" style="margin:0 0 8px;width:fit-content;max-width:100%;">' + esc(t("Steps", "Pasos en Orden", "Пошагово")) + '</h3>';
 
     st.actions.forEach(function (a, ai) {
       var done = Boolean(state.checked[a.id]);
@@ -559,10 +577,23 @@
     document.documentElement.setAttribute("lang", state.lang);
     var holdEl = document.getElementById("u4hHoldStrip");
     if (holdEl) {
+      /* The hold bar keeps only the three active holds, in the strip's own words; the full strip text sits,
+         word for word, in the collapsed "Plan measurements and active holds" panel under it (as K-S4 and attic). */
       holdEl.innerHTML = '<strong>' + esc(t("Subpanel Holds:", "Pausas Subtablero:", "Паузы щита:")) + '</strong> ' +
-        esc(t("Hold side-entry notches & wall closure until feeder check · Hold wire pull for #10 and #17 · Owner, 2026-12-06 16:30 PT: Romex to the ten new room outlets pulled to the junction box now, not connected · New room outlets: Romex fished into old-work boxes, no empty tube · Spare conduits: more than one (owner); OPEN: recommended two 1-1/4 in. EMT; not yet accepted · Keep neutral bar unbonded.",
+        esc(t("Hold side-entry notches & wall closure until feeder check · Hold wire pull for #10 and #17 · Keep neutral bar unbonded.",
+              "Pausa muescas laterales y cierre hasta revisar alimentador · No jalar cable del #10 ni del #17 · Neutro aislado sin tornillo verde.",
+              "Пауза боковых вводов до сверки фидера · Протяжка №10 и №17 отложена · Шина нуля изолирована."));
+      var factPanel = document.getElementById("u4PlanFacts");
+      if (factPanel) {
+        var wasOpen = factPanel.open;
+        factPanel.innerHTML = '<summary>' + esc(t("Plan measurements and active holds (3)", "Medidas del plano y candados activos (3)", "Размеры плана и активные паузы (3)")) + '</summary>' +
+          '<div class="u4-plan-facts-body"><div class="u4h-fact-strip"><div class="u4h-fact-hold" data-u4-hold="subpanel"><strong>' +
+          esc(t("Subpanel Holds:", "Pausas Subtablero:", "Паузы щита:")) + '</strong> ' +
+          esc(t("Hold side-entry notches & wall closure until feeder check · Hold wire pull for #10 and #17 · Owner, 2026-12-06 16:30 PT: Romex to the ten new room outlets pulled to the junction box now, not connected · New room outlets: Romex fished into old-work boxes, no empty tube · Spare conduits: more than one (owner); OPEN: recommended two 1-1/4 in. EMT; not yet accepted · Keep neutral bar unbonded.",
               "Pausa muescas laterales y cierre hasta revisar alimentador · No jalar cable del #10 ni del #17 · Dueña, 2026-12-06 16:30 PT: el Romex de los diez contactos nuevos se tiende a la caja de conexiones ya, sin conectar · Contactos nuevos: Romex guiado a cajas de remodelación, sin tubo vacío · Tubos de reserva: más de uno (dueña); ABIERTO: se recomiendan dos EMT de 1-1/4 pulg.; aún no aceptado · Neutro aislado sin tornillo verde.",
-              "Пауза боковых вводов до сверки фидера · Протяжка №10 и №17 отложена · Владелица, 2026-12-06 16:30 PT: Romex к десяти новым розеткам протянуть до коробки сейчас, не подключать · Новые розетки: Romex в ремонтные коробки, без пустой трубы · Резервные трубы: больше одной (владелица); ОТКРЫТО: рекомендуются две трубы EMT 1-1/4 дюйма; ещё не принято · Шина нуля изолирована."));
+              "Пауза боковых вводов до сверки фидера · Протяжка №10 и №17 отложена · Владелица, 2026-12-06 16:30 PT: Romex к десяти новым розеткам протянуть до коробки сейчас, не подключать · Новые розетки: Romex в ремонтные коробки, без пустой трубы · Резервные трубы: больше одной (владелица); ОТКРЫТО: рекомендуются две трубы EMT 1-1/4 дюйма; ещё не принято · Шина нуля изолирована.")) + '</div></div></div>';
+        factPanel.open = wasOpen;
+      }
     }
 
     var host = document.getElementById("u4hBody");
@@ -596,6 +627,8 @@
         }).join("") +
       '</div></div>';
 
+    var priorDrawings = host.querySelector("#u4-working-drawings");
+    if (priorDrawings) state.drawingsOpen = priorDrawings.open;
     var priorInspector = host.querySelector("#u4-circuit-inspector");
     if (priorInspector) state.inspectorOpen = priorInspector.open;
     var body = "";
@@ -607,7 +640,12 @@
       if (idx === 1) body += renderSlotInspector();
     }
 
-    host.innerHTML = top + headerCard + '<u4-master-details lang="' + esc(state.lang) + '"></u4-master-details>' + body;
+    /* The issued master-sheet drawings (panel map, schedule, open items, attic branches) sit in one collapsed
+       panel so the step stays readable; nothing in them changes. */
+    var drawings = '<details id="u4-working-drawings" class="u4-plan-facts"' + (state.drawingsOpen ? " open" : "") + '>' +
+      '<summary>' + esc(t("Working drawings: panel map, schedule, attic branches", "Dibujos de trabajo: tablero, tabla, ramales del ático", "Рабочие чертежи: щит, таблица, чердак")) + '</summary>' +
+      '<div class="u4-plan-facts-body"><u4-master-details lang="' + esc(state.lang) + '"></u4-master-details></div></details>';
+    host.innerHTML = top + headerCard + drawings + body;
 
     if (window.U4ZoomPan && typeof window.U4ZoomPan.attach === "function") {
       try { window.U4ZoomPan.attach(); } catch (_) {}

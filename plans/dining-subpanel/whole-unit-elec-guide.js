@@ -545,7 +545,7 @@
         renderKvRows(st.grabRows) +
       '</div>' +
       '<div data-crew-slot="actions" style="margin-top:12px;">' +
-        '<h3 class="u4h-section-title" style="margin:0 0 8px;">' + esc(t("Steps", "Pasos en Orden", "Пошагово")) + '</h3>';
+        '<h3 class="u4h-section-title" style="margin:0 0 8px;width:fit-content;max-width:100%;">' + esc(t("Steps", "Pasos en Orden", "Пошагово")) + '</h3>';
 
     st.actions.forEach(function (a, ai) {
       var done = Boolean(state.checked[a.id]);
