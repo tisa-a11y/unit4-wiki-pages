@@ -1636,13 +1636,21 @@
         : "") +
       models + holds + stale + "</div>";
   }
-  /* After each render: the fact strip leads the hold bar, which is printed on every sheet. */
+  /* After each render: the fact strip fills its own "Plan measurements" panel, once per page, beside the hold
+     bar (which keeps only the hold). The printed sheets still carry it on every sheet (generate_static_plan_pdfs). */
+  function ks4FactSummaryHtml() {
+    const n = ks4Input.holds.length;
+    const flags = (ks4Input.staleReason ? " · " + L("Not refreshed", "No actualizado", "Не обновлено") : "") +
+      (ks4ModelNote(ks4Derived()).length ? " · " + L("models not reconciled", "modelos sin conciliar", "модели не согласованы") : "");
+    return "<summary>" + (n
+      ? L("Plan measurements and active holds (" + n + ")", "Medidas del plano y candados activos (" + n + ")", "Размеры плана и активные паузы (" + n + ")")
+      : L("Plan measurements", "Medidas del plano", "Размеры плана")) +
+      ks4Esc(flags) + "</summary>";
+  }
   function injectKs4FactStrip() {
-    const holdEl = document.getElementById("u4gHoldStrip");
-    if (!holdEl) return;
-    const old = holdEl.querySelector("[data-u4-facts]");
-    if (old) old.remove();
-    holdEl.insertAdjacentHTML("afterbegin", ks4FactStripHtml());
+    const panel = document.getElementById("u4PlanFacts");
+    if (!panel) return;
+    panel.innerHTML = ks4FactSummaryHtml() + '<div class="u4-plan-facts-body">' + ks4FactStripHtml() + "</div>";
   }
 
   function effectiveFloorT() {

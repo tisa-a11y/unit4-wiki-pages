@@ -5,6 +5,34 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-07 — K-S4 and attic: plan measurements get their own panel; the hold bar keeps only the hold
+- **What:** in `plans/kitchen-west-ks4` and `plans/attic-hatch`, the fact strip from P4 S3 moves out of the hold bar into a collapsed **"Plan measurements and active holds (N)"** panel (`#u4PlanFacts`; ES "Medidas del plano y candados activos (N)"), once per page under the hold bar.
+  - **What the panel holds:** the same facts, conclusions, model notes and active holds as before, bound to the accepted revision and re-rendered on every refresh.
+  - **What its title shows:** "Not refreshed" or "models not reconciled" when they apply.
+  - **Unchanged:** no fact, number, hold text or plan data changed.
+  - **Print:** `tools/generate_static_plan_pdfs.py` reads the strip from the panel, so the printed EN/ES sheets are byte-identical to before (preview render compared).
+  - **Styling:** in `plans/vendor/u4-human-guide-shell.css`.
+- **Why:** the strip pushed the hold bar to 113–331 words and steps to 484–634 words, over the crew readability caps (26/30 words per block, 320/355 per step; root decision: conform, don't exempt).
+- **Attic wording (root-approved):**
+  - The hold-bar sentence drops only its parenthetical. It still reads "measure joist bay B first".
+  - Check row 2's title is now just "2. Measure joist bay B" (ES "2. Medir el claro B entre vigas").
+  - The unrated 1906 ceiling (RUL-20261202-03) is still stated in that row's detail line and in the panel's hold.
+  - The attic hold label no longer prints the raw Todoist ID (repo rule 3). The ID stays in `data-u4-hold` and the plan data.
+  - The attic preview print still passes every producer check.
+
+## 2026-12-07 — Pre-push gate: K-S4 refresh test follows the F-14 contract
+- **What:** `tests/test_fast_preflight.py::test_ks4_live_refresh_applies_changed_measurements_to_rendered_view` is rewritten to the root-decided refresh contract (F-14 and the plan-refresh paragraph in `docs/PRODUCT-FEATURES-AND-CONTRACTS.md`):
+  - A refresh is a whole K-S4 revision, built from the bundled `content/data` copy.
+  - Partial or malformed input is rejected, keeps the last accepted revision and prints "Not refreshed".
+  - A null fact prints "measure on site".
+  - A run longer than the wall and a hood clearance outside 30"–36" are accepted and print as failing.
+  - Another hood model prints "not reconciled".
+  - The original geometry and label checks stay, read from the printed text.
+  - The test stub gains the `insertAdjacentHTML`/`remove` methods the guide now calls.
+  - The hidden `ks4-renderer.js` following a refresh is a recorded F-14 gap, so it is not asserted.
+  - No plan code, data or rendered page changed.
+- **Why:** `5badc30` (P4 S3, 2026-12-04) bound the printed guide to whole plan-data revisions, which the old test could not exercise (TypeError, then partial payloads rejected), so step 7 of `tools/pre_push_gate.py` was red on `main`.
+
 ## 2026-12-05 — K-S4 data copy: match the project seed after the 03:37Z refresh
 - **What:** `content/data/kitchen-west-ks4-plan-data.json` goes from `4377fbac` to the project seed `dbf7adc1`.
   - Only the status projection changed: the watermark, the status SHA and the source generation, in `site_state` and `status_sync`.
