@@ -237,6 +237,18 @@ class KitchenElectricalBackendLeakAirlockTests(unittest.TestCase):
         mutated = dict(clean, **{label: clean[label].replace(marker, marker + '"hold":"side-entry (' + task_id + ')",', 1)})
         self.assertTrue(any(v.startswith(label + ": raw Todoist id") for v in scan_backend_leaks(mutated)))
 
+    def test_hold_bar_prints_the_plan_hold_from_a_scanned_consumer(self):
+        # The onsite hold bar (#u4hHoldStrip) prints builder.js guarded() text; both files are scanned consumers above.
+        guide = KE_TEXT_CONSUMERS["renderer onsite guide"].read_text(encoding="utf-8")
+        self.assertIn("getElementById('u4hHoldStrip')", guide)
+        body = guide[guide.index("function holdBar("): guide.index("function draw(")]
+        self.assertIn("B.guarded(data,lang)", body, msg="hold bar must print the plan's own hold text")
+        self.assertIn("el.hidden=true", body, msg="an empty hold must hide the bar, not leave a blank strip")
+        self.assertIn("holdBar();", guide[guide.index("function draw("):])
+        builder = KE_TEXT_CONSUMERS["renderer builder"].read_text(encoding="utf-8")
+        start = builder.index("function guarded(")
+        self.assertEqual(backend_leak_hits(builder[start: builder.index("\n  }", start)]), [])
+
     def test_harmless_code_is_not_a_false_positive(self):
         # JavaScript that merely looks similar must stay clean, or the gate would be switched off in anger.
         for benign in ("return window.KitchenComparisonSeed;", "String(x).toLowerCase()", '"target_delivery_date": "2026-11-21"', "returned to zero"):

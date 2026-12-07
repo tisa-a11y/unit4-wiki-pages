@@ -62,14 +62,27 @@
     if(u.id==='lights')s+='<p class="note">'+T.pendants(data,lang)+'</p>';
     s+=(T.openFor[u.id]||[]).map(k=>B.openItem(lang,k)).join('')+(T.acceptedFor[u.id]||[]).map(k=>B.acceptedItem(lang,k)).join('');
     if(u.id==='orient'){
-      /* Same guarded text as the builder sheet, shown as two short hold paragraphs so each stays scannable onsite. */
-      const parts=B.guarded(data,lang).match(/[^.]+\.(?:\s+|$)/g)||[B.guarded(data,lang)],cut=Math.min(2,parts.length-1)||parts.length;
+      /* Same guarded text as the builder sheet, after its lead sentence (the hold bar prints that), as two short
+         hold paragraphs so each stays scannable onsite. */
+      const parts=(B.guarded(data,lang).match(/[^.]+\.(?:\s+|$)/g)||[B.guarded(data,lang)]).slice(1),cut=Math.min(1,parts.length-1)||parts.length;
       s+=[parts.slice(0,cut),parts.slice(cut)].filter(x=>x.length).map(x=>'<p class="hold" data-crew-slot="guard">'+x.join('').trim()+'</p>').join('');
     }
     return s;
   }
+  /* Hold bar: the lead sentence of the plan's own hold text (builder.js guarded). The rest of that text, with the
+     permit wording unchanged, stays in step 1. Text only, no task id. Hidden when the plan carries no hold. */
+  function holdBar(){
+    const el=document.getElementById('u4hHoldStrip');
+    if(!el)return;
+    const full=String(B.guarded(data,lang)||'').trim();
+    if(!full){el.hidden=true;el.innerHTML='';return;}
+    const lead=(full.match(/[^.]+\.(?:\s+|$)/)||[full])[0].trim();
+    el.hidden=false;
+    el.innerHTML='<div class="u4h-hold-lead" data-crew-slot="hold"><strong>'+labels('Active hold','Pendiente activo','Активная пауза')+':</strong> '+lead+' '+labels('Details in step 1.','Detalles en el paso 1.','Подробности в шаге 1.')+'</div>';
+  }
   function draw(builderToo=false){
     const u=T.units[step],locLang=lang==='es'?'es':'en';
+    holdBar();
     if(builderToo)technical.innerHTML=B.front(data,lang)+['east','south','west','north'].map(w=>B.wallSheet(data,w,lang)).join('')+G.pages(data,lang)+window.KitchenWiring.sheets(data,lang);
     const selected=circuit?data.planned_wire_routes.find(r=>r.sp===circuit):null;
     const diagram=selected?G.trace(data,circuit,lang):T.graph(data,lang,u);

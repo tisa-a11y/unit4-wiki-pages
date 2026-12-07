@@ -14,6 +14,8 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
   - **Test:** `tests/test_kitchen_electrical_public_airlock.py` adds a backend-leak airlock over all 13 kitchen electrical consumers (the plan data, renderer and onsite page named): raw task ids (including one glued to a snake_case word, which a `\b` pattern misses), task links, vendor names, return and delivery notes. It fails closed on a missing or emptied consumer and on injection into every consumer; fixtures are assembled at run time.
   - `SAVE-POINT.md`: branch name, builder PDF hashes and three stale known-gap lines corrected.
 - **Why:** Gemini-Carbon PR 20 review (2026-12-06), Blocking 1 to 3; owner rulings RUL-20261206-21, -22, -24, -25; `electrical/SPEC.md`; CLAUDE.md rule 3.
+  - **Onsite hold bar:** `#u4hHoldStrip` was an empty strip since the R10 rework. It now prints the lead sentence of the plan's own hold text (`builder.js` `guarded`, EN/ES/RU) and hides when there is none; the rest of that text, permit wording unchanged, stays in step 1. Covered by the airlock test.
+  - **Visual baselines:** the eight `tests/usability-baselines/kitchen-electrical-*.png` refreshed with the gate's `--update-baselines` (page reworked at R10 plus this fix; the old baselines dated from 2026-11-30 and 2026-12-02 and showed the R9 tabbed page). No other page's baseline moved.
 - **Unchanged:** permit and inspection wording; the six open items.
 
 ## 2026-12-06 — Kitchen electrical R10 correction 2: save point (`unit4-d34.3`)
