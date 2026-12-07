@@ -5,6 +5,11 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-06 — Kitchen entry switch stragglers: 2-gang, two dimmers (staged, not published)
+- **What:** after merging main (kitchen electrical pair), the remaining "3-gang" entry switch wording outside the kitchen plan folder now reads 2-gang with two dimmers (main ceiling light, sink pendants): kitchen floor plan north-wall note (EN, ES, RU), the home checklist line in `content/data/todoist-mirror.json` (EN, ES), and the field handbook SW-ENTRY and switched-load rows (no under-cabinet light). Compiled `index.html`: "3-gang" 1 -> 0.
+- **Why:** owner rulings [RUL-20261206-24], [RUL-20261206-25]; PR 19 review finding 1.
+- **Bead:** unit4-d34.3. **SHA:** the commit that contains this entry.
+
 ## 2026-12-06 — Whole-unit electrical plan and electrical page: same relocation, Ask-AI dock clearance (staged, not published)
 - **What:** the whole-unit electrical interactive plan (also opened by the Module 2 Whole-Unit-Segments R5 guide link) gets the same short hold bar, collapsed full-text panel, collapsed working drawings and sentence-split step rows as the Dining Subpanel plan; both guides' "Steps" heading now spans only its text so the fixed Ask-AI dock no longer covers it. The electrical page Concept keeps its first sentence; the next two sentences move, word for word, into a second paragraph directly under it (EN, ES, RU). Expanded-page sentence check before vs after: 0 missing on both pages, all languages.
 - **Why:** pre-push gate 9 (floater overlap) and gate 13 (editorial block and overview limits); root ruling: relocate, do not reword.
