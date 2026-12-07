@@ -2656,8 +2656,8 @@
       },
       "knockout": "TOP-F",
       "goes_next": {
-        "en": "Kitchen light box (JB-KIT-LIGHT), then the entry switches. OPEN: recommended an attic lighting junction box first; not yet accepted.",
-        "es": "Caja de luz de la cocina (JB-KIT-LIGHT), luego apagadores. ABIERTO: se recomienda antes una caja de alumbrado en el ático; aún no aceptado."
+        "en": "Kitchen light box (JB-KIT-LIGHT), then the entry switches. OPEN: recommended 9 to an attic lighting junction first; not yet accepted.",
+        "es": "Caja de luz de la cocina (JB-KIT-LIGHT), luego apagadores. ABIERTO: se recomienda el 9 primero a una caja de alumbrado; aún no aceptado."
       },
       "excludes": [
         "bathroom lighting (circuit 13)",
@@ -2731,8 +2731,8 @@
       },
       "knockout": "TOP-G",
       "goes_next": {
-        "en": "Attic room receptacle box: new B1 to B5, H1, L2, L5. OPEN: recommended re-feeding L1, L3, L4; not yet accepted. No wire pull yet (hold). Owner, Dec 6: pull to the box now, connect later.",
-        "es": "Ático, caja de contactos: nuevos B1 a B5, H1, L2, L5. ABIERTO: se recomienda realimentar L1, L3, L4; aún no aceptado. Aún no tender cable (pausa). Dueña, 6 dic.: tender a la caja ya, conectar después."
+        "en": "Attic room receptacle box: new B1 to B5, H1, L2, L5. OPEN: recommended re-feeding existing L1, L3, L4 on 10; not yet accepted. No wire pull yet (hold). Owner, Dec 6: pull to the box now, connect later.",
+        "es": "Ático, caja de contactos: nuevos B1 a B5, H1, L2, L5. ABIERTO: se recomienda realimentar los existentes L1, L3, L4; aún no aceptado. Aún no tender cable (pausa). Dueña, 6 dic.: tender a la caja ya, conectar después."
       },
       "room_split_status": "SETTLED: two room-outlet circuits, owner RUL-20261206-21; split by room by the electrical specialist",
       "breaker_short": {
@@ -2961,7 +2961,7 @@
       },
       "knockout": "TOP-H",
       "goes_next": {
-        "en": "Attic laundry box, then the WashTower receptacle. OPEN: recommended a site check: is the 18 in receptacle this one (schedule 38 in)? Not yet accepted.",
+        "en": "Attic laundry box, then the WashTower receptacle. OPEN: recommended a site check of whether the 18 in receptacle is this one (schedule 38 in); not yet accepted.",
         "es": "Ático, caja de lavandería, contacto de la WashTower. ABIERTO: se recomienda revisar si el de 18 pulg. es este (tabla 38 pulg.); aún no aceptado."
       },
       "name_detail": "One receptacle (LAUN-1) for the LG WKG101HVA WashTower. Height OPEN: 38 in AFF on the schedule; a laundry closet receptacle at 18 in AFF is roughed in (owner-reported 2026-12-04, not field-verified by an agent). Whether they are the same receptacle is unresolved.",
@@ -3142,13 +3142,13 @@
         "ru": "Розетки столовой"
       },
       "breaker_plain": {
-        "en": "OPEN: recommended arc-fault (AFCI) as space 10; not yet accepted",
-        "es": "ABIERTO: se recomienda falla de arco (AFCI) como el 10; aún no aceptado"
+        "en": "OPEN: recommended arc-fault (AFCI) for 17, as 10; not yet accepted",
+        "es": "ABIERTO: se recomienda falla de arco (AFCI) para el 17; aún no aceptado"
       },
       "knockout": "TOP-G",
       "goes_next": {
-        "en": "Attic box on the spine: new D2, D3. OPEN: recommended re-feeding D1, D4; not yet accepted. No wire pull yet (hold). Owner, Dec 6: see row 10.",
-        "es": "Ático, caja en la troncal: nuevos D2, D3. ABIERTO: se recomienda realimentar D1, D4; aún no aceptado. Aún no tender cable (pausa). Dueña, 6 dic.: ver fila 10."
+        "en": "Attic box on the spine: new D2, D3. OPEN: recommended re-feeding existing D1, D4 on 17; not yet accepted. No wire pull yet (hold). Owner, Dec 6: see row 10.",
+        "es": "Ático, caja en la troncal: nuevos D2, D3. ABIERTO: se recomienda realimentar los existentes D1, D4; aún no aceptado. Aún no tender cable (pausa). Dueña, 6 dic.: ver fila 10."
       },
       "code_ref": "Electrician's note, code text not opened in this session: 2025 CEC 210.52(B)(1) and (B)(2) (dining room wall receptacles on a 20 A small-appliance circuit that serves no other rooms); 210.12(B) AFCI. Also cited in electrical/SPEC.md line 54.",
       "breaker_short": {
