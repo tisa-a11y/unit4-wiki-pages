@@ -821,7 +821,7 @@ PLAN_FILES = [
     'content/pages/electrical/en.md', 'content/pages/electrical/es.md', 'content/pages/electrical/ru.md', 'content/pages/electrical/key-facts.json',
     'tools/generate_static_plan_pdfs.py',
 ]
-ID_OK = re.compile(r'"(?:circuit_id|id|logical_circuit|jbox_id|attic_junction_box)"\s*:\s*"[^"]*"|JB-SMOKE-LT|\[data-|getElementById|querySelector')
+ID_OK = re.compile(r'"(?:circuit_id|id|logical_circuit|jbox_id|attic_junction_box)"\s*:\s*"[^"]*"|data-jbox="JB-SMOKE-LT"|\[data-|getElementById|querySelector')
 
 
 def tracked_text_files():
