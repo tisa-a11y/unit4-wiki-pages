@@ -11,6 +11,19 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 - **Why:** owner, 2026-12-06: "51 pages is a LOT. Package them into more manageable groupings". Groupings from `work-control/PLAN-PDF-PACKET-GROUPING-PLAN.md` section 3, recommended and not yet accepted by the owner.
 - **Checked:** every sheet in exactly one packet; every packet 10 pages or fewer; every packet page after the cover matches one page of a fresh full-edition print word for word (26, 26, 20, 20 pages, none left over); `tests/test_plan_packets.py` 7 pass; `tests/test_kitchen_electrical_public_airlock.py` 7 pass; `tools/fast_preflight.py` ok. Every cover and index page, and one body page of each packet, looked at as a picture. Staged on a draft pull request into the kitchen electrical save-point branch; not published.
 
+## 2026-12-06 — Kitchen electrical save point: review fixes (PR 20 review, three blocking) (`unit4-d34.3`)
+
+- **What:**
+  - **Panel (blocking 1):** two room-outlet breakers per the owner's answer. `#10` feeds Bedroom, Hall and Living outlets only; `#17` (DINING-R, 20 A, 12/2) feeds Dining Room outlets D1 to D4. 16 active spaces, 4 open spares (#11, #18 to #20). Source: `details.js` (EN/ES/RU note) and `subpanel_dining` in the plan data; mirrored in the onsite page header, the panel-count pill and the layout-comparison workspace (`kitchen-electrical-renderer.js`). The #17 breaker supplier stays open in the plan data, as in the spec. Builder PDFs rebuilt: 26 and 26 pages, page 11 changed only; guide PDFs unchanged (20, 20).
+  - **Comparison workspace and plan data (blocking 2):** the entry box is a 2-gang box with two dimmers (main light, sink pendants), with no under-cabinet light anywhere; room outlets are 12/2 Romex fished from old-work boxes to JB-COMMON and left unconnected there, with no empty tube in any wall (slot text, whole-unit route #10, JB-COMMON, the tag schedule, the panel hold card, and the workspace box count, which no longer adds a 3-gang box). `E-U2` survives only as the east upper cabinet name.
+  - **Public airlock (blocking 3):** raw task ids, the task link, store and contractor names and store-return/delivery notes are gone from the plan data and the renderer. Holds print as text with no raw id. Two unread data keys renamed with them (`on_site_note`, `on_hand_70111_ft`, `rough_box_shortfalls_unit_wide`, `hvac_contractor_scope_circuits`, `medium: hvac_contractor_attic`); no code reads them.
+  - **Test:** `tests/test_kitchen_electrical_public_airlock.py` adds a backend-leak airlock over all 13 kitchen electrical consumers (the plan data, renderer and onsite page named): raw task ids (including one glued to a snake_case word, which a `\b` pattern misses), task links, vendor names, return and delivery notes. It fails closed on a missing or emptied consumer and on injection into every consumer; fixtures are assembled at run time.
+  - `SAVE-POINT.md`: branch name, builder PDF hashes and three stale known-gap lines corrected.
+- **Why:** Gemini-Carbon PR 20 review (2026-12-06), Blocking 1 to 3; owner rulings RUL-20261206-21, -22, -24, -25; `electrical/SPEC.md`; CLAUDE.md rule 3.
+  - **Onsite hold bar:** `#u4hHoldStrip` was an empty strip since the R10 rework. It now prints the lead sentence of the plan's own hold text (`builder.js` `guarded`, EN/ES/RU) and hides when there is none; the rest of that text, permit wording unchanged, stays in step 1. Covered by the airlock test.
+  - **Visual baselines:** the eight `tests/usability-baselines/kitchen-electrical-*.png` refreshed with the gate's `--update-baselines` (page reworked at R10 plus this fix; the old baselines dated from 2026-11-30 and 2026-12-02 and showed the R9 tabbed page). No other page's baseline moved.
+- **Unchanged:** permit and inspection wording; the six open items.
+
 ## 2026-12-06 — Kitchen electrical R10 correction 2: save point (`unit4-d34.3`)
 
 - **What (`767c25b`, model revision `2026-12-06-ke-r10c2`):**
@@ -43,6 +56,87 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
   - Editorial sweep of the thirteen onsite steps in English and Spanish: 0 findings. The first-step readability findings for this plan went from 2 to 0.
   - Four PDFs printed through Chrome and read back: 17, 17, 13 and 13 Letter pages, no text beyond the page. Changed sheets and onsite steps rasterized and inspected.
   - Not released for site work. The live project model is still R9; promotion of the model keys and the refresh are separate steps.
+## 2026-12-07 — K-S4 and attic: plan measurements get their own panel; the hold bar keeps only the hold
+- **What:** in `plans/kitchen-west-ks4` and `plans/attic-hatch`, the fact strip from P4 S3 moves out of the hold bar into a collapsed **"Plan measurements and active holds (N)"** panel (`#u4PlanFacts`; ES "Medidas del plano y candados activos (N)"), once per page under the hold bar.
+  - **What the panel holds:** the same facts, conclusions, model notes and active holds as before, bound to the accepted revision and re-rendered on every refresh.
+  - **What its title shows:** "Not refreshed" or "models not reconciled" when they apply.
+  - **Unchanged:** no fact, number, hold text or plan data changed.
+  - **Print:** `tools/generate_static_plan_pdfs.py` reads the strip from the panel, so the printed EN/ES sheets are byte-identical to before (preview render compared).
+  - **Styling:** in `plans/vendor/u4-human-guide-shell.css`.
+- **Why:** the strip pushed the hold bar to 113–331 words and steps to 484–634 words, over the crew readability caps (26/30 words per block, 320/355 per step; root decision: conform, don't exempt).
+- **Attic wording (root-approved):**
+  - The hold-bar sentence drops only its parenthetical. It still reads "measure joist bay B first".
+  - Check row 2's title is now just "2. Measure joist bay B" (ES "2. Medir el claro B entre vigas").
+  - The unrated 1906 ceiling (RUL-20261202-03) is still stated in that row's detail line and in the panel's hold.
+  - The attic hold label no longer prints the raw Todoist ID (repo rule 3). The ID stays in `data-u4-hold` and the plan data.
+  - The attic preview print still passes every producer check.
+
+## 2026-12-07 — Pre-push gate: K-S4 refresh test follows the F-14 contract
+- **What:** `tests/test_fast_preflight.py::test_ks4_live_refresh_applies_changed_measurements_to_rendered_view` is rewritten to the root-decided refresh contract (F-14 and the plan-refresh paragraph in `docs/PRODUCT-FEATURES-AND-CONTRACTS.md`):
+  - A refresh is a whole K-S4 revision, built from the bundled `content/data` copy.
+  - Partial or malformed input is rejected, keeps the last accepted revision and prints "Not refreshed".
+  - A null fact prints "measure on site".
+  - A run longer than the wall and a hood clearance outside 30"–36" are accepted and print as failing.
+  - Another hood model prints "not reconciled".
+  - The original geometry and label checks stay, read from the printed text.
+  - The test stub gains the `insertAdjacentHTML`/`remove` methods the guide now calls.
+  - The hidden `ks4-renderer.js` following a refresh is a recorded F-14 gap, so it is not asserted.
+  - No plan code, data or rendered page changed.
+- **Why:** `5badc30` (P4 S3, 2026-12-04) bound the printed guide to whole plan-data revisions, which the old test could not exercise (TypeError, then partial payloads rejected), so step 7 of `tools/pre_push_gate.py` was red on `main`.
+
+## 2026-12-05 — K-S4 data copy: match the project seed after the 03:37Z refresh
+- **What:** `content/data/kitchen-west-ks4-plan-data.json` goes from `4377fbac` to the project seed `dbf7adc1`.
+  - Only the status projection changed: the watermark, the status SHA and the source generation, in `site_state` and `status_sync`.
+  - No plan content changed.
+- **Why:** the triage install moved STATUS-NOW to `42f4e5ff`, and 405's refresh re-stamped every plan seed (receipt `33f0616b`).
+
+## 2026-12-05 — K-S4 served copies: published EN/ES PDFs and current plan data
+- **What:** the wiki now serves 405's Dec 5 K-S4 publication (EN `1a36fab1`, ES `810ff65e`) in both alias copies (`documents/kitchen/` and `wiki-pdfs/`). `content/data/kitchen-west-ks4-plan-data.json` is replaced with the current project seed after its privacy-key fix and status re-stamp (`4377fbac`).
+  - **What this fixes on the public plan page:** before this, the stale data copy showed the ceiling gap as OPEN and the old hold wording ("before cutting the ceiling"), and the route clause fell back to the built-in text.
+  - **Unchanged:** `document-dates.json`, because the reissued PDFs still print "Rev R4 · 2026-11-30".
+- **Why:** the d34.4 served readback found that the live wiki still served Dec 2 PDFs and a pre-hood data copy.
+
+## 2026-12-05 — F-35: inventory store and shopping view marked planned, not installed
+- **What:** the F-35 product-map row and its current contract row now separate two things.
+  - **Deployed:** the calculator and airlock.
+  - **Planned, not installed:** the inventory store and the generated shopping view (`unit4-d34.6`).
+  - **Contract wording:** with unknown stock, `net_to_buy` is a planning upper bound. The rows point to the new `references/inventory-and-shopping.md` workflow and the project map `work-control/inventory/README.md`. The current stock record stays the physical-inventory ledger until the store is released.
+  - **Unchanged:** the History rows.
+- **Why:** oversight plan `PM-INVENTORY-AND-SHOPPING-SYSTEM-PLAN-R1.md` (3d9a6e9f), accepted by root (unit4-d34.6). The project copy follows through 405's refresh.
+
+## 2026-12-05 — K-S4 Step 3: hood field status (ceiling hole drilled, box installed)
+- **What:** Step 3 now says, as owner-reported and not verified, that the 6" ceiling hole is already drilled and the hood box is installed.
+  - **Instructions:** they no longer call for a first ceiling cut or setting the box. They ask the crew to measure the existing hole and the installed box's position.
+  - **Survey drawer:** a first step says to measure the existing hole and not cut a second one. Status: "no further cut, roof opening or final hookup".
+  - **Drawing:** the drawing labels the hole "drilled (reported)".
+  - **Materials (root review):** the hood box is "installed (reported), excluded from buying". The ring, clamp, cable and lock-off are checked against stock and what is already fitted, not assumed. Ceiling-opening treatment (as the actual assembly requires, no second cut) stays listed with roof penetration treatment, because drilling the hole does not complete its treatment.
+  - **Unchanged:** position, clearance, roof opening and duct remain unknown, and the remaining route and roof checks are kept.
+- **Why:** Tisa's Dec 4 field report via root (unit4-d34.4). Seed leaves are staged separately for 49c: `appliances.hood.field_reports`, plus vent_route and hold wording.
+
+## 2026-12-04 — K-S4 Step 3: hood exhaust through the roof (hood-venting portion only)
+- **What:**
+  - **Step 3 drawing:** the guide's Step 3 replaces the old existing-duct options (attic tie-in, side takeoff, flex) with one dedicated roof route, drawn bottom-up: 6" outlet, painted ceiling box, attic, flashing, roof cap and damper. The old left-chase duct is drawn separately, with no connection to the new run.
+  - **Step 3 inputs and text:** new fields for the measured run (straight feet and elbows, plus 30 ft for the roof cap) check the manual's 100 equivalent-ft budget. The check never shows "pass"; it reads "survey only" until a run is entered and states that entered values are not a field approval. The route clause comes from `appliances.hood.vent_route` in the plan data, and the three survey steps (hood, attic, roof) are in EN/ES/RU.
+  - **Old route notes:** a note asking for an old route now changes nothing and says why. The toast no longer claims "applied" for answered notes.
+  - **Materials and tools:** duct, roof and penetration items read "measure first, not estimated", and the hole saw is replaced by tape and light.
+  - **Renderer:** the left-chase callouts now describe it as the former hood duct, kept separate. The ceiling-gap choice `option_a_soffit` is labelled as the selected painted rectangular box, adds no tile, and is accepted by the patch filter.
+  - **Unchanged:** the electrical cutaway, box controls, other steps, title and URLs.
+- **Root review R1 corrections:**
+  - **Run fields:** five explicit fields: straight feet, 90° and 45° elbows, and the manual's two transition types (1 ft and 5 ft). Counts must be whole numbers of zero or more, with 0 entered where there are none. Missing or invalid values are listed, and no total appears until all five are valid.
+  - **Source links:** the source line links to the served project copies of the manual (SHA-256 `ca84927a`) and spec sheet (`8a82a9aa`), from `unit4-oem-manuals-index.json`.
+  - **Option label:** the ceiling-gap "open" option no longer says a decision waits on mockup photos.
+  - **Readability:** the route text, survey steps and budget moved into a collapsed drawer, so the readability test reports no new violations.
+- **Why:** Tisa's Dec 4 instruction to vent the hood through the roof instead of the existing duct, limited to the K-S4 hood-venting portion (unit4-d34.4; root handoff `e6947afa`; technical contribution `INTEGRATION.md` `4f3f5533`).
+- **Bead:** unit4-d34.4. **Plan data:** project seed field-level update staged for 49c (`944d4573` → `19618278`). The wiki data copy follows through 405's refresh.
+
+## 2026-12-04 — Bathroom wall-trim reference R3 reissued (B19 status; zero dimmers)
+- **What:** reissued the Rev R3 bathroom wall-trim reference PDFs and their HTML copies, in EN and ES. Both alias families carry the same bytes: `documents/bathroom/Unit4-Bathroom-Wall-Trim-Plan_R3_{EN,ES}.pdf` and `wiki-pdfs/bathroom-wall-trim-plan-r3-{en,es}.pdf`. The document and packet `date` is now 2026-12-04, and the `index.html` is regenerated. URLs are unchanged.
+- **Why:**
+  - The medicine cabinet (B19) was still shown as LOCKED. The replacement is not selected, so the R3 cabinet is now named as a candidate only, and the clearances that depend on it are marked to recheck.
+  - The pre-cut checks now say photos are requested, not required.
+  - The Figure 1 caption now says the drawing shows an unselected cabinet.
+  - EN keeps the Dec 2 zero-dimmer switch wording (from `d3d1829`), which matches Tisa's Nov 30 lock. That wording is now also carried into the project source.
+- **Bead:** unit4-d34.2. **Source:** the project `bathroom/` R3 HTML, released by 49c (EN `724b5a6c`, then the zero-dimmer follow-up `c770a03b`; ES `b83b4acf`). PDFs: EN `45abc7df`, ES `986e360e`. The previous bytes stay in git history: `d3773d45`/`8351f9e1` (EN) and `39e2b1c5` (ES).
 
 ## 2026-12-04 — Home weekly overview; agent brief refreshed (`unit4-d34` / P5)
 

@@ -122,7 +122,7 @@
             "aff_bottom_in": 53.0,
             "aff_top_in": 77.0,
             "provenance": "owner-locked (F-03 / electrical SPEC)",
-            "hard_rule": "Can back is 1/8 to 5/8 in behind 1/2 in kitchen drywall. Never mount boxes on studs S1/S2 in 53-121.5 in band, never route cables through panel back, and hold side-entry notches (6hvRcQ4XC9mr56g7)."
+            "hard_rule": "Can back is 1/8 to 5/8 in behind 1/2 in kitchen drywall. Never mount boxes on studs S1/S2 in 53-121.5 in band, never route cables through panel back, and hold side-entry notches."
           }
         ],
         "optional_uppers": [
@@ -172,7 +172,7 @@
             "start_in": 72.0,
             "end_in": 102.0,
             "center_in": 87.0,
-            "status": "hold_field_verify_6hvjQGR85r5gFjg7",
+            "status": "hold_field_verify",
             "label_en": "30 in Sink Base (C3 — CL 87 in plan-derived; verify common zero)",
             "label_es": "Gabinete Fregadero 30 pulg. (Eje 87 pulg.; verificar en obra)"
           },
@@ -407,7 +407,7 @@
     "planning_gates_project_planning_only": [
       "80A / #4 Cu feeder selected. Side-entry cuts, blocking, service/breaker coordination and closure remain held. No rear entry.",
       "Reconcile full L, window casing, plumbing and measured finish buildup before fixing held positions.",
-      "Non-kitchen empty ENT awaits inspection. Open-wall measurements required. Verification photos optional."
+      "Non-kitchen room outlets (#10, #17): old-work boxes with 12/2 Romex fished to JB-COMMON and left unconnected there until inspection/release; no empty tube in any wall. Open-wall measurements required. Verification photos optional."
     ],
     "slots_1_to_20": [
       {
@@ -546,9 +546,9 @@
         "breaker_type": "AFCI-Only",
         "eaton_cat": "BRN120AFCS",
         "cable": "12/2 Cu Yellow",
-        "serves_en": "New Common-Room Outlets ONLY (D2, D3, L2, L5, H1 Plain White TR @ 18\" AFF + Bed B1-B5 Plain Black TR @ 11-1/2\" AFF; empty-ENT hold)",
-        "serves_es": "SOLO Contactos Nuevos Comunes (D2, D3, L2, L5, H1 Blancos @ 18\" AFF + Rec B1-B5 Negros @ 11-1/2\" AFF; pausa ENT)",
-        "serves_ru": "ТОЛЬКО новые розетки комнат (D2, D3, L2, L5, H1 белые @ 18\" AFF + спальня B1-B5 чёрные @ 11-1/2\" AFF; пауза ENT)"
+        "serves_en": "New Bedroom, Hall & Living Outlets ONLY (L2, L5, H1 Plain White TR @ 18\" AFF + Bed B1-B5 Plain Black TR @ 11-1/2\" AFF; 12/2 Romex fished from old-work boxes to JB-COMMON, left unconnected there; no empty tube in any wall). Dining outlets are on #17.",
+        "serves_es": "SOLO Contactos Nuevos de Recámara, Pasillo y Sala (L2, L5, H1 Blancos @ 18\" AFF + Rec B1-B5 Negros @ 11-1/2\" AFF; Romex 12/2 pasado desde cajas de remodelación a JB-COMMON y sin conectar ahí; sin tubo vacío en ningún muro). Los contactos del comedor van en #17.",
+        "serves_ru": "ТОЛЬКО новые розетки спальни, коридора и гостиной (L2, L5, H1 белые @ 18\" AFF + спальня B1-B5 чёрные @ 11-1/2\" AFF; Romex 12/2 протянут от коробок для готовых стен до JB-COMMON и там не подключён; без пустых труб в стенах). Розетки столовой — на #17."
       },
       {
         "space": 11,
@@ -610,25 +610,25 @@
         "space": 15,
         "id": "HVAC",
         "group": "unit",
-        "status": "NEXT HVAC",
+        "status": "HVAC SCOPE",
         "amps": 20,
         "poles": 1,
-        "breaker_type": "15A/20A per Nameplate (NEXT HVAC Scope)",
-        "eaton_cat": "NEXT HVAC",
+        "breaker_type": "15A/20A per Nameplate (HVAC contractor scope)",
+        "eaton_cat": "By HVAC contractor",
         "cable": "12/2 Cu Yellow",
-        "serves_en": "Attic Furnace F1 + Local Disconnect @ (174\", 258\") — NEXT HVAC supplies & terminates",
-        "serves_es": "Calefactor Ático F1 + Desconectador Local @ (174\", 258\") — Alcance NEXT HVAC",
-        "serves_ru": "Печь на чердаке F1 + рубильник @ (174\", 258\") — зона NEXT HVAC"
+        "serves_en": "Attic Furnace F1 + Local Disconnect @ (174\", 258\") — HVAC contractor supplies & terminates",
+        "serves_es": "Calefactor Ático F1 + Desconectador Local @ (174\", 258\") — Alcance del contratista HVAC",
+        "serves_ru": "Печь на чердаке F1 + рубильник @ (174\", 258\") — зона подрядчика HVAC"
       },
       {
         "space": 16,
         "id": "ATTIC-SVC",
         "group": "unit",
-        "status": "NEXT HVAC",
+        "status": "HVAC SCOPE",
         "amps": 15,
         "poles": 1,
-        "breaker_type": "15A AFCI/Std + LINE-Only 15A TR GFCI (NEXT HVAC Scope)",
-        "eaton_cat": "NEXT HVAC",
+        "breaker_type": "15A AFCI/Std + LINE-Only 15A TR GFCI (HVAC contractor scope)",
+        "eaton_cat": "By HVAC contractor",
         "cable": "14/2 Cu White",
         "serves_en": "Attic Service LINE GFCI <=25 ft (LOAD taped), Hatch Switch outside Door 4, 2x Enclosed LEDs (Smoke/CO = 10-yr sealed battery)",
         "serves_es": "Servicio Ático GFCI LINE <=25 pies (LOAD encintado), Apagador fuera Puerta 4, 2x LEDs cerrados (Humo/CO batería 10 años)",
@@ -636,17 +636,17 @@
       },
       {
         "space": 17,
-        "id": "SPARE-17",
-        "group": "spare",
-        "status": "SPARE",
-        "amps": 0,
+        "id": "DINING-R",
+        "group": "unit",
+        "status": "NEW",
+        "amps": 20,
         "poles": 1,
-        "breaker_type": "Open Spare",
-        "eaton_cat": "Open Spare",
-        "cable": "-",
-        "serves_en": "Open Spare (Future Living/Dining Split)",
-        "serves_es": "Reserva Libre (División futura Sala/Comedor)",
-        "serves_ru": "Свободный резерв (будущее разделение гостиной/столовой)"
+        "breaker_type": "AFCI-Only (same as #10; breaker supplier open, needs owner)",
+        "eaton_cat": "BRN120AFCS",
+        "cable": "12/2 Cu Yellow",
+        "serves_en": "Dining Room Outlets ONLY (D1-D4: D2, D3 new; D1, D4 existing, re-fed; 12/2 Romex fished from old-work boxes to JB-COMMON, left unconnected there; no empty tube in any wall)",
+        "serves_es": "SOLO Contactos del Comedor (D1-D4: D2, D3 nuevos; D1, D4 existentes, realimentados; Romex 12/2 pasado desde cajas de remodelación a JB-COMMON y sin conectar ahí; sin tubo vacío en ningún muro)",
+        "serves_ru": "ТОЛЬКО розетки столовой (D1-D4: D2, D3 новые; D1, D4 существующие, переподключаются; Romex 12/2 протянут от коробок для готовых стен до JB-COMMON и там не подключён; без пустых труб в стенах)"
       },
       {
         "space": 18,
@@ -691,11 +691,10 @@
         "serves_ru": "Свободный резерв (дальнейшее расширение)"
       }
     ],
-    "active_new_subpanel_circuits": 15,
-    "open_spares": 5,
+    "active_new_subpanel_circuits": 16,
+    "open_spares": 4,
     "open_spare_spaces": [
       11,
-      17,
       18,
       19,
       20
@@ -710,11 +709,11 @@
       "owner_supplied_breakers": 13,
       "owner_supplied_handle_locks": "1x BRLWCS (confirm vs BRLW1)",
       "owner_supplied_tr_receptacles": 23,
-      "next_hvac_scope_circuits": [
+      "hvac_contractor_scope_circuits": [
         15,
         16
       ],
-      "note": "Owner scope #1–10, #12–14; #15–16 HVAC scope. See electrical/SPEC.md for release status."
+      "note": "Owner scope #1–10, #12–14; #15–16 HVAC contractor scope; #17 Dining Room outlets: breaker supplier open, needs owner. See electrical/SPEC.md for release status."
     }
   },
   "kitchen_devices": [
@@ -1004,7 +1003,7 @@
         "whole_unit_owner_12_2_reconciliation": {
           "pre_inspection_stub_net_ft": 359.0,
           "full_post_inspection_net_ft": 572.0,
-          "delivered_nov14_70111_ft": 750
+          "on_hand_70111_ft": 750
         }
       },
       "nm_b_14_2_cu_white": {
@@ -1020,10 +1019,10 @@
       },
       "nm_b_14_3_cu": {
         "circuits": [
-          "0 ft needed inside Kitchen #9 (Lutron wireless sink remote eliminates 3-way 14/3); 250-ft 14/3 roll Lowe's #6240743 is retained on site for Space #12 SMOKE-LT ceiling-dropped 120V interconnected Smoke/CO chain via JB-SMOKE-LT"
+          "0 ft needed inside Kitchen #9 (Lutron wireless sink remote eliminates 3-way 14/3); the 250-ft 14/3 roll on site is kept for Space #12 SMOKE-LT ceiling-dropped 120V interconnected Smoke/CO chain via JB-SMOKE-LT"
         ],
         "net_ft_default_wireless": 0.0,
-        "return_watch_note": "0 ft used in Kitchen #9; keep 1x 250 ft roll Lowe's #6240743 on site for Space #12 SMOKE-LT interconnected 120V Smoke/CO drops (SFHC §911)"
+        "on_site_note": "0 ft used in Kitchen #9; keep the 250 ft 14/3 roll on site for Space #12 SMOKE-LT interconnected 120V Smoke/CO drops (SFHC §911)"
       }
     },
     "kitchen_boxes_and_devices": {
@@ -1060,10 +1059,10 @@
         "BRN115AFCS_15A_afci_only": 3,
         "BRLWCS_breaker_handle_lockoff_hd": 1
       },
-      "nov14_rough_box_shortfalls_unit_wide": {
-        "1051008_1gang_adj": "6 delivered vs ~22 needed (16 short)",
-        "836204_fixture_fan_box": "3 delivered vs 6 needed (3 short)",
-        "4_11_16_x_2_1_8_deep_metal_attic_jbox_42cuin": "0 delivered vs 6 owner-crew attic J-boxes needed (JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY, JB-COMMON -> 6 to buy w/ blank covers, ground screws & NM clamps; 2x #10008 4x4x2 PVC delivered prior check superseded for multi-cable 12/2 hubs per CEC 314.16)"
+      "rough_box_shortfalls_unit_wide": {
+        "1051008_1gang_adj": "6 on hand vs ~22 needed (16 short)",
+        "836204_fixture_fan_box": "3 on hand vs 6 needed (3 short)",
+        "4_11_16_x_2_1_8_deep_metal_attic_jbox_42cuin": "0 on hand vs 6 owner-crew attic J-boxes needed (JB-KIT-WEST, JB-KIT-SOUTH, JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY, JB-COMMON -> 6 to buy w/ blank covers, ground screws & NM clamps; 2x #10008 4x4x2 PVC on hand superseded for multi-cable 12/2 hubs per CEC 314.16)"
       },
       "kitchen_attic_deep_metal_jboxes_4_11_16_42cuin": 3,
       "unit_wide_owner_attic_deep_metal_jboxes_4_11_16_42cuin": 6,
@@ -1175,12 +1174,12 @@
       "mount": "4-11/16 in x 4-11/16 in x 2-1/8 in deep square metal box (42.0 cu in) + blank cover + ground screw + NM clamps on Catwalk Spine above insulation with blue flag",
       "circuits_served": [
         "COMMON-R (#10)",
-        "Future Dining Split (#17)",
+        "DINING-R (#17)",
         "Future Bedroom Split (#11/#18)"
       ],
-      "en": "Catwalk Spine Common Attic J-Box keeps Trunk 10A (Dining D2/D3 split-ready for Spare #17) separate from Trunk 10B (Living, Hall & Bedroom for Spare #11) + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
-      "es": "Caja Ático Comunes en Pasarela separa Troncal 10A (Comedor D2/D3 para Reserva #17) de Troncal 10B (Sala, Pasillo y Recámara para Reserva #11) + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
-      "ru": "Общая чердачная коробка на мостках разделяет ветку 10A (столовая D2/D3 под резерв #17) и ветку 10B (гостиная, коридор и спальня под резерв #11) + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
+      "en": "Catwalk Spine Common Attic J-Box receives the fished 12/2 Romex for #10 (Living, Hall & Bedroom outlets) and #17 (Dining outlets D1–D4), kept separate and labeled by circuit, left unconnected there (no splices made up, ends capped and tagged) until release + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
+      "es": "Caja Ático Comunes en Pasarela recibe el Romex 12/2 pasado para #10 (contactos de Sala, Pasillo y Recámara) y #17 (contactos del Comedor D1–D4), separados y rotulados por circuito, sin conectar ahí (sin empalmes, puntas tapadas y rotuladas) hasta liberarse + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
+      "ru": "Общая чердачная коробка на мостках принимает протянутый Romex 12/2 для #10 (розетки гостиной, коридора и спальни) и #17 (розетки столовой D1–D4), раздельно и с маркировкой по цепям, там не подключён (без соединений, концы изолированы и помечены) до разрешения + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
     },
     {
       "id": "JB-SMOKE-LT",
@@ -2310,10 +2309,10 @@
     {
       "sp": 10,
       "id": "COMMON-R",
-      "wire_spec": "12/2 NM-B Yellow in Attic + Empty 3/4 in Blue ENT in Closed Walls",
-      "medium": "closed_wall_empty_ent",
+      "wire_spec": "12/2 NM-B Yellow fished from old-work boxes to JB-COMMON; left unconnected there (no empty tube in any wall)",
+      "medium": "closed_wall_fished_romex",
       "color": "#0284C7",
-      "bore_band_aff": "Attic spine -> Empty 3/4 in ENT drops (NO WIRE PULL IN ENT YET)",
+      "bore_band_aff": "Attic spine -> JB-COMMON; 12/2 Romex fished down to each old-work box (attic drill-down or local opening with patch, per location)",
       "waypoints_in": [
         [
           147.0,
@@ -2337,9 +2336,9 @@
         ]
       ],
       "hold_active": true,
-      "en": "Orthogonal Attic spine to Common J-Box with 2 split-ready trunks: Trunk 10A (Dining D2, D3 tagged for Spare #17) and Trunk 10B (Living L2/L5, Hall H1 @ 18 in, Bed B1–B5 @ 11-1/2 in black horizontal tagged for Spare #11). HOLD: set boxes + empty 3/4 in ENT + pull string ONLY before inspection!",
-      "es": "Troncal ortogonal en ático hacia Caja Comunes con 2 ramales listos para dividir: 10A (Comedor D2, D3 para Reserva #17) y 10B (Sala L2/L5, Pasillo H1 @ 18 pulg., Recámara B1–B5 @ 11-1/2 pulg. para Reserva #11). PAUSA: solo cajas + manguera ENT 3/4 pulg. vacía con guía antes de inspección.",
-      "ru": "Ортогональная магистраль чердака к Common JB с 2 ветками: 10A (столовая D2, D3 под резерв #17) и 10B (гостиная L2/L5, коридор H1 @ 18\", спальня B1–B5 @ 11-1/2\" под резерв #11). ПАУЗА: только коробки и пустая гофра ENT 3/4\" с протяжкой до инспекции!",
+      "en": "Orthogonal attic spine to JB-COMMON. #10 serves the Bedroom, Hall and Living outlets only (L2/L5, Hall H1 @ 18 in, Bed B1–B5 @ 11-1/2 in black horizontal). Dining outlets D1–D4 are on their own breaker #17 (DINING-R), also fished to JB-COMMON. HOLD: 12/2 Romex fished from each old-work box to JB-COMMON and left unconnected there (no splices made up, nothing landed at the breaker, ends capped and tagged); no empty tube in any wall; connect only on release.",
+      "es": "Troncal ortogonal en ático hacia JB-COMMON. #10 alimenta solo los contactos de Recámara, Pasillo y Sala (L2/L5, Pasillo H1 @ 18 pulg., Recámara B1–B5 @ 11-1/2 pulg.). Los contactos del comedor D1–D4 van en su propio interruptor #17 (DINING-R), también pasados a JB-COMMON. PAUSA: Romex 12/2 pasado desde cada caja de remodelación a JB-COMMON y sin conectar ahí (sin empalmes, nada en el interruptor, puntas tapadas y rotuladas); sin tubo vacío en ningún muro; conectar solo al liberarse.",
+      "ru": "Ортогональная магистраль чердака к JB-COMMON. #10 питает только розетки спальни, коридора и гостиной (L2/L5, коридор H1 @ 18\", спальня B1–B5 @ 11-1/2\"). Розетки столовой D1–D4 — на отдельном автомате #17 (DINING-R), тоже протянуты к JB-COMMON. ПАУЗА: Romex 12/2 протянут от каждой коробки до JB-COMMON и там не подключён (без соединений, к автомату не подключён, концы изолированы и помечены); без пустых труб в стенах; подключать только после разрешения.",
       "waypoints": [
         [
           147.0,
@@ -2561,8 +2560,8 @@
     {
       "sp": 15,
       "id": "HVAC",
-      "wire_spec": "12/2 NM-B Yellow (NEXT HVAC Scope)",
-      "medium": "next_hvac_attic",
+      "wire_spec": "12/2 NM-B Yellow (HVAC contractor scope)",
+      "medium": "hvac_contractor_attic",
       "color": "#1E293B",
       "bore_band_aff": "Orthogonal Attic joist-side run to SW Dining F1 Disconnect",
       "waypoints_in": [
@@ -2580,9 +2579,9 @@
         ]
       ],
       "hold_active": true,
-      "en": "NEXT HVAC licensed scope: dedicated circuit from Dining Subpanel along SW Dining attic joists to a local service disconnect switch mounted in sight of Horizontal Furnace F1 at the 30x30 service platform (zero screws into flat roof deck).",
-      "es": "Alcance contratado NEXT HVAC: circuito dedicado desde el Subtablero Comedor por vigas del ático hacia un desconectador local a la vista del calefactor horizontal F1 junto a la plataforma de 30x30 pulg. (cero tornillos al techo plano).",
-      "ru": "Зона ответственности NEXT HVAC: выделенная линия от щитка по балкам чердака к местному выключателю безопасности в прямой видимости горизонтальной печи F1 у площадки 30x30\" (без саморезов в плоскую кровлю).",
+      "en": "HVAC contractor licensed scope: dedicated circuit from Dining Subpanel along SW Dining attic joists to a local service disconnect switch mounted in sight of Horizontal Furnace F1 at the 30x30 service platform (zero screws into flat roof deck).",
+      "es": "Alcance contratado del contratista HVAC: circuito dedicado desde el Subtablero Comedor por vigas del ático hacia un desconectador local a la vista del calefactor horizontal F1 junto a la plataforma de 30x30 pulg. (cero tornillos al techo plano).",
+      "ru": "Зона ответственности подрядчика HVAC: выделенная линия от щитка по балкам чердака к местному выключателю безопасности в прямой видимости горизонтальной печи F1 у площадки 30x30\" (без саморезов в плоскую кровлю).",
       "waypoints": [
         [
           147.0,
@@ -2601,8 +2600,8 @@
     {
       "sp": 16,
       "id": "ATTIC-SVC",
-      "wire_spec": "14/2 NM-B White (NEXT HVAC Scope)",
-      "medium": "next_hvac_attic",
+      "wire_spec": "14/2 NM-B White (HVAC contractor scope)",
+      "medium": "hvac_contractor_attic",
       "color": "#0F766E",
       "bore_band_aff": "Orthogonal Attic joist-side run + 72 in Hatch guard strips (0 roof screws)",
       "waypoints_in": [
@@ -2636,9 +2635,9 @@
         ]
       ],
       "hold_active": true,
-      "en": "NEXT HVAC scope: feeds 15A TR GFCI <=25 ft from F1 wired LINE-only (stays live when F1 disconnect is off, LOAD taped), 2x enclosed LEDs screwed to horizontal 2x4 blocking >=1-1/2 in below flat roof deck, and Door 4 Hatch Switch with 1x2 guard strips.",
-      "es": "Alcance NEXT HVAC: alimenta GFCI 15A <=25 pies de F1 conectado solo en LINE (sigue vivo al apagar F1, LOAD encintado), 2 luces LED cerradas sobre bloqueo 2x4 >=1-1/2 pulg. bajo el techo plano (cero tornillos al techo) y apagador en Escotilla Puerta 4.",
-      "ru": "Зона NEXT HVAC: питает УЗО 15А <=25 фут. от F1 только на LINE (работает при отключении F1, LOAD изолирован), 2 закрытых LED на перемычках 2x4 >=1-1/2\" ниже плоской крыши и выключатель у люка Двери 4.",
+      "en": "HVAC contractor scope: feeds 15A TR GFCI <=25 ft from F1 wired LINE-only (stays live when F1 disconnect is off, LOAD taped), 2x enclosed LEDs screwed to horizontal 2x4 blocking >=1-1/2 in below flat roof deck, and Door 4 Hatch Switch with 1x2 guard strips.",
+      "es": "Alcance del contratista HVAC: alimenta GFCI 15A <=25 pies de F1 conectado solo en LINE (sigue vivo al apagar F1, LOAD encintado), 2 luces LED cerradas sobre bloqueo 2x4 >=1-1/2 pulg. bajo el techo plano (cero tornillos al techo) y apagador en Escotilla Puerta 4.",
+      "ru": "Зона подрядчика HVAC: питает УЗО 15А <=25 фут. от F1 только на LINE (работает при отключении F1, LOAD изолирован), 2 закрытых LED на перемычках 2x4 >=1-1/2\" ниже плоской крыши и выключатель у люка Двери 4.",
       "waypoints": [
         [
           147.0,
@@ -2769,19 +2768,19 @@
       "est_cut_length_basis": "R9 plan allowance for the whole former kitchen-only #9 circuit (home run plus switched and fixture legs). Not a measured run and not the Dining Subpanel to SW-ENTRY distance; do not print it as a run length. The run that reaches SW-ENTRY is shown in the whole-unit electrical set (being redrawn); its length is not measured.",
       "mud_ring_or_box": "Two-gang old-work; 24.0 cu in required by the project box-fill checker; confirm marked volume and actual fill.",
       "yoke_termination": "2x Dimmers -> Main Light, Sink Pendants",
-      "sharpie_tag_en": "#9 LT KITCHEN 3-SWITCH & CEILING LIGHTS",
-      "sharpie_tag_es": "#9 LT 3-APAGADORES Y LUCES COCINA"
+      "sharpie_tag_en": "#9 LT KITCHEN 2 DIMMERS & CEILING LIGHTS",
+      "sharpie_tag_es": "#9 LT 2 ATENUADORES Y LUCES COCINA"
     },
     {
       "sp": 10,
       "id": "COMMON-R",
       "breaker_sku": "Eaton BRN120AFCS (20A AFCI-Only)",
-      "wire_gauge_color": "12/2 Yellow Attic + Empty 3/4 in ENT",
+      "wire_gauge_color": "12/2 Yellow Romex, fished to JB-COMMON",
       "est_cut_length_ft": 85,
-      "mud_ring_or_box": "Old-work/ENT boxes (H1 18 in, B1–B5 11.5 in)",
-      "yoke_termination": "HOLD WIRE IN ENT UNTIL ROUGH INSPECTION",
-      "sharpie_tag_en": "#10 COMMON-R (10A->#17 DINING / 10B->#11 BED)",
-      "sharpie_tag_es": "#10 COMUNES (10A->#17 COMEDOR / 10B->#11 REC)",
+      "mud_ring_or_box": "Old-work boxes, 20 cu in or more (H1 18 in, B1–B5 11.5 in)",
+      "yoke_termination": "LEAVE UNCONNECTED AT JB-COMMON UNTIL RELEASE (ends capped and tagged)",
+      "sharpie_tag_en": "#10 COMMON-R BED / HALL / LIVING",
+      "sharpie_tag_es": "#10 COMUNES RECÁMARA / PASILLO / SALA",
       "est_post_inspection_full_cut_ft": 338
     },
     {
@@ -2822,24 +2821,24 @@
     {
       "sp": 15,
       "id": "HVAC",
-      "breaker_sku": "Eaton BR115/BR120 per F1 Nameplate (NEXT)",
-      "wire_gauge_color": "12/2 NM-B Yellow (NEXT Scope)",
+      "breaker_sku": "Eaton BR115/BR120 per F1 Nameplate (HVAC CONTRACTOR)",
+      "wire_gauge_color": "12/2 NM-B Yellow (HVAC contractor scope)",
       "est_cut_length_ft": 28,
       "mud_ring_or_box": "Service Disconnect Switch in sight of F1",
       "yoke_termination": "Dedicated F1 Furnace Feed via Disconnect",
-      "sharpie_tag_en": "#15 HVAC HORIZONTAL FURNACE F1 (NEXT)",
-      "sharpie_tag_es": "#15 HVAC CALEFACTOR F1 (ALCANCE NEXT)"
+      "sharpie_tag_en": "#15 HVAC HORIZONTAL FURNACE F1 (HVAC CONTRACTOR)",
+      "sharpie_tag_es": "#15 HVAC CALEFACTOR F1 (CONTRATISTA HVAC)"
     },
     {
       "sp": 16,
       "id": "ATTIC-SVC",
-      "breaker_sku": "Eaton BR115 (15A Standard, NEXT Scope)",
-      "wire_gauge_color": "14/2 NM-B White (NEXT Scope)",
+      "breaker_sku": "Eaton BR115 (15A Standard, HVAC contractor scope)",
+      "wire_gauge_color": "14/2 NM-B White (HVAC contractor scope)",
       "est_cut_length_ft": 46,
       "mud_ring_or_box": "GFCI <=25 ft of F1 + 2x Enclosed LEDs + Hatch SW",
       "yoke_termination": "15A TR GFCI LINE-ONLY (stays live w/ F1 off)",
-      "sharpie_tag_en": "#16 ATTIC SERVICE GFCI + 2 LEDS (NEXT)",
-      "sharpie_tag_es": "#16 SERVICIO ÁTICO GFCI + 2 LEDS (NEXT)"
+      "sharpie_tag_en": "#16 ATTIC SERVICE GFCI + 2 LEDS (HVAC CONTRACTOR)",
+      "sharpie_tag_es": "#16 SERVICIO ÁTICO GFCI + 2 LEDS (CONTRATISTA HVAC)"
     }
   ],
   "collision_cutaways": [
@@ -3808,7 +3807,7 @@
       "Earlier markout reported prior check; superseded by the full staging/review requirement"
     ],
     "active_holds": [
-      "**Drywall Delivery Status & Reopened Layout/Plumbing Photo Gate — tile phase (`6j4MfhQpv35CcJC7`):** **Lowe's reports delivered (prior check); onsite count, condition, and dry staging not yet confirmed**…",
+      "**Reopened Layout/Plumbing Photo Gate — tile phase:** drywall onsite count, condition and dry staging not yet confirmed…",
       "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
       "✅ Subpanel location at **`Subpanel` (dining-side wall)** — side-entry details and blocking on `Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
@@ -3844,7 +3843,7 @@
       "Earlier markout reported prior check; superseded by the full staging/review requirement"
     ],
     "active_holds": [
-      "**Drywall Delivery Status & Reopened Layout/Plumbing Photo Gate — tile phase (`6j4MfhQpv35CcJC7`):** **Lowe's reports delivered (prior check); onsite count, condition, and dry staging not yet confirmed**…",
+      "**Reopened Layout/Plumbing Photo Gate — tile phase:** drywall onsite count, condition and dry staging not yet confirmed…",
       "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
       "✅ Subpanel location at **`Subpanel` (dining-side wall)** — side-entry details and blocking on `Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
@@ -3855,7 +3854,7 @@
     "spec_sha256_12": "17031f6ee799"
   },
   "active_holds": [
-    "**NO Drywall Unload prep phase:** Lowe's moved all `43` `1/2\"` sheets (`41` regular + `2` Mold Guard, [`6j4MfhQpv35CcJC7`](https://app.todoist.com/app/task/6j4MfhQpv35CcJC7)) to **scheduled staging window",
+    "**Drywall stays staged during prep:** all `43` `1/2\"` sheets (`41` regular + `2` Mold Guard) stay staged and dry until this hold clears.",
     "**scheduled phase–scheduled date – scheduled date Sequence:** scheduled phase Bathroom window/pine casing + `#13` boxes (`crew`) -> tile phase Bathroom floor grout & `AO 0025` `3×6` wall tile",
     "✅ Subpanel location at **`Subpanel` (dining-side wall)** — side-entry details and blocking on `Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
   ]
