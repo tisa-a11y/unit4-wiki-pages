@@ -561,9 +561,9 @@
     var holdEl = document.getElementById("u4hHoldStrip");
     if (holdEl) {
       holdEl.innerHTML = '<strong>' + esc(t("Subpanel Holds:", "Pausas Subtablero:", "Паузы щита:")) + '</strong> ' +
-        esc(t("Hold side-entry notches & wall closure until feeder check · Hold wire pull for #10 and proposed #17 · Spare raceway: metal conduit (EMT), size not chosen · Keep neutral bar unbonded.",
-              "Pausa muescas laterales y cierre hasta revisar alimentador · No jalar cable del #10 ni del #17 propuesto · Tubo de reserva: conduit metálico (EMT), tamaño sin elegir · Neutro aislado sin tornillo verde.",
-              "Пауза боковых вводов до сверки фидера · Протяжка №10 и предлагаемой №17 отложена · Резервная труба: металлическая (EMT), размер не выбран · Шина нуля изолирована."));
+        esc(t("Hold side-entry notches & wall closure until feeder check · Hold wire pull for #10 and proposed #17 · New room outlets: Romex fished into old-work boxes, no empty tube (recommended, not yet accepted) · Spare raceway: one 1-1/2 in. EMT, empty, recommended, not yet accepted · Keep neutral bar unbonded.",
+              "Pausa muescas laterales y cierre hasta revisar alimentador · No jalar cable del #10 ni del #17 propuesto · Contactos nuevos: Romex guiado a cajas de remodelación, sin tubo vacío (recomendado, aún no aceptado) · Tubo de reserva: un EMT de 1-1/2 pulg., vacío, recomendado, aún no aceptado · Neutro aislado sin tornillo verde.",
+              "Пауза боковых вводов до сверки фидера · Протяжка №10 и предлагаемой №17 отложена · Новые розетки: Romex в ремонтные коробки, без пустой трубы (рекомендовано, ещё не принято) · Резервная труба: одна труба EMT 1-1/2 дюйма, пустая, рекомендовано, ещё не принято · Шина нуля изолирована."));
     }
 
     var host = document.getElementById("u4hBody");

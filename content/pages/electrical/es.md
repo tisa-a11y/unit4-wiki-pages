@@ -31,6 +31,6 @@ Esquema híbrido Opción 2 centrado en el Subtablero del Comedor de 20 espacios 
 - **Baño (#13), Lavandería (#14), Ático (#15–#16 + Listones 1×2) y Reservas (#11, #18–#20):** #13 Baño usa 100% Amarillo 12/2 vía JB-BATH (BFAN en V1 LOAD, BSW en mocheta Este con 1 = luz techo y 2 = arbotantes, T1 solo LINE); #14 Lavandería a 18" AFF; #15–#16 Ático (NEXT HVAC); fijar listones de madera 1×2 sobre vigas junto a cables expuestos en ático (altura igual o mayor al cable, cero tornillos al techo).
 
 ## Pausas Activas Obligatorias
-- **Pausa de contactos de los cuartos:** Colocar solo cajas para #10 y #17 propuesto; no tender cable antes de la inspección. Tubo de reserva al Subtablero del Comedor: conduit metálico (EMT), tamaño sin elegir. Nada de tubo corrugado (ENT) en un muro ni en el ático.
+- **Pausa de contactos de los cuartos:** Colocar solo cajas para #10 y #17 propuesto; no tender cable antes de la inspección. Contactos nuevos en muros cerrados: Romex guiado a cajas de remodelación de 20 pulg³ o más, sin tubo vacío: recomendado, aún no aceptado. Tubo de reserva al Subtablero del Comedor: un EMT de 1-1/2 pulg., vacío, recomendado, aún no aceptado. Nada de tubo corrugado (ENT) en un muro ni en el ático.
 - **Pausa Muescas Subtablero:** Alimentador fijo en 80A (#4 AWG Cu en EMT 1"); pausar muescas laterales y cierre de muro hasta confirmar interruptor principal.
 - **Pausa Escotilla Puerta 4 y Fotos Abiertas:** No cortar escotilla antes del trazo con NEXT, verificar subpiso (+3/4") y, si puedes, fotografiar cada muro abierto con cinta métrica.

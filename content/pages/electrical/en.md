@@ -31,6 +31,6 @@ Option 2 Wall-Reset Hybrid centered on the 20-space Dining Subpanel (16 circuits
 - **Bathroom (#13), Laundry (#14), Attic (#15–#16 + 1×2 Guards) & Spares (#11, #18–#20):** #13 Bathroom uses 100% Yellow 12/2 via Attic JB-BATH (BFAN on V1 LOAD, East-pier BSW Gang 1 = ceiling BLT, Gang 2 = vanity sconces, T1 LINE-only); #14 Laundry 20A duplex at 18" AFF; #15–#16 Attic furnace & service (NEXT HVAC); screw ordinary 1×2 wood furring guard strips to joists alongside exposed attic cables (standing at least cable height, zero roof screws).
 
 ## Active Holds Before Fastening or Pulling Wire
-- **Room receptacle hold:** Set boxes only for #10 and proposed #17; no wire pull before inspection. Spare raceway to the Dining Subpanel: metal conduit (EMT), size not chosen. No smurf tube (ENT) in a wall or the attic.
+- **Room receptacle hold:** Set boxes only for #10 and proposed #17; no wire pull before inspection. New room outlets in closed walls: Romex fished into old-work boxes of 20 cu in or more, no empty tube: recommended, not yet accepted. Spare raceway to the Dining Subpanel: one 1-1/2 in. EMT, empty, recommended, not yet accepted. No smurf tube (ENT) in a wall or the attic.
 - **Subpanel Side-Entry Notch Hold:** Feeder is locked at 80A (#4 AWG Cu in 1" EMT); hold side-entry notches and wall closure until service and main/feeder breaker details clear.
 - **Door 4 Hatch Hold & Open-Wall Photos:** Hold outside-Door-4 hatch cuts until NEXT markout, verify bare-subfloor buildup (+3/4"), and, if you can, photograph each open wall with a tape measure before closing.

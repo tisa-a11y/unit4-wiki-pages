@@ -724,8 +724,8 @@
           "fittings": null,
           "support": null,
           "future_capacity": null,
-          "coordination": "Still to be designed: route, attic end, count, size, fittings and panel entry. One entry is reserved on the proposed knockout plan; its real knockout is not chosen.",
-          "material_selected": "Spare raceway in metal conduit (EMT): recommended, not yet accepted (owner words 2026-12-06, RUL-20261206-12). Attic portion: spare raceway · metal conduit (EMT) · size not chosen. Wall drop: spare raceway · metal conduit (EMT) · size not chosen · set before this bay is closed. Where EMT cannot be placed: one concealed piece of flexible metal conduit (FMC), 6 ft or less.",
+          "coordination": "Still to be designed: route, attic end, fittings and panel entry (count and size: one 1-1/2 in. EMT recommended, not yet accepted). One entry is reserved on the proposed knockout plan; its real knockout is not chosen.",
+          "material_selected": "Spare raceway in metal conduit (EMT): recommended, not yet accepted (owner words 2026-12-06, RUL-20261206-12). Attic portion: spare raceway · metal conduit (EMT), one 1-1/2 in. EMT recommended, not yet accepted. Wall drop: spare raceway · metal conduit (EMT), one 1-1/2 in. EMT recommended, not yet accepted · set before this bay is closed. Where EMT cannot be placed: one concealed piece of flexible metal conduit (FMC), 6 ft or less.",
           "owner_term": "metal conduit",
           "material_basis": "Spare raceway is metal conduit. No smurf tube (ENT) in a wall or the attic.",
           "material_source": "SF-ENT-CODE-QUESTION-FINISH-R2.md (specialist code report, 2026-12-06, sha256[:12] 02cf89088bfd); SF-ENT-CONCEALED-WOOD-FRAMING-CODE-CHECK-R1.md (2026-12-04)",
@@ -1132,12 +1132,12 @@
             "kind": "spare_raceway",
             "spaces": [],
             "label": {
-              "en": "Spare raceway · metal conduit (EMT) · set before this bay is closed",
-              "es": "Tubo de reserva · conduit metálico (EMT) · colocar antes de cerrar este muro"
+              "en": "Spare raceway · one 1-1/2 in. EMT · empty, pull string only · recommended, not yet accepted",
+              "es": "Tubo de reserva · un EMT de 1-1/2 pulg. · vacío, solo con guía · recomendado, aún no aceptado"
             },
             "label_detail": {
-              "en": "For future wiring to the unused spaces. Size not chosen: the project electrical spec states none for the spare raceway, and a size recommendation was being worked out when this was drawn.",
-              "es": "Para cableado futuro a los espacios libres. Tamaño sin elegir: la especificación eléctrica del proyecto no da ninguno para el tubo de reserva y se estaba preparando una recomendación de tamaño cuando se dibujó."
+              "en": "For future wiring to the four spare spaces (11, 18, 19, 20). One 1-1/2 in. EMT carries four 12/2 Romex at a full 20 A from one knockout. If one room circuit is chosen and five spares remain: two 1-1/4 in. EMT. Recommended by the electrical specialist, not yet accepted.",
+              "es": "Para cableado futuro a los cuatro espacios libres (11, 18, 19, 20). Un EMT de 1-1/2 pulg. lleva cuatro Romex 12/2 a 20 A completos desde un solo orificio. Si se elige un solo circuito de contactos y quedan cinco espacios libres: dos EMT de 1-1/4 pulg. Recomendado por el especialista eléctrico, aún no aceptado."
             },
             "cite": "SF-ENT-CODE-QUESTION-FINISH-R2.md",
             "owner_row": "RUL-20261206-12; RUL-20261204-11; RUL-20261204-30",
@@ -1149,7 +1149,7 @@
               "en": "Attic portion: spare raceway · metal conduit (EMT).",
               "es": "Tramo del ático: tubo de reserva · conduit metálico (EMT)."
             },
-            "cite_note": "specialist code report R2, 'For the plan author' block, read 2026-12-06, sha256[:12] 02cf89088bfd; labels used as written there",
+            "cite_note": "specialist code report R2, 'For the plan author' block, read 2026-12-06, sha256[:12] 4562ee2ce967 (final state of the file; an earlier state hashed 02cf89088bfd); labels used as written there",
             "owner_words": {
               "row": "RUL-20261206-12",
               "time": "2026-12-06 15:48 PT (23:48:49Z)",
@@ -1164,21 +1164,39 @@
               "es": "El tubo de reserva es conduit metálico. Nada de tubo corrugado (ENT) en un muro ni en el ático."
             },
             "status_tag": {
-              "en": "Spare raceway in metal conduit (EMT): recommended, not yet accepted.",
-              "es": "Tubo de reserva en conduit metálico (EMT): recomendado, aún no aceptado."
+              "en": "Spare raceway, one 1-1/2 in. EMT: recommended, not yet accepted.",
+              "es": "Tubo de reserva, un EMT de 1-1/2 pulg.: recomendado, aún no aceptado."
             },
             "hold_line": {
               "en": "No ENT in any wall or attic bay.",
               "es": "Nada de ENT en ningún muro ni tramo del ático."
             },
             "to_design": {
-              "en": "Still to be designed: route, attic end, count, size, fittings and panel entry.",
-              "es": "Falta diseñar: ruta, extremo en el ático, cantidad, tamaño, accesorios y entrada al tablero."
+              "en": "Still to be designed: route, attic end, fittings and panel entry.",
+              "es": "Falta diseñar: ruta, extremo en el ático, accesorios y entrada."
             },
             "author_note": "No flexible metal conduit longer than 6 ft is drawn. No route is drawn in phase 1.",
             "size_label": {
-              "en": "size not chosen",
-              "es": "tamaño sin elegir"
+              "en": "one 1-1/2 in. EMT, empty, recommended, not yet accepted",
+              "es": "un EMT de 1-1/2 pulg., vacío, recomendado, aún no aceptado"
+            },
+            "size_cite": "DECISIONS-ELECTRICAL-RECOMMENDATIONS-R1.md",
+            "size_cite_note": "specialist decisions file R1, decision 6 with its added paragraph (a)/(b), sha256[:12] 6d45d9101a05 (an earlier state hashed 19a88717abd8), read 2026-12-06. Case (a), two room circuits and four spares, is what this schedule shows: one 1-1/2 in. EMT. Case (b), one room circuit and five spares: two 1-1/4 in. EMT. The size arithmetic is in SPARE-RACEWAY-SIZE-RECOMMENDATION-R1.md (49d94b89c10f).",
+            "method_fact": {
+              "en": "The tube takes Romex or individual wires from an attic box; that is chosen when the first circuit is added.",
+              "es": "El tubo acepta Romex o cables sueltos desde una caja del ático; se elige con el primer circuito."
+            },
+            "record_facts": {
+              "en": "On record: the panel is recessed in the wall. Not on record: knockout sizes on the can, top plate width, whether this wall carries load.",
+              "es": "En el registro: el tablero está empotrado. Sin registro: tamaño de los orificios del gabinete, ancho de la solera, si el muro carga."
+            },
+            "drop_label": {
+              "en": "Wall drop: spare raceway · metal conduit (EMT) · set before this bay is closed.",
+              "es": "Bajada por el muro: tubo de reserva · conduit metálico (EMT) · poner antes de cerrar el muro."
+            },
+            "size_fallback": {
+              "en": "If one room circuit is chosen and five spares remain: two 1-1/4 in. EMT.",
+              "es": "Con un solo circuito de contactos y cinco libres: dos EMT de 1-1/4 pulg."
             }
           },
           {
@@ -1290,34 +1308,34 @@
             "total": 15
           },
           "floor_area": {
-            "bedroom_sqft": 128,
-            "hall_sqft": 90,
-            "dining_sqft": 159,
-            "living_sqft": 223,
-            "total_sqft": 599,
+            "bedroom_sqft": 128.2,
+            "hall_sqft": 89.5,
+            "dining_sqft": 158.7,
+            "living_sqft": 222.7,
+            "total_sqft": 599.1,
             "basis": "computed from whole_unit_room_polygons_in in this file (plan model); not a field measurement"
           },
           "basis": {
             "en": [
-              "Load: bedroom 128 + hall 90 + dining 159 + living 223 = 599 sq ft in the plan model. At 3 VA per sq ft (CEC 220.41) that is 1,797 VA. One 20 A circuit carries 2,400 VA, so load alone would allow one circuit.",
+              "Load: bedroom 128.2 + hall 89.5 + dining 158.7 + living 222.7 = 599.1 sq ft in the plan model. At 3 VA per sq ft (CEC 220.41) that is 1,797 VA. One 20 A circuit carries 2,400 VA, so load alone would allow one circuit.",
               "Rule that decides it: dining room wall receptacles must be on a 20 A small-appliance circuit that serves no bedroom, hall or living room outlets (CEC 210.52(B)(1) and (B)(2)). One circuit for all four rooms does not meet it.",
-              "So: circuit 17 serves the 4 dining room receptacles (D1 to D4). Circuit 10 serves the other 11 (B1 to B5, H1, L1 to L5): 440 sq ft, 1,320 VA of 2,400 VA.",
+              "So: circuit 17 serves the 4 dining room receptacles (D1 to D4). Circuit 10 serves the other 11 (B1 to B5, H1, L1 to L5): 440.4 sq ft, 1,321 VA of 2,400 VA.",
               "Both on arc-fault breakers (CEC 210.12(B)). In use, a 1,500 W heater and a 1,400 W vacuum together draw about 24 A; the dining room stays on when that trips circuit 10."
             ],
             "es": [
-              "Carga: recámara 128 + pasillo 90 + comedor 159 + sala 223 = 599 pies cuadrados en el modelo del plano. A 3 VA por pie cuadrado (CEC 220.41) son 1,797 VA. Un circuito de 20 A lleva 2,400 VA; solo por carga bastaría un circuito.",
+              "Carga: recámara 128.2 + pasillo 89.5 + comedor 158.7 + sala 222.7 = 599.1 pies cuadrados en el modelo del plano. A 3 VA por pie cuadrado (CEC 220.41) son 1,797 VA. Un circuito de 20 A lleva 2,400 VA; solo por carga bastaría un circuito.",
               "La regla que decide: los contactos de muro del comedor deben ir en un circuito de aparatos pequeños de 20 A que no sirva a recámara, pasillo ni sala (CEC 210.52(B)(1) y (B)(2)). Un solo circuito para los cuatro cuartos no la cumple.",
-              "Por eso: el circuito 17 sirve los 4 contactos del comedor (D1 a D4). El circuito 10 sirve los otros 11 (B1 a B5, H1, L1 a L5): 440 pies cuadrados, 1,320 VA de 2,400 VA.",
+              "Por eso: el circuito 17 sirve los 4 contactos del comedor (D1 a D4). El circuito 10 sirve los otros 11 (B1 a B5, H1, L1 a L5): 440.4 pies², 1,321 VA de 2,400 VA.",
               "Ambos con interruptor de falla de arco (CEC 210.12(B)). En uso, un calefactor de 1,500 W y una aspiradora de 1,400 W juntos toman unos 24 A; el comedor sigue encendido cuando eso dispara el circuito 10."
             ]
           },
           "limits": {
             "en": "Floor area is from the plan model, not a field measurement. Code sections are the 2025 California Electrical Code as the specialist knows them; the code website refused the request, so the text was not opened for this sheet. The project spec cites the same dining rule.",
-            "es": "El área es del modelo del plano, no una medición en sitio. Las secciones son del Código Eléctrico de California 2025 según las conoce el especialista; el sitio del código rechazó la consulta y el texto no se abrió para esta hoja. La especificación del proyecto cita la misma regla del comedor."
+            "es": "El área es del modelo del plano, no medida en sitio. Las secciones del Código Eléctrico de California 2025 se citan como las conoce el especialista; el texto no se abrió para esta hoja. La especificación del proyecto cita la misma regla del comedor."
           },
           "if_one": {
-            "en": "If Tisa chooses one circuit instead: space 17 becomes a spare and the dining receptacles move onto a kitchen counter circuit, the only other place the dining rule allows.",
-            "es": "Si Tisa prefiere un solo circuito: el espacio 17 queda de reserva y los contactos del comedor pasan a un circuito de cubierta de la cocina, el único otro lugar que permite la regla del comedor."
+            "en": "If Tisa chooses one circuit instead: space 17 becomes a spare (five spares) and the dining receptacles move onto a kitchen counter circuit, the only other place the dining rule allows. The spare raceway is then two 1-1/4 in. EMT.",
+            "es": "Si Tisa prefiere un solo circuito: el espacio 17 queda libre (cinco libres) y los contactos del comedor pasan a un circuito de cubierta de cocina, lo único más que permite esa regla. El tubo de reserva sería dos EMT de 1-1/4 pulg."
           },
           "never_three": true,
           "specialist": {
@@ -1405,7 +1423,7 @@
         "field_steps": {
           "intro": {
             "en": "The can has never been recorded in the field. Each line says what to look at, what to write down, and the rule that turns the answer into the drawing. Before the cover comes off: switch off the breaker that feeds this panel and test that it is dead.",
-            "es": "El gabinete nunca se ha registrado en sitio. Cada renglón dice qué ver, qué anotar y la regla que convierte la respuesta en el dibujo. Antes de quitar la tapa: apagar el interruptor que alimenta este tablero y comprobar con un probador que no hay voltaje."
+            "es": "El gabinete nunca se ha registrado en sitio. Cada renglón dice qué ver, qué anotar y la regla que convierte la respuesta en el dibujo. Antes de quitar la tapa: apagar el interruptor que alimenta este tablero y comprobar que no hay voltaje."
           },
           "steps": [
             {
@@ -1418,7 +1436,7 @@
               "es": [
                 "Números estampados junto a los espacios",
                 "Foto con la tapa retirada. Anotar qué número está arriba a la izquierda.",
-                "Si el 1 está arriba a la izquierda con nones hacia abajo, el dibujo queda. Si las columnas están al revés, se intercambian en el dibujo; cada circuito conserva su número de espacio."
+                "Si el 1 está arriba a la izquierda con nones hacia abajo, el dibujo queda. Si están al revés, se intercambian las columnas del dibujo; cada circuito conserva su espacio."
               ]
             },
             {
@@ -1426,12 +1444,12 @@
               "en": [
                 "Knockouts on the top, bottom and both sides",
                 "Photo of each face with a tape in view. Write each knockout: face, size, inches from the left edge and from the front edge.",
-                "Top 1 to Top 9 take the top knockouts in order from the left. If the top has fewer than nine usable, the disposal (Top 3) and the range hood (Top 5) share one fitting, then the spare raceway moves to a side."
+                "Top 1 to Top 9 take the top knockouts in order from the left. If the top has fewer than nine usable, the disposal (Top 3) and the range hood (Top 5) share one fitting. The spare raceway keeps a top position: it drops plumb from the top plate."
               ],
               "es": [
                 "Orificios de arriba, abajo y ambos lados",
                 "Foto de cada cara con cinta a la vista. Anotar cada orificio: cara, tamaño, pulgadas desde el borde izquierdo y desde el frente.",
-                "Arriba 1 a Arriba 9 toman los orificios de arriba en orden desde la izquierda. Si arriba hay menos de nueve utilizables, el triturador (Arriba 3) y la campana (Arriba 5) comparten un conector y luego el tubo de reserva pasa a un lado."
+                "Arriba 1 a Arriba 9 toman los orificios de arriba en orden desde la izquierda. Si hay menos de nueve, triturador (Arriba 3) y campana (Arriba 5) comparten conector. El tubo de reserva sigue arriba y baja a plomo desde la solera."
               ]
             },
             {
@@ -1444,7 +1462,7 @@
               "es": [
                 "Conectores a presión que compró la dueña",
                 "Leer la bolsa. Anotar el modelo y lo que su listado permite en un conector: cuántos cables y de qué calibre.",
-                "Si el conector de 1/2 pulg. está listado para dos cables 12/2, todas las entradas usan 1/2 pulg. Si no, las entradas de dos cables usan 3/4 pulg. y las de un cable 1/2 pulg."
+                "Si el conector de 1/2 pulg. está listado para dos cables 12/2, todas las entradas usan 1/2 pulg. Si no: dos cables, 3/4 pulg.; un cable, 1/2 pulg."
               ]
             },
             {
@@ -1455,7 +1473,7 @@
                 "Yes: east counter and refrigerator leave by the bottom, as drawn. No: they leave by the top, left of Top 1, and drop inside the stud bay."
               ],
               "es": [
-                "Parte inferior del gabinete y la línea de perforaciones debajo",
+                "Fondo del gabinete y la línea de perforaciones",
                 "Anotar si un orificio de abajo coincide con la línea de perforaciones.",
                 "Sí: cubierta este y refrigerador salen por abajo, como está dibujado. No: salen por arriba, a la izquierda de Arriba 1, y bajan por dentro del muro."
               ]
@@ -1509,27 +1527,57 @@
               "es": [
                 "Interruptores de falla de arco: neutro enchufable o con colilla",
                 "Leer la etiqueta de cada interruptor. Anotar su número de catálogo.",
-                "Los números BRN son de neutro enchufable: ninguna colilla blanca va a la barra de neutros. Uno con colilla la conecta a la barra. La hoja de neutros y tierras del plano del Subtablero del Comedor sigue la etiqueta."
+                "Los BRN son de neutro enchufable: ninguna colilla blanca va a la barra de neutros. Uno con colilla la conecta a la barra. La hoja de neutros y tierras del Subtablero del Comedor sigue la etiqueta."
               ]
             },
             {
               "id": "spare_raceway_drop",
               "en": [
                 "Wall bay above the panel, for the spare raceway",
-                "Before this bay is closed: confirm it is open from panel top to top plate. Measure the drop and write it here: ____ in.",
-                "The plan prints EMT for the drop whatever the measured length is. Where EMT cannot be placed: one concealed piece of flexible metal conduit (FMC), 6 ft or less."
+                "Before this bay is closed: confirm it is open from panel top to top plate. Write here: knockouts available in panel top ____ · knockout used ____ · top plate width ____ in. · tube length ____ in. · this wall carries load: yes / no / not known.",
+                "One 1-1/2 in. EMT from one top knockout. If one room circuit is chosen and five spares remain: two 1-1/4 in. EMT side by side, each from its own knockout. Each tube plumb up through the top plate: connector tight, one strap to the stud, pull string tied off at both ends, both ends bushed and capped. Plate width and load go to the framing lead before the plate is drilled."
               ],
               "es": [
                 "Muro sobre el tablero, para el tubo de reserva",
-                "Antes de cerrar este muro: confirmar que está abierto desde arriba del tablero hasta la solera superior. Medir la bajada y anotarla aquí: ____ pulg.",
-                "El plano imprime EMT para la bajada sea cual sea la medida. Donde no se pueda colocar EMT: un solo tramo oculto de conduit metálico flexible (FMC), de 6 pies o menos."
+                "Antes de cerrar este muro: confirmar que está abierto del tablero a la solera superior. Anotar: orificios disponibles arriba del tablero ____ · orificio usado ____ · ancho de solera ____ pulg. · largo del tubo ____ pulg. · este muro carga: sí / no / no se sabe.",
+                "Un EMT de 1-1/2 pulg. desde un orificio de arriba. Si se elige un solo circuito de contactos y quedan cinco libres: dos EMT de 1-1/4 pulg. lado a lado, cada uno en su orificio. Cada tubo a plomo hasta pasar la solera; conector apretado, abrazadera al poste, guía amarrada y boquilla con tapa en ambos extremos. Ancho de solera y carga: al encargado de la estructura antes de barrenar."
               ]
             }
           ]
         },
         "attic_box_positions": {
           "en": "The lighting junction box and the dining room junction box are placed on the attic electrical view (phase 2): on the spine, at the joist nearest the first device each one feeds.",
-          "es": "La caja de alumbrado y la caja del comedor se ubican en la vista eléctrica del ático (fase 2): sobre la troncal, en la viga más cercana al primer equipo que alimenta cada una."
+          "es": "La caja de alumbrado y la caja del comedor se ubican en la vista del ático (fase 2): sobre la troncal, en la viga más cercana al primer equipo de cada una."
+        },
+        "home_run_build_note": {
+          "en": "Build note (carried, not read today): home-run cables pass the top plate through several holes, no more than two cables in each.",
+          "es": "Nota de obra (dato heredado, no leído hoy): los cables pasan la solera superior por varios barrenos, no más de dos cables en cada uno.",
+          "cite": "DECISIONS-ELECTRICAL-RECOMMENDATIONS-R1.md, \"For root\" (CEC 334.80, carried)"
+        },
+        "room_outlet_method": {
+          "status": "PROPOSED",
+          "outlets": [
+            "D2",
+            "D3",
+            "L2",
+            "L5",
+            "H1",
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5"
+          ],
+          "en": "Ten new room outlets in closed walls (D2, D3, L2, L5, H1, B1 to B5): recommended, not yet accepted: fish 12/2 Romex from the attic junction box into old-work boxes of 20 cu in or more. No empty tube in any wall.",
+          "es": "Diez contactos nuevos en muros cerrados (D2, D3, L2, L5, H1, B1 a B5), recomendado, aún no aceptado: Romex 12/2 guiado desde la caja del ático a cajas de remodelación de 20 pulg³ o más. Sin tubo vacío en ningún muro.",
+          "short": {
+            "en": "New room outlets in closed walls: Romex fished into old-work boxes of 20 cu in or more, no empty tube: recommended, not yet accepted.",
+            "es": "Contactos nuevos en muros cerrados: Romex guiado a cajas de remodelación de 20 pulg³ o más, sin tubo vacío: recomendado, aún no aceptado.",
+            "ru": "Новые розетки в закрытых стенах: Romex протянуть в ремонтные коробки от 20 куб. дюймов, без пустой трубы: рекомендовано, ещё не принято."
+          },
+          "cite": "DECISIONS-ELECTRICAL-RECOMMENDATIONS-R1.md, decision 1",
+          "owner_rows": "RUL-20261204-31; RUL-20261204-10",
+          "author_note": "Hold 1 on the wire pull is not released or reworded by this line."
         }
       }
     },
@@ -2798,7 +2846,7 @@
       "poles": 1,
       "cable": "14/2 NM-B (white)",
       "cable_type": "14/2",
-      "breaker_type": "15A AFCI or Standard + LINE-Only 15A TR GFCI (NEXT HVAC Scope — confirm termination split w/ John on 6hvjQJgpw2W5VcQf)",
+      "breaker_type": "15A AFCI or Standard + LINE-Only 15A TR GFCI (NEXT HVAC Scope — confirm termination split with the owner crew on 6hvjQJgpw2W5VcQf)",
       "eaton_breaker_sku": "NEXT_HVAC_SUPPLIED",
       "gfci_location": "Attic service GFCI receptacle, independent of the furnace disconnect. Attic lighting is on circuit 9.",
       "double_gfci_free": true,
@@ -5739,7 +5787,7 @@
         "fill",
         "whether cable is pulled now or later"
       ],
-      "material": "Spare raceway in metal conduit (EMT): recommended, not yet accepted. Owner words 2026-12-06 (RUL-20261206-12): \"we will probably need metal conduit then. include this in the plan\". Attic portion: spare raceway · metal conduit (EMT) · size not chosen. Wall drop: spare raceway · metal conduit (EMT) · size not chosen · set before this bay is closed. Spare raceway is metal conduit. No smurf tube (ENT) in a wall or the attic. Still to be designed: route, attic end, count, size, fittings and panel entry. Earlier owner sentence: \"we want to use smurf tube\" (RUL-20261204-30).",
+      "material": "Spare raceway in metal conduit (EMT): recommended, not yet accepted. Owner words 2026-12-06 (RUL-20261206-12): \"we will probably need metal conduit then. include this in the plan\". Attic portion: spare raceway · metal conduit (EMT), one 1-1/2 in. EMT recommended, not yet accepted. Wall drop: spare raceway · metal conduit (EMT), one 1-1/2 in. EMT recommended, not yet accepted · set before this bay is closed. Spare raceway is metal conduit. No smurf tube (ENT) in a wall or the attic. Still to be designed: route, attic end, fittings and panel entry (count and size: one 1-1/2 in. EMT recommended, not yet accepted). Earlier owner sentence: \"we want to use smurf tube\" (RUL-20261204-30).",
       "code_refs": [
         "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_building/0-0-0-84963",
         "https://sfbos.org/sites/default/files/o0228-25.pdf"
@@ -7595,7 +7643,7 @@
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
     "spec_sha256_12": "0c310f6da0fc",
-    "source_generation": "905a9e60b77cf24d"
+    "source_generation": "36bee4c061144654"
   },
   "status_sync": {
     "status_now_watermark": "2026-12-04 19:13 PT",
@@ -7698,7 +7746,7 @@
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
     "spec_sha256_12": "0c310f6da0fc",
-    "source_generation": "905a9e60b77cf24d"
+    "source_generation": "36bee4c061144654"
   },
   "active_holds": [
     "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded ove"

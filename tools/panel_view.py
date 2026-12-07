@@ -60,7 +60,7 @@ S = {
  'top_of_can': ('top of the can', 'parte superior'), 'bottom_of_can': ('bottom', 'parte inferior'),
  'feeder_q': ('feeder ON HOLD: side not chosen', 'alimentador EN PAUSA: lado sin definir'),
  'fit_rule': ('Each entry is one snap-in connector, 1/2 in or 3/4 in, holding one or two cables: per listing, confirm.',
-              'Cada entrada es un conector a presión de 1/2 o 3/4 pulg. con uno o dos cables: según su listado, confirmar.'),
+              'Cada entrada: conector a presión de 1/2 o 3/4 pulg., uno o dos cables según su listado.'),
  'to': ('to', 'hacia'), 'one_cable': ('1 cable', '1 cable'), 'two_cables': ('2 cables', '2 cables'),
  'fit_short': ('fitting per listing, confirm', 'conector según listado, confirmar'),
  'owner_row': ('owner row', 'renglón de la dueña'),
@@ -304,14 +304,6 @@ def svg_front(rows, pv, lang):
 
 
 # ---------------------------------------------------------------- drawing 2: where each cable enters
-def race_label(e, key, lang):
-    """Spare raceway label with the size note beside it, wherever the raceway is drawn or listed."""
-    txt = e[key][lang]
-    mark = '(EMT)'
-    assert mark in txt, txt
-    return txt.replace(mark, f"{mark} · {e['size_label'][lang]}", 1)
-
-
 def entry_names(e, rows, lang):
     return ' + '.join(f"{rows[n - 1]['short_label'][lang]} ({n})" for n in e['spaces'])
 
@@ -382,10 +374,10 @@ def svg_entries(rows, pv, lang):
     for e in sorted(pv['entries'], key=lambda e: ({'top': 0, 'bottom': 1, 'side': 2}[e['face']], e['order'])):
         cn = e['crew_name'][lang]
         if e.get('kind') == 'spare_raceway':
-            lines = [(ln, True, ink) for ln in wrap(f"{cn}: {race_label(e, 'label', lang)}", TW, MIN_FONT, True)]
-            lines += [(ln, False, ink) for ln in wrap(race_label(e, 'attic_label', lang), TW, MIN_FONT)]
+            lines = [(ln, True, ink) for ln in wrap(f"{cn}: {e['label'][lang]}", TW, MIN_FONT, True)]
             lines += [(ln, False, red) for ln in wrap(e['sheet_line'][lang], TW, MIN_FONT)]
-            lines += [(ln, False, ink) for ln in wrap(f"{e['status_tag'][lang]} [{e['owner_row'].split(';')[0]}]", TW, MIN_FONT)]
+            lines += [(ln, False, ink) for ln in wrap(e['size_fallback'][lang], TW, MIN_FONT)]
+            lines += [(ln, False, ink) for ln in wrap(f"{e['method_fact'][lang]} [{e['owner_row'].split(';')[0]}]", TW, MIN_FONT)]
             row(e, lines, e['status'])
         elif e.get('kind') == 'feeder':
             continue      # the feeder is not a branch cable: it is on the front view, the locator above and the holds list
@@ -399,7 +391,7 @@ def svg_entries(rows, pv, lang):
     o.append(f'<line x1="2" y1="{y - 4:g}" x2="{W - 2}" y2="{y - 4:g}" stroke="#c6cfca" stroke-width="1"/>')
     y += 9
     c = counts(rows)
-    for para in (t('reserved', lang, spares=c['spare_list']), t('fit_rule', lang)):
+    for para in (t('reserved', lang, spares=c['spare_list']), t('fit_rule', lang), pv['home_run_build_note'][lang]):
         for ln in wrap(para, W - 8, MIN_FONT):
             o.append(T(4, y, ln, MIN_FONT, False, 'start', '#3b4541', True))
             y += 13.6
@@ -500,7 +492,7 @@ NOTES = {
      ('The laundry closet receptacle is one receptacle at 18 in above the floor, roughed in. Owner-reported; not field-verified by an agent.', 'RUL-20261204-26'),
      ('One or two cables in each knockout, with a plan for the knockouts and for the layout of the panel.', 'RUL-20261204-11'),
      ('Wiring is NM cable (Romex). The existing hold on pulling the room receptacle circuits is unchanged.', 'RUL-20261204-31'),
-     ('Spare raceway to the Dining Subpanel: metal conduit, size not chosen. Her words: “we will probably need metal conduit then. include this in the plan”. Type EMT is recommended, not yet accepted. Labels and the field step are on sheet 4.', 'RUL-20261206-12; RUL-20261204-11'),
+     ('Spare raceway to the Dining Subpanel: metal conduit; one 1-1/2 in. EMT recommended, not yet accepted. Her words: “we will probably need metal conduit then. include this in the plan”. Labels and the field step are on sheet 4.', 'RUL-20261206-12; RUL-20261204-11'),
      ('There is one subpanel. Its only name is Dining Subpanel.', 'RUL-20261204-12'),
    ], [
      ('El espacio 12 es solo para las alarmas de humo y CO. El espacio 16 es solo el contacto de servicio del ático. El apagador de la escotilla y las dos luces del ático van en el circuito de alumbrado 9.', 'RUL-20261204-14'),
@@ -509,17 +501,17 @@ NOTES = {
      ('El contacto del clóset de lavandería es un solo contacto a 18 pulg. del piso, ya en obra negra. Lo reporta la dueña; ningún agente lo verificó en sitio.', 'RUL-20261204-26'),
      ('Uno o dos cables por orificio, con un plan para los orificios y para el acomodo del tablero.', 'RUL-20261204-11'),
      ('El cableado es cable NM (Romex). La pausa existente de tender los circuitos de contactos no cambia.', 'RUL-20261204-31'),
-     ('Tubo de reserva al Subtablero del Comedor: conduit metálico, tamaño sin elegir. Sus palabras: “we will probably need metal conduit then. include this in the plan”. Se recomienda tipo EMT, aún no aceptado. Los rótulos y el paso en sitio están en la hoja 4.', 'RUL-20261206-12; RUL-20261204-11'),
+     ('Tubo de reserva al Subtablero del Comedor: conduit metálico; se recomienda un EMT de 1-1/2 pulg., aún no aceptado. Sus palabras: “we will probably need metal conduit then. include this in the plan”. Los rótulos y el paso en sitio están en la hoja 4.', 'RUL-20261206-12; RUL-20261204-11'),
      ('Hay un solo subtablero. Su único nombre es Subtablero del Comedor.', 'RUL-20261204-12'),
    ]),
  'hold_pull': ('No wire pull yet for the room receptacle circuits (10 and proposed 17). This is the existing hold 1; these sheets do not change it.',
                'Aún no tender cable de los circuitos de contactos (10 y 17 propuesto). Es la pausa 1 existente; estas hojas no la cambian.'),
  'src_opened': ('Opened: Eaton BRP20L125G product page (size, 20 spaces, 125 A main lugs, ground bar). Arlington NM942 sheet, as an example of a two-cable snap-in connector only.',
-                'Abiertas: página del Eaton BRP20L125G (medidas, 20 espacios, zapatas de 125 A, barra de tierras). Hoja Arlington NM942, solo como ejemplo de conector a presión para dos cables.'),
+                'Abiertas: página del Eaton BRP20L125G (medidas, 20 espacios, zapatas de 125 A, barra de tierras). Hoja Arlington NM942, solo como ejemplo de conector para dos cables.'),
  'src_not': ('Not opened: Eaton catalog pages V1-T1-53 and V1-T1-79 (space numbering, knockout pattern, bar positions). The file is offered only as a download. Everything drawn from it is marked.',
-             'Sin abrir: páginas V1-T1-53 y V1-T1-79 del catálogo Eaton (numeración, patrón de orificios, lugar de las barras). El archivo solo se ofrece como descarga. Todo lo dibujado a partir de él está marcado.'),
+             'Sin abrir: páginas V1-T1-53 y V1-T1-79 del catálogo Eaton (numeración, orificios, barras); solo se ofrece como descarga. Lo dibujado a partir de él está marcado.'),
  'src_none': ('No photo or measurement of this installed can is on file.', 'No hay foto ni medida de este gabinete instalado en el expediente.'),
- 'spanish_flag': ('', 'Texto en español escrito por un agente; no lo ha revisado una persona hispanohablante.'),
+ 'spanish_flag': ('', 'Texto en español escrito por un agente, sin revisión de un hablante nativo.'),
  'basis_word': ('Basis', 'Fundamento'),
 }
 
@@ -550,7 +542,8 @@ def notes_html(rows, pv, lang):
     for b in rr['basis'][lang]:
         o.append(f'<li>{esc(b)}</li>')
     o.append('</ol>')
-    o.append(f'<p><i>{esc(rr["limits"][lang])}</i></p><p>{esc(rr["if_one"][lang])}</p>' + sources_html(lang) + '</div></div>')
+    o.append(f'<p><i>{esc(rr["limits"][lang])}</i></p><p>{esc(rr["if_one"][lang])}</p>'
+             f'<p>{esc(pv["room_outlet_method"][lang])} <span class="pv-row">[{esc(pv["room_outlet_method"]["owner_rows"])}]</span></p>' + sources_html(lang) + '</div></div>')
     return ''.join(o)
 
 
@@ -560,13 +553,14 @@ def field_html(rows, pv, lang):
     o = [f'<p class="pv-count">{esc(pv["field_steps"]["intro"][lang])}</p><ol class="pv-steps">']
     for st in pv['field_steps']['steps']:
         a, b, c = st[lang]
-        o.append(f'<li><b>{esc(a)}.</b> {esc(b)}<span class="pv-blank" aria-hidden="true"></span><i>{esc(NOTES["fs_rule"][i])}:</i> {esc(c)}</li>')
+        blank = '<br>' if '____' in b else '<span class="pv-blank" aria-hidden="true"></span>'   # a step with its own blanks needs no extra write-in line
+        o.append(f'<li><b>{esc(a)}.</b> {esc(b)}{blank}<i>{esc(NOTES["fs_rule"][i])}:</i> {esc(c)}</li>')
     o.append('</ol>')
     e = next(x for x in pv['entries'] if x.get('kind') == 'spare_raceway')
-    o.append(f'<div class="pv-rec pv-race"><b>{esc(NOTES["h_race"][i])}.</b> {esc(e["sheet_line"][lang])} {esc(race_label(e, "attic_label", lang))} '
-             f'{esc(NOTES["wall_drop"][i])}: {esc(race_label(e, "label", lang)[0].lower() + race_label(e, "label", lang)[1:])}. {esc(e["fallback"][lang])} '
-             f'<b>{esc(e["status_tag"][lang])}</b> {esc(e["to_design"][lang])} '
-             f'<span class="pv-row">[{esc(e["owner_row"])}; {esc(e["cite"])}]</span></div>')
+    o.append(f'<div class="pv-rec pv-race"><b>{esc(e["label"][lang])}.</b> {esc(e["size_fallback"][lang])} {esc(e["sheet_line"][lang])} '
+             f'{esc(e["attic_label"][lang])} {esc(e["drop_label"][lang])} {esc(e["fallback"][lang])} '
+             f'{esc(e["method_fact"][lang])} {esc(e["record_facts"][lang])} {esc(e["to_design"][lang])} '
+             f'<span class="pv-row">[{esc(e["owner_row"])}; {esc(e["cite"])}; {esc(e["size_cite"])}]</span></div>')
     o.append(f'<p class="pv-count">{esc(pv["attic_box_positions"][lang])}</p>')
     return ''.join(o)
 
@@ -810,6 +804,9 @@ STALE_IN_PLANS = [
     (r'(?:3/4 in|3/4 pulg\.?|3/4") (?:blue |azul )?ENT|blue ENT|ENT azul|Keep #10 ENT|#10 ENT', 'old ENT wording'),
     (r'38 ?(?:in|pulg\.?|") AFF|@ 38 in|@ 38"|38 in \(', 'laundry receptacle is at 18 in'),
     (r'ENT per owner|ENT según la dueña|DBI answer pending|respuesta de DBI pendiente|ответ DBI|[Ee]mpty ENT|ENT vacío|tubo vacío ENT', 'the spare raceway is metal conduit (owner, 2026-12-06)'),
+    (r'\bJohn\b', 'no crew names on crew-facing pages'),
+    (r'three feeds|Contactos de cuartos · tres circuitos|Convenience circuit proposal|Propuesta de contactos: separar', 'three room-receptacle circuits were rejected (RUL-20261204-25)'),
+    (r'size not chosen|tamaño sin elegir|размер не выбран|under check|en revisión|на проверке', 'spare raceway: one 1-1/2 in. EMT, recommended, not yet accepted (decisions file R1, 2026-12-06)'),
     (r'unless the building department|salvo que el departamento|type to be confirmed|tipo por confirmar|written building department|permiso escrito|без письменного разрешения', 'withdrawn spare raceway wording (root, 2026-12-06)'),
     (r'[Ll]aundry[- ](?:closet )?light[^.\n<]{0,60}(?:transition|unresolved|pending)|[Pp]ending transition|Transición pendiente', 'laundry closet light is settled: own existing circuit'),
 ]
@@ -821,6 +818,7 @@ PLAN_FILES = [
     'content/pages/electrical/en.md', 'content/pages/electrical/es.md', 'content/pages/electrical/ru.md', 'content/pages/electrical/key-facts.json',
     'tools/generate_static_plan_pdfs.py',
 ]
+COND_OK = re.compile(r'[Ii]f one room circuit is chosen and five spares remain|becomes a spare \(five spares\)|five spares remain')   # the one-room-circuit case (decisions file R1, decision 6 (b))
 ID_OK = re.compile(r'"(?:circuit_id|id|logical_circuit|jbox_id|attic_junction_box)"\s*:\s*"[^"]*"|data-jbox="JB-SMOKE-LT"|\[data-|getElementById|querySelector')
 
 
@@ -883,7 +881,7 @@ def check(verbose=True):
         pats = STALE_ANYWHERE + (STALE_IN_PLANS if n in PLAN_FILES else [])
         cc = counts(rows)
         for ln_no, line in enumerate(txt.splitlines(), 1):
-            scan = ID_OK.sub('', line)
+            scan = COND_OK.sub('', ID_OK.sub('', line))
             for pat, why in pats:
                 m = re.search(pat, scan)
                 if m:
