@@ -4,7 +4,7 @@
   "project": "1231 11th Avenue Unit 4, San Francisco, CA",
   "room": "kitchen",
   "target_delivery_date": "2026-11-21",
-  "revision": "2026-12-06-ke-r10c1",
+  "revision": "2026-12-06-ke-r10c2",
   "status": "PLANNING_AND_MOCKUP_ONLY_ROUGH_IN_ON_HOLD",
   "governing_sources": {
     "kitchen_spec": "https://drive.google.com/file/d/1iXinIsipgqR6ak5jdWSTmbbL5netZUhS/view",
@@ -532,9 +532,9 @@
         "breaker_type": "AFCI-Only",
         "eaton_cat": "BRN115AFCS",
         "cable": "14/2 Cu White",
-        "serves_en": "Kitchen Lights (Entry 3-Switch @ North 6\" W of NE, 48\" AFF -> Main, Sink Pendants 75\"/99\" W, Under-Cab LEDs)",
-        "serves_es": "Luces de Cocina (3-Apagadores @ Norte 6\" O de NE, 48\" AFF -> Principal, Colgantes 75\"/99\", Bajo Gabinete)",
-        "serves_ru": "Свет кухни (3-выключатель @ Север 6\" З от СВ, 48\" AFF -> основной, подвесы 75\"/99\", подсветка)"
+        "serves_en": "Kitchen Lights (Entry 2-Dimmer @ North 6\" W of NE, 48\" AFF -> Main, Sink Pendants 75\"/99\" W)",
+        "serves_es": "Luces de Cocina (2-Atenuadores @ Norte 6\" O de NE, 48\" AFF -> Principal, Colgantes 75\"/99\")",
+        "serves_ru": "Свет кухни (2 диммера @ Север 6\" З от СВ, 48\" AFF -> основной, подвесы 75\"/99\")"
       },
       {
         "space": 10,
@@ -919,12 +919,14 @@
       "datum_ref": "west_from_ne_corner",
       "station_in": 6.0,
       "aff_in": 48.0,
-      "box_type": "3-gang switch box (Main Dimmer | Task/Pendant Dimmer | Opt. Under-Cabinet or Spare)",
+      "box_type": "2-gang old-work switch box (Main Light Dimmer | Sink Pendant Dimmer)",
       "measure_boundary": "aff",
       "provenance": "owner-locked",
       "crew_note_en": "Immediately on right entering from hallway (6 in west of NE corner, clear of 29-1/2 in hall opening).",
-      "crew_note_es": "Entrando del pasillo a mano derecha (6 pulg. desde la esquina NE): atenuador principal, atenuador fregadero y tercer espacio reserva/bajo gabinete.",
-      "project_box_capacity_target_cuin": 54
+      "crew_note_es": "Entrando del pasillo a mano derecha (6 pulg. desde la esquina NE): atenuador de la luz principal y atenuador de los colgantes del fregadero.",
+      "project_box_capacity_target_cuin": 24,
+      "box_fill_basis": "Project box-fill checker (unit4-electrical-specialist, cec_box_fill_and_clearance_check.py box-fill --c14 6 --yokes 2 --egcs 3 --largest-egc-awg 14 --clamps 1): 24.0 cu in required for three 14/2 cables (feed, main light, pendants), two dimmer yokes, grounds and internal clamps.",
+      "decision": "Two LED dimmers: gang 1 main kitchen ceiling light, gang 2 the two sink pendants (owner, 2026-12-06 16:33 PT; RUL-20261206-24). No under-cabinet lighting (owner, 2026-12-06 16:34 PT; RUL-20261206-25)."
     },
     {
       "id": "L1-MAIN",
@@ -1048,9 +1050,9 @@
       "west_wall_1in_tile_mud_rings_w1_w2_hd1": 3,
       "two_gang_deep_sink_base_box_dw_gd": 1,
       "pneumatic_sink_deck_air_switch_kit_gd": 1,
-      "three_gang_entry_switch_box": 1,
+      "two_gang_entry_switch_box": 1,
       "ceiling_light_boxes": 4,
-      "ja8_dimmers_plus_wireless_remote": "2 dimmers + 1 wireless sink remote (+1 under-cab switch if uppers added)",
+      "ja8_dimmers_plus_wireless_remote": "2 dimmers + 1 wireless sink remote",
       "eaton_br_kitchen_breakers_rev_r9_option2": {
         "BRN120A1CS_20A_dual_function": 1,
         "BRN120AFCS_20A_afci_only": 4,
@@ -1065,7 +1067,7 @@
       },
       "kitchen_attic_deep_metal_jboxes_4_11_16_42cuin": 3,
       "unit_wide_owner_attic_deep_metal_jboxes_4_11_16_42cuin": 6,
-      "wago_221_lever_connectors_kitchen_est": "~14x 221-412 (2-port), ~8x 221-413 (3-port), ~10x 221-415 (5-port incl. 2x w/ jumper for 7 grounds in SW-ENTRY 3-gang)",
+      "wago_221_lever_connectors_kitchen_est": "~11x 221-412 (2-port), ~8x 221-413 (3-port), ~8x 221-415 (5-port; SW-ENTRY 2-gang uses one for 5 grounds and one for neutrals)",
       "attic_wooden_cable_guard_strips_1x2_furring_8ft": 4,
       "attic_cable_guard_strip_note": "Ordinary 1x2 x 8 ft wood furring lumber (3/4 in x 1-1/2 in actual, #8 x 1-1/2 in to 2 in wood screws into ceiling joists, ZERO roof screws): raised physical barriers along both sides of exposed Kitchen #2/#3/#5/#6/#7/#8/#9 attic NM-B runs within 72 in of hatches & across joist tops (CEC 334.23 / 320.23(A)); installed guard height MUST be >= cable height (3/4 in flat single; 1-1/2 in on-edge/stacked crossings) while NM-B jacket provides electrical insulation."
     }
@@ -1096,8 +1098,8 @@
     "hood": "Viking 1-inch island trim only; HD-1 flush 1-gang approximately83–86in AFF; follow OEM and field constraints."
   },
   "pins": [],
-  "updated_at": "2026-12-06T15:30:00-08:00",
-  "revision_label": "R10 correction 1 · Kitchen builder drawings, illustrated guide and interactive electrical steps",
+  "updated_at": "2026-12-06T18:30:00-08:00",
+  "revision_label": "R10 correction 2 · Kitchen builder drawings, illustrated guide and interactive electrical steps",
   "accessible_attic_jboxes": [
     {
       "id": "JB-KIT-WEST",
@@ -1743,9 +1745,9 @@
         ]
       ],
       "hold_active": false,
-      "en": "#9 is the unit's one lighting circuit (all lighting except the bathroom and the laundry-closet light; owner direction 2026-12-04; design target, not installed). The run from the Dining Subpanel to the kitchen entry is shown in the whole-unit electrical set (being redrawn); its length is not measured. In the kitchen: one 14/2 White feed drops to Entry 3-Switch (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light, Sink Pendants (75/99 in W*), and Under-Cab LEDs. Attic 1x2 guard strips apply within 72 in of the Door 4 hatch.",
-      "es": "El #9 es el único circuito de alumbrado de la unidad (toda la iluminación salvo el baño y la luz del clóset de lavado; indicación de la propietaria 2026-12-04; meta de diseño, sin instalar). El tramo del Subtablero Comedor a la entrada de cocina se muestra en el juego eléctrico de toda la unidad (en redibujo); longitud sin medir. En cocina: una alimentación 14/2 Blanco baja a 3-Apagadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central, Colgantes y LEDs. Listón protector 1x2 a 72 pulg. de Escotilla 4.",
-      "ru": "#9 — единая цепь освещения квартиры (весь свет, кроме ванной и света шкафа постирочной; указание владелицы 2026-12-04; проектная цель, не смонтировано). Участок от щита столовой до входа на кухню показан в общем комплекте электрики квартиры (перерисовывается); длина не измерена. На кухне: один ввод 14/2 белый спускается к 3-выключателю (6\" З от СВ, 48\" AFF) и ортогональные линии на свет, подвесы и подсветку. Защитная планка 1x2 в зоне 72\" у люка.",
+      "en": "#9 is the unit's one lighting circuit (all lighting except the bathroom and the laundry-closet light; owner direction 2026-12-04; design target, not installed). The run from the Dining Subpanel to the kitchen entry is shown in the whole-unit electrical set (being redrawn); its length is not measured. In the kitchen: one 14/2 White feed drops to the Entry 2-gang dimmer box (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light and Sink Pendants (75/99 in W*). No under-cabinet lighting (owner, 2026-12-06). Attic 1x2 guard strips apply within 72 in of the Door 4 hatch.",
+      "es": "El #9 es el único circuito de alumbrado de la unidad (toda la iluminación salvo el baño y la luz del clóset de lavado; indicación de la propietaria 2026-12-04; meta de diseño, sin instalar). El tramo del Subtablero Comedor a la entrada de cocina se muestra en el juego eléctrico de toda la unidad (en redibujo); longitud sin medir. En cocina: una alimentación 14/2 Blanco baja a la caja de 2 atenuadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central y Colgantes. Sin iluminación bajo gabinete (propietaria, 2026-12-06). Listón protector 1x2 a 72 pulg. de Escotilla 4.",
+      "ru": "#9 — единая цепь освещения квартиры (весь свет, кроме ванной и света шкафа постирочной; указание владелицы 2026-12-04; проектная цель, не смонтировано). Участок от щита столовой до входа на кухню показан в общем комплекте электрики квартиры (перерисовывается); длина не измерена. На кухне: один ввод 14/2 белый спускается к коробке на 2 диммера (6\" З от СВ, 48\" AFF) и ортогональные линии на свет и подвесы. Подсветки под шкафами нет (владелица, 2026-12-06). Защитная планка 1x2 в зоне 72\" у люка.",
       "waypoints": [
         [
           147.0,
@@ -1785,10 +1787,10 @@
       "breaker_amps": 15,
       "cut_length_ft": 62.0,
       "cut_length_basis": "R9 plan allowance for the whole former kitchen-only #9 circuit (home run plus switched and fixture legs). Not a measured run and not the Dining Subpanel to SW-ENTRY distance; do not print it as a run length. The run that reaches SW-ENTRY is shown in the whole-unit electrical set (being redrawn); its length is not measured.",
-      "box_type": "3-gang, ≥54 cu in planning target; verify actual box, devices, wiring and fill",
+      "box_type": "2-gang old-work; 24.0 cu in required by the project box-fill checker (three 14/2 cables, two dimmers, grounds, internal clamps); verify actual box, devices, wiring and fill",
       "mud_ring_in": "1/2\" drywall",
       "from_node": "#9 lighting feed (upstream run in the whole-unit electrical set; not measured)",
-      "to_node": "NE Entry 3-Gang Switch -> Kitchen Lights",
+      "to_node": "NE Entry 2-Gang Dimmers -> Kitchen Lights",
       "wall_id": "north"
     }
   ],
@@ -2267,9 +2269,9 @@
         ]
       ],
       "hold_active": false,
-      "en": "#9 is the unit's one lighting circuit (all lighting except the bathroom and the laundry-closet light; owner direction 2026-12-04; design target, not installed). The run from the Dining Subpanel to the kitchen entry is shown in the whole-unit electrical set (being redrawn); its length is not measured. In the kitchen: one 14/2 White feed drops to Entry 3-Switch (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light, Sink Pendants (75/99 in W*), and Under-Cab LEDs. Attic 1x2 guard strips apply within 72 in of the Door 4 hatch.",
-      "es": "El #9 es el único circuito de alumbrado de la unidad (toda la iluminación salvo el baño y la luz del clóset de lavado; indicación de la propietaria 2026-12-04; meta de diseño, sin instalar). El tramo del Subtablero Comedor a la entrada de cocina se muestra en el juego eléctrico de toda la unidad (en redibujo); longitud sin medir. En cocina: una alimentación 14/2 Blanco baja a 3-Apagadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central, Colgantes y LEDs. Listón protector 1x2 a 72 pulg. de Escotilla 4.",
-      "ru": "#9 — единая цепь освещения квартиры (весь свет, кроме ванной и света шкафа постирочной; указание владелицы 2026-12-04; проектная цель, не смонтировано). Участок от щита столовой до входа на кухню показан в общем комплекте электрики квартиры (перерисовывается); длина не измерена. На кухне: один ввод 14/2 белый спускается к 3-выключателю (6\" З от СВ, 48\" AFF) и ортогональные линии на свет, подвесы и подсветку. Защитная планка 1x2 в зоне 72\" у люка.",
+      "en": "#9 is the unit's one lighting circuit (all lighting except the bathroom and the laundry-closet light; owner direction 2026-12-04; design target, not installed). The run from the Dining Subpanel to the kitchen entry is shown in the whole-unit electrical set (being redrawn); its length is not measured. In the kitchen: one 14/2 White feed drops to the Entry 2-gang dimmer box (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light and Sink Pendants (75/99 in W*). No under-cabinet lighting (owner, 2026-12-06). Attic 1x2 guard strips apply within 72 in of the Door 4 hatch.",
+      "es": "El #9 es el único circuito de alumbrado de la unidad (toda la iluminación salvo el baño y la luz del clóset de lavado; indicación de la propietaria 2026-12-04; meta de diseño, sin instalar). El tramo del Subtablero Comedor a la entrada de cocina se muestra en el juego eléctrico de toda la unidad (en redibujo); longitud sin medir. En cocina: una alimentación 14/2 Blanco baja a la caja de 2 atenuadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central y Colgantes. Sin iluminación bajo gabinete (propietaria, 2026-12-06). Listón protector 1x2 a 72 pulg. de Escotilla 4.",
+      "ru": "#9 — единая цепь освещения квартиры (весь свет, кроме ванной и света шкафа постирочной; указание владелицы 2026-12-04; проектная цель, не смонтировано). Участок от щита столовой до входа на кухню показан в общем комплекте электрики квартиры (перерисовывается); длина не измерена. На кухне: один ввод 14/2 белый спускается к коробке на 2 диммера (6\" З от СВ, 48\" AFF) и ортогональные линии на свет и подвесы. Подсветки под шкафами нет (владелица, 2026-12-06). Защитная планка 1x2 в зоне 72\" у люка.",
       "waypoints": [
         [
           147.0,
@@ -2765,8 +2767,8 @@
       "wire_gauge_color": "14/2 NM-B White",
       "est_cut_length_ft": 62,
       "est_cut_length_basis": "R9 plan allowance for the whole former kitchen-only #9 circuit (home run plus switched and fixture legs). Not a measured run and not the Dining Subpanel to SW-ENTRY distance; do not print it as a run length. The run that reaches SW-ENTRY is shown in the whole-unit electrical set (being redrawn); its length is not measured.",
-      "mud_ring_or_box": "Three-gang, ≥54 cu in project target; confirm marked volume and actual fill.",
-      "yoke_termination": "3x Dimmers/Switches -> Main, Pendants, Under-Cab",
+      "mud_ring_or_box": "Two-gang old-work; 24.0 cu in required by the project box-fill checker; confirm marked volume and actual fill.",
+      "yoke_termination": "2x Dimmers -> Main Light, Sink Pendants",
       "sharpie_tag_en": "#9 LT KITCHEN 3-SWITCH & CEILING LIGHTS",
       "sharpie_tag_es": "#9 LT 3-APAGADORES Y LUCES COCINA"
     },
@@ -2901,7 +2903,7 @@
         "Range template, hood manual, finish sample and tape",
         "Tape, ceiling templates, switch and dimmer dimensions",
         "Attic plan, circuit labels and tape",
-        "Inspect: tape, light, mirror or borescope; thread: nonconductive rods and pull line. After clearing the entry: suitable drill and short bit for the framing. John has the Fein receptacle cutout.",
+        "Inspect: tape, light, mirror or borescope; thread: nonconductive rods and pull line. After clearing the entry: suitable drill and short bit for the framing. Outlet opening: Fein receptacle cutout on an oscillating tool.",
         "Circuit labels, marked device, manufacturer sheet and verified meter",
         "Circuit list, labels, pencil and measurement record"
       ],
@@ -2913,7 +2915,7 @@
         "Plantilla de estufa, manual de campana, muestra de acabado y cinta",
         "Cinta, plantillas de plafón y medidas de apagadores y atenuadores",
         "Plano del ático, etiquetas y cinta",
-        "Inspección: cinta, lámpara y espejo o cámara; tendido: varillas no conductoras e hilo guía. Tras verificar la entrada: taladro y broca corta para la solera. John tiene el accesorio Fein para el contacto.",
+        "Inspección: cinta, lámpara y espejo o cámara; tendido: varillas no conductoras e hilo guía. Tras verificar la entrada: taladro y broca corta para la solera. Abertura del contacto: accesorio Fein para contactos en herramienta oscilante.",
         "Etiquetas, dispositivo rotulado, instructivo y medidor comprobado",
         "Lista de circuitos, etiquetas, lápiz y registro de medidas"
       ],
@@ -2925,7 +2927,7 @@
         "Шаблон плиты, инструкция вытяжки, образец отделки и рулетка",
         "Рулетка, шаблоны потолочных точек и размеры диммеров",
         "Чердачный план, бирки и рулетка",
-        "Осмотр: рулетка, фонарь, зеркало или эндоскоп; протяжка: диэлектрические прутки и шнур. Для проверенного ввода — дрель и короткое сверло. У Джона есть насадка Fein для выреза розетки.",
+        "Осмотр: рулетка, фонарь, зеркало или эндоскоп; протяжка: диэлектрические прутки и шнур. Для проверенного ввода — дрель и короткое сверло. Вырез под розетку: насадка Fein на осциллирующем инструменте.",
         "Бирки, устройство с маркировкой, инструкция и проверенный прибор",
         "Список цепей, бирки, карандаш, журнал замеров"
       ]
@@ -3097,13 +3099,13 @@
           }
         ],
         "guard": {
-          "en": "The fridge supply falls inside the appliance bay. Both counter boxes clear the protected strip at their planned heights. Keep the panel riser free of fasteners.",
-          "es": "La toma del refrigerador cae dentro de su espacio. Los contactos quedan fuera de la franja a la altura propuesta. Mantén libre de tornillos la subida del subtablero.",
+          "en": "Check that the fridge supply falls inside the appliance bay and that both counter boxes clear the protected strip at their planned heights. Keep the panel riser free of fasteners.",
+          "es": "Comprueba que la toma del refrigerador caiga dentro de su espacio y que los contactos queden fuera de la franja a la altura propuesta. Mantén libre de tornillos la subida del subtablero.",
           "ru": "Проверьте розетку внутри ниши холодильника, а точки столешницы — вне защитной полосы на их проектной высоте."
         },
         "check": {
-          "en": "The fridge supply falls inside the appliance bay. Both counter boxes clear the protected strip at their planned heights. Keep the panel riser free of fasteners.",
-          "es": "La toma del refrigerador cae dentro de su espacio. Los contactos quedan fuera de la franja a la altura propuesta. Mantén libre de tornillos la subida del subtablero.",
+          "en": "Check that the fridge supply falls inside the appliance bay and that both counter boxes clear the protected strip at their planned heights. Keep the panel riser free of fasteners.",
+          "es": "Comprueba que la toma del refrigerador caiga dentro de su espacio y que los contactos queden fuera de la franja a la altura propuesta. Mantén libre de tornillos la subida del subtablero.",
           "ru": "Проверьте розетку внутри ниши холодильника, а точки столешницы — вне защитной полосы на их проектной высоте."
         },
         "instruction": {
@@ -3120,8 +3122,8 @@
           {
             "id": "ke-east",
             "focus": "kitchen",
-            "en": "The fridge supply falls inside the appliance bay. Both counter boxes clear the protected strip at their planned heights. Keep the panel riser free of fasteners.",
-            "es": "La toma del refrigerador cae dentro de su espacio. Los contactos quedan fuera de la franja a la altura propuesta. Mantén libre de tornillos la subida del subtablero.",
+            "en": "Check that the fridge supply falls inside the appliance bay and that both counter boxes clear the protected strip at their planned heights. Keep the panel riser free of fasteners.",
+            "es": "Comprueba que la toma del refrigerador caiga dentro de su espacio y que los contactos queden fuera de la franja a la altura propuesta. Mantén libre de tornillos la subida del subtablero.",
             "ru": "Проверьте розетку внутри ниши холодильника, а точки столешницы — вне защитной полосы на их проектной высоте."
           }
         ]
@@ -3227,12 +3229,12 @@
           }
         ],
         "guard": {
-          "en": "The low range plug and gas shutoff fit the rear recess. Keep hood mockup, new roof-exhaust coordination, final hookup and wiring release distinct.",
+          "en": "Check that the low range plug and gas shutoff fit the rear recess. Keep hood mockup, new roof-exhaust coordination, final hookup and wiring release distinct.",
           "es": "Verifica que la clavija baja y la llave de gas quepan en el hueco trasero. Coordina por separado el ensayo de campana, el escape al techo y la conexión definitiva.",
           "ru": "Проверьте место вилки и газового крана в задней нише. Макет вытяжки, проект выпуска через крышу и финальное подключение согласуются отдельно."
         },
         "check": {
-          "en": "The low range plug and gas shutoff fit the rear recess. Keep hood mockup, new roof-exhaust coordination, final hookup and wiring release distinct.",
+          "en": "Check that the low range plug and gas shutoff fit the rear recess. Keep hood mockup, new roof-exhaust coordination, final hookup and wiring release distinct.",
           "es": "Verifica que la clavija baja y la llave de gas quepan en el hueco trasero. Coordina por separado el ensayo de campana, el escape al techo y la conexión definitiva.",
           "ru": "Проверьте место вилки и газового крана в задней нише. Макет вытяжки, проект выпуска через крышу и финальное подключение согласуются отдельно."
         },
@@ -3250,7 +3252,7 @@
           {
             "id": "ke-west",
             "focus": "kitchen",
-            "en": "The low range plug and gas shutoff fit the rear recess. Keep hood mockup, new roof-exhaust coordination, final hookup and wiring release distinct.",
+            "en": "Check that the low range plug and gas shutoff fit the rear recess. Keep hood mockup, new roof-exhaust coordination, final hookup and wiring release distinct.",
             "es": "Verifica que la clavija baja y la llave de gas quepan en el hueco trasero. Coordina por separado el ensayo de campana, el escape al techo y la conexión definitiva.",
             "ru": "Проверьте место вилки и газового крана в задней нише. Макет вытяжки, проект выпуска через крышу и финальное подключение согласуются отдельно."
           }
@@ -3262,14 +3264,14 @@
         "jump_step": "lights",
         "photo_gate": false,
         "title": {
-          "en": "Map the three lighting groups",
-          "es": "Ubica los tres grupos de luz",
-          "ru": "Разметьте три группы света"
+          "en": "Map the two lighting groups",
+          "es": "Ubica los dos grupos de luz",
+          "ru": "Разметьте две группы света"
         },
         "where": {
-          "en": "Stand at the hall entry facing north. Mark the switch group from the northeast corner, then identify the main light, pair of sink pendants and east cabinet light.",
-          "es": "Desde el pasillo mira al norte. Marca los apagadores desde la esquina noreste. Identifica la luz principal, el par de colgantes y el LED del gabinete este.",
-          "ru": "У входа встаньте лицом на север. От северо-восточного угла отметьте выключатели, затем основной свет, два подвеса и подсветку шкафа."
+          "en": "Stand at the hall entry facing north. Mark the two-dimmer box from the northeast corner, then identify the main light and the pair of sink pendants.",
+          "es": "Desde el pasillo mira al norte. Marca la caja de dos atenuadores desde la esquina noreste. Identifica la luz principal y el par de colgantes.",
+          "ru": "У входа встаньте лицом на север. От северо-восточного угла отметьте коробку двух диммеров, затем основной свет и два подвеса."
         },
         "grab": {
           "en": [
@@ -3286,9 +3288,9 @@
           {
             "id": "ke-lights",
             "focus": "kitchen",
-            "en": "Stand at the hall entry facing north. Mark the switch group from the northeast corner, then identify the main light, pair of sink pendants and east cabinet light.",
-            "es": "Desde el pasillo mira al norte. Marca los apagadores desde la esquina noreste. Identifica la luz principal, el par de colgantes y el LED del gabinete este.",
-            "ru": "У входа встаньте лицом на север. От северо-восточного угла отметьте выключатели, затем основной свет, два подвеса и подсветку шкафа."
+            "en": "Stand at the hall entry facing north. Mark the two-dimmer box from the northeast corner, then identify the main light and the pair of sink pendants.",
+            "es": "Desde el pasillo mira al norte. Marca la caja de dos atenuadores desde la esquina noreste. Identifica la luz principal y el par de colgantes.",
+            "ru": "У входа встаньте лицом на север. От северо-восточного угла отметьте коробку двух диммеров, затем основной свет и два подвеса."
           }
         ],
         "guard": {
@@ -3302,9 +3304,9 @@
           "ru": "До вырезки проверьте центры и отступ подвесов от окна и мойки, выбранные диммеры и объём коробки."
         },
         "instruction": {
-          "en": "Stand at the hall entry facing north. Mark the switch group from the northeast corner, then identify the main light, pair of sink pendants and east cabinet light.",
-          "es": "Desde el pasillo mira al norte. Marca los apagadores desde la esquina noreste. Identifica la luz principal, el par de colgantes y el LED del gabinete este.",
-          "ru": "У входа встаньте лицом на север. От северо-восточного угла отметьте выключатели, затем основной свет, два подвеса и подсветку шкафа."
+          "en": "Stand at the hall entry facing north. Mark the two-dimmer box from the northeast corner, then identify the main light and the pair of sink pendants.",
+          "es": "Desde el pasillo mira al norte. Marca la caja de dos atenuadores desde la esquina noreste. Identifica la luz principal y el par de colgantes.",
+          "ru": "У входа встаньте лицом на север. От северо-восточного угла отметьте коробку двух диммеров, затем основной свет и два подвеса."
         },
         "field_trap": {
           "en": "Kitchen lighting is on #9, the unit’s one lighting circuit. The bathroom and the laundry-closet light are not on it. The laundry-closet light stays on its own existing circuit; which circuit is unknown until the electrician traces it. New #14 is the WashTower supply. Record the breaker and field route separately.",
@@ -3403,13 +3405,13 @@
         },
         "grab": {
           "en": [
-            "Inspect: tape, light, mirror or borescope; thread: nonconductive rods and pull line. After clearing the entry: suitable drill and short bit for the framing. John has the Fein receptacle cutout."
+            "Inspect: tape, light, mirror or borescope; thread: nonconductive rods and pull line. After clearing the entry: suitable drill and short bit for the framing. Outlet opening: Fein receptacle cutout on an oscillating tool."
           ],
           "es": [
-            "Inspección: cinta, lámpara y espejo o cámara; tendido: varillas no conductoras e hilo guía. Tras verificar la entrada: taladro y broca corta para la solera. John tiene el accesorio Fein para el contacto."
+            "Inspección: cinta, lámpara y espejo o cámara; tendido: varillas no conductoras e hilo guía. Tras verificar la entrada: taladro y broca corta para la solera. Abertura del contacto: accesorio Fein para contactos en herramienta oscilante."
           ],
           "ru": [
-            "Осмотр: рулетка, фонарь, зеркало или эндоскоп; протяжка: диэлектрические прутки и шнур. Для проверенного ввода — дрель и короткое сверло. У Джона есть насадка Fein для выреза розетки."
+            "Осмотр: рулетка, фонарь, зеркало или эндоскоп; протяжка: диэлектрические прутки и шнур. Для проверенного ввода — дрель и короткое сверло. Вырез под розетку: насадка Fein на осциллирующем инструменте."
           ]
         },
         "actions": [
@@ -3437,9 +3439,9 @@
           "ru": "Электромонтажник отключает и проверяет прежние линии. Осмотрите путь с обоих концов: старая проводка, трубы, перемычки, защищённые зоны. Если ячейка подтверждена, выберите верхний или местный доступ. Если её ещё не нашли, предусмотрите локальное вскрытие до выбора точки сверления. При проверенном верхнем вводе сверлите только обвязку. Проведите протяжку и шнур через проверенную полость к вырезу. Если старая проводка, перемычка или смещение стоек закрывает обзор, заранее наметьте локальный доступ у препятствия и границы ремонта. При сопротивлении остановите протяжку. Восстановите требуемую защиту и огнезаделку."
         },
         "field_trap": {
-          "en": "Use the planned receptacle opening for inspection and retrieval. Protect the surrounding finish. The entry switch bank and a two-gang sink box need their own marked templates.",
-          "es": "Aprovecha la abertura prevista del contacto para observar y recibir la guía. Protege el acabado. La caja múltiple de apagadores y la doble del fregadero requieren sus propias plantillas.",
-          "ru": "Используйте намеченный вырез розетки для осмотра и захвата протяжки. Защитите отделку. Для блока выключателей и двойной коробки мойки нужны отдельные шаблоны."
+          "en": "Use the planned receptacle opening for inspection and retrieval. Protect the surrounding finish. The two-gang entry dimmer box and the two-gang sink box need their own marked templates.",
+          "es": "Aprovecha la abertura prevista del contacto para observar y recibir la guía. Protege el acabado. La caja doble de atenuadores de la entrada y la doble del fregadero requieren sus propias plantillas.",
+          "ru": "Используйте намеченный вырез розетки для осмотра и захвата протяжки. Защитите отделку. Для двойной коробки диммеров у входа и двойной коробки мойки нужны отдельные шаблоны."
         },
         "checklist": [
           {
@@ -3587,14 +3589,14 @@
         "jump_step": "light-legs",
         "photo_gate": false,
         "title": {
-          "en": "Split the three switched legs",
-          "es": "Separa los tres retornos",
-          "ru": "Разведите три управляемые линии"
+          "en": "Split the two switched legs",
+          "es": "Separa los dos retornos",
+          "ru": "Разведите две управляемые линии"
         },
         "where": {
-          "en": "After isolation, identify the constant feed and label the outgoing cables MAIN, PEND and LED. Each control switches its own group. The main light, two pendants and cabinet driver must keep their intended controls.",
-          "es": "Sin tensión, identifica la alimentación permanente y rotula las salidas MAIN, PEND y LED. Cada control conmuta su propio grupo: luz principal, dos colgantes y controlador del gabinete.",
-          "ru": "После отключения определите постоянное питание и подпишите отводы MAIN, PEND и LED. Каждый выключатель управляет своей группой."
+          "en": "After isolation, identify the constant feed and label the outgoing cables MAIN and PEND. Each dimmer controls its own group. The main light and the two pendants must keep their intended controls.",
+          "es": "Sin tensión, identifica la alimentación permanente y rotula las salidas MAIN y PEND. Cada atenuador controla su propio grupo: la luz principal y los dos colgantes.",
+          "ru": "После отключения определите постоянное питание и подпишите отводы MAIN и PEND. Каждый диммер управляет своей группой."
         },
         "grab": {
           "en": [
@@ -3611,9 +3613,9 @@
           {
             "id": "ke-light-legs",
             "focus": "kitchen",
-            "en": "After isolation, identify the constant feed and label the outgoing cables MAIN, PEND and LED. Each control switches its own group. The main light, two pendants and cabinet driver must keep their intended controls.",
-            "es": "Sin tensión, identifica la alimentación permanente y rotula las salidas MAIN, PEND y LED. Cada control conmuta su propio grupo: luz principal, dos colgantes y controlador del gabinete.",
-            "ru": "После отключения определите постоянное питание и подпишите отводы MAIN, PEND и LED. Каждый выключатель управляет своей группой."
+            "en": "After isolation, identify the constant feed and label the outgoing cables MAIN and PEND. Each dimmer controls its own group. The main light and the two pendants must keep their intended controls.",
+            "es": "Sin tensión, identifica la alimentación permanente y rotula las salidas MAIN y PEND. Cada atenuador controla su propio grupo: la luz principal y los dos colgantes.",
+            "ru": "После отключения определите постоянное питание и подпишите отводы MAIN и PEND. Каждый диммер управляет своей группой."
           }
         ],
         "guard": {
@@ -3627,14 +3629,14 @@
           "ru": "Проследите три управляемые линии через доступную коробку. После допуска проверьте отдельно группы и совместную работу двух подвесов."
         },
         "instruction": {
-          "en": "The electrician splices the constant hot to three short control feeds. Connect each switched output to its own outgoing hot. Keep the #9 neutrals together as the listed controls require; bond grounds separately. Branch the two pendant loads in parallel on PEND. Keep the cabinet driver’s line and low-voltage sides separate.",
-          "es": "El electricista deriva la fase permanente a tres puentes de alimentación. Cada salida conmutada va a su retorno. Agrupa los neutros del #9 según los controles listados; las tierras van aparte. Los dos colgantes se conectan en paralelo al retorno PEND. Separa alimentación y salida de bajo voltaje del controlador LED.",
-          "ru": "Постоянная фаза подаётся тремя отводами на выключатели. Каждая управляемая фаза идёт к своей группе. Нейтрали #9 по схеме выбранных устройств, защитное заземление отдельно. Два подвеса параллельны на PEND. Сетевую и низковольтную стороны драйвера разделяют."
+          "en": "The electrician splices the constant hot to two short control feeds. Connect each switched output to its own outgoing hot. Keep the #9 neutrals together as the listed controls require; bond grounds separately. Branch the two pendant loads in parallel on PEND.",
+          "es": "El electricista deriva la fase permanente a dos puentes de alimentación. Cada salida conmutada va a su retorno. Agrupa los neutros del #9 según los controles listados; las tierras van aparte. Los dos colgantes se conectan en paralelo al retorno PEND.",
+          "ru": "Постоянная фаза подаётся двумя отводами на диммеры. Каждая управляемая фаза идёт к своей группе. Нейтрали #9 по схеме выбранных устройств, защитное заземление отдельно. Два подвеса параллельны на PEND."
         },
         "field_trap": {
-          "en": "Check the actual dimmer neutral leads and box marking. Count all conductor and device allowances before choosing the enclosure; 54 in³ is the project’s working target.",
-          "es": "Comprueba los neutros que requieren los atenuadores y el volumen marcado. Calcula la ocupación real antes de elegir caja; 54 pulg³ es el objetivo de proyecto.",
-          "ru": "Проверьте нейтрали диммеров, маркировку и расчёт заполнения. Проектный ориентир — 54 куб. дюйма."
+          "en": "Check the actual dimmer neutral leads and box marking. Count all conductor and device allowances before choosing the enclosure; the project checker gives 24.0 in³ for this 2-gang box as drawn.",
+          "es": "Comprueba los neutros que requieren los atenuadores y el volumen marcado. Calcula la ocupación real antes de elegir caja; el verificador del proyecto da 24.0 pulg³ para esta caja de 2 módulos como está dibujada.",
+          "ru": "Проверьте нейтрали диммеров, маркировку и расчёт заполнения. Проектная проверка даёт 24.0 куб. дюйма для этой двухпостовой коробки."
         },
         "checklist": [
           {
@@ -3682,14 +3684,14 @@
           }
         ],
         "guard": {
-          "en": "The range protection choice, hood breaker lock and each appliance’s clearance are reconciled before connection. Keep #8 separate from lighting controls and the evolving K-S4 roof-exhaust detail.",
-          "es": "Resuelve protección de estufa, bloqueo de campana y claros antes de conectar. Mantén #8 independiente de los controles de iluminación y coordina el detalle de escape al techo en K-S4.",
-          "ru": "До подключения согласуйте защиту плиты, фиксатор автомата вытяжки и зазоры. #8 отдельно от диммеров; сверяйте выпуск через крышу по K-S4."
+          "en": "Confirm the hood breaker lock and each appliance’s clearance before connection; RG follows the #7 range ignition outlet item. Keep #8 separate from lighting controls and the evolving K-S4 roof-exhaust detail.",
+          "es": "Verifica bloqueo de campana y claros antes de conectar; RG sigue el punto del contacto de estufa #7. Mantén #8 independiente de los controles de iluminación y coordina el escape al techo en K-S4.",
+          "ru": "До подключения проверьте фиксатор автомата вытяжки и зазоры; RG — по пункту о розетке розжига плиты #7. #8 отдельно от диммеров; сверяйте выпуск через крышу по K-S4."
         },
         "check": {
-          "en": "The range protection choice, hood breaker lock and each appliance’s clearance are reconciled before connection. Keep #8 separate from lighting controls and the evolving K-S4 roof-exhaust detail.",
-          "es": "Resuelve protección de estufa, bloqueo de campana y claros antes de conectar. Mantén #8 independiente de los controles de iluminación y coordina el detalle de escape al techo en K-S4.",
-          "ru": "До подключения согласуйте защиту плиты, фиксатор автомата вытяжки и зазоры. #8 отдельно от диммеров; сверяйте выпуск через крышу по K-S4."
+          "en": "Confirm the hood breaker lock and each appliance’s clearance before connection; RG follows the #7 range ignition outlet item. Keep #8 separate from lighting controls and the evolving K-S4 roof-exhaust detail.",
+          "es": "Verifica bloqueo de campana y claros antes de conectar; RG sigue el punto del contacto de estufa #7. Mantén #8 independiente de los controles de iluminación y coordina el escape al techo en K-S4.",
+          "ru": "До подключения проверьте фиксатор автомата вытяжки и зазоры; RG — по пункту о розетке розжига плиты #7. #8 отдельно от диммеров; сверяйте выпуск через крышу по K-S4."
         },
         "instruction": {
           "en": "At REF and RG, match hot and neutral to the listed receptacle markings and connect equipment ground. At HD, use the hood’s marked supply connections and grounding point in its covered wiring enclosure with the listed cable entry. No convenience outlet or onward lighting feed belongs on #8.",
@@ -3705,9 +3707,9 @@
           {
             "id": "ke-dedicated",
             "focus": "kitchen",
-            "en": "The range protection choice, hood breaker lock and each appliance’s clearance are reconciled before connection. Keep #8 separate from lighting controls and the evolving K-S4 roof-exhaust detail.",
-            "es": "Resuelve protección de estufa, bloqueo de campana y claros antes de conectar. Mantén #8 independiente de los controles de iluminación y coordina el detalle de escape al techo en K-S4.",
-            "ru": "До подключения согласуйте защиту плиты, фиксатор автомата вытяжки и зазоры. #8 отдельно от диммеров; сверяйте выпуск через крышу по K-S4."
+            "en": "Confirm the hood breaker lock and each appliance’s clearance before connection; RG follows the #7 range ignition outlet item. Keep #8 separate from lighting controls and the evolving K-S4 roof-exhaust detail.",
+            "es": "Verifica bloqueo de campana y claros antes de conectar; RG sigue el punto del contacto de estufa #7. Mantén #8 independiente de los controles de iluminación y coordina el escape al techo en K-S4.",
+            "ru": "До подключения проверьте фиксатор автомата вытяжки и зазоры; RG — по пункту о розетке розжига плиты #7. #8 отдельно от диммеров; сверяйте выпуск через крышу по K-S4."
           }
         ]
       },
@@ -3788,9 +3790,9 @@
     "installed_on_site": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "John’s prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John…",
-      "Earlier layout recorded from John's Magicplan; full restaging/review now required",
+      "Prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised…",
+      "Earlier layout recorded from the Magicplan model; full restaging/review now required",
       "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
       "Earlier markout reported prior check; superseded by the full staging/review requirement"
@@ -3798,9 +3800,9 @@
     "verified_installed": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "John’s prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John…",
-      "Earlier layout recorded from John's Magicplan; full restaging/review now required",
+      "Prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised…",
+      "Earlier layout recorded from the Magicplan model; full restaging/review now required",
       "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
       "Earlier markout reported prior check; superseded by the full staging/review requirement"
@@ -3824,9 +3826,9 @@
     "installed_on_site": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "John’s prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John…",
-      "Earlier layout recorded from John's Magicplan; full restaging/review now required",
+      "Prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised…",
+      "Earlier layout recorded from the Magicplan model; full restaging/review now required",
       "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
       "Earlier markout reported prior check; superseded by the full staging/review requirement"
@@ -3834,9 +3836,9 @@
     "verified_installed": [
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "John’s prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
-      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John…",
-      "Earlier layout recorded from John's Magicplan; full restaging/review now required",
+      "Prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised…",
+      "Earlier layout recorded from the Magicplan model; full restaging/review now required",
       "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
       "Earlier markout reported prior check; superseded by the full staging/review requirement"

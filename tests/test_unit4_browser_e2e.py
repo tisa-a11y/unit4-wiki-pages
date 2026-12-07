@@ -531,6 +531,16 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
         )
         self.assertIn("#4", route4["text"])
         self.assertIn("12/2 Cu NM-B", route4["text"])
+        # R9 printed the cable jacket colour inline on the route (wire badge); the route strip must still carry it.
+        pill4 = await self.page.evaluate(
+            """() => { const p = document.querySelector('#u4hBody article.job .route .u4-wire-pill');
+                       return p ? { text: p.textContent, jacket: p.getAttribute('data-jacket'), circuit: p.getAttribute('data-circuit'),
+                                    bg: getComputedStyle(p).backgroundColor } : null; }"""
+        )
+        self.assertIsNotNone(pill4, "Expected an inline .u4-wire-pill cable jacket badge on the #4 route strip")
+        self.assertEqual((pill4["circuit"], pill4["jacket"]), ("4", "yellow"))
+        self.assertIn("Yellow 12/2 Cu NM-B", pill4["text"])
+        self.assertNotIn(pill4["bg"], ("rgba(0, 0, 0, 0)", "rgb(255, 255, 255)"), "Yellow jacket badge must be tinted")
         self.assertEqual(route4["first"].strip(), "Dining Subpanel")
 
         # Circuit #9 is the unit's one lighting circuit: the kitchen sheets start at the feed-in, print no run length

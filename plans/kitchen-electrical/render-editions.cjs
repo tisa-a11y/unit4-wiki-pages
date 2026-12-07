@@ -16,14 +16,14 @@ function emit(product, lang, content){
 }
 for(const l of ['en','es']){
   emit('builder',l,B.front(data,l)+['east','south','west','north'].map(w=>B.wallSheet(data,w,l)).join('')+details.pages(data,l)+require('./wiring.js').sheets(data,l));
-  emit('diy',l,T.units.map((u,i)=>T.page(data,l,i)).join(''));
+  emit('diy',l,T.units.map((u,i)=>T.page(data,l,i)).join('')+details.openSheet(data,l,true));
 }
 
 // Embed only fields required by the drawings. Project status records and raw metadata stay out of the fallback.
 const pick=(v,keys)=>Object.fromEntries(keys.filter(k=>k in v).map(k=>[k,v[k]]));
 const geom=data.room_geometry_in,walls={};
 for(const [name,w] of Object.entries(geom.walls)){
-  const reduced=pick(w,['length_in','range_run_length_in','recess_step_depth_in','recess_wall_length_in']);
+  const reduced=pick(w,['length_in','range_run_length_in','recess_step_depth_in','recess_wall_length_in','provenance']);
   for(const key of ['zones_from_se_north_in','zones_from_se_west_in','zones_from_south_step_north_in','wall_features_from_se_west_in','exclusion_zones']){
     if(w[key])reduced[key]=w[key].map(z=>pick(z,['id','type','start_in','end_in','height_in','sill_aff_in','head_aff_in','height_aff_in','s_from_se_start_in','s_from_se_end_in','aff_bottom_in','aff_top_in']));
   }
@@ -36,7 +36,7 @@ const visible={
   room_geometry_in:{...pick(geom,['ceiling_height_aff','counter_height_aff']),walls},
   subpanel_dining:pick(data.subpanel_dining,['active_new_subpanel_circuits','open_spares','kitchen_backside_station_from_se_model_in']),
   kitchen_devices:data.kitchen_devices.map(v=>pick(v,['id','wall','space','station_in','aff_in','east_west_x_in','south_north_y_in','project_box_capacity_target_cuin','stations_from_se_in'])),
-  planned_wire_routes:data.planned_wire_routes.map(v=>pick(v,['sp','cut_length_ft','alternate_in_wall_length_ft','wire_gauge_awg','breaker_amps'])),
+  planned_wire_routes:data.planned_wire_routes.map(v=>pick(v,['sp','cut_length_ft','alternate_in_wall_length_ft','wire_gauge_awg','jacket_color','breaker_amps'])),
   accessible_attic_jboxes:data.accessible_attic_jboxes.filter(v=>v.id.startsWith('JB-KIT-')).map(v=>pick(v,['id','x_in','y_in']))
 };
 const entry=path.join(root,'index.html'),base=fs.readFileSync(entry,'utf8');
