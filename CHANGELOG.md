@@ -5,6 +5,20 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-06 — Kitchen electrical R10 correction 2: save point (`unit4-d34.3`)
+
+- **What (`767c25b`, model revision `2026-12-06-ke-r10c2`):**
+  - **Locked, printed as accepted with the ledger row:** two LED dimmers in one 2-gang box at the kitchen entry, main ceiling light and the two sink pendants, box fill 24.0 cubic in. by the project checker (`RUL-20261206-24`); no under-cabinet lighting, with its whip, feed, switch leg and junction-box branch removed (`RUL-20261206-25`); Romex throughout (`RUL-20261204-31`).
+  - **Open, printed once on an "Open items and locked decisions" sheet and where each applies, as "OPEN: recommended ...; not yet accepted":** range outlet protection, counter outlet height, sink pendant centres, hood supply box rule, painted box above the hood, south wall overhead route. Figures are drawn to the recommendation and say so.
+  - **Six review fixes:** a source line under every elevation (Magicplan model, not taped, with the field cross-check and its difference; east wall 126-1/4 in. model against 125 in. on record) and "position from model, confirm by tape" on each fixed object; the crew-name sentence removed from the tools line and the public model reworded; the three wiring figures draw the equipment ground, hot and neutral letters and switched legs their legends name; each elevation at page width with labelled objects and station strings, smallest figure text 8.44 pt; the cable jacket colour badge on every route strip and step; one wording per open item.
+  - **Tests:** `tests/test_kitchen_electrical_public_airlock.py` (new) fails closed when a crew first name appears in any kitchen electrical consumer or a consumer goes missing, and requires the jacket badge on every route in all four editions and the onsite strip. The onsite route #4 case in `tests/test_unit4_browser_e2e.py` requires the badge again.
+  - **Rebuild without the test stack:** `plans/kitchen-electrical/SAVE-POINT.md` (what is locked and open, which file to edit, every rebuild route, hand-edit rule), `tools/build_kitchen_electrical_pdfs.py` (Chrome command line only; Playwright and the figure check are optional flags) and `tools/sync_kitchen_electrical_playbook.cjs`.
+- **Why:** the independent review of correction 1 returned six findings. Tisa, 2026-12-06: "we only need two dimmers. there are only the kitchen pendant light and the main kitchen light"; "there will be no undercabinet lighting. it's too complicated right now"; "update the plans with the information we've locked in now, anything still open we can resolve later ... the first complete pdf and plan has to be complete, kind of like a save point"; "make sure the consumer gemini will be able to edit the html to reproduce the filles and edit the repo to make modifications and corrections to the pdfs".
+- **Checked:**
+  - `tools/fast_preflight.py` passes. The new airlock and badge tests pass (7). `tests/test_unit4_browser_e2e.py`: 7 of 8 pass; the one failure is the bathroom-electrical "42.0 cu in" assertion, unchanged and outside this plan. Readability sweep: 0 findings for this plan.
+  - Four PDFs: 26, 26, 20 and 20 Letter pages. The Playwright route and the Chrome-only command line give the same page counts and the same characters on every page. Figure check under print media: 66 figures, 0 findings. Every English page was rendered and looked at; Spanish pages with changed figures were looked at.
+  - Staged for the owner's review. Not published and not released for site work. The live project model is still R9.
+
 ## 2026-12-06 — Kitchen electrical R10: builder sheets, illustrated guide, onsite steps; correction 1 (`unit4-d34.3`)
 
 - **What:**
