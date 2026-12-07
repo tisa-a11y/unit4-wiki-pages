@@ -5,6 +5,19 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-07 — Pre-push gate: K-S4 refresh test follows the F-14 contract
+- **What:** `tests/test_fast_preflight.py::test_ks4_live_refresh_applies_changed_measurements_to_rendered_view` is rewritten to the root-decided refresh contract (F-14 and the plan-refresh paragraph in `docs/PRODUCT-FEATURES-AND-CONTRACTS.md`):
+  - A refresh is a whole K-S4 revision, built from the bundled `content/data` copy.
+  - Partial or malformed input is rejected, keeps the last accepted revision and prints "Not refreshed".
+  - A null fact prints "measure on site".
+  - A run longer than the wall and a hood clearance outside 30"–36" are accepted and print as failing.
+  - Another hood model prints "not reconciled".
+  - The original geometry and label checks stay, read from the printed text.
+  - The test stub gains the `insertAdjacentHTML`/`remove` methods the guide now calls.
+  - The hidden `ks4-renderer.js` following a refresh is a recorded F-14 gap, so it is not asserted.
+  - No plan code, data or rendered page changed.
+- **Why:** `5badc30` (P4 S3, 2026-12-04) bound the printed guide to whole plan-data revisions, which the old test could not exercise (TypeError, then partial payloads rejected), so step 7 of `tools/pre_push_gate.py` was red on `main`.
+
 ## 2026-12-05 — K-S4 data copy: match the project seed after the 03:37Z refresh
 - **What:** `content/data/kitchen-west-ks4-plan-data.json` goes from `4377fbac` to the project seed `dbf7adc1`.
   - Only the status projection changed: the watermark, the status SHA and the source generation, in `site_state` and `status_sync`.

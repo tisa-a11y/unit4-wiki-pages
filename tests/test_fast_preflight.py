@@ -36,197 +36,184 @@ class FastPreflightGuardTests(unittest.TestCase):
         self.assertEqual(fp.check_markdown_brief_links(good_md), [])
 
     def test_ks4_live_refresh_applies_changed_measurements_to_rendered_view(self):
+        """K-S4 printed guide refresh contract (F-14; PRODUCT-FEATURES-AND-CONTRACTS.md plan-refresh paragraph).
+
+        A refresh applies one whole K-S4 plan-data revision to facts, drawing, teaching text and holds, or
+        keeps the last accepted revision and says it is not refreshed. A null fact prints "measure on site"
+        and is not rejected. Run-against-wall and hood clearance are recomputed conclusions and print as
+        failing when they fail. The hidden ks4-renderer.js not following a refresh is a recorded gap
+        (F-14 known limits), so it is not asserted here; its own input validation still is.
+        """
         import json as _json
         import os as _os
         import subprocess as _sp
         node_bin = "/opt/homebrew/bin/node" if _os.path.exists("/opt/homebrew/bin/node") else "node"
-        ks4_ren_path = str(ROOT / "plans" / "kitchen-west-ks4" / "ks4-renderer.js")
-        ks4_guide_path = str(ROOT / "plans" / "kitchen-west-ks4" / "ks4-5step-guide.js")
-        harness = f"""
+        harness = r"""
 const fs = require('fs');
-const els = {{}};
-function makeEl(id) {{
-  return {{
-    id, innerHTML: '', textContent: '', hidden: false, value: '68', checked: true, options: [], children: [], style: {{}}, dataset: {{}},
-    classList: {{ add(){{}}, remove(){{}}, toggle(){{}}, contains(){{ return false; }} }},
-    setAttribute(){{}}, removeAttribute(){{}}, getAttribute(){{ return null; }},
-    addEventListener(){{}}, removeEventListener(){{}},
-    appendChild(){{}}, replaceChildren(){{}},
-    getContext(){{ return {{ clearRect(){{}}, beginPath(){{}}, moveTo(){{}}, lineTo(){{}}, stroke(){{}} }}; }},
-    querySelector(){{ return null; }}, querySelectorAll(){{ return []; }},
-    getBoundingClientRect(){{ return {{ width: 380, height: 310 }}; }}
-  }};
-}}
+const els = {};
+function makeEl(id) {
+  return {
+    id, innerHTML: '', textContent: '', hidden: false, value: '68', checked: true, options: [], children: [], style: {}, dataset: {},
+    classList: { add(){}, remove(){}, toggle(){}, contains(){ return false; } },
+    setAttribute(){}, removeAttribute(){}, getAttribute(){ return null; },
+    addEventListener(){}, removeEventListener(){},
+    appendChild(){}, replaceChildren(){}, remove(){},
+    insertAdjacentHTML(pos, html){ this.injectedHtml = html; },
+    getContext(){ return { clearRect(){}, beginPath(){}, moveTo(){}, lineTo(){}, stroke(){} }; },
+    querySelector(){ return null; }, querySelectorAll(){ return []; },
+    getBoundingClientRect(){ return { width: 380, height: 310 }; }
+  };
+}
 // blueprint-sheet-shell starts hidden in default 5-step guide mode
 ['u4hTopbar','u4gToolBar','u4gHoldStrip','u4gBody','u4gToast','dragGhost','u4-5step-app','blueprint-sheet-shell','exportPdfBtn','hoodRange','ks4HoodDragHandle','ks4Svg','ks4SvgWrap','ks4-svg','ks4-sketch-canvas'].forEach(id => els[id] = makeEl(id));
 els['blueprint-sheet-shell'].hidden = true;
 let capturedInit = null;
-global.window = {{
-  location: {{ search: '?standalone=1&lang=en', hash: '', pathname: '/plans/kitchen-west-ks4/index.html', href: 'http://localhost/plans/kitchen-west-ks4/index.html' }},
-  localStorage: {{ getItem(){{ return null; }}, setItem(){{}}, removeItem(){{}} }},
-  addEventListener(){{}}, removeEventListener(){{}}, scrollTo(){{}},
-  fetch: async () => ({{ ok: false }}),
-  U4PlanNav: {{ init(cfg){{ capturedInit = cfg; }}, getLang(){{ return 'en'; }}, getTheme(){{ return 'light'; }} }}
-}};
+global.window = {
+  location: { search: '?standalone=1&lang=en', hash: '', pathname: '/plans/kitchen-west-ks4/index.html', href: 'http://localhost/plans/kitchen-west-ks4/index.html' },
+  localStorage: { getItem(){ return null; }, setItem(){}, removeItem(){} },
+  addEventListener(){}, removeEventListener(){}, scrollTo(){},
+  fetch: async () => ({ ok: false }),
+  U4PlanNav: { init(cfg){ capturedInit = cfg; }, getLang(){ return 'en'; }, getTheme(){ return 'light'; } }
+};
 global.fetch = global.window.fetch;
-global.document = {{
+global.document = {
   documentElement: makeEl('html'), body: makeEl('body'),
-  createElement(tag){{ return makeEl(tag); }},
-  createElementNS(ns, tag){{ return makeEl(tag); }},
-  addEventListener(){{}}, removeEventListener(){{}},
-  getElementById(id){{ if (!els[id]) els[id] = makeEl(id); return els[id]; }},
-  querySelector(){{ return null; }}, querySelectorAll(){{ return []; }}
-}};
-global.navigator = {{ language: 'en-US' }};
-global.requestAnimationFrame = () => {{}};
+  createElement(tag){ return makeEl(tag); },
+  createElementNS(ns, tag){ return makeEl(tag); },
+  addEventListener(){}, removeEventListener(){},
+  getElementById(id){ if (!els[id]) els[id] = makeEl(id); return els[id]; },
+  querySelector(){ return null; }, querySelectorAll(){ return []; }
+};
+global.navigator = { language: 'en-US' };
+global.requestAnimationFrame = () => {};
 global.URLSearchParams = URLSearchParams;
-eval(fs.readFileSync({_json.dumps(ks4_ren_path)}, 'utf8'));
-eval(fs.readFileSync({_json.dumps(ks4_guide_path)}, 'utf8'));
+eval(fs.readFileSync(__REN__, 'utf8'));
+eval(fs.readFileSync(__GUIDE__, 'utf8'));
 
-// 1. Rejection cases across BOTH U4PLAN (renderer) and U4GUIDE / onRefresh (guide)
-const emptyRes = capturedInit.onRefresh({{}});
-const nullRes = capturedInit.onRefresh(null);
-const metaOnlyRes = capturedInit.onRefresh({{ ok: true, meta: {{ baseRev: 'rev-meta-only' }}, data: {{ base_rev: 'rev-meta-only' }} }});
-const emptyDimsRes = capturedInit.onRefresh({{ data: {{ dimensions: {{}} }} }});
-const unknownDimRes = capturedInit.onRefresh({{ data: {{ dimensions: {{ unknown_foo_in: {{ value: 42 }} }} }} }});
-const bpOnlyHiddenRes = capturedInit.onRefresh({{ data: {{ dimensions: {{ left_chase_width_in: {{ value: 8 }} }} }} }});
-const overwideHiddenRes = capturedInit.onRefresh({{ data: {{ dimensions: {{ left_base_cab_in: {{ value: 30 }}, range_opening_in: {{ value: 30 }}, right_base_cab_in: {{ value: 30 }} }} }} }});
-const afterOverwideGuideLeft = window.U4GUIDE.getState().leftCabIn;
-const afterOverwideRenLeft = window.U4PLAN.getState().dimensions.left_base_cab_in.value;
-els['blueprint-sheet-shell'].hidden = false;
-const overwideVisibleRes = capturedInit.onRefresh({{ data: {{ dimensions: {{ left_base_cab_in: {{ value: 30 }}, range_opening_in: {{ value: 30 }}, right_base_cab_in: {{ value: 30 }} }} }} }});
-els['blueprint-sheet-shell'].hidden = true;
-const renEmptyDims = window.U4PLAN.applyLiveData({{ dimensions: {{}} }});
-const renUnknownDim = window.U4PLAN.applyLiveData({{ dimensions: {{ unknown_foo_in: {{ value: 42 }} }} }});
-const renInvalidDim = window.U4PLAN.applyLiveData({{ dimensions: {{ floor_buildup_t_in: {{ value: null }}, wall_width_in: {{ value: '' }} }} }});
+// The bundled plan data is the base revision; each case overrides only the facts it changes.
+const SEED = JSON.parse(fs.readFileSync(__SEED__, 'utf8'));
+function rev(baseRev, dims, appliances) {
+  const d = JSON.parse(JSON.stringify(SEED));
+  Object.entries(dims || {}).forEach(([k, v]) => { d.dimensions[k] = Object.assign({}, d.dimensions[k], { value: v }); });
+  Object.entries(appliances || {}).forEach(([a, o]) => Object.assign(d.appliances[a], o));
+  return { ok: true, source: 'live-8444', meta: { baseRev }, data: d };
+}
+// Printed text as the crew reads it (fact values are wrapped in data-u4-fact spans).
+const plain = (h) => String(h || '').replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ');
+const raw = (h) => String(h || '').replace(/&quot;/g, '"');
+const strip = () => els['u4gHoldStrip'].injectedHtml || '';
+const body = () => els['u4gBody'].innerHTML;
+function step(id) { window.U4GUIDE.openStep(id); return body(); }
+const r = {};
 
-// 2. Valid update (sets floorT = 0.5, left=24, range=30, right=12, wall=68, ceil=120, hood=70)
-const beforeHtml = els['u4gBody'].innerHTML;
-const okRes = capturedInit.onRefresh({{
-  ok: true,
-  source: 'live-8444',
-  meta: {{ baseRev: 'rev-test-002' }},
-  data: {{
-    dimensions: {{
-      wall_width_in: {{ value: 68.0, measure_boundary: 'wall_to_wall' }},
-      ceiling_height_in: {{ value: 120.0, measure_boundary: 'aff' }},
-      counter_height_in: {{ value: 40.0, measure_boundary: 'aff' }},
-      hood_bottom_aff_in: {{ value: 70.0, measure_boundary: 'aff' }},
-      floor_buildup_t_in: {{ value: 0.5, measure_boundary: 'subfloor' }},
-      left_base_cab_in: {{ value: 24.0, measure_boundary: 'wall_to_wall' }},
-      range_opening_in: {{ value: 30.0, measure_boundary: 'clear_between_casings' }},
-      right_base_cab_in: {{ value: 12.0, measure_boundary: 'wall_to_wall' }}
-    }}
-  }}
-}});
-const afterHtml = els['u4gBody'].innerHTML;
-window.U4GUIDE.openStep('hood-s1');
-const s2Html = els['u4gBody'].innerHTML;
-window.U4GUIDE.openStep('hood-s2');
-const s3Html = els['u4gBody'].innerHTML;
-window.U4GUIDE.openStep('range-gas');
-const s4Html = els['u4gBody'].innerHTML;
-window.U4GUIDE.openStep('tile-plan');
-const s5Html = els['u4gBody'].innerHTML;
-window.U4GUIDE.openStep('ks4-live');
+// 1. A valid whole revision (wall 68, ceiling 120, counter 40, hood 70, t = 1/2, run 24 + 30 + 12)
+const beforeHtml = body();
+r.okRes = capturedInit.onRefresh(rev('rev-test-002', {
+  wall_width_in: 68.0, ceiling_height_in: 120.0, counter_height_in: 40.0, hood_bottom_aff_in: 70.0,
+  floor_buildup_t_in: 0.5, left_base_cab_in: 24.0, range_opening_in: 30.0, right_base_cab_in: 12.0
+}));
+const s1 = body(), s2 = step('hood-s1'), s3 = step('hood-s2'), s4 = step('range-gas'), s5 = step('tile-plan');
+step('ks4-live');
+const okStrip = strip();
+const okState = window.U4GUIDE.getState();
+r.changed = beforeHtml !== s1;
+r.okStripFacts = plain(okStrip).includes('Plan data: rev-test-002') && plain(okStrip).includes('Wall: 68"') && plain(okStrip).includes('Ceiling: 120"') && plain(okStrip).includes('Counter: 40"') && plain(okStrip).includes('Run: 24" + 30" + 12"') && plain(okStrip).includes('Hood bottom: 70" AFF');
+r.okStripHolds = (okStrip.match(/data-u4-hold=/g) || []).length === SEED.active_holds.length && !okStrip.includes('data-u4-stale');
+r.okRunFits = okStrip.includes('data-u4-derived="run_fit" data-u4-state="fits"') && plain(okStrip).includes('Run fits the wall · 2" scribe');
+r.okState = okState.wallWidthIn === 68 && okState.floorT === 0.5 && okState.leftCabIn === 24 && okState.rightCabIn === 12;
+r.has68WidthSvg = s1.includes('width="146.2"');
+r.hasLeft24Rect = s1.includes('width="51.6"');
+r.hasRight12Rect = s1.includes('width="25.8"');
+r.hasLeft24Label = raw(s1).includes('>24"<');
+r.hasRight12Label = raw(s1).includes('>12"<');
+r.hasNoStale18Label = !raw(s1).includes('>18"<');
+r.has120CeilAnd39Center = plain(s1).includes('CEILING 120" (120-1/2" subfloor) · CENTER = 39" FROM SOUTH');
+r.hasShiftedCenterline = s1.includes('<line x1="200.8" y1=');
+r.hasUpperBlock1145To120 = plain(s1).includes('114-1/2"–120" · 1 bay');
+r.has40CounterAnd30Clear = plain(s1).includes('40" counter') && plain(s1).includes('30" clear');
+r.hasClearancePass = s1.includes('data-u4-derived="hood_clearance" data-u4-state="pass"');
+r.hasDynamic70HoodCrewMark = plain(s1).includes('Mark 70" AFF hood base (70-1/2" off bare subfloor with +1/2" floor allowance).') && !plain(s1).includes('67"–68"');
+r.has70Hood = raw(s1).includes('>70"<');
+r.hasStep2Center39And114 = plain(s2).includes('CENTERLINE = 39"') && plain(s2).includes('114-1/2"–120"');
+r.hasStep3Center39And120 = plain(s3).includes('(Center = 39")') && plain(s3).includes('CEILING 120"') && plain(s3).includes('36-3/4"') && plain(s3).includes('41-1/4"') && plain(s3).includes('84"–87" AFF (84-1/2"–87-1/2" subfloor)');
+r.hasStep4Edges24And54 = plain(s4).includes('Left edge (24")') && plain(s4).includes('Center (39")') && plain(s4).includes('Right edge (54")') && !plain(s4).includes('Left edge (18")') && !plain(s4).includes('Right edge (48")');
+r.hasStep5AreaAnd40Ctr = plain(s5).includes('37.8 sq ft') && plain(s5).includes('68" × 80"') && plain(s5).includes('FLAT 40" COUNTER') && plain(s5).includes('48" AFF (48-1/2" subfloor)') && s5.includes('cy="211.2"') && s5.includes('y1="232"');
 
-// 3. Subsequent null/empty floor_buildup_t_in MUST be rejected and preserve floorT=0.5 (never erase to 0!)
-const nullFloorRes = capturedInit.onRefresh({{
-  data: {{ dimensions: {{ floor_buildup_t_in: {{ value: null }} }} }}
-}});
-const afterNullState = window.U4GUIDE.getState();
-const renState = window.U4PLAN.getState();
+// 2. Inputs that are not a whole K-S4 revision are rejected; the last accepted revision stays and says so
+r.emptyRes = capturedInit.onRefresh({});
+r.nullRes = capturedInit.onRefresh(null);
+r.metaOnlyRes = capturedInit.onRefresh({ ok: true, meta: { baseRev: 'rev-meta-only' }, data: { base_rev: 'rev-meta-only' } });
+r.emptyDimsRes = capturedInit.onRefresh({ data: { dimensions: {} } });
+r.unknownDimRes = capturedInit.onRefresh({ data: { dimensions: { unknown_foo_in: { value: 42 } } } });
+r.partialDimsRes = capturedInit.onRefresh({ data: { dimensions: { left_chase_width_in: { value: 8 } } } });
+r.nonNumericFactRes = capturedInit.onRefresh(rev('rev-bad-wall', { wall_width_in: 'abc', left_base_cab_in: 30.0 }));
+const rejState = window.U4GUIDE.getState();
+const rejStrip = strip();
+r.rejectKeepsLastAccepted = rejState.wallWidthIn === 68 && rejState.leftCabIn === 24 && rejState.floorT === 0.5;
+r.rejectSaysNotRefreshed = rejStrip.includes('data-u4-stale="1"') && plain(rejStrip).includes('Not refreshed:') && plain(rejStrip).includes('showing rev-test-002') && plain(rejStrip).includes('Wall: 68"');
+r.renEmptyDims = window.U4PLAN.applyLiveData({ dimensions: {} });
+r.renUnknownDim = window.U4PLAN.applyLiveData({ dimensions: { unknown_foo_in: { value: 42 } } });
+r.renInvalidDim = window.U4PLAN.applyLiveData({ dimensions: { floor_buildup_t_in: { value: null }, wall_width_in: { value: '' } } });
 
-// 4. 18"/36"/18" run on 72" wall WITHOUT hood_width_in keeps 30" hood in both Step 2 geometry (126px) & label ('30" hood width')
-const run36Res = capturedInit.onRefresh({{
-  data: {{
-    dimensions: {{
-      wall_width_in: {{ value: 72.0 }},
-      left_base_cab_in: {{ value: 18.0 }},
-      range_opening_in: {{ value: 36.0 }},
-      right_base_cab_in: {{ value: 18.0 }}
-    }}
-  }}
-}});
-window.U4GUIDE.openStep('hood-s1');
-const s2Run36Html = els['u4gBody'].innerHTML;
+// 3. A null fact is accepted and printed "measure on site", never a default
+r.nullFloorRes = capturedInit.onRefresh(rev('rev-null-floor', { floor_buildup_t_in: null }));
+const nullStrip = strip();
+r.nullFloorPrintsMeasureOnSite = plain(nullStrip).includes('Floor buildup t: measure on site') && nullStrip.includes('data-u4-fact="floor_t" data-u4-unresolved="1"') && window.U4GUIDE.getState().floorUndecided === true;
 
-// 5. Explicit 36" hood_width_in updates Step 1, Step 2 (151.2px at 4.2 px/in + '36" hood width'), Step 3, & ks4-renderer
-const hood36Res = capturedInit.onRefresh({{
-  data: {{
-    dimensions: {{ hood_width_in: {{ value: 36.0 }} }}
-  }}
-}});
-window.U4GUIDE.openStep('ks4-live');
-const s1Hood36Html = els['u4gBody'].innerHTML;
-window.U4GUIDE.openStep('hood-s1');
-const s2Hood36Html = els['u4gBody'].innerHTML;
-window.U4GUIDE.openStep('hood-s2');
-const s3Hood36Html = els['u4gBody'].innerHTML;
-const renAfterHood36 = window.U4PLAN.getState();
-window.U4PLAN.setView('coupled');
-const coupledHood36Svg = els['ks4-svg'].innerHTML;
-window.U4PLAN.setView('elevation');
+// 4. A run longer than the wall is accepted and prints as failing
+r.overwideRes = capturedInit.onRefresh(rev('rev-overwide', { left_base_cab_in: 30.0, range_opening_in: 30.0, right_base_cab_in: 30.0 }));
+const overStrip = strip(), overS1 = body();
+r.overwidePrintsFailing = overStrip.includes('data-u4-derived="run_fit" data-u4-state="over"') && plain(overStrip).includes('Run is 23-3/4" longer than the wall: re-plan before ordering') && overS1.includes('data-u4-state="over"') && overS1.includes('status-strip fail');
 
-// 6. Oversized hood (> wall width) is rejected & 15/16" fractions (66.9375, 37.9375) never emit 'undefined'
-const overHoodRes = capturedInit.onRefresh({{
-  data: {{ dimensions: {{ hood_width_in: {{ value: 78.0 }} }} }}
-}});
-const frac16Res = capturedInit.onRefresh({{
-  data: {{ dimensions: {{ hood_bottom_aff_in: {{ value: 66.9375 }}, left_base_cab_in: {{ value: 18.0 }}, range_opening_in: {{ value: 30.0 }}, right_base_cab_in: {{ value: 18.0 }} }} }}
-}});
-window.U4GUIDE.openStep('ks4-live');
-const s1FracHtml = els['u4gBody'].innerHTML;
-window.U4GUIDE.openStep('hood-s1');
-const s2FracHtml = els['u4gBody'].innerHTML;
+// 5. Hood clearance outside the maker's 30"–36" limits is accepted and prints as failing
+r.lowHoodRes = capturedInit.onRefresh(rev('rev-low-hood', { hood_bottom_aff_in: 64.0 }));
+const lowS1 = body();
+r.lowHoodPrintsTooLow = lowS1.includes('data-u4-derived="hood_clearance" data-u4-state="low"') && plain(lowS1).includes('TOO LOW · 28" above range');
+r.highHoodRes = capturedInit.onRefresh(rev('rev-high-hood', { hood_bottom_aff_in: 74.0 }));
+const highS1 = body();
+r.highHoodPrintsTooHigh = highS1.includes('data-u4-derived="hood_clearance" data-u4-state="high"') && plain(highS1).includes('TOO HIGH · 38" above range');
 
-console.log(JSON.stringify({{
-  emptyRes, nullRes, metaOnlyRes, emptyDimsRes, unknownDimRes, bpOnlyHiddenRes, overwideHiddenRes, overwideVisibleRes, afterOverwideGuideLeft, afterOverwideRenLeft,
-  renEmptyDims, renUnknownDim, renInvalidDim,
-  okRes, nullFloorRes, run36Res, hood36Res, overHoodRes, frac16Res,
-  preservedFloorT: afterNullState.floorT,
-  preservedUndecided: afterNullState.floorUndecided,
-  renWallW: renState.dimensions.wall_width_in.value,
-  renFloorT: renState.dimensions.floor_buildup_t_in.value,
-  renHoodWidthAfter36: renAfterHood36.appliances.hood.width_in,
-  changed: beforeHtml !== afterHtml,
-  has68WidthSvg: afterHtml.includes('width="146.2"'),
-  hasLeft24Rect: afterHtml.includes('width="51.6"'),
-  hasRight12Rect: afterHtml.includes('width="25.8"'),
-  hasLeft24Label: afterHtml.includes('>24"<'),
-  hasRight12Label: afterHtml.includes('>12"<'),
-  hasNoStale18Label: !afterHtml.includes('>18"<'),
-  has120CeilAnd39Center: afterHtml.includes('CEILING 120" (120-1/2" subfloor) · CENTER = 39" FROM SOUTH'),
-  hasShiftedCenterline: afterHtml.includes('<line x1="200.8" y1='),
-  hasUpperBlock1145To120: afterHtml.includes('114-1/2"–120" · 1 bay'),
-  has40CounterAnd30Clear: afterHtml.includes('40" counter') && afterHtml.includes('30" clear'),
-  hasDynamic70HoodCrewMark: afterHtml.includes('Mark 70" AFF hood base (70-1/2" off bare subfloor with +1/2" floor allowance).') && !afterHtml.includes('67"–68"'),
-  hasStep2Center39And114: s2Html.includes('CENTERLINE = 39"') && s2Html.includes('114-1/2"–120"'),
-  hasStep3Center39And120: s3Html.includes('(Center = 39")') && s3Html.includes('KITCHEN CEILING (120")') && s3Html.includes('36-3/4"') && s3Html.includes('41-1/4"') && s3Html.includes('84"–87" AFF (84-1/2"–87-1/2" subfloor)'),
-  hasStep4Edges24And54: s4Html.includes('Left edge (24")') && s4Html.includes('Center (39")') && s4Html.includes('Right edge (54")') && !s4Html.includes('Left edge (18")') && !s4Html.includes('Right edge (48")'),
-  hasStep5AreaAnd40Ctr: s5Html.includes('37.8 sq ft') && s5Html.includes('68" × 80"') && s5Html.includes('FLAT 40" COUNTER') && s5Html.includes('48" AFF (48-1/2" subfloor)') && s5Html.includes('cy="211.2"') && s5Html.includes('y1="232"'),
-  has70Hood: afterHtml.includes('>70"<'),
-  run36Keeps30HoodParity: s2Run36Html.includes('x="127"') && s2Run36Html.includes('width="126"') && s2Run36Html.includes('30" hood width') && !s2Run36Html.includes('36" hood width'),
-  hood36UpdatesAllGeometryAndLabels: s1Hood36Html.includes('ZEPHYR 36"') && s2Hood36Html.includes('x="114.4"') && s2Hood36Html.includes('width="151.2"') && s2Hood36Html.includes('36" hood width') && s3Hood36Html.includes('ZEPHYR 36" HOOD') && coupledHood36Svg.includes('height="95.40"'),
-  frac16CleanNoUndefined: s1FracHtml.includes('66-15/16"') && s2FracHtml.includes('37-15/16"') && !s1FracHtml.includes('undefined') && !s2FracHtml.includes('undefined')
-}}));
+// 6. 18"/36"/18" run on 72" wall with the bundled 29-7/8" hood keeps the 30" hood in Step 2 geometry (126px) & label
+r.run36Res = capturedInit.onRefresh(rev('rev-run36', { wall_width_in: 72.0, left_base_cab_in: 18.0, range_opening_in: 36.0, right_base_cab_in: 18.0 }));
+const s2Run36 = step('hood-s1');
+r.run36Keeps30HoodParity = s2Run36.includes('x="127"') && s2Run36.includes('width="126"') && plain(s2Run36).includes('30" hood width') && !plain(s2Run36).includes('36" hood width');
+
+// 7. A 36" hood width updates Step 1, Step 2 (151.2px at 4.2 px/in + '36" hood width') and Step 3
+r.hood36Res = capturedInit.onRefresh(rev('rev-hood36', { wall_width_in: 72.0, left_base_cab_in: 18.0, range_opening_in: 36.0, right_base_cab_in: 18.0 }, { hood: { width_in: 36.0 } }));
+const s1Hood36 = step('ks4-live'), s2Hood36 = step('hood-s1'), s3Hood36 = step('hood-s2');
+step('ks4-live');
+r.hood36UpdatesGuideGeometryAndLabels = plain(s1Hood36).includes('ZEPHYR 36"') && s2Hood36.includes('x="114.4"') && s2Hood36.includes('width="151.2"') && plain(s2Hood36).includes('36" hood width') && plain(s3Hood36).includes('ZEPHYR 36" HOOD');
+
+// 8. Another hood model is printed as not reconciled
+r.otherModelRes = capturedInit.onRefresh(rev('rev-other-hood', {}, { hood: { model: 'Other Hood X30' } }));
+r.otherModelNotReconciled = plain(strip()).includes('the plan data now names Other Hood X30: not reconciled');
+
+// 9. 15/16" fractions (66.9375, 37.9375) never emit 'undefined'
+r.frac16Res = capturedInit.onRefresh(rev('rev-frac16', { hood_bottom_aff_in: 66.9375, left_base_cab_in: 18.0, range_opening_in: 30.0, right_base_cab_in: 18.0 }));
+const s1Frac = step('ks4-live'), s2Frac = step('hood-s1');
+step('ks4-live');
+r.frac16CleanNoUndefined = plain(s1Frac).includes('66-15/16"') && plain(s2Frac).includes('37-15/16"') && !s1Frac.includes('undefined') && !s2Frac.includes('undefined') && !strip().includes('undefined');
+
+console.log(JSON.stringify(r));
 """
-        proc = _sp.run([node_bin, "-"], input=harness, capture_output=True, text=True, check=True)
+        harness = (harness
+                   .replace("__REN__", _json.dumps(str(ROOT / "plans" / "kitchen-west-ks4" / "ks4-renderer.js")))
+                   .replace("__GUIDE__", _json.dumps(str(ROOT / "plans" / "kitchen-west-ks4" / "ks4-5step-guide.js")))
+                   .replace("__SEED__", _json.dumps(str(ROOT / "content" / "data" / "kitchen-west-ks4-plan-data.json"))))
+        proc = _sp.run([node_bin, "-"], input=harness, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr[-3000:])
         res = _json.loads(proc.stdout.strip().splitlines()[-1])
-        for rej_key in ("emptyRes", "nullRes", "metaOnlyRes", "emptyDimsRes", "unknownDimRes", "bpOnlyHiddenRes", "overwideHiddenRes", "overwideVisibleRes", "renEmptyDims", "renUnknownDim", "renInvalidDim", "nullFloorRes", "overHoodRes"):
+        for rej_key in ("emptyRes", "nullRes", "metaOnlyRes", "emptyDimsRes", "unknownDimRes", "partialDimsRes", "nonNumericFactRes", "renEmptyDims", "renUnknownDim", "renInvalidDim"):
             self.assertFalse(res[rej_key], f"{rej_key} should be False: {res}")
-        self.assertTrue(res["okRes"], res)
-        self.assertTrue(res["run36Res"], res)
-        self.assertTrue(res["hood36Res"], res)
-        self.assertTrue(res["frac16Res"], res)
-        self.assertEqual(res["afterOverwideGuideLeft"], 18, res)
-        self.assertEqual(res["afterOverwideRenLeft"], 18, res)
-        self.assertEqual(res["preservedFloorT"], 0.5, res)
-        self.assertFalse(res["preservedUndecided"], res)
-        self.assertEqual(res["renWallW"], 68.0, res)
-        self.assertEqual(res["renFloorT"], 0.5, res)
-        self.assertEqual(res["renHoodWidthAfter36"], 36.0, res)
-        for pos_key in ("changed", "has68WidthSvg", "hasLeft24Rect", "hasRight12Rect", "hasLeft24Label", "hasRight12Label", "hasNoStale18Label", "has120CeilAnd39Center", "hasShiftedCenterline", "hasUpperBlock1145To120", "has40CounterAnd30Clear", "hasDynamic70HoodCrewMark", "hasStep2Center39And114", "hasStep3Center39And120", "hasStep4Edges24And54", "hasStep5AreaAnd40Ctr", "has70Hood", "run36Keeps30HoodParity", "hood36UpdatesAllGeometryAndLabels", "frac16CleanNoUndefined"):
+        for acc_key in ("okRes", "nullFloorRes", "overwideRes", "lowHoodRes", "highHoodRes", "run36Res", "hood36Res", "otherModelRes", "frac16Res"):
+            self.assertTrue(res[acc_key], f"{acc_key} should be True: {res}")
+        for pos_key in ("changed", "okStripFacts", "okStripHolds", "okRunFits", "okState",
+                        "has68WidthSvg", "hasLeft24Rect", "hasRight12Rect", "hasLeft24Label", "hasRight12Label", "hasNoStale18Label",
+                        "has120CeilAnd39Center", "hasShiftedCenterline", "hasUpperBlock1145To120", "has40CounterAnd30Clear", "hasClearancePass",
+                        "hasDynamic70HoodCrewMark", "has70Hood", "hasStep2Center39And114", "hasStep3Center39And120", "hasStep4Edges24And54",
+                        "hasStep5AreaAnd40Ctr", "rejectKeepsLastAccepted", "rejectSaysNotRefreshed", "nullFloorPrintsMeasureOnSite",
+                        "overwidePrintsFailing", "lowHoodPrintsTooLow", "highHoodPrintsTooHigh", "run36Keeps30HoodParity",
+                        "hood36UpdatesGuideGeometryAndLabels", "otherModelNotReconciled", "frac16CleanNoUndefined"):
             self.assertTrue(res[pos_key], f"{pos_key} should be True: {res}")
 
     def test_pre_push_gate_is_pure_delete_push(self):
