@@ -633,14 +633,14 @@ CSS = """
 .pv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.12in;align-items:start}
 .pv-grid svg{width:100%;height:auto;display:block}
 .pv-legend{display:flex;flex-wrap:wrap;gap:2pt 12pt;font-size:8.2pt;line-height:1.2;align-items:center;border-top:1px solid #92a398;padding-top:3pt}
-.pv-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8.2pt;line-height:1.14}
-.pv-sheet .pv-table th,.pv-sheet .pv-table td,.pv-table th,.pv-table td{border:1px solid #9fb0a8;padding:.7pt 3.5pt;text-align:left;vertical-align:top;font-size:8.2pt;line-height:1.12}
-.pv-table th{background:#e7eeea;font-size:8.2pt}
+.pv-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8pt;line-height:1.1}
+.pv-sheet .pv-table th,.pv-sheet .pv-table td,.pv-table th,.pv-table td{border:1px solid #9fb0a8;padding:.5pt 3.5pt;text-align:left;vertical-align:top;font-size:8pt;line-height:1.1}
+.pv-table th{background:#e7eeea;font-size:8pt}
 .pv-table td.pv-n{font-weight:700;font-size:10pt;text-align:center}
 .pv-table tr.pv-spare td{color:#48524e}
 .pv-table .pv-sku{font-size:8pt;color:#3b4541;white-space:nowrap}
 .pv-table td:nth-child(6){white-space:nowrap}
-.pv-table th:nth-child(1){width:4.3%}.pv-table th:nth-child(2){width:18%}.pv-table th:nth-child(3){width:5.2%}.pv-table th:nth-child(4){width:16.2%}
+.pv-table th:nth-child(1){width:4.3%}.pv-table th:nth-child(2){width:17%}.pv-table th:nth-child(3){width:5.2%}.pv-table th:nth-child(4){width:16.2%}
 .pv-table th:nth-child(5){width:7%}.pv-table th:nth-child(6){width:10.2%}.pv-table th:nth-child(7){width:8.2%}
 .pv-count{font-size:9pt;line-height:1.25;margin:0}
 .pv-swipe{display:none}
