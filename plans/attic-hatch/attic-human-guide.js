@@ -144,7 +144,7 @@
   function fireGateLead(lang) {
     var g = factInput.fireGate;
     var t = g === "non_rated"
-      ? { en: "measure joist bay B first (fire rating cleared: unrated 1906 landing ceiling).", es: "mide primero el claro B entre vigas (cortafuego descartado: plafón 1906 sin clasificación).", ru: "сначала замерьте просвет балок B (огнестойкость не требуется: потолок 1906 г. без класса)." }
+      ? { en: "measure joist bay B first.", es: "mide primero el claro B entre vigas.", ru: "сначала замерьте просвет балок B." }
       : g === "fire_rated"
         ? { en: "order a listed fire-rated door first (rated ceiling).", es: "pide primero una puerta cortafuego listada (plafón clasificado).", ru: "сначала закажите сертифицированный противопожарный люк." }
         : { en: "confirm fire-rating &amp; joist bay first.", es: "verifica vigas y cortafuego primero.", ru: "подтвердите огнестойкость и шаг балок." };
@@ -221,7 +221,7 @@
   function factStripHtml() {
     var holds = factInput.holds.map(function (h) {
       var txt = L(h.en, h.es || h.en, h.en);
-      return '<div class="u4h-fact-hold" data-u4-hold="' + esc(h.id) + '"><strong>' + L("Active hold", "Candado activo", "Активная пауза") + " (" + esc(h.id) + "):</strong> " + esc(txt) + "</div>";
+      return '<div class="u4h-fact-hold" data-u4-hold="' + esc(h.id) + '"><strong>' + L("Active hold", "Candado activo", "Активная пауза") + ":</strong> " + esc(txt) + "</div>";
     }).join("");
     var stale = factInput.staleReason
       ? '<div class="u4h-fact-stale" data-u4-stale="1"><strong>' + L("Not refreshed", "No actualizado", "Не обновлено") + ":</strong> " + esc(factInput.staleReason) + " · " + L("showing", "mostrando", "показано") + " " + esc(factInput.rev || L("built-in values", "valores integrados", "встроенные значения")) + "</div>"
@@ -968,9 +968,9 @@
         },
         {
           id: "fire_joist",
-          tEn: factInput.fireGate === "non_rated" ? "2. Measure joist bay width B (fire rating cleared: unrated ceiling)" : "2. Confirm ceiling fire-rating & joist bay width",
-          tEs: factInput.fireGate === "non_rated" ? "2. Medir el claro B entre vigas (cortafuego descartado: plafón sin clasificación)" : "2. Confirmar clasificación cortafuego y separación entre vigas",
-          tRu: factInput.fireGate === "non_rated" ? "2. Замерить просвет балок B (огнестойкость не требуется)" : "2. Подтвердить огнестойкость потолка и просвет между балками",
+          tEn: factInput.fireGate === "non_rated" ? "2. Measure joist bay B" : "2. Confirm ceiling fire-rating & joist bay width",
+          tEs: factInput.fireGate === "non_rated" ? "2. Medir el claro B entre vigas" : "2. Confirmar clasificación cortafuego y separación entre vigas",
+          tRu: factInput.fireGate === "non_rated" ? "2. Замерить просвет балок B" : "2. Подтвердить огнестойкость потолка и просвет между балками",
           dEn: factInput.fireGate === "non_rated" ? "The plan data records the 1906 landing ceiling as unrated, so a wood frame is allowed; measure bay B before cutting." : 'Confirm non-rated ceiling before cutting wood frame, or order a listed fire door.',
           dEs: factInput.fireGate === "non_rated" ? "Los datos registran el plafón de 1906 sin clasificación: se permite marco de madera; medir el claro B antes de cortar." : 'Confirmar plafón no cortafuego antes de cortar, o pedir puerta cortafuego listada.',
           dRu: factInput.fireGate === "non_rated" ? "По данным плана потолок 1906 г. без класса: деревянная рама допустима; до резки замерить просвет B." : 'Подтвердить неогнестойкий потолок до выреза; иначе заказать противопожарный люк.'

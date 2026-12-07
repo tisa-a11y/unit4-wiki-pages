@@ -13,6 +13,12 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
   - **Print:** `tools/generate_static_plan_pdfs.py` reads the strip from the panel, so the printed EN/ES sheets are byte-identical to before (preview render compared).
   - **Styling:** in `plans/vendor/u4-human-guide-shell.css`.
 - **Why:** the strip pushed the hold bar to 113–331 words and steps to 484–634 words, over the crew readability caps (26/30 words per block, 320/355 per step; root decision: conform, don't exempt).
+- **Attic wording (root-approved):**
+  - The hold-bar sentence drops only its parenthetical. It still reads "measure joist bay B first".
+  - Check row 2's title is now just "2. Measure joist bay B" (ES "2. Medir el claro B entre vigas").
+  - The unrated 1906 ceiling (RUL-20261202-03) is still stated in that row's detail line and in the panel's hold.
+  - The attic hold label no longer prints the raw Todoist ID (repo rule 3). The ID stays in `data-u4-hold` and the plan data.
+  - The attic preview print still passes every producer check.
 
 ## 2026-12-07 — Pre-push gate: K-S4 refresh test follows the F-14 contract
 - **What:** `tests/test_fast_preflight.py::test_ks4_live_refresh_applies_changed_measurements_to_rendered_view` is rewritten to the root-decided refresh contract (F-14 and the plan-refresh paragraph in `docs/PRODUCT-FEATURES-AND-CONTRACTS.md`):
