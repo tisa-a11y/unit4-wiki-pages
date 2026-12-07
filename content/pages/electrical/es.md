@@ -22,7 +22,9 @@
 </div>
 
 ## Concepto
-Esquema híbrido Opción 2 centrado en el Subtablero del Comedor de 20 espacios (16 circuitos + 4 reservas; la única tabla del tablero es la hoja E-02A), con guías independientes para cada cuarto. Los circuitos del tablero viejo se retiran excepto la luz del clóset de lavandería, que se queda en su propio circuito existente. El espacio #12 alimenta solo las alarmas de humo y CO (14/3 entre alarmas).
+Esquema híbrido Opción 2 centrado en el Subtablero del Comedor de 20 espacios (16 circuitos + 4 reservas; la única tabla del tablero es la hoja E-02A), con guías independientes para cada cuarto.
+
+Los circuitos del tablero viejo se retiran excepto la luz del clóset de lavandería, que se queda en su propio circuito existente. El espacio #12 alimenta solo las alarmas de humo y CO (14/3 entre alarmas).
 
 ## Subtablero (#1–#20) y Directorio por Cuarto
 - **Subtablero y Espacio Libre:** Eaton BRP20L125G (125A, 20 espacios) en el muro Cocina Este / Comedor Oeste (84" N de SO, eje 65" AFF), abriendo al Comedor. Mantener 30" × 36" × 78" libres al frente y cero tornillos en el respaldo de Cocina (13"–27-1/2" N, 53"–121-1/2" AFF c/ placas 1/16").

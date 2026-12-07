@@ -22,7 +22,9 @@
 </div>
 
 ## Concept
-Option 2 Wall-Reset Hybrid centered on the 20-space Dining Subpanel (16 circuits + 4 spares; the one panel schedule is sheet E-02A), with one focused guide per room. Old-panel circuits are being retired except the laundry closet light, which stays on its own existing circuit. Space #12 feeds the smoke and CO alarms only (14/3 between the alarms).
+Option 2 Wall-Reset Hybrid centered on the 20-space Dining Subpanel (16 circuits + 4 spares; the one panel schedule is sheet E-02A), with one focused guide per room.
+
+Old-panel circuits are being retired except the laundry closet light, which stays on its own existing circuit. Space #12 feeds the smoke and CO alarms only (14/3 between the alarms).
 
 ## Subpanel (#1–#20) & Room Circuit Directory
 - **Subpanel & Clear Space:** Eaton BRP20L125G (125A main-lug, 20 spaces) on the shared Kitchen East / Dining West wall (84" N of SW corner, centered 65" AFF), opening East into the Dining Room. Keep 30" × 36" × 78" clear in front and zero screws on the Kitchen back (13"–27-1/2" N, 53"–121-1/2" AFF w/ 1/16" steel plates).

@@ -5,6 +5,17 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-06 — Whole-unit electrical plan and electrical page: same relocation, Ask-AI dock clearance (staged, not published)
+- **What:** the whole-unit electrical interactive plan (also opened by the Module 2 Whole-Unit-Segments R5 guide link) gets the same short hold bar, collapsed full-text panel, collapsed working drawings and sentence-split step rows as the Dining Subpanel plan; both guides' "Steps" heading now spans only its text so the fixed Ask-AI dock no longer covers it. The electrical page Concept keeps its first sentence; the next two sentences move, word for word, into a second paragraph directly under it (EN, ES, RU). Expanded-page sentence check before vs after: 0 missing on both pages, all languages.
+- **Why:** pre-push gate 9 (floater overlap) and gate 13 (editorial block and overview limits); root ruling: relocate, do not reword.
+- **Bead:** unit4-d34.3. **SHA:** the commit that contains this entry.
+
+## 2026-12-06 — Dining Subpanel interactive plan: hold strip and long steps relocated for readability (staged, not published)
+- **What:** the Dining Subpanel hold bar is now a short line built from phrases already in it (side-entry notches and wall closure until feeder check; wire pull for #10 and #17; neutral bar unbonded). The full hold text, word for word in EN, ES and RU, moves into the collapsed "Plan measurements and active holds" panel directly under the bar, using the merged PR 23 markup and shared CSS. The imported working drawings (panel map, schedule, attic branches) sit in a collapsed "Working drawings" panel. Long step rows are split at sentence breaks into separate rows; no words changed. Expanded-page sentence check (EN, ES, RU, all 3 steps): every sentence from before is still on the page.
+- **Why:** pre-push readability gate (stage word limits, block word limits, comma count); root ruling: relocate, do not delete or reword.
+- **Bead:** unit4-d34.3. **SHA:** the commit that contains this entry.
+- **Not changed:** `plans/whole-unit-electrical/` and the shared `master-details.js`; permit, inspection and utility hold wording.
+
 ## 2026-12-06 — Whole-unit electrical packets: review fixes (staged)
 - **What:** after the cross-family review of PR 22 (Blocking: 3): the kitchen walk-in playbook (KE-01, EN and ES, both PDF copies) equals the save-point branch again (the unaccepted "SUPERSEDED" note is gone); `tools/build_plan_packets.py` reads drawing (SVG) text for ruling tags as well as OPEN lines, joining a sentence a drawing wraps over several lines; `tests/test_plan_packets.py` gains that case (8 pass); packets rebuilt from the fixed save point, so the E-1, E-4 and E-6 covers list the drawing ruling and the OPEN lines. Page counts unchanged (6, 3, 4, 6, 2, 3; index 1). The kitchen electrical packets built with the same tool come out byte-identical.
 - **Why:** packet job is regrouping only; covers must list what is locked and open on their sheets [RUL-20261206-26].
