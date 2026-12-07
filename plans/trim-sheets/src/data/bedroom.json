@@ -1,0 +1,424 @@
+{
+  "room": "bedroom",
+  "title": "Bedroom",
+  "sheet_prefix": "BED",
+  "revision": "R3 draft",
+  "issue_date": "2026-12-06",
+  "status": "DRAFT FOR OWNER REVIEW — NOT A CUT, ORDER OR INSTALL RELEASE",
+  "geometry_basis": "bedroom/packet-R2-source/build_packet.py (R2, 2026-11-08) — frame sizes, gaps, end margins and heights reused unchanged",
+  "datums": {
+    "base_top": 9.5,
+    "high_under": 103.0,
+    "high_face_symbol": 2.0,
+    "ceiling": 121.5,
+    "reveal": 4.0,
+    "frame_face_nominal": 1.25,
+    "note": "9-1/2 and 103 are recorded guide values; the high-trim face and all projections are not recorded. Floor build-up t is not measured."
+  },
+  "walls": [
+    {
+      "id": "A",
+      "sheet": "BED-A",
+      "title": "Wall A — north, headboard wall",
+      "facing": "N",
+      "left_dir": "WEST",
+      "right_dir": "EAST",
+      "length": 122.125,
+      "length_class": "model",
+      "length_label": "122-1/8\" — niche opening line to bay corner (Magicplan model; tape before layout)",
+      "boundary": "wall plane, opening line to inside corner",
+      "station0": "0 = closet-niche opening line (string from the Wall D face)",
+      "cl": 61.0625,
+      "cl_label": "CL 61-1/16\" from 0",
+      "show_from_cl": true,
+      "ctx_left": {
+        "w": 27.25,
+        "kind": "niche",
+        "lines": [
+          "CLOSET NICHE + OPENING",
+          "same wall plane, ~27-1/4\" (model)",
+          "NO frames · NO rail"
+        ],
+        "base_continues": true,
+        "high_continues": true
+      },
+      "end_right": {
+        "kind": "inside-corner",
+        "label": "inside corner · bay return ~13-13/16\" (model) · Wall B: paint only"
+      },
+      "frames": [
+        {
+          "id": "H-A",
+          "x0": 4.5625,
+          "x1": 23.5625,
+          "y0": 41,
+          "y1": 99
+        },
+        {
+          "id": "H-B",
+          "x0": 27.5625,
+          "x1": 94.5625,
+          "y0": 55,
+          "y1": 99
+        },
+        {
+          "id": "H-C",
+          "x0": 98.5625,
+          "x1": 117.5625,
+          "y0": 41,
+          "y1": 99
+        },
+        {
+          "id": "H-D",
+          "x0": 4.5625,
+          "x1": 23.5625,
+          "y0": 13.5,
+          "y1": 31
+        },
+        {
+          "id": "H-E",
+          "x0": 27.5625,
+          "x1": 94.5625,
+          "y0": 13.5,
+          "y1": 31
+        },
+        {
+          "id": "H-F",
+          "x0": 98.5625,
+          "x1": 117.5625,
+          "y0": 13.5,
+          "y1": 31
+        }
+      ],
+      "rails": [
+        {
+          "id": "RAIL-A",
+          "x0": 0,
+          "x1": 122.125,
+          "y0": 35,
+          "y1": 37,
+          "end_left": "return",
+          "end_right": "butt",
+          "label": "NEW 2\" chair rail 35–37"
+        }
+      ],
+      "devices": [
+        {
+          "id": "B1",
+          "x": 14.0625,
+          "aff": 11.5,
+          "orient": "h",
+          "note": "access: attic or patch",
+          "record": "new outlet: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch)",
+          "station_note": "14-1/16\" from 0",
+          "note_kind": "open",
+          "access": {
+            "faceplate_position": "not established",
+            "same_bay_entry_above": "not identified",
+            "method": "attic drill-down or local opening (patch)",
+            "opening_or_patch": "none marked"
+          }
+        },
+        {
+          "id": "B2",
+          "x": 108.0625,
+          "aff": 11.5,
+          "orient": "h",
+          "note": "access: attic or patch",
+          "note_side": "left",
+          "record": "new outlet: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch)",
+          "station_note": "108-1/16\" from 0",
+          "note_kind": "open",
+          "access": {
+            "faceplate_position": "not established",
+            "same_bay_entry_above": "not identified",
+            "method": "attic drill-down or local opening (patch)",
+            "opening_or_patch": "none marked"
+          }
+        }
+      ],
+      "furniture": [
+        {
+          "kind": "bed",
+          "x0": 31.0625,
+          "x1": 91.0625,
+          "y0": 0,
+          "y1": 51,
+          "lines": []
+        }
+      ],
+      "bands": [
+        {
+          "y0": 37,
+          "y1": 55,
+          "x0": 27.5625,
+          "x1": 94.5625,
+          "lines": [
+            "headboard zone 37–55 · no frame",
+            "dotted: queen bed + headboard (context)",
+            "headboard height NOT RECORDED · ≤51 proposed"
+          ]
+        }
+      ],
+      "ladder": [
+        0,
+        9.5,
+        13.5,
+        31,
+        35,
+        37,
+        41,
+        55,
+        99,
+        103
+      ],
+      "ladder_notes": {
+        "55": "H-B bottom"
+      },
+      "pieces": [
+        0,
+        9.5,
+        13.5,
+        31,
+        35,
+        37,
+        41,
+        99,
+        103
+      ],
+      "chain_edges": [
+        0,
+        4.5625,
+        23.5625,
+        27.5625,
+        94.5625,
+        98.5625,
+        117.5625,
+        122.125
+      ],
+      "patches": [],
+      "badge": [
+        "model",
+        "WIDTH FROM THE SCAN MODEL — NOT TAPED"
+      ],
+      "runs_to": "the inside corner at the bay return (east)",
+      "source_line": "Sizes on this wall are from the scan model, not a tape. The wall is 122-1/8 in. on the scan model.",
+      "sheet_notes": [
+        "{{unk}} Station 0 is the closet-niche opening line. It is a line on the plan, not an edge a tape hooks on: strike it with a string from the Wall D face before measuring.",
+        "{{unk|WRITE IN}} Niche opening line to bay corner = ____ · floor to baseboard top = ____ · floor to rail underside = ____.",
+        "{{rec}} Layout is struck from the centre line: the red numbers are frame edges in inches from CL.",
+        "{{rec}} B1 and B2 are new outlets: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch).",
+        "{{rec}} The closet niche takes no frames and no rail."
+      ]
+    },
+    {
+      "id": "C",
+      "sheet": "BED-C",
+      "title": "Wall C — south, shared with Living",
+      "facing": "S",
+      "left_dir": "EAST",
+      "right_dir": "WEST",
+      "length": 120.625,
+      "length_class": "model",
+      "length_label": "120-5/8\" — bay corner to entry corner (Magicplan model; tape before layout)",
+      "boundary": "inside corner to inside corner",
+      "station0": "0 = bay corner (east end)",
+      "cl": 60.3125,
+      "cl_label": "CL 60-5/16\" from 0",
+      "show_from_cl": true,
+      "end_left": {
+        "kind": "inside-corner",
+        "label": "inside corner · bay return ~14-3/16\" (model) · Wall B: paint only"
+      },
+      "end_right": {
+        "kind": "inside-corner",
+        "label": "entry corner · Wall D: no rail, no frames"
+      },
+      "frames": [
+        {
+          "id": "C-U1",
+          "x0": 3.8125,
+          "x1": 34.8125,
+          "y0": 41,
+          "y1": 99
+        },
+        {
+          "id": "C-U2",
+          "x0": 38.8125,
+          "x1": 81.8125,
+          "y0": 41,
+          "y1": 99
+        },
+        {
+          "id": "C-U3",
+          "x0": 85.8125,
+          "x1": 116.8125,
+          "y0": 41,
+          "y1": 99
+        },
+        {
+          "id": "C-L1",
+          "x0": 3.8125,
+          "x1": 34.8125,
+          "y0": 13.5,
+          "y1": 31
+        },
+        {
+          "id": "C-L2",
+          "x0": 38.8125,
+          "x1": 81.8125,
+          "y0": 13.5,
+          "y1": 31
+        },
+        {
+          "id": "C-L3",
+          "x0": 85.8125,
+          "x1": 116.8125,
+          "y0": 13.5,
+          "y1": 31
+        }
+      ],
+      "rails": [
+        {
+          "id": "RAIL-C",
+          "x0": 0,
+          "x1": 120.625,
+          "y0": 35,
+          "y1": 37,
+          "end_left": "butt",
+          "end_right": "butt",
+          "label": "NEW 2\" chair rail 35–37"
+        }
+      ],
+      "devices": [
+        {
+          "id": "B3",
+          "x": 60.3125,
+          "aff": 11.5,
+          "orient": "h",
+          "note": "access: attic or patch",
+          "record": "new outlet: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch)",
+          "station_note": "on CL",
+          "note_kind": "open",
+          "access": {
+            "faceplate_position": "not established",
+            "same_bay_entry_above": "not identified",
+            "method": "attic drill-down or local opening (patch)",
+            "opening_or_patch": "none marked"
+          }
+        },
+        {
+          "id": "existing",
+          "label": "existing receptacle (photo) · station ____",
+          "x": 86.0,
+          "status": "existing",
+          "zone": [
+            2.0,
+            8.5
+          ],
+          "record": "Existing duplex receptacle in the baseboard, right of centre as photographed on 14 Oct (two site photos in the scan project). Station and height not measured; drawn right of centre as a dotted zone only.",
+          "label_left": true,
+          "label_h": 4.6
+        }
+      ],
+      "ladder": [
+        0,
+        9.5,
+        13.5,
+        31,
+        35,
+        37,
+        41,
+        99,
+        103
+      ],
+      "pieces": [
+        0,
+        9.5,
+        13.5,
+        31,
+        35,
+        37,
+        41,
+        99,
+        103
+      ],
+      "chain_edges": [
+        0,
+        3.8125,
+        34.8125,
+        38.8125,
+        81.8125,
+        85.8125,
+        116.8125,
+        120.625
+      ],
+      "patches": [],
+      "badge": [
+        "model",
+        "WIDTH FROM THE SCAN MODEL — NOT TAPED"
+      ],
+      "runs_to": "the entry corner (west)",
+      "source_line": "Sizes on this wall are from the scan model, not a tape. The wall is 120-5/8 in. on the scan model.",
+      "sheet_notes": [
+        "{{obs|PHOTO}} An existing duplex receptacle is in the baseboard, right of centre (14 Oct photos). It is a dotted zone because its station is not measured: entry corner to plate = ____ · floor to its centre = ____.",
+        "{{lock|TISA DEC 4}} “either the 4\" band rule or re-use existing outlet positions where there are already holes, especially when they were placed in the baseboard”",
+        "{{rec}} B3 is a new outlet on the centre line: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch).",
+        "{{unk|WRITE IN}} Bay corner to entry corner = ____ · floor to baseboard top = ____ · floor to rail underside = ____.",
+        "{{rec}} Layout is struck from the centre line: the red numbers are frame edges in inches from CL."
+      ],
+      "base_label": "RETAINED"
+    }
+  ],
+  "recorded_takeoff": {
+    "frames": 12,
+    "pieces": 48,
+    "frames_net_lf": 143.17,
+    "rail_net_lf": 20.23,
+    "status": "recorded agent takeoff; arithmetic re-added 2026-12-04 (1,718 in. of frame, 242-3/4 in. of rail); not field-verified, not an order"
+  },
+  "sources": [
+    {
+      "path": "bedroom/SPEC.md",
+      "sha256": "7c0fe85437021932db4bf5bf00907ea2d5b0d13ea14a03ebac0a6dbfcfd52a7d",
+      "used_for": "Dec 2 lock (Option B with 2 in. rail), alignment rule F2, Wall A origin F1, open items"
+    },
+    {
+      "path": "bedroom/packet-R2-source/build_packet.py",
+      "sha256": "816a87761710841651c2760d9a655befdbb7fdf3837a80f9c67efbdfb0f0c00f",
+      "used_for": "frame coordinates, wall lengths, heights, rail, outlet stations, plan"
+    },
+    {
+      "path": "bedroom/2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment.md",
+      "sha256": "db7e03c3688b7b081243fadeb5c6b3c1f2f18cba5c749e024474201f4964ca11",
+      "used_for": "tape-fit method replacing jig and preassembly"
+    },
+    {
+      "path": "interior-design/hallway-three-wall-review-R1/sources/live-master-floorplan.svg",
+      "sha256": "2c3d3c43775cf4bb8df6b2b219e9aec68fd00561d1557fa89d84050134fb93c4",
+      "used_for": "key plan outline; niche-plus-opening depth ~27-1/4 in. (model)"
+    },
+    {
+      "path": "electrical/SPEC.md",
+      "sha256": "0c310f6da0fc9c8eeb7942222d8428a48d4a28888c561b3c52431fa51cedd3d9",
+      "used_for": "outlet IDs and circuit-10 record; Owner Direction of 2026-12-04 (outlet band rule, lath-and-plaster access table, existing circuits to be retired)"
+    },
+    {
+      "path": "electrical/whole-unit-electrical-master-data.json",
+      "sha256": "17fe7614047a7f7fdc2ca2d078fb6a6e37654d3bab9a15aa79d11b10c28aab2a",
+      "used_for": "per-outlet model (new or existing, wall, station and datum, modelled height); read for comparison, no coordinate adopted"
+    }
+  ],
+  "outlet_rule": {
+    "source": "Tisa, 2026-12-04, relayed verbatim by oversight",
+    "words": "outlets should be horizontal and centered in the 4-inch space margin between the baseboard and start of the trim",
+    "drawn_as": "horizontal plate, centre midway between the retained baseboard top (as it sits) and the lower frame's bottom outside edge; 11-1/2 in. AFF on the recorded guides",
+    "height_clarification": "No fixed AFF: the faceplate is centred in the actual finished gap between the baseboard top as it sits and the lower frame's bottom edge. 11-1/2 in. applies only if those edges are at 9-1/2 and 13-1/2 in.",
+    "reuse": "Tisa, 2026-12-04 (relayed by oversight): an existing suitable opening may be reused as it sits instead of a new opening in the band; none is recorded on Walls A or C."
+  },
+  "wall_substrate": {
+    "source": "Tisa, 2026-12-04, relayed by oversight",
+    "fact": "existing walls are lath and plaster; cavities commonly have obstructions",
+    "access": "two agreed ways in: from the attic down, or a controlled selective opening with a patch; the way used is marked per outlet; unknown where not evidenced"
+  }
+}

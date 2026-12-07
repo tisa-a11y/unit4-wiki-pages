@@ -1,0 +1,476 @@
+{
+ "ld": {
+  "LD-00": [
+   {
+    "sid": "LD-00",
+    "title": "Cover: status, locked decisions, open items",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "LD-00a",
+    "title": "How to read these sheets; sheet list",
+    "blocks": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "sid": "LD-00b",
+    "title": "Key plan",
+    "blocks": [
+     7
+    ]
+   }
+  ],
+  "LD-01": [
+   {
+    "sid": "LD-01",
+    "title": "Heights and the typical frame",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "LD-01a",
+    "title": "Typical frame corner and tape-fit order",
+    "blocks": [
+     3
+    ]
+   }
+  ],
+  "LD-02": [
+   {
+    "sid": "LD-02",
+    "title": "Living north (LN)",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "LD-03": [
+   {
+    "sid": "LD-03",
+    "title": "Living south (LS): fireplace wall",
+    "blocks": []
+   },
+   {
+    "sid": "LD-03a",
+    "title": "Living south (LS): notes and overmantel detail",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "LD-04": [
+   {
+    "sid": "LD-04",
+    "title": "Living west (LW): pocket-door wall",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "sid": "LD-04a",
+    "title": "Living west (LW): pocket pier detail",
+    "blocks": [
+     6
+    ]
+   }
+  ],
+  "LD-05": [
+   {
+    "sid": "LD-05",
+    "title": "Dining north (DN)",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "LD-06": [
+   {
+    "sid": "LD-06",
+    "title": "Dining east (DE): pocket-door wall",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "LD-07": [
+   {
+    "sid": "LD-07",
+    "title": "Dining south (DS): built-in buffet, centred",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "sid": "LD-07a",
+    "title": "Dining south (DS): numbers to enter, and the rule",
+    "blocks": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ]
+   }
+  ],
+  "LD-08": [
+   {
+    "sid": "LD-08",
+    "title": "Dining west (DW): window and Subpanel wall",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "sid": "LD-08a",
+    "title": "Dining west (DW): notes and Subpanel detail",
+    "blocks": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ],
+  "LD-09": [
+   {
+    "sid": "LD-09",
+    "title": "Outlets: plate position",
+    "blocks": [
+     0,
+     1
+    ]
+   },
+   {
+    "sid": "LD-09a",
+    "title": "Outlets: rough-in access",
+    "blocks": [
+     2
+    ]
+   },
+   {
+    "sid": "LD-09b",
+    "title": "Outlets: one card per outlet",
+    "blocks": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "LD-10": [
+   {
+    "sid": "LD-10",
+    "title": "Frame schedule",
+    "blocks": [
+     0,
+     1
+    ]
+   },
+   {
+    "sid": "LD-10a",
+    "title": "Frame schedule; wall widths and tape list",
+    "blocks": [
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "sid": "LD-10b",
+    "title": "Stock shortlist; method, holds, lead-safe work",
+    "blocks": [
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   }
+  ]
+ },
+ "br": {
+  "BR-00": [
+   {
+    "sid": "BR-00",
+    "title": "Cover: status, locked decisions, open items",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "BR-00a",
+    "title": "How to read these sheets; sheet list",
+    "blocks": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "sid": "BR-00b",
+    "title": "Key plan",
+    "blocks": [
+     7
+    ]
+   }
+  ],
+  "BR-01": [
+   {
+    "sid": "BR-01",
+    "title": "Heights and details",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "BR-01a",
+    "title": "Rail ends and rail lengths",
+    "blocks": [
+     3,
+     4
+    ]
+   },
+   {
+    "sid": "BR-01b",
+    "title": "Typical frame corner and tape-fit order",
+    "blocks": [
+     5
+    ]
+   }
+  ],
+  "BR-02": [
+   {
+    "sid": "BR-02",
+    "title": "Wall A: north, headboard wall",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "BR-03": [
+   {
+    "sid": "BR-03",
+    "title": "Wall C: south, shared with the Living room",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "BR-04": [
+   {
+    "sid": "BR-04",
+    "title": "Outlets: plate position",
+    "blocks": [
+     0,
+     1
+    ]
+   },
+   {
+    "sid": "BR-04a",
+    "title": "Outlets: rough-in access",
+    "blocks": [
+     2
+    ]
+   },
+   {
+    "sid": "BR-04b",
+    "title": "Outlets: one card per outlet",
+    "blocks": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "sid": "BR-04c",
+    "title": "Frame schedule",
+    "blocks": [
+     8,
+     9,
+     10
+    ]
+   }
+  ]
+ },
+ "h": {
+  "H-00": [
+   {
+    "sid": "H-00",
+    "title": "Cover: status, locked decisions, open items",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "H-00a",
+    "title": "How to read these sheets; sheet list",
+    "blocks": [
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "sid": "H-00b",
+    "title": "Key plan",
+    "blocks": [
+     8
+    ]
+   }
+  ],
+  "H-01": [
+   {
+    "sid": "H-01",
+    "title": "Face E: entry face",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "sid": "H-01a",
+    "title": "Face E: rail ends and corners",
+    "blocks": [
+     5
+    ]
+   }
+  ],
+  "H-02": [
+   {
+    "sid": "H-02",
+    "title": "Face L: doorway wall, north side",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "sid": "H-02a",
+    "title": "Face L: the other reading; the two compared",
+    "blocks": [
+     7,
+     8,
+     9
+    ]
+   }
+  ],
+  "H-03": [
+   {
+    "sid": "H-03",
+    "title": "Face R: long wall, south side",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "H-04": [
+   {
+    "sid": "H-04",
+    "title": "Rail height study",
+    "blocks": [
+     0,
+     1
+    ]
+   },
+   {
+    "sid": "H-04a",
+    "title": "Rail height: the three plans side by side",
+    "blocks": [
+     2
+    ]
+   }
+  ]
+ }
+}
