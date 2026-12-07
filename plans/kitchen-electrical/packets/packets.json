@@ -1,0 +1,192 @@
+{
+  "schema": "unit4-plan-packets/1",
+  "set": "kitchen-electrical",
+  "titleEn": "Kitchen electrical",
+  "titleEs": "Instalación eléctrica de cocina",
+  "noteEn": "The builder drawings and the illustrated guide, regrouped into packets of one job each. Same sheets, same words, same drawings as the full sets.",
+  "noteEs": "Los planos técnicos y la guía ilustrada, reagrupados en paquetes de un trabajo cada uno. Mismas hojas, mismo texto y mismos dibujos que los juegos completos.",
+  "langs": [
+    "en",
+    "es"
+  ],
+  "outDir": "plans/kitchen-electrical/packets",
+  "sources": {
+    "builder": {
+      "titleEn": "Builder drawings",
+      "titleEs": "Planos técnicos",
+      "en": "plans/kitchen-electrical/builder-en.html",
+      "es": "plans/kitchen-electrical/builder-es.html",
+      "summarySheet": "open-items",
+      "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
+      "pages": {
+        "en": 26,
+        "es": 26
+      }
+    },
+    "diy": {
+      "titleEn": "Illustrated guide",
+      "titleEs": "Guía ilustrada",
+      "en": "plans/kitchen-electrical/diy-en.html",
+      "es": "plans/kitchen-electrical/diy-es.html",
+      "summarySheet": "open-items",
+      "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
+      "pages": {
+        "en": 20,
+        "es": 20
+      }
+    }
+  },
+  "dropped": [],
+  "packets": [
+    {
+      "key": "K-0",
+      "source": "builder",
+      "titleEn": "Start here and open items",
+      "titleEs": "Inicio y puntos abiertos",
+      "noteEn": "Everyone, first. The owner, for the open items.",
+      "noteEs": "Todos, primero. La propietaria, para los puntos abiertos.",
+      "sheets": [
+        "orientation",
+        "open-items"
+      ],
+      "pages": {
+        "en": 4,
+        "es": 4
+      }
+    },
+    {
+      "key": "K-1",
+      "source": "builder",
+      "titleEn": "The four walls",
+      "titleEs": "Los cuatro muros",
+      "noteEn": "Box layout on the four kitchen walls.",
+      "noteEs": "Trazo de cajas en los cuatro muros de la cocina.",
+      "sheets": [
+        "wall-east",
+        "wall-south",
+        "wall-west",
+        "wall-north"
+      ],
+      "pages": {
+        "en": 10,
+        "es": 10
+      }
+    },
+    {
+      "key": "K-2",
+      "source": "builder",
+      "titleEn": "Panel, attic boxes and routes",
+      "titleEs": "Tablero, cajas del ático y rutas",
+      "noteEn": "Cable pulls from the Dining Subpanel through the attic boxes.",
+      "noteEs": "Tendido de cables desde el Subtablero del comedor por las cajas del ático.",
+      "sheets": [
+        "panel",
+        "attic-boxes",
+        "routes-1",
+        "routes-3",
+        "routes-5",
+        "routes-7",
+        "routes-9"
+      ],
+      "pages": {
+        "en": 8,
+        "es": 8
+      }
+    },
+    {
+      "key": "K-3",
+      "source": "builder",
+      "titleEn": "Connections",
+      "titleEs": "Conexiones",
+      "noteEn": "Make-up at the boxes.",
+      "noteEs": "Conexiones dentro de las cajas.",
+      "sheets": [
+        "connections",
+        "wiring-feed",
+        "wiring-split",
+        "wiring-light-legs",
+        "wiring-dedicated"
+      ],
+      "pages": {
+        "en": 6,
+        "es": 6
+      }
+    },
+    {
+      "key": "K-4",
+      "source": "builder",
+      "titleEn": "Field checks and wall access",
+      "titleEs": "Verificaciones en obra y acceso al muro",
+      "noteEn": "Before close-in.",
+      "noteEs": "Antes de cerrar los muros.",
+      "sheets": [
+        "field",
+        "wall-access"
+      ],
+      "pages": {
+        "en": 3,
+        "es": 3
+      }
+    },
+    {
+      "key": "D-1",
+      "source": "diy",
+      "titleEn": "Guide steps 1 to 4: mark the east and sink walls",
+      "titleEs": "Guía, pasos 1 a 4: marca el muro este y el del fregadero",
+      "noteEn": "Marking out. Stop after step 4: nothing is cut or pulled yet.",
+      "noteEs": "Trazo. Termina en el paso 4: todavía no se corta ni se tiende nada.",
+      "sheets": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ],
+      "pages": {
+        "en": 7,
+        "es": 7
+      }
+    },
+    {
+      "key": "D-2",
+      "source": "diy",
+      "titleEn": "Guide steps 5 to 9: range wall, lights, attic boxes, fish and feed",
+      "titleEs": "Guía, pasos 5 a 9: muro de la estufa, luces, cajas del ático, guiar y alimentar",
+      "noteEn": "Layout of the last walls, then pulling cable. Stop after step 9: the circuit make-up starts in the next packet.",
+      "noteEs": "Trazo de los últimos muros y tendido de cable. Termina en el paso 9: las conexiones de circuito empiezan en el paquete siguiente.",
+      "sheets": [
+        "step-5",
+        "step-6",
+        "step-7",
+        "step-8",
+        "step-9"
+      ],
+      "pages": {
+        "en": 8,
+        "es": 8
+      }
+    },
+    {
+      "key": "D-3",
+      "source": "diy",
+      "titleEn": "Guide steps 10 to 13 and open items",
+      "titleEs": "Guía, pasos 10 a 13 y puntos abiertos",
+      "noteEn": "Make-up and the walk before cover. The owner, for the open items.",
+      "noteEs": "Conexiones y recorrido antes de cubrir. La propietaria, para los puntos abiertos.",
+      "sheets": [
+        "step-10",
+        "step-11",
+        "step-12",
+        "step-13",
+        "open-items"
+      ],
+      "pages": {
+        "en": 8,
+        "es": 8
+      }
+    }
+  ],
+  "indexPages": {
+    "en": 1,
+    "es": 1
+  }
+}
