@@ -1,0 +1,130 @@
+{
+ "2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.html": {
+  "sheets": 15,
+  "not_fit": [],
+  "small": {
+   "min_svg_font_css_px": 11.11,
+   "min_svg_font_pt": 8.33,
+   "text": "Seen from the dining room. Your left is south."
+  },
+  "pdf": [
+   "wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf"
+  ],
+  "pdf_sha256": "dc910cc5d4bc6457b08fa72c5e4d172c2da5672685652b18505c54cb0864e3ce",
+  "png": {
+   "E-02A": ".field-review/panel-view-r1/E-02A-EN.png",
+   "E-02A-directory": ".field-review/panel-view-r1/E-02A-directory-EN.png",
+   "E-02A-notes": ".field-review/panel-view-r1/E-02A-notes-EN.png",
+   "E-02A-field": ".field-review/panel-view-r1/E-02A-field-EN.png",
+   "E-01": ".field-review/panel-view-r1/E-01-EN.png",
+   "E-02": ".field-review/panel-view-r1/E-02-EN.png",
+   "E-02A-phone": ".field-review/panel-view-r1/E-02A-EN-phone.png"
+  },
+  "phone": {
+   "min_svg_font_css_px": 12.5,
+   "min_svg_font_pt": 9.38,
+   "text": "Seen from the dining room. Your left is south."
+  }
+ },
+ "2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.html": {
+  "sheets": 15,
+  "not_fit": [],
+  "small": {
+   "min_svg_font_css_px": 11.11,
+   "min_svg_font_pt": 8.33,
+   "text": "Visto desde el comedor. Tu izquierda es el sur."
+  },
+  "pdf": [
+   "wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.pdf"
+  ],
+  "pdf_sha256": "80c40c626c320e18f104bb071b24c10fe70892b4dcdb3efb9189e81d69c9c003",
+  "png": {
+   "E-02A": ".field-review/panel-view-r1/E-02A-ES.png",
+   "E-02A-directory": ".field-review/panel-view-r1/E-02A-directory-ES.png",
+   "E-02A-notes": ".field-review/panel-view-r1/E-02A-notes-ES.png",
+   "E-02A-field": ".field-review/panel-view-r1/E-02A-field-ES.png",
+   "E-01": ".field-review/panel-view-r1/E-01-ES.png",
+   "E-02": ".field-review/panel-view-r1/E-02-ES.png"
+  }
+ },
+ "2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.html": {
+  "sheets": 6,
+  "not_fit": [],
+  "small": {
+   "min_svg_font_css_px": 11.42,
+   "min_svg_font_pt": 8.57,
+   "text": "Seen from the dining room. Your left is south."
+  },
+  "pdf": [
+   "wiki-pdfs/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf",
+   "documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf"
+  ],
+  "pdf_sha256": "f19e3646b1d8e55ad842a0e3076ccd81286903478daed5deb57cc97b7c32879e",
+  "png": {
+   "DS-01": ".field-review/panel-view-r1/DS-01-EN.png",
+   "DS-02": ".field-review/panel-view-r1/DS-02-EN.png",
+   "DS-03": ".field-review/panel-view-r1/DS-03-EN.png",
+   "DS-04": ".field-review/panel-view-r1/DS-04-EN.png",
+   "DS-05": ".field-review/panel-view-r1/DS-05-EN.png",
+   "DS-06": ".field-review/panel-view-r1/DS-06-EN.png",
+   "DS-01-phone": ".field-review/panel-view-r1/DS-01-EN-phone.png"
+  },
+  "phone": {
+   "min_svg_font_css_px": 12.5,
+   "min_svg_font_pt": 9.38,
+   "text": "Seen from the dining room. Your left is south."
+  }
+ },
+ "2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.html": {
+  "sheets": 6,
+  "not_fit": [],
+  "small": {
+   "min_svg_font_css_px": 11.42,
+   "min_svg_font_pt": 8.57,
+   "text": "Visto desde el comedor. Tu izquierda es el sur."
+  },
+  "pdf": [
+   "wiki-pdfs/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf",
+   "documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf"
+  ],
+  "pdf_sha256": "ea70a7c631ca546fe087945fff4e0bd438bd21610535858b4d4fba8dade57068",
+  "png": {
+   "DS-01": ".field-review/panel-view-r1/DS-01-ES.png",
+   "DS-02": ".field-review/panel-view-r1/DS-02-ES.png",
+   "DS-03": ".field-review/panel-view-r1/DS-03-ES.png",
+   "DS-04": ".field-review/panel-view-r1/DS-04-ES.png",
+   "DS-05": ".field-review/panel-view-r1/DS-05-ES.png",
+   "DS-06": ".field-review/panel-view-r1/DS-06-ES.png"
+  }
+ },
+ "2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.html": {
+  "sheets": 5,
+  "not_fit": [],
+  "small": {
+   "min_svg_font_css_px": 99,
+   "min_svg_font_pt": 74.25,
+   "text": ""
+  },
+  "pdf": [
+   "wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf",
+   "documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf"
+  ],
+  "pdf_sha256": "705a80b01c7c9e3467f0d1f0f42d30d524c9d03c4b5acbdaee6ef98a1757d5d3",
+  "png": {}
+ },
+ "2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.html": {
+  "sheets": 5,
+  "not_fit": [],
+  "small": {
+   "min_svg_font_css_px": 99,
+   "min_svg_font_pt": 74.25,
+   "text": ""
+  },
+  "pdf": [
+   "wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf",
+   "documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf"
+  ],
+  "pdf_sha256": "63fa128d4d6e19121e6cae0e5eac0861991e2708373447f9302fd1194c551faa",
+  "png": {}
+ }
+}

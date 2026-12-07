@@ -11,7 +11,7 @@
 
 1. **Subpanel Naming & Architecture (`Subpanel` ONLY):**
    - Always call Unit 4's subpanel **`Subpanel`** (`Eaton BRP20L125G`, `125A` main-lug-only, `20` full-size spaces, flush cover `BRPX2A20L1F`, box centerline **`65"` AFF** / cover `54"–76"` AFF on the Dining West wall; never use retired 3-character room/panel codes).
-   - Carries **`15` active circuits** (`#1–#10`, `#12–#16`) + **`5` open spares** (`#11, #17–#20`).
+   - Carries **`16` circuits** (`#1–#10`, `#12–#17`; `#17` proposed) + **`4` spares** (`#11, #18–#20`); the one schedule is sheet E-02A.
    - Reused original Living, Dining, Bedroom, and Hallway ceiling lights, knob-and-tube wall switches (`SFEC §89.116` untouched), 3-way travelers, and sound pre-existing receptacles stay on the **`Existing Panel` (`0` spaces on `Subpanel`)**.
    - Space **`#12` (`15A` `Eaton BRN115AFCS`)** feeds **`7th` Attic Metal J-Box `JB-SMOKE-LT`** for ceiling-dropped **`14/3` Cu NM-B interconnected `120V` hardwired Smoke/CO alarms (`SFHC §911` `R-2`) + aux attic light** (`#9` Kitchen Lights uses `0 ft` `14/3` via wireless sink remote).
 2. **Strict Jacket-Color & Gauge Discipline:**
@@ -22,7 +22,7 @@
    - Unit 4 uses **`1/2"` drywall (`0.50"`) ONLY** (`0` `5/8"` sheets; `0` stud shims where `1/2"` drywall meets `1/2"` HardieBacker 500 `0.42"`).
    - Install **`~1"` proud tile mud rings** on Kitchen West full-height tile wall (`W1`, `W2`, `HD-1`) and **`1/2"` drywall mud rings** on untiled drywall walls.
 4. **3 Active Site & Permit Holds (Do Not Cross):**
-   - **HOLD 1 — Non-Kitchen Closed-Wall ENT (`6hvRcQ7Gmh3fG5m7`):** Approved boxes + empty ENT ("smurf tube") only in closed common-room walls (`#10` drops `D2, D3, L2, L5, H1, B1–B5`) — **NO wire pull** before SF DBI electrical rough-in inspection sign-off. Zero boxes inside `~33"` `L6/D6` pocket-door cavities.
+   - **HOLD 1 — Non-Kitchen Closed-Wall Boxes (`6hvRcQ7Gmh3fG5m7`):** Approved boxes only in closed common-room walls; any empty raceway there is metal conduit (EMT), size not chosen, and no smurf tube (ENT) goes in a wall or the attic (owner direction 2026-12-06; the project `electrical/SPEC.md` lines 14 and 94 still say empty ENT until root carries the change through) (`#10` drops `D2, D3, L2, L5, H1, B1–B5`) — **NO wire pull** before SF DBI electrical rough-in inspection sign-off. Zero boxes inside `~33"` `L6/D6` pocket-door cavities.
    - **HOLD 2 — `Subpanel` Side Notches, Wall Closure & Red No-Screw Zone (`6hvRcQ4XC9mr56g7`):** Hold side-entry notches and framing closure until feeder (`80A/#4 Cu` vs `100A/#3 Cu`) reconciles with NEXT HVAC; coil `36"` Sharpie-labeled home runs beside the panel bay. **Kitchen East Wall `13"–27-1/2"` N of SE × `53"–121-1/2"` AFF is a FULL-HEIGHT RED NO-SCREW / NO-BOX / `1/16"` STEEL-PLATE ZONE** (`53"–77"` `Subpanel` steel back + `77"–121-1/2"` `15`-cable vertical home-run bundle directly behind `E-U2`'s `80"–86"` cabinet hanging rail!).
    - **HOLD 3 — Attic Hatch Cut (`6j3RvWmJ329qPCc7`) & Kitchen South Window CL:** Mark out and photograph outside-Door-4 `24"×36"` hatch only (cut no joists/plaster before NEXT walkthrough); confirm Kitchen South window/sink centerline (`87"` vs `90"` W of SE) before final screw fastening of `S2*` and `DW-GD`. Take straight-on `1"` tape-in-frame `@verification-photo`s before closing any cavity.
 

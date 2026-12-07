@@ -51,8 +51,8 @@ PLAN_SPECS: List[Dict[str, Any]] = [
         "rev_label": "Rev R9.3 · 2026-11-30",
         "title_en": "Unit 4 Subpanel — 20-Space Breaker Schedule & 7 Attic J-Boxes",
         "title_es": "Unidad 4 Subtablero — Tabla de 20 Espacios y 7 Cajas en Ático",
-        "kicker_en": "1231 11th Ave Unit 4 · Electrical Subpanel Reference Plan (Eaton BRP20L125G · 15 Active + 5 Spares)",
-        "kicker_es": "1231 11th Ave Unidad 4 · Plano Imprimible del Subtablero (Eaton BRP20L125G · 15 Activos + 5 Libres)",
+        "kicker_en": "1231 11th Ave Unit 4 · Electrical Subpanel Reference Plan (Eaton BRP20L125G)",
+        "kicker_es": "1231 11th Ave Unidad 4 · Plano Imprimible del Subtablero (Eaton BRP20L125G)",
     },
     {
         "plan_id": "kitchen-west-ks4",

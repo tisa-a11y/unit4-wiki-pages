@@ -724,12 +724,16 @@
           "fittings": null,
           "support": null,
           "future_capacity": null,
-          "coordination": "Tube size, fill, route, far end and count are not on record. One entry is reserved on the proposed knockout plan; its real knockout is not chosen.",
-          "material_selected": "ENT (smurf tube), owner direction 2026-12-04 19:58 PT (RUL-20261204-30)",
-          "owner_term": "smurf tubes",
-          "material_basis": "HOLD before install: San Francisco Electrical Code 362.10 as amended reads as allowing ENT only in concrete. The inspector decides. Confirm with the inspector before this tube is installed in a wood-framed wall.",
-          "material_source": "SF-ENT-CONCEALED-WOOD-FRAMING-CODE-CHECK-R1.md (code check, 2026-12-04); https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_building/0-0-0-85001",
-          "intended_future_cable": "Wiring method is NM cable (Romex), owner 2026-12-04 19:57 PT. Not recorded: size, count, or when any cable goes in."
+          "coordination": "Still to be designed: route, attic end, count, size, fittings and panel entry. One entry is reserved on the proposed knockout plan; its real knockout is not chosen.",
+          "material_selected": "Spare raceway in metal conduit (EMT): recommended, not yet accepted (owner words 2026-12-06, RUL-20261206-12). Attic portion: spare raceway · metal conduit (EMT) · size not chosen. Wall drop: spare raceway · metal conduit (EMT) · size not chosen · set before this bay is closed. Where EMT cannot be placed: one concealed piece of flexible metal conduit (FMC), 6 ft or less.",
+          "owner_term": "metal conduit",
+          "material_basis": "Spare raceway is metal conduit. No smurf tube (ENT) in a wall or the attic.",
+          "material_source": "SF-ENT-CODE-QUESTION-FINISH-R2.md (specialist code report, 2026-12-06, sha256[:12] 02cf89088bfd); SF-ENT-CONCEALED-WOOD-FRAMING-CODE-CHECK-R1.md (2026-12-04)",
+          "intended_future_cable": "Wiring method is NM cable (Romex), owner 2026-12-04 19:57 PT. Not recorded: size, count, or when any cable goes in.",
+          "earlier_owner_terms": [
+            "smurf tubes (RUL-20261204-11)",
+            "we want to use smurf tube (RUL-20261204-30)"
+          ]
         },
         "branch_placement_proposal": {
           "scope": "Superseded by panel_view below. Space numbers follow the usual loadcenter convention (odd left, even right, 1 at the top) until the numbers stamped on the installed can are read.",
@@ -988,8 +992,12 @@
             ],
             "by": "NEXT",
             "toward": {
-              "en": "south, to the furnace platform",
-              "es": "al sur, a la plataforma del calefactor"
+              "en": "the furnace platform, to the south",
+              "es": "la plataforma del calefactor, al sur"
+            },
+            "crew_name": {
+              "en": "Top 1",
+              "es": "Arriba 1"
             }
           },
           {
@@ -1003,7 +1011,11 @@
             ],
             "toward": {
               "en": "kitchen south junction box",
-              "es": "caja de conexiones sur de la cocina"
+              "es": "caja sur de la cocina"
+            },
+            "crew_name": {
+              "en": "Top 2",
+              "es": "Arriba 2"
             }
           },
           {
@@ -1016,7 +1028,11 @@
             ],
             "toward": {
               "en": "kitchen south junction box",
-              "es": "caja de conexiones sur de la cocina"
+              "es": "caja sur de la cocina"
+            },
+            "crew_name": {
+              "en": "Top 3",
+              "es": "Arriba 3"
             }
           },
           {
@@ -1030,7 +1046,11 @@
             ],
             "toward": {
               "en": "kitchen west junction box",
-              "es": "caja de conexiones oeste de la cocina"
+              "es": "caja oeste de la cocina"
+            },
+            "crew_name": {
+              "en": "Top 4",
+              "es": "Arriba 4"
             }
           },
           {
@@ -1043,7 +1063,11 @@
             ],
             "toward": {
               "en": "kitchen west junction box",
-              "es": "caja de conexiones oeste de la cocina"
+              "es": "caja oeste de la cocina"
+            },
+            "crew_name": {
+              "en": "Top 5",
+              "es": "Arriba 5"
             }
           },
           {
@@ -1057,7 +1081,11 @@
             ],
             "toward": {
               "en": "attic spine: lighting box and alarm box",
-              "es": "troncal del ático: caja de alumbrado y caja de alarmas"
+              "es": "troncal del ático: cajas de alumbrado y de alarmas"
+            },
+            "crew_name": {
+              "en": "Top 6",
+              "es": "Arriba 6"
             }
           },
           {
@@ -1072,6 +1100,10 @@
             "toward": {
               "en": "attic spine: room receptacle boxes",
               "es": "troncal del ático: cajas de contactos"
+            },
+            "crew_name": {
+              "en": "Top 7",
+              "es": "Arriba 7"
             }
           },
           {
@@ -1084,38 +1116,70 @@
               14
             ],
             "toward": {
-              "en": "north: bathroom box and laundry box",
-              "es": "al norte: caja del baño y caja de lavandería"
+              "en": "the north: bathroom box and laundry box",
+              "es": "el norte: cajas del baño y de lavandería"
+            },
+            "crew_name": {
+              "en": "Top 8",
+              "es": "Arriba 8"
             }
           },
           {
             "id": "TOP-RACEWAY",
             "face": "top",
             "order": 9,
-            "status": "HOLD",
+            "status": "PROPOSED",
             "kind": "spare_raceway",
             "spaces": [],
             "label": {
-              "en": "Spare raceway: ENT per owner, DBI answer pending",
-              "es": "Tubo de reserva: ENT según la dueña, respuesta de DBI pendiente"
+              "en": "Spare raceway · metal conduit (EMT) · set before this bay is closed",
+              "es": "Tubo de reserva · conduit metálico (EMT) · colocar antes de cerrar este muro"
             },
             "label_detail": {
-              "en": "ENT is smurf tube. For future wiring to the unused spaces. DBI is the San Francisco building inspection department.",
-              "es": "ENT es tubo corrugado flexible. Para cableado futuro a los espacios libres. DBI es el departamento de inspección de edificios de San Francisco."
+              "en": "For future wiring to the unused spaces. Size not chosen: the project electrical spec states none for the spare raceway, and a size recommendation was being worked out when this was drawn.",
+              "es": "Para cableado futuro a los espacios libres. Tamaño sin elegir: la especificación eléctrica del proyecto no da ninguno para el tubo de reserva y se estaba preparando una recomendación de tamaño cuando se dibujó."
             },
-            "hold": {
-              "en": "Hold before install: San Francisco Electrical Code 362.10 as amended reads as allowing ENT only in concrete. The inspector decides. Confirm with the inspector before this tube is installed in a wood-framed wall.",
-              "es": "Pausa antes de instalar: el Código Eléctrico de San Francisco 362.10, según su enmienda, se lee como que permite ENT solo en concreto. El inspector decide. Confirmar con el inspector antes de instalar este tubo en un muro de madera."
+            "cite": "SF-ENT-CODE-QUESTION-FINISH-R2.md",
+            "owner_row": "RUL-20261206-12; RUL-20261204-11; RUL-20261204-30",
+            "crew_name": {
+              "en": "Top 9",
+              "es": "Arriba 9"
             },
-            "cite": "SF-ENT-CONCEALED-WOOD-FRAMING-CODE-CHECK-R1.md",
-            "owner_row": "RUL-20261204-30",
-            "not_on_record": [
-              "tube size",
-              "fill",
-              "route",
-              "far end",
-              "when cable goes in"
-            ]
+            "attic_label": {
+              "en": "Attic portion: spare raceway · metal conduit (EMT).",
+              "es": "Tramo del ático: tubo de reserva · conduit metálico (EMT)."
+            },
+            "cite_note": "specialist code report R2, 'For the plan author' block, read 2026-12-06, sha256[:12] 02cf89088bfd; labels used as written there",
+            "owner_words": {
+              "row": "RUL-20261206-12",
+              "time": "2026-12-06 15:48 PT (23:48:49Z)",
+              "quote": "we will probably need metal conduit then. include this in the plan"
+            },
+            "fallback": {
+              "en": "Where EMT cannot be placed: one concealed piece of flexible metal conduit (FMC), 6 ft or less.",
+              "es": "Donde no se pueda colocar EMT: un solo tramo oculto de conduit metálico flexible (FMC), de 6 pies o menos."
+            },
+            "sheet_line": {
+              "en": "Spare raceway is metal conduit. No smurf tube (ENT) in a wall or the attic.",
+              "es": "El tubo de reserva es conduit metálico. Nada de tubo corrugado (ENT) en un muro ni en el ático."
+            },
+            "status_tag": {
+              "en": "Spare raceway in metal conduit (EMT): recommended, not yet accepted.",
+              "es": "Tubo de reserva en conduit metálico (EMT): recomendado, aún no aceptado."
+            },
+            "hold_line": {
+              "en": "No ENT in any wall or attic bay.",
+              "es": "Nada de ENT en ningún muro ni tramo del ático."
+            },
+            "to_design": {
+              "en": "Still to be designed: route, attic end, count, size, fittings and panel entry.",
+              "es": "Falta diseñar: ruta, extremo en el ático, cantidad, tamaño, accesorios y entrada al tablero."
+            },
+            "author_note": "No flexible metal conduit longer than 6 ft is drawn. No route is drawn in phase 1.",
+            "size_label": {
+              "en": "size not chosen",
+              "es": "tamaño sin elegir"
+            }
           },
           {
             "id": "BOTTOM-A",
@@ -1127,12 +1191,16 @@
               4
             ],
             "toward": {
-              "en": "in the wall, bored line below the panel",
-              "es": "por el muro, línea de perforaciones bajo el tablero"
+              "en": "the bored line below the panel, inside the wall",
+              "es": "la línea de perforaciones bajo el tablero, por el muro"
             },
-            "ask_john": {
-              "en": "Ask John: do these two leave by the bottom of the can?",
-              "es": "Preguntar a John: ¿estos dos salen por la parte inferior del gabinete?"
+            "crew_name": {
+              "en": "Bottom",
+              "es": "Abajo"
+            },
+            "field_rule": {
+              "en": "On site: if the bottom has no usable knockout, these two use the top, left of Top 1.",
+              "es": "En sitio: si abajo no hay orificio utilizable, estos dos salen por arriba, a la izquierda de Arriba 1."
             }
           },
           {
@@ -1149,6 +1217,10 @@
             "hold": {
               "en": "On hold. Side, knockout and wall notches are not chosen. No cutting and no wall closure until the feeder check clears.",
               "es": "En pausa. No están definidos el lado, el orificio ni las muescas del muro. No cortar ni cerrar el muro hasta liberar la revisión del alimentador."
+            },
+            "crew_name": {
+              "en": "Side",
+              "es": "Lado"
             }
           }
         ],
@@ -1163,25 +1235,11 @@
           "proposed_note": {
             "en": "PROPOSED pairing and order only. Which real knockout each fitting uses is UNKNOWN until the can is photographed.",
             "es": "Solo se PROPONEN las parejas y el orden. Qué orificio real usa cada conector es DESCONOCIDO hasta fotografiar el gabinete."
+          },
+          "order_note": {
+            "en": "Top 1 is the entry nearest your left hand (south) as you face the panel; Top 9 is nearest your right (north).",
+            "es": "Arriba 1 es la entrada más cercana a tu mano izquierda (sur) al ver el tablero de frente; Arriba 9 es la más cercana a tu derecha (norte)."
           }
-        },
-        "measure_and_photo_first": {
-          "en": [
-            "Numbers stamped beside the breaker spaces, with the cover off. A licensed electrician opens the panel.",
-            "Which side holds the odd numbers.",
-            "Every knockout on the top, bottom and both sides: size and distance from the front edge and from the left edge.",
-            "Where the main lugs, the neutral bar and the ground bar sit.",
-            "The snap-in connector model on the bag, and its listing for one cable and for two.",
-            "Which side the feeder can enter without cutting a stud."
-          ],
-          "es": [
-            "Los números estampados junto a los espacios, con la tapa retirada. Un electricista con licencia abre el tablero.",
-            "De qué lado están los números nones.",
-            "Cada orificio de arriba, abajo y ambos lados: tamaño y distancia al borde frontal y al borde izquierdo.",
-            "Dónde están las zapatas principales, la barra de neutros y la barra de tierras.",
-            "El modelo del conector a presión en su bolsa y su listado para un cable y para dos.",
-            "Por qué lado puede entrar el alimentador sin cortar un poste."
-          ]
         },
         "room_receptacle_decision": {
           "owner_words": [
@@ -1206,8 +1264,8 @@
           "row": "RUL-20261204-25",
           "recommendation": "two",
           "label": {
-            "en": "Electrician's recommendation within the owner's range (one or two): TWO circuits",
-            "es": "Recomendación del electricista dentro del rango de la dueña (uno o dos): DOS circuitos"
+            "en": "Recommended by the electrical specialist: TWO circuits. Tisa has not accepted it yet",
+            "es": "Recomendado por el especialista eléctrico: DOS circuitos. Tisa aún no lo ha aceptado"
           },
           "receptacles": {
             "circuit_10": [
@@ -1241,27 +1299,35 @@
           },
           "basis": {
             "en": [
-              "Dining room wall receptacles count as small-appliance receptacles: a 20 A circuit that serves no other room (CEC 210.52(B)(1) and (B)(2); the project spec already cites this). So the four dining receptacles get circuit 17.",
-              "Circuit 10 then serves 11 receptacles: five in the bedroom, one in the hall, five in the living room. The code sets no count limit; the load rule is 3 VA per square foot (CEC 220.41), about 1,320 VA for these three rooms at about 440 sq ft in the plan model, on a 2,400 VA circuit.",
-              "Both circuits need arc-fault breakers (CEC 210.12(B)); the schedule already has them.",
-              "Practical: a space heater and a vacuum on one 20 A breaker can trip it. Two circuits keep the dining room off the bedroom and living room breaker."
+              "Load: bedroom 128 + hall 90 + dining 159 + living 223 = 599 sq ft in the plan model. At 3 VA per sq ft (CEC 220.41) that is 1,797 VA. One 20 A circuit carries 2,400 VA, so load alone would allow one circuit.",
+              "Rule that decides it: dining room wall receptacles must be on a 20 A small-appliance circuit that serves no bedroom, hall or living room outlets (CEC 210.52(B)(1) and (B)(2)). One circuit for all four rooms does not meet it.",
+              "So: circuit 17 serves the 4 dining room receptacles (D1 to D4). Circuit 10 serves the other 11 (B1 to B5, H1, L1 to L5): 440 sq ft, 1,320 VA of 2,400 VA.",
+              "Both on arc-fault breakers (CEC 210.12(B)). In use, a 1,500 W heater and a 1,400 W vacuum together draw about 24 A; the dining room stays on when that trips circuit 10."
             ],
             "es": [
-              "Los contactos de muro del comedor cuentan como contactos de aparatos pequeños: un circuito de 20 A que no sirve a ningún otro cuarto (CEC 210.52(B)(1) y (B)(2); la especificación del proyecto ya lo cita). Por eso los cuatro contactos del comedor van en el circuito 17.",
-              "El circuito 10 sirve entonces a 11 contactos: cinco en la recámara, uno en el pasillo y cinco en la sala. El código no fija un máximo; la regla de carga es 3 VA por pie cuadrado (CEC 220.41), unos 1,320 VA para estos tres cuartos con unos 440 pies cuadrados en el modelo del plano, en un circuito de 2,400 VA.",
-              "Ambos circuitos requieren interruptores de falla de arco (CEC 210.12(B)); la tabla ya los tiene.",
-              "En la práctica: un calefactor portátil y una aspiradora en un mismo interruptor de 20 A pueden dispararlo. Con dos circuitos el comedor queda fuera del interruptor de recámara y sala."
+              "Carga: recámara 128 + pasillo 90 + comedor 159 + sala 223 = 599 pies cuadrados en el modelo del plano. A 3 VA por pie cuadrado (CEC 220.41) son 1,797 VA. Un circuito de 20 A lleva 2,400 VA; solo por carga bastaría un circuito.",
+              "La regla que decide: los contactos de muro del comedor deben ir en un circuito de aparatos pequeños de 20 A que no sirva a recámara, pasillo ni sala (CEC 210.52(B)(1) y (B)(2)). Un solo circuito para los cuatro cuartos no la cumple.",
+              "Por eso: el circuito 17 sirve los 4 contactos del comedor (D1 a D4). El circuito 10 sirve los otros 11 (B1 a B5, H1, L1 a L5): 440 pies cuadrados, 1,320 VA de 2,400 VA.",
+              "Ambos con interruptor de falla de arco (CEC 210.12(B)). En uso, un calefactor de 1,500 W y una aspiradora de 1,400 W juntos toman unos 24 A; el comedor sigue encendido cuando eso dispara el circuito 10."
             ]
           },
           "limits": {
-            "en": "Electrician's note, not a load calculation of record. Code sections are from the 2025 California Electrical Code as the electrician knows them; the code text and San Francisco's amendments were not opened for this sheet. Code check pending before this is locked.",
-            "es": "Nota del electricista, no es un cálculo de carga oficial. Las secciones son del Código Eléctrico de California 2025 según las conoce el electricista; no se abrió el texto del código ni las enmiendas de San Francisco para esta hoja. Revisión de código pendiente antes de fijarlo."
+            "en": "Floor area is from the plan model, not a field measurement. Code sections are the 2025 California Electrical Code as the specialist knows them; the code website refused the request, so the text was not opened for this sheet. The project spec cites the same dining rule.",
+            "es": "El área es del modelo del plano, no una medición en sitio. Las secciones son del Código Eléctrico de California 2025 según las conoce el especialista; el sitio del código rechazó la consulta y el texto no se abrió para esta hoja. La especificación del proyecto cita la misma regla del comedor."
           },
           "if_one": {
-            "en": "If the owner chooses one circuit: space 17 becomes a spare, and the dining receptacles need a code-checked home first (circuit 10 or a kitchen counter circuit).",
-            "es": "Si la dueña elige un circuito: el espacio 17 queda de reserva y antes hay que definir, con revisión de código, de dónde se alimentan los contactos del comedor (circuito 10 o un circuito de cubierta de la cocina)."
+            "en": "If Tisa chooses one circuit instead: space 17 becomes a spare and the dining receptacles move onto a kitchen counter circuit, the only other place the dining rule allows.",
+            "es": "Si Tisa prefiere un solo circuito: el espacio 17 queda de reserva y los contactos del comedor pasan a un circuito de cubierta de la cocina, el único otro lugar que permite la regla del comedor."
           },
-          "never_three": true
+          "never_three": true,
+          "specialist": {
+            "skills": [
+              "~/Agent-Skills/skills/trade-electrical/SKILL.md",
+              "~/Agent-Skills/skills/unit4-electrical-specialist/SKILL.md"
+            ],
+            "skills_repo_revision": "ca4afbc",
+            "seat": "electrician specialist agent, 2026-12-06"
+          }
         },
         "settled_owner_notes": [
           {
@@ -1283,27 +1349,18 @@
             "row": "RUL-20261204-31",
             "time": "2026-12-04 19:57 PT",
             "quote": "we are using romex"
+          },
+          {
+            "row": "RUL-20261206-12",
+            "time": "2026-12-06 15:48 PT (23:48:49Z)",
+            "quote": "we will probably need metal conduit then. include this in the plan"
           }
         ],
         "laundry_closet_light": {
           "status": "SETTLED",
           "row": "RUL-20261204-26",
-          "en": "Laundry closet light: not in the Dining Subpanel. It stays on its own existing circuit, the one old circuit that is kept. The record places that circuit at the old Unit 4 panel; its breaker and route are UNKNOWN. Field trace.",
-          "es": "Luz del clóset de lavandería: no está en el Subtablero del Comedor. Se queda en su propio circuito existente, el único circuito viejo que se conserva. El registro lo ubica en el tablero viejo de la Unidad 4; su interruptor y su ruta son DESCONOCIDOS. Rastrear en sitio."
-        },
-        "ask_john": {
-          "en": [
-            "Do the east kitchen counter and refrigerator cables leave by the bottom of the can?",
-            "Gas range breaker: dual function, or arc-fault only? Check the range manual, page 4.",
-            "Attic service receptacle (16): does NEXT land it, or the crew?",
-            "Where do the lighting junction box and the dining room junction box sit on the attic spine?"
-          ],
-          "es": [
-            "¿Los cables de la cubierta este y del refrigerador salen por la parte inferior del gabinete?",
-            "Interruptor de la estufa de gas: ¿doble función o solo falla de arco? Revisar el manual de la estufa, página 4.",
-            "Contacto de servicio del ático (16): ¿lo conecta NEXT o la cuadrilla?",
-            "¿Dónde quedan la caja de alumbrado y la caja del comedor sobre la troncal del ático?"
-          ]
+          "en": "Laundry closet light: not in the Dining Subpanel. It stays on its own existing circuit, the one old circuit kept. Which old breaker feeds it is found by the trace in the field steps.",
+          "es": "Luz del clóset de lavandería: no está en el Subtablero del Comedor. Se queda en su propio circuito existente, el único circuito viejo que se conserva. Qué interruptor viejo la alimenta se encuentra con el rastreo de los pasos en sitio."
         },
         "junction_box_plain_names": {
           "JB-KIT-SOUTH": {
@@ -1344,6 +1401,135 @@
               "es": "Caja del comedor (sobre la troncal, posición sin definir)"
             }
           }
+        },
+        "field_steps": {
+          "intro": {
+            "en": "The can has never been recorded in the field. Each line says what to look at, what to write down, and the rule that turns the answer into the drawing. Before the cover comes off: switch off the breaker that feeds this panel and test that it is dead.",
+            "es": "El gabinete nunca se ha registrado en sitio. Cada renglón dice qué ver, qué anotar y la regla que convierte la respuesta en el dibujo. Antes de quitar la tapa: apagar el interruptor que alimenta este tablero y comprobar con un probador que no hay voltaje."
+          },
+          "steps": [
+            {
+              "id": "numbers",
+              "en": [
+                "Numbers stamped beside the breaker spaces",
+                "Photo with the cover off. Write which number is at the top left.",
+                "If 1 is top left with odd numbers down the left, the drawing stands. If the columns are the other way, swap the two columns on the drawing; every circuit keeps its space number."
+              ],
+              "es": [
+                "Números estampados junto a los espacios",
+                "Foto con la tapa retirada. Anotar qué número está arriba a la izquierda.",
+                "Si el 1 está arriba a la izquierda con nones hacia abajo, el dibujo queda. Si las columnas están al revés, se intercambian en el dibujo; cada circuito conserva su número de espacio."
+              ]
+            },
+            {
+              "id": "knockouts",
+              "en": [
+                "Knockouts on the top, bottom and both sides",
+                "Photo of each face with a tape in view. Write each knockout: face, size, inches from the left edge and from the front edge.",
+                "Top 1 to Top 9 take the top knockouts in order from the left. If the top has fewer than nine usable, the disposal (Top 3) and the range hood (Top 5) share one fitting, then the spare raceway moves to a side."
+              ],
+              "es": [
+                "Orificios de arriba, abajo y ambos lados",
+                "Foto de cada cara con cinta a la vista. Anotar cada orificio: cara, tamaño, pulgadas desde el borde izquierdo y desde el frente.",
+                "Arriba 1 a Arriba 9 toman los orificios de arriba en orden desde la izquierda. Si arriba hay menos de nueve utilizables, el triturador (Arriba 3) y la campana (Arriba 5) comparten un conector y luego el tubo de reserva pasa a un lado."
+              ]
+            },
+            {
+              "id": "connector",
+              "en": [
+                "Snap-in connectors bought by the owner",
+                "Read the bag. Write the model and what its listing allows in one connector: how many cables, which sizes.",
+                "If the 1/2 in connector is listed for two 12/2 cables, every entry uses 1/2 in. If not, entries with two cables use 3/4 in and single cables use 1/2 in."
+              ],
+              "es": [
+                "Conectores a presión que compró la dueña",
+                "Leer la bolsa. Anotar el modelo y lo que su listado permite en un conector: cuántos cables y de qué calibre.",
+                "Si el conector de 1/2 pulg. está listado para dos cables 12/2, todas las entradas usan 1/2 pulg. Si no, las entradas de dos cables usan 3/4 pulg. y las de un cable 1/2 pulg."
+              ]
+            },
+            {
+              "id": "bottom",
+              "en": [
+                "Bottom of the can and the bored line below it",
+                "Write whether a bottom knockout lines up with the bored line.",
+                "Yes: east counter and refrigerator leave by the bottom, as drawn. No: they leave by the top, left of Top 1, and drop inside the stud bay."
+              ],
+              "es": [
+                "Parte inferior del gabinete y la línea de perforaciones debajo",
+                "Anotar si un orificio de abajo coincide con la línea de perforaciones.",
+                "Sí: cubierta este y refrigerador salen por abajo, como está dibujado. No: salen por arriba, a la izquierda de Arriba 1, y bajan por dentro del muro."
+              ]
+            },
+            {
+              "id": "bars",
+              "en": [
+                "Main lugs, neutral bar and ground bar",
+                "Photo with the cover off. Write where each one sits.",
+                "The drawing shows them where they are found. No circuit moves. The neutral bar stays unbonded."
+              ],
+              "es": [
+                "Zapatas principales, barra de neutros y barra de tierras",
+                "Foto con la tapa retirada. Anotar dónde está cada una.",
+                "El dibujo las muestra donde se encuentren. Ningún circuito cambia. La barra de neutros queda sin unir."
+              ]
+            },
+            {
+              "id": "feeder",
+              "en": [
+                "Feeder path from the existing panel",
+                "Write which side of the can the feeder reaches without cutting a stud.",
+                "The feeder takes the knockout nearest the main lugs on that side. Nothing is cut and the wall stays open until the feeder check clears."
+              ],
+              "es": [
+                "Ruta del alimentador desde el tablero existente",
+                "Anotar por qué lado llega el alimentador al gabinete sin cortar un poste.",
+                "El alimentador toma el orificio más cercano a las zapatas de ese lado. No se corta nada y el muro queda abierto hasta liberar la revisión del alimentador."
+              ]
+            },
+            {
+              "id": "laundry_light",
+              "en": [
+                "Laundry closet light: which old breaker feeds it",
+                "With the light on, switch off the old Unit 4 panel breakers one at a time until it goes out. Write that breaker number and its label; photo of the panel.",
+                "That breaker stays on and is labelled \"Laundry closet light, keep\". It is the one old circuit kept. It never lands in the Dining Subpanel."
+              ],
+              "es": [
+                "Luz del clóset de lavandería: qué interruptor viejo la alimenta",
+                "Con la luz encendida, apagar uno por uno los interruptores del tablero viejo de la Unidad 4 hasta que se apague. Anotar su número y etiqueta; foto del tablero.",
+                "Ese interruptor se queda encendido y se rotula \"Luz clóset lavandería, conservar\". Es el único circuito viejo que se conserva. Nunca llega al Subtablero del Comedor."
+              ]
+            },
+            {
+              "id": "breaker_neutral",
+              "en": [
+                "Arc-fault breakers: plug-on neutral or pigtail",
+                "Read the label on each breaker. Write its catalog number.",
+                "BRN numbers are plug-on neutral: no white pigtail goes to the neutral bar. A pigtail type lands its pigtail on the bar. The neutral and ground sheet of the Dining Subpanel plan follows the label."
+              ],
+              "es": [
+                "Interruptores de falla de arco: neutro enchufable o con colilla",
+                "Leer la etiqueta de cada interruptor. Anotar su número de catálogo.",
+                "Los números BRN son de neutro enchufable: ninguna colilla blanca va a la barra de neutros. Uno con colilla la conecta a la barra. La hoja de neutros y tierras del plano del Subtablero del Comedor sigue la etiqueta."
+              ]
+            },
+            {
+              "id": "spare_raceway_drop",
+              "en": [
+                "Wall bay above the panel, for the spare raceway",
+                "Before this bay is closed: confirm it is open from panel top to top plate. Measure the drop and write it here: ____ in.",
+                "The plan prints EMT for the drop whatever the measured length is. Where EMT cannot be placed: one concealed piece of flexible metal conduit (FMC), 6 ft or less."
+              ],
+              "es": [
+                "Muro sobre el tablero, para el tubo de reserva",
+                "Antes de cerrar este muro: confirmar que está abierto desde arriba del tablero hasta la solera superior. Medir la bajada y anotarla aquí: ____ pulg.",
+                "El plano imprime EMT para la bajada sea cual sea la medida. Donde no se pueda colocar EMT: un solo tramo oculto de conduit metálico flexible (FMC), de 6 pies o menos."
+              ]
+            }
+          ]
+        },
+        "attic_box_positions": {
+          "en": "The lighting junction box and the dining room junction box are placed on the attic electrical view (phase 2): on the spine, at the joist nearest the first device each one feeds.",
+          "es": "La caja de alumbrado y la caja del comedor se ubican en la vista eléctrica del ático (fase 2): sobre la troncal, en la viga más cercana al primer equipo que alimenta cada una."
         }
       }
     },
@@ -1611,14 +1797,23 @@
         "ru": "Стол. восток"
       },
       "breaker_plain": {
-        "en": "Arc-fault breaker (AFCI)",
-        "es": "Interruptor de falla de arco (AFCI)"
+        "en": "Arc-fault (AFCI)",
+        "es": "Falla de arco (AFCI)"
       },
       "knockout": "BOTTOM-A",
       "goes_next": {
-        "en": "Stays in the wall. Down from the panel to the bored line just below it, then north to the first east counter receptacle (E1), then on to E2.",
-        "es": "Va por dentro del muro. Baja del tablero a la línea de perforaciones justo debajo y sigue al norte hasta el primer contacto de la cubierta este (E1) y luego a E2."
-      }
+        "en": "In the wall: bored line below the panel, then east counter receptacles E1 and E2.",
+        "es": "Por el muro: perforaciones bajo el tablero, luego contactos E1 y E2 (cubierta este)."
+      },
+      "breaker_short": {
+        "en": "arc-fault",
+        "es": "falla de arco"
+      },
+      "panel_label": {
+        "en": "East kitchen counter receptacles",
+        "es": "Contactos cubierta este de la cocina"
+      },
+      "cable_short": "12/2"
     },
     {
       "space": 2,
@@ -1683,14 +1878,23 @@
         "ru": "Стол. юг"
       },
       "breaker_plain": {
-        "en": "Arc-fault breaker (AFCI)",
-        "es": "Interruptor de falla de arco (AFCI)"
+        "en": "Arc-fault (AFCI)",
+        "es": "Falla de arco (AFCI)"
       },
       "knockout": "TOP-B",
       "goes_next": {
-        "en": "Up into the attic, to the kitchen south junction box, then down to the first south counter receptacle (S1), then on to S2.",
-        "es": "Sube al ático, a la caja de conexiones sur de la cocina, y baja al primer contacto de la cubierta sur (S1) y luego a S2."
-      }
+        "en": "Attic, kitchen south junction box, then south counter receptacles S1 and S2.",
+        "es": "Ático, caja de conexiones sur de la cocina, luego contactos S1 y S2 (cubierta sur)."
+      },
+      "breaker_short": {
+        "en": "arc-fault",
+        "es": "falla de arco"
+      },
+      "panel_label": {
+        "en": "South kitchen counter receptacles",
+        "es": "Contactos cubierta sur de la cocina"
+      },
+      "cable_short": "12/2"
     },
     {
       "space": 3,
@@ -1747,14 +1951,23 @@
         "ru": "Стол. запад"
       },
       "breaker_plain": {
-        "en": "Arc-fault breaker (AFCI)",
-        "es": "Interruptor de falla de arco (AFCI)"
+        "en": "Arc-fault (AFCI)",
+        "es": "Falla de arco (AFCI)"
       },
       "knockout": "TOP-D",
       "goes_next": {
-        "en": "Up into the attic, to the kitchen west junction box, then down the west wall to the first west counter receptacle (W1), then on to W2.",
-        "es": "Sube al ático, a la caja de conexiones oeste de la cocina, y baja por el muro oeste al primer contacto (W1) y luego a W2."
-      }
+        "en": "Attic, kitchen west junction box, then west counter receptacles W1 and W2.",
+        "es": "Ático, caja de conexiones oeste de la cocina, luego contactos W1 y W2 (cubierta oeste)."
+      },
+      "breaker_short": {
+        "en": "arc-fault",
+        "es": "falla de arco"
+      },
+      "panel_label": {
+        "en": "West kitchen counter receptacles",
+        "es": "Contactos cubierta oeste de la cocina"
+      },
+      "cable_short": "12/2"
     },
     {
       "space": 4,
@@ -1801,14 +2014,23 @@
         "ru": "Холодильник"
       },
       "breaker_plain": {
-        "en": "Arc-fault + ground-fault breaker (dual function)",
-        "es": "Interruptor de falla de arco y de tierra (doble función)"
+        "en": "Arc-fault + ground-fault (dual function)",
+        "es": "Falla de arco + tierra (doble función)"
       },
       "knockout": "BOTTOM-A",
       "goes_next": {
-        "en": "Stays in the wall. Down from the panel to the bored line just below it, then to the refrigerator receptacle.",
-        "es": "Va por dentro del muro. Baja del tablero a la línea de perforaciones justo debajo y llega al contacto del refrigerador."
-      }
+        "en": "In the wall: bored line below the panel, then the refrigerator receptacle.",
+        "es": "Por el muro: perforaciones bajo el tablero, luego el contacto del refrigerador."
+      },
+      "breaker_short": {
+        "en": "dual function",
+        "es": "doble función"
+      },
+      "panel_label": {
+        "en": "Refrigerator",
+        "es": "Refrigerador"
+      },
+      "cable_short": "12/2"
     },
     {
       "space": 5,
@@ -1868,14 +2090,23 @@
         "ru": "Посудомойка"
       },
       "breaker_plain": {
-        "en": "Arc-fault breaker (AFCI)",
-        "es": "Interruptor de falla de arco (AFCI)"
+        "en": "Arc-fault (AFCI)",
+        "es": "Falla de arco (AFCI)"
       },
       "knockout": "TOP-B",
       "goes_next": {
-        "en": "Up into the attic, to the kitchen south junction box, then down to the left receptacle under the sink.",
-        "es": "Sube al ático, a la caja de conexiones sur de la cocina, y baja al contacto izquierdo bajo la tarja."
-      }
+        "en": "Attic, kitchen south junction box, then the left receptacle under the sink.",
+        "es": "Ático, caja de conexiones sur de la cocina, luego el contacto izquierdo bajo la tarja."
+      },
+      "breaker_short": {
+        "en": "arc-fault",
+        "es": "falla de arco"
+      },
+      "panel_label": {
+        "en": "Dishwasher",
+        "es": "Lavavajillas"
+      },
+      "cable_short": "12/2"
     },
     {
       "space": 6,
@@ -1936,14 +2167,23 @@
         "ru": "Измельчитель"
       },
       "breaker_plain": {
-        "en": "Arc-fault breaker (AFCI)",
-        "es": "Interruptor de falla de arco (AFCI)"
+        "en": "Arc-fault (AFCI)",
+        "es": "Falla de arco (AFCI)"
       },
       "knockout": "TOP-C",
       "goes_next": {
-        "en": "Up into the attic, to the kitchen south junction box, then down to the right receptacle under the sink.",
-        "es": "Sube al ático, a la caja de conexiones sur de la cocina, y baja al contacto derecho bajo la tarja."
-      }
+        "en": "Attic, kitchen south junction box, then the right receptacle under the sink.",
+        "es": "Ático, caja de conexiones sur de la cocina, luego el contacto derecho bajo la tarja."
+      },
+      "breaker_short": {
+        "en": "arc-fault",
+        "es": "falla de arco"
+      },
+      "panel_label": {
+        "en": "Garbage disposal",
+        "es": "Triturador de basura"
+      },
+      "cable_short": "14/2"
     },
     {
       "space": 7,
@@ -1995,13 +2235,26 @@
         "ru": "Плита"
       },
       "breaker_plain": {
-        "en": "Arc-fault + ground-fault breaker (dual function). Ask John: confirm against the range manual, page 4",
-        "es": "Interruptor de falla de arco y de tierra (doble función). Preguntar a John: confirmar con el manual de la estufa, página 4"
+        "en": "Arc-fault + ground-fault (dual function)",
+        "es": "Falla de arco + tierra (doble función)"
       },
       "knockout": "TOP-D",
       "goes_next": {
-        "en": "Up into the attic, to the kitchen west junction box, then down the west wall to the range receptacle.",
-        "es": "Sube al ático, a la caja de conexiones oeste de la cocina, y baja por el muro oeste al contacto de la estufa."
+        "en": "Attic, kitchen west junction box, then the range receptacle.",
+        "es": "Ático, caja de conexiones oeste de la cocina, luego el contacto de la estufa."
+      },
+      "breaker_short": {
+        "en": "dual function",
+        "es": "doble función"
+      },
+      "panel_label": {
+        "en": "Gas range",
+        "es": "Estufa de gas"
+      },
+      "cable_short": "14/2",
+      "row_note": {
+        "en": "Dual function stays: a kitchen receptacle needs ground-fault and arc-fault protection (CEC 210.8(A)(6), 210.12(B)).",
+        "es": "Se queda doble función: un contacto de cocina requiere protección de falla a tierra y de arco (CEC 210.8(A)(6), 210.12(B))."
       }
     },
     {
@@ -2054,14 +2307,23 @@
         "ru": "Вытяжка"
       },
       "breaker_plain": {
-        "en": "Arc-fault breaker (AFCI) with a handle lock-off",
-        "es": "Interruptor de falla de arco (AFCI) con seguro de manija"
+        "en": "Arc-fault (AFCI) with handle lock-off",
+        "es": "Falla de arco (AFCI) con seguro de manija"
       },
       "knockout": "TOP-E",
       "goes_next": {
-        "en": "Up into the attic, to the kitchen west junction box, then down the west wall to the hood box.",
-        "es": "Sube al ático, a la caja de conexiones oeste de la cocina, y baja por el muro oeste a la caja de la campana."
-      }
+        "en": "Attic, kitchen west junction box, then the hood box.",
+        "es": "Ático, caja de conexiones oeste de la cocina, luego la caja de la campana."
+      },
+      "breaker_short": {
+        "en": "arc-fault + lock",
+        "es": "falla de arco + seguro"
+      },
+      "panel_label": {
+        "en": "Range hood",
+        "es": "Campana de la estufa"
+      },
+      "cable_short": "14/2"
     },
     {
       "space": 9,
@@ -2137,18 +2399,27 @@
         "ru": "Освещение"
       },
       "breaker_plain": {
-        "en": "Arc-fault breaker (AFCI)",
-        "es": "Interruptor de falla de arco (AFCI)"
+        "en": "Arc-fault (AFCI)",
+        "es": "Falla de arco (AFCI)"
       },
       "knockout": "TOP-F",
       "goes_next": {
-        "en": "Up into the attic, to the lighting junction box on the attic spine (position not set), then to the switches and lights: kitchen (through the kitchen light junction box), hall, bedroom, dining room, living room, the hatch switch and the two attic lights.",
-        "es": "Sube al ático, a la caja de conexiones de alumbrado sobre la troncal del ático (posición sin definir), y de ahí a los apagadores y luces: cocina (por la caja de luz de la cocina), pasillo, recámara, comedor, sala, el apagador de la escotilla y las dos luces del ático."
+        "en": "Attic lighting junction box (not placed), then room lights and switches, the hatch switch and the two attic lights.",
+        "es": "Ático, caja de alumbrado (sin ubicar), luego luces y apagadores de los cuartos, apagador de la escotilla y las dos luces del ático."
       },
       "excludes": [
         "bathroom lighting (circuit 13)",
         "laundry closet light (existing circuit kept; breaker and route unknown, field trace)"
-      ]
+      ],
+      "breaker_short": {
+        "en": "arc-fault",
+        "es": "falla de arco"
+      },
+      "panel_label": {
+        "en": "Lighting: all rooms except bathroom and laundry closet",
+        "es": "Alumbrado: todo excepto baño y clóset de lavandería"
+      },
+      "cable_short": "14/2"
     },
     {
       "space": 10,
@@ -2199,22 +2470,31 @@
         ]
       ],
       "homerun_points_state": "Legacy drawing coordinates apply to the original route only; new routes are schematic pending field mapping.",
-      "status_basis": "electrical/SPEC.md schedule (room receptacle circuit). Rooms served: electrician's recommendation within the owner's range of one or two circuits, RUL-20261204-25",
+      "status_basis": "electrical/SPEC.md schedule (room receptacle circuit). Rooms served: recommended by the electrical specialist inside the owner range of one or two circuits, RUL-20261204-25; Tisa has not accepted the split yet",
       "short_label": {
-        "en": "Room outlets",
-        "es": "Contactos",
-        "ru": "Розетки комнат"
+        "en": "Bedroom, hall, living outlets",
+        "es": "Contactos recámara, pasillo, sala",
+        "ru": "Розетки спальни, коридора, гостиной"
       },
       "breaker_plain": {
-        "en": "Arc-fault breaker (AFCI)",
-        "es": "Interruptor de falla de arco (AFCI)"
+        "en": "Arc-fault (AFCI)",
+        "es": "Falla de arco (AFCI)"
       },
       "knockout": "TOP-G",
       "goes_next": {
-        "en": "Up into the attic and along the attic spine to the bedroom, hall and living room receptacle junction box, then down to each receptacle. No wire pull before inspection (hold).",
-        "es": "Sube al ático y sigue la troncal hasta la caja de conexiones de contactos de recámara, pasillo y sala, y baja a cada contacto. No tender cable antes de la inspección (pausa)."
+        "en": "Attic room receptacle junction box, then B1 to B5, H1 and L1 to L5. No wire pull yet (hold).",
+        "es": "Ático, caja de contactos de cuartos: B1 a B5, H1, L1 a L5. Aún no tender cable (pausa)."
       },
-      "room_split_status": "PROPOSED: electrician recommendation within the owner range of one or two circuits (RUL-20261204-25)"
+      "room_split_status": "PROPOSED: electrician recommendation within the owner range of one or two circuits (RUL-20261204-25)",
+      "breaker_short": {
+        "en": "arc-fault",
+        "es": "falla de arco"
+      },
+      "panel_label": {
+        "en": "Bedroom, hall and living room receptacles",
+        "es": "Contactos de recámara, pasillo y sala"
+      },
+      "cable_short": "12/2"
     },
     {
       "space": 11,
@@ -2240,16 +2520,20 @@
         "ru": "Резерв"
       },
       "breaker_plain": {
-        "en": "No breaker",
-        "es": "Sin interruptor"
+        "en": "None",
+        "es": "Ninguno"
       },
       "status_basis": "Spare space",
       "knockout": null,
       "goes_next": {
-        "en": "Empty space. No cable, no knockout.",
-        "es": "Espacio vacío. Sin cable ni orificio."
+        "en": "No cable.",
+        "es": "Sin cable."
       },
-      "devices": []
+      "devices": [],
+      "panel_label": {
+        "en": "Spare",
+        "es": "Reserva"
+      }
     },
     {
       "space": 12,
@@ -2283,14 +2567,23 @@
         "ru": "Датчики"
       },
       "breaker_plain": {
-        "en": "Arc-fault breaker (AFCI)",
-        "es": "Interruptor de falla de arco (AFCI)"
+        "en": "Arc-fault (AFCI)",
+        "es": "Falla de arco (AFCI)"
       },
       "knockout": "TOP-F",
       "goes_next": {
-        "en": "Up into the attic, to the smoke and CO alarm junction box, then 14/3 cable linking the three ceiling alarms (hall, bedroom, living room).",
-        "es": "Sube al ático, a la caja de conexiones de alarmas de humo y CO, y de ahí cable 14/3 que une las tres alarmas de plafón (pasillo, recámara, sala)."
-      }
+        "en": "Attic alarm junction box, then 14/3 cable linking the hall, bedroom and living room alarms.",
+        "es": "Ático, caja de alarmas, luego cable 14/3 que une las alarmas de pasillo, recámara y sala."
+      },
+      "breaker_short": {
+        "en": "arc-fault",
+        "es": "falla de arco"
+      },
+      "panel_label": {
+        "en": "Smoke and CO alarms only",
+        "es": "Solo alarmas de humo y CO"
+      },
+      "cable_short": "14/2"
     },
     {
       "space": 13,
@@ -2342,14 +2635,23 @@
         "ru": "Ванная"
       },
       "breaker_plain": {
-        "en": "Standard breaker. Ground-fault protection is at the two bathroom receptacles",
-        "es": "Interruptor estándar. La protección de falla a tierra está en los dos contactos del baño"
+        "en": "Standard. Ground-fault (GFCI) at the receptacles",
+        "es": "Estándar. Falla a tierra (GFCI) en los contactos"
       },
       "knockout": "TOP-H",
       "goes_next": {
-        "en": "Up into the attic, to the bathroom junction box, then down to the vanity receptacle and fan, the toilet-wall receptacle, and the light switches.",
-        "es": "Sube al ático, a la caja de conexiones del baño, y baja al contacto del lavabo y extractor, al contacto junto al inodoro y a los apagadores."
-      }
+        "en": "Attic bathroom junction box, then vanity receptacle, fan, toilet-wall receptacle and switches.",
+        "es": "Ático, caja del baño, luego contacto del lavabo, extractor, contacto junto al inodoro y apagadores."
+      },
+      "breaker_short": {
+        "en": "standard",
+        "es": "estándar"
+      },
+      "panel_label": {
+        "en": "Bathroom: receptacles, lights, fan",
+        "es": "Baño: contactos, luces, extractor"
+      },
+      "cable_short": "12/2"
     },
     {
       "space": 14,
@@ -2400,15 +2702,24 @@
         "ru": "Прачечная"
       },
       "breaker_plain": {
-        "en": "Arc-fault + ground-fault breaker (dual function)",
-        "es": "Interruptor de falla de arco y de tierra (doble función)"
+        "en": "Arc-fault + ground-fault (dual function)",
+        "es": "Falla de arco + tierra (doble función)"
       },
       "knockout": "TOP-H",
       "goes_next": {
-        "en": "Up into the attic, to the laundry junction box, then down the east wall of the laundry closet to the one receptacle at 18 in above the finished floor. Roughed in (owner-reported Dec 4, not field-verified by an agent).",
-        "es": "Sube al ático, a la caja de conexiones de lavandería, y baja por el muro este del clóset al único contacto a 18 pulg. sobre el piso terminado. Ya instalado en obra negra (lo reporta la dueña el 4 dic.; ningún agente lo verificó en sitio)."
+        "en": "Attic laundry junction box, then the one receptacle at 18 in (roughed in, owner-reported).",
+        "es": "Ático, caja de lavandería, luego el contacto a 18 pulg. (obra negra, según la dueña)."
       },
-      "name_detail": "One receptacle (LAUN-1) for the LG WKG101HVA WashTower at 18 in AFF; roughed in, owner-reported 2026-12-04, not field-verified by an agent."
+      "name_detail": "One receptacle (LAUN-1) for the LG WKG101HVA WashTower at 18 in AFF; roughed in, owner-reported 2026-12-04, not field-verified by an agent.",
+      "breaker_short": {
+        "en": "dual function",
+        "es": "doble función"
+      },
+      "panel_label": {
+        "en": "Laundry closet receptacle (own circuit)",
+        "es": "Contacto del clóset de lavandería (circuito propio)"
+      },
+      "cable_short": "12/2"
     },
     {
       "space": 15,
@@ -2420,7 +2731,7 @@
       "amps": 20,
       "amps_note": "15A or 20A per installed F1 furnace nameplate (NEXT HVAC supplies)",
       "poles": 1,
-      "cable": "12/2 NM-B (yellow), by NEXT, confirm",
+      "cable": "12/2 NM-B (yellow)",
       "cable_type": "12/2",
       "breaker_type": "Per F1 Nameplate (NEXT HVAC Scope)",
       "eaton_breaker_sku": "NEXT_HVAC_SUPPLIED",
@@ -2454,13 +2765,26 @@
         "ru": "Печь"
       },
       "breaker_plain": {
-        "en": "By NEXT. 15 A or 20 A to match the furnace nameplate",
-        "es": "A cargo de NEXT. 15 A o 20 A según la placa del calefactor"
+        "en": "By NEXT, to the furnace nameplate",
+        "es": "A cargo de NEXT, según la placa del calefactor"
       },
       "knockout": "TOP-A",
       "goes_next": {
-        "en": "Up into the attic, to the furnace disconnect switch on the furnace platform. By NEXT.",
-        "es": "Sube al ático, al desconectador del calefactor en su plataforma. A cargo de NEXT."
+        "en": "Attic, to the furnace disconnect on the furnace platform. By NEXT.",
+        "es": "Ático, al desconectador del calefactor en su plataforma. A cargo de NEXT."
+      },
+      "breaker_short": {
+        "en": "by NEXT",
+        "es": "por NEXT"
+      },
+      "panel_label": {
+        "en": "Attic furnace",
+        "es": "Calefactor del ático"
+      },
+      "cable_short": "12/2",
+      "amps_text": {
+        "en": "15 or 20",
+        "es": "15 o 20"
       }
     },
     {
@@ -2472,7 +2796,7 @@
       "color_hex": "#e11d48",
       "amps": 15,
       "poles": 1,
-      "cable": "14/2 NM-B (white), by NEXT, confirm",
+      "cable": "14/2 NM-B (white)",
       "cable_type": "14/2",
       "breaker_type": "15A AFCI or Standard + LINE-Only 15A TR GFCI (NEXT HVAC Scope — confirm termination split w/ John on 6hvjQJgpw2W5VcQf)",
       "eaton_breaker_sku": "NEXT_HVAC_SUPPLIED",
@@ -2504,20 +2828,33 @@
         ]
       ],
       "homerun_points_state": "Legacy drawing coordinates apply to the original route only; new routes are schematic pending field mapping.",
-      "status_basis": "RUL-20261204-14 (16 is the attic service receptacle only; attic lights moved to 9). Who lands it: recorded as NEXT; ask John to confirm the split with the crew",
+      "status_basis": "RUL-20261204-14 (16 is the attic service receptacle only; attic lights moved to 9). NEXT lands it per electrical/SPEC.md (spaces 15 and 16 are NEXT scope)",
       "short_label": {
         "en": "Attic outlet",
         "es": "Contacto ático",
         "ru": "Розетка чердака"
       },
       "breaker_plain": {
-        "en": "By NEXT. 15 A. Ground-fault protection at the receptacle",
-        "es": "A cargo de NEXT. 15 A. Protección de falla a tierra en el contacto"
+        "en": "By NEXT. Ground-fault (GFCI) at the receptacle",
+        "es": "A cargo de NEXT. Falla a tierra (GFCI) en el contacto"
       },
       "knockout": "TOP-A",
       "goes_next": {
-        "en": "Up into the attic, straight to the service receptacle near the furnace. It does not pass through the furnace disconnect. By NEXT.",
-        "es": "Sube al ático, directo al contacto de servicio junto al calefactor. No pasa por el desconectador del calefactor. A cargo de NEXT."
+        "en": "Attic, to the service receptacle by the furnace, not through its disconnect. By NEXT.",
+        "es": "Ático, al contacto junto al calefactor, sin pasar por su desconectador. Por NEXT."
+      },
+      "breaker_short": {
+        "en": "by NEXT",
+        "es": "por NEXT"
+      },
+      "panel_label": {
+        "en": "Attic service receptacle only",
+        "es": "Solo contacto de servicio del ático"
+      },
+      "cable_short": "14/2",
+      "row_note": {
+        "en": "NEXT lands it: the project spec gives spaces 15 and 16 to NEXT.",
+        "es": "Lo conecta NEXT: la especificación del proyecto asigna los espacios 15 y 16 a NEXT."
       }
     },
     {
@@ -2529,7 +2866,7 @@
       "color_hex": "#84613a",
       "amps": 20,
       "poles": 1,
-      "cable": "12/2 NM-B (yellow), proposed",
+      "cable": "12/2 NM-B (yellow)",
       "cable_type": "12/2",
       "breaker_type": "Proposed 20A single-pole; confirm required protection and compatible model",
       "eaton_breaker_sku": null,
@@ -2546,23 +2883,32 @@
       ],
       "room_junction_status": "proposed_accessible; position and fit unresolved",
       "homerun_route": "Dining Subpanel to the dining room junction box on the attic spine (not placed), then D1 to D4.",
-      "status_basis": "Electrician's recommendation within the owner's range of one or two circuits (RUL-20261204-25). Not an owner lock. If the owner chooses one circuit, this space becomes a spare",
+      "status_basis": "Recommended by the electrical specialist (two circuits) inside the owner range of one or two, RUL-20261204-25. Basis: CEC 210.52(B)(1) and (B)(2), 220.41, 210.12(B). Tisa has not accepted it yet. If she chooses one circuit, this space becomes a spare",
       "short_label": {
         "en": "Dining outlets",
-        "es": "Comedor",
-        "ru": "Столовая"
+        "es": "Contactos comedor",
+        "ru": "Розетки столовой"
       },
       "breaker_plain": {
-        "en": "Arc-fault breaker (AFCI), proposed. Confirm the model",
-        "es": "Interruptor de falla de arco (AFCI), propuesto. Confirmar el modelo"
+        "en": "Arc-fault (AFCI), proposed",
+        "es": "Falla de arco (AFCI), propuesto"
       },
       "knockout": "TOP-G",
       "goes_next": {
-        "en": "Up into the attic, to the dining room junction box on the attic spine (position not set), then down to the four dining room receptacles. No wire pull before inspection (hold).",
-        "es": "Sube al ático, a la caja de conexiones del comedor sobre la troncal (posición sin definir), y baja a los cuatro contactos del comedor. No tender cable antes de la inspección (pausa)."
+        "en": "Attic dining junction box (not placed), then D1 to D4. No wire pull yet (hold).",
+        "es": "Ático, caja del comedor (sin ubicar), luego D1 a D4. Aún no tender cable (pausa)."
       },
       "code_ref": "Electrician's note, code text not opened in this session: 2025 CEC 210.52(B)(1) and (B)(2) (dining room wall receptacles on a 20 A small-appliance circuit that serves no other rooms); 210.12(B) AFCI. Also cited in electrical/SPEC.md line 54.",
-      "if_owner_chooses_one": "Space 17 becomes a spare and D1 to D4 need a code-checked home (circuit 10 or a kitchen counter circuit) before that is drawn."
+      "if_owner_chooses_one": "Space 17 becomes a spare and D1 to D4 move onto a kitchen counter circuit (the only other circuit CEC 210.52(B) allows for dining room receptacles).",
+      "breaker_short": {
+        "en": "arc-fault",
+        "es": "falla de arco"
+      },
+      "panel_label": {
+        "en": "Dining room receptacles",
+        "es": "Contactos del comedor"
+      },
+      "cable_short": "12/2"
     },
     {
       "space": 18,
@@ -2588,16 +2934,24 @@
         "ru": "Резерв"
       },
       "breaker_plain": {
-        "en": "No breaker",
-        "es": "Sin interruptor"
+        "en": "None",
+        "es": "Ninguno"
       },
       "status_basis": "RUL-20261204-25: three room-receptacle circuits rejected; 18 returns to spare",
       "knockout": null,
       "goes_next": {
-        "en": "Empty space. No cable, no knockout. Three room-receptacle circuits were rejected by the owner (RUL-20261204-25).",
-        "es": "Espacio vacío. Sin cable ni orificio. La dueña rechazó tres circuitos de contactos (RUL-20261204-25)."
+        "en": "No cable.",
+        "es": "Sin cable."
       },
-      "devices": []
+      "devices": [],
+      "panel_label": {
+        "en": "Spare",
+        "es": "Reserva"
+      },
+      "row_note": {
+        "en": "Three room-receptacle circuits were rejected by the owner (RUL-20261204-25).",
+        "es": "La dueña rechazó tres circuitos de contactos (RUL-20261204-25)."
+      }
     },
     {
       "space": 19,
@@ -2623,16 +2977,24 @@
         "ru": "Резерв"
       },
       "breaker_plain": {
-        "en": "No breaker",
-        "es": "Sin interruptor"
+        "en": "None",
+        "es": "Ninguno"
       },
       "status_basis": "Spare space",
       "knockout": null,
       "goes_next": {
-        "en": "Empty space. No cable, no knockout. A cable leg for a future bidet is left ready at the bathroom junction box.",
-        "es": "Espacio vacío. Sin cable ni orificio. Queda listo un tramo para un bidé futuro en la caja de conexiones del baño."
+        "en": "No cable.",
+        "es": "Sin cable."
       },
-      "devices": []
+      "devices": [],
+      "panel_label": {
+        "en": "Spare",
+        "es": "Reserva"
+      },
+      "row_note": {
+        "en": "A cable leg for a future bidet is left ready at the bathroom junction box.",
+        "es": "Queda listo un tramo para un bidé futuro en la caja de conexiones del baño."
+      }
     },
     {
       "space": 20,
@@ -2658,16 +3020,20 @@
         "ru": "Резерв"
       },
       "breaker_plain": {
-        "en": "No breaker",
-        "es": "Sin interruptor"
+        "en": "None",
+        "es": "Ninguno"
       },
       "status_basis": "Spare space",
       "knockout": null,
       "goes_next": {
-        "en": "Empty space. No cable, no knockout.",
-        "es": "Espacio vacío. Sin cable ni orificio."
+        "en": "No cable.",
+        "es": "Sin cable."
       },
-      "devices": []
+      "devices": [],
+      "panel_label": {
+        "en": "Spare",
+        "es": "Reserva"
+      }
     }
   ],
   "existing_panel_reused_circuits": {
@@ -4538,7 +4904,7 @@
           "electrical_connection_status": "proposed_re_feed_existing_connection_unverified"
         }
       ],
-      "owner_crew_attic_lighting_devices_note": "Hatch switch and the two attic lights are on lighting circuit 9 (owner crew scope), not NEXT. Moved out of next_hvac_devices 2026-12-06; whole-unit-elec-guide.js reads both lists."
+      "owner_crew_attic_lighting_devices_note": "Hatch switch and the two attic lights are on lighting circuit 9 (owner crew scope), not NEXT. Moved out of next_hvac_devices 2026-12-06. No script in this repo read next_hvac_devices when checked that day."
     }
   },
   "rev_r9_hardware_bom_zero_prices": {
@@ -5373,7 +5739,7 @@
         "fill",
         "whether cable is pulled now or later"
       ],
-      "material": "ENT (smurf tube), owner direction 2026-12-04 19:58 PT (\"we want to use smurf tube\", RUL-20261204-30). HOLD before install: San Francisco Electrical Code 362.10 as amended reads as allowing ENT only in concrete. The inspector decides. Confirm with the inspector before this tube is installed in a wood-framed wall.",
+      "material": "Spare raceway in metal conduit (EMT): recommended, not yet accepted. Owner words 2026-12-06 (RUL-20261206-12): \"we will probably need metal conduit then. include this in the plan\". Attic portion: spare raceway · metal conduit (EMT) · size not chosen. Wall drop: spare raceway · metal conduit (EMT) · size not chosen · set before this bay is closed. Spare raceway is metal conduit. No smurf tube (ENT) in a wall or the attic. Still to be designed: route, attic end, count, size, fittings and panel entry. Earlier owner sentence: \"we want to use smurf tube\" (RUL-20261204-30).",
       "code_refs": [
         "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_building/0-0-0-84963",
         "https://sfbos.org/sites/default/files/o0228-25.pdf"
@@ -6502,9 +6868,9 @@
         "ru": "Корпус щитка столовой Eaton BRP20L125G (20 мест) на объекте; стены кухни открыты до стоек при черновом поле. Линии старого щита выводятся из работы, кроме света в кладовой прачечной: он остаётся на своей существующей линии."
       },
       "mission": {
-        "en": "Rough in the Dining Subpanel circuits in the one panel schedule (sheet E-02A): spaces 1 to 10 and 12 to 14 by the crew, 15 and 16 by NEXT, 17 proposed. Spares 11, 18, 19 and 20 stay empty. Zero double-GFCI conflicts.",
-        "es": "Instalar en obra negra los circuitos del Subtablero del Comedor según la única tabla del tablero (hoja E-02A): espacios 1 a 10 y 12 a 14 por la cuadrilla, 15 y 16 por NEXT, 17 propuesto. Las reservas 11, 18, 19 y 20 quedan vacías. Cero doble GFCI.",
-        "ru": "Черновой монтаж линий щитка столовой по единой таблице щитка (лист E-02A): места 1–10 и 12–14 — бригада, 15 и 16 — NEXT, 17 — предложение. Резервы 11, 18, 19 и 20 остаются пустыми. Без двойных УЗО."
+        "en": "Rough in the Dining Subpanel circuits in the one panel schedule (sheet E-02A): spaces 1 to 10 and 12 to 14 by the crew, 15 and 16 by NEXT, and proposed space 17. Spares 11, 18, 19 and 20 stay empty. Zero double-GFCI conflicts.",
+        "es": "Instalar en obra negra los circuitos del Subtablero del Comedor según la única tabla del tablero (hoja E-02A): espacios 1 a 10 y 12 a 14 por la cuadrilla, 15 y 16 por NEXT, y el espacio 17 propuesto. Las reservas 11, 18, 19 y 20 quedan vacías. Cero doble GFCI.",
+        "ru": "Черновой монтаж линий щитка столовой по единой таблице щитка (лист E-02A): места 1–10 и 12–14 — бригада, 15 и 16 — NEXT, место 17 — предложение. Резервы 11, 18, 19 и 20 остаются пустыми. Без двойных УЗО."
       },
       "hard_stops": {
         "en": "STOP: (1) No wire pull for the room receptacle circuits (#10 and proposed #17) before rough inspection; (2) Zero screws or cables in Kitchen East 13–27.5 in N x 53\"–121.5\" AFF (53\"–77\" tub + 77\"–121.5\" 1/16\" steel-plate riser behind E-U2) behind Subpanel, and hold side notches until NEXT feeder check; (3) Hold Door 4 hatch cut and South 87 vs 90 in box fastening.",
@@ -7229,7 +7595,7 @@
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
     "spec_sha256_12": "0c310f6da0fc",
-    "source_generation": "1b8ad45a11a72598"
+    "source_generation": "905a9e60b77cf24d"
   },
   "status_sync": {
     "status_now_watermark": "2026-12-04 19:13 PT",
@@ -7332,7 +7698,7 @@
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
     "spec_sha256_12": "0c310f6da0fc",
-    "source_generation": "1b8ad45a11a72598"
+    "source_generation": "905a9e60b77cf24d"
   },
   "active_holds": [
     "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded ove"

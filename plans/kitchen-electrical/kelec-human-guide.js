@@ -1513,7 +1513,7 @@
     var activeDev = devById(state.selectedDevice);
     var html = renderBackToStepsStrip() + '<section class="u4h-card">' +
       '<h1 class="u4h-title">' + esc(t("Kitchen Cable Pull Map & Circuits #1–#9 (Subpanel)", "Mapa de Tendido de Cables y Circuitos #1–#9 (Subtablero)", "Карта протяжки кабелей и линии #1–#9")) + '</h1>' +
-      '<p class="u4h-sub">' + esc(t("Tap any circuit pill below to isolate its complete orthogonal path from Subpanel (15 Active + 5 Spares) through Attic 42 cu in J-Boxes to final boxes.", "Toca un circuito para aislar su ruta ortogonal completa desde el Subtablero (15 Activos + 5 Libres) hasta sus cajas.", "Выберите номер линии для подсветки полной трассы от щита.")) + '</p>' +
+      '<p class="u4h-sub">' + esc(t("Tap any circuit pill below to isolate its complete orthogonal path from Subpanel (16 circuits + 4 spares) through Attic 42 cu in J-Boxes to final boxes.", "Toca un circuito para aislar su ruta ortogonal completa desde el Subtablero (16 circuitos + 4 reservas) hasta sus cajas.", "Выберите номер линии для подсветки полной трассы от щита.")) + '</p>' +
       '<div class="u4h-pill-group" style="margin:10px 0;">' +
         '<button type="button" class="u4h-pill' + (state.circuitFilter === "ALL" ? " is-active" : "") + '" data-cfilt="ALL">' + esc(t("All 9 Circuits", "Los 9 Circuitos", "Все 9 линий")) + '</button>';
     CIRCUITS.forEach(function (c) {

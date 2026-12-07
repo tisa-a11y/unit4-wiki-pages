@@ -11,9 +11,9 @@
     "kEn": "Subpanel circuits",
     "kEs": "Circuitos en subtablero",
     "kRu": "Линии в щитке",
-    "vEn": "15 Active (#1–#10, #12 SMOKE-LT, #13–#16) + 5 Open Spares (#11, #17–#20)",
-    "vEs": "15 Activos (#1–#10, #12 SMOKE-LT, #13–#16) + 5 Reservas (#11, #17–#20)",
-    "vRu": "15 активных (#1–#10, #12 SMOKE-LT, #13–#16) + 5 резервов (#11, #17–#20)"
+    "vEn": "16 circuits (#1–#10, #12–#17; #17 proposed) + 4 spares (#11, #18–#20)",
+    "vEs": "16 circuitos (#1–#10, #12–#17; #17 propuesto) + 4 reservas (#11, #18–#20)",
+    "vRu": "16 линий (#1–#10, #12–#17; #17 предложена) + 4 резерва (#11, #18–#20)"
   },
   {
     "kEn": "Reference Sheets (Rev R9)",
@@ -27,8 +27,8 @@
     "kEn": "Active holds",
     "kEs": "Pausas activas",
     "kRu": "Активные паузы",
-    "vEn": "Non-kitchen #10 ENT · Subpanel feeder/notch · Door 4 hatch & South CL",
-    "vEs": "ENT #10 fuera de cocina · Alimentador/muescas · Escotilla Puerta 4 y Eje Sur",
-    "vRu": "Гофра ENT #10 · Ввод/вырезы щитка · Люк Двери 4 и ось южного окна"
+    "vEn": "Room receptacle wire pull (#10, #17) · Subpanel feeder/notch · Door 4 hatch & South CL",
+    "vEs": "Tendido de contactos (#10, #17) · Alimentador/muescas · Escotilla Puerta 4 y Eje Sur",
+    "vRu": "Протяжка розеточных линий (#10, #17) · Ввод/вырезы щитка · Люк Двери 4 и ось южного окна"
   }
 ]

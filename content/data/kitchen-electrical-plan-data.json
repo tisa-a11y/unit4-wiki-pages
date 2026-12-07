@@ -1018,10 +1018,10 @@
       },
       "nm_b_14_3_cu": {
         "circuits": [
-          "0 ft needed inside Kitchen #9 (Lutron wireless sink remote eliminates 3-way 14/3); 250-ft 14/3 roll Lowe's #6240743 is retained on site for Space #12 SMOKE-LT ceiling-dropped 120V interconnected Smoke/CO chain via JB-SMOKE-LT"
+          "0 ft needed inside Kitchen #9 (Lutron wireless sink remote eliminates 3-way 14/3); 250-ft 14/3 roll Lowe's #6240743 is retained on site for Space #12 smoke/CO alarms ceiling-dropped 120V interconnected Smoke/CO chain via JB-SMOKE-LT"
         ],
         "net_ft_default_wireless": 0.0,
-        "return_watch_note": "0 ft used in Kitchen #9; keep 1x 250 ft roll Lowe's #6240743 on site for Space #12 SMOKE-LT interconnected 120V Smoke/CO drops (SFHC §911)"
+        "return_watch_note": "0 ft used in Kitchen #9; keep 1x 250 ft roll Lowe's #6240743 on site for Space #12 smoke/CO alarms interconnected 120V Smoke/CO drops (SFHC §911)"
       }
     },
     "kitchen_boxes_and_devices": {
@@ -2806,9 +2806,9 @@
         "ru": "Корпус щита столовой Eaton BRP20L125G (20 мест) на объекте; стены кухни открыты до стоек при черновом поле; старый свет и розетки остаются на существующем щите."
       },
       "mission": {
-        "en": "Rough in 14 new circuits (#1–#10, #13–#16) along orthogonal bore bands and attic joist spines while leaving 5 open spares (#11, #17–#20; #12 = SMOKE-LT via JB-SMOKE-LT) and zero double-GFCI conflicts.",
-        "es": "Instalar 15 circuitos activos (#1–#10, #12 SMOKE-LT, #13–#16) por franjas ortogonales y vigas del ático dejando 5 reservas libres (#11, #17–#20) y cero doble GFCI.",
-        "ru": "Проложить 14 новых линий (#1–#10, #13–#16) по ортогональным трассам стоек и балкам чердака, оставив 6 резервов (#11, #12, #17–#20)."
+        "en": "Rough in the Dining Subpanel circuits in the one panel schedule (whole-unit electrical sheet E-02A): spaces 1 to 10 and 12 to 14 by the crew, 15 and 16 by NEXT, and proposed space 17. Spare spaces stay empty. Zero double-GFCI conflicts.",
+        "es": "Instalar en obra negra los circuitos del Subtablero del Comedor según la única tabla del tablero (hoja E-02A del plano eléctrico): espacios 1 a 10 y 12 a 14 por la cuadrilla, 15 y 16 por NEXT, y el espacio 17 propuesto. Los espacios de reserva quedan vacíos. Cero doble GFCI.",
+        "ru": "Черновой монтаж линий щитка столовой по единой таблице щитка (лист E-02A): места 1–10 и 12–14 — бригада, 15 и 16 — NEXT, место 17 — предложение. Резервные места остаются пустыми."
       },
       "hard_stops": {
         "en": "STOP: (1) Zero wire inside #10 closed-wall blue ENT before rough inspection; (2) Zero screws or cables in Kitchen East 13–27.5 in N x 53\"–121.5\" AFF (53\"–77\" tub + 77\"–121.5\" 1/16\" steel-plate riser behind E-U2) behind Subpanel, and hold side notches until NEXT feeder check; (3) Hold Door 4 hatch cut and South 87 vs 90 in box fastening.",

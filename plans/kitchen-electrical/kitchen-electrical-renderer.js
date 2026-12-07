@@ -31,7 +31,7 @@
     return patterns.some((rx) => rx.test(s));
   }
 
-  /* Allowed room / electrical seed matching kitchen/kitchen-electrical-plan-data.json (15 Active + 5 Spares) */
+  /* Allowed room / electrical seed matching kitchen/kitchen-electrical-plan-data.json (16 circuits + 4 spares) */
   const BASE_SLOTS = [
     { space: 1, id: 'SA-A', group: 'kitchen', amps: 20, poles: 1, breaker_en: '20A AFCI + Slim GFCI @ E1', breaker_es: '20A AFCI + GFCI en E1', cat: 'BRN120AFCS', cable: '12/2 Cu Yellow', gauge: '12/2', serves_en: 'East Counter Outlets (E1 LINE->LOAD -> E2)', serves_es: 'Contactos Cubierta Este (E1 LINE->LOAD -> E2)', route_en: 'East 48" bore band (<53")', route_es: 'Muro Este franja 48" (<53")', boxes: ['E1', 'E2'], base_ft: 18.0 },
     { space: 2, id: 'SA-B', group: 'kitchen', amps: 20, poles: 1, breaker_en: '20A AFCI + Slim GFCI @ S1', breaker_es: '20A AFCI + GFCI en S1', cat: 'BRN120AFCS', cable: '12/2 Cu Yellow', gauge: '12/2', serves_en: 'South Counter Outlets (S1 LINE->LOAD -> S2*)', serves_es: 'Contactos Cubierta Sur (S1 LINE->LOAD -> S2*)', route_en: 'Attic JB-KIT-SOUTH -> 24"W drop', route_es: 'Ático JB-KIT-SOUTH -> bajada 24"O', boxes: ['S1', 'S2'], base_ft: 30.0 },
@@ -121,7 +121,7 @@
     en: {
       doc_title: 'Kitchen Electrical & Subpanel Plan — Unit 4',
       hdr_title: 'Kitchen Electrical Walk-In Plan (Rev R9)',
-      hdr_sub: 'True 1:1 Unit 4 Geometry · 15 Active Subpanel Circuits (#1–#10, #12–#16) + 5 Open Spares (#11, #17–#20)',
+      hdr_sub: 'True 1:1 Unit 4 Geometry · 16 Subpanel circuits (#1–#10, #12–#17; #17 proposed) + 4 spares (#11, #18–#20)',
       back_room: '← Back to Kitchen Page',
       link_floor_plan: 'Kitchen Floor Plan →',
       link_west_hood: 'West Range & Hood Wall →',
@@ -205,7 +205,7 @@
       ],
       concept_disc: '<strong>Site Photo vs. Scale Plan:</strong> Photo shows the actual open-stud kitchen wall. Always pull box heights and bore bands from this uniform true-scale drawing and confirm finished-floor thickness (+t) before fastening boxes.',
       panel_sched_title: 'Subpanel — Eaton BRP20L125G 20-Space Schedule (Tap Any Space to Highlight Routes)',
-      panel_counts: '9 Kitchen · 6 Unit · 5 Spares',
+      panel_counts: '9 Kitchen · 7 Unit · 4 Spares',
       flt_all: 'All 20 Spaces',
       flt_kit: 'Kitchen Only (1–9)',
       flt_unit: 'Other Unit Spaces (10–20)',
@@ -278,7 +278,7 @@
     es: {
       doc_title: 'Plano Eléctrico de Cocina y Subtablero — Unidad 4',
       hdr_title: 'Plan Eléctrico Paso a Paso de Cocina (Rev R9)',
-      hdr_sub: 'Escala Real 1:1 · 15 Circuitos Activos en Subtablero (#1–#10, #12–#16) + 5 Espacios Libres (#11, #17–#20)',
+      hdr_sub: 'Escala Real 1:1 · 16 circuitos en el Subtablero (#1–#10, #12–#17; #17 propuesto) + 4 reservas (#11, #18–#20)',
       back_room: '← Volver a Página Cocina',
       link_floor_plan: 'Planta de Cocina →',
       link_west_hood: 'Muro Oeste Estufa y Campana →',
@@ -362,7 +362,7 @@
       ],
       concept_disc: '<strong>Foto de Obra vs. Plano a Escala:</strong> La foto muestra el muro abierto real. Marca siempre alturas de cajas y perforaciones con este plano a escala uniforme confirmando el espesor del piso (+t).',
       panel_sched_title: 'Subtablero — Eaton BRP20L125G 20 Espacios (Toca Cualquier Espacio para Resaltar Rutas)',
-      panel_counts: '9 Cocina · 6 Unidad · 5 Reservas',
+      panel_counts: '9 Cocina · 7 Unidad · 4 Reservas',
       flt_all: 'Los 20 Espacios',
       flt_kit: 'Solo Cocina (1–9)',
       flt_unit: 'Otros Unidad (10–20)',
@@ -1485,7 +1485,7 @@
       /* Top Header Vertical Conduit/Cable Exit (Attic Route) vs Side-Entry Hold */
       el('line', { x1: pxDin(panelCenterX), y1: oy, x2: pxDin(panelCenterX), y2: py(75.5), stroke: '#16a34a', 'stroke-width': 3.5, 'stroke-dasharray': '6,3' }, svg);
       el('rect', { x: pxDin(panelCenterX) - 78, y: py(96) - 10, width: 156, height: 13, rx: 3, fill: '#ffffff', stroke: '#86efac', 'stroke-width': 1 }, svg);
-      txt(pxDin(panelCenterX), py(96), lang === 'es' ? '✓ SALIDA VERTICAL AL ÁTICO (15 CIRCUITOS)' : '✓ VERTICAL EXIT TO ATTIC (15 CIRCUITS)', { 'text-anchor': 'middle', 'font-size': 8.0, 'font-weight': 800, fill: '#15803d' }, svg);
+      txt(pxDin(panelCenterX), py(96), lang === 'es' ? '✓ SALIDA VERTICAL AL ÁTICO' : '✓ VERTICAL EXIT TO ATTIC', { 'text-anchor': 'middle', 'font-size': 8.0, 'font-weight': 800, fill: '#15803d' }, svg);
 
       /* Side-entry Hold Badge w/ Leader Arrow to Right Side of Panel */
       const badgeW = 30 * S;
@@ -1750,7 +1750,7 @@
       lang === 'es' ? 'Escala Uniforme X = Y · Toca Espacios 1–9 (Cocina) o 10–20 (Unidad) · Cero Precios' : 'Uniform True Scale X = Y · Tap Spaces 1–9 (Kitchen) or 10–20 (Unit) to Highlight Routes · Zero Prices',
       selectedCircuit
         ? `${lang === 'es' ? 'ACTIVO:' : 'ACTIVE:'} ${selectedCircuit}`
-        : (lang === 'es' ? '9 COCINA · 6 UNIDAD · 5 RESERVAS' : '9 KITCHEN · 6 UNIT · 5 SPARES'),
+        : (lang === 'es' ? '9 COCINA · 7 UNIDAD · 4 RESERVAS' : '9 KITCHEN · 7 UNIT · 4 SPARES'),
       true
     );
 

@@ -70,7 +70,7 @@
               const disclosure = document.createElement("details");
               disclosure.className = "panel-directory";
               const caption = document.createElement("summary");
-              caption.textContent = translate("Circuit directory and field knockout record", "Directorio y registro de orificios en obra", "Перечень цепей и запись фактических вводов");
+              caption.textContent = translate("The schedule: all 20 spaces", "La tabla: los 20 espacios", "Таблица: все 20 мест");
               disclosure.append(caption);
               for (const part of directory.children) {
                 if (!part.matches("header, footer")) disclosure.append(document.importNode(part, true));
@@ -78,6 +78,22 @@
               body.querySelector("a[href='#E-02A-directory']")?.parentElement.remove();
               body.querySelector("footer")?.remove();
               body.append(disclosure);
+            }
+            for (const [extraId, en, es, ru] of [
+              ["E-02A-notes", "Owner decisions, holds and the room receptacle recommendation", "Decisiones de la dueña, pausas y recomendación de contactos", "Решения владелицы, паузы и рекомендация по розеткам"],
+              ["E-02A-field", "Look and write down before any cable goes in", "Ver y anotar antes de meter cualquier cable", "Осмотреть и записать до прокладки кабеля"]
+            ]) {
+              const extra = doc.getElementById(extraId);
+              if (!extra) continue;
+              const more = document.createElement("details");
+              more.className = "panel-directory";
+              const cap = document.createElement("summary");
+              cap.textContent = translate(en, es, ru);
+              more.append(cap);
+              for (const part of extra.children) {
+                if (!part.matches("header, footer")) more.append(document.importNode(part, true));
+              }
+              body.append(more);
             }
           }
           if (id === "E-06A") body.classList.add("branch-overview");
@@ -122,16 +138,8 @@
                   trace.classList.toggle("panel-selected", Number(trace.dataset.panelSpace) === space);
                 }
                 result.textContent = "";
-                if (space === null) {
-                  delete map.dataset.selectedBank;
-                  return;
-                }
-                map.dataset.selectedBank = space % 2 ? "left" : "right";
-                const bank = space % 2 ? translate("left", "izquierda", "слева") : translate("right", "derecha", "справа");
-                const zone = space <= 9 ? translate("upper kitchen entry zone △", "zona superior de cocina △", "верхняя зона кухни △") : translate("upper room/attic entry zone □", "zona superior de cuartos y ático □", "верхняя зона комнат и чердака □");
-                result.textContent = row.cells[1].textContent.split(" · ")[0] + " → " + zone + " → " +
-                  translate("proposed row ", "fila propuesta ", "предлагаемый ряд ") + Math.ceil(space / 2) + ", " + bank + " · " +
-                  translate("space ", "espacio ", "место ") + space;
+                if (space === null) return;
+                result.textContent = row.dataset.panelFind || "";
               });
             } else {
               table.before(picker);
@@ -141,7 +149,7 @@
           if (lang === "ru") {
             const summary = document.createElement("p");
             const meanings = {
-              "E-02A": "Маркируйте кабели по цепи и назначению. Фактические вводы и клеммы ещё предстоит определить. Вводы на один или два кабеля подбираются по маркировке. Заказаны вводы ½ и ¾ дюйма, модель и получение не подтверждены. Сейчас канал до щита остаётся пустым. Позднее предусмотрен кабель NM-B (Romex). Материал пока не выбран. Раздел 362.10 Сан-Франциско не подтверждает допустимость ENT для предложенного пути в деревянном каркасе. Количество, размеры, маршрут и доступные концы ещё не определены.",
+              "E-02A": "Щиток столовой. Слева — места автоматов по единой таблице щитка, справа — предлагаемые вводы кабелей; реальные отверстия корпуса ещё не записаны на объекте. Резервная труба: металлическая (EMT), размер не выбран; гофротрубу (ENT) в стене и на чердаке не ставить.",
               "E-04A": "Сначала проверьте, можно ли сохранить существующее отверстие, особенно в плинтусе. Для нового отверстия в полосе 4 дюйма расположите лицевую пластину горизонтально между фактическими краями. Сначала отметьте розетку и найдите ту же полость сверху; затем выберите проход с чердака или местное вскрытие. Высота 18 дюймов относится только к розетке в шкафу прачечной.",
               "E-06A-kitchen": "Чердачные линии кухни: через западную коробку — 3, 7 и 8; южную — 2, 5 и 6; коробку освещения — 9. Восточные линии 1 и 4 идут по стене.",
               "E-06A-routes": "На схемах показаны независимые линии розеток, ванной, прачечной и чердачного оборудования.",

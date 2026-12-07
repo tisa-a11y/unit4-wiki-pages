@@ -80,3 +80,19 @@ u4-master-details h2{margin:0 0 .6rem;font-size:1.1rem}
 .master-detail-body.kitchen-route-atlas .kitchen-planes svg{min-width:0;width:100%;height:auto;max-height:17rem}
 .master-detail-body.kitchen-route-atlas article{border-top:2px solid #698171;padding-top:.4rem}
 @media(max-width:800px){.master-detail-body.kitchen-route-atlas .kitchen-planes{grid-template-columns:1fr}}
+
+/* Dining Subpanel panel view (drawn by tools/panel_view.py) */
+.master-detail-body .pv-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:start}
+.master-detail-body .pv-grid svg{width:100%;height:auto;display:block}
+.master-detail-body .pv-legend{display:flex;flex-wrap:wrap;gap:.3rem .9rem;align-items:center;font-size:.85rem;margin:.5rem 0}
+.master-detail-body .pv-table{border-collapse:collapse;width:100%;min-width:640px;font-size:.85rem}
+.master-detail-body .pv-table th,.master-detail-body .pv-table td{border:1px solid #9fb0a8;padding:.2rem .35rem;text-align:left;vertical-align:top}
+.master-detail-body .pv-table-wrap{overflow-x:auto}
+.master-detail-body .pv-swipe{display:none}
+.master-detail-body .pv-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.master-detail-body .pv-notes .pv-row,.master-detail-body .pv-count .pv-row{font-size:.8rem;color:#3b4541;overflow-wrap:anywhere}
+.master-detail-body .pv-steps{columns:2;column-gap:1.2rem;padding-left:1.2rem}
+.master-detail-body .pv-steps li{break-inside:avoid;margin:0 0 .6rem}
+.master-detail-body .pv-blank{display:block;height:1.3rem;border-bottom:1px solid #59635f;margin:0 0 .3rem}
+.master-detail-body .pv-notes .pv-rec,.master-detail-body .pv-race{border:1.5px dashed #6b4e00;padding:.2rem .4rem}
+@media (max-width:760px){.master-detail-body .pv-grid,.master-detail-body .pv-notes{grid-template-columns:minmax(0,1fr)}.master-detail-body .pv-steps{columns:1}.master-detail-body .pv-cell{overflow-x:auto}.master-detail-body .pv-swipe{display:block;font-size:.85rem;margin:0 0 .3rem}.master-detail-body.panel-map-sheet .panel-front-map.pv-grid svg,.master-detail-body .pv-grid svg{min-width:540px}}

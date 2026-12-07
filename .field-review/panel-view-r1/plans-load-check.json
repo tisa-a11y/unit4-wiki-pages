@@ -1,0 +1,154 @@
+{
+ "whole-unit-electrical desktop": {
+  "accepted_input": [],
+  "errors": [],
+  "blocked_outside_calls": [
+   "https://mac-mini.tailcf4007.ts.net/api/unit4/plans/whole-unit-electrical",
+   "https://mac-mini.tailcf4007.ts.net:8444/api/unit4/plans/whole-unit-electrical"
+  ],
+  "data_requests": [
+   [
+    200,
+    "/content/data/whole-unit-electrical-master-data.json?t=1796601686621"
+   ],
+   [
+    200,
+    "/documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.html"
+   ]
+  ],
+  "count_sentence_seen": true,
+  "old_count_seen": false,
+  "stale_tokens": [],
+  "has_dining_room_receptacles": true,
+  "has_smoke_alarms_only": true,
+  "master_detail": {
+   "spaces": 20,
+   "rows": 20,
+   "details": [
+    "The schedule: all 20 spaces",
+    "Owner decisions, holds and the room receptacle recommendation",
+    "Look and write down before any cable goes in"
+   ],
+   "steps": 9,
+   "raceway": "Spare raceway to the Dining Subpanel. Spare raceway is metal conduit. No smurf tube (ENT) in a wall or the attic. Attic portion: spare raceway \u00b7 metal conduit (EMT) \u00b7 size not chosen. Wall drop: spare raceway \u00b7 metal conduit (EMT) \u00b7 size not chosen \u00b7 set before this bay is closed. Where EMT cannot be placed: one concealed piece of flexible metal conduit (FMC), 6 ft or less. Metal conduit per owner, 2026-12-06. Type EMT recommended, not yet accepted. Still to be designed: route, attic end, count, size, fittings and panel entry. [RUL-20261206-12; RUL-20261204-11; RUL-20261204-30; SF-ENT-CODE-QUESTION-FINISH-R2.md]",
+   "find": true
+  }
+ },
+ "whole-unit-electrical phone": {
+  "accepted_input": [],
+  "errors": [],
+  "blocked_outside_calls": [
+   "https://mac-mini.tailcf4007.ts.net/api/unit4/plans/whole-unit-electrical",
+   "https://mac-mini.tailcf4007.ts.net:8444/api/unit4/plans/whole-unit-electrical"
+  ],
+  "data_requests": [
+   [
+    200,
+    "/content/data/whole-unit-electrical-master-data.json?t=1796601688310"
+   ],
+   [
+    200,
+    "/documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.html"
+   ]
+  ],
+  "count_sentence_seen": true,
+  "old_count_seen": false,
+  "stale_tokens": [],
+  "has_dining_room_receptacles": true,
+  "has_smoke_alarms_only": true,
+  "master_detail": {
+   "spaces": 20,
+   "rows": 20,
+   "details": [
+    "The schedule: all 20 spaces",
+    "Owner decisions, holds and the room receptacle recommendation",
+    "Look and write down before any cable goes in"
+   ],
+   "steps": 9,
+   "raceway": "Spare raceway to the Dining Subpanel. Spare raceway is metal conduit. No smurf tube (ENT) in a wall or the attic. Attic portion: spare raceway \u00b7 metal conduit (EMT) \u00b7 size not chosen. Wall drop: spare raceway \u00b7 metal conduit (EMT) \u00b7 size not chosen \u00b7 set before this bay is closed. Where EMT cannot be placed: one concealed piece of flexible metal conduit (FMC), 6 ft or less. Metal conduit per owner, 2026-12-06. Type EMT recommended, not yet accepted. Still to be designed: route, attic end, count, size, fittings and panel entry. [RUL-20261206-12; RUL-20261204-11; RUL-20261204-30; SF-ENT-CODE-QUESTION-FINISH-R2.md]",
+   "find": true
+  }
+ },
+ "dining-subpanel desktop": {
+  "accepted_input": [
+   {
+    "file": "whole-unit-electrical-master-data.json",
+    "base_rev": "R9.3",
+    "component": "printed-guide"
+   }
+  ],
+  "errors": [],
+  "blocked_outside_calls": [
+   "https://mac-mini.tailcf4007.ts.net/api/unit4/plans/whole-unit-electrical",
+   "https://mac-mini.tailcf4007.ts.net:8444/api/unit4/plans/whole-unit-electrical"
+  ],
+  "data_requests": [
+   [
+    200,
+    "/content/data/whole-unit-electrical-master-data.json?t=1796601689459"
+   ],
+   [
+    200,
+    "/documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.html"
+   ]
+  ],
+  "count_sentence_seen": true,
+  "old_count_seen": false,
+  "stale_tokens": [],
+  "has_dining_room_receptacles": true,
+  "has_smoke_alarms_only": true,
+  "master_detail": {
+   "spaces": 20,
+   "rows": 20,
+   "details": [
+    "The schedule: all 20 spaces",
+    "Owner decisions, holds and the room receptacle recommendation",
+    "Look and write down before any cable goes in"
+   ],
+   "steps": 9,
+   "raceway": "Spare raceway to the Dining Subpanel. Spare raceway is metal conduit. No smurf tube (ENT) in a wall or the attic. Attic portion: spare raceway \u00b7 metal conduit (EMT) \u00b7 size not chosen. Wall drop: spare raceway \u00b7 metal conduit (EMT) \u00b7 size not chosen \u00b7 set before this bay is closed. Where EMT cannot be placed: one concealed piece of flexible metal conduit (FMC), 6 ft or less. Metal conduit per owner, 2026-12-06. Type EMT recommended, not yet accepted. Still to be designed: route, attic end, count, size, fittings and panel entry. [RUL-20261206-12; RUL-20261204-11; RUL-20261204-30; SF-ENT-CODE-QUESTION-FINISH-R2.md]",
+   "find": true
+  }
+ },
+ "dining-subpanel phone": {
+  "accepted_input": [
+   {
+    "file": "whole-unit-electrical-master-data.json",
+    "base_rev": "R9.3",
+    "component": "printed-guide"
+   }
+  ],
+  "errors": [],
+  "blocked_outside_calls": [
+   "https://mac-mini.tailcf4007.ts.net/api/unit4/plans/whole-unit-electrical",
+   "https://mac-mini.tailcf4007.ts.net:8444/api/unit4/plans/whole-unit-electrical"
+  ],
+  "data_requests": [
+   [
+    200,
+    "/content/data/whole-unit-electrical-master-data.json?t=1796601691385"
+   ],
+   [
+    200,
+    "/documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.html"
+   ]
+  ],
+  "count_sentence_seen": true,
+  "old_count_seen": false,
+  "stale_tokens": [],
+  "has_dining_room_receptacles": true,
+  "has_smoke_alarms_only": true,
+  "master_detail": {
+   "spaces": 20,
+   "rows": 20,
+   "details": [
+    "The schedule: all 20 spaces",
+    "Owner decisions, holds and the room receptacle recommendation",
+    "Look and write down before any cable goes in"
+   ],
+   "steps": 9,
+   "raceway": "Spare raceway to the Dining Subpanel. Spare raceway is metal conduit. No smurf tube (ENT) in a wall or the attic. Attic portion: spare raceway \u00b7 metal conduit (EMT) \u00b7 size not chosen. Wall drop: spare raceway \u00b7 metal conduit (EMT) \u00b7 size not chosen \u00b7 set before this bay is closed. Where EMT cannot be placed: one concealed piece of flexible metal conduit (FMC), 6 ft or less. Metal conduit per owner, 2026-12-06. Type EMT recommended, not yet accepted. Still to be designed: route, attic end, count, size, fittings and panel entry. [RUL-20261206-12; RUL-20261204-11; RUL-20261204-30; SF-ENT-CODE-QUESTION-FINISH-R2.md]",
+   "find": true
+  }
+ }
+}
