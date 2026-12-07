@@ -5,6 +5,11 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-06 — Whole-unit electrical packets: walk-in playbook note prints OPEN (staged, not published)
+- **What:** the packet index (EN, ES) and `packets.json` no longer say the builder drawings replace the kitchen walk-in playbook or that it is marked superseded; they say it is not carried into a packet, with "OPEN: recommended the Kitchen electrical builder drawings replace it; not yet accepted". Index pages and packet E-3 ES (Spanish E-01 and E-06 now say Subtablero del Comedor) rebuilt.
+- **Why:** PR 22 re-review finding 1; [RUL-20261206-26].
+- **Bead:** unit4-d34.3. **SHA:** the commit that contains this entry.
+
 ## 2026-12-06 — Whole-unit electrical publish fixes: hero images, electrical checklist and roadmap (staged, not published)
 - **What:** the two E-01 preview images on the electrical page are re-rendered from the fixed E-01 sheet (no crew name, Dining Subpanel, room outlets on 10 and 17, 18 a spare, re-feeds OPEN); the Spanish E-01 and E-06 drawings say "SUBTABLERO DEL COMEDOR" instead of "SUBTABLERO (20-ESP)" (master ES PDF rebuilt, 16 pages). The electrical checklist and the roadmap no longer call for empty tube or ENT on 10: boxes for the new room outlets on 10 and 17, 12/2 Romex fished later; the laundry 14 line prints height OPEN: 38 in on the schedule, 18 in reported. Hold and inspection words on those lines unchanged.
 - **Why:** re-review of PR 19, findings 1 and 2 (publish scope); [RUL-20261206-21], [RUL-20261206-26].
