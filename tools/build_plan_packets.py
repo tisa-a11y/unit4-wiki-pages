@@ -50,8 +50,10 @@ WORDS = {
         "locked": "Locked on these sheets",
         "open": "Open on these sheets",
         "none": "None prints on these sheets.",
-        "summary": "Every open item and locked decision, in full: packet {key}, sheet “{title}”.",
-        "summary_here": "Every open item and locked decision, in full, is in this packet: sheet “{title}”.",
+        "summary": "Every open item and locked decision, in full: packet {key}, {sheets}.",
+        "summary_here": "Every open item and locked decision, in full, is in this packet: {sheets}.",
+        "sheet_one": "sheet “{a}”",
+        "sheet_many": "sheets {a} and “{b}”",
         "next": "Next",
         "open_next": "Open next: packet {key} · {title}.",
         "last": "This is the last packet of this set ({source}). The index lists every packet.",
@@ -81,8 +83,10 @@ WORDS = {
         "locked": "Fijado en estas hojas",
         "open": "Abierto en estas hojas",
         "none": "Ninguno se imprime en estas hojas.",
-        "summary": "Todos los puntos abiertos y las decisiones fijadas, completos: paquete {key}, hoja “{title}”.",
-        "summary_here": "Todos los puntos abiertos y las decisiones fijadas, completos, están en este paquete: hoja “{title}”.",
+        "summary": "Todos los puntos abiertos y las decisiones fijadas, completos: paquete {key}, {sheets}.",
+        "summary_here": "Todos los puntos abiertos y las decisiones fijadas, completos, están en este paquete: {sheets}.",
+        "sheet_one": "hoja “{a}”",
+        "sheet_many": "hojas {a} y “{b}”",
         "next": "Siguiente",
         "open_next": "Abre después: paquete {key} · {title}.",
         "last": "Este es el último paquete de este juego ({source}). El índice lista todos los paquetes.",
@@ -108,7 +112,7 @@ WORDS = {
 # The one wording each plan already uses for an open item, in each language.
 OPEN_RE = {
     "en": re.compile(r"OPEN: recommended .{3,500}?; not yet accepted"),
-    "es": re.compile(r"ABIERTO: se recomienda .{3,500}?; a[uú]n no aceptad[oa]s?"),
+    "es": re.compile(r"ABIERTO: se recomiendan? .{3,500}?; a[uú]n no aceptad[oa]s?"),
 }
 LOCKED_RE = re.compile(r"<strong>([^<]*(?:LOCKED: accepted|FIJADO: aceptado)[^<]*)</strong>")
 
@@ -212,22 +216,29 @@ def sheet_title(chunk: str, sid: str) -> str:
 
 
 def open_lines(chunks: list[str], lang: str) -> list[str]:
+    """Every distinct "OPEN: recommended ...; not yet accepted" sentence on the sheets, drawing text included
+    (a drawing may wrap the sentence over several lines)."""
     seen, out = set(), []
     for chunk in chunks:
-        for line in visible_text(chunk, keep_svg=False).split("\n"):
-            for m in OPEN_RE[lang].finditer(line):
-                key = m.group(0)
-                if key not in seen:
-                    seen.add(key)
-                    out.append(key)
+        text = re.sub(r"\s+", " ", visible_text(chunk, keep_svg=True))
+        for m in OPEN_RE[lang].finditer(text):
+            key = m.group(0)
+            if key not in seen:
+                seen.add(key)
+                out.append(key)
     return out
 
 
-def locked_lines(chunks: list[str]) -> list[str]:
+def locked_lines(chunks: list[str], lang: str, line_re: str | None = None) -> list[str]:
+    """Locked decisions as the sheets print them: a <strong>... LOCKED: accepted ...</strong> heading, or, with
+    line_re, every text line that cites an owner ruling and is not itself an open item."""
     seen, out = set(), []
     for chunk in chunks:
-        for m in LOCKED_RE.finditer(chunk):
-            t = re.sub(r"\s+", " ", htmllib.unescape(m.group(1))).strip()
+        found = [re.sub(r"\s+", " ", htmllib.unescape(m.group(1))).strip() for m in LOCKED_RE.finditer(chunk)]
+        if line_re:
+            found += [l for l in visible_text(chunk, keep_svg=False).split("\n")
+                      if re.search(line_re, l) and not OPEN_RE[lang].search(l)]
+        for t in found:
             if t not in seen:
                 seen.add(t)
                 out.append(t)
@@ -265,18 +276,26 @@ class PlanSet:
                     raise ValueError(f"{spec[lang]}: content between sheets would be lost: {junk[0][:80]!r}")
                 self.full[(src, lang)] = (prefix, dict(sheets), [s for s, _ in sheets], suffix)
 
-    # Which packet holds a source's summary sheet (open items and locked decisions)
+    # Which packet holds a source's summary sheets (open items and locked decisions).
+    # "summarySheets": ["open-items"] names sheets of the same source; "ds:DS-04" names a sheet of source ds.
     def summary(self, src: str):
-        sid = self.m["sources"][src].get("summarySheet")
-        if not sid:
+        spec = self.m["sources"][src]
+        names = spec.get("summarySheets") or ([spec["summarySheet"]] if spec.get("summarySheet") else [])
+        if not names:
             return None
-        for p in self.packets_of(src):
-            if sid in p["sheets"]:
-                return p, sid
-        raise ValueError(f"summary sheet {sid} is in no packet")
+        refs = [tuple(n.split(":", 1)) if ":" in n else (src, n) for n in names]
+        holders = {p["key"] for s_src, sid in refs for p in self.packets_of(s_src) if sid in p["sheets"]}
+        if len(holders) != 1:
+            raise ValueError(f"summary sheets {names} must sit in exactly one packet, found {sorted(holders)}")
+        key = holders.pop()
+        return next(p for p in self.m["packets"] if p["key"] == key), refs
 
     def packets_of(self, src: str):
         return [p for p in self.m["packets"] if p["source"] == src]
+
+    def chain(self, src: str):
+        """The order "open next" follows: per source (default) or across all packets ("chain": "all")."""
+        return self.m["packets"] if self.m.get("chain") == "all" else self.packets_of(src)
 
     def nav(self, lang: str, p: dict | None) -> str:
         w = WORDS[lang]
@@ -312,26 +331,29 @@ class PlanSet:
         for sid, chunk in zip(p["sheets"], chunks):
             h.append(f'<li>{esc(sheet_title(chunk, sid))} <span class="pk-id">· {esc(sid)}</span></li>')
         h.append("</ol>")
-        locked = locked_lines(chunks)
-        h.append(f'<h2>{esc(w["locked"])}</h2>')
-        h.append("<ul>" + "".join(f'<li class="pk-item pk-locked">{esc(t)}</li>' for t in locked) + "</ul>" if locked else f'<p>{esc(w["none"])}</p>')
-        opens = open_lines(chunks, lang)
-        h.append(f'<h2>{esc(w["open"])}</h2>')
-        h.append("<ul>" + "".join(f'<li class="pk-item">{esc(t)}</li>' for t in opens) + "</ul>" if opens else f'<p>{esc(w["none"])}</p>')
         summ = self.summary(src)
+        here = summ is not None and summ[0] is p
+        if not (here and self.m.get("coverListsSummaryPacket", True) is False):
+            locked = locked_lines(chunks, lang, self.m.get("lockedLineRegex"))
+            h.append(f'<h2>{esc(w["locked"])}</h2>')
+            h.append("<ul>" + "".join(f'<li class="pk-item pk-locked">{esc(t)}</li>' for t in locked) + "</ul>" if locked else f'<p>{esc(w["none"])}</p>')
+            opens = open_lines(chunks, lang)
+            h.append(f'<h2>{esc(w["open"])}</h2>')
+            h.append("<ul>" + "".join(f'<li class="pk-item">{esc(t)}</li>' for t in opens) + "</ul>" if opens else f'<p>{esc(w["none"])}</p>')
         if summ:
-            sp, ssid = summ
-            stitle = sheet_title(self.full[(sp["source"], lang)][1][ssid], ssid)
-            key = "summary_here" if sp is p else "summary"
-            h.append(f'<p>{esc(w[key].format(key=sp["key"], title=stitle))}</p>')
+            sp, refs = summ
+            titles = [sheet_title(self.full[(s_src, lang)][1][sid], sid) for s_src, sid in refs]
+            sheets_txt = (w["sheet_one"].format(a=titles[0]) if len(titles) == 1
+                          else w["sheet_many"].format(a=", ".join(f"“{t}”" for t in titles[:-1]), b=titles[-1]))
+            h.append(f'<p>{esc(w["summary_here" if here else "summary"].format(key=sp["key"], sheets=sheets_txt))}</p>')
         h.append(f'<h2>{esc(w["next"])}</h2>')
-        seq = self.packets_of(src)
+        seq = self.chain(src)
         i = seq.index(p)
         if i + 1 < len(seq):
             n = seq[i + 1]
             h.append(f'<p>{esc(w["open_next"].format(key=n["key"], title=tr(n, "title", lang)))}</p>')
         else:
-            h.append(f'<p>{esc(w["last"].format(source=src_title))}</p>')
+            h.append(f'<p>{esc(w["last"].format(source=set_title if self.m.get("chain") == "all" else src_title))}</p>')
         h.append(f'<div class="pk-foot"><span>{esc(w["cover_foot"])}</span><span>{esc(p["key"])}</span></div></div>')
         return "".join(h)
 
@@ -382,11 +404,9 @@ class PlanSet:
             rel = pathlib.Path(full_pdf).name
             fp = spec.get("pages", {}).get(lang)
             h.append(f'<p>{esc(w["full_set"])}: {esc(rel)}' + (f' ({fp} {esc(w["col_pages"].lower())})' if fp else "") + "</p>")
-        if self.m.get("dropped"):
-            h.append(f'<h2>{esc(w["dropped"])}</h2><ul>')
-            for d in self.m["dropped"]:
-                h.append(f'<li>{esc(tr(d, "note", lang))}</li>')
-            h.append("</ul>")
+        notes = [tr(d, "note", lang) for d in self.m.get("dropped", []) if tr(d, "note", lang)]
+        if notes:
+            h.append(f'<h2>{esc(w["dropped"])}</h2><ul>' + "".join(f"<li>{esc(n)}</li>" for n in notes) + "</ul>")
         h.append(f'<p>{esc(w["total"].format(n=total))}</p>')
         h.append(f'<div class="pk-foot"><span>{esc(w["index_foot"])}</span><span>{esc(set_title)}</span></div></div>')
         return head + "".join(h) + suffix
