@@ -760,7 +760,7 @@
       "datum_ref": "north_from_se_corner",
       "station_in": 78.0,
       "aff_in": 44.0,
-      "box_type": "1-gang recessed plastic new-work box, nailed to a stud or blocking, so the plug sits inside the 2 in gap behind the fridge; plain 20A TR receptacle, protected by the dual-function breaker",
+      "box_type": "1-gang regular flush plastic new-work box, nailed to a stud or blocking, not recessed: the plug sits in the 2 in back clearance the Haier QJS15HYRFS manual (p. 8) requires (owner decision 2026-12-08); plain 20A TR receptacle, protected by the dual-function breaker",
       "measure_boundary": "aff",
       "provenance": "owner decision 2026-12-08 (toward the north edge of the fridge space); Haier manual: grounded outlet on its own circuit, no extension cord, 2 in rear clearance",
       "crew_note_en": "Set on site: keep it behind the fridge, near its north side. About 78 in north of the SE corner (4 in inside the north edge of the 54-82 in fridge space), 44 in above the finished floor.",
@@ -1246,7 +1246,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from the Dining Subpanel (dual-function breaker): drop in the panel bay to 24 in AFF (below the 53-121.5 in panel strip), bore north along the east studs at 24 in, then rise to REF-1, a recessed plain TR outlet about 78 in north of the SE corner, 44 in AFF, set on site behind the fridge near its north side.",
+      "en": "Dedicated 12/2 Yellow from the Dining Subpanel (dual-function breaker): drop in the panel bay to 24 in AFF (below the 53-121.5 in panel strip), bore north along the east studs at 24 in, then rise to REF-1, a plain TR outlet about 78 in north of the SE corner, 44 in AFF, set on site behind the fridge near its north side.",
       "es": "Línea dedicada 12/2 Amarillo desde el Subtablero del comedor (interruptor de doble función): baja en el hueco del tablero a 24 pulg. (debajo de la franja del tablero de 53-121.5 pulg.), perfora al norte por los montantes del muro este a 24 pulg. y sube a REF-1, contacto TR sencillo empotrado a unas 78 pulg. al norte de la esquina SE, a 44 pulg., fijado en obra detrás del refrigerador cerca de su lado norte.",
       "waypoints": [
         [
@@ -1745,7 +1745,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from the Dining Subpanel (dual-function breaker): drop in the panel bay to 24 in AFF (below the 53-121.5 in panel strip), bore north along the east studs at 24 in, then rise to REF-1, a recessed plain TR outlet about 78 in north of the SE corner, 44 in AFF, set on site behind the fridge near its north side.",
+      "en": "Dedicated 12/2 Yellow from the Dining Subpanel (dual-function breaker): drop in the panel bay to 24 in AFF (below the 53-121.5 in panel strip), bore north along the east studs at 24 in, then rise to REF-1, a plain TR outlet about 78 in north of the SE corner, 44 in AFF, set on site behind the fridge near its north side.",
       "es": "Línea dedicada 12/2 Amarillo desde el Subtablero del comedor (interruptor de doble función): baja en el hueco del tablero a 24 pulg. (debajo de la franja del tablero de 53-121.5 pulg.), perfora al norte por los montantes del muro este a 24 pulg. y sube a REF-1, contacto TR sencillo empotrado a unas 78 pulg. al norte de la esquina SE, a 44 pulg., fijado en obra detrás del refrigerador cerca de su lado norte.",
       "waypoints": [
         [

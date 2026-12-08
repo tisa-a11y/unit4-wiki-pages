@@ -25,10 +25,14 @@ Applied in this pass (owner decisions relayed by the coordinator, 2026-12-08):
   - At least 6 in of free wire in every box, 3 in past the front (CEC 300.14).
   - Attic: guard strips on both sides, at least as tall as the cables (1x2 flat for one cable, on edge for the bundle); cables and boxes at least 1 1/2 in below the roof deck (CEC 300.4(E)).
   - Corner drilling note (method, Layer 5) on the circuit 3 route sheet.
-  - Entry dimmers: of a type that can pair with a remote later without a hub (RUL-20261208-15); ganging rating and side fins.
+  - Entry dimmers: ganging rating and side fins.
   - Ceiling lights: find joists from the attic, never cut one; JA8 lamps (Title 24).
   - Pendant: the sink centre is settled at 87 in (RUL-20261208-14); "if the sink moves" wording removed.
   - Range protection: open, with the recommendation (a) as the range maker's manual advises (RUL-20261208-23).
+- Coordinator corrections after `01bf69d` (Tisa, 2026-12-08):
+  - Dimmers: two plain dimmers, no remote and no hub (her final word in RUL-20261208-15); the remote-pairing line is removed. The dimmer model is open: the library's Lutron MSCL-VP153M has a vacancy sensor; "confirm a plain dimmer model before buying".
+  - Fridge outlet decided: a regular flush box, not recessed, toward the north (left) edge for reach; the plug sits in the 2 in back clearance the Haier QJS15HYRFS manual (p. 8) requires.
+  - Lighting is its own pass, not last: "connected after the outlet circuits" wording replaced on the north sheet and the field list.
 
 Checks run on this commit:
 
