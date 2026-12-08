@@ -29,7 +29,7 @@
     west:[{h:15,from:33,to:62,rises:[62],top:121.5,drops:[33],bottom:3,circuits:'6',tag:['15″ run','Tramo 15″'],name:['Level run: circuit 6 from the range cabinet box to the range outlet, through holes drilled in the middle of each stud, a steel nail plate on every stud. Circuit 6 drops into the cabinet box from the attic','Tramo a nivel: circuito 6 de la caja del gabinete al contacto de la estufa, por orificios a la mitad de cada montante, placa de acero en cada montante. El circuito 6 baja del ático a la caja del gabinete']},{h:44,from:9,to:57,rises:[9],top:121.5,circuits:'3',tag:['44″ cut-over','Tramo 44″'],name:['Level cut-over: circuit 3 from West 1 to West 2, through holes drilled in the middle of each stud, a steel nail plate on every stud. Cable B drops straight down into West 1','Tramo a nivel: circuito 3 de Oeste 1 a Oeste 2, por orificios a la mitad de cada montante, placa de acero en cada montante. El cable B baja directo a Oeste 1']}],
     east:[{h:30,from:0,to:20.25,panel:20.25,circuits:'3, 4, 5',label:'#3 cable A, #4, #5 · 30″ row',tag:['30″ row','Fila 30″'],name:['Drilled row: circuit 3 cable A and circuits 4 and 5, from the panel bay to the corner','Fila perforada: cable A del circuito 3 y circuitos 4 y 5, del hueco del tablero a la esquina']},
           {h:34,from:10,to:45,panel:20.25,rises:[10,45],top:44,dashed:true,circuits:'1',label:'#1 · own holes, start 34″ (24″ to 34″)',tag:['#1 run','Tramo #1'],name:['Circuit 1: panel to East 1, then a cut-over below the panel to East 2, in its own holes, 24″ to 34″ up, start 34″','Circuito 1']},
-          {h:24,from:20.25,to:78,panel:20.25,rises:[78],top:44,dashed:true,circuits:'2',label:'#2 · own holes, start 24″ (24″ to 34″)',tag:['#2 run','Tramo #2'],name:['Circuit 2: panel to the fridge box in its own holes, 24″ to 34″ up, start 24″','Circuito 2']}]
+          {h:24,from:20.25,to:78,panel:20.25,drops:[78],bottom:12,dashed:true,circuits:'2',label:'#2 · own holes, start 24″ (24″ to 34″)',tag:['#2 run','Tramo #2'],name:['Circuit 2: panel to the fridge box in its own holes, 24″ to 34″ up, start 24″, then down to the box at 12″','Circuito 2']}]
   };
   const OPTIONS={};
   const COUNTER=['E1','E2','S1','S2','W1','W2'];
@@ -59,7 +59,7 @@
     b+=txt(X(W)-8,Y(H-(opening.start_in+opening.end_in)/2)+4,a('Hall opening','Vano del pasillo','Проём в коридор'),'small','end');
     const span=walls.east.exclusion_zones[0];
     b+=line(X(W),Y(H-span.s_from_se_start_in),X(W),Y(H-span.s_from_se_end_in),'dangerline');
-    b+=txt(X(W)-8,Y(H-(span.s_from_se_start_in+span.s_from_se_end_in)/2)+4,a('Subpanel strip','Franja del subtablero','Полоса щита'),'small','end');
+    b+=txt(X(W)-8,Y(H-(span.s_from_se_start_in+span.s_from_se_end_in)/2)+4,a('Strip behind the panel','Franja del subtablero','Полоса щита'),'small','end');
     const feats=walls.south.wall_features_from_se_west_in||[],win=feats.find(v=>v.id==='south-window'),door=feats.find(v=>v.id==='rear-door');
     if(win){b+=line(X(W-win.end_in),Y(H),X(W-win.start_in),Y(H),'open')+txt(X(W-(win.start_in+win.end_in)/2),Y(H)-8,a('Window','Ventana','Окно'),'small');}
     if(door){b+=line(X(W-door.end_in),Y(H),X(W-door.start_in),Y(H),'open')+txt(X(W-(door.start_in+door.end_in)/2),Y(H)-8,a('Rear door','Puerta trasera','Задняя дверь'),'small');}
@@ -136,7 +136,7 @@
       const z=wall.exclusion_zones[0];
       body+=box(z.s_from_se_start_in,z.s_from_se_end_in,z.aff_bottom_in,H,'exclude');
       const lx=X(z.s_from_se_end_in)-12,ly=Y(H)+26;
-      labels+=line(lx+3,ly+10,X(z.s_from_se_end_in),ly+10,'leader')+mtxt(lx,ly,[a('Dining Subpanel strip','Franja del Subtablero','Полоса щита'),a('keep boxes and fasteners out','sin cajas ni fijaciones','без коробок и крепежа')],'small','end');
+      labels+=line(lx+3,ly+10,X(z.s_from_se_end_in),ly+10,'leader')+mtxt(lx,ly,[a('Strip behind the Dining Subpanel','Franja del Subtablero','Полоса щита'),a('keep boxes and fasteners out','sin cajas ni fijaciones','без коробок и крепежа')],'small','end');
       opens.push(z.s_from_se_start_in,z.s_from_se_end_in);heights.add(z.aff_bottom_in);heights.add(C);
       rows.push([a('Cabinets','Gabinetes','Шкафы'),cabs],[a('Fixed objects','Objetos fijos','Объекты'),opens]);
     }

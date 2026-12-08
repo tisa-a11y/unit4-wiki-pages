@@ -434,9 +434,9 @@
         "breaker_type": "Dual-Function AFCI/GFCI at Panel",
         "eaton_cat": "BRN120A1CS",
         "cable": "12/2 Cu Yellow",
-        "serves_en": "Haier 28\" fridge REF-1 @ 78\" N of the SE corner, 44\" AFF: flush 1-gang box, plain 20A TR receptacle; the plug sits in the 2\" back clearance; protected by the dual-function breaker",
-        "serves_es": "Refrigerador Haier 28\" REF-1 @ 78\" N de la esquina SE, 44\" AFF: caja sencilla al ras, contacto TR 20A; el enchufe queda en el espacio trasero de 2\"; protegido por el interruptor de doble función",
-        "serves_ru": "Холодильник Haier 28\" REF-1 @ 78\" С от угла SE, 44\" AFF: одинарная коробка заподлицо, розетка 20А TR; защита двухфункциональным автоматом"
+        "serves_en": "Haier 28\" fridge REF-1 @ 78\" N of the SE corner, behind the fridge near its north edge, center 12\" above the finished floor: flush 1-gang box, plain 20A TR receptacle; the plug sits in the 2\" back clearance; protected by the dual-function breaker",
+        "serves_es": "Refrigerador Haier 28\" REF-1 @ 78\" N de la esquina SE, detrás del refrigerador cerca de su borde norte, centro a 12\" sobre el piso terminado: caja sencilla al ras, contacto TR 20A; el enchufe queda en el espacio trasero de 2\"; protegido por el interruptor de doble función",
+        "serves_ru": "Холодильник Haier 28\" REF-1 @ 78\" С от угла SE, за холодильником у северного края, центр 12\" от чистого пола: одинарная коробка заподлицо, розетка 20А TR; защита двухфункциональным автоматом"
       },
       {
         "space": 3,
@@ -728,7 +728,6 @@
         "ks7_internal": 12.0
       },
       "aff_in": 44.0,
-      "alt_aff_in": 41.0,
       "box_type": "1-gang deep plastic new-work box, nailed to a stud or blocking, mounted horizontal, 20A TR GFCI on LINE only",
       "measure_boundary": "aff",
       "provenance": "plan-derived",
@@ -744,7 +743,6 @@
       "datum_ref": "north_from_se_corner",
       "station_in": 45.0,
       "aff_in": 44.0,
-      "alt_aff_in": 41.0,
       "box_type": "1-gang deep plastic new-work box, nailed to a stud or blocking, mounted horizontal, 20A TR GFCI on LINE only",
       "measure_boundary": "aff",
       "provenance": "owner-locked",
@@ -759,12 +757,12 @@
       "wall": "east",
       "datum_ref": "north_from_se_corner",
       "station_in": 78.0,
-      "aff_in": 44.0,
+      "aff_in": 12.0,
       "box_type": "1-gang regular flush plastic new-work box, nailed to a stud or blocking, not recessed: the plug sits in the 2 in back clearance the Haier QJS15HYRFS manual (p. 8) requires (owner decision 2026-12-08); plain 20A TR receptacle, protected by the dual-function breaker",
       "measure_boundary": "aff",
-      "provenance": "owner decision 2026-12-08 (toward the north edge of the fridge space); Haier manual: grounded outlet on its own circuit, no extension cord, 2 in rear clearance",
-      "crew_note_en": "Regular flush box, not recessed (the plug sits in the 2 in gap the fridge manual asks for). Set on site: behind the fridge, near its north side. About 78 in north of the SE corner (4 in inside the north edge of the 54-82 in fridge space), 44 in above the finished floor.",
-      "crew_note_es": "Se fija en obra: detrás del refrigerador, cerca de su lado norte. Unas 78 pulg. al norte de la esquina SE (4 pulg. dentro del borde norte del espacio de 54-82 pulg.), a 44 pulg. sobre el piso terminado."
+      "provenance": "owner decision 2026-12-08 (toward the north edge of the fridge space; center 12 in above the finished floor, electrical SPEC circuit 2); Haier manual: grounded outlet on its own circuit, no extension cord, 2 in rear clearance",
+      "crew_note_en": "Regular flush box, not recessed (the plug sits in the 2 in gap the fridge manual asks for). Behind the fridge, near its north side: about 78 in north of the SE corner (4 in inside the north edge of the 54-82 in fridge space), set on site between 68 and 79 in; center 12 in above the finished floor. Circuit 2 drops to it from its 24 in run.",
+      "crew_note_es": "Caja normal al ras, no empotrada (la clavija queda en el espacio de 2 pulg. que pide el manual del refrigerador). Detrás del refrigerador, cerca de su lado norte: unas 78 pulg. al norte de la esquina SE (4 pulg. dentro del borde norte del espacio de 54-82 pulg.), fijada en obra entre 68 y 79 pulg.; centro a 12 pulg. sobre el piso terminado. El circuito 2 baja a ella desde su recorrido a 24 pulg."
     },
     {
       "id": "S1",
@@ -778,7 +776,6 @@
         "internal_r1_under_niche": 36.0
       },
       "aff_in": 44.0,
-      "alt_aff_in": 41.0,
       "box_type": "1-gang deep plastic new-work box mounted horizontal, nailed to new blocking in the pie-safe cover wall, 20A TR GFCI on LINE only",
       "measure_boundary": "aff",
       "provenance": "plan-derived",
@@ -799,7 +796,6 @@
         "internal_r1": 66.5
       },
       "aff_in": 44.0,
-      "alt_aff_in": 41.0,
       "box_type": "1-gang deep plastic new-work box mounted horizontal, nailed to new blocking in the pie-safe cover wall, 20A TR GFCI on LINE only",
       "measure_boundary": "aff",
       "provenance": "plan-derived",
@@ -849,7 +845,6 @@
       "datum_ref": "north_from_south_step_corner",
       "station_in": 9.0,
       "aff_in": 44.0,
-      "alt_aff_in": 41.0,
       "box_type": "1-gang deep plastic new-work box, nailed to a stud or blocking, mounted horizontal, set out so its front finishes flush with the tile (a tile ring, if used, must suit a horizontal box), 20A TR GFCI on LINE only",
       "measure_boundary": "aff",
       "provenance": "owner-locked",
@@ -865,7 +860,6 @@
       "datum_ref": "north_from_south_step_corner",
       "station_in": 57.0,
       "aff_in": 44.0,
-      "alt_aff_in": 41.0,
       "box_type": "1-gang deep plastic new-work box, nailed to a stud or blocking, mounted horizontal, set out so its front finishes flush with the tile (a tile ring, if used, must suit a horizontal box), 20A TR GFCI on LINE only",
       "measure_boundary": "aff",
       "provenance": "owner-locked",
@@ -979,9 +973,9 @@
   ],
   "horizontal_bore_bands_aff_in": {
     "east_wall": {
-      "sa_a_band_in": 50.0,
-      "ref_band_in": 52.5,
-      "warning": "Check clearance below Subpanel sill block (54-3/8 in AFF) and never enter 53-121.5 in Subpanel can bay"
+      "sa_a_band_in": 34.0,
+      "ref_band_in": 24.0,
+      "warning": "Circuits 1 and 2 each in their own holes, 24 to 34 in AFF (circuit 1 starts at 34 in, circuit 2 at 24 in), at least 2 in from the 30 in row holes; never enter the strip behind the panel, 53 to 121.5 in"
     },
     "south_wall": {
       "sink_wall_row_in": 30.0,
@@ -1049,9 +1043,10 @@
       "slim_gfci_tr_15a_devices": [
         "GD-R"
       ],
-      "recessed_duplex_tr_15a_white_ref_rg": 2,
+      "plain_tr_20a_ref_flush_box": 1,
+      "recessed_tr_15a_rg": 1,
       "one_gang_deep_plastic_new_work_wall_boxes": 9,
-      "one_gang_wall_boxes_list": "E1, E2, S1, S2, W1, W2 and the range cabinet box RG-CAB (deep), REF-1 and RG-1 (recessed)",
+      "one_gang_wall_boxes_list": "E1, E2, S1, S2, W1, W2 and the range cabinet box RG-CAB (deep), REF-1 (flush) and RG-1 (recessed)",
       "hood_box_hd1": "0 to buy: already installed; stays as it is",
       "west_wall_tile_rings_w1_w2": "Optional, 2 if used (W1, W2); must suit a horizontal box. Without rings, set each plastic box out flush with the tile.",
       "two_gang_deep_plastic_new_work_sink_box_dw_gd": 1,
@@ -1174,7 +1169,7 @@
       "wire_spec": "12/2 NM-B Yellow (20A)",
       "medium": "open_stud_bore",
       "color": "#D97706",
-      "bore_band_aff": "Reconcile the documented 48 and 50 in layouts with actual framing. Keep outside the protected strip.",
+      "bore_band_aff": "24 to 34 in above the finished floor, in its own holes behind the base cabinets; start 34 in (24-3/4 to 34-3/4 in off the bare subfloor). At least 2 in from the 30 in row holes; out of the strip behind the panel (53 in and up).",
       "waypoints_in": [
         [
           147.0,
@@ -1246,8 +1241,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from the Dining Subpanel (dual-function breaker): drop in the panel bay to 24 in AFF (below the 53-121.5 in panel strip), bore north along the east studs at 24 in, then rise to REF-1, a plain TR outlet about 78 in north of the SE corner, 44 in AFF, set on site behind the fridge near its north side.",
-      "es": "Línea dedicada 12/2 Amarillo desde el Subtablero del comedor (interruptor de doble función): baja en el hueco del tablero a 24 pulg. (debajo de la franja del tablero de 53-121.5 pulg.), perfora al norte por los montantes del muro este a 24 pulg. y sube a REF-1, contacto TR sencillo empotrado a unas 78 pulg. al norte de la esquina SE, a 44 pulg., fijado en obra detrás del refrigerador cerca de su lado norte.",
+      "en": "Dedicated 12/2 Yellow from the Dining Subpanel (dual-function breaker): drop in the panel bay to 24 in AFF (below the 53-121.5 in strip behind the panel), bore north along the east studs at 24 in, then drop to REF-1, a plain TR outlet in a flush box about 78 in north of the SE corner, center 12 in AFF, set on site behind the fridge near its north side.",
+      "es": "Línea dedicada 12/2 Amarillo desde el Subtablero del comedor (interruptor de doble función): baja en el hueco del tablero a 24 pulg. (debajo de la franja detrás del tablero de 53-121.5 pulg.), perfora al norte por los montantes del muro este a 24 pulg. y baja a REF-1, contacto TR sencillo en caja al ras a unas 78 pulg. al norte de la esquina SE, centro a 12 pulg., fijado en obra detrás del refrigerador cerca de su lado norte.",
       "waypoints": [
         [
           147.0,
@@ -1266,12 +1261,12 @@
       "jacket_color": "Yellow",
       "breaker_amps": 20,
       "cut_length_ft": 18.0,
-      "box_type": "Recessed 1-gang plastic new-work box",
+      "box_type": "Flush 1-gang plastic new-work box (not recessed)",
       "mud_ring_in": "1/2\" drywall",
       "from_node": "Dining Subpanel (#2)",
-      "to_node": "Haier Fridge Recessed Outlet REF-1",
+      "to_node": "Haier Fridge Outlet REF-1 (flush box, 12 in up)",
       "wall_id": "east",
-      "cut_length_basis": "Plan estimate: panel bay down to 24 in, about 58 in north along the east studs, up 20 in to the outlet, plus box makeup and a 36 in labeled coil."
+      "cut_length_basis": "Plan estimate: panel bay down to 24 in, about 58 in north along the east studs, down 12 in to the outlet, plus box makeup and a 36 in labeled coil."
     },
     {
       "sp": 3,
@@ -1678,7 +1673,7 @@
       "wire_spec": "12/2 NM-B Yellow (20A)",
       "medium": "open_stud_bore",
       "color": "#D97706",
-      "bore_band_aff": "Reconcile the documented 48 and 50 in layouts with actual framing. Keep outside the protected strip.",
+      "bore_band_aff": "24 to 34 in above the finished floor, in its own holes behind the base cabinets; start 34 in (24-3/4 to 34-3/4 in off the bare subfloor). At least 2 in from the 30 in row holes; out of the strip behind the panel (53 in and up).",
       "waypoints_in": [
         [
           147.0,
@@ -1745,8 +1740,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from the Dining Subpanel (dual-function breaker): drop in the panel bay to 24 in AFF (below the 53-121.5 in panel strip), bore north along the east studs at 24 in, then rise to REF-1, a plain TR outlet about 78 in north of the SE corner, 44 in AFF, set on site behind the fridge near its north side.",
-      "es": "Línea dedicada 12/2 Amarillo desde el Subtablero del comedor (interruptor de doble función): baja en el hueco del tablero a 24 pulg. (debajo de la franja del tablero de 53-121.5 pulg.), perfora al norte por los montantes del muro este a 24 pulg. y sube a REF-1, contacto TR sencillo empotrado a unas 78 pulg. al norte de la esquina SE, a 44 pulg., fijado en obra detrás del refrigerador cerca de su lado norte.",
+      "en": "Dedicated 12/2 Yellow from the Dining Subpanel (dual-function breaker): drop in the panel bay to 24 in AFF (below the 53-121.5 in strip behind the panel), bore north along the east studs at 24 in, then drop to REF-1, a plain TR outlet in a flush box about 78 in north of the SE corner, center 12 in AFF, set on site behind the fridge near its north side.",
+      "es": "Línea dedicada 12/2 Amarillo desde el Subtablero del comedor (interruptor de doble función): baja en el hueco del tablero a 24 pulg. (debajo de la franja detrás del tablero de 53-121.5 pulg.), perfora al norte por los montantes del muro este a 24 pulg. y baja a REF-1, contacto TR sencillo en caja al ras a unas 78 pulg. al norte de la esquina SE, centro a 12 pulg., fijado en obra detrás del refrigerador cerca de su lado norte.",
       "waypoints": [
         [
           147.0,
@@ -1762,9 +1757,9 @@
         ]
       ],
       "cut_length_ft": 18.0,
-      "box_type": "Recessed 1-gang plastic new-work box",
-      "cut_length_basis": "Plan estimate: panel bay down to 24 in, about 58 in north along the east studs, up 20 in to the outlet, plus box makeup and a 36 in labeled coil.",
-      "to_node": "Haier Fridge Recessed Outlet REF-1",
+      "box_type": "Flush 1-gang plastic new-work box (not recessed)",
+      "cut_length_basis": "Plan estimate: panel bay down to 24 in, about 58 in north along the east studs, down 12 in to the outlet, plus box makeup and a 36 in labeled coil.",
+      "to_node": "Haier Fridge Outlet REF-1 (flush box, 12 in up)",
       "from_node": "Dining Subpanel (#2)"
     },
     {
@@ -2517,8 +2512,8 @@
       "breaker_sku": "Eaton BRN120A1CS (20A Dual-Function)",
       "wire_gauge_color": "12/2 NM-B Yellow",
       "est_cut_length_ft": 18,
-      "mud_ring_or_box": "Recessed 1-gang @ 15 in AFF",
-      "yoke_termination": "Plain 15A/20A Recessed TR (NO wall GFCI)",
+      "mud_ring_or_box": "Flush 1-gang @ 12 in AFF (not recessed)",
+      "yoke_termination": "Plain 20A TR, or a 15A or 20A TR duplex (NO wall GFCI; protected at the breaker)",
       "sharpie_tag_en": "#2 REF HAIER FRIDGE DEDICATED (PANEL DF)",
       "sharpie_tag_es": "#2 REF REFRI HAIER DEDICADO (DF TABLERO)"
     },

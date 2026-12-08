@@ -1,5 +1,43 @@
 # Kitchen electrical plan: save point
 
+## Guided Plan R14 as crew task cards (2026-12-08, English only; Spanish follows as its own update)
+
+`diy-en.html` and `diy-en.pdf` now come from `guided.js` with its own `guided.css`, called by `render-editions.cjs`
+(the old `guided*` functions in `goes.js` and `go-lights.js` are no longer rendered). The form is the owner-accepted
+Part 2 sample ("This is the right form"): each part has a title, one "You're facing ..." cue and the Dining Subpanel
+with that part's breakers lit; then numbered actions in work order, each with only its own numbers and one big
+drawing of just that bit of wall, at one equal x and y scale (the two cable diagrams say "not to scale").
+
+| Part | Sheets (Interactive anchor first) | Actions |
+|---|---|---|
+| 0 Start | g-go0-start, g-go0-floor | corners; t; check |
+| 1 Dining Subpanel | g-go1-panel, g-go1-split, g-go1-stage2, g-go1-check | knockouts; circuit 3 split (shown once); top plate holes; 11 to 14; conduits; check |
+| 2 Fridge wall | g-go2-boxes, g-go2-holes, g-go2-check | mark; drill; pull; check |
+| 3 Sink wall | g-go3-plan, g-go3-boxes, g-go3-pull | SE corner (3A, 4, 5 only; pipe to scale at 20 in); mark; row; pull; check |
+| 4 Range wall | g-go4-plan, g-go4-boxes, g-go4-attic, g-go4-runs, g-go4-check | counter boxes; boxes behind the range; attic bundle; level runs; pull; check |
+| 5 Lights | g-go5-run, g-go5-boxes, g-go5-ceiling, g-go5-pull, g-go5-check | attic box; entry box; ceiling boxes; attic runs (paths as drawn); pull; check |
+| 6 Before close | g-go6-check, g-go6-photos | walk; photos; ask the owner about the entry and step walls |
+| 7 Devices | g-go7-devices, g-go7-outlets, g-go7-lights, g-go7-test | counter outlets; fridge and under-sink; range wall; dimmers and pendant; breakers and tests |
+| 8 End pages | g-go8-models, g-go8-decided, g-go8-limits, g-go8-takeoff | owner choices (full list); decided and models; the electrician's limits (hole sizes, plates, staples, cables per hole); cable and parts |
+
+32 sheets = 32 Letter pages (`diy-en.pdf`), one or two actions per page, none split. Builder Plan unchanged (23 pages).
+Owner choices print only as "Ask the owner before ..." at their step and in full on Part 8. Hole sizes, nail plates,
+staples and cables per hole print only on the Part 8 electrician page. Cable jacket badges on every pull step (1 to 8).
+
+How to change: edit `guided.js` (facts come from goes.js FIELD `ctl` numbers, go-lights.js and the plan data; numbers
+without a field are set at the top of guided.js with their source), run `node plans/kitchen-electrical/render-editions.cjs`,
+`python3 tools/build_kitchen_electrical_pdfs.py`, then `python3 tools/build_plan_packets.py plans/kitchen-electrical/packets/packets.json`.
+
+Spanish, until it is made from this English: `diy-es` and `builder-es` stay the earlier R14 files with a red notice on the
+first sheet of each part (fridge box 12 in from the finished floor, plain box, not recessed); 24 and 30 pages. Their
+packets come from `packets/packets-es.json` (Spanish only, the earlier sheet lists); `packets.json` is English only.
+Merge the two manifests back when the Spanish edition is rebuilt from this English.
+
+Known, not done here: the Interactive Plan's embedded Guided words (`#ke-guided`, render-interactive.cjs) still copy the
+earlier Guided Plan; its fridge height slider cannot show 12 in; interactive.js still prints "Panel strip on this wall".
+`tests/test_plan_packets.py` globs `packets.json` only, so it does not read `packets-es.json`. `check_print_sheets.py`
+flags the Spanish notice as a repeated sentence (24 findings per Spanish file), by design of the per-part notice.
+
 ## Interactive Plan R14, parts 0 to 8 (2026-12-08, English and Spanish, staged, local commit, not pushed)
 
 `index.html` is now the Interactive Plan (the R9 legacy shell and its red out-of-date notice are gone). It uses the

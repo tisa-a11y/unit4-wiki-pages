@@ -16,9 +16,14 @@
     const el=document.getElementById('u4hHoldStrip');
     if(!el)return;
     const full=String(B.guarded(data,lang)||'').trim();
-    if(!full||!KI.showsHold()){el.hidden=true;el.innerHTML='';return;}
-    el.hidden=false;
-    el.innerHTML='<div class="u4h-hold-lead" data-crew-slot="hold"><strong>'+tx('Active hold','Pendiente activo')+':</strong> '+full.replace(/[<>&]/g,'')+'</div>';
+    if(!full||!KI.showsHold()){el.hidden=true;el.innerHTML='';}
+    else{el.hidden=false;
+      el.innerHTML='<div class="u4h-hold-lead" data-crew-slot="hold"><strong>'+tx('Active hold','Pendiente activo')+':</strong> '+full.replace(/[<>&]/g,'')+'</div>';}
+    /* Update line while the Interactive Plan is redone (2026-12-08): the fridge outlet moved; the Guided Plan leads. */
+    const up=document.getElementById('keUpdateLine');
+    if(up)up.innerHTML='<strong>'+tx('Update','Aviso')+':</strong> '+
+      tx('fridge outlet now 12″ up, flush (not 40–56″). Follow the Guided Plan while this page is redone.',
+         'caja del refrigerador a 12″ del piso, normal (no 40–56″). Siga el Plan guiado mientras se rehace esta página.');
   }
   function draw(){
     holdBar();
