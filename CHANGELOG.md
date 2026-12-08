@@ -5,6 +5,11 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-08 — Kitchen electrical Builder Plan R14 third pass, English (staged, not published)
+- **What:** a box placement table on every wall sheet (heights above the finished floor and the bare subfloor, distance from a named landmark, orientation, reason, fixed or set on site) for every box, including the entry dimmers, ceiling lights, lighting attic box, range cabinet box, hood box and future 240 V box; plastic snap-in cable connectors on the panel sheet and in the takeoff (10, or 12 with side-by-side knockouts); the airlock test checks Spanish editions only when `UNIT4_PUBLISH=1` (plan-producer section 1 rule 6).
+- **Why:** owner decisions relayed by the coordinator, 2026-12-08; the airlock test failed on the R13 Spanish files kept by the English-first rule.
+- **Bead:** unit4-3d4. **SHA:** the commit that contains this entry.
+
 ## 2026-12-08 — Kitchen electrical Builder Plan R14 second pass, English (staged, not published)
 - **What:** plan data renumbered (kitchen 1 to 8, Rev R14); all counter outlets GFCI on LINE only, horizontal, set on site within limits; circuit 3 split (cable A in one 30 in row with 4 and 5; cable B bundled with 6 and 7 from the panel top, W1 to W2 level cut-over); no kitchen west or south attic box; circuit 8 straight up to a lighting box above the panel, split at the entry dimmers; fridge outlet at 78 in, 44 in; range cabinet box with protection left OPEN (GFCI outlet plus AFCI breaker, or AFCI/GFCI breaker); disposal left OPEN (option A or B); every new box plastic new-work, no metal-box bonding; foam pipe drawn; attic routing and fire-caulk notes; AFCI wording; cut lengths and takeoff updated. Builder English 26 pages, Guided English 18; Spanish left as at a92d311.
 - **Why:** owner decisions relayed by the coordinator, 2026-12-08.

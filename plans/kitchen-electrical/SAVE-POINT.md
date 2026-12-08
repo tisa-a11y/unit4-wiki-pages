@@ -1,6 +1,34 @@
 # Kitchen electrical plan: save point
 
-## Current state: R14 Builder Plan, second pass (2026-12-08, English only, staged for the owner's review)
+## Current state: R14 Builder Plan, third pass (2026-12-08, English only, staged for the owner's review)
+
+Author: root (Claude Opus 5.5). Branch `root/kitchen-electrical-r14-20261208`. Commits `4533130` (first pass), `36b6b10` (second pass, described below) and the commit after it (this pass). Not published; the owner decides.
+
+| Edition | PDF | Pages | Notes |
+|---|---|---|---|
+| Builder Plan, English | `builder-en.pdf` | 26 | rebuilt; every page rendered and looked at; no overlap or clipping |
+| Guided Plan, English | `diy-en.pdf` | 18 | rebuilt because the shared sources changed; not reworked |
+| Builder and Guided Plan, Spanish | `builder-es.*`, `diy-es.*` | 24 / 20 | left exactly as at `a92d311` (R13); made at publishing |
+
+Applied in this pass (owner decisions relayed by the coordinator, 2026-12-08):
+- Box placement table on every wall sheet, one row per box: center height above the finished floor and above the bare subfloor; distance from a named landmark; orientation; why these numbers (code, maker's manual, trade practice or owner's choice); fixed or set on site. Covers every outlet, the range cabinet box, the hood box, the future 240 V box, the entry dimmer box (6 in from the NE corner beside the hallway casing, clear of the door swing), the main light, the pendant and the lighting attic box. A cable-runs table follows on the walls with in-wall rows. These replace the old marking schedule (`artwork.js` `PLACE`, `placement()`, `runsTable()`).
+- Plastic snap-in cable connectors where cables leave the panel and enter boxes: panel sheet paragraph with the count, one per knockout: 10 (12 if the connectors on hand are listed for fewer than three cables and the two bundles use side-by-side knockouts). Plan data takeoff `plastic_snap_in_cable_connectors_panel` and `_boxes`. The builder edition has no separate materials page; the takeoff in the plan data is the materials list.
+- Airlock test (`tests/test_kitchen_electrical_public_airlock.py`): checks the English editions by default and the Spanish ones only when `UNIT4_PUBLISH=1`, with a comment citing plan-producer section 1 rule 6 (English first; Spanish made at publishing).
+- The circuits 11 and 12 old-work boxes in the whole-unit data are left alone (owner).
+
+Checks run on this commit:
+
+| Check | Result |
+|---|---|
+| `python3 tools/check_print_sheets.py plans/kitchen-electrical/builder-en.html` | PRINT SHEETS PASS (0 findings) |
+| `python3 tools/build_kitchen_electrical_pdfs.py --playwright --check-figures` (to a scratch folder) | builder-en 0 figures with issues, diy-en 0 |
+| `python3 tools/fast_preflight.py` | ok, 34 scripts |
+| `unittest` airlock, readability, feature health, fast_preflight | 37 run, OK (8 skipped by design: live and SMB checks) |
+| Node render of the onsite snapshot | no NaN or undefined |
+| Every page of `builder-en.pdf` rendered to PNG and looked at | no overlap or clipping |
+| Pre-push gate | runs on push; result in the commit's handback |
+
+## Earlier state: R14 Builder Plan, second pass (commit 36b6b10, superseded by the section above)
 
 Author: root (Claude Opus 5.5). Branch `root/kitchen-electrical-r14-20261208`. First R14 commit `4533130` (pushed); this pass is the commit after it. Not published; the owner decides.
 

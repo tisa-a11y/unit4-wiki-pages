@@ -1080,8 +1080,9 @@
       "future_240v_range_metal_4in_square_box_with_cover": "1: stays metal so the empty 1 in EMT can be grounded once it carries wire",
       "box_policy": "Every box put in is a plastic new-work box nailed to a stud, joist or blocking; grounds join in a lever connector with a pigtail to each device; no metal-box bonding. Exceptions: the hood box (already installed, stays as it is) and the future 240 V range box (metal, for the conduit ground).",
       "steel_nail_plates_note": "Steel nail plates on every stud crossed by the 30 in sink-wall row, the 44 in W1 to W2 cut-over and the 12 in circuit 6 run on the range wall; count on site.",
-      "panel_top_cable_connector_3_cable": "1 cable connector listed for three cables (circuit 3 cable B, 6 and 7) in one top knockout; or 2 two-cable connectors in side-by-side knockouts",
-      "range_cabinet_box_device_rg_cab": "Owner choice, open: (a) one 15A TR GFCI outlet, or (b) a blank cover as a covered junction"
+      "range_cabinet_box_device_rg_cab": "Owner choice, open: (a) one 15A TR GFCI outlet, or (b) a blank cover as a covered junction",
+      "plastic_snap_in_cable_connectors_panel": "10, one per knockout. Top: 1 for circuit 3 cable B with 6 and 7, 1 for circuit 8, 4 for circuits 11 to 14, 1 for the 6/3 future range cable. Bottom: 1 for circuit 3 cable A with 4 and 5, 1 each for circuits 1 and 2. 12 if the connectors on hand are listed for fewer than three cables (each bundle then uses two side-by-side knockouts).",
+      "plastic_snap_in_cable_connectors_boxes": "One per used knockout on any box without built-in cable clamps; count on site."
     }
   },
   "owner_update_2026_11_22": {

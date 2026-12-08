@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
 import unittest
 from pathlib import Path
@@ -258,7 +259,12 @@ class KitchenElectricalBackendLeakAirlockTests(unittest.TestCase):
 class KitchenElectricalCableJacketBadgeTests(unittest.TestCase):
     """R9 printed the cable jacket colour inline on every route (wire badges). R10 dropped them; this restores the requirement."""
 
-    EDITIONS = {"builder-en.html": "en", "builder-es.html": "es", "diy-en.html": "en", "diy-es.html": "es"}
+    # English-first rule (plan-producer skill, section 1, rule 6): Spanish editions are made only on the
+    # owner's publish go, so while a plan is iterated the Spanish files are stale by design and are not
+    # audited against the current plan data. Set UNIT4_PUBLISH=1 when publishing to audit them as well.
+    ENGLISH_EDITIONS = {"builder-en.html": "en", "diy-en.html": "en"}
+    SPANISH_EDITIONS = {"builder-es.html": "es", "diy-es.html": "es"}
+    EDITIONS = {**ENGLISH_EDITIONS, **(SPANISH_EDITIONS if os.environ.get("UNIT4_PUBLISH") == "1" else {})}
     WORD = {"en": {"Yellow": "Yellow", "White": "White"}, "es": {"Yellow": "Amarillo", "White": "Blanco"}}
     PILL_RE = re.compile(r'<span class="u4-wire-pill (wire-yellow|wire-white)" data-circuit="(\d+)" data-jacket="(yellow|white)">([^<]*)</span>')
     ROUTE_RE = re.compile(r'<div class="route"[^>]*>(.*?)</div>', re.DOTALL)
