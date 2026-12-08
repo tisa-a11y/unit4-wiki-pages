@@ -7,10 +7,10 @@
 - **Locations:** this document's source is the repo file `docs/BACKEND-ARCHITECTURE.md`. Edit it there; after merge it is safe-written byte-identical to the project copy below. Software and agent task state lives in Beads, not here. Backend script paths named below remain the services' own canonical code locations.
   1. **SMB / Google Drive project copy (derived):** `/Volumes/tisavo/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4/work-control/UNIT4-BACKEND-ARCHITECTURE-AND-RUNBOOK.md` (and native Google Doc mirror in Drive `work-control` folder `1RKGCkcRPvIJG55AUF2vUQ084pHRsk4MV`).
   2. **Service-Specific Companion Runbooks:**
-     - `work-control/unit4-gemini-live-mini-r5/README.md` (Voice Agent R8, Knowledge Base, Field Notes, Photo/Camera Upload, and Product Lookup on `:8791`).
+     - `work-control/unit4-gemini-live-mini-r5/README.md` (Voice Agent R9 — Live Voice `models/gemini-3.8-live`, Non-Voice Specialist Support, `origin/main` Plan-Sheet Knowledge Pipeline, Field Notes, Photo/Camera Upload, and Product Lookup on `:8791`).
      - `work-control/unit4-plan-edits-r1/README.md` (Tailscale-Only Interactive Plan Edits & End-of-Day Review on `:8444` -> `127.0.0.1:8792`).
-  3. **Indexed Knowledge Base:** Automatically compiled into `work-control/unit4-backend-knowledge-latest.json` (and `/Users/tisavo/.local/share/unit4-intake/base-knowledge.json` on Mac mini) by `work-control/unit4-gemini-live-mini-r5/build_r8_knowledge.py`.
-- **Privacy & Security Contract:** Strictly zero currency symbols or pricing amounts, zero raw API keys or tokens, zero private owner or tenant identifiers, and zero unverified external URLs.
+  3. **Indexed Knowledge Base & Published Plan-Sheet Snapshot:** Automatically compiled into `work-control/unit4-backend-knowledge-latest.json` (mirrored to `/Users/tisavo/.local/share/unit4-intake/base-knowledge.json` on Mac mini) and `work-control/unit4-published-plan-sheets-index.json` (`origin/main`-pinned HTML plan/packet sheet snapshot) by `work-control/unit4-gemini-live-mini-r5/build_r8_knowledge.py`.
+- **Privacy & Security Contract:** Strictly zero currency symbols or pricing amounts, zero raw API keys or tokens, zero private owner or tenant identifiers, zero retired 3-character subpanel codes (`Dining Subpanel` only), and zero unverified external URLs.
 
 ---
 
@@ -20,7 +20,10 @@ The 1231 11th Avenue Unit 4 renovation platform separates public static crew del
 
 1. **Tier 1 — Public Tailscale Funnel Ingress (`:443 /api/unit4/*` -> `127.0.0.1:8791`):**
    - Managed by LaunchAgent `com.tisa.unit4-wiki-intake` (`work-control/unit4-gemini-live-mini-r5/mini_unit4_live_server.py`).
-   - Serves field-note and voice-memo intake (`to-triage/`), multi-photo and live camera uploads, Gemini Live 3.8 bidirectional voice sessions (R9 — 18 tools across 16 allowlisted rooms, dual 2-bucket galleries, and /api/unit4/dictate), scrubbed knowledge search (`GET /api/unit4/knowledge`), and zero-metal tile/material product lookups (`POST /api/unit4/product-lookup`).
+   - Serves **two distinct AI paths** (`[RUL-20261207-44]`):
+     - **Path A — Live Voice (`#1` Priority):** `POST /api/unit4/voice-token` mints ephemeral tokens for Google **`models/gemini-3.8-live`** bidirectional native audio/vision WebSocket sessions (`18` tools across `16` allowlisted rooms, explicit `planId` + viewport `<svg><text>` callout grounding, and iOS-bounded SVG-to-Canvas JPEG `capture_screen_snapshot` across interactive guides and static HTML plan/packet sheets). Live Voice never routes through Gemma or Ollama.
+     - **Path B — Non-Voice Typed & Secondary `Ask AI` Specialist Support (when Live Voice is OFF):** `POST /api/unit4/specialist-support` (`11.5s` server budget inside the widget's `12s` timeout; `Gemini 4 Neon`/`Carbon` primary -> resident Mac mini Apple Silicon `ollama/gemma4:26b` warm failover -> unbilled free-tier open-weights Gemma 4 cloud backup -> deterministic handbook excerpt; strictly zero `Gemini Flash` and zero retired `Argon`).
+   - Also serves Drag-and-Comment pin intake (`POST /api/unit4/wiki-intake` -> `to-triage/`, defaulting to `Field Note / Correction` `intent: "fix"` per `[RUL-20261207-45]`), field notes, voice memos, `/api/unit4/dictate`, multi-photo/camera uploads, dual 2-bucket room galleries, scrubbed multi-source + `origin/main` plan-sheet knowledge search (`GET /api/unit4/knowledge`), OEM manuals (`GET /api/unit4/manuals`), and zero-metal tile/material product lookups (`POST /api/unit4/product-lookup`).
 2. **Tier 2 — Tailnet-Only Plan-Edit & End-of-Day Review Ingress (`:8444 /api/unit4/plans/*` -> `127.0.0.1:8792`):**
    - Managed by LaunchAgent `com.tisa.unit4-plan-edits` (`work-control/unit4-plan-edits-r1/mini_unit4_plan_edits_server.py`).
    - Exposed exclusively on the private Tailscale tailnet (`https://mac-mini.tailcf4007.ts.net:8444`), never on Tailscale Funnel.
@@ -29,9 +32,13 @@ The 1231 11th Avenue Unit 4 renovation platform separates public static crew del
 ```mermaid
 flowchart TD
   subgraph Clients["Human & Crew Clients (Desktop, iPad, iPhone)"]
-    GHP["GitHub Pages Static Wiki & Interactive Plans<br/>https://tisa-a11y.github.io/unit4-wiki-pages/"]
+    GHP["GitHub Pages Static Wiki, Guided Plans & HTML Packets<br/>https://tisa-a11y.github.io/unit4-wiki-pages/"]
     CREW["Off-Tailnet Crew Browser<br/>Resolves Funnel Public IPs:<br/>208.111.34.11 / 208.111.35.209"]
     TAIL["On-Tailnet Owner / PM Browser<br/>Resolves MagicDNS CGNAT IP:<br/>100.114.3.50 (Chrome LNA -> Allow)"]
+  end
+
+  subgraph LiveVoiceCloud["Path A — Live Voice (#1 Priority)"]
+    GLIVE["Google Gemini Live API WebSocket<br/>models/gemini-3.8-live (16 kHz PCM -> 24 kHz Voice + 18 Tools)"]
   end
 
   subgraph Edge["Mac mini Tailscale Ingress (mac-mini.tailcf4007.ts.net)"]
@@ -40,27 +47,32 @@ flowchart TD
   end
 
   subgraph Services["Mac mini Local Daemons (launchd gui/501)"]
-    S8791["com.tisa.unit4-wiki-intake (127.0.0.1:8791)<br/>mini_unit4_live_server.py (R9)<br/>16 Rooms | 18 Voice Tools | PNA: true"]
+    S8791["com.tisa.unit4-wiki-intake (127.0.0.1:8791)<br/>mini_unit4_live_server.py (R9)<br/>16 Rooms | 18 Voice Tools | Specialist Q&A | PNA: true"]
+    OLLAMA["Path B Failover — Mac mini Ollama (127.0.0.1:11434)<br/>gemma4:26b (Non-Voice /specialist-support ONLY)"]
     S8792["com.tisa.unit4-plan-edits (127.0.0.1:8792)<br/>mini_unit4_plan_edits_server.py (v3)<br/>12 Allowlisted plan_ids + ?live_refresh=1 | PNA: true"]
   end
 
   subgraph Storage["Mac mini Local Runtime & Shared SMB / Google Drive Folder"]
-    SQLITE["Local SQLite WAL & Base Knowledge<br/>~/.local/share/unit4-intake/<br/>unit4_wiki_intake.sqlite3 & base-knowledge.json"]
-    TRIAGE["Shared Intake & EOD Queue<br/>to-triage/ (Markdown, Photos, Audio, EOD JSON)"]
-    PLANS["6 Canonical Plan Seed JSON Files<br/>kitchen/, attic/, hvac/, laundry/<br/>In-Place r+/seek/truncate (Inode Preserved)"]
+    SQLITE["Local SQLite WAL & Scrubbed R8 Knowledge<br/>~/.local/share/unit4-intake/<br/>unit4_wiki_intake.sqlite3 & base-knowledge.json"]
+    SHEETIDX["origin/main Published Plan-Sheet Snapshot<br/>work-control/unit4-published-plan-sheets-index.json<br/>+ continuity/TISA-RULINGS.md (0 Unmerged Branches)"]
+    TRIAGE["Shared Intake & EOD Queue<br/>to-triage/ (Field Notes, Drag-Pins, Photos, Audio, EOD JSON)"]
+    PLANS["12 Allowlisted Plan & Room Seed JSON Files<br/>6 Trade Modules + 6 RoomModel v1 Seeds<br/>In-Place r+/seek/truncate (Inode Preserved)"]
     SAFE["Single-PM Inode-Safe Writer<br/>work-control/safe_unit4_write.py<br/>.unit4-writer.lock + continuity/_superseded/"]
-    SPECS["Governing Room Specs & START-HERE.md<br/>kitchen/SPEC.md, attic/SPEC.md, hvac/SPEC.md, laundry/SPEC.md"]
+    SPECS["Governing Room Specs, STATUS-NOW & START-HERE.md<br/>*/SPEC.md, STATUS-NOW.md, TISA-RULINGS.md"]
   end
 
   GHP --> CREW
   GHP --> TAIL
-  CREW -->|"HTTPS :443 (Public Funnel)"| FUNNEL
+  CREW -->|"HTTPS :443 (/voice-token, /wiki-intake, /specialist-support)"| FUNNEL
   TAIL -->|"HTTPS :443 + PNA Preflight"| FUNNEL
+  CREW & TAIL <-->|"WSS Ephemeral Token (Path A Live Voice)"| GLIVE
   TAIL -->|"HTTPS :8444 (Tailnet-Only + PNA)"| SERVE
   FUNNEL -->|"Proxy 127.0.0.1:8791"| S8791
   SERVE -->|"Proxy 127.0.0.1:8792"| S8792
+  S8791 -->|"Typed Q&A 429 Failover (Path B Only)"| OLLAMA
+  SHEETIDX & SPECS -->|"build_r8_knowledge.py"| SQLITE
   S8791 --> SQLITE
-  S8791 -->|"Dual-Write Notes & Photos"| TRIAGE
+  S8791 -->|"Dual-Write Notes, Pins & Photos"| TRIAGE
   S8792 -->|"In-Place Override & Snapshot"| PLANS
   S8792 -->|"EOD Review Receipt"| TRIAGE
   S8792 -->|"EOD Accept Promotion"| SAFE
@@ -69,32 +81,93 @@ flowchart TD
 
 ---
 
-## 2. Service 1 — Voice Agent R8, Knowledge Base, Field Notes, Photos & Product Lookup (`:8791`)
+## 2. Service 1 — Live Voice Agent R9 (`models/gemini-3.8-live`), Non-Voice Specialist Q&A, Published Plan-Sheet Knowledge, Intake & Galleries (`:8791`)
 
 - **LaunchAgent Label:** `com.tisa.unit4-wiki-intake`
 - **Plist Path:** `/Users/tisavo/Library/LaunchAgents/com.tisa.unit4-wiki-intake.plist`
 - **Deployed Script (Mac mini):** `/Users/tisavo/.local/share/unit4-intake/mini_unit4_live_server.py`
 - **Canonical SMB Source:** `work-control/unit4-gemini-live-mini-r5/mini_unit4_live_server.py`
 - **Knowledge Compiler:** `work-control/unit4-gemini-live-mini-r5/build_r8_knowledge.py`
-- **Unit Test Suite:** `work-control/unit4-gemini-live-mini-r5/test_voice_r8_server.py` (`8/8` tests `OK`)
+- **Published Plan-Sheet Snapshot:** `work-control/unit4-published-plan-sheets-index.json`
+- **Unit Test Suites:** `work-control/unit4-gemini-live-mini-r5/test_voice_r8_server.py` (`8/8` tests `OK`), `work-control/tests/test_unit4_dd2_voice_and_plan_qa.py` (`4/4` tests `OK`), and repo `tests/test_plan_pages_ai_and_drag_ask.py` (`2/2` tests `OK`)
 - **Public Funnel Base URL:** `https://mac-mini.tailcf4007.ts.net/api/unit4`
+
+### 2.0 Two-Path AI Helper Architecture, `origin/main` Plan-Sheet Indexing & Pin-to-Triage Contract (`2026-12-07`, `[RUL-20261207-44..46]`)
+
+To keep hands-free onsite voice instant while ensuring typed questions still answer reliably during cloud rate limits — and to guarantee unpublished draft plans never leak into crew answers — `:8791` and the shared frontend (`src/template.html`, `plans/vendor/u4-live-ai-widget.{js,css}`, `plans/vendor/u4-pin-dragger.{js,css}`) separate **Live Voice**, **Non-Voice Specialist Support**, **Published Plan-Sheet Indexing**, and **Drag-to-Triage Pins** cleanly:
+
+```mermaid
+flowchart LR
+  subgraph Client["Browser Page (Wiki Room, #plan:* Guide, or Static HTML Sheet/Packet)"]
+    PIN["u4-pin-dragger.js<br/>Default Tab: Field Note / Correction (intent: fix)<br/>Secondary Tab: Ask AI (intent: ask)"]
+    VOICE_UI["Live Voice Button (#1 Priority)<br/>16 kHz Mic -> 24 kHz Speaker + 1-Tap Mute"]
+    TEXT_UI["Typed Question / Secondary Ask AI<br/>(Used ONLY when Live Voice is OFF)"]
+  end
+
+  subgraph PathA["Path A — Live Voice (100% Gemini Live)"]
+    VTOK["POST :8791/api/unit4/voice-token<br/>{room, planId, uiLanguage, speechLocale} + Referer"]
+    WSS["Google models/gemini-3.8-live WebSocket<br/>18 Tools + read_active_document (<svg><text>)<br/>+ SVG-to-Canvas JPEG capture_screen_snapshot"]
+  end
+
+  subgraph PathB["Path B — Non-Voice Specialist Q&A (11.5s Ceiling, 0 Flash)"]
+    SPEC_EP["POST :8791/api/unit4/specialist-support<br/>{question, room, planId, step, contextSummary, photo}"]
+    T1["1. Gemini 4 Neon / Carbon (4.0s cap; 300s 429 cooldown)"]
+    T2["2. Mac mini Ollama :11434 gemma4:26b<br/>num_ctx=8192, num_predict=130 (~3.3-4.8s warm)"]
+    T3["3. Unbilled Free-Tier Open-Weights Gemma 4<br/>gemma-4-26b-a4b-it / 31b-it (user-inlined prompt)"]
+    T4["4. Deterministic Scrubbed Handbook Excerpt"]
+  end
+
+  subgraph IntakeAndIndex["Shared Triage Gate & origin/main Knowledge"]
+    INT["POST :8791/api/unit4/wiki-intake -> to-triage/"]
+    KB["build_r8_knowledge.py + Hot st_mtime_ns Overlay<br/>STATUS-NOW + SPEC.md + TISA-RULINGS.md<br/>+ git show origin/main:<html-sheet> (0 trim-sheets)"]
+  end
+
+  PIN -->|"intent: fix (Default)"| INT
+  PIN -->|"intent: ask (Voice ON)"| WSS
+  PIN -->|"intent: ask (Voice OFF)"| SPEC_EP
+  VOICE_UI --> VTOK --> WSS
+  TEXT_UI --> SPEC_EP --> T1
+  T1 -->|"HTTP 429 / Timeout"| T2 -->|"Unreachable"| T3 -->|"Unreachable"| T4
+  KB --> VTOK & SPEC_EP & WSS
+```
+
+1. **Path A — Live Voice (`#1` Priority, `[RUL-20261207-44]`):**
+   - Runs **100% on Google `models/gemini-3.8-live`** over a direct browser-to-Google bidirectional multimodal WebSocket (`16 kHz` PCM audio input -> `24 kHz` voice audio output, automatic VAD, barge-in playback flush on `"interrupted": true`, and 1-tap `Mute` / `M`). **Live Voice never uses Gemma or Ollama.**
+   - `POST /api/unit4/voice-token` accepts `{room, planId, uiLanguage: "en|es|ru", speechLocale}` (with server-side `Referer` URL path inference across `/plans/<slug>/`, `/documents/<room>/...`, and `/wiki-docs/...` when a caller omits `planId`) and preloads `_prepare_unit4_context(...)` into `setup.systemInstruction`: `STATUS-NOW.md`, active plan JSON & holds, governing `<room>/SPEC.md`, matched published HTML plan/packet sheets, `continuity/TISA-RULINGS.md`, `electrical/UNIT4-FIELD-ELECTRICAL-GUIDE-HANDBOOK.md`, and `manuals/UNIT4-OEM-MANUALS-INDEX.json`.
+   - **Active-Screen Grounding Across Interactive & Static Sheets:**
+     - `read_active_document` checks `#u4PlanShell:not([hidden])` -> `#u4PlanFrame.contentDocument` first (before falling back to parent room text), isolates the active guided step or the `.sheet` / `<section>` currently intersecting the viewport, and appends visible `<svg><text>` callouts plus active `.u4-pin-dot` coordinates so spoken answers match the exact drawing on screen.
+     - `capture_screen_snapshot` serializes the visible `<svg>` together with computed page `<style>` rules and overlaid `.u4-pin-dot` markers into an iOS-safe bounded Canvas (`maxSide <= 1600px`, `<= 2.56 MP`) JPEG (`quality 0.84`) on both interactive `#plan:*` guides and standalone static HTML builder/DIY/packet sheets (`documents/electrical/packets/*`, `documents/kitchen/packets/*`, `plans/kitchen-electrical/builder-{en,es}.html`, etc.).
+2. **Path B — Non-Voice Typed Chat & Secondary `Ask AI` Specialist Support (`POST /api/unit4/specialist-support`):**
+   - Used **only when Live Voice is OFF** (typed questions in `#u4VoiceChatDialog` / `u4-live-ai-widget.js`, or the secondary `Ask AI` tab on a dropped pin).
+   - Enforces an `11.5s` total server budget (fitting inside the widget's `12s` `AbortController`) and **strictly forbids `Gemini Flash` and retired `Argon`**:
+     - **Tier 1:** `models/gemini-4-neon` (or `models/gemini-4-carbon` when `tier="carbon"`), capped at `4.0s` per attempt; an HTTP `429` records a `300s` per-model quota cooldown so follow-up questions fail over in `0ms` without burning budget.
+     - **Tier 2:** Resident Mac mini Apple Silicon Ollama (`http://127.0.0.1:11434/api/chat`, trying `gemma4:26b` -> `gemma4:12b` -> `qwen3.8:27b`) with a compact grounded prompt (`5,600` chars max, `1,800` chars per context section) and `options: {"temperature": 0.2, "num_ctx": 8192, "num_predict": 130}` (`~3.3–4.8s` warm response; fixed `num_ctx=8192` avoids `NUM_PARALLEL=1` KV-cache reallocation stalls).
+     - **Tier 3:** Unbilled free-tier open-weights Gemini API (`models/gemma-4-26b-a4b-it`, `models/gemma-4-31b-it`), folding `sys_prompt` into the first `user` turn with zero `systemInstruction` field (Gemma `v1beta` rejects `systemInstruction` with HTTP `400`).
+     - **Tier 4:** Deterministic handbook fallback (`model_used: "deterministic/unit4-specialist-handbook-r1"`, `generated_by: "deterministic_excerpt"`), returning scrubbed governing excerpts if every model runtime is unreachable.
+3. **`origin/main` Published Plan-Sheet Knowledge Pipeline & Ingress Airlock (`build_r8_knowledge.py`):**
+   - Indexes `START-HERE.md`, `STATUS-NOW.md`, `CURRENT-UNIT4-BRIEF.md`, `continuity/TISA-RULINGS.md`, room `SPEC.md` & `CHECKLIST.md` files, canonical `<room>-plan-data.json` seeds, OEM manual index, `to-triage/` records, software docs, and every **published** HTML plan, builder drawing, DIY guide, packet (`E-1..E-6`, `K-1..K-4`, `DS-*`), document, and wiki-doc sheet.
+   - **Git-Ref Publication Boundary (`origin/main` Only):** `_enumerate_published_html_sources` reads strictly from `git rev-parse` / `git ls-tree -r --name-only` / `git show origin/main:<path>` (falling back to `refs/heads/main`, never reading dirty working-tree files or unmerged draft branches) and explicitly excludes held `plans/trim-sheets/` (`[RUL-20261207-20]`) and redirect stubs (`_REDIRECT_HTML_RELS`).
+   - **Tag-Specific Sheet Splitting & Two-Mac Snapshot:** `_PlanSheetHTMLParser` tracks tag-specific nesting depth (`_sheet_nest`, `_svg_nest`) so nested `<div class="hdr">` wrappers inside `<div class="sheet">` never truncate multi-page sheets, and persists a portable snapshot to `work-control/unit4-published-plan-sheets-index.json` so Mac mini rebuilds identically after `git fetch origin --prune`.
+   - **Ingress Scrubbing, Match-Centered Snippets & Authority Ranking:** `mini_unit4_live_server.py` scrubs every hot-reloaded disk overlay (`STATUS-NOW.md`, `TISA-RULINGS.md`, `SPEC.md`, `to-triage/*`) through `_scrub_public_and_retired(...)` at ingress (`0` currency amounts, `0` retired 3-character subpanel codes, `0` Private folder IDs), extracts match-centered `snippet` windows around query hits instead of blind `text[:900]` prefixes, and boosts governing records (`+45` `SPEC.md` / `STATUS-NOW.md` / `TISA-RULINGS.md`, `+32` interactive & published plan sheets) above archived `to-triage/_done/` items (`-40`).
+4. **Drag-and-Comment Default to Triage (`plans/vendor/u4-pin-dragger.{js,css}`, `[RUL-20261207-45]`):**
+   - Dropping or tapping a pin across any wiki room page, `#plan:*` interactive guide (including `u4-mode-blueprint` layout tools), or static HTML plan/packet sheet defaults to **`Field Note / Correction`** (`intent: "fix"`, first active tab -> `POST /api/unit4/wiki-intake` straight into `to-triage/`), with **`Ask AI`** (`intent: "ask"`) as the secondary tab beside it. Mobile popovers (`z-index: 96`) hide floating dock pills via `:has(.u4-pin-pop:not([hidden]))` while open, and `@media print` / `?print=1` (`html[data-u4-print="1"]`) hides 100% of widget and pin chrome on exported PDFs.
 
 ### 2.1 HTTP Endpoints & Wire Schemas on `:8791`
 
 | Method & Path | Auth Header | Purpose | Request / Query Schema | Response Contract |
 |---|---|---|---|---|
 | `OPTIONS /api/unit4/*` | None | CORS & Private Network Access preflight | `Origin`, `Access-Control-Request-Method`, `Access-Control-Request-Private-Network: true` | HTTP `204 No Content` with `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods`, `Access-Control-Allow-Headers`, and `Access-Control-Allow-Private-Network: true` |
-| `GET /api/unit4/healthz` | None (or `X-Unit4-Key`) | Service health, R9 capabilities & counts | None | HTTP `200 OK`: `{"ok": true, "version": "r9-voice-18tools-persistent-live-ai", "galleryEndpoint": "/api/unit4/gallery", "galleryUploadEndpoint": "/api/unit4/gallery/upload", "allowedGalleries": ["renders", "references"], "allowedRooms": [...], "voiceTools": [...18 tools...]}` |
-| `POST /api/unit4/voice-token` | None | Mint single-use Gemini Live ephemeral token (`<450ms` direct cached-model fast path) | JSON body: `{"uiLanguage": "en\|es"}` | HTTP `200 OK`: `{"ok": true, "token": "auth_tokens/...", "model": "models/gemini-3.8-live", "uiLanguage": "en\|es", "setup": {"realtimeInputConfig": {"automaticActivityDetection": {"startOfSpeechSensitivity": "START_SENSITIVITY_HIGH", "endOfSpeechSensitivity": "END_SENSITIVITY_HIGH", "prefixPaddingMs": 100, "silenceDurationMs": 450}}, "systemInstruction": {...}, "tools": [...18 tools...]}, "wsUrl": "wss://..."}` |
-| `GET /api/unit4/knowledge` | `X-Unit4-Key` | Search scrubbed project knowledge & interactive plan directory | Query params: `q` (search string), `room` (optional room slug), `scope` (`all`, `specs`, `checklists`, `interactive_plans`, `architecture`, `triage`), `format` (`all`, `md`, `json`, `html`, `pdf`), `limit` (1–50) | HTTP `200 OK`: `{"ok": true, "schema": "unit4-knowledge-query-v1", "count": 2, "totalMatched": 2, "results": [...], "interactivePlans": {...}, "allowedRooms": [...]}` (strictly `0` currency symbols, `0` secrets) |
-| `POST /api/unit4/wiki-intake/voice-memo` (also `/api/unit4/intake`) | `X-Unit4-Key` | Field notes, voice memos, multi-photo/camera capture & structured `proposed_edit` intake | JSON body: `{"room": "<slug>", "author": "<name>", "note": "<text>", "transcript": "<text>", "photo": {"name": "...", "type": "image/jpeg", "size": 12345, "data": "data:image/...;base64,..."} or "<data-url>", "photos": [...], "proposed_edit": {"target_type": "interactive_plan|room_spec|checklist", "plan_id": "...", "element_id": "...", "proposed_value": "...", "measure_boundary": "..."}}` | HTTP `200 OK`: `{"ok": true, "submission_id": "u4-...", "room": "...", "triage_markdown_path": "...", "saved_photos": [...], "interactive_plan_hint": {...}}` |
-| `POST /api/unit4/product-lookup` | `X-Unit4-Key` | Tile & material lookup by name, HTTPS URL, or live camera photo with matching trim & zero-metal validation | JSON body: `{"mode": "query_search|url_search|camera_vision", "query": "...", "url": "https://...", "image_data_url": "data:image/...", "room": "kitchen-oven-range", "check_matching_trim_parts": true, "include_retail_estimate": false}` | HTTP `200 OK`: `{"ok": true, "mode": "...", "products": [{"name": "...", "nominal_size_in": "...", "actual_size_in": "...", "thickness_in": "...", "material": "...", "edge_profile_options": [...], "matching_trim_parts": [...], "recommended_trim_options": [...], "retail_estimate": null}], "zero_metal_trim_guidance": "..."}` |
-| `GET /api/unit4/gallery` | None | Fetch per-room dual galleries (`renders` = Rendered Images & Mockups, `references` = Reference Photos) | Query params: `room=<room_key>` (one of 16 `ALLOWED_ROOMS` or `all`), optional `gallery=renders\|references` | HTTP `200 OK`: `{"ok": true, "schema": "unit4-room-gallery-v2-dual", "room": "...", "galleryFilter": "all", "allowedGalleries": ["renders", "references"], "rendersCount": 1, "referencesCount": 1, "count": 2, "renders": [...], "references": [...], "items": [...], "photos": [...], "conceptRenders": [...]}` (`400` on invalid room or gallery key) |
-| `POST /api/unit4/gallery/upload` | None | Upload an image to a room's `renders` or `references` gallery on Drive-synced SMB storage without touching locked `.md` specs | Supports `application/json` (`{"room": "<room_key>", "gallery": "renders\|references", "caption": "...", "author": "...", "filename": "...", "image_base64": "data:image/...;base64,..."}`) or `multipart/form-data` (`room`, `gallery`, `caption`, `author`, file `file`/`image`/`photo`) | Validates `room` in `ALLOWED_ROOMS`, `gallery` in `{"renders", "references"}`, magic-byte MIME (`image/jpeg`, `image/png`, `image/webp`, `image/gif`, `image/heic`), max `15 MB`, scrubs currency/private strings, writes `<Unit 4 Root>/room-gallery/<room>/<gallery>/<filename>` + atomic in-place `gallery-manifest.json`, returns HTTP `200 OK` with `item`, `renders`, `references` |
+| `GET /api/unit4/healthz` (aliases: `/api/unit4/health`, `/healthz`) | None (or `X-Unit4-Key`) | Service health, R9 capabilities & counts | None | HTTP `200 OK`: `{"ok": true, "version": "r9-voice-18tools-persistent-live-ai", "geminiModel": "models/gemini-3.8-live", "galleryEndpoint": "/api/unit4/gallery", "galleryUploadEndpoint": "/api/unit4/gallery/upload", "allowedGalleries": ["renders", "references"], "allowedRooms": [...], "voiceTools": [...18 tools...]}` |
+| `POST /api/unit4/voice-token` | None | Mint single-use Gemini Live `models/gemini-3.8-live` ephemeral token (`<450ms` cached-model fast path) pre-grounded on active room & `planId` | JSON body: `{"room": "<slug>", "planId": "<optional-plan-slug>", "uiLanguage": "en\|es\|ru", "speechLocale": "en-US\|es-MX\|ru-RU"}` (infers `planId`/`room` from `Referer` across `/plans/*`, `/documents/*`, `/wiki-docs/*` when omitted) | HTTP `200 OK`: `{"ok": true, "token": "auth_tokens/...", "model": "models/gemini-3.8-live", "uiLanguage": "en\|es\|ru", "room": "...", "planId": "...", "preloadedSkills": [...], "preloadedManuals": [...], "setup": {"realtimeInputConfig": {"automaticActivityDetection": {"startOfSpeechSensitivity": "START_SENSITIVITY_HIGH", "endOfSpeechSensitivity": "END_SENSITIVITY_HIGH", "prefixPaddingMs": 100, "silenceDurationMs": 450}}, "systemInstruction": {...}, "tools": [...18 tools...]}, "wsUrl": "wss://..."}` |
+| `GET\|POST /api/unit4/knowledge` | None (or `X-Unit4-Key`) | Search scrubbed R8 project knowledge (`STATUS-NOW`, `SPEC.md`, `TISA-RULINGS.md`, `origin/main` HTML plan/packet sheets, manuals & triage) | Query params (or JSON body): `q` / `query` (search string), `room` (optional room slug), `plan_id` (optional plan slug), `scope` (`all`, `wiki`, `specs`, `architecture`, `interactive_plan`, `manuals`, `triage`), `limit` (1–50) | HTTP `200 OK`: `{"ok": true, "schema": "unit4-knowledge-query-v1", "count": N, "totalMatched": M, "results": [{"id": "...", "title": "...", "snippet": "...match-centered excerpt...", "text": "...", ...}], "interactivePlans": {...}, "allowedRooms": [...]}` (strictly `0` currency symbols, `0` retired 3-character panel codes, `0` secrets) |
+| `POST /api/unit4/wiki-intake` & `/api/unit4/wiki-intake/voice-memo` (also `/api/unit4/intake`) | None (or `X-Unit4-Key`) | Field notes, Drag-and-Comment pin corrections (`intent: "fix"`), voice memos, multi-photo/camera capture & structured `proposed_edit` intake | JSON body: `{"room": "<slug>", "planId": "<optional>", "author": "<name>", "note": "<text>", "transcript": "<text>", "edit_kind": "pin_correction\|...", "document_id": "...", "pdf_page": 1, "x_pct": 42.5, "y_pct": 31.0, "photo": {...} or "<data-url>", "photos": [...], "proposed_edit": {...}}` | HTTP `200 OK`: `{"ok": true, "submission_id": "u4-...", "room": "...", "triage_markdown_path": "...", "saved_photos": [...], "interactive_plan_hint": {...}}` |
+| `POST\|GET /api/unit4/product-lookup` | None (or `X-Unit4-Key`) | Tile & material lookup by name, HTTPS URL, or live camera photo with matching trim & zero-metal validation (`unit4-product-lookup/2`) | JSON body (or `?q=`): `{"mode": "query_search\|url_search\|camera_vision", "query": "...", "url": "https://...", "image_data_url": "data:image/...", "room": "kitchen-oven-range", "check_matching_trim_parts": true, "include_retail_estimate": false}` | HTTP `200 OK`: `{"ok": true, "outcome": "matched\|ambiguous\|no_match\|unavailable", "product": {...}, "candidates": [...], "source": "...", "zero_metal_trim_guidance": "..."}` |
+| `GET /api/unit4/gallery` | None | Fetch per-room dual galleries (`renders` = Rendered Images & Mockups, `references` = Reference Photos) | Query params: `room=<room_key>` (one of 16 `ALLOWED_ROOMS`, room alias, or `all`), optional `gallery=renders\|references` | HTTP `200 OK`: `{"ok": true, "schema": "unit4-room-gallery-v2-dual", "room": "...", "galleryFilter": "all", "allowedGalleries": ["renders", "references"], "rendersCount": N, "referencesCount": M, "count": N+M, "renders": [...], "references": [...]}` (`400` on invalid room or gallery key) |
+| `POST /api/unit4/gallery/upload` | None | Upload an image to a room's `renders` or `references` gallery on Drive-synced SMB storage without touching locked `.md` specs | Supports `application/json` (`{"room": "<room_key>", "gallery": "renders\|references", "caption": "...", "author": "...", "filename": "...", "image_base64": "data:image/...;base64,..."}`) or `multipart/form-data` (`room`, `gallery`, `caption`, `author`, file `file`/`image`/`photo`) | Validates `room` in `ALLOWED_ROOMS`, `gallery` in `{"renders", "references"}`, magic-byte MIME (`image/jpeg`, `image/png`, `image/webp`, `image/gif`, `image/heic`), max `15 MB`, scrubs currency/private strings, writes `<Unit 4 Root>/room-gallery/<room>/<gallery>/<filename>` + atomic in-place `gallery-manifest.json`, returns HTTP `200 OK` |
 | `GET /api/unit4/gallery/file/<room_key>/<gallery>/<filename>` (and `/file/<room_key>/<filename>`) | None | Serve binary gallery image with traversal guard & PNA/CORP headers | URL path segments `<room_key>`, `<gallery>` (`renders\|references`), `<filename>` (`^[A-Za-z0-9][A-Za-z0-9._-]{0,120}`) | HTTP `200 OK` binary image with `Content-Type`, `Cache-Control: public, max-age=3600`, `X-Content-Type-Options: nosniff`, `Cross-Origin-Resource-Policy: cross-origin`, `Access-Control-Allow-Origin`, `Access-Control-Allow-Private-Network: true` (`400` on traversal/invalid key, `404` if missing) |
-| `GET /api/unit4/manuals` & `/manuals/file/<pdf>` | None | Serve `49` verified `%PDF-` OEM installation manuals & `UNIT4-OEM-MANUALS-INDEX.json` (`26` models in `unit4-appliances.json`) | Optional `room`, `category`, `q` filters | HTTP `200 OK` JSON index or binary `%PDF-` stream (`0` currency symbols, `PNA: true`) |
-| `POST /api/unit4/specialist-support` & `/api/unit4/pm-skill` | `X-Unit4-Key` | Live on-demand Specialist Suite consultation (`sips` `.heic`->`JPEG` vision transcode, `0` Flash) & `64 KB` `project-context` + `.research.json` skill hydration | JSON body: `{"target": "<subspec_or_agent>", "room": "<slug>", "question": "...", "image_data_url": "..."}` | HTTP `200 OK` structured specialist brief/verdict hydrated from `.agents/suites/` + `work-control/project-context/` (`PID 66525`) |
-| `POST /api/unit4/gemini-live/session` & `/api/unit4/voice-turn` | `X-Unit4-Key` | Bidirectional Gemini Live 3.8 Live voice session & tool execution | Audio PCM/WebM chunks or text turn + active room context | Live audio/transcript stream + executed tool results across 18 declared R9 voice tools |
+| `GET /api/unit4/manuals` & `/manuals/file/<pdf>` | None | Serve verified `%PDF-` OEM installation manuals & `UNIT4-OEM-MANUALS-INDEX.json` (`unit4-appliances.json`) | Optional `room`, `plan_id`, `category`, `q` filters | HTTP `200 OK` JSON index or binary `%PDF-` stream (`0` currency symbols, `PNA: true`) |
+| `POST\|GET /api/unit4/specialist-support` (alias `/api/unit4/field-support`) & `GET /api/unit4/pm-skill` | None (or `X-Unit4-Key`) | Non-voice typed & secondary `Ask AI` Specialist consultation (`11.5s` ceiling: `Gemini 4 Neon`/`Carbon` -> Mac mini `ollama/gemma4:26b` -> unbilled open-weights Gemma 4 -> deterministic excerpt; `sips` `.heic`->`JPEG`, `0` Flash) & skill hydration | JSON body (or `multipart/form-data` / `?q=`): `{"question": "...", "room": "<slug>", "planId": "<optional>", "step": "<optional>", "uiLanguage": "en\|es\|ru", "contextSummary": "<active viewport/SVG/pin context>", "tier": "neon\|carbon", "photo": "<optional data-url>"}` | HTTP `200 OK`: `{"ok": true, "answer": "...", "model_used": "...", "generated_by": "model\|deterministic_excerpt", "matched_specialists": [...], "matched_manuals": [...], "latency_ms": N}` (outbound scrubbed: `0` currency symbols, `Dining Subpanel` naming, `0` Private leaks) |
+| `POST /api/unit4/dictate` | None (or `X-Unit4-Key`) | Transcribe short recorded audio clip verbatim (`0` Flash) | JSON body: `{"audio": "data:audio/...;base64,...", "language": "en\|es\|ru"}` | HTTP `200 OK`: `{"ok": true, "transcript": "...", "language": "..."}` (structured JSON error on malformed audio) |
 
 ### 2.2 All 16 Allowlisted Rooms (`ALLOWED_ROOMS`)
 
@@ -107,19 +180,19 @@ flowchart TD
 3. `focus_section` — Scroll to and focus a section heading inside the current room page.
 4. `open_document` — Open an approved crew PDF drawing or plan in the in-page viewer (optionally at a specific page).
 5. `go_to_document_page` — Scroll the currently open in-page PDF document to a specific 1-based page number.
-6. `read_active_document` — Read the full governing spec, checklist, or extracted PDF page text currently open on screen.
-7. `set_language` — Switch the wiki UI chrome between English (`en`) and Mexican Spanish (`es`) without clearing drafts.
+6. `read_active_document` — Read the governing spec, checklist, active `#u4PlanFrame` / standalone guided plan step, or viewport-visible static HTML builder/DIY/packet `.sheet` / `<section>` currently open on screen, including visible `<svg><text>` drawing callouts and active `.u4-pin-dot` spot markers.
+7. `set_language` — Switch the wiki UI chrome between English (`en`), Mexican Spanish (`es`), and Russian (`ru`) without clearing drafts.
 8. `fill_draft_note` — Populate a visible draft note in the room Field Reports form or Quick-Post panel verbatim in the speaker's language.
 9. `submit_voice_memo` — Route a confirmed note verbatim into Google Drive `to-triage/` after mandatory 2-step readback confirmation.
 10. `show_room_renders` — Display clickable Unit 4 concept renders / visual mockups in chat and on the room page.
 11. `get_pm_standup_brief` — Fetch the live Unit 4 Project Manager standup brief from Mac mini (`STATUS-NOW.md` excerpt, Pass 1 new `to-triage/` items, Pass 2 `_deferred/` items, and room checklist counts).
-12. `load_pm_skill` — Load a Unit 4 Project Manager or trade specialist `SKILL.md` playbook by slug from the synced Unit 4 workspace.
+12. `load_pm_skill` — Load a Unit 4 Project Manager or trade specialist `SKILL.md` playbook (with scrubbed `references/*.md` and removable Unit 4 overlay context) by slug from the synced Unit 4 workspace.
 13. `apply_pm_action` — PIN-gated PM action (`X-Unit4-PM-Pin` required). **Required behaviour (contract R3; product spec §2.11):** a new Todoist card is created only for a scoped human request or a proposal Tisa has approved and assigned; otherwise the action prepares a proposal in `to-triage/` and creates no card. **Installed behaviour (2026-12-04):** 405's narrow containment (T1a, release `43e091b`) is installed on the Mini and both services were reloaded (13:12Z). An agent-initiated create now produces a proposal (`proposed_pending_tisa_decision`) instead of a card. The PM PIN is still not configured, so `POST /api/unit4/pm-action` is refused (HTTP 403). Still pending: actual proposal use in normal work, and the approved-creation route (T1b) with human-request binding, idempotent retry and reconciliation (405, `unit4-bi4.3`). The wider Todoist workflow is not yet repaired.
-14. `query_wiki_and_backend_knowledge` — Search all compiled records (`START-HERE.md`, room `SPEC.md`s, `CHECKLIST.md`s, 6 JSON plan models, PDFs, frontend style guide, and backend runbooks).
+14. `query_wiki_and_backend_knowledge` — Search all scrubbed R8 records (`START-HERE.md`, `STATUS-NOW.md`, `continuity/TISA-RULINGS.md`, room `SPEC.md`s & `CHECKLIST.md`s, canonical JSON plan models, all published `origin/main` HTML builder/DIY/packet/document/wiki-doc sheets, OEM manuals, frontend style guide, and backend runbooks) with match-centered `snippet` retrieval and governing-authority ranking.
 15. `propose_wiki_or_plan_edit` — Capture a structured edit proposal (`room`, `edit_kind`, `target_item`, `new_value`, `old_value`, `measure_boundary`, `author`, `verbatim_request`, `spoken_confirmation`) into `to-triage/` with an automatic `:8444` interactive-plan routing hint.
-16. `show_plan_view` — Open or switch to one of the 6 interactive plans (`kitchen-floor-plan`, `kitchen-west-ks4`, `kitchen-electrical`, `attic-hatch`, `hvac-layout`, `murphy-door`) and/or switch its active wall elevation (`south`, `east`, `west`, `north`, `plan`, `all`), `step` number, or `zoom` level.
+16. `show_plan_view` — Open or switch to any published interactive plan (`bathroom-electrical`, `bathroom-tile`, `bathroom-wainscot`, `kitchen-floor-plan`, `kitchen-west-ks4`, `kitchen-electrical`, `whole-unit-electrical`, `dining-subpanel`, `attic-hatch`, `hvac-layout`, `murphy-door`) and/or switch its active wall elevation (`south`, `east`, `west`, `north`, `plan`, `all`), `step` number, or `zoom` level.
 17. `update_plan_state` — Live-edit or adjust a dimension, slider, option toggle, or movable node (`action`, `target`, `value`) on the currently active interactive plan in real time.
-18. `capture_screen_snapshot` — Take a live visual screenshot / snapshot (`target`, `label`) of the currently visible interactive plan, SVG drawing, PDF page, or room view so it appears in the conversation and the Live AI can inspect what is on screen.
+18. `capture_screen_snapshot` — Capture an iOS-bounded (`<= 1600px`, `<= 2.56 MP`) SVG-to-Canvas JPEG visual snapshot (`target`, `label`) of the currently visible interactive plan step or static HTML builder/DIY/packet sheet (including computed page `<style>` rules and overlaid `.u4-pin-dot` markers) so it appears in the conversation and `models/gemini-3.8-live` inspects what is on screen.
 
 ### 2.4 Product Lookup SSRF Protection & Zero-Metal Edge Rule
 
@@ -144,7 +217,7 @@ flowchart TD
 - **Unit Test Suite:** `work-control/unit4-plan-edits-r1/test_mini_unit4_plan_edits_server.py` (`5/5` tests `OK`)
 - **Tailnet-Only HTTPS Base URL:** `https://mac-mini.tailcf4007.ts.net:8444/api/unit4/plans`
 
-### 3.1 All 6 Allowlisted Interactive `plan_id`s
+### 3.1 All 12 Allowlisted `:8444` `plan_id`s (6 Trade Modules + 6 `RoomModel v1` Room Seeds)
 
 | `plan_id` | Canonical Seed JSON Path (SMB & Drive) | Governing Spec (`EOD accept` Target) | `room_id` | `element_label` | Live GitHub Pages Route |
 |---|---|---|---|---|---|
@@ -154,6 +227,12 @@ flowchart TD
 | `attic-hatch` | `attic/attic-hatch-plan-data.json` | `attic/SPEC.md` | `attic` | `ATTIC-HATCH-01` | `./plans/attic-hatch/` |
 | `hvac-layout` | `hvac/hvac-layout-plan-data.json` | `hvac/SPEC.md` | `hvac` | `HVAC-ATTIC-LAYOUT-01` | `./plans/hvac-layout/` |
 | `murphy-door` | `laundry/murphy-door-plan-data.json` | `laundry/SPEC.md` | `laundry` | `MURPHY-DOOR-B` | `./plans/murphy-door/` |
+| `bathroom` | `bathroom/bathroom-plan-data.json` | `bathroom/SPEC.md` | `bathroom` | `BATHROOM-ROOM-SEED` | `./plans/bathroom-electrical/`, `./plans/bathroom-tile/`, `./plans/bathroom-wainscot/` |
+| `kitchen` | `kitchen/kitchen-plan-data.json` | `kitchen/SPEC.md` | `kitchen` | `KITCHEN-ROOM-SEED` | `./plans/kitchen-floor-plan/` |
+| `bedroom` | `bedroom/bedroom-plan-data.json` | `bedroom/SPEC.md` | `bedroom` | `BEDROOM-ROOM-SEED` | `#bedroom` |
+| `living-dining` | `living-dining/living-dining-plan-data.json` | `living-dining/SPEC.md` | `living-dining` | `LIVING-DINING-ROOM-SEED` | `#living-dining` |
+| `hallway` | `hallway/hallway-plan-data.json` | `hallway/SPEC.md` | `hallway` | `HALLWAY-ROOM-SEED` | `#hallway` |
+| `laundry` | `laundry/laundry-plan-data.json` | `laundry/SPEC.md` | `laundry` | `LAUNDRY-ROOM-SEED` | `#laundry` |
 
 ### 3.2 HTTP Endpoints & Optimistic Concurrency on `:8444` (`:8792`)
 
@@ -228,11 +307,14 @@ Before modifying any live script or plist on `mac-mini-agent`:
    shasum -a 256 /Users/tisavo/.local/share/tisa-skill-backups/YYYY-MM-DD-unit4-change-name/*.bak > /Users/tisavo/.local/share/tisa-skill-backups/YYYY-MM-DD-unit4-change-name/SHA256SUMS.manifest
    chmod 600 /Users/tisavo/.local/share/tisa-skill-backups/YYYY-MM-DD-unit4-change-name/SHA256SUMS.manifest
    ```
-2. **Rebuild Knowledge Base & Run Full Unit-Test Suites (`10/10` Tests):**
+2. **Fetch `origin/main`, Rebuild Knowledge Base & Run Full Unit-Test Suites:**
    ```bash
+   git -C /Users/tisavo/Code/unit4-wiki-pages fetch origin --prune
    /usr/bin/python3 /Users/tisavo/.local/share/unit4-intake/build_r8_knowledge.py
    /usr/bin/python3 /Users/tisavo/.local/share/unit4-intake/test_voice_r8_server.py -v
+   /usr/bin/python3 "/Users/tisavo/Tisa AI/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4/work-control/tests/test_unit4_dd2_voice_and_plan_qa.py" -v
    /usr/bin/python3 /Users/tisavo/.local/share/unit4-plan-edits/test_mini_unit4_plan_edits_server.py -v
+   /usr/bin/python3 -m unittest /Users/tisavo/Code/unit4-wiki-pages/tests/test_plan_pages_ai_and_drag_ask.py -v
    ```
 3. **Restart LaunchAgents & Verify Live PIDs + Tailscale Routing:**
    ```bash
@@ -242,9 +324,10 @@ Before modifying any live script or plist on `mac-mini-agent`:
    /Applications/Tailscale.app/Contents/MacOS/Tailscale funnel status
    ```
    - Confirm `:443 /api/unit4` proxies to `http://127.0.0.1:8791/api/unit4` (`Funnel on`) and `:8444` proxies to `http://127.0.0.1:8792` (`tailnet only`).
-4. **Verify Live Endpoints Over Tailscale (`6/6` `:8444` Plans + `:8791` Health & Knowledge):**
-   - `GET https://mac-mini.tailcf4007.ts.net/api/unit4/healthz` -> HTTP `200 OK`, `Access-Control-Allow-Private-Network: true`.
-   - `GET https://mac-mini.tailcf4007.ts.net:8444/api/unit4/plans/<plan_id>/health` across all 6 allowlisted `plan_id`s (`kitchen-west-ks4`, `kitchen-floor-plan`, `kitchen-electrical`, `attic-hatch`, `hvac-layout`, `murphy-door`) with header `Origin: https://tisa-a11y.github.io` -> HTTP `200 OK`, `seed_ready: true`, `Access-Control-Allow-Private-Network: true`.
+4. **Verify Live Endpoints Over Tailscale (`12/12` `:8444` Plans + `:8791` Health, Voice Token, Knowledge & Specialist Support):**
+   - `GET https://mac-mini.tailcf4007.ts.net/api/unit4/healthz` -> HTTP `200 OK`, `Access-Control-Allow-Private-Network: true`, `18` `voiceTools` on `models/gemini-3.8-live`.
+   - `POST https://mac-mini.tailcf4007.ts.net/api/unit4/specialist-support` with `Origin: https://tisa-a11y.github.io` -> HTTP `200 OK`, `latency_ms < 11500`, `0` currency symbols, `0` retired 3-character panel codes.
+   - `GET https://mac-mini.tailcf4007.ts.net:8444/api/unit4/plans/<plan_id>/health` across all 12 allowlisted `plan_id`s (`kitchen-west-ks4`, `kitchen-floor-plan`, `kitchen-electrical`, `attic-hatch`, `hvac-layout`, `murphy-door`, `bathroom`, `kitchen`, `bedroom`, `living-dining`, `hallway`, `laundry`) with header `Origin: https://tisa-a11y.github.io` -> HTTP `200 OK`, `seed_ready: true`, `Access-Control-Allow-Private-Network: true`.
 
 ---
 
@@ -400,6 +483,6 @@ flowchart LR
 - **Live Consumer Gemini Specialization Notebook (Unshared, Separate from *Tisa Homework Notebook*):** `https://gemini.google.com/notebook/8357fb12-0da7-4b24-ad21-eda98239c0cc` (`8` `notebook-sources-v2/` Master Handbooks + `49` verified `%PDF-` OEM manuals across `26` `unit4-appliances.json` models).
 - **Live Mac mini `:8791` / `:8443` Streamable HTTP MCP & Specialist Endpoints (`com.tisa.unit4-wiki-intake` + `work-control/unit4_mcp_server.py`):** `POST https://mac-mini.tailcf4007.ts.net:8443/api/unit4/mcp` (dedicated `:8443` Tailscale Funnel TLS origin avoiding `:443` `:8787` OAuth `invalid_target`, exposing 6 deterministic `outputSchema`-typed MCP tools: `unit4_call_project_manager`, `unit4_hydrate_context`, `unit4_run_calculator`, `unit4_get_room_plan_and_manuals`, `unit4_list_specialists_and_calculators`, `unit4_submit_triage_intake`; `10/10` `test_unit4_mcp_server.py` + `71/71` `test_chatgpt_plugin_e2e.py` `OK` across Python 3.9 & 3.14), plus `POST /api/unit4/specialist-support`, `GET /api/unit4/manuals`, and all `22` `25–28 KB` (`602 KB` total) `TradeResearchContext v2.0.0` Master Packs (`285` Ring-1 files validated `0` leaks).
 - **Bathroom `BSW` (`04:46 PT` Tisa Lock):** **ZERO dimmers** — `Sw1` non-dimming Title 24 vacancy ON/OFF (`Lutron MS-VPS2H`) for `BLT`; `Sw2` plain ON/OFF for `2x B20` in `4 x 1-1/2` octagon boxes.
-- **`Subpanel` (`04:51 PT` Tisa Lock):** **`16` circuits (the one schedule is sheet E-02A)** (`#1–#10`, **`#12 smoke/CO alarms` `15A BRN115AFCS`** via **`7th` `4-11/16"` Attic J-Box `JB-SMOKE-LT`** + ceiling-dropped `14/3` `120V` Smoke/CO per `SFHC §911` leaving K&T switches untouched, `#13–#17`) + **`4` spares (`#11`, `#18–#20`)**; `#17` is proposed.
+- **`Dining Subpanel` (`[RUL-20261207-09, -18, -19, -37, -38]` Tisa Locks, Superseding Earlier `16`-Circuit Drafts):** **`14` active circuits (`#1, #2, #4–#10, #13–#17`) + `6` open spares (`#3, #11, #12, #18–#20`)** in the `20`-space Eaton `Dining Subpanel`: two dedicated `20A` kitchen countertop small-appliance circuits (`#1` & `#2`), zero smoke-alarm or low-voltage breakers in the subpanel (smoke/CO alarms stay on existing house alarm wiring), two shared room-outlet circuits (`#10` & `#17`) daisy-chained from the attic spine across Living Room (`3`), Dining Room (`3`), and Bedroom (`3`), and the single Hallway outlet fed from Bathroom circuit `#13` (`electrical/SPEC.md` is the governing schedule).
 - **Kitchen East `13"–27.5"` N Protection Zone (`04:51 PT` Tisa Lock):** Full **`53"–121.5"` AFF** no-screw / `1/16"` steel-plate zone behind upper cabinet `E-U2`.
 - **Attic `1×2` Wooden Cable Guard Strips (`2026-11-30 16:38 PT` Tisa Lock · `2025 CEC 334.23 -> 320.23(A)`):** Ordinary `1×2 × 8 ft` wood furring lumber (`8` strips gross staging, `0` roof screws) screwed into ceiling joists along both sides of exposed attic NM-B runs within `72"` of hatches & across joist tops, standing **at least as high as the cables** (`3/4"` flat single; `1-1/2"` on-edge crossings; physical barrier while NM-B jacket insulates), enforced by `cec_box_fill_and_clearance_check.py attic-guard`.
