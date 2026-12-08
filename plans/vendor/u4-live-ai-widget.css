@@ -48,6 +48,12 @@
   transition: background 120ms ease, transform 120ms ease;
 }
 
+/* The launcher can be dragged out of the way; a short press is still a tap; a long press puts it back. */
+.u4-lai-pill { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.u4-lai-dock.is-dragging .u4-lai-pill { cursor: grabbing; transform: none; box-shadow: 0 6px 18px rgba(18, 22, 24, 0.28); }
+.u4-lai-dock.is-held .u4-lai-pill { outline: 3px solid var(--accent, #1f5f7a); outline-offset: 3px; }
+body.u4-mode-human .u4-lai-dock[data-moved="true"] { padding: 0; }
+
 .u4-lai-pill:hover {
   background: var(--cobalt-hover, #17495e);
   transform: translateY(-1px);
@@ -533,4 +539,41 @@ html[data-theme="dark"] .u4-lai-badge {
 .u4-lai-meta-sep {
   opacity: 0.35;
   padding: 0 2px;
+}
+
+/* Phone (< 480px): the launcher is an icon-only 48px button docked bottom-right, under the Note / Correct button
+   (u4-pin-dragger.css stacks that one 8px above it). Its name (aria-label / title) keeps the words. Static plan
+   pages get bottom room equal to the two stacked buttons so the last drawing can scroll clear of them; plan pages
+   in human mode already keep the launcher in its own sticky row. At 480px and above nothing changes. */
+@media screen and (max-width: 479.98px) {
+  .u4-lai-dock {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  .u4-lai-pill {
+    box-sizing: border-box;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+  }
+  .u4-lai-pill #u4LaiPillLbl,
+  .u4-lai-pill .u4-lai-badge {
+    display: none;
+  }
+  .u4-lai-orb-icon {
+    width: 24px;
+    height: 24px;
+  }
+  body:not(.u4-mode-human):has(> .u4-live-ai-root) {
+    padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px));
+  }
+  html:has(> body:not(.u4-mode-human) > .u4-live-ai-root) {
+    scroll-padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px));
+  }
+  html:has(> body.u4-mode-human > .u4-live-ai-root .u4-lai-dock) {
+    scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
 }
