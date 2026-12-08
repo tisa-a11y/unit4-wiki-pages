@@ -500,8 +500,8 @@
       es: "../../documents/bathroom/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_ES.pdf"
     },
     "kitchen-electrical": {
-      en: "../../documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf",
-      es: "../../documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf"
+      en: "../../plans/kitchen-electrical/diy-en.pdf",
+      es: "../../plans/kitchen-electrical/diy-es.pdf"
     },
     "kitchen-west-ks4": {
       en: "../../documents/kitchen/2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_EN.pdf",

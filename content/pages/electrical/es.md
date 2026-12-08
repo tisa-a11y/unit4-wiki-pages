@@ -8,9 +8,9 @@
     <span class="u4-plan-launch-cta">Abrir Plan del Subtablero &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:kitchen-electrical">
-    <span class="u4-plan-launch-kicker">2. Guía de Cocina &middot; Circuitos #1, #2, #4&ndash;#9</span>
-    <strong class="u4-plan-launch-title">Plan Eléctrico de Cocina (Muro por Muro)</strong>
-    <span class="u4-plan-launch-desc">Orden físico en Cocina (Este &rarr; Sur &rarr; Oeste &rarr; Norte) con Amarillo 12/2 vs. Blanco 14/2 en cada cable.</span>
+    <span class="u4-plan-launch-kicker">2. Eléctrico de cocina R14 &middot; Circuitos 1 a 8</span>
+    <strong class="u4-plan-launch-title">Plan eléctrico de cocina R14 (parte por parte)</strong>
+    <span class="u4-plan-launch-desc">Parte 0 inicio, Parte 1 subtablero del comedor, luego los muros del refrigerador, sur y estufa; Plan guiado, Plan de obra y paquetes.</span>
     <span class="u4-plan-launch-cta">Abrir Plan Eléctrico de Cocina &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:bathroom-electrical">
@@ -28,7 +28,7 @@ Los circuitos del tablero viejo se retiran excepto la luz del clóset de lavande
 
 ## Subtablero (#1–#20) y Directorio por Cuarto
 - **Subtablero y Espacio Libre:** Eaton BRP20L125G (125A, 20 espacios) en el muro Cocina Este / Comedor Oeste (84" N de SO, eje 65" AFF), abriendo al Comedor. Mantener 30" × 36" × 78" libres al frente y cero tornillos en el respaldo de Cocina (13"–27-1/2" N, 53"–121-1/2" AFF c/ placas 1/16").
-- **Cocina (#1, #2, #4–#9, en Guía de Cocina):** #1 Barra Este, #2 Barras Sur y Oeste vía JB-KIT-SOUTH -> JB-KIT-WEST (solo dos circuitos exclusivos de 20A Amarillo 12/2 + GFCI en muro; espacio #3 de reserva [RUL-20261207-19]); #4 Refrigerador (12/2 DF); #5 Lavavajillas 24" (12/2) y #6 Triturador (14/2); #7 Estufa Viking (14/2); #8 Campana Zephyr (14/2); #9 Luces Cocina (14/2).
+- **Cocina (circuitos 1 a 8, eléctrico de cocina R14):** 1 cubierta este (Este 1, Este 2); 2 refrigerador; 3 cubiertas del muro sur y de la estufa, dividido en el subtablero (cable A al sur, cable B arriba con 6 y 7); 4 lavavajillas; 5 triturador; 6 estufa; 7 campana; 8 luces de cocina. Amarillo 12/2 en 1 a 4, blanco 14/2 en 5 a 8. Detalle completo: el Plan guiado eléctrico de cocina R14.
 - **Contactos de los cuartos (#10 y #17), 0 contactos en muro del Subtablero y reservas:** #10 alimenta los ocho contactos nuevos de recámara, pasillo y sala (B1–B5, H1, L2, L5). #17 alimenta los contactos nuevos del comedor (D2, D3; cero contactos en el muro Oeste del Subtablero [RUL-20261207-15]). Realimentación de los existentes L1, L3, L4 y D1, D4: ABIERTO, se recomienda en #10 y #17; aún no aceptado. Dos circuitos: aceptado por la dueña, 2026-12-06 [RUL-20261206-21]. Cero interruptores de humo o bajo voltaje [RUL-20261207-18]. Reservas: #3, #11, #12, #18, #19, #20. Las alturas de los contactos están en las hojas de cada cuarto.
 - **Baño (#13), Lavandería (#14), Ático (#15–#16 + Listones 1×2) y Reservas (#3, #11, #12, #18–#20):** #13 Baño usa 100% Amarillo 12/2 vía JB-BATH (BFAN en V1 LOAD, BSW en mocheta Este con 1 = luz techo y 2 = arbotantes, T1 solo LINE); #14 Lavandería: contacto de la WashTower fijado a 18" AFF hasta el fondo del clóset [RUL-20261207-08]; #15–#16 Ático (NEXT HVAC); fijar listones de madera 1×2 sobre vigas junto a cables expuestos en ático (altura igual o mayor al cable, cero tornillos al techo).
 

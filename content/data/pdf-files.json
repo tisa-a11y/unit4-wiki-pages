@@ -123,5 +123,9 @@
   "2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_EN": "./wiki-pdfs/2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_EN.pdf",
   "2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_ES": "./wiki-pdfs/2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_ES.pdf",
   "u4-packet-e-4-en": "./documents/electrical/packets/e-4-en.pdf",
-  "u4-packet-e-4-es": "./documents/electrical/packets/e-4-es.pdf"
+  "u4-packet-e-4-es": "./documents/electrical/packets/e-4-es.pdf",
+  "2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_EN": "./plans/kitchen-electrical/diy-en.pdf",
+  "2026-12-08_U4_Kitchen-Electrical_Builder-Plan_R14_EN": "./plans/kitchen-electrical/builder-en.pdf",
+  "2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_ES": "./plans/kitchen-electrical/diy-es.pdf",
+  "2026-12-08_U4_Kitchen-Electrical_Builder-Plan_R14_ES": "./plans/kitchen-electrical/builder-es.pdf"
 }

@@ -8,9 +8,9 @@
     <span class="u4-plan-launch-cta">Open Subpanel Plan &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:kitchen-electrical">
-    <span class="u4-plan-launch-kicker">2. Kitchen Room Guide &middot; Circuits #1, #2, #4&ndash;#9</span>
-    <strong class="u4-plan-launch-title">Kitchen Electrical Plan (Wall-by-Wall)</strong>
-    <span class="u4-plan-launch-desc">Self-contained Kitchen rough-in order (East &rarr; South &rarr; West &rarr; North) with Yellow 12/2 vs. White 14/2 on every wire.</span>
+    <span class="u4-plan-launch-kicker">2. Kitchen Electrical R14 &middot; Circuits 1 to 8</span>
+    <strong class="u4-plan-launch-title">Kitchen Electrical Plan R14 (part by part)</strong>
+    <span class="u4-plan-launch-desc">Part 0 start, Part 1 Dining Subpanel, then the fridge, south and range walls; Guided Plan, Builder Plan and packets.</span>
     <span class="u4-plan-launch-cta">Open Kitchen Electrical Plan &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:bathroom-electrical">
@@ -28,7 +28,7 @@ Old-panel circuits are being retired except the laundry closet light, which stay
 
 ## Subpanel (#1–#20) & Room Circuit Directory
 - **Subpanel & Clear Space:** Eaton BRP20L125G (125A main-lug, 20 spaces) on the shared Kitchen East / Dining West wall (84" N of SW corner, centered 65" AFF), opening East into the Dining Room. Keep 30" × 36" × 78" clear in front and zero screws on the Kitchen back (13"–27-1/2" N, 53"–121-1/2" AFF w/ 1/16" steel plates).
-- **Kitchen (#1, #2, #4–#9, Self-Contained in Kitchen Plan):** #1 East Counter, #2 South & West Counters via JB-KIT-SOUTH -> JB-KIT-WEST (only two dedicated 20A Yellow 12/2 counter circuits + Wall GFCIs; Space #3 spare [RUL-20261207-19]); #4 Haier Fridge (Yellow 12/2 DF); #5 24" Dishwasher (Yellow 12/2) & #6 Disposal (White 14/2); #7 Viking Range (White 14/2); #8 Zephyr Hood (White 14/2); #9 Kitchen Lights (White 14/2).
+- **Kitchen (circuits 1 to 8, Kitchen Electrical R14):** 1 east counter (East 1, East 2); 2 fridge; 3 south and range-wall counters, split in the panel (cable A south, cable B up with 6 and 7); 4 dishwasher; 5 disposal; 6 range; 7 hood; 8 kitchen lights. Yellow 12/2 on 1 to 4, white 14/2 on 5 to 8. Full detail: the Kitchen Electrical R14 Guided Plan.
 - **Room receptacles (#10 and #17), 0 outlets on Subpanel wall & spares:** #10 feeds the eight new bedroom, hall and living room receptacles (B1–B5, H1, L2, L5). #17 feeds the new dining room receptacles (D2, D3; zero outlets on the Dining Subpanel West wall [RUL-20261207-15]). Re-feed of existing L1, L3, L4 and D1, D4: OPEN, recommended on #10 and #17; not yet accepted. Two circuits: accepted by the owner, 2026-12-06 [RUL-20261206-21]. Zero smoke-alarm or low-voltage breakers [RUL-20261207-18]. Spares: #3, #11, #12, #18, #19, #20. Device heights are on the room sheets.
 - **Bathroom (#13), Laundry (#14), Attic (#15–#16 + 1×2 Guards) & Spares (#3, #11, #12, #18–#20):** #13 Bathroom uses 100% Yellow 12/2 via Attic JB-BATH (BFAN on V1 LOAD, East-pier BSW Gang 1 = ceiling BLT, Gang 2 = vanity sconces, T1 LINE-only); #14 Laundry 20A WashTower duplex settled at 18" AFF all the way in the back [RUL-20261207-08]; #15–#16 Attic furnace & service (NEXT HVAC); screw ordinary 1×2 wood furring guard strips to joists alongside exposed attic cables (standing at least cable height, zero roof screws).
 
