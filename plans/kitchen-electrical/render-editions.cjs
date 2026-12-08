@@ -18,8 +18,8 @@ function emit(product, lang, content){
    from the fixed English at the owner's publish go, so only English is written here. Goes 2 to 7 follow. */
 const G=require('./goes.js');
 for(const l of ['en']){
-  B.resetSheets();emit('builder',l,G.builderGo0(data,l)+G.builderPanel(data,l)+G.builderFridge(data,l)+G.builderSouth(data,l)+G.builderWest(data,l));
-  B.resetSheets();emit('diy',l,G.guidedGo0(data,l)+G.guidedPanel(data,l)+G.guidedFridge(data,l)+G.guidedSouth(data,l)+G.guidedWest(data,l));
+  B.resetSheets();emit('builder',l,G.builderGo0(data,l)+G.builderPanel(data,l)+G.builderFridge(data,l)+G.builderSouth(data,l)+G.builderWest(data,l)+G.builderBeforeClose(data,l)+G.builderDevices(data,l)+G.builderReference(data,l));
+  B.resetSheets();emit('diy',l,G.guidedGo0(data,l)+G.guidedPanel(data,l)+G.guidedFridge(data,l)+G.guidedSouth(data,l)+G.guidedWest(data,l)+G.guidedBeforeClose(data,l)+G.guidedDevices(data,l)+G.guidedReference(data,l));
 }
 
 // Embed only fields required by the drawings. Project status records and raw metadata stay out of the fallback.
