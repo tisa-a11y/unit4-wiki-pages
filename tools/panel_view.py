@@ -147,13 +147,18 @@ def validate(rows, pv):
             if e and r['space'] not in e['spaces']:
                 errs.append(f'space {r["space"]} names entry {e["id"]} but that entry does not list it')
     # owner-ruled facts that must not drift (row ids are in each status_basis)
-    facts = [(9, 'lighting', 'RUL-20261204-13'), (12, 'alarm', 'RUL-20261204-14'), (16, 'attic service receptacle', 'RUL-20261204-14'),
-             (13, 'bathroom', None), (14, 'laundry', 'RUL-20261204-13'), (15, 'furnace', None)]
+    facts = [(2, 'south and west', 'RUL-20261207-19'), (9, 'lighting', 'RUL-20261204-13'),
+             (16, 'attic service receptacle', 'RUL-20261204-14'),
+             (13, 'bathroom', None), (14, 'laundry', 'RUL-20261207-08'), (15, 'furnace', None)]
     for n, word, row in facts:
         if word not in rows[n - 1]['name']['en'].lower():
             errs.append(f'space {n}: name must say {word!r} (owner ruling)')
         if row and row not in rows[n - 1].get('status_basis', ''):
             errs.append(f'space {n}: status_basis must cite {row}')
+    if rows[2]['status'] != 'SPARE' or 'RUL-20261207-19' not in rows[2].get('status_basis', ''):
+        errs.append('space 3 must be a spare (RUL-20261207-19: only two dedicated kitchen countertop circuits)')
+    if rows[11]['status'] != 'SPARE' or 'RUL-20261207-18' not in rows[11].get('status_basis', ''):
+        errs.append('space 12 must be a spare (RUL-20261207-09; RUL-20261207-18: zero smoke-alarm or low-voltage planned breakers)')
     if rows[17]['status'] != 'SPARE':
         errs.append('space 18 must be a spare (RUL-20261204-25: never three room-receptacle circuits)')
     if rows[9]['status'] != 'SETTLED' or rows[16]['status'] != 'SETTLED' or 'RUL-20261206-21' not in rows[16].get('status_basis', ''):
@@ -509,20 +514,22 @@ NOTES = {
  'h_race': ('Spare conduits to the Dining Subpanel', 'Tubos de reserva al Subtablero del Comedor'),
  'wall_drop': ('Wall drop', 'Bajada por el muro'),
  'dec': ([
-     ('Space 12 is the smoke and CO alarms only. Space 16 is the attic service receptacle only. The hatch switch and the two attic lights are on lighting circuit 9.', 'RUL-20261204-14'),
-     ('One lighting circuit (9) for everything except the bathroom. The laundry receptacle has its own circuit (14).', 'RUL-20261204-13'),
+     ('Two dedicated 20 A kitchen countertop circuits only: space 1 serves the east counter (E1, E2) and space 2 serves the south and west counters (S1, S2 and W1, W2 via the south and west attic junction boxes). Space 3 is a spare.', 'RUL-20261207-19'),
+     ('No smoke-alarm or low-voltage breaker in the Dining Subpanel: space 12 is a spare, the smoke detector reuses existing wiring with a 10-year battery alarm, and closet low-voltage prewire takes zero breaker spaces. Space 16 is the attic service receptacle only; the hatch switch and the two attic lights are on lighting circuit 9.', 'RUL-20261207-09; RUL-20261207-18; RUL-20261204-14'),
+     ('One lighting circuit (9) for everything except the bathroom. The laundry receptacle has its own circuit (14), roughed in at 18 in above the finished floor all the way in the back of the closet.', 'RUL-20261204-13; RUL-20261207-08'),
      ('{laundry_light}', 'RUL-20261204-26'),
-     ('The laundry closet receptacle is one receptacle at 18 in above the floor, roughed in. Owner-reported; not field-verified by an agent. Whether it is the WashTower receptacle on circuit 14 (schedule: 38 in) is open (sheet 4).', 'RUL-20261204-26'),
+     ('No outlet on the wall where the Dining Subpanel sits.', 'RUL-20261207-15'),
      ('One or two cables in each knockout, with a plan for the knockouts and for the layout of the panel.', 'RUL-20261204-11'),
      ('Wiring is NM cable (Romex). The existing hold on pulling the room receptacle circuits is unchanged.', 'RUL-20261204-31'),
      ('Spare conduits to the Dining Subpanel: more than one. Her words: “we may want to have more than one conduit”. Metal conduit: “we will probably need metal conduit then. include this in the plan”. Sized as two 1-1/4 in. EMT by the electrician; size not yet confirmed by her. Labels: sheet 4. Field step: sheet 5.', 'RUL-20261206-22; RUL-20261206-23; RUL-20261206-12'),
      ('{kitchen_entry}', 'RUL-20261206-24; RUL-20261206-25'),
      ('There is one subpanel. Its only name is Dining Subpanel.', ''),
    ], [
-     ('El espacio 12 es solo para las alarmas de humo y CO. El espacio 16 es solo el contacto de servicio del ático. El apagador de la escotilla y las dos luces del ático van en el circuito de alumbrado 9.', 'RUL-20261204-14'),
-     ('Un circuito de alumbrado (9) para todo excepto el baño. El contacto de lavandería tiene su propio circuito (14).', 'RUL-20261204-13'),
+     ('Solo dos circuitos dedicados de 20 A para contactos de cubierta de cocina: el espacio 1 alimenta la cubierta este (E1, E2) y el espacio 2 alimenta las cubiertas sur y oeste (S1, S2 y W1, W2 por las cajas sur y oeste del ático). El espacio 3 queda de reserva.', 'RUL-20261207-19'),
+     ('Ningún interruptor para alarma de humo ni bajo voltaje en el Subtablero del Comedor: el espacio 12 queda de reserva, el detector de humo reutiliza el cableado existente con batería de 10 años y el bajo voltaje del clóset ocupa cero espacios. El espacio 16 es solo el contacto de servicio del ático; el apagador de la escotilla y las dos luces del ático van en el circuito 9.', 'RUL-20261207-09; RUL-20261207-18; RUL-20261204-14'),
+     ('Un circuito de alumbrado (9) para todo excepto el baño. El contacto de lavandería tiene su propio circuito (14), en obra negra a 18 pulg. sobre piso terminado al fondo del clóset.', 'RUL-20261204-13; RUL-20261207-08'),
      ('{laundry_light}', 'RUL-20261204-26'),
-     ('El contacto del clóset de lavandería es un solo contacto a 18 pulg. del piso, ya en obra negra. Lo reporta la dueña; ningún agente lo verificó en sitio. Si es el contacto de la WashTower del circuito 14 (tabla: 38 pulg.) queda abierto (hoja 4).', 'RUL-20261204-26'),
+     ('Ningún contacto en el muro donde está el Subtablero del Comedor.', 'RUL-20261207-15'),
      ('Uno o dos cables por orificio, con un plan para los orificios y para el acomodo del tablero.', 'RUL-20261204-11'),
      ('El cableado es cable NM (Romex). La pausa existente de tender los circuitos de contactos no cambia.', 'RUL-20261204-31'),
      ('Tubos de reserva al Subtablero del Comedor: más de uno. Sus palabras: “we may want to have more than one conduit”. Conduit metálico: “we will probably need metal conduit then. include this in the plan”. Dimensionados como dos EMT de 1-1/4 pulg. por el electricista; tamaño aún sin confirmar por ella. Rótulos: hoja 4. Paso en sitio: hoja 5.', 'RUL-20261206-22; RUL-20261206-23; RUL-20261206-12'),
@@ -738,7 +745,7 @@ def dining_sections(rows, pv, lang, qr):
         title = SHEET_TITLES[k][0 if lang == 'en' else 1]
         return (f'<section class="sheet-page pv-sheet" id="DS-0{k}"><header class="hdr"><div class="hdr-left"><div class="kicker">{esc(kicker)}</div>'
                 f'<h1>DS-0{k} · {esc(title)}</h1></div><div class="hdr-right-wrap"><div class="hdr-right"><span class="sheet-badge">DS-0{k} ({k}/7)</span><br>'
-                f'{L("Panel view 2026-12-06 · EN", "Vista del tablero 2026-12-06 · ES")}</div>{qr}</div></header>'
+                f'{L("Panel view 2026-12-07 · EN", "Vista del tablero 2026-12-07 · ES")}</div>{qr}</div></header>'
                 f'<div class="pv-body">{body}</div>'
                 f'<footer class="ftr"><span>{esc(foot)}</span><span>{L("Sheet", "Hoja")} {k} / 7 · {url}</span></footer></section>')
     p1 = page(1, drawings_html(rows, pv, lang))
@@ -824,7 +831,7 @@ def build():
 # A "panel view" is any tracked text file that states what is in the Dining Subpanel.
 # STALE_ANYWHERE: claims about the panel itself. They may not appear in any tracked text file that mentions the panel.
 STALE_ANYWHERE = [
-    (r'#11,\s?#1[2-79]|11, 19 (?:and|y|и) 20', 'old spare list'),
+    (r'#11,\s?#1[3-79]|11, 19 (?:and|y|и) 20|(?:[Ss]pares?|[Rr]eservas?|[Ll]ibres?)\s*(?:\(|:)?\s*#?11,\s*#?18', 'old spare list'),
     (r'#12 SMOKE-LT|SMOKE-LT 15A|#12 HUMO-LUZ|#12 = SMOKE-LT|Smoke ?\+ ?Attic Aux|smoke/CO \+ attic|alarms \+ attic (?:aux|lights)', 'space 12 is smoke and CO alarms only'),
     (r'(?<![\w-])C(?:0[1-9]|1[0-8])(?![\w-])', 'C01-style circuit code'),
     (r'cable fished directly', 'not an owner decision'),
@@ -843,15 +850,17 @@ COUNT_CLAIMS = [
     ('circuits', re.compile(r'(?<![#\w/.+-])`?(1[2-9])`?[ -](?:new |active |Active |[Ss]ubpanel )?(?:circuits|Circuits|CIRCUITS|circuitos|Circuitos|CIRCUITOS|линий)\b')),
     ('circuits', re.compile(r'(?<![#\w/.+-])`?(1[2-9])`? (?:vertical |verticales )?(?:home runs|bajadas|corridas|subidas)')),
     ('spares', re.compile(r'(?<![#\w/.+-])`?([3-9])`? (?:[Oo]pen |[Pp]roposed )?(?:spare\b|spares\b|Spares?\b|SPARES?\b|reservas\b|Reservas\b|RESERVAS\b|[Ll]ibres\b|LIBRES\b|Espacios Libres\b|резерв\w*)')),
-    ('spares_word', re.compile(r'\b(?:[Tt]hree|[Ff]ive|[Ss]ix|[Tt]res|[Cc]inco|[Ss]eis|[Тт]ри|[Пп]ять) (?:proposed |open )?(?:spare|espacios propuestos libres|reservas|места резерв)')),
+    ('spares_word', re.compile(r'\b(?:[Tt]hree|[Ff]our|[Ff]ive|[Tt]res|[Cc]uatro|[Cc]inco|[Тт]ри|[Чч]етыре|[Пп]ять) (?:proposed |open )?(?:spare|espacios propuestos libres|reservas|места резерв)')),
 ]
 # STALE_IN_PLANS: facts the schedule now settles; checked in the two plans and the pages that present them.
 STALE_IN_PLANS = [
+    (r'(?:#3|Space 3|space 3|Espacio 3)\b[^.\n<]{0,45}(?:[Ww]est|[Oo]este|SA-C|W1)|SA-C', 'space 3 is a spare; west counter is on circuit 2 (RUL-20261207-19)'),
+    (r'(?:#12|Space 12|space 12|Espacio 12)\b[^.\n<]{0,55}(?:[Ss]moke|[Aa]larm|[Hh]umo|14/3|BRN115)|JB-SMOKE-LT', 'space 12 is a spare; zero smoke-alarm or low-voltage planned breakers (RUL-20261207-09; RUL-20261207-18)'),
     (r'\bD-?0?04\b', 'D004 is not a name for anything'),
     (r'SMOKE-LT', 'crew-facing code for the alarm circuit'),
     (r'(?:3/4 in|3/4 pulg\.?|3/4") (?:blue |azul )?ENT|blue ENT|ENT azul|Keep #10 ENT|#10 ENT', 'old ENT wording'),
-    (r'^(?!.*(?:OPEN|ABIERT|ОТКРЫТ)).*?(?:38 ?(?:in|pulg\.?|") AFF|@ 38 in|@ 38"|38 in \()',
-     'laundry receptacle height: 38 in prints only beside OPEN; whether the 18 in receptacle is the #14 one is unresolved (electrical/SPEC.md line 150)'),
+    (r'(?:38 ?(?:in|pulg\.?|") AFF|@ 38 in|@ 38"|38 in \(|schedule:? 38 in|tabla:? 38 pulg)',
+     'laundry receptacle height is settled at 18 in AFF in the back (RUL-20261207-08)'),
     (r'ENT per owner|ENT según la dueña|DBI answer pending|respuesta de DBI pendiente|ответ DBI|[Ee]mpty ENT|ENT vacío|tubo vacío ENT', 'the spare raceway is metal conduit (owner, 2026-12-06)'),
     (r'\bJohn\b', 'no crew names on crew-facing pages'),
     (r'three feeds|Contactos de cuartos · tres circuitos|Convenience circuit proposal|Propuesta de contactos: separar', 'three room-receptacle circuits were rejected (RUL-20261204-25)'),
@@ -872,8 +881,8 @@ PLAN_FILES = [
     'content/pages/electrical/en.md', 'content/pages/electrical/es.md', 'content/pages/electrical/ru.md', 'content/pages/electrical/key-facts.json',
     'tools/generate_static_plan_pdfs.py',
 ]
-NEG_OK = re.compile(r'[Nn]o under-cabinet light(?:ing)?|[Ss]in (?:luz|iluminación) bajo gabinete|без подсветки под шкаф\w+')   # the owner's "no" is printed (RUL-20261206-25)
-ID_OK = re.compile(r'"(?:circuit_id|id|logical_circuit|jbox_id|attic_junction_box)"\s*:\s*"[^"]*"|data-jbox="JB-SMOKE-LT"|\[data-|getElementById|querySelector')
+NEG_OK = re.compile(r'[Nn]o under-cabinet light(?:ing)?|[Ss]in (?:luz|iluminación) bajo gabinete|без подсветки под шкаф\w+|42 uncut \+ 4 spares|(?:[Ss]pace (?:3|12)|[Ee]l espacio (?:3|12)|[Ee]spacio (?:3|12)|#[3]|#12)[^.\n<]{0,20}(?:is a spare|is spare|open spare|spare|de reserva|queda de reserva|es reserva)[^.\n<]*|(?:[Nn]o|[Zz]ero|0) smoke-alarm or low-voltage[^.\n<]*|(?:[Nn]ingún|[Cc]ero|0) interruptor(?:es)? (?:para alarma de humo|de humo)[^.\n<]*')   # owner rulings printed
+ID_OK = re.compile(r'"(?:circuit_id|id|logical_circuit|jbox_id|attic_junction_box)"\s*:\s*"[^"]*"|\[data-|getElementById|querySelector')
 
 
 def tracked_text_files():

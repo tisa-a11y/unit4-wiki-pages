@@ -1,6 +1,6 @@
 # Kitchen electrical plan: save point
 
-Model revision `2026-12-06-ke-r10c2` (R10 correction 2). Branch `codex/kitchen-electrical-save-point-public-20261206` (PR 20). Bead `unit4-d34.3`.
+Model revision `2026-12-07-ke-r11` (R11). Branch `feat/electrical-two-counters-no-smoke-lv-20261207`. Bead `unit4-d34.7`.
 
 This file is the pick-up point. It says what the plan holds now, how to change it and how to rebuild it. The commit that carries this file is the save point; read `git log -3` for its id.
 
@@ -10,10 +10,10 @@ Status: staged for the owner's review. Not published, not released for site work
 
 | Edition | Source of the print | PDF | Pages | sha256 (first 12) |
 |---|---|---|---|---|
-| Builder drawings, English | `builder-en.html` | `builder-en.pdf` | 26 | `223f2e3c0d1e` |
-| Builder drawings, Spanish | `builder-es.html` | `builder-es.pdf` | 26 | `78c9fbf8170b` |
-| Illustrated guide, English | `diy-en.html` | `diy-en.pdf` | 20 | `c12fb6759c5a` |
-| Illustrated guide, Spanish | `diy-es.html` | `diy-es.pdf` | 20 | `e5595441c579` |
+| Builder drawings, English | `builder-en.html` | `builder-en.pdf` | 26 | `7d9f96ba9550` |
+| Builder drawings, Spanish | `builder-es.html` | `builder-es.pdf` | 26 | `fd2492928e48` |
+| Illustrated guide, English | `diy-en.html` | `diy-en.pdf` | 21 | `c223e0b6f748` |
+| Illustrated guide, Spanish | `diy-es.html` | `diy-es.pdf` | 21 | `a44056c779e4` |
 
 The onsite step-by-step guide is `index.html` (English, Spanish, Russian). Chrome stamps the build time into each PDF, so a rebuilt PDF has a new sha256 even when no page changed. Compare page counts and pages, not hashes.
 
@@ -26,6 +26,8 @@ Each of the four HTML files stands alone: its CSS and every drawing (SVG) are in
 | Entry light controls | Two LED dimmers in one 2-gang old-work box at the kitchen entry. Gang 1: main ceiling light. Gang 2: the two sink pendants. Box fill by the project checker: 24.0 cubic in. required for three 14/2 cables, two dimmers, grounds and internal clamps. | `RUL-20261206-24` (owner, 2026-12-06 16:33 PT) |
 | Under-cabinet lighting | None. No whip, feed, switch leg or junction-box branch for it is in this plan. | `RUL-20261206-25` (owner, 2026-12-06 16:34 PT) |
 | Cable type | Romex throughout: yellow 12/2 on the 20 A circuits, white 14/2 on the 15 A circuits. | `RUL-20261204-31` |
+| Two countertop receptacle circuits | Only two dedicated 20 A yellow 12/2 countertop circuits: #1 East (E1 LINE -> E2 LOAD) and #2 South + West (JB-KIT-SOUTH [34.44 / 42 cu in] splits to S1 LINE -> S2 LOAD and JB-KIT-WEST -> W1 LINE -> W2 LOAD). Dining Subpanel Space #3 is a spare. | `RUL-20261207-19` (owner, 2026-12-07 17:33 PT) |
+| Zero smoke-alarm or low-voltage planned breakers | Dining Subpanel carries 14 active circuits (#1, #2, #4–#10, #13–#17) and 6 spares (#3, #11, #12, #18–#20); Space #12 is a spare and BED-CL-LV takes 0 panel spaces. | `RUL-20261207-09`, `RUL-20261207-18` |
 
 ## Open (drawn to the recommendation, not yet accepted)
 
@@ -73,7 +75,7 @@ Run from the repo root.
    `node tools/sync_kitchen_electrical_playbook.cjs`
 2. Regenerate the four HTML files and the onsite snapshot (needs Node):
    `node plans/kitchen-electrical/render-editions.cjs`
-3. Rebuild the four PDFs. Any one of these routes gives the same 26, 26, 20 and 20 pages:
+3. Rebuild the four PDFs. Any one of these routes gives the same 26, 26, 21 and 21 pages:
    - **Chrome and Python, no packages:** `python3 tools/build_kitchen_electrical_pdfs.py`
    - **Chrome only, one file at a time:**
      `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --print-to-pdf=plans/kitchen-electrical/builder-en.pdf plans/kitchen-electrical/builder-en.html`
@@ -81,7 +83,7 @@ Run from the repo root.
    - **By hand:** open the HTML in Chrome, File > Print, Destination "Save as PDF", Paper size Letter, Margins Default, "Headers and footers" off, "Background graphics" on.
    - **With Playwright installed (optional):** `python3 tools/build_kitchen_electrical_pdfs.py --playwright`. Add `--check-figures` to measure every figure: smallest text, a line through a label, text outside the drawing, overlapping labels, equal x and y scale.
 
-Routes proven on 2026-12-06 with Chrome 158: the Playwright route and the Chrome-only command line gave the same page count for all four files (26, 26, 20, 20) and the same characters on every page.
+Routes proven on 2026-12-06 with Chrome 158: the Playwright route and the Chrome-only command line gave the same page count for all four files (26, 26, 21, 21) and the same characters on every page.
 
 ### Hand edits
 
@@ -106,7 +108,7 @@ Two files are never hand-edited:
 |---|---|
 | `python3 tools/fast_preflight.py` | ok, 33 scripts |
 | `python3 -m unittest tests/test_kitchen_electrical_public_airlock.py` | 7 tests pass: no crew first name in the thirteen kitchen electrical consumers or the shell consumers, each fails closed when a name is injected or a file is missing; jacket-colour badge on every route in all four editions and on the onsite route strip |
-| `python3 tools/build_kitchen_electrical_pdfs.py --check-figures` | pass, 0 figures with a finding. 66 figures. Smallest figure text 8.56 pt (builder), 8.44 pt (guide). Smallest page text 8 pt. No struck label, no text outside a drawing, no overlap, x and y scale equal |
+| `python3 tools/build_kitchen_electrical_pdfs.py --check-figures` | pass, 0 figures with a finding. 64 figures. Smallest figure text 8.56 pt (builder), 8.44 pt (guide). Smallest page text 8 pt. No struck label, no text outside a drawing, no overlap, x and y scale equal |
 | `python3 -m unittest tests/test_unit4_browser_e2e.py` | 7 of 8 pass. The one failure is the bathroom-electrical "42.0 cu in" assertion, which fails the same way before this work and is outside this plan |
 | `python3 -m unittest tests/test_interactive_plan_readability.py` | kitchen electrical: 0 findings. The test still fails on attic-hatch (28) and kitchen-west-ks (20), the same counts as before this work |
 | `tests/test_unit4_feature_health.py`, `test_editorial_dom.py`, `test_usability_editorial.py`, `test_completeness_crew_date_scope.py` | pass (8 live-service tests skipped by design) |
@@ -124,15 +126,15 @@ The packet files are in `plans/kitchen-electrical/packets/`. The manifest is `pa
 |---|---|---|---|---|---|
 | K-0 | Start here and open items | orientation, open-items | 4 | 4 | `k-0-en.pdf`, `k-0-es.pdf` |
 | K-1 | The four walls | wall-east, wall-south, wall-west, wall-north | 10 | 10 | `k-1-en.pdf`, `k-1-es.pdf` |
-| K-2 | Panel, attic boxes and routes | panel, attic-boxes, routes-1, routes-3, routes-5, routes-7, routes-9 | 8 | 8 | `k-2-en.pdf`, `k-2-es.pdf` |
+| K-2 | Panel, attic boxes and routes | panel, attic-boxes, routes-1, routes-4, routes-6, routes-8 | 8 | 8 | `k-2-en.pdf`, `k-2-es.pdf` |
 | K-3 | Connections | connections, wiring-feed, wiring-split, wiring-light-legs, wiring-dedicated | 6 | 6 | `k-3-en.pdf`, `k-3-es.pdf` |
 | K-4 | Field checks and wall access | field, wall-access | 3 | 3 | `k-4-en.pdf`, `k-4-es.pdf` |
 | D-1 | Guide steps 1 to 4: mark the east and sink walls | step-1, step-2, step-3, step-4 | 7 | 7 | `d-1-en.pdf`, `d-1-es.pdf` |
-| D-2 | Guide steps 5 to 9: range wall, lights, attic boxes, fish and feed | step-5, step-6, step-7, step-8, step-9 | 8 | 8 | `d-2-en.pdf`, `d-2-es.pdf` |
+| D-2 | Guide steps 5 to 9: range wall, lights, attic boxes, fish and feed | step-5, step-6, step-7, step-8, step-9 | 9 | 9 | `d-2-en.pdf`, `d-2-es.pdf` |
 | D-3 | Guide steps 10 to 13 and open items | step-10, step-11, step-12, step-13, open-items | 8 | 8 | `d-3-en.pdf`, `d-3-es.pdf` |
 | Index | Kitchen electrical · packets | (new page) | 1 | 1 | `index-en.pdf`, `index-es.pdf` |
 
-Page counts include each packet's cover page. Builder 26 pages become 31 in five packets; the guide's 20 become 23 in three. K-1 is at the 10-page cap.
+Page counts include each packet's cover page. Builder 26 pages become 31 in five packets; the guide's 21 become 24 in three. K-1 is at the 10-page cap.
 
 The cover page of each packet prints, in this order: what the packet is for; its sheets; the locked decisions and the "OPEN: recommended ...; not yet accepted" lines that print on those sheets, copied word for word from them; where the full open-items sheet is; and which packet to open next. The cover's own headings and the "For" lines are new wording, in `tools/build_plan_packets.py` (`WORDS`) and in `packets.json`. Their Spanish is agent-written and has not been read by a native speaker.
 
@@ -152,9 +154,9 @@ To move a sheet to another packet: edit its id in the `sheets` list of `packets.
 
 | Check | Result |
 |---|---|
-| Sheet tally | Every one of the 20 builder sheets and 14 guide sheets is in exactly one packet |
+| Sheet tally | Every one of the 19 builder sheets and 14 guide sheets is in exactly one packet |
 | Page cap | Every packet 10 pages or fewer, English and Spanish; each index one page |
-| Same words | Each packet page after the cover matches, word for word, one page of a fresh Chrome print of the full edition. All 26, 26, 20 and 20 pages matched, none left over |
+| Same words | Each packet page after the cover matches, word for word, one page of a fresh Chrome print of the full edition. All 26, 26, 21 and 21 pages matched, none left over |
 | Same sheets | Each sheet in a packet HTML is byte for byte the sheet in the full-edition HTML |
 | `python3 -m unittest tests/test_plan_packets.py` | 7 pass: airlock (no crew or vendor name, no currency price, no retired panel code, no scheduling prose, no Todoist id) on every packet and index file, fail closed on a missing file and on injection; tally; page cap; byte-for-byte sheets; committed HTML matches a fresh build |
 | `python3 -m unittest tests/test_kitchen_electrical_public_airlock.py` | 7 pass |

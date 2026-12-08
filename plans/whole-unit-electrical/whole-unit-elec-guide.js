@@ -14,8 +14,8 @@
 
   var SLOTS = /* PANEL-VIEW:BEGIN slots */ [
     {"sp": 1, "code": "East counter", "codeEs": "Cubierta este", "codeRu": "Стол. восток", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120AFCS", "servesEn": "East kitchen counter receptacles", "servesEs": "Contactos de la cubierta este de la cocina", "servesRu": "Розетки восточной столешницы кухни", "spare": false, "df": false},
-    {"sp": 2, "code": "South counter", "codeEs": "Cubierta sur", "codeRu": "Стол. юг", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120AFCS", "servesEn": "South kitchen counter receptacles", "servesEs": "Contactos de la cubierta sur de la cocina", "servesRu": "Розетки южной столешницы кухни", "spare": false, "df": false},
-    {"sp": 3, "code": "West counter", "codeEs": "Cubierta oeste", "codeRu": "Стол. запад", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120AFCS", "servesEn": "West kitchen counter receptacles", "servesEs": "Contactos de la cubierta oeste de la cocina", "servesRu": "Розетки западной столешницы кухни", "spare": false, "df": false},
+    {"sp": 2, "code": "South & west counters", "codeEs": "Cubiertas sur y oeste", "codeRu": "Стол. юг и запад", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120AFCS", "servesEn": "South and west kitchen counter receptacles", "servesEs": "Contactos de las cubiertas sur y oeste de la cocina", "servesRu": "Розетки южной и западной столешниц кухни", "spare": false, "df": false},
+    {"sp": 3, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Spare", "servesEs": "Reserva", "servesRu": "Резерв", "spare": true, "df": false},
     {"sp": 4, "code": "Refrigerator", "codeEs": "Refrigerador", "codeRu": "Холодильник", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120A1CS", "servesEn": "Refrigerator", "servesEs": "Refrigerador", "servesRu": "Холодильник", "spare": false, "df": true},
     {"sp": 5, "code": "Dishwasher", "codeEs": "Lavavajillas", "codeRu": "Посудомойка", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120AFCS", "servesEn": "Dishwasher", "servesEs": "Lavavajillas", "servesRu": "Посудомоечная машина", "spare": false, "df": false},
     {"sp": 6, "code": "Disposal", "codeEs": "Triturador", "codeRu": "Измельчитель", "status": "SETTLED", "amps": "15A", "wire": "14/2 NM-B (white)", "wshort": "14/2", "sku": "BRN115AFCS", "servesEn": "Garbage disposal", "servesEs": "Triturador de basura", "servesRu": "Измельчитель", "spare": false, "df": false},
@@ -24,7 +24,7 @@
     {"sp": 9, "code": "Lighting", "codeEs": "Alumbrado", "codeRu": "Освещение", "status": "SETTLED", "amps": "15A", "wire": "14/2 NM-B (white)", "wshort": "14/2", "sku": "BRN115AFCS", "servesEn": "All lighting except the bathroom and the laundry closet light", "servesEs": "Todo el alumbrado excepto el baño y la luz del clóset de lavandería", "servesRu": "Всё освещение, кроме ванной и света в кладовой прачечной", "spare": false, "df": false},
     {"sp": 10, "code": "Bedroom, hall, living outlets", "codeEs": "Contactos recámara, pasillo, sala", "codeRu": "Розетки спальни, коридора, гостиной", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120AFCS", "servesEn": "Bedroom, hall and living room receptacles", "servesEs": "Contactos de recámara, pasillo y sala", "servesRu": "Розетки спальни, коридора и гостиной", "spare": false, "df": false},
     {"sp": 11, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Spare", "servesEs": "Reserva", "servesRu": "Резерв", "spare": true, "df": false},
-    {"sp": 12, "code": "Alarms", "codeEs": "Alarmas", "codeRu": "Датчики", "status": "SETTLED", "amps": "15A", "wire": "14/2 NM-B (white)", "wshort": "14/2", "sku": "BRN115AFCS", "servesEn": "Smoke and CO alarms only", "servesEs": "Solo alarmas de humo y monóxido (CO)", "servesRu": "Только датчики дыма и CO", "spare": false, "df": false},
+    {"sp": 12, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Spare", "servesEs": "Reserva", "servesRu": "Резерв", "spare": true, "df": false},
     {"sp": 13, "code": "Bathroom", "codeEs": "Baño", "codeRu": "Ванная", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BR120", "servesEn": "Bathroom: receptacles, lights and fan", "servesEs": "Baño: contactos, luces y extractor", "servesRu": "Ванная: розетки, свет и вентилятор", "spare": false, "df": false},
     {"sp": 14, "code": "Laundry", "codeEs": "Lavandería", "codeRu": "Прачечная", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120A1CS", "servesEn": "Laundry closet receptacle, on its own circuit", "servesEs": "Contacto del clóset de lavandería, en circuito propio", "servesRu": "Розетка кладовой прачечной, отдельная линия", "spare": false, "df": true},
     {"sp": 15, "code": "Furnace", "codeEs": "Calefactor", "codeRu": "Печь", "status": "BY OTHERS (NEXT)", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "NEXT_HVAC_SUPPLIED", "servesEn": "Attic furnace", "servesEs": "Calefactor del ático", "servesRu": "Печь на чердаке", "spare": false, "df": false},
@@ -156,7 +156,7 @@
       '<text x="280" y="21" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">STEP 1 · SUBPANEL (EATON BRP20L125G · 1:1) &amp; 80A FEEDER HOLD</text>' +
       /* Left: Strict 1:1 Dining West Wall Elevation (54" x 121.5" @ 2.45 px/in) */
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
-      /* 77"-121.5" AFF: 14.5" x 44.5" 15-Cable Riser Behind Wall (exact 1:1) */
+      /* 77"-121.5" AFF: 14.5" x 44.5" 12-Cable Riser Behind Wall (exact 1:1) */
       '<rect x="' + (ox + 19.75 * S).toFixed(1) + '" y="' + py(121.5).toFixed(1) + '" width="' + (14.5 * S).toFixed(1) + '" height="' + (44.5 * S).toFixed(1) + '" fill="#fef3c7" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 2"/>' +
       /* Option A Frames: 41"-99" Upper & 13.5"-37" Lower (No Chair Rail) */
       '<rect x="' + (ox + 6 * S).toFixed(1) + '" y="' + py(99).toFixed(1) + '" width="' + (42 * S).toFixed(1) + '" height="' + (58 * S).toFixed(1) + '" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 2"/>' +
@@ -189,7 +189,7 @@
       /* Concise Spec Bullets Inside Right Card */
       '<text x="234" y="176" font-size="8.2" font-weight="800" fill="#0369a1">• Feeder Locked: 80A (#4 AWG Cu in 1" Exterior EMT)</text>' +
       '<text x="234" y="194" font-size="8.0" font-weight="800" fill="#b45309">• HOLD Side Notches &amp; Wall Closure (PG&amp;E / Breaker Check)</text>' +
-      '<text x="234" y="214" font-size="8.0" font-weight="800" fill="#991b1b">• 77"–121.5" AFF: 15-Cable Riser Behind E-U2 (1/16" Plates)</text>' +
+      '<text x="234" y="214" font-size="8.0" font-weight="800" fill="#991b1b">• 77"–121.5" AFF: 12-Cable Riser Behind E-U2 (1/16" Plates)</text>' +
       '<text x="234" y="234" font-size="8.0" font-weight="700" fill="#0f172a">• 3-7/8" Can in 4-1/2" Studs = 1/8"–5/8" Kitchen Back Gap</text>' +
       '<text x="234" y="254" font-size="8.0" font-weight="800" fill="#b91c1c">• ZERO Screws or Outlet Boxes Across 53"–121.5" AFF!</text>' +
       '<rect x="234" y="274" width="' + (12 * S).toFixed(1) + '" height="5" fill="#0f172a"/>' +
@@ -220,18 +220,18 @@
       });
     }
     var jbs = [
-      ["KIT-W", "#3,#7,#8"], ["KIT-S", "#2,#5,#6"], ["KIT-LT", "#9"],
-      ["BATH", "#13"], ["LAUN", "#14"], ["COMMON", "#10"], ["SMOKE", "#12"]
+      ["KIT-W", "#2W,#7,#8"], ["KIT-S", "#2,#5,#6"], ["KIT-LT", "#9"],
+      ["BATH", "#13"], ["LAUN", "#14"], ["COMMON", "#10/#17"]
     ];
     var jbSvg = '<rect x="24" y="362" width="532" height="80" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.6"/>' +
-      '<text x="290" y="378" text-anchor="middle" font-size="8.4" font-weight="800" fill="#312e81">7 ATTIC 4-11/16" METAL J-BOX SPINE + JOIST-MOUNTED 1×2 WOOD CABLE GUARDS (0 ROOF SCREWS)</text>';
+      '<text x="290" y="378" text-anchor="middle" font-size="8.4" font-weight="800" fill="#312e81">6 ATTIC 4-11/16" METAL J-BOX SPINE + JOIST-MOUNTED 1×2 WOOD CABLE GUARDS (0 ROOF SCREWS)</text>';
     jbs.forEach(function (jb, idx) {
-      var jx = 34 + idx * 74;
-      jbSvg += '<rect x="' + jx + '" y="388" width="68" height="44" rx="4" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>' +
-        '<text x="' + (jx + 34) + '" y="404" text-anchor="middle" font-size="7.3" font-weight="800" fill="#713f12">JB-' + jb[0] + '</text>' +
-        '<text x="' + (jx + 34) + '" y="421" text-anchor="middle" font-size="7.0" font-weight="700" fill="#92400e">' + jb[1] + '</text>';
+      var jx = 38 + idx * 86;
+      jbSvg += '<rect x="' + jx + '" y="388" width="76" height="44" rx="4" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>' +
+        '<text x="' + (jx + 38) + '" y="404" text-anchor="middle" font-size="7.3" font-weight="800" fill="#713f12">JB-' + jb[0] + '</text>' +
+        '<text x="' + (jx + 38) + '" y="421" text-anchor="middle" font-size="7.0" font-weight="700" fill="#92400e">' + jb[1] + '</text>';
     });
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 2 20-Space Eaton BRP20L125G Breaker Map and 7 Attic J-Boxes">' +
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 2 20-Space Eaton BRP20L125G Breaker Map and 6 Attic J-Boxes">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
       '<text x="290" y="23" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0f172a">EATON BRP20L125G · 20-SPACE DIRECTORY (80A / #4 CU FEEDER · TAP ANY SPACE)</text>' +
       '<text x="290" y="40" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">' + esc(panelCountLine()) + '</text>' +
@@ -371,13 +371,13 @@
             tag: "3 spaces"
           },
           {
-            key: t("9 AFCI-Only Breakers", "9 Breakers Solo AFCI", "9 автоматов AFCI"),
-            val: t("5× 20A (Counters, DW, Common) + 4× 15A (Disposal, Hood+lock, Lights, Smoke/CO)", "5× 20A (Cubiertas, DW, Común) + 4× 15A (Trit, Campana+seguro, Luces, Humo/CO)", "5× 20А (столешницы, ПММ, комнаты) + 4× 15А (измельч., вытяжка, свет, дым)"),
-            tag: "9 spaces"
+            key: t("7 AFCI-Only Breakers (+ #17 OPEN)", "7 Breakers Solo AFCI (+ #17 ABIERTO)", "7 автоматов AFCI (+ #17 ОТКР.)"),
+            val: t("4× 20A (Counters, DW, Common) + 3× 15A (GD, Hood+lock, Lights)", "4× 20A (Cubiertas, DW, Común) + 3× 15A (Trit, Campana+seguro, Luces)", "4× 20А (стол., ПММ, комнаты) + 3× 15А (измельч., вытяжка, свет)"),
+            tag: "7 spaces"
           },
           {
             key: t("Bath, HVAC & Spares", "Baño, Clima y Reservas", "Ванная, HVAC и резерв"),
-            val: t("Standard 20A on Bathroom (#13) · NEXT supplies #15–#16 · Spare spaces: " + spareList(), "Estándar 20A en Baño (#13) · NEXT pone #15–#16 · Espacios de reserva: " + spareList(), "Обычный 20А на Ванную (#13) · #15–#16 от NEXT · Резервные места: " + spareList()),
+            val: t("Standard 20A Bath (13) · NEXT 15–16 · Spares: " + spareList(), "Estándar 20A Baño (13) · NEXT 15–16 · Reservas: " + spareList(), "Обычный 20А Ванная (13) · NEXT 15–16 · Резерв: " + spareList()),
             tag: "13 · 15–16"
           }
         ],
@@ -390,20 +390,20 @@
           },
           {
             id: "p2b",
-            en: "Install AFCI-only breakers on Kitchen counters/DW, Disposal, Hood (add handle lock), Lights, Common, and Smoke/CO.",
-            es: "Instalar breakers solo AFCI en cubiertas/DW, Triturador, Campana (con seguro), Luces, Común y Humo/CO.",
-            ru: "Установите автоматы AFCI на столешницы/ПММ, измельчитель, вытяжку (с замком), свет и датчики дыма."
+            en: "Install AFCI-only breakers in spaces 1–2 (counters), 5–6 (sink), 8 (hood lock), 9 (lights), and 10 (17 OPEN; 0 smoke/LV).",
+            es: "Instalar breakers solo AFCI en espacios 1–2 (cubiertas), 5–6 (tarja), 8 (campana), 9 (luces) y 10 (17 ABIERTO; 0 humo/BV).",
+            ru: "Установите автоматы AFCI на столешницы (#1, #2), ПММ (#5), измельчитель (#6), вытяжку (#8 + замок), свет (#9) и комнаты (#10). Без автоматов дыма и слаботочки."
           },
           {
             id: "p2c",
-            en: "Install a standard 20A breaker on Bathroom (#13), where GFCI protection sits at the wall outlets.",
-            es: "Instalar un breaker estándar de 20A en Baño (#13), protegido en muro por sus contactos GFCI.",
+            en: "Install a standard 20A breaker in space 13 (Bathroom; wall GFCI outlets protect the circuit).",
+            es: "Instalar breaker estándar de 20A en espacio 13 (Baño; protegido por contactos GFCI en muro).",
             ru: "Установите обычный автомат 20А на Ванную (#13), где УЗО стоит в розетках на стене."
           },
           {
             id: "p2d",
-            en: "Compare the room receptacle circuits (10 and 17) to E-06A. Keep the spare spaces empty.",
-            es: "Comparar los circuitos de contactos (10 y 17) con E-06A. Dejar vacíos los espacios de reserva.",
+            en: "Compare room circuits 10 and 17 to E-06A; leave all six spare spaces empty.",
+            es: "Comparar circuitos 10 y 17 con E-06A; dejar vacíos los seis espacios de reserva.",
             ru: "Сверьте розеточные линии (10 и 17) с E-06A. Резервные места оставьте пустыми."
           },
           {

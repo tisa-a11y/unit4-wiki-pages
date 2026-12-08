@@ -1,6 +1,6 @@
 # SAVE POINT · Unit 4 whole-unit electrical plans · panel schedule and panel view
 
-Date: 2026-12-06. Branch `feat/whole-unit-electrical-master-20261204`. This is a staged save point. Nothing here is
+Date: 2026-12-07. Branch `feat/electrical-two-counters-no-smoke-lv-20261207`. This is a staged save point. Nothing here is
 published or installed; the owner decides on publishing. The commit is the one that contains this file:
 `git log -1 --format=%h -- documents/electrical/SAVE-POINT.md`.
 
@@ -12,23 +12,25 @@ are drawn to that recommendation and say so. A later editor builds on this.
 
 | What | Owner row |
 |---|---|
-| Two room receptacle circuits: space 17 for the four dining room receptacles, space 10 for the bedroom, hallway and living room. The Dining Subpanel schedule is 16 circuits (14 settled, 2 by NEXT) and 4 spares (11, 18, 19, 20). | RUL-20261206-21 |
+| Two room receptacle circuits: space 17 for the new dining room receptacles (zero outlets on the Dining Subpanel wall [RUL-20261207-15]), space 10 for the bedroom, hallway and living room. The Dining Subpanel schedule is 14 circuits (12 owner-scope, 2 by NEXT) and 6 spares (3, 11, 12, 18, 19, 20). | RUL-20261206-21, RUL-20261207-15, RUL-20261207-18, RUL-20261207-19 |
+| Only two dedicated 20 A yellow 12/2 kitchen countertop receptacle circuits: space 1 for the east counter (E1 -> E2) and space 2 for the south and west counters (splitting in JB-KIT-SOUTH [34.44 / 42 cu in] to S1 -> S2 and JB-KIT-WEST -> W1 -> W2). Space 3 is a spare. | RUL-20261207-19 |
+| Zero smoke-alarm or low-voltage planned breakers in the Dining Subpanel: space 12 is a spare, existing smoke detector wiring is reused with a 10-year battery alarm, BED-CL-LV takes 0 panel spaces, and 6 attic 4-11/16 in junction boxes are locked (JB-SMOKE-LT retired). | RUL-20261207-09, RUL-20261207-18 |
+| Laundry closet #14 WashTower receptacle settled at 18 in AFF all the way in the back. | RUL-20261207-08 |
 | The ten new room outlets in closed walls get Romex fished into old-work boxes. No empty tube in any wall. | RUL-20261206-21 |
 | That Romex is pulled to the attic junction box now and left unconnected: no splices made up in that box, nothing landed at the breaker, ends capped and tagged. Nothing is connected or energized. | RUL-20261206-22 |
 | More than one spare conduit to the spare breaker spaces of the Dining Subpanel. Metal conduit, no smurf tube (ENT) in a wall or the attic. | RUL-20261206-22, RUL-20261206-23, RUL-20261206-12 |
 | Kitchen entry: two dimmers in a 2-gang box, one for the main ceiling light and one for the sink pendants. | RUL-20261206-24 |
 | No under-cabinet lighting. | RUL-20261206-25 |
 | Wiring is NM cable (Romex) for every circuit. | RUL-20261204-31 |
-| One lighting circuit (9) for everything except the bathroom; laundry receptacle on its own circuit (14); space 12 is the smoke and CO alarms only; the laundry closet light stays on its old circuit; the panel has one name, Dining Subpanel. | RUL-20261204-11, -12, -13, -14, -26 |
+| One lighting circuit (9) for everything except the bathroom; laundry receptacle on its own circuit (14, 18 in AFF in back); space 12 is a spare (RUL-20261204-13 superseded by RUL-20261207-09, -18); the laundry closet light stays on its old circuit; the panel has one name, Dining Subpanel. | RUL-20261204-11, -12, -14, -26; RUL-20261207-08, -09, -18 |
 
 Hold 1 ("no wire pull yet for the room receptacle circuits") is printed exactly as it was. The owner's later dated
 sentence is printed beside it. The two read against each other; see open item 4.
 
 ## 2. Open (printed as "OPEN: recommended ...; not yet accepted")
 
-All ten are in one Open items block (master set sheet E-02A, sheet 4 of 5; Dining Subpanel plan sheet DS-04) and at the
-place each applies. Items 7 to 10 and the OPEN lines for items 5 and 6 on their sheets were added after the cross-family
-review of 2026-12-06 (PR 19, findings 2 to 4).
+All nine remaining open items are in one Open items block (master set sheet E-02A, sheet 4 of 5; Dining Subpanel plan sheet DS-04) and at the
+place each applies (former item 7, the 18 in laundry receptacle check, was settled by RUL-20261207-08).
 
 1. OPEN: recommended two 1-1/4 in. EMT for the spare conduits, sized by the electrician; not yet accepted. *Where it shows: sheet 1, Top 9 and 10; this sheet; sheet 5, step 9.*
 2. OPEN: recommended the cable entry pairs and order drawn on sheet 1; not yet accepted. Settled by photographing the can (field steps 1 to 4). *Where it shows: sheet 1 drawing; sheet 2 column “Enters by”.*
@@ -36,10 +38,9 @@ review of 2026-12-06 (PR 19, findings 2 to 4).
 4. OPEN: recommended that hold 1 be reworded to hold the connecting only, since the owner now has the wire pulled to the box; not yet accepted. Hold 1 is printed unchanged. *Where it shows: Holds, sheet 3.*
 5. OPEN: recommended the same arc-fault breaker type as space 10 for space 17; not yet accepted. No breaker for space 17 is on the materials record. *Where it shows: sheet 2 (DS-02, E-02A sheet 2) and E-02, space 17 breaker cell; E-02 materials list; panel drawing ("breaker OPEN").*
 6. OPEN: recommended both sink pendants on one of the two kitchen entry dimmers, as drawn; not yet accepted. Her words say “pendant light”. *Where it shows: E-03 (north wall drawing and step 3), the four E-06A sheets, KE-04.*
-7. OPEN: recommended a site check of whether the roughed-in 18 in laundry closet receptacle is the WashTower receptacle on circuit 14 (schedule: 38 in); not yet accepted. The spec (lines 58, 97, 134, 150) keeps the two apart; neither height is moved or equated. *Where it shows: sheet 2 space 14; E-04A; E-05; E-06A-routes and -branches; electrical page (en, es, ru).*
-8. OPEN: recommended re-feeding the existing outlets L1, L3, L4 on circuit 10 and D1, D4 on circuit 17; not yet accepted. Circuit 10 is scheduled for its eight new outlets (B1 to B5, H1, L2, L5; spec lines 54, 100, 135); re-feed of existing devices is unresolved (spec lines 41, 99). *Where it shows: sheet 2 spaces 10 and 17; DS-03 / E-02A sheet 3; E-01; E-04; E-04A; E-06A-routes and -branches; electrical page.*
-9. OPEN: recommended circuit 9 runs first to a lighting junction box on the attic spine; not yet accepted. The route of record is the spec's scheduled route: space 9 by the east riser to SW-ENTRY and JB-KIT-LIGHT (spec lines 28, 53, 132). Spec line 171 calls the shared lighting junction a design target not yet reconciled into the schedule. E-06A is drawn to the recommendation and says so; E-03 and KE-04 draw the scheduled route and print the OPEN line. *Where it shows: sheet 2 space 9; E-03; E-06A (all four); KE-04.*
-10. OPEN: recommended up to three attic boxes beyond the seven locked ones (the lighting, dining and living junctions); not yet accepted. Seven are locked (spec line 39, lines 128 to 137); materials lists count seven. *Where it shows: E-06; E-06A-routes and -branches.*
+7. OPEN: recommended re-feeding the existing outlets L1, L3, L4 on circuit 10 and D1, D4 on circuit 17; not yet accepted. Circuit 10 is scheduled for its eight new outlets (B1 to B5, H1, L2, L5; spec lines 54, 100, 135); re-feed of existing devices is unresolved (spec lines 41, 99). *Where it shows: sheet 2 spaces 10 and 17; DS-03 / E-02A sheet 3; E-01; E-04; E-04A; E-06A-routes and -branches; electrical page.*
+8. OPEN: recommended circuit 9 runs first to a lighting junction box on the attic spine; not yet accepted. The route of record is the spec's scheduled route: space 9 by the east riser to SW-ENTRY and JB-KIT-LIGHT (spec lines 28, 53, 132). Spec line 171 calls the shared lighting junction a design target not yet reconciled into the schedule. E-06A is drawn to the recommendation and says so; E-03 and KE-04 draw the scheduled route and print the OPEN line. *Where it shows: sheet 2 space 9; E-03; E-06A (all four); KE-04.*
+9. OPEN: recommended up to three attic boxes beyond the six locked ones (the lighting, dining and living junctions); not yet accepted. Six are locked (JB-SMOKE-LT retired per RUL-20261207-09); materials lists count six. *Where it shows: E-06; E-06A-routes and -branches.*
 
 Also on hold, unchanged: the 80 A feeder from the existing panel (side, knockout and wall notches not chosen; no cutting
 and no wall closure until the feeder check clears).
@@ -51,12 +52,12 @@ confirmed a count above one or a size.
 
 | Document | HTML source | HTML sha256 | PDF (derived) | Pages | PDF sha256 |
 |---|---|---|---|---|---|
-| Whole-unit electrical master set (EN) | `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.html` | `9291e52e1c221b80dd56461206bce74e2aca840dd63db5be6eb1753d5e905a07` | `wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` | 16 | `61b306c767dc873d36532eca0678a71bae0f90f1c01cebd7e744f88277d16b10` |
-| Dining Subpanel plan (EN) | `documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.html` | `90cd0973eec93782655daec8d94c4ecafe3f8058ef16d5a908fe8c743b77bba1` | `wiki-pdfs/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf`<br>`documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf` | 7 | `273e7777f6b7d4d7d9539e9a4b5de08e5228f2d18d349b874abe4cd035acd898` |
-| Kitchen walk-in electrical playbook (EN) | `documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.html` | `bfec60bbe1cef3bae9a76a9d24f105596e953338f3e3ba93ee0b4de56c169f50` | `wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf`<br>`documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf` | 5 | `38e0860a778b04fe8ff083e98dd66c8f10b30e0d9b5e822256bbdeca699cca8f` |
-| Whole-unit electrical master set (ES) | `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.html` | `3cfe97c3a933c5d171022acf9e73f6eb4578e472c1c93e06ae3f5829f1a1430b` | `wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.pdf` | 16 | `96f52aef18a6256c0674302c5a2fc87418b9102ad7f8a633d8b1871e0db2edd5` |
-| Dining Subpanel plan (ES) | `documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.html` | `03b6ed185893d2dcdfec5495ff11ae3342535a27e74d912b485020be021cff24` | `wiki-pdfs/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf`<br>`documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf` | 7 | `877d2937f8dff60d580bf028ad52fbbedc48893b91a8b86828802534d5a09a13` |
-| Kitchen walk-in electrical playbook (ES) | `documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.html` | `9d0195c1d580d91e1af409d877c317d1bbfaafbf1ff33746c0be7f5641bf57d1` | `wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf`<br>`documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf` | 5 | `866a3cf97a1702b304ab213ead417ac1c68bab108a031f55fddb4b0d41d5df96` |
+| Whole-unit electrical master set (EN) | `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.html` | `8a1a308577da0b0994cc88dc588d90b0c143a60f80888f6efff8c345a4e940b8` | `wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` | 16 | `d13808a1833d112bba7f164f3933f69f437eb594fc03c599a49a61135e74d918` |
+| Dining Subpanel plan (EN) | `documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.html` | `d6837931f8c31ad090213cf00bcf6aa49a68b5fefadd144f5252a678779ae200` | `wiki-pdfs/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf`<br>`documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf` | 7 | `e1daac0c6304b2b857ee1c242be8d0ec613f0bfc916574cfdc46d8026204b55b` |
+| Kitchen walk-in electrical playbook (EN) | `documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.html` | `c50145cdd1a54cd62ae5573c1393c54fd918cfe7616c420304ff41a1cefabd39` | `wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf`<br>`documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf` | 5 | `03f1395d5781a0c01225d083e3e9dd384246d246a34c1c30e84ad12bafd74b81` |
+| Whole-unit electrical master set (ES) | `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.html` | `87bf72b0bf3c732874c5253d7dedd50bd04dfebda86491023a26642986b87c1c` | `wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.pdf` | 16 | `6cc557e085d5333222ea0d4e49c459edfa44d6b008a709bb9d8ce92e831745b4` |
+| Dining Subpanel plan (ES) | `documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.html` | `0770a17fde2ea594ed316da3ee568bf684d11ad385e26d911159cbb17be90cff` | `wiki-pdfs/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf`<br>`documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf` | 7 | `8d7f3dd9b7d8b81d395e2f41a180e6ac09a928e5f4a8a1f84685b4a7e2293aad` |
+| Kitchen walk-in electrical playbook (ES) | `documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.html` | `9284fc5f4338b1ee8a85699cc6102ccdaae0731e46d5a29f8f101e1f431666f9` | `wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf`<br>`documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf` | 5 | `9ca0cb7a7ed908a517ecf9c25d25dd4abe20a49de0a1906339e0ccf452a30718` |
 
 A rebuilt PDF has a new sha256 every time (the file carries its creation time). Compare page counts and look at the pages.
 
@@ -65,10 +66,10 @@ to travel with an HTML file.
 
 Standalone copies of the two panel drawings (same drawings as inside the HTML, for use elsewhere):
 
-- `documents/electrical/panel-view/Dining-Subpanel_cable-entries_EN.svg` · `2709a19390075c44`
-- `documents/electrical/panel-view/Dining-Subpanel_cable-entries_ES.svg` · `415f289b5c543c21`
-- `documents/electrical/panel-view/Dining-Subpanel_panel-front_EN.svg` · `49330d950d76596a`
-- `documents/electrical/panel-view/Dining-Subpanel_panel-front_ES.svg` · `14a630d4f0a6e1f6`
+- `documents/electrical/panel-view/Dining-Subpanel_cable-entries_EN.svg` · `63f274475aa7b76a`
+- `documents/electrical/panel-view/Dining-Subpanel_cable-entries_ES.svg` · `112cd989d6222150`
+- `documents/electrical/panel-view/Dining-Subpanel_panel-front_EN.svg` · `6d1ab7d6ec2926f5`
+- `documents/electrical/panel-view/Dining-Subpanel_panel-front_ES.svg` · `322a7bee6ecfcf95`
 
 Other sources: `content/data/whole-unit-electrical-master-data.json` (the one panel schedule), `tools/panel_view.py`
 (generator and check), `tools/panel_view_pdf.py` (PDF build), `tests/test_panel_view.py` (tests).
@@ -130,7 +131,7 @@ sheet fits, measures text sizes and takes the PNG previews). It is not needed to
 
 | Check | Result |
 |---|---|
-| `python3 tools/panel_view.py check` | PASS. 16 circuits (14 settled, 2 by NEXT) and 4 spares (11, 18, 19, 20). 12 generated blocks and 4 drawings match the schedule. |
+| `python3 tools/panel_view.py check` | PASS. 14 circuits (12 settled owner-scope, 2 by NEXT) and 6 spares (3, 11, 12, 18, 19, 20). 12 generated blocks and 4 drawings match the schedule. |
 | Same check with one amp cell changed in the Dining Subpanel plan | FAIL, as it should: "block 'ds-panel' differs from the schedule" |
 | Same check with a wrong circuit count sentence added to the electrical page | FAIL, as it should: the count is compared with the schedule |
 | Same check with one label changed in a drawing file | FAIL, as it should: "drawing differs from the schedule" |

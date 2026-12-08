@@ -4,7 +4,7 @@
   "project": "1231 11th Avenue Unit 4, San Francisco, CA",
   "room": "kitchen",
   "target_delivery_date": "2026-11-21",
-  "revision": "2026-12-06-ke-r10c2",
+  "revision": "Rev R9.4",
   "status": "PLANNING_AND_MOCKUP_ONLY_ROUGH_IN_ON_HOLD",
   "governing_sources": {
     "kitchen_spec": "https://drive.google.com/file/d/1iXinIsipgqR6ak5jdWSTmbbL5netZUhS/view",
@@ -434,23 +434,23 @@
         "breaker_type": "AFCI-Only + Wall 20A Slim GFCI",
         "eaton_cat": "BRN120AFCS",
         "cable": "12/2 Cu Yellow",
-        "serves_en": "S1 GFCI receives feed at LINE; its LOAD feeds the protected S2 receptacle.",
-        "serves_es": "S1: alimentación a LINE del GFCI; su salida LOAD alimenta el contacto protegido S2.",
-        "serves_ru": "S1: ввод LINE GFCI; его выход LOAD питает защищённую розетку S2."
+        "serves_en": "South & West counters via JB-KIT-SOUTH (34.44 cu in): S1 GFCI LINE -> S2 LOAD, and attic 12/2 jumper to JB-KIT-WEST -> W1 GFCI LINE -> W2 LOAD [RUL-20261207-19].",
+        "serves_es": "Cubiertas Sur y Oeste vía JB-KIT-SOUTH (34.44 pulg³): S1 GFCI LINE -> S2 LOAD, y puente 12/2 a JB-KIT-WEST -> W1 GFCI LINE -> W2 LOAD [RUL-20261207-19].",
+        "serves_ru": "Южная и западная столешницы через JB-KIT-SOUTH: S1 GFCI LINE -> S2 LOAD и перемычка 12/2 к JB-KIT-WEST -> W1 GFCI LINE -> W2 LOAD [RUL-20261207-19]."
       },
       {
         "space": 3,
-        "id": "SA-C",
-        "group": "kitchen",
-        "status": "NEW",
-        "amps": 20,
+        "id": "SPARE-3",
+        "group": "spare",
+        "status": "SPARE",
+        "amps": 0,
         "poles": 1,
-        "breaker_type": "AFCI-Only + Wall 20A Slim GFCI",
-        "eaton_cat": "BRN120AFCS",
-        "cable": "12/2 Cu Yellow",
-        "serves_en": "W1 GFCI receives feed at LINE; its LOAD feeds the protected W2 receptacle.",
-        "serves_es": "W1: alimentación a LINE del GFCI; su salida LOAD alimenta el contacto protegido W2.",
-        "serves_ru": "W1: ввод LINE GFCI; его выход LOAD питает защищённую розетку W2."
+        "breaker_type": "Open Spare Space",
+        "eaton_cat": "Blank",
+        "cable": "None",
+        "serves_en": "Open spare space (no breaker, no cable).",
+        "serves_es": "Espacio de reserva vacío (sin interruptor ni cable).",
+        "serves_ru": "Свободное резервное место (без автомата и кабеля)."
       },
       {
         "space": 4,
@@ -566,17 +566,17 @@
       },
       {
         "space": 12,
-        "id": "SMOKE-LT",
-        "group": "life_safety_lights",
-        "status": "NEW",
-        "amps": 15,
+        "id": "SPARE-12",
+        "group": "spare",
+        "status": "SPARE",
+        "amps": 0,
         "poles": 1,
-        "breaker_type": "15A 1P Combination AFCI (Zero GFCI)",
-        "eaton_cat": "BRN115AFCS",
-        "cable": "14/2 NM-B White homerun -> JB-SMOKE-LT -> ceiling-dropped 14/3 interconnected 120V Smoke/CO chain",
-        "serves_en": "Hardwired interconnected smoke/CO alarms only, via JB-SMOKE-LT.",
-        "serves_es": "Solo alarmas de humo/CO interconectadas, por JB-SMOKE-LT.",
-        "serves_ru": "Только соединённые проводом извещатели дыма/CO, через JB-SMOKE-LT."
+        "breaker_type": "Open Spare Space",
+        "eaton_cat": "Blank",
+        "cable": "None",
+        "serves_en": "Open spare space (no breaker, no cable).",
+        "serves_es": "Espacio de reserva vacío (sin interruptor ni cable).",
+        "serves_ru": "Свободное резервное место (без автомата и кабеля)."
       },
       {
         "space": 13,
@@ -602,9 +602,9 @@
         "breaker_type": "Dual-Function AFCI/GFCI at Panel",
         "eaton_cat": "BRN120A1CS",
         "cable": "12/2 Cu Yellow",
-        "serves_en": "Laundry LG WKG101HVA WashTower (1x Plain White TR Duplex East Wall @ 38\" AFF; clears 8-1/4\" Murphy door)",
-        "serves_es": "Lavandería LG WKG101HVA WashTower (1x Contacto Doble Blanco TR Muro Este @ 38\" AFF; libra puerta Murphy 8-1/4\")",
-        "serves_ru": "Прачечная LG WKG101HVA WashTower (1x белая двойная TR Восток @ 38\" AFF; зазор двери Murphy 8-1/4\")"
+        "serves_en": "Laundry LG WKG101HVA WashTower (1x Plain White TR Duplex East Wall @ 18\" AFF in back [RUL-20261207-08])",
+        "serves_es": "Lavandería LG WKG101HVA WashTower (1x Contacto Doble Blanco TR Muro Este @ 18\" AFF al fondo [RUL-20261207-08])",
+        "serves_ru": "Прачечная LG WKG101HVA WashTower (1x белая двойная TR Восток @ 18\" AFF у задней стены [RUL-20261207-08])"
       },
       {
         "space": 15,
@@ -630,9 +630,9 @@
         "breaker_type": "15A AFCI/Std + LINE-Only 15A TR GFCI (HVAC contractor scope)",
         "eaton_cat": "By HVAC contractor",
         "cable": "14/2 Cu White",
-        "serves_en": "Attic Service LINE GFCI <=25 ft (LOAD taped), Hatch Switch outside Door 4, 2x Enclosed LEDs (Smoke/CO = 10-yr sealed battery)",
-        "serves_es": "Servicio Ático GFCI LINE <=25 pies (LOAD encintado), Apagador fuera Puerta 4, 2x LEDs cerrados (Humo/CO batería 10 años)",
-        "serves_ru": "Сервис чердака УЗО LINE <=25 фут. (LOAD изолирован), выкл. у Двери 4, 2x LED (Дым/CO батарея 10 лет)"
+        "serves_en": "Attic Service LINE GFCI <=25 ft only (LOAD taped; attic lights/switch on #9 [RUL-20261204-14])",
+        "serves_es": "Solo contacto GFCI de servicio en ático <=25 pies (LOAD encintado; luces de ático en #9 [RUL-20261204-14])",
+        "serves_ru": "Только сервисная розетка GFCI чердака <=25 футов (свет чердака на #9 [RUL-20261204-14])"
       },
       {
         "space": 17,
@@ -691,8 +691,8 @@
         "serves_ru": "Свободный резерв (дальнейшее расширение)"
       }
     ],
-    "active_new_subpanel_circuits": 16,
-    "open_spares": 4,
+    "active_new_subpanel_circuits": 14,
+    "open_spares": 6,
     "open_spare_spaces": [
       11,
       18,
@@ -713,7 +713,7 @@
         15,
         16
       ],
-      "note": "Owner scope #1–10, #12–14; #15–16 HVAC contractor scope; #17 Dining Room outlets: breaker supplier open, needs owner. See electrical/SPEC.md for release status."
+      "note": "Owner electrical team pulls and labels 36 in coils for Spaces #1, #2, #4–#10, #13–#14, and #17 (14 circuits total: 12 owner-scope plus 2 heating-scope circuits on Spaces #15–#16, with 6 spares on #3, #11, #12, #18–#20; Zero smoke-alarm or low-voltage breakers [RUL-20261207-18, -19])."
     }
   },
   "kitchen_devices": [
@@ -843,8 +843,8 @@
     },
     {
       "id": "W1",
-      "circuit": "SA-C",
-      "space": 3,
+      "circuit": "SA-B",
+      "space": 2,
       "wall": "west",
       "datum_ref": "north_from_south_step_corner",
       "station_in": 9.0,
@@ -858,8 +858,8 @@
     },
     {
       "id": "W2",
-      "circuit": "SA-C",
-      "space": 3,
+      "circuit": "SA-B",
+      "space": 2,
       "wall": "west",
       "datum_ref": "north_from_south_step_corner",
       "station_in": 57.0,
@@ -991,9 +991,8 @@
     "kitchen_only_cables": {
       "nm_b_12_2_cu_yellow": {
         "circuits": [
-          "#1 SA-A",
-          "#2 SA-B",
-          "#3 SA-C",
+          "#1 SA-A (East Counter)",
+          "#2 SA-B (South + West Counters)",
           "#4 REF",
           "#5 DW (20A 12/2 Yellow in Rev R9)"
         ],
@@ -1019,10 +1018,10 @@
       },
       "nm_b_14_3_cu": {
         "circuits": [
-          "0 ft needed inside Kitchen #9 (Lutron wireless sink remote eliminates 3-way 14/3); the 250-ft 14/3 roll on site is kept for Space #12 smoke/CO alarms ceiling-dropped 120V interconnected Smoke/CO chain via JB-SMOKE-LT"
+          "0 ft needed inside Kitchen #9 (Lutron wireless sink remote eliminates 3-way 14/3); smoke detector reuses existing wiring with 10-yr battery alarm (0 subpanel spaces per RUL-20261207-09, -18)"
         ],
         "net_ft_default_wireless": 0.0,
-        "on_site_note": "0 ft used in Kitchen #9; keep the 250 ft 14/3 roll on site for Space #12 smoke/CO alarms interconnected 120V Smoke/CO drops (SFHC §911)"
+        "on_site_note": "0 ft used; 250-ft 14/3 roll on site is unassigned spare stock (0 smoke/LV subpanel breakers per RUL-20261207-09, -18)"
       }
     },
     "kitchen_boxes_and_devices": {
@@ -1054,7 +1053,7 @@
       "ja8_dimmers_plus_wireless_remote": "2 dimmers + 1 wireless sink remote",
       "eaton_br_kitchen_breakers_rev_r9_option2": {
         "BRN120A1CS_20A_dual_function": 1,
-        "BRN120AFCS_20A_afci_only": 4,
+        "BRN120AFCS_20A_afci_only": 3,
         "BRN115A1CS_15A_dual_function": 1,
         "BRN115AFCS_15A_afci_only": 3,
         "BRLWCS_breaker_handle_lockoff_hd": 1
@@ -1097,8 +1096,8 @@
     "hood": "Viking 1-inch island trim only; HD-1 flush 1-gang approximately83–86in AFF; follow OEM and field constraints."
   },
   "pins": [],
-  "updated_at": "2026-12-06T18:30:00-08:00",
-  "revision_label": "R10 correction 2 · Kitchen builder drawings, illustrated guide and interactive electrical steps",
+  "updated_at": "2026-12-07",
+  "revision_label": "2026-12-07 R9.4 — 8 kitchen circuits (#1, #2, #4–#9; two dedicated 20A countertop circuits per RUL-20261207-19, Space #3 spare) and 14 total Dining Subpanel circuits + 6 spares (#3, #11, #12, #18–#20; zero smoke/LV breakers per RUL-20261207-09, -18)",
   "accessible_attic_jboxes": [
     {
       "id": "JB-KIT-WEST",
@@ -1106,13 +1105,13 @@
       "y_in": 141.0,
       "mount": "4-11/16 in x 4-11/16 in x 2-1/8 in deep square metal box (42.0 cu in) + blank cover + ground screw + NM clamps above insulation with yellow flag",
       "circuits_served": [
-        "SA-C (#3)",
+        "SA-B West branch (#2)",
         "RG (#7)",
         "HD (#8)"
       ],
-      "en": "Kitchen West/Center Attic J-Box collects West Range Wall #3, #7, and #8 runs above insulation with blank cover, ground screw, NM clamps, and Wago 221 splices + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
-      "es": "Caja Ático Cocina Oeste reúne las líneas #3, #7 y #8 del muro Oeste sobre el aislamiento con tapa ciega, tornillo de tierra, conectores NM y Wago 221 + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
-      "ru": "Чердачная коробка кухни (запад) собирает линии #3, #7 и #8 западной стены выше утеплителя с глухой крышкой, заземлением и клеммами Wago 221 + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
+      "en": "Kitchen West/Center Attic J-Box collects West Range Wall #2 (West branch from JB-KIT-SOUTH), #7, and #8 runs above insulation with blank cover, ground screw, NM clamps, and Wago 221 splices + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
+      "es": "Caja Ático Cocina Oeste reúne las líneas #2 (rama Oeste desde JB-KIT-SOUTH), #7 y #8 del muro Oeste sobre el aislamiento con tapa ciega, tornillo de tierra, conectores NM y Wago 221 + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
+      "ru": "Чердачная коробка кухни (запад) собирает линии #2 (западная ветвь от JB-KIT-SOUTH), #7 и #8 западной стены выше утеплителя с глухой крышкой, заземлением и клеммами Wago 221 + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
     },
     {
       "id": "JB-KIT-SOUTH",
@@ -1120,13 +1119,13 @@
       "y_in": 204.0,
       "mount": "4-11/16 in x 4-11/16 in x 2-1/8 in deep square metal box (42.0 cu in) + blank cover + ground screw + NM clamps above South Kitchen wall",
       "circuits_served": [
-        "SA-B (#2)",
+        "SA-B South & West (#2)",
         "DW (#5)",
         "GD (#6)"
       ],
-      "en": "Kitchen South Sink/Counter Attic J-Box collects #2, #5 (20A 12/2 Yellow), and #6 vertical drops above South wall + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
-      "es": "Caja Ático Cocina Sur reúne las bajadas verticales #2, #5 (20A 12/2 Amarillo) y #6 sobre el muro Sur + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
-      "ru": "Чердачная коробка кухни (юг) собирает вертикальные спуски #2, #5 (20А 12/2 жёлтый) и #6 над южной стеной + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
+      "en": "Kitchen South Sink/Counter Attic J-Box (34.44 / 42.0 cu in CEC 314.16) splits #2 via Wago 221-413 to the South counter drop (S1->S2) and the attic 12/2 jumper to JB-KIT-WEST (W1->W2), and collects #5 (20A 12/2 Yellow) and #6 (15A 14/2 White) drops + 1x2 wood furring cable guard strips (height >= cable height; 0 roof screws).",
+      "es": "Caja Ático Cocina Sur (34.44 / 42.0 pulg³ CEC 314.16) divide #2 con Wago 221-413 hacia la bajada Sur (S1->S2) y el puente 12/2 a JB-KIT-WEST (W1->W2), y reúne las bajadas #5 (20A 12/2 Amarillo) y #6 (15A 14/2 Blanco) + listones guardacables 1x2 (altura >= cable; 0 tornillos al techo).",
+      "ru": "Чердачная коробка кухни (юг, 34.44 / 42.0 куб. дюйма) делит #2 клеммами Wago 221-413 на южный спуск (S1->S2) и перемычку 12/2 к JB-KIT-WEST (W1->W2), а также собирает спуски #5 и #6 + защитные планки 1x2 (высота >= кабеля; 0 саморезов в крышу)."
     },
     {
       "id": "JB-KIT-LIGHT",
@@ -1173,25 +1172,11 @@
       "y_in": 108.0,
       "mount": "4-11/16 in x 4-11/16 in x 2-1/8 in deep square metal box (42.0 cu in) + blank cover + ground screw + NM clamps on Catwalk Spine above insulation with blue flag",
       "circuits_served": [
-        "COMMON-R (#10)",
-        "DINING-R (#17)",
-        "Future Bedroom Split (#11/#18)"
+        "Bedroom and Hall outlets (#10)"
       ],
-      "en": "Catwalk Spine Common Attic J-Box receives the fished 12/2 Romex for #10 (Living, Hall & Bedroom outlets) and #17 (Dining outlets D1–D4), kept separate and labeled by circuit, left unconnected there (no splices made up, ends capped and tagged) until release + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
-      "es": "Caja Ático Comunes en Pasarela recibe el Romex 12/2 pasado para #10 (contactos de Sala, Pasillo y Recámara) y #17 (contactos del Comedor D1–D4), separados y rotulados por circuito, sin conectar ahí (sin empalmes, puntas tapadas y rotuladas) hasta liberarse + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
-      "ru": "Общая чердачная коробка на мостках принимает протянутый Romex 12/2 для #10 (розетки гостиной, коридора и спальни) и #17 (розетки столовой D1–D4), раздельно и с маркировкой по цепям, там не подключён (без соединений, концы изолированы и помечены) до разрешения + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
-    },
-    {
-      "id": "JB-SMOKE-LT",
-      "x_in": 268,
-      "y_in": 112,
-      "mount": "4-11/16 in x 4-11/16 in x 2-1/8 in deep square metal box (42.0 cu in) + blank cover + ground screw + NM clamps on Attic Catwalk Spine with RED flag",
-      "circuits_served": [
-        "SMOKE-LT (#12)"
-      ],
-      "en": "7th Owner Attic J-Box (Red Flag): splits Space #12 WHITE 14/2 homerun via 3x Wago 221-415 to ceiling-dropped 14/3 interconnected 120V Smoke/CO chain (SFHC §911) — smoke/CO alarms only, no lighting load on #12 (owner direction 2026-12-04); #12 taps no existing K&T room switch + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
-      "es": "7a Caja Metálica en Ático (Bandera Roja): divide el homerun BLANCO 14/2 del Espacio #12 con 3x Wago 221-415 hacia la cadena 14/3 de Humo/CO 120V en techo — solo alarmas de humo/CO, sin carga de alumbrado en el #12 (indicación de la propietaria 2026-12-04); el #12 no toma ningún apagador K&T existente + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
-      "ru": "7-я чердачная коробка (красный флажок): делит линию 14/2 автомата #12 через 3x Wago 221-415 на потолочный шлейф 14/3 датчиков дыма/CO 120В — только извещатели дыма/CO, без осветительной нагрузки на #12 (указание владелицы 2026-12-04); #12 не подключается к старым выключателям + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
+      "en": "Proposed Bedroom/Hall receptacle junction on the spine. Dining and Living have separate proposed feeds and accessible branch points; field-select enclosures and check fill.",
+      "es": "Caja propuesta para recámara/pasillo. Comedor y sala llevan alimentaciones separadas y puntos de derivación accesibles por definir en obra.",
+      "ru": "Предлагаемая коробка спальни и коридора. Для столовой и гостиной — отдельные линии и доступные точки ответвления."
     }
   ],
   "planned_wire_routes": [
@@ -1265,139 +1250,114 @@
           213.75
         ],
         [
-          147,
-          204
+          147.0,
+          204.0
         ],
         [
-          92,
-          204
+          92.0,
+          204.0
+        ],
+        [
+          92.0,
+          231.5
         ],
         [
           123.0,
-          204
+          231.5
         ],
         [
-          123,
-          234
+          85.0,
+          231.5
         ],
         [
-          85,
-          234
+          92.0,
+          231.5
+        ],
+        [
+          92.0,
+          141.0
+        ],
+        [
+          76.0,
+          141.0
+        ],
+        [
+          31.5,
+          141.0
+        ],
+        [
+          31.5,
+          165.25
+        ],
+        [
+          31.5,
+          117.25
         ]
       ],
       "hold_active": true,
-      "en": "From the Dining Subpanel via accessible JB-KIT-SOUTH, then vertically down to S1. Check framing and the full-L measurements. S1 GFCI receives feed at LINE; its LOAD feeds the protected S2 receptacle.",
-      "es": "Del subtablero por JB-KIT-SOUTH accesible; bajada vertical a S1. Verifica la estructura y las cotas de la L. S1: alimentación a LINE del GFCI; su salida LOAD alimenta el contacto protegido S2.",
-      "ru": "От щита через доступную JB-KIT-SOUTH вертикально к S1. Сверьте каркас и замеры. S1: ввод LINE GFCI; его выход LOAD питает защищённую розетку S2.",
+      "en": "From the Dining Subpanel via accessible JB-KIT-SOUTH (34.44 / 42.0 cu in): branch 1 drops vertically to S1 (20A Slim GFCI LINE -> S2 LOAD); branch 2 jumpers in 12/2 across the attic to JB-KIT-WEST -> drops to W1 (20A Slim GFCI LINE -> W2 LOAD, ~1 in tile mud rings). Local GFCI reset on each wall; zero double-GFCI [RUL-20261207-19].",
+      "es": "Del Subtablero del Comedor por JB-KIT-SOUTH accesible (34.44 / 42.0 pulg³): la rama 1 baja a S1 (GFCI 20A LINE -> S2 LOAD); la rama 2 pasa en 12/2 por el ático a JB-KIT-WEST -> baja a W1 (GFCI 20A LINE -> W2 LOAD, aros ~1 pulg. azulejo). Rearme GFCI local en cada muro; cero doble GFCI [RUL-20261207-19].",
+      "ru": "От щита столовой через доступную JB-KIT-SOUTH (34.44 / 42.0 куб. дюйма): ветвь 1 спускается к S1 (GFCI 20A LINE -> S2 LOAD); ветвь 2 идёт перемычкой 12/2 по чердаку к JB-KIT-WEST -> спуск к W1 (GFCI 20A LINE -> W2 LOAD, кольца ~1\" под плитку). Локальный сброс GFCI на каждой стене [RUL-20261207-19].",
       "waypoints": [
         [
           147.0,
           213.75
         ],
         [
-          147,
-          204
+          147.0,
+          204.0
         ],
         [
-          92,
-          204
+          92.0,
+          204.0
+        ],
+        [
+          92.0,
+          231.5
         ],
         [
           123.0,
-          204
+          231.5
         ],
         [
-          123,
-          234
+          85.0,
+          231.5
         ],
         [
-          85,
-          234
+          92.0,
+          231.5
+        ],
+        [
+          92.0,
+          141.0
+        ],
+        [
+          76.0,
+          141.0
+        ],
+        [
+          31.5,
+          141.0
+        ],
+        [
+          31.5,
+          165.25
+        ],
+        [
+          31.5,
+          117.25
         ]
       ],
       "wire_gauge_awg": "12/2",
       "jacket_color": "Yellow",
       "breaker_amps": 20,
-      "cut_length_ft": 30,
+      "cut_length_ft": 54.0,
       "box_type": "Deep 1-gang 22 cu in",
-      "mud_ring_in": "1/2\" drywall",
+      "mud_ring_in": "1/2\" drywall (S1, S2) & ~1\" tile (W1, W2)",
       "from_node": "Dining Subpanel (#2)",
-      "to_node": "Kitchen South Counter S1 -> S2",
+      "to_node": "Kitchen South Counter S1 -> S2 + JB-KIT-WEST -> West Counter W1 -> W2",
       "wall_id": "south",
-      "alternate_in_wall_length_ft": 26
-    },
-    {
-      "sp": 3,
-      "id": "SA-C",
-      "wire_spec": "12/2 NM-B Yellow (20A)",
-      "medium": "attic_and_open_stud",
-      "color": "#CA8A04",
-      "bore_band_aff": "50 in AFF West wall + 66 in Attic joist-side spine (>=1-1/2 in below flat roof)",
-      "waypoints_in": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          147.0,
-          141.0
-        ],
-        [
-          76.0,
-          141.0
-        ],
-        [
-          31.5,
-          141.0
-        ],
-        [
-          31.5,
-          165.25
-        ],
-        [
-          31.5,
-          117.25
-        ]
-      ],
-      "hold_active": false,
-      "en": "Rise through East top plate at 33 in N (clear of Subpanel header) -> strap West along ceiling joists to Kitchen Attic J-Box -> drop to West 1 (9 in N, LINE GFCI) -> LOAD bore at 50 in AFF to West 2 (57 in N, 1 in rings).",
-      "es": "Subir por solera Este en 33 pulg. N (fuera del cabezal 13–27.5 pulg. del Subtablero) -> engrapar al Oeste por vigas hacia Caja Ático Cocina -> bajar por muro Oeste a Oeste 1 (9 pulg. N, GFCI LINE) -> LOAD a 50 pulg. AFF hacia Oeste 2 (57 pulg. N, aros 1 pulg.).",
-      "ru": "Подъём через верхнюю обвязку востока на 33\" С -> по балкам в Kitchen JB -> спуск по западу к West 1 (9\" С, УЗО LINE) -> LOAD на 50\" AFF к West 2 (57\" С, рамки 1\" под плитку).",
-      "waypoints": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          147.0,
-          141.0
-        ],
-        [
-          76.0,
-          141.0
-        ],
-        [
-          31.5,
-          141.0
-        ],
-        [
-          31.5,
-          165.25
-        ],
-        [
-          31.5,
-          117.25
-        ]
-      ],
-      "wire_gauge_awg": "12/2",
-      "jacket_color": "Yellow",
-      "breaker_amps": 20,
-      "cut_length_ft": 44.0,
-      "box_type": "Deep 1-gang 22 cu in",
-      "mud_ring_in": "1\" tile",
-      "from_node": "Dining Subpanel (#3)",
-      "to_node": "Kitchen West Range Counter W1 -> W2",
-      "wall_id": "west"
+      "alternate_in_wall_length_ft": 58.0
     },
     {
       "sp": 4,
@@ -1855,71 +1815,85 @@
           213.75
         ],
         [
-          147,
-          204
+          147.0,
+          204.0
         ],
         [
-          92,
-          204
+          92.0,
+          204.0
+        ],
+        [
+          92.0,
+          231.5
         ],
         [
           123.0,
-          204
+          231.5
         ],
         [
-          123,
-          234
+          85.0,
+          231.5
         ],
         [
-          85,
-          234
+          92.0,
+          231.5
+        ],
+        [
+          92.0,
+          141.0
+        ],
+        [
+          76.0,
+          141.0
+        ],
+        [
+          31.5,
+          141.0
+        ],
+        [
+          31.5,
+          165.25
+        ],
+        [
+          31.5,
+          117.25
         ]
       ],
       "hold_active": true,
-      "en": "From the Dining Subpanel via accessible JB-KIT-SOUTH, then vertically down to S1. Check framing and the full-L measurements. S1 GFCI receives feed at LINE; its LOAD feeds the protected S2 receptacle.",
-      "es": "Del subtablero por JB-KIT-SOUTH accesible; bajada vertical a S1. Verifica la estructura y las cotas de la L. S1: alimentación a LINE del GFCI; su salida LOAD alimenta el contacto protegido S2.",
-      "ru": "От щита через доступную JB-KIT-SOUTH вертикально к S1. Сверьте каркас и замеры. S1: ввод LINE GFCI; его выход LOAD питает защищённую розетку S2.",
+      "en": "From the Dining Subpanel via accessible JB-KIT-SOUTH (34.44 / 42.0 cu in): branch 1 drops vertically to S1 (20A Slim GFCI LINE -> S2 LOAD); branch 2 jumpers in 12/2 across the attic to JB-KIT-WEST -> drops to W1 (20A Slim GFCI LINE -> W2 LOAD, ~1 in tile mud rings). Local GFCI reset on each wall; zero double-GFCI [RUL-20261207-19].",
+      "es": "Del Subtablero del Comedor por JB-KIT-SOUTH accesible (34.44 / 42.0 pulg³): la rama 1 baja a S1 (GFCI 20A LINE -> S2 LOAD); la rama 2 pasa en 12/2 por el ático a JB-KIT-WEST -> baja a W1 (GFCI 20A LINE -> W2 LOAD, aros ~1 pulg. azulejo). Rearme GFCI local en cada muro; cero doble GFCI [RUL-20261207-19].",
+      "ru": "От щита столовой через доступную JB-KIT-SOUTH (34.44 / 42.0 куб. дюйма): ветвь 1 спускается к S1 (GFCI 20A LINE -> S2 LOAD); ветвь 2 идёт перемычкой 12/2 по чердаку к JB-KIT-WEST -> спуск к W1 (GFCI 20A LINE -> W2 LOAD, кольца ~1\" под плитку). Локальный сброс GFCI на каждой стене [RUL-20261207-19].",
       "waypoints": [
         [
           147.0,
           213.75
         ],
         [
-          147,
-          204
+          147.0,
+          204.0
         ],
         [
-          92,
-          204
+          92.0,
+          204.0
+        ],
+        [
+          92.0,
+          231.5
         ],
         [
           123.0,
-          204
+          231.5
         ],
         [
-          123,
-          234
+          85.0,
+          231.5
         ],
         [
-          85,
-          234
-        ]
-      ]
-    },
-    {
-      "sp": 3,
-      "id": "SA-C",
-      "wire_spec": "12/2 NM-B Yellow (20A)",
-      "medium": "attic_and_open_stud",
-      "color": "#CA8A04",
-      "bore_band_aff": "50 in AFF West wall + 66 in Attic joist-side spine (>=1-1/2 in below flat roof)",
-      "waypoints_in": [
-        [
-          147.0,
-          213.75
+          92.0,
+          231.5
         ],
         [
-          147.0,
+          92.0,
           141.0
         ],
         [
@@ -1939,36 +1913,9 @@
           117.25
         ]
       ],
-      "hold_active": false,
-      "en": "Rise through East top plate at 33 in N (clear of Subpanel header) -> strap West along ceiling joists to Kitchen Attic J-Box -> drop to West 1 (9 in N, LINE GFCI) -> LOAD bore at 50 in AFF to West 2 (57 in N, 1 in rings).",
-      "es": "Subir por solera Este en 33 pulg. N (fuera del cabezal 13–27.5 pulg. del Subtablero) -> engrapar al Oeste por vigas hacia Caja Ático Cocina -> bajar por muro Oeste a Oeste 1 (9 pulg. N, GFCI LINE) -> LOAD a 50 pulg. AFF hacia Oeste 2 (57 pulg. N, aros 1 pulg.).",
-      "ru": "Подъём через верхнюю обвязку востока на 33\" С -> по балкам в Kitchen JB -> спуск по западу к West 1 (9\" С, УЗО LINE) -> LOAD на 50\" AFF к West 2 (57\" С, рамки 1\" под плитку).",
-      "waypoints": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          147.0,
-          141.0
-        ],
-        [
-          76.0,
-          141.0
-        ],
-        [
-          31.5,
-          141.0
-        ],
-        [
-          31.5,
-          165.25
-        ],
-        [
-          31.5,
-          117.25
-        ]
-      ]
+      "cut_length_ft": 54.0,
+      "to_node": "Kitchen South Counter S1 -> S2 + JB-KIT-WEST -> West Counter W1 -> W2",
+      "mud_ring_in": "1/2\" drywall (S1, S2) & ~1\" tile (W1, W2)"
     },
     {
       "sp": 4,
@@ -2515,7 +2462,7 @@
       "wire_spec": "12/2 NM-B Yellow (20A)",
       "medium": "attic_and_open_stud",
       "color": "#C2410C",
-      "bore_band_aff": "Attic spine -> East Laundry partition @ 38 in AFF (+3/4 in bare wood)",
+      "bore_band_aff": "Attic spine -> East Laundry wall @ 18 in AFF all the way in the back [RUL-20261207-08]",
       "waypoints_in": [
         [
           147.0,
@@ -2535,9 +2482,9 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from Dining Subpanel BRN120A1CS (Panel DF) rises into Attic -> runs orthogonally East along Hallway joists to Laundry East wall -> drops to 1x Plain White TR Duplex @ 38 in AFF serving both 120V plugs of LG WashTower while clearing the 8-1/4 in Murphy frame.",
-      "es": "Línea dedicada 12/2 Amarillo desde BRN120A1CS sube al ático -> corre ortogonalmente al Este por vigas hasta el muro Este de Lavandería -> baja a 1 contacto doble blanco TR @ 38 pulg. AFF para ambos enchufes 120V de la LG WashTower librando las 8-1/4 pulg. del marco Murphy.",
-      "ru": "Выделенный 12/2 жёлтый от BRN120A1CS по чердаку на восток до восточной стены прачечной -> спуск к 1 двойной белой розетке TR @ 38\" AFF для обеих вилок 120В LG WashTower вне зоны 8-1/4\" двери Murphy.",
+      "en": "Dedicated 12/2 Yellow from Dining Subpanel #14 BRN120A1CS (Panel DF) via JB-LAUNDRY to the roughed-in WashTower duplex receptacle LAUN-1 at 18 in AFF all the way in the back of the laundry closet [RUL-20261207-08].",
+      "es": "Línea dedicada 12/2 Amarillo desde Subtablero #14 BRN120A1CS (DF en tablero) vía JB-LAUNDRY al contacto doble LAUN-1 de la WashTower a 18 pulg. AFF al fondo del clóset de lavandería [RUL-20261207-08].",
+      "ru": "Выделенный 12/2 жёлтый от автомата #14 BRN120A1CS через JB-LAUNDRY к розетке LAUN-1 WashTower на 18\" AFF у задней стены прачечной [RUL-20261207-08].",
       "waypoints": [
         [
           147.0,
@@ -2687,22 +2634,11 @@
       "id": "SA-B",
       "breaker_sku": "Eaton BRN120AFCS (20A AFCI-Only)",
       "wire_gauge_color": "12/2 NM-B Yellow",
-      "est_cut_length_ft": 30,
-      "mud_ring_or_box": "1/2 in drywall ring (S1, S2*)",
-      "yoke_termination": "S1=20A Slim GFCI LINE->LOAD -> S2*=Plain 20A TR",
-      "sharpie_tag_en": "#2 SA-B SOUTH COUNTER (S1 GFCI LOAD → S2)",
-      "sharpie_tag_es": "#2 SA-B BARRA SUR (S1 GFCI LOAD → S2)"
-    },
-    {
-      "sp": 3,
-      "id": "SA-C",
-      "breaker_sku": "Eaton BRN120AFCS (20A AFCI-Only)",
-      "wire_gauge_color": "12/2 NM-B Yellow",
-      "est_cut_length_ft": 44,
-      "mud_ring_or_box": "3x 1 in West tile mud rings (W1, W2, plus flush 2x3 HD-1)",
-      "yoke_termination": "W1=20A Slim GFCI LINE->LOAD -> W2=Plain 20A TR",
-      "sharpie_tag_en": "#3 SA-C WEST RANGE COUNTERS (W1 GFCI LOAD → W2)",
-      "sharpie_tag_es": "#3 SA-C BARRA OESTE ESTUFA (W1 GFCI LOAD → W2)"
+      "est_cut_length_ft": 54,
+      "mud_ring_or_box": "1/2 in drywall rings (S1, S2*) + 1 in West tile mud rings (W1, W2)",
+      "yoke_termination": "JB-KIT-SOUTH Wago 221-413 split: S1=20A Slim GFCI LINE->S2* LOAD; JB-KIT-WEST jumper -> W1=20A Slim GFCI LINE->W2 LOAD",
+      "sharpie_tag_en": "#2 SA-B SOUTH + WEST COUNTERS (JB-KIT-SOUTH -> S1/S2 + JB-KIT-WEST -> W1/W2)",
+      "sharpie_tag_es": "#2 SA-B BARRAS SUR + OESTE (JB-KIT-SOUTH -> S1/S2 + JB-KIT-WEST -> W1/W2)"
     },
     {
       "sp": 4,
@@ -2784,17 +2720,6 @@
       "est_post_inspection_full_cut_ft": 338
     },
     {
-      "sp": 12,
-      "id": "SMOKE-LT",
-      "breaker_sku": "Eaton BRN115AFCS (15A Comb. AFCI, Zero GFCI)",
-      "wire_gauge_color": "WHITE 14/2 homerun -> JB-SMOKE-LT -> 14/3 Smoke/CO loop",
-      "est_cut_length_ft": 38,
-      "mud_ring_or_box": "4-11/16 x 2-1/8 Metal JB-SMOKE-LT + Ceiling Round Boxes",
-      "yoke_termination": "3x Wago 221-415 in JB-SMOKE-LT; Red 14/3 interconnect strictly between 120V Smoke/CO heads",
-      "sharpie_tag_en": "#12 smoke/CO alarms 15A -> JB-SMOKE-LT",
-      "sharpie_tag_es": "#12 alarmas humo/CO 15A -> JB-SMOKE-LT"
-    },
-    {
       "sp": 13,
       "id": "BATH",
       "breaker_sku": "Eaton BR120 (20A Standard Thermal-Mag)",
@@ -2813,7 +2738,7 @@
       "breaker_sku": "Eaton BRN120A1CS (20A Dual-Function)",
       "wire_gauge_color": "12/2 NM-B Yellow",
       "est_cut_length_ft": 54,
-      "mud_ring_or_box": "1-gang East wall @ 38 in AFF (clears 8-1/4 in)",
+      "mud_ring_or_box": "1-gang East wall @ 18 in AFF all the way in the back [RUL-20261207-08]",
       "yoke_termination": "Plain 20A White TR Duplex (both LG 120V plugs)",
       "sharpie_tag_en": "#14 LAUNDRY LG WASHTOWER DUPLEX (PANEL DF)",
       "sharpie_tag_es": "#14 LAVANDERÍA TORRE LG DOBLE (DF TABLERO)"

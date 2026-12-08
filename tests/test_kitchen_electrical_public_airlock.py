@@ -285,11 +285,11 @@ class KitchenElectricalCableJacketBadgeTests(unittest.TestCase):
                 problems.append(f"#{n}: badge colour {jacket}/{css} does not match {gauge} ({route['jacket_color']})")
             if self.WORD[lang][expected] not in text or gauge not in text:
                 problems.append(f"#{n}: badge text {text!r} does not print the colour word and gauge")
-        for n in range(1, 10):
+        for n in sorted(routes):
             if n not in seen:
                 problems.append(f"#{n}: no cable jacket badge")
-        if len(self.PILL_RE.findall(html)) < 9:
-            problems.append("fewer than 9 cable jacket badges")
+        if len(self.PILL_RE.findall(html)) < len(routes):
+            problems.append(f"fewer than {len(routes)} cable jacket badges")
         return problems
 
     def test_every_edition_prints_the_jacket_colour_on_every_route(self):

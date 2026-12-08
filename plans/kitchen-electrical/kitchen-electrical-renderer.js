@@ -31,11 +31,11 @@
     return patterns.some((rx) => rx.test(s));
   }
 
-  /* Allowed room / electrical seed matching kitchen/kitchen-electrical-plan-data.json (16 Active + 4 Spares) */
+  /* Allowed room / electrical seed matching kitchen/kitchen-electrical-plan-data.json (14 Active + 6 Spares) */
   const BASE_SLOTS = [
     { space: 1, id: 'SA-A', group: 'kitchen', amps: 20, poles: 1, breaker_en: '20A AFCI + Slim GFCI @ E1', breaker_es: '20A AFCI + GFCI en E1', cat: 'BRN120AFCS', cable: '12/2 Cu Yellow', gauge: '12/2', serves_en: 'East Counter Outlets (E1 LINE->LOAD -> E2)', serves_es: 'Contactos Cubierta Este (E1 LINE->LOAD -> E2)', route_en: 'East 48" bore band (<53")', route_es: 'Muro Este franja 48" (<53")', boxes: ['E1', 'E2'], base_ft: 18.0 },
-    { space: 2, id: 'SA-B', group: 'kitchen', amps: 20, poles: 1, breaker_en: '20A AFCI + Slim GFCI @ S1', breaker_es: '20A AFCI + GFCI en S1', cat: 'BRN120AFCS', cable: '12/2 Cu Yellow', gauge: '12/2', serves_en: 'South Counter Outlets (S1 LINE->LOAD -> S2*)', serves_es: 'Contactos Cubierta Sur (S1 LINE->LOAD -> S2*)', route_en: 'Attic JB-KIT-SOUTH -> 24"W drop', route_es: 'Ático JB-KIT-SOUTH -> bajada 24"O', boxes: ['S1', 'S2'], base_ft: 30.0 },
-    { space: 3, id: 'SA-C', group: 'kitchen', amps: 20, poles: 1, breaker_en: '20A AFCI + Slim GFCI @ W1', breaker_es: '20A AFCI + GFCI en W1', cat: 'BRN120AFCS', cable: '12/2 Cu Yellow', gauge: '12/2', serves_en: 'West Range Counter Outlets (W1, W2 · ~1" tile rings)', serves_es: 'Contactos Cubierta Oeste (W1, W2 · aros ~1" azulejo)', route_en: 'Attic JB-KIT-WEST -> 9"N drop', route_es: 'Ático JB-KIT-WEST -> bajada 9"N', boxes: ['W1', 'W2'], base_ft: 44.0 },
+    { space: 2, id: 'SA-B', group: 'kitchen', amps: 20, poles: 1, breaker_en: '20A AFCI + Slim GFCIs @ S1 & W1', breaker_es: '20A AFCI + GFCIs en S1 y W1', cat: 'BRN120AFCS', cable: '12/2 Cu Yellow', gauge: '12/2', serves_en: 'South & West Counter Outlets (S1->S2* + JB-KIT-SOUTH -> JB-KIT-WEST -> W1->W2)', serves_es: 'Contactos Cubiertas Sur y Oeste (S1->S2* + JB-KIT-SOUTH -> JB-KIT-WEST -> W1->W2)', route_en: 'Attic JB-KIT-SOUTH -> 24"W + JB-KIT-WEST -> 9"N', route_es: 'Ático JB-KIT-SOUTH -> 24"O + JB-KIT-WEST -> 9"N', boxes: ['S1', 'S2', 'W1', 'W2'], base_ft: 54.0 },
+    { space: 3, id: 'SPARE-3', group: 'spare', amps: 0, poles: 1, breaker_en: 'Open Spare', breaker_es: 'Espacio Libre', cat: 'Open Spare', cable: '—', gauge: 'none', serves_en: 'Open Spare (2 countertop circuits locked on #1 & #2)', serves_es: 'Espacio Libre (2 circuitos de cubierta en #1 y #2)', route_en: '—', route_es: '—', boxes: [], base_ft: 0 },
     { space: 4, id: 'REF', group: 'kitchen', amps: 20, poles: 1, breaker_en: '20A Dual-Function', breaker_es: '20A Doble Función', cat: 'BRN120A1CS', cable: '12/2 Cu Yellow', gauge: '12/2', serves_en: 'Haier Fridge Recessed Outlet (REF-1)', serves_es: 'Refrigerador Haier Contacto Empotrado (REF-1)', route_en: 'East 24" low bore band (<53")', route_es: 'Muro Este franja baja 24" (<53")', boxes: ['REF-1'], base_ft: 16.0 },
     { space: 5, id: 'DW', group: 'kitchen', amps: 20, poles: 1, breaker_en: '20A AFCI + Slim GFCI @ DW-L', breaker_es: '20A AFCI + GFCI en DW-L', cat: 'BRN120AFCS', cable: '12/2 Cu Yellow', gauge: '12/2', serves_en: '24" Dishwasher (Under-Sink 2-Gang Left · Sep. Neutral)', serves_es: 'Lavavajillas 24" (Bajo Tarja 2-Gang Izq. · Neutro Sep.)', route_en: 'Attic JB-KIT-SOUTH -> 76"*W drop', route_es: 'Ático JB-KIT-SOUTH -> bajada 76"*O', boxes: ['DW-GD'], base_ft: 28.0 },
     { space: 6, id: 'GD', group: 'kitchen', amps: 15, poles: 1, breaker_en: '15A AFCI + Slim GFCI @ GD-R', breaker_es: '15A AFCI + GFCI en GD-R', cat: 'BRN115AFCS', cable: '14/2 Cu White', gauge: '14/2', serves_en: 'Garbage Disposal (Under-Sink 2-Gang Right + Air Button)', serves_es: 'Triturador (Bajo Tarja 2-Gang Der. + Botón Aire)', route_en: 'Attic JB-KIT-SOUTH -> 76"*W drop', route_es: 'Ático JB-KIT-SOUTH -> bajada 76"*O', boxes: ['DW-GD', 'GD-AIR-OR-SW'], base_ft: 28.0 },
@@ -44,9 +44,9 @@
     { space: 9, id: 'LT', group: 'kitchen', amps: 15, poles: 1, breaker_en: '15A AFCI', breaker_es: '15A AFCI', cat: 'BRN115AFCS', cable: '14/2 Cu White', gauge: '14/2', serves_en: 'SW-ENTRY 2-Gang (2 Dimmers) -> JB-KIT-LIGHT -> L1-MAIN, Sink Pendants', serves_es: 'SW-ENTRY Doble (2 Atenuadores) -> JB-KIT-LIGHT -> Luz Central, Colgantes', route_en: 'North SW-ENTRY -> JB-KIT-LIGHT', route_es: 'Norte SW-ENTRY -> JB-KIT-LIGHT', boxes: ['SW-ENTRY', 'L1-MAIN', 'T1-T2-T3'], base_ft: 62.0 },
     { space: 10, id: 'COMMON-R', group: 'unit_other', amps: 20, poles: 1, breaker_en: '20A AFCI', breaker_es: '20A AFCI', cat: 'BRN120AFCS', cable: '12/2 Cu Yellow', gauge: '12/2', serves_en: 'New Bedroom, Hall & Living Outlets (Romex fished to JB-COMMON · left unconnected)', serves_es: 'Contactos Nuevos Recámara, Pasillo y Sala (Romex a JB-COMMON · sin conectar)', route_en: 'Attic JB-COMMON', route_es: 'Ático JB-COMMON', boxes: [], base_ft: 145.0 },
     { space: 11, id: 'SPARE-11', group: 'spare', amps: 0, poles: 1, breaker_en: 'Open Spare', breaker_es: 'Espacio Libre', cat: 'Open Spare', cable: '—', gauge: 'none', serves_en: 'Open Spare (Future Room Split)', serves_es: 'Espacio Libre (División futura cuartos)', route_en: '—', route_es: '—', boxes: [], base_ft: 0 },
-    { space: 12, id: 'SMOKE-LT', group: 'unit_other', amps: 15, poles: 1, breaker_en: '15A AFCI', breaker_es: '15A AFCI', cat: 'BRN115AFCS', cable: '14/2 + 14/3 Cu', gauge: '14/2', serves_en: '120V Interconnected Smoke/CO Alarms Only (SFHC §911) via JB-SMOKE-LT', serves_es: 'Solo Alarmas Humo/CO 120V Interconectadas (SFHC §911) vía JB-SMOKE-LT', route_en: '7th Attic J-Box JB-SMOKE-LT', route_es: '7ª Caja Ático JB-SMOKE-LT', boxes: [], base_ft: 95.0 },
+    { space: 12, id: 'SPARE-12', group: 'spare', amps: 0, poles: 1, breaker_en: 'Open Spare', breaker_es: 'Espacio Libre', cat: 'Open Spare', cable: '—', gauge: 'none', serves_en: 'Open Spare (Zero smoke/low-voltage breakers; reuse existing smoke wiring + 10-yr battery)', serves_es: 'Espacio Libre (Cero breakers humo/bajo voltaje; reutiliza cableado + batería 10 años)', route_en: '—', route_es: '—', boxes: [], base_ft: 0 },
     { space: 13, id: 'BATH', group: 'unit_other', amps: 20, poles: 1, breaker_en: '20A Standard + 2× Slim GFCIs', breaker_es: '20A Estándar + 2× GFCI', cat: 'BR120', cable: '100% 12/2 Cu Yellow', gauge: '12/2', serves_en: 'Bathroom All-in-One (JB-BATH -> V1/BFAN, T1, BSW ON/OFF Lights)', serves_es: 'Baño Todo-en-Uno (JB-BATH -> V1/BFAN, T1, BSW Luces ON/OFF)', route_en: 'Attic JB-BATH', route_es: 'Ático JB-BATH', boxes: [], base_ft: 145.0 },
-    { space: 14, id: 'LAUN', group: 'unit_other', amps: 20, poles: 1, breaker_en: '20A Dual-Function', breaker_es: '20A Doble Función', cat: 'BRN120A1CS', cable: '12/2 Cu Yellow', gauge: '12/2', serves_en: 'Laundry LG WashTower (JB-LAUNDRY -> East Wall 38" AFF)', serves_es: 'Lavandería LG WashTower (JB-LAUNDRY -> Muro Este 38")', route_en: 'Attic JB-LAUNDRY', route_es: 'Ático JB-LAUNDRY', boxes: [], base_ft: 46.0 },
+    { space: 14, id: 'LAUN', group: 'unit_other', amps: 20, poles: 1, breaker_en: '20A Dual-Function', breaker_es: '20A Doble Función', cat: 'BRN120A1CS', cable: '12/2 Cu Yellow', gauge: '12/2', serves_en: 'Laundry LG WashTower (JB-LAUNDRY -> 18" AFF in back)', serves_es: 'Lavandería LG WashTower (JB-LAUNDRY -> 18" al fondo)', route_en: 'Attic JB-LAUNDRY', route_es: 'Ático JB-LAUNDRY', boxes: [], base_ft: 46.0 },
     { space: 15, id: 'HVAC', group: 'unit_other', amps: 20, poles: 1, breaker_en: 'HVAC Contractor Scope', breaker_es: 'Alcance Contratista HVAC', cat: 'HVAC contractor', cable: '12/2 Cu Yellow', gauge: '12/2', serves_en: 'Attic Furnace F1 + Local Disconnect (HVAC Contractor Scope)', serves_es: 'Calefactor Ático F1 + Desconectador (Alcance Contratista HVAC)', route_en: 'Attic overhead', route_es: 'Ático aéreo', boxes: [], base_ft: 32.0 },
     { space: 16, id: 'ATTIC-SVC', group: 'unit_other', amps: 15, poles: 1, breaker_en: 'HVAC Contractor Scope', breaker_es: 'Alcance Contratista HVAC', cat: 'HVAC contractor', cable: '14/2 Cu White', gauge: '14/2', serves_en: 'Attic Service LINE GFCI <=25 ft + Hatch Switch + 2× LEDs', serves_es: 'Contacto Servicio Ático GFCI <=25p + Apagador Escotilla', route_en: 'Attic direct', route_es: 'Ático directo', boxes: [], base_ft: 38.0 },
     { space: 17, id: 'DINING-R', group: 'unit_other', amps: 20, poles: 1, breaker_en: '20A AFCI', breaker_es: '20A AFCI', cat: 'BRN120AFCS', cable: '12/2 Cu Yellow', gauge: '12/2', serves_en: 'Dining Room Outlets D1–D4 (Romex fished to JB-COMMON · left unconnected)', serves_es: 'Contactos del Comedor D1–D4 (Romex a JB-COMMON · sin conectar)', route_en: 'Attic JB-COMMON', route_es: 'Ático JB-COMMON', boxes: [], base_ft: 0 },
@@ -121,7 +121,7 @@
     en: {
       doc_title: 'Kitchen Electrical & Subpanel Plan — Unit 4',
       hdr_title: 'Kitchen Electrical Walk-In Plan (Rev R9)',
-      hdr_sub: 'True 1:1 Unit 4 Geometry · 16 Active Subpanel Circuits (#1–#10, #12–#17) + 4 Open Spares (#11, #18–#20)',
+      hdr_sub: 'True 1:1 Unit 4 Geometry · 14 Active Subpanel Circuits (#1, #2, #4–#10, #13–#17) + 6 Open Spares (#3, #11, #12, #18–#20)',
       back_room: '← Back to Kitchen Page',
       link_floor_plan: 'Kitchen Floor Plan →',
       link_west_hood: 'West Range & Hood Wall →',
@@ -177,7 +177,7 @@
       lbl_south_drag: 'Drag Former Opening or Sink Base on drawing, or adjust:',
       lbl_piesafe_pos: 'Former Pie-Safe Start (from SE):',
       lbl_sink_pos: '30" Sink Base Start (from SE):',
-      east_desc_kitchen: '<strong>Kitchen Backside:</strong> Red hatched zone (13"–27-1/2" N × 53"–121-1/2" above floor) = NO screws in 53"–77" <strong>Subpanel</strong> tub + 1/16" steel plates across 77"–121-1/2" 15-cable riser behind E-U2 80"–86" rail.',
+      east_desc_kitchen: '<strong>Kitchen Backside:</strong> Red hatched zone (13"–27-1/2" N × 53"–121-1/2" above floor) = NO screws in 53"–77" <strong>Subpanel</strong> tub + 1/16" steel plates across 77"–121-1/2" 12-cable riser behind E-U2 80"–86" rail.',
       east_desc_dining: '<strong>Dining Room Front (Flipped):</strong> Eaton <strong>BRP20L125G</strong> can centered at <strong>W/4 + 1"</strong> north of dining window trim (30"×36" clear working zone). Side-entry notches ON HOLD.',
       btn_flip_to_dining: 'Flip to Dining Room Side (Subpanel Front)',
       btn_flip_to_kitchen: 'Flip Back to Kitchen Side (Fridge Wall)',
@@ -194,7 +194,7 @@
       photo_west_m: 'WEST RANGE WALL',
       photo_west_r: 'NORTH (Hallway) →',
       photo_callouts_south: [
-        '<li class="callout-alert"><strong>Subpanel + Riser Zone (Left of Photo, East 13"–27-1/2" N):</strong> Protect full 53"–121-1/2" above floor (53"–77" panel tub + 77"–121-1/2" 15-cable riser behind E-U2 80"–86" rail w/ 1/16" steel plates).</li>',
+        '<li class="callout-alert"><strong>Subpanel + Riser Zone (Left of Photo, East 13"–27-1/2" N):</strong> Protect full 53"–121-1/2" above floor (53"–77" panel tub + 77"–121-1/2" 12-cable riser behind E-U2 80"–86" rail w/ 1/16" steel plates).</li>',
         '<li><strong>Former Pie-Safe:</strong> Weather-seal and cover. S1 (24") and S2 (62"*) remain provisional; recheck backing, box locations and clearances at the closed wall before fastening.</li>',
         '<li><strong>DW-GD Inside Sink Base (provisional, 14" high):</strong> 2-gang box inside 30" sink cabinet with <strong>separate neutrals</strong> — NEVER behind the 24" dishwasher bay (48"–72").</li>'
       ],
@@ -205,9 +205,9 @@
       ],
       concept_disc: '<strong>Site Photo vs. Scale Plan:</strong> Photo shows the actual open-stud kitchen wall. Always pull box heights and bore bands from this uniform true-scale drawing and confirm finished-floor thickness (+t) before fastening boxes.',
       panel_sched_title: 'Subpanel — Eaton BRP20L125G 20-Space Schedule (Tap Any Space to Highlight Routes)',
-      panel_counts: '9 Kitchen · 7 Unit · 4 Spares',
+      panel_counts: '8 Kitchen · 6 Unit · 6 Spares',
       flt_all: 'All 20 Spaces',
-      flt_kit: 'Kitchen Only (1–9)',
+      flt_kit: 'Kitchen Only (1, 2, 4–9)',
       flt_unit: 'Other Unit Spaces (10–20)',
       btn_clear_ckt: 'Show All Kitchen Circuits',
       th_space: 'Space',
@@ -263,7 +263,7 @@
       baseline_loaded: 'Baseline Loaded',
       pending_eod_stamp: 'Field Update · Pending Owner Review',
       not_synced: 'Official Seed R9',
-      showing_all_ckts: 'Showing: All 9 Kitchen Circuits',
+      showing_all_ckts: 'Showing: All 8 Kitchen Circuits',
       subpanel_zone_pill: 'East 13"–27.5" N: NO SCREWS / 1/16" STEEL PLATES 53"–121-1/2" AFF',
       scale_pill: 'True Scale 1:1 (X = Y)',
       measure_on_site: 'MEASURE ON SITE',
@@ -278,7 +278,7 @@
     es: {
       doc_title: 'Plano Eléctrico de Cocina y Subtablero — Unidad 4',
       hdr_title: 'Plan Eléctrico Paso a Paso de Cocina (Rev R9)',
-      hdr_sub: 'Escala Real 1:1 · 16 Circuitos Activos en Subtablero (#1–#10, #12–#17) + 4 Espacios Libres (#11, #18–#20)',
+      hdr_sub: 'Escala Real 1:1 · 14 Circuitos Activos en Subtablero (#1, #2, #4–#10, #13–#17) + 6 Espacios Libres (#3, #11, #12, #18–#20)',
       back_room: '← Volver a Página Cocina',
       link_floor_plan: 'Planta de Cocina →',
       link_west_hood: 'Muro Oeste Estufa y Campana →',
@@ -334,7 +334,7 @@
       lbl_south_drag: 'Arrastra Hueco Anterior o Fregadero en el plano, o ajusta:',
       lbl_piesafe_pos: 'Inicio Hueco Anterior (desde SE):',
       lbl_sink_pos: 'Inicio Fregadero 30" (desde SE):',
-      east_desc_kitchen: '<strong>Lado Cocina (Respaldo):</strong> Zona roja rayada (13"–27-1/2" N × 53"–121-1/2" sobre piso) = PROHIBIDO tornillos en 53"–77" <strong>Subtablero</strong> + placas de acero 1/16" en subida de 15 cables (77"–121-1/2") detrás del riel E-U2 (80"–86").',
+      east_desc_kitchen: '<strong>Lado Cocina (Respaldo):</strong> Zona roja rayada (13"–27-1/2" N × 53"–121-1/2" sobre piso) = PROHIBIDO tornillos en 53"–77" <strong>Subtablero</strong> + placas de acero 1/16" en subida de 12 cables (77"–121-1/2") detrás del riel E-U2 (80"–86").',
       east_desc_dining: '<strong>Frente Comedor (Volteado):</strong> Gabinete Eaton <strong>BRP20L125G</strong> centrado en <strong>W/4 + 1"</strong> al norte de la ventana (espacio libre 30"×36"). Cortes laterales EN ESPERA.',
       btn_flip_to_dining: 'Voltear a Lado Comedor (Frente Subpanel)',
       btn_flip_to_kitchen: 'Volver a Lado Cocina (Muro Refri)',
@@ -351,7 +351,7 @@
       photo_west_m: 'MURO OESTE ESTUFA',
       photo_west_r: 'NORTE (Pasillo) →',
       photo_callouts_south: [
-        '<li class="callout-alert"><strong>Respaldo Subtablero y Subida (Muro Este 13"–27-1/2" N):</strong> Proteger toda la franja de 53"–121-1/2" (53"–77" gabinete + 77"–121-1/2" subida de 15 cables detrás del riel E-U2 con placas 1/16").</li>',
+        '<li class="callout-alert"><strong>Respaldo Subtablero y Subida (Muro Este 13"–27-1/2" N):</strong> Proteger toda la franja de 53"–121-1/2" (53"–77" gabinete + 77"–121-1/2" subida de 12 cables detrás del riel E-U2 con placas 1/16").</li>',
         '<li><strong>Alacena anterior:</strong> Sellar contra intemperie y cubrir. S1 (24") y S2 (62"*) siguen provisionales; revisar respaldo, ubicación y claros de cajas con el muro cerrado antes de fijarlas.</li>',
         '<li><strong>DW-GD Dentro del Fregadero (76"*, 14" alto):</strong> Caja doble dentro del gabinete de 30" con <strong>neutros separados</strong> — NUNCA detrás del lavavajillas (48"–72").</li>'
       ],
@@ -362,9 +362,9 @@
       ],
       concept_disc: '<strong>Foto de Obra vs. Plano a Escala:</strong> La foto muestra el muro abierto real. Marca siempre alturas de cajas y perforaciones con este plano a escala uniforme confirmando el espesor del piso (+t).',
       panel_sched_title: 'Subtablero — Eaton BRP20L125G 20 Espacios (Toca Cualquier Espacio para Resaltar Rutas)',
-      panel_counts: '9 Cocina · 7 Unidad · 4 Reservas',
+      panel_counts: '8 Cocina · 6 Unidad · 6 Reservas',
       flt_all: 'Los 20 Espacios',
-      flt_kit: 'Solo Cocina (1–9)',
+      flt_kit: 'Solo Cocina (1, 2, 4–9)',
       flt_unit: 'Otros Unidad (10–20)',
       btn_clear_ckt: 'Ver Todos Circuitos Cocina',
       th_space: 'Esp.',
@@ -420,7 +420,7 @@
       baseline_loaded: 'Base Cargada',
       pending_eod_stamp: 'Actualización Obra · Revisión Pendiente',
       not_synced: 'Semilla Oficial R9',
-      showing_all_ckts: 'Mostrando: Los 9 Circuitos de Cocina',
+      showing_all_ckts: 'Mostrando: Los 8 Circuitos de Cocina',
       subpanel_zone_pill: 'Muro Este 13"–27.5" N: SIN TORNILLOS / PLACAS 1/16" 53"–121-1/2" AFF',
       scale_pill: 'Escala Real 1:1 (X = Y)',
       measure_on_site: 'MEDIR EN OBRA',
@@ -550,15 +550,15 @@
     const isOptB = state.sink_control_mode === 'option_b_wired_2gang';
 
     const list = [
-      { id: 'E1', ckt: 'SA-A', space: 1, wall: 'east', x: 0, y: 10, z: hCounter, station: 10, gauge: '12/2', boundary: 'above_finished_floor', box_en: '1-gang deep box (20A Slim GFCI)', box_es: 'Caja sencilla profunda (GFCI 20A)', note_en: 'Below 53"–121-1/2" Subpanel + 15-cable riser protection zone; never attach to Subpanel steel can.', note_es: 'Debajo de la zona protegida 53"–121-1/2" del Subtablero y subida; nunca fijar al gabinete.' },
+      { id: 'E1', ckt: 'SA-A', space: 1, wall: 'east', x: 0, y: 10, z: hCounter, station: 10, gauge: '12/2', boundary: 'above_finished_floor', box_en: '1-gang deep box (20A Slim GFCI)', box_es: 'Caja sencilla profunda (GFCI 20A)', note_en: 'Below 53"–121-1/2" Subpanel + 12-cable riser protection zone; never attach to Subpanel steel can.', note_es: 'Debajo de la zona protegida 53"–121-1/2" del Subtablero y subida; nunca fijar al gabinete.' },
       { id: 'E2', ckt: 'SA-A', space: 1, wall: 'east', x: 0, y: 45, z: hCounter, station: 45, gauge: '12/2', boundary: 'above_finished_floor', box_en: '1-gang deep box (20A duplex)', box_es: 'Caja sencilla profunda (contacto 20A)', note_en: 'Centered over locked 18" East drawer base (36"–54" N), 9" clear of Haier fridge bay.', note_es: 'Centrado sobre cajonera de 18" (36"–54" N), a 9" del refrigerador Haier.' },
       { id: 'REF-1', ckt: 'REF', space: 4, wall: 'east', x: 0, y: 68, z: 15, station: 68, gauge: '12/2', boundary: 'above_finished_floor', box_en: '1-gang flush box (20A single outlet)', box_es: 'Caja sencilla empotrada (contacto sencillo 20A)', note_en: 'Centered in locked 54"–82" Haier 28" fridge bay; verify rear cord pocket.', note_es: 'Centrado en claro 54"–82" del refrigerador Haier 28"; verificar hueco trasero.' },
       { id: 'S1', ckt: 'SA-B', space: 2, wall: 'south', x: 24, y: 0, z: hCounter, station: 24, gauge: '12/2', boundary: 'above_finished_floor', box_en: '1-gang box (20A duplex)', box_es: 'Caja sencilla (contacto 20A)', note_en: 'Provisional station; weather-seal and cover former pie-safe, then verify box backing and counter clearance on site.', note_es: 'Posición provisional; sellar contra intemperie y cubrir la alacena anterior; verificar respaldo y claro sobre cubierta en obra.' },
       { id: 'S2', ckt: 'SA-B', space: 2, wall: 'south', x: 65, y: 0, z: hCounter, station: 65, gauge: '12/2', boundary: 'above_finished_floor', box_en: isOptB ? '1-gang box (20A duplex)' : '1-gang (or 2-gang w/ wireless light remote)', box_es: isOptB ? 'Caja sencilla (contacto 20A)' : 'Caja sencilla (o doble con control inalámbrico)', note_en: 'Provisional station near former opening and South window casing (72-7/8"); verify after weather-sealing and covering.', note_es: 'Posición provisional junto al hueco anterior y chambrana Sur (72-7/8"); verificar después de sellar y cubrir.' },
       { id: 'DW-GD', ckt: 'DW + GD', space: 5, spaces: [5, 6], wall: 'south', x: dwGdX, y: 0, z: 14, station: dwGdX, gauge: '12/2 + 14/2', boundary: 'above_finished_floor', box_en: '2-gang box inside sink base (2 separate circuits · separate neutrals)', box_es: 'Caja doble dentro del fregadero (2 circuitos · neutros separados)', note_en: 'Inside 30" sink base, NEVER behind 24" dishwasher (48"–72"). Keep Space 5 & Space 6 neutrals separate and clearly labeled.', note_es: 'Dentro del gabinete de fregadero 30", NUNCA detrás del lavavajillas (48"–72"). Mantener neutros de Espacios 5 y 6 separados y etiquetados.' },
       { id: 'GD-AIR-OR-SW', ckt: isOptB ? 'GD + LT' : 'GD', space: 6, spaces: isOptB ? [6, 9] : [6], wall: 'south', x: isOptB ? swSinkX : (sinkStart + 18), y: 0, z: isOptB ? 39.5 : 36, station: isOptB ? swSinkX : (sinkStart + 18), gauge: isOptB ? '14/3' : '14/2', boundary: 'above_finished_floor', box_en: isOptB ? 'Wired 2-gang wall switch box @ 70" (Disposal + 3-Way Task Lights)' : 'Countertop sink-deck air button beside faucet (zero wall switch box)', box_es: isOptB ? 'Caja doble cableada en muro a 70" (Triturador + Luces 3 vías)' : 'Botón de aire en cubierta junto a la llave (sin caja en pared)', note_en: isOptB ? 'Option B active: adds wired 2-gang box at 70" and 14/3 3-way traveler to entry switch.' : 'Option A active: clean splash wall using sink-deck air button + wireless light remote at S2.', note_es: isOptB ? 'Opción B activa: agrega caja doble a 70" y cable 14/3 de 3 vías a la entrada.' : 'Opción A activa: muro limpio usando botón de aire en cubierta + control inalámbrico en S2.' },
-      { id: 'W1', ckt: 'SA-C', space: 3, wall: 'west', x: 115.5, y: 69, z: hCounter, station: 9, gauge: '12/2', boundary: 'above_finished_floor', box_en: '1-gang box + ~1" tile mud ring (20A duplex)', box_es: 'Caja sencilla + aro ~1" azulejo (contacto 20A)', note_en: 'Centered over left 18" base cabinet; ~1" proud for 1/2" HardieBacker + tile (no stud shims).', note_es: 'Centrado sobre gabinete izquierdo 18"; ~1" salida para HardieBacker 1/2" + azulejo (sin calzas).' },
-      { id: 'W2', ckt: 'SA-C', space: 3, wall: 'west', x: 115.5, y: 117, z: hCounter, station: 57, gauge: '12/2', boundary: 'above_finished_floor', box_en: '1-gang box + ~1" tile mud ring (20A duplex)', box_es: 'Caja sencilla + aro ~1" azulejo (contacto 20A)', note_en: 'Centered over right 18" base cabinet; ~1" proud for 1/2" HardieBacker + tile (no stud shims).', note_es: 'Centrado sobre gabinete derecho 18"; ~1" salida para HardieBacker 1/2" + azulejo (sin calzas).' },
+      { id: 'W1', ckt: 'SA-B', space: 2, wall: 'west', x: 115.5, y: 69, z: hCounter, station: 9, gauge: '12/2', boundary: 'above_finished_floor', box_en: '1-gang box + ~1" tile mud ring (20A duplex)', box_es: 'Caja sencilla + aro ~1" azulejo (contacto 20A)', note_en: 'Centered over left 18" base cabinet; ~1" proud for 1/2" HardieBacker + tile (no stud shims).', note_es: 'Centrado sobre gabinete izquierdo 18"; ~1" salida para HardieBacker 1/2" + azulejo (sin calzas).' },
+      { id: 'W2', ckt: 'SA-B', space: 2, wall: 'west', x: 115.5, y: 117, z: hCounter, station: 57, gauge: '12/2', boundary: 'above_finished_floor', box_en: '1-gang box + ~1" tile mud ring (20A duplex)', box_es: 'Caja sencilla + aro ~1" azulejo (contacto 20A)', note_en: 'Centered over right 18" base cabinet; ~1" proud for 1/2" HardieBacker + tile (no stud shims).', note_es: 'Centrado sobre gabinete derecho 18"; ~1" salida para HardieBacker 1/2" + azulejo (sin calzas).' },
       { id: 'RG-1', ckt: 'RG', space: 7, wall: 'west', x: 115.5, y: 93, z: 3, station: 33, gauge: '14/2', boundary: 'above_finished_floor', box_en: '1-gang single 15A receptacle (low rear Viking pocket)', box_es: 'Caja sencilla contacto 15A (franja baja trasera Viking)', note_en: 'Inside 9/16"–4-15/16" low rear pocket beside 1/2" gas shutoff (<=2" poke-out). Owned Viking has low 1" island trim.', note_es: 'Dentro de franja baja 9/16"–4-15/16" junto a llave gas 1/2" (<=2" salida). Estufa Viking confirmada con borde bajo 1".' },
       { id: 'HD-1', ckt: 'HD', space: 8, wall: 'west', x: 115.5, y: 95.25, z: 84.5, station: 35.25, gauge: '14/2', boundary: 'above_finished_floor', box_en: 'Flush 1-gang 2"×3" box (direct hardwire into Zephyr hood)', box_es: 'Caja sencilla 2"×3" al ras (conexión directa a campana Zephyr)', note_en: 'Centered at 33" ± 2-1/4", ~83"–86" above finished floor (+t bare subfloor) inside 8-5/8" chimney shroud. Replaces retired 4"×4" box at 100"/104".', note_es: 'A eje 33" ± 2-1/4", ~83"–86" sobre piso terminado (+t subpiso) dentro del cubre-ducto 8-5/8". Reemplaza caja 4"×4" a 100"/104".' },
       { id: 'SW-ENTRY', ckt: 'LT', space: 9, wall: 'north', x: 6, y: 126.25, z: 48, station: 6, gauge: '14/2', boundary: 'above_finished_floor', box_en: '2-gang dimmer box (Main Light Dimmer | Sink Pendants Dimmer)', box_es: 'Caja doble de atenuadores (Luz Principal | Colgantes del Fregadero)', note_en: '6" west of NE hallway opening on right side entering kitchen; clear of 29-1/2" × 79" hall opening.', note_es: 'A 6" al oeste de esquina NE entrando del pasillo; libre del vano de 29-1/2" × 79".' },
@@ -639,10 +639,11 @@
 
     /* Exact live Manhattan runs per Kitchen Circuit (Spaces 1-9) */
     const saAFt = manhattanPathFt([Subpanel, [0, 20.25, 50], [0, 10, 50], [0, 10, hC], [0, 10, 50], [0, 48, 50], [0, 48, hC]], 4);
-    const saBFt = inWall
+    const saBSouthFt = inWall
       ? manhattanPathFt([Subpanel, [0, 20.25, 30], [0, 0, 30], [24, 0, 30], [24, 0, hC], [24, 0, 30], [65, 0, 30], [65, 0, hC]], 4)
       : manhattanPathFt([Subpanel, [0, 20.25, ATTIC_Z], [24, 0, ATTIC_Z], [24, 0, hC], [24, 0, ATTIC_Z], [65, 0, ATTIC_Z], [65, 0, hC]], 4);
-    const saCFt = manhattanPathFt([Subpanel, [0, 20.25, ATTIC_Z], [115.5, 69, ATTIC_Z], [115.5, 69, hC], [115.5, 69, 50], [115.5, 117, 50], [115.5, 117, hC]], 4);
+    const saBWestBranchFt = manhattanPathFt([[65, 0, ATTIC_Z], [115.5, 69, ATTIC_Z], [115.5, 69, hC], [115.5, 69, 50], [115.5, 117, 50], [115.5, 117, hC]], 4);
+    const saBFt = Number((saBSouthFt + saBWestBranchFt).toFixed(1));
     const refFt = manhattanPathFt([Subpanel, [0, 20.25, 52.5], [0, 74, 52.5], [0, 74, 15]], 2);
 
     const dwFt = inWall
@@ -671,11 +672,11 @@
       : 0.0;
 
     const perCircuit = {
-      'SA-A': saAFt, 'SA-B': saBFt, 'SA-C': saCFt, 'REF': refFt,
+      'SA-A': saAFt, 'SA-B': saBFt, 'REF': refFt,
       'DW': dwFt, 'GD': gdFt, 'RG': rgFt, 'HD': hdFt, 'LT': ltFt
     };
 
-    const net12_2 = Number((saAFt + saBFt + saCFt + refFt + dwFt).toFixed(1));
+    const net12_2 = Number((saAFt + saBFt + refFt + dwFt).toFixed(1));
     const net14_2 = Number((gdFt + rgFt + hdFt + ltFt).toFixed(1));
     const net14_3 = Number(traveler143Net.toFixed(1));
     const gross12_2 = Math.ceil(net12_2 * mult);
@@ -684,7 +685,7 @@
 
     const useDeadfrontRg = state.range_gfci_method === 'afci_breaker_plus_accessible_deadfront_gfci';
     const breakers = {
-      BRN120DF: 5,
+      BRN120DF: 4,
       BRN115DF: useDeadfrontRg ? 1 : 2,
       BRN115AF: useDeadfrontRg ? 3 : 2,
       BRLW1_lockoff: 1,
@@ -1064,8 +1065,8 @@
       drawRoute('SA-B', '12/2', [[0, 20.25], [3, 3], [24, 3], [65, 3]], !inWall);
       drawRoute('DW', '14/2', [[0, 20.25], [6, 6], [dwX, 6]], !inWall);
       drawRoute('GD', '14/2', [[0, 20.25], [8.5, 8.5], [dwX, 8.5]], !inWall);
-      /* West Attic Home Runs (SA-C, RG, HD) */
-      drawRoute('SA-C', '12/2', [[0, 20.25], [62, 69], [115.5, 69], [113, 117]], true);
+      /* West Attic Runs (SA-B West jumper from JB-KIT-SOUTH, plus RG, HD) */
+      drawRoute('SA-B', '12/2', [[65, 3], [62, 69], [115.5, 69], [113, 117]], true);
       drawRoute('RG', '14/2', [[0, 20.25], [56, 93], [115.5, 93]], true);
       drawRoute('HD', '14/2', [[0, 20.25], [48, 95.25], [115.5, 95.25]], true);
       /* Lighting Attic Run (LT) */
@@ -1599,9 +1600,9 @@
 
     /* Routes on West Wall (50" SA-C band, attic drops for SA-C, RG, HD) */
     if (layers.routes) {
-      el('line', { x1: px(9), y1: oy, x2: px(9), y2: py(state.counter_outlet_height_in), stroke: '#b45309', 'stroke-width': 2.2, 'stroke-dasharray': '6,4', opacity: circuitActive('SA-C') ? 0.9 : 0.2 }, svg);
-      el('line', { x1: px(9), y1: py(50), x2: px(57), y2: py(50), stroke: '#b45309', 'stroke-width': 2.3, opacity: circuitActive('SA-C') ? 0.9 : 0.2 }, svg);
-      el('line', { x1: px(57), y1: py(50), x2: px(57), y2: py(state.counter_outlet_height_in), stroke: '#b45309', 'stroke-width': 2.2, opacity: circuitActive('SA-C') ? 0.9 : 0.2 }, svg);
+      el('line', { x1: px(9), y1: oy, x2: px(9), y2: py(state.counter_outlet_height_in), stroke: '#b45309', 'stroke-width': 2.2, 'stroke-dasharray': '6,4', opacity: circuitActive('SA-B') ? 0.9 : 0.2 }, svg);
+      el('line', { x1: px(9), y1: py(50), x2: px(57), y2: py(50), stroke: '#b45309', 'stroke-width': 2.3, opacity: circuitActive('SA-B') ? 0.9 : 0.2 }, svg);
+      el('line', { x1: px(57), y1: py(50), x2: px(57), y2: py(state.counter_outlet_height_in), stroke: '#b45309', 'stroke-width': 2.2, opacity: circuitActive('SA-B') ? 0.9 : 0.2 }, svg);
       el('line', { x1: px(35.25), y1: oy, x2: px(35.25), y2: py(84.5), stroke: '#1d4ed8', 'stroke-width': 2.4, 'stroke-dasharray': '6,4', opacity: circuitActive('HD') ? 0.95 : 0.2 }, svg);
       el('line', { x1: px(25), y1: oy, x2: px(25), y2: py(3), stroke: '#1d4ed8', 'stroke-width': 2.0, 'stroke-dasharray': '6,4', opacity: circuitActive('RG') ? 0.85 : 0.2 }, svg);
       el('line', { x1: px(25), y1: py(3), x2: px(33), y2: py(3), stroke: '#1d4ed8', 'stroke-width': 2.0, opacity: circuitActive('RG') ? 0.85 : 0.2 }, svg);
@@ -1638,7 +1639,7 @@
       '   Caja sencilla 2"×3" al ras para HardieBacker + azulejo.',
       '   Ubicación: Eje 33" ± 2-1/4", ~83"–86" piso (+t subpiso).',
       '   Conexión directa a caja superior Zephyr (NO 4"×4" a 100").',
-      '2. W1 (9") y W2 (57") (Espacio 3 · 20A Doble Función):',
+      '2. W1 (9") y W2 (57") (Espacio 2 rama Oeste · 20A AFCI + GFCI en W1):',
       `   Altura: ${heightDualLabel(state.counter_outlet_height_in)} con aros ~1" azulejo.`,
       '3. RG-1 (Espacio 7 · 15A) Estufa Viking 30":',
       '   Franja baja 9/16"–4-15/16" junto a gas 1/2" (<=2" salida).',
@@ -1652,7 +1653,7 @@
       '   Flush 1-gang 2"×3" box for backer + tile.',
       '   Position: C/L 33" ± 2-1/4", ~83"–86" floor (+t subfloor).',
       '   Direct hardwire into Zephyr top box (NO 4"×4" at 100").',
-      '2. W1 (9") & W2 (57") (Space 3 · 20A Dual-Function):',
+      '2. W1 (9") & W2 (57") (Space 2 West branch · 20A AFCI + GFCI @ W1):',
       `   Height: ${heightDualLabel(state.counter_outlet_height_in)} w/ ~1" tile rings.`,
       '3. RG-1 (Space 7 · 15A) Viking 30" Gas Range:',
       '   Low 9/16"–4-15/16" pocket beside 1/2" gas (<=2" poke-out).',
@@ -1770,7 +1771,7 @@
       lang === 'es' ? 'Escala Uniforme X = Y · Toca Espacios 1–9 (Cocina) o 10–20 (Unidad) · Cero Precios' : 'Uniform True Scale X = Y · Tap Spaces 1–9 (Kitchen) or 10–20 (Unit) to Highlight Routes · Zero Prices',
       selectedCircuit
         ? `${lang === 'es' ? 'ACTIVO:' : 'ACTIVE:'} ${selectedCircuit}`
-        : (lang === 'es' ? '9 COCINA · 7 UNIDAD · 4 RESERVAS' : '9 KITCHEN · 7 UNIT · 4 SPARES'),
+        : (lang === 'es' ? '8 COCINA · 6 UNIDAD · 6 RESERVAS' : '8 KITCHEN · 6 UNIT · 6 SPARES'),
       true
     );
 
@@ -1830,14 +1831,14 @@
     txt(rx + 16, 169, lang === 'es' ? `Cantidades Brutas Propuestas (+${takeoff.waste_pct}%) — Verificar stock antes de pedir.` : `Gross Proposed Qty (+${takeoff.waste_pct}%) — Verify On-Hand Stock Before Ordering.`, { 'font-size': 8.8, 'font-weight': 700, fill: '#92400e' }, svg);
 
     const cards = lang === 'es' ? [
-      { y: 186, col: '#b45309', title: '12/2 Cu NM-B (20A: SA-A, SA-B, SA-C, REF)', big: `${takeoff.nm_b_12_2.gross_ft} pies (+${takeoff.waste_pct}%)`, sub: `Manhattan Neto: ${takeoff.nm_b_12_2.net_ft} pies (incl. colas 18")` },
-      { y: 256, col: '#1d4ed8', title: '14/2 Cu NM-B (15A: DW, GD, RG, HD, LT)', big: `${takeoff.nm_b_14_2.gross_ft} pies (+${takeoff.waste_pct}%)`, sub: `Manhattan Neto: ${takeoff.nm_b_14_2.net_ft} pies (incl. colas 18")` },
+      { y: 186, col: '#b45309', title: '12/2 Cu NM-B (20A: SA-A, SA-B, REF, DW)', big: `${takeoff.nm_b_12_2.gross_ft} pies (+${takeoff.waste_pct}%)`, sub: `Manhattan Neto: ${takeoff.nm_b_12_2.net_ft} pies (incl. colas 18")` },
+      { y: 256, col: '#1d4ed8', title: '14/2 Cu NM-B (15A: GD, RG, HD, LT)', big: `${takeoff.nm_b_14_2.gross_ft} pies (+${takeoff.waste_pct}%)`, sub: `Manhattan Neto: ${takeoff.nm_b_14_2.net_ft} pies (incl. colas 18")` },
       { y: 326, col: '#6d28d9', title: '14/3 Cu NM-B (Escalera 3 vías apagador fregadero)', big: `${takeoff.nm_b_14_3.gross_ft} pies`, sub: state.sink_control_mode === 'option_b_wired_2gang' ? `Opción B Cableada @ 70": ${takeoff.nm_b_14_3.net_ft} pies neto` : 'Opción A Botón Aire + Control Inalámbrico (0 pies)' },
       { y: 396, col: '#2f4f42', title: 'Pastillas Eaton BR Cocina (Espacios 1–9)', big: `${takeoff.breakers.BRN120DF}× BRN120DF · ${takeoff.breakers.BRN115DF}× BRN115DF · ${takeoff.breakers.BRN115AF}× BRN115AF`, sub: `Más 1× Bloqueo BRLW1 (HD Esp. 8)${takeoff.breakers.deadfront_gfci_15a ? ' + 1× GFCI Frente Muerto' : ''}` },
       { y: 466, col: '#334155', title: 'Cajas Cocina y Aros ~1" Azulejo (Cero Precios)', big: `${takeoff.boxes.one_gang_boxes}× 1G · 1× HD-1 (2"×3") · ${takeoff.boxes.two_gang_boxes}× 2G · ${takeoff.boxes.ceiling_boxes}× Techo`, sub: 'Incluye 2× aros ~1" azulejo (W1/W2) + caja HD-1 al ras' }
     ] : [
-      { y: 186, col: '#b45309', title: '12/2 Cu NM-B (20A: SA-A, SA-B, SA-C, REF)', big: `${takeoff.nm_b_12_2.gross_ft} ft (+${takeoff.waste_pct}%)`, sub: `Net Manhattan: ${takeoff.nm_b_12_2.net_ft} ft (incl. 18" box tails)` },
-      { y: 256, col: '#1d4ed8', title: '14/2 Cu NM-B (15A: DW, GD, RG, HD, LT)', big: `${takeoff.nm_b_14_2.gross_ft} ft (+${takeoff.waste_pct}%)`, sub: `Net Manhattan: ${takeoff.nm_b_14_2.net_ft} ft (incl. 18" box tails)` },
+      { y: 186, col: '#b45309', title: '12/2 Cu NM-B (20A: SA-A, SA-B, REF, DW)', big: `${takeoff.nm_b_12_2.gross_ft} ft (+${takeoff.waste_pct}%)`, sub: `Net Manhattan: ${takeoff.nm_b_12_2.net_ft} ft (incl. 18" box tails)` },
+      { y: 256, col: '#1d4ed8', title: '14/2 Cu NM-B (15A: GD, RG, HD, LT)', big: `${takeoff.nm_b_14_2.gross_ft} ft (+${takeoff.waste_pct}%)`, sub: `Net Manhattan: ${takeoff.nm_b_14_2.net_ft} ft (incl. 18" box tails)` },
       { y: 326, col: '#6d28d9', title: '14/3 Cu NM-B (3-Way Sink Switch Traveler)', big: `${takeoff.nm_b_14_3.gross_ft} ft`, sub: state.sink_control_mode === 'option_b_wired_2gang' ? `Option B Wired @ 70": ${takeoff.nm_b_14_3.net_ft} ft net` : 'Option A Air Button + Wireless Remote (0 ft needed)' },
       { y: 396, col: '#2f4f42', title: 'Eaton BR Kitchen Breakers (Spaces 1–9)', big: `${takeoff.breakers.BRN120DF}× BRN120DF · ${takeoff.breakers.BRN115DF}× BRN115DF · ${takeoff.breakers.BRN115AF}× BRN115AF`, sub: `Plus 1× BRLW1 Lock-Off (HD Space 8)${takeoff.breakers.deadfront_gfci_15a ? ' + 1× Dead-Front GFCI' : ''}` },
       { y: 466, col: '#334155', title: 'Kitchen Boxes & 1" Tile Mud Rings (Zero Prices)', big: `${takeoff.boxes.one_gang_boxes}× 1G · 1× HD-1 (2"×3") · ${takeoff.boxes.two_gang_boxes}× 2G · ${takeoff.boxes.ceiling_boxes}× Ceil`, sub: 'Includes 2× ~1" tile mud rings (W1/W2) + flush HD-1 box' }
@@ -1979,14 +1980,14 @@
     const isOptB = state.sink_control_mode === 'option_b_wired_2gang';
     grid.innerHTML =
       `<div class="takeoff-card card-12">` +
-        `<div class="takeoff-card-title">12/2 Cu NM-B (20A · SA-A/B/C, REF)</div>` +
+        `<div class="takeoff-card-title">12/2 Cu NM-B (20A · SA-A, SA-B, REF, DW)</div>` +
         `<div class="takeoff-card-big">${takeoff.nm_b_12_2.gross_ft} ft</div>` +
-        `<div class="takeoff-card-sub">${lang === 'es' ? 'Neto Manhattan:' : 'Net Manhattan:'} ${takeoff.nm_b_12_2.net_ft} ft (+${takeoff.waste_pct}%)<br>SA-A ${takeoff.perCircuit['SA-A']} · SA-B ${takeoff.perCircuit['SA-B']} · SA-C ${takeoff.perCircuit['SA-C']} · REF ${takeoff.perCircuit['REF']} ft</div>` +
+        `<div class="takeoff-card-sub">${lang === 'es' ? 'Neto Manhattan:' : 'Net Manhattan:'} ${takeoff.nm_b_12_2.net_ft} ft (+${takeoff.waste_pct}%)<br>SA-A ${takeoff.perCircuit['SA-A']} · SA-B ${takeoff.perCircuit['SA-B']} · REF ${takeoff.perCircuit['REF']} · DW ${takeoff.perCircuit['DW']} ft</div>` +
       `</div>` +
       `<div class="takeoff-card card-14">` +
-        `<div class="takeoff-card-title">14/2 Cu NM-B (15A · DW, GD, RG, HD, LT)</div>` +
+        `<div class="takeoff-card-title">14/2 Cu NM-B (15A · GD, RG, HD, LT)</div>` +
         `<div class="takeoff-card-big">${takeoff.nm_b_14_2.gross_ft} ft</div>` +
-        `<div class="takeoff-card-sub">${lang === 'es' ? 'Neto Manhattan:' : 'Net Manhattan:'} ${takeoff.nm_b_14_2.net_ft} ft (+${takeoff.waste_pct}%)<br>DW ${takeoff.perCircuit['DW']} · GD ${takeoff.perCircuit['GD']} · RG ${takeoff.perCircuit['RG']} · HD ${takeoff.perCircuit['HD']} · LT ${takeoff.perCircuit['LT']} ft</div>` +
+        `<div class="takeoff-card-sub">${lang === 'es' ? 'Neto Manhattan:' : 'Net Manhattan:'} ${takeoff.nm_b_14_2.net_ft} ft (+${takeoff.waste_pct}%)<br>GD ${takeoff.perCircuit['GD']} · RG ${takeoff.perCircuit['RG']} · HD ${takeoff.perCircuit['HD']} · LT ${takeoff.perCircuit['LT']} ft</div>` +
       `</div>` +
       `<div class="takeoff-card card-143">` +
         `<div class="takeoff-card-title">14/3 Cu NM-B (${lang === 'es' ? '3 Vías Fregadero' : 'Sink 3-Way Traveler'})</div>` +

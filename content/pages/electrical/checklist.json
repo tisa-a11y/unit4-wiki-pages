@@ -15,14 +15,14 @@
     },
     {
       "done": false,
-      "en": "Verify bare-subfloor buildup (+3/4\"), Kitchen #1–#9 wall-by-wall boxes and wire pulls, Under-Sink 2-gang @ 14\", and Hood @ 83\"–86\"",
-      "es": "Verificar espesor de subpiso (+3/4\"), cajas y cables #1–#9 en Cocina, caja doble bajo tarja a 14\" y campana a 83\"–86\"",
-      "ru": "Проверить толщину пола (+3/4\"), коробки и кабели кухни #1–#9, двойную коробку мойки на 14\" и вытяжку на 83\"–86\""
+      "en": "Verify bare-subfloor buildup (+3/4\"), Kitchen #1, #2, #4–#9 wall-by-wall boxes and wire pulls, Under-Sink 2-gang @ 14\", and Hood @ 83\"–86\"",
+      "es": "Verificar espesor de subpiso (+3/4\"), cajas y cables #1, #2, #4–#9 en Cocina, caja doble bajo tarja a 14\" y campana a 83\"–86\"",
+      "ru": "Проверить толщину пола (+3/4\"), коробки и кабели кухни #1, #2, #4–#9, двойную коробку мойки на 14\" и вытяжку на 83\"–86\""
     },
     {
       "done": false,
-      "en": "Run 100% Yellow 12/2 for Bathroom #13 via Attic JB-BATH (BFAN on V1 LOAD, East-pier BSW, pre-tile T1 leg) and Laundry #14 (height OPEN: 38\" schedule, 18\" reported)",
-      "es": "Tender 100% Amarillo 12/2 en Baño #13 vía JB-BATH (BFAN en V1 LOAD, BSW en mocheta Este, ramal T1) y Lavandería #14 (altura ABIERTA: 38\" en la tabla, 18\" reportado)",
+      "en": "Run 100% Yellow 12/2 for Bathroom #13 via Attic JB-BATH (BFAN on V1 LOAD, East-pier BSW, pre-tile T1 leg) and Laundry #14 (18\" AFF in back [RUL-20261207-08])",
+      "es": "Tender 100% Amarillo 12/2 en Baño #13 vía JB-BATH (BFAN en V1 LOAD, BSW en mocheta Este, ramal T1) y Lavandería #14 (18\" AFF al fondo [RUL-20261207-08])",
       "ru": "Проложить 100% жёлтый 12/2 в ванной #13 через JB-BATH (BFAN на V1 LOAD, BSW на восточном простенке, ветка T1) и прачечной #14"
     },
     {
@@ -33,9 +33,9 @@
     },
     {
       "done": false,
-      "en": "Coordinate Attic #15–#16 rough-in, screw 1×2 wood cable guard strips to joists, wire #12 14/3 Smoke/CO via JB-SMOKE-LT (K&T untouched), and photograph open walls",
-      "es": "Coordinar Ático #15–#16, fijar listones de madera 1×2 junto a cables, cablear #12 Humo/CO 14/3 vía JB-SMOKE-LT (K&T intacto) y fotografiar muros abiertos",
-      "ru": "Согласовать чердак #15–#16, закрепить защитные бруски 1×2 вдоль кабелей, развести #12 датчики дыма/CO 14/3 через JB-SMOKE-LT и снять открытые стены"
+      "en": "Coordinate Attic #15–#16 rough-in, screw 1×2 wood cable guard strips to joists, reuse existing smoke wiring with 10-yr battery alarms (0 smoke/LV subpanel breakers), and photograph open walls",
+      "es": "Coordinar Ático #15–#16, fijar listones de madera 1×2 junto a cables, reutilizar cableado existente de humo con alarmas de batería de 10 años (0 breakers humo/BV) y fotografiar muros abiertos",
+      "ru": "Согласовать чердак #15–#16, закрепить защитные бруски 1×2 вдоль кабелей, использовать существующую проводку датчика дыма с 10-летней батареей (0 автоматов дыма/СКТ) и снять открытые стены"
     }
   ]
 }
