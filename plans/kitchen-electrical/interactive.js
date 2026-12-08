@@ -56,8 +56,6 @@
       atticQ:'Attic path for the bundle',diagonal:'The diagonal',alongJ:'Along the joists',
       atticTip:'Holes at mid-height, at least 2″ from top and bottom, never wider than a third of the joist depth, out of the bearing ends.',
       fixed:'Fixed on the plan',conduit:'Future range conduit',hood:'Hood box',
-      lightsTitle:'Kitchen lights: coming next',lightsText:'The kitchen lights get their own pages after this plan. Their circuit 8 leaves the panel top through its own top plate hole, drilled in part 1.',
-      lightsLink:'Open the Guided Plan',lightsRows:'Spots for the lights',
       closeCount:(a,b)=>a+'/'+b,setHere:'Set on this screen',
       valuesTitle:'Spots set on this screen',noValues:'No spots set yet on this screen.',
       devicesTap:'Tap a wall to see its boxes.',
@@ -110,8 +108,6 @@
       atticQ:'Ruta del paquete en el ático',diagonal:'En diagonal',alongJ:'A lo largo de las viguetas',
       atticTip:'Barrenos a media altura, a 2″ mín. de arriba y abajo, nunca más de un tercio del peralte, fuera de los extremos de apoyo.',
       fixed:'Fijo en el plano',conduit:'Tubo para la estufa futura',hood:'Caja de la campana',
-      lightsTitle:'Luces de la cocina: siguen después',lightsText:'Las luces de la cocina tienen sus propias páginas después de este plan. Su circuito 8 sale por arriba del subtablero por su propio barreno en la solera, hecho en la parte 1.',
-      lightsLink:'Abrir el Plan guiado',lightsRows:'Puntos de las luces',
       closeCount:(a,b)=>a+'/'+b,setHere:'Marcado en esta pantalla',
       valuesTitle:'Puntos marcados en esta pantalla',noValues:'Todavía no hay puntos marcados en esta pantalla.',
       devicesTap:'Toca un muro para ver sus cajas.',
@@ -145,7 +141,7 @@
     {id:'fridge',link:'g-go2-boxes',subs:['2.1','2.2'],circuits:['1','2']},
     {id:'south',link:'g-go3-plan',subs:['3.1','3.2','3.3'],circuits:['3A','4','5']},
     {id:'range',link:'g-go4-plan',subs:['4.1','4.2','4.3'],circuits:['3B','6','7']},
-    {id:'lights',soon:true},
+    {id:'lights',link:'g-go5-run'},
     {id:'close',link:'g-go6-check'},
     {id:'devices',link:'g-go7-devices'},
     {id:'decisions',link:'g-go8-models'}
@@ -587,7 +583,7 @@
     return details(l.rangeLimits,'<dl class="ke-dl"><dt>'+esc(l.rangeLimits)+'</dt><dd>'+esc(w.range)+'</dd><dt>'+esc(l.whatSets)+'</dt><dd>'+esc(w.governs)+'</dd><dt>'+esc(l.startAt)+'</dt><dd>'+esc(w.start)+'</dd><dt>'+esc(l.who)+'</dt><dd>'+esc(w.who)+'</dd></dl>');
   }
   function sliderRow(k,named){
-    const s=SL[k],l=L(),set=isSet(k),v=set?S.v[k]:s.start,st=statusOf(k),lab=named?quickName(k)+' · '+sliderLabel(k).toLowerCase():sliderLabel(k);
+    const s=SL[k],l=L(),set=isSet(k),v=set?S.v[k]:s.start,st=statusOf(k),lab=named?quickName(k)+' · '+sliderLabel(k).replace(/^./,c=>c.toLowerCase()):sliderLabel(k);
     const id='ke-in-'+k.replace(/[^a-z0-9]/gi,'');
     return '<div class="ke-slider'+(set?' is-set':'')+'" data-slider="'+k+'" data-set="'+(set?1:0)+'">'+
       '<label class="ke-label" for="'+id+'">'+esc(lab)+'</label>'+
@@ -885,14 +881,14 @@
     return s+quick(sub==='4.1'?['counterH','W1','W2']:sub==='4.2'?['RG-1:h','cutB']:['RG-CAB','RG-CAB:h','run6'])+bottom('range');
   }
   function partLights(){
-    const l=L(),lg=S.lang==='es'?'es':'en';
-    let s='<h1 tabindex="-1">'+esc(l.part+' 5 · '+l.lightsTitle)+'</h1>'+prose(l.lightsText,'ke-where',' data-crew-slot="where"');
-    s+='<p class="ke-links"><a class="ke-link" href="diy-'+lg+'.html">'+esc(l.lightsLink)+'</a></p>';
-    /* When the lights pages land (go-lights.js), show their field rows here, read only. */
-    const LG=root.KitchenLights||root.KitchenGoLights;
-    const rows=LG&&Array.isArray(LG.FIELD)?LG.FIELD:G.FIELD.filter(r=>r.go===5);
-    if(rows.length)s+=details(l.lightsRows,'<ul class="ke-list">'+rows.map(r=>{const w=S.lang==='es'&&r.es?r.es:r;return '<li><strong>'+esc(w.what)+'</strong>: '+esc(w.start||'')+'</li>';}).join('')+'</ul>');
-    return s;
+    /* Part 5 reads the four Guided lights pages (g-go5-*), in the page's language. */
+    const ids=['g-go5-run','g-go5-boxes','g-go5-pull','g-go5-pendant'];
+    let s=head(5,Wd(ids[0]).intro);
+    ids.forEach(id=>{
+      const w=Wd(id),body=w.blocks.map(b=>(b.h?'<h3>'+esc(b.h)+'</h3>':'')+ul(b.list||[])+(b.text?prose(b.text):'')).join('')+(w.tables||[]).map(t=>tableHtml(t)).join('');
+      if(body)s+=details((w.h1||'').replace(/^[^·]+·\s*/,''),body);
+    });
+    return s+guidedLink('lights');
   }
   function closeCounts(){
     const b0=blk('g-go6-check',0).list;const res={};

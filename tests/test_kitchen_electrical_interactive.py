@@ -103,7 +103,7 @@ console.log(JSON.stringify(out));""")
         js = (KE / "interactive.js").read_text(encoding="utf-8")
         guided = (KE / "diy-en.html").read_text(encoding="utf-8")
         links = re.findall(r"\{id:'(\w+)',link:'(g-[\w-]+)'", js)
-        self.assertEqual([p for p, _ in links], ["start", "panel", "fridge", "south", "range", "close", "devices", "decisions"])
+        self.assertEqual([p for p, _ in links], ["start", "panel", "fridge", "south", "range", "lights", "close", "devices", "decisions"])
         for _, gid in links:
             self.assertIn(f'id="{gid}"', guided)
 
@@ -154,7 +154,8 @@ class InteractivePlanBrowserTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(names), 9)
         for i, (name, g) in enumerate(zip(names, goes)):
             self.assertTrue(name.startswith("Part " + g), (i, name, g))
-        self.assertIn("coming next", names[5])
+        self.assertIn("Kitchen lights", names[5])
+        self.assertNotIn("coming next", names[5])
         self.assertEqual(self.errors, [])
 
     async def test_nothing_is_preselected(self):
@@ -260,6 +261,9 @@ class InteractivePlanBrowserTests(unittest.IsolatedAsyncioTestCase):
                         await self.page.wait_for_timeout(60)
                     text = await self.page.evaluate("() => document.querySelector('#u4hBody').textContent + ' ' + document.querySelector('#u4hHoldStrip').textContent")
                     where = f"{lang} {step} {sub}"
+                    # The plain-dimmer rule is printed as a negation ("No hub, no remote, no pairing, no sensor";
+                    # "Sin hub, sin control remoto, sin emparejar, sin sensor"): that line is allowed, any other mention is not.
+                    text = re.sub(r"\b(?:no|sin)\s+(?:control\s+)?(?:hub|remote|remoto|pairing|emparejar|sensor)\b", " ", text, flags=re.IGNORECASE)
                     for rx in (DEVICE_ID_RE, BANNED_RE, GO_JARGON_RE, CREW_RE):
                         hits = sorted({m.group(0) for m in rx.finditer(text)})
                         if hits:
