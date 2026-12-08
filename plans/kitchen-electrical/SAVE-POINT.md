@@ -336,3 +336,7 @@ To move a sheet to another packet: edit its id in the `sheets` list of `packets.
 ## Hand edits not yet in the data
 
 None.
+
+## Root page check (2026-12-08)
+
+Root looked at all 27 Builder and 18 Guided English pages. Fixed four stale Guided lines (lighting on #8 not #9, attic box holds circuit 8 only, fridge box flush and not recessed, circuit 6 through the range cabinet box). Checks: builder-en print sheets PASS; figure check builder-en 0, diy-en 0; airlock, readability, feature health and preflight unit tests 37 run OK (8 skipped). Known and not from this pass: diy-en print-sheet check reports 29 repeated-sentence findings, same as the previous commit; `fast_preflight.py` fails on the site_state watermark date (2026-12-07 vs 2026-12-08) for every seed.

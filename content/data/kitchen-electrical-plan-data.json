@@ -763,7 +763,7 @@
       "box_type": "1-gang regular flush plastic new-work box, nailed to a stud or blocking, not recessed: the plug sits in the 2 in back clearance the Haier QJS15HYRFS manual (p. 8) requires (owner decision 2026-12-08); plain 20A TR receptacle, protected by the dual-function breaker",
       "measure_boundary": "aff",
       "provenance": "owner decision 2026-12-08 (toward the north edge of the fridge space); Haier manual: grounded outlet on its own circuit, no extension cord, 2 in rear clearance",
-      "crew_note_en": "Set on site: keep it behind the fridge, near its north side. About 78 in north of the SE corner (4 in inside the north edge of the 54-82 in fridge space), 44 in above the finished floor.",
+      "crew_note_en": "Regular flush box, not recessed (the plug sits in the 2 in gap the fridge manual asks for). Set on site: behind the fridge, near its north side. About 78 in north of the SE corner (4 in inside the north edge of the 54-82 in fridge space), 44 in above the finished floor.",
       "crew_note_es": "Se fija en obra: detrás del refrigerador, cerca de su lado norte. Unas 78 pulg. al norte de la esquina SE (4 pulg. dentro del borde norte del espacio de 54-82 pulg.), a 44 pulg. sobre el piso terminado."
     },
     {
@@ -2877,7 +2877,7 @@
           "ru": "Проследите восточную стену"
         },
         "where": {
-          "en": "Face the fridge wall. Mark the protected Subpanel strip first, then locate the two counter outlets and the recessed fridge supply on tape.",
+          "en": "Face the fridge wall. Mark the protected Subpanel strip first, then locate the two counter outlets and the fridge outlet on tape.",
           "es": "Mira al muro del refrigerador. Marca primero la franja protegida del subtablero y luego en cinta los dos contactos de cubierta y el del refrigerador.",
           "ru": "Встаньте лицом к стене холодильника. Сначала отметьте запретную полосу щита, затем две розетки столешницы и утопленную розетку холодильника."
         },
@@ -2896,7 +2896,7 @@
           {
             "id": "ke-east",
             "focus": "kitchen",
-            "en": "Face the fridge wall. Mark the protected Subpanel strip first, then locate the two counter outlets and the recessed fridge supply on tape.",
+            "en": "Face the fridge wall. Mark the protected Subpanel strip first, then locate the two counter outlets and the fridge outlet on tape.",
             "es": "Mira al muro del refrigerador. Marca primero la franja protegida del subtablero y luego en cinta los dos contactos de cubierta y el del refrigerador.",
             "ru": "Встаньте лицом к стене холодильника. Сначала отметьте запретную полосу щита, затем две розетки столешницы и утопленную розетку холодильника."
           }
@@ -2912,7 +2912,7 @@
           "ru": "Проверьте розетку внутри ниши холодильника, а точки столешницы — вне защитной полосы на их проектной высоте."
         },
         "instruction": {
-          "en": "Face the fridge wall. Mark the protected Subpanel strip first, then locate the two counter outlets and the recessed fridge supply on tape.",
+          "en": "Face the fridge wall. Mark the protected Subpanel strip first, then locate the two counter outlets and the fridge outlet on tape.",
           "es": "Mira al muro del refrigerador. Marca primero la franja protegida del subtablero y luego en cinta los dos contactos de cubierta y el del refrigerador.",
           "ru": "Встаньте лицом к стене холодильника. Сначала отметьте запретную полосу щита, затем две розетки столешницы и утопленную розетку холодильника."
         },
@@ -3112,9 +3112,9 @@
           "ru": "У входа встаньте лицом на север. От северо-восточного угла отметьте коробку двух диммеров, затем основной свет и два подвеса."
         },
         "field_trap": {
-          "en": "Kitchen lighting is on #9, the unit’s one lighting circuit. The bathroom and the laundry-closet light are not on it. The laundry-closet light stays on its own existing circuit; which circuit is unknown until the electrician traces it. New #14 is the WashTower supply. Record the breaker and field route separately.",
-          "es": "La luz de cocina va en #9, circuito único de alumbrado. Baño y luz del clóset de lavado quedan fuera. La luz del clóset sigue en su propio circuito existente; no se sabe cuál hasta que el electricista lo rastree. El nuevo #14 alimenta la WashTower. Registra interruptor y recorrido real.",
-          "ru": "Свет кухни — на #9, единой цепи освещения квартиры. Ванная и свет шкафа постирочной в неё не входят. Свет шкафа остаётся на своей существующей цепи; какая это цепь, неизвестно, пока электромонтажник её не проследит. Новая цепь #14 питает WashTower. Запишите автомат и фактическую трассу."
+          "en": "Kitchen lighting is on #8, its own circuit. The laundry-closet light stays on its existing circuit; which one is unknown until the electrician traces it. Record the breaker and the route as built.",
+          "es": "La luz de cocina va en el #8, su propio circuito. La luz del clóset de lavado sigue en su circuito existente; no se sabe cuál hasta que el electricista lo rastree. Anota el interruptor y el recorrido real.",
+          "ru": "Свет кухни — на #8, отдельной цепи. Свет шкафа постирочной остаётся на своей существующей цепи. Запишите автомат и фактическую трассу."
         },
         "checklist": [
           {
@@ -3177,8 +3177,8 @@
           "ru": "От чердачного доступа найдите по плану WEST над зоной плиты, SOUTH у мойки и LIGHT у северо-восточного входа. До крепления проверьте балки и доступ."
         },
         "field_trap": {
-          "en": "Read the circuit labels at each box. Multiple circuits in one enclosure still keep separate hots and neutrals.",
-          "es": "Lee las etiquetas en cada caja. Si coinciden circuitos en una caja, sus fases y neutros permanecen separados.",
+          "en": "This box holds circuit 8 only. Keep its lid reachable and label it with the circuit number.",
+          "es": "Esta caja lleva solo el circuito 8. Deja la tapa accesible y rotúlala con el número de circuito.",
           "ru": "Проверяйте номера цепей у каждой коробки: фазы и нейтрали отдельных цепей не объединяются."
         },
         "checklist": [
@@ -3437,7 +3437,7 @@
           "ru": "На REF и RG подключение по маркировке розетки и клемме земли. На HD используйте отмеченные выводы и землю в закрытой коробке вытяжки со штатным вводом. Дополнительных розеток и света на #8 нет."
         },
         "field_trap": {
-          "en": "Follow the device’s own strip length and tightening instructions. Check the box face and the plug space with the appliance in place.",
+          "en": "Circuit 6 passes through the range cabinet box first (Boxes page). Check the box face and plug space with the appliance in place.",
           "es": "Sigue el largo de pelado y el apriete que indica el dispositivo. Revisa la cara de la caja y el espacio para la clavija con el aparato en su lugar.",
           "ru": "Сверьте с устройством сечение, длину зачистки и момент. Проверьте лицо коробки, место вилки и кабельный ввод с прибором на месте."
         },
