@@ -108,7 +108,7 @@
       ['A 6/3 Romex from the panel up to its own attic box, capped, on no breaker. One empty 1″ EMT with a pull string down to a covered box low behind the range.'],
       ['Un Romex 6/3 del Subtablero del comedor directo a su propia caja de paso en el ático, tapado y sin conectar a ningún interruptor. Un tubo EMT de 1″ vacío con guía, bajando por el muro de la estufa a una caja con tapa abajo detrás de la estufa.']]},
     fridge:{title:['Fridge outlet','Contacto del refrigerador'],text:[
-      ['One plain tamper-resistant outlet on circuit 2 in a regular flush box, toward the north (left) edge of the fridge space for reach, set on site. Not recessed: the plug sits in the 2″ gap the fridge manual (page 8) already requires behind the fridge.'],
+      ['One plain tamper-resistant outlet on circuit 2 in a regular flush box behind the fridge, toward the north (left) edge of the fridge space for reach, center 12″ above the finished floor; circuit 2 drops to it from its 24″ run. Not recessed: the plug sits in the 2″ gap the fridge manual (page 8) already requires behind the fridge.'],
       ['Un contacto TR sencillo en el circuito 2, hacia el lado norte del espacio del refrigerador, fijado en obra detrás del refrigerador.']]},
     boxes:{title:['Boxes','Cajas'],text:[
       ['Every new box is a plastic new-work box nailed to a stud, joist or blocking. Grounds join in a lever connector with a pigtail to each device. The hood box stays as installed; the future 240 V range box is metal.'],

@@ -38,9 +38,9 @@
   const FIELD=[
     {box:true,go:2,what:'East 1 position',range:'4″ to 18″ north of the SE corner, and East 1 plus South 1 (each measured from the corner) no more than 48″',governs:'Code: every counter point within 24″ of an outlet, measured along the wall and around the corner',start:'10″',who:'Electrician, within the range'},
     {box:true,go:2,what:'East 2 position',range:'30″ to 52″ north of the SE corner, and no more than 48″ from East 1',governs:'Code: 24″ coverage up to the fridge space at 54″',start:'45″',who:'Electrician, within the range'},
-    {box:true,go:2,what:'Fridge outlet',range:'68″ to 79″ north of the SE corner (north half of the fridge space); center 40″ to 56″ up, below the fridge top',governs:'Fridge manual: its own grounded outlet, no extension cord, 2″ gap at the back. Owner: near the north edge, for reach',start:'78″, 44″ up',who:'Electrician, within the range'},
+    {box:true,go:2,what:'Fridge outlet',range:'68″ to 79″ north of the SE corner, near the north (left) edge of the fridge space, behind the fridge; center 12″ above the finished floor, a flush box',governs:'Fridge manual: its own grounded outlet, no extension cord, 2″ gap at the back, so a flush box. Owner: near the north edge, for reach; center 12″ up',start:'78″, 12″ up',who:'Electrician, along the wall within the range; the height is set'},
     {go:2,what:'Counter outlet height, all six',range:'Center 6″ to 12″ above the counter (42″ to 48″ above the floor on a 36″ counter), the plate clear of the backsplash or tile edge',governs:'Code: box no more than 20″ above the counter. If the counter is not 36″, measure from the actual counter',start:'8″ above the counter (44″ up)',who:'Electrician; one height for all six'},
-    {go:2,what:'Runs for circuits 1 and 2',range:'24″ to 34″ above the floor, each in its own holes, behind the base cabinets and below the counter; at least 2″ from the 30″ row holes; out of the panel strip (53″ and up)',governs:'Code: hole edge 1 1/4″ from each stud face or a steel nail plate. Panel strip: owner rule',start:'Circuit 1 at 34″, circuit 2 at 24″',who:'Electrician, within the range'},
+    {go:2,what:'Runs for circuits 1 and 2',range:'24″ to 34″ above the floor, each in its own holes, behind the base cabinets and below the counter; at least 2″ from the 30″ row holes; out of the strip behind the panel (53″ and up)',governs:'Code: hole edge 1 1/4″ from each stud face or a steel nail plate. The strip behind the panel: owner rule',start:'Circuit 1 at 34″, circuit 2 at 24″',who:'Electrician, within the range'},
     {box:true,go:3,what:'South 1 position',range:'27″ to 38″ west of the SE corner, on the new cover wall, measured around the pipe',governs:'Code: 24″ coverage, with East 1 around the corner. The room: the pipe at about 20″, the cover wall from 26″',start:'30″',who:'Electrician, within the range'},
     {box:true,go:3,what:'South 2 position',range:'48″ to 58″ west of the SE corner, on the new cover wall',governs:'Code: 24″ coverage to the sink edge at 72″. The room: the cover wall ends at 59″',start:'55″',who:'Electrician, within the range'},
     {go:3,what:'Sink wall outlet height',range:'The same height chosen for East 1 and East 2 in part 2: center 6″ to 12″ above the counter',governs:'Code: box top within 20″ of the counter',start:'8″ above the counter (44″ up)',who:'Electrician; match part 2'},
@@ -220,23 +220,23 @@
     b+=box(0,82,24,34,'',' fill="#f1e6c6" opacity=".75"');
     b+=L(X(54),Y(C),X(0),Y(C),'floor');
     const zone=(s0,s1,h0,h1)=>box(s0,s1,h0,h1,'',' fill="#bfe6d6" stroke="#15766a" stroke-width="1"');
-    b+=zone(4,18,42,48)+zone(30,52,42,48)+zone(68,79,40,56);
+    b+=zone(4,18,42,48)+zone(30,52,42,48)+zone(68,79,10.5,13.5);
     /* the 30 in row belongs to part 3: grey */
     b+=P([[X(20.25),Y(53)],[X(20.25),Y(30)],[X(0),Y(30)]],GREY);
     /* circuit 1: panel to East 1, then the cut-over under the panel to East 2 */
     b+=P([[X(17),Y(53)],[X(17),Y(34)],[X(10),Y(34)],[X(10),Y(44)]],CABLE);
     b+=P([[X(10),Y(34)],[X(45),Y(34)],[X(45),Y(44)]],CABLE);
     /* circuit 2: panel to the fridge outlet */
-    b+=P([[X(23.5),Y(53)],[X(23.5),Y(24)],[X(78),Y(24)],[X(78),Y(44)]],CABLE);
-    b+=R(X(10)-7,Y(44)-4,14,8,'symbol')+R(X(45)-7,Y(44)-4,14,8,'symbol')+R(X(78)-4,Y(44)-7,8,14,'symbol');
-    lab+=T(X(11),Y(48)-6,'East 1','tag')+T(X(41),Y(48)-6,'East 2','tag')+T(X(73.5),Y(56)-6,'Fridge outlet','tag');
+    b+=P([[X(23.5),Y(53)],[X(23.5),Y(24)],[X(78),Y(24)],[X(78),Y(12)]],CABLE);
+    b+=R(X(10)-7,Y(44)-4,14,8,'symbol')+R(X(45)-7,Y(44)-4,14,8,'symbol')+R(X(78)-4,Y(12)-7,8,14,'symbol');
+    lab+=T(X(11),Y(48)-6,'East 1','tag')+T(X(41),Y(48)-6,'East 2','tag')+M(X(76.6),Y(20.4),['Fridge outlet,','12″ up'],'tag','start',13);
     lab+=T(X(30),Y(34)+14,'#1, 34″','tag')+T(X(62),Y(24)-5,'#2, 24″','tag');
     lab+=M(X(9),Y(30)+14,['30″ row,','part 3'],'tiny');
     lab+=M(X(20.25),Y(57.6),['Panel:','no screws'],'tiny','middle',11);
     lab+=T(X(44),Y(56.6),'Upper cabinet','tiny');
-    lab+=T(X(18),Y(14),'Corner base','tiny')+M(X(45),Y(18),['Drawer','base'],'tiny')+T(X(68),Y(12),'Fridge space','tiny')+M(X(111.25),Y(50),['Hall','opening'],'tiny');
+    lab+=T(X(18),Y(14),'Corner base','tiny')+M(X(45),Y(18),['Drawer','base'],'tiny')+T(X(68),Y(40),'Fridge space','tiny')+M(X(111.25),Y(50),['Hall','opening'],'tiny');
     lab+=T(X(0),Y(top)-10,'SE corner','datum','end')+T(X(Lw),Y(top)-10,'North end','datum','start');
-    for(const h of [24,30,34,44,53]){b+=L(ox-8,Y(h),ox,Y(h),'dim');lab+=T(ox-11,Y(h)+4,inch(h),'tiny','end');}
+    for(const h of [12,24,30,34,44,53]){b+=L(ox-8,Y(h),ox,Y(h),'dim');lab+=T(ox-11,Y(h)+4,inch(h),'tiny','end');}
     const cy=Y(0)+18;
     const bar=(s0,s1,yy,text)=>'<rect x="'+X(s1)+'" y="'+(yy-5)+'" width="'+(s1-s0)*k+'" height="7" fill="#7cc4ad"/>'+T(X(s1)-5,yy+3,text,'tiny','end');
     b+=bar(0,34,cy,'East 1 reaches 34″');b+=bar(21,54,cy+16,'East 2 reaches the fridge space');
@@ -440,9 +440,9 @@
   function placementFridge(d){
     const v=id=>dev(d,id);
     return table(PLACE_HEAD,[
-      ['East 1','#1, GFCI outlet; the cable goes on to East 2',cStart(v('E1').station_in,'north of the SE corner',v('E1').aff_in),cRange('4″ to 18″ from the corner; East 1 plus South 1 no more than 48″'),'Horizontal','Code: counter within 24″ of an outlet, around the corner. In the bay south of the panel, below the panel strip'],
+      ['East 1','#1, GFCI outlet; the cable goes on to East 2',cStart(v('E1').station_in,'north of the SE corner',v('E1').aff_in),cRange('4″ to 18″ from the corner; East 1 plus South 1 no more than 48″'),'Horizontal','Code: counter within 24″ of an outlet, around the corner. In the bay south of the panel, below the strip behind the panel'],
       ['East 2','#1, GFCI outlet, on the cable from East 1',cStart(v('E2').station_in,'north, over the drawer base',v('E2').aff_in),cRange('30″ to 52″ from the corner, within 48″ of East 1'),'Horizontal','Code: covers the counter up to the fridge space at 54″'],
-      ['Fridge outlet','#2, plain tamper-resistant outlet',inch(v('REF-1').station_in)+' north, 4″ inside the north edge of the fridge space; '+inch(v('REF-1').aff_in)+' up ('+inch(v('REF-1').aff_in+T_FLOOR)+' from the bare subfloor)','Along the wall: 68″ to 79″ from the corner.<br>Height: 40″ to 56″ up, below the fridge top.','Vertical, flush box','Owner: north side, for reach. Fridge manual: its own grounded outlet, no extension cord, 2″ gap at the back']
+      ['Fridge outlet','#2, plain tamper-resistant outlet',inch(v('REF-1').station_in)+' north, 4″ inside the north edge of the fridge space; '+inch(v('REF-1').aff_in)+' up ('+inch(v('REF-1').aff_in+T_FLOOR)+' from the bare subfloor)','Along the wall: 68″ to 79″ from the corner.<br>Height: center 12″ above the finished floor, set; circuit 2 drops to it from its 24″ run.','Vertical, flush box','Owner: north side, for reach; center 12″ up. Fridge manual: its own grounded outlet, no extension cord, 2″ gap at the back']
     ]);
   }
   function placementSouth(d){
@@ -612,10 +612,10 @@
   /* ---------- Part 2: fridge wall ---------- */
   function builderFridge(d,l){
     const s1=page(d,l,'go2-boxes','Part 2 · Fridge wall: boxes and runs','Circuits 1 and 2 leave the panel bottom and run level, each in its own holes, to East 1, East 2 and the fridge outlet. Counter outlets are measured from the counter first.',
-      fig(eastZones(d),'Fridge wall from inside the kitchen, facing east, equal horizontal and vertical scale. Dark marks: suggested spots. Light boxes: where each may move. Tan band: where the runs may go. Tinted strip: the panel; keep boxes and fasteners out. Grey: the part 3 row.')+
+      fig(eastZones(d),'Fridge wall from inside the kitchen, facing east, equal horizontal and vertical scale. Dark marks: suggested spots. Light boxes: where each may move. Tan band: where the runs may go. Tinted strip: the strip behind the panel; keep boxes and fasteners out. Grey: the part 3 row.')+
       placementFridge(d));
     const s2=page(d,l,'go2-runs','Part 2 · Fridge wall: cables, holes, choices and the check','Each circuit from the panel to its boxes, how the holes are drilled, and what to bring.',
-      fig(runPicture([['#1 · 20 A · yellow 12/2',[['East 1','10″ north'],['East 2','45″ north']]],['#2 · 20 A · yellow 12/2',[['Fridge outlet','78″ north']]]],null,'Run picture of part 2: circuits 1 and 2 from the panel to their boxes in order'),'Circuit 1: panel to East 1, then a second cable to East 2. Circuit 2: its own cable to the fridge outlet.')+
+      fig(runPicture([['#1 · 20 A · yellow 12/2',[['East 1','10″ north'],['East 2','45″ north']]],['#2 · 20 A · yellow 12/2',[['Fridge outlet','78″ north']]]],null,'Run picture of part 2: circuits 1 and 2 from the panel to their boxes in order'),'Circuit 1: panel to East 1, then a second cable to East 2. Circuit 2: its own cable to the fridge outlet, down from its 24″ run to 12″ up.')+
       cableTable1(d,l)+
       '<div class="two even"><div><h2>At the panel</h2>'+ul([
         'Bottom knockouts, one plastic snap-in connector each.',
@@ -630,7 +630,7 @@
       note('Owner choice, open: outlet on the north (entry) wall','<p>'+OWNER[0].options+' '+OWNER[0].same+'</p>')+
       '<div class="two even"><div><h2>Equipment & Supplies for part 2</h2><p>Right-angle drill, 1″ nail-tolerant auger bit and side handle; 1 1/4″ gauge block, laser, tape; 1/16″ nail plates; yellow 12/2; three 1-gang plastic new-work boxes, snap-in connectors, insulated staples, labels; eye and hearing protection.</p></div><div><h2>Check before part 3</h2>'+ul([
         'Each box inside its range, the measurement on the stud; counter outlets one height above the counter.',
-        'Circuits 1 and 2 level, in their own holes, inside 24″ to 34″; nothing in the panel strip.',
+        'Circuits 1 and 2 level, in their own holes, inside 24″ to 34″; nothing in the strip behind the panel.',
         'Each cable labeled at both ends; 36″ coil at the panel.'
       ])+'</div></div>');
     return s1+s2;
@@ -853,7 +853,7 @@
     ['Circuit 3','Splits in the panel: cable A to the south wall, cable B up with 6 and 7','1, 3, 4'],
     ['Range-wall bundle','3 cable B, 6 and 7 unbroken across the attic; no south or west kitchen attic box','4'],
     ['Counter outlets','Each its own GFCI outlet on LINE only, horizontal, placed within the code limits','2, 3, 4'],
-    ['Fridge outlet','Its own circuit; a regular flush box near the north edge; protected at the breaker','2'],
+    ['Fridge outlet','Its own circuit; a flush box near the north edge, 12″ up; protected at the breaker','2'],
     ['Sink','Center 87″ from the SE corner; under-sink box inside the sink base, never behind the dishwasher','3'],
     ['Range outlet','Behind the range, fed through a box in the right base cabinet','4'],
     ['Hood box','Stays as installed; the hood wired straight in','4'],
@@ -952,11 +952,11 @@
       '<div class="two even"><div><h2>Boxes</h2>'+ul([
         '<strong>East 1</strong>, sideways. Start 10″ from the corner, 8″ above the counter (44″ up).<br>Along the wall: 4″ to 18″ from the corner.<br>Height: 6″ to 12″ above the counter (42″ to 48″ up).',
         '<strong>East 2</strong>, sideways, over the drawer base. Start 45″, 8″ above the counter.<br>Along the wall: 30″ to 52″, within 48″ of East 1.<br>Height: 6″ to 12″ above the counter.',
-        '<strong>Fridge outlet</strong>, upright, a regular flush box. Start 78″, 44″ up, near the north edge of the fridge space so it can be reached.<br>Along the wall: 68″ to 79″.<br>Height: 40″ to 56″ up, below the fridge top.'
+        '<strong>Fridge outlet</strong>, upright, a regular flush box behind the fridge. Start 78″, center 12″ above the finished floor, near the north edge of the fridge space so it can be reached.<br>Along the wall: 68″ to 79″.<br>Height: 12″, set.'
       ])+'</div><div><h2>Runs</h2>'+ul([
         '<strong>Circuit 1</strong>: start 34″ up. Panel bay south to East 1; a second cable from East 1 back north under the panel to East 2.',
-        '<strong>Circuit 2</strong>: start 24″ up. Panel bay north to the fridge box.',
-        'Either may move between 24″ and 34″, behind the base cabinets. Stay 2″ from the part 3 row at 30″ and out of the panel strip.',
+        '<strong>Circuit 2</strong>: start 24″ up. Panel bay north along its 24″ run, then down to the fridge box at 12″.',
+        'Either may move between 24″ and 34″, behind the base cabinets. Stay 2″ from the part 3 row at 30″ and out of the strip behind the panel.',
         'A 1″ hole in the middle of each stud; gauge block on both faces; closer than 1 1/4″, a steel nail plate.'
       ])+'<h2>Why</h2><p>Code: no counter point more than 24″ from an outlet, and no box more than 20″ above the counter. Fridge manual: its own grounded outlet, no extension cord.</p></div></div>',true);
     const s2=page(d,l,'g-go2-pull','Part 2 · Fridge wall: pull, label and check','Pull both cables one at a time and check the part before moving on.',
@@ -970,7 +970,7 @@
         'Each box inside its range, the measurement written on the stud.',
         'East 1 and East 2 at the same height above the counter.',
         'Nail plates where a hole is close to a face, and behind the cabinet rails.',
-        'Nothing in the panel strip.'
+        'Nothing in the strip behind the panel.'
       ])+'<h2>Bring</h2><p>Right-angle drill, 1″ nail-tolerant bit, gauge block, nail plates, yellow 12/2, three 1-gang plastic new-work boxes, snap-in connectors, staples, labels, eye and ear protection.</p></div></div>'+
       '<h2>Decided on site in this part</h2>'+table(['What','Range','What sets the limit','Start at'],FIELD.filter(f=>f.go===2&&!f.box).map(f=>[f.what,f.range,f.governs,f.start])),true);
     return s1+s2;
@@ -992,7 +992,7 @@
       '<div class="two wide-fig"><div><h2>Drill the row</h2>'+ul([
         'A 1″ hole in the middle of each stud; line the holes up with the laser so the cables pull straight.',
         'Gauge block on both faces; closer than 1 1/4″, a steel nail plate.',
-        'Fridge wall: stay clear of the panel strip, 13″ to 27 1/2″ from the corner and from 53″ up.'
+        'Fridge wall: stay clear of the strip behind the panel, 13″ to 27 1/2″ from the corner and from 53″ up.'
       ])+note('If it cannot be drilled','<p>Stop and tell the owner. She decides; no notching, no new route.</p>','hold')+'<p><strong>Check</strong>: a string pulls through the corner without binding.</p></div><div>'+fig(holeNarrow(),'One hole, on the side of the stud.','fig-small')+'</div></div>',true);
     const s3=page(d,l,'g-go3-sink','Part 3 · Set the sink wall boxes','Face the south wall. Measure along the wall from the SE corner on your left, and up from the counter. These boxes need the most care.',
       quote('i’m most worried about the placement of the sink boxes')+quote('placed to be according to code. also make them horizontal')+
@@ -1042,7 +1042,7 @@
   const CTL={
     'East 1 position':{id:'E1',kind:'box',wall:'east',min:4,max:18,start:10},
     'East 2 position':{id:'E2',kind:'box',wall:'east',min:30,max:52,start:45},
-    'Fridge outlet':{id:'REF-1',kind:'box',wall:'east',min:68,max:79,start:78,hmin:40,hmax:56,hstart:44},
+    'Fridge outlet':{id:'REF-1',kind:'box',wall:'east',min:68,max:79,start:78,hmin:12,hmax:12,hstart:12},
     'Counter outlet height, all six':{id:'counterH',kind:'height',min:6,max:12,start:8,codeMax:20},
     'Runs for circuits 1 and 2':{id:'runs12',kind:'runs',min:24,max:34,start1:34,start2:24,clear:2,strip:53},
     'South 1 position':{id:'S1',kind:'box',wall:'south',min:27,max:38,start:30},
@@ -1071,7 +1071,7 @@
   const ES={
     'East 1 position':{what:'Posición de Este 1',range:'De 4″ a 18″ al norte de la esquina SE, y Este 1 más Sur 1 (cada uno medido desde la esquina) no más de 48″',governs:'Código: cada punto de la cubierta a no más de 24″ de un contacto, medido a lo largo del muro y dando vuelta en la esquina',start:'10″',who:'Electricista, dentro del rango'},
     'East 2 position':{what:'Posición de Este 2',range:'De 30″ a 52″ al norte de la esquina SE, y a no más de 48″ de Este 1',governs:'Código: 24″ de alcance hasta el espacio del refrigerador en 54″',start:'45″',who:'Electricista, dentro del rango'},
-    'Fridge outlet':{what:'Contacto del refrigerador',range:'De 68″ a 79″ al norte de la esquina SE (mitad norte del espacio del refrigerador); centro de 40″ a 56″ de altura, debajo de la parte de arriba del refrigerador',governs:'Manual del refrigerador: su propio contacto con tierra física, sin extensión, 2″ de espacio atrás. La propietaria: cerca del borde norte, para alcanzarlo',start:'78″, 44″ de alto',who:'Electricista, dentro del rango'},
+    'Fridge outlet':{what:'Contacto del refrigerador',range:'De 68″ a 79″ al norte de la esquina SE, cerca del borde norte (izquierdo) del espacio del refrigerador, detrás del refrigerador; centro a 12″ sobre el piso terminado, caja al ras',governs:'Manual del refrigerador: su propio contacto con tierra física, sin extensión, 2″ de espacio atrás, por eso una caja al ras. La propietaria: cerca del borde norte, para alcanzarlo; centro a 12″ de alto',start:'78″, 12″ de alto',who:'Electricista, a lo largo del muro dentro del rango; la altura ya está fijada'},
     'Counter outlet height, all six':{what:'Altura de los contactos de cubierta, los seis',range:'Centro de 6″ a 12″ sobre la cubierta (de 42″ a 48″ sobre el piso con una cubierta de 36″), la tapa libre del salpicadero o del borde del azulejo',governs:'Código: caja a no más de 20″ sobre la cubierta. Si la cubierta no es de 36″, mide desde la cubierta real',start:'8″ sobre la cubierta (44″ de alto)',who:'Electricista; una sola altura para los seis'},
     'Runs for circuits 1 and 2':{what:'Recorridos de los circuitos 1 y 2',range:'De 24″ a 34″ sobre el piso, cada uno en sus propios barrenos, detrás de los gabinetes bajos y debajo de la cubierta; al menos a 2″ de los barrenos de la fila de 30″; fuera de la franja del subtablero (de 53″ para arriba)',governs:'Código: borde del barreno a 1 1/4″ de cada cara del montante o una placa protectora de acero. Franja del subtablero: regla de la propietaria',start:'Circuito 1 a 34″, circuito 2 a 24″',who:'Electricista, dentro del rango'},
     'South 1 position':{what:'Posición de Sur 1',range:'De 27″ a 38″ al oeste de la esquina SE, en el muro nuevo que tapa la alacena, medido rodeando el tubo',governs:'Código: 24″ de alcance, junto con Este 1 dando vuelta en la esquina. El cuarto: el tubo a aprox. 20″, el muro nuevo desde 26″',start:'30″',who:'Electricista, dentro del rango'},
