@@ -107,8 +107,8 @@ Each room's static `.html` file is self-contained (inline SVG, zero scripts/exte
 ## 6. Canonical specialist skills loaded (`read_file`) & calculator receipts (`[RUL-20261204-03]`)
 
 - **Skills loaded (`read_file`):**
-  1. `/Users/tisavo/Agent-Skills/skills/plan-producer/SKILL.md` (`2026-12-06-r2`) + `references/review-checklist.md`
-  2. `/Users/tisavo/Agent-Skills/skills/unit4-plan-producer/SKILL.md` (`2026-12-07-r1`) + `references/specialists-unit4.md`
+  1. `/Users/tisavo/Agent-Skills/skills/plan-producer/SKILL.md` (`2026-12-07-r3`, refreshed from `2026-12-06-r2` for `[RUL-20261207-46, -47]` §0A Builder Plan / Guided Plan / Interactive Plan terminology & human-readable digestible words; `0` retired `"bite-size"` / `"DIY teaching unit"` / `"DIY guide"` terms) + `references/review-checklist.md`
+  2. `/Users/tisavo/Agent-Skills/skills/unit4-plan-producer/SKILL.md` (`2026-12-07-r2`, refreshed from `2026-12-07-r1`) + `references/specialists-unit4.md`
   3. `/Users/tisavo/Agent-Skills/skills/builder-drawings/SKILL.md` (`2026-12-06-r3`)
   4. `/Users/tisavo/Agent-Skills/skills/unit4-interactive-plan-builder/SKILL.md` (`2026-12-07-r1`)
   5. `/Users/tisavo/Agent-Skills/skills/unit4-ux-ui-and-usability/SKILL.md` (`2026-12-04-r4`)
