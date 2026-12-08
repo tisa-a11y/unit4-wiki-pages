@@ -5,6 +5,11 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-08 — Kitchen electrical R14: Part 5 kitchen lights (circuit 8) merged, English and Spanish (local commit, not pushed)
+- **What:** the Fable draft `go-lights.js` (54d5211) wired in after Part 4 and before Part 6: Builder 4 sheets (pages 16 to 19 of 23), Guided 4 sheets (pages 14 to 17 of 21), same pages in Spanish. Printed wording "Part"/"Parte", never "Go". "Which wires join where" cut to three job-specific lines (attic box cable 1 to 2 with 3 ports free; entry box cable 2 feeds both dimmers, dimmer 1 to cable 3, dimmer 2 to cable 4; each light its own cable). Lights field decisions and owner choices (pendant fixture with the designer's suggestion printed as an unchosen option; dimmer model, plain dimmers only) listed in Part 0 and Part 8; GOES row 5 filled; "separate pages" placeholders removed; "see Part 5". Builder Part 0 sheet 2 kept to one page (floor figure 4.55 in wide, no caption, field list rebalanced). Spanish lights sheets hand-translated into `builder-es.html` and `diy-es.html`; Spanish Part 0, 1, 6, 7, 8 updated to match; sheet numbers renumbered. Packets K-5 and G-5 added.
+- **Why:** owner release of the kitchen-lights segment into R14 (CURRENT-DECISIONS, 2026-12-08), with the oversight trim (no splicing how-to).
+- **Bead:** unit4-3d4. **SHA:** the commit that contains this entry.
+
 ## 2026-12-08 — Kitchen electrical R14 by crew go: go 6 to go 8, English (staged, local commit, not pushed)
 - **What:** go 6 before the walls close (one check table by wall, photo record, what stops the cover), go 7 devices after close-in (one table for every device, breakers, tests), go 8 decisions, models and manuals, cable takeoff per circuit and parts count. Builder 19 pages, Guided 17. Circuit 8 appears only as "kitchen lights: see go 5". Attic hole wording now 1 in for the bundle, 3/4 in for one cable, matching electrical/SPEC.md.
 - **Why:** coordinator relays of owner rulings, 2026-12-08 (no per-circuit repetition; one device table; Guided go 8 with models, manuals and a cable takeoff).
