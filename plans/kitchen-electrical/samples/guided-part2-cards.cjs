@@ -139,8 +139,10 @@ function drawDrill() {
 const cablePaths = F => {
   const { X, Y } = F, top = STRIP.aff_bottom_in;
   return {
-    c1: [[X(DROP1), Y(top)], [X(DROP1), Y(35.5)], [X(E1.start - 1), Y(35.5)], [X(E1.start - 1), Y(BOX_H - 1.4)]],
-    c1b: [[X(E1.start + 1), Y(BOX_H - 1.4)], [X(E1.start + 1), Y(31.5)], [X(E2.start), Y(31.5)], [X(E2.start), Y(BOX_H - 1.4)]],
+    /* The feed comes in at East 1's north end; the second cable leaves from its south end, below the feed, so the
+       two never cross or run side by side at the box. */
+    c1: [[X(DROP1), Y(top)], [X(DROP1), Y(35.5)], [X(E1.start + 2.1), Y(35.5)], [X(E1.start + 2.1), Y(BOX_H - 1.4)]],
+    c1b: [[X(E1.start - 2.1), Y(BOX_H - 1.4)], [X(E1.start - 2.1), Y(31.5)], [X(E2.start), Y(31.5)], [X(E2.start), Y(BOX_H - 1.4)]],
     c2: [[X(DROP2), Y(top)], [X(DROP2), Y(RUNS.start2)], [X(FR.start), Y(RUNS.start2)], [X(FR.start), Y(FRIDGE_H + 2.25)]]
   };
 };
@@ -156,11 +158,13 @@ function drawPull() {
   t += T(X(STRIP.s_from_se_end_in) - 6, Y(STRIP.aff_bottom_in + 4.4), 'Leave a ' + inch(COIL) + ' coil at the panel', 'lab-b', 'end');
   b += yellow(P.c1) + yellow(P.c1b) + yellow(P.c2);
   b += boxAt(F, E1.start, BOX_H, true) + boxAt(F, E2.start, BOX_H, true) + boxAt(F, FR.start, FRIDGE_H, false);
-  b += staple(X(E1.start - 1), Y(BOX_H - 6), true) + staple(X(E2.start), Y(BOX_H - 6), true) + staple(X(FR.start), Y(FRIDGE_H + 7), true);
+  b += staple(X(E1.start + 2.1), Y(BOX_H - 4.5), true) + staple(X(E1.start - 2.1), Y(BOX_H - 7.5), true) + staple(X(E2.start), Y(BOX_H - 6), true) + staple(X(FR.start), Y(FRIDGE_H + 7), true);
   t += T(X(0) - 4, Y(BOX_H + 4.2), 'East 1', 'lab-b', 'end') + T(X(E2.start), Y(BOX_H + 4.2), 'East 2', 'lab-b');
   t += T(X(FR.start) + 10, Y(FRIDGE_H - 1.4), 'Fridge outlet', 'lab-b', 'start');
-  b += badge(X(DROP1), Y(48.5), '1') + badge(X(DROP2), Y(41), '2') + badge(X(30), Y(31.5), '1') + badge(X(62), Y(RUNS.start2), '2');
-  t += T(X(33.6), Y(26.4), 'second cable', 'lab', 'end');
+  /* Circuit 1: its number on the feed from the panel, and "1 · second cable" at the end of the East 1 to East 2 cable,
+     level with it. Circuit 2 carries only its 2. */
+  b += badge(X(DROP1), Y(48.5), '1') + badge(X(DROP2), Y(41), '2') + badge(X(62), Y(RUNS.start2), '2');
+  t += T(X(E2.start + 1.2), Y(30.4), '1 · second cable', 'lab-b', 'end');
   const ny = Y(0) + 26;
   b += line(X(S0) + 4, ny - 5, X(S0) + 34, ny - 5, 'stroke="#6d5a10" stroke-width="7"') + line(X(S0) + 4, ny - 5, X(S0) + 34, ny - 5, 'stroke="#f2c418" stroke-width="4.2"');
   t += T(X(S0) + 42, ny, 'All three cables: ' + CABLE, 'lab-b', 'start');
