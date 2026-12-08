@@ -350,9 +350,10 @@
       fp.id = "u4PinFloatingPill";
       fp.className = "u4-pin-float-pill no-print";
       fp.setAttribute("aria-pressed", state.armed ? "true" : "false");
-      fp.textContent = tr("chip");
-      wireDragAndArmButton(fp);
+      setFloatPillLabel(fp);
+      wireDragAndArmButton(fp, { movable: true });
       document.body.appendChild(fp);
+      restoreFloatPillSpot(fp);
     }
     var topRight = document.querySelector(".u4h-topbar .u4h-nav-right, .u4-doc-topbar .u4-doc-topbar-right, header .preferences");
     if (topRight && !document.getElementById("u4TopbarPinBtn")) {
@@ -696,25 +697,119 @@
     try { rec.start(); } catch (_) { state.listeningPinId = null; renderAllLayers(); }
   }
 
-  function wireDragAndArmButton(btn) {
+  /* The floating pill shows an icon and a label; on a phone (< 480px) only the icon shows (u4-pin-dragger.css),
+     so its name (aria-label / title) keeps the words. */
+  function setFloatPillLabel(fp) {
+    var words = String(tr("chip")).replace(/^\u2295\s*/, "");
+    fp.innerHTML = '<span class="u4-pin-float-ico" aria-hidden="true">\u2295</span><span class="u4-pin-float-lbl">' + esc(words) + "</span>";
+    fp.setAttribute("aria-label", words);
+    fp.title = words;
+  }
+
+  /* The floating pill can be moved out of the way (owner rule: floating controls are draggable and never cover
+     content). A quick drag still drops a pin, as before. Press and hold it (LONG_PRESS_MS) until it lifts, then drag
+     to move it; let go of a long press without moving to put it back in its default spot. The spot is kept per device
+     in localStorage, as a share of the free space, and clamped to the viewport. */
+  var FLOAT_POS_KEY = "u4_pin_float_pos";
+  var LONG_PRESS_MS = 550;
+  function viewportSize() {
+    var de = document.documentElement;
+    return { w: (de && de.clientWidth) || window.innerWidth, h: window.innerHeight || (de && de.clientHeight) };
+  }
+  function placeFloatPill(fp, left, top) {
+    fp.style.right = "auto";
+    fp.style.bottom = "auto";
+    fp.setAttribute("data-moved", "true");
+    var r = fp.getBoundingClientRect(), vp = viewportSize(), pad = 4;
+    var w = r.width || 48, h = r.height || 48;
+    fp.style.left = Math.round(Math.max(pad, Math.min(vp.w - w - pad, left))) + "px";
+    fp.style.top = Math.round(Math.max(pad, Math.min(vp.h - h - pad, top))) + "px";
+  }
+  function placeFloatPillShare(fp, xf, yf) {
+    var r = fp.getBoundingClientRect(), vp = viewportSize();
+    placeFloatPill(fp, xf * Math.max(0, vp.w - (r.width || 48)), yf * Math.max(0, vp.h - (r.height || 48)));
+  }
+  function readFloatPillSpot() {
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(FLOAT_POS_KEY) || "null");
+      if (saved && isFinite(saved.xf) && isFinite(saved.yf)) return saved;
+    } catch (_) {}
+    return null;
+  }
+  function saveFloatPillSpot(fp) {
+    var r = fp.getBoundingClientRect(), vp = viewportSize();
+    var xf = r.left / Math.max(1, vp.w - r.width), yf = r.top / Math.max(1, vp.h - r.height);
+    try {
+      window.localStorage.setItem(FLOAT_POS_KEY, JSON.stringify({
+        xf: Math.max(0, Math.min(1, xf)), yf: Math.max(0, Math.min(1, yf)), left: Math.round(r.left), top: Math.round(r.top)
+      }));
+    } catch (_) {}
+  }
+  function resetFloatPillSpot(fp) {
+    ["left", "top", "right", "bottom"].forEach(function (k) { fp.style[k] = ""; });
+    fp.removeAttribute("data-moved");
+    try { window.localStorage.removeItem(FLOAT_POS_KEY); } catch (_) {}
+  }
+  function restoreFloatPillSpot(fp) {
+    var saved = readFloatPillSpot();
+    if (saved) placeFloatPillShare(fp, saved.xf, saved.yf);
+    if (!window.__u4PinFloatResizeWired) {
+      window.__u4PinFloatResizeWired = true;
+      window.addEventListener("resize", function () {
+        var el = document.getElementById("u4PinFloatingPill");
+        if (!el || el.getAttribute("data-moved") !== "true") return;
+        var s = readFloatPillSpot();
+        if (s) placeFloatPillShare(el, s.xf, s.yf);
+      });
+    }
+  }
+
+  function wireDragAndArmButton(btn, opts) {
     if (!btn || btn.dataset.u4PinWired === "1") return;
     btn.dataset.u4PinWired = "1";
+    var movable = !!(opts && opts.movable);
 
     var dragging = false;
     var moved = false;
     var startX = 0;
     var startY = 0;
+    var lifted = false;
+    var startLeft = 0;
+    var startTop = 0;
+    var holdTimer = null;
+
+    function clearHold() {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+    }
 
     btn.addEventListener("pointerdown", function (ev) {
       if (ev.button && ev.button !== 0) return;
       ev.preventDefault();
       dragging = true;
       moved = false;
+      lifted = false;
       startX = ev.clientX;
       startY = ev.clientY;
       ensureGlobalChrome();
       try { btn.setPointerCapture(ev.pointerId); } catch (_) {}
+      clearHold();
+      if (movable) {
+        var r0 = btn.getBoundingClientRect();
+        startLeft = r0.left;
+        startTop = r0.top;
+        holdTimer = setTimeout(function () {
+          holdTimer = null;
+          if (!dragging || moved) return;
+          lifted = true;
+          btn.classList.add("is-lifted");
+        }, LONG_PRESS_MS);
+      }
     });
+
+    if (movable) {
+      /* A long press must not open the phone's own menu. */
+      btn.addEventListener("contextmenu", function (ev) { if (dragging || lifted) ev.preventDefault(); });
+    }
 
     btn.addEventListener("pointermove", function (ev) {
       if (!dragging) return;
@@ -722,6 +817,13 @@
       var dy = ev.clientY - startY;
       if (!moved && Math.hypot(dx, dy) > 6) {
         moved = true;
+        clearHold();
+      }
+      if (moved && lifted) {
+        /* Held first: this drag moves the button itself. */
+        btn.classList.add("is-moving");
+        placeFloatPill(btn, startLeft + dx, startTop + dy);
+        return;
       }
       if (moved) {
         var g = document.getElementById("u4PinGhost");
@@ -736,9 +838,18 @@
     function finishPointer(ev, cancelled) {
       if (!dragging) return;
       dragging = false;
+      clearHold();
       try { btn.releasePointerCapture(ev.pointerId); } catch (_) {}
       var g = document.getElementById("u4PinGhost");
       if (g) g.classList.remove("is-active");
+      if (lifted) {
+        lifted = false;
+        btn.classList.remove("is-lifted");
+        btn.classList.remove("is-moving");
+        if (moved) saveFloatPillSpot(btn);
+        else if (!cancelled) resetFloatPillSpot(btn);
+        return;
+      }
       if (cancelled) return;
       if (moved) {
         dropPinAnywhere(ev.clientX, ev.clientY, null);
@@ -895,7 +1006,7 @@
       var curLangCode = getLang();
       var fp = document.getElementById("u4PinFloatingPill");
       if (fp) {
-        fp.textContent = tr("chip");
+        setFloatPillLabel(fp);
         fp.dataset.lang = curLangCode;
       }
       var tb = document.getElementById("u4TopbarPinBtn");

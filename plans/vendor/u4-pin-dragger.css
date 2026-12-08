@@ -106,6 +106,17 @@ html[data-theme="dark"] .u4-pin-float-pill.is-armed {
   box-shadow: 0 3px 12px rgba(18, 22, 24, 0.18);
 }
 
+.u4-pin-float-pill {
+  -webkit-touch-callout: none;
+}
+
+/* Held (long press): the pill lifts and the next drag moves it instead of dropping a pin. */
+.u4-pin-float-pill.is-lifted {
+  cursor: grabbing;
+  border-style: solid;
+  box-shadow: 0 0 0 3px var(--crimson-soft, #f9e6e4), 0 8px 20px rgba(18, 22, 24, 0.28);
+}
+
 @media (max-width: 760px) {
   #u4TopbarPinBtn.u4-pin-topbar-btn {
     order: 8;
@@ -430,4 +441,37 @@ body.u4-mode-human:has(.u4h-topbar) .u4-pin-float-pill {
 body.u4-mode-human .u4-pin-bar,
 .u4h-app .u4-pin-bar {
   display: none !important;
+}
+
+/* Phone (< 480px): the floating pill is an icon-only 48px button docked bottom-right, stacked 8px above the
+   Live Voice / AI launcher (12px + 48px + 8px from the bottom), or in its place when that launcher is not on the
+   page. Its name (aria-label / title) keeps the words. Static pages without the launcher get bottom room for it,
+   so the last content can scroll clear. At 480px and above nothing changes. */
+@media screen and (max-width: 479.98px) {
+  .u4-pin-float-pill {
+    right: 12px;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    min-height: 48px;
+    padding: 0;
+    gap: 0;
+    font-size: 22px;
+  }
+  .u4-pin-float-pill .u4-pin-float-lbl {
+    display: none;
+  }
+  .u4-pin-float-pill .u4-pin-float-ico {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+  }
+  body:not(:has(> .u4-live-ai-root .u4-lai-dock)) .u4-pin-float-pill {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  body:not(.u4-mode-human):not(:has(> .u4-live-ai-root)):has(> .u4-pin-float-pill) {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
 }

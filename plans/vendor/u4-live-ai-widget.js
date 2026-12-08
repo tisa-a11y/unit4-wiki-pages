@@ -290,6 +290,12 @@
     if (mini) mini.hidden = !state.liveActive || state.open;
     if (pill) pill.setAttribute("aria-expanded", state.open ? "true" : "false");
     if (pillLbl) pillLbl.textContent = L("Live Voice / AI", "Voz en Vivo / IA", "Живой Голос / ИИ");
+    if (pill) {
+      /* On a phone (< 480px) the launcher shows only its icon; its name keeps the words. */
+      var pillName = L("Live Voice / AI", "Voz en Vivo / IA", "Живой Голос / ИИ");
+      pill.setAttribute("aria-label", pillName);
+      pill.title = pillName;
+    }
     if (badge) badge.textContent = state.liveConnecting ? "..." : (state.liveActive ? "LIVE" : L("VOICE", "VOZ", "ГОЛОС"));
     if (titleEl) titleEl.textContent = L("Live Voice & AI · Unit 4", "Voz en Vivo e IA · Unidad 4", "Живой Голос и ИИ · Кв. 4");
     if (closeBtn) closeBtn.setAttribute("aria-label", L("Close AI Helper", "Cerrar ayuda IA", "Закрыть ИИ-помощник"));
@@ -1443,6 +1449,134 @@
     } catch (_) {}
   }
 
+  /* The floating launcher can be dragged out of the way of the page (owner rule: floating controls are draggable
+     and never cover content). A press that moves less than DRAG_SLOP px stays a tap and opens the helper. A drag moves
+     the launcher; the spot is kept per device in localStorage (as a share of the free space, so it stays on the same
+     side when the phone turns) and clamped to the viewport on load and on resize. Press and hold (LONG_PRESS_MS)
+     without moving puts it back in its default spot. The panel, the mini-bar and every other behaviour are unchanged. */
+  var DOCK_POS_KEY = "u4_lai_dock_pos";
+  var DRAG_SLOP = 6;
+  var LONG_PRESS_MS = 550;
+  var dockDrag = { suppressClick: false };
+  function viewportSize() {
+    var de = document.documentElement;
+    return { w: (de && de.clientWidth) || window.innerWidth, h: window.innerHeight || (de && de.clientHeight) };
+  }
+  function liftDock(dock) {
+    dock.style.position = "fixed";
+    dock.style.right = "auto";
+    dock.style.bottom = "auto";
+    dock.style.zIndex = "90";
+    dock.setAttribute("data-moved", "true");
+  }
+  function placeDock(dock, left, top) {
+    /* Lift it out first (fixed, sized to the pill), then measure and clamp to the viewport. */
+    liftDock(dock);
+    var r = dock.getBoundingClientRect(), vp = viewportSize(), pad = 4;
+    var w = r.width || 48, h = r.height || 48;
+    var x = Math.max(pad, Math.min(vp.w - w - pad, left));
+    var y = Math.max(pad, Math.min(vp.h - h - pad, top));
+    dock.style.left = Math.round(x) + "px";
+    dock.style.top = Math.round(y) + "px";
+    return { left: x, top: y, w: w, h: h, vw: vp.w, vh: vp.h };
+  }
+  function placeDockShare(dock, xf, yf) {
+    liftDock(dock);
+    var r = dock.getBoundingClientRect(), vp = viewportSize();
+    placeDock(dock, xf * Math.max(0, vp.w - (r.width || 48)), yf * Math.max(0, vp.h - (r.height || 48)));
+  }
+  function saveDockPos(dock) {
+    var r = dock.getBoundingClientRect(), vp = viewportSize();
+    var xf = r.left / Math.max(1, vp.w - r.width), yf = r.top / Math.max(1, vp.h - r.height);
+    try {
+      window.localStorage.setItem(DOCK_POS_KEY, JSON.stringify({
+        xf: Math.max(0, Math.min(1, xf)), yf: Math.max(0, Math.min(1, yf)), left: Math.round(r.left), top: Math.round(r.top)
+      }));
+    } catch (_) {}
+  }
+  function readDockPos() {
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(DOCK_POS_KEY) || "null");
+      if (saved && isFinite(saved.xf) && isFinite(saved.yf)) return saved;
+    } catch (_) {}
+    return null;
+  }
+  function resetDock(dock) {
+    ["position", "left", "top", "right", "bottom", "zIndex"].forEach(function (k) { dock.style[k] = ""; });
+    dock.removeAttribute("data-moved");
+    try { window.localStorage.removeItem(DOCK_POS_KEY); } catch (_) {}
+  }
+  function wireDockDrag(dock, pill) {
+    if (!dock || !pill || !window.PointerEvent) return;
+    var saved = readDockPos();
+    if (saved) placeDockShare(dock, saved.xf, saved.yf);
+    var start = null;
+    function clearHold() {
+      if (start && start.holdTimer) { clearTimeout(start.holdTimer); start.holdTimer = null; }
+      dock.classList.remove("is-held");
+    }
+    pill.addEventListener("pointerdown", function (ev) {
+      if (ev.button !== undefined && ev.button !== 0) return;
+      var r = dock.getBoundingClientRect();
+      start = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, left: r.left, top: r.top, moved: false, held: false, holdTimer: null };
+      var mine = start;
+      mine.holdTimer = setTimeout(function () {
+        if (start !== mine || mine.moved) return;
+        mine.held = true;
+        dock.classList.add("is-held");
+      }, LONG_PRESS_MS);
+    });
+    /* A long press must not open the phone's own menu or select the label. */
+    pill.addEventListener("contextmenu", function (ev) { if (start || dockDrag.suppressClick) ev.preventDefault(); });
+    /* Moves and the release are read on the window: a quick drag leaves the pill before the first move arrives. */
+    window.addEventListener("pointermove", function (ev) {
+      if (!start || ev.pointerId !== start.id) return;
+      var dx = ev.clientX - start.x, dy = ev.clientY - start.y;
+      if (!start.moved && Math.sqrt(dx * dx + dy * dy) <= DRAG_SLOP) return;
+      if (!start.moved) {
+        start.moved = true;
+        clearHold();
+        /* On a phone plan page the dock is a full-width bar: lift it out at the pill's own spot first, so it moves as the pill. */
+        if (dock.getAttribute("data-moved") !== "true") {
+          var pr = pill.getBoundingClientRect();
+          placeDock(dock, pr.left, pr.top);
+        }
+        var nr = dock.getBoundingClientRect();
+        start.left = nr.left; start.top = nr.top;
+        try { pill.setPointerCapture(ev.pointerId); } catch (_) {}
+        dock.classList.add("is-dragging");
+      }
+      ev.preventDefault();
+      placeDock(dock, start.left + dx, start.top + dy);
+    });
+    function end(ev) {
+      if (!start || (ev && ev.pointerId !== start.id)) return;
+      var was = start;
+      clearHold();
+      start = null;
+      if (ev && ev.type === "pointercancel") { dock.classList.remove("is-dragging"); if (was.moved) saveDockPos(dock); return; }
+      if (was.moved) {
+        dock.classList.remove("is-dragging");
+        saveDockPos(dock);
+      } else if (was.held) {
+        resetDock(dock);
+      } else {
+        return; /* A plain tap: the click handler opens the helper as before. */
+      }
+      /* A drag or a long press is not a tap: it does not open the helper. */
+      dockDrag.suppressClick = true;
+      setTimeout(function () { dockDrag.suppressClick = false; }, 450);
+    }
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+    window.addEventListener("resize", function () {
+      if (dock.getAttribute("data-moved") !== "true") return;
+      var s = readDockPos();
+      if (s) placeDockShare(dock, s.xf, s.yf);
+      else { var r = dock.getBoundingClientRect(); placeDock(dock, r.left, r.top); }
+    });
+  }
+
   function mount() {
     if (isEmbedded) return; /* Persistent parent wiki shell owns the single Live AI UI! */
     if (document.getElementById("u4LiveAiRoot")) return;
@@ -1526,10 +1660,13 @@
       }
     }
 
-    document.getElementById("u4LaiPill").addEventListener("click", function () {
+    document.getElementById("u4LaiPill").addEventListener("click", function (ev) {
+      /* A drag or a long press that just ended is not a tap: it moved or reset the launcher, it does not open the helper. */
+      if (dockDrag.suppressClick) { dockDrag.suppressClick = false; ev.preventDefault(); return; }
       if (state.open) { state.open = false; syncUi(); }
       else openDialog();
     });
+    wireDockDrag(document.getElementById("u4LaiDock"), document.getElementById("u4LaiPill"));
 
     document.getElementById("u4LaiCloseBtn").addEventListener("click", function () {
       state.open = false;
