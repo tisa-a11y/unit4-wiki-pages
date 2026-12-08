@@ -1,0 +1,1587 @@
+{
+  "schema_version": "2.1.0",
+  "plan_id": "bathroom-wainscot",
+  "revision": "R5",
+  "issue_date": "2026-12-07",
+  "bead_id": "unit4-ctj",
+  "branch": "feat/bathroom-wainscot-20261207",
+  "publication_state": "HELD_STAGED_FOR_OWNER_REVIEW",
+  "governing_spec": "bathroom/SPEC.md",
+  "address": {
+    "en": "1231 11th Avenue · Unit 4 Bathroom · San Francisco, CA",
+    "es": "1231 11th Avenue · Baño Unidad 4 · San Francisco, CA"
+  },
+  "titles": {
+    "builder": {
+      "en": "Unit 4 Bathroom — 43\" Primed Pine Wainscot (9-1/2\" Base, Zero Crown), Casing & Door Builder Plan (Rev R5)",
+      "es": "Baño Unidad 4 — Plan Constructivo de Lambrín de Pino de 43\" (Base 9-1/2\", Sin Cornisa), Chambranas y Puerta (Rev R5)"
+    },
+    "diy": {
+      "en": "Unit 4 Bathroom — Step-by-Step 43\" Primed Pine Wainscot (9-1/2\" Base, Zero Crown) Teaching Guide (Rev R5)",
+      "es": "Baño Unidad 4 — Guía Práctica Paso a Paso de Lambrín de Pino de 43\" (Base 9-1/2\", Sin Cornisa) (Rev R5)"
+    }
+  },
+  "skills_loaded": [
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/plan-producer/SKILL.md",
+      "version": "2026-12-06-r2"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/unit4-plan-producer/SKILL.md",
+      "version": "2026-12-07-r1"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/builder-drawings/SKILL.md",
+      "version": "2026-12-06-r3"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/millwork-paneling-moulding/SKILL.md",
+      "version": "2026-12-04-r3"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/unit4-interactive-plan-builder/SKILL.md",
+      "version": "2026-12-07-r1"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/unit4-ux-ui-and-usability/SKILL.md",
+      "version": "2026-12-04-r4"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/verification-before-completion/SKILL.md",
+      "version": "2026-12-07-r8"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/trade-carpentry/SKILL.md",
+      "version": "2026-12-04-r1"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/trade-painting-finishes/SKILL.md",
+      "version": "2026-11-30-r2"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/trade-drywall-plaster/SKILL.md",
+      "version": "2026-12-04-r1"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/unit4-tile-and-waterproofing/SKILL.md",
+      "version": "2026-12-04-r3"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/trade-tile/SKILL.md",
+      "version": "2026-12-04-r2"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/unit4-electrical-specialist/SKILL.md",
+      "version": "2026-11-30-r6"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/trade-electrical/SKILL.md",
+      "version": "2026-12-03-r2"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/sf-code-check/SKILL.md",
+      "version": "2026-12-04-r3"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/interior-designer/SKILL.md",
+      "version": "2026-12-04-r2"
+    },
+    {
+      "path": "/Users/tisavo/Agent-Skills/skills/renovation-governing-docs/SKILL.md",
+      "version": "2026-12-04-r2"
+    }
+  ],
+  "specialist_briefs_and_calculators": {
+    "briefs_hydrated": [
+      "millwork-paneling-moulding",
+      "architectural-paint-and-color",
+      "drywall-edwardian-plaster-and-acoustics",
+      "tile-setting-and-porcelain-fabrication",
+      "pre-closein-and-field-verification"
+    ],
+    "calculator_receipts": {
+      "west_45_5_bays": {
+        "gross_wall_in": 45.5,
+        "bays": 3,
+        "stile_w_in": 2.5,
+        "bay_width_in": 11.8333,
+        "width_16th_in": 11.8125,
+        "center_bay_16th_in": 11.875,
+        "closure_within_16th": true
+      },
+      "east_47_125_bays": {
+        "gross_wall_in": 47.125,
+        "bays": 3,
+        "stile_w_in": 2.5,
+        "bay_width_in": 12.375,
+        "closure_within_16th": true
+      },
+      "south_32_625_2bay": {
+        "gross_wall_in": 32.625,
+        "bays": 2,
+        "stile_w_in": 2.5,
+        "bay_width_in": 12.5625,
+        "closure_within_16th": true
+      },
+      "south_27_125_1bay_alt": {
+        "gross_wall_in": 27.125,
+        "bays": 1,
+        "stile_w_in": 2.5,
+        "bay_width_in": 22.125,
+        "closure_within_16th": true
+      },
+      "south_27_125_2bay_alt": {
+        "gross_wall_in": 27.125,
+        "bays": 2,
+        "stile_w_in": 2.5,
+        "bay_width_in": 9.8125,
+        "closure_within_16th": true
+      },
+      "sticks_27_125_pine_stiles": {
+        "pieces": "27.125x12",
+        "stock_in": 96.0,
+        "kerf_in": 0.125,
+        "end_trim_in": 0.5,
+        "sticks_needed": 4,
+        "pieces_plus_kerfs_in": 81.625,
+        "offcut_per_stick_in": 13.875
+      },
+      "bead_west_bay_pine_8167": {
+        "pieces": "27.125x2,11.875x2",
+        "stock_in": 96.0,
+        "pieces_plus_kerfs_in": 78.375,
+        "offcut_in": 17.125
+      },
+      "bead_east_bay_pine_8167": {
+        "pieces": "27.125x2,12.375x2",
+        "stock_in": 96.0,
+        "pieces_plus_kerfs_in": 79.375,
+        "offcut_in": 16.125
+      },
+      "bead_south_2bay_pine_8167": {
+        "pieces": "27.125x2,12.5625x2",
+        "stock_in": 96.0,
+        "pieces_plus_kerfs_in": 79.75,
+        "offcut_in": 15.75
+      },
+      "jb_bath_cec_314_16": {
+        "c12": 10,
+        "egcs": 5,
+        "box_volume_cu_in": 42.0,
+        "total_required_cu_in": 25.31,
+        "spare_cu_in": 16.69,
+        "passes": true
+      },
+      "drywall_ga214_glancing_light": {
+        "new_gypsum_board_in": 0.5,
+        "hardiebacker_in": 0.42,
+        "stud_shims": 0,
+        "recommended_ga214_finish_level": 5
+      },
+      "wet_stop_tile_43in": {
+        "span_in": 43.0,
+        "measured_tile_h_in": 2.94,
+        "joint_in": 0.0625,
+        "total_courses": 15,
+        "starter_cut_in": 1.97,
+        "top_cut_in": 1.935,
+        "passes_all_sliver_gates": true
+      },
+      "enamel_spread_120sqft_2coats": {
+        "net_area_sqft": 120.0,
+        "coats": 2,
+        "exact_gallons": 0.75,
+        "purchase_whole_gallons": 1
+      }
+    }
+  },
+  "open_wall_gate_h1": {
+    "ruling_ids": [
+      "RUL-20261207-36",
+      "RUL-20261207-38",
+      "JB-BATH 2026-12-07 21:09 PT"
+    ],
+    "banner_en": "STEP-1 OPEN-WALL GATE (BEFORE CLOSING OR WAINSCOTING BATHROOM WALL): Rough in Hallway horizontal outlet H1 (in the 4\" band above the 9-1/2\" Hallway baseboard on hallway Face L) and run its YELLOW 12/2 (20A) cable straight up the still-open Bathroom wall to attic JB-BATH on shared Bathroom Circuit #13 (5× 12/2 = 25.31 / 42.0 cu in PASS; protect attic run with 1×2 wood furring cable guard strips per CEC 334.23, 0 roof screws; add 1/16\" nail plates and CBC 718.2 top-plate firestop; electrician to confirm shared-circuit code note & LINE/LOAD tie-in at Dining Subpanel BR120).",
+    "banner_es": "COMPUERTA PASO 1 DE MURO ABIERTO (ANTES DE CERRAR O LAMBRINAR EL MURO DEL BAÑO): Instalar la caja horizontal H1 del Pasillo (en la franja de 4\" sobre el rodapié de 9-1/2\" en Cara L del pasillo) y subir su cable AMARILLO 12/2 (20A) por el muro aún abierto del Baño directo a la caja de ático JB-BATH del Circuito #13 (5× 12/2 = 25.31 / 42.0 pulg³ APROBADO; proteger en ático con listones guarda-cable de madera 1×2 según CEC 334.23, 0 tornillos al techo; colocar placas anticlavos de 1/16\" y sello cortafuego CBC 718.2; electricista confirma nota de código y conexión en Subtablero del Comedor BR120)."
+  },
+  "locked_decisions": [
+    {
+      "id": "L1",
+      "ruling": "RUL-20261207-31, RUL-20261207-40",
+      "item_en": "9-1/2\" Primed Solid Pine Baseboard & 100% 3/4\" Pine",
+      "item_es": "Rodapié Pino Sólido Imprimado de 9-1/2\" y 100% Pino 3/4\"",
+      "detail_en": "3 dry walls use true 9-1/2\"×3/4\" primed solid pine base on 1/8\" shims (#5093 silicone LAST), 27-1/8\" 1×3 stiles, 1×6 top rail, 3/4\"×1-1/2\" cap @ 43.00\" AFF & #8167 pine bead (0 MDF; NOT 9-1/4\" 1×10).",
+      "detail_es": "3 muros secos llevan base pino sólido 9-1/2\"×3/4\" real sobre calzas 1/8\" (silicona #5093 AL FINAL), montantes 1×3 de 27-1/8\", riel 1×6, nariz 3/4\"×1-1/2\" a 43.00\" SNPT y pino #8167 (0 MDF; NO 1×10 de 9-1/4\")."
+    },
+    {
+      "id": "L2",
+      "ruling": "RUL-20261207-40",
+      "item_en": "Zero Ceiling Crown Molding (0 LF)",
+      "item_es": "Sin Cornisa de Techo (0 PL)",
+      "detail_en": "No perimeter ceiling crown molding in Bathroom (0 LF crown locked per owner Dec 7 ruling).",
+      "detail_es": "Sin cornisa perimetral en el techo del Baño (0 pies lineales de cornisa confirmado por la propietaria el 7 dic)."
+    },
+    {
+      "id": "L3",
+      "ruling": "RUL-20261207-36, -38 + 21:09 PT",
+      "item_en": "Hallway H1 -> attic JB-BATH before close-in",
+      "item_es": "Contacto H1 Pasillo -> JB-BATH antes de cerrar",
+      "detail_en": "Rough in Hallway horizontal outlet H1 (4\" band above 9-1/2\" Hallway base) and pull YELLOW 12/2 up open Bathroom wall to attic JB-BATH (#13, 25.31 / 42.0 cu in PASS, Wago 221-415).",
+      "detail_es": "Instalar caja horizontal H1 del Pasillo (franja de 4\" sobre base de 9-1/2\") y subir AMARILLO 12/2 por muro abierto a JB-BATH (#13, 25.31 / 42.0 pulg³ APROBADO, Wago 221-415)."
+    },
+    {
+      "id": "L4",
+      "ruling": "2026-11-24 / 2026-12-06",
+      "item_en": "1×6 Pine Window Casing, 28\" Outward Door & Surface B19",
+      "item_es": "Ventana Pino 1×6, Puerta 28\" Afuera y B19 Superficial",
+      "detail_en": "Wet window uses solid primed pine 1×6 (0 MDF, 0 tile in casing, 43.00\" sill). 28\"×1-3/8\" door swings outward (W hinges, E latch). Surface B19 (W117828521) on 2×6 blocking. 0 metal; 0 dimmers.",
+      "detail_es": "Ventana en pino sólido 1×6 (0 MDF, 0 azulejo en marco, repisa 43.00\"). Puerta 28\"×1-3/8\" abre afuera (bisagra O, chapa E). Botiquín B19 (W117828521) superficial. 0 metal; 0 atenuadores."
+    },
+    {
+      "id": "L5",
+      "ruling": "RUL-20261207-31 (Parks -24)",
+      "item_en": "Toilet position & pull/reset check PARKED",
+      "item_es": "Posición y retiro/reinstalación de inodoro EN ESPERA",
+      "detail_en": "Toilet position, tank width, and the pull-and-reset check (RUL-20261207-24) are parked for later check per Dec 7 owner ruling.",
+      "detail_es": "La posición del inodoro, ancho del tanque y revisión de retiro/reinstalación (RUL-20261207-24) quedan en espera para verificación posterior (7 dic)."
+    }
+  ],
+  "open_decisions": [
+    {
+      "id": "O1",
+      "ruling": "SPEC.md Pre-Cut Gate",
+      "status": "OPEN",
+      "item_en": "3 pre-cut field clear spans (after 1×6 casings & 35\" tile stops)",
+      "item_es": "3 claros reales en obra antes de cortar (tras chambranas 1×6 y topes 35\")",
+      "drawn_en": "Hold cutting 18 pine sticks until 1×6 casings, J-01 furring & 35\" bullnose stops are set: West = ____ in. (~45-1/2\"), East = ____ in. (~47-1/8\"), South pier = ____ in. (32-5/8\" 2-bay vs ≈25\"–27-1/8\" 1-bay).",
+      "drawn_es": "No cortar los 18 tramos hasta instalar chambranas 1×6, J-01 y bullnose 35\": Oeste = ____ pulg. (~45-1/2\"), Este = ____ pulg. (~47-1/8\"), Mocheta Sur = ____ pulg. (32-5/8\" 2-tab vs ≈25\"–27-1/8\" 1-tab)."
+    },
+    {
+      "id": "O2",
+      "ruling": "RUL-20261207-06, -13",
+      "status": "OPEN",
+      "item_en": "Exact white color-drench paint shade & sheen ladder",
+      "item_es": "Tono exacto de blanco y escala de brillos",
+      "drawn_en": "One-white color drench locked across walls, trim & ceiling; exact white shade and sheen percentages (Bath Matte walls + waterborne alkyd Satin/Semi-Gloss pine trim) remain open for owner sample check.",
+      "drawn_es": "Esquema monocromático blanco fijo en muros, madera y techo; tono exacto de blanco y brillos (Mate antihongos en muro + esmalte alquídico Satinado/Semibrillante en pino) abiertos a muestra."
+    },
+    {
+      "id": "O3",
+      "ruling": "IMG_0792 & IMG_0795 Dec 4 Check",
+      "status": "OPEN",
+      "item_en": "IMG_0792 recessed B19 & IMG_0795 BSW casing clearance",
+      "item_es": "Revisión en obra IMG_0792 (B19) e IMG_0795 (BSW)",
+      "drawn_en": "Confirm recessed cabinet in Dec 4 IMG_0792 was removed for surface B19 blocking, verify B20-L/R symmetry, and tape East jamb to BSW 2-gang box (____ in.) so 1×6 pine casing clears cover plate.",
+      "drawn_es": "Confirmar retiro del gabinete empotrado en IMG_0792 (4 dic) para B19 superficial, verificar simetría B20-L/R y medir jamba Este a caja doble BSW (____ pulg.) para librar chambrana 1×6."
+    }
+  ],
+  "room_geometry": {
+    "width_ew_in": 72.125,
+    "length_ns_in": 82.125,
+    "north_backer_annotation_in": 69.3125,
+    "wet_tile_stop_ns_in": 35.0,
+    "wet_tile_top_aff_in": 93.25,
+    "wainscot_cap_aff_in": 43.0,
+    "crown_lf": 0,
+    "tub": {
+      "model": "Kohler K-1821",
+      "length_in": 66.0,
+      "width_in": 32.0,
+      "rim_aff_in": 22.0,
+      "rim_subfloor_in": 23.75,
+      "buildup_t_ref_in": 1.75
+    },
+    "door": {
+      "slab_w_in": 28.0,
+      "slab_thk_in": 1.375,
+      "swing": "outward_to_hallway",
+      "hinge_jamb": "West",
+      "latch_jamb": "East",
+      "casing_nominal": "1×6 solid primed pine (5-1/4\" to 5-1/2\")",
+      "jamb_reveal_in": 0.1875,
+      "slab_gap_in": 0.125
+    },
+    "furring_j01": {
+      "thickness_in": 1.625,
+      "span_ns_in": [
+        35.0,
+        82.125
+      ],
+      "purpose_en": "Converts 12\" bare-framing drain center to 10\" finished toilet rough-in",
+      "purpose_es": "Convierte centro de drenaje de 12\" en bastidor a 10\" terminado"
+    },
+    "vertical_stack": {
+      "shim_in": 0.125,
+      "base_wood_h_in": 9.5,
+      "base_top_aff_in": 9.625,
+      "stile_h_in": 27.125,
+      "stile_top_aff_in": 36.75,
+      "top_rail_h_in": 5.5,
+      "top_rail_top_aff_in": 42.25,
+      "cap_thk_in": 0.75,
+      "cap_depth_in": 1.5,
+      "cap_overhang_in": 0.75,
+      "cap_top_aff_in": 43.0,
+      "closure_equation": "1/8\" shim + 9-1/2\" pine base + 27-1/8\" pine stile + 5-1/2\" 1×6 pine rail + 3/4\" pine cap = 43.00\" AFF"
+    },
+    "locked_pine_moulding": {
+      "board_thk_in": 0.75,
+      "board_label": "3/4\" (0.75\") S4S Primed Solid Pine (LOCKED RUL-20261207-40)",
+      "bead_profile": "#8167 Solid Pine Panel Moulding",
+      "bead_sku": "#5018073083",
+      "bead_face_w_in": 1.0625,
+      "bead_proj_in": 0.75,
+      "double_face_deduct_in": 2.125,
+      "outer_clear_h_in": 27.125,
+      "inner_sight_h_in": 25.0
+    }
+  },
+  "walls": {
+    "west": {
+      "id": "west",
+      "facing": "West",
+      "left_cardinal": "South",
+      "right_cardinal": "North",
+      "tape_zero_en": "South 1×6 pine door casing edge (0.00\")",
+      "tape_zero_es": "Canto Sur de chambrana 1×6 de pino (0.00\")",
+      "tape_end_en": "North 43\" wood windowsill / 35\" wet-tile bullnose stop (45-1/2\" nom.)",
+      "tape_end_es": "Repisa Norte de madera a 43\" / tope bullnose húmedo a 35\" (45-1/2\" nom.)",
+      "measure_boundary": "clear_between_casings",
+      "provenance": "owner-reported 2026-11-24 (to field-verify after 1×6 casings)",
+      "span_in": 45.5,
+      "centerline_in": 22.75,
+      "bays_count": 3,
+      "stiles_count": 4,
+      "stile_w_in": 2.5,
+      "outer_bay_side_in": 11.8125,
+      "outer_bay_center_in": 11.875,
+      "inner_sight_side_in": 9.6875,
+      "inner_sight_center_in": 9.75,
+      "inner_sight_h_in": 25.0,
+      "stiles": [
+        {
+          "id": "W-S1",
+          "x0": 0.0,
+          "x1": 2.5,
+          "label_frac": "0\" – 2-1/2\"",
+          "stick": "#03"
+        },
+        {
+          "id": "W-S2",
+          "x0": 14.3125,
+          "x1": 16.8125,
+          "label_frac": "14-5/16\" – 16-13/16\"",
+          "stick": "#03"
+        },
+        {
+          "id": "W-S3",
+          "x0": 28.6875,
+          "x1": 31.1875,
+          "label_frac": "28-11/16\" – 31-3/16\"",
+          "stick": "#03"
+        },
+        {
+          "id": "W-S4",
+          "x0": 43.0,
+          "x1": 45.5,
+          "label_frac": "43\" – 45-1/2\"",
+          "stick": "#04"
+        }
+      ],
+      "bays": [
+        {
+          "id": "W-B1",
+          "x0": 2.5,
+          "x1": 14.3125,
+          "outer_frac": "11-13/16\"",
+          "inner_frac": "9-11/16\"",
+          "inner_h_frac": "25\"",
+          "stick": "#09"
+        },
+        {
+          "id": "W-B2",
+          "x0": 16.8125,
+          "x1": 28.6875,
+          "outer_frac": "11-7/8\"",
+          "inner_frac": "9-3/4\"",
+          "inner_h_frac": "25\"",
+          "stick": "#10"
+        },
+        {
+          "id": "W-B3",
+          "x0": 31.1875,
+          "x1": 43.0,
+          "outer_frac": "11-13/16\"",
+          "inner_frac": "9-11/16\"",
+          "inner_h_frac": "25\"",
+          "stick": "#11"
+        }
+      ],
+      "fixtures": {
+        "b19": {
+          "w_in": 15.75,
+          "h_in": 23.62,
+          "d_in": 3.54,
+          "x0": 14.875,
+          "x1": 30.625,
+          "y0_aff": 50.0,
+          "y1_aff": 73.62,
+          "sku": "Wayfair W117828521"
+        },
+        "b20_r_south": {
+          "x_in": 7.5,
+          "y_aff": 65.0,
+          "w_in": 5.0,
+          "h_in": 16.0,
+          "sku": "Evelien W009505111"
+        },
+        "b20_l_north": {
+          "x_in": 38.0,
+          "y_aff": 65.0,
+          "w_in": 5.0,
+          "h_in": 16.0,
+          "sku": "Evelien W009505111"
+        },
+        "v1_gfci": {
+          "x_in": 13.5,
+          "y_aff": 48.0
+        },
+        "pedestal_zone": {
+          "cx_in": 22.75,
+          "w_in": 24.0,
+          "h_aff": 34.0
+        }
+      }
+    },
+    "east": {
+      "id": "east",
+      "facing": "East",
+      "left_cardinal": "North",
+      "right_cardinal": "South",
+      "tape_zero_en": "35.00\" Run C wet-tile surface bullnose stop (+ 1/8\" #5077 silicone gap = dry 0.00\")",
+      "tape_zero_es": "Tope bullnose húmedo Tramo C a 35.00\" (+ junta 1/8\" silicona #5077 = 0.00\" seco)",
+      "tape_end_en": "South SE inside corner over J-01 1-5/8\" furring (82-1/8\" room y = 47-1/8\" dry span)",
+      "tape_end_es": "Esquina interior SE sobre engrosado J-01 de 1-5/8\" (y=82-1/8\" = 47-1/8\" tramo seco)",
+      "measure_boundary": "to_casing_edge",
+      "provenance": "plan-derived over J-01 furring (to field-verify after 35\" bullnose stop)",
+      "span_in": 47.125,
+      "room_y_offset_in": 35.0,
+      "bays_count": 3,
+      "stiles_count": 4,
+      "stile_w_in": 2.5,
+      "outer_bay_in": 12.375,
+      "inner_sight_in": 10.25,
+      "inner_sight_h_in": 25.0,
+      "stiles": [
+        {
+          "id": "E-S1",
+          "x0": 0.0,
+          "x1": 2.5,
+          "label_frac": "0\" – 2-1/2\"",
+          "room_y_frac": "35\" – 37-1/2\"",
+          "stick": "#05"
+        },
+        {
+          "id": "E-S2",
+          "x0": 14.875,
+          "x1": 17.375,
+          "label_frac": "14-7/8\" – 17-3/8\"",
+          "room_y_frac": "49-7/8\" – 52-3/8\"",
+          "stick": "#05"
+        },
+        {
+          "id": "E-S3",
+          "x0": 29.75,
+          "x1": 32.25,
+          "label_frac": "29-3/4\" – 32-1/4\"",
+          "room_y_frac": "64-3/4\" – 67-1/4\"",
+          "stick": "#06"
+        },
+        {
+          "id": "E-S4",
+          "x0": 44.625,
+          "x1": 47.125,
+          "label_frac": "44-5/8\" – 47-1/8\"",
+          "room_y_frac": "79-5/8\" – 82-1/8\"",
+          "stick": "#06"
+        }
+      ],
+      "bays": [
+        {
+          "id": "E-B1",
+          "x0": 2.5,
+          "x1": 14.875,
+          "outer_frac": "12-3/8\"",
+          "inner_frac": "10-1/4\"",
+          "inner_h_frac": "25\"",
+          "stick": "#12"
+        },
+        {
+          "id": "E-B2",
+          "x0": 17.375,
+          "x1": 29.75,
+          "outer_frac": "12-3/8\"",
+          "inner_frac": "10-1/4\"",
+          "inner_h_frac": "25\"",
+          "stick": "#13"
+        },
+        {
+          "id": "E-B3",
+          "x0": 32.25,
+          "x1": 44.625,
+          "outer_frac": "12-3/8\"",
+          "inner_frac": "10-1/4\"",
+          "inner_h_frac": "25\"",
+          "stick": "#14"
+        }
+      ],
+      "fixtures": {
+        "wc_10in": {
+          "rel_cx_in": 23.5625,
+          "room_y_in": 58.5625,
+          "w_in": 16.5,
+          "h_aff": 29.5
+        },
+        "t1_gfci": {
+          "rel_cx_in": 38.4375,
+          "room_y_in": 73.4375,
+          "y_aff": 13.0,
+          "cec_rule": "CEC 314.20 0\" flush box extender in wood; >36\" from tub rim"
+        }
+      }
+    },
+    "south": {
+      "id": "south",
+      "facing": "South",
+      "left_cardinal": "East",
+      "right_cardinal": "West",
+      "full_wall_in": 72.125,
+      "tape_zero_en": "East SE inside corner (0.00\")",
+      "tape_zero_es": "Esquina interior Este SE (0.00\")",
+      "tape_end_en": "East edge of 1×6 solid pine door casing (~32-5/8\" rough assumed vs. ≈25\"–27-1/8\" clear OPEN)",
+      "tape_end_es": "Canto Este de chambrana 1×6 de pino (~32-5/8\" bruto asumido vs. ≈25\"–27-1/8\" libre ABIERTO)",
+      "measure_boundary": "to_outer_casing",
+      "provenance": "plan-derived / OPEN pending pre-cut casing tape check",
+      "span_drawn_in": 32.625,
+      "bays_drawn_count": 2,
+      "stiles_drawn_count": 3,
+      "stile_w_in": 2.5,
+      "outer_bay_drawn_in": 12.5625,
+      "inner_sight_drawn_in": 10.4375,
+      "inner_sight_h_in": 25.0,
+      "stiles_drawn": [
+        {
+          "id": "S-S1",
+          "x0": 0.0,
+          "x1": 2.5,
+          "label_frac": "0\" – 2-1/2\"",
+          "stick": "#04"
+        },
+        {
+          "id": "S-S2",
+          "x0": 15.0625,
+          "x1": 17.5625,
+          "label_frac": "15-1/16\" – 17-9/16\"",
+          "stick": "#04"
+        },
+        {
+          "id": "S-S3",
+          "x0": 30.125,
+          "x1": 32.625,
+          "label_frac": "30-1/8\" – 32-5/8\"",
+          "stick": "#05"
+        }
+      ],
+      "bays_drawn": [
+        {
+          "id": "S-B1",
+          "x0": 2.5,
+          "x1": 15.0625,
+          "outer_frac": "12-9/16\"",
+          "inner_frac": "10-7/16\"",
+          "inner_h_frac": "25\"",
+          "stick": "#15"
+        },
+        {
+          "id": "S-B2",
+          "x0": 17.5625,
+          "x1": 30.125,
+          "outer_frac": "12-9/16\"",
+          "inner_frac": "10-7/16\"",
+          "inner_h_frac": "25\"",
+          "stick": "#16"
+        }
+      ],
+      "alternates": {
+        "alt_1bay_27_125": {
+          "clear_span_in": 27.125,
+          "bays": 1,
+          "stiles": 2,
+          "outer_bay_in": 22.125,
+          "outer_frac": "22-1/8\"",
+          "inner_frac": "20\"",
+          "note_25in_outer_frac": "20\""
+        },
+        "alt_2bay_27_125": {
+          "clear_span_in": 27.125,
+          "bays": 2,
+          "stiles": 3,
+          "outer_bay_in": 9.8125,
+          "outer_frac": "9-13/16\"",
+          "inner_frac": "7-11/16\""
+        }
+      },
+      "fixtures": {
+        "bsw_2gang": {
+          "x_spec_from_se_in": 16.3125,
+          "y_aff": 48.0,
+          "switches": "Gang 1: Title 24 §160.5(a) non-dimming vacancy ON/OFF (BLT); Gang 2: 15A/20A paddle ON/OFF (B20-L/R); 0 dimmers"
+        }
+      }
+    }
+  },
+  "se_corner_math": {
+    "board_thk_locked_frac": "3/4\"",
+    "unadjusted_problem_en": "Nailing two 2-1/2\" (1×3) pine stiles directly into an inside 90° corner covers 3/4\" of the first stile, leaving a lopsided 1-3/4\" visible face on East vs. 2-1/2\" on South.",
+    "unadjusted_problem_es": "Clavar dos montantes 1×3 (2-1/2\") de pino directo en esquina interior de 90° tapa 3/4\" del primero, dejando 1-3/4\" visibles al Este contra 2-1/2\" al Sur.",
+    "method_a_full_2_5": {
+      "underlapped_pine_w_in": 3.25,
+      "underlapped_pine_frac": "3-1/4\"",
+      "overlapping_w_frac": "2-1/2\"",
+      "visible_both_faces_frac": "2-1/2\"",
+      "stock_source_en": "Rip 3-1/4\" × 27-1/8\" corner stile E-S4 from Stick #02's 62-3/4\" 9-1/2\" pine baseboard offcut (or 1×4 pine) — zero extra sticks!",
+      "stock_source_es": "Hilo de 3-1/4\" × 27-1/8\" para E-S4 sacado del sobrante de 62-3/4\" del Tramo #02 (base pino 9-1/2\") — ¡cero tramos extra!"
+    },
+    "method_b_matched_1_75": {
+      "underlapped_w_frac": "2-1/2\"",
+      "overlapping_pine_rip_frac": "1-3/4\"",
+      "visible_both_faces_pine_frac": "1-3/4\"",
+      "stock_source_en": "Rip overlapping stile S-S1 narrower by 3/4\" so both visible corner faces match at 1-3/4\".",
+      "stock_source_es": "Rebajar el montante S-S1 en 3/4\" para que ambas caras visibles midan exactamente 1-3/4\"."
+    }
+  },
+  "sticks_18_schedule": [
+    {
+      "no": "#01",
+      "group": "base",
+      "type_en": "9-1/2\"×3/4\"×96\" Pine Base",
+      "type_es": "Base Pino 9-1/2\"×3/4\"×96\"",
+      "cuts": [
+        {
+          "len_in": 47.125,
+          "label_en": "47-1/8\" East Base",
+          "label_es": "47-1/8\" Base Este"
+        },
+        {
+          "len_in": 45.5,
+          "label_en": "45-1/2\" West Base",
+          "label_es": "45-1/2\" Base Oeste"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.25,
+      "used_in": 93.375,
+      "offcut_in": 2.625,
+      "offcut_frac": "2-5/8\""
+    },
+    {
+      "no": "#02",
+      "group": "base",
+      "type_en": "9-1/2\"×3/4\"×96\" Base + Rips",
+      "type_es": "Base Pino 9-1/2\" + Nariz",
+      "cuts": [
+        {
+          "len_in": 32.625,
+          "label_en": "32-5/8\" South Base",
+          "label_es": "32-5/8\" Base Sur"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.125,
+      "used_in": 33.25,
+      "offcut_in": 62.75,
+      "offcut_frac": "62-3/4\" (yields 1-1/2\" cap rips + 3-1/4\" SE stile)"
+    },
+    {
+      "no": "#03",
+      "group": "stile",
+      "type_en": "1×3×96\" Pine Stiles",
+      "type_es": "Montantes Pino 1×3×96\"",
+      "cuts": [
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\" W-S1",
+          "label_es": "27-1/8\" W-S1"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\" W-S2",
+          "label_es": "27-1/8\" W-S2"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\" W-S3",
+          "label_es": "27-1/8\" W-S3"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.375,
+      "used_in": 82.25,
+      "offcut_in": 13.75,
+      "offcut_frac": "13-3/4\""
+    },
+    {
+      "no": "#04",
+      "group": "stile",
+      "type_en": "1×3×96\" Pine Stiles",
+      "type_es": "Montantes Pino 1×3×96\"",
+      "cuts": [
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\" W-S4",
+          "label_es": "27-1/8\" W-S4"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\" S-S1",
+          "label_es": "27-1/8\" S-S1"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\" S-S2",
+          "label_es": "27-1/8\" S-S2"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.375,
+      "used_in": 82.25,
+      "offcut_in": 13.75,
+      "offcut_frac": "13-3/4\""
+    },
+    {
+      "no": "#05",
+      "group": "stile",
+      "type_en": "1×3×96\" Pine Stiles",
+      "type_es": "Montantes Pino 1×3×96\"",
+      "cuts": [
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\" S-S3*",
+          "label_es": "27-1/8\" S-S3*"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\" E-S1",
+          "label_es": "27-1/8\" E-S1"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\" E-S2",
+          "label_es": "27-1/8\" E-S2"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.375,
+      "used_in": 82.25,
+      "offcut_in": 13.75,
+      "offcut_frac": "13-3/4\""
+    },
+    {
+      "no": "#06",
+      "group": "stile",
+      "type_en": "1×3×96\" Pine Stiles",
+      "type_es": "Montantes Pino 1×3×96\"",
+      "cuts": [
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\" E-S3",
+          "label_es": "27-1/8\" E-S3"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\" E-S4",
+          "label_es": "27-1/8\" E-S4"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\" SPARE #12",
+          "label_es": "27-1/8\" REP. #12"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.375,
+      "used_in": 82.25,
+      "offcut_in": 13.75,
+      "offcut_frac": "13-3/4\""
+    },
+    {
+      "no": "#07",
+      "group": "rail",
+      "type_en": "1×6×96\" Pine Top Rail",
+      "type_es": "Riel Sup. Pino 1×6×96\"",
+      "cuts": [
+        {
+          "len_in": 47.125,
+          "label_en": "47-1/8\" East Rail",
+          "label_es": "47-1/8\" Riel Este"
+        },
+        {
+          "len_in": 45.5,
+          "label_en": "45-1/2\" West Rail",
+          "label_es": "45-1/2\" Riel Oeste"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.25,
+      "used_in": 93.375,
+      "offcut_in": 2.625,
+      "offcut_frac": "2-5/8\""
+    },
+    {
+      "no": "#08",
+      "group": "rail",
+      "type_en": "1×6×96\" Pine Rail + Cap",
+      "type_es": "Riel Pino 1×6 + Nariz",
+      "cuts": [
+        {
+          "len_in": 32.625,
+          "label_en": "32-5/8\" South Rail",
+          "label_es": "32-5/8\" Riel Sur"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.125,
+      "used_in": 33.25,
+      "offcut_in": 62.75,
+      "offcut_frac": "62-3/4\" (yields 1-1/2\" cap nose rips)"
+    },
+    {
+      "no": "#09",
+      "group": "bead",
+      "type_en": "#8167 Pine Bead W-B1",
+      "type_es": "Junquillo Pino #8167 W-B1",
+      "cuts": [
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 11.8125,
+          "label_en": "11-13/16\"H",
+          "label_es": "11-13/16\"H"
+        },
+        {
+          "len_in": 11.8125,
+          "label_en": "11-13/16\"H",
+          "label_es": "11-13/16\"H"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 78.875,
+      "offcut_in": 17.125,
+      "offcut_frac": "17-1/8\""
+    },
+    {
+      "no": "#10",
+      "group": "bead",
+      "type_en": "#8167 Pine Bead W-B2",
+      "type_es": "Junquillo Pino #8167 W-B2",
+      "cuts": [
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 11.875,
+          "label_en": "11-7/8\"H",
+          "label_es": "11-7/8\"H"
+        },
+        {
+          "len_in": 11.875,
+          "label_en": "11-7/8\"H",
+          "label_es": "11-7/8\"H"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 79.0,
+      "offcut_in": 17.0,
+      "offcut_frac": "17\""
+    },
+    {
+      "no": "#11",
+      "group": "bead",
+      "type_en": "#8167 Pine Bead W-B3",
+      "type_es": "Junquillo Pino #8167 W-B3",
+      "cuts": [
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 11.8125,
+          "label_en": "11-13/16\"H",
+          "label_es": "11-13/16\"H"
+        },
+        {
+          "len_in": 11.8125,
+          "label_en": "11-13/16\"H",
+          "label_es": "11-13/16\"H"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 78.875,
+      "offcut_in": 17.125,
+      "offcut_frac": "17-1/8\""
+    },
+    {
+      "no": "#12",
+      "group": "bead",
+      "type_en": "#8167 Pine Bead E-B1",
+      "type_es": "Junquillo Pino #8167 E-B1",
+      "cuts": [
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 12.375,
+          "label_en": "12-3/8\"H",
+          "label_es": "12-3/8\"H"
+        },
+        {
+          "len_in": 12.375,
+          "label_en": "12-3/8\"H",
+          "label_es": "12-3/8\"H"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 80.0,
+      "offcut_in": 16.0,
+      "offcut_frac": "16\""
+    },
+    {
+      "no": "#13",
+      "group": "bead",
+      "type_en": "#8167 Pine Bead E-B2",
+      "type_es": "Junquillo Pino #8167 E-B2",
+      "cuts": [
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 12.375,
+          "label_en": "12-3/8\"H",
+          "label_es": "12-3/8\"H"
+        },
+        {
+          "len_in": 12.375,
+          "label_en": "12-3/8\"H",
+          "label_es": "12-3/8\"H"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 80.0,
+      "offcut_in": 16.0,
+      "offcut_frac": "16\""
+    },
+    {
+      "no": "#14",
+      "group": "bead",
+      "type_en": "#8167 Pine Bead E-B3",
+      "type_es": "Junquillo Pino #8167 E-B3",
+      "cuts": [
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 12.375,
+          "label_en": "12-3/8\"H",
+          "label_es": "12-3/8\"H"
+        },
+        {
+          "len_in": 12.375,
+          "label_en": "12-3/8\"H",
+          "label_es": "12-3/8\"H"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 80.0,
+      "offcut_in": 16.0,
+      "offcut_frac": "16\""
+    },
+    {
+      "no": "#15",
+      "group": "bead",
+      "type_en": "#8167 Pine Bead S-B1",
+      "type_es": "Junquillo Pino #8167 S-B1",
+      "cuts": [
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 12.5625,
+          "label_en": "12-9/16\"H",
+          "label_es": "12-9/16\"H"
+        },
+        {
+          "len_in": 12.5625,
+          "label_en": "12-9/16\"H",
+          "label_es": "12-9/16\"H"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 80.375,
+      "offcut_in": 15.625,
+      "offcut_frac": "15-5/8\""
+    },
+    {
+      "no": "#16",
+      "group": "bead",
+      "type_en": "#8167 Pine Bead S-B2*",
+      "type_es": "Junquillo Pino #8167 S-B2*",
+      "cuts": [
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 27.125,
+          "label_en": "27-1/8\"V 45°",
+          "label_es": "27-1/8\"V 45°"
+        },
+        {
+          "len_in": 12.5625,
+          "label_en": "12-9/16\"H",
+          "label_es": "12-9/16\"H"
+        },
+        {
+          "len_in": 12.5625,
+          "label_en": "12-9/16\"H",
+          "label_es": "12-9/16\"H"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 80.375,
+      "offcut_in": 15.625,
+      "offcut_frac": "15-5/8\" (22-1/8\"H if 1-bay)"
+    },
+    {
+      "no": "#17",
+      "group": "cove",
+      "type_en": "#8167 Under-Cap Cove",
+      "type_es": "Moldura Pino Bajo Tapa",
+      "cuts": [
+        {
+          "len_in": 47.125,
+          "label_en": "47-1/8\" East Cove",
+          "label_es": "47-1/8\" Moldura Este"
+        },
+        {
+          "len_in": 45.5,
+          "label_en": "45-1/2\" West Cove",
+          "label_es": "45-1/2\" Moldura Oeste"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.25,
+      "used_in": 93.375,
+      "offcut_in": 2.625,
+      "offcut_frac": "2-5/8\""
+    },
+    {
+      "no": "#18",
+      "group": "cove",
+      "type_en": "#8167 Under-Cap Cove",
+      "type_es": "Moldura Pino Bajo Tapa",
+      "cuts": [
+        {
+          "len_in": 32.625,
+          "label_en": "32-5/8\" South Cove",
+          "label_es": "32-5/8\" Mold. Sur"
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.125,
+      "used_in": 33.25,
+      "offcut_in": 62.75,
+      "offcut_frac": "62-3/4\" SPARE"
+    }
+  ],
+  "materials_schedule": [
+    {
+      "code": "01",
+      "item_en": "LOCKED 9-1/2\"×3/4\" Flat Primed Solid Pine Baseboard × 96\" (#01–#02)",
+      "item_es": "Rodapié Plano FIJO Pino Sólido Imprimado 9-1/2\"×3/4\" × 96\" (#01–#02)",
+      "sku_en": "True 9-1/2\"×3/4\" Pine Base (or rip 1×12 pine; NOT 9-1/4\" 1×10!)",
+      "sku_es": "Base Pino 9-1/2\"×3/4\" real (o de 1×12; ¡NO 1×10 de 9-1/4\"!)",
+      "qty_en": "2 × 8-ft (10.44 LF)",
+      "qty_es": "2 × 8 pies (10.44 PL)",
+      "status_en": "LOCKED Pine / Hold Cut",
+      "status_es": "Pino FIJO / No Cortar"
+    },
+    {
+      "code": "02",
+      "item_en": "LOCKED Primed Solid Pine 1×3×96\" Stiles (2-1/2\" W × 27-1/8\" H · #03–#06)",
+      "item_es": "Montantes FIJOS Pino Sólido 1×3×96\" (2-1/2\" × 27-1/8\" · #03–#06)",
+      "sku_en": "S4S Primed Pine 1×3×96\" (#1000595627 · 0 MDF)",
+      "sku_es": "Pino Sólido S4S 1×3×96\" (#1000595627 · 0 MDF)",
+      "qty_en": "4 × 8-ft (11 + 1 spare)",
+      "qty_es": "4 × 8 pies (11 + 1 rep.)",
+      "status_en": "LOCKED Pine / Hold Cut",
+      "status_es": "Pino FIJO / No Cortar"
+    },
+    {
+      "code": "03",
+      "item_en": "LOCKED Primed Pine 1×6×96\" Top Rail (#07–#08; 1-1/2\" cap from offcuts)",
+      "item_es": "Riel Sup. FIJO Pino Sólido 1×6×96\" (#07–#08; nariz 1-1/2\" de sobras)",
+      "sku_en": "S4S Primed Pine 1×6×96\" (#1001067086 · 0 MDF)",
+      "sku_es": "Pino Sólido S4S 1×6×96\" (#1001067086 · 0 MDF)",
+      "qty_en": "2 × 8-ft (10.44 LF)",
+      "qty_es": "2 × 8 pies (10.44 PL)",
+      "status_en": "LOCKED Pine / Hold Cut",
+      "status_es": "Pino FIJO / No Cortar"
+    },
+    {
+      "code": "04",
+      "item_en": "LOCKED Solid Pine #8167 45° Panel Bead & Under-Cap Cove (#09–#18)",
+      "item_es": "Junquillo a 45° y Moldura Bajo Tapa Pino Sólido #8167 (#09–#18)",
+      "sku_en": "#8167 Solid Pine 1-1/16\"×3/4\" (#5018073083)",
+      "sku_es": "Moldura Pino #8167 1-1/16\"×3/4\" (#5018073083)",
+      "qty_en": "10 × 8-ft (8 bays + 3)",
+      "qty_es": "10 × 8 pies (8 + 3)",
+      "status_en": "LOCKED Pine / Hold Cut",
+      "status_es": "Pino FIJO / No Cortar"
+    },
+    {
+      "code": "05",
+      "item_en": "Wet Frosted Window + 1×6 Solid Pine Casing & 43.00\" Wood Stool",
+      "item_es": "Ventana Esmerilada + Chambrana Pino 1×6 y Repisa 43.00\" (0 MDF)",
+      "sku_en": "Solid Primed Pine 1×6 (5-1/4\"–5-1/2\", 3/16\" reveal)",
+      "sku_es": "Pino Sólido 1×6 (5-1/4\"–5-1/2\", retiro 3/16\")",
+      "qty_en": "1 win + 2 × 8-ft pine",
+      "qty_es": "1 vent + 2 × 8 pies",
+      "status_en": "LOCKED Pine / Pre-Tile",
+      "status_es": "Pino FIJO / Pre-Azulejo"
+    },
+    {
+      "code": "06",
+      "item_en": "28\"×1-3/8\" Outward Door Slab + Jamb & 1×6 Pine Casing (0 Crown)",
+      "item_es": "Puerta 28\"×1-3/8\" Afuera + Marco y Chambrana 1×6 (0 Cornisa)",
+      "sku_en": "Retained 28\" Slab + 1×6 Pine (0 LF Crown RUL-20261207-40)",
+      "sku_es": "Hoja 28\" en Obra + Pino 1×6 (0 Cornisa RUL-20261207-40)",
+      "qty_en": "1 slab + jamb · 0 crown",
+      "qty_es": "1 hoja + marco · 0 cornisa",
+      "status_en": "On Site / 0 Crown",
+      "status_es": "En Obra / 0 Cornisa"
+    },
+    {
+      "code": "07",
+      "item_en": "2×6 B19 Blocking, J-01 1-5/8\" Furring, 1/2\" Mold-Guard & T1 Extender",
+      "item_es": "Bloqueo 2×6 B19, J-01 1-5/8\", Mold-Guard 1/2\" y Extensor Caja T1",
+      "sku_en": "Mold-Guard #313288 + Surface B19 (W117828521) + CEC 314.20 Ext.",
+      "sku_es": "Mold-Guard #313288 + B19 (W117828521) + Extensor CEC 314.20",
+      "qty_en": "2 sheets + 1 extender",
+      "qty_es": "2 hojas + 1 extensor",
+      "status_en": "Delivered / Verify",
+      "status_es": "Entregado / Verificar"
+    },
+    {
+      "code": "08",
+      "item_en": "Coatings First: PVA, Shellac/Oil End-Grain Primer, Acrylic Caulk & Enamel",
+      "item_es": "Pintura Primero: PVA, Goma Laca/Aceite, Acrílico Pintable y Esmalte",
+      "sku_en": "PVA + BIN/Alkyd + Acrylic-Urethane + Alkyd Enamel (white OPEN)",
+      "sku_es": "PVA + BIN/Aceite + Acrílico Pintable + Esmalte (blanco ABIERTO)",
+      "qty_en": "1 qt + 2 tubes + 1 gal",
+      "qty_es": "1 cto + 2 tubos + 1 gal",
+      "status_en": "Shade OPEN / Verify",
+      "status_es": "Tono ABIERTO / Verif."
+    },
+    {
+      "code": "09",
+      "item_en": "1/8\" Composite Shims, 18ga 304/316 SS Brads & 100% Silicone LAST",
+      "item_es": "Calzas Plásticas 1/8\", Clavos Inox 18ga 304/316 y Silicona AL FINAL",
+      "sku_en": "Shims + 18ga SS + Mapesil 100% Silicone #5077 Frost & #5093 Gray",
+      "sku_es": "Calzas + Inox 18ga + Silicona 100% Mapesil #5077 y #5093",
+      "qty_en": "1 pk + 1 box + 5 tubes",
+      "qty_es": "1 paq + 1 caja + 5 tub",
+      "status_en": "Gun Silicone LAST",
+      "status_es": "Silicona AL FINAL"
+    }
+  ],
+  "glossary": [
+    {
+      "term_en": "AFF (Above Finished Floor)",
+      "term_es": "SNPT (Sobre Nivel de Piso Terminado)",
+      "def_en": "Height measured straight up from the top surface of the laid floor tile (0.00\").",
+      "def_es": "Altura medida desde la cara superior de la loseta de piso ya instalada (0.00\")."
+    },
+    {
+      "term_en": "Stile",
+      "term_es": "Montante (Stile)",
+      "def_en": "A flat vertical pine trim board (1×3 = 2-1/2\" wide × 27-1/8\" tall) standing between baseboard and top rail.",
+      "def_es": "Tabla vertical de pino (1×3 = 2-1/2\" ancho × 27-1/8\" alto) que sube entre el rodapié de 9-1/2\" y el riel."
+    },
+    {
+      "term_en": "Rail & Cap",
+      "term_es": "Riel Superior y Tapa",
+      "def_en": "The horizontal 1×6 pine board (5-1/2\" rail) and 3/4\"×1-1/2\" cap ledge finishing flush at 43.00\" AFF.",
+      "def_es": "Tabla horizontal 1×6 de pino (riel 5-1/2\") y nariz superior 3/4\"×1-1/2\" que cierran a 43.00\" SNPT."
+    },
+    {
+      "term_en": "Bay",
+      "term_es": "Tablero / Vano (Bay)",
+      "def_en": "One rectangular panel space framed between two vertical stiles.",
+      "def_es": "Cada espacio rectangular enmarcado entre dos montantes verticales."
+    },
+    {
+      "term_en": "Saw Kerf (1/8\")",
+      "term_es": "Sangría de Sierra / Kerf (1/8\")",
+      "def_en": "The 1/8\" thickness of wood chewed into sawdust by the saw blade on every cut.",
+      "def_es": "El grosor de 1/8\" que el disco de la sierra convierte en aserrín en cada corte."
+    },
+    {
+      "term_en": "45° Mitre",
+      "term_es": "Inglete a 45°",
+      "def_en": "An angled corner cut (like a picture frame) where two #8167 pine beads meet cleanly at 90°.",
+      "def_es": "Corte en ángulo a 45° (como marco de cuadro) para unir dos junquillos de pino #8167 a 90°."
+    },
+    {
+      "term_en": "Scribe",
+      "term_es": "Plantillado / Ajuste (Scribe)",
+      "def_en": "Tracing and planing a board edge so it fits tightly against a slightly leaning wall.",
+      "def_es": "Trazar y cepillar el canto de una tabla para ajustarla sin huecos a un muro desplomado."
+    },
+    {
+      "term_en": "Movement Joint / Bond-Breaker",
+      "term_es": "Junta de Movimiento (1/8\")",
+      "def_en": "A clean 1/8\" gap between pine and tile filled LAST with flexible 100% silicone so wood never cracks tile.",
+      "def_es": "Holgura limpia de 1/8\" entre pino y azulejo rellena AL FINAL con silicona 100% flexible."
+    }
+  ],
+  "diy_steps": [
+    {
+      "step_no": 1,
+      "id": "DIY-03",
+      "title_en": "Step 1 — Open-Wall Rough-In Gate (Hallway H1 -> JB-BATH), Blocking, J-01 Furring & Pine Window Casing",
+      "title_es": "Paso 1 — Compuerta de Muro Abierto (H1 Pasillo -> JB-BATH), Bloqueos, Engrosado J-01 y Ventana en Pino",
+      "need_en": [
+        "Hallway H1 horizontal old/new-work box, YELLOW 12/2 (20A) Romex, 1/16\" steel nail plates, intumescent firestop caulk",
+        "1×2 wood furring strips + wood screws into ceiling joists (0 roof screws) for attic JB-BATH cable guards",
+        "2×6 blocking lumber, 1-5/8\" J-01 furring strips, solid primed pine 1×6 window casing (0 MDF), laser/4-ft level"
+      ],
+      "need_es": [
+        "Caja horizontal H1 para Pasillo, cable AMARILLO 12/2 (20A), placas anticlavos de 1/16\", sellador cortafuego intumescente",
+        "Listones de madera 1×2 + tornillos en vigas de cielo (0 tornillos al techo) para guarda-cables hacia JB-BATH",
+        "Madera 2×6 para bloqueos, tiras J-01 de 1-5/8\", chambrana 1×6 de pino sólido imprimado (0 MDF), nivel láser/4 pies"
+      ],
+      "todo_en": [
+        "Rough in Hallway horizontal outlet H1 in the 4\" band above the 9-1/2\" Hallway baseboard on hallway Face L BEFORE closing the Bathroom wall.",
+        "Pull YELLOW 12/2 cable straight up the open stud bay into attic 42.0 cu in metal JB-BATH on Circuit #13 (25.31 / 42.0 cu in PASS); screw 1×2 wood guard strips on attic joists (0 roof screws), add 1/16\" nail plates, and firestop top-plate holes (CBC 718.2).",
+        "Screw 1-5/8\" J-01 furring strips onto East dry studs (35\" to 82-1/8\" S) so the 12\" bare drain rough-in finishes at 10.00\".",
+        "Install solid 2×6 wood blocking for surface cabinet B19 (50\"–73.62\" AFF), pedestal sink, towel hardware, and East y=32\" shower glass.",
+        "Frame and shim the 28\" outward-swing door jamb plumb (West hinges, East latch, 1/8\" even slab gap) and set solid primed pine 1×6 window casing with an even 3/16\" jamb reveal (0 MDF, 0 tile inside casing zone)."
+      ],
+      "todo_es": [
+        "Instalar la caja horizontal H1 del Pasillo en la franja de 4\" sobre el rodapié de 9-1/2\" (Cara L del pasillo) ANTES de cerrar el muro del Baño.",
+        "Subir cable AMARILLO 12/2 por el muro abierto hasta la caja metálica JB-BATH de 42.0 pulg³ en el ático (Circuito #13, 25.31 / 42.0 pulg³ APROBADO); atornillar guarda-cables 1×2 en vigas (0 tornillos al techo), placas de 1/16\" y sello cortafuego CBC 718.2.",
+        "Atornillar tiras J-01 de 1-5/8\" en postes secos del muro Este (35\" a 82-1/8\" S) convirtiendo el drenaje de 12\" a 10.00\" terminados.",
+        "Colocar bloqueos sólidos 2×6 para botiquín superficial B19 (50\"–73.62\" SNPT), lavabo de pedestal, accesorios y cristal fijo (y=32\").",
+        "Plomear el marco de puerta abatible de 28\" hacia afuera (bisagras Oeste, chapa Este, holgura uniforme 1/8\") e instalar chambrana 1×6 de pino sólido en ventana con retiro uniforme de 3/16\" (0 MDF, 0 azulejo en zona de chambrana)."
+      ],
+      "check_en": "Door slab stays still when left half-open (plumb jamb). Tape photo shows H1 cable, nail plates, 2×6 blocking heights, J-01 furring, and 3/16\" pine window reveal before hanging drywall.",
+      "check_es": "La hoja de puerta se queda quieta a medio abrir (marco a plomo). Foto con cinta muestra cable H1, placas anticlavos, bloqueos 2×6, tiras J-01 y retiro 3/16\" en ventana antes de forrar.",
+      "mistake_en": "Closing the Bathroom drywall before fishing Hallway H1's YELLOW 12/2 cable up to JB-BATH, or using MDF casing anywhere in the Bathroom.",
+      "mistake_es": "Cerrar la tablaroca del Baño antes de subir el cable AMARILLO 12/2 de H1 hacia JB-BATH, o usar MDF en cualquier moldura del Baño."
+    },
+    {
+      "step_no": 2,
+      "id": "DIY-04",
+      "title_en": "Step 2 — 1/2\" Mold-Guard Drywall (0 Stud Shims), 35\" Tile Stops & 3 Pre-Cut Tape Checks",
+      "title_es": "Paso 2 — Tablaroca 1/2\" Mold-Guard (0 Calzas), Topes de Azulejo a 35\" y 3 Medidas con Cinta",
+      "need_en": [
+        "1/2\" (0.50\") Mold-Guard drywall (#313288), drywall screws, setting-type joint compound (Easy Sand 45/90), 12\" taping knife",
+        "Pin moisture meter (< 15% target), PVA drywall primer, 220-grit sanding sponge + HEPA vacuum",
+        "25-ft tape measure, blue painter's tape, pencil for writing the 3 clear wall spans on the sheet blanks"
+      ],
+      "need_es": [
+        "Tablaroca 1/2\" (0.50\") Mold-Guard (#313288), tornillos, pasta química de fraguado (Easy Sand 45/90), espátula de 12\"",
+        "Medidor de humedad (< 15% meta), sellador PVA para tablaroca, lija grano 220 + aspiradora HEPA",
+        "Flexómetro de 25 pies, cinta azul y lápiz para anotar los 3 claros libres reales en los espacios en blanco"
+      ],
+      "todo_en": [
+        "Reconcile Dec 4 IMG_0792 on West wall first: confirm the recessed box seen in IMG_0792 is removed for surface-mount B19 (15.75\"×23.62\") and verify B20-L/B20-R 1-1/2\" deep octagon boxes sit symmetrically at x=7-1/2\" & x=38\" (65\" AFF).",
+        "Hang 1/2\" Mold-Guard drywall directly on studs/J-01 furring with ZERO stud shims where 0.50\" drywall meets 0.42\" HardieBacker (0 LF ceiling crown — finish wall-to-ceiling corner cleanly at GA-214 Level 5).",
+        "Feather the 0.08\" (~1/16\") step 10\"–12\" wide onto the dry side using chemical setting mud (Easy Sand 45/90 — dries reliably in cool 52–60°F SF air) to GA-214 Level 5 smoothness under grazing window light. Verify < 15% moisture, prime with PVA sealer, and sand lightly with 220-grit.",
+        "Wait until 1×6 door/window pine casings and the 35\" East/West AO 0025 2\"×6\" surface bullnose tile stops are set.",
+        "Measure and write in all 3 clear spans before touching the saw: West = ____ in. (~45-1/2\"), East = ____ in. (~47-1/8\"), South pier = ____ in. (~32-5/8\" rough vs. ≈25\"–27-1/8\" clear), plus East jamb-to-BSW box = ____ in."
+      ],
+      "todo_es": [
+        "Conciliar primero IMG_0792 (4 dic) en muro Oeste: confirmar retiro del gabinete empotrado para B19 superficial (15.75\"×23.62\") y simetría de cajas octagonales profundas (1-1/2\") B20-L/B20-R en x=7-1/2\" y x=38\" (65\" SNPT).",
+        "Instalar tablaroca Mold-Guard de 1/2\" directo sobre postes/J-01 con CERO calzas donde 0.50\" topa con HardieBacker de 0.42\" (0 cornisa de techo: rematar encuentro muro-techo limpio a Nivel 5).",
+        "Desvanecer el escalón de 0.08\" (~1/16\") de 10\" a 12\" hacia el lado seco con pasta química (Easy Sand 45/90 para clima fresco 52–60°F) a Nivel 5 GA-214 bajo luz rasante de ventana. Verificar < 15% humedad, sellar con PVA y lijar con grano 220.",
+        "Esperar a tener colocadas las chambranas 1×6 de pino y los topes verticales bullnose AO 0025 2\"×6\" a 35\" Este y Oeste.",
+        "Medir con cinta y anotar los 3 claros reales antes de cortar madera: Oeste = ____ pulg., Este = ____ pulg., Mocheta Sur = ____ pulg., y jamba Este a caja BSW = ____ pulg."
+      ],
+      "check_en": "6-ft straightedge across the 35\" drywall-to-tile transition shows no ridge, wall-to-ceiling joint is crisp (0 crown), moisture reads < 15%, and all 3 clear-span blanks are filled in.",
+      "check_es": "Regla de 6 pies sobre la junta de 35\" sin lomo visible, encuentro muro-techo limpio (0 cornisa), humedad < 15% y los 3 claros reales anotados.",
+      "mistake_en": "Shimming drywall studs out to match tile (creates proud casing steps), or pre-cutting the 18 pine sticks from nominal numbers before casings and 35\" tile stops are installed.",
+      "mistake_es": "Calzar postes de tablaroca (desplaza chambranas), o cortar los 18 tramos de pino usando medidas nominales antes de instalar chambranas y topes de azulejo a 35\"."
+    },
+    {
+      "step_no": 3,
+      "id": "DIY-05",
+      "title_en": "Step 3 — Saw Setup, 18-Stick × 96\" Primed Pine Cut Map & 2-Coat End-Grain Sealing Before Nailing",
+      "title_es": "Paso 3 — Ajuste de Ingletadora, Mapa de Corte de 18 Tramos × 96\" en Pino y Sellado de Cantos (2 Manos)",
+      "need_en": [
+        "10\" or 12\" sliding mitre saw with fine 80-tooth finish blade (1/8\" kerf) + stop block",
+        "All 18 LOCKED 3/4\" S4S primed solid pine 96\" sticks (2× true 9-1/2\" base, 4× 1×3 stiles, 2× 1×6 rails, 10× #8167 pine bead/cove — ZERO MDF!)",
+        "1 quart pigmented shellac primer (Zinsser BIN) or oil/alkyd wood primer, disposable bristle brush, drying rack"
+      ],
+      "need_es": [
+        "Sierra de inglete de 10\" o 12\" con disco fino de 80 dientes (sangría/kerf de 1/8\") y tope repetitivo",
+        "Los 18 tramos FIJOS de 96\" en pino sólido imprimado de 3/4\" (2× base real 9-1/2\", 4× montantes 1×3, 2× rieles 1×6, 10× pino #8167 — ¡CERO MDF!)",
+        "1 cuarto de primario de goma laca pigmentada (Zinsser BIN) o aceite/alquídico, brocha y caballetes de secado"
+      ],
+      "todo_en": [
+        "Verify baseboard stock measures a true 9-1/2\" tall × 3/4\" thick BEFORE cutting (standard nominal 1×10 S4S is only 9-1/4\" — use true 9-1/2\" primed pine baseboard stock or rip 1×12 S4S pine to 9-1/2\").",
+        "Square-trim 1/2\" (0.50\") off each rough factory stick end before measuring. Allow 1/8\" (0.125\") saw kerf per cut — cut longest pieces first (#01 & #07 pair 47-1/8\" East + 45-1/2\" West = 93-3/8\" w/ trim & kerfs <= 96\").",
+        "Cut 12 stiles @ 27-1/8\" H (11 needed + 1 full spare #12) from Sticks #03–#06 (3 per stick = 82-1/4\" w/ trim & kerfs -> 13-3/4\" offcut). Rip the three 3/4\"×1-1/2\" cap noses (and 3-1/4\" SE corner stile in Method A) from the 62-3/4\" offcuts of Sticks #02 and #08 so Sticks #07–#08 stay full 5-1/2\" rails.",
+        "Label the back of every cut piece in pencil (W-S1..W-S4, E-S1..E-S4, S-S1..S-S3, bay beads #09–#16).",
+        "BEFORE NAILING A SINGLE BOARD: brush 2 full coats of pigmented shellac or oil/alkyd primer onto every cut end, bottom baseboard edge, back-bevel, and electrical box cutout."
+      ],
+      "todo_es": [
+        "Verificar que el rodapié mida realmente 9-1/2\" de alto × 3/4\" de espesor ANTES de cortar (la tabla nominal 1×10 mide solo 9-1/4\": usar base pino de 9-1/2\" reales o sacar hilo de 9-1/2\" de pino 1×12).",
+        "Escuadrar 1/2\" (0.50\") de la punta de fábrica antes de medir. Descontar 1/8\" (0.125\") de sangría (kerf) por corte; cortar primero tramos largos (#01 y #07 juntan 47-1/8\" Este + 45-1/2\" Oeste = 93-3/8\" <= 96\").",
+        "Cortar 12 montantes @ 27-1/8\" (11 requeridos + 1 repuesto #12) de los Tramos #03–#06 (3 por tramo = 82-1/4\" -> sobrante 13-3/4\"). Sacar las tres tiras de nariz de 3/4\"×1-1/2\" (y montante SE de 3-1/4\" en Método A) de los sobrantes de 62-3/4\" de #02 y #08 para conservar rieles completos de 5-1/2\".",
+        "Marcar por detrás cada pieza con lápiz (W-S1..W-S4, E-S1..E-S4, S-S1..S-S3, junquillos #09–#16).",
+        "ANTES DE CLAVAR NINGUNA PIEZA: aplicar 2 manos completas de primario goma laca o aceite en todos los cortes transversales, canto inferior del rodapié y recortes eléctricos."
+      ],
+      "check_en": "Baseboard measures a true 9-1/2\" tall, stiles measure 27-1/8\" tall, every cut end shows an opaque 2-coat shellac/oil seal before entering the Bathroom, and Stick #06 yields Spare Stile #12.",
+      "check_es": "El rodapié mide 9-1/2\" reales, montantes miden 27-1/8\", todos los cantos cortados tienen sello blanco opaco de 2 manos antes de entrar al Baño, y el Tramo #06 entrega el Repuesto #12.",
+      "mistake_en": "Accidentally buying 9-1/4\" nominal 1×10 instead of true 9-1/2\" pine base (leaves a 1/4\" gap!), or nailing raw unprimed pine ends where bathroom moisture wicks into end-grain.",
+      "mistake_es": "Comprar por error tabla 1×10 de 9-1/4\" en lugar de base real de 9-1/2\" (¡deja faltante de 1/4\"!), o clavar cantos de pino sin sellar."
+    },
+    {
+      "step_no": 4,
+      "id": "DIY-06",
+      "title_en": "Step 4 — Shoot 43.00\" Windowsill Level Datum & Set 9-1/2\" Pine Baseboard on 1/8\" Floor Shims",
+      "title_es": "Paso 4 — Trazar Nivel Maestro a 43.00\" desde la Repisa y Asentar Base de Pino de 9-1/2\" sobre Calzas de 1/8\"",
+      "need_en": [
+        "Cross-line laser level (or 4-ft bubble level), sharp pencil, stud finder",
+        "1/8\" composite/plastic horseshoe or flat shims (spaced every 16\" at stud marks)",
+        "Pre-sealed 9-1/2\"×3/4\" primed solid pine baseboards (#01–#02), construction adhesive, 18ga finish nailer + 2\" Type 304/316 stainless brads"
+      ],
+      "need_es": [
+        "Nivel láser de línea cruzada (o nivel de burbuja de 4 pies), lápiz fino, detector de postes",
+        "Calzas plásticas/compuestas de 1/8\" (colocadas cada 16\" frente a cada poste)",
+        "Rodapiés de pino sólido pre-sellados de 9-1/2\"×3/4\" (#01–#02), adhesivo de montaje, clavadora 18ga + clavos inox Tipo 304/316 de 2\""
+      ],
+      "todo_en": [
+        "Hook your tape onto the laid Calacatta Gem floor tile (0.00\" AFF) at the West window and verify the top flush line of the wood window stool at 43.00\" AFF.",
+        "Set your laser level to that exact 43.00\" West windowsill datum and project a continuous level line across the West, South, and East dry walls. Mark all stud centers above 43\" so pencil marks stay visible.",
+        "Place 1/8\" composite shims flat on the floor tile every 16\" along all 3 dry walls. Never rest wood directly on bathroom tile.",
+        "Set the pre-primed 9-1/2\" pine baseboard on the 1/8\" shims (top lands at 9-5/8\" AFF). Check against your 43.00\" laser line: measure down 33-3/8\" from 43.00\" to confirm 9-5/8\" top of base (27-1/8\" stile + 5-1/2\" rail + 3/4\" cap = 33-3/8\"!); plane/scribe high spots if tile slopes > 1/16\".",
+        "Run a light bead of construction adhesive on the back and fasten baseboard into studs (and East J-01 furring) with two 18ga stainless brads per stud, recessing shims 3/16\" back for final silicone."
+      ],
+      "todo_es": [
+        "Apoyar la cinta sobre la loseta instalada Calacatta Gem (0.00\" SNPT) en la ventana Oeste y confirmar el enrase superior con la repisa de madera a 43.00\" SNPT.",
+        "Nivelar el láser exactamente en esa referencia de 43.00\" de la repisa Oeste y proyectar la línea continua sobre los muros Oeste, Sur y Este. Marcar centros de postes arriba de 43\".",
+        "Colocar calzas plásticas de 1/8\" sobre la loseta cada 16\" en los 3 muros secos. Nunca apoyar pino directo sobre el piso.",
+        "Asentar el rodapié de pino de 9-1/2\" sobre las calzas de 1/8\" (el canto superior queda a 9-5/8\" SNPT). Verificar midiendo 33-3/8\" hacia abajo desde el láser de 43.00\" (27-1/8\" montante + 5-1/2\" riel + 3/4\" tapa = 33-3/8\"!); cepillar si el piso varía > 1/16\".",
+        "Aplicar cordón fino de adhesivo al reverso y fijar a postes (y tiras J-01 al Este) con dos clavos inox 18ga por poste, dejando las calzas remetidas 3/16\" para silicona al final."
+      ],
+      "check_en": "A spare 1/8\" shim slides smoothly along the bottom floor gap under all 3 baseboards, and distance from top of 9-1/2\" baseboard (9-5/8\" AFF) up to the 43.00\" laser line reads an exact uniform 33-3/8\".",
+      "check_es": "Una calza suelta de 1/8\" corre libre bajo los 3 rodapiés, y la medida desde el canto superior del rodapié (9-5/8\" SNPT) hasta el láser de 43.00\" es uniforme en 33-3/8\".",
+      "mistake_en": "Using plain carbon-steel brads (which rust and bleed brown spots through white bathroom enamel) or caulking the 1/8\" bottom gap now before painting.",
+      "mistake_es": "Usar clavos de acero común (se oxidan y manchan de café el esmalte blanco en baños) o sellar la junta inferior de 1/8\" antes de pintar."
+    },
+    {
+      "step_no": 5,
+      "id": "DIY-07",
+      "title_en": "Step 5 — West Sink Wall (3 Bays, CL = 22-3/4\") & East Toilet Wall (3 Bays, CEC 314.20 Flush T1 Box)",
+      "title_es": "Paso 5 — Muro Oeste Lavabo (3 Tableros, Eje 22-3/4\") y Muro Este Inodoro (3 Tableros, Caja T1 a Ras)",
+      "need_en": [
+        "1×6 pine top rails (#07) and pre-sealed 27-1/8\" 1×3 pine stiles W-S1..W-S4 & E-S1..E-S4 (#03–#06), 1/8\" tile-gap spacers",
+        "2-ft level, tape measure, 18ga stainless brads + construction adhesive",
+        "UL-listed 1-gang box extender for East bidet GFCI box T1 (13\" AFF, above the 9-5/8\" baseboard top!)"
+      ],
+      "need_es": [
+        "Rieles superiores pino 1×6 (#07) y montantes pino 1×3 de 27-1/8\" W-S1..W-S4 y E-S1..E-S4 (#03–#06), separadores 1/8\"",
+        "Nivel de 2 pies, flexómetro, clavos inox 18ga + adhesivo de montaje",
+        "Extensor de caja eléctrica certificado UL de 1-gang para el contacto GFCI T1 (13\" SNPT, arriba del rodapié de 9-5/8\"!)"
+      ],
+      "todo_en": [
+        "Nail the 5-1/2\" (1×6) pine top rails on West and East walls from 36-3/4\" to 42-1/4\" AFF, holding a clean 1/8\" gap (spacer shim) wherever wood meets the 35\" wet-wall bullnose tile.",
+        "Stand facing West (Left 0\" = South 1×6 door casing; Right = 45-1/2\" sill/tile stop). Mark CL = 22-3/4\" and plumb-install 27-1/8\" stiles W-S1 (0–2-1/2\"), W-S2 (14-5/16–16-13/16\"), W-S3 (28-11/16–31-3/16\"), and W-S4 (43–45-1/2\" w/ 1/8\" tile gap). W-S2 and W-S3 align directly under the 14.88\" and 30.63\" edges of surface cabinet B19!",
+        "Stand facing East (Left 0\" = 35\" Run C bullnose tile stop + 1/8\" spacer; Right = 47-1/8\" SE corner). Install 27-1/8\" stiles E-S1 (0–2-1/2\"), E-S2 (14-7/8–17-3/8\"), E-S3 (29-3/4–32-1/4\"), and E-S4 (44-5/8–47-1/8\", using your SE corner width from Step 6).",
+        "Check vertical bidet GFCI box T1 centered at 13.00\" AFF in East Bay 3 (x = 38-7/16\" from 35\" stop, > 36\" from tub rim): check bottom of cover plate clears the 9-5/8\" baseboard + 1-1/16\" #8167 lower bead (= 10-11/16\" AFF -> vertical plate bottom ~10-3/4\" AFF clears cleanly; verify before nailing lower bead!).",
+        "CODE RULE (CEC 314.20): In combustible pine wainscot, add a listed box extender so T1 sits 0.00\" FLUSH with the finished surface (1/4\" recess is illegal in wood!). Toilet pull/reset check stays parked per Dec 7 owner ruling."
+      ],
+      "todo_es": [
+        "Fijar los rieles superiores 1×6 de pino (5-1/2\") en Oeste y Este de 36-3/4\" a 42-1/4\" SNPT, dejando holgura limpia de 1/8\" donde el pino se acerca al bullnose húmedo de 35\".",
+        "De frente al Oeste (Izq. 0\" = chambrana Sur 1×6; Der. = 45-1/2\" bajo repisa). Marcar Eje CL = 22-3/4\" y plomear montantes de 27-1/8\" W-S1 (0–2-1/2\"), W-S2 (14-5/16–16-13/16\"), W-S3 (28-11/16–31-3/16\") y W-S4 (43–45-1/2\" con junta 1/8\"). ¡W-S2 y W-S3 quedan justo bajo los bordes del botiquín B19!",
+        "De frente al Este (Izq. 0\" = tope bullnose 35\" + calza 1/8\"; Der. = 47-1/8\" esquina SE). Fijar montantes de 27-1/8\" E-S1 (0–2-1/2\"), E-S2 (14-7/8–17-3/8\"), E-S3 (29-3/4–32-1/4\") y E-S4 (44-5/8–47-1/8\", con el ancho SE del Paso 6).",
+        "Revisar caja vertical GFCI T1 centrada a 13.00\" SNPT en Tablero Este 3 (> 36\" de tina): verificar que su placa libre el tope del rodapié de 9-5/8\" + junquillo inferior #8167 de 1-1/16\" (= 10-11/16\" SNPT) antes de clavar el junquillo.",
+        "REGLA DE CÓDIGO (CEC 314.20): En pino combustible, colocar extensor certificado para que la caja T1 quede 0.00\" A RAS con la superficie terminada. Revisión de inodoro en espera (7 dic)."
+      ],
+      "check_en": "All 3 West bays measure equal within 1/16\" around CL = 22-3/4\", all 3 East bays measure 12-3/8\" ± 1/16\", 1/8\" gap is open at both 35\" tile stops, and T1 box face is 0\" flush and clears lower #8167 bead.",
+      "check_es": "Los 3 tableros Oeste miden igual (±1/16\") respecto a CL = 22-3/4\", los 3 tableros Este miden 12-3/8\" ± 1/16\", hay junta de 1/8\" en topes de 35\", y caja T1 está 0\" a ras librando el junquillo.",
+      "mistake_en": "Hard-butting pine stiles tight against the 35\" shower bullnose tile (wood expansion cracks glaze), or leaving T1 electrical box recessed behind combustible wood.",
+      "mistake_es": "Pegar montantes de pino a tope contra el azulejo bullnose de 35\" (la expansión astilla el esmalte), o dejar la caja eléctrica T1 hundida detrás de madera."
+    },
+    {
+      "step_no": 6,
+      "id": "DIY-08",
+      "title_en": "Step 6 — Inside SE Corner 3/4\" Pine Stile Math & South Entry Pier (2-Bay vs. 1-Bay Field Fit)",
+      "title_es": "Paso 6 — Geometría de Esquina Interior SE en Pino 3/4\" y Mocheta Sur (Ajuste de 2 vs. 1 Tablero)",
+      "need_en": [
+        "South 9-1/2\" pine baseboard (#02), South 1×6 top rail (#08), South 27-1/8\" stiles S-S1..S-S3 (#04–#05), table saw or block plane/scribe",
+        "Your recorded South Clear Pier tape reading (____ in. from SE corner to East edge of 1×6 pine door casing)"
+      ],
+      "need_es": [
+        "Rodapié pino Sur 9-1/2\" (#02), riel Sur 1×6 (#08), montantes Sur 27-1/8\" S-S1..S-S3 (#04–#05), sierra de mesa o cepillo",
+        "Lectura real con cinta del claro libre de Mocheta Sur (____ pulg. desde esquina SE al canto Este de chambrana 1×6)"
+      ],
+      "todo_en": [
+        "Build a symmetrical SE inside corner in 3/4\" pine (never nail two raw 2-1/2\" stiles together or East shrinks to 1-3/4\"!): Method A (recommended) — rip East corner stile E-S4 to 3-1/4\" × 27-1/8\" (2-1/2\" + 3/4\") from Stick #02's 62-3/4\" pine offcut so BOTH visible faces read 2-1/2\"; OR Method B — rip overlapping South stile S-S1 to 1-3/4\" so BOTH visible faces read 1-3/4\".",
+        "Scribe the back edge of S-S1 to any out-of-plumb wave in E-S4 so the inside corner closes to a hairline.",
+        "Read your taped South Clear Pier width (from SE corner 0\" to East edge of 1×6 pine door casing, after confirming BSW 2-gang cover-plate clearance at 48\" AFF per IMG_0795):",
+        "If clear pier measures ~31\"–33\" (drawn 32-5/8\" basis): install 3 stiles (S-S1, center S-S2, S-S3) for 2 equal portrait bays (12-9/16\" outer / 10-7/16\"×25\" inner).",
+        "If 1×6 door casing reduces clear pier to ≈25\"–27-1/8\" (OPEN owner confirm): install 2 stiles (S-S1 at corner, S-S2 against door casing) for 1 clean wide bay (22-1/8\" outer / 20\"×25\" inner on 27-1/8\")."
+      ],
+      "todo_es": [
+        "Lograr esquina interior SE simétrica en pino 3/4\" (¡nunca clavar dos tablas de 2-1/2\" sin ajuste o el Este queda de 1-3/4\"!): Método A (recomendado) — sacar E-S4 de 3-1/4\" × 27-1/8\" (2-1/2\" + 3/4\") del sobrante de 62-3/4\" del Tramo #02 para que AMBAS caras visibles midan 2-1/2\"; o Método B — rebajar S-S1 a 1-3/4\" para que AMBAS midan 1-3/4\".",
+        "Plantillar (scribe) el canto de S-S1 contra E-S4 para cerrar la esquina a línea de lápiz fina.",
+        "Usar la medida real del claro libre en Mocheta Sur (de esquina SE 0\" al canto Este de chambrana 1×6, tras confirmar que la placa doble BSW a 48\" SNPT libra la chambrana según IMG_0795):",
+        "Si el claro mide ~31\"–33\" (base dibujada 32-5/8\"): colocar 3 montantes formando 2 tableros iguales (12-9/16\" exterior / 10-7/16\"×25\" libre).",
+        "Si la chambrana 1×6 deja ≈25\"–27-1/8\" libres (confirmar con propietaria): colocar 2 montantes en extremos formando 1 tablero amplio centrado (22-1/8\" exterior / 20\"×25\" libre)."
+      ],
+      "check_en": "Measure both visible stiles meeting at the SE inside corner — left and right visible faces match within 1/32\", and South end stile butts tight to the 1×6 pine door casing.",
+      "check_es": "Medir ambas caras visibles en la esquina interior SE: coinciden dentro de 1/32\", y el montante junto a la puerta topa limpio contra la chambrana 1×6.",
+      "mistake_en": "Forcing 2 tiny narrow bays onto a 25\"–27\" pier without checking casing width first, or crowding the BSW 2-gang switch plate against the 1×6 door casing.",
+      "mistake_es": "Forzar 2 tableros angostos en una mocheta de 25\"–27\" sin descontar antes la chambrana 1×6, o encimar la chambrana sobre la placa doble BSW."
+    },
+    {
+      "step_no": 7,
+      "id": "DIY-09",
+      "title_en": "Step 7 — 45° Mitred #8167 Pine Beads (25\" Inner Sight Height), 43.00\" Cap Nose & 4 Clean Terminations",
+      "title_es": "Paso 7 — Junquillos Pino #8167 a 45° (Paño Libre 25\" Alto), Nariz a 43.00\" y 4 Remates Limpios",
+      "need_en": [
+        "Locked #8167 solid pine bead sticks #09–#16 (1-1/16\"×3/4\"), under-cap cove sticks #17–#18, and 3/4\"×1-1/2\" pine cap-nose strips",
+        "Mitre saw set to dead-on 45.0° (test on two scrap pieces with a carpenter's square first!), wood glue, 18ga/23ga stainless pins"
+      ],
+      "need_es": [
+        "Junquillos pino sólido #8167 #09–#16 (1-1/16\"×3/4\"), molduras bajo tapa #17–#18 y tiras de nariz pino de 3/4\"×1-1/2\"",
+        "Ingletadora calibrada a 45.0° exactos (¡probar antes con dos recortes y escuadra!), pegamento para madera, clavos inox 18ga/23ga"
+      ],
+      "todo_en": [
+        "Measure the exact outer clear width and height (27-1/8\") inside each installed bay before cutting its 4 pine bead pieces — cut long-point-to-long-point equal to the outer clear bay opening.",
+        "Verify your exact inner flat drywall sight opening (Outer Clear − 2 × 1-1/16\" = deduct 2-1/8\" for #8167 pine): sight height is 25.00\" exact, and sight widths are 9-11/16\" West sides (9-3/4\" center), 10-1/4\" East, and 10-7/16\" South 2-bay (or 20.00\" South 1-bay).",
+        "Dab wood glue on each 45° mitre tip, press top and bottom horizontal beads first, then spring the left and right vertical beads into place and pin with 18ga stainless brads every 10\"–12\".",
+        "Set the 3/4\"×1-1/2\" solid pine cap nose (42-1/4\" to 43.00\" AFF) and #8167 under-cap cove (#17–#18), coping the inside SE corner (never raw-mitre an inside corner).",
+        "Finish each cap end cleanly using the 4 termination rules: (a) clip/return 3/4\" cap overhang at 1×6 door casing; (b) align cap 100% flush into the 43.00\" West wood window stool; (c) stop 1/8\" short of 35\" bullnose tile; (d) glue & pin a tiny 45° mitred self-return wedge on any open end."
+      ],
+      "todo_es": [
+        "Medir el ancho y alto interior real (27-1/8\") de cada vano antes de cortar sus 4 junquillos de pino: cortar punta larga a punta larga igual al vano interior.",
+        "Verificar el paño libre visible exacto (Vano − 2 × 1-1/16\" = resta 2-1/8\" en pino #8167): alto libre de 25.00\" exactas, y anchos libres de 9-11/16\" Oeste laterales (9-3/4\" central), 10-1/4\" Este y 10-7/16\" Sur 2-tab (o 20.00\" Sur 1-tab).",
+        "Poner gota de pegamento en cada punta a 45°, presentar primero piezas horizontales superior e inferior, encajar verticales y fijar con clavos inox 18ga cada 10\"–12\".",
+        "Colocar la nariz superior de pino de 3/4\"×1-1/2\" (42-1/4\" a 43.00\" SNPT) y moldura #8167 bajo tapa (#17–#18), haciendo corte copado (cope) en esquina interior SE.",
+        "Ejecutar los 4 remates de extremo: (a) recortar/retornar vuelo de 3/4\" en chambrana 1×6 de puerta; (b) enrasar 1:1 con repisa Oeste a 43.00\"; (c) parar 1/8\" antes del bullnose de 35\"; (d) retorno propio a 45° pegado en extremos libres."
+      ],
+      "check_en": "Run your fingertip across the West 43.00\" windowsill-to-cap joint (flush within 1/32\"), check all 32 corner mitres are tight with zero gaps, and confirm zero raw end-grain shows at the door casing.",
+      "check_es": "Pasar el dedo entre repisa Oeste de 43.00\" y tapa del lambrín (a ras ±1/32\"), revisar los 32 ingletes cerrados sin luz y confirmar cero canto crudo expuesto en puerta.",
+      "mistake_en": "Subtracting a guessed 2\" nominal width instead of #8167's actual 1-1/16\" face width, or leaving square-chopped raw cap overhang sticking out past the 1×6 door casing.",
+      "mistake_es": "Restar 2\" nominales inventados en vez del ancho real 1-1/16\" de #8167, o dejar la nariz cortada recta sobresaliendo de la chambrana 1×6 de la puerta."
+    },
+    {
+      "step_no": 8,
+      "id": "DIY-10",
+      "title_en": "Step 8 — EPA RRP Prep, Enamel-First Coatings Chemistry, 100% Silicone LAST & Quality Walk",
+      "title_es": "Paso 8 — Preparación EPA RRP, Pintura Esmalte PRIMERO, Silicona 100% AL FINAL y Revisión",
+      "need_en": [
+        "Wood filler, 220-grit sanding block + HEPA vacuum (EPA RRP wet-prep rules on pre-1978 painted surfaces > 6 sq ft)",
+        "Paintable elastomeric acrylic-urethane caulk (for wood-to-wood & wood-to-drywall seams ONLY)",
+        "Waterborne alkyd urethane Satin/Semi-Gloss bathroom enamel (white color-drench shade OPEN) + angled sash brush / microfiber mini-roller",
+        "Mapesil T Plus 100% Silicone: #5077 Frost (35\" vertical tile stops) & #5093 Warm Gray (1/8\" floor gap) + painter's tape"
+      ],
+      "need_es": [
+        "Resanador para madera, lija grano 220 + aspiradora HEPA (regla EPA RRP húmeda/HEPA en pintura pre-1978 > 6 pies²)",
+        "Sellador elastomérico acrílico-uretano PINTABLE (SOLO para uniones madera-madera y madera-tablaroca)",
+        "Esmalte alquídico al agua Satinado/Semibrillante para baño (tono blanco ABIERTO) + brocha angular y mini-rodillo microfibra",
+        "Silicona 100% Mapesil T Plus: #5077 Frost (topes verticales de azulejo a 35\") y #5093 Warm Gray (holgura de piso 1/8\")"
+      ],
+      "todo_en": [
+        "PRE-1978 LEAD-SAFE RULE: Whenever disturbing > 6 sq ft of old painted surfaces, use EPA RRP plastic containment, wet-scraping, and HEPA-connected sanding — never dry-sand untested old paint.",
+        "Fill every 18ga brad hole slightly proud, sand flush with 220-grit + HEPA vac, and wipe dust clean (remember: 0 ceiling crown in Bathroom).",
+        "CHEMISTRY RULE #1 (PAINTABLE CAULK FIRST): Gun thin beads of paintable elastomeric acrylic-urethane caulk ONLY on painted wood-to-wood and wood-to-drywall seams. Leave the 1/8\" floor gap and 1/8\" 35\" tile-stop joints COMPLETELY EMPTY for now!",
+        "Apply 2 finish coats of waterborne alkyd urethane Satin/Semi-Gloss bathroom enamel across all pine wainscot, window/door casings, and 28\" door (light 220-grit de-nib between coats; upper dry walls & ceiling get Bath & Spa Matte in the owner's white color-drench shade).",
+        "CHEMISTRY RULE #2 (100% SILICONE ONLY LAST): After enamel cures AND tile grout reaches its data-sheet dry time at 52–60°F room temperature, tape clean edges and gun 100% silicone: #5077 Frost in the 1/8\" wood-to-tile joints and #5093 Warm Gray continuously in the 1/8\" shimmed floor gap. Pull tape immediately while wet."
+      ],
+      "todo_es": [
+        "REGLA PLOMO PRE-1978 (EPA RRP): Al intervenir > 6 pies² de pintura antigua, usar contención plástica, raspado húmedo y lijado conectado a HEPA — jamás lijar en seco pintura antigua sin prueba.",
+        "Resanar cada clavo 18ga al ras, lijar con grano 220 + aspiradora HEPA y limpiar polvo (recordar: 0 cornisa de techo en Baño).",
+        "REGLA QUÍMICA #1 (ACRÍLICO PINTABLE PRIMERO): Aplicar cordón fino de acrílico-uretano pintable SOLO en juntas madera-madera y madera-tablaroca. ¡Dejar TOTALMENTE VACÍAS la holgura de piso de 1/8\" y los topes de azulejo a 35\"!",
+        "Aplicar 2 manos de acabado de esmalte alquídico al agua Satinado/Semibrillante en todo el lambrín de pino, chambranas y puerta de 28\" (asentar suavemente con grano 220 entre manos; muros altos y techo llevan Mate antihongos del mismo blanco definido por propietaria).",
+        "REGLA QUÍMICA #2 (SILICONA 100% HASTA EL FINAL): Solo cuando el esmalte haya curado Y la boquilla cumpla su tiempo de secado de ficha técnica a 52–60°F, encintar bordes y aplicar silicona 100%: #5077 Frost en juntas pino-azulejo de 1/8\" y #5093 Warm Gray continuo en la junta de piso de 1/8\". Retirar cinta en fresco."
+      ],
+      "check_en": "Raking flashlight check shows smooth filled brad holes, zero paint beading/fish-eyes, crisp crown-free ceiling line, continuous #5077/#5093 silicone seals at tile and floor joints, and surface B19 + 28\" outward door ready.",
+      "check_es": "Luz rasante confirma clavos invisibles, cero rechazo en pintura, unión muro-techo limpia sin cornisa, cordones continuos de silicona #5077/#5093 en azulejo y piso, y B19 superficial + puerta 28\" listos.",
+      "mistake_en": "Gunning 100% silicone before painting! Paint will NEVER stick to pure silicone — it beads up, peels off, and ruins the enamel finish.",
+      "mistake_es": "¡Aplicar silicona 100% antes de pintar! El esmalte JAMÁS adhiere sobre silicona pura: se abre en gotas, se desprende y arruina el acabado."
+    }
+  ]
+}
