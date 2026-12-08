@@ -33,8 +33,16 @@
   }
 
   var params = new URLSearchParams(window.location.search || "");
+  var isPrintParam = params.get("print") === "1";
+  if (isPrintParam && document.documentElement) {
+    document.documentElement.setAttribute("data-u4-print", "1");
+  }
   var isEmbedded = false;
   try { isEmbedded = (window.self !== window.top) || params.has("embedded"); } catch (_) { isEmbedded = true; }
+  function parentTargetOrigin() {
+    var o = window.location && window.location.origin;
+    return (o && o !== "null" && o !== "file://") ? o : "*";
+  }
 
   var cfg = {
     planId: "unit4-plan",
@@ -47,6 +55,8 @@
   };
 
   var state = {
+    inited: false,
+    mountScheduled: false,
     lang: "en",
     open: false,
     liveActive: false,
@@ -1164,7 +1174,7 @@
         pbpStep: ctrl.pbpStep || "",
         wall: ctrl.wall || "",
         contextSummary: buildSingleLangContext()
-      }, "*");
+      }, parentTargetOrigin());
     } catch (_) {}
   }
 
@@ -1320,9 +1330,95 @@
     syncUi();
   }
 
+  function inferStaticPageMeta() {
+    var p = String(window.location.pathname || "");
+    var planId = "unit4-plan";
+    var room = "general";
+    var folderToRoom = {
+      "attic": "attic-access",
+      "bathroom": "bathroom",
+      "electrical": "electrical",
+      "hvac": "hvac",
+      "kitchen": "kitchen",
+      "laundry": "laundry",
+      "bedroom": "bedroom",
+      "hallway": "hallway",
+      "living-dining": "living-dining",
+      "paint-floors": "paint-floors"
+    };
+    var mPlan = p.match(/plans\/([^\/]+)/);
+    if (mPlan && mPlan[1] && mPlan[1] !== "vendor") {
+      planId = mPlan[1].toLowerCase();
+    } else {
+      var mDoc = p.match(/documents\/([^\/]+)\/([^\/\.]+)/);
+      if (mDoc && mDoc[1]) {
+        var sub = mDoc[1].toLowerCase();
+        var base = (mDoc[2] || "").toLowerCase();
+        room = folderToRoom[sub] || "general";
+        if (sub === "bathroom") {
+          if (base.indexOf("wainscot") >= 0) planId = "bathroom-wainscot";
+          else if (base.indexOf("electrical") >= 0) planId = "bathroom-electrical";
+          else if (base.indexOf("tile") >= 0) planId = "bathroom-tile";
+          else planId = "bathroom-wall-trim";
+        } else if (sub === "electrical") {
+          planId = base.indexOf("dining-subpanel") >= 0 ? "dining-subpanel" : "whole-unit-electrical";
+        } else if (sub === "kitchen") {
+          if (base.indexOf("west-range") >= 0) planId = "kitchen-west-ks4";
+          else if (base.indexOf("floor-and-cabinet") >= 0) planId = "kitchen-floor-plan";
+          else planId = "kitchen-electrical";
+        } else if (sub === "attic") planId = "attic-hatch";
+        else if (sub === "hvac") planId = "hvac-layout";
+        else if (sub === "laundry") planId = "murphy-door";
+      } else {
+        var mWiki = p.match(/wiki-docs\/([^\/\.]+)/);
+        if (mWiki && mWiki[1]) {
+          var wd = mWiki[1].toLowerCase();
+          if (wd.indexOf("attic") >= 0) { planId = "attic-hatch"; room = "attic-access"; }
+          else if (wd.indexOf("kitchen") >= 0) { planId = "kitchen-floor-plan"; room = "kitchen"; }
+          else if (wd.indexOf("electrical") >= 0 || wd.indexOf("module2") >= 0) { planId = "whole-unit-electrical"; room = "electrical"; }
+          else { planId = mWiki[1]; room = "general"; }
+        }
+      }
+    }
+    var planToRoom = {
+      "bathroom-tile": "bathroom",
+      "bathroom-wainscot": "bathroom",
+      "bathroom-electrical": "bathroom",
+      "bathroom-measurements": "bathroom",
+      "bathroom-wall-trim": "bathroom",
+      "kitchen-west-ks4": "kitchen-oven-range",
+      "kitchen-floor-plan": "kitchen",
+      "kitchen-electrical": "kitchen",
+      "dining-subpanel": "electrical",
+      "whole-unit-electrical": "electrical",
+      "attic-hatch": "attic-access",
+      "hvac-layout": "hvac",
+      "attic-hvac": "hvac",
+      "murphy-door": "laundry"
+    };
+    if (planToRoom[planId]) room = planToRoom[planId];
+    var docTitle = String(document.title || "").trim() || "Unit 4 Plan";
+    return {
+      planId: planId,
+      room: room,
+      titleEn: docTitle,
+      titleEs: docTitle,
+      titleRu: docTitle,
+      getContext: function () {
+        var heads = Array.prototype.slice.call(document.querySelectorAll("h1, h2"))
+          .slice(0, 6)
+          .map(function (h) { return String(h.innerText || h.textContent || "").replace(/\s+/g, " ").trim(); })
+          .filter(Boolean);
+        return (docTitle ? (docTitle + " · ") : "") + heads.join(" | ").slice(0, 420);
+      }
+    };
+  }
+
   window.U4LiveAi = {
     state: state,
+    inferPageMeta: inferStaticPageMeta,
     init: function (options) {
+      state.inited = true;
       if (options && typeof options === "object") {
         Object.assign(cfg, options);
       }
@@ -1334,11 +1430,38 @@
       } catch (_) {}
       if (storedWho) state.noteWho = storedWho;
       var navLang = (window.U4PlanNav && typeof window.U4PlanNav.getLang === "function") ? window.U4PlanNav.getLang() : "";
-      var qLang = params.get("lang") || navLang || storedLang || document.documentElement.lang || "en";
+      var docLang = String(document.documentElement.lang || "").trim();
+      var fixedPageLang = /_(EN|ES|RU)\.html$|-(en|es|ru)\.html$/i.exec(String(window.location.pathname || ""));
+      var qLang = params.get("lang") || (fixedPageLang ? docLang : "") || navLang || storedLang || docLang || "en";
       state.lang = normLang(qLang);
-      if (isEmbedded) return;
+      if (isPrintParam) return;
+      if (isEmbedded) {
+        if (!window.U4PlanNav) {
+          try {
+            window.parent.postMessage({
+              type: "u4:plan-context",
+              planId: cfg.planId,
+              room: cfg.room,
+              lang: state.lang,
+              step: "",
+              pbpStep: "",
+              wall: "",
+              summary: buildSingleLangContext()
+            }, parentTargetOrigin());
+          } catch (_) {}
+        }
+        return;
+      }
+      if (document.getElementById("u4LiveAiRoot")) {
+        syncUi();
+        renderChips();
+        return;
+      }
       if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", mount, { once: true });
+        if (!state.mountScheduled) {
+          state.mountScheduled = true;
+          document.addEventListener("DOMContentLoaded", mount, { once: true });
+        }
       } else {
         mount();
       }
@@ -1412,4 +1535,18 @@
       }
     }
   };
+
+  function autoBootstrapStaticPlanAi() {
+    if (state.inited || isPrintParam) return;
+    if (document.getElementById("u4-human-app") || document.getElementById("u4hTopbar")) return;
+    setTimeout(function () {
+      if (state.inited || isPrintParam) return;
+      window.U4LiveAi.init(inferStaticPageMeta());
+    }, 0);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", autoBootstrapStaticPlanAi, { once: true });
+  } else {
+    autoBootstrapStaticPlanAi();
+  }
 })();

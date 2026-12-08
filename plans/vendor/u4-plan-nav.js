@@ -312,6 +312,9 @@
   }
 
   var params = new URLSearchParams(window.location.search || "");
+  if (params.get("print") === "1") {
+    document.documentElement.setAttribute("data-u4-print", "1");
+  }
   var initialPlanId = detectPlanIdFromPath();
   var initialLang = resolveInitialLang(params);
   var initialTheme = resolveInitialTheme(params);

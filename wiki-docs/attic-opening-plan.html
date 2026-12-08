@@ -32,7 +32,9 @@
   @media(max-width:500px) { body { padding:12px 8px 30px; } main { padding:18px 12px; } th,td { padding:8px 6px; overflow-wrap:anywhere; } h1 { font-size:23px; } table,tbody,tr,td,th[scope="row"] { display:block; width:100%; } thead { display:none; } tr { margin-bottom:14px; } th[scope="row"] { border-bottom:0; } td { padding:12px; } }
   @media print { .controls,.top-links { display:none; } body,main { padding:0; } }
 </style>
-<link rel="stylesheet" href="../plans/vendor/u4-pin-dragger.css?v=rev010">
+
+  <link rel="stylesheet" href="../plans/vendor/u4-live-ai-widget.css">
+  <link rel="stylesheet" href="../plans/vendor/u4-pin-dragger.css">
 </head>
 <body>
 <main>
@@ -89,5 +91,7 @@ document.getElementById('print').addEventListener('click',()=>window.print());
 render();
 })();
 </script>
-<script defer src="../plans/vendor/u4-pin-dragger.js?v=rev010"></script>
+
+  <script src="../plans/vendor/u4-live-ai-widget.js"></script>
+  <script src="../plans/vendor/u4-pin-dragger.js"></script>
 </body></html>

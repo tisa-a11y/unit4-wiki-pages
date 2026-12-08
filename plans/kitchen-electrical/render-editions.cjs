@@ -12,7 +12,9 @@ function emit(product, lang, content){
   const title = D.tx(lang, product==='builder'?'Kitchen electrical · Builder drawings':'Kitchen electrical · Illustrated guide',product==='builder'?'Cocina · Planos eléctricos':'Cocina · Guía eléctrica ilustrada');
   const other=lang==='es'?'en':'es';
   const nav='<a href="'+product+'-'+lang+'.pdf">PDF</a> · <a href="'+product+'-'+other+'.html">'+(other==='es'?'Español':'English')+'</a> · <a href="'+(product==='builder'?'diy':'builder')+'-'+lang+'.html">'+D.tx(lang,product==='builder'?'Illustrated guide':'Builder drawings',product==='builder'?'Guía ilustrada':'Planos técnicos')+'</a> · <a href="index.html?lang='+lang+'">'+D.tx(lang,'Interactive steps','Pasos interactivos')+'</a>';
-  fs.writeFileSync(path.join(root,product+'-'+lang+'.html'),'<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+css+'</style><nav class="editionbar" aria-label="'+D.tx(lang,'Editions','Ediciones')+'">'+nav+'</nav><main>'+content+'</main></html>');
+  const vendorCss='<link rel="stylesheet" href="../vendor/u4-live-ai-widget.css"><link rel="stylesheet" href="../vendor/u4-pin-dragger.css">';
+  const vendorJs='<script src="../vendor/u4-live-ai-widget.js"></script><script src="../vendor/u4-pin-dragger.js"></script>';
+  fs.writeFileSync(path.join(root,product+'-'+lang+'.html'),'<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+css+'</style>'+vendorCss+'<nav class="editionbar" aria-label="'+D.tx(lang,'Editions','Ediciones')+'">'+nav+'</nav><main>'+content+'</main>'+vendorJs+'</html>');
 }
 for(const l of ['en','es']){
   emit('builder',l,B.front(data,l)+['east','south','west','north'].map(w=>B.wallSheet(data,w,l)).join('')+details.pages(data,l)+require('./wiring.js').sheets(data,l));

@@ -933,14 +933,19 @@ def build_static_html(spec: Dict[str, Any], lang: str, pages: List[Dict[str, Any
             f'</section>'
         )
 
+    vendor_rel = os.path.relpath(ROOT / "plans" / "vendor", ROOT / "documents" / spec["doc_subdir"]).replace("\\", "/")
     return (
         f"<!DOCTYPE html>\n<html lang=\"{lang}\">\n<head>\n<meta charset=\"utf-8\">\n"
         f"<title>{esc(doc_title)} ({lang.upper()})</title>\n"
-        f"<style>{STATIC_SHEET_CSS}{min_text_css(min_pt) if min_pt else ''}</style>\n</head>\n"
+        f"<style>{STATIC_SHEET_CSS}{min_text_css(min_pt) if min_pt else ''}</style>\n"
+        f"<link rel=\"stylesheet\" href=\"{vendor_rel}/u4-live-ai-widget.css\">\n"
+        f"<link rel=\"stylesheet\" href=\"{vendor_rel}/u4-pin-dragger.css\">\n</head>\n"
         f"<body data-cont-word=\"{'continuación' if is_es else 'continued'}\"{f' data-min-text-pt=\"{min_pt:.1f}\"' if min_pt else ''}>\n"
         + "\n".join(sheets_html)
         + (f"\n<script>{MIN_TEXT_JS}</script>" if min_pt else "")
-        + f"\n<script>{PAGINATE_JS}</script>\n</body>\n</html>\n"
+        + f"\n<script>{PAGINATE_JS}</script>\n"
+        + f"<script src=\"{vendor_rel}/u4-live-ai-widget.js\"></script>\n"
+        + f"<script src=\"{vendor_rel}/u4-pin-dragger.js\"></script>\n</body>\n</html>\n"
     )
 
 
@@ -949,7 +954,7 @@ async def render_pdf_with_browser(browser: Any, html_path: Path, pdf_path: Path,
     pdf_page = await browser.new_page()
     try:
         await pdf_page.emulate_media(media="print")
-        await pdf_page.goto(html_path.resolve().as_uri(), wait_until="load")
+        await pdf_page.goto(html_path.resolve().as_uri() + "?print=1", wait_until="load")
         await pdf_page.wait_for_function("window.__u4Paginated === true", timeout=20000)
         report = await pdf_page.evaluate("window.__u4PaginationReport")
         report["min_text"] = await pdf_page.evaluate("window.__u4MinText || null")

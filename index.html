@@ -11344,7 +11344,12 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       if (!ev || !ev.data || typeof ev.data !== "object") return;
       if (ev.origin && ev.origin !== "null" && ev.origin !== window.location.origin) return;
       var fr = document.getElementById("u4PlanFrame");
-      if (fr && fr.contentWindow && ev.source && ev.source !== fr.contentWindow) return;
+      var docFr = document.querySelector("#doc iframe");
+      if (ev.source && (fr || docFr)) {
+        var fromPlan = Boolean(fr && fr.contentWindow && ev.source === fr.contentWindow);
+        var fromDoc = Boolean(docFr && docFr.contentWindow && ev.source === docFr.contentWindow);
+        if (!fromPlan && !fromDoc) return;
+      }
       var d = ev.data;
       var typ = String(d.type || "");
       if (typ === "u4:toggle-rail") {
@@ -13892,8 +13897,16 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
         clearPageMarker();
         return;
       }
+      var spotQuery = "[" + room + (m.snippet ? (" · " + m.snippet) : "") + "] " + note;
+      if (window.U4GeminiLiveAssistant && typeof window.U4GeminiLiveAssistant.askSpot === "function") {
+        window.U4GeminiLiveAssistant.askSpot(spotQuery, null);
+        clearPageMarker();
+        return;
+      }
       var askBtn = document.querySelector("#u4TopAssistant button, #u4AiFloatingDock button, .u4-ai-fab");
       if (askBtn && askBtn.click) askBtn.click();
+      var askInp = document.getElementById("u4VdAskInput");
+      if (askInp) askInp.value = spotQuery;
       clearPageMarker();
       return;
     }

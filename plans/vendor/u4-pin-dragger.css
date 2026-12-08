@@ -16,16 +16,19 @@
   .u4-pin-topbar-btn {
     display: none !important;
   }
+  .u4-pin-host-surface {
+    padding-bottom: 0 !important;
+  }
 }
 
-body.u4-mode-blueprint .u4-pin-bar,
-body.u4-mode-blueprint .u4-pin-layer,
-body.u4-mode-blueprint .u4-pin-page-layer,
-body.u4-mode-blueprint .u4-pin-pop,
-body.u4-mode-blueprint .u4-pin-ghost,
-body.u4-mode-blueprint .u4-pin-toast,
-body.u4-mode-blueprint .u4-pin-float-pill,
-body.u4-mode-blueprint .u4-pin-topbar-btn {
+html[data-u4-print="1"] .u4-pin-bar,
+html[data-u4-print="1"] .u4-pin-layer,
+html[data-u4-print="1"] .u4-pin-page-layer,
+html[data-u4-print="1"] .u4-pin-pop,
+html[data-u4-print="1"] .u4-pin-ghost,
+html[data-u4-print="1"] .u4-pin-toast,
+html[data-u4-print="1"] .u4-pin-float-pill,
+html[data-u4-print="1"] .u4-pin-topbar-btn {
   display: none !important;
 }
 
@@ -103,15 +106,24 @@ html[data-theme="dark"] .u4-pin-float-pill.is-armed {
   box-shadow: 0 3px 12px rgba(18, 22, 24, 0.18);
 }
 
+@media (max-width: 760px) {
+  #u4TopbarPinBtn.u4-pin-topbar-btn {
+    order: 8;
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 0 7px !important;
+    font-size: 10.5px !important;
+  }
+}
+
 @media (max-width: 560px) {
   .u4-pin-float-pill {
     right: 12px;
     bottom: 68px;
-    padding: 6px 11px;
-    font-size: 11px;
-  }
-  .u4-pin-topbar-btn {
-    display: none !important;
+    min-height: 36px;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 11.5px;
   }
 }
 
@@ -137,7 +149,7 @@ html[data-theme="dark"] .u4-pin-float-pill.is-armed {
 .u4-pin-target {
   position: relative;
 }
-.u4-pin-host-surface {
+body.u4-mode-human .u4-pin-host-surface {
   padding-bottom: 96px;
 }
 
@@ -167,27 +179,33 @@ html[data-theme="dark"] .u4-pin-float-pill.is-armed {
 
 .u4-pin-dot {
   position: absolute;
-  width: 30px;
-  height: 30px;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
   transform: translate(-50%, -50%) scale(var(--u4-inv-scale, 1));
-  border-radius: 50%;
-  border: 2px dashed var(--crimson, #a8281c);
-  background: rgba(168, 40, 28, 0.16);
-  display: flex;
+  border-radius: 50% !important;
+  border: 2px dashed var(--crimson, #a8281c) !important;
+  background: rgba(168, 40, 28, 0.16) !important;
+  display: flex !important;
   align-items: center;
   justify-content: center;
   pointer-events: auto;
   cursor: grab;
   touch-action: none;
   z-index: 24;
+  box-sizing: border-box;
 }
 
 .u4-pin-dot.is-selected {
-  border-style: solid;
+  border-style: solid !important;
   box-shadow: 0 0 0 3px rgba(31, 95, 122, 0.28);
 }
 
 .u4-pin-dot-num {
+  flex: 0 0 18px;
   width: 18px;
   height: 18px;
   border-radius: 50%;
@@ -196,6 +214,7 @@ html[data-theme="dark"] .u4-pin-float-pill.is-armed {
   font-family: var(--mono, "IBM Plex Mono", ui-monospace, monospace);
   font-size: 10px;
   font-weight: 800;
+  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -225,6 +244,7 @@ html[data-theme="dark"] .u4-pin-float-pill.is-armed {
 @media (max-width: 560px) {
   .u4-pin-pop {
     padding: 9px 10px;
+    margin-bottom: 62px;
   }
 }
 
@@ -390,11 +410,14 @@ html[data-theme="dark"] .u4-pin-act.is-primary {
   transform: translateX(-50%) translateY(0);
 }
 
-/* The pin bar and desktop toolbar provide triggers without covering instructions. */
-body:has(.u4-pin-bar) .u4-pin-float-pill{display:none}
+/* Hide floating pill only when #u4TopbarPinBtn is visible inside an active human-mode topbar.
+   In blueprint mode on screen or on static HTML sheets (no .u4h-topbar), keep floating pill visible! */
+body.u4-mode-human:has(.u4h-topbar) .u4-pin-float-pill {
+  display: none !important;
+}
 
-
-/* When #u4hTopbar provides ⊕ Pin (and mobile provides .u4-pin-float-pill), hide redundant full-width pin instruction bar */
+/* Compact topbar button / floating pill provide Drag-and-Ask triggers without full-width banner clutter */
+.u4-pin-bar,
 body.u4-mode-human .u4-pin-bar,
 .u4h-app .u4-pin-bar {
   display: none !important;

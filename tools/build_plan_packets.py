@@ -28,6 +28,7 @@ import argparse
 import collections
 import html as htmllib
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -375,12 +376,26 @@ class PlanSet:
         h.append(f'<div class="pk-foot"><span>{esc(w["cover_foot"])}</span><span>{esc(p["key"])}</span></div></div>')
         return "".join(h)
 
+    def vendor_rel(self) -> str:
+        return os.path.relpath(ROOT / "plans" / "vendor", self.out).replace("\\", "/")
+
     @staticmethod
-    def head(prefix: str, title: str, nav_re: str | None) -> str:
+    def strip_vendor_tags(fragment: str) -> str:
+        fragment = re.sub(r'<link\b[^>]*u4-(?:live-ai-widget|pin-dragger)\.css[^>]*>\s*', "", fragment, flags=re.I)
+        fragment = re.sub(r'<script\b[^>]*u4-(?:live-ai-widget|pin-dragger)\.js[^>]*>\s*</script>\s*', "", fragment, flags=re.I)
+        return fragment
+
+    def head(self, prefix: str, title: str, nav_re: str | None) -> str:
+        prefix = self.strip_vendor_tags(prefix)
         prefix = re.sub(r"<title>.*?</title>", "<title>" + esc(title) + "</title>", prefix, count=1, flags=re.S)
         if nav_re:
             prefix = re.sub(nav_re, "", prefix, flags=re.S)
-        style = '<style id="pk-style">' + PACKET_CSS + "</style>"
+        vrel = self.vendor_rel()
+        vendor_links = (
+            f'<link rel="stylesheet" href="{vrel}/u4-live-ai-widget.css">'
+            f'<link rel="stylesheet" href="{vrel}/u4-pin-dragger.css">'
+        )
+        style = '<style id="pk-style">' + PACKET_CSS + "</style>" + vendor_links
         if "</head>" in prefix:
             return prefix.replace("</head>", style + "</head>", 1)
         idx = prefix.rfind("</style>")
@@ -389,13 +404,26 @@ class PlanSet:
         idx += len("</style>")
         return prefix[:idx] + style + prefix[idx:]
 
+    def tail(self, suffix: str) -> str:
+        suffix = self.strip_vendor_tags(suffix)
+        vrel = self.vendor_rel()
+        vendor_scripts = (
+            f'<script src="{vrel}/u4-live-ai-widget.js"></script>'
+            f'<script src="{vrel}/u4-pin-dragger.js"></script>'
+        )
+        if "</body>" in suffix:
+            return suffix.replace("</body>", vendor_scripts + "</body>", 1)
+        if "</html>" in suffix:
+            return suffix.replace("</html>", vendor_scripts + "</html>", 1)
+        return suffix + vendor_scripts
+
     def packet_html(self, lang: str, p: dict) -> str:
         prefix, sheets, _, suffix = self.full[(p["source"], lang)]
         title = f'{WORDS[lang]["packet"]} {p["key"]} · {tr(p, "title", lang)} · {tr(self.m, "title", lang)}'
         nav_re = self.m["sources"][p["source"]].get("navRegex", self.m.get("navRegex"))
         head = self.head(prefix, title, nav_re)
         body = self.nav(lang, p) + self.cover(lang, p) + "".join(sheets[s] for s in p["sheets"])
-        return head + body + suffix
+        return head + body + self.tail(suffix)
 
     def index_html(self, lang: str) -> str:
         w = WORDS[lang]
@@ -427,7 +455,7 @@ class PlanSet:
             h.append(f'<h2>{esc(w["dropped"])}</h2><ul>' + "".join(f"<li>{esc(n)}</li>" for n in notes) + "</ul>")
         h.append(f'<p>{esc(w["total"].format(n=total))}</p>')
         h.append(f'<div class="pk-foot"><span>{esc(w["index_foot"])}</span><span>{esc(set_title)}</span></div></div>')
-        return head + "".join(h) + suffix
+        return head + "".join(h) + self.tail(suffix)
 
     def write_html(self, with_index: bool = True) -> list[pathlib.Path]:
         self.out.mkdir(parents=True, exist_ok=True)
