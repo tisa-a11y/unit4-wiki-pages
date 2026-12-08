@@ -17,11 +17,12 @@ function emit(product, lang, content){
   fs.writeFileSync(path.join(root,product+'-'+lang+'.html'),'<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+css+'</style>'+vendorCss+'<nav class="editionbar" aria-label="'+D.tx(lang,'Editions','Ediciones')+'">'+nav+'</nav><main>'+content+'</main>'+vendorJs+'</html>');
 }
 /* R14: one page group per crew part, in the approved order. English first: the Spanish editions are made
-   from the fixed English at the owner's publish go, so only English is written here. Goes 2 to 7 follow. */
+   from the fixed English at the owner's publish go, so only English is written here. Part 5 (kitchen lights) comes from go-lights.js, after the west range wall. */
 const G=require('./goes.js');
+const GL=require('./go-lights.js');
 for(const l of ['en']){
-  B.resetSheets();emit('builder',l,G.builderGo0(data,l)+G.builderPanel(data,l)+G.builderFridge(data,l)+G.builderSouth(data,l)+G.builderWest(data,l)+G.builderBeforeClose(data,l)+G.builderDevices(data,l)+G.builderReference(data,l));
-  B.resetSheets();emit('diy',l,G.guidedGo0(data,l)+G.guidedPanel(data,l)+G.guidedFridge(data,l)+G.guidedSouth(data,l)+G.guidedWest(data,l)+G.guidedBeforeClose(data,l)+G.guidedDevices(data,l)+G.guidedReference(data,l));
+  B.resetSheets();emit('builder',l,G.builderGo0(data,l)+G.builderPanel(data,l)+G.builderFridge(data,l)+G.builderSouth(data,l)+G.builderWest(data,l)+GL.builderLights(data,l)+G.builderBeforeClose(data,l)+G.builderDevices(data,l)+G.builderReference(data,l));
+  B.resetSheets();emit('diy',l,G.guidedGo0(data,l)+G.guidedPanel(data,l)+G.guidedFridge(data,l)+G.guidedSouth(data,l)+G.guidedWest(data,l)+GL.guidedLights(data,l)+G.guidedBeforeClose(data,l)+G.guidedDevices(data,l)+G.guidedReference(data,l));
 }
 
 // Embed only fields required by the drawings. Project status records and raw metadata stay out of the fallback.

@@ -42,6 +42,9 @@ KE_TEXT_CONSUMERS = {
     "renderer wiring": KE / "wiring.js",
     "renderer teaching": KE / "teaching.js",
     "renderer onsite guide": KE / "kelec-human-guide.js",
+    "renderer interactive plan": KE / "interactive.js",
+    "renderer interactive checks": KE / "checks.js",
+    "renderer parts (FIELD, OWNER)": KE / "goes.js",
     "renderer legacy workspace": KE / "kitchen-electrical-renderer.js",
     "public plan model": REPO_ROOT / "content" / "data" / "kitchen-electrical-plan-data.json",
 }
@@ -89,8 +92,11 @@ class KitchenElectricalCrewNameAirlockTests(unittest.TestCase):
             self.assertTrue(path.is_file(), msg=f"Public consumer renamed or missing (fail closed): {label} -> {path}")
         onsite = KE_TEXT_CONSUMERS["onsite page (compiled DOM + embedded snapshot)"].read_text(encoding="utf-8")
         self.assertRegex(onsite, r'<script id="ke-issued" type="application/json">\{', msg="Onsite embedded snapshot not found")
-        for src in ("artwork.js", "builder.js", "details.js", "wiring.js", "teaching.js", "kelec-human-guide.js", "kitchen-electrical-renderer.js"):
+        # R14 Interactive Plan: the page loads these renderers (details/wiring/teaching and the R9 workspace stay
+        # scanned as public files above, but the page no longer loads them).
+        for src in ("artwork.js", "builder.js", "goes.js", "checks.js", "interactive.js", "kelec-human-guide.js"):
             self.assertIn(src, onsite, msg=f"Onsite page no longer loads {src}; update the consumer list")
+        self.assertRegex(onsite, r'<script id="ke-guided" type="application/json">\{', msg="Interactive Guided words slot not found")
 
     def test_no_crew_first_name_in_any_kitchen_electrical_consumer(self):
         self.assertEqual(scan_ke_consumers(self._texts()), [])
@@ -286,7 +292,7 @@ class KitchenElectricalCableJacketBadgeTests(unittest.TestCase):
             expected = "Yellow" if gauge.startswith("12") else "White"
             if jacket != expected.lower() or expected != route["jacket_color"] or css != "wire-" + expected.lower():
                 problems.append(f"#{n}: badge colour {jacket}/{css} does not match {gauge} ({route['jacket_color']})")
-            if self.WORD[lang][expected] not in text or gauge not in text:
+            if self.WORD[lang][expected].lower() not in text.lower() or gauge not in text:  # Spanish writes the colour lowercase after the noun: 'Cable amarillo'
                 problems.append(f"#{n}: badge text {text!r} does not print the colour word and gauge")
         for n in sorted(routes):
             if n not in seen:
@@ -333,14 +339,46 @@ class KitchenElectricalNoGoJargonTests(unittest.TestCase):
     """Tisa, 2026-12-08: plans say "Part N", never "Go N"; "go" is internal jargon and must not print."""
 
     def _pages(self):
-        pages = [KE / "builder-en.html", KE / "diy-en.html", KE / "builder-es.html", KE / "diy-es.html"]
+        pages = [KE / "builder-en.html", KE / "diy-en.html", KE / "builder-es.html", KE / "diy-es.html", KE / "index.html"]
         pages += sorted((KE / "packets").glob("*.html"))
         return pages
+
+    @staticmethod
+    def interactive_words() -> str:
+        """Everything the Interactive Plan can print: its own UI strings (interactive.js string literals), the
+        Guided words it copies (#ke-guided) and the FIELD/OWNER words with their Spanish (goes.js literals).
+        The browser test tests/test_kitchen_electrical_interactive.py scans the rendered parts as well."""
+        out = []
+        for name in ("interactive.js", "goes.js"):
+            src = (KE / name).read_text(encoding="utf-8")
+            out += [m.group(1) for m in re.finditer(r"'((?:[^'\\\n]|\\.){3,})'", src)]
+        html = (KE / "index.html").read_text(encoding="utf-8")
+        slot = re.search(r'<script id="ke-guided" type="application/json">(.*?)</script>', html, re.S).group(1)
+        def walk(node):
+            if isinstance(node, str):
+                out.append(node)
+            elif isinstance(node, dict):
+                for v in node.values():
+                    walk(v)
+            elif isinstance(node, list):
+                for v in node:
+                    walk(v)
+        walk(json.loads(slot))
+        return "\n".join(out)
 
     def test_no_printed_go_jargon(self):
         for page in self._pages():
             hits = [m.group(0) for m in GO_JARGON_RE.finditer(printed_text(page.read_text(encoding="utf-8")))]
             self.assertEqual(hits, [], msg=f"{page.name} prints internal 'go' wording: {hits[:5]}")
+
+    def test_interactive_plan_prints_part_never_go(self):
+        words = self.interactive_words()
+        self.assertIn("Part", words)
+        self.assertIn("Parte", words)
+        hits = sorted({m.group(0) for m in GO_JARGON_RE.finditer(words)})
+        self.assertEqual(hits, [], msg=f"Interactive Plan words carry internal 'go' wording: {hits[:5]}")
+        # Fail closed: a 'Go N' string added to the UI words is caught.
+        self.assertTrue(GO_JARGON_RE.search(words + "\nGo 4 · West range wall"))
 
     def test_go_jargon_check_fails_closed(self):
         for bad in ("<h1>Go 4 · West range wall</h1>", "<p>Check before go 6.</p>", "<li>in this go</li>"):

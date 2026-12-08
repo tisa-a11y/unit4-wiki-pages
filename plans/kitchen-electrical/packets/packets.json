@@ -18,8 +18,8 @@
       "es": "plans/kitchen-electrical/builder-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 19,
-        "es": 19
+        "en": 23,
+        "es": 23
       }
     },
     "diy": {
@@ -29,8 +29,8 @@
       "es": "plans/kitchen-electrical/diy-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 17,
-        "es": 17
+        "en": 21,
+        "es": 21
       }
     }
   },
@@ -115,6 +115,24 @@
         "go4-bundle",
         "go4-cables",
         "go4-check"
+      ],
+      "pages": {
+        "en": 5,
+        "es": 5
+      }
+    },
+    {
+      "key": "K-5",
+      "source": "builder",
+      "titleEn": "Part 5 · Kitchen lights",
+      "titleEs": "Parte 5 · Luces de cocina",
+      "noteEn": "For the electrician.",
+      "noteEs": "Para el electricista.",
+      "sheets": [
+        "go5-run",
+        "go5-boxes",
+        "go5-pendant",
+        "go5-attic"
       ],
       "pages": {
         "en": 5,
@@ -248,6 +266,24 @@
       "pages": {
         "en": 4,
         "es": 4
+      }
+    },
+    {
+      "key": "G-5",
+      "source": "diy",
+      "titleEn": "Part 5 · Kitchen lights",
+      "titleEs": "Parte 5 · Luces de cocina",
+      "noteEn": "To follow on site.",
+      "noteEs": "Para seguir en obra.",
+      "sheets": [
+        "g-go5-run",
+        "g-go5-boxes",
+        "g-go5-pull",
+        "g-go5-pendant"
+      ],
+      "pages": {
+        "en": 5,
+        "es": 5
       }
     },
     {

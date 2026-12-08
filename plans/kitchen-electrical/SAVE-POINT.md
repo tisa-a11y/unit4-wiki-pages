@@ -1,5 +1,36 @@
 # Kitchen electrical plan: save point
 
+## Interactive Plan R14, parts 0 to 8 (2026-12-08, English and Spanish, staged, local commit, not pushed)
+
+`index.html` is now the Interactive Plan (the R9 legacy shell and its red out-of-date notice are gone). It uses the
+Guided numbering: part 0 start, 1 Dining Subpanel, 2 fridge wall, 3 south wall (sink), 4 west range wall,
+5 kitchen lights (a "coming next" tab with a Guided Plan link; it reads go-lights.js FIELD rows when that file lands),
+6 before the walls close, 7 devices after close-in, 8 decisions and models. `?step=start|panel|fridge|south|range|lights|close|devices|decisions`
+(0 to 8 also work; old ids east, boxes, datum, walk alias to the new parts).
+
+| File | What it holds |
+|---|---|
+| `index.html` | page shell, static five-slot fallback, `#ke-issued` snapshot (render-editions.cjs), `#ke-guided` Guided words (render-interactive.cjs) |
+| `interactive.js` | the parts: live drawings (equal x and y scale), controls, drag handles, box sheet, owner option cards, Equipment & Supplies, checklist, manuals, the EN/ES UI words |
+| `checks.js` | pure limit checks (Node-testable): range, counter height (20 in code limit), coverage (24 in, 48 in between outlets), corner sum, runs and row clearances, top plate hole count, stud hole |
+| `interactive.css` | the page's own styles on top of the shared shell |
+| `kelec-human-guide.js` | glue: plan nav, hold bar (`B.guarded`), AI helper, `U4PlanControl` |
+| `goes.js` (appended block only) | `ctl` numbers and Spanish words on every FIELD row, Spanish on every OWNER row |
+| `render-interactive.cjs` | copies the Guided words (both languages), the Builder panel schedule and the manuals list into `#ke-guided` |
+
+How to change a range: edit the FIELD row's words in `goes.js` and the matching `ctl` numbers in the appended block,
+then run `node plans/kitchen-electrical/render-editions.cjs && node plans/kitchen-electrical/render-interactive.cjs`.
+`tests/test_kitchen_electrical_interactive.py` fails if a `ctl` number is not printed in its row's words or differs from the snapshot.
+After any Guided text change, run `render-interactive.cjs` so the Interactive Plan says the same words.
+
+Open gaps (not built here):
+- Run pictures (`runPicture`/`splitPicture`) are not shown as part entries; each wall drawing carries the runs instead.
+- South 1's zone does not trim to a typed pipe position (spec cut order item 4); the pipe is a fixed "identify it" mark.
+- No wall photo on part 3 (no real south wall photo is wired into this page).
+- Kitchen lights (part 5) wait for go-lights.js.
+
+Checks on this commit: listed in the commit message and the session report.
+
 ## Current state: R14 by crew go, go 0 to go 4 and go 6 to go 8 (2026-12-08, English only, staged, local commits, not pushed)
 
 Go 6 to go 8 added on top of go 4 (go 5, kitchen lights, is built by another session in its own worktree; this branch prints only "kitchen lights: see go 5" in go 6 to go 8).
