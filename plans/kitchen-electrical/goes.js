@@ -860,7 +860,7 @@
     ['Future 240 V range','No cable now; later through a spare 1″ EMT and the range-wall conduit, stranded THHN/THWN-2, never Romex','1, 4']
   ];
   const MODELS=[
-    ['Range','Viking VGCC5304BSS, 30″ gas','Installation manual','The low rear pocket for the outlet and the gas shutoff; a GFCI outlet, not a GFCI breaker'],
+    ['Range','Viking VGCC5304BSS, 30″ gas','Installation manual','Its own circuit; the low rear pocket for the outlet and the gas shutoff; the manual advises against a GFCI breaker (protection is still the owner’s choice, go 4)'],
     ['Hood','Zephyr Savona ZSA-E30AS, 30″ wall chimney','Installation manual and spec sheet','Wired straight in from the hood box; the chimney cover space the cable runs in'],
     ['Fridge','Haier QJS15HYRFS, 28″ counter depth','Owner and installation manual (p. 8); dimension sheet','Its own grounded outlet, no extension cord, 2″ gap at the back'],
     ['Dishwasher','24″ finished front; model open','When chosen','Cord reach to the left under-sink outlet'],
