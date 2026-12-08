@@ -6,6 +6,7 @@
 <style>
 @page { size: letter landscape; margin: 0.20in 0.24in; }
 * { box-sizing: border-box; }
+img { object-fit: contain; }
 html, body {
   margin: 0; padding: 0; background: #ffffff; color: #15181a;
   font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
@@ -164,7 +165,7 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
 .pv-grid svg{width:100%;height:auto;display:block}
 .pv-legend{display:flex;flex-wrap:wrap;gap:2pt 12pt;font-size:8.2pt;line-height:1.2;align-items:center;border-top:1px solid #92a398;padding-top:3pt}
 .pv-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8pt;line-height:1.1}
-.pv-sheet .pv-table th,.pv-sheet .pv-table td,.pv-table th,.pv-table td{border:1px solid #9fb0a8;padding:.5pt 3.5pt;text-align:left;vertical-align:top;font-size:8pt;line-height:1.1}
+.pv-sheet .pv-table th,.pv-sheet .pv-table td,.pv-table th,.pv-table td{border:1px solid #9fb0a8;padding:.35pt 3.2pt;text-align:left;vertical-align:top;font-size:8pt;line-height:1.05}
 .pv-table th{background:#e7eeea;font-size:8pt}
 .pv-table td.pv-n{font-weight:700;font-size:10pt;text-align:center}
 .pv-table tr.pv-spare td{color:#48524e}
@@ -177,16 +178,16 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
 .pv-body{display:flex;flex-direction:column;gap:4pt;flex:1;min-height:0}
 .pv-count .pv-row{font-size:8pt;color:#3b4541}
 .pv-notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.2in;align-items:start}
-.pv-notes h2{font-size:10.5pt;line-height:1.2;margin:0 0 2pt;color:#193c33}
-.pv-notes div>h2:not(:first-child){margin-top:6pt}
-.pv-notes p,.pv-notes li{font-size:9pt;line-height:1.24;margin:0 0 2pt}
+.pv-notes h2{font-size:10pt;line-height:1.15;margin:0 0 1.5pt;color:#193c33}
+.pv-notes div>h2:not(:first-child){margin-top:4pt}
+.pv-notes p,.pv-notes li{font-size:8.4pt;line-height:1.16;margin:0 0 1.4pt}
 .pv-notes ul,.pv-notes ol{margin:0 0 2pt;padding-left:14pt}
 .pv-notes .pv-row{font-size:8pt;color:#3b4541;overflow-wrap:anywhere}
 .pv-notes .pv-rec{border:1.4px dashed #6b4e00;padding:2pt 4pt;margin:3pt 0}
-.pv-notes ul.pv-open li{font-size:8.5pt;line-height:1.18;margin:0 0 1.5pt}
+.pv-notes ul.pv-open li{font-size:8.2pt;line-height:1.14;margin:0 0 1.2pt}
 .pv-steps{columns:2;column-gap:.22in;margin:3pt 0;padding-left:15pt}
 .pv-steps li{font-size:9pt;line-height:1.24;margin:0 0 4pt;break-inside:avoid}
-.pv-race{font-size:9pt;line-height:1.25;border:1.4px dashed #6b4e00;padding:3pt 5pt;margin:2pt 0 4pt}
+.pv-race{font-size:8.3pt;line-height:1.15;border:1.4px dashed #6b4e00;padding:2pt 4pt;margin:1.5pt 0 2.5pt}
 .pv-race .pv-row{font-size:8pt;color:#3b4541;overflow-wrap:anywhere}
 .pv-blank{display:block;height:10pt;border-bottom:1px solid #59635f;margin:0 0 3pt}
 .pv-sheet-h1{font-size:15pt!important;line-height:1.12!important;margin:2pt 0!important}
@@ -247,10 +248,10 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
 <body>
 
 <!-- ==================== SHEET E-01 ==================== -->
-<nav class="pk-nav" aria-label="paquetes"><a href="index-es.html">Índice</a> · <a href="e-4-es.html">Anterior: E-4</a> · <a href="e-6-es.html">Siguiente: E-6</a> · <a href="e-5-es.pdf">PDF</a> · <a href="e-5-en.html">English</a></nav><div class="pk-cover" data-packet-cover="E-5"><div class="pk-kicker"><span>1231 11th Avenue · Unidad 4</span><span>Instalación eléctrica de toda la unidad · Hojas maestras eléctricas</span></div><h1>Paquete E-5 · Baño y lavandería</h1><p class="pk-lead"><strong>Para:</strong> Obra negra en el baño y el clóset de lavandería.</p><h2>Hojas de este paquete</h2><ol><li>E-05 — Baño (#13 Alineado a Lambrín Rev R3) y Clóset de Lavandería (#14 DF) <span class="pk-id">· E-05</span></li></ol><h2>Fijado en estas hojas</h2><p>Ninguno se imprime en estas hojas.</p><h2>Abierto en estas hojas</h2><ul><li class="pk-item">ABIERTO: se recomienda revisar en sitio si el de 18 pulg. es el contacto de la WashTower del #14; aún no aceptado</li></ul><p>Todos los puntos abiertos y las decisiones fijadas, completos: paquete E-2, hojas “DS-03 · Subtablero del Comedor: decisiones de la dueña y pausas” y “DS-04 · Subtablero del Comedor: puntos abiertos, diez contactos nuevos y tubos de reserva”.</p><h2>Siguiente</h2><p>Abre después: paquete E-6 · Cocina desde el tablero.</p><div class="pk-foot"><span>Portada del paquete · no es una hoja de dibujo</span><span>E-5</span></div></div><section class="sheet">
+<nav class="pk-nav" aria-label="paquetes"><a href="index-es.html">Índice</a> · <a href="e-4-es.html">Anterior: E-4</a> · <a href="e-6-es.html">Siguiente: E-6</a> · <a href="e-5-es.pdf">PDF</a> · <a href="e-5-en.html">English</a></nav><div class="pk-cover" data-packet-cover="E-5"><div class="pk-kicker"><span>1231 11th Avenue · Unidad 4</span><span>Instalación eléctrica de toda la unidad · Hojas maestras eléctricas</span></div><h1>Paquete E-5 · Baño y lavandería</h1><p class="pk-lead"><strong>Para:</strong> Obra negra en el baño y el clóset de lavandería.</p><h2>Hojas de este paquete</h2><ol><li>E-05 — Baño (#13 Alineado a Lambrín Rev R3) y Clóset de Lavandería (#14 DF) <span class="pk-id">· E-05</span></li></ol><h2>Fijado en estas hojas</h2><ul><li class="pk-item pk-locked">FIJADO: aceptado — #14 Lavandería dúplex 20A TR (LAUN-1) a 18&quot; AFF hasta el fondo (DF BRN120A1CS en Subtablero; meter LG WKG101HVA antes de puerta Murphy).</li></ul><h2>Abierto en estas hojas</h2><ul><li class="pk-item">ABIERTO: se recomienda subir T1 sobre 13&quot; AFF o colocarlo horizontal centrado en tramo 3 para que la placa de 4-1/2&quot; libre el junquillo de 10-11/16&quot;; aún no aceptado</li><li class="pk-item">ABIERTO: se recomienda confirmar H1 en #13 con el electricista (1: CEC 210.11(C)(3)/210.52(H) — realimentar del #10 si se rechaza, nunca omitir; 2: AFCI CEC 210.12(A) BR120 vs BRN120AFCS; 3: GFCI LINE vs LOAD; 4: ajuste de caja y placa horizontal en rodapié de 9-1/2&quot;); aún no aceptado</li></ul><p>Todos los puntos abiertos y las decisiones fijadas, completos: paquete E-2, hojas “DS-03 · Subtablero del Comedor: decisiones de la dueña y pausas” y “DS-04 · Subtablero del Comedor: puntos abiertos, diez contactos nuevos y tubos de reserva”.</p><h2>Siguiente</h2><p>Abre después: paquete E-6 · Cocina desde el tablero.</p><div class="pk-foot"><span>Portada del paquete · no es una hoja de dibujo</span><span>E-5</span></div></div><section class="sheet">
   <div class="hdr">
     <div class="hdr-left">
-      <div class="kicker">1231 11TH AVENUE · UNIDAD 4 · PLANOS MAESTROS ELÉCTRICOS REV R9.3 OPCIÓN 2 (ESPAÑOL MX · GOVERNING EN)</div>
+      <div class="kicker">1231 11TH AVENUE · UNIDAD 4 · BAÑO (#13 + RODAPIÉ PASILLO H1) Y LAVANDERÍA (#14)</div>
       <h1>E-05 — Baño (#13 Alineado a Lambrín Rev R3) y Clóset de Lavandería (#14 DF)</h1>
     </div>
     <div class="hdr-right">
@@ -279,12 +280,12 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
       <!-- Cabinet B19 &amp; Side Vanity Sconces B20-L / B20-R (65" AFF) -->
       <rect x="75" y="70" width="52" height="62" rx="4" fill="#fcf7eb" stroke="#9a5b06" stroke-width="1.3"/>
       <text x="101" y="98" text-anchor="middle" font-size="6.8" font-weight="700" fill="#9a5b06">BOTIQ. B19</text>
-      <text x="101" y="109" text-anchor="middle" font-size="6.0" fill="#9a5b06">50"–73.6" AFF</text>
+      <text x="101" y="109" text-anchor="middle" font-size="6.0" fill="#9a5b06">50"–73-5/8" AFF</text>
       <rect x="40" y="82" width="10" height="34" rx="2" fill="#d97706" stroke="#9a5b06" stroke-width="0.9"/>
       <rect x="152" y="82" width="10" height="34" rx="2" fill="#d97706" stroke="#9a5b06" stroke-width="0.9"/>
       <text x="45" y="76" text-anchor="middle" font-size="5.9" font-weight="700" fill="#9a5b06">B20-L 65"</text>
       <text x="157" y="76" text-anchor="middle" font-size="5.9" font-weight="700" fill="#9a5b06">B20-R 65"</text>
-      <text x="101" y="61" text-anchor="middle" font-size="5.6" font-weight="700" fill="#9a5b06">2x Apliques (7.5" y 38" SO · 4"×1.5" Oct)</text>
+      <text x="101" y="61" text-anchor="middle" font-size="5.6" font-weight="700" fill="#9a5b06">2x Apliques (7-1/2" y 38" SO · 4"×1-1/2" Oct)</text>
       <!-- V1 20A Slim LINE GFCI @ 48" AFF -->
       <rect x="30" y="142" width="16" height="11" fill="#2b673c" stroke="#111416"/>
       <g><rect x="49.7" y="143.7" width="110.6" height="8.8" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="52.0" y="150.0" text-anchor="start" font-size="6.0" font-weight="700" fill="#2b673c">#13 V1 GFCI LÍNEA @ 48" AFF</text></g>
@@ -300,12 +301,12 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
       <rect x="214" y="45" width="122" height="68" rx="3" fill="#ffffff" stroke="#1b5670" stroke-width="1.1"/>
       <text x="275" y="55" text-anchor="middle" font-size="5.7" font-weight="700" fill="#1b5670">PLANTA DEL TECHO (N arriba, O izq.)</text>
       <circle cx="234" cy="67" r="5.0" fill="#2b673c" stroke="#111416" stroke-width="1.0"/>
-      <text x="242" y="69" font-size="5.5" font-weight="700" fill="#2b673c">BFAN (12.5"E × 15"S)</text>
+      <text x="242" y="69" font-size="5.5" font-weight="700" fill="#2b673c">BFAN (12-1/2"E × 15"S)</text>
       <circle cx="275" cy="86" r="5.0" fill="#eaf4ee" stroke="#2b673c" stroke-width="1.2"/>
       <line x1="271" y1="86" x2="279" y2="86" stroke="#2b673c" stroke-width="0.9"/>
       <line x1="275" y1="82" x2="275" y2="90" stroke="#2b673c" stroke-width="0.9"/>
       <text x="283" y="88" font-size="5.5" font-weight="700" fill="#2b673c">BLT principal</text>
-      <text x="275" y="107" text-anchor="middle" font-size="5.3" fill="#525d63">Vía JB-BATH (punto verificado por Tisa)</text>
+      <text x="275" y="107" text-anchor="middle" font-size="5.3" fill="#525d63">Vía JB-BATH (punto verificado en sitio)</text>
 
       <!-- South Entry Wall Face-On (Left = 2-Bay Wainscot East Pier; Right = BSW + 28" Door SW) -->
       <rect x="214" y="160" width="84" height="84" fill="#eaf4ee" stroke="#2b673c"/>
@@ -315,7 +316,7 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
       <g><rect x="226.4" y="227.5" width="59.2" height="9.0" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="#2b673c" stroke-width="0.75"/><text x="256.0" y="234.0" text-anchor="middle" font-size="5.5" font-weight="700" fill="#2b673c">Lambrín 2 tramos</text></g>
       <rect x="245" y="138" width="22" height="14" fill="#2b673c" stroke="#111416"/>
       <text x="256" y="124" text-anchor="middle" font-size="6.1" font-weight="700" fill="#2b673c">#13 BSW doble (ON/OFF)</text>
-      <text x="256" y="133" text-anchor="middle" font-size="5.4" font-weight="700" fill="#2b673c">55-13/16" E de SO · 48" AFF</text>
+      <text x="256" y="133" text-anchor="middle" font-size="5.4" font-weight="700" fill="#2b673c">55-13/16" E de SO · 48" AFF</text><rect x="209" y="246" width="138" height="12" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.9"/><text x="278" y="254.2" text-anchor="middle" font-size="5.1" font-weight="700" fill="#9a3412">+ Pasillo H1 en rodapié 9-1/2" -> JB-BATH</text>
 
       <!-- 3. Bathroom East Toilet Wall -->
       <rect x="356" y="12" width="194" height="250" rx="4" fill="#fafbfa" stroke="#15181a" stroke-width="1.4"/>
@@ -333,7 +334,7 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
       <rect x="507" y="202" width="12" height="20" fill="#2b673c" stroke="#111416"/>
       <line x1="513" y1="202" x2="513" y2="152" stroke="#2b673c" stroke-width="0.9" stroke-dasharray="2,2"/>
       <g><rect x="411.0" y="119.3" width="110.0" height="9.2" rx="2.5" fill="#eaf4ee" fill-opacity="0.97" stroke="#2b673c" stroke-width="0.75"/><text x="466.0" y="126.0" text-anchor="middle" font-size="6.2" font-weight="700" fill="#2b673c">#13 T1 GFCI LÍNEA vertical</text></g>
-      <text x="466" y="138" text-anchor="middle" font-size="5.9" fill="#2b673c">12.5"–13" AFF (&gt;36" de la tina)</text>
+      <text x="466" y="138" text-anchor="middle" font-size="5.9" fill="#2b673c">13" AFF (rev. placa ABIERTA) (&gt;36" de la tina)</text>
       <text x="466" y="148" text-anchor="middle" font-size="5.8" fill="#525d63">Ramal 12/2 aparte -&gt; reserva #19</text>
 
       <!-- 4. Laundry Closet #14 -->
@@ -348,20 +349,15 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
       <text x="622" y="160" text-anchor="middle" font-size="6.2" fill="#525d63">55" con puerta abierta</text>
       <rect x="690" y="164" width="18" height="14" fill="#b42318" stroke="#111416"/>
       <g><rect x="674.2" y="141.5" width="49.5" height="9.0" rx="2.5" fill="#fef2f2" fill-opacity="0.97" stroke="#b42318" stroke-width="0.75"/><text x="699.0" y="148.0" text-anchor="middle" font-size="6.2" font-weight="700" fill="#b42318">#14 LAUN-1</text></g>
-      <text x="699" y="159" text-anchor="middle" font-size="6.0" font-weight="700" fill="#b42318">Altura ABIERTA</text>
+      <text x="699" y="159" text-anchor="middle" font-size="6.0" font-weight="700" fill="#b42318">18" AFF al fondo</text>
       <text x="649" y="66" text-anchor="middle" font-size="6.4" font-weight="700" fill="#1b5670">1x contacto doble blanco TR (12/2)</text>
       <text x="649" y="77" text-anchor="middle" font-size="6.0" fill="#b42318">BRN120A1CS DF, reset en el Subtablero</text>
     </svg></div>
   <div class="card" style="margin-top:4px;">
     <h2>Notas de Cableado — Baño (#13 · 100% 12/2 Amarillo) y Lavandería (#14 · 12/2 Amarillo)</h2>
-    <ul class="steps">
-      <li><strong>#13 Baño (V1, T1, BLT, BFAN, B20-L/R, BSW vía JB-BATH):</strong> Cablee techo directamente vía JB-BATH: BFAN en 12-1/2" E de muro ventana Oeste × 15" S de muro Norte, luz principal BLT (36-1/16" E × 45" S) y apagador doble BSW (ON/OFF sin regulador: vacancia Lutron MS-VPS2H + Decora ON/OFF) centrado en mocheta Este de 32-5/8" (16-5/16" O de SE / 55-13/16" E de SO, 48" AFF). V1 (48" AFF Oeste) y T1 (13" AFF Este @ 73-7/16" S, >36" tina) en LINE-only con ramal 12/2 separado para T1 (#19).</li>
-      <li><strong>Apliques B20-L/R y Bloqueo Previo al Cierre:</strong> Apliques laterales a 7-1/2" y 38" al Norte de chambrana SO (65" AFF, cajas octogonales metálicas 4"×1-1/2", 0 cajas pancake) flanqueando botiquín B19 (50"–73.62" AFF, CL 22-3/4"). Confirme refuerzos para B19, vidrio fijo y lavabo; tome foto de carcasa/ducto Panasonic FV-0511VQC1 (BFAN) antes de cerrar techo.</li>
-      <li><strong>Listones Guardacables de Madera 1×2 en Ático (CEC 334.23 / 320.23(A)):</strong> Fijar listones ordinarios de madera 1×2 × 8 pies (medir tramos / verificar existencias en obra) SOLO a viguetas del techo (0 tornillos al techo plano) a ambos lados de cables NM-B expuestos dentro de 72&quot; de escotillas y sobre viguetas hacia cajas del ático; altura instalada &gt;= al cable (3/4&quot; planos; 1-1/2&quot; de canto en cruces — protección física mientras el forro NM-B da aislamiento eléctrico).</li>
-      <li><strong>#14 Lavandería (LG WKG101HVA):</strong> 1x contacto doble blanco TR (LAUN-1) para ambos enchufes de 120 V; la tabla marca 38 pulg. AFF en el muro este. La dueña reporta un contacto del clóset de lavandería en obra negra a 18 pulg. AFF. <b>ABIERTO: se recomienda revisar en sitio si el de 18 pulg. es el contacto de la WashTower del #14; aún no aceptado.</b> Ninguna altura se mueve. Revisar la holgura de la puerta Murphy antes del trazo. La luz anterior es independiente. Reset GFCI/AFCI en Subtablero Comedor (BRN120A1CS).</li>
-    </ul>
+    <ul class="steps"><li><strong>#13 Baño + Rodapié Pasillo H1 vía JB-BATH (5× 12/2 = 25.31/42 pulg³):</strong> Cablear BFAN (12-1/2&quot; E × 15&quot; S, en LOAD de V1), BLT (36-1/16&quot; E × 45&quot; S), BSW doble ON/OFF (55-13/16&quot; E, 48&quot; AFF, 0 atenuadores), V1 (48&quot; AFF Oeste), T1 (13&quot; AFF Este @ 73-7/16&quot; S, &gt;36&quot; tina; <b>ABIERTO: se recomienda subir T1 sobre 13&quot; AFF o colocarlo horizontal centrado en tramo 3 para que la placa de 4-1/2&quot; libre el junquillo de 10-11/16&quot;; aún no aceptado</b>), más <strong>Pasillo H1 horizontal EN el rodapié de 9-1/2&quot; sin instalar (madera sellada) en Cara L (~16 pies AMARILLO 12/2 por postes abiertos a JB-BATH antes de cerrar el Baño y fijar el rodapié; estación ABIERTA ____&quot;)</strong>.</li><li><strong>4 Confirmaciones para H1 y Molduras/Bloqueos:</strong> <b>ABIERTO: se recomienda confirmar H1 en #13 con el electricista (1: CEC 210.11(C)(3)/210.52(H) — realimentar del #10 si se rechaza, nunca omitir; 2: AFCI CEC 210.12(A) BR120 vs BRN120AFCS; 3: GFCI LINE vs LOAD; 4: ajuste de caja y placa horizontal en rodapié de 9-1/2&quot;); aún no aceptado.</b> Apliques B20-L/R a 7-1/2&quot; y 38&quot; N (65&quot; AFF, octogonal 4&quot;×1-1/2&quot;) flanquean B19 (50&quot;–73-5/8&quot; AFF); rodapié pino imprimado 9-1/2&quot; y marco de ventana pino sellado.</li><li><strong>Guardacables 1×2 en Ático y #14 Lavandería (18&quot; AFF al Fondo):</strong> Fijar listones 1×2 sin tratar SOLO a viguetas (0 tornillos al techo, altura &gt;= cable, medir tramos). <strong>FIJADO: aceptado — #14 Lavandería dúplex 20A TR (LAUN-1) a 18&quot; AFF hasta el fondo (DF BRN120A1CS en Subtablero; meter LG WKG101HVA antes de puerta Murphy).</strong></li></ul>
   </div>
-  <div class="ftr"><span>1231 11th Ave U4 · Rev R9.3 Opción 2 · 2 Dic 2026 · Inglés gobierna (Sustituye R1–R8) · Dibujos: modelo y espec., no cinta</span><span>Sin precios · 0 esp. Tablero Exist. · Sumar +t (est. 3/4") desde subpiso</span></div>
+  <div class="ftr"><span>1231 11th Ave U4 · Baño y Lavandería · 7 Dic 2026 · Inglés gobierna · Dibujos: modelo y espec., no cinta</span><span>Sin precios · 0 esp. Tablero Exist. · Sumar +t (est. 3/4") desde subpiso</span></div>
 </section>
 
 

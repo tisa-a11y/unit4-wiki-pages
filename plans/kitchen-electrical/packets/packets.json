@@ -3,36 +3,31 @@
   "set": "kitchen-electrical",
   "titleEn": "Kitchen electrical",
   "titleEs": "Instalación eléctrica de cocina",
-  "noteEn": "The builder drawings and the illustrated guide, regrouped into packets of one job each. Same sheets, same words, same drawings as the full sets.",
+  "noteEn": "The Builder Plan and the Guided Plan, regrouped into one packet per part. Same sheets, same words, same drawings as the full plans.",
   "noteEs": "Los planos técnicos y la guía ilustrada, reagrupados en paquetes de un trabajo cada uno. Mismas hojas, mismo texto y mismos dibujos que los juegos completos.",
   "langs": [
-    "en",
-    "es"
+    "en"
   ],
   "outDir": "plans/kitchen-electrical/packets",
   "sources": {
     "builder": {
-      "titleEn": "Builder drawings",
-      "titleEs": "Planos técnicos",
+      "titleEn": "Builder Plan",
+      "titleEs": "Plan de obra",
       "en": "plans/kitchen-electrical/builder-en.html",
       "es": "plans/kitchen-electrical/builder-es.html",
-      "summarySheet": "open-items",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 26,
-        "es": 26
+        "en": 19
       }
     },
     "diy": {
-      "titleEn": "Illustrated guide",
-      "titleEs": "Guía ilustrada",
+      "titleEn": "Guided Plan",
+      "titleEs": "Plan guiado",
       "en": "plans/kitchen-electrical/diy-en.html",
       "es": "plans/kitchen-electrical/diy-es.html",
-      "summarySheet": "open-items",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 20,
-        "es": 20
+        "en": 17
       }
     }
   },
@@ -41,152 +36,249 @@
     {
       "key": "K-0",
       "source": "builder",
-      "titleEn": "Start here and open items",
-      "titleEs": "Inicio y puntos abiertos",
-      "noteEn": "Everyone, first. The owner, for the open items.",
-      "noteEs": "Todos, primero. La propietaria, para los puntos abiertos.",
+      "titleEn": "Part 0 · Start",
+      "titleEs": "Parte 0 · Start",
+      "noteEn": "For the electrician.",
+      "noteEs": "",
       "sheets": [
-        "orientation",
-        "open-items"
+        "go0-start",
+        "go0-corner"
       ],
       "pages": {
-        "en": 4,
-        "es": 4
+        "en": 3
       }
     },
     {
       "key": "K-1",
       "source": "builder",
-      "titleEn": "The four walls",
-      "titleEs": "Los cuatro muros",
-      "noteEn": "Box layout on the four kitchen walls.",
-      "noteEs": "Trazo de cajas en los cuatro muros de la cocina.",
+      "titleEn": "Part 1 · Dining Subpanel",
+      "titleEs": "Parte 1 · Dining Subpanel",
+      "noteEn": "For the electrician.",
+      "noteEs": "",
       "sheets": [
-        "wall-east",
-        "wall-south",
-        "wall-west",
-        "wall-north"
+        "go1-layout",
+        "go1-split",
+        "go1-stage2"
       ],
       "pages": {
-        "en": 10,
-        "es": 10
+        "en": 4
       }
     },
     {
       "key": "K-2",
       "source": "builder",
-      "titleEn": "Panel, attic boxes and routes",
-      "titleEs": "Tablero, cajas del ático y rutas",
-      "noteEn": "Cable pulls from the Dining Subpanel through the attic boxes.",
-      "noteEs": "Tendido de cables desde el Subtablero del comedor por las cajas del ático.",
+      "titleEn": "Part 2 · Fridge wall",
+      "titleEs": "Parte 2 · Fridge wall",
+      "noteEn": "For the electrician.",
+      "noteEs": "",
       "sheets": [
-        "panel",
-        "attic-boxes",
-        "routes-1",
-        "routes-3",
-        "routes-5",
-        "routes-7",
-        "routes-9"
+        "go2-boxes",
+        "go2-runs"
       ],
       "pages": {
-        "en": 8,
-        "es": 8
+        "en": 3
       }
     },
     {
       "key": "K-3",
       "source": "builder",
-      "titleEn": "Connections",
-      "titleEs": "Conexiones",
-      "noteEn": "Make-up at the boxes.",
-      "noteEs": "Conexiones dentro de las cajas.",
+      "titleEn": "Part 3 · South wall (sink)",
+      "titleEs": "Parte 3 · South wall (sink)",
+      "noteEn": "For the electrician.",
+      "noteEs": "",
       "sheets": [
-        "connections",
-        "wiring-feed",
-        "wiring-split",
-        "wiring-light-legs",
-        "wiring-dedicated"
+        "go3-boxes",
+        "go3-corner",
+        "go3-zones",
+        "go3-cables"
       ],
       "pages": {
-        "en": 6,
-        "es": 6
+        "en": 5
       }
     },
     {
       "key": "K-4",
       "source": "builder",
-      "titleEn": "Field checks and wall access",
-      "titleEs": "Verificaciones en obra y acceso al muro",
-      "noteEn": "Before close-in.",
-      "noteEs": "Antes de cerrar los muros.",
+      "titleEn": "Part 4 · West range wall",
+      "titleEs": "Parte 4 · West range wall",
+      "noteEn": "For the electrician.",
+      "noteEs": "",
       "sheets": [
-        "field",
-        "wall-access"
+        "go4-boxes",
+        "go4-bundle",
+        "go4-cables",
+        "go4-check"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 5
       }
     },
     {
-      "key": "D-1",
-      "source": "diy",
-      "titleEn": "Guide steps 1 to 4: mark the east and sink walls",
-      "titleEs": "Guía, pasos 1 a 4: marca el muro este y el del fregadero",
-      "noteEn": "Marking out. Stop after step 4: nothing is cut or pulled yet.",
-      "noteEs": "Trazo. Termina en el paso 4: todavía no se corta ni se tiende nada.",
+      "key": "K-6",
+      "source": "builder",
+      "titleEn": "Part 6 · Before the walls close",
+      "titleEs": "Parte 6 · Before the walls close",
+      "noteEn": "For the electrician.",
+      "noteEs": "",
       "sheets": [
-        "step-1",
-        "step-2",
-        "step-3",
-        "step-4"
+        "go6-check"
       ],
       "pages": {
-        "en": 7,
-        "es": 7
+        "en": 2
       }
     },
     {
-      "key": "D-2",
-      "source": "diy",
-      "titleEn": "Guide steps 5 to 9: range wall, lights, attic boxes, fish and feed",
-      "titleEs": "Guía, pasos 5 a 9: muro de la estufa, luces, cajas del ático, guiar y alimentar",
-      "noteEn": "Layout of the last walls, then pulling cable. Stop after step 9: the circuit make-up starts in the next packet.",
-      "noteEs": "Trazo de los últimos muros y tendido de cable. Termina en el paso 9: las conexiones de circuito empiezan en el paquete siguiente.",
+      "key": "K-7",
+      "source": "builder",
+      "titleEn": "Part 7 · Devices after close-in",
+      "titleEs": "Parte 7 · Devices after close-in",
+      "noteEn": "For the electrician.",
+      "noteEs": "",
       "sheets": [
-        "step-5",
-        "step-6",
-        "step-7",
-        "step-8",
-        "step-9"
+        "go7-devices"
       ],
       "pages": {
-        "en": 8,
-        "es": 8
+        "en": 2
       }
     },
     {
-      "key": "D-3",
-      "source": "diy",
-      "titleEn": "Guide steps 10 to 13 and open items",
-      "titleEs": "Guía, pasos 10 a 13 y puntos abiertos",
-      "noteEn": "Make-up and the walk before cover. The owner, for the open items.",
-      "noteEs": "Conexiones y recorrido antes de cubrir. La propietaria, para los puntos abiertos.",
+      "key": "K-8",
+      "source": "builder",
+      "titleEn": "Part 8 · Decisions, models and takeoff",
+      "titleEs": "Parte 8 · Decisions, models and takeoff",
+      "noteEn": "For the electrician.",
+      "noteEs": "",
       "sheets": [
-        "step-10",
-        "step-11",
-        "step-12",
-        "step-13",
-        "open-items"
+        "go8-decisions",
+        "go8-takeoff"
       ],
       "pages": {
-        "en": 8,
-        "es": 8
+        "en": 3
+      }
+    },
+    {
+      "key": "G-0",
+      "source": "diy",
+      "titleEn": "Part 0 · Start",
+      "titleEs": "Parte 0 · Start",
+      "noteEn": "To follow on site.",
+      "noteEs": "",
+      "sheets": [
+        "g-go0-design",
+        "g-go0-start"
+      ],
+      "pages": {
+        "en": 3
+      }
+    },
+    {
+      "key": "G-1",
+      "source": "diy",
+      "titleEn": "Part 1 · Dining Subpanel",
+      "titleEs": "Parte 1 · Dining Subpanel",
+      "noteEn": "To follow on site.",
+      "noteEs": "",
+      "sheets": [
+        "g-go1-panel",
+        "g-go1-stage2"
+      ],
+      "pages": {
+        "en": 3
+      }
+    },
+    {
+      "key": "G-2",
+      "source": "diy",
+      "titleEn": "Part 2 · Fridge wall",
+      "titleEs": "Parte 2 · Fridge wall",
+      "noteEn": "To follow on site.",
+      "noteEs": "",
+      "sheets": [
+        "g-go2-boxes",
+        "g-go2-pull"
+      ],
+      "pages": {
+        "en": 3
+      }
+    },
+    {
+      "key": "G-3",
+      "source": "diy",
+      "titleEn": "Part 3 · South wall (sink)",
+      "titleEs": "Parte 3 · South wall (sink)",
+      "noteEn": "To follow on site.",
+      "noteEs": "",
+      "sheets": [
+        "g-go3-plan",
+        "g-go3-corner",
+        "g-go3-sink",
+        "g-go3-pull"
+      ],
+      "pages": {
+        "en": 5
+      }
+    },
+    {
+      "key": "G-4",
+      "source": "diy",
+      "titleEn": "Part 4 · West range wall",
+      "titleEs": "Parte 4 · West range wall",
+      "noteEn": "To follow on site.",
+      "noteEs": "",
+      "sheets": [
+        "g-go4-plan",
+        "g-go4-boxes",
+        "g-go4-pull"
+      ],
+      "pages": {
+        "en": 4
+      }
+    },
+    {
+      "key": "G-6",
+      "source": "diy",
+      "titleEn": "Part 6 · Before the walls close",
+      "titleEs": "Parte 6 · Before the walls close",
+      "noteEn": "To follow on site.",
+      "noteEs": "",
+      "sheets": [
+        "g-go6-check"
+      ],
+      "pages": {
+        "en": 2
+      }
+    },
+    {
+      "key": "G-7",
+      "source": "diy",
+      "titleEn": "Part 7 · Devices after close-in",
+      "titleEs": "Parte 7 · Devices after close-in",
+      "noteEn": "To follow on site.",
+      "noteEs": "",
+      "sheets": [
+        "g-go7-devices"
+      ],
+      "pages": {
+        "en": 2
+      }
+    },
+    {
+      "key": "G-8",
+      "source": "diy",
+      "titleEn": "Part 8 · Decisions, models and takeoff",
+      "titleEs": "Parte 8 · Decisions, models and takeoff",
+      "noteEn": "To follow on site.",
+      "noteEs": "",
+      "sheets": [
+        "g-go8-models",
+        "g-go8-takeoff"
+      ],
+      "pages": {
+        "en": 3
       }
     }
   ],
   "indexPages": {
-    "en": 1,
-    "es": 1
+    "en": 1
   }
 }

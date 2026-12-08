@@ -24,7 +24,7 @@
     huddle: false,
     checked: {},
     data: null,
-    liveRev: "rev-20261130-bath-elec-r4",
+    liveRev: "rev-20261207-bath-elec-r5",
     liveSource: "seed",
     devs: {
       BFAN: { xIn: 12.5, yIn: 15.0, affIn: 121.5 },
@@ -33,7 +33,8 @@
       V1: { stIn: 24.5, affIn: 48.0 },
       B20R: { stIn: 7.5, affIn: 65.0 },
       B20L: { stIn: 38.0, affIn: 65.0 },
-      T1: { yIn: 73.4375, affIn: 13.0 }
+      T1: { yIn: 73.4375, affIn: 13.0 },
+      H1: { xIn: 65.0, yIn: 86.0, affIn: 11.5 }
     }
   };
 
@@ -187,6 +188,11 @@
       bx(W).toFixed(1) + "," + by(jbDrawY).toFixed(1),
       bx(W).toFixed(1) + "," + by(state.devs.T1.yIn).toFixed(1)
     ].join(" ");
+    var jbToH1Pts = [
+      bx(jbX).toFixed(1) + "," + by(jbDrawY).toFixed(1),
+      bx(65.0).toFixed(1) + "," + by(jbDrawY + 4).toFixed(1),
+      bx(65.0).toFixed(1) + "," + by(H + 3.5).toFixed(1)
+    ].join(" ");
     var fanPts = [
       bx(0).toFixed(1) + "," + by(v1Y).toFixed(1),
       bx(fan.xIn).toFixed(1) + "," + by(v1Y).toFixed(1),
@@ -213,7 +219,7 @@
 
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Bathroom Circuit 13 Ceiling and Attic JB-BATH Layout Across All 7 Boxes">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="20" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">STEP 1 · CIRCUIT #13 ATTIC JB-BATH &amp; ALL 7 BATHROOM BOXES (1:1 · YELLOW 12/2)</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="20" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f172a">STEP 1 · CIRCUIT #13 ATTIC JB-BATH &amp; ALL 7 BATHROOM BOXES (Equal H & V scale · YELLOW 12/2)</text>' +
       '<text x="' + bx(W / 2).toFixed(1) + '" y="41" text-anchor="middle" font-size="8.4" font-weight="700" fill="#334155">← 72-1/8" Width (69-5/16" Tub Backer) · 82-1/8" Depth →</text>' +
       compassRoseSvg(572, 74) +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>' +
@@ -240,6 +246,7 @@
       '<polyline class="u4-orth-route" points="' + jbToBswPts + '" fill="none" stroke="#d97706" stroke-width="2.2"/>' +
       '<polyline class="u4-orth-route" points="' + jbToV1Pts + '" fill="none" stroke="#d97706" stroke-width="2.2"/>' +
       '<polyline class="u4-orth-route" points="' + jbToT1Pts + '" fill="none" stroke="#d97706" stroke-width="2.2"/>' +
+      '<polyline class="u4-orth-route" points="' + jbToH1Pts + '" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="5 2.5"/>' +
       '<polyline class="u4-orth-route" points="' + fanPts + '" fill="none" stroke="#0284c7" stroke-width="2.3" stroke-dasharray="6 3"/>' +
       '<polyline class="u4-orth-route" points="' + bltPts + '" fill="none" stroke="#0f766e" stroke-width="2.3" stroke-dasharray="6 3"/>' +
       '<polyline class="u4-orth-route" points="' + b20Pts + '" fill="none" stroke="#b45309" stroke-width="2.1" stroke-dasharray="4 3"/>' +
@@ -272,8 +279,10 @@
       '<text x="' + (ox - 10).toFixed(1) + '" y="' + (by(b20SouthY) + 3).toFixed(1) + '" text-anchor="end" font-size="7.8" font-weight="800" fill="#7c2d12">Left Sconce (7-1/2")</text></g>' +
       '<g data-dev-id="T1"><rect x="' + (bx(W) - 6).toFixed(1) + '" y="' + (by(state.devs.T1.yIn) - 7).toFixed(1) + '" width="11" height="14" rx="2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.5"/>' +
       '<text x="' + (bx(W) + 10).toFixed(1) + '" y="' + (by(state.devs.T1.yIn) + 3).toFixed(1) + '" text-anchor="start" font-size="7.9" font-weight="800" fill="#1e3a8a">T1 GFCI (13" AFF)</text></g>' +
+      '<g data-dev-id="H1"><rect x="' + (bx(65.0) - 9).toFixed(1) + '" y="' + by(H + 1).toFixed(1) + '" width="18" height="9" rx="2" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>' +
+      '<text x="' + (bx(W) + 10).toFixed(1) + '" y="' + (by(H + 4) + 3).toFixed(1) + '" text-anchor="start" font-size="7.6" font-weight="800" fill="#9a3412">H1 Hall Face L (____")</text></g>' +
       wirePillSvg(bx(39), by(21.5), "V1 LOAD -> BFAN · YELLOW 12/2 · 14 ft") +
-      wirePillSvg(bx(36), by(55.0), "JB-BATH (3× WAGO): #13 -> BSW + V1 + T1") +
+      wirePillSvg(bx(36), by(55.0), "JB-BATH (5× 12/2): BSW + V1 + T1 + H1") +
       wirePillSvg(bx(36), by(64.5), "BSW: SW1 VACANCY->BLT · SW2->SCONCES") +
       '<text x="' + (svgW / 2).toFixed(1) + '" y="' + (svgH - 8) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="#b91c1c">0" AFF = LAID 12×24 FLOOR TILE · JB-BATH 4-11/16" (42 cu in) · ZERO 14/2 WIRE</text>' +
     '</svg></div>';
@@ -299,7 +308,7 @@
 
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 2 Face-On West Sink Wall Electrical Elevation">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">WEST SINK WALL (1:1) · ← SOUTH 0" Casing | CL 22-3/4" | NORTH Window →</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">WEST SINK WALL (Equal H & V scale) · ← SOUTH 0" Casing | CL 22-3/4" | NORTH Window →</text>' +
       compassRoseSvg(svgW - 34, 66) +
       '<rect x="' + (ox - 5.25 * S).toFixed(1) + '" y="' + wy(80).toFixed(1) + '" width="' + (5.25 * S).toFixed(1) + '" height="' + (80 * S).toFixed(1) + '" fill="#fde68a" stroke="#b45309" stroke-width="1.4"/>' +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>' +
@@ -315,7 +324,7 @@
       '<text x="' + wx(22.75).toFixed(1) + '" y="' + wy(14).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="700" fill="#075985">Sink CL 22-3/4" (3-Bay 43" Wainscot)</text>' +
       '<rect x="' + wx(13.5).toFixed(1) + '" y="' + wy(74).toFixed(1) + '" width="' + (18.5 * S).toFixed(1) + '" height="' + (24 * S).toFixed(1) + '" fill="#fef3c7" stroke="#d97706" stroke-width="1.1" stroke-dasharray="3 2"/>' +
       '<rect x="' + wx(14.88).toFixed(1) + '" y="' + wy(73.62).toFixed(1) + '" width="' + (15.75 * S).toFixed(1) + '" height="' + (23.62 * S).toFixed(1) + '" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>' +
-      '<text x="' + wx(22.75).toFixed(1) + '" y="' + wy(63).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#334155">B19 (15.75"×23.62")</text>' +
+      '<text x="' + wx(22.75).toFixed(1) + '" y="' + wy(63).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#334155">B19 (15-3/4"×23-5/8")</text>' +
       '<text x="' + wx(22.75).toFixed(1) + '" y="' + wy(57).toFixed(1) + '" text-anchor="middle" font-size="7.1" font-weight="700" fill="#92400e">2×6 Backing 50"–74"</text>' +
       '<rect x="' + (wx(v1.stIn) - 44).toFixed(1) + '" y="' + (oy - 15).toFixed(1) + '" width="88" height="15" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>' +
       '<text x="' + wx(v1.stIn).toFixed(1) + '" y="' + (oy - 4.5).toFixed(1) + '" text-anchor="middle" font-size="7.4" font-weight="800" fill="#713f12">JB-BATH (Attic)</text>' +
@@ -346,7 +355,7 @@
 
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 3 Face-On East Toilet Wall T1 Dedicated Leg">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">EAST TOILET WALL (1:1 · J-01 1-5/8" Furred) · ← N 35" Tile Stop | S 82-1/8" →</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">EAST TOILET WALL (Equal H & V scale · 1-5/8" Furred) · ← N 35" Tile Stop | S 82-1/8" →</text>' +
       compassRoseSvg(svgW - 34, 66) +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>' +
       '<rect x="' + ex(25).toFixed(1) + '" y="' + ey(93.25).toFixed(1) + '" width="' + (10 * S).toFixed(1) + '" height="' + (71.25 * S).toFixed(1) + '" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>' +
@@ -381,10 +390,12 @@
     var feedPts = [sx(bsw.xIn - 2).toFixed(1) + "," + oy.toFixed(1), sx(bsw.xIn - 2).toFixed(1) + "," + sy(bsw.affIn).toFixed(1)].join(" ");
     var bltLegPts = [sx(bsw.xIn).toFixed(1) + "," + sy(bsw.affIn).toFixed(1), sx(bsw.xIn).toFixed(1) + "," + oy.toFixed(1)].join(" ");
     var b20LegPts = [sx(bsw.xIn + 2).toFixed(1) + "," + sy(bsw.affIn).toFixed(1), sx(bsw.xIn + 2).toFixed(1) + "," + oy.toFixed(1)].join(" ");
+    var h1X = 64.5;
+    var h1LegPts = [sx(h1X).toFixed(1) + "," + sy(4.75).toFixed(1), sx(h1X).toFixed(1) + "," + oy.toFixed(1)].join(" ");
 
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 4 Face-On South Door Wall BSW 2-Gang Switch on East Pier">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">SOUTH DOOR WALL (72-1/8" · 1:1) · ← EAST SE 0" (32-5/8" Pier) | WEST SW →</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">SOUTH DOOR WALL (72-1/8" · Equal H & V scale) · ← EAST SE 0" (32-5/8" Pier) | WEST SW →</text>' +
       compassRoseSvg(svgW - 32, 66) +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>' +
       '<rect x="' + (sx(bsw.xIn) - 44).toFixed(1) + '" y="' + (oy - 15).toFixed(1) + '" width="88" height="15" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="1.6"/>' +
@@ -407,11 +418,15 @@
       '<polyline class="u4-orth-route" points="' + feedPts + '" fill="none" stroke="#ca8a04" stroke-width="2.8"/>' +
       '<polyline class="u4-orth-route" points="' + bltLegPts + '" fill="none" stroke="#eab308" stroke-width="2.2" stroke-dasharray="5 3"/>' +
       '<polyline class="u4-orth-route" points="' + b20LegPts + '" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4 3"/>' +
-      wirePillSvg(sx(47), sy(91), "JB-BATH -> BSW · YELLOW 12/2 · 16 ft") +
+      '<polyline class="u4-orth-route" points="' + h1LegPts + '" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="5 2.5"/>' +
+      wirePillSvg(sx(47), sy(91), "JB-BATH -> BSW (16') + H1 FACE L (16') · 12/2") +
       wirePillSvg(sx(47), sy(84), "SW1 VACANCY -> BLT (16') · SW2 -> SCONCES (26')") +
-      wirePillSvg(sx(47), sy(77), "ON/OFF ONLY · LIGHTS OFF GFCI LOAD") +
+      wirePillSvg(sx(47), sy(77), "GATE: WIRE H1 IN 9-1/2\" HALL BASE BEFORE WALL CLOSES") +
+      '<rect x="' + (sx(70.5)).toFixed(1) + '" y="' + sy(9.5).toFixed(1) + '" width="' + (34.0 * S).toFixed(1) + '" height="' + (9.5 * S).toFixed(1) + '" fill="#fff7ed" fill-opacity="0.38" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 2"/>' +
       '<g data-dev-id="BSW"><rect x="' + (sx(bsw.xIn) - 13).toFixed(1) + '" y="' + (sy(bsw.affIn) - 9).toFixed(1) + '" width="26" height="18" rx="4" fill="#0f766e" stroke="#ffffff" stroke-width="2"/>' +
       '<text x="' + sx(bsw.xIn).toFixed(1) + '" y="' + sy(56.5).toFixed(1) + '" text-anchor="middle" font-size="8.0" font-weight="800" fill="#115e59">BSW 2-Gang (' + esc(fmtIn(bsw.fromSeIn)) + ' W of SE · ' + esc(shortTapeH(bsw.affIn)) + ')</text></g>' +
+      '<g data-dev-id="H1"><rect x="' + (sx(h1X) - 11).toFixed(1) + '" y="' + (sy(4.75) - 6).toFixed(1) + '" width="22" height="12" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="2" stroke-dasharray="3 1.5"/>' +
+      '<text x="' + (sx(h1X) + 14).toFixed(1) + '" y="' + (sy(4.75) + 3).toFixed(1) + '" text-anchor="start" font-size="7.6" font-weight="800" fill="#9a3412">H1 in 9-1/2" Hall Base (____")</text></g>' +
       '<text x="' + ox + '" y="' + (oy + H * S + 22) + '" text-anchor="start" font-size="9.0" font-weight="800" fill="#b91c1c">← SE Corner = Tape 0" (' + esc(fmtIn(bsw.fromSeIn)) + ' to BSW)</text>' +
       '<text x="' + (ox + W * S).toFixed(1) + '" y="' + (oy + H * S + 22) + '" text-anchor="end" font-size="9.0" font-weight="700" fill="#334155">SW Corner (West Hinges) →</text>' +
     '</svg></div>';
@@ -444,8 +459,8 @@
           },
           {
             key: t("Attic Wago Splices", "Empalmes Wago en Ático", "Клеммы Wago чердака"),
-            val: t("3× Wago 221-415 (strip 7/16\" — joins #13 to BSW, V1 & T1)", "3× Wago 221-415 de 5 puertos (pelar 7/16\" — une alimentación a BSW, V1 y T1)", "3× Wago 221-415 на 5 портов (зачистка 11 мм — к BSW, V1 и T1)"),
-            tag: "3× 221-415"
+            val: t("4× Wago 221-415 + 6\" #12 ground jumper (joins feed to BSW, V1, T1 & Hall H1)", "4× Wago 221-415 + puente tierra #12 de 6\" (une a BSW, V1, T1 y Pasillo H1)", "4× Wago 221-415 + перемычка земли #12 6\" (к BSW, V1, T1 и коридору H1)"),
+            tag: "4× 221-415"
           },
           {
             key: t("YELLOW 12/2 Runs", "Tramos Techo AMARILLO 12/2", "Потолок ЖЁЛТЫЙ 12/2"),
@@ -467,9 +482,9 @@
           },
           {
             id: "e1b",
-            en: "Pull 45 ft YELLOW 12/2 from Subpanel #13 to JB-BATH and splice BSW, V1, and T1 legs in 3× Wago 221-415.",
-            es: "Tender 45 pies de AMARILLO 12/2 del Subtablero #13 a JB-BATH y conectar BSW, V1 y T1 con 3× Wago 221-415.",
-            ru: "Протяните 45 фут ЖЁЛТЫЙ 12/2 от щита #13 в JB-BATH и соедините BSW, V1 и T1 через 3× Wago 221-415."
+            en: "Pull 45 ft YELLOW 12/2 to JB-BATH and splice BSW, V1, T1 & Hall H1 in 4× Wago 221-415.",
+            es: "Tender 45 pies AMARILLO 12/2 a JB-BATH y unir BSW, V1, T1 y Pasillo H1 con 4× Wago 221-415.",
+            ru: "Протяните 45 фут ЖЁЛТЫЙ 12/2 в JB-BATH и соедините BSW, V1, T1 и H1 через 4× Wago 221-415."
           },
           {
             id: "e1c",
@@ -618,68 +633,73 @@
       },
       {
         num: 4,
-        pillEn: "4. South Switch & Photo",
-        pillEs: "4. Muro Sur y Foto",
-        pillRu: "4. Юг и фото",
-        badgeEn: "Step 4 of 4 · South Door Wall & Open-Wall Photos",
-        badgeEs: "Paso 4 de 4 · Muro Sur de Puerta y Fotos Abiertas",
-        badgeRu: "Шаг 4 из 4 · Южная стена и фотоконтроль",
-        titleEn: "Wire 2-Gang Switch Box BSW & Snap Open-Wall Photos",
-        titleEs: "Conecta Apagador Doble BSW y Toma Fotos Abiertas",
-        titleRu: "Подключите двойной выключатель BSW и сделайте фото стен",
+        pillEn: "4. South & Hall H1",
+        pillEs: "4. Sur y Pasillo H1",
+        pillRu: "4. Юг и коридор H1",
+        badgeEn: "Step 4 of 4 · South BSW & Hallway H1",
+        badgeEs: "Paso 4 de 4 · Sur BSW y Pasillo H1",
+        badgeRu: "Шаг 4 из 4 · Южная стена BSW и розетка коридора H1",
+        titleEn: "Wire Switch Box BSW & Hallway Baseboard H1",
+        titleEs: "Conecta Caja BSW y Rodapié de Pasillo H1",
+        titleRu: "Подключите BSW и розетку коридора H1 до зашивки стены",
         svgFn: buildStep4SouthWallSvg,
-        whereEn: "Face SOUTH toward the 28\" outward door — Left is the SE corner (Tape 0\"); hinges sit Right, knob Left beside BSW.",
-        whereEs: "Mira al SUR hacia la puerta de 28\" — Izquierda es esquina SE (Cinta 0\"); bisagras a la Derecha, perilla a la Izquierda.",
-        whereRu: "Встаньте лицом на ЮГ к двери 28\" — слева ЮВ угол (0\"); петли справа, ручка слева у BSW.",
+        whereEn: "Face SOUTH at the 28\" door (Left = SE 0\"). Hallway sits behind this wall.",
+        whereEs: "Mira al SUR frente a la puerta de 28\" (Izquierda = SE 0\").",
+        whereRu: "Встаньте лицом на ЮГ к двери 28\" (слева ЮВ угол 0\"). Коридор Face L находится за этой открытой стеной.",
         grabRows: [
           {
-            key: t("2-Gang Switch Box (BSW)", "Caja Doble de Apagadores (BSW)", "Двойная коробка BSW"),
-            val: t("Deep 2-gang + 1/2\" ring at " + fmtIn(bsw.fromSeIn) + " from SE, " + shortTapeH(bsw.affIn) + " (zero dimmers)", "Caja doble profunda + anillo 1/2\" a " + fmtIn(bsw.fromSeIn) + " de SE, " + shortTapeH(bsw.affIn) + " (cero dimmers)", "Глубокая двойная + кольцо 1/2\" в " + fmtIn(bsw.fromSeIn) + " от ЮВ (без диммеров)"),
+            key: t("Switch Box BSW", "Caja Doble BSW", "Двойная коробка BSW"),
+            val: t("Deep 2-gang + 1/2\" ring at " + fmtIn(bsw.fromSeIn) + " from SE, " + shortTapeH(bsw.affIn), "Caja doble + anillo 1/2\" a " + fmtIn(bsw.fromSeIn) + " de SE, " + shortTapeH(bsw.affIn), "Глубокая двойная + кольцо 1/2\" в " + fmtIn(bsw.fromSeIn) + " от ЮВ (только ВКЛ/ВЫКЛ)"),
             tag: "16 ft 12/2"
           },
           {
             key: t("Two ON/OFF Switches", "Dos Apagadores ON/OFF", "Два выключателя ВКЛ/ВЫКЛ"),
-            val: t("Switch 1: Title 24 manual-ON vacancy (ceiling light) · Switch 2: plain ON/OFF (sconces)", "Módulo 1: sensor vacancia manual (techo) · Módulo 2: ON/OFF sencillo (arbotantes)", "Пост 1: датчик присутствия (потолок) · Пост 2: клавишный ВКЛ/ВЫКЛ (бра)"),
-            tag: "0 dimmers"
+            val: t("Sw 1: manual-ON vacancy (BLT) · Sw 2: plain ON/OFF (sconces)", "Mód. 1: sensor vacancia (BLT) · Mód. 2: ON/OFF (arbotantes)", "Пост 1: датчик присутствия (потолок) · Пост 2: клавишный ВКЛ/ВЫКЛ (бра)"),
+            tag: "ON/OFF"
           },
           {
-            key: t("BSW Wago Lever Splices", "Empalmes Wago en BSW", "Клеммы Wago в BSW"),
-            val: t("Strip 7/16\" — 3-port on hot, 2-port on switch legs, 5-port on neutrals & grounds", "Pelar 7/16\" — 3 puertos en fase, 2 puertos en regresos, 5 puertos en neutros y tierras", "Зачистка 11 мм — 3 порта фаза, 2 порта выходы, 5 портов нули и земля"),
+            key: t("Hallway Baseboard H1", "Pasillo Rodapié H1", "Розетка коридора H1 (Face L)"),
+            val: t("Horizontal 1-gang IN unset 9-1/2\" baseboard (____\") + 20A TR", "Caja horizontal EN rodapié 9-1/2\" sin poner (____\") + 20A TR", "Горизонтальная коробка В неустановленном плинтусе 9-1/2\" (привязка ____\") + розетка TR"),
+            tag: "16 ft 12/2"
+          },
+          {
+            key: t("Wago 221 Levers", "Palancas Wago 221", "Клеммы Wago в BSW"),
+            val: t("Strip 7/16\" — 3-port hot, 2-port switch legs, 5-port N & G", "Pelar 7/16\" — 3p fase, 2p regresos, 5p neutros y tierras", "Зачистка 11 мм — 3 порта фаза, 2 порта выходы, 5 портов нули и земля"),
             tag: "Wago 221"
           }
         ],
         actions: [
           {
             id: "e4a",
-            en: "Confirm 28\" door (West hinges, East knob) and install deep 2-gang BSW at " + fmtIn(bsw.fromSeIn) + " from SE, " + shortTapeH(bsw.affIn) + ".",
-            es: "Confirma bisagras al Oeste y perilla al Este, y fija caja doble BSW a " + fmtIn(bsw.fromSeIn) + " de SE, " + shortTapeH(bsw.affIn) + ".",
+            en: "Check 28\" door swing and mount 2-gang BSW at " + fmtIn(bsw.fromSeIn) + " from SE, " + shortTapeH(bsw.affIn) + ".",
+            es: "Revisa puerta de 28\" y fija caja BSW a " + fmtIn(bsw.fromSeIn) + " de SE, " + shortTapeH(bsw.affIn) + ".",
             ru: "Проверьте петли двери на Западе и ручку на Востоке, закрепите BSW в " + fmtIn(bsw.fromSeIn) + " от ЮВ на " + shortTapeH(bsw.affIn) + "."
           },
           {
             id: "e4b",
-            en: "Pull 16 ft YELLOW 12/2 from JB-BATH into BSW; wire Switch 1 vacancy ON/OFF (BLT) + Switch 2 ON/OFF (sconces).",
-            es: "Tender 16 pies AMARILLO 12/2 de JB-BATH a BSW; conecta Módulo 1 vacancia ON/OFF (BLT) + Módulo 2 ON/OFF (arbotantes).",
+            en: "Pull 16 ft YELLOW 12/2 from JB-BATH to BSW; wire Sw 1 vacancy (BLT) + Sw 2 ON/OFF (sconces).",
+            es: "Tiende 16 pies AMARILLO 12/2 a BSW; conecta Mód. 1 vacancia (BLT) + Mód. 2 ON/OFF (arbotantes).",
             ru: "Заведите 16 фут ЖЁЛТЫЙ 12/2 в BSW и подключите Пост 1 с датчиком (BLT) + Пост 2 клавишный (бра)."
           },
           {
             id: "e4c",
-            en: "Connect BSW straight from JB-BATH (never off V1 or T1 LOAD) so lights stay on if a GFCI trips.",
-            es: "Conectar BSW directo de JB-BATH (jamás de LOAD) para que las luces no se apaguen si salta un GFCI.",
-            ru: "Убедитесь, что питание BSW идёт напрямую от JB-BATH мимо УЗО, чтобы свет не гас."
+            en: "Mount horizontal H1 IN unset 9-1/2\" hallway baseboard (Face L, ____\") before closing wall or setting base.",
+            es: "Monta H1 horizontal EN rodapié 9-1/2\" sin poner (Cara L, ____\") antes de cerrar muro o fijar rodapié.",
+            ru: "Установите горизонтальную коробку H1 В плинтусе 9-1/2\" со стороны коридора Face L (запишите ____\") до зашивки стены и установки плинтуса."
           },
           {
             id: "e4d",
-            en: "Add 1/16\" nail plates, firestop top-plate holes, and photograph all 7 open boxes plus JB-BATH with a tape.",
-            es: "Instalar placas 1/16\", sella pases al ático con cortafuego y fotografía las 7 cajas abiertas más JB-BATH con cinta.",
-            ru: "Установите пластины 1/16\", огнезащиту и сфотографируйте все 7 открытых коробок + JB-BATH с рулеткой."
+            en: "Pull 16 ft YELLOW 12/2 from H1 up open studs to JB-BATH and add nail plates.",
+            es: "Sube 16 pies AMARILLO 12/2 de H1 por postes abiertos a JB-BATH y pon placas.",
+            ru: "Поднимите 16 фут ЖЁЛТЫЙ 12/2 от H1 по открытым стойкам в JB-BATH, поставьте пластины и запишите замеры."
           }
         ],
-        guardEn: "Keep switches off GFCI LOAD: V1 LOAD feeds only BFAN, and T1 LOAD stays taped shut.",
-        guardEs: "Ningún apagador pasa por GFCI LOAD: V1 LOAD protege solo al extractor BFAN y T1 LOAD queda encintado.",
-        guardRu: "Выключатели света не идут через УЗО LOAD: к V1 LOAD подключён только BFAN, а T1 LOAD заклеен.",
-        checkEn: "All 7 Bathroom #13 boxes and JB-BATH are wired in YELLOW 12/2, nail-plated, and photographed.",
-        checkEs: "Las 7 cajas #13 del baño y JB-BATH están cableadas en AMARILLO 12/2, con placas y fotografiadas.",
-        checkRu: "Все 7 коробок линии #13 и JB-BATH разведены ЖЁЛТЫМ 12/2, защищены и сняты на фото."
+        guardEn: "Wire H1 to JB-BATH before closing wall or setting baseboard; keep lights off GFCI LOAD.",
+        guardEs: "Sube H1 a JB-BATH antes de cerrar muro o fijar rodapié; deja luces fuera de GFCI LOAD.",
+        guardRu: "Не зашивайте открытую стену ванной до подъёма H1 в JB-BATH и не сажайте выключатели на УЗО LOAD.",
+        checkEn: "All 7 Bath boxes + Hallway H1 wired in YELLOW 12/2 to JB-BATH.",
+        checkEs: "Las 7 cajas + Pasillo H1 cableadas en AMARILLO 12/2 a JB-BATH.",
+        checkRu: "Все 7 коробок ванной, розетка коридора H1 и JB-BATH разведены ЖЁЛТЫМ 12/2 до зашивки."
       }
     ];
   }
@@ -698,8 +718,12 @@
           '<li style="margin-bottom:5px;"><p style="margin:0 0 2px;"><strong>' + esc(t("3. Metal Box Bonding & 1×2 Attic Guard Strips:", "3. Tierra de Cajas Metálicas y Listones 1×2 en Ático:", "3. Заземление коробок и бруски 1×2 на чердаке:")) + '</strong> ' +
             esc(t("Use 3/8\" NM cable clamps on every knockout + #10-32 green ground screw with 6\" solid 12 AWG pigtail landed into one lever of the Wago ground connector.", "Conector NM 3/8\" en cada entrada + tornillo verde #10-32 con cola 6\" 12 AWG hacia un puerto del Wago de tierras.", "Сальники 3/8\" на вводах + зелёный винт #10-32 с поводком 6\" 12 AWG в порт клеммы Wago земли.")) + '</p><p style="margin:0;">' +
             esc(t("Screw ordinary 1×2 wood furring guard strips into joists alongside exposed attic cables (standing at least as high as the cables, zero roof screws).", "Fija listones de madera 1×2 sobre vigas junto a cables expuestos en ático (altura igual o mayor al cable, cero tornillos al techo).", "Закрепите бруски 1×2 по балкам вдоль открытых кабелей чердака (не ниже кабеля, без саморезов в кровлю).")) + '</p></li>' +
-          '<li><strong>' + esc(t("4. Title 24 §160.5(a) ON/OFF Switches, Sconce Boxes & Nail Plates:", "4. Apagadores ON/OFF Título 24 §160.5(a), Cajas Octagonales y Placas:", "4. Выключатели Title 24 §160.5(a), коробки бра и пластины:")) + '</strong> ' +
+          '<li style="margin-bottom:5px;"><strong>' + esc(t("4. Title 24 §160.5(a) ON/OFF Switches, Sconce Boxes & Nail Plates:", "4. Apagadores ON/OFF Título 24 §160.5(a), Cajas Octagonales y Placas:", "4. Выключатели Title 24 §160.5(a), коробки бра и пластины:")) + '</strong> ' +
             esc(t("BSW Gang 1 uses a non-dimming Title 24 manual-ON vacancy ON/OFF switch (Lutron MS-VPS2H -> BLT); Gang 2 uses a plain Decora ON/OFF paddle switch (B20). Use 4\"×1-1/2\" (15.5 cu in) metal octagon sconce boxes (0 pancake boxes), keep JB-BATH >=1-1/2\" below flat roof deck, and add 1/16\" steel nail plates wherever <1-1/4\" from stud face.", "BSW 1 usa apagador ON/OFF con sensor de vacancia manual Título 24 (Lutron MS-VPS2H -> BLT) y BSW 2 apagador sencillo Decora ON/OFF (B20). Usa cajas octagonales metálicas 4\"×1-1/2\" (15.5 plg³, 0 cajas planas), mantén JB-BATH >=1-1/2\" bajo techo y pon placas 1/16\" si <1-1/4\".", "Пост 1 BSW — выключатель ВКЛ/ВЫКЛ с датчиком присутствия Lutron MS-VPS2H; Пост 2 — клавишный выключатель ВКЛ/ВЫКЛ. Коробки бра 4\"×1-1/2\" (15.5 дюйм³).")) + '</li>' +
+          '<li><strong>' + esc(t("5. Hallway H1 Baseboard Gate & Four Neutral Electrician Confirmations:", "5. Compuerta de Pasillo H1 en Rodapié y 4 Confirmaciones del Electricista:", "5. Розетка коридора H1 в плинтусе и 4 проверки электрика:")) + '</strong> ' +
+            esc(t("Install horizontal H1 IN the unset 9-1/2\" hallway baseboard on Hallway Face L (wood sealed; station OPEN ____\") and pull ~16 ft YELLOW 12/2 straight up to JB-BATH (5× 12/2 = 25.31 / 42.0 cu in PASS; 4× Wago 221-415 + 6\" #12 ground jumper) BEFORE closing Bathroom wall and BEFORE setting that baseboard. Four electrician confirmations: (1) CEC 210.11(C)(3) vs 210.52(H) — if #13 is refused, re-feed H1 from room circuit #10, never drop; (2) CEC 210.12(A) AFCI check (BR120 vs BRN120AFCS); (3) LINE vs LOAD GFCI tie-in; (4) confirm box & horizontal faceplate fit the 9-1/2\" baseboard profile.",
+                  "Instalar H1 horizontal EN el rodapié aún no puesto de 9-1/2\" en Pasillo Cara L (madera sellada; estación ABIERTA ____\") y subir ~16p AMARILLO 12/2 directo a JB-BATH (5× 12/2 = 25.31 / 42.0 plg³; 4× Wago 221-415 + puente tierra #12) ANTES de cerrar el Baño y ANTES de colocar ese rodapié. Cuatro confirmaciones para el electricista: (1) CEC 210.11(C)(3) vs 210.52(H) — si se rechaza en #13, realimentar H1 de #10, nunca eliminar; (2) CEC 210.12(A) AFCI (BR120 vs BRN120AFCS); (3) conexión GFCI LINE vs LOAD; (4) confirmar que caja y placa horizontal caben en el perfil del rodapié de 9-1/2\".",
+                  "Смонтировать горизонтальную H1 В неустановленном плинтусе 9-1/2\" на Face L (привязка ____\") и вывести ~16 фут ЖЁЛТЫЙ 12/2 в JB-BATH (5× 12/2 = 25.31 / 42.0 дюйм³; 4× Wago 221-415 + перемычка земли) ДО зашивки ванной и установки плинтуса. Четыре проверки электрику: (1) CEC 210.11(C)(3) vs 210.52(H) — при отказе на #13 переключить H1 на #10, не убирать; (2) CEC 210.12(A) AFCI (BR120 или BRN120AFCS); (3) подключение УЗО LINE или LOAD; (4) посадка коробки и рамки в профиль плинтуса 9-1/2\".")) + '</li>' +
         '</ul>' +
       '</div>' +
     '</details>';
@@ -727,13 +751,14 @@
       });
       html += '<tr><td><strong>' + esc(t("JB-BATH 4-11/16\" × 2-1/8\" Deep Metal J-Box (42.0 cu in) + 2× 4\"×1-1/2\" Octagon Sconce Boxes", "Caja Metálica 4-11/16\" JB-BATH (42.0 plg³) + 2× Cajas Octagonales 4\"×1-1/2\" (15.5 plg³)", "Коробка 4-11/16\" JB-BATH (42 дюйм³) + 2× восьмигранные коробки 4\"×1-1/2\"")) + '</strong></td><td><code>Blank steel cover + 3/8\" NM clamps + #10-32 ground screws (0 pancake boxes)</code></td><td>1 + 2</td></tr>' +
         '<tr><td><strong>' + esc(t("BSW Title 24 §160.5(a) Manual-ON Vacancy ON/OFF Switch + Plain Decora ON/OFF Switch", "BSW Apagador Sensor Vacancia ON/OFF Título 24 + Apagador Sencillo Decora ON/OFF", "Выключатель с датчиком присутствия Title 24 ВКЛ/ВЫКЛ + клавишный ВКЛ/ВЫКЛ")) + '</strong></td><td><code>Lutron MS-VPS2H (BLT) + Single-Pole Decora ON/OFF (B20)</code></td><td>1 + 1</td></tr>' +
-        '<tr><td><strong>' + esc(t("Wago 221 Lever Connectors (24–12 AWG, 20A UL)", "Conectores de Palanca Wago 221 (24–12 AWG, 20A UL)", "Рычажные клеммы Wago 221 (24–12 AWG, 20А)")) + '</strong></td><td><code>221-412 (2p) · 221-413 (3p) · 221-415 (5p)</code></td><td>8× 412 · 6× 413 · 6× 415</td></tr>';
+        '<tr><td><strong>' + esc(t("Hallway H1 Horizontal Box & 20A-Rated White TR Duplex (Open Bath Wall Face L)", "Caja Horizontal Pasillo H1 y Contacto Blanco TR 20A (Muro Abierto Cara L)", "Горизонтальная коробка коридора H1 и белая розетка TR (открытая стена Face L)")) + '</strong></td><td><code>Deep 1-gang horiz. (IN unset 9-1/2\" hallway baseboard) -> JB-BATH before close-in & base set</code></td><td>1 + 1</td></tr>' +
+        '<tr><td><strong>' + esc(t("Wago 221 Lever Connectors (24–12 AWG, 20A UL)", "Conectores de Palanca Wago 221 (24–12 AWG, 20A UL)", "Рычажные клеммы Wago 221 (24–12 AWG, 20А)")) + '</strong></td><td><code>221-412 (2p) · 221-413 (3p) · 221-415 (5p)</code></td><td>9× 412 · 6× 413 · 7× 415</td></tr>';
     } else {
-      html += '<tr><td><strong>YELLOW 12/2 Cu NM-B (20A)</strong></td><td><code>100% of #13 runs (zero 14/2)</code></td><td>~145 ft</td></tr>' +
-        '<tr><td><strong>Eaton BR120 + 2× 20A Slim GFCIs</strong></td><td><code>BR120 + V1 (LOAD->BFAN) + T1 (LINE-only)</code></td><td>1 + 2</td></tr>' +
+      html += '<tr><td><strong>YELLOW 12/2 Cu NM-B (20A)</strong></td><td><code>100% of #13 runs incl. Hallway H1 (zero 14/2)</code></td><td>~175 ft</td></tr>' +
+        '<tr><td><strong>Eaton BR120 + 2× 20A Slim GFCIs + 1× 20A White TR (H1)</strong></td><td><code>BR120 + V1 (LOAD->BFAN) + T1 (LINE-only) + H1 (Face L)</code></td><td>1 + 2 + 1</td></tr>' +
         '<tr><td><strong>BSW Title 24 Vacancy ON/OFF + Plain Decora ON/OFF Switch</strong></td><td><code>Lutron MS-VPS2H (BLT) + Single-Pole Decora ON/OFF (B20)</code></td><td>1 + 1</td></tr>' +
-        '<tr><td><strong>Wago 221 Lever Connectors (20A UL)</strong></td><td><code>221-412 (2p) · 221-413 (3p) · 221-415 (5p)</code></td><td>8× 412 · 6× 413 · 6× 415</td></tr>' +
-        '<tr><td><strong>4-11/16"×2-1/8" Metal JB-BATH + 2× 4"×1-1/2" Octagon + 5 Boxes</strong></td><td><code>Blank cover + #10-32 ground screws (0 pancake boxes)</code></td><td>1 + 7</td></tr>' +
+        '<tr><td><strong>Wago 221 Lever Connectors (20A UL)</strong></td><td><code>221-412 (2p) · 221-413 (3p) · 221-415 (5p)</code></td><td>9× 412 · 6× 413 · 7× 415</td></tr>' +
+        '<tr><td><strong>4-11/16"×2-1/8" Metal JB-BATH + 2× 4"×1-1/2" Octagon + 6 Boxes (incl. H1)</strong></td><td><code>Blank cover + #10-32 ground screws (0 pancake boxes)</code></td><td>1 + 8</td></tr>' +
         '<tr><td><strong>Ordinary 1×2 × 8 ft Wood Furring Guard Strips</strong></td><td><code>Alongside exposed attic cables (at least cable height · 0 roof screws)</code></td><td>Measure runs / verify stock</td></tr>';
     }
     html += '</tbody></table></div></section>';
@@ -800,10 +825,10 @@
     document.documentElement.setAttribute("lang", state.lang);
     var holdEl = document.getElementById("u4hHoldStrip");
     if (holdEl) {
-      holdEl.innerHTML = '<strong>' + esc(t("Circuit #13 Rule:", "Regla Circuito #13:", "Правило линии #13:")) + '</strong> ' +
-        esc(t("Use ONLY YELLOW 12/2 (20A) + Wago 221 levers · Zero dimmers · Only tub fan BFAN goes on V1 LOAD.",
-              "Usa SOLO AMARILLO 12/2 (20A) + palancas Wago 221 · Cero atenuadores · Solo BFAN va en V1 LOAD.",
-              "ТОЛЬКО ЖЁЛТЫЙ 12/2 (20А) + клеммы Wago 221 · Без диммеров · На V1 LOAD только вытяжка BFAN."));
+      holdEl.innerHTML = '<strong>' + esc(t("Circuit #13:", "Circuito #13:", "Линия #13:")) + '</strong> ' +
+        esc(t("YELLOW 12/2 (20A) + Wago 221 levers · ON/OFF switches only · Wire Hallway H1 in 9-1/2\" baseboard before closing.",
+              "AMARILLO 12/2 (20A) + Wago 221 · Solo apagadores ON/OFF · Cablea Pasillo H1 en rodapié 9-1/2\" antes de cerrar.",
+              "ТОЛЬКО ЖЁЛТЫЙ 12/2 (20А) + клеммы Wago 221 · Только ВКЛ/ВЫКЛ · Выведите H1 (Face L) в JB-BATH до зашивки ванной."));
     }
 
     var host = document.getElementById("u4hBody");

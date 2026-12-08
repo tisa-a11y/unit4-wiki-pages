@@ -49,9 +49,9 @@ S = {
  'bars1': ('Neutral bar · Ground bar', 'Barra neutros · Barra tierras'),
  'bars2': ('place not confirmed', 'lugar sin confirmar'),
  'front_note': ('Source: model, not tape. Space numbers and bar positions: from manufacturer catalog, confirm against the installed can. '
-                'Not to scale. Catalog can: 14.31 by 21 in.',
+                'Not to scale. Catalog can: 14-5/16 by 21 in.',
                 'Fuente: modelo, no cinta. Números de espacio y barras: del catálogo del fabricante, confirmar con el gabinete instalado. '
-                'Sin escala. Gabinete de catálogo: 14.31 por 21 pulg.'),
+                'Sin escala. Gabinete de catálogo: 14-5/16 por 21 pulg.'),
  'spare_spec': ('no breaker, no cable', 'sin interruptor ni cable'),
  'ko_title': ('Where each cable enters the can', 'Por dónde entra cada cable al gabinete'),
  'ko_sub': ('Source: model, not tape. Drawn to the recommendation: PROPOSED pairs and order. Real knockouts: UNKNOWN until the can is photographed.',
@@ -147,13 +147,18 @@ def validate(rows, pv):
             if e and r['space'] not in e['spaces']:
                 errs.append(f'space {r["space"]} names entry {e["id"]} but that entry does not list it')
     # owner-ruled facts that must not drift (row ids are in each status_basis)
-    facts = [(9, 'lighting', 'RUL-20261204-13'), (12, 'alarm', 'RUL-20261204-14'), (16, 'attic service receptacle', 'RUL-20261204-14'),
-             (13, 'bathroom', None), (14, 'laundry', 'RUL-20261204-13'), (15, 'furnace', None)]
+    facts = [(2, 'south and west', 'RUL-20261207-19'), (9, 'lighting', 'RUL-20261204-13'),
+             (16, 'attic service receptacle', 'RUL-20261204-14'),
+             (13, 'bathroom', None), (14, 'laundry', 'RUL-20261207-08'), (15, 'furnace', None)]
     for n, word, row in facts:
         if word not in rows[n - 1]['name']['en'].lower():
             errs.append(f'space {n}: name must say {word!r} (owner ruling)')
         if row and row not in rows[n - 1].get('status_basis', ''):
             errs.append(f'space {n}: status_basis must cite {row}')
+    if rows[2]['status'] != 'SPARE' or 'RUL-20261207-19' not in rows[2].get('status_basis', ''):
+        errs.append('space 3 must be a spare (RUL-20261207-19: only two dedicated kitchen countertop circuits)')
+    if rows[11]['status'] != 'SPARE' or 'RUL-20261207-18' not in rows[11].get('status_basis', ''):
+        errs.append('space 12 must be a spare (RUL-20261207-09; RUL-20261207-18: zero smoke-alarm or low-voltage planned breakers)')
     if rows[17]['status'] != 'SPARE':
         errs.append('space 18 must be a spare (RUL-20261204-25: never three room-receptacle circuits)')
     if rows[9]['status'] != 'SETTLED' or rows[16]['status'] != 'SETTLED' or 'RUL-20261206-21' not in rows[16].get('status_basis', ''):
@@ -509,24 +514,24 @@ NOTES = {
  'h_race': ('Spare conduits to the Dining Subpanel', 'Tubos de reserva al Subtablero del Comedor'),
  'wall_drop': ('Wall drop', 'Bajada por el muro'),
  'dec': ([
-     ('Space 12 is the smoke and CO alarms only. Space 16 is the attic service receptacle only. The hatch switch and the two attic lights are on lighting circuit 9.', 'RUL-20261204-14'),
-     ('One lighting circuit (9) for everything except the bathroom. The laundry receptacle has its own circuit (14).', 'RUL-20261204-13'),
-     ('{laundry_light}', 'RUL-20261204-26'),
-     ('The laundry closet receptacle is one receptacle at 18 in above the floor, roughed in. Owner-reported; not field-verified by an agent. Whether it is the WashTower receptacle on circuit 14 (schedule: 38 in) is open (sheet 4).', 'RUL-20261204-26'),
-     ('One or two cables in each knockout, with a plan for the knockouts and for the layout of the panel.', 'RUL-20261204-11'),
-     ('Wiring is NM cable (Romex). The existing hold on pulling the room receptacle circuits is unchanged.', 'RUL-20261204-31'),
-     ('Spare conduits to the Dining Subpanel: more than one. Her words: “we may want to have more than one conduit”. Metal conduit: “we will probably need metal conduit then. include this in the plan”. Sized as two 1-1/4 in. EMT by the electrician; size not yet confirmed by her. Labels: sheet 4. Field step: sheet 5.', 'RUL-20261206-22; RUL-20261206-23; RUL-20261206-12'),
-     ('{kitchen_entry}', 'RUL-20261206-24; RUL-20261206-25'),
+     ('LOCKED: accepted — Two dedicated 20 A kitchen countertop circuits only: space 1 serves the east counter (E1, E2) and space 2 serves the south and west counters (S1, S2 and W1, W2 via the south and west attic junction boxes). Space 3 is a spare.', ''),
+     ('LOCKED: accepted — No smoke-alarm or low-voltage breaker in the Dining Subpanel: space 12 is a spare, smoke alarms reuse existing wiring with 10-year sealed batteries, and closet low-voltage prewire takes zero spaces. Space 16 is the attic service receptacle only; hatch switch and attic lights are on circuit 9.', ''),
+     ('LOCKED: accepted — Ten horizontal room outlets with zero old-panel circuits reused (unused old openings patch over): Living (3 on #10: LS-W, LS-E, LN-1), Dining (3 on #17: O-1, O-2, O-3; zero on the Dining Subpanel wall), Bedroom (3 on #10: B1, B2 North + B3 South reusing baseboard opening), and Hallway (1 on #13: H1 horizontal in the unset 9-1/2 in baseboard on open Bathroom wall Face L to JB-BATH).', ''),
+     ('LOCKED: accepted — One lighting circuit (9) for all rooms except the bathroom and the retained old laundry-closet light. The laundry WashTower receptacle has its own circuit (14) at 18 in AFF all the way in the back.', ''),
+     ('{laundry_light}', ''),
+     ('One or two NM-B (Romex) cables per knockout; existing hold 1 on connecting room receptacle circuits 10 and 17 is unchanged.', ''),
+     ('Spare conduits to the Dining Subpanel: more than one, in metal conduit (zero smurf tube / ENT in a wall or attic). Sized as two 1-1/4 in EMT by the electrician (OPEN for owner confirmation).', ''),
+     ('{kitchen_entry}', ''),
      ('There is one subpanel. Its only name is Dining Subpanel.', ''),
    ], [
-     ('El espacio 12 es solo para las alarmas de humo y CO. El espacio 16 es solo el contacto de servicio del ático. El apagador de la escotilla y las dos luces del ático van en el circuito de alumbrado 9.', 'RUL-20261204-14'),
-     ('Un circuito de alumbrado (9) para todo excepto el baño. El contacto de lavandería tiene su propio circuito (14).', 'RUL-20261204-13'),
-     ('{laundry_light}', 'RUL-20261204-26'),
-     ('El contacto del clóset de lavandería es un solo contacto a 18 pulg. del piso, ya en obra negra. Lo reporta la dueña; ningún agente lo verificó en sitio. Si es el contacto de la WashTower del circuito 14 (tabla: 38 pulg.) queda abierto (hoja 4).', 'RUL-20261204-26'),
-     ('Uno o dos cables por orificio, con un plan para los orificios y para el acomodo del tablero.', 'RUL-20261204-11'),
-     ('El cableado es cable NM (Romex). La pausa existente de tender los circuitos de contactos no cambia.', 'RUL-20261204-31'),
-     ('Tubos de reserva al Subtablero del Comedor: más de uno. Sus palabras: “we may want to have more than one conduit”. Conduit metálico: “we will probably need metal conduit then. include this in the plan”. Dimensionados como dos EMT de 1-1/4 pulg. por el electricista; tamaño aún sin confirmar por ella. Rótulos: hoja 4. Paso en sitio: hoja 5.', 'RUL-20261206-22; RUL-20261206-23; RUL-20261206-12'),
-     ('{kitchen_entry}', 'RUL-20261206-24; RUL-20261206-25'),
+     ('FIJADO: aceptado — Solo dos circuitos dedicados de 20 A para cubiertas de cocina: espacio 1 para cubierta este (E1, E2) y espacio 2 para cubiertas sur y oeste (S1, S2 y W1, W2 vía cajas sur y oeste del ático). El espacio 3 es reserva.', ''),
+     ('FIJADO: aceptado — Ningún interruptor para humo ni bajo voltaje en el Subtablero del Comedor: espacio 12 es reserva, detectores de humo reutilizan cableado existente con batería de 10 años y bajo voltaje ocupa cero espacios. Espacio 16 es solo contacto de servicio del ático; luces de ático van en el 9.', ''),
+     ('FIJADO: aceptado — Diez contactos horizontales sin reutilizar circuitos del tablero viejo (huecos sin uso se resanan): Sala (3 en #10: LS-W, LS-E, LN-1), Comedor (3 en #17: O-1, O-2, O-3; cero en el muro del Subtablero), Recámara (3 en #10: B1, B2 Norte + B3 Sur reutilizando hueco en rodapié) y Pasillo (1 en #13: H1 horizontal en rodapié de 9-1/2 pulg sin instalar en muro abierto del Baño hacia JB-BATH).', ''),
+     ('FIJADO: aceptado — Un circuito de alumbrado (9) para todo excepto baño y la luz antigua de lavandería. Contacto de lavandería en circuito propio (14) a 18 pulg AFF hasta el fondo.', ''),
+     ('{laundry_light}', ''),
+     ('Uno o dos cables NM-B (Romex) por orificio; la pausa 1 de conexión de los circuitos 10 y 17 no cambia.', ''),
+     ('Tubos de reserva al Subtablero del Comedor: más de uno, en conduit metálico (cero tubo corrugado ENT en muro o ático). Dimensionados como dos EMT de 1-1/4 pulg por el electricista (ABIERTO a confirmación).', ''),
+     ('{kitchen_entry}', ''),
      ('Hay un solo subtablero. Su único nombre es Subtablero del Comedor.', ''),
    ]),
  'hold_pull': ('No wire pull yet for the room receptacle circuits (10 and 17). This is the existing hold 1; these sheets do not change it.',
@@ -551,7 +556,7 @@ def notes_html(rows, pv, lang):
     o.append(f'<div><h2>{esc(NOTES["h_dec"][i])}</h2><ul>')
     for txt, rid in NOTES['dec'][i]:
         txt = txt.replace('{laundry_light}', pv['laundry_closet_light'][lang]).replace('{kitchen_entry}', pv['kitchen_entry_controls'][lang])
-        o.append(f'<li>{esc(txt)} <span class="pv-row">[{esc(rid)}]</span></li>' if rid else f'<li>{esc(txt)}</li>')
+        o.append(f'<li><strong>{esc(txt)}</strong></li>' if txt.startswith(('LOCKED: accepted', 'FIJADO: aceptado')) else f'<li>{esc(txt)}</li>')
     o.append('</ul></div><div>' + holds_sources_html(rows, pv, lang))
     noted = [r for r in rows if r.get('row_note')]
     if noted:
@@ -560,7 +565,7 @@ def notes_html(rows, pv, lang):
             o.append(f'<li><b>{esc(NOTES["space_word"][i])} {r["space"]}.</b> {esc(r["row_note"][lang])}</li>')
         o.append('</ul>')
     o.append(f'<h2>{esc(NOTES["h_rr"][i])}</h2>')
-    o.append(f'<p class="pv-rec"><b>{esc(rr["label"][lang])}.</b> <span class="pv-row">[{esc(rr["row"])}; {esc(rr["range_row"])}]</span> {esc(rr["serves"][lang])} {esc(NOTES["basis_word"][i])}:</p><ol>')
+    o.append(f'<p class="pv-rec"><b>{esc(rr["label"][lang])}.</b> {esc(rr["serves"][lang])} {esc(NOTES["basis_word"][i])}:</p><ol>')
     for b in rr['basis'][lang]:
         o.append(f'<li>{esc(b)}</li>')
     o.append(f'</ol><p><i>{esc(rr["limits"][lang])}</i></p></div></div>')
@@ -576,15 +581,15 @@ def open_html(rows, pv, lang):
     o.append(f'<div><h2>{esc(NOTES["h_open"][i])}</h2><ul class="pv-open">')
     for it in pv['open_items']:
         o.append(f'<li data-open-item="{esc(it["id"])}">{esc(it[lang])} <span class="pv-row">({esc(it["where"][lang])})</span></li>')
-    o.append('</ul>')
-    o.append(f'<h2>{esc(NOTES["h_ro"][i])}</h2><p>{esc(ro[lang])}</p><p class="pv-rec">{esc(ro["pull_now"][lang])}</p>'
-             f'<p>{esc(pv["attic_box_positions"][lang])}</p></div>')
+    o.append('</ul></div>')
     o.append(f'<div><h2>{esc(NOTES["h_race"][i])}</h2>'
              f'<div class="pv-rec pv-race"><b>{esc(e["label"][lang])}.</b> <b>{esc(e["open_line"][lang])}</b> {esc(e["sizing"][lang])} {esc(e["label_detail"][lang])} {esc(e["size_fallback"][lang])} {esc(e["sheet_line"][lang])} '
              f'{esc(e["attic_label"][lang])} {esc(e["drop_label"][lang])} {esc(e["fallback"][lang])} '
              f'{esc(e["method_fact"][lang])} {esc(e["record_facts"][lang])} {esc(e["to_design"][lang])} '
-             f'<span class="pv-row">[{esc(e["owner_row"])}; {esc(e["cite"])}; {esc(e["size_cite"])}]</span></div>'
-             f'<p>{esc(pv["home_run_build_note"][lang])}</p>' + sources_html(lang) + '</div></div>')
+             f'</div>'
+             f'<p>{esc(pv["home_run_build_note"][lang])}</p>'
+             f'<h2>{esc(NOTES["h_ro"][i])}</h2><p>{esc(ro[lang])}</p><p class="pv-rec">{esc(ro["pull_now"][lang])}</p>'
+             f'<p>{esc(pv["attic_box_positions"][lang])}</p>' + sources_html(lang) + '</div></div>')
     return ''.join(o)
 
 
@@ -605,15 +610,15 @@ def holds_sources_html(rows, pv, lang):
     o = [f'<h2>{esc(NOTES["h_holds"][i])}</h2><ul>']
     for e in pv['entries']:
         if e.get('hold'):
-            extra = f' <span class="pv-row">[{esc(e["owner_row"])}; {esc(e["cite"])}]</span>' if e.get('cite') else ''
+            extra = ''
             body = esc(e["hold"][lang])
             o.append(f'<li><b>{esc(e["label"][lang])}.</b> {body}{extra}</li>')
     for e in pv['entries']:
         if e.get('hold_line'):
-            o.append(f'<li>{esc(e["hold_line"][lang])} <span class="pv-row">[{esc(e["cite"])}]</span></li>')
+            o.append(f'<li>{esc(e["hold_line"][lang])}</li>')
     o.append(f'<li>{esc(NOTES["hold_pull"][i])}</li>')
     ro = pv['room_outlet_method']
-    o.append(f'<li>{esc(NOTES["hold_pull_owner"][i].format(short=ro["pull_now_short"][lang]))} <span class="pv-row">[RUL-20261206-22]</span></li></ul>')
+    o.append(f'<li>{esc(NOTES["hold_pull_owner"][i].format(short=ro["pull_now_short"][lang]))}</li></ul>')
     return ''.join(o)
 
 
@@ -634,7 +639,7 @@ CSS = """
 .pv-grid svg{width:100%;height:auto;display:block}
 .pv-legend{display:flex;flex-wrap:wrap;gap:2pt 12pt;font-size:8.2pt;line-height:1.2;align-items:center;border-top:1px solid #92a398;padding-top:3pt}
 .pv-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8pt;line-height:1.1}
-.pv-sheet .pv-table th,.pv-sheet .pv-table td,.pv-table th,.pv-table td{border:1px solid #9fb0a8;padding:.5pt 3.5pt;text-align:left;vertical-align:top;font-size:8pt;line-height:1.1}
+.pv-sheet .pv-table th,.pv-sheet .pv-table td,.pv-table th,.pv-table td{border:1px solid #9fb0a8;padding:.35pt 3.2pt;text-align:left;vertical-align:top;font-size:8pt;line-height:1.05}
 .pv-table th{background:#e7eeea;font-size:8pt}
 .pv-table td.pv-n{font-weight:700;font-size:10pt;text-align:center}
 .pv-table tr.pv-spare td{color:#48524e}
@@ -647,16 +652,16 @@ CSS = """
 .pv-body{display:flex;flex-direction:column;gap:4pt;flex:1;min-height:0}
 .pv-count .pv-row{font-size:8pt;color:#3b4541}
 .pv-notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.2in;align-items:start}
-.pv-notes h2{font-size:10.5pt;line-height:1.2;margin:0 0 2pt;color:#193c33}
-.pv-notes div>h2:not(:first-child){margin-top:6pt}
-.pv-notes p,.pv-notes li{font-size:9pt;line-height:1.24;margin:0 0 2pt}
+.pv-notes h2{font-size:10pt;line-height:1.15;margin:0 0 1.5pt;color:#193c33}
+.pv-notes div>h2:not(:first-child){margin-top:4pt}
+.pv-notes p,.pv-notes li{font-size:8.4pt;line-height:1.16;margin:0 0 1.4pt}
 .pv-notes ul,.pv-notes ol{margin:0 0 2pt;padding-left:14pt}
 .pv-notes .pv-row{font-size:8pt;color:#3b4541;overflow-wrap:anywhere}
 .pv-notes .pv-rec{border:1.4px dashed #6b4e00;padding:2pt 4pt;margin:3pt 0}
-.pv-notes ul.pv-open li{font-size:8.5pt;line-height:1.18;margin:0 0 1.5pt}
+.pv-notes ul.pv-open li{font-size:8.2pt;line-height:1.14;margin:0 0 1.2pt}
 .pv-steps{columns:2;column-gap:.22in;margin:3pt 0;padding-left:15pt}
 .pv-steps li{font-size:9pt;line-height:1.24;margin:0 0 4pt;break-inside:avoid}
-.pv-race{font-size:9pt;line-height:1.25;border:1.4px dashed #6b4e00;padding:3pt 5pt;margin:2pt 0 4pt}
+.pv-race{font-size:8.3pt;line-height:1.15;border:1.4px dashed #6b4e00;padding:2pt 4pt;margin:1.5pt 0 2.5pt}
 .pv-race .pv-row{font-size:8pt;color:#3b4541;overflow-wrap:anywhere}
 .pv-blank{display:block;height:10pt;border-bottom:1px solid #59635f;margin:0 0 3pt}
 .pv-sheet-h1{font-size:15pt!important;line-height:1.12!important;margin:2pt 0!important}
@@ -702,7 +707,7 @@ def master_sections(rows, pv, lang):
                table_html(rows, pv, lang),
                L('Dining Subpanel · schedule · entries are proposed until the can is photographed', 'Subtablero del Comedor · tabla · las entradas son propuestas hasta fotografiar el gabinete'))
     s3 = sheet('E-02A-notes', 3, '', notes_html(rows, pv, lang),
-               L('Dining Subpanel · decisions and holds · row numbers are in the owner rulings file', 'Subtablero del Comedor · decisiones y pausas · los renglones están en el archivo de decisiones de la dueña'))
+               L('Dining Subpanel · settled decisions and active holds', 'Subtablero del Comedor · decisiones definidas y pausas activas'))
     s4 = sheet('E-02A-open', 4, '', open_html(rows, pv, lang),
                L('Dining Subpanel · open items · drawn to the recommendation until the owner answers', 'Subtablero del Comedor · puntos abiertos · dibujado según la recomendación hasta que la dueña responda'))
     s5 = sheet('E-02A-field', 5, '', field_html(rows, pv, lang),
@@ -738,7 +743,7 @@ def dining_sections(rows, pv, lang, qr):
         title = SHEET_TITLES[k][0 if lang == 'en' else 1]
         return (f'<section class="sheet-page pv-sheet" id="DS-0{k}"><header class="hdr"><div class="hdr-left"><div class="kicker">{esc(kicker)}</div>'
                 f'<h1>DS-0{k} · {esc(title)}</h1></div><div class="hdr-right-wrap"><div class="hdr-right"><span class="sheet-badge">DS-0{k} ({k}/7)</span><br>'
-                f'{L("Panel view 2026-12-06 · EN", "Vista del tablero 2026-12-06 · ES")}</div>{qr}</div></header>'
+                f'{L("Panel view 2026-12-07 · EN", "Vista del tablero 2026-12-07 · ES")}</div>{qr}</div></header>'
                 f'<div class="pv-body">{body}</div>'
                 f'<footer class="ftr"><span>{esc(foot)}</span><span>{L("Sheet", "Hoja")} {k} / 7 · {url}</span></footer></section>')
     p1 = page(1, drawings_html(rows, pv, lang))
@@ -824,7 +829,7 @@ def build():
 # A "panel view" is any tracked text file that states what is in the Dining Subpanel.
 # STALE_ANYWHERE: claims about the panel itself. They may not appear in any tracked text file that mentions the panel.
 STALE_ANYWHERE = [
-    (r'#11,\s?#1[2-79]|11, 19 (?:and|y|и) 20', 'old spare list'),
+    (r'#11,\s?#1[3-79]|11, 19 (?:and|y|и) 20|(?:[Ss]pares?|[Rr]eservas?|[Ll]ibres?)\s*(?:\(|:)?\s*#?11,\s*#?18', 'old spare list'),
     (r'#12 SMOKE-LT|SMOKE-LT 15A|#12 HUMO-LUZ|#12 = SMOKE-LT|Smoke ?\+ ?Attic Aux|smoke/CO \+ attic|alarms \+ attic (?:aux|lights)', 'space 12 is smoke and CO alarms only'),
     (r'(?<![\w-])C(?:0[1-9]|1[0-8])(?![\w-])', 'C01-style circuit code'),
     (r'cable fished directly', 'not an owner decision'),
@@ -843,15 +848,17 @@ COUNT_CLAIMS = [
     ('circuits', re.compile(r'(?<![#\w/.+-])`?(1[2-9])`?[ -](?:new |active |Active |[Ss]ubpanel )?(?:circuits|Circuits|CIRCUITS|circuitos|Circuitos|CIRCUITOS|линий)\b')),
     ('circuits', re.compile(r'(?<![#\w/.+-])`?(1[2-9])`? (?:vertical |verticales )?(?:home runs|bajadas|corridas|subidas)')),
     ('spares', re.compile(r'(?<![#\w/.+-])`?([3-9])`? (?:[Oo]pen |[Pp]roposed )?(?:spare\b|spares\b|Spares?\b|SPARES?\b|reservas\b|Reservas\b|RESERVAS\b|[Ll]ibres\b|LIBRES\b|Espacios Libres\b|резерв\w*)')),
-    ('spares_word', re.compile(r'\b(?:[Tt]hree|[Ff]ive|[Ss]ix|[Tt]res|[Cc]inco|[Ss]eis|[Тт]ри|[Пп]ять) (?:proposed |open )?(?:spare|espacios propuestos libres|reservas|места резерв)')),
+    ('spares_word', re.compile(r'\b(?:[Tt]hree|[Ff]our|[Ff]ive|[Tt]res|[Cc]uatro|[Cc]inco|[Тт]ри|[Чч]етыре|[Пп]ять) (?:proposed |open )?(?:spare|espacios propuestos libres|reservas|места резерв)')),
 ]
 # STALE_IN_PLANS: facts the schedule now settles; checked in the two plans and the pages that present them.
 STALE_IN_PLANS = [
+    (r'(?:#3|Space 3|space 3|Espacio 3)\b[^.\n<]{0,45}(?:[Ww]est|[Oo]este|SA-C|W1)|SA-C', 'space 3 is a spare; west counter is on circuit 2 (RUL-20261207-19)'),
+    (r'(?:#12|Space 12|space 12|Espacio 12)\b[^.\n<]{0,55}(?:[Ss]moke|[Aa]larm|[Hh]umo|14/3|BRN115)|JB-SMOKE-LT', 'space 12 is a spare; zero smoke-alarm or low-voltage planned breakers (RUL-20261207-09; RUL-20261207-18)'),
     (r'\bD-?0?04\b', 'D004 is not a name for anything'),
     (r'SMOKE-LT', 'crew-facing code for the alarm circuit'),
     (r'(?:3/4 in|3/4 pulg\.?|3/4") (?:blue |azul )?ENT|blue ENT|ENT azul|Keep #10 ENT|#10 ENT', 'old ENT wording'),
-    (r'^(?!.*(?:OPEN|ABIERT|ОТКРЫТ)).*?(?:38 ?(?:in|pulg\.?|") AFF|@ 38 in|@ 38"|38 in \()',
-     'laundry receptacle height: 38 in prints only beside OPEN; whether the 18 in receptacle is the #14 one is unresolved (electrical/SPEC.md line 150)'),
+    (r'(?:38 ?(?:in|pulg\.?|") AFF|@ 38 in|@ 38"|38 in \(|schedule:? 38 in|tabla:? 38 pulg)',
+     'laundry receptacle height is settled at 18 in AFF in the back (RUL-20261207-08)'),
     (r'ENT per owner|ENT según la dueña|DBI answer pending|respuesta de DBI pendiente|ответ DBI|[Ee]mpty ENT|ENT vacío|tubo vacío ENT', 'the spare raceway is metal conduit (owner, 2026-12-06)'),
     (r'\bJohn\b', 'no crew names on crew-facing pages'),
     (r'three feeds|Contactos de cuartos · tres circuitos|Convenience circuit proposal|Propuesta de contactos: separar', 'three room-receptacle circuits were rejected (RUL-20261204-25)'),
@@ -872,8 +879,8 @@ PLAN_FILES = [
     'content/pages/electrical/en.md', 'content/pages/electrical/es.md', 'content/pages/electrical/ru.md', 'content/pages/electrical/key-facts.json',
     'tools/generate_static_plan_pdfs.py',
 ]
-NEG_OK = re.compile(r'[Nn]o under-cabinet light(?:ing)?|[Ss]in (?:luz|iluminación) bajo gabinete|без подсветки под шкаф\w+')   # the owner's "no" is printed (RUL-20261206-25)
-ID_OK = re.compile(r'"(?:circuit_id|id|logical_circuit|jbox_id|attic_junction_box)"\s*:\s*"[^"]*"|data-jbox="JB-SMOKE-LT"|\[data-|getElementById|querySelector')
+NEG_OK = re.compile(r'[Nn]o under-cabinet light(?:ing)?|[Ss]in (?:luz|iluminación) bajo gabinete|без подсветки под шкаф\w+|42 uncut \+ 4 spares|(?:[Ss]pace (?:3|12)|[Ee]l espacio (?:3|12)|[Ee]spacio (?:3|12)|#[3]|#12)[^.\n<]{0,20}(?:is a spare|is spare|open spare|spare|de reserva|queda de reserva|es reserva)[^.\n<]*|(?:[Nn]o|[Zz]ero|0) smoke-alarm or low-voltage[^.\n<]*|(?:[Nn]ingún|[Cc]ero|0) interruptor(?:es)? (?:para alarma de humo|de humo)[^.\n<]*')   # owner rulings printed
+ID_OK = re.compile(r'"(?:circuit_id|id|logical_circuit|jbox_id|attic_junction_box)"\s*:\s*"[^"]*"|\[data-|getElementById|querySelector')
 
 
 def tracked_text_files():

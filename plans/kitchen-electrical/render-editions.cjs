@@ -9,16 +9,19 @@ const root = __dirname;
 const data = JSON.parse(fs.readFileSync(path.join(root,'../../content/data/kitchen-electrical-plan-data.json')));
 const css = fs.readFileSync(path.join(root,'editions.css'),'utf8');
 function emit(product, lang, content){
-  const title = D.tx(lang, product==='builder'?'Kitchen electrical · Builder drawings':'Kitchen electrical · Illustrated guide',product==='builder'?'Cocina · Planos eléctricos':'Cocina · Guía eléctrica ilustrada');
+  const title = D.tx(lang, product==='builder'?'Kitchen electrical · Builder Plan':'Kitchen electrical · Guided Plan',product==='builder'?'Cocina · Plan de obra eléctrico':'Cocina · Plan guiado eléctrico');
   const other=lang==='es'?'en':'es';
-  const nav='<a href="'+product+'-'+lang+'.pdf">PDF</a> · <a href="'+product+'-'+other+'.html">'+(other==='es'?'Español':'English')+'</a> · <a href="'+(product==='builder'?'diy':'builder')+'-'+lang+'.html">'+D.tx(lang,product==='builder'?'Illustrated guide':'Builder drawings',product==='builder'?'Guía ilustrada':'Planos técnicos')+'</a> · <a href="index.html?lang='+lang+'">'+D.tx(lang,'Interactive steps','Pasos interactivos')+'</a>';
+  const nav='<a href="'+product+'-'+lang+'.pdf">PDF</a> · <a href="'+product+'-'+other+'.html">'+(other==='es'?'Español':'English')+'</a> · <a href="'+(product==='builder'?'diy':'builder')+'-'+lang+'.html">'+D.tx(lang,product==='builder'?'Guided Plan':'Builder Plan',product==='builder'?'Plan guiado':'Plan de obra')+'</a> · <a href="index.html?lang='+lang+'">'+D.tx(lang,'Interactive Plan','Plan interactivo')+'</a>';
   const vendorCss='<link rel="stylesheet" href="../vendor/u4-live-ai-widget.css"><link rel="stylesheet" href="../vendor/u4-pin-dragger.css">';
   const vendorJs='<script src="../vendor/u4-live-ai-widget.js"></script><script src="../vendor/u4-pin-dragger.js"></script>';
   fs.writeFileSync(path.join(root,product+'-'+lang+'.html'),'<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+css+'</style>'+vendorCss+'<nav class="editionbar" aria-label="'+D.tx(lang,'Editions','Ediciones')+'">'+nav+'</nav><main>'+content+'</main>'+vendorJs+'</html>');
 }
-for(const l of ['en','es']){
-  emit('builder',l,B.front(data,l)+['east','south','west','north'].map(w=>B.wallSheet(data,w,l)).join('')+details.pages(data,l)+require('./wiring.js').sheets(data,l));
-  emit('diy',l,T.units.map((u,i)=>T.page(data,l,i)).join('')+details.openSheet(data,l,true));
+/* R14: one page group per crew part, in the approved order. English first: the Spanish editions are made
+   from the fixed English at the owner's publish go, so only English is written here. Goes 2 to 7 follow. */
+const G=require('./goes.js');
+for(const l of ['en']){
+  B.resetSheets();emit('builder',l,G.builderGo0(data,l)+G.builderPanel(data,l)+G.builderFridge(data,l)+G.builderSouth(data,l)+G.builderWest(data,l)+G.builderBeforeClose(data,l)+G.builderDevices(data,l)+G.builderReference(data,l));
+  B.resetSheets();emit('diy',l,G.guidedGo0(data,l)+G.guidedPanel(data,l)+G.guidedFridge(data,l)+G.guidedSouth(data,l)+G.guidedWest(data,l)+G.guidedBeforeClose(data,l)+G.guidedDevices(data,l)+G.guidedReference(data,l));
 }
 
 // Embed only fields required by the drawings. Project status records and raw metadata stay out of the fallback.
@@ -27,9 +30,9 @@ const geom=data.room_geometry_in,walls={};
 for(const [name,w] of Object.entries(geom.walls)){
   const reduced=pick(w,['length_in','range_run_length_in','recess_step_depth_in','recess_wall_length_in','provenance']);
   for(const key of ['zones_from_se_north_in','zones_from_se_west_in','zones_from_south_step_north_in','wall_features_from_se_west_in','exclusion_zones']){
-    if(w[key])reduced[key]=w[key].map(z=>pick(z,['id','type','start_in','end_in','height_in','sill_aff_in','head_aff_in','height_aff_in','s_from_se_start_in','s_from_se_end_in','aff_bottom_in','aff_top_in']));
+    if(w[key])reduced[key]=w[key].map(z=>pick(z,['id','type','start_in','end_in','height_in','sill_aff_in','head_aff_in','height_aff_in','s_from_se_start_in','s_from_se_end_in','aff_bottom_in','aff_top_in','photo_scaled_start_in','photo_scaled_end_in','aff_bottom_model_in','aff_top_photo_in','station_in','run_aff_in','run_end_in']));
   }
-  if(w.hood_and_chase)reduced.hood_and_chase=pick(w.hood_and_chase,['center_from_south_step_in']);
+  if(w.hood_and_chase)reduced.hood_and_chase=pick(w.hood_and_chase,['center_from_south_step_in','hood_bottom_target_aff_in','hood_canopy_top_at_67_5_aff_in']);
   walls[name]=reduced;
 }
 const visible={
@@ -37,8 +40,8 @@ const visible={
   governing_sources:pick(data.governing_sources,['kitchen_spec','electrical_spec']),
   room_geometry_in:{...pick(geom,['ceiling_height_aff','counter_height_aff']),walls},
   subpanel_dining:pick(data.subpanel_dining,['active_new_subpanel_circuits','open_spares','kitchen_backside_station_from_se_model_in']),
-  kitchen_devices:data.kitchen_devices.map(v=>pick(v,['id','wall','space','station_in','aff_in','east_west_x_in','south_north_y_in','project_box_capacity_target_cuin','stations_from_se_in'])),
-  planned_wire_routes:data.planned_wire_routes.map(v=>pick(v,['sp','cut_length_ft','alternate_in_wall_length_ft','wire_gauge_awg','jacket_color','breaker_amps'])),
+  kitchen_devices:data.kitchen_devices.map(v=>pick(v,['id','wall','space','station_in','aff_in','east_west_x_in','south_north_y_in','project_box_capacity_target_cuin','stations_from_se_in','offset_from_south_wall_in','shade_bottom_aff_in'])),
+  planned_wire_routes:data.planned_wire_routes.map(v=>pick(v,['sp','cut_length_ft','cable_a_cut_length_ft','cable_b_cut_length_ft','w1_w2_cut_length_ft','leg_cut_lengths_ft','alternate_in_wall_length_ft','wire_gauge_awg','jacket_color','breaker_amps'])),
   accessible_attic_jboxes:data.accessible_attic_jboxes.filter(v=>v.id.startsWith('JB-KIT-')).map(v=>pick(v,['id','x_in','y_in']))
 };
 const entry=path.join(root,'index.html'),base=fs.readFileSync(entry,'utf8');

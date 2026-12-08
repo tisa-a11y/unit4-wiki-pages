@@ -39,8 +39,8 @@
       const ids=snapshot.kitchen_devices.map(v=>v.id);
       if(!ids.every(id=>d.kitchen_devices.some(v=>v.id===id)))throw new Error('devices');
       for(const v of d.kitchen_devices.filter(x=>D.wallNames[x.wall]))if(!Number.isFinite(v.station_in)||!Number.isFinite(v.aff_in))throw new Error('location');
-      if(![1,2,3,4,5,6,7,8,9].every(n=>d.planned_wire_routes.some(r=>r.sp===n&&Number.isFinite(r.cut_length_ft))))throw new Error('routes');
-      if(!d.room_geometry_in?.walls?.east?.exclusion_zones?.length||!d.accessible_attic_jboxes?.some(v=>v.id==='JB-KIT-SOUTH'))throw new Error('geometry');
+      if(![1,2,3,4,5,6,7,8].every(n=>d.planned_wire_routes.some(r=>r.sp===n&&Number.isFinite(r.cut_length_ft))))throw new Error('routes');
+      if(!d.room_geometry_in?.walls?.east?.exclusion_zones?.length||!d.accessible_attic_jboxes?.some(v=>v.id==='JB-KIT-LIGHT'))throw new Error('geometry');
       const previous=data;data=d;
       try{draw(true);}catch(e){data=previous;draw(true);throw e;}
       window.KitchenComparisonSeed=d;

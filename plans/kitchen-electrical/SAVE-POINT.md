@@ -1,6 +1,219 @@
 # Kitchen electrical plan: save point
 
-Model revision `2026-12-06-ke-r10c2` (R10 correction 2). Branch `codex/kitchen-electrical-save-point-public-20261206` (PR 20). Bead `unit4-d34.3`.
+## Current state: R14 by crew go, go 0 to go 4 and go 6 to go 8 (2026-12-08, English only, staged, local commits, not pushed)
+
+Go 6 to go 8 added on top of go 4 (go 5, kitchen lights, is built by another session in its own worktree; this branch prints only "kitchen lights: see go 5" in go 6 to go 8).
+
+| Edition | PDF | Pages | Per go |
+|---|---|---|---|
+| Builder Plan, English | `builder-en.pdf` | 19 | go 0: 1-2 · go 1: 3-5 · go 2: 6-7 · go 3: 8-11 · go 4: 12-15 · go 6: 16 · go 7: 17 · go 8: 18-19 |
+| Guided Plan, English | `diy-en.pdf` | 17 | go 0: 1-2 · go 1: 3-4 · go 2: 5-6 · go 3: 7-10 · go 4: 11-13 · go 6: 14 · go 7: 15 · go 8: 16-17 |
+
+- Go 6, before the walls close: one check table by wall (panel, fridge wall, south wall, range wall, attic), checks for every wall, the photo record, what stops the cover. One page in each plan (a second page would be near-empty).
+- Go 7, devices after close-in: one table for every device (device, circuit, what goes in, connection: LINE only, pigtail, or grounds joined, anything unusual), then the breakers and the tests. One page in each plan.
+- Go 8: decided list, open owner choices in short, models and manuals, cable takeoff per circuit (plan lengths, totals with 15% waste), parts count for circuits 1 to 7. Builder 2 pages, Guided 2 (models and manuals; cable and parts takeoff).
+- Attic hole wording (coordinator, matching electrical/SPEC.md): 1 in holes for the bundle (3/4 in for one cable), never wider than a third of the joist depth.
+
+Checks on this commit: check_print_sheets PASS (0) on both English files; figure check 0 issues on both; `fast_preflight.py` ok; the four test files OK (37 tests, 8 skipped by environment). Every go 6 to go 8 page rendered and looked at.
+
+## Earlier state: R14 by crew go, go 0 to go 4 (commit 9dc57c8, superseded by the section above)
+
+Go 4, the west range wall, added on top of go 0 to go 3, with the oversight fixes to go 0 to go 3. Order now (coordinator, 2026-12-08): go 0 start, go 1 Dining Subpanel, go 2 fridge wall, go 3 south wall (sink), go 4 west range wall, go 5 kitchen lights (separate pages, another session), go 6 before the walls close, go 7 devices after close-in, go 8 decisions, models and manuals, cable takeoff.
+
+| Edition | PDF | Pages | Per go |
+|---|---|---|---|
+| Builder Plan, English | `builder-en.pdf` | 15 | go 0: 1-2 · go 1: 3-5 · go 2: 6-7 · go 3: 8-11 · go 4: 12-15 |
+| Guided Plan, English | `diy-en.pdf` | 13 | go 0: 1-2 · go 1: 3-4 · go 2: 5-6 · go 3: 7-10 · go 4: 11-13 |
+
+Go 4 carries: the west wall elevation facing west (zero stated: north of the south step corner, the south end of the 66 1/4 in range bay) with every box band; a placement row for West 1, West 2, the right-base cabinet box, the range outlet (plug and gas shutoff fit in the Viking pocket), the existing hood box (35 1/4 in = hood centerline 33 in + 2 1/4 in, same zero) and the future range box on empty 1 in EMT; the circuit 3 split seen from the range wall; an attic view with the drilled diagonal (no attic box, no splice); the bundling check (six wires at 80%: 12 AWG 24 A, 14 AWG 20 A); range protection drawn as two options, suggested start (a); the step-wall outlet as an owner choice; field decisions with range, limits, start and who.
+
+Fixes to go 0 to go 3 in the same commit: under-sink box start 15 in, range 14 to 20 in, inside the sink base, never behind the dishwasher, no code claim (every "GFCI buttons 15 to 48 in" line removed, also in `artwork.js`); pipe drawn vertical only at about 20 in, "identify on site"; photo labels beside their circles; Guided cable chips read "yellow 12/2 cable (20 A)" / "white 14/2 cable (15 A)" (Cu NM-B on the Builder Plan only); splice how-to and basic wiring lines cut. Data fixes: fridge slot note (78 in N, 44 in, flush), under-sink slot notes 15 in, trade-scope note renumbered to the current panel, "Arc-fault" to "AFCI".
+
+Checks on this commit: check_print_sheets PASS (0) on both English files; figure check 0 issues on both (min figure text 8.39 pt); `fast_preflight.py` ok (35 scripts); the four test files OK (37 tests, 8 skipped: live-service and SMB checks gated by environment). Every go 4 page rendered and looked at.
+
+## Earlier state: R14 restructured by crew go, go 0 to go 3 (commit 3983ac3, superseded by the section above)
+
+Author: root subagent (Claude Opus 5.5). Branch `root/kitchen-electrical-r14-20261208`, on top of `ec6d63b`. Stop point set by the coordinator: go 0, the Dining Subpanel and the first two wall segments; the rest waits for oversight.
+
+Order (owner rulings 2026-12-08, CURRENT-DECISIONS "Plan segments"): go 0 start, go 1 Dining Subpanel, go 2 fridge wall, go 3 south wall (sink), go 4 west range wall, go 5 before the walls close, go 6 devices after close-in, go 7 decisions and models; kitchen lights are their own segment, later.
+
+| Edition | PDF | Pages | Per go |
+|---|---|---|---|
+| Builder Plan, English | `builder-en.pdf` | 11 | go 0: 1-2 · go 1: 3-5 · go 2: 6-7 · go 3: 8-11 |
+| Guided Plan, English | `diy-en.pdf` | 10 | go 0: 1-2 · go 1: 3-4 · go 2: 5-6 · go 3: 7-10 |
+| Spanish | `builder-es.*`, `diy-es.*` | 24 / 19 | left as at `ec6d63b`; made at publishing |
+
+Source: `plans/kitchen-electrical/goes.js` (new; every page and drawing of this structure), `render-editions.cjs` (English only, calls goes.js), `artwork.js` (east-wall runs: circuits 1 and 2 in their own holes, 24 to 34 in, starts 34 and 24), `editions.css` (print rules scoped to `.sheet.go`: one sheet per printed page, no text halo in print so text is not extracted twice).
+
+What the pages carry:
+- Field decisions: every one has a range, its limits and their source, a suggested start and who settles it; a short list in go 0. Box spots are in each go's placement table (start, range along the wall and up the wall, faces, why).
+- Counter outlets lead with the height above the counter: 8 in above the counter (44 in on a 36 in counter), range 6 to 12 in (42 to 48 in).
+- Dining Subpanel: breaker order 1 to 20, which way each cable leaves, the circuit 3 split (one breaker, one pigtail, no new box), the top bundle with its knockout and clamp and the bundling check, the connector count (11 or 12 cable connectors and 2 EMT connectors), Stage 2 runs capped in attic boxes, two empty 1 in EMT, one marked for the future range. Nothing is pulled for the future range now: later as stranded THHN/THWN-2 wires in conduit all the way, never Romex.
+- Fridge wall: circuits 1 and 2 in their own holes, out of the 30 in row.
+- South wall: opens with the circuit 3 split seen from that wall; one shared corner page with the 11 corner steps; sink-box reasons with the zones elevation (the elevation also draws the row, rises and drops).
+
+Checks run on this commit: check_print_sheets PASS (0) on both English files; figure check 0 issues on both English files (min figure text 8.39 pt); `fast_preflight.py` ok; the four test files OK (37 tests, 8 skipped). Every page rendered and looked at.
+
+Test changed: `tests/test_kitchen_electrical_public_airlock.py` no longer requires per-circuit route strips (the R14 layout prints routes in tables); it still requires a jacket badge, checked against the plan data, for every circuit 1 to 8 in each English edition.
+
+## Earlier state: R14 Builder Plan, third pass (2026-12-08, English only, superseded by the section above)
+
+Author: root (Claude Opus 5.5). Branch `root/kitchen-electrical-r14-20261208`. Commits `4533130` (first pass), `36b6b10` (second pass, described below), `323fa17` (this pass, pushed with the pre-push gate passing) `f31f29b` (appliance and device models table, pushed) and the commit after it (specialist pack check). Not published; the owner decides.
+
+| Edition | PDF | Pages | Notes |
+|---|---|---|---|
+| Builder Plan, English | `builder-en.pdf` | 27 | rebuilt; every page rendered and looked at; no overlap or clipping |
+| Guided Plan, English | `diy-en.pdf` | 18 | rebuilt because the shared sources changed; not reworked |
+| Builder and Guided Plan, Spanish | `builder-es.*`, `diy-es.*` | 24 / 20 | left exactly as at `a92d311` (R13); made at publishing |
+
+Applied in this pass (owner decisions relayed by the coordinator, 2026-12-08):
+- Box placement table on every wall sheet, one row per box: center height above the finished floor and above the bare subfloor; distance from a named landmark; orientation; why these numbers (code, maker's manual, trade practice or owner's choice); fixed or set on site. Covers every outlet, the range cabinet box, the hood box, the future 240 V box, the entry dimmer box (6 in from the NE corner beside the hallway casing, clear of the door swing), the main light, the pendant and the lighting attic box. A cable-runs table follows on the walls with in-wall rows. These replace the old marking schedule (`artwork.js` `PLACE`, `placement()`, `runsTable()`).
+- Plastic snap-in cable connectors where cables leave the panel and enter boxes: panel sheet paragraph with the count, one per knockout: 10 (12 if the connectors on hand are listed for fewer than three cables and the two bundles use side-by-side knockouts). Plan data takeoff `plastic_snap_in_cable_connectors_panel` and `_boxes`. The builder edition has no separate materials page; the takeoff in the plan data is the materials list.
+- Airlock test (`tests/test_kitchen_electrical_public_airlock.py`): checks the English editions by default and the Spanish ones only when `UNIT4_PUBLISH=1`, with a comment citing plan-producer section 1 rule 6 (English first; Spanish made at publishing).
+- The circuits 11 and 12 old-work boxes in the whole-unit data are left alone (owner).
+- Appliance and device models (Tisa, 2026-12-08): a table on the "Before the walls are closed" sheet replaces the two manual links. Name, exact model and manual link come only from the Unit 4 manuals library (`content/data/unit4-oem-manuals-index.json`); circuits come from the current plan data, never from the library's notes column. Rows: Viking VGCC5304BSS range, Zephyr ZSA-E30AS hood, Haier QJS15HYRFS fridge, dishwasher (model not chosen yet, open decision), InSinkErator Badger 5XP disposal and SinkTop STS-OO (option A only), Leviton GFTR2 (20 A) and GFTR1 (15 A, circuit 5 and option (a)), Lutron Maestro MSCL-VP153M dimmers, Eaton type BR breakers by circuit, Eaton BRP20L125G panel, Southwire MSB1G and MSBFAN boxes, WAGO 221. Open question printed on the sheet: the library's Lutron model also has a vacancy sensor while the plan says plain dimmers; confirm before buying.
+- Plan data: the last five "arc-fault" wordings for circuit 6 now say AFCI breaker.
+- Specialist pack check (pack `24f1d7ae0b21`, owner rule 2026-12-08: no electrical planning without the full specialist knowledge). Fixes to decided work:
+  - Range outlet horizontal: a vertical outlet is taller than the range maker's 4 3/8 in outlet zone (manual page 13).
+  - Fridge outlet: plain TR duplex on its 20 A circuit; a single outlet there must be 20 A (CEC 210.21(B)).
+  - Sink box 14 to 15 in, range cabinet box and circuit 6 level run 12 to 15 in: GFCI buttons inside the 15 to 48 in reach range (method, Layer 7 code test).
+  - Stapling: within 8 in of a 1-gang plastic box without clamps, 12 in of other boxes, every 4 1/2 ft, never more than two cables per staple; the three-cable bundle on a stacker or a staple listed for three (CEC 334.30, 314.17).
+  - At least 6 in of free wire in every box, 3 in past the front (CEC 300.14).
+  - Attic: guard strips on both sides, at least as tall as the cables (1x2 flat for one cable, on edge for the bundle); cables and boxes at least 1 1/2 in below the roof deck (CEC 300.4(E)).
+  - Corner drilling note (method, Layer 5) on the circuit 3 route sheet.
+  - Entry dimmers: ganging rating and side fins.
+  - Ceiling lights: find joists from the attic, never cut one; JA8 lamps (Title 24).
+  - Pendant: the sink centre is settled at 87 in (RUL-20261208-14); "if the sink moves" wording removed.
+  - Range protection: open, with the recommendation (a) as the range maker's manual advises (RUL-20261208-23).
+- Coordinator corrections after `01bf69d` (Tisa, 2026-12-08):
+  - Dimmers: two plain dimmers, no remote and no hub (her final word in RUL-20261208-15); the remote-pairing line is removed. The dimmer model is open: the library's Lutron MSCL-VP153M has a vacancy sensor; "confirm a plain dimmer model before buying".
+  - Fridge outlet decided: a regular flush box, not recessed, toward the north (left) edge for reach; the plug sits in the 2 in back clearance the Haier QJS15HYRFS manual (p. 8) requires.
+  - Lighting is its own pass, not last: "connected after the outlet circuits" wording replaced on the north sheet and the field list.
+
+Checks run on this commit:
+
+| Check | Result |
+|---|---|
+| `python3 tools/check_print_sheets.py plans/kitchen-electrical/builder-en.html` | PRINT SHEETS PASS (0 findings) |
+| `python3 tools/build_kitchen_electrical_pdfs.py --playwright --check-figures` (to a scratch folder) | builder-en 0 figures with issues, diy-en 0 |
+| `python3 tools/fast_preflight.py` | ok, 34 scripts |
+| `unittest` airlock, readability, feature health, fast_preflight | 37 run, OK (8 skipped by design: live and SMB checks) |
+| Node render of the onsite snapshot | no NaN or undefined |
+| Every page of `builder-en.pdf` rendered to PNG and looked at | no overlap or clipping |
+| Pre-push gate | runs on push; result in the commit's handback |
+
+## Earlier state: R14 Builder Plan, second pass (commit 36b6b10, superseded by the section above)
+
+Author: root (Claude Opus 5.5). Branch `root/kitchen-electrical-r14-20261208`. First R14 commit `4533130` (pushed); this pass is the commit after it. Not published; the owner decides.
+
+| Edition | PDF | Pages | Notes |
+|---|---|---|---|
+| Builder Plan, English | `builder-en.pdf` | 26 | R14, rebuilt; every page rendered and looked at |
+| Guided Plan, English | `diy-en.pdf` | 18 | rebuilt because the shared sources changed; not reworked |
+| Builder and Guided Plan, Spanish | `builder-es.*`, `diy-es.*` | 24 / 20 | left exactly as at `a92d311` (R13). Owner rule: English only; Spanish is made at publishing |
+
+Applied in this pass (owner decisions relayed by the coordinator, 2026-12-08):
+- Plan data carries the new circuit numbers itself (kitchen 1 to 8, 9 attic furnace, 10 attic outlet, Stage 2 11 to 14, spares 15 to 20); `cn()` is identity; revision label "Rev R14".
+- Counter outlets: all six (E1, E2, S1, S2, W1, W2) are GFCI outlets wired on LINE only, pigtails carry power on, nothing on LOAD; all mounted horizontal, centered 44 in; positions set on site within the limits note on each counter wall sheet. S1 and S2 suggested at about 30 and 55 in on new blocking in the pie-safe cover wall.
+- Circuit 3 split at the panel with a pigtail. Cable A: one 30 in drilled row (shared with circuits 4 and 5) around the SE corner, under the pie-safe recess, up into S1 and S2. Cable B: straight up from the panel top with circuits 6 and 7 (one knockout with a three-cable connector, one top-plate hole, fire-caulked; derating stated), across the attic, straight down into W1; a second cable level at about 44 in behind the range to W2, nail plates on every stud.
+- No kitchen west or south attic box. Circuits 6 and 7 run unbroken from the panel, no attic splices.
+- Circuit 6: drops into a range cabinet box low in the right base cabinet (station 62, 12 in, set on site), then level at about 12 in to the plain TR outlet behind the range. Protection is OPEN (owner choice): (a) GFCI outlet in the cabinet box with a standard AFCI breaker, per the range maker's manual, or (b) AFCI/GFCI breaker with the cabinet box as a covered junction.
+- Circuit 8: one 14/2 from breaker 8 straight up to the lighting attic box directly above the panel (deep plastic, at least 30 cu in, three 5-port connectors); one 14/2 across the attic and down to the entry 2-gang box (two ordinary dimmers); two 14/2 back up, one to the main light, one to the pendant (87 in, 13 in out). No remotes or hubs. Lights connected after the outlet circuits; their in-wall cables are pulled before close-in.
+- Fridge: one recessed plain TR outlet about 78 in north of the SE corner, 44 in up, set on site behind the fridge near its north side.
+- Disposal: OPEN (owner choice): option A, a disposal with an air push button and one 1 1/4 in hole set at countertop templating (products named only as suggested), or option B, no disposal. Same rough-in; no wall switch. The fixed air-button hole at 90 in is no longer drawn.
+- Under-sink box: plastic deep 2-gang; the two circuit grounds join in one lever connector with a pigtail to each GFCI.
+- Boxes: every new box is a plastic new-work box nailed to a stud, joist or blocking; no metal-box bonding. Exceptions: the hood box (already installed, stays) and the future 240 V range box (metal, for the conduit ground). Old-work and lath-and-plaster wording removed, including the fish page.
+- Foam-insulated pipe drawn on the south wall (about 20 in from the SE corner, low run at about 22 in), estimated from photos; measure before drilling.
+- Attic routing note: walls straight up, down or level; attic along the joists or on a diagonal through drilled holes (middle of the joist, 2 in from the edges, at most a third of the depth, away from the ends); guard strips where cables lie on joist tops near the hatch; fasten within 12 in of boxes and every 4 1/2 ft; seal top-plate and fire-blocking holes with fire caulk.
+- Wording: "AFCI breaker" and "AFCI/GFCI breaker"; "GFCI outlet (Test and Reset buttons)" first time on a sheet; no "reset outlet".
+- Cut lengths and the materials takeoff updated (12/2 net 79.9 ft, 14/2 net 127.7 ft; attic boxes; lever connectors; plastic boxes; cable connector; nail plates).
+
+Checks run on this commit:
+
+| Check | Result |
+|---|---|
+| `python3 tools/check_print_sheets.py plans/kitchen-electrical/builder-en.html` | PRINT SHEETS PASS (0 findings) |
+| `python3 tools/build_kitchen_electrical_pdfs.py --playwright --check-figures` (to a scratch folder) | builder-en 0 figures with issues, diy-en 0; Spanish still fails (R13 files kept as they were) |
+| `python3 tools/fast_preflight.py` | ok, 34 scripts |
+| `unittest tests/test_unit4_feature_health.py tests/test_fast_preflight.py` | OK (8 skipped by design) |
+| `unittest tests/test_interactive_plan_readability.py` | OK |
+| `unittest tests/test_kitchen_electrical_public_airlock.py` | 12 pass, 1 error: `test_every_edition_prints_the_jacket_colour_on_every_route` raises KeyError 9 on `builder-es.html` and `diy-es.html` (R13 Spanish files still print circuit 9; the plan data now ends at 8). It needs the Spanish editions regenerated from R14, or the test limited to English while the English-only rule holds. Reported to the coordinator; not bypassed |
+| Node render of the onsite snapshot | no NaN or undefined |
+
+Not done: Spanish editions; the Guided Plan beyond what the shared sources force; plan packets (3 failures as at `a92d311`); the legacy renderer's free text; non-kitchen old-work boxes in the whole-unit data (rooms 11 and 12) left as they were.
+
+## Earlier state: R14 first pass (commit 4533130, superseded by the section above)
+
+
+Author: root (Claude Opus 5.5), taking over from Antigravity (out of credit). Branch `root/kitchen-electrical-r14-20261208`, from `a92d311`. Not published; the owner decides.
+
+| Edition | PDF | Pages | Notes |
+|---|---|---|---|
+| Builder Plan, English | `builder-en.pdf` | 24 | R14, rebuilt |
+| Guided Plan, English | `diy-en.pdf` | 19 | rebuilt only because the shared sources changed; not reworked |
+| Builder and Guided Plan, Spanish | `builder-es.*`, `diy-es.*` | 24 / 20 | left exactly as at `a92d311` (R13). Owner rule 2026-12-08: build English only until the plan is fixed; Spanish is made at publishing |
+
+Applied in R14 (owner decisions given to root, 2026-12-08):
+- Panel renumbering, printed numbers only. Kitchen: old 1 is 1 (east counter), 4 is 2 (fridge), 2 is 3 (south and west counters), 5 is 4 (dishwasher), 6 is 5 (disposal), 7 is 6 (range), 8 is 7 (hood), 9 is 8 (lights). Others: 15 is 9 (attic furnace) and 16 is 10 (attic service outlet), both HVAC; 10 is 11 (living and bedroom outlets); 17 is 12 (dining and hallway outlets); 13 bathroom; 14 laundry closet outlet; 15 to 20 spare. The plan data keeps its old internal ids (`sp`, `space`); the map is `CIRCUIT` / `cn()` in `artwork.js`. Breakers, cables and loads unchanged.
+- Two stages: Stage 1 kitchen circuits 1 to 7 and the kitchen lights on 8, wired and connected; Stage 2 the rest, connect later. Printed on sheet 1, the panel sheet and the Decisions page.
+- Pendant: ONE pendant on circuit 8, centered on the sink, 87 in west of the inside SE corner, 13 in out from the finished south wall, shade bottom 68 in above the finished floor; moves with the sink center (owner decision relayed by the coordinator; supersedes the two-pendant briefs). Plan data `T1-T2-T3` now holds one station, `offset_from_south_wall_in` 13 and `shade_bottom_aff_in` 68; takeoff `ceiling_light_boxes` 4 changed to 2.
+- Lights switch from two places (both groups). Open item 2: three-way recommended (3-way dimmer at the entry and a 3-way switch at a second 2-gang box per group, one 14/3 per group; entry box at least 36 cubic inches, second box at least 24); wireless remote is the other option. Two dimmers only. No under-cabinet lighting.
+- Hood supply box: shown as already installed at its scheduled position (35 1/4 in, 84 1/2 in), with the on-site check that its edges clear the 30 to 36 in duct strip; the duct strip is now drawn from the hood top (about 82 in). The dry-hung hood step is gone.
+- Future 240 V range: 6/3 Romex from the panel up to its own attic junction box, capped, no breaker; one empty 1 in EMT down the range wall to a covered 4 in square box at 24 in from the south step, 2 3/8 in up, inside the range maker's low zone (manual p13), pull string, labeled. 6/3 is the author's sizing for a 50 A range; the electrician confirms.
+- Panel sheet: two spare 1 in EMT from the panel top to the attic with pull strings; circuits 11 to 14 Romex up to one attic junction box, capped, not connected.
+- Decisions page heading: "Each open item says whether the sheets draw it"; each open item carries a drawn / not drawn line. Open items now: 1 range outlet protection, 2 second switch spot wiring, 3 south wall route, 4 north wall and step wall outlets (owner question). The lighting attic box spot moved out of the open list (it is a field placement, stated on the attic box sheet).
+- Footer: "Rev R14" (constant `REV` in `builder.js`; the plan data `revision` field still says R9.4 and is not printed).
+- k13 check non-blocking items: box type and size column on the connections sheet; air button printed as a counter hole with an air tube; switched-cable legend only on the circuit 8 page; entry dimmer label no longer clipped; circuit 3 feed crossing drawn as a crossing; wiring-sheet wording rewritten; "circuits 9" gone.
+- Owner correction: the SE corner upper and the 30 in east upper are decided. Plan data `opt-upper-east` status `locked` (was `provisional_optional`). Neither upper is drawn on these sheets.
+- The onsite page's embedded snapshot (`render-editions.cjs` pick lists) now carries the hood height fields and the pendant offset and shade height, which the R14 sheets read.
+- Fractions print with a non-breaking space so a whole number and its fraction never split across lines.
+
+Checks run on this commit:
+
+| Check | Result |
+|---|---|
+| `python3 tools/check_print_sheets.py plans/kitchen-electrical/builder-en.html` | PRINT SHEETS PASS (0 findings) |
+| `python3 tools/build_kitchen_electrical_pdfs.py --playwright --check-figures` (to a scratch folder) | builder-en 0 figures with issues, diy-en 0. The Spanish files still fail (4 and 3) because they are the R13 files kept as they were |
+| `python3 tools/fast_preflight.py` | ok, 34 scripts |
+| `python3 -m unittest tests/test_kitchen_electrical_public_airlock.py` | 13 pass |
+| `python3 -m unittest tests/test_interactive_plan_readability.py` | pass |
+| `python3 -m unittest tests/test_unit4_feature_health.py` | pass (8 skipped by design) |
+| `python3 -m unittest tests/test_plan_packets.py` | 3 failures, the same 3 as at `a92d311` (packets not rebuilt since R12) |
+| Every page of `builder-en.pdf` rendered to PNG and looked at | no overlap or clipping found |
+
+Not done here: Spanish editions; packets (stale since R12); Guided Plan rework; the interactive page's option toggles still list the old two-pendant and three-light modes; `diy-en` still fails the print-sheet check with repeated sentences and one equals chain, as before R14.
+
+## Earlier state: R13 Builder Plan clean-up (superseded by R14 above)
+
+Author: Antigravity Unit 4 Secondary PM (`ag-unit4-pm2-macbook`, Claude Opus 5.5 seat). Bead `unit4-3d4`. Branch `feat/electrical-two-counters-no-smoke-lv-20261207`. Not published; the owner decides.
+
+| Edition | PDF | Pages | sha256 (first 12) PDF / HTML |
+|---|---|---|---|
+| Builder Plan, English | `builder-en.pdf` | 24 | `583497e43830` / `6477ae7922d1` |
+| Builder Plan, Spanish | `builder-es.pdf` | 24 | `1351fce76e5c` / `b6dce49f75d2` |
+
+The Guided Plan (`diy-*`) is NOT rebuilt yet. It still comes from the old `teaching.js` and fails plan-producer section 0A. It waits until the owner accepts this Builder Plan (owner: "the kitchen guided plan only after the Kitchen section is right").
+
+What changed in the generator (fixed at the source, not page by page):
+- `builder.js`: no ruling ids, timestamps or "accepted by the owner" labels on sheets; routes written as sentences (no arrow strips); circuit 2 route matches the drawing and the electrical SPEC (splits at the south attic box: south branch S1 then S2, attic branch to the west attic box then W1 then W2); circuit 9 follows the SPEC and the panel plan (feed into the lighting attic box, drop to the entry dimmers, two switched cables back up, circuit continues to other rooms); entry dimmer box sized at 32 cubic inches or more; open items print once on a Decisions page with one-line flags where they apply; source lines, "drawn to the recommendation" and permit wording removed; hood step rewritten as a check of the already-installed box against the duct (the hood box is in; owner field fact 2026-12-04).
+- `details.js`: Decisions page (decided list plus six open items); plain box names; connector counts in words; release checks without permit text, plus nail plates, stapling and top-plate sealing; no blank page (circuits 8 and 9 on their own pages).
+- `artwork.js`: plain drawing labels and a schedule with an "On drawing" key column; heights above bare subfloor shown with a 3/4 in. floor; graphic 24 in. scale bar on every elevation; no "model, not taped" notes.
+- `wiring.js`: plain words, no arrows or = chains; links printed once.
+- `editions.css`: no all-caps kicker or footer.
+- New check: `tools/check_print_sheets.py` (ruling ids, timestamps, arrows, = chains, >= and <=, decimals, all-caps runs, exclamation marks, backend and unused-item phrases, permit wording, repeated sentences). Result on both Builder editions: PRINT SHEETS PASS (0 findings).
+
+Owner answers applied (RUL-20261208-04): kitchen lights switch from two places (three-way 14/3 recommended, wireless remote as the alternative); pendant layout along the sink run OPEN pending the lighting designer; no smoke-alarm breaker text.
+
+Open items printed (Decisions page): 1 range outlet protection; 2 pendant layout along the sink run; 3 second switch spot and method; 4 south wall overhead route; 5 north wall and step wall outlets (code spacing question for the owner and electrician); 6 lighting attic box exact spot.
+
+Rebuild: `node plans/kitchen-electrical/render-editions.cjs`, then for each edition `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --user-data-dir="$(mktemp -d)" --print-to-pdf=builder-en.pdf builder-en.html` from `plans/kitchen-electrical/`. Then `python3 tools/check_print_sheets.py plans/kitchen-electrical/builder-en.html plans/kitchen-electrical/builder-es.html`.
+
+Skills loaded (read_file): `/Users/tisavo/Agent-Skills/skills/plan-producer/SKILL.md` (2026-12-08-r13), `/Users/tisavo/Agent-Skills/skills/unit4-plan-producer/SKILL.md` (2026-12-08-r3), `/Users/tisavo/Agent-Skills/skills/unit4-interactive-plan-builder/SKILL.md` (2026-12-08-r10). Fix lists applied: `work-control/2026-12-08_U4_Electrical-Readability-Audit_7d63f37_R1.md`, `-Records-Review_7d63f37_R1.md`, `-Build-Review_7d63f37_R1.md`, `-Process-Review_R1.md` (kitchen items).
+
+## History below (R11, superseded by the section above)
+
+
+Model revision `2026-12-07-ke-r11` (R11). Branch `feat/electrical-two-counters-no-smoke-lv-20261207`. Bead `unit4-d34.7`.
 
 This file is the pick-up point. It says what the plan holds now, how to change it and how to rebuild it. The commit that carries this file is the save point; read `git log -3` for its id.
 
@@ -10,10 +223,10 @@ Status: staged for the owner's review. Not published, not released for site work
 
 | Edition | Source of the print | PDF | Pages | sha256 (first 12) |
 |---|---|---|---|---|
-| Builder drawings, English | `builder-en.html` | `builder-en.pdf` | 26 | `223f2e3c0d1e` |
-| Builder drawings, Spanish | `builder-es.html` | `builder-es.pdf` | 26 | `78c9fbf8170b` |
-| Illustrated guide, English | `diy-en.html` | `diy-en.pdf` | 20 | `c12fb6759c5a` |
-| Illustrated guide, Spanish | `diy-es.html` | `diy-es.pdf` | 20 | `e5595441c579` |
+| Builder drawings, English | `builder-en.html` | `builder-en.pdf` | 26 | `7d9f96ba9550` |
+| Builder drawings, Spanish | `builder-es.html` | `builder-es.pdf` | 26 | `fd2492928e48` |
+| Illustrated guide, English | `diy-en.html` | `diy-en.pdf` | 21 | `c223e0b6f748` |
+| Illustrated guide, Spanish | `diy-es.html` | `diy-es.pdf` | 21 | `a44056c779e4` |
 
 The onsite step-by-step guide is `index.html` (English, Spanish, Russian). Chrome stamps the build time into each PDF, so a rebuilt PDF has a new sha256 even when no page changed. Compare page counts and pages, not hashes.
 
@@ -26,6 +239,8 @@ Each of the four HTML files stands alone: its CSS and every drawing (SVG) are in
 | Entry light controls | Two LED dimmers in one 2-gang old-work box at the kitchen entry. Gang 1: main ceiling light. Gang 2: the two sink pendants. Box fill by the project checker: 24.0 cubic in. required for three 14/2 cables, two dimmers, grounds and internal clamps. | `RUL-20261206-24` (owner, 2026-12-06 16:33 PT) |
 | Under-cabinet lighting | None. No whip, feed, switch leg or junction-box branch for it is in this plan. | `RUL-20261206-25` (owner, 2026-12-06 16:34 PT) |
 | Cable type | Romex throughout: yellow 12/2 on the 20 A circuits, white 14/2 on the 15 A circuits. | `RUL-20261204-31` |
+| Two countertop receptacle circuits | Only two dedicated 20 A yellow 12/2 countertop circuits: #1 East (E1 LINE -> E2 LOAD) and #2 South + West (JB-KIT-SOUTH [34.44 / 42 cu in] splits to S1 LINE -> S2 LOAD and JB-KIT-WEST -> W1 LINE -> W2 LOAD). Dining Subpanel Space #3 is a spare. | `RUL-20261207-19` (owner, 2026-12-07 17:33 PT) |
+| Zero smoke-alarm or low-voltage planned breakers | Dining Subpanel carries 14 active circuits (#1, #2, #4–#10, #13–#17) and 6 spares (#3, #11, #12, #18–#20); Space #12 is a spare and BED-CL-LV takes 0 panel spaces. | `RUL-20261207-09`, `RUL-20261207-18` |
 
 ## Open (drawn to the recommendation, not yet accepted)
 
@@ -73,7 +288,7 @@ Run from the repo root.
    `node tools/sync_kitchen_electrical_playbook.cjs`
 2. Regenerate the four HTML files and the onsite snapshot (needs Node):
    `node plans/kitchen-electrical/render-editions.cjs`
-3. Rebuild the four PDFs. Any one of these routes gives the same 26, 26, 20 and 20 pages:
+3. Rebuild the four PDFs. Any one of these routes gives the same 26, 26, 21 and 21 pages:
    - **Chrome and Python, no packages:** `python3 tools/build_kitchen_electrical_pdfs.py`
    - **Chrome only, one file at a time:**
      `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --print-to-pdf=plans/kitchen-electrical/builder-en.pdf plans/kitchen-electrical/builder-en.html`
@@ -81,7 +296,7 @@ Run from the repo root.
    - **By hand:** open the HTML in Chrome, File > Print, Destination "Save as PDF", Paper size Letter, Margins Default, "Headers and footers" off, "Background graphics" on.
    - **With Playwright installed (optional):** `python3 tools/build_kitchen_electrical_pdfs.py --playwright`. Add `--check-figures` to measure every figure: smallest text, a line through a label, text outside the drawing, overlapping labels, equal x and y scale.
 
-Routes proven on 2026-12-06 with Chrome 158: the Playwright route and the Chrome-only command line gave the same page count for all four files (26, 26, 20, 20) and the same characters on every page.
+Routes proven on 2026-12-06 with Chrome 158: the Playwright route and the Chrome-only command line gave the same page count for all four files (26, 26, 21, 21) and the same characters on every page.
 
 ### Hand edits
 
@@ -106,7 +321,7 @@ Two files are never hand-edited:
 |---|---|
 | `python3 tools/fast_preflight.py` | ok, 33 scripts |
 | `python3 -m unittest tests/test_kitchen_electrical_public_airlock.py` | 7 tests pass: no crew first name in the thirteen kitchen electrical consumers or the shell consumers, each fails closed when a name is injected or a file is missing; jacket-colour badge on every route in all four editions and on the onsite route strip |
-| `python3 tools/build_kitchen_electrical_pdfs.py --check-figures` | pass, 0 figures with a finding. 66 figures. Smallest figure text 8.56 pt (builder), 8.44 pt (guide). Smallest page text 8 pt. No struck label, no text outside a drawing, no overlap, x and y scale equal |
+| `python3 tools/build_kitchen_electrical_pdfs.py --check-figures` | pass, 0 figures with a finding. 64 figures. Smallest figure text 8.56 pt (builder), 8.44 pt (guide). Smallest page text 8 pt. No struck label, no text outside a drawing, no overlap, x and y scale equal |
 | `python3 -m unittest tests/test_unit4_browser_e2e.py` | 7 of 8 pass. The one failure is the bathroom-electrical "42.0 cu in" assertion, which fails the same way before this work and is outside this plan |
 | `python3 -m unittest tests/test_interactive_plan_readability.py` | kitchen electrical: 0 findings. The test still fails on attic-hatch (28) and kitchen-west-ks (20), the same counts as before this work |
 | `tests/test_unit4_feature_health.py`, `test_editorial_dom.py`, `test_usability_editorial.py`, `test_completeness_crew_date_scope.py` | pass (8 live-service tests skipped by design) |
@@ -124,15 +339,15 @@ The packet files are in `plans/kitchen-electrical/packets/`. The manifest is `pa
 |---|---|---|---|---|---|
 | K-0 | Start here and open items | orientation, open-items | 4 | 4 | `k-0-en.pdf`, `k-0-es.pdf` |
 | K-1 | The four walls | wall-east, wall-south, wall-west, wall-north | 10 | 10 | `k-1-en.pdf`, `k-1-es.pdf` |
-| K-2 | Panel, attic boxes and routes | panel, attic-boxes, routes-1, routes-3, routes-5, routes-7, routes-9 | 8 | 8 | `k-2-en.pdf`, `k-2-es.pdf` |
+| K-2 | Panel, attic boxes and routes | panel, attic-boxes, routes-1, routes-4, routes-6, routes-8 | 8 | 8 | `k-2-en.pdf`, `k-2-es.pdf` |
 | K-3 | Connections | connections, wiring-feed, wiring-split, wiring-light-legs, wiring-dedicated | 6 | 6 | `k-3-en.pdf`, `k-3-es.pdf` |
 | K-4 | Field checks and wall access | field, wall-access | 3 | 3 | `k-4-en.pdf`, `k-4-es.pdf` |
 | D-1 | Guide steps 1 to 4: mark the east and sink walls | step-1, step-2, step-3, step-4 | 7 | 7 | `d-1-en.pdf`, `d-1-es.pdf` |
-| D-2 | Guide steps 5 to 9: range wall, lights, attic boxes, fish and feed | step-5, step-6, step-7, step-8, step-9 | 8 | 8 | `d-2-en.pdf`, `d-2-es.pdf` |
+| D-2 | Guide steps 5 to 9: range wall, lights, attic boxes, fish and feed | step-5, step-6, step-7, step-8, step-9 | 9 | 9 | `d-2-en.pdf`, `d-2-es.pdf` |
 | D-3 | Guide steps 10 to 13 and open items | step-10, step-11, step-12, step-13, open-items | 8 | 8 | `d-3-en.pdf`, `d-3-es.pdf` |
 | Index | Kitchen electrical · packets | (new page) | 1 | 1 | `index-en.pdf`, `index-es.pdf` |
 
-Page counts include each packet's cover page. Builder 26 pages become 31 in five packets; the guide's 20 become 23 in three. K-1 is at the 10-page cap.
+Page counts include each packet's cover page. Builder 26 pages become 31 in five packets; the guide's 21 become 24 in three. K-1 is at the 10-page cap.
 
 The cover page of each packet prints, in this order: what the packet is for; its sheets; the locked decisions and the "OPEN: recommended ...; not yet accepted" lines that print on those sheets, copied word for word from them; where the full open-items sheet is; and which packet to open next. The cover's own headings and the "For" lines are new wording, in `tools/build_plan_packets.py` (`WORDS`) and in `packets.json`. Their Spanish is agent-written and has not been read by a native speaker.
 
@@ -152,9 +367,9 @@ To move a sheet to another packet: edit its id in the `sheets` list of `packets.
 
 | Check | Result |
 |---|---|
-| Sheet tally | Every one of the 20 builder sheets and 14 guide sheets is in exactly one packet |
+| Sheet tally | Every one of the 19 builder sheets and 14 guide sheets is in exactly one packet |
 | Page cap | Every packet 10 pages or fewer, English and Spanish; each index one page |
-| Same words | Each packet page after the cover matches, word for word, one page of a fresh Chrome print of the full edition. All 26, 26, 20 and 20 pages matched, none left over |
+| Same words | Each packet page after the cover matches, word for word, one page of a fresh Chrome print of the full edition. All 26, 26, 21 and 21 pages matched, none left over |
 | Same sheets | Each sheet in a packet HTML is byte for byte the sheet in the full-edition HTML |
 | `python3 -m unittest tests/test_plan_packets.py` | 7 pass: airlock (no crew or vendor name, no currency price, no retired panel code, no scheduling prose, no Todoist id) on every packet and index file, fail closed on a missing file and on injection; tally; page cap; byte-for-byte sheets; committed HTML matches a fresh build |
 | `python3 -m unittest tests/test_kitchen_electrical_public_airlock.py` | 7 pass |
@@ -177,3 +392,7 @@ To move a sheet to another packet: edit its id in the `sheets` list of `packets.
 ## Hand edits not yet in the data
 
 None.
+
+## Root page check (2026-12-08)
+
+Root looked at all 27 Builder and 18 Guided English pages. Fixed four stale Guided lines (lighting on #8 not #9, attic box holds circuit 8 only, fridge box flush and not recessed, circuit 6 through the range cabinet box). Checks: builder-en print sheets PASS; figure check builder-en 0, diy-en 0; airlock, readability, feature health and preflight unit tests 37 run OK (8 skipped). Known and not from this pass: diy-en print-sheet check reports 29 repeated-sentence findings, same as the previous commit; `fast_preflight.py` fails on the site_state watermark date (2026-12-07 vs 2026-12-08) for every seed.

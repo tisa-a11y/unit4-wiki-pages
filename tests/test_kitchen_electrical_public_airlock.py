@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
 import unittest
 from pathlib import Path
@@ -258,7 +259,12 @@ class KitchenElectricalBackendLeakAirlockTests(unittest.TestCase):
 class KitchenElectricalCableJacketBadgeTests(unittest.TestCase):
     """R9 printed the cable jacket colour inline on every route (wire badges). R10 dropped them; this restores the requirement."""
 
-    EDITIONS = {"builder-en.html": "en", "builder-es.html": "es", "diy-en.html": "en", "diy-es.html": "es"}
+    # English-first rule (plan-producer skill, section 1, rule 6): Spanish editions are made only on the
+    # owner's publish go, so while a plan is iterated the Spanish files are stale by design and are not
+    # audited against the current plan data. Set UNIT4_PUBLISH=1 when publishing to audit them as well.
+    ENGLISH_EDITIONS = {"builder-en.html": "en", "diy-en.html": "en"}
+    SPANISH_EDITIONS = {"builder-es.html": "es", "diy-es.html": "es"}
+    EDITIONS = {**ENGLISH_EDITIONS, **(SPANISH_EDITIONS if os.environ.get("UNIT4_PUBLISH") == "1" else {})}
     WORD = {"en": {"Yellow": "Yellow", "White": "White"}, "es": {"Yellow": "Amarillo", "White": "Blanco"}}
     PILL_RE = re.compile(r'<span class="u4-wire-pill (wire-yellow|wire-white)" data-circuit="(\d+)" data-jacket="(yellow|white)">([^<]*)</span>')
     ROUTE_RE = re.compile(r'<div class="route"[^>]*>(.*?)</div>', re.DOTALL)
@@ -269,12 +275,9 @@ class KitchenElectricalCableJacketBadgeTests(unittest.TestCase):
 
     def audit(self, html: str, lang: str) -> list[str]:
         problems, routes, seen = [], self._routes(), set()
-        strips = self.ROUTE_RE.findall(html)
-        if not strips:
-            problems.append("no route strips found")
-        for strip in strips:
-            if not self.PILL_RE.search(strip):
-                problems.append("route strip without a cable jacket badge: " + re.sub(r"<[^>]+>", " ", strip)[:60].strip())
+        # R14 groups the plan by crew go: routes are printed in cable tables and the panel schedule
+        # (Builder) and in a cable key (Guided), not in per-circuit route strips. Every badge is still
+        # checked against the plan data, and every circuit must carry one.
         for css, circuit, jacket, text in self.PILL_RE.findall(html):
             n = int(circuit)
             seen.add(n)
@@ -285,11 +288,11 @@ class KitchenElectricalCableJacketBadgeTests(unittest.TestCase):
                 problems.append(f"#{n}: badge colour {jacket}/{css} does not match {gauge} ({route['jacket_color']})")
             if self.WORD[lang][expected] not in text or gauge not in text:
                 problems.append(f"#{n}: badge text {text!r} does not print the colour word and gauge")
-        for n in range(1, 10):
+        for n in sorted(routes):
             if n not in seen:
                 problems.append(f"#{n}: no cable jacket badge")
-        if len(self.PILL_RE.findall(html)) < 9:
-            problems.append("fewer than 9 cable jacket badges")
+        if len(self.PILL_RE.findall(html)) < len(routes):
+            problems.append(f"fewer than {len(routes)} cable jacket badges")
         return problems
 
     def test_every_edition_prints_the_jacket_colour_on_every_route(self):
@@ -301,9 +304,9 @@ class KitchenElectricalCableJacketBadgeTests(unittest.TestCase):
         html = (KE / "builder-en.html").read_text(encoding="utf-8")
         stripped = self.PILL_RE.sub("", html)
         self.assertTrue(any("no cable jacket badge" in p for p in self.audit(stripped, "en")))
-        wrong = html.replace('class="u4-wire-pill wire-white" data-circuit="9" data-jacket="white"', 'class="u4-wire-pill wire-yellow" data-circuit="9" data-jacket="yellow"')
+        wrong = html.replace('class="u4-wire-pill wire-white" data-circuit="8" data-jacket="white"', 'class="u4-wire-pill wire-yellow" data-circuit="8" data-jacket="yellow"')
         self.assertNotEqual(wrong, html)
-        self.assertTrue(any(p.startswith("#9: badge colour") for p in self.audit(wrong, "en")))
+        self.assertTrue(any(p.startswith("#8: badge colour") for p in self.audit(wrong, "en")))
 
     def test_onsite_route_strip_uses_the_same_badge(self):
         builder = (KE / "builder.js").read_text(encoding="utf-8")
@@ -316,6 +319,34 @@ class KitchenElectricalCableJacketBadgeTests(unittest.TestCase):
         for route in snapshot["planned_wire_routes"]:
             if str(route.get("sp", "")).isdigit() and 1 <= int(route["sp"]) <= 9:
                 self.assertIn(route.get("jacket_color"), ("Yellow", "White"), msg=f"Onsite snapshot route #{route['sp']} lost its jacket colour")
+
+
+GO_JARGON_RE = re.compile(r"\b[Gg]o(?:es)? \d|\b(?:this|the|each|per|its|every|next|one|crew) go\b|\bGo\b")
+
+
+def printed_text(html: str) -> str:
+    html = re.sub(r"<style.*?</style>|<script.*?</script>", " ", html, flags=re.S)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+
+
+class KitchenElectricalNoGoJargonTests(unittest.TestCase):
+    """Tisa, 2026-12-08: plans say "Part N", never "Go N"; "go" is internal jargon and must not print."""
+
+    def _pages(self):
+        pages = [KE / "builder-en.html", KE / "diy-en.html", KE / "builder-es.html", KE / "diy-es.html"]
+        pages += sorted((KE / "packets").glob("*.html"))
+        return pages
+
+    def test_no_printed_go_jargon(self):
+        for page in self._pages():
+            hits = [m.group(0) for m in GO_JARGON_RE.finditer(printed_text(page.read_text(encoding="utf-8")))]
+            self.assertEqual(hits, [], msg=f"{page.name} prints internal 'go' wording: {hits[:5]}")
+
+    def test_go_jargon_check_fails_closed(self):
+        for bad in ("<h1>Go 4 · West range wall</h1>", "<p>Check before go 6.</p>", "<li>in this go</li>"):
+            self.assertTrue(GO_JARGON_RE.search(printed_text(bad)), msg=bad)
+        for ok in ("<p>the cables go in either way</p>", '<section id="go4-boxes">Part 4</section>', "<script>const go=4</script>"):
+            self.assertIsNone(GO_JARGON_RE.search(printed_text(ok)), msg=ok)
 
 
 if __name__ == "__main__":
