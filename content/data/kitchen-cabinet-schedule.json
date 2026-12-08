@@ -1448,9 +1448,9 @@
     "where_to_start_es": "Iniciar en Esquina SE de Cocina (0 pulg. paño a paño): trazar con cinta azul corridas Sur (102 pulg. + 6/12 pulg. de remate) y Este (82 pulg.) y anotar las medidas antes de mover plomería (fotos solicitadas, no obligatorias)."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-07 18:04 PT",
-    "status_now_sha256": "53f99d315dc1",
-    "status_now_sha256_12": "53f99d315dc1",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
@@ -1633,12 +1633,12 @@
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
     "spec_sha256_12": "0328660a3ed2",
-    "source_generation": "0857caf350511d51"
+    "source_generation": "d1cd7a0681a398eb"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 18:04 PT",
-    "status_now_sha256": "53f99d315dc1",
-    "status_now_sha256_12": "53f99d315dc1",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
@@ -1821,7 +1821,7 @@
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
     "spec_sha256_12": "0328660a3ed2",
-    "source_generation": "0857caf350511d51"
+    "source_generation": "d1cd7a0681a398eb"
   },
   "active_holds": [
     "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",

@@ -6063,9 +6063,9 @@
     "where_to_start_es": "Iniciar en Cocina mirando al Este (Esquina SE = 0 pulg.): marcar con cinta roja la zona sin tornillos 13–27.5 N x 53–121.5 pulg. AFF detrás del Subtablero Comedor y lanzar láser a 44-3/4 pulg."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-07 18:04 PT",
-    "status_now_sha256": "53f99d315dc1",
-    "status_now_sha256_12": "53f99d315dc1",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "20-space Dining Subpanel rough-in (80A / #4 AWG Cu / 1-in EMT feeder locked; side notches & wall closure held on PG&E/breaker details)",
     "installed_on_site": [
       "Eaton 20-space panel selected",
@@ -6163,12 +6163,12 @@
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
     "spec_sha256_12": "3b345bc9616a",
-    "source_generation": "0857caf350511d51"
+    "source_generation": "d1cd7a0681a398eb"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 18:04 PT",
-    "status_now_sha256": "53f99d315dc1",
-    "status_now_sha256_12": "53f99d315dc1",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "20-space Dining Subpanel rough-in (80A / #4 AWG Cu / 1-in EMT feeder locked; side notches & wall closure held on PG&E/breaker details)",
     "installed_on_site": [
       "Eaton 20-space panel selected",
@@ -6266,7 +6266,7 @@
     "untriaged_session_count": 0,
     "governing_spec": "electrical/SPEC.md",
     "spec_sha256_12": "3b345bc9616a",
-    "source_generation": "0857caf350511d51"
+    "source_generation": "d1cd7a0681a398eb"
   },
   "active_holds": [
     "**HOLD final subpanel framing and closure** until side-entry openings/notches on `Dining Subpanel` are resolved. No notch dimensions or cutting method are approved. Tisa reports the back is mudded ove"

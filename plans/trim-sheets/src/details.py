@@ -472,7 +472,7 @@ def access_interface(fid, bands, top_frame_label='upper frame'):
 def overmantel(fid, m0=45.0, m1=105.0, shelf=50.0):
     """Living south overmantel: the rule that sets it from the mantel (mantel size is assumed, not recorded)."""
     s = 3.5
-    x_lo, x_hi, top = 28.0, 122.0, 107.0
+    x_lo, x_hi, top = 28.0, 122.0, 108.0
     ox, oy = 46, 74
     w, h = 880, oy + top * s + 24
     g = Svg(w, h, fid, 'Living south overmantel, set from the mantel')
@@ -483,7 +483,7 @@ def overmantel(fid, m0=45.0, m1=105.0, shelf=50.0):
     Y = lambda v: oy + (top - v) * s
     Wp = (x_hi - x_lo) * s
     g.rect(X(x_lo), Y(top), Wp, top * s, fill=C['wall'], stroke=C['fg'], sw=1.2)
-    g.rect(X(x_lo), Y(105), Wp, 2 * s, fill=f'url(#{fid}-ret)', stroke=C['ret'], sw=0.9)
+    g.rect(X(x_lo), Y(106), Wp, 2 * s, fill=f'url(#{fid}-ret)', stroke=C['ret'], sw=0.9)
     for a, b in ((x_lo, m0), (m1, x_hi)):
         g.rect(X(a), Y(9.5), (b - a) * s, 9.5 * s, fill=f'url(#{fid}-ret)', stroke=C['ret'], sw=0.9)
     g.rect(X(m0), Y(shelf), (m1 - m0) * s, shelf * s, fill='#ebe7dd', stroke=C['muted'], sw=1.2, dash='6 3')
@@ -493,14 +493,14 @@ def overmantel(fid, m0=45.0, m1=105.0, shelf=50.0):
     f = 1.25
     # overmantel frame
     a, b = m0 + 4, m1 - 4
-    yb, yt = shelf + 8, 99.0
+    yb, yt = shelf + 8, 100.0
     g.path(band_path(X(a), Y(yt), (b - a) * s, (yt - yb) * s, f * s), fill=st[1], rule='evenodd')
     g.rect(X(a), Y(yt), (b - a) * s, (yt - yb) * s, stroke=st[0], sw=st[3], dash=st[2])
     g.lines(X((a + b) / 2), Y((yb + yt) / 2) - 4, ['LS-U2 overmantel', 'W = M − 8'], size=11.5, anchor='middle',
             weight=700, halo=True)
     # flank frames, cut off by the edge of this detail
     for (fa, fb) in ((x_lo, m0 - 4), (m1 + 4, x_hi)):
-        for (y0, y1) in ((41, 99), (13.5, 37)):
+        for (y0, y1) in ((41, 100), (13.5, 37)):
             g.rect(X(fa), Y(y1), (fb - fa) * s, (y1 - y0) * s, fill=st[1], stroke=st[0], sw=st[3], dash=st[2])
     g.text(X((x_lo + m0 - 4) / 2), Y(70), 'flank', size=10, anchor='middle', fill=C['primary'], rot=-90)
     g.text(X((m1 + 4 + x_hi) / 2), Y(70), 'flank', size=10, anchor='middle', fill=C['primary'], rot=-90)
@@ -516,9 +516,9 @@ def overmantel(fid, m0=45.0, m1=105.0, shelf=50.0):
     hdim(g, X(m0 - 4), X(m0), Y(22), '4"', size=10.5, color=C['open'])
     hdim(g, X(m1), X(m1 + 4), Y(22), '4"', size=10.5, color=C['open'])
     vdim(g, X(cl) + 46, Y(shelf), Y(yb), '8"', size=10.5, color=C['open'])
-    vdim(g, X(cl) + 46, Y(yt), Y(103), '4"', size=10.5, color=C['open'])
+    vdim(g, X(cl) + 46, Y(yt), Y(104), '4"', size=10.5, color=C['open'])
     xr = X(x_hi)
-    marks = [0, 9.5, 13.5, 37, 41, shelf, yb, 99, 103]
+    marks = [0, 9.5, 13.5, 37, 41, shelf, yb, 100, 104]
     mys = spread([Y(m) for m in marks], 12.5)
     for m, yy in zip(marks, mys):
         g.line(xr, Y(m), xr + 5, Y(m), stroke=C['fg'], sw=0.9)
@@ -528,7 +528,7 @@ def overmantel(fid, m0=45.0, m1=105.0, shelf=50.0):
     # notes
     nx = xr + 104
     y = 94
-    y = g.note(nx, y, 'rec', 'REC', ['Overmantel width = mantel width − 8.', 'Bottom = shelf top + 8. Top = 99.',
+    y = g.note(nx, y, 'rec', 'REC', ['Overmantel width = mantel width − 8.', 'Bottom = shelf top + 8. Top = 100 (4" below 104" rail).',
                                      'No lower frame under the mantel.'])
     y = g.note(nx, y, 'rec', 'REC', ['Flank frames: W = F − 8, each flank', 'taped on its own.'])
     y = g.note(nx, y, 'inf', 'INF', ['Drawn 60 wide and 50 high: assumed,', 'carried from R1. On the wall elevation', 'its centre comes from the traced model.'])
@@ -542,7 +542,7 @@ def overmantel(fid, m0=45.0, m1=105.0, shelf=50.0):
 def subpanel_bay(fid):
     """Dining Subpanel inside upper frame DW-U1: recorded position, clearances, hold."""
     s = 4.5
-    x_lo, x_hi, y_lo, y_hi = -3.0, 50.0, 36.0, 105.0
+    x_lo, x_hi, y_lo, y_hi = -3.0, 50.0, 36.0, 106.0
     ox, oy = 66, 56
     w, h = 800, oy + (y_hi - y_lo) * s + 30
     g = Svg(w, h, fid, 'Dining Subpanel inside frame DW-U1')
@@ -551,28 +551,28 @@ def subpanel_bay(fid):
     X = lambda x: ox + (x - x_lo) * s
     Y = lambda v: oy + (y_hi - v) * s
     g.rect(X(x_lo), Y(y_hi), (x_hi - x_lo) * s, (y_hi - y_lo) * s, fill=C['wall'], stroke=C['border'], sw=1)
-    g.rect(X(x_lo), Y(105), (x_hi - x_lo) * s, 2 * s, fill=f'url(#{fid}-ret)', stroke=C['ret'], sw=0.9)
+    g.rect(X(x_lo), Y(106), (x_hi - x_lo) * s, 2 * s, fill=f'url(#{fid}-ret)', stroke=C['ret'], sw=0.9)
     g.line(X(0), Y(y_hi) - 6, X(0), Y(y_lo) + 6, stroke=C['fg'], sw=1.1, dash='7 3 1.5 3')
     g.text(X(0) - 4, Y(y_lo) + 16, '0', size=10.5, anchor='end')
     f = 1.25
-    a, b, yb, yt = 4.0, 43.75, 41.0, 99.0
+    a, b, yb, yt = 4.0, 43.75, 41.0, 100.0
     st = FRAME_STYLE['proposed']     # same line style as DW-U1 on the wall sheet: open until the wall is closed
     g.path(band_path(X(a), Y(yt), (b - a) * s, (yt - yb) * s, f * s), fill=st[1], rule='evenodd')
     g.rect(X(a), Y(yt), (b - a) * s, (yt - yb) * s, stroke=st[0], sw=st[3], dash=st[2])
     g.rect(X(a + f), Y(yt - f), (b - a - 2 * f) * s, (yt - yb - 2 * f) * s, stroke=st[0], sw=0.7, dash='2 2')
-    g.text(X(a), Y(yt) - 5, 'DW-U1  39-3/4" × 58"', size=11, weight=700, halo=True)
+    g.text(X(a), Y(yt) - 5, 'DW-U1  39-3/4" × 59"', size=11, weight=700, halo=True)
     c0, c1, cb, ct = 23.875 - 7.64, 23.875 + 7.64, 54.0, 76.0
     g.rect(X(c0), Y(ct), (c1 - c0) * s, (ct - cb) * s, fill=f'url(#{fid}-hold)', stroke=C['crimson'], sw=1.2, dash='5 3')
     g.line(X(23.875), Y(ct + 4), X(23.875), Y(cb - 4), stroke=C['crimson'], sw=0.9, dash='8 3 2 3')
     g.line(X(c0 - 2.5), Y(65), X(c1 + 2.5), Y(65), stroke=C['crimson'], sw=0.9, dash='8 3 2 3')
     g.lines(X(23.875), Y(66.5), ['Dining', 'Subpanel', 'cover'], size=10.5, anchor='middle', weight=700, halo=True)
     vdim(g, X(23.875) + 22, Y(cb), Y(yb + f), '11-3/4"', size=10.5, color=C['open'], weight=700)
-    vdim(g, X(23.875) + 22, Y(yt - f), Y(ct), '21-3/4"', size=10.5, color=C['open'], weight=700)
+    vdim(g, X(23.875) + 22, Y(yt - f), Y(ct), '22-3/4"', size=10.5, color=C['open'], weight=700)
     hdim(g, X(a + f), X(c0), Y(58), '≈11"', size=10.5, color=C['open'], weight=700)
     hdim(g, X(c1), X(b - f), Y(58), '≈11"', size=10.5, color=C['open'], weight=700)
     hdim(g, X(0), X(23.875), Y(y_lo) + 16, '23-7/8" to panel CL', size=10.5)
     xr = X(x_hi)
-    marks = [41, 54, 65, 76, 99, 103]
+    marks = [41, 54, 65, 76, 100, 104]
     for m, yy in zip(marks, spread([Y(m) for m in marks], 12.5)):
         g.line(xr, Y(m), xr + 5, Y(m), stroke=C['fg'], sw=0.9)
         g.line(xr + 5, Y(m), xr + 10, yy, stroke=C['fg'], sw=0.9)
@@ -581,7 +581,7 @@ def subpanel_bay(fid):
     y = 76
     y = g.note(nx, y, 'rec', 'REC', ['Panel centre 23-7/8" from the window casing', 'edge and 65" AFF. Cover 54"–76".',
                                      'No D5 outlet on this wall.'])
-    y = g.note(nx, y, 'inf', 'INF', ['Clear to the frame’s inside edge with a', '1-1/4" face: 11-3/4" below, 21-3/4" above,',
+    y = g.note(nx, y, 'inf', 'INF', ['Clear to the frame’s inside edge with a', '1-1/4" face: 11-3/4" below, 22-3/4" above,',
                                      'about 11" each side.'])
     y = g.note(nx, y, 'unk', 'UNK', ['Real cover size and mount. The 15.3" width', 'drawn is an old placeholder, so the side', 'clearances are not confirmed.'])
     y = g.note(nx, y, 'hold', 'HOLD', ['Side-entry notch and wall closure are on', 'hold (recorded). Extent of open wall is', 'not recorded.'])

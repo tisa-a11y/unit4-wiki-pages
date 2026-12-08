@@ -658,9 +658,9 @@
     "where_to_start_es": "Iniciar con verificación exterior >=4 pies para salida lateral (cero cortes en techo), reservación BayREN/program review y detalles PG&E/interruptores para el alimentador bloqueado de 80A (#4 AWG Cu / EMT 1 pulg.)."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-07 18:04 PT",
-    "status_now_sha256": "53f99d315dc1",
-    "status_now_sha256_12": "53f99d315dc1",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "NEXT walkthrough completed; flat-roof sidewall exhaust path & F1 SW Dining placement (zero roof penetrations; sidewall vent Option A/B pending)",
     "installed_on_site": [
       "**Permanent hatch location & uninsulated landing lid settled (Nov 23, 2026):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing (lid…",
@@ -723,12 +723,12 @@
     "untriaged_session_count": 0,
     "governing_spec": "hvac/SPEC.md",
     "spec_sha256_12": "b51a9184c02b",
-    "source_generation": "0857caf350511d51"
+    "source_generation": "d1cd7a0681a398eb"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 18:04 PT",
-    "status_now_sha256": "53f99d315dc1",
-    "status_now_sha256_12": "53f99d315dc1",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "NEXT walkthrough completed; flat-roof sidewall exhaust path & F1 SW Dining placement (zero roof penetrations; sidewall vent Option A/B pending)",
     "installed_on_site": [
       "**Permanent hatch location & uninsulated landing lid settled (Nov 23, 2026):** `24\" × 36\"` finished clear outside Front Door 4 on the unconditioned common stair landing (lid…",
@@ -791,7 +791,7 @@
     "untriaged_session_count": 0,
     "governing_spec": "hvac/SPEC.md",
     "spec_sha256_12": "b51a9184c02b",
-    "source_generation": "0857caf350511d51"
+    "source_generation": "d1cd7a0681a398eb"
   },
   "active_holds": [
     "**Flat Roof + Sidewall Exhaust Code Gate ([Pin `u4-auto-1795396857428`](https://drive.google.com/file/d/1PvISm9ftxLa74mvec69Gc1Ja5m-goe6r/view?usp=drivesdk)):** Unit 4 has a **flat roof**"

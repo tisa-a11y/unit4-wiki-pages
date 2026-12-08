@@ -819,7 +819,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     # retained labels on the wall
     lab_x = X(L + cr_w) - 8
     if not cropped:
-        hi_txt = wall.get('high_label', 'RETAINED high trim · underside 103" · face not recorded')
+        hi_txt = wall.get('high_label', 'RETAINED high trim · underside 104" · face not recorded')
         g.text(lab_x, Y(high_u + high_face) - 5, hi_txt, size=10.5, fill=C['muted'], anchor='end', halo=True)
     if solid:
         a, b = max(solid, key=lambda ab: ab[1] - ab[0])

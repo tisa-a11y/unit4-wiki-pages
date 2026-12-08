@@ -560,6 +560,27 @@
       "verified": "VERIFY_ON_SITE",
       "source": "Magicplan MASTER 3.086857 m",
       "date": "2026-11-22"
+    },
+    "original_baseboard_height_in": {
+      "value": 9.5,
+      "measure_boundary": "aff",
+      "verified": "OWNER_CONFIRMED_FIELD",
+      "source": "continuity/TISA-RULINGS.md [RUL-20261207-21]",
+      "date": "2026-12-07"
+    },
+    "original_upper_rail_underside_aff_in": {
+      "value": 104.0,
+      "measure_boundary": "aff",
+      "verified": "OWNER_CONFIRMED_FIELD",
+      "source": "continuity/TISA-RULINGS.md [RUL-20261207-21] (retires 103 in)",
+      "date": "2026-12-07"
+    },
+    "clear_wall_space_baseboard_to_upper_rail_in": {
+      "value": 94.5,
+      "measure_boundary": "clear_between_casings",
+      "verified": "OWNER_CONFIRMED_FIELD",
+      "source": "continuity/TISA-RULINGS.md [RUL-20261207-21] (104 - 9.5 = 94.5 in; retires 93.5 in)",
+      "date": "2026-12-07"
     }
   },
   "options": {
@@ -585,17 +606,17 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-07 18:04 PT",
-    "status_now_sha256": "53f99d315dc1",
-    "status_now_sha256_12": "53f99d315dc1",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT):** `143.17 LF` frames + `20.23 LF` rail (`13-1/2\"–31\"` AFF lowers, `35\"–37\"` AFF chair rail…"
+      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
     ],
     "reported_installed": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT):** `143.17 LF` frames + `20.23 LF` rail (`13-1/2\"–31\"` AFF lowers, `35\"–37\"` AFF chair rail…"
+      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
@@ -625,12 +646,25 @@
       "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete."
     ],
     "active_holds_count": 2,
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "pending_triage_count": 1,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-12-07_1807_Tisa_Baseboard-9.5-and-Upper-Rail-104-Field-Notes",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **[18:00:14 PT] `tisa_owner`:** `\"I need you to update some field notes that are super important for this\"`",
+        "mtime": "2026-12-08T02:16:02+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "bedroom/SPEC.md",
-    "spec_sha256_12": "a08bca69af5f",
-    "source_generation": "0857caf350511d51"
+    "spec_sha256_12": "28130598832b",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "cold_start_playbook": {
     "plan_id": "bedroom",
@@ -646,7 +680,7 @@
     "where_to_start_es": "Iniciar en el techo abierto del clóset NO en Muro D Oeste: subir cable BED-CL-LV al ático y mantener el techo ABIERTO hasta terminar Escotilla 4 y paso de calefactor.",
     "cold_start_brief": {
       "already_done": {
-        "en": "Canonical walls & Option B trim locked: Wall A = North headboard (122-1/8 in from niche opening, B1/B2 ±47 in symmetry), Wall B = East bay (zero frames), Wall C = South (120-5/8 in), Wall D = West entry + open NW Closet; Option B WITH 2 in chair rail (143.17 LF frames + 20.23 LF rail: 13-1/2 to 31 in lowers, 35 to 37 in rail, 41 to 99 in uppers).",
+        "en": "Canonical walls & Option B trim locked with confirmed 9.5 in baseboard, 104 in upper-rail underside, and 94.5 in wall space: Wall A = North headboard (122-1/8 in from niche opening, B1/B2 ±47 in symmetry), Wall B = East bay (zero frames), Wall C = South (120-5/8 in), Wall D = West entry + open NW Closet; Option B WITH 2 in chair rail (13-1/2 to 31 in lowers, 35 to 37 in rail, recommended 41 to 100 in 59 in uppers keeping 4 in top reveal).",
         "es": "Muros definidos: Muro A = cabecera Norte (122-1/8 pulg., simetría ±47 pulg. B1/B2), Muro B = ventana Este (sin marcos), Muro C = Sur (120-5/8 pulg.), Muro D = entrada Oeste + clóset NO abierto.",
         "ru": "Стены утверждены: Стена A = север изголовья (122-1/8\", симметрия B1/B2 ±47\"), Стена B = эркер восток, Стена C = юг (120-5/8\"), Стена D = вход запад и открытый шкаф СЗ."
       },
@@ -664,15 +698,15 @@
     "tools_and_prep": {
       "en": [
         "Electrical & Closet Kit: 3/4 in blue ENT + pull string, 5x horizontal old-work boxes + black TR receptacles (B1–B5 @ 11-1/2 in AFF), and low-voltage BED-CL-LV switch cable.",
-        "prior check Tape-Fit Moulding Rule: Align all future frames parallel to existing historic baseboard and 103 in picture rail (use level only to check; ask Tisa if out of parallel)."
+        "Tape-Fit Moulding Rule: Align all future frames parallel to existing confirmed 9-1/2 in baseboard and 104 in upper picture rail (94-1/2 in clear wall space; use level only to check; ask Tisa if out of parallel)."
       ],
       "es": [
         "Equipo Eléctrico y Clóset: Manguera ENT azul 3/4 pulg. + guía, 5 cajas horizontales + contactos negros TR (B1–B5 @ 11-1/2 pulg. AFF) y cable de bajo voltaje BED-CL-LV.",
-        "Regla de Ajuste con Cinta (10 nov): Alinear futuros marcos al zoclo y riel de 103 pulg. existentes (usar nivel solo para revisar; consultar a Tisa si varía)."
+        "Regla de Ajuste con Cinta (10 nov): Alinear futuros marcos al zoclo confirmado de 9-1/2 pulg. y riel superior de 104 pulg. existentes (94-1/2 pulg. libres; usar nivel solo para revisar; consultar a Tisa si varía)."
       ],
       "ru": [
         "Комплект электрики и шкафа: Синяя гофра ENT 3/4\" с протяжкой, 5 горизонтальных коробок + чёрные розетки TR (B1–B5 @ 11-1/2\" AFF) и кабель BED-CL-LV.",
-        "Правило примерки скотчем (10 ноя): Выравнивать рамки по существующему плинтусу и карнизу 103\" (без сборочного кондуктора)."
+        "Правило примерки скотчем (10 ноя): Выравнивать рамки по существующему плинтусу 9-1/2\" и верхнему карнизу 104\" (94-1/2\" поле стены; без сборочного кондуктора)."
       ]
     },
     "steps": [
@@ -877,17 +911,17 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 18:04 PT",
-    "status_now_sha256": "53f99d315dc1",
-    "status_now_sha256_12": "53f99d315dc1",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT):** `143.17 LF` frames + `20.23 LF` rail (`13-1/2\"–31\"` AFF lowers, `35\"–37\"` AFF chair rail…"
+      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
     ],
     "reported_installed": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT):** `143.17 LF` frames + `20.23 LF` rail (`13-1/2\"–31\"` AFF lowers, `35\"–37\"` AFF chair rail…"
+      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
@@ -917,12 +951,25 @@
       "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete."
     ],
     "active_holds_count": 2,
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "pending_triage_count": 1,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-12-07_1807_Tisa_Baseboard-9.5-and-Upper-Rail-104-Field-Notes",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **[18:00:14 PT] `tisa_owner`:** `\"I need you to update some field notes that are super important for this\"`",
+        "mtime": "2026-12-08T02:16:02+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "bedroom/SPEC.md",
-    "spec_sha256_12": "a08bca69af5f",
-    "source_generation": "0857caf350511d51"
+    "spec_sha256_12": "28130598832b",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "active_holds": [
     "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on"

@@ -445,6 +445,7 @@ T6 = ('when a taped wall is not the drawn size, hold every 4 in. gap and let the
 T9 = ('one ready-made frame moulding for Living, Dining and Bedroom: try Ornamental Mouldings 589 in poplar first, 1-1/4 by 3/8 in. Hold a cut '
       'end against the original casing; it passes if it stands lower than the casing edge. If not, try House of Fara 719 the same way.')
 COLOR_LOCK = 'Color-drenched white across walls, mouldings, baseboards, casings, rails and ceilings: “Firm decision that it’ll be color drenched white, just not sure which color yet.”'
+DATUM_LOCK = 'Confirmed field heights: baseboard 9-1/2 in., floor to underside of upper rail 104 in., clear wall space 94-1/2 in.'
 T10 = ('exact white shade and sheen ladder for the white color-drench (flat ceiling, washable matte walls, satin enamel on woodwork and doors '
        'recommended after room-light sample boards).')
 CONT_NOTE = 'A sheet whose notes or details do not fit at readable size continues on a lettered sheet (for example LD-03a).'
@@ -473,9 +474,10 @@ def living_dining():
               + locked_line(OUTLET_LOCK, 'RUL-20261204-10, RUL-20261204-12, RUL-20261207-03')
               + locked_line('No outlet on the Dining Subpanel wall (Dining west): “there doesn’t need to be an outlet on the wall where the the subpanel is”.', 'RUL-20261207-15')
               + locked_line(FISH_LOCK, 'RUL-20261206-21')
+              + locked_line(DATUM_LOCK, 'RUL-20261207-21')
               + locked_line(COLOR_LOCK, 'RUL-20261207-06, RUL-20261207-13')
               + locked_line('The trim plan is the plan alone, with no concept pictures, issued as a static paged PDF.', 'RUL-20261206-14, RUL-20261206-07')
-              + f'<div class="note">{ev("rec")} From the room spec, not the ledger: lower frames 13-1/2 to 37 in., upper frames 41 to 99 in.; keep the original baseboard, casings and high rail and run new '
+              + f'<div class="note">{ev("rec")} From the room spec, not the ledger: lower frames 13-1/2 to 37 in., upper frames 41 to 100 in. (59 in. tall, keeping 4 in. reveal below 104 in. upper rail under T6); keep the original baseboard, casings and upper rail and run new '
                 'lines parallel to them as they sit; tape-fit four separate pieces per frame on the wall.</div></div>', 'lk'),
         p.blk('<div class="box open"><div class="box-t">Open items: each is drawn to its recommendation and marked OPEN</div><p class="who">Tisa accepts or changes each one. Nothing is cut, ordered or installed from an open item.</p>'
               + open_line(T1 + ' ' + CONT_NOTE, 'All sheets.')
@@ -506,8 +508,8 @@ def living_dining():
     p.sheet('LD-00', 'Cover: status, locked decisions, open items', cover)
     room = re.search(r'<div class="callout plain">\s*<div class="callout-title">Room character</div>(.*?)</div>\s*</div>', page_of('Living'), flags=re.S)
     p.sheet('LD-01', 'Heights and the typical frame', [
-        p.fig('fig-ld-stack', '<strong>Typical bay.</strong> 9-1/2 + 4 + 23-1/2 + 4 + 58 + 4 = 103. These are the plan’s heights; the baseboard top '
-              'and the high-rail underside are not taped on any wall.'),
+        p.fig('fig-ld-stack', '<strong>Typical bay.</strong> 9-1/2 + 4 + 23-1/2 + 4 + 59 + 4 = 104. Baseboard top (9-1/2 in.) and upper-rail '
+              'underside (104 in., giving 94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]; 59 in. uppers follow T6.'),
         p.fig('fig-ld-proj', '<strong>At the trim counter.</strong> What to hold together. How far the original casing and baseboard stand off '
               'the wall is not on record.'),
         p.blk('<div class="box open"><div class="box-t">When a taped wall is not the drawn size</div>' + open_line(T6) + '</div>'),
@@ -608,9 +610,10 @@ def bedroom():
               + locked_line('Buy ready-made stock; no in-house milling: “we will buy, no milling”.', 'RUL-20261202-04')
               + locked_line(OUTLET_LOCK, 'RUL-20261204-10, RUL-20261204-12, RUL-20261207-03')
               + locked_line(FISH_LOCK, 'RUL-20261206-21')
+              + locked_line(DATUM_LOCK, 'RUL-20261207-21')
               + locked_line(COLOR_LOCK, 'RUL-20261207-06, RUL-20261207-13')
               + locked_line('The trim plan is the plan alone, with no concept pictures, issued as a static paged PDF.', 'RUL-20261206-14, RUL-20261206-07')
-              + f'<div class="note">{ev("rec")} From the room spec, not the ledger: frames and rail on Walls A and C only; follow the retained baseboard and high trim as they sit; '
+              + f'<div class="note">{ev("rec")} From the room spec, not the ledger: frames and rail on Walls A and C only (upper frames 41 to 100 in. = 59 in. keeping 4 in. reveal below 104 in. upper rail under T6); follow the retained baseboard and upper rail as they sit; '
                 'tape-fit the four pieces of each frame on the wall; rail 35 to 37 in. above the floor.</div></div>', 'lk'),
         p.blk('<div class="box open"><div class="box-t">Open items: each is drawn to its recommendation and marked OPEN</div><p class="who">Tisa accepts or changes each one. Nothing is cut, ordered or installed from an open item.</p>'
               + open_line(T1 + ' ' + CONT_NOTE, 'All sheets.')
@@ -631,7 +634,7 @@ def bedroom():
     p.sheet('BR-00', 'Cover: status, locked decisions, open items', cover)
     p.sheet('BR-01', 'Heights and details', [
         p.fig('fig-bed-stack', '<strong>Typical bay.</strong> Right: heights above the floor and each piece. Left: the same marks measured up '
-              'from the baseboard top as it sits. 9-1/2 + 4 + 17-1/2 + 4 + 2 + 4 + 58 + 4 = 103. None of these is taped.'),
+              'from the confirmed 9-1/2 in. baseboard top to the confirmed 104 in. upper rail (94-1/2 in. wall space [RUL-20261207-21]). 9-1/2 + 4 + 17-1/2 + 4 + 2 + 4 + 59 + 4 = 104.'),
         p.fig('fig-bed-proj', '<strong>At the trim counter.</strong> What to hold together. How far the original trim stands off the wall is not on record.'),
         p.blk('<div class="box open"><div class="box-t">When a taped wall is not the drawn size</div>' + open_line(T6) + '</div>'),
         p.fig('fig-bed-railends', '<strong>Rail ends in plan.</strong> Left: Wall A at the niche opening line. Right: the three inside-corner ends.'),
@@ -679,6 +682,7 @@ def hallway():
               + locked_line('Buy ready-made stock; no in-house milling: “we will buy, no milling”.', 'RUL-20261202-04')
               + locked_line(OUTLET_LOCK, 'RUL-20261204-10, RUL-20261204-12, RUL-20261207-03')
               + locked_line(FISH_LOCK, 'RUL-20261206-21')
+              + locked_line(DATUM_LOCK, 'RUL-20261207-21')
               + locked_line(COLOR_LOCK, 'RUL-20261207-06, RUL-20261207-13')
               + locked_line('The trim plan is the plan alone, with no concept pictures, issued as a static paged PDF.', 'RUL-20261206-14, RUL-20261206-07')
               + '</div>', 'lk'),

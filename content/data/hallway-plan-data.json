@@ -514,7 +514,7 @@
         "source_id": "governing_spec"
       },
       "laundry_door_b_interface": {
-        "action": "preserve original hallway crown, Door A/B/C casings, 103 in picture rail, and 9-1/2 in baseboard untouched; Murphy door owned under laundry/SPEC.md",
+        "action": "preserve original hallway crown, Door A/B/C casings, 104 in upper picture rail, and 9-1/2 in baseboard untouched (94-1/2 in clear wall space); Murphy door owned under laundry/SPEC.md",
         "status": "LOCKED",
         "source_id": "governing_spec"
       }
@@ -522,8 +522,9 @@
     "materials": {
       "original_edwardian_trim": {
         "baseboard_height_in": 9.5,
-        "picture_rail_aff_in": 103.0,
-        "preserve_all_casings": true
+        "picture_rail_aff_in": 104.0,
+        "preserve_all_casings": true,
+        "clear_wall_space_in": 94.5
       }
     },
     "corrections": [],
@@ -550,16 +551,16 @@
     "original_baseboard_height_in": {
       "value": 9.5,
       "measure_boundary": "aff",
-      "verified": "FIELD_VERIFIED",
-      "source": "hallway/SPEC.md",
-      "date": "2026-11-19"
+      "verified": "OWNER_CONFIRMED_FIELD",
+      "source": "hallway/SPEC.md · [RUL-20261207-21]",
+      "date": "2026-12-07"
     },
     "original_picture_rail_aff_in": {
-      "value": 103.0,
+      "value": 104.0,
       "measure_boundary": "aff",
-      "verified": "FIELD_VERIFIED",
-      "source": "hallway/SPEC.md",
-      "date": "2026-11-19"
+      "verified": "OWNER_CONFIRMED_FIELD",
+      "source": "hallway/SPEC.md · [RUL-20261207-21] (retires 103 in)",
+      "date": "2026-12-07"
     },
     "door4_hatch_clear_width_in": {
       "value": 24.0,
@@ -574,6 +575,13 @@
       "verified": "LOCKED_NEVER_SHRINK",
       "source": "attic/SPEC.md",
       "date": "2026-11-23"
+    },
+    "clear_wall_space_baseboard_to_upper_rail_in": {
+      "value": 94.5,
+      "measure_boundary": "clear_between_casings",
+      "verified": "OWNER_CONFIRMED_FIELD",
+      "source": "hallway/SPEC.md · [RUL-20261207-21] (104 - 9.5 = 94.5 in; retires 93.5 in)",
+      "date": "2026-12-07"
     }
   },
   "options": {
@@ -596,9 +604,9 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-07 18:04 PT",
-    "status_now_sha256": "53f99d315dc1",
-    "status_now_sha256_12": "53f99d315dc1",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
     "installed_on_site": [],
     "reported_installed": [],
@@ -676,8 +684,8 @@
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "hallway/SPEC.md",
-    "spec_sha256_12": "ff046d7b7ff1",
-    "source_generation": "0857caf350511d51"
+    "spec_sha256_12": "a64d7aa6e403",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "cold_start_playbook": {
     "plan_id": "hallway",
@@ -924,9 +932,9 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 18:04 PT",
-    "status_now_sha256": "53f99d315dc1",
-    "status_now_sha256_12": "53f99d315dc1",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
     "installed_on_site": [],
     "reported_installed": [],
@@ -1004,8 +1012,8 @@
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "hallway/SPEC.md",
-    "spec_sha256_12": "ff046d7b7ff1",
-    "source_generation": "0857caf350511d51"
+    "spec_sha256_12": "a64d7aa6e403",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "active_holds": [
     "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",

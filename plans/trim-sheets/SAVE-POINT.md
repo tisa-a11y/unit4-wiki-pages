@@ -1,8 +1,8 @@
 # Trim plan sheets: save point, 7 Dec 2026
 
-**Status: HELD STAGED ONLY on Draft PR #24 (`[RUL-20261207-20]`, `0` trimwork pages published to `main`)** (`date -u`: `2026-12-08T02:08:00Z` · Draft PR #24 on branch `staged/trim-sheets-save-point-20261206` · cross-family reviewed `VERDICT: PASS` (`Blocking: None`) by Gemini 4 Carbon & Claude Opus 5.5 · **next action**: hold staged without publishing per Tisa's `17:58 PT` directive *"don't publish trimwork pages yet. we have some important updates coming up"* `[RUL-20261207-20]`, apply her upcoming updates when received, and await her final publish go `[RUL-20261206-11]`). Not a cut, order or install release. Nothing here is published to the live wiki or installed anywhere. Tisa decides on publishing.
+**Status: HELD STAGED ONLY on Draft PR #24 (`[RUL-20261207-20]`, `0` trimwork pages published to `main`)** (`date -u`: `2026-12-08T02:25:00Z` · Draft PR #24 on branch `staged/trim-sheets-save-point-20261206` · cross-family reviewed `VERDICT: PASS` (`Blocking: None`) by Gemini 4 Carbon & Claude Opus 5.5 · **next action**: hold staged without publishing per Tisa's `17:58 PT` directive *"don't publish trimwork pages yet. we have some important updates coming up"* `[RUL-20261207-20]`, apply her upcoming updates when received, and await her final publish go `[RUL-20261206-11]`). Not a cut, order or install release. Nothing here is published to the live wiki or installed anywhere. Tisa decides on publishing.
 
-This folder is one complete edition of the Unit 4 trim plan as three distinct, room-separated paged PDFs, with everything needed to change it and print it again. Beads `unit4-xtm`, `unit4-7b9`. Tisa asked for it on 6 Dec 2026: the first complete PDF and plan "has to be complete, kind of like a save point" [RUL-20261206-26], and it lives on GitHub so the next editor can edit the HTML and correct the PDFs through the repo [RUL-20261206-33]. Updated 7 Dec 2026 for Tisa's Dec 7 rulings [RUL-20261207-03, -05, -06, -10, -13, -14, -15, -17, -20].
+This folder is one complete edition of the Unit 4 trim plan as three distinct, room-separated paged PDFs, with everything needed to change it and print it again. Beads `unit4-xtm`, `unit4-7b9`. Tisa asked for it on 6 Dec 2026: the first complete PDF and plan "has to be complete, kind of like a save point" [RUL-20261206-26], and it lives on GitHub so the next editor can edit the HTML and correct the PDFs through the repo [RUL-20261206-33]. Updated 7 Dec 2026 for Tisa's Dec 7 rulings [RUL-20261207-03, -05, -06, -10, -13, -14, -15, -17, -20, -21].
 
 If you are the next editor, read section 7, "How to change this plan".
 
@@ -21,11 +21,11 @@ src/                   the source: data (JSON) and generator (Python)
 
 | Set | Rev | PDF | Pages |
 |---|---|---|---|
-| Living and Dining | R2 | `living-dining/Unit4-Living-Dining-Trim-Plan-Sheets_R2_EN.pdf` | 22 |
+| Living and Dining | R2 | `living-dining/Unit4-Living-Dining-Trim-Plan-Sheets_R2_EN.pdf` | 23 |
 | Bedroom | R3 | `bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.pdf` | 12 |
-| Hallway | R4 | `hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.pdf` | 10 |
+| Hallway | R4 | `hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.pdf` | 11 |
 
-44 pages in all. Letter landscape. Every sheet has a title block with a small key plan (the wall in red, an arrow for the way you look, north up), the scale and the sheet number. One wall per sheet, each wall drawn face on at 1/2 in. = 1 ft. Lettering is 8 pt or more. No pictures.
+46 pages in all. Letter landscape. Every sheet has a title block with a small key plan (the wall in red, an arrow for the way you look, north up), the scale and the sheet number. One wall per sheet, each wall drawn face on at 1/2 in. = 1 ft. Lettering is 8 pt or more. No pictures.
 
 The numbered sheets are the 21 of the recommended sheet list. A sheet whose notes or details do not fit at readable size continues on a lettered sheet (LD-03a after LD-03). That is why 21 numbered sheets print as 44 pages.
 
@@ -34,12 +34,12 @@ The numbered sheets are the 21 of the recommended sheet list. A sheet whose note
 sha256 of the files in this save point:
 
 ```
-02e202b5cfcfe2e14d4e52c9d861872c513eca9f65447e329486fa606279d58a  living-dining/Unit4-Living-Dining-Trim-Plan-Sheets_R2_EN.pdf
-af5fce99e88a73943208326241d965d6286a23c70c6ef7b158f8ff0f9d7c796d  living-dining/Unit4-Living-Dining-Trim-Plan-Sheets_R2_EN.html
-7c422f32e33cccba667e7e07f4aa92895b4e4486990e828ad349540d4e3d646f  bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.pdf
-a5c559520d1cdbd7cf61ea7fd36bd7a73cdac91562a6339bb5cc46c000f0fb65  bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.html
-2043253532eec9757d2f90e0277decd5418459d4885e0a0e0863474e35dc4c4e  hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.pdf
-f325886ce2efdd8d23296c2e9abad18b5c34b9e75c7581755afe1532c16c1068  hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.html
+18105324e326875b8c852c81ebe95f85fdd3312f02f0c303c52fda3d4407f238  living-dining/Unit4-Living-Dining-Trim-Plan-Sheets_R2_EN.pdf
+e9de5286867fc09cb2388a2b06499191e872a5be99868257f9ba1a7310ba16e9  living-dining/Unit4-Living-Dining-Trim-Plan-Sheets_R2_EN.html
+23fc7a0c1a16349d1972808cfb7ceeb45534fa1f5c642aa5c88a6c488982bef6  bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.pdf
+375384e8a86272c7ea5c8729ffda4aa37843c2341fe1433d70b8a02f38a0f067  bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.html
+5fdcd40e0cd13989a7c2378ba830c334c5917b0daac9edc25bfd27a0f5afaf3f  hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.pdf
+ffc90430ba998634ab489ae9ae6e9f8bf6d59106f638688bc528a66fd46c9f12  hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.html
 ```
 
 Each HTML file is the exact source of the PDF beside it. It is static: no script, no outside file, every drawing inline. A PDF printed again from the same HTML has the same pages but a different hash, because Chrome writes the print time into the file. Compare page count and pages, not the PDF hash. The HTML hash does not change: the same data and code give the same bytes.
@@ -47,17 +47,17 @@ Each HTML file is the exact source of the PDF beside it. It is static: no script
 Source files (first 12 characters of sha256):
 
 ```
-229cc26f763e  src/build_sheet_sets.py
-e3ef85d78e3f  src/build_trim_update.py
-4b768822bc95  src/trimdraw.py
-e7538c8a47e6  src/details.py
+c3b71fd4d46e  src/build_sheet_sets.py
+4111fa433b40  src/build_trim_update.py
+e1f84c3558cf  src/trimdraw.py
+0be26413157d  src/details.py
 4f27fd4288da  src/pagekit.py
 7eb533bea278  src/tools/check_sheet_sets.py
-1912290cad42  src/data/living-dining.json
-86173a741602  src/data/bedroom.json
-f8ae6360ae9b  src/data/hallway.json
+3db488a6436f  src/data/living-dining.json
+f3b8b57a5b5d  src/data/bedroom.json
+5fe15843fa3c  src/data/hallway.json
 b6811ecbf661  src/data/unit-plan.json
-1a7ba5e9103c  src/data/sheet-layout.json
+5c76dd5bc75c  src/data/sheet-layout.json
 ```
 
 ## 2. Locked: printed on the sheets as accepted
@@ -82,11 +82,12 @@ Words in quotation marks are Tisa's own, from the rulings ledger. The ledger row
 | The trim plan is the plan alone, with no concept pictures. | RUL-20261206-14 |
 | The plan is issued as a static paged PDF. | RUL-20261206-07 |
 | New room outlets are old-work boxes with Romex fished from the attic: "for the new circuits we will just fish the wire". Access is by attic drill-down or a local opening with a patch. | RUL-20261206-21 |
+| Confirmed vertical field datums: baseboard height 9-1/2 in. (9.5 in.), floor to bottom of upper rail 104 in. (not 103 in.), clear wall space 94-1/2 in. (94.5 in.): "baseboard height is confirmed to be 9.5, but distance from floor to bottom of the upper chair rail is actually 104\" and not 103\". The wall space between the baseboard and upper chair rail is actually 94.5\"". | RUL-20261207-21 |
 | Hold publication awaiting upcoming updates: "don't publish trimwork pages yet. we have some important updates coming up". | RUL-20261207-20 |
 
 Nothing on the sheets says when wire is pulled.
 
-Carried from the room specs, not from the ledger, and tagged REC on the sheets: the frame heights (Living and Dining lower frames 13-1/2 to 37 in., upper 41 to 99 in.; Bedroom rail 35 to 37 in.), keeping the original baseboard, casings and high rail, and fitting four separate pieces per frame on the wall.
+Carried from the room specs, not from the ledger, and tagged REC on the sheets: the frame heights (Living and Dining lower frames 13-1/2 to 37 in., upper 41 to 100 in. = 59 in. keeping 4 in. reveal below the confirmed 104 in. upper rail under T6; Bedroom lowers 13-1/2 to 31 in., rail 35 to 37 in., uppers 41 to 100 in. = 59 in., raising Bedroom frame net takeoff by +1.00 ft from 143.17 ft to 144.17 ft), keeping the original baseboard, casings and high rail, and fitting four separate pieces per frame on the wall.
 
 ## 3. Open: drawn to the recommendation and marked OPEN
 
@@ -102,7 +103,7 @@ Tisa accepts or changes each one. Nothing is cut, ordered or installed from an o
 | T7 | Dining west: the old Kitchen doorway | A dashed opening, infill planned, closure on hold; trim across it is dashed new work, fitted after the wall is closed | LD-08, LD-08a |
 | T8 | Living bay wall | Paint only, no frames | LD-00b |
 | T9 | Moulding profile | Try Ornamental Mouldings 589 in poplar first, 1-1/4 by 3/8 in. Hold a cut end against the original casing; it passes if it stands lower than the casing edge. If not, try House of Fara 719 the same way. The purchase stays Tisa's | LD-10b, BR-04c |
-| T10 | Exact white shade & sheens | Locked one-white colour drench [RUL-20261207-06, -13]; exact white shade (recommended top pick: White Dove OC-17; sample against Pure White OC-64 and Swiss Coffee OC-45) and sheen ladder (flat ceiling, scrubbable matte walls and 1-1/4 in. picture frames, satin waterborne alkyd-urethane on baseboards, casings, 103 in. rail, doors, mantel and built-in buffet) stay open for Tisa | covers; no sheet depends on it |
+| T10 | Exact white shade & sheens | Locked one-white colour drench [RUL-20261207-06, -13]; exact white shade (recommended top pick: White Dove OC-17; sample against Pure White OC-64 and Swiss Coffee OC-45) and sheen ladder (flat ceiling, scrubbable matte walls and 1-1/4 in. picture frames, satin waterborne alkyd-urethane on baseboards, casings, 104 in. upper rail, doors, mantel and built-in buffet) stay open for Tisa | covers; no sheet depends on it |
 | DN-1 | Dining north (DN) outlet count ("too many?" [RUL-20261207-05]) | Keep 1 horizontal outlet on Dining north (drop second outlet): the ~11-ft unbroken wall line between the Hall door and DE pocket opening satisfies the 6-ft spacing rule with 1 outlet | LD-00, LD-05, LD-09b |
 
 Also open, and outside the sheets: row T11, what happens to the two concept picture files and to the old R1 trim plan that shows them (archived from active Wiki galleries per [RUL-20261207-17]).
@@ -112,7 +113,7 @@ Also open, and outside the sheets: row T11, what happens to the two concept pict
 - **Dining south (LD-07).** The 3-bay built-in buffet elevation follows Dec 4 site photo `IMG_0788` (projecting flat top cornice, plinth rail, 3-shelf open side bays, and a full-width upper center cubby over 4 left drawers and 2 right open shelves, nominal ~56 in. tall, rising above the 37 in. lower-frame zone so `over-buffet` starts at `N3 + 8` up to `R − 4`) [RUL-20261207-05]. Its outer width `N2`, top height `N3` and the five frames remain placeholders (not to scale; blanks N1 to N6 on LD-07a) until the numbers arrive through Tisa. It is not taken from the October scan of the piece.
 - **Dining west (LD-08).** The closure of the old Kitchen doorway, and the Dining Subpanel side-entry notch and wall closure.
 - **Pocket piers (LD-04, LD-06).** No screws and no boxes in the pocket cavities.
-- **Living south (LD-03).** Mantel width 60 in., shelf top 50 in. and centre 71 in. from the east return are assumed, with write-ins. Upright Dec 4 site photo `IMG_0786` confirms plain plaster above the ~50 in. mantel shelf up to the 103 in. rail (zero wood overmantel clash with `LS-U2`). The mantel trim hold is recorded as active.
+- **Living south (LD-03).** Mantel width 60 in., shelf top 50 in. and centre 71 in. from the east return are assumed, with write-ins. Upright Dec 4 site photo `IMG_0786` confirms plain plaster above the ~50 in. mantel shelf up to the 104 in. upper rail (zero wood overmantel clash with `LS-U2`). The mantel trim hold is recorded as active.
 
 ## 5. How to rebuild
 
@@ -164,9 +165,9 @@ Refreshed on 7 Dec 2026 (`2026-12-08T02:08:00Z`), on the files hashed in section
 
 | Check | Result |
 |---|---|
-| Build (`/usr/bin/python3` 3.9.6 + Python 3.14.7 `py_compile -W error`) | 22, 12 and 10 sheets (44 total); 0 warnings, 0 compile errors |
-| `check_sheet_sets.py`: every block and drawing inside its sheet; no title-block text cut short; lettering 8 pt or more; no two labels in a drawing overlap; no picture, link, script or outside file; no price, crew name, retired wording or private link; one PDF page per sheet, each 11 x 8.5 in. | PASS, 0 findings across 44 pages and 1,532 drawing labels. Smallest lettering 10.66 CSS px (8.00 pt) |
-| Plain headless Chrome `--print-to-pdf` rebuild | 22, 12, 10 pages (`792 x 612` pt Letter landscape) |
+| Build (`/usr/bin/python3` 3.9.6 + Python 3.14.7 `py_compile -W error`) | 23, 12 and 11 sheets (46 total); 0 warnings, 0 compile errors |
+| `check_sheet_sets.py`: every block and drawing inside its sheet; no title-block text cut short; lettering 8 pt or more; no two labels in a drawing overlap; no picture, link, script or outside file; no price, crew name, retired wording or private link; one PDF page per sheet, each 11 x 8.5 in. | PASS, 0 findings across 46 pages and 1,534 drawing labels. Smallest lettering 10.66 CSS px (8.00 pt) |
+| Plain headless Chrome `--print-to-pdf` rebuild | 23, 12, 11 pages (`792 x 612` pt Letter landscape) |
 | `PDFKit` full-PDF text + non-stream + `Tj/TJ` airlock scan across all 3 PDFs (101,714 extracted chars) | PASS, 0 hits (`0` prices, `0` crew/vendor names, `0` shift dates/weekdays, `0` retired room/device codes, `0` Todoist IDs, `0` banned words, `0` `"orientation not measured"`) |
 | 150 DPI PNG rasterization of all 44 pages and direct visual inspection of all changed sheets (`LD-00`, `LD-00a`, `LD-02`, `LD-03`, `LD-03a`, `LD-04`, `LD-05`, `LD-06`, `LD-07`, `LD-07a`, `LD-08`, `LD-09`, `LD-09a`, `LD-09b`, `BR-00`, `BR-00a`, `BR-02`, `BR-03`, `BR-04`, `BR-04a`, `BR-04b`, `H-00`, `H-00a`, `H-02`, `H-03`) | PASS: 100% horizontal-only receptacle symbols, zero chair rail in Living & Dining, accurate 3-bay built-in buffet elevation on `LD-07` matching `IMG_0788`, solid locked `T5` west mantel frames, zero `Dining Subpanel`-wall outlets, firm white colour-drench note, zero text/line overlaps |
 | Cross-family independent reviews (`Gemini 4 Carbon` + `Claude Opus 5.5` Re-Review) | `VERDICT: PASS` (`Blocking: None`) in `04 Reviews/2026-12-07 Claude-CrossFamily Crew-Wiki Walls-and-Floors Room-Separated-Trim and Bathroom-Plans Re-Review.md` |
@@ -222,13 +223,13 @@ A wall record holds its widths as plain numbers. Nothing spaces itself again.
    How the frames change is the reveal rule, row T6, which is still open. A wall redrawn by that rule is still a recommendation.
 5. Rebuild, read the warnings, and look at that wall's sheet.
 
-Heights work the same way: `"y0"` and `"y1"` of each frame, and the height marks in `"ladder"` and `"pieces"`. The nominal room heights (baseboard top 9-1/2, high-rail underside 103) are in `"datums"` at the top of each file.
+Heights work the same way: `"y0"` and `"y1"` of each frame, and the height marks in `"ladder"` and `"pieces"`. The nominal room heights (baseboard top 9-1/2, upper-rail underside 104) are in `"datums"` at the top of each file.
 
 Living and Dining only: the builder compares walls LS, DN and DE with the scan numbers in `unit-plan.json` and warns when they differ. Marking the wall `"taped"` ends that warning. The mantel on LS is the entry in `"openings"` with `"kind": "mantel"` (`"x0"`, `"x1"`, and `"h"` for the shelf top). The assumed mantel width and casing width used in the checks are `"illustrative_mantel_in"` and `"implied_casing_in"` at the top of `living-dining.json`.
 
 ### 7.3 Add or drop a frame
 
-1. In the wall's `"frames"` list, delete the frame's `{ ... }` entry, or add one such as `{"id": "LN-U4", "x0": 60, "x1": 80, "y0": 41, "y1": 99}`. Sizes are outside edge to outside edge. Keep the commas between entries right.
+1. In the wall's `"frames"` list, delete the frame's `{ ... }` entry, or add one such as `{"id": "LN-U4", "x0": 60, "x1": 80, "y0": 41, "y1": 100}`. Sizes are outside edge to outside edge. Keep the commas between entries right.
 2. For a frame that is recommended and not accepted, add `"status": "proposed"`. It is then drawn orange and dashed.
 3. Update `"chain_edges"` so the dimension row lists the edges that are left.
 4. Rebuild. The frame schedules, the frame counts and each outlet card's "trim in front of this bay" follow by themselves. In the Bedroom the builder notes that the frames no longer match the earlier recorded count; that is a note, not a stop.

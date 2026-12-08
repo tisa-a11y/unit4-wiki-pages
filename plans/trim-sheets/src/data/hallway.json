@@ -6,7 +6,7 @@
   "geometry_basis": "interior-design/hallway-three-wall-review-R3/sources/build_review_r3.py and verified-wall-map.json — R3 composition and study values reused unchanged",
   "datums": {
     "base_top": 9.5,
-    "high_under": 103.0,
+    "high_under": 104.0,
     "high_face_symbol": 2.0,
     "ceiling": 121.53,
     "reveal": 4.0,
@@ -18,7 +18,7 @@
       35.5
     ],
     "casing_symbol": 2.0,
-    "note": "9-1/2 and 103 are guide values carried from other rooms; hallway trim heights are not measured. Casing bands are a 2 in. drawing symbol, not a width."
+    "note": "Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]; check locally on each hallway face. Casing bands are a 2 in. drawing symbol, not a width."
   },
   "walls": {
     "E": {
@@ -46,7 +46,7 @@
         "kind": "outside-corner",
         "label": "P0 · projecting corner to face L (rail end open, see H-D2)"
       },
-      "high_label": "RETAINED rail ≈103\"",
+      "high_label": "RETAINED rail 104\"",
       "base_label": "RETAINED baseboard",
       "frames": [
         {
@@ -93,7 +93,7 @@
         35.5,
         39.5,
         42,
-        103
+        104
       ],
       "pieces": [
         0,
@@ -102,7 +102,7 @@
         35.5,
         39.5,
         42,
-        103
+        104
       ],
       "chain_edges": [
         0,
@@ -116,7 +116,7 @@
         "{{prop|OPEN}} Recommended: rail from 39-1/2 to 42 in., one lower panel from 13-1/2 to 35-1/2 in., with a single outline like every other frame in the unit. Not yet accepted.",
         "{{inf}} The earlier study drew a second outline 2 in. inside the first. With a 1-1/4 in. moulding that leaves 3/4 in. of wall between the two lines.",
         "{{unk|WRITE IN}} P7 to P0 = ____ · floor to baseboard top = ____ · floor to high-rail underside = ____.",
-        "{{unk}} Baseboard top 9-1/2 and rail underside 103 are borrowed from the other rooms. Neither is taped here."
+        "{{lock|LOCKED}} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]; verify local run on this hallway face."
       ],
       "tags": [
         {
@@ -150,7 +150,7 @@
         "kind": "inside-corner",
         "label": "P1 · inside corner at the Bedroom-door wall"
       },
-      "high_label": "RETAINED upper rail ≈103\" and crown · profiles not recorded",
+      "high_label": "RETAINED upper rail 104\" and crown · profiles not recorded",
       "base_label": "RETAINED baseboard · 9-1/2\" guide",
       "rails": [
         {
@@ -184,7 +184,7 @@
         35.5,
         39.5,
         42,
-        103
+        104
       ],
       "pieces": [
         0,
@@ -193,7 +193,7 @@
         35.5,
         39.5,
         42,
-        103
+        104
       ],
       "chain_edges": [
         0,
@@ -284,7 +284,7 @@
         "{{model|SCAN}} Chain on the scan model: 10-15/16 · 28 (Bath door) · 49-1/2 · 28-7/16 (Laundry door) · 28-5/8. Door heads 79-5/16 and 80-7/16.",
         "{{obs|PHOTO}} An opened plaster patch on the middle pier (14 Oct) is not drawn.",
         "{{unk|WRITE IN}} Each pier, casing edge to casing edge = ____ · ____ · ____ · casing face width = ____ · Laundry door pivot side = ____.",
-        "{{unk}} Baseboard top 9-1/2 and rail underside 103 are borrowed from the other rooms. Neither is taped here."
+        "{{lock|LOCKED}} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]; verify local run on this hallway face."
       ],
       "frames": [
         {
@@ -327,7 +327,7 @@
         "kind": "inside-corner",
         "label": "P1 · inside corner at the Bedroom-door wall"
       },
-      "high_label": "RETAINED upper rail ≈103\" and crown · profiles not recorded",
+      "high_label": "RETAINED upper rail 104\" and crown · profiles not recorded",
       "base_label": "RETAINED baseboard · 9-1/2\" guide",
       "rails": [
         {
@@ -359,7 +359,7 @@
         35.5,
         39.5,
         42,
-        103
+        104
       ],
       "pieces": [
         0,
@@ -368,7 +368,7 @@
         35.5,
         39.5,
         42,
-        103
+        104
       ],
       "chain_edges": [
         0,
@@ -462,7 +462,7 @@
         "kind": "inside-corner",
         "label": "P1 · inside corner at the Bedroom-door wall"
       },
-      "high_label": "RETAINED upper rail ≈103\" and crown · profiles not recorded",
+      "high_label": "RETAINED upper rail 104\" and crown · profiles not recorded",
       "base_label": "RETAINED baseboard · 9-1/2\" guide",
       "rails": [
         {
@@ -494,7 +494,7 @@
         35.5,
         39.5,
         42,
-        103
+        104
       ],
       "pieces": [
         0,
@@ -503,7 +503,7 @@
         35.5,
         39.5,
         42,
-        103
+        104
       ],
       "chain_edges": [
         0,
@@ -605,7 +605,7 @@
         "kind": "inside-corner",
         "label": "P5 · entry wall"
       },
-      "high_label": "RETAINED upper rail ≈103\" and crown · profiles not recorded",
+      "high_label": "RETAINED upper rail 104\" and crown · profiles not recorded",
       "base_label": "RETAINED baseboard · 9-1/2\" guide",
       "openings": [
         {
@@ -700,7 +700,7 @@
         35.5,
         39.5,
         42,
-        103
+        104
       ],
       "pieces": [
         0,
@@ -709,7 +709,7 @@
         35.5,
         39.5,
         42,
-        103
+        104
       ],
       "chain_edges": [
         0,
@@ -754,7 +754,7 @@
         "{{obs|PHOTO}} A transom is over the Dining door (14 Oct photos). Its height is not on record, so it is dashed: floor to top of the transom casing = ____.",
         "{{obs|PHOTO}} An open device box with wires is on the blank run at about switch height. It is a dotted zone because its station is not measured: east corner to box = ____ · floor to box = ____.",
         "{{unk}} Outlet H1 (horizontal-only [RUL-20261207-03]): electrical data puts it on the south wall “between Bath and Laundry doors” (which sit on face L); electrical record settles which face.",
-        "{{unk|WRITE IN}} P4 corner to the Dining-door casing edge = ____ · casing face width = ____ · floor to baseboard top = ____ · floor to rail underside = ____ (9-1/2 and 103 are borrowed from the other rooms)."
+        "{{unk|WRITE IN}} P4 corner to the Dining-door casing edge = ____ · casing face width = ____ · floor to baseboard top = ____ · floor to rail underside = ____ (9-1/2 in. baseboard and 104 in. upper-rail underside = 94-1/2 in. wall space confirmed [RUL-20261207-21])."
       ],
       "tags": [
         {

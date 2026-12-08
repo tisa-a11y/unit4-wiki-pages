@@ -667,6 +667,27 @@
       "verified": "LOCKED",
       "source": "Magicplan MASTER 6ac582a0.dee273ff",
       "date": "2026-11-22"
+    },
+    "original_baseboard_height_in": {
+      "value": 9.5,
+      "measure_boundary": "aff",
+      "verified": "OWNER_CONFIRMED_FIELD",
+      "source": "continuity/TISA-RULINGS.md [RUL-20261207-21]",
+      "date": "2026-12-07"
+    },
+    "original_upper_rail_underside_aff_in": {
+      "value": 104.0,
+      "measure_boundary": "aff",
+      "verified": "OWNER_CONFIRMED_FIELD",
+      "source": "continuity/TISA-RULINGS.md [RUL-20261207-21] (retires 103 in)",
+      "date": "2026-12-07"
+    },
+    "clear_wall_space_baseboard_to_upper_rail_in": {
+      "value": 94.5,
+      "measure_boundary": "clear_between_casings",
+      "verified": "OWNER_CONFIRMED_FIELD",
+      "source": "continuity/TISA-RULINGS.md [RUL-20261207-21] (104 - 9.5 = 94.5 in; retires 93.5 in)",
+      "date": "2026-12-07"
     }
   },
   "options": {
@@ -695,9 +716,9 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-07 18:04 PT",
-    "status_now_sha256": "53f99d315dc1",
-    "status_now_sha256_12": "53f99d315dc1",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "Dining Subpanel working clearance & pocket-door cavity no-screw protection",
     "installed_on_site": [
       "Wall-treatment design direction chosen",
@@ -711,8 +732,8 @@
     "verified_installed_semantics": "evidence_verified_v2",
     "active_hold_index": [
       {
-        "id": "hold:living-dining:7242f037",
-        "text": "**Locked Option A Elevation Bands:** Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and upper frames (`41\"–99\"` AFF).",
+        "id": "hold:living-dining:42f8e52c",
+        "text": "**Option A Elevation Bands & Confirmed `9.5\"` / `104\"` / `94.5\"` Field Datums (`[RUL-20261207-21]`):** Baseboard `9-1/2\"` AFF, upper-rail underside `104\"` AFF (`94-1/2\"` clear wall space, retiring `103\"` / `93-1/2\"`), taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and recommended `59\"` upper frames (`41\"–100\"` AFF keeping `4\"` top reveal under `T6`).",
         "source": "plan_top_level",
         "provenance": [
           "plan:living-dining/living-dining-plan-data.json"
@@ -744,8 +765,8 @@
         ]
       },
       {
-        "id": "hold:living-dining:58ef53b7",
-        "text": "**Option A Elevation Bands & Direct 4-Piece Wall Tape-Fit:** Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and `58\"` upper frames (`41\"–99\"` AFF; Living South overmantel `LS-U2` `52\"×41\"` at `58\"–99\"` AFF, with **2 equal lower+upper frame bays west of the mantel locked (`T5`, `[RUL-20261207-14]`)** at `~33-3/8\"` each on the scan model, resizing equally under the `4\"` margin when taped). Preserve original `9-1/2\"` baseboards, casings, and `103\"` high picture rail; align new frames parallel to existing trim and dry-fit 4 mitered pieces directly on the wall (bench jigs retired). Hold stick orders/cutting until counter sample SKU match and independent Living/Dining wall & pocket-pier tape checks complete.",
+        "id": "hold:living-dining:3bb49d0a",
+        "text": "**Option A Elevation Bands, Confirmed `9.5\"` / `104\"` / `94.5\"` Field Datums (`[RUL-20261207-21]`) & Direct 4-Piece Wall Tape-Fit:** Owner-confirmed vertical field datums (`tisa_owner`, `2026-12-07 18:07 PT`, `[RUL-20261207-21]`): **baseboard height = `9-1/2\"` (`9.5\"`) AFF confirmed**, **floor to bottom/underside of upper rail (\"upper chair rail\" / high picture rail) = `104\"` AFF confirmed (retiring `103\"`)**, and **clear wall space between baseboard top and upper-rail bottom = `94-1/2\"` (`94.5\"`) confirmed (retiring `93-1/2\"`)**. Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and — under recommended `4\"` top-reveal rule `T6` (`104\" - 4\" = 100\"` AFF, open for Tisa's confirmation; retires `103\"`-derived `58\"` / `41\"–99\"`) — **`59\"` upper frames (`41\"–100\"` AFF; Living South overmantel `LS-U2` `52\"×42\"` at `58\"–100\"` AFF**, with **2 equal lower+upper frame bays west of the mantel locked (`T5`, `[RUL-20261207-14]`)** at `~33-3/8\"` each on the scan model, resizing equally under the `4\"` margin when taped; `+2.50 LF` across the `15` sized upper frames on 6 walls / `422.02 LF` vs. Dec 2 `103\"`-based `419.35 LF`, still `61` `8-ft` sticks). Preserve original `9-1/2\"` baseboards, casings, and `104\"` upper picture rail; align new frames parallel to existing trim and dry-fit 4 mitered pieces directly on the wall (bench jigs retired). Hold stick orders/cutting until counter sample SKU match and independent Living/Dining wall & pocket-pier tape checks complete.",
         "source": "spec",
         "provenance": [
           "spec"
@@ -777,10 +798,10 @@
       }
     ],
     "active_holds": [
-      "**Locked Option A Elevation Bands:** Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and upper frames (`41\"–99\"` AFF).",
+      "**Option A Elevation Bands & Confirmed `9.5\"` / `104\"` / `94.5\"` Field Datums (`[RUL-20261207-21]`):** Baseboard `9-1/2\"` AFF, upper-rail underside `104\"` AFF (`94-1/2\"` clear wall space, retiring `103\"` / `93-1/2\"`), taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and recommended `59\"` upper frames (`41\"–100\"` AFF keeping `4\"` top reveal under `T6`).",
       "Dining-side doorway infill holds the **Eaton `BRP20L125G` electrical subpanel**",
       "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3.",
-      "**Option A Elevation Bands & Direct 4-Piece Wall Tape-Fit:** Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and `58\"` upper frames (`41\"–99\"` AFF; Living South overmantel `LS-U2` `52\"×41\"` at `58\"–99\"` AFF, with **2 equal lower+upper frame bays west of the mantel locked (`T5`, `[RUL-20261207-14]`)** at `~33-3/8\"` each on the scan model, resizing equally under the `4\"` margin when taped). Preserve original `9-1/2\"` baseboards, casings, and `103\"` high picture rail; align new frames parallel to existing trim and dry-fit 4 mitered pieces directly on the wall (bench jigs retired). Hold stick orders/cutting until counter sample SKU match and independent Living/Dining wall & pocket-pier tape checks complete.",
+      "**Option A Elevation Bands, Confirmed `9.5\"` / `104\"` / `94.5\"` Field Datums (`[RUL-20261207-21]`) & Direct 4-Piece Wall Tape-Fit:** Owner-confirmed vertical field datums (`tisa_owner`, `2026-12-07 18:07 PT`, `[RUL-20261207-21]`): **baseboard height = `9-1/2\"` (`9.5\"`) AFF confirmed**, **floor to bottom/underside of upper rail (\"upper chair rail\" / high picture rail) = `104\"` AFF confirmed (retiring `103\"`)**, and **clear wall space between baseboard top and upper-rail bottom = `94-1/2\"` (`94.5\"`) confirmed (retiring `93-1/2\"`)**. Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and — under recommended `4\"` top-reveal rule `T6` (`104\" - 4\" = 100\"` AFF, open for Tisa's confirmation; retires `103\"`-derived `58\"` / `41\"–99\"`) — **`59\"` upper frames (`41\"–100\"` AFF; Living South overmantel `LS-U2` `52\"×42\"` at `58\"–100\"` AFF**, with **2 equal lower+upper frame bays west of the mantel locked (`T5`, `[RUL-20261207-14]`)** at `~33-3/8\"` each on the scan model, resizing equally under the `4\"` margin when taped; `+2.50 LF` across the `15` sized upper frames on 6 walls / `422.02 LF` vs. Dec 2 `103\"`-based `419.35 LF`, still `61` `8-ft` sticks). Preserve original `9-1/2\"` baseboards, casings, and `104\"` upper picture rail; align new frames parallel to existing trim and dry-fit 4 mitered pieces directly on the wall (bench jigs retired). Hold stick orders/cutting until counter sample SKU match and independent Living/Dining wall & pocket-pier tape checks complete.",
       "Dining-side doorway infill holds the **Eaton `BRP20L125G` electrical subpanel** (`91-1/2\"` derived run; panel CL `23-7/8\"` from casing edge, `65\"` vertically AFF [cover `54\"–76\"`, keeping top breaker handle `<= 79\"` per `CEC 240.24(A)` and matching Kitchen `53\"–77\"` no-screw band; retires earlier `70\"` note]; feeder **sized for `80A`** per `[RUL-20261202-02]` `tisa_owner`, with **`#4 AWG Cu` in `1\"` EMT** per NEXT/electrical engineering spec, retiring `100A / #3 Cu`). Frame and block so panel sits cleanly inside the upper-left Option A picture-frame bay for a future hinged art cover; **keep side-entry notch & wall-closure hold (`6hvRcQ4XC9mr56g7`) active** until PG&E service and main/feeder breaker details clear.",
       "**`D02` South Dining Wall — built-in hutch (Tisa, 2026-12-05T03:10Z, root chat, transcript `5e5c842f`: Tisa answered “Yes, built-in” to “Is the dining hutch staying as a built-in on the south dining wall?”):** the dining hutch stays as a built-in on the south dining wall (`D02`); the earlier wording here (two equal lower bays behind a freestanding movable buffet; do not build fixed cabinetry) is superseded; adjacent picture-frame moulding is laid out from the cabinet's real outer edges. **Hold (still open):** the hutch edges are not field-measured — no frames are laid out or cut on `D02` until they are; the centered-position confirmation with Tisa, the anchoring and what John modified are not on record (John's Dec 3 report — cabinet modified to fit and installed permanently, a piece of south-wall baseboard salvaged — stays reported, not field-verified; the match to the hutch is inferred). Records still saying buffet or on hold, to be corrected by the trim R4 release: `living-dining/living-dining-plan-data.json` (`/room_model/decisions/stored_hutch` “ON HOLD”; crew playbook `/cold_start_playbook/tools_and_prep/en/1` and `/es/1` “freestanding buffet”) and the issued `living-dining/Unit4-Living-Dining-Trim-Plan_R1_EN.html`.",
       "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3. Tape-fit Option A no-rail moulding & art-cover frame → 4. Paint & floors (`paint-floors/SPEC.md`)."
@@ -790,8 +811,8 @@
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "living-dining/SPEC.md",
-    "spec_sha256_12": "dc7a42b173c6",
-    "source_generation": "0857caf350511d51"
+    "spec_sha256_12": "381ce6769c82",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "cold_start_playbook": {
     "plan_id": "living-dining",
@@ -807,7 +828,7 @@
     "where_to_start_es": "Iniciar en relleno Oeste de Comedor (Subtablero Comedor Eaton BRP20L125G @ 23-7/8 pulg. de chambrana, 65 pulg. AFF; alimentador 80A): proteger muros de puertas corredizas L02/D03 (cero cajas) y tender ENT vacío.",
     "cold_start_brief": {
       "already_done": {
-        "en": "Dining West infill houses the locked Eaton BRP20L125G 20-space Dining Subpanel (65 in AFF, 80A #4 Cu feeder, zero D5 outlet); Option A NO chair rail locked (419.35 LF net / 31 frames / 61 sticks: 13-1/2 to 37 in lowers, 4 in gap, 41 to 99 in uppers); L02/D03 pocket doors protected.",
+        "en": "Dining West infill houses the locked Eaton BRP20L125G 20-space Dining Subpanel (65 in AFF, 80A #4 Cu feeder, zero outlets on subpanel wall); Option A NO chair rail locked with confirmed 9.5 in baseboard, 104 in upper-rail bottom, and 94.5 in wall space (13-1/2 to 37 in lowers, 4 in gap, recommended 41 to 100 in 59 in uppers keeping 4 in top reveal); L02/D03 pocket doors protected.",
         "es": "El relleno Oeste de Comedor aloja el Subtablero Comedor Eaton BRP20L125G de 20 espacios (sin contacto D5); luces y contactos originales siguen en Tablero Existente; puertas corredizas L02/D03 protegidas.",
         "ru": "Зашитый проём запада столовой вмещает щит Eaton BRP20L125G на 20 мест (розетка D5 отменена); старый свет и розетки на существующем щите; пеналы раздвижных дверей защищены."
       },
@@ -1038,9 +1059,9 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 18:04 PT",
-    "status_now_sha256": "53f99d315dc1",
-    "status_now_sha256_12": "53f99d315dc1",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "Dining Subpanel working clearance & pocket-door cavity no-screw protection",
     "installed_on_site": [
       "Wall-treatment design direction chosen",
@@ -1054,8 +1075,8 @@
     "verified_installed_semantics": "evidence_verified_v2",
     "active_hold_index": [
       {
-        "id": "hold:living-dining:7242f037",
-        "text": "**Locked Option A Elevation Bands:** Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and upper frames (`41\"–99\"` AFF).",
+        "id": "hold:living-dining:42f8e52c",
+        "text": "**Option A Elevation Bands & Confirmed `9.5\"` / `104\"` / `94.5\"` Field Datums (`[RUL-20261207-21]`):** Baseboard `9-1/2\"` AFF, upper-rail underside `104\"` AFF (`94-1/2\"` clear wall space, retiring `103\"` / `93-1/2\"`), taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and recommended `59\"` upper frames (`41\"–100\"` AFF keeping `4\"` top reveal under `T6`).",
         "source": "plan_top_level",
         "provenance": [
           "plan:living-dining/living-dining-plan-data.json"
@@ -1087,8 +1108,8 @@
         ]
       },
       {
-        "id": "hold:living-dining:58ef53b7",
-        "text": "**Option A Elevation Bands & Direct 4-Piece Wall Tape-Fit:** Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and `58\"` upper frames (`41\"–99\"` AFF; Living South overmantel `LS-U2` `52\"×41\"` at `58\"–99\"` AFF, with **2 equal lower+upper frame bays west of the mantel locked (`T5`, `[RUL-20261207-14]`)** at `~33-3/8\"` each on the scan model, resizing equally under the `4\"` margin when taped). Preserve original `9-1/2\"` baseboards, casings, and `103\"` high picture rail; align new frames parallel to existing trim and dry-fit 4 mitered pieces directly on the wall (bench jigs retired). Hold stick orders/cutting until counter sample SKU match and independent Living/Dining wall & pocket-pier tape checks complete.",
+        "id": "hold:living-dining:3bb49d0a",
+        "text": "**Option A Elevation Bands, Confirmed `9.5\"` / `104\"` / `94.5\"` Field Datums (`[RUL-20261207-21]`) & Direct 4-Piece Wall Tape-Fit:** Owner-confirmed vertical field datums (`tisa_owner`, `2026-12-07 18:07 PT`, `[RUL-20261207-21]`): **baseboard height = `9-1/2\"` (`9.5\"`) AFF confirmed**, **floor to bottom/underside of upper rail (\"upper chair rail\" / high picture rail) = `104\"` AFF confirmed (retiring `103\"`)**, and **clear wall space between baseboard top and upper-rail bottom = `94-1/2\"` (`94.5\"`) confirmed (retiring `93-1/2\"`)**. Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and — under recommended `4\"` top-reveal rule `T6` (`104\" - 4\" = 100\"` AFF, open for Tisa's confirmation; retires `103\"`-derived `58\"` / `41\"–99\"`) — **`59\"` upper frames (`41\"–100\"` AFF; Living South overmantel `LS-U2` `52\"×42\"` at `58\"–100\"` AFF**, with **2 equal lower+upper frame bays west of the mantel locked (`T5`, `[RUL-20261207-14]`)** at `~33-3/8\"` each on the scan model, resizing equally under the `4\"` margin when taped; `+2.50 LF` across the `15` sized upper frames on 6 walls / `422.02 LF` vs. Dec 2 `103\"`-based `419.35 LF`, still `61` `8-ft` sticks). Preserve original `9-1/2\"` baseboards, casings, and `104\"` upper picture rail; align new frames parallel to existing trim and dry-fit 4 mitered pieces directly on the wall (bench jigs retired). Hold stick orders/cutting until counter sample SKU match and independent Living/Dining wall & pocket-pier tape checks complete.",
         "source": "spec",
         "provenance": [
           "spec"
@@ -1120,10 +1141,10 @@
       }
     ],
     "active_holds": [
-      "**Locked Option A Elevation Bands:** Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and upper frames (`41\"–99\"` AFF).",
+      "**Option A Elevation Bands & Confirmed `9.5\"` / `104\"` / `94.5\"` Field Datums (`[RUL-20261207-21]`):** Baseboard `9-1/2\"` AFF, upper-rail underside `104\"` AFF (`94-1/2\"` clear wall space, retiring `103\"` / `93-1/2\"`), taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and recommended `59\"` upper frames (`41\"–100\"` AFF keeping `4\"` top reveal under `T6`).",
       "Dining-side doorway infill holds the **Eaton `BRP20L125G` electrical subpanel**",
       "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3.",
-      "**Option A Elevation Bands & Direct 4-Piece Wall Tape-Fit:** Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and `58\"` upper frames (`41\"–99\"` AFF; Living South overmantel `LS-U2` `52\"×41\"` at `58\"–99\"` AFF, with **2 equal lower+upper frame bays west of the mantel locked (`T5`, `[RUL-20261207-14]`)** at `~33-3/8\"` each on the scan model, resizing equally under the `4\"` margin when taped). Preserve original `9-1/2\"` baseboards, casings, and `103\"` high picture rail; align new frames parallel to existing trim and dry-fit 4 mitered pieces directly on the wall (bench jigs retired). Hold stick orders/cutting until counter sample SKU match and independent Living/Dining wall & pocket-pier tape checks complete.",
+      "**Option A Elevation Bands, Confirmed `9.5\"` / `104\"` / `94.5\"` Field Datums (`[RUL-20261207-21]`) & Direct 4-Piece Wall Tape-Fit:** Owner-confirmed vertical field datums (`tisa_owner`, `2026-12-07 18:07 PT`, `[RUL-20261207-21]`): **baseboard height = `9-1/2\"` (`9.5\"`) AFF confirmed**, **floor to bottom/underside of upper rail (\"upper chair rail\" / high picture rail) = `104\"` AFF confirmed (retiring `103\"`)**, and **clear wall space between baseboard top and upper-rail bottom = `94-1/2\"` (`94.5\"`) confirmed (retiring `93-1/2\"`)**. Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and — under recommended `4\"` top-reveal rule `T6` (`104\" - 4\" = 100\"` AFF, open for Tisa's confirmation; retires `103\"`-derived `58\"` / `41\"–99\"`) — **`59\"` upper frames (`41\"–100\"` AFF; Living South overmantel `LS-U2` `52\"×42\"` at `58\"–100\"` AFF**, with **2 equal lower+upper frame bays west of the mantel locked (`T5`, `[RUL-20261207-14]`)** at `~33-3/8\"` each on the scan model, resizing equally under the `4\"` margin when taped; `+2.50 LF` across the `15` sized upper frames on 6 walls / `422.02 LF` vs. Dec 2 `103\"`-based `419.35 LF`, still `61` `8-ft` sticks). Preserve original `9-1/2\"` baseboards, casings, and `104\"` upper picture rail; align new frames parallel to existing trim and dry-fit 4 mitered pieces directly on the wall (bench jigs retired). Hold stick orders/cutting until counter sample SKU match and independent Living/Dining wall & pocket-pier tape checks complete.",
       "Dining-side doorway infill holds the **Eaton `BRP20L125G` electrical subpanel** (`91-1/2\"` derived run; panel CL `23-7/8\"` from casing edge, `65\"` vertically AFF [cover `54\"–76\"`, keeping top breaker handle `<= 79\"` per `CEC 240.24(A)` and matching Kitchen `53\"–77\"` no-screw band; retires earlier `70\"` note]; feeder **sized for `80A`** per `[RUL-20261202-02]` `tisa_owner`, with **`#4 AWG Cu` in `1\"` EMT** per NEXT/electrical engineering spec, retiring `100A / #3 Cu`). Frame and block so panel sits cleanly inside the upper-left Option A picture-frame bay for a future hinged art cover; **keep side-entry notch & wall-closure hold (`6hvRcQ4XC9mr56g7`) active** until PG&E service and main/feeder breaker details clear.",
       "**`D02` South Dining Wall — built-in hutch (Tisa, 2026-12-05T03:10Z, root chat, transcript `5e5c842f`: Tisa answered “Yes, built-in” to “Is the dining hutch staying as a built-in on the south dining wall?”):** the dining hutch stays as a built-in on the south dining wall (`D02`); the earlier wording here (two equal lower bays behind a freestanding movable buffet; do not build fixed cabinetry) is superseded; adjacent picture-frame moulding is laid out from the cabinet's real outer edges. **Hold (still open):** the hutch edges are not field-measured — no frames are laid out or cut on `D02` until they are; the centered-position confirmation with Tisa, the anchoring and what John modified are not on record (John's Dec 3 report — cabinet modified to fit and installed permanently, a piece of south-wall baseboard salvaged — stays reported, not field-verified; the match to the hutch is inferred). Records still saying buffet or on hold, to be corrected by the trim R4 release: `living-dining/living-dining-plan-data.json` (`/room_model/decisions/stored_hutch` “ON HOLD”; crew playbook `/cold_start_playbook/tools_and_prep/en/1` and `/es/1` “freestanding buffet”) and the issued `living-dining/Unit4-Living-Dining-Trim-Plan_R1_EN.html`.",
       "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3. Tape-fit Option A no-rail moulding & art-cover frame → 4. Paint & floors (`paint-floors/SPEC.md`)."
@@ -1133,11 +1154,11 @@
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "living-dining/SPEC.md",
-    "spec_sha256_12": "dc7a42b173c6",
-    "source_generation": "0857caf350511d51"
+    "spec_sha256_12": "381ce6769c82",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "active_holds": [
-    "**Locked Option A Elevation Bands:** Taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and upper frames (`41\"–99\"` AFF).",
+    "**Option A Elevation Bands & Confirmed `9.5\"` / `104\"` / `94.5\"` Field Datums (`[RUL-20261207-21]`):** Baseboard `9-1/2\"` AFF, upper-rail underside `104\"` AFF (`94-1/2\"` clear wall space, retiring `103\"` / `93-1/2\"`), taller `23-1/2\"` lower frames (`13-1/2\"–37\"` AFF), `4\"` clear gap (`37\"–41\"` AFF), and recommended `59\"` upper frames (`41\"–100\"` AFF keeping `4\"` top reveal under `T6`).",
     "Dining-side doorway infill holds the **Eaton `BRP20L125G` electrical subpanel**",
     "**Phases:** 1. Recover clear wall spans & clear `Dining Subpanel` PG&E/side-entry hold → 2. Electrical boxes & empty ENT (protecting `L02`/`D03` pockets) → 3."
   ]

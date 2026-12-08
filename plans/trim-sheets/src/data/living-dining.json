@@ -6,12 +6,12 @@
   "geometry_basis": "living-dining/Unit4-Living-Dining-Trim-Plan_R1_EN.html (R1, 2026-12-02) and its schedule CSV — every frame size and position reused unchanged",
   "datums": {
     "base_top": 9.5,
-    "high_under": 103.0,
+    "high_under": 104.0,
     "high_face_symbol": 2.0,
     "ceiling": 121.5,
     "reveal": 4.0,
     "frame_face_nominal": 1.25,
-    "note": "9-1/2 and 103 are recorded guide values, not measured on each wall. Faces and projections are not recorded."
+    "note": "Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]. Faces and projections are not recorded."
   },
   "implied_casing_in": 4.5,
   "illustrative_mantel_in": 60.0,
@@ -53,21 +53,21 @@
           "x0": 4,
           "x1": 31,
           "y0": 41,
-          "y1": 99
+          "y1": 100
         },
         {
           "id": "LN-U2",
           "x0": 35,
           "x1": 89,
           "y0": 41,
-          "y1": 99
+          "y1": 100
         },
         {
           "id": "LN-U3",
           "x0": 93,
           "x1": 120,
           "y0": 41,
-          "y1": 99
+          "y1": 100
         },
         {
           "id": "LN-L1",
@@ -129,8 +129,8 @@
         13.5,
         37,
         41,
-        99,
-        103
+        100,
+        104
       ],
       "pieces": [
         0,
@@ -138,8 +138,8 @@
         13.5,
         37,
         41,
-        99,
-        103
+        100,
+        104
       ],
       "chain_edges": [
         0,
@@ -156,7 +156,7 @@
       "source_line": "Sizes on this wall are not from a tape. The 124 in. clear width is a note on the 2 Nov design drawing; who measured it, and between which points, is not on record. The scan model reads 127-13/16 in. from the opening jamb to the corner.",
       "sheet_notes": [
         "{{unk|WRITE IN}} Casing edge to corner = ____ · casing face width = ____.",
-        "{{unk|WRITE IN}} Baseboard top 9-1/2 and high-rail underside 103 are the plan’s nominal heights. Neither is taped on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
+        "{{lock|LOCKED}} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]. Check local parallel run on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
         "{{obs|PHOTO}} L1 is an existing outlet, seen low on this wall on 14 Oct. Drawn as a dashed horizontal plate (horizontal-only orientation [RUL-20261207-03]; station and height not measured): ____.",
         "{{rec}} L2 is a new horizontal-only outlet [RUL-20261204-10, RUL-20261207-03]: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch). Station not resolved between the 2 Nov design and the electrical data.",
         "{{obs|PHOTO}} A wall switch east of the casing is not drawn: its station is not on record.",
@@ -233,14 +233,14 @@
           "x0": 4,
           "x1": 28.2,
           "y0": 41,
-          "y1": 99
+          "y1": 100
         },
         {
           "id": "LW-U2",
           "x0": 111.8,
           "x1": 136,
           "y0": 41,
-          "y1": 99
+          "y1": 100
         },
         {
           "id": "LW-L1",
@@ -263,8 +263,8 @@
         13.5,
         37,
         41,
-        99,
-        103,
+        100,
+        104,
         88,
         80.08
       ],
@@ -278,8 +278,8 @@
         13.5,
         37,
         41,
-        99,
-        103
+        100,
+        104
       ],
       "chain_edges": [
         0,
@@ -298,7 +298,7 @@
         "{{model|SCAN}} Opening to the Dining room: 66-5/8 wide by 80-1/16 high on the scan model. The earlier draft drew the head at 85-1/2 with no source.",
         "{{unk|WRITE IN}} Pocket doors or a cased opening today? ____ · floor to head = ____ · casing face width = ____.",
         "{{unk|WRITE IN}} South pier, corner to casing edge = ____ · north pier = ____.",
-        "{{unk|WRITE IN}} Baseboard top 9-1/2 and high-rail underside 103 are the plan’s nominal heights. Neither is taped on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
+        "{{lock|LOCKED}} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]. Check local parallel run on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
         "{{rec}} Hatched: the pocket cavities, drawn one door leaf deep and to 88 in. (assumed). No screws and no boxes there."
       ],
       "stack_narrow_labels": true
@@ -350,28 +350,28 @@
           "x0": 4,
           "x1": 37.02,
           "y0": 41,
-          "y1": 99
+          "y1": 100
         },
         {
           "id": "LS-U2",
           "x0": 45.02,
           "x1": 97.02,
           "y0": 58,
-          "y1": 99
+          "y1": 100
         },
         {
           "id": "LS-U3",
           "x0": 105.02,
           "x1": 138.37,
           "y0": 41,
-          "y1": 99
+          "y1": 100
         },
         {
           "id": "LS-U4",
           "x0": 142.37,
           "x1": 175.72,
           "y0": 41,
-          "y1": 99
+          "y1": 100
         },
         {
           "id": "LS-L1",
@@ -436,8 +436,8 @@
         41,
         50,
         58,
-        99,
-        103
+        100,
+        104
       ],
       "ladder_notes": {
         "50": "shelf (assumed)",
@@ -450,8 +450,8 @@
         13.5,
         37,
         41,
-        99,
-        103
+        100,
+        104
       ],
       "chain_edges": [
         0,
@@ -482,9 +482,9 @@
         "{{unk|ASSUMED}} Mantel width 60, shelf top 50 and centre 71 in. from the east return are assumed. The scan holds only a fireplace symbol.",
         "{{unk|WRITE IN}} Mantel width = ____ · floor to shelf top = ____ · east return to mantel centre = ____.",
         "{{inf}} The overmantel frame LS-U2 and both flank frames beside the mantel are drawn from those three numbers. They are redrawn when the numbers come in.",
-        "{{obs|PHOTO}} Upright Dec 4 site photo IMG_0786 confirms plain plaster above the ~50 in. mantel shelf to the 103 in. picture rail (zero wood overmantel clash with frame LS-U2).",
+        "{{obs|PHOTO}} Upright Dec 4 site photo IMG_0786 confirms plain plaster above the ~50 in. mantel shelf to the 104 in. upper picture rail [RUL-20261207-21] (zero wood overmantel clash with frame LS-U2).",
         "{{obs|PHOTO}} A dark hearth is on the floor in front of the fireplace. It is not drawn: its size is not on record.",
-        "{{unk|WRITE IN}} Baseboard top 9-1/2 and high-rail underside 103 are the plan’s nominal heights. Neither is taped on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
+        "{{lock|LOCKED}} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]. Check local parallel run on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
         "{{rec}} L3 / L4 are existing outlets, drawn as dashed horizontal plates at the electrical data’s stations (horizontal-only orientation [RUL-20261207-03]; station and height not measured).",
         "{{lock|LOCKED}} Two equal frame bays on the long west side of the fireplace mantel, about 33-3/8 in. each on the scan model [RUL-20261207-14] (resizing equally with fixed 4 in. reveals when taped)."
       ]
@@ -526,14 +526,14 @@
           "x0": 4,
           "x1": 46.535,
           "y0": 41,
-          "y1": 99
+          "y1": 100
         },
         {
           "id": "DN-U2",
           "x0": 50.535,
           "x1": 93.07,
           "y0": 41,
-          "y1": 99
+          "y1": 100
         },
         {
           "id": "DN-L1",
@@ -588,8 +588,8 @@
         13.5,
         37,
         41,
-        99,
-        103
+        100,
+        104
       ],
       "pieces": [
         0,
@@ -597,8 +597,8 @@
         13.5,
         37,
         41,
-        99,
-        103
+        100,
+        104
       ],
       "chain_edges": [
         0,
@@ -630,7 +630,7 @@
         "{{unk|WRITE IN}} Hall-door casing edge to corner = ____ · casing face width = ____ · floor to top of the transom casing = ____.",
         "{{obs|PHOTO}} On 14 Oct the lower plaster and the baseboard were off on this wall. The baseboard is drawn as retained. State today: ____.",
         "{{obs|PHOTO}} A switch box just east of the door casing is not drawn: its station and height are not on record.",
-        "{{unk|WRITE IN}} Baseboard top 9-1/2 and high-rail underside 103 are the plan’s nominal heights. Neither is taped on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
+        "{{lock|LOCKED}} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]. Check local parallel run on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
         "{{rec}} D1 (existing, dashed horizontal plate; station and height not measured) and D2 (new horizontal outlet, old-work box fished from the attic) are both horizontal-only orientation [RUL-20261207-03].",
         "{{prop|OPEN}} Tisa Dec 7 check (“too many?” on D1 + D2 across this ~97 in. / 8-ft wall [RUL-20261207-05]) — Recommended: keep 1 horizontal outlet on Dining north (drop second outlet). The ~11-ft unbroken wall line between the Hall door and DE pocket opening satisfies the 6-ft spacing rule with 1 outlet. Not yet accepted."
       ],
@@ -680,7 +680,7 @@
           "x0": 4,
           "x1": 32.6625,
           "y0": 41,
-          "y1": 99,
+          "y1": 100,
           "label_lines": [
             "flank upper",
             "F − 8 = ____",
@@ -692,7 +692,7 @@
           "x0": 40.6625,
           "x1": 105.98750000000001,
           "y0": 64.0,
-          "y1": 99,
+          "y1": 100,
           "label_lines": [
             "frame over the buffet",
             "width N2 − 8 = ____",
@@ -715,7 +715,7 @@
           "x0": 113.98750000000001,
           "x1": 142.65,
           "y0": 41,
-          "y1": 99,
+          "y1": 100,
           "label_lines": [
             "flank upper",
             "F − 8 = ____",
@@ -825,7 +825,7 @@
       "tags": [
         {
           "x": 6,
-          "h": 108.6,
+          "h": 109.6,
           "word": "OPEN",
           "kind": "prop",
           "text": "recommended layout, not yet accepted"
@@ -837,12 +837,12 @@
         13.5,
         37,
         41,
-        99,
-        103
+        100,
+        104
       ],
       "ladder_labels": {
-        "99": "R − 4 = ____",
-        "103": "R = ____"
+        "100": "R − 4 = ____",
+        "104": "R = ____"
       },
       "ladder_notes": {
         "9.5": "record",
@@ -859,7 +859,7 @@
         },
         {
           "y0": 56.0,
-          "y1": 103,
+          "y1": 104,
           "label": "N4 = ____"
         }
       ],
@@ -991,7 +991,7 @@
       ],
       "rule_steps": [
         "Side space F = (N1 − N2) ÷ 2, the same each side because the buffet is centred.",
-        "Rail height R = N3 + N4. The record says 103; if R differs, both are shown and the drawing follows R.",
+        "Rail height R = N3 + N4. Owner-confirmed field datum is 104 in. (94-1/2 in. above the 9-1/2 in. baseboard) [RUL-20261207-21]; if R differs locally on this wall, both are shown and the drawing follows R.",
         "Buffet outline: from F to F + N2, top at N3.",
         "Side frames: width F − 8. Lower 13-1/2 to 37. Upper 41 to R − 4. If F − 8 is under 12 in., the side spaces stay plain wall.",
         "Frame over the buffet: width N2 − 8, bottom N3 + 8 (site photo IMG_0788 shows the 3-bay built-in buffet rises above the 37 in. lower-frame zone), top R − 4. If it would be under 23-1/2 in. high, that space stays plain.",
@@ -1076,14 +1076,14 @@
           "x0": 4,
           "x1": 43.19,
           "y0": 41,
-          "y1": 99
+          "y1": 100
         },
         {
           "id": "DE-U2",
           "x0": 126.8,
           "x1": 151.74,
           "y0": 41,
-          "y1": 99
+          "y1": 100
         },
         {
           "id": "DE-L1",
@@ -1106,8 +1106,8 @@
         13.5,
         37,
         41,
-        99,
-        103,
+        100,
+        104,
         88,
         80.08
       ],
@@ -1121,8 +1121,8 @@
         13.5,
         37,
         41,
-        99,
-        103
+        100,
+        104
       ],
       "chain_edges": [
         0,
@@ -1149,7 +1149,7 @@
         "{{model|SCAN}} Opening to the Living room: 66-5/8 wide by 80-1/16 high on the scan model. The earlier draft drew the head at 85-1/2 with no source.",
         "{{unk|WRITE IN}} Pocket doors or a cased opening today? ____ · floor to head = ____ · casing face width = ____ (4-1/2 assumed; each inch it differs changes the frame beside it by one inch).",
         "{{unk|WRITE IN}} North pier, corner to casing edge = ____ · south pier = ____.",
-        "{{unk|WRITE IN}} Baseboard top 9-1/2 and high-rail underside 103 are the plan’s nominal heights. Neither is taped on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
+        "{{lock|LOCKED}} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]. Check local parallel run on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
         "{{rec}} Hatched: the pocket cavities, drawn one door leaf deep and to 88 in. (assumed). No screws and no boxes there."
       ]
     },
@@ -1187,7 +1187,7 @@
           "x0": 4,
           "x1": 43.75,
           "y0": 41,
-          "y1": 99,
+          "y1": 100,
           "label_dy": -21.0,
           "status": "proposed",
           "label_lines": [
@@ -1201,7 +1201,7 @@
           "x0": 47.75,
           "x1": 87.5,
           "y0": 41,
-          "y1": 99
+          "y1": 100
         },
         {
           "id": "DW-L1",
@@ -1248,8 +1248,8 @@
         54,
         65,
         76,
-        99,
-        103
+        100,
+        104
       ],
       "ladder_notes": {
         "54": "cover",
@@ -1262,8 +1262,8 @@
         13.5,
         37,
         41,
-        99,
-        103
+        100,
+        104
       ],
       "chain_edges": [
         0,
@@ -1322,7 +1322,7 @@
         "{{hold}} Dining Subpanel: drawn at the design position. Cover size not on record; side-entry notch and wall closure on hold.",
         "{{lock|LOCKED}} Zero outlets on this Dining Subpanel wall [RUL-20261207-15]: “there doesn’t need to be an outlet on the wall where the the subpanel is”.",
         "{{unk|WRITE IN}} Window casing edge to corner = ____ · casing face width = ____.",
-        "{{unk|WRITE IN}} Floor to baseboard top = ____ · floor to rail underside = ____ (drawn at the nominal 9-1/2 and 103)."
+        "{{lock|LOCKED}} Drawn at the owner-confirmed 9-1/2 in. baseboard top and 104 in. upper-rail underside (94-1/2 in. clear wall space) [RUL-20261207-21]. Local check on this wall: floor to baseboard top = ____ · floor to rail underside = ____."
       ],
       "tags": [
         {
