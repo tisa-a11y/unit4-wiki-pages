@@ -606,9 +606,9 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-07 19:04 PT",
-    "status_now_sha256": "c653dcac3356",
-    "status_now_sha256_12": "c653dcac3356",
+    "status_now_watermark": "2026-12-07 19:11 PT",
+    "status_now_sha256": "89a8dc08d687",
+    "status_now_sha256_12": "89a8dc08d687",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
@@ -664,7 +664,7 @@
     "untriaged_session_count": 0,
     "governing_spec": "bedroom/SPEC.md",
     "spec_sha256_12": "28130598832b",
-    "source_generation": "c033d05d16ff6a7f"
+    "source_generation": "81bd9f35d934ac90"
   },
   "cold_start_playbook": {
     "plan_id": "bedroom",
@@ -911,9 +911,9 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 19:04 PT",
-    "status_now_sha256": "c653dcac3356",
-    "status_now_sha256_12": "c653dcac3356",
+    "status_now_watermark": "2026-12-07 19:11 PT",
+    "status_now_sha256": "89a8dc08d687",
+    "status_now_sha256_12": "89a8dc08d687",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
@@ -969,7 +969,7 @@
     "untriaged_session_count": 0,
     "governing_spec": "bedroom/SPEC.md",
     "spec_sha256_12": "28130598832b",
-    "source_generation": "c033d05d16ff6a7f"
+    "source_generation": "81bd9f35d934ac90"
   },
   "active_holds": [
     "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on"

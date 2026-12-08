@@ -554,8 +554,8 @@ def living_dining_page():
             dict(at=(-2.3, 2.3), text='Kitchen', size=11, fill=C['muted'], italic=True, rot=-90),
         ],
         extras=[dr_extras],
-        notes=['○ = station 0 for each Dining Room wall. Wall DS (3-bay built-in buffet) is field-taped (145-11/16" full-wall tape vs.',
-               '141-3/4" gap+base sum; 3-15/16" re-tape check); DN, DE and DW are from the scan model. Zero outlets on DW.'],
+        notes=['○ = station 0. Wall DS uses 146" mantel-gap assumption (re-tape gap edges [RUL-20261207-25]);',
+               'walls DN, DE and DW are from the scan model. Zero outlets on the Dining Subpanel wall (DW).'],
     )
     fig(dr_key, 'Dining Room key plan', 'fig-dr-key')
 
