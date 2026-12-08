@@ -16,7 +16,7 @@ function emit(product, lang, content){
   const vendorJs='<script src="../vendor/u4-live-ai-widget.js"></script><script src="../vendor/u4-pin-dragger.js"></script>';
   fs.writeFileSync(path.join(root,product+'-'+lang+'.html'),'<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+css+'</style>'+vendorCss+'<nav class="editionbar" aria-label="'+D.tx(lang,'Editions','Ediciones')+'">'+nav+'</nav><main>'+content+'</main>'+vendorJs+'</html>');
 }
-/* R14: one page group per crew go, in the approved order. English first: the Spanish editions are made
+/* R14: one page group per crew part, in the approved order. English first: the Spanish editions are made
    from the fixed English at the owner's publish go, so only English is written here. Goes 2 to 7 follow. */
 const G=require('./goes.js');
 for(const l of ['en']){

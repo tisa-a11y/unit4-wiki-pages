@@ -3,7 +3,7 @@
   "set": "kitchen-electrical",
   "titleEn": "Kitchen electrical",
   "titleEs": "Instalación eléctrica de cocina",
-  "noteEn": "The Builder Plan and the Guided Plan, regrouped into one packet per crew go. Same sheets, same words, same drawings as the full plans.",
+  "noteEn": "The Builder Plan and the Guided Plan, regrouped into one packet per part. Same sheets, same words, same drawings as the full plans.",
   "noteEs": "Los planos técnicos y la guía ilustrada, reagrupados en paquetes de un trabajo cada uno. Mismas hojas, mismo texto y mismos dibujos que los juegos completos.",
   "langs": [
     "en"
@@ -36,8 +36,8 @@
     {
       "key": "K-0",
       "source": "builder",
-      "titleEn": "Go 0 · Start",
-      "titleEs": "Go 0 · Start",
+      "titleEn": "Part 0 · Start",
+      "titleEs": "Parte 0 · Start",
       "noteEn": "For the electrician.",
       "noteEs": "",
       "sheets": [
@@ -51,8 +51,8 @@
     {
       "key": "K-1",
       "source": "builder",
-      "titleEn": "Go 1 · Dining Subpanel",
-      "titleEs": "Go 1 · Dining Subpanel",
+      "titleEn": "Part 1 · Dining Subpanel",
+      "titleEs": "Parte 1 · Dining Subpanel",
       "noteEn": "For the electrician.",
       "noteEs": "",
       "sheets": [
@@ -67,8 +67,8 @@
     {
       "key": "K-2",
       "source": "builder",
-      "titleEn": "Go 2 · Fridge wall",
-      "titleEs": "Go 2 · Fridge wall",
+      "titleEn": "Part 2 · Fridge wall",
+      "titleEs": "Parte 2 · Fridge wall",
       "noteEn": "For the electrician.",
       "noteEs": "",
       "sheets": [
@@ -82,8 +82,8 @@
     {
       "key": "K-3",
       "source": "builder",
-      "titleEn": "Go 3 · South wall (sink)",
-      "titleEs": "Go 3 · South wall (sink)",
+      "titleEn": "Part 3 · South wall (sink)",
+      "titleEs": "Parte 3 · South wall (sink)",
       "noteEn": "For the electrician.",
       "noteEs": "",
       "sheets": [
@@ -99,8 +99,8 @@
     {
       "key": "K-4",
       "source": "builder",
-      "titleEn": "Go 4 · West range wall",
-      "titleEs": "Go 4 · West range wall",
+      "titleEn": "Part 4 · West range wall",
+      "titleEs": "Parte 4 · West range wall",
       "noteEn": "For the electrician.",
       "noteEs": "",
       "sheets": [
@@ -116,8 +116,8 @@
     {
       "key": "K-6",
       "source": "builder",
-      "titleEn": "Go 6 · Before the walls close",
-      "titleEs": "Go 6 · Before the walls close",
+      "titleEn": "Part 6 · Before the walls close",
+      "titleEs": "Parte 6 · Before the walls close",
       "noteEn": "For the electrician.",
       "noteEs": "",
       "sheets": [
@@ -130,8 +130,8 @@
     {
       "key": "K-7",
       "source": "builder",
-      "titleEn": "Go 7 · Devices after close-in",
-      "titleEs": "Go 7 · Devices after close-in",
+      "titleEn": "Part 7 · Devices after close-in",
+      "titleEs": "Parte 7 · Devices after close-in",
       "noteEn": "For the electrician.",
       "noteEs": "",
       "sheets": [
@@ -144,8 +144,8 @@
     {
       "key": "K-8",
       "source": "builder",
-      "titleEn": "Go 8 · Decisions, models and takeoff",
-      "titleEs": "Go 8 · Decisions, models and takeoff",
+      "titleEn": "Part 8 · Decisions, models and takeoff",
+      "titleEs": "Parte 8 · Decisions, models and takeoff",
       "noteEn": "For the electrician.",
       "noteEs": "",
       "sheets": [
@@ -159,8 +159,8 @@
     {
       "key": "G-0",
       "source": "diy",
-      "titleEn": "Go 0 · Start",
-      "titleEs": "Go 0 · Start",
+      "titleEn": "Part 0 · Start",
+      "titleEs": "Parte 0 · Start",
       "noteEn": "To follow on site.",
       "noteEs": "",
       "sheets": [
@@ -174,8 +174,8 @@
     {
       "key": "G-1",
       "source": "diy",
-      "titleEn": "Go 1 · Dining Subpanel",
-      "titleEs": "Go 1 · Dining Subpanel",
+      "titleEn": "Part 1 · Dining Subpanel",
+      "titleEs": "Parte 1 · Dining Subpanel",
       "noteEn": "To follow on site.",
       "noteEs": "",
       "sheets": [
@@ -189,8 +189,8 @@
     {
       "key": "G-2",
       "source": "diy",
-      "titleEn": "Go 2 · Fridge wall",
-      "titleEs": "Go 2 · Fridge wall",
+      "titleEn": "Part 2 · Fridge wall",
+      "titleEs": "Parte 2 · Fridge wall",
       "noteEn": "To follow on site.",
       "noteEs": "",
       "sheets": [
@@ -204,8 +204,8 @@
     {
       "key": "G-3",
       "source": "diy",
-      "titleEn": "Go 3 · South wall (sink)",
-      "titleEs": "Go 3 · South wall (sink)",
+      "titleEn": "Part 3 · South wall (sink)",
+      "titleEs": "Parte 3 · South wall (sink)",
       "noteEn": "To follow on site.",
       "noteEs": "",
       "sheets": [
@@ -221,8 +221,8 @@
     {
       "key": "G-4",
       "source": "diy",
-      "titleEn": "Go 4 · West range wall",
-      "titleEs": "Go 4 · West range wall",
+      "titleEn": "Part 4 · West range wall",
+      "titleEs": "Parte 4 · West range wall",
       "noteEn": "To follow on site.",
       "noteEs": "",
       "sheets": [
@@ -237,8 +237,8 @@
     {
       "key": "G-6",
       "source": "diy",
-      "titleEn": "Go 6 · Before the walls close",
-      "titleEs": "Go 6 · Before the walls close",
+      "titleEn": "Part 6 · Before the walls close",
+      "titleEs": "Parte 6 · Before the walls close",
       "noteEn": "To follow on site.",
       "noteEs": "",
       "sheets": [
@@ -251,8 +251,8 @@
     {
       "key": "G-7",
       "source": "diy",
-      "titleEn": "Go 7 · Devices after close-in",
-      "titleEs": "Go 7 · Devices after close-in",
+      "titleEn": "Part 7 · Devices after close-in",
+      "titleEs": "Parte 7 · Devices after close-in",
       "noteEn": "To follow on site.",
       "noteEs": "",
       "sheets": [
@@ -265,8 +265,8 @@
     {
       "key": "G-8",
       "source": "diy",
-      "titleEn": "Go 8 · Decisions, models and takeoff",
-      "titleEs": "Go 8 · Decisions, models and takeoff",
+      "titleEn": "Part 8 · Decisions, models and takeoff",
+      "titleEs": "Parte 8 · Decisions, models and takeoff",
       "noteEn": "To follow on site.",
       "noteEs": "",
       "sheets": [

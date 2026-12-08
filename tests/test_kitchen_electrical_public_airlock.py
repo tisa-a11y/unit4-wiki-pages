@@ -321,5 +321,33 @@ class KitchenElectricalCableJacketBadgeTests(unittest.TestCase):
                 self.assertIn(route.get("jacket_color"), ("Yellow", "White"), msg=f"Onsite snapshot route #{route['sp']} lost its jacket colour")
 
 
+GO_JARGON_RE = re.compile(r"\b[Gg]o(?:es)? \d|\b(?:this|the|each|per|its|every|next|one|crew) go\b|\bGo\b")
+
+
+def printed_text(html: str) -> str:
+    html = re.sub(r"<style.*?</style>|<script.*?</script>", " ", html, flags=re.S)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))
+
+
+class KitchenElectricalNoGoJargonTests(unittest.TestCase):
+    """Tisa, 2026-12-08: plans say "Part N", never "Go N"; "go" is internal jargon and must not print."""
+
+    def _pages(self):
+        pages = [KE / "builder-en.html", KE / "diy-en.html", KE / "builder-es.html", KE / "diy-es.html"]
+        pages += sorted((KE / "packets").glob("*.html"))
+        return pages
+
+    def test_no_printed_go_jargon(self):
+        for page in self._pages():
+            hits = [m.group(0) for m in GO_JARGON_RE.finditer(printed_text(page.read_text(encoding="utf-8")))]
+            self.assertEqual(hits, [], msg=f"{page.name} prints internal 'go' wording: {hits[:5]}")
+
+    def test_go_jargon_check_fails_closed(self):
+        for bad in ("<h1>Go 4 · West range wall</h1>", "<p>Check before go 6.</p>", "<li>in this go</li>"):
+            self.assertTrue(GO_JARGON_RE.search(printed_text(bad)), msg=bad)
+        for ok in ("<p>the cables go in either way</p>", '<section id="go4-boxes">Part 4</section>', "<script>const go=4</script>"):
+            self.assertIsNone(GO_JARGON_RE.search(printed_text(ok)), msg=ok)
+
+
 if __name__ == "__main__":
     unittest.main()

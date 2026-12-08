@@ -1,9 +1,9 @@
-/* Kitchen electrical, R14: one page group per crew go, in the order the owner set (CURRENT-DECISIONS, electrical/SPEC
+/* Kitchen electrical, R14: one page group per crew part, in the order the owner set (CURRENT-DECISIONS, electrical/SPEC
    "Plan segments"): the Dining Subpanel layout first, then the fridge wall, the south wall (sink), the west range wall;
    the kitchen lights are their own segment, built later.
-   Go 0 start · Go 1 Dining Subpanel · Go 2 fridge wall · Go 3 south wall (sink) · Go 4 west range wall ·
-   Go 5 kitchen lights (separate pages) · Go 6 before the walls close · Go 7 devices after close-in · Go 8 decisions and models.
-   This build carries go 0 to go 3. English first: Spanish is made from the fixed English at the owner's publish go.
+   Part 0 start · Part 1 Dining Subpanel · Part 2 fridge wall · Part 3 south wall (sink) · Part 4 west range wall ·
+   Part 5 kitchen lights (separate pages) · Part 6 before the walls close · Part 7 devices after close-in · Part 8 decisions and models.
+   This build carries part 0 to part 3. English first: Spanish is made from the fixed English at the owner's publish go.
    All drawings are inline SVG computed from the plan data, equal x and y scale. */
 (function(root){
   'use strict';
@@ -26,7 +26,7 @@
   const table=(head,rows)=>'<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')+'</tbody></table>';
   const dev=(d,id)=>d.kitchen_devices.find(v=>v.id===id);
   const route=(d,n)=>d.planned_wire_routes.find(r=>r.sp===n);
-  const T_FLOOR=0.75; /* provisional finished-floor build-up; measured on site in go 0 */
+  const T_FLOOR=0.75; /* provisional finished-floor build-up; measured on site in part 0 */
   const sub=h=>'<span class="legend">'+inch(h+T_FLOOR)+' from the bare subfloor</span>';
   const both=h=>inch(h)+' above the floor<br>'+sub(h);
   const COUNTER=36;
@@ -34,7 +34,7 @@
   const overCounter=h=>'<strong>'+inch(h-COUNTER)+' above the counter</strong> ('+inch(h)+' above the floor on a 36″ counter)<br>'+sub(h)+'<br><span class="legend">Range 6″ to 12″ above the counter (42″ to 48″ up)</span>';
 
   /* ---------- Field decisions. Each has a range, its limits with their source, a suggested start and who settles it.
-     Printed short in go 0 and in full in the go that uses it. ---------- */
+     Printed short in part 0 and in full in the part that uses it. ---------- */
   const FIELD=[
     {box:true,go:2,what:'East 1 position',range:'4″ to 18″ north of the SE corner, and East 1 plus South 1 (each measured from the corner) no more than 48″',governs:'Code: every counter point within 24″ of an outlet, measured along the wall and around the corner',start:'10″',who:'Electrician, within the range'},
     {box:true,go:2,what:'East 2 position',range:'30″ to 52″ north of the SE corner, and no more than 48″ from East 1',governs:'Code: 24″ coverage up to the fridge space at 54″',start:'45″',who:'Electrician, within the range'},
@@ -43,7 +43,7 @@
     {go:2,what:'Runs for circuits 1 and 2',range:'24″ to 34″ above the floor, each in its own holes, behind the base cabinets and below the counter; at least 2″ from the 30″ row holes; out of the panel strip (53″ and up)',governs:'Code: hole edge 1 1/4″ from each stud face or a steel nail plate. Panel strip: owner rule',start:'Circuit 1 at 34″, circuit 2 at 24″',who:'Electrician, within the range'},
     {box:true,go:3,what:'South 1 position',range:'27″ to 38″ west of the SE corner, on the new cover wall, measured around the pipe',governs:'Code: 24″ coverage, with East 1 around the corner. The room: the pipe at about 20″, the cover wall from 26″',start:'30″',who:'Electrician, within the range'},
     {box:true,go:3,what:'South 2 position',range:'48″ to 58″ west of the SE corner, on the new cover wall',governs:'Code: 24″ coverage to the sink edge at 72″. The room: the cover wall ends at 59″',start:'55″',who:'Electrician, within the range'},
-    {go:3,what:'Sink wall outlet height',range:'The same height chosen for East 1 and East 2 in go 2: center 6″ to 12″ above the counter',governs:'Code: box top within 20″ of the counter',start:'8″ above the counter (44″ up)',who:'Electrician; match go 2'},
+    {go:3,what:'Sink wall outlet height',range:'The same height chosen for East 1 and East 2 in part 2: center 6″ to 12″ above the counter',governs:'Code: box top within 20″ of the counter',start:'8″ above the counter (44″ up)',who:'Electrician; match part 2'},
     {box:true,go:3,what:'Under-sink box',range:'74″ to 82″ west of the SE corner, inside the sink base (72″ to 102″), east of the drain; center 14″ to 20″ up',governs:'SPEC: inside the sink base, never behind the dishwasher; the dishwasher and disposal cords must reach',start:'76″, 15″ up',who:'Electrician, within the range'},
     {go:3,what:'Drilled row height',range:'28″ to 32″, one level row for cable A, 4 and 5, centered in each stud, at least 2″ from the holes for circuits 1 and 2',governs:'The room: below the outlets, clear of the pipe at about 20″ (identify it first). Code: hole edge 1 1/4″ from each stud face or a steel nail plate',start:'30″',who:'Electrician, within the range'},
     {go:3,what:'Through the corner framing',range:'Drill through where the holes stay in the middle of the wood, clear of every pipe and brace',governs:'Trade practice and the framing limits on the corner page',start:'Two holes, one from each wall, meeting in the middle',who:'Electrician; if it cannot be drilled, stop: the owner decides',whoBrief:'Electrician; the owner if it cannot be drilled'},
@@ -105,9 +105,9 @@
     if(lm)b+='<circle cx="'+X(W-lm.east_west_x_in)+'" cy="'+Y(H-lm.south_north_y_in)+'" r="7" fill="#fff" stroke="#15766a" stroke-width="2"/>'+T(X(W-lm.east_west_x_in),Y(H-lm.south_north_y_in)+24,'Main light','tag');
     if(pd)b+='<circle cx="'+X(W-pd.stations_from_se_in[0])+'" cy="'+Y(H-pd.offset_from_south_wall_in)+'" r="7" fill="#fff" stroke="#15766a" stroke-width="2"/>'+T(X(W-pd.stations_from_se_in[0])-12,Y(H-pd.offset_from_south_wall_in)+4,'Pendant over the sink','tag','end');
     b+=T(X(W-N/2),Y(0)-28,'Entry wall (north)','datum');
-    b+=T(X(W/2),Y(H)+62,'South wall (sink): go 3','datum');
-    b+=D.vtxt(X(W)+104,Y(H/2)+60,'Fridge wall (east): go 2','datum');
-    b+=D.vtxt(X(W-N)-170,Y(A/2),'West range wall: go 4','datum');
+    b+=T(X(W/2),Y(H)+62,'South wall (sink): part 3','datum');
+    b+=D.vtxt(X(W)+104,Y(H/2)+60,'Fridge wall (east): part 2','datum');
+    b+=D.vtxt(X(W-N)-170,Y(A/2),'West range wall: part 4','datum');
     b+=T(X(W)+6,Y(H)+18,'SE corner','datum','start');
     b+=T(X(W-N/2),Y(H*0.36),'Kitchen','room');
     b+=T(40,Y(0)+4,'N','label')+L(40,Y(0)+12,40,Y(0)+46,'arrow')+'<path d="M35 '+(Y(0)+20)+' L40 '+(Y(0)+11)+' L45 '+(Y(0)+20)+'" class="arrow"/>';
@@ -142,7 +142,7 @@
       lab+=T(X(W)+12,E(st('E1'))+4,'East 1 · #1','tag','start')+T(X(W)+12,E(st('E2'))+4,'East 2 · #1','tag','start')+T(X(W)+12,E(st('REF-1'))+4,'Fridge · #2','tag','start');
       lab+=T(ex(2)-12,E(pc)-4,'Dining Subpanel: cables','tag','end')+T(ex(2)-12,E(pc)+10,'leave its bottom','tag','end');
       lab+=T(ex(2)-12,E(60),'#1 and #2 in their','tag','end')+T(ex(2)-12,E(60)+14,'own holes, 24″ to 34″ up','tag','end');
-      lab+=T(X(W/2),Y(H)+22,'South wall (sink): go 3','small');
+      lab+=T(X(W/2),Y(H)+22,'South wall (sink): part 3','small');
     }else{
       const s1=st('S1'),s2=st('S2'),sk=st('DW-GD');
       for(const [lane,end] of [[0,s2],[1,sk],[2,sk]])b+=P([[X(W),E(pc)],[ex(lane),E(pc)],[ex(lane),sy(lane)],[S(end),sy(lane)],[S(end),Y(H)]],CABLE);
@@ -154,12 +154,12 @@
       lab+=T(S(sk),Y(H)+20,'Under sink','tag')+T(S(sk),Y(H)+34,'#4 and #5','tag');
       lab+=T(ex(2)-12,E(60),'30″ row from the panel','tag','end')+T(ex(2)-12,E(60)+14,'south to the corner','tag','end');
       lab+=T(S(102),sy(2)-14,'Through the SE corner framing, then west behind the base cabinets','tag');
-      lab+=D.vtxt(X(W)+22,E(80),'Fridge wall: go 2');
+      lab+=D.vtxt(X(W)+22,E(80),'Fridge wall: part 2');
     }
     lab+=T(X(W)+12,Y(H)+20,'SE corner','datum','start');
     lab+=T(X(W-N/2),Y(H*0.3),'Kitchen','room');
-    lab+=D.vtxt(X(W-N)-12,Y(A/2),'West range wall: go 4');
-    return svg(720,Y(H)+52,seg===2?'Plan of go 2: circuits 1 and 2 from the panel bottom along the fridge wall':'Plan of go 3: cable A and circuits 4 and 5 from the panel bottom, through the corner, along the south wall',b+lab);
+    lab+=D.vtxt(X(W-N)-12,Y(A/2),'West range wall: part 4');
+    return svg(720,Y(H)+52,seg===2?'Plan of part 2: circuits 1 and 2 from the panel bottom along the fridge wall':'Plan of part 3: cable A and circuits 4 and 5 from the panel bottom, through the corner, along the south wall',b+lab);
   }
   /* Run picture: one line per cable, each box in order. */
   function runPicture(rows,noteLines,label){
@@ -190,10 +190,10 @@
     b+=P([[315,193],[315,250],[700,250]],AC);
     b+=R(600,242,20,16,'symbol')+R(670,242,20,16,'symbol');
     lab+=T(40,28,'Up to the range wall with 6 and 7','label','start');
-    lab+=T(40,74,view==='south'?'Cable B: go 4':view==='range'?'Cable B, 6 and 7: this go':'Cable B, 6, 7: go 4','small','start');
+    lab+=T(40,74,view==='south'?'Cable B: part 4':view==='range'?'Cable B, 6 and 7: this part':'Cable B, 6, 7: part 4','small','start');
     lab+=T(335,74,'The three leave the panel top together','small','start');
     lab+=T(335,238,'Right to the sink-wall counter outlets','label','start');
-    lab+=T(335,268,view==='range'?'Cable A: go 3':'Cable A, 30″ row, SE corner','small','start');
+    lab+=T(335,268,view==='range'?'Cable A: part 3':'Cable A, 30″ row, SE corner','small','start');
     lab+=T(610,276,'South 1','tag')+T(680,276,'South 2','tag');
     lab+=T(210,165,'Dining Subpanel','label','end')+T(210,181,'(dining side of the fridge wall)','small','end');
     lab+=L(395,121,440,121,'leader')+T(446,125,'Breaker 3, 20 A: both cables','small','start');
@@ -219,7 +219,7 @@
     b+=L(X(54),Y(C),X(0),Y(C),'floor');
     const zone=(s0,s1,h0,h1)=>box(s0,s1,h0,h1,'',' fill="#bfe6d6" stroke="#15766a" stroke-width="1"');
     b+=zone(4,18,42,48)+zone(30,52,42,48)+zone(68,79,40,56);
-    /* the 30 in row belongs to go 3: grey */
+    /* the 30 in row belongs to part 3: grey */
     b+=P([[X(20.25),Y(53)],[X(20.25),Y(30)],[X(0),Y(30)]],GREY);
     /* circuit 1: panel to East 1, then the cut-over under the panel to East 2 */
     b+=P([[X(17),Y(53)],[X(17),Y(34)],[X(10),Y(34)],[X(10),Y(44)]],CABLE);
@@ -229,7 +229,7 @@
     b+=R(X(10)-7,Y(44)-4,14,8,'symbol')+R(X(45)-7,Y(44)-4,14,8,'symbol')+R(X(78)-4,Y(44)-7,8,14,'symbol');
     lab+=T(X(11),Y(48)-6,'East 1','tag')+T(X(41),Y(48)-6,'East 2','tag')+T(X(73.5),Y(56)-6,'Fridge outlet','tag');
     lab+=T(X(30),Y(34)+14,'#1, 34″','tag')+T(X(62),Y(24)-5,'#2, 24″','tag');
-    lab+=M(X(9),Y(30)+14,['30″ row,','go 3'],'tiny');
+    lab+=M(X(9),Y(30)+14,['30″ row,','part 3'],'tiny');
     lab+=M(X(20.25),Y(57.6),['Panel:','no screws'],'tiny','middle',11);
     lab+=T(X(44),Y(56.6),'Upper cabinet','tiny');
     lab+=T(X(18),Y(14),'Corner base','tiny')+M(X(45),Y(18),['Drawer','base'],'tiny')+T(X(68),Y(12),'Fridge space','tiny')+M(X(111.25),Y(50),['Hall','opening'],'tiny');
@@ -468,7 +468,7 @@
   /* Field decisions that are not a box spot (box spots are in the placement tables). */
   const fieldRest=go=>table(['Decision','Range and limits','What sets the limit','Start at','Who settles it'],FIELD.filter(f=>f.go===go&&!f.box).map(f=>[f.what,f.range,f.governs,f.start,f.who]));
 
-  /* ---------- Go 0 ---------- */
+  /* ---------- Part 0 ---------- */
   const GOES=[
     ['0','Start','Starting corner, floor reference, boxes, field decisions','All walls'],
     ['1','Dining Subpanel','Breaker order, cable exits, the circuit 3 split, Stage 2 runs, spare conduits','Panel and attic'],
@@ -482,7 +482,7 @@
   ];
   function panelSchedule(d,l){
     const W=n=>B.wirePill(d,n,l);
-    return table(['Space','Breaker','Cable','Leaves by','Serves','Go'],[
+    return table(['Space','Breaker','Cable','Leaves by','Serves','Part'],[
       ['1','20 A AFCI',W(1),'Bottom','East 1, then East 2','2'],
       ['2','20 A AFCI/GFCI',W(2),'Bottom','Fridge outlet; protected at the breaker','2'],
       ['3','20 A AFCI',W(3)+' ×2','A bottom, B top','South 1, South 2 (A); West 1, West 2 (B)','3 and 4'],
@@ -500,33 +500,33 @@
       ['15 to 20','Spares','Two empty 1″ EMT','Top','Three two-pole breakers later; future range wires via a spare EMT','1']
     ]);
   }
-  const fieldShort=()=>{const fl=FIELD.slice().sort((p,q)=>p.go-q.go).map(f=>[String(f.go),f.what,f.brief||f.start]),h=Math.ceil(fl.length/2);return '<div class="two even"><div>'+table(['Go','Decision','Start at'],fl.slice(0,h))+'</div><div>'+table(['Go','Decision','Start at'],fl.slice(h))+'</div></div>';};
+  const fieldShort=()=>{const fl=FIELD.slice().sort((p,q)=>p.go-q.go).map(f=>[String(f.go),f.what,f.brief||f.start]),h=Math.ceil(fl.length/2);return '<div class="two even"><div>'+table(['Part','Decision','Start at'],fl.slice(0,h))+'</div><div>'+table(['Part','Decision','Start at'],fl.slice(h))+'</div></div>';};
   function builderGo0(d,l){
-    const s1=page(d,l,'go0-start','Go 0 · Start here','One group of pages for each crew go, in order. Read go 0 first.',
-      fig(overviewPlan(d),'Floor plan, north up. Squares are boxes; circles are ceiling lights. Each wall carries its name and the go that wires it.')+
+    const s1=page(d,l,'go0-start','Part 0 · Start here','One group of pages for each crew part, in order. Read part 0 first.',
+      fig(overviewPlan(d),'Floor plan, north up. Squares are boxes; circles are ceiling lights. Each wall carries its name and the part that wires it.')+
       '<div class="two even"><div><h2>The parts</h2>'+ul([
         '<strong>Dining Subpanel</strong>: on the dining side of the fridge wall; kitchen breakers 1 to 8.',
         '<strong>AFCI breaker</strong>: trips on sparking; on every kitchen circuit.',
         '<strong>GFCI outlet</strong>: Test and Reset buttons. The six counter outlets and the two under the sink.',
         '<strong>AFCI/GFCI breaker</strong>: both in one, for the fridge, whose outlet hides behind it.'
-      ])+'</div><div><h2>Cable and stages</h2>'+ul(['Yellow 12/2 on the 20 A circuits 1 to 4; white 14/2 on the 15 A circuits 5 to 8.','In walls, cables run only straight up, straight down or level.','Plain outlets behind the fridge and the range; the hood wired straight in.','Stage 1: the kitchen, wired and connected. Stage 2: the other rooms, pulled now and capped (go 1).'])+'</div></div>'+
-      '<h2>The goes, in order</h2>'+table(['Go','Name','What is done'],GOES.map(g=>[g[0],g[1],g[2]])));
-    const s2=page(d,l,'go0-corner','Go 0 · Corner, floor, boxes and field decisions','Where every measurement starts, the floor reference, the boxes, and every spot set on site.',
+      ])+'</div><div><h2>Cable and stages</h2>'+ul(['Yellow 12/2 on the 20 A circuits 1 to 4; white 14/2 on the 15 A circuits 5 to 8.','In walls, cables run only straight up, straight down or level.','Plain outlets behind the fridge and the range; the hood wired straight in.','Stage 1: the kitchen, wired and connected. Stage 2: the other rooms, pulled now and capped (part 1).'])+'</div></div>'+
+      '<h2>The parts, in order</h2>'+table(['Part','Name','What is done'],GOES.map(g=>[g[0],g[1],g[2]])));
+    const s2=page(d,l,'go0-corner','Part 0 · Corner, floor, boxes and field decisions','Where every measurement starts, the floor reference, the boxes, and every spot set on site.',
       '<div class="two even"><div><h2>Where to start measuring</h2>'+ul([
         '<strong>Fridge wall and south wall</strong>: from the inside southeast (SE) corner, where the cabinet runs meet: north along the fridge wall, west along the south wall. Write “SE 0” on tape on both walls.',
         '<strong>West range wall</strong>: from the inside step at its south end, north.',
         '<strong>Entry wall</strong>: from the inside northeast corner, west.'
       ])+'</div><div><h2>Floor reference</h2><p>Heights are above the <strong>finished floor</strong>, not down yet. Measure the build-up from a sample (about ¾″, called t) and mark from the bare subfloor at plan height plus t: 44″ is marked at 44 ¾″. Counter outlets are also given above the counter: 8″ above a 36″ counter is 44″.</p></div></div>'+
       fig(floorSection(),'Plan heights are above the finished floor; add t when marking from the bare subfloor.','fig-mid')+
-      '<p><strong>Boxes</strong>: plastic new-work boxes nailed to a stud or blocking; a plastic snap-in connector at every cable entry and exit. The hood box stays as installed; the future range box is metal (go 4).</p>'+
-      '<h2>Field decisions, all goes</h2>'+fieldShort()+
-      '<p class="legend">Each go gives its decisions in full: range, limits and what sets them. Kitchen lights: go 5, separate pages.</p>'+
-      '<p><strong>Owner choices still open</strong>, each drawn as options in its go: '+OWNER.map(o=>o.what+' (go '+o.go+')').join('; ')+'.</p>'+
-      '<p class="legend"><strong>Words used.</strong> Drilled row: one line of holes at one height. Nail plate: 1/16″ steel over a hole closer than 1 1/4″ to a stud face. <strong>Bring for go 0</strong>: two tapes, a cross-line laser, painter’s tape, a marker, a floor sample.</p>');
+      '<p><strong>Boxes</strong>: plastic new-work boxes nailed to a stud or blocking; a plastic snap-in connector at every cable entry and exit. The hood box stays as installed; the future range box is metal (part 4).</p>'+
+      '<h2>Field decisions, all parts</h2>'+fieldShort()+
+      '<p class="legend">Each part gives its decisions in full: range, limits and what sets them. Kitchen lights: part 5, separate pages.</p>'+
+      '<p><strong>Owner choices still open</strong>, each drawn as options in its part: '+OWNER.map(o=>o.what+' (part '+o.go+')').join('; ')+'.</p>'+
+      '<p class="legend"><strong>Words used.</strong> Drilled row: one line of holes at one height. Nail plate: 1/16″ steel over a hole closer than 1 1/4″ to a stud face. <strong>Bring for part 0</strong>: two tapes, a cross-line laser, painter’s tape, a marker, a floor sample.</p>');
     return s1+s2;
   }
 
-  /* ---------- Go 1: Dining Subpanel ---------- */
+  /* ---------- Part 1: Dining Subpanel ---------- */
   function connectorTable(){
     return table(['Where','Cables','Opening and connector','Count'],[
       ['Bottom','1, 2, 3 cable A, 4, 5','One knockout and one plastic snap-in connector each (two cables in one only where its sheet allows)','5'],
@@ -548,20 +548,20 @@
     ]);
   }
   function builderPanel(d,l){
-    const s1=page(d,l,'go1-layout','Go 1 · Dining Subpanel: breaker order and cable exits','The panel is laid out before any wall is drilled, so every cable knows its space and its knockout.',
+    const s1=page(d,l,'go1-layout','Part 1 · Dining Subpanel: breaker order and cable exits','The panel is laid out before any wall is drilled, so every cable knows its space and its knockout.',
       fig(panelFront(),'From the dining room: odd spaces on the left. Counter circuits 1 and 3 on opposite legs of the bus, for balance. No smoke-alarm or low-voltage breakers. The hired electrician confirms the final layout.')+
       panelSchedule(d,l));
-    const s2=page(d,l,'go1-split','Go 1 · Dining Subpanel: the circuit 3 split, the bundle and the openings','Circuit 3 is one 20 A breaker with two cables, joined inside the panel. Cable B leaves the top with circuits 6 and 7 as one bundle.',
+    const s2=page(d,l,'go1-split','Part 1 · Dining Subpanel: the circuit 3 split, the bundle and the openings','Circuit 3 is one 20 A breaker with two cables, joined inside the panel. Cable B leaves the top with circuits 6 and 7 as one bundle.',
       fig(splitPicture('panel'),'Circuit 3 splits inside the panel, the owner’s decision. The panel enclosure is the junction: no new box.')+
       '<div class="two even"><div><h2>The split</h2>'+ul([
-        'Circuit 3 splits in the panel: cable A to the south wall (go 3), cable B up with 6 and 7 (go 4). No new box.',
+        'Circuit 3 splits in the panel: cable A to the south wall (part 3), cable B up with 6 and 7 (part 4). No new box.',
         'Label both at the panel: “3A south counter”, “3B range wall counter”.'
       ])+'</div><div><h2>The top bundle</h2>'+ul([
-        'Cable B, 6 and 7 leave the top together, straight up to the attic, across it and down the range wall (go 4). No splice in the attic.',
+        'Cable B, 6 and 7 leave the top together, straight up to the attic, across it and down the range wall (part 4). No splice in the attic.',
         'Seal the top plate hole with fire caulk once all three are pulled.'
       ])+note('The bundle check','<p>Cable B is yellow 12/2; 6 and 7 are white 14/2. Bundled or in one sealed hole they are six current-carrying wires, counted at 80%: 12/2 keeps 24 A for its 20 A breaker, 14/2 keeps 20 A for its 15 A breakers. It passes.</p>')+'</div></div>'+
       '<h2>Openings and connectors</h2>'+connectorTable());
-    const s3=page(d,l,'go1-stage2','Go 1 · Dining Subpanel: Stage 2 runs, spares and the check','Circuits 11 to 14 are pulled now and left capped in attic junction boxes; the two spare conduits go in empty.',
+    const s3=page(d,l,'go1-stage2','Part 1 · Dining Subpanel: Stage 2 runs, spares and the check','Circuits 11 to 14 are pulled now and left capped in attic junction boxes; the two spare conduits go in empty.',
       stage2Table()+
       '<div class="two even"><div><h2>At the panel</h2>'+ul([
         'Stage 2 cables stay off their breakers; the room runs end capped in the same attic boxes. Romex for 11 to 14 runs on its own, never in conduit.',
@@ -573,13 +573,13 @@
         'Fire caulk in every top plate hole once its cables are pulled.',
         'Nothing for the future range is pulled now. The future range cable is pulled later as individual stranded THHN/THWN-2 wires through the spare 1″ EMT, not Romex, in conduit all the way: up to a junction box in the attic, a raceway across the attic, and down the range-wall conduit. The electrician sizes the wires and the crossing when it is pulled.'
       ])+'</div></div>'+
-      '<h2>Field decisions in this go</h2>'+fieldRest(1)+
-      '<div class="two even"><div><h2>Equipment & Supplies for go 1</h2>'+ul([
+      '<h2>Field decisions in this part</h2>'+fieldRest(1)+
+      '<div class="two even"><div><h2>Equipment & Supplies for part 1</h2>'+ul([
         '11 plastic snap-in connectors and a cable clamp rated for three cables',
         'Two 1″ EMT with connectors, bushings and pull strings',
         'Yellow 12/2 for 11 to 14',
         'Three plastic attic junction boxes, wire caps, labels, fire caulk, 1×2 guard strips'
-      ])+'</div><div><h2>Check before go 2</h2>'+ul([
+      ])+'</div><div><h2>Check before part 2</h2>'+ul([
         'Every space labeled 1 to 20; each kitchen cable’s knockout marked.',
         '11 to 14 capped and labeled in the attic, none on a breaker.',
         'Two empty EMT with bushings and pull strings, one marked for the future range; top plate holes sealed.'
@@ -587,14 +587,14 @@
     return s1+s2+s3;
   }
   function guidedPanel(d,l){
-    const s1=page(d,l,'g-go1-panel','Go 1 · Dining Subpanel','Lay out the panel first: every breaker space, which cable leaves the top and which the bottom, and how circuit 3 splits.',
+    const s1=page(d,l,'g-go1-panel','Part 1 · Dining Subpanel','Lay out the panel first: every breaker space, which cable leaves the top and which the bottom, and how circuit 3 splits.',
       fig(panelFront(),'The panel from the dining room. Kitchen 1 to 8; the HVAC contractor’s 9 and 10; Stage 2 11 to 14; spares at the bottom.')+
       '<div class="two even"><div><h2>Which way each cable leaves</h2>'+ul([
         '<strong>Bottom</strong>: 1, 2, 3 cable A, 4 and 5. They go to the fridge wall and the south wall.',
         '<strong>Top</strong>: the bundle (3 cable B, 6, 7), 8, Stage 2 11 to 14, and two empty spare conduits; the future range cable goes through one of them later.',
         'Never through the back of the panel; the feeder side entry is on hold.'
       ])+'</div><div><h2>Circuit 3 splits here</h2><p>Circuit 3 splits in the panel: cable A to the south wall, cable B up with 6 and 7. No new box.</p><p><strong>Field tip</strong>: panel not mounted yet? Mark its outline and knockouts; each cable waits in a labeled 36″ coil.</p></div></div>',true);
-    const s2=page(d,l,'g-go1-stage2','Go 1 · Stage 2 runs and spares','Pull 11 to 14 to the attic now and cap them; put in the two empty conduits.',
+    const s2=page(d,l,'g-go1-stage2','Part 1 · Stage 2 runs and spares','Pull 11 to 14 to the attic now and cap them; put in the two empty conduits.',
       fig(splitPicture('panel'),'Circuit 3 splits inside the panel: cable A down and right to the south wall, cable B up with 6 and 7.')+
       '<div class="two even"><div><h2>Pull and cap</h2>'+ul([
         '11 and 12: to the common attic junction box. 13: to the bathroom attic box. 14: to the laundry attic box.',
@@ -604,30 +604,30 @@
         'Every space labeled; bundle clamp rated for three cables, or two knockouts.',
         'Guard strips near the attic hatch and walkway; fire caulk in every top plate hole.'
       ])+'<h2>Bring</h2><p>Snap-in connectors, a three-cable clamp, two 1″ EMT with fittings, yellow 12/2, three plastic junction boxes, caps, labels, fire caulk, 1×2 strips.</p></div></div>'+
-      '<h2>Decided on site in this go</h2>'+table(['What','Range','What sets the limit','Start at'],FIELD.filter(f=>f.go===1).map(f=>[f.what,f.range,f.governs,f.start])),true);
+      '<h2>Decided on site in this part</h2>'+table(['What','Range','What sets the limit','Start at'],FIELD.filter(f=>f.go===1).map(f=>[f.what,f.range,f.governs,f.start])),true);
     return s1+s2;
   }
 
-  /* ---------- Go 2: fridge wall ---------- */
+  /* ---------- Part 2: fridge wall ---------- */
   function builderFridge(d,l){
-    const s1=page(d,l,'go2-boxes','Go 2 · Fridge wall: boxes and runs','Circuits 1 and 2 leave the panel bottom and run level, each in its own holes, to East 1, East 2 and the fridge outlet. Counter outlets are measured from the counter first.',
-      fig(eastZones(d),'Fridge wall from inside the kitchen, facing east, equal horizontal and vertical scale. Dark marks: suggested spots. Light boxes: where each may move. Tan band: where the runs may go. Tinted strip: the panel; keep boxes and fasteners out. Grey: the go 3 row.')+
+    const s1=page(d,l,'go2-boxes','Part 2 · Fridge wall: boxes and runs','Circuits 1 and 2 leave the panel bottom and run level, each in its own holes, to East 1, East 2 and the fridge outlet. Counter outlets are measured from the counter first.',
+      fig(eastZones(d),'Fridge wall from inside the kitchen, facing east, equal horizontal and vertical scale. Dark marks: suggested spots. Light boxes: where each may move. Tan band: where the runs may go. Tinted strip: the panel; keep boxes and fasteners out. Grey: the part 3 row.')+
       placementFridge(d));
-    const s2=page(d,l,'go2-runs','Go 2 · Fridge wall: cables, holes, choices and the check','Each circuit from the panel to its boxes, how the holes are drilled, and what to bring.',
-      fig(runPicture([['#1 · 20 A · yellow 12/2',[['East 1','10″ north'],['East 2','45″ north']]],['#2 · 20 A · yellow 12/2',[['Fridge outlet','78″ north']]]],null,'Run picture of go 2: circuits 1 and 2 from the panel to their boxes in order'),'Circuit 1: panel to East 1, then a second cable to East 2. Circuit 2: its own cable to the fridge outlet.')+
+    const s2=page(d,l,'go2-runs','Part 2 · Fridge wall: cables, holes, choices and the check','Each circuit from the panel to its boxes, how the holes are drilled, and what to bring.',
+      fig(runPicture([['#1 · 20 A · yellow 12/2',[['East 1','10″ north'],['East 2','45″ north']]],['#2 · 20 A · yellow 12/2',[['Fridge outlet','78″ north']]]],null,'Run picture of part 2: circuits 1 and 2 from the panel to their boxes in order'),'Circuit 1: panel to East 1, then a second cable to East 2. Circuit 2: its own cable to the fridge outlet.')+
       cableTable1(d,l)+
       '<div class="two even"><div><h2>At the panel</h2>'+ul([
         'Bottom knockouts, one plastic snap-in connector each.',
         'Drop inside the panel’s own stud bay to each run height; never through the back of the panel; side cuts on hold.',
         'A 36″ labeled coil at the panel; label both ends with the circuit and where it goes.'
       ])+'</div><div><h2>Holes</h2>'+ul([
-        'Each circuit on one level line in its own holes, 2″ or more from the 30″ row holes of go 3.',
+        'Each circuit on one level line in its own holes, 2″ or more from the 30″ row holes of part 3.',
         '3/4″ to 1″, centered; drill, never notch. A 1/16″ nail plate where a hole edge is within 1 1/4″ of a face, and behind every cabinet back rail.',
         'Staple within 8″ of a 1-gang box and every 4 1/2′; two cables at most under one staple.'
       ])+'</div></div>'+
-      '<h2>Field decisions in this go</h2>'+fieldRest(2)+
+      '<h2>Field decisions in this part</h2>'+fieldRest(2)+
       note('Owner choice, open: outlet on the north (entry) wall','<p>'+OWNER[0].options+' '+OWNER[0].same+'</p>')+
-      '<div class="two even"><div><h2>Equipment & Supplies for go 2</h2><p>Right-angle drill, 1″ nail-tolerant auger bit and side handle; 1 1/4″ gauge block, laser, tape; 1/16″ nail plates; yellow 12/2; three 1-gang plastic new-work boxes, snap-in connectors, insulated staples, labels; eye and hearing protection.</p></div><div><h2>Check before go 3</h2>'+ul([
+      '<div class="two even"><div><h2>Equipment & Supplies for part 2</h2><p>Right-angle drill, 1″ nail-tolerant auger bit and side handle; 1 1/4″ gauge block, laser, tape; 1/16″ nail plates; yellow 12/2; three 1-gang plastic new-work boxes, snap-in connectors, insulated staples, labels; eye and hearing protection.</p></div><div><h2>Check before part 3</h2>'+ul([
         'Each box inside its range, the measurement on the stud; counter outlets one height above the counter.',
         'Circuits 1 and 2 level, in their own holes, inside 24″ to 34″; nothing in the panel strip.',
         'Each cable labeled at both ends; 36″ coil at the panel.'
@@ -635,14 +635,14 @@
     return s1+s2;
   }
 
-  /* ---------- Go 3: south wall (sink) ---------- */
+  /* ---------- Part 3: south wall (sink) ---------- */
   function builderSouth(d,l){
-    const s1=page(d,l,'go3-boxes','Go 3 · South wall (sink): the split, the boxes and the cables','Cable A, 4 and 5 leave the panel bottom, share one row at about 30″, turn through the SE corner and run west behind the base cabinets.',
+    const s1=page(d,l,'go3-boxes','Part 3 · South wall (sink): the split, the boxes and the cables','Cable A, 4 and 5 leave the panel bottom, share one row at about 30″, turn through the SE corner and run west behind the base cabinets.',
       fig(splitPicture('south'),'Seen from the south wall: circuit 3 splits inside the panel, the owner’s decision; the panel enclosure is the junction, no new box.')+
       quote('all the circuits on this wall should do the same')+
       '<h2>Box placement</h2>'+placementSouth(d)+
-      '<h2>Cables in this go</h2>'+cableTable2(d,l)+'<p class="legend">The south wall elevation, with the row and where each box may move, is on sheet %ZONES%.</p>');
-    const s2=page(d,l,'go3-corner','Go 3 · South wall (sink): through the corner framing','Cable A, 4 and 5 turn from the fridge wall onto the south wall through the SE corner framing, staying level. This is the one corner page; it covers all three.',
+      '<h2>Cables in this part</h2>'+cableTable2(d,l)+'<p class="legend">The south wall elevation, with the row and where each box may move, is on sheet %ZONES%.</p>');
+    const s2=page(d,l,'go3-corner','Part 3 · South wall (sink): through the corner framing','Cable A, 4 and 5 turn from the fridge wall onto the south wall through the SE corner framing, staying level. This is the one corner page; it covers all three.',
       quote('we would probably best go horizontally even through the corner joist if possible')+
       fig(cornerSection(),'Plan view at the drilled row. Two holes, one from each wall, meet in the middle of the corner wood.')+
       '<h2>The corner steps</h2>'+cornerList()+
@@ -650,8 +650,8 @@
         'A corner is two or three studs plus blocking: 4 1/2″ to 6″ of old, hard wood.',
         'The drill can kick hard: brace your body, use the side handle.',
         'No notches in the corner: holes only.'
-      ])+note('If it cannot be drilled','<p>Stop. The owner decides how the cables reach the south wall. No notching, no reroute on your own.</p>','hold')+'</div><div>'+fig(holeNarrow(),'Every hole in this go.','fig-small')+'</div></div>');
-    const s3=page(d,l,'go3-zones','Go 3 · South wall (sink): why the boxes go where they go','The sink boxes are the owner’s main worry: placed to code, horizontal, each with its reason and its limits.',
+      ])+note('If it cannot be drilled','<p>Stop. The owner decides how the cables reach the south wall. No notching, no reroute on your own.</p>','hold')+'</div><div>'+fig(holeNarrow(),'Every hole in this part.','fig-small')+'</div></div>');
+    const s3=page(d,l,'go3-zones','Part 3 · South wall (sink): why the boxes go where they go','The sink boxes are the owner’s main worry: placed to code, horizontal, each with its reason and its limits.',
       quote('i’m most worried about the placement of the sink boxes')+quote('placed to be according to code. also make them horizontal')+
       ul([
         'The sink is set at 87″ from the SE corner (sink base 72″ to 102″); the cabinets leave no better layout. The owner: this is the best that fits.',
@@ -660,16 +660,16 @@
         'So both south counter outlets go left of the sink, on new blocking in the cover wall over the old pie-safe recess (26″ to 59″). If South 1 moves, recheck East 1 and South 2.'
       ])+
       fig(sinkZones(d),'South wall from inside, equal scale. Teal: the 30″ row; cable A rises to South 1 and South 2, 4 and 5 drop to the under-sink box. Dark marks: suggested spots. Light boxes: where each box can move and still meet code. Bars: which outlet covers which part of the counter. Brown dashed: the pipe at about 20″, to identify on site.'));
-    const s4=page(d,l,'go3-cables','Go 3 · South wall (sink): the row, choices and the check','How the cables leave the panel and share the row, what is set on site, the owner’s open choices, and what to bring.',
+    const s4=page(d,l,'go3-cables','Part 3 · South wall (sink): the row, choices and the check','How the cables leave the panel and share the row, what is set on site, the owner’s open choices, and what to bring.',
 
       '<div class="two even"><div><h2>Leaving the panel and the row</h2>'+ul([
         'Bottom knockouts, one snap-in connector each; drop in the panel’s bay to the row; never through the back. Cable A’s end waits in its 36″ coil.',
         'Row holes 3/4″ to 1″, centered; nail plates where a hole edge is within 1 1/4″ of a face and behind every cabinet back rail.'
       ])+'</div><div>'+note('Three cables share each hole: the check','<p>Cable A, 4 and 5. In a sealed hole (fire caulk at fire blocking) they are six current-carrying wires at 80%: 80% of 30 A leaves 12/2 24 A for its 20 A breaker; 80% of 25 A leaves 14/2 20 A for its 15 A breaker. Both pass. Never a fourth cable; no foam in the holes.</p>')+'</div></div>'+
-      '<h2>Field decisions in this go</h2>'+fieldRest(3)+
-      '<h2>Owner choices that touch this go</h2>'+ownerTable(3)+
+      '<h2>Field decisions in this part</h2>'+fieldRest(3)+
+      '<h2>Owner choices that touch this part</h2>'+ownerTable(3)+
       note('Disposal: two options, same rough-in','<p><strong>Option A</strong>: a disposal worked by an air push button by the faucet, in one 1 1/4″ hole placed at countertop templating. A thin air tube runs to a small control box under the sink; the control box plugs into the right outlet and the disposal plugs into it. No electricity at the button. <strong>Option B</strong>: no disposal; the right outlet stays a spare. No wall switch either way.</p>')+
-      '<div class="two even"><div><h2>Equipment & Supplies for go 3</h2><p>Right-angle drill, long nail-tolerant 1″ auger bit, side handle; gauge block, laser, tape, flashlight and a small mirror for the corner; nail plates and fire caulk; yellow 12/2 (cable A, 4) and white 14/2 (5); two 1-gang and one deep 2-gang plastic new-work box; 2×4 blocking; snap-in connectors, staples, pull string, labels; eye and hearing protection.</p></div><div><h2>Check before go 4</h2>'+ul([
+      '<div class="two even"><div><h2>Equipment & Supplies for part 3</h2><p>Right-angle drill, long nail-tolerant 1″ auger bit, side handle; gauge block, laser, tape, flashlight and a small mirror for the corner; nail plates and fire caulk; yellow 12/2 (cable A, 4) and white 14/2 (5); two 1-gang and one deep 2-gang plastic new-work box; 2×4 blocking; snap-in connectors, staples, pull string, labels; eye and hearing protection.</p></div><div><h2>Check before part 4</h2>'+ul([
         'Boxes inside their ranges, measured on the studs; South 1 and 2 at the East 1 and 2 height above the counter.',
         'Row level, holes centered, plates where needed; three cables per hole, loose around the corner.',
         'Under the sink: hots and neutrals of 4 and 5 apart and tagged. Labels at both ends.'
@@ -677,7 +677,7 @@
     return (s1+s2+s3+s4).split('%CORNER%').join(sheetOf(s2)).split('%ZONES%').join(sheetOf(s3));
   }
 
-  /* ---------- Go 4: west range wall ---------- */
+  /* ---------- Part 4: west range wall ---------- */
   const W_ZERO='north of the south step corner (the south end of the 66 1/4″ range bay)';
   function placementWest(d){
     const v=id=>dev(d,id),hd=v('HD-1');
@@ -701,25 +701,25 @@
   const RANGE_OPTIONS=()=>runPicture([['(a) AFCI breaker',[['Cabinet box','GFCI outlet'],['Range outlet','plain outlet']]],['(b) AFCI/GFCI',[['Cabinet box','covered junction'],['Range outlet','plain outlet']]]],null,'Range protection, two options: a GFCI outlet in the cabinet box, or an AFCI/GFCI breaker');
   const BUNDLE_CHECK=note('Cable B, 6 and 7 bundled: the derating check','<p>Where the three run together (the shared knockout, the top plate hole, any sealed attic hole) count six current-carrying wires and hold each to 80%: yellow 12/2 (cable B) still carries 24 A for its 20 A breaker; white 14/2 (6 and 7) still carries 20 A for its 15 A breaker. All three pass. No fourth cable joins them.</p>');
   function builderWest(d,l){
-    const s1=page(d,l,'go4-boxes','Go 4 · West range wall: the boxes','Facing west, the south step on the left. Every spot is measured '+W_ZERO+'; heights from the finished floor.',
+    const s1=page(d,l,'go4-boxes','Part 4 · West range wall: the boxes','Facing west, the south step on the left. Every spot is measured '+W_ZERO+'; heights from the finished floor.',
       fig(westElev(d),'West range wall from inside, equal scale. Light boxes: where each box may move. Dark marks: suggested spots. Teal: cables; dashed: the empty conduit for a future range.')+
       placementWest(d));
-    const s2=page(d,l,'go4-bundle','Go 4 · West range wall: the split and the attic run','Cable B, 6 and 7 leave the panel top together and stay together across the attic until each drops into its own stud bay.',
-      fig(splitPicture('range'),'Seen from the range wall: circuit 3 splits inside the panel; cable B goes up with 6 and 7. Cable A went in go 3.')+
+    const s2=page(d,l,'go4-bundle','Part 4 · West range wall: the split and the attic run','Cable B, 6 and 7 leave the panel top together and stay together across the attic until each drops into its own stud bay.',
+      fig(splitPicture('range'),'Seen from the range wall: circuit 3 splits inside the panel; cable B goes up with 6 and 7. Cable A went in part 3.')+
       fig(atticView(d),'From above, north up. Solid: the drilled diagonal, used where it is shorter. Dashed: along the joists.')+
       '<div class="two even"><div>'+BUNDLE_CHECK+'</div><div><h2>Attic holes</h2>'+ul([
         'At mid-height in each joist, at least 2″ from top and bottom; 1″ holes for the bundle (3/4″ for one cable), never wider than a third of the joist depth; out of the bearing ends.',
         'Mark a straight line first. Staple every 4 1/2′ where the bundle runs along a joist.',
         'Fire caulk in the top plate hole after the pull.'
       ])+'</div></div>');
-    const s3=page(d,l,'go4-cables','Go 4 · West range wall: the cables and the range options','Each cable from the panel to its boxes in order, and the two ways to protect the range circuit.',
-      fig(runPicture([['#3 B · 20 A · yellow 12/2',[['West 1','9″ north'],['West 2','57″ north']]],['#6 · 15 A · white 14/2',[['Cabinet box','62″, 15″ up'],['Range outlet','33″, 3″ up']]],['#7 · 15 A · white 14/2',[['Hood box','35 1/4″, 84 1/2″ up']]]],null,'Run picture of go 4: cable B, 6 and 7 from the panel to their boxes in order'),'Each cable, from the panel to its boxes in order.')+
+    const s3=page(d,l,'go4-cables','Part 4 · West range wall: the cables and the range options','Each cable from the panel to its boxes in order, and the two ways to protect the range circuit.',
+      fig(runPicture([['#3 B · 20 A · yellow 12/2',[['West 1','9″ north'],['West 2','57″ north']]],['#6 · 15 A · white 14/2',[['Cabinet box','62″, 15″ up'],['Range outlet','33″, 3″ up']]],['#7 · 15 A · white 14/2',[['Hood box','35 1/4″, 84 1/2″ up']]]],null,'Run picture of part 4: cable B, 6 and 7 from the panel to their boxes in order'),'Each cable, from the panel to its boxes in order.')+
       cableTable4(d,l)+
       fig(RANGE_OPTIONS(),'Range protection, owner choice, open. Both breakers 15 A. Suggested start: (a). In (a) the feed lands on LINE and the cable to the range outlet on LOAD.'));
-    const s4=page(d,l,'go4-check','Go 4 · West range wall: field decisions and the check','What is set on site in this go, the owner’s open choices, what to bring, and the check before the walls close.',
-      '<h2>Field decisions in this go</h2>'+fieldRest(4)+
-      '<h2>Owner choices that touch this go</h2>'+ownerTable(4)+
-      '<div class="two even"><div><h2>Equipment & Supplies for go 4</h2><p>Right-angle drill, 1″ nail-tolerant auger bit, also for the attic joists; gauge block, laser, tape; nail plates, fire caulk; yellow 12/2 (cable B), white 14/2 (6, 7); two 1-gang and one deep 1-gang plastic new-work box, one recessed 1-gang box; 1″ EMT, a covered metal box, pull string; a three-cable connector; staples, labels; eye and hearing protection.</p></div><div><h2>Check before the walls close</h2>'+ul([
+    const s4=page(d,l,'go4-check','Part 4 · West range wall: field decisions and the check','What is set on site in this part, the owner’s open choices, what to bring, and the check before the walls close.',
+      '<h2>Field decisions in this part</h2>'+fieldRest(4)+
+      '<h2>Owner choices that touch this part</h2>'+ownerTable(4)+
+      '<div class="two even"><div><h2>Equipment & Supplies for part 4</h2><p>Right-angle drill, 1″ nail-tolerant auger bit, also for the attic joists; gauge block, laser, tape; nail plates, fire caulk; yellow 12/2 (cable B), white 14/2 (6, 7); two 1-gang and one deep 1-gang plastic new-work box, one recessed 1-gang box; 1″ EMT, a covered metal box, pull string; a three-cable connector; staples, labels; eye and hearing protection.</p></div><div><h2>Check before the walls close</h2>'+ul([
         'Each box inside its range, measured from the step corner and written on the stud.',
         'The range outlet and gas shutoff checked against the Viking pocket.',
         'Cable B, 6 and 7 unbroken from panel to box: no attic box, no splice.',
@@ -728,11 +728,11 @@
     return s1+s2+s3+s4;
   }
   function guidedWest(d,l){
-    const s1=page(d,l,'g-go4-plan','Go 4 · West range wall','One go: circuit 3 cable B and circuits 6 and 7 leave the panel top together, cross the attic, and drop into the range wall. Set five boxes and one empty conduit.',
-      fig(splitPicture('range'),'Circuit 3 splits inside the panel: cable B goes up with 6 and 7. Cable A went in go 3.')+
+    const s1=page(d,l,'g-go4-plan','Part 4 · West range wall','One part: circuit 3 cable B and circuits 6 and 7 leave the panel top together, cross the attic, and drop into the range wall. Set five boxes and one empty conduit.',
+      fig(splitPicture('range'),'Circuit 3 splits inside the panel: cable B goes up with 6 and 7. Cable A went in part 3.')+
       fig(atticView(d),'From above, north up. Solid: the drilled diagonal, if it is shorter. Dashed: along the joists.')+
       '<div class="two even"><div><h2>The order</h2><ol><li>Find the gas pipe and the existing hood box.</li><li>Mark the boxes on tape.</li><li>Drill the top plate and the attic line.</li><li>Drill the two level runs.</li><li>Nail the boxes; run the conduit.</li><li>Pull, label and check.</li></ol></div><div>'+BUNDLE_CHECK+'</div></div>',true);
-    const s2=page(d,l,'g-go4-boxes','Go 4 · Set the range wall boxes','Face the range wall, the south step on your left. Measure along the wall '+W_ZERO+'.',
+    const s2=page(d,l,'g-go4-boxes','Part 4 · Set the range wall boxes','Face the range wall, the south step on your left. Measure along the wall '+W_ZERO+'.',
       fig(westElev(d),'Start at the dark mark; move only inside the light box.')+
       '<div class="two even"><div><h2>Boxes</h2>'+ul([
         '<strong>West 1</strong>, sideways. Start 9″, 8″ above the counter (44″ up).<br>Along the wall: 4″ to 14″.<br>Height: 6″ to 12″ above the counter.',
@@ -743,8 +743,8 @@
         '<strong>Hood box</strong>: already in, at 35 1/4″ (the hood centerline 33″ plus 2 1/4″), 84 1/2″ up. Leave it.',
         '<strong>Future range box</strong>: a covered metal box at about 42″, 6″ up, on empty 1″ metal conduit with a pull string. The range wires come later, stranded THHN/THWN-2, never Romex.'
       ])+'<h2>Owner choice, open: step wall</h2><p>'+OWNER[4].options+' Nothing on the range wall changes either way.</p></div></div>',true);
-    const s3=page(d,l,'g-go4-pull','Go 4 · Pull, label and check','Pull the three cables one at a time, then check the go.',
-      fig(runPicture([['#3 B · 20 A · yellow 12/2',[['West 1','9″ north'],['West 2','57″ north']]],['#6 · 15 A · white 14/2',[['Cabinet box','62″, 15″ up'],['Range outlet','33″, 3″ up']]],['#7 · 15 A · white 14/2',[['Hood box','35 1/4″, 84 1/2″ up']]]],null,'Run picture of go 4'),'Each cable, from the panel to its boxes in order.')+
+    const s3=page(d,l,'g-go4-pull','Part 4 · Pull, label and check','Pull the three cables one at a time, then check the part.',
+      fig(runPicture([['#3 B · 20 A · yellow 12/2',[['West 1','9″ north'],['West 2','57″ north']]],['#6 · 15 A · white 14/2',[['Cabinet box','62″, 15″ up'],['Range outlet','33″, 3″ up']]],['#7 · 15 A · white 14/2',[['Hood box','35 1/4″, 84 1/2″ up']]]],null,'Run picture of part 4'),'Each cable, from the panel to its boxes in order.')+
       '<div class="two even"><div><h2>Pull</h2>'+ul([
         'Out the panel top through one knockout and one top plate hole, all three together.',
         'Cable B: down into West 1; a second piece level at 44″ to West 2.',
@@ -757,11 +757,11 @@
         'Nail plates where a hole is close to a face; fire caulk in the top plate hole.',
         'Labels at both ends; conduit empty with a pull string.'
       ])+'<h2>Bring</h2><p>Right-angle drill, 1″ and 3/4″ bits, gauge block, nail plates, fire caulk, yellow 12/2, white 14/2, plastic new-work boxes, 1″ EMT, a covered metal box, staples, labels, eye and ear protection.</p></div></div>'+
-      '<h2>Decided on site in this go</h2>'+table(['What','Range','What sets the limit','Start at'],FIELD.filter(f=>f.go===4&&!f.box).map(f=>[f.what,f.range,f.governs,f.start])),true);
+      '<h2>Decided on site in this part</h2>'+table(['What','Range','What sets the limit','Start at'],FIELD.filter(f=>f.go===4&&!f.box).map(f=>[f.what,f.range,f.governs,f.start])),true);
     return s1+s2+s3;
   }
 
-  /* ---------- Go 6: before the walls close ---------- */
+  /* ---------- Part 6: before the walls close ---------- */
   const WALL_CHECKS=[
     ['Dining Subpanel','Bottom: 1, 2, 3 cable A, 4, 5. Top: the bundle (3 cable B, 6, 7), 11 to 14, two empty 1″ EMT','A snap-in connector in every knockout; each cable end coiled 36″ and labeled; top plate holes sealed with fire caulk; nothing screwed into the strip behind the panel'],
     ['Fridge wall','East 1, East 2, fridge outlet','Circuits 1 and 2 level in their own holes, 24″ to 34″, at least 2″ from the 30″ row; plates on close holes and behind the cabinet rails'],
@@ -770,7 +770,7 @@
     ['Attic','The bundle; Stage 2 runs to their junction boxes','The bundle unbroken: no attic box, no splice on the range-wall run; joist holes at mid-height, out of the bearing ends; guard strips by the hatch and walkway']
   ];
   function builderBeforeClose(d,l){
-    return page(d,l,'go6-check','Go 6 · Before the walls close','One walk of every wall with the plan in hand. Nothing is covered until each line below is true and photographed. The box map is on sheet 1; kitchen lights: see go 5.',
+    return page(d,l,'go6-check','Part 6 · Before the walls close','One walk of every wall with the plan in hand. Nothing is covered until each line below is true and photographed. The box map is on sheet 1; kitchen lights: see part 5.',
       '<h2>Wall by wall</h2>'+table(['Where','Boxes and cables','True before cover'],WALL_CHECKS)+
       '<div class="two even"><div><h2>On every wall</h2>'+ul([
         'Each box center inside its range, the measurement written on the stud beside it.',
@@ -784,11 +784,11 @@
         'The SE corner holes, the panel top and bottom, the attic bundle at the top plate.',
         'Photos named by wall and box, kept with the plan.'
       ])+note('What stops the cover','<p>A box outside its range, a hole without a needed plate, a spliced bundle, or a cable without a label. Fix it first; the owner decides anything outside a range.</p>','hold')+'</div></div>'+
-      '<p><strong>After close-in (go 7)</strong>: devices, plates, breakers on, and the tests. Nothing is connected at the panel before then. <span class="legend"><strong>Bring</strong>: the plan, a tape, a marker, a flashlight, a phone camera, spare labels and nail plates.</span></p>');
+      '<p><strong>After close-in (part 7)</strong>: devices, plates, breakers on, and the tests. Nothing is connected at the panel before then. <span class="legend"><strong>Bring</strong>: the plan, a tape, a marker, a flashlight, a phone camera, spare labels and nail plates.</span></p>');
   }
   function guidedBeforeClose(d,l){
-    return page(d,l,'g-go6-check','Go 6 · Before the walls close','Walk every wall with this page. Tick each line; photograph each box with a tape in the shot.',
-      fig(overviewPlan(d),'Every box from go 2 to go 4. Kitchen lights: see go 5.')+
+    return page(d,l,'g-go6-check','Part 6 · Before the walls close','Walk every wall with this page. Tick each line; photograph each box with a tape in the shot.',
+      fig(overviewPlan(d),'Every box from part 2 to part 4. Kitchen lights: see part 5.')+
       '<div class="two even"><div><h2>Wall by wall</h2>'+ul(WALL_CHECKS.map(w=>'☐ <strong>'+w[0]+'</strong>: '+w[2]+'.'))+'</div><div><h2>Every wall</h2>'+ul([
         '☐ Each box inside its range, the measurement on the stud.',
         '☐ The six counter outlets one height above the counter, horizontal.',
@@ -799,7 +799,7 @@
       ])+'<h2>If something is wrong</h2><p>Do not cover it. Fix it, or ask the owner if it is outside a range.</p></div></div>',true);
   }
 
-  /* ---------- Go 7: devices after close-in: one table for every device ---------- */
+  /* ---------- Part 7: devices after close-in: one table for every device ---------- */
   const DEVICES=[
     ['East 1','#1','20 A GFCI outlet','Pigtail: the feed and the cable on to East 2 share LINE','Horizontal'],
     ['East 2','#1','20 A GFCI outlet','LINE only','Horizontal; last on circuit 1'],
@@ -814,25 +814,25 @@
     ['Range outlet','#6','Plain 15 A outlet','Direct','Recessed, inside the Viking pocket'],
     ['Hood','#7','Hood wired straight in','From the existing hood box into the hood’s wiring box','Handle lock on breaker 7'],
     ['Future range box','None','Blank cover','None','Conduit stays empty'],
-    ['Kitchen lights','#8','See go 5','—','—']
+    ['Kitchen lights','#8','See part 5','—','—']
   ];
   const deviceTable=()=>table(['Device','Circuit','What goes in','Connection','Anything unusual'],DEVICES);
   const DEVICE_RULES=[
     'Every outlet tamper-resistant. Every GFCI outlet wired on LINE only: its LOAD stays taped, except the cabinet box in option (a).',
-    'Breakers in the go 1 order. Circuit 3: cable A and cable B join one pigtail to breaker 3.',
-    'Test after the breakers are on: each GFCI outlet trips and resets; each AFCI breaker trips with its test button; the hood runs; the panel directory written to the go 1 order.'
+    'Breakers in the part 1 order. Circuit 3: cable A and cable B join one pigtail to breaker 3.',
+    'Test after the breakers are on: each GFCI outlet trips and resets; each AFCI breaker trips with its test button; the hood runs; the panel directory written to the part 1 order.'
   ];
   function builderDevices(d,l){
-    return page(d,l,'go7-devices','Go 7 · Devices after close-in','Every kitchen device in one table, then the breakers and the tests.',
+    return page(d,l,'go7-devices','Part 7 · Devices after close-in','Every kitchen device in one table, then the breakers and the tests.',
       deviceTable()+
       '<div class="two even"><div><h2>For every device</h2>'+ul(DEVICE_RULES)+'</div><div><h2>Plates and finish</h2>'+ul([
         'Plates horizontal on the six counter outlets; plain plates elsewhere.',
         'Range wall: plate tight to the tile; no gap behind it.',
         'Fridge and range: check each appliance plugs in and pushes back flush.'
-      ])+'<h2>Bring</h2><p>The devices and plates in the go 8 takeoff, a GFCI tester, a voltage tester, labels, the panel directory card.</p></div></div>');
+      ])+'<h2>Bring</h2><p>The devices and plates in the part 8 takeoff, a GFCI tester, a voltage tester, labels, the panel directory card.</p></div></div>');
   }
   function guidedDevices(d,l){
-    return page(d,l,'g-go7-devices','Go 7 · Devices after close-in','Put in every device from the table, turn the breakers on, then test.',
+    return page(d,l,'g-go7-devices','Part 7 · Devices after close-in','Put in every device from the table, turn the breakers on, then test.',
       deviceTable()+
       '<div class="two even"><div><h2>Remember</h2>'+ul(DEVICE_RULES)+'</div><div><h2>Check</h2>'+ul([
         '☐ Every device from the table in, plates on.',
@@ -843,11 +843,11 @@
       ])+'</div></div>',true);
   }
 
-  /* ---------- Go 8: decisions, models and manuals, and the takeoff ---------- */
+  /* ---------- Part 8: decisions, models and manuals, and the takeoff ---------- */
   const OWNER_SHORT={'Outlet on the north (entry) wall':'One outlet, or none where cabinets cover the wall','Disposal':'A disposal on an air push button, or none','Dishwasher model':'A 24″ finished-front model, still to choose','Range protection':'A GFCI outlet in the cabinet box (suggested), or an AFCI/GFCI breaker','Outlet on the step wall':'One outlet near the step corner, or none'};
-  const ownerShort=()=>table(['Choice','The options, in short','Go'],OWNER.map(o=>[o.what,OWNER_SHORT[o.what]||o.options,String(o.go)]));
+  const ownerShort=()=>table(['Choice','The options, in short','Part'],OWNER.map(o=>[o.what,OWNER_SHORT[o.what]||o.options,String(o.go)]));
   const DECIDED=[
-    ['Panel order','Dining Subpanel spaces 1 to 20 in the go 1 order, no gaps','1'],
+    ['Panel order','Dining Subpanel spaces 1 to 20 in the part 1 order, no gaps','1'],
     ['Two stages','Stage 1 the kitchen; Stage 2 (11 to 14) pulled now, capped in attic boxes','1'],
     ['Circuit 3','Splits in the panel: cable A to the south wall, cable B up with 6 and 7','1, 3, 4'],
     ['Range-wall bundle','3 cable B, 6 and 7 unbroken across the attic; no south or west kitchen attic box','4'],
@@ -860,7 +860,7 @@
     ['Future 240 V range','No cable now; later through a spare 1″ EMT and the range-wall conduit, stranded THHN/THWN-2, never Romex','1, 4']
   ];
   const MODELS=[
-    ['Range','Viking VGCC5304BSS, 30″ gas','Installation manual','Its own circuit; the low rear pocket for the outlet and the gas shutoff; the manual advises against a GFCI breaker (protection is still the owner’s choice, go 4)'],
+    ['Range','Viking VGCC5304BSS, 30″ gas','Installation manual','Its own circuit; the low rear pocket for the outlet and the gas shutoff; the manual advises against a GFCI breaker (protection is still the owner’s choice, part 4)'],
     ['Hood','Zephyr Savona ZSA-E30AS, 30″ wall chimney','Installation manual and spec sheet','Wired straight in from the hood box; the chimney cover space the cable runs in'],
     ['Fridge','Haier QJS15HYRFS, 28″ counter depth','Owner and installation manual (p. 8); dimension sheet','Its own grounded outlet, no extension cord, 2″ gap at the back'],
     ['Dishwasher','24″ finished front; model open','When chosen','Cord reach to the left under-sink outlet'],
@@ -890,8 +890,8 @@
     return table(['Circuit','Cable','From and to','Plan length'],t.rows.concat([
       ['Yellow 12/2, total','','Circuits 1 to 4','about '+t.y+' ft; with 15% waste '+withWaste(t.y)+' ft'],
       ['White 14/2, total','','Circuits 5 to 7','about '+t.w+' ft; with 15% waste '+withWaste(t.w)+' ft'],
-      ['#8 kitchen lights','White 14/2','See go 5','—']
-    ]))+'<p class="legend">Plan lengths come from the drawing; check each against a pull string before cutting. Stage 2 cables (11 to 14) are in go 1.</p>';
+      ['#8 kitchen lights','White 14/2','See part 5','—']
+    ]))+'<p class="legend">Plan lengths come from the drawing; check each against a pull string before cutting. Stage 2 cables (11 to 14) are in part 1.</p>';
   }
   const PARTS=[
     ['Breakers','20 A AFCI ×3 (1, 3, 4); 20 A AFCI/GFCI ×1 (2); 15 A AFCI ×2 (5, 7); for 6, 15 A AFCI (a) or 15 A AFCI/GFCI (b); one handle lock (7)'],
@@ -900,52 +900,52 @@
     ['Wall boxes','1-gang plastic new-work ×6 (counter outlets); 1-gang flush ×1 (fridge); deep 1-gang ×1 (cabinet box); recessed 1-gang ×1 (range outlet); deep 2-gang ×1 (under the sink); hood box: none, it stays'],
     ['Future range','1″ EMT from the attic down the range wall (length on site), connectors and straps, one metal box with a blank cover, pull string'],
     ['Plates','Horizontal plates ×6; plain plates for the rest'],
-    ['Small parts','Snap-in connectors at every box entry (15) and the panel count in go 1; nail plates, fire caulk, staples, labels']
+    ['Small parts','Snap-in connectors at every box entry (15) and the panel count in part 1; nail plates, fire caulk, staples, labels']
   ];
   const partsTable=()=>table(['Part','Count'],PARTS);
   function builderReference(d,l){
-    const s1=page(d,l,'go8-decisions','Go 8 · Decisions, models and manuals','What is decided, what is still the owner’s, and the appliances and parts whose manuals set the plan.',
-      '<h2>Decided</h2>'+table(['Decision','What it is','Go'],DECIDED)+
-      '<h2>Owner choices still open</h2>'+ownerShort()+'<p class="legend">Each is drawn as options in its go; the rough-in there goes in either way.</p>'+
+    const s1=page(d,l,'go8-decisions','Part 8 · Decisions, models and manuals','What is decided, what is still the owner’s, and the appliances and parts whose manuals set the plan.',
+      '<h2>Decided</h2>'+table(['Decision','What it is','Part'],DECIDED)+
+      '<h2>Owner choices still open</h2>'+ownerShort()+'<p class="legend">Each is drawn as options in its part; the rough-in there goes in either way.</p>'+
       '<h2>Models and manuals</h2>'+modelsTable());
-    const s2=page(d,l,'go8-takeoff','Go 8 · Cable and parts takeoff','Every kitchen cable by circuit and the parts count for circuits 1 to 7. Check stock on hand before ordering.',
+    const s2=page(d,l,'go8-takeoff','Part 8 · Cable and parts takeoff','Every kitchen cable by circuit and the parts count for circuits 1 to 7. Check stock on hand before ordering.',
       '<h2>Cable, by circuit</h2>'+cableTakeoff(d)+
       '<h2>Parts</h2>'+partsTable()+
-      '<p class="legend">Every field decision, with its start, is listed on sheet 2 and in full in its go.</p>');
+      '<p class="legend">Every field decision, with its start, is listed on sheet 2 and in full in its part.</p>');
     return s1+s2;
   }
   function guidedReference(d,l){
-    const s1=page(d,l,'g-go8-models','Go 8 · Appliance models and manuals','Which appliances and parts this plan was drawn for, and what each manual sets. Keep the manuals with the plan.',
+    const s1=page(d,l,'g-go8-models','Part 8 · Appliance models and manuals','Which appliances and parts this plan was drawn for, and what each manual sets. Keep the manuals with the plan.',
       modelsTable()+
-      '<h2>Still the owner’s choice</h2>'+ul(OWNER.map(o=>'<strong>'+o.what+'</strong> (go '+o.go+'): '+(OWNER_SHORT[o.what]||o.options)))+
+      '<h2>Still the owner’s choice</h2>'+ul(OWNER.map(o=>'<strong>'+o.what+'</strong> (part '+o.go+'): '+(OWNER_SHORT[o.what]||o.options)))+
       '<h2>Decided</h2>'+ul(DECIDED.map(x=>'<strong>'+x[0]+'</strong>: '+x[1]+'.')),true);
-    const s2=page(d,l,'g-go8-takeoff','Go 8 · Cable and parts takeoff','How much cable each circuit takes, and the parts count for the kitchen.',
+    const s2=page(d,l,'g-go8-takeoff','Part 8 · Cable and parts takeoff','How much cable each circuit takes, and the parts count for the kitchen.',
       '<h2>Cable for each circuit</h2>'+cableTakeoff(d)+
       '<h2>Parts</h2>'+partsTable(),true);
     return s1+s2;
   }
 
-  /* ---------- Guided Plan: one step per go ---------- */
+  /* ---------- Guided Plan: one step per part ---------- */
   function guidedGo0(d,l){
-    const s1=page(d,l,'g-go0-design','Go 0 · What you are building','Before any drilling: what the finished kitchen electrical is, its parts, and the order of the work.',
+    const s1=page(d,l,'g-go0-design','Part 0 · What you are building','Before any drilling: what the finished kitchen electrical is, its parts, and the order of the work.',
       fig(overviewPlan(d),'The finished kitchen, north up. Squares are boxes; circles are ceiling lights.')+
       '<div class="two even"><div><h2>The parts</h2>'+ul([
         'The <strong>Dining Subpanel</strong> sits on the dining side of the fridge wall. Every kitchen cable starts there.',
         'Six <strong>counter outlets</strong>, each a GFCI outlet (Test and Reset buttons), sideways, 8″ above the counter.',
         'Two GFCI outlets under the sink: dishwasher and disposal.',
         'Plain outlets behind the fridge and behind the range; the hood wired straight in.'
-      ])+'</div><div><h2>How the work is grouped</h2><p>One step per go.</p><ol>'+GOES.filter(g=>g[0]!=='Later').map(g=>'<li value="'+g[0]+'"><strong>'+g[1]+'</strong>: '+(g[2]==='Separate pages'?'separate pages':g[3])+'</li>').join('')+'</ol></div></div>'+
+      ])+'</div><div><h2>How the work is grouped</h2><p>One step per part.</p><ol>'+GOES.filter(g=>g[0]!=='Later').map(g=>'<li value="'+g[0]+'"><strong>'+g[1]+'</strong>: '+(g[2]==='Separate pages'?'separate pages':g[3])+'</li>').join('')+'</ol></div></div>'+
       '<p><strong>Cable for each circuit</strong>: '+[1,2,3,4,5,6,7,8].map(n=>'#'+n+' '+B.wirePill(d,n,l).replace(' Cu NM-B',' cable ('+(n<=4?'20':'15')+' A)')).join(' · ')+'</p>',true);
     const fl=FIELD.slice().sort((p,q)=>p.go-q.go).map(f=>[String(f.go),f.what,f.brief||f.start]),h=Math.ceil(fl.length/2);
-    const s2=page(d,l,'g-go0-start','Go 0 · Before you start','Set your zero, your floor reference and your boxes. Every later step uses them.',
+    const s2=page(d,l,'g-go0-start','Part 0 · Before you start','Set your zero, your floor reference and your boxes. Every later step uses them.',
       '<div class="two even"><div><h2>1. Find your starting corner</h2><p>Enter from the hall and face the sink. The inside southeast corner, where the two cabinet runs meet, is where you measure the fridge wall and the south wall from. Write “SE 0” on tape on both walls.</p><h2>2. Set your floor reference</h2><p>The finished floor is not down yet. Measure a sample of the whole build-up (about ¾″): that is t. Mark from the bare subfloor at plan height plus t: a box at 44″ is marked at 44 ¾″.</p></div><div><h2>3. Know your boxes</h2><p>Every new box is a <strong>plastic new-work box</strong>, nailed to a stud or blocking. A plastic <strong>snap-in connector</strong> holds each cable where it enters or leaves.</p><h2>Field tip</h2><p>A spot shown with a range is yours to set on site, inside that range. Start at the suggested spot; move only if something is in the way.</p></div></div>'+
       fig(floorSection(),'Plan heights are above the finished floor.','fig-mid')+
-      '<h2>Spots you set on site</h2><div class="two even"><div>'+table(['Go','What','Start at'],fl.slice(0,h))+'</div><div>'+table(['Go','What','Start at'],fl.slice(h))+'</div></div>'+
+      '<h2>Spots you set on site</h2><div class="two even"><div>'+table(['Part','What','Start at'],fl.slice(0,h))+'</div><div>'+table(['Part','What','Start at'],fl.slice(h))+'</div></div>'+
       '<p class="legend"><strong>Bring</strong>: two tapes, a cross-line laser, painter’s tape, a marker, a floor sample.</p>',true);
     return s1+s2;
   }
   function guidedFridge(d,l){
-    const s1=page(d,l,'g-go2-boxes','Go 2 · Fridge wall: set the boxes and runs','Face the fridge wall. Measure along the wall from the SE corner on your right, and up from the counter for the counter outlets.',
+    const s1=page(d,l,'g-go2-boxes','Part 2 · Fridge wall: set the boxes and runs','Face the fridge wall. Measure along the wall from the SE corner on your right, and up from the counter for the counter outlets.',
       fig(eastZones(d),'Start at the dark mark. Move only inside the light box or the tan band.')+
       '<div class="two even"><div><h2>Boxes</h2>'+ul([
         '<strong>East 1</strong>, sideways. Start 10″ from the corner, 8″ above the counter (44″ up).<br>Along the wall: 4″ to 18″ from the corner.<br>Height: 6″ to 12″ above the counter (42″ to 48″ up).',
@@ -954,11 +954,11 @@
       ])+'</div><div><h2>Runs</h2>'+ul([
         '<strong>Circuit 1</strong>: start 34″ up. Panel bay south to East 1; a second cable from East 1 back north under the panel to East 2.',
         '<strong>Circuit 2</strong>: start 24″ up. Panel bay north to the fridge box.',
-        'Either may move between 24″ and 34″, behind the base cabinets. Stay 2″ from the go 3 row at 30″ and out of the panel strip.',
+        'Either may move between 24″ and 34″, behind the base cabinets. Stay 2″ from the part 3 row at 30″ and out of the panel strip.',
         'A 1″ hole in the middle of each stud; gauge block on both faces; closer than 1 1/4″, a steel nail plate.'
       ])+'<h2>Why</h2><p>Code: no counter point more than 24″ from an outlet, and no box more than 20″ above the counter. Fridge manual: its own grounded outlet, no extension cord.</p></div></div>',true);
-    const s2=page(d,l,'g-go2-pull','Go 2 · Fridge wall: pull, label and check','Pull both cables one at a time and check the go before moving on.',
-      fig(runPicture([['#1 · 20 A · yellow 12/2',[['East 1','10″ north'],['East 2','45″ north']]],['#2 · 20 A · yellow 12/2',[['Fridge outlet','78″ north']]]],null,'Run picture of go 2'),'Each cable, from the panel to its boxes in order.')+
+    const s2=page(d,l,'g-go2-pull','Part 2 · Fridge wall: pull, label and check','Pull both cables one at a time and check the part before moving on.',
+      fig(runPicture([['#1 · 20 A · yellow 12/2',[['East 1','10″ north'],['East 2','45″ north']]],['#2 · 20 A · yellow 12/2',[['Fridge outlet','78″ north']]]],null,'Run picture of part 2'),'Each cable, from the panel to its boxes in order.')+
       '<div class="two even"><div><h2>Pull</h2>'+ul([
         'Leave the panel through bottom knockouts, each cable in a snap-in connector. Never through the back of the panel.',
         'Circuit 1: panel to East 1, then a second cable East 1 to East 2.',
@@ -970,20 +970,20 @@
         'Nail plates where a hole is close to a face, and behind the cabinet rails.',
         'Nothing in the panel strip.'
       ])+'<h2>Bring</h2><p>Right-angle drill, 1″ nail-tolerant bit, gauge block, nail plates, yellow 12/2, three 1-gang plastic new-work boxes, snap-in connectors, staples, labels, eye and ear protection.</p></div></div>'+
-      '<h2>Decided on site in this go</h2>'+table(['What','Range','What sets the limit','Start at'],FIELD.filter(f=>f.go===2&&!f.box).map(f=>[f.what,f.range,f.governs,f.start])),true);
+      '<h2>Decided on site in this part</h2>'+table(['What','Range','What sets the limit','Start at'],FIELD.filter(f=>f.go===2&&!f.box).map(f=>[f.what,f.range,f.governs,f.start])),true);
     return s1+s2;
   }
   function guidedSouth(d,l){
-    const s1=page(d,l,'g-go3-plan','Go 3 · South wall (sink)','One go: circuit 3 cable A and circuits 4 and 5 leave the panel bottom, share one row of holes at about 30″, go through the SE corner and west behind the base cabinets. Set the three sink wall boxes.',
-      fig(splitPicture('south'),'Circuit 3 splits inside the panel: cable A comes this way; cable B goes up with 6 and 7 in go 4.')+
+    const s1=page(d,l,'g-go3-plan','Part 3 · South wall (sink)','One part: circuit 3 cable A and circuits 4 and 5 leave the panel bottom, share one row of holes at about 30″, go through the SE corner and west behind the base cabinets. Set the three sink wall boxes.',
+      fig(splitPicture('south'),'Circuit 3 splits inside the panel: cable A comes this way; cable B goes up with 6 and 7 in part 4.')+
       quote('all the circuits on this wall should do the same')+
       '<div class="two even"><div><h2>The order</h2><ol><li>Identify every pipe.</li><li>Mark the three boxes on tape.</li><li>Drill the row along the fridge wall.</li><li>Drill through the corner.</li><li>Drill the row along the south wall.</li><li>Nail the boxes.</li><li>Pull, label and check.</li></ol></div><div><h2>Before you drill</h2>'+ul([
         'Every pipe found and named; an unknown pipe treated as gas.',
         'Laser line at 30″ above the finished floor (30 ¾″ above bare wood). Range 28″ to 32″, below the boxes and clear of the pipe at about 20″; keep one height.',
-        'The go 2 holes for circuits 1 and 2 found: stay 2″ away.',
+        'The part 2 holes for circuits 1 and 2 found: stay 2″ away.',
         'Brace, siding depth and nails checked at the corner; eye protection on.'
       ])+'</div></div>',true);
-    const s2=page(d,l,'g-go3-corner','Go 3 · Drill the row and the corner','One row of holes carries cable A, 4 and 5 through the SE corner framing. Follow every corner step.',
+    const s2=page(d,l,'g-go3-corner','Part 3 · Drill the row and the corner','One row of holes carries cable A, 4 and 5 through the SE corner framing. Follow every corner step.',
       quote('we would probably best go horizontally even through the corner joist if possible')+
       fig(cornerSection(),'The corner from above: two holes meet in the middle.')+
       '<h2>The corner steps</h2>'+cornerList()+
@@ -992,7 +992,7 @@
         'Gauge block on both faces; closer than 1 1/4″, a steel nail plate.',
         'Fridge wall: stay clear of the panel strip, 13″ to 27 1/2″ from the corner and from 53″ up.'
       ])+note('If it cannot be drilled','<p>Stop and tell the owner. She decides; no notching, no new route.</p>','hold')+'<p><strong>Check</strong>: a string pulls through the corner without binding.</p></div><div>'+fig(holeNarrow(),'One hole, on the side of the stud.','fig-small')+'</div></div>',true);
-    const s3=page(d,l,'g-go3-sink','Go 3 · Set the sink wall boxes','Face the south wall. Measure along the wall from the SE corner on your left, and up from the counter. These boxes need the most care.',
+    const s3=page(d,l,'g-go3-sink','Part 3 · Set the sink wall boxes','Face the south wall. Measure along the wall from the SE corner on your left, and up from the counter. These boxes need the most care.',
       quote('i’m most worried about the placement of the sink boxes')+quote('placed to be according to code. also make them horizontal')+
       fig(sinkZones(d),'Facing the south wall, SE corner on your left. Teal: the row and the cables. Start at the dark mark; move only inside the light box.')+
       '<div class="two even"><div><h2>Set them</h2>'+ul([
@@ -1000,7 +1000,7 @@
         '<strong>South 2</strong>, sideways. Start 55″, 8″ above the counter.<br>Along the wall: 48″ to 58″.<br>Height: 6″ to 12″ above the counter.',
         '<strong>Under-sink box</strong>, a deep 2-gang box inside the sink base. Start 76″, 15″ up.<br>Along the wall: 74″ to 82″, never behind the dishwasher.<br>Height: 14″ to 20″ up.'
       ])+'</div><div><h2>Field tip</h2><p>If South 1 has to move toward 38″, move East 1 toward the corner so the two still add up to 48″ or less.</p><h2>Why</h2><p>Code: no counter point more than 24″ from an outlet, no box more than 20″ above the counter.</p></div></div>',true);
-    const s4=page(d,l,'g-go3-pull','Go 3 · Why here, then pull, label and check','Why the boxes can only go here, then pull the three cables one at a time and check the go.',
+    const s4=page(d,l,'g-go3-pull','Part 3 · Why here, then pull, label and check','Why the boxes can only go here, then pull the three cables one at a time and check the part.',
       fig(sinkPhoto(),'Facing south, before cover. The marks are approximate; the tape decides.','fig-mid')+
       ul([
         'The sink is set at 87″; the cabinets leave no better layout. Nothing fits under the window.',
