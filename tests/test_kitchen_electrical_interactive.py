@@ -182,6 +182,7 @@ class InteractivePlanBrowserTests(unittest.IsolatedAsyncioTestCase):
     async def test_drag_and_slider_stay_in_sync(self):
         await self.open("fridge")
         handle = self.page.locator('.ke-handle[data-key="E1"]')
+        await handle.scroll_into_view_if_needed()
         box = await handle.bounding_box()
         cx, cy = box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
         # East wall is face on with the SE corner on the right: dragging left moves East 1 north, away from the corner.
