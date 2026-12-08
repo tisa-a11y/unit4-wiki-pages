@@ -88,9 +88,9 @@
 
     var cabinets = [
       { id: "W-B1", wall: "West", start: 0, w: 18, d: 24, status: "locked",
-        en: "West Left Base Cabinet (Essex Green)",
-        es: "Gabinete Bajo Izquierdo Oeste (Essex Green)",
-        ru: "Западная левая нижняя тумба (Essex Green)",
+        en: "West Left Base Cabinet (Prefinished)",
+        es: "Gabinete Bajo Izquierdo Oeste (Prefinished)",
+        ru: "Западная левая нижняя тумба (Prefinished)",
         noteEn: "Starts at South Step Corner (0\"). Left chase duct is dedicated to kitchen hood only (confirm 6\" min).",
         noteEs: "Inicia en esquina escalonada Sur (0\"). El ducto izquierdo es exclusivo de campana (confirmar 6\" mín.).",
         noteRu: "Отсчёт от южного выступа (0\"). Левая шахта — отдельный канал вытяжки кухни (мин. 6\")." },

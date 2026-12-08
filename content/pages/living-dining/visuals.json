@@ -1,19 +1,12 @@
 {
-  "en": "Pictures",
-  "es": "Imágenes",
-  "noteEn": "The Subpanel sits in the upper-left moulding frame on the dining wall.",
-  "noteEs": "El Subtablero queda en el marco de moldura superior izquierdo del muro del comedor.",
   "items": [
     {
-      "img": "./wiki-images/living-dining-d04-concept-en.jpg",
-      "imgEs": "./wiki-images/living-dining-d04-concept-es.jpg",
-      "href": "./wiki-images/living-dining-d04-concept-en.jpg",
-      "hrefEs": "./wiki-images/living-dining-d04-concept-es.jpg",
-      "en": "Subpanel wall with mouldings",
-      "es": "Muro del Subtablero con molduras",
-      "ru": "Стена Щитка столовой с настенными молдингами"
+      "img": "./wiki-images/2026-11-23_U4_floor-plan-proof_EN.png",
+      "imgEs": "./wiki-images/2026-11-23_U4_floor-plan-proof_ES.png",
+      "en": "Living Room and Dining Room boundaries, pocket doors and Dining Subpanel wall.",
+      "es": "Límites de Sala y Comedor, puertas corredizas y muro del Dining Subpanel.",
+      "ru": "Границы гостиной и столовой, раздвижные двери и стена Dining Subpanel.",
+      "uncropped": true
     }
-  ],
-  "ru": "Изображения",
-  "noteRu": "Щиток столовой располагается в верхней левой рамке молдинга на стене столовой."
+  ]
 }

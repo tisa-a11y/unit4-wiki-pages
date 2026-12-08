@@ -104,13 +104,13 @@ var DEFAULT_OPEN_DECISIONS = [
     "questionEs": "Definir espesor del piso terminado de cocina y paleta de colores y brillos de la unidad",
     "why": "Kitchen finished floor thickness (+t, provisional 3/4 in.) shifts every bare-subfloor layout mark for base cabinets, range pocket, and hood hanging screws.",
     "whyEs": "El espesor del piso terminado de cocina (+t, provisional 3/4 pulg.) ajusta todas las marcas sobre subpiso para gabinetes, estufa y tornillos de campana.",
-    "options": "Palette candidates under review: Benjamin Moore Essex Green (HC-188) on kitchen lowers, Sherwin-Williams Urbane Bronze (SW 7048), Benjamin Moore Pale Oak (OC-20), and Chantilly Lace (OC-65).",
-    "optionsEs": "Colores en revisión: Benjamin Moore Essex Green (HC-188) en gabinetes bajos de cocina, Sherwin-Williams Urbane Bronze (SW 7048), Benjamin Moore Pale Oak (OC-20) y Chantilly Lace (OC-65).",
+    "options": "Palette candidates under review: prefinished factory color on kitchen cabinets (selection open), Sherwin-Williams Urbane Bronze (SW 7048), Benjamin Moore Pale Oak (OC-20), and Chantilly Lace (OC-65).",
+    "optionsEs": "Colores en revisión: acabado prefabricado de fábrica en gabinetes de cocina (tono por elegir), Sherwin-Williams Urbane Bronze (SW 7048), Benjamin Moore Pale Oak (OC-20) y Chantilly Lace (OC-65).",
     "johnInput": "Keep bare-subfloor (+t) marks labeled with the active floor allowance until the final kitchen flooring thickness is locked.",
     "johnInputEs": "Mantener las marcas sobre subpiso (+t) rotuladas con el espesor provisional hasta confirmar el piso final de cocina.",
     "questionRu": "Выбрать толщину чистового пола кухни, а также цвета и степень блеска краски по квартире",
     "whyRu": "Толщина чистового пола кухни (+t, предварительно 3/4 дюйма) определяет все отметки от чернового пола для тумб, газовой ниши и крепежа вытяжки.",
-    "optionsRu": "Цвета на рассмотрении: Benjamin Moore Essex Green (HC-188) для нижних тумб кухни, Sherwin-Williams Urbane Bronze (SW 7048), Benjamin Moore Pale Oak (OC-20) и Chantilly Lace (OC-65).",
+    "optionsRu": "Цвета на рассмотрении: заводская отделка кухонных шкафов (цвет выбирается), Sherwin-Williams Urbane Bronze (SW 7048), Benjamin Moore Pale Oak (OC-20) и Chantilly Lace (OC-65).",
     "johnInputRu": "Подписывать все отметки от чернового пола (+t) с указанием принятого припуска до утверждения чистового покрытия кухни."
   },
   {

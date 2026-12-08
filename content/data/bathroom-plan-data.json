@@ -7,8 +7,8 @@
   "governing_spec": "bathroom/SPEC.md",
   "base_rev": "rev-20261130-bath-r6",
   "title": {
-    "en": "Unit 4 Bathroom Canonical Room Master Spec & 3 Single-Trade Wall-by-Wall Plans (Rev R5 — Includes Hallway H1 on Open Bath Wall -> JB-BATH)",
-    "es": "Especificación Maestra del Baño Unidad 4 y 3 Planes por Muro y Especialidad (Rev R5 — Incluye Pasillo H1 en Muro Abierto -> JB-BATH)"
+    "en": "Unit 4 Bathroom Canonical Room Master Spec & 3 Single-Trade Wall-by-Wall Plans (Rev R4)",
+    "es": "Especificación Maestra del Baño Unidad 4 y 3 Planes por Muro y Especialidad (Rev R4)"
   },
   "status": "LOCKED_DESIGN_WITH_PRE_TILE_WINDOW_AND_TAPE_GATES",
   "registered_live": true,
@@ -1540,7 +1540,7 @@
   },
   "module_id": "unit4-bathroom-tile-plan",
   "bead_id": "unit4-u0l",
-  "revision": "2026-12-07-bath-split-r5",
+  "revision": "2026-11-30-bath-split-r4",
   "revision_label": "Rev R4 · One-Room-JSON -> 3 Single-Trade One-Wall-Per-Page Printable Packets (Electrical BE-01..04 · Tile BT-01..04 · Wainscot BW-01..05)",
   "updated_at": "2026-11-30T17:10:00-08:00",
   "author": "@ag-unit-4-specialists (antigravity:conv:83beabda)",
@@ -2876,8 +2876,16 @@
     "circuit_id": "C13",
     "architecture": "Rev R9 Option 2 Wall-Reset Hybrid (Zero Double-GFCI)",
     "breaker": "Eaton BR120 (20A 1-Pole Standard Thermal-Magnetic — AFCI-Exempt per 2025 CEC 210.12(B))",
-    "cable": "100% YELLOW 12/2 Cu NM-B (~152 ft net / ~175 ft gross across 7 runs incl. Hallway H1 open-wall drop)",
-    "attic_jbox": "JB-BATH: 4-11/16 in x 4-11/16 in x 2-1/8 in deep square metal box (42.0 cu in, CEC 314.16 PASS: 5x 12/2 = 25.31 / 42.0 cu in, 16.69 cu in spare) @ 36 in E x 44 in S w/ external 3/8 in NM clamps, blank cover, ground-screw pigtail, and 4x Wago 221-415 + 6 in #12 bare jumper (1x 221-415 for 5 Blacks, 1x 221-415 for 5 Whites, 2x 221-415 linked by 6 in #12 bare jumper for 5 cable grounds + 1 box ground pigtail = 6 grounds)",
+    "cable": "100% 12/2 Cu NM-B Yellow (#70111 · 135.9 ft net / 157 ft gross +15%; single-bathroom all-in-one rule per 2025 CEC 210.11(C)(3) Exc.)",
+    "attic_jbox": {
+      "id": "JB-BATH",
+      "whole_unit_x_in": 243.0,
+      "whole_unit_y_in": 44.0,
+      "local_bath_x_in": 36.0,
+      "local_bath_y_in": 44.0,
+      "aff_in": 131.5,
+      "note": "Flagged accessible 4-11/16\"×4-11/16\"×2-1/8\" Deep Square Metal Attic J-Box (42.0 cu in + blank cover + ground screw + NM clamps); feeds V1 GFCI LINE leg (whose LOAD feeds BFAN over tub), separate T1 pre-tile LINE-only leg (split-ready for Spare #19 dedicated bidet), and East-pier BSW 2-gang non-dimming ON/OFF switch leg (BLT + B20 sconces)."
+    },
     "devices": [
       {
         "id": "BFAN",
@@ -3010,54 +3018,8 @@
           "es": "Arbotante izquierdo mirando al muro Oeste (a 7-1/2\" de chambrana SO, centro a 65\" SNPT, 4-7/8\" libre a B19). La disposición que depende del botiquín es referencia del candidato Rev R3; comprobarla después de elegir el reemplazo, antes de cortar o fijar sus soportes.",
           "ru": "Левое бра при взгляде на западную стену (7-1/2\" от наличника ЮЗ, центр 65\" AFF, 4-7/8\" от шкафа B19). Привязки, зависящие от шкафа, относятся к варианту Rev R3; после выбора замены проверить их до резки или закрепления его опор."
         }
-      },
-      {
-        "id": "H1",
-        "type": "hallway_horizontal_receptacle_20a_open_bath_wall_face_l",
-        "model": "20A-Rated Feed-Through Plain White TR Decorator Duplex (Horizontal Plate)",
-        "room": "hallway",
-        "wall": "south_hallway_face_l",
-        "local_bath_x_in": 52.0,
-        "local_bath_y_in": 86.625,
-        "whole_unit_x_in": 259.0,
-        "whole_unit_y_in": 88.0,
-        "aff_in": 4.75,
-        "orientation": "horizontal",
-        "station_in": null,
-        "station_blank": "____\"",
-        "station_status": "OPEN — write-in tape blank ____ in on Hallway Face L (pier L-P2 between Bathroom Door A and Laundry Murphy Door B recommended [RUL-20261207-36])",
-        "plot_on_be01": true,
-        "plot_on_be04": true,
-        "ruling": "Owner rulings [RUL-20261207-03, -36, -38, -40]: Hallway H1 horizontal IN the unset 9-1/2 in hallway baseboard [RUL-20261207-48] on hallway side of still-open Bathroom wall, run to JB-BATH on shared Bathroom circuit #13 BEFORE closing Bathroom wall",
-        "wiring_note": {
-          "en": "SEQUENCING GATE [RUL-20261207-36, -38]: Mount horizontal 1-gang deep box IN the unset 9-1/2 in hallway baseboard (nominal ~4-3/4 in AFF center; wood sealed [RUL-20261207-48]) on Hallway Face L (pier L-P2 rec., tape station OPEN ____ in) and pull ~16 ft YELLOW 12/2 straight up through open Bathroom wall framing to Attic JB-BATH BEFORE closing Bathroom wall. Three neutral electrician flags apply (CEC 210.11(C)(3) vs 210.52(H), CEC 210.12(A) AFCI, LINE vs LOAD GFCI).",
-          "es": "COMPUERTA DE SECUENCIA [RUL-20261207-36, -38]: Montar caja profunda 1-gang horizontal en franja de 4 pulg. (9-1/2 a 13-1/2 pulg. SNPT) sobre rodapié de pino de 9-1/2 pulg. en Cara L del Pasillo (paño L-P2 rec., estación ABIERTA ____ pulg.) y subir ~16 pies de AMARILLO 12/2 por el muro abierto hasta JB-BATH ANTES de cerrar el muro del Baño. Aplican 3 notas para confirmación del electricista.",
-          "ru": "ДО ЗАШИВКИ СТЕНЫ ВАННОЙ [RUL-20261207-36, -38]: Установить глубокую горизонтальную коробку H1 В неустановленном плинтусе коридора 9-1/2\" (центр ~4-3/4\" AFF [RUL-20261207-48]) со стороны коридора Face L (простенок L-P2 рек., привязка ОТКРЫТА ____\") и поднять ~16 фут. YELLOW 12/2 по открытому каркасу в JB-BATH. Три пункта на проверку электрику."
-        }
       }
-    ],
-    "electrician_flags": [
-      {
-        "id": "flag_cec_210_11_c_3_vs_210_52_h",
-        "en": "Electrician to confirm: a 20A bathroom receptacle circuit (CEC 210.11(C)(3)) normally serves only that bathroom; a hallway over 10 ft requires a receptacle (CEC 210.52(H)), so if #13 is refused H1 is re-fed from a room circuit (#10), never dropped.",
-        "es": "Electricista por confirmar: un circuito de contactos de baño de 20A (CEC 210.11(C)(3)) normalmente sirve solo a ese baño; un pasillo mayor a 10 pies requiere contacto (CEC 210.52(H)), por lo que si se rechaza en #13, H1 se realimenta de un circuito de cuartos (#10), nunca se elimina."
-      },
-      {
-        "id": "flag_cec_210_12_a_afci",
-        "en": "Electrician to confirm: AFCI protection requirement (CEC 210.12(A)) for hallway outlet H1 if served by #13 (BR120 vs BRN120AFCS).",
-        "es": "Electricista por confirmar: requisito de protección AFCI (CEC 210.12(A)) para el contacto de pasillo H1 si se alimenta de #13 (BR120 vs BRN120AFCS)."
-      },
-      {
-        "id": "flag_h1_gfci_line_vs_load",
-        "en": "Electrician to confirm: LINE vs LOAD GFCI protection tie-in for H1 (JB-BATH direct + local/upstream GFCI vs V1/T1).",
-        "es": "Electricista por confirmar: conexión de protección GFCI LINE vs LOAD para H1 (directo desde JB-BATH + GFCI local/aguas arriba vs V1/T1)."
-      }
-    ],
-    "h1_open_wall_sequencing_gate": {
-      "ruling": "RUL-20261207-36; RUL-20261207-38; RUL-20261207-40",
-      "en": "SEQUENCING GATE BEFORE CLOSING BATHROOM WALL: Install horizontal H1 box IN the unset 9-1/2 in hallway baseboard (wood sealed [RUL-20261207-48]) on the hallway side of the still-open Bathroom wall (Face L / pier L-P2 rec., station OPEN ____ in) and run ~16 ft YELLOW 12/2 straight up through open studs to Attic JB-BATH before drywall or wainscot closes the wall.",
-      "es": "COMPUERTA DE SECUENCIA ANTES DE CERRAR EL MURO DEL BAÑO: Instalar caja horizontal H1 DENTRO del rodapié de pasillo aún no instalado de 9-1/2 pulg. (madera sellada [RUL-20261207-48]) en el lado pasillo del muro aún abierto del Baño (Cara L / paño L-P2 rec., estación ABIERTA ____ pulg.) y subir ~16 pies de AMARILLO 12/2 directo por los postes abiertos hasta JB-BATH antes de cerrar con tablaroca o lambrín."
-    }
+    ]
   },
   "actionable_shop_schedules": {
     "wainscot_18_stick_cut_list": {
@@ -4516,47 +4478,6 @@
       "from_node": "Bath Attic J-Box (#13)",
       "to_node": "R1",
       "wall_id": "west"
-    },
-    {
-      "leg": "H1-HALLWAY-OPEN-BATH-WALL",
-      "wire": "12/2 NM-B Yellow (Hallway Face L horizontal in unset 9-1/2\" hallway baseboard [RUL-20261207-48] -> straight up open Bath wall to JB-BATH BEFORE wall closes)",
-      "local_bath_waypoints_in": [
-        [
-          36.0,
-          44.0
-        ],
-        [
-          52.0,
-          44.0
-        ],
-        [
-          52.0,
-          86.625
-        ]
-      ],
-      "unit_waypoints_in": [
-        [
-          243.0,
-          68.0
-        ],
-        [
-          259.0,
-          68.0
-        ],
-        [
-          259.0,
-          88.0
-        ]
-      ],
-      "wire_gauge_awg": "12/2",
-      "jacket_color": "Yellow",
-      "breaker_amps": 20,
-      "cut_length_ft": 16.0,
-      "box_type": "Deep 1-gang horizontal >=22 cu in",
-      "mud_ring_in": "Plaster/drywall flush on Hallway Face L",
-      "from_node": "Bath Attic J-Box (#13)",
-      "to_node": "H1 Hallway Face L (unset 9-1/2\" hallway baseboard [RUL-20261207-48], station OPEN ____\")",
-      "wall_id": "south"
     }
   ],
   "cold_start_playbook": {
@@ -5104,9 +5025,9 @@
     "where_to_start_es": "Iniciar en fase previa (oficio asignado): instalar ventana esmerilada + chambrana pino 1x6 (cero azulejo ahí), tender 7 bajadas #13 12/2 (incl. T1 pre-azulejo) y aprobar foto de impermeabilizante seco ANTES del fase de azulejo condicional."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-07 20:22 PT",
-    "status_now_sha256": "f490b6d5f7a4",
-    "status_now_sha256_12": "f490b6d5f7a4",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "Window & casing waterproofing -> Circuit #13 12/2 rough-in -> Floor grout & 3x6 wall tile -> 43-in 3-bay wainscot",
     "installed_on_site": [
       "**Stage surface-mount medicine cabinet & bathroom fixtures + verify toilet flange (card checked off Dec 1, a valid human completion; current card state is on the card):** still…",
@@ -5121,7 +5042,8 @@
       "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door** (verify hinge swing/hallway clearance on site…",
       "**Reconciled Bathroom Tile & Bullnose Takeoff (`2026-11-29`, `#plan:bathroom-tile`):** `54.4 sq ft` net / `62.5 sq ft` gross (`+15%`), `500 pcs` = `5 boxes` American Olean Ice…",
       "Nov 19 PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
-      "Towel-bar blocking reported installed in bathroom (Nov 19 live debrief with John)"
+      "Towel-bar blocking reported installed in bathroom (Nov 19 live debrief with John)",
+      "**Toilet confirmed already installed by Tisa (`2026-12-07 17:33 PT`, `[RUL-20261207-16]`; owner-reported installed, verification photo `6j3hm6MMxQxjRmc7` optional, not required)**"
     ],
     "reported_installed": [
       "**Stage surface-mount medicine cabinet & bathroom fixtures + verify toilet flange (card checked off Dec 1, a valid human completion; current card state is on the card):** still…",
@@ -5136,7 +5058,8 @@
       "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door** (verify hinge swing/hallway clearance on site…",
       "**Reconciled Bathroom Tile & Bullnose Takeoff (`2026-11-29`, `#plan:bathroom-tile`):** `54.4 sq ft` net / `62.5 sq ft` gross (`+15%`), `500 pcs` = `5 boxes` American Olean Ice…",
       "Nov 19 PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
-      "Towel-bar blocking reported installed in bathroom (Nov 19 live debrief with John)"
+      "Towel-bar blocking reported installed in bathroom (Nov 19 live debrief with John)",
+      "**Toilet confirmed already installed by Tisa (`2026-12-07 17:33 PT`, `[RUL-20261207-16]`; owner-reported installed, verification photo `6j3hm6MMxQxjRmc7` optional, not required)**"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
@@ -5334,8 +5257,8 @@
     ],
     "untriaged_session_count": 0,
     "governing_spec": "bathroom/SPEC.md",
-    "spec_sha256_12": "9122dab543a0",
-    "source_generation": "8efd7d4a1d2d53a3"
+    "spec_sha256_12": "f620748e52dc",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "planned_wire_routes": [
     {
@@ -5651,47 +5574,6 @@
           71.0
         ]
       ]
-    },
-    {
-      "leg": "H1-HALLWAY-OPEN-BATH-WALL",
-      "wire": "12/2 NM-B Yellow (Hallway Face L horizontal in unset 9-1/2\" hallway baseboard [RUL-20261207-48] -> straight up open Bath wall to JB-BATH BEFORE wall closes)",
-      "local_bath_waypoints_in": [
-        [
-          36.0,
-          44.0
-        ],
-        [
-          52.0,
-          44.0
-        ],
-        [
-          52.0,
-          86.625
-        ]
-      ],
-      "unit_waypoints_in": [
-        [
-          243.0,
-          68.0
-        ],
-        [
-          259.0,
-          68.0
-        ],
-        [
-          259.0,
-          88.0
-        ]
-      ],
-      "wire_gauge_awg": "12/2",
-      "jacket_color": "Yellow",
-      "breaker_amps": 20,
-      "cut_length_ft": 16.0,
-      "box_type": "Deep 1-gang horizontal >=22 cu in",
-      "mud_ring_in": "Plaster/drywall flush on Hallway Face L",
-      "from_node": "Bath Attic J-Box (#13)",
-      "to_node": "H1 Hallway Face L (unset 9-1/2\" hallway baseboard [RUL-20261207-48], station OPEN ____\")",
-      "wall_id": "south"
     }
   ],
   "wall_sections": [
@@ -5796,7 +5678,7 @@
       "jb_bath": {
         "id": "JB-BATH",
         "sku": "4-11/16\"×2-1/8\" Metal (42 cu in)",
-        "box_spec": "4-11/16\"×4-11/16\"×2-1/8\" deep square metal box (42.0 cu in, CEC 314.16 PASS: 5× 12/2 = 25.31 / 42.0 cu in, 16.69 cu in spare) + blank cover + external 3/8\" NM clamps + ground screw pigtail + 4× Wago 221-415 & 6\" #12 bare ground jumper",
+        "box_spec": "4-11/16\"×4-11/16\"×2-1/8\" deep square metal box (42.0 cu in, CEC 314.16 PASS) + blank cover + NM clamps + ground screw pigtail & 3× Wago 221-415",
         "x_e_in": 36.0,
         "y_s_in": 44.0,
         "aff_in": 131.5
@@ -5858,15 +5740,6 @@
           "from": "V1 Vanity GFCI LOAD Terminals (24-1/2\" from SW, 48\" AFF)",
           "to": "BFAN Continuous Sensor Power Over Tub (12.5\"E×15\"S Ceiling)",
           "tag": "BFAN GFCI LOAD CONTINUOUS 12/2"
-        },
-        {
-          "run_id": "RUN-H1",
-          "wire_en": "YELLOW 12/2 Cu NM-B (20A)",
-          "wire_es": "AMARILLO 12/2 Cu NM-B (20A)",
-          "cut_ft": 16,
-          "from": "JB-BATH (4-11/16\"×2-1/8\" Metal 42 cu in @ 36\"E×44\"S)",
-          "to": "H1 Hallway Horizontal Outlet on Open Bath Wall Face L (unset 9-1/2\" hallway baseboard [RUL-20261207-48], station OPEN ____\" — BEFORE wall closes!)",
-          "tag": "HALL H1 OPEN BATH WALL 12/2"
         }
       ]
     },
@@ -6186,47 +6059,7 @@
         65.875
       ],
       "door_hinge_jamb": "West (Right when facing South)",
-      "door_knob_latch_jamb": "East (Left when facing South, adjacent to 32-5/8\" pier & BSW)",
-      "h1_hallway_face_l": {
-        "id": "H1",
-        "ruling": "RUL-20261207-03; RUL-20261207-36; RUL-20261207-38; RUL-20261207-40",
-        "box_spec": "1-gang deep horizontal box (>=22 cu in) on Hallway Face L (opposite open Bathroom South/East-pier framing)",
-        "orientation": "horizontal",
-        "band_aff_in": [
-          9.5,
-          13.5
-        ],
-        "baseboard_spec": "9-1/2 in primed pine baseboard [RUL-20261207-40]",
-        "station_in": null,
-        "station_blank": "____\"",
-        "recommended_pier": "Face L pier L-P2 (between Bathroom Door A and Laundry Murphy Door B); pier & station OPEN",
-        "sequencing_gate": "MUST rough in H1 box and pull ~16 ft YELLOW 12/2 straight up through open studs to JB-BATH BEFORE closing/wainscoting Bathroom wall",
-        "electrician_flags": [
-          {
-            "id": "flag_cec_210_11_c_3_vs_210_52_h",
-            "en": "Electrician to confirm: a 20A bathroom receptacle circuit (CEC 210.11(C)(3)) normally serves only that bathroom; a hallway over 10 ft requires a receptacle (CEC 210.52(H)), so if #13 is refused H1 is re-fed from a room circuit (#10), never dropped.",
-            "es": "Electricista por confirmar: un circuito de contactos de baño de 20A (CEC 210.11(C)(3)) normalmente sirve solo a ese baño; un pasillo mayor a 10 pies requiere contacto (CEC 210.52(H)), por lo que si se rechaza en #13, H1 se realimenta de un circuito de cuartos (#10), nunca se elimina."
-          },
-          {
-            "id": "flag_cec_210_12_a_afci",
-            "en": "Electrician to confirm: AFCI protection requirement (CEC 210.12(A)) for hallway outlet H1 if served by #13 (BR120 vs BRN120AFCS).",
-            "es": "Electricista por confirmar: requisito de protección AFCI (CEC 210.12(A)) para el contacto de pasillo H1 si se alimenta de #13 (BR120 vs BRN120AFCS)."
-          },
-          {
-            "id": "flag_h1_gfci_line_vs_load",
-            "en": "Electrician to confirm: LINE vs LOAD GFCI protection tie-in for H1 (JB-BATH direct + local/upstream GFCI vs V1/T1).",
-            "es": "Electricista por confirmar: conexión de protección GFCI LINE vs LOAD para H1 (directo desde JB-BATH + GFCI local/aguas arriba vs V1/T1)."
-          }
-        ],
-        "wire_run": {
-          "wire_en": "YELLOW 12/2 Cu NM-B (20A)",
-          "wire_es": "AMARILLO 12/2 Cu NM-B (20A)",
-          "cut_ft": 16,
-          "from": "JB-BATH (36\"E×44\"S)",
-          "to": "H1 Horizontal on Hallway Side of Open Bath Wall Face L (unset 9-1/2\" hallway baseboard [RUL-20261207-48], station OPEN ____\")",
-          "tag": "HALL H1 -> JB-BATH #13 12/2"
-        }
-      }
+      "door_knob_latch_jamb": "East (Left when facing South, adjacent to 32-5/8\" pier & BSW)"
     },
     "bullnose_46_summary": {
       "sku_straight": "0025S42691P4",
@@ -6256,19 +6089,18 @@
       "bathroom_totals_net": {
         "221-412_2port": 9,
         "221-413_3port": 6,
-        "221-415_5port": 7,
-        "total_connectors": 22
+        "221-415_5port": 6,
+        "total_connectors": 21
       },
       "by_box": {
-        "JB-BATH": "4x Wago 221-415 (5-port) + 6 in #12 bare copper jumper inside 4-11/16\"x4-11/16\"x2-1/8\" deep metal box (42.0 cu in, CEC 314.16 PASS: 5x 12/2 = 25.31 / 42.0 cu in, 16.69 cu in spare): 5 Blacks (#13 IN + BSW, V1, T1, H1 OUT) in 1x 221-415, 5 Whites in 1x 221-415, and 5 cable bare grounds + 1 metal box ground-screw pigtail = 6 grounds across 2x 221-415 linked by 6 in #12 bare jumper!",
+        "JB-BATH": "3x Wago 221-415 (5-port) inside 4-11/16\"x4-11/16\"x2-1/8\" deep metal box (42.0 cu in, CEC 314.16 PASS): 4 Blacks in 221-415 (1 spare port closed), 4 Whites in 221-415 (1 spare port closed), and 4 cable bare grounds + 1 metal box ground-screw pigtail = 5 ports exact in 221-415!",
         "BLT": "2x 221-412 (2-port: Black, White solid #12 to stranded fixture lead) + 1x 221-413 (3-port: cable + fixture + box ground)",
         "BFAN": "3x 221-412 (2-port: Black, White, Ground in integral FV-0511VQC1 metal J-box; or 1x 221-413 if 3-wire ground pigtail)",
         "V1": "0 hot/neutral splices (JB-BATH 12/2 on LINE screw clamp, BFAN 12/2 on LOAD screw clamp) + 1x 221-413 (3-port: 2 cable grounds + V1 ground pigtail)",
         "B20-R": "2x 221-413 (3-port: 3 Blacks, 3 Whites feed-through to B20-L) + 1x 221-415 (5-port: 2 cable grounds + sconce + box screw)",
         "B20-L": "2x 221-412 (2-port: Black, White end-of-line) + 1x 221-413 (3-port: cable + sconce + box ground)",
         "T1": "0 splices (direct termination on T1 LINE screw clamp + ground screw; LOAD taped shut)",
-        "BSW": "1x 221-413 (3-port: JB-BATH constant hot + 2 non-dimming ON/OFF switch line leads) + 2x 221-412 (2-port: non-dimming ON/OFF switch 1 switched hot -> BLT, non-dimming ON/OFF switch 2 switched hot -> B20) + 1x 221-415 (5-port: 3 cable whites + up to 2 non-dimming ON/OFF switch neutrals) + 1x 221-415 (5-port: 3 cable grounds + 2 non-dimming ON/OFF switch grounds)",
-        "H1": "0 splices (direct termination on horizontal 20A-rated TR duplex screw clamps + ground screw on Hallway Face L; electrician to confirm LINE vs GFCI tie-in)"
+        "BSW": "1x 221-413 (3-port: JB-BATH constant hot + 2 non-dimming ON/OFF switch line leads) + 2x 221-412 (2-port: non-dimming ON/OFF switch 1 switched hot -> BLT, non-dimming ON/OFF switch 2 switched hot -> B20) + 1x 221-415 (5-port: 3 cable whites + up to 2 non-dimming ON/OFF switch neutrals) + 1x 221-415 (5-port: 3 cable grounds + 2 non-dimming ON/OFF switch grounds)"
       }
     }
   },
@@ -6288,8 +6120,7 @@
       "prerequisites": [
         "Locked by Tisa: Mount BSW 2-gang box on East 32-5/8\" pier @ 16-5/16\"W of SE (55-13/16\"E of SW), 48\" AFF (Switch 1 = BLT ceiling light, Switch 2 = B20 vanity sconces; 28\" outward door hinged West / knob East)",
         "Feed BFAN (Panasonic FV-0511VQC1 @ 12-1/2\"E×15\"S over tub) continuous GFCI-protected 120V from V1 GFCI LOAD terminals",
-        "Pull dedicated East T1 YELLOW 12/2 leg straight up to Attic JB-BATH before wet-wall tile or drywall closes cavity",
-        "SEQUENCING GATE [RUL-20261207-36, -38]: Install Hallway H1 horizontal box (unset 9-1/2\" hallway baseboard [RUL-20261207-48] on Hallway Face L, station OPEN ____\") and pull ~16 ft YELLOW 12/2 straight up through open studs to Attic JB-BATH BEFORE closing/wainscoting Bathroom wall (3 neutral electrician flags printed on sheet)"
+        "Pull dedicated East T1 YELLOW 12/2 leg straight up to Attic JB-BATH before wet-wall tile or drywall closes cavity"
       ]
     },
     "tile": {
@@ -6324,16 +6155,15 @@
       "pdf_es": "bathroom/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_ES.pdf",
       "installer_assignment": "unassigned / TBD",
       "prerequisites": [
-        "SEQUENCING GATE [RUL-20261207-36, -38]: Confirm Hallway H1 horizontal outlet box (Face L) & YELLOW 12/2 leg up to Attic JB-BATH (#13) are roughed in BEFORE closing open Bathroom wall",
         "After 28\" outward door 1x6 casing, West 1x6 window casing/43\" sill, J-01 1-5/8\" furring, 1/2\" Mold-Guard (0 stud shims), and 35\" bullnose stops are set",
         "After 3 clear-span blue-tape verification photos pass (West ~45-1/2\", East ~47-1/8\", South ~32-5/8\")"
       ]
     }
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 20:22 PT",
-    "status_now_sha256": "f490b6d5f7a4",
-    "status_now_sha256_12": "f490b6d5f7a4",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "Window & casing waterproofing -> Circuit #13 12/2 rough-in -> Floor grout & 3x6 wall tile -> 43-in 3-bay wainscot",
     "installed_on_site": [
       "**Stage surface-mount medicine cabinet & bathroom fixtures + verify toilet flange (card checked off Dec 1, a valid human completion; current card state is on the card):** still…",
@@ -6348,7 +6178,8 @@
       "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door** (verify hinge swing/hallway clearance on site…",
       "**Reconciled Bathroom Tile & Bullnose Takeoff (`2026-11-29`, `#plan:bathroom-tile`):** `54.4 sq ft` net / `62.5 sq ft` gross (`+15%`), `500 pcs` = `5 boxes` American Olean Ice…",
       "Nov 19 PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
-      "Towel-bar blocking reported installed in bathroom (Nov 19 live debrief with John)"
+      "Towel-bar blocking reported installed in bathroom (Nov 19 live debrief with John)",
+      "**Toilet confirmed already installed by Tisa (`2026-12-07 17:33 PT`, `[RUL-20261207-16]`; owner-reported installed, verification photo `6j3hm6MMxQxjRmc7` optional, not required)**"
     ],
     "reported_installed": [
       "**Stage surface-mount medicine cabinet & bathroom fixtures + verify toilet flange (card checked off Dec 1, a valid human completion; current card state is on the card):** still…",
@@ -6363,7 +6194,8 @@
       "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door** (verify hinge swing/hallway clearance on site…",
       "**Reconciled Bathroom Tile & Bullnose Takeoff (`2026-11-29`, `#plan:bathroom-tile`):** `54.4 sq ft` net / `62.5 sq ft` gross (`+15%`), `500 pcs` = `5 boxes` American Olean Ice…",
       "Nov 19 PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
-      "Towel-bar blocking reported installed in bathroom (Nov 19 live debrief with John)"
+      "Towel-bar blocking reported installed in bathroom (Nov 19 live debrief with John)",
+      "**Toilet confirmed already installed by Tisa (`2026-12-07 17:33 PT`, `[RUL-20261207-16]`; owner-reported installed, verification photo `6j3hm6MMxQxjRmc7` optional, not required)**"
     ],
     "verified_installed": [],
     "verified_installed_semantics": "evidence_verified_v2",
@@ -6561,8 +6393,8 @@
     ],
     "untriaged_session_count": 0,
     "governing_spec": "bathroom/SPEC.md",
-    "spec_sha256_12": "9122dab543a0",
-    "source_generation": "8efd7d4a1d2d53a3"
+    "spec_sha256_12": "f620748e52dc",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "tile_installer_status": "UNASSIGNED_TBD"
 }

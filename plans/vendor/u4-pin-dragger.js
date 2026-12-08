@@ -8,15 +8,27 @@
 (function () {
   "use strict";
 
+  var params = new URLSearchParams(window.location.search || "");
+  var isPrintParam = params.get("print") === "1";
+  if (isPrintParam && document.documentElement) {
+    document.documentElement.setAttribute("data-u4-print", "1");
+  }
+  function parentTargetOrigin() {
+    var o = window.location && window.location.origin;
+    return (o && o !== "null" && o !== "file://") ? o : "*";
+  }
+
   var INTAKE_URL = "https://mac-mini.tailcf4007.ts.net/api/unit4/wiki-intake";
   var PLAN_TO_ROOM = {
     "bathroom-tile": "bathroom",
     "bathroom-wainscot": "bathroom",
     "bathroom-electrical": "bathroom",
     "bathroom-measurements": "bathroom",
+    "bathroom-wall-trim": "bathroom",
     "kitchen-west-ks4": "kitchen-oven-range",
     "kitchen-floor-plan": "kitchen",
     "kitchen-electrical": "kitchen",
+    "dining-subpanel": "electrical",
     "whole-unit-electrical": "electrical",
     "attic-hatch": "attic-access",
     "hvac-layout": "hvac",
@@ -26,21 +38,21 @@
 
   var STRINGS = {
     en: {
-      chip: "⊕ Drag / Tap to Correct",
-      shortChip: "⊕ Pin",
-      hint: "Drag ⊕ onto any diagram spot, box, wall, step, or table row — or tap once, then click any spot to add a measurement or note",
-      armedToast: "Tap any spot on the diagram, photo, step, or table to drop a measurement / correction pin",
+      chip: "⊕ Drag to Note / Correct",
+      shortChip: "⊕ Note / Pin",
+      hint: "Drag ⊕ onto any diagram spot, box, wall, step, or table row — or tap once, then click any spot to send a note or correction to triage (or switch tab to Ask AI)",
+      armedToast: "Tap any spot on the diagram, photo, step, or table to send a field note/correction to triage or ask AI",
       clearAll: "Clear pins",
-      fixTab: "Field Measurement / Fix",
+      fixTab: "Field Note / Correction",
       askTab: "Ask AI",
-      fixPh: "Enter field measurement or correction (e.g. E2 is 47\" N, window CL 88-1/2\")...",
-      askPh: "Ask a question about this spot...",
-      sendFix: "Send Fix",
+      fixPh: "Send a note, correction, or field measurement to triage (e.g. E2 is 47\" N, window CL 88-1/2\")...",
+      askPh: "Ask AI a question about this spot...",
+      sendFix: "Send to Triage",
       sendAsk: "Ask AI",
       sending: "Sending...",
-      emptyToast: "Type a measurement, correction, or question first",
+      emptyToast: "Type a note, measurement, correction, or question first",
       sentAi: "Sent to AI Helper ✓",
-      sentOk: "✓ Correction saved — tap Refresh when ready to reload diagram",
+      sentOk: "✓ Note / correction saved to triage — tap Refresh when ready to reload diagram",
       refreshNow: "↻ Refresh Plan",
       sentHeld: "Logged to triage for review ✓",
       errTimeout: "Timed out after 12s — check connection and retry",
@@ -50,21 +62,21 @@
       pageSpot: "Page item"
     },
     es: {
-      chip: "⊕ Arrastrar / Tocar para corregir",
-      shortChip: "⊕ Punto",
-      hint: "Arrastra ⊕ a cualquier punto del plano, caja, muro, paso o tabla — o toca una vez y marca el punto",
-      armedToast: "Toca cualquier punto del plano, foto, paso o tabla para anotar una medida o ajuste",
+      chip: "⊕ Arrastrar Nota / Ajuste",
+      shortChip: "⊕ Nota / Pin",
+      hint: "Arrastra ⊕ a cualquier punto del plano, caja, muro, paso o tabla — o toca una vez y marca el punto para enviar nota/ajuste o preguntar a la IA",
+      armedToast: "Toca cualquier punto del plano, foto, paso o tabla para enviar nota/ajuste a revisión o preguntar a la IA",
       clearAll: "Borrar puntos",
-      fixTab: "Medida en Obra / Ajuste",
+      fixTab: "Nota en Obra / Ajuste",
       askTab: "Preguntar IA",
-      fixPh: "Escribe medida real o ajuste (ej. E2 a 47\" N, eje ventana 88-1/2\")...",
-      askPh: "Escribe tu pregunta sobre este punto...",
-      sendFix: "Enviar ajuste",
-      sendAsk: "Preguntar",
+      fixPh: "Enviar nota de obra, medida real o ajuste (ej. E2 a 47\" N, eje ventana 88-1/2\")...",
+      askPh: "Escribe tu pregunta para la IA sobre este punto...",
+      sendFix: "Enviar nota",
+      sendAsk: "Preguntar IA",
       sending: "Enviando...",
-      emptyToast: "Escribe primero una medida, corrección o pregunta",
+      emptyToast: "Escribe primero una nota, medida, corrección o pregunta",
       sentAi: "Enviado a Guía IA ✓",
-      sentOk: "✓ Ajuste guardado — toca Actualizar para recargar el plano",
+      sentOk: "✓ Nota / ajuste guardado — toca Actualizar para recargar el plano",
       refreshNow: "↻ Actualizar plano",
       sentHeld: "Registrado en revisión (to-triage) ✓",
       errTimeout: "Tiempo agotado (12 s) — revisa la conexión e intenta de nuevo",
@@ -74,21 +86,21 @@
       pageSpot: "Elemento de página"
     },
     ru: {
-      chip: "⊕ Перетащите / нажмите для правки",
-      shortChip: "⊕ Метка",
-      hint: "Перетащите ⊕ на любой элемент чертежа, шаг или таблицу — или нажмите и укажите точку",
-      armedToast: "Нажмите на любое место чертежа, фото, шага или таблицы для отметки замера",
+      chip: "⊕ Заметка / Правка",
+      shortChip: "⊕ Заметка",
+      hint: "Перетащите ⊕ на любой элемент чертежа, шаг или таблицу — или нажмите и укажите точку для отправки заметки",
+      armedToast: "Нажмите на любое место чертежа, фото, шага или таблицы для отправки заметки или вопроса",
       clearAll: "Очистить",
-      fixTab: "Полевой замер / Правка",
+      fixTab: "Заметка / Правка",
       askTab: "Спросить ИИ",
-      fixPh: "Введите замер или правку (напр., E2 на 47\" С, ось окна 88-1/2\")...",
+      fixPh: "Отправить полевую заметку, замер или правку (напр., E2 на 47\" С, ось окна 88-1/2\")...",
       askPh: "Задайте вопрос по этому элементу...",
       sendFix: "Отправить",
       sendAsk: "Спросить",
       sending: "Отправка...",
-      emptyToast: "Сначала введите замер, исправление или вопрос",
+      emptyToast: "Сначала введите заметку, замер, исправление или вопрос",
       sentAi: "Отправлено в ИИ-помощник ✓",
-      sentOk: "✓ Правка сохранена — нажмите Обновить для перезагрузки схемы",
+      sentOk: "✓ Заметка сохранена — нажмите Обновить для перезагрузки схемы",
       refreshNow: "↻ Обновить план",
       sentHeld: "Сохранено на проверку (to-triage) ✓",
       errTimeout: "Превышено время ожидания (12 с) — повторите попытку",
@@ -136,17 +148,56 @@
     if (window.U4PLAN && (window.U4PLAN.id || window.U4PLAN.planId)) {
       return String(window.U4PLAN.id || window.U4PLAN.planId);
     }
-    var m = String(window.location.pathname || "").match(/plans\/([^\/]+)/);
-    if (m && m[1] && m[1] !== "vendor") return m[1];
-    var m2 = String(window.location.pathname || "").match(/wiki-docs\/([^\/\.]+)/);
-    if (m2 && m2[1]) return m2[1];
+    if (window.U4LiveAi && typeof window.U4LiveAi.inferPageMeta === "function") {
+      return window.U4LiveAi.inferPageMeta().planId || "unit4-plan";
+    }
+    var p = String(window.location.pathname || "");
+    var m = p.match(/plans\/([^\/]+)/);
+    if (m && m[1] && m[1] !== "vendor") return m[1].toLowerCase();
+    var md = p.match(/documents\/([^\/]+)\/([^\/\.]+)/);
+    if (md && md[1]) {
+      var sub = md[1].toLowerCase();
+      var base = (md[2] || "").toLowerCase();
+      if (sub === "bathroom") {
+        if (base.indexOf("wainscot") >= 0) return "bathroom-wainscot";
+        if (base.indexOf("electrical") >= 0) return "bathroom-electrical";
+        if (base.indexOf("tile") >= 0) return "bathroom-tile";
+        return "bathroom-wall-trim";
+      }
+      if (sub === "electrical") return base.indexOf("dining-subpanel") >= 0 ? "dining-subpanel" : "whole-unit-electrical";
+      if (sub === "kitchen") {
+        if (base.indexOf("west-range") >= 0) return "kitchen-west-ks4";
+        if (base.indexOf("floor-and-cabinet") >= 0) return "kitchen-floor-plan";
+        return "kitchen-electrical";
+      }
+      if (sub === "attic") return "attic-hatch";
+      if (sub === "hvac") return "hvac-layout";
+      if (sub === "laundry") return "murphy-door";
+    }
+    var m2 = p.match(/wiki-docs\/([^\/\.]+)/);
+    if (m2 && m2[1]) {
+      var wd = m2[1].toLowerCase();
+      if (wd.indexOf("attic") >= 0) return "attic-hatch";
+      if (wd.indexOf("kitchen") >= 0) return "kitchen-floor-plan";
+      if (wd.indexOf("electrical") >= 0 || wd.indexOf("module2") >= 0) return "whole-unit-electrical";
+      return m2[1];
+    }
     return "unit4-plan";
   }
 
   function getRoomKey() {
     if (window.U4PLAN && window.U4PLAN.roomKey) return String(window.U4PLAN.roomKey);
+    if (window.U4LiveAi && typeof window.U4LiveAi.inferPageMeta === "function") {
+      return window.U4LiveAi.inferPageMeta().room || "general";
+    }
     var pid = getPlanId();
-    return PLAN_TO_ROOM[pid] || "bathroom";
+    if (PLAN_TO_ROOM[pid]) return PLAN_TO_ROOM[pid];
+    var md = String(window.location.pathname || "").match(/documents\/([^\/]+)/);
+    if (md && md[1]) {
+      var sub = md[1].toLowerCase();
+      return sub === "attic" ? "attic-access" : sub;
+    }
+    return "general";
   }
 
   function getActiveStepKey() {
@@ -188,6 +239,8 @@
       el.closest("#u4PinAutoToast") ||
       el.closest(".u4h-topbar") ||
       el.closest(".u4-doc-topbar") ||
+      el.closest(".editionbar") ||
+      el.closest(".pk-nav") ||
       el.closest(".u4-live-ai-root") ||
       el.closest("#u4AiFloatingDock")
     );
@@ -195,7 +248,10 @@
 
   function findZoomableTarget(el) {
     if (!el || !el.closest) return null;
-    return el.closest(".u4h-svg-wrap, .u4h-photo-card, .u4b-photo, .ks4-svg-wrap, #viewport");
+    return (
+      el.closest(".u4h-svg-wrap, .u4h-photo-card, .u4b-photo, .ks4-svg-wrap, #viewport") ||
+      el.closest(".svg-box, section.sheet, section.sheet-page, .pk-cover")
+    );
   }
 
   function findSemanticBlock(el, host) {
@@ -481,8 +537,13 @@
     renderAllLayers();
 
     var inp = document.getElementById("u4PinInput_" + pin.id);
-    if (inp && typeof inp.focus === "function") {
-      try { inp.focus({ preventScroll: true }); } catch (_) { inp.focus(); }
+    if (inp) {
+      if (inp.scrollIntoView) {
+        try { inp.scrollIntoView({ block: "nearest" }); } catch (_) {}
+      }
+      if (typeof inp.focus === "function") {
+        try { inp.focus({ preventScroll: true }); } catch (_) { inp.focus(); }
+      }
     }
     return true;
   }
@@ -513,6 +574,26 @@
         showToast(tr("sentAi"));
         return;
       }
+      try {
+        if (window.self !== window.top && window.parent && typeof window.parent.postMessage === "function") {
+          window.parent.postMessage({
+            type: "u4:ai-open",
+            mode: "ask",
+            prompt: note,
+            text: "[" + locTag + "] " + note,
+            locationTag: locTag,
+            planId: planId,
+            room: roomKey,
+            lang: getLang()
+          }, parentTargetOrigin());
+          state.pins = [];
+          state.selectedPinId = null;
+          state.armed = false;
+          renderAllLayers();
+          showToast(tr("sentAi"));
+          return;
+        }
+      } catch (_) {}
     }
 
     state.sendingId = pin.id;
@@ -938,6 +1019,7 @@
   }
 
   function attach() {
+    if (isPrintParam || document.documentElement.getAttribute("data-u4-print") === "1") return;
     installGlobalListeners();
     var host = getHostRoot();
     if (!host) return;

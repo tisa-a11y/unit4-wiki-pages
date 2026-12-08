@@ -988,7 +988,7 @@
     if (zone.toLowerCase().includes("cabinet") || zone.toLowerCase().includes("gabinete")) {
       mark.reply = es
         ? `Respuesta IA (${zone}): Base proporcional de 18" ancho × 36" alto a cada lado de la estufa Viking de 30" (total muro Oeste 66-1/4" con ajuste de 1/4").`
-        : `AI Answer (${zone}): Proportional 18" W × 36" H Essex Green base cabinet flanking the 30" Viking range (66-1/4" total wall width with +1/4" scribe).`;
+        : `AI Answer (${zone}): Proportional 18" W × 36" H prefinished base cabinet flanking the 30" Viking range (66-1/4" total wall width with +1/4" scribe).`;
     } else if (zone.toLowerCase().includes("1-gang") || zone.toLowerCase().includes("chimney") || zone.toLowerCase().includes("caja") || low.includes("box") || low.includes("100")) {
       mark.reply = es
         ? `Respuesta IA (${zone}): Manual Zephyr p. 3 es conexión directa (120V/415W/15A). Usa caja empotrada 1-gang (2"×3", placa 2-3/4") a 84"–88" AFF, desplazada 2-1/4" del centro al lado del knockout — queda 11/16" oculta dentro de la chimenea de 8-5/8" y libra el ducto curvo de 6". Nunca pongas una caja 4"×4" al lado del ducto (sobresale 2-11/16").`

@@ -1,34 +1,42 @@
 [
   {
-    "kEn": "Bathroom floor",
-    "kEs": "Piso del baño",
-    "vEn": "Calacatta Gem 12×24 · Warm Gray grout",
-    "vEs": "Calacatta Gem 12×24 · boquilla Warm Gray",
-    "kRu": "Пол в ванной",
-    "vRu": "Calacatta Gem 12×24 · затирка Warm Gray"
+    "kEn": "Drywall staging",
+    "kEs": "Tablaroca en obra",
+    "kRu": "Гипсокартон ГКЛ",
+    "vEn": "43 sheets of 1/2\" drywall · hold open walls until rough-in clears",
+    "vEs": "43 hojas de 1/2\" · no cerrar muros antes de revisar obra negra",
+    "vRu": "43 листа 1/2\" · не зашивать стены до приёмки коммуникаций"
   },
   {
-    "kEn": "Kitchen floor",
-    "kEs": "Piso de la cocina",
-    "vEn": "Matte tile · confirm about 3/4\" thickness",
-    "vEs": "Azulejo mate · confirmar aprox. 3/4\" de espesor",
-    "kRu": "Пол на кухне",
-    "vRu": "Матовая плитка · подтвердить толщину ~3/4\""
+    "kEn": "Wall trim & outlets",
+    "kEs": "Molduras y contactos",
+    "kRu": "Молдинги и розетки",
+    "vEn": "Ready-made stock (no milling) · Living/Dining no rail, Bedroom 2\" rail · horizontal-only outlets in 4\" band",
+    "vEs": "Moldura prefabricada · Sala/Comedor sin guardasilla, Recámara con 2\" · contactos solo horizontales en franja de 4\"",
+    "vRu": "Готовый профиль · Гостиная/столовая без среднего молдинга, Спальня 2\" · розетки строго горизонтально в зазоре 4\""
   },
   {
-    "kEn": "Bedroom floor",
-    "kEs": "Piso de la recámara",
-    "vEn": "Patch the missing hardwood",
-    "vEs": "Reparar la duela que falta",
-    "kRu": "Пол в спальне",
-    "vRu": "Восстановить недостающий паркет"
+    "kEn": "Bathroom walls & floor",
+    "kEs": "Muros y piso del baño",
+    "kRu": "Стены и пол ванной",
+    "vEn": "43\" 3-bay wainscot + 3×6 wet-wall tile · 12×24 floor with Warm Gray grout",
+    "vEs": "Lambrín de 43\" (3 módulos) + azulejo 3×6 · piso 12×24 con boquilla Warm Gray",
+    "vRu": "Панели 43\" (3 секции) + плитка 3×6 · пол 12×24 с затиркой Warm Gray"
   },
   {
-    "kEn": "Paint",
-    "kEs": "Pintura",
-    "vEn": "After drywall",
-    "vEs": "Después de la tablaroca",
-    "kRu": "Покраска",
-    "vRu": "После монтажа гипсокартона"
+    "kEn": "Kitchen & room floors",
+    "kEs": "Pisos de cocina y cuartos",
+    "kRu": "Полы кухни и комнат",
+    "vEn": "Kitchen matte tile (~3/4\" +t) · patch bedroom hardwood before trim",
+    "vEs": "Azulejo mate en cocina (~3/4\" +t) · reparar duela de recámara antes de molduras",
+    "vRu": "Матовая плитка кухни (~3/4\" +t) · ремонт паркета спальни до молдингов"
+  },
+  {
+    "kEn": "Paint direction",
+    "kEs": "Dirección de pintura",
+    "kRu": "Концепция покраски",
+    "vEn": "One-white color drench in Hallway, Living & Dining (shade & sheens open)",
+    "vEs": "Un solo blanco continuo en Pasillo, Sala y Comedor (tono y brillos abiertos)",
+    "vRu": "Единый белый цвет в коридоре, гостиной и столовой (оттенок и блеск уточняются)"
   }
 ]

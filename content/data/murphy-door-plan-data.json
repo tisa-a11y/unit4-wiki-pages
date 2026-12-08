@@ -185,7 +185,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from Subpanel BRN120A1CS (Panel DF) rises into Attic -> runs orthogonally East along Hallway joists to Laundry East wall -> drops to 1x Plain White TR Duplex @ 38 in AFF serving both 120V plugs of LG WashTower while clearing the 8-1/4 in Murphy frame.",
+      "en": "Dedicated 12/2 Yellow from Dining Subpanel BRN120A1CS (Panel DF) rises into Attic -> runs orthogonally East along Hallway joists to Laundry East wall -> drops to 1x Plain White TR Duplex @ 38 in AFF serving both 120V plugs of LG WashTower while clearing the 8-1/4 in Murphy frame.",
       "es": "Línea dedicada 12/2 Amarillo desde BRN120A1CS sube al ático -> corre ortogonalmente al Este por vigas hasta el muro Este de Lavandería -> baja a 1 contacto doble blanco TR @ 38 pulg. AFF para ambos enchufes 120V de la LG WashTower librando las 8-1/4 pulg. del marco Murphy.",
       "ru": "Выделенный 12/2 жёлтый от BRN120A1CS по чердаку на восток до восточной стены прачечной -> спуск к 1 двойной белой розетке TR @ 38\" AFF для обеих вилок 120В LG WashTower вне зоны 8-1/4\" двери Murphy."
     }
@@ -534,74 +534,234 @@
     "where_to_start_es": "Iniciar dentro del Clóset de Lavandería mirando al Este: fotografiar #14 @ 38 pulg. y ducto liso de 4 pulg. sin tornillos, pintar clóset, meter LG WashTower el lunes 14 dic PRIMERO y colgar puerta Murphy AL FINAL."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "Closet paint & Circuit #14 20A outlet -> Move WashTower in BEFORE hanging 5-panel Murphy Door B",
     "installed_on_site": [
-      "Rough-in reported done by Tisa and closed/reconciled on Todoist prior check",
-      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired prior check)",
+      "Rough-in reported done by Tisa on November 7 and closed/reconciled on Todoist November 19 (with Ervin's Nov 11 gas-box completion; remaining ceiling/baseboard/outlet photo…",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired Nov 23)",
       "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
-      "Assess the blocking obstructing the gas box — recorded complete by assigned installer prior check",
-      "Reposition the gas box and fit its trim — recorded complete by assigned installer prior check",
-      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer prior check",
-      "prior check reconciliation: duplicate primer card `6hvjQJjG96fm9W7f` merged non-destructively into finish paint card `6hvjQJf59MM924Cf` and closed"
+      "Assess the blocking obstructing the gas box — recorded complete by Ervin November 11",
+      "Reposition the gas box and fit its trim — recorded complete by Ervin November 11",
+      "Resolve gas-valve access and appliance clearance — recorded complete by Ervin November 11",
+      "Nov 19 reconciliation: duplicate primer card `6hvjQJjG96fm9W7f` merged non-destructively into finish paint card `6hvjQJf59MM924Cf` and closed (wall close-in/priming holds &…"
     ],
-    "verified_installed": [
-      "Rough-in reported done by Tisa and closed/reconciled on Todoist prior check",
-      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired prior check)",
+    "reported_installed": [
+      "Rough-in reported done by Tisa on November 7 and closed/reconciled on Todoist November 19 (with Ervin's Nov 11 gas-box completion; remaining ceiling/baseboard/outlet photo…",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired Nov 23)",
       "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
-      "Assess the blocking obstructing the gas box — recorded complete by assigned installer prior check",
-      "Reposition the gas box and fit its trim — recorded complete by assigned installer prior check",
-      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer prior check",
-      "prior check reconciliation: duplicate primer card `6hvjQJjG96fm9W7f` merged non-destructively into finish paint card `6hvjQJf59MM924Cf` and closed"
+      "Assess the blocking obstructing the gas box — recorded complete by Ervin November 11",
+      "Reposition the gas box and fit its trim — recorded complete by Ervin November 11",
+      "Resolve gas-valve access and appliance clearance — recorded complete by Ervin November 11",
+      "Nov 19 reconciliation: duplicate primer card `6hvjQJjG96fm9W7f` merged non-destructively into finish paint card `6hvjQJf59MM924Cf` and closed (wall close-in/priming holds &…"
+    ],
+    "verified_installed": [],
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "hold:laundry:ef0518ab",
+        "text": "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:laundry/murphy-door-plan-data.json",
+          "plan:laundry/laundry-plan-data.json"
+        ],
+        "plan_ids": [
+          "laundry/murphy-door-plan-data.json",
+          "laundry/laundry-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:laundry:f04d97a1",
+        "text": "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:laundry/murphy-door-plan-data.json",
+          "plan:laundry/laundry-plan-data.json"
+        ],
+        "plan_ids": [
+          "laundry/murphy-door-plan-data.json",
+          "laundry/laundry-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:laundry:505cc4ed",
+        "text": "Upon LG WashTower delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector +",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:laundry/murphy-door-plan-data.json",
+          "plan:laundry/laundry-plan-data.json"
+        ],
+        "plan_ids": [
+          "laundry/murphy-door-plan-data.json",
+          "laundry/laundry-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:laundry:e5c270e2",
+        "text": "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify move-in passage, service access, and full swing with **both** the bookcase door and the WashTower doors open (`55\"` open-door depth + `4\"` rear clearance). **Move the LG WashTower into the closet BEFORE hanging the Murphy bookcase door.**",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:laundry:ebf65b4a",
+        "text": "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase closed and normally loaded, using **grille rated free/open area** (not outside frame dimensions): LG specifies **`>= 48 sq in.` no lower than `6 ft` (`72\"`) AFF** and **`>= 24 sq in.` no higher than `1 ft` (`12\"`) AFF**, while 2025 California Mechanical Code `§504.4.1` requires **`100 sq in.`** net free dryer-closet makeup air (`~170–200 sq in.` gross wood louver cutout at typical `50%–60%` wood louver free area, or approved alternative), separate from the exterior dryer exhaust duct. Include mandatory inside emergency release (`~40\"` AFF).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:laundry:c54d2cbf",
+        "text": "**Power (Rev R4/R5 Circuit `#14`):** Single **`20A · YELLOW 12/2` `TR` duplex receptacle** (never single/simplex) already roughed in all the way in the back of the laundry closet at **`18\"` AFF** (`[RUL-20261204-26]`, `[RUL-20261207-08]`, stays where set — supersedes earlier `38\"` AFF planned datum; `BRN120A1CS` DF at `Dining Subpanel`) planned to serve both factory `120V` 3-prong cords (no `240V` circuit). **Active C-10 / Nameplate Verification Gate (`CEC 110.3(B)` / `210.23(A)(2)`):** OEM `LG-WKG101HVA-Builder-Spec-Sheet.pdf` p. 2–3 lists `120V, 10A` washer + `120V, 15A` gas dryer circuit ratings; hold East closet wall close-in and verify physical appliance rating plates with C-10 at Mon, Dec 14 delivery.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:laundry:86f750dc",
+        "text": "On Mon, Dec 14 (10 a.m.–2 p.m. PT) delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector + leak test (`6hvjQJjXmF3fMjc7`).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
     "active_holds": [
-      "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`)…",
-      "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings…",
-      "**Power (Rev R4/R5 Circuit #14):** Single **20A · YELLOW 12/2 TR duplex receptacle** (never single/simplex) on the East/Right laundry wall at **38\" AFF**",
-      "On active staging window (10 a.m.–2 p.m. PT) delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector…"
+      "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify",
+      "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase",
+      "Upon LG WashTower delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector +",
+      "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify move-in passage, service access, and full swing with **both** the bookcase door and the WashTower doors open (`55\"` open-door depth + `4\"` rear clearance). **Move the LG WashTower into the closet BEFORE hanging the Murphy bookcase door.**",
+      "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase closed and normally loaded, using **grille rated free/open area** (not outside frame dimensions): LG specifies **`>= 48 sq in.` no lower than `6 ft` (`72\"`) AFF** and **`>= 24 sq in.` no higher than `1 ft` (`12\"`) AFF**, while 2025 California Mechanical Code `§504.4.1` requires **`100 sq in.`** net free dryer-closet makeup air (`~170–200 sq in.` gross wood louver cutout at typical `50%–60%` wood louver free area, or approved alternative), separate from the exterior dryer exhaust duct. Include mandatory inside emergency release (`~40\"` AFF).",
+      "**Power (Rev R4/R5 Circuit `#14`):** Single **`20A · YELLOW 12/2` `TR` duplex receptacle** (never single/simplex) already roughed in all the way in the back of the laundry closet at **`18\"` AFF** (`[RUL-20261204-26]`, `[RUL-20261207-08]`, stays where set — supersedes earlier `38\"` AFF planned datum; `BRN120A1CS` DF at `Dining Subpanel`) planned to serve both factory `120V` 3-prong cords (no `240V` circuit). **Active C-10 / Nameplate Verification Gate (`CEC 110.3(B)` / `210.23(A)(2)`):** OEM `LG-WKG101HVA-Builder-Spec-Sheet.pdf` p. 2–3 lists `120V, 10A` washer + `120V, 15A` gas dryer circuit ratings; hold East closet wall close-in and verify physical appliance rating plates with C-10 at Mon, Dec 14 delivery.",
+      "On Mon, Dec 14 (10 a.m.–2 p.m. PT) delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector + leak test (`6hvjQJjXmF3fMjc7`)."
     ],
+    "active_holds_count": 7,
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "laundry/SPEC.md",
-    "spec_sha256_12": "d999de692142"
+    "spec_sha256_12": "1547d0a33d9c",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "Closet paint & Circuit #14 20A outlet -> Move WashTower in BEFORE hanging 5-panel Murphy Door B",
     "installed_on_site": [
-      "Rough-in reported done by Tisa and closed/reconciled on Todoist prior check",
-      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired prior check)",
+      "Rough-in reported done by Tisa on November 7 and closed/reconciled on Todoist November 19 (with Ervin's Nov 11 gas-box completion; remaining ceiling/baseboard/outlet photo…",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired Nov 23)",
       "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
-      "Assess the blocking obstructing the gas box — recorded complete by assigned installer prior check",
-      "Reposition the gas box and fit its trim — recorded complete by assigned installer prior check",
-      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer prior check",
-      "prior check reconciliation: duplicate primer card `6hvjQJjG96fm9W7f` merged non-destructively into finish paint card `6hvjQJf59MM924Cf` and closed"
+      "Assess the blocking obstructing the gas box — recorded complete by Ervin November 11",
+      "Reposition the gas box and fit its trim — recorded complete by Ervin November 11",
+      "Resolve gas-valve access and appliance clearance — recorded complete by Ervin November 11",
+      "Nov 19 reconciliation: duplicate primer card `6hvjQJjG96fm9W7f` merged non-destructively into finish paint card `6hvjQJf59MM924Cf` and closed (wall close-in/priming holds &…"
     ],
-    "verified_installed": [
-      "Rough-in reported done by Tisa and closed/reconciled on Todoist prior check",
-      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired prior check)",
+    "reported_installed": [
+      "Rough-in reported done by Tisa on November 7 and closed/reconciled on Todoist November 19 (with Ervin's Nov 11 gas-box completion; remaining ceiling/baseboard/outlet photo…",
+      "Sole planning appliance locked: ordered **LG `WKG101HVA` stacked gas WashTower** (`27\" × 74-3/8\" × 30-3/8\"`, `55\"` depth with door open; legacy Samsung retired Nov 23)",
       "Murphy bookcase door location chosen (Middle Hallway Doorway B; never use Bathroom Door A `27-1/4\" × 79-3/8\"`)",
-      "Assess the blocking obstructing the gas box — recorded complete by assigned installer prior check",
-      "Reposition the gas box and fit its trim — recorded complete by assigned installer prior check",
-      "Resolve gas-valve access and appliance clearance — recorded complete by assigned installer prior check",
-      "prior check reconciliation: duplicate primer card `6hvjQJjG96fm9W7f` merged non-destructively into finish paint card `6hvjQJf59MM924Cf` and closed"
+      "Assess the blocking obstructing the gas box — recorded complete by Ervin November 11",
+      "Reposition the gas box and fit its trim — recorded complete by Ervin November 11",
+      "Resolve gas-valve access and appliance clearance — recorded complete by Ervin November 11",
+      "Nov 19 reconciliation: duplicate primer card `6hvjQJjG96fm9W7f` merged non-destructively into finish paint card `6hvjQJf59MM924Cf` and closed (wall close-in/priming holds &…"
+    ],
+    "verified_installed": [],
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "hold:laundry:ef0518ab",
+        "text": "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:laundry/murphy-door-plan-data.json",
+          "plan:laundry/laundry-plan-data.json"
+        ],
+        "plan_ids": [
+          "laundry/murphy-door-plan-data.json",
+          "laundry/laundry-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:laundry:f04d97a1",
+        "text": "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:laundry/murphy-door-plan-data.json",
+          "plan:laundry/laundry-plan-data.json"
+        ],
+        "plan_ids": [
+          "laundry/murphy-door-plan-data.json",
+          "laundry/laundry-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:laundry:505cc4ed",
+        "text": "Upon LG WashTower delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector +",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:laundry/murphy-door-plan-data.json",
+          "plan:laundry/laundry-plan-data.json"
+        ],
+        "plan_ids": [
+          "laundry/murphy-door-plan-data.json",
+          "laundry/laundry-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:laundry:e5c270e2",
+        "text": "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify move-in passage, service access, and full swing with **both** the bookcase door and the WashTower doors open (`55\"` open-door depth + `4\"` rear clearance). **Move the LG WashTower into the closet BEFORE hanging the Murphy bookcase door.**",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:laundry:ebf65b4a",
+        "text": "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase closed and normally loaded, using **grille rated free/open area** (not outside frame dimensions): LG specifies **`>= 48 sq in.` no lower than `6 ft` (`72\"`) AFF** and **`>= 24 sq in.` no higher than `1 ft` (`12\"`) AFF**, while 2025 California Mechanical Code `§504.4.1` requires **`100 sq in.`** net free dryer-closet makeup air (`~170–200 sq in.` gross wood louver cutout at typical `50%–60%` wood louver free area, or approved alternative), separate from the exterior dryer exhaust duct. Include mandatory inside emergency release (`~40\"` AFF).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:laundry:c54d2cbf",
+        "text": "**Power (Rev R4/R5 Circuit `#14`):** Single **`20A · YELLOW 12/2` `TR` duplex receptacle** (never single/simplex) already roughed in all the way in the back of the laundry closet at **`18\"` AFF** (`[RUL-20261204-26]`, `[RUL-20261207-08]`, stays where set — supersedes earlier `38\"` AFF planned datum; `BRN120A1CS` DF at `Dining Subpanel`) planned to serve both factory `120V` 3-prong cords (no `240V` circuit). **Active C-10 / Nameplate Verification Gate (`CEC 110.3(B)` / `210.23(A)(2)`):** OEM `LG-WKG101HVA-Builder-Spec-Sheet.pdf` p. 2–3 lists `120V, 10A` washer + `120V, 15A` gas dryer circuit ratings; hold East closet wall close-in and verify physical appliance rating plates with C-10 at Mon, Dec 14 delivery.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:laundry:86f750dc",
+        "text": "On Mon, Dec 14 (10 a.m.–2 p.m. PT) delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector + leak test (`6hvjQJjXmF3fMjc7`).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
     "active_holds": [
-      "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`)…",
-      "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings…",
-      "**Power (Rev R4/R5 Circuit #14):** Single **20A · YELLOW 12/2 TR duplex receptacle** (never single/simplex) on the East/Right laundry wall at **38\" AFF**",
-      "On active staging window (10 a.m.–2 p.m. PT) delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector…"
+      "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify",
+      "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase",
+      "Upon LG WashTower delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector +",
+      "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify move-in passage, service access, and full swing with **both** the bookcase door and the WashTower doors open (`55\"` open-door depth + `4\"` rear clearance). **Move the LG WashTower into the closet BEFORE hanging the Murphy bookcase door.**",
+      "**Combustion / closet makeup-air grille hold:** Hold cutting the bookcase back panel or any ventilation grille until a qualified reviewer confirms unobstructed high and low openings with the bookcase closed and normally loaded, using **grille rated free/open area** (not outside frame dimensions): LG specifies **`>= 48 sq in.` no lower than `6 ft` (`72\"`) AFF** and **`>= 24 sq in.` no higher than `1 ft` (`12\"`) AFF**, while 2025 California Mechanical Code `§504.4.1` requires **`100 sq in.`** net free dryer-closet makeup air (`~170–200 sq in.` gross wood louver cutout at typical `50%–60%` wood louver free area, or approved alternative), separate from the exterior dryer exhaust duct. Include mandatory inside emergency release (`~40\"` AFF).",
+      "**Power (Rev R4/R5 Circuit `#14`):** Single **`20A · YELLOW 12/2` `TR` duplex receptacle** (never single/simplex) already roughed in all the way in the back of the laundry closet at **`18\"` AFF** (`[RUL-20261204-26]`, `[RUL-20261207-08]`, stays where set — supersedes earlier `38\"` AFF planned datum; `BRN120A1CS` DF at `Dining Subpanel`) planned to serve both factory `120V` 3-prong cords (no `240V` circuit). **Active C-10 / Nameplate Verification Gate (`CEC 110.3(B)` / `210.23(A)(2)`):** OEM `LG-WKG101HVA-Builder-Spec-Sheet.pdf` p. 2–3 lists `120V, 10A` washer + `120V, 15A` gas dryer circuit ratings; hold East closet wall close-in and verify physical appliance rating plates with C-10 at Mon, Dec 14 delivery.",
+      "On Mon, Dec 14 (10 a.m.–2 p.m. PT) delivery (delivery only): photograph rating plate & model/serial, **move LG WashTower into closet BEFORE hanging Murphy door**, and schedule licensed gas connector + leak test (`6hvjQJjXmF3fMjc7`)."
     ],
+    "active_holds_count": 7,
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "laundry/SPEC.md",
-    "spec_sha256_12": "d999de692142"
+    "spec_sha256_12": "1547d0a33d9c",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "active_holds": [
     "**Dual-door swing & mandatory move-in sequence (`6hvj3C7FHh9GVjV7` / `6hvj3CJrHRWm9CM7`):** During the 9-point `B7–B15` Middle Doorway B mockup (never use Bathroom Door A `27-1/4\" × 79-3/8\"`), verify",

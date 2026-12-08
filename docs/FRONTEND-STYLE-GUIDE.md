@@ -111,7 +111,7 @@ Both the main wiki (`src/template.html`) AND all interactive plans (`plans/vendo
 3. **Zero Backend Plumbing Visible to Humans (Blocking QA Gate):** Never show `Tailnet Live`, `Off-tailnet`, `EOD Review`, `measure_boundary`, raw snake_case tags, `rev-2026...` stamps, `Download JSON`, or engineering override forms on default human screens.
 4. **Equipment & Supplies Naming (Tisa, 2026-11-20 05:31 PT):** Always label the collapsed per-step tool/supply drawer **`🔧 Equipment & Supplies ▾`** (EN) / **`🔧 Equipo y suministros ▾`** (ES).
 5. **Strict Input Bounds Validation (`[P1-U5]`):** Calculators (such as Murphy Door 9-point `b7`–`b15`) MUST validate plausible architectural bounds (e.g., `18"–48"` W, `60"–96"` H, `60"–110"` Diag, `2"–12"` Jamb) and hold cut size at `— × —` with a clear EN/ES warning rather than ever displaying negative cut dimensions.
-6. **Live AI Chat & Voice Widget on Every Page (`plans/vendor/u4-live-ai-widget.{css,js}`):** Mounted on main wiki and all interactive plans (hidden on print), wired to Mac mini `:8791` (`/api/unit4/voice-token`, `/knowledge`, `/wiki-intake`) with 1-tap Mute/Unmute and graceful Chrome 142+ Local Network Access (`LNA`) fallback.
+6. **Live AI Voice (#1 Priority) & Specialist Chat Widget on Every Page (`plans/vendor/u4-live-ai-widget.{css,js}`, `[RUL-20261207-44]`):** Mounted on the main wiki, all `#plan:*` interactive guides (embedded `#u4PlanShell`, standalone mobile/desktop, and `u4-mode-blueprint` layout tools), and all published static HTML builder/DIY/packet/document pages — while hiding 100% of widget chrome under `@media print` and `?print=1` (`html[data-u4-print="1"]`). Prioritizes Google `models/gemini-3.8-live` Live Voice via Mac mini `:8791` (`POST /api/unit4/voice-token` with `{room, planId, uiLanguage, speechLocale}`, 18 tools, viewport `<svg><text>` callout reading, iOS-bounded SVG-to-Canvas JPEG snapshots, and 1-tap Mute/Unmute), and routes typed questions & secondary `Ask AI` pins to `POST /api/unit4/specialist-support` (`<12s` ceiling, zero `Gemini Flash`) when Live Voice is off, with graceful Chrome 142+ Local Network Access (`LNA`) fallback.
 
 ---
 
@@ -125,19 +125,20 @@ Whenever an interactive plan allows adjusting physical positions (KS4 Zephyr hoo
 
 ---
 
-## 6. Universal Pin/Circle Dragger on EVERY Page Including Static PDFs (Tisa, 2026-11-20 14:02 PT)
+## 6. Universal Pin/Circle Dragger on EVERY Page — Defaulted to Field Note / Triage (`[RUL-20261207-45]`)
 
-Users MUST have a consistent drag-or-tap spot marker tool on **every interactive plan AND every static wiki / PDF viewer page** so they can point at any specific detail on a drawing, photo, or PDF page to ask AI a question or flag a correction:
-- **Interactive Plans (`plans/vendor/u4-pin-dragger.{css,js}` + KS4 `#dragMarkPill`):**
-  - Renders classic old-wiki **`⊕ Drag / Tap to Pin Spot`** (`⊕ Arrastrar / Tocar punto`) pill above drawings & site photos.
+Users MUST have a consistent drag-or-tap spot marker tool on **every interactive plan, every published static HTML builder/DIY/packet/document sheet, AND every main wiki / PDF viewer page** so they can point at any specific detail on a drawing, photo, or PDF page to send a field note/correction to `to-triage/` (default) or ask AI a question:
+- **Interactive Plans & Static HTML Plan/Packet Sheets (`plans/vendor/u4-pin-dragger.{css,js}` + KS4 `#dragMarkPill`):**
+  - Renders classic old-wiki **`⊕ Drag / Tap to Pin Spot`** (`⊕ Arrastrar / Tocar punto`) pill above drawings & site photos (sticky bottom dock on `body.u4-mode-human` mobile standalone so wide static blueprint sheets preserve full horizontal pan, and visible in `u4-mode-blueprint` layout tools).
   - Supports **BOTH drag-and-drop** (floating dashed ghost circle) **AND 1-tap arm mode** (solid crimson pill with dark high-contrast text `#0D1116` in dark mode `[P2-U9]`).
   - Zero interference with element dragging while disarmed (`pointer-events: none` on overlay layer).
-  - Dropping a pin disarms immediately, dismisses the helper toast (`bottom: 76px`, clear of `.u4-lai-dock`), and opens a viewport-clamped inline callout card (`left: 8px; right: 8px; width: auto` on `<= 560px` mobile `[P1-U4]`) with:
-    - Intent switch: **`Ask AI`** (opens `U4LiveAi.open(text, locationTag)`) vs **`Correct / Flag`** (posts to `:8791/api/unit4/wiki-intake` with normalized `(xPct, yPct)`, active step/page, and fallback to local note drawer),
-    - Optional voice dictation mic (`SpeechRecognition`),
-    - Draggable repositioning & delete/clear controls, completely hidden on print (`no-print`).
+  - Dropping a pin disarms immediately, dismisses the helper toast (`bottom: 76px`, clear of `.u4-lai-dock`), raises `.u4-pin-pop` to `z-index: 96` (hiding floating AI/pin dock pills on `<= 640px` mobile via `:has(.u4-pin-pop:not([hidden]))` so buttons never overlap), and opens a viewport-clamped inline callout card (`left: 8px; right: 8px; width: auto` on `<= 560px` mobile `[P1-U4]`) with:
+    - **Default Intent (`[RUL-20261207-45]`):** **`Field Note / Correction` (`intent: "fix"`, first active tab)** -> posts to `:8791/api/unit4/wiki-intake` (`to-triage/`) with normalized `(xPct, yPct)`, active `planId`/step/page, and pinned element label (or `:8444/.../override` on tailnet SVG plans),
+    - **Secondary Intent:** **`Ask AI` (`intent: "ask"`, second tab)** -> forwards the pinned spot + nearby `<svg><text>` callouts to the active `models/gemini-3.8-live` session when Live Voice is on, or `POST :8791/api/unit4/specialist-support` via `U4LiveAi.open(text, locationTag)` / `U4GeminiLiveAssistant.askSpot` when Live Voice is off,
+    - Optional voice dictation mic (`SpeechRecognition` / `/api/unit4/dictate`),
+    - Draggable repositioning & delete/clear controls, 100% hidden under `@media print` and `?print=1` (`html[data-u4-print="1"]`).
 - **Main Wiki & Static PDF Viewer (`.viewer` in `src/template.html` — owned by `@ag-unit4-pm-macbook`):**
-  - Mirror the exact same classic old-wiki `⊕ Drag / Tap to Pin Spot` pill, ghost ring, numbered pin markers, and viewport-clamped callout popup over `.viewer` PDF pages and static room photos/cards, capturing `{ docId, pdfPage, xPct, yPct }` when routing to `#u4VoiceChatDialog` or `:8791/api/unit4/wiki-intake`.
+  - Mirror the exact same classic old-wiki `⊕ Drag / Tap to Pin Spot` pill, ghost ring, numbered pin markers, default `Field Note / Correction` (`intent: "fix"` -> `:8791/api/unit4/wiki-intake` -> `to-triage/`), and secondary `Ask AI` (`U4GeminiLiveAssistant.askSpot` -> `#u4VoiceChatDialog`) over `.viewer` PDF pages and static room photos/cards, capturing `{ docId, pdfPage, xPct, yPct }`.
 
 ---
 

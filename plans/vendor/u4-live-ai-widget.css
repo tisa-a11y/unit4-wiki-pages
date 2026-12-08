@@ -122,7 +122,7 @@ html[data-theme="dark"] .u4-lai-badge {
   bottom: 16px;
   width: min(400px, calc(100vw - 24px));
   max-height: min(620px, calc(100vh - 32px));
-  z-index: 95;
+  z-index: 98;
   background: var(--panel, #ffffff);
   color: var(--fg, #1d2326);
   border: 1px solid var(--line, #d9dedc);
@@ -479,8 +479,24 @@ html[data-theme="dark"] .u4-lai-badge {
   }
 }
 
-@media(max-width:760px){
-  .u4-lai-dock{position:static;justify-content:flex-end;padding:8px 12px;background:var(--panel,#fff)}
+@media (max-width: 760px) {
+  body.u4-mode-human .u4-live-ai-root {
+    position: sticky;
+    bottom: 0;
+    pointer-events: none;
+  }
+  body.u4-mode-human .u4-lai-dock {
+    position: static;
+    justify-content: flex-end;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: transparent;
+    pointer-events: none;
+  }
+  body.u4-mode-human .u4-lai-dock .u4-lai-pill,
+  body.u4-mode-human .u4-lai-minibar,
+  body.u4-mode-human .u4-lai-dialog {
+    pointer-events: auto;
+  }
 }
 
 /* Note & Session Minutes Meta Bar (Solo Tisa / Solo John / Joint -> to-triage/) */

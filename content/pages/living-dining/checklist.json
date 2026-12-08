@@ -3,33 +3,33 @@
   "steps": [
     {
       "done": true,
-      "en": "Panel location chosen: dining wall, upper-left frame",
-      "es": "Lugar del tablero elegido: muro del comedor, marco superior izquierdo",
-      "ru": "Место электрощитка выбрано: стена столовой, верхняя левая рамка молдинга"
+      "en": "Locked design: two-tier picture frames with NO chair rail, 100% horizontal outlets & white color drench",
+      "es": "Diseño aprobado: marcos en dos niveles SIN guardasilla, contactos 100% horizontales y blanco continuo",
+      "ru": "Утверждено: двухъярусные рамки БЕЗ среднего молдинга, горизонтальные розетки и единый белый цвет"
     },
     {
       "done": false,
-      "en": "Frame the old doorway and the panel space with side cable entry",
-      "es": "Enmarcar la puerta antigua y el espacio del tablero con entrada lateral",
-      "ru": "Собрать каркас в старом дверном проёме и нишу щитка с боковым вводом кабеля"
+      "en": "Complete Dining Subpanel side-entry clearance & wall closure check (zero outlets on Subpanel wall)",
+      "es": "Completar revisión de entrada lateral y cierre del Dining Subpanel (cero contactos en ese muro)",
+      "ru": "Завершить проверку ввода и зашивки стены Dining Subpanel (ноль розеток на стене щитка)"
     },
     {
       "done": false,
-      "en": "Install outlet boxes and empty conduit clear of the pocket doors",
-      "es": "Instalar cajas de contacto y tubo vacío lejos de las puertas corredizas",
-      "ru": "Установить подрозетники и пустые каналы вне карманов раздвижных дверей"
+      "en": "Fish 12/2 Romex for horizontal-only receptacles in 4\" band clear of ~33\" pocket-door cavities",
+      "es": "Tender cable 12/2 Romex para contactos horizontales en franja de 4\" fuera de cavidades corredizas",
+      "ru": "Протянуть 12/2 Romex для горизонтальных розеток в полосе 4\" вне карманов раздвижных дверей"
     },
     {
       "done": false,
-      "en": "Lay out the moulding frames with tape and install",
-      "es": "Trazar los marcos de moldura con cinta e instalar",
-      "ru": "Разметить рамки молдингов лентой на стенах и смонтировать профили"
+      "en": "Tape-measure all wall spans, fireplace mantel & centered 3-bay Dining South built-in buffet before cutting frames",
+      "es": "Medir con cinta todos los muros, chimenea y vitrina empotrada de 3 cuerpos antes de cortar marcos",
+      "ru": "Обмерить рулеткой все стены, камин и встроенный 3-секционный буфет до нарезки рамок"
     },
     {
       "done": false,
-      "en": "Finish hutch and fireplace trim, primer and paint",
-      "es": "Terminar molduras del trinchador y la chimenea, sellador y pintura",
-      "ru": "Завершить столярный декор буфета и камина, загрунтовать и покрасить"
+      "en": "Tape-fit off-the-shelf picture frames (no chair rail), prime & apply white color-drench finish coats",
+      "es": "Presentar con cinta los marcos prefabricados (sin guardasilla), sellar y aplicar acabado blanco continuo",
+      "ru": "Примерить лентой готовые рамки (без среднего молдинга), загрунтовать и нанести белую краску"
     }
   ]
 }
