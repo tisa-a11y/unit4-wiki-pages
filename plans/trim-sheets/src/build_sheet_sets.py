@@ -444,8 +444,9 @@ T6 = ('when a taped wall is not the drawn size, hold every 4 in. gap and let the
       'difference; upper frames take any height difference. A frame under 12 in. wide becomes plain wall; one over about 60 in. splits in two.')
 T9 = ('one ready-made frame moulding for Living, Dining and Bedroom: try Ornamental Mouldings 589 in poplar first, 1-1/4 by 3/8 in. Hold a cut '
       'end against the original casing; it passes if it stands lower than the casing edge. If not, try House of Fara 719 the same way.')
-T10 = ('Chantilly Lace on everything in the Living room and Bedroom: flat ceiling, washable matte walls, satin enamel on woodwork and doors. '
-       'The Hallway joins after two sample boards are looked at. The Dining room is not settled by this.')
+COLOR_LOCK = 'Color-drenched white across walls, mouldings, baseboards, casings, rails and ceilings: “Firm decision that it’ll be color drenched white, just not sure which color yet.”'
+T10 = ('exact white shade and sheen ladder for the white color-drench (flat ceiling, washable matte walls, satin enamel on woodwork and doors '
+       'recommended after room-light sample boards).')
 CONT_NOTE = 'A sheet whose notes or details do not fit at readable size continues on a lettered sheet (for example LD-03a).'
 
 
@@ -466,10 +467,13 @@ def living_dining():
               + '</p>', 'lead'),
         p.blk('<div class="box lock"><div class="box-t">Locked: printed as accepted</div>'
               + locked_line('Option A: no middle chair rail in the Living and Dining rooms.', 'RUL-20261202-01')
+              + locked_line('Living south fireplace wall: two equal frame bays on the long west side of the mantel (T5).', 'RUL-20261207-14')
               + locked_line('The Dining buffet is built in and centred on its wall: “Yes, built-in”, “it should be centered”.', 'RUL-20261204-22, RUL-20261206-16')
               + locked_line('Buy ready-made stock; no in-house milling: “we will buy, no milling”.', 'RUL-20261202-04')
               + locked_line(OUTLET_LOCK, 'RUL-20261204-10, RUL-20261204-12, RUL-20261207-03')
+              + locked_line('No outlet on the Dining Subpanel wall (Dining west): “there doesn’t need to be an outlet on the wall where the the subpanel is”.', 'RUL-20261207-15')
               + locked_line(FISH_LOCK, 'RUL-20261206-21')
+              + locked_line(COLOR_LOCK, 'RUL-20261207-06, RUL-20261207-13')
               + locked_line('The trim plan is the plan alone, with no concept pictures, issued as a static paged PDF.', 'RUL-20261206-14, RUL-20261206-07')
               + f'<div class="note">{ev("rec")} From the room spec, not the ledger: lower frames 13-1/2 to 37 in., upper frames 41 to 99 in.; keep the original baseboard, casings and high rail and run new '
                 'lines parallel to them as they sit; tape-fit four separate pieces per frame on the wall.</div></div>', 'lk'),
@@ -479,10 +483,9 @@ def living_dining():
                           'centred over the buffet, 8 in. narrower than the buffet, starting 8 in. above its top.', 'Sheet LD-07.')
               + open_line('put the buffet’s original top piece back if it is found; do not buy a new one. The frame above starts from the '
                           'highest point of the buffet.', 'Sheet LD-07.')
-              + open_line('keep 1 horizontal outlet on Dining north (DN) and drop the second outlet (Tisa Dec 7 check “too many?” on D1 + D2 across '
-                          'the ~97 in. / 8-ft wall [RUL-20261207-05]): the ~11-ft unbroken wall line between the Hall door and DE pocket opening '
-                          'satisfies the 6-ft spacing rule with 1 outlet.', 'Sheet LD-05.')
-              + open_line('two equal frames, about 33-3/8 in. each, on the long west side of the fireplace wall.', 'Sheet LD-03.')
+              + open_line('keep 1 horizontal outlet on Dining north (DN) at D2 and blank retiring D1 (Tisa Dec 7 check “too many?” on D1 + D2 across '
+                          'the ~97 in. / 8-ft wall [RUL-20261207-05]): D2 (~72 in.) covers the ~11-ft unbroken wall line between the Hall door and DE pocket opening '
+                          'under the 6-ft spacing rule with 1 outlet.', 'Sheet LD-05.')
               + open_line(T6, 'Every wall sheet, once real numbers arrive.')
               + open_line('draw the old Kitchen doorway on the Dining west wall as a dashed opening, infill planned and closure on hold; '
                           'trim across it is dashed new work, fitted after the wall is closed.', 'Sheet LD-08.')
@@ -545,11 +548,13 @@ def living_dining():
               'centred between the baseboard top as it sits and the bottom edge of the lower frame. Middle: an existing opening reused with a horizontal '
               'plate; its station and height are not measured. Right: how the Dec 2 plan drew room outlets vertically at 18 in.; that was for the '
               'laundry-closet receptacle only, so it is struck out.'),
-        p.blk('<div class="box lock">' + locked_line(OUTLET_LOCK, 'RUL-20261204-10, RUL-20261204-12, RUL-20261207-03') + locked_line(FISH_LOCK, 'RUL-20261206-21') + '</div>'),
+        p.blk('<div class="box lock">' + locked_line(OUTLET_LOCK, 'RUL-20261204-10, RUL-20261204-12, RUL-20261207-03')
+              + locked_line('No outlet on the Dining Subpanel wall (DW) [RUL-20261207-15].', 'RUL-20261207-15')
+              + locked_line(FISH_LOCK, 'RUL-20261206-21') + '</div>'),
         p.fig('fig-ld-access', '<strong>Rough-in and the trim.</strong> The outlet and its bay are located first. The faint outlines show which '
               'trim sits in front of the bay. Where a local opening is used, its patch is a line under the trim; the plate does not move.'),
         p.h('Outlets in these two rooms', 'One card per outlet. Positions are from the 2 Nov design and the electrical data; none is measured on the wall. '
-            'No box goes in a pocket cavity (walls LW and DE), and there is no outlet on the Dining Subpanel wall (DW).'),
+            'No box goes in a pocket cavity (walls LW and DE), and there is no outlet on the Dining Subpanel wall (DW) [RUL-20261207-15].'),
     ] + outlet_cards(p, 'Living'), cont=['Outlets: rough-in access', 'Outlets: one card per outlet', 'Outlets: cards, continued'])
     klass = {'LN': '2 Nov note', 'LW': 'schematic', 'LS': 'scan model', 'DN': 'scan model', 'DE': 'scan model', 'DW': 'scan model'}
     head = ('<thead><tr><th>Wall</th><th>Frame</th><th class="num">Station, left → right</th><th class="num">Bottom → top</th>'
@@ -571,7 +576,7 @@ def living_dining():
     p.sheet('LD-10', 'Frame schedule', [
         p.blk(f'<p><strong>{n_sized} frames are sized in this draft, on six walls.</strong> Sizes are outside edge to outside edge. They come from '
               'the scan model or an earlier drawing, as the last column says; none is a tape number, and each is redrawn when its wall is '
-              'taped. Dashed frames on the wall sheets (LS west side, DW across the doorway) are open items. No quantity is released.</p>', 'wide'),
+              'taped. Dashed frames on DW across the doorway are open items. No quantity is released.</p>', 'wide'),
     ] + sched + [
         p.h('Wall widths and the tape list', 'One line per wall: what it is drawn at, where that came from, and the tape number to write in.'),
         p.blk('<table><thead><tr><th>Wall</th><th class="num">Drawn</th><th>Where the sizes come from</th><th class="num">Scan model run</th>'
@@ -603,6 +608,7 @@ def bedroom():
               + locked_line('Buy ready-made stock; no in-house milling: “we will buy, no milling”.', 'RUL-20261202-04')
               + locked_line(OUTLET_LOCK, 'RUL-20261204-10, RUL-20261204-12, RUL-20261207-03')
               + locked_line(FISH_LOCK, 'RUL-20261206-21')
+              + locked_line(COLOR_LOCK, 'RUL-20261207-06, RUL-20261207-13')
               + locked_line('The trim plan is the plan alone, with no concept pictures, issued as a static paged PDF.', 'RUL-20261206-14, RUL-20261206-07')
               + f'<div class="note">{ev("rec")} From the room spec, not the ledger: frames and rail on Walls A and C only; follow the retained baseboard and high trim as they sit; '
                 'tape-fit the four pieces of each frame on the wall; rail 35 to 37 in. above the floor.</div></div>', 'lk'),
@@ -673,6 +679,7 @@ def hallway():
               + locked_line('Buy ready-made stock; no in-house milling: “we will buy, no milling”.', 'RUL-20261202-04')
               + locked_line(OUTLET_LOCK, 'RUL-20261204-10, RUL-20261204-12, RUL-20261207-03')
               + locked_line(FISH_LOCK, 'RUL-20261206-21')
+              + locked_line(COLOR_LOCK, 'RUL-20261207-06, RUL-20261207-13')
               + locked_line('The trim plan is the plan alone, with no concept pictures, issued as a static paged PDF.', 'RUL-20261206-14, RUL-20261206-07')
               + '</div>', 'lk'),
         p.blk('<div class="box open"><div class="box-t">Open items: each is drawn to its recommendation and marked OPEN</div><p class="who">Tisa accepts or changes each one. Nothing is cut, ordered or installed from an open item.</p>'

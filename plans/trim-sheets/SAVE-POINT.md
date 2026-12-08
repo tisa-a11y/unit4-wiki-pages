@@ -1,8 +1,8 @@
 # Trim plan sheets: save point, 7 Dec 2026
 
-**Status: staged, waiting for Tisa's review** (`date -u`: `2026-12-08T01:18:26Z` · Draft PR #24 on branch `staged/trim-sheets-save-point-20261206` · **next action**: cross-family review + Tisa's final review and publish decision `[RUL-20261206-11]`). Not a cut, order or install release. Nothing here is published to the wiki or installed anywhere. Tisa decides on publishing.
+**Status: HELD STAGED ONLY on Draft PR #24 (`[RUL-20261207-20]`, `0` trimwork pages published to `main`)** (`date -u`: `2026-12-08T02:08:00Z` · Draft PR #24 on branch `staged/trim-sheets-save-point-20261206` · cross-family reviewed `VERDICT: PASS` (`Blocking: None`) by Gemini 4 Carbon & Claude Opus 5.5 · **next action**: hold staged without publishing per Tisa's `17:58 PT` directive *"don't publish trimwork pages yet. we have some important updates coming up"* `[RUL-20261207-20]`, apply her upcoming updates when received, and await her final publish go `[RUL-20261206-11]`). Not a cut, order or install release. Nothing here is published to the live wiki or installed anywhere. Tisa decides on publishing.
 
-This folder is one complete edition of the Unit 4 trim plan as three paged PDFs, with everything needed to change it and print it again. Bead `unit4-xtm`. Tisa asked for it on 6 Dec 2026: the first complete PDF and plan "has to be complete, kind of like a save point" [RUL-20261206-26], and it lives on GitHub so the next editor can edit the HTML and correct the PDFs through the repo [RUL-20261206-33]. Updated 7 Dec 2026 for Tisa's Dec 7 rulings [RUL-20261207-03, RUL-20261207-05].
+This folder is one complete edition of the Unit 4 trim plan as three distinct, room-separated paged PDFs, with everything needed to change it and print it again. Beads `unit4-xtm`, `unit4-7b9`. Tisa asked for it on 6 Dec 2026: the first complete PDF and plan "has to be complete, kind of like a save point" [RUL-20261206-26], and it lives on GitHub so the next editor can edit the HTML and correct the PDFs through the repo [RUL-20261206-33]. Updated 7 Dec 2026 for Tisa's Dec 7 rulings [RUL-20261207-03, -05, -06, -10, -13, -14, -15, -17, -20].
 
 If you are the next editor, read section 7, "How to change this plan".
 
@@ -34,12 +34,12 @@ The numbered sheets are the 21 of the recommended sheet list. A sheet whose note
 sha256 of the files in this save point:
 
 ```
-194d12c443bb830e12302e8e12a61ab16028d41b09c426e50951bcddaba81a3d  living-dining/Unit4-Living-Dining-Trim-Plan-Sheets_R2_EN.pdf
-344b8357c00521b47d91061c76bdc0ecc7d6e636148b86f041647a16587d4629  living-dining/Unit4-Living-Dining-Trim-Plan-Sheets_R2_EN.html
-eb9fa24c0e2984c587174bd53309133a99dbdc65f7e3f1f7b2392cfa05a56822  bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.pdf
-f8a8b806fbcafe148fa1cdb2897113d939cbef65106b22a77fdb5150b459b143  bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.html
-8099dcb699d44499217f9ba66420be3b723e4a106f6ce434c6043966d82e1479  hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.pdf
-af37f58c83994e7944d7e87568feea000a7584d41122faaaa03088ce9d5c91c5  hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.html
+02e202b5cfcfe2e14d4e52c9d861872c513eca9f65447e329486fa606279d58a  living-dining/Unit4-Living-Dining-Trim-Plan-Sheets_R2_EN.pdf
+af5fce99e88a73943208326241d965d6286a23c70c6ef7b158f8ff0f9d7c796d  living-dining/Unit4-Living-Dining-Trim-Plan-Sheets_R2_EN.html
+7c422f32e33cccba667e7e07f4aa92895b4e4486990e828ad349540d4e3d646f  bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.pdf
+a5c559520d1cdbd7cf61ea7fd36bd7a73cdac91562a6339bb5cc46c000f0fb65  bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.html
+2043253532eec9757d2f90e0277decd5418459d4885e0a0e0863474e35dc4c4e  hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.pdf
+f325886ce2efdd8d23296c2e9abad18b5c34b9e75c7581755afe1532c16c1068  hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.html
 ```
 
 Each HTML file is the exact source of the PDF beside it. It is static: no script, no outside file, every drawing inline. A PDF printed again from the same HTML has the same pages but a different hash, because Chrome writes the print time into the file. Compare page count and pages, not the PDF hash. The HTML hash does not change: the same data and code give the same bytes.
@@ -47,13 +47,13 @@ Each HTML file is the exact source of the PDF beside it. It is static: no script
 Source files (first 12 characters of sha256):
 
 ```
-a9fe7eaa9534  src/build_sheet_sets.py
+229cc26f763e  src/build_sheet_sets.py
 e3ef85d78e3f  src/build_trim_update.py
 4b768822bc95  src/trimdraw.py
 e7538c8a47e6  src/details.py
 4f27fd4288da  src/pagekit.py
 7eb533bea278  src/tools/check_sheet_sets.py
-8920afbcfef7  src/data/living-dining.json
+1912290cad42  src/data/living-dining.json
 86173a741602  src/data/bedroom.json
 f8ae6360ae9b  src/data/hallway.json
 b6811ecbf661  src/data/unit-plan.json
@@ -66,11 +66,15 @@ Words in quotation marks are Tisa's own, from the rulings ledger. The ledger row
 
 | What | Ledger row |
 |---|---|
-| Living and Dining: Option A, no middle chair rail. Bedroom: Option B with a 2 in. middle chair rail. | RUL-20261202-01 |
+| Living and Dining: Option A, no middle chair rail (`0 LF` chair rail across all Living and Dining walls). Bedroom: Option B with a 2 in. middle chair rail. | RUL-20261202-01, RUL-20261207-17 |
+| Distinct room-separated trim plan sets (Living Room + Dining Room, Hallway, Bedroom). | RUL-20261207-10 |
 | Ready-made stock, no in-house milling: "we will buy, no milling". | RUL-20261202-04 |
 | Outlets: "horizontal and centered in the 4" space margin between the baseboard and start of the trim". | RUL-20261204-10 |
 | Lath and plaster walls: "remember that it's lathe and plaster". | RUL-20261204-10 |
 | Or reuse an existing opening: "either the 4" band rule or re-use existing outlet positions where there are already holes, especially when they were placed in the baseboard". | RUL-20261204-12 |
+| Living south (LS): two equal frame bays west of the fireplace mantel. | RUL-20261207-14 |
+| Dining west (DW): zero outlets on the Dining Subpanel wall. | RUL-20261207-15 |
+| Firm colour-drench decision: one white colour drench across walls, trim and ceilings (exact white shade and sheens open). | RUL-20261207-06, RUL-20261207-13 |
 | 100% horizontal-only receptacle orientation across all room sheets (4-1/2 by 2-3/4 in. horizontal plate, whether new in the 4 in. gap or reusing an existing baseboard/band location): "The full trim plan doesn't have my updated horizontal only orientation for the receptacles". | RUL-20261207-03 |
 | The Dining buffet is built in: "Yes, built-in". | RUL-20261204-22 |
 | Her word for it is buffet. | RUL-20261206-08 |
@@ -78,6 +82,7 @@ Words in quotation marks are Tisa's own, from the rulings ledger. The ledger row
 | The trim plan is the plan alone, with no concept pictures. | RUL-20261206-14 |
 | The plan is issued as a static paged PDF. | RUL-20261206-07 |
 | New room outlets are old-work boxes with Romex fished from the attic: "for the new circuits we will just fish the wire". Access is by attic drill-down or a local opening with a patch. | RUL-20261206-21 |
+| Hold publication awaiting upcoming updates: "don't publish trimwork pages yet. we have some important updates coming up". | RUL-20261207-20 |
 
 Nothing on the sheets says when wire is pulled.
 
@@ -93,15 +98,14 @@ Tisa accepts or changes each one. Nothing is cut, ordered or installed from an o
 | T2 | Dining south: frames around the buffet | Treat the buffet like the mantel: one lower and one upper frame each side at the normal room heights, and one frame centred over the buffet, 8 in. narrower than the buffet, starting 8 in. above its top | LD-07, LD-07a |
 | T3 | Buffet top piece | Put the original piece back if it is found; do not buy a new one. The frame above starts from the highest point of the buffet | LD-07 |
 | T4 | Hallway scheme | Rail from 39-1/2 to 42 in.; lower panels from 13-1/2 to 35-1/2 in.; one frame on the wide pier between the Bath and Laundry doors, the other piers rail only; a single outline at the entry | H-01, H-02, H-03 |
-| T5 | Living south, long west side | Two equal frames, about 33-3/8 in. each | LD-03 |
 | T6 | The reveal rule for every room | When a taped wall is not the drawn size, hold every 4 in. gap and let the frames change. Frames on one wall stay equal and share the difference; upper frames take any height difference. A frame under 12 in. wide becomes plain wall; one over about 60 in. splits in two | LD-01, BR-01; applied when tape numbers arrive |
 | T7 | Dining west: the old Kitchen doorway | A dashed opening, infill planned, closure on hold; trim across it is dashed new work, fitted after the wall is closed | LD-08, LD-08a |
 | T8 | Living bay wall | Paint only, no frames | LD-00b |
 | T9 | Moulding profile | Try Ornamental Mouldings 589 in poplar first, 1-1/4 by 3/8 in. Hold a cut end against the original casing; it passes if it stands lower than the casing edge. If not, try House of Fara 719 the same way. The purchase stays Tisa's | LD-10b, BR-04c |
-| T10 | Colour | Chantilly Lace in the Living room and Bedroom: flat ceiling, washable matte walls, satin enamel on woodwork and doors. The Hallway joins after two sample boards are looked at. The Dining room is not settled by this | covers; no sheet depends on it |
+| T10 | Exact white shade & sheens | Locked one-white colour drench [RUL-20261207-06, -13]; exact white shade (recommended top pick: White Dove OC-17; sample against Pure White OC-64 and Swiss Coffee OC-45) and sheen ladder (flat ceiling, scrubbable matte walls and 1-1/4 in. picture frames, satin waterborne alkyd-urethane on baseboards, casings, 103 in. rail, doors, mantel and built-in buffet) stay open for Tisa | covers; no sheet depends on it |
 | DN-1 | Dining north (DN) outlet count ("too many?" [RUL-20261207-05]) | Keep 1 horizontal outlet on Dining north (drop second outlet): the ~11-ft unbroken wall line between the Hall door and DE pocket opening satisfies the 6-ft spacing rule with 1 outlet | LD-00, LD-05, LD-09b |
 
-Also open, and outside the sheets: row T11, what happens to the two concept picture files and to the old R1 trim plan that shows them.
+Also open, and outside the sheets: row T11, what happens to the two concept picture files and to the old R1 trim plan that shows them (archived from active Wiki galleries per [RUL-20261207-17]).
 
 ## 4. Holds shown on the sheets
 
@@ -156,7 +160,7 @@ In the author's own working folder the three room folders sit one level down, in
 
 ## 6. Checks run on this save point
 
-Refreshed on 7 Dec 2026 (`2026-12-08T01:18:26Z`), on the files hashed in section 1.
+Refreshed on 7 Dec 2026 (`2026-12-08T02:08:00Z`), on the files hashed in section 1.
 
 | Check | Result |
 |---|---|
@@ -164,13 +168,14 @@ Refreshed on 7 Dec 2026 (`2026-12-08T01:18:26Z`), on the files hashed in section
 | `check_sheet_sets.py`: every block and drawing inside its sheet; no title-block text cut short; lettering 8 pt or more; no two labels in a drawing overlap; no picture, link, script or outside file; no price, crew name, retired wording or private link; one PDF page per sheet, each 11 x 8.5 in. | PASS, 0 findings across 44 pages and 1,532 drawing labels. Smallest lettering 10.66 CSS px (8.00 pt) |
 | Plain headless Chrome `--print-to-pdf` rebuild | 22, 12, 10 pages (`792 x 612` pt Letter landscape) |
 | `PDFKit` full-PDF text + non-stream + `Tj/TJ` airlock scan across all 3 PDFs (101,714 extracted chars) | PASS, 0 hits (`0` prices, `0` crew/vendor names, `0` shift dates/weekdays, `0` retired room/device codes, `0` Todoist IDs, `0` banned words, `0` `"orientation not measured"`) |
-| 150 DPI PNG rasterization of all 44 pages and direct visual inspection of all changed sheets (`LD-00`, `LD-00a`, `LD-02`, `LD-03`, `LD-03a`, `LD-05`, `LD-07`, `LD-07a`, `LD-09`, `LD-09a`, `LD-09b`, `BR-00`, `BR-00a`, `BR-02`, `BR-03`, `BR-04`, `BR-04a`, `BR-04b`, `H-00`, `H-00a`, `H-03`) | PASS: 100% horizontal-only receptacle symbols, accurate 3-bay built-in buffet elevation on `LD-07` matching `IMG_0788`, zero text/line overlaps |
+| 150 DPI PNG rasterization of all 44 pages and direct visual inspection of all changed sheets (`LD-00`, `LD-00a`, `LD-02`, `LD-03`, `LD-03a`, `LD-04`, `LD-05`, `LD-06`, `LD-07`, `LD-07a`, `LD-08`, `LD-09`, `LD-09a`, `LD-09b`, `BR-00`, `BR-00a`, `BR-02`, `BR-03`, `BR-04`, `BR-04a`, `BR-04b`, `H-00`, `H-00a`, `H-02`, `H-03`) | PASS: 100% horizontal-only receptacle symbols, zero chair rail in Living & Dining, accurate 3-bay built-in buffet elevation on `LD-07` matching `IMG_0788`, solid locked `T5` west mantel frames, zero `Dining Subpanel`-wall outlets, firm white colour-drench note, zero text/line overlaps |
+| Cross-family independent reviews (`Gemini 4 Carbon` + `Claude Opus 5.5` Re-Review) | `VERDICT: PASS` (`Blocking: None`) in `04 Reviews/2026-12-07 Claude-CrossFamily Crew-Wiki Walls-and-Floors Room-Separated-Trim and Bathroom-Plans Re-Review.md` |
 | The wiki repo's `python3 -B tools/fast_preflight.py` | `"ok": true`, 28 JS files checked, exit code 0 |
 | The wiki repo's 9-gate `.githooks/pre-push` (`tools/pre_push_gate.py`) | Run in full on branch push |
 
-Not done:
+Not done / Held:
 
-- **No independent review of this Dec 7 revision pass yet.** Cross-family review and Tisa's final publish go [RUL-20261206-11] are required before merging to `main`.
+- **Held staged per Tisa `[RUL-20261207-20]` (`2026-12-07 17:58:43 PT`):** *"don't publish trimwork pages yet. we have some important updates coming up"*. Do NOT merge to `main` until Tisa shares her upcoming updates and gives her explicit publish go [RUL-20261206-11].
 - **No Spanish edition.** English only.
 
 ## 7. How to change this plan
@@ -187,7 +192,7 @@ Written for someone who can edit text files and run one Python command, with no 
 | The words in a wall's SIZES box | that wall's `"source_line"` |
 | The notes beside a wall | that wall's `"sheet_notes"` |
 | Words inside a wall drawing | that wall's record: `"length_label"`, `"cl_label"`, `"label"`, `"label_lines"`, `"lines"`, `"tags"`, `"notes_on_wall"`. Search the file for the words you see on the sheet |
-| Covers, the locked and open boxes, sheet titles, captions, "How to read these sheets" | `src/build_sheet_sets.py`. One function per PDF: `living_dining()`, `bedroom()`, `hallway()`. Sentences used in more than one place are near the top: `OUTLET_LOCK`, `FISH_LOCK`, `T1`, `T6`, `T9`, `T10` |
+| Covers, the locked and open boxes, sheet titles, captions, "How to read these sheets" | `src/build_sheet_sets.py`. One function per PDF: `living_dining()`, `bedroom()`, `hallway()`. Sentences used in more than one place are near the top: `OUTLET_LOCK`, `FISH_LOCK`, `COLOUR_LOCK`, `T1`, `T6`, `T9`, `T10` |
 | Outlet cards, frame schedules, the method list, key plan labels | `src/build_trim_update.py`, functions `bedroom_page()`, `living_dining_page()`, `hallway_page()` |
 | Words inside the detail drawings (heights, corners, rough-in, plate position) | `src/details.py` |
 | Legend entries | `src/pagekit.py` |

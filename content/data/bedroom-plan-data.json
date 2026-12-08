@@ -585,26 +585,52 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
+    "status_now_watermark": "2026-12-07 18:04 PT",
+    "status_now_sha256": "53f99d315dc1",
+    "status_now_sha256_12": "53f99d315dc1",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, prior check):** `143.17 LF` frames + `20.23 LF` rail"
+      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT):** `143.17 LF` frames + `20.23 LF` rail (`13-1/2\"–31\"` AFF lowers, `35\"–37\"` AFF chair rail…"
     ],
-    "verified_installed": [
+    "reported_installed": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, prior check):** `143.17 LF` frames + `20.23 LF` rail"
+      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT):** `143.17 LF` frames + `20.23 LF` rail (`13-1/2\"–31\"` AFF lowers, `35\"–37\"` AFF chair rail…"
+    ],
+    "verified_installed": [],
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "hold:bedroom:8694cec8",
+        "text": "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:bedroom/bedroom-plan-data.json"
+        ],
+        "plan_ids": [
+          "bedroom/bedroom-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:bedroom:dc0b999a",
+        "text": "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
     "active_holds": [
-      "**prior check Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting)."
+      "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on",
+      "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete."
     ],
+    "active_holds_count": 2,
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "bedroom/SPEC.md",
-    "spec_sha256_12": "4d39f269b0ca"
+    "spec_sha256_12": "a08bca69af5f",
+    "source_generation": "0857caf350511d51"
   },
   "cold_start_playbook": {
     "plan_id": "bedroom",
@@ -851,26 +877,52 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
+    "status_now_watermark": "2026-12-07 18:04 PT",
+    "status_now_sha256": "53f99d315dc1",
+    "status_now_sha256_12": "53f99d315dc1",
     "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, prior check):** `143.17 LF` frames + `20.23 LF` rail"
+      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT):** `143.17 LF` frames + `20.23 LF` rail (`13-1/2\"–31\"` AFF lowers, `35\"–37\"` AFF chair rail…"
     ],
-    "verified_installed": [
+    "reported_installed": [
       "South-wall design direction chosen; use the current Wall C naming",
-      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, prior check):** `143.17 LF` frames + `20.23 LF` rail"
+      "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT):** `143.17 LF` frames + `20.23 LF` rail (`13-1/2\"–31\"` AFF lowers, `35\"–37\"` AFF chair rail…"
+    ],
+    "verified_installed": [],
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "hold:bedroom:8694cec8",
+        "text": "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:bedroom/bedroom-plan-data.json"
+        ],
+        "plan_ids": [
+          "bedroom/bedroom-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:bedroom:dc0b999a",
+        "text": "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
     "active_holds": [
-      "**prior check Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting)."
+      "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on",
+      "**November 10 Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Per Tisa (`2026-12-02 16:42 PT`), **buy ready-made off-the-shelf paint-grade trim stock with NO in-house router milling**; hold stick orders and cutting until trim-counter sample match against original casing and physical Wall A/C endpoint tape checks complete."
     ],
+    "active_holds_count": 2,
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "bedroom/SPEC.md",
-    "spec_sha256_12": "4d39f269b0ca"
+    "spec_sha256_12": "a08bca69af5f",
+    "source_generation": "0857caf350511d51"
   },
   "active_holds": [
     "**Field Installation Amendment (Active):** Tape-fit individual trim pieces directly on the wall (supersedes earlier R2 jig, preassembly, and whole-frame mounting). Fabrication/cutting remains on"

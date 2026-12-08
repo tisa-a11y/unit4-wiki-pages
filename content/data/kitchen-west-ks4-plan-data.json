@@ -237,9 +237,9 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-04 19:13 PT",
-    "status_now_sha256": "42f4e5ffb6cf",
-    "status_now_sha256_12": "42f4e5ffb6cf",
+    "status_now_watermark": "2026-12-07 18:04 PT",
+    "status_now_sha256": "53f99d315dc1",
+    "status_now_sha256_12": "53f99d315dc1",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
@@ -359,8 +359,7 @@
         "provenance": [
           "plan:kitchen/kitchen-cabinet-schedule.json",
           "plan:kitchen/kitchen-electrical-plan-data.json",
-          "plan:kitchen/kitchen-plan-data.json",
-          "spec"
+          "plan:kitchen/kitchen-plan-data.json"
         ],
         "plan_ids": [
           "kitchen/kitchen-cabinet-schedule.json",
@@ -383,6 +382,14 @@
         "provenance": [
           "spec"
         ]
+      },
+      {
+        "id": "hold:kitchen:4a29eb94",
+        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
       }
     ],
     "active_holds": [
@@ -393,20 +400,34 @@
       "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
       "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
-      "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection."
+      "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
+      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
-    "active_holds_count": 8,
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "active_holds_count": 9,
+    "pending_triage_count": 1,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-12-07_1723_AG-PM_RUL-20261207-09-Smoke-Detector-Existing-Wiring-Receipt",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Owner Ruling (2026-12-07 17:18:54 PT, antigravity:conv:3b859310):** \"we'll just re-use the current wiring for the smoke detector and a 10 year batterly life one.",
+        "mtime": "2026-12-08T01:24:43+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
-    "spec_sha256_12": "70a34ccb36c1",
-    "source_generation": "1b8ad45a11a72598"
+    "spec_sha256_12": "0328660a3ed2",
+    "source_generation": "0857caf350511d51"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-04 19:13 PT",
-    "status_now_sha256": "42f4e5ffb6cf",
-    "status_now_sha256_12": "42f4e5ffb6cf",
+    "status_now_watermark": "2026-12-07 18:04 PT",
+    "status_now_sha256": "53f99d315dc1",
+    "status_now_sha256_12": "53f99d315dc1",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
@@ -526,8 +547,7 @@
         "provenance": [
           "plan:kitchen/kitchen-cabinet-schedule.json",
           "plan:kitchen/kitchen-electrical-plan-data.json",
-          "plan:kitchen/kitchen-plan-data.json",
-          "spec"
+          "plan:kitchen/kitchen-plan-data.json"
         ],
         "plan_ids": [
           "kitchen/kitchen-cabinet-schedule.json",
@@ -550,6 +570,14 @@
         "provenance": [
           "spec"
         ]
+      },
+      {
+        "id": "hold:kitchen:4a29eb94",
+        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
       }
     ],
     "active_holds": [
@@ -560,15 +588,29 @@
       "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
       "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
-      "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection."
+      "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
+      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
-    "active_holds_count": 8,
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "active_holds_count": 9,
+    "pending_triage_count": 1,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-12-07_1723_AG-PM_RUL-20261207-09-Smoke-Detector-Existing-Wiring-Receipt",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Owner Ruling (2026-12-07 17:18:54 PT, antigravity:conv:3b859310):** \"we'll just re-use the current wiring for the smoke detector and a 10 year batterly life one.",
+        "mtime": "2026-12-08T01:24:43+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
-    "spec_sha256_12": "70a34ccb36c1",
-    "source_generation": "1b8ad45a11a72598"
+    "spec_sha256_12": "0328660a3ed2",
+    "source_generation": "0857caf350511d51"
   },
   "active_holds": [
     {

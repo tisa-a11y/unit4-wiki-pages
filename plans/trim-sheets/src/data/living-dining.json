@@ -364,16 +364,14 @@
           "x0": 105.02,
           "x1": 138.37,
           "y0": 41,
-          "y1": 99,
-          "status": "proposed"
+          "y1": 99
         },
         {
           "id": "LS-U4",
           "x0": 142.37,
           "x1": 175.72,
           "y0": 41,
-          "y1": 99,
-          "status": "proposed"
+          "y1": 99
         },
         {
           "id": "LS-L1",
@@ -387,16 +385,14 @@
           "x0": 105.02,
           "x1": 138.37,
           "y0": 13.5,
-          "y1": 37,
-          "status": "proposed"
+          "y1": 37
         },
         {
           "id": "LS-L4",
           "x0": 142.37,
           "x1": 175.72,
           "y0": 13.5,
-          "y1": 37,
-          "status": "proposed"
+          "y1": 37
         }
       ],
       "devices": [
@@ -427,9 +423,9 @@
         {
           "x": 105,
           "h": 113.5,
-          "word": "OPEN",
-          "kind": "prop",
-          "text": "two equal frames west of the mantel"
+          "word": "LOCKED",
+          "kind": "lock",
+          "text": "two equal frames west of the mantel [RUL-20261207-14]"
         }
       ],
       "ladder": [
@@ -476,7 +472,7 @@
         "mantel_centre": "model fireplace symbol, 71.02 in. from the east return (inferred from the symbol; a site photo also shows it east of centre)",
         "mantel_width": "60 in. assumed (R1's illustration); not recorded",
         "east_flank": "one frame pair, W = F - 8 (R1 rule)",
-        "west_flank": "PROPOSED: two equal bays, B = (F - 12) / 2; R1's rule alone gives one frame F - 8 wide",
+        "west_flank": "LOCKED [RUL-20261207-14]: two equal bays, B = (F - 12) / 2; R1's rule alone gives one frame F - 8 wide",
         "overmantel": "mantel width - 8, from 8 in. above the shelf to 99 (R1 rule)",
         "status": "MODELED; tape before cutting"
       },
@@ -490,7 +486,7 @@
         "{{obs|PHOTO}} A dark hearth is on the floor in front of the fireplace. It is not drawn: its size is not on record.",
         "{{unk|WRITE IN}} Baseboard top 9-1/2 and high-rail underside 103 are the plan’s nominal heights. Neither is taped on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
         "{{rec}} L3 / L4 are existing outlets, drawn as dashed horizontal plates at the electrical data’s stations (horizontal-only orientation [RUL-20261207-03]; station and height not measured).",
-        "{{prop|OPEN}} Recommended: two equal frames on the long west side of the fireplace wall, about 33-3/8 in. each (dashed). One frame there would be about 70-3/4 in. wide against 33 on the east side. Not yet accepted."
+        "{{lock|LOCKED}} Two equal frame bays on the long west side of the fireplace mantel, about 33-3/8 in. each on the scan model [RUL-20261207-14] (resizing equally with fixed 4 in. reveals when taped)."
       ]
     },
     {
@@ -1324,6 +1320,7 @@
         "{{obs|PHOTO}} The doorway was open and uncased on 14 Oct. Its place and width are not on record: it is drawn about the Dining Subpanel position. Station-0 edge to doorway = ____ · doorway width = ____ · state today = ____.",
         "{{hold}} Nothing on that span is cut or fixed until the wall is closed. DW-U2 and DW-L2 are the other half of the same two-bay layout and change with it.",
         "{{hold}} Dining Subpanel: drawn at the design position. Cover size not on record; side-entry notch and wall closure on hold.",
+        "{{lock|LOCKED}} Zero outlets on this Dining Subpanel wall [RUL-20261207-15]: “there doesn’t need to be an outlet on the wall where the the subpanel is”.",
         "{{unk|WRITE IN}} Window casing edge to corner = ____ · casing face width = ____.",
         "{{unk|WRITE IN}} Floor to baseboard top = ____ · floor to rail underside = ____ (drawn at the nominal 9-1/2 and 103)."
       ],
