@@ -103,13 +103,29 @@ html, body {
   background: #ffffff; border: 1px solid #dde3e7; border-radius: 4px;
   overflow: hidden; flex-shrink: 0;
 }
-.photo-row { display: flex; gap: 6px; flex-shrink: 0; margin-bottom: 4px; }
+.photo-row { display: flex; gap: 6px; flex-shrink: 0; margin-bottom: 4px; align-items: stretch; }
 .photo-card {
   flex: 1; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px;
-  padding: 3px; display: flex; flex-direction: column; align-items: center;
+  padding: 4px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
 }
-.photo-card img { width: 100%; height: 138px; object-fit: cover; border-radius: 3px; display: block; }
-.photo-cap { font-size: 8.2pt; color: #1e293b; font-weight: 700; margin-top: 2px; text-align: center; line-height: 1.15; }
+.photo-card img {
+  width: auto; max-width: 100%; height: 192px; object-fit: contain;
+  border-radius: 3px; border: 1px solid #e2e8f0; display: block; background: #f8fafc;
+}
+.photo-cap { font-size: 8.05pt; color: #1e293b; font-weight: 700; margin-top: 3px; text-align: center; line-height: 1.14; }
+.photo-feature {
+  display: flex; gap: 7px; align-items: center; background: #ffffff;
+  border: 1px solid #cbd5e1; border-radius: 4px; padding: 4px 6px; margin-bottom: 4px; flex-shrink: 0;
+}
+.photo-feature img {
+  width: auto; height: 212px; object-fit: contain; flex-shrink: 0;
+  border-radius: 3px; border: 1px solid #e2e8f0; display: block; background: #f8fafc;
+}
+.photo-feature-notes { flex: 1; min-width: 0; font-size: 8.1pt; line-height: 1.18; color: #1e293b; }
+.photo-feature-notes .pf-title { font-weight: 800; color: #1e3a2f; margin-bottom: 3px; font-size: 8.3pt; }
+.photo-feature-notes ul { margin: 0 0 0 14px; padding: 0; }
+.photo-feature-notes li { margin-bottom: 3px; }
+table.compact-tbl th, table.compact-tbl td { padding: 1.6px 4px; line-height: 1.13; font-size: 8.05pt; }
 table { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
 th, td { border: 1px solid #cbd5e1; padding: 2.5px 4.5px; text-align: left; vertical-align: top; line-height: 1.18; }
 th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 8.2pt; }
@@ -246,17 +262,17 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         )
     )
 
-    # ---- BW-03: West Sink Wall 1:1 Elevation (SVG #2A) + Embedded Upright IMG_0792 & IMG_0793 ----
+    # ---- BW-03: West Sink Wall 1:1 Elevation (SVG #2A) + Embedded Full Uncropped Upright IMG_0792 & IMG_0793 ----
     w_rows = [
-        ("W-Base", tr(lang, '0" -> 45-1/2" (9-1/2" pine on 1/8" shims)', '0" -> 45-1/2" (pino 9-1/2" + calza 1/8")'), "#01"),
+        ("W-Base", tr(lang, '0" -> 45-1/2" (9-1/2" pine + 1/8" shim)', '0" -> 45-1/2" (pino 9-1/2" + calza 1/8")'), "#01"),
         ("W-S1", '0" – 2-1/2" (27-1/8" H)', "#03"),
-        ("W-B1", tr(lang, '2-1/2" – 14-5/16" (11-13/16" out / 9-11/16"×25" in)', '2-1/2" – 14-5/16" (11-13/16" ext / 9-11/16"×25")'), "#09"),
-        ("W-S2", tr(lang, '14-5/16" – 16-13/16" (under B19 L edge)', '14-5/16" – 16-13/16" (bajo borde B19)'), "#03"),
+        ("W-B1", tr(lang, '2-1/2" – 14-5/16" (9-11/16"×25" sight)', '2-1/2" – 14-5/16" (9-11/16"×25" libre)'), "#09"),
+        ("W-S2", tr(lang, '14-5/16" – 16-13/16" (under B19 L)', '14-5/16" – 16-13/16" (bajo B19 izq.)'), "#03"),
         ("W-B2", tr(lang, '16-13/16" – 28-11/16" (CL = 22-3/4")', '16-13/16" – 28-11/16" (Eje = 22-3/4")'), "#10"),
-        ("W-S3", tr(lang, '28-11/16" – 31-3/16" (under B19 R edge)', '28-11/16" – 31-3/16" (bajo borde B19)'), "#03"),
-        ("W-B3", tr(lang, '31-3/16" – 43" (11-13/16" out / 9-11/16"×25" in)', '31-3/16" – 43" (11-13/16" ext / 9-11/16"×25")'), "#11"),
-        ("W-S4", tr(lang, '43" – 45-1/2" (1/8" #5077 gap at tile)', '43" – 45-1/2" (junta 1/8" #5077 azulejo)'), "#04"),
-        ("Rail+Cap", tr(lang, '0" -> 45-1/2" (36-3/4"–43.00" AFF flush)', '0" -> 45-1/2" (36-3/4"–43.00" SNPT)'), "#07,#17"),
+        ("W-S3", tr(lang, '28-11/16" – 31-3/16" (under B19 R)', '28-11/16" – 31-3/16" (bajo B19 der.)'), "#03"),
+        ("W-B3", tr(lang, '31-3/16" – 43" (9-11/16"×25" sight)', '31-3/16" – 43" (9-11/16"×25" libre)'), "#11"),
+        ("W-S4", tr(lang, '43" – 45-1/2" (1/8" #5077 tile gap)', '43" – 45-1/2" (junta 1/8" #5077)'), "#04"),
+        ("Rail+Cap", tr(lang, '0" -> 45-1/2" (36-3/4"–43.00" AFF)', '0" -> 45-1/2" (36-3/4"–43.00" SNPT)'), "#07,#17"),
     ]
     w_tbl = "".join(f'<tr><td><strong>{esc(a)}</strong></td><td class="mono">{esc(b)}</td><td class="mono">{esc(c)}</td></tr>' for a, b, c in w_rows)
     bw03_body = (
@@ -267,14 +283,14 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         '  <div class="card" style="flex:1; justify-content:space-between;">'
         '    <div>'
         '      <div class="photo-row">'
-        f'        <div class="photo-card"><img src="{photos["img_0792"]["data_uri"]}" alt="IMG_0792"/><div class="photo-cap">{esc(tr(lang, "IMG_0792: West B19 & Pipes", "IMG_0792: Oeste B19 y Tubos"))}</div></div>'
-        f'        <div class="photo-card"><img src="{photos["img_0793"]["data_uri"]}" alt="IMG_0793"/><div class="photo-cap">{esc(tr(lang, "IMG_0793: 43\" Sill & K-1821", "IMG_0793: Repisa 43\" y Tina"))}</div></div>'
+        f'        <div class="photo-card"><img src="{photos["img_0792"]["data_uri"]}" alt="IMG_0792"/><div class="photo-cap">{esc(tr(lang, "IMG_0792 (Full Wall): Sink pipes below; masked box & B20s above", "IMG_0792 (Completa): Tubos abajo; caja cubierta y B20 arriba"))}</div></div>'
+        f'        <div class="photo-card"><img src="{photos["img_0793"]["data_uri"]}" alt="IMG_0793"/><div class="photo-cap">{esc(tr(lang, "IMG_0793 (Full Wall): 43\" window sill, RedGard & K-1821 tub", "IMG_0793 (Completa): Repisa 43\", RedGard y tina K-1821"))}</div></div>'
         '      </div>'
         f'      <h2>{esc(tr(lang, "West Wall Left-to-Right Tape Stations", "Estaciones de Cinta Izq. a Der. (Oeste)"))}</h2>'
-        f'      <table><thead><tr><th>{esc(tr(lang, "Piece", "Pieza"))}</th><th>{esc(tr(lang, "Station (from SW Casing 0\")", "Medida desde Chambrana 0\""))}</th><th>{esc(tr(lang, "Stick", "Tramo"))}</th></tr></thead><tbody>{w_tbl}</tbody></table>'
+        f'      <table class="compact-tbl"><thead><tr><th>{esc(tr(lang, "Piece", "Pieza"))}</th><th>{esc(tr(lang, "Station (from SW Casing 0\")", "Medida desde Chambrana 0\""))}</th><th>{esc(tr(lang, "Stick", "Tramo"))}</th></tr></thead><tbody>{w_tbl}</tbody></table>'
         '    </div>'
         f'    <div class="note-box nb-warn"><strong>{esc(tr(lang, "IMG_0792 CHECK & WRITE-IN:", "VERIFICAR IMG_0792 Y MEDIDA:"))}</strong> '
-        f'{esc(tr(lang, "Confirm recessed box in IMG_0792 is removed for surface B19 & check B20-L/R spacing before mud. Taped West Clear Span = ______ in.", "Confirmar retiro de caja empotrada en IMG_0792 para B19 superficial y simetría B20-L/R. Claro Real Oeste = ______ pulg."))}</div>'
+        f'{esc(tr(lang, "Confirm recessed box in IMG_0792 is removed for surface B19 & check B20-L/R spacing before mud. West Span = ____ in.", "Confirmar retiro de caja empotrada en IMG_0792 para B19 superficial y simetría B20-L/R. Claro Oeste = ____ pulg."))}</div>'
         '  </div>'
         '</div>'
     )
@@ -289,17 +305,17 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         )
     )
 
-    # ---- BW-04: East Toilet Wall 1:1 Elevation (SVG #2B) + Embedded Upright IMG_0794 ----
+    # ---- BW-04: East Toilet Wall 1:1 Elevation (SVG #2B) + Embedded Full Uncropped Upright IMG_0794 ----
     e_rows = [
-        ("E-Base", tr(lang, '0" -> 47-1/8" (y=35" -> 82-1/8" · 9-1/2" pine)', '0" -> 47-1/8" (y=35" -> 82-1/8" · pino 9-1/2")'), "#01"),
-        ("E-S1", tr(lang, '0" – 2-1/2" (y=35"–37-1/2" + 1/8" #5077 gap)', '0" – 2-1/2" (y=35"–37-1/2" + junta 1/8")'), "#05"),
-        ("E-B1", tr(lang, '2-1/2" – 14-7/8" (12-3/8" out / 10-1/4"×25" in)', '2-1/2" – 14-7/8" (12-3/8" ext / 10-1/4"×25")'), "#12"),
+        ("E-Base", tr(lang, '0" -> 47-1/8" (y=35"–82-1/8" · 9-1/2" pine)', '0" -> 47-1/8" (y=35"–82-1/8" · pino 9-1/2")'), "#01"),
+        ("E-S1", tr(lang, '0" – 2-1/2" (y=35"–37-1/2" + 1/8" gap)', '0" – 2-1/2" (y=35"–37-1/2" + junta 1/8")'), "#05"),
+        ("E-B1", tr(lang, '2-1/2" – 14-7/8" (10-1/4"×25" sight)', '2-1/2" – 14-7/8" (10-1/4"×25" libre)'), "#12"),
         ("E-S2", '14-7/8" – 17-3/8" (y=49-7/8"–52-3/8")', "#05"),
-        ("E-B2", tr(lang, '17-3/8" – 29-3/4" (WC @ y=58-9/16" · Parked)', '17-3/8" – 29-3/4" (WC @ y=58-9/16" · Espera)'), "#13"),
+        ("E-B2", tr(lang, '17-3/8" – 29-3/4" (WC @ y=58-9/16")', '17-3/8" – 29-3/4" (WC @ y=58-9/16")'), "#13"),
         ("E-S3", '29-3/4" – 32-1/4" (y=64-3/4"–67-1/4")', "#06"),
-        ("E-B3", tr(lang, '32-1/4" – 44-5/8" (T1 @ 13" AFF · 0" Flush!)', '32-1/4" – 44-5/8" (T1 @ 13" SNPT · ¡0" a Ras!)'), "#14"),
-        ("E-S4", tr(lang, '44-5/8" – 47-1/8" (3-1/4" Method A SE corner)', '44-5/8" – 47-1/8" (3-1/4" Método A esquina SE)'), "#06/#02"),
-        ("Rail+Cap", tr(lang, '0" -> 47-1/8" (36-3/4"–43.00" AFF + Cove)', '0" -> 47-1/8" (36-3/4"–43.00" SNPT + Mold.)'), "#07,#17"),
+        ("E-B3", tr(lang, '32-1/4" – 44-5/8" (T1 @ 13" · 0" Flush!)', '32-1/4" – 44-5/8" (T1 @ 13" · ¡0" a Ras!)'), "#14"),
+        ("E-S4", tr(lang, '44-5/8" – 47-1/8" (3-1/4" Method A SE)', '44-5/8" – 47-1/8" (3-1/4" Método A SE)'), "#06/#02"),
+        ("Rail+Cap", tr(lang, '0" -> 47-1/8" (36-3/4"–43.00" AFF)', '0" -> 47-1/8" (36-3/4"–43.00" SNPT)'), "#07,#17"),
     ]
     e_tbl = "".join(f'<tr><td><strong>{esc(a)}</strong></td><td class="mono">{esc(b)}</td><td class="mono">{esc(c)}</td></tr>' for a, b, c in e_rows)
     bw04_body = (
@@ -309,11 +325,19 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         '  </div>'
         '  <div class="card" style="flex:1; justify-content:space-between;">'
         '    <div>'
-        '      <div class="photo-row">'
-        f'        <div class="photo-card"><img src="{photos["img_0794"]["data_uri"]}" alt="IMG_0794"/><div class="photo-cap">{esc(tr(lang, "IMG_0794: East 35\" Seam, WC & T1 Cavity", "IMG_0794: Unión 35\" Este, WC y Cavidad T1"))}</div></div>'
+        '      <div class="photo-feature">'
+        f'        <img src="{photos["img_0794"]["data_uri"]}" alt="IMG_0794"/>'
+        '        <div class="photo-feature-notes">'
+        f'          <div class="pf-title">{esc(tr(lang, "IMG_0794 (Uncropped East Wall):", "IMG_0794 (Muro Este Completo):"))}</div>'
+        '          <ul>'
+        f'            <li>{esc(tr(lang, "Left (pink RedGard): North/East tub wet zone stopping at 35\" seam.", "Izq. (RedGard): Zona húmeda de tina que termina a 35\"."))}</li>'
+        f'            <li>{esc(tr(lang, "Right (green board): 47-1/8\" East dry wall over J-01 1-5/8\" furring.", "Der. (panel verde): Muro seco Este 47-1/8\" con tiras J-01."))}</li>'
+        f'            <li>{esc(tr(lang, "Lower wall: K-1821 tub apron left; WC & T1 GFCI zone right.", "Abajo: Faldón tina K-1821 izq.; zona WC y contacto T1 der."))}</li>'
+        '          </ul>'
+        '        </div>'
         '      </div>'
         f'      <h2>{esc(tr(lang, "East Dual-Datum Stile Tape Stations", "Estaciones Doble Referencia (Muro Este)"))}</h2>'
-        f'      <table><thead><tr><th>{esc(tr(lang, "Piece", "Pieza"))}</th><th>{esc(tr(lang, "From 35\" Stop (Room y)", "Desde Tope 35\" (y Sala)"))}</th><th>{esc(tr(lang, "Stick", "Tramo"))}</th></tr></thead><tbody>{e_tbl}</tbody></table>'
+        f'      <table class="compact-tbl"><thead><tr><th>{esc(tr(lang, "Piece", "Pieza"))}</th><th>{esc(tr(lang, "From 35\" Stop (Room y)", "Desde Tope 35\" (y Sala)"))}</th><th>{esc(tr(lang, "Stick", "Tramo"))}</th></tr></thead><tbody>{e_tbl}</tbody></table>'
         '    </div>'
         f'    <div class="note-box nb-warn"><strong>{esc(tr(lang, "CEC 314.20 FLUSH T1 & PARKED WC:", "CAJA T1 A RAS (CEC 314.20) E INODORO:"))}</strong> '
         f'{esc(tr(lang, "Set T1 (13\" AFF, >36\" from tub) 0\" FLUSH w/ listed extender; check plate clears 10-11/16\" lower bead. Toilet check parked (Dec 7). East Span = ____ in.", "Caja T1 (13\" SNPT) 0\" A RAS con extensor; librar junquillo inferior (10-11/16\"). Revisión de WC en espera (7 dic). Claro Este = ____ pulg."))}</div>'
@@ -331,16 +355,16 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         )
     )
 
-    # ---- BW-05: South Entry Wall 1:1 Elevation (SVG #2C) + Embedded Upright IMG_0795 ----
+    # ---- BW-05: South Entry Wall 1:1 Elevation (SVG #2C) + Embedded Full Uncropped Upright IMG_0795 ----
     s_rows = [
-        ("S-Base", tr(lang, '0" -> 32-5/8" (or ____" clear · 9-1/2" pine)', '0" -> 32-5/8" (o ____" libre · pino 9-1/2")'), "#02"),
-        ("S-S1", tr(lang, '0" – 2-1/2" (butts E-S4 at SE corner)', '0" – 2-1/2" (topa con E-S4 en esquina SE)'), "#04"),
-        ("S-B1", tr(lang, '2-1/2" – 15-1/16" (12-9/16" out / 10-7/16"×25" in)', '2-1/2" – 15-1/16" (12-9/16" ext / 10-7/16"×25")'), "#15"),
-        ("S-S2", tr(lang, '15-1/16" – 17-9/16" (omit if 1-Bay Alt B1)', '15-1/16" – 17-9/16" (omitir en Alt B1 1-Tab)'), "#04"),
-        ("S-B2*", tr(lang, '17-9/16" – 30-1/8" (or 22-1/8" 1-Bay on 27-1/8")', '17-9/16" – 30-1/8" (o 22-1/8" 1-Tab en 27-1/8")'), "#16"),
-        ("S-S3", tr(lang, '30-1/8" – 32-5/8" (butts East 1×6 door casing)', '30-1/8" – 32-5/8" (topa chambrana Este 1×6)'), "#05"),
-        ("Rail+Cap", tr(lang, '0" -> East 1×6 casing (clip 3/4" cap overhang)', '0" -> chambrana Este 1×6 (recortar vuelo 3/4")'), "#08,#18"),
-        ("Door", tr(lang, '28"×1-3/8" outward (W hinges, E latch, 1/8" gap)', 'Puerta 28"×1-3/8" afuera (bisagra O, chapa E)'), tr(lang, "On Site", "En Obra")),
+        ("S-Base", tr(lang, '0" -> 32-5/8" (or ____" · 9-1/2" pine)', '0" -> 32-5/8" (o ____" · pino 9-1/2")'), "#02"),
+        ("S-S1", tr(lang, '0" – 2-1/2" (butts E-S4 at SE corner)', '0" – 2-1/2" (topa E-S4 en esquina SE)'), "#04"),
+        ("S-B1", tr(lang, '2-1/2" – 15-1/16" (10-7/16"×25" sight)', '2-1/2" – 15-1/16" (10-7/16"×25" libre)'), "#15"),
+        ("S-S2", tr(lang, '15-1/16" – 17-9/16" (omit if 1-Bay)', '15-1/16" – 17-9/16" (omitir en 1-Tab)'), "#04"),
+        ("S-B2*", tr(lang, '17-9/16" – 30-1/8" (or 22-1/8" 1-Bay)', '17-9/16" – 30-1/8" (o 22-1/8" 1-Tab)'), "#16"),
+        ("S-S3", tr(lang, '30-1/8" – 32-5/8" (butts 1×6 casing)', '30-1/8" – 32-5/8" (topa chambrana 1×6)'), "#05"),
+        ("Rail+Cap", tr(lang, '0" -> 1×6 casing (clip 3/4" overhang)', '0" -> chambrana 1×6 (recortar vuelo 3/4")'), "#08,#18"),
+        ("Door", tr(lang, '28"×1-3/8" outward (W hinge, E latch)', 'Puerta 28"×1-3/8" afuera (bis. O, chapa E)'), tr(lang, "On Site", "En Obra")),
     ]
     s_tbl = "".join(f'<tr><td><strong>{esc(a)}</strong></td><td class="mono">{esc(b)}</td><td class="mono">{esc(c)}</td></tr>' for a, b, c in s_rows)
     bw05_body = (
@@ -350,11 +374,19 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         '  </div>'
         '  <div class="card" style="flex:1; justify-content:space-between;">'
         '    <div>'
-        '      <div class="photo-row">'
-        f'        <div class="photo-card"><img src="{photos["img_0795"]["data_uri"]}" alt="IMG_0795"/><div class="photo-cap">{esc(tr(lang, "IMG_0795: South Pier, BSW Near Jamb & 28\" Door", "IMG_0795: Mocheta Sur, Caja BSW y Puerta 28\""))}</div></div>'
+        '      <div class="photo-feature">'
+        f'        <img src="{photos["img_0795"]["data_uri"]}" alt="IMG_0795"/>'
+        '        <div class="photo-feature-notes">'
+        f'          <div class="pf-title">{esc(tr(lang, "IMG_0795 (Uncropped Entry Wall):", "IMG_0795 (Muro Sur Completo):"))}</div>'
+        '          <ul>'
+        f'            <li>{esc(tr(lang, "Right opening: Bare 28\" outward-swing door frame before 1×6 pine casing.", "Der.: Marco de puerta 28\" hacia afuera antes de chambrana 1×6."))}</li>'
+        f'            <li>{esc(tr(lang, "Center-left @ 48\": BSW 2-gang switch box close to East jamb — check casing!", "Centro-izq. 48\": Caja doble BSW cerca de jamba Este — ¡medir!"))}</li>'
+        f'            <li>{esc(tr(lang, "Left pier & floor: South pier receiving 9-1/2\" pine base & 43\" cap.", "Izq. y piso: Mocheta Sur para base pino 9-1/2\" y tapa 43\"."))}</li>'
+        '          </ul>'
+        '        </div>'
         '      </div>'
         f'      <h2>{esc(tr(lang, "South Entry Pier Schedule (See BW-06 Alternates)", "Programa Mocheta Sur (Ver Alternativas BW-06)"))}</h2>'
-        f'      <table><thead><tr><th>{esc(tr(lang, "Piece", "Pieza"))}</th><th>{esc(tr(lang, "Station (from SE Corner 0\")", "Medida desde Esquina SE 0\""))}</th><th>{esc(tr(lang, "Stick", "Tramo"))}</th></tr></thead><tbody>{s_tbl}</tbody></table>'
+        f'      <table class="compact-tbl"><thead><tr><th>{esc(tr(lang, "Piece", "Pieza"))}</th><th>{esc(tr(lang, "Station (from SE Corner 0\")", "Medida desde Esquina SE 0\""))}</th><th>{esc(tr(lang, "Stick", "Tramo"))}</th></tr></thead><tbody>{s_tbl}</tbody></table>'
         '    </div>'
         f'    <div class="note-box nb-warn"><strong>{esc(tr(lang, "IMG_0795 BSW CASING CHECK:", "REVISIÓN BSW VS CHAMBRANA (IMG_0795):"))}</strong> '
         f'{esc(tr(lang, "In IMG_0795, BSW 2-gang sits close to bare East jamb! Tape Jamb-to-BSW = ____ in. (need >=5-3/4\" for 5-1/4\" casing + 3/16\" reveal). Clear Pier = ____ in.", "¡En IMG_0795 la caja doble BSW está cerca de la jamba Este! Medir Jamba-BSW = ____ pulg. (req. >=5-3/4\"). Claro Mocheta = ____ pulg."))}</div>'
@@ -673,13 +705,21 @@ def main() -> int:
     data = json.loads(DATA_JSON.read_text(encoding="utf-8"))
     photos = json.loads(PHOTOS_JSON.read_text(encoding="utf-8"))
     want_pdf = "--no-pdf" not in sys.argv
+    include_diy = "--include-diy" in sys.argv
 
+    # Stage 1 (2026-12-07 22:42 PT owner sequencing order): build & clear Base Builder Plan first;
+    # Stage 2 DIY Guide redesign runs only after Base Builder Plan clears Opus & publishes.
     targets = [
         ("Unit4-Bathroom-Wainscot-Builder-Plan_R5_EN.html", build_builder_html(data, photos, "en")),
         ("Unit4-Bathroom-Wainscot-Builder-Plan_R5_ES.html", build_builder_html(data, photos, "es")),
-        ("Unit4-Bathroom-Wainscot-DIY-Guide_R5_EN.html", build_diy_html(data, photos, "en")),
-        ("Unit4-Bathroom-Wainscot-DIY-Guide_R5_ES.html", build_diy_html(data, photos, "es")),
     ]
+    if include_diy:
+        targets.extend(
+            [
+                ("Unit4-Bathroom-Wainscot-DIY-Guide_R5_EN.html", build_diy_html(data, photos, "en")),
+                ("Unit4-Bathroom-Wainscot-DIY-Guide_R5_ES.html", build_diy_html(data, photos, "es")),
+            ]
+        )
     for fname, content in targets:
         hp = PLAN_DIR / fname
         hp.write_text(content, encoding="utf-8")

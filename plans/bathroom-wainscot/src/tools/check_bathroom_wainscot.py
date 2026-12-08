@@ -35,9 +35,12 @@ HERE = Path(__file__).resolve().parent
 PLAN_DIR = HERE.parent.parent
 DATA_JSON = HERE.parent / "data" / "bathroom-wainscot.json"
 
-EDITIONS = [
+BUILDER_EDITIONS = [
     ("Unit4-Bathroom-Wainscot-Builder-Plan_R5_EN", "en", "builder"),
     ("Unit4-Bathroom-Wainscot-Builder-Plan_R5_ES", "es", "builder"),
+]
+
+DIY_EDITIONS = [
     ("Unit4-Bathroom-Wainscot-DIY-Guide_R5_EN", "en", "diy"),
     ("Unit4-Bathroom-Wainscot-DIY-Guide_R5_ES", "es", "diy"),
 ]
@@ -199,10 +202,24 @@ JS_CHECK = r"""
     if (sheet.querySelector('a[href], script, link, iframe, object, embed')) {
       f.push('content: external link, stylesheet, or script element present');
     }
-    sheet.querySelectorAll('img').forEach(img => {
+    sheet.querySelectorAll('img').forEach((img, ii) => {
       const s = img.getAttribute('src') || '';
       if (!s.startsWith('data:image/jpeg;base64,')) {
         f.push('content: non-inline img src: ' + s.slice(0, 50));
+      }
+      const cs = getComputedStyle(img);
+      if (cs.objectFit === 'cover') {
+        f.push('photo_crop: img #' + (ii + 1) + ' uses banned object-fit: cover');
+      }
+      const ir = R(img);
+      if (!img.naturalWidth || !img.naturalHeight || ir.width < 40 || ir.height < 40) {
+        f.push('photo_crop: img #' + (ii + 1) + ' failed to decode or rendered too small');
+      } else {
+        const natRatio = img.naturalWidth / img.naturalHeight;
+        const boxRatio = ir.width / ir.height;
+        if (Math.abs(natRatio - boxRatio) > 0.03) {
+          f.push('photo_crop: img #' + (ii + 1) + ' box ratio ' + boxRatio.toFixed(3) + ' != natural ratio ' + natRatio.toFixed(3));
+        }
       }
     });
 
@@ -269,6 +286,8 @@ def check_static_hygiene_and_parity(html_text: str, lang: str, model: Dict[str, 
     issues: List[str] = []
     # Strip data:image/jpeg;base64,... blobs before regex scanning so random base64 chars don't match 16-char IDs
     stripped_b64 = re.sub(r"data:image/jpeg;base64,[A-Za-z0-9+/=]+", "DATA_URI_JPG", html_text)
+    if "object-fit: cover" in stripped_b64 or "object-fit:cover" in stripped_b64:
+        issues.append("photo_crop: stylesheet/inline style contains banned object-fit: cover")
     if "<script" in stripped_b64 or "<link" in stripped_b64 or "<iframe" in stripped_b64:
         issues.append("outside: contains <script>, <link>, or <iframe>")
     for m_attr in re.finditer(r'\b(?:src|href)\s*=\s*["\']([^"\']+)["\']', stripped_b64, flags=re.I):
@@ -303,7 +322,8 @@ def main() -> int:
     total_findings = 0
     summary: List[Dict[str, Any]] = []
 
-    for stem, lang, kind in EDITIONS:
+    editions = list(BUILDER_EDITIONS) + (list(DIY_EDITIONS) if "--include-diy" in sys.argv else [])
+    for stem, lang, kind in editions:
         hp = PLAN_DIR / f"{stem}.html"
         pp = PLAN_DIR / f"{stem}.pdf"
         if not hp.is_file() or not pp.is_file():
