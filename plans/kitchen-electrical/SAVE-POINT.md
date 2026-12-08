@@ -1,5 +1,35 @@
 # Kitchen electrical plan: save point
 
+## Current state: R13 Builder Plan clean-up (2026-12-08, staged for the owner's review)
+
+Author: Antigravity Unit 4 Secondary PM (`ag-unit4-pm2-macbook`, Claude Opus 5.5 seat). Bead `unit4-3d4`. Branch `feat/electrical-two-counters-no-smoke-lv-20261207`. Not published; the owner decides.
+
+| Edition | PDF | Pages | sha256 (first 12) PDF / HTML |
+|---|---|---|---|
+| Builder Plan, English | `builder-en.pdf` | 24 | `583497e43830` / `6477ae7922d1` |
+| Builder Plan, Spanish | `builder-es.pdf` | 24 | `1351fce76e5c` / `b6dce49f75d2` |
+
+The Guided Plan (`diy-*`) is NOT rebuilt yet. It still comes from the old `teaching.js` and fails plan-producer section 0A. It waits until the owner accepts this Builder Plan (owner: "the kitchen guided plan only after the Kitchen section is right").
+
+What changed in the generator (fixed at the source, not page by page):
+- `builder.js`: no ruling ids, timestamps or "accepted by the owner" labels on sheets; routes written as sentences (no arrow strips); circuit 2 route matches the drawing and the electrical SPEC (splits at the south attic box: south branch S1 then S2, attic branch to the west attic box then W1 then W2); circuit 9 follows the SPEC and the panel plan (feed into the lighting attic box, drop to the entry dimmers, two switched cables back up, circuit continues to other rooms); entry dimmer box sized at 32 cubic inches or more; open items print once on a Decisions page with one-line flags where they apply; source lines, "drawn to the recommendation" and permit wording removed; hood step rewritten as a check of the already-installed box against the duct (the hood box is in; owner field fact 2026-12-04).
+- `details.js`: Decisions page (decided list plus six open items); plain box names; connector counts in words; release checks without permit text, plus nail plates, stapling and top-plate sealing; no blank page (circuits 8 and 9 on their own pages).
+- `artwork.js`: plain drawing labels and a schedule with an "On drawing" key column; heights above bare subfloor shown with a 3/4 in. floor; graphic 24 in. scale bar on every elevation; no "model, not taped" notes.
+- `wiring.js`: plain words, no arrows or = chains; links printed once.
+- `editions.css`: no all-caps kicker or footer.
+- New check: `tools/check_print_sheets.py` (ruling ids, timestamps, arrows, = chains, >= and <=, decimals, all-caps runs, exclamation marks, backend and unused-item phrases, permit wording, repeated sentences). Result on both Builder editions: PRINT SHEETS PASS (0 findings).
+
+Owner answers applied (RUL-20261208-04): kitchen lights switch from two places (three-way 14/3 recommended, wireless remote as the alternative); pendant layout along the sink run OPEN pending the lighting designer; no smoke-alarm breaker text.
+
+Open items printed (Decisions page): 1 range outlet protection; 2 pendant layout along the sink run; 3 second switch spot and method; 4 south wall overhead route; 5 north wall and step wall outlets (code spacing question for the owner and electrician); 6 lighting attic box exact spot.
+
+Rebuild: `node plans/kitchen-electrical/render-editions.cjs`, then for each edition `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --user-data-dir="$(mktemp -d)" --print-to-pdf=builder-en.pdf builder-en.html` from `plans/kitchen-electrical/`. Then `python3 tools/check_print_sheets.py plans/kitchen-electrical/builder-en.html plans/kitchen-electrical/builder-es.html`.
+
+Skills loaded (read_file): `/Users/tisavo/Agent-Skills/skills/plan-producer/SKILL.md` (2026-12-08-r13), `/Users/tisavo/Agent-Skills/skills/unit4-plan-producer/SKILL.md` (2026-12-08-r3), `/Users/tisavo/Agent-Skills/skills/unit4-interactive-plan-builder/SKILL.md` (2026-12-08-r10). Fix lists applied: `work-control/2026-12-08_U4_Electrical-Readability-Audit_7d63f37_R1.md`, `-Records-Review_7d63f37_R1.md`, `-Build-Review_7d63f37_R1.md`, `-Process-Review_R1.md` (kitchen items).
+
+## History below (R11, superseded by the section above)
+
+
 Model revision `2026-12-07-ke-r11` (R11). Branch `feat/electrical-two-counters-no-smoke-lv-20261207`. Bead `unit4-d34.7`.
 
 This file is the pick-up point. It says what the plan holds now, how to change it and how to rebuild it. The commit that carries this file is the save point; read `git log -3` for its id.

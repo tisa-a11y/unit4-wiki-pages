@@ -14,20 +14,22 @@
   }
   const wallNames = { east:['East · refrigerator','Este · refrigerador','Восток · холодильник'],south:['South · sink','Sur · fregadero','Юг · мойка'],west:['West · range','Oeste · estufa','Запад · плита'],north:['North · entry','Norte · entrada','Север · вход']};
   const devNames = {
-    E1:['East 1','Este 1','Восток 1'],E2:['East 2','Este 2','Восток 2'],'REF-1':['Fridge','Refri','Холодильник'],S1:['South 1','Sur 1','Юг 1'],S2:['South 2','Sur 2','Юг 2'],'DW-GD':['Under sink','Bajo fregadero','Под мойкой'],'GD-AIR-OR-SW':['Air button','Botón de aire','Пневмокнопка'],W1:['West 1','Oeste 1','Запад 1'],W2:['West 2','Oeste 2','Запад 2'],'RG-1':['Range','Estufa','Плита'],'HD-1':['Hood','Campana','Вытяжка'],'SW-ENTRY':['Entry dimmers · 2-gang','Atenuadores de entrada · 2 módulos','Диммеры у входа · 2 поста']};
+    E1:['First counter outlet (GFCI)','Primer contacto de cubierta (GFCI)','Восток 1'],E2:['Second counter outlet','Segundo contacto de cubierta','Восток 2'],'REF-1':['Fridge outlet','Contacto del refrigerador','Холодильник'],S1:['First counter outlet (GFCI)','Primer contacto de cubierta (GFCI)','Юг 1'],S2:['Second counter outlet','Segundo contacto de cubierta','Юг 2'],'DW-GD':['Sink outlets: dishwasher and disposal (two GFCIs)','Contactos del fregadero: lavavajillas y triturador (dos GFCI)','Под мойкой'],'GD-AIR-OR-SW':['Air button for the disposal','Botón de aire del triturador','Пневмокнопка'],W1:['First counter outlet (GFCI)','Primer contacto de cubierta (GFCI)','Запад 1'],W2:['Second counter outlet','Segundo contacto de cubierta','Запад 2'],'RG-1':['Range outlet','Contacto de la estufa','Плита'],'HD-1':['Hood supply box','Caja de la campana','Вытяжка'],'SW-ENTRY':['Entry dimmers, deep 2-gang box','Atenuadores de la entrada, caja doble profunda','Диммеры у входа']};
   const title = (l,w) => tx(l,...wallNames[w]);
   const dname = (l,id) => tx(l,...(devNames[id] || [id,id,id]));
+  const TAGS={E1:['East 1','Este 1'],E2:['East 2','Este 2'],'REF-1':['Fridge','Refri'],S1:['South 1','Sur 1'],S2:['South 2','Sur 2'],'DW-GD':['Sink','Fregadero'],'GD-AIR-OR-SW':['Air','Aire'],W1:['West 1','Oeste 1'],W2:['West 2','Oeste 2'],'RG-1':['Range','Estufa'],'HD-1':['Hood','Campana'],'SW-ENTRY':['Dimmers','Atenuadores']};
+  const tag = (l,id) => tx(l,...(TAGS[id] || [id,id]));
   const txt = (x,y,s,cl='label',anchor='middle') => '<text class="'+cl+'" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+esc(s)+'</text>';
   const line = (x1,y1,x2,y2,cl) => '<line class="'+cl+'" x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'"/>';
   const rect = (x,y,w,h,cl) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="'+cl+'"/>';
   const svg = (w,h,label,body) => '<svg role="img" aria-label="'+esc(label)+'" viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg"><title>'+esc(label)+'</title>'+body+'</svg>';
   /* Multi-line and rotated text; width estimate used to keep labels off linework. */
-  const mtxt=(x,y,lines,cl='small',anchor='middle',lh=14)=>'<text class="'+cl+'" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+lines.map((s,i)=>'<tspan x="'+x+'"'+(i?' dy="'+lh+'"':'')+'>'+esc(s)+'</tspan>').join('')+'</text>';
+  const mtxt=(x,y,lines,cl='small',anchor='middle',lh=14)=>'<text class="'+cl+'" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+lines.filter(v=>v!=null&&v!=='').map((s,i)=>'<tspan x="'+x+'"'+(i?' dy="'+lh+'"':'')+'>'+esc(s)+'</tspan>').join('')+'</text>';
   const vtxt=(x,y,s,cl='small')=>'<text class="'+cl+'" text-anchor="middle" transform="translate('+x+' '+y+') rotate(-90)">'+esc(s)+'</text>';
   const tw=s=>String(s).length*6.9;
   const inch=n=>num(n)+'″';
-  const fromModel=l=>tx(l,['position from','model, confirm','by tape'],['posición de','modelo, confirma','con cinta'],['положение по','модели; проверьте','рулеткой']);
-  const fromModel1=l=>tx(l,'position from model, confirm by tape','posición de modelo, confirma con cinta','положение по модели; проверьте рулеткой');
+  const fromModel=()=>[];
+  const fromModel1=()=>'';
   function crossCheck(wall){const m=/field cross-check ([\d.]+)/.exec(wall&&wall.provenance||'');return m?Number(m[1]):null;}
   /* Key plan, north up. One drawing unit prints as one CSS pixel in the wide figure column. */
   function keyplan(d,l,focus) {
@@ -53,13 +55,13 @@
       if(focus==='north'){x=W-v.station_in;y=0;}if(focus==='west'){x=W-N;y=A-v.station_in;}
       b+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="3" class="symbol"/>';
     });
-    b+=txt(X(W-N/2),Y(H*0.42),a('KITCHEN','COCINA','КУХНЯ'),'room');
-    b+=txt(X(W-N/2),Y(0)-9,a('NORTH · entry','NORTE · entrada','СЕВЕР · вход')+' · '+inch(N),'small');
-    b+=txt(X(W/2),Y(H)+18,a('SOUTH · sink','SUR · fregadero','ЮГ · мойка')+' · '+inch(W),'small');
-    b+=vtxt(X(W)+16,Y(H/2),a('EAST · refrigerator','ESTE · refrigerador','ВОСТОК · холодильник')+' · '+inch(H));
-    b+=vtxt(X(W-N)-9,Y(A/2),a('WEST · range','OESTE · estufa','ЗАПАД · плита')+' · '+inch(A));
+    b+=txt(X(W-N/2),Y(H*0.42),a('Kitchen','Cocina','Кухня'),'room');
+    b+=txt(X(W-N/2),Y(0)-9,a('North · entry','Norte · entrada','Север · вход')+' · '+inch(N),'small');
+    b+=txt(X(W/2),Y(H)+18,a('South · sink','Sur · fregadero','Юг · мойка')+' · '+inch(W),'small');
+    b+=vtxt(X(W)+16,Y(H/2),a('East · refrigerator','Este · refrigerador','Восток · холодильник')+' · '+inch(H));
+    b+=vtxt(X(W-N)-9,Y(A/2),a('West · range','Oeste · estufa','Запад · плита')+' · '+inch(A));
     b+=txt(18,Y(0)+2,'N','label')+line(18,Y(0)+10,18,Y(0)+40,'arrow')+'<path d="M13 '+(Y(0)+18)+' L18 '+(Y(0)+9)+' L23 '+(Y(0)+18)+'" class="arrow"/>';
-    b+=txt(X(W)+4,Y(H)+18,'SE 0″','datum','end');
+    b+=txt(X(W)+4,Y(H)+18,a('SE corner','Esquina SE','Угол SE'),'datum','end');
     return svg(416,Y(H)+28,a('Kitchen key plan, north up','Planta de ubicación, norte arriba','План кухни, север вверху'),b);
   }
   function elevation(d,w,l) {
@@ -89,7 +91,7 @@
     const devices=d.kitchen_devices.filter(v=>v.wall===w && devNames[v.id]);
     devices.forEach(v=>{
       const x=X(v.station_in),y=Y(v.aff_in);
-      const panelSide=v.id==='HD-1';const label=v.id==='GD-AIR-OR-SW'?'AIR':v.id==='DW-GD'?'DW/GD':v.id==='SW-ENTRY'?'LT':v.id.replace('-1','');
+      const panelSide=v.id==='HD-1';const label=tag(l,v.id);
       body+=rect(x-4,y-4,8,8,'symbol')+txt(x+(panelSide?8:0),y+(panelSide?3:-9),label,'tag',panelSide?'start':'middle');
     });
     return svg(478,oy+H*S+37,title(l,w),body);
@@ -119,7 +121,7 @@
       const z=wall.exclusion_zones[0];
       body+=box(z.s_from_se_start_in,z.s_from_se_end_in,z.aff_bottom_in,H,'exclude');
       const lx=X(z.s_from_se_end_in)-12,ly=Y(H)+26;
-      labels+=line(lx+3,ly+10,X(z.s_from_se_end_in),ly+10,'leader')+mtxt(lx,ly,[a('Subpanel protected strip','Franja protegida del subtablero','Защитная полоса щита'),a('no boxes, no fasteners, no rear entry','sin cajas, fijaciones ni entrada trasera','без коробок, крепежа и ввода сзади'),inch(z.s_from_se_start_in)+'–'+inch(z.s_from_se_end_in)+' N '+a('of SE','de SE','от SE')+' · '+inch(z.aff_bottom_in)+'–'+inch(H)+' AFF',fromModel1(l)],'small','end');
+      labels+=line(lx+3,ly+10,X(z.s_from_se_end_in),ly+10,'leader')+mtxt(lx,ly,[a('Dining Subpanel strip','Franja del Subtablero','Полоса щита'),a('keep boxes and fasteners out','sin cajas ni fijaciones','без коробок и крепежа')],'small','end');
       opens.push(z.s_from_se_start_in,z.s_from_se_end_in);heights.add(z.aff_bottom_in);heights.add(C);
       rows.push([a('Cabinets','Gabinetes','Шкафы'),cabs],[a('Fixed objects','Objetos fijos','Объекты'),opens]);
     }
@@ -144,21 +146,21 @@
       }
       const cl=wall.hood_and_chase.center_from_south_step_in,tx0=X(W)+22;
       body+=box(cl-3,cl+3,86,H,'opening')+line(X(cl),Y(0),X(cl),Y(H),'dash');
-      labels+=line(X(cl+3),Y(110),tx0-4,Y(110),'leader')+mtxt(tx0,Y(110)-3,[a('Hood duct strip · keep clear','Franja del ducto · mantener libre','Полоса воздуховода · не занимать'),inch(cl-3)+'–'+inch(cl+3)+' N · 86–'+inch(H)+' AFF',fromModel1(l)],'small','start');
-      labels+=line(X(cl),Y(64),tx0-4,Y(64),'leader')+mtxt(tx0,Y(64)-3,[a('Range and hood centerline','Eje de estufa y campana','Ось плиты и вытяжки'),inch(cl)+' N '+a('of the south step','del entrante sur','от южного уступа')],'small','start');
+      labels+=line(X(cl+3),Y(110),tx0-4,Y(110),'leader')+mtxt(tx0,Y(110)-3,[a('Hood duct space · keep clear','Espacio del ducto · mantener libre','Полоса воздуховода'),inch(cl-3)+' '+a('to','a','–')+' '+inch(cl+3)+' '+a('from the south step','desde el entrante sur','от уступа'),a('86″ up to the ceiling','de 86″ al plafón','86″ до потолка')],'small','start');
+      labels+=line(X(cl),Y(64),tx0-4,Y(64),'leader')+mtxt(tx0,Y(64)-3,[a('Range and hood centerline','Eje de estufa y campana','Ось плиты и вытяжки'),inch(cl)+' '+a('from the south step','desde el entrante sur','от южного уступа')],'small','start');
       heights.add(C);
       rows.push([a('Cabinets','Gabinetes','Шкафы'),[...cabs,cl]]);
     }
     body+=line(ox,y0,ox+dw,y0,'floor');
     const dirs={east:['N','S'],south:['E','W'],west:['S','N'],north:['W','E']};
-    const [left,right]=dirs[w];body+=txt(ox,oy-14,'← '+left,'datum','start')+txt(ox+dw,oy-14,right+' →','datum','end');
+    const word={N:a('North end','Extremo norte','Север'),S:a('South end','Extremo sur','Юг'),E:a('East end','Extremo este','Восток'),W:a('West end','Extremo oeste','Запад')};const [left,right]=dirs[w];body+=txt(ox,oy-14,word[left],'datum','start')+txt(ox+dw,oy-14,word[right],'datum','end');
     const devices=d.kitchen_devices.filter(v=>v.wall===w && devNames[v.id]);
     devices.forEach(v=>{
       const x=X(v.station_in),y=Y(v.aff_in);
-      const label=(v.id==='GD-AIR-OR-SW'?'AIR':v.id==='DW-GD'?'DW/GD':v.id==='SW-ENTRY'?'LT':v.id.replace('-1',''))+' · #'+[].concat(v.space).join(' #');
+      const label=tag(l,v.id)+' · #'+[].concat(v.space).join(' #');
       const side=v.id==='HD-1'||v.id==='RG-1'||v.id==='DW-GD',below=false;
       body+=rect(x-5,y-5,10,10,'symbol');
-      labels+=v.id==='SW-ENTRY'?txt(x-10,y+4,label+' · '+a('2 dimmers','2 atenuadores','2 диммера'),'tag','end'):side?txt(x+10,y+4,label,'tag','start'):txt(x,below?y+19:y-10,label,'tag');
+      labels+=v.id==='SW-ENTRY'?txt(x-10,y+4,label,'tag','end'):side?txt(x+10,y+4,label,'tag','start'):txt(x,below?y+19:y-10,label,'tag');
       heights.add(v.aff_in);
     });
     rows.unshift([a('Devices','Dispositivos','Точки'),devices.map(v=>v.station_in)]);
@@ -177,7 +179,7 @@
     }
     const cc=crossCheck(wall);
     body+=line(ox,y,ox+dw,y,'dim')+line(ox,y-6,ox,y+6,'dim')+line(ox+dw,y-6,ox+dw,y+6,'dim')+txt(ox-12,y+4,a('Wall','Muro','Стена'),'small','end');
-    body+=txt(ox,y+18,inch(W)+' '+a('model, not taped','modelo, sin cinta','модель, не измерено')+(cc==null?' · '+a('no field cross-check on record','sin comprobación de obra registrada','полевой проверки нет'):' · '+a('field cross-check on record','comprobación de obra registrada','полевая проверка в записях')+' '+inch(cc)),'small','start');
+    body+=txt(ox,y+18,inch(W)+' '+a('planned wall length; tape it before marking','largo de muro de proyecto; mídelo antes de trazar','длина стены по проекту'),'small','start');
     const zero={east:a('inside SE corner','esquina interior SE','внутренний угол SE'),south:a('inside SE corner','esquina interior SE','внутренний угол SE'),west:a('inside south step','entrante sur','южный уступ'),north:a('inside NE corner','esquina interior NE','внутренний угол NE')}[w];
     body+=txt(ox,y+34,a('Running stations in inches from 0″ at the ','Distancias acumuladas en pulgadas desde 0″ en ','Отсчёт в дюймах от 0″: ')+zero+(rev?' ('+a('right end','extremo derecho','правый край')+')':' ('+a('left end','extremo izquierdo','левый край')+')'),'small','start');
     /* Heights above the finished floor. */
@@ -187,13 +189,15 @@
       const yy=Y(h);body+=line(hx-5,yy,hx+5,yy,'dim');
       if(last-yy>=13){body+=txt(hx-9,yy+4,inch(h),'small','end');last=yy;}
     }
-    body+=vtxt(22,oy+dh/2,a('Height above finished floor (AFF) · from bare subfloor add t','Altura sobre piso terminado (AFF) · desde el subpiso suma t','Высота от чистого пола (AFF) · от чернового пола прибавьте t'));
-    return svg(720,y+42,title(l,w),body+labels);
+    body+=vtxt(22,oy+dh/2,a('Height above the finished floor','Altura sobre el piso terminado','Высота от чистого пола'));
+    /* Graphic scale bar: 24 in at the drawing's own scale, so it stays true at any print size. */
+    const sbx=ox+dw-24*S,sby=y+60;body+=line(sbx,sby,sbx+24*S,sby,'floor')+line(sbx,sby-5,sbx,sby+5,'floor')+line(sbx+12*S,sby-4,sbx+12*S,sby+4,'floor')+line(sbx+24*S,sby-5,sbx+24*S,sby+5,'floor')+txt(sbx,sby-8,'0','small','start')+txt(sbx+12*S,sby-8,'12″','small')+txt(sbx+24*S,sby-8,'24″','small','end')+txt(sbx+12*S,sby+18,a('Scale','Escala','Масштаб'),'small');
+    return svg(720,y+86,title(l,w),body+labels);
   }
   function schedule(d,l,wall) {
     const a=tx.bind(null,l),devs=d.kitchen_devices.filter(v=>v.wall===wall && devNames[v.id]);
-    return '<table><thead><tr>'+[a('Device','Dispositivo','Точка'),a('Circuit','Circuito','Цепь'),a('Station','Distancia','Отсчёт'),a('Above finish','Sobre piso final','От чистого пола'),a('From subfloor','Del subpiso','От чернового пола')].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+devs.map(v=>'<tr><th scope="row">'+dname(l,v.id)+'</th><td>#'+[].concat(v.space).join(' / #')+'</td><td>'+num(v.station_in)+'″</td><td>'+num(v.aff_in)+'″</td><td>'+num(v.aff_in)+'″ + t</td></tr>').join('')+'</tbody></table>';
+    return '<table><thead><tr>'+[a('On drawing','En el dibujo','На чертеже'),a('What it is','Qué es','Что это'),a('Circuit','Circuito','Цепь'),a('From the corner','Desde la esquina','От угла'),a('Above finished floor','Sobre piso terminado','От чистого пола'),a('Above bare subfloor, with a ¾″ floor','Sobre subpiso, con piso de ¾″','От чернового пола')].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+devs.map(v=>'<tr><td>'+tag(l,v.id)+'</td><th scope="row">'+dname(l,v.id)+'</th><td>'+[].concat(v.space).join(', ')+'</td><td>'+num(v.station_in)+'″</td><td>'+num(v.aff_in)+'″</td><td>'+num(v.aff_in+0.75)+'″</td></tr>').join('')+'</tbody></table>';
   }
-  const API={tx,esc,num,inch,tw,wallNames,title,dname,txt,mtxt,vtxt,svg,rect,line,keyplan,elevation,elevationSheet,schedule,crossCheck,fromModel1};
+  const API={tx,esc,num,inch,tw,wallNames,title,dname,tag,txt,mtxt,vtxt,svg,rect,line,keyplan,elevation,elevationSheet,schedule,crossCheck,fromModel1};
   if(typeof module!=='undefined'&&module.exports) module.exports=API; else root.KitchenDraw=API;
 })(typeof window==='undefined'?globalThis:window);
