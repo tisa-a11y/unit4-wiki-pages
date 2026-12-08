@@ -574,7 +574,7 @@ def dining_room():
         p.blk('<div class="box lock"><div class="box-t">Locked: printed as accepted</div>'
               + locked_line('Separate individual-room trim plans for Living Room, Dining Room, Hallway and Bedroom: “two separate rooms”.', 'RUL-20261207-10, RUL-20261207-23')
               + locked_line('Option A: no middle chair rail in the Dining Room (0 LF chair rail).', 'RUL-20261202-01, RUL-20261207-17')
-              + locked_line('Dining south 3-bay built-in buffet centred & field-taped: 145-11/16 in. full wall (35-3/16 + 76-1/4 + 34-9/16 = 146 in. across mantel), 76-1/4 in. mantel (72 in. base + 2-1/8 in. overhangs), 54-1/2 in. high (49-1/2 in. to 104 in. rail; 65-1/2 in. to 120 in. ceiling), 32 in. center & 15-1/2 in. side bays.', 'RUL-20261204-22, RUL-20261206-16, RUL-20261207-22')
+              + locked_line('Dining south 3-bay built-in buffet field-taped: 76-1/4 in. mantel (72 in. base + 2-1/8 in. overhangs) by 54-1/2 in. high (49-1/2 in. to 104 in. rail; 65-1/2 in. to 120 in. ceiling), 32 in. center & 15-1/2 in. side bays, and 35-3/16 in. left / 34-9/16 in. right gaps to cabinet sides (33-1/16 & 32-7/16 in. to mantel ends).', 'RUL-20261204-22, RUL-20261206-16, RUL-20261207-22')
               + locked_line('Buy ready-made stock; no in-house milling: “we will buy, no milling”.', 'RUL-20261202-04')
               + locked_line(OUTLET_LOCK, 'RUL-20261204-10, RUL-20261204-12, RUL-20261207-03')
               + locked_line('No outlet on the Dining Subpanel wall (Dining west): “there doesn’t need to be an outlet on the wall where the the subpanel is”.', 'RUL-20261207-15')
@@ -586,7 +586,7 @@ def dining_room():
                 'lines parallel to them as they sit; tape-fit four separate pieces per frame on the wall.</div></div>', 'lk'),
         p.blk('<div class="box open"><div class="box-t">Open items: each is drawn to its recommendation and marked OPEN</div><p class="who">Tisa accepts or changes each one. Nothing is cut, ordered or installed from an open item.</p>'
               + open_line(T1 + ' ' + CONT_NOTE, 'All sheets.')
-              + open_line('Dining south (DS) 5 frames around the taped 76-1/4 by 54-1/2 in. buffet (T2): hold 4 in. reveals off the 76-1/4 in. mantel for plumb stiles — East 27-3/16 in. lower/upper, West 26-9/16 in. lower/upper, and over-buffet 68-1/4 by 37-1/2 in. at 62-1/2 to 100 in. (8 in. above top).', 'Sheet DR-04.')
+              + open_line('Dining south (DS) 5 frames around the taped 76-1/4 by 54-1/2 in. buffet (T2) + 3-15/16 in. wall-sum re-tape check (35-3/16 + 72 + 34-9/16 = 141-3/4 in. vs. 145-11/16 in. full-wall tape): hold 4 in. reveals off the 76-1/4 in. mantel — East 25-1/16 in. lower/upper, West 24-7/16 in. lower/upper (re-tape before cutting), and over-buffet 68-1/4 by 37-1/2 in. at 62-1/2 to 100 in.', 'Sheet DR-04.')
               + open_line('put the buffet’s original top piece back if it is found (T3); do not buy a new one. The frame above starts 8 in. above the highest fixed top.', 'Sheet DR-04.')
               + open_line('keep 1 horizontal outlet on Dining north (DN) at D2 and blank retiring D1 (Tisa Dec 7 check “too many?” on D1 + D2 [RUL-20261207-05]): D2 covers the ~11-ft unbroken wall line under the 6-ft spacing rule with 1 outlet.', 'Sheet DR-02.')
               + open_line(T6, 'Walls DN, DE and DW once taped.')
@@ -630,9 +630,9 @@ def dining_room():
                               f'<tbody>{entry}</tbody></table>', 'wide'),
                         p.h('How the taped numbers size the recommended frames (T2)', 'Drawn dashed/orange as OPEN until Tisa accepts T2.'),
                         p.blk('<ol>'
-                              '<li><strong>Mantel-aligned flanks (drawn):</strong> Left mantel gap 35-3/16 in. minus 8 in. = <strong>27-3/16 in.</strong> (DS-L1, DS-U1); Right mantel gap 34-9/16 in. minus 8 in. = <strong>26-9/16 in.</strong> (DS-L3, DS-U3). Keeps a 4 in. reveal at the 76-1/4 in. mantel and 6-1/8 in. at the 72 in. base so upper and lower stiles align plumb.</li>'
+                              '<li><strong>Mantel-aligned flanks (drawn on 141-3/4 in. gap+base chain):</strong> Gaps to 72 in. cabinet sides are 35-3/16 in. left &amp; 34-9/16 in. right (Tisa 18:45 PT), leaving <strong>33-1/16 in. left</strong> &amp; <strong>32-7/16 in. right</strong> clear to the 76-1/4 in. mantel ends. Minus 8 in. = <strong>25-1/16 in.</strong> (DS-L1, DS-U1) and <strong>24-7/16 in.</strong> (DS-L3, DS-U3), keeping 4 in. at the mantel and 6-1/8 in. at the 72 in. base for plumb stiles.</li>'
                               '<li><strong>Over-buffet frame (DS-U2):</strong> 76-1/4 in. mantel minus 8 in. = <strong>68-1/4 in. wide</strong>; bottom at 54-1/2 + 8 = <strong>62-1/2 in.</strong> up to 104 − 4 = <strong>100 in.</strong> (<strong>37-1/2 in. high</strong>).</li>'
-                              '<li><strong>5/16 in. wall taper check:</strong> 35-3/16 + 76-1/4 + 34-9/16 = 146 in. across the mantel plane vs. 145-11/16 in. full-wall tape; dry-fit and tape-fit every piece directly on the wall.</li>'
+                              '<li><strong>Open 3-15/16 in. re-tape check (do not pre-cut flanks):</strong> 35-3/16 + 72 + 34-9/16 = 141-3/4 in. vs. 145-11/16 in. full-wall tape; re-tape the wall and side gaps before cutting flank widths, and tape-fit all 4 mitered pieces on the wall.</li>'
                               '</ol>')],
                  cont=['Dining south (DS): taped sizes and T2 rule'])
     p.wall_sheet('DR-05', 'Dining west (DW): window and Subpanel wall', 'fig-ld-dw', W['DW'], 'DW', hold='Doorway closure on hold',
@@ -642,7 +642,7 @@ def dining_room():
     dr_cards = [c for c in outlet_cards(p, 'Living') if any(tag in p.blocks[c] for tag in ('>D2<', '>D3<'))]
     dr_cards.append(p.blk(
         '<div class="card"><div class="card-h">D1, D4 (and zero outlets on DW)</div>'
-        f'<p><span class="k">Where:</span> D1 on DN (flagged “too many?” with D2 [RUL-20261207-05]), D4 on DS beside the 72 in. buffet base (37-5/16 in. east &amp; 36-11/16 in. west clear flanks taped; station N6 open). Zero outlets on DW (Dining Subpanel wall) [RUL-20261207-15].</p>'
+        f'<p><span class="k">Where:</span> D1 on DN (flagged “too many?” with D2 [RUL-20261207-05]), D4 on DS beside the 72 in. buffet base (35-3/16 in. east &amp; 34-9/16 in. west clear flanks to cabinet sides taped; station N6 open). Zero outlets on DW (Dining Subpanel wall) [RUL-20261207-15].</p>'
         f'<p><span class="k">Circuit:</span> {ev("rec")} existing outlets on old circuits to be retired; Dining Room outlets land on circuit #17 [RUL-20261206-21] (re-feed route open).</p>'
         f'<p><span class="k">Plate:</span> {ev("lock", "LOCKED")} Horizontal-only orientation [RUL-20261207-03]; reuse suitable existing opening horizontally or place in 4 in. band [RUL-20261204-10, -12].</p>'
         '</div>', 'c'))

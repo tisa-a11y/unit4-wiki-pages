@@ -251,14 +251,14 @@
     "title": "Dining south (DS): 3-bay built-in buffet (taped)",
     "blocks": [
      0,
-     1,
-     2
+     1
     ]
    },
    {
     "sid": "DR-04a",
     "title": "Dining south (DS): taped sizes and T2 rule",
     "blocks": [
+     2,
      3,
      4,
      5,
@@ -328,18 +328,24 @@
     "title": "Dining Room frame schedule",
     "blocks": [
      0,
-     1,
-     2,
-     3
+     1
     ]
    },
    {
     "sid": "DR-07a",
     "title": "Wall widths and stock shortlist",
     "blocks": [
+     2,
+     3,
      4,
      5,
-     6,
+     6
+    ]
+   },
+   {
+    "sid": "DR-07b",
+    "title": "Method, holds and lead-safe work",
+    "blocks": [
      7,
      8
     ]

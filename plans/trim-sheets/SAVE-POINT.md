@@ -1,6 +1,6 @@
 # Trim plan sheets: save point, 7 Dec 2026
 
-**Status: HELD STAGED ONLY on Draft PR #24 (`[RUL-20261207-20]`, `0` trimwork pages published to `main`)** (`date -u`: `2026-12-08T02:47:00Z` · Draft PR #24 on branch `staged/trim-sheets-save-point-20261206` · **four separate individual-room PDFs (`[RUL-20261207-23]`: Living Room 16pp, Dining Room 17pp, Bedroom 12pp, Hallway 11pp = 56 pages)** incorporating Tisa's `104"` upper-rail / `94.5"` clear wall space (`[RUL-20261207-21]`) and field-taped Dining South 3-bay built-in buffet (`[RUL-20261207-22]`) · **next action**: hold staged without publishing per Tisa's `17:58 PT` directive *"don't publish trimwork pages yet. we have some important updates coming up"* `[RUL-20261207-20]` and await any remaining updates + her final publish go `[RUL-20261206-11]`). Not a cut, order or install release. Nothing here is published to the live wiki or installed anywhere. Tisa decides on publishing.
+**Status: HELD STAGED ONLY on Draft PR #24 (`[RUL-20261207-20]`, `0` trimwork pages published to `main`)** (`date -u`: `2026-12-08T03:06:00Z` · Draft PR #24 on branch `staged/trim-sheets-save-point-20261206` · **four separate individual-room PDFs (`[RUL-20261207-23]`: Living Room 16pp, Dining Room 18pp, Bedroom 12pp, Hallway 11pp = 57 pages)** incorporating Tisa's `104"` upper-rail / `94.5"` clear wall space (`[RUL-20261207-21]`) and field-taped Dining South 3-bay built-in buffet (`[RUL-20261207-22]`) · **next action**: hold staged without publishing per Tisa's `17:58 PT` directive *"don't publish trimwork pages yet. we have some important updates coming up"* `[RUL-20261207-20]` and await any remaining updates + her final publish go `[RUL-20261206-11]`). Not a cut, order or install release. Nothing here is published to the live wiki or installed anywhere. Tisa decides on publishing.
 
 This folder is one complete edition of the Unit 4 trim plan as **four separate individual-room paged PDFs** (`Living Room`, `Dining Room`, `Bedroom`, `Hallway`), with everything needed to change it and print it again. Beads `unit4-xtm`, `unit4-7b9`. Tisa asked for it on 6 Dec 2026: the first complete PDF and plan "has to be complete, kind of like a save point" [RUL-20261206-26], and it lives on GitHub so the next editor can edit the HTML and correct the PDFs through the repo [RUL-20261206-33]. Updated 7 Dec 2026 for Tisa's Dec 7 rulings [RUL-20261207-03, -05, -06, -10, -13..15, -17, -20..23].
 
@@ -9,7 +9,7 @@ If you are the next editor, read section 7, "How to change this plan".
 ```
 SAVE-POINT.md          this file
 living-room/           Living Room sheets: HTML and its PDF (LR-00..LR-06, 16 pages)
-dining-room/           Dining Room sheets: HTML and its PDF (DR-00..DR-07, 17 pages)
+dining-room/           Dining Room sheets: HTML and its PDF (DR-00..DR-07b, 18 pages)
 bedroom/               Bedroom sheets: HTML and its PDF (BR-00..BR-04, 12 pages)
 hallway/               Hallway sheets: HTML and its PDF (H-00..H-04, 11 pages)
 src/                   the source: data (JSON) and generator (Python)
@@ -23,40 +23,40 @@ src/                   the source: data (JSON) and generator (Python)
 | Room Set | Rev | PDF | Pages |
 |---|---|---|---|
 | Living Room | R2 | `living-room/Unit4-Living-Room-Trim-Plan-Sheets_R2_EN.pdf` | 16 |
-| Dining Room | R2 | `dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R2_EN.pdf` | 17 |
+| Dining Room | R2 | `dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R2_EN.pdf` | 18 |
 | Bedroom | R3 | `bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.pdf` | 12 |
 | Hallway | R4 | `hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.pdf` | 11 |
 
-56 pages in all (`25` numbered sheets: Living Room `7`, Dining Room `8`, Bedroom `5`, Hallway `5`). Letter landscape. Every sheet has a title block with a small key plan (only that set's room tinted, the wall in red, an arrow for the way you look, north up), the scale and the sheet number. One wall per sheet, each wall drawn face on at 1/2 in. = 1 ft. Lettering is 8 pt or more. No pictures.
+57 pages in all (`25` numbered sheets: Living Room `7`, Dining Room `8`, Bedroom `5`, Hallway `5`). Letter landscape. Every sheet has a title block with a small key plan (only that set's room tinted, the wall in red, an arrow for the way you look, north up), the scale and the sheet number. One wall per sheet, each wall drawn face on at 1/2 in. = 1 ft. Lettering is 8 pt or more. No pictures.
 
-**Measured walls:** Dining south (`DS`, `DR-04`) is field-taped (`145-11/16"` full wall at ceiling; `35-3/16 + 76-1/4 + 34-9/16 = 146"` across the `54-1/2"` mantel plane `[RUL-20261207-22]`), and the unit's retained `9-1/2"` baseboard and `104"` upper-rail underside (`94-1/2"` clear wall space `[RUL-20261207-21]`) are owner-confirmed field datums. All other wall widths come from the October scan model or an earlier drawing, with blanks (`____`) for tape numbers.
+**Measured walls:** Dining south (`DS`, `DR-04`) carries Tisa's `[RUL-20261207-22]` field-taped `76-1/4" × 54-1/2"` 3-bay built-in buffet (`72"` base + `2-1/8"` overhangs) and `35-3/16"` left / `34-9/16"` right gaps to the `72"` cabinet sides (`33-1/16"` / `32-7/16"` to mantel ends; `35-3/16 + 72 + 34-9/16 = 141-3/4"` vs. `145-11/16"` full-wall tape = `3-15/16"` open re-tape check before cutting flank widths), and the unit's retained `9-1/2"` baseboard and `104"` upper-rail underside (`94-1/2"` clear wall space `[RUL-20261207-21]`) are owner-confirmed field datums. All other wall widths come from the October scan model or an earlier drawing, with blanks (`____`) for tape numbers.
 
 sha256 of the files in this save point:
 
 ```
-4b6165030c7ed0204d0088e79031eb9e226e6f58aa0c22a7e916f1ccc141012a  living-room/Unit4-Living-Room-Trim-Plan-Sheets_R2_EN.pdf
+27aaa99611a6176133e9bbf54de84abbefa1b79effd84366b3b2482aa141259c  living-room/Unit4-Living-Room-Trim-Plan-Sheets_R2_EN.pdf
 cbc83d7a4a3d635000fbe6882c6ce8c5b0447403e65afa88868d7391109ec77f  living-room/Unit4-Living-Room-Trim-Plan-Sheets_R2_EN.html
-54c6c00015171e1e17746cc1c3fe0aaddac71b6583ff946064b4d6284b0ed866  dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R2_EN.pdf
-533062cc93fe2c2061a474e101f802e4488b9873b838ee5ab688b900686fb63b  dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R2_EN.html
-41f7362bd1b9f389cd6da312f8b103b76c8bff97cc132f14375d0d85e40d9483  bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.pdf
+0fe7c86eb6aca17c9008392d9a9fad8663d9c21afdbaed6bc11443b58963d804  dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R2_EN.pdf
+c60e1e171cb4e7c5a247929182d7094234e9b5217c1f5a7227b6cf152a4fec08  dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R2_EN.html
+dd9559c95dc16504d40a5227bd7362ac3c29c1144961719ccb906055c59dfcd9  bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.pdf
 909deeb1088b9fb6558794587b0a4ae2010344ba8c48128a8be04f2304164331  bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.html
-1812ce949ae292576f7ea80e749b387de7cc159001120241c9a97a695699db2d  hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.pdf
+1a894bd670ffd73ada201b752576ffe8f5ea3a2e338fd55bf96ca92e7d09425b  hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.pdf
 99acedf72ec780b2f8fe5f2341033017014cfd80549c04b4bf42cdeb36c52587  hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.html
 ```
 
 Source files (first 12 characters of sha256):
 
 ```
-8ce4f2330203  src/build_sheet_sets.py
-0a8f98442c50  src/build_trim_update.py
+ffcbb7bc914b  src/build_sheet_sets.py
+c0972de6b11d  src/build_trim_update.py
 0be26413157d  src/details.py
 4f27fd4288da  src/pagekit.py
-1602a8f76208  src/trimdraw.py
+c2fdea9a0144  src/trimdraw.py
 99db0477f79f  src/tools/check_sheet_sets.py
 f3b8b57a5b5d  src/data/bedroom.json
 5fe15843fa3c  src/data/hallway.json
-a627b7429dfd  src/data/living-dining.json
-e51ece63d0de  src/data/sheet-layout.json
+21a4829aa8be  src/data/living-dining.json
+4d9cb26d4e69  src/data/sheet-layout.json
 b6811ecbf661  src/data/unit-plan.json
 ```
 
@@ -67,7 +67,7 @@ b6811ecbf661  src/data/unit-plan.json
 | Four separate individual-room trim plan PDFs (Living Room, Dining Room, Hallway, Bedroom): "two separate rooms". | RUL-20261207-10, RUL-20261207-23 |
 | Living Room and Dining Room: Option A, no middle chair rail (`0 LF` chair rail). Bedroom: Option B with a 2 in. middle chair rail. | RUL-20261202-01, RUL-20261207-17 |
 | Confirmed vertical field datums: baseboard 9-1/2 in., floor to underside of upper rail 104 in. (retiring 103 in.), clear wall space 94-1/2 in. (retiring 93-1/2 in.). | RUL-20261207-21 |
-| Dining south 3-bay built-in buffet centred & field-taped: 145-11/16 in. full wall (35-3/16 + 76-1/4 + 34-9/16 = 146 in. across mantel), 76-1/4 in. top mantel = 72 in. base + 2-1/8 in. overhangs, 54-1/2 in. high (49-1/2 in. to 104 in. rail; 65-1/2 in. to 120 in. ceiling), 32 in. center bay over 2×2 open cubbies, 15-1/2 in. 3-shelf side bays. | RUL-20261204-22, RUL-20261206-08, RUL-20261206-16, RUL-20261207-22 |
+| Dining south 3-bay built-in buffet field-taped: 76-1/4 in. top mantel = 72 in. base + 2-1/8 in. overhangs, 54-1/2 in. high (49-1/2 in. to 104 in. rail; 65-1/2 in. to 120 in. ceiling), 32 in. center bay over 2×2 open cubbies, 15-1/2 in. 3-shelf side bays, and 35-3/16 in. left / 34-9/16 in. right gaps to cabinet sides (33-1/16 & 32-7/16 in. to mantel ends). | RUL-20261204-22, RUL-20261206-08, RUL-20261206-16, RUL-20261207-22 |
 | Ready-made stock, no in-house milling: "we will buy, no milling". | RUL-20261202-04 |
 | 100% horizontal-only receptacle orientation across all room sheets (4-1/2 by 2-3/4 in. horizontal plate, whether new in the 4 in. gap or reusing an existing baseboard/band location). | RUL-20261204-10, RUL-20261204-12, RUL-20261207-03 |
 | Living south (LS): two equal frame bays west of the fireplace mantel. | RUL-20261207-14 |
@@ -82,7 +82,7 @@ b6811ecbf661  src/data/unit-plan.json
 | Row | Open item | Recommended, not yet accepted | Where it is drawn |
 |---|---|---|---|
 | T1 | The sheet list | 25 numbered sheets in four individual-room PDFs (Living Room 7, Dining Room 8, Bedroom 5, Hallway 5), Letter landscape, one wall per sheet, 1/2 in. = 1 ft | every sheet |
-| T2 | Dining south: 5 frames around the taped 76-1/4 × 54-1/2 in. buffet | Hold 4 in. reveals off the 76-1/4 in. mantel for plumb stiles: East DS-L1 (27-3/16 × 23-1/2) & DS-U1 (27-3/16 × 59), West DS-L3 (26-9/16 × 23-1/2) & DS-U3 (26-9/16 × 59), and over-buffet DS-U2 (68-1/4 × 37-1/2 at 62-1/2 to 100 in., 8 in. above top) | DR-04, DR-04a |
+| T2 | Dining south: 5 frames around the taped 76-1/4 × 54-1/2 in. buffet + 3-15/16 in. wall-sum re-tape check | Re-tape 35-3/16 + 72 + 34-9/16 = 141-3/4 in. vs. 145-11/16 in. full-wall tape before cutting flanks; hold 4 in. reveals off the 76-1/4 in. mantel for plumb stiles: East DS-L1 (25-1/16 × 23-1/2) & DS-U1 (25-1/16 × 59), West DS-L3 (24-7/16 × 23-1/2) & DS-U3 (24-7/16 × 59), and over-buffet DS-U2 (68-1/4 × 37-1/2 at 62-1/2 to 100 in.) | DR-04, DR-04a |
 | T3 | Buffet top piece | Put the original piece back if found; do not buy a new one | DR-04 |
 | T4 | Hallway scheme | Rail from 39-1/2 to 42 in.; lower panels from 13-1/2 to 35-1/2 in.; one frame on L-P2, other piers rail only; single outline at entry | H-01, H-02, H-03 |
 | T6 | The reveal rule & 59 in. upper frames | Hold every 4 in. gap (putting upper frame tops at 104 − 4 = 100 in., 59 in. tall) and let frames absorb tape differences | LR-01, DR-01, BR-01 |
@@ -103,12 +103,12 @@ If an edit adds or removes blocks on a sheet, run `python3 -B src/build_sheet_se
 
 ## 5. Checks run on this save point
 
-Refreshed on 7 Dec 2026 (`2026-12-08T02:47:00Z`), on the files hashed in section 1.
+Refreshed on 7 Dec 2026 (`2026-12-08T03:06:00Z`), on the files hashed in section 1.
 
 | Check | Result |
 |---|---|
-| Build (`python3 -B src/build_sheet_sets.py --pdf`) | 16, 17, 12 and 11 sheets (56 total across 4 individual-room PDFs) |
-| `check_sheet_sets.py` across all 4 PDFs | `CHECKS PASS`, **0 findings** across 56 pages and 1,749 drawing labels; smallest lettering 10.66 CSS px (8.00 pt); `0` banned words, `0` outside files/scripts |
+| Build (`python3 -B src/build_sheet_sets.py --pdf`) | 16, 18, 12 and 11 sheets (57 total across 4 individual-room PDFs) |
+| `check_sheet_sets.py` across all 4 PDFs | `CHECKS PASS`, **0 findings** across 57 pages and 1,752 drawing labels; smallest lettering 10.66 CSS px (8.00 pt); `0` banned words, `0` outside files/scripts |
 | Visual render inspection (`LR-00`, `LR-00b`, `LR-03`, `LR-06`, `DR-00`, `DR-00b`, `DR-04`, `DR-04a`, `DR-07`) | PASS: clean single-room key plans, true-scale `76-1/4" × 54-1/2"` 3-bay built-in buffet with `32"` columned center bay + 2×2 open white cubbies + `15-1/2"` 3-shelf side bays and 5 dashed `OPEN` frames on `DR-04`, zero label overlaps |
 | Held staged (`[RUL-20261207-20]`) | Pushed to `staged/trim-sheets-save-point-20261206` (Draft PR #24) ONLY; `0` trimwork pages published to `main` |
 

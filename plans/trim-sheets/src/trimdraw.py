@@ -855,7 +855,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     if cropped:
         g.text(xr + 13, Y(ceil) + 4, f'cut at {fr(ceil)}" (wall continues)', size=10, fill=C['muted'])
     else:
-        g.text(xr + 13, Y(ceil) + 4, f'≈{fr(ceil, approx=False)}" ceiling (model)', size=10, fill=C['muted'])
+        g.text(xr + 13, Y(ceil) + 4, wall.get('ceiling_label') or f'≈{fr(ceil, approx=False)}" ceiling (model)', size=10, fill=C['muted'])
     pcs = [h for h in wall.get('pieces', []) if h <= ceil]
     xv = xr + 104 + pad
     if pcs:

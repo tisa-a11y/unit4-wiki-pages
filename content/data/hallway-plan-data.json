@@ -604,9 +604,9 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-07 18:43 PT",
-    "status_now_sha256": "dada774af039",
-    "status_now_sha256_12": "dada774af039",
+    "status_now_watermark": "2026-12-07 19:04 PT",
+    "status_now_sha256": "c653dcac3356",
+    "status_now_sha256_12": "c653dcac3356",
     "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
     "installed_on_site": [],
     "reported_installed": [],
@@ -685,7 +685,7 @@
     "untriaged_session_count": 0,
     "governing_spec": "hallway/SPEC.md",
     "spec_sha256_12": "a64d7aa6e403",
-    "source_generation": "d2412ab39f9350cd"
+    "source_generation": "c033d05d16ff6a7f"
   },
   "cold_start_playbook": {
     "plan_id": "hallway",
@@ -932,9 +932,9 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 18:43 PT",
-    "status_now_sha256": "dada774af039",
-    "status_now_sha256_12": "dada774af039",
+    "status_now_watermark": "2026-12-07 19:04 PT",
+    "status_now_sha256": "c653dcac3356",
+    "status_now_sha256_12": "c653dcac3356",
     "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
     "installed_on_site": [],
     "reported_installed": [],
@@ -1013,7 +1013,7 @@
     "untriaged_session_count": 0,
     "governing_spec": "hallway/SPEC.md",
     "spec_sha256_12": "a64d7aa6e403",
-    "source_generation": "d2412ab39f9350cd"
+    "source_generation": "c033d05d16ff6a7f"
   },
   "active_holds": [
     "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",
