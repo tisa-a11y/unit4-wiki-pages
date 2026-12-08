@@ -2,11 +2,11 @@
 
 ## Current state: R14 Builder Plan, third pass (2026-12-08, English only, staged for the owner's review)
 
-Author: root (Claude Opus 5.5). Branch `root/kitchen-electrical-r14-20261208`. Commits `4533130` (first pass), `36b6b10` (second pass, described below) and the commit after it (this pass). Not published; the owner decides.
+Author: root (Claude Opus 5.5). Branch `root/kitchen-electrical-r14-20261208`. Commits `4533130` (first pass), `36b6b10` (second pass, described below), `323fa17` (this pass, pushed with the pre-push gate passing) and the commit after it (appliance and device models table). Not published; the owner decides.
 
 | Edition | PDF | Pages | Notes |
 |---|---|---|---|
-| Builder Plan, English | `builder-en.pdf` | 26 | rebuilt; every page rendered and looked at; no overlap or clipping |
+| Builder Plan, English | `builder-en.pdf` | 27 | rebuilt; every page rendered and looked at; no overlap or clipping |
 | Guided Plan, English | `diy-en.pdf` | 18 | rebuilt because the shared sources changed; not reworked |
 | Builder and Guided Plan, Spanish | `builder-es.*`, `diy-es.*` | 24 / 20 | left exactly as at `a92d311` (R13); made at publishing |
 
@@ -15,6 +15,8 @@ Applied in this pass (owner decisions relayed by the coordinator, 2026-12-08):
 - Plastic snap-in cable connectors where cables leave the panel and enter boxes: panel sheet paragraph with the count, one per knockout: 10 (12 if the connectors on hand are listed for fewer than three cables and the two bundles use side-by-side knockouts). Plan data takeoff `plastic_snap_in_cable_connectors_panel` and `_boxes`. The builder edition has no separate materials page; the takeoff in the plan data is the materials list.
 - Airlock test (`tests/test_kitchen_electrical_public_airlock.py`): checks the English editions by default and the Spanish ones only when `UNIT4_PUBLISH=1`, with a comment citing plan-producer section 1 rule 6 (English first; Spanish made at publishing).
 - The circuits 11 and 12 old-work boxes in the whole-unit data are left alone (owner).
+- Appliance and device models (Tisa, 2026-12-08): a table on the "Before the walls are closed" sheet replaces the two manual links. Name, exact model and manual link come only from the Unit 4 manuals library (`content/data/unit4-oem-manuals-index.json`); circuits come from the current plan data, never from the library's notes column. Rows: Viking VGCC5304BSS range, Zephyr ZSA-E30AS hood, Haier QJS15HYRFS fridge, dishwasher (model not chosen yet, open decision), InSinkErator Badger 5XP disposal and SinkTop STS-OO (option A only), Leviton GFTR2 (20 A) and GFTR1 (15 A, circuit 5 and option (a)), Lutron Maestro MSCL-VP153M dimmers, Eaton type BR breakers by circuit, Eaton BRP20L125G panel, Southwire MSB1G and MSBFAN boxes, WAGO 221. Open question printed on the sheet: the library's Lutron model also has a vacancy sensor while the plan says plain dimmers; confirm before buying.
+- Plan data: the last five "arc-fault" wordings for circuit 6 now say AFCI breaker.
 
 Checks run on this commit:
 

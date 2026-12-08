@@ -486,7 +486,7 @@
         "status": "NEW",
         "amps": 15,
         "poles": 1,
-        "breaker_type": "Owner choice, open: (a) standard 15A arc-fault breaker with a GFCI outlet in the cabinet box, or (b) 15A dual-function breaker with the cabinet box as a covered junction",
+        "breaker_type": "Owner choice, open: (a) standard 15A AFCI breaker with a GFCI outlet in the cabinet box, or (b) 15A dual-function breaker with the cabinet box as a covered junction",
         "eaton_cat": "BRN115AFCS (a) or BRN115A1CS (b)",
         "cable": "14/2 Cu White",
         "serves_en": "Range: cabinet box low in the right base (north of the range), then the plain TR outlet behind the range (33 in N, 3 in AFF). Protection owner choice, open.",
@@ -881,7 +881,7 @@
       "datum_ref": "north_from_south_step_corner",
       "station_in": 62.0,
       "aff_in": 12.0,
-      "box_type": "Deep 1-gang plastic new-work box, low on the back wall of the right 18 in base cabinet (north of the range), clear of the drawers, reachable with the door open. Owner choice, open: (a) GFCI outlet, feed on LINE, the cable to RG-1 on LOAD, with a standard arc-fault breaker (range maker's manual: GFCI as the receptacle type; GFCI breaker not recommended); or (b) covered junction with a dual-function breaker. Same rough-in.",
+      "box_type": "Deep 1-gang plastic new-work box, low on the back wall of the right 18 in base cabinet (north of the range), clear of the drawers, reachable with the door open. Owner choice, open: (a) GFCI outlet, feed on LINE, the cable to RG-1 on LOAD, with a standard AFCI breaker (range maker's manual: GFCI as the receptacle type; GFCI breaker not recommended); or (b) covered junction with a dual-function breaker. Same rough-in.",
       "measure_boundary": "aff",
       "provenance": "owner decision 2026-12-08 (right base; left base has the gas connection)",
       "status": "position set on site; protection owner choice, open",
@@ -1065,7 +1065,7 @@
         "BRN115A1CS_15A_dual_function": 1,
         "BRN115AFCS_15A_afci_only": 3,
         "BRLWCS_breaker_handle_lockoff_hd": 1,
-        "circuit_6_owner_choice_open": "(a) BRN115AFCS standard arc-fault with a GFCI outlet in the cabinet box, or (b) BRN115A1CS dual-function"
+        "circuit_6_owner_choice_open": "(a) BRN115AFCS standard AFCI breaker with a GFCI outlet in the cabinet box, or (b) BRN115A1CS dual-function"
       },
       "rough_box_shortfalls_unit_wide": {
         "1051008_1gang_adj": "6 on hand vs ~22 needed (16 short)",
@@ -1527,7 +1527,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 7, across the attic with them, then down the stud bay of the right base cabinet (north of the range) into the cabinet box RG-CAB, low on the cabinet back wall. From there it runs low and level, about 12 in AFF, through holes drilled in the middle of each stud with a steel nail plate on every stud, then down to RG-1, the plain TR outlet behind the range (33 in from the south step, 3 in AFF). Protection owner choice, open: (a) GFCI outlet in the cabinet box with a standard arc-fault breaker, or (b) dual-function breaker with the cabinet box as a covered junction. Same rough-in.",
+      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 7, across the attic with them, then down the stud bay of the right base cabinet (north of the range) into the cabinet box RG-CAB, low on the cabinet back wall. From there it runs low and level, about 12 in AFF, through holes drilled in the middle of each stud with a steel nail plate on every stud, then down to RG-1, the plain TR outlet behind the range (33 in from the south step, 3 in AFF). Protection owner choice, open: (a) GFCI outlet in the cabinet box with a standard AFCI breaker, or (b) dual-function breaker with the cabinet box as a covered junction. Same rough-in.",
       "es": "Línea dedicada 14/2 Blanco: sube directo por la parte alta del Subtablero con el cable B del circuito 3 y el circuito 7, cruza el ático con ellos y baja por el hueco del gabinete derecho (al norte de la estufa) a la caja RG-CAB, abajo en el fondo del gabinete. De ahí va bajo y a nivel, a unas 12 pulg., por orificios a la mitad de cada montante con placa de acero en cada uno, y baja a RG-1, el contacto TR sencillo detrás de la estufa (33 pulg. del entrante sur, 3 pulg.). Protección: decisión de la propietaria, abierta.",
       "waypoints": [
         [
@@ -2007,7 +2007,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 7, across the attic with them, then down the stud bay of the right base cabinet (north of the range) into the cabinet box RG-CAB, low on the cabinet back wall. From there it runs low and level, about 12 in AFF, through holes drilled in the middle of each stud with a steel nail plate on every stud, then down to RG-1, the plain TR outlet behind the range (33 in from the south step, 3 in AFF). Protection owner choice, open: (a) GFCI outlet in the cabinet box with a standard arc-fault breaker, or (b) dual-function breaker with the cabinet box as a covered junction. Same rough-in.",
+      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 7, across the attic with them, then down the stud bay of the right base cabinet (north of the range) into the cabinet box RG-CAB, low on the cabinet back wall. From there it runs low and level, about 12 in AFF, through holes drilled in the middle of each stud with a steel nail plate on every stud, then down to RG-1, the plain TR outlet behind the range (33 in from the south step, 3 in AFF). Protection owner choice, open: (a) GFCI outlet in the cabinet box with a standard AFCI breaker, or (b) dual-function breaker with the cabinet box as a covered junction. Same rough-in.",
       "es": "Línea dedicada 14/2 Blanco: sube directo por la parte alta del Subtablero con el cable B del circuito 3 y el circuito 7, cruza el ático con ellos y baja por el hueco del gabinete derecho (al norte de la estufa) a la caja RG-CAB, abajo en el fondo del gabinete. De ahí va bajo y a nivel, a unas 12 pulg., por orificios a la mitad de cada montante con placa de acero en cada uno, y baja a RG-1, el contacto TR sencillo detrás de la estufa (33 pulg. del entrante sur, 3 pulg.). Protección: decisión de la propietaria, abierta.",
       "waypoints": [
         [

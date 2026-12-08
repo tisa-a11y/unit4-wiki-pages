@@ -7,6 +7,7 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ## 2026-12-08 — Kitchen electrical Builder Plan R14 third pass, English (staged, not published)
 - **What:** a box placement table on every wall sheet (heights above the finished floor and the bare subfloor, distance from a named landmark, orientation, reason, fixed or set on site) for every box, including the entry dimmers, ceiling lights, lighting attic box, range cabinet box, hood box and future 240 V box; plastic snap-in cable connectors on the panel sheet and in the takeoff (10, or 12 with side-by-side knockouts); the airlock test checks Spanish editions only when `UNIT4_PUBLISH=1` (plan-producer section 1 rule 6).
+- **What (follow-up commit):** appliance and device models table (name, exact model, circuit, manual link from the Unit 4 manuals library) on the "Before the walls are closed" sheet; circuit 6 data wording says AFCI breaker.
 - **Why:** owner decisions relayed by the coordinator, 2026-12-08; the airlock test failed on the R13 Spanish files kept by the English-first rule.
 - **Bead:** unit4-3d4. **SHA:** the commit that contains this entry.
 
