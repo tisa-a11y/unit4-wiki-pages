@@ -301,9 +301,9 @@ class KitchenElectricalCableJacketBadgeTests(unittest.TestCase):
         html = (KE / "builder-en.html").read_text(encoding="utf-8")
         stripped = self.PILL_RE.sub("", html)
         self.assertTrue(any("no cable jacket badge" in p for p in self.audit(stripped, "en")))
-        wrong = html.replace('class="u4-wire-pill wire-white" data-circuit="9" data-jacket="white"', 'class="u4-wire-pill wire-yellow" data-circuit="9" data-jacket="yellow"')
+        wrong = html.replace('class="u4-wire-pill wire-white" data-circuit="8" data-jacket="white"', 'class="u4-wire-pill wire-yellow" data-circuit="8" data-jacket="yellow"')
         self.assertNotEqual(wrong, html)
-        self.assertTrue(any(p.startswith("#9: badge colour") for p in self.audit(wrong, "en")))
+        self.assertTrue(any(p.startswith("#8: badge colour") for p in self.audit(wrong, "en")))
 
     def test_onsite_route_strip_uses_the_same_badge(self):
         builder = (KE / "builder.js").read_text(encoding="utf-8")

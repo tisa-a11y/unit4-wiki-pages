@@ -5,6 +5,11 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-08 — Kitchen electrical Builder Plan R14 second pass, English (staged, not published)
+- **What:** plan data renumbered (kitchen 1 to 8, Rev R14); all counter outlets GFCI on LINE only, horizontal, set on site within limits; circuit 3 split (cable A in one 30 in row with 4 and 5; cable B bundled with 6 and 7 from the panel top, W1 to W2 level cut-over); no kitchen west or south attic box; circuit 8 straight up to a lighting box above the panel, split at the entry dimmers; fridge outlet at 78 in, 44 in; range cabinet box with protection left OPEN (GFCI outlet plus AFCI breaker, or AFCI/GFCI breaker); disposal left OPEN (option A or B); every new box plastic new-work, no metal-box bonding; foam pipe drawn; attic routing and fire-caulk notes; AFCI wording; cut lengths and takeoff updated. Builder English 26 pages, Guided English 18; Spanish left as at a92d311.
+- **Why:** owner decisions relayed by the coordinator, 2026-12-08.
+- **Bead:** unit4-3d4. **SHA:** the commit that contains this entry.
+
 ## 2026-12-08 — Kitchen electrical Builder Plan R14, English (staged, not published)
 - **What:** panel renumbered on every sheet (kitchen 1 to 8, others 9 to 14, spares 15 to 20); two stages; one pendant on the sink center on circuit 8; lights switched from two places with three-way recommended and box sizes; hood box shown as installed with the duct-strip check; future 240 V range Romex and empty EMT; two spare EMT from the panel; circuits 11 to 14 run to a capped attic box; Decisions heading fixed; footer Rev R14; k13 check non-blocking fixes. Builder and Guided Plan English rebuilt (24 and 19 pages); Spanish left as at a92d311.
 - **Why:** owner decisions relayed by root, 2026-12-08; Antigravity out of credit.

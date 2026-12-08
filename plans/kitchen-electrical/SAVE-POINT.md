@@ -1,6 +1,47 @@
 # Kitchen electrical plan: save point
 
-## Current state: R14 Builder Plan (2026-12-08, English only, staged for the owner's review)
+## Current state: R14 Builder Plan, second pass (2026-12-08, English only, staged for the owner's review)
+
+Author: root (Claude Opus 5.5). Branch `root/kitchen-electrical-r14-20261208`. First R14 commit `4533130` (pushed); this pass is the commit after it. Not published; the owner decides.
+
+| Edition | PDF | Pages | Notes |
+|---|---|---|---|
+| Builder Plan, English | `builder-en.pdf` | 26 | R14, rebuilt; every page rendered and looked at |
+| Guided Plan, English | `diy-en.pdf` | 18 | rebuilt because the shared sources changed; not reworked |
+| Builder and Guided Plan, Spanish | `builder-es.*`, `diy-es.*` | 24 / 20 | left exactly as at `a92d311` (R13). Owner rule: English only; Spanish is made at publishing |
+
+Applied in this pass (owner decisions relayed by the coordinator, 2026-12-08):
+- Plan data carries the new circuit numbers itself (kitchen 1 to 8, 9 attic furnace, 10 attic outlet, Stage 2 11 to 14, spares 15 to 20); `cn()` is identity; revision label "Rev R14".
+- Counter outlets: all six (E1, E2, S1, S2, W1, W2) are GFCI outlets wired on LINE only, pigtails carry power on, nothing on LOAD; all mounted horizontal, centered 44 in; positions set on site within the limits note on each counter wall sheet. S1 and S2 suggested at about 30 and 55 in on new blocking in the pie-safe cover wall.
+- Circuit 3 split at the panel with a pigtail. Cable A: one 30 in drilled row (shared with circuits 4 and 5) around the SE corner, under the pie-safe recess, up into S1 and S2. Cable B: straight up from the panel top with circuits 6 and 7 (one knockout with a three-cable connector, one top-plate hole, fire-caulked; derating stated), across the attic, straight down into W1; a second cable level at about 44 in behind the range to W2, nail plates on every stud.
+- No kitchen west or south attic box. Circuits 6 and 7 run unbroken from the panel, no attic splices.
+- Circuit 6: drops into a range cabinet box low in the right base cabinet (station 62, 12 in, set on site), then level at about 12 in to the plain TR outlet behind the range. Protection is OPEN (owner choice): (a) GFCI outlet in the cabinet box with a standard AFCI breaker, per the range maker's manual, or (b) AFCI/GFCI breaker with the cabinet box as a covered junction.
+- Circuit 8: one 14/2 from breaker 8 straight up to the lighting attic box directly above the panel (deep plastic, at least 30 cu in, three 5-port connectors); one 14/2 across the attic and down to the entry 2-gang box (two ordinary dimmers); two 14/2 back up, one to the main light, one to the pendant (87 in, 13 in out). No remotes or hubs. Lights connected after the outlet circuits; their in-wall cables are pulled before close-in.
+- Fridge: one recessed plain TR outlet about 78 in north of the SE corner, 44 in up, set on site behind the fridge near its north side.
+- Disposal: OPEN (owner choice): option A, a disposal with an air push button and one 1 1/4 in hole set at countertop templating (products named only as suggested), or option B, no disposal. Same rough-in; no wall switch. The fixed air-button hole at 90 in is no longer drawn.
+- Under-sink box: plastic deep 2-gang; the two circuit grounds join in one lever connector with a pigtail to each GFCI.
+- Boxes: every new box is a plastic new-work box nailed to a stud, joist or blocking; no metal-box bonding. Exceptions: the hood box (already installed, stays) and the future 240 V range box (metal, for the conduit ground). Old-work and lath-and-plaster wording removed, including the fish page.
+- Foam-insulated pipe drawn on the south wall (about 20 in from the SE corner, low run at about 22 in), estimated from photos; measure before drilling.
+- Attic routing note: walls straight up, down or level; attic along the joists or on a diagonal through drilled holes (middle of the joist, 2 in from the edges, at most a third of the depth, away from the ends); guard strips where cables lie on joist tops near the hatch; fasten within 12 in of boxes and every 4 1/2 ft; seal top-plate and fire-blocking holes with fire caulk.
+- Wording: "AFCI breaker" and "AFCI/GFCI breaker"; "GFCI outlet (Test and Reset buttons)" first time on a sheet; no "reset outlet".
+- Cut lengths and the materials takeoff updated (12/2 net 79.9 ft, 14/2 net 127.7 ft; attic boxes; lever connectors; plastic boxes; cable connector; nail plates).
+
+Checks run on this commit:
+
+| Check | Result |
+|---|---|
+| `python3 tools/check_print_sheets.py plans/kitchen-electrical/builder-en.html` | PRINT SHEETS PASS (0 findings) |
+| `python3 tools/build_kitchen_electrical_pdfs.py --playwright --check-figures` (to a scratch folder) | builder-en 0 figures with issues, diy-en 0; Spanish still fails (R13 files kept as they were) |
+| `python3 tools/fast_preflight.py` | ok, 34 scripts |
+| `unittest tests/test_unit4_feature_health.py tests/test_fast_preflight.py` | OK (8 skipped by design) |
+| `unittest tests/test_interactive_plan_readability.py` | OK |
+| `unittest tests/test_kitchen_electrical_public_airlock.py` | 12 pass, 1 error: `test_every_edition_prints_the_jacket_colour_on_every_route` raises KeyError 9 on `builder-es.html` and `diy-es.html` (R13 Spanish files still print circuit 9; the plan data now ends at 8). It needs the Spanish editions regenerated from R14, or the test limited to English while the English-only rule holds. Reported to the coordinator; not bypassed |
+| Node render of the onsite snapshot | no NaN or undefined |
+
+Not done: Spanish editions; the Guided Plan beyond what the shared sources force; plan packets (3 failures as at `a92d311`); the legacy renderer's free text; non-kitchen old-work boxes in the whole-unit data (rooms 11 and 12) left as they were.
+
+## Earlier state: R14 first pass (commit 4533130, superseded by the section above)
+
 
 Author: root (Claude Opus 5.5), taking over from Antigravity (out of credit). Branch `root/kitchen-electrical-r14-20261208`, from `a92d311`. Not published; the owner decides.
 
