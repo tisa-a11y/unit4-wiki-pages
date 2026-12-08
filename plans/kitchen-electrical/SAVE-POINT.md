@@ -2,7 +2,7 @@
 
 ## Current state: R14 Builder Plan, third pass (2026-12-08, English only, staged for the owner's review)
 
-Author: root (Claude Opus 5.5). Branch `root/kitchen-electrical-r14-20261208`. Commits `4533130` (first pass), `36b6b10` (second pass, described below), `323fa17` (this pass, pushed with the pre-push gate passing) and the commit after it (appliance and device models table). Not published; the owner decides.
+Author: root (Claude Opus 5.5). Branch `root/kitchen-electrical-r14-20261208`. Commits `4533130` (first pass), `36b6b10` (second pass, described below), `323fa17` (this pass, pushed with the pre-push gate passing) `f31f29b` (appliance and device models table, pushed) and the commit after it (specialist pack check). Not published; the owner decides.
 
 | Edition | PDF | Pages | Notes |
 |---|---|---|---|
@@ -17,6 +17,18 @@ Applied in this pass (owner decisions relayed by the coordinator, 2026-12-08):
 - The circuits 11 and 12 old-work boxes in the whole-unit data are left alone (owner).
 - Appliance and device models (Tisa, 2026-12-08): a table on the "Before the walls are closed" sheet replaces the two manual links. Name, exact model and manual link come only from the Unit 4 manuals library (`content/data/unit4-oem-manuals-index.json`); circuits come from the current plan data, never from the library's notes column. Rows: Viking VGCC5304BSS range, Zephyr ZSA-E30AS hood, Haier QJS15HYRFS fridge, dishwasher (model not chosen yet, open decision), InSinkErator Badger 5XP disposal and SinkTop STS-OO (option A only), Leviton GFTR2 (20 A) and GFTR1 (15 A, circuit 5 and option (a)), Lutron Maestro MSCL-VP153M dimmers, Eaton type BR breakers by circuit, Eaton BRP20L125G panel, Southwire MSB1G and MSBFAN boxes, WAGO 221. Open question printed on the sheet: the library's Lutron model also has a vacancy sensor while the plan says plain dimmers; confirm before buying.
 - Plan data: the last five "arc-fault" wordings for circuit 6 now say AFCI breaker.
+- Specialist pack check (pack `24f1d7ae0b21`, owner rule 2026-12-08: no electrical planning without the full specialist knowledge). Fixes to decided work:
+  - Range outlet horizontal: a vertical outlet is taller than the range maker's 4 3/8 in outlet zone (manual page 13).
+  - Fridge outlet: plain TR duplex on its 20 A circuit; a single outlet there must be 20 A (CEC 210.21(B)).
+  - Sink box 14 to 15 in, range cabinet box and circuit 6 level run 12 to 15 in: GFCI buttons inside the 15 to 48 in reach range (method, Layer 7 code test).
+  - Stapling: within 8 in of a 1-gang plastic box without clamps, 12 in of other boxes, every 4 1/2 ft, never more than two cables per staple; the three-cable bundle on a stacker or a staple listed for three (CEC 334.30, 314.17).
+  - At least 6 in of free wire in every box, 3 in past the front (CEC 300.14).
+  - Attic: guard strips on both sides, at least as tall as the cables (1x2 flat for one cable, on edge for the bundle); cables and boxes at least 1 1/2 in below the roof deck (CEC 300.4(E)).
+  - Corner drilling note (method, Layer 5) on the circuit 3 route sheet.
+  - Entry dimmers: of a type that can pair with a remote later without a hub (RUL-20261208-15); ganging rating and side fins.
+  - Ceiling lights: find joists from the attic, never cut one; JA8 lamps (Title 24).
+  - Pendant: the sink centre is settled at 87 in (RUL-20261208-14); "if the sink moves" wording removed.
+  - Range protection: open, with the recommendation (a) as the range maker's manual advises (RUL-20261208-23).
 
 Checks run on this commit:
 

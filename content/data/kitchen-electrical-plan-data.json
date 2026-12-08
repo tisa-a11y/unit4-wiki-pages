@@ -817,7 +817,7 @@
       "wall": "south",
       "datum_ref": "west_from_se_corner",
       "station_in": 76.0,
-      "aff_in": 14.0,
+      "aff_in": 15.0,
       "box_type": "Deep 2-gang plastic new-work box inside the sink base, nailed to a stud or blocking; two GFCI outlets on LINE, separate neutrals. Grounds: the two circuit grounds join in one lever connector with a pigtail to each GFCI ground screw.",
       "measure_boundary": "aff",
       "provenance": "plan-derived placement HOLD",
@@ -880,7 +880,7 @@
       "wall": "west",
       "datum_ref": "north_from_south_step_corner",
       "station_in": 62.0,
-      "aff_in": 12.0,
+      "aff_in": 15.0,
       "box_type": "Deep 1-gang plastic new-work box, low on the back wall of the right 18 in base cabinet (north of the range), clear of the drawers, reachable with the door open. Owner choice, open: (a) GFCI outlet, feed on LINE, the cable to RG-1 on LOAD, with a standard AFCI breaker (range maker's manual: GFCI as the receptacle type; GFCI breaker not recommended); or (b) covered junction with a dual-function breaker. Same rough-in.",
       "measure_boundary": "aff",
       "provenance": "owner decision 2026-12-08 (right base; left base has the gas connection)",
@@ -1079,7 +1079,7 @@
       "attic_cable_guard_strip_note": "Ordinary 1x2 x 8 ft wood furring lumber (3/4 in x 1-1/2 in actual, #8 x 1-1/2 in to 2 in wood screws into ceiling joists, ZERO roof screws): raised physical barriers along both sides of exposed Kitchen #2/#3/#5/#6/#7/#8/#9 attic NM-B runs within 72 in of hatches & across joist tops (CEC 334.23 / 320.23(A)); installed guard height MUST be >= cable height (3/4 in flat single; 1-1/2 in on-edge/stacked crossings) while NM-B jacket provides electrical insulation.",
       "future_240v_range_metal_4in_square_box_with_cover": "1: stays metal so the empty 1 in EMT can be grounded once it carries wire",
       "box_policy": "Every box put in is a plastic new-work box nailed to a stud, joist or blocking; grounds join in a lever connector with a pigtail to each device; no metal-box bonding. Exceptions: the hood box (already installed, stays as it is) and the future 240 V range box (metal, for the conduit ground).",
-      "steel_nail_plates_note": "Steel nail plates on every stud crossed by the 30 in sink-wall row, the 44 in W1 to W2 cut-over and the 12 in circuit 6 run on the range wall; count on site.",
+      "steel_nail_plates_note": "Steel nail plates on every stud crossed by the 30 in sink-wall row, the 44 in W1 to W2 cut-over and the 15 in circuit 6 run on the range wall; count on site.",
       "range_cabinet_box_device_rg_cab": "Owner choice, open: (a) one 15A TR GFCI outlet, or (b) a blank cover as a covered junction",
       "plastic_snap_in_cable_connectors_panel": "10, one per knockout. Top: 1 for circuit 3 cable B with 6 and 7, 1 for circuit 8, 4 for circuits 11 to 14, 1 for the 6/3 future range cable. Bottom: 1 for circuit 3 cable A with 4 and 5, 1 each for circuits 1 and 2. 12 if the connectors on hand are listed for fewer than three cables (each bundle then uses two side-by-side knockouts).",
       "plastic_snap_in_cable_connectors_boxes": "One per used knockout on any box without built-in cable clamps; count on site."
@@ -1527,7 +1527,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 7, across the attic with them, then down the stud bay of the right base cabinet (north of the range) into the cabinet box RG-CAB, low on the cabinet back wall. From there it runs low and level, about 12 in AFF, through holes drilled in the middle of each stud with a steel nail plate on every stud, then down to RG-1, the plain TR outlet behind the range (33 in from the south step, 3 in AFF). Protection owner choice, open: (a) GFCI outlet in the cabinet box with a standard AFCI breaker, or (b) dual-function breaker with the cabinet box as a covered junction. Same rough-in.",
+      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 7, across the attic with them, then down the stud bay of the right base cabinet (north of the range) into the cabinet box RG-CAB, low on the cabinet back wall. From there it runs low and level, about 15 in AFF, through holes drilled in the middle of each stud with a steel nail plate on every stud, then down to RG-1, the plain TR outlet behind the range (33 in from the south step, 3 in AFF). Protection owner choice, open: (a) GFCI outlet in the cabinet box with a standard AFCI breaker, or (b) dual-function breaker with the cabinet box as a covered junction. Same rough-in.",
       "es": "Línea dedicada 14/2 Blanco: sube directo por la parte alta del Subtablero con el cable B del circuito 3 y el circuito 7, cruza el ático con ellos y baja por el hueco del gabinete derecho (al norte de la estufa) a la caja RG-CAB, abajo en el fondo del gabinete. De ahí va bajo y a nivel, a unas 12 pulg., por orificios a la mitad de cada montante con placa de acero en cada uno, y baja a RG-1, el contacto TR sencillo detrás de la estufa (33 pulg. del entrante sur, 3 pulg.). Protección: decisión de la propietaria, abierta.",
       "waypoints": [
         [
@@ -2007,7 +2007,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 7, across the attic with them, then down the stud bay of the right base cabinet (north of the range) into the cabinet box RG-CAB, low on the cabinet back wall. From there it runs low and level, about 12 in AFF, through holes drilled in the middle of each stud with a steel nail plate on every stud, then down to RG-1, the plain TR outlet behind the range (33 in from the south step, 3 in AFF). Protection owner choice, open: (a) GFCI outlet in the cabinet box with a standard AFCI breaker, or (b) dual-function breaker with the cabinet box as a covered junction. Same rough-in.",
+      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 7, across the attic with them, then down the stud bay of the right base cabinet (north of the range) into the cabinet box RG-CAB, low on the cabinet back wall. From there it runs low and level, about 15 in AFF, through holes drilled in the middle of each stud with a steel nail plate on every stud, then down to RG-1, the plain TR outlet behind the range (33 in from the south step, 3 in AFF). Protection owner choice, open: (a) GFCI outlet in the cabinet box with a standard AFCI breaker, or (b) dual-function breaker with the cabinet box as a covered junction. Same rough-in.",
       "es": "Línea dedicada 14/2 Blanco: sube directo por la parte alta del Subtablero con el cable B del circuito 3 y el circuito 7, cruza el ático con ellos y baja por el hueco del gabinete derecho (al norte de la estufa) a la caja RG-CAB, abajo en el fondo del gabinete. De ahí va bajo y a nivel, a unas 12 pulg., por orificios a la mitad de cada montante con placa de acero en cada uno, y baja a RG-1, el contacto TR sencillo detrás de la estufa (33 pulg. del entrante sur, 3 pulg.). Protección: decisión de la propietaria, abierta.",
       "waypoints": [
         [
