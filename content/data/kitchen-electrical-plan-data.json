@@ -939,10 +939,10 @@
       "measure_boundary": "aff",
       "provenance": "owner-locked",
       "crew_note_en": "Immediately on right entering from hallway (6 in west of NE corner, clear of 29-1/2 in hall opening).",
-      "crew_note_es": "Entrando del pasillo a mano derecha (6 pulg. desde la esquina NE): atenuador de la luz principal y atenuador de los colgantes del fregadero.",
+      "crew_note_es": "Entrando del pasillo a mano derecha (6 pulg. desde la esquina NE): atenuador de la luz principal y atenuador del colgante del fregadero.",
       "project_box_capacity_target_cuin": 24,
-      "box_fill_basis": "Project box-fill checker (unit4-electrical-specialist, cec_box_fill_and_clearance_check.py box-fill --c14 6 --yokes 2 --egcs 3 --largest-egc-awg 14 --clamps 1): 24.0 cu in required for three 14/2 cables (feed, main light, pendants), two dimmer yokes, grounds and internal clamps.",
-      "decision": "Two LED dimmers: gang 1 main kitchen ceiling light, gang 2 the two sink pendants (owner, 2026-12-06 16:33 PT; RUL-20261206-24). No under-cabinet lighting (owner, 2026-12-06 16:34 PT; RUL-20261206-25)."
+      "box_fill_basis": "Project box-fill checker (unit4-electrical-specialist, cec_box_fill_and_clearance_check.py box-fill --c14 6 --yokes 2 --egcs 3 --largest-egc-awg 14 --clamps 1): 24.0 cu in required for three 14/2 cables (feed, main light, pendant), two dimmer yokes, grounds and internal clamps.",
+      "decision": "Two LED dimmers: gang 1 main kitchen ceiling light, gang 2 the one pendant over the sink (one pendant: owner, 2026-12-08). Plain dimmers: no hub, no remote, no pairing, no sensor; model open. No under-cabinet lighting (owner, 2026-12-06 16:34 PT; RUL-20261206-25)."
     },
     {
       "id": "L1-MAIN",
@@ -2585,7 +2585,7 @@
       "est_cut_length_ft": 66,
       "est_cut_length_basis": "Plan estimate: Dining Subpanel straight up to the lighting attic box above the panel, 7 ft; box across the attic and down the north wall to the entry dimmer box, 17 ft; dimmer box back up and on a diagonal through the joists to the main light, 15 ft, and to the pendant, 20 ft. Each includes 12 in of makeup at both ends. Measure on site before cutting.",
       "mud_ring_or_box": "Deep 2-gang plastic new-work box; 24.0 cu in required by the project box-fill checker; confirm marked volume and actual fill.",
-      "yoke_termination": "2x Dimmers -> Main Light, Sink Pendants",
+      "yoke_termination": "2x Dimmers -> Main Light, Sink Pendant",
       "sharpie_tag_en": "#8 LT KITCHEN 2 DIMMERS & CEILING LIGHTS",
       "sharpie_tag_es": "#8 LT 2 ATENUADORES Y LUCES COCINA"
     },

@@ -1,6 +1,22 @@
 # Kitchen electrical plan: save point
 
-## Current state: R14 by crew go, go 0 to go 4 (2026-12-08, English only, staged, local commit, not pushed)
+## Current state: R14 by crew go, go 0 to go 4 and go 6 to go 8 (2026-12-08, English only, staged, local commits, not pushed)
+
+Go 6 to go 8 added on top of go 4 (go 5, kitchen lights, is built by another session in its own worktree; this branch prints only "kitchen lights: see go 5" in go 6 to go 8).
+
+| Edition | PDF | Pages | Per go |
+|---|---|---|---|
+| Builder Plan, English | `builder-en.pdf` | 19 | go 0: 1-2 · go 1: 3-5 · go 2: 6-7 · go 3: 8-11 · go 4: 12-15 · go 6: 16 · go 7: 17 · go 8: 18-19 |
+| Guided Plan, English | `diy-en.pdf` | 17 | go 0: 1-2 · go 1: 3-4 · go 2: 5-6 · go 3: 7-10 · go 4: 11-13 · go 6: 14 · go 7: 15 · go 8: 16-17 |
+
+- Go 6, before the walls close: one check table by wall (panel, fridge wall, south wall, range wall, attic), checks for every wall, the photo record, what stops the cover. One page in each plan (a second page would be near-empty).
+- Go 7, devices after close-in: one table for every device (device, circuit, what goes in, connection: LINE only, pigtail, or grounds joined, anything unusual), then the breakers and the tests. One page in each plan.
+- Go 8: decided list, open owner choices in short, models and manuals, cable takeoff per circuit (plan lengths, totals with 15% waste), parts count for circuits 1 to 7. Builder 2 pages, Guided 2 (models and manuals; cable and parts takeoff).
+- Attic hole wording (coordinator, matching electrical/SPEC.md): 1 in holes for the bundle (3/4 in for one cable), never wider than a third of the joist depth.
+
+Checks on this commit: check_print_sheets PASS (0) on both English files; figure check 0 issues on both; `fast_preflight.py` ok; the four test files OK (37 tests, 8 skipped by environment). Every go 6 to go 8 page rendered and looked at.
+
+## Earlier state: R14 by crew go, go 0 to go 4 (commit 9dc57c8, superseded by the section above)
 
 Go 4, the west range wall, added on top of go 0 to go 3, with the oversight fixes to go 0 to go 3. Order now (coordinator, 2026-12-08): go 0 start, go 1 Dining Subpanel, go 2 fridge wall, go 3 south wall (sink), go 4 west range wall, go 5 kitchen lights (separate pages, another session), go 6 before the walls close, go 7 devices after close-in, go 8 decisions, models and manuals, cable takeoff.
 

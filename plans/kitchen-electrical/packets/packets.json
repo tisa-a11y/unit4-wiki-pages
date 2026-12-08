@@ -17,7 +17,7 @@
       "es": "plans/kitchen-electrical/builder-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 15
+        "en": 19
       }
     },
     "diy": {
@@ -27,7 +27,7 @@
       "es": "plans/kitchen-electrical/diy-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 13
+        "en": 17
       }
     }
   },
@@ -36,9 +36,9 @@
     {
       "key": "K-0",
       "source": "builder",
-      "titleEn": "Go 0 · Start (Builder Plan)",
+      "titleEn": "Go 0 · Start",
       "titleEs": "Go 0 · Start",
-      "noteEn": "For the electrician. Before any drilling: what you are building, the corner, the floor reference and the boxes.",
+      "noteEn": "For the electrician.",
       "noteEs": "",
       "sheets": [
         "go0-start",
@@ -51,9 +51,9 @@
     {
       "key": "K-1",
       "source": "builder",
-      "titleEn": "Go 1 · Dining Subpanel (Builder Plan)",
+      "titleEn": "Go 1 · Dining Subpanel",
       "titleEs": "Go 1 · Dining Subpanel",
-      "noteEn": "For the electrician. The panel layout first: breaker spaces, where each cable leaves, the circuit 3 split, Stage 2 and the spare conduits.",
+      "noteEn": "For the electrician.",
       "noteEs": "",
       "sheets": [
         "go1-layout",
@@ -67,9 +67,9 @@
     {
       "key": "K-2",
       "source": "builder",
-      "titleEn": "Go 2 · Fridge wall (Builder Plan)",
+      "titleEn": "Go 2 · Fridge wall",
       "titleEs": "Go 2 · Fridge wall",
-      "noteEn": "For the electrician. East 1, East 2 and the fridge outlet; circuits 1 and 2.",
+      "noteEn": "For the electrician.",
       "noteEs": "",
       "sheets": [
         "go2-boxes",
@@ -82,9 +82,9 @@
     {
       "key": "K-3",
       "source": "builder",
-      "titleEn": "Go 3 · South wall (sink) (Builder Plan)",
+      "titleEn": "Go 3 · South wall (sink)",
       "titleEs": "Go 3 · South wall (sink)",
-      "noteEn": "For the electrician. Cable A, 4 and 5 on the drilled row, through the SE corner, the sink wall boxes.",
+      "noteEn": "For the electrician.",
       "noteEs": "",
       "sheets": [
         "go3-boxes",
@@ -99,9 +99,9 @@
     {
       "key": "K-4",
       "source": "builder",
-      "titleEn": "Go 4 · West range wall (Builder Plan)",
+      "titleEn": "Go 4 · West range wall",
       "titleEs": "Go 4 · West range wall",
-      "noteEn": "For the electrician. Cable B, 6 and 7 as one bundle across the attic; the range wall boxes and the empty conduit.",
+      "noteEn": "For the electrician.",
       "noteEs": "",
       "sheets": [
         "go4-boxes",
@@ -114,11 +114,54 @@
       }
     },
     {
+      "key": "K-6",
+      "source": "builder",
+      "titleEn": "Go 6 · Before the walls close",
+      "titleEs": "Go 6 · Before the walls close",
+      "noteEn": "For the electrician.",
+      "noteEs": "",
+      "sheets": [
+        "go6-check"
+      ],
+      "pages": {
+        "en": 2
+      }
+    },
+    {
+      "key": "K-7",
+      "source": "builder",
+      "titleEn": "Go 7 · Devices after close-in",
+      "titleEs": "Go 7 · Devices after close-in",
+      "noteEn": "For the electrician.",
+      "noteEs": "",
+      "sheets": [
+        "go7-devices"
+      ],
+      "pages": {
+        "en": 2
+      }
+    },
+    {
+      "key": "K-8",
+      "source": "builder",
+      "titleEn": "Go 8 · Decisions, models and takeoff",
+      "titleEs": "Go 8 · Decisions, models and takeoff",
+      "noteEn": "For the electrician.",
+      "noteEs": "",
+      "sheets": [
+        "go8-decisions",
+        "go8-takeoff"
+      ],
+      "pages": {
+        "en": 3
+      }
+    },
+    {
       "key": "G-0",
       "source": "diy",
-      "titleEn": "Go 0 · Start (Guided Plan)",
+      "titleEn": "Go 0 · Start",
       "titleEs": "Go 0 · Start",
-      "noteEn": "To follow on site, step by step. Before any drilling: what you are building, the corner, the floor reference and the boxes.",
+      "noteEn": "To follow on site.",
       "noteEs": "",
       "sheets": [
         "g-go0-design",
@@ -131,9 +174,9 @@
     {
       "key": "G-1",
       "source": "diy",
-      "titleEn": "Go 1 · Dining Subpanel (Guided Plan)",
+      "titleEn": "Go 1 · Dining Subpanel",
       "titleEs": "Go 1 · Dining Subpanel",
-      "noteEn": "To follow on site, step by step. The panel layout first: breaker spaces, where each cable leaves, the circuit 3 split, Stage 2 and the spare conduits.",
+      "noteEn": "To follow on site.",
       "noteEs": "",
       "sheets": [
         "g-go1-panel",
@@ -146,9 +189,9 @@
     {
       "key": "G-2",
       "source": "diy",
-      "titleEn": "Go 2 · Fridge wall (Guided Plan)",
+      "titleEn": "Go 2 · Fridge wall",
       "titleEs": "Go 2 · Fridge wall",
-      "noteEn": "To follow on site, step by step. East 1, East 2 and the fridge outlet; circuits 1 and 2.",
+      "noteEn": "To follow on site.",
       "noteEs": "",
       "sheets": [
         "g-go2-boxes",
@@ -161,9 +204,9 @@
     {
       "key": "G-3",
       "source": "diy",
-      "titleEn": "Go 3 · South wall (sink) (Guided Plan)",
+      "titleEn": "Go 3 · South wall (sink)",
       "titleEs": "Go 3 · South wall (sink)",
-      "noteEn": "To follow on site, step by step. Cable A, 4 and 5 on the drilled row, through the SE corner, the sink wall boxes.",
+      "noteEn": "To follow on site.",
       "noteEs": "",
       "sheets": [
         "g-go3-plan",
@@ -178,9 +221,9 @@
     {
       "key": "G-4",
       "source": "diy",
-      "titleEn": "Go 4 · West range wall (Guided Plan)",
+      "titleEn": "Go 4 · West range wall",
       "titleEs": "Go 4 · West range wall",
-      "noteEn": "To follow on site, step by step. Cable B, 6 and 7 as one bundle across the attic; the range wall boxes and the empty conduit.",
+      "noteEn": "To follow on site.",
       "noteEs": "",
       "sheets": [
         "g-go4-plan",
@@ -189,6 +232,49 @@
       ],
       "pages": {
         "en": 4
+      }
+    },
+    {
+      "key": "G-6",
+      "source": "diy",
+      "titleEn": "Go 6 · Before the walls close",
+      "titleEs": "Go 6 · Before the walls close",
+      "noteEn": "To follow on site.",
+      "noteEs": "",
+      "sheets": [
+        "g-go6-check"
+      ],
+      "pages": {
+        "en": 2
+      }
+    },
+    {
+      "key": "G-7",
+      "source": "diy",
+      "titleEn": "Go 7 · Devices after close-in",
+      "titleEs": "Go 7 · Devices after close-in",
+      "noteEn": "To follow on site.",
+      "noteEs": "",
+      "sheets": [
+        "g-go7-devices"
+      ],
+      "pages": {
+        "en": 2
+      }
+    },
+    {
+      "key": "G-8",
+      "source": "diy",
+      "titleEn": "Go 8 · Decisions, models and takeoff",
+      "titleEs": "Go 8 · Decisions, models and takeoff",
+      "noteEn": "To follow on site.",
+      "noteEs": "",
+      "sheets": [
+        "g-go8-models",
+        "g-go8-takeoff"
+      ],
+      "pages": {
+        "en": 3
       }
     }
   ],
