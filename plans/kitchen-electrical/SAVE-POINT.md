@@ -1,6 +1,46 @@
 # Kitchen electrical plan: save point
 
-## Current state: R13 Builder Plan clean-up (2026-12-08, staged for the owner's review)
+## Current state: R14 Builder Plan (2026-12-08, English only, staged for the owner's review)
+
+Author: root (Claude Opus 5.5), taking over from Antigravity (out of credit). Branch `root/kitchen-electrical-r14-20261208`, from `a92d311`. Not published; the owner decides.
+
+| Edition | PDF | Pages | Notes |
+|---|---|---|---|
+| Builder Plan, English | `builder-en.pdf` | 24 | R14, rebuilt |
+| Guided Plan, English | `diy-en.pdf` | 19 | rebuilt only because the shared sources changed; not reworked |
+| Builder and Guided Plan, Spanish | `builder-es.*`, `diy-es.*` | 24 / 20 | left exactly as at `a92d311` (R13). Owner rule 2026-12-08: build English only until the plan is fixed; Spanish is made at publishing |
+
+Applied in R14 (owner decisions given to root, 2026-12-08):
+- Panel renumbering, printed numbers only. Kitchen: old 1 is 1 (east counter), 4 is 2 (fridge), 2 is 3 (south and west counters), 5 is 4 (dishwasher), 6 is 5 (disposal), 7 is 6 (range), 8 is 7 (hood), 9 is 8 (lights). Others: 15 is 9 (attic furnace) and 16 is 10 (attic service outlet), both HVAC; 10 is 11 (living and bedroom outlets); 17 is 12 (dining and hallway outlets); 13 bathroom; 14 laundry closet outlet; 15 to 20 spare. The plan data keeps its old internal ids (`sp`, `space`); the map is `CIRCUIT` / `cn()` in `artwork.js`. Breakers, cables and loads unchanged.
+- Two stages: Stage 1 kitchen circuits 1 to 7 and the kitchen lights on 8, wired and connected; Stage 2 the rest, connect later. Printed on sheet 1, the panel sheet and the Decisions page.
+- Pendant: ONE pendant on circuit 8, centered on the sink, 87 in west of the inside SE corner, 13 in out from the finished south wall, shade bottom 68 in above the finished floor; moves with the sink center (owner decision relayed by the coordinator; supersedes the two-pendant briefs). Plan data `T1-T2-T3` now holds one station, `offset_from_south_wall_in` 13 and `shade_bottom_aff_in` 68; takeoff `ceiling_light_boxes` 4 changed to 2.
+- Lights switch from two places (both groups). Open item 2: three-way recommended (3-way dimmer at the entry and a 3-way switch at a second 2-gang box per group, one 14/3 per group; entry box at least 36 cubic inches, second box at least 24); wireless remote is the other option. Two dimmers only. No under-cabinet lighting.
+- Hood supply box: shown as already installed at its scheduled position (35 1/4 in, 84 1/2 in), with the on-site check that its edges clear the 30 to 36 in duct strip; the duct strip is now drawn from the hood top (about 82 in). The dry-hung hood step is gone.
+- Future 240 V range: 6/3 Romex from the panel up to its own attic junction box, capped, no breaker; one empty 1 in EMT down the range wall to a covered 4 in square box at 24 in from the south step, 2 3/8 in up, inside the range maker's low zone (manual p13), pull string, labeled. 6/3 is the author's sizing for a 50 A range; the electrician confirms.
+- Panel sheet: two spare 1 in EMT from the panel top to the attic with pull strings; circuits 11 to 14 Romex up to one attic junction box, capped, not connected.
+- Decisions page heading: "Each open item says whether the sheets draw it"; each open item carries a drawn / not drawn line. Open items now: 1 range outlet protection, 2 second switch spot wiring, 3 south wall route, 4 north wall and step wall outlets (owner question). The lighting attic box spot moved out of the open list (it is a field placement, stated on the attic box sheet).
+- Footer: "Rev R14" (constant `REV` in `builder.js`; the plan data `revision` field still says R9.4 and is not printed).
+- k13 check non-blocking items: box type and size column on the connections sheet; air button printed as a counter hole with an air tube; switched-cable legend only on the circuit 8 page; entry dimmer label no longer clipped; circuit 3 feed crossing drawn as a crossing; wiring-sheet wording rewritten; "circuits 9" gone.
+- Owner correction: the SE corner upper and the 30 in east upper are decided. Plan data `opt-upper-east` status `locked` (was `provisional_optional`). Neither upper is drawn on these sheets.
+- The onsite page's embedded snapshot (`render-editions.cjs` pick lists) now carries the hood height fields and the pendant offset and shade height, which the R14 sheets read.
+- Fractions print with a non-breaking space so a whole number and its fraction never split across lines.
+
+Checks run on this commit:
+
+| Check | Result |
+|---|---|
+| `python3 tools/check_print_sheets.py plans/kitchen-electrical/builder-en.html` | PRINT SHEETS PASS (0 findings) |
+| `python3 tools/build_kitchen_electrical_pdfs.py --playwright --check-figures` (to a scratch folder) | builder-en 0 figures with issues, diy-en 0. The Spanish files still fail (4 and 3) because they are the R13 files kept as they were |
+| `python3 tools/fast_preflight.py` | ok, 34 scripts |
+| `python3 -m unittest tests/test_kitchen_electrical_public_airlock.py` | 13 pass |
+| `python3 -m unittest tests/test_interactive_plan_readability.py` | pass |
+| `python3 -m unittest tests/test_unit4_feature_health.py` | pass (8 skipped by design) |
+| `python3 -m unittest tests/test_plan_packets.py` | 3 failures, the same 3 as at `a92d311` (packets not rebuilt since R12) |
+| Every page of `builder-en.pdf` rendered to PNG and looked at | no overlap or clipping found |
+
+Not done here: Spanish editions; packets (stale since R12); Guided Plan rework; the interactive page's option toggles still list the old two-pendant and three-light modes; `diy-en` still fails the print-sheet check with repeated sentences and one equals chain, as before R14.
+
+## Earlier state: R13 Builder Plan clean-up (superseded by R14 above)
 
 Author: Antigravity Unit 4 Secondary PM (`ag-unit4-pm2-macbook`, Claude Opus 5.5 seat). Bead `unit4-3d4`. Branch `feat/electrical-two-counters-no-smoke-lv-20261207`. Not published; the owner decides.
 

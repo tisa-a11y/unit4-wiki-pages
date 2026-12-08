@@ -128,7 +128,7 @@
         "optional_uppers": [
           {
             "id": "opt-upper-east",
-            "status": "provisional_optional",
+            "status": "locked",
             "start_in": 0.0,
             "end_in": 54.0,
             "aff_bottom_in": 55.125,
@@ -948,20 +948,16 @@
       "wall": "ceiling",
       "datum_ref": "west_from_se_corner_and_north_from_south_wall",
       "stations_from_se_in": [
-        75,
-        99
+        87
       ],
-      "alt_two_pendants_in": [
-        75.0,
-        99.0
-      ],
-      "offset_from_south_wall_in": null,
-      "box_type": "Two sink pendants; centers from common SE zero. Confirm setback at the window before ceiling cut.",
+      "offset_from_south_wall_in": 13,
+      "shade_bottom_aff_in": 68,
+      "box_type": "One pendant ceiling box centered on the sink; moves with the sink center.",
       "measure_boundary": "wall_to_wall",
-      "provenance": "to_confirm_option",
-      "crew_note_en": "Two pendants; 75 and 99 inches west of SE. Verify support, field sink/window center and perpendicular setback.",
-      "crew_note_es": "Dos colgantes a 75 y 99 pulgadas O de SE. Verificar soporte, eje real y retiro al muro sur.",
-      "selected_mode": "two_pendants_sink"
+      "provenance": "owner decision 2026-12-08 (one pendant on the sink center)",
+      "crew_note_en": "One pendant, 87 inches west of the SE corner on the sink center, 13 inches out from the finished south wall; shade bottom 68 inches above the finished floor. If the sink moves, the pendant moves with the sink center.",
+      "crew_note_es": "Un colgante a 87 pulgadas al oeste de la esquina SE, en el eje del fregadero, a 13 pulgadas del muro sur terminado; parte baja de la pantalla a 68 pulgadas sobre el piso terminado. Si el fregadero se mueve, el colgante se mueve con el eje del fregadero.",
+      "selected_mode": "one_pendant_sink_center"
     }
   ],
   "horizontal_bore_bands_aff_in": {
@@ -1049,7 +1045,7 @@
       "two_gang_deep_sink_base_box_dw_gd": 1,
       "pneumatic_sink_deck_air_switch_kit_gd": 1,
       "two_gang_entry_switch_box": 1,
-      "ceiling_light_boxes": 4,
+      "ceiling_light_boxes": 2,
       "ja8_dimmers_plus_wireless_remote": "2 dimmers + 1 wireless sink remote",
       "eaton_br_kitchen_breakers_rev_r9_option2": {
         "BRN120A1CS_20A_dual_function": 1,
@@ -2827,7 +2823,7 @@
         "Range template, hood manual, finish sample and tape",
         "Tape, ceiling templates, switch and dimmer dimensions",
         "Attic plan, circuit labels and tape",
-        "Inspect: tape, light, mirror or borescope; thread: nonconductive rods and pull line. After clearing the entry: suitable drill and short bit for the framing. Outlet opening: Fein receptacle cutout on an oscillating tool.",
+        "Tape, flashlight and a mirror or a small camera on a cable. Fish rods and pull line. Drill with a short bit for the top plate. Oscillating tool with an outlet-cutting blade.",
         "Circuit labels, marked device, manufacturer sheet and verified meter",
         "Circuit list, labels, pencil and measurement record"
       ],
@@ -2839,7 +2835,7 @@
         "Plantilla de estufa, manual de campana, muestra de acabado y cinta",
         "Cinta, plantillas de plafón y medidas de apagadores y atenuadores",
         "Plano del ático, etiquetas y cinta",
-        "Inspección: cinta, lámpara y espejo o cámara; tendido: varillas no conductoras e hilo guía. Tras verificar la entrada: taladro y broca corta para la solera. Abertura del contacto: accesorio Fein para contactos en herramienta oscilante.",
+        "Cinta, lámpara y un espejo o una cámara pequeña con cable. Guías y cordón. Taladro con broca corta para la solera. Herramienta oscilante con hoja para cortar contactos.",
         "Etiquetas, dispositivo rotulado, instructivo y medidor comprobado",
         "Lista de circuitos, etiquetas, lápiz y registro de medidas"
       ],
@@ -2851,7 +2847,7 @@
         "Шаблон плиты, инструкция вытяжки, образец отделки и рулетка",
         "Рулетка, шаблоны потолочных точек и размеры диммеров",
         "Чердачный план, бирки и рулетка",
-        "Осмотр: рулетка, фонарь, зеркало или эндоскоп; протяжка: диэлектрические прутки и шнур. Для проверенного ввода — дрель и короткое сверло. Вырез под розетку: насадка Fein на осциллирующем инструменте.",
+        "",
         "Бирки, устройство с маркировкой, инструкция и проверенный прибор",
         "Список цепей, бирки, карандаш, журнал замеров"
       ]
@@ -3193,8 +3189,8 @@
           "ru": "Разметьте две группы света"
         },
         "where": {
-          "en": "Stand at the hall entry facing north. Mark the two-dimmer box from the northeast corner, then identify the main light and the pair of sink pendants.",
-          "es": "Desde el pasillo mira al norte. Marca la caja de dos atenuadores desde la esquina noreste. Identifica la luz principal y el par de colgantes.",
+          "en": "Stand at the hall entry facing north. Mark the two-dimmer box from the northeast corner, then identify the main light and the pendant over the sink.",
+          "es": "Desde el pasillo mira al norte. Marca la caja de dos atenuadores desde la esquina noreste. Identifica la luz principal y el colgante sobre el fregadero.",
           "ru": "У входа встаньте лицом на север. От северо-восточного угла отметьте коробку двух диммеров, затем основной свет и два подвеса."
         },
         "grab": {
@@ -3212,8 +3208,8 @@
           {
             "id": "ke-lights",
             "focus": "kitchen",
-            "en": "Stand at the hall entry facing north. Mark the two-dimmer box from the northeast corner, then identify the main light and the pair of sink pendants.",
-            "es": "Desde el pasillo mira al norte. Marca la caja de dos atenuadores desde la esquina noreste. Identifica la luz principal y el par de colgantes.",
+            "en": "Stand at the hall entry facing north. Mark the two-dimmer box from the northeast corner, then identify the main light and the pendant over the sink.",
+            "es": "Desde el pasillo mira al norte. Marca la caja de dos atenuadores desde la esquina noreste. Identifica la luz principal y el colgante sobre el fregadero.",
             "ru": "У входа встаньте лицом на север. От северо-восточного угла отметьте коробку двух диммеров, затем основной свет и два подвеса."
           }
         ],
@@ -3228,8 +3224,8 @@
           "ru": "До вырезки проверьте центры и отступ подвесов от окна и мойки, выбранные диммеры и объём коробки."
         },
         "instruction": {
-          "en": "Stand at the hall entry facing north. Mark the two-dimmer box from the northeast corner, then identify the main light and the pair of sink pendants.",
-          "es": "Desde el pasillo mira al norte. Marca la caja de dos atenuadores desde la esquina noreste. Identifica la luz principal y el par de colgantes.",
+          "en": "Stand at the hall entry facing north. Mark the two-dimmer box from the northeast corner, then identify the main light and the pendant over the sink.",
+          "es": "Desde el pasillo mira al norte. Marca la caja de dos atenuadores desde la esquina noreste. Identifica la luz principal y el colgante sobre el fregadero.",
           "ru": "У входа встаньте лицом на север. От северо-восточного угла отметьте коробку двух диммеров, затем основной свет и два подвеса."
         },
         "field_trap": {
@@ -3318,62 +3314,62 @@
         "jump_step": "fish",
         "photo_gate": false,
         "title": {
-          "en": "Fish the cable into the outlet opening",
-          "es": "Guía el cable hasta la abertura del contacto",
-          "ru": "Подведите кабель к вырезу розетки"
+          "en": "Fish cable into a closed wall",
+          "es": "Pasa el cable por un muro cerrado",
+          "ru": "Протяжка кабеля в закрытой стене"
         },
         "where": {
-          "en": "Start in the room. Tape the desired faceplate center from the actual retained casing or trim and the floor datum. Transfer that location from a fixed wall return visible on both levels; account for finish and partition offsets. Confirm the same bay by inspection from the device opening and above.",
-          "es": "Empieza en el cuarto. Marca el centro de la placa desde la moldura real y el nivel del piso. Trasládalo desde un encuentro de muros identificable en ambos niveles, considerando el espesor del acabado y el desfase del muro. Confirma el mismo hueco desde la abertura y arriba.",
-          "ru": "Начните в комнате. Отметьте центр накладки от сохранившегося наличника или отделки и отметки пола. Перенесите привязку от общего угла стен с учётом толщины отделки и смещения перегородки. Сверьте одну и ту же ячейку через вырез и сверху."
+          "en": "Use this page only where a wall is already closed, with lath and plaster or new drywall. On open stud walls, run the cable straight through the studs.",
+          "es": "Usa esta página solo donde el muro ya está cerrado, con listón y yeso o tablaroca nueva. En muros con montantes abiertos, pasa el cable directo por los montantes.",
+          "ru": "Только для закрытых стен."
         },
         "grab": {
           "en": [
-            "Inspect: tape, light, mirror or borescope; thread: nonconductive rods and pull line. After clearing the entry: suitable drill and short bit for the framing. Outlet opening: Fein receptacle cutout on an oscillating tool."
+            "Tape, flashlight and a mirror or a small camera on a cable. Fish rods and pull line. Drill with a short bit for the top plate. Oscillating tool with an outlet-cutting blade."
           ],
           "es": [
-            "Inspección: cinta, lámpara y espejo o cámara; tendido: varillas no conductoras e hilo guía. Tras verificar la entrada: taladro y broca corta para la solera. Abertura del contacto: accesorio Fein para contactos en herramienta oscilante."
+            "Cinta, lámpara y un espejo o una cámara pequeña con cable. Guías y cordón. Taladro con broca corta para la solera. Herramienta oscilante con hoja para cortar contactos."
           ],
           "ru": [
-            "Осмотр: рулетка, фонарь, зеркало или эндоскоп; протяжка: диэлектрические прутки и шнур. Для проверенного ввода — дрель и короткое сверло. Вырез под розетку: насадка Fein на осциллирующем инструменте."
+            ""
           ]
         },
         "actions": [
           {
             "id": "ke-fish",
             "focus": "kitchen",
-            "en": "Start in the room. Tape the desired faceplate center from the actual retained casing or trim and the floor datum. Transfer that location from a fixed wall return visible on both levels; account for finish and partition offsets. Confirm the same bay by inspection from the device opening and above.",
-            "es": "Empieza en el cuarto. Marca el centro de la placa desde la moldura real y el nivel del piso. Trasládalo desde un encuentro de muros identificable en ambos niveles, considerando el espesor del acabado y el desfase del muro. Confirma el mismo hueco desde la abertura y arriba.",
-            "ru": "Начните в комнате. Отметьте центр накладки от сохранившегося наличника или отделки и отметки пола. Перенесите привязку от общего угла стен с учётом толщины отделки и смещения перегородки. Сверьте одну и ту же ячейку через вырез и сверху."
+            "en": "Use this page only where a wall is already closed, with lath and plaster or new drywall. On open stud walls, run the cable straight through the studs.",
+            "es": "Usa esta página solo donde el muro ya está cerrado, con listón y yeso o tablaroca nueva. En muros con montantes abiertos, pasa el cable directo por los montantes.",
+            "ru": "Только для закрытых стен."
           }
         ],
         "guard": {
-          "en": "Record circuit, bay and top entry. Mark the outlet cutout and any separately required opening on the wall sheet; identify its patch finish. Leave the access choice open while an obstruction or feed is unidentified.",
-          "es": "Verifica y registra circuito, hueco y entrada superior. Marca en la elevación el corte para el contacto y cualquier abertura adicional con su resane. Deja pendiente la ruta mientras falte identificar un obstáculo o circuito.",
-          "ru": "Запишите цепь, ячейку и ввод. Отметьте на развёртке вырез под розетку и необходимый отдельный ремонтный доступ с отделкой. Если препятствие или старая линия не определены, путь остаётся открытым вопросом."
+          "en": "Write down the circuit and the stud bay on the wall sheet. Mark any extra opening that needs patching.",
+          "es": "Anota el circuito y el hueco en la hoja del muro. Marca cualquier abertura adicional que necesite resane.",
+          "ru": ""
         },
         "check": {
-          "en": "Record circuit, bay and top entry. Mark the outlet cutout and any separately required opening on the wall sheet; identify its patch finish. Leave the access choice open while an obstruction or feed is unidentified.",
-          "es": "Verifica y registra circuito, hueco y entrada superior. Marca en la elevación el corte para el contacto y cualquier abertura adicional con su resane. Deja pendiente la ruta mientras falte identificar un obstáculo o circuito.",
-          "ru": "Запишите цепь, ячейку и ввод. Отметьте на развёртке вырез под розетку и необходимый отдельный ремонтный доступ с отделкой. Если препятствие или старая линия не определены, путь остаётся открытым вопросом."
+          "en": "Write down the circuit and the stud bay on the wall sheet. Mark any extra opening that needs patching.",
+          "es": "Anota el circuito y el hueco en la hoja del muro. Marca cualquier abertura adicional que necesite resane.",
+          "ru": ""
         },
         "instruction": {
-          "en": "The electrician isolates and checks existing feeds. Inspect from both ends for old wiring, pipes, blocking and protected areas. If the references and inspection establish a safe bay, choose an attic entry or work from the local device opening. If they do not identify the bay, plan a controlled local opening before choosing any attic bore. At a verified attic entry, bore only the local top framing. Fish a rod and pull line through the proven cavity to the device opening. Where old wiring, blocking or offset framing limits visibility, plan a controlled local opening at the obstruction from the outset. Mark its edges and patch finish. Stop a rod that meets resistance. Maintain required protection and firestopping.",
-          "es": "El electricista aísla y comprueba las alimentaciones existentes. Inspecciona desde ambos lados: cables viejos, tuberías, bloqueos y zonas protegidas. Si el trazo y la inspección confirman el hueco, elige entre entrada superior y acceso local. Si sigue incierto, prevé una apertura local controlada antes de elegir un punto de perforación en el ático. En una entrada confirmada perfora solo la solera. Pasa varilla e hilo guía por la cavidad comprobada hasta la abertura. Si cableado, bloqueo o estructura ocultan el paso, planea desde el inicio una apertura local controlada junto al obstáculo. Marca sus bordes y resane. Si la guía encuentra resistencia, detente. Conserva protecciones y sellos cortafuego.",
-          "ru": "Электромонтажник отключает и проверяет прежние линии. Осмотрите путь с обоих концов: старая проводка, трубы, перемычки, защищённые зоны. Если ячейка подтверждена, выберите верхний или местный доступ. Если её ещё не нашли, предусмотрите локальное вскрытие до выбора точки сверления. При проверенном верхнем вводе сверлите только обвязку. Проведите протяжку и шнур через проверенную полость к вырезу. Если старая проводка, перемычка или смещение стоек закрывает обзор, заранее наметьте локальный доступ у препятствия и границы ремонта. При сопротивлении остановите протяжку. Восстановите требуемую защиту и огнезаделку."
+          "en": "Mark the outlet center from the real trim and the floor. Find the same stud bay from above, using a wall corner you can see from both the room and the attic. The electrician turns off and tests any old wiring in the wall. Look into the bay from the outlet opening and from above for old wires, pipes and blocking. When the bay is clear, drill only the top plate above it and push a fish rod down to the outlet opening. If the rod stops, do not force it. Open a small hole at the blockage, mark its edges, and patch it after.",
+          "es": "Marca el eje del contacto desde la moldura real y el piso. Ubica el mismo hueco desde arriba, usando una esquina de muro que se vea desde el cuarto y desde el ático. El electricista apaga y prueba cualquier cable viejo del muro. Revisa el hueco desde la abertura del contacto y desde arriba: cables viejos, tubos y bloqueos. Con el hueco libre, perfora solo la solera encima y baja una guía hasta la abertura. Si la guía se detiene, no la fuerces. Abre un hueco pequeño en el bloqueo, marca sus bordes y resánalo después.",
+          "ru": ""
         },
         "field_trap": {
-          "en": "Use the planned receptacle opening for inspection and retrieval. Protect the surrounding finish. The two-gang entry dimmer box and the two-gang sink box need their own marked templates.",
-          "es": "Aprovecha la abertura prevista del contacto para observar y recibir la guía. Protege el acabado. La caja doble de atenuadores de la entrada y la doble del fregadero requieren sus propias plantillas.",
-          "ru": "Используйте намеченный вырез розетки для осмотра и захвата протяжки. Защитите отделку. Для двойной коробки диммеров у входа и двойной коробки мойки нужны отдельные шаблоны."
+          "en": "Use the outlet opening itself to look into the bay and to catch the fish rod. Cover the finished floor below.",
+          "es": "Usa la misma abertura del contacto para revisar el hueco y recibir la guía. Cubre el piso terminado debajo.",
+          "ru": ""
         },
         "checklist": [
           {
             "id": "ke-fish",
             "focus": "kitchen",
-            "en": "Record circuit, bay and top entry. Mark the outlet cutout and any separately required opening on the wall sheet; identify its patch finish. Leave the access choice open while an obstruction or feed is unidentified.",
-            "es": "Verifica y registra circuito, hueco y entrada superior. Marca en la elevación el corte para el contacto y cualquier abertura adicional con su resane. Deja pendiente la ruta mientras falte identificar un obstáculo o circuito.",
-            "ru": "Запишите цепь, ячейку и ввод. Отметьте на развёртке вырез под розетку и необходимый отдельный ремонтный доступ с отделкой. Если препятствие или старая линия не определены, путь остаётся открытым вопросом."
+            "en": "Write down the circuit and the stud bay on the wall sheet. Mark any extra opening that needs patching.",
+            "es": "Anota el circuito y el hueco en la hoja del muro. Marca cualquier abertura adicional que necesite resane.",
+            "ru": ""
           }
         ]
       },
@@ -3388,8 +3384,8 @@
           "ru": "Продолжите цепь розеток"
         },
         "where": {
-          "en": "Use feed-through only for a second counter receptacle on the same protected circuit. On a verified de-energized pair, the electrician identifies the panel cable and its mate before connecting incoming hot and neutral to the first GFCI’s marked LINE terminals.",
-          "es": "Usa la salida de paso solo para el segundo contacto del mismo circuito protegido. Sin tensión comprobada, el electricista identifica el cable del tablero y su par y conecta fase y neutro de entrada a las terminales LINE del primer GFCI.",
+          "en": "Feed through only to the second counter outlet on the same circuit. With the power off and tested, find the cable from the panel. Connect its hot and neutral to the LINE terminals of the first GFCI.",
+          "es": "Pasa la alimentación solo al segundo contacto de cubierta del mismo circuito. Con la energía apagada y comprobada, ubica el cable que viene del tablero. Conecta su fase y su neutro a las terminales LINE del primer GFCI.",
           "ru": "Продолжение применяется только на вторую розетку той же защищённой цепи. После проверки отсутствия напряжения электромонтажник находит кабель питания и подключает его фазу и нейтраль к маркированным LINE."
         },
         "grab": {
@@ -3407,24 +3403,24 @@
           {
             "id": "ke-feed",
             "focus": "kitchen",
-            "en": "Use feed-through only for a second counter receptacle on the same protected circuit. On a verified de-energized pair, the electrician identifies the panel cable and its mate before connecting incoming hot and neutral to the first GFCI’s marked LINE terminals.",
-            "es": "Usa la salida de paso solo para el segundo contacto del mismo circuito protegido. Sin tensión comprobada, el electricista identifica el cable del tablero y su par y conecta fase y neutro de entrada a las terminales LINE del primer GFCI.",
+            "en": "Feed through only to the second counter outlet on the same circuit. With the power off and tested, find the cable from the panel. Connect its hot and neutral to the LINE terminals of the first GFCI.",
+            "es": "Pasa la alimentación solo al segundo contacto de cubierta del mismo circuito. Con la energía apagada y comprobada, ubica el cable que viene del tablero. Conecta su fase y su neutro a las terminales LINE del primer GFCI.",
             "ru": "Продолжение применяется только на вторую розетку той же защищённой цепи. После проверки отсутствия напряжения электромонтажник находит кабель питания и подключает его фазу и нейтраль к маркированным LINE."
           }
         ],
         "guard": {
-          "en": "With power still isolated, trace the paired cables end to end. After permitted energization, the electrician checks the first GFCI’s TEST/RESET and verifies loss and return of power at the second outlet.",
-          "es": "Sin tensión, identifica ambos extremos de cada par. Después de energizar con autorización, el electricista prueba TEST/RESET y comprueba que el segundo contacto pierde y recupera alimentación.",
+          "en": "With power still isolated, trace the paired cables end to end. When power is back on, the electrician presses TEST and RESET on the first GFCI and checks that the second outlet goes off and comes back.",
+          "es": "Sin tensión, identifica ambos extremos de cada par. Con la energía de vuelta, el electricista oprime TEST y RESET en el primer GFCI y comprueba que el segundo contacto se apaga y vuelve.",
           "ru": "Без напряжения проследите обе пары. После разрешённого включения электромонтажник проверяет TEST/RESET и отключение/восстановление питания второй розетки."
         },
         "check": {
-          "en": "With power still isolated, trace the paired cables end to end. After permitted energization, the electrician checks the first GFCI’s TEST/RESET and verifies loss and return of power at the second outlet.",
-          "es": "Sin tensión, identifica ambos extremos de cada par. Después de energizar con autorización, el electricista prueba TEST/RESET y comprueba que el segundo contacto pierde y recupera alimentación.",
+          "en": "With power still isolated, trace the paired cables end to end. When power is back on, the electrician presses TEST and RESET on the first GFCI and checks that the second outlet goes off and comes back.",
+          "es": "Sin tensión, identifica ambos extremos de cada par. Con la energía de vuelta, el electricista oprime TEST y RESET en el primer GFCI y comprueba que el segundo contacto se apaga y vuelve.",
           "ru": "Без напряжения проследите обе пары. После разрешённого включения электромонтажник проверяет TEST/RESET и отключение/восстановление питания второй розетки."
         },
         "instruction": {
-          "en": "Pair the onward hot and neutral on the marked LOAD terminals. At outlet 2, terminate hot on HOT, neutral on WHITE and the equipment ground on its grounding terminal. The appliances operate in parallel. The first GFCI’s trip should disconnect outlet 2.",
-          "es": "Conecta el par de salida, fase y neutro, a LOAD. En el segundo contacto, fase a HOT, neutro a WHITE y tierra al borne de tierra. Los aparatos funcionan en paralelo. Al disparar el primer GFCI se debe cortar la energía del segundo.",
+          "en": "Pair the onward hot and neutral on the marked LOAD terminals. At outlet 2, terminate hot on HOT, neutral on WHITE and the equipment ground on its grounding terminal. When the first GFCI trips, outlet 2 also goes off.",
+          "es": "Conecta el par de salida, fase y neutro, a LOAD. En el segundo contacto, fase a HOT, neutro a WHITE y tierra al borne de tierra. Al dispararse el primer GFCI, el segundo contacto también se apaga.",
           "ru": "Пару следующей розетки подключают к LOAD. На розетке 2 фаза к HOT, нейтраль к WHITE, защитная жила к заземлению. Нагрузки параллельны. Срабатывание первого GFCI отключает вторую."
         },
         "field_trap": {
@@ -3436,8 +3432,8 @@
           {
             "id": "ke-feed",
             "focus": "kitchen",
-            "en": "With power still isolated, trace the paired cables end to end. After permitted energization, the electrician checks the first GFCI’s TEST/RESET and verifies loss and return of power at the second outlet.",
-            "es": "Sin tensión, identifica ambos extremos de cada par. Después de energizar con autorización, el electricista prueba TEST/RESET y comprueba que el segundo contacto pierde y recupera alimentación.",
+            "en": "With power still isolated, trace the paired cables end to end. When power is back on, the electrician presses TEST and RESET on the first GFCI and checks that the second outlet goes off and comes back.",
+            "es": "Sin tensión, identifica ambos extremos de cada par. Con la energía de vuelta, el electricista oprime TEST y RESET en el primer GFCI y comprueba que el segundo contacto se apaga y vuelve.",
             "ru": "Без напряжения проследите обе пары. После разрешённого включения электромонтажник проверяет TEST/RESET и отключение/восстановление питания второй розетки."
           }
         ]
@@ -3453,8 +3449,8 @@
           "ru": "Разделите две линии под мойкой"
         },
         "where": {
-          "en": "At the two-gang sink box, identify both circuits and have the electrician isolate and verify both. #5 supplies the left dishwasher GFCI with its own 12/2 cable. #6 supplies the right disposal GFCI with its own 14/2.",
-          "es": "En la caja doble, identifica ambos circuitos. El electricista aísla y verifica los dos. #5 alimenta el GFCI izquierdo del lavavajillas con 12/2 propio. #6 alimenta el GFCI derecho del triturador con 14/2 propio.",
+          "en": "At the 2-gang sink box, identify both circuits; the electrician turns off and tests both. Circuit 4 feeds the left dishwasher GFCI with its own 12/2 cable. Circuit 5 feeds the right disposal GFCI with its own 14/2.",
+          "es": "En la caja doble del fregadero, identifica ambos circuitos; el electricista apaga y prueba los dos. El circuito 4 alimenta el GFCI izquierdo del lavavajillas con su propio cable 12/2. El circuito 5 alimenta el GFCI derecho del triturador con su propio 14/2.",
           "ru": "В двойной коробке электромонтажник определяет, отключает и проверяет обе цепи. Левая розетка посудомойки #5 — отдельный 12/2, правая измельчителя #6 — отдельный 14/2."
         },
         "grab": {
@@ -3472,19 +3468,19 @@
           {
             "id": "ke-split",
             "focus": "kitchen",
-            "en": "At the two-gang sink box, identify both circuits and have the electrician isolate and verify both. #5 supplies the left dishwasher GFCI with its own 12/2 cable. #6 supplies the right disposal GFCI with its own 14/2.",
-            "es": "En la caja doble, identifica ambos circuitos. El electricista aísla y verifica los dos. #5 alimenta el GFCI izquierdo del lavavajillas con 12/2 propio. #6 alimenta el GFCI derecho del triturador con 14/2 propio.",
+            "en": "At the 2-gang sink box, identify both circuits; the electrician turns off and tests both. Circuit 4 feeds the left dishwasher GFCI with its own 12/2 cable. Circuit 5 feeds the right disposal GFCI with its own 14/2.",
+            "es": "En la caja doble del fregadero, identifica ambos circuitos; el electricista apaga y prueba los dos. El circuito 4 alimenta el GFCI izquierdo del lavavajillas con su propio cable 12/2. El circuito 5 alimenta el GFCI derecho del triturador con su propio 14/2.",
             "ru": "В двойной коробке электромонтажник определяет, отключает и проверяет обе цепи. Левая розетка посудомойки #5 — отдельный 12/2, правая измельчителя #6 — отдельный 14/2."
           }
         ],
         "guard": {
-          "en": "Confirm no neutral crosses between #5 and #6. Verify the box volume with both devices, actual clamps, conductors and bonds. After release, test each GFCI independently.",
-          "es": "Comprueba que los neutros de #5 y #6 permanezcan separados. Revisa volumen con ambos dispositivos, abrazaderas, conductores y tierras reales. Tras la liberación, prueba cada GFCI por separado.",
+          "en": "Confirm no neutral crosses between circuits 4 and 5. Check the box is big enough for both devices and all the wires. When power is back on, test each GFCI on its own.",
+          "es": "Comprueba que los neutros de los circuitos 4 y 5 permanezcan separados. Revisa que la caja alcance para los dos dispositivos y todos los cables. Con la energía de vuelta, prueba cada GFCI por separado.",
           "ru": "Проверьте раздельные нейтрали #5 и #6 и объём коробки с реальными устройствами, зажимами и заземлением. После допуска испытайте каждый GFCI отдельно."
         },
         "check": {
-          "en": "Confirm no neutral crosses between #5 and #6. Verify the box volume with both devices, actual clamps, conductors and bonds. After release, test each GFCI independently.",
-          "es": "Comprueba que los neutros de #5 y #6 permanezcan separados. Revisa volumen con ambos dispositivos, abrazaderas, conductores y tierras reales. Tras la liberación, prueba cada GFCI por separado.",
+          "en": "Confirm no neutral crosses between circuits 4 and 5. Check the box is big enough for both devices and all the wires. When power is back on, test each GFCI on its own.",
+          "es": "Comprueba que los neutros de los circuitos 4 y 5 permanezcan separados. Revisa que la caja alcance para los dos dispositivos y todos los cables. Con la energía de vuelta, prueba cada GFCI por separado.",
           "ru": "Проверьте раздельные нейтрали #5 и #6 и объём коробки с реальными устройствами, зажимами и заземлением. После допуска испытайте каждый GFCI отдельно."
         },
         "instruction": {
@@ -3501,8 +3497,8 @@
           {
             "id": "ke-split",
             "focus": "kitchen",
-            "en": "Confirm no neutral crosses between #5 and #6. Verify the box volume with both devices, actual clamps, conductors and bonds. After release, test each GFCI independently.",
-            "es": "Comprueba que los neutros de #5 y #6 permanezcan separados. Revisa volumen con ambos dispositivos, abrazaderas, conductores y tierras reales. Tras la liberación, prueba cada GFCI por separado.",
+            "en": "Confirm no neutral crosses between circuits 4 and 5. Check the box is big enough for both devices and all the wires. When power is back on, test each GFCI on its own.",
+            "es": "Comprueba que los neutros de los circuitos 4 y 5 permanezcan separados. Revisa que la caja alcance para los dos dispositivos y todos los cables. Con la energía de vuelta, prueba cada GFCI por separado.",
             "ru": "Проверьте раздельные нейтрали #5 и #6 и объём коробки с реальными устройствами, зажимами и заземлением. После допуска испытайте каждый GFCI отдельно."
           }
         ]
@@ -3518,8 +3514,8 @@
           "ru": "Разведите две управляемые линии"
         },
         "where": {
-          "en": "After isolation, identify the constant feed and label the outgoing cables MAIN and PEND. Each dimmer controls its own group. The main light and the two pendants must keep their intended controls.",
-          "es": "Sin tensión, identifica la alimentación permanente y rotula las salidas MAIN y PEND. Cada atenuador controla su propio grupo: la luz principal y los dos colgantes.",
+          "en": "With the power off, find the incoming feed and label the two cables going up \"main light\" and \"pendant\". Each dimmer controls its own group.",
+          "es": "Sin tensión, ubica la alimentación de entrada y rotula los dos cables que suben \"luz principal\" y \"colgante\". Cada atenuador controla su propio grupo.",
           "ru": "После отключения определите постоянное питание и подпишите отводы MAIN и PEND. Каждый диммер управляет своей группой."
         },
         "grab": {
@@ -3537,37 +3533,37 @@
           {
             "id": "ke-light-legs",
             "focus": "kitchen",
-            "en": "After isolation, identify the constant feed and label the outgoing cables MAIN and PEND. Each dimmer controls its own group. The main light and the two pendants must keep their intended controls.",
-            "es": "Sin tensión, identifica la alimentación permanente y rotula las salidas MAIN y PEND. Cada atenuador controla su propio grupo: la luz principal y los dos colgantes.",
+            "en": "With the power off, find the incoming feed and label the two cables going up \"main light\" and \"pendant\". Each dimmer controls its own group.",
+            "es": "Sin tensión, ubica la alimentación de entrada y rotula los dos cables que suben \"luz principal\" y \"colgante\". Cada atenuador controla su propio grupo.",
             "ru": "После отключения определите постоянное питание и подпишите отводы MAIN и PEND. Каждый диммер управляет своей группой."
           }
         ],
         "guard": {
-          "en": "Trace each switched hot through the accessible lighting box. After release, test each group separately and verify both pendants respond to their one control.",
-          "es": "Sigue cada retorno por la caja accesible de luz del ático. Después de la liberación prueba cada grupo y confirma que ambos colgantes responden al mismo control.",
+          "en": "Trace each switched cable through the lighting attic box. When power is back on, test each group on its own.",
+          "es": "Sigue cada cable conmutado por la caja de alumbrado del ático. Con la energía de vuelta, prueba cada grupo por separado.",
           "ru": "Проследите три управляемые линии через доступную коробку. После допуска проверьте отдельно группы и совместную работу двух подвесов."
         },
         "check": {
-          "en": "Trace each switched hot through the accessible lighting box. After release, test each group separately and verify both pendants respond to their one control.",
-          "es": "Sigue cada retorno por la caja accesible de luz del ático. Después de la liberación prueba cada grupo y confirma que ambos colgantes responden al mismo control.",
+          "en": "Trace each switched cable through the lighting attic box. When power is back on, test each group on its own.",
+          "es": "Sigue cada cable conmutado por la caja de alumbrado del ático. Con la energía de vuelta, prueba cada grupo por separado.",
           "ru": "Проследите три управляемые линии через доступную коробку. После допуска проверьте отдельно группы и совместную работу двух подвесов."
         },
         "instruction": {
-          "en": "The electrician splices the constant hot to two short control feeds. Connect each switched output to its own outgoing hot. Keep the #9 neutrals together as the listed controls require; bond grounds separately. Branch the two pendant loads in parallel on PEND.",
-          "es": "El electricista deriva la fase permanente a dos puentes de alimentación. Cada salida conmutada va a su retorno. Agrupa los neutros del #9 según los controles listados; las tierras van aparte. Los dos colgantes se conectan en paralelo al retorno PEND.",
+          "en": "The electrician splices the constant hot to two short control feeds. Connect each switched output to its own outgoing hot. Join the neutrals together as the dimmer instructions say, and join the grounds separately.",
+          "es": "El electricista deriva la fase permanente a dos puentes de alimentación. Cada salida conmutada va a su retorno. Une los neutros según las instrucciones del atenuador y une las tierras por separado.",
           "ru": "Постоянная фаза подаётся двумя отводами на диммеры. Каждая управляемая фаза идёт к своей группе. Нейтрали #9 по схеме выбранных устройств, защитное заземление отдельно. Два подвеса параллельны на PEND."
         },
         "field_trap": {
-          "en": "Check the actual dimmer neutral leads and box marking. Count all conductor and device allowances before choosing the enclosure; the project checker gives 24.0 in³ for this 2-gang box as drawn.",
-          "es": "Comprueba los neutros que requieren los atenuadores y el volumen marcado. Calcula la ocupación real antes de elegir caja; el verificador del proyecto da 24.0 pulg³ para esta caja de 2 módulos como está dibujada.",
+          "en": "Check whether the dimmers have neutral wires. Size the box as the north wall sheet says.",
+          "es": "Revisa si los atenuadores tienen cable neutro. Usa la caja que indica la hoja del muro norte.",
           "ru": "Проверьте нейтрали диммеров, маркировку и расчёт заполнения. Проектная проверка даёт 24.0 куб. дюйма для этой двухпостовой коробки."
         },
         "checklist": [
           {
             "id": "ke-light-legs",
             "focus": "kitchen",
-            "en": "Trace each switched hot through the accessible lighting box. After release, test each group separately and verify both pendants respond to their one control.",
-            "es": "Sigue cada retorno por la caja accesible de luz del ático. Después de la liberación prueba cada grupo y confirma que ambos colgantes responden al mismo control.",
+            "en": "Trace each switched cable through the lighting attic box. When power is back on, test each group on its own.",
+            "es": "Sigue cada cable conmutado por la caja de alumbrado del ático. Con la energía de vuelta, prueba cada grupo por separado.",
             "ru": "Проследите три управляемые линии через доступную коробку. После допуска проверьте отдельно группы и совместную работу двух подвесов."
           }
         ]
@@ -3578,13 +3574,13 @@
         "jump_step": "dedicated",
         "photo_gate": false,
         "title": {
-          "en": "Identify a dedicated endpoint",
-          "es": "Identifica un destino exclusivo",
+          "en": "Wire the fridge, range and hood",
+          "es": "Conecta refrigerador, estufa y campana",
           "ru": "Найдите отдельную конечную точку"
         },
         "where": {
-          "en": "A fridge receptacle, range-ignition receptacle and hardwired hood each get a separate circuit. Trace and tag the single supply at the selected endpoint while de-energized.",
-          "es": "El refrigerador, el encendido de la estufa y la campana con conexión fija reciben circuitos separados. Sin tensión, identifica y rotula la única alimentación del destino.",
+          "en": "The fridge outlet, the range outlet and the hood each have their own circuit: 2, 6 and 7. With the power off and tested, find and tag the one cable at each.",
+          "es": "El contacto del refrigerador, el de la estufa y la campana tienen cada uno su propio circuito: 2, 6 y 7. Con la energía apagada y comprobada, ubica y rotula el único cable de cada uno.",
           "ru": "Холодильник, розжиг плиты и стационарная вытяжка имеют отдельные цепи. Без напряжения проследите и подпишите единственное питание каждой точки."
         },
         "grab": {
@@ -3602,37 +3598,37 @@
           {
             "id": "ke-dedicated",
             "focus": "kitchen",
-            "en": "A fridge receptacle, range-ignition receptacle and hardwired hood each get a separate circuit. Trace and tag the single supply at the selected endpoint while de-energized.",
-            "es": "El refrigerador, el encendido de la estufa y la campana con conexión fija reciben circuitos separados. Sin tensión, identifica y rotula la única alimentación del destino.",
+            "en": "The fridge outlet, the range outlet and the hood each have their own circuit: 2, 6 and 7. With the power off and tested, find and tag the one cable at each.",
+            "es": "El contacto del refrigerador, el de la estufa y la campana tienen cada uno su propio circuito: 2, 6 y 7. Con la energía apagada y comprobada, ubica y rotula el único cable de cada uno.",
             "ru": "Холодильник, розжиг плиты и стационарная вытяжка имеют отдельные цепи. Без напряжения проследите и подпишите единственное питание каждой точки."
           }
         ],
         "guard": {
-          "en": "Confirm the hood breaker lock and each appliance’s clearance before connection; RG follows the #7 range ignition outlet item. Keep #8 separate from lighting controls and the evolving K-S4 roof-exhaust detail.",
-          "es": "Verifica bloqueo de campana y claros antes de conectar; RG sigue el punto del contacto de estufa #7. Mantén #8 independiente de los controles de iluminación y coordina el escape al techo en K-S4.",
+          "en": "Fit the lock on the hood breaker before connecting. For the range outlet protection, see open item 1 on the Decisions page.",
+          "es": "Pon el bloqueo en el interruptor de la campana antes de conectar. Para la protección del contacto de la estufa, ver el punto abierto 1 en la página de decisiones.",
           "ru": "До подключения проверьте фиксатор автомата вытяжки и зазоры; RG — по пункту о розетке розжига плиты #7. #8 отдельно от диммеров; сверяйте выпуск через крышу по K-S4."
         },
         "check": {
-          "en": "Confirm the hood breaker lock and each appliance’s clearance before connection; RG follows the #7 range ignition outlet item. Keep #8 separate from lighting controls and the evolving K-S4 roof-exhaust detail.",
-          "es": "Verifica bloqueo de campana y claros antes de conectar; RG sigue el punto del contacto de estufa #7. Mantén #8 independiente de los controles de iluminación y coordina el escape al techo en K-S4.",
+          "en": "Fit the lock on the hood breaker before connecting. For the range outlet protection, see open item 1 on the Decisions page.",
+          "es": "Pon el bloqueo en el interruptor de la campana antes de conectar. Para la protección del contacto de la estufa, ver el punto abierto 1 en la página de decisiones.",
           "ru": "До подключения проверьте фиксатор автомата вытяжки и зазоры; RG — по пункту о розетке розжига плиты #7. #8 отдельно от диммеров; сверяйте выпуск через крышу по K-S4."
         },
         "instruction": {
-          "en": "At REF and RG, match hot and neutral to the listed receptacle markings and connect equipment ground. At HD, use the hood’s marked supply connections and grounding point in its covered wiring enclosure with the listed cable entry. No convenience outlet or onward lighting feed belongs on #8.",
-          "es": "En REF y RG, conecta fase, neutro y tierra según las marcas del contacto listado. En HD usa las conexiones de alimentación y tierra de la campana dentro de su caja con tapa y entrada listada. #8 no alimenta contactos adicionales ni luminarias.",
+          "en": "At the fridge and range outlets, connect hot, neutral and ground to the marked screws. At the hood, connect to the marked wires and ground screw inside the hood’s own wiring box, with a proper cable clamp. Nothing else connects to circuit 7.",
+          "es": "En los contactos del refrigerador y de la estufa, conecta fase, neutro y tierra a los tornillos marcados. En la campana, conecta a los cables marcados y al tornillo de tierra dentro de su propia caja, con abrazadera adecuada. Nada más se conecta al circuito 7.",
           "ru": "На REF и RG подключение по маркировке розетки и клемме земли. На HD используйте отмеченные выводы и землю в закрытой коробке вытяжки со штатным вводом. Дополнительных розеток и света на #8 нет."
         },
         "field_trap": {
-          "en": "Read the actual device’s wire range, strip gauge and tightening instructions. Confirm final box face, cord clearance and cable connector against the appliance in place.",
-          "es": "Lee calibre permitido, guía de pelado y apriete del dispositivo real. Comprueba cara de caja, espacio para la clavija y conector con el aparato presentado.",
+          "en": "Follow the device’s own strip length and tightening instructions. Check the box face and the plug space with the appliance in place.",
+          "es": "Sigue el largo de pelado y el apriete que indica el dispositivo. Revisa la cara de la caja y el espacio para la clavija con el aparato en su lugar.",
           "ru": "Сверьте с устройством сечение, длину зачистки и момент. Проверьте лицо коробки, место вилки и кабельный ввод с прибором на месте."
         },
         "checklist": [
           {
             "id": "ke-dedicated",
             "focus": "kitchen",
-            "en": "Confirm the hood breaker lock and each appliance’s clearance before connection; RG follows the #7 range ignition outlet item. Keep #8 separate from lighting controls and the evolving K-S4 roof-exhaust detail.",
-            "es": "Verifica bloqueo de campana y claros antes de conectar; RG sigue el punto del contacto de estufa #7. Mantén #8 independiente de los controles de iluminación y coordina el escape al techo en K-S4.",
+            "en": "Fit the lock on the hood breaker before connecting. For the range outlet protection, see open item 1 on the Decisions page.",
+            "es": "Pon el bloqueo en el interruptor de la campana antes de conectar. Para la protección del contacto de la estufa, ver el punto abierto 1 en la página de decisiones.",
             "ru": "До подключения проверьте фиксатор автомата вытяжки и зазоры; RG — по пункту о розетке розжига плиты #7. #8 отдельно от диммеров; сверяйте выпуск через крышу по K-S4."
           }
         ]
@@ -3673,13 +3669,13 @@
           }
         ],
         "guard": {
-          "en": "Keep each open-wall measurement, inspection outcome and outstanding hold identifiable. Photos are optional. The electrician verifies protection, terminations and required inspections before cover or energization.",
-          "es": "Conserva por separado medidas, resultado de inspección y restricciones pendientes. Las fotos son opcionales. El electricista verifica protecciones, conexiones e inspecciones antes de cubrir o energizar.",
+          "en": "Write down each open-wall measurement and each hold still open. The electrician checks protection and connections before the walls are closed or the power goes on.",
+          "es": "Anota cada medida de muro abierto y cada pendiente aún abierto. El electricista revisa protecciones y conexiones antes de cerrar los muros o dar energía.",
           "ru": "Сохраните отдельно замеры, результат осмотра и открытые ограничения. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
         },
         "check": {
-          "en": "Keep each open-wall measurement, inspection outcome and outstanding hold identifiable. Photos are optional. The electrician verifies protection, terminations and required inspections before cover or energization.",
-          "es": "Conserva por separado medidas, resultado de inspección y restricciones pendientes. Las fotos son opcionales. El electricista verifica protecciones, conexiones e inspecciones antes de cubrir o energizar.",
+          "en": "Write down each open-wall measurement and each hold still open. The electrician checks protection and connections before the walls are closed or the power goes on.",
+          "es": "Anota cada medida de muro abierto y cada pendiente aún abierto. El electricista revisa protecciones y conexiones antes de cerrar los muros o dar energía.",
           "ru": "Сохраните отдельно замеры, результат осмотра и открытые ограничения. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
         },
         "instruction": {
@@ -3696,8 +3692,8 @@
           {
             "id": "ke-walk",
             "focus": "kitchen",
-            "en": "Keep each open-wall measurement, inspection outcome and outstanding hold identifiable. Photos are optional. The electrician verifies protection, terminations and required inspections before cover or energization.",
-            "es": "Conserva por separado medidas, resultado de inspección y restricciones pendientes. Las fotos son opcionales. El electricista verifica protecciones, conexiones e inspecciones antes de cubrir o energizar.",
+            "en": "Write down each open-wall measurement and each hold still open. The electrician checks protection and connections before the walls are closed or the power goes on.",
+            "es": "Anota cada medida de muro abierto y cada pendiente aún abierto. El electricista revisa protecciones y conexiones antes de cerrar los muros o dar energía.",
             "ru": "Сохраните отдельно замеры, результат осмотра и открытые ограничения. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
           }
         ]

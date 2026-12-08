@@ -5,6 +5,11 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-08 — Kitchen electrical Builder Plan R14, English (staged, not published)
+- **What:** panel renumbered on every sheet (kitchen 1 to 8, others 9 to 14, spares 15 to 20); two stages; one pendant on the sink center on circuit 8; lights switched from two places with three-way recommended and box sizes; hood box shown as installed with the duct-strip check; future 240 V range Romex and empty EMT; two spare EMT from the panel; circuits 11 to 14 run to a capped attic box; Decisions heading fixed; footer Rev R14; k13 check non-blocking fixes. Builder and Guided Plan English rebuilt (24 and 19 pages); Spanish left as at a92d311.
+- **Why:** owner decisions relayed by root, 2026-12-08; Antigravity out of credit.
+- **Bead:** unit4-3d4. **SHA:** the commit that contains this entry.
+
 ## 2026-12-06 — Whole-unit electrical packets: walk-in playbook note prints OPEN (staged, not published)
 - **What:** the packet index (EN, ES) and `packets.json` no longer say the builder drawings replace the kitchen walk-in playbook or that it is marked superseded; they say it is not carried into a packet, with "OPEN: recommended the Kitchen electrical builder drawings replace it; not yet accepted". Index pages and packet E-3 ES (Spanish E-01 and E-06 now say Subtablero del Comedor) rebuilt.
 - **Why:** PR 22 re-review finding 1; [RUL-20261206-26].
