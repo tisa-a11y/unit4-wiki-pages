@@ -163,8 +163,8 @@
     {
       "id": "clash-attic-flat-roof-sidewall",
       "severity": "HIGH",
-      "en": "Unit 4 has a flat roof (66\" clear attic cavity) with an active leak hold: ZERO new roof penetrations. Furnace flue must exit horizontally out exterior sidewall per 2025 SFMC 802.8 (>= 4 ft from interior lot line).",
-      "es": "Unidad 4 tiene techo plano (66\" libres en ático) con gotera activa en pausa: CERO penetraciones en techo. El escape debe salir horizontal por muro exterior según SFMC 802.8 (>= 4 ft de colindancia)."
+      "en": "Unit 4 has a flat roof (66\" clear attic cavity) with an active leak hold: ZERO new roof penetrations for the hatch and walkway work; the kitchen hood vent's roof exit is a separate job covered by the kitchen hood plan. Furnace flue must exit horizontally out exterior sidewall per 2025 SFMC 802.8 (>= 4 ft from interior lot line).",
+      "es": "Unidad 4 tiene techo plano (66\" libres en ático) con gotera activa en pausa: CERO penetraciones nuevas en techo para el trabajo de la escotilla y el pasillo; la salida por el techo del ducto de la campana de cocina es un trabajo aparte, cubierto por el plan de la campana de cocina. El escape debe salir horizontal por muro exterior según SFMC 802.8 (>= 4 ft de colindancia)."
     },
     {
       "id": "clash-attic-joist-bay",
@@ -220,7 +220,7 @@
       "resolution": "Moved Temp. Closet (Open) from misplaced (355, 94) to NW Bedroom Closet niche (X=315.4..352.0, Y=5.4..88.0)."
     }
   ],
-  "planning_visit_status": "HVAC planning walkthrough completed; 1906 landing ceiling confirmed unrated (custom uninsulated 3/4 in plywood lid + foam gasket applies). Keep ceiling-cut hold active until joist bay B, obstruction, and <=20 ft route photos confirm framing.",
+  "planning_visit_status": "HVAC planning walkthrough completed; 1906 landing ceiling confirmed unrated (custom uninsulated 3/4 in plywood lid + foam gasket applies). Keep ceiling-cut hold active until joist bay width B, overhead obstructions and the <=20 ft carry route have been checked and the framing plan confirmed; photos are requested, not required.",
   "accessible_attic_jboxes": [
     {
       "id": "JB-KITCHEN",
@@ -331,8 +331,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White from RG-1 (33 in N, 3 in AFF recessed box inside low Viking rear pocket on BRN115A1CS Panel DF) rises straight up open West stud bay (>=6 in clear of 6 in hood duct) -> Kitchen Attic J-Box -> East along joists -> Subpanel.",
-      "es": "Línea dedicada 14/2 Blanco desde RG-1 (33 pulg. N, 3 pulg. AFF empotrado tras estufa Viking en BRN115A1CS) sube vertical por muro Oeste (>=6 pulg. lejos del ducto de 6 pulg.) -> Caja Ático Cocina -> vigas al Este -> Subtablero.",
+      "en": "Dedicated 14/2 White from RG-1 (33 in N, 3 in AFF recessed box inside low Viking rear pocket on BRN115A1CS Panel DF) rises straight up open West stud bay (>=6 in clear of 6 in hood duct) -> Kitchen Attic J-Box -> East along joists -> Dining Subpanel.",
+      "es": "Línea dedicada 14/2 Blanco desde RG-1 (33 pulg. N, 3 pulg. AFF empotrado tras estufa Viking en BRN115A1CS) sube vertical por muro Oeste (>=6 pulg. lejos del ducto de 6 pulg.) -> Caja Ático Cocina -> vigas al Este -> Subtablero Comedor.",
       "ru": "Выделенный 14/2 белый от RG-1 (33\" С, 3\" AFF в нижней нише плиты Viking) поднимается по западу (>=6\" от воздуховода 6\") -> Kitchen JB -> по балкам на восток -> к щиту."
     },
     {
@@ -365,8 +365,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White from HD-1 flush 1-gang 2x3 box (~1 in proud @ 33 ± 2-1/4 in N, 83–86 in AFF inside 8-5/8 in Zephyr chimney) rises into Attic (keeping 8–10 in center duct bay clear) -> Kitchen Attic J-Box -> Subpanel (BRN115AFC + BRLWCS lock-off).",
-      "es": "Línea dedicada 14/2 Blanco desde caja 1-gang 2x3 (~1 pulg. afuera @ 33 ± 2-1/4 pulg. N, 83–86 pulg. AFF dentro del cubreducto Zephyr) sube al ático (dejando libre el claro central de 8–10 pulg.) -> Caja Cocina -> Subtablero (bloqueo BRLWCS).",
+      "en": "Dedicated 14/2 White from HD-1 flush 1-gang 2x3 box (~1 in proud @ 33 ± 2-1/4 in N, 83–86 in AFF inside 8-5/8 in Zephyr chimney) rises into Attic (keeping 8–10 in center duct bay clear) -> Kitchen Attic J-Box -> Dining Subpanel (BRN115AFC + BRLWCS lock-off).",
+      "es": "Línea dedicada 14/2 Blanco desde caja 1-gang 2x3 (~1 pulg. afuera @ 33 ± 2-1/4 pulg. N, 83–86 pulg. AFF dentro del cubreducto Zephyr) sube al ático (dejando libre el claro central de 8–10 pulg.) -> Caja Cocina -> Subtablero Comedor (bloqueo BRLWCS).",
       "ru": "Выделенный 14/2 белый от коробки 1-gang 2x3 (~1\" выступ @ 33 ± 2-1/4\" С, 83–86\" AFF внутри кожуха Zephyr) уходит на чердак (не перекрывая шахту 8–10\") -> Kitchen JB -> к щиту (фиксатор BRLWCS)."
     },
     {
@@ -411,8 +411,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Homerun 14/2 White rises from Subpanel into Attic -> North along East partition (1x2 guard strip within 72 in of Door 4 hatch) -> drops to Entry 3-Switch (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light, Sink Pendants (75/99 in W*), and Under-Cab LEDs.",
-      "es": "Alimentación 14/2 Blanco sube del Subtablero al ático -> Norte por muro Este (listón protector 1x2 a 72 pulg. de Escotilla 4) -> baja a 3-Apagadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central, Colgantes y LEDs.",
+      "en": "Homerun 14/2 White rises from Dining Subpanel into Attic -> North along East partition (1x2 guard strip within 72 in of Door 4 hatch) -> drops to Entry 3-Switch (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light, Sink Pendants (75/99 in W*), and Under-Cab LEDs.",
+      "es": "Alimentación 14/2 Blanco sube del Subtablero Comedor al ático -> Norte por muro Este (listón protector 1x2 a 72 pulg. de Escotilla 4) -> baja a 3-Apagadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central, Colgantes y LEDs.",
       "ru": "Ввод 14/2 белый от щита через чердак на север вдоль восточной перегородки (защитная планка 1x2 в зоне 72\" у люка) -> спуск к 3-выключателю (6\" З от СВ, 48\" AFF) и ортогональные линии на свет, подвесы и подсветку."
     },
     {
@@ -596,7 +596,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from Subpanel BRN120A1CS (Panel DF) rises into Attic -> runs orthogonally East along Hallway joists to Laundry East wall -> drops to 1x Plain White TR Duplex @ 38 in AFF serving both 120V plugs of LG WashTower while clearing the 8-1/4 in Murphy frame.",
+      "en": "Dedicated 12/2 Yellow from Dining Subpanel BRN120A1CS (Panel DF) rises into Attic -> runs orthogonally East along Hallway joists to Laundry East wall -> drops to 1x Plain White TR Duplex @ 38 in AFF serving both 120V plugs of LG WashTower while clearing the 8-1/4 in Murphy frame.",
       "es": "Línea dedicada 12/2 Amarillo desde BRN120A1CS sube al ático -> corre ortogonalmente al Este por vigas hasta el muro Este de Lavandería -> baja a 1 contacto doble blanco TR @ 38 pulg. AFF para ambos enchufes 120V de la LG WashTower librando las 8-1/4 pulg. del marco Murphy.",
       "ru": "Выделенный 12/2 жёлтый от BRN120A1CS по чердаку на восток до восточной стены прачечной -> спуск к 1 двойной белой розетке TR @ 38\" AFF для обеих вилок 120В LG WashTower вне зоны 8-1/4\" двери Murphy."
     },
@@ -622,8 +622,8 @@
         ]
       ],
       "hold_active": true,
-      "en": "NEXT HVAC licensed scope: dedicated circuit from Subpanel along SW Dining attic joists to a local service disconnect switch mounted in sight of Horizontal Furnace F1 at the 30x30 service platform (zero screws into flat roof deck).",
-      "es": "Alcance contratado NEXT HVAC: circuito dedicado desde el Subtablero por vigas del ático hacia un desconectador local a la vista del calefactor horizontal F1 junto a la plataforma de 30x30 pulg. (cero tornillos al techo plano).",
+      "en": "NEXT HVAC licensed scope: dedicated circuit from Dining Subpanel along SW Dining attic joists to a local service disconnect switch mounted in sight of Horizontal Furnace F1 at the 30x30 service platform (zero screws into flat roof deck).",
+      "es": "Alcance contratado NEXT HVAC: circuito dedicado desde el Subtablero Comedor por vigas del ático hacia un desconectador local a la vista del calefactor horizontal F1 junto a la plataforma de 30x30 pulg. (cero tornillos al techo plano).",
       "ru": "Зона ответственности NEXT HVAC: выделенная линия от щитка по балкам чердака к местному выключателю безопасности в прямой видимости горизонтальной печи F1 у площадки 30x30\" (без саморезов в плоскую кровлю)."
     },
     {
@@ -1013,31 +1013,81 @@
     "where_to_start_es": "Iniciar en el Descanso afuera de Puerta 4 (¡CERO cortes! Plafón 1906 sin clasificación contra fuego): marcar con cinta azul el claro 24x36 y entrar por el clóset NO abierto para fotografiar el claro entre vigas B y ruta <=20 pies."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
-    "this_week_crew_owner": "Outside-Door-4 ceiling markout photo only (cut hold active until joist/header & fire-rating check)",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
+    "this_week_crew_owner": "Outside-Door-4 24x36 unrated 1906 landing ceiling mark out only (3/4-in lid + gasket kit; cut held on joist bay B, obstructions & <=20 ft route check; photos requested, not required)",
     "installed_on_site": [
-      "Permanent hatch location & uninsulated-lid ruling settled (prior check & prior check): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair…",
-      "**Settled Basis (Tisa, prior check):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch…",
-      "**Gate 1 — CLEARED (prior check Owner Confirmation):** Tisa confirmed the old 1906 landing ceiling outside Front Door 4 is **unrated**",
-      "**Check 5 — RETIRED / NOT APPLICABLE (prior check Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid…"
+      "Permanent hatch location & uninsulated-lid ruling settled (Nov 20 & Nov 23 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair…",
+      "**Settled Basis (Tisa, Nov 19):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch…",
+      "**Gate 1 — CLEARED (Dec 2, 2026 16:13 PT Owner Confirmation):** Tisa confirmed the old 1906 landing ceiling outside Front Door 4 is **unrated** (zero fire-rated hatch required…",
+      "**Check 5 — RETIRED / NOT APPLICABLE (Nov 23, 2026 00:00 PT Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid…"
     ],
-    "verified_installed": [
-      "Permanent hatch location & uninsulated-lid ruling settled (prior check & prior check): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair…",
-      "**Settled Basis (Tisa, prior check):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch…",
-      "**Gate 1 — CLEARED (prior check Owner Confirmation):** Tisa confirmed the old 1906 landing ceiling outside Front Door 4 is **unrated**",
-      "**Check 5 — RETIRED / NOT APPLICABLE (prior check Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid…"
+    "reported_installed": [
+      "Permanent hatch location & uninsulated-lid ruling settled (Nov 20 & Nov 23 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair…",
+      "**Settled Basis (Tisa, Nov 19):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch…",
+      "**Gate 1 — CLEARED (Dec 2, 2026 16:13 PT Owner Confirmation):** Tisa confirmed the old 1906 landing ceiling outside Front Door 4 is **unrated** (zero fire-rated hatch required…",
+      "**Check 5 — RETIRED / NOT APPLICABLE (Nov 23, 2026 00:00 PT Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid…"
+    ],
+    "verified_installed": [],
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "6j3RvWmJ329qPCc7",
+        "text": "MARK OUT ONLY — DO NOT CUT JOISTS OR PLASTER until joist bay width B, overhead obstructions, and the <=20 ft carry route have been checked and the framing plan confirmed. Photos of the mark-out, framing and route are requested, not required. The physical checks and other applicable holds remain in force (1906 landing ceiling previously confirmed unrated).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:attic/attic-hatch-plan-data.json"
+        ],
+        "plan_ids": [
+          "attic/attic-hatch-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "hold:attic:5fe8b71b",
+        "text": "**Status (Synced Dec 2, 2026 22:40 PT):** **Outside-Door-4 `24\" × 36\"` location & unrated 1906 landing ceiling CONFIRMED by Tisa** (`[RUL-20261202-03]`, verbatim: *\"No there's no fire rating bullshit it's just an old house\"* — `Gate 1` cleared, zero fire-rated hatch needed; agent wood-kit spec of custom uninsulated `3/4\"` plywood lid + `1/2\"×1/8\"` foam gasket applies; NEXT HVAC walkthrough completed Dec 2). **Ceiling-cut hold (`6j3RvWmJ329qPCc7`) remains strictly ACTIVE** until John's joist bay width `B`, obstruction, and `<= 20 ft` carry-route check confirms framing (photos requested, not required; and active flat-roof leak gate clears).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:attic:2bf5db9e",
+        "text": "**Framing Hold Active (`6j3RvWmJ329qPCc7`):** Inspect joists from inside the existing attic access and check (photos requested, not required) bay width `B` (`B = 27-1/2\"` fits; `B > 27-1/2\"` uses designed solid side backing; `B < 27-1/2\"` requires a resolved structural header/trimmer plan — never shrink `24\" × 36\"` clear), overhead obstructions, and the `<= 20 ft` carry route **before** cutting ceiling plaster or joists.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
     "active_holds": [
-      "**Status (Synced prior check):** **Outside-Door-4 `24\" × 36\"` location & unrated 1906 landing ceiling CONFIRMED by Tisa**",
-      "**Framing Hold Active (`6j3RvWmJ329qPCc7`):** Inspect joists from inside the existing attic access and photograph bay width `B`"
+      "MARK OUT ONLY — DO NOT CUT JOISTS OR PLASTER until joist bay width B, overhead obstructions, and the <=20 ft carry route have been checked and the framing plan confirmed. Photos of the mark-out, framing and route are requested, not required. The physical checks and other applicable holds remain in force (1906 landing ceiling previously confirmed unrated).",
+      "**Status (Synced Dec 2, 2026 22:40 PT):** **Outside-Door-4 `24\" × 36\"` location & unrated 1906 landing ceiling CONFIRMED by Tisa** (`[RUL-20261202-03]`, verbatim: *\"No there's no fire rating bullshit it's just an old house\"* — `Gate 1` cleared, zero fire-rated hatch needed; agent wood-kit spec of custom uninsulated `3/4\"` plywood lid + `1/2\"×1/8\"` foam gasket applies; NEXT HVAC walkthrough completed Dec 2). **Ceiling-cut hold (`6j3RvWmJ329qPCc7`) remains strictly ACTIVE** until John's joist bay width `B`, obstruction, and `<= 20 ft` carry-route check confirms framing (photos requested, not required; and active flat-roof leak gate clears).",
+      "**Framing Hold Active (`6j3RvWmJ329qPCc7`):** Inspect joists from inside the existing attic access and check (photos requested, not required) bay width `B` (`B = 27-1/2\"` fits; `B > 27-1/2\"` uses designed solid side backing; `B < 27-1/2\"` requires a resolved structural header/trimmer plan — never shrink `24\" × 36\"` clear), overhead obstructions, and the `<= 20 ft` carry route **before** cutting ceiling plaster or joists."
     ],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "active_holds_count": 3,
+    "pending_triage_count": 1,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-12-04_0807_agent_attic-hold-photos-optional-policy-change",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "**What changed (2026-12-04 08:07 PT, applied 16:06 UTC):** the landing ceiling-cut hold `6j3RvWmJ329qPCc7` no longer requires photos.",
+        "mtime": "2026-12-04T16:12:41+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "attic/SPEC.md",
-    "spec_sha256_12": "2f3094918c34"
+    "spec_sha256_12": "3498c3bb950a",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "total_osb_sheets_4x8_net": 4,
   "osb_kerf_and_platform_note": "4 net 4x8 23/32\" OSB sheets total: saw kerf prevents ripping two full 24\" strips from one 48\" sheet, requiring 3 sheets for the 15.8 ft x 24\" walkway + 1 sheet for the 30\"x30\" furnace service platform; hatch outside Front Door 4 uses an uninsulated 3/4\" plywood lid + 1/2\"x1/8\" closed-cell foam gasket.",
@@ -1171,38 +1221,88 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
-    "this_week_crew_owner": "Outside-Door-4 ceiling markout photo only (cut hold active until joist/header & fire-rating check)",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
+    "this_week_crew_owner": "Outside-Door-4 24x36 unrated 1906 landing ceiling mark out only (3/4-in lid + gasket kit; cut held on joist bay B, obstructions & <=20 ft route check; photos requested, not required)",
     "installed_on_site": [
-      "Permanent hatch location & uninsulated-lid ruling settled (prior check & prior check): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair…",
-      "**Settled Basis (Tisa, prior check):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch…",
-      "**Gate 1 — CLEARED (prior check Owner Confirmation):** Tisa confirmed the old 1906 landing ceiling outside Front Door 4 is **unrated**",
-      "**Check 5 — RETIRED / NOT APPLICABLE (prior check Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid…"
+      "Permanent hatch location & uninsulated-lid ruling settled (Nov 20 & Nov 23 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair…",
+      "**Settled Basis (Tisa, Nov 19):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch…",
+      "**Gate 1 — CLEARED (Dec 2, 2026 16:13 PT Owner Confirmation):** Tisa confirmed the old 1906 landing ceiling outside Front Door 4 is **unrated** (zero fire-rated hatch required…",
+      "**Check 5 — RETIRED / NOT APPLICABLE (Nov 23, 2026 00:00 PT Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid…"
     ],
-    "verified_installed": [
-      "Permanent hatch location & uninsulated-lid ruling settled (prior check & prior check): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair…",
-      "**Settled Basis (Tisa, prior check):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch…",
-      "**Gate 1 — CLEARED (prior check Owner Confirmation):** Tisa confirmed the old 1906 landing ceiling outside Front Door 4 is **unrated**",
-      "**Check 5 — RETIRED / NOT APPLICABLE (prior check Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid…"
+    "reported_installed": [
+      "Permanent hatch location & uninsulated-lid ruling settled (Nov 20 & Nov 23 00:00 PT): `24\" × 36\"` FINISHED CLEAR outside Front Door 4 on the unconditioned common stair…",
+      "**Settled Basis (Tisa, Nov 19):** Carrier/Bryant Legacy furnace (`33.25\" H × 14.19\" W × 29\" D`, pass `14.19\" × 29\"` end-first) and **`24\" × 36\"` FINISHED CLEAR** permanent hatch…",
+      "**Gate 1 — CLEARED (Dec 2, 2026 16:13 PT Owner Confirmation):** Tisa confirmed the old 1906 landing ceiling outside Front Door 4 is **unrated** (zero fire-rated hatch required…",
+      "**Check 5 — RETIRED / NOT APPLICABLE (Nov 23, 2026 00:00 PT Owner Ruling):** Permanent `24\" × 36\"` hatch opens to the unconditioned common stair landing outside Front Door 4; lid…"
+    ],
+    "verified_installed": [],
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "6j3RvWmJ329qPCc7",
+        "text": "MARK OUT ONLY — DO NOT CUT JOISTS OR PLASTER until joist bay width B, overhead obstructions, and the <=20 ft carry route have been checked and the framing plan confirmed. Photos of the mark-out, framing and route are requested, not required. The physical checks and other applicable holds remain in force (1906 landing ceiling previously confirmed unrated).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:attic/attic-hatch-plan-data.json"
+        ],
+        "plan_ids": [
+          "attic/attic-hatch-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "hold:attic:5fe8b71b",
+        "text": "**Status (Synced Dec 2, 2026 22:40 PT):** **Outside-Door-4 `24\" × 36\"` location & unrated 1906 landing ceiling CONFIRMED by Tisa** (`[RUL-20261202-03]`, verbatim: *\"No there's no fire rating bullshit it's just an old house\"* — `Gate 1` cleared, zero fire-rated hatch needed; agent wood-kit spec of custom uninsulated `3/4\"` plywood lid + `1/2\"×1/8\"` foam gasket applies; NEXT HVAC walkthrough completed Dec 2). **Ceiling-cut hold (`6j3RvWmJ329qPCc7`) remains strictly ACTIVE** until John's joist bay width `B`, obstruction, and `<= 20 ft` carry-route check confirms framing (photos requested, not required; and active flat-roof leak gate clears).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:attic:2bf5db9e",
+        "text": "**Framing Hold Active (`6j3RvWmJ329qPCc7`):** Inspect joists from inside the existing attic access and check (photos requested, not required) bay width `B` (`B = 27-1/2\"` fits; `B > 27-1/2\"` uses designed solid side backing; `B < 27-1/2\"` requires a resolved structural header/trimmer plan — never shrink `24\" × 36\"` clear), overhead obstructions, and the `<= 20 ft` carry route **before** cutting ceiling plaster or joists.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
     "active_holds": [
-      "**Status (Synced prior check):** **Outside-Door-4 `24\" × 36\"` location & unrated 1906 landing ceiling CONFIRMED by Tisa**",
-      "**Framing Hold Active (`6j3RvWmJ329qPCc7`):** Inspect joists from inside the existing attic access and photograph bay width `B`"
+      "MARK OUT ONLY — DO NOT CUT JOISTS OR PLASTER until joist bay width B, overhead obstructions, and the <=20 ft carry route have been checked and the framing plan confirmed. Photos of the mark-out, framing and route are requested, not required. The physical checks and other applicable holds remain in force (1906 landing ceiling previously confirmed unrated).",
+      "**Status (Synced Dec 2, 2026 22:40 PT):** **Outside-Door-4 `24\" × 36\"` location & unrated 1906 landing ceiling CONFIRMED by Tisa** (`[RUL-20261202-03]`, verbatim: *\"No there's no fire rating bullshit it's just an old house\"* — `Gate 1` cleared, zero fire-rated hatch needed; agent wood-kit spec of custom uninsulated `3/4\"` plywood lid + `1/2\"×1/8\"` foam gasket applies; NEXT HVAC walkthrough completed Dec 2). **Ceiling-cut hold (`6j3RvWmJ329qPCc7`) remains strictly ACTIVE** until John's joist bay width `B`, obstruction, and `<= 20 ft` carry-route check confirms framing (photos requested, not required; and active flat-roof leak gate clears).",
+      "**Framing Hold Active (`6j3RvWmJ329qPCc7`):** Inspect joists from inside the existing attic access and check (photos requested, not required) bay width `B` (`B = 27-1/2\"` fits; `B > 27-1/2\"` uses designed solid side backing; `B < 27-1/2\"` requires a resolved structural header/trimmer plan — never shrink `24\" × 36\"` clear), overhead obstructions, and the `<= 20 ft` carry route **before** cutting ceiling plaster or joists."
     ],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "active_holds_count": 3,
+    "pending_triage_count": 1,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-12-04_0807_agent_attic-hold-photos-optional-policy-change",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "**What changed (2026-12-04 08:07 PT, applied 16:06 UTC):** the landing ceiling-cut hold `6j3RvWmJ329qPCc7` no longer requires photos.",
+        "mtime": "2026-12-04T16:12:41+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "attic/SPEC.md",
-    "spec_sha256_12": "2f3094918c34"
+    "spec_sha256_12": "3498c3bb950a",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "active_holds": [
     {
       "id": "6j3RvWmJ329qPCc7",
       "status": "ACTIVE_HOLD",
-      "en": "MARKOUT PHOTO ONLY — DO NOT CUT JOISTS OR PLASTER until joist bay width B, overhead obstructions, and <=20 ft carry-route photos confirm framing (1906 landing ceiling confirmed unrated).",
-      "es": "SOLO FOTO DE TRAZO — NO CORTAR VIGAS NI YESO hasta confirmar fotos del claro entre vigas B, obstrucciones y ruta <=20 pies (plafón 1906 confirmado sin clasificación contra fuego)."
+      "en": "MARK OUT ONLY — DO NOT CUT JOISTS OR PLASTER until joist bay width B, overhead obstructions, and the <=20 ft carry route have been checked and the framing plan confirmed. Photos of the mark-out, framing and route are requested, not required. The physical checks and other applicable holds remain in force (1906 landing ceiling previously confirmed unrated).",
+      "es": "SOLO TRAZAR — NO CORTAR VIGAS NI YESO hasta revisar el claro entre vigas B, las obstrucciones de arriba y la ruta de carga de <=20 pies, y confirmar el plan de estructura. Se piden fotos del trazo, la estructura y la ruta, pero no son obligatorias. Las revisiones físicas y las demás pausas aplicables siguen vigentes (plafón de 1906 ya confirmado sin clasificación contra fuego)."
     }
   ]
 }

@@ -205,29 +205,6 @@
     "docEs": "2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_ES"
   },
   {
-    "key": "bathroom-wall-trim-plan-r3",
-    "id": "bathroom-wall-trim-plan-r3",
-    "room": "bathroom",
-    "rev": "R3",
-    "baseRev": "rev-20261129-bath-r3",
-    "date": "2026-12-04",
-    "pages": 2,
-    "titleEn": "Bathroom Wall & Trim Plan (Rev R3 — 3-Bay Wainscot, Outward 28\" Door & Tile Stops)",
-    "titleEs": "Plan de Muros y Molduras del Baño (Rev R3 — Lambrín 3 Bahías, Puerta 28\" Afuera y Topes)",
-    "titleRu": "План стен и молдингов ванной (Rev R3 — панели, распашная дверь 28\" и границы плитки)",
-    "noteEn": "Current 2-page Rev R3 crew packet: 28\" outward-swing door, 35\" E/W tile stops, 71-1/4\" top line, 46 straight 2\"×6\" bullnose + 2 corners + 2 custom-cut 24\"×48\" niche slabs, and 3-bay wainscot.",
-    "noteEs": "Paquete actual Rev R3 de 2 páginas: puerta 28\" hacia afuera, topes de azulejo a 35\", línea superior 71-1/4\", 46 bullnose 2\"×6\" + 2 esquinas + 2 losas 24\"×48\" para nichos y lambrín de 3 bahías.",
-    "noteRu": "Актуальный 2-страничный пакет Rev R3: распашная дверь 28\" наружу, границы плитки 35\", верх 71-1/4\", 46 булноузов 2\"×6\" + 2 угла + 2 плиты 24\"×48\" для ниш и 3-секционные панели.",
-    "docEn": "bathroom-wall-trim-plan-r3-en",
-    "docEs": "bathroom-wall-trim-plan-r3-es",
-    "aliases": [
-      "bathroom wall trim r3",
-      "bathroom trim plan",
-      "bathroom wainscot r3",
-      "plan de molduras bano r3"
-    ]
-  },
-  {
     "key": "interactive-bathroom-measurements",
     "room": "bathroom",
     "titleEn": "Bathroom Field Measurements & Photos (Room, Tub & Walls)",
@@ -760,8 +737,8 @@
   {
     "key": "walls-trim-outlets",
     "room": "paint-floors",
-    "titleEn": "Walls, trim and outlets plan",
-    "titleEs": "Plan de muros, molduras y contactos",
+    "titleEn": "Historical (Nov 2 R1, superseded — do not use): Earlier walls, trim and outlets draft",
+    "titleEs": "Histórico (2 nov R1, reemplazado — no usar): Borrador anterior de muros, molduras y contactos",
     "noteEn": "Whole unit.",
     "noteEs": "Toda la unidad.",
     "docEn": "1j_ol20Uk3Tbp_gCbxcynK-AVLZ2dEMoO",
@@ -773,7 +750,29 @@
       "muros y molduras"
     ],
     "inMenu": false,
-    "titleRu": "План стен, молдингов и розеток",
-    "noteRu": "По всей квартире."
+    "titleRu": "Архив (2 нояб. R1, устарело — не использовать): Старый черновик стен, молдингов и розеток",
+    "noteRu": "По всей квартире.",
+    "history": true
+  },
+  {
+    "key": "bathroom-wall-trim-plan-r3",
+    "id": "bathroom-wall-trim-plan-r3",
+    "room": "bathroom",
+    "rev": "R3",
+    "date": "2026-12-04",
+    "pages": 2,
+    "inMenu": false,
+    "titleEn": "Bathroom Wall & Trim Plan (Rev R3 · 2 Pages)",
+    "titleEs": "Plan de Muros y Molduras del Baño (Rev R3 · 2 Hojas)",
+    "titleRu": "План стен и молдингов ванной (Rev R3 · 2 стр.)",
+    "noteEn": "Bathroom wall & trim plan (dual-listed in Bathroom and Walls & Floors).",
+    "noteEs": "Plan de muros y molduras del baño (en Baño y Muros y pisos).",
+    "noteRu": "План стен и молдингов ванной (в разделах «Ванная» и «Стены и полы»).",
+    "docEn": "bathroom-wall-trim-plan-r3-en",
+    "docEs": "bathroom-wall-trim-plan-r3-es",
+    "aliases": [
+      "bathroom wall plan",
+      "bathroom wall trim"
+    ]
   }
 ]

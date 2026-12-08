@@ -56,19 +56,6 @@
   ],
   "bedroom": [
     {
-      "id": "1PhZG1Wkmwd3-WOtiA7fad6touqtj0lkK",
-      "room": "bedroom",
-      "titleEn": "Bedroom Chair-Rail-Free Wall Panel Concept (R1)",
-      "titleEs": "Concepto de paneles sin riel en recámara (R1)",
-      "statusEn": "Hold moulding cuts until layout release — use R2 centerline & wall tape-fit method",
-      "statusEs": "Retener cortes de molduras hasta liberación — usar eje central y presentación con cinta R2",
-      "driveUrl": "https://drive.google.com/file/d/1PhZG1Wkmwd3-WOtiA7fad6touqtj0lkK/view",
-      "thumbUrl": "./wiki-images/bedroom-no-rail-concept-r1.jpg",
-      "deferred": false,
-      "titleRu": "Концепт настенных рамок в спальне без среднего молдинга (R1)",
-      "statusRu": "Держать нарезку молдингов на паузе до допуска — применять осевую разметку лентой R2"
-    },
-    {
       "id": "1H7H2uz34PsgH1uF0km3ozPWihYL54UTq",
       "room": "bedroom",
       "titleEn": "Bedroom Moulding Concept — Furnished (Rev B)",
@@ -95,34 +82,7 @@
       "statusRu": "Концепт для проверки — сначала восстановить недостающий паркет в спальне"
     }
   ],
-  "living-dining": [
-    {
-      "id": "14_p0IwMO_fdulKX2_SOUd4zRZ2jcSE61",
-      "room": "living-dining",
-      "titleEn": "English Callouts: Subpanel Wall Moulding Layout",
-      "titleEs": "Lámina en Inglés: Distribución de Molduras en Muro del Subtablero",
-      "statusEn": "Gated on Subpanel framing check before outlet pulls or trim",
-      "statusEs": "Sujeto a revisión de bastidor de Subtablero antes de cableado o molduras",
-      "driveUrl": "https://drive.google.com/file/d/14_p0IwMO_fdulKX2_SOUd4zRZ2jcSE61/view",
-      "thumbUrl": "./wiki-images/living-dining-d04-concept-en.jpg",
-      "deferred": false,
-      "titleRu": "Английская схема: раскладка молдингов на стене Щитка столовой",
-      "statusRu": "Ожидает проверки каркаса Щитка столовой до протяжки розеток и монтажа молдингов"
-    },
-    {
-      "id": "1YzpsF3QPmC-RIEwZbNoIq6K4sjB6zRgX",
-      "room": "living-dining",
-      "titleEn": "Spanish Crew Sheet: Option A/B Frame & Subpanel Clearances",
-      "titleEs": "Hoja de Cuadrilla en Español: Opciones A/B y Claros del Subtablero",
-      "statusEn": "Spanish crew reference — hold cutting until Subpanel framing & Option A/B lock",
-      "statusEs": "Referencia en español — no cortar hasta confirmar Subtablero y Opción A/B",
-      "driveUrl": "https://drive.google.com/file/d/1YzpsF3QPmC-RIEwZbNoIq6K4sjB6zRgX/view",
-      "thumbUrl": "./wiki-images/living-dining-d04-concept-es.jpg",
-      "deferred": false,
-      "titleRu": "Испанский лист: варианты рамок A/B и отступы Щитка столовой",
-      "statusRu": "Справочный макет — не резать молдинги до утверждения каркаса Щитка столовой и варианта A/B"
-    }
-  ],
+  "living-dining": [],
   "bathroom": [
     {
       "id": "u4-bath-r3-doorway-render",

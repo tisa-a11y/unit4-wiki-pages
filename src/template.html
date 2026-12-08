@@ -3060,7 +3060,13 @@ function docLabel(d){
   }
   return {t:s, date:date};
 }
-function isInteractiveDoc(d){ return Boolean(d && KITCHEN_HOSTED_LINKS[d.id] && KITCHEN_HOSTED_LINKS[d.id].indexOf("./plans/") === 0); }
+function hostedPlanPath(d){
+  if (!d) return "";
+  if (KITCHEN_HOSTED_LINKS[d.id]) return KITCHEN_HOSTED_LINKS[d.id];
+  if (typeof d.path === "string" && d.path.indexOf("./plans/") === 0) return d.path;
+  return "";
+}
+function isInteractiveDoc(d){ var hp = hostedPlanPath(d); return Boolean(hp && hp.indexOf("./plans/") === 0); }
 function interactivePillHtml(cls){ return '<span class="u4-interactive-pill'+(cls?' '+cls:'')+'">'+t("interactiveBadge")+'</span>'; }
 function enhanceInteractiveLinks(rootEl){
   const scope = rootEl || document;
@@ -3151,7 +3157,7 @@ function isLocalHtmlDoc(d){
   return Boolean(h && h.indexOf("./wiki-docs/") === 0 && /\.html(?:[?#]|$)/i.test(h));
 }
 function docHref(d){
-  var hosted = KITCHEN_HOSTED_LINKS[d.id];
+  var hosted = hostedPlanPath(d);
   var h = (hosted && hosted.indexOf("./wiki-docs/") === 0) ? ("#doc:" + d.id) : (hosted || (isPdf(d) ? "#doc:"+d.id : docUrl(d)));
   if (h && h.indexOf("./plans/") === 0) return planUrlToHash(h) || withPlanParams(h);
   if (h && h.indexOf("./wiki-docs/") === 0 && /\.html(?:[?#]|$)/i.test(h)) return "#doc:" + d.id;
@@ -3264,8 +3270,8 @@ function hoursBlock(){
   const es = LANG==="es", ru = LANG==="ru";
   const max = Math.max(...HOURS.map(h=>h[3]));
   const tot = HOURS.reduce((a,h)=>[a[0]+h[1],a[1]+h[2],a[2]+h[3]],[0,0,0]);
-  const roomNameMapEs = {"Kitchen":"Cocina","Bathroom":"Baño","Paint & Floors":"Pintura y pisos","Electrical":"Electricidad","Living & Dining":"Sala y comedor","Bedroom":"Recámara","Hallway":"Pasillo","Laundry":"Lavandería","General":"General","HVAC (our side)":"HVAC (nuestro lado)"};
-  const roomNameMapRu = {"Kitchen":"Кухня","Bathroom":"Ванная","Paint & Floors":"Покраска и полы","Electrical":"Электрика","Living & Dining":"Гостиная и столовая","Bedroom":"Спальня","Hallway":"Коридор","Laundry":"Прачечная","General":"Общие работы","HVAC (our side)":"Отопление HVAC (наша часть)"};
+  const roomNameMapEs = {"Kitchen":"Cocina","Bathroom":"Baño","Walls & Floors":"Muros y pisos","Electrical":"Electricidad","Living & Dining":"Sala y comedor","Bedroom":"Recámara","Hallway":"Pasillo","Laundry":"Lavandería","General":"General","HVAC (our side)":"HVAC (nuestro lado)"};
+  const roomNameMapRu = {"Kitchen":"Кухня","Bathroom":"Ванная","Walls & Floors":"Стены и полы","Electrical":"Электрика","Living & Dining":"Гостиная и столовая","Bedroom":"Спальня","Hallway":"Коридор","Laundry":"Прачечная","General":"Общие работы","HVAC (our side)":"Отопление HVAC (наша часть)"};
   const hUnit = ru ? "ч" : "h";
   let rows = HOURS.map(([p,lo,li,hi])=>{
     const lbl = ru ? (roomNameMapRu[p]||p) : (es ? (roomNameMapEs[p]||p) : p);
@@ -5091,13 +5097,26 @@ function docsBlock(key){
     const enOnlyBadge = (LANG!=="en" && dl==="en") ? ' <span class="k">'+esc(t("englishOnlyTag"))+'</span>' : '';
     const inPrevTag = inPrevIds.has(d.id) ? ' <span class="u4-in-prev-tag">'+esc(t("inPreviews"))+'</span>' : '';
     const isInt = isInteractiveDoc(d);
-    const baseAttr = isInt ? ' data-u4-plan-base="'+esc(KITCHEN_HOSTED_LINKS[d.id])+'"' : '';
+    const baseAttr = isInt ? ' data-u4-plan-base="'+esc(hostedPlanPath(d))+'"' : '';
     const dh = docHref(d);
     const isLocalDoc = isPdf(d) || isInt || dh.startsWith("#") || dh.startsWith("./wiki-docs/") || dh.startsWith("./plans/");
     return '<li><a'+(isInt?' class="is-interactive"':'')+' href="'+dh+'"'+baseAttr+(isLocalDoc?'':' target="_blank" rel="noopener"')+'><span class="u4-doc-title">'+esc(L.t)+'</span>'+(isInt?interactivePillHtml():'')+'</a> <span class="k'+(isInt?' k-interactive':'')+'">'+docKind(d)+(L.date?' · '+niceDate(L.date):'')+'</span>'+(d.review?' <span class="k">'+esc(t("awaitingReview"))+'</span>':'')+enOnlyBadge+inPrevTag+'</li>';
   }).join("");
+  const hasGroups = active.some(d => d.groupEn || d.groupEs || d.groupRu);
+  let activeHtml = "";
+  if (hasGroups) {
+    const groups = [];
+    active.forEach(d => {
+      const gLbl = (LANG==="ru" && d.groupRu) ? d.groupRu : ((LANG==="es" && d.groupEs) ? d.groupEs : (d.groupEn || ""));
+      if (!groups.length || groups[groups.length - 1].label !== gLbl) groups.push({ label: gLbl, items: [d] });
+      else groups[groups.length - 1].items.push(d);
+    });
+    activeHtml = groups.map(g => (g.label ? '<h3 class="u4-doc-group-hd" style="margin:14px 0 6px;font-size:14px;letter-spacing:.02em;color:var(--ink)">'+esc(g.label)+'</h3>' : '') + '<ul>'+rows(g.items)+'</ul>').join("");
+  } else {
+    activeHtml = '<ul>'+rows(active)+'</ul>';
+  }
   const history=archived.length?'<details><summary>'+esc(t("historyHeading"))+' ('+archived.length+')</summary><ul>'+rows(archived)+'</ul></details>':"";
-  return '<section class="docs" id="sec-docs"><h2>'+esc(t("documentsHeading"))+' ('+active.length+')</h2>'+prevStrip+'<ul>'+rows(active)+'</ul>'+history+'</section>';
+  return '<section class="docs" id="sec-docs"><h2>'+esc(t("documentsHeading"))+' ('+active.length+')</h2>'+prevStrip+activeHtml+history+'</section>';
 }
 
 function crewRoom(p, srcMd){
@@ -5283,7 +5302,7 @@ function appendRailRoomNode(p, isChildSubpage){
           const isInt = isInteractiveDoc(d);
           da.className = "sub rail-doc-link" + (isInt ? " is-interactive" : "");
           da.href = docHref(d);
-          if (isInt) da.dataset.u4PlanBase = KITCHEN_HOSTED_LINKS[d.id];
+          if (isInt) da.dataset.u4PlanBase = hostedPlanPath(d);
           da.dataset.doc = d.id;
           const dh = docHref(d);
           if (!isPdf(d) && !isInt && !dh.startsWith("#") && !dh.startsWith("./wiki-docs/") && !dh.startsWith("./plans/")) { da.target = "_blank"; da.rel = "noopener"; }
@@ -7686,7 +7705,7 @@ async function executeWikiBridgeAction(actionName, params) {
     if (!DOC_BY_ID[baseId] && !(typeof PDF_BLOBS === "object" && PDF_BLOBS && PDF_BLOBS[baseId])) {
       return { ok: false, code: "DISALLOWED_DOCUMENT_ID", action: canon, docId: rawId };
     }
-    const hostedPlan = KITCHEN_HOSTED_LINKS[baseId];
+    const hostedPlan = KITCHEN_HOSTED_LINKS[baseId] || (DOC_BY_ID[baseId] && DOC_BY_ID[baseId].d ? hostedPlanPath(DOC_BY_ID[baseId].d) : "");
     if (hostedPlan && hostedPlan.indexOf("./plans/") === 0) {
       const targetPlanUrl = withPlanParams(hostedPlan);
       const pHash = planUrlToHash(hostedPlan);
@@ -8698,7 +8717,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     { key: "laundry", en: "Laundry Closet", es: "Clóset de lavandería" },
     { key: "hallway", en: "Hallway", es: "Pasillo" },
     { key: "electrical", en: "Electrical", es: "Electricidad" },
-    { key: "paint-floors", en: "Paint & Floors", es: "Pintura y pisos" },
+    { key: "paint-floors", en: "Walls & Floors", es: "Muros y pisos" },
     { key: "hvac", en: "HVAC", es: "Calefacción (HVAC)" },
     { key: "attic-access", en: "Attic Access", es: "Acceso al ático" }
   ];
@@ -8773,10 +8792,10 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       { v: "Electrical — Low-Voltage Closet Switch & Attic Light", en: "Closet switch cable and attic light", es: "Cable del apagador del clóset y luz del ático" }
     ],
     "paint-floors": [
-      { v: "Paint & Floors — General", en: "Paint & Floors — General", es: "Pintura y pisos — General" },
-      { v: "Paint & Floors — Moulding & Picture Frames", en: "Moulding & Picture Frames", es: "Molduras y marcos de pared" },
-      { v: "Paint & Floors — Paint Colors, Primer & Sheen", en: "Paint Colors, Primer & Sheen", es: "Colores de pintura, primer y brillo" },
-      { v: "Paint & Floors — Unit Flooring & Subfloor", en: "Unit Flooring & Subfloor", es: "Pisos de la unidad y contrapiso" }
+      { v: "Walls & Floors — General", en: "Walls & Floors — General", es: "Muros y pisos — General" },
+      { v: "Walls & Floors — Moulding & Picture Frames", en: "Moulding & Picture Frames", es: "Molduras y marcos de pared" },
+      { v: "Walls & Floors — Paint Colors, Primer & Sheen", en: "Paint Colors, Primer & Sheen", es: "Colores de pintura, primer y brillo" },
+      { v: "Walls & Floors — Unit Flooring & Subfloor", en: "Unit Flooring & Subfloor", es: "Pisos de la unidad y contrapiso" }
     ],
     hvac: [
       { v: "HVAC — General", en: "HVAC — General", es: "Calefacción (HVAC) — General" },

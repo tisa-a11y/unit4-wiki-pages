@@ -1,10 +1,10 @@
 {
   "key": "paint-floors",
-  "label": "Paint & Floors",
-  "labelEn": "Paint & Floors",
-  "labelEs": "Pintura y pisos",
+  "label": "Walls & Floors",
+  "labelEn": "Walls & Floors",
+  "labelEs": "Muros y pisos",
   "group": "Projects",
   "path": "paint-floors/SPEC.md",
   "fileId": "1X6tuZMgvcY1y7RmhbDvScSAab77CGNFQ",
-  "labelRu": "Покраска и полы"
+  "labelRu": "Стены и полы"
 }

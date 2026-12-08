@@ -514,7 +514,7 @@
         "source_id": "governing_spec"
       },
       "laundry_door_b_interface": {
-        "action": "preserve original hallway crown, Door A/B/C casings, 103 in picture rail, and 9-1/2 in baseboard untouched; Murphy door owned under laundry/SPEC.md",
+        "action": "preserve original hallway crown, Door A/B/C casings, 104 in upper picture rail, and 9-1/2 in baseboard untouched (94-1/2 in clear wall space); Murphy door owned under laundry/SPEC.md",
         "status": "LOCKED",
         "source_id": "governing_spec"
       }
@@ -522,8 +522,9 @@
     "materials": {
       "original_edwardian_trim": {
         "baseboard_height_in": 9.5,
-        "picture_rail_aff_in": 103.0,
-        "preserve_all_casings": true
+        "picture_rail_aff_in": 104.0,
+        "preserve_all_casings": true,
+        "clear_wall_space_in": 94.5
       }
     },
     "corrections": [],
@@ -550,16 +551,16 @@
     "original_baseboard_height_in": {
       "value": 9.5,
       "measure_boundary": "aff",
-      "verified": "FIELD_VERIFIED",
-      "source": "hallway/SPEC.md",
-      "date": "2026-11-19"
+      "verified": "OWNER_CONFIRMED_FIELD",
+      "source": "hallway/SPEC.md · [RUL-20261207-21]",
+      "date": "2026-12-07"
     },
     "original_picture_rail_aff_in": {
-      "value": 103.0,
+      "value": 104.0,
       "measure_boundary": "aff",
-      "verified": "FIELD_VERIFIED",
-      "source": "hallway/SPEC.md",
-      "date": "2026-11-19"
+      "verified": "OWNER_CONFIRMED_FIELD",
+      "source": "hallway/SPEC.md · [RUL-20261207-21] (retires 103 in)",
+      "date": "2026-12-07"
     },
     "door4_hatch_clear_width_in": {
       "value": 24.0,
@@ -574,6 +575,13 @@
       "verified": "LOCKED_NEVER_SHRINK",
       "source": "attic/SPEC.md",
       "date": "2026-11-23"
+    },
+    "clear_wall_space_baseboard_to_upper_rail_in": {
+      "value": 94.5,
+      "measure_boundary": "clear_between_casings",
+      "verified": "OWNER_CONFIRMED_FIELD",
+      "source": "hallway/SPEC.md · [RUL-20261207-21] (104 - 9.5 = 94.5 in; retires 93.5 in)",
+      "date": "2026-12-07"
     }
   },
   "options": {
@@ -583,8 +591,8 @@
     {
       "id": "clash-hall-door4-hatch-hold",
       "severity": "HIGH",
-      "en": "Hold ceiling cut outside Front Door 4 (6j3RvWmJ329qPCc7) until ceiling fire-rating, joist bay B, and markout photo are confirmed with licensed C-20 HVAC team.",
-      "es": "Pausar corte en plafón afuera de Puerta 4 (6j3RvWmJ329qPCc7) hasta confirmar clasificación cortafuego, claro B y foto de trazo con el equipo HVAC C-20."
+      "en": "Hold ceiling cut outside Front Door 4 (6j3RvWmJ329qPCc7) until ceiling fire-rating, joist bay B, and markout are confirmed with licensed C-20 HVAC team (markout photo requested, not required).",
+      "es": "Pausar corte en plafón afuera de Puerta 4 (6j3RvWmJ329qPCc7) hasta confirmar clasificación cortafuego, claro B y trazo con el equipo HVAC C-20 (se pide foto del trazo, pero no es obligatoria)."
     },
     {
       "id": "clash-hall-door-a-vs-b-swing",
@@ -596,22 +604,88 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
     "installed_on_site": [],
+    "reported_installed": [],
     "verified_installed": [],
-    "active_holds": [
-      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF`…",
-      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
-      "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection)."
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "hold:hallway:0c7a1901",
+        "text": "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:hallway/hallway-plan-data.json"
+        ],
+        "plan_ids": [
+          "hallway/hallway-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:hallway:eda259db",
+        "text": "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:hallway/hallway-plan-data.json"
+        ],
+        "plan_ids": [
+          "hallway/hallway-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:hallway:365443de",
+        "text": "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:hallway/hallway-plan-data.json"
+        ],
+        "plan_ids": [
+          "hallway/hallway-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:hallway:f946e724",
+        "text": "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middle rail (`601.01 LF` frames / `98.25 LF` mixed rail in Option B + Hall vs. `622.26 LF` frames / `19.66 LF` Hall rail in Option A + Hall). Do **not** pool `2.5-in.` Hall rail studies with `2-in.` room rails or order sticks until finished casing-to-casing spans are measured on site.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:hallway:2dc530ce",
+        "text": "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf` (`H1` hallway outlet & reused Existing-Panel lights/switches; `HOLD 1` empty ENT only (tube superseded, [RUL-20261206-21]), no wire pulls before inspection).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:hallway:3293c4c4",
+        "text": "Hallway `H1` outlet box & fished Romex rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
+    "active_holds": [
+      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",
+      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
+      "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection).",
+      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middle rail (`601.01 LF` frames / `98.25 LF` mixed rail in Option B + Hall vs. `622.26 LF` frames / `19.66 LF` Hall rail in Option A + Hall). Do **not** pool `2.5-in.` Hall rail studies with `2-in.` room rails or order sticks until finished casing-to-casing spans are measured on site.",
+      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf` (`H1` hallway outlet & reused Existing-Panel lights/switches; `HOLD 1` empty ENT only (tube superseded, [RUL-20261206-21]), no wire pulls before inspection).",
+      "Hallway `H1` outlet box & fished Romex rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection)."
+    ],
+    "active_holds_count": 6,
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "hallway/SPEC.md",
-    "spec_sha256_12": "c0e7c7be2fa6"
+    "spec_sha256_12": "a64d7aa6e403",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "cold_start_playbook": {
     "plan_id": "hallway",
@@ -858,22 +932,88 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
     "installed_on_site": [],
+    "reported_installed": [],
     "verified_installed": [],
-    "active_holds": [
-      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF`…",
-      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
-      "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection)."
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "hold:hallway:0c7a1901",
+        "text": "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:hallway/hallway-plan-data.json"
+        ],
+        "plan_ids": [
+          "hallway/hallway-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:hallway:eda259db",
+        "text": "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:hallway/hallway-plan-data.json"
+        ],
+        "plan_ids": [
+          "hallway/hallway-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:hallway:365443de",
+        "text": "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:hallway/hallway-plan-data.json"
+        ],
+        "plan_ids": [
+          "hallway/hallway-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:hallway:f946e724",
+        "text": "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middle rail (`601.01 LF` frames / `98.25 LF` mixed rail in Option B + Hall vs. `622.26 LF` frames / `19.66 LF` Hall rail in Option A + Hall). Do **not** pool `2.5-in.` Hall rail studies with `2-in.` room rails or order sticks until finished casing-to-casing spans are measured on site.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:hallway:2dc530ce",
+        "text": "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf` (`H1` hallway outlet & reused Existing-Panel lights/switches; `HOLD 1` empty ENT only (tube superseded, [RUL-20261206-21]), no wire pulls before inspection).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:hallway:3293c4c4",
+        "text": "Hallway `H1` outlet box & fished Romex rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
+    "active_holds": [
+      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",
+      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
+      "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection).",
+      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middle rail (`601.01 LF` frames / `98.25 LF` mixed rail in Option B + Hall vs. `622.26 LF` frames / `19.66 LF` Hall rail in Option A + Hall). Do **not** pool `2.5-in.` Hall rail studies with `2-in.` room rails or order sticks until finished casing-to-casing spans are measured on site.",
+      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf` (`H1` hallway outlet & reused Existing-Panel lights/switches; `HOLD 1` empty ENT only (tube superseded, [RUL-20261206-21]), no wire pulls before inspection).",
+      "Hallway `H1` outlet box & fished Romex rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection)."
+    ],
+    "active_holds_count": 6,
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "hallway/SPEC.md",
-    "spec_sha256_12": "c0e7c7be2fa6"
+    "spec_sha256_12": "a64d7aa6e403",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "active_holds": [
     "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",

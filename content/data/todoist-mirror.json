@@ -38,8 +38,8 @@
         },
         {
           "done": false,
-          "en": "Drywall close-in, Essex Green base cabinets, countertops, range-wall tile & matte floor",
-          "es": "Cierre con tablaroca, gabinetes bajos Essex Green, cubiertas, azulejo y piso mate",
+          "en": "Drywall close-in, prefinished base cabinets, countertops, range-wall tile & matte floor",
+          "es": "Cierre con tablaroca, gabinetes bajos prefabricados, cubiertas, azulejo y piso mate",
           "checklistPath": "kitchen/CHECKLIST.md"
         },
         {
@@ -452,8 +452,8 @@
     },
     {
       "key": "paint-floors",
-      "title": "Paint & Floors",
-      "esTitle": "Pintura y pisos",
+      "title": "Walls & Floors",
+      "esTitle": "Muros y pisos",
       "items": [
         {
           "done": true,
@@ -481,8 +481,8 @@
         },
         {
           "done": false,
-          "en": "Prime and finish-paint rooms, trim & Essex Green kitchen cabinets after drywall close-in",
-          "es": "Fondear y pintar cuartos, molduras y gabinetes Essex Green de cocina tras cierre de tablaroca",
+          "en": "Prime and finish-paint rooms and trim after drywall close-in",
+          "es": "Fondear y pintar cuartos y molduras tras cierre de tablaroca",
           "checklistPath": "paint/CHECKLIST.md"
         }
       ]

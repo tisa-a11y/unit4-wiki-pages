@@ -1,48 +1,54 @@
 [
   {
     "title": "2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_EN.pdf",
-    "titleEn": "Moulding option without chair rail (for review) · English",
-    "titleEs": "Opción de molduras sin guardasilla (para revisión) · inglés",
+    "titleEn": "Historical (Nov 10 comparison — superseded by room chair-rail split) · English",
+    "titleEs": "Histórico (comparación 10 nov — reemplazado por decisión por cuarto) · inglés",
     "id": "2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_EN",
     "path": "interior-design/2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_EN.pdf",
     "date": "2026-11-10",
     "lang": "en",
     "pairId": "molding-opt-a-revb",
-    "review": true,
-    "titleRu": "Вариант молдингов без среднего горизонтального профиля (на проверку) · английский"
+    "titleRu": "Архив (сравнение 10 нояб. — заменено решением по комнатам) · английский",
+    "pin": false,
+    "history": true
   },
   {
     "title": "2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_ES.pdf",
-    "titleEn": "Moulding option without chair rail (for review) · Spanish",
-    "titleEs": "Opción de molduras sin guardasilla (para revisión) · español",
+    "titleEn": "Historical (Nov 10 comparison — superseded by room chair-rail split) · Spanish",
+    "titleEs": "Histórico (comparación 10 nov — reemplazado por decisión por cuarto) · español",
     "id": "2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_ES",
     "path": "interior-design/2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_ES.pdf",
     "date": "2026-11-10",
     "lang": "es",
     "pairId": "molding-opt-a-revb",
-    "review": true,
-    "titleRu": "Вариант молдингов без среднего горизонтального профиля (на проверку) · испанский"
+    "titleRu": "Архив (сравнение 10 нояб. — заменено решением по комнатам) · испанский",
+    "pin": false,
+    "history": true
   },
   {
     "title": "2026-11-02_U4_Whole-Unit_Walls-Trim-Outlets-Plan_R1.pdf",
-    "titleEn": "Walls, trim and outlets (working plan) · English",
-    "titleEs": "Muros, molduras y contactos (plan de trabajo) · inglés",
+    "titleEn": "Historical (Nov 2 R1, superseded — do not use): Earlier walls, trim & vertical outlets draft · English",
+    "titleEs": "Histórico (2 nov R1, reemplazado — no usar): Borrador anterior de muros, molduras y contactos verticales · inglés",
     "id": "1j_ol20Uk3Tbp_gCbxcynK-AVLZ2dEMoO",
     "path": "2026-11-02-walls-trim-outlets-R1/2026-11-02_U4_Whole-Unit_Walls-Trim-Outlets-Plan_R1.pdf",
     "date": "2026-11-02",
     "lang": "en",
     "pairId": "whole-unit-walls-r1",
-    "titleRu": "Стены, молдинги и розетки (рабочий план) · английский"
+    "titleRu": "Архив (2 нояб. R1, устарело — не использовать): Старый черновик стен, молдингов и вертикальных розеток · английский",
+    "pin": false,
+    "history": true
   },
   {
     "title": "2026-11-02_U4_Unidad_Muros-Molduras-Contactos_R1_ES.pdf",
-    "titleEn": "Walls, trim and outlets (working plan) · Spanish",
-    "titleEs": "Muros, molduras y contactos (plan de trabajo) · español",
+    "titleEn": "Historical (Nov 2 R1, superseded — do not use): Earlier walls, trim & vertical outlets draft · Spanish",
+    "titleEs": "Histórico (2 nov R1, reemplazado — no usar): Borrador anterior de muros, molduras y contactos verticales · español",
     "id": "2026-11-02_U4_Unidad_Muros-Molduras-Contactos_R1_ES",
     "path": "2026-11-02-walls-trim-outlets-R1/2026-11-02_U4_Unidad_Muros-Molduras-Contactos_R1_ES.pdf",
     "date": "2026-11-02",
     "lang": "es",
     "pairId": "whole-unit-walls-r1",
-    "titleRu": "Стены, молдинги и розетки (рабочий план) · испанский"
+    "titleRu": "Архив (2 нояб. R1, устарело — не использовать): Старый черновик стен, молдингов и вертикальных розеток · испанский",
+    "pin": false,
+    "history": true
   }
 ]

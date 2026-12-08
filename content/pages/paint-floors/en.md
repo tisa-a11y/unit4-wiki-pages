@@ -1,10 +1,15 @@
-# Paint & Floors
+# Walls & Floors
 
 ## Concept
-Marble-look tile in the bathroom, restored hardwood in the rooms, matte tile in the kitchen.
+Custom Edwardian picture-frame wall moulding aligned to original woodwork, distinct room-by-room wall and trim plans (Living Room + Dining Room, Hallway, Bedroom, and Bathroom wall and 43" wainscoting plans), one cohesive white color drench across the Hallway, Living Room and Dining Room, restored hardwood in the rooms, and matte floor tile in the kitchen.
+
+## Walls, trim and drywall
+- **Drywall staging:** 43 sheets of 1/2" drywall (41 regular and 2 moisture-resistant) are staged on site. Keep flat and dry; do not close any open wall cavity before rough-in checks clear.
+- **Separated room wall and trim plans:** Use ready-made off-the-shelf paint-grade trim stock (no on-site router milling) and set new frames parallel to existing baseboards, casings and 104" high picture rails. Distinct room-by-room trim rules: **Living Room & Dining Room** (two-tier frames, no middle chair rail; East bay paint-only; 3-bay Dining South built-in buffet), **Hallway** (three-wall trim and rail study), **Bedroom** (two-tier frames with 2" chair rail at 35"–37" AFF on North and South walls), and **Bathroom** (Bathroom Wall & Trim Plan plus 3-bay 43" beaded wainscoting on dry walls and 3×6 tile to 93-1/4" AFF on wet walls, shared with the Bathroom section).
+- **Horizontal-only room receptacles:** All room receptacles on trimmed walls use **horizontal-only faceplate orientation** (4-1/2" × 2-3/4"), centered in the 4" gap between the baseboard top and lower trim edge or reusing a suitable existing opening horizontally.
 
 ## Floors and paint
-- **Bathroom floor:** tile is laid. Check the toilet flange, then grout Warm Gray.
-- **Kitchen floor:** confirm the tile floor thickness (about 3/4") before final cabinet marks.
-- **Bedroom floor:** patch the missing hardwood before trim.
-- **Paint:** prime and paint after drywall.
+- **Bathroom floor:** 12×24 tile is laid with Warm Gray grout; keep finished tile covered with taped Ram Board.
+- **Kitchen floor:** confirm matte tile floor thickness (+t, about 3/4") before final cabinet and rough-in marks.
+- **Bedroom and room floors:** patch missing bedroom hardwood before trim and protect original wood floors.
+- **Paint:** Hallway, Living Room and Dining Room use **one single white color drench** across walls, trim and ceilings (exact white shade and surface sheens open). Prime and paint after drywall and trim prep.

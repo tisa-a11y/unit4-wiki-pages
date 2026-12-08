@@ -390,7 +390,7 @@
         north_ref: 'NORTH (Hallway) →',
         range_lbl: 'Range',
         base_lbl: 'BASE',
-        essex: 'Essex Green',
+        essex: 'Prefinished',
         side_trim: '+3/8" above counter',
         line_b_lbl: 'Line B Keyholes (+9-9/16" · 9-27/32" spread)',
         gas_zone: 'REAR GAS + 120V UTILITY BAY: 0-9/16"–4-15/16" Fin. Floor (+t) · Clear of Anti-Tip',
@@ -583,7 +583,7 @@
         north_ref: 'NORTE (Pasillo) →',
         range_lbl: 'Estufa',
         base_lbl: 'BASE',
-        essex: 'Essex Green',
+        essex: 'Prefinished',
         side_trim: '+3/8" s/ cubierta',
         line_b_lbl: 'Ojales Línea B (+9-9/16" · sep. 9-27/32")',
         gas_zone: 'FRANJA GAS + 120V TRASERA: 0-9/16"–4-15/16" Piso Term. (+t) · Libre Antivuelco',
@@ -1531,7 +1531,7 @@
         <rect x="${(xCl - 74).toFixed(2)}" y="${(yHoodBot - 24).toFixed(2)}" width="148" height="13" rx="2" fill="#ffffff" fill-opacity="0.95"/>
         <text x="${xCl.toFixed(2)}" y="${(yHoodBot - 14.5).toFixed(2)}" font-size="8.0" text-anchor="middle" font-weight="700" fill="${hoodStroke}">ZEPHYR ZSA-E30AS (${esc(toFrac16(m.hoodA))})</text>
 
-        <!-- Essex Green Left & Right Base Cabinets (exact 18" W x 36" H = 1:2 at baseline) -->
+        <!-- Prefinished Left & Right Base Cabinets (exact 18" W x 36" H = 1:2 at baseline) -->
         <rect data-elem="left-cab" x="${x0.toFixed(2)}" y="${yCtr.toFixed(2)}" width="${Math.max(4, x1 - x0).toFixed(2)}" height="${(fy - yCtr).toFixed(2)}" fill="#e6efe9" stroke="#2f4f42" stroke-width="1.8"/>
         <rect x="${x0.toFixed(2)}" y="${yCtr.toFixed(2)}" width="${Math.max(4, x1 - x0).toFixed(2)}" height="${(1.5 * pxPerIn).toFixed(2)}" fill="#94a3b8" stroke="#10202b" stroke-width="1.1"/>
         <text x="${((x0 + x1) / 2).toFixed(2)}" y="${((yCtr + fy) / 2 - 2).toFixed(2)}" font-size="8.6" text-anchor="middle" font-weight="700" fill="#2f4f42">${esc(toFrac16(m.leftCab))} ${esc(S.base_lbl)}</text>

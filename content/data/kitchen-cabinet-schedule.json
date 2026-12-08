@@ -152,8 +152,8 @@
       "wall": "West",
       "type": "Base",
       "order": 1,
-      "label_en": "West Left Base Cabinet (Essex Green)",
-      "label_es": "Gabinete Bajo Izquierdo Oeste (Essex Green)",
+      "label_en": "West Left Base Cabinet (Prefinished)",
+      "label_es": "Gabinete Bajo Izquierdo Oeste (Prefinished)",
       "station_start_in": 0.0,
       "width_in": 18.0,
       "depth_in": 24.0,
@@ -190,8 +190,8 @@
       "wall": "West",
       "type": "Base",
       "order": 3,
-      "label_en": "West Right Base Cabinet (Essex Green)",
-      "label_es": "Gabinete Bajo Derecho Oeste (Essex Green)",
+      "label_en": "West Right Base Cabinet (Prefinished)",
+      "label_es": "Gabinete Bajo Derecho Oeste (Prefinished)",
       "station_start_in": 48.0,
       "width_in": 18.0,
       "depth_in": 24.0,
@@ -399,8 +399,8 @@
       "status": "Verify on Site",
       "editable_width": true,
       "coupled_id": "S-B1",
-      "note_en": "0\"–36\" North from SE corner. Overlaps Subpanel infill zone (no screws 53\"–77\" above finished floor).",
-      "note_es": "0\"–36\" al Norte desde esquina SE. Cruza zona de relleno Subtablero (sin tornillos 53\"–77\" sobre piso terminado).",
+      "note_en": "0\"–36\" North from SE corner. Overlaps Dining Subpanel infill zone (no screws 53\"–77\" above finished floor).",
+      "note_es": "0\"–36\" al Norte desde esquina SE. Cruza zona de relleno Subtablero Comedor (sin tornillos 53\"–77\" sobre piso terminado).",
       "start_in": 0.0,
       "end_in": 36.0
     },
@@ -459,8 +459,8 @@
       "measure_boundary": "wall_to_wall",
       "status": "Open Option",
       "editable_width": true,
-      "note_en": "Verify on Friday mockup / measure on site. Shown in prior model (55-1/8\"–95-9/16\"); check Subpanel no-screw zone 53\"–77\".",
-      "note_es": "Verificar en maqueta viernes / medir en obra. En modelo previo (55-1/8\"–95-9/16\"); revisar zona sin tornillos Subtablero 53\"–77\".",
+      "note_en": "Verify on Friday mockup / measure on site. Shown in prior model (55-1/8\"–95-9/16\"); check Dining Subpanel no-screw zone 53\"–77\".",
+      "note_es": "Verificar en maqueta viernes / medir en obra. En modelo previo (55-1/8\"–95-9/16\"); revisar zona sin tornillos Subtablero Comedor 53\"–77\".",
       "start_in": 0.0,
       "end_in": 24.0
     },
@@ -572,10 +572,10 @@
     {
       "id": "clash-east-dining-subpanel",
       "severity": "HIGH",
-      "title_en": "East Wall Subpanel Infill Hold (No Screws 53\"–77\")",
-      "title_es": "Espera Relleno Subtablero Muro Este (Sin Tornillos 53\"–77\")",
-      "en": "Dining-side Subpanel sits behind East SE corner (est. 6\"–38\" from SE). Side-entry framing hold active — never route behind panel or drive cabinet screws in 53\"–77\" zone.",
-      "es": "El Subtablero está detrás del muro Este cerca de esquina SE (aprox. 6\"–38\"). Espera activa de entrada lateral — nunca abrir por atrás ni meter tornillos en 53\"–77\"."
+      "title_en": "East Wall Dining Subpanel Infill Hold (No Screws 53\"–77\")",
+      "title_es": "Espera Relleno Subtablero Comedor Muro Este (Sin Tornillos 53\"–77\")",
+      "en": "Dining-side Dining Subpanel sits behind East SE corner (est. 6\"–38\" from SE). Side-entry framing hold active — never route behind panel or drive cabinet screws in 53\"–77\" zone.",
+      "es": "El Subtablero Comedor está detrás del muro Este cerca de esquina SE (aprox. 6\"–38\"). Espera activa de entrada lateral — nunca abrir por atrás ni meter tornillos en 53\"–77\"."
     },
     {
       "id": "clash-west-alcove-and-chase",
@@ -607,7 +607,7 @@
       "wire_spec": "12/2 NM-B Yellow (20A)",
       "medium": "open_stud_bore",
       "color": "#D97706",
-      "bore_band_aff": "48 in AFF (48-3/4 in off bare subfloor) — strictly BELOW 53–121.5 in Subpanel steel back",
+      "bore_band_aff": "48 in AFF (48-3/4 in off bare subfloor) — strictly BELOW 53–121.5 in Dining Subpanel steel back",
       "waypoints_in": [
         [
           147.0,
@@ -627,8 +627,8 @@
         ]
       ],
       "hold_active": true,
-      "en": "Bore horizontally along Kitchen East studs at 48 in AFF (48-3/4 in bare wood, 5 in below the 53–121.5 in Subpanel red zone): coil 36 in tail beside panel bay -> East 1 (10 in N, LINE GFCI) -> LOAD to East 2 (45 in N) with 1/16 in nail plates.",
-      "es": "Tender horizontalmente por postes Este a 48 pulg. AFF (48-3/4 pulg. desde subpiso, debajo de la zona roja 53–121.5 pulg. del Subtablero): rollo de 36 pulg. -> Este 1 (10 pulg. N, GFCI LINE) -> LOAD a Este 2 (45 pulg. N) con placas 1/16 pulg.",
+      "en": "Bore horizontally along Kitchen East studs at 48 in AFF (48-3/4 in bare wood, 5 in below the 53–121.5 in Dining Subpanel red zone): coil 36 in tail beside panel bay -> East 1 (10 in N, LINE GFCI) -> LOAD to East 2 (45 in N) with 1/16 in nail plates.",
+      "es": "Tender horizontalmente por postes Este a 48 pulg. AFF (48-3/4 pulg. desde subpiso, debajo de la zona roja 53–121.5 pulg. del Subtablero Comedor): rollo de 36 pulg. -> Este 1 (10 pulg. N, GFCI LINE) -> LOAD a Este 2 (45 pulg. N) con placas 1/16 pulg.",
       "ru": "Горизонтальная сверловка восточной стены кухни на 48\" AFF (ниже красной зоны 53–121.5\" щита столовой): запас 36\" у щита -> East 1 (10\" С, УЗО LINE) -> LOAD к East 2 (45\" С) со стальными пластинами 1/16\".",
       "waypoints": [
         [
@@ -791,8 +791,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from REF-1 (68 in N, 15 in AFF recessed plain outlet on BRN120A1CS Panel DF) bores South along East studs at 24 in AFF (29 in below the 53–121.5 in Subpanel red zone) with 36 in labeled coil.",
-      "es": "Línea dedicada 12/2 Amarillo desde REF-1 (68 pulg. N, 15 pulg. AFF contacto empotrado en BRN120A1CS) corre al Sur a 24 pulg. AFF (debajo de la zona roja 53–121.5 pulg. del Subtablero) con rollo de 36 pulg.",
+      "en": "Dedicated 12/2 Yellow from REF-1 (68 in N, 15 in AFF recessed plain outlet on BRN120A1CS Panel DF) bores South along East studs at 24 in AFF (29 in below the 53–121.5 in Dining Subpanel red zone) with 36 in labeled coil.",
+      "es": "Línea dedicada 12/2 Amarillo desde REF-1 (68 pulg. N, 15 pulg. AFF contacto empotrado en BRN120A1CS) corre al Sur a 24 pulg. AFF (debajo de la zona roja 53–121.5 pulg. del Subtablero Comedor) con rollo de 36 pulg.",
       "ru": "Выделенный 12/2 жёлтый от REF-1 (68\" С, 15\" AFF утопленная розетка от АВДТ щита) идёт на юг на высоте 24\" AFF ниже красной зоны 53–121.5\" с бухтой 36\".",
       "waypoints": [
         [
@@ -835,8 +835,8 @@
         ]
       ],
       "hold_active": true,
-      "en": "Dedicated 12/2 Yellow from Under-Sink 2-Gang LEFT yoke (76 in W*, 14 in AFF, 20A Slim GFCI LINE-only) bores East along South studs at 24 in AFF (clear of 48–72 in DW bay and plumbing) around SE corner to Subpanel.",
-      "es": "Línea dedicada 12/2 Amarillo desde caja doble bajo tarja lado IZQ. (76 pulg. O*, 14 pulg. AFF, GFCI 20A solo LINE) corre al Este a 24 pulg. AFF (fuera del claro 48–72 pulg. de lavavajillas) hacia el Subtablero.",
+      "en": "Dedicated 12/2 Yellow from Under-Sink 2-Gang LEFT yoke (76 in W*, 14 in AFF, 20A Slim GFCI LINE-only) bores East along South studs at 24 in AFF (clear of 48–72 in DW bay and plumbing) around SE corner to Dining Subpanel.",
+      "es": "Línea dedicada 12/2 Amarillo desde caja doble bajo tarja lado IZQ. (76 pulg. O*, 14 pulg. AFF, GFCI 20A solo LINE) corre al Este a 24 pulg. AFF (fuera del claro 48–72 pulg. de lavavajillas) hacia el Subtablero Comedor.",
       "ru": "Выделенный 12/2 жёлтый от двойной коробки под мойкой ЛЕВ. (76\" З*, 14\" AFF, УЗО 20А только LINE) идёт на восток на 24\" AFF мимо ниши ПММ через угол ЮВ к щиту.",
       "waypoints": [
         [
@@ -883,8 +883,8 @@
         ]
       ],
       "hold_active": true,
-      "en": "Dedicated 14/2 White (100% separate neutral from #5!) from Under-Sink 2-Gang RIGHT yoke (76 in W*, 14 in AFF, 15A Slim GFCI LINE-only) bores East at 22 in AFF around SE corner to Subpanel; air tube goes to 90 in W* counter button.",
-      "es": "Línea dedicada 14/2 Blanco (neutro 100% separado de #5) desde caja doble lado DER. (76 pulg. O*, 14 pulg. AFF, GFCI 15A solo LINE) corre al Este a 22 pulg. AFF al Subtablero; manguera de aire sube al botón en 90 pulg. O*.",
+      "en": "Dedicated 14/2 White (100% separate neutral from #5!) from Under-Sink 2-Gang RIGHT yoke (76 in W*, 14 in AFF, 15A Slim GFCI LINE-only) bores East at 22 in AFF around SE corner to Dining Subpanel; air tube goes to 90 in W* counter button.",
+      "es": "Línea dedicada 14/2 Blanco (neutro 100% separado de #5) desde caja doble lado DER. (76 pulg. O*, 14 pulg. AFF, GFCI 15A solo LINE) corre al Este a 22 pulg. AFF al Subtablero Comedor; manguera de aire sube al botón en 90 pulg. O*.",
       "ru": "Выделенный 14/2 белый (отдельная нейтраль от #5!) от двойной коробки ПРАВ. (76\" З*, 14\" AFF, УЗО 15А только LINE) идёт на 22\" AFF вдоль юга к щиту; пневмокнопка на 90\" З*.",
       "waypoints": [
         [
@@ -931,8 +931,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White from RG-1 (33 in N, 3 in AFF recessed box inside low Viking rear pocket on BRN115A1CS Panel DF) rises straight up open West stud bay (>=6 in clear of 6 in hood duct) -> Kitchen Attic J-Box -> East along joists -> Subpanel.",
-      "es": "Línea dedicada 14/2 Blanco desde RG-1 (33 pulg. N, 3 pulg. AFF empotrado tras estufa Viking en BRN115A1CS) sube vertical por muro Oeste (>=6 pulg. lejos del ducto de 6 pulg.) -> Caja Ático Cocina -> vigas al Este -> Subtablero.",
+      "en": "Dedicated 14/2 White from RG-1 (33 in N, 3 in AFF recessed box inside low Viking rear pocket on BRN115A1CS Panel DF) rises straight up open West stud bay (>=6 in clear of 6 in hood duct) -> Kitchen Attic J-Box -> East along joists -> Dining Subpanel.",
+      "es": "Línea dedicada 14/2 Blanco desde RG-1 (33 pulg. N, 3 pulg. AFF empotrado tras estufa Viking en BRN115A1CS) sube vertical por muro Oeste (>=6 pulg. lejos del ducto de 6 pulg.) -> Caja Ático Cocina -> vigas al Este -> Subtablero Comedor.",
       "ru": "Выделенный 14/2 белый от RG-1 (33\" С, 3\" AFF в нижней нише плиты Viking) поднимается по западу (>=6\" от воздуховода 6\") -> Kitchen JB -> по балкам на восток -> к щиту.",
       "waypoints": [
         [
@@ -983,8 +983,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White from HD-1 flush 1-gang 2x3 box (~1 in proud @ 33 ± 2-1/4 in N, 83–86 in AFF inside 8-5/8 in Zephyr chimney) rises into Attic (keeping 8–10 in center duct bay clear) -> Kitchen Attic J-Box -> Subpanel (BRN115AFC + BRLWCS lock-off).",
-      "es": "Línea dedicada 14/2 Blanco desde caja 1-gang 2x3 (~1 pulg. afuera @ 33 ± 2-1/4 pulg. N, 83–86 pulg. AFF dentro del cubreducto Zephyr) sube al ático (dejando libre el claro central de 8–10 pulg.) -> Caja Cocina -> Subtablero (bloqueo BRLWCS).",
+      "en": "Dedicated 14/2 White from HD-1 flush 1-gang 2x3 box (~1 in proud @ 33 ± 2-1/4 in N, 83–86 in AFF inside 8-5/8 in Zephyr chimney) rises into Attic (keeping 8–10 in center duct bay clear) -> Kitchen Attic J-Box -> Dining Subpanel (BRN115AFC + BRLWCS lock-off).",
+      "es": "Línea dedicada 14/2 Blanco desde caja 1-gang 2x3 (~1 pulg. afuera @ 33 ± 2-1/4 pulg. N, 83–86 pulg. AFF dentro del cubreducto Zephyr) sube al ático (dejando libre el claro central de 8–10 pulg.) -> Caja Cocina -> Subtablero Comedor (bloqueo BRLWCS).",
       "ru": "Выделенный 14/2 белый от коробки 1-gang 2x3 (~1\" выступ @ 33 ± 2-1/4\" С, 83–86\" AFF внутри кожуха Zephyr) уходит на чердак (не перекрывая шахту 8–10\") -> Kitchen JB -> к щиту (фиксатор BRLWCS).",
       "waypoints": [
         [
@@ -1051,8 +1051,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Homerun 14/2 White rises from Subpanel into Attic -> North along East partition (1x2 guard strip within 72 in of Door 4 hatch) -> drops to Entry 3-Switch (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light, Sink Pendants (75/99 in W*), and Under-Cab LEDs.",
-      "es": "Alimentación 14/2 Blanco sube del Subtablero al ático -> Norte por muro Este (listón protector 1x2 a 72 pulg. de Escotilla 4) -> baja a 3-Apagadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central, Colgantes y LEDs.",
+      "en": "Homerun 14/2 White rises from Dining Subpanel into Attic -> North along East partition (1x2 guard strip within 72 in of Door 4 hatch) -> drops to Entry 3-Switch (6 in W of NE, 48 in AFF), feeding orthogonal 14/2 attic legs to Main Light, Sink Pendants (75/99 in W*), and Under-Cab LEDs.",
+      "es": "Alimentación 14/2 Blanco sube del Subtablero Comedor al ático -> Norte por muro Este (listón protector 1x2 a 72 pulg. de Escotilla 4) -> baja a 3-Apagadores (6 pulg. O de NE, 48 pulg. AFF) y reparte regresos ortogonales a Luz Central, Colgantes y LEDs.",
       "ru": "Ввод 14/2 белый от щита через чердак на север вдоль восточной перегородки (защитная планка 1x2 в зоне 72\" у люка) -> спуск к 3-выключателю (6\" З от СВ, 48\" AFF) и ортогональные линии на свет, подвесы и подсветку.",
       "waypoints": [
         [
@@ -1121,13 +1121,13 @@
         "ru": "Утверждены размеры шкафов от 22 ноя: угловая ЮВ 36\" + мусор 12\" + ПММ с готовым фасадом 24\" + мойка 30\" = 102\"; Восток 36 + ящики 18 + холодильник 28 = 82\" + верхний шкаф 30\"; pie-safe зашивается."
       },
       "mission": {
-        "en": "Tape-verify the common SE zero, South window CL (87 vs 90 in), rear-door casing clearance (6 vs 12 in filler), and pie-safe weatherproof closure BEFORE relocating sink plumbing or laser-setting Essex Green cabinets.",
-        "es": "Verificar con cinta el cero común SE, eje de ventana Sur (87 vs 90 pulg.), libramiento de chambrana trasera (relleno 6 vs 12 pulg.) y sellado exterior del pie-safe ANTES de mover plomería o nivelar gabinetes Essex Green.",
-        "ru": "Проверить лентой общий ноль ЮВ, ось южного окна (87\"/90\"), зазор до наличника двери (6\"/12\") и герметизацию pie-safe ДО переноса труб мойки и монтажа тумб Essex Green."
+        "en": "Tape-verify the common SE zero, South window CL (87 vs 90 in), rear-door casing clearance (6 vs 12 in filler), and pie-safe weatherproof closure BEFORE relocating sink plumbing or laser-setting Prefinished cabinets.",
+        "es": "Verificar con cinta el cero común SE, eje de ventana Sur (87 vs 90 pulg.), libramiento de chambrana trasera (relleno 6 vs 12 pulg.) y sellado exterior del pie-safe ANTES de mover plomería o nivelar gabinetes Prefinished.",
+        "ru": "Проверить лентой общий ноль ЮВ, ось южного окна (87\"/90\"), зазор до наличника двери (6\"/12\") и герметизацию pie-safe ДО переноса труб мойки и монтажа тумб Prefinished."
       },
       "hard_stops": {
-        "en": "STOP: (1) Hold sink drain/supply relocation until full-L tape markout & casing photos clear; (2) Zero cabinet screws inside East 13–27.5 in N x 53\"–121.5\" AFF (53\"–77\" tub + 77\"–121.5\" 1/16\" steel-plate riser behind E-U2) behind Subpanel; (3) Template countertop ONLY AFTER base cabinets are laser-leveled with real sink on site.",
-        "es": "ALTO: (1) Pausar reubicación de drenaje/agua de tarja hasta aprobar fotos del trazo en L; (2) Cero pijas de alacena en Este 13–27.5 pulg. N x 53–121.5 pulg. AFF detrás del Subtablero; (3) Plantillar cubierta SOLO DESPUÉS de nivelar gabinetes con tarja real.",
+        "en": "STOP: (1) Hold sink drain/supply relocation until full-L tape markout & casing photos clear; (2) Zero cabinet screws inside East 13–27.5 in N x 53\"–121.5\" AFF (53\"–77\" tub + 77\"–121.5\" 1/16\" steel-plate riser behind E-U2) behind Dining Subpanel; (3) Template countertop ONLY AFTER base cabinets are laser-leveled with real sink on site.",
+        "es": "ALTO: (1) Pausar reubicación de drenaje/agua de tarja hasta aprobar fotos del trazo en L; (2) Cero pijas de alacena en Este 13–27.5 pulg. N x 53–121.5 pulg. AFF detrás del Subtablero Comedor; (3) Plantillar cubierta SOLO DESPUÉS de nivelar gabinetes con tarja real.",
         "ru": "СТОП: (1) Не переносить трубы мойки до фото полной разметки L-кухни; (2) Ноль саморезов шкафов в зоне 13–27.5\" С x 53\"–121.5\" AFF (53\"–77\" tub + 77\"–121.5\" 1/16\" steel-plate riser behind E-U2) за щитом столовой; (3) Замер столешницы ТОЛЬКО ПОСЛЕ выравнивания тумб с мойкой."
       }
     },
@@ -1256,8 +1256,8 @@
           "ru": "Шаг 2 — Герметизация pie-safe, закладные верхних шкафов и трубы мойки"
         },
         "where": {
-          "en": "Inspect South exterior wall at former pie-safe (26–60 in W of SE) and East upper wall (0–54 in N of SE, staying clear of 13–27.5 in N x 53\"–121.5\" AFF (53\"–77\" tub + 77\"–121.5\" 1/16\" steel-plate riser behind E-U2) Subpanel zone).",
-          "es": "Revisar muro Sur en antiguo pie-safe (26–60 pulg. O de SE) y parte alta Este (0–54 pulg. N, fuera de la zona 13–27.5 N x 53–121.5 pulg. del Subtablero).",
+          "en": "Inspect South exterior wall at former pie-safe (26–60 in W of SE) and East upper wall (0–54 in N of SE, staying clear of 13–27.5 in N x 53\"–121.5\" AFF (53\"–77\" tub + 77\"–121.5\" 1/16\" steel-plate riser behind E-U2) Dining Subpanel zone).",
+          "es": "Revisar muro Sur en antiguo pie-safe (26–60 pulg. O de SE) y parte alta Este (0–54 pulg. N, fuera de la zona 13–27.5 N x 53–121.5 pulg. del Subtablero Comedor).",
           "ru": "Осмотреть южную нишу pie-safe (26–60\" З от ЮВ) и верх восточной стены (0–54\" С, обходя зону щита 13–27.5\" С x 53–121.5\")."
         },
         "grab": {
@@ -1288,8 +1288,8 @@
           {
             "id": "kfp-s2-c2",
             "focus": "opt-upper-east",
-            "en": "Install upper-cabinet 2x6 blocking keeping zero fasteners inside East 13–27.5 in by 53–121.5 in Subpanel zone.",
-            "es": "Instalar refuerzos 2x6 para alacenas manteniendo cero tornillos en la zona 13–27.5 x 53–121.5 pulg. del Subtablero.",
+            "en": "Install upper-cabinet 2x6 blocking keeping zero fasteners inside East 13–27.5 in by 53–121.5 in Dining Subpanel zone.",
+            "es": "Instalar refuerzos 2x6 para alacenas manteniendo cero tornillos en la zona 13–27.5 x 53–121.5 pulg. del Subtablero Comedor.",
             "ru": "Смонтировать закладные 2x6 верхних шкафов без единого крепежа в зоне 13–27.5\" x 53–121.5\" щита столовой."
           },
           {
@@ -1306,13 +1306,13 @@
           "ru": "Ловушка влаги pie-safe: Зашивка ГКЛ изнутри без наружной герметизации приведёт к протечкам за южными тумбами!"
         },
         "check": {
-          "en": "Pie-safe moisture/seal photo, East blocking photo clear of Subpanel red box, and sink plumbing test photo are logged.",
+          "en": "Pie-safe moisture/seal photo, East blocking photo clear of Dining Subpanel red box, and sink plumbing test photo are logged.",
           "es": "Fotos registradas de sellado/humedad en pie-safe, refuerzos Este fuera de zona roja y prueba hidráulica de tarja.",
           "ru": "Загружены фото герметизации pie-safe, закладных Востока мимо красной зоны щита и опрессовки труб мойки."
         },
         "instruction": {
-          "en": "Inspect South exterior wall at former pie-safe (26–60 in W of SE) and East upper wall (0–54 in N of SE, staying clear of 13–27.5 in N x 53\"–121.5\" AFF (53\"–77\" tub + 77\"–121.5\" 1/16\" steel-plate riser behind E-U2) Subpanel zone).",
-          "es": "Revisar muro Sur en antiguo pie-safe (26–60 pulg. O de SE) y parte alta Este (0–54 pulg. N, fuera de la zona 13–27.5 N x 53–121.5 pulg. del Subtablero).",
+          "en": "Inspect South exterior wall at former pie-safe (26–60 in W of SE) and East upper wall (0–54 in N of SE, staying clear of 13–27.5 in N x 53\"–121.5\" AFF (53\"–77\" tub + 77\"–121.5\" 1/16\" steel-plate riser behind E-U2) Dining Subpanel zone).",
+          "es": "Revisar muro Sur en antiguo pie-safe (26–60 pulg. O de SE) y parte alta Este (0–54 pulg. N, fuera de la zona 13–27.5 N x 53–121.5 pulg. del Subtablero Comedor).",
           "ru": "Осмотреть южную нишу pie-safe (26–60\" З от ЮВ) и верх восточной стены (0–54\" С, обходя зону щита 13–27.5\" С x 53–121.5\")."
         },
         "field_trap": {
@@ -1331,8 +1331,8 @@
           {
             "id": "kfp-s2-c2",
             "focus": "opt-upper-east",
-            "en": "Install upper-cabinet 2x6 blocking keeping zero fasteners inside East 13–27.5 in by 53–121.5 in Subpanel zone.",
-            "es": "Instalar refuerzos 2x6 para alacenas manteniendo cero tornillos en la zona 13–27.5 x 53–121.5 pulg. del Subtablero.",
+            "en": "Install upper-cabinet 2x6 blocking keeping zero fasteners inside East 13–27.5 in by 53–121.5 in Dining Subpanel zone.",
+            "es": "Instalar refuerzos 2x6 para alacenas manteniendo cero tornillos en la zona 13–27.5 x 53–121.5 pulg. del Subtablero Comedor.",
             "ru": "Смонтировать закладные 2x6 верхних шкафов без единого крепежа в зоне 13–27.5\" x 53–121.5\" щита столовой."
           },
           {
@@ -1350,9 +1350,9 @@
         "jump_step": "cabinets",
         "photo_gate": true,
         "title": {
-          "en": "Step 3 — High-Point Laser Leveling, Set Essex Green Cabinets & Template Counter",
-          "es": "Paso 3 — Nivelación Láser desde Punto Alto, Gabinetes Essex Green y Plantilla",
-          "ru": "Шаг 3 — Лазер от высшей точки пола, установка Essex Green и замер столешницы"
+          "en": "Step 3 — High-Point Laser Leveling, Set Prefinished Cabinets & Template Counter",
+          "es": "Paso 3 — Nivelación Láser desde Punto Alto, Gabinetes Prefabricados y Plantilla",
+          "ru": "Шаг 3 — Лазер от высшей точки пола, установка готовых шкафов и замер столешницы"
         },
         "where": {
           "en": "Start at SE Corner (0 in) where South and East runs lock together, sweeping the green laser across South, East, and West floors to find the highest spot first.",
@@ -1444,84 +1444,388 @@
         ]
       }
     ],
-    "where_to_start_en": "Start at Kitchen SE Corner (0 in wall-to-wall): blue-tape full South (102 in + 6/12 in end) and East (82 in) runs and shoot 5 verification photos before moving sink plumbing (43 drywall sheets moved to scheduled staging window staging only).",
-    "where_to_start_es": "Iniciar en Esquina SE de Cocina (0 pulg. paño a paño): trazar con cinta azul corridas Sur (102 pulg.) y Este (82 pulg.) y tomar las 5 fotos antes de mover plomería (tablaroca movida al ventana de acopio programada solo acopio)."
+    "where_to_start_en": "Start at Kitchen SE Corner (0 in wall-to-wall): blue-tape full South (102 in + 6/12 in end) and East (82 in) runs and record the measurements before moving sink plumbing (photos requested, not required).",
+    "where_to_start_es": "Iniciar en Esquina SE de Cocina (0 pulg. paño a paño): trazar con cinta azul corridas Sur (102 pulg. + 6/12 pulg. de remate) y Este (82 pulg.) y anotar las medidas antes de mover plomería (fotos solicitadas, no obligatorias)."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
+      "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
+      "Gap/cover card — checked off in Todoist Dec 2 (reported completion; completer not recorded).",
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "John’s prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
+      "John’s November 21 photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
       "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John…",
+      "Clear kitchen + full-L floor/wall staging (card checked off Dec 1, a valid human completion; current card state is on the card; the measurements still to record are in the Dec…",
+      "**Full kitchen fit verification (card checked off Dec 1, a valid human completion; current card state is on the card):** the fit measurements themselves are still to record (Dec…",
+      "John — labeled photo set for the latest mockup (full L; fridge return/corner and swings; sink/window datum; 6-inch versus 12-inch clear passage including countertop; uppers…",
+      "John — full measured floor/wall kitchen staging (both L runs, corner, cabinets/appliances, countertop/upper lines): checked off Dec 1, a valid human completion; current card…",
+      "John — nested staging-evidence task: checked off Dec 1, a valid human completion; current card state is on the card. Photos requested, not required",
       "Earlier layout recorded from John's Magicplan; full restaging/review now required",
-      "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
+      "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
-      "Earlier markout reported prior check; superseded by the full staging/review requirement"
+      "Earlier markout reported November 5; superseded by the full staging/review requirement",
+      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card."
     ],
-    "verified_installed": [
+    "reported_installed": [
+      "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
+      "Gap/cover card — checked off in Todoist Dec 2 (reported completion; completer not recorded).",
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "John’s prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
+      "John’s November 21 photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
       "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John…",
+      "Clear kitchen + full-L floor/wall staging (card checked off Dec 1, a valid human completion; current card state is on the card; the measurements still to record are in the Dec…",
+      "**Full kitchen fit verification (card checked off Dec 1, a valid human completion; current card state is on the card):** the fit measurements themselves are still to record (Dec…",
+      "John — labeled photo set for the latest mockup (full L; fridge return/corner and swings; sink/window datum; 6-inch versus 12-inch clear passage including countertop; uppers…",
+      "John — full measured floor/wall kitchen staging (both L runs, corner, cabinets/appliances, countertop/upper lines): checked off Dec 1, a valid human completion; current card…",
+      "John — nested staging-evidence task: checked off Dec 1, a valid human completion; current card state is on the card. Photos requested, not required",
       "Earlier layout recorded from John's Magicplan; full restaging/review now required",
-      "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
+      "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
-      "Earlier markout reported prior check; superseded by the full staging/review requirement"
+      "Earlier markout reported November 5; superseded by the full staging/review requirement",
+      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card."
+    ],
+    "verified_installed": [],
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "ks4-close-in-after-rough-in-6j4MfhQpv35CcJC7",
+        "text": "Close zero walls until rough-in and open-wall tape-measure checks are complete; verification photos are requested, not required.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "ks4-hood-gap-duct-6j4P6JjqHqhcV6Q7",
+        "text": "Kitchen West & Whole-Unit Rough-In Gate: reconcile the full-L kitchen floor/wall mockup ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and record the actual post-raise Zephyr ZSA-E30AS assembled-cover-to-finished-ceiling gap, the dedicated roof-vent route (attic path, roof covering, terminal position) and enclosure dimensions before any further enclosure, ceiling or roof cut (the 6-in ceiling hole is reported drilled; do not cut a second one), making the final duct connection, or closing walls. The gap/fit card [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) was checked off Dec 2 (reported completion; no measurement on record). See STATUS-NOW.md for the active sequence.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "ks4-subpanel-east-wall-6hvRcQ4XC9mr56g7",
+        "text": "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "hold:kitchen:5d9497a1",
+        "text": "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-cabinet-schedule.json",
+          "plan:kitchen/kitchen-electrical-plan-data.json",
+          "plan:kitchen/kitchen-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-cabinet-schedule.json",
+          "kitchen/kitchen-electrical-plan-data.json",
+          "kitchen/kitchen-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:2806378d",
+        "text": "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-cabinet-schedule.json",
+          "plan:kitchen/kitchen-electrical-plan-data.json",
+          "plan:kitchen/kitchen-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-cabinet-schedule.json",
+          "kitchen/kitchen-electrical-plan-data.json",
+          "kitchen/kitchen-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:eff4f12b",
+        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-cabinet-schedule.json",
+          "plan:kitchen/kitchen-electrical-plan-data.json",
+          "plan:kitchen/kitchen-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-cabinet-schedule.json",
+          "kitchen/kitchen-electrical-plan-data.json",
+          "kitchen/kitchen-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:5c1de06c",
+        "text": "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:ea3073f7",
+        "text": "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:4a29eb94",
+        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
     "active_holds": [
-      "**Drywall Delivery Status & Reopened Layout/Plumbing Photo Gate — tile phase (`6j4MfhQpv35CcJC7`):** **Lowe's reports delivered (prior check); onsite count, condition, and dry staging not yet confirmed**…",
-      "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
-      "✅ Subpanel location at **`Subpanel` (dining-side wall)** — side-entry details and blocking on `Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
+      "Close zero walls until rough-in and open-wall tape-measure checks are complete; verification photos are requested, not required.",
+      "Kitchen West & Whole-Unit Rough-In Gate: reconcile the full-L kitchen floor/wall mockup ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and record the actual post-raise Zephyr ZSA-E30AS assembled-cover-to-finished-ceiling gap, the dedicated roof-vent route (attic path, roof covering, terminal position) and enclosure dimensions before any further enclosure, ceiling or roof cut (the 6-in ceiling hole is reported drilled; do not cut a second one), making the final duct connection, or closing walls. The gap/fit card [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) was checked off Dec 2 (reported completion; no measurement on record). See STATUS-NOW.md for the active sequence.",
+      "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel.",
+      "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
+      "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+      "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
+      "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
+      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "active_holds_count": 9,
+    "pending_triage_count": 1,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-12-07_1723_AG-PM_RUL-20261207-09-Smoke-Detector-Existing-Wiring-Receipt",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Owner Ruling (2026-12-07 17:18:54 PT, antigravity:conv:3b859310):** \"we'll just re-use the current wiring for the smoke detector and a 10 year batterly life one.",
+        "mtime": "2026-12-08T01:24:43+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
-    "spec_sha256_12": "17031f6ee799"
+    "spec_sha256_12": "0328660a3ed2",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
+    "status_now_watermark": "2026-12-07 18:17 PT",
+    "status_now_sha256": "33aea4c8bd79",
+    "status_now_sha256_12": "33aea4c8bd79",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
+      "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
+      "Gap/cover card — checked off in Todoist Dec 2 (reported completion; completer not recorded).",
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "John’s prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
+      "John’s November 21 photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
       "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John…",
+      "Clear kitchen + full-L floor/wall staging (card checked off Dec 1, a valid human completion; current card state is on the card; the measurements still to record are in the Dec…",
+      "**Full kitchen fit verification (card checked off Dec 1, a valid human completion; current card state is on the card):** the fit measurements themselves are still to record (Dec…",
+      "John — labeled photo set for the latest mockup (full L; fridge return/corner and swings; sink/window datum; 6-inch versus 12-inch clear passage including countertop; uppers…",
+      "John — full measured floor/wall kitchen staging (both L runs, corner, cabinets/appliances, countertop/upper lines): checked off Dec 1, a valid human completion; current card…",
+      "John — nested staging-evidence task: checked off Dec 1, a valid human completion; current card state is on the card. Photos requested, not required",
       "Earlier layout recorded from John's Magicplan; full restaging/review now required",
-      "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
+      "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
-      "Earlier markout reported prior check; superseded by the full staging/review requirement"
+      "Earlier markout reported November 5; superseded by the full staging/review requirement",
+      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card."
     ],
-    "verified_installed": [
+    "reported_installed": [
+      "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
+      "Gap/cover card — checked off in Todoist Dec 2 (reported completion; completer not recorded).",
       "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
       "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
-      "John’s prior check photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
+      "John’s November 21 photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
       "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John…",
+      "Clear kitchen + full-L floor/wall staging (card checked off Dec 1, a valid human completion; current card state is on the card; the measurements still to record are in the Dec…",
+      "**Full kitchen fit verification (card checked off Dec 1, a valid human completion; current card state is on the card):** the fit measurements themselves are still to record (Dec…",
+      "John — labeled photo set for the latest mockup (full L; fridge return/corner and swings; sink/window datum; 6-inch versus 12-inch clear passage including countertop; uppers…",
+      "John — full measured floor/wall kitchen staging (both L runs, corner, cabinets/appliances, countertop/upper lines): checked off Dec 1, a valid human completion; current card…",
+      "John — nested staging-evidence task: checked off Dec 1, a valid human completion; current card state is on the card. Photos requested, not required",
       "Earlier layout recorded from John's Magicplan; full restaging/review now required",
-      "Old pie-safe removal previously reported; former shelf-retention direction superseded prior check (seal and cover over)",
+      "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
       "Range, hood, refrigerator and sink bought",
-      "Earlier markout reported prior check; superseded by the full staging/review requirement"
+      "Earlier markout reported November 5; superseded by the full staging/review requirement",
+      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card."
+    ],
+    "verified_installed": [],
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "ks4-close-in-after-rough-in-6j4MfhQpv35CcJC7",
+        "text": "Close zero walls until rough-in and open-wall tape-measure checks are complete; verification photos are requested, not required.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "ks4-hood-gap-duct-6j4P6JjqHqhcV6Q7",
+        "text": "Kitchen West & Whole-Unit Rough-In Gate: reconcile the full-L kitchen floor/wall mockup ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and record the actual post-raise Zephyr ZSA-E30AS assembled-cover-to-finished-ceiling gap, the dedicated roof-vent route (attic path, roof covering, terminal position) and enclosure dimensions before any further enclosure, ceiling or roof cut (the 6-in ceiling hole is reported drilled; do not cut a second one), making the final duct connection, or closing walls. The gap/fit card [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) was checked off Dec 2 (reported completion; no measurement on record). See STATUS-NOW.md for the active sequence.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "ks4-subpanel-east-wall-6hvRcQ4XC9mr56g7",
+        "text": "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "hold:kitchen:5d9497a1",
+        "text": "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-cabinet-schedule.json",
+          "plan:kitchen/kitchen-electrical-plan-data.json",
+          "plan:kitchen/kitchen-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-cabinet-schedule.json",
+          "kitchen/kitchen-electrical-plan-data.json",
+          "kitchen/kitchen-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:2806378d",
+        "text": "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-cabinet-schedule.json",
+          "plan:kitchen/kitchen-electrical-plan-data.json",
+          "plan:kitchen/kitchen-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-cabinet-schedule.json",
+          "kitchen/kitchen-electrical-plan-data.json",
+          "kitchen/kitchen-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:eff4f12b",
+        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-cabinet-schedule.json",
+          "plan:kitchen/kitchen-electrical-plan-data.json",
+          "plan:kitchen/kitchen-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-cabinet-schedule.json",
+          "kitchen/kitchen-electrical-plan-data.json",
+          "kitchen/kitchen-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:5c1de06c",
+        "text": "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:ea3073f7",
+        "text": "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:4a29eb94",
+        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
     "active_holds": [
-      "**Drywall Delivery Status & Reopened Layout/Plumbing Photo Gate — tile phase (`6j4MfhQpv35CcJC7`):** **Lowe's reports delivered (prior check); onsite count, condition, and dry staging not yet confirmed**…",
-      "**Active Rough-In & Prerequisite Sequence:** Bathroom frosted window/pine `1×6` casing + `#13` boxes",
-      "✅ Subpanel location at **`Subpanel` (dining-side wall)** — side-entry details and blocking on `Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
+      "Close zero walls until rough-in and open-wall tape-measure checks are complete; verification photos are requested, not required.",
+      "Kitchen West & Whole-Unit Rough-In Gate: reconcile the full-L kitchen floor/wall mockup ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and record the actual post-raise Zephyr ZSA-E30AS assembled-cover-to-finished-ceiling gap, the dedicated roof-vent route (attic path, roof covering, terminal position) and enclosure dimensions before any further enclosure, ceiling or roof cut (the 6-in ceiling hole is reported drilled; do not cut a second one), making the final duct connection, or closing walls. The gap/fit card [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) was checked off Dec 2 (reported completion; no measurement on record). See STATUS-NOW.md for the active sequence.",
+      "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel.",
+      "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
+      "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+      "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
+      "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
+      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "active_holds_count": 9,
+    "pending_triage_count": 1,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-12-07_1723_AG-PM_RUL-20261207-09-Smoke-Detector-Existing-Wiring-Receipt",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Owner Ruling (2026-12-07 17:18:54 PT, antigravity:conv:3b859310):** \"we'll just re-use the current wiring for the smoke detector and a 10 year batterly life one.",
+        "mtime": "2026-12-08T01:24:43+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
-    "spec_sha256_12": "17031f6ee799"
+    "spec_sha256_12": "0328660a3ed2",
+    "source_generation": "d1cd7a0681a398eb"
   },
   "active_holds": [
-    "**NO Drywall Unload prep phase:** Lowe's moved all `43` `1/2\"` sheets (`41` regular + `2` Mold Guard, [`6j4MfhQpv35CcJC7`](https://app.todoist.com/app/task/6j4MfhQpv35CcJC7)) to **scheduled staging window",
-    "**scheduled phase–scheduled date – scheduled date Sequence:** scheduled phase Bathroom window/pine casing + `#13` boxes (`crew`) -> tile phase Bathroom floor grout & `AO 0025` `3×6` wall tile",
-    "✅ Subpanel location at **`Subpanel` (dining-side wall)** — side-entry details and blocking on `Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
+    "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
+    "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+    "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
   ]
 }

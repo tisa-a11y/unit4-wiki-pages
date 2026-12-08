@@ -1374,7 +1374,7 @@
       { h: "bedroom", en: "Bedroom", es: "Recámara", ru: "Спальня" },
       { h: "living-dining", en: "Living & Dining", es: "Sala y Comedor", ru: "Гостиная и столовая" },
       { h: "hallway", en: "Hallway", es: "Pasillo", ru: "Коридор" },
-      { h: "paint-floors", en: "Paint & Floors", es: "Pintura y Pisos", ru: "Покраска и полы" }
+      { h: "paint-floors", en: "Walls & Floors", es: "Muros y pisos", ru: "Стены и полы" }
     ];
     if (open) {
       drawer.innerHTML =

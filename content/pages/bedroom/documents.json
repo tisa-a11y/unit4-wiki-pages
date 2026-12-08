@@ -44,8 +44,9 @@
     "date": "2026-11-08",
     "lang": "en",
     "pairId": "bedroom-r2-packet",
-    "review": true,
-    "titleRu": "Пакет раскладки молдингов спальни (проект, не утверждён) · английский"
+    "titleRu": "Пакет раскладки молдингов спальни (проект, не утверждён) · английский",
+    "history": true,
+    "pin": false
   },
   {
     "title": "2026-11-08_U4_bedroom_trim-installation-packet_R2_ES.pdf",
@@ -56,8 +57,9 @@
     "date": "2026-11-08",
     "lang": "es",
     "pairId": "bedroom-r2-packet",
-    "review": true,
-    "titleRu": "Пакет раскладки молдингов спальни (проект, не утверждён) · испанский"
+    "titleRu": "Пакет раскладки молдингов спальни (проект, не утверждён) · испанский",
+    "history": true,
+    "pin": false
   },
   {
     "title": "2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_EN.pdf",
@@ -85,27 +87,29 @@
   },
   {
     "title": "2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_EN.pdf",
-    "titleEn": "Moulding option without chair rail (for review) · English",
-    "titleEs": "Opción de molduras sin guardasilla (para revisión) · inglés",
+    "titleEn": "Historical (Nov 10 comparison — superseded by room chair-rail split) · English",
+    "titleEs": "Histórico (comparación 10 nov — reemplazado por decisión por cuarto) · inglés",
     "id": "2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_EN",
     "path": "interior-design/2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_EN.pdf",
     "date": "2026-11-10",
     "lang": "en",
     "pairId": "molding-opt-a-revb",
-    "review": true,
-    "titleRu": "Вариант молдингов без среднего горизонтального профиля (на проверку) · английский"
+    "titleRu": "Архив (сравнение 10 нояб. — заменено решением по комнатам) · английский",
+    "pin": false,
+    "history": true
   },
   {
     "title": "2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_ES.pdf",
-    "titleEn": "Moulding option without chair rail (for review) · Spanish",
-    "titleEs": "Opción de molduras sin guardasilla (para revisión) · español",
+    "titleEn": "Historical (Nov 10 comparison — superseded by room chair-rail split) · Spanish",
+    "titleEs": "Histórico (comparación 10 nov — reemplazado por decisión por cuarto) · español",
     "id": "2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_ES",
     "path": "interior-design/2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_ES.pdf",
     "date": "2026-11-10",
     "lang": "es",
     "pairId": "molding-opt-a-revb",
-    "review": true,
-    "titleRu": "Вариант молдингов без среднего горизонтального профиля (на проверку) · испанский"
+    "titleRu": "Архив (сравнение 10 нояб. — заменено решением по комнатам) · испанский",
+    "pin": false,
+    "history": true
   },
   {
     "title": "2026-11-02_U4_Bedroom_Wall-B_RevB_EN.pdf",

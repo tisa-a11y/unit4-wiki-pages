@@ -1,34 +1,34 @@
 [
   {
-    "kEn": "Panel wall",
-    "kEs": "Muro del tablero",
-    "vEn": "Subpanel, dining side · no outlet by the door swing",
-    "vEs": "Subpanel, lado del comedor · sin contacto junto a la puerta",
-    "kRu": "Стена щитка",
-    "vRu": "Subpanel, со стороны столовой · без розетки у двери"
+    "kEn": "Moulding layout",
+    "kEs": "Diseño de molduras",
+    "kRu": "Раскладка молдингов",
+    "vEn": "Option A: NO chair rail · two-tier picture frames (13-1/2\"–37\" & 41\"–100\") · East bay paint-only",
+    "vEs": "Opción A: SIN guardasilla · marcos en dos niveles (13-1/2\"–37\" y 41\"–100\") · bay Este solo pintura",
+    "vRu": "Вариант A: БЕЗ среднего молдинга · рамки в два яруса (13-1/2\"–37\" и 41\"–100\") · эркер под покраску"
   },
   {
-    "kEn": "Wall labels",
-    "kEs": "Nombres de muros",
-    "vEn": "Dining D01–Subpanel · Living L01–L06",
-    "vEs": "Comedor D01–Subpanel · Sala L01–L06",
-    "kRu": "Маркировка стен",
-    "vRu": "Столовая D01–Subpanel · Гостиная L01–L06"
+    "kEn": "Outlets & circuits",
+    "kEs": "Contactos y circuitos",
+    "kRu": "Розетки и линии",
+    "vEn": "100% horizontal-only (4-1/2\" × 2-3/4\") in 4\" band · fished 12/2 Romex (Living #10, Dining #17)",
+    "vEs": "100% horizontales (4-1/2\" × 2-3/4\") en franja de 4\" · Romex 12/2 pescado (Sala #10, Comedor #17)",
+    "vRu": "Только горизонтальные (4-1/2\" × 2-3/4\") в полосе 4\" · кабель 12/2 Romex (Гостиная #10, Столовая #17)"
   },
   {
-    "kEn": "Outlets",
-    "kEs": "Contactos",
-    "vEn": "Empty conduit · clear of pocket doors",
-    "vEs": "Tubo vacío · lejos de puertas corredizas",
-    "kRu": "Розетки",
-    "vRu": "Пустые каналы · не заходить в карманы дверей"
+    "kEn": "Dining Subpanel & pockets",
+    "kEs": "Subtablero y puertas",
+    "kRu": "Щиток и кассетные двери",
+    "vEn": "Zero outlets on Dining Subpanel wall · zero screws or boxes in ~33\" pocket-door cavities",
+    "vEs": "Cero contactos en muro del Dining Subpanel · cero tornillos o cajas en cavidades de ~33\"",
+    "vRu": "Ноль розеток на стене Dining Subpanel · без крепежа и коробок в карманах дверей ~33\""
   },
   {
-    "kEn": "Wait",
-    "kEs": "Esperar",
-    "vEn": "No wire · no moulding cuts",
-    "vEs": "Sin cable · sin cortar molduras",
-    "kRu": "На паузе",
-    "vRu": "Без протяжки провода · без резки молдингов"
+    "kEn": "Paint & holds",
+    "kEs": "Pintura y pausas",
+    "kRu": "Покраска и паузы",
+    "vEn": "White color drench across walls, trim & ceiling · tape walls & 3-bay Dining buffet before cutting trim",
+    "vEs": "Blanco continuo (color drench) en muros, molduras y plafón · medir muros y vitrina antes de cortar",
+    "vRu": "Единый белый цвет (color drench) · обмерить стены и 3-секционный буфет до нарезки молдингов"
   }
 ]
