@@ -178,12 +178,13 @@ def legend(fid, study=False, schematic=False, new=True, outlets=None, history=Fa
     col_w = 250
     cols = 2
     rows = (len(items) + cols - 1) // cols
-    ev_items = (('rec', 'REC', 'recorded in the project'), ('obs', 'OBS', 'seen in a photo or drawing'),
+    ev_items = (('rec', 'REC', 'recorded in the project'), ('obs', 'OBS', 'seen in photo/drawing: verify'),
                 ('inf', 'INF', 'worked out, not recorded'), ('prop', 'PROP', 'proposed, not accepted'),
-                ('unk', 'UNK', 'unknown: verify'))
+                ('model', 'SCAN', 'from scan model, not taped'), ('prop', 'STUDY', 'proportion/design study'),
+                ('unk', 'UNK', 'unknown: verify on site'))
     ev_rows = (len(ev_items) + cols - 1) // cols
     out_items = [('plate', 'new opening, on room circuit: horizontal in 4" gap'),
-                 ('exist', 'existing opening, on room circuit: horizontal, not taped'),
+                 ('exist', 'existing opening (seen in photo, verify): horizontal'),
                  ('r1', 'new opening, on Bath circuit #13: horizontal in 4" gap'),
                  ('patch', 'unused existing hole ("patch over") or local patch')]
     out_items = [it for it in out_items if outlets and it[0] in outlets]
@@ -214,7 +215,7 @@ def legend(fid, study=False, schematic=False, new=True, outlets=None, history=Fa
         x = 12 + (i % cols) * col_w
         y = y0 + 22 + (i // cols) * 24
         g.tag(x, y, word, kind=kind, size=10)
-        g.text(x + 46, y, expl, size=11)
+        g.text(x + 54, y, expl, size=11)
     if out_items:
         y1 = y0 + 22 + ev_rows * 24 + 4
         g.text(12, y1, 'Outlets and access', size=11.5, weight=700)

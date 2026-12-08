@@ -82,12 +82,12 @@ def rail_ends(fid):
     g.text(ox, 22, 'BR-1  Wall A, west end at the niche opening line', size=13, weight=700)
     g.text(ox, 39, 'Plan, looking down at rail height. Station 0.', size=11, fill=C['muted'])
     g.rect(ox, oy - wall_t, 380, wall_t, fill=f'url(#{fid}-cut)', stroke=C['fg'], sw=1.2)
-    g.text(ox + 6, oy - wall_t - 7, 'north wall: same plane continues into the niche', size=10.5, fill=C['muted'])
+    g.text(ox + 6, oy - wall_t - 15, 'north wall: same plane continues into the niche', size=10.5, fill=C['muted'])
     x0 = ox + 160
     g.poly([(x0, oy), (ox + 380, oy), (ox + 380, oy + p * s), (x0 + p * s, oy + p * s)], fill=C['railfill'],
            stroke=C['primary'], sw=1.6)
     g.poly([(x0, oy), (x0 + p * s, oy + p * s), (x0, oy + p * s)], fill='#ffffff', stroke=C['primary'], sw=1.6)
-    g.line(x0, oy - wall_t - 18, x0, oy + 86, stroke=C['fg'], sw=1.1, dash='8 3 2 3')
+    g.line(x0, oy - wall_t - 8, x0, oy + 86, stroke=C['fg'], sw=1.1, dash='8 3 2 3')
     g.text(x0 - 10, oy + 30, 'NICHE SIDE', size=10.5, fill=C['muted'], anchor='end', weight=700)
     g.text(x0 - 10, oy + 44, 'no rail · no frames', size=10.5, fill=C['muted'], anchor='end')
     g.text(x0 - 10, oy + 58, 'baseboard continues', size=10.5, fill=C['muted'], anchor='end')
@@ -129,12 +129,12 @@ def scarf_zones(fid, walls):
     s = 4.2
     ML = 70
     w = ML + 126 * s + 60
-    row_h = 104
-    h = 40 + row_h * len(walls) + 82
+    row_h = 94
+    h = 36 + row_h * len(walls) + 78
     g = Svg(w, h, fid, 'Bedroom rail: stock length and scarf zones')
     g.text(12, 20, 'BR-3  Rail length against stock', size=13, weight=700)
     for i, wl in enumerate(walls):
-        y = 66 + i * row_h
+        y = 60 + i * row_h
         L = wl['length']
         X = lambda v: ML + v * s
         g.text(12, y + 4, f"Wall {wl['id']}", size=12, weight=700)
@@ -152,7 +152,7 @@ def scarf_zones(fid, walls):
         g.text(X(lo), y + 21, f'{fr(lo)}', size=10, anchor='middle', fill=C['crimson'])
         g.text(X(hi), y + 21, '96', size=10, anchor='middle', fill=C['crimson'])
         g.text(X(0) - 4, y + 21, '0', size=10, anchor='end', fill=C['muted'])
-    yb = 40 + row_h * len(walls) + 8
+    yb = 36 + row_h * len(walls) + 6
     yb = g.note(12, yb, 'rec', 'REC', ['One 12 ft length per wall is the preferred buy (R2 allows “two 12-ft pieces”).',
                                        'Both runs are longer than 8 ft stock.'])
     g.note(12, yb, 'prop', 'PROP', ['If scarfed: 45° glued lap over a located stud inside a dashed zone (“4\" gap” = the 4" horizontal',
@@ -253,16 +253,16 @@ def outlet_band(fid, base_top=9.5, frame_bottom=13.5):
     g.text(ox + 306, Y(aff) - 5, 'plate centre', size=9.5, fill=C['crimson'], anchor='end')
     g.text(ox + 6, Y(8.55), 'RETAINED baseboard: top as it sits', size=10, fill=C['fg'], halo=True)
     y = 226
-    y = g.note(12, y, 'lock', 'OWNER DEC 4 & 7', ['Horizontal-only (4-1/2" × 2-3/4" plate; zero vertical)',
+    y = g.note(12, y, 'lock', 'OWNER DEC 4 & 7', ['Horizontal-only orientation (zero vertical receptacles)',
                                                  '[RUL-20261204-10, -12, RUL-20261207-03]: in 4" gap.'], lead=13)
     y = g.note(12, y, 'rec', 'REC', ['Set half-way between the base top as it sits and',
-                                     'the frame’s bottom edge. No fixed AFF height.'], lead=13)
-    y = g.note(12, y, 'inf', 'INF', ['Standard horizontal plate: 5/8" clear above and below.',
-                                     'Real plate not named; a taller plate leaves less.'], lead=13)
-    y = g.note(12, y, 'rec', 'REC', ['If the plate or box does not fit the finished gap, show',
-                                     'it. The 4" gap is never resized.'], lead=13)
-    g.note(12, y, 'lock', 'LOCKED', ['Existing opening, on room circuit (#10): horizontal plate;',
-                                     'unused existing holes: patch over [RUL-20261207-32, -37].'], lead=13)
+                                     'the frame’s bottom edge. Standard plate 4-1/2" × 2-3/4".'], lead=13)
+    y = g.note(12, y, 'prop', 'OPEN', ['Standard plate leaves 5/8" clear top & bottom in 4" gap;',
+                                       'exact plate style/height OPEN (confirm before trim).'], lead=13)
+    y = g.note(12, y, 'rec', 'REC', ['Electrical record assigns shared room circuit #10.',
+                                     'The 4" gap is never resized.'], lead=13)
+    g.note(12, y, 'lock', 'LOCKED', ['1 Bedroom spot uses an existing opening [RUL-20261207-41];',
+                                     'new 12/2 on shared circuit; unused holes: patch over.'], lead=13)
     return g.render()
 
 
@@ -360,12 +360,13 @@ def device_rule(fid, show_r1=True):
             g.line(cx0, Y(aff - ph / 2) + 7, cx1, Y(aff + ph / 2) - 7, stroke=C['crimson'], sw=1.6)
             g.tag(cx, Y(26.5), 'SUPERSEDED · NOT THESE ROOMS', kind='hold', size=9.5, anchor='middle')
     y = Y(bot) + 26
-    y = g.note(12, y, 'lock', 'OWNER DEC 4 & 7', ['All room receptacles on trimmed walls are horizontal-only (4-1/2" × 2-3/4" plate; 5/8" clear top/bottom) [RUL-20261207-03]:',
-                                                 'centred in the 4" gap above the baseboard, or an existing opening on the room circuit (unused holes: patch over).'])
-    y = g.note(12, y, 'lock', 'LOCKED', ['No old-panel circuit is reused [RUL-20261207-32, -37]: two shared room circuits (#10 Living & Bedroom; #17 Dining)',
-                                         'daisy-chain outlets from the attic spine & junction boxes (not individual home runs per outlet).'])
-    y = g.note(12, y, 'lock', 'LOCKED', ['18" AFF vertical was for the laundry-closet receptacle only. It is not a height or orientation for these rooms.'])
-    g.note(12, y, 'rec', 'REC', ['Set a new horizontal plate half-way between the base top as it sits and the frame’s bottom edge. The 4" gap is never resized.'])
+    y = g.note(12, y, 'lock', 'OWNER DEC 4 & 7', ['All room receptacles on trimmed walls are horizontal-only (zero vertical) [RUL-20261207-03]:',
+                                                 'centred in the 4" gap above the baseboard, or an existing opening (unused holes: patch over).'])
+    y = g.note(12, y, 'lock', 'LOCKED', ['No old-panel circuit is kept [RUL-20261207-32, -37]: TWO shared room circuits daisy-chain',
+                                         'outlets from the attic spine & J-boxes (not individual home runs per outlet).'])
+    y = g.note(12, y, 'rec', 'REC', ['Electrical record split: circuit #10 Living & Bedroom; #17 Dining. Standard horizontal plate',
+                                     'is 4-1/2" × 2-3/4" (5/8" clear top/bottom in 4" gap; plate style/height selection OPEN).'])
+    g.note(12, y, 'lock', 'LOCKED', ['18" AFF vertical was for the laundry-closet receptacle only — never used in these rooms.'])
     return g.render()
 
 
@@ -398,7 +399,7 @@ def access_interface(fid, bands, top_frame_label='upper frame'):
         g.rect(sx, Y(ceil), 8, ceil * sv, fill=f'url(#{fid}-cut)', stroke=C['fg'], sw=0.8)
     g.rect(bx - 8, Y(ceil + 3.2), bw + 16, 3.2 * sv, fill=f'url(#{fid}-cut)', stroke=C['fg'], sw=0.9)
     g.text(bx + bw + 14, Y(ceil + 1.6) + 4, 'top plate', size=10, fill=C['muted'])
-    g.text(bx + bw / 2, Y(ceil + 10), 'ATTIC', size=11, anchor='middle', weight=700, fill=C['muted'])
+    g.text(bx + bw / 2, Y(ceil + 15.5), 'ATTIC', size=11, anchor='middle', weight=700, fill=C['muted'])
     g.text(bx + 14, Y(4) , 'stud', size=9.5, fill=C['muted'], rot=-90)
     for b in bands:
         y, hh = Y(b['y1']), (b['y1'] - b['y0']) * sv
@@ -432,14 +433,14 @@ def access_interface(fid, bands, top_frame_label='upper frame'):
     # (4) controlled selective opening: place and size not set here
     g.rect(cx + 12, Y(60), 34, 30, fill=C['opensoft'], stroke=C['open'], sw=1.3, dash='4 3')
     g.text(cx + 29, Y(60) + 20, '?', size=13, weight=700, fill=C['open'], anchor='middle')
-    g.text(cx + 12, Y(ceil + 1.6) + 4, 'same bay?', size=9.5, fill=C['crimson'], weight=700, halo=True)
-    for n, (tx, ty) in zip('1234', ((cx - 30, Y(11.5)), (cx - 16, Y(ceil + 1.6)), (cx + 16, Y(100)), (cx + 60, Y(60) + 15))):
+    g.text(cx + 6, Y(ceil + 8.0) + 4, 'same bay?', size=10.67, fill=C['crimson'], weight=700, halo=True)
+    for n, (tx, ty) in zip('1234', ((cx - 30, Y(11.5)), (cx - 14, Y(ceil + 8.0)), (cx + 16, Y(100)), (cx + 60, Y(60) + 15))):
         g.circle(tx, ty, 8.5, fill='#ffffff', stroke=C['fg'], sw=1.1)
         g.text(tx, ty + 4, n, size=11, weight=700, anchor='middle')
     # numbered key
     kx = 404
     ky = 84
-    rows = [('1', ['Room side first. Horizontal-only plate (4-1/2" × 2-3/4"): reuse a', 'suitable baseboard/band hole, or cut a new one in the 4" gap.']),
+    rows = [('1', ['Room side first. Horizontal-only plate (standard 4-1/2" × 2-3/4"): use a', 'suitable existing opening, or cut a new one in the 4" gap.']),
             ('2', ['Then find the same stud bay from above, by a checked reference or', 'inspection. Attic access alone does not locate the outlet.']),
             ('3', ['Only then choose the method. Attic drill-down: entry through the top', 'plate and a fish line down the cavity. A line, not a bored hole.']),
             ('4', ['Or a controlled local opening with a flush patch. Its place and', 'size are chosen per outlet; shown here only as a symbol.'])]
@@ -456,8 +457,8 @@ def access_interface(fid, bands, top_frame_label='upper frame'):
     g.line(kx + 14, ky - 8, kx + 14, ky + 4, stroke=C['crimson'], sw=1, dash='2 3')
     g.text(kx + 30, ky + 2, 'old knob-and-tube wiring: may be in the bay; not mapped', size=10.5)
     ky += 24
-    ky = g.note(kx, ky, 'lock', 'OWNER DEC 4 & 7', ['Horizontal-only plates (4-1/2" × 2-3/4"; zero vertical)',
-                                                   '[RUL-20261204-10, -12, RUL-20261207-03] in gap or reused.'])
+    ky = g.note(kx, ky, 'lock', 'OWNER DEC 4 & 7', ['Horizontal-only orientation (zero vertical; standard 4-1/2" × 2-3/4")',
+                                                   '[RUL-20261204-10, -12, RUL-20261207-03]: in 4" gap or existing opening.'])
     ky = g.note(kx, ky, 'rec', 'REC', ['Walls are lath and plaster; obstructions in the cavities are',
                                                'expected. Both methods are ordinary planned ones and neither',
                                                'is the default: the choice follows once the outlet and its bay are',
@@ -506,17 +507,19 @@ def overmantel(fid, m0=52.5, m1=117.5, shelf=48.25):
     g.text(X((m1 + 4 + x_hi) / 2), Y(70), 'flank', size=10.67, anchor='middle', fill=C['primary'], rot=-90)
     g.line(X(cl), Y(top) - 8, X(cl), Y(0) + 8, stroke=C['crimson'], sw=1.1, dash='10 3 2 3')
     g.text(X(cl), Y(top) - 13, 'fireplace CL 85"', size=10.67, fill=C['crimson'], anchor='middle', weight=700)
-    # Mantel label pill with opaque white background so CL never crosses text
-    g.rect(X(cl) - 96, Y(32), 192, 30, fill='#ffffff', stroke=C['border'], sw=0.8, rx=3, op=0.97)
-    g.lines(X(cl), Y(32) + 12, ['65" MANTEL SHELF @ 48-1/4"', '58-3/4" body (calc.) · 3-1/8" ovh.'], size=10.67, anchor='middle',
-            halo=True)
-    # LS-U2 label shifted into right half of 65" opening so red CL never touches a character (A5)
-    g.lines(X(cl + 16.0), Y((yb + yt) / 2) - 13, ['LS-U2  ≈65"×≈43-3/4"', '≈8" gap (open)', 'hold 4 in, cut to fit'], size=10.67, anchor='middle',
-            weight=700, halo=True)
+    # Mantel label pill offset >1.0" right of CL and raised well clear of Y(16) 7-1/8" dims (Item 5)
+    mp_x = X(cl + 1.2)
+    mp_w = 110
+    g.rect(mp_x, Y(41), mp_w, 40, fill='#ffffff', stroke=C['border'], sw=0.8, rx=3, op=0.97)
+    g.lines(mp_x + mp_w / 2, Y(41) + 12, ['65" SHELF @ 48-1/4"', '58-3/4" body (calc.)', '3-1/8" overhangs'], size=10.67, anchor='middle',
+            lead=12.5, halo=True)
+    # LS-U2 label shifted into right half of 65" opening (>1.5" clear of CL 85" and inside 116.25" inner edge)
+    g.lines(X(cl + 15.8), Y((yb + yt) / 2) - 19, ['LS-U2', '≈65" × ≈43-3/4"', '≈8" gap (open)', 'hold 4", cut to fit'], size=10.67, anchor='middle',
+            lead=13.0, weight=700, halo=True)
     hdim(g, X(m0 - 4), X(m0), Y(74), '4"', size=10.67, color=C['open'])
     hdim(g, X(m1), X(m1 + 4), Y(74), '4"', size=10.67, color=C['open'])
-    hdim(g, X(m0 - 4), X(bx0), Y(23), '7-1/8"', size=10.67, color=C['open'], raise_by=4)
-    hdim(g, X(bx1), X(m1 + 4), Y(23), '7-1/8"', size=10.67, color=C['open'], raise_by=4)
+    hdim(g, X(m0 - 4), X(bx0), Y(15), '7-1/8"', size=10.67, color=C['open'], raise_by=4)
+    hdim(g, X(bx1), X(m1 + 4), Y(15), '7-1/8"', size=10.67, color=C['open'], raise_by=4)
     vdim(g, X(cl - 24), Y(shelf), Y(yb), '≈8" (open)', size=10.67, color=C['open'])
     vdim(g, X(cl + 18), Y(yt), Y(104), '4"', size=10.67, color=C['open'])
     xr = X(x_hi)

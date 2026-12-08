@@ -40,6 +40,15 @@ JS = r'''
     const body = sheet.querySelector('.body');
     const conts = body.classList.contains('elev') ? [body.querySelector('.side'), body.querySelector('.elevfig')] : [body];
     for (const c of conts) for (const b of c.children) if (!inside(R(b), R(c))) f.push('fit: block outside its area: ' + (b.id || b.tagName));
+    sheet.querySelectorAll('.box, .card, .src').forEach(bx => {
+      if (bx.scrollWidth > bx.clientWidth + 1) f.push('fit: horizontal box overflow in ' + (bx.className || bx.tagName) + ': "' + bx.textContent.trim().slice(0, 60) + '"');
+      const br = R(bx);
+      bx.querySelectorAll('.row, .note, p, li, code').forEach(ch => {
+        const cr = R(ch);
+        if (cr.width > 0 && (cr.right > br.right + 1.2 || cr.left < br.left - 1.2))
+          f.push('fit: text runs outside box border (' + bx.className + '): "' + ch.textContent.trim().slice(0, 50) + '"');
+      });
+    });
     const tb = sheet.querySelector('.tb');
     if (!inside(R(tb), sr)) f.push('fit: title block outside the sheet');
     for (const sel of ['.tb-title', '.tb-hold', '.tb-sid'])

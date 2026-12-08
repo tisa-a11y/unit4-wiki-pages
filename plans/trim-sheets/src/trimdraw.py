@@ -307,9 +307,10 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     s = P['scale'] if P else (scale or min(6.0, target_px / total_w))
     has_cl = wall.get('cl') is not None
     from_cl = bool(wall.get('show_from_cl')) and has_cl
+    ozc = wall.get('outside_zone_callout')
     pad = wall.get('ladder_note_pad', 0)
     ML, MR = 34, 178 + pad
-    MT = 122 if from_cl else (98 if has_cl else 80)
+    MT = (122 if from_cl else (98 if has_cl else 80)) + (26 if ozc else 0)
     MB = 162
     Wpx, Hpx = total_w * s, ceil * s
     fx0, fx1 = wall.get('face_span', (0, L))
@@ -318,7 +319,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     if P:
         # sheet mode: the title, the status badge and the end notes are printed by the sheet, so the margins are tight
         ML = 16
-        MT = 56 if from_cl else (48 if has_cl else 24)
+        MT = (56 if from_cl else (48 if has_cl else 24)) + (28 if ozc else 0)
         MB = 124 + (17 if est_w(len_lbl, 11.5) > (fx1 - fx0) * s - 10 else 0)
         if dim_rows:
             MB = 38 + 34 * (len(dim_rows) - 1) + 34
@@ -443,13 +444,19 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         kind = o.get('kind', 'door')
         ear = o.get('head_ear', 0.0)
         if cw and ear:
-            htop = min(h + cw, ceil)
-            # Side casings up to head h, plus 45-deg flared head-cap ears projecting `ear` past side casings (IMG_0789)
-            g.rect(X(o['x0'] - cw), Y(h), cw * s, h * s, fill=f'url(#{pid}-ret)', stroke=C['ret'], sw=0.9, dash='2 2')
-            g.rect(X(o['x1']), Y(h), cw * s, h * s, fill=f'url(#{pid}-ret)', stroke=C['ret'], sw=0.9, dash='2 2')
-            g.poly([(X(o['x0'] - cw), Y(h)), (X(o['x1'] + cw), Y(h)),
+            hmid = min(h + cw * 0.52, ceil)
+            htop = min(h + cw + 0.8, ceil)
+            # Side casings up to head h, architrave band, plus flared head-cornice ears projecting `ear` past side casings (IMG_0789)
+            g.rect(X(o['x0'] - cw), Y(h), cw * s, h * s, fill=f'url(#{pid}-ret)', stroke=C['ret'], sw=1.0)
+            g.rect(X(o['x1']), Y(h), cw * s, h * s, fill=f'url(#{pid}-ret)', stroke=C['ret'], sw=1.0)
+            g.rect(X(o['x0'] - cw), Y(hmid), (o['x1'] - o['x0'] + 2 * cw) * s, (hmid - h) * s,
+                   fill=f'url(#{pid}-ret)', stroke=C['ret'], sw=1.0)
+            g.poly([(X(o['x0'] - cw), Y(hmid)), (X(o['x1'] + cw), Y(hmid)),
                     (X(o['x1'] + cw + ear), Y(htop)), (X(o['x0'] - cw - ear), Y(htop))],
-                   fill=f'url(#{pid}-ret)', stroke=C['ret'], sw=1.0, dash='3 2')
+                   fill=f'url(#{pid}-ret)', stroke=C['fg'], sw=1.15)
+            # Plumb projection datum lines from flared head-ear tips down to bottom 4" reveal dimension ticks [RUL-20261207-26]
+            for ex_tip in (o['x0'] - cw - ear, o['x1'] + cw + ear):
+                g.line(X(ex_tip), Y(htop), X(ex_tip), Y(0) + 4, stroke=C['open'], sw=0.95, dash='4 3')
         elif cw:
             g.rect(X(o['x0'] - cw), Y(min(h + cw, ceil)), (o['x1'] - o['x0'] + 2 * cw) * s, min(h + cw, ceil) * s,
                    fill=f'url(#{pid}-ret)', stroke=C['ret'], sw=0.9, dash='2 2')
@@ -480,6 +487,10 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
                    close=False)
         rows = o.get('lines', [])
         ly = Y(min(h, o.get('label_h', h * 0.62)))
+        if rows and o.get('opaque_label_bg'):
+            ocx = X((o['x0'] + o['x1']) / 2 + o.get('label_dx', 0))
+            ow = max(est_w(ln, _fs(11.5)) for ln in rows) + 10
+            g.rect(ocx - ow / 2, ly - 12.5, ow, len(rows) * 15 + 3, fill=fill, rx=2)
         for i, ln in enumerate(rows):
             col = C['crimson'] if ln.isupper() and ('NO ' in ln or 'HOLD' in ln) else C['fg']
             g.text(X((o['x0'] + o['x1']) / 2 + o.get('label_dx', 0)), ly + i * 15, ln, size=11.5, fill=col, anchor='middle',
@@ -661,8 +672,8 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         x, y = X(fm['x0']), Y(fm['y1'])
         w, h = (fm['x1'] - fm['x0']) * s, (fm['y1'] - fm['y0']) * s
         if wall.get('zones'):
-            # Keep frame interior clean over pocket-cavity hatching so labels never sit on red cross-hatch
-            g.rect(x, y, w, h, fill=C['wall'], op=0.92)
+            # Keep frame interior 100% opaque wall colour over pocket-cavity hatching so zero pink hatch sits behind labels
+            g.rect(x, y, w, h, fill=C['wall'])
         g.path(band_path(x, y, w, h, f * s), fill=fill, rule='evenodd')
         g.rect(x, y, w, h, stroke=stroke, sw=sw, dash=dash)
         g.rect(x + f * s, y + f * s, w - 2 * f * s, h - 2 * f * s, stroke=stroke, sw=0.7, dash='2 2')
@@ -779,8 +790,13 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             g.rect(X(d['x'] - pw / 2), Y(cy_aff + ph / 2), pw * s, ph * s, fill='#ffffff', stroke=C['muted'], sw=1.15, dash='3 2', rx=1.5)
             g.circle(X(d['x'] - 0.85), Y(cy_aff), 1.05, fill=C['muted'])
             g.circle(X(d['x'] + 0.85), Y(cy_aff), 1.05, fill=C['muted'])
-            if d.get('label_below_floor'):
-                # Leader down into clear white margin below floor line 0" so zero text sits on baseboard hatch (B3)
+            if d.get('label_in_gap'):
+                # Place label centred in the clear 9.5"–13.5" 4" gap above the baseboard with a short leader down to the baseboard opening
+                g.line(X(d['x']), Y(cy_aff + ph / 2), X(d['x']), Y(10.1), stroke=C['muted'], sw=0.85)
+                deferred.append((X(d['x'] + d.get('label_dx', 0)), Y(11.5) + 3.6, d.get('label') or (d.get('id', '') + '?'), 10.67, C['muted'], 700,
+                                 d.get('label_anchor')))
+            elif d.get('label_below_floor'):
+                # Leader down into clear white margin below floor line 0" so zero text sits on baseboard hatch
                 g.line(X(d['x']), Y(cy_aff - ph / 2), X(d['x']), Y(0) + 4, stroke=C['muted'], sw=0.85)
                 deferred.append((X(d['x'] + d.get('label_dx', 0)), Y(0) + 14.5, d.get('label') or (d.get('id', '') + '?'), 10.67, C['muted'], 700,
                                  d.get('label_anchor')))
@@ -846,8 +862,42 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     for pt in wall.get('patches', []):
         g.rect(X(pt['x0']), Y(pt['y1']), (pt['x1'] - pt['x0']) * s, (pt['y1'] - pt['y0']) * s, fill=C['opensoft'],
                stroke=C['open'], sw=1.3, dash='4 3')
-        deferred.append((X((pt['x0'] + pt['x1']) / 2), Y(pt['y1']) - 5, pt.get('label', 'opening / patch'), 10, C['open'],
-                         700, None))
+        if pt.get('label_in_gap'):
+            px_mid = X((pt['x0'] + pt['x1']) / 2)
+            lx_pt = X(pt.get('label_x', (pt['x0'] + pt['x1']) / 2))
+            g.line(px_mid, Y(pt['y1']), px_mid, Y(10.1), stroke=C['open'], sw=0.9)
+            deferred.append((lx_pt, Y(11.5) + 3.6, pt.get('label', 'opening / patch'), 10.67, C['open'], 700, None))
+        elif pt.get('label_below_floor'):
+            px_mid = X((pt['x0'] + pt['x1']) / 2)
+            g.line(px_mid, Y(pt['y0']), px_mid, Y(0) + 4, stroke=C['open'], sw=0.9)
+            deferred.append((px_mid, Y(0) + 15.0, pt.get('label', 'opening / patch'), 10.67, C['open'], 700, None))
+        else:
+            deferred.append((X((pt['x0'] + pt['x1']) / 2), Y(pt['y1']) - 5, pt.get('label', 'opening / patch'), 10, C['open'],
+                             700, None))
+
+    # outside pocket-zone callout banner above ceiling line, with leaders into each hatched pocket cavity
+    if ozc and wall.get('zones'):
+        zcx = X(L / 2)
+        zbw = est_w(ozc, _fs(10.67)) + 18
+        zby = Y(ceil) - 25
+        g.rect(zcx - zbw / 2, zby, zbw, 19, fill=C['crimsonsoft'], stroke=C['crimson'], sw=1.1, rx=3)
+        g.text(zcx, zby + 13.3, ozc, size=10.67, fill=C['crimson'], anchor='middle', weight=700)
+        fxs = [(fm['x0'], fm['x1']) for fm in wall.get('frames', [])]
+        for zi, z in enumerate(wall['zones']):
+            # Drop vertical leader into the open hatched strip between frame edge and casing (avoiding frames & labels)
+            cand_x = (z['x0'] + z['x1']) / 2
+            for fx0_f, fx1_f in fxs:
+                if z['x0'] < fx1_f < z['x1'] and (z['x1'] - fx1_f) >= 3.0:
+                    cand_x = (fx1_f + z['x1']) / 2
+                    break
+                if z['x0'] < fx0_f < z['x1'] and (fx0_f - z['x0']) >= 3.0:
+                    cand_x = (z['x0'] + fx0_f) / 2
+                    break
+            tx_z = X(cand_x)
+            ty_z = Y(min(z['y1'], ceil) - 3.0)
+            sx_z = (zcx - zbw / 2 + 12) if tx_z < zcx else (zcx + zbw / 2 - 12)
+            g.poly([(sx_z, zby + 19), (tx_z, zby + 19), (tx_z, ty_z)], stroke=C['crimson'], sw=1.1, close=False)
+            g.poly([(tx_z, ty_z + 4), (tx_z - 3.2, ty_z - 2.5), (tx_z + 3.2, ty_z - 2.5)], fill=C['crimson'])
 
     # labels that must stay readable over layout lines
     if builtin_pill:

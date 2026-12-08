@@ -50,7 +50,7 @@
   "LR-02": [
    {
     "sid": "LR-02",
-    "title": "Living north (LN): unverified width, 1 outlet",
+    "title": "Living north (LN): 27/54/27 vs. 3 equal frames (OPEN)",
     "blocks": [
      0,
      1,
@@ -121,15 +121,15 @@
     "sid": "LR-05a",
     "title": "Outlets: lath-and-plaster rough-in access",
     "blocks": [
-     2,
-     3,
-     4
+     2
     ]
    },
    {
     "sid": "LR-05b",
-    "title": "Outlets: Living Room cards (3 outlets on #10)",
+    "title": "Outlets: Living Room cards (L-N1, L-S1, L-S2)",
     "blocks": [
+     3,
+     4,
      5,
      6
     ]
@@ -215,7 +215,7 @@
   "DR-02": [
    {
     "sid": "DR-02",
-    "title": "Dining north (DN): two 42-1/2 in. bays, 1 outlet O-1",
+    "title": "Dining north (DN): 2 bays vs. 3 frames (OPEN), O-1",
     "blocks": [
      0,
      1,
@@ -301,20 +301,20 @@
     "sid": "DR-06",
     "title": "Outlets: horizontal plate rule & rough-in",
     "blocks": [
-     0,
-     1
+     0
     ]
    },
    {
     "sid": "DR-06a",
     "title": "Outlets: lath-and-plaster rough-in access",
     "blocks": [
+     1,
      2
     ]
    },
    {
     "sid": "DR-06b",
-    "title": "Outlets: Dining Room cards (O-1..O-3 on #17)",
+    "title": "Outlets: Dining Room cards (O-1, O-2, O-3)",
     "blocks": [
      3,
      4,
@@ -397,14 +397,15 @@
     "title": "Rail ends and rail lengths",
     "blocks": [
      3,
-     4
+     4,
+     5
     ]
    },
    {
     "sid": "BR-01b",
     "title": "Typical frame corner and tape-fit order",
     "blocks": [
-     5
+     6
     ]
    }
   ],
@@ -418,7 +419,8 @@
      2,
      3,
      4,
-     5
+     5,
+     6
     ]
    }
   ],
@@ -454,7 +456,7 @@
    },
    {
     "sid": "BR-04b",
-    "title": "Outlets: Bedroom cards (B1, B2, B3 on #10)",
+    "title": "Outlets: Bedroom cards (B1, B2, B3)",
     "blocks": [
      3,
      4,
@@ -506,7 +508,7 @@
   "H-01": [
    {
     "sid": "H-01",
-    "title": "Face E: entry face (≈32-9/16 in. provisional)",
+    "title": "Face E: entry face (≈32-9/16 × 21 in. provisional)",
     "blocks": [
      0,
      1,
@@ -526,20 +528,20 @@
   "H-02": [
    {
     "sid": "H-02",
-    "title": "Face L: doorway wall & H1 (Bath #13)",
+    "title": "Face L: doorway wall (L-P2 / L-P3 / both OPEN) & H1",
     "blocks": [
      0,
      1,
      2,
-     3,
-     4,
-     5
+     3
     ]
    },
    {
     "sid": "H-02a",
-    "title": "Face L: alternate L-P3 reading & comparison",
+    "title": "Face L: three OPEN pier choices compared",
     "blocks": [
+     4,
+     5,
      6,
      7,
      8
@@ -555,14 +557,15 @@
      1,
      2,
      3,
-     4
+     4,
+     5
     ]
    }
   ],
   "H-04": [
    {
     "sid": "H-04",
-    "title": "Rail height study (42 in. vs 35–37 in. OPEN)",
+    "title": "Decided 38-1/2–41 in. gallery rail (HX-41) & takeoff",
     "blocks": [
      0,
      1
@@ -570,9 +573,11 @@
    },
    {
     "sid": "H-04a",
-    "title": "Rail height: the three plans side by side",
+    "title": "HX-41 provisional moulding takeoff",
     "blocks": [
-     2
+     2,
+     3,
+     4
     ]
    }
   ]

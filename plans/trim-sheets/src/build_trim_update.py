@@ -183,20 +183,24 @@ def bedroom_page():
         dict(y0=0, y1=9.5, kind='ret', label='base'), dict(y0=13.5, y1=31, kind='frame', label='lower frame'),
         dict(y0=35, y1=37, kind='rail'), dict(y0=41, y1=100, kind='frame', label='upper frame'),
         dict(y0=104, y1=106, kind='ret')])
-    rec_bed_new = (ev('lock', 'LOCKED') + ' new opening, on room circuit #10 (daisy-chained from attic spine & J-boxes; zero old-panel circuits reused '
-                   '[RUL-20261207-32, -35, -37]). Horizontal-only 4-1/2 × 2-3/4 in. plate [RUL-20261207-03].')
-    rec_bed_ex = (ev('lock', 'LOCKED') + ' existing opening, on room circuit #10 (daisy-chained from attic spine & J-boxes; zero old-panel circuits reused '
-                  '[RUL-20261207-32, -35, -37]). Unused existing plaster holes: patch over.')
-    plate_bed_a = (ev('lock', 'LOCKED') + ' Horizontal-only 4-1/2 × 2-3/4 in. plate centred in the 4 in. gap above the 9-1/2 in. baseboard '
-                   '(5/8 in. clear top & bottom) [RUL-20261207-03]. ' + ev('unk', 'STATION OPEN') + ' Tape on site: ____.')
-    plate_bed_c = (ev('lock', 'LOCKED') + ' Horizontal-only plate [RUL-20261207-03] using the photographed existing baseboard opening right of centre '
-                   'if suitable (or 4 in. band above baseboard). ' + ev('unk', 'STATION OPEN') + ' Tape on site: ____.')
+    rec_bed_new = (ev('lock', 'LOCKED') + ' new opening taking new 12/2 cable daisy-chained on one of the two shared room circuits '
+                   '(zero old-panel circuits kept [RUL-20261207-32, -35, -37]); horizontal-only orientation [RUL-20261207-03]. '
+                   + ev('rec') + ' Electrical record assigns circuit #10.')
+    rec_bed_ex = (ev('lock', 'LOCKED') + ' 1 Bedroom spot uses an existing opening [RUL-20261207-35, -41], taking new 12/2 cable daisy-chained '
+                  'on one of the two shared room circuits (zero old-panel circuits kept [RUL-20261207-32, -37]); unused existing holes: patch over. '
+                  + ev('rec') + ' Electrical record assigns circuit #10.')
+    plate_bed_a = (ev('lock', 'LOCKED') + ' Horizontal-only plate centred in the 4 in. gap above the 9-1/2 in. baseboard [RUL-20261207-03]. '
+                   + ev('rec') + ' Standard 4-1/2 × 2-3/4 in. plate (5/8 in. clear top/bottom; plate style OPEN). '
+                   + ev('unk', 'STATION OPEN') + ' Tape on site: ____.')
+    plate_bed_c = (ev('lock', 'LOCKED') + ' Horizontal-only plate [RUL-20261207-03] in the 1 existing Bedroom opening [RUL-20261207-41]. '
+                   + ev('obs', 'OBS') + ' Baseboard opening (~5 in. AFF right of centre): seen in photo, verify. '
+                   + ev('unk', 'STATION OPEN') + ' Tape horizontal station on site: ____.')
     arows = [
         ('<strong>B1</strong>', 'Wall A (north headboard wall), west bedside — for bedside lamp &amp; phone charger (14-1/16 in. from niche line on R2 model; station OPEN).',
          rec_bed_new, plate_bed_a, BAY_CELL(), way_in_cell(), trim_over(A, A['devices'][0]['x']), PATCH_NONE),
         ('<strong>B2</strong>', 'Wall A (north headboard wall), east bedside — for bedside lamp &amp; phone charger (108-1/16 in. from niche line on R2 model; station OPEN).',
          rec_bed_new, plate_bed_a, BAY_CELL(), way_in_cell(), trim_over(A, A['devices'][1]['x']), PATCH_NONE),
-        ('<strong>B3</strong>', 'Wall C (south wall opposite bed), right of centre — for dresser, mirror, TV &amp; vacuum [RUL-20261207-35]. Centreline outlet and bay/closet B4, B5 dropped.',
+        ('<strong>B3</strong>', 'Wall C (south wall opposite bed), right of centre — for dresser, mirror, TV &amp; vacuum [RUL-20261207-35, -41]. B3 now names the opposite-wall outlet (older papers used B3 for the dropped centre-line outlet); bay/closet B4, B5 also dropped.',
          rec_bed_ex, plate_bed_c, BAY_CELL(), way_in_cell(), trim_over(Cw, Cw['devices'][0]['x']), 'Unused existing holes: patch over.'),
     ]
     atable = access_table(arows)
@@ -464,25 +468,31 @@ def living_dining_page():
     win = MO['dining_west_window']
     sub_y = win['north_jamb_y'] - (ld['implied_casing_in'] + 23.875) / M2IN
 
+    # Taped Living South fireplace mantel: 65" shelf centred at 85" on the 170" taped South wall [RUL-20261207-26, -29]
+    ls_x_east, ls_x_west = UNIT['faces']['LS']['from'][0], UNIT['faces']['LS']['to'][0]
+    fp_x0 = ls_x_east + (ls_x_west - ls_x_east) * (117.5 / 170.0)
+    fp_x1 = ls_x_east + (ls_x_west - ls_x_east) * (52.5 / 170.0)
+    fp_xm = (ls_x_east + ls_x_west) / 2.0
+
     def ld_extras(g, PX, PY, k):
         # Dining Subpanel marker at its recorded position (23-7/8" from the window casing edge)
         g.rect(PX(-1.99), PY(sub_y - 0.194), 0.085 * k, 0.388 * k, fill=C['crimsonsoft'], stroke=C['crimson'], sw=1.4)
-        # fireplace symbol from the model (span inferred)
-        a, b = fp['assumed_span_x']
-        g.rect(PX(a), PY(5.105), (b - a) * k, 0.2 * k, fill='#ebe7dd', stroke=C['muted'], sw=1, dash='4 3')
+        # Centred fireplace mantel symbol at 85" CL on the 170" taped South wall [RUL-20261207-26, -29]
+        g.rect(PX(fp_x0), PY(4.92), (fp_x1 - fp_x0) * k, 0.22 * k, fill='#ebe7dd', stroke=C['fg'], sw=1.1)
+        g.line(PX(fp_xm), PY(4.84), PX(fp_xm), PY(5.22), stroke=C['crimson'], sw=1.1, dash='4 2')
 
     key = plan(
         UNIT, 'ld-key', (-2.55, 0.72, 7.75, 5.72), 84,
         {
-            'LN': dict(color=C['primary'], label='LN', label_at=(4.85, 1.76)),
-            'LW': dict(color=C['primary'], label='LW', label_at=(2.24, 3.3),
+            'LN': dict(color=C['primary'], label='LN', label_at=(4.85, 1.76), dash='9 4'),
+            'LW': dict(color=C['primary'], label='LW', label_at=(2.24, 3.3), dash='9 4',
                        segments=[(0, lw['south_pier_in'] / lw_tot), ((lw['south_pier_in'] + lw['opening_in']) / lw_tot, 1)]),
-            'LS': dict(color=C['primary'], label='LS', label_at=(3.3, 4.84)),
-            'DN': dict(color=C['primary'], label='DN', label_at=(0.52, 1.42)),
-            'DE': dict(color=C['primary'], label='DE', label_at=(1.52, 3.3),
+            'LS': dict(color=C['primary'], label='LS', label_at=(2.75, 4.84)),
+            'DN': dict(color=C['primary'], label='DN', label_at=(0.52, 1.42), dash='9 4'),
+            'DE': dict(color=C['primary'], label='DE', label_at=(1.52, 3.3), dash='9 4',
                        segments=[(0, de['north_pier_in'] / de_tot), ((de['north_pier_in'] + de['opening_in']) / de_tot, 1)]),
             'DS': dict(color=C['primary'], label='DS', label_at=(-0.05, 4.84)),
-            'DW': dict(color=C['primary'], label='DW', label_at=(-1.62, 1.92)),
+            'DW': dict(color=C['primary'], label='DW', label_at=(-1.62, 1.92), dash='9 4'),
         },
         'Living and Dining key plan', room_fill={'living': '#e8f1f5', 'dining': '#eef3ea'},
         labels=[
@@ -494,19 +504,20 @@ def living_dining_page():
             dict(at=(6.98, 3.28), text='EAST BAY', size=11, weight=700, fill=C['muted'], rot=90),
             dict(at=(6.8, 3.28), text='paint only', size=10.5, fill=C['muted'], rot=90),
             dict(at=(-1.82, sub_y + 0.04), text='Dining Subpanel', size=10.5, weight=700, fill=C['crimson'], anchor='start'),
-            dict(at=(4.69, 5.5), text='fireplace (model symbol)', size=10.5, fill=C['muted'], italic=True),
+            dict(at=(fp_xm, 5.5), text='fireplace (65" taped, CL 85" centred)', size=10.5, fill=C['fg'], italic=True),
             dict(at=(0.8, 0.9), text='Hall', size=11, fill=C['muted'], italic=True),
             dict(at=(5.0, 1.2), text='Bedroom (beyond LN)', size=11, fill=C['muted'], italic=True),
             dict(at=(-2.3, 2.3), text='Kitchen', size=11, fill=C['muted'], italic=True, rot=-90),
         ],
         extras=[ld_extras],
-        notes=['○ = station 0 for that wall. No wall is taped: widths are from the scan model (LS, DN, DE, DS, DW),',
-               'a 2 Nov note (LN) or an earlier schematic (LW). Gap in LW / DE = the opening between the two rooms.'],
+        notes=['○ = station 0 for that wall. Solid blue = field-taped South walls (LS 170", DS buffet);',
+               'dashed blue = untaped walls (LN, LW, DN, DE, DW). Gap in LW / DE = pocket opening between rooms.'],
     )
 
     def lr_extras(g, PX, PY, k):
-        a, b = fp['assumed_span_x']
-        g.rect(PX(a), PY(5.105), (b - a) * k, 0.2 * k, fill='#ebe7dd', stroke=C['muted'], sw=1, dash='4 3')
+        # Centred 65" fireplace mantel symbol at 85" CL on the 170" taped South wall [RUL-20261207-26, -29]
+        g.rect(PX(fp_x0), PY(4.92), (fp_x1 - fp_x0) * k, 0.22 * k, fill='#ebe7dd', stroke=C['fg'], sw=1.15)
+        g.line(PX(fp_xm), PY(4.82), PX(fp_xm), PY(5.22), stroke=C['crimson'], sw=1.15, dash='4 2')
 
     def dr_extras(g, PX, PY, k):
         g.rect(PX(-1.99), PY(sub_y - 0.194), 0.085 * k, 0.388 * k, fill=C['crimsonsoft'], stroke=C['crimson'], sw=1.4)
@@ -514,10 +525,10 @@ def living_dining_page():
     lr_key = plan(
         UNIT, 'lr-key', (1.25, 0.72, 7.75, 5.72), 92,
         {
-            'LN': dict(color=C['primary'], label='LN', label_at=(4.85, 1.76)),
-            'LW': dict(color=C['primary'], label='LW', label_at=(2.24, 3.3),
+            'LN': dict(color=C['primary'], label='LN (dashed: untaped)', label_at=(4.85, 1.76), dash='9 4'),
+            'LW': dict(color=C['primary'], label='LW', label_at=(2.24, 3.3), dash='9 4',
                        segments=[(0, lw['south_pier_in'] / lw_tot), ((lw['south_pier_in'] + lw['opening_in']) / lw_tot, 1)]),
-            'LS': dict(color=C['primary'], label='LS', label_at=(3.3, 4.84)),
+            'LS': dict(color=C['primary'], label='LS (170" taped)', label_at=(2.75, 4.84)),
         },
         'Living Room key plan', room_fill={'living': '#e8f1f5'},
         labels=[
@@ -525,13 +536,14 @@ def living_dining_page():
             dict(at=(4.5, 3.36), text=f'three framed walls · {n_liv} frames', size=10.5, fill=C['muted']),
             dict(at=(6.98, 3.28), text='EAST BAY', size=11, weight=700, fill=C['muted'], rot=90),
             dict(at=(6.8, 3.28), text='paint only', size=10.5, fill=C['muted'], rot=90),
-            dict(at=(4.69, 5.5), text='fireplace (model symbol)', size=10.5, fill=C['muted'], italic=True),
+            dict(at=(fp_xm, 5.5), text='fireplace mantel · 65" taped, centred at CL 85"', size=10.5, fill=C['fg'], italic=True),
             dict(at=(1.62, 2.9), text='Dining (beyond LW)', size=10.5, fill=C['muted'], italic=True, rot=-90),
             dict(at=(5.0, 1.2), text='Bedroom (beyond LN)', size=11, fill=C['muted'], italic=True),
         ],
         extras=[lr_extras],
-        notes=['○ = station 0. Wall LS (170" taped governs [RUL-29]); LN (124" note) & LW (140" schematic) unverified.',
-               'East bay: paint only (0 frames, 0 outlets). Living rail: 104" spec, pending re-tape (103-1/2" on fireplace photo).'],
+        notes=['○ = station 0. Solid blue = taped wall LS (170" governs [RUL-29]).',
+               'Dashed blue = untaped walls LN (124" note) & LW (140" schematic); East bay = paint only.',
+               'Living rail: 104" spec, pending re-tape (103-1/2" on fireplace photo).'],
     )
     fig(lr_key, 'Living Room key plan', 'fig-lr-key')
 
@@ -585,7 +597,7 @@ def living_dining_page():
     over = D.overmantel('ld-overmantel')
     subp = D.subpanel_bay('ld-subpanel')
     pier = D.pocket_pier('ld-pier')
-    devr = D.device_rule('ld-device', show_r1=True)
+    devr = D.device_rule('ld-device', show_r1=False)
     fig(D.device_rule('dr-device', show_r1=False), 'Dining outlet plate rule', 'fig-dr-device')
     proj = D.projection_order('ld-proj', with_rail=False)
     access = D.access_interface('ld-access', [
@@ -858,21 +870,23 @@ def living_dining_page():
 # Hallway study
 # ---------------------------------------------------------------------------
 def hall_columns(include_rooms=False):
-    base = dict(y0=0, y1=9.5, kind='ret', label='base')
+    base = dict(y0=0, y1=9.5, kind='ret', label='base 9-1/2"')
     high = dict(y0=104, y1=106, kind='ret', label='')
-
-    def col(title, sub, status, lo, rail, st='study', rail_label=''):
-        return dict(title=title, sub=sub, status=status,
-                    bands=[base, dict(y0=13.5, y1=lo, kind='frame', status=st, label=f'lower {fr(lo - 13.5)}'),
-                           dict(y0=rail[0], y1=rail[1], kind='rail', status=st, label=rail_label), high],
-                    marks=[9.5, 13.5, lo, rail[0], rail[1], 104])
-    cols = [
-        col('R3 study', 'rail 39-1/2–42', ('rec', 'AS R3 DREW IT'), 35.5, (39.5, 42)),
-        col('HX-37', 'rail 34-1/2–37', ('prop', 'PROPOSED'), 30.5, (34.5, 37), st='preview'),
-        col('HX-41', 'rail 38-1/2–41', ('prop', 'PROPOSED'), 34.5, (38.5, 41), st='preview'),
-        col('HX-B', '2" rail 35–37', ('prop', 'PROPOSED'), 31, (35, 37), st='preview'),
+    return [
+        dict(title='Living / Dining', sub='Option A · no rail', status=('lock', 'LOCKED'),
+             bands=[base, dict(y0=13.5, y1=37, kind='frame', label='lower 23-1/2"'),
+                    dict(y0=41, y1=100, kind='frame', label='upper 59"'), high],
+             marks=[9.5, 13.5, 37, 41, 100, 104]),
+        dict(title='Hallway (HX-41)', sub='2-1/2" rail 38-1/2–41', status=('lock', 'DECIDED [RUL-43]'),
+             bands=[base, dict(y0=13.5, y1=34.5, kind='frame', status='study', label='lower 21" (OPEN W)'),
+                    dict(y0=38.5, y1=41, kind='rail', status='locked', label=''), high],
+             marks=[9.5, 13.5, 34.5, 38.5, 41, 104]),
+        dict(title='Bedroom', sub='Option B · 2" rail', status=('lock', 'LOCKED'),
+             bands=[base, dict(y0=13.5, y1=31, kind='frame', label='lower 17-1/2"'),
+                    dict(y0=35, y1=37, kind='rail', label=''),
+                    dict(y0=41, y1=100, kind='frame', label='upper 59"'), high],
+             marks=[9.5, 13.5, 31, 35, 37, 41, 100, 104]),
     ]
-    return cols
 
 
 def hallway_page():
@@ -888,19 +902,23 @@ def hallway_page():
         g.line(PX(x), PY(-0.0426), PX(x), PY(1.0232), stroke=C['fg'], sw=0.9)
         for yy in (-0.0426, 1.0232):
             g.line(PX(x) - 5, PY(yy) + 3.5, PX(x) + 5, PY(yy) - 3.5, stroke=C['fg'], sw=1.1)
+        # Face R continuation west of 106-5/16" blank run: 33-11/16" Dining door (-0.768..-1.623) + ≈11-5/8" west pier (-1.623..-1.919 = P5)
+        y_r = 1.023 - 0.075
+        g.line(PX(-0.768), PY(y_r), PX(-1.623), PY(y_r), stroke=C['primary'], sw=2.2, dash='2.5 2.5')
+        g.line(PX(-1.623), PY(y_r), PX(-1.919), PY(y_r), stroke=C['muted'], sw=4.2)
+        for jx in (-0.768, -1.623, -1.919):
+            g.line(PX(jx), PY(1.023 - 0.14), PX(jx), PY(1.023 + 0.08), stroke=C['fg'], sw=1.2)
 
     sweeps = D.sweep_extras(dict(hinge=tuple(mdl['bath_hinge_m']), leaf_m=mdl['bath_leaf_in'] / M2IN),
                             dict(jambs=tuple(tuple(p) for p in mdl['murphy_jambs_m']), leaf_m=mdl['murphy_leaf_in'] / M2IN))
     Ltot = 145.5
-    Rtot = 151.625
     key = plan(
         UNIT, 'hall-key', (-2.4, -1.5, 3.8, 1.78), 136,
         {
             'HALL-E': dict(color=C['open'], label='E', label_at=(-0.64, -0.6), dash='5 3', size=16),
             'HALL-L': dict(color=C['open'], label='L (H1 on Bath #13)', label_at=(1.36, 0.18), dash='5 3', size=12,
                            segments=[(0, 10.9375 / Ltot), (38.9375 / Ltot, 88.4375 / Ltot), (116.875 / Ltot, 1)]),
-            'HALL-R': dict(color=C['open'], label='R (106-5/16" study)', label_at=(0.55, 0.86), dash='5 3', size=12,
-                           segments=[(0, 106.3125 / Rtot)]),
+            'HALL-R': dict(color=C['open'], label='R (106-5/16" blank run)', label_at=(0.58, 0.86), dash='5 3', size=12),
         },
         'Hallway key plan with door sweeps', room_fill={'hall': '#fbf4e6'},
         labels=[
@@ -912,17 +930,19 @@ def hallway_page():
             dict(at=(2.21, -0.24), text='pivot side not recorded', size=10, fill=C['open']),
             dict(at=(3.52, 0.55), text='Bedroom door', size=10.5, fill=C['muted'], rot=90),
             dict(at=(2.62, 1.56), text='Living opening', size=10.5, fill=C['muted']),
-            dict(at=(-1.12, 1.28), text='Dining door + ≈11-5/8" W pier (151-5/8" total)', size=10, fill=C['muted']),
+            dict(at=(-1.19, 1.24), text='Dining door 33-11/16"', size=10.5, weight=700, fill=C['primary']),
+            dict(at=(-1.19, 1.40), text='+ ≈11-5/8" W pier to P5 (151-5/8" total)', size=10, fill=C['fg']),
             dict(at=(-2.14, 0.62), text='Kitchen opening', size=10.5, fill=C['muted'], rot=-90),
             dict(at=(-0.3, 0.1), text='P0', size=10.5, weight=700, anchor='start'),
             dict(at=(-0.3, -1.0), text='P7', size=10.5, weight=700, anchor='start'),
             dict(at=(3.2, 0.1), text='P1', size=10.5, weight=700, anchor='end'),
             dict(at=(1.8, 0.96), text='P4', size=10.5, weight=700, anchor='end'),
+            dict(at=(-1.88, 0.88), text='P5', size=10.5, weight=700, anchor='start'),
             dict(at=(1.38, 0.5), text=f'corridor {inch(cor)} (model)', size=10.5, anchor='start'),
             dict(at=(-1.1, -0.2), text='entry', size=11, fill=C['muted'], italic=True),
         ],
         extras=[hall_dims, sweeps],
-        notes=['Amber dashed = the three study faces. ○ = station 0 for that face.',
+        notes=['Amber dashed = the three hallway faces (R blank run = 106-5/16" to Dining-door E jamb + 33-11/16" door + ≈11-5/8" W pier = 151-5/8" to P5).',
                'Red arc = Bath door A (solid to 90°, dashed beyond: stop not recorded). Amber dotted arcs = Laundry B, both possible sides.'],
     )
     eE = elevation(W['E'], dat, 'hall-e', opts=dict(max_scale=0.95))
@@ -930,12 +950,13 @@ def hallway_page():
     eL1 = elevation(W['L1'], dat, 'hall-l1')
     eL2 = elevation(W['L2'], dat, 'hall-l2')
     eR = elevation(W['R'], dat, 'hall-r')
-    hx = ladder(hall_columns(), 'hall-hx', 'Hallway rail height: R3 study beside three proposed alternatives', top=109,
-                scale=3.9, col_w=118, gap=70,
-                guides=[dict(h=35, color=C['primary'], dash='6 3'), dict(h=37, color=C['primary'], sw=1.4, dash='6 3', bold=True),
-                        dict(h=41, color=C['primary'], sw=1.4, dash='6 3', bold=True)],
-                notes=['Blue guide lines: 35 and 37 = Bedroom rail (seen through the Bedroom door); 37 and 41 = Living/Dining frame lines (seen through the Living opening).',
-                       'HX columns are proposed comparisons only. Each keeps the 4" reveals and the retained base and upper rail.'])
+    hx = ladder(hall_columns(), 'hall-hx', 'Hallway decided HX-41 gallery rail aligned with Living/Dining and Bedroom doorway lines', top=109,
+                scale=3.45, col_w=138, gap=74,
+                guides=[dict(h=37, color=C['primary'], sw=1.1, dash='6 3'),
+                        dict(h=41, color=C['primary'], sw=1.6, dash='6 3', bold=True)],
+                notes=['Shared 41" line: Hallway 2-1/2" rail (38-1/2–41" AFF, HX-41) meets 41" upper frames [RUL-42, -43].',
+                       'Lower frames run 13-1/2–34-1/2" AFF (21" tall); 41–104" stays a clear 63" gallery.',
+                       'Superseded: R3 39-1/2–42" study, HX-B and HX-37.'])
     ends = D.hall_rail_ends('hall-ends')
     p2, p3 = mdl['pier_LP2_in'], mdl['pier_LP3_in']
 
@@ -951,19 +972,16 @@ def hallway_page():
 <div class="callout plain">
   <div class="callout-title">What is recorded</div>
   <ul>
-    <li>{ev('rec')} owner’s direction of Nov 25, as relayed in R3: keep the existing baseboard and upper rail; add one middle chair rail with picture-frame moulding below it; the front entry can be special.</li>
-    <li>{ev('rec')} The hallway spec still lists rail or no rail as an open choice. Both records stand; this page does not settle it.</li>
-    <li>{ev('rec')} The upper wall stays clear for changing art: no new frames above the rail.</li>
-    <li>{ev('rec')} This study rail is 2-1/2 in. It is not the Bedroom’s 2 in. rail, and the two are never pooled.</li>
+    <li>{ev('rec')} Retained 9-1/2 in. baseboard, casings, 104 in. upper rail &amp; crown stay [RUL-21]; new trim follows existing lines.</li>
+    <li>{ev('rec')} 2-1/2 in. Hall rail (19.66 LF gross / 18.83 LF sym.-net) is never pooled with Bedroom’s 2 in. rail; hold stick orders until taped.</li>
   </ul>
 </div>
 <div class="callout">
   <div class="callout-title">Open — for owner to choose (nothing below is chosen for her)</div>
   <ol>
-    <li>Rail or no rail in the hallway.</li>
-    <li>Which pier on wall L takes the frame: L-P2 between the two doors, or L-P3 after the Laundry door (section 3).</li>
-    <li>Entry face E: double outline, or a single outline like every other frame (section 2).</li>
-    <li>Rail height: the 42 in. study, or a line that meets the neighbouring rooms (section 5).</li>
+    <li>Which pier(s) on Face L take frames: L-P2 only, L-P3 only, or both L-P2 and L-P3 (section 3).</li>
+    <li>Entry Face E: single outline (like other rooms) or double outline (section 2), plus narrow end piers L-P1 &amp; Face R west pier.</li>
+    <li>Ready-made profile SKU (589 vs. 719) and exact white shade &amp; sheen ladder.</li>
   </ol>
 </div>
 
@@ -971,7 +989,7 @@ def hallway_page():
   <h2>1. Key plan — three faces and the doors that swing into the hall</h2>
   {fig(key, '<strong>H-0.</strong> North is up, to scale from the Magicplan model. E is seen first from Door 4. L carries the Bath and Laundry doors. R is the long blank wall with the Dining door at its west end. Door sweeps are drawn because any projecting trim has to clear them.', 'fig-hall-key')}
   <div class="detail-grid two">
-    {fig(legend('hall-legend', study=True, new=False, open_label=SHEETS(), outlets=('r1', 'exist')), 'Line styles, the outlet symbol and evidence tags.', 'fig-hall-legend')}
+    {fig(legend('hall-legend', study=True, new=True, open_label=SHEETS(), outlets=('r1',)), 'Line styles, the outlet symbol and evidence tags.', 'fig-hall-legend')}
     <div class="callout plain">
       <div class="callout-title">Names</div>
       E, L and R are the R3 face names used here. The hallway spec calls the same faces A, B and C. “Bedroom door” here is the door at the east end of the hall; it is not the Bedroom plan’s Wall C.
@@ -997,13 +1015,14 @@ def hallway_page():
   {fig(eL1, '<strong>H-L1.</strong> Reading 1, R3’s main view. Lower wall only.', 'fig-hall-l1')}
   {fig(eL2, '<strong>H-L2.</strong> Reading 2, R3’s alternate. Same scale, same rail, same casing symbol.', 'fig-hall-l2')}
   <div class="table-scroll"><table>
-    <thead><tr><th>Compare</th><th>Reading 1 — frame on L-P2</th><th>Reading 2 — frame on L-P3</th></tr></thead>
+    <thead><tr><th>Compare (all OPEN)</th><th>Option 1 (REC) — L-P2 only</th><th>Option 2 — L-P3 only</th><th>Option 3 — Both L-P2 &amp; L-P3</th></tr></thead>
     <tbody>
-      <tr><td>What it faces across the hall {ev('inf')}</td><td>The panels on wall R.</td><td>The Living opening; also seen from Living looking north.</td></tr>
-      <tr><td>Frame size (before casing vs. after 2 in. symbol) {ev('inf')}</td><td>Before casing: <strong>≈41-1/2 × 22 in.</strong> · After 2 in. symbol: <strong>≈37-1/2 × 22 in.</strong> (real cased width OPEN).</td><td>Before casing: <strong>≈20-5/8 × 22 in.</strong> · After 2 in. symbol: <strong>≈18-5/8 × 22 in.</strong> (real cased width OPEN).</td></tr>
-      <tr><td>Door sweeps {ev('unk')}</td><td>Beside the Bath door’s latch side; the Laundry door may sweep it if it pivots on the west.</td><td>Swept by the Laundry door if it pivots on the east.</td></tr>
-      <tr><td>Rhythm along the wall {ev('rec')}</td><td>rail · door · <strong>frame</strong> · door · plain</td><td>rail · door · plain · door · <strong>frame</strong></td></tr>
-      <tr><td>Next to the Bedroom door {ev('inf')}</td><td>No.</td><td>Yes: the hall and bedroom rail heights are seen together there.</td></tr>
+      <tr><td>What gets framed {ev('prop', 'OPEN')}</td><td>Frame on wide pier <strong>L-P2</strong>; east pier <strong>L-P3</strong> stays unframed (rail only).</td><td>Frame on east pier <strong>L-P3</strong>; wide pier <strong>L-P2</strong> stays unframed (rail only).</td><td>Frames on <strong>both L-P2 and L-P3</strong>; narrow west L-P1 (&lt;12 in.) rail only.</td></tr>
+      <tr><td>What it faces {ev('inf')}</td><td>The 3 panels on Face R.</td><td>Living opening (seen looking north from Living).</td><td>Both Face R and the Living opening sightline.</td></tr>
+      <tr><td>21 in. frame size(s) (13-1/2–34-1/2 in.) {ev('inf')}</td><td>After 2 in. sym.: <strong>≈37-1/2 × 21 in.</strong> (pre-casing ≈41-1/2 × 21 in.).</td><td>After 2 in. sym.: <strong>≈18-5/8 × 21 in.</strong> (pre-casing ≈20-5/8 × 21 in.; &gt;12 in. rule).</td><td><strong>≈37-1/2 × 21 in.</strong> on L-P2 + <strong>≈18-5/8 × 21 in.</strong> on L-P3.</td></tr>
+      <tr><td>Hallway frame LF (single / double E-1) {ev('inf')}</td><td><strong>43.90 LF</strong> single E-1 · <strong>51.49 LF</strong> double E-1 (52.66 LF pre-casing).</td><td><strong>40.75 LF</strong> single E-1 · <strong>48.35 LF</strong> double E-1 (49.18 LF pre-casing).</td><td><strong>50.50 LF</strong> single E-1 · <strong>58.10 LF</strong> double E-1 (59.61 LF pre-casing).</td></tr>
+      <tr><td>Rhythm along Face L {ev('rec')}</td><td>rail · door · <strong>frame</strong> · door · rail only</td><td>rail · door · rail only · door · <strong>frame</strong></td><td>rail · door · <strong>frame</strong> · door · <strong>frame</strong></td></tr>
+      <tr><td>Door sweeps {ev('unk')}</td><td>Bath latch side; Laundry sweeps if west-pivoted.</td><td>Laundry sweeps if east-pivoted; meets Bedroom door.</td><td>Check both Laundry pivot sweep &amp; Bath latch stop.</td></tr>
     </tbody></table></div>
   <p class="small">{ev('rec')} R3 could not tell which pier “the second L section” means. Only owner can say. No frame width is released for either reading.</p>
 </section>
@@ -1141,14 +1160,14 @@ def index_page():
              bands=[base, dict(y0=13.5, y1=37, kind='frame', label='lower 23-1/2'),
                     dict(y0=41, y1=100, kind='frame', label='upper 59'), high],
              marks=[9.5, 13.5, 37, 41, 100, 104]),
-        dict(title='Hallway', sub='R3 study · 2-1/2" rail', status=('prop', 'STUDY'),
-             bands=[base, dict(y0=13.5, y1=35.5, kind='frame', status='study', label='lower 22'),
-                    dict(y0=39.5, y1=42, kind='rail', status='study'), high],
-             marks=[9.5, 13.5, 35.5, 39.5, 42, 104]),
-    ], 'idx-ladder', 'Heights in the three plans, side by side', top=109, scale=3.9, col_w=132, gap=74,
-        guides=[dict(h=37, color=C['primary'], sw=1.4, dash='6 3', bold=True), dict(h=41, color=C['primary'], sw=1.4, dash='6 3', bold=True)],
-        notes=['Blue guides: 37 = Bedroom rail top = Living/Dining lower-frame top. 41 = upper-frame bottom in both.',
-               'The hallway study shares 9-1/2, 13-1/2 and 104 with the rooms and nothing in between.'])
+        dict(title='Hallway (HX-41)', sub='2-1/2" rail · decided', status=('lock', 'DECIDED [RUL-43]'),
+             bands=[base, dict(y0=13.5, y1=34.5, kind='frame', status='study', label='lower 21 (OPEN W)'),
+                    dict(y0=38.5, y1=41, kind='rail', status='locked'), high],
+             marks=[9.5, 13.5, 34.5, 38.5, 41, 104]),
+    ], 'idx-ladder', 'Heights in the three plans, side by side', top=109, scale=2.92, col_w=136, gap=74,
+        guides=[dict(h=37, color=C['primary'], sw=1.2, dash='6 3'), dict(h=41, color=C['primary'], sw=1.6, dash='6 3', bold=True)],
+        notes=['Shared 41" line: Hallway 2-1/2" rail top (38-1/2–41", HX-41 [RUL-42, -43]) meets 41" upper frames.',
+               '37" = Bedroom 2" rail top = Living/Dining lower-frame top; Hallway 41–104" stays clear gallery.'])
     body = f'''
 <header class="title-banner">
   <div class="doc-meta">1231 11TH AVENUE · UNIT 4 · TRIM PLANS · UPDATED DRAWINGS · {ISSUE}</div>
