@@ -719,7 +719,7 @@
     const s4=page(d,l,'go4-check','Go 4 · West range wall: field decisions and the check','What is set on site in this go, the owner’s open choices, what to bring, and the check before the walls close.',
       '<h2>Field decisions in this go</h2>'+fieldRest(4)+
       '<h2>Owner choices that touch this go</h2>'+ownerTable(4)+
-      '<div class="two even"><div><h2>Equipment & Supplies for go 4</h2><p>Right-angle drill, 1″ nail-tolerant auger bit; 3/4″ bit for attic joists; gauge block, laser, tape; nail plates, fire caulk; yellow 12/2 (cable B), white 14/2 (6, 7); two 1-gang and one deep 1-gang plastic new-work box, one recessed 1-gang box; 1″ EMT, a covered metal box, pull string; a three-cable connector; staples, labels; eye and hearing protection.</p></div><div><h2>Check before the walls close</h2>'+ul([
+      '<div class="two even"><div><h2>Equipment & Supplies for go 4</h2><p>Right-angle drill, 1″ nail-tolerant auger bit, also for the attic joists; gauge block, laser, tape; nail plates, fire caulk; yellow 12/2 (cable B), white 14/2 (6, 7); two 1-gang and one deep 1-gang plastic new-work box, one recessed 1-gang box; 1″ EMT, a covered metal box, pull string; a three-cable connector; staples, labels; eye and hearing protection.</p></div><div><h2>Check before the walls close</h2>'+ul([
         'Each box inside its range, measured from the step corner and written on the stud.',
         'The range outlet and gas shutoff checked against the Viking pocket.',
         'Cable B, 6 and 7 unbroken from panel to box: no attic box, no splice.',
