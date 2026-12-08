@@ -469,53 +469,50 @@ def access_interface(fid, bands, top_frame_label='upper frame'):
     return g.render()
 
 
-def overmantel(fid, m0=45.0, m1=105.0, shelf=50.0):
-    """Living south overmantel: the rule that sets it from the mantel (mantel size is assumed, not recorded)."""
+def overmantel(fid, m0=52.5, m1=117.5, shelf=48.25):
+    """Living south overmantel & plumb flank rule [RUL-20261207-26, -27]: 65 in. shelf, 58-3/4 in. body, 48-1/4 in. shelf top, LS-U2 52x42."""
     s = 3.5
-    x_lo, x_hi, top = 28.0, 122.0, 108.0
+    ovh = 3.125
+    x_lo, x_hi, top = 36.0, 134.0, 108.0
     ox, oy = 46, 74
     w, h = 880, oy + top * s + 24
-    g = Svg(w, h, fid, 'Living south overmantel, set from the mantel')
-    g.text(12, 22, 'MT-1  Overmantel on the fireplace wall, set from the mantel', size=13, weight=700)
-    g.text(12, 39, 'Part elevation, true scale. Mantel size is assumed, not a measurement.', size=11,
+    g = Svg(w, h, fid, 'Living south overmantel and 4 in. shelf-end reveal rule')
+    g.text(12, 22, 'MT-1  Fireplace shelf-end 4" plumb rule & LS-U2 overmantel [RUL-20261207-26, -27]', size=13, weight=700)
+    g.text(12, 39, 'Part elevation, true scale: 65" shelf (3-1/8" overhang past 58-3/4" body) at 48-1/4" AFF. Hold 4", cut to fit on site.', size=11,
            fill=C['muted'])
     X = lambda x: ox + (x - x_lo) * s
     Y = lambda v: oy + (top - v) * s
     Wp = (x_hi - x_lo) * s
     g.rect(X(x_lo), Y(top), Wp, top * s, fill=C['wall'], stroke=C['fg'], sw=1.2)
     g.rect(X(x_lo), Y(106), Wp, 2 * s, fill=f'url(#{fid}-ret)', stroke=C['ret'], sw=0.9)
-    for a, b in ((x_lo, m0), (m1, x_hi)):
+    bx0, bx1 = m0 + ovh, m1 - ovh
+    for a, b in ((x_lo, bx0), (bx1, x_hi)):
         g.rect(X(a), Y(9.5), (b - a) * s, 9.5 * s, fill=f'url(#{fid}-ret)', stroke=C['ret'], sw=0.9)
-    g.rect(X(m0), Y(shelf), (m1 - m0) * s, shelf * s, fill='#ebe7dd', stroke=C['muted'], sw=1.2, dash='6 3')
-    g.lines(X((m0 + m1) / 2), Y(30), ['MANTEL', 'width M and shelf top S', 'NOT RECORDED'], size=11, anchor='middle',
+    g.rect(X(bx0), Y(shelf - 2.25), (bx1 - bx0) * s, (shelf - 2.25) * s, fill='#faf8f3', stroke=C['fg'], sw=1.15)
+    g.rect(X(m0), Y(shelf), (m1 - m0) * s, 2.25 * s, fill='#faf8f3', stroke=C['fg'], sw=1.25)
+    g.lines(X((m0 + m1) / 2), Y(28), ['65" MANTEL SHELF @ 48-1/4"', '58-3/4" body (calc.) · 3-1/8" overhang'], size=10.5, anchor='middle',
             halo=True)
-    st = FRAME_STYLE['schematic']
+    st = FRAME_STYLE['locked']
     f = 1.25
-    # overmantel frame
-    a, b = m0 + 4, m1 - 4
-    yb, yt = shelf + 8, 100.0
+    cl = (m0 + m1) / 2
+    a, b = cl - 26.0, cl + 26.0
+    yb, yt = 58.0, 100.0
     g.path(band_path(X(a), Y(yt), (b - a) * s, (yt - yb) * s, f * s), fill=st[1], rule='evenodd')
-    g.rect(X(a), Y(yt), (b - a) * s, (yt - yb) * s, stroke=st[0], sw=st[3], dash=st[2])
-    g.lines(X((a + b) / 2), Y((yb + yt) / 2) - 4, ['LS-U2 overmantel', 'W = M − 8'], size=11.5, anchor='middle',
+    g.rect(X(a), Y(yt), (b - a) * s, (yt - yb) * s, stroke=st[0], sw=st[3])
+    g.lines(X(cl), Y((yb + yt) / 2) - 6, ['LS-U2  ≈52" × ≈42"', 'hold 4 in, cut to fit on site'], size=11, anchor='middle',
             weight=700, halo=True)
-    # flank frames, cut off by the edge of this detail
     for (fa, fb) in ((x_lo, m0 - 4), (m1 + 4, x_hi)):
         for (y0, y1) in ((41, 100), (13.5, 37)):
-            g.rect(X(fa), Y(y1), (fb - fa) * s, (y1 - y0) * s, fill=st[1], stroke=st[0], sw=st[3], dash=st[2])
+            g.rect(X(fa), Y(y1), (fb - fa) * s, (y1 - y0) * s, fill=st[1], stroke=st[0], sw=st[3])
     g.text(X((x_lo + m0 - 4) / 2), Y(70), 'flank', size=10, anchor='middle', fill=C['primary'], rot=-90)
     g.text(X((m1 + 4 + x_hi) / 2), Y(70), 'flank', size=10, anchor='middle', fill=C['primary'], rot=-90)
-    # mantel centreline
-    cl = (m0 + m1) / 2
     g.line(X(cl), Y(top) - 8, X(cl), Y(0) + 8, stroke=C['crimson'], sw=1.1, dash='10 3 2 3')
-    g.text(X(cl), Y(top) - 13, 'mantel CL', size=10.5, fill=C['crimson'], anchor='middle', weight=700)
-    # dimensions
-    hdim(g, X(m0), X(a), Y(shelf + 3.5), '4"', size=10.5, color=C['open'])
-    hdim(g, X(b), X(m1), Y(shelf + 3.5), '4"', size=10.5, color=C['open'])
-    hdim(g, X(m0 - 4), X(a), Y(80), '8"', size=10.5, color=C['open'])
-    hdim(g, X(b), X(m1 + 4), Y(80), '8"', size=10.5, color=C['open'])
-    hdim(g, X(m0 - 4), X(m0), Y(22), '4"', size=10.5, color=C['open'])
-    hdim(g, X(m1), X(m1 + 4), Y(22), '4"', size=10.5, color=C['open'])
-    vdim(g, X(cl) + 46, Y(shelf), Y(yb), '8"', size=10.5, color=C['open'])
+    g.text(X(cl), Y(top) - 13, 'fireplace CL 85"', size=10.5, fill=C['crimson'], anchor='middle', weight=700)
+    hdim(g, X(m0 - 4), X(m0), Y(52), '4"', size=10.5, color=C['open'])
+    hdim(g, X(m1), X(m1 + 4), Y(52), '4"', size=10.5, color=C['open'])
+    hdim(g, X(m0 - 4), X(bx0), Y(22), '7-1/8"', size=10.5, color=C['open'])
+    hdim(g, X(bx1), X(m1 + 4), Y(22), '7-1/8"', size=10.5, color=C['open'])
+    vdim(g, X(cl) + 46, Y(shelf), Y(yb), '9-3/4"', size=10.5, color=C['open'])
     vdim(g, X(cl) + 46, Y(yt), Y(104), '4"', size=10.5, color=C['open'])
     xr = X(x_hi)
     marks = [0, 9.5, 13.5, 37, 41, shelf, yb, 100, 104]
@@ -523,19 +520,15 @@ def overmantel(fid, m0=45.0, m1=105.0, shelf=50.0):
     for m, yy in zip(marks, mys):
         g.line(xr, Y(m), xr + 5, Y(m), stroke=C['fg'], sw=0.9)
         g.line(xr + 5, Y(m), xr + 10, yy, stroke=C['fg'], sw=0.9)
-        extra = '  S (assumed)' if m == shelf else ('  S + 8' if m == yb else '')
+        extra = '  shelf' if m == shelf else ('  LS-U2' if m == yb else '')
         g.text(xr + 13, yy + 4, (inch(m) if m else '0"') + extra, size=10.5)
-    # notes
-    nx = xr + 104
-    y = 94
-    y = g.note(nx, y, 'rec', 'REC', ['Overmantel width = mantel width − 8.', 'Bottom = shelf top + 8. Top = 100 (4" below 104" rail).',
-                                     'No lower frame under the mantel.'])
-    y = g.note(nx, y, 'rec', 'REC', ['Flank frames: W = F − 8, each flank', 'taped on its own.'])
-    y = g.note(nx, y, 'inf', 'INF', ['Drawn 60 wide and 50 high: assumed,', 'carried from R1. On the wall elevation', 'its centre comes from the traced model.'])
-    y = g.note(nx, y, 'inf', 'INF', ['Centre the overmantel on the mantel,', 'not on the wall. The 8" gaps to the',
-                                     'flank frames are intended.'])
-    y = g.note(nx, y, 'unk', 'UNK', ['Mantel width, shelf height, centre;', 'chimney-breast projection;', 'firebox clearance (a code check).'])
-    g.note(nx, y, 'hold', 'HOLD', ['Mantel trim hold is active (recorded).'])
+    nx = xr + 96
+    y = 92
+    y = g.note(nx, y, 'lock', 'LOCKED', ['Space 4" from furthest-projecting 65" shelf', 'end so upper & lower stiles stay plumb', '(7-1/8" off 58-3/4" body). Zero notching.'])
+    y = g.note(nx, y, 'lock', 'LOCKED', ['LS-U2 stays ≈52" × ≈42" (58"–100" AFF),', 'centred on the fireplace [RUL-20261207-27].'])
+    y = g.note(nx, y, 'lock', 'LOCKED', ['1 frame each side in each row (≈44-1/2" wide):', '3 upper, 2 lower total [RUL-20261207-27].'])
+    y = g.note(nx, y, 'rec', 'SITE FIT', ['Every frame labelled "hold 4 in, cut to fit', 'on site" — sizes are approximate [RUL-26].'])
+    g.note(nx, y, 'prop', 'RE-TAPE', ['Re-tape Living rail: 104" SPEC [RUL-21] vs.', '103-1/2" on fireplace photo [RUL-26, -27].'])
     return g.render()
 
 

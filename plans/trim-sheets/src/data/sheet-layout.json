@@ -64,7 +64,7 @@
   "LR-03": [
    {
     "sid": "LR-03",
-    "title": "Living south (LS): fireplace wall",
+    "title": "Living south (LS): fireplace wall (taped)",
     "blocks": []
    },
    {
@@ -77,16 +77,14 @@
      3,
      4,
      5,
-     6,
-     7,
-     8
+     6
     ]
    },
    {
     "sid": "LR-03b",
     "title": "Living south (LS): overmantel detail",
     "blocks": [
-     9
+     7
     ]
    }
   ],

@@ -306,21 +306,21 @@
     {
       "id": "LS",
       "sheet": "LS",
-      "title": "Living south — fireplace wall, on the traced model",
+      "title": "Living south — fireplace wall (taped, 3 upper / 2 lower)",
       "facing": "S",
       "left_dir": "EAST",
       "right_dir": "WEST",
-      "length": 179.72,
-      "length_class": "model",
-      "frame_status": "schematic",
-      "length_label": "≈179-3/4\" scan model, bay-return corner to the south-west corner · not taped",
+      "length": 170.0,
+      "length_class": "taped",
+      "frame_status": "locked",
+      "length_label": "170\" taped full wall (55-5/8 + 58-3/4 calc. body + 55-5/8; 65\" shelf w/ 3-1/8\" overhangs) [RUL-20261207-26]",
       "station0": "0 = bay-return corner (east)",
       "badge": [
-        "model",
-        "WIDTH FROM THE SCAN MODEL — NOT TAPED"
+        "lock",
+        "3 UPPER / 2 LOWER LOCKED [RUL-20261207-27] — HOLD 4\", CUT TO FIT"
       ],
-      "cl": 71.02,
-      "cl_label": "mantel centre ≈71\" from the east return (scan symbol · assumed) → ____",
+      "cl": 85.0,
+      "cl_label": "fireplace & shelf CL 85\" (centred)",
       "end_left": {
         "kind": "inside-corner",
         "label": "inside corner · bay return · east bay wall: paint only"
@@ -329,76 +329,78 @@
         "kind": "inside-corner",
         "label": "inside corner · Wall LW"
       },
-      "openings": [
-        {
-          "x0": 41.02,
-          "x1": 101.02,
-          "h": 50,
-          "kind": "mantel",
-          "provisional": true,
-          "lines": [
-            "MANTEL · ASSUMED",
-            "width 60 → ____",
-            "shelf top 50 → ____"
-          ],
-          "label_dx": -15.5
-        }
-      ],
+      "openings": [],
       "frames": [
         {
           "id": "LS-U1",
-          "x0": 4,
-          "x1": 37.02,
-          "y0": 41,
-          "y1": 100
+          "x0": 4.0,
+          "x1": 48.5,
+          "y0": 41.0,
+          "y1": 100.0,
+          "approx": true,
+          "label_lines": [
+            "LS-U1",
+            "≈44-1/2\" × ≈59\"",
+            "hold 4 in, cut to fit on site"
+          ]
         },
         {
           "id": "LS-U2",
-          "x0": 45.02,
-          "x1": 97.02,
-          "y0": 58,
-          "y1": 100
+          "x0": 59.0,
+          "x1": 111.0,
+          "y0": 58.0,
+          "y1": 100.0,
+          "approx": true,
+          "label_lines": [
+            "LS-U2",
+            "≈52\" × ≈42\"",
+            "hold 4 in, cut to fit on site"
+          ]
         },
         {
           "id": "LS-U3",
-          "x0": 105.02,
-          "x1": 138.37,
-          "y0": 41,
-          "y1": 100
-        },
-        {
-          "id": "LS-U4",
-          "x0": 142.37,
-          "x1": 175.72,
-          "y0": 41,
-          "y1": 100
+          "x0": 121.5,
+          "x1": 166.0,
+          "y0": 41.0,
+          "y1": 100.0,
+          "approx": true,
+          "label_lines": [
+            "LS-U3",
+            "≈44-1/2\" × ≈59\"",
+            "hold 4 in, cut to fit on site"
+          ]
         },
         {
           "id": "LS-L1",
-          "x0": 4,
-          "x1": 37.02,
+          "x0": 4.0,
+          "x1": 48.5,
           "y0": 13.5,
-          "y1": 37
+          "y1": 37.0,
+          "approx": true,
+          "label_lines": [
+            "LS-L1",
+            "≈44-1/2\" × 23-1/2\"",
+            "hold 4 in, cut to fit on site"
+          ]
         },
         {
           "id": "LS-L3",
-          "x0": 105.02,
-          "x1": 138.37,
+          "x0": 121.5,
+          "x1": 166.0,
           "y0": 13.5,
-          "y1": 37
-        },
-        {
-          "id": "LS-L4",
-          "x0": 142.37,
-          "x1": 175.72,
-          "y0": 13.5,
-          "y1": 37
+          "y1": 37.0,
+          "approx": true,
+          "label_lines": [
+            "LS-L3",
+            "≈44-1/2\" × 23-1/2\"",
+            "hold 4 in, cut to fit on site"
+          ]
         }
       ],
       "devices": [
         {
           "id": "L3/L4",
-          "x": 20.72,
+          "x": 22.0,
           "status": "existing",
           "orient": "h",
           "zone": [
@@ -409,7 +411,7 @@
         },
         {
           "id": "L3/L4",
-          "x": 129.72,
+          "x": 143.75,
           "status": "existing",
           "orient": "h",
           "zone": [
@@ -421,11 +423,11 @@
       ],
       "tags": [
         {
-          "x": 105,
-          "h": 113.5,
+          "x": 6,
+          "h": 111.5,
           "word": "LOCKED",
           "kind": "lock",
-          "text": "two equal frames west of the mantel [RUL-20261207-14]"
+          "text": "3 upper, 2 lower · 4\" off 65\" shelf ends [RUL-20261207-26, -27] · re-tape 104\" vs 103-1/2\" rail"
         }
       ],
       "ladder": [
@@ -434,16 +436,17 @@
         13.5,
         37,
         41,
-        50,
+        48.25,
         58,
         100,
         104
       ],
       "ladder_notes": {
-        "50": "shelf (assumed)",
-        "58": "overmantel"
+        "48.25": "shelf",
+        "58": "overmantel",
+        "104": "re-tape (103-1/2?)"
       },
-      "ladder_note_pad": 34,
+      "ladder_note_pad": 44,
       "pieces": [
         0,
         9.5,
@@ -455,39 +458,51 @@
       ],
       "chain_edges": [
         0,
-        4,
-        37.02,
-        45.02,
-        97.02,
-        105.02,
-        138.37,
-        142.37,
-        175.72,
-        179.72
+        4.0,
+        48.5,
+        52.5,
+        117.5,
+        121.5,
+        166.0,
+        170.0
       ],
       "patches": [],
       "base_label": "RETAINED base",
       "basis": {
-        "length": "traced model run, bay-return corner to south-west corner",
-        "mantel_centre": "model fireplace symbol, 71.02 in. from the east return (inferred from the symbol; a site photo also shows it east of centre)",
-        "mantel_width": "60 in. assumed (R1's illustration); not recorded",
-        "east_flank": "one frame pair, W = F - 8 (R1 rule)",
-        "west_flank": "LOCKED [RUL-20261207-14]: two equal bays, B = (F - 12) / 2; R1's rule alone gives one frame F - 8 wide",
-        "overmantel": "mantel width - 8, from 8 in. above the shelf to 100 (104 - 4 under T6; R1 used 99 under 103)",
-        "status": "MODELED; tape before cutting"
+        "length": "170 in. full-wall tape [RUL-20261207-26]",
+        "mantel_centre": "centred at 85 in. (55-5/8 in. flanks each side to 58-3/4 in. calculated body)",
+        "mantel_width": "65 in. taped shelf (3-1/8 in. calculated overhang each side; 48-1/4 in. shelf top)",
+        "flanks": "LOCKED [RUL-20261207-27]: 1 frame each side in each row (~44-1/2 in. wide, 4 in. off 65 in. shelf ends for plumb stiles)",
+        "overmantel": "LOCKED [RUL-20261207-27]: LS-U2 ~52 × ~42 in. at 58–100 in. AFF, centred on fireplace",
+        "status": "TAPED; hold 4 in, cut to fit on site; re-tape 104 vs 103-1/2 in. rail"
       },
       "runs_to": "the south-west corner",
-      "source_line": "Sizes on this wall are from the scan model, not a tape. Mantel width, shelf height and position are assumed.",
+      "source_line": "Field-taped 7 Dec 2026 [RUL-20261207-26, -27]: 170 in. wall, 55-5/8 in. flanks to fireplace body (58-3/4 in. body calculated), 65 in. mantel shelf (3-1/8 in. calculated overhang each side; 52-1/2 in. wall to shelf end) at 48-1/4 in. AFF, 120 in. ceiling. All 5 frames are approximate (“hold 4 in, cut to fit on site”). Re-tape Living rail: 104 in. SPEC [RUL-20261207-21] vs. 103-1/2 in. on tape photo.",
       "sheet_notes": [
-        "{{unk|ASSUMED}} Mantel width 60, shelf top 50 and centre 71 in. from the east return are assumed. The scan holds only a fireplace symbol.",
-        "{{unk|WRITE IN}} Mantel width = ____ · floor to shelf top = ____ · east return to mantel centre = ____.",
-        "{{inf}} The overmantel frame LS-U2 and both flank frames beside the mantel are drawn from those three numbers. They are redrawn when the numbers come in.",
-        "{{obs|PHOTO}} Upright Dec 4 site photo IMG_0786 confirms plain plaster above the ~50 in. mantel shelf to the 104 in. upper picture rail [RUL-20261207-21] (zero wood overmantel clash with frame LS-U2).",
-        "{{obs|PHOTO}} A dark hearth is on the floor in front of the fireplace. It is not drawn: its size is not on record.",
-        "{{lock|LOCKED}} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]. Check local parallel run on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
-        "{{rec}} L3 / L4 are existing outlets, drawn as dashed horizontal plates at the electrical data’s stations (horizontal-only orientation [RUL-20261207-03]; station and height not measured).",
-        "{{lock|LOCKED}} Two equal frame bays on the long west side of the fireplace mantel, about 33-3/8 in. each on the scan model [RUL-20261207-14] (resizing equally with fixed 4 in. reveals when taped)."
-      ]
+        "{{lock|LOCKED}} Layout on Living south [RUL-20261207-26, -27] (“i’ll trust the desinger”, replacing T5’s 2-west-bays count on this wall only): 5 stacked frames (3 upper, 2 lower) on the room-wide 13-1/2–37 in. and 41–100 in. bands (not split at the shelf, zero chair rail). One frame each side of the fireplace in each row (≈44-1/2 in. wide), plus over-mantel LS-U2 (≈52 × ≈42 in. at 58–100 in. AFF), centred on the fireplace.",
+        "{{lock|LOCKED}} Plumb shelf-end rule [RUL-20261207-26]: take the 4 in. spacer margin from the furthest-projecting part — the 65 in. mantel shelf ends (3-1/8 in. past the 58-3/4 in. calculated body) — so upper and lower side frames share one plumb inner edge (7-1/8 in. clear of the body) and never notch or step around the shelf.",
+        "{{rec}} Every frame beside or above the fireplace is approximate and labelled “hold 4 in, cut to fit on site” [RUL-20261207-26] — never pre-cut from a hard schedule size; order moulding from the larger reading.",
+        "{{prop|OPEN}} Re-tape check on Living Room upper rail [RUL-20261207-26, -27]: drawn at the 104 in. SPEC datum (94-1/2 in. clear; 59 in. uppers [RUL-20261207-21]), while the Living South fireplace tape photo reads 103-1/2 in. (94 in. clear; ≈58-1/2 in. uppers / ≈41-1/2 in. LS-U2). Re-tape floor-to-rail on this wall: ____.",
+        "{{obs|PHOTO}} Upright Dec 4 site photo IMG_0786 confirms plain plaster above the 48-1/4 in. mantel shelf to the upper rail (zero wood overmantel clash with LS-U2). Dark floor hearth size not on record.",
+        "{{rec}} L3 / L4 are existing outlets, drawn as dashed horizontal plates [RUL-20261207-03] (stations and heights not measured: east = ____ · west = ____)."
+      ],
+      "approx_frames": true,
+      "ceiling": 120.0,
+      "ceiling_label": "120\" ceiling (taped)",
+      "builtin": {
+        "x0": 52.5,
+        "x1": 117.5,
+        "top": 48.25,
+        "cap": 2.25,
+        "overhang": 3.125,
+        "style": "fireplace_mantel",
+        "placeholder": false,
+        "lines": [
+          "FIREPLACE MANTEL · TAPED [RUL-20261207-26]",
+          "65\" shelf (58-3/4\" calc. body + 3-1/8\" overhangs) × 48-1/4\" H"
+        ]
+      },
+      "taped": "170 in. wall, 65 × 48-1/4 in. shelf, 55-5/8 in. body flanks (re-tape 104 vs 103-1/2 in. rail), 7 Dec 2026"
     },
     {
       "id": "DN",
@@ -668,7 +683,14 @@
           "x1": 31.1875,
           "y0": 13.5,
           "y1": 37.0,
-          "status": "proposed"
+          "status": "proposed",
+          "approx": true,
+          "label_lines": [
+            "DS-L1",
+            "≈27-3/16×23-1/2",
+            "hold 4 in,",
+            "cut to fit on site"
+          ]
         },
         {
           "id": "DS-U1",
@@ -676,7 +698,14 @@
           "x1": 31.1875,
           "y0": 41.0,
           "y1": 100.0,
-          "status": "proposed"
+          "status": "proposed",
+          "approx": true,
+          "label_lines": [
+            "DS-U1",
+            "≈27-3/16\" × ≈59\"",
+            "hold 4 in,",
+            "cut to fit on site"
+          ]
         },
         {
           "id": "DS-U2",
@@ -684,7 +713,13 @@
           "x1": 107.4375,
           "y0": 62.5,
           "y1": 100.0,
-          "status": "proposed"
+          "status": "proposed",
+          "approx": true,
+          "label_lines": [
+            "DS-U2",
+            "≈68-1/4\" × ≈37-1/2\"",
+            "hold 4 in, cut to fit on site"
+          ]
         },
         {
           "id": "DS-L3",
@@ -692,7 +727,14 @@
           "x1": 142.0,
           "y0": 13.5,
           "y1": 37.0,
-          "status": "proposed"
+          "status": "proposed",
+          "approx": true,
+          "label_lines": [
+            "DS-L3",
+            "≈26-9/16×23-1/2",
+            "hold 4 in,",
+            "cut to fit on site"
+          ]
         },
         {
           "id": "DS-U3",
@@ -700,7 +742,14 @@
           "x1": 142.0,
           "y0": 41.0,
           "y1": 100.0,
-          "status": "proposed"
+          "status": "proposed",
+          "approx": true,
+          "label_lines": [
+            "DS-U3",
+            "≈26-9/16\" × ≈59\"",
+            "hold 4 in,",
+            "cut to fit on site"
+          ]
         }
       ],
       "diagram_note": "Placeholder frames for the recommended layout. Their sizes are blanks; they are not in the frame schedule and nothing is computed from them.",
@@ -820,8 +869,8 @@
       "source_line": "Field-taped 7 Dec 2026 [RUL-20261207-21, -22, -25]: buffet 76-1/4 in. top mantel = 72 in. cabinet base + 2-1/8 in. overhang each side; 54-1/2 in. high (49-1/2 in. to 104 in. rail; 65-1/2 in. to 120 in. ceiling); 32 in. center & 15-1/2 in. side bays. Side gaps 35-3/16 in. left & 34-9/16 in. right — endpoint UNCONFIRMED [RUL-20261207-25]: drawn on mantel-end working assumption (sum 146 in., within 5/16 in. of 145-11/16 in. full-wall tape). FLAGGED TO RE-TAPE BEFORE CUTTING: both gaps to mantel ends & cabinet sides, 72 in. body, and full wall.",
       "sheet_notes": [
         "{{lock|LOCKED}} Built-in 3-bay buffet on Dining south [RUL-20261204-22, -08, -16] with owner-submitted field-tape dimensions [RUL-20261207-21, -22]: baseboard 9-1/2 in., high-rail underside 104 in. (94-1/2 in. clear wall space), buffet height 54-1/2 in. (49-1/2 in. to rail; 65-1/2 in. to 120 in. ceiling), 76-1/4 in. top mantel = 72 in. cabinet base + 2-1/8 in. overhang each side, 32 in. center bay over 2×2 open cubbies, and 15-1/2 in. 3-shelf side bays.",
-        "{{prop|OPEN}} Working assumption & mandatory re-tape flag [RUL-20261207-25] (“go with the assumption right now for the plan and flag what needs to be remeasured”): whether 35-3/16 in. left & 34-9/16 in. right run to the 76-1/4 in. mantel ends (sum 146 in., within 5/16 in. of 145-11/16 in. full-wall tape) or to the 72 in. cabinet sides (sum 141-3/4 in., 3-15/16 in. short) is UNCONFIRMED. Drawn on the mantel-end assumption. RE-TAPE BEFORE CUTTING: (1) left & right gaps to both mantel ends and cabinet sides, (2) 72 in. cabinet body width, and (3) full wall width at one height.",
-        "{{prop|OPEN}} Recommended frame layout (T2, drawn orange dashed; not yet accepted): hold 4 in. reveals off the 76-1/4 in. top mantel for plumb stiles — under the mantel-end working assumption: East DS-L1 (27-3/16 × 23-1/2) & DS-U1 (27-3/16 × 59), West DS-L3 (26-9/16 × 23-1/2) & DS-U3 (26-9/16 × 59), and over-buffet DS-U2 (68-1/4 × 37-1/2 at 62-1/2 to 100 in.). (If re-tape shows gaps were to cabinet sides, flanks drop 2-1/8 in. to 25-1/16 in. East & 24-7/16 in. West.)",
+        "{{lock|LOCKED}} Plumb shelf-end & site-fit rule [RUL-20261207-26]: space the 4 in. margin from the furthest-projecting 76-1/4 in. top mantel ends so each side frame keeps one plumb inner edge (never notch around the mantel), centre on the buffet, show all 5 frame sizes as approximate, and label each “hold 4 in, cut to fit on site” (order moulding from the larger reading).",
+        "{{prop|OPEN}} Working assumption & mandatory re-tape flag [RUL-20261207-25]: whether 35-3/16 in. left & 34-9/16 in. right run to the 76-1/4 in. mantel ends (sum 146 in., within 5/16 in. of 145-11/16 in. full-wall tape) or to the 72 in. cabinet sides (sum 141-3/4 in., 3-15/16 in. short) is UNCONFIRMED. Drawn on the mantel-end assumption: East ≈27-3/16 in., West ≈26-9/16 in. (≈25-1/16 & ≈24-7/16 in. if cabinet-side), over-buffet DS-U2 ≈68-1/4 × ≈37-1/2 in. RE-TAPE BEFORE CUTTING: both gaps to mantel ends & cabinet sides, 72 in. body, and full wall at one height.",
         "{{prop|OPEN}} Recommended (T3): put the original top piece back on the buffet if found; do not buy a new one. If added later, raise DS-U2 bottom to stay 8 in. above the highest fixed top.",
         "{{unk|WRITE IN}} Re-tape gaps to mantel ends: L = ____ · R = ____; to 72 in. cabinet sides: L = ____ · R = ____. Baseboard stops N5: east = ____ · west = ____. Horizontal outlets D3 & D4 N6: east = ____ · west = ____ [RUL-20261207-03].",
         "{{rec}} The salvaged baseboard piece is not cut or refitted until where it came from is traced."
@@ -905,7 +954,8 @@
       ],
       "ceiling": 120.0,
       "ceiling_label": "120\" ceiling (54-1/2 + 65-1/2)",
-      "stack_narrow_labels": true
+      "stack_narrow_labels": true,
+      "approx_frames": true
     },
     {
       "id": "DE",

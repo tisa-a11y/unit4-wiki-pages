@@ -74,8 +74,9 @@ def frame_rows(w, klass=None, cl=False):
         if cl:
             sg = lambda v: ('−' if v < 0 else '+') + fr(abs(v))
             cells.append(f"<td class='num'>{sg(fm['x0'] - w['cl'])} → {sg(fm['x1'] - w['cl'])}</td>")
-        cells += [f"<td class='num'>{inch(fm['y0'])} → {inch(fm['y1'])}</td>",
-                  f"<td class='num'>{inch(wd)} × {inch(ht)}</td>"]
+        apx = '≈' if (fm.get('approx') or w.get('approx_frames')) else ''
+        cells += [f"<td class='num'>{apx}{inch(fm['y0'], not apx)} → {apx}{inch(fm['y1'], not apx)}</td>",
+                  f"<td class='num'>{apx}{inch(wd, not apx)} × {apx}{inch(ht, not apx)}</td>"]
         if klass:
             cells.append(f'<td>{klass}</td>')
         out.append('<tr>' + ''.join(cells) + '</tr>')
@@ -529,8 +530,8 @@ def living_dining_page():
             dict(at=(5.0, 1.2), text='Bedroom (beyond LN)', size=11, fill=C['muted'], italic=True),
         ],
         extras=[lr_extras],
-        notes=['○ = station 0 for each Living Room wall. No Living wall is taped yet: widths come from the scan model (LS),',
-               'a 2 Nov note (LN) or an earlier schematic (LW). East bay wall is paint only (no frames).'],
+        notes=['○ = station 0. Wall LS (170" fireplace wall) is field-taped [RUL-20261207-26, -27]; LN is from a 2 Nov note',
+               'and LW is schematic. East bay wall is paint only (no frames). Re-tape Living rail (104" vs 103-1/2").'],
     )
     fig(lr_key, 'Living Room key plan', 'fig-lr-key')
 

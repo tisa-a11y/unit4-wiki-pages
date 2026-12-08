@@ -469,7 +469,7 @@ def living_room():
         p.blk('<div class="box lock"><div class="box-t">Locked: printed as accepted</div>'
               + locked_line('Separate individual-room trim plans for Living Room, Dining Room, Hallway and Bedroom: “two separate rooms”.', 'RUL-20261207-10, RUL-20261207-23')
               + locked_line('Option A: no middle chair rail in the Living Room (0 LF chair rail).', 'RUL-20261202-01, RUL-20261207-17')
-              + locked_line('Living south fireplace wall: two equal frame bays on the long west side of the mantel (T5).', 'RUL-20261207-14')
+              + locked_line('Living south fireplace wall (170 in. taped wall, 65 by 48-1/4 in. shelf, 58-3/4 in. body): 3 upper & 2 lower stacked frames (one ≈44-1/2 in. frame per side in each row, 4 in. off shelf ends for plumb stiles, zero notching, plus LS-U2 ≈52 by ≈42 in. at 58–100 in.), centred on fireplace and labelled “hold 4 in, cut to fit on site” (superseding T5 on this wall).', 'RUL-20261207-26, RUL-20261207-27')
               + locked_line('Buy ready-made stock; no in-house milling: “we will buy, no milling”.', 'RUL-20261202-04')
               + locked_line(OUTLET_LOCK, 'RUL-20261204-10, RUL-20261204-12, RUL-20261207-03')
               + locked_line(FISH_LOCK, 'RUL-20261206-21')
@@ -481,6 +481,7 @@ def living_room():
         p.blk('<div class="box open"><div class="box-t">Open items: each is drawn to its recommendation and marked OPEN</div><p class="who">Tisa accepts or changes each one. Nothing is cut, ordered or installed from an open item.</p>'
               + open_line(T1 + ' ' + CONT_NOTE, 'All sheets.')
               + open_line(T6, 'Every wall sheet, once real numbers arrive.')
+              + open_line('re-tape Living Room floor-to-upper-rail height: 104 in. SPEC datum (94-1/2 in. clear) [RUL-20261207-21] vs. 103-1/2 in. (94 in. clear) on the Living South fireplace tape photo [RUL-20261207-26, -27].', 'Sheet LR-03.')
               + open_line('the Living east bay wall is paint only, with no frames.', 'Key plan, sheet LR-00b.')
               + open_line(T9, 'Sheet LR-06.')
               + open_line(T10, 'No sheet depends on it.') + '</div>', 'op'),
@@ -505,9 +506,10 @@ def living_room():
         p.fig('fig-ld-corner', '<strong>Typical frame corner</strong> (left) and the tape-fit order for one frame (right). The same in every room.'),
     ], cont=['Typical frame corner and tape-fit order'])
     p.wall_sheet('LR-02', 'Living north (LN)', 'fig-ld-ln', W['LN'], 'LN')
-    p.wall_sheet('LR-03', 'Living south (LS): fireplace wall', 'fig-ld-ls', W['LS'], 'LS', hold='Mantel sizes assumed',
-                 extra=[p.fig('fig-ld-overmantel', '<strong>Overmantel.</strong> The frame over the mantel is sized and centred from the mantel, '
-                              'never from the wall. The mantel sizes shown are assumed until the write-ins on this sheet are filled.')],
+    p.wall_sheet('LR-03', 'Living south (LS): fireplace wall (taped)', 'fig-ld-ls', W['LS'], 'LS', hold='Hold 4 in, cut to fit · re-tape rail',
+                 extra=[p.fig('fig-ld-overmantel', '<strong>Fireplace shelf-end 4 in. plumb rule &amp; LS-U2 overmantel [RUL-20261207-26, -27].</strong> '
+                              'Space 4 in. from the 65 in. shelf ends so upper &amp; lower side frames share one plumb inner edge (zero notching); '
+                              'LS-U2 stays ≈52 by ≈42 in. (58–100 in. AFF), centred on the fireplace. Hold 4 in, cut to fit on site.')],
                  cont=['Living south (LS): notes and overmantel detail', 'Living south (LS): overmantel detail'])
     p.wall_sheet('LR-04', 'Living west (LW): pocket-door wall', 'fig-ld-lw', W['LW'], 'LW',
                  extra=[p.fig('fig-ld-pier', '<strong>Pocket piers.</strong> Why these piers are adhesive first: a pin that is too long reaches '
@@ -532,18 +534,18 @@ def living_room():
         p.h('Outlets in the Living Room', 'One card per Living Room outlet (circuit #10). Positions are from the 2 Nov design and electrical data; none is measured on the wall. '
             'No box goes in a pocket cavity on wall LW (L6 must stay outside the ~33 in. pocket keep-out zone).'),
     ] + lr_cards, cont=['Outlets: rough-in access', 'Outlets: Living Room cards'])
-    klass = {'LN': '2 Nov note', 'LW': 'schematic', 'LS': 'scan model'}
+    klass = {'LN': '2 Nov note', 'LW': 'schematic', 'LS': 'taped · hold 4 in, cut to fit'}
     head = ('<thead><tr><th>Wall</th><th>Frame</th><th class="num">Station, left → right</th><th class="num">Bottom → top</th>'
             '<th class="num">Outside W × H</th><th>Width from</th></tr></thead>')
     body = ''.join(B.frame_rows(W[k], klass[k]) for k in ('LN', 'LW', 'LS'))
     wrows = ''.join(f'<tr><td><strong>{k}</strong></td><td class="num">{inch(W[k]["length"])}</td><td>{W[k]["source_line"]}</td>'
-                    f'<td class="num">{inch(B.FACE[k])}</td><td class="blank">{W[k].get("taped") or "____"}</td></tr>'
+                    f'<td class="num">{inch(B.FACE[k])}</td><td class="{"num" if W[k].get("taped") else "blank"}">{W[k].get("taped") or "____"}</td></tr>'
                     for k in ('LN', 'LW', 'LS'))
     short = ''.join(f"<tr><td><strong>{s['name']}</strong></td><td>{s['size']}</td><td>{s['material']}</td><td>{s['check']}</td></tr>" for s in LD['shortlist'])
     method = re.findall(r'<li>.*?</li>', section('Living', 'method'), flags=re.S)
     p.sheet('LR-06', 'Living Room frame schedule', [
         p.blk(f'<p><strong>{n_sized} frames are sized in this draft across the three framed Living Room walls (LN, LW, LS).</strong> '
-              'Sizes are outside edge to outside edge. None is a tape number yet, and each is redrawn when its wall is taped. No quantity is released.</p>', 'wide'),
+              'Sizes are outside edge to outside edge. Wall LS uses the 7 Dec fireplace tape numbers (approximate: “hold 4 in, cut to fit on site” [RUL-20261207-26, -27]); LN and LW await field tape. No quantity is released.</p>', 'wide'),
         p.blk(f'<table>{head}<tbody>{body}</tbody></table>', 'wide'),
         p.h('Living Room wall widths and tape list', 'One line per framed Living Room wall: drawn width, source, scan run, and tape blank.'),
         p.blk('<table><thead><tr><th>Wall</th><th class="num">Drawn</th><th>Where the sizes come from</th><th class="num">Scan model run</th>'
@@ -658,7 +660,7 @@ def dining_room():
         p.h('Outlets in the Dining Room', 'One card per Dining Room outlet (circuit #17). No box goes in a pocket cavity on wall DE, and there is '
             'zero outlet on the Dining Subpanel wall (DW) [RUL-20261207-15].'),
     ] + dr_cards, cont=['Outlets: rough-in access', 'Outlets: Dining Room cards'])
-    klass = {'DN': 'scan model', 'DE': 'scan model', 'DS': 'taped (OPEN T2)', 'DW': 'scan model'}
+    klass = {'DN': 'scan model', 'DE': 'scan model', 'DS': 'assumed mantel gap · hold 4 in, cut to fit', 'DW': 'scan model'}
     head = ('<thead><tr><th>Wall</th><th>Frame</th><th class="num">Station, left → right</th><th class="num">Bottom → top</th>'
             '<th class="num">Outside W × H</th><th>Width from</th></tr></thead>')
     body = ''.join(B.frame_rows(W[k], klass[k]) for k in ('DN', 'DE', 'DS', 'DW'))

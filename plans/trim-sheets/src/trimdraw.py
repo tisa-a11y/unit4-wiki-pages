@@ -398,7 +398,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     # A low built-in whose size is not on record: a dashed placeholder outline. The base is drawn up to it, not through it.
     builtin = wall.get('builtin')
     if builtin:
-        ovh = builtin.get('overhang', 1.0) if builtin.get('style') == 'dining_hutch' else 0.0
+        ovh = builtin.get('overhang', 1.0) if builtin.get('style') in ('dining_hutch', 'fireplace_mantel') else 0.0
         cuts = sorted(cuts + [(builtin['x0'] + ovh, builtin['x1'] - ovh)])
     # Something known to be on the wall whose place and size are not on record (zigzag edges: not an outline to scale from).
     placeholders = wall.get('placeholders', [])
@@ -577,6 +577,22 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
                     (X(cx1), Y(0)), (X(cx0), Y(0)), (X(cx0), Y(btop - cap_h)), (X(bx0), Y(btop - cap_h))],
                    fill='none', stroke=C['crimson'] if is_ph else C['fg'],
                    sw=1.45 if is_ph else 1.35, dash='7 3.5' if is_ph else None)
+        elif builtin.get('style') == 'fireplace_mantel':
+            ovh = builtin.get('overhang', 3.125)
+            cap_h = builtin.get('cap', 2.25)
+            cx0, cx1 = bx0 + ovh, bx1 - ovh
+            cw = cx1 - cx0
+            # White painted fireplace surround body (58-3/4") + projecting 65" mantel shelf (3-1/8" overhang each side) at 48-1/4" AFF
+            g.rect(X(cx0), Y(btop - cap_h), cw * s, (btop - cap_h) * s, fill='#faf8f3', stroke=C['fg'], sw=1.15)
+            g.rect(X(bx0), Y(btop), (bx1 - bx0) * s, cap_h * s, fill='#faf8f3', stroke=C['fg'], sw=1.25)
+            # Inner surround breast & firebox opening schematic
+            fb_w, fb_h = min(32.0, cw * 0.54), min(30.0, (btop - cap_h) * 0.64)
+            fb_x0 = (cx0 + cx1 - fb_w) / 2
+            g.rect(X(cx0 + 4.5), Y(btop - cap_h - 4.0), (cw - 9.0) * s, (btop - cap_h - 4.0) * s, fill='none', stroke=C['muted'], sw=0.8)
+            g.rect(X(fb_x0), Y(fb_h), fb_w * s, fb_h * s, fill='#e6e2da', stroke=C['muted'], sw=1.0)
+            g.poly([(X(bx0), Y(btop)), (X(bx1), Y(btop)), (X(bx1), Y(btop - cap_h)), (X(cx1), Y(btop - cap_h)),
+                    (X(cx1), Y(0)), (X(cx0), Y(0)), (X(cx0), Y(btop - cap_h)), (X(bx0), Y(btop - cap_h))],
+                   fill='none', stroke=C['fg'], sw=1.35)
         else:
             g.rect(X(bx0), Y(btop), (bx1 - bx0) * s, btop * s, fill='#f0ece2', stroke=C['fg'], sw=1.5, dash='8 4')
             g.line(X(bx0), Y(btop - builtin.get('cap', 2.0)), X(bx1), Y(btop - builtin.get('cap', 2.0)), stroke=C['fg'], sw=0.9, dash='8 4')
@@ -669,7 +685,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     builtin_pill = None
     if builtin:
         blines = builtin.get('lines', [])
-        if builtin.get('style') == 'dining_hutch' and blines:
+        if builtin.get('style') in ('dining_hutch', 'fireplace_mantel') and blines:
             bcx = X((builtin['x0'] + builtin['x1']) / 2)
             by_top = Y(builtin['top']) - 30.0
             bw_px = max(est_w(ln, _fs(11)) for ln in blines) + 18
