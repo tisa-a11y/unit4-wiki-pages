@@ -28,7 +28,11 @@ SETS = [('living-room', 'Unit4-Living-Room-Trim-Plan-Sheets_R2_EN'),
         ('bedroom', 'Unit4-Bedroom-Trim-Plan-Sheets_R3_EN'),
         ('hallway', 'Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN')]
 BANNED = [r'\$\s?\d', r'\bhutch', r'French window', r'empty conduit', r'\bENT\b', r'endorsed', r'\bJohn\b', r'\bErvin\b', r'\bTisa\b', r'Tisa’s', r"Tisa's", r'Todoist',
-          r'\bD0[1-4]\b', r'\bL0[1-4]\b', r'wire-free', r'no wire before', r'new feed', r'reused circuit', r'magicplan\.app', r'drive\.google']
+          r'\bD0[1-4]\b', r'\bL0[1-4]\b', r'wire-free', r'no wire before', r'new feed', r'reused circuit', r'magicplan\.app', r'drive\.google',
+          r'\bRUL-[A-Za-z0-9_-]*', r'\bIMG_\d+', r'\b[\w-]+\.(?:json|py|md|html|pdf)\b', r'\b\d+\.\d+\b', r'\bHX-[A-Z0-9]+\b',
+          r'57 pages', r'Letter landscape', r'OWNER DEC\b', r'SITE FIT', r'SW\?', r'\bTBD\b', r'R2 model', r'SPEC F1', r'sym\.-?net', r'\bOPEN W\b',
+          r'179-3/4', r'179\.75', r'bite-?size', r'DIY\s+(?:guide|teaching)', r'true scale', r'\b1:1\b', r'Magicplan', r'Earlier study']
+SRC_BANNED = [r'\bTisa\b', r'TISA_', r'179-3/4', r'179\.75']
 
 JS = r'''
 () => {
@@ -85,6 +89,17 @@ JS = r'''
         // glyph boxes carry about 2.5 px of empty leading above and below: ignore that band
         if (w > 2.5 && h > 5.5) f.push('overlap: labels overlap in ' + svg.id + ': "' + a.s.slice(0, 34) + '" / "' + b.s.slice(0, 34) + '" (' + w.toFixed(0) + '×' + h.toFixed(0) + ')');
       }
+      const inners = Array.from(svg.querySelectorAll('rect[data-frame-inner]')).map(el => ({id: el.getAttribute('data-frame-inner'), r: R(el)}));
+      for (const fr of inners) {
+        for (const a of texts) {
+          if (!a.s.trim()) continue;
+          const cx = (a.r.left + a.r.right) / 2, cy = (a.r.top + a.r.bottom) / 2;
+          if (cx > fr.r.left + 1 && cx < fr.r.right - 1 && cy > fr.r.top + 1 && cy < fr.r.bottom - 1) {
+            if (!inside(a.r, fr.r, 1.2))
+              f.push('frame-fit: label "' + a.s.slice(0, 36) + '" runs past inner border of frame ' + fr.id + ' in ' + svg.id);
+          }
+        }
+      }
     });
     if (sheet.querySelector('img, a[href], script, iframe, object, embed')) f.push('content: picture, link or script present');
     out.push({page: i + 1, sid, title: sheet.dataset.title, minHtml: +minHtml.toFixed(2), minSvg: minSvg === 99 ? null : +minSvg.toFixed(2), labels: nText, findings: f});
@@ -134,8 +149,8 @@ def main():
         text = html.read_text()
         sheets = in_chrome(html)
         static = [t for t in ('<script', '<img', '<iframe', '<link', 'href=', 'src=') if t in text]
-        plain = re.sub(r'<[^>]+>', ' ', re.sub(r'<style.*?</style>', ' ', text, flags=re.S))
-        words = sorted({m.group(0) for pat in BANNED for m in re.finditer(pat, plain)})
+        plain = re.sub(r'<[^>]+>', ' ', re.sub(r'<!--.*?-->', ' ', re.sub(r'<style.*?</style>', ' ', text, flags=re.S), flags=re.S))
+        words = sorted({m.group(0) for pat in BANNED for m in re.finditer(pat, plain, flags=re.I if 'diy' in pat.lower() or 'bite' in pat.lower() else 0)})
         pages, size = (None, None)
         if pdf.exists():
             pages, sizes = pdf_pages(pdf)
@@ -149,6 +164,15 @@ def main():
         for sid, x in fnd:
             print(f'   {sid}: {x}')
         report.append(dict(set=stem, sheets=sheets, pdf_pages=pages, pdf_page_size_pt=size, banned_words=words, outside=static))
+    src_hits = []
+    for pyf in sorted((ROOT / 'src').glob('*.py')):
+        py_txt = pyf.read_text()
+        for pat in SRC_BANNED:
+            for m in re.finditer(pat, py_txt):
+                src_hits.append(f'{pyf.name}:{m.group(0)}')
+    if src_hits:
+        bad += len(src_hits)
+        print('SOURCE HYGIENE FAIL:', src_hits)
     if '--json' in sys.argv:
         pathlib.Path(sys.argv[sys.argv.index('--json') + 1]).write_text(json.dumps(report, indent=1))
     print('CHECKS', 'PASS' if bad == 0 else f'FAIL ({bad})')

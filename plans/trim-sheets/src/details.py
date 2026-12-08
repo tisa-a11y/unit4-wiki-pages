@@ -14,7 +14,7 @@ def stack_strip(fid, title, bands, marks_aff, from_base=None, top=110, scale=4.3
     """True-scale vertical strip of one typical bay with the AFF ladder and, optionally,
     the same marks measured up from the retained base top as it sits."""
     notes = notes or []
-    ML, MT, MB = (156 if from_base else 30), 34, 18 + 14 * len(notes)
+    ML, MT, MB = (156 if from_base else 30), 42, 18 + 14 * len(notes)
     w = ML + width_in * scale + 158
     h = MT + top * scale + MB
     g = Svg(w, h, fid, title)
@@ -53,8 +53,8 @@ def stack_strip(fid, title, bands, marks_aff, from_base=None, top=110, scale=4.3
     for a, b in zip(seq, seq[1:]):
         vdim(g, xv, Y(a), Y(b), inch(b - a), size=10.5 if (b - a) * scale >= 13 else 9.5, weight=700)
     if from_base:
-        g.text(X0 - 12, Y(top) - 10, 'up from base top, as it sits', size=10.5, fill=C['primary'], weight=700,
-               anchor='end')
+        g.lines(X0 - 12, Y(top) - 21, ['up from baseboard top,', 'as it sits'], size=10.5, fill=C['primary'], weight=700,
+                anchor='end', lead=11.5)
         lys = spread([Y(m) for m, _ in from_base], 13.5)
         for (m, lbl), yy in zip(from_base, lys):
             g.line(X0 - 5, Y(m), X0, Y(m), stroke=C['primary'], sw=1)
@@ -97,11 +97,11 @@ def rail_ends(fid):
             size=11)
     g.text(x0 + 6, oy + 100, 'station 0 = niche opening line', size=11, weight=700)
     g.text(x0 + 6, oy + 114, '(string pulled from the Wall D face)', size=10.5, fill=C['muted'])
-    vdim(g, ox + 394, oy, oy + p * s, 'p', size=11, color=C['open'])
+    vdim(g, ox + 394, oy, oy + p * s, 'proj.', size=10.67, color=C['open'])
     y = oy + 142
-    y = g.note(ox, y, 'rec', 'REC', ['R2: the rail “stops at the niche boundary… with a neat return”.'])
+    y = g.note(ox, y, 'rec', 'REC', ['Room spec: the rail “stops at the niche boundary… with a neat return”.'])
     y = g.note(ox, y, 'prop', 'PROP', ['Outer face of the return on station 0; cut from the same stick.'])
-    g.note(ox, y, 'unk', 'UNK', ['p = rail projection, unknown until bought (drawn 3/4").'])
+    g.note(ox, y, 'unk', 'UNK', ['Rail projection off the wall is unknown until bought (drawn 3/4").'])
 
     # BR-2: inside corner -----------------------------------------------------
     bx = 478
@@ -153,7 +153,7 @@ def scarf_zones(fid, walls):
         g.text(X(hi), y + 21, '96', size=10, anchor='middle', fill=C['crimson'])
         g.text(X(0) - 4, y + 21, '0', size=10, anchor='end', fill=C['muted'])
     yb = 36 + row_h * len(walls) + 6
-    yb = g.note(12, yb, 'rec', 'REC', ['One 12 ft length per wall is the preferred buy (R2 allows “two 12-ft pieces”).',
+    yb = g.note(12, yb, 'rec', 'REC', ['One 12 ft length per wall is the preferred buy (two 12 ft sticks cover Walls A & C).',
                                        'Both runs are longer than 8 ft stock.'])
     g.note(12, yb, 'prop', 'PROP', ['If scarfed: 45° glued lap over a located stud inside a dashed zone (“4\" gap” = the 4" horizontal',
                                     'reveal between Wall C frames, stations 34-13/16–38-13/16 & 81-13/16–85-13/16). Hatched ends cannot hold a 96" joint.'])
@@ -186,10 +186,10 @@ def frame_corner(fid):
     g.line(ox - 3, oy - 3, ox - 26, oy - 30, stroke=C['fg'], sw=0.8)
     g.lines(ox - 30, oy - 46, ['outside long point'], size=11, anchor='end', weight=700)
     g.lines(ox - 30, oy - 32, ['= pencil line', '= schedule size'], size=10.5, anchor='end')
-    vdim(g, ox + 5.6 * s + 14, oy, oy + f * s, 'f', size=11.5, color=C['open'], weight=700)
+    vdim(g, ox + 5.6 * s + 14, oy, oy + f * s, 'face', size=10.67, color=C['open'], weight=700)
     tx, ty = ox + f * s + 14, oy + f * s + 26
-    g.text(tx, ty, 'sight opening = (W − 2f) × (H − 2f)', size=11.5, weight=700)
-    g.lines(tx, ty + 17, ['f = face width: measure the stick', '(1-1/4" on the recorded shortlist)'], size=10.5,
+    g.text(tx, ty, 'sight opening = outside minus 2 × face', size=11, weight=700)
+    g.lines(tx, ty + 17, ['face width: measure the bought stick', '(1-1/4" on the recorded shortlist)'], size=10.67,
             fill=C['open'])
     g.lines(tx, ty + 51, ['same profile edge outward on all four', 'moulding sits INSIDE the pencil line'], size=10.5,
             fill=C['muted'])
@@ -253,15 +253,15 @@ def outlet_band(fid, base_top=9.5, frame_bottom=13.5):
     g.text(ox + 306, Y(aff) - 5, 'plate centre', size=9.5, fill=C['crimson'], anchor='end')
     g.text(ox + 6, Y(8.55), 'RETAINED baseboard: top as it sits', size=10, fill=C['fg'], halo=True)
     y = 226
-    y = g.note(12, y, 'lock', 'OWNER DEC 4 & 7', ['Horizontal-only orientation (zero vertical receptacles)',
-                                                 '[RUL-20261204-10, -12, RUL-20261207-03]: in 4" gap.'], lead=13)
-    y = g.note(12, y, 'rec', 'REC', ['Set half-way between the base top as it sits and',
+    y = g.note(12, y, 'lock', 'LOCKED', ['Owner direction: horizontal-only orientation (zero vertical receptacles),',
+                                         'centred in the 4" gap above the baseboard.'], lead=13)
+    y = g.note(12, y, 'rec', 'REC', ['Set half-way between the baseboard top as it sits and',
                                      'the frame’s bottom edge. Standard plate 4-1/2" × 2-3/4".'], lead=13)
     y = g.note(12, y, 'prop', 'OPEN', ['Standard plate leaves 5/8" clear top & bottom in 4" gap;',
                                        'exact plate style/height OPEN (confirm before trim).'], lead=13)
     y = g.note(12, y, 'rec', 'REC', ['Electrical record assigns shared room circuit #10.',
                                      'The 4" gap is never resized.'], lead=13)
-    g.note(12, y, 'lock', 'LOCKED', ['1 Bedroom spot uses an existing opening [RUL-20261207-41];',
+    g.note(12, y, 'lock', 'LOCKED', ['One Bedroom spot uses an existing baseboard opening;',
                                      'new 12/2 on shared circuit; unused holes: patch over.'], lead=13)
     return g.render()
 
@@ -275,10 +275,10 @@ def projection_order(fid, with_rail=True):
     g.rect(wx - 22, 40, 22, 170, fill=f'url(#{fid}-cut)', stroke=C['fg'], sw=1.1)
     g.text(wx - 28, 126, 'wall', size=10.5, fill=C['muted'], anchor='end')
     items = [('RETAINED high trim', 48, 16, 30, 'ret', 'projection not recorded'),
-             ('NEW frame moulding', 84, 12, 12, 'new', 'p frame'),
-             ('NEW 2" rail' if with_rail else None, 116, 16, 22, 'new', 'p rail'),
+             ('NEW frame moulding', 84, 12, 12, 'new', 'frame projection'),
+             ('NEW 2" rail' if with_rail else None, 116, 16, 22, 'new', 'rail projection'),
              ('RETAINED door casing edge', 150, 22, 30, 'ret', 'edge thickness not recorded'),
-             ('RETAINED baseboard', 186, 24, 34, 'ret', 'cap and projection not recorded')]
+             ('RETAINED baseboard', 186, 24, 34, 'ret', 'baseboard top & projection not recorded')]
     for name, y, hh, proj, kind, note in items:
         if not name:
             continue
@@ -287,12 +287,12 @@ def projection_order(fid, with_rail=True):
         else:
             g.rect(wx, y, proj, hh, fill=C['newfill'], stroke=C['primary'], sw=1.4)
         g.text(wx + 46, y + hh / 2 + 1, name, size=11, weight=700 if kind == 'new' else None)
-        g.text(wx + 46, y + hh / 2 + 14, note, size=10, fill=C['open'] if kind == 'new' else C['muted'])
+        g.text(wx + 46, y + hh / 2 + 14, note, size=10.67, fill=C['open'] if kind == 'new' else C['muted'])
     y = 232
     if with_rail:
-        y = g.note(12, y, 'prop', 'PROP', ['With samples in hand: p frame < p rail ≤ casing edge.'], lead=13)
+        y = g.note(12, y, 'prop', 'PROP', ['Check samples: frame shallower than rail, rail shallower than casing.'], lead=13)
     else:
-        y = g.note(12, y, 'prop', 'PROP', ['With samples in hand: p frame ≤ casing edge and base cap.'], lead=13)
+        y = g.note(12, y, 'prop', 'PROP', ['Check samples: frame shallower than casing edge and baseboard top.'], lead=13)
     g.note(12, y - 2, 'unk', 'UNK', ['Every retained projection: measure on the wall.'], lead=13)
     return g.render()
 
@@ -342,28 +342,26 @@ def device_rule(fid, show_r1=True):
                 g.line(ox - 6, Y(m), ox - 11, yy, stroke=C['fg'], sw=0.9)
                 g.text(ox - 14, yy + 4, lbl, size=10.5, anchor='end', weight=700 if 'centre' in lbl else None)
         elif kind == 'reuse':
-            # Horizontal-only 4.5" x 2.75" dashed faceplate (zero vertical towers; in 4" gap or existing baseboard hole)
+            # Horizontal-only 4.5" x 2.75" dashed faceplate (zero vertical towers; kept spot reuses opening; unused holes patched)
             pw, ph, aff = 4.5, 2.75, 5.75
             g.rect(cx - pw * s / 2, Y(aff + ph / 2), pw * s, ph * s, fill='#ffffff', stroke=C['fg'], sw=1.15, dash='3 2', rx=1.5)
             g.circle(cx - 0.85 * s, Y(aff), 1.5, fill=C['muted'])
             g.circle(cx + 0.85 * s, Y(aff), 1.5, fill=C['muted'])
             g.text(cx + pw * s / 2 + 8, Y(aff) + 4, '?', size=13, weight=700, fill=C['muted'], halo=True)
-            g.text(cx, Y(26.2), 'horizontal plate only —', size=10, anchor='middle', fill=C['fg'], weight=700, halo=True)
-            g.text(cx, Y(24.1), 'in 4" gap or baseboard hole', size=10, anchor='middle', fill=C['muted'], italic=True, halo=True)
-            g.text(cx, Y(21.9), 'no new cut, no patch', size=10, anchor='middle', fill=C['muted'], italic=True, halo=True)
-            g.tag(cx, Y(17.8), 'AS FOUND · NOT MEASURED', kind='unk', size=9.5, anchor='middle')
+            g.text(cx, Y(22.5), 'no plate inside the frame', size=10.67, anchor='middle', fill=C['muted'], italic=True, halo=True)
+            g.text(cx, Y(11.5) + 4, 'kept spot: verify position (unused holes: patch)', size=10.67, anchor='middle', fill=C['fg'], halo=True)
         else:
             pw, ph, aff = 2.75, 4.5, 18.0
             g.rect(cx - pw * s / 2, Y(aff + ph / 2), pw * s, ph * s, fill='none', stroke=C['crimson'], sw=1.1, dash='2.5 2')
             cx0, cx1 = cx - pw * s / 2 - 7, cx + pw * s / 2 + 7
             g.line(cx0, Y(aff + ph / 2) - 7, cx1, Y(aff - ph / 2) + 7, stroke=C['crimson'], sw=1.6)
             g.line(cx0, Y(aff - ph / 2) + 7, cx1, Y(aff + ph / 2) - 7, stroke=C['crimson'], sw=1.6)
-            g.tag(cx, Y(26.5), 'SUPERSEDED · NOT THESE ROOMS', kind='hold', size=9.5, anchor='middle')
+            g.tag(cx, Y(26.5), 'NOT USED IN THESE ROOMS', kind='hold', size=9.5, anchor='middle')
     y = Y(bot) + 26
-    y = g.note(12, y, 'lock', 'OWNER DEC 4 & 7', ['All room receptacles on trimmed walls are horizontal-only (zero vertical) [RUL-20261207-03]:',
-                                                 'centred in the 4" gap above the baseboard, or an existing opening (unused holes: patch over).'])
-    y = g.note(12, y, 'lock', 'LOCKED', ['No old-panel circuit is kept [RUL-20261207-32, -37]: TWO shared room circuits daisy-chain',
-                                         'outlets from the attic spine & J-boxes (not individual home runs per outlet).'])
+    y = g.note(12, y, 'lock', 'LOCKED', ['Owner direction: all room receptacles on trimmed walls are horizontal-only (zero vertical):',
+                                         'centred in the 4" gap above the baseboard, or at a kept existing opening (unused old holes: patch flush).'])
+    y = g.note(12, y, 'lock', 'LOCKED', ['No old-panel circuit is kept: TWO shared room circuits daisy-chain',
+                                         'outlets from the attic spine & junction boxes (not individual home runs per outlet).'])
     y = g.note(12, y, 'rec', 'REC', ['Electrical record split: circuit #10 Living & Bedroom; #17 Dining. Standard horizontal plate',
                                      'is 4-1/2" × 2-3/4" (5/8" clear top/bottom in 4" gap; plate style/height selection OPEN).'])
     g.note(12, y, 'lock', 'LOCKED', ['18" AFF vertical was for the laundry-closet receptacle only — never used in these rooms.'])
@@ -457,8 +455,8 @@ def access_interface(fid, bands, top_frame_label='upper frame'):
     g.line(kx + 14, ky - 8, kx + 14, ky + 4, stroke=C['crimson'], sw=1, dash='2 3')
     g.text(kx + 30, ky + 2, 'old knob-and-tube wiring: may be in the bay; not mapped', size=10.5)
     ky += 24
-    ky = g.note(kx, ky, 'lock', 'OWNER DEC 4 & 7', ['Horizontal-only orientation (zero vertical; standard 4-1/2" × 2-3/4")',
-                                                   '[RUL-20261204-10, -12, RUL-20261207-03]: in 4" gap or existing opening.'])
+    ky = g.note(kx, ky, 'lock', 'LOCKED', ['Owner direction: horizontal-only orientation (zero vertical; standard 4-1/2" × 2-3/4")',
+                                           'centred in the 4" gap or at a kept existing opening.'])
     ky = g.note(kx, ky, 'rec', 'REC', ['Walls are lath and plaster; obstructions in the cavities are',
                                                'expected. Both methods are ordinary planned ones and neither',
                                                'is the default: the choice follows once the outlet and its bay are',
@@ -480,8 +478,8 @@ def overmantel(fid, m0=52.5, m1=117.5, shelf=48.25):
     ox, oy = 46, 74
     w, h = 880, oy + top * s + 24
     g = Svg(w, h, fid, 'Living south overmantel and 4 in. shelf-end reveal rule')
-    g.text(12, 22, 'MT-1  Fireplace shelf-end 4" plumb rule & LS-U2 overmantel [RUL-20261207-26..30]', size=13, weight=700)
-    g.text(12, 39, 'Part elevation, true scale: 65" shelf (3-1/8" overhang past 58-3/4" body) at 48-1/4" AFF. Hold 4", cut to fit on site.', size=11,
+    g.text(12, 22, 'MT-1  Fireplace shelf-end 4" plumb rule & LS-U2 overmantel', size=13, weight=700)
+    g.text(12, 39, 'Part elevation, equal horizontal and vertical scale: 65" shelf (3-1/8" overhang past 58-3/4" body) at 48-1/4" AFF.', size=11,
            fill=C['muted'])
     X = lambda x: ox + (x - x_lo) * s
     Y = lambda v: oy + (top - v) * s
@@ -533,10 +531,10 @@ def overmantel(fid, m0=52.5, m1=117.5, shelf=48.25):
     nx = xr + 98
     y = 86
     y = g.note(nx, y, 'lock', 'LOCKED', ['Space 4" from furthest-projecting 65" shelf', 'end so upper & lower stiles stay plumb', '(≈7-1/8" off 58-3/4" body). Zero notching.'])
-    y = g.note(nx, y, 'lock', 'LOCKED', ['LS-U2 width matches 65" shelf (4" to side', 'frames) [RUL-20261207-30]; 3 upper, 2 lower', 'total [RUL-20261207-27].'])
-    y = g.note(nx, y, 'prop', 'OPEN', ['≈8" clear above 48-1/4" shelf for objects', '(56-1/4"–100" AFF, ≈43-3/4" H): working', 'value open for owner [RUL-20261207-28].'])
-    y = g.note(nx, y, 'rec', 'SITE FIT', ['Every frame labelled "hold 4 in, cut to fit', 'on site" — sizes are approximate [RUL-26].'])
-    g.note(nx, y, 'prop', 'RE-TAPE', ['Living rail 104" spec pending re-tape', '(103-1/2" on fireplace photo [RUL-26, -27]).'])
+    y = g.note(nx, y, 'lock', 'LOCKED', ['LS-U2 width matches 65" shelf (4" to side', 'frames); 3 upper, 2 lower frames total.'])
+    y = g.note(nx, y, 'prop', 'OPEN', ['≈8" clear above 48-1/4" shelf for objects', '(56-1/4"–100" AFF, ≈43-3/4" H): working', 'value open for owner.'])
+    y = g.note(nx, y, 'rec', 'REC', ['Cut to fit on site: every frame holds 4"', 'from the shelf end; sizes are approximate.'])
+    g.note(nx, y, 'prop', 'OPEN', ['Re-tape Living rail: 104" room spec versus', '103-1/2" read on fireplace tape photo.'])
     return g.render()
 
 
@@ -548,7 +546,7 @@ def subpanel_bay(fid):
     w, h = 800, oy + (y_hi - y_lo) * s + 30
     g = Svg(w, h, fid, 'Dining Subpanel inside frame DW-U1')
     g.text(12, 22, 'EL-1  Dining Subpanel inside frame DW-U1', size=13, weight=700)
-    g.text(12, 39, 'Part elevation, true scale, facing west. Station 0 = window casing edge.', size=11, fill=C['muted'])
+    g.text(12, 39, 'Part elevation, equal horizontal and vertical scale, facing west. Station 0 = window casing edge.', size=11, fill=C['muted'])
     X = lambda x: ox + (x - x_lo) * s
     Y = lambda v: oy + (y_hi - v) * s
     g.rect(X(x_lo), Y(y_hi), (x_hi - x_lo) * s, (y_hi - y_lo) * s, fill=C['wall'], stroke=C['border'], sw=1)
@@ -563,6 +561,8 @@ def subpanel_bay(fid):
     g.rect(X(a + f), Y(yt - f), (b - a - 2 * f) * s, (yt - yb - 2 * f) * s, stroke=st[0], sw=0.7, dash='2 2')
     g.text(X(a), Y(yt) - 5, 'DW-U1  39-3/4" × 59"', size=11, weight=700, halo=True)
     c0, c1, cb, ct = 23.875 - 7.64, 23.875 + 7.64, 54.0, 76.0
+    g.rect(X(c0), Y(106), (c1 - c0) * s, (106 - ct) * s, fill=f'url(#{fid}-hold)', stroke=C['crimson'], sw=0.95, dash='4 2', op=0.38)
+    g.lines(X(23.875) - 10, Y(94), ['no-nail riser bay', '(53"–121-1/2")'], size=10.67, anchor='middle', fill=C['crimson'], weight=700, halo=True, lead=12.5)
     g.rect(X(c0), Y(ct), (c1 - c0) * s, (ct - cb) * s, fill=f'url(#{fid}-hold)', stroke=C['crimson'], sw=1.2, dash='5 3')
     g.line(X(23.875), Y(ct + 4), X(23.875), Y(cb - 4), stroke=C['crimson'], sw=0.9, dash='8 3 2 3')
     g.line(X(c0 - 2.5), Y(65), X(c1 + 2.5), Y(65), stroke=C['crimson'], sw=0.9, dash='8 3 2 3')
@@ -579,14 +579,14 @@ def subpanel_bay(fid):
         g.line(xr + 5, Y(m), xr + 10, yy, stroke=C['fg'], sw=0.9)
         g.text(xr + 13, yy + 4, inch(m), size=10.5, weight=700 if m == 65 else None)
     nx = xr + 62
-    y = 76
+    y = 66
     y = g.note(nx, y, 'rec', 'REC', ['Panel centre 23-7/8" from the window casing', 'edge and 65" AFF. Cover 54"–76".',
-                                     'Zero outlets on this wall [RUL-15].'])
+                                     'Zero outlets on this wall.'])
     y = g.note(nx, y, 'inf', 'INF', ['Clear to the frame’s inside edge with a', '1-1/4" face: 11-3/4" below, 22-3/4" above,',
                                      'about 11" each side.'])
-    y = g.note(nx, y, 'unk', 'UNK', ['Real cover size and mount. The 15.3" width', 'drawn is an old placeholder, so the side', 'clearances are not confirmed.'])
-    y = g.note(nx, y, 'hold', 'HOLD', ['Side-entry notch and wall closure are on', 'hold (recorded). Extent of open wall is', 'not recorded.'])
-    g.note(nx, y, 'prop', 'PROP', ['Fit DW-U1 and DW-L1 after the wall is closed.', 'Keep the frame unbroken around the cover.'])
+    y = g.note(nx, y, 'unk', 'UNK', ['Real cover size and mount. The 15-5/16" width', 'drawn is a placeholder, so side clearances', 'are not confirmed.'])
+    y = g.note(nx, y, 'hold', 'HOLD', ['No-nail riser bay (53"–121-1/2" AFF above', 'panel): use adhesive + shallow pins only', 'where DW-U1 top rail crosses this bay.'])
+    g.note(nx, y, 'prop', 'PROP', ['Fit DW-U1 and DW-L1 after doorway infill closes;', 'keep frame unbroken around cover.'])
     return g.render()
 
 
@@ -611,16 +611,16 @@ def pocket_pier(fid):
     g.text(40, 190, 'pin stops inside the lath', size=10.5)
     g.line(232, 145, 300, 178, stroke=C['open'], sw=0.7)
     g.text(256, 191, 'adhesive carries the piece', size=10.5, fill=C['open'])
-    vdim(g, x1 + 16, 116, 144, 't wall', size=10.5, color=C['open'], weight=700)
-    vdim(g, x1 + 16, 144, 159, 't m', size=10.5, color=C['open'], weight=700)
+    vdim(g, x1 + 16, 116, 144, 'wall', size=10.67, color=C['open'], weight=700)
+    vdim(g, x1 + 16, 144, 159, 'trim', size=10.67, color=C['open'], weight=700)
     g.text(40, 214, 'ROOM SIDE', size=10.5, fill=C['muted'], weight=700)
     nx = 500
     y = 58
     y = g.note(nx, y, 'rec', 'REC', ['No screws and no boxes in the pocket cavities', '(pocket-cavity outlets omitted).'])
     y = g.note(nx, y, 'rec', 'REC', ['Panel adhesive plus shallow 5/8"–3/4" pin brads,', 'checked shorter than the plaster and lath.',
                                      'Roll both doors before and after each pier.'])
-    y = g.note(nx, y, 'prop', 'PROP', ['Check: pin length ≤ t m + t wall − 1/8".', 'Prove it on a scrap stack before the first pin.'])
-    g.note(nx, y, 'unk', 'UNK', ['t wall (plaster + lath); t m (the bought stick);', 'pier, cavity and opening widths.'])
+    y = g.note(nx, y, 'prop', 'PROP', ['Check: pin length ≤ trim + wall thickness − 1/8".', 'Prove it on a scrap stack before the first pin.'])
+    g.note(nx, y, 'unk', 'UNK', ['Plaster + lath thickness; bought stick thickness;', 'pier, cavity and opening widths.'])
     return g.render()
 
 

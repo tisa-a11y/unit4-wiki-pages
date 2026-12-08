@@ -676,11 +676,13 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             g.rect(x, y, w, h, fill=C['wall'])
         g.path(band_path(x, y, w, h, f * s), fill=fill, rule='evenodd')
         g.rect(x, y, w, h, stroke=stroke, sw=sw, dash=dash)
-        g.rect(x + f * s, y + f * s, w - 2 * f * s, h - 2 * f * s, stroke=stroke, sw=0.7, dash='2 2')
+        g.rect(x + f * s, y + f * s, w - 2 * f * s, h - 2 * f * s, stroke=stroke, sw=0.7, dash='2 2',
+               extra=f'data-frame-inner="{esc(fm["id"])}"')
         if fm.get('nested'):
             ins = fm['nested']
             g.rect(x + ins * s, y + ins * s, w - 2 * ins * s, h - 2 * ins * s, stroke=stroke, sw=1.1, dash=dash)
         ldx = fm.get('label_dx', 0) * s
+        w_in = w - 2 * f * s
         if fm.get('label_lines'):
             ll = fm['label_lines']
             lead = fm.get('label_lead', 14.2 if len(ll) >= 5 else 15.0)
@@ -691,10 +693,10 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             cx, cy = x + w / 2 + ldx, y + h / 2 + fm.get('label_dy', 0) * s
             wd, ht = fm['x1'] - fm['x0'], fm['y1'] - fm['y0']
             size_txt = fm.get('size_label') or f'{inch(wd)} × {inch(ht)}'
-            if w >= max(62, est_w(size_txt, 11.5) * 0.84 + 6) and h >= 40:
+            if w_in >= max(56, est_w(size_txt, 11.5) * 0.96 + 6) and h >= 40:
                 deferred.append((cx, cy - 2, fm['id'], 12.5, C['fg'], 700, None))
                 deferred.append((cx, cy + 13, size_txt, 11.5, stroke, None, None))
-            elif wall.get('stack_narrow_labels') and not fm.get('size_label') and w >= max(62, est_w(inch(wd), 11.5) * 0.84 + 6) and h >= 58:
+            elif wall.get('stack_narrow_labels') and not fm.get('size_label') and w_in >= max(56, est_w(inch(wd), 11.5) * 0.96 + 6) and h >= 58:
                 # narrow frame: id, width and height on three lines instead of a rotated label
                 deferred.append((cx, cy - 11, fm['id'], 12.5, C['fg'], 700, None))
                 deferred.append((cx, cy + 4, inch(wd), 11.5, stroke, None, None))
@@ -734,6 +736,15 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             deferred.append((X((ph['x0'] + ph['x1']) / 2 + ph.get('label_dx', 0)), Y(ph.get('label_h', ph['y1'] * 0.5)) + i * 14, ln, 11 if i == 0 else 10.67,
                              C['crimson'], 700 if i == 0 else None, None))
 
+    # vertical no-nail riser zones (e.g. Dining Subpanel 53"–121-1/2" AFF riser bay crossing DW-U1 top rail)
+    for rz in wall.get('riser_zones', []):
+        rz_y0, rz_y1 = rz['y0'], min(rz['y1'], ceil)
+        g.rect(X(rz['x0']), Y(rz_y1), (rz['x1'] - rz['x0']) * s, (rz_y1 - rz_y0) * s,
+               fill=f'url(#{pid}-hold)', stroke=C['crimson'], sw=0.95, dash='4 2', op=0.38)
+        for i, ln in enumerate(rz.get('lines', [])):
+            deferred.append((X((rz['x0'] + rz['x1']) / 2), Y(rz.get('label_h', (rz_y0 + rz_y1) / 2)) + i * 12.5,
+                             ln, 10.67, C['crimson'], 700 if i == 0 else None, None))
+
     # panels (e.g. the Dining Subpanel cover): provisional outline, hatched when a hold is recorded
     for pn in wall.get('panels', []):
         g.rect(X(pn['x0']), Y(pn['y1']), (pn['x1'] - pn['x0']) * s, (pn['y1'] - pn['y0']) * s,
@@ -762,7 +773,9 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             side = -1 if d.get('label_left') else 1
             ll = d.get('label_lines') or [d.get('label', 'SW?')]
             ly0 = Y(d.get('label_h', cy_aff)) + 4 - (len(ll) - 1) * 6.5
-            tx = X(d['x']) if d.get('label_center') else (X(d['x'] + side * sw_w / 2) + side * 5)
+            tx = (X(d['x']) if d.get('label_center') else (X(d['x'] + side * sw_w / 2) + side * 5)) + d.get('label_dx', 0) * s
+            if d.get('label_dx'):
+                g.line(X(d['x'] + side * sw_w / 2), Y(cy_aff), tx - side * 2, Y(cy_aff), stroke=col, sw=0.8)
             anc = None if d.get('label_center') else ('end' if side < 0 else 'start')
             for i, ln in enumerate(ll):
                 deferred.append((tx, ly0 + i * 13, ln, 10.67, col, 700 if i == 0 else None, anc))
@@ -826,6 +839,13 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
                 g.circle(X(d['x']), Y(d['aff']), 1.3, fill=C['fg'])
         lab = d.get('id', '') + ('?' if st == 'unknown' else '')
         lab_col = C['muted'] if st == 'unknown' else C['fg']
+        if d.get('label_in_gap'):
+            g.line(X(d['x']), Y(d['aff'] + ph / 2), X(d['x']), Y(10.1), stroke=lab_col, sw=0.85)
+            txt_gap = f"{lab} · {d['note']}" if d.get('note') else (d.get('label') or lab)
+            col_gap = C['open'] if d.get('note_kind') == 'open' else lab_col
+            deferred.append((X(d['x'] + d.get('label_dx', 0)), Y(11.5) + 3.6, txt_gap, 10.67, col_gap, 700,
+                             d.get('label_anchor')))
+            continue
         if d.get('note'):
             col = C['crimson'] if ghost else (C['open'] if d.get('note_kind') == 'open' else C['muted'])
             if d.get('note_side') == 'left':
@@ -949,7 +969,23 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         hi_txt = wall.get('high_label', 'RETAINED high trim · underside 104" · face not recorded')
         g.text(lab_x, Y(high_u + high_face) - 5, hi_txt, size=10.5, fill=C['muted'], anchor='end', halo=True)
     if solid:
-        a, b = max(solid, key=lambda ab: ab[1] - ab[0])
+        base_clear = list(solid)
+        for d in wall.get('devices', []):
+            if d.get('kind') == 'switch_approx':
+                continue
+            if d.get('in_baseboard') or d.get('aff', 99) < base_top:
+                da, db = d['x'] - 3.5, d['x'] + 3.5
+                nxt = []
+                for sa, sb in base_clear:
+                    if db <= sa or da >= sb:
+                        nxt.append((sa, sb))
+                    else:
+                        if da > sa:
+                            nxt.append((sa, da))
+                        if db < sb:
+                            nxt.append((db, sb))
+                base_clear = nxt
+        a, b = max(base_clear or solid, key=lambda ab: ab[1] - ab[0])
         room = (b - a) * s - 10
         for cand in (wall.get('base_label', 'RETAINED baseboard · top 9-1/2"'), 'RETAINED base 9-1/2"', 'RETAINED'):
             if not cand:
@@ -1071,7 +1107,7 @@ def plan(unit, fid, bbox, px_per_m, face_styles, title, room_fill=None, labels=N
     w = (x1 - x0) * px_per_m + pl + pr
     plan_h = (y1 - y0) * px_per_m
     h = pt + plan_h + 34 + 14 * len(notes) + pb
-    g = Svg(w, h, fid, title, 'North is up. Drawn to scale from the preserved Magicplan vector (model geometry).')
+    g = Svg(w, h, fid, title, 'North is up. Drawn to scale from the floor-plan scan model (model geometry).')
     PX = lambda x: pl + (x - x0) * px_per_m
     PY = lambda y: pt + (y - y0) * px_per_m
     clip = f'{fid}-clip'

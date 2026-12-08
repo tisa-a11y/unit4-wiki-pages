@@ -69,7 +69,8 @@ def frame_rows(w, klass=None, cl=False):
     out = []
     for fm in w['frames']:
         wd, ht = fm['x1'] - fm['x0'], fm['y1'] - fm['y0']
-        cells = [f"<td>{w['id']}</td>", f"<td><strong>{fm['id']}</strong></td>",
+        open_tag = (' ' + ev('prop', 'OPEN')) if (w.get('id') == 'A' and fm.get('status') == 'proposed') else ''
+        cells = [f"<td>{w['id']}</td>", f"<td><strong>{fm['id']}</strong>{open_tag}</td>",
                  f"<td class='num'>{inch(fm['x0'])} → {inch(fm['x1'])}</td>"]
         if cl:
             sg = lambda v: ('−' if v < 0 else '+') + fr(abs(v))
@@ -109,7 +110,7 @@ def access_table(rows):
     return f'<div class="table-scroll"><table class="access">{head}<tbody>{body}</tbody></table></div>'
 
 
-TISA_OUTLET = '“horizontal and centered in the 4" space margin between the baseboard and start of the trim”.'
+OWNER_OUTLET = '“horizontal and centered in the 4" space margin between the baseboard and start of the trim”.'
 
 
 # ---------------------------------------------------------------------------
@@ -184,23 +185,23 @@ def bedroom_page():
         dict(y0=35, y1=37, kind='rail'), dict(y0=41, y1=100, kind='frame', label='upper frame'),
         dict(y0=104, y1=106, kind='ret')])
     rec_bed_new = (ev('lock', 'LOCKED') + ' new opening taking new 12/2 cable daisy-chained on one of the two shared room circuits '
-                   '(zero old-panel circuits kept [RUL-20261207-32, -35, -37]); horizontal-only orientation [RUL-20261207-03]. '
+                   '(zero old-panel circuits kept); horizontal-only orientation. '
                    + ev('rec') + ' Electrical record assigns circuit #10.')
-    rec_bed_ex = (ev('lock', 'LOCKED') + ' 1 Bedroom spot uses an existing opening [RUL-20261207-35, -41], taking new 12/2 cable daisy-chained '
-                  'on one of the two shared room circuits (zero old-panel circuits kept [RUL-20261207-32, -37]); unused existing holes: patch over. '
+    rec_bed_ex = (ev('lock', 'LOCKED') + ' one Bedroom spot uses an existing opening, taking new 12/2 cable daisy-chained '
+                  'on one of the two shared room circuits (zero old-panel circuits kept); unused existing holes: patch over. '
                   + ev('rec') + ' Electrical record assigns circuit #10.')
-    plate_bed_a = (ev('lock', 'LOCKED') + ' Horizontal-only plate centred in the 4 in. gap above the 9-1/2 in. baseboard [RUL-20261207-03]. '
+    plate_bed_a = (ev('lock', 'LOCKED') + ' Horizontal-only plate centred in the 4 in. gap above the 9-1/2 in. baseboard. '
                    + ev('rec') + ' Standard 4-1/2 × 2-3/4 in. plate (5/8 in. clear top/bottom; plate style OPEN). '
-                   + ev('unk', 'STATION OPEN') + ' Tape on site: ____.')
-    plate_bed_c = (ev('lock', 'LOCKED') + ' Horizontal-only plate [RUL-20261207-03] in the 1 existing Bedroom opening [RUL-20261207-41]. '
+                   + ev('prop', 'OPEN') + ' Tape station on site: ____.')
+    plate_bed_c = (ev('lock', 'LOCKED') + ' Horizontal-only plate in the one existing Bedroom opening. '
                    + ev('obs', 'OBS') + ' Baseboard opening (~5 in. AFF right of centre): seen in photo, verify. '
-                   + ev('unk', 'STATION OPEN') + ' Tape horizontal station on site: ____.')
+                   + ev('prop', 'OPEN') + ' Tape horizontal station on site: ____.')
     arows = [
-        ('<strong>B1</strong>', 'Wall A (north headboard wall), west bedside — for bedside lamp &amp; phone charger (14-1/16 in. from niche line on R2 model; station OPEN).',
+        ('<strong>B1</strong>', 'Wall A (north headboard wall), west bedside — for bedside lamp &amp; phone charger (14-1/16 in. from niche line on scan model; station OPEN).',
          rec_bed_new, plate_bed_a, BAY_CELL(), way_in_cell(), trim_over(A, A['devices'][0]['x']), PATCH_NONE),
-        ('<strong>B2</strong>', 'Wall A (north headboard wall), east bedside — for bedside lamp &amp; phone charger (108-1/16 in. from niche line on R2 model; station OPEN).',
+        ('<strong>B2</strong>', 'Wall A (north headboard wall), east bedside — for bedside lamp &amp; phone charger (108-1/16 in. from niche line on scan model; station OPEN).',
          rec_bed_new, plate_bed_a, BAY_CELL(), way_in_cell(), trim_over(A, A['devices'][1]['x']), PATCH_NONE),
-        ('<strong>B3</strong>', 'Wall C (south wall opposite bed), right of centre — for dresser, mirror, TV &amp; vacuum [RUL-20261207-35, -41]. B3 now names the opposite-wall outlet (older papers used B3 for the dropped centre-line outlet); bay/closet B4, B5 also dropped.',
+        ('<strong>B3</strong>', 'Wall C (south wall opposite bed), right of centre — for dresser, mirror, TV &amp; vacuum (centreline and bay/closet outlets omitted).',
          rec_bed_ex, plate_bed_c, BAY_CELL(), way_in_cell(), trim_over(Cw, Cw['devices'][0]['x']), 'Unused existing holes: patch over.'),
     ]
     atable = access_table(arows)
@@ -226,14 +227,14 @@ def bedroom_page():
     <li>{ev('lock')} <strong>Buy ready-made paint-grade stock. No in-house milling.</strong> <span class="small">Dec 2.</span></li>
     <li>{ev('lock')} <strong>Tape-fit the four pieces of each frame on the wall.</strong> No bench jig, no preassembled frames. <span class="small">Nov 10.</span></li>
     <li>{ev('lock')} <strong>Follow the retained baseboard and high trim as they sit.</strong> A level or laser checks; it does not set the lines. If base and high trim are not parallel, stop and ask owner.</li>
-    <li>{ev('lock', 'OWNER DEC 4')} <strong>Outlets:</strong> reuse an existing suitable opening as it sits, especially an existing baseboard hole; a new or relocated opening is {TISA_OUTLET} Chosen per outlet. B1, B2 and B3 are new outlets. Wall C also has an existing receptacle in the baseboard (14 Oct photos; station not measured), so the reuse rule applies there.</li>
+    <li>{ev('lock')} <strong>Outlets:</strong> reuse an existing suitable opening as it sits, especially an existing baseboard hole; a new or relocated opening is {OWNER_OUTLET} Chosen per outlet. B1, B2 and B3 are new runs. Wall C also has an existing receptacle in the baseboard (field photos; station not measured), so the reuse rule applies there.</li>
   </ul>
 </div>
 
 <section id="key-plan">
   <h2>1. Key plan — which walls, and where the tape starts</h2>
   <div class="detail-grid wide-narrow">
-    {fig(key, '<strong>BED-0.</strong> North is up. Wall A is the north (headboard) wall; its layout starts at the closet-niche opening line, not inside the niche. Wall C is the south wall shared with the Living room; its layout starts at the bay corner. Outline from the Magicplan model.', 'fig-bed-key')}
+    {fig(key, '<strong>BED-0.</strong> North is up. Wall A is the north (headboard) wall; its layout starts at the closet-niche opening line, not inside the niche. Wall C is the south wall shared with the Living room; its layout starts at the bay corner. Outline from the floor-plan scan model.', 'fig-bed-key')}
     <div class="stack">
       {fig(legend('bed-legend', outlets=('plate', 'exist', 'patch')), 'Line styles, outlet symbols and evidence tags used on every sheet.', 'fig-bed-legend')}
       <div class="callout plain">
@@ -276,13 +277,13 @@ def bedroom_page():
 <section id="details">
   <h2>5. Details — heights, rail ends, corners, outlets</h2>
   <div class="detail-grid two">
-    {fig(stack, '<strong>BED-D1.</strong> Typical bay, true scale. Right: heights above the floor and each piece. Left: the same marks measured up from the confirmed 9-1/2 in. baseboard top to the confirmed 104 in. upper-rail underside (94-1/2 in. clear wall space [RUL-20261207-21]). Closure 9-1/2 + 4 + 17-1/2 + 4 + 2 + 4 + 59 + 4 = 104.', 'fig-bed-stack')}
+    {fig(stack, '<strong>BED-D1.</strong> Typical bay, equal horizontal and vertical scale. Right: heights above the floor and each piece. Left: the same marks measured up from the confirmed 9-1/2 in. baseboard top to the confirmed 104 in. upper-rail underside (94-1/2 in. clear wall space). Closure 9-1/2 + 4 + 17-1/2 + 4 + 2 + 4 + 59 + 4 = 104.', 'fig-bed-stack')}
     <div class="stack">
       {fig(proj, '<strong>BED-D2.</strong> What to hold together at the trim counter. Retained projections are not recorded anywhere, so they are drawn as unknown.', 'fig-bed-proj')}
       <div class="callout plain">
         <div class="callout-title">Two rules the record does not give yet (for owner / Interior Design)</div>
         <ul>
-          <li>{ev('lock', 'LOCKED')} Field datums confirmed [RUL-20261207-21]: baseboard height 9-1/2 in., floor to upper-rail underside 104 in., clear wall space 94-1/2 in. {ev('prop', 'OPEN')} Under T6, keep all 4 in. reveals and the 17-1/2 in. lowers, so the upper frames run 41–100 in. (59 in. tall).</li>
+          <li>{ev('lock', 'LOCKED')} Field datums confirmed: baseboard height 9-1/2 in., floor to upper-rail underside 104 in., clear wall space 94-1/2 in. {ev('prop', 'OPEN')} Under T6, keep all 4 in. reveals and the 17-1/2 in. lowers, so the upper frames run 41–100 in. (59 in. tall).</li>
           <li>{ev('unk')} If the bought rail face is not exactly 2 in. {ev('prop')} Hold the rail centre at 26-1/2 in. above the base and keep both frame rows where they are.</li>
         </ul>
       </div>
@@ -292,7 +293,7 @@ def bedroom_page():
   {fig(scarf, '<strong>BED-D4.</strong> Both rail runs are longer than 8 ft stock. A single 12 ft length per wall avoids a joint.', 'fig-bed-scarf')}
   {fig(corner, '<strong>BED-D5.</strong> Left: the typical frame corner. Schedule sizes are outside long point to outside long point; the moulding sits inside the pencil line and tape goes outside it. Right: the tape-fit order for one frame.', 'fig-bed-corner')}
   <ul>
-    <li>{ev('lock', 'LOCKED')} Lath and plaster walls: “remember that it's lathe and plaster” [RUL-20261204-10]. {ev('rec')} Each piece is fixed with adhesive and brads to suit that wall (Nov 10).</li>
+    <li>{ev('lock', 'LOCKED')} Lath and plaster walls: “remember that it's lathe and plaster”. {ev('rec')} Each piece is fixed with adhesive and brads to suit that wall (Nov 10).</li>
     <li>{ev('prop')} Let the adhesive carry the piece; aim brads at lath or studs and test one first. Keep brads out of the frame’s bottom piece beside and above each outlet box.</li>
   </ul>
 </section>
@@ -381,7 +382,7 @@ def ld_screening(ld, W):
     f_w = ls_run - (m_cl + mant / 2)
     bay_w = (f_w - 12) / 2
     # Flank sizes quoted in the text are read off the stations printed on the drawing (each to the nearest 1/16),
-    # so the text and the drawing add up the same way: 179-3/4 less 101 is 78-3/4, not the unrounded 78.70.
+    # so the text and the drawing add up the same way (for example 170 less 105 is 65).
     r16 = lambda v: round(v * 16) / 16
     ap = lambda v: '≈' + inch(r16(v), False)
     f_e_st = r16(m_cl - mant / 2)
@@ -541,9 +542,9 @@ def living_dining_page():
             dict(at=(5.0, 1.2), text='Bedroom (beyond LN)', size=11, fill=C['muted'], italic=True),
         ],
         extras=[lr_extras],
-        notes=['○ = station 0. Solid blue = taped wall LS (170" governs [RUL-29]).',
+        notes=['○ = station 0. Solid blue = taped wall LS (170" governs).',
                'Dashed blue = untaped walls LN (124" note) & LW (140" schematic); East bay = paint only.',
-               'Living rail: 104" spec, pending re-tape (103-1/2" on fireplace photo).'],
+               'Living rail: 104" room spec, pending re-tape (103-1/2" on fireplace photo).'],
     )
     fig(lr_key, 'Living Room key plan', 'fig-lr-key')
 
@@ -567,7 +568,7 @@ def living_dining_page():
             dict(at=(-2.3, 2.3), text='Kitchen', size=11, fill=C['muted'], italic=True, rot=-90),
         ],
         extras=[dr_extras],
-        notes=['○ = station 0. Wall DS uses 146" mantel-gap assumption (re-tape gap edges [RUL-20261207-25]);',
+        notes=['○ = station 0. Wall DS uses 146" mantel-gap assumption (re-tape gap edges);',
                'walls DN, DE and DW are from the scan model. Zero outlets on the Dining Subpanel wall (DW).'],
     )
     fig(dr_key, 'Dining Room key plan', 'fig-dr-key')
@@ -589,7 +590,7 @@ def living_dining_page():
                dict(y0=104, y1=106, kind='ret', label='')],
         marks_aff=[0, 9.5, 13.5, 37, 41, 100, 104],
         from_base=[(13.5, '+4"'), (37, '+27-1/2"'), (41, '+31-1/2"'), (100, '+90-1/2"'), (104, '+94-1/2" re-tape')],
-        notes=['Living rail: 104" spec, pending re-tape (103-1/2" on fireplace photo [RUL-26, -27]).'])
+        notes=['Living rail: 104" room spec, pending re-tape (103-1/2" on fireplace photo).'])
     fig(lr_stack, 'Living height stack', 'fig-lr-stack')
     elev = {k: elevation(W[k], dat, f'ld-{k.lower()}') for k in ('LN', 'LW', 'LS', 'DN', 'DS', 'DE', 'DW')}
     hist = elevation(R1['LS'], dat, 'ld-ls-r1', target_px=560)
@@ -604,21 +605,21 @@ def living_dining_page():
         dict(y0=0, y1=9.5, kind='ret', label='base'),
         dict(y0=13.5, y1=37, kind='frame', status='recorded', label='lower frame'),
         dict(y0=41, y1=100, kind='frame', status='recorded', label='upper frame'), dict(y0=104, y1=106, kind='ret')])
-    rec_new = ev('rec') + ' ' + REC10 + '. Horizontal-only plate [RUL-20261207-03].'
+    rec_new = ev('rec') + ' ' + REC10 + '. Horizontal-only plate.'
     plate_new = (ev('unk', 'NOT ESTABLISHED') + ' on the wall. ' + ev('lock', 'LOCKED')
-                 + ' Horizontal-only orientation [RUL-20261204-10, -12, RUL-20261207-03]: either reuse an existing suitable opening at this spot '
+                 + ' Horizontal-only orientation: either reuse an existing suitable opening at this spot '
                  '(none is recorded), or cut a new opening with a horizontal 4-1/2 by 2-3/4 in. plate centred in the finished gap above the baseboard. '
                  + ev('unk', 'NOT CHOSEN') + ' Drawn horizontal in the gap.')
     assert plate_new.endswith(' Drawn horizontal in the gap.')
     plate_d3 = plate_new[:-len(' Drawn horizontal in the gap.')] + ' Shown as a dashed horizontal plate until its end of the wall is resolved.'
     arows = [
-        ('<strong>L-N1</strong>', 'Living north (LN): 1 north outlet only, for sofa, console &amp; vacuum [RUL-20261207-33]. Station OPEN: reconcile 106-1/2 in. from Hall casing (2 Nov design) vs. 127 in. from Living NW corner (electrical data) vs. existing hole.',
+        ('<strong>L-N1</strong>', 'Living north (LN): 1 north outlet only, for sofa, console &amp; vacuum. Station OPEN: reconcile 106-1/2 in. from Hall casing (2 Nov design) vs. 127 in. from Living NW corner (electrical data) vs. existing hole.',
          ev('lock', 'LOCKED') + ' existing opening or new opening, on room circuit #10 (daisy-chained from attic spine).', plate_new, BAY_CELL(), way_in_cell(), trim_over(W['LN'], 106.5), 'Unused north hole: patch over.'),
-        ('<strong>L-S1, L-S2</strong>', 'Living south (LS): 2 outlets flanking fireplace (east &amp; west), for lamps, media &amp; seating [RUL-20261207-33].',
+        ('<strong>L-S1, L-S2</strong>', 'Living south (LS): 2 outlets flanking fireplace (east &amp; west), for lamps, media &amp; seating.',
          ev('lock', 'LOCKED') + ' existing opening, on room circuit #10 (daisy-chained from attic spine).', plate_new, BAY_CELL(), way_in_cell(), 'LS-L1 / LS-L3', 'Unused holes: patch over.'),
-        ('<strong>O-1</strong>', 'Dining north (DN): 1 north outlet only across ≈97 in. (≈8 ft 1 in.) clear run, for sideboard, serving &amp; vacuum [RUL-20261207-34]. Station OPEN: reconcile 71-3/4 in. DN-L2 centre vs. ≈68-7/16 in. from casing edge.',
+        ('<strong>O-1</strong>', 'Dining north (DN): 1 north outlet only across ≈97 in. (≈8 ft 1 in.) clear run, for sideboard, serving &amp; vacuum. Station OPEN: recommended 71-3/4 in. DN-L2 centre vs. ≈68-7/16 in. from casing edge.',
          ev('lock', 'LOCKED') + ' existing opening or new opening, on room circuit #17 (daisy-chained from attic spine).', plate_new, BAY_CELL(), way_in_cell(), trim_over(W['DN'], 71.75), 'Unused north hole: patch over.'),
-        ('<strong>O-2, O-3</strong>', 'Dining south (DS): 2 outlets flanking built-in buffet (east &amp; west), for buffet, serving &amp; lamps [RUL-20261207-34].',
+        ('<strong>O-2, O-3</strong>', 'Dining south (DS): 2 outlets flanking built-in buffet (east &amp; west), for buffet, serving &amp; lamps.',
          ev('lock', 'LOCKED') + ' existing opening or new opening, on room circuit #17 (daisy-chained from attic spine).', plate_new, BAY_CELL(), way_in_cell(), 'DS-L1 / DS-L3', 'Unused holes: patch over.'),
     ]
     arows.append(('<strong>Pocket piers; wall DW</strong>', 'Walls LW, DE, DW',
@@ -647,12 +648,12 @@ def living_dining_page():
 <div class="callout lock">
   <div class="callout-title">Locked by owner — this plan draws these and does not reopen them</div>
   <ul>
-    <li>{ev('lock')} <strong>Option A: no middle chair rail.</strong> Confirmed 9-1/2 in. baseboard and 104 in. upper-rail underside (94-1/2 in. wall space [RUL-20261207-21]); lower frames 13-1/2–37 in., upper frames 41–100 in. (59 in., 4 in. top reveal under T6).</li>
-    <li>{ev('lock', 'OWNER DEC 4')} {hold_ds['locked_line']}</li>
+    <li>{ev('lock')} <strong>Option A: no middle chair rail.</strong> Confirmed 9-1/2 in. baseboard and 104 in. upper-rail underside (94-1/2 in. wall space); lower frames 13-1/2–37 in., upper frames 41–100 in. (59 in., 4 in. top reveal under T6).</li>
+    <li>{ev('lock')} {hold_ds['locked_line']}</li>
     <li>{ev('lock')} <strong>Buy ready-made stock. No in-house milling.</strong> <span class="small">Dec 2.</span></li>
     <li>{ev('lock')} <strong>Tape-fit four separate pieces per frame on the wall.</strong> No bench jig. <span class="small">Nov 10.</span></li>
     <li>{ev('lock')} <strong>Keep the original baseboard, casings and high rail, and run new lines parallel to them as they sit.</strong></li>
-    <li>{ev('lock', 'OWNER DEC 4')} <strong>Outlets:</strong> reuse an existing suitable opening as it sits, especially an existing baseboard hole; a new or relocated opening is {TISA_OUTLET} Chosen per outlet. The 18 in. height on older sheets was for the laundry-closet receptacle only (section 5).</li>
+    <li>{ev('lock')} <strong>Outlets:</strong> reuse an existing suitable opening as it sits, especially an existing baseboard hole; a new or relocated opening is {OWNER_OUTLET} Chosen per outlet. The 18 in. height on older sheets was for the laundry-closet receptacle only (section 5).</li>
   </ul>
 </div>
 
@@ -672,9 +673,9 @@ def living_dining_page():
 
 <section id="key-plan">
   <h2>1. Key plan and height stack</h2>
-  {fig(key, '<strong>LD-0.</strong> North is up, drawn to scale from the Magicplan model. Seven walls are framed; the east bay is paint only. On Dining south (DS) the frames wait for the built-in buffet’s numbers. This corrects the R1 key plan: Dining’s north wall sits about 13 in. north of Living’s, the two rooms share a south wall line, and the Dining Subpanel marker is at its recorded position.', 'fig-ld-key')}
+  {fig(key, '<strong>LD-0.</strong> North is up, drawn to scale from the floor-plan scan model. Seven walls are framed; the east bay is paint only. On Dining south (DS) the frames wait for the built-in buffet’s numbers. This corrects the R1 key plan: Dining’s north wall sits about 13 in. north of Living’s, the two rooms share a south wall line, and the Dining Subpanel marker is at its recorded position.', 'fig-ld-key')}
   <div class="detail-grid two">
-    {fig(stack, '<strong>LD-1.</strong> Typical bay, true scale. Closure 9-1/2 + 4 + 23-1/2 + 4 + 59 + 4 = 104 (94-1/2 in. clear wall space [RUL-20261207-21]). Lower frames run 6 in. taller than in the Bedroom because there is no rail.', 'fig-ld-stack')}
+    {fig(stack, '<strong>LD-1.</strong> Typical bay, equal horizontal and vertical scale. Closure 9-1/2 + 4 + 23-1/2 + 4 + 59 + 4 = 104 (94-1/2 in. clear wall space). Lower frames run 6 in. taller than in the Bedroom because there is no rail.', 'fig-ld-stack')}
     <div class="stack">
       {fig(legend('ld-legend', schematic=True, history=not SHEETS(), study=SHEETS(), open_label=SHEETS(), outlets=('plate', 'exist', 'patch')), 'Line styles, outlet symbols and evidence tags used on every sheet.', 'fig-ld-legend')}
       <div class="callout plain">
@@ -690,16 +691,16 @@ def living_dining_page():
   {fig(elev['LN'], '<strong>LN.</strong> Three bays, 27 · 54 · 27, on a 124 in. clear span. The 124 comes from a Nov 2 field note; the model gives ' + inch(FACE['LN']) + ' from the opening jamb to the corner, which fits a casing a little under 4 in. wide. L2 is a new outlet, drawn to owner’s Dec 4 rule; L1 is an existing outlet whose position is not measured (see the notes below).', 'fig-ld-ln')}
   <ul>
     <li>{ev('rec')} Rule: u = (C − 16) ÷ 4. Side frames u, centre frame 2u. At C = 124, u = 27.</li>
-    <li>{ev('lock', 'OWNER DEC 4')} L2 is a new outlet. It is drawn horizontal, centred in the gap above the baseboard. R1 drew it at 18 in. inside the frame; that height was for the laundry-closet receptacle only.</li>
+    <li>{ev('lock')} L2 is a new outlet. It is drawn horizontal, centred in the gap above the baseboard. R1 drew it at 18 in. inside the frame; that height was for the laundry-closet receptacle only.</li>
     <li>{ev('unk', 'STATION NOT RESOLVED')} L2 is drawn centred under frame LN-L3, as the Nov 2 design placed it. The electrical data gives 127 in. east of the room corner instead. Neither is set on the wall.</li>
-    <li>{ev('rec')} L1 is an existing outlet, and so are L3, L4, D1 and D4 on the other walls. Their old circuits are to be retired. Each location is to be re-fed (design target, not installed); how the new feed gets there is unresolved. {ev('lock', 'OWNER DEC 4 & 7')} Horizontal-only orientation [RUL-20261207-03]: each existing opening is reused as it sits where it is suitable, or moved to the gap [RUL-20261204-10, -12]; that is chosen outlet by outlet. {ev('unk')} Station and height are not measured, so each is drawn as a dashed horizontal plate with a question mark.</li>
+    <li>{ev('rec')} L1 is an existing outlet, and so are L3, L4, D1 and D4 on the other walls. Their old circuits are to be retired. Each location is to be re-fed (design target, not installed); how the new feed gets there is unresolved. {ev('lock')} Horizontal-only orientation: each existing opening is reused as it sits where it is suitable, or moved to the gap; that is chosen outlet by outlet. {ev('unk')} Station and height are not measured, so each is drawn as a dashed horizontal plate with a question mark.</li>
     <li>{ev('obs')} A wall switch sits beside the Hall opening (site photo). {ev('unk')} Its position is not recorded. Plot it before layout and keep it outside the frames.</li>
   </ul>
   {fig(elev['LW'], '<strong>LW.</strong> One frame pair on each pier beside the pocket doors. R1 drew both piers alike at 32.2 in.; that width is illustrative. The traced model gives nearly the same piers, so R1’s drawing is kept here. Each pier is taped on its own and its frame is P − 8. Hatched: pocket cavities, where no screws or boxes are allowed.', 'fig-ld-lw')}
   {fig(elev['LS'], '<strong>LS.</strong> The fireplace wall on the traced model: ' + inch(FACE['LS']) + ' long, with the mantel centre ' + inch(info['m_cl']) + ' from the east corner, so the two flanks are unequal. A 60 in. mantel is assumed. The east flank takes one frame pair, ' + inch(info['f_e'] - 8) + ' wide. The long west flank is drawn as two equal bays, ' + inch(info['bay_w']) + ' each. The overmantel is set from the mantel (detail MT-1), and there is no lower frame under the mantel. L3 and L4 are existing outlets, drawn as dashed horizontal plates; the design drawing and the electrical data disagree about which is which.', 'fig-ld-ls')}
   <ul>
     <li>{ev('model', 'MODELED')} The wall length and the mantel position come from the traced floor-plan model; the mantel centre is read from the model’s fireplace symbol. {ev('unk')} Mantel width, shelf height and both flank widths are not taped. Tape them before cutting.</li>
-    <li>{ev('obs', 'PHOTO')} Upright Dec 4 site photo IMG_0786 confirms plain plaster above the ~50 in. mantel shelf to the 104 in. upper picture rail [RUL-20261207-21] (zero wood overmantel clash with frame LS-U2).</li>
+    <li>{ev('obs', 'PHOTO')} Upright Dec 4 field photo confirms plain plaster above the ~50 in. mantel shelf to the 104 in. upper picture rail (zero wood overmantel clash with frame LS-U2).</li>
     <li>{ev('prop')} West flank: two equal bays, so it reads with the east bay. R1’s rule alone, one frame per flank at F − 8, would give a single frame {info['f_w_one']} wide.</li>
     <li>{ev('rec')} Rules kept from R1: flank frames sit 4 in. off the corner and 4 in. off the mantel; the overmantel is the mantel width less 8 in., starting 8 in. above the shelf.</li>
     <li>{ev('rec')} <strong>East bay wall:</strong> paint only. Keep the three bay-window casings, the baseboard and the high rail. No new frames.</li>
@@ -713,7 +714,7 @@ def living_dining_page():
     <li>{ev('unk')} The Hall-door casing width is not recorded. Each inch it differs from 4-1/2 changes both bays by half an inch. Tape C before cutting.</li>
     <li>{ev('inf')} The two bays are equal. Each works out to about {info['dn_bay32']} in.; the drawing shows it to the nearest 1/16, so its chain reads 1/16 longer than C.</li>
     <li>{ev('rec')} Rule: B = (C − 12) ÷ 2. Keep the switch by the door outside the frames. {ev('unk')} Its position is not recorded.</li>
-    <li>{ev('prop', 'OPEN')} owner Dec 7 check (“too many?” on D1 + D2 across this ~97 in. / 8-ft wall [RUL-20261207-05]) — Recommended: keep 1 horizontal outlet on Dining north (drop second outlet); the ~11-ft unbroken wall line between the Hall door and DE pocket opening satisfies the 6-ft spacing rule with 1 outlet.</li>
+    <li>{ev('prop', 'OPEN')} owner Dec 7 check (“too many?” on D1 + D2 across this ~97 in. / 8-ft wall) — Recommended: keep 1 horizontal outlet on Dining north (drop second outlet); the ~11-ft unbroken wall line between the Hall door and DE pocket opening satisfies the 6-ft spacing rule with 1 outlet.</li>
   </ul>
   {fig(elev['DS'], '<strong>DS.</strong> The built-in buffet is centred on this wall (owner-stated). Its outline, and the five frames, are placeholders with blank sizes: a recommended layout, not yet accepted. The wall outline is from the scan model.', 'fig-ld-ds')}
   <ul>
@@ -807,7 +808,7 @@ def living_dining_page():
   <ul>
     <li>{ev('rec')} Mark each wall’s centreline. Pencil the outside frame lines with a 4 in. spacer block, parallel to the baseboard and the high rail. Outline the bays in painter’s tape and step back to check before cutting.</li>
     <li>{ev('rec')} Four separate mitred pieces per frame, dry-fit on the wall, mitres glued, then brads and adhesive to suit the wall.</li>
-    <li>{ev('lock', 'LOCKED')} Lath and plaster walls: “remember that it's lathe and plaster” [RUL-20261204-10]. {ev('prop')} Let the adhesive carry the piece; aim brads at lath or studs and test one first.</li>
+    <li>{ev('lock', 'LOCKED')} Lath and plaster walls: “remember that it's lathe and plaster”. {ev('prop')} Let the adhesive carry the piece; aim brads at lath or studs and test one first.</li>
     <li>{ev('hold')} <strong>Pocket piers (LW, DE):</strong> no screws, no boxes. Adhesive plus shallow pins checked shorter than the plaster and lath. Roll both doors before and after each pier.</li>
     <li>{ev('hold')} <strong>Dining Subpanel (DW):</strong> the side-entry notch and wall closure stay on hold until the service and breaker details are cleared.</li>
     <li>{ev('hold')} <strong>Dining south (DS):</strong> {hold_ds['hold']} {hold_ds['salvage_hold']}</li>
@@ -833,7 +834,7 @@ def living_dining_page():
       <li>Links to private files and task records removed from the sheet.</li>
     </ul></div>
     <div><h3>Unchanged</h3><ul>
-      <li>Option A, no rail. Confirmed heights 9-1/2 · 13-1/2 · 37 · 41 · 100 · 104 (94-1/2 in. clear wall space [RUL-20261207-21]).</li>
+      <li>Option A, no rail. Confirmed heights 9-1/2 · 13-1/2 · 37 · 41 · 100 · 104 (94-1/2 in. clear wall space).</li>
       <li>Frame sizes and positions on LN, LW and DW, as R1 drew them.</li>
       <li>Width rules: P − 8, (C − 12) ÷ 2, 1 : 2 : 1, mantel − 8.</li>
       <li>East bay wall paint only.</li>
@@ -877,8 +878,8 @@ def hall_columns(include_rooms=False):
              bands=[base, dict(y0=13.5, y1=37, kind='frame', label='lower 23-1/2"'),
                     dict(y0=41, y1=100, kind='frame', label='upper 59"'), high],
              marks=[9.5, 13.5, 37, 41, 100, 104]),
-        dict(title='Hallway (HX-41)', sub='2-1/2" rail 38-1/2–41', status=('lock', 'DECIDED [RUL-43]'),
-             bands=[base, dict(y0=13.5, y1=34.5, kind='frame', status='study', label='lower 21" (OPEN W)'),
+        dict(title='Hallway', sub='2-1/2" rail 38-1/2–41', status=('lock', 'DECIDED'),
+             bands=[base, dict(y0=13.5, y1=34.5, kind='frame', status='study', label='lower 21" (width open)'),
                     dict(y0=38.5, y1=41, kind='rail', status='locked', label=''), high],
              marks=[9.5, 13.5, 34.5, 38.5, 41, 104]),
         dict(title='Bedroom', sub='Option B · 2" rail', status=('lock', 'LOCKED'),
@@ -916,7 +917,7 @@ def hallway_page():
         UNIT, 'hall-key', (-2.4, -1.5, 3.8, 1.78), 136,
         {
             'HALL-E': dict(color=C['open'], label='E', label_at=(-0.64, -0.6), dash='5 3', size=16),
-            'HALL-L': dict(color=C['open'], label='L (H1 on Bath #13)', label_at=(1.36, 0.18), dash='5 3', size=12,
+            'HALL-L': dict(color=C['open'], label='L (H1 in base · Bath #13)', label_at=(1.36, 0.18), dash='5 3', size=12,
                            segments=[(0, 10.9375 / Ltot), (38.9375 / Ltot, 88.4375 / Ltot), (116.875 / Ltot, 1)]),
             'HALL-R': dict(color=C['open'], label='R (106-5/16" blank run)', label_at=(0.58, 0.86), dash='5 3', size=12),
         },
@@ -950,13 +951,12 @@ def hallway_page():
     eL1 = elevation(W['L1'], dat, 'hall-l1')
     eL2 = elevation(W['L2'], dat, 'hall-l2')
     eR = elevation(W['R'], dat, 'hall-r')
-    hx = ladder(hall_columns(), 'hall-hx', 'Hallway decided HX-41 gallery rail aligned with Living/Dining and Bedroom doorway lines', top=109,
-                scale=3.45, col_w=138, gap=74,
+    hx = ladder(hall_columns(), 'hall-hx', 'Hallway decided gallery rail aligned with Living/Dining and Bedroom doorway lines', top=109,
+                scale=3.45, col_w=142, gap=70,
                 guides=[dict(h=37, color=C['primary'], sw=1.1, dash='6 3'),
                         dict(h=41, color=C['primary'], sw=1.6, dash='6 3', bold=True)],
-                notes=['Shared 41" line: Hallway 2-1/2" rail (38-1/2–41" AFF, HX-41) meets 41" upper frames [RUL-42, -43].',
-                       'Lower frames run 13-1/2–34-1/2" AFF (21" tall); 41–104" stays a clear 63" gallery.',
-                       'Superseded: R3 39-1/2–42" study, HX-B and HX-37.'])
+                notes=['Shared 41" line: Hallway 2-1/2" rail (38-1/2–41" AFF) meets 41" upper frames in Living/Dining and Bedroom.',
+                       'Lower frames run 13-1/2–34-1/2" AFF (21" tall); 41–104" stays a clear 63" upper gallery wall for art.'])
     ends = D.hall_rail_ends('hall-ends')
     p2, p3 = mdl['pier_LP2_in'], mdl['pier_LP3_in']
 
@@ -972,8 +972,8 @@ def hallway_page():
 <div class="callout plain">
   <div class="callout-title">What is recorded</div>
   <ul>
-    <li>{ev('rec')} Retained 9-1/2 in. baseboard, casings, 104 in. upper rail &amp; crown stay [RUL-21]; new trim follows existing lines.</li>
-    <li>{ev('rec')} 2-1/2 in. Hall rail (19.66 LF gross / 18.83 LF sym.-net) is never pooled with Bedroom’s 2 in. rail; hold stick orders until taped.</li>
+    <li>{ev('rec')} Retained 9-1/2 in. baseboard, casings, 104 in. upper rail &amp; crown stay; new trim follows existing lines.</li>
+    <li>{ev('rec')} 2-1/2 in. Hall rail (≈19-3/4 LF gross; ≈18-3/4 LF after 2 in. casing allowance) is never pooled with Bedroom’s 2 in. rail; hold stick orders until taped.</li>
   </ul>
 </div>
 <div class="callout">
@@ -987,12 +987,12 @@ def hallway_page():
 
 <section id="key-plan">
   <h2>1. Key plan — three faces and the doors that swing into the hall</h2>
-  {fig(key, '<strong>H-0.</strong> North is up, to scale from the Magicplan model. E is seen first from Door 4. L carries the Bath and Laundry doors. R is the long blank wall with the Dining door at its west end. Door sweeps are drawn because any projecting trim has to clear them.', 'fig-hall-key')}
+  {fig(key, '<strong>H-0.</strong> North is up, to scale from the floor-plan scan model. E is seen first from Door 4. L carries the Bath and Laundry doors. R is the long blank wall with the Dining door at its west end. Door sweeps are drawn because any projecting trim has to clear them.', 'fig-hall-key')}
   <div class="detail-grid two">
     {fig(legend('hall-legend', study=True, new=True, open_label=SHEETS(), outlets=('r1',)), 'Line styles, the outlet symbol and evidence tags.', 'fig-hall-legend')}
     <div class="callout plain">
       <div class="callout-title">Names</div>
-      E, L and R are the R3 face names used here. The hallway spec calls the same faces A, B and C. “Bedroom door” here is the door at the east end of the hall; it is not the Bedroom plan’s Wall C.
+      E, L and R are the three hallway face names used here (the room spec calls the same faces A, B and C). “Bedroom door” here is the door at the east end of the hall; it is not the Bedroom plan’s Wall C.
     </div>
   </div>
 </section>
@@ -1015,12 +1015,12 @@ def hallway_page():
   {fig(eL1, '<strong>H-L1.</strong> Reading 1, R3’s main view. Lower wall only.', 'fig-hall-l1')}
   {fig(eL2, '<strong>H-L2.</strong> Reading 2, R3’s alternate. Same scale, same rail, same casing symbol.', 'fig-hall-l2')}
   <div class="table-scroll"><table>
-    <thead><tr><th>Compare (all OPEN)</th><th>Option 1 (REC) — L-P2 only</th><th>Option 2 — L-P3 only</th><th>Option 3 — Both L-P2 &amp; L-P3</th></tr></thead>
+    <thead><tr><th>Compare (all OPEN)</th><th>Option 1 (recommended) — L-P2 only</th><th>Option 2 — L-P3 only</th><th>Option 3 — Both L-P2 &amp; L-P3</th></tr></thead>
     <tbody>
       <tr><td>What gets framed {ev('prop', 'OPEN')}</td><td>Frame on wide pier <strong>L-P2</strong>; east pier <strong>L-P3</strong> stays unframed (rail only).</td><td>Frame on east pier <strong>L-P3</strong>; wide pier <strong>L-P2</strong> stays unframed (rail only).</td><td>Frames on <strong>both L-P2 and L-P3</strong>; narrow west L-P1 (&lt;12 in.) rail only.</td></tr>
       <tr><td>What it faces {ev('inf')}</td><td>The 3 panels on Face R.</td><td>Living opening (seen looking north from Living).</td><td>Both Face R and the Living opening sightline.</td></tr>
-      <tr><td>21 in. frame size(s) (13-1/2–34-1/2 in.) {ev('inf')}</td><td>After 2 in. sym.: <strong>≈37-1/2 × 21 in.</strong> (pre-casing ≈41-1/2 × 21 in.).</td><td>After 2 in. sym.: <strong>≈18-5/8 × 21 in.</strong> (pre-casing ≈20-5/8 × 21 in.; &gt;12 in. rule).</td><td><strong>≈37-1/2 × 21 in.</strong> on L-P2 + <strong>≈18-5/8 × 21 in.</strong> on L-P3.</td></tr>
-      <tr><td>Hallway frame LF (single / double E-1) {ev('inf')}</td><td><strong>43.90 LF</strong> single E-1 · <strong>51.49 LF</strong> double E-1 (52.66 LF pre-casing).</td><td><strong>40.75 LF</strong> single E-1 · <strong>48.35 LF</strong> double E-1 (49.18 LF pre-casing).</td><td><strong>50.50 LF</strong> single E-1 · <strong>58.10 LF</strong> double E-1 (59.61 LF pre-casing).</td></tr>
+      <tr><td>21 in. frame size(s) (13-1/2–34-1/2 in.) {ev('inf')}</td><td>After 2 in. casing allowance: <strong>≈37-1/2 × 21 in.</strong> (before casing ≈41-1/2 × 21 in.).</td><td>After 2 in. casing allowance: <strong>≈18-5/8 × 21 in.</strong> (before casing ≈20-5/8 × 21 in.; &gt;12 in. rule).</td><td><strong>≈37-1/2 × 21 in.</strong> on L-P2 + <strong>≈18-5/8 × 21 in.</strong> on L-P3.</td></tr>
+      <tr><td>Hallway frame LF (single / double E-1) {ev('inf')}</td><td><strong>43-7/8 LF</strong> single E-1 · <strong>≈51-1/2 LF</strong> double E-1 (≈52-3/4 LF before casing).</td><td><strong>40-3/4 LF</strong> single E-1 · <strong>≈48-3/8 LF</strong> double E-1 (≈49-1/4 LF before casing).</td><td><strong>50-1/2 LF</strong> single E-1 · <strong>≈58-1/8 LF</strong> double E-1 (≈59-5/8 LF before casing).</td></tr>
       <tr><td>Rhythm along Face L {ev('rec')}</td><td>rail · door · <strong>frame</strong> · door · rail only</td><td>rail · door · rail only · door · <strong>frame</strong></td><td>rail · door · <strong>frame</strong> · door · <strong>frame</strong></td></tr>
       <tr><td>Door sweeps {ev('unk')}</td><td>Bath latch side; Laundry sweeps if west-pivoted.</td><td>Laundry sweeps if east-pivoted; meets Bedroom door.</td><td>Check both Laundry pivot sweep &amp; Bath latch stop.</td></tr>
     </tbody></table></div>
@@ -1038,12 +1038,11 @@ def hallway_page():
 </section>
 
 <section id="heights">
-  <h2>5. Rail height — the R3 study and three proposed comparisons</h2>
-  {fig(hx, '<strong>H-6.</strong> Left: R3’s proportion study. The other three are proposed here so the hallway can be compared with the rooms seen through its doorways. HX-37 puts the rail top on 37. HX-41 puts it on 41. HX-B repeats the Bedroom’s 35–37 band at a 2 in. face.', 'fig-hall-hx')}
+  <h2>5. Rail height — decided gallery rail beside adjacent room bands</h2>
+  {fig(hx, '<strong>H-6.</strong> Decided 2-1/2 in. hallway gallery chair rail at 38-1/2 to 41 in. AFF beside the Living/Dining and Bedroom bands seen through its doorways.', 'fig-hall-hx')}
   <ul>
-    <li>{ev('inf')} At 42 in., the study rail misses the neighbouring lines by small amounts: its lower frames top out at 35-1/2 against the Bedroom rail bottom at 35, and the rail top at 42 sits 1 in. above the Living upper-frame line at 41.</li>
-    <li>{ev('prop')} HX-37, HX-41 and HX-B are comparisons, not recommendations and not selections.</li>
-    <li>{ev('lock', 'LOCKED')} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]; verify local run on each hallway face.</li>
+    <li>{ev('lock', 'DECIDED')} Hallway 2-1/2 in. gallery chair rail sits at 38-1/2 to 41 in. AFF (rail top on the shared 41 in. upper-frame line of Living/Dining and Bedroom), with 21 in. lower frames at 13-1/2 to 34-1/2 in. AFF.</li>
+    <li>{ev('lock', 'LOCKED')} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums; verify local run on each hallway face.</li>
   </ul>
 </section>
 
@@ -1056,8 +1055,8 @@ def hallway_page():
     <li>{ev('inf')} Opened past 90°, the leaf folds back over pier L-P1 and the corner P0. Its face and knob reach whatever is fixed there.</li>
     <li>{ev('unk')} Bath door stop, knob height and projection; Laundry door pivot side and its sweep (the laundry mock-up decides); Door 4’s sweep against face E.</li>
     <li>{ev('unk')} Inside corners P1 and P7: butt and scribe unless a casing lands within the rail band near the corner.</li>
-    <li>{ev('lock', 'OWNER DEC 4')} <strong>Outlets:</strong> reuse an existing suitable opening as it sits, especially an existing baseboard hole; a new or relocated opening is {TISA_OUTLET} Chosen per outlet. If lower frames are adopted here, that gap is the one above the baseboard. {ev('rec')} H1 is the one new hall outlet. The electrical data models it on face R, across from the pier between the Bath and Laundry doors. The 18 in. height on older sheets was for the laundry-closet receptacle only, not for H1. {ev('unk')} Its faceplate position, the bay above and the access method are not established.</li>
-    <li>{ev('lock', 'LOCKED')} Lath and plaster walls: “remember that it's lathe and plaster” [RUL-20261204-10]. Rough-in is by attic drill-down or a controlled local opening, chosen per outlet once the faceplate and the same bay above are located. The method used is marked per outlet.</li>
+    <li>{ev('lock')} <strong>Outlets:</strong> reuse an existing suitable opening as it sits, especially an existing baseboard hole; a new or relocated opening is {OWNER_OUTLET} Chosen per outlet. {ev('rec')} H1 is the one new hall outlet, placed in the 9-1/2 in. baseboard on Face L (open Bathroom wall).</li>
+    <li>{ev('lock', 'LOCKED')} Lath and plaster walls: “remember that it's lathe and plaster”. Rough-in is by attic drill-down or a controlled local opening, chosen per outlet once the faceplate and the same bay above are located. The method used is marked per outlet.</li>
   </ul>
 </section>
 
@@ -1147,7 +1146,7 @@ def index_page():
             dict(at=(6.92, 3.28), text='bay · paint only', size=10, fill=C['muted'], rot=90),
         ],
         notes=['Blue = new trim in a locked design. Amber dashed = hallway study, nothing selected. ○ = station 0 of that wall.',
-               'Outline from the preserved Magicplan vector (model geometry, not field measurement).'],
+               'Outline from the floor-plan scan vector (model geometry, not field measurement).'],
     )
     base = dict(y0=0, y1=9.5, kind='ret', label='base')
     high = dict(y0=104, y1=106, kind='ret', label='')
@@ -1160,13 +1159,13 @@ def index_page():
              bands=[base, dict(y0=13.5, y1=37, kind='frame', label='lower 23-1/2'),
                     dict(y0=41, y1=100, kind='frame', label='upper 59'), high],
              marks=[9.5, 13.5, 37, 41, 100, 104]),
-        dict(title='Hallway (HX-41)', sub='2-1/2" rail · decided', status=('lock', 'DECIDED [RUL-43]'),
-             bands=[base, dict(y0=13.5, y1=34.5, kind='frame', status='study', label='lower 21 (OPEN W)'),
+        dict(title='Hallway', sub='2-1/2" rail · decided', status=('lock', 'DECIDED'),
+             bands=[base, dict(y0=13.5, y1=34.5, kind='frame', status='study', label='lower 21 (width open)'),
                     dict(y0=38.5, y1=41, kind='rail', status='locked'), high],
              marks=[9.5, 13.5, 34.5, 38.5, 41, 104]),
-    ], 'idx-ladder', 'Heights in the three plans, side by side', top=109, scale=2.92, col_w=136, gap=74,
+    ], 'idx-ladder', 'Heights in the three plans, side by side', top=109, scale=2.92, col_w=138, gap=72,
         guides=[dict(h=37, color=C['primary'], sw=1.2, dash='6 3'), dict(h=41, color=C['primary'], sw=1.6, dash='6 3', bold=True)],
-        notes=['Shared 41" line: Hallway 2-1/2" rail top (38-1/2–41", HX-41 [RUL-42, -43]) meets 41" upper frames.',
+        notes=['Shared 41" line: Hallway 2-1/2" rail top (38-1/2–41") meets 41" upper frames.',
                '37" = Bedroom 2" rail top = Living/Dining lower-frame top; Hallway 41–104" stays clear gallery.'])
     body = f'''
 <header class="title-banner">
@@ -1214,7 +1213,7 @@ def index_page():
     <li>{ev('unk')} <strong>All rooms:</strong> taped wall widths; real base and high-trim heights and whether they are parallel; the moulding profile (counter match); colours and sheens.</li>
     <li>{ev('unk')} <strong>Living &amp; Dining:</strong> walls LS, DN and DE are drawn on the traced model and wait for tape; the fireplace-wall mantel width and both casing widths are assumed. Dining south: the buffet is built in (owner, Dec 4) and centred (owner, Dec 6), but its width and height are not on record, so no frame on that wall has a size yet. Which end of that wall holds the new outlet D3: the design drawing and the electrical data disagree. For each of the five existing outlets: where is its opening, and is it reused as it sits or moved to the gap?</li>
     <li>{ev('unk')} <strong>Hallway:</strong> rail or no rail; which L pier takes the frame; single or double outline at the entry; rail height.</li>
-    <li>{ev('unk')} <strong>Bedroom:</strong> headboard height; owner confirmation of T6 (59 in. upper frames 41–100 in. absorbing the confirmed 94-1/2 in. clear wall space [RUL-20261207-21]).</li>
+    <li>{ev('unk')} <strong>Bedroom:</strong> headboard height; owner confirmation of T6 (59 in. upper frames 41–100 in. absorbing the confirmed 94-1/2 in. clear wall space).</li>
     <li>{ev('unk')} <strong>Every new outlet on a trimmed wall:</strong> faceplate position on the wall, the same bay above, the access method (attic drill-down or a controlled local opening) and any patch. Marked per outlet in each plan and in the electrical record; none is assumed.</li>
   </ul>
 </section>

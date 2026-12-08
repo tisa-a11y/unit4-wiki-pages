@@ -141,24 +141,18 @@
     "title": "Living Room frame schedule",
     "blocks": [
      0,
-     1
+     1,
+     2,
+     3
     ]
    },
    {
     "sid": "LR-06a",
     "title": "Wall widths, stock shortlist and Living Room method",
     "blocks": [
-     2,
-     3,
      4,
      5,
-     6
-    ]
-   },
-   {
-    "sid": "LR-06b",
-    "title": "Living Room method, holds and lead-safe work",
-    "blocks": [
+     6,
      7
     ]
    }
@@ -252,14 +246,14 @@
     "title": "Dining south (DS): 3-bay built-in buffet (taped)",
     "blocks": [
      0,
-     1
+     1,
+     2
     ]
    },
    {
     "sid": "DR-04a",
     "title": "Dining south (DS): taped sizes and sizing rule",
     "blocks": [
-     2,
      3,
      4,
      5,
@@ -279,20 +273,19 @@
      0,
      1,
      2,
-     3,
-     4
+     3
     ]
    },
    {
     "sid": "DR-05a",
     "title": "Dining west (DW): notes and Subpanel detail",
     "blocks": [
+     4,
      5,
      6,
      7,
      8,
-     9,
-     10
+     9
     ]
    }
   ],
@@ -301,14 +294,14 @@
     "sid": "DR-06",
     "title": "Outlets: horizontal plate rule & rough-in",
     "blocks": [
-     0
+     0,
+     1
     ]
    },
    {
     "sid": "DR-06a",
     "title": "Outlets: lath-and-plaster rough-in access",
     "blocks": [
-     1,
      2
     ]
    },
@@ -339,14 +332,14 @@
      2,
      3,
      4,
-     5
+     5,
+     6
     ]
    },
    {
     "sid": "DR-07b",
     "title": "Dining Room method, holds and lead-safe work",
     "blocks": [
-     6,
      7
     ]
    }
@@ -397,15 +390,14 @@
     "title": "Rail ends and rail lengths",
     "blocks": [
      3,
-     4,
-     5
+     4
     ]
    },
    {
     "sid": "BR-01b",
     "title": "Typical frame corner and tape-fit order",
     "blocks": [
-     6
+     5
     ]
    }
   ],
@@ -533,14 +525,14 @@
      0,
      1,
      2,
-     3
+     3,
+     4
     ]
    },
    {
     "sid": "H-02a",
     "title": "Face L: three OPEN pier choices compared",
     "blocks": [
-     4,
      5,
      6,
      7,
@@ -565,7 +557,7 @@
   "H-04": [
    {
     "sid": "H-04",
-    "title": "Decided 38-1/2–41 in. gallery rail (HX-41) & takeoff",
+    "title": "Decided 38-1/2–41 in. gallery rail & room bands",
     "blocks": [
      0,
      1
@@ -573,7 +565,7 @@
    },
    {
     "sid": "H-04a",
-    "title": "HX-41 provisional moulding takeoff",
+    "title": "Hallway provisional moulding takeoff",
     "blocks": [
      2,
      3,

@@ -4,7 +4,7 @@ The style tokens and base rules are carried over from the existing
 living-dining/Unit4-Living-Dining-Trim-Plan_R1_EN.html so the update stays in
 the same HTML/SVG chain rather than a new framework.
 
-Each room is its own plan (Tisa, Dec 4: separate Bedroom, Living/Dining and
+Each room is its own plan (owner direction, Dec 4: separate Bedroom, Living/Dining and
 Hallway trim plans). Pages share only this shell and a small navigation strip.
 """
 import re
@@ -185,7 +185,7 @@ def legend(fid, study=False, schematic=False, new=True, outlets=None, history=Fa
     ev_rows = (len(ev_items) + cols - 1) // cols
     out_items = [('plate', 'new opening, on room circuit: horizontal in 4" gap'),
                  ('exist', 'existing opening (seen in photo, verify): horizontal'),
-                 ('r1', 'new opening, on Bath circuit #13: horizontal in 4" gap'),
+                 ('r1', 'new opening in 9-1/2" baseboard (Bath #13, before base set)'),
                  ('patch', 'unused existing hole ("patch over") or local patch')]
     out_items = [it for it in out_items if outlets and it[0] in outlets]
     w = 24 + col_w * cols
