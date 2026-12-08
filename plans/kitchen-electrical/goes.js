@@ -1028,3 +1028,68 @@
   const API={FIELD,OWNER,GOES,builderGo0,builderPanel,builderFridge,builderSouth,guidedGo0,guidedPanel,guidedFridge,guidedSouth,builderWest,guidedWest,builderBeforeClose,guidedBeforeClose,builderDevices,guidedDevices,builderReference,guidedReference};
   if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.KitchenGoes=API;
 })(typeof window==='undefined'?globalThis:window);
+
+/* ---------- Interactive Plan additions (R14). Additive only: nothing above this line changes.
+   1. `ctl` on each FIELD row: the numbers the live control needs. Every number is printed in that row's own
+      words (range, start or what sets the limit); tests/test_kitchen_electrical_interactive.py checks it.
+   2. `es` on each FIELD and OWNER row: the Spanish words, taken from the Guided Plan Spanish edition (diy-es.html)
+      where it prints them, so the Interactive Plan speaks the same crew Spanish.
+   Read by interactive.js through KitchenGoes. ---------- */
+(function(root){
+  'use strict';
+  const G=(typeof module!=='undefined'&&module.exports&&module.exports.FIELD)?module.exports:root.KitchenGoes;
+  if(!G||!G.FIELD)return;
+  const CTL={
+    'East 1 position':{id:'E1',kind:'box',wall:'east',min:4,max:18,start:10},
+    'East 2 position':{id:'E2',kind:'box',wall:'east',min:30,max:52,start:45},
+    'Fridge outlet':{id:'REF-1',kind:'box',wall:'east',min:68,max:79,start:78,hmin:40,hmax:56,hstart:44},
+    'Counter outlet height, all six':{id:'counterH',kind:'height',min:6,max:12,start:8,codeMax:20},
+    'Runs for circuits 1 and 2':{id:'runs12',kind:'runs',min:24,max:34,start1:34,start2:24,clear:2,strip:53},
+    'South 1 position':{id:'S1',kind:'box',wall:'south',min:27,max:38,start:30},
+    'South 2 position':{id:'S2',kind:'box',wall:'south',min:48,max:58,start:55},
+    'Sink wall outlet height':{id:'counterH',kind:'same'},
+    'Under-sink box':{id:'DW-GD',kind:'box',wall:'south',min:74,max:82,start:76,hmin:14,hmax:20,hstart:15},
+    'Drilled row height':{id:'row',kind:'level',min:28,max:32,start:30,clear:2},
+    'Through the corner framing':{id:'corner',kind:'yesno'},
+    'Holes through the top plate above the panel':{id:'holes',kind:'holes',max:4},
+    'West 1 and West 2 positions':{id:'W',kind:'pair',wall:'west',boxes:[{id:'W1',min:4,max:14,start:9},{id:'W2',min:52,max:62,start:57}]},
+    'Range cabinet box':{id:'RG-CAB',kind:'box',wall:'west',min:50,max:64,start:62,hmin:12,hmax:20,hstart:15},
+    'Outlet behind the range: plug and gas shutoff fit':{id:'RG-1',kind:'pocket',wall:'west',at:33,min:0.5625,max:4.9375,start:3},
+    'Cable B cut-over, West 1 to West 2':{id:'cutB',kind:'level',min:40,max:48,start:44,block:68},
+    'Circuit 6 run, cabinet box to range outlet':{id:'run6',kind:'level',min:12,max:15,start:15},
+    'Attic path for the bundle':{id:'attic',kind:'choice'},
+    'Range-wall conduit and covered box':{id:'conduit',kind:'fixed',at:42,up:6},
+    'Where each Stage 2 cable ends in the attic':{id:'stage2box',kind:'note'}
+  };
+  const ES={
+    'East 1 position':{what:'Posición de Este 1',range:'De 4″ a 18″ al norte de la esquina SE, y Este 1 más Sur 1 (cada uno medido desde la esquina) no más de 48″',governs:'Código: cada punto de la cubierta a no más de 24″ de un contacto, medido a lo largo del muro y dando vuelta en la esquina',start:'10″',who:'Electricista, dentro del rango'},
+    'East 2 position':{what:'Posición de Este 2',range:'De 30″ a 52″ al norte de la esquina SE, y a no más de 48″ de Este 1',governs:'Código: 24″ de alcance hasta el espacio del refrigerador en 54″',start:'45″',who:'Electricista, dentro del rango'},
+    'Fridge outlet':{what:'Contacto del refrigerador',range:'De 68″ a 79″ al norte de la esquina SE (mitad norte del espacio del refrigerador); centro de 40″ a 56″ de altura, debajo de la parte de arriba del refrigerador',governs:'Manual del refrigerador: su propio contacto con tierra física, sin extensión, 2″ de espacio atrás. La propietaria: cerca del borde norte, para alcanzarlo',start:'78″, 44″ de alto',who:'Electricista, dentro del rango'},
+    'Counter outlet height, all six':{what:'Altura de los contactos de cubierta, los seis',range:'Centro de 6″ a 12″ sobre la cubierta (de 42″ a 48″ sobre el piso con una cubierta de 36″), la tapa libre del salpicadero o del borde del azulejo',governs:'Código: caja a no más de 20″ sobre la cubierta. Si la cubierta no es de 36″, mide desde la cubierta real',start:'8″ sobre la cubierta (44″ de alto)',who:'Electricista; una sola altura para los seis'},
+    'Runs for circuits 1 and 2':{what:'Recorridos de los circuitos 1 y 2',range:'De 24″ a 34″ sobre el piso, cada uno en sus propios barrenos, detrás de los gabinetes bajos y debajo de la cubierta; al menos a 2″ de los barrenos de la fila de 30″; fuera de la franja del subtablero (de 53″ para arriba)',governs:'Código: borde del barreno a 1 1/4″ de cada cara del montante o una placa protectora de acero. Franja del subtablero: regla de la propietaria',start:'Circuito 1 a 34″, circuito 2 a 24″',who:'Electricista, dentro del rango'},
+    'South 1 position':{what:'Posición de Sur 1',range:'De 27″ a 38″ al oeste de la esquina SE, en el muro nuevo que tapa la alacena, medido rodeando el tubo',governs:'Código: 24″ de alcance, junto con Este 1 dando vuelta en la esquina. El cuarto: el tubo a aprox. 20″, el muro nuevo desde 26″',start:'30″',who:'Electricista, dentro del rango'},
+    'South 2 position':{what:'Posición de Sur 2',range:'De 48″ a 58″ al oeste de la esquina SE, en el muro nuevo que tapa la alacena',governs:'Código: 24″ de alcance hasta la orilla de la tarja en 72″. El cuarto: el muro nuevo termina en 59″',start:'55″',who:'Electricista, dentro del rango'},
+    'Sink wall outlet height':{what:'Altura de contactos del muro de la tarja',range:'La misma altura que elegiste para Este 1 y Este 2 en la parte 2: centro de 6″ a 12″ sobre la cubierta',governs:'Código: parte de arriba de la caja a no más de 20″ de la cubierta',start:'8″ sobre la cubierta (44″ de alto)',who:'Electricista; igual que en la parte 2'},
+    'Under-sink box':{what:'Caja bajo la tarja',range:'De 74″ a 82″ al oeste de la esquina SE, dentro del gabinete de la tarja (de 72″ a 102″), al este del desagüe; centro de 14″ a 20″ de alto',governs:'SPEC: dentro del gabinete de la tarja, nunca detrás del lavavajillas; los cordones del lavavajillas y del triturador deben alcanzar',start:'76″, 15″ de alto',who:'Electricista, dentro del rango'},
+    'Drilled row height':{what:'Altura de la hilera de barrenos',range:'De 28″ a 32″, una sola hilera a nivel para el cable A, 4 y 5, al centro de cada montante, al menos a 2″ de los barrenos de los circuitos 1 y 2',governs:'El cuarto: debajo de los contactos, lejos del tubo a aprox. 20″ (identifícalo primero). Código: borde del barreno a 1 1/4″ de cada cara del montante o una placa protectora de acero',start:'30″',who:'Electricista, dentro del rango'},
+    'Through the corner framing':{what:'A través de la estructura de la esquina',range:'Barrena por donde los barrenos queden en medio de la madera, lejos de todo tubo y tirante',governs:'Práctica del oficio y los límites de la estructura en la página de la esquina',start:'Dos barrenos, uno desde cada muro, que se juntan en medio',who:'Electricista; si no se puede barrenar, para: decide la propietaria'},
+    'Holes through the top plate above the panel':{what:'Barrenos en la solera superior arriba del subtablero',range:'Centrados en la solera y sellados con sellador contra fuego; hasta cuatro cables de 2 conductores en un barreno sellado (ocho conductores al 70%: 12/2 queda en 21 A, 14/2 queda en 17 1/2 A); cinco o más necesitan otro barreno',governs:'Código: los cables que comparten un barreno sellado se revisan juntos (la regla de cables agrupados); sellador contra fuego en cada barreno de la solera superior hacia el ático',start:'Tres barrenos: el paquete; 11 a 14; 8',who:'Electricista, dentro de los límites'},
+    'West 1 and West 2 positions':{what:'Posiciones de Oeste 1 y Oeste 2',range:'Oeste 1: de 4″ a 14″ al norte del quiebre, sobre el gabinete bajo izquierdo. Oeste 2: de 52″ a 62″, sobre el gabinete bajo derecho. Centro de 6″ a 12″ sobre la cubierta',governs:'Código: cada tramo de cubierta de 12″ o más lleva un contacto, cada punto a no más de 24″, caja a no más de 20″ sobre la cubierta. Lejos de los lados de la estufa',start:'9″ y 57″, 8″ sobre la cubierta (44″ de alto)',who:'Electricista, dentro del rango'},
+    'Range cabinet box':{what:'Caja del gabinete de la estufa',range:'En el fondo del gabinete bajo derecho (de 48″ a 66″ al norte del quiebre): de 50″ a 64″; centro de 12″ a 20″ de alto, lejos de las correderas de los cajones, al alcance con la puerta abierta',governs:'La propietaria: gabinete derecho, porque el izquierdo tiene la conexión del gas. SPEC: abajo en el fondo, al alcance con la puerta abierta',start:'62″, 15″ de alto',who:'Electricista, dentro del rango'},
+    'Outlet behind the range: plug and gas shutoff fit':{what:'Contacto detrás de la estufa: que quepan la clavija y la llave de paso del gas',range:'Dentro del hueco trasero bajo de la Viking junto a la llave de paso del gas; la caja entre 9/16″ y 4 15/16″ de alto; clavija y llave de paso las dos dentro del hueco para que la estufa quede al ras atrás',governs:'Manual de la estufa (Viking VGCC5304BSS): hueco trasero para el contacto y la llave de paso',start:'33″ al norte del quiebre del muro, 3″ de alto, horizontal',who:'Electricista con el gasero'},
+    'Cable B cut-over, West 1 to West 2':{what:'Cruce del cable B, de Oeste 1 a Oeste 2',range:'A nivel tras la estufa, de 40″ a 48″ de altura, bajo el refuerzo de madera de la campana (68″), por el centro de cada montante',governs:'Código: placa protectora de acero si el borde del barreno queda a menos de 1 1/4″ de la cara del montante. Lejos de la salida de gas y del contacto de la estufa',start:'44″, la altura de la caja',who:'Electricista, dentro del rango'},
+    'Circuit 6 run, cabinet box to range outlet':{what:'Circuito 6: caja del gabinete al contacto de la estufa',range:'A nivel, de 12″ a 15″ de altura, bajo la cubierta, por el centro de cada montante',governs:'Código: borde del barreno a 1 1/4″ de cada cara, o placa protectora de acero',start:'15″',who:'Electricista, dentro del rango'},
+    'Attic path for the bundle':{what:'Ruta del paquete en el ático',range:'En diagonal por barrenos a media altura de las viguetas si es más corto, o a lo largo de ellas. Barrenos a 2″ mín. de arriba y abajo, borde a 1 1/4″ del canto, de 1″ para el paquete (3/4″ para un cable), nunca más de un tercio del peralte, fuera de los extremos de apoyo',governs:'Límites del SPEC para el ático. Sin caja en el ático, sin empalme en el ático',start:'En diagonal, si es más corta',who:'Electricista'},
+    'Range-wall conduit and covered box':{what:'Tubo EMT y caja tapada del muro de la estufa',range:'Un tubo EMT vacío del ático, bajando por el muro de la estufa, a una caja metálica tapada tras la estufa, lejos de la salida de gas y del contacto de la estufa; con cordón guía',governs:'SPEC: los conductores de la futura estufa van después, THHN/THWN-2 de varios hilos en tubo todo el trayecto, nunca cable Romex (NM-B)',start:'Tubo EMT de 1″; caja a aprox. 42″, 6″ de alto',who:'Electricista'},
+    'Where each Stage 2 cable ends in the attic':{what:'Dónde termina en el ático cada cable de la Etapa 2',range:'En una caja de conexiones arriba del aislamiento, al alcance desde la pasarela del ático, fijada al costado de una vigueta',governs:'Código: las cajas de conexiones quedan accesibles sin abrir una superficie terminada',start:'Junto a la pasarela, lo más cerca del cuarto que alimenta',who:'Electricista'}
+  };
+  const OWNER_ES={
+    'Outlet on the north (entry) wall':{what:'Contacto en el muro norte (entrada)',options:'(a) Un contacto a la mitad del muro norte, en el circuito 1 o 3. (b) Ninguno, donde gabinetes fijos cubren ese muro.',same:'En el muro del refrigerador no cambia nada en ninguno de los dos casos. La propietaria y el electricista fijan la regla de separación para ese muro.'},
+    'Disposal':{what:'Triturador',options:'(a) Un triturador con botón neumático junto a la llave del agua. (b) Sin triturador.',same:'El circuito 5 y el contacto derecho bajo la tarja se instalan en los dos casos. Sin apagador de pared en ningún caso.'},
+    'Dishwasher model':{what:'Modelo del lavavajillas',options:'Un lavavajillas de frente terminado de 24″; modelo pendiente.',same:'El circuito 4 y el contacto izquierdo bajo la tarja se instalan en los dos casos.'},
+    'Range protection':{what:'Protección de la estufa',options:'(a) Un contacto GFCI en la caja del gabinete bajo derecho con una pastilla AFCI normal: recomendado, porque el manual de Viking desaconseja una pastilla GFCI. (b) Una pastilla AFCI/GFCI, y la caja del gabinete queda como caja de conexiones tapada.',same:'La caja del gabinete, su cable y el contacto detrás de la estufa se instalan en los dos casos. Para empezar: (a).'},
+    'Outlet on the step wall':{what:'Contacto en el muro del quiebre',options:'(a) Un contacto cerca de la esquina del quiebre, en el circuito 1 o 3. (b) Ninguno, donde gabinetes fijos cubren ese muro.',same:'En el muro de la estufa no cambia nada. La propietaria y el electricista acuerdan la separación de contactos ahí.'}
+  };
+  G.FIELD.forEach(r=>{if(CTL[r.what])r.ctl=CTL[r.what];if(ES[r.what])r.es=ES[r.what];});
+  G.OWNER.forEach(r=>{if(OWNER_ES[r.what])r.es=OWNER_ES[r.what];});
+})(typeof window==='undefined'?globalThis:window);

@@ -287,7 +287,7 @@ class PlanPagesAiAndDragAskTests(unittest.IsolatedAsyncioTestCase):
                 self.assertGreaterEqual(len(voice_tok_calls), 1, "Starting Live Voice did not POST to /api/unit4/voice-token!")
                 self.assertEqual(voice_tok_calls[-1].get("planId"), "kitchen-electrical", f"Live Voice /voice-token omitted active planId: {voice_tok_calls[-1]}")
 
-            # Test standalone + idempotent double-init + blueprint mode ('Layout tools') + ?print=1
+            # Test standalone + idempotent double-init + part switch + ?print=1
             await page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en&theme=light")
             await page.wait_for_selector("#u4hBody .u4h-svg-wrap svg", state="visible", timeout=10000)
             await page.wait_for_timeout(200)
@@ -306,14 +306,14 @@ class PlanPagesAiAndDragAskTests(unittest.IsolatedAsyncioTestCase):
                 f"[{vw_name} standalone] Missing Pin/Note trigger",
             )
 
-            await page.click("#ke-compare")
+            # R14 Interactive Plan: no blueprint workspace on this page (the Builder Plan is its own edition);
+            # the AI helper and Pin/Note stay on screen when the crew moves to another part.
+            await page.click('#u4hBody [role=tablist] button[data-step="range"]')
             await page.wait_for_timeout(200)
-            is_bp = await page.evaluate("() => document.body.classList.contains('u4-mode-blueprint')")
-            self.assertTrue(is_bp, "Clicking #ke-compare must activate body.u4-mode-blueprint")
-            self.assertIsNotNone(await self._visible_rect(page, "#u4LaiPill"), f"[{vw_name} blueprint mode] AI Helper vanished!")
+            self.assertIsNotNone(await self._visible_rect(page, "#u4LaiPill"), f"[{vw_name} part 4] AI Helper vanished!")
             self.assertIsNotNone(
                 await self._visible_rect(page, "#u4TopbarPinBtn, #u4PinFloatingPill"),
-                f"[{vw_name} blueprint mode] Pin/Note vanished!",
+                f"[{vw_name} part 4] Pin/Note vanished!",
             )
 
             await page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&print=1&lang=en&theme=light")
