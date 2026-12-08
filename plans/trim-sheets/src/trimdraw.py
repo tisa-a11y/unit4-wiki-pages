@@ -525,59 +525,58 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     if builtin:
         bx0, bx1, btop = builtin['x0'], builtin['x1'], builtin['top']
         if builtin.get('style') == 'dining_hutch':
-            ovh = builtin.get('overhang', 1.0)
+            ovh = builtin.get('overhang', 2.125)
             cap_h = builtin.get('cap', 2.0)
-            frieze_h, plinth_h, st_w, sh_t = 1.75, 3.5, 1.75, 1.0
+            frieze_h, plinth_h, sh_t = 1.75, 3.5, 1.15
             cx0, cx1 = bx0 + ovh, bx1 - ovh
             cw = cx1 - cx0
-            # White cabinet carcass, plinth, under-cornice frieze rail, and projecting flat top cornice
+            # Taped [RUL-20261207-22]: 72" cabinet base, 15.5" side bays, 32" center bay -> 4 stiles = (72 - 63)/4 = 2.25"
+            w_side = builtin.get('side_bay_in', 15.5) * (cw / 72.0)
+            w_mid = builtin.get('center_bay_in', 32.0) * (cw / 72.0)
+            st_w = (cw - 2 * w_side - w_mid) / 4.0
+            # White cabinet carcass, plinth, under-cornice frieze rail, and projecting flat top mantel
             g.rect(X(cx0), Y(btop - cap_h), cw * s, (btop - cap_h) * s, fill='#faf8f3', stroke=C['fg'], sw=1.1)
             g.rect(X(bx0), Y(btop), (bx1 - bx0) * s, cap_h * s, fill='#faf8f3', stroke=C['fg'], sw=1.2)
             iy0, iy1 = plinth_h, btop - cap_h - frieze_h
             ih = iy1 - iy0
             g.line(X(cx0), Y(iy0), X(cx1), Y(iy0), stroke=C['fg'], sw=0.9)
             g.line(X(cx0), Y(iy1), X(cx1), Y(iy1), stroke=C['fg'], sw=0.8)
-            # Three main vertical bays separated by ~1.75" stiles (~27% / ~46% / ~27% clear width)
-            clear_w = cw - 4 * st_w
-            w_side = clear_w * 0.27
-            w_mid = clear_w - 2 * w_side
             lx0, lx1 = cx0 + st_w, cx0 + st_w + w_side
             mx0, mx1 = lx1 + st_w, lx1 + st_w + w_mid
             rx0, rx1 = mx1 + st_w, cx1 - st_w
-            y_upper_div = iy1 - ih * 0.33
+            y_upper_div = iy1 - ih * 0.34
             y_side_lo = iy0 + (y_upper_div - sh_t - iy0) / 2
+            # Left and right 15-1/2" 3-shelf open side bays (dark stained wood interior)
             for sx0, sx1 in ((lx0, lx1), (rx0, rx1)):
                 bw = (sx1 - sx0) * s
-                g.rect(X(sx0), Y(iy1), bw, ih * s, fill='#e4dfd4', stroke=C['muted'], sw=0.9)
+                g.rect(X(sx0), Y(iy1), bw, ih * s, fill='#d9d0c1', stroke=C['muted'], sw=0.9)
                 for sy in (y_upper_div, y_side_lo + sh_t / 2):
                     g.rect(X(sx0), Y(sy), bw, sh_t * s, fill='#faf8f3', stroke=C['fg'], sw=0.85)
-            # Center bay: 1 full-width open upper cubby/alcove (~33% interior height) over horizontal divider
+            # Center 32" upper open display bay with flanking decorative pilasters/columns
             mw = (mx1 - mx0) * s
-            g.rect(X(mx0), Y(iy1), mw, (iy1 - y_upper_div) * s, fill='#e4dfd4', stroke=C['muted'], sw=0.9)
+            up_h = iy1 - y_upper_div
+            g.rect(X(mx0), Y(iy1), mw, up_h * s, fill='#f2efe9', stroke=C['muted'], sw=0.9)
+            col_w = 1.6 * (cw / 72.0)
+            for col_x in (mx0 + 0.35, mx1 - 0.35 - col_w):
+                g.rect(X(col_x), Y(iy1), col_w * s, up_h * s, fill='#faf8f3', stroke=C['fg'], sw=0.75)
             y_low_top = y_upper_div - sh_t
-            g.rect(X(mx0), Y(y_upper_div), mw, sh_t * s, fill='#faf8f3', stroke=C['fg'], sw=0.9)
-            # Lower center split: left half = 4 stacked white drawers, right half = 2 stacked open shelf compartments
+            g.rect(X(mx0), Y(y_upper_div), mw, sh_t * s, fill='#faf8f3', stroke=C['fg'], sw=0.95)
+            # Lower center divided down the middle into 2x2 = 4 open white shelf cubbies (per field photo [RUL-20261207-22])
             div_w = 1.25
             m_mid = (mx0 + mx1) / 2
             dx0, dx1 = mx0, m_mid - div_w / 2
             ox0, ox1 = m_mid + div_w / 2, mx1
-            g.rect(X(dx1), Y(y_low_top), div_w * s, (y_low_top - iy0) * s, fill='#faf8f3', stroke=C['fg'], sw=0.85)
-            dr_h = (y_low_top - iy0) / 4.0
-            dw = (dx1 - dx0) * s
-            for di in range(4):
-                dy1 = y_low_top - di * dr_h
-                g.rect(X(dx0), Y(dy1), dw, dr_h * s, fill='#faf8f3', stroke=C['fg'], sw=0.85)
-                if dw > 10 and dr_h * s > 8:
-                    g.rect(X(dx0) + 2.2, Y(dy1) + 2.0, dw - 4.4, dr_h * s - 4.0, fill='none', stroke=C['border'], sw=0.6)
-                g.circle(X((dx0 + dx1) / 2), Y(dy1 - dr_h / 2), 1.45, fill=C['fg'])
-            ow = (ox1 - ox0) * s
-            g.rect(X(ox0), Y(y_low_top), ow, (y_low_top - iy0) * s, fill='#e4dfd4', stroke=C['muted'], sw=0.9)
             y_cub_sh = iy0 + (y_low_top - iy0 + sh_t) / 2
-            g.rect(X(ox0), Y(y_cub_sh), ow, sh_t * s, fill='#faf8f3', stroke=C['fg'], sw=0.85)
-            # Dashed outer placeholder boundary indicating field hold on N2 width & N3 top height
+            for qx0, qx1 in ((dx0, dx1), (ox0, ox1)):
+                qw = (qx1 - qx0) * s
+                g.rect(X(qx0), Y(y_low_top), qw, (y_low_top - iy0) * s, fill='#f2efe9', stroke=C['muted'], sw=0.85)
+                g.rect(X(qx0), Y(y_cub_sh), qw, sh_t * s, fill='#faf8f3', stroke=C['fg'], sw=0.85)
+            g.rect(X(dx1), Y(y_low_top), div_w * s, (y_low_top - iy0) * s, fill='#faf8f3', stroke=C['fg'], sw=0.85)
+            is_ph = builtin.get('placeholder', True)
             g.poly([(X(bx0), Y(btop)), (X(bx1), Y(btop)), (X(bx1), Y(btop - cap_h)), (X(cx1), Y(btop - cap_h)),
                     (X(cx1), Y(0)), (X(cx0), Y(0)), (X(cx0), Y(btop - cap_h)), (X(bx0), Y(btop - cap_h))],
-                   fill='none', stroke=C['crimson'], sw=1.45, dash='7 3.5')
+                   fill='none', stroke=C['crimson'] if is_ph else C['fg'],
+                   sw=1.45 if is_ph else 1.35, dash='7 3.5' if is_ph else None)
         else:
             g.rect(X(bx0), Y(btop), (bx1 - bx0) * s, btop * s, fill='#f0ece2', stroke=C['fg'], sw=1.5, dash='8 4')
             g.line(X(bx0), Y(btop - builtin.get('cap', 2.0)), X(bx1), Y(btop - builtin.get('cap', 2.0)), stroke=C['fg'], sw=0.9, dash='8 4')

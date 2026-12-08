@@ -5025,9 +5025,9 @@
     "where_to_start_es": "Iniciar en fase previa (oficio asignado): instalar ventana esmerilada + chambrana pino 1x6 (cero azulejo ahí), tender 7 bajadas #13 12/2 (incl. T1 pre-azulejo) y aprobar foto de impermeabilizante seco ANTES del fase de azulejo condicional."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-07 18:17 PT",
-    "status_now_sha256": "33aea4c8bd79",
-    "status_now_sha256_12": "33aea4c8bd79",
+    "status_now_watermark": "2026-12-07 18:43 PT",
+    "status_now_sha256": "dada774af039",
+    "status_now_sha256_12": "dada774af039",
     "this_week_crew_owner": "Window & casing waterproofing -> Circuit #13 12/2 rough-in -> Floor grout & 3x6 wall tile -> 43-in 3-bay wainscot",
     "installed_on_site": [
       "**Stage surface-mount medicine cabinet & bathroom fixtures + verify toilet flange (card checked off Dec 1, a valid human completion; current card state is on the card):** still…",
@@ -5258,7 +5258,7 @@
     "untriaged_session_count": 0,
     "governing_spec": "bathroom/SPEC.md",
     "spec_sha256_12": "f620748e52dc",
-    "source_generation": "d1cd7a0681a398eb"
+    "source_generation": "d2412ab39f9350cd"
   },
   "planned_wire_routes": [
     {
@@ -6161,9 +6161,9 @@
     }
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 18:17 PT",
-    "status_now_sha256": "33aea4c8bd79",
-    "status_now_sha256_12": "33aea4c8bd79",
+    "status_now_watermark": "2026-12-07 18:43 PT",
+    "status_now_sha256": "dada774af039",
+    "status_now_sha256_12": "dada774af039",
     "this_week_crew_owner": "Window & casing waterproofing -> Circuit #13 12/2 rough-in -> Floor grout & 3x6 wall tile -> 43-in 3-bay wainscot",
     "installed_on_site": [
       "**Stage surface-mount medicine cabinet & bathroom fixtures + verify toilet flange (card checked off Dec 1, a valid human completion; current card state is on the card):** still…",
@@ -6394,7 +6394,7 @@
     "untriaged_session_count": 0,
     "governing_spec": "bathroom/SPEC.md",
     "spec_sha256_12": "f620748e52dc",
-    "source_generation": "d1cd7a0681a398eb"
+    "source_generation": "d2412ab39f9350cd"
   },
   "tile_installer_status": "UNASSIGNED_TBD"
 }

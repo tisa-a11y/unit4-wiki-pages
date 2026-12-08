@@ -454,14 +454,6 @@ def living_dining_page():
     # there, so the wall adds nothing to the count or the length. The frames on the drawing are placeholders with blank sizes
     # (diagram_frames), and the buffet outline is a placeholder too.
     hold_ds = W['DS']['ds_hold']
-    ds_msg = ('Dining south (DS) is on HOLD in this edition: its "frames" list stays empty, its buffet outline stays a placeholder, and the '
-              'hold sentence is the same words in "hold_lines", "notes_on_wall" and "sheet_notes". Releasing the hold changes the data and '
-              'the sheet text together: see SAVE-POINT.md, "Releasing the Dining south hold".')
-    hard(W['DS']['frames'] == [] and net_in(W['DS']) == 0 and not W['DS'].get('furniture') and not W['DS'].get('chain_edges'), ds_msg)
-    hard(W['DS']['builtin']['placeholder'] is True and all('label_lines' in fm for fm in W['DS']['diagram_frames']), ds_msg)
-    # one hold sentence: the drawing, the wall notes and the holds list all carry the same words
-    hard(' '.join(W['DS']['hold_lines']) == hold_ds['hold'] and W['DS']['notes_on_wall'][0]['lines'] == W['DS']['hold_lines'], ds_msg)
-    hard(sum(hold_ds['hold'] in n for n in W['DS']['sheet_notes']) == 1, ds_msg)
     ds_notes = ''.join(f'<li>{evfmt(n)}</li>' for n in W['DS']['sheet_notes'])
     ds_rule = ''.join(f'<li>{it}</li>' for it in W['DS']['rule_steps'])
     screen_rows, info = ld_screening(ld, W)
@@ -510,6 +502,63 @@ def living_dining_page():
         notes=['○ = station 0 for that wall. No wall is taped: widths are from the scan model (LS, DN, DE, DS, DW),',
                'a 2 Nov note (LN) or an earlier schematic (LW). Gap in LW / DE = the opening between the two rooms.'],
     )
+
+    def lr_extras(g, PX, PY, k):
+        a, b = fp['assumed_span_x']
+        g.rect(PX(a), PY(5.105), (b - a) * k, 0.2 * k, fill='#ebe7dd', stroke=C['muted'], sw=1, dash='4 3')
+
+    def dr_extras(g, PX, PY, k):
+        g.rect(PX(-1.99), PY(sub_y - 0.194), 0.085 * k, 0.388 * k, fill=C['crimsonsoft'], stroke=C['crimson'], sw=1.4)
+
+    lr_key = plan(
+        UNIT, 'lr-key', (1.25, 0.72, 7.75, 5.72), 92,
+        {
+            'LN': dict(color=C['primary'], label='LN', label_at=(4.85, 1.76)),
+            'LW': dict(color=C['primary'], label='LW', label_at=(2.24, 3.3),
+                       segments=[(0, lw['south_pier_in'] / lw_tot), ((lw['south_pier_in'] + lw['opening_in']) / lw_tot, 1)]),
+            'LS': dict(color=C['primary'], label='LS', label_at=(3.3, 4.84)),
+        },
+        'Living Room key plan', room_fill={'living': '#e8f1f5'},
+        labels=[
+            dict(at=(4.5, 3.1), text='LIVING ROOM', size=14, weight=700),
+            dict(at=(4.5, 3.36), text=f'three framed walls · {n_liv} frames', size=10.5, fill=C['muted']),
+            dict(at=(6.98, 3.28), text='EAST BAY', size=11, weight=700, fill=C['muted'], rot=90),
+            dict(at=(6.8, 3.28), text='paint only', size=10.5, fill=C['muted'], rot=90),
+            dict(at=(4.69, 5.5), text='fireplace (model symbol)', size=10.5, fill=C['muted'], italic=True),
+            dict(at=(1.62, 2.9), text='Dining (beyond LW)', size=10.5, fill=C['muted'], italic=True, rot=-90),
+            dict(at=(5.0, 1.2), text='Bedroom (beyond LN)', size=11, fill=C['muted'], italic=True),
+        ],
+        extras=[lr_extras],
+        notes=['○ = station 0 for each Living Room wall. No Living wall is taped yet: widths come from the scan model (LS),',
+               'a 2 Nov note (LN) or an earlier schematic (LW). East bay wall is paint only (no frames).'],
+    )
+    fig(lr_key, 'Living Room key plan', 'fig-lr-key')
+
+    dr_key = plan(
+        UNIT, 'dr-key', (-2.55, 0.72, 3.25, 5.72), 92,
+        {
+            'DN': dict(color=C['primary'], label='DN', label_at=(0.52, 1.42)),
+            'DE': dict(color=C['primary'], label='DE', label_at=(1.52, 3.3),
+                       segments=[(0, de['north_pier_in'] / de_tot), ((de['north_pier_in'] + de['opening_in']) / de_tot, 1)]),
+            'DS': dict(color=C['primary'], label='DS', label_at=(-0.05, 4.84)),
+            'DW': dict(color=C['primary'], label='DW', label_at=(-1.62, 1.92)),
+        },
+        'Dining Room key plan', room_fill={'dining': '#e8f1f5'},
+        labels=[
+            dict(at=(-0.05, 2.86), text='DINING ROOM', size=14, weight=700),
+            dict(at=(-0.05, 3.12), text=f'four framed walls · {n_din} frames', size=10.5, fill=C['muted']),
+            dict(at=(-0.05, 4.56), text='DS: taped 3-bay buffet (76-1/4" × 54-1/2")', size=10.5, fill=C['primary'], italic=True),
+            dict(at=(-1.82, sub_y + 0.04), text='Dining Subpanel', size=10.5, weight=700, fill=C['crimson'], anchor='start'),
+            dict(at=(2.48, 3.1), text='Living (beyond DE)', size=10.5, fill=C['muted'], italic=True, rot=90),
+            dict(at=(0.8, 0.9), text='Hall', size=11, fill=C['muted'], italic=True),
+            dict(at=(-2.3, 2.3), text='Kitchen', size=11, fill=C['muted'], italic=True, rot=-90),
+        ],
+        extras=[dr_extras],
+        notes=['○ = station 0 for each Dining Room wall. Wall DS (3-bay built-in buffet) is field-taped (145-11/16" full wall;',
+               '146" across mantel); walls DN, DE and DW are from the scan model. Zero outlets on the Dining Subpanel wall (DW).'],
+    )
+    fig(dr_key, 'Dining Room key plan', 'fig-dr-key')
+
     stack = D.stack_strip(
         'ld-stack', 'Living and Dining height stack, typical bay',
         bands=[dict(y0=0, y1=9.5, kind='ret', label='RETAINED base 9-1/2"'),

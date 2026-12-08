@@ -639,18 +639,18 @@
     {
       "id": "DS",
       "sheet": "DS",
-      "title": "Dining south — built-in buffet, centred",
+      "title": "Dining south — 3-bay built-in buffet (field-taped)",
       "facing": "S",
       "left_dir": "EAST",
       "right_dir": "WEST",
-      "length": 146.65,
-      "length_class": "model",
+      "length": 146.0,
+      "length_class": "taped",
       "frame_status": "proposed",
-      "length_label": "N1 = ____ wall, corner to corner (scan model 146-5/8\", not taped)",
+      "length_label": "145-11/16\" taped full wall (35-3/16 + 76-1/4 + 34-9/16 = 146\" at mantel · 5/16\" taper)",
       "station0": "0 = south-east corner",
       "badge": [
-        "hold",
-        "HOLD — RECOMMENDED LAYOUT, NOT YET ACCEPTED"
+        "prop",
+        "TAPED BUFFET & WALL — FRAME LAYOUT OPEN (T2)"
       ],
       "end_left": {
         "kind": "inside-corner",
@@ -661,85 +661,68 @@
         "label": "inside corner · Wall DW"
       },
       "base_label": "",
-      "frames": [],
-      "diagram_note": "Placeholder frames for the recommended layout. Their sizes are blanks; they are not in the frame schedule and nothing is computed from them.",
-      "diagram_frames": [
+      "frames": [
         {
-          "id": "flank-lower-east",
-          "x0": 4,
-          "x1": 32.6625,
+          "id": "DS-L1",
+          "x0": 4.0,
+          "x1": 31.1875,
           "y0": 13.5,
-          "y1": 37,
-          "label_lines": [
-            "flank lower",
-            "F − 8 = ____"
-          ]
+          "y1": 37.0,
+          "status": "proposed"
         },
         {
-          "id": "flank-upper-east",
-          "x0": 4,
-          "x1": 32.6625,
-          "y0": 41,
-          "y1": 100,
-          "label_lines": [
-            "flank upper",
-            "F − 8 = ____",
-            "41 up to R − 4"
-          ]
+          "id": "DS-U1",
+          "x0": 4.0,
+          "x1": 31.1875,
+          "y0": 41.0,
+          "y1": 100.0,
+          "status": "proposed"
         },
         {
-          "id": "over-buffet",
-          "x0": 40.6625,
-          "x1": 105.98750000000001,
-          "y0": 64.0,
-          "y1": 100,
-          "label_lines": [
-            "frame over the buffet",
-            "width N2 − 8 = ____",
-            "bottom N3 + 8 = ____ · top R − 4 = ____"
-          ]
+          "id": "DS-U2",
+          "x0": 39.1875,
+          "x1": 107.4375,
+          "y0": 62.5,
+          "y1": 100.0,
+          "status": "proposed"
         },
         {
-          "id": "flank-lower-west",
-          "x0": 113.98750000000001,
-          "x1": 142.65,
+          "id": "DS-L3",
+          "x0": 115.4375,
+          "x1": 142.0,
           "y0": 13.5,
-          "y1": 37,
-          "label_lines": [
-            "flank lower",
-            "F − 8 = ____"
-          ]
+          "y1": 37.0,
+          "status": "proposed"
         },
         {
-          "id": "flank-upper-west",
-          "x0": 113.98750000000001,
-          "x1": 142.65,
-          "y0": 41,
-          "y1": 100,
-          "label_lines": [
-            "flank upper",
-            "F − 8 = ____",
-            "41 up to R − 4"
-          ]
+          "id": "DS-U3",
+          "x0": 115.4375,
+          "x1": 142.0,
+          "y0": 41.0,
+          "y1": 100.0,
+          "status": "proposed"
         }
       ],
+      "diagram_note": "Placeholder frames for the recommended layout. Their sizes are blanks; they are not in the frame schedule and nothing is computed from them.",
+      "diagram_frames": [],
       "builtin": {
-        "x0": 36.6625,
-        "x1": 109.98750000000001,
-        "top": 56.0,
+        "x0": 35.1875,
+        "x1": 111.4375,
+        "top": 54.5,
         "cap": 2.0,
-        "overhang": 1.0,
+        "overhang": 2.125,
+        "side_bay_in": 15.5,
+        "center_bay_in": 32.0,
         "style": "dining_hutch",
-        "placeholder": true,
-        "label_h": 60.5,
-        "placeholder_rule": "3-bay built-in buffet elevation drawn from Dec 4 site photo IMG_0788 (nominal 56 in. tall, middle half of wall wide). Width N2 and top height N3 remain blanks until taped.",
+        "placeholder": false,
+        "label_h": 58.5,
         "lines": [
-          "BUILT-IN 3-BAY BUFFET (PHOTO) · CENTRED",
-          "HOLD: tape N2 width & N3 top height in field"
+          "BUILT-IN 3-BAY BUFFET · TAPED [RUL-20261207-22]",
+          "76-1/4\" mantel (72\" base + 2-1/8\" overhangs) × 54-1/2\" H"
         ]
       },
-      "cl": 73.325,
-      "cl_label": "centre line of wall and buffet",
+      "cl": 73.3125,
+      "cl_label": "buffet CL 73-5/16\" (5/16\" west of wall CL)",
       "devices": [
         {
           "id": "D3/D4",
@@ -766,26 +749,13 @@
           "record": "NOT RESOLVED. Horizontal-only orientation [RUL-20261207-03]; station and height not measured. Drawn at the electrical data’s station for D3 (new): 26 in. east of the SW corner. The 2 Nov design drawing has D4 (existing) toward this west end."
         }
       ],
-      "hold_lines": [
-        "Buffet centred on this wall (owner, 6 Dec 2026).",
-        "Width and height to be entered from site measurements."
-      ],
+      "hold_lines": [],
       "notes_on_wall": [
         {
-          "x": 73.325,
-          "h": 115.6,
-          "lines": [
-            "Buffet centred on this wall (owner, 6 Dec 2026).",
-            "Width and height to be entered from site measurements."
-          ],
-          "bold": true,
-          "size": 11
-        },
-        {
-          "x": 35.1625,
+          "x": 37.3125,
           "h": 4.2,
           "lines": [
-            "base stops ____"
+            "base stop ____"
           ],
           "bold": true,
           "fill": "#a8322a",
@@ -793,42 +763,24 @@
           "size": 10.5
         },
         {
-          "x": 111.48750000000001,
+          "x": 109.3125,
           "h": 4.2,
           "lines": [
-            "base stops ____"
+            "base stop ____"
           ],
           "bold": true,
           "fill": "#a8322a",
           "anchor": "start",
           "size": 10.5
-        },
-        {
-          "x": 36.6625,
-          "h": 86,
-          "lines": [
-            "8"
-          ],
-          "bold": true,
-          "size": 11
-        },
-        {
-          "x": 109.98750000000001,
-          "h": 86,
-          "lines": [
-            "8"
-          ],
-          "bold": true,
-          "size": 11
         }
       ],
       "tags": [
         {
           "x": 6,
-          "h": 109.6,
+          "h": 111.0,
           "word": "OPEN",
           "kind": "prop",
-          "text": "recommended layout, not yet accepted"
+          "text": "taped buffet & wall [RUL-20261207-22]; 5 frames recommended (T2), not yet accepted"
         }
       ],
       "ladder": [
@@ -837,156 +789,91 @@
         13.5,
         37,
         41,
+        54.5,
+        62.5,
         100,
         104
       ],
-      "ladder_labels": {
-        "100": "R − 4 = ____",
-        "104": "R = ____"
-      },
+      "ladder_labels": {},
       "ladder_notes": {
-        "9.5": "record",
-        "13.5": "record",
-        "37": "record",
-        "41": "record"
+        "9.5": "taped",
+        "54.5": "buffet",
+        "104": "taped"
       },
       "ladder_note_pad": 30,
       "vdims": [
         {
           "y0": 0,
-          "y1": 56.0,
-          "label": "N3 = ____"
+          "y1": 54.5,
+          "label": "54-1/2\""
         },
         {
-          "y0": 56.0,
+          "y0": 54.5,
           "y1": 104,
-          "label": "N4 = ____"
+          "label": "49-1/2\""
         }
       ],
       "pieces": [],
-      "dim_rows": [
-        [
-          {
-            "x0": 0,
-            "x1": 4,
-            "label": "4",
-            "color": "fg"
-          },
-          {
-            "x0": 4,
-            "x1": 32.6625,
-            "label": "F − 8 = ____"
-          },
-          {
-            "x0": 32.6625,
-            "x1": 36.6625,
-            "label": "4",
-            "color": "fg"
-          },
-          {
-            "x0": 36.6625,
-            "x1": 109.98750000000001,
-            "label": "N2 = ____ buffet, outermost fixed part"
-          },
-          {
-            "x0": 109.98750000000001,
-            "x1": 113.98750000000001,
-            "label": "4",
-            "color": "fg"
-          },
-          {
-            "x0": 113.98750000000001,
-            "x1": 142.65,
-            "label": "F − 8 = ____"
-          },
-          {
-            "x0": 142.65,
-            "x1": 146.65,
-            "label": "4",
-            "color": "fg"
-          }
-        ],
-        [
-          {
-            "x0": 0,
-            "x1": 36.6625,
-            "label": "F = ____"
-          },
-          {
-            "x0": 36.6625,
-            "x1": 109.98750000000001,
-            "label": "F = (N1 − N2) ÷ 2, the same each side",
-            "bold": false
-          },
-          {
-            "x0": 109.98750000000001,
-            "x1": 146.65,
-            "label": "F = ____"
-          }
-        ],
-        [
-          {
-            "x0": 0,
-            "x1": 146.65,
-            "label": "N1 = ____ wall, corner to corner · scan model 146-5/8\", not taped"
-          }
-        ]
-      ],
+      "dim_rows": [],
       "patches": [],
       "runs_to": "the south-west corner",
-      "source_line": "The wall outline is from the scan model (146-5/8 in.), not a tape. The 3-bay built-in buffet elevation follows Dec 4 site photo IMG_0788; its outer width N2, top height N3 and the five frames remain placeholders (not to scale) until taped.",
+      "source_line": "Field-taped 7 Dec 2026 [RUL-20261207-21, -22]: full wall 145-11/16 in. at ceiling; across mantel height 35-3/16 + 76-1/4 + 34-9/16 = 146 in. (5/16 in. plaster taper; tape-fit each frame on the wall). Buffet: 76-1/4 in. top mantel = 72 in. cabinet base + 2-1/8 in. overhang each side; 54-1/2 in. high (49-1/2 in. below 104 in. rail; 65-1/2 in. below 120 in. ceiling); 32 in. center bay & 15-1/2 in. side bays.",
       "sheet_notes": [
-        "{{lock|LOCKED}} Buffet centred on this wall [RUL-20261206-16]: “it should be centered”. Built in [RUL-20261204-22]: “Yes, built-in”. Her word is buffet [RUL-20261206-08].",
-        "{{hold}} Buffet centred on this wall (owner, 6 Dec 2026). Width and height to be entered from site measurements.",
-        "{{obs|PHOTO}} Dec 4 site photo IMG_0788 shows the permanent white 3-bay built-in buffet (~56 in. tall, rising well above the 37 in. lower-frame zone: 3-shelf open side bays, and a full-width upper center cubby over 4 left drawers and 2 right open shelves), so the frame over the buffet starts at N3 + 8 up to R − 4.",
-        "{{prop|OPEN}} Recommended: treat the buffet like the mantel. One lower and one upper frame each side at the normal room heights; one frame centred over the buffet, 8 in. narrower than the buffet, starting 8 in. above its top. Not yet accepted.",
-        "{{prop|OPEN}} Recommended: put the original top piece back on the buffet if it is found; do not buy a new one. The frame above starts from the highest point of the buffet. Not yet accepted.",
-        "{{rec}} Nothing is cut, ordered or installed from this sheet. No frame goes behind the buffet, on it or touching it.",
-        "{{rec}} Heights printed as numbers (9-1/2, 13-1/2, 37, 41) and the 4 and 8 in. gaps are this plan’s record values. None is taped.",
-        "{{prop|OPEN}} Recommended: baseboard kept each side, cut square to the cabinet side; a missing piece is made good to match. Not yet accepted.",
-        "{{unk|NOT RESOLVED}} Outlets D3 and D4: dashed horizontal plates (horizontal-only orientation [RUL-20261207-03]; station and height not measured). No moulding is notched round a plate.",
+        "{{lock|LOCKED}} Built-in 3-bay buffet on Dining south [RUL-20261204-22, -08, -16] with owner-submitted field-tape dimensions [RUL-20261207-21, -22]: baseboard 9-1/2 in., high-rail underside 104 in. (94-1/2 in. clear wall space), buffet height 54-1/2 in. (49-1/2 in. to rail; 65-1/2 in. to 120 in. ceiling), 76-1/4 in. top mantel = 72 in. base + 2-1/8 in. overhang each side, left mantel gap 35-3/16 in. (37-5/16 in. to base), right mantel gap 34-9/16 in. (36-11/16 in. to base; 5/16 in. right of wall centre), 32 in. center bay over 2×2 open cubbies, and 15-1/2 in. 3-shelf side bays.",
+        "{{rec}} Taper check: 35-3/16 + 76-1/4 + 34-9/16 = 146 in. across the mantel plane vs. 145-11/16 in. full-wall tape (5/16 in. difference); dry-fit and tape-fit all 4 mitered pieces directly on the wall.",
+        "{{prop|OPEN}} Recommended frame layout (T2, drawn orange dashed; not yet accepted): hold 4 in. reveals off the 76-1/4 in. top mantel so upper and lower stiles align plumb vertically — East DS-L1 (27-3/16 × 23-1/2) & DS-U1 (27-3/16 × 59), West DS-L3 (26-9/16 × 23-1/2) & DS-U3 (26-9/16 × 59), and over-buffet DS-U2 (68-1/4 × 37-1/2 at 62-1/2 to 100 in., 8 in. narrower than the 76-1/4 in. mantel and 8 in. above the 54-1/2 in. top). (Alternative if lower frames step 2-1/8 in. closer to the 72 in. base: DS-L1 = 29-5/16 in., DS-L3 = 28-11/16 in.)",
+        "{{prop|OPEN}} Recommended (T3): put the original top piece back on the buffet if found; do not buy a new one. If added later, raise DS-U2 bottom to stay 8 in. above the highest fixed top.",
+        "{{unk|WRITE IN}} Baseboard stops beside 72 in. base: east N5 = ____ · west N5 = ____. Outlets D3 and D4 horizontal stations N6: east = ____ · west = ____ (horizontal-only orientation [RUL-20261207-03]).",
         "{{rec}} The salvaged baseboard piece is not cut or refitted until where it came from is traced."
       ],
       "entry_list": [
         {
           "n": "N1",
           "name": "Wall width",
-          "span": "corner to corner, wall face to wall face"
+          "span": "corner to corner (145-11/16 full-wall tape; 146 across mantel)",
+          "val": "145-11/16\" (146\")"
         },
         {
           "n": "N2",
           "name": "Buffet width",
-          "span": "across the buffet at its widest fixed part, top ledge included"
+          "span": "76-1/4 top mantel = 72 cabinet base + 2-1/8 overhang each side",
+          "val": "76-1/4\" (72\" base)"
         },
         {
           "n": "N3",
           "name": "Floor to buffet top",
-          "span": "finished floor to the highest fixed part of the top"
+          "span": "finished floor to top of 76-1/4 mantel",
+          "val": "54-1/2\""
         },
         {
           "n": "N4",
           "name": "Buffet top to high rail",
-          "span": "buffet top to the underside of the high rail"
+          "span": "104 high-rail underside minus 54-1/2 buffet top (65-1/2 to ceiling)",
+          "val": "49-1/2\""
+        },
+        {
+          "n": "N4b",
+          "name": "Left & right mantel gaps",
+          "span": "East wall to mantel 35-3/16 (37-5/16 to base) · West 34-9/16 (36-11/16 to base)",
+          "val": "35-3/16\" L · 34-9/16\" R"
         },
         {
           "n": "N5 east",
           "name": "Baseboard stop, east",
-          "span": "east corner to the end of the baseboard"
+          "span": "east corner to the end of the baseboard",
+          "val": ""
         },
         {
           "n": "N5 west",
           "name": "Baseboard stop, west",
-          "span": "west corner to the end of the baseboard"
+          "span": "west corner to the end of the baseboard",
+          "val": ""
         },
         {
-          "n": "N6 D3",
-          "name": "Outlet D3",
-          "span": "nearest corner to the middle of the cover plate; note which corner"
-        },
-        {
-          "n": "N6 D4",
-          "name": "Outlet D4",
-          "span": "nearest corner to the middle of the cover plate; note which corner"
+          "n": "N6 D3/D4",
+          "name": "Outlets D3 & D4",
+          "span": "nearest corner to middle of horizontal cover plate",
+          "val": ""
         }
       ],
       "rule_steps": [
@@ -1004,7 +891,18 @@
         "locked_line": "<strong>Dining south: the buffet is built in and centred on its wall.</strong> Tisa: “Yes, built-in” (Dec 4); “it should be centered” (Dec 6).",
         "recommendation": "Millwork recommendation of 2026-12-06 (root work folder, DINING-BUFFET-CENTRED-RECOMMENDATION-R1.md, sha256 a7e1a6542f2d), section (c). RECOMMENDED, NOT YET ACCEPTED.",
         "not_drawn_from": "The October scan of the piece when it stood free (in that file’s trial run) is not used for any line on this wall."
-      }
+      },
+      "taped": "145-11/16 in. full wall (35-3/16 + 76-1/4 + 34-9/16 = 146 in. at mantel), 7 Dec 2026",
+      "chain_edges": [
+        0,
+        4.0,
+        31.1875,
+        35.1875,
+        111.4375,
+        115.4375,
+        142.0,
+        146.0
+      ]
     },
     {
       "id": "DE",

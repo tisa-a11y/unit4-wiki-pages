@@ -1,8 +1,8 @@
 {
- "ld": {
-  "LD-00": [
+ "lr": {
+  "LR-00": [
    {
-    "sid": "LD-00",
+    "sid": "LR-00",
     "title": "Cover: status, locked decisions, open items",
     "blocks": [
      0,
@@ -11,7 +11,7 @@
     ]
    },
    {
-    "sid": "LD-00a",
+    "sid": "LR-00a",
     "title": "How to read these sheets; sheet list",
     "blocks": [
      3,
@@ -21,16 +21,16 @@
     ]
    },
    {
-    "sid": "LD-00b",
+    "sid": "LR-00b",
     "title": "Key plan",
     "blocks": [
      7
     ]
    }
   ],
-  "LD-01": [
+  "LR-01": [
    {
-    "sid": "LD-01",
+    "sid": "LR-01",
     "title": "Heights and the typical frame",
     "blocks": [
      0,
@@ -39,16 +39,16 @@
     ]
    },
    {
-    "sid": "LD-01a",
+    "sid": "LR-01a",
     "title": "Typical frame corner and tape-fit order",
     "blocks": [
      3
     ]
    }
   ],
-  "LD-02": [
+  "LR-02": [
    {
-    "sid": "LD-02",
+    "sid": "LR-02",
     "title": "Living north (LN)",
     "blocks": [
      0,
@@ -61,14 +61,14 @@
     ]
    }
   ],
-  "LD-03": [
+  "LR-03": [
    {
-    "sid": "LD-03",
+    "sid": "LR-03",
     "title": "Living south (LS): fireplace wall",
     "blocks": []
    },
    {
-    "sid": "LD-03a",
+    "sid": "LR-03a",
     "title": "Living south (LS): notes and overmantel detail",
     "blocks": [
      0,
@@ -83,16 +83,16 @@
     ]
    },
    {
-    "sid": "LD-03b",
+    "sid": "LR-03b",
     "title": "Living south (LS): overmantel detail",
     "blocks": [
      9
     ]
    }
   ],
-  "LD-04": [
+  "LR-04": [
    {
-    "sid": "LD-04",
+    "sid": "LR-04",
     "title": "Living west (LW): pocket-door wall",
     "blocks": [
      0,
@@ -104,16 +104,114 @@
     ]
    },
    {
-    "sid": "LD-04a",
+    "sid": "LR-04a",
     "title": "Living west (LW): pocket pier detail",
     "blocks": [
      6
     ]
    }
   ],
-  "LD-05": [
+  "LR-05": [
    {
-    "sid": "LD-05",
+    "sid": "LR-05",
+    "title": "Outlets: plate position",
+    "blocks": [
+     0,
+     1
+    ]
+   },
+   {
+    "sid": "LR-05a",
+    "title": "Outlets: rough-in access",
+    "blocks": [
+     2
+    ]
+   },
+   {
+    "sid": "LR-05b",
+    "title": "Outlets: Living Room cards",
+    "blocks": [
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "LR-06": [
+   {
+    "sid": "LR-06",
+    "title": "Living Room frame schedule",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "LR-06a",
+    "title": "Wall widths and stock shortlist",
+    "blocks": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  ]
+ },
+ "dr": {
+  "DR-00": [
+   {
+    "sid": "DR-00",
+    "title": "Cover: status, locked decisions, open items",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "DR-00a",
+    "title": "How to read these sheets; sheet list",
+    "blocks": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "sid": "DR-00b",
+    "title": "Key plan",
+    "blocks": [
+     7
+    ]
+   }
+  ],
+  "DR-01": [
+   {
+    "sid": "DR-01",
+    "title": "Heights and the typical frame",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "DR-01a",
+    "title": "Typical frame corner and tape-fit order",
+    "blocks": [
+     3
+    ]
+   }
+  ],
+  "DR-02": [
+   {
+    "sid": "DR-02",
     "title": "Dining north (DN)",
     "blocks": [
      0,
@@ -126,9 +224,9 @@
     ]
    }
   ],
-  "LD-06": [
+  "DR-03": [
    {
-    "sid": "LD-06",
+    "sid": "DR-03",
     "title": "Dining east (DE): pocket-door wall",
     "blocks": [
      0,
@@ -138,41 +236,43 @@
      4,
      5
     ]
+   },
+   {
+    "sid": "DR-03a",
+    "title": "Dining east (DE): notes and pocket pier detail",
+    "blocks": [
+     6
+    ]
    }
   ],
-  "LD-07": [
+  "DR-04": [
    {
-    "sid": "LD-07",
-    "title": "Dining south (DS): built-in buffet, centred",
+    "sid": "DR-04",
+    "title": "Dining south (DS): 3-bay built-in buffet (taped)",
     "blocks": [
      0,
      1,
-     2,
-     3,
-     4
+     2
     ]
    },
    {
-    "sid": "LD-07a",
-    "title": "Dining south (DS): numbers to enter, and the rule",
+    "sid": "DR-04a",
+    "title": "Dining south (DS): taped sizes and T2 rule",
     "blocks": [
+     3,
+     4,
      5,
      6,
      7,
      8,
      9,
-     10,
-     11,
-     12,
-     13,
-     14,
-     15
+     10
     ]
    }
   ],
-  "LD-08": [
+  "DR-05": [
    {
-    "sid": "LD-08",
+    "sid": "DR-05",
     "title": "Dining west (DW): window and Subpanel wall",
     "blocks": [
      0,
@@ -183,7 +283,7 @@
     ]
    },
    {
-    "sid": "LD-08a",
+    "sid": "DR-05a",
     "title": "Dining west (DW): notes and Subpanel detail",
     "blocks": [
      5,
@@ -195,9 +295,9 @@
     ]
    }
   ],
-  "LD-09": [
+  "DR-06": [
    {
-    "sid": "LD-09",
+    "sid": "DR-06",
     "title": "Outlets: plate position",
     "blocks": [
      0,
@@ -205,53 +305,43 @@
     ]
    },
    {
-    "sid": "LD-09a",
+    "sid": "DR-06a",
     "title": "Outlets: rough-in access",
     "blocks": [
      2
     ]
    },
    {
-    "sid": "LD-09b",
-    "title": "Outlets: one card per outlet",
+    "sid": "DR-06b",
+    "title": "Outlets: Dining Room cards",
     "blocks": [
      3,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "DR-07": [
+   {
+    "sid": "DR-07",
+    "title": "Dining Room frame schedule",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "DR-07a",
+    "title": "Wall widths and stock shortlist",
+    "blocks": [
      4,
      5,
      6,
      7,
      8
-    ]
-   }
-  ],
-  "LD-10": [
-   {
-    "sid": "LD-10",
-    "title": "Frame schedule",
-    "blocks": [
-     0,
-     1
-    ]
-   },
-   {
-    "sid": "LD-10a",
-    "title": "Frame schedule; wall widths and tape list",
-    "blocks": [
-     2,
-     3,
-     4,
-     5
-    ]
-   },
-   {
-    "sid": "LD-10b",
-    "title": "Stock shortlist; method, holds, lead-safe work",
-    "blocks": [
-     6,
-     7,
-     8,
-     9,
-     10
     ]
    }
   ]

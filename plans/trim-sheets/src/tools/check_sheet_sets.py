@@ -23,7 +23,8 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / 'trim-update' if (ROOT / 'trim-update').is_dir() else ROOT
-SETS = [('living-dining', 'Unit4-Living-Dining-Trim-Plan-Sheets_R2_EN'),
+SETS = [('living-room', 'Unit4-Living-Room-Trim-Plan-Sheets_R2_EN'),
+        ('dining-room', 'Unit4-Dining-Room-Trim-Plan-Sheets_R2_EN'),
         ('bedroom', 'Unit4-Bedroom-Trim-Plan-Sheets_R3_EN'),
         ('hallway', 'Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN')]
 BANNED = [r'\$\s?\d', r'\bhutch', r'French window', r'empty conduit', r'\bENT\b', r'endorsed', r'\bJohn\b', r'\bErvin\b', r'Todoist',

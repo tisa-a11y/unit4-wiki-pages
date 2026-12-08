@@ -439,7 +439,7 @@ FISH_LOCK = ('New room outlets are old-work boxes with Romex fished from the att
 OUTLET_LOCK = ('Outlets: horizontal-only orientation (4-1/2 by 2-3/4 in. horizontal plate, zero vertical receptacles) — '
                'reuse an existing opening where suitable, or cut a new one “horizontal and centered in the 4" space margin '
                'between the baseboard and start of the trim”.')
-T1 = '21 numbered sheets in three PDFs (Living and Dining 11, Bedroom 5, Hallway 5), Letter landscape, one wall per sheet, every elevation at 1/2 in. = 1 ft.'
+T1 = '25 numbered sheets in four individual-room PDFs (Living Room 7, Dining Room 8, Bedroom 5, Hallway 5) [RUL-20261207-23], Letter landscape, one wall per sheet, every elevation at 1/2 in. = 1 ft.'
 T6 = ('when a taped wall is not the drawn size, hold every 4 in. gap and let the frames change. Frames on one wall stay equal and share the '
       'difference; upper frames take any height difference. A frame under 12 in. wide becomes plain wall; one over about 60 in. splits in two.')
 T9 = ('one ready-made frame moulding for Living, Dining and Bedroom: try Ornamental Mouldings 589 in poplar first, 1-1/4 by 3/8 in. Hold a cut '
@@ -454,22 +454,127 @@ CONT_NOTE = 'A sheet whose notes or details do not fit at readable size continue
 # ------------------------------------------------------------------------------------------------------------------
 # 3. The three sets
 # ------------------------------------------------------------------------------------------------------------------
-def living_dining():
-    p = Plan('ld', 'Living and Dining trim plan', 'R2', 'Unit4-Living-Dining-Trim-Plan-Sheets_R2_EN', 'living-dining', ['living', 'dining'],
+def living_room():
+    p = Plan('lr', 'Living Room trim plan', 'R2', 'Unit4-Living-Room-Trim-Plan-Sheets_R2_EN', 'living-room', ['living'],
              'elevations 1/2 in. = 1 ft')
     W = LDW
-    p.set_walls([W[k] for k in ('LN', 'LW', 'LS', 'DN', 'DE', 'DS', 'DW')])
-    n_sized = sum(len(W[k]['frames']) for k in W)
+    p.set_walls([W[k] for k in ('LN', 'LW', 'LS')])
+    n_sized = sum(len(W[k]['frames']) for k in ('LN', 'LW', 'LS'))
     cover = [
-        p.blk(f'<h1>Living and Dining trim plan</h1><p class="lead">Picture-frame moulding in two tiers on seven walls, with no chair rail. '
-              f'Revision R2, draft of {DRAFT}, for Tisa’s review. This is the plan alone: no concept pictures.</p>'
+        p.blk(f'<h1>Living Room trim plan</h1><p class="lead">Picture-frame moulding in two tiers on three framed walls (LN, LS, LW), with no chair rail; '
+              f'East bay wall paint only. Separate individual-room set [RUL-20261207-23], Revision R2, draft of {DRAFT}, for Tisa’s review. No concept pictures.</p>'
               '<p><strong>Not a cut, order or install release.</strong> '
-              + p.measured('Measured walls in these two rooms', 'Every frame size is from the October scan model or an earlier drawing, not a tape.')
+              + p.measured('Measured walls in this room', 'Every frame size is from the October scan model or an earlier drawing, not a tape.')
               + '</p>', 'lead'),
         p.blk('<div class="box lock"><div class="box-t">Locked: printed as accepted</div>'
-              + locked_line('Option A: no middle chair rail in the Living and Dining rooms.', 'RUL-20261202-01')
+              + locked_line('Separate individual-room trim plans for Living Room, Dining Room, Hallway and Bedroom: “two separate rooms”.', 'RUL-20261207-10, RUL-20261207-23')
+              + locked_line('Option A: no middle chair rail in the Living Room (0 LF chair rail).', 'RUL-20261202-01, RUL-20261207-17')
               + locked_line('Living south fireplace wall: two equal frame bays on the long west side of the mantel (T5).', 'RUL-20261207-14')
-              + locked_line('The Dining buffet is built in and centred on its wall: “Yes, built-in”, “it should be centered”.', 'RUL-20261204-22, RUL-20261206-16')
+              + locked_line('Buy ready-made stock; no in-house milling: “we will buy, no milling”.', 'RUL-20261202-04')
+              + locked_line(OUTLET_LOCK, 'RUL-20261204-10, RUL-20261204-12, RUL-20261207-03')
+              + locked_line(FISH_LOCK, 'RUL-20261206-21')
+              + locked_line(DATUM_LOCK, 'RUL-20261207-21')
+              + locked_line(COLOR_LOCK, 'RUL-20261207-06, RUL-20261207-13')
+              + locked_line('The trim plan is the plan alone, with no concept pictures, issued as a static paged PDF.', 'RUL-20261206-14, RUL-20261206-07')
+              + f'<div class="note">{ev("rec")} From the room spec, not the ledger: lower frames 13-1/2 to 37 in., upper frames 41 to 100 in. (59 in. tall, keeping 4 in. reveal below 104 in. upper rail under T6); keep the original baseboard, casings and upper rail and run new '
+                'lines parallel to them as they sit; tape-fit four separate pieces per frame on the wall.</div></div>', 'lk'),
+        p.blk('<div class="box open"><div class="box-t">Open items: each is drawn to its recommendation and marked OPEN</div><p class="who">Tisa accepts or changes each one. Nothing is cut, ordered or installed from an open item.</p>'
+              + open_line(T1 + ' ' + CONT_NOTE, 'All sheets.')
+              + open_line(T6, 'Every wall sheet, once real numbers arrive.')
+              + open_line('the Living east bay wall is paint only, with no frames.', 'Key plan, sheet LR-00b.')
+              + open_line(T9, 'Sheet LR-06.')
+              + open_line(T10, 'No sheet depends on it.') + '</div>', 'op'),
+        p.brk('How to read these sheets; sheet list'),
+        how_to_read(p),
+        p.fig('fig-ld-legend', 'Line styles, outlet symbols and evidence tags used on the sheets.'),
+        p.blk('<div class="box"><div class="box-t">Wall names in the Living Room</div><p>LN: Living north (shared with Bedroom, Hall opening at west end). '
+              'LS: Living south (fireplace wall). LW: Living west (Living side of the double pocket-door wall to Dining). East bay window wall: paint only.</p></div>'),
+        index_block(p, 16),
+        p.brk('Key plan'),
+        p.fig('fig-lr-key', f'<strong>Living Room key plan.</strong> North is up, drawn from the scan model. Three Living Room walls take frames: LN, LS and LW '
+              f'({n_sized} frames total). A small circle marks station 0 of each wall. '
+              + ev('prop', 'OPEN') + ' Recommended: the east bay wall is paint only, with no frames. Not yet accepted.'),
+    ]
+    p.sheet('LR-00', 'Cover: status, locked decisions, open items', cover)
+    p.sheet('LR-01', 'Heights and the typical frame', [
+        p.fig('fig-ld-stack', '<strong>Typical bay.</strong> 9-1/2 + 4 + 23-1/2 + 4 + 59 + 4 = 104. Baseboard top (9-1/2 in.) and upper-rail '
+              'underside (104 in., giving 94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]; 59 in. uppers follow T6.'),
+        p.fig('fig-ld-proj', '<strong>At the trim counter.</strong> What to hold together. How far the original casing and baseboard stand off '
+              'the wall is not on record.'),
+        p.blk('<div class="box open"><div class="box-t">When a taped wall is not the drawn size</div>' + open_line(T6) + '</div>'),
+        p.fig('fig-ld-corner', '<strong>Typical frame corner</strong> (left) and the tape-fit order for one frame (right). The same in every room.'),
+    ], cont=['Typical frame corner and tape-fit order'])
+    p.wall_sheet('LR-02', 'Living north (LN)', 'fig-ld-ln', W['LN'], 'LN')
+    p.wall_sheet('LR-03', 'Living south (LS): fireplace wall', 'fig-ld-ls', W['LS'], 'LS', hold='Mantel sizes assumed',
+                 extra=[p.fig('fig-ld-overmantel', '<strong>Overmantel.</strong> The frame over the mantel is sized and centred from the mantel, '
+                              'never from the wall. The mantel sizes shown are assumed until the write-ins on this sheet are filled.')],
+                 cont=['Living south (LS): notes and overmantel detail', 'Living south (LS): overmantel detail'])
+    p.wall_sheet('LR-04', 'Living west (LW): pocket-door wall', 'fig-ld-lw', W['LW'], 'LW',
+                 extra=[p.fig('fig-ld-pier', '<strong>Pocket piers.</strong> Why these piers are adhesive first: a pin that is too long reaches '
+                              'the sliding door. This applies if the pocket doors are still there.')],
+                 cont=['Living west (LW): pocket pier detail'])
+    lr_cards = [c for c in outlet_cards(p, 'Living') if any(tag in p.blocks[c] for tag in ('>L2<', '>L5<'))]
+    lr_cards.append(p.blk(
+        '<div class="card"><div class="card-h">L1, L3, L4</div>'
+        f'<p><span class="k">Where:</span> L1 on LN, L3 and L4 on LS flanking the fireplace. Each dashed horizontal plate marks the bay, not a measured spot.</p>'
+        f'<p><span class="k">Circuit:</span> {ev("rec")} existing outlets on old circuits to be retired; locations to be re-fed on #10 (design target, not installed; re-feed route open).</p>'
+        f'<p><span class="k">Plate:</span> {ev("lock", "LOCKED")} Horizontal-only orientation [RUL-20261207-03]; reuse the opening horizontally where suitable, or move to the 4 in. band [RUL-20261204-10, -12]. {ev("unk", "NOT CHOSEN")} Station and height not measured.</p>'
+        '</div>', 'c'))
+    p.sheet('LR-05', 'Outlets: plate position', [
+        p.fig('fig-ld-device', '<strong>Plate position (horizontal-only).</strong> Left: a new or relocated opening, horizontal 4-1/2 by 2-3/4 in. plate '
+              'centred between the baseboard top as it sits and the bottom edge of the lower frame. Middle: an existing opening reused with a horizontal '
+              'plate; its station and height are not measured. Right: how the Dec 2 plan drew room outlets vertically at 18 in.; that was for the '
+              'laundry-closet receptacle only, so it is struck out.'),
+        p.blk('<div class="box lock">' + locked_line(OUTLET_LOCK, 'RUL-20261204-10, RUL-20261204-12, RUL-20261207-03')
+              + locked_line(FISH_LOCK, 'RUL-20261206-21') + '</div>'),
+        p.fig('fig-ld-access', '<strong>Rough-in and the trim.</strong> The outlet and its bay are located first. The faint outlines show which '
+              'trim sits in front of the bay. Where a local opening is used, its patch is a line under the trim; the plate does not move.'),
+        p.h('Outlets in the Living Room', 'One card per Living Room outlet (circuit #10). Positions are from the 2 Nov design and electrical data; none is measured on the wall. '
+            'No box goes in a pocket cavity on wall LW (L6 must stay outside the ~33 in. pocket keep-out zone).'),
+    ] + lr_cards, cont=['Outlets: rough-in access', 'Outlets: Living Room cards'])
+    klass = {'LN': '2 Nov note', 'LW': 'schematic', 'LS': 'scan model'}
+    head = ('<thead><tr><th>Wall</th><th>Frame</th><th class="num">Station, left → right</th><th class="num">Bottom → top</th>'
+            '<th class="num">Outside W × H</th><th>Width from</th></tr></thead>')
+    body = ''.join(B.frame_rows(W[k], klass[k]) for k in ('LN', 'LW', 'LS'))
+    wrows = ''.join(f'<tr><td><strong>{k}</strong></td><td class="num">{inch(W[k]["length"])}</td><td>{W[k]["source_line"]}</td>'
+                    f'<td class="num">{inch(B.FACE[k])}</td><td class="blank">{W[k].get("taped") or "____"}</td></tr>'
+                    for k in ('LN', 'LW', 'LS'))
+    short = ''.join(f"<tr><td><strong>{s['name']}</strong></td><td>{s['size']}</td><td>{s['material']}</td><td>{s['check']}</td></tr>" for s in LD['shortlist'])
+    method = re.findall(r'<li>.*?</li>', section('Living', 'method'), flags=re.S)
+    p.sheet('LR-06', 'Living Room frame schedule', [
+        p.blk(f'<p><strong>{n_sized} frames are sized in this draft across the three framed Living Room walls (LN, LW, LS).</strong> '
+              'Sizes are outside edge to outside edge. None is a tape number yet, and each is redrawn when its wall is taped. No quantity is released.</p>', 'wide'),
+        p.blk(f'<table>{head}<tbody>{body}</tbody></table>', 'wide'),
+        p.h('Living Room wall widths and tape list', 'One line per framed Living Room wall: drawn width, source, scan run, and tape blank.'),
+        p.blk('<table><thead><tr><th>Wall</th><th class="num">Drawn</th><th>Where the sizes come from</th><th class="num">Scan model run</th>'
+              f'<th>Taped</th></tr></thead><tbody>{wrows}</tbody></table>', 'wide'),
+        p.h('Stock: a recorded shortlist, not a selection'),
+        p.blk(f'<table><thead><tr><th>Candidate</th><th>Recorded size</th><th>Material</th><th>Counter check</th></tr></thead><tbody>{short}</tbody></table>', 'wide'),
+        p.blk('<div class="box open">' + open_line(T9) + '<div class="note">The purchase stays Tisa’s. Sizes are as recorded from the makers’ '
+              'listings, not measured.</div></div>'),
+        p.h('Method, holds and lead-safe work'),
+        p.blk('<ul>' + ''.join(method) + '</ul>'),
+    ], cont=['Wall widths and stock shortlist', 'Method, holds and lead-safe work'])
+    return p
+
+
+def dining_room():
+    p = Plan('dr', 'Dining Room trim plan', 'R2', 'Unit4-Dining-Room-Trim-Plan-Sheets_R2_EN', 'dining-room', ['dining'],
+             'elevations 1/2 in. = 1 ft')
+    W = LDW
+    p.set_walls([W[k] for k in ('DN', 'DE', 'DS', 'DW')])
+    n_sized = sum(len(W[k]['frames']) for k in ('DN', 'DE', 'DS', 'DW'))
+    cover = [
+        p.blk(f'<h1>Dining Room trim plan</h1><p class="lead">Picture-frame moulding in two tiers on four walls (DN, DE, DS, DW), with no chair rail. '
+              f'Separate individual-room set [RUL-20261207-23], Revision R2, draft of {DRAFT}, incorporating field-taped Dining south 3-bay built-in buffet '
+              'measurements [RUL-20261207-22], for Tisa’s review. No concept pictures.</p>'
+              '<p><strong>Not a cut, order or install release.</strong> '
+              + p.measured('Measured walls in this room', 'Every frame size is from the October scan model, not a tape.')
+              + '</p>', 'lead'),
+        p.blk('<div class="box lock"><div class="box-t">Locked: printed as accepted</div>'
+              + locked_line('Separate individual-room trim plans for Living Room, Dining Room, Hallway and Bedroom: “two separate rooms”.', 'RUL-20261207-10, RUL-20261207-23')
+              + locked_line('Option A: no middle chair rail in the Dining Room (0 LF chair rail).', 'RUL-20261202-01, RUL-20261207-17')
+              + locked_line('Dining south 3-bay built-in buffet centred & field-taped: 145-11/16 in. full wall (35-3/16 + 76-1/4 + 34-9/16 = 146 in. across mantel), 76-1/4 in. mantel (72 in. base + 2-1/8 in. overhangs), 54-1/2 in. high (49-1/2 in. to 104 in. rail; 65-1/2 in. to 120 in. ceiling), 32 in. center & 15-1/2 in. side bays.', 'RUL-20261204-22, RUL-20261206-16, RUL-20261207-22')
               + locked_line('Buy ready-made stock; no in-house milling: “we will buy, no milling”.', 'RUL-20261202-04')
               + locked_line(OUTLET_LOCK, 'RUL-20261204-10, RUL-20261204-12, RUL-20261207-03')
               + locked_line('No outlet on the Dining Subpanel wall (Dining west): “there doesn’t need to be an outlet on the wall where the the subpanel is”.', 'RUL-20261207-15')
@@ -481,33 +586,25 @@ def living_dining():
                 'lines parallel to them as they sit; tape-fit four separate pieces per frame on the wall.</div></div>', 'lk'),
         p.blk('<div class="box open"><div class="box-t">Open items: each is drawn to its recommendation and marked OPEN</div><p class="who">Tisa accepts or changes each one. Nothing is cut, ordered or installed from an open item.</p>'
               + open_line(T1 + ' ' + CONT_NOTE, 'All sheets.')
-              + open_line('treat the buffet like the mantel: one lower and one upper frame each side at the normal room heights, and one frame '
-                          'centred over the buffet, 8 in. narrower than the buffet, starting 8 in. above its top.', 'Sheet LD-07.')
-              + open_line('put the buffet’s original top piece back if it is found; do not buy a new one. The frame above starts from the '
-                          'highest point of the buffet.', 'Sheet LD-07.')
-              + open_line('keep 1 horizontal outlet on Dining north (DN) at D2 and blank retiring D1 (Tisa Dec 7 check “too many?” on D1 + D2 across '
-                          'the ~97 in. / 8-ft wall [RUL-20261207-05]): D2 (~72 in.) covers the ~11-ft unbroken wall line between the Hall door and DE pocket opening '
-                          'under the 6-ft spacing rule with 1 outlet.', 'Sheet LD-05.')
-              + open_line(T6, 'Every wall sheet, once real numbers arrive.')
-              + open_line('draw the old Kitchen doorway on the Dining west wall as a dashed opening, infill planned and closure on hold; '
-                          'trim across it is dashed new work, fitted after the wall is closed.', 'Sheet LD-08.')
-              + open_line('the Living bay wall is paint only, with no frames.', 'Key plan, sheet LD-00b.')
-              + open_line(T9, 'Sheet LD-10.')
+              + open_line('Dining south (DS) 5 frames around the taped 76-1/4 by 54-1/2 in. buffet (T2): hold 4 in. reveals off the 76-1/4 in. mantel for plumb stiles — East 27-3/16 in. lower/upper, West 26-9/16 in. lower/upper, and over-buffet 68-1/4 by 37-1/2 in. at 62-1/2 to 100 in. (8 in. above top).', 'Sheet DR-04.')
+              + open_line('put the buffet’s original top piece back if it is found (T3); do not buy a new one. The frame above starts 8 in. above the highest fixed top.', 'Sheet DR-04.')
+              + open_line('keep 1 horizontal outlet on Dining north (DN) at D2 and blank retiring D1 (Tisa Dec 7 check “too many?” on D1 + D2 [RUL-20261207-05]): D2 covers the ~11-ft unbroken wall line under the 6-ft spacing rule with 1 outlet.', 'Sheet DR-02.')
+              + open_line(T6, 'Walls DN, DE and DW once taped.')
+              + open_line('draw the old Kitchen doorway on Dining west (DW) as a dashed opening, infill planned and closure on hold; trim across it is dashed new work after closure.', 'Sheet DR-05.')
+              + open_line(T9, 'Sheet DR-07.')
               + open_line(T10, 'No sheet depends on it.') + '</div>', 'op'),
         p.brk('How to read these sheets; sheet list'),
         how_to_read(p),
         p.fig('fig-ld-legend', 'Line styles, outlet symbols and evidence tags used on the sheets.'),
-        p.blk('<div class="box"><div class="box-t">Wall names</div><p>LN, LW, LS: Living north, west, south. DN, DE, DS, DW: Dining north, east, '
-              'south, west. LW and DE are the two sides of the pocket-door wall between the rooms.</p></div>'),
-        index_block(p, 27),
+        p.blk('<div class="box"><div class="box-t">Wall names in the Dining Room</div><p>DN: Dining north (Hall doorway at west end). DE: Dining east '
+              '(Dining side of the double pocket-door wall to Living). DS: Dining south (field-taped 3-bay built-in buffet). DW: Dining west (window and flush 20-space Dining Subpanel; zero outlets).</p></div>'),
+        index_block(p, 18),
         p.brk('Key plan'),
-        p.fig('fig-ld-key', '<strong>Key plan.</strong> North is up, drawn from the scan model. Seven walls take frames: LN, LW and LS in the '
-              'Living room; DN, DE, DS and DW in the Dining room. A small circle marks station 0 of each wall. '
-              + ev('prop', 'OPEN') + ' Recommended: the east bay wall is paint only, with no frames. Not yet accepted.'),
+        p.fig('fig-dr-key', '<strong>Dining Room key plan.</strong> North is up. Four Dining Room walls take frames: DN, DE, DS (taped 76-1/4 by 54-1/2 in. '
+              '3-bay built-in buffet) and DW (Dining Subpanel wall, zero outlets). A small circle marks station 0 of each wall.'),
     ]
-    p.sheet('LD-00', 'Cover: status, locked decisions, open items', cover)
-    room = re.search(r'<div class="callout plain">\s*<div class="callout-title">Room character</div>(.*?)</div>\s*</div>', page_of('Living'), flags=re.S)
-    p.sheet('LD-01', 'Heights and the typical frame', [
+    p.sheet('DR-00', 'Cover: status, locked decisions, open items', cover)
+    p.sheet('DR-01', 'Heights and the typical frame', [
         p.fig('fig-ld-stack', '<strong>Typical bay.</strong> 9-1/2 + 4 + 23-1/2 + 4 + 59 + 4 = 104. Baseboard top (9-1/2 in.) and upper-rail '
               'underside (104 in., giving 94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]; 59 in. uppers follow T6.'),
         p.fig('fig-ld-proj', '<strong>At the trim counter.</strong> What to hold together. How far the original casing and baseboard stand off '
@@ -515,86 +612,77 @@ def living_dining():
         p.blk('<div class="box open"><div class="box-t">When a taped wall is not the drawn size</div>' + open_line(T6) + '</div>'),
         p.fig('fig-ld-corner', '<strong>Typical frame corner</strong> (left) and the tape-fit order for one frame (right). The same in every room.'),
     ], cont=['Typical frame corner and tape-fit order'])
-    p.wall_sheet('LD-02', 'Living north (LN)', 'fig-ld-ln', W['LN'], 'LN')
-    p.wall_sheet('LD-03', 'Living south (LS): fireplace wall', 'fig-ld-ls', W['LS'], 'LS', hold='Mantel sizes assumed',
-                 extra=[p.fig('fig-ld-overmantel', '<strong>Overmantel.</strong> The frame over the mantel is sized and centred from the mantel, '
-                              'never from the wall. The mantel sizes shown are assumed until the write-ins on this sheet are filled.')],
-                 cont=['Living south (LS): notes and overmantel detail', 'Living south (LS): overmantel detail'])
-    p.wall_sheet('LD-04', 'Living west (LW): pocket-door wall', 'fig-ld-lw', W['LW'], 'LW',
+    p.wall_sheet('DR-02', 'Dining north (DN)', 'fig-ld-dn', W['DN'], 'DN')
+    p.wall_sheet('DR-03', 'Dining east (DE): pocket-door wall', 'fig-ld-de', W['DE'], 'DE',
                  extra=[p.fig('fig-ld-pier', '<strong>Pocket piers.</strong> Why these piers are adhesive first: a pin that is too long reaches '
-                              'the sliding door. This applies if the pocket doors are still there.')],
-                 cont=['Living west (LW): pocket pier detail'])
-    p.wall_sheet('LD-05', 'Dining north (DN)', 'fig-ld-dn', W['DN'], 'DN')
-    p.wall_sheet('LD-06', 'Dining east (DE): pocket-door wall', 'fig-ld-de', W['DE'], 'DE', cont=['Dining east (DE): notes'])
+                              'the sliding door inside the cavity.')],
+                 cont=['Dining east (DE): notes and pocket pier detail'])
     ds = W['DS']
-    entry = ''.join(f'<tr><td><strong>{m["n"]}</strong></td><td>{m["name"]}</td><td>{m["span"]}</td><td class="blank">____</td></tr>'
-                    for m in ds['entry_list'])
-    p.wall_sheet('LD-07', 'Dining south (DS): built-in buffet, centred', 'fig-ld-ds', ds, 'DS', hold='HOLD · sizes are blanks',
-                 scale='Wall 1/2 in. = 1 ft; buffet, frames NTS',
-                 extra=[p.h('Numbers to enter when they arrive', 'They reach this plan only through Tisa. Nobody contacts the crew.'),
-                        p.blk('<table><thead><tr><th>Name</th><th>What it is</th><th>From where to where</th><th>Value</th></tr></thead>'
+    entry = ''.join(
+        f'<tr><td><strong>{m["n"]}</strong></td><td>{m["name"]}</td><td>{m["span"]}</td>'
+        + (f'<td class="num"><strong>{m["val"]}</strong></td>' if m.get("val") else '<td class="blank">____</td>')
+        + '</tr>'
+        for m in ds['entry_list']
+    )
+    p.wall_sheet('DR-04', 'Dining south (DS): 3-bay built-in buffet (taped)', 'fig-ld-ds', ds, 'DS', hold='OPEN · frame layout T2',
+                 extra=[p.h('Field-taped dimensions & remaining write-ins [RUL-20261207-22]', 'Taped numbers are printed; baseboard stops and outlet stations remain blanks.'),
+                        p.blk('<table><thead><tr><th>Name</th><th>What it is</th><th>From where to where</th><th class="num">Value</th></tr></thead>'
                               f'<tbody>{entry}</tbody></table>', 'wide'),
-                        p.h('How each number turns into the drawing', 'The recommended rule. Not yet accepted.'),
-                        p.blk('<ol>' + ''.join(f'<li>{s}</li>' for s in ds['rule_steps']) + '</ol>'),
-                        p.blk(f'<div class="box"><p>{ev("obs", "PHOTO")} The 3-bay built-in buffet elevation follows Dec 4 site photo IMG_0788 '
-                              '(3-shelf open side bays, and a full-width upper center cubby over 4 left drawers and 2 right open shelves, rising above '
-                              f'the 37 in. lower-frame zone). {ev("rec")} Its drawn width and ~56 in. height remain placeholders until N1–N6 are taped; '
-                              'the October scan of the piece when it stood free is not used for any line on this wall.</p></div>')],
-                 cont=['Dining south (DS): numbers to enter, and the rule', 'Dining south (DS): the rule, continued'])
-    p.wall_sheet('LD-08', 'Dining west (DW): window and Subpanel wall', 'fig-ld-dw', W['DW'], 'DW', hold='Doorway closure on hold',
+                        p.h('How the taped numbers size the recommended frames (T2)', 'Drawn dashed/orange as OPEN until Tisa accepts T2.'),
+                        p.blk('<ol>'
+                              '<li><strong>Mantel-aligned flanks (drawn):</strong> Left mantel gap 35-3/16 in. minus 8 in. = <strong>27-3/16 in.</strong> (DS-L1, DS-U1); Right mantel gap 34-9/16 in. minus 8 in. = <strong>26-9/16 in.</strong> (DS-L3, DS-U3). Keeps a 4 in. reveal at the 76-1/4 in. mantel and 6-1/8 in. at the 72 in. base so upper and lower stiles align plumb.</li>'
+                              '<li><strong>Over-buffet frame (DS-U2):</strong> 76-1/4 in. mantel minus 8 in. = <strong>68-1/4 in. wide</strong>; bottom at 54-1/2 + 8 = <strong>62-1/2 in.</strong> up to 104 − 4 = <strong>100 in.</strong> (<strong>37-1/2 in. high</strong>).</li>'
+                              '<li><strong>5/16 in. wall taper check:</strong> 35-3/16 + 76-1/4 + 34-9/16 = 146 in. across the mantel plane vs. 145-11/16 in. full-wall tape; dry-fit and tape-fit every piece directly on the wall.</li>'
+                              '</ol>')],
+                 cont=['Dining south (DS): taped sizes and T2 rule'])
+    p.wall_sheet('DR-05', 'Dining west (DW): window and Subpanel wall', 'fig-ld-dw', W['DW'], 'DW', hold='Doorway closure on hold',
                  extra=[p.fig('fig-ld-subpanel', '<strong>Dining Subpanel bay.</strong> The cover should read as a picture hung inside an unbroken '
-                              'frame. The side clearances rest on a placeholder cover width. This frame is new work after the wall is closed.')],
+                              'frame. Zero outlets on this wall [RUL-20261207-15]. This frame is new work after the doorway infill hold clears.')],
                  cont=['Dining west (DW): notes and Subpanel detail', 'Dining west (DW): Subpanel detail'])
-    p.sheet('LD-09', 'Outlets: plate position', [
+    dr_cards = [c for c in outlet_cards(p, 'Living') if any(tag in p.blocks[c] for tag in ('>D2<', '>D3<'))]
+    dr_cards.append(p.blk(
+        '<div class="card"><div class="card-h">D1, D4 (and zero outlets on DW)</div>'
+        f'<p><span class="k">Where:</span> D1 on DN (flagged “too many?” with D2 [RUL-20261207-05]), D4 on DS beside the 72 in. buffet base (37-5/16 in. east &amp; 36-11/16 in. west clear flanks taped; station N6 open). Zero outlets on DW (Dining Subpanel wall) [RUL-20261207-15].</p>'
+        f'<p><span class="k">Circuit:</span> {ev("rec")} existing outlets on old circuits to be retired; Dining Room outlets land on circuit #17 [RUL-20261206-21] (re-feed route open).</p>'
+        f'<p><span class="k">Plate:</span> {ev("lock", "LOCKED")} Horizontal-only orientation [RUL-20261207-03]; reuse suitable existing opening horizontally or place in 4 in. band [RUL-20261204-10, -12].</p>'
+        '</div>', 'c'))
+    p.sheet('DR-06', 'Outlets: plate position', [
         p.fig('fig-ld-device', '<strong>Plate position (horizontal-only).</strong> Left: a new or relocated opening, horizontal 4-1/2 by 2-3/4 in. plate '
               'centred between the baseboard top as it sits and the bottom edge of the lower frame. Middle: an existing opening reused with a horizontal '
-              'plate; its station and height are not measured. Right: how the Dec 2 plan drew room outlets vertically at 18 in.; that was for the '
-              'laundry-closet receptacle only, so it is struck out.'),
+              'plate. Right: struck-out vertical 18 in. rule (laundry closet only).'),
         p.blk('<div class="box lock">' + locked_line(OUTLET_LOCK, 'RUL-20261204-10, RUL-20261204-12, RUL-20261207-03')
               + locked_line('No outlet on the Dining Subpanel wall (DW) [RUL-20261207-15].', 'RUL-20261207-15')
               + locked_line(FISH_LOCK, 'RUL-20261206-21') + '</div>'),
         p.fig('fig-ld-access', '<strong>Rough-in and the trim.</strong> The outlet and its bay are located first. The faint outlines show which '
               'trim sits in front of the bay. Where a local opening is used, its patch is a line under the trim; the plate does not move.'),
-        p.h('Outlets in these two rooms', 'One card per outlet. Positions are from the 2 Nov design and the electrical data; none is measured on the wall. '
-            'No box goes in a pocket cavity (walls LW and DE), and there is no outlet on the Dining Subpanel wall (DW) [RUL-20261207-15].'),
-    ] + outlet_cards(p, 'Living'), cont=['Outlets: rough-in access', 'Outlets: one card per outlet', 'Outlets: cards, continued'])
-    klass = {'LN': '2 Nov note', 'LW': 'schematic', 'LS': 'scan model', 'DN': 'scan model', 'DE': 'scan model', 'DW': 'scan model'}
+        p.h('Outlets in the Dining Room', 'One card per Dining Room outlet (circuit #17). No box goes in a pocket cavity on wall DE, and there is '
+            'zero outlet on the Dining Subpanel wall (DW) [RUL-20261207-15].'),
+    ] + dr_cards, cont=['Outlets: rough-in access', 'Outlets: Dining Room cards'])
+    klass = {'DN': 'scan model', 'DE': 'scan model', 'DS': 'taped (OPEN T2)', 'DW': 'scan model'}
     head = ('<thead><tr><th>Wall</th><th>Frame</th><th class="num">Station, left → right</th><th class="num">Bottom → top</th>'
             '<th class="num">Outside W × H</th><th>Width from</th></tr></thead>')
-    sched = []
-    for room_name, ks in (('Living room', ('LN', 'LW', 'LS')), ('Dining room', ('DN', 'DE', 'DW'))):
-        body = ''.join(B.frame_rows(W[k], klass[k]) for k in ks)
-        if room_name == 'Dining room':
-            body += ('<tr><td>DS</td><td><strong>—</strong></td><td class="num">no frame sized</td><td class="num">—</td><td class="num">—</td>'
-                     '<td>HOLD: blanks N1 to N6</td></tr>')
-        sched.append(p.blk(f'<h3>{room_name}</h3><table>{head}<tbody>{body}</tbody></table>', 'wide'))
-    wrows = ''
-    for k in ('LN', 'LW', 'LS', 'DN', 'DS', 'DE', 'DW'):
-        w = W[k]
-        wrows += (f'<tr><td><strong>{k}</strong></td><td class="num">{inch(w["length"])}</td><td>{w["source_line"]}</td>'
-                  f'<td class="num">{inch(B.FACE[k])}</td><td class="blank">{w.get("taped") or "____"}</td></tr>')
+    body = ''.join(B.frame_rows(W[k], klass[k]) for k in ('DN', 'DE', 'DS', 'DW'))
+    wrows = ''.join(f'<tr><td><strong>{k}</strong></td><td class="num">{inch(W[k]["length"])}</td><td>{W[k]["source_line"]}</td>'
+                    f'<td class="num">{inch(B.FACE[k])}</td><td class="{"num" if W[k].get("taped") else "blank"}">{W[k].get("taped") or "____"}</td></tr>'
+                    for k in ('DN', 'DS', 'DE', 'DW'))
     short = ''.join(f"<tr><td><strong>{s['name']}</strong></td><td>{s['size']}</td><td>{s['material']}</td><td>{s['check']}</td></tr>" for s in LD['shortlist'])
     method = re.findall(r'<li>.*?</li>', section('Living', 'method'), flags=re.S)
-    p.sheet('LD-10', 'Frame schedule', [
-        p.blk(f'<p><strong>{n_sized} frames are sized in this draft, on six walls.</strong> Sizes are outside edge to outside edge. They come from '
-              'the scan model or an earlier drawing, as the last column says; none is a tape number, and each is redrawn when its wall is '
-              'taped. Dashed frames on DW across the doorway are open items. No quantity is released.</p>', 'wide'),
-    ] + sched + [
-        p.h('Wall widths and the tape list', 'One line per wall: what it is drawn at, where that came from, and the tape number to write in.'),
+    p.sheet('DR-07', 'Dining Room frame schedule', [
+        p.blk(f'<p><strong>{n_sized} frames are shown across the four Dining Room walls (DN, DE, DS, DW).</strong> '
+              'Wall DS frames use the 7 Dec field-taped buffet numbers and remain dashed OPEN (T2); dashed frames on DW across the old Kitchen doorway '
+              'wait on doorway closure. Walls DN, DE and DW are from the scan model. No quantity is released.</p>', 'wide'),
+        p.blk(f'<table>{head}<tbody>{body}</tbody></table>', 'wide'),
+        p.h('Dining Room wall widths and tape list', 'Wall DS is field-taped [RUL-20261207-22]; walls DN, DE and DW await tape verification.'),
         p.blk('<table><thead><tr><th>Wall</th><th class="num">Drawn</th><th>Where the sizes come from</th><th class="num">Scan model run</th>'
               f'<th>Taped</th></tr></thead><tbody>{wrows}</tbody></table>', 'wide'),
-        p.blk('<p>“Scan model run” is the jamb-to-corner or corner-to-corner distance in the October scan, before any casing is taken off. '
-              'A 4-1/2 in. casing and a 60 in. mantel are assumptions, used only because neither is on record. The other write-ins are on '
-              'each wall’s own sheet.</p>', 'wide'),
         p.h('Stock: a recorded shortlist, not a selection'),
         p.blk(f'<table><thead><tr><th>Candidate</th><th>Recorded size</th><th>Material</th><th>Counter check</th></tr></thead><tbody>{short}</tbody></table>', 'wide'),
         p.blk('<div class="box open">' + open_line(T9) + '<div class="note">The purchase stays Tisa’s. Sizes are as recorded from the makers’ '
               'listings, not measured.</div></div>'),
         p.h('Method, holds and lead-safe work'),
         p.blk('<ul>' + ''.join(method) + '</ul>'),
-    ], cont=['Frame schedule; wall widths and tape list', 'Stock shortlist; method, holds, lead-safe work', 'Method, continued'])
+    ], cont=['Wall widths and stock shortlist', 'Method, holds and lead-safe work'])
     return p
-
 
 def bedroom():
     p = Plan('br', 'Bedroom trim plan', 'R3', 'Unit4-Bedroom-Trim-Plan-Sheets_R3_EN', 'bedroom', ['bedroom'], 'elevations 1/2 in. = 1 ft')
@@ -810,7 +898,7 @@ def emit(plan, layout):
 
 
 def main():
-    plans = [fn() for fn in (living_dining, bedroom, hallway)]
+    plans = [fn() for fn in (living_room, dining_room, bedroom, hallway)]
     layout = json.loads(LAYOUT_FILE.read_text()) if LAYOUT_FILE.exists() else {}
     bad = []
     if '--refit' in sys.argv or (not layout and CHROME):
