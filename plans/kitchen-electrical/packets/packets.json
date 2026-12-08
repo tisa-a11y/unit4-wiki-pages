@@ -6,8 +6,7 @@
   "noteEn": "The Builder Plan and the Guided Plan, regrouped into one packet per part. Same sheets, same words, same drawings as the full plans.",
   "noteEs": "El Plan de obra y el Plan guiado, reagrupados en un paquete por parte. Mismas hojas, mismo texto y mismos dibujos que los planes completos.",
   "langs": [
-    "en",
-    "es"
+    "en"
   ],
   "outDir": "plans/kitchen-electrical/packets",
   "sources": {
@@ -18,8 +17,7 @@
       "es": "plans/kitchen-electrical/builder-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 23,
-        "es": 23
+        "en": 23
       }
     },
     "diy": {
@@ -29,8 +27,7 @@
       "es": "plans/kitchen-electrical/diy-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 21,
-        "es": 21
+        "en": 32
       }
     }
   },
@@ -48,8 +45,7 @@
         "go0-corner"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 3
       }
     },
     {
@@ -65,8 +61,7 @@
         "go1-stage2"
       ],
       "pages": {
-        "en": 4,
-        "es": 4
+        "en": 4
       }
     },
     {
@@ -81,8 +76,7 @@
         "go2-runs"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 3
       }
     },
     {
@@ -99,8 +93,7 @@
         "go3-cables"
       ],
       "pages": {
-        "en": 5,
-        "es": 5
+        "en": 5
       }
     },
     {
@@ -117,8 +110,7 @@
         "go4-check"
       ],
       "pages": {
-        "en": 5,
-        "es": 5
+        "en": 5
       }
     },
     {
@@ -135,8 +127,7 @@
         "go5-attic"
       ],
       "pages": {
-        "en": 5,
-        "es": 5
+        "en": 5
       }
     },
     {
@@ -150,8 +141,7 @@
         "go6-check"
       ],
       "pages": {
-        "en": 2,
-        "es": 2
+        "en": 2
       }
     },
     {
@@ -165,8 +155,7 @@
         "go7-devices"
       ],
       "pages": {
-        "en": 2,
-        "es": 2
+        "en": 2
       }
     },
     {
@@ -181,8 +170,7 @@
         "go8-takeoff"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 3
       }
     },
     {
@@ -193,12 +181,11 @@
       "noteEn": "To follow on site.",
       "noteEs": "Para seguir en obra.",
       "sheets": [
-        "g-go0-design",
-        "g-go0-start"
+        "g-go0-start",
+        "g-go0-floor"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 3
       }
     },
     {
@@ -210,11 +197,12 @@
       "noteEs": "Para seguir en obra.",
       "sheets": [
         "g-go1-panel",
-        "g-go1-stage2"
+        "g-go1-split",
+        "g-go1-stage2",
+        "g-go1-check"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 5
       }
     },
     {
@@ -226,11 +214,11 @@
       "noteEs": "Para seguir en obra.",
       "sheets": [
         "g-go2-boxes",
-        "g-go2-pull"
+        "g-go2-holes",
+        "g-go2-check"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 4
       }
     },
     {
@@ -242,13 +230,11 @@
       "noteEs": "Para seguir en obra.",
       "sheets": [
         "g-go3-plan",
-        "g-go3-corner",
-        "g-go3-sink",
+        "g-go3-boxes",
         "g-go3-pull"
       ],
       "pages": {
-        "en": 5,
-        "es": 5
+        "en": 4
       }
     },
     {
@@ -261,11 +247,12 @@
       "sheets": [
         "g-go4-plan",
         "g-go4-boxes",
-        "g-go4-pull"
+        "g-go4-attic",
+        "g-go4-runs",
+        "g-go4-check"
       ],
       "pages": {
-        "en": 4,
-        "es": 4
+        "en": 6
       }
     },
     {
@@ -278,12 +265,12 @@
       "sheets": [
         "g-go5-run",
         "g-go5-boxes",
+        "g-go5-ceiling",
         "g-go5-pull",
-        "g-go5-pendant"
+        "g-go5-check"
       ],
       "pages": {
-        "en": 5,
-        "es": 5
+        "en": 6
       }
     },
     {
@@ -294,11 +281,11 @@
       "noteEn": "To follow on site.",
       "noteEs": "Para seguir en obra.",
       "sheets": [
-        "g-go6-check"
+        "g-go6-check",
+        "g-go6-photos"
       ],
       "pages": {
-        "en": 2,
-        "es": 2
+        "en": 3
       }
     },
     {
@@ -309,11 +296,13 @@
       "noteEn": "To follow on site.",
       "noteEs": "Para seguir en obra.",
       "sheets": [
-        "g-go7-devices"
+        "g-go7-devices",
+        "g-go7-outlets",
+        "g-go7-lights",
+        "g-go7-test"
       ],
       "pages": {
-        "en": 2,
-        "es": 2
+        "en": 5
       }
     },
     {
@@ -325,16 +314,16 @@
       "noteEs": "Para seguir en obra.",
       "sheets": [
         "g-go8-models",
+        "g-go8-decided",
+        "g-go8-limits",
         "g-go8-takeoff"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 5
       }
     }
   ],
   "indexPages": {
-    "en": 1,
-    "es": 1
+    "en": 1
   }
 }

@@ -1025,7 +1025,8 @@
     return s1+s2+s3+s4;
   }
 
-  const API={FIELD,OWNER,GOES,builderGo0,builderPanel,builderFridge,builderSouth,guidedGo0,guidedPanel,guidedFridge,guidedSouth,builderWest,guidedWest,builderBeforeClose,guidedBeforeClose,builderDevices,guidedDevices,builderReference,guidedReference};
+  /* DECIDED, MODELS, PARTS and cableTakeoff are also read by guided.js for the Guided Plan end pages. */
+  const API={FIELD,OWNER,GOES,DECIDED,MODELS,PARTS,OWNER_SHORT,cableTakeoff,builderGo0,builderPanel,builderFridge,builderSouth,guidedGo0,guidedPanel,guidedFridge,guidedSouth,builderWest,guidedWest,builderBeforeClose,guidedBeforeClose,builderDevices,guidedDevices,builderReference,guidedReference};
   if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.KitchenGoes=API;
 })(typeof window==='undefined'?globalThis:window);
 

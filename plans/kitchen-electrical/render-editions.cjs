@@ -8,21 +8,24 @@ const T=require('./teaching.js');
 const root = __dirname;
 const data = JSON.parse(fs.readFileSync(path.join(root,'../../content/data/kitchen-electrical-plan-data.json')));
 const css = fs.readFileSync(path.join(root,'editions.css'),'utf8');
-function emit(product, lang, content){
+const guidedCss = fs.readFileSync(path.join(root,'guided.css'),'utf8');
+function emit(product, lang, content, sheetCss=css){
   const title = D.tx(lang, product==='builder'?'Kitchen electrical · Builder Plan':'Kitchen electrical · Guided Plan',product==='builder'?'Cocina · Plan de obra eléctrico':'Cocina · Plan guiado eléctrico');
   const other=lang==='es'?'en':'es';
   const nav='<a href="'+product+'-'+lang+'.pdf">PDF</a> · <a href="'+product+'-'+other+'.html">'+(other==='es'?'Español':'English')+'</a> · <a href="'+(product==='builder'?'diy':'builder')+'-'+lang+'.html">'+D.tx(lang,product==='builder'?'Guided Plan':'Builder Plan',product==='builder'?'Plan guiado':'Plan de obra')+'</a> · <a href="index.html?lang='+lang+'">'+D.tx(lang,'Interactive Plan','Plan interactivo')+'</a>';
   const vendorCss='<link rel="stylesheet" href="../vendor/u4-live-ai-widget.css"><link rel="stylesheet" href="../vendor/u4-pin-dragger.css">';
   const vendorJs='<script src="../vendor/u4-live-ai-widget.js"></script><script src="../vendor/u4-pin-dragger.js"></script>';
-  fs.writeFileSync(path.join(root,product+'-'+lang+'.html'),'<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+css+'</style>'+vendorCss+'<nav class="editionbar" aria-label="'+D.tx(lang,'Editions','Ediciones')+'">'+nav+'</nav><main>'+content+'</main>'+vendorJs+'</html>');
+  fs.writeFileSync(path.join(root,product+'-'+lang+'.html'),'<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+sheetCss+'</style>'+vendorCss+'<nav class="editionbar" aria-label="'+D.tx(lang,'Editions','Ediciones')+'">'+nav+'</nav><main>'+content+'</main>'+vendorJs+'</html>');
 }
 /* R14: one page group per crew part, in the approved order. English first: the Spanish editions are made
    from the fixed English at the owner's publish go, so only English is written here. Part 5 (kitchen lights) comes from go-lights.js, after the west range wall. */
 const G=require('./goes.js');
 const GL=require('./go-lights.js');
+/* The Guided Plan: crew task cards, one numbered action per drawing, in guided.js with its own guided.css. */
+const GV=require('./guided.js');
 for(const l of ['en']){
   B.resetSheets();emit('builder',l,G.builderGo0(data,l)+G.builderPanel(data,l)+G.builderFridge(data,l)+G.builderSouth(data,l)+G.builderWest(data,l)+GL.builderLights(data,l)+G.builderBeforeClose(data,l)+G.builderDevices(data,l)+G.builderReference(data,l));
-  B.resetSheets();emit('diy',l,G.guidedGo0(data,l)+G.guidedPanel(data,l)+G.guidedFridge(data,l)+G.guidedSouth(data,l)+G.guidedWest(data,l)+GL.guidedLights(data,l)+G.guidedBeforeClose(data,l)+G.guidedDevices(data,l)+G.guidedReference(data,l));
+  emit('diy',l,GV.guided(data,l),guidedCss);
 }
 
 // Embed only fields required by the drawings. Project status records and raw metadata stay out of the fallback.
