@@ -321,10 +321,10 @@
   {
     "key": "interactive-kitchen-electrical",
     "room": "kitchen",
-    "titleEn": "Kitchen Electrical Walk-In Play-by-Play (Rev R9 · Steps 1–6)",
-    "titleEs": "Guía Eléctrica Paso a Paso de Cocina (Rev R9 · Pasos 1–6)",
-    "noteEn": "Zero-context walk-in crew guide: where to stand, 0\" tape corners, bare-subfloor (+3/4\") box heights, #1–#9 wire pulls, and 6 open-wall photos.",
-    "noteEs": "Guía paso a paso en obra: dónde pararse, esquinas 0\", alturas desde subpiso (+3/4\"), tendidos #1–#9 y 6 fotos antes de cerrar.",
+    "titleEn": "REPLACED by Kitchen Electrical R14, do not use — Kitchen Electrical Walk-In Play-by-Play (Rev R9)",
+    "titleEs": "REEMPLAZADO por el eléctrico de cocina R14, no usar — Guía Eléctrica Paso a Paso de Cocina (Rev R9)",
+    "noteEn": "Old R9 walk-in guide. Use the Kitchen Electrical Guided Plan R14.",
+    "noteEs": "Guía R9 antigua. Use el Plan guiado eléctrico de cocina R14.",
     "docEn": "2026-11-20_Kitchen-Electrical-Interactive_EN",
     "docEs": "2026-11-20_Kitchen-Electrical-Interactive_ES",
     "aliases": [
@@ -333,8 +333,8 @@
       "plano electrico cocina",
       "электрика кухни"
     ],
-    "titleRu": "Пошаговый план электрики кухни (Ред. R9 · Шаги 1–6)",
-    "noteRu": "Пошаговое руководство на объекте: откуда мерить 0\", высоты от чернового пола (+3/4\"), протяжка линий #1, #2, #4–#9 и 6 фото.",
+    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Пошаговый план электрики кухни (Ред. R9)",
+    "noteRu": "Старое руководство R9. Используйте пошаговый электроплан кухни R14.",
     "docRu": "2026-11-20_Kitchen-Electrical-Interactive_RU"
   },
   {
