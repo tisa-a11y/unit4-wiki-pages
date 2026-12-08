@@ -434,9 +434,9 @@
         "breaker_type": "Dual-Function AFCI/GFCI at Panel",
         "eaton_cat": "BRN120A1CS",
         "cable": "12/2 Cu Yellow",
-        "serves_en": "Haier 28\" Fridge REF-1 @ 68\" N, 15\" AFF — 15A White TR Recessed Duplex (CEC/NEC 210.21(B)(3)) or 20A Single Recessed (5-20R)",
-        "serves_es": "Refrigerador Haier 28\" REF-1 @ 68\" N, 15\" AFF — Doble Empotrado 15A TR Blanco (210.21(B)(3)) o Sencillo 20A (5-20R)",
-        "serves_ru": "Холодильник Haier 28\" REF-1 @ 68\" С, 15\" AFF — двойная утопленная 15А TR (210.21(B)(3)) или одиночная 20А (5-20R)"
+        "serves_en": "Haier 28\" fridge REF-1 @ 78\" N of the SE corner, 44\" AFF: flush 1-gang box, plain 20A TR receptacle; the plug sits in the 2\" back clearance; protected by the dual-function breaker",
+        "serves_es": "Refrigerador Haier 28\" REF-1 @ 78\" N de la esquina SE, 44\" AFF: caja sencilla al ras, contacto TR 20A; el enchufe queda en el espacio trasero de 2\"; protegido por el interruptor de doble función",
+        "serves_ru": "Холодильник Haier 28\" REF-1 @ 78\" С от угла SE, 44\" AFF: одинарная коробка заподлицо, розетка 20А TR; защита двухфункциональным автоматом"
       },
       {
         "space": 3,
@@ -461,7 +461,7 @@
         "breaker_type": "AFCI-Only + Under-Sink 20A Slim GFCI (LINE-only)",
         "eaton_cat": "BRN120AFCS",
         "cable": "12/2 Cu Yellow",
-        "serves_en": "24\" Finished-Front Dishwasher (Under-Sink 2-Gang LEFT yoke @ 76\" W*, 14\" AFF, separate neutral)",
+        "serves_en": "24\" Finished-Front Dishwasher (Under-Sink 2-Gang LEFT yoke @ 76\" W*, 15\" AFF, separate neutral)",
         "serves_es": "Lavavajillas 24\" Frente Terminado (Caja Doble Bajo Tarja IZQ. @ 76\" O*, 14\" AFF, neutro separado)",
         "serves_ru": "Посудомойка 24\" (левый суппорт двойной коробки под мойкой @ 76\" З*, 14\" AFF, отд. нейтраль)"
       },
@@ -475,7 +475,7 @@
         "breaker_type": "AFCI-Only + Under-Sink 15A (5-15R) Slim GFCI (LINE-only)",
         "eaton_cat": "BRN115AFCS",
         "cable": "14/2 Cu White",
-        "serves_en": "Garbage Disposal (Under-Sink 2-Gang RIGHT yoke @ 76\" W*, 14\" AFF + Air Button @ 90\" W*)",
+        "serves_en": "Garbage Disposal (Under-Sink 2-Gang RIGHT yoke @ 76\" W*, 15\" AFF + Air Button @ 90\" W*)",
         "serves_es": "Triturador (Caja Doble Bajo Tarja DER. @ 76\" O*, 14\" AFF + Botón Aire @ 90\" O*)",
         "serves_ru": "Измельчитель (правый суппорт под мойкой @ 76\" З*, 14\" AFF + пневмокнопка @ 90\" З*)"
       },
@@ -712,7 +712,7 @@
         15,
         16
       ],
-      "note": "Owner electrical team pulls and labels 36 in coils for Spaces #1, #2, #4–#10, #13–#14, and #17 (14 circuits total: 12 owner-scope plus 2 heating-scope circuits on Spaces #15–#16, with 6 spares on #3, #11, #12, #18–#20; Zero smoke-alarm or low-voltage breakers [RUL-20261207-18, -19])."
+      "note": "Owner electrical team pulls and labels 36 in coils for Spaces #1 to #8 (kitchen) and #11 to #14 (stage 2): 12 owner-scope circuits. Spaces #9 and #10 are the heating contractor's (attic furnace and attic service outlet). Spaces #15 to #20 are open spares. No smoke-alarm or low-voltage breakers."
     }
   },
   "kitchen_devices": [
@@ -1584,7 +1584,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 6, across the attic with them, then down inside the chimney cover (keeping the duct strip clear) to HD-1, the flush 1-gang 2x3 box already installed at 35-1/4 in from the south step, 84-1/2 in AFF. One unbroken cable, no attic splices. Arc-fault breaker with a handle lock. Circuit 3 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
+      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 6, across the attic with them, then down inside the chimney cover (keeping the duct strip clear) to HD-1, the flush 1-gang 2x3 box already installed at 35-1/4 in from the south step, 84-1/2 in AFF. One unbroken cable, no attic splices. AFCI breaker with a handle lock. Circuit 3 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
       "es": "Línea dedicada 14/2 Blanco: sube directo por la parte alta del Subtablero del comedor al ático, cruza hasta el punto sobre la caja de la campana y baja dentro de la chimenea (dejando libre la franja del ducto) a HD-1, la caja sencilla 2x3 ya instalada a 35-1/4 pulg. del entrante sur, a 84-1/2 pulg. Un solo cable continuo, sin empalmes en el ático. Interruptor de falla de arco con bloqueo. El cable B del circuito 3 y los circuitos 6 y 7 salen juntos por la parte alta del tablero por un troquel (conector listado para tres cables, o dos troqueles contiguos si es para dos) y un orificio en la solera para los tres, sellado con sellador cortafuego después del tendido, y siguen juntos por el ático hasta que cada uno baja por su propio hueco.",
       "waypoints": [
         [
@@ -2059,7 +2059,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 6, across the attic with them, then down inside the chimney cover (keeping the duct strip clear) to HD-1, the flush 1-gang 2x3 box already installed at 35-1/4 in from the south step, 84-1/2 in AFF. One unbroken cable, no attic splices. Arc-fault breaker with a handle lock. Circuit 3 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
+      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 6, across the attic with them, then down inside the chimney cover (keeping the duct strip clear) to HD-1, the flush 1-gang 2x3 box already installed at 35-1/4 in from the south step, 84-1/2 in AFF. One unbroken cable, no attic splices. AFCI breaker with a handle lock. Circuit 3 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
       "es": "Línea dedicada 14/2 Blanco: sube directo por la parte alta del Subtablero del comedor al ático, cruza hasta el punto sobre la caja de la campana y baja dentro de la chimenea (dejando libre la franja del ducto) a HD-1, la caja sencilla 2x3 ya instalada a 35-1/4 pulg. del entrante sur, a 84-1/2 pulg. Un solo cable continuo, sin empalmes en el ático. Interruptor de falla de arco con bloqueo. El cable B del circuito 3 y los circuitos 6 y 7 salen juntos por la parte alta del tablero por un troquel (conector listado para tres cables, o dos troqueles contiguos si es para dos) y un orificio en la solera para los tres, sellado con sellador cortafuego después del tendido, y siguen juntos por el ático hasta que cada uno baja por su propio hueco.",
       "waypoints": [
         [

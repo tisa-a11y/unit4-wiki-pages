@@ -5,6 +5,11 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-08 — Kitchen electrical R14 by crew go: go 4 west range wall, English (staged, local commit, not pushed)
+- **What:** go 4 page group (Builder 4 pages, Guided 3): range wall elevation with the zero stated, a placement row for every box including the existing hood box and the future range box, circuit 3 split from the range wall, attic diagonal with no attic box or splice, bundling check, range protection as two options, step-wall outlet choice. Fixes to go 0 to go 3: under-sink box 15 in start, 14 to 20 in range, no code claim; pipe vertical only; photo labels; plain Guided cable labels; splice how-to cut. Data: stale panel slot notes fixed; "AFCI" wording. Goes renumbered: go 5 kitchen lights (separate pages), 6 before close, 7 devices, 8 decisions and models.
+- **Why:** coordinator relays of owner rulings, 2026-12-08 (go 4 scope, checklist G2-1 to G2-7, assume splicing knowledge, under-sink box final).
+- **Bead:** unit4-3d4. **SHA:** the commit that contains this entry.
+
 ## 2026-12-08 — Kitchen electrical R14 by crew go: go 0 to go 3, English (staged, local commit, not pushed)
 - **What:** Builder and Guided Plans rebuilt as one page group per crew go in the owner's order: go 0 start, go 1 Dining Subpanel, go 2 fridge wall, go 3 south wall (sink). Builder 11 pages, Guided 10, one sheet per page. Field decisions each with range, limits and source, start and who; counter outlets measured from the counter (8 in, range 6 to 12 in); circuits 1 and 2 in their own holes at 24 to 34 in; circuit 3 split drawn in the panel; one shared corner page; future range wires later through a spare EMT, never Romex. New source `plans/kitchen-electrical/goes.js`; print rules scoped to `.sheet.go`.
 - **Why:** owner rulings relayed by the coordinator, 2026-12-08 (segment order, subpanel first, heights, ranges, future range in the spare conduit).

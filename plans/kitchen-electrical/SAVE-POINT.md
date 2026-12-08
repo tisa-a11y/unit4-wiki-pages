@@ -1,6 +1,21 @@
 # Kitchen electrical plan: save point
 
-## Current state: R14 restructured by crew go, go 0 to go 3 (2026-12-08, English only, staged, local commit, not pushed)
+## Current state: R14 by crew go, go 0 to go 4 (2026-12-08, English only, staged, local commit, not pushed)
+
+Go 4, the west range wall, added on top of go 0 to go 3, with the oversight fixes to go 0 to go 3. Order now (coordinator, 2026-12-08): go 0 start, go 1 Dining Subpanel, go 2 fridge wall, go 3 south wall (sink), go 4 west range wall, go 5 kitchen lights (separate pages, another session), go 6 before the walls close, go 7 devices after close-in, go 8 decisions, models and manuals, cable takeoff.
+
+| Edition | PDF | Pages | Per go |
+|---|---|---|---|
+| Builder Plan, English | `builder-en.pdf` | 15 | go 0: 1-2 · go 1: 3-5 · go 2: 6-7 · go 3: 8-11 · go 4: 12-15 |
+| Guided Plan, English | `diy-en.pdf` | 13 | go 0: 1-2 · go 1: 3-4 · go 2: 5-6 · go 3: 7-10 · go 4: 11-13 |
+
+Go 4 carries: the west wall elevation facing west (zero stated: north of the south step corner, the south end of the 66 1/4 in range bay) with every box band; a placement row for West 1, West 2, the right-base cabinet box, the range outlet (plug and gas shutoff fit in the Viking pocket), the existing hood box (35 1/4 in = hood centerline 33 in + 2 1/4 in, same zero) and the future range box on empty 1 in EMT; the circuit 3 split seen from the range wall; an attic view with the drilled diagonal (no attic box, no splice); the bundling check (six wires at 80%: 12 AWG 24 A, 14 AWG 20 A); range protection drawn as two options, suggested start (a); the step-wall outlet as an owner choice; field decisions with range, limits, start and who.
+
+Fixes to go 0 to go 3 in the same commit: under-sink box start 15 in, range 14 to 20 in, inside the sink base, never behind the dishwasher, no code claim (every "GFCI buttons 15 to 48 in" line removed, also in `artwork.js`); pipe drawn vertical only at about 20 in, "identify on site"; photo labels beside their circles; Guided cable chips read "yellow 12/2 cable (20 A)" / "white 14/2 cable (15 A)" (Cu NM-B on the Builder Plan only); splice how-to and basic wiring lines cut. Data fixes: fridge slot note (78 in N, 44 in, flush), under-sink slot notes 15 in, trade-scope note renumbered to the current panel, "Arc-fault" to "AFCI".
+
+Checks on this commit: check_print_sheets PASS (0) on both English files; figure check 0 issues on both (min figure text 8.39 pt); `fast_preflight.py` ok (35 scripts); the four test files OK (37 tests, 8 skipped: live-service and SMB checks gated by environment). Every go 4 page rendered and looked at.
+
+## Earlier state: R14 restructured by crew go, go 0 to go 3 (commit 3983ac3, superseded by the section above)
 
 Author: root subagent (Claude Opus 5.5). Branch `root/kitchen-electrical-r14-20261208`, on top of `ec6d63b`. Stop point set by the coordinator: go 0, the Dining Subpanel and the first two wall segments; the rest waits for oversight.
 
