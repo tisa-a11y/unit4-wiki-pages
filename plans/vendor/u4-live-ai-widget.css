@@ -122,7 +122,7 @@ html[data-theme="dark"] .u4-lai-badge {
   bottom: 16px;
   width: min(400px, calc(100vw - 24px));
   max-height: min(620px, calc(100vh - 32px));
-  z-index: 95;
+  z-index: 98;
   background: var(--panel, #ffffff);
   color: var(--fg, #1d2326);
   border: 1px solid var(--line, #d9dedc);

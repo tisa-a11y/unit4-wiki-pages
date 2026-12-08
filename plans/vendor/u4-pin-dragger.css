@@ -224,7 +224,7 @@ body.u4-mode-human .u4-pin-host-surface {
 .u4-pin-pop {
   grid-column: 1 / -1;
   position: relative;
-  z-index: 35;
+  z-index: 96;
   width: 100%;
   max-width: 100%;
   margin: 8px 0 10px;
@@ -241,7 +241,16 @@ body.u4-mode-human .u4-pin-host-surface {
   pointer-events: auto;
 }
 
+/* Step idle floating pills out of the way while a pin popover or Live AI dialog is actively open */
+body:has(.u4-pin-pop:not([hidden])) .u4-pin-float-pill,
+body:has(.u4-live-ai-root[data-open="true"]) .u4-pin-float-pill {
+  display: none !important;
+}
+
 @media (max-width: 560px) {
+  body:has(.u4-pin-pop:not([hidden])) .u4-lai-dock {
+    display: none !important;
+  }
   .u4-pin-pop {
     padding: 9px 10px;
     margin-bottom: 62px;

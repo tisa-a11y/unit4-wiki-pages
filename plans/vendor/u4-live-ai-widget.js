@@ -15,6 +15,7 @@
   var PLAN_EDITS_ORIGIN = "https://mac-mini.tailcf4007.ts.net:8444";
   var VOICE_TOKEN_URL = BACKEND_ORIGIN + "/api/unit4/voice-token";
   var KNOWLEDGE_URL = BACKEND_ORIGIN + "/api/unit4/knowledge";
+  var SPECIALIST_URL = BACKEND_ORIGIN + "/api/unit4/specialist-support";
   var PM_STANDUP_URL = BACKEND_ORIGIN + "/api/unit4/pm-standup";
   var INTAKE_URL = BACKEND_ORIGIN + "/api/unit4/wiki-intake";
   var INTAKE_FALLBACK_URL = BACKEND_ORIGIN + "/api/unit4/intake";
@@ -239,17 +240,17 @@
 
   function greetingText() {
     return L(
-      "Hi! Ask me anything about this plan or tap Voice for hands-free help.",
-      "¡Hola! Pregúntame sobre este plano o toca Voz para hablar manos libres.",
-      "Здравствуйте! Задайте вопрос по этому плану или нажмите «Голос» для громкой связи."
+      "🎙 Tap Live Voice above to talk hands-free about this plan — or type a question below.",
+      "🎙 Toca Voz en Vivo arriba para hablar manos libres sobre este plano — o escribe tu pregunta abajo.",
+      "🎙 Нажмите «Живой Голос» вверху для громкой связи по этому плану — или введите вопрос ниже."
     );
   }
 
   function idleStatusText() {
     return L(
-      "Ready · Tap Voice to talk live.",
-      "Listo · Toca Voz para hablar en vivo.",
-      "Готов · Нажмите «Голос» для живого общения."
+      "🎙 Live Voice ready · Tap Live Voice to talk hands-free.",
+      "🎙 Voz en Vivo lista · Toca Voz en Vivo para hablar.",
+      "🎙 Готов · Нажмите «Живой Голос» для живого общения."
     );
   }
 
@@ -288,16 +289,16 @@
     }
     if (mini) mini.hidden = !state.liveActive || state.open;
     if (pill) pill.setAttribute("aria-expanded", state.open ? "true" : "false");
-    if (pillLbl) pillLbl.textContent = L("AI Helper / Voice", "Ayuda IA / Voz", "Голосовой ИИ");
-    if (badge) badge.textContent = state.liveConnecting ? "..." : L("ASK", "CHAT", "ЧАТ");
-    if (titleEl) titleEl.textContent = L("Live AI · Unit 4", "Guía IA · Unidad 4", "Голосовой ИИ · Кв. 4");
+    if (pillLbl) pillLbl.textContent = L("Live Voice / AI", "Voz en Vivo / IA", "Живой Голос / ИИ");
+    if (badge) badge.textContent = state.liveConnecting ? "..." : (state.liveActive ? "LIVE" : L("VOICE", "VOZ", "ГОЛОС"));
+    if (titleEl) titleEl.textContent = L("Live Voice & AI · Unit 4", "Voz en Vivo e IA · Unidad 4", "Живой Голос и ИИ · Кв. 4");
     if (closeBtn) closeBtn.setAttribute("aria-label", L("Close AI Helper", "Cerrar ayuda IA", "Закрыть ИИ-помощник"));
 
     if (voiceBtn) {
       voiceBtn.setAttribute("aria-pressed", state.liveActive ? "true" : "false");
       voiceBtn.textContent = state.liveConnecting
         ? L("Connecting...", "Conectando...", "Подключение…")
-        : (state.liveActive ? L("End", "Detener", "Стоп") : L("Voice", "Voz", "Голос"));
+        : (state.liveActive ? L("End", "Detener", "Стоп") : L("🎙 Live Voice", "🎙 Voz en Vivo", "🎙 Живой Голос"));
     }
     if (muteBtn) {
       muteBtn.hidden = !state.liveActive;
@@ -561,6 +562,217 @@
   // page's actual controllers, and the same list drives declaration and dispatch.
   var WIKI_SHELL_ONLY_TOOLS = ["open_document", "focus_section", "go_to_document_page", "load_pm_skill", "apply_pm_action"];
 
+  function cleanContainerTextAndSvgCallouts(container, maxLen) {
+    if (!container) return "";
+    var clone = container.cloneNode(true);
+    Array.prototype.slice.call(clone.querySelectorAll(
+      ".u4-pin-bar, .u4-pin-pop, .u4-pin-toast, #u4PinFloatingPill, .u4-live-ai-root, script, style"
+    )).forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+    var svgLabels = [];
+    var seenSvg = {};
+    Array.prototype.slice.call(clone.querySelectorAll("svg text, svg title")).forEach(function (t) {
+      var s = String(t.textContent || "").replace(/\s+/g, " ").trim();
+      if (s && s.length >= 2 && !seenSvg[s]) {
+        seenSvg[s] = true;
+        svgLabels.push(s);
+      }
+    });
+    Array.prototype.slice.call(clone.querySelectorAll("svg")).forEach(function (sv) {
+      if (sv.parentNode) sv.parentNode.removeChild(sv);
+    });
+    var prose = String(clone.textContent || "").replace(/\s+/g, " ").trim();
+    var combined = prose;
+    if (svgLabels.length) {
+      combined = (prose ? (prose + " | Drawing callouts: ") : "Drawing callouts: ") + svgLabels.join(" · ");
+    }
+    return combined.slice(0, maxLen || 5200);
+  }
+
+  function extractVisiblePlanScreenText(maxChars) {
+    var limit = maxChars || 5200;
+    if (typeof document === "undefined" || !document.body) return "";
+    var candidates = Array.prototype.slice.call(document.querySelectorAll(
+      "section.sheet, .sheet-page, .pk-cover, .u4h-step-card, .u4b-card, section"
+    )).filter(function (el) {
+      if (!el || el.hidden || el.closest("[hidden], .u4-live-ai-root, .u4-pin-bar, .u4-pin-pop")) return false;
+      if (el.tagName === "SECTION" && !el.classList.contains("sheet") && el.querySelector("section.sheet, .sheet-page")) return false;
+      return true;
+    });
+    var rawSecs = candidates.filter(function (el) {
+      return !candidates.some(function (other) { return other !== el && other.contains(el); });
+    });
+    if (!rawSecs.length) {
+      var rootEl = document.getElementById("u4hBody") || document.querySelector("main") || document.body;
+      return cleanContainerTextAndSvgCallouts(rootEl, limit);
+    }
+    var vh = (typeof window !== "undefined" && window.innerHeight) ? window.innerHeight : 844;
+    var scored = rawSecs.map(function (el, idx) {
+      var r = el.getBoundingClientRect();
+      var overlap = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+      var dist = r.bottom < 0 ? (-r.bottom) : (r.top > vh ? (r.top - vh) : 0);
+      return { el: el, idx: idx, overlap: overlap, dist: dist, height: r.height };
+    }).filter(function (it) { return it.height > 16; });
+    scored.sort(function (a, b) {
+      var aVis = a.overlap > 24 ? 1 : 0;
+      var bVis = b.overlap > 24 ? 1 : 0;
+      if (aVis !== bVis) return bVis - aVis;
+      if (aVis && Math.abs(b.overlap - a.overlap) > 40) return b.overlap - a.overlap;
+      if (!aVis && Math.abs(a.dist - b.dist) > 40) return a.dist - b.dist;
+      return a.idx - b.idx;
+    });
+    var chunks = [];
+    var used = 0;
+    for (var i = 0; i < scored.length && used < limit - 120; i++) {
+      var secEl = scored[i].el;
+      var secTag = secEl.id ? ("[" + secEl.id + "] ") : "";
+      var txt = cleanContainerTextAndSvgCallouts(secEl, limit - used - secTag.length);
+      if (txt) {
+        var entry = secTag + txt;
+        chunks.push(entry);
+        used += entry.length + 3;
+      }
+    }
+    return chunks.join(" \n ").slice(0, limit);
+  }
+
+  function captureStaticPlanSnapshot(opts) {
+    opts = opts || {};
+    if (window.U4PlanNav && typeof window.U4PlanNav.captureActivePlanSnapshot === "function") {
+      return window.U4PlanNav.captureActivePlanSnapshot(opts);
+    }
+    var vh = (typeof window !== "undefined" && window.innerHeight) ? window.innerHeight : 844;
+    var svgs = Array.prototype.slice.call(document.querySelectorAll("svg")).filter(function (s) {
+      if (!s || s.closest(".u4-live-ai-root, .u4-pin-bar, .u4-pin-pop, #u4PinFloatingPill")) return false;
+      var r = s.getBoundingClientRect();
+      return r.width >= 60 && r.height >= 60;
+    });
+    var bestSvg = null;
+    var bestScore = -1e9;
+    svgs.forEach(function (s) {
+      var r = s.getBoundingClientRect();
+      var overlap = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+      var score = overlap * 10 + Math.min(400, r.width) - (overlap === 0 ? Math.abs(r.top) : 0);
+      if (score > bestScore) { bestScore = score; bestSvg = s; }
+    });
+    var secHeading = "";
+    if (bestSvg) {
+      var hostSec = bestSvg.closest("section.sheet, .sheet-page, .pk-cover, section");
+      var hEl = hostSec ? hostSec.querySelector("h1, h2, h3") : null;
+      if (hEl) secHeading = String(hEl.textContent || "").replace(/\s+/g, " ").trim();
+    }
+    var label = opts.label || ((cfg.titleEn || cfg.planId) + (secHeading ? (" — " + secHeading) : ""));
+
+    return new Promise(function (resolve) {
+      function fallbackSummaryCanvas() {
+        var c = document.createElement("canvas");
+        c.width = 800;
+        c.height = 420;
+        var ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = "#1f5f7a";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(12, 12, c.width - 24, c.height - 24);
+        ctx.fillStyle = "#1d2326";
+        ctx.font = "bold 22px sans-serif";
+        ctx.fillText(String(label || "Unit 4 Plan Sheet").slice(0, 64), 32, 64);
+        ctx.font = "15px sans-serif";
+        ctx.fillStyle = "#3f4a4e";
+        var snip = extractVisiblePlanScreenText(320);
+        ctx.fillText(snip.slice(0, 92), 32, 112);
+        if (snip.length > 92) ctx.fillText(snip.slice(92, 184), 32, 140);
+        if (snip.length > 184) ctx.fillText(snip.slice(184, 276), 32, 168);
+        var dataUrl = c.toDataURL("image/jpeg", 0.85);
+        resolve({
+          ok: true, synthetic: true, dataUrl: dataUrl, base64: dataUrl.split(",")[1] || "", mimeType: "image/jpeg",
+          width: c.width, height: c.height, planId: cfg.planId, step: "", wall: secHeading, label: label
+        });
+      }
+
+      if (!bestSvg) {
+        fallbackSummaryCanvas();
+        return;
+      }
+      try {
+        var svgRectInit = bestSvg.getBoundingClientRect();
+        var vb = bestSvg.viewBox && bestSvg.viewBox.baseVal;
+        var vbW = (vb && vb.width) ? vb.width : (svgRectInit.width || 640);
+        var vbH = (vb && vb.height) ? vb.height : (svgRectInit.height || 420);
+        var outW = Math.min(1200, Math.max(640, Math.round(vbW * 1.6)));
+        var outH = Math.max(320, Math.round((outW / Math.max(1, vbW)) * vbH));
+        if (outH > 1600) {
+          var scaleDown = 1600 / outH;
+          outH = 1600;
+          outW = Math.max(320, Math.round(outW * scaleDown));
+        }
+
+        var clone = bestSvg.cloneNode(true);
+        clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        clone.setAttribute("width", String(outW));
+        clone.setAttribute("height", String(outH));
+        if (!clone.getAttribute("viewBox")) clone.setAttribute("viewBox", "0 0 " + vbW + " " + vbH);
+        var pageCss = Array.prototype.slice.call(document.querySelectorAll("style")).map(function (st) {
+          return st.textContent || "";
+        }).join("\n");
+        var styleEl = document.createElementNS("http://www.w3.org/2000/svg", "style");
+        styleEl.textContent = pageCss + "\ntext{font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,Arial,sans-serif;}";
+        clone.insertBefore(styleEl, clone.firstChild);
+
+        var xml = new XMLSerializer().serializeToString(clone);
+        var svgDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+        var img = new Image();
+        img.onload = function () {
+          try {
+            var svgRect = bestSvg.getBoundingClientRect();
+            var canvas = document.createElement("canvas");
+            canvas.width = outW;
+            canvas.height = outH;
+            var ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, outW, outH);
+            ctx.drawImage(img, 0, 0, outW, outH);
+            Array.prototype.slice.call(document.querySelectorAll(".u4-pin-dot")).forEach(function (dot, idx) {
+              var dr = dot.getBoundingClientRect();
+              var cxClient = dr.left + dr.width * 0.5;
+              var cyClient = dr.top + dr.height * 0.5;
+              if (svgRect.width > 0 && svgRect.height > 0 &&
+                  cxClient >= svgRect.left && cxClient <= svgRect.right &&
+                  cyClient >= svgRect.top && cyClient <= svgRect.bottom) {
+                var px = ((cxClient - svgRect.left) / svgRect.width) * outW;
+                var py = ((cyClient - svgRect.top) / svgRect.height) * outH;
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(px, py, 14, 0, Math.PI * 2);
+                ctx.fillStyle = "#c0392b";
+                ctx.fill();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = "#ffffff";
+                ctx.stroke();
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 12px sans-serif";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText(String(idx + 1), px, py + 0.5);
+                ctx.restore();
+              }
+            });
+            var dataUrl = canvas.toDataURL("image/jpeg", 0.86);
+            resolve({
+              ok: true, dataUrl: dataUrl, base64: dataUrl.split(",")[1] || "", mimeType: "image/jpeg",
+              width: outW, height: outH, planId: cfg.planId, step: "", wall: secHeading, label: label
+            });
+          } catch (_) {
+            fallbackSummaryCanvas();
+          }
+        };
+        img.onerror = function () { fallbackSummaryCanvas(); };
+        img.src = svgDataUrl;
+      } catch (_) {
+        fallbackSummaryCanvas();
+      }
+    });
+  }
+
   function standaloneCapabilities() {
     var pc = window.U4PlanControl || {};
     var nav = window.U4PlanNav || {};
@@ -573,7 +785,9 @@
     ];
     if (typeof pc.showView === "function" || typeof nav.planUrl === "function" || typeof zp.setPrimaryZoom === "function") caps.push("show_plan_view");
     if (typeof pc.applyChange === "function" || typeof zp.setPrimaryZoom === "function") caps.push("update_plan_state");
-    if (typeof nav.captureActivePlanSnapshot === "function") caps.push("capture_screen_snapshot", "capture_snapshot");
+    if (typeof document !== "undefined" || typeof nav.captureActivePlanSnapshot === "function") {
+      caps.push("capture_screen_snapshot", "capture_snapshot");
+    }
     return caps;
   }
 
@@ -682,15 +896,15 @@
           respObj = unsupportedResult(name, "This page cannot change that plan state; only zoom works here. Say so; do not report it as done.");
         }
       } else if (name === "capture_screen_snapshot" || name === "capture_snapshot") {
-        if (window.U4PlanNav && typeof window.U4PlanNav.captureActivePlanSnapshot === "function") {
-          var snap = await window.U4PlanNav.captureActivePlanSnapshot(args);
+        var snap = await captureStaticPlanSnapshot(args);
+        if (snap && snap.base64 && snap.base64.length > 100) {
           appendSnapshotCard(snap.dataUrl, snap.label);
-          if (ws && ws.readyState === WebSocket.OPEN && snap.base64) {
+          if (ws && ws.readyState === WebSocket.OPEN) {
             ws.send(JSON.stringify({
               realtimeInput: { video: { mimeType: snap.mimeType || "image/jpeg", data: snap.base64 } }
             }));
           }
-          respObj = { ok: true, captured: true, label: snap.label, planId: snap.planId, step: snap.step, wall: snap.wall, width: snap.width, height: snap.height };
+          respObj = { ok: true, captured: true, synthetic: Boolean(snap.synthetic), label: snap.label, planId: snap.planId || cfg.planId, step: snap.step || "", wall: snap.wall || "", width: snap.width, height: snap.height };
         } else {
           respObj = { ok: false, error: "snapshot_unavailable" };
         }
@@ -701,8 +915,9 @@
         var kRes = await fetch(KNOWLEDGE_URL + "?q=" + encodeURIComponent(q) + "&room=" + encodeURIComponent(r) + "&scope=" + encodeURIComponent(scScope));
         if (kRes.ok) {
           var kJson = await kRes.json();
-          var kHits = ((kJson && kJson.results) || []).slice(0, 4).map(function (it) {
-            return { id: it.id, room: it.room, title: it.title, excerpt: String(it.excerpt || "").slice(0, 900) };
+          var kHits = ((kJson && (kJson.results || kJson.matches)) || []).slice(0, 5).map(function (it) {
+            var snip = String(it.snippet || it.excerpt || "").slice(0, 1100);
+            return { id: it.id, room: it.room, title: it.title, snippet: snip, excerpt: snip };
           });
           respObj = { ok: true, count: kHits.length, results: kHits };
         } else {
@@ -750,8 +965,13 @@
         setTimeout(function () { window.location.href = "../../index.html?lang=" + encodeURIComponent(state.lang) + "#" + encodeURIComponent(dr); }, 250);
         respObj = { ok: true, navigatingToRoom: dr };
       } else if (name === "read_active_document") {
-        var mEl = document.querySelector("main") || document.body;
-        respObj = { ok: true, context: buildSingleLangContext(), screenText: String((mEl && mEl.innerText) || "").replace(/\s+/g, " ").slice(0, 2000) };
+        respObj = {
+          ok: true,
+          planId: cfg.planId,
+          room: cfg.room,
+          context: buildSingleLangContext(),
+          screenText: extractVisiblePlanScreenText(5200)
+        };
       } else if (name === "fill_draft_note") {
         state.noteMode = true;
         syncUi();
@@ -823,7 +1043,7 @@
         fetch(VOICE_TOKEN_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ room: cfg.room, uiLanguage: state.lang, speechLocale: speechLocale })
+          body: JSON.stringify({ room: cfg.room, planId: cfg.planId, uiLanguage: state.lang, speechLocale: speechLocale })
         }).then(function (r) {
           return r.json().catch(function () { return null; }).then(function (d) { return { ok: r.ok, status: r.status, data: d }; });
         }),
@@ -893,7 +1113,10 @@
           await wireMicCapture(state.audioCtx, stream, ws, function () { return setupDone; });
 
           var liveBrief = await fetchLiveProjectGrounding();
-          var fullCtx = buildSingleLangContext() + (liveBrief ? ("\n" + liveBrief) : "");
+          var visibleSheet = extractVisiblePlanScreenText(2200);
+          var fullCtx = buildSingleLangContext() +
+            (visibleSheet ? ("\nVisible sheet on screen:\n" + visibleSheet) : "") +
+            (liveBrief ? ("\n" + liveBrief) : "");
           var ctxPrompt = isRu()
             ? ("Контекст активного плана и to-triage (отвечай только на русском языке ru-RU в 1–2 коротких рабочих фразах, без цен и закрытых данных): " +
                 fullCtx + (initialPrompt ? ("\nВопрос: " + initialPrompt) : ""))
@@ -1068,7 +1291,8 @@
     appendMsg("user", text);
 
     if (state.liveActive && state.ws && state.ws.readyState === WebSocket.OPEN) {
-      var parts = [{ text: buildSingleLangContext() + "\n" + text }];
+      var visLive = extractVisiblePlanScreenText(1800);
+      var parts = [{ text: buildSingleLangContext() + (visLive ? ("\nVisible sheet on screen:\n" + visLive) : "") + "\n" + text }];
       if (state.stagedPhoto && state.stagedPhoto.base64) {
         parts.push({ inlineData: { mimeType: state.stagedPhoto.mime || "image/jpeg", data: state.stagedPhoto.base64 } });
         clearStagedPhoto();
@@ -1079,8 +1303,49 @@
       return;
     }
 
-    setStatus(L("Searching live plan, STATUS-NOW & to-triage...", "Consultando plano en vivo, STATUS-NOW y to-triage...", "Поиск по плану, STATUS-NOW и to-triage…"));
+    setStatus(L("Asking Unit 4 AI Specialist...", "Consultando especialista IA Unidad 4...", "Запрос к ИИ-специалисту Кв. 4…"));
     try {
+      var ctrlNow = currentPlanState() || {};
+      var visCtx = extractVisiblePlanScreenText(2600);
+      var sentPhoto = state.stagedPhoto;
+      var specBody = {
+        question: text,
+        room: cfg.room,
+        planId: cfg.planId,
+        step: String(ctrlNow.step || ctrlNow.pbpStep || ""),
+        uiLanguage: state.lang,
+        contextSummary: ((visCtx ? ("Visible sheet on screen:\n" + visCtx + "\n") : "") + buildSingleLangContext().slice(0, 1600)).slice(0, 4200)
+      };
+      if (sentPhoto && sentPhoto.dataUrl) {
+        specBody.photo = {
+          name: sentPhoto.name || "site-photo.jpg",
+          mimeType: sentPhoto.mime || "image/jpeg",
+          dataUrl: sentPhoto.dataUrl
+        };
+      }
+      var spCtl = new AbortController();
+      var spTimer = setTimeout(function () { spCtl.abort(); }, 13500);
+      var spData = null;
+      try {
+        var spRes = await fetch(SPECIALIST_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(specBody),
+          signal: spCtl.signal
+        }).catch(function () { return null; });
+        if (spRes && spRes.ok) {
+          spData = await spRes.json().catch(function () { return null; });
+        }
+      } finally {
+        clearTimeout(spTimer);
+      }
+      if (spData && spData.ok && spData.answer) {
+        if (sentPhoto && state.stagedPhoto === sentPhoto) clearStagedPhoto();
+        appendMsg("ai", String(spData.answer).trim());
+        setStatus(L("Ready · Tap 🎙 Live Voice for hands-free or 📝 to save to to-triage.", "Listo · Toca 🎙 Voz en Vivo o 📝 para guardar en to-triage.", "Готов · Нажмите «🎙 Живой Голос» или 📝 для записи в to-triage."));
+        return;
+      }
+
       var ctl = new AbortController();
       var timer = setTimeout(function () { ctl.abort(); }, 1600);
       var url = KNOWLEDGE_URL + "?q=" + encodeURIComponent(text) + "&room=" + encodeURIComponent(cfg.room) + "&scope=all";
@@ -1097,8 +1362,8 @@
       if (hits.length) {
         hits.slice(0, 3).forEach(function (h) {
           var t = h.title || h.heading || h.id || "";
-          var s = h.excerpt || h.snippet || h.summary || h.content || "";
-          outBlocks.push((t ? "• " + t + ": " : "• ") + String(s).replace(/\s+/g, " ").slice(0, 260));
+          var s = h.snippet || h.excerpt || h.summary || h.content || "";
+          outBlocks.push((t ? "• " + t + ": " : "• ") + String(s).replace(/\s+/g, " ").slice(0, 360));
         });
       }
       if (liveBrief && /status|session|minute|triage|today|tomorrow|john|tisa|standup|hold|nota|pausa/i.test(text)) {
@@ -1109,7 +1374,7 @@
       } else {
         appendMsg("ai", localFallbackAnswer(liveBrief));
       }
-      setStatus(L("Ready · Tap Voice for hands-free or 📝 to save to to-triage.", "Listo · Toca Voz o 📝 para guardar en to-triage.", "Готов · Нажмите «Голос» или 📝 для записи в to-triage."));
+      setStatus(L("Ready · Tap 🎙 Live Voice for hands-free or 📝 to save to to-triage.", "Listo · Toca 🎙 Voz en Vivo o 📝 para guardar en to-triage.", "Готов · Нажмите «🎙 Живой Голос» или 📝 для записи в to-triage."));
     } catch (_) {
       appendMsg("ai", localFallbackAnswer(""));
       setStatus(L("Showing built-in plan guidance.", "Mostrando guía local de este plano.", "Показана встроенная справка плана."));
@@ -1477,6 +1742,21 @@
     },
     getContextSnapshot: function () {
       return buildSingleLangContext();
+    },
+    getCapabilities: function () {
+      return standaloneCapabilities();
+    },
+    readActiveDocument: function () {
+      return {
+        ok: true,
+        planId: cfg.planId,
+        room: cfg.room,
+        context: buildSingleLangContext(),
+        screenText: extractVisiblePlanScreenText(5200)
+      };
+    },
+    captureSnapshot: function (opts) {
+      return captureStaticPlanSnapshot(opts || {});
     },
     logSessionNote: function (text, opts) {
       opts = opts || {};

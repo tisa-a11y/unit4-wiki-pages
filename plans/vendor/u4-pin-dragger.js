@@ -38,21 +38,21 @@
 
   var STRINGS = {
     en: {
-      chip: "⊕ Drag & Ask / Fix",
-      shortChip: "⊕ Drag / Ask",
-      hint: "Drag ⊕ onto any diagram spot, box, wall, step, or table row — or tap once, then click any spot to ask AI or log a measurement",
-      armedToast: "Tap any spot on the diagram, photo, step, or table to ask AI or log a measurement",
+      chip: "⊕ Drag to Note / Correct",
+      shortChip: "⊕ Note / Pin",
+      hint: "Drag ⊕ onto any diagram spot, box, wall, step, or table row — or tap once, then click any spot to send a note or correction to triage (or switch tab to Ask AI)",
+      armedToast: "Tap any spot on the diagram, photo, step, or table to send a field note/correction to triage or ask AI",
       clearAll: "Clear pins",
-      fixTab: "Field Measurement / Fix",
+      fixTab: "Field Note / Correction",
       askTab: "Ask AI",
-      fixPh: "Enter field measurement or correction (e.g. E2 is 47\" N, window CL 88-1/2\")...",
+      fixPh: "Send a note, correction, or field measurement to triage (e.g. E2 is 47\" N, window CL 88-1/2\")...",
       askPh: "Ask AI a question about this spot...",
-      sendFix: "Send Fix",
+      sendFix: "Send to Triage",
       sendAsk: "Ask AI",
       sending: "Sending...",
-      emptyToast: "Type a question, measurement, or correction first",
+      emptyToast: "Type a note, measurement, correction, or question first",
       sentAi: "Sent to AI Helper ✓",
-      sentOk: "✓ Correction saved — tap Refresh when ready to reload diagram",
+      sentOk: "✓ Note / correction saved to triage — tap Refresh when ready to reload diagram",
       refreshNow: "↻ Refresh Plan",
       sentHeld: "Logged to triage for review ✓",
       errTimeout: "Timed out after 12s — check connection and retry",
@@ -62,21 +62,21 @@
       pageSpot: "Page item"
     },
     es: {
-      chip: "⊕ Arrastrar y Preguntar",
-      shortChip: "⊕ Pin / IA",
-      hint: "Arrastra ⊕ a cualquier punto del plano, caja, muro, paso o tabla — o toca una vez y marca el punto",
-      armedToast: "Toca cualquier punto del plano, foto, paso o tabla para preguntar a la IA o anotar medida",
+      chip: "⊕ Arrastrar Nota / Ajuste",
+      shortChip: "⊕ Nota / Pin",
+      hint: "Arrastra ⊕ a cualquier punto del plano, caja, muro, paso o tabla — o toca una vez y marca el punto para enviar nota/ajuste o preguntar a la IA",
+      armedToast: "Toca cualquier punto del plano, foto, paso o tabla para enviar nota/ajuste a revisión o preguntar a la IA",
       clearAll: "Borrar puntos",
-      fixTab: "Medida en Obra / Ajuste",
+      fixTab: "Nota en Obra / Ajuste",
       askTab: "Preguntar IA",
-      fixPh: "Escribe medida real o ajuste (ej. E2 a 47\" N, eje ventana 88-1/2\")...",
+      fixPh: "Enviar nota de obra, medida real o ajuste (ej. E2 a 47\" N, eje ventana 88-1/2\")...",
       askPh: "Escribe tu pregunta para la IA sobre este punto...",
-      sendFix: "Enviar ajuste",
+      sendFix: "Enviar nota",
       sendAsk: "Preguntar IA",
       sending: "Enviando...",
-      emptyToast: "Escribe primero una pregunta, medida o corrección",
+      emptyToast: "Escribe primero una nota, medida, corrección o pregunta",
       sentAi: "Enviado a Guía IA ✓",
-      sentOk: "✓ Ajuste guardado — toca Actualizar para recargar el plano",
+      sentOk: "✓ Nota / ajuste guardado — toca Actualizar para recargar el plano",
       refreshNow: "↻ Actualizar plano",
       sentHeld: "Registrado en revisión (to-triage) ✓",
       errTimeout: "Tiempo agotado (12 s) — revisa la conexión e intenta de nuevo",
@@ -86,21 +86,21 @@
       pageSpot: "Elemento de página"
     },
     ru: {
-      chip: "⊕ Метка / Спросить ИИ",
-      shortChip: "⊕ Метка / ИИ",
-      hint: "Перетащите ⊕ на любой элемент чертежа, шаг или таблицу — или нажмите и укажите точку",
-      armedToast: "Нажмите на любое место чертежа, фото, шага или таблицы для отметки замера",
+      chip: "⊕ Заметка / Правка",
+      shortChip: "⊕ Заметка",
+      hint: "Перетащите ⊕ на любой элемент чертежа, шаг или таблицу — или нажмите и укажите точку для отправки заметки",
+      armedToast: "Нажмите на любое место чертежа, фото, шага или таблицы для отправки заметки или вопроса",
       clearAll: "Очистить",
-      fixTab: "Полевой замер / Правка",
+      fixTab: "Заметка / Правка",
       askTab: "Спросить ИИ",
-      fixPh: "Введите замер или правку (напр., E2 на 47\" С, ось окна 88-1/2\")...",
+      fixPh: "Отправить полевую заметку, замер или правку (напр., E2 на 47\" С, ось окна 88-1/2\")...",
       askPh: "Задайте вопрос по этому элементу...",
       sendFix: "Отправить",
       sendAsk: "Спросить",
       sending: "Отправка...",
-      emptyToast: "Сначала введите замер, исправление или вопрос",
+      emptyToast: "Сначала введите заметку, замер, исправление или вопрос",
       sentAi: "Отправлено в ИИ-помощник ✓",
-      sentOk: "✓ Правка сохранена — нажмите Обновить для перезагрузки схемы",
+      sentOk: "✓ Заметка сохранена — нажмите Обновить для перезагрузки схемы",
       refreshNow: "↻ Обновить план",
       sentHeld: "Сохранено на проверку (to-triage) ✓",
       errTimeout: "Превышено время ожидания (12 с) — повторите попытку",
@@ -525,7 +525,7 @@
       snippet: snippet,
       xPct: xPct,
       yPct: yPct,
-      intent: "ask",
+      intent: "fix",
       text: "",
       status: "",
       statusErr: false
@@ -815,8 +815,8 @@
         '<button type="button" class="u4-pin-clear-btn" data-pin-act="remove">' + esc(tr("remove")) + "</button>" +
       "</div>" +
       '<div class="u4-pin-intents">' +
-        '<button type="button" class="u4-pin-int-btn' + (pin.intent === "ask" ? " is-active" : "") + '" data-pin-intent="ask">' + esc(tr("askTab")) + "</button>" +
         '<button type="button" class="u4-pin-int-btn' + (pin.intent === "fix" ? " is-active" : "") + '" data-pin-intent="fix">' + esc(tr("fixTab")) + "</button>" +
+        '<button type="button" class="u4-pin-int-btn' + (pin.intent === "ask" ? " is-active" : "") + '" data-pin-intent="ask">' + esc(tr("askTab")) + "</button>" +
       "</div>" +
       '<div class="u4-pin-row">' +
         '<input type="text" id="u4PinInput_' + pin.id + '" value="' + esc(pin.text) + '" placeholder="' + esc(pin.intent === "fix" ? tr("fixPh") : tr("askPh")) + '" ' + (isSending ? "disabled" : "") + ">" +
