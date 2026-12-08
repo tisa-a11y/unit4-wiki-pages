@@ -1,82 +1,92 @@
-# Bathroom 43" Primed Pine Wainscot, Window/Door Casing & 28" Door — Save Point (Rev R5 · Stage 1 Base Builder Plan)
+# Bathroom 43" Primed Pine Wainscot, Window/Door Casing & 28" Door — Save Point (Rev R5 · Stage 1 Builder Plan)
 
-- **UTC Watermark (`date -u`):** `2026-12-08T06:53:01Z`
-- **Bead:** `unit4-ctj` (Deliverable 2 — Stage 1: Base Builder Plan EN & ES; Stage 2 DIY Teaching Guide sequenced after Base Builder Plan clears independent review & publishes per owner sequencing order `2026-12-07 22:42:53 PT`)
-- **Repository & Branch:** `tisa-a11y/unit4-wiki-pages` · `feat/bathroom-wainscot-20261207`
-- **Publication Status:** **HELD STAGED ONLY** on `origin/feat/bathroom-wainscot-20261207` (`0` merge to `main`). Ready for independent Opus review and awaiting owner publish go per `[RUL-20261206-11]`, `[RUL-20261207-20]`, and `[RUL-20261207-40]`.
-- **Governing Room Spec:** `bathroom/SPEC.md` (single shared plan data seed: `plans/bathroom-wainscot/src/data/bathroom-wainscot.json`).
-- **Existing Interactive Onsite Module:** `plans/bathroom-wainscot/index.html` and `plans/bathroom-wainscot/bathroom-wainscot-app.js` preserved untouched so `#plan:bathroom-wainscot` interactive checks remain green.
+- **UTC Watermark (`date -u`):** `2026-12-08T07:49:44Z`
+- **Bead:** `unit4-ctj` (Deliverable 2 — Stage 1: **Builder Plan** EN & ES; Stage 2 **Guided Plan** and Stage 3 **Interactive Plan** sequenced after Stage 1 Builder Plan clears independent cross-family review and owner publish review per `[RUL-20261207-47]` and owner sequencing instruction `2026-12-07 22:42:53 PT` in `antigravity:conv:2cc3aaa4`)
+- **Repository & Branch:** `tisa-a11y/unit4-wiki-pages` · `feat/bathroom-wainscot-20261207` (rebased onto `origin/main` `031b722`)
+- **Publication Status:** **HELD STAGED ONLY** on `origin/feat/bathroom-wainscot-20261207` (`0` merge to `main`; `0` changes outside `plans/bathroom-wainscot/`). Ready for independent pre-publish re-review and awaiting owner publish go per `[RUL-20261206-11]`, `[RUL-20261207-20]`, `[RUL-20261207-40]`, and `[RUL-20261207-52]`.
+- **Governing Room Spec & Data Seed:** `bathroom/SPEC.md` · single shared plan data seed `plans/bathroom-wainscot/src/data/bathroom-wainscot.json` (`v2.2.0`).
+- **Existing Interactive Plan Shell:** `plans/bathroom-wainscot/index.html` and `plans/bathroom-wainscot/bathroom-wainscot-app.js` preserved untouched during Stage 1; scheduled to update from the Stage 2 **Guided Plan** per `[RUL-20261207-47]`.
 
 ---
 
-## 1. Stage 1 Staged Deliverables & Cryptographic Digests (Base Builder Plan EN & ES)
+## 1. Stage 1 Staged Deliverables & Cryptographic Digests (Builder Plan EN & ES)
 
-Both self-contained static HTML documents (inline programmatic `1:1` SVGs + inline `data:image/jpeg;base64` **full uncropped `3:4` portrait (`510 × 680`) EXIF-upright Unit 4 Bathroom photos**, zero `object-fit: cover` clipping, zero external network assets/scripts/stylesheets) and their plain-Chrome Letter-landscape (`11 × 8.5 in.` / `792 × 612 pt`) PDFs are generated from **one shared JSON source** (`src/data/bathroom-wainscot.json`):
+Both self-contained static HTML documents (inline programmatic equal-scale SVGs + inline `data:image/jpeg;base64` **full uncropped `3:4` portrait (`510 × 680`) EXIF-upright Unit 4 Bathroom photos**, `object-fit: contain`, zero external scripts/stylesheets/files, zero backend identifiers on visible sheets per `[RUL-20261207-50]`) and their plain-Chrome Letter-landscape (`11 × 8.5 in.` / `792 × 612 pt`) PDFs are generated from **one shared JSON source** (`src/data/bathroom-wainscot.json`):
 
-| Deliverable | Kind & Language | Sheets / PDF Pages | Size (bytes) | Full `sha256` |
+| Deliverable | Plan Type & Language | Sheets / PDF Pages | Size (bytes) | Full `sha256` |
 |---|---|---:|---:|---|
-| `Unit4-Bathroom-Wainscot-Builder-Plan_R5_EN.html` | Base Builder Plan (EN) | `9` | `346,956` | `f092a7c682590aab2bec058dd2ea93f4c57028bdc9c4b90826b346df17fa6107` |
-| `Unit4-Bathroom-Wainscot-Builder-Plan_R5_EN.pdf` | Base Builder Plan PDF (EN) | `9` | `2,158,576` | `bfff68207016323eebef533925422342c724d03848639237020a45b9e6356e13` |
-| `Unit4-Bathroom-Wainscot-Builder-Plan_R5_ES.html` | Base Builder Plan (ES) | `9` | `346,802` | `1c36e2ba566ad9ba3af9ee6952a64e21266cf43f64621cf802e8d46882a5d092` |
-| `Unit4-Bathroom-Wainscot-Builder-Plan_R5_ES.pdf` | Base Builder Plan PDF (ES) | `9` | `2,157,172` | `8f1d8476566087f5e9aeacfba773e1dc21040469e4ab151c7fe44e8598b08875` |
+| `Unit4-Bathroom-Wainscot-Builder-Plan_R5_EN.html` | Builder Plan (EN) | `9` | `356,516` | `4c3dbcc89b3cbf25f884a21176f56b65ee66ee9e4b1ac872c98e0aadfddd82fb` |
+| `Unit4-Bathroom-Wainscot-Builder-Plan_R5_EN.pdf` | Builder Plan PDF (EN) | `9` | `2,317,201` | `baf5b3d7d406641e7b1b79dac2e08dbef4845f2110047cdbab9d56ccf6427ddd` |
+| `Unit4-Bathroom-Wainscot-Builder-Plan_R5_ES.html` | Builder Plan (ES) | `9` | `356,485` | `a3e6eac90e363c41b8828c733ab357857cb66913f5cc60857447b9e8a809c0eb` |
+| `Unit4-Bathroom-Wainscot-Builder-Plan_R5_ES.pdf` | Builder Plan PDF (ES) | `9` | `2,303,439` | `7d13aff89278e4fae1a9ffd0abe95d8956064a0074d314406e9686a7c8a34267` |
 
-> **Stage 2 Sequencing Note (`2026-12-07 22:42:53 PT` owner ruling):** The redesigned visual DIY Teaching Guide (`EN` & `ES`) is intentionally deferred to Stage 2 and removed from Stage 1 PR scope so the Base Builder Plan clears independent review and publishes first.
+> **Three-Plan Sequencing (`[RUL-20261207-47]` & `2026-12-07 22:42:53 PT` owner order):** Stage 1 stages ONLY the **Builder Plan** (`EN` & `ES`). Once Stage 1 clears independent review and publishes on owner go, Stage 2 authors the drawing-led **Guided Plan** (`plan-producer` §0A Rules 1–12, design introduction page + 1 sample step page first), followed by Stage 3 **Interactive Plan** built from the Guided Plan.
 
 ### Generator & Checker Sources (`plans/bathroom-wainscot/src/`)
 
 | Source Path | Role | `sha256[:12]` |
 |---|---|---|
-| `src/data/bathroom-wainscot.json` | Single shared EN/ES geometry, cut-map & BOM seed | `98bf8572bb73` |
+| `src/data/bathroom-wainscot.json` | Single shared EN/ES geometry, closed corner/joint chains, cut-map & BOM seed | `a9d3871801d0` |
 | `src/data/bathroom-photos-b64.json` | Full uncropped `3:4` (`510 × 680`) EXIF-upright JPEG data URIs (`IMG_0792..0795`) | `f459d816f08f` |
-| `src/build_bathroom_wainscot.py` | Single-source HTML & headless-Chrome PDF generator (Stage 1 Builder default) | `999713e02fa5` |
-| `src/svg_diagrams.py` | All 10 measured programmatic `1:1` SVGs | `9cff536ef038` |
-| `src/tools/check_bathroom_wainscot.py` | Headless-Chrome fit, lettering (`>= 8pt`), overlap, uncropped-photo (`3:4` ratio), hygiene & parity checker | `2269cc37888c` |
+| `src/build_bathroom_wainscot.py` | Single-source HTML & headless-Chrome PDF generator (Stage 1 Builder Plan) | `caf313457866` |
+| `src/svg_diagrams.py` | All 10 programmatic equal-scale SVGs (`0` `"1:1"`, `0` decimals, plotted print ratios) | `5e51cfabbd7f` |
+| `src/tools/check_bathroom_wainscot.py` | 6-layer fit, lettering, shape-fit, leader-collision, readability/backend-off-sheet & chain-closure checker | `bbf17b869586` |
 
 ---
 
-## 2. Locked Owner Rulings vs. Open / Parked Items
+## 2. Locked Owner Rulings, Parked Holds, Recommended Closures & Open Items
 
-### Locked Rulings Applied in Rev R5
+### Locked Owner Rulings Applied in Rev R5 (`LOCKED`)
 
-1. **`9-1/2"` Primed Solid Pine Baseboard & 100% `3/4"` Solid Pine Wainscot (`[RUL-20261207-31]`, `[RUL-20261207-40]`):**
-   - Owner ruling (`"Yes, 9-1/2 pine"`): all three dry wainscot walls (`West`, `South pier`, `East`) use a **`9-1/2"` (`9.50"`) actual height × `3/4"` thick flat primed solid pine baseboard** set on `1/8"` composite floor shims above laid `12×24` Calacatta Gem floor tile (`#5093` Warm Gray `100%` silicone gunned LAST after enamel).
-   - **Uniform `3/4"` (`0.75"`) S4S Primed Solid Pine** across the entire assembly (`0` MDF anywhere; retired `1×8` / `7-1/4"` / `29-1/4"` / `21/32"` MDF / `#163` alternates removed). Explicit stock check warns that nominal `1×10` S4S is `9-1/4"` — purchase true `9-1/2" × 3/4"` primed pine baseboard stock (or rip `1×12` S4S pine to `9-1/2"`).
-   - **Exact `43.00"` AFF Vertical Stack Closure:** `1/8"` floor shim (`0.00"`–`0.125"`) + `9-1/2"` pine base (`0.125"`–`9.625"` / `9-5/8"`) + `27-1/8"` `1×3` pine stiles (`9-5/8"`–`36-3/4"`) + `5-1/2"` `1×6` pine top rail (`36-3/4"`–`42-1/4"`) + `3/4" × 1-1/2"` pine cap nose (`42-1/4"`–`43.00"`) = **`43.000"` AFF exact** (flush with `43.00"` West wood windowsill).
-   - **Inner `#8167` Solid Pine Bead Sight Openings (`1-1/16"` actual face -> deduct `2-1/8"`):** Sight height = **`25.00"`** exact; sight widths = `9-11/16"` West side bays (`9-3/4"` center bay), `10-1/4"` East bays, `10-7/16"` South 2-bay (`20.00"` South 1-bay alternate).
-2. **Zero Ceiling Crown Molding (`[RUL-20261207-40]`):**
-   - **`No crown molding (0 LF) locked per [RUL-20261207-40]`** — all ceiling crown removed from elevations, sections, sequence steps, and materials takeoff.
-3. **Step-1 Open-Wall Hallway `H1 -> JB-BATH` Electrical Gate (`[RUL-20261207-36, -38]` + `2026-12-07 21:09 PT`):**
-   - Prominently gated on `BW-01` and `BW-02`: before closing or wainscoting the Bathroom wall, rough in Hallway horizontal outlet `H1` (`4"` band above `9-1/2"` Hallway baseboard on hallway `Face L`) and pull `YELLOW 12/2 (20A)` straight up the open Bathroom wall to attic `JB-BATH` (`42.0 cu in` metal box on shared Bathroom Circuit `#13`, `5× 12/2` = `25.31 / 42.0 cu in` PASS; `1×2` wood furring attic cable guards per `CEC 334.23` with `0` roof screws; `1/16"` nail plates; `CBC 718.2` top-plate firestop; licensed electrician confirms shared-circuit code note & LINE/LOAD tie-in at Dining Subpanel `BR120`).
-4. **Full Uncropped Site Reference Photos (`IMG_0792..0795` on `BW-03`, `BW-04`, `BW-05`):**
-   - All four real Unit 4 Bathroom site photos render at full uncropped `3:4` portrait (`object-fit: contain`, verified mechanically against `naturalWidth / naturalHeight == 0.750` in headless Chrome) with floor-to-ceiling landmark callouts.
-5. **Window, Door, Blocking, Tile Stops, Electrical Trim & Coatings Chemistry Locks:**
-   - Wet-zone window casing is **solid primed pine `1×6`** (`0` MDF, `0` tile inside casing zone, `43.00"` wood stool datum, `3/16"` jamb reveal).
-   - `28" × 1-3/8"` Bathroom door swings **outward** into Hallway (`West` hinges, `East` privacy latch, `1/8"` uniform slab gap, `1×6` solid pine casing).
-   - Surface-mount `B19` mirror cabinet (`15.75" × 23.62" × 3.54"`, SKU `W117828521`) over `50"`–`73.62"` AFF `2×6` blocking (`CL = 22-3/4"`, edges aligned over `W-S2` & `W-S3`).
-   - `J-01` `1-5/8"` East furring (`35"`–`82-1/8"` S) converts `12"` bare drain center to `10"` finished rough-in; `1/2"` Mold-Guard drywall (`#313288`) hung with `0` stud shims (`0.08"` Easy Sand 45/90 `10"`–`12"` Level 5 feather to `0.42"` HardieBacker); `35"` Run C & Run D `AO 0025` `2"×6"` (`S4269`) surface bullnose (`0` metal/Schluter trim); `0` dimmers on `BSW`; `CEC 314.20` `0.00"` flush listed box extender on `T1` (`13"` AFF).
-   - `2` coats pigmented shellac/oil primer on ALL cut pine end-grain before nailing -> `18ga` Type `304/316` stainless brads -> paintable acrylic-urethane caulk on wood seams -> `2` finish coats waterborne alkyd enamel **FIRST** -> `#5077` Frost & `#5093` Warm Gray `100%` silicone **ONLY LAST** (`0%` silicone under paint).
-   - Toilet position, tank width, and pull/reset check (`[RUL-20261207-24]`) are parked for later check per `[RUL-20261207-31]`.
+1. **`9-1/2"` Primed Solid Pine Baseboard, `3/4"` Solid Pine Wainscot & Zero Crown (`[RUL-20261207-31]`, `[RUL-20261207-40]`):**
+   - Owner ruling (`"Yes, 9-1/2 pine"`): all three dry wainscot walls (`West`, `South pier`, `East`) use a **`9-1/2"` actual height × `3/4"` thick flat primed solid pine baseboard** on `1/8"` composite floor shims above laid floor tile (`#5093` Warm Gray `100%` silicone applied LAST after enamel cure).
+   - **Uniform `3/4"` S4S Primed Solid Pine** across the entire assembly (`0` MDF anywhere; `0 LF` ceiling crown molding; stock check warns nominal `1×10` is `9-1/4"`).
+   - **Exact `43"` AFF Vertical Stack Closure (`44-3/4"` above bare subfloor at `+1-3/4"` build-up ref):** `1/8"` floor shim + `9-1/2"` pine base (`9-5/8"` AFF) + `27-1/8"` `1×3` pine stiles (`36-3/4"` AFF) + `5-1/2"` `1×6` pine top rail (`42-1/4"` AFF) + `3/4" × 1-1/2"` pine cap nose (`43"` AFF) = **`43"` AFF exact**, flush with the `43"` West wood window stool.
+2. **Pre-Sealed `1×6` (`5-1/2"`) Solid Pine Tub-Wall Window Casing, `43"` Wood Stool & `28"` Outward Door (`[RUL-20261207-48]`):**
+   - Tub-wall window keeps solid pine `1×6` (`5-1/2"` actual × `3/4"`) casing and `43"` wood stool (no stone stool, no PVC, no MDF, no tile inside casing zone).
+   - **Pre-Install 6-Side Sealer Step (`[RUL-20261207-48]`):** Brush `2` coats of pigmented shellac or oil wood sealer onto **all faces, backs, and cut end grain** of the `43"` wood window stool and `5-1/2"` pine window/door casings before installation, then paint `2` coats waterborne alkyd enamel after install.
+   - `28" × 1-3/8"` Bathroom door swings **outward** into Hallway (`West` hinges, `East` latch, `1/8"` uniform slab gap, `3/16"` jamb reveal).
+3. **Hallway Horizontal Baseboard Outlet `H1` Before Wall Closes (`[RUL-20261207-36, -38, -48]` & `2026-12-07 21:09 PT`):**
+   - `H1` mounts **horizontally IN the `9-1/2"` hallway baseboard** on the hallway doorway wall (installed BEFORE that hallway baseboard is set and BEFORE the open Bathroom wall closes); yellow `12/2` runs straight up the open wall to the attic Bathroom junction box on shared Circuit `#13` (`BW-01` carries a clean 1-line open-wall hold pointer to the Bathroom Electrical Plan; electrician confirms shared-circuit code compliance, AFCI/GFCI tie-in at Dining Subpanel, and box/cover-plate fit inside the `9-1/2"` baseboard).
+4. **Stud Fastening Without Required Glue (`[RUL-20261207-51]`):**
+   - Fasten `9-1/2"` base, `5-1/2"` (`1×6`) top rail, `27-1/8"` stiles, and `3/4" × 1-1/2"` cap directly into `2×4` studs / `2×6` blocking using **Type `304/316` stainless `15` or `16` ga finish nails** (`2-1/2"` on West & South; **`3-1/2"` on East wall** to pass through `1-5/8"` furring into `2×4` studs). Pin `#8167` inner beads and under-cap cove with `18` ga stainless brads. Construction adhesive is NOT required (`[RUL-20261207-51]`).
+5. **Human-Readable Sheets & Backend-Off-Document (`[RUL-20261207-46, -47, -49, -50]`):**
+   - Fractions only (`0` decimals on sheets), true plotted print ratios alongside graphic scale bars (`0` `"1:1"`), plain words + `BW-01` Tag Key, and `0` backend identifiers (`RUL-*`, `.json` / `IMG_*` file names, `measure_boundary` enums, or unverified store SKUs) on user-facing sheets. Stock and store item numbers are checked after plan approval (`[RUL-20261207-31]`).
 
-### Remaining Open Items Printed Honestly on Sheets (`OPEN`)
+### Parked Owner Hold (`PARKED`)
 
-| ID | Item | Drawn Basis & Field Gate |
-|---|---|---|
-| `O1` | 3 pre-cut field clear spans | Hold cutting 18 pine sticks until `1×6` pine casings, `J-01` furring & `35"` bullnose tile stops are installed: `West = ____ in.` (`~45-1/2"`), `East = ____ in.` (`~47-1/8"`), `South pier = ____ in.` (`32-5/8"` 2-bay vs. `≈25"`–`27-1/8"` 1-bay alternate shown side-by-side on `BW-06`). |
-| `O2` | Exact white color-drench paint shade & sheen percentages | One-white color drench is locked across walls, pine trim & ceiling; exact white shade and sheen percentages (Bath Matte upper walls/ceiling + waterborne alkyd Satin/Semi-Gloss pine wainscot/casings/door) remain open for owner sample check. |
-| `O3` | `IMG_0792` recessed `B19` & `IMG_0795` `BSW` casing clearance | Confirm rectangular recessed cabinet seen in Dec 4 `IMG_0792` was removed for surface `B19` blocking, verify `B20-L/R` symmetry (`x=7-1/2"` & `x=38"`, `65"` AFF), and tape East door jamb to `BSW` 2-gang box (`____ in.`, need `>= 5-3/4"`) before nailing `1×6` door casing. |
+- **`P1` — Toilet Position, Tank Width & Pull/Reset Hold (`[RUL-20261207-31]`, parking `[RUL-20261207-24]`):** Badged `PARKED` on `BW-01` and shown as an explicit `HOLD / PARKED` gate in Stage 4 of `BW-02` and on `BW-04`.
+
+### Recommended Geometry Closures (`RECOMMENDED` — Drawn Consistently Across `BW-03..09`)
+
+- **Option A SE Inside Corner (`3-1/4"` `E-S4` from Stick `#02` `63-1/2"` offcut) + `1/8"` `#5077` Silicone Tile-Stop Deductions:**
+  - **West (`~45-1/2"` assumed span):** `0"–45-3/8"` wood (`W-S1` `0"–2-1/2"`, `B1` `11-3/4"` / `9-5/8"×25"` sight, `W-S2` `14-1/4"–16-3/4"`, `B2` `11-7/8"` / `9-3/4"×25"` sight, `W-S3` `28-5/8"–31-1/8"`, `B3` `11-3/4"` / `9-5/8"×25"` sight, `W-S4` `42-7/8"–45-3/8"`) + `1/8"` `#5077` silicone joint (`45-3/8"–45-1/2"`) = **`45-1/2"` exact**.
+  - **East (`~47-1/8"` assumed span):** `0"–1/8"` `#5077` silicone joint + `47"` wood (`E-S1` `1/8"–2-5/8"`, `B1` `12-1/16"` / `9-15/16"×25"` sight, `E-S2` `14-11/16"–17-3/16"`, `B2` `12-1/8"` / `10"×25"` sight, `E-S3` `29-5/16"–31-13/16"`, `B3` `12-1/16"` / `9-15/16"×25"` sight, `E-S4` `43-7/8"–47-1/8"` [`3-1/4"` = `2-1/2"` visible + `3/4"` behind `S-S1`]) = **`47-1/8"` exact**.
+  - **South (`~32-5/8"` assumed rough pier):** `0"–3/4"` occupied by East `E-Base` / `E-S4` / `E-Rail` + `31-7/8"` South wood (`S-S1` `3/4"–3-1/4"`, `B1` `12-3/16"` / `10-1/16"×25"` sight, `S-S2*` `15-7/16"–17-15/16"`, `B2*` `12-3/16"` / `10-1/16"×25"` sight, `S-S3` `30-1/8"–32-5/8"`) = **`32-5/8"` exact** (`Alt B1` `~27-1/8"` rough -> `26-3/8"` clear wood -> `1` bay `21-3/8"` outer / `19-1/4"×25"` sight).
+
+### Open Items Printed Honestly on Sheets (`OPEN` — With One Recommendation Each)
+
+| ID | Open Item | Drawn / Working Basis | One Recommendation |
+|---|---|---|---|
+| `O1` | Three pre-cut clear wall spans (`West`, `East`, `South`) | Drawn on assumed `~45-1/2"` West, `~47-1/8"` East, `~32-5/8"` South | Set `43"` stool, `5-1/2"` casings, `1-5/8"` furring & `35"` tile bullnoses first, then tape all 3 spans (`____ in.`) before cutting |
+| `O1b` | South pier `2`-Bay vs. `1`-Bay layout (`BW-06`) | Both `2`-bay (`~31-7/8"` wood) & `1`-bay (`~26-3/8"` wood) drawn at equal scale | Choose `Alt B1` (`1`-bay, `19-1/4" × 25"` sight) if clear wood span between `E-S4` and `5-1/2"` door casing measures `~24-1/2"–26-3/8"` |
+| `O2` | Bathroom white paint, exact shade & sheen ladder | Printed `OPEN` on `BW-01` & `BW-02` (no false bathroom drench lock) | Confirm exact white shade & sheen ladder on sample boards in bathroom light (moisture-resistant matte upper walls + waterborne alkyd satin/semi-gloss pine trim) |
+| `O3a` | Hallway `H1` exact horizontal baseboard station | Printed `OPEN (Hall H1 = ____ in.)` on `BW-01` & `BW-05` | Tape on hallway doorway wall clear of back-to-back `BSW` stud cavity before setting `9-1/2"` hallway base |
+| `O3b` | East `T1` outlet height (`15-1/2"` AFF) & `BSW` jamb clearance (`>= 6-3/16"`) | `T1` drawn at `15-1/2"` AFF (`2-9/16"` plate clearance above `10-11/16"` bead); `BSW` flagged on `BW-05` | Set `T1` at `15-1/2"` AFF (or horizontal in panel) with listed flush extender (`CEC 314.20`); confirm `>= 6-3/16"` bare jamb to `BSW` box edge (`5-1/2"` casing + `3/16"` reveal + `1/2"` plate overhang) |
+| `O3c` | Dec 4 West wall site photo reconciliation (`B19`, `V1`, `B20-L/R`) | Recessed box shown dashed red on `BW-03`; `V1` marked `(verify)` | Confirm recessed cabinet is removed for surface `B19` `2×6` blocking and verify `V1` & `B20-L/R` stations against Bathroom Electrical Plan before drywall finish |
 
 ---
 
 ## 3. Canonical Skills Loaded & Specialist Calculator Receipts (`[RUL-20261204-03]`)
 
-### Canonical & Workspace `SKILL.md` Files Loaded via `read_file` (18 Total)
+### Canonical & Workspace `SKILL.md` Files Loaded via `read_file` (19 Total — Refreshed Versions)
 
-1. `/Users/tisavo/Agent-Skills/skills/plan-producer/SKILL.md` (`2026-12-06-r2`)
-2. `/Users/tisavo/Agent-Skills/skills/unit4-plan-producer/SKILL.md` (`2026-12-07-r1`)
-3. `/Users/tisavo/Agent-Skills/skills/builder-drawings/SKILL.md` (`2026-12-06-r3`)
+1. `/Users/tisavo/Agent-Skills/skills/plan-producer/SKILL.md` (`2026-12-07-r5`)
+2. `/Users/tisavo/Agent-Skills/skills/unit4-plan-producer/SKILL.md` (`2026-12-07-r2`)
+3. `/Users/tisavo/Agent-Skills/skills/builder-drawings/SKILL.md` (`2026-12-07-r6`)
 4. `/Users/tisavo/Agent-Skills/skills/millwork-paneling-moulding/SKILL.md` (`2026-12-04-r3`)
-5. `/Users/tisavo/Agent-Skills/skills/unit4-interactive-plan-builder/SKILL.md` (`2026-12-07-r1`)
-6. `/Users/tisavo/Agent-Skills/skills/unit4-ux-ui-and-usability/SKILL.md` (`2026-12-04-r4`)
+5. `/Users/tisavo/Agent-Skills/skills/unit4-interactive-plan-builder/SKILL.md` (`2026-12-07-r2`)
+6. `/Users/tisavo/Agent-Skills/skills/unit4-ux-ui-and-usability/SKILL.md` (`2026-12-07-r5`)
 7. `/Users/tisavo/Agent-Skills/skills/verification-before-completion/SKILL.md` (`2026-12-07-r8`)
 8. `/Users/tisavo/Agent-Skills/skills/trade-carpentry/SKILL.md` (`2026-12-04-r1`)
 9. `/Users/tisavo/Agent-Skills/skills/trade-painting-finishes/SKILL.md` (`2026-11-30-r2`)
@@ -88,16 +98,20 @@ Both self-contained static HTML documents (inline programmatic `1:1` SVGs + inli
 15. `/Users/tisavo/Agent-Skills/skills/sf-code-check/SKILL.md` (`2026-12-04-r3`)
 16. `/Users/tisavo/Agent-Skills/skills/interior-designer/SKILL.md` (`2026-12-04-r2`)
 17. `/Users/tisavo/Agent-Skills/skills/renovation-governing-docs/SKILL.md` (`2026-12-04-r2`)
-18. `/Volumes/tisavo/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4/.agents/skills/frontend-design/SKILL.md` (`2026-12-03-r1`)
+18. `/Users/tisavo/Agent-Skills/skills/unit4-wiki-lead/SKILL.md` (`2026-12-04-r6`)
+19. `/Volumes/tisavo/Agent Shared - Mini Hosted/1231 11th Avenue Unit 4/.agents/skills/frontend-design/SKILL.md` (`2026-12-03-r1`)
 
 ### Deterministic Specialist Briefs & Calculator Receipts Executed
 
 - **`specialist_suite.py brief --json` hydrated (5 suites):** `millwork-paneling-moulding`, `architectural-paint-and-color`, `drywall-edwardian-plaster-and-acoustics`, `tile-setting-and-porcelain-fabrication`, `pre-closein-and-field-verification`.
-- **`stick_yield_and_bay_solver.py`:** `West 45.5"` (`11-13/16"` / `11-7/8"`), `East 47.125"` (`12-3/8"`), `South 32.625"` (`12-9/16"`), `South 27.125"` (`22-1/8"` 1-bay / `9-13/16"` 2-bay), `Stiles 27.125x12` (`4` sticks, `13-3/4"` offcuts, `11 + 1` spare), `Base/Rail/Cove` (`2` sticks/group), `#8167 Beads #09–#16` (`1` stick/bay).
-- **`cec_box_fill_and_clearance_check.py`:** `JB-BATH` `5× 12/2` = `25.31 / 42.0 cu in` (`passes=true`, `spare=16.69 cu in`).
-- **`closein_gate_and_scale_datum_calc.py`:** `HOLD_DO_NOT_COVER` active; `datum` `(22.75", 43")` on `45.5"×90"` = `(50.0%, 52.222%)`.
-- **`board_shim_and_stc_assembly_calc.py`:** `0` stud shims, `GA-214 Level 5` under glancing window light.
-- **`tile_layout_and_sliver_check.py`:** `43.0"` wet stop = `15` courses (`1.97"` starter, `1.935"` top, `passes_all_sliver_gates=true`).
+- **`stick_yield_and_bay_solver.py` (re-run on Option A + `1/8"` silicone-deducted spans):**
+  - `West 45.5" - 0.125" = 45.375"` (`2 × 11-3/4"` + `1 × 11-7/8"`, `closure_within_16th=true`).
+  - `East 47.125" - 0.125" - 0.75" = 46.25" visible` (`2 × 12-1/16"` + `1 × 12-1/8"` + `3-1/4"` `E-S4`, `closure_within_16th=true`).
+  - `South 32.625" - 0.75" = 31.875"` (`2 × 12-3/16"`, `rounded_sum_drift_in=0.0`); `South Alt 27.125" - 0.75" = 26.375"` (`1-bay 21-3/8"`, `2-bay 9-7/16"`, `rounded_sum_drift_in=0.0`).
+  - `Sticks #01/#07/#17` (`47" + 45-3/8"` -> `2-7/8"` offcut), `#02/#08` (`31-7/8"` -> `63-1/2"` offcut for `3-1/4"` `E-S4` + `1-1/2"` cap rips), `#03–#06` (`10` `1×3` stiles + `2` full `27-1/8"` spares, `13-3/4"` offcuts), `#09–#16` (`1` stick/bay, `16-3/8"`–`17-1/4"` offcuts).
+- **`cec_box_fill_and_clearance_check.py`:** `JB-BATH` `5× 12/2` = `25.31 / 42.0 cu in` (`passes=true`).
+- **`board_shim_and_stc_assembly_calc.py`:** `0` stud shims, `GA-214 Level 5` skim under glancing window light.
+- **`tile_layout_and_sliver_check.py`:** `43.0"` wet stop = `15` courses (`passes_all_sliver_gates=true`).
 - **`subfloor_flatness_and_coating_spread_calc.py`:** `120 sq ft × 2 coats` = `0.75 gal` (`1 gal` whole-can purchase).
 
 ---
@@ -105,21 +119,23 @@ Both self-contained static HTML documents (inline programmatic `1:1` SVGs + inli
 ## 4. How to Change This Plan & Rebuild With Plain Google Chrome
 
 1. **Edit the single shared source:** Update dimensions, rulings, cut-map rows, or materials rows in `plans/bathroom-wainscot/src/data/bathroom-wainscot.json` (and diagram layout in `plans/bathroom-wainscot/src/svg_diagrams.py` if geometry changes).
-2. **Rebuild Stage 1 Base Builder Plan EN & ES HTMLs and PDFs:**
+2. **Rebuild Stage 1 Builder Plan EN & ES HTMLs and PDFs via generator:**
    ```bash
    python3 -B plans/bathroom-wainscot/src/build_bathroom_wainscot.py
    ```
-   Or rebuild directly with plain Google Chrome and zero external tools:
+   Or rebuild directly from `plans/bathroom-wainscot/` with plain Google Chrome and zero special build tools (`plan-producer` §1.3):
    ```bash
+   cd plans/bathroom-wainscot
    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-     --headless=new --disable-gpu --no-pdf-header-footer \
-     --print-to-pdf="plans/bathroom-wainscot/Unit4-Bathroom-Wainscot-Builder-Plan_R5_EN.pdf" \
-     "file:///Users/tisavo/Code/unit4-wiki-pages/plans/bathroom-wainscot/Unit4-Bathroom-Wainscot-Builder-Plan_R5_EN.html"
+     --headless --no-pdf-header-footer --user-data-dir="$(mktemp -d)" \
+     --print-to-pdf=Unit4-Bathroom-Wainscot-Builder-Plan_R5_EN.pdf \
+     Unit4-Bathroom-Wainscot-Builder-Plan_R5_EN.html
+   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+     --headless --no-pdf-header-footer --user-data-dir="$(mktemp -d)" \
+     --print-to-pdf=Unit4-Bathroom-Wainscot-Builder-Plan_R5_ES.pdf \
+     Unit4-Bathroom-Wainscot-Builder-Plan_R5_ES.html
    ```
-3. **Run the mechanical, uncropped-photo & DOM sheet checker (`0` findings required):**
+3. **Run the 6-layer mechanical, closure, readability & DOM sheet checker (`0` findings required):**
    ```bash
    python3 -B plans/bathroom-wainscot/src/tools/check_bathroom_wainscot.py
    ```
-   Verified receipt on Rev R5 Stage 1:
-   - `Builder-Plan_R5_EN`: `9` sheets · `9` PDF pages `(792, 612) pt` · `min HTML 10.73px` · `min SVG 11.07px` · `398` SVG labels · uncropped `3:4` photos verified · **`0` findings**
-   - `Builder-Plan_R5_ES`: `9` sheets · `9` PDF pages `(792, 612) pt` · `min HTML 10.73px` · `min SVG 11.07px` · `398` SVG labels · uncropped `3:4` photos verified · **`0` findings**

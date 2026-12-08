@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-"""Single-source HTML & PDF builder for Unit 4 Bathroom Wainscot Rev R5 (Builder Plan + DIY Guide, EN & ES).
+"""Single-source HTML & PDF builder for Unit 4 Bathroom Wainscot Rev R5 (Stage 1: Base Builder Plan EN & ES).
 
 Usage:
-    python3 plans/bathroom-wainscot/src/build_bathroom_wainscot.py [--pdf]
+    python3 plans/bathroom-wainscot/src/build_bathroom_wainscot.py [--no-pdf]
 
 Reads ONLY:
     plans/bathroom-wainscot/src/data/bathroom-wainscot.json
     plans/bathroom-wainscot/src/data/bathroom-photos-b64.json
 
-Outputs (100% self-contained static HTML with inline SVG & base64 data-URI site photos):
+Outputs (100% self-contained static HTML with inline SVG & base64 data-URI site photos; zero scripts or outside files):
     plans/bathroom-wainscot/Unit4-Bathroom-Wainscot-Builder-Plan_R5_EN.html (& .pdf)
     plans/bathroom-wainscot/Unit4-Bathroom-Wainscot-Builder-Plan_R5_ES.html (& .pdf)
-    plans/bathroom-wainscot/Unit4-Bathroom-Wainscot-DIY-Guide_R5_EN.html (& .pdf)
-    plans/bathroom-wainscot/Unit4-Bathroom-Wainscot-DIY-Guide_R5_ES.html (& .pdf)
 """
 from __future__ import annotations
 
@@ -50,7 +48,7 @@ CSS = """
 html, body {
   margin: 0; padding: 0; background: #ffffff; color: #0f172a;
   font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  font-size: 8.5pt; line-height: 1.24;
+  font-size: 8.4pt; line-height: 1.22;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
 .sheet {
@@ -68,24 +66,28 @@ html, body {
 .hdr-left { flex: 1; min-width: 0; }
 .kicker {
   font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  font-size: 8.2pt; font-weight: 800; letter-spacing: 0.02em; color: #1e3a2f;
+  font-size: 8.1pt; font-weight: 800; letter-spacing: 0.02em; color: #1e3a2f;
 }
-.hdr-left h1 { margin: 1px 0 0 0; font-size: 10.6pt; line-height: 1.15; color: #0f172a; }
+.hdr-left h1 { margin: 1px 0 0 0; font-size: 10.3pt; line-height: 1.15; color: #0f172a; }
 .hdr-right {
   text-align: right; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  font-size: 8.2pt; color: #334155; line-height: 1.2; flex-shrink: 0;
+  font-size: 8.1pt; color: #334155; line-height: 1.18; flex-shrink: 0;
 }
 .sheet-badge {
   display: inline-block; background: #1e3a2f; color: #ffffff;
-  font-weight: 800; font-size: 8.5pt; padding: 1px 8px; border-radius: 4px; margin-bottom: 1px;
+  font-weight: 800; font-size: 8.4pt; padding: 1px 8px; border-radius: 4px; margin-bottom: 1px;
 }
 .gate-bar {
   background: #fffbeb; border: 1.2px solid #e5b869; border-left: 5px solid #b45309;
-  border-radius: 4px; padding: 3px 8px; font-size: 8.2pt; line-height: 1.2; margin-bottom: 4px; flex-shrink: 0;
+  border-radius: 4px; padding: 3px 8px; font-size: 8.15pt; line-height: 1.18; margin-bottom: 4px; flex-shrink: 0;
 }
 .ok-bar {
   background: #ecfdf5; border: 1.2px solid #86efac; border-left: 5px solid #15803d;
-  border-radius: 4px; padding: 3px 8px; font-size: 8.2pt; line-height: 1.2; margin-bottom: 4px; flex-shrink: 0;
+  border-radius: 4px; padding: 3px 8px; font-size: 8.15pt; line-height: 1.18; margin-bottom: 4px; flex-shrink: 0;
+}
+.key-bar {
+  background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #1e3a2f;
+  border-radius: 4px; padding: 3px 6px; font-size: 8.05pt; line-height: 1.16; margin-bottom: 4px; flex-shrink: 0;
 }
 .body-row { display: flex; gap: 8px; flex: 1; min-height: 0; overflow: hidden; }
 .body-col { display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0; overflow: hidden; }
@@ -94,10 +96,9 @@ html, body {
   padding: 5px 7px; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
 }
 .card h2 {
-  margin: 0 0 3px 0; font-size: 9.0pt; color: #1e3a2f;
+  margin: 0 0 3px 0; font-size: 8.9pt; color: #1e3a2f;
   border-bottom: 1.2px solid #dce3e8; padding-bottom: 2px; flex-shrink: 0;
 }
-.card h3 { margin: 3px 0 2px 0; font-size: 8.5pt; color: #0f172a; flex-shrink: 0; }
 .svg-wrap {
   display: flex; align-items: center; justify-content: center;
   background: #ffffff; border: 1px solid #dde3e7; border-radius: 4px;
@@ -109,39 +110,39 @@ html, body {
   padding: 4px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
 }
 .photo-card img {
-  width: auto; max-width: 100%; height: 192px; object-fit: contain;
+  width: auto; max-width: 100%; height: 184px; object-fit: contain;
   border-radius: 3px; border: 1px solid #e2e8f0; display: block; background: #f8fafc;
 }
-.photo-cap { font-size: 8.05pt; color: #1e293b; font-weight: 700; margin-top: 3px; text-align: center; line-height: 1.14; }
+.photo-cap { font-size: 8.05pt; color: #1e293b; font-weight: 700; margin-top: 3px; text-align: center; line-height: 1.13; }
 .photo-feature {
   display: flex; gap: 7px; align-items: center; background: #ffffff;
   border: 1px solid #cbd5e1; border-radius: 4px; padding: 4px 6px; margin-bottom: 4px; flex-shrink: 0;
 }
 .photo-feature img {
-  width: auto; height: 212px; object-fit: contain; flex-shrink: 0;
+  width: auto; height: 200px; object-fit: contain; flex-shrink: 0;
   border-radius: 3px; border: 1px solid #e2e8f0; display: block; background: #f8fafc;
 }
-.photo-feature-notes { flex: 1; min-width: 0; font-size: 8.1pt; line-height: 1.18; color: #1e293b; }
-.photo-feature-notes .pf-title { font-weight: 800; color: #1e3a2f; margin-bottom: 3px; font-size: 8.3pt; }
+.photo-feature-notes { flex: 1; min-width: 0; font-size: 8.05pt; line-height: 1.16; color: #1e293b; }
+.photo-feature-notes .pf-title { font-weight: 800; color: #1e3a2f; margin-bottom: 2px; font-size: 8.2pt; }
 .photo-feature-notes ul { margin: 0 0 0 14px; padding: 0; }
-.photo-feature-notes li { margin-bottom: 3px; }
-table.compact-tbl th, table.compact-tbl td { padding: 1.6px 4px; line-height: 1.13; font-size: 8.05pt; }
-table { width: 100%; border-collapse: collapse; font-size: 8.2pt; }
-th, td { border: 1px solid #cbd5e1; padding: 2.5px 4.5px; text-align: left; vertical-align: top; line-height: 1.18; }
-th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 8.2pt; }
-.mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 8.2pt; }
+.photo-feature-notes li { margin-bottom: 2.5px; }
+table.compact-tbl th, table.compact-tbl td { padding: 1.5px 4px; line-height: 1.13; font-size: 8.05pt; }
+table { width: 100%; border-collapse: collapse; font-size: 8.15pt; }
+th, td { border: 1px solid #cbd5e1; padding: 2.2px 4.5px; text-align: left; vertical-align: top; line-height: 1.16; }
+th { background: #e8f0ec; font-weight: 800; color: #0f172a; font-size: 8.15pt; }
+.mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 8.1pt; }
 .pill {
   display: inline-block; padding: 0.5px 5px; border-radius: 3px; white-space: nowrap;
-  font-weight: 800; font-size: 8.1pt; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-weight: 800; font-size: 8.05pt; font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
 }
 .p-lock { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+.p-park { background: #e2e8f0; color: #1e293b; border: 1px solid #94a3b8; }
 .p-open { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
-.p-hold { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 .p-info { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
-ul.tight, ol.tight { margin: 2px 0 0 17px; padding: 0; font-size: 8.25pt; line-height: 1.22; }
-ul.tight li, ol.tight li { margin-bottom: 2.5px; }
+ul.tight, ol.tight { margin: 2px 0 0 17px; padding: 0; font-size: 8.15pt; line-height: 1.19; }
+ul.tight li, ol.tight li { margin-bottom: 2px; }
 .note-box {
-  border-radius: 4px; padding: 4px 6px; font-size: 8.2pt; line-height: 1.2; margin-top: 3px; flex-shrink: 0;
+  border-radius: 4px; padding: 3.5px 6px; font-size: 8.1pt; line-height: 1.17; margin-top: 3px; flex-shrink: 0;
 }
 .nb-warn { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; color: #7f1d1d; }
 .nb-ok { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #15803d; color: #14532d; }
@@ -149,7 +150,7 @@ ul.tight li, ol.tight li { margin-bottom: 2.5px; }
 .ftr {
   display: flex; justify-content: space-between; gap: 10px;
   font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  font-size: 8.1pt; color: #475569; border-top: 1px solid #cbd5e1;
+  font-size: 8.05pt; color: #475569; border-top: 1px solid #cbd5e1;
   padding-top: 2px; margin-top: 3px; flex-shrink: 0;
 }
 """
@@ -169,86 +170,88 @@ def sheet_wrap(sid: str, idx: int, total: int, kicker: str, title: str, right_su
     )
 
 
-# ==============================================================================
-# BUILDER PLAN (BW-01 .. BW-09, 9 SHEETS)
-# ==============================================================================
 def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) -> str:
     total = 9
     kicker = tr(
         lang,
-        '1231 11TH AVENUE · UNIT 4 BATHROOM · 43" PRIMED PINE WAINSCOT (9-1/2" BASE · 0 CROWN) · REV R5',
-        '1231 11TH AVENUE · BAÑO UNIDAD 4 · LAMBRÍN PINO 43" (BASE 9-1/2" · 0 CORNISA) · REV R5',
+        '1231 11TH AVENUE · UNIT 4 BATHROOM · 43" PRIMED PINE WAINSCOT (9-1/2" BASE) · BUILDER PLAN REV R5',
+        '1231 11TH AVENUE · BAÑO UNIDAD 4 · LAMBRÍN PINO 43" (BASE 9-1/2") · PLAN CONSTRUCTIVO REV R5',
     )
     ftr_l = tr(
         lang,
-        "1231 11th Ave Unit 4 Bathroom · Builder Plan Rev R5 (2026-12-07) · Staged for Owner Review · Source: bathroom-wainscot.json",
-        "1231 11th Ave Baño Unidad 4 · Plan Constructivo Rev R5 (2026-12-07) · En Revisión de Propietaria · Fuente: bathroom-wainscot.json",
+        "1231 11th Ave Unit 4 Bathroom · Builder Plan Rev R5 (2026-12-07) · Staged Draft",
+        "1231 11th Ave Baño Unidad 4 · Plan Constructivo Rev R5 (2026-12-07) · Borrador",
     )
     ftr_r = tr(
         lang,
-        '9-1/2" Primed Pine Base · 27-1/8" Stiles · #8167 Pine Bead · 0 LF Crown · 0 MDF · Zero Pricing',
-        'Base Pino 9-1/2" · Montantes 27-1/8" · Junquillo Pino #8167 · 0 Cornisa · 0 MDF · Cero Precios',
+        '9-1/2" Pine Base · 27-1/8" Stiles · #8167 Pine Bead · No Crown · Zero MDF',
+        'Base Pino 9-1/2" · Montantes 27-1/8" · Pino #8167 · Sin Cornisa · Cero MDF',
     )
     sheets: List[str] = []
 
-    # ---- BW-01: Room Key Plan + H1 Open-Wall Gate + Locked vs OPEN Decisions ----
-    h1_txt = data["open_wall_gate_h1"]["banner_es" if lang == "es" else "banner_en"]
-    lock_rows = "".join(
-        f'<tr><td><span class="pill p-lock">{esc(tr(lang, "LOCKED", "FIJO"))}</span></td>'
+    # ---- BW-01: Room Key Plan + 1-Line Open-Wall Hold Pointer + Tag Key + Locked/Parked/Open ----
+    h1_ptr = data["open_wall_gate_h1"]["pointer_" + lang]
+    tag_key = data["tag_key"][lang]
+
+    def badge_html(kind: str) -> str:
+        if kind == "locked":
+            return f'<span class="pill p-lock">{esc(tr(lang, "LOCKED", "FIJO"))}</span>'
+        if kind == "parked":
+            return f'<span class="pill p-park">{esc(tr(lang, "PARKED", "EN ESPERA"))}</span>'
+        return f'<span class="pill p-open">{esc(tr(lang, "OPEN", "ABIERTO"))}</span>'
+
+    dec_rows = "".join(
+        f'<tr><td style="width:15%;">{badge_html(r["badge_kind"])}</td>'
         f'<td><strong>{esc(r["item_" + lang])}</strong> — {esc(r["detail_" + lang])}</td></tr>'
-        for r in data["locked_decisions"]
-    )
-    open_rows = "".join(
-        f'<tr><td><span class="pill p-open">{esc(tr(lang, "OPEN", "ABIERTO"))}</span></td>'
-        f'<td><strong>{esc(r["item_" + lang])}</strong> — {esc(r["drawn_" + lang])}</td></tr>'
-        for r in data["open_decisions"]
+        for r in data["decisions"]
     )
     bw01_body = (
         '<div class="body-row">'
-        f'  <div class="card" style="width:554px; flex-shrink:0;">'
-        f'    <div class="svg-wrap" style="height:552px;">{svgd.svg_key_plan(data, lang, 540, 548)}</div>'
+        f'  <div class="card" style="width:544px; flex-shrink:0;">'
+        f'    <div class="svg-wrap" style="height:552px;">{svgd.svg_key_plan(data, lang, 530, 548)}</div>'
         '  </div>'
         '  <div class="card" style="flex:1; justify-content:space-between;">'
         '    <div>'
-        f'      <h2>{esc(tr(lang, "Locked Rulings (RUL-20261207-31, -36, -38, -40) vs. OPEN Items", "Definiciones Fijas (RUL-20261207-31..-40) vs. Puntos ABIERTOS"))}</h2>'
-        f'      <table><tbody>{lock_rows}{open_rows}</tbody></table>'
+        f'      <div class="key-bar">{esc(tag_key)}</div>'
+        f'      <h2>{esc(tr(lang, "Owner Decisions: Locked, Parked & Open Field Checks", "Decisiones de Propietaria: Fijos, en Espera y Puntos Abiertos"))}</h2>'
+        f'      <table class="compact-tbl"><tbody>{dec_rows}</tbody></table>'
         '    </div>'
-        f'    <div class="note-box nb-open"><strong>{esc(tr(lang, "PRE-CUT WRITE-IN GATE:", "REGISTRO ANTES DE CORTAR:"))}</strong> '
-        f'{esc(tr(lang, "West = ____ in. · East = ____ in. · South Pier = ____ in. · Jamb-to-BSW = ____ in.", "Oeste = ____ pulg. · Este = ____ pulg. · Mocheta Sur = ____ pulg. · Jamba-BSW = ____ pulg."))}</div>'
+        f'    <div class="note-box nb-open"><strong>{esc(tr(lang, "PRE-CUT FIELD WRITE-IN:", "REGISTRO EN OBRA ANTES DE CORTAR:"))}</strong> '
+        f'{esc(tr(lang, "West = ____ in. · East = ____ in. · South = ____ in. · Jamb-to-BSW Box = ____ in. (need >= 6-3/16\") · Hall H1 = ____ in.", "Oeste = ____ pulg. · Este = ____ pulg. · Sur = ____ pulg. · Jamba a Caja BSW = ____ pulg. (req. >= 6-3/16\") · H1 Pasillo = ____ pulg."))}</div>'
         '  </div>'
         '</div>'
     )
     sheets.append(
         sheet_wrap(
             "BW-01", 1, total, kicker,
-            tr(lang, 'BW-01 — Room Key Plan, Hallway H1 Open-Wall Gate & Locked 9-1/2" Pine vs. OPEN Rulings', 'BW-01 — Planta Llave, Compuerta H1 en Muro Abierto y Definiciones Pino 9-1/2" vs. ABIERTOS'),
-            tr(lang, "Staged Draft · 1:1 Key Plan", "Borrador · Planta 1:1"),
+            tr(lang, 'BW-01 — Room Key Plan, Tag Key & Locked 9-1/2" Pine vs. Parked / Open Decisions', 'BW-01 — Planta Llave, Clave de Etiquetas y Decisiones Fijas Pino 9-1/2" vs. Abiertas'),
+            tr(lang, "Staged Draft · Equal Scale", "Borrador · Escala Igual"),
             bw01_body, ftr_l, ftr_r,
-            f'<div class="gate-bar"><strong>{esc(h1_txt)}</strong></div>',
+            f'<div class="gate-bar"><strong>{esc(h1_ptr)}</strong></div>',
         )
     )
 
-    # ---- BW-02: 6-Stage Order-of-Work Strip (SVG #9) + Complete 9-Item Unpriced Materials BOM ----
+    # ---- BW-02: 7-Stage Chronological Order-of-Work Strip + Unpriced 9-Item Materials Schedule ----
     bom_rows = "".join(
         f'<tr><td class="mono"><strong>{esc(m["code"])}</strong></td>'
         f'<td><strong>{esc(m["item_" + lang])}</strong></td>'
-        f'<td class="mono">{esc(m["sku_" + lang])}</td>'
+        f'<td>{esc(m["sku_" + lang])}</td>'
         f'<td class="mono">{esc(m["qty_" + lang])}</td>'
-        f'<td><span class="pill p-info">{esc(m["status_" + lang])}</span></td></tr>'
+        f'<td><span class="pill p-open">{esc(m["status_" + lang])}</span></td></tr>'
         for m in data["materials_schedule"]
     )
     bw02_body = (
         '<div class="body-col">'
         f'  <div class="card" style="padding:4px 6px; flex-shrink:0;">'
-        f'    <div class="svg-wrap" style="height:244px;">{svgd.svg_order_of_work_strip(data, lang, 966, 240)}</div>'
+        f'    <div class="svg-wrap" style="height:238px;">{svgd.svg_order_of_work_strip(data, lang, 966, 236)}</div>'
         '  </div>'
         '  <div class="card" style="flex:1;">'
-        f'    <h2>{esc(tr(lang, "Unpriced Primed Solid Pine Wainscot, Window/Door & Coatings Schedule (Zero MDF · Zero Crown)", "Programa de Materiales sin Precios — Lambrín de Pino Sólido, Puerta/Ventana y Pintura (0 MDF · 0 Cornisa)"))}</h2>'
-        '    <table><thead><tr>'
-        f'      <th style="width:4%;">#</th><th style="width:39%;">{esc(tr(lang, "Material / Scope", "Material / Alcance"))}</th>'
-        f'      <th style="width:27%;">{esc(tr(lang, "Exact Specification / SKU", "Especificación / Modelo"))}</th>'
-        f'      <th style="width:15%;">{esc(tr(lang, "Quantity", "Cantidad"))}</th>'
-        f'      <th style="width:15%;">{esc(tr(lang, "Gate / Status", "Estado"))}</th>'
+        f'    <h2>{esc(tr(lang, "Unpriced Primed Solid Pine Wainscot, Window/Door & Coatings Schedule (Stock & Item # Checked After Plan Approval)", "Programa de Materiales sin Precios — Lambrín de Pino Sólido, Ventana/Puerta y Pintura (Verificar Tras Aprobar Plan)"))}</h2>'
+        '    <table class="compact-tbl"><thead><tr>'
+        f'      <th style="width:4%;">#</th><th style="width:36%;">{esc(tr(lang, "Material / Scope", "Material / Alcance"))}</th>'
+        f'      <th style="width:27%;">{esc(tr(lang, "Specification", "Especificación"))}</th>'
+        f'      <th style="width:16%;">{esc(tr(lang, "Quantity", "Cantidad"))}</th>'
+        f'      <th style="width:17%;">{esc(tr(lang, "Stock / Item Gate", "Estado de Compra"))}</th>'
         f'    </tr></thead><tbody>{bom_rows}</tbody></table>'
         '  </div>'
         '</div>'
@@ -256,23 +259,23 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
     sheets.append(
         sheet_wrap(
             "BW-02", 2, total, kicker,
-            tr(lang, "BW-02 — Illustrated 6-Stage Order of Work & Unpriced Primed Solid Pine Materials Schedule", "BW-02 — Secuencia Ilustrada de 6 Etapas y Lista de Materiales en Pino Sólido"),
-            tr(lang, "Sequence & Takeoff", "Secuencia y Materiales"),
+            tr(lang, "BW-02 — Chronological 7-Stage Order of Work & Unpriced Primed Solid Pine Materials Schedule", "BW-02 — Secuencia Cronológica de 7 Etapas y Lista de Materiales en Pino Sólido sin Precios"),
+            tr(lang, "7-Stage Sequence & Takeoff", "Secuencia de 7 Etapas"),
             bw02_body, ftr_l, ftr_r,
         )
     )
 
-    # ---- BW-03: West Sink Wall 1:1 Elevation (SVG #2A) + Embedded Full Uncropped Upright IMG_0792 & IMG_0793 ----
+    # ---- BW-03: West Sink Wall Elevation (Assumed ~45-1/2" Span) + Uncropped West Wall Photos ----
     w_rows = [
-        ("W-Base", tr(lang, '0" -> 45-1/2" (9-1/2" pine + 1/8" shim)', '0" -> 45-1/2" (pino 9-1/2" + calza 1/8")'), "#01"),
+        (tr(lang, "W-Base", "Base-O"), tr(lang, '0" – 45-3/8" (9-1/2" pine on 1/8" shims)', '0" – 45-3/8" (pino 9-1/2" sobre calzas 1/8")'), "#01"),
         ("W-S1", '0" – 2-1/2" (27-1/8" H)', "#03"),
-        ("W-B1", tr(lang, '2-1/2" – 14-5/16" (9-11/16"×25" sight)', '2-1/2" – 14-5/16" (9-11/16"×25" libre)'), "#09"),
-        ("W-S2", tr(lang, '14-5/16" – 16-13/16" (under B19 L)', '14-5/16" – 16-13/16" (bajo B19 izq.)'), "#03"),
-        ("W-B2", tr(lang, '16-13/16" – 28-11/16" (CL = 22-3/4")', '16-13/16" – 28-11/16" (Eje = 22-3/4")'), "#10"),
-        ("W-S3", tr(lang, '28-11/16" – 31-3/16" (under B19 R)', '28-11/16" – 31-3/16" (bajo B19 der.)'), "#03"),
-        ("W-B3", tr(lang, '31-3/16" – 43" (9-11/16"×25" sight)', '31-3/16" – 43" (9-11/16"×25" libre)'), "#11"),
-        ("W-S4", tr(lang, '43" – 45-1/2" (1/8" #5077 tile gap)', '43" – 45-1/2" (junta 1/8" #5077)'), "#04"),
-        ("Rail+Cap", tr(lang, '0" -> 45-1/2" (36-3/4"–43.00" AFF)', '0" -> 45-1/2" (36-3/4"–43.00" SNPT)'), "#07,#17"),
+        ("B1", tr(lang, '2-1/2" – 14-1/4" (11-3/4" bay · 9-5/8"×25" sight)', '2-1/2" – 14-1/4" (vano 11-3/4" · 9-5/8"×25" libre)'), "#09"),
+        ("W-S2", tr(lang, '14-1/4" – 16-3/4" (under B19 left edge)', '14-1/4" – 16-3/4" (bajo borde izq. de B19)'), "#03"),
+        ("B2", tr(lang, '16-3/4" – 28-5/8" (11-7/8" bay · 9-3/4"×25" sight)', '16-3/4" – 28-5/8" (vano 11-7/8" · 9-3/4"×25" libre)'), "#10"),
+        ("W-S3", tr(lang, '28-5/8" – 31-1/8" (under B19 right edge)', '28-5/8" – 31-1/8" (bajo borde der. de B19)'), "#03"),
+        ("B3", tr(lang, '31-1/8" – 42-7/8" (11-3/4" bay · 9-5/8"×25" sight)', '31-1/8" – 42-7/8" (vano 11-3/4" · 9-5/8"×25" libre)'), "#11"),
+        ("W-S4", tr(lang, '42-7/8" – 45-3/8" (+ 1/8" #5077 joint to 45-1/2")', '42-7/8" – 45-3/8" (+ junta 1/8" #5077 a 45-1/2")'), "#04"),
+        (tr(lang, "Rail+Cap", "Riel+Tapa"), tr(lang, '0" – 45-3/8" (36-3/4"–43" AFF / 44-3/4" subfloor)', '0" – 45-3/8" (36-3/4"–43" SNPT / 44-3/4" subpiso)'), "#07,#17"),
     ]
     w_tbl = "".join(f'<tr><td><strong>{esc(a)}</strong></td><td class="mono">{esc(b)}</td><td class="mono">{esc(c)}</td></tr>' for a, b, c in w_rows)
     bw03_body = (
@@ -283,39 +286,40 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         '  <div class="card" style="flex:1; justify-content:space-between;">'
         '    <div>'
         '      <div class="photo-row">'
-        f'        <div class="photo-card"><img src="{photos["img_0792"]["data_uri"]}" alt="IMG_0792"/><div class="photo-cap">{esc(tr(lang, "IMG_0792 (Full Wall): Sink pipes below; masked box & B20s above", "IMG_0792 (Completa): Tubos abajo; caja cubierta y B20 arriba"))}</div></div>'
-        f'        <div class="photo-card"><img src="{photos["img_0793"]["data_uri"]}" alt="IMG_0793"/><div class="photo-cap">{esc(tr(lang, "IMG_0793 (Full Wall): 43\" window sill, RedGard & K-1821 tub", "IMG_0793 (Completa): Repisa 43\", RedGard y tina K-1821"))}</div></div>'
+        f'        <div class="photo-card"><img src="{photos["img_0792"]["data_uri"]}" alt="West sink wall photo"/><div class="photo-cap">{esc(tr(lang, "Standing at doorway facing West (Dec 4): Sink stubs below; masked cabinet & sconces above", "Desde la puerta mirando al Oeste (4 dic): Tubos abajo; gabinete cubierto y luces arriba"))}</div></div>'
+        f'        <div class="photo-card"><img src="{photos["img_0793"]["data_uri"]}" alt="West window and tub photo"/><div class="photo-cap">{esc(tr(lang, "Standing at doorway facing NW (Dec 4): 43\" window stool, wet membrane & 22\" tub", "Desde la puerta mirando al NO (4 dic): Repisa 43\", membrana roja y tina de 22\""))}</div></div>'
         '      </div>'
-        f'      <h2>{esc(tr(lang, "West Wall Left-to-Right Tape Stations", "Estaciones de Cinta Izq. a Der. (Oeste)"))}</h2>'
-        f'      <table class="compact-tbl"><thead><tr><th>{esc(tr(lang, "Piece", "Pieza"))}</th><th>{esc(tr(lang, "Station (from SW Casing 0\")", "Medida desde Chambrana 0\""))}</th><th>{esc(tr(lang, "Stick", "Tramo"))}</th></tr></thead><tbody>{w_tbl}</tbody></table>'
+        f'      <h2>{esc(tr(lang, "West Tape Stations (Assumed ~45-1/2\" Span — Verify)", "Estaciones Muro Oeste (Claro Asumido ~45-1/2\" — Verificar)"))}</h2>'
+        f'      <table class="compact-tbl"><thead><tr><th>{esc(tr(lang, "Piece", "Pieza"))}</th><th>{esc(tr(lang, "From 3/4\" South Casing Face (0\")", "Desde Cara 3/4\" Chambrana Sur (0\")"))}</th><th>{esc(tr(lang, "Stick", "Tramo"))}</th></tr></thead><tbody>{w_tbl}</tbody></table>'
         '    </div>'
-        f'    <div class="note-box nb-warn"><strong>{esc(tr(lang, "IMG_0792 CHECK & WRITE-IN:", "VERIFICAR IMG_0792 Y MEDIDA:"))}</strong> '
-        f'{esc(tr(lang, "Confirm recessed box in IMG_0792 is removed for surface B19 & check B20-L/R spacing before mud. West Span = ____ in.", "Confirmar retiro de caja empotrada en IMG_0792 para B19 superficial y simetría B20-L/R. Claro Oeste = ____ pulg."))}</div>'
+        f'    <div class="note-box nb-warn"><strong>{esc(tr(lang, "FIELD CHECKS BEFORE DRYWALL FINISH & CUTTING:", "REVISIONES EN OBRA ANTES DE PASTA Y CORTE:"))}</strong> '
+        f'{esc(tr(lang, "Confirm recessed box in Dec 4 photo is removed for surface B19; verify V1 & B20-L/R stations per Electrical Plan; tape clear span from 3/4\" South door-casing face to 35\" tile stop = ____ in. (settles ~45-1/2\" vs 47-1/8\" key-plan run).", "Confirmar retiro de caja empotrada (foto 4 dic) para B19 superficial; verificar V1 y B20-L/R con Plan Eléctrico; medir claro desde cara 3/4\" de chambrana Sur al tope de azulejo 35\" = ____ pulg."))}</div>'
         '  </div>'
         '</div>'
     )
     sheets.append(
         sheet_wrap(
             "BW-03", 3, total, kicker,
-            tr(lang, 'BW-03 — West Sink Wall 1:1 Face-On Elevation (45-1/2" · 3 Bays · CL = 22-3/4" · 9-1/2" Pine)', 'BW-03 — Alzado Frontal 1:1 Muro Oeste Lavabo (45-1/2" · 3 Tableros · Eje 22-3/4" · Pino 9-1/2")'),
-            tr(lang, "West Wall · 1:1 Face-On", "Muro Oeste · 1:1 Frontal"),
+            tr(lang, 'BW-03 — West Sink Wall Face-On Elevation (Drawn on Assumed ~45-1/2" Span — Verify in Field)', 'BW-03 — Alzado Frontal Muro Oeste Lavabo (Dibujado sobre Claro Asumido ~45-1/2" — Verificar en Obra)'),
+            tr(lang, "West Wall · Equal Scale", "Muro Oeste · Escala Igual"),
             bw03_body, ftr_l, ftr_r,
-            f'<div class="ok-bar"><strong>{esc(tr(lang, "WEST SYMMETRY & BOUNDARY (clear_between_casings):", "SIMETRÍA Y LÍMITE OESTE (clear_between_casings):"))}</strong> '
-            f'{esc(tr(lang, "0\" South 1×6 pine door casing -> 45-1/2\" North 43.00\" wood stool / 35\" Run D bullnose. Surface B19 (15.75\" W) edges align over W-S2 & W-S3!", "0\" chambrana Sur 1×6 -> 45-1/2\" repisa Norte 43.00\" / bullnose 35\". ¡Bordes de B19 (15.75\") alinean sobre W-S2 y W-S3!"))}</div>',
+            f'<div class="ok-bar"><strong>{esc(tr(lang, "WEST MEASUREMENT BOUNDARY & WINDOW SEALING:", "LÍMITE DE MEDICIÓN OESTE Y SELLADO DE VENTANA:"))}</strong> '
+            f'{esc(tr(lang, "Measured clear from the 3/4\" projecting face of the perpendicular South 1×6 (5-1/2\") door casing (0\") to the West 35\" shower tile bullnose edge (~45-1/2\", deducting 1/8\" silicone joint -> 45-3/8\" wood). Seal all faces, backs & cut ends of 5-1/2\" pine window casing and 43\" wood stool twice before install.", "Medido libre desde el canto saliente de 3/4\" de la chambrana perpendicular Sur 1×6 (0\") hasta el bullnose Oeste a 35\" (~45-1/2\", restando 1/8\" de silicona -> 45-3/8\" madera). Pre-sellar todas las caras, reversos y cantos de chambrana 5-1/2\" y repisa 43\" con 2 manos antes de instalar."))}</div>',
         )
     )
 
-    # ---- BW-04: East Toilet Wall 1:1 Elevation (SVG #2B) + Embedded Full Uncropped Upright IMG_0794 ----
+    # ---- BW-04: East Toilet Wall Elevation (Assumed ~47-1/8" Span) + Uncropped East Wall Photo ----
     e_rows = [
-        ("E-Base", tr(lang, '0" -> 47-1/8" (y=35"–82-1/8" · 9-1/2" pine)', '0" -> 47-1/8" (y=35"–82-1/8" · pino 9-1/2")'), "#01"),
-        ("E-S1", tr(lang, '0" – 2-1/2" (y=35"–37-1/2" + 1/8" gap)', '0" – 2-1/2" (y=35"–37-1/2" + junta 1/8")'), "#05"),
-        ("E-B1", tr(lang, '2-1/2" – 14-7/8" (10-1/4"×25" sight)', '2-1/2" – 14-7/8" (10-1/4"×25" libre)'), "#12"),
-        ("E-S2", '14-7/8" – 17-3/8" (y=49-7/8"–52-3/8")', "#05"),
-        ("E-B2", tr(lang, '17-3/8" – 29-3/4" (WC @ y=58-9/16")', '17-3/8" – 29-3/4" (WC @ y=58-9/16")'), "#13"),
-        ("E-S3", '29-3/4" – 32-1/4" (y=64-3/4"–67-1/4")', "#06"),
-        ("E-B3", tr(lang, '32-1/4" – 44-5/8" (T1 @ 13" · 0" Flush!)', '32-1/4" – 44-5/8" (T1 @ 13" · ¡0" a Ras!)'), "#14"),
-        ("E-S4", tr(lang, '44-5/8" – 47-1/8" (3-1/4" Method A SE)', '44-5/8" – 47-1/8" (3-1/4" Método A SE)'), "#06/#02"),
-        ("Rail+Cap", tr(lang, '0" -> 47-1/8" (36-3/4"–43.00" AFF)', '0" -> 47-1/8" (36-3/4"–43.00" SNPT)'), "#07,#17"),
+        (tr(lang, "Joint", "Junta"), tr(lang, '0" – 1/8" (y=35"–35-1/8" · #5077 Frost silicone)', '0" – 1/8" (y=35"–35-1/8" · silicona #5077 Frost)'), "—"),
+        (tr(lang, "E-Base", "Base-E"), tr(lang, '1/8" – 47-1/8" (47" wood · 9-1/2" pine on shims)', '1/8" – 47-1/8" (47" madera · pino 9-1/2" + calzas)'), "#01"),
+        ("E-S1", '1/8" – 2-5/8" (y=35-1/8"–37-5/8")', "#05"),
+        ("B1", tr(lang, '2-5/8" – 14-11/16" (12-1/16" · 9-15/16"×25" sight)', '2-5/8" – 14-11/16" (12-1/16" · 9-15/16"×25" libre)'), "#12"),
+        ("E-S2", '14-11/16" – 17-3/16" (y=49-11/16"–52-3/16")', "#05"),
+        ("B2", tr(lang, '17-3/16" – 29-5/16" (12-1/8" WC · 10"×25" sight)', '17-3/16" – 29-5/16" (12-1/8" WC · 10"×25" libre)'), "#13"),
+        ("E-S3", '29-5/16" – 31-13/16" (y=64-5/16"–66-13/16")', "#06"),
+        ("B3", tr(lang, '31-13/16" – 43-7/8" (12-1/16" · T1 @ 15-1/2" AFF)', '31-13/16" – 43-7/8" (12-1/16" · T1 a 15-1/2" SNPT)'), "#14"),
+        ("E-S4", tr(lang, '43-7/8" – 47-1/8" (3-1/4" Option A: 2-1/2" + 3/4")', '43-7/8" – 47-1/8" (3-1/4" Opción A: 2-1/2" + 3/4")'), "#02"),
+        (tr(lang, "Rail+Cap", "Riel+Tapa"), tr(lang, '1/8" – 47-1/8" (47" wood · 43" AFF / 44-3/4" sub.)', '1/8" – 47-1/8" (47" madera · 43" SNPT / 44-3/4" sub.)'), "#07,#17"),
     ]
     e_tbl = "".join(f'<tr><td><strong>{esc(a)}</strong></td><td class="mono">{esc(b)}</td><td class="mono">{esc(c)}</td></tr>' for a, b, c in e_rows)
     bw04_body = (
@@ -326,45 +330,46 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         '  <div class="card" style="flex:1; justify-content:space-between;">'
         '    <div>'
         '      <div class="photo-feature">'
-        f'        <img src="{photos["img_0794"]["data_uri"]}" alt="IMG_0794"/>'
+        f'        <img src="{photos["img_0794"]["data_uri"]}" alt="East toilet wall photo"/>'
         '        <div class="photo-feature-notes">'
-        f'          <div class="pf-title">{esc(tr(lang, "IMG_0794 (Uncropped East Wall):", "IMG_0794 (Muro Este Completo):"))}</div>'
+        f'          <div class="pf-title">{esc(tr(lang, "Standing at West wall facing East (Dec 4):", "Desde el muro Oeste mirando al Este (4 dic):"))}</div>'
         '          <ul>'
-        f'            <li>{esc(tr(lang, "Left (pink RedGard): North/East tub wet zone stopping at 35\" seam.", "Izq. (RedGard): Zona húmeda de tina que termina a 35\"."))}</li>'
-        f'            <li>{esc(tr(lang, "Right (green board): 47-1/8\" East dry wall over J-01 1-5/8\" furring.", "Der. (panel verde): Muro seco Este 47-1/8\" con tiras J-01."))}</li>'
-        f'            <li>{esc(tr(lang, "Lower wall: K-1821 tub apron left; WC & T1 GFCI zone right.", "Abajo: Faldón tina K-1821 izq.; zona WC y contacto T1 der."))}</li>'
+        f'            <li>{esc(tr(lang, "Left (pink membrane): Wet shower zone stopping at 35\" seam.", "Izq. (membrana rosa): Zona húmeda que termina en la junta de 35\"."))}</li>'
+        f'            <li>{esc(tr(lang, "Right (green drywall): ~47-1/8\" East dry wall over 1-5/8\" furring.", "Der. (tablaroca verde): Muro seco Este (~47-1/8\") sobre tiras 1-5/8\"."))}</li>'
+        f'            <li>{esc(tr(lang, "Lower right: Parked toilet zone & open T1 GFCI cutout.", "Abajo der.: Zona de inodoro en espera y recorte abierto para T1."))}</li>'
         '          </ul>'
         '        </div>'
         '      </div>'
-        f'      <h2>{esc(tr(lang, "East Dual-Datum Stile Tape Stations", "Estaciones Doble Referencia (Muro Este)"))}</h2>'
-        f'      <table class="compact-tbl"><thead><tr><th>{esc(tr(lang, "Piece", "Pieza"))}</th><th>{esc(tr(lang, "From 35\" Stop (Room y)", "Desde Tope 35\" (y Sala)"))}</th><th>{esc(tr(lang, "Stick", "Tramo"))}</th></tr></thead><tbody>{e_tbl}</tbody></table>'
+        f'      <h2>{esc(tr(lang, "East Tape Stations (Assumed ~47-1/8\" Span — Verify)", "Estaciones Muro Este (Claro Asumido ~47-1/8\" — Verificar)"))}</h2>'
+        f'      <table class="compact-tbl"><thead><tr><th>{esc(tr(lang, "Piece", "Pieza"))}</th><th>{esc(tr(lang, "From 35\" Tile Edge (Room y)", "Desde Tope 35\" (y del Cuarto)"))}</th><th>{esc(tr(lang, "Stick", "Tramo"))}</th></tr></thead><tbody>{e_tbl}</tbody></table>'
         '    </div>'
-        f'    <div class="note-box nb-warn"><strong>{esc(tr(lang, "CEC 314.20 FLUSH T1 & PARKED WC:", "CAJA T1 A RAS (CEC 314.20) E INODORO:"))}</strong> '
-        f'{esc(tr(lang, "Set T1 (13\" AFF, >36\" from tub) 0\" FLUSH w/ listed extender; check plate clears 10-11/16\" lower bead. Toilet check parked (Dec 7). East Span = ____ in.", "Caja T1 (13\" SNPT) 0\" A RAS con extensor; librar junquillo inferior (10-11/16\"). Revisión de WC en espera (7 dic). Claro Este = ____ pulg."))}</div>'
+        f'    <div class="note-box nb-warn"><strong>{esc(tr(lang, "T1 COVER-PLATE CLEARANCE & FLUSH BOX (OPEN / VERIFY):", "HOLGURA DE PLACA T1 Y CAJA A RAS (ABIERTO / VERIFICAR):"))}</strong> '
+        f'{esc(tr(lang, "Set T1 (> 36\" horizontally from tub rim) at 15-1/2\" AFF center (or horizontal in panel) so a 4-1/2\" plate bottom at 13-1/4\" clears the 10-11/16\" lower bead by 2-9/16\" (older 13\" height assumed a 7-1/4\" base). Use listed flush box extender (CEC 314.20). East Span = ____ in.", "Ubicar T1 (a más de 36\" horizontales del borde de la tina) a 15-1/2\" SNPT al centro (o horizontal en el paño) para que la placa de 4-1/2\" libre por 2-9/16\" el junquillo inferior de 10-11/16\" (la cota previa de 13\" asumía base de 7-1/4\"). Usar extensor a ras (CEC 314.20). Claro Este = ____ pulg."))}</div>'
         '  </div>'
         '</div>'
     )
     sheets.append(
         sheet_wrap(
             "BW-04", 4, total, kicker,
-            tr(lang, 'BW-04 — East Toilet Wall 1:1 Face-On Elevation (47-1/8" Dry Over J-01 1-5/8" Furring)', 'BW-04 — Alzado Frontal 1:1 Muro Este Inodoro (47-1/8" Seco Sobre Engrosado J-01 de 1-5/8")'),
-            tr(lang, "East Wall · 1:1 Face-On", "Muro Este · 1:1 Frontal"),
+            tr(lang, 'BW-04 — East Toilet Wall Face-On Elevation (Drawn on Assumed ~47-1/8" Span Over 1-5/8" Furring — Verify)', 'BW-04 — Alzado Frontal Muro Este Inodoro (Sobre Claro Asumido ~47-1/8" y Tiras de 1-5/8" — Verificar)'),
+            tr(lang, "East Wall · Equal Scale", "Muro Este · Escala Igual"),
             bw04_body, ftr_l, ftr_r,
-            f'<div class="ok-bar"><strong>{esc(tr(lang, "EAST FURRING & TILE JOINT (to_casing_edge):", "ENGROSADO J-01 Y JUNTA DE AZULEJO (to_casing_edge):"))}</strong> '
-            f'{esc(tr(lang, "J-01 1-5/8\" furring converts 12\" bare drain to 10\" finished rough-in. Hold 1/8\" gap at 35\" Run C AO 0025 bullnose for #5077 Frost 100% silicone LAST.", "Tiras J-01 de 1-5/8\" convierten drenaje de 12\" a 10\". Dejar junta de 1/8\" en bullnose 35\" para silicona 100% #5077 Frost AL FINAL."))}</div>',
+            f'<div class="ok-bar"><strong>{esc(tr(lang, "EAST 1-5/8\" FURRING, 3-1/2\" STAINLESS NAILS & SE CORNER:", "ENGROSADO ESTE DE 1-5/8\", CLAVOS INOX DE 3-1/2\" Y ESQUINA SE:"))}</strong> '
+            f'{esc(tr(lang, "1-5/8\" furring converts 12\" bare drain to 10\" finished toilet rough-in (toilet pull/reset on HOLD). Drive 3-1/2\" 15/16 ga stainless finish nails through furring into 2×4 studs. E-S4 (3-1/4\" from #02 offcut) leaves 2-1/2\" visible on East and 3/4\" behind South S-S1.", "El engrosado de 1-5/8\" convierte el drenaje de 12\" a 10\" terminado (retiro de WC en ESPERA). Usar clavos inox cal. 15/16 de 3-1/2\" pasando el engrosado hasta los postes 2×4. E-S4 (3-1/4\" del sobrante #02) deja 2-1/2\" visibles al Este y 3/4\" tras S-S1."))}</div>',
         )
     )
 
-    # ---- BW-05: South Entry Wall 1:1 Elevation (SVG #2C) + Embedded Full Uncropped Upright IMG_0795 ----
+    # ---- BW-05: South Entry Wall Elevation (Assumed ~32-5/8" Pier) + Uncropped South Wall Photo ----
     s_rows = [
-        ("S-Base", tr(lang, '0" -> 32-5/8" (or ____" · 9-1/2" pine)', '0" -> 32-5/8" (o ____" · pino 9-1/2")'), "#02"),
-        ("S-S1", tr(lang, '0" – 2-1/2" (butts E-S4 at SE corner)', '0" – 2-1/2" (topa E-S4 en esquina SE)'), "#04"),
-        ("S-B1", tr(lang, '2-1/2" – 15-1/16" (10-7/16"×25" sight)', '2-1/2" – 15-1/16" (10-7/16"×25" libre)'), "#15"),
-        ("S-S2", tr(lang, '15-1/16" – 17-9/16" (omit if 1-Bay)', '15-1/16" – 17-9/16" (omitir en 1-Tab)'), "#04"),
-        ("S-B2*", tr(lang, '17-9/16" – 30-1/8" (or 22-1/8" 1-Bay)', '17-9/16" – 30-1/8" (o 22-1/8" 1-Tab)'), "#16"),
-        ("S-S3", tr(lang, '30-1/8" – 32-5/8" (butts 1×6 casing)', '30-1/8" – 32-5/8" (topa chambrana 1×6)'), "#05"),
-        ("Rail+Cap", tr(lang, '0" -> 1×6 casing (clip 3/4" overhang)', '0" -> chambrana 1×6 (recortar vuelo 3/4")'), "#08,#18"),
-        ("Door", tr(lang, '28"×1-3/8" outward (W hinge, E latch)', 'Puerta 28"×1-3/8" afuera (bis. O, chapa E)'), tr(lang, "On Site", "En Obra")),
+        (tr(lang, "E-Edge", "Canto-E"), tr(lang, '0" – 3/4" (occupied by East E-Base / E-S4 / E-Rail)', '0" – 3/4" (ocupado por espesor Este E-Base / E-S4 / Riel)'), "—"),
+        (tr(lang, "S-Base", "Base-S"), tr(lang, '3/4" – 32-5/8" (31-7/8" wood · 9-1/2" pine on shims)', '3/4" – 32-5/8" (31-7/8" madera · pino 9-1/2" + calzas)'), "#02"),
+        ("S-S1", tr(lang, '3/4" – 3-1/4" (2-1/2" visible face, butts E-S4)', '3/4" – 3-1/4" (cara visible 2-1/2", topa E-S4)'), "#04"),
+        ("B1", tr(lang, '3-1/4" – 15-7/16" (12-3/16" · 10-1/16"×25" sight)', '3-1/4" – 15-7/16" (12-3/16" · 10-1/16"×25" libre)'), "#15"),
+        ("S-S2*", tr(lang, '15-7/16" – 17-15/16" (omit in 1-bay alternate)', '15-7/16" – 17-15/16" (omitir en alternativa 1-tab)'), "#04"),
+        ("B2*", tr(lang, '17-15/16" – 30-1/8" (or 21-3/8" single bay)', '17-15/16" – 30-1/8" (o 21-3/8" en 1 tablero)'), "#16"),
+        ("S-S3", tr(lang, '30-1/8" – 32-5/8" (butts 5-1/2" pine door casing)', '30-1/8" – 32-5/8" (topa chambrana 5-1/2" de puerta)'), "#05"),
+        (tr(lang, "Rail+Cap", "Riel+Tapa"), tr(lang, '3/4" – 32-5/8" (31-7/8" rail · 32-5/8" coped cove)', '3/4" – 32-5/8" (riel 31-7/8" · moldura copada 32-5/8")'), "#08,#18"),
+        (tr(lang, "Door", "Puerta"), tr(lang, '28" × 1-3/8" outward (W hinges, E latch, 5-1/2" casing)', '28" × 1-3/8" afuera (bis. O, chapa E, marco 5-1/2")'), tr(lang, "Verify", "Verif.")),
     ]
     s_tbl = "".join(f'<tr><td><strong>{esc(a)}</strong></td><td class="mono">{esc(b)}</td><td class="mono">{esc(c)}</td></tr>' for a, b, c in s_rows)
     bw05_body = (
@@ -375,113 +380,115 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         '  <div class="card" style="flex:1; justify-content:space-between;">'
         '    <div>'
         '      <div class="photo-feature">'
-        f'        <img src="{photos["img_0795"]["data_uri"]}" alt="IMG_0795"/>'
+        f'        <img src="{photos["img_0795"]["data_uri"]}" alt="South entry wall photo"/>'
         '        <div class="photo-feature-notes">'
-        f'          <div class="pf-title">{esc(tr(lang, "IMG_0795 (Uncropped Entry Wall):", "IMG_0795 (Muro Sur Completo):"))}</div>'
+        f'          <div class="pf-title">{esc(tr(lang, "Standing inside facing South doorway (Dec 4):", "Desde el interior mirando al Sur / puerta (4 dic):"))}</div>'
         '          <ul>'
-        f'            <li>{esc(tr(lang, "Right opening: Bare 28\" outward-swing door frame before 1×6 pine casing.", "Der.: Marco de puerta 28\" hacia afuera antes de chambrana 1×6."))}</li>'
-        f'            <li>{esc(tr(lang, "Center-left @ 48\": BSW 2-gang switch box close to East jamb — check casing!", "Centro-izq. 48\": Caja doble BSW cerca de jamba Este — ¡medir!"))}</li>'
-        f'            <li>{esc(tr(lang, "Left pier & floor: South pier receiving 9-1/2\" pine base & 43\" cap.", "Izq. y piso: Mocheta Sur para base pino 9-1/2\" y tapa 43\"."))}</li>'
+        f'            <li>{esc(tr(lang, "Right opening: Bare 28\" outward door jamb before 5-1/2\" pine casing.", "Der.: Marco de puerta 28\" hacia afuera antes de chambrana 5-1/2\"."))}</li>'
+        f'            <li>{esc(tr(lang, "Center-left @ 48\": BSW 2-gang switch box close to bare East jamb.", "Centro-izq. 48\": Caja doble BSW cerca de la jamba Este sin marco."))}</li>'
+        f'            <li>{esc(tr(lang, "Hallway side of pier: Horizontal H1 mounts in 9-1/2\" hallway base.", "Lado pasillo: Contacto horizontal H1 va en rodapié 9-1/2\" del pasillo."))}</li>'
         '          </ul>'
         '        </div>'
         '      </div>'
-        f'      <h2>{esc(tr(lang, "South Entry Pier Schedule (See BW-06 Alternates)", "Programa Mocheta Sur (Ver Alternativas BW-06)"))}</h2>'
-        f'      <table class="compact-tbl"><thead><tr><th>{esc(tr(lang, "Piece", "Pieza"))}</th><th>{esc(tr(lang, "Station (from SE Corner 0\")", "Medida desde Esquina SE 0\""))}</th><th>{esc(tr(lang, "Stick", "Tramo"))}</th></tr></thead><tbody>{s_tbl}</tbody></table>'
+        f'      <h2>{esc(tr(lang, "South Pier Stations (Assumed ~32-5/8\" — See BW-06)", "Estaciones Mocheta Sur (Asumido ~32-5/8\" — Ver BW-06)"))}</h2>'
+        f'      <table class="compact-tbl"><thead><tr><th>{esc(tr(lang, "Piece", "Pieza"))}</th><th>{esc(tr(lang, "From Bare SE Drywall Corner (0\")", "Desde Esquina SE en Tablaroca (0\")"))}</th><th>{esc(tr(lang, "Stick", "Tramo"))}</th></tr></thead><tbody>{s_tbl}</tbody></table>'
         '    </div>'
-        f'    <div class="note-box nb-warn"><strong>{esc(tr(lang, "IMG_0795 BSW CASING CHECK:", "REVISIÓN BSW VS CHAMBRANA (IMG_0795):"))}</strong> '
-        f'{esc(tr(lang, "In IMG_0795, BSW 2-gang sits close to bare East jamb! Tape Jamb-to-BSW = ____ in. (need >=5-3/4\" for 5-1/4\" casing + 3/16\" reveal). Clear Pier = ____ in.", "¡En IMG_0795 la caja doble BSW está cerca de la jamba Este! Medir Jamba-BSW = ____ pulg. (req. >=5-3/4\"). Claro Mocheta = ____ pulg."))}</div>'
+        f'    <div class="note-box nb-warn"><strong>{esc(tr(lang, "BSW PLATE OVERHANG (>= 6-3/16\") & HALLWAY H1 CHECK:", "VUELO DE PLACA BSW (>= 6-3/16\") Y CONTACTO H1 PASILLO:"))}</strong> '
+        f'{esc(tr(lang, "Tape bare East jamb to BSW box edge = ____ in. Need >= 6-3/16\" (5-1/2\" 1×6 casing + 3/16\" jamb reveal + 1/2\" 2-gang switch-plate overhang past box edge). Also tape Hallway H1 horizontal baseboard station = ____ in. (clear of BSW).", "Medir jamba Este sin marco al borde de caja BSW = ____ pulg. Se requiere >= 6-3/16\" (5-1/2\" de chambrana 1×6 + 3/16\" de retiro en jamba + 1/2\" que sobresale la placa doble más allá de la caja). Medir H1 en pasillo = ____ pulg."))}</div>'
         '  </div>'
         '</div>'
     )
     sheets.append(
         sheet_wrap(
             "BW-05", 5, total, kicker,
-            tr(lang, 'BW-05 — South Entry Wall 1:1 Face-On Elevation (East Pier + 28" Outward Door · 0 Crown)', 'BW-05 — Alzado Frontal 1:1 Muro Sur de Entrada (Mocheta Este + Puerta 28" · 0 Cornisa)'),
-            tr(lang, "South Wall · 1:1 Face-On", "Muro Sur · 1:1 Frontal"),
+            tr(lang, 'BW-05 — South Entry Wall Face-On Elevation (Drawn on Assumed ~32-5/8" Pier + 28" Door — Verify)', 'BW-05 — Alzado Frontal Muro Sur de Entrada (Sobre Mocheta Asumida ~32-5/8" + Puerta 28" — Verificar)'),
+            tr(lang, "South Wall · Equal Scale", "Muro Sur · Escala Igual"),
             bw05_body, ftr_l, ftr_r,
-            f'<div class="gate-bar"><strong>{esc(tr(lang, "OPEN SOUTH PIER CLEAR-SPAN GATE (to_outer_casing):", "COMPUERTA ABIERTA DE CLARO EN MOCHETA SUR (to_outer_casing):"))}</strong> '
-            f'{esc(tr(lang, "Verify whether 32-5/8\" is already clear of 1×6 door casing (2 bays) or bare jamb-to-corner leaving ≈25\"–27-1/8\" clear (1 bay — see Sheet BW-06).", "Verificar si 32-5/8\" ya descuenta la chambrana 1×6 (2 tableros) o si al colocarla quedan ≈25\"–27-1/8\" libres (1 tablero — ver Hoja BW-06)."))}</div>',
+            f'<div class="gate-bar"><strong>{esc(tr(lang, "OPEN SOUTH PIER CLEAR-SPAN GATE (MEASURED TO OUTSIDE OF 5-1/2\" DOOR CASING):", "COMPUERTA ABIERTA DE CLARO EN MOCHETA SUR (MEDIDO AL EXTERIOR DE CHAMBRANA 5-1/2\"):"))}</strong> '
+            f'{esc(tr(lang, "Set East corner stile E-S4 (3/4\" thick) and 5-1/2\" (1×6) East door casing first, then tape clear wood span between them: ~31-7/8\" gives 2 bays; ~24-1/2\"–26-3/8\" gives 1 bay (see Sheet BW-06).", "Instalar primero montante Este E-S4 (3/4\" espesor) y chambrana Este de 5-1/2\" (1×6), y medir el claro libre entre ambos: ~31-7/8\" da 2 tableros; ~24-1/2\"–26-3/8\" da 1 tablero (ver Hoja BW-06)."))}</div>',
         )
     )
 
-    # ---- BW-06: South Pier Alternates (SVG #10) + Inside SE Corner Plan View (SVG #6) ----
+    # ---- BW-06: South Pier Alternates + Inside SE Corner Plan View ----
     bw06_body = (
         '<div class="body-row">'
         f'  <div class="card" style="width:524px; flex-shrink:0; justify-content:space-between;">'
         f'    <div class="svg-wrap" style="height:540px;">{svgd.svg_south_pier_alternates(data, lang, 510, 530)}</div>'
-        f'    <div class="note-box nb-open">{esc(tr(lang, "OPEN OWNER CHECK: Confirm 2-Bay vs. 1-Bay once Clear Pier (____ in.) is taped after 1×6 casing.", "CONFIRMAR CON PROPIETARIA: Elegir 2 vs. 1 tablero al medir el claro real (____ pulg.) tras chambrana 1×6."))}</div>'
+        f'    <div class="note-box nb-open">{esc(tr(lang, "OPEN OWNER CHECK: Confirm 2-Bay vs. 1-Bay once clear South wood span (____ in.) is taped between E-S4 and 5-1/2\" door casing.", "CONFIRMAR CON PROPIETARIA: Elegir 2 vs. 1 tablero al medir el claro real (____ pulg.) entre E-S4 y chambrana 5-1/2\"."))}</div>'
         '  </div>'
         '  <div class="card" style="flex:1; justify-content:space-between;">'
         f'    <div class="svg-wrap" style="height:540px;">{svgd.svg_se_corner_plan(data, lang, 445, 530)}</div>'
-        f'    <div class="note-box nb-ok">{esc(tr(lang, "RECOMMENDED: Method A rips 3-1/4\" × 27-1/8\" E-S4 from Stick #02 offcut -> full 2-1/2\" on BOTH walls!", "RECOMENDADO: Método A saca E-S4 de 3-1/4\" × 27-1/8\" del sobrante #02 -> ¡2-1/2\" visibles en AMBOS muros!"))}</div>'
+        f'    <div class="note-box nb-ok">{esc(tr(lang, "RECOMMENDED (OPTION A): Rip 3-1/4\" × 27-1/8\" E-S4 from Stick #02 offcut so both East and South corner stiles show a full 2-1/2\" face.", "RECOMENDADO (OPCIÓN A): Cortar E-S4 de 3-1/4\" × 27-1/8\" del sobrante #02 para que ambas caras visibles en esquina midan 2-1/2\"."))}</div>'
         '  </div>'
         '</div>'
     )
     sheets.append(
         sheet_wrap(
             "BW-06", 6, total, kicker,
-            tr(lang, 'BW-06 — South Pier Side-by-Side Alternates (32-5/8" vs. 27-1/8") & Inside SE Corner Plan Math', 'BW-06 — Alternativas de Mocheta Sur (32-5/8" vs. 27-1/8") y Esquina Interior SE en Planta'),
-            tr(lang, "Alternates & Corner Math", "Alternativas y Esquina SE"),
+            tr(lang, 'BW-06 — South Pier Alternates (~32-5/8" vs. ~27-1/8") & Inside SE Corner 3/4" Overlap Closure', 'BW-06 — Alternativas de Mocheta Sur (~32-5/8" vs. ~27-1/8") y Cierre de Esquina Interior SE en Pino 3/4"'),
+            tr(lang, "Alternates & Corner Closure", "Alternativas y Esquina SE"),
             bw06_body, ftr_l, ftr_r,
         )
     )
 
-    # ---- BW-07: Floor-to-Cap Wall Section (SVG #3) + Enlarged Typical Bay Detail (SVG #4) ----
+    # ---- BW-07: Floor-to-Cap Wall Section + Enlarged Typical Bay Detail ----
     bw07_body = (
         '<div class="body-row">'
         f'  <div class="card" style="flex:1; justify-content:space-between;">'
-        f'    <div class="svg-wrap" style="height:540px;">{svgd.svg_wall_section_43(data, lang, 470, 530)}</div>'
-        f'    <div class="note-box nb-ok">{esc(tr(lang, "DATUM NOTE: 0.00\" AFF = laid 12×24 floor tile (K-1821 rim = 22\" AFF / 23-3/4\" above bare subfloor).", "REFERENCIA: 0.00\" SNPT = loseta 12×24 instalada (borde tina K-1821 = 22\" SNPT / 23-3/4\" sobre subpiso)."))}</div>'
+        f'    <div class="svg-wrap" style="height:536px;">{svgd.svg_wall_section_43(data, lang, 470, 530)}</div>'
+        f'    <div class="note-box nb-ok">{esc(tr(lang, "DUAL DATUM (AFF vs. SUBFLOOR +1-3/4\" REF, VERIFY): 0\" AFF = laid floor tile; 43\" cap AFF = 44-3/4\" subfloor; 22\" tub rim AFF = 23-3/4\" subfloor.", "DOBLE NIVEL (SNPT vs. SUBPISO +1-3/4\" REF, VERIFICAR): 0\" SNPT = loseta instalada; tapa 43\" SNPT = 44-3/4\" subpiso; tina 22\" SNPT = 23-3/4\" subpiso."))}</div>'
         '  </div>'
         f'  <div class="card" style="flex:1; justify-content:space-between;">'
-        f'    <div class="svg-wrap" style="height:540px;">{svgd.svg_typical_bay_detail(data, lang, 470, 530)}</div>'
-        f'    <div class="note-box nb-warn">{esc(tr(lang, "STOCK CHECK: Buy true 9-1/2\"×3/4\" primed pine base (or rip 1×12 pine) — nominal 1×10 is only 9-1/4\"!", "COMPRA: Usar base pino de 9-1/2\"×3/4\" reales (o hilo de 1×12) — ¡la tabla nominal 1×10 mide solo 9-1/4\"!"))}</div>'
+        f'    <div class="svg-wrap" style="height:536px;">{svgd.svg_typical_bay_detail(data, lang, 470, 530)}</div>'
+        f'    <div class="note-box nb-warn">{esc(tr(lang, "STOCK & FASTENER RULE: Buy true 9-1/2\" × 3/4\" pine base (not 9-1/4\" 1×10). Nail base/rail/stiles into studs with 15/16 ga SS nails (no glue needed).", "COMPRA Y CLAVADO: Usar base pino 9-1/2\" × 3/4\" real (no 1×10 de 9-1/4\"). Clavar base/riel/montantes a postes con inox 15/16 ga (sin adhesivo obligatorio)."))}</div>'
         '  </div>'
         '</div>'
     )
     sheets.append(
         sheet_wrap(
             "BW-07", 7, total, kicker,
-            tr(lang, 'BW-07 — Floor-to-Cap 43.00" Section (Locked 9-1/2" Pine Base) & #8167 Bay Sight-Opening Detail', 'BW-07 — Corte Piso a Tapa 43.00" (Base Pino Fija 9-1/2") y Detalle de Paño Libre (#8167)'),
-            tr(lang, "1:1 Sections & Moulding", "Cortes 1:1 y Moldura"),
+            tr(lang, 'BW-07 — Floor-to-Cap 43" Section (9-1/2" Pine Base & Stud Fastening) & #8167 Sight-Opening Detail', 'BW-07 — Corte Piso a Tapa 43" (Base Pino 9-1/2" y Clavado a Postes) y Detalle de Paño Libre (#8167)'),
+            tr(lang, "Wall Section & Bay Math", "Corte de Muro y Moldura"),
             bw07_body, ftr_l, ftr_r,
         )
     )
 
-    # ---- BW-08: Four Cap-End Terminations (SVG #5) + Wood-to-Tile 1/8" Silicone Joint (SVG #7) ----
+    # ---- BW-08: Four Cap-End Terminations + Wood-to-Tile 1/8" Silicone Joint ----
     bw08_body = (
         '<div class="body-row">'
         f'  <div class="card" style="width:556px; flex-shrink:0; justify-content:space-between;">'
-        f'    <div class="svg-wrap" style="height:540px;">{svgd.svg_four_cap_terminations(data, lang, 540, 530)}</div>'
-        f'    <div class="note-box nb-ok">{esc(tr(lang, "FINISH TOLERANCES: 3/16\" uniform jamb reveal · 1/8\" door slab gap · EPA RRP wet/HEPA prep on old paint.", "TOLERANCIAS: Retiro uniforme 3/16\" en marcos · holgura 1/8\" en puerta · regla EPA RRP húmeda/HEPA."))}</div>'
+        f'    <div class="svg-wrap" style="height:538px;">{svgd.svg_four_cap_terminations(data, lang, 540, 530)}</div>'
+        f'    <div class="note-box nb-ok">{esc(tr(lang, "TOLERANCES & LEAD-SAFE PREP: 3/16\" uniform jamb reveal · 1/8\" door slab gap · EPA RRP wet/HEPA dust control on pre-1978 painted surfaces.", "TOLERANCIAS Y REGLA RRP: Retiro uniforme 3/16\" en marcos · holgura 1/8\" en puerta · control húmedo/HEPA EPA RRP en pintura pre-1978."))}</div>'
         '  </div>'
         '  <div class="card" style="flex:1; justify-content:space-between;">'
-        f'    <div class="svg-wrap" style="height:540px;">{svgd.svg_wood_to_tile_joint(data, lang, 410, 530)}</div>'
-        f'    <div class="note-box nb-warn">{esc(tr(lang, "COATINGS CHEMISTRY: NEVER put 100% silicone under paint! Acrylic caulk -> 2x enamel -> silicone LAST.", "QUÍMICA DE PINTURA: ¡JAMÁS aplicar silicona 100% bajo pintura! Acrílico -> 2x esmalte -> silicona AL FINAL."))}</div>'
+        f'    <div class="svg-wrap" style="height:538px;">{svgd.svg_wood_to_tile_joint(data, lang, 410, 530)}</div>'
+        f'    <div class="note-box nb-warn">{esc(tr(lang, "COATINGS CHEMISTRY: Never apply 100% silicone under paint. Paintable acrylic caulk -> 2 coats alkyd enamel -> 100% silicone last.", "QUÍMICA DE PINTURA: Nunca aplicar silicona 100% bajo pintura. Acrílico pintable -> 2 manos esmalte alquídico -> silicona 100% al final."))}</div>'
         '  </div>'
         '</div>'
     )
     sheets.append(
         sheet_wrap(
             "BW-08", 8, total, kicker,
-            tr(lang, 'BW-08 — Four Cap-End Termination Details & 35" Pine-to-Tile 1/8" Silicone Expansion Joint', 'BW-08 — Cuatro Remates de Tapa Superior y Junta Pino-Azulejo de 1/8" con Silicona (35")'),
+            tr(lang, 'BW-08 — Four Cap-End Termination Details & 35" Pine-to-Tile 1/8" Silicone Movement Joint', 'BW-08 — Cuatro Remates de Tapa Superior y Junta de Movimiento Pino-Azulejo de 1/8" a 35"'),
             tr(lang, "Terminations & Tile Joint", "Remates y Junta Húmeda"),
             bw08_body, ftr_l, ftr_r,
         )
     )
 
-    # ---- BW-09: Proportional 18-Stick x 96" Cut-Yield Map (SVG #8) + Kerf-Verified Table ----
+    # ---- BW-09: Proportional 18-Stick x 96" Cut-Yield Map + Kerf-Verified Table ----
     sk_rows = [
-        ("#01", tr(lang, "9-1/2\"×96\" Pine Base", "Base Pino 9-1/2\"×96\""), '47-1/8" E + 45-1/2" O' if lang == "es" else '47-1/8" E + 45-1/2" W', '2-5/8"'),
-        ("#02", tr(lang, "9-1/2\"×96\" Base+Rips", "Base Pino 9-1/2\"+Nariz"), tr(lang, '32-5/8" S + cap/SE rips', '32-5/8" S + nariz/SE'), '62-3/4"'),
-        ("#03–#05", tr(lang, "3× 1×3×96\" Stiles", "3× Montantes 1×3×96\""), tr(lang, '9 × 27-1/8" (3/stick)', '9 × 27-1/8" (3/tramo)'), tr(lang, '13-3/4" ea', '13-3/4" c/u')),
-        ("#06", tr(lang, "1× 1×3×96\" Stiles", "1× Montantes 1×3×96\""), tr(lang, '2 × 27-1/8" + SPARE #12', '2 × 27-1/8" + REP. #12'), '13-3/4"'),
-        ("#07", tr(lang, "1×6×96\" Top Rail", "Riel Pino 1×6×96\""), '47-1/8" E + 45-1/2" O' if lang == "es" else '47-1/8" E + 45-1/2" W', '2-5/8"'),
-        ("#08", tr(lang, "1×6×96\" Rail+Cap", "Riel Pino 1×6+Nariz"), tr(lang, '32-5/8" S + 1-1/2" cap rip', '32-5/8" S + nariz 1-1/2"'), '62-3/4"'),
-        ("#09–#11", tr(lang, "3× #8167 W Beads", "3× Junquillos #8167 O"), tr(lang, 'Per stick: 2×27-1/8" + 2×~11-7/8"', 'Por tramo: 2×27-1/8" + 2×~11-7/8"'), tr(lang, '~17" ea', '~17" c/u')),
-        ("#12–#14", tr(lang, "3× #8167 E Beads", "3× Junquillos #8167 E"), tr(lang, 'Per stick: 2×27-1/8" + 2×12-3/8"', 'Por tramo: 2×27-1/8" + 2×12-3/8"'), tr(lang, '16" ea', '16" c/u')),
-        ("#15–#16", tr(lang, "2× #8167 S Beads*", "2× Junquillos #8167 S*"), tr(lang, '2-Bay: 2×27-1/8"+2×12-9/16" (or 1-Bay)', '2-Tab: 2×27-1/8"+2×12-9/16" (o 1-Tab)'), tr(lang, '15-5/8" ea', '15-5/8" c/u')),
-        ("#17–#18", tr(lang, "2× #8167 Cap Cove", "2× Moldura #8167 Tapa"), '47-1/8" E + 45-1/2" / 32-5/8" S', '2-5/8"/62-3/4"'),
+        ("#01", tr(lang, '9-1/2"×96" Pine Base', 'Base Pino 9-1/2"×96"'), '47" E + 45-3/8" O' if lang == "es" else '47" E + 45-3/8" W', '2-7/8"'),
+        ("#02", tr(lang, '9-1/2"×96" Base+Rips', 'Base Pino 9-1/2"+Tiras'), tr(lang, '31-7/8" S + 3-1/4" E-S4 + E cap', '31-7/8" S + E-S4 3-1/4" + nariz E'), '63-1/2"'),
+        ("#03–#05", tr(lang, '3× 1×3×96" Stiles', '3× Montantes 1×3×96"'), tr(lang, '9 × 27-1/8" (3 per stick)', '9 × 27-1/8" (3 por tramo)'), tr(lang, '13-3/4" ea', '13-3/4" c/u')),
+        ("#06", tr(lang, '1× 1×3×96" Stiles', '1× Montantes 1×3×96"'), tr(lang, '1 × 27-1/8" (E-S3) + 2 Spares', '1 × 27-1/8" (E-S3) + 2 Repuestos'), '13-3/4"'),
+        ("#07", tr(lang, '1×6×96" Top Rail', 'Riel Pino 1×6×96"'), '47" E + 45-3/8" O' if lang == "es" else '47" E + 45-3/8" W', '2-7/8"'),
+        ("#08", tr(lang, '1×6×96" Rail+Caps', 'Riel Pino 1×6+Narices'), tr(lang, '31-7/8" S + W & S 1-1/2" caps', '31-7/8" S + narices O y S 1-1/2"'), '63-1/2"'),
+        ("#09,#11", tr(lang, '2× #8167 W Side Beads', '2× #8167 Lat. Oeste'), tr(lang, 'Each: 2×27-1/8" + 2×11-3/4"', 'Cada uno: 2×27-1/8" + 2×11-3/4"'), tr(lang, '17-1/4" ea', '17-1/4" c/u')),
+        ("#10", tr(lang, '1× #8167 W Ctr Bead', '1× #8167 Centro Oeste'), '2×27-1/8" + 2×11-7/8"', '17"'),
+        ("#12,#14", tr(lang, '2× #8167 E Side Beads', '2× #8167 Lat. Este'), tr(lang, 'Each: 2×27-1/8" + 2×12-1/16"', 'Cada uno: 2×27-1/8" + 2×12-1/16"'), tr(lang, '16-5/8" ea', '16-5/8" c/u')),
+        ("#13", tr(lang, '1× #8167 E Ctr Bead', '1× #8167 Centro Este'), '2×27-1/8" + 2×12-1/8"', '16-1/2"'),
+        ("#15–#16", tr(lang, '2× #8167 S Beads*', '2× #8167 Sur*'), tr(lang, '2-Bay: 2×27-1/8" + 2×12-3/16"', '2-Tab: 2×27-1/8" + 2×12-3/16"'), tr(lang, '16-3/8" ea', '16-3/8" c/u')),
+        ("#17–#18", tr(lang, '2× #8167 Cap Cove', '2× #8167 Bajo Tapa'), '47" E + 45-3/8" / 32-5/8" S', '2-7/8"/62-3/4"'),
     ]
     sk_tbl = "".join(
         f'<tr><td class="mono"><strong>{esc(a)}</strong></td><td>{esc(b)}</td><td class="mono">{esc(c)}</td><td class="mono">{esc(d)}</td></tr>'
@@ -489,20 +496,20 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
     )
     bw09_body = (
         '<div class="body-row">'
-        f'  <div class="card" style="width:624px; flex-shrink:0;">'
+        f'  <div class="card" style="width:622px; flex-shrink:0;">'
         f'    <div class="svg-wrap" style="height:554px;">{svgd.svg_18_stick_cut_map(data, lang, 610, 548)}</div>'
         '  </div>'
         '  <div class="card" style="flex:1; justify-content:space-between;">'
         '    <div>'
-        f'      <h2>{esc(tr(lang, "Solver-Verified 18-Stick Saw Summary", "Resumen Verificado de 18 Tramos (96\")"))}</h2>'
-        f'      <table><thead><tr><th>{esc(tr(lang, "Stick", "Tramo"))}</th><th>{esc(tr(lang, "Stock", "Perfil"))}</th><th>{esc(tr(lang, "Cuts", "Cortes"))}</th><th>{esc(tr(lang, "Offcut", "Sobra"))}</th></tr></thead><tbody>{sk_tbl}</tbody></table>'
-        '      <ul class="tight" style="margin-top:6px;">'
-        f'        <li><strong>{esc(tr(lang, "1/2\" Squaring + 1/8\" Kerf:", "Escuadrado 1/2\" + Sangría 1/8\":"))}</strong> {esc(tr(lang, "Trim 1/2\" off factory end first; never divide total LF by 8.", "Cortar 1/2\" de fábrica primero; nunca dividir pies entre 8."))}</li>'
-        f'        <li><strong>{esc(tr(lang, "Cap Nose From Offcuts:", "Nariz de Sobrantes:"))}</strong> {esc(tr(lang, "Rip 3/4\"×1-1/2\" cap noses from #02 & #08 62-3/4\" offcuts so #07–#08 stay full 5-1/2\" rails!", "Sacar tiras de nariz 3/4\"×1-1/2\" de sobrantes 62-3/4\" (#02 y #08) conservando rieles 5-1/2\"!"))}</li>'
+        f'      <h2>{esc(tr(lang, "18-Stick Saw Summary (Assumed Spans — Recompute From Tapes)", "Resumen de 18 Tramos de 96\" (Ajustar a Medidas con Cinta)"))}</h2>'
+        f'      <table class="compact-tbl"><thead><tr><th>{esc(tr(lang, "Stick", "Tramo"))}</th><th>{esc(tr(lang, "Stock", "Perfil"))}</th><th>{esc(tr(lang, "Cuts", "Cortes"))}</th><th>{esc(tr(lang, "Offcut", "Sobra"))}</th></tr></thead><tbody>{sk_tbl}</tbody></table>'
+        '      <ul class="tight" style="margin-top:5px;">'
+        f'        <li><strong>{esc(tr(lang, "1/2\" End Trim + 1/8\" Kerf:", "Escuadrado 1/2\" + Sangría 1/8\":"))}</strong> {esc(tr(lang, "Square-trim 1/2\" off each factory end first; never divide total linear feet by 8.", "Cortar 1/2\" de fábrica primero; nunca dividir pies lineales entre 8."))}</li>'
+        f'        <li><strong>{esc(tr(lang, "Option A Corner & Cap Rips:", "Opción A y Tiras de Nariz:"))}</strong> {esc(tr(lang, "Stick #02 63-1/2\" offcut rips 3-1/4\" × 27-1/8\" E-S4 + 47\" E cap; Stick #08 63-1/2\" offcut rips 45-3/8\" W + 31-7/8\" S caps.", "Sobrante 63-1/2\" de #02 da E-S4 (3-1/4\"×27-1/8\") y nariz E (47\"); sobrante de #08 da narices O (45-3/8\") y S (31-7/8\")."))}</li>'
         '      </ul>'
         '    </div>'
-        f'    <div class="note-box nb-warn"><strong>{esc(tr(lang, "HOLD CUTTING UNTIL 3 TAPES PASS:", "PAUSA DE CORTE HASTA 3 MEDIDAS:"))}</strong> '
-        f'{esc(tr(lang, "Adjust cuts 1:1 to taped clear spans; brush 2 coats shellac/oil on ALL cut ends BEFORE nailing!", "Ajustar cortes 1:1 a los 3 claros medidos; aplicar 2 manos goma laca/aceite ANTES de clavar."))}</div>'
+        f'    <div class="note-box nb-warn"><strong>{esc(tr(lang, "HOLD CUTTING UNTIL 3 TAPES PASS:", "PAUSA DE CORTE HASTA 3 MEDIDAS EN OBRA:"))}</strong> '
+        f'{esc(tr(lang, "Adjust cuts to taped clear spans; brush 2 coats shellac/oil sealer on all fresh cut ends before nailing.", "Ajustar cortes a los 3 claros medidos; aplicar 2 manos de goma laca o aceite en todo corte nuevo antes de clavar."))}</div>'
         '  </div>'
         '</div>'
     )
@@ -516,166 +523,6 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
     )
 
     doc_title = data["titles"]["builder"][lang]
-    return f'<!DOCTYPE html>\n<html lang="{lang}">\n<head><meta charset="utf-8"><title>{esc(doc_title)}</title><style>{CSS}</style></head>\n<body>\n' + "".join(sheets) + "</body></html>\n"
-
-
-# ==============================================================================
-# DIY TEACHING GUIDE (DIY-01 .. DIY-10, 10 SHEETS — GRADE 6-8 READING LEVEL)
-# ==============================================================================
-def build_diy_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) -> str:
-    total = 10
-    kicker = tr(
-        lang,
-        '1231 11TH AVENUE · UNIT 4 BATHROOM · STEP-BY-STEP DIY TEACHING GUIDE (9-1/2" PINE · 0 CROWN) · REV R5',
-        '1231 11TH AVENUE · BAÑO UNIDAD 4 · GUÍA PASO A PASO DE LAMBRÍN DE PINO (BASE 9-1/2" · 0 CORNISA) · REV R5',
-    )
-    ftr_l = tr(
-        lang,
-        "1231 11th Ave Unit 4 Bathroom · DIY Teaching Guide Rev R5 (2026-12-07) · Staged for Owner Review · Source: bathroom-wainscot.json",
-        "1231 11th Ave Baño Unidad 4 · Guía Práctica Paso a Paso Rev R5 (2026-12-07) · En Revisión · Fuente: bathroom-wainscot.json",
-    )
-    ftr_r = tr(
-        lang,
-        'Plain-Language Guide · 9-1/2" Primed Pine · 27-1/8" Stiles · 0 Crown · Zero Pricing',
-        'Lenguaje Claro · Pino Sólido 9-1/2" · Montantes 27-1/8" · 0 Cornisa · Cero Precios',
-    )
-    sheets: List[str] = []
-
-    # ---- DIY-01: Walk-In 1->2->3 Overview, Plain-Language Glossary & Room Map ----
-    gloss_rows = "".join(
-        f'<tr><td style="padding:1.8px 4px;"><strong>{esc(g["term_" + lang])}</strong></td><td style="padding:1.8px 4px;">{esc(g["def_" + lang])}</td></tr>'
-        for g in data["glossary"]
-    )
-    open_summary = "".join(
-        f'<li><strong>{esc(o["id"])}:</strong> {esc(o["item_" + lang])}</li>'
-        for o in data["open_decisions"]
-    )
-    diy01_body = (
-        '<div class="body-row">'
-        f'  <div class="card" style="width:556px; flex-shrink:0;">'
-        f'    <div class="svg-wrap" style="height:552px;">{svgd.svg_key_plan(data, lang, 540, 548)}</div>'
-        '  </div>'
-        '  <div class="card" style="flex:1; justify-content:space-between;">'
-        '    <div>'
-        f'      <h2>{esc(tr(lang, "Walk-In: Where to Start (1 -> 2 -> 3)", "Al Entrar: Por Dónde Empezar (1 -> 2 -> 3)"))}</h2>'
-        '      <ol class="tight">'
-        f'        <li><strong>{esc(tr(lang, "Before Closing Wall:", "Antes de Cerrar Muro:"))}</strong> {esc(tr(lang, "Wire Hallway H1 in YELLOW 12/2 up to JB-BATH (#13), set 2×6 blocks, J-01 furring & 1×6 pine window casing.", "Cablear contacto H1 en AMARILLO 12/2 hacia JB-BATH (#13), bloqueos 2×6, tiras J-01 y ventana en pino 1×6."))}</li>'
-        f'        <li><strong>{esc(tr(lang, "Tape 3 Spans First:", "Medir 3 Claros Primero:"))}</strong> {esc(tr(lang, "Finish 1/2\" Mold-Guard (0 shims, 0 crown) & 35\" tile stops, then record West, East & South clear spans (____ in.).", "Terminar Mold-Guard 1/2\" (0 calzas, 0 cornisa) y topes a 35\"; anotar claros Oeste, Este y Sur (____ pulg.)."))}</li>'
-        f'        <li><strong>{esc(tr(lang, "Seal -> Paint -> Silicone:", "Sellar -> Pintar -> Silicona:"))}</strong> {esc(tr(lang, "9-1/2\" pine base on 1/8\" shims + 27-1/8\" stiles to 43.00\" sill; paint enamel FIRST, 100% silicone LAST.", "Base pino 9-1/2\" sobre calzas 1/8\" + montantes 27-1/8\" a 43.00\"; esmalte PRIMERO, silicona 100% AL FINAL."))}</li>'
-        '      </ol>'
-        f'      <h2 style="margin-top:4px;">{esc(tr(lang, "Plain-Language Trade Words", "Glosario Sencillo de Carpintería"))}</h2>'
-        f'      <table><tbody>{gloss_rows}</tbody></table>'
-        '    </div>'
-        f'    <div class="note-box nb-open"><strong>{esc(tr(lang, "OPEN ITEMS (Toilet Check Parked Dec 7):", "PUNTOS ABIERTOS (WC en Espera 7 Dic):"))}</strong><ul class="tight">{open_summary}</ul></div>'
-        '  </div>'
-        '</div>'
-    )
-    sheets.append(
-        sheet_wrap(
-            "DIY-01", 1, total, kicker,
-            tr(lang, 'DIY-01 — Walk-In Start Card, Plain-Language Trade Glossary & Room Map (9-1/2" Pine · 0 Crown)', 'DIY-01 — Tarjeta de Inicio, Glosario Sencillo y Mapa del Baño (Pino 9-1/2" · 0 Cornisa)'),
-            tr(lang, "Start Here & Glossary", "Inicio y Glosario"),
-            diy01_body, ftr_l, ftr_r,
-            f'<div class="gate-bar"><strong>{esc(data["open_wall_gate_h1"]["banner_" + lang])}</strong></div>',
-        )
-    )
-
-    # ---- DIY-02: Illustrated Tool Kit + Complete 9-Item Unpriced Materials Table ----
-    bom_rows = "".join(
-        f'<tr><td class="mono"><strong>{esc(m["code"])}</strong></td>'
-        f'<td><strong>{esc(m["item_" + lang])}</strong></td>'
-        f'<td class="mono">{esc(m["sku_" + lang])}</td>'
-        f'<td class="mono">{esc(m["qty_" + lang])}</td>'
-        f'<td><span class="pill p-lock">{esc(m["status_" + lang])}</span></td></tr>'
-        for m in data["materials_schedule"]
-    )
-    diy02_body = (
-        '<div class="body-row">'
-        f'  <div class="card" style="width:444px; flex-shrink:0; justify-content:space-between;">'
-        f'    <div class="svg-wrap" style="height:526px;">{svgd.svg_diy_tools(data, lang, 428, 520)}</div>'
-        f'    <div class="note-box nb-ok">{esc(tr(lang, "SAFETY: Wear eye/ear protection & N95/HEPA dust control. Toilet check is parked (RUL-20261207-31).", "SEGURIDAD: Usar lentes, protección auditiva y aspiradora HEPA. Revisión de WC en espera (7 dic)."))}</div>'
-        '  </div>'
-        '  <div class="card" style="flex:1;">'
-        f'    <h2>{esc(tr(lang, "Complete Unpriced Materials Checklist (Matches Builder Plan 1:1)", "Lista Completa de Materiales sin Precios (Idéntica 1:1 al Plan Constructivo)"))}</h2>'
-        '    <table><thead><tr>'
-        f'      <th style="width:4%;">#</th><th style="width:36%;">{esc(tr(lang, "Material", "Material"))}</th>'
-        f'      <th style="width:28%;">{esc(tr(lang, "Spec / SKU", "Especificación"))}</th>'
-        f'      <th style="width:16%;">{esc(tr(lang, "Qty", "Cant."))}</th><th style="width:16%;">{esc(tr(lang, "Status", "Estado"))}</th>'
-        f'    </tr></thead><tbody>{bom_rows}</tbody></table>'
-        '  </div>'
-        '</div>'
-    )
-    sheets.append(
-        sheet_wrap(
-            "DIY-02", 2, total, kicker,
-            tr(lang, "DIY-02 — Tools You Need & Complete Unpriced Primed Solid Pine Materials List", "DIY-02 — Herramientas Necesarias y Lista Completa de Materiales en Pino Sólido"),
-            tr(lang, "Tools & Materials", "Herramientas y Materiales"),
-            diy02_body, ftr_l, ftr_r,
-        )
-    )
-
-    # ---- Helper for DIY-03 .. DIY-10 Bite-Size 1-Task-Per-Sheet Teaching Pages ----
-    step_visuals = [
-        # Step 1 (DIY-03): Room Key Plan + Open-Wall H1 Gate
-        lambda: f'<div class="svg-wrap" style="height:546px;">{svgd.svg_key_plan(data, lang, 540, 544)}</div>',
-        # Step 2 (DIY-04): Drywall-to-Tile Section + Write-In Blanks & IMG_0792/0795 Photos
-        lambda: (
-            '<div class="photo-row">'
-            f'<div class="photo-card"><img src="{photos["img_0792"]["data_uri"]}" alt="IMG_0792"/><div class="photo-cap">{esc(tr(lang, "IMG_0792: Check Recessed Box Removed", "IMG_0792: Confirmar Retiro Caja Empotrada"))}</div></div>'
-            f'<div class="photo-card"><img src="{photos["img_0795"]["data_uri"]}" alt="IMG_0795"/><div class="photo-cap">{esc(tr(lang, "IMG_0795: Check BSW vs 1×6 Casing", "IMG_0795: Verificar BSW vs Chambrana 1×6"))}</div></div>'
-            '</div>'
-            f'<div class="svg-wrap" style="height:372px;">{svgd.svg_diy_step2_feather_and_tapes(data, lang, 536, 366)}</div>'
-        ),
-        # Step 3 (DIY-05): 18-Stick Cut Map
-        lambda: f'<div class="svg-wrap" style="height:548px;">{svgd.svg_18_stick_cut_map(data, lang, 556, 544)}</div>',
-        # Step 4 (DIY-06): Floor-to-Cap 43.00" Section (9-1/2" Pine Base)
-        lambda: f'<div class="svg-wrap" style="height:546px;">{svgd.svg_wall_section_43(data, lang, 480, 536)}</div>',
-        # Step 5 (DIY-07): West Elevation (with East station summary & T1 flush rule)
-        lambda: f'<div class="svg-wrap" style="height:546px;">{svgd.svg_west_elevation(data, lang, 560, 538)}</div>',
-        # Step 6 (DIY-08): South Pier Alternates (32-5/8" vs 27-1/8")
-        lambda: f'<div class="svg-wrap" style="height:546px;">{svgd.svg_south_pier_alternates(data, lang, 516, 536)}</div>',
-        # Step 7 (DIY-09): Four Cap-End Terminations (plus #8167 25" sight height)
-        lambda: f'<div class="svg-wrap" style="height:546px;">{svgd.svg_four_cap_terminations(data, lang, 540, 536)}</div>',
-        # Step 8 (DIY-10): Pine-to-Tile 1/8" Silicone Joint & Coatings Chemistry
-        lambda: f'<div class="svg-wrap" style="height:546px;">{svgd.svg_wood_to_tile_joint(data, lang, 410, 530)}</div>',
-    ]
-    left_widths = [558, 554, 574, 496, 578, 534, 558, 430]
-
-    for idx_s, step in enumerate(data["diy_steps"]):
-        sid = step["id"]
-        page_no = idx_s + 3
-        lw = left_widths[idx_s]
-        need_items = "".join(f"<li>{esc(x)}</li>" for x in step["need_" + lang])
-        todo_items = "".join(f"<li>{esc(x)}</li>" for x in step["todo_" + lang])
-        s_body = (
-            '<div class="body-row">'
-            f'  <div class="card" style="width:{lw}px; flex-shrink:0; justify-content:space-between;">'
-            f'    {step_visuals[idx_s]()}'
-            '  </div>'
-            '  <div class="card" style="flex:1; justify-content:space-between;">'
-            '    <div>'
-            f'      <h2>{esc(tr(lang, "1. What You Need for This Step", "1. Qué Necesitas para Este Paso"))}</h2>'
-            f'      <ul class="tight">{need_items}</ul>'
-            f'      <h2 style="margin-top:5px;">{esc(tr(lang, "2. What to Do (Step by Step)", "2. Qué Hacer (Paso a Paso)"))}</h2>'
-            f'      <ol class="tight">{todo_items}</ol>'
-            '    </div>'
-            '    <div>'
-            f'      <div class="note-box nb-ok"><strong>{esc(tr(lang, "✓ HOW TO CHECK:", "✓ CÓMO VERIFICAR:"))}</strong> {esc(step["check_" + lang])}</div>'
-            f'      <div class="note-box nb-warn"><strong>{esc(tr(lang, "⚠ COMMON MISTAKE TO AVOID:", "⚠ ERROR COMÚN A EVITAR:"))}</strong> {esc(step["mistake_" + lang])}</div>'
-            '    </div>'
-            '  </div>'
-            '</div>'
-        )
-        sheets.append(
-            sheet_wrap(
-                sid, page_no, total, kicker,
-                f'{sid} — {step["title_" + lang]}',
-                tr(lang, f'Teaching Unit {step["step_no"]} of 8', f'Unidad Práctica {step["step_no"]} de 8'),
-                s_body, ftr_l, ftr_r,
-            )
-        )
-
-    doc_title = data["titles"]["diy"][lang]
     return f'<!DOCTYPE html>\n<html lang="{lang}">\n<head><meta charset="utf-8"><title>{esc(doc_title)}</title><style>{CSS}</style></head>\n<body>\n' + "".join(sheets) + "</body></html>\n"
 
 
@@ -705,21 +552,11 @@ def main() -> int:
     data = json.loads(DATA_JSON.read_text(encoding="utf-8"))
     photos = json.loads(PHOTOS_JSON.read_text(encoding="utf-8"))
     want_pdf = "--no-pdf" not in sys.argv
-    include_diy = "--include-diy" in sys.argv
 
-    # Stage 1 (2026-12-07 22:42 PT owner sequencing order): build & clear Base Builder Plan first;
-    # Stage 2 DIY Guide redesign runs only after Base Builder Plan clears Opus & publishes.
     targets = [
         ("Unit4-Bathroom-Wainscot-Builder-Plan_R5_EN.html", build_builder_html(data, photos, "en")),
         ("Unit4-Bathroom-Wainscot-Builder-Plan_R5_ES.html", build_builder_html(data, photos, "es")),
     ]
-    if include_diy:
-        targets.extend(
-            [
-                ("Unit4-Bathroom-Wainscot-DIY-Guide_R5_EN.html", build_diy_html(data, photos, "en")),
-                ("Unit4-Bathroom-Wainscot-DIY-Guide_R5_ES.html", build_diy_html(data, photos, "es")),
-            ]
-        )
     for fname, content in targets:
         hp = PLAN_DIR / fname
         hp.write_text(content, encoding="utf-8")

@@ -1,22 +1,26 @@
 #!/usr/bin/env python3
-"""Mechanical & headless-Chrome sheet verifier for Unit 4 Bathroom Wainscot Rev R5.
+r"""Mechanical, geometrical-closure & headless-Chrome sheet verifier for Unit 4 Bathroom Wainscot Rev R5.
 
-Modeled on `plans/trim-sheets/src/tools/check_sheet_sets.py`.
-Verifies across all 4 static self-contained HTMLs & PDFs:
-  1. Unit4-Bathroom-Wainscot-Builder-Plan_R5_EN.{html,pdf}
-  2. Unit4-Bathroom-Wainscot-Builder-Plan_R5_ES.{html,pdf}
-  3. Unit4-Bathroom-Wainscot-DIY-Guide_R5_EN.{html,pdf}
-  4. Unit4-Bathroom-Wainscot-DIY-Guide_R5_ES.{html,pdf}
-
-Checks:
-  - fit: every .sheet fits 11 x 8.5 in. (0 vertical/horizontal overflow, 0 clipped cards/headers)
-  - pdf: PDF exists, MediaBox == 792 x 612 pt (11 x 8.5 in.), PDF page count == .sheet count
-  - lettering: smallest rendered HTML text >= 10.66 CSS px (8.00 pt) AND smallest rendered SVG text >= 10.66 CSS px
-  - overlap & scale: 0 SVG text-to-text overlaps, 0 SVG text clipping outside viewBox, equal X/Y scale (scaleX == scaleY)
-  - hygiene: 0 banned strings ($, Tisa, crew names, weekdays, D04, Todoist 16-char IDs, new feed, reused circuit,
-    retired 1x8/29-1/4/MDF/4" crown alternates), 0 external scripts/links/assets (only inline data:image/jpeg;base64 allowed),
-    and 0 English heading leaks inside _ES.html
-  - json_parity: confirms shared numbers/SKUs/rulings from src/data/bathroom-wainscot.json appear across all 4 editions.
+Implements `builder-drawings` (2026-12-07-r6) §4 Checker Scope & `plan-producer` (2026-12-07-r5) §4 Readability Gates:
+  1. Fit & PDF geometry: every .sheet fits 11 x 8.5 in. (792 x 612 pt), 0 overflow/clipping, PDF page count == sheet count.
+  2. Lettering & Equal Scale: smallest HTML & SVG text >= 10.66 CSS px (8.00 pt); uniform SVG scaleX == scaleY.
+  3. Shape-edge & Leader Collisions:
+     - 0 SVG text-to-text overlaps,
+     - 0 SVG text outside viewBox,
+     - every `<text data-fit-rect="ID">` strictly inside `<rect id="ID">` bounds,
+     - 0 `<polyline data-leader="1">` / `<line data-leader="1">` segments intersecting any `<text>` bounding box.
+  4. Uncropped 3:4 Site Photos: inline data:image/jpeg;base64 only, object-fit != cover, rendered box aspect == natural 3:4.
+  5. Readability & Backend-Off-Sheets (`plan-producer` §4 / `[RUL-20261207-49, -50]`):
+     - 0 decimal dimensions/numbers (`\b\d+\.\d+\b`, allowing only `(?:CEC|CBC|NEC)\s+\d+\.\d+`),
+     - 0 `"1:1"`, 0 `"!"`, 0 ruling IDs (`RUL-`), 0 file names (`bathroom-wainscot.json`, `IMG_079*`), 0 data field names
+       (`clear_between_casings`, `to_casing_edge`, `to_outer_casing`), 0 retired plan terms (`DIY`, `bite-size`, `Teaching Unit`),
+       0 unverified store SKUs, 0 inconsistent duplicate values (`5-1/4"`, `5-3/4"`, `12-3/8"`, `12-9/16"`, `11-13/16"`),
+     - Tag-legend coverage: every fixture/bay tag used on sheets (`AFF`/`SNPT`, `B1..B3`, `V1`, `T1`, `BSW`, `H1`, `B19`, `B20-L`, `B20-R`, `#13`)
+       is defined in the `BW-01` `.key-bar` legend,
+     - Complete Spanish translation parity (`0` English leaks including `Rail+Cap`, `Door`, `saves 1 stile`, `pin return`, `LOCKED`, `PARKED`, `OPEN`).
+  6. Mathematical Chain, Silicone-Joint, Corner-Return & 18-Stick Yield Closure (`builder-drawings` §2.2 / §4):
+     - Verifies vertical 43" stack, West 45-1/2" chain (incl. 1/8" silicone joint), East 47-1/8" chain (incl. 1/8" silicone joint + 3-1/4" E-S4),
+       South 32-5/8" chain (incl. 3/4" E-S4 overlap), #8167 sight openings, and all 18 x 96" stick kerf/trim closures to 0.000".
 """
 from __future__ import annotations
 
@@ -40,15 +44,25 @@ BUILDER_EDITIONS = [
     ("Unit4-Bathroom-Wainscot-Builder-Plan_R5_ES", "es", "builder"),
 ]
 
-DIY_EDITIONS = [
-    ("Unit4-Bathroom-Wainscot-DIY-Guide_R5_EN", "en", "diy"),
-    ("Unit4-Bathroom-Wainscot-DIY-Guide_R5_ES", "es", "diy"),
-]
-
 BANNED_PATTERNS = [
     (r"\$", "currency_dollar"),
+    (r"!", "exclamation_mark"),
+    (r"\b1:1\b", "false_full_size_1_to_1"),
+    (r"\bRUL-\d", "ruling_id_on_sheet"),
+    (r"bathroom-wainscot\.json", "backend_json_filename"),
+    (r"\bIMG_\d+\b", "raw_photo_filename"),
+    (r"\b(?:clear_between_casings|to_casing_edge|to_outer_casing|wall_to_wall|rough_opening)\b", "backend_measure_boundary_enum"),
+    (r"\b(?:DIY|bite-size|bite\s+size|Teaching\s+Unit|Teaching\s+Guide)\b", "retired_plan_taxonomy"),
+    (r"\bMethod\s+[AB]\b", "internal_method_code"),
+    (r"\bFace\s+L\b", "internal_face_code"),
+    (r"\bRun\s+[CD]\b", "internal_tile_run_code"),
+    (r"\b(?:Easy\s+Sand|BIN|JB-BATH|BR120|J-01|AO\s*0025|S4269|K-1821)\b", "unexplained_internal_or_brand_code"),
+    (r"(?:#5018073083|#1000595627|#1001067086|#313288|\bW117828521\b|\bW009505111\b)", "unverified_store_sku"),
+    (r"\b5-1/4\"", "inconsistent_casing_width_5_25"),
+    (r"\b5-3/4\"", "stale_jamb_to_box_without_plate_overhang"),
+    (r"\b(?:12-3/8|12-9/16|11-13/16|9-11/16|10-1/4|10-7/16|22-1/8|9-13/16|7-11/16)\"", "stale_pre_closure_bay_dimension"),
     (r"\bTisa\b", "owner_first_name"),
-    (r"\b(?:John|Ervin|Joel|Alex|Wilma)\b", "crew_name"),
+    (r"\b(?:John|Ervin|Joel|Alex|Wilma|Brett|Daltile)\b", "crew_or_vendor_name"),
     (r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo)\b", "weekday"),
     (r"\bD0[1-4]\b", "retired_panel_code"),
     (r"\b6[a-zA-Z0-9]{15}\b", "todoist_16char_id"),
@@ -59,7 +73,6 @@ BANNED_PATTERNS = [
     (r"\bMaster\s+Plan\b", "bulk_master_plan"),
     (r"1SPCSXyofn6o8HRDL4doY4w71ja4UGhhC", "private_drive_id"),
     (r"\b29-1/4\b", "retired_29_25_stile"),
-    (r"\b7-1/4\b", "retired_7_25_base"),
     (r"1[×x]8", "retired_1x8_base"),
     (r"#163\b", "retired_mdf_163_bead"),
     (r"21/32", "retired_21_32_mdf"),
@@ -69,39 +82,51 @@ BANNED_PATTERNS = [
 ES_ENGLISH_LEAKS = [
     r"\bRoom Key Plan\b",
     r"\bOrder of Work\b",
-    r"\bWhat You Need\b",
-    r"\bWhat to Do\b",
-    r"\bHow to Check\b",
-    r"\bCommon Mistake\b",
     r"\bWest Sink Wall\b",
     r"\bEast Toilet Wall\b",
     r"\bSouth Entry Wall\b",
-    r"\bTRUE EQUAL SCALE\b",
+    r"\bEqual H & V scale\b",
     r"\bLOCKED\b",
     r"\bPARKED\b",
+    r"\bOPEN\b",
     r"\bOutward Door\b",
     r"\bPrimed Pine Base\b",
     r"\bMaterials Schedule\b",
-    r"\bTeaching Unit\b",
     r"\bFloor-to-Cap\b",
+    r"Rail\+Cap",
+    r"\bDoor\b",
+    r"saves 1 stile",
+    r"pin return",
+    r"\bOption [AB]\b",
+    r"\bRecommended\b",
+    r"\bSpare\b",
+    r"\bAttic\b",
+    r"\bin\.",
 ]
 
 REQUIRED_PARITY_TOKENS = [
     "9-1/2\"",
     "27-1/8\"",
-    "43.00\"",
+    "43\"",
     "45-1/2\"",
+    "45-3/8\"",
     "47-1/8\"",
+    "47\"",
     "32-5/8\"",
+    "31-7/8\"",
+    "3-1/4\"",
+    "15-1/2\"",
+    "6-3/16\"",
     "22-3/4\"",
     "#8167",
-    "JB-BATH",
     "H1",
     "#5077",
     "#5093",
-    "W117828521",
     "314.20",
 ]
+
+KEYED_TAGS_EN = ["AFF", "B1", "B3", "V1", "T1", "BSW", "H1", "B19", "B20-L", "B20-R", "#13"]
+KEYED_TAGS_ES = ["SNPT", "B1", "B3", "V1", "T1", "BSW", "H1", "B19", "B20-L", "B20-R", "#13"]
 
 CHROME = os.environ.get("CHROME") or next(
     (
@@ -119,6 +144,17 @@ JS_CHECK = r"""
   const R = (el) => el.getBoundingClientRect();
   const inside = (r, b, t = 1.2) =>
     r.left >= b.left - t && r.top >= b.top - t && r.right <= b.right + t && r.bottom <= b.bottom + t;
+
+  function segIntersectsRect(x1, y1, x2, y2, rx0, ry0, rx1, ry1) {
+    const steps = 24;
+    for (let i = 0; i <= steps; i++) {
+      const u = i / steps;
+      const px = x1 + (x2 - x1) * u;
+      const py = y1 + (y2 - y1) * u;
+      if (px >= rx0 && px <= rx1 && py >= ry0 && py <= ry1) return true;
+    }
+    return false;
+  }
 
   document.querySelectorAll('.sheet').forEach((sheet, i) => {
     const sid = sheet.dataset.sid || ('P' + (i + 1));
@@ -173,6 +209,7 @@ JS_CHECK = r"""
         t,
         r: R(t),
         s: (t.textContent || '').trim(),
+        fitId: t.getAttribute('data-fit-rect') || '',
         fs: parseFloat(t.getAttribute('font-size') || getComputedStyle(t).fontSize) * k
       }));
       nText += texts.length;
@@ -184,6 +221,17 @@ JS_CHECK = r"""
         }
         if (!inside(a.r, r, 2.0)) {
           f.push('clip: SVG label runs off viewBox in ' + svId + ': "' + a.s.slice(0, 48) + '"');
+        }
+        if (a.fitId) {
+          const box = svg.querySelector('#' + CSS.escape(a.fitId));
+          if (!box) {
+            f.push('shape_fit: missing target rect #' + a.fitId + ' in ' + svId);
+          } else {
+            const br = R(box);
+            if (!inside(a.r, br, 1.0)) {
+              f.push('shape_fit: SVG label "' + a.s + '" overflows parent shape #' + a.fitId + ' in ' + svId);
+            }
+          }
         }
       }
       for (let x = 0; x < texts.length; x++) {
@@ -197,6 +245,36 @@ JS_CHECK = r"""
           }
         }
       }
+
+      // Leader-vs-text intersection check
+      svg.querySelectorAll('[data-leader="1"]').forEach((ldr) => {
+        const ptsAttr = (ldr.getAttribute('points') || '').trim();
+        const pts = [];
+        if (ptsAttr) {
+          ptsAttr.split(/\s+/).forEach(pair => {
+            const [px, py] = pair.split(',').map(Number);
+            if (!Number.isNaN(px) && !Number.isNaN(py)) {
+              pts.push([r.left + (px - vb.x) * kx, r.top + (py - vb.y) * ky]);
+            }
+          });
+        } else if (ldr.tagName.toLowerCase() === 'line') {
+          const x1 = parseFloat(ldr.getAttribute('x1') || '0');
+          const y1 = parseFloat(ldr.getAttribute('y1') || '0');
+          const x2 = parseFloat(ldr.getAttribute('x2') || '0');
+          const y2 = parseFloat(ldr.getAttribute('y2') || '0');
+          pts.push([r.left + (x1 - vb.x) * kx, r.top + (y1 - vb.y) * ky]);
+          pts.push([r.left + (x2 - vb.x) * kx, r.top + (y2 - vb.y) * ky]);
+        }
+        for (let s = 0; s + 1 < pts.length; s++) {
+          const [x1, y1] = pts[s], [x2, y2] = pts[s + 1];
+          for (const a of texts) {
+            if (!a.s) continue;
+            if (segIntersectsRect(x1, y1, x2, y2, a.r.left + 1.5, a.r.top + 1.5, a.r.right - 1.5, a.r.bottom - 1.5)) {
+              f.push('leader_collision: leader crosses SVG label "' + a.s + '" in ' + svId);
+            }
+          }
+        }
+      });
     });
 
     if (sheet.querySelector('a[href], script, link, iframe, object, embed')) {
@@ -235,6 +313,65 @@ JS_CHECK = r"""
   return out;
 }
 """
+
+
+def verify_model_closure(model: Dict[str, Any]) -> List[str]:
+    issues: List[str] = []
+    vs = model["room_geometry"]["vertical_stack"]
+    stack_sum = vs["shim_in"] + vs["base_wood_h_in"] + vs["stile_h_in"] + vs["top_rail_h_in"] + vs["cap_thk_in"]
+    if abs(stack_sum - 43.0) > 1e-6:
+        issues.append(f"closure(vertical_stack): sum {stack_sum} != 43.0")
+
+    bead_deduct = 2.0 * model["room_geometry"]["locked_pine_moulding"]["bead_face_w_in"]
+
+    # West chain: stiles + bays + 1/8" silicone joint == 45.5
+    w = model["walls"]["west"]
+    w_segs = sorted([(s["x0"], s["x1"], s["id"]) for s in w["stiles"]] + [(b["x0"], b["x1"], b["id"]) for b in w["bays"]])
+    cur = 0.0
+    for x0, x1, sid in w_segs:
+        if abs(x0 - cur) > 1e-6:
+            issues.append(f"closure(west): gap/overlap before {sid}: expected {cur}, got {x0}")
+        cur = x1
+    if abs(cur + w["silicone_joint_in"] - w["span_in"]) > 1e-6:
+        issues.append(f"closure(west): wood {cur} + joint {w['silicone_joint_in']} != {w['span_in']}")
+
+    # East chain: 1/8" silicone joint + stiles + bays == 47.125, and E-S4 == 3.25 (2.5 visible + 0.75 overlap)
+    e = model["walls"]["east"]
+    e_segs = sorted([(s["x0"], s["x1"], s["id"]) for s in e["stiles"]] + [(b["x0"], b["x1"], b["id"]) for b in e["bays"]])
+    cur = e["silicone_joint_in"]
+    for x0, x1, sid in e_segs:
+        if abs(x0 - cur) > 1e-6:
+            issues.append(f"closure(east): gap/overlap before {sid}: expected {cur}, got {x0}")
+        cur = x1
+    if abs(cur - e["span_in"]) > 1e-6:
+        issues.append(f"closure(east): end {cur} != {e['span_in']}")
+    es4 = next(s for s in e["stiles"] if s["id"] == "E-S4")
+    if abs((es4["x1"] - es4["x0"]) - 3.25) > 1e-6:
+        issues.append(f"closure(east_E-S4): width {es4['x1'] - es4['x0']} != 3.25")
+
+    # South chain: 0.75" East overlap + stiles + bays == 32.625
+    s = model["walls"]["south"]
+    s_segs = sorted([(st["x0"], st["x1"], st["id"]) for st in s["stiles_drawn"]] + [(b["x0"], b["x1"], b["id"]) for b in s["bays_drawn"]])
+    cur = s["east_stile_overlap_in"]
+    for x0, x1, sid in s_segs:
+        if abs(x0 - cur) > 1e-6:
+            issues.append(f"closure(south): gap/overlap before {sid}: expected {cur}, got {x0}")
+        cur = x1
+    if abs(cur - s["span_drawn_in"]) > 1e-6:
+        issues.append(f"closure(south): end {cur} != {s['span_drawn_in']}")
+
+    # 18-stick kerf + trim + offcut == 96.0
+    for st in model["sticks_18_schedule"]:
+        cuts_sum = sum(c["len_in"] for c in st["cuts"])
+        kerfs_expected = len(st["cuts"]) * 0.125
+        used_expected = st["end_trim_in"] + cuts_sum + kerfs_expected
+        if abs(st["kerfs_in"] - kerfs_expected) > 1e-6 or abs(st["used_in"] - used_expected) > 1e-6:
+            issues.append(f"closure(stick_{st['no']}): used {st['used_in']} != {used_expected}")
+        if abs(st["used_in"] + st["offcut_in"] - 96.0) > 1e-6:
+            issues.append(f"closure(stick_{st['no']}): used + offcut != 96.0")
+    if abs(bead_deduct - 2.125) > 1e-6:
+        issues.append(f"closure(bead_deduct): {bead_deduct} != 2.125")
+    return issues
 
 
 def pdf_pages_and_sizes(path: Path) -> Tuple[int, List[Tuple[str, str]]]:
@@ -284,7 +421,6 @@ def run_chrome_dom_check(html_path: Path) -> List[Dict[str, Any]]:
 
 def check_static_hygiene_and_parity(html_text: str, lang: str, model: Dict[str, Any]) -> List[str]:
     issues: List[str] = []
-    # Strip data:image/jpeg;base64,... blobs before regex scanning so random base64 chars don't match 16-char IDs
     stripped_b64 = re.sub(r"data:image/jpeg;base64,[A-Za-z0-9+/=]+", "DATA_URI_JPG", html_text)
     if "object-fit: cover" in stripped_b64 or "object-fit:cover" in stripped_b64:
         issues.append("photo_crop: stylesheet/inline style contains banned object-fit: cover")
@@ -296,8 +432,23 @@ def check_static_hygiene_and_parity(html_text: str, lang: str, model: Dict[str, 
             issues.append(f"outside: external src/href {val!r}")
 
     plain = htmllib.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<style.*?</style>", " ", stripped_b64, flags=re.S)))
+
+    # Ban decimal dimensions/numbers except code sections like CEC 314.20 / CBC 718.2
+    plain_no_code_sec = re.sub(r"\b(?:CEC|CBC|NEC)\s+\d+\.\d+\b", "CODE_SEC", plain)
+    for dec_m in re.finditer(r"\b\d+\.\d+\b", plain_no_code_sec):
+        issues.append(f"decimal_on_sheet: {dec_m.group(0)!r}")
+
+    case_insensitive_tags = {
+        "weekday",
+        "banned_new_feed",
+        "banned_reused_circuit",
+        "backend_plumbing",
+        "bulk_master_plan",
+        "retired_32lf_crown",
+        "retired_plan_taxonomy",
+    }
     for pat, tag in BANNED_PATTERNS:
-        for m in re.finditer(pat, plain, flags=re.I if tag in ("weekday", "banned_new_feed", "banned_reused_circuit", "backend_plumbing", "bulk_master_plan", "retired_32lf_crown") else 0):
+        for m in re.finditer(pat, plain, flags=re.I if tag in case_insensitive_tags else 0):
             issues.append(f"banned({tag}): {m.group(0)!r}")
 
     if lang == "es":
@@ -306,7 +457,17 @@ def check_static_hygiene_and_parity(html_text: str, lang: str, model: Dict[str, 
             if m:
                 issues.append(f"english_leak_in_es: {m.group(0)!r}")
 
-    # JSON single-source parity check
+    # Tag legend coverage check on BW-01 .key-bar
+    km = re.search(r'<div class="key-bar">(.*?)</div>', stripped_b64, flags=re.S)
+    if not km:
+        issues.append("legend: missing .key-bar tag legend on BW-01")
+    else:
+        key_txt = htmllib.unescape(re.sub(r"<[^>]+>", " ", km.group(1)))
+        req_tags = KEYED_TAGS_ES if lang == "es" else KEYED_TAGS_EN
+        for tname in req_tags:
+            if tname not in key_txt:
+                issues.append(f"legend_missing_tag: {tname!r}")
+
     for tok in REQUIRED_PARITY_TOKENS:
         if tok not in plain:
             issues.append(f"json_parity_missing_token: {tok!r}")
@@ -319,11 +480,13 @@ def check_static_hygiene_and_parity(html_text: str, lang: str, model: Dict[str, 
 
 def main() -> int:
     model = json.loads(DATA_JSON.read_text(encoding="utf-8"))
-    total_findings = 0
-    summary: List[Dict[str, Any]] = []
+    closure_issues = verify_model_closure(model)
+    total_findings = len(closure_issues)
+    for ci in closure_issues:
+        print(f"   [MODEL] {ci}")
 
-    editions = list(BUILDER_EDITIONS) + (list(DIY_EDITIONS) if "--include-diy" in sys.argv else [])
-    for stem, lang, kind in editions:
+    summary: List[Dict[str, Any]] = []
+    for stem, lang, kind in BUILDER_EDITIONS:
         hp = PLAN_DIR / f"{stem}.html"
         pp = PLAN_DIR / f"{stem}.pdf"
         if not hp.is_file() or not pp.is_file():
@@ -367,6 +530,7 @@ def main() -> int:
                 "min_html_px": min_html,
                 "min_svg_px": min_svg,
                 "svg_labels": lbl_cnt,
+                "closure_issues": closure_issues,
                 "findings": ed_findings,
             }
         )
