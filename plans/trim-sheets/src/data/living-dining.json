@@ -24,13 +24,13 @@
       "left_dir": "WEST",
       "right_dir": "EAST",
       "length": 124,
-      "length_class": "recorded",
-      "frame_status": "recorded",
-      "length_label": "C = 124\" drawn: Hall-opening casing edge to the bay-return corner (2 Nov note, not taped)",
+      "length_class": "unverified",
+      "frame_status": "schematic",
+      "length_label": "C = 124\" drawn (unverified 2 Nov note; scan ≈127-13/16\" jamb to corner) · RE-TAPE BEFORE CUTTING",
       "station0": "0 = outer edge of the Hall-opening casing",
       "badge": [
         "unk",
-        "WIDTH FROM A 2 NOV NOTE — NOT TAPED"
+        "WIDTH UNVERIFIED (2 NOV NOTE 124\" vs SCAN ≈127-13/16\") — TAPE FIRST"
       ],
       "cl": 62,
       "cl_label": "CL 62\"",
@@ -60,7 +60,8 @@
           "x0": 35,
           "x1": 89,
           "y0": 41,
-          "y1": 100
+          "y1": 100,
+          "label_dx": 13.0
         },
         {
           "id": "LN-U3",
@@ -81,7 +82,8 @@
           "x0": 35,
           "x1": 89,
           "y0": 13.5,
-          "y1": 37
+          "y1": 37,
+          "label_dx": 13.0
         },
         {
           "id": "LN-L3",
@@ -93,34 +95,32 @@
       ],
       "devices": [
         {
-          "id": "L1",
-          "x": 17.5,
-          "status": "existing",
-          "orient": "h",
-          "record": "existing outlet on an old circuit to be retired; location to be re-fed (design target, not installed); re-feed access unresolved (electrical record). Tisa, 2026-12-04 & 2026-12-07: horizontal-only orientation [RUL-20261207-03]; reuse the existing opening as it sits where suitable (especially a baseboard hole), or relocate to the gap; chosen per location. Station and height not measured.",
-          "zone": [
-            3.0,
-            13.0
+          "kind": "switch_approx",
+          "x": 7.0,
+          "aff": 48.0,
+          "hold": true,
+          "label_lines": [
+            "SW (IMG_0787)",
+            "clashes w/ LN-U1 · OPEN"
           ]
         },
         {
-          "id": "L2",
+          "id": "L-N1",
           "x": 106.5,
           "aff": 11.5,
           "orient": "h",
-          "note": "access: attic or patch",
+          "status": "unknown",
+          "note": "1 north outlet · #10 · station ____",
           "note_kind": "open",
           "note_side": "left",
-          "record": "new outlet: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch)",
-          "station_design": "centred under LN-L3, 106-1/2 in. from the casing edge (Nov 2 design, proposed)",
-          "station_electrical_data": "127 in. east of the Living NW corner (plan-derived)",
-          "station_status": "not resolved; drawn at the Nov 2 design position",
+          "record": "existing opening or new opening, on room circuit #10 (for sofa, console & vacuum): 1 north outlet only [RUL-20261207-33, -37]; station OPEN — reconcile 106-1/2 in. from casing edge (2 Nov design) vs. 127 in. east of Living NW corner (electrical data) vs. existing east/west hole; unused existing hole: patch over.",
           "access": {
             "faceplate_position": "not established",
             "same_bay_entry_above": "not identified",
             "method": "attic drill-down or local opening (patch)",
-            "opening_or_patch": "none marked"
-          }
+            "opening_or_patch": "unused north hole: patch over"
+          },
+          "label_side": "right"
         }
       ],
       "ladder": [
@@ -151,17 +151,25 @@
         120,
         124
       ],
-      "patches": [],
+      "patches": [
+        {
+          "x0": 14.5,
+          "x1": 20.5,
+          "y0": 4.0,
+          "y1": 8.0,
+          "label": "unused hole: patch over"
+        }
+      ],
       "runs_to": "the inside corner at the bay return (east)",
-      "source_line": "Sizes on this wall are not from a tape. The 124 in. clear width is a note on the 2 Nov design drawing; who measured it, and between which points, is not on record. The scan model reads 127-13/16 in. from the opening jamb to the corner.",
+      "source_line": "UNVERIFIED WIDTH [RUL-20261207-29]: 124 in. is an untaped 2 Nov note; the scan reads ≈127-13/16 in. jamb-to-corner (and missed LS by 9-3/4 in.). Frames drawn dashed until taped. Model ceiling ≈121-1/2 in. (120 in. taped on south wall).",
       "sheet_notes": [
-        "{{unk|WRITE IN}} Casing edge to corner = ____ · casing face width = ____.",
-        "{{lock|LOCKED}} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]. Check local parallel run on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
-        "{{obs|PHOTO}} L1 is an existing outlet, seen low on this wall on 14 Oct. Drawn as a dashed horizontal plate (horizontal-only orientation [RUL-20261207-03]; station and height not measured): ____.",
-        "{{rec}} L2 is a new horizontal-only outlet [RUL-20261204-10, RUL-20261207-03]: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch). Station not resolved between the 2 Nov design and the electrical data.",
-        "{{obs|PHOTO}} A wall switch east of the casing is not drawn: its station is not on record.",
-        "{{rec}} The east bay wall beyond the corner is paint only."
-      ]
+        "{{unk|WRITE IN}} Hall-opening casing edge to bay-return corner = ____ · casing face width = ____ · switch edge from casing = ____.",
+        "{{prop|RE-TAPE}} Baseboard top 9-1/2 in. confirmed [RUL-20261207-21]; Living upper-rail underside is 104 in. spec, pending re-tape (103-1/2 in. on fireplace photo) [RUL-20261207-26, -27]. Local check: floor to base = ____ · floor to rail = ____.",
+        "{{obs|PHOTO}} Site photo IMG_0787 shows an unmeasured wall switch ≈6–8 in. east of the Hall casing at ~48 in. AFF, clashing with LN-U1 (x = 4–31 in.). OPEN: tape switch station first and shift/narrow LN-U1 to hold 4 in. clear (never notch).",
+        "{{lock|LOCKED}} ONE north-wall outlet only (L-N1, for sofa, console & vacuum) [RUL-20261207-33, -37]: “existing opening, on room circuit” or “new opening, on room circuit” (#10 daisy-chained from attic spine; zero old-panel circuits reused). Exact station OPEN (____): reconcile 106-1/2 in. from casing (2 Nov design) vs. 127 in. from Living NW corner (electrical data) vs. existing hole; unused existing plaster hole: patch over.",
+        "{{prop|OPEN}} Standard horizontal plate is 4-1/2 × 2-3/4 in. (leaving 5/8 in. clear top & bottom in the 4 in. band; confirm plate height — oversized plates reduce clearance). Whether wall-spacing rules require >3 Living outlets is for the electrician."
+      ],
+      "ceiling_note": "120\" taped on LS"
     },
     {
       "id": "LW",
@@ -198,9 +206,10 @@
           "lines": [
             "OPENING TO DINING",
             "66-5/8 × 80-1/16 scan model",
-            "pocket doors or cased",
-            "opening today? ____"
-          ]
+            "flared head ears (IMG_0789)",
+            "doors/head today? ____"
+          ],
+          "head_ear": 1.5
         }
       ],
       "zones": [
@@ -210,10 +219,9 @@
           "y0": 9.5,
           "y1": 88,
           "lines": [
-            "NO SCREWS",
-            "NO BOXES"
+            "NO SCREWS · NO BOXES"
           ],
-          "label_h": 87
+          "label_h": 39.2
         },
         {
           "x0": 107.8,
@@ -221,38 +229,37 @@
           "y0": 9.5,
           "y1": 88,
           "lines": [
-            "NO SCREWS",
-            "NO BOXES"
+            "NO SCREWS · NO BOXES"
           ],
-          "label_h": 87
+          "label_h": 39.2
         }
       ],
       "frames": [
         {
           "id": "LW-U1",
-          "x0": 4,
-          "x1": 28.2,
+          "x0": 4.0,
+          "x1": 26.7,
           "y0": 41,
           "y1": 100
         },
         {
           "id": "LW-U2",
-          "x0": 111.8,
-          "x1": 136,
+          "x0": 113.3,
+          "x1": 136.0,
           "y0": 41,
           "y1": 100
         },
         {
           "id": "LW-L1",
-          "x0": 4,
-          "x1": 28.2,
+          "x0": 4.0,
+          "x1": 26.7,
           "y0": 13.5,
           "y1": 37
         },
         {
           "id": "LW-L2",
-          "x0": 111.8,
-          "x1": 136,
+          "x0": 113.3,
+          "x1": 136.0,
           "y0": 13.5,
           "y1": 37
         }
@@ -283,25 +290,25 @@
       ],
       "chain_edges": [
         0,
-        4,
-        28.2,
-        32.2,
-        107.8,
-        111.8,
-        136,
-        140
+        4.0,
+        26.7,
+        30.7,
+        109.3,
+        113.3,
+        136.0,
+        140.0
       ],
       "patches": [],
       "runs_to": "the north-west corner",
-      "source_line": "Sizes on this wall are not from a tape. It is drawn 140 in. wide with two equal piers, a schematic carried from the 2 Dec plan. The scan model reads 142-9/16 in.: south pier 37-5/8, opening 66-5/8, north pier 38-5/16.",
+      "source_line": "UNVERIFIED SCHEMATIC: 140 in. drawn (scan ≈142-9/16 in.: south pier 37-5/8, opening 66-5/8, north pier 38-5/16). Site photo IMG_0789 shows flared 45° head-casing ears (~1-1/2 in. past side casings); frames hold 4 in. plumb off head tip [RUL-20261207-26]. Model ceiling ≈121-1/2 in. (120 in. taped on south wall).",
       "sheet_notes": [
-        "{{model|SCAN}} Opening to the Dining room: 66-5/8 wide by 80-1/16 high on the scan model. The earlier draft drew the head at 85-1/2 with no source.",
-        "{{unk|WRITE IN}} Pocket doors or a cased opening today? ____ · floor to head = ____ · casing face width = ____.",
-        "{{unk|WRITE IN}} South pier, corner to casing edge = ____ · north pier = ____.",
-        "{{lock|LOCKED}} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]. Check local parallel run on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
-        "{{rec}} Hatched: the pocket cavities, drawn one door leaf deep and to 88 in. (assumed). No screws and no boxes there."
+        "{{obs|PHOTO}} Site photo IMG_0789 shows 45° flared head-casing ears projecting ~1-1/2 in. past the vertical side casings. Under the plumb shelf/projection rule [RUL-20261207-26], hold the 4 in. margin plumb from the widest head-casing tip so upper and lower pier frames align.",
+        "{{unk|WRITE IN}} Corner to widest head-casing tip: south = ____ · north = ____ · corner to side casing: south = ____ · north = ____ · floor to head = ____.",
+        "{{prop|RE-TAPE}} Baseboard top 9-1/2 in. confirmed [RUL-20261207-21]; Living upper-rail underside is 104 in. spec, pending re-tape (103-1/2 in. on fireplace photo) [RUL-20261207-26, -27]. Local check: floor to base = ____ · floor to rail = ____.",
+        "{{hold|HOLD}} Hatched pocket cavities (drawn one door leaf deep to 88 in. assumed): NO SCREWS and NO ELECTRICAL BOXES anywhere in the pocket zones."
       ],
-      "stack_narrow_labels": true
+      "stack_narrow_labels": true,
+      "ceiling_note": "120\" taped on LS"
     },
     {
       "id": "LS",
@@ -317,7 +324,7 @@
       "station0": "0 = bay-return corner (east)",
       "badge": [
         "lock",
-        "3 UPPER / 2 LOWER LOCKED [RUL-20261207-27] — HOLD 4\", CUT TO FIT"
+        "3 UPPER / 2 LOWER & 65\" LS-U2 LOCKED [RUL-27, -30] — HOLD 4\", CUT TO FIT"
       ],
       "cl": 85.0,
       "cl_label": "fireplace & shelf CL 85\" (centred)",
@@ -346,14 +353,16 @@
         },
         {
           "id": "LS-U2",
-          "x0": 59.0,
-          "x1": 111.0,
-          "y0": 58.0,
+          "x0": 52.5,
+          "x1": 117.5,
+          "y0": 56.25,
           "y1": 100.0,
           "approx": true,
+          "label_dx": 15.5,
           "label_lines": [
             "LS-U2",
-            "≈52\" × ≈42\"",
+            "≈65\" × ≈43-3/4\"",
+            "≈8\" above shelf (open)",
             "hold 4 in, cut to fit on site"
           ]
         },
@@ -399,7 +408,8 @@
       ],
       "devices": [
         {
-          "id": "L3/L4",
+          "id": "L-S1",
+          "label": "L-S1 (#10 · tape ____)",
           "x": 22.0,
           "status": "existing",
           "orient": "h",
@@ -407,18 +417,20 @@
             3.0,
             13.0
           ],
-          "record": "existing outlet on an old circuit to be retired; location to be re-fed (design target, not installed); re-feed access unresolved (electrical record). Tisa, 2026-12-04 & 2026-12-07: horizontal-only orientation [RUL-20261207-03]; reuse the existing opening as it sits where suitable (especially a baseboard hole), or relocate to the gap; chosen per location. Station and height not measured. Drawn at the electrical data's station, 159 in. from the SW corner (not field-measured). The Nov 2 design drawing calls this east-flank outlet L3; the electrical data calls it L4."
+          "record": "existing opening, on room circuit #10 (east fireplace flank, for lamps, media & seating) [RUL-20261207-33, -37]: horizontal plate; station & height not measured (Nov 2 design called east L3; electrical data called east L4)."
         },
         {
-          "id": "L3/L4",
-          "x": 143.75,
+          "id": "L-S2",
+          "label": "L-S2 (#10 · tape ____)",
+          "x": 146.0,
           "status": "existing",
           "orient": "h",
+          "label_left": true,
           "zone": [
             3.0,
             13.0
           ],
-          "record": "existing outlet on an old circuit to be retired; location to be re-fed (design target, not installed); re-feed access unresolved (electrical record). Tisa, 2026-12-04 & 2026-12-07: horizontal-only orientation [RUL-20261207-03]; reuse the existing opening as it sits where suitable (especially a baseboard hole), or relocate to the gap; chosen per location. Station and height not measured. Drawn at the electrical data's station, 50 in. from the SW corner (not field-measured). The Nov 2 design drawing calls the west-flank outlet L4; the electrical data calls it L3."
+          "record": "existing opening, on room circuit #10 (west fireplace flank, for lamps, media & seating) [RUL-20261207-33, -37]: horizontal plate; station & height not measured (Nov 2 design called west L4; electrical data called west L3)."
         }
       ],
       "tags": [
@@ -427,7 +439,7 @@
           "h": 111.5,
           "word": "LOCKED",
           "kind": "lock",
-          "text": "3 upper, 2 lower · 4\" off 65\" shelf ends [RUL-20261207-26, -27] · re-tape 104\" vs 103-1/2\" rail"
+          "text": "170\" taped [RUL-29] · LS-U2 ≈65\" matches shelf [RUL-30] · 104\" spec pending re-tape (103-1/2\")"
         }
       ],
       "ladder": [
@@ -437,13 +449,13 @@
         37,
         41,
         48.25,
-        58,
+        56.25,
         100,
         104
       ],
       "ladder_notes": {
         "48.25": "shelf",
-        "58": "overmantel",
+        "56.25": "LS-U2",
         "104": "re-tape (103-1/2?)"
       },
       "ladder_note_pad": 44,
@@ -473,18 +485,17 @@
         "mantel_centre": "centred at 85 in. (55-5/8 in. flanks each side to 58-3/4 in. calculated body)",
         "mantel_width": "65 in. taped shelf (3-1/8 in. calculated overhang each side; 48-1/4 in. shelf top)",
         "flanks": "LOCKED [RUL-20261207-27]: 1 frame each side in each row (~44-1/2 in. wide, 4 in. off 65 in. shelf ends for plumb stiles)",
-        "overmantel": "LOCKED [RUL-20261207-27]: LS-U2 ~52 × ~42 in. at 58–100 in. AFF, centred on fireplace",
+        "overmantel": "LOCKED width [RUL-20261207-30]: LS-U2 ≈65 × ≈43-3/4 in. at 56-1/4–100 in. AFF (matches 65 in. shelf, 4 in. to side frames; ≈8 in. object gap OPEN [RUL-20261207-28])",
         "status": "TAPED; hold 4 in, cut to fit on site; re-tape 104 vs 103-1/2 in. rail"
       },
       "runs_to": "the south-west corner",
-      "source_line": "Field-taped 7 Dec 2026 [RUL-20261207-26, -27]: 170 in. wall, 55-5/8 in. flanks to fireplace body (58-3/4 in. body calculated), 65 in. mantel shelf (3-1/8 in. calculated overhang each side; 52-1/2 in. wall to shelf end) at 48-1/4 in. AFF, 120 in. ceiling. All 5 frames are approximate (“hold 4 in, cut to fit on site”). Re-tape Living rail: 104 in. SPEC [RUL-20261207-21] vs. 103-1/2 in. on tape photo.",
+      "source_line": "Field-taped 7 Dec 2026 [RUL-20261207-26..30]: taped 170 in. governs (old scan width retired); 55-5/8 in. flanks to 58-3/4 in. calc. body; 65 in. shelf (3-1/8 in. overhangs; 52-1/2 in. wall-to-shelf) at 48-1/4 in. AFF; 120 in. ceiling. All 5 frames: “hold 4 in, cut to fit on site”. Rail: 104 in. spec, pending re-tape (103-1/2 in. on fireplace photo).",
       "sheet_notes": [
-        "{{lock|LOCKED}} Layout on Living south [RUL-20261207-26, -27] (“i’ll trust the desinger”, replacing T5’s 2-west-bays count on this wall only): 5 stacked frames (3 upper, 2 lower) on the room-wide 13-1/2–37 in. and 41–100 in. bands (not split at the shelf, zero chair rail). One frame each side of the fireplace in each row (≈44-1/2 in. wide), plus over-mantel LS-U2 (≈52 × ≈42 in. at 58–100 in. AFF), centred on the fireplace.",
-        "{{lock|LOCKED}} Plumb shelf-end rule [RUL-20261207-26]: take the 4 in. spacer margin from the furthest-projecting part — the 65 in. mantel shelf ends (3-1/8 in. past the 58-3/4 in. calculated body) — so upper and lower side frames share one plumb inner edge (7-1/8 in. clear of the body) and never notch or step around the shelf.",
-        "{{rec}} Every frame beside or above the fireplace is approximate and labelled “hold 4 in, cut to fit on site” [RUL-20261207-26] — never pre-cut from a hard schedule size; order moulding from the larger reading.",
-        "{{prop|OPEN}} Re-tape check on Living Room upper rail [RUL-20261207-26, -27]: drawn at the 104 in. SPEC datum (94-1/2 in. clear; 59 in. uppers [RUL-20261207-21]), while the Living South fireplace tape photo reads 103-1/2 in. (94 in. clear; ≈58-1/2 in. uppers / ≈41-1/2 in. LS-U2). Re-tape floor-to-rail on this wall: ____.",
-        "{{obs|PHOTO}} Upright Dec 4 site photo IMG_0786 confirms plain plaster above the 48-1/4 in. mantel shelf to the upper rail (zero wood overmantel clash with LS-U2). Dark floor hearth size not on record.",
-        "{{rec}} L3 / L4 are existing outlets, drawn as dashed horizontal plates [RUL-20261207-03] (stations and heights not measured: east = ____ · west = ____)."
+        "{{lock|LOCKED}} 3 upper, 2 lower stacked frames on taped 170 in. wall [RUL-20261207-27, -29, -30]: one ≈44-1/2 in. frame each side per row (13-1/2–37 & 41–100 in.) spaced 4 in. off the 65 in. shelf ends, plus centred over-mantel LS-U2 locked at ≈65 in. shelf width (4 in. to LS-U1/LS-U3) × ≈43-3/4 in. (56-1/4–100 in. AFF). Every frame labelled “hold 4 in, cut to fit on site” [RUL-20261207-26].",
+        "{{prop|OPEN}} EXCEPTIONS TO THE 4 IN. BLOCK (TWO ONLY): (1) ≈8 in. clear vertical gap above the 48-1/4 in. shelf for objects (working value OPEN for owner [RUL-20261207-28]); (2) ≈7-1/8 in. wider gap beside the 58-3/4 in. fireplace body below the shelf (holding one plumb stile 4 in. off the 65 in. shelf end [RUL-20261207-26]).",
+        "{{prop|RE-TAPE}} Living upper rail is 104 in. spec, pending re-tape (103-1/2 in. on fireplace tape photo [RUL-20261207-26, -27]): at 103-1/2 in. (99-1/2 in. frame top), side uppers become ≈58-1/2 in. and LS-U2 becomes ≈43-1/4 in. Re-tape floor-to-rail: ____.",
+        "{{lock|LOCKED}} Two South-wall outlets flanking fireplace (L-S1 east, L-S2 west — for lamps, media & seating) [RUL-20261207-33, -37]: “existing opening, on room circuit” (#10 daisy-chained from attic spine; horizontal plates; stations not taped: east = ____ · west = ____).",
+        "{{obs|PHOTO}} Site photo IMG_0786 confirms plain plaster above the 48-1/4 in. shelf to the upper rail (no wood overmantel clash)."
       ],
       "approx_frames": true,
       "ceiling": 120.0,
@@ -498,9 +509,11 @@
         "style": "fireplace_mantel",
         "placeholder": false,
         "lines": [
-          "FIREPLACE MANTEL · TAPED [RUL-20261207-26]",
-          "65\" shelf (58-3/4\" calc. body + 3-1/8\" overhangs) × 48-1/4\" H"
-        ]
+          "FIREPLACE MANTEL · TAPED",
+          "65\" shelf · 58-3/4\" calc. body",
+          "3-1/8\" overhangs · 48-1/4\" H"
+        ],
+        "pill_top_aff": 38.5
       },
       "taped": "170 in. wall, 65 × 48-1/4 in. shelf, 55-5/8 in. body flanks (re-tape 104 vs 103-1/2 in. rail), 7 Dec 2026"
     },
@@ -511,17 +524,17 @@
       "facing": "N",
       "left_dir": "WEST",
       "right_dir": "EAST",
-      "length": 97.07,
+      "length": 97.0,
       "length_class": "model",
       "frame_status": "schematic",
-      "length_label": "C ≈97-1/16\" MODELED: door jamb ≈101-9/16\" less an assumed 4-1/2\" casing · tape before cutting",
+      "length_label": "C ≈97\" (≈8 ft 1 in.) MODELED: jamb ≈101-9/16\" less assumed 4-9/16\" casing · tape before cutting",
       "station0": "0 = outer edge of the Hall-door casing",
       "badge": [
         "model",
         "WIDTH FROM THE SCAN MODEL — NOT TAPED"
       ],
-      "cl": 48.535,
-      "cl_label": "CL ≈48-9/16\"",
+      "cl": 48.5,
+      "cl_label": "CL ≈48-1/2\"",
       "ctx_left": {
         "w": 14,
         "kind": "opening",
@@ -538,63 +551,61 @@
       "frames": [
         {
           "id": "DN-U1",
-          "x0": 4,
-          "x1": 46.535,
+          "x0": 4.0,
+          "x1": 46.5,
           "y0": 41,
           "y1": 100
         },
         {
           "id": "DN-U2",
-          "x0": 50.535,
-          "x1": 93.07,
+          "x0": 50.5,
+          "x1": 93.0,
           "y0": 41,
           "y1": 100
         },
         {
           "id": "DN-L1",
-          "x0": 4,
-          "x1": 46.535,
+          "x0": 4.0,
+          "x1": 46.5,
           "y0": 13.5,
           "y1": 37
         },
         {
           "id": "DN-L2",
-          "x0": 50.535,
-          "x1": 93.07,
+          "x0": 50.5,
+          "x1": 93.0,
           "y0": 13.5,
           "y1": 37
         }
       ],
       "devices": [
         {
-          "id": "D1",
-          "x": 25.27,
-          "status": "existing",
-          "orient": "h",
-          "zone": [
-            3.0,
-            13.0
-          ],
-          "record": "existing outlet on an old circuit to be retired; location to be re-fed (design target, not installed); re-feed access unresolved (electrical record). Tisa, 2026-12-04 & 2026-12-07: horizontal-only orientation [RUL-20261207-03]; reuse the existing opening as it sits where suitable (especially a baseboard hole), or relocate to the gap; chosen per location. Station and height not measured."
+          "kind": "switch_approx",
+          "x": 2.1,
+          "aff": 48.0,
+          "hold": true,
+          "label_lines": [
+            "SW (HOLD)",
+            "tape = ____"
+          ]
         },
         {
-          "id": "D2",
-          "x": 71.8,
+          "id": "O-1",
+          "x": 71.75,
           "aff": 11.5,
           "orient": "h",
-          "note": "access: attic or patch",
+          "status": "unknown",
+          "note": "#17 · station ____",
           "note_kind": "open",
           "note_side": "left",
-          "record": "new outlet: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch)",
-          "station_design": "centred under DN-L2 (Nov 2 design, proposed)",
-          "station_electrical_data": "118 in. east of the Dining NW corner (plan-derived) = about 68.42 in. from the casing edge on the modeled wall",
-          "station_status": "not resolved; drawn at the Nov 2 design position",
+          "record": "existing opening or new opening, on room circuit #17 (for sideboard, serving & vacuum): 1 north outlet only [RUL-20261207-34, -37]; station OPEN — reconcile 71-3/4 in. DN-L2 centre (2 Nov design) vs. ≈68-7/16 in. from casing edge (converted from 118 in. east of Dining NW corner); unused existing hole: patch over.",
           "access": {
             "faceplate_position": "not established",
             "same_bay_entry_above": "not identified",
             "method": "attic drill-down or local opening (patch)",
-            "opening_or_patch": "none marked"
-          }
+            "opening_or_patch": "unused north hole: patch over"
+          },
+          "label_side": "right"
         }
       ],
       "ladder": [
@@ -617,13 +628,21 @@
       ],
       "chain_edges": [
         0,
-        4,
-        46.535,
-        50.535,
-        93.07,
-        97.07
+        4.0,
+        46.5,
+        50.5,
+        93.0,
+        97.0
       ],
-      "patches": [],
+      "patches": [
+        {
+          "x0": 19.5,
+          "x1": 27.5,
+          "y0": 3.2,
+          "y1": 6.4,
+          "label": "patch over"
+        }
+      ],
       "basis": {
         "length": "traced model run from the Hall-door east jamb to the north-east corner, less a 4-1/2 in. casing",
         "casing": "4-1/2 in. assumed (implied by R1); not recorded",
@@ -634,22 +653,22 @@
         {
           "x": 4,
           "h": 112.2,
-          "word": "OPEN",
-          "kind": "prop",
-          "text": "keep 1 outlet on DN (drop 2nd)?"
+          "word": "LOCKED",
+          "kind": "lock",
+          "text": "1 north outlet O-1 only [RUL-34] · station OPEN"
         }
       ],
       "runs_to": "the north-east corner",
-      "source_line": "Sizes on this wall are from the scan model, not a tape: 101-9/16 in. from the door jamb to the corner, less an assumed 4-1/2 in. casing.",
+      "source_line": "Sizes from scan model, not a tape: ≈101-9/16 in. Hall-door jamb to NE corner less assumed casing = ≈97 in. (≈8 ft 1 in.) clear cased run (4 + 42-1/2 + 4 + 42-1/2 + 4 = 97 in. exact). Model ceiling ≈121-1/2 in. (120 in. taped on south wall).",
       "sheet_notes": [
-        "{{unk|WRITE IN}} Hall-door casing edge to corner = ____ · casing face width = ____ · floor to top of the transom casing = ____.",
-        "{{obs|PHOTO}} On 14 Oct the lower plaster and the baseboard were off on this wall. The baseboard is drawn as retained. State today: ____.",
-        "{{obs|PHOTO}} A switch box just east of the door casing is not drawn: its station and height are not on record.",
-        "{{lock|LOCKED}} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]. Check local parallel run on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
-        "{{rec}} D1 (existing, dashed horizontal plate; station and height not measured) and D2 (new horizontal outlet, old-work box fished from the attic) are both horizontal-only orientation [RUL-20261207-03].",
-        "{{prop|OPEN}} Tisa Dec 7 check (“too many?” on D1 + D2 across this ~97 in. / 8-ft wall [RUL-20261207-05]) — Recommended: keep 1 horizontal outlet on Dining north (drop second outlet). The ~11-ft unbroken wall line between the Hall door and DE pocket opening satisfies the 6-ft spacing rule with 1 outlet. Not yet accepted."
+        "{{unk|WRITE IN}} Hall-door casing edge to NE corner = ____ · casing face width = ____ · transom top = ____ · switch east of casing (HOLD) = ____.",
+        "{{obs|PHOTO}} On 14 Oct lower plaster and baseboard were open on this wall (baseboard drawn retained; state today = ____), and a wall switch sits just east of the door casing (drawn dashed HOLD — keep 4 in. clear of DN-U1).",
+        "{{lock|LOCKED}} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) confirmed [RUL-20261207-21]. Local check: floor to base = ____ · floor to rail = ____.",
+        "{{lock|LOCKED}} ONE Dining North outlet only (O-1, for sideboard, serving & vacuum) across this ≈97 in. (≈8 ft 1 in.) clear cased run [RUL-20261207-34, -37]: “existing opening, on room circuit” or “new opening, on room circuit” (#17 daisy-chained from attic spine; zero old-panel circuits reused). Exact station OPEN (____): reconcile 71-3/4 in. DN-L2 centre vs. ≈68-7/16 in. from casing edge (118 in. from Dining NW corner) vs. existing hole; unused existing plaster hole: patch over.",
+        "{{rec}} Whether code wall-spacing rules require more than 3 Dining Room outlets is for the electrician, not decided here."
       ],
-      "length_label_print": "C ≈97-1/16\" casing edge to corner (scan model)"
+      "length_label_print": "C ≈97\" (≈8 ft 1 in.) casing edge to corner (scan model)",
+      "ceiling_note": "120\" taped on DS"
     },
     {
       "id": "DS",
@@ -660,12 +679,12 @@
       "right_dir": "WEST",
       "length": 146.0,
       "length_class": "taped",
-      "frame_status": "proposed",
+      "frame_status": "schematic",
       "length_label": "146\" working assumption (35-3/16 + 76-1/4 mantel + 34-9/16) vs 145-11/16\" tape · REMEASURE gap edges [RUL-20261207-25]",
       "station0": "0 = south-east corner",
       "badge": [
-        "prop",
-        "TAPED BUFFET & WALL — FRAME LAYOUT OPEN (T2)"
+        "lock",
+        "DS-U2 76-1/4\" LOCKED [RUL-30] · RE-TAPE SIDE-GAP EDGES [RUL-25]"
       ],
       "end_left": {
         "kind": "inside-corner",
@@ -683,7 +702,7 @@
           "x1": 31.1875,
           "y0": 13.5,
           "y1": 37.0,
-          "status": "proposed",
+          "status": "schematic",
           "approx": true,
           "label_lines": [
             "DS-L1",
@@ -698,7 +717,7 @@
           "x1": 31.1875,
           "y0": 41.0,
           "y1": 100.0,
-          "status": "proposed",
+          "status": "schematic",
           "approx": true,
           "label_lines": [
             "DS-U1",
@@ -709,15 +728,17 @@
         },
         {
           "id": "DS-U2",
-          "x0": 39.1875,
-          "x1": 107.4375,
+          "x0": 35.1875,
+          "x1": 111.4375,
           "y0": 62.5,
           "y1": 100.0,
-          "status": "proposed",
+          "status": "locked",
           "approx": true,
+          "label_dx": 18.0,
           "label_lines": [
             "DS-U2",
-            "≈68-1/4\" × ≈37-1/2\"",
+            "≈76-1/4\" × ≈37-1/2\"",
+            "≈8\" above top (open)",
             "hold 4 in, cut to fit on site"
           ]
         },
@@ -727,7 +748,7 @@
           "x1": 142.0,
           "y0": 13.5,
           "y1": 37.0,
-          "status": "proposed",
+          "status": "schematic",
           "approx": true,
           "label_lines": [
             "DS-L3",
@@ -742,7 +763,7 @@
           "x1": 142.0,
           "y0": 41.0,
           "y1": 100.0,
-          "status": "proposed",
+          "status": "schematic",
           "approx": true,
           "label_lines": [
             "DS-U3",
@@ -766,36 +787,39 @@
         "placeholder": false,
         "label_h": 58.5,
         "lines": [
-          "BUILT-IN 3-BAY BUFFET · TAPED [RUL-20261207-22]",
-          "76-1/4\" mantel (72\" base + 2-1/8\" overhangs) × 54-1/2\" H"
-        ]
+          "BUILT-IN 3-BAY BUFFET · TAPED",
+          "76-1/4\" mantel · 72\" base",
+          "2-1/8\" overhangs · 54-1/2\" H"
+        ],
+        "pill_top_aff": 38.5
       },
       "cl": 73.3125,
       "cl_label": "buffet CL 73-5/16\" (assumed · 5/16\" west of centre)",
       "devices": [
         {
-          "id": "D3/D4",
-          "label": "D3 / D4 ?",
-          "x": 10.65,
+          "id": "O-2",
+          "label": "O-2 (#17 · tape ____)",
+          "x": 12.0,
           "status": "existing",
           "orient": "h",
           "zone": [
             3.0,
             13.0
           ],
-          "record": "NOT RESOLVED. Horizontal-only orientation [RUL-20261207-03]; station and height not measured. Drawn at the electrical data’s station for D4 (existing): 136 in. east of the SW corner. The 2 Nov design drawing has D3 (new) toward this east end."
+          "record": "existing opening or new opening, on room circuit #17 (east buffet flank, for buffet, serving & lamps) [RUL-20261207-34, -37]: horizontal plate; station OPEN to tape."
         },
         {
-          "id": "D3/D4",
-          "label": "D3 / D4 ?",
-          "x": 121.0,
+          "id": "O-3",
+          "label": "O-3 (#17 · tape ____)",
+          "x": 134.0,
           "status": "existing",
           "orient": "h",
+          "label_left": true,
           "zone": [
             3.0,
             13.0
           ],
-          "record": "NOT RESOLVED. Horizontal-only orientation [RUL-20261207-03]; station and height not measured. Drawn at the electrical data’s station for D3 (new): 26 in. east of the SW corner. The 2 Nov design drawing has D4 (existing) toward this west end."
+          "record": "existing opening or new opening, on room circuit #17 (west buffet flank, for buffet, serving & lamps) [RUL-20261207-34, -37]: horizontal plate; station OPEN to tape."
         }
       ],
       "hold_lines": [],
@@ -827,9 +851,9 @@
         {
           "x": 6,
           "h": 111.0,
-          "word": "OPEN",
-          "kind": "prop",
-          "text": "working assumption: gaps to mantel [RUL-20261207-25]; REMEASURE gap edges, 72\" base & wall"
+          "word": "LOCKED",
+          "kind": "lock",
+          "text": "DS-U2 ≈76-1/4\" matches top [RUL-30] · re-tape side-gap edges [RUL-25]"
         }
       ],
       "ladder": [
@@ -868,12 +892,11 @@
       "runs_to": "the south-west corner",
       "source_line": "Field-taped 7 Dec 2026 [RUL-20261207-21, -22, -25]: buffet 76-1/4 in. top mantel = 72 in. cabinet base + 2-1/8 in. overhang each side; 54-1/2 in. high (49-1/2 in. to 104 in. rail; 65-1/2 in. to 120 in. ceiling); 32 in. center & 15-1/2 in. side bays. Side gaps 35-3/16 in. left & 34-9/16 in. right — endpoint UNCONFIRMED [RUL-20261207-25]: drawn on mantel-end working assumption (sum 146 in., within 5/16 in. of 145-11/16 in. full-wall tape). FLAGGED TO RE-TAPE BEFORE CUTTING: both gaps to mantel ends & cabinet sides, 72 in. body, and full wall.",
       "sheet_notes": [
-        "{{lock|LOCKED}} Built-in 3-bay buffet on Dining south [RUL-20261204-22, -08, -16] with owner-submitted field-tape dimensions [RUL-20261207-21, -22]: baseboard 9-1/2 in., high-rail underside 104 in. (94-1/2 in. clear wall space), buffet height 54-1/2 in. (49-1/2 in. to rail; 65-1/2 in. to 120 in. ceiling), 76-1/4 in. top mantel = 72 in. cabinet base + 2-1/8 in. overhang each side, 32 in. center bay over 2×2 open cubbies, and 15-1/2 in. 3-shelf side bays.",
-        "{{lock|LOCKED}} Plumb shelf-end & site-fit rule [RUL-20261207-26]: space the 4 in. margin from the furthest-projecting 76-1/4 in. top mantel ends so each side frame keeps one plumb inner edge (never notch around the mantel), centre on the buffet, show all 5 frame sizes as approximate, and label each “hold 4 in, cut to fit on site” (order moulding from the larger reading).",
-        "{{prop|OPEN}} Working assumption & mandatory re-tape flag [RUL-20261207-25]: whether 35-3/16 in. left & 34-9/16 in. right run to the 76-1/4 in. mantel ends (sum 146 in., within 5/16 in. of 145-11/16 in. full-wall tape) or to the 72 in. cabinet sides (sum 141-3/4 in., 3-15/16 in. short) is UNCONFIRMED. Drawn on the mantel-end assumption: East ≈27-3/16 in., West ≈26-9/16 in. (≈25-1/16 & ≈24-7/16 in. if cabinet-side), over-buffet DS-U2 ≈68-1/4 × ≈37-1/2 in. RE-TAPE BEFORE CUTTING: both gaps to mantel ends & cabinet sides, 72 in. body, and full wall at one height.",
-        "{{prop|OPEN}} Recommended (T3): put the original top piece back on the buffet if found; do not buy a new one. If added later, raise DS-U2 bottom to stay 8 in. above the highest fixed top.",
-        "{{unk|WRITE IN}} Re-tape gaps to mantel ends: L = ____ · R = ____; to 72 in. cabinet sides: L = ____ · R = ____. Baseboard stops N5: east = ____ · west = ____. Horizontal outlets D3 & D4 N6: east = ____ · west = ____ [RUL-20261207-03].",
-        "{{rec}} The salvaged baseboard piece is not cut or refitted until where it came from is traced."
+        "{{lock|LOCKED}} Built-in 3-bay buffet on Dining south [RUL-20261204-22, -16, RUL-20261207-21, -22, -28]: baseboard 9-1/2 in., rail underside 104 in. (94-1/2 in. clear), buffet 54-1/2 in. high (49-1/2 in. to rail; 65-1/2 in. to 120 in. ceiling), 76-1/4 in. top mantel = 72 in. base + 2-1/8 in. overhangs, 32 in. centre & 15-1/2 in. side bays. No original upper top piece existed (prior T3 note retired [RUL-20261207-28]).",
+        "{{lock|LOCKED}} Over-buffet frame DS-U2 matches 76-1/4 in. buffet top (≈76-1/4 × ≈37-1/2 in. at 62-1/2–100 in. AFF, holding standard 4 in. horizontal gap to DS-U1 & DS-U3) [RUL-20261207-30]. All 5 frames keep plumb stiles 4 in. off the 76-1/4 in. mantel ends and are labelled “hold 4 in, cut to fit on site” [RUL-20261207-26].",
+        "{{prop|OPEN}} EXCEPTIONS TO THE 4 IN. BLOCK (TWO ONLY): (1) ≈8 in. clear vertical gap above the 54-1/2 in. buffet top for objects (working value OPEN for owner [RUL-20261207-28]); (2) ≈6-1/8 in. wider gap beside the 72 in. cabinet base below the mantel (plumb with 4 in. at mantel end [RUL-20261207-26]).",
+        "{{prop|RE-TAPE}} Mandatory side-gap endpoint re-tape [RUL-20261207-25]: drawn on mantel-end assumption (35-3/16 + 76-1/4 + 34-9/16 = 146 in., within 5/16 in. of 145-11/16 in. full-wall tape -> East ≈27-3/16 in., West ≈26-9/16 in.; ≈25-1/16 & ≈24-7/16 in. if to 72 in. base). Re-tape gaps to BOTH mantel & base: L = ____ · R = ____ · base stops N5: E = ____ · W = ____.",
+        "{{lock|LOCKED}} Two South-wall outlets flanking buffet (O-2 east, O-3 west — for buffet, serving & lamps) [RUL-20261207-34, -37]: “existing opening, on room circuit” or “new opening, on room circuit” (#17 daisy-chained from attic spine; horizontal plates; stations OPEN: E = ____ · W = ____). Salvaged baseboard piece held until origin traced."
       ],
       "entry_list": [
         {
@@ -919,8 +942,8 @@
           "val": ""
         },
         {
-          "n": "N6 D3/D4",
-          "name": "Outlets D3 & D4",
+          "n": "N6 O-2/O-3",
+          "name": "Outlets O-2 & O-3",
           "span": "nearest corner to middle of horizontal cover plate",
           "val": ""
         }
@@ -934,10 +957,10 @@
         "Check: 4 + (F − 8) + 4 + N2 + 4 + (F − 8) + 4 = N1, and N3 + N4 = R."
       ],
       "ds_hold": {
-        "decided": "Built in: Tisa, 2026-12-04, “Yes, built-in” [RUL-20261204-22]. Her word for the piece is buffet: “this is the dining room built in buffet” [RUL-20261206-08]. Centred: “it should be centered” [RUL-20261206-16]. Owner-stated; no tape number is in the project files.",
+        "decided": "Built in: owner, 2026-12-04, “Yes, built-in” [RUL-20261204-22]. Her word for the piece is buffet: “this is the dining room built in buffet” [RUL-20261206-08]. Centred: “it should be centered” [RUL-20261206-16]. Owner-stated; no tape number is in the project files.",
         "hold": "Buffet centred on this wall (owner, 6 Dec 2026). Width and height to be entered from site measurements.",
         "salvage_hold": "The salvaged baseboard piece is not cut or refitted until where it came from is traced.",
-        "locked_line": "<strong>Dining south: the buffet is built in and centred on its wall.</strong> Tisa: “Yes, built-in” (Dec 4); “it should be centered” (Dec 6).",
+        "locked_line": "<strong>Dining south: the buffet is built in and centred on its wall.</strong> owner: “Yes, built-in” (Dec 4); “it should be centered” (Dec 6).",
         "recommendation": "Millwork recommendation of 2026-12-06 (root work folder, DINING-BUFFET-CENTRED-RECOMMENDATION-R1.md, sha256 a7e1a6542f2d), section (c). RECOMMENDED, NOT YET ACCEPTED.",
         "not_drawn_from": "The October scan of the piece when it stood free (in that file’s trial run) is not used for any line on this wall."
       },
@@ -992,9 +1015,10 @@
           "lines": [
             "OPENING TO LIVING",
             "66-5/8 × 80-1/16 scan model",
-            "pocket doors or cased",
-            "opening today? ____"
-          ]
+            "flared head ears (IMG_0789)",
+            "doors/head today? ____"
+          ],
+          "head_ear": 1.5
         }
       ],
       "zones": [
@@ -1004,10 +1028,9 @@
           "y0": 9.5,
           "y1": 88,
           "lines": [
-            "NO SCREWS",
-            "NO BOXES"
+            "NO SCREWS · NO BOXES"
           ],
-          "label_h": 87
+          "label_h": 39.2
         },
         {
           "x0": 122.8,
@@ -1015,37 +1038,36 @@
           "y0": 9.5,
           "y1": 88,
           "lines": [
-            "NO SCREWS",
-            "NO BOXES"
+            "NO SCREWS · NO BOXES"
           ],
-          "label_h": 87
+          "label_h": 39.2
         }
       ],
       "frames": [
         {
           "id": "DE-U1",
-          "x0": 4,
-          "x1": 43.19,
+          "x0": 4.0,
+          "x1": 41.69,
           "y0": 41,
           "y1": 100
         },
         {
           "id": "DE-U2",
-          "x0": 126.8,
+          "x0": 128.3,
           "x1": 151.74,
           "y0": 41,
           "y1": 100
         },
         {
           "id": "DE-L1",
-          "x0": 4,
-          "x1": 43.19,
+          "x0": 4.0,
+          "x1": 41.69,
           "y0": 13.5,
           "y1": 37
         },
         {
           "id": "DE-L2",
-          "x0": 126.8,
+          "x0": 128.3,
           "x1": 151.74,
           "y0": 13.5,
           "y1": 37
@@ -1077,11 +1099,11 @@
       ],
       "chain_edges": [
         0,
-        4,
-        43.19,
-        47.19,
-        122.8,
-        126.8,
+        4.0,
+        41.69,
+        45.69,
+        124.3,
+        128.3,
         151.74,
         155.74
       ],
@@ -1095,14 +1117,14 @@
       },
       "stack_narrow_labels": true,
       "runs_to": "the south-east corner",
-      "source_line": "Sizes on this wall are from the scan model, not a tape. North pier 51-11/16, opening 66-5/8, south pier 37-7/16.",
+      "source_line": "Sizes from scan model, not a tape (north pier 51-11/16, opening 66-5/8, south pier 37-7/16). Site photo IMG_0789 shows flared 45° head-casing ears (~1-1/2 in. past side casings); frames hold 4 in. plumb off head tip [RUL-20261207-26]. Model ceiling ≈121-1/2 in. (120 in. taped on south wall).",
       "sheet_notes": [
-        "{{model|SCAN}} Opening to the Living room: 66-5/8 wide by 80-1/16 high on the scan model. The earlier draft drew the head at 85-1/2 with no source.",
-        "{{unk|WRITE IN}} Pocket doors or a cased opening today? ____ · floor to head = ____ · casing face width = ____ (4-1/2 assumed; each inch it differs changes the frame beside it by one inch).",
-        "{{unk|WRITE IN}} North pier, corner to casing edge = ____ · south pier = ____.",
-        "{{lock|LOCKED}} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums [RUL-20261207-21]. Check local parallel run on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
-        "{{rec}} Hatched: the pocket cavities, drawn one door leaf deep and to 88 in. (assumed). No screws and no boxes there."
-      ]
+        "{{obs|PHOTO}} Site photo IMG_0789 shows 45° flared head-casing ears projecting ~1-1/2 in. past side casings. Hold the 4 in. margin plumb from the widest head-casing tip so upper and lower pier frames align [RUL-20261207-26].",
+        "{{unk|WRITE IN}} Corner to widest head-casing tip: north = ____ · south = ____ · corner to side casing: north = ____ · south = ____ · floor to head = ____.",
+        "{{lock|LOCKED}} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) confirmed [RUL-20261207-21]. Local check: floor to base = ____ · floor to rail = ____.",
+        "{{hold|HOLD}} Hatched pocket cavities (drawn one door leaf deep to 88 in. assumed): NO SCREWS and NO ELECTRICAL BOXES anywhere in the pocket zones."
+      ],
+      "ceiling_note": "120\" taped on DS"
     },
     {
       "id": "DW",
@@ -1142,9 +1164,8 @@
           "label_dy": -21.0,
           "status": "proposed",
           "label_lines": [
-            "DW-U1",
-            "39-3/4 × 59",
-            "after the wall is closed"
+            "DW-U1 · 39-3/4 × 59",
+            "HOLD — fit after doorway closes"
           ]
         },
         {
@@ -1162,9 +1183,8 @@
           "y1": 37,
           "status": "proposed",
           "label_lines": [
-            "DW-L1",
-            "39-3/4 × 23-1/2",
-            "after the wall is closed"
+            "DW-L1 · 39-3/4 × 23-1/2",
+            "HOLD — fit after doorway closes"
           ]
         },
         {
@@ -1253,17 +1273,19 @@
           "style": "dashed",
           "new_base": true,
           "new_high": true,
-          "label_h": 51.5,
+          "label_h": 49.5,
           "lines": [
             "OLD KITCHEN DOORWAY",
             "infill planned · on hold",
             "state today: ____"
           ],
-          "basis": "Open and uncased in the 14 Oct photos, north of the window; not in the scan model. Place, width, head height and present state are not on record. The dashed outline is drawn about the Dining Subpanel position, which the room spec puts in the doorway infill."
+          "basis": "Open and uncased in the 14 Oct photos, north of the window; not in the scan model. Place, width, head height and present state are not on record. The dashed outline is drawn about the Dining Subpanel position, which the room spec puts in the doorway infill.",
+          "new_high_label": "NEW rail infill (hold)",
+          "new_base_label": "NEW base infill (hold)"
         }
       ],
       "runs_to": "the north-west corner",
-      "source_line": "Sizes on this wall are from the scan model, not a tape: 96 in. from the window jamb to the north corner, less an assumed 4-1/2 in. casing.",
+      "source_line": "Sizes from scan model, not a tape: ≈96 in. window jamb to NW corner less assumed 4-1/2 in. casing = 91-1/2 in. Model ceiling ≈121-1/2 in. (120 in. taped on south wall).",
       "sheet_notes": [
         "{{obs|PHOTO}} The window is a pair of double-hung sashes under one head casing, with a stool and apron, wall below it and the baseboard running under it to the corner. It is not a floor-to-ceiling window.",
         "{{unk|WRITE IN}} Sill height is not on record: floor to top of stool = ____. The unit is drawn at the scan’s 44-5/16 by 75-1/2 in., hung from the high-rail line.",
@@ -1284,7 +1306,9 @@
           "text": "doorway drawn dashed"
         }
       ],
-      "length_label_print": "C = 91-1/2\" casing edge to corner (scan model)"
+      "length_label_print": "C = 91-1/2\" casing edge to corner (scan model)",
+      "ceiling_note": "120\" taped on DS",
+      "high_label": "RETAINED high trim · 104\""
     }
   ],
   "recorded_takeoff": {
@@ -1361,16 +1385,16 @@
     }
   ],
   "outlet_rule": {
-    "source": "Tisa, 2026-12-04 & 2026-12-07 [RUL-20261204-10, RUL-20261204-12, RUL-20261207-03]",
+    "source": "owner, 2026-12-04 & 2026-12-07 [RUL-20261204-10, RUL-20261204-12, RUL-20261207-03]",
     "words": "outlets should be horizontal and centered in the 4-inch space margin between the baseboard and start of the trim; horizontal-only orientation across all room receptacles",
     "drawn_as": "L2 and D2 (new): solid horizontal 4-1/2 by 2-3/4 in. plate centred in the gap above the baseboard at the Nov 2 design station; station not resolved against the electrical data. L1, D1 (existing): dashed horizontal plate under the frame R1 put them in. L3 and L4 (existing, fireplace wall): dashed horizontal plates at the electrical data's stations on the modeled wall. D3 (new) and D4 (existing): bay not resolved, so both Dining south bays carry a dashed horizontal plate.",
     "not_resolved_here": "whether existing or roughed boxes recorded at 18 in. AFF move; electrical reconciles",
     "electrical_record": "electrical/SPEC.md, Owner Direction (2026-12-04); device heights unchanged by that record; per-location application open",
-    "height_clarification": "Tisa, 2026-12-04 (relayed by oversight): 18 in. AFF was for the laundry-closet receptacle only; not a room-outlet height and not a whole-unit default. No fixed AFF: the faceplate is centred in the actual finished gap.",
-    "reuse": "Tisa, 2026-12-04 & 2026-12-07: per location, horizontal-only orientation [RUL-20261207-03] — either reuse an existing suitable outlet opening as it sits (especially existing baseboard holes) or use the horizontal finished 4-inch band for a new or chosen-relocated opening. Location reuse only: old circuits are not retained."
+    "height_clarification": "owner, 2026-12-04 (relayed by oversight): 18 in. AFF was for the laundry-closet receptacle only; not a room-outlet height and not a whole-unit default. No fixed AFF: the faceplate is centred in the actual finished gap.",
+    "reuse": "owner, 2026-12-04 & 2026-12-07: per location, horizontal-only orientation [RUL-20261207-03] — either reuse an existing suitable outlet opening as it sits (especially existing baseboard holes) or use the horizontal finished 4-inch band for a new or chosen-relocated opening. Location reuse only: old circuits are not retained."
   },
   "wall_substrate": {
-    "source": "Tisa, 2026-12-04, relayed by oversight",
+    "source": "owner, 2026-12-04, relayed by oversight",
     "fact": "existing walls are lath and plaster; cavities commonly have obstructions",
     "access": "two agreed ways in: from the attic down, or a controlled selective opening with a patch; the way used is marked per outlet; unknown where not evidenced"
   },
@@ -1713,7 +1737,7 @@
       "id": "DS",
       "sheet": "DS",
       "title": "Dining south as R1 issued it: two bays behind a movable buffet",
-      "edition": "R1 as issued 2026-12-02. Kept only so R1’s recorded takeoff still re-adds from R1’s own frames. Its two full bays behind a movable buffet are superseded by Tisa’s 2026-12-04 decision that the buffet stays as a built-in on this wall.",
+      "edition": "R1 as issued 2026-12-02. Kept only so R1’s recorded takeoff still re-adds from R1’s own frames. Its two full bays behind a movable buffet are superseded by owner’s 2026-12-04 decision that the buffet stays as a built-in on this wall.",
       "length": 146,
       "frame_status": "history",
       "frames": [

@@ -7,24 +7,25 @@
     "blocks": [
      0,
      1,
-     2
+     2,
+     3
     ]
    },
    {
     "sid": "LR-00a",
     "title": "How to read these sheets; sheet list",
     "blocks": [
-     3,
      4,
      5,
-     6
+     6,
+     7
     ]
    },
    {
     "sid": "LR-00b",
     "title": "Key plan",
     "blocks": [
-     7
+     8
     ]
    }
   ],
@@ -49,27 +50,26 @@
   "LR-02": [
    {
     "sid": "LR-02",
-    "title": "Living north (LN)",
+    "title": "Living north (LN): unverified width, 1 outlet",
     "blocks": [
      0,
      1,
      2,
      3,
      4,
-     5,
-     6
+     5
     ]
    }
   ],
   "LR-03": [
    {
     "sid": "LR-03",
-    "title": "Living south (LS): fireplace wall (taped)",
+    "title": "Living south (LS): fireplace wall (170 in. taped)",
     "blocks": []
    },
    {
     "sid": "LR-03a",
-    "title": "Living south (LS): notes and overmantel detail",
+    "title": "Living south (LS): exceptions and overmantel detail",
     "blocks": [
      0,
      1,
@@ -97,22 +97,21 @@
      1,
      2,
      3,
-     4,
-     5
+     4
     ]
    },
    {
     "sid": "LR-04a",
     "title": "Living west (LW): pocket pier detail",
     "blocks": [
-     6
+     5
     ]
    }
   ],
   "LR-05": [
    {
     "sid": "LR-05",
-    "title": "Outlets: plate position",
+    "title": "Outlets: horizontal plate rule & rough-in",
     "blocks": [
      0,
      1
@@ -120,17 +119,17 @@
    },
    {
     "sid": "LR-05a",
-    "title": "Outlets: rough-in access",
+    "title": "Outlets: lath-and-plaster rough-in access",
     "blocks": [
-     2
+     2,
+     3,
+     4
     ]
    },
    {
     "sid": "LR-05b",
-    "title": "Outlets: Living Room cards",
+    "title": "Outlets: Living Room cards (3 outlets on #10)",
     "blocks": [
-     3,
-     4,
      5,
      6
     ]
@@ -142,20 +141,25 @@
     "title": "Living Room frame schedule",
     "blocks": [
      0,
-     1,
-     2,
-     3
+     1
     ]
    },
    {
     "sid": "LR-06a",
-    "title": "Wall widths and stock shortlist",
+    "title": "Wall widths, stock shortlist and Living Room method",
     "blocks": [
+     2,
+     3,
      4,
      5,
-     6,
-     7,
-     8
+     6
+    ]
+   },
+   {
+    "sid": "LR-06b",
+    "title": "Living Room method, holds and lead-safe work",
+    "blocks": [
+     7
     ]
    }
   ]
@@ -168,24 +172,25 @@
     "blocks": [
      0,
      1,
-     2
+     2,
+     3
     ]
    },
    {
     "sid": "DR-00a",
     "title": "How to read these sheets; sheet list",
     "blocks": [
-     3,
      4,
      5,
-     6
+     6,
+     7
     ]
    },
    {
     "sid": "DR-00b",
     "title": "Key plan",
     "blocks": [
-     7
+     8
     ]
    }
   ],
@@ -210,15 +215,14 @@
   "DR-02": [
    {
     "sid": "DR-02",
-    "title": "Dining north (DN)",
+    "title": "Dining north (DN): two 42-1/2 in. bays, 1 outlet O-1",
     "blocks": [
      0,
      1,
      2,
      3,
      4,
-     5,
-     6
+     5
     ]
    }
   ],
@@ -231,15 +235,14 @@
      1,
      2,
      3,
-     4,
-     5
+     4
     ]
    },
    {
     "sid": "DR-03a",
-    "title": "Dining east (DE): notes and pocket pier detail",
+    "title": "Dining east (DE): pocket pier detail",
     "blocks": [
-     6
+     5
     ]
    }
   ],
@@ -254,7 +257,7 @@
    },
    {
     "sid": "DR-04a",
-    "title": "Dining south (DS): taped sizes and T2 rule",
+    "title": "Dining south (DS): taped sizes and sizing rule",
     "blocks": [
      2,
      3,
@@ -296,7 +299,7 @@
   "DR-06": [
    {
     "sid": "DR-06",
-    "title": "Outlets: plate position",
+    "title": "Outlets: horizontal plate rule & rough-in",
     "blocks": [
      0,
      1
@@ -304,14 +307,14 @@
    },
    {
     "sid": "DR-06a",
-    "title": "Outlets: rough-in access",
+    "title": "Outlets: lath-and-plaster rough-in access",
     "blocks": [
      2
     ]
    },
    {
     "sid": "DR-06b",
-    "title": "Outlets: Dining Room cards",
+    "title": "Outlets: Dining Room cards (O-1..O-3 on #17)",
     "blocks": [
      3,
      4,
@@ -331,21 +334,20 @@
    },
    {
     "sid": "DR-07a",
-    "title": "Wall widths and stock shortlist",
+    "title": "Wall widths, stock shortlist and Dining Room method",
     "blocks": [
      2,
      3,
      4,
-     5,
-     6
+     5
     ]
    },
    {
     "sid": "DR-07b",
-    "title": "Method, holds and lead-safe work",
+    "title": "Dining Room method, holds and lead-safe work",
     "blocks": [
-     7,
-     8
+     6,
+     7
     ]
    }
   ]
@@ -358,24 +360,25 @@
     "blocks": [
      0,
      1,
-     2
+     2,
+     3
     ]
    },
    {
     "sid": "BR-00a",
     "title": "How to read these sheets; sheet list",
     "blocks": [
-     3,
      4,
      5,
-     6
+     6,
+     7
     ]
    },
    {
     "sid": "BR-00b",
     "title": "Key plan",
     "blocks": [
-     7
+     8
     ]
    }
   ],
@@ -408,7 +411,7 @@
   "BR-02": [
    {
     "sid": "BR-02",
-    "title": "Wall A: north, headboard wall",
+    "title": "Wall A: north, headboard wall (B1, B2 bedside)",
     "blocks": [
      0,
      1,
@@ -422,7 +425,7 @@
   "BR-03": [
    {
     "sid": "BR-03",
-    "title": "Wall C: south, shared with the Living room",
+    "title": "Wall C: south, shared with Living (B3 opposite bed)",
     "blocks": [
      0,
      1,
@@ -436,7 +439,7 @@
   "BR-04": [
    {
     "sid": "BR-04",
-    "title": "Outlets: plate position",
+    "title": "Outlets: horizontal plate rule & rough-in",
     "blocks": [
      0,
      1
@@ -444,29 +447,28 @@
    },
    {
     "sid": "BR-04a",
-    "title": "Outlets: rough-in access",
+    "title": "Outlets: lath-and-plaster rough-in access",
     "blocks": [
      2
     ]
    },
    {
     "sid": "BR-04b",
-    "title": "Outlets: one card per outlet",
+    "title": "Outlets: Bedroom cards (B1, B2, B3 on #10)",
     "blocks": [
      3,
      4,
      5,
-     6,
-     7
+     6
     ]
    },
    {
     "sid": "BR-04c",
     "title": "Frame schedule",
     "blocks": [
+     7,
      8,
-     9,
-     10
+     9
     ]
    }
   ]
@@ -504,7 +506,7 @@
   "H-01": [
    {
     "sid": "H-01",
-    "title": "Face E: entry face",
+    "title": "Face E: entry face (≈32-9/16 in. provisional)",
     "blocks": [
      0,
      1,
@@ -524,31 +526,30 @@
   "H-02": [
    {
     "sid": "H-02",
-    "title": "Face L: doorway wall, north side",
+    "title": "Face L: doorway wall & H1 (Bath #13)",
     "blocks": [
      0,
      1,
      2,
      3,
      4,
-     5,
-     6
+     5
     ]
    },
    {
     "sid": "H-02a",
-    "title": "Face L: the other reading; the two compared",
+    "title": "Face L: alternate L-P3 reading & comparison",
     "blocks": [
+     6,
      7,
-     8,
-     9
+     8
     ]
    }
   ],
   "H-03": [
    {
     "sid": "H-03",
-    "title": "Face R: long wall, south side",
+    "title": "Face R: long south wall (zero outlets; wire box HOLD)",
     "blocks": [
      0,
      1,
@@ -556,19 +557,12 @@
      3,
      4
     ]
-   },
-   {
-    "sid": "H-03a",
-    "title": "Face R: notes",
-    "blocks": [
-     5
-    ]
    }
   ],
   "H-04": [
    {
     "sid": "H-04",
-    "title": "Rail height study",
+    "title": "Rail height study (42 in. vs 35–37 in. OPEN)",
     "blocks": [
      0,
      1

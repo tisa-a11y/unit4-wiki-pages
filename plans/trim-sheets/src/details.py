@@ -155,8 +155,8 @@ def scarf_zones(fid, walls):
     yb = 40 + row_h * len(walls) + 8
     yb = g.note(12, yb, 'rec', 'REC', ['One 12 ft length per wall is the preferred buy (R2 allows “two 12-ft pieces”).',
                                        'Both runs are longer than 8 ft stock.'])
-    g.note(12, yb, 'prop', 'PROP', ['If scarfed: 45° glued lap over a located stud, inside a dashed zone.',
-                                    'Hatched ends cannot hold a joint with 96" stock.'])
+    g.note(12, yb, 'prop', 'PROP', ['If scarfed: 45° glued lap over a located stud inside a dashed zone (“4\" gap” = the 4" horizontal',
+                                    'reveal between Wall C frames, stations 34-13/16–38-13/16 & 81-13/16–85-13/16). Hatched ends cannot hold a 96" joint.'])
     return g.render()
 
 
@@ -224,7 +224,7 @@ def frame_corner(fid):
 
 
 def outlet_band(fid, base_top=9.5, frame_bottom=13.5):
-    """Outlet plate centred in the finished 4 in. gap above the baseboard (Tisa, Dec 4 & Dec 7)."""
+    """Outlet plate centred in the finished 4 in. gap above the baseboard (owner, Dec 4 & Dec 7)."""
     s = 20.0
     w, h = 540, 412
     g = Svg(w, h, fid, 'Outlet plate, horizontal-only and centred in the 4 in. gap above the baseboard')
@@ -253,7 +253,7 @@ def outlet_band(fid, base_top=9.5, frame_bottom=13.5):
     g.text(ox + 306, Y(aff) - 5, 'plate centre', size=9.5, fill=C['crimson'], anchor='end')
     g.text(ox + 6, Y(8.55), 'RETAINED baseboard: top as it sits', size=10, fill=C['fg'], halo=True)
     y = 226
-    y = g.note(12, y, 'lock', 'TISA DEC 4 & 7', ['Horizontal-only (4-1/2" × 2-3/4" plate; zero vertical)',
+    y = g.note(12, y, 'lock', 'OWNER DEC 4 & 7', ['Horizontal-only (4-1/2" × 2-3/4" plate; zero vertical)',
                                                  '[RUL-20261204-10, -12, RUL-20261207-03]: in 4" gap.'], lead=13)
     y = g.note(12, y, 'rec', 'REC', ['Set half-way between the base top as it sits and',
                                      'the frame’s bottom edge. No fixed AFF height.'], lead=13)
@@ -261,8 +261,8 @@ def outlet_band(fid, base_top=9.5, frame_bottom=13.5):
                                      'Real plate not named; a taller plate leaves less.'], lead=13)
     y = g.note(12, y, 'rec', 'REC', ['If the plate or box does not fit the finished gap, show',
                                      'it. The 4" gap is never resized.'], lead=13)
-    g.note(12, y, 'lock', 'LOCKED', ['Or reuse an existing baseboard/band hole, horizontal',
-                                     'only. Wall C has one in the baseboard (photo).'], lead=13)
+    g.note(12, y, 'lock', 'LOCKED', ['Existing opening, on room circuit (#10): horizontal plate;',
+                                     'unused existing holes: patch over [RUL-20261207-32, -37].'], lead=13)
     return g.render()
 
 
@@ -300,17 +300,19 @@ def projection_order(fid, with_rail=True):
 # ---------------------------------------------------------------------------
 # Living / Dining
 # ---------------------------------------------------------------------------
-def device_rule(fid):
-    """Living/Dining outlets: horizontal-only orientation (Tisa, Dec 4 & Dec 7) and the superseded R1 height, at one scale."""
+def device_rule(fid, show_r1=True):
+    """Living/Dining outlets: horizontal-only orientation (owner, Dec 4 & Dec 7), optionally alongside the superseded R1 figure."""
     s = 8.2
-    w, h = 900, 536
-    g = Svg(w, h, fid, 'Living and Dining outlets: horizontal-only plate in the 4 in. gap or existing location reused, vs superseded R1 vertical height')
-    g.text(12, 22, 'DV-2  Outlets: horizontal-only — new opening in the 4" gap, or existing location reused', size=13, weight=700)
+    w, h = (900 if show_r1 else 740), 536
+    g = Svg(w, h, fid, 'Outlets: horizontal-only plate in the 4 in. gap or existing opening on room circuit')
+    g.text(12, 22, 'DV-2  Outlets: horizontal-only — new opening in 4" gap, or existing opening on room circuit', size=13, weight=700)
     top, bot = 40.0, 2.0
     f = 1.25
     Y = lambda v: 64 + (top - v) * s
-    panels = (('new', 'New or relocated opening', 'horizontal-only, centred in gap', 150),
-              ('reuse', 'Existing suitable opening', 'horizontal-only, reused as it sits', 420),
+    panels = (('new', 'New opening, on room circuit', 'horizontal-only, centred in 4" gap', 160),
+              ('reuse', 'Existing opening, on room circuit', 'horizontal plate; unused: patch over', 450)) if not show_r1 else (
+              ('new', 'New opening, on room circuit', 'horizontal-only, centred in gap', 150),
+              ('reuse', 'Existing opening, on room circuit', 'horizontal plate; unused: patch over', 420),
               ('r1', 'R1 drawing (superseded)', '18" AFF vertical inside frame', 690))
     for kind, t1, t2, ox in panels:
         col = C['crimson'] if kind == 'r1' else C['fg']
@@ -358,10 +360,10 @@ def device_rule(fid):
             g.line(cx0, Y(aff - ph / 2) + 7, cx1, Y(aff + ph / 2) - 7, stroke=C['crimson'], sw=1.6)
             g.tag(cx, Y(26.5), 'SUPERSEDED · NOT THESE ROOMS', kind='hold', size=9.5, anchor='middle')
     y = Y(bot) + 26
-    y = g.note(12, y, 'lock', 'TISA DEC 4 & 7', ['All room receptacles on trimmed walls are horizontal-only (4-1/2" × 2-3/4" horizontal plate) [RUL-20261204-10, -12, RUL-20261207-03]:',
-                                                 'centred in the 4" gap above the baseboard, or reusing an existing baseboard/band location (zero vertical receptacles).'])
-    y = g.note(12, y, 'lock', 'LOCKED', ['Reuse keeps a suitable existing opening (horizontal-only plate), not the old circuit. Chosen per outlet;',
-                                         'not every outlet is a new box, cut or patch.'])
+    y = g.note(12, y, 'lock', 'OWNER DEC 4 & 7', ['All room receptacles on trimmed walls are horizontal-only (4-1/2" × 2-3/4" plate; 5/8" clear top/bottom) [RUL-20261207-03]:',
+                                                 'centred in the 4" gap above the baseboard, or an existing opening on the room circuit (unused holes: patch over).'])
+    y = g.note(12, y, 'lock', 'LOCKED', ['No old-panel circuit is reused [RUL-20261207-32, -37]: two shared room circuits (#10 Living & Bedroom; #17 Dining)',
+                                         'daisy-chain outlets from the attic spine & junction boxes (not individual home runs per outlet).'])
     y = g.note(12, y, 'lock', 'LOCKED', ['18" AFF vertical was for the laundry-closet receptacle only. It is not a height or orientation for these rooms.'])
     g.note(12, y, 'rec', 'REC', ['Set a new horizontal plate half-way between the base top as it sits and the frame’s bottom edge. The 4" gap is never resized.'])
     return g.render()
@@ -454,7 +456,7 @@ def access_interface(fid, bands, top_frame_label='upper frame'):
     g.line(kx + 14, ky - 8, kx + 14, ky + 4, stroke=C['crimson'], sw=1, dash='2 3')
     g.text(kx + 30, ky + 2, 'old knob-and-tube wiring: may be in the bay; not mapped', size=10.5)
     ky += 24
-    ky = g.note(kx, ky, 'lock', 'TISA DEC 4 & 7', ['Horizontal-only plates (4-1/2" × 2-3/4"; zero vertical)',
+    ky = g.note(kx, ky, 'lock', 'OWNER DEC 4 & 7', ['Horizontal-only plates (4-1/2" × 2-3/4"; zero vertical)',
                                                    '[RUL-20261204-10, -12, RUL-20261207-03] in gap or reused.'])
     ky = g.note(kx, ky, 'rec', 'REC', ['Walls are lath and plaster; obstructions in the cavities are',
                                                'expected. Both methods are ordinary planned ones and neither',
@@ -463,21 +465,21 @@ def access_interface(fid, bands, top_frame_label='upper frame'):
     ky = g.note(kx, ky, 'rec', 'REC', ['The method used is marked at each outlet, here and in the electrical',
                                        'record. Where it is not evidenced, it stays not chosen.'])
     ky = g.note(kx, ky, 'rec', 'REC', ['Outlet openings: the existing receptacle cut-out attachment is',
-                                       'accepted (Tisa). Other accessories are looked up separately.'])
+                                       'accepted (owner). Other accessories are looked up separately.'])
     g.note(kx, ky, 'prop', 'PROP', ['Mark every opening and patch on this sheet before frames are taped.',
                                     'A patch must be flush and primed where a moulding crosses it.'])
     return g.render()
 
 
 def overmantel(fid, m0=52.5, m1=117.5, shelf=48.25):
-    """Living south overmantel & plumb flank rule [RUL-20261207-26, -27]: 65 in. shelf, 58-3/4 in. body, 48-1/4 in. shelf top, LS-U2 52x42."""
+    """Living south overmantel & plumb flank rule [RUL-20261207-26..30]: 65 in. shelf, 58-3/4 in. body, 48-1/4 in. shelf top, LS-U2 65x43-3/4."""
     s = 3.5
     ovh = 3.125
     x_lo, x_hi, top = 36.0, 134.0, 108.0
     ox, oy = 46, 74
     w, h = 880, oy + top * s + 24
     g = Svg(w, h, fid, 'Living south overmantel and 4 in. shelf-end reveal rule')
-    g.text(12, 22, 'MT-1  Fireplace shelf-end 4" plumb rule & LS-U2 overmantel [RUL-20261207-26, -27]', size=13, weight=700)
+    g.text(12, 22, 'MT-1  Fireplace shelf-end 4" plumb rule & LS-U2 overmantel [RUL-20261207-26..30]', size=13, weight=700)
     g.text(12, 39, 'Part elevation, true scale: 65" shelf (3-1/8" overhang past 58-3/4" body) at 48-1/4" AFF. Hold 4", cut to fit on site.', size=11,
            fill=C['muted'])
     X = lambda x: ox + (x - x_lo) * s
@@ -490,45 +492,48 @@ def overmantel(fid, m0=52.5, m1=117.5, shelf=48.25):
         g.rect(X(a), Y(9.5), (b - a) * s, 9.5 * s, fill=f'url(#{fid}-ret)', stroke=C['ret'], sw=0.9)
     g.rect(X(bx0), Y(shelf - 2.25), (bx1 - bx0) * s, (shelf - 2.25) * s, fill='#faf8f3', stroke=C['fg'], sw=1.15)
     g.rect(X(m0), Y(shelf), (m1 - m0) * s, 2.25 * s, fill='#faf8f3', stroke=C['fg'], sw=1.25)
-    g.lines(X((m0 + m1) / 2), Y(28), ['65" MANTEL SHELF @ 48-1/4"', '58-3/4" body (calc.) · 3-1/8" overhang'], size=10.5, anchor='middle',
-            halo=True)
+    cl = (m0 + m1) / 2
     st = FRAME_STYLE['locked']
     f = 1.25
-    cl = (m0 + m1) / 2
-    a, b = cl - 26.0, cl + 26.0
-    yb, yt = 58.0, 100.0
+    a, b = m0, m1
+    yb, yt = 56.25, 100.0
     g.path(band_path(X(a), Y(yt), (b - a) * s, (yt - yb) * s, f * s), fill=st[1], rule='evenodd')
     g.rect(X(a), Y(yt), (b - a) * s, (yt - yb) * s, stroke=st[0], sw=st[3])
-    g.lines(X(cl), Y((yb + yt) / 2) - 6, ['LS-U2  ≈52" × ≈42"', 'hold 4 in, cut to fit on site'], size=11, anchor='middle',
-            weight=700, halo=True)
     for (fa, fb) in ((x_lo, m0 - 4), (m1 + 4, x_hi)):
         for (y0, y1) in ((41, 100), (13.5, 37)):
             g.rect(X(fa), Y(y1), (fb - fa) * s, (y1 - y0) * s, fill=st[1], stroke=st[0], sw=st[3])
-    g.text(X((x_lo + m0 - 4) / 2), Y(70), 'flank', size=10, anchor='middle', fill=C['primary'], rot=-90)
-    g.text(X((m1 + 4 + x_hi) / 2), Y(70), 'flank', size=10, anchor='middle', fill=C['primary'], rot=-90)
+    g.text(X((x_lo + m0 - 4) / 2), Y(70), 'flank', size=10.67, anchor='middle', fill=C['primary'], rot=-90)
+    g.text(X((m1 + 4 + x_hi) / 2), Y(70), 'flank', size=10.67, anchor='middle', fill=C['primary'], rot=-90)
     g.line(X(cl), Y(top) - 8, X(cl), Y(0) + 8, stroke=C['crimson'], sw=1.1, dash='10 3 2 3')
-    g.text(X(cl), Y(top) - 13, 'fireplace CL 85"', size=10.5, fill=C['crimson'], anchor='middle', weight=700)
-    hdim(g, X(m0 - 4), X(m0), Y(52), '4"', size=10.5, color=C['open'])
-    hdim(g, X(m1), X(m1 + 4), Y(52), '4"', size=10.5, color=C['open'])
-    hdim(g, X(m0 - 4), X(bx0), Y(22), '7-1/8"', size=10.5, color=C['open'])
-    hdim(g, X(bx1), X(m1 + 4), Y(22), '7-1/8"', size=10.5, color=C['open'])
-    vdim(g, X(cl) + 46, Y(shelf), Y(yb), '9-3/4"', size=10.5, color=C['open'])
-    vdim(g, X(cl) + 46, Y(yt), Y(104), '4"', size=10.5, color=C['open'])
+    g.text(X(cl), Y(top) - 13, 'fireplace CL 85"', size=10.67, fill=C['crimson'], anchor='middle', weight=700)
+    # Mantel label pill with opaque white background so CL never crosses text
+    g.rect(X(cl) - 96, Y(32), 192, 30, fill='#ffffff', stroke=C['border'], sw=0.8, rx=3, op=0.97)
+    g.lines(X(cl), Y(32) + 12, ['65" MANTEL SHELF @ 48-1/4"', '58-3/4" body (calc.) · 3-1/8" ovh.'], size=10.67, anchor='middle',
+            halo=True)
+    # LS-U2 label shifted into right half of 65" opening so red CL never touches a character (A5)
+    g.lines(X(cl + 16.0), Y((yb + yt) / 2) - 13, ['LS-U2  ≈65"×≈43-3/4"', '≈8" gap (open)', 'hold 4 in, cut to fit'], size=10.67, anchor='middle',
+            weight=700, halo=True)
+    hdim(g, X(m0 - 4), X(m0), Y(74), '4"', size=10.67, color=C['open'])
+    hdim(g, X(m1), X(m1 + 4), Y(74), '4"', size=10.67, color=C['open'])
+    hdim(g, X(m0 - 4), X(bx0), Y(23), '7-1/8"', size=10.67, color=C['open'], raise_by=4)
+    hdim(g, X(bx1), X(m1 + 4), Y(23), '7-1/8"', size=10.67, color=C['open'], raise_by=4)
+    vdim(g, X(cl - 24), Y(shelf), Y(yb), '≈8" (open)', size=10.67, color=C['open'])
+    vdim(g, X(cl + 18), Y(yt), Y(104), '4"', size=10.67, color=C['open'])
     xr = X(x_hi)
     marks = [0, 9.5, 13.5, 37, 41, shelf, yb, 100, 104]
-    mys = spread([Y(m) for m in marks], 12.5)
+    mys = spread([Y(m) for m in marks], 13.0)
     for m, yy in zip(marks, mys):
         g.line(xr, Y(m), xr + 5, Y(m), stroke=C['fg'], sw=0.9)
         g.line(xr + 5, Y(m), xr + 10, yy, stroke=C['fg'], sw=0.9)
         extra = '  shelf' if m == shelf else ('  LS-U2' if m == yb else '')
-        g.text(xr + 13, yy + 4, (inch(m) if m else '0"') + extra, size=10.5)
-    nx = xr + 96
-    y = 92
-    y = g.note(nx, y, 'lock', 'LOCKED', ['Space 4" from furthest-projecting 65" shelf', 'end so upper & lower stiles stay plumb', '(7-1/8" off 58-3/4" body). Zero notching.'])
-    y = g.note(nx, y, 'lock', 'LOCKED', ['LS-U2 stays ≈52" × ≈42" (58"–100" AFF),', 'centred on the fireplace [RUL-20261207-27].'])
-    y = g.note(nx, y, 'lock', 'LOCKED', ['1 frame each side in each row (≈44-1/2" wide):', '3 upper, 2 lower total [RUL-20261207-27].'])
+        g.text(xr + 13, yy + 4, (inch(m) if m else '0"') + extra, size=10.67)
+    nx = xr + 98
+    y = 86
+    y = g.note(nx, y, 'lock', 'LOCKED', ['Space 4" from furthest-projecting 65" shelf', 'end so upper & lower stiles stay plumb', '(≈7-1/8" off 58-3/4" body). Zero notching.'])
+    y = g.note(nx, y, 'lock', 'LOCKED', ['LS-U2 width matches 65" shelf (4" to side', 'frames) [RUL-20261207-30]; 3 upper, 2 lower', 'total [RUL-20261207-27].'])
+    y = g.note(nx, y, 'prop', 'OPEN', ['≈8" clear above 48-1/4" shelf for objects', '(56-1/4"–100" AFF, ≈43-3/4" H): working', 'value open for owner [RUL-20261207-28].'])
     y = g.note(nx, y, 'rec', 'SITE FIT', ['Every frame labelled "hold 4 in, cut to fit', 'on site" — sizes are approximate [RUL-26].'])
-    g.note(nx, y, 'prop', 'RE-TAPE', ['Re-tape Living rail: 104" SPEC [RUL-21] vs.', '103-1/2" on fireplace photo [RUL-26, -27].'])
+    g.note(nx, y, 'prop', 'RE-TAPE', ['Living rail 104" spec pending re-tape', '(103-1/2" on fireplace photo [RUL-26, -27]).'])
     return g.render()
 
 
@@ -573,7 +578,7 @@ def subpanel_bay(fid):
     nx = xr + 62
     y = 76
     y = g.note(nx, y, 'rec', 'REC', ['Panel centre 23-7/8" from the window casing', 'edge and 65" AFF. Cover 54"–76".',
-                                     'No D5 outlet on this wall.'])
+                                     'Zero outlets on this wall [RUL-15].'])
     y = g.note(nx, y, 'inf', 'INF', ['Clear to the frame’s inside edge with a', '1-1/4" face: 11-3/4" below, 22-3/4" above,',
                                      'about 11" each side.'])
     y = g.note(nx, y, 'unk', 'UNK', ['Real cover size and mount. The 15.3" width', 'drawn is an old placeholder, so the side', 'clearances are not confirmed.'])
@@ -608,7 +613,7 @@ def pocket_pier(fid):
     g.text(40, 214, 'ROOM SIDE', size=10.5, fill=C['muted'], weight=700)
     nx = 500
     y = 58
-    y = g.note(nx, y, 'rec', 'REC', ['No screws and no boxes in the pocket cavities', '(L6 and D6 are omitted).'])
+    y = g.note(nx, y, 'rec', 'REC', ['No screws and no boxes in the pocket cavities', '(pocket-cavity outlets omitted).'])
     y = g.note(nx, y, 'rec', 'REC', ['Panel adhesive plus shallow 5/8"–3/4" pin brads,', 'checked shorter than the plaster and lath.',
                                      'Roll both doors before and after each pier.'])
     y = g.note(nx, y, 'prop', 'PROP', ['Check: pin length ≤ t m + t wall − 1/8".', 'Prove it on a scrap stack before the first pin.'])

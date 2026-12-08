@@ -182,10 +182,10 @@ def legend(fid, study=False, schematic=False, new=True, outlets=None, history=Fa
                 ('inf', 'INF', 'worked out, not recorded'), ('prop', 'PROP', 'proposed, not accepted'),
                 ('unk', 'UNK', 'unknown: verify'))
     ev_rows = (len(ev_items) + cols - 1) // cols
-    out_items = [('plate', 'new outlet: horizontal-only in 4" gap (Tisa, Dec 4 & 7)'),
-                 ('exist', 'existing outlet: horizontal-only, reuse or gap; not measured'),
-                 ('r1', 'new outlet: horizontal-only, station not established'),
-                 ('patch', 'opening / patch, when one is marked')]
+    out_items = [('plate', 'new opening, on room circuit: horizontal in 4" gap'),
+                 ('exist', 'existing opening, on room circuit: horizontal, not taped'),
+                 ('r1', 'new opening, on Bath circuit #13: horizontal in 4" gap'),
+                 ('patch', 'unused existing hole ("patch over") or local patch')]
     out_items = [it for it in out_items if outlets and it[0] in outlets]
     w = 24 + col_w * cols
     h = 16 + rows * 26 + 24 + ev_rows * 24 + 6 + (26 + len(out_items) * 22 if out_items else 0)

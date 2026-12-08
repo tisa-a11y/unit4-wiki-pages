@@ -27,8 +27,8 @@ SETS = [('living-room', 'Unit4-Living-Room-Trim-Plan-Sheets_R2_EN'),
         ('dining-room', 'Unit4-Dining-Room-Trim-Plan-Sheets_R2_EN'),
         ('bedroom', 'Unit4-Bedroom-Trim-Plan-Sheets_R3_EN'),
         ('hallway', 'Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN')]
-BANNED = [r'\$\s?\d', r'\bhutch', r'French window', r'empty conduit', r'\bENT\b', r'endorsed', r'\bJohn\b', r'\bErvin\b', r'Todoist',
-          r'\bD0[1-4]\b', r'\bL0[1-4]\b', r'wire-free', r'no wire before', r'magicplan\.app', r'drive\.google']
+BANNED = [r'\$\s?\d', r'\bhutch', r'French window', r'empty conduit', r'\bENT\b', r'endorsed', r'\bJohn\b', r'\bErvin\b', r'\bTisa\b', r'Tisa’s', r"Tisa's", r'Todoist',
+          r'\bD0[1-4]\b', r'\bL0[1-4]\b', r'wire-free', r'no wire before', r'new feed', r'reused circuit', r'magicplan\.app', r'drive\.google']
 
 JS = r'''
 () => {

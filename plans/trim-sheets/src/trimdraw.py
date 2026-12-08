@@ -246,7 +246,7 @@ def hdim(g, x1, x2, y, label, size=11.5, color=C['fg'], below=False, tick=4.5, d
         g.line(x, y - tick - 1, x, y + tick + 1, stroke=color, sw=0.6)
     if label:
         g.text((x1 + x2) / 2, y + (size + 3 if below else -4.5 - raise_by), label, size=size, fill=color,
-               anchor='middle', weight=weight)
+               anchor='middle', weight=weight, halo=True)
 
 
 def vdim(g, x, y1, y2, label, size=11.5, color=C['fg'], tick=4.5, side='right', weight=None):
@@ -441,7 +441,16 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         cw = o.get('casing', 0)
         h = min(o['h'], ceil)
         kind = o.get('kind', 'door')
-        if cw:
+        ear = o.get('head_ear', 0.0)
+        if cw and ear:
+            htop = min(h + cw, ceil)
+            # Side casings up to head h, plus 45-deg flared head-cap ears projecting `ear` past side casings (IMG_0789)
+            g.rect(X(o['x0'] - cw), Y(h), cw * s, h * s, fill=f'url(#{pid}-ret)', stroke=C['ret'], sw=0.9, dash='2 2')
+            g.rect(X(o['x1']), Y(h), cw * s, h * s, fill=f'url(#{pid}-ret)', stroke=C['ret'], sw=0.9, dash='2 2')
+            g.poly([(X(o['x0'] - cw), Y(h)), (X(o['x1'] + cw), Y(h)),
+                    (X(o['x1'] + cw + ear), Y(htop)), (X(o['x0'] - cw - ear), Y(htop))],
+                   fill=f'url(#{pid}-ret)', stroke=C['ret'], sw=1.0, dash='3 2')
+        elif cw:
             g.rect(X(o['x0'] - cw), Y(min(h + cw, ceil)), (o['x1'] - o['x0'] + 2 * cw) * s, min(h + cw, ceil) * s,
                    fill=f'url(#{pid}-ret)', stroke=C['ret'], sw=0.9, dash='2 2')
         fill = {'door': '#ffffff', 'pocket': '#eef2f1', 'window': '#eef5f8', 'mantel': '#ebe7dd',
@@ -506,12 +515,12 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     for ph in placeholders:
         px0, px1, py0, py1 = ph['x0'], ph['x1'], ph.get('y0', 0), min(ph['y1'], ceil)
         if ph.get('style') == 'dashed':
-            # an opening that is planned to be closed in: dashed outline; base and high rail across it are new work, dashed
-            g.rect(X(px0), Y(py1), (px1 - px0) * s, (py1 - py0) * s, fill='#fbf7ef', stroke=C['fg'], sw=1.3, dash='7 4')
+            # planned doorway infill: light muted dashed outline so frames and baseboard read cleanly in foreground
+            g.rect(X(px0), Y(py1), (px1 - px0) * s, (py1 - py0) * s, fill='#fdfcf8', stroke='#9aa2a6', sw=0.85, dash='5 4', op=0.62)
             if ph.get('new_base'):
-                g.rect(X(px0), Y(base_top), (px1 - px0) * s, base_top * s, fill='none', stroke=C['primary'], sw=1.2, dash='6 3')
+                g.rect(X(px0), Y(base_top), (px1 - px0) * s, base_top * s, fill='#eef4f7', stroke=C['primary'], sw=0.95, dash='5 3', op=0.85)
             if ph.get('new_high'):
-                g.rect(X(px0), Y(high_u + high_face), (px1 - px0) * s, high_face * s, fill='none', stroke=C['primary'], sw=1.2, dash='6 3')
+                g.rect(X(px0), Y(high_u + high_face), (px1 - px0) * s, high_face * s, fill='#eef4f7', stroke=C['primary'], sw=0.95, dash='5 3', op=0.85)
             continue
         g.rect(X(px0), Y(py1), (px1 - px0) * s, (py1 - py0) * s, fill=f'url(#{pid}-hold)', op=0.3)
         nz = max(8, int((py1 - py0) * s // 13))
@@ -586,7 +595,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             g.rect(X(cx0), Y(btop - cap_h), cw * s, (btop - cap_h) * s, fill='#faf8f3', stroke=C['fg'], sw=1.15)
             g.rect(X(bx0), Y(btop), (bx1 - bx0) * s, cap_h * s, fill='#faf8f3', stroke=C['fg'], sw=1.25)
             # Inner surround breast & firebox opening schematic
-            fb_w, fb_h = min(32.0, cw * 0.54), min(30.0, (btop - cap_h) * 0.64)
+            fb_w, fb_h = min(30.0, cw * 0.51), min(25.5, (btop - cap_h) * 0.56)
             fb_x0 = (cx0 + cx1 - fb_w) / 2
             g.rect(X(cx0 + 4.5), Y(btop - cap_h - 4.0), (cw - 9.0) * s, (btop - cap_h - 4.0) * s, fill='none', stroke=C['muted'], sw=0.8)
             g.rect(X(fb_x0), Y(fb_h), fb_w * s, fb_h * s, fill='#e6e2da', stroke=C['muted'], sw=1.0)
@@ -600,7 +609,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     # hold / no-screw zones
     for z in wall.get('zones', []):
         g.rect(X(z['x0']), Y(min(z['y1'], ceil)), (z['x1'] - z['x0']) * s, (min(z['y1'], ceil) - z['y0']) * s,
-               fill=f'url(#{pid}-hold)', stroke=C['crimson'], sw=1, dash='4 2', op=0.8)
+               fill=f'url(#{pid}-hold)', stroke=C['crimson'], sw=0.95, dash='4 2', op=0.45)
 
     if hold:
         # hatched from the floor to the underside of the high trim; the side edges are break lines, not edges
@@ -617,8 +626,9 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
                    stroke=C['ctx'], sw=0.9, dash='1.5 3')
         rows = b.get('lines') or ([b['label']] if b.get('label') else [])
         y0b = Y((b['y0'] + b['y1']) / 2) + 4 - (len(rows) - 1) * 7
+        bx_lbl = X((b['x0'] + b['x1']) / 2 + b.get('label_dx', 0))
         for i, ln in enumerate(rows):
-            g.text(X((b['x0'] + b['x1']) / 2), y0b + i * 14, ln, size=11, fill=C['muted'], anchor='middle',
+            g.text(bx_lbl, y0b + i * 14, ln, size=11, fill=C['muted'], anchor='middle',
                    italic=True, halo=True)
 
     # furniture context (dotted)
@@ -650,19 +660,24 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         stroke, fill, dash, sw = FRAME_STYLE[st]
         x, y = X(fm['x0']), Y(fm['y1'])
         w, h = (fm['x1'] - fm['x0']) * s, (fm['y1'] - fm['y0']) * s
+        if wall.get('zones'):
+            # Keep frame interior clean over pocket-cavity hatching so labels never sit on red cross-hatch
+            g.rect(x, y, w, h, fill=C['wall'], op=0.92)
         g.path(band_path(x, y, w, h, f * s), fill=fill, rule='evenodd')
         g.rect(x, y, w, h, stroke=stroke, sw=sw, dash=dash)
         g.rect(x + f * s, y + f * s, w - 2 * f * s, h - 2 * f * s, stroke=stroke, sw=0.7, dash='2 2')
         if fm.get('nested'):
             ins = fm['nested']
             g.rect(x + ins * s, y + ins * s, w - 2 * ins * s, h - 2 * ins * s, stroke=stroke, sw=1.1, dash=dash)
+        ldx = fm.get('label_dx', 0) * s
         if fm.get('label_lines'):
             ll = fm['label_lines']
-            cx, cy0 = x + w / 2, y + h / 2 + fm.get('label_dy', 0) * s - (len(ll) - 1) * 7.5 + 4
+            lead = fm.get('label_lead', 14.2 if len(ll) >= 5 else 15.0)
+            cx, cy0 = x + w / 2 + ldx, y + h / 2 + fm.get('label_dy', 0) * s - (len(ll) - 1) * (lead / 2) + 4
             for i, ln in enumerate(ll):
-                deferred.append((cx, cy0 + i * 15, ln, 12 if i == 0 else 11, C['fg'] if i == 0 else stroke, 700 if i == 0 else None, None))
+                deferred.append((cx, cy0 + i * lead, ln, 12 if i == 0 else 10.8, C['fg'] if i == 0 else stroke, 700 if i == 0 else None, None))
         elif fm.get('label', True):
-            cx, cy = x + w / 2, y + h / 2 + fm.get('label_dy', 0) * s
+            cx, cy = x + w / 2 + ldx, y + h / 2 + fm.get('label_dy', 0) * s
             wd, ht = fm['x1'] - fm['x0'], fm['y1'] - fm['y0']
             size_txt = fm.get('size_label') or f'{inch(wd)} × {inch(ht)}'
             if w >= max(62, est_w(size_txt, 11.5) * 0.84 + 6) and h >= 40:
@@ -686,20 +701,26 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     if builtin:
         blines = builtin.get('lines', [])
         if builtin.get('style') in ('dining_hutch', 'fireplace_mantel') and blines:
-            bcx = X((builtin['x0'] + builtin['x1']) / 2)
-            by_top = Y(builtin['top']) - 30.0
-            bw_px = max(est_w(ln, _fs(11)) for ln in blines) + 18
-            builtin_pill = (bcx - bw_px / 2, by_top, bw_px, 28.0)
+            bcx = X((builtin['x0'] + builtin['x1']) / 2 + builtin.get('pill_dx', 0))
+            pill_aff = builtin.get('pill_top_aff', 41.5 if builtin.get('style') == 'fireplace_mantel' else 37.2)
+            by_top = Y(pill_aff)
+            bh_px = 14.0 + 12.6 * (len(blines) - 1) + 4.0
+            bw_px = max(est_w(ln, _fs(10.8)) for ln in blines) + 16
+            builtin_pill = (bcx - bw_px / 2, by_top, bw_px, bh_px)
             for i, ln in enumerate(blines):
-                deferred.append((bcx, by_top + 10.8 + i * 12.8, ln,
-                                 11 if i == 0 else 10.67, C['fg'] if i == 0 else C['crimson'], 700, None))
+                deferred.append((bcx, by_top + 11.2 + i * 12.6, ln,
+                                 10.8 if i == 0 else 10.67, C['fg'] if i == 0 else C['crimson'], 700, None))
         else:
             for i, ln in enumerate(blines):
                 deferred.append((X((builtin['x0'] + builtin['x1']) / 2), Y(builtin.get('label_h', builtin['top'] * 0.62)) + i * 15, ln,
                                  12.5 if i == 0 else 11, C['fg'], 700 if i == 0 else None, None))
     for ph in placeholders:
+        if ph.get('new_high_label'):
+            deferred.append((X((ph['x0'] + ph['x1']) / 2), Y(high_u + high_face) - 4, ph['new_high_label'], 10.67, C['primary'], 700, None))
+        if ph.get('new_base_label'):
+            deferred.append((X((ph['x0'] + ph['x1']) / 2), Y(base_top / 2) + 4, ph['new_base_label'], 10.67, C['primary'], 700, None))
         for i, ln in enumerate(ph.get('lines', [])):
-            deferred.append((X((ph['x0'] + ph['x1']) / 2), Y(ph.get('label_h', ph['y1'] * 0.5)) + i * 14, ln, 11 if i == 0 else 10.5,
+            deferred.append((X((ph['x0'] + ph['x1']) / 2 + ph.get('label_dx', 0)), Y(ph.get('label_h', ph['y1'] * 0.5)) + i * 14, ln, 11 if i == 0 else 10.67,
                              C['crimson'], 700 if i == 0 else None, None))
 
     # panels (e.g. the Dining Subpanel cover): provisional outline, hatched when a hold is recorded
@@ -719,16 +740,38 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
 
     # devices (all room receptacles are horizontal-only 4-1/2" x 2-3/4" plates [RUL-20261204-10, -12, RUL-20261207-03])
     for d in wall.get('devices', []):
+        if d.get('kind') == 'switch_approx':
+            # Approximate unmeasured wall switch / device box (e.g. IMG_0787 on LN, DR-02 Hall switch, H-01/H-02 TBD switches)
+            sw_w, sw_h = 2.75, 4.5
+            cy_aff = d.get('aff', 48.0)
+            col = C['crimson'] if d.get('hold') else C['open']
+            fill_c = C['crimsonsoft'] if d.get('hold') else C['opensoft']
+            g.rect(X(d['x'] - sw_w / 2), Y(cy_aff + sw_h / 2), sw_w * s, sw_h * s, fill=fill_c, stroke=col, sw=1.2, dash='3 2', rx=1.5)
+            g.line(X(d['x']), Y(cy_aff + 0.9), X(d['x']), Y(cy_aff - 0.9), stroke=col, sw=1.3)
+            side = -1 if d.get('label_left') else 1
+            ll = d.get('label_lines') or [d.get('label', 'SW?')]
+            ly0 = Y(d.get('label_h', cy_aff)) + 4 - (len(ll) - 1) * 6.5
+            tx = X(d['x']) if d.get('label_center') else (X(d['x'] + side * sw_w / 2) + side * 5)
+            anc = None if d.get('label_center') else ('end' if side < 0 else 'start')
+            for i, ln in enumerate(ll):
+                deferred.append((tx, ly0 + i * 13, ln, 10.67, col, 700 if i == 0 else None, anc))
+            continue
         if d.get('status') == 'existing':
             zb, zt = d.get('zone', (3.0, 13.0))
             if zt > 20:
                 # switch-height open junction/wire box (e.g. Hallway H-03 44"–52" open wire box), not a room receptacle
-                zw = 5.2
-                g.rect(X(d['x'] - zw / 2), Y(zt), zw * s, (zt - zb) * s, fill='none', stroke=C['muted'], sw=1.2, dash='1.5 2.5', rx=3)
+                zw = d.get('zw', 5.2)
+                is_hold = bool(d.get('hold'))
+                col = C['crimson'] if is_hold else C['muted']
+                fill_c = C['crimsonsoft'] if is_hold else 'none'
+                g.rect(X(d['x'] - zw / 2), Y(zt), zw * s, (zt - zb) * s, fill=fill_c, stroke=col, sw=1.3 if is_hold else 1.2, dash='3 2' if is_hold else '1.5 2.5', rx=3)
                 side = -1 if d.get('label_left') else 1
+                ll = d.get('label_lines') or [d.get('label') or (d.get('id', '') + '?')]
                 zmid = d['label_h'] if 'label_h' in d else (zb + zt) / 2
-                deferred.append((X(d['x'] + side * zw / 2) + side * 5, Y(zmid) + 4, d.get('label') or (d.get('id', '') + '?'), 11.5, C['muted'], 700,
-                                 'end' if side < 0 else 'start'))
+                ly0 = Y(zmid) + 4 - (len(ll) - 1) * 6.5
+                for i, ln in enumerate(ll):
+                    deferred.append((X(d['x'] + side * zw / 2) + side * 5, ly0 + i * 13, ln, 10.8, col, 700 if i == 0 else None,
+                                     'end' if side < 0 else 'start'))
                 continue
             # existing room receptacle: horizontal-only 4.5" x 2.75" dashed plate (in 4" gap or in baseboard as photographed)
             pw, ph = 4.5, 2.75
@@ -736,10 +779,16 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             g.rect(X(d['x'] - pw / 2), Y(cy_aff + ph / 2), pw * s, ph * s, fill='#ffffff', stroke=C['muted'], sw=1.15, dash='3 2', rx=1.5)
             g.circle(X(d['x'] - 0.85), Y(cy_aff), 1.05, fill=C['muted'])
             g.circle(X(d['x'] + 0.85), Y(cy_aff), 1.05, fill=C['muted'])
-            side = -1 if d.get('label_left') else 1
-            lh = d.get('label_h', cy_aff)
-            deferred.append((X(d['x'] + side * pw / 2) + side * 5, Y(lh) + 4, d.get('label') or (d.get('id', '') + '?'), 11.5, C['muted'], 700,
-                             'end' if side < 0 else 'start'))
+            if d.get('label_below_floor'):
+                # Leader down into clear white margin below floor line 0" so zero text sits on baseboard hatch (B3)
+                g.line(X(d['x']), Y(cy_aff - ph / 2), X(d['x']), Y(0) + 4, stroke=C['muted'], sw=0.85)
+                deferred.append((X(d['x'] + d.get('label_dx', 0)), Y(0) + 14.5, d.get('label') or (d.get('id', '') + '?'), 10.67, C['muted'], 700,
+                                 d.get('label_anchor')))
+            else:
+                side = -1 if d.get('label_left') else 1
+                lh = d.get('label_h', cy_aff)
+                deferred.append((X(d['x'] + side * pw / 2) + side * 5, Y(lh) + 4, d.get('label') or (d.get('id', '') + '?'), 11, C['muted'], 700,
+                                 'end' if side < 0 else 'start'))
             continue
         pw, ph = (4.5, 2.75) if d.get('orient', 'h') == 'h' else (2.75, 4.5)
         x, y = X(d['x'] - pw / 2), Y(d['aff'] + ph / 2)
@@ -769,7 +818,9 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
                 deferred.append((X(d['x'] + pw / 2) + 4, Y(d['aff']) + 3.5, d['note'], 9.5, col, None, 'start'))
         if not d.get('id'):
             continue
-        if d.get('label_side'):
+        if d.get('label_side') == 'left':
+            deferred.append((X(d['x'] - pw / 2) - 5, Y(d['aff']) + 4, lab, 11.5, lab_col, 700, 'end'))
+        elif d.get('label_side'):
             deferred.append((X(d['x'] + pw / 2) + 5, Y(d['aff']) + 4, lab, 11.5, lab_col, 700, 'start'))
         else:
             ly = (y - 4) if d.get('label_above', False) else (Y(d['aff'] - ph / 2) + 12.5)
@@ -801,7 +852,18 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     # labels that must stay readable over layout lines
     if builtin_pill:
         bxp, byp, bwp, bhp = builtin_pill
-        g.rect(bxp, byp, bwp, bhp, fill='#ffffff', stroke=C['crimson'], sw=0.85, dash='3 2', rx=3, op=0.96)
+        g.rect(bxp, byp, bwp, bhp, fill='#ffffff', stroke=C['crimson'], sw=0.85, dash='3 2', rx=3, op=0.98)
+    for cb in wall.get('callout_boxes', []):
+        cb_lines = cb['lines']
+        cb_cx = X(cb['x'])
+        cb_top = Y(cb['top_aff'])
+        cb_col = C.get(cb.get('kind', 'open'), C['open'])
+        cb_bg = {'crimson': '#fff6f5', 'open': '#fffaf0', 'primary': '#f4f9fb'}.get(cb.get('kind', 'open'), '#ffffff')
+        cb_w = max(est_w(ln, _fs(10.67)) for ln in cb_lines) + 14
+        cb_h = 13.0 * len(cb_lines) + 5.0
+        g.rect(cb_cx - cb_w / 2, cb_top, cb_w, cb_h, fill=cb_bg, stroke=cb_col, sw=1.0, dash=cb.get('dash', '4 2'), rx=3, op=0.98)
+        for i, ln in enumerate(cb_lines):
+            deferred.append((cb_cx, cb_top + 11.0 + i * 12.6, ln, 10.67, cb_col if i == 0 else C['fg'], 700 if i == 0 else None, None))
     for (tx, ty, txt, size, col, weight, rot) in deferred:
         if rot in ('start', 'end'):
             g.text(tx, ty, txt, size=size, fill=col, weight=weight, anchor=rot, halo=True)
@@ -872,6 +934,8 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         g.text(xr + 13, Y(ceil) + 4, f'cut at {fr(ceil)}" (wall continues)', size=10, fill=C['muted'])
     else:
         g.text(xr + 13, Y(ceil) + 4, wall.get('ceiling_label') or f'≈{fr(ceil, approx=False)}" ceiling (model)', size=10, fill=C['muted'])
+        if wall.get('ceiling_note'):
+            g.text(xr + 13, Y(ceil) + 17, wall['ceiling_note'], size=10, fill=C['open'], weight=700)
     pcs = [h for h in wall.get('pieces', []) if h <= ceil]
     xv = xr + 104 + pad
     if pcs:
@@ -1022,8 +1086,14 @@ def ladder(columns, fid, title, top=108, scale=4.1, guides=None, col_w=138, gap=
     g = Svg(w, h, fid, title)
     Y = lambda v: MT + (top - v) * scale
     for gv in (guides or []):
-        g.line(ML - 44, Y(gv['h']), w - 12, Y(gv['h']), stroke=gv.get('color', C['border']), sw=gv.get('sw', 1),
+        # Draw guide across left stub and across each column, pausing across each column's mark-label gutter [x+col_w+1, x+col_w+54]
+        g.line(ML - 44, Y(gv['h']), ML + col_w, Y(gv['h']), stroke=gv.get('color', C['border']), sw=gv.get('sw', 1),
                dash=gv.get('dash', '3 3'))
+        for ci in range(1, n):
+            gx0 = ML + (ci - 1) * (col_w + gap) + col_w + min(54, gap - 4)
+            gx1 = ML + ci * (col_w + gap) + col_w
+            g.line(gx0, Y(gv['h']), gx1, Y(gv['h']), stroke=gv.get('color', C['border']), sw=gv.get('sw', 1),
+                   dash=gv.get('dash', '3 3'))
     gys = spread([Y(gv['h']) for gv in (guides or [])], 12.5)
     for gv, yy in zip(guides or [], gys):
         g.text(ML - 48, yy + 4, fr(gv['h']) + '"', size=11, fill=gv.get('color', C['muted']), anchor='end',
@@ -1053,7 +1123,7 @@ def ladder(columns, fid, title, top=108, scale=4.1, guides=None, col_w=138, gap=
                 g.text(x + col_w / 2, y + hh / 2 + 4, b['label'], size=b.get('size', 10.5), anchor='middle',
                        fill=b.get('fill', C['fg']), weight=b.get('weight'), halo=True)
         ms = col.get('marks', [])
-        mys = spread([Y(m) for m in ms], 12)
+        mys = spread([Y(m) for m in ms], 13.5)
         for m, yy in zip(ms, mys):
             g.line(x + col_w, Y(m), x + col_w + 4, Y(m), stroke=C['fg'], sw=0.9)
             g.line(x + col_w + 4, Y(m), x + col_w + 8, yy, stroke=C['fg'], sw=0.9)
