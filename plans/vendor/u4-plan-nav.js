@@ -512,12 +512,12 @@
       es: "../../documents/kitchen/2026-11-30_U4_Kitchen_Floor-and-Cabinet-Plan_RevR4_ES.pdf"
     },
     "dining-subpanel": {
-      en: "../../documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf",
-      es: "../../documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf"
+      en: "../../plans/kitchen-electrical/packets/g-1-en.pdf",
+      es: "../../plans/kitchen-electrical/packets/g-1-es.pdf"
     },
     "whole-unit-electrical": {
-      en: "../../documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf",
-      es: "../../documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf"
+      en: "../../plans/kitchen-electrical/packets/g-1-en.pdf",
+      es: "../../plans/kitchen-electrical/packets/g-1-es.pdf"
     },
     "attic-hatch": {
       en: "../../documents/attic/2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_EN.pdf",
