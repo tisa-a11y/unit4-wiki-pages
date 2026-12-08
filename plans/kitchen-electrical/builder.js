@@ -163,7 +163,7 @@
   const resetSheets=()=>{sheetNo=0;};
   function layout(d,l,id,heading,lead,body,teaching=false) {
     const a=tx.bind(null,l);sheetNo+=1;
-    return '<section class="sheet" id="'+id+'"><div class="kicker"><span>'+a('1231 11th Avenue · Unit 4','1231 11th Avenue · Unidad 4','1231 11th Avenue · кв. 4')+'</span><span>'+a('Staged for review · 8 Dec 2026','Para revisión · 8 dic 2026','На проверку · 08.12.2026')+'</span></div><h1>'+heading+'</h1><p class="intro">'+lead+'</p>'+body+'<footer><span>'+a('Kitchen electrical','Instalación eléctrica de cocina','Электрика кухни')+' · '+(teaching?a('Guided Plan','Plan guiado','Пошаговый план'):a('Builder Plan','Plan de obra','Рабочий план'))+'</span><span>Rev '+REV+' · '+a('Sheet','Hoja','Лист')+' '+sheetNo+'</span></footer></section>';
+    return '<section class="sheet" id="'+id+'"><div class="kicker"><span>'+a('1231 11th Avenue · Unit 4','1231 11th Avenue · Unidad 4','1231 11th Avenue · кв. 4')+'</span><span>'+a('Issued for work · 8 Dec 2026','Para obra · 8 dic 2026','Для работы · 08.12.2026')+'</span></div><h1>'+heading+'</h1><p class="intro">'+lead+'</p>'+body+'<footer><span>'+a('Kitchen electrical','Instalación eléctrica de cocina','Электрика кухни')+' · '+(teaching?a('Guided Plan','Plan guiado','Пошаговый план'):a('Builder Plan','Plan de obra','Рабочий план'))+'</span><span>Rev '+REV+' · '+a('Sheet','Hoja','Лист')+' '+sheetNo+'</span></footer></section>';
   }
   const fig=(s,cap,cl='')=>'<figure'+(cl?' class="'+cl+'"':'')+'>'+s+(cap?'<figcaption>'+cap+'</figcaption>':'')+'</figure>';
   function wallSheet(d,w,l) {

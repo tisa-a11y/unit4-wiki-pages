@@ -162,7 +162,7 @@
     /* labels */
     b+=M(X(SH/2),Y(C)+24,['Nothing hangs here'],'small');
     b+=M(X(CU/2),Y(91),['Corner','upper,','built'],'small');
-    b+=M(X((CU+SH)/2),Y(89)+4,['Open shelves,'],'small')+M(X((CU+SH)/2),Y(76)+4,['planned;'],'small')+M(X((CU+SH)/2),Y(62)+4,['widest case'],'small');
+    b+=M(X((CU+SH)/2),Y(89)+4,['Open shelves'],'small')+M(X((CU+SH)/2),Y(76)+4,['(planned)'],'small')+M(X((CU+SH)/2),Y(62)+4,['width not set'],'small');
     b+=T(X(111),Y(110),'Window','small','start')+L(X(110),Y(108),X(105),Y(101),'leader')+M(X((f.door.start_in+f.door.end_in)/2),Y(48),['Rear','door'],'small');
     b+=T(X(36),Y(14),'Base cabinets','small')+M(X(87),Y(22),['Sink','base'],'small');
     /* heights on the left */
