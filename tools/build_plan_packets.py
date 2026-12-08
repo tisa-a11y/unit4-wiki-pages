@@ -579,15 +579,18 @@ def check(ps: PlanSet, chrome: str, compare_pdf: bool = True) -> list[str]:
                     fresh = pathlib.Path(tmp) / f"{src}-{lang}.pdf"
                     print_pdf(ROOT / spec[lang], fresh, chrome)
                     full = pdf_texts(fresh)
-                    pool = collections.Counter(full)
+                    # Compare each page's letters, ignoring spacing and reading order: the PDF text reader can split
+                    # a word ("m uro") or place the running header at a different point in one print than in another.
+                    squash = lambda t: "".join(sorted(re.sub(r"\s", "", t)))
+                    pool = collections.Counter(squash(t) for t in full)
                     used = 0
                     for p in ps.packets_of(src):
                         pages = pdf_texts(ps.out / fname(p["key"], lang, "pdf"))
                         if not pages or re.sub(r"\s", "", WORDS[lang]["cover_foot"]).lower() not in re.sub(r"\s", "", pages[0]).lower():
                             problems.append(f"{p['key']}-{lang}: page 1 is not the packet cover")
                         for i, t in enumerate(pages[1:], start=2):
-                            if pool[t] > 0:
-                                pool[t] -= 1
+                            if pool[squash(t)] > 0:
+                                pool[squash(t)] -= 1
                                 used += 1
                             else:
                                 problems.append(f"{fname(p['key'], lang, 'pdf')} page {i}: words match no unused page of the full set: {t[:90]!r}")

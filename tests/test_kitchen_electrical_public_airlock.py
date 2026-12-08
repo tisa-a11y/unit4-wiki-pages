@@ -286,7 +286,7 @@ class KitchenElectricalCableJacketBadgeTests(unittest.TestCase):
             expected = "Yellow" if gauge.startswith("12") else "White"
             if jacket != expected.lower() or expected != route["jacket_color"] or css != "wire-" + expected.lower():
                 problems.append(f"#{n}: badge colour {jacket}/{css} does not match {gauge} ({route['jacket_color']})")
-            if self.WORD[lang][expected] not in text or gauge not in text:
+            if self.WORD[lang][expected].lower() not in text.lower() or gauge not in text:  # Spanish writes the colour lowercase after the noun: 'Cable amarillo'
                 problems.append(f"#{n}: badge text {text!r} does not print the colour word and gauge")
         for n in sorted(routes):
             if n not in seen:

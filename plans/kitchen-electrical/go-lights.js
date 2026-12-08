@@ -50,7 +50,7 @@
     {go:GO,what:'Holes through the top plate of the entry wall',range:'Centered in the plate. The three cables in one hole, or one hole each. Fire caulk in every hole',governs:'Code: cables sharing a sealed hole are checked together: three 14/2 make six wires at 80%, 14/2 keeps 20 A, more than the 15 A it needs',start:'One hole for the three',brief:'One hole for the three',short:'One hole for the three, or one each, centered in the plate; fire caulk in every hole',who:'Electrician, within the limits'}
   ];
   const OWNER=[
-    {go:GO,what:'Pendant fixture',options:'Not chosen yet. (a) The lighting designer’s suggestion, not chosen: a milk-glass shade about 9″ wide on a rigid brass stem. (b) A semi-flush ceiling light at the same spot, the designer’s backup.',same:'The pendant box at 87″, its cable and its dimmer go in either way.'},
+    {go:GO,what:'Pendant fixture',options:'(a) The lighting designer’s suggestion, not chosen: a milk-glass shade about 9″ wide on a rigid brass stem. (b) A semi-flush ceiling light at the same spot, the designer’s backup.',same:'The pendant box at 87″, its cable and its dimmer go in either way.'},
     {go:GO,what:'Dimmer model',options:'Two plain wall dimmers; model not chosen yet. No hub, no remote, no pairing, no sensor.',same:'The 2-gang box and all three cables go in either way.'}
   ];
   const fieldRest=()=>table(['Decision','Range and limits','What sets the limit','Start at','Who settles it'],FIELD.filter(f=>!f.box).map(f=>[f.what,f.range,f.governs,f.start,f.who]));
