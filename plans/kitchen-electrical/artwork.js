@@ -27,7 +27,9 @@
   const RUNS={
     south:[{h:30,from:0,to:76,rises:[30,55],top:44,drops:[76],bottom:14,circuits:'3, 4, 5',tag:['30″ row','Fila 30″'],name:['Drilled row: circuit 3 cable A and circuits 4 and 5. Cable A rises into South 1 and South 2; circuits 4 and 5 drop into the under-sink box','Fila perforada: cable A del circuito 3 y circuitos 4 y 5. El cable A sube a Sur 1 y Sur 2; los circuitos 4 y 5 bajan a la caja bajo el fregadero']}],
     west:[{h:15,from:33,to:62,rises:[62],top:121.5,drops:[33],bottom:3,circuits:'6',tag:['15″ run','Tramo 15″'],name:['Level run: circuit 6 from the range cabinet box to the range outlet, through holes drilled in the middle of each stud, a steel nail plate on every stud. Circuit 6 drops into the cabinet box from the attic','Tramo a nivel: circuito 6 de la caja del gabinete al contacto de la estufa, por orificios a la mitad de cada montante, placa de acero en cada montante. El circuito 6 baja del ático a la caja del gabinete']},{h:44,from:9,to:57,rises:[9],top:121.5,circuits:'3',tag:['44″ cut-over','Tramo 44″'],name:['Level cut-over: circuit 3 from West 1 to West 2, through holes drilled in the middle of each stud, a steel nail plate on every stud. Cable B drops straight down into West 1','Tramo a nivel: circuito 3 de Oeste 1 a Oeste 2, por orificios a la mitad de cada montante, placa de acero en cada montante. El cable B baja directo a Oeste 1']}],
-    east:[{h:30,from:0,to:20.25,circuits:'3, 4, 5',tag:['30″ row','Fila 30″'],name:['Drilled row: circuit 3 cable A and circuits 4 and 5, from the panel bay to the corner','Fila perforada: cable A del circuito 3 y circuitos 4 y 5, del hueco del tablero a la esquina']}]
+    east:[{h:30,from:0,to:20.25,panel:20.25,circuits:'3, 4, 5',label:'#3 cable A, #4, #5 · 30″ row',tag:['30″ row','Fila 30″'],name:['Drilled row: circuit 3 cable A and circuits 4 and 5, from the panel bay to the corner','Fila perforada: cable A del circuito 3 y circuitos 4 y 5, del hueco del tablero a la esquina']},
+          {h:34,from:10,to:45,panel:20.25,rises:[10,45],top:44,dashed:true,circuits:'1',label:'#1 · own holes, start 34″ (24″ to 34″)',tag:['#1 run','Tramo #1'],name:['Circuit 1: panel to East 1, then a cut-over below the panel to East 2, in its own holes, 24″ to 34″ up, start 34″','Circuito 1']},
+          {h:24,from:20.25,to:78,panel:20.25,rises:[78],top:44,dashed:true,circuits:'2',label:'#2 · own holes, start 24″ (24″ to 34″)',tag:['#2 run','Tramo #2'],name:['Circuit 2: panel to the fridge box in its own holes, 24″ to 34″ up, start 24″','Circuito 2']}]
   };
   const OPTIONS={};
   const COUNTER=['E1','E2','S1','S2','W1','W2'];
@@ -175,12 +177,12 @@
     }
     body+=line(ox,y0,ox+dw,y0,'floor');
     for(const r of RUNS[w]||[]){
-      const g='stroke="#15766a" stroke-width="2" stroke-dasharray="7 4" fill="none"';
+      const g=r.dashed?'stroke="#15766a" stroke-width="1.6" stroke-dasharray="2 4" fill="none"':'stroke="#15766a" stroke-width="2" stroke-dasharray="7 4" fill="none"';
       body+='<line '+g+' x1="'+X(r.from)+'" x2="'+X(r.to)+'" y1="'+Y(r.h)+'" y2="'+Y(r.h)+'"/>';
       for(const s of r.rises||[])body+='<line '+g+' x1="'+X(s)+'" x2="'+X(s)+'" y1="'+Y(r.h)+'" y2="'+(Y(r.top)+5)+'"/>';
       for(const s of r.drops||[])body+='<line '+g+' x1="'+X(s)+'" x2="'+X(s)+'" y1="'+Y(r.h)+'" y2="'+(Y(r.bottom)-5)+'"/>';
-      if(w==='east')body+='<line '+g+' x1="'+X(r.to)+'" x2="'+X(r.to)+'" y1="'+Y(r.h)+'" y2="'+Y(53)+'"/>';
-      labels+=w==='east'?txt(X(r.from)-4,Y(r.h)+13,'#'+r.circuits+' · '+inch(r.h),'small','end'):w==='west'?txt(X((r.from+r.to)/2)+8,Y(r.h)+14,'#'+r.circuits+' · '+inch(r.h),'small','start'):txt(X(r.to)+6,Y(r.h)+4,'#'+r.circuits+' · '+inch(r.h),'small','start');
+      if(w==='east')body+='<line '+g+' x1="'+X(r.panel??r.to)+'" x2="'+X(r.panel??r.to)+'" y1="'+Y(r.h)+'" y2="'+Y(53)+'"/>';
+      labels+=w==='east'?txt(X(r.from)-4,Y(r.h)+13,r.label||('#'+r.circuits+' · '+inch(r.h)),'small','end'):w==='west'?txt(X((r.from+r.to)/2)+8,Y(r.h)+14,'#'+r.circuits+' · '+inch(r.h),'small','start'):txt(X(r.to)+6,Y(r.h)+4,'#'+r.circuits+' · '+inch(r.h),'small','start');
       heights.add(r.h);
     }
     if(OPTIONS[w]){for(const o of OPTIONS[w])body+='<rect x="'+(X(o.station_in)-5)+'" y="'+(Y(o.aff_in)-5)+'" width="10" height="10" fill="#fff" stroke="#15766a" stroke-width="1.4" stroke-dasharray="3 2"/>';const os=OPTIONS[w];labels+=txt((X(os[0].station_in)+X(os[os.length-1].station_in))/2,Y(os[0].aff_in)+17,a('Cover wall option','Opción con muro de cubierta','Вариант'),'tag');}

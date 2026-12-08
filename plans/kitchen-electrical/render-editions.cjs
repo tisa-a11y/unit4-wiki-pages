@@ -14,9 +14,12 @@ function emit(product, lang, content){
   const nav='<a href="'+product+'-'+lang+'.pdf">PDF</a> · <a href="'+product+'-'+other+'.html">'+(other==='es'?'Español':'English')+'</a> · <a href="'+(product==='builder'?'diy':'builder')+'-'+lang+'.html">'+D.tx(lang,product==='builder'?'Guided Plan':'Builder Plan',product==='builder'?'Plan guiado':'Plan de obra')+'</a> · <a href="index.html?lang='+lang+'">'+D.tx(lang,'Interactive steps','Pasos interactivos')+'</a>';
   fs.writeFileSync(path.join(root,product+'-'+lang+'.html'),'<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+css+'</style><nav class="editionbar" aria-label="'+D.tx(lang,'Editions','Ediciones')+'">'+nav+'</nav><main>'+content+'</main></html>');
 }
-for(const l of ['en','es']){
-  B.resetSheets();emit('builder',l,B.front(data,l)+['east','south','west','north'].map(w=>B.wallSheet(data,w,l)).join('')+details.pages(data,l)+require('./wiring.js').sheets(data,l));
-  B.resetSheets();emit('diy',l,T.units.map((u,i)=>T.page(data,l,i)).join('')+details.openSheet(data,l,true));
+/* R14: one page group per crew go, in the approved order. English first: the Spanish editions are made
+   from the fixed English at the owner's publish go, so only English is written here. Goes 2 to 7 follow. */
+const G=require('./goes.js');
+for(const l of ['en']){
+  B.resetSheets();emit('builder',l,G.builderGo0(data,l)+G.builderPanel(data,l)+G.builderFridge(data,l)+G.builderSouth(data,l));
+  B.resetSheets();emit('diy',l,G.guidedGo0(data,l)+G.guidedPanel(data,l)+G.guidedFridge(data,l)+G.guidedSouth(data,l));
 }
 
 // Embed only fields required by the drawings. Project status records and raw metadata stay out of the fallback.

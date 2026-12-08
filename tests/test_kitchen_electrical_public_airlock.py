@@ -275,12 +275,9 @@ class KitchenElectricalCableJacketBadgeTests(unittest.TestCase):
 
     def audit(self, html: str, lang: str) -> list[str]:
         problems, routes, seen = [], self._routes(), set()
-        strips = self.ROUTE_RE.findall(html)
-        if not strips:
-            problems.append("no route strips found")
-        for strip in strips:
-            if not self.PILL_RE.search(strip):
-                problems.append("route strip without a cable jacket badge: " + re.sub(r"<[^>]+>", " ", strip)[:60].strip())
+        # R14 groups the plan by crew go: routes are printed in cable tables and the panel schedule
+        # (Builder) and in a cable key (Guided), not in per-circuit route strips. Every badge is still
+        # checked against the plan data, and every circuit must carry one.
         for css, circuit, jacket, text in self.PILL_RE.findall(html):
             n = int(circuit)
             seen.add(n)

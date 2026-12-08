@@ -1,6 +1,31 @@
 # Kitchen electrical plan: save point
 
-## Current state: R14 Builder Plan, third pass (2026-12-08, English only, staged for the owner's review)
+## Current state: R14 restructured by crew go, go 0 to go 3 (2026-12-08, English only, staged, local commit, not pushed)
+
+Author: root subagent (Claude Opus 5.5). Branch `root/kitchen-electrical-r14-20261208`, on top of `ec6d63b`. Stop point set by the coordinator: go 0, the Dining Subpanel and the first two wall segments; the rest waits for oversight.
+
+Order (owner rulings 2026-12-08, CURRENT-DECISIONS "Plan segments"): go 0 start, go 1 Dining Subpanel, go 2 fridge wall, go 3 south wall (sink), go 4 west range wall, go 5 before the walls close, go 6 devices after close-in, go 7 decisions and models; kitchen lights are their own segment, later.
+
+| Edition | PDF | Pages | Per go |
+|---|---|---|---|
+| Builder Plan, English | `builder-en.pdf` | 11 | go 0: 1-2 · go 1: 3-5 · go 2: 6-7 · go 3: 8-11 |
+| Guided Plan, English | `diy-en.pdf` | 10 | go 0: 1-2 · go 1: 3-4 · go 2: 5-6 · go 3: 7-10 |
+| Spanish | `builder-es.*`, `diy-es.*` | 24 / 19 | left as at `ec6d63b`; made at publishing |
+
+Source: `plans/kitchen-electrical/goes.js` (new; every page and drawing of this structure), `render-editions.cjs` (English only, calls goes.js), `artwork.js` (east-wall runs: circuits 1 and 2 in their own holes, 24 to 34 in, starts 34 and 24), `editions.css` (print rules scoped to `.sheet.go`: one sheet per printed page, no text halo in print so text is not extracted twice).
+
+What the pages carry:
+- Field decisions: every one has a range, its limits and their source, a suggested start and who settles it; a short list in go 0. Box spots are in each go's placement table (start, range along the wall and up the wall, faces, why).
+- Counter outlets lead with the height above the counter: 8 in above the counter (44 in on a 36 in counter), range 6 to 12 in (42 to 48 in).
+- Dining Subpanel: breaker order 1 to 20, which way each cable leaves, the circuit 3 split (one breaker, one pigtail, no new box), the top bundle with its knockout and clamp and the bundling check, the connector count (11 or 12 cable connectors and 2 EMT connectors), Stage 2 runs capped in attic boxes, two empty 1 in EMT, one marked for the future range. Nothing is pulled for the future range now: later as stranded THHN/THWN-2 wires in conduit all the way, never Romex.
+- Fridge wall: circuits 1 and 2 in their own holes, out of the 30 in row.
+- South wall: opens with the circuit 3 split seen from that wall; one shared corner page with the 11 corner steps; sink-box reasons with the zones elevation (the elevation also draws the row, rises and drops).
+
+Checks run on this commit: check_print_sheets PASS (0) on both English files; figure check 0 issues on both English files (min figure text 8.39 pt); `fast_preflight.py` ok; the four test files OK (37 tests, 8 skipped). Every page rendered and looked at.
+
+Test changed: `tests/test_kitchen_electrical_public_airlock.py` no longer requires per-circuit route strips (the R14 layout prints routes in tables); it still requires a jacket badge, checked against the plan data, for every circuit 1 to 8 in each English edition.
+
+## Earlier state: R14 Builder Plan, third pass (2026-12-08, English only, superseded by the section above)
 
 Author: root (Claude Opus 5.5). Branch `root/kitchen-electrical-r14-20261208`. Commits `4533130` (first pass), `36b6b10` (second pass, described below), `323fa17` (this pass, pushed with the pre-push gate passing) `f31f29b` (appliance and device models table, pushed) and the commit after it (specialist pack check). Not published; the owner decides.
 

@@ -5,6 +5,12 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-08 — Kitchen electrical R14 by crew go: go 0 to go 3, English (staged, local commit, not pushed)
+- **What:** Builder and Guided Plans rebuilt as one page group per crew go in the owner's order: go 0 start, go 1 Dining Subpanel, go 2 fridge wall, go 3 south wall (sink). Builder 11 pages, Guided 10, one sheet per page. Field decisions each with range, limits and source, start and who; counter outlets measured from the counter (8 in, range 6 to 12 in); circuits 1 and 2 in their own holes at 24 to 34 in; circuit 3 split drawn in the panel; one shared corner page; future range wires later through a spare EMT, never Romex. New source `plans/kitchen-electrical/goes.js`; print rules scoped to `.sheet.go`.
+- **Why:** owner rulings relayed by the coordinator, 2026-12-08 (segment order, subpanel first, heights, ranges, future range in the spare conduit).
+- **Test:** `tests/test_kitchen_electrical_public_airlock.py` drops the per-circuit route-strip requirement (old layout); jacket badges are still required and checked for every circuit.
+- **Bead:** unit4-3d4. **SHA:** the commit that contains this entry.
+
 ## 2026-12-08 — Kitchen electrical Builder Plan R14 third pass, English (staged, not published)
 - **What:** a box placement table on every wall sheet (heights above the finished floor and the bare subfloor, distance from a named landmark, orientation, reason, fixed or set on site) for every box, including the entry dimmers, ceiling lights, lighting attic box, range cabinet box, hood box and future 240 V box; plastic snap-in cable connectors on the panel sheet and in the takeoff (10, or 12 with side-by-side knockouts); the airlock test checks Spanish editions only when `UNIT4_PUBLISH=1` (plan-producer section 1 rule 6).
 - **What (corrections):** plain dimmers with no remote or hub, dimmer model open; fridge outlet in a regular flush box (Haier manual p. 8, 2 in back clearance); lighting is its own pass.
