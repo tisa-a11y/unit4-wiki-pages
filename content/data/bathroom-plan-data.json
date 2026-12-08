@@ -7,8 +7,8 @@
   "governing_spec": "bathroom/SPEC.md",
   "base_rev": "rev-20261130-bath-r6",
   "title": {
-    "en": "Unit 4 Bathroom Canonical Room Master Spec & 3 Single-Trade Wall-by-Wall Plans (Rev R4)",
-    "es": "Especificación Maestra del Baño Unidad 4 y 3 Planes por Muro y Especialidad (Rev R4)"
+    "en": "Unit 4 Bathroom Canonical Room Master Spec & 3 Single-Trade Wall-by-Wall Plans (Rev R5 — Includes Hallway H1 on Open Bath Wall -> JB-BATH)",
+    "es": "Especificación Maestra del Baño Unidad 4 y 3 Planes por Muro y Especialidad (Rev R5 — Incluye Pasillo H1 en Muro Abierto -> JB-BATH)"
   },
   "status": "LOCKED_DESIGN_WITH_PRE_TILE_WINDOW_AND_TAPE_GATES",
   "registered_live": true,
@@ -1107,14 +1107,14 @@
         "installed": null
       },
       "medicine_cabinet": {
-        "action": "locked Ebern Designs 16x24 (23.62 in H x 15.75 in W x 3.54 in D) Vintage Arched Baroque Gold Metal Frame (Wayfair SKU W117828521) strictly surface-mounted at West CL = 22-3/4 in (50 to 73.62 in AFF)",
-        "status": "locked_owner_decision",
+        "action": "Return oversized 20x32 cabinet (Lowe's #6766937); return not confirmed. Replacement not selected. Rev R3 candidate only: Ebern Designs 16x24 (23.62 in H x 15.75 in W x 3.54 in D), Wayfair W117828521. Reported at Masonic; Unit 4 transfer and condition unconfirmed. Recheck candidate-dependent blocking and alignment after selection; surface-mounted only.",
+        "status": "selection_pending",
         "source_id": "bathroom_spec",
         "date": "2026-11-26",
         "return_confirmed": false,
-        "replacement_product": "Ebern Designs 16x24 Vintage Arched Baroque Gold Metal Frame Medicine Cabinet (SKU W117828521)",
-        "replacement_dimensions": "23.62 in H x 15.75 in W x 3.54 in D",
-        "mounting": "surface mounted only on solid blocking at West CL = 22.75 in (50 to 73.62 in AFF)"
+        "replacement_product": null,
+        "replacement_dimensions": null,
+        "mounting": "Surface mounted only on solid blocking; West CL = 22.75 in and 50 to 73.62 in AFF are retained Rev R3 candidate layout, pending recheck against the chosen replacement and actual support."
       },
       "entry_door": {
         "action": "pocket door permanently RETIRED; standard hinged 28 x 1-3/8 in outward-swing hallway door locked",
@@ -1160,7 +1160,7 @@
         "west_sink_wall": {
           "net_span_in": 45.5,
           "stiles_1x3": "4 pcs @ 2.5 in W x 29.25 in H (0-2.5, 14.3125-16.8125, 28.6875-31.1875, 43-45.5)",
-          "bays": "3 equal bays @ 11-13/16 in outer (9-11/16 in x 27-1/8 in inner); interior stiles align beneath 14.88 in and 30.63 in mirror edges; middle bay open for pedestal"
+          "bays": "3 equal bays @ 11-13/16 in outer (9-11/16 in x 27-1/8 in inner); interior stiles align beneath 14.88 in and 30.63 in mirror edges; middle bay open for pedestal; cabinet-edge alignment is Rev R3 candidate-dependent and must be rechecked after replacement selection before cuts"
         },
         "south_entry_pier": {
           "net_span_in": 32.625,
@@ -1540,7 +1540,7 @@
   },
   "module_id": "unit4-bathroom-tile-plan",
   "bead_id": "unit4-u0l",
-  "revision": "2026-11-30-bath-split-r4",
+  "revision": "2026-12-07-bath-split-r5",
   "revision_label": "Rev R4 · One-Room-JSON -> 3 Single-Trade One-Wall-Per-Page Printable Packets (Electrical BE-01..04 · Tile BT-01..04 · Wainscot BW-01..05)",
   "updated_at": "2026-11-30T17:10:00-08:00",
   "author": "@ag-unit-4-specialists (antigravity:conv:83beabda)",
@@ -1693,12 +1693,12 @@
     {
       "id": "circuit-13",
       "en": {
-        "label": "CIRCUIT #13 (SUBPANEL)",
+        "label": "CIRCUIT #13 (DINING SUBPANEL)",
         "value": "20A BR120 · 100% 12/2 (7 Devices)",
         "sub": "BFAN (12-1/2\" E × 15\" S) · BLT · BSW 48\" · 2× B20 Sconces 65\" · V1 48\" & T1 13\" 20A Slim LINE GFCIs"
       },
       "es": {
-        "label": "CIRCUITO #13 (SUBTABLERO)",
+        "label": "CIRCUITO #13 (SUBTABLERO COMEDOR)",
         "value": "20A BR120 · 100% 12/2 (7 Equipos)",
         "sub": "BFAN (12-1/2\" E × 15\" S) · BLT · BSW 48\" · 2× Arbotantes B20 65\" · V1 48\" y T1 13\" GFCI LINE"
       },
@@ -1726,9 +1726,20 @@
         "6hvvmCmm5mWC9gm7",
         "REQ-20261126-017"
       ],
-      "en": "HOLD 2 — 3 Blue-Tape & Span Checks Before Sawing 18 Wainscot Sticks (@verification-photo): (1) East dry span after J-01 10\" toilet furring & 35\" bullnose stop; (2) West (45-1/2\" nom.) & South (32-5/8\" nom.) clear spans after 1×6 casings; (3) Blue-tape West CL=22-3/4\" (15.75\"×23.62\" Gold mirror + 2× 16\"×5\" sconces @ x=7-1/2\" & 38\", 65\" AFF) + 28\" outward door swing.",
-      "es": "PAUSA 2 — 3 Revisiones con Cinta Azul Antes de Cortar las 18 Tiras (@verification-photo): (1) Claro Este tras enrasado J-01 de 10\" y remate de 35\"; (2) Claros reales Oeste (45-1/2\" nom.) y Sur (32-5/8\" nom.) tras chambranas 1×6; (3) Cinta azul en Oeste CL=22-3/4\" (espejo 15.75\"×23.62\" + 2 arbotantes 16\"×5\" en x=7-1/2\" y 38\", 65\" SNPT) + abatimiento puerta 28\".",
-      "ru": "ПАУЗА 2 — 3 замера и синий скотч до нарезки 18 реек (@verification-photo): (1) Чистый пролёт Востока после обрешётки J-01 под 10\" унитаз и стопа плитки 35\"; (2) Чистые пролёты Запада (45-1/2\") и Юга (32-5/8\") после наличников 1×6; (3) Разметка скотчем Запада CL=22-3/4\" (зеркало 15.75\"×23.62\" + 2 бра 16\"×5\" на x=7-1/2\" и 38\", 65\" AFF) + открывание двери 28\"."
+      "en": "HOLD 2 — 3 Blue-Tape & Span Checks Before Sawing 18 Wainscot Sticks (@verification-photo): (1) East dry span after J-01 10\" toilet furring & 35\" bullnose stop; (2) West (45-1/2\" nom.) & South (32-5/8\" nom.) clear spans after 1×6 casings; (3) Blue-tape West CL=22-3/4\" (15.75\"×23.62\" Gold mirror + 2× 16\"×5\" sconces @ x=7-1/2\" & 38\", 65\" AFF) + 28\" outward door swing. Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports. Photos requested, not required.",
+      "es": "PAUSA 2 — 3 Revisiones con Cinta Azul Antes de Cortar las 18 Tiras (@verification-photo): (1) Claro Este tras enrasado J-01 de 10\" y remate de 35\"; (2) Claros reales Oeste (45-1/2\" nom.) y Sur (32-5/8\" nom.) tras chambranas 1×6; (3) Cinta azul en Oeste CL=22-3/4\" (espejo 15.75\"×23.62\" + 2 arbotantes 16\"×5\" en x=7-1/2\" y 38\", 65\" SNPT) + abatimiento puerta 28\". La disposición que depende del botiquín es referencia del candidato Rev R3; comprobarla después de elegir el reemplazo, antes de cortar o fijar sus soportes. Fotos solicitadas, no obligatorias.",
+      "ru": "ПАУЗА 2 — 3 замера и синий скотч до нарезки 18 реек (@verification-photo): (1) Чистый пролёт Востока после обрешётки J-01 под 10\" унитаз и стопа плитки 35\"; (2) Чистые пролёты Запада (45-1/2\") и Юга (32-5/8\") после наличников 1×6; (3) Разметка скотчем Запада CL=22-3/4\" (зеркало 15.75\"×23.62\" + 2 бра 16\"×5\" на x=7-1/2\" и 38\", 65\" AFF) + открывание двери 28\". Привязки, зависящие от шкафа, относятся к варианту Rev R3; после выбора замены проверить их до резки или закрепления его опор. Фото запрашиваются, но не обязательны."
+    },
+    {
+      "id": "hold-plumbing-flange-return",
+      "tasks": [
+        "6hvmgmwXPqRGRfXf",
+        "6hvvm9rx4RGHGrGf",
+        "6hvvhq7mHF83Qwc7"
+      ],
+      "en": "HOLD 3 — Flange, Pedestal Pipe Fit & Oversized Cabinet Return: Confirm 10\" rough-in toilet flange stock on site, verify owned pedestal sink conceals copper/waste stubs (before unlocking any shallow 16\"–18\" vanity), and return oversized 20\"×32\" cabinet (#6766937).",
+      "es": "PAUSA 3 — Brida 10\", Pedestal y Devolución de Gabinete: Confirmar brida de inodoro 10\" en obra, verificar que el pedestal cubra tuberías de cobre/desagüe y devolver el gabinete grande 20\"×32\" (#6766937).",
+      "ru": "ПАУЗА 3 — Фланец 10\", пьедестал и возврат шкафчика: Проверить наличие фланца унитаза 10\" на объекте, убедиться что пьедестал скрывает трубы воды/слива, и вернуть крупный шкафчик 20\"×32\" (#6766937)."
     }
   ],
   "sheets_index_b01_to_b06": [
@@ -2111,6 +2122,33 @@
       }
     },
     {
+      "id": "B19-MED-CAB",
+      "wall": "west",
+      "model": "Replacement not selected; Ebern Designs 16\"×24\" Vintage Arched Baroque Gold (Wayfair W117828521) is the Rev R3 reference candidate only.",
+      "dimensions_in": {
+        "width": 15.75,
+        "height": 23.62,
+        "depth": 3.54,
+        "aff_bottom": 50.0,
+        "aff_top": 73.62,
+        "west_elev_cl_in": 22.75,
+        "west_elev_edges_in": [
+          14.88,
+          30.63
+        ]
+      },
+      "local_pos_in": {
+        "x": 1.77,
+        "y": 57.75
+      },
+      "status": "selection_pending",
+      "notes": {
+        "en": "SURFACE-MOUNTED only on solid blocking (NEVER cut/recess wall). The retained 2×6 blocking and 14.88\" / 30.63\" edge-to-stile layout describe the unselected Rev R3 candidate; recheck support, size and swing after selection. Return oversized 20\"×32\" Lowe's #6766937; return unconfirmed.",
+        "es": "Solo SOBREPUESTO sobre refuerzo sólido (NUNCA empotrar). El refuerzo 2×6 y la alineación de bordes de 14.88\" / 30.63\" con los montantes corresponden al candidato Rev R3 no seleccionado; comprobar soporte, medidas y apertura después de elegirlo. Devolver el gabinete grande 20\"×32\" Lowe's #6766937; devolución no confirmada.",
+        "ru": "Только НАКЛАДНОЙ монтаж на прочную закладную (НЕ врезать в стену). Закладная 2×6 и совмещение краёв 14.88\" / 30.63\" со стойками относятся к невыбранному варианту Rev R3; после выбора проверить опору, размеры и открывание. Вернуть крупный шкаф 20\"×32\" Lowe's #6766937; возврат не подтверждён."
+      }
+    },
+    {
       "id": "B20-SCONCES-PAIR",
       "wall": "west",
       "model": "2× AllModern Evelien 2-Light Satin Brass Vanity Bars (Wayfair W009505111) + 4× GE Relax HD T10 2700K LEDs (Lowe's #5013822141)",
@@ -2134,9 +2172,9 @@
       },
       "status": "to_buy_locked",
       "notes": {
-        "en": "Mount vertically flanking B19 cabinet with 4-7/8\" clear side reveal and 6-3/4\" clear above 48\" AFF V1 GFCI plate.",
-        "es": "Montar verticalmente flanqueando el botiquín B19 con 4-7/8\" libres a cada lado y 6-3/4\" libres sobre la placa GFCI V1 (48\" SNPT).",
-        "ru": "Вертикальный монтаж по бокам шкафа B19 с зазором 4-7/8\" до шкафа и 6-3/4\" выше розетки УЗО V1 (48\" AFF)."
+        "en": "Mount vertically flanking B19 cabinet with 4-7/8\" clear side reveal and 6-3/4\" clear above 48\" AFF V1 GFCI plate. Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports.",
+        "es": "Montar verticalmente flanqueando el botiquín B19 con 4-7/8\" libres a cada lado y 6-3/4\" libres sobre la placa GFCI V1 (48\" SNPT). La disposición que depende del botiquín es referencia del candidato Rev R3; comprobarla después de elegir el reemplazo, antes de cortar o fijar sus soportes.",
+        "ru": "Вертикальный монтаж по бокам шкафа B19 с зазором 4-7/8\" до шкафа и 6-3/4\" выше розетки УЗО V1 (48\" AFF). Привязки, зависящие от шкафа, относятся к варианту Rev R3; после выбора замены проверить их до резки или закрепления его опор."
       }
     },
     {
@@ -2306,9 +2344,9 @@
       "qty_net": "11 pcs @ 29-1/4\" (West 4 + South 3 + East 4)",
       "qty_gross": "4 sticks (96\" each = 12 pcs @ 3 per stick w/ 1 spare) — HOLD CUT",
       "status": "to_buy",
-      "notes_en": "Must match exact board thickness of 1×8 & 1×6 (never mix 3/4\" wood with 21/32\" MDF). West interior stiles align directly under 14.88\" & 30.63\" B19 edges.",
-      "notes_es": "Mismo espesor exacto que 1×8 y 1×6 (nunca mezclar 3/4\" y 21/32\"). Montantes interiores Oeste alinean bajo bordes 14.88\" y 30.63\" de B19.",
-      "notes_ru": "Строго та же толщина, что у 1×8 и 1×6 (не смешивать 3/4\" и 21/32\"). Внутренние стойки Запада встают точно под края шкафа B19."
+      "notes_en": "Must match exact board thickness of 1×8 & 1×6 (never mix 3/4\" wood with 21/32\" MDF). West interior stiles align directly under 14.88\" & 30.63\" B19 edges. Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports.",
+      "notes_es": "Mismo espesor exacto que 1×8 y 1×6 (nunca mezclar 3/4\" y 21/32\"). Montantes interiores Oeste alinean bajo bordes 14.88\" y 30.63\" de B19. La disposición que depende del botiquín es referencia del candidato Rev R3; comprobarla después de elegir el reemplazo, antes de cortar o fijar sus soportes.",
+      "notes_ru": "Строго та же толщина, что у 1×8 и 1×6 (не смешивать 3/4\" и 21/32\"). Внутренние стойки Запада встают точно под края шкафа B19. Привязки, зависящие от шкафа, относятся к варианту Rev R3; после выбора замены проверить их до резки или закрепления его опор."
     },
     {
       "id": "MAT-WAIN-03",
@@ -2390,9 +2428,9 @@
       "qty_net": "Blocking for B19, glass screen, pedestal & towel bar + 2 sheets 1/2\" Mold Guard",
       "qty_gross": "Site framing stock + 2 sheets 1/2\" Mold Guard (prep phase delivery 6j4MfhQpv35CcJC7)",
       "status": "verify_stock",
-      "notes_en": "Towel-bar blocking done prior check; verify B19 surface cabinet (48\"–75\" AFF), glass screen (y=32\") & pedestal blocking + J-01 10\" rough-in furring before close-in.",
-      "notes_es": "Refuerzo de toallero listo (19 nov); verificar refuerzos para botiquín B19 (48\"–75\"), mampara (y=32\") y pedestal + tiras J-01 antes de cerrar.",
-      "notes_ru": "Закладная под полотенцесушитель готова (19 нояб.); проверить закладные под шкаф B19, стекло (y=32\") и раковину + рейки J-01 до зашивки."
+      "notes_en": "Towel-bar blocking done prior check; verify B19 surface cabinet (48\"–75\" AFF), glass screen (y=32\") & pedestal blocking + J-01 10\" rough-in furring before close-in. Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports.",
+      "notes_es": "Refuerzo de toallero listo (19 nov); verificar refuerzos para botiquín B19 (48\"–75\"), mampara (y=32\") y pedestal + tiras J-01 antes de cerrar. La disposición que depende del botiquín es referencia del candidato Rev R3; comprobarla después de elegir el reemplazo, antes de cortar o fijar sus soportes.",
+      "notes_ru": "Закладная под полотенцесушитель готова (19 нояб.); проверить закладные под шкаф B19, стекло (y=32\") и раковину + рейки J-01 до зашивки. Привязки, зависящие от шкафа, относятся к варианту Rev R3; после выбора замены проверить их до резки или закрепления его опор."
     },
     {
       "id": "MAT-PLM-01",
@@ -2453,16 +2491,16 @@
     {
       "id": "MAT-PLM-05",
       "category": "plumbing_and_fixtures",
-      "name_en": "Ebern Designs 16\"×24\" (15.75\"W × 23.62\"H × 3.54\"D) Vintage Arched Baroque Gold Surface Medicine Cabinet (B19)",
-      "name_es": "Botiquín Sobrepuesto Arqueado Dorado Ebern Designs 16\"×24\" (15.75\"A × 23.62\"H × 3.54\"F) (B19)",
-      "name_ru": "Накладной арочный зеркальный шкаф Ebern Designs 16\"×24\" (15.75\"Ш × 23.62\"В × 3.54\"Г) золото (B19)",
-      "sku_or_model": "Wayfair W117828521 (Locked Rev R3 B19)",
+      "name_en": "Surface-mounted medicine cabinet (B19) — replacement not selected",
+      "name_es": "Botiquín sobrepuesto (B19) — reemplazo no seleccionado",
+      "name_ru": "Накладной зеркальный шкаф (B19) — замена не выбрана",
+      "sku_or_model": "UNSELECTED — Wayfair W117828521 is a Rev R3 reference candidate only",
       "qty_net": "1 cabinet",
-      "qty_gross": "1 cabinet (surface-mounted ONLY at West CL = 22-3/4\", 50\"–73.62\" AFF)",
-      "status": "to_buy",
-      "notes_en": "Locked prior check Rev R3 replacement for oversized 20\"×32\" cabinet. Mount strictly surface-mounted on 2×6 wood blocking.",
-      "notes_es": "Selección bloqueada Rev R3 (26 nov) en reemplazo del gabinete 20\"×32\". Montar estrictamente sobrepuesto sobre refuerzo 2×6.",
-      "notes_ru": "Утверждённая замена Rev R3 (26 нояб.) вместо крупного шкафа 20\"×32\". Строго накладной монтаж на закладную 2×6."
+      "qty_gross": "1 cabinet needed; replacement not selected. Surface-mounted ONLY; West CL = 22-3/4\", 50\"–73.62\" AFF is candidate layout pending recheck.",
+      "status": "verify_stock",
+      "notes_en": "Rev R3 reference only: Ebern 15.75\"W × 23.62\"H × 3.54\"D, not selected. Reported delivered to Masonic; transfer and condition unconfirmed. No cabinet procurement or mounting until selected and fit/support checked. Surface-mounted only; recheck candidate-dependent 2×6 blocking and stile alignment.",
+      "notes_es": "Solo referencia Rev R3: Ebern 15.75\"A × 23.62\"H × 3.54\"F, no seleccionado. Entrega reportada en Masonic; traslado y estado sin confirmar. No comprar ni montar el botiquín hasta elegirlo y comprobar ajuste/soporte. Solo sobrepuesto; revisar refuerzo 2×6 y alineación de montantes previstos para el candidato.",
+      "notes_ru": "Только вариант Rev R3: Ebern 15.75\"Ш × 23.62\"В × 3.54\"Г, не выбран. Сообщалось о доставке в Masonic; перенос и состояние не подтверждены. Не покупать и не монтировать шкаф до выбора и проверки посадки/опоры. Только накладной монтаж; проверить закладную 2×6 и привязку к стойкам для выбранного изделия."
     },
     {
       "id": "MAT-PLM-06",
@@ -2481,8 +2519,8 @@
     {
       "id": "MAT-ELC-01",
       "category": "electrical_circuit_13",
-      "name_en": "Eaton BR120 20A 1-Pole Standard Breaker (#13 at Subpanel) + 12/2 Cu NM-B Yellow (#70111) + 4-11/16\"×4-11/16\"×2-1/8\" Deep Square Metal Attic J-Box JB-BATH (42.0 cu in) + Wago 221 Lever Connectors",
-      "name_es": "Interruptor Estándar Eaton BR120 20A (#13 en Subtablero) + Cable 12/2 NM-B Amarillo (#70111) + Caja Metálica Cuadrada Profunda 4-11/16\"×2-1/8\" JB-BATH (42.0 cu in) + Conectores Wago 221",
+      "name_en": "Eaton BR120 20A 1-Pole Standard Breaker (#13 at Dining Subpanel) + 12/2 Cu NM-B Yellow (#70111) + 4-11/16\"×4-11/16\"×2-1/8\" Deep Square Metal Attic J-Box JB-BATH (42.0 cu in) + Wago 221 Lever Connectors",
+      "name_es": "Interruptor Estándar Eaton BR120 20A (#13 en Subtablero Comedor) + Cable 12/2 NM-B Amarillo (#70111) + Caja Metálica Cuadrada Profunda 4-11/16\"×2-1/8\" JB-BATH (42.0 cu in) + Conectores Wago 221",
       "name_ru": "Автомат Eaton BR120 20А (#13 в щите Столовой) + кабель 12/2 NM-B жёлтый (#70111) + глубокая металлическая коробка 4-11/16\"×2-1/8\" JB-BATH (42.0 cu in) + клеммы Wago 221",
       "sku_or_model": "Eaton BR120 + 12/2 Cu NM-B (#70111) + 4-11/16\"×2-1/8\" Deep Metal J-Box (42.0 cu in) + Blank Cover/Ground Screw/NM Clamps + Wago 221-412/413/415 + Rough Boxes (#836205, #1051008, #836204)",
       "qty_net": "1 breaker + 135.9 ft 12/2 + 1× 4-11/16\" Metal J-Box + 21 Wago 221 (9× 412, 6× 413, 6× 415)",
@@ -2547,6 +2585,20 @@
       "notes_en": "Locked by Tisa (2026-11-30): Mount BSW @ 55-13/16\" E (16-5/16\" W of SE) centered over 32-5/8\" 2-bay East pier at 48\" AFF beside East-knob 28\" outward door (West hinges). Switch 1 = BLT ceiling light; Switch 2 = B20 vanity sconces; BFAN powered continuously via V1 GFCI LOAD.",
       "notes_es": "Bloqueado por Tisa: Fijar BSW a 55-13/16\" E (16-5/16\" O de SE) centrado en mocheta Este de 32-5/8\" a 48\" SNPT junto a cerradura Este de puerta abatible 28\" (bisagras Oeste). Apagador 1 = BLT, Apagador 2 = arbotantes B20; BFAN en V1 GFCI LOAD.",
       "notes_ru": "Установить BSW на 48\" AFF в каркасной южной стене (уточнить сторону ручки двери 28\" наружного открывания до крепежа коробки)."
+    },
+    {
+      "id": "MAT-RET-01",
+      "category": "returns_and_holds",
+      "name_en": "RETURN ITEM: Oversized 20\"×32\" Gold Mirrored Medicine Cabinet (Delivered prior check — Too Wide & Tall for 3-Bay West Wall)",
+      "name_es": "DEVOLUCIÓN PENDIENTE: Botiquín Dorado Grande 20\"×32\" (Entregado 17 nov — Excede el Claro del Muro Oeste)",
+      "name_ru": "НА ВОЗВРАТ: Крупный золотой зеркальный шкаф 20\"×32\" (доставлен 17 нояб. — велик по ширине и высоте)",
+      "sku_or_model": "Lowe's #6766937 / LW-JSKJG-YJ-5181GD (Todoist 6hvvm9rx4RGHGrGf)",
+      "qty_net": "1 cabinet to return",
+      "qty_gross": "1 boxed unit on return watch",
+      "status": "return_pending",
+      "notes_en": "Do NOT unbox or mount the oversized 20\"×32\" cabinet; return remains directed but unconfirmed. Verify the return deadline. Replacement not selected; the Ebern 15.75\"×23.62\"×3.54\" (B19) is only the Rev R3 candidate, reported at Masonic with transfer/condition unconfirmed.",
+      "notes_es": "NO montar el gabinete grande 20\"×32\"; la devolución sigue indicada, pero no confirmada. Verificar el plazo. Reemplazo no seleccionado; Ebern 15.75\"×23.62\"×3.54\" (B19) es solo el candidato Rev R3, reportado en Masonic, con traslado/estado sin confirmar.",
+      "notes_ru": "НЕ монтировать крупный шкаф 20\"×32\"; возврат предписан, но не подтверждён. Проверить срок возврата. Замена не выбрана; Ebern 15.75\"×23.62\"×3.54\" (B19) — лишь вариант Rev R3, по сообщению находящийся в Masonic; перенос/состояние не подтверждены."
     },
     {
       "id": "MAT-RET-02",
@@ -2704,9 +2756,9 @@
             "h": 27.125
           },
           "alignment_note": {
-            "en": "Interior stiles land directly beneath 14.88\" & 30.63\" B19 cabinet edges; center bay open behind pedestal; side bays center under Evelien sconces.",
-            "es": "Montantes interiores bajan bajo bordes 14.88\" y 30.63\" del botiquín B19; tablero central libre tras pedestal; laterales bajo arbotantes.",
-            "ru": "Внутренние стойки точно под краями шкафа B19 (14.88\" и 30.63\"); средняя секция открыта за пьедесталом; боковые — под бра."
+            "en": "Interior stiles land directly beneath 14.88\" & 30.63\" B19 cabinet edges; center bay open behind pedestal; side bays center under Evelien sconces. Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports.",
+            "es": "Montantes interiores bajan bajo bordes 14.88\" y 30.63\" del botiquín B19; tablero central libre tras pedestal; laterales bajo arbotantes. La disposición que depende del botiquín es referencia del candidato Rev R3; comprobarla después de elegir el reemplazo, antes de cortar o fijar sus soportes.",
+            "ru": "Внутренние стойки точно под краями шкафа B19 (14.88\" и 30.63\"); средняя секция открыта за пьедесталом; боковые — под бра. Привязки, зависящие от шкафа, относятся к варианту Rev R3; после выбора замены проверить их до резки или закрепления его опор."
           }
         },
         {
@@ -2819,21 +2871,13 @@
     }
   },
   "electrical_circuit_13": {
-    "panel": "Subpanel (Eaton BRP20L125G, 20 Spaces @ Whole-Unit X=147\", Y=213.75\")",
+    "panel": "Dining Subpanel (Eaton BRP20L125G, 20 Spaces @ Whole-Unit X=147\", Y=213.75\")",
     "space": 13,
     "circuit_id": "C13",
     "architecture": "Rev R9 Option 2 Wall-Reset Hybrid (Zero Double-GFCI)",
     "breaker": "Eaton BR120 (20A 1-Pole Standard Thermal-Magnetic — AFCI-Exempt per 2025 CEC 210.12(B))",
-    "cable": "100% 12/2 Cu NM-B Yellow (#70111 · 135.9 ft net / 157 ft gross +15%; single-bathroom all-in-one rule per 2025 CEC 210.11(C)(3) Exc.)",
-    "attic_jbox": {
-      "id": "JB-BATH",
-      "whole_unit_x_in": 243.0,
-      "whole_unit_y_in": 44.0,
-      "local_bath_x_in": 36.0,
-      "local_bath_y_in": 44.0,
-      "aff_in": 131.5,
-      "note": "Flagged accessible 4-11/16\"×4-11/16\"×2-1/8\" Deep Square Metal Attic J-Box (42.0 cu in + blank cover + ground screw + NM clamps); feeds V1 GFCI LINE leg (whose LOAD feeds BFAN over tub), separate T1 pre-tile LINE-only leg (split-ready for Spare #19 dedicated bidet), and East-pier BSW 2-gang non-dimming ON/OFF switch leg (BLT + B20 sconces)."
-    },
+    "cable": "100% YELLOW 12/2 Cu NM-B (~152 ft net / ~175 ft gross across 7 runs incl. Hallway H1 open-wall drop)",
+    "attic_jbox": "JB-BATH: 4-11/16 in x 4-11/16 in x 2-1/8 in deep square metal box (42.0 cu in, CEC 314.16 PASS: 5x 12/2 = 25.31 / 42.0 cu in, 16.69 cu in spare) @ 36 in E x 44 in S w/ external 3/8 in NM clamps, blank cover, ground-screw pigtail, and 4x Wago 221-415 + 6 in #12 bare jumper (1x 221-415 for 5 Blacks, 1x 221-415 for 5 Whites, 2x 221-415 linked by 6 in #12 bare jumper for 5 cable grounds + 1 box ground pigtail = 6 grounds)",
     "devices": [
       {
         "id": "BFAN",
@@ -2943,9 +2987,9 @@
         "plot_on_e01": true,
         "provenance": "owner-locked (Rev R3 B20 + u4-auto-1796005338601)",
         "wiring_note": {
-          "en": "North/Right sconce when facing West sink wall (38\" from SW casing, 65\" AFF center, 4-7/8\" reveal to B19).",
-          "es": "Arbotante derecho mirando al muro Oeste (a 38\" de chambrana SO, centro a 65\" SNPT, 4-7/8\" libre a B19).",
-          "ru": "Правое бра при взгляде на западную стену (38\" от наличника ЮЗ, центр 65\" AFF, 4-7/8\" от шкафа B19)."
+          "en": "North/Right sconce when facing West sink wall (38\" from SW casing, 65\" AFF center, 4-7/8\" reveal to B19). Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports.",
+          "es": "Arbotante derecho mirando al muro Oeste (a 38\" de chambrana SO, centro a 65\" SNPT, 4-7/8\" libre a B19). La disposición que depende del botiquín es referencia del candidato Rev R3; comprobarla después de elegir el reemplazo, antes de cortar o fijar sus soportes.",
+          "ru": "Правое бра при взгляде на западную стену (38\" от наличника ЮЗ, центр 65\" AFF, 4-7/8\" от шкафа B19). Привязки, зависящие от шкафа, относятся к варианту Rev R3; после выбора замены проверить их до резки или закрепления его опор."
         }
       },
       {
@@ -2962,12 +3006,58 @@
         "plot_on_e01": true,
         "provenance": "owner-locked (Rev R3 B20 + u4-auto-1796005338601)",
         "wiring_note": {
-          "en": "South/Left sconce when facing West sink wall (7-1/2\" from SW casing, 65\" AFF center, 4-7/8\" reveal to B19).",
-          "es": "Arbotante izquierdo mirando al muro Oeste (a 7-1/2\" de chambrana SO, centro a 65\" SNPT, 4-7/8\" libre a B19).",
-          "ru": "Левое бра при взгляде на западную стену (7-1/2\" от наличника ЮЗ, центр 65\" AFF, 4-7/8\" от шкафа B19)."
+          "en": "South/Left sconce when facing West sink wall (7-1/2\" from SW casing, 65\" AFF center, 4-7/8\" reveal to B19). Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports.",
+          "es": "Arbotante izquierdo mirando al muro Oeste (a 7-1/2\" de chambrana SO, centro a 65\" SNPT, 4-7/8\" libre a B19). La disposición que depende del botiquín es referencia del candidato Rev R3; comprobarla después de elegir el reemplazo, antes de cortar o fijar sus soportes.",
+          "ru": "Левое бра при взгляде на западную стену (7-1/2\" от наличника ЮЗ, центр 65\" AFF, 4-7/8\" от шкафа B19). Привязки, зависящие от шкафа, относятся к варианту Rev R3; после выбора замены проверить их до резки или закрепления его опор."
+        }
+      },
+      {
+        "id": "H1",
+        "type": "hallway_horizontal_receptacle_20a_open_bath_wall_face_l",
+        "model": "20A-Rated Feed-Through Plain White TR Decorator Duplex (Horizontal Plate)",
+        "room": "hallway",
+        "wall": "south_hallway_face_l",
+        "local_bath_x_in": 52.0,
+        "local_bath_y_in": 86.625,
+        "whole_unit_x_in": 259.0,
+        "whole_unit_y_in": 88.0,
+        "aff_in": 4.75,
+        "orientation": "horizontal",
+        "station_in": null,
+        "station_blank": "____\"",
+        "station_status": "OPEN — write-in tape blank ____ in on Hallway Face L (pier L-P2 between Bathroom Door A and Laundry Murphy Door B recommended [RUL-20261207-36])",
+        "plot_on_be01": true,
+        "plot_on_be04": true,
+        "ruling": "Owner rulings [RUL-20261207-03, -36, -38, -40]: Hallway H1 horizontal IN the unset 9-1/2 in hallway baseboard [RUL-20261207-48] on hallway side of still-open Bathroom wall, run to JB-BATH on shared Bathroom circuit #13 BEFORE closing Bathroom wall",
+        "wiring_note": {
+          "en": "SEQUENCING GATE [RUL-20261207-36, -38]: Mount horizontal 1-gang deep box IN the unset 9-1/2 in hallway baseboard (nominal ~4-3/4 in AFF center; wood sealed [RUL-20261207-48]) on Hallway Face L (pier L-P2 rec., tape station OPEN ____ in) and pull ~16 ft YELLOW 12/2 straight up through open Bathroom wall framing to Attic JB-BATH BEFORE closing Bathroom wall. Three neutral electrician flags apply (CEC 210.11(C)(3) vs 210.52(H), CEC 210.12(A) AFCI, LINE vs LOAD GFCI).",
+          "es": "COMPUERTA DE SECUENCIA [RUL-20261207-36, -38]: Montar caja profunda 1-gang horizontal en franja de 4 pulg. (9-1/2 a 13-1/2 pulg. SNPT) sobre rodapié de pino de 9-1/2 pulg. en Cara L del Pasillo (paño L-P2 rec., estación ABIERTA ____ pulg.) y subir ~16 pies de AMARILLO 12/2 por el muro abierto hasta JB-BATH ANTES de cerrar el muro del Baño. Aplican 3 notas para confirmación del electricista.",
+          "ru": "ДО ЗАШИВКИ СТЕНЫ ВАННОЙ [RUL-20261207-36, -38]: Установить глубокую горизонтальную коробку H1 В неустановленном плинтусе коридора 9-1/2\" (центр ~4-3/4\" AFF [RUL-20261207-48]) со стороны коридора Face L (простенок L-P2 рек., привязка ОТКРЫТА ____\") и поднять ~16 фут. YELLOW 12/2 по открытому каркасу в JB-BATH. Три пункта на проверку электрику."
         }
       }
-    ]
+    ],
+    "electrician_flags": [
+      {
+        "id": "flag_cec_210_11_c_3_vs_210_52_h",
+        "en": "Electrician to confirm: a 20A bathroom receptacle circuit (CEC 210.11(C)(3)) normally serves only that bathroom; a hallway over 10 ft requires a receptacle (CEC 210.52(H)), so if #13 is refused H1 is re-fed from a room circuit (#10), never dropped.",
+        "es": "Electricista por confirmar: un circuito de contactos de baño de 20A (CEC 210.11(C)(3)) normalmente sirve solo a ese baño; un pasillo mayor a 10 pies requiere contacto (CEC 210.52(H)), por lo que si se rechaza en #13, H1 se realimenta de un circuito de cuartos (#10), nunca se elimina."
+      },
+      {
+        "id": "flag_cec_210_12_a_afci",
+        "en": "Electrician to confirm: AFCI protection requirement (CEC 210.12(A)) for hallway outlet H1 if served by #13 (BR120 vs BRN120AFCS).",
+        "es": "Electricista por confirmar: requisito de protección AFCI (CEC 210.12(A)) para el contacto de pasillo H1 si se alimenta de #13 (BR120 vs BRN120AFCS)."
+      },
+      {
+        "id": "flag_h1_gfci_line_vs_load",
+        "en": "Electrician to confirm: LINE vs LOAD GFCI protection tie-in for H1 (JB-BATH direct + local/upstream GFCI vs V1/T1).",
+        "es": "Electricista por confirmar: conexión de protección GFCI LINE vs LOAD para H1 (directo desde JB-BATH + GFCI local/aguas arriba vs V1/T1)."
+      }
+    ],
+    "h1_open_wall_sequencing_gate": {
+      "ruling": "RUL-20261207-36; RUL-20261207-38; RUL-20261207-40",
+      "en": "SEQUENCING GATE BEFORE CLOSING BATHROOM WALL: Install horizontal H1 box IN the unset 9-1/2 in hallway baseboard (wood sealed [RUL-20261207-48]) on the hallway side of the still-open Bathroom wall (Face L / pier L-P2 rec., station OPEN ____ in) and run ~16 ft YELLOW 12/2 straight up through open studs to Attic JB-BATH before drywall or wainscot closes the wall.",
+      "es": "COMPUERTA DE SECUENCIA ANTES DE CERRAR EL MURO DEL BAÑO: Instalar caja horizontal H1 DENTRO del rodapié de pasillo aún no instalado de 9-1/2 pulg. (madera sellada [RUL-20261207-48]) en el lado pasillo del muro aún abierto del Baño (Cara L / paño L-P2 rec., estación ABIERTA ____ pulg.) y subir ~16 pies de AMARILLO 12/2 directo por los postes abiertos hasta JB-BATH antes de cerrar con tablaroca o lambrín."
+    }
   },
   "actionable_shop_schedules": {
     "wainscot_18_stick_cut_list": {
@@ -3431,7 +3521,7 @@
         "station_in": "x_elev = 14.88\"..30.63\" (CL = 22.75\", y_plan = 57.75\")",
         "aff_in": "48.0\"..75.0\" (cabinet 50.0\"..73.62\")",
         "spec": "Solid flat 2×6 wood blocking flush behind 1/2\" Mold Guard",
-        "rule": "Surface-mount ONLY — never cut/recess studs"
+        "rule": "Surface-mount ONLY — never cut/recess studs; Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports."
       },
       {
         "id": "BLK-PED-SINK",
@@ -3527,7 +3617,7 @@
         "station_in": "x_elev = 38.0\" (local y = 44.5\", x = 0.0\")",
         "aff_in": "65.0\" AFF center (57\"..73\" bar)",
         "spec": "Round/pancake sconce box",
-        "rule": "Right/North Evelien sconce (4-7/8\" reveal to B19)"
+        "rule": "Right/North Evelien sconce (4-7/8\" reveal to B19); Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports."
       },
       {
         "id": "ELC-B20-R",
@@ -3535,11 +3625,47 @@
         "station_in": "x_elev = 7.5\" (local y = 71.0\", x = 0.0\")",
         "aff_in": "65.0\" AFF center (57\"..73\" bar)",
         "spec": "Round/pancake sconce box",
-        "rule": "Left/South Evelien sconce (4-7/8\" reveal to B19)"
+        "rule": "Left/South Evelien sconce (4-7/8\" reveal to B19); Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports."
       }
     ]
   },
   "steps_8_phase": [
+    {
+      "phase": 1,
+      "id": "PHASE-01-STAGING-RETURNS-FIT",
+      "title_en": "Phase 1 — Staging, Stock Count, Oversized Cabinet Return & 3 Fit Checks",
+      "title_es": "Fase 1 — Conteo en Obra, Devolución de Botiquín Grande y 3 Pruebas de Ajuste",
+      "title_ru": "Этап 1 — Ревизия материалов, возврат крупного шкафа и 3 примерки на месте",
+      "owner": "Pre-work check",
+      "todoist_ids": [
+        "6hvvm9rx4RGHGrGf",
+        "6hvmgmwXPqRGRfXf",
+        "6hvvhq7mHF83Qwc7",
+        "6hvRcQ4pXWvFq8r7",
+        "6j4MfhQpv35CcJC7"
+      ],
+      "active_blocker": "None — immediate prerequisite for ordering remaining bullnose, grouts & Rev R3/R4 fixtures",
+      "steps_en": [
+        "Count physical cartons of AO 0025 3×6 tile (36MOD1P4) against the 5-box takeoff, unbox/inspect Halo 34\"×58.25\" glass screen (#3636015) & DeerValley 10\" toilet (DV-1F52636R / #7848630), and check 10\" closet flange + 3×12 floor bullnose (#5005577887) stock.",
+        "Keep oversized 20\"×32\" gold cabinet (Lowe's #6766937) boxed and return within window; procure #93 Warm Gray (#672472) & #77 Frost grouts/silicones, 46 straight 2×6 bullnose + 2 corners, 2× 24×48 niche slabs, B20 sconces (W009505111 + #5013822141). Cabinet replacement not selected; do not procure B19. The Wayfair candidate is reported at Masonic; transfer/condition unconfirmed.",
+        "Test owned pedestal sink (~24\"×18\") over copper/waste stubs from SW doorway finished-edge datum, confirm 28\" outward-swing door hinge side in hallway, and blue-tape B19 (15.75\"×23.62\") + B20 sconces at West CL = 22-3/4\". Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports."
+      ],
+      "steps_es": [
+        "Contar cajas físicas de azulejo AO 0025 3×6 (36MOD1P4) contra las 5 requeridas, revisar mampara Halo 34\"×58.25\" (#3636015) e inodoro DeerValley 10\" (#7848630), y verificar brida sanitaria y zoclo 3×12 (#5005577887) en obra.",
+        "Mantener empacado el botiquín grande 20\"×32\" (Lowe's #6766937) para devolución; adquirir boquillas/silicones #93 Warm Gray (#672472) y #77 Frost, 46 bullnose 2×6 + 2 esquinas, 2 placas 24×48 para nichos y arbotantes B20. Reemplazo del botiquín no seleccionado; no comprar B19. El candidato Wayfair se reporta en Masonic; traslado/estado sin confirmar.",
+        "Presentar el pedestal propio (~24\"×18\") sobre tuberías de cobre/desagüe desde el borde terminado de puerta, definir bisagras de la puerta abatible de 28\" y marcar con cinta azul B19 + B20 en eje Oeste CL = 22-3/4\". La disposición que depende del botiquín es referencia del candidato Rev R3; comprobarla después de elegir el reemplazo, antes de cortar o fijar sus soportes."
+      ],
+      "steps_ru": [
+        "Пересчитать коробки плитки AO 0025 3×6 (норма 5 коробок), осмотреть шторку Halo 34\"×58.25\" (#3636015) и унитаз DeerValley 10\" (#7848630), проверить наличие фланца и плинтуса 3×12 (#5005577887).",
+        "Вернуть крупный шкаф 20\"×32\" (Lowe's #6766937); закупить затирки/силиконы #93 Warm Gray и #77 Frost, 46 бордюров 2×6 + 2 угла, 2 плиты 24×48 для ниш, бра B20. Замена шкафа не выбрана; B19 не покупать. Вариант Wayfair, по сообщению, находится в Masonic; перенос/состояние не подтверждены.",
+        "Примерить имеющийся пьедестал (~24\"×18\") по трубам, определить сторону петель двери 28\" наружного открывания и разметить скотчем B19 + B20 по оси CL = 22-3/4\". Привязки, зависящие от шкафа, относятся к варианту Rev R3; после выбора замены проверить их до резки или закрепления его опор."
+      ],
+      "verification_photo_gate": {
+        "en": "@verification-photo: Upload 3 tape-in-frame photos showing (1) copper/waste centers vs. pedestal shroud, (2) 28\" outward door swing + toilet clearance, and (3) West CL=22-3/4\" blue-tape mockup.",
+        "es": "@verification-photo: Subir 3 fotos con cinta métrica: (1) centros de cobre/desagüe vs. pedestal, (2) abatimiento de puerta 28\" y (3) cinta azul en eje Oeste CL=22-3/4\".",
+        "ru": "@verification-photo: 3 фото с рулеткой: (1) центры труб относительно пьедестала, (2) открывание двери 28\" и (3) разметка скотчем оси Запада CL=22-3/4\"."
+      }
+    },
     {
       "phase": 2,
       "id": "PHASE-02-FRAMING-ROUGHIN-CIRCUIT13",
@@ -3557,17 +3683,17 @@
       ],
       "active_blocker": "Mount South BSW 2-gang on East 32-5/8\" pier @ 55-13/16\" E / 48\" AFF (West door hinges / East knob); pull T1 leg before East wall tile",
       "steps_en": [
-        "Frame South entry wall as standard 2×4 studs for the 28\"×1-3/8\" outward-swing door (retire pocket track), verify screwed J-01 toilet furring strips (12\" bare -> 10\" finished rough-in), and install solid 2×6 blocking for B19 cabinet (48\"–75\" AFF), Halo glass screen (y=32\") & pedestal.",
-        "Mount accessible 4-11/16\"×2-1/8\" Metal JB-BATH (42 cu in) in attic and pull 100% 12/2 Yellow Romex (#13) to all 7 points: BFAN @ (12.5\", 15.0\"), BLT @ (36.06\", 45.0\"), BSW 2-gang @ 48\" AFF South wall, B20-L/R @ 65\" AFF West wall (x_elev=7.5\" & 38\"), V1 @ 48\" AFF West, and dedicated pre-tile 12/2 leg to vertical T1 @ 13\" AFF East (y=73-7/16\" >36\" tub); coil homerun at Subpanel.",
+        "Frame South entry wall as standard 2×4 studs for the 28\"×1-3/8\" outward-swing door (retire pocket track), verify screwed J-01 toilet furring strips (12\" bare -> 10\" finished rough-in), and install solid 2×6 blocking for B19 cabinet (48\"–75\" AFF), Halo glass screen (y=32\") & pedestal. Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports.",
+        "Mount accessible 4-11/16\"×2-1/8\" Metal JB-BATH (42 cu in) in attic and pull 100% 12/2 Yellow Romex (#13) to all 7 points: BFAN @ (12.5\", 15.0\"), BLT @ (36.06\", 45.0\"), BSW 2-gang @ 48\" AFF South wall, B20-L/R @ 65\" AFF West wall (x_elev=7.5\" & 38\"), V1 @ 48\" AFF West, and dedicated pre-tile 12/2 leg to vertical T1 @ 13\" AFF East (y=73-7/16\" >36\" tub); coil homerun at Dining Subpanel.",
         "Verify Delta Arcadia 144892-CZ-HS shower valve depth against finished tile plane and document tub support + leak-free supply/waste joints."
       ],
       "steps_es": [
-        "Armar muro Sur con montantes estándar 2×4 para puerta abatible de 28\", verificar tiras atornilladas J-01 (12\" rústico -> 10\" terminado) y colocar refuerzos sólidos 2×6 para botiquín B19 (48\"–75\"), mampara Halo (y=32\") y pedestal.",
+        "Armar muro Sur con montantes estándar 2×4 para puerta abatible de 28\", verificar tiras atornilladas J-01 (12\" rústico -> 10\" terminado) y colocar refuerzos sólidos 2×6 para botiquín B19 (48\"–75\"), mampara Halo (y=32\") y pedestal. La disposición que depende del botiquín es referencia del candidato Rev R3; comprobarla después de elegir el reemplazo, antes de cortar o fijar sus soportes.",
         "Montar caja accesible JB-BATH (4-11/16\"×2-1/8\" Metal 42 cu in) en ático y tender 100% cable 12/2 amarillo (#13) a los 7 puntos: extractor BFAN en (12.5\", 15.0\"), luz techo BLT, caja doble BSW a 48\" SNPT, arbotantes B20-L/R a 65\" SNPT, V1 a 48\" SNPT y ramal 12/2 propio a T1 vertical a 13\" SNPT (y=73-7/16\" >36\" tina).",
         "Confirmar profundidad de válvula Delta Arcadia 144892-CZ-HS respecto al paño de azulejo terminado y verificar soportes de tina sin fugas."
       ],
       "steps_ru": [
-        "Собрать стандартный каркас 2×4 южной стены под дверь 28\", проверить обрешётку J-01 (12\" -> 10\") и поставить закладные 2×6 под шкаф B19 (48\"–75\"), шторку Halo (y=32\") и раковину.",
+        "Собрать стандартный каркас 2×4 южной стены под дверь 28\", проверить обрешётку J-01 (12\" -> 10\") и поставить закладные 2×6 под шкаф B19 (48\"–75\"), шторку Halo (y=32\") и раковину. Привязки, зависящие от шкафа, относятся к варианту Rev R3; после выбора замены проверить их до резки или закрепления его опор.",
         "Установить доступную коробку JB-BATH (4-11/16\"×2-1/8\" Metal 42 cu in) на чердаке и развести кабель 12/2 (#13) на все 7 точек: BFAN (12.5\", 15.0\"), BLT (36.06\", 45.0\"), BSW на 48\" AFF, бра B20-L/R на 65\" AFF, V1 на 48\" AFF и отдельную ветку 12/2 к T1 на 13\" AFF (y=73-7/16\" >36\" от ванны).",
         "Проверить вылет корпуса смесителя Delta Arcadia 144892-CZ-HS под чистовую плитку и опоры ванны."
       ],
@@ -3760,20 +3886,20 @@
         "6hvvm9rx4RGHGrGf",
         "6hvRcQ4pXWvFq8r7"
       ],
-      "active_blocker": "Energize #13 (BR120) only after Subpanel feeder/panel inspection & hold release",
+      "active_blocker": "Energize #13 (BR120) only after Dining Subpanel feeder/panel inspection & hold release",
       "steps_en": [
         "Terminate T1 (13\" AFF East) 20A Slim TR GFCI on LINE-only (LOAD taped) and V1 (48\" AFF West) LINE from JB-BATH with LOAD feeding BFAN over tub ONLY; mount B20-L & B20-R Evelien sconces (@ 65\" AFF), BLT main ceiling light, BFAN WhisperSense grille, and East-pier BSW 2-gang (55-13/16\" E, 48\" AFF: Sw 1 = BLT, Sw 2 = B20).",
-        "Surface-mount Ebern Baroque Gold 15.75\"×23.62\"×3.54\" cabinet (B19, W117828521) into West 2×6 blocking at CL = 22-3/4\" (50\"–73.62\" AFF over interior stiles), mount Eldren ELD64-CZ 4-pc hardware (#5452209), and hang the 28\"×1-3/8\" outward-swing hallway door.",
-        "Land #13 12/2 homerun on Eaton BR120 (20A) in Subpanel (leaving labeled T1 split-ready leg in JB-BATH for Spare #19). Press TEST/RESET on BOTH V1 and T1 while lights & fan are ON — proving lights & fan stay ON when either GFCI trips — and upload closeout photos to to-triage/ -> STATUS-NOW.md."
+        "Cabinet replacement not selected: hold B19 mounting until selection and fit/support checks. Retain Rev R3 candidate geometry (15.75\"×23.62\"×3.54\", West CL = 22-3/4\", 50\"–73.62\" AFF) for recheck only; surface-mount on verified solid blocking. Mount Eldren ELD64-CZ 4-pc hardware (#5452209), and hang the 28\"×1-3/8\" outward-swing hallway door subject to their existing checks.",
+        "Land #13 12/2 homerun on Eaton BR120 (20A) in Dining Subpanel (leaving labeled T1 split-ready leg in JB-BATH for Spare #19). Press TEST/RESET on BOTH V1 and T1 while lights & fan are ON — proving lights & fan stay ON when either GFCI trips — and upload closeout photos to to-triage/ -> STATUS-NOW.md."
       ],
       "steps_es": [
         "Conectar los GFCI delgados de 20A V1 (48\" Oeste) y T1 (13\" Este) estrictamente en terminales LINE (LOAD encintado), montar arbotantes Evelien B20-L y B20-R (65\" SNPT con 4 focos T10 2700K #5013822141), luz BLT, rejilla BFAN y apagador doble BSW.",
-        "Montar sobrepuesto el botiquín dorado Ebern 15.75\"×23.62\"×3.54\" (B19, W117828521) al refuerzo 2×6 en CL = 22-3/4\" (50\"–73.62\" SNPT sobre los montantes interiores), instalar juego Eldren ELD64-CZ (#5452209) y colgar la puerta abatible de 28\".",
-        "Conectar #13 al interruptor Eaton BR120 (20A) en el Subtablero (dejando identificado el ramal de T1 en JB-BATH para Reserva #19). Presionar TEST/RESET en V1 y T1 con luces encendidas — comprobando que luces y extractor NO se apagan — y subir fotos finales a to-triage/ -> STATUS-NOW.md."
+        "Reemplazo del botiquín no seleccionado: no montar B19 hasta elegirlo y comprobar ajuste/soporte. Conservar solo como referencia a revisar las medidas Rev R3 (15.75\"×23.62\"×3.54\", CL Oeste = 22-3/4\", 50\"–73.62\" SNPT); montaje sobrepuesto en refuerzo sólido comprobado. Instalar juego Eldren ELD64-CZ (#5452209) y puerta abatible de 28\", sujetos a sus comprobaciones existentes.",
+        "Conectar #13 al interruptor Eaton BR120 (20A) en el Subtablero Comedor (dejando identificado el ramal de T1 en JB-BATH para Reserva #19). Presionar TEST/RESET en V1 y T1 con luces encendidas — comprobando que luces y extractor NO se apagan — y subir fotos finales a to-triage/ -> STATUS-NOW.md."
       ],
       "steps_ru": [
         "Подключить узкие розетки УЗО 20А V1 (48\" Запад) и T1 (13\" Восток) строго на клеммы LINE (LOAD изолировать), установить бра Evelien B20-L и B20-R (65\" AFF с 4 лампами T10 2700K #5013822141), свет BLT, решётку BFAN и выключатель BSW.",
-        "Навесить накладной шкаф Ebern 15.75\"×23.62\"×3.54\" (B19, W117828521) в закладную 2×6 на 50\"–73.62\" AFF строго над внутренними стойками, смонтировать аксессуары Eldren ELD64-CZ (#5452209) и навесить дверь 28\" наружного открывания.",
+        "Замена шкафа не выбрана: B19 не монтировать до выбора и проверки посадки/опоры. Размеры варианта Rev R3 (15.75\"×23.62\"×3.54\", 50\"–73.62\" AFF над внутренними стойками) сохранить только для повторной проверки; накладной монтаж на проверенную прочную закладную. Установить аксессуары Eldren ELD64-CZ (#5452209) и дверь 28\" наружного открывания с соблюдением их действующих проверок.",
         "Подключить линию #13 на автомат Eaton BR120 (20А) в щите Столовой (ветка T1 в JB-BATH подписана под Резерв #19). Нажать TEST/RESET на V1 и T1 при включённом свете — убедиться, что свет и вытяжка НЕ гаснут — и загрузить финальные фото в to-triage/ -> STATUS-NOW.md."
       ],
       "verification_photo_gate": {
@@ -3962,7 +4088,7 @@
         "stage": 4,
         "title_en": "Stage 4 — Dry #77 Silicone, 18-Stick 43 in Wainscot & Final Trim",
         "title_es": "Etapa 4 — Silicón #77 en Seco, Lambrín 43 pulg. (18 Tiras) y Muebles",
-        "summary_en": "Grout walls #77 Frost, cure 24–48h -> 100% silicone corners, shoot 3 blue-tape span photos, build uniform-thickness 3-bay 43 in wainscot on 1/8 in shims, and mount pedestal, toilet, surface B19 mirror, 2x B20 sconces, and V1/T1 LINE GFCIs."
+        "summary_en": "Grout walls #77 Frost, cure 24–48h -> 100% silicone corners, shoot 3 blue-tape span photos, build uniform-thickness 3-bay 43 in wainscot on 1/8 in shims, and mount pedestal, toilet, surface B19 only after replacement selection and fit/support recheck, 2x B20 sconces, and V1/T1 LINE GFCIs."
       }
     ],
     "planned_wire_routes_circuit_13": [
@@ -4390,6 +4516,47 @@
       "from_node": "Bath Attic J-Box (#13)",
       "to_node": "R1",
       "wall_id": "west"
+    },
+    {
+      "leg": "H1-HALLWAY-OPEN-BATH-WALL",
+      "wire": "12/2 NM-B Yellow (Hallway Face L horizontal in unset 9-1/2\" hallway baseboard [RUL-20261207-48] -> straight up open Bath wall to JB-BATH BEFORE wall closes)",
+      "local_bath_waypoints_in": [
+        [
+          36.0,
+          44.0
+        ],
+        [
+          52.0,
+          44.0
+        ],
+        [
+          52.0,
+          86.625
+        ]
+      ],
+      "unit_waypoints_in": [
+        [
+          243.0,
+          68.0
+        ],
+        [
+          259.0,
+          68.0
+        ],
+        [
+          259.0,
+          88.0
+        ]
+      ],
+      "wire_gauge_awg": "12/2",
+      "jacket_color": "Yellow",
+      "breaker_amps": 20,
+      "cut_length_ft": 16.0,
+      "box_type": "Deep 1-gang horizontal >=22 cu in",
+      "mud_ring_in": "Plaster/drywall flush on Hallway Face L",
+      "from_node": "Bath Attic J-Box (#13)",
+      "to_node": "H1 Hallway Face L (unset 9-1/2\" hallway baseboard [RUL-20261207-48], station OPEN ____\")",
+      "wall_id": "south"
     }
   ],
   "cold_start_playbook": {
@@ -4852,17 +5019,17 @@
           "en": [
             "Mapei Ultracolor Plus FA #77 Frost + 2 tubes Mapesil T Plus #77 100% Silicone",
             "18 uniform-thickness wainscot sticks (#1–#18) + 10x 96 in #8167/#163 bead sticks + 1/8 in floor shims + oil/shellac primer",
-            "Pedestal sink, toilet, surface B19 mirror (22x30), 2x B20 sconces (65 in), V1/T1 GFCIs, and 28 in door"
+            "Pedestal sink, toilet, surface B19 cabinet only after selection and fit/support recheck, 2x B20 sconces (65 in), V1/T1 GFCIs, and 28 in door"
           ],
           "es": [
             "Boquilla Mapei #77 Frost + 2 tubos silicón 100% Mapesil T Plus #77",
             "18 tiras de espesor uniforme (#1–#18) + 10 molduras #8167/#163 de 96 pulg. + calzas 1/8 pulg. + primario aceite/goma laca",
-            "Lavabo de pedestal, inodoro, espejo superficial B19, 2 arbotantes B20 (65 pulg.), V1/T1 y puerta 28 pulg."
+            "Lavabo de pedestal, inodoro, botiquín sobrepuesto B19 solo después de elegirlo y comprobar ajuste/soporte, 2 arbotantes B20 (65 pulg.), V1/T1 y puerta 28 pulg."
           ],
           "ru": [
             "Затирка Mapei #77 Frost + 2 тубы 100% силикона Mapesil T Plus #77",
             "18 реек единой толщины (#1–#18) + 10 багетов #8167/#163 по 96\" + клинья 1/8\" + грунт для торцов",
-            "Раковина-пьедестал, унитаз, накладное зеркало B19, 2 бра B20 (65\"), V1/T1 и дверь 28\""
+            "Раковина-пьедестал, унитаз, накладной шкаф B19 только после выбора и проверки посадки/опоры, 2 бра B20 (65\"), V1/T1 и дверь 28\""
           ]
         },
         "actions": [
@@ -4883,9 +5050,9 @@
           {
             "id": "ba-s5-c3",
             "focus": "V1",
-            "en": "Install pedestal sink, toilet, surface B19 mirror, 2x B20 sconces (65 in), 28 in door, and test V1/T1 LINE-only GFCIs.",
-            "es": "Instalar lavabo pedestal, inodoro, espejo superficial B19, 2 arbotantes B20 (65 pulg.), puerta 28 pulg. y probar GFCI V1/T1.",
-            "ru": "Смонтировать пьедестал, унитаз, накладное зеркало B19, 2 бра B20 (65\"), дверь 28\" и проверить тест УЗО V1/T1."
+            "en": "Install pedestal sink, toilet, surface B19 only after replacement selection and fit/support recheck, 2x B20 sconces (65 in), 28 in door, and test V1/T1 LINE-only GFCIs.",
+            "es": "Instalar lavabo pedestal, inodoro, botiquín sobrepuesto B19 solo después de elegirlo y comprobar ajuste/soporte, 2 arbotantes B20 (65 pulg.), puerta 28 pulg. y probar GFCI V1/T1.",
+            "ru": "Смонтировать пьедестал, унитаз, накладной шкаф B19 только после выбора и проверки посадки/опоры, 2 бра B20 (65\"), дверь 28\" и проверить тест УЗО V1/T1."
           }
         ],
         "guard": {
@@ -4926,9 +5093,9 @@
           {
             "id": "ba-s5-c3",
             "focus": "V1",
-            "en": "Install pedestal sink, toilet, surface B19 mirror, 2x B20 sconces (65 in), 28 in door, and test V1/T1 LINE-only GFCIs.",
-            "es": "Instalar lavabo pedestal, inodoro, espejo superficial B19, 2 arbotantes B20 (65 pulg.), puerta 28 pulg. y probar GFCI V1/T1.",
-            "ru": "Смонтировать пьедестал, унитаз, накладное зеркало B19, 2 бра B20 (65\"), дверь 28\" и проверить тест УЗО V1/T1."
+            "en": "Install pedestal sink, toilet, surface B19 only after replacement selection and fit/support recheck, 2x B20 sconces (65 in), 28 in door, and test V1/T1 LINE-only GFCIs.",
+            "es": "Instalar lavabo pedestal, inodoro, botiquín sobrepuesto B19 solo después de elegirlo y comprobar ajuste/soporte, 2 arbotantes B20 (65 pulg.), puerta 28 pulg. y probar GFCI V1/T1.",
+            "ru": "Смонтировать пьедестал, унитаз, накладной шкаф B19 только после выбора и проверки посадки/опоры, 2 бра B20 (65\"), дверь 28\" и проверить тест УЗО V1/T1."
           }
         ]
       }
@@ -4937,50 +5104,238 @@
     "where_to_start_es": "Iniciar en fase previa (oficio asignado): instalar ventana esmerilada + chambrana pino 1x6 (cero azulejo ahí), tender 7 bajadas #13 12/2 (incl. T1 pre-azulejo) y aprobar foto de impermeabilizante seco ANTES del fase de azulejo condicional."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
+    "status_now_watermark": "2026-12-07 20:22 PT",
+    "status_now_sha256": "f490b6d5f7a4",
+    "status_now_sha256_12": "f490b6d5f7a4",
     "this_week_crew_owner": "Window & casing waterproofing -> Circuit #13 12/2 rough-in -> Floor grout & 3x6 wall tile -> 43-in 3-bay wainscot",
     "installed_on_site": [
+      "**Stage surface-mount medicine cabinet & bathroom fixtures + verify toilet flange (card checked off Dec 1, a valid human completion; current card state is on the card):** still…",
       "Demolition and new plumbing rough-in recorded complete",
       "Old electric wall heater removed",
       "Fan duct run recorded complete",
       "Tub set and framed",
       "Schluter floor waterproofing recorded complete",
       "Calacatta Gem floor and Champagne Bronze valve selected; wall product still needs source reconciliation",
-      "Tub and valve leak-tested with no leaks reported by Tisa and John",
-      "Finish the bathroom window sill and casing framing before adjacent board (completed in field debrief)",
-      "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door**",
+      "Tub and valve leak-tested with no leaks reported by Tisa and John on November 9",
+      "Finish the bathroom window sill and casing framing before adjacent board (completed Nov 10 per Nov 11 day debrief & John Speer Todoist completion)",
+      "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door** (verify hinge swing/hallway clearance on site…",
       "**Reconciled Bathroom Tile & Bullnose Takeoff (`2026-11-29`, `#plan:bathroom-tile`):** `54.4 sq ft` net / `62.5 sq ft` gross (`+15%`), `500 pcs` = `5 boxes` American Olean Ice…",
-      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
-      "Towel-bar blocking reported installed in bathroom (prior check live debrief with John)"
+      "Nov 19 PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
+      "Towel-bar blocking reported installed in bathroom (Nov 19 live debrief with John)"
     ],
-    "verified_installed": [
+    "reported_installed": [
+      "**Stage surface-mount medicine cabinet & bathroom fixtures + verify toilet flange (card checked off Dec 1, a valid human completion; current card state is on the card):** still…",
       "Demolition and new plumbing rough-in recorded complete",
       "Old electric wall heater removed",
       "Fan duct run recorded complete",
       "Tub set and framed",
       "Schluter floor waterproofing recorded complete",
       "Calacatta Gem floor and Champagne Bronze valve selected; wall product still needs source reconciliation",
-      "Tub and valve leak-tested with no leaks reported by Tisa and John",
-      "Finish the bathroom window sill and casing framing before adjacent board (completed in field debrief)",
-      "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door**",
+      "Tub and valve leak-tested with no leaks reported by Tisa and John on November 9",
+      "Finish the bathroom window sill and casing framing before adjacent board (completed Nov 10 per Nov 11 day debrief & John Speer Todoist completion)",
+      "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door** (verify hinge swing/hallway clearance on site…",
       "**Reconciled Bathroom Tile & Bullnose Takeoff (`2026-11-29`, `#plan:bathroom-tile`):** `54.4 sq ft` net / `62.5 sq ft` gross (`+15%`), `500 pcs` = `5 boxes` American Olean Ice…",
-      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
-      "Towel-bar blocking reported installed in bathroom (prior check live debrief with John)"
+      "Nov 19 PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
+      "Towel-bar blocking reported installed in bathroom (Nov 19 live debrief with John)"
+    ],
+    "verified_installed": [],
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "hold-window-casing",
+        "text": "HOLD 1 — Window & Solid Casing Prerequisite Before Wall Tile: Replace bathroom window + solid primed pine 1×6 casing & 43\" sill tied into waterproofing BEFORE assigned installer sets 3×6 wall tile (zero tile in window-casing zone).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:bathroom/bathroom-plan-data.json"
+        ],
+        "plan_ids": [
+          "bathroom/bathroom-plan-data.json"
+        ],
+        "task_refs": [
+          "6hvWCPfW9mVgH3Gf",
+          "6j3j3pQ9cxVj3xP7"
+        ],
+        "translations": [
+          "es",
+          "ru"
+        ]
+      },
+      {
+        "id": "hold-3-tape-checks",
+        "text": "HOLD 2 — 3 Blue-Tape & Span Checks Before Sawing 18 Wainscot Sticks (@verification-photo): (1) East dry span after J-01 10\" toilet furring & 35\" bullnose stop; (2) West (45-1/2\" nom.) & South (32-5/8\" nom.) clear spans after 1×6 casings; (3) Blue-tape West CL=22-3/4\" (15.75\"×23.62\" Gold mirror + 2× 16\"×5\" sconces @ x=7-1/2\" & 38\", 65\" AFF) + 28\" outward door swing. Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports. Photos requested, not required.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:bathroom/bathroom-plan-data.json"
+        ],
+        "plan_ids": [
+          "bathroom/bathroom-plan-data.json"
+        ],
+        "task_refs": [
+          "6hvvmCmm5mWC9gm7",
+          "REQ-20261126-017"
+        ],
+        "translations": [
+          "es",
+          "ru"
+        ]
+      },
+      {
+        "id": "hold-plumbing-flange-return",
+        "text": "HOLD 3 — Flange, Pedestal Pipe Fit & Oversized Cabinet Return: Confirm 10\" rough-in toilet flange stock on site, verify owned pedestal sink conceals copper/waste stubs (before unlocking any shallow 16\"–18\" vanity), and return oversized 20\"×32\" cabinet (#6766937).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:bathroom/bathroom-plan-data.json"
+        ],
+        "plan_ids": [
+          "bathroom/bathroom-plan-data.json"
+        ],
+        "task_refs": [
+          "6hvmgmwXPqRGRfXf",
+          "6hvvhq7mHF83Qwc7",
+          "6hvvm9rx4RGHGrGf"
+        ],
+        "translations": [
+          "es",
+          "ru"
+        ]
+      },
+      {
+        "id": "hold:bathroom:c2308142",
+        "text": "**Pre-Cut Field Gate:** Hold cutting the `18` wainscot sticks until `3` tape checks are verified (photos requested, not required): (1) East dry span after `J-01` `10\"` toilet furring & `35\"` shower bullnose stop; (2) West (`45-1/2\"` nom.) & South (`32-5/8\"` nom.) clear spans after `1×6` doorway/window casing; (3) blue-tape West wall check at `CL = 22-3/4\"` confirming cabinet swing, sconces, and interior stile alignment.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:bathroom:a4b925b8",
+        "text": "**Door Configuration:** Permanently **RETIRE** the bathroom pocket door plan (no longer deferred/on hold). Implement a **standard hinged door that swings outward into the hallway**.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:bathroom:6ec2505e",
+        "text": "**Slab & Framing:** Retain the **`28\" × 1-3/8\"` slab**. Hinges on **West jamb**, knob/latch on **East jamb** (adjacent to the `32-5/8\"` East-pier `BSW` 2-gang switch box; Locked by Tisa 2026-11-30). The south entry wall is now a **standard framed stud assembly** (active switch installation permitted; no pocket-cavity hold).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:bathroom:5c1de06c",
+        "text": "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:bathroom:cdd7b233",
+        "text": "**Dec 3 field report (John, Dec 3 debrief; reported, not field-verified; Doc filed Dec 4):** floor grouted (grout color/product, joint-width check, bullnose base, caulk/seal and protection not stated); some drywall hung (which walls or ceiling not stated); parts gathered to plumb the fixtures (which fixtures not stated); crew working on finishing the Bondo on the trim (which trim not stated). The close-in hold above and the pre-tile gates stay: the sink plumbing wall and unresolved electrical cavities stay open until John confirms rough-in, blocking, nail plates, leak tests and required inspections (`6hvvhhRfPwrvVWm7`, `6j6mw27fj7XQcVJf`). Photos requested, not required.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:bathroom:f35063fe",
+        "text": "**✅ Door — Pocket Door PERMANENTLY RETIRED (`6hvRcQ4pXWvFq8r7`, Tisa locked 2026-11-24 22:24 PT):** The bathroom pocket door plan is permanently **RETIRED** (no longer deferred/on hold). Implement a **standard hinged door swinging outward into the hallway**, retaining the **`28\" × 1-3/8\"` slab**. Hinges on **West jamb**, knob/latch on **East jamb** (adjacent to the `32-5/8\"` East-pier `BSW` 2-gang switch box; Locked by Tisa 2026-11-30). The south entry wall is a **standard framed stud assembly** (active switch installation permitted).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:bathroom:f997e453",
+        "text": "**Ceiling & dry walls:** Moisture-resistant drywall + paint; crown molding (~32 lin ft, profile open); wainscoting on hold.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
     "active_holds": [
-      "**Pre-Cut Field Gate (`@verification-photo`):** Hold cutting the `18` wainscot sticks until `3` tape checks are verified: (1) East dry span after `J-01` `10\"` toilet furring & `35\"` shower bullnose…",
+      "HOLD 1 — Window & Solid Casing Prerequisite Before Wall Tile: Replace bathroom window + solid primed pine 1×6 casing & 43\" sill tied into waterproofing BEFORE assigned installer sets 3×6 wall tile (zero tile in window-casing zone).",
+      "HOLD 2 — 3 Blue-Tape & Span Checks Before Sawing 18 Wainscot Sticks (@verification-photo): (1) East dry span after J-01 10\" toilet furring & 35\" bullnose stop; (2) West (45-1/2\" nom.) & South (32-5/8\" nom.) clear spans after 1×6 casings; (3) Blue-tape West CL=22-3/4\" (15.75\"×23.62\" Gold mirror + 2× 16\"×5\" sconces @ x=7-1/2\" & 38\", 65\" AFF) + 28\" outward door swing. Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports. Photos requested, not required.",
+      "HOLD 3 — Flange, Pedestal Pipe Fit & Oversized Cabinet Return: Confirm 10\" rough-in toilet flange stock on site, verify owned pedestal sink conceals copper/waste stubs (before unlocking any shallow 16\"–18\" vanity), and return oversized 20\"×32\" cabinet (#6766937).",
+      "**Pre-Cut Field Gate:** Hold cutting the `18` wainscot sticks until `3` tape checks are verified (photos requested, not required): (1) East dry span after `J-01` `10\"` toilet furring & `35\"` shower bullnose stop; (2) West (`45-1/2\"` nom.) & South (`32-5/8\"` nom.) clear spans after `1×6` doorway/window casing; (3) blue-tape West wall check at `CL = 22-3/4\"` confirming cabinet swing, sconces, and interior stile alignment.",
       "**Door Configuration:** Permanently **RETIRE** the bathroom pocket door plan (no longer deferred/on hold). Implement a **standard hinged door that swings outward into the hallway**.",
-      "**Slab & Framing:** Retain the **`28\" × 1-3/8\"` slab**. Hinges on **West jamb**, knob/latch on **East jamb** (adjacent to the `32-5/8\"` East-pier `BSW` 2-gang switch box; Locked by Tisa 2026-11-30).",
-      "**Drywall Delivery Status & Reopened Hardware/Backing Photo Gate (tile phase):** **Lowe's reports delivered (prior check); onsite count, condition, and dry staging not yet confirmed** for all `43` `1/2\"`…",
-      "**✅ Door — Pocket Door PERMANENTLY RETIRED (`6hvRcQ4pXWvFq8r7`, Tisa locked 2026-11-24 22:24 PT):** The bathroom pocket door plan is permanently **RETIRED** (no longer deferred/on hold)."
+      "**Slab & Framing:** Retain the **`28\" × 1-3/8\"` slab**. Hinges on **West jamb**, knob/latch on **East jamb** (adjacent to the `32-5/8\"` East-pier `BSW` 2-gang switch box; Locked by Tisa 2026-11-30). The south entry wall is now a **standard framed stud assembly** (active switch installation permitted; no pocket-cavity hold).",
+      "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
+      "**Dec 3 field report (John, Dec 3 debrief; reported, not field-verified; Doc filed Dec 4):** floor grouted (grout color/product, joint-width check, bullnose base, caulk/seal and protection not stated); some drywall hung (which walls or ceiling not stated); parts gathered to plumb the fixtures (which fixtures not stated); crew working on finishing the Bondo on the trim (which trim not stated). The close-in hold above and the pre-tile gates stay: the sink plumbing wall and unresolved electrical cavities stay open until John confirms rough-in, blocking, nail plates, leak tests and required inspections (`6hvvhhRfPwrvVWm7`, `6j6mw27fj7XQcVJf`). Photos requested, not required.",
+      "**✅ Door — Pocket Door PERMANENTLY RETIRED (`6hvRcQ4pXWvFq8r7`, Tisa locked 2026-11-24 22:24 PT):** The bathroom pocket door plan is permanently **RETIRED** (no longer deferred/on hold). Implement a **standard hinged door swinging outward into the hallway**, retaining the **`28\" × 1-3/8\"` slab**. Hinges on **West jamb**, knob/latch on **East jamb** (adjacent to the `32-5/8\"` East-pier `BSW` 2-gang switch box; Locked by Tisa 2026-11-30). The south entry wall is a **standard framed stud assembly** (active switch installation permitted).",
+      "**Ceiling & dry walls:** Moisture-resistant drywall + paint; crown molding (~32 lin ft, profile open); wainscoting on hold."
     ],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "active_holds_count": 10,
+    "pending_triage_count": 5,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-12-07_1737_AG-PM_RUL-20261207-13-to-16-Decisions-and-Toilet-Installed-Receipt",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Pre-Write Intent (`2026-12-07 17:37 PT`):**",
+        "mtime": "2026-12-08T01:43:15+00:00"
+      },
+      {
+        "item_id": "2026-12-06_1750_AG-PM_Bathroom-RedGard-Ervin-Todoist-and-Sync-Receipt",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- `agent` (receipt of Tisa's `2026-12-06` `tisa_owner` request in `2026-12-06_1529_Gemini-PM_Ervin-7-Room-Reference-Photos-Intake.md.gdoc` / Doc…",
+        "mtime": "2026-12-07T02:00:43+00:00"
+      },
+      {
+        "item_id": "2026-12-06_1752_agent_dec6-photos-and-b19-reconciliation-receipt",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Coordinator Seat:** `gemini:c_c0bb99eebc2acc9a` (`gemini-unit4-triage`)",
+        "mtime": "2026-12-07T01:53:21+00:00"
+      },
+      {
+        "item_id": "2026-12-04_1544_agent_window-plan-correction-receipt",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "This receipt records Tisa's correction and the already-cancelled agent drafting task. It is not new intake to execute, a new card request, or a construction release.",
+        "mtime": "2026-12-04T23:45:11+00:00"
+      },
+      {
+        "item_id": "2026-12-02_2038_Unit4_Three-Replacement-Windows",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "December 2, 2026, evening site coordination · Pending PM reconciliation. Not an order or installation release.",
+        "mtime": "2026-12-03T04:49:54+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "bathroom/SPEC.md",
-    "spec_sha256_12": "b91bcc168598"
+    "spec_sha256_12": "9122dab543a0",
+    "source_generation": "8efd7d4a1d2d53a3"
   },
   "planned_wire_routes": [
     {
@@ -5296,6 +5651,47 @@
           71.0
         ]
       ]
+    },
+    {
+      "leg": "H1-HALLWAY-OPEN-BATH-WALL",
+      "wire": "12/2 NM-B Yellow (Hallway Face L horizontal in unset 9-1/2\" hallway baseboard [RUL-20261207-48] -> straight up open Bath wall to JB-BATH BEFORE wall closes)",
+      "local_bath_waypoints_in": [
+        [
+          36.0,
+          44.0
+        ],
+        [
+          52.0,
+          44.0
+        ],
+        [
+          52.0,
+          86.625
+        ]
+      ],
+      "unit_waypoints_in": [
+        [
+          243.0,
+          68.0
+        ],
+        [
+          259.0,
+          68.0
+        ],
+        [
+          259.0,
+          88.0
+        ]
+      ],
+      "wire_gauge_awg": "12/2",
+      "jacket_color": "Yellow",
+      "breaker_amps": 20,
+      "cut_length_ft": 16.0,
+      "box_type": "Deep 1-gang horizontal >=22 cu in",
+      "mud_ring_in": "Plaster/drywall flush on Hallway Face L",
+      "from_node": "Bath Attic J-Box (#13)",
+      "to_node": "H1 Hallway Face L (unset 9-1/2\" hallway baseboard [RUL-20261207-48], station OPEN ____\")",
+      "wall_id": "south"
     }
   ],
   "wall_sections": [
@@ -5400,7 +5796,7 @@
       "jb_bath": {
         "id": "JB-BATH",
         "sku": "4-11/16\"×2-1/8\" Metal (42 cu in)",
-        "box_spec": "4-11/16\"×4-11/16\"×2-1/8\" deep square metal box (42.0 cu in, CEC 314.16 PASS) + blank cover + NM clamps + ground screw pigtail & 3× Wago 221-415",
+        "box_spec": "4-11/16\"×4-11/16\"×2-1/8\" deep square metal box (42.0 cu in, CEC 314.16 PASS: 5× 12/2 = 25.31 / 42.0 cu in, 16.69 cu in spare) + blank cover + external 3/8\" NM clamps + ground screw pigtail + 4× Wago 221-415 & 6\" #12 bare ground jumper",
         "x_e_in": 36.0,
         "y_s_in": 44.0,
         "aff_in": 131.5
@@ -5423,8 +5819,8 @@
         "aff_in": 121.5
       },
       "subpanel_feed": {
-        "panel_en": "Subpanel",
-        "panel_es": "Subtablero",
+        "panel_en": "Dining Subpanel",
+        "panel_es": "Subtablero Comedor",
         "space": 13,
         "breaker": "Eaton BR120 (20A 1-Pole Std, AFCI-exempt CEC 210.12(B))",
         "wire_mandate_en": "20A Circuit #13 -> Use ONLY YELLOW 12/2 Cu NM-B on EVERY run (NEVER 14/2 White!) + WAGO 221 Lever Connectors ONLY (221-412 / 413 / 415 · 20A 12 AWG · Strip 7/16\" / 11 mm — ZERO twist connectors!)",
@@ -5441,7 +5837,7 @@
           "wire_en": "YELLOW 12/2 Cu NM-B (20A)",
           "wire_es": "AMARILLO 12/2 Cu NM-B (20A)",
           "cut_ft": 45,
-          "from": "Subpanel #13 (BR120)",
+          "from": "Dining Subpanel #13 (BR120)",
           "to": "JB-BATH (4-11/16\"×2-1/8\" Metal 42 cu in @ 36\"E×44\"S)",
           "tag": "BATH #13 HOMERUN — 12/2"
         },
@@ -5462,6 +5858,15 @@
           "from": "V1 Vanity GFCI LOAD Terminals (24-1/2\" from SW, 48\" AFF)",
           "to": "BFAN Continuous Sensor Power Over Tub (12.5\"E×15\"S Ceiling)",
           "tag": "BFAN GFCI LOAD CONTINUOUS 12/2"
+        },
+        {
+          "run_id": "RUN-H1",
+          "wire_en": "YELLOW 12/2 Cu NM-B (20A)",
+          "wire_es": "AMARILLO 12/2 Cu NM-B (20A)",
+          "cut_ft": 16,
+          "from": "JB-BATH (4-11/16\"×2-1/8\" Metal 42 cu in @ 36\"E×44\"S)",
+          "to": "H1 Hallway Horizontal Outlet on Open Bath Wall Face L (unset 9-1/2\" hallway baseboard [RUL-20261207-48], station OPEN ____\" — BEFORE wall closes!)",
+          "tag": "HALL H1 OPEN BATH WALL 12/2"
         }
       ]
     },
@@ -5557,7 +5962,7 @@
         ]
       ],
       "b19_cabinet": {
-        "sku": "Wayfair W117828521",
+        "sku": "UNSELECTED — Wayfair W117828521 is the Rev R3 candidate reference; retained geometry requires recheck after selection",
         "width_in": 15.75,
         "height_in": 23.62,
         "depth_in": 3.54,
@@ -5781,7 +6186,47 @@
         65.875
       ],
       "door_hinge_jamb": "West (Right when facing South)",
-      "door_knob_latch_jamb": "East (Left when facing South, adjacent to 32-5/8\" pier & BSW)"
+      "door_knob_latch_jamb": "East (Left when facing South, adjacent to 32-5/8\" pier & BSW)",
+      "h1_hallway_face_l": {
+        "id": "H1",
+        "ruling": "RUL-20261207-03; RUL-20261207-36; RUL-20261207-38; RUL-20261207-40",
+        "box_spec": "1-gang deep horizontal box (>=22 cu in) on Hallway Face L (opposite open Bathroom South/East-pier framing)",
+        "orientation": "horizontal",
+        "band_aff_in": [
+          9.5,
+          13.5
+        ],
+        "baseboard_spec": "9-1/2 in primed pine baseboard [RUL-20261207-40]",
+        "station_in": null,
+        "station_blank": "____\"",
+        "recommended_pier": "Face L pier L-P2 (between Bathroom Door A and Laundry Murphy Door B); pier & station OPEN",
+        "sequencing_gate": "MUST rough in H1 box and pull ~16 ft YELLOW 12/2 straight up through open studs to JB-BATH BEFORE closing/wainscoting Bathroom wall",
+        "electrician_flags": [
+          {
+            "id": "flag_cec_210_11_c_3_vs_210_52_h",
+            "en": "Electrician to confirm: a 20A bathroom receptacle circuit (CEC 210.11(C)(3)) normally serves only that bathroom; a hallway over 10 ft requires a receptacle (CEC 210.52(H)), so if #13 is refused H1 is re-fed from a room circuit (#10), never dropped.",
+            "es": "Electricista por confirmar: un circuito de contactos de baño de 20A (CEC 210.11(C)(3)) normalmente sirve solo a ese baño; un pasillo mayor a 10 pies requiere contacto (CEC 210.52(H)), por lo que si se rechaza en #13, H1 se realimenta de un circuito de cuartos (#10), nunca se elimina."
+          },
+          {
+            "id": "flag_cec_210_12_a_afci",
+            "en": "Electrician to confirm: AFCI protection requirement (CEC 210.12(A)) for hallway outlet H1 if served by #13 (BR120 vs BRN120AFCS).",
+            "es": "Electricista por confirmar: requisito de protección AFCI (CEC 210.12(A)) para el contacto de pasillo H1 si se alimenta de #13 (BR120 vs BRN120AFCS)."
+          },
+          {
+            "id": "flag_h1_gfci_line_vs_load",
+            "en": "Electrician to confirm: LINE vs LOAD GFCI protection tie-in for H1 (JB-BATH direct + local/upstream GFCI vs V1/T1).",
+            "es": "Electricista por confirmar: conexión de protección GFCI LINE vs LOAD para H1 (directo desde JB-BATH + GFCI local/aguas arriba vs V1/T1)."
+          }
+        ],
+        "wire_run": {
+          "wire_en": "YELLOW 12/2 Cu NM-B (20A)",
+          "wire_es": "AMARILLO 12/2 Cu NM-B (20A)",
+          "cut_ft": 16,
+          "from": "JB-BATH (36\"E×44\"S)",
+          "to": "H1 Horizontal on Hallway Side of Open Bath Wall Face L (unset 9-1/2\" hallway baseboard [RUL-20261207-48], station OPEN ____\")",
+          "tag": "HALL H1 -> JB-BATH #13 12/2"
+        }
+      }
     },
     "bullnose_46_summary": {
       "sku_straight": "0025S42691P4",
@@ -5811,18 +6256,19 @@
       "bathroom_totals_net": {
         "221-412_2port": 9,
         "221-413_3port": 6,
-        "221-415_5port": 6,
-        "total_connectors": 21
+        "221-415_5port": 7,
+        "total_connectors": 22
       },
       "by_box": {
-        "JB-BATH": "3x Wago 221-415 (5-port) inside 4-11/16\"x4-11/16\"x2-1/8\" deep metal box (42.0 cu in, CEC 314.16 PASS): 4 Blacks in 221-415 (1 spare port closed), 4 Whites in 221-415 (1 spare port closed), and 4 cable bare grounds + 1 metal box ground-screw pigtail = 5 ports exact in 221-415!",
+        "JB-BATH": "4x Wago 221-415 (5-port) + 6 in #12 bare copper jumper inside 4-11/16\"x4-11/16\"x2-1/8\" deep metal box (42.0 cu in, CEC 314.16 PASS: 5x 12/2 = 25.31 / 42.0 cu in, 16.69 cu in spare): 5 Blacks (#13 IN + BSW, V1, T1, H1 OUT) in 1x 221-415, 5 Whites in 1x 221-415, and 5 cable bare grounds + 1 metal box ground-screw pigtail = 6 grounds across 2x 221-415 linked by 6 in #12 bare jumper!",
         "BLT": "2x 221-412 (2-port: Black, White solid #12 to stranded fixture lead) + 1x 221-413 (3-port: cable + fixture + box ground)",
         "BFAN": "3x 221-412 (2-port: Black, White, Ground in integral FV-0511VQC1 metal J-box; or 1x 221-413 if 3-wire ground pigtail)",
         "V1": "0 hot/neutral splices (JB-BATH 12/2 on LINE screw clamp, BFAN 12/2 on LOAD screw clamp) + 1x 221-413 (3-port: 2 cable grounds + V1 ground pigtail)",
         "B20-R": "2x 221-413 (3-port: 3 Blacks, 3 Whites feed-through to B20-L) + 1x 221-415 (5-port: 2 cable grounds + sconce + box screw)",
         "B20-L": "2x 221-412 (2-port: Black, White end-of-line) + 1x 221-413 (3-port: cable + sconce + box ground)",
         "T1": "0 splices (direct termination on T1 LINE screw clamp + ground screw; LOAD taped shut)",
-        "BSW": "1x 221-413 (3-port: JB-BATH constant hot + 2 non-dimming ON/OFF switch line leads) + 2x 221-412 (2-port: non-dimming ON/OFF switch 1 switched hot -> BLT, non-dimming ON/OFF switch 2 switched hot -> B20) + 1x 221-415 (5-port: 3 cable whites + up to 2 non-dimming ON/OFF switch neutrals) + 1x 221-415 (5-port: 3 cable grounds + 2 non-dimming ON/OFF switch grounds)"
+        "BSW": "1x 221-413 (3-port: JB-BATH constant hot + 2 non-dimming ON/OFF switch line leads) + 2x 221-412 (2-port: non-dimming ON/OFF switch 1 switched hot -> BLT, non-dimming ON/OFF switch 2 switched hot -> B20) + 1x 221-415 (5-port: 3 cable whites + up to 2 non-dimming ON/OFF switch neutrals) + 1x 221-415 (5-port: 3 cable grounds + 2 non-dimming ON/OFF switch grounds)",
+        "H1": "0 splices (direct termination on horizontal 20A-rated TR duplex screw clamps + ground screw on Hallway Face L; electrician to confirm LINE vs GFCI tie-in)"
       }
     }
   },
@@ -5842,7 +6288,8 @@
       "prerequisites": [
         "Locked by Tisa: Mount BSW 2-gang box on East 32-5/8\" pier @ 16-5/16\"W of SE (55-13/16\"E of SW), 48\" AFF (Switch 1 = BLT ceiling light, Switch 2 = B20 vanity sconces; 28\" outward door hinged West / knob East)",
         "Feed BFAN (Panasonic FV-0511VQC1 @ 12-1/2\"E×15\"S over tub) continuous GFCI-protected 120V from V1 GFCI LOAD terminals",
-        "Pull dedicated East T1 YELLOW 12/2 leg straight up to Attic JB-BATH before wet-wall tile or drywall closes cavity"
+        "Pull dedicated East T1 YELLOW 12/2 leg straight up to Attic JB-BATH before wet-wall tile or drywall closes cavity",
+        "SEQUENCING GATE [RUL-20261207-36, -38]: Install Hallway H1 horizontal box (unset 9-1/2\" hallway baseboard [RUL-20261207-48] on Hallway Face L, station OPEN ____\") and pull ~16 ft YELLOW 12/2 straight up through open studs to Attic JB-BATH BEFORE closing/wainscoting Bathroom wall (3 neutral electrician flags printed on sheet)"
       ]
     },
     "tile": {
@@ -5877,56 +6324,245 @@
       "pdf_es": "bathroom/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_ES.pdf",
       "installer_assignment": "unassigned / TBD",
       "prerequisites": [
+        "SEQUENCING GATE [RUL-20261207-36, -38]: Confirm Hallway H1 horizontal outlet box (Face L) & YELLOW 12/2 leg up to Attic JB-BATH (#13) are roughed in BEFORE closing open Bathroom wall",
         "After 28\" outward door 1x6 casing, West 1x6 window casing/43\" sill, J-01 1-5/8\" furring, 1/2\" Mold-Guard (0 stud shims), and 35\" bullnose stops are set",
         "After 3 clear-span blue-tape verification photos pass (West ~45-1/2\", East ~47-1/8\", South ~32-5/8\")"
       ]
     }
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
+    "status_now_watermark": "2026-12-07 20:22 PT",
+    "status_now_sha256": "f490b6d5f7a4",
+    "status_now_sha256_12": "f490b6d5f7a4",
     "this_week_crew_owner": "Window & casing waterproofing -> Circuit #13 12/2 rough-in -> Floor grout & 3x6 wall tile -> 43-in 3-bay wainscot",
     "installed_on_site": [
+      "**Stage surface-mount medicine cabinet & bathroom fixtures + verify toilet flange (card checked off Dec 1, a valid human completion; current card state is on the card):** still…",
       "Demolition and new plumbing rough-in recorded complete",
       "Old electric wall heater removed",
       "Fan duct run recorded complete",
       "Tub set and framed",
       "Schluter floor waterproofing recorded complete",
       "Calacatta Gem floor and Champagne Bronze valve selected; wall product still needs source reconciliation",
-      "Tub and valve leak-tested with no leaks reported by Tisa and John",
-      "Finish the bathroom window sill and casing framing before adjacent board (completed in field debrief)",
-      "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door**",
+      "Tub and valve leak-tested with no leaks reported by Tisa and John on November 9",
+      "Finish the bathroom window sill and casing framing before adjacent board (completed Nov 10 per Nov 11 day debrief & John Speer Todoist completion)",
+      "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door** (verify hinge swing/hallway clearance on site…",
       "**Reconciled Bathroom Tile & Bullnose Takeoff (`2026-11-29`, `#plan:bathroom-tile`):** `54.4 sq ft` net / `62.5 sq ft` gross (`+15%`), `500 pcs` = `5 boxes` American Olean Ice…",
-      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
-      "Towel-bar blocking reported installed in bathroom (prior check live debrief with John)"
+      "Nov 19 PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
+      "Towel-bar blocking reported installed in bathroom (Nov 19 live debrief with John)"
     ],
-    "verified_installed": [
+    "reported_installed": [
+      "**Stage surface-mount medicine cabinet & bathroom fixtures + verify toilet flange (card checked off Dec 1, a valid human completion; current card state is on the card):** still…",
       "Demolition and new plumbing rough-in recorded complete",
       "Old electric wall heater removed",
       "Fan duct run recorded complete",
       "Tub set and framed",
       "Schluter floor waterproofing recorded complete",
       "Calacatta Gem floor and Champagne Bronze valve selected; wall product still needs source reconciliation",
-      "Tub and valve leak-tested with no leaks reported by Tisa and John",
-      "Finish the bathroom window sill and casing framing before adjacent board (completed in field debrief)",
-      "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door**",
+      "Tub and valve leak-tested with no leaks reported by Tisa and John on November 9",
+      "Finish the bathroom window sill and casing framing before adjacent board (completed Nov 10 per Nov 11 day debrief & John Speer Todoist completion)",
+      "**POCKET DOOR PERMANENTLY RETIRED (Tisa locked 2026-11-24):** Implement standard **`28\" × 1-3/8\"` outward-swing hallway door** (verify hinge swing/hallway clearance on site…",
       "**Reconciled Bathroom Tile & Bullnose Takeoff (`2026-11-29`, `#plan:bathroom-tile`):** `54.4 sq ft` net / `62.5 sq ft` gross (`+15%`), `500 pcs` = `5 boxes` American Olean Ice…",
-      "prior check PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
-      "Towel-bar blocking reported installed in bathroom (prior check live debrief with John)"
+      "Nov 19 PM Todoist reconciliation: all 11 active Bathroom parents renamed to clear Bathroom: ...",
+      "Towel-bar blocking reported installed in bathroom (Nov 19 live debrief with John)"
+    ],
+    "verified_installed": [],
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "hold-window-casing",
+        "text": "HOLD 1 — Window & Solid Casing Prerequisite Before Wall Tile: Replace bathroom window + solid primed pine 1×6 casing & 43\" sill tied into waterproofing BEFORE assigned installer sets 3×6 wall tile (zero tile in window-casing zone).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:bathroom/bathroom-plan-data.json"
+        ],
+        "plan_ids": [
+          "bathroom/bathroom-plan-data.json"
+        ],
+        "task_refs": [
+          "6hvWCPfW9mVgH3Gf",
+          "6j3j3pQ9cxVj3xP7"
+        ],
+        "translations": [
+          "es",
+          "ru"
+        ]
+      },
+      {
+        "id": "hold-3-tape-checks",
+        "text": "HOLD 2 — 3 Blue-Tape & Span Checks Before Sawing 18 Wainscot Sticks (@verification-photo): (1) East dry span after J-01 10\" toilet furring & 35\" bullnose stop; (2) West (45-1/2\" nom.) & South (32-5/8\" nom.) clear spans after 1×6 casings; (3) Blue-tape West CL=22-3/4\" (15.75\"×23.62\" Gold mirror + 2× 16\"×5\" sconces @ x=7-1/2\" & 38\", 65\" AFF) + 28\" outward door swing. Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports. Photos requested, not required.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:bathroom/bathroom-plan-data.json"
+        ],
+        "plan_ids": [
+          "bathroom/bathroom-plan-data.json"
+        ],
+        "task_refs": [
+          "6hvvmCmm5mWC9gm7",
+          "REQ-20261126-017"
+        ],
+        "translations": [
+          "es",
+          "ru"
+        ]
+      },
+      {
+        "id": "hold-plumbing-flange-return",
+        "text": "HOLD 3 — Flange, Pedestal Pipe Fit & Oversized Cabinet Return: Confirm 10\" rough-in toilet flange stock on site, verify owned pedestal sink conceals copper/waste stubs (before unlocking any shallow 16\"–18\" vanity), and return oversized 20\"×32\" cabinet (#6766937).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:bathroom/bathroom-plan-data.json"
+        ],
+        "plan_ids": [
+          "bathroom/bathroom-plan-data.json"
+        ],
+        "task_refs": [
+          "6hvmgmwXPqRGRfXf",
+          "6hvvhq7mHF83Qwc7",
+          "6hvvm9rx4RGHGrGf"
+        ],
+        "translations": [
+          "es",
+          "ru"
+        ]
+      },
+      {
+        "id": "hold:bathroom:c2308142",
+        "text": "**Pre-Cut Field Gate:** Hold cutting the `18` wainscot sticks until `3` tape checks are verified (photos requested, not required): (1) East dry span after `J-01` `10\"` toilet furring & `35\"` shower bullnose stop; (2) West (`45-1/2\"` nom.) & South (`32-5/8\"` nom.) clear spans after `1×6` doorway/window casing; (3) blue-tape West wall check at `CL = 22-3/4\"` confirming cabinet swing, sconces, and interior stile alignment.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:bathroom:a4b925b8",
+        "text": "**Door Configuration:** Permanently **RETIRE** the bathroom pocket door plan (no longer deferred/on hold). Implement a **standard hinged door that swings outward into the hallway**.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:bathroom:6ec2505e",
+        "text": "**Slab & Framing:** Retain the **`28\" × 1-3/8\"` slab**. Hinges on **West jamb**, knob/latch on **East jamb** (adjacent to the `32-5/8\"` East-pier `BSW` 2-gang switch box; Locked by Tisa 2026-11-30). The south entry wall is now a **standard framed stud assembly** (active switch installation permitted; no pocket-cavity hold).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:bathroom:5c1de06c",
+        "text": "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:bathroom:cdd7b233",
+        "text": "**Dec 3 field report (John, Dec 3 debrief; reported, not field-verified; Doc filed Dec 4):** floor grouted (grout color/product, joint-width check, bullnose base, caulk/seal and protection not stated); some drywall hung (which walls or ceiling not stated); parts gathered to plumb the fixtures (which fixtures not stated); crew working on finishing the Bondo on the trim (which trim not stated). The close-in hold above and the pre-tile gates stay: the sink plumbing wall and unresolved electrical cavities stay open until John confirms rough-in, blocking, nail plates, leak tests and required inspections (`6hvvhhRfPwrvVWm7`, `6j6mw27fj7XQcVJf`). Photos requested, not required.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:bathroom:f35063fe",
+        "text": "**✅ Door — Pocket Door PERMANENTLY RETIRED (`6hvRcQ4pXWvFq8r7`, Tisa locked 2026-11-24 22:24 PT):** The bathroom pocket door plan is permanently **RETIRED** (no longer deferred/on hold). Implement a **standard hinged door swinging outward into the hallway**, retaining the **`28\" × 1-3/8\"` slab**. Hinges on **West jamb**, knob/latch on **East jamb** (adjacent to the `32-5/8\"` East-pier `BSW` 2-gang switch box; Locked by Tisa 2026-11-30). The south entry wall is a **standard framed stud assembly** (active switch installation permitted).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:bathroom:f997e453",
+        "text": "**Ceiling & dry walls:** Moisture-resistant drywall + paint; crown molding (~32 lin ft, profile open); wainscoting on hold.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
     "active_holds": [
-      "**Pre-Cut Field Gate (`@verification-photo`):** Hold cutting the `18` wainscot sticks until `3` tape checks are verified: (1) East dry span after `J-01` `10\"` toilet furring & `35\"` shower bullnose…",
+      "HOLD 1 — Window & Solid Casing Prerequisite Before Wall Tile: Replace bathroom window + solid primed pine 1×6 casing & 43\" sill tied into waterproofing BEFORE assigned installer sets 3×6 wall tile (zero tile in window-casing zone).",
+      "HOLD 2 — 3 Blue-Tape & Span Checks Before Sawing 18 Wainscot Sticks (@verification-photo): (1) East dry span after J-01 10\" toilet furring & 35\" bullnose stop; (2) West (45-1/2\" nom.) & South (32-5/8\" nom.) clear spans after 1×6 casings; (3) Blue-tape West CL=22-3/4\" (15.75\"×23.62\" Gold mirror + 2× 16\"×5\" sconces @ x=7-1/2\" & 38\", 65\" AFF) + 28\" outward door swing. Cabinet-dependent layout is a Rev R3 candidate reference; recheck after replacement selection, before cutting or fixing its supports. Photos requested, not required.",
+      "HOLD 3 — Flange, Pedestal Pipe Fit & Oversized Cabinet Return: Confirm 10\" rough-in toilet flange stock on site, verify owned pedestal sink conceals copper/waste stubs (before unlocking any shallow 16\"–18\" vanity), and return oversized 20\"×32\" cabinet (#6766937).",
+      "**Pre-Cut Field Gate:** Hold cutting the `18` wainscot sticks until `3` tape checks are verified (photos requested, not required): (1) East dry span after `J-01` `10\"` toilet furring & `35\"` shower bullnose stop; (2) West (`45-1/2\"` nom.) & South (`32-5/8\"` nom.) clear spans after `1×6` doorway/window casing; (3) blue-tape West wall check at `CL = 22-3/4\"` confirming cabinet swing, sconces, and interior stile alignment.",
       "**Door Configuration:** Permanently **RETIRE** the bathroom pocket door plan (no longer deferred/on hold). Implement a **standard hinged door that swings outward into the hallway**.",
-      "**Slab & Framing:** Retain the **`28\" × 1-3/8\"` slab**. Hinges on **West jamb**, knob/latch on **East jamb** (adjacent to the `32-5/8\"` East-pier `BSW` 2-gang switch box; Locked by Tisa 2026-11-30).",
-      "**Drywall Delivery Status & Reopened Hardware/Backing Photo Gate (tile phase):** **Lowe's reports delivered (prior check); onsite count, condition, and dry staging not yet confirmed** for all `43` `1/2\"`…",
-      "**✅ Door — Pocket Door PERMANENTLY RETIRED (`6hvRcQ4pXWvFq8r7`, Tisa locked 2026-11-24 22:24 PT):** The bathroom pocket door plan is permanently **RETIRED** (no longer deferred/on hold)."
+      "**Slab & Framing:** Retain the **`28\" × 1-3/8\"` slab**. Hinges on **West jamb**, knob/latch on **East jamb** (adjacent to the `32-5/8\"` East-pier `BSW` 2-gang switch box; Locked by Tisa 2026-11-30). The south entry wall is now a **standard framed stud assembly** (active switch installation permitted; no pocket-cavity hold).",
+      "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
+      "**Dec 3 field report (John, Dec 3 debrief; reported, not field-verified; Doc filed Dec 4):** floor grouted (grout color/product, joint-width check, bullnose base, caulk/seal and protection not stated); some drywall hung (which walls or ceiling not stated); parts gathered to plumb the fixtures (which fixtures not stated); crew working on finishing the Bondo on the trim (which trim not stated). The close-in hold above and the pre-tile gates stay: the sink plumbing wall and unresolved electrical cavities stay open until John confirms rough-in, blocking, nail plates, leak tests and required inspections (`6hvvhhRfPwrvVWm7`, `6j6mw27fj7XQcVJf`). Photos requested, not required.",
+      "**✅ Door — Pocket Door PERMANENTLY RETIRED (`6hvRcQ4pXWvFq8r7`, Tisa locked 2026-11-24 22:24 PT):** The bathroom pocket door plan is permanently **RETIRED** (no longer deferred/on hold). Implement a **standard hinged door swinging outward into the hallway**, retaining the **`28\" × 1-3/8\"` slab**. Hinges on **West jamb**, knob/latch on **East jamb** (adjacent to the `32-5/8\"` East-pier `BSW` 2-gang switch box; Locked by Tisa 2026-11-30). The south entry wall is a **standard framed stud assembly** (active switch installation permitted).",
+      "**Ceiling & dry walls:** Moisture-resistant drywall + paint; crown molding (~32 lin ft, profile open); wainscoting on hold."
     ],
-    "pending_triage_count": 0,
-    "pending_triage_notes": [],
+    "active_holds_count": 10,
+    "pending_triage_count": 5,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-12-07_1737_AG-PM_RUL-20261207-13-to-16-Decisions-and-Toilet-Installed-Receipt",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Pre-Write Intent (`2026-12-07 17:37 PT`):**",
+        "mtime": "2026-12-08T01:43:15+00:00"
+      },
+      {
+        "item_id": "2026-12-06_1750_AG-PM_Bathroom-RedGard-Ervin-Todoist-and-Sync-Receipt",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- `agent` (receipt of Tisa's `2026-12-06` `tisa_owner` request in `2026-12-06_1529_Gemini-PM_Ervin-7-Room-Reference-Photos-Intake.md.gdoc` / Doc…",
+        "mtime": "2026-12-07T02:00:43+00:00"
+      },
+      {
+        "item_id": "2026-12-06_1752_agent_dec6-photos-and-b19-reconciliation-receipt",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Coordinator Seat:** `gemini:c_c0bb99eebc2acc9a` (`gemini-unit4-triage`)",
+        "mtime": "2026-12-07T01:53:21+00:00"
+      },
+      {
+        "item_id": "2026-12-04_1544_agent_window-plan-correction-receipt",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "This receipt records Tisa's correction and the already-cancelled agent drafting task. It is not new intake to execute, a new card request, or a construction release.",
+        "mtime": "2026-12-04T23:45:11+00:00"
+      },
+      {
+        "item_id": "2026-12-02_2038_Unit4_Three-Replacement-Windows",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "December 2, 2026, evening site coordination · Pending PM reconciliation. Not an order or installation release.",
+        "mtime": "2026-12-03T04:49:54+00:00"
+      }
+    ],
     "untriaged_session_count": 0,
     "governing_spec": "bathroom/SPEC.md",
-    "spec_sha256_12": "b91bcc168598"
+    "spec_sha256_12": "9122dab543a0",
+    "source_generation": "8efd7d4a1d2d53a3"
   },
   "tile_installer_status": "UNASSIGNED_TBD"
 }

@@ -514,7 +514,7 @@
         "source_id": "governing_spec"
       },
       "laundry_door_b_interface": {
-        "action": "preserve original hallway crown, Door A/B/C casings, 103 in picture rail, and 9-1/2 in baseboard untouched; Murphy door owned under laundry/SPEC.md",
+        "action": "preserve original hallway crown, Door A/B/C casings, 104 in upper picture rail, and 9-1/2 in baseboard untouched (94-1/2 in clear wall space); Murphy door owned under laundry/SPEC.md",
         "status": "LOCKED",
         "source_id": "governing_spec"
       }
@@ -522,8 +522,9 @@
     "materials": {
       "original_edwardian_trim": {
         "baseboard_height_in": 9.5,
-        "picture_rail_aff_in": 103.0,
-        "preserve_all_casings": true
+        "picture_rail_aff_in": 104.0,
+        "preserve_all_casings": true,
+        "clear_wall_space_in": 94.5
       }
     },
     "corrections": [],
@@ -550,16 +551,16 @@
     "original_baseboard_height_in": {
       "value": 9.5,
       "measure_boundary": "aff",
-      "verified": "FIELD_VERIFIED",
-      "source": "hallway/SPEC.md",
-      "date": "2026-11-19"
+      "verified": "OWNER_CONFIRMED_FIELD",
+      "source": "hallway/SPEC.md · [RUL-20261207-21]",
+      "date": "2026-12-07"
     },
     "original_picture_rail_aff_in": {
-      "value": 103.0,
+      "value": 104.0,
       "measure_boundary": "aff",
-      "verified": "FIELD_VERIFIED",
-      "source": "hallway/SPEC.md",
-      "date": "2026-11-19"
+      "verified": "OWNER_CONFIRMED_FIELD",
+      "source": "hallway/SPEC.md · [RUL-20261207-21] (retires 103 in)",
+      "date": "2026-12-07"
     },
     "door4_hatch_clear_width_in": {
       "value": 24.0,
@@ -574,6 +575,51 @@
       "verified": "LOCKED_NEVER_SHRINK",
       "source": "attic/SPEC.md",
       "date": "2026-11-23"
+    },
+    "clear_wall_space_baseboard_to_upper_rail_in": {
+      "value": 94.5,
+      "measure_boundary": "clear_between_casings",
+      "verified": "OWNER_CONFIRMED_FIELD",
+      "source": "hallway/SPEC.md · [RUL-20261207-21] (104 - 9.5 = 94.5 in; retires 93.5 in)",
+      "date": "2026-12-07"
+    },
+    "decided_hallway_chair_rail_bottom_aff_in": {
+      "value": 38.5,
+      "unit": "in",
+      "measure_boundary": "aff",
+      "rail_top_aff_in": 41.0,
+      "rail_width_in": 2.5,
+      "lower_frames_aff_in": [
+        13.5,
+        34.5
+      ],
+      "upper_frames_aff_in": [
+        45.0,
+        100.0
+      ],
+      "upper_picture_rail_bottom_aff_in": 104.0,
+      "baseboard_top_aff_in": 9.5,
+      "source": "governing_spec",
+      "ruling": "RUL-20261207-43; RUL-20261207-21",
+      "note": "Hallway uses a 2-1/2 in chair rail at 38-1/2 to 41 in AFF (4 in gaps above 9-1/2 in baseboard and below/above rail up to 104 in upper rail)."
+    },
+    "hallway_outlet_h1_station_in": {
+      "value": null,
+      "unit": "in",
+      "measure_boundary": "to_casing_edge",
+      "id": "H1",
+      "circuit": 13,
+      "attic_jbox": "JB-BATH",
+      "wall": "North doorway wall Face L (hallway side of still-open Bathroom wall; pier L-P2 between Door A and Door B recommended)",
+      "orientation": "horizontal",
+      "height_band_aff_in": [
+        9.5,
+        13.5
+      ],
+      "station_status": "OPEN — write-in tape blank ____ in",
+      "sequencing_gate": "MANDATORY BEFORE CLOSING BATHROOM WALL: mount horizontal H1 box on Face L and run YELLOW 12/2 straight up through open wall framing to Attic JB-BATH on shared Bathroom circuit #13 before closing/wainscoting Bathroom wall (zero empty tube).",
+      "source": "governing_spec",
+      "ruling": "RUL-20261207-03; RUL-20261207-36; RUL-20261207-38; RUL-20261206-21"
     }
   },
   "options": {
@@ -583,8 +629,8 @@
     {
       "id": "clash-hall-door4-hatch-hold",
       "severity": "HIGH",
-      "en": "Hold ceiling cut outside Front Door 4 (6j3RvWmJ329qPCc7) until ceiling fire-rating, joist bay B, and markout photo are confirmed with licensed C-20 HVAC team.",
-      "es": "Pausar corte en plafón afuera de Puerta 4 (6j3RvWmJ329qPCc7) hasta confirmar clasificación cortafuego, claro B y foto de trazo con el equipo HVAC C-20."
+      "en": "Hold ceiling cut outside Front Door 4 (6j3RvWmJ329qPCc7) until ceiling fire-rating, joist bay B, and markout are confirmed with licensed C-20 HVAC team (markout photo requested, not required).",
+      "es": "Pausar corte en plafón afuera de Puerta 4 (6j3RvWmJ329qPCc7) hasta confirmar clasificación cortafuego, claro B y trazo con el equipo HVAC C-20 (se pide foto del trazo, pero no es obligatoria)."
     },
     {
       "id": "clash-hall-door-a-vs-b-swing",
@@ -596,26 +642,92 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
-    "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
+    "status_now_watermark": "2026-12-07 20:22 PT",
+    "status_now_sha256": "f490b6d5f7a4",
+    "status_now_sha256_12": "f490b6d5f7a4",
+    "this_week_crew_owner": "28-in outward-swing bathroom door framing, 38-1/2 to 41 in chair rail & H1 on open Bath wall Face L -> JB-BATH (#13)",
     "installed_on_site": [],
+    "reported_installed": [],
     "verified_installed": [],
-    "active_holds": [
-      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF`…",
-      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
-      "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection)."
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "hold:hallway:0c7a1901",
+        "text": "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:hallway/hallway-plan-data.json"
+        ],
+        "plan_ids": [
+          "hallway/hallway-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:hallway:eda259db",
+        "text": "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:hallway/hallway-plan-data.json"
+        ],
+        "plan_ids": [
+          "hallway/hallway-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:hallway:365443de",
+        "text": "Hallway `H1` horizontal box on open Bathroom wall `Face L` (unset `9-1/2\"` hallway baseboard `[RUL-20261207-48]`, station `OPEN` `____\"`) + `YELLOW 12/2` straight up to Attic `JB-BATH` (`#13`) BEFORE closing Bathroom wall (`[RUL-20261207-36, -38]`).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:hallway/hallway-plan-data.json"
+        ],
+        "plan_ids": [
+          "hallway/hallway-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:hallway:f946e724",
+        "text": "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middle rail (`601.01 LF` frames / `98.25 LF` mixed rail in Option B + Hall vs. `622.26 LF` frames / `19.66 LF` Hall rail in Option A + Hall). Do **not** pool `2.5-in.` Hall rail studies with `2-in.` room rails or order sticks until finished casing-to-casing spans are measured on site.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:hallway:2dc530ce",
+        "text": "Hallway `H1` horizontal box on open Bathroom wall `Face L` (unset `9-1/2\"` hallway baseboard `[RUL-20261207-48]`, station `OPEN` `____\"`) + `YELLOW 12/2` straight up to Attic `JB-BATH` (`#13`) BEFORE closing Bathroom wall (`[RUL-20261207-36, -38]`).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:hallway:3293c4c4",
+        "text": "Hallway `H1` horizontal box on open Bathroom wall `Face L` (unset `9-1/2\"` hallway baseboard `[RUL-20261207-48]`, station `OPEN` `____\"`) + `YELLOW 12/2` straight up to Attic `JB-BATH` (`#13`) BEFORE closing Bathroom wall (`[RUL-20261207-36, -38]`).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
+    "active_holds": [
+      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",
+      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
+      "Hallway `H1` horizontal box on open Bathroom wall `Face L` (unset `9-1/2\"` hallway baseboard `[RUL-20261207-48]`, station `OPEN` `____\"`) + `YELLOW 12/2` straight up to Attic `JB-BATH` (`#13`) BEFORE closing Bathroom wall (`[RUL-20261207-36, -38]`).",
+      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middle rail (`601.01 LF` frames / `98.25 LF` mixed rail in Option B + Hall vs. `622.26 LF` frames / `19.66 LF` Hall rail in Option A + Hall). Do **not** pool `2.5-in.` Hall rail studies with `2-in.` room rails or order sticks until finished casing-to-casing spans are measured on site.",
+      "Hallway `H1` horizontal box on open Bathroom wall `Face L` (unset `9-1/2\"` hallway baseboard `[RUL-20261207-48]`, station `OPEN` `____\"`) + `YELLOW 12/2` straight up to Attic `JB-BATH` (`#13`) BEFORE closing Bathroom wall (`[RUL-20261207-36, -38]`).",
+      "Hallway `H1` horizontal box on open Bathroom wall `Face L` (unset `9-1/2\"` hallway baseboard `[RUL-20261207-48]`, station `OPEN` `____\"`) + `YELLOW 12/2` straight up to Attic `JB-BATH` (`#13`) BEFORE closing Bathroom wall (`[RUL-20261207-36, -38]`)."
+    ],
+    "active_holds_count": 6,
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "hallway/SPEC.md",
-    "spec_sha256_12": "c0e7c7be2fa6"
+    "spec_sha256_12": "a64d7aa6e403",
+    "source_generation": "8efd7d4a1d2d53a3"
   },
   "cold_start_playbook": {
     "plan_id": "hallway",
-    "version": "2026-11-29-r2",
+    "version": "2026-12-07-r3",
     "supported_languages": [
       "en",
       "es",
@@ -623,8 +735,8 @@
       "ru"
     ],
     "subfloor_delta_in": 0.0,
-    "where_to_start_en": "Start on Hallway North Doorway Face B (West -> East): verify 28 in outward Bathroom door swing & middle Murphy Doorway B sweep envelopes plus casing-to-casing piers B1, B2, B3 before setting H1 (18 in AFF empty ENT).",
-    "where_to_start_es": "Iniciar en Cara Norte B del Pasillo (Oeste -> Este): verificar abatimiento exterior de puerta 28 pulg. de Baño, giro de Puerta Murphy B y claros entre chambranas B1, B2, B3 antes de fijar H1 (18 pulg. AFF ENT vacío).",
+    "where_to_start_en": "Start on Hallway North Doorway Face L (West -> East): verify 28 in outward Bathroom door swing & middle Murphy Doorway B sweep envelopes plus casing-to-casing piers, and rough in horizontal H1 (unset 9-1/2 in hallway baseboard [RUL-20261207-48] on open Bathroom wall Face L, station OPEN ____ in) with YELLOW 12/2 straight up to Attic JB-BATH (#13) BEFORE closing the Bathroom wall.",
+    "where_to_start_es": "Iniciar en Cara Norte L del Pasillo (Oeste -> Este): verificar abatimiento exterior de puerta 28 pulg. de Baño, giro de Puerta Murphy B y claros entre chambranas, e instalar caja horizontal H1 (rodapié aún no instalado de 9-1/2 pulg. [RUL-20261207-48] en muro abierto del Baño Cara L, estación ABIERTA ____ pulg.) con cable AMARILLO 12/2 directo arriba a JB-BATH (#13) ANTES de cerrar el muro del Baño.",
     "cold_start_brief": {
       "already_done": {
         "en": "Permanent 24x36 clear attic hatch is locked OUTSIDE Front Door 4 (NOT in interior Hallway ceiling); Bathroom pocket door is retired for a 28 in outward-swing door; middle 5-panel opening is the out-swing Murphy bookcase door.",
@@ -632,28 +744,28 @@
         "ru": "Постоянный люк 24x36\" вынесен НАРУЖУ за Дверь 4 (не в потолке коридора); сдвижная дверь ванной заменена распашной 28\" наружу в коридор; средний проём — шкаф-дверь Murphy."
       },
       "mission": {
-        "en": "Measure finished outer-casing-to-casing spans across Faces A (~40.6 in), B (B1/B2/B3 piers), and C (~106.3 in), verify 28 in Bath + Murphy door swing arcs inside ~41.9 in corridor, and set H1 @ 18 in AFF with empty 3/4 in ENT.",
-        "es": "Medir claros reales entre bordes de chambrana en Caras A, B (paños B1/B2/B3) y C, verificar arcos de giro de puertas de Baño (28 pulg.) y Murphy en pasillo de ~41.9 pulg., e instalar caja H1 @ 18 pulg. con ENT vacío.",
-        "ru": "Измерить чистовые расстояния между наличниками по стенам A, B (простенки B1/B2/B3) и C, проверить дуги открывания дверей ванной (28\") и Murphy в коридоре ~41.9\" и поставить H1 @ 18\" с пустой ENT."
+        "en": "Measure finished outer-casing-to-casing spans across Hallway Faces, verify 28 in Bath + Murphy door swing arcs inside ~41.9 in corridor, apply decided 2-1/2 in chair rail at 38-1/2 to 41 in AFF, and set horizontal H1 in the unset 9-1/2 in hallway baseboard [RUL-20261207-48] on open Bathroom wall Face L with YELLOW 12/2 up to JB-BATH (#13) before closing Bathroom wall.",
+        "es": "Medir claros reales entre bordes de chambrana en el Pasillo, verificar arcos de giro de puertas de Baño (28 pulg.) y Murphy en pasillo de ~41.9 pulg., aplicar riel de 2-1/2 pulg. en 38-1/2 a 41 pulg. SNPT, e instalar H1 horizontal en la rodapié aún no instalado de 9-1/2 pulg. [RUL-20261207-48] en Cara L con AMARILLO 12/2 hacia JB-BATH (#13) antes de cerrar el Baño.",
+        "ru": "Измерить чистовые простенки между наличниками коридора, проверить дуги дверей ванной (28\") и Murphy, применить молдинг 2-1/2\" на 38-1/2–41\" AFF и установить горизонтальную розетку H1 в неустановленном плинтусе 9-1/2\" [RUL-20261207-48] на открытой стене ванной Face L с кабелем YELLOW 12/2 вверх в JB-BATH (№13) ДО зашивки стены ванной."
       },
       "hard_stops": {
-        "en": "STOP: (1) Cut ZERO interior Hallway ceiling plaster (hatch is outside Door 4, and Door 4 is markout-only!); (2) Order or cut ZERO hallway moulding sticks until casing spans & Option A/B lock; (3) Pull ZERO wire in H1 ENT before inspection.",
-        "es": "ALTO: (1) CERO cortes en plafón interior del Pasillo (la escotilla va afuera de Puerta 4); (2) No pedir ni cortar molduras antes de medir entre chambranas y definir Opción A/B; (3) Cero cable en ENT de H1 antes de inspección.",
-        "ru": "СТОП: (1) НЕ РЕЗАТЬ потолок внутри коридора (люк снаружи у Двери 4!); (2) Не закупать и не пилить молдинги до замеров от наличников и выбора A/B; (3) Без кабеля в ENT H1 до инспекции."
+        "en": "STOP: (1) Cut ZERO interior Hallway ceiling plaster (hatch is outside Door 4, markout-only!); (2) Order or cut ZERO hallway moulding sticks until finished casing spans are taped on site (chair rail height is 38-1/2 to 41 in AFF); (3) Do NOT close the open Bathroom wall before H1 horizontal box and YELLOW 12/2 up to JB-BATH (#13) are installed (zero empty tube in any wall).",
+        "es": "ALTO: (1) CERO cortes en plafón interior del Pasillo (la escotilla va afuera de Puerta 4); (2) No pedir ni cortar molduras antes de medir claros reales entre chambranas (riel definido en 38-1/2 a 41 pulg. SNPT); (3) NO cerrar el muro abierto del Baño antes de instalar H1 horizontal y subir AMARILLO 12/2 a JB-BATH (#13) (cero manguera vacía).",
+        "ru": "СТОП: (1) НЕ РЕЗАТЬ потолок внутри коридора (люк снаружи у Двери 4!); (2) Не закупать и не пилить молдинги до замеров между наличниками (рейка 38-1/2–41\" AFF); (3) НЕ зашивать открытую стену ванной до монтажа горизонтальной коробки H1 и подъёма YELLOW 12/2 в JB-BATH (№13) (без пустых труб)."
       }
     },
     "tools_and_prep": {
       "en": [
-        "Field Measurement & ENT Kit: 25 ft tape, green floor laser, blue painter's tape, 1x old-work box for H1 (18 in AFF) + 3/4 in blue ENT + pull string, and 10-yr sealed-battery combo Smoke/CO alarm.",
-        "Casing Boundary Rule: Record every Face A, B1, B2, B3, and C span explicitly to outer casing edge (do not pool 2.5 in Hall rail studies with 2 in room rails)."
+        "Field Measurement & H1 Rough-In Kit: 25 ft tape, green floor laser, blue painter's tape, 1x deep 1-gang horizontal box for H1 (unset 9-1/2 in hallway baseboard [RUL-20261207-48] on open Bathroom wall Face L) + ~16 ft YELLOW 12/2 up to JB-BATH (#13), and 10-yr battery-life smoke alarm on existing wiring.",
+        "Casing & Chair-Rail Rule: Record every span to outer casing edge; Hallway uses a 2-1/2 in chair rail at 38-1/2 to 41 in AFF (lowers 13-1/2 to 34-1/2 in, uppers 45 to 100 in below 104 in upper rail)."
       ],
       "es": [
-        "Equipo de Medición y ENT: Cinta de 25 pies, láser verde, cinta azul, 1 caja para H1 (18 pulg. AFF) + manguera ENT 3/4 pulg. vacía con guía y detector humo/CO batería sellada 10 años.",
-        "Regla de Chambranas: Medir cada paño A, B1, B2, B3 y C al borde exterior de chambrana (no mezclar estudios de riel 2.5 pulg. con 2 pulg.)."
+        "Equipo de Medición y Obra Negra H1: Cinta de 25 pies, láser verde, cinta azul, 1 caja profunda 1-gang horizontal para H1 (rodapié aún no instalado de 9-1/2 pulg. [RUL-20261207-48] en muro abierto del Baño Cara L) + ~16 pies AMARILLO 12/2 hacia JB-BATH (#13), y detector de humo batería 10 años en cableado existente.",
+        "Regla de Chambranas y Riel: Medir cada paño al borde exterior de chambrana; el Pasillo usa riel de 2-1/2 pulg. en 38-1/2 a 41 pulg. SNPT (marcos bajos 13-1/2 a 34-1/2 pulg., altos 45 a 100 pulg. bajo riel de 104 pulg.)."
       ],
       "ru": [
-        "Комплект замеров и ENT: Рулетка 25 фут., лазер, синий скотч, подрозетник H1 (18\" AFF) + пустая гофра ENT 3/4\" с протяжкой и датчик дыма/CO с батареей на 10 лет.",
-        "Граница замеров: Все простенки A, B1, B2, B3 и C замерять строго от внешнего края наличника."
+        "Комплект замеров и монтажа H1: Рулетка 25 фут., лазер, синий скотч, глубокий горизонтальный подрозетник H1 (плинтус 9-1/2\" (до установки) на открытой стене ванной Face L) + ~16 фут. YELLOW 12/2 до JB-BATH (№13), датчик дыма на 10 лет на существующей проводке.",
+        "Правило наличников и рейки: Замерять от внешнего края наличника; в коридоре рейка 2-1/2\" на 38-1/2–41\" AFF (нижние рамки 13-1/2–34-1/2\", верхние 45–100\" под рейкой 104\")."
       ]
     },
     "steps": [
@@ -762,28 +874,28 @@
         "jump_step": "h1-elec",
         "photo_gate": true,
         "title": {
-          "en": "Step 2 — Set Hallway H1 Box (18 in AFF Empty ENT) & 10-Yr Sealed Smoke/CO",
-          "es": "Paso 2 — Instalar Caja H1 (18 pulg. AFF ENT Vacío) y Detector Humo/CO 10 Años",
-          "ru": "Шаг 2 — Установка коробки H1 (18\" AFF пустая ENT) и датчика дыма/CO на 10 лет"
+          "en": "Step 2 — Rough In Horizontal H1 on Open Bathroom Wall (Face L) -> Attic JB-BATH (#13) Before Wall Closes",
+          "es": "Paso 2 — Instalar H1 Horizontal en Muro Abierto del Baño (Cara L) -> JB-BATH (#13) Antes de Cerrar",
+          "ru": "Шаг 2 — Горизонтальная розетка H1 на открытой стене ванной (Face L) -> JB-BATH (№13) до зашивки"
         },
         "where": {
-          "en": "Set H1 on Hallway wall clear of lower moulding stiles at 18 in AFF; keep reused ceiling lights/3-way switches on Existing Panel (0 subpanel spaces).",
-          "es": "Fijar H1 en muro del Pasillo libre de montantes de moldura a 18 pulg. AFF; conservar luces y apagadores de escalera en Tablero Existente.",
-          "ru": "Установить коробку H1 на 18\" AFF мимо вертикалей рамок; старый свет и проходные выключатели остаются на существующем щите."
+          "en": "Mount horizontal H1 in unset 9-1/2 in hallway baseboard [RUL-20261207-48] on open Bathroom wall Face L (pier L-P2 rec., station OPEN ____ in) -> YELLOW 12/2 up to JB-BATH (#13); old-panel light/switch re-feed is OPEN.",
+          "es": "Montar H1 horizontal en rodapié aún no instalado de 9-1/2 pulg. [RUL-20261207-48] en muro abierto Cara L (paño L-P2 rec., estación ABIERTA ____ pulg.) -> AMARILLO 12/2 a JB-BATH (#13); realimentación de luces/apagadores viejos ABIERTA.",
+          "ru": "Установить H1 горизонтально в неустановленном плинтусе 9-1/2\" [RUL-20261207-48] на открытой стене ванной Face L (привязка ОТКРЫТА ____\") -> YELLOW 12/2 в JB-BATH (№13); переподключение старого света ОТКРЫТО."
         },
         "grab": {
           "en": [
-            "1x old-work box + 3/4 in blue ENT + pull string to Common Attic J-Box (352, 108)",
+            "1x deep 1-gang horizontal box (Face L) + ~16 ft YELLOW 12/2 straight up open Bathroom wall to Attic JB-BATH (#13)",
             "UL 217 8th Ed + UL 2034 10-year sealed-battery combo Smoke/CO alarm (0 14/3 intertie pull!)",
             "Oscillating cutter w/ HEPA dust control"
           ],
           "es": [
-            "1 caja + manguera ENT azul 3/4 pulg. con guía hacia Caja Ático Comunes (352, 108)",
+            "1 caja profunda 1-gang horizontal (Cara L) + ~16 pies AMARILLO 12/2 directo por muro abierto a JB-BATH (#13)",
             "Detector combinado Humo/CO batería sellada 10 años UL 217 8a Ed (cero cable 14/3)",
             "Cortadora oscilante con extracción HEPA"
           ],
           "ru": [
-            "Подрозетник + синяя гофра ENT 3/4\" с протяжкой в Common JB (352, 108)",
+            "Глубокий горизонтальный подрозетник (Face L) + ~16 фут. YELLOW 12/2 по открытой стене ванной в JB-BATH (№13)",
             "Комбинированный датчик дыма/CO с запаянной батареей 10 лет (без прокладки 14/3!)",
             "Реноватор с пылеудалением HEPA"
           ]
@@ -792,16 +904,16 @@
           {
             "id": "ha-s2-c1",
             "focus": "H1",
-            "en": "Install Hallway H1 outlet box at 18 in AFF centered cleanly inside lower frame bay with empty 3/4 in blue ENT.",
-            "es": "Instalar caja H1 en Pasillo a 18 pulg. AFF centrada en bahía inferior con manguera ENT azul 3/4 pulg. vacía.",
-            "ru": "Смонтировать коробку коридора H1 на 18\" AFF по центру нижней секции с пустой гофрой ENT 3/4\"."
+            "en": "Install Hallway H1 horizontal deep 1-gang box in the unset 9-1/2 in hallway baseboard [RUL-20261207-48] on open Bathroom wall Face L (station OPEN ____ in; 0 empty tube).",
+            "es": "Instalar caja profunda horizontal H1 en rodapié aún no instalado de 9-1/2 pulg. [RUL-20261207-48] en muro abierto Cara L (estación ABIERTA ____ pulg.; 0 tubo vacío).",
+            "ru": "Смонтировать горизонтальную коробку H1 в неустановленном плинтусе 9-1/2\" [RUL-20261207-48] на открытой стене ванной Face L (привязка ОТКРЫТА ____\"; без пустых труб)."
           },
           {
             "id": "ha-s2-c2",
             "focus": "COMMON",
-            "en": "Land H1 empty ENT + pull string at Common Attic J-Box (Trunk 10B) and hold wire pull until rough inspection.",
-            "es": "Llegar con ENT vacío y guía de H1 a Caja Ático Comunes (Troncal 10B) y pausar cable hasta inspección.",
-            "ru": "Вывести пустую гофру ENT с протяжкой от H1 в Common JB (ветка 10B) без кабеля до инспекции."
+            "en": "Pull ~16 ft YELLOW 12/2 from H1 straight up through open Bathroom wall studs into Attic JB-BATH (#13) BEFORE closing Bathroom wall (4 neutral electrician confirmations incl. 9-1/2 in baseboard box/plate fit apply).",
+            "es": "Subir ~16 pies de AMARILLO 12/2 desde H1 directo por el muro abierto del Baño hasta JB-BATH (#13) ANTES de cerrar el muro (4 confirmaciones para el electricista incl. ajuste en rodapié de 9-1/2 pulg.).",
+            "ru": "Поднять ~16 фут. YELLOW 12/2 от H1 по открытой стене ванной в JB-BATH (№13) ДО зашивки стены ванной (4 проверки электрику вкл. посадку коробки и рамки в плинтус 9-1/2\")."
           },
           {
             "id": "ha-s2-c3",
@@ -817,14 +929,14 @@
           "ru": "Целостность потолка коридора: Не вырезайте люк и не штробите под датчики внутри коридора — люк у Двери 4, датчики автономные 10 лет!"
         },
         "check": {
-          "en": "H1 box @ 18 in AFF + empty ENT pull string and Hallway 10-yr Smoke/CO placement are verified.",
-          "es": "Caja H1 @ 18 pulg. AFF con guía en ENT vacío y ubicación de detector Humo/CO 10 años verificadas.",
-          "ru": "Коробка H1 @ 18\" AFF с пустой ENT и место датчика дыма/CO на 10 лет проверены."
+          "en": "H1 horizontal box in unset 9-1/2 in baseboard on open Bathroom wall Face L + YELLOW 12/2 to JB-BATH (#13) before close-in and 10-yr smoke alarm on existing wiring verified.",
+          "es": "Caja H1 horizontal en rodapié de 9-1/2 pulg. en Cara L + AMARILLO 12/2 a JB-BATH (#13) antes de cerrar y detector de humo 10 años en cableado existente verificados.",
+          "ru": "Горизонтальная коробка H1 в плинтусе 9-1/2\" на Face L + YELLOW 12/2 в JB-BATH (№13) до зашивки и датчик дыма на 10 лет проверены."
         },
         "instruction": {
-          "en": "Set H1 on Hallway wall clear of lower moulding stiles at 18 in AFF; keep reused ceiling lights/3-way switches on Existing Panel (0 subpanel spaces).",
-          "es": "Fijar H1 en muro del Pasillo libre de montantes de moldura a 18 pulg. AFF; conservar luces y apagadores de escalera en Tablero Existente.",
-          "ru": "Установить коробку H1 на 18\" AFF мимо вертикалей рамок; старый свет и проходные выключатели остаются на существующем щите."
+          "en": "Mount horizontal H1 in unset 9-1/2 in hallway baseboard [RUL-20261207-48] on open Bathroom wall Face L (pier L-P2 rec., station OPEN ____ in) -> YELLOW 12/2 up to JB-BATH (#13); old-panel light/switch re-feed is OPEN.",
+          "es": "Montar H1 horizontal en rodapié aún no instalado de 9-1/2 pulg. [RUL-20261207-48] en muro abierto Cara L (paño L-P2 rec., estación ABIERTA ____ pulg.) -> AMARILLO 12/2 a JB-BATH (#13); realimentación de luces/apagadores viejos ABIERTA.",
+          "ru": "Установить H1 горизонтально в неустановленном плинтусе 9-1/2\" [RUL-20261207-48] на открытой стене ванной Face L (привязка ОТКРЫТА ____\") -> YELLOW 12/2 в JB-BATH (№13); переподключение старого света ОТКРЫТО."
         },
         "field_trap": {
           "en": "Hallway Ceiling Trap: Never cut an attic hatch or 14/3 alarm trench in the interior Hallway plaster ceiling — hatch is outside Door 4 and alarms use 10-yr sealed batteries!",
@@ -835,16 +947,16 @@
           {
             "id": "ha-s2-c1",
             "focus": "H1",
-            "en": "Install Hallway H1 outlet box at 18 in AFF centered cleanly inside lower frame bay with empty 3/4 in blue ENT.",
-            "es": "Instalar caja H1 en Pasillo a 18 pulg. AFF centrada en bahía inferior con manguera ENT azul 3/4 pulg. vacía.",
-            "ru": "Смонтировать коробку коридора H1 на 18\" AFF по центру нижней секции с пустой гофрой ENT 3/4\"."
+            "en": "Install Hallway H1 horizontal deep 1-gang box in the unset 9-1/2 in hallway baseboard [RUL-20261207-48] on open Bathroom wall Face L (station OPEN ____ in; 0 empty tube).",
+            "es": "Instalar caja profunda horizontal H1 en rodapié aún no instalado de 9-1/2 pulg. [RUL-20261207-48] en muro abierto Cara L (estación ABIERTA ____ pulg.; 0 tubo vacío).",
+            "ru": "Смонтировать горизонтальную коробку H1 в неустановленном плинтусе 9-1/2\" [RUL-20261207-48] на открытой стене ванной Face L (привязка ОТКРЫТА ____\"; без пустых труб)."
           },
           {
             "id": "ha-s2-c2",
             "focus": "COMMON",
-            "en": "Land H1 empty ENT + pull string at Common Attic J-Box (Trunk 10B) and hold wire pull until rough inspection.",
-            "es": "Llegar con ENT vacío y guía de H1 a Caja Ático Comunes (Troncal 10B) y pausar cable hasta inspección.",
-            "ru": "Вывести пустую гофру ENT с протяжкой от H1 в Common JB (ветка 10B) без кабеля до инспекции."
+            "en": "Pull ~16 ft YELLOW 12/2 from H1 straight up through open Bathroom wall studs into Attic JB-BATH (#13) BEFORE closing Bathroom wall (4 neutral electrician confirmations incl. 9-1/2 in baseboard box/plate fit apply).",
+            "es": "Subir ~16 pies de AMARILLO 12/2 desde H1 directo por el muro abierto del Baño hasta JB-BATH (#13) ANTES de cerrar el muro (4 confirmaciones para el electricista incl. ajuste en rodapié de 9-1/2 pulg.).",
+            "ru": "Поднять ~16 фут. YELLOW 12/2 от H1 по открытой стене ванной в JB-BATH (№13) ДО зашивки стены ванной (4 проверки электрику вкл. посадку коробки и рамки в плинтус 9-1/2\")."
           },
           {
             "id": "ha-s2-c3",
@@ -858,26 +970,93 @@
     ]
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-02 17:04 PT",
-    "status_now_sha256": "2933f386117a",
-    "status_now_sha256_12": "2933f386117a",
-    "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
+    "status_now_watermark": "2026-12-07 20:22 PT",
+    "status_now_sha256": "f490b6d5f7a4",
+    "status_now_sha256_12": "f490b6d5f7a4",
+    "this_week_crew_owner": "28-in outward-swing bathroom door framing, 38-1/2 to 41 in chair rail & H1 on open Bath wall Face L -> JB-BATH (#13)",
     "installed_on_site": [],
+    "reported_installed": [],
     "verified_installed": [],
-    "active_holds": [
-      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF`…",
-      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
-      "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection)."
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "hold:hallway:0c7a1901",
+        "text": "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:hallway/hallway-plan-data.json"
+        ],
+        "plan_ids": [
+          "hallway/hallway-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:hallway:eda259db",
+        "text": "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:hallway/hallway-plan-data.json"
+        ],
+        "plan_ids": [
+          "hallway/hallway-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:hallway:365443de",
+        "text": "Hallway `H1` horizontal box on open Bathroom wall `Face L` (unset `9-1/2\"` hallway baseboard `[RUL-20261207-48]`, station `OPEN` `____\"`) + `YELLOW 12/2` straight up to Attic `JB-BATH` (`#13`) BEFORE closing Bathroom wall (`[RUL-20261207-36, -38]`).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:hallway/hallway-plan-data.json"
+        ],
+        "plan_ids": [
+          "hallway/hallway-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:hallway:f946e724",
+        "text": "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middle rail (`601.01 LF` frames / `98.25 LF` mixed rail in Option B + Hall vs. `622.26 LF` frames / `19.66 LF` Hall rail in Option A + Hall). Do **not** pool `2.5-in.` Hall rail studies with `2-in.` room rails or order sticks until finished casing-to-casing spans are measured on site.",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:hallway:2dc530ce",
+        "text": "Hallway `H1` horizontal box on open Bathroom wall `Face L` (unset `9-1/2\"` hallway baseboard `[RUL-20261207-48]`, station `OPEN` `____\"`) + `YELLOW 12/2` straight up to Attic `JB-BATH` (`#13`) BEFORE closing Bathroom wall (`[RUL-20261207-36, -38]`).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:hallway:3293c4c4",
+        "text": "Hallway `H1` horizontal box on open Bathroom wall `Face L` (unset `9-1/2\"` hallway baseboard `[RUL-20261207-48]`, station `OPEN` `____\"`) + `YELLOW 12/2` straight up to Attic `JB-BATH` (`#13`) BEFORE closing Bathroom wall (`[RUL-20261207-36, -38]`).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
     ],
+    "active_holds": [
+      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",
+      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
+      "Hallway `H1` horizontal box on open Bathroom wall `Face L` (unset `9-1/2\"` hallway baseboard `[RUL-20261207-48]`, station `OPEN` `____\"`) + `YELLOW 12/2` straight up to Attic `JB-BATH` (`#13`) BEFORE closing Bathroom wall (`[RUL-20261207-36, -38]`).",
+      "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middle rail (`601.01 LF` frames / `98.25 LF` mixed rail in Option B + Hall vs. `622.26 LF` frames / `19.66 LF` Hall rail in Option A + Hall). Do **not** pool `2.5-in.` Hall rail studies with `2-in.` room rails or order sticks until finished casing-to-casing spans are measured on site.",
+      "Hallway `H1` horizontal box on open Bathroom wall `Face L` (unset `9-1/2\"` hallway baseboard `[RUL-20261207-48]`, station `OPEN` `____\"`) + `YELLOW 12/2` straight up to Attic `JB-BATH` (`#13`) BEFORE closing Bathroom wall (`[RUL-20261207-36, -38]`).",
+      "Hallway `H1` horizontal box on open Bathroom wall `Face L` (unset `9-1/2\"` hallway baseboard `[RUL-20261207-48]`, station `OPEN` `____\"`) + `YELLOW 12/2` straight up to Attic `JB-BATH` (`#13`) BEFORE closing Bathroom wall (`[RUL-20261207-36, -38]`)."
+    ],
+    "active_holds_count": 6,
     "pending_triage_count": 0,
     "pending_triage_notes": [],
     "untriaged_session_count": 0,
     "governing_spec": "hallway/SPEC.md",
-    "spec_sha256_12": "c0e7c7be2fa6"
+    "spec_sha256_12": "a64d7aa6e403",
+    "source_generation": "8efd7d4a1d2d53a3"
   },
   "active_holds": [
     "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",
     "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
-    "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection)."
-  ]
+    "Hallway `H1` horizontal box on open Bathroom wall `Face L` (unset `9-1/2\"` hallway baseboard `[RUL-20261207-48]`, station `OPEN` `____\"`) + `YELLOW 12/2` straight up to Attic `JB-BATH` (`#13`) BEFORE closing Bathroom wall (`[RUL-20261207-36, -38]`)."
+  ],
+  "revision": "2026-12-07-hallway-r12"
 }

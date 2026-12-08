@@ -6,6 +6,7 @@
 <style>
 @page { size: letter landscape; margin: 0.20in 0.24in; }
 * { box-sizing: border-box; }
+img { object-fit: contain; }
 html, body {
   margin: 0; padding: 0; background: #ffffff; color: #15181a;
   font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
@@ -164,7 +165,7 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
 .pv-grid svg{width:100%;height:auto;display:block}
 .pv-legend{display:flex;flex-wrap:wrap;gap:2pt 12pt;font-size:8.2pt;line-height:1.2;align-items:center;border-top:1px solid #92a398;padding-top:3pt}
 .pv-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8pt;line-height:1.1}
-.pv-sheet .pv-table th,.pv-sheet .pv-table td,.pv-table th,.pv-table td{border:1px solid #9fb0a8;padding:.5pt 3.5pt;text-align:left;vertical-align:top;font-size:8pt;line-height:1.1}
+.pv-sheet .pv-table th,.pv-sheet .pv-table td,.pv-table th,.pv-table td{border:1px solid #9fb0a8;padding:.35pt 3.2pt;text-align:left;vertical-align:top;font-size:8pt;line-height:1.05}
 .pv-table th{background:#e7eeea;font-size:8pt}
 .pv-table td.pv-n{font-weight:700;font-size:10pt;text-align:center}
 .pv-table tr.pv-spare td{color:#48524e}
@@ -177,16 +178,16 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
 .pv-body{display:flex;flex-direction:column;gap:4pt;flex:1;min-height:0}
 .pv-count .pv-row{font-size:8pt;color:#3b4541}
 .pv-notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.2in;align-items:start}
-.pv-notes h2{font-size:10.5pt;line-height:1.2;margin:0 0 2pt;color:#193c33}
-.pv-notes div>h2:not(:first-child){margin-top:6pt}
-.pv-notes p,.pv-notes li{font-size:9pt;line-height:1.24;margin:0 0 2pt}
+.pv-notes h2{font-size:10pt;line-height:1.15;margin:0 0 1.5pt;color:#193c33}
+.pv-notes div>h2:not(:first-child){margin-top:4pt}
+.pv-notes p,.pv-notes li{font-size:8.4pt;line-height:1.16;margin:0 0 1.4pt}
 .pv-notes ul,.pv-notes ol{margin:0 0 2pt;padding-left:14pt}
 .pv-notes .pv-row{font-size:8pt;color:#3b4541;overflow-wrap:anywhere}
 .pv-notes .pv-rec{border:1.4px dashed #6b4e00;padding:2pt 4pt;margin:3pt 0}
-.pv-notes ul.pv-open li{font-size:8.5pt;line-height:1.18;margin:0 0 1.5pt}
+.pv-notes ul.pv-open li{font-size:8.2pt;line-height:1.14;margin:0 0 1.2pt}
 .pv-steps{columns:2;column-gap:.22in;margin:3pt 0;padding-left:15pt}
 .pv-steps li{font-size:9pt;line-height:1.24;margin:0 0 4pt;break-inside:avoid}
-.pv-race{font-size:9pt;line-height:1.25;border:1.4px dashed #6b4e00;padding:3pt 5pt;margin:2pt 0 4pt}
+.pv-race{font-size:8.3pt;line-height:1.15;border:1.4px dashed #6b4e00;padding:2pt 4pt;margin:1.5pt 0 2.5pt}
 .pv-race .pv-row{font-size:8pt;color:#3b4541;overflow-wrap:anywhere}
 .pv-blank{display:block;height:10pt;border-bottom:1px solid #59635f;margin:0 0 3pt}
 .pv-sheet-h1{font-size:15pt!important;line-height:1.12!important;margin:2pt 0!important}
@@ -246,10 +247,10 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
 <body>
 
 <!-- ==================== SHEET E-01 ==================== -->
-<nav class="pk-nav" aria-label="packets"><a href="index-en.html">Index</a> · <a href="e-4-en.html">Previous: E-4</a> · <a href="e-6-en.html">Next: E-6</a> · <a href="e-5-en.pdf">PDF</a> · <a href="e-5-es.html">Español</a></nav><div class="pk-cover" data-packet-cover="E-5"><div class="pk-kicker"><span>1231 11th Avenue · Unit 4</span><span>Whole-unit electrical · Electrical master sheets</span></div><h1>Packet E-5 · Bathroom and laundry</h1><p class="pk-lead"><strong>For:</strong> Rough-in in the bathroom and the laundry closet.</p><h2>Sheets in this packet</h2><ol><li>E-05 — Bathroom (#13 Aligned to Rev R3 Wainscot) &amp; Laundry Closet (#14 DF) Elevations <span class="pk-id">· E-05</span></li></ol><h2>Locked on these sheets</h2><ul><li class="pk-item pk-locked">#14 Laundry (LG WKG101HVA): 1x Plain White TR Duplex (LAUN-1) for both 120V plugs, settled at 18″ AFF all the way in the back of the laundry closet [RUL-20261207-08]. Check Murphy-door clearance before layout; the retained old light is separate. Dual-Function AFCI/GFCI reset at Dining Subpanel (BRN120A1CS).</li></ul><h2>Open on these sheets</h2><p>None prints on these sheets.</p><p>Every open item and locked decision, in full: packet E-2, sheets “DS-03 · Dining Subpanel: owner decisions and holds” and “DS-04 · Dining Subpanel: open items, the ten new room outlets and the spare conduits”.</p><h2>Next</h2><p>Open next: packet E-6 · Kitchen from the panel.</p><div class="pk-foot"><span>Packet cover · not a drawing sheet</span><span>E-5</span></div></div><section class="sheet">
+<nav class="pk-nav" aria-label="packets"><a href="index-en.html">Index</a> · <a href="e-4-en.html">Previous: E-4</a> · <a href="e-6-en.html">Next: E-6</a> · <a href="e-5-en.pdf">PDF</a> · <a href="e-5-es.html">Español</a></nav><div class="pk-cover" data-packet-cover="E-5"><div class="pk-kicker"><span>1231 11th Avenue · Unit 4</span><span>Whole-unit electrical · Electrical master sheets</span></div><h1>Packet E-5 · Bathroom and laundry</h1><p class="pk-lead"><strong>For:</strong> Rough-in in the bathroom and the laundry closet.</p><h2>Sheets in this packet</h2><ol><li>E-05 — Bathroom (#13 Aligned to Rev R3 Wainscot) &amp; Laundry Closet (#14 DF) Elevations <span class="pk-id">· E-05</span></li></ol><h2>Locked on these sheets</h2><ul><li class="pk-item pk-locked">LOCKED: accepted — #14 Laundry 20A TR duplex (LAUN-1) sits at 18&quot; AFF all the way in the back (BRN120A1CS DF at Subpanel; move LG WKG101HVA in before Murphy door).</li></ul><h2>Open on these sheets</h2><ul><li class="pk-item">OPEN: recommended raising T1 above 13&quot; AFF or setting horizontal centered in Bay 3 so a 4-1/2&quot; plate clears the 10-11/16&quot; lower bead; not yet accepted</li><li class="pk-item">OPEN: recommended electrician confirmation of H1 on #13 (1: CEC 210.11(C)(3)/210.52(H) — re-feed from #10 if refused, never omit; 2: CEC 210.12(A) AFCI BR120 vs BRN120AFCS; 3: LINE vs LOAD GFCI; 4: box &amp; horizontal plate fit in 9-1/2&quot; baseboard); not yet accepted</li></ul><p>Every open item and locked decision, in full: packet E-2, sheets “DS-03 · Dining Subpanel: owner decisions and holds” and “DS-04 · Dining Subpanel: open items, the ten new room outlets and the spare conduits”.</p><h2>Next</h2><p>Open next: packet E-6 · Kitchen from the panel.</p><div class="pk-foot"><span>Packet cover · not a drawing sheet</span><span>E-5</span></div></div><section class="sheet">
   <div class="hdr">
     <div class="hdr-left">
-      <div class="kicker">1231 11TH AVENUE · UNIT 4 · WHOLE-UNIT ELECTRICAL MASTER SHEETS REV R9.3 OPTION 2 (GOVERNING)</div>
+      <div class="kicker">1231 11TH AVENUE · UNIT 4 · BATHROOM (#13 + HALLWAY BASEBOARD H1) &amp; LAUNDRY (#14)</div>
       <h1>E-05 — Bathroom (#13 Aligned to Rev R3 Wainscot) & Laundry Closet (#14 DF) Elevations</h1>
     </div>
     <div class="hdr-right">
@@ -259,7 +260,7 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
   </div>
   <div class="ok-bar">
     <strong>LOCKED DECISIONS (NOV 24–26):</strong>
-    Bathroom pocket door PERMANENTLY RETIRED -> 28" outward-swing hallway door (solid South stud wall; BSW switches permitted). Circuit #13 uses BR120 (AFCI-exempt CEC 210.12(B)) + 2x 20A Slim LINE GFCIs (V1 & T1). Laundry #14 uses 1x 20A WashTower duplex LAUN-1 (BRN120A1CS DF); move LG WashTower in BEFORE hanging Murphy door.
+    Bathroom pocket door PERMANENTLY RETIRED -> 28" outward-swing hallway door (solid South stud wall; BSW switches permitted). Circuit #13 feeds 7 Bath devices + Hallway 9-1/2&quot; baseboard H1 via JB-BATH (2x 20A Slim LINE GFCIs V1 &amp; T1; confirm 4 H1 checks with electrician). Laundry #14 uses 1x 20A WashTower duplex LAUN-1 (BRN120A1CS DF); move LG WashTower in BEFORE hanging Murphy door.
   </div>
   <div class="svg-box">
     <svg viewBox="0 0 748 272" xmlns="http://www.w3.org/2000/svg">
@@ -278,12 +279,12 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
       <!-- Cabinet B19 &amp; Side Vanity Sconces B20-L / B20-R (65" AFF) -->
       <rect x="75" y="70" width="52" height="62" rx="4" fill="#fcf7eb" stroke="#9a5b06" stroke-width="1.3"/>
       <text x="101" y="98" text-anchor="middle" font-size="6.8" font-weight="700" fill="#9a5b06">B19 CAB</text>
-      <text x="101" y="109" text-anchor="middle" font-size="6.0" fill="#9a5b06">50"–73.6" AFF</text>
+      <text x="101" y="109" text-anchor="middle" font-size="6.0" fill="#9a5b06">50"–73-5/8" AFF</text>
       <rect x="40" y="82" width="10" height="34" rx="2" fill="#d97706" stroke="#9a5b06" stroke-width="0.9"/>
       <rect x="152" y="82" width="10" height="34" rx="2" fill="#d97706" stroke="#9a5b06" stroke-width="0.9"/>
       <text x="45" y="76" text-anchor="middle" font-size="5.9" font-weight="700" fill="#9a5b06">B20-L 65"</text>
       <text x="157" y="76" text-anchor="middle" font-size="5.9" font-weight="700" fill="#9a5b06">B20-R 65"</text>
-      <text x="101" y="61" text-anchor="middle" font-size="5.6" font-weight="700" fill="#9a5b06">2x Sconces (7.5" &amp; 38" fr SW · 4"×1.5" Oct)</text>
+      <text x="101" y="61" text-anchor="middle" font-size="5.6" font-weight="700" fill="#9a5b06">2x Sconces (7-1/2" &amp; 38" fr SW · 4"×1-1/2" Oct)</text>
       <!-- V1 20A Slim LINE GFCI @ 48" AFF -->
       <rect x="30" y="142" width="16" height="11" fill="#2b673c" stroke="#111416"/>
       <g><rect x="49.7" y="143.7" width="110.6" height="8.8" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="none" stroke-width="0.75"/><text x="52.0" y="150.0" text-anchor="start" font-size="6.0" font-weight="700" fill="#2b673c">#13 V1 LINE GFCI @ 48" AFF</text></g>
@@ -299,12 +300,12 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
       <rect x="214" y="45" width="122" height="68" rx="3" fill="#ffffff" stroke="#1b5670" stroke-width="1.1"/>
       <text x="275" y="55" text-anchor="middle" font-size="5.7" font-weight="700" fill="#1b5670">CEILING PLAN (N=Top, W=Left)</text>
       <circle cx="234" cy="67" r="5.0" fill="#2b673c" stroke="#111416" stroke-width="1.0"/>
-      <text x="242" y="69" font-size="5.5" font-weight="700" fill="#2b673c">BFAN (12.5"E × 15"S)</text>
+      <text x="242" y="69" font-size="5.5" font-weight="700" fill="#2b673c">BFAN (12-1/2"E × 15"S)</text>
       <circle cx="275" cy="86" r="5.0" fill="#eaf4ee" stroke="#2b673c" stroke-width="1.2"/>
       <line x1="271" y1="86" x2="279" y2="86" stroke="#2b673c" stroke-width="0.9"/>
       <line x1="275" y1="82" x2="275" y2="90" stroke="#2b673c" stroke-width="0.9"/>
       <text x="283" y="88" font-size="5.5" font-weight="700" fill="#2b673c">BLT Main</text>
-      <text x="275" y="107" text-anchor="middle" font-size="5.3" fill="#525d63">Via JB-BATH (Tisa Pin Verified)</text>
+      <text x="275" y="107" text-anchor="middle" font-size="5.3" fill="#525d63">Via JB-BATH (Field Pin Verified)</text>
 
       <!-- South Entry Wall Face-On (Left = 2-Bay Wainscot East Pier; Right = BSW + 28" Door SW) -->
       <rect x="214" y="160" width="84" height="84" fill="#eaf4ee" stroke="#2b673c"/>
@@ -314,7 +315,7 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
       <g><rect x="226.4" y="227.5" width="59.2" height="9.0" rx="2.5" fill="#ffffff" fill-opacity="0.97" stroke="#2b673c" stroke-width="0.75"/><text x="256.0" y="234.0" text-anchor="middle" font-size="5.5" font-weight="700" fill="#2b673c">2-Bay Wainscot</text></g>
       <rect x="245" y="138" width="22" height="14" fill="#2b673c" stroke="#111416"/>
       <text x="256" y="124" text-anchor="middle" font-size="6.1" font-weight="700" fill="#2b673c">#13 BSW 2-Gang (0 Dimmers)</text>
-      <text x="256" y="133" text-anchor="middle" font-size="5.4" font-weight="700" fill="#2b673c">55-13/16" E of SW · 48" AFF</text>
+      <text x="256" y="133" text-anchor="middle" font-size="5.4" font-weight="700" fill="#2b673c">55-13/16" E of SW · 48" AFF</text><rect x="209" y="246" width="138" height="12" rx="2" fill="#fff7ed" stroke="#ea580c" stroke-width="0.9"/><text x="278" y="254.2" text-anchor="middle" font-size="5.1" font-weight="700" fill="#9a3412">+ Hall Face L H1 in 9-1/2" Baseboard -> JB-BATH</text>
 
       <!-- 3. Bathroom East Toilet Wall -->
       <rect x="356" y="12" width="194" height="250" rx="4" fill="#fafbfa" stroke="#15181a" stroke-width="1.4"/>
@@ -332,7 +333,7 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
       <rect x="507" y="202" width="12" height="20" fill="#2b673c" stroke="#111416"/>
       <line x1="513" y1="202" x2="513" y2="152" stroke="#2b673c" stroke-width="0.9" stroke-dasharray="2,2"/>
       <g><rect x="411.0" y="119.3" width="110.0" height="9.2" rx="2.5" fill="#eaf4ee" fill-opacity="0.97" stroke="#2b673c" stroke-width="0.75"/><text x="466.0" y="126.0" text-anchor="middle" font-size="6.2" font-weight="700" fill="#2b673c">#13 T1 Vertical LINE GFCI</text></g>
-      <text x="466" y="138" text-anchor="middle" font-size="5.9" fill="#2b673c">12.5"–13" AFF (&gt;36" tub rim)</text>
+      <text x="466" y="138" text-anchor="middle" font-size="5.9" fill="#2b673c">13" AFF (OPEN plate check) (&gt;36" tub rim)</text>
       <text x="466" y="148" text-anchor="middle" font-size="5.8" fill="#525d63">Separate 12/2 leg -&gt; Spare #19</text>
 
       <!-- 4. Laundry Closet #14 -->
@@ -353,14 +354,9 @@ th { background: #ebf0f2; font-weight: 700; color: #15181a; }
     </svg></div>
   <div class="card" style="margin-top:4px;">
     <h2>Wiring Notes — Bathroom (#13 · 100% 12/2 Yellow) & Laundry (#14 · 12/2 Yellow)</h2>
-    <ul class="steps">
-      <li><strong>#13 Bathroom (V1, T1, BLT, BFAN, B20-L/R, BSW via JB-BATH):</strong> Wire ceiling directly via JB-BATH: BFAN exhaust fan at 12-1/2" E of West window wall × 15" S of North tub wall, BLT main ceiling light (36-1/16" E × 45" S), and BSW 2-gang switch (zero dimmers: Lutron MS-VPS2H vacancy ON/OFF + Decora ON/OFF) centered on 32-5/8" East pier (16-5/16" W of SE / 55-13/16" E of SW, 48" AFF). V1 (48" AFF West) & T1 (13" AFF East @ 73-7/16" S, >36" tub) LINE-only with separate pre-tile 12/2 leg for T1 (Spare #19).</li>
-      <li><strong>B20-L/R Side Sconces & Pre-Close-In Blocking:</strong> West-wall vanity side sconces at 7-1/2" & 38" N of SW casing (65" AFF, 4"×1-1/2" metal octagon boxes, 0 pancake boxes) flanking surface cabinet B19 (50"–73.62" AFF, CL 22-3/4"). Confirm blocking for B19, fixed glass, and pedestal sink; photograph Panasonic FV-0511VQC1 (BFAN) housing & vent route before ceiling close-in.</li>
-      <li><strong>Attic 1×2 Wooden Cable Guard Strips (CEC 334.23 / 320.23(A)):</strong> Screw ordinary 1×2 × 8 ft wood furring strips (qty to measure / verify stock) into ceiling joists ONLY (0 roof screws) along both sides of exposed attic NM-B runs within 72&quot; of hatches and across joist tops toward attic boxes; installed guards stand at least as high as the cables (3/4&quot; flat; 1-1/2&quot; on edge at crossings — physical protection while the NM-B jacket insulates).</li>
-      <li><strong>#14 Laundry (LG WKG101HVA):</strong> 1x Plain White TR Duplex (LAUN-1) for both 120V plugs, settled at 18″ AFF all the way in the back of the laundry closet [RUL-20261207-08]. Check Murphy-door clearance before layout; the retained old light is separate. Dual-Function AFCI/GFCI reset at Dining Subpanel (BRN120A1CS).</li>
-    </ul>
+    <ul class="steps"><li><strong>#13 Bathroom + Hallway Baseboard H1 via JB-BATH (5× 12/2 = 25.31/42 cu in):</strong> Wire BFAN (12-1/2&quot; E × 15&quot; S, on V1 LOAD), BLT (36-1/16&quot; E × 45&quot; S), BSW 2-gang ON/OFF switches (55-13/16&quot; E, 48&quot; AFF, 0 dimmers), V1 (48&quot; AFF West), T1 (13&quot; AFF East @ 73-7/16&quot; S, &gt;36&quot; tub; <b>OPEN: recommended raising T1 above 13&quot; AFF or setting horizontal centered in Bay 3 so a 4-1/2&quot; plate clears the 10-11/16&quot; lower bead; not yet accepted</b>), plus <strong>Hallway H1 horizontal IN the unset 9-1/2&quot; baseboard (wood sealed) on Hallway Face L (~16 ft YELLOW 12/2 up open studs to JB-BATH before Bath wall closes &amp; before baseboard set; station OPEN ____&quot;)</strong>.</li><li><strong>4 Electrician Confirmations for H1 &amp; Bath Trim/Blocking:</strong> <b>OPEN: recommended electrician confirmation of H1 on #13 (1: CEC 210.11(C)(3)/210.52(H) — re-feed from #10 if refused, never omit; 2: CEC 210.12(A) AFCI BR120 vs BRN120AFCS; 3: LINE vs LOAD GFCI; 4: box &amp; horizontal plate fit in 9-1/2&quot; baseboard); not yet accepted.</b> Sconces B20-L/R at 7-1/2&quot; &amp; 38&quot; N (65&quot; AFF, 4&quot;×1-1/2&quot; octagon) flank B19 (50&quot;–73-5/8&quot; AFF); 9-1/2&quot; primed pine dry-wall baseboard &amp; sealed pine window trim.</li><li><strong>Attic 1×2 Cable Guards &amp; #14 Laundry (18&quot; AFF in Back):</strong> Screw untreated 1×2 wood guard strips into ceiling joists ONLY (0 roof screws, height &gt;= cable, measure runs). <strong>LOCKED: accepted — #14 Laundry 20A TR duplex (LAUN-1) sits at 18&quot; AFF all the way in the back (BRN120A1CS DF at Subpanel; move LG WKG101HVA in before Murphy door).</strong></li></ul>
   </div>
-  <div class="ftr" style="flex-wrap:wrap"><span>1231 11th Ave Unit 4 · Rev R9.3 Option 2 · Dec 2, 2026 · Governing Set (Supersedes R1–R8) · Drawings: model and spec, not tape</span><span>Zero pricing · 0 Subpanel spaces for Existing Panel · Add +t (est. 3/4") off subfloor</span></div>
+  <div class="ftr" style="flex-wrap:wrap"><span>1231 11th Ave Unit 4 · Bathroom &amp; Laundry · Dec 7, 2026 · Drawings: model and spec, not tape</span><span>Zero pricing · 0 Subpanel spaces for Existing Panel · Add +t (est. 3/4") off subfloor</span></div>
 </section>
 
 </body>

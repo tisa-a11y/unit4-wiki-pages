@@ -1,6 +1,6 @@
 # SAVE POINT · Unit 4 whole-unit electrical plans · panel schedule and panel view
 
-Date: 2026-12-07. Branch `feat/electrical-two-counters-no-smoke-lv-20261207`. This is a staged save point. Nothing here is
+Date (`date -u`): `2026-12-08T07:50:00Z` (`2026-12-07` PT · Staged `Rev R12` incl. `[RUL-20261207-32..43, -46..52]`). Branch `feat/electrical-two-counters-no-smoke-lv-20261207`. This is a staged save point. Nothing here is
 published or installed; the owner decides on publishing. The commit is the one that contains this file:
 `git log -1 --format=%h -- documents/electrical/SAVE-POINT.md`.
 
@@ -52,11 +52,11 @@ confirmed a count above one or a size.
 
 | Document | HTML source | HTML sha256 | PDF (derived) | Pages | PDF sha256 |
 |---|---|---|---|---|---|
-| Whole-unit electrical master set (EN) | `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.html` | `8a1a308577da0b0994cc88dc588d90b0c143a60f80888f6efff8c345a4e940b8` | `wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` | 16 | `d13808a1833d112bba7f164f3933f69f437eb594fc03c599a49a61135e74d918` |
-| Dining Subpanel plan (EN) | `documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.html` | `d6837931f8c31ad090213cf00bcf6aa49a68b5fefadd144f5252a678779ae200` | `wiki-pdfs/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf`<br>`documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf` | 7 | `e1daac0c6304b2b857ee1c242be8d0ec613f0bfc916574cfdc46d8026204b55b` |
+| Whole-unit electrical master set (EN) | `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.html` | `fa7dc1c15bfca409da7ebb88e4d1dd657fd23671b9d86d52e147b63216840067` | `wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` | 16 | `99a7c0b82adf1d7f52d9db61549810a4df8798d0fadcda9ed98ebd5a3ce5028a` |
+| Dining Subpanel plan (EN) | `documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.html` | `3711406e62d7c6df40071a896c48a5bb469d53a5259137413300641129b6be64` | `wiki-pdfs/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf`<br>`documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.pdf` | 7 | `10dc3eacc4949d8368163625923812de2dd98ab218a78f6c0018aac16414810d` |
 | Kitchen walk-in electrical playbook (EN) | `documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.html` | `c50145cdd1a54cd62ae5573c1393c54fd918cfe7616c420304ff41a1cefabd39` | `wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf`<br>`documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_EN.pdf` | 5 | `03f1395d5781a0c01225d083e3e9dd384246d246a34c1c30e84ad12bafd74b81` |
-| Whole-unit electrical master set (ES) | `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.html` | `87bf72b0bf3c732874c5253d7dedd50bd04dfebda86491023a26642986b87c1c` | `wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.pdf` | 16 | `6cc557e085d5333222ea0d4e49c459edfa44d6b008a709bb9d8ce92e831745b4` |
-| Dining Subpanel plan (ES) | `documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.html` | `0770a17fde2ea594ed316da3ee568bf684d11ad385e26d911159cbb17be90cff` | `wiki-pdfs/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf`<br>`documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf` | 7 | `8d7f3dd9b7d8b81d395e2f41a180e6ac09a928e5f4a8a1f84685b4a7e2293aad` |
+| Whole-unit electrical master set (ES) | `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.html` | `5e701a6891f4881f13650aee8011058856c17bc61a41c285cab9e8b7779a3b98` | `wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.pdf` | 16 | `ffd85735036cc9bc9dd3f6a9320a00b018d43c8bbc361028ea1c41acd4ff1324` |
+| Dining Subpanel plan (ES) | `documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.html` | `91bae8ac153558bfb56e1cd454a044c5f86e80eb484a4940ee2eb3db41871e07` | `wiki-pdfs/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf`<br>`documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.pdf` | 7 | `ccf949ebf42cfee14b41eabb19dcec8c332ac0055bcf4bfecde003a3074b6942` |
 | Kitchen walk-in electrical playbook (ES) | `documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.html` | `9284fc5f4338b1ee8a85699cc6102ccdaae0731e46d5a29f8f101e1f431666f9` | `wiki-pdfs/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf`<br>`documents/kitchen/2026-11-30_U4_Kitchen_Walk-In-Electrical-Playbook_RevR9_ES.pdf` | 5 | `9ca0cb7a7ed908a517ecf9c25d25dd4abe20a49de0a1906339e0ccf452a30718` |
 
 A rebuilt PDF has a new sha256 every time (the file carries its creation time). Compare page counts and look at the pages.
@@ -66,10 +66,10 @@ to travel with an HTML file.
 
 Standalone copies of the two panel drawings (same drawings as inside the HTML, for use elsewhere):
 
-- `documents/electrical/panel-view/Dining-Subpanel_cable-entries_EN.svg` · `63f274475aa7b76a`
-- `documents/electrical/panel-view/Dining-Subpanel_cable-entries_ES.svg` · `112cd989d6222150`
-- `documents/electrical/panel-view/Dining-Subpanel_panel-front_EN.svg` · `6d1ab7d6ec2926f5`
-- `documents/electrical/panel-view/Dining-Subpanel_panel-front_ES.svg` · `322a7bee6ecfcf95`
+- `documents/electrical/panel-view/Dining-Subpanel_cable-entries_EN.svg` · `9f49c0fdf1d05582`
+- `documents/electrical/panel-view/Dining-Subpanel_cable-entries_ES.svg` · `92bd22afc6754c31`
+- `documents/electrical/panel-view/Dining-Subpanel_panel-front_EN.svg` · `0d6f2454037e3edf`
+- `documents/electrical/panel-view/Dining-Subpanel_panel-front_ES.svg` · `d69d89c3a2ec37c1`
 
 Other sources: `content/data/whole-unit-electrical-master-data.json` (the one panel schedule), `tools/panel_view.py`
 (generator and check), `tools/panel_view_pdf.py` (PDF build), `tests/test_panel_view.py` (tests).
@@ -283,3 +283,24 @@ fixes to the generated sheets were made in the master data and in `tools/panel_v
 
 When you make a direct edit inside a generated block or to a generated SVG, add a line here: date, file, sheet, what
 changed. Remove the line once the same change is in the master data or the generator.
+
+
+## 11. Rev R12 Outlet Redraw, Baseboard H1 & Zero-Backend Sheet Purity (`2026-12-08T07:50:00Z`)
+
+- **Ruled 10-Outlet Architecture (`[RUL-20261207-15, -32..41, -48]`):** `0` old-panel circuits reused (except laundry-closet light & existing smoke-detector wiring w/ 10-yr sealed batteries); unused old outlet holes patch over; old-panel room light/switch re-feed (`DNL/DNS, LVL/LVS, BDL/BDS, HL1/2, HSW1/2`) printed as `OPEN`. Living (`3` on `#10`: `LS-W, LS-E, LN-1`), Dining (`3` on `#17`: `O-1, O-2, O-3`, `0` on `Dining Subpanel` wall), Bedroom (`3` on `#10`: `B1, B2` North + `B3` South reused baseboard opening), Hallway (`1` on `#13`: `H1` horizontal IN unset `9-1/2"` baseboard on open Bathroom wall `Face L -> JB-BATH`, `5× 12/2 = 25.31/42.0 cu in` PASS, 4 neutral electrician confirmations).
+- **Zero Backend Clutter on User-Facing Sheets (`[RUL-20261207-49, -50, -52]`):** `0` `[RUL-...]`, `0` `.json` filenames, `0` internal schema keys, `0` `"1:1"` on scaled drawings (`Equal H & V scale (not full size)`), fractional linear inch dimensions, and `T1` `4-1/2"` cover-plate clearance against `10-11/16"` lower wainscot bead printed as `OPEN`.
+- **Skills Loaded (`read_file`):**
+- `/Users/tisavo/Agent-Skills/skills/plan-producer/SKILL.md` (`2026-12-08-r10`, also `2026-12-07-r5`) + `references/review-checklist.md`
+- `/Users/tisavo/Agent-Skills/skills/unit4-plan-producer/SKILL.md` (`2026-12-07-r2`) + `references/specialists-unit4.md`
+- `/Users/tisavo/Agent-Skills/skills/builder-drawings/SKILL.md` (`2026-12-07-r6`)
+- `/Users/tisavo/Agent-Skills/skills/unit4-interactive-plan-builder/SKILL.md` (`2026-12-07-r2`)
+- `/Users/tisavo/Agent-Skills/skills/unit4-ux-ui-and-usability/SKILL.md` (`2026-12-07-r5`)
+- `/Users/tisavo/Agent-Skills/skills/unit4-electrical-specialist/SKILL.md` (`2026-11-30-r6`)
+- `/Users/tisavo/Agent-Skills/skills/trade-electrical/SKILL.md` (`2026-12-03-r2`)
+- `/Users/tisavo/Agent-Skills/skills/lighting-designer/SKILL.md` (`2026-12-04-r1`)
+- `/Users/tisavo/Agent-Skills/skills/sf-code-check/SKILL.md` (`2026-12-04-r3`)
+- `/Users/tisavo/Agent-Skills/skills/appliance-install-crosscheck/SKILL.md` (`2026-12-04-r2`)
+- `/Users/tisavo/Agent-Skills/skills/unit4-attic-framing-and-fire/SKILL.md` (`2026-12-03-r1`)
+- `/Users/tisavo/Agent-Skills/skills/millwork-paneling-moulding/SKILL.md` (`2026-12-04-r3`)
+- `/Users/tisavo/Agent-Skills/skills/renovation-governing-docs/SKILL.md` (`2026-12-04-r2`)
+- `/Users/tisavo/Agent-Skills/skills/verification-before-completion/SKILL.md` (`2026-12-07-r8`)

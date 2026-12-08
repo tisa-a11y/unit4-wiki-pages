@@ -22,10 +22,10 @@
     {"sp": 7, "code": "Gas range", "codeEs": "Estufa de gas", "codeRu": "Плита", "status": "SETTLED", "amps": "15A", "wire": "14/2 NM-B (white)", "wshort": "14/2", "sku": "BRN115A1CS", "servesEn": "Gas range", "servesEs": "Estufa de gas", "servesRu": "Газовая плита", "spare": false, "df": true},
     {"sp": 8, "code": "Range hood", "codeEs": "Campana", "codeRu": "Вытяжка", "status": "SETTLED", "amps": "15A", "wire": "14/2 NM-B (white)", "wshort": "14/2", "sku": "BRN115AFCS", "servesEn": "Range hood", "servesEs": "Campana de la estufa", "servesRu": "Вытяжка", "spare": false, "df": false},
     {"sp": 9, "code": "Lighting", "codeEs": "Alumbrado", "codeRu": "Освещение", "status": "SETTLED", "amps": "15A", "wire": "14/2 NM-B (white)", "wshort": "14/2", "sku": "BRN115AFCS", "servesEn": "All lighting except the bathroom and the laundry closet light", "servesEs": "Todo el alumbrado excepto el baño y la luz del clóset de lavandería", "servesRu": "Всё освещение, кроме ванной и света в кладовой прачечной", "spare": false, "df": false},
-    {"sp": 10, "code": "Bedroom, hall, living outlets", "codeEs": "Contactos recámara, pasillo, sala", "codeRu": "Розетки спальни, коридора, гостиной", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120AFCS", "servesEn": "Bedroom, hall and living room receptacles", "servesEs": "Contactos de recámara, pasillo y sala", "servesRu": "Розетки спальни, коридора и гостиной", "spare": false, "df": false},
+    {"sp": 10, "code": "Living, bedroom outlets", "codeEs": "Contactos sala y recámara", "codeRu": "Розетки гостиной и спальни", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120AFCS", "servesEn": "Living room (3) and bedroom (3) receptacles", "servesEs": "Contactos de sala (3) y recámara (3)", "servesRu": "Розетки гостиной и спальни", "spare": false, "df": false},
     {"sp": 11, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Spare", "servesEs": "Reserva", "servesRu": "Резерв", "spare": true, "df": false},
     {"sp": 12, "code": "Spare", "codeEs": "Reserva", "codeRu": "Резерв", "status": "SPARE", "amps": "—", "wire": "—", "wshort": "", "sku": "—", "servesEn": "Spare", "servesEs": "Reserva", "servesRu": "Резерв", "spare": true, "df": false},
-    {"sp": 13, "code": "Bathroom", "codeEs": "Baño", "codeRu": "Ванная", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BR120", "servesEn": "Bathroom: receptacles, lights and fan", "servesEs": "Baño: contactos, luces y extractor", "servesRu": "Ванная: розетки, свет и вентилятор", "spare": false, "df": false},
+    {"sp": 13, "code": "Bathroom + hall H1", "codeEs": "Baño + pasillo H1", "codeRu": "Ванная и коридор H1", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BR120", "servesEn": "Bathroom receptacles, lights, fan + hallway baseboard H1", "servesEs": "Baño (contactos, luces, extractor) + rodapié pasillo H1", "servesRu": "Ванная: розетки, свет, вытяжка и коридор H1", "spare": false, "df": false},
     {"sp": 14, "code": "Laundry", "codeEs": "Lavandería", "codeRu": "Прачечная", "status": "SETTLED", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "BRN120A1CS", "servesEn": "Laundry closet receptacle, on its own circuit", "servesEs": "Contacto del clóset de lavandería, en circuito propio", "servesRu": "Розетка кладовой прачечной, отдельная линия", "spare": false, "df": true},
     {"sp": 15, "code": "Furnace", "codeEs": "Calefactor", "codeRu": "Печь", "status": "BY OTHERS (NEXT)", "amps": "20A", "wire": "12/2 NM-B (yellow)", "wshort": "12/2", "sku": "NEXT_HVAC_SUPPLIED", "servesEn": "Attic furnace", "servesEs": "Calefactor del ático", "servesRu": "Печь на чердаке", "spare": false, "df": false},
     {"sp": 16, "code": "Attic outlet", "codeEs": "Contacto ático", "codeRu": "Розетка чердака", "status": "BY OTHERS (NEXT)", "amps": "15A", "wire": "14/2 NM-B (white)", "wshort": "14/2", "sku": "NEXT_HVAC_SUPPLIED", "servesEn": "Attic service receptacle only", "servesEs": "Solo el contacto de servicio del ático", "servesRu": "Только сервисная розетка чердака", "spare": false, "df": false},
@@ -146,24 +146,24 @@
   }
 
   function buildStep1CanSvg() {
-    /* Left: Strict 1:1 Elevation (scaleX === scaleY === 2.45 px/in across full 54" W x 121.5" H)
+    /* Left: Strict 1:1 Elevation (scaleX === scaleY === 2.45 px/in across full 54" W x 121-1/2" H)
        Right: Strict 1:1 Top-Down Horizontal Plan Section (scaleX === scaleY === 9.0 px/in across 17.5" x 5.5" stud bay) */
     var S = 2.45, ox = 46, oy = 36, W = 54.0, H = 121.5;
     var svgW = 560, svgH = Math.round(oy + H * S + 34);
     function py(aff) { return oy + (H - aff) * S; }
     var Sp = 9.0, px0 = 309.25, py0 = 86.0; /* 17.5" * 9 = 157.5px centered around x=388; 5.5" * 9 = 49.5px */
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Subpanel 1:1 Elevation and 1:1 Stud-Bay Plan Section">' +
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Subpanel Equal-Scale Elevation and Equal-Scale Stud-Bay Plan Section">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="280" y="21" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">STEP 1 · SUBPANEL (EATON BRP20L125G · 1:1) &amp; 80A FEEDER HOLD</text>' +
-      /* Left: Strict 1:1 Dining West Wall Elevation (54" x 121.5" @ 2.45 px/in) */
+      '<text x="280" y="21" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">STEP 1 · SUBPANEL (EATON BRP20L125G · EQUAL H & V SCALE) &amp; 80A FEEDER HOLD</text>' +
+      /* Left: Strict 1:1 Dining West Wall Elevation (54" x 121-1/2" @ 2.45 px/in) */
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>' +
-      /* 77"-121.5" AFF: 14.5" x 44.5" 12-Cable Riser Behind Wall (exact 1:1) */
+      /* 77"-121-1/2" AFF: 14.5" x 44.5" 12-Cable Riser Behind Wall (exact 1:1) */
       '<rect x="' + (ox + 19.75 * S).toFixed(1) + '" y="' + py(121.5).toFixed(1) + '" width="' + (14.5 * S).toFixed(1) + '" height="' + (44.5 * S).toFixed(1) + '" fill="#fef3c7" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 2"/>' +
-      /* Option A Frames: 41"-99" Upper & 13.5"-37" Lower (No Chair Rail) */
-      '<rect x="' + (ox + 6 * S).toFixed(1) + '" y="' + py(99).toFixed(1) + '" width="' + (42 * S).toFixed(1) + '" height="' + (58 * S).toFixed(1) + '" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 2"/>' +
+      /* Upper & Lower Frames: 41"-100" Upper (104" Rail) & 13.5"-37" Lower */
+      '<rect x="' + (ox + 6 * S).toFixed(1) + '" y="' + py(100).toFixed(1) + '" width="' + (42 * S).toFixed(1) + '" height="' + (59 * S).toFixed(1) + '" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 2"/>' +
       '<rect x="' + (ox + 6 * S).toFixed(1) + '" y="' + py(37).toFixed(1) + '" width="' + (42 * S).toFixed(1) + '" height="' + (23.5 * S).toFixed(1) + '" fill="none" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 2"/>' +
-      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(93.5).toFixed(1) + '" text-anchor="middle" font-size="6.6" font-weight="700" fill="#475569">Option A Upper</text>' +
-      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(89.0).toFixed(1) + '" text-anchor="middle" font-size="6.4" font-weight="700" fill="#475569">41"–99" (0 Rail)</text>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(94.5).toFixed(1) + '" text-anchor="middle" font-size="6.6" font-weight="700" fill="#475569">Upper Frames</text>' +
+      '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(90.0).toFixed(1) + '" text-anchor="middle" font-size="6.4" font-weight="700" fill="#475569">41"–100" (104" Rail)</text>' +
       '<rect x="' + (ox + 12 * S).toFixed(1) + '" y="' + py(78).toFixed(1) + '" width="' + (30 * S).toFixed(1) + '" height="' + (78 * S).toFixed(1) + '" fill="rgba(236,253,245,0.55)" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5 3"/>' +
       '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(22).toFixed(1) + '" text-anchor="middle" font-size="6.8" font-weight="800" fill="#166534">30"W × 36"D Clear</text>' +
       '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(17).toFixed(1) + '" text-anchor="middle" font-size="6.5" font-weight="700" fill="#166534">78"H Working Space</text>' +
@@ -172,7 +172,7 @@
       '<text x="' + (ox + 27 * S).toFixed(1) + '" y="' + py(48).toFixed(1) + '" text-anchor="middle" font-size="6.5" font-weight="700" fill="#334155">65" CL (54"–76")</text>' +
       /* Right: Strict 1:1 Top-Down Horizontal Plan Cutaway of 14.5" x 4.5" Stud Bay (scaleX === scaleY === 9.0 px/in) */
       '<rect x="216" y="38" width="326" height="296" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>' +
-      '<text x="379" y="56" text-anchor="middle" font-size="9.2" font-weight="800" fill="#991b1b">TOP-DOWN STUD BAY PLAN SECTION (TRUE 1:1 · 9 px/in)</text>' +
+      '<text x="379" y="56" text-anchor="middle" font-size="9.2" font-weight="800" fill="#991b1b">TOP-DOWN STUD BAY PLAN SECTION (EQUAL H & V SCALE · NOT FULL SIZE)</text>' +
       '<text x="388" y="76" text-anchor="middle" font-size="7.3" font-weight="700" fill="#0f172a">Dining Side (1/2" Drywall · Flush Cover)</text>' +
       /* 1/2" Dining Drywall (17.5" x 0.5" = 157.5 x 4.5 px) */
       '<rect x="' + px0.toFixed(1) + '" y="' + py0.toFixed(1) + '" width="' + (17.5 * Sp).toFixed(1) + '" height="' + (0.5 * Sp).toFixed(1) + '" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>' +
@@ -181,22 +181,22 @@
       '<rect x="' + (px0 + 16.0 * Sp).toFixed(1) + '" y="' + (py0 + 0.5 * Sp).toFixed(1) + '" width="' + (1.5 * Sp).toFixed(1) + '" height="' + (4.5 * Sp).toFixed(1) + '" fill="#fde68a" stroke="#92400e" stroke-width="1.3"/>' +
       /* 14.31" x 3.88" Eaton BRP20L125G Can (128.8 x 34.9 px at exact 9.0 px/in!) + 0.62" (5.6 px) Kitchen Back Gap */
       '<rect x="' + (px0 + 1.595 * Sp).toFixed(1) + '" y="' + (py0 + 0.5 * Sp).toFixed(1) + '" width="' + (14.31 * Sp).toFixed(1) + '" height="' + (3.88 * Sp).toFixed(1) + '" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.9"/>' +
-      '<text x="388" y="' + (py0 + 2.72 * Sp).toFixed(1) + '" text-anchor="middle" font-size="7.0" font-weight="800" fill="#0f172a">14.31" × 3.88" Can (1:1)</text>' +
+      '<text x="388" y="' + (py0 + 2.72 * Sp).toFixed(1) + '" text-anchor="middle" font-size="7.0" font-weight="800" fill="#0f172a">14-5/16" × 3-7/8" Can</text>' +
       '<rect x="' + (px0 + 1.5 * Sp).toFixed(1) + '" y="' + (py0 + 4.38 * Sp).toFixed(1) + '" width="' + (14.5 * Sp).toFixed(1) + '" height="' + (0.62 * Sp).toFixed(1) + '" fill="#fee2e2" stroke="#dc2626" stroke-width="1"/>' +
       /* 1/16" Steel Riser Plates along Kitchen Face + 1/2" Kitchen Drywall */
       '<line x1="' + px0.toFixed(1) + '" y1="' + (py0 + 5.0 * Sp).toFixed(1) + '" x2="' + (px0 + 17.5 * Sp).toFixed(1) + '" y2="' + (py0 + 5.0 * Sp).toFixed(1) + '" stroke="#dc2626" stroke-width="2.4"/>' +
       '<rect x="' + px0.toFixed(1) + '" y="' + (py0 + 5.0 * Sp).toFixed(1) + '" width="' + (17.5 * Sp).toFixed(1) + '" height="' + (0.5 * Sp).toFixed(1) + '" fill="#f8fafc" stroke="#475569" stroke-width="1"/>' +
-      '<text x="388" y="' + (py0 + 5.5 * Sp + 12).toFixed(1) + '" text-anchor="middle" font-size="7.3" font-weight="800" fill="#991b1b">Kitchen Side: 5/8" Gap + 1/16" Steel Plates (53"–121.5" No-Screw)</text>' +
+      '<text x="388" y="' + (py0 + 5.5 * Sp + 12).toFixed(1) + '" text-anchor="middle" font-size="7.3" font-weight="800" fill="#991b1b">Kitchen Side: 5/8" Gap + 1/16" Steel Plates (53"–121-1/2" No-Screw)</text>' +
       /* Concise Spec Bullets Inside Right Card */
       '<text x="234" y="176" font-size="8.2" font-weight="800" fill="#0369a1">• Feeder Locked: 80A (#4 AWG Cu in 1" Exterior EMT)</text>' +
       '<text x="234" y="194" font-size="8.0" font-weight="800" fill="#b45309">• HOLD Side Notches &amp; Wall Closure (PG&amp;E / Breaker Check)</text>' +
-      '<text x="234" y="214" font-size="8.0" font-weight="800" fill="#991b1b">• 77"–121.5" AFF: 12-Cable Riser Behind E-U2 (1/16" Plates)</text>' +
+      '<text x="234" y="214" font-size="8.0" font-weight="800" fill="#991b1b">• 77"–121-1/2" AFF: 12-Cable Riser Behind E-U2 (1/16" Plates)</text>' +
       '<text x="234" y="234" font-size="8.0" font-weight="700" fill="#0f172a">• 3-7/8" Can in 4-1/2" Studs = 1/8"–5/8" Kitchen Back Gap</text>' +
-      '<text x="234" y="254" font-size="8.0" font-weight="800" fill="#b91c1c">• ZERO Screws or Outlet Boxes Across 53"–121.5" AFF!</text>' +
+      '<text x="234" y="254" font-size="8.0" font-weight="800" fill="#b91c1c">• ZERO Screws or Outlet Boxes Across 53"–121-1/2" AFF!</text>' +
       '<rect x="234" y="274" width="' + (12 * S).toFixed(1) + '" height="5" fill="#0f172a"/>' +
-      '<text x="270" y="280" font-size="7.0" font-weight="700" fill="#475569">Left = 12" (2.45 px/in 1:1)</text>' +
+      '<text x="270" y="280" font-size="7.0" font-weight="700" fill="#475569">Left = 12" (Equal H & V scale)</text>' +
       '<rect x="392" y="274" width="' + (4 * Sp).toFixed(1) + '" height="5" fill="#991b1b"/>' +
-      '<text x="434" y="280" font-size="7.0" font-weight="700" fill="#475569">Plan = 4" (9 px/in 1:1)</text>' +
+      '<text x="434" y="280" font-size="7.0" font-weight="700" fill="#475569">Plan = 4" (Equal H & V scale)</text>' +
       '<text x="280" y="' + (oy + H * S + 21) + '" text-anchor="middle" font-size="8.6" font-weight="700" fill="#334155">Dining West Wall (23-7/8" N of Window Casing) · Top Breaker Handle &lt;= 79" AFF</text>' +
     '</svg></div>';
   }
@@ -222,7 +222,7 @@
     }
     var jbs = [
       ["KIT-W", "#2W,#7,#8"], ["KIT-S", "#2,#5,#6"], ["KIT-LT", "#9"],
-      ["BATH", "#13"], ["LAUN", "#14"], ["COMMON", "#10/#17"]
+      ["BATH", "#13+H1"], ["LAUN", "#14"], ["COMMON", "#10/#17"]
     ];
     var jbSvg = '<rect x="24" y="362" width="532" height="80" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.6"/>' +
       '<text x="290" y="378" text-anchor="middle" font-size="8.4" font-weight="800" fill="#312e81">6 ATTIC 4-11/16" METAL J-BOX SPINE + JOIST-MOUNTED 1×2 WOOD CABLE GUARDS (0 ROOF SCREWS)</text>';
@@ -332,9 +332,9 @@
           },
           {
             id: "p1c",
-            en: "Verify the Kitchen East backside (13\"–27-1/2\" N × 53\"–121.5\" high) is steel-plated and taped RED with zero screws.",
-            es: "Verifica que el respaldo Este en Cocina (13\"–27-1/2\" N × 53\"–121.5\" alto) lleve placas de acero y marca ROJA sin tornillos.",
-            ru: "Проверьте стальные накладки и красную запретную разметку за щитом со стороны кухни (13\"–27-1/2\" × 53\"–121.5\")."
+            en: "Verify the Kitchen East backside (13\"–27-1/2\" N × 53\"–121-1/2\" high) is steel-plated and taped RED with zero screws.",
+            es: "Verifica que el respaldo Este en Cocina (13\"–27-1/2\" N × 53\"–121-1/2\" alto) lleve placas de acero y marca ROJA sin tornillos.",
+            ru: "Проверьте стальные накладки и красную запретную разметку за щитом со стороны кухни (13\"–27-1/2\" × 53\"–121-1/2\")."
           },
           {
             id: "p1d",

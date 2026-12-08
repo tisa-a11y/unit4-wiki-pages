@@ -6,6 +6,7 @@
 <style>
 @page { size: letter landscape; margin: 0.28in; }
 * { box-sizing: border-box; }
+img { object-fit: contain; }
 html, body {
   margin: 0; padding: 0; background: #ffffff; color: #0f172a;
   font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
@@ -106,7 +107,7 @@ table.compact-tbl th { font-size: 5.65pt; }
 .pv-grid svg{width:100%;height:auto;display:block}
 .pv-legend{display:flex;flex-wrap:wrap;gap:2pt 12pt;font-size:8.2pt;line-height:1.2;align-items:center;border-top:1px solid #92a398;padding-top:3pt}
 .pv-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8pt;line-height:1.1}
-.pv-sheet .pv-table th,.pv-sheet .pv-table td,.pv-table th,.pv-table td{border:1px solid #9fb0a8;padding:.5pt 3.5pt;text-align:left;vertical-align:top;font-size:8pt;line-height:1.1}
+.pv-sheet .pv-table th,.pv-sheet .pv-table td,.pv-table th,.pv-table td{border:1px solid #9fb0a8;padding:.35pt 3.2pt;text-align:left;vertical-align:top;font-size:8pt;line-height:1.05}
 .pv-table th{background:#e7eeea;font-size:8pt}
 .pv-table td.pv-n{font-weight:700;font-size:10pt;text-align:center}
 .pv-table tr.pv-spare td{color:#48524e}
@@ -119,16 +120,16 @@ table.compact-tbl th { font-size: 5.65pt; }
 .pv-body{display:flex;flex-direction:column;gap:4pt;flex:1;min-height:0}
 .pv-count .pv-row{font-size:8pt;color:#3b4541}
 .pv-notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.2in;align-items:start}
-.pv-notes h2{font-size:10.5pt;line-height:1.2;margin:0 0 2pt;color:#193c33}
-.pv-notes div>h2:not(:first-child){margin-top:6pt}
-.pv-notes p,.pv-notes li{font-size:9pt;line-height:1.24;margin:0 0 2pt}
+.pv-notes h2{font-size:10pt;line-height:1.15;margin:0 0 1.5pt;color:#193c33}
+.pv-notes div>h2:not(:first-child){margin-top:4pt}
+.pv-notes p,.pv-notes li{font-size:8.4pt;line-height:1.16;margin:0 0 1.4pt}
 .pv-notes ul,.pv-notes ol{margin:0 0 2pt;padding-left:14pt}
 .pv-notes .pv-row{font-size:8pt;color:#3b4541;overflow-wrap:anywhere}
 .pv-notes .pv-rec{border:1.4px dashed #6b4e00;padding:2pt 4pt;margin:3pt 0}
-.pv-notes ul.pv-open li{font-size:8.5pt;line-height:1.18;margin:0 0 1.5pt}
+.pv-notes ul.pv-open li{font-size:8.2pt;line-height:1.14;margin:0 0 1.2pt}
 .pv-steps{columns:2;column-gap:.22in;margin:3pt 0;padding-left:15pt}
 .pv-steps li{font-size:9pt;line-height:1.24;margin:0 0 4pt;break-inside:avoid}
-.pv-race{font-size:9pt;line-height:1.25;border:1.4px dashed #6b4e00;padding:3pt 5pt;margin:2pt 0 4pt}
+.pv-race{font-size:8.3pt;line-height:1.15;border:1.4px dashed #6b4e00;padding:2pt 4pt;margin:1.5pt 0 2.5pt}
 .pv-race .pv-row{font-size:8pt;color:#3b4541;overflow-wrap:anywhere}
 .pv-blank{display:block;height:10pt;border-bottom:1px solid #59635f;margin:0 0 3pt}
 .pv-sheet-h1{font-size:15pt!important;line-height:1.12!important;margin:2pt 0!important}
