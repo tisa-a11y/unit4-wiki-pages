@@ -167,7 +167,7 @@ class FloatingButtonsPhoneTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await page.get_attribute("#u4LiveAiRoot", "data-open"), "false", "a drag must not open the helper")
 
         # Note / Correct: a quick drag still drops a pin and does not move the button ...
-        fig = await page.evaluate("() => { const f = document.querySelector('#g-go0-design figure'); f.scrollIntoView({block: 'center'}); const r = f.getBoundingClientRect(); return {x: r.left + r.width / 2, y: r.top + r.height / 2}; }")
+        fig = await page.evaluate("() => { const f = document.querySelector('main figure, figure'); f.scrollIntoView({block: 'center'}); const r = f.getBoundingClientRect(); return {x: r.left + r.width / 2, y: r.top + r.height / 2}; }")
         await page.wait_for_timeout(150)
         pin_q = await self.box(page, "#u4PinFloatingPill")
         await self.press(page, "#u4PinFloatingPill", dx=fig["x"] - (pin_q["x"] + pin_q["w"] / 2), dy=fig["y"] - (pin_q["y"] + pin_q["h"] / 2), steps=4)
