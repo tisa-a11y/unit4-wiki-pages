@@ -2705,33 +2705,33 @@
         "Tape measure, pencil, removable painter’s tape",
         "Floor-layer sample, tape, level",
         "Tape, level, appliance outline and removable box templates",
+        "Circuit labels, marked device, manufacturer sheet and verified meter",
         "Tape measure, cabinet schedule and two labeled templates",
         "Range template, hood manual, finish sample and tape",
         "Tape, ceiling templates, switch and dimmer dimensions",
         "Attic plan, circuit labels and tape",
-        "Circuit labels, marked device, manufacturer sheet and verified meter",
         "Circuit list, labels, pencil and measurement record"
       ],
       "es": [
         "Flexómetro, lápiz y cinta de pintor removible",
         "Muestra de capas de piso, cinta y nivel",
         "Cinta, nivel, contorno del aparato y plantillas removibles",
+        "Etiquetas, dispositivo rotulado, instructivo y medidor comprobado",
         "Flexómetro, tabla de gabinetes y dos plantillas rotuladas",
         "Plantilla de estufa, manual de campana, muestra de acabado y cinta",
         "Cinta, plantillas de plafón y medidas de apagadores y atenuadores",
         "Plano del ático, etiquetas y cinta",
-        "Etiquetas, dispositivo rotulado, instructivo y medidor comprobado",
         "Lista de circuitos, etiquetas, lápiz y registro de medidas"
       ],
       "ru": [
         "Рулетка, карандаш, малярная лента",
         "Образец пола, рулетка, уровень",
         "Рулетка, уровень, контур прибора и шаблоны коробок",
+        "Бирки, устройство с маркировкой, инструкция и проверенный прибор",
         "Рулетка, ведомость шкафов, два подписанных шаблона",
         "Шаблон плиты, инструкция вытяжки, образец отделки и рулетка",
         "Рулетка, шаблоны потолочных точек и размеры диммеров",
         "Чердачный план, бирки и рулетка",
-        "Бирки, устройство с маркировкой, инструкция и проверенный прибор",
         "Список цепей, бирки, карандаш, журнал замеров"
       ]
     },
@@ -2934,6 +2934,71 @@
       {
         "step_no": 4,
         "owner": "Electrical",
+        "jump_step": "east-wiring",
+        "photo_gate": false,
+        "title": {
+          "en": "Wire the east wall: counter outlets and fridge",
+          "es": "Conecta el muro este: contactos de cubierta y refrigerador",
+          "ru": ""
+        },
+        "where": {
+          "en": "Two cables leave the bottom of the Dining Subpanel. Circuit 1 goes to East 1, then on to East 2. Circuit 2 goes on its own to the fridge box behind the fridge.",
+          "es": "Dos cables salen por abajo del Subtablero del comedor. El circuito 1 va a East 1 y sigue a East 2. El circuito 2 va solo a la caja detrás del refrigerador.",
+          "ru": ""
+        },
+        "grab": {
+          "en": [
+            "Circuit labels, marked device, manufacturer sheet and verified meter"
+          ],
+          "es": [
+            "Etiquetas, dispositivo rotulado, instructivo y medidor comprobado"
+          ],
+          "ru": [
+            "Бирки, устройство с маркировкой, инструкция и проверенный прибор"
+          ]
+        },
+        "actions": [
+          {
+            "id": "ke-east-wiring",
+            "focus": "kitchen",
+            "en": "Two cables leave the bottom of the Dining Subpanel. Circuit 1 goes to East 1, then on to East 2. Circuit 2 goes on its own to the fridge box behind the fridge.",
+            "es": "Dos cables salen por abajo del Subtablero del comedor. El circuito 1 va a East 1 y sigue a East 2. El circuito 2 va solo a la caja detrás del refrigerador.",
+            "ru": ""
+          }
+        ],
+        "guard": {
+          "en": "With power on, press Test and Reset on East 1, then on East 2: each time only that outlet goes off and comes back. Press the test button on breaker 2: the fridge outlet goes off.",
+          "es": "Con energía, oprime Test y Reset en East 1 y luego en East 2: cada vez solo ese contacto se apaga y vuelve. Oprime el botón de prueba del interruptor 2: el contacto del refri se apaga.",
+          "ru": ""
+        },
+        "check": {
+          "en": "With power on, press Test and Reset on East 1, then on East 2: each time only that outlet goes off and comes back. Press the test button on breaker 2: the fridge outlet goes off.",
+          "es": "Con energía, oprime Test y Reset en East 1 y luego en East 2: cada vez solo ese contacto se apaga y vuelve. Oprime el botón de prueba del interruptor 2: el contacto del refri se apaga.",
+          "ru": ""
+        },
+        "instruction": {
+          "en": "East 1 and East 2 are GFCI outlets (Test and Reset buttons). At East 1, join the incoming hot, the hot going on to East 2 and a short hot pigtail in one lever connector; do the same for the neutrals. Land the two pigtails on LINE; leave LOAD covered. East 2 is the last outlet on the cable: its wires go straight to LINE. The fridge outlet is a plain 20 A tamper-resistant outlet in a regular flush box: hot to the brass screw, neutral to the silver, ground to the green. It is not a GFCI outlet: the AFCI/GFCI breaker protects it, so nobody reaches behind the fridge to reset it. In every box, join the grounds in a lever connector with a pigtail to the device.",
+          "es": "East 1 y East 2 son contactos GFCI (botones Test y Reset). En East 1, une la fase de entrada, la fase que sigue a East 2 y un puente corto de fase en un conector de palanca; igual con los neutros. Conecta los dos puentes a LINE; deja LOAD cubierto. East 2 es el último contacto del cable: sus cables van directo a LINE. El contacto del refrigerador es un contacto sencillo de 20 A a prueba de niños en una caja normal al ras: fase al tornillo dorado, neutro al plateado, tierra al verde. No es GFCI: lo protege el interruptor AFCI/GFCI, así nadie se mete detrás del refri para restablecerlo. En cada caja une las tierras en un conector de palanca con un puente al dispositivo.",
+          "ru": ""
+        },
+        "field_trap": {
+          "en": "Read the molded LINE and LOAD labels on the actual GFCI outlet; top and bottom vary by maker.",
+          "es": "Lee las marcas LINE y LOAD en el contacto GFCI real; arriba y abajo cambian según la marca.",
+          "ru": ""
+        },
+        "checklist": [
+          {
+            "id": "ke-east-wiring",
+            "focus": "kitchen",
+            "en": "With power on, press Test and Reset on East 1, then on East 2: each time only that outlet goes off and comes back. Press the test button on breaker 2: the fridge outlet goes off.",
+            "es": "Con energía, oprime Test y Reset en East 1 y luego en East 2: cada vez solo ese contacto se apaga y vuelve. Oprime el botón de prueba del interruptor 2: el contacto del refri se apaga.",
+            "ru": ""
+          }
+        ]
+      },
+      {
+        "step_no": 5,
+        "owner": "Electrical",
         "jump_step": "south",
         "photo_gate": false,
         "title": {
@@ -2997,7 +3062,72 @@
         ]
       },
       {
-        "step_no": 5,
+        "step_no": 6,
+        "owner": "Electrical",
+        "jump_step": "sink-wiring",
+        "photo_gate": false,
+        "title": {
+          "en": "Wire the sink wall",
+          "es": "Conecta el muro del fregadero",
+          "ru": ""
+        },
+        "where": {
+          "en": "Three cables leave the bottom of the Dining Subpanel and share the 30″ drilled row around the southeast corner: circuit 3 cable A, circuit 4 and circuit 5. Cable A rises into South 1, then on to South 2. Circuits 4 and 5 drop into the 2-gang box under the sink.",
+          "es": "Tres cables salen por abajo del Subtablero del comedor y comparten la hilera perforada a 30″ por la esquina sureste: el cable A del circuito 3, el circuito 4 y el circuito 5. El cable A sube a South 1 y sigue a South 2. Los circuitos 4 y 5 bajan a la caja doble bajo el fregadero.",
+          "ru": ""
+        },
+        "grab": {
+          "en": [
+            "Circuit labels, marked device, manufacturer sheet and verified meter"
+          ],
+          "es": [
+            "Etiquetas, dispositivo rotulado, instructivo y medidor comprobado"
+          ],
+          "ru": [
+            "Бирки, устройство с маркировкой, инструкция и проверенный прибор"
+          ]
+        },
+        "actions": [
+          {
+            "id": "ke-sink-wiring",
+            "focus": "kitchen",
+            "en": "Three cables leave the bottom of the Dining Subpanel and share the 30″ drilled row around the southeast corner: circuit 3 cable A, circuit 4 and circuit 5. Cable A rises into South 1, then on to South 2. Circuits 4 and 5 drop into the 2-gang box under the sink.",
+            "es": "Tres cables salen por abajo del Subtablero del comedor y comparten la hilera perforada a 30″ por la esquina sureste: el cable A del circuito 3, el circuito 4 y el circuito 5. El cable A sube a South 1 y sigue a South 2. Los circuitos 4 y 5 bajan a la caja doble bajo el fregadero.",
+            "ru": ""
+          }
+        ],
+        "guard": {
+          "en": "With power on, test each GFCI outlet on its own: only that outlet goes off. Confirm no neutral crosses between circuits 4 and 5.",
+          "es": "Con energía, prueba cada contacto GFCI por separado: solo ese se apaga. Confirma que ningún neutro cruce entre los circuitos 4 y 5.",
+          "ru": ""
+        },
+        "check": {
+          "en": "With power on, test each GFCI outlet on its own: only that outlet goes off. Confirm no neutral crosses between circuits 4 and 5.",
+          "es": "Con energía, prueba cada contacto GFCI por separado: solo ese se apaga. Confirma que ningún neutro cruce entre los circuitos 4 y 5.",
+          "ru": ""
+        },
+        "instruction": {
+          "en": "South 1 and South 2 are GFCI outlets, wired like East 1 and East 2: pigtails on LINE at South 1, straight to LINE at South 2, LOAD covered. Under the sink: circuit 4 (12/2) on the left GFCI outlet for the dishwasher, circuit 5 (14/2) on the right GFCI outlet for the disposal, each hot with its own neutral on its own LINE. Only the grounds join, in one lever connector with a pigtail to each outlet. Disposal A or B is the owner’s choice; either way there is no wall switch.",
+          "es": "South 1 y South 2 son contactos GFCI, conectados como East 1 y East 2: puentes a LINE en South 1, directo a LINE en South 2, LOAD cubierto. Bajo el fregadero: el circuito 4 (12/2) en el GFCI izquierdo del lavavajillas, el circuito 5 (14/2) en el GFCI derecho del triturador, cada fase con su propio neutro en su propio LINE. Solo se unen las tierras, en un conector de palanca con un puente a cada contacto. Triturador A o B lo decide la dueña; en ambos casos no hay apagador de pared.",
+          "ru": ""
+        },
+        "field_trap": {
+          "en": "Label the three cables at the panel and again where they leave the row: \"3A\", \"4\", \"5\". Two cables in one box do not make their white wires interchangeable.",
+          "es": "Rotula los tres cables en el tablero y otra vez donde salen de la hilera: \"3A\", \"4\", \"5\". Dos cables en una caja no vuelven intercambiables sus neutros.",
+          "ru": ""
+        },
+        "checklist": [
+          {
+            "id": "ke-sink-wiring",
+            "focus": "kitchen",
+            "en": "With power on, test each GFCI outlet on its own: only that outlet goes off. Confirm no neutral crosses between circuits 4 and 5.",
+            "es": "Con energía, prueba cada contacto GFCI por separado: solo ese se apaga. Confirma que ningún neutro cruce entre los circuitos 4 y 5.",
+            "ru": ""
+          }
+        ]
+      },
+      {
+        "step_no": 7,
         "owner": "Electrical",
         "jump_step": "west",
         "photo_gate": false,
@@ -3062,7 +3192,72 @@
         ]
       },
       {
-        "step_no": 6,
+        "step_no": 8,
+        "owner": "Electrical",
+        "jump_step": "range-wiring",
+        "photo_gate": false,
+        "title": {
+          "en": "Wire the range wall",
+          "es": "Conecta el muro de la estufa",
+          "ru": ""
+        },
+        "where": {
+          "en": "Three cables travel together: circuit 3 cable B, circuit 6 and circuit 7. They leave the top of the Dining Subpanel through one knockout and one top-plate hole, cross the attic together with no splices, and part only where each drops down the range wall to its own box.",
+          "es": "Tres cables van juntos: el cable B del circuito 3, el circuito 6 y el circuito 7. Salen por arriba del Subtablero del comedor por un solo orificio y un solo barreno en la solera, cruzan el ático juntos sin empalmes y se separan solo donde cada uno baja por el muro de la estufa a su caja.",
+          "ru": ""
+        },
+        "grab": {
+          "en": [
+            "Circuit labels, marked device, manufacturer sheet and verified meter"
+          ],
+          "es": [
+            "Etiquetas, dispositivo rotulado, instructivo y medidor comprobado"
+          ],
+          "ru": [
+            "Бирки, устройство с маркировкой, инструкция и проверенный прибор"
+          ]
+        },
+        "actions": [
+          {
+            "id": "ke-range-wiring",
+            "focus": "kitchen",
+            "en": "Three cables travel together: circuit 3 cable B, circuit 6 and circuit 7. They leave the top of the Dining Subpanel through one knockout and one top-plate hole, cross the attic together with no splices, and part only where each drops down the range wall to its own box.",
+            "es": "Tres cables van juntos: el cable B del circuito 3, el circuito 6 y el circuito 7. Salen por arriba del Subtablero del comedor por un solo orificio y un solo barreno en la solera, cruzan el ático juntos sin empalmes y se separan solo donde cada uno baja por el muro de la estufa a su caja.",
+            "ru": ""
+          }
+        ],
+        "guard": {
+          "en": "Fit the handle lock on breaker 7 before connecting the hood. Range protection is an owner choice (Decisions page): with (a), Test on the cabinet GFCI turns the range outlet off. Check that the plug and the gas shutoff both fit in the pocket behind the range.",
+          "es": "Pon el seguro en el interruptor 7 antes de conectar la campana. La protección de la estufa es decisión de la dueña (página de decisiones): con (a), Test en el GFCI del gabinete apaga el contacto de la estufa. Revisa que la clavija y la llave del gas quepan detrás de la estufa.",
+          "ru": ""
+        },
+        "check": {
+          "en": "Fit the handle lock on breaker 7 before connecting the hood. Range protection is an owner choice (Decisions page): with (a), Test on the cabinet GFCI turns the range outlet off. Check that the plug and the gas shutoff both fit in the pocket behind the range.",
+          "es": "Pon el seguro en el interruptor 7 antes de conectar la campana. La protección de la estufa es decisión de la dueña (página de decisiones): con (a), Test en el GFCI del gabinete apaga el contacto de la estufa. Revisa que la clavija y la llave del gas quepan detrás de la estufa.",
+          "ru": ""
+        },
+        "instruction": {
+          "en": "Cable B (circuit 3) drops into West 1, the left counter outlet, then a level cut-over at 44″ behind the range goes on to West 2. Both are GFCI outlets wired like East 1 and East 2: pigtails on LINE at West 1, straight to LINE at West 2. Circuit 6 drops into the range cabinet box, low in the right base cabinet, then runs level at 15″ to the plain outlet low behind the range. In the cabinet box, option (a): a GFCI outlet, the cable from the panel on LINE and the cable to the range outlet on LOAD; option (b): a covered junction, the two cables spliced straight through. Circuit 7 drops down its own stud bay into the hood’s own wiring box: hot to black, neutral to white, ground to green, through a cable clamp.",
+          "es": "El cable B (circuito 3) baja a West 1, el contacto izquierdo, y un tramo a nivel a 44″ detrás de la estufa sigue a West 2. Los dos son contactos GFCI en LINE con puentes, como en la página de puentes. El circuito 6 baja a la caja del gabinete de la estufa, abajo en el gabinete derecho, y sigue a nivel a 15″ al contacto sencillo detrás de la estufa. En la caja del gabinete, opción (a): un contacto GFCI, el cable del tablero en LINE y el cable al contacto de la estufa en LOAD; opción (b): caja de empalme con tapa, los dos cables unidos directo. El circuito 7 baja por su propio hueco a la caja de la campana: fase a negro, neutro a blanco, tierra a verde, con abrazadera.",
+          "ru": ""
+        },
+        "field_trap": {
+          "en": "Label each cable at the panel top and again where it drops, before anything is closed: \"3B\", \"6\", \"7\". In the cabinet box also label \"from panel\" and \"to range\".",
+          "es": "Rotula cada cable arriba del tablero y otra vez donde baja, antes de cerrar: \"3B\", \"6\", \"7\". En la caja del gabinete rotula también \"del tablero\" y \"a la estufa\".",
+          "ru": ""
+        },
+        "checklist": [
+          {
+            "id": "ke-range-wiring",
+            "focus": "kitchen",
+            "en": "Fit the handle lock on breaker 7 before connecting the hood. Range protection is an owner choice (Decisions page): with (a), Test on the cabinet GFCI turns the range outlet off. Check that the plug and the gas shutoff both fit in the pocket behind the range.",
+            "es": "Pon el seguro en el interruptor 7 antes de conectar la campana. La protección de la estufa es decisión de la dueña (página de decisiones): con (a), Test en el GFCI del gabinete apaga el contacto de la estufa. Revisa que la clavija y la llave del gas quepan detrás de la estufa.",
+            "ru": ""
+          }
+        ]
+      },
+      {
+        "step_no": 9,
         "owner": "Electrical",
         "jump_step": "lights",
         "photo_gate": false,
@@ -3127,13 +3322,13 @@
         ]
       },
       {
-        "step_no": 7,
+        "step_no": 10,
         "owner": "Electrical",
         "jump_step": "boxes",
         "photo_gate": false,
         "title": {
-          "en": "Locate the attic box",
-          "es": "Ubica la caja del ático",
+          "en": "Set the lighting box in the attic",
+          "es": "Coloca la caja de alumbrado en el ático",
           "ru": "Найдите коробку на чердаке"
         },
         "where": {
@@ -3192,137 +3387,7 @@
         ]
       },
       {
-        "step_no": 8,
-        "owner": "Electrical",
-        "jump_step": "feed",
-        "photo_gate": false,
-        "title": {
-          "en": "Carry power on with pigtails",
-          "es": "Lleva la energía con puentes",
-          "ru": "Продолжение цепи отводами"
-        },
-        "where": {
-          "en": "Each counter box holds a GFCI outlet (Test and Reset buttons) on LINE only. With the power off and tested, find the cable from the panel and the cable going on to the next box.",
-          "es": "Cada contacto de cubierta es su propio contacto GFCI (botones Test y Reset), conectado solo en sus terminales LINE. Con la energía apagada y comprobada, ubica el cable que viene del tablero y el que sigue a la siguiente caja.",
-          "ru": "Каждая розетка столешницы — отдельный GFCI, подключённый только на LINE."
-        },
-        "grab": {
-          "en": [
-            "Circuit labels, marked device, manufacturer sheet and verified meter"
-          ],
-          "es": [
-            "Etiquetas, dispositivo rotulado, instructivo y medidor comprobado"
-          ],
-          "ru": [
-            "Бирки, устройство с маркировкой, инструкция и проверенный прибор"
-          ]
-        },
-        "actions": [
-          {
-            "id": "ke-feed",
-            "focus": "kitchen",
-            "en": "Each counter box holds a GFCI outlet (Test and Reset buttons) on LINE only. With the power off and tested, find the cable from the panel and the cable going on to the next box.",
-            "es": "Cada contacto de cubierta es su propio contacto GFCI (botones Test y Reset), conectado solo en sus terminales LINE. Con la energía apagada y comprobada, ubica el cable que viene del tablero y el que sigue a la siguiente caja.",
-            "ru": "Каждая розетка столешницы — отдельный GFCI, подключённый только на LINE."
-          }
-        ],
-        "guard": {
-          "en": "When power is back on, the electrician presses Test and Reset on each GFCI outlet and checks that only that outlet goes off and comes back.",
-          "es": "Con la energía de vuelta, el electricista oprime Test y Reset en cada contacto GFCI y comprueba que solo ese contacto se apaga y vuelve.",
-          "ru": ""
-        },
-        "check": {
-          "en": "When power is back on, the electrician presses Test and Reset on each GFCI outlet and checks that only that outlet goes off and comes back.",
-          "es": "Con la energía de vuelta, el electricista oprime Test y Reset en cada contacto GFCI y comprueba que solo ese contacto se apaga y vuelve.",
-          "ru": ""
-        },
-        "instruction": {
-          "en": "In each box, join the incoming hot, the onward hot and a short hot pigtail in one lever connector; do the same for the neutrals. Land the two pigtails on the LINE terminals. Leave the LOAD terminals covered. At the last outlet on the cable, the incoming wires go straight to LINE.",
-          "es": "En cada caja, une la fase de entrada, la fase que sigue y un puente corto de fase en un conector de palanca; haz lo mismo con los neutros. Conecta los dos puentes a las terminales LINE. Deja cubiertas las terminales LOAD. En el último contacto del cable, los cables de entrada van directo a LINE.",
-          "ru": ""
-        },
-        "field_trap": {
-          "en": "Read the molded LINE and LOAD labels on the actual device. Physical top and bottom vary. Join the grounds in a lever connector with a pigtail to the device.",
-          "es": "Lee LINE y LOAD en el dispositivo real. La posición arriba o abajo puede variar. Une las tierras con un puente al dispositivo y conecta la caja si es metálica.",
-          "ru": ""
-        },
-        "checklist": [
-          {
-            "id": "ke-feed",
-            "focus": "kitchen",
-            "en": "When power is back on, the electrician presses Test and Reset on each GFCI outlet and checks that only that outlet goes off and comes back.",
-            "es": "Con la energía de vuelta, el electricista oprime Test y Reset en cada contacto GFCI y comprueba que solo ese contacto se apaga y vuelve.",
-            "ru": ""
-          }
-        ]
-      },
-      {
-        "step_no": 9,
-        "owner": "Electrical",
-        "jump_step": "split",
-        "photo_gate": false,
-        "title": {
-          "en": "Separate the two sink feeds",
-          "es": "Separa las alimentaciones bajo el fregadero",
-          "ru": "Разделите две линии под мойкой"
-        },
-        "where": {
-          "en": "At the 2-gang sink box, identify both circuits; the electrician turns off and tests both. Circuit 4 feeds the left dishwasher outlet, a GFCI outlet (Test and Reset buttons), with its own 12/2 cable. Circuit 5 feeds the right disposal GFCI outlet with its own 14/2.",
-          "es": "En la caja doble del fregadero, identifica ambos circuitos; el electricista apaga y prueba los dos. El circuito 4 alimenta el GFCI izquierdo del lavavajillas con su propio cable 12/2. El circuito 5 alimenta el GFCI derecho del triturador con su propio 14/2.",
-          "ru": "В двойной коробке электромонтажник определяет, отключает и проверяет обе цепи. Левая розетка посудомойки #5 — отдельный 12/2, правая измельчителя #6 — отдельный 14/2."
-        },
-        "grab": {
-          "en": [
-            "Circuit labels, marked device, manufacturer sheet and verified meter"
-          ],
-          "es": [
-            "Etiquetas, dispositivo rotulado, instructivo y medidor comprobado"
-          ],
-          "ru": [
-            "Бирки, устройство с маркировкой, инструкция и проверенный прибор"
-          ]
-        },
-        "actions": [
-          {
-            "id": "ke-split",
-            "focus": "kitchen",
-            "en": "At the 2-gang sink box, identify both circuits; the electrician turns off and tests both. Circuit 4 feeds the left dishwasher outlet, a GFCI outlet (Test and Reset buttons), with its own 12/2 cable. Circuit 5 feeds the right disposal GFCI outlet with its own 14/2.",
-            "es": "En la caja doble del fregadero, identifica ambos circuitos; el electricista apaga y prueba los dos. El circuito 4 alimenta el GFCI izquierdo del lavavajillas con su propio cable 12/2. El circuito 5 alimenta el GFCI derecho del triturador con su propio 14/2.",
-            "ru": "В двойной коробке электромонтажник определяет, отключает и проверяет обе цепи. Левая розетка посудомойки #5 — отдельный 12/2, правая измельчителя #6 — отдельный 14/2."
-          }
-        ],
-        "guard": {
-          "en": "Confirm no neutral crosses between circuits 4 and 5. Check the box is big enough for both devices and all the wires. When power is back on, test each GFCI on its own.",
-          "es": "Comprueba que los neutros de los circuitos 4 y 5 permanezcan separados. Revisa que la caja alcance para los dos dispositivos y todos los cables. Con la energía de vuelta, prueba cada GFCI por separado.",
-          "ru": "Проверьте раздельные нейтрали #5 и #6 и объём коробки с реальными устройствами, зажимами и заземлением. После допуска испытайте каждый GFCI отдельно."
-        },
-        "check": {
-          "en": "Confirm no neutral crosses between circuits 4 and 5. Check the box is big enough for both devices and all the wires. When power is back on, test each GFCI on its own.",
-          "es": "Comprueba que los neutros de los circuitos 4 y 5 permanezcan separados. Revisa que la caja alcance para los dos dispositivos y todos los cables. Con la energía de vuelta, prueba cada GFCI por separado.",
-          "ru": "Проверьте раздельные нейтрали #5 и #6 и объём коробки с реальными устройствами, зажимами и заземлением. После допуска испытайте каждый GFCI отдельно."
-        },
-        "instruction": {
-          "en": "Land each circuit’s hot and matching neutral on its own GFCI LINE. Leave both LOAD labels intact. The box is plastic: join the two circuit grounds in one lever connector, with a pigtail to each GFCI outlet’s ground screw. If a disposal is fitted, its air push button works it; there is no wall switch.",
-          "es": "Conecta la fase y su propio neutro a LINE de cada GFCI. Conserva cubiertas las dos salidas LOAD. La caja es plástica: une las dos tierras de los circuitos en un conector de palanca, con un puente al tornillo de tierra de cada contacto GFCI. Si la caja resulta metálica, agrega un puente de tierra a la caja. El botón neumático acciona el módulo del triturador.",
-          "ru": "Каждая фаза и её нейтраль идут на LINE своего GFCI. LOAD остаются закрытыми. Объединяются только защитные жилы, с отводами к двум розеткам и металлической коробке. Кнопка на мойке управляет пневмомодулем."
-        },
-        "field_trap": {
-          "en": "Label both cable jackets before separating conductors. A shared box does not make the white wires interchangeable.",
-          "es": "Rotula las dos cubiertas antes de separar conductores. Que compartan caja no vuelve intercambiables los neutros.",
-          "ru": "Подпишите оболочки до разделки. Белые жилы двух цепей в одной коробке не взаимозаменяемы."
-        },
-        "checklist": [
-          {
-            "id": "ke-split",
-            "focus": "kitchen",
-            "en": "Confirm no neutral crosses between circuits 4 and 5. Check the box is big enough for both devices and all the wires. When power is back on, test each GFCI on its own.",
-            "es": "Comprueba que los neutros de los circuitos 4 y 5 permanezcan separados. Revisa que la caja alcance para los dos dispositivos y todos los cables. Con la energía de vuelta, prueba cada GFCI por separado.",
-            "ru": "Проверьте раздельные нейтрали #5 и #6 и объём коробки с реальными устройствами, зажимами и заземлением. После допуска испытайте каждый GFCI отдельно."
-          }
-        ]
-      },
-      {
-        "step_no": 10,
+        "step_no": 11,
         "owner": "Electrical",
         "jump_step": "light-legs",
         "photo_gate": false,
@@ -3387,71 +3452,6 @@
         ]
       },
       {
-        "step_no": 11,
-        "owner": "Electrical",
-        "jump_step": "dedicated",
-        "photo_gate": false,
-        "title": {
-          "en": "Wire the fridge, range and hood",
-          "es": "Conecta refrigerador, estufa y campana",
-          "ru": "Найдите отдельную конечную точку"
-        },
-        "where": {
-          "en": "The fridge outlet, the range outlet and the hood each have their own circuit: 2, 6 and 7. With the power off and tested, find and tag the one cable at each.",
-          "es": "El contacto del refrigerador, el de la estufa y la campana tienen cada uno su propio circuito: 2, 6 y 7. Con la energía apagada y comprobada, ubica y rotula el único cable de cada uno.",
-          "ru": "Холодильник, розжиг плиты и стационарная вытяжка имеют отдельные цепи. Без напряжения проследите и подпишите единственное питание каждой точки."
-        },
-        "grab": {
-          "en": [
-            "Circuit labels, marked device, manufacturer sheet and verified meter"
-          ],
-          "es": [
-            "Etiquetas, dispositivo rotulado, instructivo y medidor comprobado"
-          ],
-          "ru": [
-            "Бирки, устройство с маркировкой, инструкция и проверенный прибор"
-          ]
-        },
-        "actions": [
-          {
-            "id": "ke-dedicated",
-            "focus": "kitchen",
-            "en": "The fridge outlet, the range outlet and the hood each have their own circuit: 2, 6 and 7. With the power off and tested, find and tag the one cable at each.",
-            "es": "El contacto del refrigerador, el de la estufa y la campana tienen cada uno su propio circuito: 2, 6 y 7. Con la energía apagada y comprobada, ubica y rotula el único cable de cada uno.",
-            "ru": "Холодильник, розжиг плиты и стационарная вытяжка имеют отдельные цепи. Без напряжения проследите и подпишите единственное питание каждой точки."
-          }
-        ],
-        "guard": {
-          "en": "Fit the lock on the hood breaker before connecting. The range outlet is a plain tamper-resistant outlet; its protection is an owner choice (Decisions page).",
-          "es": "Pon el bloqueo en el interruptor de la campana antes de conectar. El contacto de la estufa es un contacto TR sencillo; lo protege su interruptor de doble función.",
-          "ru": "До подключения проверьте фиксатор автомата вытяжки и зазоры; RG — по пункту о розетке розжига плиты #7. #8 отдельно от диммеров; сверяйте выпуск через крышу по K-S4."
-        },
-        "check": {
-          "en": "Fit the lock on the hood breaker before connecting. The range outlet is a plain tamper-resistant outlet; its protection is an owner choice (Decisions page).",
-          "es": "Pon el bloqueo en el interruptor de la campana antes de conectar. El contacto de la estufa es un contacto TR sencillo; lo protege su interruptor de doble función.",
-          "ru": "До подключения проверьте фиксатор автомата вытяжки и зазоры; RG — по пункту о розетке розжига плиты #7. #8 отдельно от диммеров; сверяйте выпуск через крышу по K-S4."
-        },
-        "instruction": {
-          "en": "At the fridge and range outlets, connect hot, neutral and ground to the marked screws. At the hood, connect to the marked wires and ground screw inside the hood’s own wiring box, with a proper cable clamp. Nothing else connects to circuit 7.",
-          "es": "En los contactos del refrigerador y de la estufa, conecta fase, neutro y tierra a los tornillos marcados. En la campana, conecta a los cables marcados y al tornillo de tierra dentro de su propia caja, con abrazadera adecuada. Nada más se conecta al circuito 7.",
-          "ru": "На REF и RG подключение по маркировке розетки и клемме земли. На HD используйте отмеченные выводы и землю в закрытой коробке вытяжки со штатным вводом. Дополнительных розеток и света на #8 нет."
-        },
-        "field_trap": {
-          "en": "Circuit 6 passes through the range cabinet box first (Boxes page). Check the box face and plug space with the appliance in place.",
-          "es": "Sigue el largo de pelado y el apriete que indica el dispositivo. Revisa la cara de la caja y el espacio para la clavija con el aparato en su lugar.",
-          "ru": "Сверьте с устройством сечение, длину зачистки и момент. Проверьте лицо коробки, место вилки и кабельный ввод с прибором на месте."
-        },
-        "checklist": [
-          {
-            "id": "ke-dedicated",
-            "focus": "kitchen",
-            "en": "Fit the lock on the hood breaker before connecting. The range outlet is a plain tamper-resistant outlet; its protection is an owner choice (Decisions page).",
-            "es": "Pon el bloqueo en el interruptor de la campana antes de conectar. El contacto de la estufa es un contacto TR sencillo; lo protege su interruptor de doble función.",
-            "ru": "До подключения проверьте фиксатор автомата вытяжки и зазоры; RG — по пункту о розетке розжига плиты #7. #8 отдельно от диммеров; сверяйте выпуск через крышу по K-S4."
-          }
-        ]
-      },
-      {
         "step_no": 12,
         "owner": "Electrical",
         "jump_step": "walk",
@@ -3462,7 +3462,7 @@
           "ru": "Обойдите трассы до зашивки"
         },
         "where": {
-          "en": "Start at the dining-side panel location. Read each cable label and follow the planned wall or attic path to the endpoint. Record discrepancies against the circuit number.",
+          "en": "Before the walls close, start at the Dining Subpanel and follow every cable to where it ends. Tick each row; write down anything that differs.",
           "es": "Empieza en el comedor, frente al subtablero. Lee cada etiqueta y sigue la ruta por muro o ático hasta el destino. Anota diferencias por circuito.",
           "ru": "Начните у щита со стороны столовой. Проследите каждую маркированную трассу по стене или чердаку до точки. Различия запишите по номеру цепи."
         },
@@ -3481,7 +3481,7 @@
           {
             "id": "ke-walk",
             "focus": "kitchen",
-            "en": "Start at the dining-side panel location. Read each cable label and follow the planned wall or attic path to the endpoint. Record discrepancies against the circuit number.",
+            "en": "Before the walls close, start at the Dining Subpanel and follow every cable to where it ends. Tick each row; write down anything that differs.",
             "es": "Empieza en el comedor, frente al subtablero. Lee cada etiqueta y sigue la ruta por muro o ático hasta el destino. Anota diferencias por circuito.",
             "ru": "Начните у щита со стороны столовой. Проследите каждую маркированную трассу по стене или чердаку до точки. Различия запишите по номеру цепи."
           }
@@ -3497,7 +3497,7 @@
           "ru": "Сохраните отдельно замеры, результат осмотра и открытые ограничения. Фото по возможности. Защиту, подключения и приёмку до зашивки или включения проверяет электромонтажник."
         },
         "instruction": {
-          "en": "Start at the dining-side panel location. Read each cable label and follow the planned wall or attic path to the endpoint. Record discrepancies against the circuit number.",
+          "en": "Before the walls close, start at the Dining Subpanel and follow every cable to where it ends. Tick each row; write down anything that differs.",
           "es": "Empieza en el comedor, frente al subtablero. Lee cada etiqueta y sigue la ruta por muro o ático hasta el destino. Anota diferencias por circuito.",
           "ru": "Начните у щита со стороны столовой. Проследите каждую маркированную трассу по стене или чердаку до точки. Различия запишите по номеру цепи."
         },
