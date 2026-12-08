@@ -207,7 +207,7 @@
         "{{unk}} Station 0 is the closet-niche opening line. It is a line on the plan, not an edge a tape hooks on: strike it with a string from the Wall D face before measuring.",
         "{{unk|WRITE IN}} Niche opening line to bay corner = ____ · floor to baseboard top = ____ · floor to rail underside = ____.",
         "{{rec}} Layout is struck from the centre line: the red numbers are frame edges in inches from CL.",
-        "{{rec}} B1 and B2 are new outlets: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch).",
+        "{{rec}} B1 and B2 are new horizontal-only outlets (4-1/2 by 2-3/4 in. plate [RUL-20261204-10, RUL-20261207-03]): old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch).",
         "{{rec}} The closet niche takes no frames and no rail."
       ]
     },
@@ -309,14 +309,16 @@
         },
         {
           "id": "existing",
-          "label": "existing receptacle (photo) · station ____",
+          "label": "existing (photo) · station ____",
           "x": 86.0,
           "status": "existing",
+          "orient": "h",
+          "in_baseboard": true,
           "zone": [
             2.0,
             8.5
           ],
-          "record": "Existing duplex receptacle in the baseboard, right of centre as photographed on 14 Oct (two site photos in the scan project). Station and height not measured; drawn right of centre as a dotted zone only.",
+          "record": "Existing duplex receptacle in the baseboard, right of centre as photographed on 14 Oct (two site photos in the scan project). Horizontal-only orientation [RUL-20261207-03]; station and height not measured; drawn right of centre in the baseboard as a dashed horizontal plate.",
           "label_left": true,
           "label_h": 4.6
         }
@@ -361,9 +363,9 @@
       "runs_to": "the entry corner (west)",
       "source_line": "Sizes on this wall are from the scan model, not a tape. The wall is 120-5/8 in. on the scan model.",
       "sheet_notes": [
-        "{{obs|PHOTO}} An existing duplex receptacle is in the baseboard, right of centre (14 Oct photos). It is a dotted zone because its station is not measured: entry corner to plate = ____ · floor to its centre = ____.",
-        "{{lock|TISA DEC 4}} “either the 4\" band rule or re-use existing outlet positions where there are already holes, especially when they were placed in the baseboard”",
-        "{{rec}} B3 is a new outlet on the centre line: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch).",
+        "{{obs|PHOTO}} An existing duplex receptacle sits in the baseboard, right of centre (14 Oct photos). Drawn as a dashed horizontal 4-1/2 by 2-3/4 in. plate (horizontal-only orientation [RUL-20261207-03]; station and height not measured): entry corner to plate = ____ · floor to its centre = ____.",
+        "{{lock|TISA DEC 4 & 7}} All room receptacles are horizontal-only [RUL-20261207-03]: “either the 4\" band rule or re-use existing outlet positions where there are already holes, especially when they were placed in the baseboard” [RUL-20261204-10, -12].",
+        "{{rec}} B3 is a new horizontal-only outlet on the centre line: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch).",
         "{{unk|WRITE IN}} Bay corner to entry corner = ____ · floor to baseboard top = ____ · floor to rail underside = ____.",
         "{{rec}} Layout is struck from the centre line: the red numbers are frame edges in inches from CL."
       ],
@@ -410,11 +412,11 @@
     }
   ],
   "outlet_rule": {
-    "source": "Tisa, 2026-12-04, relayed verbatim by oversight",
-    "words": "outlets should be horizontal and centered in the 4-inch space margin between the baseboard and start of the trim",
-    "drawn_as": "horizontal plate, centre midway between the retained baseboard top (as it sits) and the lower frame's bottom outside edge; 11-1/2 in. AFF on the recorded guides",
+    "source": "Tisa, 2026-12-04 & 2026-12-07 [RUL-20261204-10, RUL-20261204-12, RUL-20261207-03]",
+    "words": "outlets should be horizontal and centered in the 4-inch space margin between the baseboard and start of the trim; horizontal-only orientation across all room receptacles",
+    "drawn_as": "horizontal-only 4-1/2 by 2-3/4 in. plate, centre midway between the retained baseboard top (as it sits) and the lower frame's bottom outside edge (11-1/2 in. AFF on recorded guides), or dashed horizontal plate inside the baseboard where photographed",
     "height_clarification": "No fixed AFF: the faceplate is centred in the actual finished gap between the baseboard top as it sits and the lower frame's bottom edge. 11-1/2 in. applies only if those edges are at 9-1/2 and 13-1/2 in.",
-    "reuse": "Tisa, 2026-12-04 (relayed by oversight): an existing suitable opening may be reused as it sits instead of a new opening in the band; none is recorded on Walls A or C."
+    "reuse": "Tisa, 2026-12-04 & 2026-12-07: an existing suitable opening may be reused as it sits (horizontal-only orientation [RUL-20261207-03]); Wall C has a photographed existing baseboard receptacle."
   },
   "wall_substrate": {
     "source": "Tisa, 2026-12-04, relayed by oversight",

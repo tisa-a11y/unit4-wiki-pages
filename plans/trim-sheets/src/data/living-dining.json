@@ -96,7 +96,8 @@
           "id": "L1",
           "x": 17.5,
           "status": "existing",
-          "record": "existing outlet on an old circuit to be retired; location to be re-fed (design target, not installed); re-feed access unresolved (electrical record). Tisa, 2026-12-04: reuse the existing opening as it sits where suitable (especially a baseboard hole), or relocate to the gap; chosen per location. Present position, height and orientation not measured.",
+          "orient": "h",
+          "record": "existing outlet on an old circuit to be retired; location to be re-fed (design target, not installed); re-feed access unresolved (electrical record). Tisa, 2026-12-04 & 2026-12-07: horizontal-only orientation [RUL-20261207-03]; reuse the existing opening as it sits where suitable (especially a baseboard hole), or relocate to the gap; chosen per location. Station and height not measured.",
           "zone": [
             3.0,
             13.0
@@ -156,8 +157,8 @@
       "sheet_notes": [
         "{{unk|WRITE IN}} Casing edge to corner = ____ · casing face width = ____.",
         "{{unk|WRITE IN}} Baseboard top 9-1/2 and high-rail underside 103 are the plan’s nominal heights. Neither is taped on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
-        "{{obs|PHOTO}} L1 is an existing outlet, seen low on this wall on 14 Oct. It is a dotted zone because its station is not measured: ____.",
-        "{{rec}} L2 is a new outlet: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch). Station not resolved between the 2 Nov design and the electrical data.",
+        "{{obs|PHOTO}} L1 is an existing outlet, seen low on this wall on 14 Oct. Drawn as a dashed horizontal plate (horizontal-only orientation [RUL-20261207-03]; station and height not measured): ____.",
+        "{{rec}} L2 is a new horizontal-only outlet [RUL-20261204-10, RUL-20261207-03]: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch). Station not resolved between the 2 Nov design and the electrical data.",
         "{{obs|PHOTO}} A wall switch east of the casing is not drawn: its station is not on record.",
         "{{rec}} The east bay wall beyond the corner is paint only."
       ]
@@ -403,21 +404,23 @@
           "id": "L3/L4",
           "x": 20.72,
           "status": "existing",
+          "orient": "h",
           "zone": [
             3.0,
             13.0
           ],
-          "record": "existing outlet on an old circuit to be retired; location to be re-fed (design target, not installed); re-feed access unresolved (electrical record). Tisa, 2026-12-04: reuse the existing opening as it sits where suitable (especially a baseboard hole), or relocate to the gap; chosen per location. Present position, height and orientation not measured. Drawn at the electrical data's station, 159 in. from the SW corner (not field-measured). The Nov 2 design drawing calls this east-flank outlet L3; the electrical data calls it L4."
+          "record": "existing outlet on an old circuit to be retired; location to be re-fed (design target, not installed); re-feed access unresolved (electrical record). Tisa, 2026-12-04 & 2026-12-07: horizontal-only orientation [RUL-20261207-03]; reuse the existing opening as it sits where suitable (especially a baseboard hole), or relocate to the gap; chosen per location. Station and height not measured. Drawn at the electrical data's station, 159 in. from the SW corner (not field-measured). The Nov 2 design drawing calls this east-flank outlet L3; the electrical data calls it L4."
         },
         {
           "id": "L3/L4",
           "x": 129.72,
           "status": "existing",
+          "orient": "h",
           "zone": [
             3.0,
             13.0
           ],
-          "record": "existing outlet on an old circuit to be retired; location to be re-fed (design target, not installed); re-feed access unresolved (electrical record). Tisa, 2026-12-04: reuse the existing opening as it sits where suitable (especially a baseboard hole), or relocate to the gap; chosen per location. Present position, height and orientation not measured. Drawn at the electrical data's station, 50 in. from the SW corner (not field-measured). The Nov 2 design drawing calls the west-flank outlet L4; the electrical data calls it L3."
+          "record": "existing outlet on an old circuit to be retired; location to be re-fed (design target, not installed); re-feed access unresolved (electrical record). Tisa, 2026-12-04 & 2026-12-07: horizontal-only orientation [RUL-20261207-03]; reuse the existing opening as it sits where suitable (especially a baseboard hole), or relocate to the gap; chosen per location. Station and height not measured. Drawn at the electrical data's station, 50 in. from the SW corner (not field-measured). The Nov 2 design drawing calls the west-flank outlet L4; the electrical data calls it L3."
         }
       ],
       "tags": [
@@ -483,9 +486,10 @@
         "{{unk|ASSUMED}} Mantel width 60, shelf top 50 and centre 71 in. from the east return are assumed. The scan holds only a fireplace symbol.",
         "{{unk|WRITE IN}} Mantel width = ____ · floor to shelf top = ____ · east return to mantel centre = ____.",
         "{{inf}} The overmantel frame LS-U2 and both flank frames beside the mantel are drawn from those three numbers. They are redrawn when the numbers come in.",
+        "{{obs|PHOTO}} Upright Dec 4 site photo IMG_0786 confirms plain plaster above the ~50 in. mantel shelf to the 103 in. picture rail (zero wood overmantel clash with frame LS-U2).",
         "{{obs|PHOTO}} A dark hearth is on the floor in front of the fireplace. It is not drawn: its size is not on record.",
         "{{unk|WRITE IN}} Baseboard top 9-1/2 and high-rail underside 103 are the plan’s nominal heights. Neither is taped on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
-        "{{rec}} L3 / L4 are existing outlets, drawn as dotted zones at the electrical data’s stations. Positions not measured.",
+        "{{rec}} L3 / L4 are existing outlets, drawn as dashed horizontal plates at the electrical data’s stations (horizontal-only orientation [RUL-20261207-03]; station and height not measured).",
         "{{prop|OPEN}} Recommended: two equal frames on the long west side of the fireplace wall, about 33-3/8 in. each (dashed). One frame there would be about 70-3/4 in. wide against 33 on the east side. Not yet accepted."
       ]
     },
@@ -555,11 +559,12 @@
           "id": "D1",
           "x": 25.27,
           "status": "existing",
+          "orient": "h",
           "zone": [
             3.0,
             13.0
           ],
-          "record": "existing outlet on an old circuit to be retired; location to be re-fed (design target, not installed); re-feed access unresolved (electrical record). Tisa, 2026-12-04: reuse the existing opening as it sits where suitable (especially a baseboard hole), or relocate to the gap; chosen per location. Present position, height and orientation not measured."
+          "record": "existing outlet on an old circuit to be retired; location to be re-fed (design target, not installed); re-feed access unresolved (electrical record). Tisa, 2026-12-04 & 2026-12-07: horizontal-only orientation [RUL-20261207-03]; reuse the existing opening as it sits where suitable (especially a baseboard hole), or relocate to the gap; chosen per location. Station and height not measured."
         },
         {
           "id": "D2",
@@ -614,6 +619,15 @@
         "bays": "B = (C - 12) / 2 (R1 rule)",
         "status": "MODELED; tape before cutting"
       },
+      "tags": [
+        {
+          "x": 4,
+          "h": 112.2,
+          "word": "OPEN",
+          "kind": "prop",
+          "text": "keep 1 outlet on DN (drop 2nd)?"
+        }
+      ],
       "runs_to": "the north-east corner",
       "source_line": "Sizes on this wall are from the scan model, not a tape: 101-9/16 in. from the door jamb to the corner, less an assumed 4-1/2 in. casing.",
       "sheet_notes": [
@@ -621,7 +635,8 @@
         "{{obs|PHOTO}} On 14 Oct the lower plaster and the baseboard were off on this wall. The baseboard is drawn as retained. State today: ____.",
         "{{obs|PHOTO}} A switch box just east of the door casing is not drawn: its station and height are not on record.",
         "{{unk|WRITE IN}} Baseboard top 9-1/2 and high-rail underside 103 are the plan’s nominal heights. Neither is taped on this wall: floor to baseboard top = ____ · floor to rail underside = ____.",
-        "{{rec}} D1 is an existing outlet, drawn as a dotted zone. D2 is a new outlet: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch)."
+        "{{rec}} D1 (existing, dashed horizontal plate; station and height not measured) and D2 (new horizontal outlet, old-work box fished from the attic) are both horizontal-only orientation [RUL-20261207-03].",
+        "{{prop|OPEN}} Tisa Dec 7 check (“too many?” on D1 + D2 across this ~97 in. / 8-ft wall [RUL-20261207-05]) — Recommended: keep 1 horizontal outlet on Dining north (drop second outlet). The ~11-ft unbroken wall line between the Hall door and DE pocket opening satisfies the 6-ft spacing rule with 1 outlet. Not yet accepted."
       ],
       "length_label_print": "C ≈97-1/16\" casing edge to corner (scan model)"
     },
@@ -680,14 +695,12 @@
           "id": "over-buffet",
           "x0": 40.6625,
           "x1": 105.98750000000001,
-          "y0": 59.5,
+          "y0": 64.0,
           "y1": 99,
           "label_lines": [
             "frame over the buffet",
             "width N2 − 8 = ____",
-            "bottom ____ · top R − 4 = ____",
-            "bottom is 41 if N3 is 37 or less,",
-            "otherwise N3 + 8"
+            "bottom N3 + 8 = ____ · top R − 4 = ____"
           ]
         },
         {
@@ -717,17 +730,16 @@
       "builtin": {
         "x0": 36.6625,
         "x1": 109.98750000000001,
-        "top": 51.5,
-        "cap": 2.5,
+        "top": 56.0,
+        "cap": 2.0,
+        "overhang": 1.0,
+        "style": "dining_hutch",
         "placeholder": true,
-        "label_h": 36,
-        "placeholder_rule": "Outline drawn as the middle half of the wall and half the nominal rail height. Neither is a size.",
+        "label_h": 60.5,
+        "placeholder_rule": "3-bay built-in buffet elevation drawn from Dec 4 site photo IMG_0788 (nominal 56 in. tall, middle half of wall wide). Width N2 and top height N3 remain blanks until taped.",
         "lines": [
-          "BUILT-IN BUFFET",
-          "centred on the wall (owner-stated)",
-          "outline is a placeholder:",
-          "width and height are blanks",
-          "VERIFY IN FIELD"
+          "BUILT-IN 3-BAY BUFFET (PHOTO) · CENTRED",
+          "HOLD: tape N2 width & N3 top height in field"
         ]
       },
       "cl": 73.325,
@@ -738,23 +750,24 @@
           "label": "D3 / D4 ?",
           "x": 10.650000000000006,
           "status": "existing",
+          "orient": "h",
           "zone": [
             3.0,
             13.0
           ],
-          "record": "NOT RESOLVED. Drawn at the electrical data’s station for D4 (existing): 136 in. east of the SW corner. The 2 Nov design drawing has D3 (new) toward this east end."
+          "record": "NOT RESOLVED. Horizontal-only orientation [RUL-20261207-03]; station and height not measured. Drawn at the electrical data’s station for D4 (existing): 136 in. east of the SW corner. The 2 Nov design drawing has D3 (new) toward this east end."
         },
         {
           "id": "D3/D4",
           "label": "D3 / D4 ?",
-          "label_left": true,
           "x": 120.65,
           "status": "existing",
+          "orient": "h",
           "zone": [
             3.0,
             13.0
           ],
-          "record": "NOT RESOLVED. Drawn at the electrical data’s station for D3 (new): 26 in. east of the SW corner. The 2 Nov design drawing has D4 (existing) toward this west end."
+          "record": "NOT RESOLVED. Horizontal-only orientation [RUL-20261207-03]; station and height not measured. Drawn at the electrical data’s station for D3 (new): 26 in. east of the SW corner. The 2 Nov design drawing has D4 (existing) toward this west end."
         }
       ],
       "hold_lines": [
@@ -845,11 +858,11 @@
       "vdims": [
         {
           "y0": 0,
-          "y1": 51.5,
+          "y1": 56.0,
           "label": "N3 = ____"
         },
         {
-          "y0": 51.5,
+          "y0": 56.0,
           "y1": 103,
           "label": "N4 = ____"
         }
@@ -925,16 +938,17 @@
       ],
       "patches": [],
       "runs_to": "the south-west corner",
-      "source_line": "The wall outline is from the scan model (146-5/8 in.), not a tape. The buffet outline and the five frames are placeholders, not to scale: their sizes are blanks until the numbers arrive.",
+      "source_line": "The wall outline is from the scan model (146-5/8 in.), not a tape. The 3-bay built-in buffet elevation follows Dec 4 site photo IMG_0788; its outer width N2, top height N3 and the five frames remain placeholders (not to scale) until taped.",
       "sheet_notes": [
         "{{lock|LOCKED}} Buffet centred on this wall [RUL-20261206-16]: “it should be centered”. Built in [RUL-20261204-22]: “Yes, built-in”. Her word is buffet [RUL-20261206-08].",
         "{{hold}} Buffet centred on this wall (owner, 6 Dec 2026). Width and height to be entered from site measurements.",
+        "{{obs|PHOTO}} Dec 4 site photo IMG_0788 shows the permanent white 3-bay built-in buffet (~56 in. tall, rising well above the 37 in. lower-frame zone: 3-shelf open side bays, and a full-width upper center cubby over 4 left drawers and 2 right open shelves), so the frame over the buffet starts at N3 + 8 up to R − 4.",
         "{{prop|OPEN}} Recommended: treat the buffet like the mantel. One lower and one upper frame each side at the normal room heights; one frame centred over the buffet, 8 in. narrower than the buffet, starting 8 in. above its top. Not yet accepted.",
         "{{prop|OPEN}} Recommended: put the original top piece back on the buffet if it is found; do not buy a new one. The frame above starts from the highest point of the buffet. Not yet accepted.",
         "{{rec}} Nothing is cut, ordered or installed from this sheet. No frame goes behind the buffet, on it or touching it.",
         "{{rec}} Heights printed as numbers (9-1/2, 13-1/2, 37, 41) and the 4 and 8 in. gaps are this plan’s record values. None is taped.",
         "{{prop|OPEN}} Recommended: baseboard kept each side, cut square to the cabinet side; a missing piece is made good to match. Not yet accepted.",
-        "{{unk|NOT RESOLVED}} Outlets D3 and D4: the dotted zones are an entry to make, not a position. No moulding is notched round a plate.",
+        "{{unk|NOT RESOLVED}} Outlets D3 and D4: dashed horizontal plates (horizontal-only orientation [RUL-20261207-03]; station and height not measured). No moulding is notched round a plate.",
         "{{rec}} The salvaged baseboard piece is not cut or refitted until where it came from is traced."
       ],
       "entry_list": [
@@ -984,7 +998,7 @@
         "Rail height R = N3 + N4. The record says 103; if R differs, both are shown and the drawing follows R.",
         "Buffet outline: from F to F + N2, top at N3.",
         "Side frames: width F − 8. Lower 13-1/2 to 37. Upper 41 to R − 4. If F − 8 is under 12 in., the side spaces stay plain wall.",
-        "Frame over the buffet: width N2 − 8, top R − 4, bottom 41 if N3 is 37 or less, otherwise N3 + 8. If it would be under 23-1/2 in. high, that wall stays plain.",
+        "Frame over the buffet: width N2 − 8, bottom N3 + 8 (site photo IMG_0788 shows the 3-bay built-in buffet rises above the 37 in. lower-frame zone), top R − 4. If it would be under 23-1/2 in. high, that space stays plain.",
         "Check: 4 + (F − 8) + 4 + N2 + 4 + (F − 8) + 4 = N1, and N3 + N4 = R."
       ],
       "ds_hold": {
@@ -1399,13 +1413,13 @@
     }
   ],
   "outlet_rule": {
-    "source": "Tisa, 2026-12-04, relayed verbatim by oversight",
-    "words": "outlets should be horizontal and centered in the 4-inch space margin between the baseboard and start of the trim",
-    "drawn_as": "L2 and D2 (new): solid horizontal plate centred in the gap above the baseboard at the Nov 2 design station; station not resolved against the electrical data. L1, D1 (existing): dotted zone under the frame R1 put them in. L3 and L4 (existing, fireplace wall): dotted zones at the electrical data's stations on the modeled wall. D3 (new) and D4 (existing): bay not resolved, so both Dining south bays carry the dotted zone.",
+    "source": "Tisa, 2026-12-04 & 2026-12-07 [RUL-20261204-10, RUL-20261204-12, RUL-20261207-03]",
+    "words": "outlets should be horizontal and centered in the 4-inch space margin between the baseboard and start of the trim; horizontal-only orientation across all room receptacles",
+    "drawn_as": "L2 and D2 (new): solid horizontal 4-1/2 by 2-3/4 in. plate centred in the gap above the baseboard at the Nov 2 design station; station not resolved against the electrical data. L1, D1 (existing): dashed horizontal plate under the frame R1 put them in. L3 and L4 (existing, fireplace wall): dashed horizontal plates at the electrical data's stations on the modeled wall. D3 (new) and D4 (existing): bay not resolved, so both Dining south bays carry a dashed horizontal plate.",
     "not_resolved_here": "whether existing or roughed boxes recorded at 18 in. AFF move; electrical reconciles",
     "electrical_record": "electrical/SPEC.md, Owner Direction (2026-12-04); device heights unchanged by that record; per-location application open",
     "height_clarification": "Tisa, 2026-12-04 (relayed by oversight): 18 in. AFF was for the laundry-closet receptacle only; not a room-outlet height and not a whole-unit default. No fixed AFF: the faceplate is centred in the actual finished gap.",
-    "reuse": "Tisa, 2026-12-04 (relayed by oversight): per location, either reuse an existing suitable outlet opening as it sits (especially existing baseboard holes) or use the horizontal finished 4-inch band for a new or chosen-relocated opening. Location reuse only: old circuits are not retained."
+    "reuse": "Tisa, 2026-12-04 & 2026-12-07: per location, horizontal-only orientation [RUL-20261207-03] — either reuse an existing suitable outlet opening as it sits (especially existing baseboard holes) or use the horizontal finished 4-inch band for a new or chosen-relocated opening. Location reuse only: old circuits are not retained."
   },
   "wall_substrate": {
     "source": "Tisa, 2026-12-04, relayed by oversight",

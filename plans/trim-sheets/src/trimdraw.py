@@ -398,7 +398,8 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     # A low built-in whose size is not on record: a dashed placeholder outline. The base is drawn up to it, not through it.
     builtin = wall.get('builtin')
     if builtin:
-        cuts = sorted(cuts + [(builtin['x0'], builtin['x1'])])
+        ovh = builtin.get('overhang', 1.0) if builtin.get('style') == 'dining_hutch' else 0.0
+        cuts = sorted(cuts + [(builtin['x0'] + ovh, builtin['x1'] - ovh)])
     # Something known to be on the wall whose place and size are not on record (zigzag edges: not an outline to scale from).
     placeholders = wall.get('placeholders', [])
     cuts = sorted(cuts + [(ph['x0'], ph['x1']) for ph in placeholders if ph.get('cuts_base') or ph.get('new_base')])
@@ -523,8 +524,63 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
 
     if builtin:
         bx0, bx1, btop = builtin['x0'], builtin['x1'], builtin['top']
-        g.rect(X(bx0), Y(btop), (bx1 - bx0) * s, btop * s, fill='#f0ece2', stroke=C['fg'], sw=1.5, dash='8 4')
-        g.line(X(bx0), Y(btop - builtin.get('cap', 2.0)), X(bx1), Y(btop - builtin.get('cap', 2.0)), stroke=C['fg'], sw=0.9, dash='8 4')
+        if builtin.get('style') == 'dining_hutch':
+            ovh = builtin.get('overhang', 1.0)
+            cap_h = builtin.get('cap', 2.0)
+            frieze_h, plinth_h, st_w, sh_t = 1.75, 3.5, 1.75, 1.0
+            cx0, cx1 = bx0 + ovh, bx1 - ovh
+            cw = cx1 - cx0
+            # White cabinet carcass, plinth, under-cornice frieze rail, and projecting flat top cornice
+            g.rect(X(cx0), Y(btop - cap_h), cw * s, (btop - cap_h) * s, fill='#faf8f3', stroke=C['fg'], sw=1.1)
+            g.rect(X(bx0), Y(btop), (bx1 - bx0) * s, cap_h * s, fill='#faf8f3', stroke=C['fg'], sw=1.2)
+            iy0, iy1 = plinth_h, btop - cap_h - frieze_h
+            ih = iy1 - iy0
+            g.line(X(cx0), Y(iy0), X(cx1), Y(iy0), stroke=C['fg'], sw=0.9)
+            g.line(X(cx0), Y(iy1), X(cx1), Y(iy1), stroke=C['fg'], sw=0.8)
+            # Three main vertical bays separated by ~1.75" stiles (~27% / ~46% / ~27% clear width)
+            clear_w = cw - 4 * st_w
+            w_side = clear_w * 0.27
+            w_mid = clear_w - 2 * w_side
+            lx0, lx1 = cx0 + st_w, cx0 + st_w + w_side
+            mx0, mx1 = lx1 + st_w, lx1 + st_w + w_mid
+            rx0, rx1 = mx1 + st_w, cx1 - st_w
+            y_upper_div = iy1 - ih * 0.33
+            y_side_lo = iy0 + (y_upper_div - sh_t - iy0) / 2
+            for sx0, sx1 in ((lx0, lx1), (rx0, rx1)):
+                bw = (sx1 - sx0) * s
+                g.rect(X(sx0), Y(iy1), bw, ih * s, fill='#e4dfd4', stroke=C['muted'], sw=0.9)
+                for sy in (y_upper_div, y_side_lo + sh_t / 2):
+                    g.rect(X(sx0), Y(sy), bw, sh_t * s, fill='#faf8f3', stroke=C['fg'], sw=0.85)
+            # Center bay: 1 full-width open upper cubby/alcove (~33% interior height) over horizontal divider
+            mw = (mx1 - mx0) * s
+            g.rect(X(mx0), Y(iy1), mw, (iy1 - y_upper_div) * s, fill='#e4dfd4', stroke=C['muted'], sw=0.9)
+            y_low_top = y_upper_div - sh_t
+            g.rect(X(mx0), Y(y_upper_div), mw, sh_t * s, fill='#faf8f3', stroke=C['fg'], sw=0.9)
+            # Lower center split: left half = 4 stacked white drawers, right half = 2 stacked open shelf compartments
+            div_w = 1.25
+            m_mid = (mx0 + mx1) / 2
+            dx0, dx1 = mx0, m_mid - div_w / 2
+            ox0, ox1 = m_mid + div_w / 2, mx1
+            g.rect(X(dx1), Y(y_low_top), div_w * s, (y_low_top - iy0) * s, fill='#faf8f3', stroke=C['fg'], sw=0.85)
+            dr_h = (y_low_top - iy0) / 4.0
+            dw = (dx1 - dx0) * s
+            for di in range(4):
+                dy1 = y_low_top - di * dr_h
+                g.rect(X(dx0), Y(dy1), dw, dr_h * s, fill='#faf8f3', stroke=C['fg'], sw=0.85)
+                if dw > 10 and dr_h * s > 8:
+                    g.rect(X(dx0) + 2.2, Y(dy1) + 2.0, dw - 4.4, dr_h * s - 4.0, fill='none', stroke=C['border'], sw=0.6)
+                g.circle(X((dx0 + dx1) / 2), Y(dy1 - dr_h / 2), 1.45, fill=C['fg'])
+            ow = (ox1 - ox0) * s
+            g.rect(X(ox0), Y(y_low_top), ow, (y_low_top - iy0) * s, fill='#e4dfd4', stroke=C['muted'], sw=0.9)
+            y_cub_sh = iy0 + (y_low_top - iy0 + sh_t) / 2
+            g.rect(X(ox0), Y(y_cub_sh), ow, sh_t * s, fill='#faf8f3', stroke=C['fg'], sw=0.85)
+            # Dashed outer placeholder boundary indicating field hold on N2 width & N3 top height
+            g.poly([(X(bx0), Y(btop)), (X(bx1), Y(btop)), (X(bx1), Y(btop - cap_h)), (X(cx1), Y(btop - cap_h)),
+                    (X(cx1), Y(0)), (X(cx0), Y(0)), (X(cx0), Y(btop - cap_h)), (X(bx0), Y(btop - cap_h))],
+                   fill='none', stroke=C['crimson'], sw=1.45, dash='7 3.5')
+        else:
+            g.rect(X(bx0), Y(btop), (bx1 - bx0) * s, btop * s, fill='#f0ece2', stroke=C['fg'], sw=1.5, dash='8 4')
+            g.line(X(bx0), Y(btop - builtin.get('cap', 2.0)), X(bx1), Y(btop - builtin.get('cap', 2.0)), stroke=C['fg'], sw=0.9, dash='8 4')
 
     # hold / no-screw zones
     for z in wall.get('zones', []):
@@ -611,10 +667,21 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         for i, ln in enumerate(hold.get('lines', [])):
             deferred.append((X((hx0 + hx1) / 2), Y(hold.get('label_h', high_u * 0.62)) + i * 17, ln, 12.5 if i == 0 else 11.5,
                              C['crimson'], 700 if i == 0 else None, None))
+    builtin_pill = None
     if builtin:
-        for i, ln in enumerate(builtin.get('lines', [])):
-            deferred.append((X((builtin['x0'] + builtin['x1']) / 2), Y(builtin.get('label_h', builtin['top'] * 0.62)) + i * 15, ln,
-                             12.5 if i == 0 else 11, C['fg'], 700 if i == 0 else None, None))
+        blines = builtin.get('lines', [])
+        if builtin.get('style') == 'dining_hutch' and blines:
+            bcx = X((builtin['x0'] + builtin['x1']) / 2)
+            by_top = Y(builtin['top']) - 30.0
+            bw_px = max(est_w(ln, _fs(11)) for ln in blines) + 18
+            builtin_pill = (bcx - bw_px / 2, by_top, bw_px, 28.0)
+            for i, ln in enumerate(blines):
+                deferred.append((bcx, by_top + 10.8 + i * 12.8, ln,
+                                 11 if i == 0 else 10.67, C['fg'] if i == 0 else C['crimson'], 700, None))
+        else:
+            for i, ln in enumerate(blines):
+                deferred.append((X((builtin['x0'] + builtin['x1']) / 2), Y(builtin.get('label_h', builtin['top'] * 0.62)) + i * 15, ln,
+                                 12.5 if i == 0 else 11, C['fg'], 700 if i == 0 else None, None))
     for ph in placeholders:
         for i, ln in enumerate(ph.get('lines', [])):
             deferred.append((X((ph['x0'] + ph['x1']) / 2), Y(ph.get('label_h', ph['y1'] * 0.5)) + i * 14, ln, 11 if i == 0 else 10.5,
@@ -635,29 +702,48 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             deferred.append((X((pn['x0'] + pn['x1']) / 2), Y(pn['y1']) - 8 - (len(pn['lines']) - 1 - i) * 13, ln,
                              10.5, C['crimson'] if pn.get('hold') else C['fg'], 700 if i == 0 else None, None))
 
-    # devices (cover plate drawn at standard size; the real plate size is not recorded)
+    # devices (all room receptacles are horizontal-only 4-1/2" x 2-3/4" plates [RUL-20261204-10, -12, RUL-20261207-03])
     for d in wall.get('devices', []):
         if d.get('status') == 'existing':
-            # an existing opening, position not measured: reused as it sits (often in the baseboard) or relocated to the gap
             zb, zt = d.get('zone', (3.0, 13.0))
-            zw = 5.2
-            g.rect(X(d['x'] - zw / 2), Y(zt), zw * s, (zt - zb) * s, fill='none', stroke=C['muted'], sw=1.2, dash='1.5 2.5', rx=3)
+            if zt > 20:
+                # switch-height open junction/wire box (e.g. Hallway H-03 44"–52" open wire box), not a room receptacle
+                zw = 5.2
+                g.rect(X(d['x'] - zw / 2), Y(zt), zw * s, (zt - zb) * s, fill='none', stroke=C['muted'], sw=1.2, dash='1.5 2.5', rx=3)
+                side = -1 if d.get('label_left') else 1
+                zmid = d['label_h'] if 'label_h' in d else (zb + zt) / 2
+                deferred.append((X(d['x'] + side * zw / 2) + side * 5, Y(zmid) + 4, d.get('label') or (d.get('id', '') + '?'), 11.5, C['muted'], 700,
+                                 'end' if side < 0 else 'start'))
+                continue
+            # existing room receptacle: horizontal-only 4.5" x 2.75" dashed plate (in 4" gap or in baseboard as photographed)
+            pw, ph = 4.5, 2.75
+            cy_aff = d.get('aff', 5.5 if d.get('in_baseboard') else 11.5)
+            g.rect(X(d['x'] - pw / 2), Y(cy_aff + ph / 2), pw * s, ph * s, fill='#ffffff', stroke=C['muted'], sw=1.15, dash='3 2', rx=1.5)
+            g.circle(X(d['x'] - 0.85), Y(cy_aff), 1.05, fill=C['muted'])
+            g.circle(X(d['x'] + 0.85), Y(cy_aff), 1.05, fill=C['muted'])
             side = -1 if d.get('label_left') else 1
-            zmid = d['label_h'] if 'label_h' in d else ((zb + zt) / 2 if d.get('zone') and zt > 14 else 11.2)
-            deferred.append((X(d['x'] + side * zw / 2) + side * 5, Y(zmid) + 4, d.get('label') or (d.get('id', '') + '?'), 11.5, C['muted'], 700,
+            lh = d.get('label_h', cy_aff)
+            deferred.append((X(d['x'] + side * pw / 2) + side * 5, Y(lh) + 4, d.get('label') or (d.get('id', '') + '?'), 11.5, C['muted'], 700,
                              'end' if side < 0 else 'start'))
             continue
-        pw, ph = (4.5, 2.75) if d.get('orient', 'v') == 'h' else (2.75, 4.5)
+        pw, ph = (4.5, 2.75) if d.get('orient', 'h') == 'h' else (2.75, 4.5)
         x, y = X(d['x'] - pw / 2), Y(d['aff'] + ph / 2)
         st = d.get('status', 'rec')
         ghost = bool(d.get('ghost'))   # an earlier recorded position that conflicts with the current rule
         if ghost:
             g.rect(x, y, pw * s, ph * s, fill='none', stroke=C['crimson'], sw=1, dash='2.5 2')
         elif st == 'unknown':
-            g.rect(x, y, pw * s, ph * s, fill='#ffffff', stroke=C['muted'], sw=1, dash='1.5 2.5')
+            g.rect(x, y, pw * s, ph * s, fill='#ffffff', stroke=C['muted'], sw=1, dash='1.5 2.5', rx=1.5)
+            if pw > ph:
+                g.circle(X(d['x'] - 0.85), Y(d['aff']), 1.0, fill=C['muted'])
+                g.circle(X(d['x'] + 0.85), Y(d['aff']), 1.0, fill=C['muted'])
         else:
-            g.rect(x, y, pw * s, ph * s, fill='#ffffff', stroke=C['fg'], sw=1.1, dash=None if st == 'rec' else '2.5 2')
-            g.circle(X(d['x']), Y(d['aff']), 1.3, fill=C['fg'])
+            g.rect(x, y, pw * s, ph * s, fill='#ffffff', stroke=C['fg'], sw=1.1, dash=None if st == 'rec' else '2.5 2', rx=1.5)
+            if pw > ph:
+                g.circle(X(d['x'] - 0.85), Y(d['aff']), 1.15, fill=C['fg'])
+                g.circle(X(d['x'] + 0.85), Y(d['aff']), 1.15, fill=C['fg'])
+            else:
+                g.circle(X(d['x']), Y(d['aff']), 1.3, fill=C['fg'])
         lab = d.get('id', '') + ('?' if st == 'unknown' else '')
         lab_col = C['muted'] if st == 'unknown' else C['fg']
         if d.get('note'):
@@ -698,6 +784,9 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
                          700, None))
 
     # labels that must stay readable over layout lines
+    if builtin_pill:
+        bxp, byp, bwp, bhp = builtin_pill
+        g.rect(bxp, byp, bwp, bhp, fill='#ffffff', stroke=C['crimson'], sw=0.85, dash='3 2', rx=3, op=0.96)
     for (tx, ty, txt, size, col, weight, rot) in deferred:
         if rot in ('start', 'end'):
             g.text(tx, ty, txt, size=size, fill=col, weight=weight, anchor=rot, halo=True)

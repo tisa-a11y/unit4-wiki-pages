@@ -182,9 +182,9 @@ def legend(fid, study=False, schematic=False, new=True, outlets=None, history=Fa
                 ('inf', 'INF', 'worked out, not recorded'), ('prop', 'PROP', 'proposed, not accepted'),
                 ('unk', 'UNK', 'unknown: verify'))
     ev_rows = (len(ev_items) + cols - 1) // cols
-    out_items = [('plate', 'new outlet: plate horizontal in the gap (Tisa, Dec 4)'),
-                 ('exist', 'existing opening: reuse as it sits, or move to the gap; not measured'),
-                 ('r1', 'new outlet, station not established'),
+    out_items = [('plate', 'new outlet: horizontal-only in 4" gap (Tisa, Dec 4 & 7)'),
+                 ('exist', 'existing outlet: horizontal-only, reuse or gap; not measured'),
+                 ('r1', 'new outlet: horizontal-only, station not established'),
                  ('patch', 'opening / patch, when one is marked')]
     out_items = [it for it in out_items if outlets and it[0] in outlets]
     w = 24 + col_w * cols
@@ -221,18 +221,23 @@ def legend(fid, study=False, schematic=False, new=True, outlets=None, history=Fa
         for i, (k, label) in enumerate(out_items):
             y = y1 + 10 + i * 22
             if k == 'plate':
-                g.rect(16, y + 2, 26, 12, fill='#ffffff', stroke=C['fg'], sw=1.2)
-                g.circle(29, y + 8, 1.3, fill=C['fg'])
+                g.rect(16, y + 2, 24, 12, fill='#ffffff', stroke=C['fg'], sw=1.2, rx=1.5)
+                g.circle(24.5, y + 8, 1.2, fill=C['fg'])
+                g.circle(31.5, y + 8, 1.2, fill=C['fg'])
             elif k == 'rec18':
                 g.rect(23, y, 12, 16, fill='none', stroke=C['crimson'], sw=1.1, dash='2.5 2')
             elif k == 'exist':
-                g.rect(22, y - 2, 12, 20, fill='none', stroke=C['muted'], sw=1.2, dash='1.5 2.5', rx=2)
-                g.text(38, y + 12, '?', size=10.5, weight=700, fill=C['muted'])
+                g.rect(14, y + 2, 24, 12, fill='#ffffff', stroke=C['muted'], sw=1.15, dash='3 2', rx=1.5)
+                g.circle(22.5, y + 8, 1.1, fill=C['muted'])
+                g.circle(29.5, y + 8, 1.1, fill=C['muted'])
+                g.text(41, y + 12, '?', size=10.5, weight=700, fill=C['muted'])
             elif k == 'r1':
-                g.rect(12, y + 2, 26, 12, fill='#ffffff', stroke=C['muted'], sw=1, dash='1.5 2.5')
+                g.rect(14, y + 2, 24, 12, fill='#ffffff', stroke=C['muted'], sw=1, dash='1.5 2.5', rx=1.5)
+                g.circle(22.5, y + 8, 1.0, fill=C['muted'])
+                g.circle(29.5, y + 8, 1.0, fill=C['muted'])
                 g.text(41, y + 12, '?', size=10.5, weight=700, fill=C['muted'])
             elif k == 'patch':
-                g.rect(16, y + 1, 26, 14, fill=C['opensoft'], stroke=C['open'], sw=1.3, dash='4 3')
+                g.rect(16, y + 1, 24, 14, fill=C['opensoft'], stroke=C['open'], sw=1.3, dash='4 3')
             g.text(54, y + 12, label, size=11.5)
     return g.render()
 

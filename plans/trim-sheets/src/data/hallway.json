@@ -726,7 +726,7 @@
           "status": "unknown",
           "record": "new outlet: old-work box, Romex fished from the attic; access: attic drill-down or local opening (patch) (electrical data places it on the hallway south wall, between the Bath and Laundry doors; plan-derived)",
           "station_basis": "inferred: electrical data x 245 in. converted through the Dining-door east jamb (model 192.08 in. = face R station 106.324)",
-          "height": "no fixed AFF; if lower panels are adopted, centred in the finished gap above the baseboard (Tisa, 2026-12-04). 18 in. was for the laundry-closet receptacle only.",
+          "height": "horizontal-only orientation [RUL-20261207-03]; no fixed AFF; if lower panels are adopted, centred in the finished gap above the baseboard (Tisa, 2026-12-04 & 2026-12-07). 18 in. was for the laundry-closet receptacle only.",
           "access": {
             "faceplate_position": "not established",
             "same_bay_entry_above": "not identified",
@@ -753,7 +753,7 @@
         "{{prop|OPEN}} Recommended: rail from 39-1/2 to 42 in. and three equal lower panels, 13-1/2 to 35-1/2 in., from the projecting corner P4 to the Dining-door casing. Not yet accepted.",
         "{{obs|PHOTO}} A transom is over the Dining door (14 Oct photos). Its height is not on record, so it is dashed: floor to top of the transom casing = ____.",
         "{{obs|PHOTO}} An open device box with wires is on the blank run at about switch height. It is a dotted zone because its station is not measured: east corner to box = ____ · floor to box = ____.",
-        "{{unk}} Outlet H1: the electrical data places it on the hallway south wall “between the Bath and Laundry doors”, which are on the other face. Which face it belongs on is for the electrical record to settle.",
+        "{{unk}} Outlet H1 (horizontal-only [RUL-20261207-03]): electrical data puts it on the south wall “between Bath and Laundry doors” (which sit on face L); electrical record settles which face.",
         "{{unk|WRITE IN}} P4 corner to the Dining-door casing edge = ____ · casing face width = ____ · floor to baseboard top = ____ · floor to rail underside = ____ (9-1/2 and 103 are borrowed from the other rooms)."
       ],
       "tags": [

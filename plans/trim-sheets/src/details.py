@@ -224,11 +224,11 @@ def frame_corner(fid):
 
 
 def outlet_band(fid, base_top=9.5, frame_bottom=13.5):
-    """Outlet plate centred in the finished 4 in. gap above the baseboard (Tisa, Dec 4)."""
+    """Outlet plate centred in the finished 4 in. gap above the baseboard (Tisa, Dec 4 & Dec 7)."""
     s = 20.0
     w, h = 540, 412
-    g = Svg(w, h, fid, 'Outlet plate, horizontal and centred in the 4 in. gap above the baseboard')
-    g.text(12, 22, 'DV-1  Outlet plate: horizontal, centred in the 4" gap', size=13, weight=700)
+    g = Svg(w, h, fid, 'Outlet plate, horizontal-only and centred in the 4 in. gap above the baseboard')
+    g.text(12, 22, 'DV-1  Outlet plate: horizontal-only, centred in the 4" gap', size=13, weight=700)
     ox = 118
     aff = (base_top + frame_bottom) / 2
     Y = lambda v: 46 + (15.6 - v) * s
@@ -240,10 +240,11 @@ def outlet_band(fid, base_top=9.5, frame_bottom=13.5):
            fill=C['primary'])
     pw, ph = 4.5, 2.75
     px = ox + 150 - pw * s / 2
-    g.rect(px, Y(aff + ph / 2), pw * s, ph * s, fill='#ffffff', stroke=C['fg'], sw=1.3)
+    g.rect(px, Y(aff + ph / 2), pw * s, ph * s, fill='#ffffff', stroke=C['fg'], sw=1.3, rx=2)
     g.line(ox - 6, Y(aff), ox + 306, Y(aff), stroke=C['crimson'], sw=1, dash='10 3 2 3')
-    g.circle(ox + 150, Y(aff), 1.8, fill=C['fg'])
-    g.text(px - 8, Y(aff) - 7, 'faceplate', size=9.5, anchor='end')
+    g.circle(ox + 150 - 0.85 * s, Y(aff), 2.0, fill=C['fg'])
+    g.circle(ox + 150 + 0.85 * s, Y(aff), 2.0, fill=C['fg'])
+    g.text(px - 8, Y(aff) - 7, 'horizontal plate', size=9.5, anchor='end')
     g.text(px - 8, Y(aff) + 15, '4-1/2 × 2-3/4', size=9.5, anchor='end')
     vdim(g, ox - 16, Y(aff), Y(frame_bottom), '2"', size=11, side='left', weight=700)
     vdim(g, ox - 16, Y(base_top), Y(aff), '2"', size=11, side='left', weight=700)
@@ -252,16 +253,16 @@ def outlet_band(fid, base_top=9.5, frame_bottom=13.5):
     g.text(ox + 306, Y(aff) - 5, 'plate centre', size=9.5, fill=C['crimson'], anchor='end')
     g.text(ox + 6, Y(8.55), 'RETAINED baseboard: top as it sits', size=10, fill=C['fg'], halo=True)
     y = 226
-    y = g.note(12, y, 'lock', 'TISA DEC 4', ['Outlets “horizontal and centered in the 4" space margin',
-                                             'between the baseboard and start of the trim.”'], lead=13)
-    y = g.note(12, y, 'rec', 'REC', ['Set it from the wall: half-way between the base top as it sits',
-                                     'and the frame’s bottom edge. No fixed height from the floor.'], lead=13)
-    y = g.note(12, y, 'inf', 'INF', ['Standard plate drawn: 5/8" clear above and below.',
-                                     'The real plate is not named; a taller plate leaves less.'], lead=13)
-    y = g.note(12, y, 'rec', 'REC', ['If the plate or box does not fit the finished gap, show it.',
-                                     'The gap is never resized.'], lead=13)
-    g.note(12, y, 'lock', 'LOCKED', ['Or reuse an existing suitable opening as it sits.',
-                                         'Wall C has one in the baseboard (photo); station not measured.'], lead=13)
+    y = g.note(12, y, 'lock', 'TISA DEC 4 & 7', ['Horizontal-only (4-1/2" × 2-3/4" plate; zero vertical)',
+                                                 '[RUL-20261204-10, -12, RUL-20261207-03]: in 4" gap.'], lead=13)
+    y = g.note(12, y, 'rec', 'REC', ['Set half-way between the base top as it sits and',
+                                     'the frame’s bottom edge. No fixed AFF height.'], lead=13)
+    y = g.note(12, y, 'inf', 'INF', ['Standard horizontal plate: 5/8" clear above and below.',
+                                     'Real plate not named; a taller plate leaves less.'], lead=13)
+    y = g.note(12, y, 'rec', 'REC', ['If the plate or box does not fit the finished gap, show',
+                                     'it. The 4" gap is never resized.'], lead=13)
+    g.note(12, y, 'lock', 'LOCKED', ['Or reuse an existing baseboard/band hole, horizontal',
+                                     'only. Wall C has one in the baseboard (photo).'], lead=13)
     return g.render()
 
 
@@ -300,17 +301,17 @@ def projection_order(fid, with_rail=True):
 # Living / Dining
 # ---------------------------------------------------------------------------
 def device_rule(fid):
-    """Living/Dining outlets: the two allowed cases per outlet (Tisa, Dec 4) and the superseded R1 height, at one scale."""
+    """Living/Dining outlets: horizontal-only orientation (Tisa, Dec 4 & Dec 7) and the superseded R1 height, at one scale."""
     s = 8.2
-    w, h = 900, 532
-    g = Svg(w, h, fid, 'Living and Dining outlets: a new opening in the gap, an existing opening reused, and the superseded R1 height')
-    g.text(12, 22, 'DV-2  Outlets: a new opening in the 4" gap, or an existing suitable opening reused', size=13, weight=700)
+    w, h = 900, 536
+    g = Svg(w, h, fid, 'Living and Dining outlets: horizontal-only plate in the 4 in. gap or existing location reused, vs superseded R1 vertical height')
+    g.text(12, 22, 'DV-2  Outlets: horizontal-only — new opening in the 4" gap, or existing location reused', size=13, weight=700)
     top, bot = 40.0, 2.0
     f = 1.25
     Y = lambda v: 64 + (top - v) * s
-    panels = (('new', 'New or relocated opening', 'horizontal, centred in the gap', 150),
-              ('reuse', 'Existing suitable opening', 'reused as it sits', 420),
-              ('r1', 'R1 drawing', '18" AFF inside the frame', 690))
+    panels = (('new', 'New or relocated opening', 'horizontal-only, centred in gap', 150),
+              ('reuse', 'Existing suitable opening', 'horizontal-only, reused as it sits', 420),
+              ('r1', 'R1 drawing (superseded)', '18" AFF vertical inside frame', 690))
     for kind, t1, t2, ox in panels:
         col = C['crimson'] if kind == 'r1' else C['fg']
         g.text(ox + 100, 42, t1, size=11.5, weight=700, anchor='middle', fill=col)
@@ -327,9 +328,10 @@ def device_rule(fid):
         cx = ox + 100
         if kind == 'new':
             pw, ph, aff = 4.5, 2.75, 11.5
-            g.rect(cx - pw * s / 2, Y(aff + ph / 2), pw * s, ph * s, fill='#ffffff', stroke=C['fg'], sw=1.2)
+            g.rect(cx - pw * s / 2, Y(aff + ph / 2), pw * s, ph * s, fill='#ffffff', stroke=C['fg'], sw=1.2, rx=1.5)
             g.line(ox + 6, Y(aff), ox + 194, Y(aff), stroke=C['crimson'], sw=0.9, dash='10 3 2 3')
-            g.circle(cx, Y(aff), 1.6, fill=C['fg'])
+            g.circle(cx - 0.85 * s, Y(aff), 1.6, fill=C['fg'])
+            g.circle(cx + 0.85 * s, Y(aff), 1.6, fill=C['fg'])
             g.text(cx, Y(22.5), 'no plate inside the frame', size=10, anchor='middle', fill=C['muted'], italic=True, halo=True)
             marks = [(9.5, 'base top, as it sits'), (11.5, '+2" plate centre'), (13.5, '+4" trim starts')]
             mys = spread([Y(m) for m, _ in marks], 13)
@@ -338,12 +340,16 @@ def device_rule(fid):
                 g.line(ox - 6, Y(m), ox - 11, yy, stroke=C['fg'], sw=0.9)
                 g.text(ox - 14, yy + 4, lbl, size=10.5, anchor='end', weight=700 if 'centre' in lbl else None)
         elif kind == 'reuse':
-            # where the opening really is has not been measured: often in the baseboard, sometimes above it
-            g.rect(cx - 26, Y(13.0), 52, (13.0 - 3.0) * s, fill='none', stroke=C['muted'], sw=1.2, dash='1.5 2.5', rx=3)
-            g.rect(cx - 4.5 * s / 2, Y(6.4 + 1.375), 4.5 * s, 2.75 * s, fill='#ffffff', stroke=C['fg'], sw=1.1, dash='3 2')
-            g.text(cx + 34, Y(6.4) + 4, '?', size=14, weight=700, fill=C['muted'], halo=True)
-            g.text(cx, Y(22.5), 'no new cut, no patch', size=10, anchor='middle', fill=C['muted'], italic=True, halo=True)
-            g.tag(cx, Y(18.6), 'AS FOUND · NOT MEASURED', kind='unk', size=9.5, anchor='middle')
+            # Horizontal-only 4.5" x 2.75" dashed faceplate (zero vertical towers; in 4" gap or existing baseboard hole)
+            pw, ph, aff = 4.5, 2.75, 5.75
+            g.rect(cx - pw * s / 2, Y(aff + ph / 2), pw * s, ph * s, fill='#ffffff', stroke=C['fg'], sw=1.15, dash='3 2', rx=1.5)
+            g.circle(cx - 0.85 * s, Y(aff), 1.5, fill=C['muted'])
+            g.circle(cx + 0.85 * s, Y(aff), 1.5, fill=C['muted'])
+            g.text(cx + pw * s / 2 + 8, Y(aff) + 4, '?', size=13, weight=700, fill=C['muted'], halo=True)
+            g.text(cx, Y(26.2), 'horizontal plate only —', size=10, anchor='middle', fill=C['fg'], weight=700, halo=True)
+            g.text(cx, Y(24.1), 'in 4" gap or baseboard hole', size=10, anchor='middle', fill=C['muted'], italic=True, halo=True)
+            g.text(cx, Y(21.9), 'no new cut, no patch', size=10, anchor='middle', fill=C['muted'], italic=True, halo=True)
+            g.tag(cx, Y(17.8), 'AS FOUND · NOT MEASURED', kind='unk', size=9.5, anchor='middle')
         else:
             pw, ph, aff = 2.75, 4.5, 18.0
             g.rect(cx - pw * s / 2, Y(aff + ph / 2), pw * s, ph * s, fill='none', stroke=C['crimson'], sw=1.1, dash='2.5 2')
@@ -352,13 +358,12 @@ def device_rule(fid):
             g.line(cx0, Y(aff - ph / 2) + 7, cx1, Y(aff + ph / 2) - 7, stroke=C['crimson'], sw=1.6)
             g.tag(cx, Y(26.5), 'SUPERSEDED · NOT THESE ROOMS', kind='hold', size=9.5, anchor='middle')
     y = Y(bot) + 26
-    y = g.note(12, y, 'lock', 'TISA DEC 4', ['A new or relocated opening is “horizontal and centered in the 4" space margin between the',
-                                             'baseboard and start of the trim.” That is the gap above the baseboard, not the gap higher up.'])
-    y = g.note(12, y, 'lock', 'LOCKED', ['Or reuse an existing suitable opening as it sits, especially an existing baseboard hole. Chosen per outlet.',
-                                             'Reuse keeps the opening, not the old circuit. Not every outlet is a new box, cut or patch.'])
-    y = g.note(12, y, 'lock', 'LOCKED', ['18" AFF was for the laundry-closet receptacle only. It is not a height for these rooms.'])
-    g.note(12, y, 'rec', 'REC', ['Set a new plate from the wall: half-way between the base top as it sits and the frame’s bottom edge.',
-                                 'If a plate or box does not fit the finished gap, show it. The gap is never resized.'])
+    y = g.note(12, y, 'lock', 'TISA DEC 4 & 7', ['All room receptacles on trimmed walls are horizontal-only (4-1/2" × 2-3/4" horizontal plate) [RUL-20261204-10, -12, RUL-20261207-03]:',
+                                                 'centred in the 4" gap above the baseboard, or reusing an existing baseboard/band location (zero vertical receptacles).'])
+    y = g.note(12, y, 'lock', 'LOCKED', ['Reuse keeps a suitable existing opening (horizontal-only plate), not the old circuit. Chosen per outlet;',
+                                         'not every outlet is a new box, cut or patch.'])
+    y = g.note(12, y, 'lock', 'LOCKED', ['18" AFF vertical was for the laundry-closet receptacle only. It is not a height or orientation for these rooms.'])
+    g.note(12, y, 'rec', 'REC', ['Set a new horizontal plate half-way between the base top as it sits and the frame’s bottom edge. The 4" gap is never resized.'])
     return g.render()
 
 
@@ -432,7 +437,7 @@ def access_interface(fid, bands, top_frame_label='upper frame'):
     # numbered key
     kx = 404
     ky = 84
-    rows = [('1', ['Room side first. Reuse an existing suitable opening as it sits, or', 'cut a new one with its plate centred in the gap above the baseboard.']),
+    rows = [('1', ['Room side first. Horizontal-only plate (4-1/2" × 2-3/4"): reuse a', 'suitable baseboard/band hole, or cut a new one in the 4" gap.']),
             ('2', ['Then find the same stud bay from above, by a checked reference or', 'inspection. Attic access alone does not locate the outlet.']),
             ('3', ['Only then choose the method. Attic drill-down: entry through the top', 'plate and a fish line down the cavity. A line, not a bored hole.']),
             ('4', ['Or a controlled local opening with a flush patch. Its place and', 'size are chosen per outlet; shown here only as a symbol.'])]
@@ -448,7 +453,9 @@ def access_interface(fid, bands, top_frame_label='upper frame'):
     g.line(kx + 8, ky - 8, kx + 8, ky + 4, stroke=C['crimson'], sw=1, dash='2 3')
     g.line(kx + 14, ky - 8, kx + 14, ky + 4, stroke=C['crimson'], sw=1, dash='2 3')
     g.text(kx + 30, ky + 2, 'old knob-and-tube wiring: may be in the bay; not mapped', size=10.5)
-    ky += 26
+    ky += 24
+    ky = g.note(kx, ky, 'lock', 'TISA DEC 4 & 7', ['Horizontal-only plates (4-1/2" × 2-3/4"; zero vertical)',
+                                                   '[RUL-20261204-10, -12, RUL-20261207-03] in gap or reused.'])
     ky = g.note(kx, ky, 'rec', 'REC', ['Walls are lath and plaster; obstructions in the cavities are',
                                                'expected. Both methods are ordinary planned ones and neither',
                                                'is the default: the choice follows once the outlet and its bay are',

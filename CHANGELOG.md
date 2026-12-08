@@ -5,6 +5,13 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-07 — Trim plan sheets (staged PR #24): 100% horizontal-only receptacles & 3-bay Dining south built-in buffet elevation
+- **What:** updated the staged `plans/trim-sheets/` generator (`src/*.py`), room data (`src/data/*.json`), static HTML sheets, and three paged PDFs (Living and Dining 22 pages, Bedroom 12, Hallway 10; 44 pages total):
+  - **Horizontal-only receptacle orientation (`[RUL-20261207-03]`):** changed default receptacle orientation to horizontal (`4-1/2 × 2-3/4 in.`) and replaced vertical dotted receptacle towers on all room elevations (`L1`, `L3/L4`, `D1`, `D3/D4`, and Bedroom Wall C's photographed baseboard receptacle), legends, outlet cards, and detail `DV-2` (`LD-09`) with horizontal `4-1/2 × 2-3/4 in.` dashed duplex plates, while preserving Hallway `H-03`'s switch-height (`44–52 in.`) open wire box and `DV-2`'s struck-out `18 in.` superseded R1 comparison panel.
+  - **Dining south (`LD-07` / `LD-07a`) 3-bay built-in buffet elevation (`[RUL-20261207-05]`):** redrew the placeholder box to match Dec 4 site photo `IMG_0788` (projecting flat top cornice, plinth rail, 3-shelf open side bays, and a full-width upper center cubby over 4 left drawers and 2 right open shelves at nominal `~56 in.` height, with `over-buffet` starting at `N3 + 8` up to `R − 4`, while `N1–N6` remain field blanks).
+  - **Dining north (`LD-00`, `LD-05`, `LD-09b`) & Living south (`LD-03a`):** flagged Tisa's Dec 7 `"too many?"` check on `D1 + D2` (`[RUL-20261207-05]`) as `OPEN` (recommended: keep 1 horizontal outlet on Dining north and drop the second outlet) and added a `PHOTO` note on `LD-03a` confirming upright photo `IMG_0786` shows plain plaster above the `~50 in.` mantel shelf.
+  - **Status:** staged on branch `staged/trim-sheets-save-point-20261206` (Draft PR #24) awaiting Tisa's publish review `[RUL-20261206-11]`.
+
 ## 2026-12-06 — Trim plan sheets: staged save point (not published)
 - **What:** the new folder `plans/trim-sheets/` holds the Unit 4 trim plan as three paged PDFs (Living and Dining 22 pages, Bedroom 12, Hallway 10), the static HTML each PDF is printed from, and the source that makes them (`src/data/*.json` and `src/*.py`).
   - **Status:** staged for Tisa's review. Not a cut, order or install release. Nothing on the live wiki links to it.
