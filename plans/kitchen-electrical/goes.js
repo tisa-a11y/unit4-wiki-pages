@@ -457,7 +457,7 @@
   function cableTable1(d,l){
     return table(['Circuit','Cable','Breaker','Route','Plan length'],[
       ['#1',B.wirePill(d,1,l),'20 A AFCI','Panel bottom, down the panel bay to its run height (start 34″), south in its own holes to East 1; a second piece back north under the panel, same height, to East 2',len(d,1)],
-      ['#2',B.wirePill(d,2,l),'20 A AFCI/GFCI','Panel bottom, down the panel bay to its run height (start 24″), north in its own holes, up into the fridge box',len(d,2)]
+      ['#2',B.wirePill(d,2,l),'20 A AFCI/GFCI','Panel bottom, down the panel bay to its run height (start 24″), north in its own holes, then down to the fridge box (center 12″)',len(d,2)]
     ]);
   }
   function cableTable2(d,l){
