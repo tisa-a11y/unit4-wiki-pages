@@ -17,16 +17,16 @@ function emit(product, lang, content, sheetCss=css){
   const vendorJs='<script src="../vendor/u4-live-ai-widget.js"></script><script src="../vendor/u4-pin-dragger.js"></script>';
   fs.writeFileSync(path.join(root,product+'-'+lang+'.html'),'<!doctype html><html lang="'+lang+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+sheetCss+'</style>'+vendorCss+'<nav class="editionbar" aria-label="'+D.tx(lang,'Editions','Ediciones')+'">'+nav+'</nav><main>'+content+'</main>'+vendorJs+'</html>');
 }
-/* R14: one page group per crew part, in the approved order. English first: the Spanish editions are made
-   from the fixed English at the owner's publish go, so only English is written here. Part 5 (kitchen lights) comes from go-lights.js, after the west range wall. */
+/* R14: one page group per crew part, in the approved order. Part 5 (kitchen lights) comes from go-lights.js, after
+   the west range wall. The Builder Plan is written here in English only; builder-es.html is its hand-made Spanish and
+   is not overwritten. The Guided Plan is written in both languages: diy-es.html comes from guided.js with the Spanish
+   words in guided-words-es.js. */
 const G=require('./goes.js');
 const GL=require('./go-lights.js');
 /* The Guided Plan: crew task cards, one numbered action per drawing, in guided.js with its own guided.css. */
 const GV=require('./guided.js');
-for(const l of ['en']){
-  B.resetSheets();emit('builder',l,G.builderGo0(data,l)+G.builderPanel(data,l)+G.builderFridge(data,l)+G.builderSouth(data,l)+G.builderWest(data,l)+GL.builderLights(data,l)+G.builderBeforeClose(data,l)+G.builderDevices(data,l)+G.builderReference(data,l));
-  emit('diy',l,GV.guided(data,l),guidedCss);
-}
+B.resetSheets();emit('builder','en',G.builderGo0(data,'en')+G.builderPanel(data,'en')+G.builderFridge(data,'en')+G.builderSouth(data,'en')+G.builderWest(data,'en')+GL.builderLights(data,'en')+G.builderBeforeClose(data,'en')+G.builderDevices(data,'en')+G.builderReference(data,'en'));
+for(const l of ['en','es'])emit('diy',l,GV.guided(data,l),l==='es'?guidedCss+GV.ES_PRINT_CSS:guidedCss);
 
 // Embed only fields required by the drawings. Project status records and raw metadata stay out of the fallback.
 const pick=(v,keys)=>Object.fromEntries(keys.filter(k=>k in v).map(k=>[k,v[k]]));
