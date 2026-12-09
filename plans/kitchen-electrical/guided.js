@@ -10,8 +10,9 @@
    the cable colours from builder.js. A number that has no field in those files is set below with its source.
    Sheets: one <section class="sheet"> prints as one Letter page. Anchors the Interactive Plan links to stay as the
    first sheet of each part: g-go0-start, g-go1-panel, g-go2-boxes, g-go3-plan, g-go4-plan, g-go5-run, g-go6-check,
-   g-go7-devices, g-go8-models. English first; the Spanish edition is made from this English at the publish go.
-   render-editions.cjs calls guided(data,'en') for diy-en.html. */
+   g-go7-devices, g-go8-models. render-editions.cjs calls guided(data,'en') for diy-en.html and guided(data,'es') for
+   diy-es.html: the Spanish is the same sheets and drawings with every phrase looked up in guided-words-es.js (see
+   toSpanish below), so a fix is made here once and the Spanish words file gets the matching line. */
 (function(root){
   'use strict';
   const D=require('./artwork.js'),B=require('./builder.js'),G=require('./goes.js'),GL=require('./go-lights.js');
@@ -44,7 +45,7 @@
     const ez=w.east.zones_from_se_north_in,sz=w.south.zones_from_se_west_in,sf=w.south.wall_features_from_se_west_in,wz=w.west.zones_from_south_step_north_in;
     const z=(list,id)=>list.find(v=>v.id===id);
     const r=n=>d.planned_wire_routes.find(v=>v.sp===n);
-    const pill=n=>{const j=B.jacket(r(n),'en');return '<span class="u4-wire-pill wire-'+j.key+'" data-circuit="'+n+'" data-jacket="'+j.key+'">'+j.word.toLowerCase()+' '+esc(r(n).wire_gauge_awg)+'</span>';};
+    const pill=n=>{const j=B.jacket(r(n),LANG);return '<span class="u4-wire-pill wire-'+j.key+'" data-circuit="'+n+'" data-jacket="'+j.key+'">'+(LANG==='en'?j.word.toLowerCase():j.word)+' '+esc(r(n).wire_gauge_awg)+'</span>';};
     const word=n=>B.jacket(r(n),'en').word.toLowerCase()+' '+r(n).wire_gauge_awg;
     return {g,w,dev,r,pill,word,
       W:w.south.length_in,H:w.east.length_in,N:w.north.length_in,A:w.west.range_run_length_in,
@@ -58,6 +59,8 @@
 
   /* ---------- SVG kit: 360 units wide, equal x and y scale inside each drawing ---------- */
   const VW=360;
+  /* A few Spanish labels are wider than their English: ESX(n) moves such a label n units in the Spanish edition only. */
+  const ESX=n=>LANG==='es'?n:0;
   const T=(x,y,s,cl,anchor='middle')=>'<text class="'+cl+'" x="'+r1(x)+'" y="'+r1(y)+'" text-anchor="'+anchor+'">'+esc(s)+'</text>';
   const r1=n=>Math.round(n*10)/10;
   const line=(x1,y1,x2,y2,a)=>'<line x1="'+r1(x1)+'" y1="'+r1(y1)+'" x2="'+r1(x2)+'" y2="'+r1(y2)+'" '+a+'/>';
@@ -358,7 +361,7 @@
       t+=T(X(66),Y(RUNS.start2-6.6),inch(RUNS.start2)+' up','big')+T(X(66),Y(RUNS.start2-12.4),'Circuit 2','lab-b');
       return draw(Y(0)+14,'Fridge wall, face on: where the holes for circuits 1 and 2 go, and what not to drill',b+t);};
     const pull=()=>{const F=frame(64,{panel:'ghost',fridgeLabel:45}),{X,Y}=F,P=paths(F);let b=F.b,t=F.t;const st=f.strip;
-      t+=T(X(f.bay),Y(st.aff_bottom_in+4.4),'panel','lab-b')+T(X(st.s_from_se_end_in)-6,Y(st.aff_bottom_in+4.4),'Leave a '+inch(COIL)+' coil at the panel','lab-b','end');
+      t+=T(X(f.bay)+ESX(9),Y(st.aff_bottom_in+4.4),'panel','lab-b')+T(X(st.s_from_se_end_in)-6,Y(st.aff_bottom_in+4.4),'Leave a '+inch(COIL)+' coil at the panel','lab-b','end');
       b+=cable(P.c1,'yellow')+cable(P.c1b,'yellow')+cable(P.c2,'yellow');
       b+=F.box(E1.start,BOX_H,true)+F.box(E2.start,BOX_H,true)+F.box(FR.start,FRIDGE_H,false);
       t+=T(X(0)-4,Y(BOX_H+4.2),'East 1','lab-b','end')+T(X(E2.start),Y(BOX_H+4.2),'East 2','lab-b')+T(X(FR.start)+10,Y(FRIDGE_H-1.4),'Fridge outlet','lab-b','start');
@@ -368,7 +371,7 @@
       b+=cable([[X(S0)+4,ny-5],[X(S0)+34,ny-5]],'yellow');t+=T(X(S0)+42,ny,'All three cables: '+f.word(1),'lab-b','start');
       return draw(ny+12,'Fridge wall, face on: the cables for circuits 1 and 2 from the panel to the boxes',b+t);};
     const chk=()=>{const F=frame(64,{panel:'ghost'}),{X,Y}=F,P=paths(F);let b=F.b,t=F.t;const st=f.strip;
-      t+=T(X(f.bay),Y(st.aff_bottom_in+4.4),'panel','lab-b');
+      t+=T(X(f.bay)+ESX(9),Y(st.aff_bottom_in+4.4),'panel','lab-b');
       for(const p of [P.c1,P.c1b,P.c2])b+=cable(p,'grey');
       b+=line(X(E2.start),Y(BOX_H),X(E1.start),Y(BOX_H),'stroke="#0c6862" stroke-width="1.8" stroke-dasharray="6 4"');
       b+=F.box(E1.start,BOX_H,true)+F.box(E2.start,BOX_H,true)+F.box(FR.start,FRIDGE_H,false);
@@ -436,7 +439,7 @@
       t+=T(X(IN)-24,Y(12)+4,'drill from','lab','end')+T(X(IN)-24,Y(10.2)+4,'this bay','lab','end');
       t+=T(X(IN)-24,Y(IN)-26,'drill from this bay','lab','end');
       t+=T(X(px)+14,Y(6.1)+5,'pipe','warn','start');
-      t+=T(X(0)+6,Y(3)-2,'holes','lab-b','start')+T(X(0)+6,Y(3)+16,'meet','lab-b','start');
+      t+=T(X(0)+6+ESX(-4),Y(3)-2,'holes','lab-b','start')+T(X(0)+6+ESX(-4),Y(3)+16,'meet','lab-b','start');
       t+=T(14,Y(0)+22,'outside','ctx','start')+T(X(16),Y(0)+22,'sink wall','ctx','middle');
       const dy=Y(0)+40;
       b+=line(X(px),Y(6.1)+10,X(px),dy+6,'stroke="#8a4a1f" stroke-width="1" stroke-dasharray="3 3"')+line(X(IN),Y(IN),X(IN),dy+6,'stroke="#35524d" stroke-width="1" stroke-dasharray="3 3"');
@@ -601,7 +604,7 @@
       b+=F.box(W1.start,HW,true)+F.box(W2.start,HW,true)+F.box(CAB.station_in,CAB.aff_in,false)+F.box(RG1.station_in,RG1.aff_in,true);
       b+=rect(X(COND.at)-7,Y(COND.up)-7,14,14,'fill="#fff" stroke="#35524d" stroke-width="2"');
       t+=check(X(12),Y(48),'at their marks','start');
-      t+=check(X(19),Y(31),'plug and','start')+T(X(19),Y(27),'shutoff fit','lab-b','start')+T(X(19),Y(23),'the pocket','lab-b','start');
+      t+=check(X(19)+ESX(14),Y(31),'plug and','start')+T(X(19)+ESX(14),Y(27),'shutoff fit','lab-b','start')+T(X(19)+ESX(14),Y(23),'the pocket','lab-b','start');
       t+=check(X(0.6),Y(31),'labels','start')+T(X(0.6),Y(27),'both ends','lab-b','start');
       t+=check(X(43),Y(31),'conduit','start')+T(X(43),Y(27),'empty,','lab-b','start')+T(X(43),Y(23),'string in','lab-b','start');
       return draw(Y(0)+14,'Range wall, face on, lower part: what to check before moving on',b+t);};
@@ -720,14 +723,14 @@
       b+=rect(34,68,24,24,'rx="3" fill="#0c6862" stroke="#fff" stroke-width="1.5"')+rect(282,214,38,40,'rx="3" fill="#0c6862" stroke="#fff" stroke-width="1.5"');
       b+=lamp(214,166)+'<path d="M120 192 L144 192 L138 176 L126 176 Z" fill="#fff" stroke="#0c6862" stroke-width="2.4"/>';
       if(!grey)b+=ring(46,172,'1')+ring(180,80,'2')+ring(252,136,'3')+ring(172,110,'4');
-      t+=T(46,262,'panel','lab-b');
+      t+=T(46+ESX(-3),262,'panel','lab-b');
       if(!checks){
         t+=T(64,64,'attic light box','lab-b','start')+T(276,240,'entry box,','lab-b','end')+T(276,258,'two dimmers','lab-b','end');
         t+=T(214,194,'main light','lab-b')+T(132,214,'pendant','lab-b');
         t+=T(344,48,'attic','ctx','end')+T(173,168,'ceiling','ctx');
       }else{
         t+=check(64,64,'cover reachable','start')+check(350,276,'48″ up, in its range','end');
-        t+=check(132,232,'on 87″,','middle')+T(132,250,'fixed to wood','lab-b','middle')+check(344,48,'labels on both ends','end');
+        t+=check(132+ESX(8),232,'on 87″,','middle')+T(132+ESX(8),250,'fixed to wood','lab-b','middle')+check(344,48,'labels on both ends','end');
         t+=check(280,196,'fire caulk','end')+T(280,214,'in the plate holes','lab-b','end');
       }
       return draw(checks?290:272,'Diagram, not to scale: cable 1 up from the panel to the attic box, cable 2 across and down to the entry box, cables 3 and 4 back up to the main light and the pendant',b+t);
@@ -784,7 +787,7 @@
     const f=facts(d),cue6='Start facing the fridge wall. The SE corner is on your right.';
     const walk=()=>{const P=plan(f);let b=P.b+boxesPlan(f,P),t=P.t;const {X,Y}=P;
       t+=check(X(P.W)-12,Y(P.H/2)+5,'fridge wall','end')+check(X(P.W)-12,Y(P.H-f.bay)-14,'panel','end');
-      t+=check(X(P.W/2+18),Y(P.H)-16,'sink wall','middle')+check(X(P.W-P.N)+12,Y(P.A/2)+5,'range wall','start');
+      t+=check(X(P.W/2+18)+ESX(20),Y(P.H)-16,'sink wall','middle')+check(X(P.W-P.N)+12,Y(P.A/2)+5,'range wall','start');
       t+=check(X(P.W-P.N/2),Y(0)+24,'entry wall','middle')+check(18,Y(30),'attic','start');
       return draw(Y(P.H)+14,'The kitchen from above, north up: every wall and the attic get one walk before cover; squares are boxes, circles are ceiling lights',b+t);};
     const photo=()=>{let b='',t='';
@@ -874,7 +877,7 @@
       b+=Wl.vdim(98,0,SHADE)+Wl.vdim(78,C0,SHADE);
       t+=T(X(98)+6,Y(SHADE/2),inch(SHADE),'big','start')+T(X(78)-6,Y((C0+SHADE)/2)+6,inch(SHADE-C0),'big','end');
       t+=T(X(12),Y(UT)-8,'corner upper','lab','middle')+T(X(12),Y(116),'nothing','warn','middle')+T(X(12),Y(116)+18,'hangs here','warn','middle');
-      t+=T(X((CU+SH)/2),Y(UB+20),'shelves','lab','middle')+T(X(SINK),Y(f.ceil)+26,'pendant','lab-b','start');
+      t+=T(X((CU+SH)/2),Y(UB+20),'shelves','lab','middle')+T(X(SINK)+ESX(-8),Y(f.ceil)+26,'pendant','lab-b','start');
       t+=T(X(0),22,'SE corner','lab-b','start')+T(X(S1),22,'west','ctx','end');
       const tp=Wl.tape(Y(0)+30,[{s:SINK,text:inch(SINK)}],'from the SE corner');
       return draw(Y(0)+70,'Sink wall, face on, SE corner on the left: the pendant on the sink center at 87 inches, shade bottom 68 inches up, clear of the corner upper and the shelves',b+tp.b+t+tp.t);};
@@ -941,14 +944,70 @@
   }
   const ul=items=>'<ul>'+items.map(t=>'<li>'+t+'</li>').join('')+'</ul>';
 
-  /* The whole English Guided Plan, Parts 0 to 8, in work order. */
-  function guided(d,l){
-    if(l!=='en')throw Error('The Guided Plan is English only until the Spanish update is made from it');
-    sheetNo=0;
-    return [part0,part1,part2,part3,part4,part5,part6,part7,part8].map(fn=>fn(d)).join('');
+  /* ---------- Spanish ----------
+     The Spanish edition is not a second copy of the plan. guided(d,'es') builds the same sheets, drawings and numbers
+     as the English, then swaps each printed English phrase for its Spanish from guided-words-es.js. A phrase is one
+     run of text between block tags (a paragraph, a list item, a table cell, a heading, a drawing label, a title or an
+     aria-label / data-label), with its bold kept in place. It is looked up with its numbers taken out ({n}) and its
+     cable badges taken out ({pill}), so one entry serves every number; the numbers and badges go back in, in order
+     ({0}, {1} ... when the Spanish needs another order). A phrase with no Spanish entry stops the build and lists
+     what is missing, so an English change cannot reach the Spanish silently. The cable badges are built in Spanish
+     ("Amarillo 12/2", "Blanco 14/2"); their colour and gauge come from builder.js as in English. */
+  const PILL_RE=/<span class="u4-wire-pill [^"]*"[^>]*>[^<]*<\/span>/g;
+  const HAS_WORDS=/[A-Za-zÀ-ÿ]{2,}/;
+  function toSpanish(html,words){
+    const missing=new Set(),pills=[];
+    const swap=(core)=>{
+      const nums=[];
+      const key=core.replace(/\u0001/g,'{pill}').replace(/\d+/g,m=>{nums.push(m);return '{n}';});
+      if(!HAS_WORDS.test(key.replace(/<[^>]+>|\{n\}|\{pill\}/g,'')))return core;
+      const es=words[key];
+      if(es===undefined){missing.add(key);return core;}
+      let i=0;
+      const indexed=/\{\d+\}/.test(es);
+      const out=es.replace(/\{(n|\d+)\}/g,(m,k)=>{const v=indexed?nums[+k]:nums[i++];if(v===undefined)throw Error('Spanish words: too many numbers in '+JSON.stringify(es));return v;});
+      if(!indexed&&i!==nums.length)throw Error('Spanish words: '+nums.length+' numbers in '+JSON.stringify(key)+' but '+i+' in '+JSON.stringify(es));
+      if((es.match(/\{pill\}/g)||[]).length!==(key.match(/\{pill\}/g)||[]).length)throw Error('Spanish words: cable badges differ in '+JSON.stringify(es));
+      return out.replace(/\{pill\}/g,'\u0001');
+    };
+    const unit=s=>{const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[2]?m[1]+swap(m[2])+m[3]:s;};
+    const marked=html.replace(PILL_RE,m=>{pills.push(m);return '\u0001';});
+    const toks=marked.split(/(<!--[\s\S]*?-->|<[^>]+>)/);
+    let out='',run='';
+    const flush=()=>{out+=unit(run);run='';};
+    for(const t of toks){
+      if(!t)continue;
+      if(t.startsWith('<!--')){flush();out+=t;continue;}
+      if(t[0]==='<'){
+        if(/^<\/?b>$/.test(t)){run+=t;continue;}
+        flush();
+        out+=t.replace(/ (aria-label|data-label)="([^"]*)"/g,(m,a,v)=>' '+a+'="'+swap(v)+'"');
+        continue;
+      }
+      run+=t;
+    }
+    flush();
+    if(missing.size)throw Error('guided-words-es.js has no Spanish for '+missing.size+' phrase(s):\n'+[...missing].map(k=>JSON.stringify(k)).join('\n'));
+    let p=0;
+    return out.replace(/\u0001/g,()=>pills[p++]);
   }
 
-  const API={guided,facts,part0,part1,part2,part3,part4,part5,part6,part7,part8,panelMini,plan,wall,sheet,opener,action,ask,draw,T,line,path,rect,cable,conduit,badge,ring,staple,holes,check,sq,lamp,span,inch,fin,plain,row,C,LT,COIL,STAPLE,HOLE_BUNDLE,HOLE_ONE,T_NOTE,DIM,ARROW,E1,E2,FR,CH,RUNS,S1,S2,SK,ROW,W1,W2,RC,RG,CUTB,RUN6,COND,
+  /* Spanish runs longer than English: on paper the Part 8 tables close up a little so each end page stays one sheet.
+     render-editions.cjs adds this after guided.css in diy-es.html only. */
+  const ES_PRINT_CSS='@media print{.endpage th,.endpage td{line-height:1.2;padding-top:1.5px;padding-bottom:1.5px}.endpage table{margin:3px 0}.endpage h2{margin:5px 0 1px}}';
+
+  /* The whole Guided Plan, Parts 0 to 8, in work order: English, or the same plan in Spanish. */
+  let LANG='en';
+  function guided(d,l){
+    if(l!=='en'&&l!=='es')throw Error('The Guided Plan is written in English and Spanish only');
+    sheetNo=0;LANG=l;
+    try{
+      const html=[part0,part1,part2,part3,part4,part5,part6,part7,part8].map(fn=>fn(d)).join('');
+      return l==='en'?html:toSpanish(html,require('./guided-words-es.js'));
+    }finally{LANG='en';}
+  }
+
+  const API={guided,toSpanish,ES_PRINT_CSS,facts,part0,part1,part2,part3,part4,part5,part6,part7,part8,panelMini,plan,wall,sheet,opener,action,ask,draw,T,line,path,rect,cable,conduit,badge,ring,staple,holes,check,sq,lamp,span,inch,fin,plain,row,C,LT,COIL,STAPLE,HOLE_BUNDLE,HOLE_ONE,T_NOTE,DIM,ARROW,E1,E2,FR,CH,RUNS,S1,S2,SK,ROW,W1,W2,RC,RG,CUTB,RUN6,COND,
     resetSheets:()=>{sheetNo=0;}};
   if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.KitchenGuided=API;
 })(typeof window==='undefined'?globalThis:window);

@@ -6,7 +6,8 @@
   "noteEn": "The Builder Plan and the Guided Plan, regrouped into one packet per part. Same sheets, same words, same drawings as the full plans.",
   "noteEs": "El Plan de obra y el Plan guiado, reagrupados en un paquete por parte. Mismas hojas, mismo texto y mismos dibujos que los planes completos.",
   "langs": [
-    "en"
+    "en",
+    "es"
   ],
   "outDir": "plans/kitchen-electrical/packets",
   "sources": {
@@ -17,7 +18,8 @@
       "es": "plans/kitchen-electrical/builder-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 23
+        "en": 23,
+        "es": 23
       }
     },
     "diy": {
@@ -27,7 +29,8 @@
       "es": "plans/kitchen-electrical/diy-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 32
+        "en": 32,
+        "es": 32
       }
     }
   },
@@ -45,7 +48,8 @@
         "go0-corner"
       ],
       "pages": {
-        "en": 3
+        "en": 3,
+        "es": 3
       }
     },
     {
@@ -61,7 +65,8 @@
         "go1-stage2"
       ],
       "pages": {
-        "en": 4
+        "en": 4,
+        "es": 4
       }
     },
     {
@@ -76,7 +81,8 @@
         "go2-runs"
       ],
       "pages": {
-        "en": 3
+        "en": 3,
+        "es": 3
       }
     },
     {
@@ -93,7 +99,8 @@
         "go3-cables"
       ],
       "pages": {
-        "en": 5
+        "en": 5,
+        "es": 5
       }
     },
     {
@@ -110,7 +117,8 @@
         "go4-check"
       ],
       "pages": {
-        "en": 5
+        "en": 5,
+        "es": 5
       }
     },
     {
@@ -127,7 +135,8 @@
         "go5-attic"
       ],
       "pages": {
-        "en": 5
+        "en": 5,
+        "es": 5
       }
     },
     {
@@ -141,7 +150,8 @@
         "go6-check"
       ],
       "pages": {
-        "en": 2
+        "en": 2,
+        "es": 2
       }
     },
     {
@@ -155,7 +165,8 @@
         "go7-devices"
       ],
       "pages": {
-        "en": 2
+        "en": 2,
+        "es": 2
       }
     },
     {
@@ -170,7 +181,8 @@
         "go8-takeoff"
       ],
       "pages": {
-        "en": 3
+        "en": 3,
+        "es": 3
       }
     },
     {
@@ -185,7 +197,8 @@
         "g-go0-floor"
       ],
       "pages": {
-        "en": 3
+        "en": 3,
+        "es": 3
       }
     },
     {
@@ -202,7 +215,8 @@
         "g-go1-check"
       ],
       "pages": {
-        "en": 5
+        "en": 5,
+        "es": 5
       }
     },
     {
@@ -218,7 +232,8 @@
         "g-go2-check"
       ],
       "pages": {
-        "en": 4
+        "en": 4,
+        "es": 4
       }
     },
     {
@@ -234,7 +249,8 @@
         "g-go3-pull"
       ],
       "pages": {
-        "en": 4
+        "en": 4,
+        "es": 4
       }
     },
     {
@@ -252,7 +268,8 @@
         "g-go4-check"
       ],
       "pages": {
-        "en": 6
+        "en": 6,
+        "es": 6
       }
     },
     {
@@ -270,7 +287,8 @@
         "g-go5-check"
       ],
       "pages": {
-        "en": 6
+        "en": 6,
+        "es": 6
       }
     },
     {
@@ -285,7 +303,8 @@
         "g-go6-photos"
       ],
       "pages": {
-        "en": 3
+        "en": 3,
+        "es": 3
       }
     },
     {
@@ -302,7 +321,8 @@
         "g-go7-test"
       ],
       "pages": {
-        "en": 5
+        "en": 5,
+        "es": 5
       }
     },
     {
@@ -319,11 +339,13 @@
         "g-go8-takeoff"
       ],
       "pages": {
-        "en": 5
+        "en": 5,
+        "es": 5
       }
     }
   ],
   "indexPages": {
-    "en": 1
+    "en": 1,
+    "es": 1
   }
 }

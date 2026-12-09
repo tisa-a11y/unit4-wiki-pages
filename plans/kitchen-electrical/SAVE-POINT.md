@@ -1,6 +1,6 @@
 # Kitchen electrical plan: save point
 
-## Guided Plan R14 as crew task cards (2026-12-08, English only; Spanish follows as its own update)
+## Guided Plan R14 as crew task cards (2026-12-08, English and Spanish)
 
 `diy-en.html` and `diy-en.pdf` now come from `guided.js` with its own `guided.css`, called by `render-editions.cjs`
 (the old `guided*` functions in `goes.js` and `go-lights.js` are no longer rendered). The form is the owner-accepted
@@ -28,15 +28,18 @@ How to change: edit `guided.js` (facts come from goes.js FIELD `ctl` numbers, go
 without a field are set at the top of guided.js with their source), run `node plans/kitchen-electrical/render-editions.cjs`,
 `python3 tools/build_kitchen_electrical_pdfs.py`, then `python3 tools/build_plan_packets.py plans/kitchen-electrical/packets/packets.json`.
 
-Spanish, until it is made from this English: `diy-es` and `builder-es` stay the earlier R14 files with a red notice on the
-first sheet of each part (fridge box 12 in from the finished floor, plain box, not recessed); 24 and 30 pages. Their
-packets come from `packets/packets-es.json` (Spanish only, the earlier sheet lists); `packets.json` is English only.
-Merge the two manifests back when the Spanish edition is rebuilt from this English.
+Spanish (2026-12-08, its own update): `diy-es.html` is rendered by `guided(data,'es')` from the same sheets, ids, order
+and drawings, with every printed phrase looked up in `guided-words-es.js` (Mexican Spanish crew wording; 589 phrases,
+numbers written {n} and cable badges {pill}); a missing phrase stops the render. A few Spanish labels are nudged a few
+units with `ESX()`; the Part 8 tables close up slightly on paper (`ES_PRINT_CSS`, Spanish file only). 32 pages.
+`builder-es.html` stays the hand-made Spanish Builder Plan, now with the fridge outlet at 12 in (Part 0 table, Part 2
+drawing, table and cable route, Part 8 decided); its notices are gone; 23 pages. `packets.json` carries both languages
+(`packets-es.json` is merged and removed); every packet matches the full sets word for word.
 
 Known, not done here: the Interactive Plan's embedded Guided words (`#ke-guided`, render-interactive.cjs) still copy the
 earlier Guided Plan; its fridge height slider cannot show 12 in; interactive.js still prints "Panel strip on this wall".
-`tests/test_plan_packets.py` globs `packets.json` only, so it does not read `packets-es.json`. `check_print_sheets.py`
-flags the Spanish notice as a repeated sentence (24 findings per Spanish file), by design of the per-part notice.
+Builder Plan English, circuit 2 route row: "... north in its own holes, up into the fridge box" still says up; the box is
+now below the 24 in run (goes.js builderFridge cable table, line 460); the Spanish Builder says it drops.
 
 ## Interactive Plan R14, parts 0 to 8 (2026-12-08, English and Spanish, staged, local commit, not pushed)
 
