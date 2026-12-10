@@ -43,6 +43,33 @@ PASS — crew-screen test met on all 9 parts; Builder/Guided/Interactive remain 
 
 Skills loaded (`read_file`): `unit4-interactive-plan-builder` (2026-12-09-r17), `plan-producer` (2026-12-09-r26 + `references/review-checklist.md`), `unit4-ux-ui-and-usability` (2026-12-09-r7), `builder-drawings` (2026-12-08-r9), `unit4-electrical-specialist` (2026-12-08-r11).
 
+## R14.2: Builder code sections, wall-box fill, circuit 8 takeoff & Eaton panel model; Guided rebuilt as field-decision crew guide (2026-12-09, English and Spanish)
+
+Basis: Tisa's 2026-12-09 Builder-vs-Guided direction ("Guided plans are used in the field and shouldn't be overloaded with information, but also account for open decisions to make and how to make them"), PR #43 Spanish circuit-3 fix preserved, and 2025 CEC / 2025 CBC (R-2) code check.
+
+- **Builder Plan (`24` pages EN, `24` pages ES; `builder-en.pdf` `c0236af66767`, `builder-es.pdf` `815fee5b4898`):**
+  - Every `Code:` cell carries its 2025 CEC or CBC citation in a Builder-only field (`code`, `codeNote` on `goes.js` `FIELD` rows) so the Interactive Plan keeps plain-word limits.
+  - Framing and fireblocking in R-2 cite the CBC (dropping `IRC R602.6.1` and `CRC` house citations). The steel top-plate strap over the `1-1/4″` conduit holes (`50%` of plate width) stays as good practice, not a code requirement.
+  - `CEC 334.80` bundling notes state the rule applies to more than two cables in one sealed hole and caps the derated result at the `60 °C` column (`20 A` for `12/2`, `15 A` for `14/2`).
+  - Unverified code sections are marked `"section to confirm"` (`"sección por confirmar"` in ES): `CEC 312.5(C)`, `CEC 314.16(B)` box-fill sub-rules, `CEC 314.28` pull-box length rule, `CEC 314.17(B)(3)` `8″` 1-gang staple exception, `CBC` fireblocking section, and `CBC` top-plate strap section.
+  - Added the **Wall-box fill** table for new-work boxes on Part 7 (`go7-devices`), added **circuit 8** (`66 ft` white `14/2`, `142 ft` plan / `164 ft` with `15%` waste, `18` box snap-in connectors) to the Part 8 takeoff and parts count (`go8-takeoff`), named the subpanel **`Eaton BRP20L125G`** and knockout drawing **`Eaton catalog CA08100002E, p. 33`** in the models table (`go8-decisions`), and aligned circuit 2 split labels to **`"2A sink wall"` / `"2B range wall"`** (`"2A muro de la tarja"` / `"2B muro de la estufa"`).
+- **Guided Plan (`21` pages EN down from `32`, `21` pages ES down from `32`; `diy-en.pdf` `d478fe570227`, `diy-es.pdf` `68d0a48b466f`):**
+  - Zero code citations, rationale, history, manual tables, circuit-by-circuit takeoff, or trade derating notes.
+  - **Part 0 (`g-go0-floor`):** adds a two-column index of all `24` on-site field decisions (`"Your call"`) and the part where each comes up.
+  - **Parts 1–5:** every step with a field decision carries an inline **`Your call`** (`A decidir en obra`) box with the allowed range, plain-word limit, starting mark, and who settles it — including outlets `6–12″` above the actual counter, `East 1 + South 1 <= 48″`, fridge-wall runs `24–34″`, fridge outlet start `78″` printed in text and on the tape, sink-wall drilled row `28–32″`, under-sink box `14–20″`, `"if South 1 moves, recheck East 1"`, range-wall `2B` cut-over `40–48″`, range outlet `12–20″` clear of drawer slides, and future range box clear of the gas outlet.
+  - **Every working step:** carries **`With what`** (`Con qué`) listing materials, hardware, and hole sizes to bring, with zero drilling or splicing technique; Part 7 counter-GFCI step states `"Counter GFCI outlets: LINE terminals only."`
+  - **Owner choices at the marking step:** north-wall (entry) outlet ask at Part 2 (`g-go2-boxes`) and step-wall outlet ask at Part 4 (`g-go4-plan`), each stating what a yes adds (`one box and a short cable on circuit 1 or 2`).
+  - **Part 8 (`g-go8-models`):** condensed from 4 sheets (`G29–32`) to **1 single end page** containing the open owner choices in plain words and the shopping list.
+  - **Guided sheet IDs (`21` kept/updated, `11` merged/removed; all `9` Interactive `link` anchors preserved):**
+    - Kept/updated (`21`): `g-go0-start`, `g-go0-floor`, `g-go1-panel`, `g-go1-split`, `g-go1-stage2`, `g-go2-boxes`, `g-go2-holes`, `g-go3-plan`, `g-go3-boxes`, `g-go3-pull`, `g-go4-plan`, `g-go4-boxes`, `g-go4-runs`, `g-go5-run`, `g-go5-boxes`, `g-go5-pull`, `g-go6-check`, `g-go7-devices`, `g-go7-outlets`, `g-go7-lights`, `g-go8-models`.
+    - Merged into preceding sheet (`8`): `g-go1-check` -> `g-go1-stage2`, `g-go2-check` -> `g-go2-holes`, `g-go4-attic` -> `g-go4-boxes`, `g-go4-check` -> `g-go4-runs`, `g-go5-ceiling` -> `g-go5-boxes`, `g-go5-check` -> `g-go5-pull`, `g-go6-photos` -> `g-go6-check`, `g-go7-test` -> `g-go7-lights`.
+    - Removed to Builder-only (`3`): `g-go8-decided`, `g-go8-limits`, `g-go8-takeoff`.
+- **Mobile `390×844` & Author Self-Check (`plan-producer` `2026-12-09-r26`):**
+  - `diy-en.html`: `21` sheets, `44.8` total screens (`2.11` avg / `3.00` max screens per sheet), `356` avg / `519` max words per sheet (`7,475` total), `24` nav controls (hidden in `@media print`), `0 px` horizontal overflow.
+  - `diy-es.html`: `21` sheets, `47.5` total screens (`2.23` avg / `3.12` max screens per sheet), `399` avg / `583` max words per sheet (`8,371` total), `24` nav controls (hidden in `@media print`), `0 px` horizontal overflow.
+  - All `38` per-part packets (`k-0..8`, `g-0..8`, `index` EN/ES) rebuilt and matched word-for-word; `check_print_sheets.py` `0` findings across all editions and packets; every page of `diy-en.pdf`, `builder-en.pdf`, `diy-es.pdf`, and changed `builder-es.pdf` rendered at `1400 px` and visually verified.
+  - Not touched per R14.2 scope: `interactive.js`, `interactive.css` (and `#ke-guided` interactive slot), `src/template.html`, `plans/vendor/u4-plan-nav.js`, `e-*` packets, `documents/electrical/packets/packets.json`, `whole-unit-electrical-master-data.json`.
+
 ## R14.1 final: panel top from the knockout map, four conduits each to its own box, metal attic boxes (2026-12-09, English and Spanish)
 
 Basis: Eaton catalog CA08100002E page 33 (V1-T1-75), the X2 box knockout drawing, undimensioned; spots scaled to about

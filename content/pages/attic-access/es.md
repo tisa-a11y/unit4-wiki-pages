@@ -1,7 +1,7 @@
 # Acceso al Ático, Pasillo y Plataforma
 
 ## Concepto
-La escotilla permanente va afuera de Puerta 4, en el descanso no acondicionado, con claro terminado de 24"×36". No cortar el plafón hasta verificar cortafuego, vigas y ruta del equipo.
+La escotilla permanente va afuera de Puerta 4, en el descanso no acondicionado, con claro terminado de 24"×36". No cortar el plafón hasta verificar vigas, obstáculos y ruta del equipo.
 
 ## Reglas de Carpintería y Planos Interactivos
 > **Pausa por fotos de vigas y ruta — no cortar plafón todavía:** El plafón común de 1906 afuera de la Puerta Principal 4 está confirmado sin clasificación cortafuego (`24" × 36"` libres terminadas — aplica tapa de triplay `3/4"` sin aislante con empaque de espuma; cero fibra ni dique).
@@ -12,7 +12,7 @@ La escotilla permanente va afuera de Puerta 4, en el descanso no acondicionado, 
   <a class="u4-plan-launch-card is-primary" href="#plan:attic-hatch">
     <span class="u4-plan-launch-kicker">Plano Interactivo 1 · Carpintería y Tapa</span>
     <strong class="u4-plan-launch-title">Escotilla del Ático, Pasillo de Madera y Plataforma</strong>
-    <span class="u4-plan-launch-desc">Abertura libre de 24&quot; &times; 36&quot; afuera de Puerta 4, revisión de vigas y cortafuego, tapa sin aislante con empaque y pasillo de 15.8 pies.</span>
+    <span class="u4-plan-launch-desc">Abertura libre de 24&quot; &times; 36&quot; afuera de Puerta 4, revisión de vigas, obstáculos y ruta, tapa sin aislante con empaque y pasillo de 15.8 pies.</span>
     <span class="u4-plan-launch-cta">Abrir Plano de Escotilla &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:hvac-layout">

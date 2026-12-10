@@ -9,7 +9,7 @@ Custom Edwardian picture-frame wall moulding aligned to original woodwork, disti
 - **Horizontal-only room receptacles:** All room receptacles on trimmed walls use **horizontal-only faceplate orientation** (4-1/2" × 2-3/4"), centered in the 4" gap between the baseboard top and lower trim edge or reusing a suitable existing opening horizontally.
 
 ## Floors and paint
-- **Bathroom floor:** 12×24 tile is laid with Warm Gray grout; keep finished tile covered with taped Ram Board.
+- **Bathroom floor:** 12×24 floor tile is set (Warm Gray grout selected; grout after toilet flange check); keep finished tile covered with taped Ram Board.
 - **Kitchen floor:** confirm matte tile floor thickness (+t, about 3/4") before final cabinet and rough-in marks.
 - **Bedroom and room floors:** patch missing bedroom hardwood before trim and protect original wood floors.
 - **Paint:** Hallway, Living Room and Dining Room use **one single white color drench** across walls, trim and ceilings (exact white shade and surface sheens open). Prime and paint after drywall and trim prep.

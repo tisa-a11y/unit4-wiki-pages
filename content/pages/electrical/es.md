@@ -10,7 +10,7 @@
   <a class="u4-plan-launch-card" href="#doc:2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_ES">
     <span class="u4-plan-launch-kicker">2. Eléctrico de cocina R14 &middot; Circuitos 1 a 8</span>
     <strong class="u4-plan-launch-title">Plan guiado eléctrico de cocina R14 (parte por parte)</strong>
-    <span class="u4-plan-launch-desc">Parte 0 inicio, Parte 1 subtablero del comedor, luego el muro del refrigerador, el de la tarja, el de la estufa y las luces. El Plan de obra está en la página de la cocina.</span>
+    <span class="u4-plan-launch-desc">Parte 0 inicio, Parte 1 subtablero del comedor, luego el muro del refrigerador, el de la tarja, el de la estufa y las luces. El Plan de obra de 24 hojas está abajo en Planos y docs.</span>
     <span class="u4-plan-launch-cta">Abrir Plan guiado de cocina &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:bathroom-electrical">

@@ -3,7 +3,7 @@
   const D=typeof module!=='undefined'&&module.exports?require('./artwork.js'):root.KitchenDraw;
   const {tx,esc,num,title,schedule,elevation,elevationSheet,keyplan,cn}=D;
   const byNo=(x,y)=>cn(x)-cn(y);
-  const REV='R14.1';
+  const REV='R14.2';
   /* Each circuit: the wall it serves, its plain name, and its route written as a sentence (no arrow strips). */
   const circuits={
     1:{wall:'east',name:['Counter #1 (east counter)','Cubierta #1 (cubierta este)','Столешница #1 (восточная)'],stops:['E1','E2'],

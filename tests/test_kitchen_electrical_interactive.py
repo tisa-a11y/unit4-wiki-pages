@@ -101,11 +101,39 @@ console.log(JSON.stringify(out));""")
 
     def test_every_part_links_an_existing_guided_page(self):
         js = (KE / "interactive.js").read_text(encoding="utf-8")
-        guided = (KE / "diy-en.html").read_text(encoding="utf-8")
+        guided_en = (KE / "diy-en.html").read_text(encoding="utf-8")
+        guided_es = (KE / "diy-es.html").read_text(encoding="utf-8")
+        en_ids = set(re.findall(r'<section class="sheet[^"]*" id="(g-[\w-]+)"', guided_en))
+        es_ids = set(re.findall(r'<section class="sheet[^"]*" id="(g-[\w-]+)"', guided_es))
+        self.assertEqual(en_ids, es_ids, "diy-en.html and diy-es.html sheet IDs must match")
+        self.assertGreaterEqual(len(en_ids), 21)
+
         links = re.findall(r"\{id:'(\w+)',link:'(g-[\w-]+)'", js)
         self.assertEqual([p for p, _ in links], ["start", "panel", "fridge", "south", "range", "lights", "close", "devices", "decisions"])
         for _, gid in links:
-            self.assertIn(f'id="{gid}"', guided)
+            self.assertIn(gid, en_ids)
+            self.assertIn(gid, es_ids)
+
+        # Every Guided sheet ID referenced anywhere in interactive.js must exist in both diy-en.html and diy-es.html.
+        js_ids = set(re.findall(r"\bg-go\d+-[a-z0-9-]+\b", js))
+        missing_en = sorted(js_ids - en_ids)
+        missing_es = sorted(js_ids - es_ids)
+        self.assertEqual(missing_en, [], f"interactive.js references Guided IDs missing from diy-en.html: {missing_en}")
+        self.assertEqual(missing_es, [], f"interactive.js references Guided IDs missing from diy-es.html: {missing_es}")
+
+        # Every R14.2 Guided sheet must be declared reachable from its Part in interactive.js PARTS.sheets.
+        part_sheets = set()
+        for m in re.finditer(r"sheets:\[([^\]]+)\]", js):
+            part_sheets.update(re.findall(r"'(g-[\w-]+)'", m.group(1)))
+        unreachable = sorted(en_ids - part_sheets)
+        self.assertEqual(unreachable, [], f"Guided sheets unreachable from Interactive PARTS: {unreachable}")
+
+        # Embedded #ke-guided JSON must hold every R14.2 Guided sheet for both EN and ES.
+        html = (KE / "index.html").read_text(encoding="utf-8")
+        slot = json.loads(re.search(r'<script id="ke-guided" type="application/json">(.*?)</script>', html, re.S).group(1))
+        for lang in ("en", "es"):
+            slot_ids = {k for k in slot[lang] if k.startswith("g-")}
+            self.assertEqual(slot_ids, en_ids, f"#ke-guided[{lang}] sheet IDs mismatch")
 
 
 # Words that must never show on the Interactive page, in any part or language.
@@ -279,6 +307,23 @@ class InteractivePlanBrowserTests(unittest.IsolatedAsyncioTestCase):
                     if lang == "es" and re.search(r"\bPart \d", text):
                         failures.append(f"{where}: English 'Part N' on the Spanish page")
         self.assertEqual(failures, [])
+        self.assertEqual(self.errors, [])
+
+    async def test_every_guided_sheet_reachable_from_interactive_dom(self):
+        en_ids = set(re.findall(r'<section class="sheet[^"]*" id="(g-[\w-]+)"', (KE / "diy-en.html").read_text(encoding="utf-8")))
+        for lang in ("en", "es"):
+            found = set()
+            for step in ("start", "panel", "fridge", "south", "range", "lights", "close", "devices", "decisions"):
+                await self.open(step, lang)
+                hrefs = await self.page.evaluate(
+                    "() => [...document.querySelectorAll('#u4hBody a[href]')].map(a => a.getAttribute('href'))"
+                )
+                for h in hrefs:
+                    m = re.match(rf"^diy-{lang}\.html#(g-[\w-]+)$", h or "")
+                    if m:
+                        found.add(m.group(1))
+            self.assertEqual(sorted(en_ids - found), [], f"{lang}: unreachable Guided sheets in DOM")
+            self.assertEqual(sorted(found - en_ids), [], f"{lang}: dead Guided sheet links in DOM")
         self.assertEqual(self.errors, [])
 
     def test_banned_patterns_fail_closed(self):

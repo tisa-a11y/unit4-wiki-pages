@@ -3,8 +3,21 @@
   "label": "Kitchen",
   "labelEn": "Kitchen",
   "labelEs": "Cocina",
+  "labelRu": "Кухня",
   "group": "Projects",
+  "aliases": [
+    "kitchen-oven-range",
+    "kitchen-sink-north",
+    "range-hood-run",
+    "range-hood",
+    "oven-range-run",
+    "kitchen/range-hood",
+    "kitchen/hood",
+    "kitchen/oven-range-run",
+    "sink-north-wall",
+    "kitchen/sink-north",
+    "kitchen/sink"
+  ],
   "path": "kitchen/SPEC.md",
-  "fileId": "1uXLXinU7-Wv_ctHjrMZHxREKpg1Pe-hv",
-  "labelRu": "Кухня"
+  "fileId": "1uXLXinU7-Wv_ctHjrMZHxREKpg1Pe-hv"
 }
