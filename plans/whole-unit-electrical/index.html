@@ -17,20 +17,46 @@
     @media (max-width: 480px) {
       #r14-replaced-notice { font-size: 13px !important; line-height: 1.3 !important; padding: 5px 8px !important; border-width: 2px !important; margin-bottom: 6px !important; }
     }
+    .u4h-whole-plan-links {
+      padding: 10px 14px;
+      margin: 10px 0 12px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      border-left: 4px solid #0f766e;
+    }
+    .u4h-whole-plan-links a { font-weight: 650; }
+    @media print {
+      @page { size: letter; margin: 0.45in 0.5in; }
+      html, body, .u4h-app, .u4h-main, .u4h-card, .u4h-info-box, .u4h-callout, .u4h-check-row {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+      }
+      #u4hTopbar, .u4h-topbar, .u4h-datum-strip, .u4h-tab-nav-shell, .u4h-pill-group,
+      [role="tablist"], .u4h-pager-btn, #u4PlanFacts:not([open]), #u4-working-drawings:not([open]),
+      #u4-circuit-inspector:not([open]), .u4-zoom-bar, .u4-zoom-toolbar, .u4-pin-topbar-btn,
+      .u4-pin-float-pill, .u4-pin-pop, .u4-live-ai-root, #u4-live-ai-root, .no-print {
+        display: none !important;
+      }
+      .u4h-main { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+      .u4h-card { border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+      .u4h-whole-plan-links { display: block !important; border: 1px solid #0f766e !important; border-left-width: 4px !important; }
+      .u4h-whole-plan-links a { color: #0f5f58 !important; text-decoration: underline !important; }
+    }
   </style>
 </head>
 <body class="u4-mode-human" data-print-human="1">
   <div id="u4-human-app" class="u4h-app">
     <header id="u4hTopbar" class="u4h-topbar"></header>
     <main class="u4h-main">
-      <div id="r14-replaced-notice" role="alert" style="margin:0 0 10px;padding:10px 12px;border:3px solid #b3261e;border-radius:6px;background:#fff4f2;color:#3b0d0a;font:600 13pt/1.35 system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact"><strong>Replaced: do not use.</strong> Breaker numbers retired. Use Kitchen Electrical R14, Part 1: <a href="../kitchen-electrical/packets/g-1-en.pdf">Guided</a> · <a href="../kitchen-electrical/packets/k-1-en.pdf">Builder</a></div>
+      <div id="r14-replaced-notice" role="alert" style="margin:0 0 10px;padding:10px 12px;border:3px solid #b3261e;border-radius:6px;background:#fff4f2;color:#3b0d0a;font:600 13pt/1.35 system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact"><strong>Replaced: do not use.</strong> Rooms: Whole-unit electrical R13 (<a href="./diy-en.pdf">Guided</a> · <a href="./builder-en.pdf">Builder</a>). Dining Subpanel: Kitchen Electrical R14, Part 1 (<a href="../kitchen-electrical/packets/g-1-en.pdf">Guided</a> · <a href="../kitchen-electrical/packets/k-1-en.pdf">Builder</a>).</div>
       <!-- Replaced plan: its hold bar printed the retired Dec 7 holds; the red notice above is the only bar shown. -->
       <div id="u4hHoldStrip" class="u4h-hold-strip" role="status" style="display:none"></div>
       <details id="u4PlanFacts" class="u4-plan-facts"></details>
       <div id="u4hBody"></div>
     </main>
   </div>
-  <script src="../vendor/u4-plan-nav.js?v=rev017"></script>
+  <script src="../vendor/u4-plan-nav.js?v=rev017-r13"></script>
   <script src="../vendor/u4-live-ai-widget.js?v=rev013"></script>
   <script src="../vendor/u4-zoom-pan.js?v=rev013"></script>
   <script src="../vendor/u4-pin-dragger.js?v=rev013"></script>
@@ -40,17 +66,19 @@
   /* Replaced-plan notice in the page's language. The guide sets <html lang> on every render. */
   (function () {
     var N = {
-      en: ["Replaced: do not use.", "Breaker numbers retired. Use Kitchen Electrical R14, Part 1:", "Guided", "g-1-en", "Builder", "k-1-en"],
-      es: ["Reemplazado, no lo use.", "Pastillas renumeradas: eléctrico de cocina R14, Parte 1:", "Guiado", "g-1-es", "De obra", "k-1-es"],
-      ru: ["Не использовать:", "номера устарели. Электроплан кухни R14, часть 1:", "Пошаговый", "g-1-en", "Рабочий", "k-1-en"]
+      en: ["Replaced: do not use.", "Rooms: Whole-unit electrical R13", "Guided", "Builder", "Dining Subpanel: Kitchen Electrical R14, Part 1", "g-1-en", "k-1-en"],
+      es: ["Reemplazado, no lo use.", "Cuartos: eléctrico de toda la unidad R13 (en inglés por ahora)", "Guiado", "De obra", "Subtablero: eléctrico de cocina R14, Parte 1", "g-1-es", "k-1-es"],
+      ru: ["Не использовать.", "Комнаты: электроплан квартиры R13 (пока на английском)", "Пошаговый", "Рабочий", "Щиток: электроплан кухни R14, часть 1", "g-1-en", "k-1-en"]
     };
     var el = document.getElementById("r14-replaced-notice");
     if (!el) return;
     function paint() {
       var l = String(document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
       var n = N[l] || N.en;
-      var a = function (f, t) { return '<a href="../kitchen-electrical/packets/' + f + '.pdf">' + t + '</a>'; };
-      el.innerHTML = "<strong>" + n[0] + "</strong> " + n[1] + " " + a(n[3], n[2]) + " · " + a(n[5], n[4]);
+      var a = function (href, t) { return '<a href="' + href + '">' + t + '</a>'; };
+      var k = function (f) { return "../kitchen-electrical/packets/" + f + ".pdf"; };
+      el.innerHTML = "<strong>" + n[0] + "</strong> " + n[1] + " (" + a("./diy-en.pdf", n[2]) + " · " + a("./builder-en.pdf", n[3]) + "). " +
+        n[4] + " (" + a(k(n[5]), n[2]) + " · " + a(k(n[6]), n[3]) + ").";
     }
     paint();
     if (window.MutationObserver) new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });

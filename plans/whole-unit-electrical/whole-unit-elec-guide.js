@@ -600,9 +600,6 @@
     if (!host) return;
     var steps = getSteps();
     var idx = Math.max(0, Math.min(steps.length - 1, state.stepIdx));
-    var pdfHref = state.lang === "es"
-      ? "../../wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.pdf"
-      : "../../wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf";
 
     var top = '<div class="u4h-datum-strip">' +
       '<span><strong>' + esc(t("Enclosure:", "Gabinete:", "Щит:")) + '</strong> ' + esc(t('Eaton BRP20L125G (20 spaces) · Top handle max 79" high', 'Eaton BRP20L125G (20 espacios) · Manija superior máx. 79" alto', 'Eaton BRP20L125G (20 мест) · Верхний рычаг макс. 79"')) + '</span>' +
@@ -614,7 +611,6 @@
           '<button type="button" class="u4h-pill' + (state.showAll ? " is-active" : "") + '" data-show-all="1">' + esc(state.showAll ? t("1 Step at a Time", "1 Paso a la Vez", "По 1 шагу") : t("Show All 3 Steps", "Ver los 3 Pasos", "Все 3 шага")) + '</button>' +
           '<a class="u4h-btn" href="../kitchen-electrical/index.html" style="text-decoration:none;font-size:0.8rem;">' + esc(t("Kitchen #1–#9 Plan →", "Cocina #1–#9 →", "Кухня #1–#9 →")) + '</a>' +
           '<a class="u4h-btn" href="../bathroom-electrical/index.html" style="text-decoration:none;font-size:0.8rem;">' + esc(t("Bathroom #13 Plan →", "Baño #13 →", "Ванная #13 →")) + '</a>' +
-          '<a class="u4h-btn is-primary" href="' + esc(pdfHref) + '" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.8rem;">' + esc(t("⬇ Panel Schedule PDF", "⬇ PDF del Subtablero", "⬇ PDF щита")) + '</a>' +
         '</div>' +
       '</details>' +
     '</div>';
@@ -640,12 +636,32 @@
       if (idx === 1) body += renderSlotInspector();
     }
 
+    /* Whole-plan link bar: stays visible on screen and when printing the current part in the displayed language. */
+    var kPart1Href = "../kitchen-electrical/packets/" + (state.lang === "es" ? "g-1-es.pdf" : "g-1-en.pdf");
+    var kBuilderHref = "../kitchen-electrical/packets/" + (state.lang === "es" ? "k-1-es.pdf" : "k-1-en.pdf");
+    var wholePlanBar = '<div id="u4hWholePlanLinks" class="u4h-card u4h-whole-plan-links">' +
+      '<strong>' + esc(t("Whole plan (PDF):", "Plan completo (PDF):", "Полный план (PDF):")) + '</strong> ' +
+      esc(t("Rooms outside the kitchen (R13): ", "Cuartos fuera de la cocina (R13, en inglés): ", "Комнаты вне кухни (R13, на английском): ")) +
+      '<a href="./diy-en.pdf">' + esc(t("Guided Plan", "Plan guiado", "Пошаговый план")) + '</a> · ' +
+      '<a href="./builder-en.pdf">' + esc(t("Builder Plan", "Plan de obra", "Рабочий план")) + '</a>. ' +
+      esc(t("Dining Subpanel (Kitchen R14, Part 1): ", "Subtablero del Comedor (Cocina R14, Parte 1): ", "Щиток столовой (Кухня R14, часть 1): ")) +
+      '<a href="' + esc(kPart1Href) + '">' + esc(t("Guided", "Guiado", "Пошаговый")) + '</a> · ' +
+      '<a href="' + esc(kBuilderHref) + '">' + esc(t("Builder", "De obra", "Рабочий")) + '</a>.' +
+    '</div>';
+
     /* The issued master-sheet drawings (panel map, schedule, open items, attic branches) sit in one collapsed
        panel below the active step so the primary step drawing stays high on mobile; nothing in them changes. */
     var drawings = '<details id="u4-working-drawings" class="u4-plan-facts"' + (state.drawingsOpen ? " open" : "") + '>' +
       '<summary>' + esc(t("Working drawings: panel map, schedule, attic branches", "Dibujos de trabajo: tablero, tabla, ramales del ático", "Рабочие чертежи: щит, таблица, чердак")) + '</summary>' +
       '<div class="u4-plan-facts-body"><u4-master-details lang="' + esc(state.lang) + '"></u4-master-details></div></details>';
-    host.innerHTML = top + headerCard + body + drawings;
+    host.innerHTML = top + headerCard + body + wholePlanBar + drawings;
+
+    var topPdfBtn = document.getElementById("u4hPdfBtn");
+    if (topPdfBtn) {
+      var printHint = t("Print current part (whole plan linked on page)", "Imprimir esta parte (plan completo enlazado en la página)", "Печать текущего шага (ссылка на полный план ниже)");
+      topPdfBtn.setAttribute("title", printHint);
+      topPdfBtn.setAttribute("aria-label", printHint);
+    }
 
     if (window.U4ZoomPan && typeof window.U4ZoomPan.attach === "function") {
       try { window.U4ZoomPan.attach(); } catch (_) {}
@@ -706,7 +722,7 @@
 
     if (window.U4PlanNav && document.getElementById("u4hTopbar")) {
       window.U4PlanNav.init({
-        planId: "dining-subpanel",
+        planId: "whole-unit-electrical",
         headerEl: document.getElementById("u4hTopbar"),
         onLangChange: function (l) { state.lang = normLang(l); render(); },
         onThemeChange: function () { render(); },
@@ -725,6 +741,15 @@
         getContext: function () { return window.U4PLAN.getState().summary; }
       });
     }
+
+    /* Printing gives the part currently on screen, in the language currently on screen, with #u4hWholePlanLinks included. */
+    document.addEventListener("click", function (ev) {
+      var pdfBtn = ev.target && ev.target.closest ? ev.target.closest("#u4hPdfBtn") : null;
+      if (!pdfBtn) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      window.print();
+    }, true);
 
     var host = document.getElementById("u4hBody");
     if (host) {

@@ -1,0 +1,91 @@
+/* Kitchen electrical, Guided Plan (R14, crew-guide form). Phone first (390 px), then Letter print with plain Chrome.
+   Every drawing is 360 SVG units wide: on a 390 px phone one unit is about one pixel, so labels of 15 units read at
+   14 px or more; in print the drawing column is 3.75 in wide, so the same labels print at 10.5 pt or more.
+   One sheet (section.sheet) prints as one page: a part opener and one action, two actions, or one end page. */
+:root{--ink:#172d2c;--muted:#465c5a;--teal:#116e66;--line:#b6c9c5;--paper:#fffefa;--soft:#eef4ee;color-scheme:light;
+  font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#e6eae5}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:#0e6159;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #a84519;outline-offset:3px}
+.editionbar{max-width:720px;margin:0 auto;padding:10px 14px;display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+main{max-width:720px;margin:0 auto}
+.sheet{background:var(--paper);margin:0 0 14px;padding-bottom:6px}
+.sheet>.kicker{display:flex;justify-content:space-between;gap:10px;margin:0;padding:8px 14px 0;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sheet>footer{display:flex;justify-content:space-between;gap:10px;margin:6px 14px 0;padding-top:6px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.opener{padding:10px 14px 6px;border-top:4px solid var(--teal)}
+.opener .part-name{margin:0;font-size:14px;font-weight:650;color:var(--muted);letter-spacing:.02em}
+h1{font-family:Georgia,serif;font-weight:500;font-size:29px;line-height:1.12;margin:6px 0 10px;letter-spacing:-.02em}
+.cue{margin:0 0 6px;font-size:18px;font-weight:600}
+.note-line{margin:4px 0 8px;font-size:15px;color:var(--muted)}
+.ask{margin:6px 0;padding:6px 10px;border-left:4px solid #a84519;background:#fff2e7;font-size:16px}
+figure{margin:8px 0 4px;padding:4px;background:#f3f6ef;border:1px solid var(--line);border-radius:6px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:15px;color:var(--muted);margin:4px 4px 2px}
+.fig-cue{font-size:15px;font-weight:650;color:var(--ink);margin:2px 4px 4px}
+.panel-fig{max-width:430px}
+.action{padding:14px 14px 10px;border-top:1px solid var(--line)}
+.action h2{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.2;margin:0 0 8px}
+.action h2 .n{flex:0 0 auto;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-size:19px;font-weight:700}
+.action p{margin:6px 0;font-size:17px}
+.action b{color:#0b4c45}
+.u4-wire-pill{display:inline-block;padding:0 7px;border-radius:9px;font-weight:700;font-size:.9em;white-space:nowrap;border:1.5px solid #6d5a10}
+.u4-wire-pill.wire-yellow{background:#f6d23c;color:#2b2405}
+.u4-wire-pill.wire-white{background:#fff;color:#1f2b29;border-color:#5b6b68}
+.endpage{padding:12px 14px 14px;border-top:4px solid #8a6a1f;background:#fffdf6}
+.endpage .part-name{margin:0;font-size:14px;font-weight:650;color:var(--muted)}
+.endpage h1{font-size:27px}
+.endpage h2{font-size:18px;margin:14px 0 4px}
+.endpage p,.endpage li{font-size:15px}
+.endpage table.parts th[scope=row],.endpage table.parts tr>:first-child{white-space:nowrap}
+.endpage ul{padding-left:20px;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+th,td{text-align:left;vertical-align:top;padding:5px 4px;border-bottom:1px solid var(--line)}
+thead{background:#e9efea}
+/* SVG text */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#173b36;paint-order:stroke;stroke:#fffefa;stroke-width:3.5px;stroke-linejoin:round}
+svg .lab{font-size:15px;font-weight:600}
+svg .lab-b{font-size:16px;font-weight:700}
+svg .big{font-size:23px;font-weight:800;fill:#0b3d37}
+svg .ctx{font-size:15px;font-weight:500;fill:#5c716d}
+svg .warn{font-size:15px;font-weight:700;fill:#8a2f14}
+svg .num-in{font-size:16px;font-weight:800;fill:#fff;stroke:none}
+svg .num-dk{font-size:15px;font-weight:800;fill:#123f37;stroke:none}
+@media (max-width:600px){table.stack thead{display:none}table.stack,table.stack tbody,table.stack tr,table.stack th,table.stack td{display:block;width:100%}table.stack tr{border-bottom:2px solid var(--line);padding:6px 0}table.stack th,table.stack td{border:none;padding:2px 0}table.stack th[scope=row]{font-size:16px}table.stack td::before{content:attr(data-label) ": ";font-weight:650;color:var(--muted)}}
+@media (min-width:700px){.opener,.action,.endpage{padding-left:28px;padding-right:28px}.sheet>.kicker,.sheet>footer{padding-left:28px;padding-right:28px;margin-left:0;margin-right:0}h1{font-size:36px}}
+@page{size:letter;margin:.45in .5in}
+@media print{
+  :root{background:#fff;font-size:11pt}
+  html,body{background:#fff}
+  .editionbar,.noprint{display:none!important}
+  main{max-width:none}
+  .sheet{margin:0;padding:0;break-before:page;break-inside:avoid}
+  .sheet:first-of-type{break-before:auto}
+  .sheet>.kicker{padding:0 0 4px;font-size:8.5pt}
+  .sheet>footer{margin:8px 0 0;padding-top:4px;font-size:8pt}
+  .opener,.action,.endpage{padding-left:0;padding-right:0}
+  .opener{padding-top:6px;border-top-width:3px;display:grid;grid-template-columns:minmax(0,1fr) 3.6in;column-gap:.3in;align-items:start}
+  .opener .panel-fig{max-width:none;margin:0}
+  h1{font-size:23pt;margin:3px 0 5px}
+  .opener .part-name,.endpage .part-name{font-size:10pt}
+  .cue{font-size:12.5pt}
+  .note-line{font-size:10pt;margin:3px 0}
+  .ask{font-size:11pt;padding:4px 8px}
+  figure{break-inside:avoid}
+  figcaption,.fig-cue{font-size:10pt}
+  .action{break-inside:avoid;padding-top:9px;padding-bottom:3px;display:grid;grid-template-columns:minmax(0,1fr) 3.75in;column-gap:.25in;align-items:start}
+  .action figure{max-width:none;margin:0}
+  .action h2{font-size:15pt;margin-bottom:4px}
+  .action h2 .n{width:26px;height:26px;font-size:13pt}
+  .action p{font-size:11.5pt;margin:3px 0}
+  .endpage{background:none;border-top-width:3px;padding-top:6px}
+  .endpage h1{font-size:19pt}
+  .endpage h2{font-size:12pt;margin:7px 0 2px;break-after:avoid}
+  .endpage p{margin:3px 0}
+  .endpage ul{margin:2px 0;padding-left:16px}
+  .endpage p,.endpage li{font-size:10pt}
+  table{font-size:10pt}
+  th,td{padding:2px 4px;line-height:1.3}
+  tr{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
