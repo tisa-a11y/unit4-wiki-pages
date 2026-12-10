@@ -73,7 +73,8 @@ RULES: list[tuple[str, re.Pattern[str]]] = [
     ("arrow", re.compile(r"->|<-|→|←|↔|⇒|=>")),
     ("comparison shorthand", re.compile(r">=|<=|≥|≤")),
     ("equals chain", re.compile(r"\b[A-Za-z][\w-]*\s?=\s?[A-Za-z#]")),
-    ("decimal number", re.compile(r"(?<![\w.])\d+\.\d+(?![\w.])")),
+    # A code section number after its code name (CEC 210.52, CBC 2308.6, NEC 314.16) is a citation, not a measurement.
+    ("decimal number", re.compile(r"(?<!CEC )(?<!CBC )(?<!NEC )(?<![\w.])\d+\.\d+(?![\w.])")),
     ("exclamation mark", re.compile(r"!")),
     ("all-caps run", re.compile(r"\b(?:[A-Z][A-Z'&-]{2,}\s+){2,}[A-Z][A-Z'&-]{2,}\b")),
     ("backend phrase", re.compile(
