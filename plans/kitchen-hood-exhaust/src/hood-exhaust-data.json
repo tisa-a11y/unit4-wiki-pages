@@ -1,6 +1,6 @@
 {
   "plan_slug": "kitchen-hood-exhaust",
-  "revision": "R8",
+  "revision": "R9",
   "issue_date_human": "December 9, 2026",
   "status": "Hold: Owner Go + Site Checks Before Roof Cut",
   "address": "1231 11th Avenue Unit 4, San Francisco, CA",
@@ -55,7 +55,7 @@
     "kitchen_pipe_rise_at_72_in": "38-3/4\"",
     "ceiling_framing_depth_in": "9\" nominal (8\" to 10\" ceiling joists and plaster; verify in field)",
     "recorded_attic_clear_height_in": "66\"",
-    "recorded_attic_clear_height_ft_in": "5 ft 6 in (recorded near hallway attic hatch; verify clear height at 33\" hood plumb line)",
+    "recorded_attic_clear_height_ft_in": "5 ft 6 in (recorded near attic hatch; verify clear height at 33\" hood plumb line)",
     "roof_framing_in": "10\" nominal (8\" to 12\" flat-roof rafters and sheathing; verify in field)",
     "above_roof_flashing_cone_in": "8\" to 12\" tall-cone flat-roof pipe flashing (recommended; at least 8\" vertical rise above membrane)",
     "above_roof_cap_discharge_clear_in": "12\" to 18\" clear discharge opening above flat roof (18\" to 24\" overall raised gooseneck cap height)",
@@ -68,7 +68,7 @@
       "inside_clear_opening": "8-7/8\" wide by 7-5/8\" deep (1/8\" clearance per side around 8-5/8\" by 7-1/2\" stainless cover)",
       "front_face": "10-3/8\" wide by (measured ceiling gap + 1\" overlap) tall, 3/4\" thick (runs past both side returns)",
       "side_returns": "2 pieces, each 7-5/8\" deep by (measured ceiling gap + 1\" overlap) tall, 3/4\" thick (butt to wall tile)",
-      "cleats": "Four 2x2 corner cleat blocks (each 1-1/2\" tall vertically by 1-1/2\" wide by 1-3/4\" long at the 4 inside corners, sitting at least 9/16\" clear of the 6\" pipe), pre-drilled and fastened up from below into two 12\" flat 2x4 attic blocks (0\" to 12\" off the west-wall framing top plate alongside the south and north edges of the 6-1/2\" hole) using #10 x 3-1/2\" wood screws when ceiling plaster plus lath is 1\" or less, or #10 x 4\" wood screws when plaster plus lath is 1\" to 1-1/2\""
+      "cleats": "Four 2x2 corner cleat blocks (each 1-1/2\" tall vertically by 1-1/2\" wide by 1-3/4\" long at the 4 inside corners, sitting at least 9/16\" clear of the 6\" pipe), pre-drilled slightly toward the outer 1x14 side boards and fastened up from below into two 12\" flat 2x4 attic blocks (0\" to 12\" off the west-wall framing top plate flush alongside the south and north edges of the 6-1/2\" hole, ~1/4\" clear of the 6\" pipe) using #10 x 3-1/2\" wood screws when ceiling plaster plus lath is 1\" or less, or #10 x 4\" wood screws when plaster plus lath is 1\" to 1-1/2\""
     },
     "hd1_box": {
       "type": "1-gang 2\" by 3\" metal wall box (2-3/4\" cover plate) set 1\" proud of studs so its face finishes flush with 1/2\" HardieBacker and tile",
@@ -98,7 +98,7 @@
     {
       "decision": "3. Top pipe cut",
       "who_decides": "Crew / roofer cuts plain upper end of third 5-ft stick from field measurement.",
-      "options_and_window": "Pipe top must finish at installed cone height + 4\" (12\" to 16\" above roof deck) so storm collar (1/4\" above cone) and gooseneck cap throat have full 4\" grip.",
+      "options_and_window": "Pipe top must finish at installed cone height + 4\" (12\" to 16\" above roof deck) so storm collar (1/4\" above cone) and gooseneck cap throat share a full 4\" pipe stub above the cone.",
       "how_to_choose": "Measure from the top end of the middle pipe section up to the top of the roof deck, add 1-1/2\" overlap + cone height + 4\" (~23-3/4\" to 27-3/4\"). Sets Part 3 cut and Part 4 cap height."
     },
     {
@@ -122,7 +122,7 @@
       "plain_spec": "Straight snap-lock smooth steel pipe; install all 3 sections crimped end pointing down and cut plain top end of third section",
       "net_needed": "11 ft 10-3/4 in nominal (11 ft 3 in to 12 ft 7 in full range across 67\" to 72\" hood, 8\" to 12\" cone, and 3\" framing variation)",
       "buy_qty": "3 sticks of 5 ft (15 ft; 14 ft 9 in usable)",
-      "note": "Point every crimped end DOWN so grease/condensate stays inside; slide bottom crimp 1-1/2\" inside hood collar (or use sleeve over collar) and cut plain upper end of top stick."
+      "note": "Point every crimped end DOWN so grease/condensate stays inside; lower 1st stick straight down from 66\" attic through ceiling hole into 77-3/4\" hood collar (or onto collar via sleeve) and cut plain upper end of top stick."
     },
     {
       "item": "6\" galvanized round crimped connector sleeves (couplings)",
@@ -156,7 +156,7 @@
       "item": "UL 181 rigid aluminum foil tape + UL 181 water-based duct mastic",
       "plain_item": "Rigid aluminum foil metal-duct tape + water-based fiber-reinforced duct mastic",
       "spec": "UL 181A-P / UL 181B-FX listed 2-1/2\" to 3\" foil tape + UL 181 water-based duct mastic",
-      "plain_spec": "Listed 2-1/2\" to 3\" rigid aluminum foil tape and water-based duct mastic rated for metal exhaust ducts (UL 181)",
+      "plain_spec": "Listed 2-1/2\" to 3\" rigid aluminum foil tape and water-based duct mastic rated for rigid metal exhaust ducts (never cloth duct tape)",
       "net_needed": "All 3 lengthwise snap-lock seams and all round slip joints",
       "buy_qty": "1 roll foil tape + 1 quart tub duct mastic",
       "note": "Seal each joint airtight right after driving three 1/2\" screws; never use gray cloth tape."
@@ -184,7 +184,7 @@
       "plain_item": "3-sided ceiling box board (1x14 pine), 2x2 corner cleats, 2x4 attic blocking & finish kit",
       "spec": "Recommended 1x14 x 6-ft primed pine + 2x2 x 4-ft (four 1-1/2\" tall x 1-3/4\" east-depth cleats) + 2x4 x 8-ft (two 12\" blocks + cross-header stock) + #10 x 3-1/2\" (toe-screws & plaster up to 1\") + #10 x 4\" (plaster 1\" to 1-1/2\") + galv. 16-ga x 1-3/4\" & 18-ga x 1-1/2\" nails + spackle, 1 qt stain-blocking primer (shellac/alkyd), caulk & 100% silicone",
       "plain_spec": "Recommended 1x14 by 6-ft primed solid pine + 2x2 stock for four corner blocks (1-3/4\" side running out from wall tile) + 2x4 by 8-ft attic blocking + #10 by 3-1/2\" screws (attic toe-screws & plaster 1\" or less) + #10 by 4\" screws (plaster 1\" to 1-1/2\") + galvanized 16-gauge & 18-gauge nails + spackle, 1 quart stain-blocking primer (shellac or alkyd), paintable caulk & 100% silicone",
-      "net_needed": "10-3/8\" front + two 7-5/8\" sides; four 2x2 cleats; two 12\" flat 2x4 blocks ~1/4\" clear south & north of 6-1/2\" hole (0\" to 12\" off west top plate)",
+      "net_needed": "10-3/8\" front + two 7-5/8\" sides; four 2x2 cleats; two 12\" flat 2x4 blocks flush alongside south & north edges of 6-1/2\" hole (~1/4\" clear of 6\" pipe, 0\" to 12\" off west top plate)",
       "buy_qty": "1 board 1x14 x 6-ft + 1 stick 2x2 x 4-ft + 1 stud 2x4 x 8-ft + 1 box #10 x 3-1/2\" + 1 pack #10 x 4\" screws + galv. 16-ga & 18-ga nails + 1 qt stain-block primer, spackle, caulk & silicone",
       "guided_buy_qty": "1 board 1x14 (6 ft) + 1 stick 2x2 (4 ft) + 1 stud 2x4 (8 ft) + #10 screws (3-1/2\" & 4\"), galvanized 16-gauge & 18-gauge nails, 1 quart stain-blocking primer & finish kit",
       "note": "Toe-screw 12\" attic blocks sideways to joists/headers (never into lath); coat all 6 pine faces with stain-blocking primer, sand, caulk & paint BEFORE 100% silicone."
@@ -197,7 +197,7 @@
     },
     {
       "tool": "8-ft fiberglass step ladder, attic walk-board/kneepads & LED headlamp",
-      "purpose": "Reach 121-1/2\" ceiling safely and work across joists off the 24\" hallway-hatch attic walkway."
+      "purpose": "Reach 121-1/2\" ceiling safely and work across joists off attic walk-boards / 24\" attic walkway."
     },
     {
       "tool": "6-1/2\" hole saw or reciprocating saw (wood/bi-metal blade) & drill with long 1/8\" locator bit",
@@ -241,8 +241,8 @@
     },
     {
       "item": "West wall wood hood backing (upper 2x6 and lower 2x10 bands)",
-      "state": "Installed behind finished West-wall tile (planned upper 2x6 and lower 2x10 backing bands from West Range Wall Plan)",
-      "check": "Confirm solid 1-1/2\" wood screw bite when driving upper-bracket and hood screws, and keep center bay around 33\" clear up to the 121-1/2\" ceiling hole."
+      "state": "Prerequisite under West Range Wall Plan (not yet confirmed installed; verify upper 2x6 & lower 2x10 wood backing before wall close-in and finish wall tile before final hood hang)",
+      "check": "Verify wood backing before wall close-in, confirm solid 1-1/2\" wood screw bite when driving upper-bracket and hood screws, and keep center bay around 33\" clear up to the 121-1/2\" ceiling hole."
     },
     {
       "item": "Old south-chase former kitchen duct (keep disconnected)",

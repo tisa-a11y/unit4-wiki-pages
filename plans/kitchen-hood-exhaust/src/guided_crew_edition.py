@@ -322,15 +322,17 @@ section.sheet {
 
 
 def svg_zone_badge(active_part: int) -> str:
-    """Compact 220x104 house-zone locator for each Part opener (`effPt >= 8.5pt`)."""
+    """Compact 220x118 house-zone locator for each Part opener (`effPt >= 8.5pt`)."""
     zones = [
-        (4, "Roof Cone & Cap (Part 4)", 6),
-        (2, "Flat-Roof Cut (Part 2)", 25),
-        (3, "66\" Attic & Pipe (Part 3)", 44),
-        (5, "Ceiling & 1x14 Box (Part 5)", 63),
-        (1, "Kitchen Range Wall (Part 1)", 82),
+        (4, "Roof Cone & Cap (Part 4)", 18),
+        (2, "Flat-Roof Cut (Part 2)", 37),
+        (3, "66\" Attic & Pipe (Part 3)", 56),
+        (5, "Ceiling & 1x14 Box (Part 5)", 75),
+        (1, "Kitchen Range Wall (Part 1)", 94),
     ]
-    rows = []
+    rows = [
+        '<text x="110" y="13" text-anchor="middle" font-size="12.2" font-weight="700" fill="#465c5a">Roof ↑ · Vertical Stack · Floor ↓</text>'
+    ]
     for pno, label, y in zones:
         on = pno == active_part
         fill = "#116e66" if on else "#ffffff"
@@ -342,7 +344,7 @@ def svg_zone_badge(active_part: int) -> str:
             f'<text x="110" y="{y + 12.2}" text-anchor="middle" font-size="11.8" font-weight="{fw}" fill="{tfill}">{esc(label)}</text>'
         )
     return (
-        '<svg viewBox="0 0 220 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Where you are in the vertical run">'
+        '<svg viewBox="0 0 220 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Where you are in the vertical run from roof down to kitchen floor">'
         + "".join(rows)
         + "</svg>"
     )
@@ -530,16 +532,16 @@ def svg_p2_a3() -> str:
 
 
 def svg_p3_a1() -> str:
-    return """<svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: first 5-foot 26-gauge pipe section crimped end down into 77-3/4 inch hood collar">
+    return """<svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: lower first 5-foot 26-gauge pipe section crimped end down from 66-inch attic into 77-3/4 inch hood collar">
   <line x1="18" y1="34" x2="152" y2="34" stroke="#123f37" stroke-width="2.4"/>
   <text x="18" y="25" font-size="12.9" fill="#465c5a">Ceiling</text>
   <rect x="74" y="12" width="24" height="112" fill="#cbe7e1" stroke="#0c6862" stroke-width="2"/>
   <polygon points="48,146 124,146 100,124 72,124" fill="#dfe9e2" stroke="#123f37" stroke-width="1.7"/>
-  <line x1="86" y1="96" x2="86" y2="60" stroke="#0c6862" stroke-width="2.4"/>
-  <polygon points="81,64 91,64 86,52" fill="#0c6862"/>
+  <line x1="86" y1="50" x2="86" y2="88" stroke="#0c6862" stroke-width="2.4"/>
+  <polygon points="81,84 91,84 86,96" fill="#0c6862"/>
 
   <text x="164" y="32" font-size="13.8" font-weight="800" fill="#0c6862">1st 5-ft stick: crimp DOWN</text>
-  <text x="164" y="51" font-size="13.2" fill="#39504e">Slide up ceiling; seat crimp</text>
+  <text x="164" y="51" font-size="13.2" fill="#39504e">Lower from 66&quot; attic; seat</text>
   <text x="164" y="69" font-size="13.2" fill="#39504e">1-1/2&quot; in collar (or sleeve)</text>
   <text x="164" y="96" font-size="13.5" font-weight="800" fill="#123f37">Three #8 x 1/2&quot; screws</text>
   <text x="164" y="115" font-size="13.2" fill="#8a2f14">Check damper flaps swing</text>
@@ -548,7 +550,7 @@ def svg_p3_a1() -> str:
 
 
 def svg_p3_a2() -> str:
-    return """<svg viewBox="0 0 360 174" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: middle 5-foot stick crimped end down inside bottom stick and two 12-inch 2x4 blocks beside hole">
+    return """<svg viewBox="0 0 360 174" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: middle 5-foot stick crimped end down inside bottom stick and two 12-inch 2x4 blocks flush beside 6-1/2 inch hole">
   <line x1="16" y1="136" x2="156" y2="136" stroke="#123f37" stroke-width="2.4"/>
   <rect x="36" y="124" width="32" height="12" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>
   <rect x="104" y="124" width="32" height="12" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>
@@ -560,8 +562,8 @@ def svg_p3_a2() -> str:
   <text x="164" y="30" font-size="13.6" font-weight="800" fill="#0c6862">2nd stick: crimp DOWN</text>
   <text x="164" y="48" font-size="13.1" fill="#39504e">1-1/2&quot; inside bottom stick</text>
   <text x="164" y="75" font-size="13.6" font-weight="800" fill="#92400e">Two 12&quot; flat 2x4 blocks</text>
-  <text x="164" y="93" font-size="13.1" fill="#39504e">~1/4&quot; clear south &amp; north</text>
-  <text x="164" y="111" font-size="13.1" fill="#39504e">of 6-1/2&quot; hole (0&quot; to 12&quot; E)</text>
+  <text x="164" y="93" font-size="13.1" fill="#39504e">Flush beside 6-1/2&quot; hole</text>
+  <text x="164" y="111" font-size="13.1" fill="#39504e">(~1/4&quot; off pipe; 0&quot; to 12&quot; E)</text>
   <text x="164" y="135" font-size="13.3" font-weight="800" fill="#8a2f14">Toe-screw sideways only</text>
   <text x="164" y="153" font-size="13.0" fill="#8a2f14">(never downward into lath)</text>
 </svg>"""
@@ -863,7 +865,7 @@ def build_crew_guided_html(d: dict) -> str:
         <div>
           <p class="g-part-lbl">Guided Plan &middot; Part 1 of 5 &middot; Kitchen Range Wall</p>
           <h1 class="g-h1">Hang the Hood, Wire Power &amp; Plumb</h1>
-          <p class="g-cue">Facing west in the kitchen (wall tile finished). South step corner is 0&quot; on your left; hood center is 33&quot;.</p>
+          <p class="g-cue">Once West-wall backing and tile are finished: facing west in the kitchen, south step corner is 0&quot; on your left; hood center is 33&quot;.</p>
           <div class="g-grab-line"><strong>Grab for Part 1:</strong> 25-ft tape &middot; plumb bob (+ vertical laser) &middot; 8-ft ladder &amp; headlamp &middot; drill with carbide/diamond tile bit (hammer OFF) &middot; #10 &times; 2-1/2&quot; bracket screws &middot; low-profile 90-degree electrical whip.</div>
         </div>
         <figure class="g-fig">{svg_zone_badge(1)}</figure>
@@ -959,8 +961,8 @@ def build_crew_guided_html(d: dict) -> str:
 
       <div class="g-step-row">
         <div class="g-words">
-          <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Bottom 5-ft stick (crimped end DOWN) into collar</h2></div>
-          <p>Orient <strong>every pipe stick crimped end pointing DOWN</strong> so grease and condensate stay inside. Slide the first 5-ft stick up into the attic and seat its crimped lower end <strong>1-1/2&quot; inside the 77-3/4&quot; hood collar</strong> above the damper stops (or onto the collar with a 6&quot; sleeve).</p>
+          <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Lower 1st 5-ft stick (crimped end DOWN) into collar</h2></div>
+          <p>Orient <strong>every pipe stick crimped end pointing DOWN</strong> so grease and condensate stay inside. Lower the first 5-ft stick straight down from the 66&quot; attic through the ceiling hole (use the open 6-1/2&quot; roof hole overhead if needed) while your helper seats its crimped lower end <strong>1-1/2&quot; inside the 77-3/4&quot; hood collar</strong> above the damper stops (or onto the collar with a 6&quot; sleeve).</p>
           <p>Drive three <strong>#8 &times; 1/2&quot; screws</strong>, flip both hood damper flaps by hand to confirm full swing, then seal with <strong>metal foil tape</strong> and <strong>duct mastic</strong>.</p>
         </div>
         {_fig_nt(svg_p3_a1())}
@@ -970,7 +972,7 @@ def build_crew_guided_html(d: dict) -> str:
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Middle stick (crimp DOWN) &amp; two 12&quot; 2x4 blocks</h2></div>
           <p>Slide the middle 5-ft stick's <strong>crimped lower end 1-1/2&quot; inside</strong> the bottom stick's plain upper end in the 66&quot; attic (3 screws, foil tape, mastic, strap to joist side).</p>
-          <p>Press <strong>two 12&quot;-long flat 2x4 blocks</strong> on ceiling lath <strong>about 1/4&quot; clear south and north of the 6-1/2&quot; hole</strong> (26-1/4&quot; to 29-3/4&quot; and 36-1/4&quot; to 39-3/4&quot; from south), <strong>0&quot; to 12&quot; east off the west top plate</strong>. <strong>Toe-screw sideways into joists (or 2x4 cross-headers toe-screwed between joists) with #10 &times; 3-1/2&quot; screws — never downward into lath.</strong></p>
+          <p>Press <strong>two 12&quot;-long flat 2x4 blocks</strong> on ceiling lath <strong>flush alongside the south and north edges of the 6-1/2&quot; hole (~1/4&quot; clear of the 6&quot; pipe:</strong> 26-1/4&quot; to 29-3/4&quot; and 36-1/4&quot; to 39-3/4&quot; from south), <strong>0&quot; to 12&quot; east off the west top plate</strong>. <strong>Toe-screw sideways into joists (or 2x4 cross-headers toe-screwed between joists) with #10 &times; 3-1/2&quot; screws — never downward into lath.</strong></p>
         </div>
         {_fig_nt(svg_p3_a2())}
       </div>
@@ -1057,7 +1059,7 @@ def build_crew_guided_html(d: dict) -> str:
       <div class="g-step-row">
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Screw four 2x2 corner cleats &amp; cut 1x14 boards</h2></div>
-          <p>Mark an <strong>8-7/8&quot; wide &times; 7-5/8&quot; deep</strong> ceiling rectangle (1/8&quot; play). Pre-drill and screw <strong>four 2x2 corner blocks</strong> (1-1/2&quot; tall &times; 1-1/2&quot; wide &times; <strong>1-3/4&quot; running out from wall tile</strong> so each stays 9/16&quot; clear of pipe) up into the 12&quot; attic blocks, then <strong>re-seat the cover</strong>.</p>
+          <p>Mark an <strong>8-7/8&quot; wide &times; 7-5/8&quot; deep</strong> ceiling rectangle (1/8&quot; play). Pre-drill slightly toward the outer 1x14 side boards and screw <strong>four 2x2 corner blocks</strong> (1-1/2&quot; tall &times; 1-1/2&quot; wide &times; <strong>1-3/4&quot; running out from wall tile</strong> so each stays 9/16&quot; clear of pipe) up into the 12&quot; attic blocks, then <strong>re-seat the cover</strong>.</p>
           <div class="g-decision"><strong>Field decision — Screw length (carpenter checks plaster):</strong> Plaster + lath <strong>1&quot; or less</strong> uses <strong>#10 &times; 3-1/2&quot;</strong> screws; <strong>1&quot; to 1-1/2&quot;</strong> uses <strong>#10 &times; 4&quot;</strong> screws (guarantees 3/4&quot;+ wood bite). Cut two <strong>7-5/8&quot;</strong> sides + one <strong>10-3/8&quot;</strong> front.</div>
         </div>
         <figure class="g-fig">{svg_p5_a2_true_scale()}<figcaption class="g-fig-cap"><span>Equal horizontal &amp; vertical scale</span><span>1:6 print (2&quot; to 1 ft)</span></figcaption></figure>

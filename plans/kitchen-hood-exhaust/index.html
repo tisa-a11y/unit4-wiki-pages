@@ -87,10 +87,17 @@
       flex-wrap: wrap;
       gap: 6px;
     }
-    #u4hBody .u4h-pill-group .u4h-pill {
-      min-height: 40px;
+    #u4hBody .u4h-pill-group .u4h-pill,
+    #u4hBody .u4h-enhanced-tablist > .u4h-clickable-tab {
+      min-height: 44px !important;
       padding: 6px 11px;
       font-size: 0.84rem;
+      touch-action: manipulation;
+    }
+    #u4hBody .u4h-tab-arrow {
+      width: 44px !important;
+      height: 44px !important;
+      min-height: 44px !important;
       touch-action: manipulation;
     }
     #u4hBody .u4h-ctrl-pills .u4h-pill,
@@ -222,7 +229,10 @@
     @media print {
       #u4hTopbar,
       .u4h-datum-strip,
+      .u4h-quiet-opts,
+      .u4h-tab-nav-shell,
       #u4hBody [role="tablist"],
+      .u4h-field-ctrl-box .u4h-info-title,
       .u4h-ctrl-group,
       .u4h-mobile-pager,
       #u4hSuppliesDrawer,
@@ -297,7 +307,6 @@
       /* Convert wide drawer tables into readable mobile cards (zero horizontal scroll) */
       #u4hBody details.u4h-card .u4b-table-wrap {
         overflow-x: visible !important;
-        padding-right: 52px;
       }
       #u4hBody details.u4h-card table.u4b-table,
       #u4hBody details.u4h-card table.u4b-table tbody {
@@ -338,6 +347,6 @@
   <script src="../vendor/u4-live-ai-widget.js?v=rev013"></script>
   <script src="../vendor/u4-zoom-pan.js?v=rev013"></script>
   <script src="../vendor/u4-pin-dragger.js?v=rev017"></script>
-  <script src="./hood-exhaust-app.js?v=rev020"></script>
+  <script src="./hood-exhaust-app.js?v=rev021"></script>
 </body>
 </html>
