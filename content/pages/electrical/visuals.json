@@ -1,5 +1,13 @@
 {
+  "lead": 0,
   "items": [
+    {
+      "img": "./wiki-images/2026-12-10_U4_electrical-master-floor-plan-E01_R14.png",
+      "en": "Whole-unit electrical master floor plan (Sheet E-01, Rev R14) — Stage 1 kitchen circuits 1–8 at Dining Subpanel and Stage 2 attic hops (circuits 11–14).",
+      "es": "Plano eléctrico maestro de toda la unidad (Hoja E-01, Rev R14) — Etapa 1 circuitos de cocina 1–8 en el Subtablero del comedor y Etapa 2 saltos por ático (circuitos 11–14).",
+      "ru": "Общий электроплан квартиры (Лист E-01, Rev R14) — Этап 1 линии кухни 1–8 в щитке столовой и Этап 2 трассы через чердак (линии 11–14).",
+      "uncropped": true
+    },
     {
       "img": "./wiki-images/2026-12-09_U4_dining-subpanel-breaker-list_EN.svg",
       "imgEs": "./wiki-images/2026-12-09_U4_dining-subpanel-breaker-list_ES.svg",
