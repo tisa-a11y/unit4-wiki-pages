@@ -42,9 +42,9 @@
       "electrical_box": {
         "id": "HD-1",
         "circuit": "HD",
-        "panel_space": 8,
+        "panel_space": 7,
         "amps": 15,
-        "breaker": "15A AFCI + Breaker Handle Lock-Off (BRN115AF + BRLW1)",
+        "breaker": "15A AFCI + Breaker Handle Lock-Off (Dining Subpanel Space #7, BRN115AF + BRLW1)",
         "box_type": "Flush 1-gang 2\"×3\" box set ~1\" proud for 1/2\" HardieBacker + tile (direct hardwire into Zephyr top wiring box)",
         "center_from_south_step_in": 33.0,
         "offset_from_cl_in": 2.25,
@@ -54,30 +54,32 @@
         "measure_boundary": "aff",
         "verified": "LOCKED",
         "supersedes": "Retired 4\"×4\" wall J-box at 100\" / 104\" above finished floor",
-        "source": "Zephyr Savona ZSA-E30AS Manual p. 3 + kitchen/SPEC.md (2026-11-20)"
+        "source": "Zephyr Savona ZSA-E30AS Manual p. 3 + kitchen/SPEC.md + Kitchen Electrical R14 [RUL-20261208-07]"
       },
       "source": "Zephyr Spec may08.0101 + Manual AUG06.0301",
       "vent_route": {
-        "selected": "dedicated_roof_discharge",
-        "status": "direction_selected_field_layout_pending",
-        "en": "Use the Savona's top outlet for a dedicated rigid-metal exhaust run through the attic to a roof cap. Keep the former left-chase kitchen duct separate. Record the post-raise gap, framing bay, straight lengths, fittings, roof covering and terminal clearances. The 6-in ceiling hole is reported drilled (owner report, Dec 4; position, diameter and clearances not verified); do not cut a second one. Resolve opening reuse versus a new roof opening, flashing, makeup-air applicability and permit/inspection requirements before any further cut or final connection. The painted rectangular ceiling box remains selected. Its color and dimensions are open.",
-        "es": "Desde la salida superior de la campana Savona, llevar un ducto exclusivo de metal rígido por el ático hasta una salida al exterior en la azotea. Mantener separado el ducto anterior del cajón izquierdo. Medir el espacio sobre el cubreducto después de subir la campana, el claro entre las vigas, los tramos rectos y las distancias a las aberturas y tomas de aire. Identificar la cubierta de la azotea y los codos necesarios. El hoyo de 6 pulg. en el plafón ya está hecho (reporte de la dueña, 4 dic; posición, diámetro y holguras sin verificar); no cortar otro. Antes de cualquier otro corte o de conectar, resolver si sirve una abertura existente o se necesita otra, el detalle de impermeabilización, el aire de reposición y los permisos e inspecciones aplicables. Ya se eligió la caja rectangular pintada junto al plafón. Faltan el color y las medidas.",
+        "selected": "straight_vertical_roof_discharge_zero_elbows",
+        "status": "straight_vertical_route_locked_verify_plumb_and_membrane",
+        "recorded_attic_clear_height_in": 66,
+        "net_straight_pipe_ft": "10-1/4 to 11-1/4 ft (130-3/4 in nominal)",
+        "buy_pipe_sticks": "3 x 5-ft sticks (15 ft total) of 6-in 26-ga smooth rigid galvanized pipe",
+        "elbows_allowed": 0,
+        "isolated_builder_plan_pdf": "plans/kitchen-hood-exhaust/builder-en.pdf",
+        "isolated_guided_plan_pdf": "plans/kitchen-hood-exhaust/guided-en.pdf",
+        "en": "Run a continuous straight-up 6\" smooth rigid galvanized steel pipe vertically from the Savona's top outlet through the existing 6\" ceiling hole (121-1/2\" AFF), straight across the recorded 66\" (5 ft 6 in) clear attic cavity, and out through a flashed 6\" metal roof cap with backdraft damper — no elbows. Keep the former left-chase kitchen duct completely separate. Net vertical pipe is 10-1/4 to 11-1/4 ft (buy 3 five-foot 26-gauge sticks = 15 ft, plus 2 couplings; ~41 of 100 equivalent ft including the 30-ft roof cap). Check plumb alignment through the drilled 6\" ceiling hole (do not cut a second ceiling hole) and match the flat-roof flashing to the existing membrane before cutting the single roof opening. The painted rectangular ceiling box closes the top cover gap; its color and taped post-raise height remain open.",
+        "es": "Llevar un tubo recto vertical continuo de acero galvanizado rígido liso de 6\" desde la salida superior de la Savona por el hoyo existente de 6\" en el plafón (121-1/2\" AFF), cruzando recto el ático registrado de 66\" (5 pies 6 pulg.) de altura libre, hasta una tapa metálica de azotea de 6\" con compuerta — sin codos. Mantener totalmente separado el ducto viejo del cajón izquierdo. El tramo recto neto mide 10-1/4 a 11-1/4 pies (comprar 3 tramos de 5 pies calibre 26 = 15 pies, más 2 coples; ~41 de 100 pies equivalentes contando 30 pies de la tapa). Verificar plomada por el hoyo de 6\" (no cortar otro hoyo en plafón) y tipo de membrana impermeable antes de abrir la azotea. La caja rectangular pintada cierra el espacio junto al plafón; faltan el color y la altura exacta.",
         "unknowns": [
           "post_raise_cover_to_ceiling_gap",
-          "attic_framing_bay_and_offsets",
-          "straight_run_length_and_fittings",
-          "roof_covering_slope_and_condition",
-          "opening_reuse_or_new_opening",
-          "roof_cap_and_flashing_detail",
-          "terminal_clearances",
-          "makeup_air_applicability",
-          "permit_and_inspection_path",
-          "enclosure_dimensions_and_color",
-          "existing_ceiling_hole_position_diameter_and_clearance"
+          "plumb_alignment_through_drilled_6in_ceiling_hole",
+          "exact_top_stick_trim_length",
+          "flat_roof_membrane_type_for_flashing_match",
+          "terminal_clearances_3ft_lot_10ft_intake",
+          "enclosure_paint_color_and_taped_height",
+          "old_left_chase_duct_diameter_and_cap"
         ],
-        "duct_run_basis": "Zephyr manual AUG06.0301 printed p. 1 (project file SHA-256 ca84927a): 6 in round rigid smooth metal; measured straight feet + 15 ft per 90° elbow + 9 ft per 45° elbow + 1 ft per 6 in to 3-1/4 x 10 transition + 5 ft per 3-1/4 x 10 to 6 in transition + 30 ft roof cap, within 100 equivalent ft. Every count must be entered (0 where none). Field total not measured.",
-        "source": "Tisa's Dec 4 instruction (vent the hood through the roof instead of the existing duct; update only the K-S4 hood-venting portion); Zephyr Savona ZSA-E30AS installation manual AUG06.0301 printed pp. 1-2 = project file kitchen/Zephyr-Savona-ZSA-E30AS-Installation-Manual.pdf (SHA-256 ca84927aa0f3694727f81fd408dc238efebd274ab096023b943ff54c03daee03; manual index id zephyr-zsa-e30as-install); spec sheet may08.0101 = kitchen/Zephyr-Savona-ZSA-E30AS-Spec-Sheet.pdf (SHA-256 8a82a9aaa057c0d87c5fe2f89876a26f1c406ced2c99075f8b2098d5ce36efe1); kitchen/SPEC.md",
-        "date": "2026-12-04"
+        "duct_run_basis": "Tisa Dec 9 straight-up zero-elbow ruling [RUL-20261209-01] + attic/SPEC.md recorded 66 in clear attic cavity + Zephyr manual AUG06.0301 printed p. 1 (SHA-256 ca84927a): 6 in round 26-ga smooth rigid galvanized steel straight up with 0 elbows (~11 ft straight + 0 ft elbows + 30 ft roof cap = ~41 of 100 equivalent ft max).",
+        "source": "Tisa's Dec 9 instruction [RUL-20261209-01] (straight up through the roof with zero elbows; isolated hood exhaust exit plan mandatory + interactive plan updated with this route only); attic/SPEC.md line 60 & hvac/SPEC.md line 53 (recorded 66 in / 5 ft 6 in clear attic cavity); Zephyr Savona ZSA-E30AS installation manual AUG06.0301 printed pp. 1-2 = kitchen/Zephyr-Savona-ZSA-E30AS-Installation-Manual.pdf (SHA-256 ca84927a); spec sheet may08.0101 = kitchen/Zephyr-Savona-ZSA-E30AS-Spec-Sheet.pdf (SHA-256 8a82a9aa); kitchen/SPEC.md",
+        "date": "2026-12-09"
       },
       "field_reports": [
         {
