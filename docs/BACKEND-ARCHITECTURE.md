@@ -1,6 +1,6 @@
 # Unit 4 Backend Architecture, Networking & Operational Runbook (Canonical)
 
-- **Updated 2026-12-09:** Documented the three-plan-type architecture (Builder Plan, Guided Plan, Interactive Plan) and Kitchen Electrical build/packet pipeline (§7.1), collapsible room Plans & Docs grouping and retired-plan handling (§7.2), language-following Print PDF routing and replaced-plan notices (§7.3), 9-gate publishing pipeline and non-blocking `main` test list (§7.4), gated on-demand specialist packs pending `master-library` PR #179 merge (§8.3), and standalone-clone `agy -p` execution & model-routing pointers (§9).
+- **Updated 2026-12-10:** Updated room-page & `#home` `Plans & Docs` grouping contract (§7.2) to Tisa's `2026-12-10` order (**`Interactive Plans` → `Guided Plans` → `Builder Plans` → `Reference`**), newest-first ISO date sorting (`u4SortDocsNewestFirst()`), and 3 distinct plan-type SVG icon/widget contracts (`unit4-c4f`); builds on the `2026-12-09` three-plan-type architecture and Kitchen Electrical build/packet pipeline (§7.1), language-following Print PDF routing and replaced-plan notices (§7.3), 9-gate publishing pipeline (§7.4), gated on-demand specialist packs (§8.3), and standalone-clone `agy -p` execution & model-routing pointers (§9).
 - **Backend, Ingress & Storage Owner:** `@ag-unit-4-backend` (`antigravity:conv:e32a9ccf`)
 - **Frontend & Style Counterpart:** `work-control/UNIT4-FRONTEND-STYLE-GUIDE.md` (`@ag-unit-4-wiki-frontend`, `antigravity:conv:0ed9bd5d`)
 - **Authority & Mandate:** Tisa Vo (`2026-11-20 PT`):
@@ -451,14 +451,15 @@ Every room plan set follows **three distinct plan types** from one shared set of
   4. Refresh the `wiki-pdfs/` menu copies (e.g., `wiki-pdfs/2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_{EN,ES}.pdf`, `wiki-pdfs/2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_{EN,ES}.pdf`, and Builder menu PDFs) from the newly built PDFs so room menu links and downloads match.
   5. `python3 tools/build.py` — compiles root `index.html` deterministically from `src/template.html` and `content/**`. **Never hand-edit root `index.html`.**
 
-### 7.2 Room Pages: Collapsible Plan Groups, Retired Plans & Packet Menu Suppression (`2026-12-09`, PR #35 & PR #37)
+### 7.2 Room Pages: Collapsible Plan Groups (`Interactive → Guided → Builder → Reference`), Newest-First Date Sort, 3 Plan-Type Widgets, Retired Plans & Packet Menu Suppression (Updated `2026-12-10`, `unit4-c4f`; supersedes `2026-12-09` PR #35/#37 Builder-first order)
 
-- **Grouped collapsible sections (`src/template.html` `docsBlock()`, built by `tools/build.py`):** Each room page's documents block (`#sec-docs`, titled **Plans & Docs** / `Planos y docs` / `Планы и документы` as of `c7bb210`) groups entries from `content/pages/<room>/documents.json` by `groupEn` / `groupEs` / `groupRu` into native `<details class="u4-doc-group" open>` sections in fixed order:
-  1. **Builder Plans** (`Planos de obra` / `Рабочие планы`)
-  2. **Guided Plans** (`Planos guiados` / `Пошаговые планы`)
-  3. **Interactive Plans** (`Planos interactivos` / `Интерактивные планы`)
-  4. **Reference** (`Documentos de referencia` / `Справочные материалы`)
-- **Default state & persistence:** Every `<details class="u4-doc-group" open>` starts expanded and displays its label and item count in `<summary>` (e.g., `Builder Plans (4)`). Folding a section persists for the current browser visit in `sessionStorage` under key `u4_docgrp:<room>:<group>`.
+- **Grouped collapsible sections (`src/template.html` `docsBlock()`, built by `tools/build.py`):** Each room page's documents block (`#sec-docs`, titled **Plans & Docs** / `Planos y docs` / `Планы и документы`) groups entries from `content/pages/<room>/documents.json` into native `<details class="u4-doc-group" open>` sections ordered strictly:
+  1. **Interactive Plans** (`Planos interactivos` / `Интерактивные планы`) — **top** (slate-teal touch-sliders control widget)
+  2. **Guided Plans** (`Planos guiados` / `Пошаговые планы`) — **second** (forest-sage step-checklist playbook widget)
+  3. **Builder Plans** (`Planos de obra` / `Рабочие планы`) — **third** (drafting-ochre architect set-square & dimension ruler widget)
+  4. **Reference** (`Documentos de referencia` / `Справочные материалы`) — **fourth** (neutral slate open-manual book widget, when present)
+- **Newest-first chronological sort (`u4SortDocsNewestFirst()`):** Every active entry in `content/pages/*/documents.json` (and `SIDEBAR_PLANS` in `#u4-home-plans-strip` on `#home`) carries an ISO `YYYY-MM-DD` `date` and renders **most recent first** inside its section, with its formatted date pill and plan-type badge inside the unified `<a>` plan card.
+- **Default state & persistence:** Every `<details class="u4-doc-group" open>` starts expanded and displays its plan-type icon badge, label, item count, and role pill in `<summary>` (e.g., `Interactive Plans (4)`). Folding a section persists for the current browser visit in `sessionStorage` under key `u4_docgrp:<room>:<group>`.
 - **Outdated plans off lists, files kept:** Retired/superseded plans are removed from `content/pages/*/documents.json` (eliminating `history` entries and the old History fold) while their underlying files remain untouched in the repository (zero file deletions).
 - **Packet menu suppression (`content/packets.json`):** Replaced packets were removed from `content/packets.json`, and every remaining entry carries `"inMenu": false` so room pages and the home menu no longer duplicate plans as separate Guides rows while keeping packet keys and search terms intact.
 
