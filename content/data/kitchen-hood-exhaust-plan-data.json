@@ -1,0 +1,632 @@
+{
+  "schema_version": "1.0.0",
+  "project": "1231 11th Avenue Unit 4, San Francisco, CA",
+  "room_id": "kitchen",
+  "plan_id": "kitchen-hood-exhaust",
+  "wall_id": "K-S4-HOOD-VENT",
+  "title_en": "Kitchen Hood Vent & Flat-Roof Penetration Plan (Steps 1–5)",
+  "title_es": "Ventilación de Campana y Salida por Azotea Plana (Pasos 1–5)",
+  "governing_spec": "kitchen/SPEC.md",
+  "companion_docs": [
+    "attic/SPEC.md",
+    "hvac/SPEC.md",
+    "plans/kitchen-hood-exhaust/guided-en.pdf",
+    "plans/kitchen-hood-exhaust/builder-en.pdf"
+  ],
+  "base_rev": "rev-20261209-hood-exhaust-r2",
+  "revision": "rev-20261209-hood-exhaust-r2",
+  "status": "PRE_CUT_HOLD_VERIFY_PLUMB_MEMBRANE_AND_OWNER_RELEASE",
+  "orientation": {
+    "north_angle_deg": 0,
+    "wall_cardinal": "WEST",
+    "facing": "west",
+    "left_edge": "south",
+    "right_edge": "north",
+    "left_corner_cardinal": "SOUTH",
+    "left_corner_label_en": "South Step Corner (0\" ref)",
+    "left_corner_label_es": "Esquina Sur (0\" ref)",
+    "right_corner_cardinal": "NORTH",
+    "right_corner_label_en": "North Wall Corner (66-1/4\")",
+    "right_corner_label_es": "Esquina Norte (66-1/4\")"
+  },
+  "dimensions": {
+    "wall_width_in": {
+      "value": 66.25,
+      "measure_boundary": "wall_to_wall",
+      "verified": "VERIFY_ON_SITE"
+    },
+    "hood_centerline_in": {
+      "value": 33.0,
+      "measure_boundary": "wall_to_wall",
+      "verified": "LOCKED"
+    },
+    "cooktop_aff_in": {
+      "value": 36.0,
+      "measure_boundary": "aff",
+      "verified": "LOCKED"
+    },
+    "hood_bottom_planned_aff_in": {
+      "value": 67.0,
+      "measure_boundary": "aff",
+      "verified": "LOCKED"
+    },
+    "hood_collar_aff_in": {
+      "value": 77.75,
+      "measure_boundary": "aff",
+      "verified": "LOCKED"
+    },
+    "hd1_box_station_in": {
+      "value": 35.25,
+      "measure_boundary": "wall_to_wall",
+      "verified": "FIELD_VERIFIED"
+    },
+    "hd1_box_aff_min_in": {
+      "value": 83.0,
+      "measure_boundary": "aff",
+      "verified": "FIELD_VERIFIED"
+    },
+    "kitchen_ceiling_aff_in": {
+      "value": 121.5,
+      "measure_boundary": "aff",
+      "verified": "FIELD_VERIFIED"
+    },
+    "attic_clear_height_in": {
+      "value": 66.0,
+      "measure_boundary": "wall_to_wall",
+      "verified": "FIELD_VERIFIED"
+    },
+    "flashing_cone_min_height_in": {
+      "value": 8.0,
+      "measure_boundary": "wall_to_wall",
+      "verified": "LOCKED"
+    },
+    "cap_discharge_clear_min_in": {
+      "value": 12.0,
+      "measure_boundary": "wall_to_wall",
+      "verified": "LOCKED"
+    },
+    "subfloor_allowance_in": {
+      "value": 0.75,
+      "measure_boundary": "subfloor",
+      "verified": "VERIFY_ON_SITE"
+    }
+  },
+  "appliances": {
+    "hood": {
+      "name": "Range Hood",
+      "model": "Zephyr Savona ZSA-E30AS",
+      "width_in": "29-7/8\"",
+      "nominal_width_in": "30\"",
+      "depth_in": "19-7/16\"",
+      "canopy_height_in": "10-3/4\"",
+      "chimney_width_in": "8-5/8\"",
+      "chimney_depth_in": "7-1/2\"",
+      "stock_cover_reach_aff_in": "110\" to 117\"",
+      "airflow_cfm": 685,
+      "outlet_in": "6\" round vertical top outlet only",
+      "power": "120 V, 60 Hz, 415 W max, hardwired on Dining Subpanel circuit 7 (15 A AFCI with breaker handle lock, white 14/2 cable)",
+      "install_manual_rel": "../../documents/manuals/Zephyr-ZSA-E30AS-Installation-Manual.pdf",
+      "spec_sheet_rel": "../../documents/manuals/Zephyr-ZSA-E30AS-Spec-Sheet.pdf"
+    },
+    "range": {
+      "name": "Gas Range",
+      "model": "Viking VGCC5304BSS",
+      "width_in": "30\"",
+      "cooktop_aff_in": "36\"",
+      "hood_clearance_above_cooktop_in": "30\" to 36\" (Viking installation manual page 11)",
+      "hood_bottom_aff_range_in": "66\" to 72\" (also capped at least 12\" below measured HD-1 cover plate bottom)",
+      "hood_bottom_planned_aff_in": "67\"",
+      "hood_bottom_planned_subfloor_in": "67-3/4\"",
+      "rear_trim": "1\" low island trim (full-height 1/2\" HardieBacker and tile on wall behind range)",
+      "install_manual_rel": "../../documents/manuals/Viking-VGCC5304BSS-Installation-Manual.pdf"
+    }
+  },
+  "status_sync": {
+    "status_now_watermark": "2026-12-08",
+    "status_now_sha256": "823a040af24b",
+    "status_now_sha256_12": "823a040af24b",
+    "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
+    "installed_on_site": [
+      "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
+      "Gap/cover card — checked off in Todoist Dec 2 (reported completion; completer not recorded).",
+      "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
+      "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
+      "John’s November 21 photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John…",
+      "Clear kitchen + full-L floor/wall staging (card checked off Dec 1, a valid human completion; current card state is on the card; the measurements still to record are in the Dec…",
+      "**Full kitchen fit verification (card checked off Dec 1, a valid human completion; current card state is on the card):** the fit measurements themselves are still to record (Dec…",
+      "John — labeled photo set for the latest mockup (full L; fridge return/corner and swings; sink/window datum; 6-inch versus 12-inch clear passage including countertop; uppers…",
+      "John — full measured floor/wall kitchen staging (both L runs, corner, cabinets/appliances, countertop/upper lines): checked off Dec 1, a valid human completion; current card…",
+      "John — nested staging-evidence task: checked off Dec 1, a valid human completion; current card state is on the card. Photos requested, not required",
+      "Earlier layout recorded from John's Magicplan; full restaging/review now required",
+      "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
+      "Range, hood, refrigerator and sink bought",
+      "Earlier markout reported November 5; superseded by the full staging/review requirement",
+      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card."
+    ],
+    "reported_installed": [
+      "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
+      "Gap/cover card — checked off in Todoist Dec 2 (reported completion; completer not recorded).",
+      "Tisa confirms Magicplan updated: South base 15→12 inches; East adjacent upper 36→30 inches; East drawer base 24→18 inches.",
+      "Decision recorded: pie-safe will be sealed/weatherproofed and covered over; no preserved shelves.",
+      "John’s November 21 photos and descriptions filed. Sketches and partial site photos do not complete full-layout verification.",
+      "Zephyr Savona ZSA-E30AS hood & Viking VGCC5304BSS range on site; initial West-wall hood blocking installed and whole hood temporarily mock-hung, secured, and raised by John…",
+      "Clear kitchen + full-L floor/wall staging (card checked off Dec 1, a valid human completion; current card state is on the card; the measurements still to record are in the Dec…",
+      "**Full kitchen fit verification (card checked off Dec 1, a valid human completion; current card state is on the card):** the fit measurements themselves are still to record (Dec…",
+      "John — labeled photo set for the latest mockup (full L; fridge return/corner and swings; sink/window datum; 6-inch versus 12-inch clear passage including countertop; uppers…",
+      "John — full measured floor/wall kitchen staging (both L runs, corner, cabinets/appliances, countertop/upper lines): checked off Dec 1, a valid human completion; current card…",
+      "John — nested staging-evidence task: checked off Dec 1, a valid human completion; current card state is on the card. Photos requested, not required",
+      "Earlier layout recorded from John's Magicplan; full restaging/review now required",
+      "Old pie-safe removal previously reported; former shelf-retention direction superseded November 22 (seal and cover over)",
+      "Range, hood, refrigerator and sink bought",
+      "Earlier markout reported November 5; superseded by the full staging/review requirement",
+      "Sink datum and plumbing card — checked off Dec 1, a valid human completion; current card state is on the card."
+    ],
+    "verified_installed": [],
+    "verified_installed_semantics": "evidence_verified_v2",
+    "active_hold_index": [
+      {
+        "id": "ks4-close-in-after-rough-in-6j4MfhQpv35CcJC7",
+        "text": "Close zero walls until rough-in and open-wall tape-measure checks are complete; verification photos are requested, not required.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "ks4-hood-gap-duct-6j4P6JjqHqhcV6Q7",
+        "text": "Kitchen West & Whole-Unit Rough-In Gate: reconcile the full-L kitchen floor/wall mockup ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and record the actual post-raise Zephyr ZSA-E30AS assembled-cover-to-finished-ceiling gap, the dedicated roof-vent route (attic path, roof covering, terminal position) and enclosure dimensions before any further enclosure, ceiling or roof cut (the 6-in ceiling hole is reported drilled; do not cut a second one), making the final duct connection, or closing walls. The gap/fit card [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) was checked off Dec 2 (reported completion; no measurement on record). See STATUS-NOW.md for the active sequence.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "ks4-subpanel-east-wall-6hvRcQ4XC9mr56g7",
+        "text": "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-west-ks4-plan-data.json"
+        ],
+        "translations": [
+          "es"
+        ]
+      },
+      {
+        "id": "hold:kitchen:5d9497a1",
+        "text": "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-cabinet-schedule.json",
+          "plan:kitchen/kitchen-electrical-plan-data.json",
+          "plan:kitchen/kitchen-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-cabinet-schedule.json",
+          "kitchen/kitchen-electrical-plan-data.json",
+          "kitchen/kitchen-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:2806378d",
+        "text": "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-cabinet-schedule.json",
+          "plan:kitchen/kitchen-electrical-plan-data.json",
+          "plan:kitchen/kitchen-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-cabinet-schedule.json",
+          "kitchen/kitchen-electrical-plan-data.json",
+          "kitchen/kitchen-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:eff4f12b",
+        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+        "source": "plan_top_level",
+        "provenance": [
+          "plan:kitchen/kitchen-cabinet-schedule.json",
+          "plan:kitchen/kitchen-electrical-plan-data.json",
+          "plan:kitchen/kitchen-plan-data.json"
+        ],
+        "plan_ids": [
+          "kitchen/kitchen-cabinet-schedule.json",
+          "kitchen/kitchen-electrical-plan-data.json",
+          "kitchen/kitchen-plan-data.json"
+        ]
+      },
+      {
+        "id": "hold:kitchen:5c1de06c",
+        "text": "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      },
+      {
+        "id": "hold:kitchen:4a29eb94",
+        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+        "source": "spec",
+        "provenance": [
+          "spec"
+        ]
+      }
+    ],
+    "active_holds": [
+      "Close zero walls until rough-in and open-wall tape-measure checks are complete; verification photos are requested, not required.",
+      "Kitchen West & Whole-Unit Rough-In Gate: reconcile the full-L kitchen floor/wall mockup ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and record the actual post-raise Zephyr ZSA-E30AS assembled-cover-to-finished-ceiling gap, the dedicated roof-vent route (attic path, roof covering, terminal position) and enclosure dimensions before any further enclosure, ceiling or roof cut (the 6-in ceiling hole is reported drilled; do not cut a second one), making the final duct connection, or closing walls. The gap/fit card [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) was checked off Dec 2 (reported completion; no measurement on record). See STATUS-NOW.md for the active sequence.",
+      "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel.",
+      "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
+      "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
+      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+      "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
+      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
+    ],
+    "active_holds_count": 8,
+    "pending_triage_count": 1,
+    "pending_triage_notes": [
+      {
+        "item_id": "2026-12-07_1723_AG-PM_RUL-20261207-09-Smoke-Detector-Existing-Wiring-Receipt",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Owner Ruling (2026-12-07 17:18:54 PT, antigravity:conv:3b859310):** \"we'll just re-use the current wiring for the smoke detector and a 10 year batterly life one.",
+        "mtime": "2026-12-08T01:24:43+00:00"
+      }
+    ],
+    "untriaged_session_count": 0,
+    "governing_spec": "kitchen/SPEC.md",
+    "spec_sha256_12": "ac49a3975bbc",
+    "source_generation": "65538149981cb2ea"
+  },
+  "active_holds": [
+    {
+      "id": "ks4-close-in-after-rough-in-6j4MfhQpv35CcJC7",
+      "status": "ACTIVE_HOLD",
+      "en": "Close zero walls until rough-in and open-wall tape-measure checks are complete; verification photos are requested, not required.",
+      "es": "No cerrar ninguna pared hasta terminar la instalación en bruto (rough-in) y las revisiones con cinta métrica con la pared abierta; se piden fotos de verificación, no son obligatorias."
+    },
+    {
+      "id": "ks4-hood-gap-duct-6j4P6JjqHqhcV6Q7",
+      "status": "ACTIVE_HOLD",
+      "en": "Kitchen West & Whole-Unit Rough-In Gate: reconcile the full-L kitchen floor/wall mockup ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) and record the actual post-raise Zephyr ZSA-E30AS assembled-cover-to-finished-ceiling gap, the dedicated roof-vent route (attic path, roof covering, terminal position) and enclosure dimensions before any further enclosure, ceiling or roof cut (the 6-in ceiling hole is reported drilled; do not cut a second one), making the final duct connection, or closing walls. The gap/fit card [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) was checked off Dec 2 (reported completion; no measurement on record). See STATUS-NOW.md for the active sequence.",
+      "es": "Punto de control de instalación en bruto (rough-in) de la Cocina Oeste y de toda la unidad: conciliar la maqueta completa en L del piso y las paredes de la cocina ([6j3hQfxHXHJhWgG7](https://app.todoist.com/app/task/6j3hQfxHXHJhWgG7)) y registrar la separación real, después de subirla, entre la cubierta ensamblada de la Zephyr ZSA-E30AS y el plafón terminado, la ruta del ducto exclusivo hacia la azotea (paso por el ático, cubierta, posición de la salida) y las medidas del encierro antes de cualquier otro corte del encierro, el plafón o la azotea (el hoyo de 6 pulg. en el plafón ya está hecho, reportado; no cortar otro), hacer la conexión final del ducto o cerrar paredes. La tarjeta de separación y ajuste [6j4P6JjqHqhcV6Q7](https://app.todoist.com/app/task/6j4P6JjqHqhcV6Q7) se marcó como hecha el 2 de diciembre (terminación reportada; no hay medida registrada). Ver STATUS-NOW.md para la secuencia activa."
+    },
+    {
+      "id": "ks4-subpanel-east-wall-6hvRcQ4XC9mr56g7",
+      "status": "ACTIVE_HOLD",
+      "en": "Dining Subpanel side-entry notches and East-wall closure remain ON HOLD ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); protect 13\"–27.5\" N × 53\"–121.5\" AFF with continuous 1/16\" steel plates and route zero cables behind the subpanel.",
+      "es": "Las muescas de entrada lateral del Subpanel del Comedor y el cierre de la pared Este siguen EN ESPERA ([6hvRcQ4XC9mr56g7](https://app.todoist.com/app/task/6hvRcQ4XC9mr56g7)); proteger 13\"–27.5\" N × 53\"–121.5\" AFF (sobre el piso terminado) con placas de acero continuas de 1/16\" y no pasar ningún cable detrás del subpanel."
+    }
+  ],
+  "options": {
+    "materials_to_buy": [
+      {
+        "item": "6\" x 5-ft smooth rigid galvanized steel round duct pipe",
+        "spec": "26-gauge snap-lock straight round pipe, smooth interior (crimped male ends point down toward hood)",
+        "net_needed": "11-1/3 ft to 12-1/3 ft straight vertical span (kitchen + joists + 66\" attic + rafters + 15\" above-roof riser)",
+        "buy_qty": "3 sticks of 5 ft (15 ft; 14 ft 9 in usable)",
+        "step_nums": [
+          3
+        ],
+        "note": "Two 5-ft sticks give only 10 ft; trim the top stick after sliding the tall roof flashing cone down."
+      },
+      {
+        "item": "6\" galvanized round crimped duct couplings",
+        "spec": "26-gauge galvanized steel male-crimped connector sleeves (1-1/2\" overlap each side)",
+        "net_needed": "Up to 2 joints (needed if a trimmed pipe section loses its factory crimp)",
+        "buy_qty": "2 couplings",
+        "step_nums": [
+          3
+        ],
+        "note": "Factory 5-ft sticks slip together directly; keep 2 couplings on hand for trimmed cut ends."
+      },
+      {
+        "item": "8\" to 12\" tall-cone flat-roof pipe flashing jack + compatible roofing sealant",
+        "spec": "Low-slope flat-roof tall-cone flashing (at least 8\" vertical flashing height per NRCA) matched to roof membrane + compatible roof cement/sealant",
+        "net_needed": "1 flat-roof penetration flashing assembly",
+        "buy_qty": "1 tall-cone flat-roof flashing + 2 tubes roof sealant",
+        "step_nums": [
+          2,
+          4
+        ],
+        "note": "Check flat-roof membrane first (SBS modified bitumen, built-up tar/gravel, or TPO/PVC/EPDM); licensed roofer flashes into membrane."
+      },
+      {
+        "item": "6\" galvanized storm collar + raised 6\" metal gooseneck / high-throat damper cap",
+        "spec": "6\" clamping storm collar + heavy-metal 6\" gooseneck or high-throat exhaust cap (685 CFM rated, gravity/spring backdraft damper + pest screen, 12\"-18\" discharge above roof)",
+        "net_needed": "1 storm collar + 1 raised flat-roof exhaust cap (18\"-24\" total cap height)",
+        "buy_qty": "1 storm collar + 1 raised 6\" gooseneck damper cap",
+        "step_nums": [
+          4
+        ],
+        "note": "Never use a squat 3\"-5\" shingle cap or plastic cap on a flat roof; counts as 30 equivalent ft."
+      },
+      {
+        "item": "UL 181 rigid aluminum foil tape + UL 181 water-based duct mastic",
+        "spec": "UL 181A-P / UL 181B-FX listed 2-1/2\" to 3\" foil tape + water-based fiber-reinforced UL 181 duct mastic",
+        "net_needed": "All 3 lengthwise snap-lock seams and all round slip joints",
+        "buy_qty": "1 roll UL 181 foil tape + 1 quart tub duct mastic",
+        "step_nums": [
+          3
+        ],
+        "note": "Seal every seam airtight after driving short 1/2\" sheet-metal screws; never use cloth duct tape."
+      },
+      {
+        "item": "Galvanized hanger strap & duct/framing screws",
+        "spec": "1-1/2\" wide 26-gauge perforated galvanized strap + #8 x 1/2\" self-tapping pan-head sheet-metal screws + #10 x 1-1/2\" wood screws",
+        "net_needed": "2 attic brace points (ceiling joist + roof rafter sides) + 3 short 1/2\" screws per joint",
+        "buy_qty": "1 roll (25 ft) strap + 1 box #8 x 1/2\" screws + 1 box #10 x 1-1/2\" wood screws",
+        "step_nums": [
+          3,
+          4
+        ],
+        "note": "Keep 1/2\" collar screws clear of hood damper flaps; drive wood screws into joist and rafter sides only, never into the roof deck."
+      },
+      {
+        "item": "Fireblock penetration caulk + 6\" sheet-metal ceiling trim ring",
+        "spec": "ASTM E814 / UL 1479 listed red fireblock sealant + 6\" galvanized split/round ceiling trim collar",
+        "net_needed": "Annular perimeter around 6\" pipe at 121-1/2\" kitchen ceiling",
+        "buy_qty": "2 tubes (10 oz) fireblock caulk + 1 ceiling trim ring",
+        "step_nums": [
+          5
+        ],
+        "note": "Seals the ceiling penetration fire- and draft-tight before closing the top wood ceiling box."
+      },
+      {
+        "item": "3-sided painted wood ceiling box lumber, cleats & finish supplies",
+        "spec": "1x12 primed solid pine (3/4\" thick) + 2x2 wood cleats (plus 2x4 attic backer if joists miss) + #10 x 3\" wood screws + 18-gauge x 1-1/2\" finish brads + spackle, paintable acrylic caulk & 100% silicone",
+        "net_needed": "3-sided U-collar (front + two side returns to tiled wall) across 4-1/2\" to 11-1/2\" top cover gap",
+        "buy_qty": "1 board 1x12 x 6-ft pine + 1 stick 2x2 x 8-ft + #10 x 3\" screws + 18-gauge x 1-1/2\" brads + 1 tube paintable caulk + 1 tube 100% silicone",
+        "step_nums": [
+          5
+        ],
+        "note": "Cut after measuring post-raise gap; paintable caulk at ceiling, 100% silicone at wall tile. Paint color is an open owner choice."
+      }
+    ],
+    "equipment_and_tools": [
+      {
+        "tool": "Plumb bob with string (or vertical cross-line laser) & 25-ft tape measure",
+        "purpose": "Drop true vertical center from existing 6\" ceiling hole to 33\" hood collar and up across 66\" attic to roof deck.",
+        "step_nums": [
+          1,
+          5
+        ]
+      },
+      {
+        "tool": "8-ft fiberglass step ladder, attic walk-board/kneepads & LED headlamp",
+        "purpose": "Reach 121-1/2\" kitchen ceiling safely and work across ceiling joists inside the 66\" attic.",
+        "step_nums": [
+          1,
+          2,
+          3,
+          5
+        ]
+      },
+      {
+        "tool": "Hole saw or reciprocating saw (wood/bi-metal blade) & drill with locator pilot bit",
+        "purpose": "Send locator pin up at plumb mark and cut clean 6-1/2\" round roof opening between rafters.",
+        "step_nums": [
+          2
+        ]
+      },
+      {
+        "tool": "Roofing trowel, membrane cleaner/primer, utility knife & roofer's heat/torch gear",
+        "purpose": "Clean flat-roof surface and bond the 8\"-12\" tall-cone flashing flange watertight into the roof membrane.",
+        "step_nums": [
+          2,
+          4
+        ]
+      },
+      {
+        "tool": "Left/right aviation tin snips & 5-blade sheet-metal pipe crimper",
+        "purpose": "Trim top 5-ft 26-gauge galvanized pipe stick square to raised cap throat height and crimp cut end.",
+        "step_nums": [
+          3,
+          4
+        ]
+      },
+      {
+        "tool": "Impact driver / drill with 1/4\" hex nut-driver bit",
+        "purpose": "Drive #8 x 1/2\" sheet-metal joint screws, #10 x 1-1/2\" attic strap screws, and #10 x 3\" ceiling-cleat screws.",
+        "step_nums": [
+          1,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "tool": "Foil-tape plastic squeegee, 2\" disposable mastic brush & 10-oz caulk gun",
+        "purpose": "Burnish UL 181 foil tape flat, brush UL 181 mastic on duct seams, and gun roof sealant, fireblock, caulk, and silicone.",
+        "step_nums": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "tool": "Miter saw, 18-gauge brad nailer (or trim driver), sanding sponge & angled paintbrush",
+        "purpose": "Cut, assemble, fill, sand, prime, and paint the 3-sided 1x12 rectangular ceiling collar box.",
+        "step_nums": [
+          5
+        ]
+      },
+      {
+        "tool": "Cut-resistant sheet-metal gloves, safety glasses & N95 dust mask",
+        "purpose": "Protect hands from 26-gauge galvanized cut edges and eyes/lungs during overhead ceiling and roof cutting.",
+        "step_nums": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ],
+    "already_on_site": [
+      {
+        "item": "Zephyr Savona ZSA-E30AS 30\" stainless range hood",
+        "state": "Owned and on site (mock-hung earlier; remove for full-height wall tile, then final-hang using Zephyr wood-mounting hardware)",
+        "check": "Confirm factory 6\" top starting collar and two internal damper flaps are intact and swing freely."
+      },
+      {
+        "item": "Hood 1-gang hardwire box HD-1 (83\" to 86\" AFF, Dining Subpanel circuit 7)",
+        "state": "Confirmed roughed-in on site on West wall; white 14/2 cable stock on site",
+        "check": "Measure exact installed box bottom before final hood hang; connect 90-degree flex whip into hood top box BEFORE setting 6\" pipe."
+      },
+      {
+        "item": "Upper 2x6 and lower 2x10 solid wood hood backing",
+        "state": "Installed in West wall framing behind 1/2\" HardieBacker",
+        "check": "Confirm 8\" to 10\" center duct bay around 33\" centerline stays clear up to the 121-1/2\" ceiling hole."
+      },
+      {
+        "item": "Old left-chase former kitchen duct (keep disconnected — hold cap purchase)",
+        "state": "Disconnected legacy duct in south/left chase",
+        "check": "Trace endpoints and measure old duct diameter first before buying an end cap."
+      }
+    ],
+    "field_decisions": [
+      {
+        "decision": "Final hood bottom height",
+        "allowed_range": "66\" to 70\"-72\" above finished floor (67\" planned; add 3/4\" off bare subfloor)",
+        "governing_source": "Viking manual page 11 (30\"-36\" above 36\" cooktop) and at least 12\" below HD-1 cover plate",
+        "action": "Measure HD-1 box bottom before drilling hood mounting holes; connect Circuit 7 whip before setting 6\" pipe."
+      },
+      {
+        "decision": "Roof rafter or obstacle on plumb line",
+        "allowed_range": "Clear vertical bay between rafters (6-1/2\" round cut); at least 3 ft lot/window and 10 ft air intake",
+        "governing_source": "2025 California Mechanical Code Section 502 & SF Mechanical Code Section 504 setbacks; no elbows",
+        "action": "If a roof rafter sits directly on the 33\" plumb mark, stop and ask the owner before framing a header-off."
+      },
+      {
+        "decision": "Flat-roof membrane flashing match",
+        "allowed_range": "Tall-cone flat-roof jack (at least 8\" vertical height) matched to existing membrane",
+        "governing_source": "NRCA Low-Slope Roofing Manual (minimum 8\" vertical base flashing; 12\"-18\" discharge clear height)",
+        "action": "Modified bitumen uses torch/self-adhered SBS target; Built-up uses mastic + fabric plies; TPO/PVC/EPDM uses heat-welded flange or EPDM curb boot."
+      },
+      {
+        "decision": "3-sided ceiling box cut height",
+        "allowed_range": "4-1/2\" to 11-1/2\" tall (3-sided U-collar returning to tiled wall)",
+        "governing_source": "Measured gap from raised 8-5/8\" by 7-1/2\" stainless cover top to 121-1/2\" ceiling",
+        "action": "Cut 1x12 primed pine only after hood hangs at final height and upper stainless cover is raised."
+      }
+    ],
+    "open_items": [
+      {
+        "title": "OPEN — Makeup-air check (685 CFM hood + 80% AFUE Category I attic gas furnace & gas range, California Mechanical Code Chapter 7)",
+        "detail": "Recommended first step: at HVAC commissioning, run a worst-case furnace draft/spillage check with the hood on High (685 CFM) and exterior doors/windows closed; add dedicated passive or interlocked makeup air if depressurization exceeds appliance draft limits."
+      },
+      {
+        "title": "OPEN — 3-sided ceiling box paint color & sheen",
+        "detail": "3-sided 1x12 primed pine ceiling collar is locked; ask owner for exact kitchen ceiling/wall paint shade and sheen before topcoating."
+      },
+      {
+        "title": "OPEN — Old left-chase duct cap",
+        "detail": "Keep old left-chase duct completely separate; trace endpoints and measure diameter before buying an end cap."
+      }
+    ],
+    "dimension_chains": [
+      {
+        "id": "west_range_wall_horizontal",
+        "wall": "west",
+        "facing": "west",
+        "left_edge": "south",
+        "right_edge": "north",
+        "measure_boundary": "wall_to_wall",
+        "overall_in": 66.25,
+        "segments": [
+          {
+            "label": "South base cabinet",
+            "length_in": 18.0
+          },
+          {
+            "label": "30-in Viking range & Zephyr hood bay",
+            "length_in": 30.0
+          },
+          {
+            "label": "North base cabinet",
+            "length_in": 18.0
+          },
+          {
+            "label": "Field scribe allowance",
+            "length_in": 0.25
+          }
+        ]
+      },
+      {
+        "id": "hood_exhaust_vertical_kitchen",
+        "wall": "west",
+        "facing": "west",
+        "left_edge": "south",
+        "right_edge": "north",
+        "measure_boundary": "aff",
+        "overall_in": 121.5,
+        "segments": [
+          {
+            "label": "Floor to cooktop",
+            "length_in": 36.0
+          },
+          {
+            "label": "Cooktop to planned hood bottom",
+            "length_in": 31.0
+          },
+          {
+            "label": "Zephyr hood canopy height",
+            "length_in": 10.75
+          },
+          {
+            "label": "Kitchen 6-in vertical pipe rise to ceiling",
+            "length_in": 43.75
+          }
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "id": "duct-6in-straight-vertical-roof",
+        "kind": "duct",
+        "spec": "6-in 26-gauge smooth rigid galvanized steel round pipe, 0 elbows (3 x 5-ft sticks)",
+        "waypoints": [
+          {
+            "x_in": 33.0,
+            "y_in": 77.75
+          },
+          {
+            "x_in": 33.0,
+            "y_in": 121.5
+          },
+          {
+            "x_in": 33.0,
+            "y_in": 196.5
+          },
+          {
+            "x_in": 33.0,
+            "y_in": 221.5
+          }
+        ]
+      }
+    ]
+  }
+}

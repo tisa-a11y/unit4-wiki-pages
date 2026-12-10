@@ -35,6 +35,10 @@
       apiSlug: "kitchen-west-ks4",
       localUrls: ["../../content/data/kitchen-west-ks4-plan-data.json"]
     },
+    "kitchen-hood-exhaust": {
+      apiSlug: "kitchen-hood-exhaust",
+      localUrls: ["../../content/data/kitchen-hood-exhaust-plan-data.json"]
+    },
     "bathroom-tile": {
       apiSlug: "bathroom",
       localUrls: ["../../content/data/bathroom-plan-data.json"]
@@ -150,6 +154,21 @@
       labelEn: "Kitchen West Range & Hood Wall",
       labelEs: "Cocina: Muro de Estufa y Campana",
       labelRu: "Кухня: Западная стена плиты и вытяжки",
+      group: "kitchen"
+    },
+    {
+      id: "kitchen-hood-exhaust",
+      rel: "../kitchen-hood-exhaust/index.html",
+      roomHash: "kitchen-oven-range",
+      roomEn: "Kitchen",
+      roomEs: "Cocina",
+      roomRu: "Кухня",
+      shortEn: "Hood Vent & Roof",
+      shortEs: "Ducto y Azotea",
+      shortRu: "Вытяжка и крыша",
+      labelEn: "Kitchen Hood Vent & Flat-Roof Penetration Plan",
+      labelEs: "Cocina: Ventilación de Campana y Salida por Azotea Plana",
+      labelRu: "Кухня: Вытяжка и проход плоской крыши",
       group: "kitchen"
     },
     {

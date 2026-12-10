@@ -61,7 +61,7 @@
         "selected": "straight_vertical_roof_discharge_zero_elbows",
         "status": "straight_vertical_route_locked_verify_plumb_and_membrane",
         "recorded_attic_clear_height_in": 66,
-        "net_straight_pipe_ft": "10-1/4 to 11-1/4 ft (130-3/4 in nominal)",
+        "net_straight_pipe_ft": "11-1/3 to 12-1/3 ft (143-3/4 in nominal including 15 in above-roof riser)",
         "buy_pipe_sticks": "3 x 5-ft sticks (15 ft total) of 6-in 26-ga smooth rigid galvanized pipe",
         "elbows_allowed": 0,
         "isolated_builder_plan_pdf": "plans/kitchen-hood-exhaust/builder-en.pdf",
@@ -77,9 +77,11 @@
           "enclosure_paint_color_and_taped_height",
           "old_left_chase_duct_diameter_and_cap"
         ],
-        "duct_run_basis": "Tisa Dec 9 straight-up zero-elbow ruling [RUL-20261209-01] + attic/SPEC.md recorded 66 in clear attic cavity + Zephyr manual AUG06.0301 printed p. 1 (SHA-256 ca84927a): 6 in round 26-ga smooth rigid galvanized steel straight up with 0 elbows (~11 ft straight + 0 ft elbows + 30 ft roof cap = ~41 of 100 equivalent ft max).",
+        "duct_run_basis": "Tisa Dec 9 straight-up zero-elbow & flat-roof tall-cap rulings [RUL-20261209-04, -05, -06] + attic/SPEC.md recorded 66 in clear attic cavity + NRCA >= 8 in flat-roof flashing + Zephyr manual AUG06.0301 p. 1: 6 in round 26-ga smooth rigid galvanized steel straight up with 0 elbows (~12 ft straight + 0 ft elbows + 30 ft roof cap = ~42 of 100 equivalent ft max).",
         "source": "Tisa's Dec 9 instruction [RUL-20261209-01] (straight up through the roof with zero elbows; isolated hood exhaust exit plan mandatory + interactive plan updated with this route only); attic/SPEC.md line 60 & hvac/SPEC.md line 53 (recorded 66 in / 5 ft 6 in clear attic cavity); Zephyr Savona ZSA-E30AS installation manual AUG06.0301 printed pp. 1-2 = kitchen/Zephyr-Savona-ZSA-E30AS-Installation-Manual.pdf (SHA-256 ca84927a); spec sheet may08.0101 = kitchen/Zephyr-Savona-ZSA-E30AS-Spec-Sheet.pdf (SHA-256 8a82a9aa); kitchen/SPEC.md",
-        "date": "2026-12-09"
+        "date": "2026-12-09",
+        "flashing_and_cap": "8 to 12 in tall-cone flat-roof pipe flashing jack (NRCA >= 8 in vertical flashing) + 6 in storm collar + raised 6 in metal gooseneck / high-throat damper cap (12 to 18 in clear discharge opening above flat roof)",
+        "isolated_interactive_plan": "plans/kitchen-hood-exhaust/index.html"
       },
       "field_reports": [
         {
@@ -427,9 +429,9 @@
     "source_generation": "d1cd7a0681a398eb"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 18:17 PT",
-    "status_now_sha256": "33aea4c8bd79",
-    "status_now_sha256_12": "33aea4c8bd79",
+    "status_now_watermark": "2026-12-08",
+    "status_now_sha256": "823a040af24b",
+    "status_now_sha256_12": "823a040af24b",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
@@ -566,14 +568,6 @@
         ]
       },
       {
-        "id": "hold:kitchen:ea3073f7",
-        "text": "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
-        "source": "spec",
-        "provenance": [
-          "spec"
-        ]
-      },
-      {
         "id": "hold:kitchen:4a29eb94",
         "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
         "source": "spec",
@@ -590,10 +584,9 @@
       "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
       "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
-      "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
-    "active_holds_count": 9,
+    "active_holds_count": 8,
     "pending_triage_count": 1,
     "pending_triage_notes": [
       {
@@ -611,8 +604,8 @@
     ],
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
-    "spec_sha256_12": "0328660a3ed2",
-    "source_generation": "d1cd7a0681a398eb"
+    "spec_sha256_12": "ac49a3975bbc",
+    "source_generation": "65538149981cb2ea"
   },
   "active_holds": [
     {
