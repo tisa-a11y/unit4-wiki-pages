@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 978" width="680" height="978" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Dining Subpanel · breakers 1 to 20">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 1012" width="680" height="1012" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Dining Subpanel · breakers 1 to 20">
   <title>Dining Subpanel · breakers 1 to 20</title>
-  <rect x="0" y="0" width="680" height="978" rx="14" fill="#fffefa" stroke="#b6c9c5" stroke-width="2"/>
+  <rect x="0" y="0" width="680" height="1012" rx="14" fill="#fffefa" stroke="#b6c9c5" stroke-width="2"/>
   <text x="24" y="44" font-size="27" font-weight="700" fill="#172d2c">Dining Subpanel · breakers 1 to 20</text>
   <text x="24" y="72" font-size="16.5" fill="#465c5a">Updated 9 Dec 2026 · Panel layout: Kitchen Electrical R14, Part 1</text>
   <rect x="16" y="104" width="648" height="314" rx="10" fill="#e3f1ee" stroke="#116e66" stroke-width="2"/>
@@ -51,19 +51,22 @@
   <rect x="30" y="697" width="34" height="28" rx="14" fill="#8a4b1f" stroke="#8a4b1f" stroke-width="2"/>
   <text x="47.0" y="717" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">14</text>
   <text x="78" y="718" font-size="19" fill="#172d2c">Laundry-closet outlet</text>
-  <rect x="16" y="748" width="648" height="178" rx="10" fill="#ffffff" stroke="#6b7a78" stroke-width="2" stroke-dasharray="7 5"/>
-  <text x="30" y="773" font-size="17" font-weight="700" fill="#6b7a78">Spares and conduits</text>
-  <rect x="30" y="787" width="91" height="28" rx="14" fill="#ffffff" stroke="#6b7a78" stroke-width="2"/>
-  <text x="75.5" y="807" font-size="16" font-weight="700" fill="#6b7a78" text-anchor="middle">15–20</text>
-  <text x="135" y="808" font-size="19" fill="#172d2c">Six spares, together at the bottom</text>
-  <rect x="30" y="821" width="91" height="28" rx="14" fill="#ffffff" stroke="#6b7a78" stroke-width="2"/>
-  <text x="75.5" y="841" font-size="16" font-weight="700" fill="#6b7a78" text-anchor="middle">EMT</text>
-  <text x="135" y="842" font-size="19" fill="#172d2c">Four 1 in EMT to the attic · exact layout still open</text>
-  <rect x="30" y="855" width="91" height="28" rx="14" fill="#ffffff" stroke="#6b7a78" stroke-width="2"/>
-  <text x="75.5" y="875" font-size="16" font-weight="700" fill="#6b7a78" text-anchor="middle">11–14</text>
-  <text x="135" y="876" font-size="19" fill="#172d2c">Later: THHN together in one conduit, to one box</text>
-  <rect x="30" y="889" width="91" height="28" rx="14" fill="#ffffff" stroke="#6b7a78" stroke-width="2"/>
-  <text x="75.5" y="909" font-size="16" font-weight="700" fill="#6b7a78" text-anchor="middle">3 empty</text>
-  <text x="135" y="910" font-size="19" fill="#172d2c">Three stay empty for future cables, like the range</text>
-  <text x="24" y="956" font-size="15.5" fill="#465c5a">A list, not a drawing. Where each cable leaves the panel: Part 1.</text>
+  <rect x="16" y="748" width="648" height="212" rx="10" fill="#ffffff" stroke="#6b7a78" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="30" y="773" font-size="17" font-weight="700" fill="#6b7a78">Spares · conduits A to D, each to its own metal box</text>
+  <rect x="30" y="787" width="73" height="28" rx="14" fill="#ffffff" stroke="#6b7a78" stroke-width="2"/>
+  <text x="66.5" y="807" font-size="16" font-weight="700" fill="#6b7a78" text-anchor="middle">15–20</text>
+  <text x="117" y="808" font-size="19" fill="#172d2c">Six spares, together at the bottom</text>
+  <rect x="30" y="821" width="73" height="28" rx="14" fill="#ffffff" stroke="#6b7a78" stroke-width="2"/>
+  <text x="66.5" y="841" font-size="16" font-weight="700" fill="#6b7a78" text-anchor="middle">A</text>
+  <text x="117" y="842" font-size="19" fill="#172d2c">1 in EMT, south side with a bend · later 11–14</text>
+  <rect x="30" y="855" width="73" height="28" rx="14" fill="#ffffff" stroke="#6b7a78" stroke-width="2"/>
+  <text x="66.5" y="875" font-size="16" font-weight="700" fill="#6b7a78" text-anchor="middle">B</text>
+  <text x="117" y="876" font-size="19" fill="#172d2c">1-1/4 in EMT, top center · empty, future range</text>
+  <rect x="30" y="889" width="73" height="28" rx="14" fill="#ffffff" stroke="#6b7a78" stroke-width="2"/>
+  <text x="66.5" y="909" font-size="16" font-weight="700" fill="#6b7a78" text-anchor="middle">C</text>
+  <text x="117" y="910" font-size="19" fill="#172d2c">1-1/4 in EMT, top · empty spare</text>
+  <rect x="30" y="923" width="73" height="28" rx="14" fill="#ffffff" stroke="#6b7a78" stroke-width="2"/>
+  <text x="66.5" y="943" font-size="16" font-weight="700" fill="#6b7a78" text-anchor="middle">D</text>
+  <text x="117" y="944" font-size="19" fill="#172d2c">1 in EMT, top · empty spare</text>
+  <text x="24" y="990" font-size="15.5" fill="#465c5a">A list, not a drawing. Where each cable leaves the panel: Part 1.</text>
 </svg>

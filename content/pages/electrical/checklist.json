@@ -15,9 +15,9 @@
     },
     {
       "done": false,
-      "en": "Set four 1 in EMT to the attic once their layout is final (it follows the panel's knockout map): one for 11 to 14 later, three empty",
-      "es": "Poner cuatro EMT de 1\" al ático cuando el acomodo quede definido (depende del mapa de agujeros del subtablero): uno para 11 a 14 después, tres vacíos",
-      "ru": "Поставить четыре трубы EMT 1\" на чердак, когда раскладка будет готова (по карте выбивок щитка): одна для 11–14 позже, три пустые"
+      "en": "Set four EMT conduits to the attic, each to its own metal box above the panel: A 1 in out the south side; B, C, D from the top",
+      "es": "Instalar cuatro tubos EMT al ático, cada uno a su caja metálica arriba del subtablero: A de 1\" por el lado sur; B, C y D por arriba",
+      "ru": "Поставить четыре трубы EMT на чердак, каждую в свою металлическую коробку над щитком: A 1\" с южной стороны; B, C, D сверху"
     },
     {
       "done": false,

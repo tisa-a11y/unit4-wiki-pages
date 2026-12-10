@@ -28,15 +28,17 @@ One 20-space Dining Subpanel feeds the whole unit; its schedule is in Kitchen El
 - **Panel and clear space:** Eaton BRP20L125G (125A, 20 spaces) in the Kitchen East / Dining West wall. It sits 84" N of the SW corner, centered 65" AFF, and opens into the Dining Room. Keep 30" × 36" × 78" clear in front.
 - **No-screw zone, kitchen side:** 13"–27-1/2" N of the SE corner, 53"–77" AFF, behind the panel. Put 1/16" steel plates on the studs above it.
 - **Kitchen, circuits 1 to 8 (Stage 1):** 1 Counter #1, east counter. 2 Counter #2, south and west counters, split at the panel into cable A (sink wall) and cable B (range wall). 3 refrigerator. 4 dishwasher. 5 disposal. 6 gas range, with its outlet inside the right base cabinet. 7 hood. 8 lights (the kitchen now; the other rooms join at the attic light box later).
-- **Cable and boxes:** kitchen yellow 12/2 on 1 to 4, white 14/2 on 5 to 8. Wall outlet and switch boxes are plastic new-work boxes. Every attic junction box is metal. Each counter outlet is its own GFCI outlet, on LINE only, mounted horizontal.
+- **Cable and boxes:** kitchen yellow 12/2 on 1 to 4, white 14/2 on 5 to 8. Wall outlet and switch boxes are plastic new-work boxes. Each counter outlet is its own GFCI outlet, on LINE only, mounted horizontal.
 - **HVAC contractor, 9 and 10:** 9 is the attic furnace; the HVAC contractor runs and connects it. 10 is the attic service outlet; who wires it is still open.
 - **Rooms, 11 to 14 (Stage 2):** 11 living room (3 outlets) and bedroom (3). 12 dining room (3, none on the subpanel wall) and the hallway outlet, which moves to the hallway wall opposite the bathroom. 13 bathroom only. 14 laundry-closet outlet, 18" AFF at the back.
 - **Stage 2 now:** Romex runs from the room outlets up to their own metal attic ceiling boxes: JB-COMMON (11 and 12), JB-BATH (13), JB-LAUNDRY (14). Cap the cables there. Nothing connects to the subpanel.
-- **Stage 2 later:** 11 to 14 go together as THHN wire in one conduit, from the panel up to one attic box, and join the room Romex there.
-- **Conduits:** Four 1 in EMT go from the panel to the attic. One carries 11 to 14 later. The other three stay fully empty for larger future cables, such as the future range. Their exact layout is still open: it follows the panel's knockout map.
+- **Stage 2 later:** 11 to 14 go as THHN wire up conduit A to its box above the panel, and join the Romex from the room boxes there.
+- **Conduits:** Four EMT conduits go from the panel to the attic, each to its own metal box, in a row above the panel. A, 1 in: leaves the south side of the panel with a bend; later carries 11 to 14.
+- **Spare conduits:** B, 1-1/4 in, top center: an empty spare for the future range or larger cables. C, 1-1/4 in, top: an empty spare. D, 1 in, top: an empty spare.
+- **Attic boxes, all metal:** 6×6 boxes on the two 1-1/4 in spares (B and C). 4-11/16 in boxes on everything else: boxes A and D, the kitchen light box at the north end of the row, JB-COMMON and JB-BATH. JB-LAUNDRY is a 4 in box.
 - **Spares:** breakers 15 to 20, six together at the bottom.
 - **Smoke alarms:** no smoke-alarm or low-voltage breaker in the Dining Subpanel. One alarm stays on the existing smoke-alarm wiring (10-year battery unit); one is battery-powered.
-- **Panel top:** Only the kitchen's Romex goes up, at the north edge beside the stud: 2 cable B, 6, 7, then 8. The south edge has only 9 and 10, the HVAC contractor's.
+- **Panel top:** Romex going up uses the outer knockouts, beside the studs. North: 2 cable B, 6, 7, then 8. South: 9 and 10, the HVAC contractor's.
 
 ## Active Holds Before Fastening or Pulling Wire
 - **Stage 2 stops in the attic:** Room Romex for 11 to 14 ends capped in its attic box. Connect nothing to the subpanel; that comes later.

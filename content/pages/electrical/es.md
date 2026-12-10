@@ -28,15 +28,17 @@ Un subtablero del comedor de 20 espacios alimenta toda la unidad; su tabla está
 - **Subtablero y espacio libre:** Eaton BRP20L125G (125A, 20 espacios) en el muro Cocina Este / Comedor Oeste. Va a 84" al norte de la esquina SO, centrado a 65" AFF, y abre hacia el comedor. Deje libres 30" × 36" × 78" al frente.
 - **Zona sin tornillos, lado de la cocina:** de 13" a 27-1/2" al norte de la esquina SE, de 53" a 77" AFF, detrás del subtablero. Ponga placas de acero de 1/16" en los barrotes arriba de esa zona.
 - **Cocina, circuitos 1 a 8 (Etapa 1):** 1 cubierta #1, la cubierta este. 2 cubierta #2, las cubiertas sur y oeste, dividido en el subtablero en cable A (muro de la tarja) y cable B (muro de la estufa). 3 refrigerador. 4 lavavajillas. 5 triturador. 6 estufa de gas, con su contacto dentro del gabinete bajo derecho. 7 campana. 8 luces (la cocina ahora; los demás cuartos se unen después en la caja de luces del ático).
-- **Cable y cajas:** en la cocina, amarillo 12/2 en 1 a 4, blanco 14/2 en 5 a 8. Las cajas de contactos y apagadores en muro son de plástico para obra nueva. Toda caja de conexiones del ático es metálica. Cada contacto de cubierta es su propio contacto GFCI, solo en LINE, en posición horizontal.
+- **Cable y cajas:** en la cocina, amarillo 12/2 en 1 a 4, blanco 14/2 en 5 a 8. Las cajas de contactos y apagadores en muro son de plástico para obra nueva. Cada contacto de cubierta es su propio contacto GFCI, solo en LINE, en posición horizontal.
 - **Contratista de calefacción, 9 y 10:** el 9 es el calefactor del ático; el contratista de calefacción lo tiende y lo conecta. El 10 es el contacto de servicio del ático; quién lo cablea sigue abierto.
 - **Cuartos, 11 a 14 (Etapa 2):** 11 sala (3 contactos) y recámara (3). 12 comedor (3, ninguno en el muro del subtablero) y el contacto del pasillo, que se pasa al muro del pasillo frente al baño. 13 solo el baño. 14 contacto del clóset de lavandería, a 18" AFF al fondo.
 - **Etapa 2 ahora:** el Romex va de los contactos de los cuartos hasta sus propias cajas metálicas de techo en el ático: JB-COMMON (11 y 12), JB-BATH (13), JB-LAUNDRY (14). Ahí se tapan los cables. Nada se conecta al subtablero.
-- **Etapa 2 después:** el 11 a 14 van juntos con cable THHN por un solo tubo, del subtablero a una caja del ático, y ahí se unen al Romex de los cuartos.
-- **Tubos:** cuatro tubos EMT de 1" suben del subtablero al ático. Uno lleva después el 11 a 14. Los otros tres quedan totalmente vacíos para cables futuros más gruesos, como la estufa futura. El acomodo exacto sigue abierto: depende del mapa de agujeros del subtablero.
+- **Etapa 2 después:** el 11 a 14 suben con cable THHN por el tubo A hasta su caja arriba del subtablero, y ahí se unen al Romex que viene de las cajas de los cuartos.
+- **Tubos:** cuatro tubos EMT suben del subtablero al ático, cada uno a su propia caja metálica, en fila arriba del subtablero. A, de 1": sale por el lado sur del subtablero con una curva; después lleva los circuitos 11 a 14.
+- **Tubos de reserva:** B, de 1-1/4", arriba al centro: vacío, de reserva para la estufa futura o cables más gruesos. C, de 1-1/4", arriba: vacío, de reserva. D, de 1", arriba: vacío, de reserva.
+- **Cajas del ático, todas metálicas:** cajas de 6×6 en los dos tubos de reserva de 1-1/4" (B y C). Cajas de 4-11/16" en todo lo demás: las cajas A y D, la caja de luces de la cocina en la punta norte de la fila, JB-COMMON y JB-BATH. JB-LAUNDRY es una caja de 4".
 - **Reservas:** las pastillas 15 a 20, seis juntas abajo.
 - **Alarmas de humo:** el subtablero del comedor no lleva pastilla para alarma de humo ni para bajo voltaje. Una alarma se queda en el cableado actual (unidad con batería de 10 años); otra es de pilas.
-- **Parte de arriba del subtablero:** solo el Romex de la cocina sube, por la orilla norte junto al barrote: 2 cable B, 6, 7 y luego 8. La orilla sur solo lleva el 9 y el 10, del contratista de calefacción.
+- **Parte de arriba del subtablero:** el Romex que sube usa los agujeros de las orillas, junto a los barrotes. Norte: 2 cable B, 6, 7 y luego 8. Sur: el 9 y el 10, del contratista de calefacción.
 
 ## Pausas activas antes de fijar o jalar cable
 - **La Etapa 2 se queda en el ático:** el Romex de los cuartos para 11 a 14 termina tapado en su caja del ático. No conecte nada al subtablero; eso va después.

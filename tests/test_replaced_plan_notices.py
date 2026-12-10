@@ -44,7 +44,7 @@ RETIRED = re.compile(
     re.IGNORECASE,
 )
 CURRENT = {
-    "en": ("Kitchen Electrical R14, Part 1", "3 refrigerator", "four 1 in EMT", "THHN"),
+    "en": ("Kitchen Electrical R14, Part 1", "3 refrigerator", "four EMT conduits", "THHN"),
     "es": ("eléctrico de cocina R14, Parte 1", "3 refrigerador", "cuatro tubos EMT", "THHN"),
     "ru": ("электроплане кухни R14, часть 1", "3 холодильник", "четыре трубы EMT", "THHN"),
 }
