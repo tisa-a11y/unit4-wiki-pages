@@ -213,7 +213,7 @@ def plan(v: View, *, focus=(), label_rooms=(), outlets=(), out_labels=True, legs
         else:
             o.append(t(v.X(anc[0]), v.Y(anc[1]), name, "ctx", extra=f' style="font-size:{rfs}px"'))
     if kitchen_note and v.x0 < 140:
-        o.append(t(v.X(74), v.Y(196), "Kitchen R14.1", "ctx", extra=f' style="font-size:{rfs - 1}px"'))
+        o.append(t(v.X(74), v.Y(196), "Kitchen R14.2", "ctx", extra=f' style="font-size:{rfs - 1}px"'))
     if panel and v.x0 < PANEL[0] < v.x1 and v.y0 < PANEL[1] < v.y1:
         px, py = v.X(PANEL[0]), v.Y(PANEL[1])
         o.append(f'<rect x="{px - 1}" y="{py - 9}" width="7" height="18" fill="#f3ceb3" stroke="#9f482b" stroke-width="1.4"/>')
@@ -567,7 +567,7 @@ def guided() -> str:
         0, "Rooms electrical: what you will build",
         "Every room outside the kitchen gets new wiring now, up to a box in the attic.",
         ["Every height in this plan is above the finished floor.",
-         "The kitchen and the Dining Subpanel are in Kitchen electrical R14.1, Part 1. This plan does not redraw the panel."],
+         "The kitchen and the Dining Subpanel are in Kitchen electrical R14.2, Part 1. This plan does not redraw the panel."],
         {8, 11, 12, 13, 14}, "This plan: breakers 8 and 11 to 14.")
         + '<div class="action wideact" id="p0-a1"><div class="words"><h2><span class="n">1</span>See the whole job first.</h2>'
         "<p>Each room run goes up into the attic and stops in its own box there, the ends capped and labelled. <b>Nothing connects to the panel now.</b> That hookup comes later and is not on these pages.</p></div>"
@@ -886,7 +886,7 @@ def guided() -> str:
           "<li><b>The WashTower</b>: its nameplate is read when it is delivered, and the outlet is checked against it.</li></ul>"
           "</div>")
     return page("Whole-unit electrical · Guided Plan", (HERE / "guided.css").read_text() + GUIDED_EXTRA_CSS, S,
-                '<nav class="editionbar" aria-label="Editions"><a href="diy-en.pdf">PDF</a> · <a href="builder-en.html">Builder Plan</a> · <a href="../kitchen-electrical/diy-en.html">Kitchen electrical R14.1</a></nav>')
+                '<nav class="editionbar" aria-label="Editions"><a href="diy-en.pdf">PDF</a> · <a href="builder-en.html">Builder Plan</a> · <a href="../kitchen-electrical/diy-en.html">Kitchen electrical R14.2</a></nav>')
 
 
 GUIDED_EXTRA_CSS = """
@@ -945,14 +945,14 @@ def builder() -> str:
         t(v.X(250), v.Y(14) + 11, "(attic)", "tag", "middle", f' style="fill:{LATER}"'),
         t(v.X(292), v.Y(102), "JB-LAUNDRY (attic)", "tag", "end", f' style="fill:{LATER}"'),
         t(v.X(152) + 10, v.Y(194), "light box", "tag", "start", f' style="fill:{LATER}"'),
-        t(v.X(152) + 10, v.Y(194) + 12, "(R14.1)", "tag", "start", f' style="fill:{LATER}"'),
+        t(v.X(152) + 10, v.Y(194) + 12, "(R14.2)", "tag", "start", f' style="fill:{LATER}"'),
         t(v.X(152) + 10, v.Y(236), "JB-CONDUIT-A", "tag", "start", f' style="fill:{LATER}"'),
-        t(v.X(152) + 10, v.Y(236) + 12, "(R14.1)", "tag", "start", f' style="fill:{LATER}"'),
+        t(v.X(152) + 10, v.Y(236) + 12, "(R14.2)", "tag", "start", f' style="fill:{LATER}"'),
         north(v, x=v.W - 30, y=v.H - 56),
     ]
     p0 = close_plan(o, v, tags)
     bsheet(S, "b-part0", "Part 0 · Start here",
-           "Rooms outside the kitchen: breakers 8 and 11 to 14, Stage 2. Every room run goes now to its own attic ceiling box, capped and labelled; nothing for 11 to 14 connects to the Dining Subpanel now. The kitchen, the Dining Subpanel layout, the four conduits and the box row above the panel are in Kitchen electrical R14.1, Part 1 (not redrawn here).",
+           "Rooms outside the kitchen: breakers 8 and 11 to 14, Stage 2. Every room run goes now to its own attic ceiling box, capped and labelled; nothing for 11 to 14 connects to the Dining Subpanel now. The kitchen, the Dining Subpanel layout, the four conduits and the box row above the panel are in Kitchen electrical R14.2, Part 1 (not redrawn here).",
            f'<figure class="fig-full fp12">{p0}<figcaption>Teal: breaker 11 and 12 runs now (up and over through the attic, drawn in plan). Dashed brown: later, Romex from the ceiling boxes to JB-CONDUIT-A along the cable line above the hallway and dining wall. Squares: outlets and switches; circles: ceiling lights; dashed squares: attic boxes. Modeled positions from the room survey; outlet stations and attic box spots are set on site. Equal horizontal and vertical scale.</figcaption></figure>'
            + table(["Part", "Work", "Breaker", "Sheet"], [
                ("0", "Start here; schedule", "8, 11 to 14", "1, 2"),
@@ -969,14 +969,14 @@ def builder() -> str:
 
     # B2: schedule
     rows = [
-        ("8", "LT · lights", "15 A · AFCI BRN115AFCS (kitchen breaker)", f"{W14}", "All lights but the bathroom and the laundry closet. Kitchen lights now (R14.1, Part 5); dining, living, bedroom and hallway lights wired now, each room’s feed coiled at the light box above the panel; they join 8 there later, no conduit."),
+        ("8", "LT · lights", "15 A · AFCI BRN115AFCS (kitchen breaker)", f"{W14}", "All lights but the bathroom and the laundry closet. Kitchen lights now (R14.2, Part 5); dining, living, bedroom and hallway lights wired now, each room’s feed coiled at the light box above the panel; they join 8 there later, no conduit."),
         ("11", "ROOMS-A", "20 A · AFCI BRN120AFCS", f"{Y12}", "Living room 3 (LS-W, LS-E, LN-1) and bedroom 3 (B1, B2, B3), daisy-chained in two legs; capped in JB-COMMON now."),
         ("12", "ROOMS-B", "20 A · AFCI BRN120AFCS", f"{Y12}", "Dining room 3 (O-1, O-2, O-3) and the hallway outlet H1, on the wall opposite the bathroom; the panel wall stays clear of outlets; capped in JB-COMMON now."),
         ("13", "BATH", "20 A · BR120, GFCI outlets at the wall", f"{Y12}", "Bathroom devices only: V1, T1, BSW, B20-L, B20-R, BLT, BFAN; capped in JB-BATH now."),
         ("14", "LAUN", "20 A · AFCI/GFCI dual function BRN120A1CS", f"{Y12}", "LG WKG101HVA WashTower duplex, roughed in at 18″, back of the closet, east wall; capped in JB-LAUNDRY now."),
     ]
     bsheet(S, "b-schedule", "Part 0 · Schedule for this plan",
-           "The Dining Subpanel (Eaton BRP20L125G, 20 spaces, box centre 65″ above the floor, Dining west wall) and spaces 1 to 7, 9, 10 and 15 to 20 are in Kitchen electrical R14.1, Part 1. This sheet carries the five circuits this plan wires.",
+           "The Dining Subpanel (Eaton BRP20L125G, 20 spaces, box centre 65″ above the floor, Dining west wall) and spaces 1 to 7, 9, 10 and 15 to 20 are in Kitchen electrical R14.2, Part 1. This sheet carries the five circuits this plan wires.",
            table(["Space", "Name", "Breaker", "Cable", "Serves; now"], rows)
            + '<div class="two even"><div><h2>Stage 2: now and later</h2><ul>'
              "<li><b>Now</b>: Romex from each room up to its circuit’s own metal attic ceiling box (JB-COMMON for 11 and 12, JB-BATH, JB-LAUNDRY), conductors capped one by one, each cable labelled; covers on. Nothing for 11 to 14 lands in the panel; all four conduits stay empty.</li>"
@@ -1063,9 +1063,9 @@ def builder() -> str:
     bsheet(S, "b-part4-5", "Parts 4 and 5 · Breaker 14 laundry; breaker 8 room lights",
            "Part 4: the LG WKG101HVA WashTower duplex is already roughed in at 18″, all the way at the back of the closet on the east wall; one yellow 12/2 up to JB-LAUNDRY, capped. The laundry-closet light stays on its existing circuit, untouched. The WashTower nameplate is checked against breaker 14 and the outlet at delivery.",
            '<h2>Part 5 · Room lights on breaker 8</h2><div class="two"><div>'
-           "<p>Every light but the bathroom and the laundry closet is on 8. Kitchen lights are live in Stage 1 (R14.1, Part 5); the dining, living, bedroom and hallway lights are re-fed now at their old spots and join 8 at the light box above the panel later, no conduit. Recommended pattern (the kitchen’s): attic, down to the switch box, back up to the light; one feed per room through the attic to the light box, coiled beside it, capped, labelled.</p>"
+           "<p>Every light but the bathroom and the laundry closet is on 8. Kitchen lights are live in Stage 1 (R14.2, Part 5); the dining, living, bedroom and hallway lights are re-fed now at their old spots and join 8 at the light box above the panel later, no conduit. Recommended pattern (the kitchen’s): attic, down to the switch box, back up to the light; one feed per room through the attic to the light box, coiled beside it, capped, labelled.</p>"
            + table(["Room", "Switches", "Light", "Feed, plan length"], lpats)
-           + "<p class=\"legend\">White 14/2 on a 15 A circuit; hallway two switches use 14/3 between them. Light box above the panel: 4-11/16″ square, 2-1/8″ deep (42 cu in); with the about four room feeds 12 #14 at 2 cu in, 3 for six grounds, 2 for clamps: 29 of 42 cu in (R14.1). Switch type, hallway switching and fittings are open (decision 1).</p>"
+           + "<p class=\"legend\">White 14/2 on a 15 A circuit; hallway two switches use 14/3 between them. Light box above the panel: 4-11/16″ square, 2-1/8″ deep (42 cu in); with the about four room feeds 12 #14 at 2 cu in, 3 for six grounds, 2 for clamps: 29 of 42 cu in (R14.2). Switch type, hallway switching and fittings are open (decision 1).</p>"
            f"</div><figure>{light_pattern_svg(W=360, fs=14)}<figcaption>One room, side section.</figcaption></figure></div>")
 
     # B7: Part 6 attic
@@ -1164,7 +1164,7 @@ def builder() -> str:
            + table(["Decision", "Range", "Limits", "Start at", "Who"], field))
 
     return page("Whole-unit electrical · Builder Plan", (HERE / "builder.css").read_text() + BUILDER_EXTRA_CSS, S,
-                '<nav class="editionbar" aria-label="Editions"><a href="builder-en.pdf">PDF</a> · <a href="diy-en.html">Guided Plan</a> · <a href="../kitchen-electrical/builder-en.html">Kitchen electrical R14.1</a></nav>')
+                '<nav class="editionbar" aria-label="Editions"><a href="builder-en.pdf">PDF</a> · <a href="diy-en.html">Guided Plan</a> · <a href="../kitchen-electrical/builder-en.html">Kitchen electrical R14.2</a></nav>')
 
 
 BUILDER_EXTRA_CSS = """
