@@ -42,7 +42,7 @@
 
   /* ---------- Field decisions and open owner choices of this part (same shape as FIELD and OWNER in goes.js) ---------- */
   const FIELD=[
-    {box:true,go:GO,what:'Attic light box',range:'Directly above the Dining Subpanel, on a joist side or on blocking, within 12″ either way along the fridge wall; above the insulation, the top at least 1 1/2″ below the roof deck',governs:'Owner: a junction box right at the top for the lights. Code: a junction box stays reachable',start:'Centered above the panel',who:'Electrician, within the range'},
+    {box:true,go:GO,what:'Attic light box',range:'At the north end of the row of boxes on the backer board above the Dining Subpanel (part 1); above the insulation, the top at least 1 1/2″ below the roof deck',governs:'Owner: a junction box right at the top for the lights. Code: a junction box stays reachable',start:'North end of the box row above the panel',who:'Electrician, within the range'},
     {box:true,go:GO,what:'Entry dimmer box',range:'4″ to 10″ west of the NE corner on the entry wall, on the nearest stud, the plate clear of the corner trim; center 48″ up',governs:'Owner: at the entry, the first thing the right hand finds walking in. Trade practice: 48″ up',start:'6″ from the corner, 48″ up',who:'Electrician, within the range'},
     {box:true,go:GO,what:'Main ceiling light box',range:'Within 6″ of the start in any direction, on a joist side or on blocking between two joists; never cut a joist',governs:'The room: the middle of the open floor between the counter fronts. Framing: the box is fastened to wood',start:'58″ west of the fridge wall, 75″ north of the south wall',brief:'58″ west, 75″ north',who:'Electrician, within the range'},
     {box:true,go:GO,what:'Pendant box',range:'On the sink center, 87″: not moved along the wall. 12″ to 14″ out from the finished south wall. Where a joist is in the way, set the box on blocking between the joists',governs:'Owner: one pendant centered on the sink, clear of the corner upper and the shelves',start:'87″ west of the SE corner, 13″ out',brief:'87″, 13″ out',who:'Electrician; 87″ is fixed'},
@@ -104,8 +104,8 @@
     b+='<rect x="'+(X(0)+1)+'" y="'+Y(27.5)+'" width="9" height="'+(14.5*k)+'" fill="#f3ceb3" stroke="#9f482b" stroke-width="1.4"/>';
     b+=M(X(0)+16,Y(f.pc)-6,['Dining','Subpanel,','behind','this wall'],'small','start');
     const zone=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#d9efe6" stroke="#15766a" stroke-width="1" stroke-dasharray="3 3"/>';
-    const ax=X(5),ay=Y(f.pc);
-    b+=zone(X(10),Y(f.pc+12),10*k,24*k);
+    /* the light box at the north end of the row of boxes above the panel (part 1): about 11″ north of the panel center */
+    const ax=X(5),ay=Y(f.pc+11);
     /* entry box and its zone */
     const ex=X(f.sw.station_in),ey=Y(H);
     b+=zone(X(10),ey-5,6*k,10);
@@ -122,7 +122,7 @@
     /* labels */
     b+=M(ex-14,ey-34,['Entry box, 2 dimmers',inch(f.sw.station_in)+' from the NE corner, '+inch(f.sw.aff_in)+' up'],'tag','end');
     b+=L(ex-10,ey-22,ex-3,ey-8,'leader');
-    b+=M(ax-22,ay+26,['Attic light box,','above the panel'],'tag','end');
+    b+=M(ax-22,ay+26,['Attic light box,','north of the panel'],'tag','end');
     b+=L(ax-20,ay+18,ax-7,ay+5,'leader');
     b+=M(mx-20,my+30,['Main ceiling light',inch(f.lm.east_west_x_in)+' from the','fridge wall, '+inch(f.lm.south_north_y_in),'from the south wall'],'tag','end');
     b+=L(mx-18,my+22,mx-7,my+7,'leader');
@@ -193,7 +193,7 @@
   function placement(d){
     const f=facts(d),sub=h=>'<span class="legend">'+inch(h+T_FLOOR)+' from the bare subfloor</span>';
     return table(['Box','Start at','Where it may move','Height','Faces','Why here'],[
-      ['Attic light box<br><span class="legend">deep 4″ square plastic, 30 cu in or more, blank cover</span>','Directly above the Dining Subpanel','12″ either way along the fridge wall, on a joist side or on blocking','Above the insulation; the top 1 1/2″ or more below the roof deck','Cover reachable from the attic','The owner: a junction box right at the top for the lights. Later lights join here'],
+      ['Attic light box<br><span class="legend">4-11/16″ square metal, 2-1/8″ deep, blank cover; fill 29 of 42 cu in; bonded: the ground pigtail to its green screw</span>','At the north end of the box row above the Dining Subpanel','On the backer board with the conduit boxes (part 1)','Above the insulation; the top 1 1/2″ or more below the roof deck','Cover reachable from the attic','The owner: a junction box right at the top for the lights. Later lights join here'],
       ['Entry dimmer box<br><span class="legend">deep 2-gang plastic, 24 cu in or more</span>',inch(f.sw.station_in)+' west of the NE corner, on the entry wall','4″ to 10″ from the corner, on the nearest stud, the plate clear of the corner trim','Center '+inch(f.sw.aff_in)+' above the floor<br>'+sub(f.sw.aff_in),'Upright','The first thing the right hand finds walking in from the hallway. No other spot works'],
       ['Main ceiling light box<br><span class="legend">plastic, rated to hold the fixture</span>',inch(f.lm.east_west_x_in)+' west of the fridge wall, '+inch(f.lm.south_north_y_in)+' north of the south wall','6″ in any direction, on a joist side or on blocking','Ceiling','Down','The middle of the open floor between the counter fronts'],
       ['Pendant box<br><span class="legend">plastic, rated to hold the fixture</span>',inch(f.sink)+' west of the SE corner, '+inch(f.out)+' out from the finished south wall','Stays on '+inch(f.sink)+'. 12″ to 14″ out. On blocking between joists if a joist is in the way','Ceiling','Down','The owner: one pendant centered on the sink, clear of the corner upper and the shelves']
@@ -260,9 +260,9 @@
         'In the entry wall the three cables run only straight up and down, in the stud bay of the box.'
       ])+'</div></div>'+
       '<h2>Field decisions in this part</h2>'+fieldRest()+
-      '<div class="two even"><div><h2>Equipment & Supplies for part '+GO+'</h2><p>Right-angle drill and 3/4″ bit, chalk line, laser, tape, headlamp; white 14/2, about '+(facts(d).r.cut_length_ft||66)+' ft by the plan estimate; one deep 4″ square plastic box with a blank cover; one deep 2-gang plastic new-work box; two plastic ceiling boxes rated to hold a fixture; 2× blocking; 5-port, 3-port and 2-port lever connectors (Wago 221); snap-in connectors, insulated staples, fire caulk, labels; 1×2 strips if any cable lies on the joist tops near the hatch; a 15 A AFCI breaker; eye protection.</p></div><div><h2>Check before part '+NEXT+'</h2>'+ul([
+      '<div class="two even"><div><h2>Equipment & Supplies for part '+GO+'</h2><p>Right-angle drill and 3/4″ bit, chalk line, laser, tape, headlamp; white 14/2, about '+(facts(d).r.cut_length_ft||66)+' ft by the plan estimate; one 4-11/16″ square metal box, 2-1/8″ deep, with a blank cover; one deep 2-gang plastic new-work box; two plastic ceiling boxes rated to hold a fixture; 2× blocking; 5-port, 3-port and 2-port lever connectors (Wago 221); snap-in connectors, insulated staples, fire caulk, labels; 1×2 strips if any cable lies on the joist tops near the hatch; a 15 A AFCI breaker; eye protection.</p></div><div><h2>Check before part '+NEXT+'</h2>'+ul([
         'Four white 14/2 cables, each labeled at both ends: 1 panel, 2 entry feed, 3 main light, 4 pendant.',
-        'The attic light box directly above the panel, cover reachable, nothing joined in it but cables 1 and 2.',
+        'The attic light box at the north end of the box row above the panel, cover reachable, nothing joined in it but cables 1 and 2.',
         'Entry box inside its range, center 48″ up; three cables in it, running straight up.',
         'Pendant box on 87″; main light box inside its range; both fastened to wood.',
         'Joist holes in the middle, no notches; fire caulk in every top plate hole.'
@@ -319,7 +319,7 @@
         'Pendant box on 87″, fastened to wood.',
         'Joist holes in the middle; fire caulk in every top plate hole.'
       ])+'</div></div>'+
-      '<p class="legend"><strong>Bring</strong>: right-angle drill and 3/4″ bit, chalk line, tape, headlamp, white 14/2, one deep 4″ square plastic box with a blank cover, one deep 2-gang plastic new-work box, two plastic ceiling boxes rated to hold a fixture, 2× blocking, lever connectors (Wago 221; 5-port for the attic light box), snap-in connectors, staples, fire caulk, labels, eye protection.</p>',true);
+      '<p class="legend"><strong>Bring</strong>: right-angle drill and 3/4″ bit, chalk line, tape, headlamp, white 14/2, one 4-11/16″ square metal box, 2-1/8″ deep, with a blank cover, one deep 2-gang plastic new-work box, two plastic ceiling boxes rated to hold a fixture, 2× blocking, lever connectors (Wago 221; 5-port for the attic light box), snap-in connectors, staples, fire caulk, labels, eye protection.</p>',true);
     return s1+s2+s3+s4;
   }
 

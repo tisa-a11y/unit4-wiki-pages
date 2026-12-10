@@ -21,7 +21,7 @@
     en:{
       part:'Part',tabs:['Start','Dining Subpanel','Fridge wall','South wall (sink)','West range wall','Kitchen lights','Before the walls close','Devices after close-in','Decisions and models'],
       soon:'coming next',
-      subs:{'1.1':'1.1 Panel layout','1.2':'1.2 Stage 2 and spares','2.1':'2.1 Counter outlets','2.2':'2.2 Fridge outlet and runs','3.1':'3.1 Plan and row','3.2':'3.2 Through the corner','3.3':'3.3 Sink wall boxes','4.1':'4.1 Counter outlets','4.2':'4.2 Behind the range','4.3':'4.3 Cabinet box and attic'},
+      subs:{'1.1':'1.1 Panel layout','1.2':'1.2 Stage 2 and spares','2.1':'2.1 Counter outlets','2.2':'2.2 Fridge outlet and runs','3.1':'3.1 Plan and row','3.2':'3.2 Through the corner','3.3':'3.3 Sink wall boxes','4.1':'4.1 Counter outlets','4.2':'4.2 Behind the range','4.3':'4.3 Range outlet and attic'},
       subNav:'Sections of this part',
       chips:'Tap a cable to follow it',showAll:'Show all cables',cableA:'cable A',cableB:'cable B',
       useStart:'Use suggested',notSet:'Not set',suggested:'suggested',
@@ -49,10 +49,9 @@
       space:'Space',breaker:'Breaker',exit:'Leaves by',serves:'Serves',inPart:'Part',
       clampQ:'Is your clamp rated for three cables?',clampYes:'One knockout for the bundle: the clamp holds all three.',clampNo:'Use two knockouts side by side; keep the three cables together above the panel.',
       holesQ:'Cables in each top plate hole',holeNames:['The bundle (cable B, 6, 7)','Stage 2 (11 to 14)','Lights (8)'],add:'Add one',remove:'Remove one',cables:'2-wire cables',
-      split:'Circuit 3 splits in the panel',
+      split:'Circuit 2 splits in the panel',
       cornerQ:'Can the corner be drilled?',cornerNo:'Stop and tell the owner. No notching, no new route.',cornerStopped:'The corner is on hold: no pulls through it until the owner decides.',
       studQ:'Hole check for one stud',studDepth:'Stud depth',studHole:'Hole size',studEdge:'Hole edge to the stud face',studHint:['3 1/2','1','1 1/4'],
-      fitQ:'Do the plug and the gas shutoff both fit the pocket?',fits:'Both fit',hits:'They hit',hitTip:'Settle the spot with the gas fitter, inside the pocket: the range must push back flush.',fitTip:'Plug and gas shutoff fit the range pocket.',
       atticQ:'Attic path for the bundle',diagonal:'The diagonal',alongJ:'Along the joists',
       atticTip:'Holes at mid-height, at least 2″ from top and bottom, never wider than a third of the joist depth, out of the bearing ends.',
       fixed:'Fixed on the plan',conduit:'Future range conduit',hood:'Hood box',
@@ -73,7 +72,7 @@
     es:{
       part:'Parte',tabs:['Inicio','Subtablero del comedor','Muro del refri','Muro sur (tarja)','Muro oeste de la estufa','Luces de la cocina','Antes de cerrar los muros','Dispositivos después de cerrar','Decisiones y modelos'],
       soon:'sigue después',
-      subs:{'1.1':'1.1 Acomodo del subtablero','1.2':'1.2 Etapa 2 y reservas','2.1':'2.1 Contactos de cubierta','2.2':'2.2 Contacto del refri y recorridos','3.1':'3.1 Plan y hilera','3.2':'3.2 A través de la esquina','3.3':'3.3 Cajas del muro de la tarja','4.1':'4.1 Contactos de cubierta','4.2':'4.2 Detrás de la estufa','4.3':'4.3 Caja del gabinete y ático'},
+      subs:{'1.1':'1.1 Acomodo del subtablero','1.2':'1.2 Etapa 2 y reservas','2.1':'2.1 Contactos de cubierta','2.2':'2.2 Contacto del refri y recorridos','3.1':'3.1 Plan y hilera','3.2':'3.2 A través de la esquina','3.3':'3.3 Cajas del muro de la tarja','4.1':'4.1 Contactos de cubierta','4.2':'4.2 Detrás de la estufa','4.3':'4.3 Contacto de la estufa y ático'},
       subNav:'Secciones de esta parte',
       chips:'Toca un cable para seguirlo',showAll:'Ver todos los cables',cableA:'cable A',cableB:'cable B',
       useStart:'Usar sugerido',notSet:'Sin marcar',suggested:'sugerido',
@@ -101,10 +100,9 @@
       space:'Espacio',breaker:'Pastilla',exit:'Sale por',serves:'Alimenta',inPart:'Parte',
       clampQ:'¿Tu abrazadera es para tres cables?',clampYes:'Un solo agujero para el paquete: la abrazadera sujeta los tres.',clampNo:'Usa dos agujeros lado a lado; mantén los tres cables juntos arriba del subtablero.',
       holesQ:'Cables en cada barreno de la solera superior',holeNames:['El paquete (cable B, 6, 7)','Etapa 2 (11 a 14)','Luces (8)'],add:'Agregar uno',remove:'Quitar uno',cables:'cables de 2 conductores',
-      split:'El circuito 3 se divide en el subtablero',
+      split:'El circuito 2 se divide en el subtablero',
       cornerQ:'¿Se puede barrenar la esquina?',cornerNo:'Para y avísale a la propietaria. Sin muescas, sin ruta nueva.',cornerStopped:'La esquina está en pausa: no se jala nada por ahí hasta que decida la propietaria.',
       studQ:'Revisión del barreno en un montante',studDepth:'Ancho del montante',studHole:'Tamaño del barreno',studEdge:'Del borde del barreno a la cara del montante',studHint:['3 1/2','1','1 1/4'],
-      fitQ:'¿Caben la clavija y la llave de paso del gas en el hueco?',fits:'Caben las dos',hits:'Chocan',hitTip:'Fija el punto con el gasero, dentro del hueco: la estufa debe quedar al ras atrás.',fitTip:'La clavija y la llave de paso caben en el hueco de la estufa.',
       atticQ:'Ruta del paquete en el ático',diagonal:'En diagonal',alongJ:'A lo largo de las viguetas',
       atticTip:'Barrenos a media altura, a 2″ mín. de arriba y abajo, nunca más de un tercio del peralte, fuera de los extremos de apoyo.',
       fixed:'Fijo en el plano',conduit:'Tubo para la estufa futura',hood:'Caja de la campana',
@@ -138,9 +136,9 @@
   const PARTS=[
     {id:'start',link:'g-go0-start'},
     {id:'panel',link:'g-go1-panel',subs:['1.1','1.2']},
-    {id:'fridge',link:'g-go2-boxes',subs:['2.1','2.2'],circuits:['1','2']},
-    {id:'south',link:'g-go3-plan',subs:['3.1','3.2','3.3'],circuits:['3A','4','5']},
-    {id:'range',link:'g-go4-plan',subs:['4.1','4.2','4.3'],circuits:['3B','6','7']},
+    {id:'fridge',link:'g-go2-boxes',subs:['2.1','2.2'],circuits:['1','3']},
+    {id:'south',link:'g-go3-plan',subs:['3.1','3.2','3.3'],circuits:['2A','4','5']},
+    {id:'range',link:'g-go4-plan',subs:['4.1','4.2','4.3'],circuits:['2B','6','7']},
     {id:'lights',link:'g-go5-run'},
     {id:'close',link:'g-go6-check'},
     {id:'devices',link:'g-go7-devices'},
@@ -177,9 +175,7 @@
       W2:{ctl:'W2',min:c('W2').min,max:c('W2').max,start:c('W2').start,lo:48,hi:66.25,kind:'along',wall:'west'},
       'RG-CAB':{ctl:'RG-CAB',min:c('RG-CAB').min,max:c('RG-CAB').max,start:c('RG-CAB').start,lo:48,hi:66.25,kind:'along',wall:'west'},
       'RG-CAB:h':{ctl:'RG-CAB',min:c('RG-CAB').hmin,max:c('RG-CAB').hmax,start:c('RG-CAB').hstart,lo:6,hi:30,kind:'up'},
-      'RG-1:h':{ctl:'RG-1',min:c('RG-1').min,max:c('RG-1').max,start:c('RG-1').start,lo:0,hi:8,kind:'up'},
-      cutB:{ctl:'cutB',min:c('cutB').min,max:c('cutB').max,start:c('cutB').start,lo:36,hi:70,kind:'run'},
-      run6:{ctl:'run6',min:c('run6').min,max:c('run6').max,start:c('run6').start,lo:8,hi:20,kind:'run'}
+      cutB:{ctl:'cutB',min:c('cutB').min,max:c('cutB').max,start:c('cutB').start,lo:36,hi:70,kind:'run'}
     };
   }
   let SL={};
@@ -191,7 +187,6 @@
       if(k.indexOf(':h')>0&&fin(d.aff_in))s.start=d.aff_in;
       else if(s.kind==='along'&&fin(d.station_in))s.start=d.station_in;
     }
-    const r=dev('RG-1');if(r&&fin(r.aff_in)&&sl['RG-1:h'])sl['RG-1:h'].start=r.aff_in;
     return sl;
   }
   const isSet=k=>fin(S.v[k]);
@@ -202,10 +197,10 @@
   function boxH(id){
     if(COUNTER_BOXES.includes(id))return counterTop()+eff('counterH');
     if(id==='REF-1')return eff('REF-1:h');if(id==='DW-GD')return eff('DW-GD:h');if(id==='RG-CAB')return eff('RG-CAB:h');
-    if(id==='RG-1')return eff('RG-1:h');if(id==='HD-1')return 84.5;if(id==='FR')return fixedRow().up;return NaN;
+    if(id==='HD-1')return 84.5;if(id==='FR')return fixedRow().up;return NaN;
   }
   function boxS(id){
-    if(id==='RG-1')return ctlOf('RG-1').at;if(id==='HD-1')return 35.25;if(id==='FR')return fixedRow().at;return eff(id);
+    if(id==='HD-1')return 35.25;if(id==='FR')return fixedRow().at;return eff(id);
   }
   const fixedRow=()=>ctlOf('conduit')||{at:42,up:6};
   /* A slider value's check, as a checks.js result. */
@@ -283,9 +278,9 @@
 
   /* ---------- Box names and Guided box words ---------- */
   const BOXITEM={E1:['g-go2-boxes',0,0],E2:['g-go2-boxes',0,1],'REF-1':['g-go2-boxes',0,2],S1:['g-go3-sink',0,0],S2:['g-go3-sink',0,1],'DW-GD':['g-go3-sink',0,2],
-    W1:['g-go4-boxes',0,0],W2:['g-go4-boxes',0,1],'RG-CAB':['g-go4-boxes',0,2],'RG-1':['g-go4-boxes',1,0],'HD-1':['g-go4-boxes',1,1],FR:['g-go4-boxes',1,2]};
-  const DEVROWS={E1:[0],E2:[1],'REF-1':[2],S1:[3],S2:[4],'DW-GD':[5,6],W1:[7],W2:[8],'RG-CAB':[9],'RG-1':[10],'HD-1':[11],FR:[12]};
-  const BOXCIRCUIT={E1:'1',E2:'1','REF-1':'2',S1:'3A',S2:'3A','DW-GD':'4 5',W1:'3B',W2:'3B','RG-CAB':'6','RG-1':'6','HD-1':'7',FR:''};
+    W1:['g-go4-boxes',0,0],W2:['g-go4-boxes',0,1],'RG-CAB':['g-go4-boxes',0,2],'HD-1':['g-go4-boxes',1,1],FR:['g-go4-boxes',1,2]};
+  const DEVROWS={E1:[0],E2:[1],'REF-1':[2],S1:[3],S2:[4],'DW-GD':[5,6],W1:[7],W2:[8],'RG-CAB':[9],'HD-1':[10],FR:[11]};
+  const BOXCIRCUIT={E1:'1',E2:'1','REF-1':'3',S1:'2A',S2:'2A','DW-GD':'4 5',W1:'2B',W2:'2B','RG-CAB':'6','HD-1':'7',FR:''};
   function boxItem(id){const p=BOXITEM[id];return p?(blk(p[0],p[1]).list[p[2]]||''):'';}
   function boxName(id){return (lines(boxItem(id))[0]||'').split(/[,.:]/)[0].trim();}
 
@@ -328,11 +323,11 @@
       '<rect x="'+r1(x)+'" y="'+r1(y)+'" width="'+r1(w*F.K)+'" height="'+r1(hh*F.K)+'" fill="'+(set?PAPER.ink:'#ffffff')+'" stroke="'+PAPER.ink+'" stroke-width="2"'+(set?'':' stroke-dasharray="4 3"')+'/>'+
       T(F.X(s)+lab[0],lab[1]<0?y-8:y+hh*F.K+18,label,'ke-t ke-boxlab')+'</g>';
   }
-  const isFixedBox=id=>id==='HD-1'||id==='FR'||id==='RG-1'&&isSet('RG-1:h');
+  const isFixedBox=id=>id==='HD-1'||id==='FR';
   function isBoxSet(id){
     if(COUNTER_BOXES.includes(id))return isSet(id)&&isSet('counterH');
     if(id==='REF-1')return isSet('REF-1')&&isSet('REF-1:h');if(id==='DW-GD')return isSet('DW-GD')&&isSet('DW-GD:h');
-    if(id==='RG-CAB')return isSet('RG-CAB')&&isSet('RG-CAB:h');if(id==='RG-1')return isSet('RG-1:h');return false;
+    if(id==='RG-CAB')return isSet('RG-CAB')&&isSet('RG-CAB:h');return false;
   }
   /* Coverage bands (24″ each side) and red gaps on a counter line. pieces: [{from,to}], outlets [{at}] in wall stations. */
   function bands(F,z,outlets,pieces){
@@ -371,11 +366,11 @@
     const rz=eff('row');
     s+=Ln(F.X(bay),F.Y(strip.aff_bottom_in),F.X(bay),F.Y(rz),PAPER.row,' stroke-width="2" stroke-dasharray="7 4"')+Ln(F.X(bay),F.Y(rz),F.X(0),F.Y(rz),PAPER.row,' stroke-width="2" stroke-dasharray="7 4"');
     s+=T(F.X(bay)-8,F.Y(rz)+5,(S.lang==='es'?'Hilera ':'Row ')+inch(rz)+' · A, 4, 5','ke-t ke-small','end');
-    /* Circuit 1: panel bay south to East 1, East 1 north to East 2. Circuit 2: panel bay north to the fridge box. */
+    /* Circuit 1: panel bay south to East 1, East 1 north to East 2. Circuit 3: panel bay north to the fridge box. */
     const a=eff('r1'),b=eff('r2'),e1=eff('E1'),e2=eff('E2'),rf=eff('REF-1'),h1=boxH('E1'),hr=boxH('REF-1');
     s+=run(F,[[bay-1,strip.aff_bottom_in],[bay-1,a],[e1,a],[e1,h1]],'1',[(bay+e1)/2,a]);
     s+=run(F,[[e1,a],[e2,a],[e2,h1]],'1');
-    s+=run(F,[[bay+1,strip.aff_bottom_in],[bay+1,b],[rf,b],[rf,hr]],'2',[(bay+rf)/2+8,b]);
+    s+=run(F,[[bay+1,strip.aff_bottom_in],[bay+1,b],[rf,b],[rf,hr]],'3',[(bay+rf)/2+8,b]);
     s+=bands(F,ct,[{at:e1},{at:e2},{at:-eff('S1')}],[{from:0,to:54}]);
     s+=box(F,'E1',boxName('E1'),'side')+box(F,'E2',boxName('E2'),'side')+box(F,'REF-1',boxName('REF-1'),'up');
     s+=T(F.X(0),F.Y(0)+112,'SE 0″','ke-t ke-small','end')+T(F.X(54),F.Y(0)+112,'54″','ke-t ke-small');
@@ -416,8 +411,8 @@
     s+=Ln(F.X(87),F.Y(ct)-4,F.X(87),F.Y(ct)+10,PAPER.muted,' stroke-width="2"')+T(F.X(87),F.Y(ct)-10,(S.lang==='es'?'Centro de la tarja ':'Sink center ')+'87″','ke-t ke-small');
     /* Cable A, 4 and 5 on one level row from the corner; A rises to South 1 then South 2, 4 and 5 drop into the under-sink box. */
     const rz=eff('row'),s1=eff('S1'),s2=eff('S2'),dg=eff('DW-GD'),hc=boxH('S1'),hd=boxH('DW-GD');
-    s+=run(F,[[0,rz+0.75],[s1,rz+0.75],[s1,hc]],'3A',[8,rz+0.75]);
-    s+=run(F,[[s1,rz+0.75],[s2,rz+0.75],[s2,hc]],'3A');
+    s+=run(F,[[0,rz+0.75],[s1,rz+0.75],[s1,hc]],'2A',[8,rz+0.75]);
+    s+=run(F,[[s1,rz+0.75],[s2,rz+0.75],[s2,hc]],'2A');
     s+=run(F,[[0,rz],[dg-1,rz],[dg-1,hd]],'4',[18,rz-4]);
     s+=run(F,[[0,rz-0.75],[dg+1,rz-0.75],[dg+1,hd]],'5',[28,rz-6]);
     s+=bands(F,ct,[{at:s1},{at:s2},{at:-eff('E1')}],[{from:0,to:72}]);
@@ -441,25 +436,22 @@
     const hb=(hc.hood_bottom_target_aff_in||[67,68]),hcx=hc.center_from_south_step_in||33;
     s+=zrect(F,hcx-15,hcx+15,(hb[0]+hb[1])/2,hc.hood_canopy_top_at_67_5_aff_in||82,'#f2f4f3',PAPER.cabLine)+T(F.X(hcx),F.Y(70),S.lang==='es'?'Campana':'Hood','ke-t ke-small');
     s+=Ln(F.X(0),F.Y(68),F.X(F.len),F.Y(68),PAPER.muted,' stroke-width="1.4" stroke-dasharray="3 4"');
-    /* Pocket for the range outlet and the gas shutoff, low behind the range. */
-    s+=zrect(F,26,40,ctlOf('RG-1').min,ctlOf('RG-1').max,'rgba(31,95,122,0.12)',PAPER.open,' stroke-dasharray="4 3"');
     const fx=fixedRow();
     s+=Ln(F.X(fx.at),F.Y(F.top),F.X(fx.at),F.Y(fx.up+2),PAPER.muted,' stroke-width="4" stroke-dasharray="2 3"')+T(F.X(fx.at)+6,F.Y(fx.up+28),S.lang==='es'?'Tubo vacío':'Empty conduit','ke-t ke-small','start');
-    /* Cable B, 6 and 7 drop from the attic: B into West 1 then level to West 2; 6 into the cabinet box then level to the range outlet; 7 to the hood box. */
-    const w1=eff('W1'),w2=eff('W2'),cb=eff('cutB'),hw=boxH('W1'),cab=eff('RG-CAB'),hcab=boxH('RG-CAB'),r6=eff('run6'),ro=ctlOf('RG-1').at,hro=boxH('RG-1');
-    s+=run(F,[[w1,F.top],[w1,hw]],'3B',[w1+4,F.top-8]);
-    s+=run(F,[[w1+1,hw],[w1+1,cb],[w2,cb],[w2,hw]],'3B');
+    /* Cable B, 6 and 7 drop from the attic: B into West 1 then level to West 2; 6 into the range outlet in the right base; 7 to the hood box. */
+    const w1=eff('W1'),w2=eff('W2'),cb=eff('cutB'),hw=boxH('W1'),cab=eff('RG-CAB'),hcab=boxH('RG-CAB');
+    s+=run(F,[[w1,F.top],[w1,hw]],'2B',[w1+4,F.top-8]);
+    s+=run(F,[[w1+1,hw],[w1+1,cb],[w2,cb],[w2,hw]],'2B');
     s+=run(F,[[cab,F.top],[cab,hcab]],'6',[cab-4,F.top-8]);
-    s+=run(F,[[cab-1,hcab],[cab-1,r6],[ro,r6],[ro,hro]],'6');
     s+=run(F,[[35.25,F.top],[35.25,84.5]],'7',[35.25,F.top-2]);
     s+=bands(F,ct,[{at:w1}],[{from:0,to:18}])+bands(F,ct,[{at:w2}],[{from:48,to:F.len}]);
-    s+=box(F,'W1',boxName('W1'),'side')+box(F,'W2',boxName('W2'),'side')+box(F,'RG-CAB',boxName('RG-CAB'),'up',[0,1])+box(F,'RG-1',boxName('RG-1'),'side',[-48,-1])+box(F,'HD-1',boxName('HD-1'),'side',[60,-1])+box(F,'FR',boxName('FR'),'up',[-64,-1]);
+    s+=box(F,'W1',boxName('W1'),'side')+box(F,'W2',boxName('W2'),'side')+box(F,'RG-CAB',boxName('RG-CAB'),'up',[0,1])+box(F,'HD-1',boxName('HD-1'),'side',[60,-1])+box(F,'FR',boxName('FR'),'up',[-64,-1]);
     s+=T(F.X(0),F.Y(0)+112,(S.lang==='es'?'Quiebre ':'Step ')+'0″','ke-t ke-small','start');
     return s+datums(F,'← S','N →');
   }
   function westHandles(F){
     const ct=counterTop();
-    return rail(F,['W1','W2'],['RG-CAB'])+column(F,[['counterH',ct+eff('counterH')],['cutB',eff('cutB')],['RG-CAB:h',eff('RG-CAB:h')],['run6',eff('run6')],['RG-1:h',eff('RG-1:h')]]);
+    return rail(F,['W1','W2'],['RG-CAB'])+column(F,[['counterH',ct+eff('counterH')],['cutB',eff('cutB')],['RG-CAB:h',eff('RG-CAB:h')]]);
   }
   /* ---------- Plan view of the kitchen (parts 0, 6, 7): north up, the east wall on the right. ---------- */
   function planArt(F,mode){
@@ -485,7 +477,7 @@
   }
   /* ---------- Dining Subpanel front (part 1): the 20 spaces, top and bottom exits. ---------- */
   const PANEL={x0:130,y0:96,w:145,hh:240};
-  const BOTTOM=['1','2','3','4','5'],TOP=['3','6','7','8','11','12','13','14','15','16','17','18','19','20'];
+  const BOTTOM=['1','2','3','4','5'],TOP=['2','6','7','8','11','12','13','14','15','16','17','18','19','20'];
   function panelArt(){
     const P=PANEL;let s=R(P.x0,P.y0,P.w,P.hh,'#f2f4f3',PAPER.ink,' stroke-width="2.4"');
     const inTop=n=>TOP.includes(String(n)),inBot=n=>BOTTOM.includes(String(n));
@@ -497,11 +489,15 @@
         R(x,y,57,18,sel?'#1f5f7a':(n<=8?'#ffffff':'#eef1ef'),PAPER.ink,' stroke-width="'+(sel?2.4:1.2)+'"')+T(x+28.5,y+14,String(n),'ke-t ke-num'+(sel?' ke-on':''))+'</g>';
     }
     const exits=(list,y,up)=>list.map((t,i)=>{const x=P.x0+18+i*(up?46:27);const dim=S.filter&&S.filter!==(up?'top':'bottom');return '<g opacity="'+(dim?0.25:1)+'">'+Ln(x,up?y:y,x,up?y-36:y+36,PAPER.run,' stroke-width="2.4"')+T(x,up?y-44:y+54,t,'ke-t ke-small')+'</g>';}).join('');
-    s+=exits(['1','2','3A','4','5'],P.y0+P.hh,false);
-    s+=exits(['3B·6·7','8'].concat([]),P.y0,true).replace(/3B·6·7/,'3B 6 7');
-    const tx=P.x0+P.w-42;
-    s+='<g opacity="'+(S.filter&&S.filter!=='top'?0.25:1)+'">'+Ln(tx,P.y0,tx,P.y0-36,PAPER.run,' stroke-width="2.4"')+T(tx,P.y0-44,'11–14','ke-t ke-small')+
-      '<circle cx="'+(tx+26)+'" cy="'+(P.y0-14)+'" r="7" fill="none" stroke="'+PAPER.muted+'" stroke-width="2"/>'+'<circle cx="'+(tx+26)+'" cy="'+(P.y0-30)+'" r="7" fill="none" stroke="'+PAPER.muted+'" stroke-width="2"/>'+'</g>';
+    s+=exits(['1','2A','3','4','5'],P.y0+P.hh,false);
+    /* top, final (Tisa 2026-12-09; Eaton X2 knockout drawing, scaled): south to north 9 and 10 (HVAC contractor),
+       conduit C, conduit B at the center, 8, conduit D, the bundle beside the north stud; conduit A out the south side */
+    const dimT=S.filter&&S.filter!=='top'?0.25:1,nx=P.x0+P.w,at=v=>P.x0+P.w*v/14.3;
+    s+='<g opacity="'+dimT+'">'+Ln(at(11.8),P.y0,at(11.8),P.y0-30,PAPER.run,' stroke-width="2.4"')+T(at(11.8)-4,P.y0-34,'8','ke-t ke-small','end')+
+      [-9,-5,-1].map(d=>Ln(nx+d,P.y0,nx+d,P.y0-36,PAPER.run,' stroke-width="2.4"')).join('')+T(nx+4,P.y0-44,'2B 6 7','ke-t ke-small')+
+      Ln(P.x0+4,P.y0,P.x0+4,P.y0-12,PAPER.muted,' stroke-width="2.4"')+
+      [[2.6,'C'],[7.15,'B'],[13.0,'D']].map(([v,n])=>'<rect x="'+(at(v)-4)+'" y="'+(P.y0-36)+'" width="8" height="36" fill="#fff" stroke="'+PAPER.muted+'" stroke-width="1.6"/>'+T(at(v),P.y0-40,n,'ke-t ke-small')).join('')+
+      '<path d="M'+P.x0+' '+(P.y0+18)+' H'+(P.x0-22)+' V'+(P.y0-36)+'" fill="none" stroke="'+PAPER.muted+'" stroke-width="6"/>'+T(P.x0-22,P.y0-40,'A','ke-t ke-small')+'</g>';
     s+=T(10,26,S.lang==='es'?'Arriba: al ático':'Top: up to the attic','ke-t ke-small','start');
     s+=T(10,P.y0+P.hh+84,S.lang==='es'?'Abajo: por el hueco del subtablero':'Bottom: down the panel bay','ke-t ke-small','start');
     s+=T(10,P.y0+P.hh+106,S.lang==='es'?'Entrada lateral del alimentador: en pausa':'Feeder side entry: on hold','ke-t ke-small ke-bad','start');
@@ -645,9 +641,9 @@
   /* ---------- Equipment & Supplies, checklist, manuals, steps, Guided link ---------- */
   const MANUAL_PART={Eaton:1,Haier:2,InSinkErator:3,Viking:4,Zephyr:4,Leviton:7,WAGO:7,Southwire:0};
   const APPLIANCES={fridge:[[2,'2']],south:[[3,'4'],[4,'5']],range:[[0,'6'],[1,'7']],panel:[[5,'']],devices:[[6,'']]};
-  const TAKEOFF={fridge:[0,1],south:[2,5,6],range:[3,4,7,8]};
+  const TAKEOFF={fridge:[0,4],south:[1,5,6],range:[2,3,7,8]};
   const BRING={start:['g-go0-start',4],panel:['g-go1-stage2',2],fridge:['g-go2-pull',3],south:['g-go3-pull',2],range:['g-go4-pull',3]};
-  const PARTBOXES={fridge:['E1','E2','REF-1'],south:['S1','S2','DW-GD'],range:['W1','W2','RG-CAB','RG-1']};
+  const PARTBOXES={fridge:['E1','E2','REF-1'],south:['S1','S2','DW-GD'],range:['W1','W2','RG-CAB']};
   function bringList(pid){
     const b=BRING[pid];if(!b)return [];
     const tx=blk(b[0],b[1]),all=[tx.text].concat(tx.list).join('\n');
@@ -739,7 +735,7 @@
     const l=L(),base=k.split(':')[0];
     if(k==='counterH')return fieldWords(row('counterH')).what.replace(/,.*$/,'');
     if(k==='r1'||k==='r2')return (S.lang==='es'?'Recorrido ':'Run ')+k.slice(1);
-    if(k==='row'||k==='cutB'||k==='run6')return fieldWords(row(k)).what;
+    if(k==='row'||k==='cutB')return fieldWords(row(k)).what;
     return boxName(base)+(k.indexOf(':h')>0?' · '+l.height.toLowerCase():'');
   }
 
@@ -868,17 +864,17 @@
     if(sub==='4.1'){
       s+='<div data-crew-slot="actions">'+fieldCard('West 1 and West 2 positions',['W1','W2'])+fieldCard('Counter outlet height, all six',['counterH'])+'</div>'+counterCheck('range')+ownerCard('Outlet on the step wall');
     }else if(sub==='4.2'){
-      s+='<div data-crew-slot="actions">'+fieldCard('Outlet behind the range: plug and gas shutoff fit',['RG-1:h'],choice('fit',l.fitQ,[['fits',l.fits],['hits',l.hits]],'RG-1'))+fieldCard('Cable B cut-over, West 1 to West 2',['cutB'])+'</div>';
+      s+='<div data-crew-slot="actions">'+fieldCard('Cable B cut-over, West 1 to West 2',['cutB'])+'</div>';
       const b=blk('g-go4-boxes',1);
-      s+='<div class="ke-card ke-fixed" data-crew-slot="guard"><h3>'+esc(l.fixed)+'</h3>'+ul(b.list.slice(1))+'</div>';
+      s+='<div class="ke-card ke-fixed" data-crew-slot="guard"><h3>'+esc(l.fixed)+'</h3>'+ul(b.list)+'</div>';
       const n=Wd('g-go4-plan').notes[0];if(n)s+=details(n.h,prose(n.text));
     }else{
       const at=G.FIELD.find(r=>r.ctl&&r.ctl.id==='attic');
-      s+='<div data-crew-slot="actions">'+fieldCard('Range cabinet box',['RG-CAB','RG-CAB:h'])+fieldCard('Circuit 6 run, cabinet box to range outlet',['run6'])+
+      s+='<div data-crew-slot="actions">'+fieldCard('Range outlet, in the right base',['RG-CAB','RG-CAB:h'])+
         '<div class="ke-card ke-field" data-card="attic"><h3>'+esc(fieldWords(at).what)+'</h3>'+choice('attic',l.atticQ,[['diagonal',l.diagonal],['along',l.alongJ]],'attic')+limits(at)+'</div></div>';
       s+=ownerCard('Range protection');
     }
-    return s+quick(sub==='4.1'?['counterH','W1','W2']:sub==='4.2'?['RG-1:h','cutB']:['RG-CAB','RG-CAB:h','run6'])+bottom('range');
+    return s+quick(sub==='4.1'?['counterH','W1','W2']:sub==='4.2'?['cutB']:['RG-CAB','RG-CAB:h'])+bottom('range');
   }
   function partLights(){
     /* Part 5 reads the four Guided lights pages (g-go5-*), in the page's language. */
@@ -1019,7 +1015,7 @@
     refresh();
     if(from!=='drag'&&root.U4PlanNav&&root.U4PlanNav.reportPlanContext)root.U4PlanNav.reportPlanContext(context());
   }
-  const cardOf=k=>({counterH:'counterH','REF-1:h':'REF-1','DW-GD:h':'DW-GD','RG-CAB:h':'RG-CAB','RG-1:h':'RG-1',r1:'runs12',r2:'runs12',W1:'W',W2:'W'})[k]||k;
+  const cardOf=k=>({counterH:'counterH','REF-1:h':'REF-1','DW-GD:h':'DW-GD','RG-CAB:h':'RG-CAB',r1:'runs12',r2:'runs12',W1:'W',W2:'W'})[k]||k;
   function tipFor(k){
     const l=L(),r=check(k),x=S.v[k];
     if(!fin(x))return '';
@@ -1032,7 +1028,7 @@
     if(k==='counterH'&&!r.ok)return l.heightHigh;
     if(k==='row')return (blk('g-go3-plan',1).list[1]||'');
     if(k.indexOf('DW-GD')===0)return blk('g-go3-pull',2).list[2]||'';
-    if(k==='cutB'||k==='run6'||k.indexOf('RG-CAB')===0)return fieldWords(row(k.split(':')[0])).governs;
+    if(k==='cutB'||k.indexOf('RG-CAB')===0)return fieldWords(row(k.split(':')[0])).governs;
     if(!r.ok)return C.reason(S.lang,r);
     return l.tipDefault;
   }
@@ -1041,11 +1037,10 @@
     S.choice[key]=S.choice[key]===val?undefined:val;
     if(S.choice[key]===undefined)delete S.choice[key];
     const v=S.choice[key];
-    S.last=({floorDown:'floor',fit:'RG-1'})[key]||key;
+    S.last=({floorDown:'floor'})[key]||key;
     S.tip=key==='floorDown'?(v==='no'?(blk('g-go0-start',1).text.split(/(?<=\.)\s+/).slice(-1)[0]||l.floorNoTip):v==='yes'?l.floorYesTip:'')
       :key==='clamp'?(v==='yes'?l.clampYes:v==='no'?l.clampNo:'')
       :key==='corner'?(v==='yes'?prose(blk('g-go3-corner',1).text).replace(/<[^>]+>/g,''):v==='no'?l.cornerNo:'')
-      :key==='fit'?(v==='fits'?l.fitTip:v==='hits'?l.hitTip:'')
       :key==='attic'?(v?l.atticTip:''):'';
     rerender();
   }

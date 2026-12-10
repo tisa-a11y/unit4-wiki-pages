@@ -18,8 +18,8 @@
       "es": "plans/kitchen-electrical/builder-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 23,
-        "es": 23
+        "en": 24,
+        "es": 24
       }
     },
     "diy": {
@@ -62,11 +62,12 @@
       "sheets": [
         "go1-layout",
         "go1-split",
-        "go1-stage2"
+        "go1-stage2",
+        "go1-check"
       ],
       "pages": {
-        "en": 4,
-        "es": 4
+        "en": 5,
+        "es": 5
       }
     },
     {
