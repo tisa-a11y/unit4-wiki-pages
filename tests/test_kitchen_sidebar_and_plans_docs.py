@@ -167,8 +167,12 @@ class KitchenSidebarAndPlansDocsTests(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(state["hasSinkSubpageInRail"], f"[{lang}] Sink subpage must be retired from sidebar: {state}")
                 self.assertEqual(state["nestedDocDropdowns"], 0, f"[{lang}] 3rd-level sidebar file dropdowns must be removed: {state}")
                 self.assertGreaterEqual(len(state["kitchenSubLinks"]), 5, f"[{lang}] Expected Kitchen subsections: {state}")
-                self.assertEqual(state["kitchenSubLinks"][0]["sec"], "sec-docs", f"[{lang}] Plans & Docs must be first under room: {state}")
-                self.assertEqual(state["kitchenSubLinks"][0]["text"], f"· {expected_lbl}", f"[{lang}] Unexpected sidebar label: {state}")
+                # 2026-12-10 (Tisa): every open group starts with an Overview link to the room page itself;
+                # Plans & Docs is the first section after it.
+                self.assertEqual(state["kitchenSubLinks"][0]["href"], "#kitchen", f"[{lang}] Overview link to the room must open the group: {state}")
+                self.assertIsNone(state["kitchenSubLinks"][0]["sec"], f"[{lang}] Overview link is not a section link: {state}")
+                self.assertEqual(state["kitchenSubLinks"][1]["sec"], "sec-docs", f"[{lang}] Plans & Docs must be the first section under room: {state}")
+                self.assertEqual(state["kitchenSubLinks"][1]["text"], f"· {expected_lbl}", f"[{lang}] Unexpected sidebar label: {state}")
                 self.assertTrue(
                     state["docsHeading"].startswith(f"{expected_lbl} ("),
                     f"[{lang}] Expected #sec-docs h2 to start with '{expected_lbl} (', got {state['docsHeading']!r}",
