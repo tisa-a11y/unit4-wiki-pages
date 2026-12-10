@@ -269,6 +269,22 @@ section.sheet {
   gap: 5px;
   margin-top: 4px;
 }
+#g-part-6 .g-shop-grid {
+  gap: 3.5px;
+}
+#g-part-6 .g-shop-card {
+  padding: 3px 7px;
+  font-size: 8.2pt;
+  line-height: 1.17;
+}
+#g-part-6 .g-shop-name {
+  font-size: 8.6pt;
+}
+#g-part-6 .g-qty-pill {
+  padding: 1px 6px;
+  margin: 1px 0;
+  font-size: 8.15pt;
+}
 .g-shop-card {
   padding: 4px 8px;
   background: #ffffff;
@@ -324,10 +340,10 @@ section.sheet {
 def svg_zone_badge(active_part: int) -> str:
     """Compact 220x118 house-zone locator for each Part opener (`effPt >= 8.5pt`)."""
     zones = [
-        (4, "Roof Cone & Cap (Part 4)", 18),
+        (4, "Roof Cone or Curb (4A / 4B)", 18),
         (2, "Flat-Roof Cut (Part 2)", 37),
         (3, "66\" Attic & Pipe (Part 3)", 56),
-        (5, "Ceiling & 1x14 Box (Part 5)", 75),
+        (5, "Ceiling & Wood Box (Part 5)", 75),
         (1, "Kitchen Range Wall (Part 1)", 94),
     ]
     rows = [
@@ -391,8 +407,8 @@ def svg_part0_overview() -> str:
   <text x="84" y="313" text-anchor="middle" font-size="12.4" font-weight="800" fill="#123f37">33&quot; center</text>
 
   <!-- Right-hand Part callouts -->
-  <text x="155" y="21" font-size="12.5" font-weight="800" fill="#a84519">Part 4: Cone &amp; Cap</text>
-  <text x="155" y="36" font-size="12.3" fill="#39504e">8&quot; to 12&quot; cone + cap</text>
+  <text x="155" y="21" font-size="12.4" font-weight="800" fill="#a84519">Part 4A/4B: Roof Exit</text>
+  <text x="155" y="36" font-size="12.3" fill="#39504e">Tall cone OR wood curb</text>
 
   <text x="155" y="61" font-size="12.5" font-weight="800" fill="#123f37">Part 2: 6-1/2&quot; Roof Cut</text>
   <text x="155" y="76" font-size="12.3" fill="#39504e">Between intact rafters</text>
@@ -401,8 +417,8 @@ def svg_part0_overview() -> str:
   <text x="155" y="121" font-size="12.3" fill="#39504e">Crimped ends down</text>
   <text x="155" y="136" font-size="12.3" fill="#39504e">+ two 12&quot; side 2x4s</text>
 
-  <text x="155" y="166" font-size="12.5" font-weight="800" fill="#9e6416">Part 5: 1x14 Wood Box</text>
-  <text x="155" y="181" font-size="12.3" fill="#39504e">Red firestop + 4 cleats</text>
+  <text x="155" y="166" font-size="12.5" font-weight="800" fill="#9e6416">Part 5: 3-Sided Box</text>
+  <text x="155" y="181" font-size="12.3" fill="#39504e">Opt A pine OR B poplar</text>
 
   <text x="155" y="214" font-size="12.5" font-weight="800" fill="#15803d">Part 1: Hang &amp; Power</text>
   <text x="155" y="229" font-size="12.3" fill="#39504e">Hood 67&quot; (66&quot; min)</text>
@@ -581,9 +597,9 @@ def svg_p3_a3() -> str:
 
   <text x="162" y="30" font-size="13.6" font-weight="800" fill="#123f37">Cut PLAIN top end to:</text>
   <text x="162" y="49" font-size="13.0" fill="#39504e">Middle pipe top to deck</text>
-  <text x="162" y="67" font-size="13.0" fill="#39504e">+ 1-1/2&quot; lap + cone + 4&quot;</text>
-  <text x="162" y="92" font-size="13.8" font-weight="800" fill="#0c6862">About 23-3/4&quot; to 27-3/4&quot;</text>
-  <text x="162" y="110" font-size="13.0" fill="#465c5a">(lower crimped end down)</text>
+  <text x="162" y="67" font-size="13.0" fill="#39504e">+ 1-1/2&quot; + (cone+4 / curb+3)</text>
+  <text x="162" y="92" font-size="13.6" font-weight="800" fill="#0c6862">Opt A ~23-3/4&quot;–27-3/4&quot;</text>
+  <text x="162" y="110" font-size="13.1" font-weight="700" fill="#92400e">Opt B ~24&quot;–26&quot; (curb)</text>
   <text x="162" y="136" font-size="13.3" font-weight="700" fill="#8a2f14">Never screw into roof deck</text>
 </svg>"""
 
@@ -645,6 +661,70 @@ def svg_p4_a3() -> str:
 </svg>"""
 
 
+def svg_p4b_a1() -> str:
+    return """<svg viewBox="0 0 360 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: frame 11 by 11 inch inside 2x10 or 2x12 wood roof curb with 45-degree cant strips over 6-1/2 inch hole">
+  <rect x="16" y="114" width="144" height="8" fill="#35524d"/>
+  <rect x="28" y="122" width="18" height="30" fill="#efe6d8" stroke="#7a5a2a" stroke-width="1.3"/>
+  <rect x="130" y="122" width="18" height="30" fill="#efe6d8" stroke="#7a5a2a" stroke-width="1.3"/>
+  <rect x="76" y="24" width="24" height="114" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.8"/>
+  <rect x="46" y="66" width="14" height="48" fill="#fde68a" stroke="#92400e" stroke-width="1.7"/>
+  <rect x="116" y="66" width="14" height="48" fill="#fde68a" stroke="#92400e" stroke-width="1.7"/>
+  <polygon points="30,114 46,114 46,98" fill="#d97706"/>
+  <polygon points="146,114 130,114 130,98" fill="#d97706"/>
+
+  <text x="168" y="32" font-size="13.6" font-weight="800" fill="#92400e">11&quot;x11&quot; inside wood curb</text>
+  <text x="168" y="51" font-size="13.1" fill="#39504e">2x10 or 2x12 (14&quot;x14&quot; out)</text>
+  <text x="168" y="69" font-size="13.1" fill="#39504e">At least 8&quot; above roof</text>
+  <text x="168" y="96" font-size="13.4" font-weight="700" fill="#123f37">Anchor to intact rafters</text>
+  <text x="168" y="115" font-size="13.1" fill="#a84519">Add 45-degree cant strips</text>
+  <text x="168" y="134" font-size="13.0" fill="#465c5a">all around outer base</text>
+</svg>"""
+
+
+def svg_p4b_a2() -> str:
+    return """<svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: roofer wraps base flashing membrane up cant strips and over curb top while 6-inch pipe extends 3 inches above curb">
+  <rect x="16" y="126" width="144" height="8" fill="#35524d"/>
+  <rect x="76" y="34" width="24" height="106" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.8"/>
+  <rect x="46" y="76" width="14" height="50" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+  <rect x="116" y="76" width="14" height="50" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
+  <polygon points="30,126 46,126 46,110" fill="#d97706"/>
+  <polygon points="146,126 130,126 130,110" fill="#d97706"/>
+  <polyline points="18,125 30,125 46,109 46,74 60,74" fill="none" stroke="#a84519" stroke-width="3.2"/>
+  <polyline points="158,125 146,125 130,109 130,74 116,74" fill="none" stroke="#a84519" stroke-width="3.2"/>
+  <text x="88" y="154" text-anchor="middle" font-size="12.8" fill="#465c5a">Membrane wraps curb top</text>
+
+  <text x="168" y="34" font-size="13.6" font-weight="800" fill="#a84519">Wrap membrane OVER top</text>
+  <text x="168" y="53" font-size="13.1" fill="#39504e">Roofer carries base plies</text>
+  <text x="168" y="71" font-size="13.1" fill="#39504e">up cant strips &amp; over curb</text>
+  <text x="168" y="99" font-size="13.5" font-weight="800" fill="#0c6862">Pipe top: curb + 3&quot;</text>
+  <text x="168" y="118" font-size="13.1" fill="#39504e">(12-1/4&quot; to 14-1/4&quot; above</text>
+  <text x="168" y="136" font-size="13.1" fill="#39504e">deck; 2-1/4&quot; clear inside)</text>
+</svg>"""
+
+
+def svg_p4b_a3() -> str:
+    return """<svg viewBox="0 0 360 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: 14-1/2 inch counterflashing cap adapter screwed through vertical side skirt only, raised gooseneck cap, and hose test">
+  <rect x="14" y="134" width="138" height="8" fill="#35524d"/>
+  <rect x="64" y="42" width="22" height="104" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.8"/>
+  <rect x="40" y="88" width="12" height="46" fill="#fde68a" stroke="#92400e" stroke-width="1.4"/>
+  <rect x="98" y="88" width="12" height="46" fill="#fde68a" stroke="#92400e" stroke-width="1.4"/>
+  <polyline points="34,104 34,82 116,82 116,104" fill="none" stroke="#123f37" stroke-width="2.4"/>
+  <rect x="60" y="73" width="30" height="7" fill="#cbd5e1" stroke="#123f37" stroke-width="1.4"/>
+  <path d="M 62 73 L 62 24 L 118 24 L 124 52 L 86 52" fill="#dfe9e2" stroke="#123f37" stroke-width="1.8"/>
+  <line x1="134" y1="52" x2="134" y2="134" stroke="#123f37" stroke-width="1.6"/>
+  <line x1="129" y1="52" x2="139" y2="52" stroke="#123f37" stroke-width="1.6"/>
+  <line x1="129" y1="134" x2="139" y2="134" stroke="#123f37" stroke-width="1.6"/>
+  <text x="76" y="160" text-anchor="middle" font-size="12.8" fill="#465c5a">Hose test + 3 fan speeds</text>
+
+  <text x="152" y="32" font-size="13.5" font-weight="800" fill="#123f37">14-1/2&quot; counterflashing cap</text>
+  <text x="152" y="50" font-size="13.1" fill="#8a2f14">Screw side skirt ONLY</text>
+  <text x="152" y="68" font-size="13.0" fill="#465c5a">(never screw through top)</text>
+  <text x="152" y="96" font-size="13.5" font-weight="800" fill="#0c6862">Gooseneck: 12&quot;–18&quot; clear</text>
+  <text x="152" y="114" font-size="13.1" fill="#39504e">Seal 6&quot; collar + pest mesh</text>
+  <text x="152" y="140" font-size="13.4" font-weight="800" fill="#0284c7">Dry-weather hose test</text>
+</svg>"""
+
+
 def svg_p5_a1() -> str:
     return """<svg viewBox="0 0 360 166" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: gun red fireblock caulk flush at 121-1/2 inch ceiling, measure cover gap, then lower upper cover">
   <line x1="18" y1="30" x2="150" y2="30" stroke="#123f37" stroke-width="2.6"/>
@@ -690,6 +770,8 @@ def svg_p5_a2_true_scale() -> str:
   <rect x="{x_out_l:.1f}" y="{ty:.1f}" width="{th:.1f}" height="{side_d:.1f}" fill="#fcecd2" stroke="#9e6416" stroke-width="1.5"/>
   <rect x="{x_in_r:.1f}" y="{ty:.1f}" width="{th:.1f}" height="{side_d:.1f}" fill="#fcecd2" stroke="#9e6416" stroke-width="1.5"/>
   <rect x="{x_out_l:.1f}" y="{ty + side_d:.1f}" width="{10.375 * k:.1f}" height="{th:.1f}" fill="#f5d19b" stroke="#7a4206" stroke-width="1.7"/>
+  <line x1="{x_out_l:.1f}" y1="{ty + side_d + th:.1f}" x2="{x_in_l:.1f}" y2="{ty + side_d:.1f}" stroke="#7a4206" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <line x1="{x_out_l + 10.375 * k:.1f}" y1="{ty + side_d + th:.1f}" x2="{x_in_r:.1f}" y2="{ty + side_d:.1f}" stroke="#7a4206" stroke-width="1.5" stroke-dasharray="3 2"/>
 
   <rect x="{x_in_l:.1f}" y="{ty:.1f}" width="{cl_w:.1f}" height="{cl_d:.1f}" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
   <rect x="{x_in_r - cl_w:.1f}" y="{ty:.1f}" width="{cl_w:.1f}" height="{cl_d:.1f}" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
@@ -707,13 +789,13 @@ def svg_p5_a2_true_scale() -> str:
   <line x1="{px_r:.1f}" y1="168" x2="{px_r:.1f}" y2="178" stroke="#123f37" stroke-width="1.6"/>
   <text x="{cx:.1f}" y="191" text-anchor="middle" font-size="11.6" font-weight="700" fill="#123f37">6&quot; scale (1:6 print)</text>
 
-  <text x="184" y="34" font-size="12.1" font-weight="800" fill="#7a4206">Front: 10-3/8&quot;</text>
-  <text x="184" y="51" font-size="12.1" font-weight="800" fill="#9e6416">2 Sides: 7-5/8&quot;</text>
-  <text x="184" y="68" font-size="11.7" fill="#39504e">Inside: 8-7/8&quot; x 7-5/8&quot;</text>
-  <text x="184" y="93" font-size="12.1" font-weight="800" fill="#15803d">Four 2x2 cleats</text>
-  <text x="184" y="110" font-size="11.7" fill="#39504e">1-3/4&quot; out from tile</text>
-  <text x="184" y="130" font-size="11.7" font-weight="700" fill="#123f37">3-1/2&quot; or 4&quot; screws</text>
-  <text x="184" y="147" font-size="11.6" fill="#465c5a">up into 12&quot; 2x4s</text>
+  <text x="184" y="34" font-size="12.0" font-weight="800" fill="#7a4206">Opt A: Butt-lap pine</text>
+  <text x="184" y="50" font-size="11.7" fill="#39504e">10-3/8&quot; + two 7-5/8&quot;</text>
+  <text x="184" y="70" font-size="12.0" font-weight="800" fill="#9e6416">Opt B: 45° poplar</text>
+  <text x="184" y="86" font-size="11.7" fill="#39504e">10-3/8&quot; + two 8-3/8&quot;</text>
+  <text x="184" y="106" font-size="12.0" font-weight="800" fill="#15803d">Four 2x2 cleats</text>
+  <text x="184" y="122" font-size="11.7" fill="#39504e">1-3/4&quot; out from tile</text>
+  <text x="184" y="140" font-size="11.6" font-weight="700" fill="#123f37">Inside: 8-7/8&quot; x 7-5/8&quot;</text>
 </svg>"""
 
 
@@ -729,7 +811,7 @@ def svg_p5_a3() -> str:
 </svg>"""
 
 
-def _kicker(d: dict, page_no: int, total: int = 9) -> str:
+def _kicker(d: dict, page_no: int, total: int = 10) -> str:
     return (
         f'<div class="g-kicker">'
         f'<span>1231 11th Avenue &middot; Unit 4 &middot; Guided Field Plan</span>'
@@ -738,7 +820,7 @@ def _kicker(d: dict, page_no: int, total: int = 9) -> str:
     )
 
 
-def _foot(left: str, page_no: int, total: int = 9) -> str:
+def _foot(left: str, page_no: int, total: int = 10) -> str:
     return (
         f'<div class="g-foot">'
         f'<span>{esc(left)}</span>'
@@ -832,13 +914,13 @@ def build_crew_guided_html(d: dict) -> str:
           <p class="g-part-lbl">Guided Plan &middot; Part 0 &middot; Start Here</p>
           <h1 class="g-h1">How the Vent &amp; Flat-Roof Exit Work</h1>
           <p class="g-cue">Facing west in the kitchen: south step corner is 0&quot; on your left; north corner is 66-1/4&quot; on your right.</p>
-          <p style="margin:3px 0;font-size:8.9pt;">Exhaust rises <strong>straight up with no bends</strong> in three 5-ft sections of 6&quot; steel pipe (all <strong>crimped ends pointing down</strong> so condensate stays inside) through the 121-1/2&quot; ceiling and <strong>66&quot; attic</strong>. Key parts: <strong>tall flashing cone</strong> (8&quot; to 12&quot; waterproof roof jack), <strong>storm collar</strong> (metal ring sealed above cone), <strong>gooseneck cap</strong> (raised curved hood with backdraft flapper &amp; screen), and <strong>3-sided 1x14 pine ceiling box</strong> on four <strong>2x2 corner cleats</strong>.</p>
+          <p style="margin:3px 0;font-size:8.85pt;">Exhaust rises <strong>straight up with no bends</strong> in three 5-ft sections of 6&quot; steel pipe (all <strong>crimped ends pointing down</strong>) through the 121-1/2&quot; ceiling and <strong>66&quot; attic</strong>. Both flat-roof exit options are instructed in full: <strong>Option A (Part 4A)</strong> uses an 8&quot; to 12&quot; <strong>tall flashing cone</strong> + <strong>storm collar</strong>, OR <strong>Option B (Part 4B)</strong> uses a site-built <strong>2x10/2x12 wood roof curb</strong> + <strong>14-1/2&quot; curb cap skirt</strong> (both topped by a raised 6&quot; <strong>gooseneck cap</strong>). At the ceiling, <strong>Part 5</strong> gives both <strong>Option A (square butt-lap 1x14 pine)</strong> and <strong>Option B (45-degree mitered 3/4&quot; poplar)</strong> on the same four <strong>2x2 corner cleats</strong>.</p>
           <p style="margin:3px 0;font-size:8.7pt;color:#39504e;"><strong>Heights:</strong> Measured above finished floor. Off bare wood subfloor? Add <strong>3/4&quot; provisional</strong> (verify floor buildup on site).</p>
           <div class="g-hold-box">
-            <strong>Stop before cutting the roof:</strong> Wait for owner go, dry weather, attic plumb check, and the <strong>makeup-air check</strong> (heating contractor confirms enough fresh air enters the flat so the 685 cubic-feet-per-minute hood cannot pull gas-furnace exhaust backward; crew waits for owner's go). Rafter on mark? Stop and ask owner.
+            <strong>Stop before cutting the roof:</strong> Confirm dry weather, attic plumb check, and the heating contractor's <strong>makeup-air check</strong> (<strong>Path A:</strong> natural infiltration passes furnace draft check, OR <strong>Path B:</strong> interlocked fresh-air damper scope confirmed so the 685 cubic-feet-per-minute hood cannot pull gas-furnace exhaust backward). Rafter on mark? Stop and ask owner.
           </div>
           <div class="g-grab-line" style="margin-top:4px;">
-            <strong>Where to start:</strong> Stage Tools (<strong>Part 7</strong>) &amp; Supplies (<strong>Part 6</strong> — roofer checks roof surface in Part 2 before buying cone), then follow <strong>Parts 1 to 5</strong>. Open choices &amp; manuals: <strong>Part 8</strong>.
+            <strong>Where to start:</strong> Stage Tools (<strong>Part 7</strong>) &amp; Supplies (<strong>Part 6</strong> — roofer picks Roof Option A or B in Part 2 before buying flashing), then follow <strong>Parts 1 to 3</strong>, <strong>Part 4A or 4B</strong>, and <strong>Part 5</strong>.
           </div>
         </div>
         <figure class="g-fig">
@@ -918,7 +1000,7 @@ def build_crew_guided_html(d: dict) -> str:
       <div class="g-step-row">
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Clear pre-cut holds FIRST, then drill 1/8&quot; locator</h2></div>
-          <div class="g-ask"><strong>Wait for owner go before drilling:</strong> Confirm owner release, dry weather, and the heating contractor's makeup-air check (fresh air so the 685 cubic-feet-per-minute hood cannot back-draft the gas furnace) are cleared first.</div>
+          <div class="g-ask"><strong>Clear holds before drilling:</strong> Confirm dry weather and the heating contractor's makeup-air check (<strong>Path A:</strong> natural infiltration passes furnace draft check, OR <strong>Path B:</strong> interlocked fresh-air damper scope confirmed so the 685 cubic-feet-per-minute hood cannot back-draft the gas furnace).</div>
           <p>Drill a <strong>1/8&quot; locator hole</strong> straight up at the attic plumb mark (seal immediately if work pauses). Measure on the roof: stay at least <strong>3 ft</strong> from lot lines and operable windows/skylights, and <strong>10 ft</strong> from air intakes (or 3 ft above).</p>
         </div>
         {_fig_nt(svg_p2_a1())}
@@ -926,9 +1008,9 @@ def build_crew_guided_html(d: dict) -> str:
 
       <div class="g-step-row">
         <div class="g-words">
-          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Licensed roofer matches cone to flat-roof surface</h2></div>
-          <div class="g-decision"><strong>Field decision — Roof surface (licensed roofer selects &amp; bonds):</strong> Before buying or bonding the recommended <strong>8&quot; to 12&quot; tall cone</strong>, roofer checks whether the roof is <strong>A (granule roll)</strong>, <strong>B (tar &amp; gravel)</strong>, or <strong>C (smooth single-ply)</strong> at right. Never put asphalt cement on rubber or plastic single-ply.</div>
-          <p>Licensed roofer performs all flashing bonding (prefer cold-applied roll adhesive or self-adhered plies; fire watch if torched).</p>
+          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Licensed roofer picks Roof Option A or B &amp; matches surface</h2></div>
+          <div class="g-decision"><strong>Field decision — Roof Option A vs. Option B &amp; surface (roofer selects):</strong> Check whether the roof is <strong>A (granule roll)</strong>, <strong>B (tar &amp; gravel)</strong>, or <strong>C (smooth single-ply)</strong> at right, and pick <strong>Option A (8&quot;–12&quot; Tall Cone, Part 4A)</strong> for positive-draining roof OR <strong>Option B (2x10/2x12 Wood Curb, Part 4B)</strong> for ponding zones / thick gravel. Never put asphalt cement on single-ply.</div>
+          <p>Licensed roofer performs all flashing bonding (prefer cold-applied roll adhesive, self-adhered plies, or heat-weld; fire watch if torched).</p>
         </div>
         <figure class="g-fig">{svg_p2_a2()}</figure>
       </div>
@@ -980,25 +1062,25 @@ def build_crew_guided_html(d: dict) -> str:
       <div class="g-step-row">
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">3</span><h2 class="g-step-title">Cut PLAIN upper end of top stick, lower &amp; strap</h2></div>
-          <div class="g-decision"><strong>Field decision — Top pipe cut (crew / roofer cuts from measurement):</strong> Measure from the <strong>top end of the middle pipe section up to the top of the roof deck</strong> (~10-1/4&quot;) + <strong>1-1/2&quot; overlap + your cone height (8&quot; to 12&quot;) + 4&quot;</strong> (<strong>about 23-3/4&quot; to 27-3/4&quot;</strong>; 25-3/4&quot; for a 10&quot; cone). Cut off excess from the <strong>plain upper end</strong>.</div>
-          <p>Lower from the roof so its <strong>intact crimped lower end slides 1-1/2&quot; inside</strong> the middle stick; drive 3 screws, tape and mastic, and strap to vertical rafter sides.</p>
+          <div class="g-decision"><strong>Field decision — Top pipe cut (matches Option A or Option B):</strong> Measure <strong>top end of middle pipe section up to top of roof deck</strong> (~10-1/4&quot;) + <strong>1-1/2&quot; overlap</strong> + either <strong>[Option A: cone height (8&quot;–12&quot;) + 4&quot; = ~23-3/4&quot; to 27-3/4&quot;]</strong> OR <strong>[Option B: wood curb height (9-1/4&quot;–11-1/4&quot;) + 3&quot; = ~24&quot; to 26&quot;]</strong>. Cut excess off the <strong>plain upper end</strong>.</div>
+          <p><em>(If using Roof Option B, frame the wood curb in Part 4B Step 1 before lowering this top stick.)</em> Lower so its <strong>intact crimped lower end slides 1-1/2&quot; inside</strong> the middle stick; drive 3 screws, tape/mastic, and strap to rafter sides.</p>
         </div>
         {_fig_nt(svg_p3_a3())}
       </div>
     </div>
-    {_foot("Part 3 — all 3 pipe sticks point crimped end down; cut plain upper end stands cone height + 4\" above roof deck.", 4)}
+    {_foot("Part 3 — follow Part 4A next if using Roof Option A (Tall Cone), or Part 4B next if using Roof Option B (Wood Curb).", 4)}
   </section>
 
-  <!-- SHEET 5: PART 4 TALL CONE, COLLAR, GOOSENECK CAP & TESTS -->
-  <section class="sheet" id="g-part-4">
+  <!-- SHEET 5: PART 4A — ROOF OPTION A: TALL FLASHING CONE, COLLAR, GOOSENECK CAP & TESTS -->
+  <section class="sheet" id="g-part-4a">
     <div>
       {_kicker(d, 5)}
       <div class="g-opener">
         <div>
-          <p class="g-part-lbl">Guided Plan &middot; Part 4 of 5 &middot; Flat Roof + 66&quot; Attic Check</p>
-          <h1 class="g-h1">Flash Tall Cone, Mount Cap &amp; Test</h1>
-          <p class="g-cue">On the flat roof above the kitchen west wall, with a helper checking inside the 66&quot; attic below.</p>
-          <div class="g-grab-line"><strong>Grab for Part 4:</strong> Recommended 8&quot; to 12&quot; tall-cone flashing + 2 tubes compatible roof sealant &middot; 6&quot; storm collar + raised 6&quot; metal gooseneck damper cap &middot; trowel, snips, caulk gun, 1/4&quot; driver &amp; garden hose.</div>
+          <p class="g-part-lbl">Guided Plan &middot; Part 4A of 5 (Roof Option A) &middot; Flat Roof + 66&quot; Attic Check</p>
+          <h1 class="g-h1">Option A — Tall Cone, Storm Collar &amp; Cap</h1>
+          <p class="g-cue">Use Part 4A when the roof drains cleanly and uses an 8&quot; to 12&quot; tall cone. (If building a wood roof curb instead, skip to Part 4B on Sheet 6.)</p>
+          <div class="g-grab-line"><strong>Grab for Part 4A (Option A):</strong> 8&quot; to 12&quot; tall-cone flashing + 2 tubes compatible roof sealant &middot; 6&quot; storm collar + raised 6&quot; metal gooseneck damper cap &middot; trowel, snips, caulk gun, 1/4&quot; driver &amp; garden hose.</div>
         </div>
         <figure class="g-fig">{svg_zone_badge(4)}</figure>
       </div>
@@ -1006,8 +1088,8 @@ def build_crew_guided_html(d: dict) -> str:
       <div class="g-step-row">
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Slide the 8&quot; to 12&quot; tall cone down &amp; bond flange</h2></div>
-          <div class="g-ask"><strong>Ask the owner (recommended, drawn here, waiting for owner's OK):</strong> Confirm owner approval of the 8&quot; to 12&quot; tall-cone flashing + gooseneck cap assembly before permanent roof tie-in.</div>
-          <p>Slide the tall cone over the 6&quot; pipe flat onto the roof. Licensed roofer laps and bonds the base flange watertight into the roof layers so water sheds smoothly with no ponding lip.</p>
+          <p>Slide the <strong>8&quot; to 12&quot; tall-cone flashing</strong> down over the 6&quot; pipe flat onto the prepped roof surface (at least 8&quot; vertical cone rise above membrane).</p>
+          <p>Licensed roofer laps and bonds the base flange watertight into the matching roof plies so water sheds smoothly with no ponding lip or exposed fastener heads.</p>
         </div>
         {_fig_nt(svg_p4_a1())}
       </div>
@@ -1015,7 +1097,7 @@ def build_crew_guided_html(d: dict) -> str:
       <div class="g-step-row">
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Trim pipe 4&quot; above cone, clamp collar &amp; set cap</h2></div>
-          <p>Always measure <strong>4&quot; above your installed cone top</strong> and trim the plain upper pipe end square if needed (12&quot; to 16&quot; above roof deck). Clamp the <strong>6&quot; storm collar 1/4&quot; above the cone</strong> and seal its top lip.</p>
+          <p>Measure <strong>4&quot; above your installed cone top</strong> and trim the plain upper pipe end square if needed (12&quot; to 16&quot; above roof deck). Clamp the <strong>6&quot; storm collar 1/4&quot; above the cone</strong> and seal its top lip.</p>
           <p>Slip on and screw the <strong>raised 6&quot; metal gooseneck damper cap</strong> (12&quot; to 18&quot; clear opening above roof; check damper &amp; 1/4&quot; to 1/2&quot; mesh).</p>
         </div>
         {_fig_nt(svg_p4_a2())}
@@ -1025,24 +1107,68 @@ def build_crew_guided_html(d: dict) -> str:
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">3</span><h2 class="g-step-title">Run garden-hose leak check &amp; 3-speed fan test</h2></div>
           <p>Flow water from a garden hose around the flashed base while your helper checks with a headlamp in the 66&quot; attic that sheathing and rafters stay dry.</p>
-          <p class="g-check-line">&#10003; Turn Circuit 7 ON, test speeds 1, 2, and 3 (685 cubic feet per minute on High), and listen for quiet damper drop.</p>
+          <p class="g-check-line">&#10003; Turn Circuit 7 ON, test speeds 1, 2, and 3 (685 cubic feet per minute on High), listen for quiet damper drop, then go to Part 5 (Sheet 7).</p>
         </div>
         {_fig_nt(svg_p4_a3())}
       </div>
     </div>
-    {_foot("Part 4 — confirm attic framing stays dry under water test before building the ceiling box in Part 5.", 5)}
+    {_foot("Part 4A (Option A) — confirm attic framing stays bone-dry under water test before closing the ceiling box in Part 5.", 5)}
   </section>
 
-  <!-- SHEET 6: PART 5 FIRESTOP, 4 CORNER CLEATS & 3-SIDED 1x14 BOX -->
-  <section class="sheet" id="g-part-5">
+  <!-- SHEET 6: PART 4B — ROOF OPTION B: SITE-BUILT WOOD ROOF CURB & COUNTERFLASHING CAP -->
+  <section class="sheet" id="g-part-4b">
     <div>
       {_kicker(d, 6)}
       <div class="g-opener">
         <div>
+          <p class="g-part-lbl">Guided Plan &middot; Part 4B of 5 (Roof Option B) &middot; Flat Roof + 66&quot; Attic Check</p>
+          <h1 class="g-h1">Option B — Wood Roof Curb &amp; Curb-Mount Cap</h1>
+          <p class="g-cue">Use Part 4B instead of Part 4A in dead-flat ponding spots, thick tar-and-gravel buildup, or whenever the roofer prefers a curbed box.</p>
+          <div class="g-grab-line"><strong>Grab for Part 4B (Option B):</strong> 2x10 or 2x12 &times; 6-ft Douglas fir + 6 ft of 45-degree cant strip &middot; #10 &times; 3-1/2&quot; screws &middot; roofer base-flashing plies &amp; 2 tubes sealant &middot; 14-1/2&quot; &times; 14-1/2&quot; metal counterflashing cap adapter + raised 6&quot; gooseneck damper cap &amp; garden hose.</div>
+        </div>
+        <figure class="g-fig">{svg_zone_badge(4)}</figure>
+      </div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Frame 11&quot;&times;11&quot; inside wood curb (at least 8&quot;) + cant strips</h2></div>
+          <p>Cut two <strong>14&quot;</strong> and two <strong>11&quot;</strong> pieces of <strong>2x10 (9-1/4&quot;) or 2x12 (11-1/4&quot;) Douglas fir</strong> to form an <strong>11&quot; &times; 11&quot; clear inside (14&quot; &times; 14&quot; outside)</strong> curb centered over the 6-1/2&quot; hole (gives 2-1/4&quot; clear around the 6&quot; pipe and rises <strong>at least 8&quot; above finished roof</strong>).</p>
+          <p>Anchor into intact rafters/headers (#10 &times; 3-1/2&quot; screws, never cut a rafter) and set <strong>45-degree cant strips</strong> around all 4 outer base edges.</p>
+        </div>
+        {_fig_nt(svg_p4b_a1())}
+      </div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Wrap roof membrane over curb top; pipe 3&quot; above curb</h2></div>
+          <p>Licensed roofer laps and bonds base-flashing membrane smoothly up the 45-degree cant strips, up all 4 vertical curb walls, and <strong>all the way over the top edge of the wood curb</strong> (continuous vertical water dam).</p>
+          <p>Lower the pre-cut top 6&quot; pipe stick (crimped end down) so its plain upper end stands <strong>3&quot; above the wrapped curb top</strong> (12-1/4&quot; to 14-1/4&quot; above roof deck).</p>
+        </div>
+        {_fig_nt(svg_p4b_a2())}
+      </div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">3</span><h2 class="g-step-title">Set 14-1/2&quot; counterflashing cap skirt &amp; run tests</h2></div>
+          <p>Set the <strong>14-1/2&quot; &times; 14-1/2&quot; metal counterflashing cap adapter</strong> (2&quot; vertical turn-down skirt) over the curb; drive stainless screws <strong>horizontally into the side skirt ONLY — never downward through the top</strong>. Seal the 6&quot; collar and fasten the <strong>raised 6&quot; metal gooseneck damper cap</strong> (12&quot; to 18&quot; clear above roof).</p>
+          <p class="g-check-line">&#10003; Run dry-weather garden-hose water test (confirm attic rafters stay bone-dry) and test all 3 fan speeds before Part 5.</p>
+        </div>
+        {_fig_nt(svg_p4b_a3())}
+      </div>
+    </div>
+    {_foot("Part 4B (Option B) — screw counterflashing cap horizontally through vertical side skirt only; confirm attic stays bone-dry.", 6)}
+  </section>
+
+  <!-- SHEET 7: PART 5 FIRESTOP, 4 CORNER CLEATS & 3-SIDED CEILING BOX (OPTION A PINE OR OPTION B POPLAR) -->
+  <section class="sheet" id="g-part-5">
+    <div>
+      {_kicker(d, 7)}
+      <div class="g-opener">
+        <div>
           <p class="g-part-lbl">Guided Plan &middot; Part 5 of 5 &middot; Top of Kitchen West Wall</p>
-          <h1 class="g-h1">Firestop Ceiling &amp; Fit 3-Sided 1x14 Box</h1>
-          <p class="g-cue">At the top of the west range wall (111&quot; to 121-1/2&quot; above finished floor), centered on 33&quot;.</p>
-          <div class="g-grab-line"><strong>Grab for Part 5:</strong> 2 tubes red fireblock caulk &middot; 1x14 &times; 6-ft primed pine + four 2x2 cleats (1-3/4&quot; long) &middot; #10 &times; 3-1/2&quot; &amp; #10 &times; 4&quot; screws &middot; 16-gauge &amp; 18-gauge nailers, saw, stain-blocking primer, spackle, caulk &amp; 100% silicone.</div>
+          <h1 class="g-h1">Firestop Ceiling &amp; Fit 3-Sided Wood Box</h1>
+          <p class="g-cue">Top of west range wall (111&quot; to 121-1/2&quot; above finished floor), centered on 33&quot;. Gives BOTH Option A (Butt-Lap Pine) and Option B (45° Poplar).</p>
+          <div class="g-grab-line"><strong>Grab for Part 5:</strong> 2 tubes red fireblock caulk &middot; four 2x2 cleats (1-3/4&quot; long) + #10 &times; 3-1/2&quot; &amp; 4&quot; screws &middot; <strong>Option A:</strong> 1x14 &times; 6-ft primed pine OR <strong>Option B:</strong> 3/4&quot; &times; 6-ft primed poplar + wood glue &middot; 16-gauge &amp; 18-gauge nailers, saw, stain-blocking primer, spackle, caulk &amp; 100% silicone.</div>
         </div>
         <figure class="g-fig">{svg_zone_badge(5)}</figure>
       </div>
@@ -1051,16 +1177,16 @@ def build_crew_guided_html(d: dict) -> str:
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Firestop ceiling, measure cover gap, then lower cover</h2></div>
           <p>Check ceiling plaster + lath thickness at the 6&quot; hole, then gun <strong>red fireblock caulk</strong> flush around the pipe. Fit the 8-5/8&quot; &times; 7-1/2&quot; stainless covers and slide the upper cover up (111&quot; to 117&quot;).</p>
-          <div class="g-decision"><strong>Field decision — Box height (carpenter rips to measured gap):</strong> Measure remaining ceiling gap (4-1/2&quot; to 10-1/2&quot;) and add <strong>1&quot; overlap</strong> (sets 5-1/2&quot; to 11-1/2&quot; rip width for the 1x14 boards), then <strong>lower the upper cover</strong> so your drill fits.</div>
+          <div class="g-decision"><strong>Field decision — Box height (carpenter rips to measured gap):</strong> Measure remaining ceiling gap (4-1/2&quot; to 10-1/2&quot;) and add <strong>1&quot; overlap</strong> (sets 5-1/2&quot; to 11-1/2&quot; rip height for Option A or Option B), then <strong>lower the upper cover</strong> so your drill fits.</div>
         </div>
         {_fig_nt(svg_p5_a1())}
       </div>
 
       <div class="g-step-row">
         <div class="g-words">
-          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Screw four 2x2 corner cleats &amp; cut 1x14 boards</h2></div>
-          <p>Mark an <strong>8-7/8&quot; wide &times; 7-5/8&quot; deep</strong> ceiling rectangle (1/8&quot; play). Pre-drill slightly toward the outer 1x14 side boards and screw <strong>four 2x2 corner blocks</strong> (1-1/2&quot; tall &times; 1-1/2&quot; wide &times; <strong>1-3/4&quot; running out from wall tile</strong> so each stays 9/16&quot; clear of pipe) up into the 12&quot; attic blocks, then <strong>re-seat the cover</strong>.</p>
-          <div class="g-decision"><strong>Field decision — Screw length (carpenter checks plaster):</strong> Plaster + lath <strong>1&quot; or less</strong> uses <strong>#10 &times; 3-1/2&quot;</strong> screws; <strong>1&quot; to 1-1/2&quot;</strong> uses <strong>#10 &times; 4&quot;</strong> screws (guarantees 3/4&quot;+ wood bite). Cut two <strong>7-5/8&quot;</strong> sides + one <strong>10-3/8&quot;</strong> front.</div>
+          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Screw four 2x2 cleats &amp; cut Option A OR Option B</h2></div>
+          <p>Mark <strong>8-7/8&quot; wide &times; 7-5/8&quot; deep</strong> inside opening. Pre-drill slightly toward outer boards and screw <strong>four 2x2 cleats</strong> (1-3/4&quot; out from tile; <strong>3-1/2&quot; screws</strong> up to 1&quot; plaster, <strong>4&quot; screws</strong> for 1&quot;–1-1/2&quot;) into the 12&quot; attic blocks; <strong>re-seat cover</strong>.</p>
+          <div class="g-decision"><strong>Field decision — Joinery Option A vs. Option B:</strong> <strong>Option A (Butt-Lap 1x14 Pine):</strong> straight 90-degree cuts — two <strong>7-5/8&quot;</strong> sides + one <strong>10-3/8&quot;</strong> front overlapping both sides. <strong>Option B (45° Mitered 3/4&quot; Poplar):</strong> hides front end-grain — 45-degree bevels on one <strong>10-3/8&quot;</strong> outer front + two <strong>8-3/8&quot;</strong> outer sides, glued &amp; cross-pinned on bench.</div>
         </div>
         <figure class="g-fig">{svg_p5_a2_true_scale()}<figcaption class="g-fig-cap"><span>Equal horizontal &amp; vertical scale</span><span>1:6 print (2&quot; to 1 ft)</span></figcaption></figure>
       </div>
@@ -1068,35 +1194,35 @@ def build_crew_guided_html(d: dict) -> str:
       <div class="g-step-row">
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">3</span><h2 class="g-step-title">Prime 6 faces, nail box, sand, paint &amp; silicone last</h2></div>
-          <p>Coat all 6 faces with <strong>stain-blocking primer (shellac or alkyd)</strong>. Pin corners (galvanized 18-gauge &times; 1-1/2&quot;) and nail to cleats (galvanized 16-gauge &times; 1-3/4&quot;). Fill and <strong>sand before acrylic ceiling caulk</strong>, paint, cure, then <strong>100% silicone</strong> at wall tile last.</p>
-          <div class="g-ask"><strong>Ask the owner before painting:</strong> Confirm 3-sided ceiling-box build and exact paint shade/sheen.</div>
+          <p>Coat all 6 faces with <strong>stain-blocking primer (shellac or alkyd)</strong>. Fasten corners (galvanized 18-gauge &times; 1-1/2&quot;) and nail to cleats (galvanized 16-gauge &times; 1-3/4&quot;). Fill and <strong>sand before acrylic ceiling caulk</strong>, paint, cure, then <strong>100% silicone</strong> at wall tile last.</p>
+          <div class="g-ask"><strong>Ask the owner before topcoating:</strong> Confirm exact white paint shade and sheen to match kitchen ceiling/trim.</div>
         </div>
         <figure class="g-fig">{svg_p5_a3()}</figure>
       </div>
     </div>
-    {_foot("Part 5 — orient 1-3/4\" cleat sides out from wall tile so cleats stay 9/16\" clear of pipe; cover stays removable.", 6)}
+    {_foot("Part 5 — both Option A and Option B use the same four 2x2 corner cleats and keep the stainless cover removable.", 7)}
   </section>
 
-  <!-- SHEET 7: PART 6 SUPPLIES TO BUY CHECKLIST (CARDS, ZERO BUILDER TABLES) -->
+  <!-- SHEET 8: PART 6 SUPPLIES TO BUY CHECKLIST (CARDS FOR SHARED + OPTION A / OPTION B) -->
   <section class="sheet" id="g-part-6">
     <div>
-      {_kicker(d, 7)}
+      {_kicker(d, 8)}
       <div class="g-opener full">
         <p class="g-part-lbl">Guided Plan &middot; Part 6 &middot; Hardware &amp; Roofing Shopping Guide</p>
-        <h1 class="g-h1">Supplies to Buy Checklist (8 Items)</h1>
-        <p class="g-cue">Sized for the 121-1/2&quot; ceiling, 66&quot; clear attic, recommended 8&quot; to 12&quot; tall flat-roof cone, and 3-sided 1x14 pine ceiling box.</p>
+        <h1 class="g-h1">Supplies to Buy Checklist (Shared + Option A / B)</h1>
+        <p class="g-cue">Buy the 6 shared items, PLUS either the Roof Option A card OR the Roof Option B card (after Part 2 roof check), and your chosen Part 5 board.</p>
       </div>
       <div class="g-shop-grid">
         {shop_grid_html}
       </div>
     </div>
-    {_foot("Part 6 — licensed roofer checks flat-roof surface in Part 2 before buying the 8\" to 12\" tall-cone flashing.", 7)}
+    {_foot("Part 6 — licensed roofer picks Roof Option A (tall cone) or Roof Option B (wood curb) in Part 2 before buying roof flashing.", 8)}
   </section>
 
-  <!-- SHEET 8: PART 7 EQUIPMENT, TOOLS & SAFETY CHECKLIST -->
+  <!-- SHEET 9: PART 7 EQUIPMENT, TOOLS & SAFETY CHECKLIST -->
   <section class="sheet" id="g-part-7">
     <div>
-      {_kicker(d, 8)}
+      {_kicker(d, 9)}
       <div class="g-opener full">
         <p class="g-part-lbl">Guided Plan &middot; Part 7 &middot; Site Staging Checklist</p>
         <h1 class="g-h1">Equipment, Tools &amp; Crew Safety (9 Tool Groups)</h1>
@@ -1108,7 +1234,7 @@ def build_crew_guided_html(d: dict) -> str:
       <div class="g-fd-grid" style="margin-top:6px;">
         <div class="g-fd-card">
           <div class="g-fd-title">Two-Person Pass (Part 3)</div>
-          <div>Kitchen ladder + 66&quot; attic walk-boards for sticks 1 &amp; 2, then flat roof + 66&quot; attic when lowering the pre-cut top stick.</div>
+          <div>66&quot; attic + kitchen ladder to lower Stick 1 into collar &amp; join Stick 2, then flat roof + 66&quot; attic when lowering the pre-cut top stick.</div>
         </div>
         <div class="g-fd-card">
           <div class="g-fd-title">Circuit 7 Lock-Off &amp; Dry Roof</div>
@@ -1116,18 +1242,18 @@ def build_crew_guided_html(d: dict) -> str:
         </div>
       </div>
     </div>
-    {_foot("Part 7 — wear cut-resistant gloves when handling cut 26-gauge pipe ends.", 8)}
+    {_foot("Part 7 — wear cut-resistant gloves when handling cut 26-gauge pipe ends.", 9)}
   </section>
 
-  <!-- SHEET 9: PART 8 OPEN OWNER DECISIONS, ON-SITE ITEMS, LIMITS & MANUALS -->
+  <!-- SHEET 10: PART 8 OPEN OPTIONS, ON-SITE ITEMS, LIMITS & MANUALS -->
   <section class="sheet" id="g-part-8">
     <div>
-      {_kicker(d, 9)}
+      {_kicker(d, 10)}
       <div class="g-end-box">
-        <p class="g-part-lbl">Guided Plan &middot; Part 8 &middot; Decisions, On-Site Checks &amp; Manuals</p>
-        <h1 class="g-h1">Open Owner Decisions, Site Items &amp; Limits</h1>
+        <p class="g-part-lbl">Guided Plan &middot; Part 8 &middot; Options Summary, On-Site Checks &amp; Manuals</p>
+        <h1 class="g-h1">Options Included, Site Prerequisites &amp; Manuals</h1>
 
-        <div class="g-sec-head">1. Open Owner Decisions (What Is Drawn vs. When to Ask)</div>
+        <div class="g-sec-head">1. Open Choices &amp; Both Included Option Paths</div>
         {open_html}
 
         <div class="g-sec-head">2. Items Already On Site or in Companion Plans (Verify Fit First)</div>
@@ -1145,8 +1271,8 @@ def build_crew_guided_html(d: dict) -> str:
             <div>66&quot; min above floor (Viking manual page 11: 30&quot; to 36&quot; over 36&quot; cooktop) &amp; at least 12&quot; below electrical plate (10-3/4&quot; hood + 1-1/4&quot; whip); 12 ft pipe + roof cap (counts as 30 ft) = 42 ft of Zephyr's 100-ft limit.</div>
           </div>
           <div class="g-fd-card">
-            <div class="g-fd-title">Roof Clearances &amp; Tall Cone</div>
-            <div>At least 3 ft from lot lines/windows &amp; 10 ft from air intakes (set by the California and San Francisco mechanical codes); 8&quot; min vertical cone height (National Roofing Contractors Association low-slope roofing guideline).</div>
+            <div class="g-fd-title">Roof Setbacks &amp; 8&quot; Flashing Height (Opt A &amp; B)</div>
+            <div>At least 3 ft from lot lines/windows &amp; 10 ft from air intakes (California and San Francisco mechanical codes); 8&quot; min vertical rise above roof under both Option A cone and Option B wood curb (low-slope roofing guideline).</div>
           </div>
           <div class="g-fd-card span-2">
             <div class="g-fd-title">Appliance Manuals on the Wiki</div>
@@ -1155,7 +1281,7 @@ def build_crew_guided_html(d: dict) -> str:
         </div>
       </div>
     </div>
-    {_foot("Part 8 — Circuit 7 cable is in Kitchen Electrical Plan (Part 4); wall backing & tile are in West Range Wall Plan.", 9)}
+    {_foot("Part 8 — Circuit 7 cable is in Kitchen Electrical Plan (Part 4); wall backing & tile are in West Range Wall Plan.", 10)}
   </section>
 </body>
 </html>
