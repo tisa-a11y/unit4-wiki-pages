@@ -466,8 +466,8 @@
           },
           {
             id: "e1b",
-            en: "Bring BSW, V1 & T1 into JB-BATH; cap and label each (later: 3× Wago 221-415).",
-            es: "Llevar BSW, V1 y T1 a JB-BATH; tapar y etiquetar cada uno (después: 3× Wago 221-415).",
+            en: "Pull the BSW, V1 and T1 cables into JB-BATH; cap and label each (later: 3× Wago 221-415).",
+            es: "Tender los cables de BSW, V1 y T1 a JB-BATH; tapar y etiquetar cada uno (después: 3× Wago 221-415).",
             ru: "Заведите BSW, V1 и T1 в JB-BATH; заизолируйте и подпишите каждый (позже: 3× Wago 221-415)."
           },
           {
@@ -670,8 +670,8 @@
         guardEn: "Keep lights off GFCI LOAD.",
         guardEs: "Deja luces fuera de GFCI LOAD.",
         guardRu: "Не сажайте выключатели на УЗО LOAD.",
-        checkEn: "All 7 Bath boxes wired in YELLOW 12/2 to JB-BATH.",
-        checkEs: "Las 7 cajas cableadas en AMARILLO 12/2 a JB-BATH.",
+        checkEn: "Check: all 7 bathroom boxes wired in YELLOW 12/2 to JB-BATH, capped.",
+        checkEs: "Verificar: las 7 cajas del baño cableadas en AMARILLO 12/2 a JB-BATH, tapadas.",
         checkRu: "Все 7 коробок ванной и JB-BATH разведены ЖЁЛТЫМ 12/2 до зашивки."
       }
     ];

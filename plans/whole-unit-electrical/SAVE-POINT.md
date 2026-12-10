@@ -1,53 +1,67 @@
-# SAVE POINT · Unit 4 Whole-Unit Electrical Builder Plan & Interactive Plan (`E-01..E-06A`)
+# SAVE POINT · Whole-unit electrical R13 (rooms outside the kitchen)
 
-- **Date (`date -u`):** `2026-12-08T07:50:00Z` (`2026-12-07` PT · Staged `Rev R12` incl. `[RUL-20261207-32..43, -46..52]`)
-- **Branch:** `feat/electrical-two-counters-no-smoke-lv-20261207` (staged git-first save point; `0` merge to `main`; owner decides publication `[RUL-20261206-11, RUL-20261207-39]`)
-- **Plan Types (`[RUL-20261207-47]`):** **Builder Plan** (`builder-en.html`, `builder-es.html` -> `builder-en.pdf`, `builder-es.pdf`, 16 sheets `E-01..E-06A`, synced with `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_{EN,ES}.html` and `wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_{EN,ES}.pdf`) and **Interactive Plan** (`index.html`, `whole-unit-elec-guide.js`, `master-details.js`).
+- **Status:** staged for the owner's review on branch `root/whole-unit-electrical-r13`; not merged. English only (Spanish follows at the owner's publish go).
+- **Replaces:** R12 Builder sheets E-01 to E-06A (16 sheets, Dec 7: rooms on #10 and #17, furnace on 15 and 16, the retired kitchen attic boxes, no Stage 2 route). The R12 Spanish Builder (`builder-es.html/.pdf`) is left in place, untouched and stale, until the Spanish edition is made.
+- **Covers:** breakers 8 (room lights) and 11 to 14 (living and bedroom, dining and hallway, bathroom, laundry), Stage 2: every room run goes now to its own metal attic ceiling box, capped; nothing for 11 to 14 connects to the Dining Subpanel now. The kitchen and the Dining Subpanel layout stay in Kitchen electrical R14.1, Part 1 (not redrawn here).
 
-## 1. Files & Hashes
+## 1. Files
 
-| Artifact | Path | Pages | SHA-256 |
+| File | What | Pages | SHA-256 (first 16) |
 |---|---|---|---|
-| Builder Plan HTML (EN) | `plans/whole-unit-electrical/builder-en.html` | 16 (`E-01..E-06A`) | `ab4c5c76d3633ff177dd1c506a3f534a1761e3c7a63ddd4719b5a7913175f597` |
-| Builder Plan HTML (ES) | `plans/whole-unit-electrical/builder-es.html` | 16 (`E-01..E-06A`) | `50e8999cff24875d7efd1d82d51ff4ed68aa56635d22f515e6c66e8ad4bae1a6` |
-| Builder Plan PDF (EN) | `plans/whole-unit-electrical/builder-en.pdf` | 16 | `485f0a98946b82a5323e65b1d33e39d69bbe367fde1cb079b14d04af9e94bb51` |
-| Builder Plan PDF (ES) | `plans/whole-unit-electrical/builder-es.pdf` | 16 | `e0bc11cfca05d5ea00e31c6244b561f483ce41d5624d44088e85420e488a74dd` |
-| Interactive Plan App | `plans/whole-unit-electrical/whole-unit-elec-guide.js` | 5 steps | `a0ac9e6170806fdffeb59c58c18b15b6dce5408776241a21b1ad81b7a070ced9` |
-| Attic Detail App | `plans/whole-unit-electrical/master-details.js` | — | `9ded35b74f334eb94b13e3c0794ac559e7f17adcf8ca88831f651ce309bb6425` |
+| `src/build_r13.py` | generator: facts, words and drawings for both editions | — | `50776476a19c5392` |
+| `src/guided.css`, `src/builder.css` | styles, taken from Kitchen electrical R14.1 | — | — |
+| `diy-en.html` / `diy-en.pdf` | Guided Plan (crew), Parts 0 to 7 plus the owner list | 22 | `a626f03413e705bb` / `e6d4315807177c56` |
+| `builder-en.html` / `builder-en.pdf` | Builder Plan, Parts 0 to 8 plus open decisions | 10 | `9ef540420c02b618` / `8393be9a42862d5e` |
+| `index.html` | replaced Interactive page: red notice now points rooms to R13 and the subpanel to R14.1 Part 1 | — | — |
 
-## 2. Locked 10-Outlet Non-Kitchen Architecture & `CEC 314.16` Receipts
+The print button on the whole-unit page opens `diy-en.pdf` in every language (no Spanish edition yet); the R9 master-sheet button is gone from this page and from `plans/dining-subpanel/` (which keeps Kitchen R14 Part 1). In `plans/vendor/u4-plan-nav.js` only the `whole-unit-electrical` print entry changed.
 
-- **Zero Old-Panel Circuits Reused (`[RUL-20261207-32, -37]`):** Only the existing laundry-closet light circuit and existing smoke-detector wiring (with 10-year sealed batteries `[RUL-20261207-09]`) remain; unused old outlet holes patch over; old-panel room light/switch re-feed (`DNL/DNS, LVL/LVS, BDL/BDS, HL1/2, HSW1/2`) is printed as `OPEN`.
-- **10 Ruled Horizontal Room Outlets (`[RUL-20261207-15, -33..41, -48]`):**
-  - **Living (`3` on `#10`):** `LS-W, LS-E` flanking `60"` South fireplace + `LN-1` North (`4"` band `9-1/2"–13-1/2"` AFF; `0` East bay).
-  - **Dining (`3` on `#17`):** `O-1` North + `O-2, O-3` flanking South hutch (`4"` band `9-1/2"–13-1/2"` AFF; `0` on `Dining Subpanel` West wall).
-  - **Bedroom (`3` on `#10`):** `B1, B2` North bedside (`4"` band) + `B3` South reusing existing baseboard opening horizontally on new `12/2` `#10` (`0` East bay / `0` West closet).
-  - **Hallway (`1` on `#13 -> JB-BATH`):** `H1` horizontal **IN the unset `9-1/2"` hallway baseboard** (wood sealed) on open Bathroom wall `Face L`, wired `~16 ft YELLOW 12/2` straight up open studs to `JB-BATH` before Bathroom wall closes and before setting that baseboard, with 4 neutral electrician confirmations (`CEC 210.11(C)(3)/210.52(H)` `#10` fallback, `210.12(A)` AFCI, `LINE/LOAD` GFCI, `9-1/2"` baseboard box/plate fit).
+## 2. Locked (from the electrical SPEC and CURRENT-DECISIONS)
 
-- **`JB-BATH` (`5× 12/2`, `c12=10, egcs=5, clamps=0`):** `25.31 / 42.0 cu in` (`16.69 cu in` spare — **PASS**; `27.56 / 42.0` if `clamps=1`)
-- **`JB-COMMON` (`3× 12/2`..`5× 12/2`):** `15.75..25.31 / 42.0 cu in` (**PASS**)
-- **`JB-KIT-SOUTH` (`5× 12/2 + 2× 14/2`):** `34.44 / 42.0 cu in` (`7.56 cu in` spare — **PASS**)
-- **`JB-KIT-WEST` (`2× 12/2 + 4× 14/2`):** `28.38 / 42.0 cu in` (`13.62 cu in` spare — **PASS**)
+- 11 ROOMS-A, 20 A AFCI: living 3 (LS-W, LS-E, LN-1) and bedroom 3 (B1, B2, B3); 12 ROOMS-B, 20 A AFCI: dining 3 (O-1, O-2, O-3) and H1 on the hallway wall opposite the bathroom; 13 BATH, 20 A BR120 with GFCI outlets: bathroom devices only; 14 LAUN, 20 A AFCI/GFCI: the WashTower outlet at 18″, back of the closet, east wall; 8 lights, all but the bathroom and laundry closet, room feeds join 8 at the light box above the panel later.
+- Stage 2 now: Romex to JB-COMMON (11 and 12), JB-BATH (13), JB-LAUNDRY (14), capped and labelled. Later (Builder Part 8 only): Romex to JB-CONDUIT-A, #12 THHN and one green ground down conduit A.
+- Attic boxes metal and bonded: JB-COMMON and JB-BATH 4-11/16″ square by 2-1/8″; JB-LAUNDRY 4″ square from the owner's stock. Fills: JB-COMMON 32 5/8 of 42, JB-BATH 22 1/2 of 42 (four cables), JB-LAUNDRY 13 1/2 of 30 1/4, JB-CONDUIT-A 41 1/8 of 71 1/2, light box 29 of 42.
+- Room outlets horizontal, old-work plastic boxes of 20 cu in or more, centred 2″ above the baseboard top in the 4″ band (modeled 9 1/2″ to 13 1/2″); B3 in the existing baseboard opening; no box in the pocket-door wall; no outlet on the panel wall.
+- Attic guard strips 1×2 within 6 ft of the hatch, the walkway and box approaches; flat for one cable, on edge where cables cross; screwed to joists only.
 
-## 3. Skills Loaded (`read_file`)
+## 3. OPEN (printed with options; none blocks the rough-in)
 
-- `/Users/tisavo/Agent-Skills/skills/plan-producer/SKILL.md` (`2026-12-08-r10`, also `2026-12-07-r5`) + `references/review-checklist.md`
-- `/Users/tisavo/Agent-Skills/skills/unit4-plan-producer/SKILL.md` (`2026-12-07-r2`) + `references/specialists-unit4.md`
-- `/Users/tisavo/Agent-Skills/skills/builder-drawings/SKILL.md` (`2026-12-07-r6`)
-- `/Users/tisavo/Agent-Skills/skills/unit4-interactive-plan-builder/SKILL.md` (`2026-12-07-r2`)
-- `/Users/tisavo/Agent-Skills/skills/unit4-ux-ui-and-usability/SKILL.md` (`2026-12-07-r5`)
-- `/Users/tisavo/Agent-Skills/skills/unit4-electrical-specialist/SKILL.md` (`2026-11-30-r6`)
-- `/Users/tisavo/Agent-Skills/skills/trade-electrical/SKILL.md` (`2026-12-03-r2`)
-- `/Users/tisavo/Agent-Skills/skills/lighting-designer/SKILL.md` (`2026-12-04-r1`)
-- `/Users/tisavo/Agent-Skills/skills/sf-code-check/SKILL.md` (`2026-12-04-r3`)
-- `/Users/tisavo/Agent-Skills/skills/appliance-install-crosscheck/SKILL.md` (`2026-12-04-r2`)
-- `/Users/tisavo/Agent-Skills/skills/unit4-attic-framing-and-fire/SKILL.md` (`2026-12-03-r1`)
-- `/Users/tisavo/Agent-Skills/skills/millwork-paneling-moulding/SKILL.md` (`2026-12-04-r3`)
-- `/Users/tisavo/Agent-Skills/skills/renovation-governing-docs/SKILL.md` (`2026-12-04-r2`)
-- `/Users/tisavo/Agent-Skills/skills/verification-before-completion/SKILL.md` (`2026-12-07-r8`)
+Owner: (1) room lights: switch type per room (plain dimmer or vacancy switch), hallway one or two switches, fittings; recommended plain dimmers in dining, living, bedroom, vacancy switch in the hallway, two hallway switches. (2) breaker 10 owner (HVAC contractor recommended). (3) bedroom closet low-voltage cable: what it serves. (4) WashTower nameplate at delivery (electrician). (5) the old switch-height box on the hallway wall facing the bathroom (hold). (6) outlet spacing past three per room (electrician confirms).
+Field (crew, inside printed limits): each of the ten outlet stations (OPEN ____″, start points printed); access per outlet (attic drill-down or local opening with patch); each attic box spot along the cable line.
 
-## 4. How to Change This Plan (Plain Text Editor + Google Chrome Only)
+## 4. Spec conflicts found (the electrical SPEC wins; P files not edited)
 
-1. Edit `plans/whole-unit-electrical/builder-en.html` and `builder-es.html` (or edit `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_{EN,ES}.html` + run `python3 tools/panel_view.py build`).
-2. Print to PDF with plain Google Chrome:
-   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --print-to-pdf=plans/whole-unit-electrical/builder-en.pdf plans/whole-unit-electrical/builder-en.html`
+- `bathroom/SPEC.md` and `hallway/SPEC.md` still put H1 on 13 (bathroom wall, Face L, in the baseboard) with a 5× 12/2 JB-BATH fill.
+- `living-dining/SPEC.md` (#10 living and bedroom, #17 dining, hallway on #13) and `bedroom/SPEC.md` (#10; B1, B2 at 11 1/2″) carry the Dec 7 numbering.
+- The electrical SPEC lists JB-BATH at 27.6 cu in, which matches five 12/2 (the old H1 count); four cables come to 22 1/2. Kitchen R14.1 Builder sheet 5 prints 27 5/8.
+- The room survey model puts bedroom Wall A east of the closet at 99 1/2″; the bedroom SPEC measures 122 1/8″ from the closet-niche opening. B1 and B2 are printed as 14 1/16″ in from each end, taped on site.
+- The bathroom plan's names B20-L and B20-R are reversed for a person facing the west wall (B20-L, at 44 1/2″, is on the right); the Builder notes it.
+- `hvac/SPEC.md` still gives breaker 10 to our crew (flagged in the electrical SPEC).
+
+## 5. Still stale elsewhere (not edited here)
+
+`documents/electrical` master sheets R9 and their `wiki-pdfs` copies; the e-* packets and `documents/electrical/packets/packets.json`; `content/data/whole-unit-electrical-master-data.json` (Dec 7 numbering, JB-KIT-WEST/SOUTH, H1 on 13, modeled JB spots); `plans/dining-subpanel/` (replaced notice only); `builder-es.*` R12 here; `content/packets.json` entry `whole-unit-electrical-master-r9`; the room SPECs listed above.
+
+## 6. Checks (this save point)
+
+- `python3 tools/check_print_sheets.py diy-en.html`: PASS (0). `builder-en.html`: 16 findings, all code section numbers read as decimals (CEC 210.12, 314.16 and the like); Builder code citations are required.
+- `python3 tools/fast_preflight.py`: ok after `python3 tools/build.py`.
+- Every page of both PDFs rendered and read: `/private/tmp/claude-501/s/140628734046/scratchpad/wu-r13/final/`.
+- Phone 390×844, Guided (screens · words incl. drawing labels · controls), targets: part and step pages 2 screens and 220 words; decision, check and owner pages 1 1/2 screens and 260 words; 0 controls on every sheet; 0 px sideways overflow.
+  Part 0: 1.39·201·0, 1.43·181·0, 1.16·131·0. Part 1: 1.76·193·0, call 1.19·257·0, 0.79·125·0, 0.95·137·0. Part 2: 1.75·172·0, call 1.00·212·0, 0.84·110·0. Part 3: 1.64·186·0, 0.99·142·0, 1.07·115·0, 0.92·123·0. Part 4: 1.47·161·0. Part 5: 1.53·178·0, 0.93·142·0. Part 6: 1.50·173·0, call 1.11·215·0, 0.73·114·0. Part 7: 1.19·250·0. Owner: 0.92·190·0. All within target.
+- Author self-check (`plan-producer` review checklist, top): crew-screen test met on every Guided part page (what, where from a named start, bring, check, and the on-site call with range, limits, start, who); Builder and Guided carry different jobs (Builder: schedule, code basis, placement tables, fills, takeoff, later hookup; Guided: steps, run pictures, Your call cards, check page, owner list); 390×844 counts above; printing: the page print button opens the whole Guided PDF (English in every language), not the current part.
+
+## 7. How to change
+
+Edit `src/build_r13.py` (facts at the top, words in `guided()` and `builder()`), then from the repo root:
+```sh
+python3 plans/whole-unit-electrical/src/build_r13.py
+cd plans/whole-unit-electrical
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --user-data-dir="$(mktemp -d)" --print-to-pdf=diy-en.pdf diy-en.html
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --user-data-dir="$(mktemp -d)" --print-to-pdf=builder-en.pdf builder-en.html
+```
+The HTML files are also plain static pages: a direct edit works, but the next generator run overwrites it.
+
+## 8. Skills used
+
+plan-producer 2026-12-09-r26 (+ review checklist), unit4-plan-producer 2026-12-09-r8, builder-drawings 2026-12-08-r9, trade-electrical 2026-12-08-r13 (+ circuit walkthrough method), unit4-electrical-specialist 2026-12-08-r11, sf-code-check 2026-12-08-r4, unit4-ux-ui-and-usability 2026-12-09-r7, verification-before-completion 2026-12-09-r10.
