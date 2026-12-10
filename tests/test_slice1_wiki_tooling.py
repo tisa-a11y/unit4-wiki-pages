@@ -117,6 +117,57 @@ class Slice1WikiToolingTests(unittest.TestCase):
         self.assertIn("vru", joined)
         self.assertIn("heading", joined)
 
+    def test_wall_and_trim_plans_require_room_and_walls_floors_dual_listing(self):
+        tmp = Path(tempfile.mkdtemp(prefix="u4-slice1-dual-trim-"))
+        self.addCleanup(lambda: shutil.rmtree(tmp, ignore_errors=True))
+        (tmp / "content" / "pages").mkdir(parents=True)
+        shutil.copy2(ROOT / "content" / "site.json", tmp / "content" / "site.json")
+        for slug in ("bathroom", "bedroom", "living-dining", "hallway", "kitchen", "laundry", "paint-floors"):
+            shutil.copytree(ROOT / "content" / "pages" / slug, tmp / "content" / "pages" / slug)
+
+        # Clean baseline passes dual-listing check
+        self.assertEqual(fp.check_wall_trim_dual_listing(str(tmp / "content" / "pages")), [])
+
+        # Case 1: Adding a Bedroom trim plan ONLY to Walls & Floors (paint-floors) fails naming bedroom
+        pf_path = tmp / "content" / "pages" / "paint-floors" / "documents.json"
+        pf_docs = json.loads(pf_path.read_text(encoding="utf-8"))
+        bed_trim_entry = {
+            "id": "trim-sheets-bedroom-r3-en",
+            "title": "Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.pdf",
+            "titleEn": "Bedroom Wall & Trim Plan Sheets (Rev R3 · 12 Pages) · English",
+            "titleEs": "Plan de Muros y Molduras de Recámara (Rev R3 · 12 Hojas) · inglés",
+            "titleRu": "План стен и молдингов спальни (Rev R3 · 12 стр.) · английский",
+            "path": "plans/trim-sheets/bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.pdf",
+            "groupEn": "Builder Plans",
+            "groupEs": "Planos de obra",
+            "groupRu": "Рабочие планы",
+            "pin": True,
+        }
+        pf_docs.append(bed_trim_entry)
+        pf_path.write_text(json.dumps(pf_docs, indent=2), encoding="utf-8")
+
+        issues_missing_room = fp.check_changed_pages_editorial(str(tmp), pages=["paint-floors"])
+        self.assertTrue(
+            any("trim-sheets-bedroom-r3-en" in x and "content/pages/bedroom/documents.json" in x for x in issues_missing_room),
+            issues_missing_room,
+        )
+
+        # Case 2: Adding it to bedroom/documents.json satisfies both sides -> 0 issues
+        bed_path = tmp / "content" / "pages" / "bedroom" / "documents.json"
+        bed_docs = json.loads(bed_path.read_text(encoding="utf-8"))
+        bed_docs.append(bed_trim_entry)
+        bed_path.write_text(json.dumps(bed_docs, indent=2), encoding="utf-8")
+        self.assertEqual(fp.check_changed_pages_editorial(str(tmp), pages=["bedroom", "paint-floors"]), [])
+
+        # Case 3: Removing Bathroom wall-trim plan from Walls & Floors while leaving it in Bathroom fails naming paint-floors
+        pf_docs_no_bath = [d for d in json.loads(pf_path.read_text(encoding="utf-8")) if d.get("id") != "bathroom-wall-trim-plan-r3-en"]
+        pf_path.write_text(json.dumps(pf_docs_no_bath, indent=2), encoding="utf-8")
+        issues_missing_wf = fp.check_changed_pages_editorial(str(tmp), pages=["bathroom"])
+        self.assertTrue(
+            any("bathroom-wall-trim-plan-r3-en" in x and "paint-floors/documents.json" in x for x in issues_missing_wf),
+            issues_missing_wf,
+        )
+
     def test_usability_gate_only_pages_scoping_and_unknown_slug_rejection(self):
         # Unknown slug must fail closed
         with self.assertRaises(ValueError):
