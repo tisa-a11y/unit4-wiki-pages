@@ -1438,6 +1438,7 @@ html body article h2.dec-group{font-size:19px;margin:26px 0 8px;padding:0 0 0 12
 html body .u4-lead-pic{margin:0 0 14px;max-width:74ch}
 html body .u4-lead-pic img{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:10px}
 html body .u4-lead-pic--uncropped img{max-height:none;height:auto;object-fit:contain}
+html body .u4-lead-pic--portrait img{width:auto;max-width:min(100%,420px);max-height:560px;height:auto;object-fit:contain}
 html body .u4-lead-pic figcaption{font-size:13.5px;color:var(--muted);margin-top:5px}
 /* 2026-11-20 (Tisa): menu bar stays as built; no page drop-down beside it; Home sections tied by a side line */
 html body .mobile select#jump{display:none!important}
@@ -1515,42 +1516,14 @@ a.u4-inline-interactive:hover{text-decoration:underline}
 .u4-photo-strip{min-width:0;max-width:100%}
 .u4-strip-nav{display:none}
 @media (max-width:640px){
-  main{padding-top:10px}
-  main > .bar{margin-bottom:6px}
-  .u4-title-row{margin:0 0 6px}
-  .u4-room-summary{font-size:13.8px;line-height:1.36;margin:2px 0 6px}
-  html body .u4-lead-pic{margin:0 0 6px}
-  html body .u4-lead-pic img{max-height:128px}
-  html body .u4-lead-pic--uncropped img{max-height:138px;width:100%;object-fit:contain;background:var(--panel);border:1px solid var(--line)}
-  html body .u4-lead-pic figcaption{font-size:12px;line-height:1.28;margin-top:3px}
-  .u4-facts-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:4px 0 6px}
-  .u4-fact-card{padding:5px 8px;gap:1px}
-  .u4-fact-k{font-size:9.8px}
-  .u4-fact-v{font-size:12px;line-height:1.25}
-  .ck{margin:4px 0 6px;padding:6px 10px}
-  .ck h2{font-size:16px;margin:0 0 3px}
-  .ck-note{font-size:12px;margin:0 0 4px;line-height:1.3}
-  .ck li{margin:2.5px 0;gap:7px;font-size:12.8px;line-height:1.28}
-  .ck .chk{width:18px;height:18px;line-height:18px;font-size:12px}
-  .u4-hvac-human{gap:8px;margin:4px 0 8px}
-  .u4-hvac-facts,.u4-hvac-col{padding:8px 10px}
-  .u4-subpage-dir{margin:5px 0 8px}
-  .u4-gal-sec{min-width:0;max-width:100%;overflow:hidden;margin:5px 0 6px;padding:7px 10px}
-  .u4-gal-sec .gal-note{display:none}
-  .u4-gal-sec.is-empty{padding:6px 10px;margin:4px 0 6px}
-  .u4-gal-sec.is-empty .u4-gal-empty{display:none}
-  .u4-gal-sec.is-empty .u4-gal-head{margin:0}
-  .u4-gal-head{margin:0 0 3px;gap:4px 6px}
-  .u4-gal-sec h2{font-size:16.5px}
-  .u4-gal-btn{min-height:36px;padding:3px 9px;font-size:11px}
-  .u4-photo-strip .u4-strip-track{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;margin-top:4px;padding-bottom:2px}
+  html body .u4-lead-pic--portrait img{width:100%;max-width:100%;max-height:none;height:auto;object-fit:contain}
+  .u4-gal-sec{min-width:0;max-width:100%;overflow:hidden;padding:12px}
+  .u4-photo-strip .u4-strip-track{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;margin-top:8px;padding-bottom:2px}
   .u4-photo-strip .u4-strip-track::-webkit-scrollbar{display:none}
   .u4-photo-strip .u4-strip-track:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
   .u4-photo-strip .u4-gal-card{flex:0 0 100%;width:100%;max-width:100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
-  .u4-photo-strip .u4-gal-card img{height:124px;object-fit:cover}
-  .u4-photo-strip .u4-gal-meta{padding:5px 9px;gap:2px}
-  .u4-photo-strip .u4-gal-cap{font-size:12.5px;line-height:1.3}
-  .u4-strip-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px}
+  .u4-photo-strip .u4-gal-card img{width:100%;height:clamp(240px,72vw,320px);object-fit:contain;background:var(--bg)}
+  .u4-strip-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
   .u4-strip-btn{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:700 20px/1 var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
   .u4-strip-btn:hover:not([disabled]){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
   .u4-strip-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -1560,8 +1533,6 @@ a.u4-inline-interactive:hover{text-decoration:underline}
   .u4-strip-dots{display:inline-flex;align-items:center;justify-content:center;gap:5px;max-width:100%;overflow:hidden}
   .u4-strip-dot{width:6px;height:6px;border-radius:50%;background:var(--line);flex:none}
   .u4-strip-dot.is-active{width:16px;border-radius:999px;background:var(--accent)}
-  .docs{margin-top:8px}
-  .docs h2{margin-top:8px;padding-top:8px}
 }
 @media (prefers-reduced-motion:reduce){
   .u4-photo-strip .u4-strip-track{scroll-behavior:auto!important}
@@ -3746,18 +3717,32 @@ function keyFactsBlock(key){
     + '</div>';
 }
 
-// Every page starts with a picture: the item marked "lead" in visuals.json, or the first one.
+// Every page starts with a picture: an explicit room lead override, the item marked "lead" in visuals.json, or the first one.
+const ROOM_LEAD_OVERRIDES = {
+  bathroom: {
+    img: "./documents/bathroom/owner-endorsed-concepts/2026-11-26_Unit4-Bathroom-RevR3-Locked-3Bay-Doorway-Reference-Render.jpg",
+    en: "Doorway view — 43\" white wainscot, pedestal sink, arched gold mirror, subway-tiled tub alcove, and glass screen",
+    es: "Vista desde la puerta — lambrín blanco de 43\", lavabo de pedestal, espejo dorado en arco, tina con azulejo blanco y mampara",
+    ru: "Вид от двери — белые панели 43\", раковина на пьедестале, арочное золотое зеркало, ниша ванны в белой плитке и стеклянный экран",
+    portrait: true
+  }
+};
 function leadPictureIndex(key){
+  if (ROOM_LEAD_OVERRIDES[key]) return -1;
   const v = UNIFIED_VISUALS[key]; if (!v || !v.items || !v.items.length) return -1;
   return (typeof v.lead==="number" && v.items[v.lead]) ? v.lead : 0;
 }
 function leadPictureBlock(key){
-  const i = leadPictureIndex(key); if (i<0) return "";
-  const es = LANG==="es", ru = LANG==="ru"; const it = UNIFIED_VISUALS[key].items[i];
+  const ov = ROOM_LEAD_OVERRIDES[key];
+  const i = leadPictureIndex(key);
+  if (!ov && i<0) return "";
+  const es = LANG==="es", ru = LANG==="ru";
+  const it = ov || UNIFIED_VISUALS[key].items[i];
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const src = (ru && it.imgRu) ? it.imgRu : ((es && it.imgEs) ? it.imgEs : it.img);
   const cap = ru ? (it.ru || it.en) : (es ? it.es : it.en);
-  return '<figure class="u4-lead-pic'+(it.uncropped ? ' u4-lead-pic--uncropped' : '')+'"><img src="'+esc(src)+'" alt="'+esc(cap)+'"><figcaption>'+esc(cap)+'</figcaption></figure>';
+  const mod = (it.uncropped ? ' u4-lead-pic--uncropped' : '') + (it.portrait ? ' u4-lead-pic--portrait' : '');
+  return '<figure class="u4-lead-pic'+mod+'"><img src="'+esc(src)+'" alt="'+esc(cap)+'"><figcaption>'+esc(cap)+'</figcaption></figure>';
 }
 function u4GalEsc(s){ return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function u4GalOrigin(){

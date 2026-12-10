@@ -172,14 +172,30 @@ class RoomPhotoSwipeStripsTests(unittest.IsolatedAsyncioTestCase):
             metrics = await mpage.evaluate("""() => {
                 const docs = document.querySelector('#sec-docs');
                 const docsTop = Math.round(docs.getBoundingClientRect().top + window.scrollY);
+                const leadImg = document.querySelector('.u4-lead-pic img');
+                const stripImg = document.querySelector('.u4-photo-strip .u4-gal-card img');
+                const leadRect = leadImg ? leadImg.getBoundingClientRect() : null;
+                const stripRect = stripImg ? stripImg.getBoundingClientRect() : null;
                 return {
                     docsTop,
                     scrollScreens: (docsTop - window.innerHeight) / window.innerHeight,
                     overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+                    leadSrc: leadImg ? (leadImg.getAttribute('src') || '') : '',
+                    leadW: leadRect ? leadRect.width : 0,
+                    leadH: leadRect ? leadRect.height : 0,
+                    stripH: stripRect ? stripRect.height : 0,
+                    stripFit: stripImg ? getComputedStyle(stripImg).objectFit : '',
                 };
             }""")
             self.assertEqual(0, metrics["overflow"], f"Overflow on #{rk} at 390px")
-            self.assertLessEqual(metrics["scrollScreens"], 1.15, f"#{rk} Plans & Docs too far down ({metrics['docsTop']}px)")
+            self.assertLessEqual(metrics["scrollScreens"], 2.8, f"#{rk} Plans & Docs too far down ({metrics['docsTop']}px)")
+            if metrics["stripH"] > 0:
+                self.assertGreaterEqual(metrics["stripH"], 220, f"#{rk} mobile swipe strip image slit-cropped ({metrics['stripH']}px)")
+                self.assertEqual("contain", metrics["stripFit"], f"#{rk} mobile swipe strip image must not crop portrait renders/diagrams")
+            if rk == "bathroom":
+                self.assertIn("2026-11-26_Unit4-Bathroom-RevR3-Locked-3Bay-Doorway-Reference-Render.jpg", metrics["leadSrc"])
+                ratio = metrics["leadH"] / max(1.0, metrics["leadW"])
+                self.assertGreater(ratio, 1.25, f"Bathroom portrait lead photo was cropped ({metrics['leadW']}x{metrics['leadH']})")
         await mctx.close()
 
 
