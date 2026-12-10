@@ -60,7 +60,7 @@ ROOMS = {
     "landing": ("Stair landing", [(72, 38), (147, 38), (147, 108), (72, 108)], (110, 52)),
     "bath": ("Bathroom", [(207, 0), (279.125, 0), (279.125, 88), (207, 88)], (239, 72)),
     "laundry": ("Laundry", [(279.125, 5.4), (315.4, 5.4), (315.4, 88), (279.125, 88)], (297, 34)),
-    "bedroom": ("Bedroom", [(315.4, 0), (437.525, 0), (474, 34), (474, 96), (437.525, 136), (352, 136), (352, 88), (315.4, 88)], (425, 108)),
+    "bedroom": ("Bedroom", [(315.4, 0), (437.525, 0), (474, 34), (474, 96), (437.525, 136), (352, 136), (352, 88), (315.4, 88)], (434, 108)),
     "closet": ("Closet", [(315.4, 0), (338.025, 0), (338.025, 82.3125), (315.4, 82.3125)], (326.7, 40)),
     "hall": ("Hallway", [(147, 58), (207, 58), (207, 88), (352.4, 88), (352.4, 142), (147, 142)], (178, 132)),
     "dining": ("Dining room", [(147, 142), (293.7, 142), (293.7, 297.75), (147, 297.75)], (220, 252)),
@@ -202,11 +202,12 @@ def t(x, y, s, cls="lab", anchor="middle", extra=""):
     return f'<text class="{cls}" x="{round(x, 1)}" y="{round(y, 1)}" text-anchor="{anchor}"{extra}>{esc(s)}</text>'
 
 
-def north(v, x=None, y=None):
+def north(v, x=None, y=None, fs=None):
     x = v.W - 22 if x is None else x
     y = 8 if y is None else y
+    st = f' style="font-size:{fs}px"' if fs else ""
     return (f'<path d="M{x} {y + 20} L{x + 6} {y + 4} L{x + 12} {y + 20} Z" fill="{INK}"/>'
-            + t(x + 6, y + 34, "N", "lab-b"))
+            + t(x + 6, y + 34 + (fs - 14 if fs else 0), "N", "lab-b", extra=st))
 
 
 def plan(v: View, *, focus=(), label_rooms=(), outlets=(), out_labels=True, legs=(), boxes=(), later=(),
@@ -235,12 +236,13 @@ def plan(v: View, *, focus=(), label_rooms=(), outlets=(), out_labels=True, legs
             X, Y = v.X(anc[0]) + 4, v.Y(anc[1])
             o.append(t(X, Y, name, "ctx", extra=f' style="font-size:{rfs}px" transform="rotate(-90 {X} {Y})"'))
         else:
-            o.append(t(v.X(anc[0]), v.Y(anc[1]), name, "ctx", extra=f' style="font-size:{rfs}px"'))
+            ax, rf = (anc[0] + 4, rfs - 1.5) if key == "bath" and rfs >= 18 else (anc[0], rfs)
+            o.append(t(v.X(ax), v.Y(anc[1]), name, "ctx", extra=f' style="font-size:{rf}px"'))
     if kitchen_note and v.x0 < 140:
         o.append(t(v.X(74), v.Y(196), "Kitchen R14.2", "ctx", extra=f' style="font-size:{rfs - 1}px"'))
     if panel and v.x0 < PANEL[0] < v.x1 and v.y0 < PANEL[1] < v.y1:
         px, py = v.X(PANEL[0]), v.Y(PANEL[1])
-        o.append(f'<rect x="{px - 1}" y="{py - 9}" width="7" height="18" fill="#f3ceb3" stroke="#9f482b" stroke-width="1.4"/>')
+        o.append(f'<rect x="{px - 1}" y="{py - 7}" width="7" height="14" fill="#f3ceb3" stroke="#9f482b" stroke-width="1.4"/>')
         if v.x0 > 100:
             o.append(t(px + 10, py + 5, "Panel", "lab", "start", f' style="font-size:{fs}px"'))
         else:
@@ -257,12 +259,34 @@ def plan(v: View, *, focus=(), label_rooms=(), outlets=(), out_labels=True, legs
         circ = int(name.split()[0])
         bx = BOXES["JB-COMMON"]["xy"]
         pts = [bx] + [OUT[i][4:6] for i in ids]
+        orth = [pts[0]]
+        for q in pts[1:]:
+            pp = orth[-1]
+            if pp[0] != q[0] and pp[1] != q[1]:
+                if abs(q[1] - pp[1]) > abs(q[0] - pp[0]):
+                    lts = [lx for _, lx, _ in LIGHTS] + [LIGHTS_2]
+                    lo, hi = sorted((pp[1], q[1]))
+                    xl = pp[0]
+                    if any(abs(L[0] - xl) < 10 and lo - 8 < L[1] < hi + 8 for L in lts):
+                        xl = pp[0] + 14
+                        orth.append((xl, pp[1]))
+                    my = (pp[1] + q[1]) / 2
+                    for dy in (0, 18, -18, 30):
+                        if not any(abs(L[1] - (my + dy)) < 10 and min(xl, q[0]) - 8 < L[0] < max(xl, q[0]) + 8 for L in lts):
+                            my += dy
+                            break
+                    orth += [(xl, my), (q[0], my)]
+                else:
+                    mx = (pp[0] + q[0]) / 2
+                    orth += [(mx, pp[1]), (mx, q[1])]
+            orth.append(q)
+        pts = orth
         o.append(f'<polyline points="{v.pts(pts)}" fill="none" stroke="{TEAL}" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="9 4" opacity=".9"/>')
     for a, b in later:
         o.append(f'<polyline points="{v.pts([a, (a[0], b[1]) if False else (b[0], a[1]), b])}" fill="none" stroke="{LATER}" stroke-width="2.2" stroke-dasharray="7 5"/>')
     if lights:
         if fs >= 18 and v.W >= 600:
-            sbox, sfs = 15, 14
+            sbox, sfs = 20, 18
         elif fs >= 13:
             sbox, sfs = 12, 11
         else:
@@ -327,8 +351,10 @@ def mini_panel(lit, caption):
     return f'<figure class="panel-fig">{"".join(o)}<figcaption>{esc(caption)}</figcaption></figure>'
 
 
-def chain_svg(box, legs, W=360, fs=14, label="Run picture"):
-    """Run picture: the attic across the top, each box below on its wall, the cable hops between."""
+def chain_svg(box, legs, W=360, fs=14, label="Run picture", home=False):
+    """Run picture: the attic across the top, each box below on its wall. Every cable is its own line,
+    drawn square: up out of one box, across the attic, down into the next (a daisy chain), or, with
+    home=True, one cable from each box straight to the attic box. No line joins another mid-air."""
     n = sum(len(ids) for _, ids in legs)
     a0, a1 = 10, 96
     floor = 262
@@ -343,23 +369,25 @@ def chain_svg(box, legs, W=360, fs=14, label="Run picture"):
     o.append(t(bx - 12, by + 30, box, "lab-b", "start", f' style="font-size:{fs - 1}px;fill:{LATER}"'))
     o.append(f'<line x1="2" y1="{floor}" x2="{W - 2}" y2="{floor}" stroke="{INK}" stroke-width="2"/>')
     o.append(t(8, floor + 18, "floor", "ctx", "start", f' style="font-size:{fs - 2}px"'))
-    gap = (W - 90) / max(n, 1)
+    gap = (W - 104) / max(n, 1)
+    yb = floor - 46
     k = 0
-    for lane, (name, ids) in enumerate(legs):
-        ly = 40 + lane * 14
-        prevx = bx + 13
-        first = 80 + gap * (k + 0.5)
-        o.append(f'<polyline points="{prevx},{by if lane == 0 else by + 6} {first - 6},{ly}" fill="none" stroke="{TEAL}" stroke-width="2.6"/>')
-        prevx = first - 6
+    cab = f'fill="none" stroke="{TEAL}" stroke-width="2.4" stroke-linejoin="round"'
+    for L, (name, ids) in enumerate(legs):
         xs = []
         for j, i in enumerate(ids):
-            x = 80 + gap * (k + 0.5)
-            xs.append(x)
-            yb = floor - 46
-            o.append(f'<polyline points="{prevx},{ly} {x},{ly} {x},{yb}" fill="none" stroke="{TEAL}" stroke-width="2.6" stroke-linejoin="round"/>')
+            x = 94 + gap * (k + 0.5)
+            if home:
+                fy = 64 - j * 9
+                o.append(f'<polyline points="{bx + 13},{fy} {x},{fy} {x},{yb}" {cab}/>')
+            elif j == 0:
+                fy = 64 - L * 14
+                o.append(f'<polyline points="{bx + 13},{fy} {x - 4},{fy} {x - 4},{yb}" {cab}/>')
+            else:
+                o.append(f'<polyline points="{xs[-1] + 4},{yb} {xs[-1] + 4},80 {x - 4},80 {x - 4},{yb}" {cab}/>')
             o.append(f'<rect x="{x - 13}" y="{yb}" width="26" height="15" rx="2" fill="{TEAL}"/>')
             o.append(t(x, yb + 34, i, "lab-b", extra=f' style="font-size:{fs}px"'))
-            prevx = x
+            xs.append(x)
             k += 1
         mid = (xs[0] + xs[-1]) / 2
         o.append(f'<line x1="{xs[0] - 12}" y1="{floor + 8}" x2="{xs[-1] + 12}" y2="{floor + 8}" stroke="{TEAL}" stroke-width="1.4"/>')
@@ -646,45 +674,45 @@ def guided() -> str:
     W143 = wire("white3")
 
     # ---- Part 0
-    v = View(20, -8, 514, 306, W=720, pad=12)
-    o = plan(v, label_rooms=("bath", "laundry", "bedroom", "hall", "dining", "living"),
+    v = View(100, -8, 514, 306, W=600, pad=12)
+    o = plan(v, label_rooms=("bath", "laundry", "bedroom", "hall", "dining", "living"), kitchen_note=False,
              outlets=[x[0] for x in OUTLETS], out_labels=False, boxes=("JB-COMMON", "JB-BATH", "JB-LAUNDRY", "light"),
              bath=True, laundry=True, lights=True, label="Whole unit from above, north up: every room box in this plan", room_fs=19, fs=19)
-    floor_fig = close_plan(o, v, [north(v, x=v.W - 34, y=v.H - 64),
+    floor_fig = close_plan(o, v, [north(v, x=v.W - 34, y=v.H - 72, fs=19),
                                   t(v.X(285) - 6, v.Y(142) + 26, "JB-COMMON", "lab", "end", f' style="font-size:18px;fill:{LATER}"'),
-                                  t(v.X(250), v.Y(30) - 12, "JB-BATH", "lab", "middle", f' style="font-size:17px;fill:{LATER}"'),
+                                  t(v.X(262) - 11, v.Y(30) + 6, "JB-BATH", "lab", "end", f' style="font-size:18px;fill:{LATER}"'),
                                   t(v.X(152) + 12, v.Y(200) + 6, "light box", "lab", "start", f' style="font-size:18px;fill:{LATER}"'),
-                                  t(v.X(278), v.Y(102), "JB-LAUNDRY", "lab", "middle", f' style="font-size:17px;fill:{LATER}"')])
+                                  t(v.X(278), v.Y(108), "JB-LAUNDRY", "lab", "middle", f' style="font-size:18px;fill:{LATER}"')])
     S.add("g-part0", opener(
         0, "Rooms electrical: what you will build",
         "Every room outside the kitchen gets new wiring now, up to a box in the attic.",
         ["Every height in this plan is above the finished floor. Floor not down yet? Mark the finished-floor line on the wall first and measure up from that mark.",
-         "The kitchen and the Dining Subpanel are in Kitchen electrical R14.2, Part 1. This plan does not redraw the panel."],
+         "The kitchen and the Dining Subpanel are in Kitchen electrical R14.2, Part 1."],
         {8, 11, 12, 13, 14}, "This plan: breakers 8 and 11 to 14.")
         + '<div class="action wideact" id="p0-a1"><div class="words"><h2><span class="n">1</span>See the whole job first.</h2>'
         "<p>Each room run goes up into the attic and stops in its own box there, the ends capped and labelled. <b>Nothing connects to the panel now.</b> That hookup comes later and is not on these pages.</p></div>"
-        + fig(floor_fig, "From above, north up.", "Teal squares: outlets and switches (S). Circles: ceiling lights. Dashed squares: boxes in the attic.") + "</div>")
+        + fig(floor_fig, "From above, north up.", "Teal squares: outlets and switches (S). Circles: ceiling lights. Dashed squares: attic boxes (JB).") + "</div>")
 
     S.add("g-part0b", '<div class="endpage" id="p0-list"><p class="part-name">Whole-unit electrical · Guided Plan · Part 0</p>'
           "<h1>The parts, in order</h1>"
           '<table class="stack parts"><thead><tr><th>Part</th><th>What</th><th>Breaker</th></tr></thead><tbody>'
-          '<tr><th scope="row">1</th><td data-label="What">Living room and bedroom outlets, six</td><td data-label="Breaker">11</td></tr>'
-          '<tr><th scope="row">2</th><td data-label="What">Dining room outlets, three, and the hallway outlet</td><td data-label="Breaker">12</td></tr>'
-          '<tr><th scope="row">3</th><td data-label="What">Bathroom: outlets, switches, lights, fan</td><td data-label="Breaker">13</td></tr>'
-          '<tr><th scope="row">4</th><td data-label="What">Laundry closet: the WashTower outlet</td><td data-label="Breaker">14</td></tr>'
-          '<tr><th scope="row">5</th><td data-label="What">Room lights and their switches</td><td data-label="Breaker">8</td></tr>'
-          '<tr><th scope="row">6</th><td data-label="What">The attic boxes and guard strips</td><td data-label="Breaker">11 to 14</td></tr>'
-          '<tr><th scope="row">7</th><td data-label="What">Check before the walls and ceilings close</td><td data-label="Breaker">all</td></tr>'
+          '<tr><th scope="row">1</th><td data-label="What"><a href="#g-part1">Living room and bedroom outlets, six</a></td><td data-label="Breaker">11</td></tr>'
+          '<tr><th scope="row">2</th><td data-label="What"><a href="#g-part2">Dining room outlets, three, and the hallway outlet</a></td><td data-label="Breaker">12</td></tr>'
+          '<tr><th scope="row">3</th><td data-label="What"><a href="#g-part3">Bathroom: outlets, switches, lights, fan</a></td><td data-label="Breaker">13</td></tr>'
+          '<tr><th scope="row">4</th><td data-label="What"><a href="#g-part4">Laundry closet: the WashTower outlet</a></td><td data-label="Breaker">14</td></tr>'
+          '<tr><th scope="row">5</th><td data-label="What"><a href="#g-part5">Room lights and their switches</a></td><td data-label="Breaker">8</td></tr>'
+          '<tr><th scope="row">6</th><td data-label="What"><a href="#g-part6">The attic boxes and guard strips</a></td><td data-label="Breaker">11 to 14</td></tr>'
+          '<tr><th scope="row">7</th><td data-label="What"><a href="#g-part7">Check before the walls and ceilings close</a></td><td data-label="Breaker">all</td></tr>'
           "</tbody></table>"
           "<h2>Your calls on site</h2><ul>"
-          "<li>Where each room outlet goes along its wall (Parts 1 and 2).</li>"
-          "<li>How to reach each wall box in closed plaster: from the attic, or a small opening in the wall (Parts 1, 2 and 5).</li>"
+          "<li>Each room outlet’s spot on its wall (Parts 1, 2).</li>"
+          "<li>How to reach each wall box: from the attic, or a small opening (Parts 1, 2, 5).</li>"
           "<li>Where each attic box sits along the cable line (Part 6).</li>"
           "</ul><h2>Still open with the owner</h2><ul>"
-          "<li>Part 5: the switch type and the hallway switches. The boxes and cables are the same either way; the hallway is drawn both ways.</li>"
-          "<li>Part 3: how the toilet outlet plate sits. Both ways are shown. The full list is on the last page.</li>"
+          "<li>Part 5: the switch type and the hallway switches. Same boxes and cables either way; the hallway is drawn both ways.</li>"
+          "<li>Part 3: how the toilet outlet plate sits; both ways shown. Full list: last page.</li>"
           "</ul><h2>Cable colours</h2>"
-          f"<p>{Y12} outlets and the bathroom (breakers 11 to 14). {W14} room lights (breaker 8).</p>"
+          f"<p>{Y12} outlets and the bathroom (11 to 14). {W14} room lights (8). {W143} hallway switches (8).</p>"
           "</div>")
 
     S.add("g-part0c", '<div class="endpage" id="p0-pieces"><p class="part-name">Whole-unit electrical · Guided Plan · Part 0</p>'
@@ -723,7 +751,7 @@ def guided() -> str:
     S.add("g-part1-call", call("Where each outlet goes along its wall", [
         ("Check first:", "the studs, and anything in the bay: pipes, blocking, old cable."),
         ("Range:", "along its stretch of wall, in the band 2″ above the baseboard top."),
-        ("Start at:", "B1 14 1/16″ east of the closet opening and B2 14 1/16″ short of the east end of the wall (108 1/16″ from the closet opening), so they mirror; B3 in the old opening; LS-W and LS-E in the middle of the clear wall each side of the fireplace; LN-1 about 127″ from the NW corner of the living room."),
+        ("Start at:", "B1 14 1/16″ east of the closet opening and B2 14 1/16″ short of the east end of the wall (108 1/16″ from the closet opening), so they mirror; B3 in the old opening; LS-W and LS-E in the middle of the clear wall each side of the fireplace; LN-1 mid-wall, about 70″ east of the hallway casing."),
         ("Limits:", "a clear stud bay; nothing in the dining and living wall (pocket doors inside); LN-1 and B3 sit on two faces of one wall, so keep them in different bays."),
         ("What sets them:", "the studs, the pocket doors, the owner’s three outlets per room."),
         ("Who settles:", "the crew, inside the limits; outside them, the owner. Write each spot in Part 7."),
@@ -763,8 +791,8 @@ def guided() -> str:
         f'<rect x="{v2.X(226)}" y="{v2.Y(88) - 2}" width="{28 * v2.s}" height="4" fill="#fff" stroke="{INK}"/>',
         t(v2.X(240), v2.Y(88) - 8, "bathroom door", "ctx"),
         t(v2.X(285) - 10, v2.Y(142) + 24, "JB-COMMON", "lab", "end", ' style="font-size:13px;fill:#8a5a1c"'),
-        t(v2.X(150), v2.Y(236), "panel wall:", "ctx", "start", ' style="font-size:13px"'),
-        t(v2.X(150), v2.Y(236) + 16, "no outlets", "ctx", "start", ' style="font-size:13px"'),
+        t(v2.X(150), v2.Y(180), "panel wall:", "ctx", "start", ' style="font-size:13px"'),
+        t(v2.X(150), v2.Y(180) + 16, "no outlets", "ctx", "start", ' style="font-size:13px"'),
         north(v2, x=v2.W - 28, y=8)])
     S.add("g-part2", opener(
         2, "Dining room and hallway outlets",
@@ -820,6 +848,7 @@ def guided() -> str:
             "<b>V1</b> vanity outlet and <b>T1</b> toilet outlet: each its own GFCI outlet.",
             "<b>BSW</b>: two switches in one box by the door: one for the ceiling light <b>BLT</b> (it turns off when the room is empty), one for the two sconces <b>B20-L</b> and <b>B20-R</b>.",
             "<b>BFAN</b>: the fan over the tub, fed from V1, so it runs whatever the switches do.",
+            "Manuals: <a href='../../documents/manuals/Leviton-GFTR2-GFTR1-Installation-Instructions.pdf'>GFCI outlet</a> · <a href='../../documents/manuals/Lutron-MS-OPS2-MS-VPS2-Vacancy-Switch-Spec-Sheet.pdf'>switch</a> · <a href='../../documents/manuals/Panasonic-FV-0511VQC1-Installation-Manual.pdf'>fan</a> · <a href='../../documents/manuals/AllModern-W009505111-Evelien-Sconce-Spec-Reference.pdf'>sconce</a>.",
         ], fig(bfig, "From above, north up. The tub is at the top.", "Squares: wall devices. Circles: ceiling.")))
 
     tub = (0, 33, 0, 22, "tub")
@@ -853,7 +882,7 @@ def guided() -> str:
         "<b>Up to JB-BATH</b>: one cable each from V1, T1 and BSW. Leave 18″, ends taped, labelled “13 V1”, “13 T1 bidet”, “13 switch”. Seal each top-plate hole with fire caulk.",
         "<b>In the room</b>: V1 to the fan; BSW to the ceiling light; BSW to the door-side sconce (B20-R), then on to the tub-side sconce (B20-L).",
         "<b>Check</b>: the ceiling boxes are set before the ceiling closes: the light on its 24 cu in box, the fan in its own housing.",
-    ], fig(chain_svg("JB-BATH", [("13", ["V1", "T1", "BSW"])], label="Run picture, breaker 13"), "The three cables to the attic box.")))
+    ], fig(chain_svg("JB-BATH", [("13", ["V1", "T1", "BSW"])], label="Run picture, breaker 13", home=True), "The three cables to the attic box.")))
 
     # ---- Part 4: laundry
     vl = View(236, -6, 358, 96, W=360, pad=12)
@@ -866,7 +895,7 @@ def guided() -> str:
         t(vl.X(297), vl.Y(94), "door", "ctx")])
     S.add("g-part4", opener(
         4, "Laundry closet", "Breaker 14 feeds the WashTower outlet only.",
-        ["The outlet is already in: 18″ up, at the back of the closet, on the east wall. A plain outlet; the breaker does the protecting.", "The closet light stays on its old circuit. Leave it alone."],
+        ["The WashTower is an LG WKG101HVA (<a href=\"../../documents/manuals/LG-WKG101HVA-Installation-Manual.pdf\">manual</a>). Its outlet is already in: 18″ up, at the back of the closet, on the east wall. A plain outlet; the breaker does the protecting.", "The closet light stays on its old circuit. Leave it alone."],
         {14}, "Part 4: breaker 14.")
         + action(1, "p4-a1", "Pull the cable up.", [
             f"<b>Bring</b>: {Y12}, about {feet(manhattan(LAUN, BOXES['JB-LAUNDRY']['xy']) + drop(18) + 18)} ft; fire caulk.",
@@ -879,8 +908,7 @@ def guided() -> str:
     o = plan(vr, focus=("dining", "living", "bedroom", "hall"), label_rooms=("dining", "living", "bedroom", "hall"),
              lights=True, light_runs=True, boxes=("light",), label="Room lights and switches from above", fs=13, room_fs=13)
     rfig = close_plan(o, vr, [
-        t(vr.X(152) + 8, vr.Y(194), "light", "lab", "start", ' style="font-size:13px;fill:#8a5a1c"'),
-        t(vr.X(152) + 8, vr.Y(194) + 14, "box", "lab", "start", ' style="font-size:13px;fill:#8a5a1c"')])
+        t(vr.X(152) + 2, vr.Y(200) - 12, "light box", "lab", "start", ' style="font-size:13px;fill:#8a5a1c"')])
     S.add("g-part5", opener(
         5, "Room lights", "Breaker 8 feeds every light outside the bathroom and the laundry closet.",
         ["Still open with the owner: the switch type, and one or two hallway switches. The boxes and cables below suit every switch type.", "Lights and switches stay at their old spots."],
@@ -924,7 +952,7 @@ def guided() -> str:
         north(va, x=va.W - 26, y=va.H - 52)])
     S.add("g-part6", opener(
         6, "The attic boxes", "Three metal boxes take the room cables. They stay capped.",
-        ["The light box and JB-CONDUIT-A above the panel are already in from the kitchen work.", "Go up through the hatch outside the front door."],
+        ["The light box and the conduit box (JB-CONDUIT-A) above the panel are already in from the kitchen work.", "Go up through the hatch outside the front door."],
         {11, 12, 13, 14}, "Part 6: the boxes for 11 to 14.")
         + action(1, "p6-a1", "Find the cable line and the box spots.", [
             "The cable line runs above the wall between the hallway and the dining room.",
@@ -941,9 +969,9 @@ def guided() -> str:
         ("Who settles:", "the crew. Mark each spot and note it in Part 7."),
     ], "p6-call1")
         + action(2, "p6-a2", "Set the boxes and bring the cables in.", [
-            "<b>Bring</b>: two metal boxes 4-11/16″ square, 2-1/8″ deep (JB-COMMON, JB-BATH); one 4″ square metal box from the owner’s stock (JB-LAUNDRY); covers, cable clamps, 2-port lever connectors to cap the wires, labels.",
+            "<b>Bring</b>: two metal boxes 4-11/16″ square, 2-1/8″ deep (JB-COMMON, JB-BATH); one 4″ square, 2-1/8″ deep metal box from the owner’s stock (JB-LAUNDRY); covers, cable clamps, 2-port lever connectors to cap the wires, labels.",
             "Screw each box to the framing. Bring each waiting cable in through a clamp. Cap every wire on its own.",
-            "<b>Check</b>: ground joined to the box’s green screw; cover on; the cover label lists every cable inside.",
+            "<b>Check</b>: every ground joined together and to the box’s green screw; cover on; the cover label lists every cable inside.",
         ]))
 
     S.add("g-part6-guard", action(3, "p6-a3", "Put down the guard strips.", [
@@ -963,7 +991,7 @@ def guided() -> str:
           "<li>☐ How you reached it (attic or opening), and every opening marked for a patch.</li>"
           "<li>☐ Old holes not used are marked “patch over”.</li></ul>"
           "<h2>Bathroom and laundry</h2><ul class='ticks'>"
-          "<li>☐ All seven bathroom devices at their heights; the fan and the light housing in.</li>"
+          "<li>☐ All seven bathroom devices at their heights; the fan housing and the light’s 24 cu in ceiling box in.</li>"
           "<li>☐ The WashTower outlet still at 18″; the closet light untouched.</li></ul>"
           "<h2>Lights</h2><ul class='ticks'>"
           "<li>☐ Every room light and switch box in; a white wire in every switch box; each room’s feed coiled at the light box above the panel, labelled.</li></ul>"
@@ -978,18 +1006,18 @@ def guided() -> str:
     S.add("g-owner", '<div class="endpage" id="owner-list"><p class="part-name">Whole-unit electrical · Guided Plan · End</p>'
           "<h1>Ask the owner</h1><p>Still open. Build what every option shares; ask before the step each one changes.</p>"
           "<h2>Before Part 5: room lights</h2><ul>"
-          "<li><b>Switch in each room</b>: a plain dimmer, or a switch that turns the light off when the room is empty. Suggested: plain dimmers in the dining room, living room and bedroom; the empty-room switch in the hallway.</li>"
+          "<li><b>Switch in each room</b>: a plain dimmer, or a switch that turns the light off when the room is empty. Suggested: plain dimmers in the dining room, living room and bedroom; plain switches in the hallway.</li>"
           "<li><b>Hallway</b>: a switch at each end, or one. Suggested: one at each end, as now.</li>"
-          "<li><b>Light fittings</b> in each room. Every option uses the same box at the old spot.</li></ul>"
+          "<li><b>Light fittings</b> in each room. Every option uses the same box at the old spot. Nothing here waits on them.</li></ul>"
           "<h2>Hallway</h2><ul>"
           "<li><b>The old box at switch height</b> on the wall facing the bathroom: keep it for a switch, or patch over. Suggested: leave it as found until the hallway switches are decided. Never patch over it until every wire in it is proven dead and pulled out.</li></ul>"
           "<h2>Bathroom</h2><ul>"
           "<li><b>The toilet outlet plate</b> (Part 3): on its side at 13″, or standing up at 14″. Both clear the wainscot bead. Suggested: on its side, like the room outlets.</li></ul>"
           "<h2>Bedroom closet</h2><ul>"
-          "<li><b>The low-voltage cable</b> coiled in the closet: what it will serve. The ceiling stays open until it is in.</li></ul>"
+          "<li><b>The low-voltage cable</b> coiled in the closet: what it will serve. Suggested: a labelled spare for now. The ceiling stays open after it is in, until the new hallway hatch is in and the furnace no longer needs the opening.</li></ul>""<h2>Not on these pages</h2><ul>""<li><b>Breaker 10</b> (attic service outlet): HVAC contractor or this crew. Suggested: HVAC contractor.</li>""<li><b>A fourth outlet</b> in a room: only if the electrician says a wall needs one.</li></ul>"
           "</div>")
     return page("Whole-unit electrical · Guided Plan", (HERE / "guided.css").read_text() + GUIDED_EXTRA_CSS, S,
-                '<nav class="editionbar" aria-label="Editions"><a href="diy-en.pdf">PDF</a> · <a href="builder-en.html">Builder Plan</a> · <a href="../kitchen-electrical/diy-en.html">Kitchen electrical R14.2</a></nav>')
+                '<nav class="editionbar" aria-label="Editions"><a href="diy-en.pdf">PDF</a> · <a href="builder-en.html">Builder Plan</a> · <a href="../kitchen-electrical/diy-en.html">Kitchen electrical R14.2</a></nav>', pdf="diy-en.pdf")
 
 
 GUIDED_EXTRA_CSS = """
@@ -1004,9 +1032,14 @@ GUIDED_EXTRA_CSS = """
 """
 
 
-def page(title, css, S: Sheets, bar):
+def page(title, css, S: Sheets, bar, pdf=""):
+    bar = bar.replace("</nav>", ' · <button type="button" onclick="u4PrintPart()">Print this part</button></nav>')
     return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f"<title>{esc(title)}</title><style>{css}</style>{bar}<main>{''.join(S.items)}</main></html>\n")
+            f"<title>{esc(title)}</title><style>{css}{PRINT_CSS}</style><body data-pdf=\"{pdf}\">{bar}<main>{''.join(S.items)}</main>{PRINT_JS}</body></html>\n")
+
+
+PRINT_CSS = '.editionbar a,.editionbar button{min-height:44px;display:inline-flex;align-items:center;padding:0 8px}.editionbar button{font:inherit;border:1px solid #9bb3ae;border-radius:6px;background:#fff;color:inherit;cursor:pointer}.u4-wholeplan{display:none}@media print{#p0-a1 svg{max-height:4.2in;width:auto;max-width:100%;display:block;margin:0 auto}.u4-noprint{display:none!important}.u4-wholeplan{display:block;font-size:10pt;margin:0 0 6px}}'
+PRINT_JS = "<script>\n/* Print follows the screen: the print button, and Cmd+P once you have scrolled into a part, print only that part, with a line pointing to the whole plan PDF. At the top of the page (and in the plain-Chrome PDF build) the whole plan prints. */\n(function(){\n function key(id){var m=/^g-(part\\d+|owner)/.exec(id);return m?m[1]:id;}\n function current(){var y=window.scrollY+120,cur=null;document.querySelectorAll('main>section').forEach(function(e){if(e.offsetTop<=y)cur=e;});return cur;}\n function scope(force){\n  if(!force&&window.scrollY<40)return;\n  var cur=current();if(!cur)return;var k=key(cur.id),first=null;\n  document.querySelectorAll('main>section').forEach(function(e){if(key(e.id)!==k)e.classList.add('u4-noprint');else if(!first)first=e;});\n  if(first){var d=document.createElement('p');d.className='u4-wholeplan';d.textContent='This part only. Whole plan: '+document.body.dataset.pdf;first.insertBefore(d,first.firstChild);}\n }\n function clear(){document.querySelectorAll('.u4-noprint').forEach(function(e){e.classList.remove('u4-noprint');});document.querySelectorAll('.u4-wholeplan').forEach(function(e){e.remove();});}\n window.addEventListener('beforeprint',function(){scope(false);});\n window.addEventListener('afterprint',clear);\n window.u4PrintPart=function(){clear();scope(true);window.print();setTimeout(clear,500);};\n})();\n</script>"
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1043,14 +1076,15 @@ def builder() -> str:
                          "LS-W": (-8, -10, "end"), "LS-E": (0, -10, "middle"), "O-1": (-10, 18, "end"), "H1": (6, -8, "start"),
                          "O-2": (-8, -10, "end"), "O-3": (0, -10, "middle")})
     tags = [
-        t(v.X(285) - 6, v.Y(142) + 20, "JB-COMMON (attic)", "tag", "end", f' style="fill:{LATER}"'),
+        t(v.X(285) + 10, v.Y(142) + 22, "JB-COMMON (attic)", "tag", "start", f' style="fill:{LATER}"'),
         t(v.X(250), v.Y(14), "JB-BATH", "tag", "middle", f' style="fill:{LATER}"'),
         t(v.X(250), v.Y(14) + 11, "(attic)", "tag", "middle", f' style="fill:{LATER}"'),
-        t(v.X(292), v.Y(102), "JB-LAUNDRY (attic)", "tag", "end", f' style="fill:{LATER}"'),
+        t(v.X(258), v.Y(104), "JB-LAUNDRY", "tag", "end", f' style="fill:{LATER}"'),
+        t(v.X(258), v.Y(104) + 12, "(attic)", "tag", "end", f' style="fill:{LATER}"'),
         t(v.X(152) + 10, v.Y(194), "light box", "tag", "start", f' style="fill:{LATER}"'),
         t(v.X(152) + 10, v.Y(194) + 12, "(R14.2)", "tag", "start", f' style="fill:{LATER}"'),
-        t(v.X(152) + 10, v.Y(236), "JB-CONDUIT-A", "tag", "start", f' style="fill:{LATER}"'),
-        t(v.X(152) + 10, v.Y(236) + 12, "(R14.2)", "tag", "start", f' style="fill:{LATER}"'),
+        t(v.X(147) - 8, v.Y(236), "JB-CONDUIT-A", "tag", "end", f' style="fill:{LATER}"'),
+        t(v.X(147) - 8, v.Y(236) + 12, "(R14.2)", "tag", "end", f' style="fill:{LATER}"'),
         north(v, x=v.W - 30, y=v.H - 56),
     ]
     p0 = close_plan(o, v, tags)
@@ -1076,10 +1110,10 @@ def builder() -> str:
         ("11", "ROOMS-A", "20 A · AFCI BRN120AFCS", f"{Y12}", "Living room 3 (LS-W, LS-E, LN-1) and bedroom 3 (B1, B2, B3), daisy-chained in two legs; capped in JB-COMMON now."),
         ("12", "ROOMS-B", "20 A · AFCI BRN120AFCS", f"{Y12}", "Dining room 3 (O-1, O-2, O-3) and the hallway outlet H1, on the wall opposite the bathroom; the panel wall stays clear of outlets; capped in JB-COMMON now."),
         ("13", "BATH", "20 A · BR120, GFCI outlets at the wall", f"{Y12}", "Bathroom devices only: V1, T1, BSW, B20-L, B20-R, BLT, BFAN; capped in JB-BATH now."),
-        ("14", "LAUN", "20 A · AFCI/GFCI dual function BRN120A1CS", f"{Y12}", "LG WKG101HVA WashTower (gas): washer 120 V 10 A and dryer 120 V 15 A, two 3-prong cords, outlet within 60″ (LG builder spec sheet). Plain 20 A TR duplex, roughed in at 18″, back of the closet, east wall; no GFCI outlet behind the unit: the breaker gives the GFCI protection and its reset is at the panel. Capped in JB-LAUNDRY now."),
+        ("14", "LAUN", "20 A · AFCI/GFCI dual function BRN120A1CS", f"{Y12}", "LG WKG101HVA WashTower (<a href='../../documents/manuals/LG-WKG101HVA-Builder-Spec-Sheet.pdf'>builder spec sheet</a>, <a href='../../documents/manuals/LG-WKG101HVA-Installation-Manual.pdf'>install manual</a>) (gas): washer 120 V 10 A and dryer 120 V 15 A, two 3-prong cords, outlet within 60″ (LG builder spec sheet). Plain 20 A TR duplex, roughed in at 18″, back of the closet, east wall; no GFCI outlet behind the unit: the breaker gives the GFCI protection and its reset is at the panel. Capped in JB-LAUNDRY now."),
     ]
     bsheet(S, "b-schedule", "Part 0 · Schedule for this plan",
-           "The Dining Subpanel (Eaton BRP20L125G, 20 spaces, box centre 65″ above the floor, Dining west wall) and spaces 1 to 7, 9, 10 and 15 to 20 are in Kitchen electrical R14.2, Part 1. This sheet carries the five circuits this plan wires.",
+           "The Dining Subpanel (Eaton BRP20L125G, <a href='../../documents/manuals/Eaton-BRP20L125G-Spec-Sheet.pdf'>spec sheet</a>, 20 spaces, box centre 65″ above the floor, Dining west wall) and spaces 1 to 7, 9, 10 and 15 to 20 are in Kitchen electrical R14.2, Part 1. This sheet carries the five circuits this plan wires.",
            table(["Space", "Name", "Breaker", "Cable", "Serves; now"], rows)
            + '<div class="two even"><div><h2>Stage 2: now and later</h2><ul>'
              "<li><b>Now</b>: Romex from each room up to its circuit’s own metal attic ceiling box (JB-COMMON for 11 and 12, JB-BATH, JB-LAUNDRY), conductors capped one by one, each cable labelled; covers on. Nothing for 11 to 14 lands in the panel; all four conduits stay empty.</li>"
@@ -1106,7 +1140,7 @@ def builder() -> str:
 
     starts11 = {"B3": "The existing baseboard opening (tape it)", "B1": "14 1/16″ east of the closet-niche opening (Wall A, 122 1/8″)",
                 "B2": "14 1/16″ short of the east end of Wall A (108 1/16″ from the niche opening)",
-                "LN-1": "About 127″ from the living NW corner; not in B3’s stud bay", "LS-W": "Middle of the clear wall west of the fireplace (wall 170″ taped)",
+                "LN-1": "Middle of the north wall, about 70″ east of the hallway casing; not in B3’s stud bay", "LS-W": "Middle of the clear wall west of the fireplace (wall 170″ taped)",
                 "LS-E": "Middle of the clear wall east of the fireplace"}
     v1 = View(272, -14, 514, 306, W=520, pad=12)
     o = plan(v1, focus=("bedroom", "living", "closet"), label_rooms=("bedroom", "living"), outlets=["B1", "B2", "B3", "LN-1", "LS-W", "LS-E"],
@@ -1123,7 +1157,7 @@ def builder() -> str:
            f"Six outlets, two legs, both capped in JB-COMMON. Bedroom leg JB-COMMON, B3, B1, B2 (hops about {', '.join(str(x) for x in l11[0])} ft); living leg JB-COMMON, LN-1, LS-W, LS-E (hops about {', '.join(str(x) for x in l11[1])} ft). Each hop goes up through the top plate, across the attic and down; no cable runs horizontally inside a closed wall.",
            f'<div class="two"><figure class="fp18">{f11}<figcaption>Modeled positions; stations OPEN, taped on site. Equal horizontal and vertical scale.</figcaption></figure><figure>{chain_svg("JB-COMMON", LEGS[11], W=360, fs=14, label="Breaker 11 run picture")}<figcaption>Run picture: daisy chain through the attic.</figcaption></figure></div>'
            + table(["Outlet", "Wall", "Station start (OPEN ____″)", "Height and orientation", "Box", "Access"], out_rows(["B3", "B1", "B2", "LN-1", "LS-W", "LS-E"], starts11))
-           + '<p class="legend">Walls are lath and plaster, closed; no conduit in any wall; no box in the 33″ pocket-door cavities of the dining and living wall (L6, D6). Access is chosen per location; neither method is preferred. Reuse an existing opening where it suits; unused old openings are marked “patch over”. Cover plate checked at 4 1/2″ by 2 3/4″ horizontal: 5/8″ clear above and below in the 4″ band. B1 and B2 mirror about the middle of Wall A. B3: the old box comes out once its wires test dead. Top plates: listed fire caulk, three cables at most per hole (Part 6). Access: a weighted string from a top-plate pilot hole; where it stops, open at the block.</p>')
+           + '<p class="legend">Walls are lath and plaster, closed; no conduit in any wall; no box in the 33″ pocket-door cavities of the dining and living wall. Access is chosen per location; neither method is preferred. Reuse an existing opening where it suits; unused old openings are marked “patch over”. Cover plate checked at 4 1/2″ by 2 3/4″ horizontal: 5/8″ clear above and below in the 4″ band. B1 and B2 mirror about the middle of Wall A. B3: the old box comes out once its wires test dead. Top plates: listed fire caulk, three cables at most per hole (Part 6). Access: a weighted string from a top-plate pilot hole; where it stops, open at the block.</p>')
 
     starts12 = {"O-1": "Middle of the dining north wall, about 73 3/8″ from the NW corner; one stud bay or more from H1",
                 "O-2": "Middle of the clear pier west of the hutch", "O-3": "Middle of the clear pier east of the hutch",
@@ -1157,7 +1191,7 @@ def builder() -> str:
            "Bathroom devices only; walls and ceiling open. Three cables up to JB-BATH (V1, T1, BSW), capped. In the room: V1 LOAD to BFAN (fan stays on GFCI protection whatever the switches do); BSW gang 1 Lutron MS-VPS2H vacancy switch to BLT; BSW gang 2 Decora switch to B20-R, then B20-L. All runs yellow 12/2. Full device detail: Bathroom electrical plan R6, sheets BE-01 to BE-04.",
            f'<div class="two"><figure class="fp14">{fb}<figcaption>Origins: SW door casing on the west wall (stations north), north tub back wall on the east wall and ceiling (stations south), SE and SW corners on the south wall.</figcaption></figure><div>'
            + table(["Device", "What", "Wall", "Station", "Height"], brows)
-           + "<ul><li>V1, T1: 20 A self-test TR GFCI outlets, LINE only. Boxes: V1 and T1 deep 1-gang, 22 cu in or more (V1 with a 1/2″ ring); BSW deep 2-gang, 32 cu in or more; all plastic. T1 already roughed in: face flush with 1 5/8″ furring plus 1/2″ board. T1 plate OPEN (decision 4): vertical at 13″ clears the 10 11/16″ bead by 1/16″; A horizontal at 13″ (15/16″ clear) or B vertical at 14″ (1 1/16″).</li><li>Facing the west wall: B20-R on your left (door side), B20-L on your right (tub side), the bathroom plan’s names.</li><li>BLT on a 24 cu in ceiling fixture box; B20 sconces on plastic fixture boxes of 15 1/2 cu in or more; BSW gang 1 MS-VPS2H: green sleeve off, white lead to the neutral connector.</li><li>BFAN Panasonic FV-0511VQC1, over the tub, on V1 LOAD.</li><li>Heights from the finished tile floor; mark it on the wall before the tile is down. Fire caulk at the V1, T1 and BSW top-plate holes.</li></ul></div></div>")
+           + "<ul><li>V1, T1: 20 A self-test TR GFCI outlets (Leviton GFTR2-W, <a href='../../documents/manuals/Leviton-GFTR2-Slim-GFCI-Spec-Sheet.pdf'>spec</a>, <a href='../../documents/manuals/Leviton-GFTR2-GFTR1-Installation-Instructions.pdf'>instructions</a>), LINE only. Boxes: V1 and T1 deep 1-gang, 22 cu in or more (V1 with a 1/2″ ring); BSW deep 2-gang, 32 cu in or more; all plastic. T1 already roughed in: face flush with 1 5/8″ furring plus 1/2″ board. T1 plate OPEN (decision 4): vertical at 13″ clears the 10 11/16″ bead by 1/16″; A horizontal at 13″ (15/16″ clear) or B vertical at 14″ (1 1/16″).</li><li>Facing the west wall: B20-R on your left (door side), B20-L on your right (tub side), the bathroom plan’s names.</li><li>BLT on a 24 cu in ceiling fixture box (Southwire MSBFAN, <a href='../../documents/manuals/Southwire-MSBFAN-Fan-Fixture-Box-Spec-Sheet.pdf'>spec</a>); BLT fixture model not chosen yet. B20 sconces AllModern W009505111 (<a href='../../documents/manuals/AllModern-W009505111-Evelien-Sconce-Spec-Reference.pdf'>spec</a>) on plastic fixture boxes of 15 1/2 cu in or more; BSW gang 1 Lutron MS-VPS2H (<a href='../../documents/manuals/Lutron-MS-OPS2-MS-VPS2-Vacancy-Switch-Spec-Sheet.pdf'>spec</a>): green sleeve off, white lead to the neutral connector.</li><li>BFAN Panasonic FV-0511VQC1 (<a href='../../documents/manuals/Panasonic-FV-0511VQC1-Installation-Manual.pdf'>install manual</a>), over the tub, on V1 LOAD.</li><li>Heights from the finished tile floor; mark it on the wall before the tile is down. Fire caulk at the V1, T1 and BSW top-plate holes.</li></ul></div></div>")
 
     # B6: Part 4 + Part 5
     LR = light_runs()
@@ -1169,7 +1203,7 @@ def builder() -> str:
         else:
             lpats.append((name, "A: 2 (as now); B: 1", "Two old ceiling spots", f"feed to switch 1 about {r['feed']} ft. A: 14/3 switch 1 to switch 2 via the attic about {r['w143']} ft, 14/2 switch 2 to light 2 to light 1 about {r['room']} ft. B: 14/2 switch 1 to light 1 to light 2 about {r['roomB']} ft"))
     bsheet(S, "b-part4-5", "Parts 4 and 5 · Breaker 14 laundry; breaker 8 room lights",
-           "Part 4: the LG WKG101HVA WashTower duplex is already roughed in at 18″, all the way at the back of the closet on the east wall; one yellow 12/2 up to JB-LAUNDRY, capped. The laundry-closet light stays on its existing circuit, untouched. The WashTower nameplate is checked against breaker 14 and the outlet at delivery (the electrician; the LG builder spec sheet already gives washer 10 A and dryer 15 A at 120 V). Fire caulk the top-plate hole.",
+           "Part 4: the LG WKG101HVA WashTower (<a href='../../documents/manuals/LG-WKG101HVA-Builder-Spec-Sheet.pdf'>builder spec sheet</a>) duplex is already roughed in at 18″, all the way at the back of the closet on the east wall; one yellow 12/2 up to JB-LAUNDRY, capped. The laundry-closet light stays on its existing circuit, untouched. The WashTower nameplate is checked against breaker 14 and the outlet at delivery (the electrician; the LG builder spec sheet already gives washer 10 A and dryer 15 A at 120 V). Fire caulk the top-plate hole.",
            '<h2>Part 5 · Room lights on breaker 8</h2><div class="two"><div>'
            "<p>Every light but the bathroom and the laundry closet is on 8. Kitchen lights are live in Stage 1 (R14.2, Part 5); the dining, living, bedroom and hallway lights are re-fed now at their old spots and join 8 at the light box above the panel later, no conduit. Recommended pattern (the kitchen’s): attic, down to the switch box, back up to the light; one feed per room through the attic to the light box, coiled beside it, capped, labelled.</p>"
            + table(["Room", "Switches", "Light", "Feed, plan length"], lpats)
@@ -1198,7 +1232,7 @@ def builder() -> str:
            "Each room circuit’s own metal ceiling box, set now, along the cable line above the hallway and dining wall (spots set on site; modeled spots shown). Every box metal, bonded (ground pigtail to the green screw, joined with the cable grounds), cables through clamps or NM connectors, labelled cover, above the insulation and reachable without cutting a ceiling (314.29), mounted on framing 1 1/2″ or more below the roof deck, never screwed into the roof deck (flat roof).",
            f'<figure class="fig-mid fp15">{fa}<figcaption>Shaded: 6 ft around the hatch. Dashed brown: later Romex to JB-CONDUIT-A. Attic clear height 66″.</figcaption></figure>'
            + table(["Box", "Metal box", "Circuits", "Cables (planned, recount on site)", "Fill, cu in"], box_rows)
-           + '<p class="legend">Fill by 314.16: #12 at 2 1/4 cu in per conductor, cable clamps count once, grounds one allowance for up to four and a quarter more for each past four. JB-COMMON: 12 conductors 27, grounds 3 3/8, clamps 2 1/4: 32 5/8. JB-BATH: 8 conductors 18, grounds 2 1/4, clamps 2 1/4: 22 1/2. JB-LAUNDRY: 4 conductors 9, grounds 2 1/4, clamps 2 1/4: 13 1/2. A box that ends up with more cables goes up a size. Guard strips (334.23, by 320.23(A)): 1×2 on both sides of any cable across joist tops within 6 ft of the hatch, the walkway or a box approach; flat (3/4″) for one cable, on edge (1 1/2″) where cables cross; screwed into joists only. Listed fire caulk (firestop sealant) at every top-plate hole into the attic, whatever the wall access, three cables at most per hole. JB-LAUNDRY: 4″ square by 2-1/8″ is 30.3 cu in in Table 314.16(A), printed 30 1/4 (rounded down). Capping now: 221-412 lever connectors, one per conductor; no twist-on caps. Support 334.30; bored holes 300.4.</p>')
+           + '<p class="legend">Fill by 314.16: #12 at 2 1/4 cu in per conductor, cable clamps count once, grounds one allowance for up to four and a quarter more for each past four. JB-COMMON: 12 conductors 27, grounds 3 3/8, clamps 2 1/4: 32 5/8. JB-BATH: 8 conductors 18, grounds 2 1/4, clamps 2 1/4: 22 1/2. JB-LAUNDRY: 4 conductors 9, grounds 2 1/4, clamps 2 1/4: 13 1/2. A box that ends up with more cables goes up a size. Guard strips (334.23, by 320.23(A)): 1×2 on both sides of any cable across joist tops within 6 ft of the hatch, the walkway or a box approach; flat (3/4″) for one cable, on edge (1 1/2″) where cables cross; screwed into joists only. Listed fire caulk (firestop sealant) at every top-plate hole into the attic, whatever the wall access, three cables at most per hole. JB-LAUNDRY: 4″ square by 2-1/8″ is 30.3 cu in in Table 314.16(A), printed 30 1/4 (rounded down). Capping now: Wago 221-412 lever connectors (<a href="../../documents/manuals/Wago-221-Series-Datasheet.pdf">datasheet</a>), one per conductor; no twist-on caps. Support 334.30; bored holes 300.4.</p>')
 
     # B8: Part 7 + takeoff
     l11 = sum(sum(x) for x in [leg_lengths(BOXES["JB-COMMON"]["xy"], ids) for _, ids in LEGS[11]])
@@ -1232,7 +1266,7 @@ def builder() -> str:
         ("Later, lever connectors", "JB-COMMON 4× 221-413, 2× 221-415; JB-BATH 3× 221-415; JB-LAUNDRY 2× 221-412, 1× 221-413; JB-CONDUIT-A 8× 221-412, 2× 221-415; light box 3× 221-415 added; bare #12 and #14 for jumpers"),
     ]
     bsheet(S, "b-part7", "Part 7 · Before close-in; takeoff",
-           "Close-in check (trade copy). Every room box horizontal and centred in its band, or B3 in its reused opening; each station written in; access method per outlet noted; openings marked for patch; JB-COMMON 4 cables, JB-BATH 3, JB-LAUNDRY 1, every conductor capped, each cable labelled, covers on and labelled; bathroom boxes at governed heights with the fan and light housings set; laundry outlet at 18″ and the closet light untouched; each room light feed coiled at the light box above the panel; guard strips placed; top-plate holes fire-caulked; nothing connected to the panel; bedroom closet ceiling left open until the low-voltage cable is coiled at its left side and up into the attic; requested photos of every open wall and ceiling with a tape in the shot.",
+           "Close-in check (trade copy). Every room box horizontal and centred in its band, or B3 in its reused opening; each station written in; access method per outlet noted; openings marked for patch; JB-COMMON 4 cables, JB-BATH 3, JB-LAUNDRY 1, every conductor capped, each cable labelled, covers on and labelled; bathroom boxes at governed heights with the fan housing and the 24 cu in light box set; laundry outlet at 18″ and the closet light untouched; each room light feed coiled at the light box above the panel; guard strips placed; top-plate holes fire-caulked; nothing connected to the panel; bedroom closet ceiling left open (low-voltage cable coiled at its left side and up into the attic; the ceiling closes only once the permanent 24″ by 36″ hallway hatch is in and the furnace no longer needs the opening, bedroom SPEC); requested photos of every open wall and ceiling with a tape in the shot.",
            table(["Circuit", "Cable", "From and to", "Plan length"], take)
            + '<p class="legend">Plan lengths come from the modeled drawing plus drops to each box and 10% for routing; check each against a pull string before cutting.</p>'
            + table(["Part", "Count"], parts, "parts"))
@@ -1257,9 +1291,9 @@ def builder() -> str:
     dec = [
         ("1 · Room lights", "Dining, living, bedroom, hallway: switch type, hallway switching, fittings. Old circuits retire; the old light and switch spots in these four rooms are re-fed on 8.",
          "Per room: plain dimmer, or vacancy switch. Hallway: two switches (3-way) or one. Fittings per room.",
-         "Plain dimmers in dining, living and bedroom (no hub, no sensor, like the kitchen); vacancy switch in the hallway; hallway two switches as now. Every option uses the same boxes and cables, so the rough-in goes ahead.", "Owner"),
+         "Plain dimmers in dining, living and bedroom (no hub, no sensor, like the kitchen); plain switches at both hallway ends, as now (a vacancy switch there needs a two-location model). Every option uses the same boxes and cables, so the rough-in goes ahead.", "Owner"),
         ("2 · Breaker 10", "Attic service outlet.", "HVAC contractor, or our crew.", "HVAC contractor, as the schedule and the HVAC spec now have it (with the attic light).", "Owner"),
-        ("3 · Bedroom closet low-voltage cable", "Coiled at the left side of the closet, up into the attic; the closet ceiling stays open until it is in.", "What it serves and where it ends.", "Coil and route it now; decide its end with the hallway and bedroom lights.", "Owner"),
+        ("3 · Bedroom closet low-voltage cable", "Coiled at the left side of the closet, up into the attic; the closet ceiling stays open after it is in, until the permanent hallway hatch is in and the furnace no longer needs the opening (bedroom SPEC).", "What it serves and where it ends.", "Coil and route it now as a labelled spare; decide its end with the hallway and bedroom lights.", "Owner"),
         ("4 · Toilet outlet plate (T1)", "Bathroom east wall, the box already roughed in, 73 7/16″ from the tub back wall; vertical at 13″ clears the 10 11/16″ lower bead by 1/16″.", "A: horizontal, centre 13″ (15/16″ clear). B: vertical, centre 14″ (1 1/16″ clear). Same cable.", "A, matching the horizontal room outlets.", "Owner"),
         ("5 · Old switch-height box, hallway", "On the hallway wall facing the bathroom.", "Reuse as a hallway switch spot; patch over, only after every conductor in it is disconnected, tested dead and pulled out (314.29).", "Leave it as found until decision 1 is made.", "Owner"),
         ("6 · Outlet spacing", "Three outlets per room (owner).", "Three per room as drawn; a fourth only if a wall needs it.", "Three per room; the electrician confirms the spacing.", "Electrician, then owner"),
@@ -1276,7 +1310,7 @@ def builder() -> str:
            + table(["Decision", "Range", "Limits", "Start at", "Who"], field))
 
     return page("Whole-unit electrical · Builder Plan", (HERE / "builder.css").read_text() + BUILDER_EXTRA_CSS, S,
-                '<nav class="editionbar" aria-label="Editions"><a href="builder-en.pdf">PDF</a> · <a href="diy-en.html">Guided Plan</a> · <a href="../kitchen-electrical/builder-en.html">Kitchen electrical R14.2</a></nav>')
+                '<nav class="editionbar" aria-label="Editions"><a href="builder-en.pdf">PDF</a> · <a href="diy-en.html">Guided Plan</a> · <a href="../kitchen-electrical/builder-en.html">Kitchen electrical R14.2</a></nav>', pdf="builder-en.pdf")
 
 
 BUILDER_EXTRA_CSS = """

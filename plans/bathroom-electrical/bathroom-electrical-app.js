@@ -245,7 +245,7 @@
       '<polyline class="u4-orth-route" points="' + b20Pts + '" fill="none" stroke="#b45309" stroke-width="2.1" stroke-dasharray="4 3"/>' +
       '<rect x="' + (bx(50) - 96).toFixed(1) + '" y="' + by(H + 22).toFixed(1) + '" width="192" height="24" rx="5" fill="#fef08a" stroke="#b45309" stroke-width="1.8"/>' +
       '<text x="' + bx(50).toFixed(1) + '" y="' + (by(H + 22) + 10).toFixed(1) + '" text-anchor="middle" font-size="7.7" font-weight="800" fill="#713f12">LATER: TO JB-CONDUIT-A (ABOVE PANEL)</text>' +
-      '<text x="' + bx(50).toFixed(1) + '" y="' + (by(H + 22) + 19.5).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="700" fill="#92400e">~45 ft · Capped in JB-BATH Now</text>' +
+      '<text x="' + bx(50).toFixed(1) + '" y="' + (by(H + 22) + 19.5).toFixed(1) + '" text-anchor="middle" font-size="7.2" font-weight="700" fill="#92400e">~32 ft later · capped in JB-BATH now</text>' +
       '<g data-dev-id="JB-BATH">' +
       '<line x1="' + bx(jbX).toFixed(1) + '" y1="' + by(jbDrawY).toFixed(1) + '" x2="' + bx(36).toFixed(1) + '" y2="' + by(44).toFixed(1) + '" stroke="#b45309" stroke-width="1.4" stroke-dasharray="2 2"/>' +
       '<rect x="' + (bx(jbX) - 11.5).toFixed(1) + '" y="' + (by(jbDrawY) - 11.5).toFixed(1) + '" width="23" height="23" rx="2.5" fill="#fef08a" stroke="#b45309" stroke-width="2.5"/>' +
@@ -483,7 +483,7 @@
             ru: "Установите коробку BLT и протяните 16 фут ЖЁЛТЫЙ 12/2 к BSW 1."
           }
         ],
-        guardEn: "Strip wires 7/16\" to Wago stop, screw 1×2 guards into joists only, and use zero White 14/2 wire.",
+        guardEn: "Screw 1×2 guards into joists only, and use zero White 14/2 wire.",
         guardEs: "Pela cables 7/16\" al tope Wago, fija listones 1×2 solo a vigas y usa cero cable blanco 14/2.",
         guardRu: "Зачищайте жилы на 11 мм до упора Wago и не используйте белый кабель 14/2.",
         checkEn: "JB-BATH plus 1×2 guards, tub fan, and ceiling light installed in YELLOW 12/2.",
@@ -513,7 +513,7 @@
           },
           {
             key: t("2 Sconce Boxes (Left & Right)", "2 Cajas Arbotantes (Izq. y Der.)", "2 коробки бра (лев. и прав.)"),
-            val: t("4\"×1-1/2\" metal octagon boxes (zero shallow pancake boxes) + ground pigtails", "Cajas octagonales metálicas 4\"×1-1/2\" (cero cajas planas) + colas a tierra", "Металлические восьмигранные 4\"×1-1/2\" (без плоских коробок)"),
+            val: t("4\" round plastic new-work fixture boxes, 15-1/2 cu in or more, fixture-rated (zero pancake boxes)", "Cajas octagonales metálicas 4\"×1-1/2\" (cero cajas planas) + colas a tierra", "Металлические восьмигранные 4\"×1-1/2\" (без плоских коробок)"),
             tag: "26 ft"
           },
           {
@@ -537,7 +537,7 @@
           },
           {
             id: "e2c",
-            en: "Install 4\"×1-1/2\" metal octagon boxes for left sconce (" + fmtIn(br.stIn) + ") and right sconce (" + fmtIn(bl.stIn) + ") at " + shortTapeH(br.affIn) + ".",
+            en: "Install 4\" round plastic fixture boxes (15-1/2 cu in or more) for left sconce (" + fmtIn(br.stIn) + ") and right sconce (" + fmtIn(bl.stIn) + ") at " + shortTapeH(br.affIn) + ".",
             es: "Instala cajas octagonales 4\"×1-1/2\" para arbotante izq. (" + fmtIn(br.stIn) + ") y der. (" + fmtIn(bl.stIn) + ") a " + shortTapeH(br.affIn) + ".",
             ru: "Установите коробки 4\"×1-1/2\" для левого (" + fmtIn(br.stIn) + ") и правого (" + fmtIn(bl.stIn) + ") бра на " + shortTapeH(br.affIn) + "."
           },
@@ -551,7 +551,7 @@
         guardEn: "Never use shallow 1/2\" pancake boxes on #12 wire, and keep sconces off V1 LOAD (only the tub fan uses V1 LOAD).",
         guardEs: "Jamás uses cajas planas de 1/2\" con cable #12, y deja los arbotantes fuera de V1 LOAD (solo BFAN va en LOAD).",
         guardRu: "Не ставьте плоские коробки 1/2\" на кабель #12 и подключайте к V1 LOAD только вытяжку BFAN.",
-        checkEn: "West wall V1 GFCI and both octagon sconce boxes are mounted, grounded, and wired in YELLOW 12/2.",
+        checkEn: "West wall V1 GFCI box and both plastic sconce boxes are mounted and wired in YELLOW 12/2.",
         checkEs: "Contacto V1 y ambas cajas octagonales instalados, aterrizados y cableados en AMARILLO 12/2.",
         checkRu: "Коробка V1 и обе коробки бра установлены, заземлены и разведены ЖЁЛТЫМ 12/2."
       },
@@ -643,7 +643,7 @@
           },
           {
             key: t("Wago 221 Levers", "Palancas Wago 221", "Клеммы Wago в BSW"),
-            val: t("Strip 7/16\" — 3-port hot, 2-port switch legs, 5-port N & G", "Pelar 7/16\" — 3p fase, 2p regresos, 5p neutros y tierras", "Зачистка 11 мм — 3 порта фаза, 2 порта выходы, 5 портов нули и земля"),
+            val: t("3-port hot, 2-port switch legs, 5-port N & G", "Pelar 7/16\" — 3p fase, 2p regresos, 5p neutros y tierras", "Зачистка 11 мм — 3 порта фаза, 2 порта выходы, 5 портов нули и земля"),
             tag: "Wago 221"
           }
         ],
@@ -685,14 +685,14 @@
       '<div style="margin-top:8px;font-size:0.86rem;line-height:1.45;">' +
         '<ul style="margin:0 0 0 18px;padding:0;">' +
           '<li style="margin-bottom:5px;"><strong>' + esc(t("1. Wago 221 Lever Splices (JB-BATH, BSW, BLT, BFAN, B20-R/L & Ground Buses):", "1. Empalmes Wago 221 (JB-BATH, BSW, BLT, BFAN, B20-R/L y Tierras):", "1. Рычажные клеммы Wago 221:")) + '</strong> ' +
-            esc(t("Strip 7/16\" (11mm) to the side gauge, push copper fully to the clear top stop (0 bare wire outside), snap lever down, and tug-test every wire. Joins 12 AWG solid to fine-stranded fixture leads directly.", "Pelar 7/16\" (11mm) con la guía lateral hasta el tope transparente (0 cobre afuera), bajar palanca y jalar para probar.", "Зачистка 11 мм по боковому шаблону до упора (без голой меди снаружи), проверка рывком.")) + '</li>' +
+            esc(t("Lever connectors only (Wago 221), no twist-on caps; they join 12 AWG solid to stranded fixture leads.", "Pelar 7/16\" (11mm) con la guía lateral hasta el tope transparente (0 cobre afuera), bajar palanca y jalar para probar.", "Зачистка 11 мм по боковому шаблону до упора (без голой меди снаружи), проверка рывком.")) + '</li>' +
           '<li style="margin-bottom:5px;"><strong>' + esc(t("2. Slim GFCI Back-Wire Pressure-Plate Clamps (V1 & T1):", "2. Mordazas de Placa en GFCI Delgados (V1 y T1):", "2. Винтовые прижимные пластины УЗО (V1 и T1):")) + '</strong> ' +
-            esc(t("Strip 1/2\", insert straight under brass (Hot) and silver (Neutral) screw-driven pressure plates and torque tight — ZERO push-in backstabs! V1: JB-BATH on LINE, BFAN on LOAD. T1: JB-BATH on LINE, tape LOAD shut.", "Pelar 1/2\" bajo placas atornilladas (¡cero inserción trasera!). V1: JB-BATH en LINE, BFAN en LOAD. T1: solo LINE (LOAD encintado).", "Зачистка 1/2\" под винтовые пластины (без самозажимов!). V1: ввод на LINE, BFAN на LOAD; T1: только LINE.")) + '</li>' +
+            esc(t("Screw terminals, no push-in backstabs. V1: JB-BATH on LINE, BFAN on LOAD. T1: JB-BATH on LINE, LOAD left taped.", "Pelar 1/2\" bajo placas atornilladas (¡cero inserción trasera!). V1: JB-BATH en LINE, BFAN en LOAD. T1: solo LINE (LOAD encintado).", "Зачистка 1/2\" под винтовые пластины (без самозажимов!). V1: ввод на LINE, BFAN на LOAD; T1: только LINE.")) + '</li>' +
           '<li style="margin-bottom:5px;"><p style="margin:0 0 2px;"><strong>' + esc(t("3. Metal Box Bonding & 1×2 Attic Guard Strips:", "3. Tierra de Cajas Metálicas y Listones 1×2 en Ático:", "3. Заземление коробок и бруски 1×2 на чердаке:")) + '</strong> ' +
             esc(t("Use 3/8\" NM cable clamps on every knockout + #10-32 green ground screw with 6\" solid 12 AWG pigtail landed into one lever of the Wago ground connector.", "Conector NM 3/8\" en cada entrada + tornillo verde #10-32 con cola 6\" 12 AWG hacia un puerto del Wago de tierras.", "Сальники 3/8\" на вводах + зелёный винт #10-32 с поводком 6\" 12 AWG в порт клеммы Wago земли.")) + '</p><p style="margin:0;">' +
             esc(t("Screw ordinary 1×2 wood furring guard strips into joists alongside exposed attic cables (standing at least as high as the cables, zero roof screws).", "Fija listones de madera 1×2 sobre vigas junto a cables expuestos en ático (altura igual o mayor al cable, cero tornillos al techo).", "Закрепите бруски 1×2 по балкам вдоль открытых кабелей чердака (не ниже кабеля, без саморезов в кровлю).")) + '</p></li>' +
           '<li style="margin-bottom:5px;"><strong>' + esc(t("4. Title 24 §160.5(a) ON/OFF Switches, Sconce Boxes & Nail Plates:", "4. Apagadores ON/OFF Título 24 §160.5(a), Cajas Octagonales y Placas:", "4. Выключатели Title 24 §160.5(a), коробки бра и пластины:")) + '</strong> ' +
-            esc(t("BSW Gang 1 uses a non-dimming Title 24 manual-ON vacancy ON/OFF switch (Lutron MS-VPS2H -> BLT); Gang 2 uses a plain Decora ON/OFF paddle switch (B20). Use 4\"×1-1/2\" (15.5 cu in) metal octagon sconce boxes (0 pancake boxes), keep JB-BATH >=1-1/2\" below flat roof deck, and add 1/16\" steel nail plates wherever <1-1/4\" from stud face.", "BSW 1 usa apagador ON/OFF con sensor de vacancia manual Título 24 (Lutron MS-VPS2H -> BLT) y BSW 2 apagador sencillo Decora ON/OFF (B20). Usa cajas octagonales metálicas 4\"×1-1/2\" (15.5 plg³, 0 cajas planas), mantén JB-BATH >=1-1/2\" bajo techo y pon placas 1/16\" si <1-1/4\".", "Пост 1 BSW — выключатель ВКЛ/ВЫКЛ с датчиком присутствия Lutron MS-VPS2H; Пост 2 — клавишный выключатель ВКЛ/ВЫКЛ. Коробки бра 4\"×1-1/2\" (15.5 дюйм³).")) + '</li>' +
+            esc(t("BSW Gang 1 uses a non-dimming Title 24 manual-ON vacancy ON/OFF switch (Lutron MS-VPS2H -> BLT); Gang 2 uses a plain Decora ON/OFF paddle switch (B20). Use 4\" round plastic fixture boxes of 15-1/2 cu in or more for the sconces (0 pancake boxes), keep JB-BATH >=1-1/2\" below flat roof deck, and add 1/16\" steel nail plates wherever <1-1/4\" from stud face.", "BSW 1 usa apagador ON/OFF con sensor de vacancia manual Título 24 (Lutron MS-VPS2H -> BLT) y BSW 2 apagador sencillo Decora ON/OFF (B20). Usa cajas octagonales metálicas 4\"×1-1/2\" (15.5 plg³, 0 cajas planas), mantén JB-BATH >=1-1/2\" bajo techo y pon placas 1/16\" si <1-1/4\".", "Пост 1 BSW — выключатель ВКЛ/ВЫКЛ с датчиком присутствия Lutron MS-VPS2H; Пост 2 — клавишный выключатель ВКЛ/ВЫКЛ. Коробки бра 4\"×1-1/2\" (15.5 дюйм³).")) + '</li>' +
           '<li><strong>' + esc(t("5. JB-BATH Box Fill:", "5. Llenado de JB-BATH:", "5. Заполнение JB-BATH:")) + '</strong> ' +
             esc(t("4× 12/2 = 22-1/2 / 42.0 cu in PASS (BSW, V1, T1 + later feed to JB-CONDUIT-A); capped now, 3× Wago 221-415 when connected later.",
                   "4× 12/2 = 22-1/2 / 42.0 plg³ (BSW, V1, T1 + alimentación posterior a JB-CONDUIT-A); tapados ahora, 3× Wago 221-415 al conectar después.",
@@ -722,15 +722,15 @@
         var nm = state.lang === "es" ? (m.name_es || m.name_en) : (state.lang === "ru" ? (m.name_ru || m.name_en) : m.name_en);
         html += '<tr><td><strong>' + esc(nm) + '</strong></td><td><code>' + esc(m.sku_or_model || "") + '</code></td><td>' + esc(m.qty_gross || m.qty_net || "") + '</td></tr>';
       });
-      html += '<tr><td><strong>' + esc(t("JB-BATH 4-11/16\" × 2-1/8\" Deep Metal J-Box (42.0 cu in) + 2× 4\"×1-1/2\" Octagon Sconce Boxes", "Caja Metálica 4-11/16\" JB-BATH (42.0 plg³) + 2× Cajas Octagonales 4\"×1-1/2\" (15.5 plg³)", "Коробка 4-11/16\" JB-BATH (42 дюйм³) + 2× восьмигранные коробки 4\"×1-1/2\"")) + '</strong></td><td><code>Blank steel cover + 3/8\" NM clamps + #10-32 ground screws (0 pancake boxes)</code></td><td>1 + 2</td></tr>' +
+      html += '<tr><td><strong>' + esc(t("JB-BATH 4-11/16\" × 2-1/8\" Deep Metal J-Box (42.0 cu in) + 2× 4\" Round Plastic Sconce Boxes (15-1/2 cu in or more)", "Caja Metálica 4-11/16\" JB-BATH (42.0 plg³) + 2× Cajas Octagonales 4\"×1-1/2\" (15.5 plg³)", "Коробка 4-11/16\" JB-BATH (42 дюйм³) + 2× восьмигранные коробки 4\"×1-1/2\"")) + '</strong></td><td><code>Blank steel cover + 3/8\" NM clamps + #10-32 ground screws (0 pancake boxes)</code></td><td>1 + 2</td></tr>' +
         '<tr><td><strong>' + esc(t("BSW Title 24 §160.5(a) Manual-ON Vacancy ON/OFF Switch + Plain Decora ON/OFF Switch", "BSW Apagador Sensor Vacancia ON/OFF Título 24 + Apagador Sencillo Decora ON/OFF", "Выключатель с датчиком присутствия Title 24 ВКЛ/ВЫКЛ + клавишный ВКЛ/ВЫКЛ")) + '</strong></td><td><code>Lutron MS-VPS2H (BLT) + Single-Pole Decora ON/OFF (B20)</code></td><td>1 + 1</td></tr>' +
         '<tr><td><strong>' + esc(t("Wago 221 Lever Connectors (24–12 AWG, 20A UL)", "Conectores de Palanca Wago 221 (24–12 AWG, 20A UL)", "Рычажные клеммы Wago 221 (24–12 AWG, 20А)")) + '</strong></td><td><code>221-412 (2p) · 221-413 (3p) · 221-415 (5p)</code></td><td>9× 412 · 6× 413 · 6× 415</td></tr>';
     } else {
-      html += '<tr><td><strong>YELLOW 12/2 Cu NM-B (20A)</strong></td><td><code>100% of #13 runs (zero 14/2)</code></td><td>~160 ft</td></tr>' +
+      html += '<tr><td><strong>YELLOW 12/2 Cu NM-B (20A)</strong></td><td><code>100% of #13 runs (zero 14/2)</code></td><td>~112 ft now + ~32 ft later</td></tr>' +
         '<tr><td><strong>Eaton BR120 + 2× 20A Slim GFCIs</strong></td><td><code>BR120 + V1 (LOAD->BFAN) + T1 (LINE-only)</code></td><td>1 + 2</td></tr>' +
         '<tr><td><strong>BSW Title 24 Vacancy ON/OFF + Plain Decora ON/OFF Switch</strong></td><td><code>Lutron MS-VPS2H (BLT) + Single-Pole Decora ON/OFF (B20)</code></td><td>1 + 1</td></tr>' +
         '<tr><td><strong>Wago 221 Lever Connectors (20A UL)</strong></td><td><code>221-412 (2p) · 221-413 (3p) · 221-415 (5p)</code></td><td>9× 412 · 6× 413 · 6× 415</td></tr>' +
-        '<tr><td><strong>4-11/16"×2-1/8" Metal JB-BATH + 2× 4"×1-1/2" Octagon + 5 Boxes</strong></td><td><code>Blank cover + #10-32 ground screws (0 pancake boxes)</code></td><td>1 + 7</td></tr>' +
+        '<tr><td><strong>4-11/16"×2-1/8" Metal JB-BATH + 2× 4" Round Plastic Sconce Boxes + 5 Boxes</strong></td><td><code>Blank cover + #10-32 ground screws (0 pancake boxes)</code></td><td>1 + 7</td></tr>' +
         '<tr><td><strong>Ordinary 1×2 × 8 ft Wood Furring Guard Strips</strong></td><td><code>Alongside exposed attic cables (at least cable height · 0 roof screws)</code></td><td>Measure runs / verify stock</td></tr>';
     }
     html += '</tbody></table></div></section>';
