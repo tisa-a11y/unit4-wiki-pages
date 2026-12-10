@@ -1,7 +1,80 @@
-# SAVE POINT · Unit 4 whole-unit electrical plans · panel schedule and panel view
+# SAVE POINT · Unit 4 Whole-Unit Electrical Master Sheets · Rev R14 (EN + ES Published) & Legacy Panel View · 10 Dec 2026
 
-Date (`date -u`): `2026-12-08T07:50:00Z` (`2026-12-07` PT · Staged `Rev R12` incl. `[RUL-20261207-32..43, -46..52]`). Branch `feat/electrical-two-counters-no-smoke-lv-20261207`. This is a staged save point. Nothing here is
-published or installed; the owner decides on publishing. The commit is the one that contains this file:
+Date (`date -u`): `2026-12-10T16:00:00Z` (`2026-12-10` PT · Published `Rev R14` EN + ES 12-sheet Builder Plan on `main`, bead `unit4-jbo`).
+
+* **Active Published Builder Plan (`Rev R14`, 12 Sheets `E-01`–`E-12`):** `documents/electrical/2026-12-10_U4_Electrical_Master-Sheets_RevR14_{EN,ES}.html` and `wiki-pdfs/2026-12-10_U4_Electrical_Master-Sheets_RevR14_{EN,ES}.pdf` (`#doc:2026-12-10_U4_Electrical_Master-Sheets_RevR14_EN` / `_ES`, packet key `whole-unit-electrical-master-r9` in `content/packets.json` and pinned Builder Plan in `content/pages/electrical/documents.json`).
+* **Legacy `Rev R9` Preserved on Disk for Backwards Compatibility:** `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_{EN,ES}.html` and `wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_{EN,ES}.pdf` remain untouched on disk (unpinned / `history: true` in `documents.json`) so `tools/panel_view.py`, `tests/test_panel_view.py`, `tests/test_unit4_feature_health.py`, and existing `#doc:2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN` bookmarks continue resolving without 404s.
+* **Evidence State (`verification-before-completion`):** **`published` (Tisa publish go given `2026-12-10`)** — English `v3` source passed three-role Consumer Gemini review (Records, Electrical Build, Reader) and `§6.3` fix pass; rebuilt on MacBook Pro via plain headless Google Chrome (`12` pages exact, zero spill); lockstep 100% single-language Spanish counterpart (`_ES`) generated, printed via plain headless Google Chrome (`12` pages exact), visually inspected across all `12/12` 110-DPI PNG pages (`0` overlaps/clipping), and verified by `tools/check_print_sheets.py` (`0` prose/symbol/airlock findings beyond 13 `CEC`/`SFEC` code section decimals in both `_EN` and `_ES`).
+
+## R14.0 Review-Start Presentation & Three-Role Review Receipts (`plan-producer` §6.2 & §6.3)
+
+* **Review-Start Owner Presentation (`§6.2(a)`):**
+  * **Surface Opened:** Consumer Gemini inline PDF preview chip + Canvas live HTML & Save-Point panes (`2026-12-10T05:53:30-08:00`, America/Los_Angeles).
+  * **Phone-Openable Staged Drive Folder & PDF Link:** [Review inputs for Gemini › 2026-12-10-u4-electrical-master-r14-v2](https://drive.google.com/drive/folders/16LYIOZIOlPCkrHKUfydt3n5Zt1rlqfrJ) · [Review-Start Staged PDF](https://drive.google.com/file/d/1TqSWm3G7JR2tVUTyR5JnxJHbQdqEq0v-/view?usp=drivesdk) (pre-fix candidate `dc472dc99d2764fa` HTML / `7b5fd91278f2705a` PDF; `0` candidate bytes modified during review); post-fix `v3` bundle staged in `2026-12-10-u4-electrical-master-r14-v3-publish` (`18Pa08Zx6kor-vWDKwQ4mJkId6fUdVv2S`).
+* **Three Isolated Review Runs Completed (`2026-12-10T05:53–06:08-08:00`) & `§6.3` Fix Pass Applied in `v3` (`7536e067cee4d8c3`):**
+  1. **Role 1 — Records, Rulings, Hashes & Airlock Gate Review (`SPECIALIST-PACK: none`, `PASS WITH FIXES` -> all 4 Blocking + 4 Non-blocking items closed):** Verified `0` hard airlock leaks across all 10 regex categories, `0` non-code findings in `tools/check_print_sheets.py`, and `9/9` OPEN choices. Closed retired/changelog prose on `E-01`/`E-03`/`E-08`/`E-10`, linked all co-listed devices on `E-11`, added `T1` rough-in status note (`[RUL-20261208-04]`), and aligned `"model not chosen yet"` on `KIT-MAIN` & `BLT`.
+  2. **Role 2 — Electrical Build, OEM Manual & SF/CA Code Review (`trade-electrical` `2026-12-09-r14` + 22 OEM PDFs, no `SAVE-POINT.md`, `PASS WITH FIXES` -> all 3 Blocking + 5 Non-blocking items closed):** Verified `1–20` breaker schedule, `scaleX == scaleY` across every SVG, and `13/13` `CEC 314.16(B)` box fills (`2025 CEC 314.16(B)(5)` `>4` EGC `+1/4` rule). Closed Eaton `BRN...` coiled white pigtail-neutral wiring (`E-03`, `E-11`, `E-12`), `2025 CEC 406.9(C)` `0″–96″` × `36″` prohibited tub zone and `6″–13″ N × 48″ AFF` green `V1` safe zone (`E-09`), `22/22` direct OEM manual PDF links (`E-11`), `E-02` `Circuit 8` vs `Conduit D` alignment, `E-04` `E2` `32″–52″ N`, `E-06`/`E-12` `1″ EMT` + `4-11/16″` covered metal range-wall box, `E-09` `1 1/2″+` (`18+ cu in`) `4″` round plastic sconce box depth, and `E-12` `MSB1G` (`18 1/2 cu in` single-cable ends) vs `20–22+ cu in` feed-through boxes.
+  3. **Role 3 — Human-First Reader & Builder Usability Review (`SPECIALIST-PACK: none`, `plan-producer` + `builder-drawings` + `unit4-ux-ui-and-usability`, no `SAVE-POINT.md`, `FAIL` on `v2` -> every sheet Blocking & Non-blocking item closed in `v3`):** Resolved all SVG line-over-text touches, added explicit tape corners/subfloor `+3/4″` heights/baseboard `+2″` trim-band rules, `Bath plan locator` (`BSW`, `BLT`, `BFAN`), and spelled-out Wago/box terms across `E-01`–`E-12`.
+
+## R14.1 Final Published Files & SHA-256 Manifest (`Rev R14`)
+
+| File | Role | Sheets / Pages | Bytes | SHA-256 |
+| --- | --- | --- | --- | --- |
+| `documents/electrical/2026-12-10_U4_Electrical_Master-Sheets_RevR14_EN.html` | Self-contained English static HTML + programmatic equal-scale inline SVG source | 12 sheets (`E-01`–`E-12`) | `174,283` | `7536e067cee4d8c3ece5ed24cfa373ad0f3e771952647300da579c80502e36e8` |
+| `documents/electrical/2026-12-10_U4_Electrical_Master-Sheets_RevR14_ES.html` | Lockstep 100% single-language Spanish static HTML + equal-scale inline SVG source | 12 sheets (`E-01`–`E-12`) | `174,718` | `d2d35dab8529f1b3cb16b17def81aef29986d9ef59ffad4aed65ece636d381d6` |
+| `wiki-pdfs/2026-12-10_U4_Electrical_Master-Sheets_RevR14_EN.pdf` | Plain-Chrome Portrait Letter English Builder Plan PDF (`1` sheet = `1` page exact; bundle PDF `d2ecbc63d25fc4ee`) | 12 pages | `9,952,859` | `5231945dd1da2efd86aa6de5aae472528675eba5c198e672189a39f5cc936d3f` |
+| `wiki-pdfs/2026-12-10_U4_Electrical_Master-Sheets_RevR14_ES.pdf` | Plain-Chrome Portrait Letter Spanish Builder Plan PDF (`1` sheet = `1` page exact) | 12 pages | `10,287,382` | `6f80a9e0ac4df19dc0653e083a287372cb694045157edd6f2bc80340f035d268` |
+| `documents/electrical/src/build_electrical_master_r14_v3.py` | Python 3 stdlib generator for `_EN.html` | — | `138,793` | `535eb7abcec361f0e379fa03476b845a1d6ae8056ce8ad31cf7f1faf53e39db0` |
+| `documents/electrical/src/build_electrical_master_r14_es.py` | Lockstep Spanish generator deriving `_ES.html` from `_EN.html` | — | — | `7a1cd3d38cb7534038264c71ea6af92ee7f8cc43478aec571a18313760c23de0` |
+
+### How to Rebuild `Rev R14` HTML & PDFs (Plain Python 3 + Plain Google Chrome Only)
+
+1. **Edit directly or regenerate HTML:**
+   * English generator: `python3 documents/electrical/src/build_electrical_master_r14_v3.py` (or edit `documents/electrical/2026-12-10_U4_Electrical_Master-Sheets_RevR14_EN.html` directly).
+   * Spanish generator: `python3 documents/electrical/src/build_electrical_master_r14_es.py` (reads `_EN.html` and writes `documents/electrical/2026-12-10_U4_Electrical_Master-Sheets_RevR14_ES.html`).
+2. **Rebuild PDFs with plain headless Google Chrome (zero special build tools):**
+   ```bash
+   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --user-data-dir="$(mktemp -d)" --print-to-pdf=wiki-pdfs/2026-12-10_U4_Electrical_Master-Sheets_RevR14_EN.pdf documents/electrical/2026-12-10_U4_Electrical_Master-Sheets_RevR14_EN.html
+   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --user-data-dir="$(mktemp -d)" --print-to-pdf=wiki-pdfs/2026-12-10_U4_Electrical_Master-Sheets_RevR14_ES.pdf documents/electrical/2026-12-10_U4_Electrical_Master-Sheets_RevR14_ES.html
+   ```
+3. **Check sheet purity & recompile wiki shell:**
+   ```bash
+   python3 tools/check_print_sheets.py documents/electrical/2026-12-10_U4_Electrical_Master-Sheets_RevR14_EN.html documents/electrical/2026-12-10_U4_Electrical_Master-Sheets_RevR14_ES.html
+   python3 tools/build.py
+   ```
+
+## R14.2 Locked Decisions Applied in `Rev R14` (from `electrical/SPEC.md` R13/R14.1 & `CURRENT-DECISIONS.md` through 10 Dec 2026)
+
+| Governing Fact | Source Receipt |
+| --- | --- |
+| **Dining Subpanel (`Eaton BRP20L125G`) renumbered 1 to 20 with no gaps + Dec 9 swap of Breakers 2 & 3:** `1` Counter #1 (east `E1` `8″ N [4″–12″]`, `E2` `45″ N [32″–52″]`), `2` Counter #2 (south `S1, S2` on `2A` + west `W1, W2` on `2B`, split inside panel via `Wago 221-413`), `3` Refrigerator (`Haier QJS15HYRFS`, flush 1-gang box at `12″` AFF near `76″` N), `4` Dishwasher (model not chosen yet), `5` Disposal (OPEN Option A air button / Option B none), `6` Gas Range (`Viking VGCC5304BSS`, outlet inside right base cabinet `50″–64″` N, zero box behind range; protection OPEN), `7` Range Hood (`Zephyr Savona ZSA-E30AS`, hardwired + `BRLWCS` handle lock-off), `8` Unit Lights (kitchen active Stage 1; Dining, Living, Bedroom, Hallway join attic light box in Stage 2), `9` Attic Furnace (HVAC contractor), `10` Attic Service Outlet (OPEN: HVAC contractor vs our crew), `11` Living (3) + Bedroom (3) horizontal outlets, `12` Dining (3, zero on subpanel wall) + Hallway `H1` (wall facing Bath), `13` Bathroom devices only (`BR120` + wall GFCIs at `V1` and `T1`), `14` Laundry Closet `LG WKG101HVA` duplex at `18″` AFF (`18 3/4″` subfloor) back east wall, `15–20` six open spares grouped at bottom (`3×` 2-pole pairs). Owned `BRN...` AFCI/DF breakers land their coiled white pigtails on the isolated subpanel neutral bar. | `[RUL-20261207-08, -09, -15, -18, -19, -32..41]`, `[RUL-20261208-04, -05, -07, -08, -11, -13..24, -27]`, Tisa 2026-12-09 (swap 2 & 3; range outlet in right base); Eaton `MZ003008EN` p. 8 (`BRN` pigtail wiring) |
+| **Four empty EMT conduits (`A, B, C, D`), each ending in its own bonded metal box on a backer board above the panel:** Top south-to-north: `9 & 10` (`1″` from S), Conduit `C` (`1 1/4″` EMT, `2 5/8″` from S to `JB-CONDUIT-C` `6×6×4` `144 cu in`, mounted higher), Conduit `B` (`1 1/4″` EMT, center to `JB-CONDUIT-B` `6×6×4` `144 cu in` for future `240 V` range stranded THHN, paired with `1″` EMT wall drop to covered `4-11/16″` metal box at `41″` N), Circuit `8` (`2 1/2″` from N routing into `Kitchen Light Box` `4-11/16″` `42 cu in`), Conduit `D` (`1″` EMT, `1 1/4″` from N to `JB-CONDUIT-D` `4-11/16″` `42 cu in`), `2B+6+7` bundle (`1″` from N, beside north stud). South side: Conduit `A` (`1″` EMT, `2 5/8″` below top, `1 1/4″`-to-`1″` reducing washers, `1 3/8″` hole in south stud, `90°` elbow up to `JB-CONDUIT-A` `4-11/16″` + `1 1/2″` ring `71 1/2 cu in`). | `[RUL-20261208-10]`, Tisa 2026-12-09 (4 conduits, each to its own metal box, panel knockout layout from Eaton `CA08100002E` p. 33) |
+| **Two-stage separation (zero permit/inspection wording on sheets):** Stage 2 room cables (`11, 12` to `JB-COMMON` `32 5/8` of `42 cu in`; `13` to `JB-BATH` `22 1/2` of `42 cu in`; `14` to `JB-LAUNDRY` `13 1/2` of `30 1/4 cu in`) are pulled in Romex now, individually capped with `Wago 221-412`, and labelled; nothing for `11–14` connects to the subpanel now. Later, Romex links run to `JB-CONDUIT-A` (`41 1/16` of `71 1/2 cu in`) and splice to `#12 THHN` (`4` hots, `4` whites, `1` green `#12` EGC) down Conduit `A`. Non-kitchen room lights join `Kitchen Light Box` (`29` of `42 cu in`, bridged `2× 221-415` per bus) later without conduit. | `[RUL-20261208-08, -10]`, Tisa 2026-12-09 |
+| **Box material split & retired attic boxes:** Every new wall/ceiling device box is plastic (`20–22+ cu in` for feed-throughs/GFCIs; `MSB1G` `18 1/2 cu in` on 1-cable ends only; `1 1/2″+` deep `4″` round sconce boxes); every attic/conduit junction box (+ future `240 V` range wall box) is bonded metal (`#10-32` green ground screw + pigtail). Retired boxes `JB-KIT-SOUTH`, `JB-KIT-WEST`, and `JB-SMOKE-LT` and retired outlet `D5` are omitted completely from all sheets (`plan-producer` §4). | `[RUL-20261208-21, -22]`, Tisa 2026-12-09 |
+| **Active Holds & Floor Datums Preserved:** (1) `80 A` (`#4 AWG Cu` in `1″` EMT) north-side feeder notches & wall closure ON HOLD (`6hvRcQ4XC9mr56g7`); Kitchen East `13″–27 1/2″` N × `53″–77″` AFF red no-screw zone + `1/16″` steel plates above `77″`; (2) Stage 2 disconnected from subpanel now; (3) Door 4 landing `24″×36″` hatch ceiling-cut HOLD (`6j3RvWmJ329qPCc7`). Kitchen & Laundry add `+t (~3/4″)` off bare subfloor; Bathroom reads off laid tile; Stage 2 closed-plaster trim bands measure `2″` up from existing `9 1/2″` baseboard top (`no +t`). | `[RUL-20261202-02, -03]`, `electrical/SPEC.md` |
+
+## R14.3 Open Owner Choices in `Rev R14` (Both Options Instructed per `[RUL-20261209-14]`; None Blocks Rough-In)
+
+1. **Circuit 5 Disposal:** Option A air push button (`InSinkErator Badger` + `SinkTop STS`, `1 1/4″` hole at templating) vs Option B no disposal (`14/2` and right under-sink `15 A` GFCI run now either way). Recommended: Option A.
+2. **Circuit 6 Gas Range Protection (`Viking VGCC5304BSS`):** Option A `15 A` GFCI outlet in right base cabinet + `15 A` AFCI breaker vs Option B plain `15 A` tamper-resistant outlet + `15 A` Dual-Function AFCI/GFCI breaker. Recommended: Option A (per Viking manual).
+3. **Circuit 8 Kitchen Dimmers, Main Light & Sink Pendant:** Two plain wall dimmers, main ceiling fixture, and single sink pendant (`87″` W of SE, `13″` out, `68″` shade bottom; models not chosen yet). Recommended: plain slider LED+ dimmers and ~`9″` milk-glass stem pendant.
+4. **Circuit 4 Dishwasher Model:** `24″` finished-front dishwasher (`model not chosen yet`; `20 A` `12/2` and left under-sink `20 A` GFCI rough in now).
+5. **Kitchen North & Step Walls:** Settle with hired electrician whether fixed cabinets exempt those wall segments or require an added counter/wall receptacle on Circuit 1 or 2 before drywall.
+6. **Circuit 10 Attic Service Outlet:** Option A HVAC contractor installs vs Option B our crew runs `12/2` GFCI (attic light is contractors'). Recommended: Option A.
+7. **Circuit 8 Non-Kitchen Room Switches & Hallway Switching:** Plain room dimmers vs switches in Dining/Living/Bedroom; Hallway Option A two switches (`36 ft` White `14/3` traveler + neutral at both boxes) vs Option B single switch by Front Door 4 (`14/2` only). Recommended: plain room dimmers; Hallway Option A.
+8. **Circuit 13 Bathroom `T1` Plate Orientation & `V1` Tub-Zone Shift:** `T1` (rough-in leg already in wall per `[RUL-20261208-04]`) Option A horizontal at `13″` AFF (`15/16″` clear above base bead) vs Option B vertical at `14″` AFF (`1 1/16″` clear); confirm shifting `V1` from legacy `24 1/2″` N into the `6″–13″` N (`10″` N target) × `48″` AFF green safe zone outside the `0″–96″` `2025 CEC 406.9(C)` `36″` tub zone (`20″–56″` N) and clear of `B19` (`14 7/8″–30 5/8″` N, `50″` AFF bottom) and the `43″` wainscot cap. Recommended: `T1` Option A; `V1` at `10″` N × `48″` AFF.
+9. **Bedroom Closet Low-Voltage Cable & Old Hallway Switch-Height Box:** Closet low-voltage cable purpose/termination (recommended: coil labelled spare to attic before closing closet ceiling); old hallway switch-height box facing Bath (recommended: hold until #7 is decided, then test dead and patch over if unused).
+
+## R14.4 Cross-Spec Notes Flagged for Follow-Up
+
+* `bathroom/SPEC.md` and `UNIT4-OEM-MANUALS-INDEX.md` still contain older lines referencing metal octagon sconce boxes and `V1` at `24 1/2″` N × `48″` AFF; `E-09` specifies `1 1/2″+` deep `4″` round plastic sconce boxes (`18+ cu in`) per `[RUL-20261208-21]` and places `V1` in the `6″–13″` N × `48″` AFF safe zone outside `2025 CEC 406.9(C)`.
+* Legacy `content/data/whole-unit-electrical-master-data.json`, `tools/panel_view.py` (`RevR9` markers below), and `documents/electrical/packets/e-1..e-6` remain bound to the superseded `RevR9` HTML files below so `tests/test_panel_view.py` and old bookmarks continue passing without breakage.
+
+---
+
+# Legacy Save Point Record (`Rev R9 / R12` · `tools/panel_view.py` Marker & Packet Contract)
+
+Date (`date -u`): `2026-12-08T07:50:00Z` (`2026-12-07` PT · Historical `Rev R9 / R12` `tools/panel_view.py` save point preserved for legacy `2026-11-29_U4_Electrical_Master-Sheets_RevR9_{EN,ES}.html`). The commit is the one that contains this file:
 `git log -1 --format=%h -- documents/electrical/SAVE-POINT.md`.
 
 The edition is complete: every sheet has its HTML source and its PDF. What the owner has decided is printed as accepted
