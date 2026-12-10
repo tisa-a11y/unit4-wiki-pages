@@ -21,6 +21,24 @@ COMPLETENESS_SCRIPT = os.path.join(ROOT, "tools", "check_interactive_plan_comple
 AIRLOCK_SCRIPT = os.path.expanduser(
     "~/Agent-Skills/skills/renovation-inventory-and-accounting/scripts/renovation_accounting.py"
 )
+
+def airlock_project_args(script: str = AIRLOCK_SCRIPT, project_root: str = U4_SMB) -> list[str]:
+    """Pass the Unit 4 root to the airlock when the installed script reads project values at run time.
+
+    Since skill renovation-inventory-and-accounting 2026-12-09-r7 the Drive-ID, retired-code and timesheet
+    checks come from the project's overlay, so the gate passes --project-root and fails closed when the
+    values are missing. An older installed script has no such flag; then nothing is added.
+    """
+    if not (project_root and os.path.isdir(project_root) and os.path.isfile(script)):
+        return []
+    try:
+        res = subprocess.run([sys.executable, script, "validate-airlock", "--help"], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    if "--project-root" not in res.stdout:
+        return []
+    return ["--project-root", project_root, "--require-project-values"]
+
 BROKEN_MD_LINK_RE = re.compile(r"\[[^\]]+\]\(https?://[^)\s]*$", re.MULTILINE)
 DANGLING_BRIEF_TAIL_RE = re.compile(
     r"^\s*-\s+\*\*[^*]+\*\*\s+.*\s+\b(?:the|a|an|of|to|for|with|and|or|in|on|at|by|from|is|are|that|which)\s*$",
@@ -98,11 +116,12 @@ def main() -> int:
                 return rc.returncode
 
     plan_or_bom_suffixes = ("-plan-data.json", "cabinet-schedule.json", "electrical-master-data.json", "inventory-ledger.json")
+    AIRLOCK_PROJECT_ARGS = airlock_project_args()
     for target in sorted(glob.glob(os.path.join(ROOT, "content", "data", "*.json"))):
         raw_t = open(target, encoding="utf-8").read()
         json.loads(raw_t)
         if target.endswith(plan_or_bom_suffixes) and os.path.isfile(AIRLOCK_SCRIPT):
-            ra = subprocess.run([sys.executable, AIRLOCK_SCRIPT, "validate-airlock", "--input", target], capture_output=True, text=True)
+            ra = subprocess.run([sys.executable, AIRLOCK_SCRIPT, "validate-airlock", "--input", target, *AIRLOCK_PROJECT_ARGS], capture_output=True, text=True)
             if ra.returncode != 0:
                 sys.stderr.write(f"[fast-preflight] FAIL airlock {target}:\n{ra.stdout}{ra.stderr}\n")
                 return ra.returncode
@@ -110,7 +129,7 @@ def main() -> int:
     if os.path.isdir(U4_SMB) and os.path.isfile(AIRLOCK_SCRIPT):
         smb_ledger = os.path.join(U4_SMB, "work-control", "UNIT4-PHYSICAL-INVENTORY-LEDGER.json")
         if os.path.isfile(smb_ledger):
-            ra = subprocess.run([sys.executable, AIRLOCK_SCRIPT, "validate-airlock", "--input", smb_ledger], capture_output=True, text=True)
+            ra = subprocess.run([sys.executable, AIRLOCK_SCRIPT, "validate-airlock", "--input", smb_ledger, *AIRLOCK_PROJECT_ARGS], capture_output=True, text=True)
             if ra.returncode != 0:
                 sys.stderr.write(f"[fast-preflight] FAIL airlock {smb_ledger}:\n{ra.stdout}{ra.stderr}\n")
                 return ra.returncode
