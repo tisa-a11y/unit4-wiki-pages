@@ -887,6 +887,14 @@ main > .bar #path{display:none!important}
 .docs li a:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .docs .k{margin-left:auto;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:11px}
 .docs .k-interactive{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.docs details.u4-doc-group{margin:14px 0 0}
+.docs details.u4-doc-group > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:2px 4px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700;letter-spacing:.01em;color:var(--fg);cursor:pointer}
+.docs details.u4-doc-group > summary::-webkit-details-marker{display:none}
+.docs details.u4-doc-group > summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--fg);border-bottom:2px solid var(--fg);transform:rotate(45deg);transition:transform 160ms ease;flex:none;margin-right:6px}
+.docs details.u4-doc-group[open] > summary::after{transform:rotate(-135deg)}
+.docs details.u4-doc-group > summary:hover{color:var(--accent)}
+.docs details.u4-doc-group > summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.docs .u4-doc-group-n{font-weight:600;color:var(--muted)}
 
 /* 5. PDF Viewer Page Number Labels */
 .u4-pdf-page-lbl{font:600 11.5px/1.2 var(--mono);color:var(--muted);margin:6px 0 2px}
@@ -5079,6 +5087,15 @@ function roomSubnavBar(p){
     + '</div></div>';
 }
 
+function docGroupFoldKey(room, group){ return "u4_docgrp:" + room + ":" + group; }
+document.addEventListener("toggle", function(ev){
+  const el = ev.target;
+  if (!el || !el.classList || !el.classList.contains("u4-doc-group")) return;
+  try {
+    const k = docGroupFoldKey(el.dataset.room || "", el.dataset.group || "");
+    if (el.open) sessionStorage.removeItem(k); else sessionStorage.setItem(k, "0");
+  } catch (e) {}
+}, true);
 function docsBlock(key){
   const all=DOCS[key]||[]; if(!all.length) return "";
   const active=all.filter(d=>!d.history && isDocVisibleInLang(d, all.filter(x=>!x.history), LANG));
@@ -5108,10 +5125,18 @@ function docsBlock(key){
     const groups = [];
     active.forEach(d => {
       const gLbl = (LANG==="ru" && d.groupRu) ? d.groupRu : ((LANG==="es" && d.groupEs) ? d.groupEs : (d.groupEn || ""));
-      if (!groups.length || groups[groups.length - 1].label !== gLbl) groups.push({ label: gLbl, items: [d] });
+      if (!groups.length || groups[groups.length - 1].label !== gLbl) groups.push({ label: gLbl, gkey: d.groupEn || gLbl, items: [d] });
       else groups[groups.length - 1].items.push(d);
     });
-    activeHtml = groups.map(g => (g.label ? '<h3 class="u4-doc-group-hd" style="margin:14px 0 6px;font-size:14px;letter-spacing:.02em;color:var(--ink)">'+esc(g.label)+'</h3>' : '') + '<ul>'+rows(g.items)+'</ul>').join("");
+    // Each group is a native collapsible section, open by default; a section folded on this visit stays folded (sessionStorage, per room and group).
+    activeHtml = groups.map(g => {
+      if (!g.label) return '<ul>'+rows(g.items)+'</ul>';
+      let folded = false;
+      try { folded = sessionStorage.getItem(docGroupFoldKey(key, g.gkey)) === "0"; } catch (e) {}
+      return '<details class="u4-doc-group" data-room="'+esc(key)+'" data-group="'+esc(g.gkey)+'"'+(folded?'':' open')+'>'
+        + '<summary><span class="u4-doc-group-hd">'+esc(g.label)+' <span class="u4-doc-group-n">('+g.items.length+')</span></span></summary>'
+        + '<ul>'+rows(g.items)+'</ul></details>';
+    }).join("");
   } else {
     activeHtml = '<ul>'+rows(active)+'</ul>';
   }
