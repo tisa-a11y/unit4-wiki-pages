@@ -20,7 +20,7 @@ var DEFAULT_OPEN_DECISIONS = [
   },
   {
     "id": "d02",
-    "project": "kitchen-oven-range",
+    "project": "kitchen",
     "priority": 1,
     "order": 2,
     "status": "open",
@@ -135,21 +135,21 @@ var DEFAULT_OPEN_DECISIONS = [
   },
   {
     "id": "d08",
-    "project": "electrical",
+    "project": "kitchen",
     "priority": 2,
     "order": 8,
     "status": "open",
-    "question": "Confirm kitchen ceiling lighting layout, disposal switch type, Zephyr knockout side, and Circuit #9/#12 smoke-alarm routing",
-    "questionEs": "Confirmar distribución de luces en techo de cocina, apagador de triturador, entrada Zephyr y circuito #9/#12 de detectores",
-    "why": "Ceiling fixture boxes, sink disposal control, hood 1-gang offset side (C/L ± 2-1/4 in.), and whether interconnected 120V smoke/CO alarms stay on dedicated Space #12 or share an unswitched Circuit #9 feed must be settled before rough-in inspection.",
-    "whyEs": "Las cajas de techo, el control del triturador, el lado del orificio eléctrico de la campana (eje ± 2-1/4 pulg.) y la ruta de detectores 120V (#12 dedicado vs. #9 continuo) deben definirse antes de inspección.",
-    "options": "Choose 2 pendants vs. 3 task lights, sink-deck air switch vs. wall switch, inspect the physical Zephyr ZSA-E30AS top wiring knockout, and verify alarm interconnect load and JB-KIT-LIGHT box fill.",
-    "optionsEs": "Elegir 2 colgantes o 3 luces de trabajo, botón de aire en cubierta o apagador en muro, revisar el orificio real en la campana Zephyr ZSA-E30AS y verificar carga/cupo en JB-KIT-LIGHT.",
-    "johnInput": "Hold ceiling and hood-wall close-in until the physical Zephyr knockout side is verified on site and Space #12 stays reserved until box-fill review completes.",
-    "johnInputEs": "Mantener abiertos el techo y el muro de campana hasta verificar en obra el lado de entrada de la Zephyr y conservar reservado el espacio #12.",
-    "questionRu": "Подтвердить схему потолочного света кухни, кнопку диспоузера, сторону ввода Zephyr и линию датчиков дыма #9/#12",
-    "whyRu": "Точки потолочных светильников, управление измельчителем, сторона смещения коробки вытяжки (ось ± 2-1/4 дюйма) и питание датчиков дыма/CO 120 В (отдельный автомат #12 или неотключаемая жила #9) фиксируются до черновой инспекции.",
-    "optionsRu": "Выбрать 2 подвеса или 3 светильника, пневмокнопку на мойке или настенный выключатель, осмотреть верхний ввод вытяжки Zephyr ZSA-E30AS и проверить заполнение коробки JB-KIT-LIGHT.",
-    "johnInputRu": "Не зашивать потолок и стену вытяжки до проверки фактической стороны ввода на корпусе Zephyr и сохранять резерв автомата #12."
+    "question": "Choose sink disposal option (air push button vs. no disposal) and range circuit 6 GFCI location",
+    "questionEs": "Elegir opción de triturador (botón de aire vs. sin triturador) y ubicación del GFCI del circuito 6 de estufa",
+    "why": "Kitchen ceiling lights (1 main + 1 pendant on two plain wall dimmers), hood box HD-1, and smoke alarms (existing wiring + battery, zero subpanel breaker) are settled. Rough-in for circuit 5 under the sink and circuit 6 inside the right base cabinet goes in now.",
+    "whyEs": "Las luces de techo (1 central + 1 colgante con dos atenuadores simples), la caja HD-1 y las alarmas de humo (sin pastilla en subtablero) ya están definidas. La obra negra de los circuitos 5 y 6 se instala ahora.",
+    "options": "Disposal: (A) disposal on a sink-deck air push button (no wall switch) or (B) no disposal. Range circuit 6: GFCI outlet inside right base cabinet with AFCI breaker (follows Viking manual) vs. AFCI/GFCI breaker with plain outlet.",
+    "optionsEs": "Triturador: (A) con botón neumático en cubierta (cero apagador en muro) o (B) sin triturador. Circuito 6 de estufa: contacto GFCI en gabinete bajo derecho con pastilla AFCI (según manual Viking) vs. pastilla AFCI/GFCI con contacto simple.",
+    "johnInput": "Rough in the shared 2-gang box under the sink (circuits 4 & 5) and the circuit 6 outlet box inside the right base cabinet.",
+    "johnInputEs": "Dejar instalada la caja doble bajo tarja (circuitos 4 y 5) y la caja del circuito 6 dentro del gabinete bajo derecho.",
+    "questionRu": "Выбрать вариант измельчителя (пневмокнопка или без него) и защиту GFCI линии 6 плиты",
+    "whyRu": "Свет кухни (1 основной + 1 подвес на обычных диммерах), коробка HD-1 и датчики дыма (без автомата в щитке) утверждены. Черновая проводка линий 5 и 6 ставится сейчас.",
+    "optionsRu": "Измельчитель: (А) с пневмокнопкой на мойке (без настенного выключателя) или (Б) без измельчителя. Линия 6 плиты: розетка GFCI в правой нижней тумбе с автоматом AFCI (по инструкции Viking) или автомат AFCI/GFCI.",
+    "johnInputRu": "Установить двойную коробку под мойкой (линии 4 и 5) и коробку линии 6 внутри правой нижней тумбы."
   }
 ];

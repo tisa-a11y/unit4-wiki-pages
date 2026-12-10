@@ -9,7 +9,7 @@ Molduras tipo marco eduardiano alineadas con la carpintería original, planos se
 - **Contactos 100% horizontales:** Todos los contactos en muros con molduras van en **orientación únicamente horizontal** (placa de 4-1/2" × 2-3/4"), centrados en la franja de 4" sobre el zoclo o reutilizando una salida existente en posición horizontal.
 
 ## Pisos y pintura
-- **Piso del baño:** loseta 12×24 con boquilla Warm Gray; mantener cubierto con Ram Board encintado.
+- **Piso del baño:** loseta 12×24 instalada (boquilla Warm Gray elegida; emboquillar tras revisar brida de WC); mantener cubierto con Ram Board encintado.
 - **Piso de cocina:** confirmar espesor total del piso mate (+t, aprox. 3/4") antes del trazo final de gabinetes.
 - **Pisos de madera:** resanar duela faltante en recámara antes de colocar molduras y proteger pisos originales.
 - **Pintura:** Pasillo, Sala y Comedor llevan **un solo color blanco continuo** en muros, molduras y plafones (tono exacto de blanco y brillos por definir).

@@ -2630,6 +2630,12 @@ nav.rail a.u4-rail-pdf-btn::before {
 .u4-home-plan-pair .u4-home-plan-chip {
   border: 0 !important;
   border-radius: 0 !important;
+  flex: 1 1 auto;
+}
+:root[data-theme="dark"] .u4-lead-pic img[src$=".svg"] {
+  background: #ecefed;
+  border: 1.5px solid #39444a;
+  padding: 6px;
 }
 .u4-home-plan-pdf {
   display: inline-flex;
@@ -2815,7 +2821,7 @@ const UI = {
     roomsAndProjects: "Rooms", whereThingsLive: "Project links", scaleRemainingWork: "Remaining work (ballpark)",
     scaleRemainingDesc: "Rough hours of work left. Total about ",
     checklistTitle: "Checklist", doneWord: "done", todoWord: "to do", stepsWord: "steps",
-    docSingular: "doc", docPlural: "docs", documentsHeading: "Documents", historyHeading: "History",
+    docSingular: "doc", docPlural: "docs", documentsHeading: "Plans & Docs", historyHeading: "History",
     awaitingReview: "Review", originalTag: "Pinned", englishOnlyTag: "English only",
     fullPlanDetails: "More detail", techSpecsDetails: "More detail",
     subnavOverviewTab: "Overview", fieldNoteHeading: "Field note", fromYourName: "From (your name)",
@@ -2885,7 +2891,7 @@ const UI = {
     roomsAndProjects: "Cuartos", whereThingsLive: "Enlaces del proyecto", scaleRemainingWork: "Trabajo restante (estimado)",
     scaleRemainingDesc: "Horas de trabajo que faltan, aproximadas. Total cerca de ",
     checklistTitle: "Lista de trabajo", doneWord: "hecho", todoWord: "por hacer", stepsWord: "pasos",
-    docSingular: "doc", docPlural: "docs", documentsHeading: "Documentos", historyHeading: "Historial",
+    docSingular: "doc", docPlural: "docs", documentsHeading: "Planos y docs", historyHeading: "Historial",
     awaitingReview: "Revisión", originalTag: "Fijado", englishOnlyTag: "Solo EN",
     fullPlanDetails: "Más detalle", techSpecsDetails: "Más detalle",
     subnavOverviewTab: "Resumen", fieldNoteHeading: "Nota de obra", fromYourName: "De (tu nombre)",
@@ -2955,7 +2961,7 @@ const UI = {
     roomsAndProjects: "Помещения", whereThingsLive: "Ссылки проекта", scaleRemainingWork: "Остаток работ (ориентировочно)",
     scaleRemainingDesc: "Примерная оценка оставшихся трудозатрат. Всего около ",
     checklistTitle: "Чек-лист работ", doneWord: "готово", todoWord: "осталось", stepsWord: "этапов",
-    docSingular: "док.", docPlural: "док.", documentsHeading: "Документы", historyHeading: "Архив",
+    docSingular: "док.", docPlural: "док.", documentsHeading: "Планы и документы", historyHeading: "Архив",
     awaitingReview: "На проверке", originalTag: "Закреплено", englishOnlyTag: "Только EN",
     fullPlanDetails: "Подробнее", techSpecsDetails: "Подробнее",
     subnavOverviewTab: "Обзор", fieldNoteHeading: "Заметка с площадки", fromYourName: "От кого (имя)",
@@ -3663,7 +3669,7 @@ function renderSingleGallerySection(roomKey, kind){
   const team = ["John", "Ervin", "Joel", "Alex", "Tisa"];
   const curAuthor = getActiveGalleryAuthor(draft);
 
-  const errBanner = (st.status === "error")
+  const errBanner = (st.status === "error" && st.manualRetry)
     ? '<div class="u4-gal-banner" role="status"><span>'+u4GalEsc(t("galOfflineWarn"))+'</span><button type="button" class="u4-gal-btn" data-u4-gal-retry="1">'+u4GalEsc(t("galRetryBtn"))+'</button></div>'
     : "";
   const okNotice = st.notices && st.notices[kind]
@@ -3735,6 +3741,7 @@ async function fetchRoomGallery(roomKey, force){
   const st = getRoomGalleryState(roomKey);
   if (st.status === "loading" && !force) return;
   if (!force && st.status === "ok" && (Date.now() - st.fetchedAt) < 15000) return;
+  st.manualRetry = Boolean(force);
   st.status = "loading";
   const ac = typeof AbortController === "function" ? new AbortController() : null;
   const tid = ac ? setTimeout(() => ac.abort(), 9000) : null;
@@ -4993,10 +5000,14 @@ function crewSplit(md){
   secs.push(cur); return {title, secs};
 }
 
-// Unified Room & Subroom Subcategories (Dynamic from actual rendered sections + Docs!)
+// Unified Room & Subroom Subcategories (Dynamic from actual rendered sections + Plans & Docs!)
 function getRoomSubsections(key){
   if (key === "home" || key === "roadmap" || key === "decisions") return [];
   const list = [];
+  const activeDocs = (DOCS[key]||[]).filter(d=>!d.history && isDocVisibleInLang(d, (DOCS[key]||[]).filter(x=>!x.history), LANG));
+  if (activeDocs.length) {
+    list.push({id:"sec-docs", en:"Plans & Docs", es:"Planos y docs", ru:"Планы и документы"});
+  }
   if (key === "hvac") {
     list.push({id:"sec-hvac-summary", en:"NEXT vs. Crew", es:"NEXT y cuadrilla", ru:"NEXT и бригада"});
   }
@@ -5009,10 +5020,6 @@ function getRoomSubsections(key){
     list.push({id:"sec-visuals", en:"Reference Photos", es:"Fotos de referencia", ru:"Фото объекта"});
   } else if (UNIFIED_VISUALS[key]) {
     list.push({id:"sec-visuals", en:"Reference Photos", es:"Fotos de referencia", ru:"Фото объекта"});
-  }
-  const activeDocs = (DOCS[key]||[]).filter(d=>!d.history && isDocVisibleInLang(d, (DOCS[key]||[]).filter(x=>!x.history), LANG));
-  if (activeDocs.length) {
-    list.push({id:"sec-docs", en:"Documents ("+activeDocs.length+")", es:"Documentos ("+activeDocs.length+")", ru:"Документы ("+activeDocs.length+")", isDocsGroup:true, docs:activeDocs});
   }
   list.push({id:"sec-details", en:"Full Specs", es:"Especificaciones", ru:"Спецификации"});
   list.push({id:"field", en:"Field Note", es:"Nota de obra", ru:"Заметка с объекта"});
@@ -5181,12 +5188,6 @@ function crewRoom(p, srcMd){
   h += roomAreasBlock(p);
   h += ckBlock(p.key);
 
-  if (p.key==="kitchen") {
-    h += '<div class="u4-subpage-dir" id="sec-subpages">'
-      + '<a class="u4-subpage-row" href="#kitchen-oven-range"><div><span class="u4-subpage-row-title">'+(ru?"Кухня › Зона плиты и вытяжки":(es?"Cocina › Tramo de estufa y campana":"Kitchen › Oven / Range Run"))+'</span><span class="u4-subpage-row-desc">'+(ru?"Плита Viking 30&quot;, вытяжка Zephyr (высота 66&quot;–72&quot;), коробка прямого ввода, интерактивный план и 4 проверочных листа.":(es?"Estufa Viking 30&quot;, campana Zephyr (66&quot;–72&quot; alto), caja directa, plano interactivo y 4 láminas de prueba.":"Viking 30&quot; range, Zephyr hood (66&quot;–72&quot; height), direct hardwire box, interactive plan &amp; 4 test-hang sheets."))+'</span></div><span class="u4-subpage-row-arrow" aria-hidden="true">→</span></a>'
-      + '<a class="u4-subpage-row" href="#kitchen-sink-north"><div><span class="u4-subpage-row-title">'+(ru?"Кухня › Мойка и северная стена":(es?"Cocina › Fregadero y muro norte":"Kitchen › Sink &amp; North Wall Runs"))+'</span><span class="u4-subpage-row-desc">'+(ru?"Южный ряд (0&quot;–115&quot;), полки pie-safe, восточный поворот Haier и стена Щитка столовой.":(es?"Tramo sur (0&quot;–115&quot;), repisas pie-safe, retorno este Haier y muro del Subtablero.":"South run (0&quot;–115&quot;), pie-safe shelves, East Haier return &amp; Subpanel wall."))+'</span></div><span class="u4-subpage-row-arrow" aria-hidden="true">→</span></a>'
-      + '</div>';
-  }
   if (p.key==="hvac") {
     h += '<div class="u4-subpage-dir" id="sec-subpages">'
       + '<a class="u4-subpage-row" href="#attic-access"><div><span class="u4-subpage-row-title">'+(ru?"Отопление HVAC › Люк на чердак":(es?"HVAC › Acceso al ático":"HVAC › Attic Access"))+'</span><span class="u4-subpage-row-desc">'+(ru?"Чистый световой проём люка 24&quot;×36&quot;, 5 правил контура, мостки, интерактивный план люка и памятка.":(es?"Escotilla 24&quot;×36&quot; libre, 5 reglas de envolvente, pasarela, plano interactivo y guía práctica.":"24&quot;×36&quot; clear hatch, 5 enclosure rules, walkway, interactive hatch plan &amp; practical guide."))+'</span></div><span class="u4-subpage-row-arrow" aria-hidden="true">→</span></a>'
@@ -5296,65 +5297,13 @@ function appendRailRoomNode(p, isChildSubpage){
     subBox.dataset.for = p.key;
     subBox.hidden = true;
     subsecs.forEach(s => {
-      const railDocs = (s.isDocsGroup && Array.isArray(s.docs)) ? s.docs.filter(d => !isInteractiveDoc(d)) : [];
-      if (s.isDocsGroup && railDocs.length) {
-        const wrap = document.createElement("div");
-        wrap.className = "rail-subdocs-group";
-        const dRow = document.createElement("div");
-        dRow.className = "rail-subcat-row";
-        const sa = document.createElement("a");
-        sa.className = "sub subsec-link";
-        sa.href = "#" + p.key + "/" + s.id;
-        sa.dataset.room = p.key;
-        sa.dataset.sec = s.id;
-        sa.textContent = "· " + (ru ? (s.ru || s.en) : (es ? s.es : s.en));
-        dRow.appendChild(sa);
-
-        const dBtn = document.createElement("button");
-        dBtn.type = "button";
-        dBtn.className = "rail-toggle";
-        const dOpen = docTreeExpanded.has(p.key);
-        dBtn.setAttribute("aria-expanded", dOpen ? "true" : "false");
-        dBtn.setAttribute("aria-label", (ru ? "Показать документы: " : (es ? "Ver documentos de " : "Toggle documents for ")) + lbl);
-        dBtn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>';
-        dRow.appendChild(dBtn);
-        wrap.appendChild(dRow);
-
-        const dList = document.createElement("div");
-        dList.className = "rail-doc-list";
-        dList.hidden = !dOpen;
-        railDocs.forEach(d => {
-          const da = document.createElement("a");
-          da.className = "sub rail-doc-link";
-          da.href = docHref(d);
-          da.dataset.doc = d.id;
-          const dh = docHref(d);
-          if (!isPdf(d) && !dh.startsWith("#") && !dh.startsWith("./wiki-docs/") && !dh.startsWith("./plans/")) { da.target = "_blank"; da.rel = "noopener"; }
-          const dl = docLabel(d).t;
-          da.title = dl;
-          da.innerHTML = '<span class="rail-doc-label">' + (isPdf(d) ? "📄 " : "↗ ") + dl.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])) + '</span>';
-          dList.appendChild(da);
-        });
-        dBtn.addEventListener("click", function(ev){
-          ev.preventDefault();
-          ev.stopPropagation();
-          const next = dList.hidden;
-          dList.hidden = !next;
-          dBtn.setAttribute("aria-expanded", next ? "true" : "false");
-          if (next) docTreeExpanded.add(p.key);
-          else docTreeExpanded.delete(p.key);
-        });
-        wrap.appendChild(dList);
-        subBox.appendChild(wrap);
-      } else {
-        const sa = document.createElement("a");
-        sa.className = "sub subsec-link";
-        sa.href = "#" + p.key + "/" + s.id;
-        sa.dataset.room = p.key;
-        sa.dataset.sec = s.id;
-        sa.textContent = "· " + (ru ? (s.ru || s.en) : (es ? s.es : s.en));
-        subBox.appendChild(sa);
-      }
+      const sa = document.createElement("a");
+      sa.className = "sub subsec-link";
+      sa.href = "#" + p.key + "/" + s.id;
+      sa.dataset.room = p.key;
+      sa.dataset.sec = s.id;
+      sa.textContent = "· " + (ru ? (s.ru || s.en) : (es ? s.es : s.en));
+      subBox.appendChild(sa);
     });
     rail.appendChild(subBox);
   }
@@ -5457,9 +5406,14 @@ function renderNav(){
 }
 
 function syncSubs(activeKey, activeSecId){
+  const routeChanged = (activeKey !== undefined && activeKey !== subActive);
   if (activeKey!==undefined) {
     subActive=activeKey;
-    if (activeKey) { subExpanded.add(activeKey); subCollapsed.delete(activeKey); }
+    if (activeKey) {
+      if (routeChanged) { subExpanded.clear(); subCollapsed.clear(); }
+      subExpanded.add(activeKey);
+      subCollapsed.delete(activeKey);
+    }
   }
   if (activeSecId!==undefined) subActiveSec=activeSecId;
   document.querySelectorAll(".subdocs").forEach(b=>{
@@ -5475,6 +5429,12 @@ function syncSubs(activeKey, activeSecId){
     const match = (a.dataset.room===subActive && subActiveSec && a.dataset.sec===subActiveSec);
     a.classList.toggle("is-sec-active", Boolean(match));
   });
+  if (routeChanged && subActive) {
+    const activeRailEl = document.querySelector('nav.rail a[data-key="'+subActive+'"]');
+    if (activeRailEl && typeof activeRailEl.scrollIntoView === "function") {
+      try { activeRailEl.scrollIntoView({ block: "nearest" }); } catch (e) {}
+    }
+  }
 }
 
 function syncChromeLabels(){
@@ -5783,8 +5743,12 @@ function show(key){
       }
     }
     const hit=DOC_BY_ID[id]; const d=hit?hit.d:{title:"Document",id:id,path:""}; const L=docLabel(d);
+    const prevHit=PREVIEW_QUEUE.find(x=>x && x.id===id);
+    const docOwnRoom=(hit?PAGES.find(x=>x.key===hit.key):null);
     const fromRoom=(current && current.group==="Projects" && current.key && !String(current.key).startsWith("doc:")) ? PAGES.find(x=>x.key===current.key) : null;
-    const parent=fromRoom || (hit?PAGES.find(x=>x.key===hit.key):null);
+    const fromRoomListsDoc=Boolean(fromRoom && (DOCS[fromRoom.key]||[]).some(x=>x && x.id===id));
+    const prevRoom=(prevHit && prevHit.roomKey) ? PAGES.find(x=>x.key===prevHit.roomKey) : null;
+    const parent=fromRoomListsDoc ? fromRoom : (prevRoom || docOwnRoom || fromRoom);
     addToPreviews(id, parent ? parent.key : "home", targetPage);
     renderNav();
     document.getElementById("field").hidden=true;
@@ -5821,11 +5785,20 @@ function show(key){
         + '<div class="pdfpages" id="pdfpages"><p class="msg">'+esc(t("loadingDoc"))+'</p></div>'
         + '</div></div></div>'
       : '<div class="vframe"><iframe src="'+esc(frameSrc)+'" title="'+esc(L.t)+'" loading="lazy"></iframe></div>'+hintHtml;
+    const vbarPdfBtn = PDF_BLOBS[id] ? '' : directPdfBtn;
+    const rawPath = String(d.path || "").trim();
+    const isRawFilePath = /^(?:\.\/)?(?:plans|documents|wiki-pdfs|wiki-docs|interior-design)\//i.test(rawPath) || /\.(?:pdf|html)$/i.test(rawPath);
+    const pagesMeta = d.pages ? (d.pages + " " + (LANG === "ru" ? "стр." : (LANG === "es" ? "hojas" : "pages"))) : "";
+    const humanHintParts = [];
+    if (!isRawFilePath && rawPath) humanHintParts.push(rawPath);
+    else if (pagesMeta) humanHintParts.push(pagesMeta);
+    if (L.date) humanHintParts.push(niceDate(L.date));
+    const humanHintHtml = humanHintParts.length ? '<p class="hint" style="color:var(--muted);margin:0 0 10px">'+esc(humanHintParts.join(" · "))+'</p>' : '';
     document.getElementById("doc").innerHTML='<div class="viewer">'
       + previewTabsHtml(id)
-      + '<div class="vbar"><a class="btn ghost" href="#'+(parent?parent.key:"home")+'">← '+esc(parent?pageLabel(parent):t("backShort"))+'</a>'+directPdfBtn+driveBtn+hostedBtn+'</div>'
+      + '<div class="vbar"><a class="btn ghost" href="#'+(parent?parent.key:"home")+'">← '+esc(parent?pageLabel(parent):t("backShort"))+'</a>'+vbarPdfBtn+driveBtn+hostedBtn+'</div>'
       + '<h1>'+esc(L.t)+'</h1>'
-      + '<p class="hint" style="color:var(--muted);margin:0 0 10px">'+esc(d.path||"")+(L.date?' · '+niceDate(L.date):'')+'</p>'
+      + humanHintHtml
       + pdfStageHtml
       + '</div>';
     if (PDF_BLOBS[id]) {
@@ -7637,7 +7610,7 @@ document.getElementById("qpClose").addEventListener("click", closeQP);
 document.addEventListener("keydown", e=>{ if(e.key==="Escape" && qpOpen) closeQP(); });
 
 // ---------- Minimal Voice Entry Point (#waVoiceMicPill) & 6-Action Client Bridge ----------
-var CREW_ALLOWED_ROOM_KEYS = ["home","roadmap","decisions","kitchen","kitchen-oven-range","kitchen-sink-north","bathroom","electrical","laundry","bedroom","living-dining","hallway","paint-floors","hvac","attic-access","agents"];
+var CREW_ALLOWED_ROOM_KEYS = ["home","roadmap","decisions","kitchen","bathroom","electrical","laundry","bedroom","living-dining","hallway","paint-floors","hvac","attic-access","agents"];
 var CANONICAL_BRIDGE_FUNCTIONS = ["navigate_room","focus_section","open_document","go_to_document_page","read_active_document","set_language","fill_draft_note","submit_voice_memo","query_todoist_cards","show_room_renders","get_pm_standup_brief","load_pm_skill","apply_pm_action","query_wiki_and_backend_knowledge","propose_wiki_or_plan_edit","show_plan_view","update_plan_state","capture_screen_snapshot"];
 var voiceCompanionState = { active: false, state: "idle", micOpenedOnLoad: false, lastSubmitAt: 0 };
 
@@ -7999,15 +7972,15 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
   }
 
   var ALLOWED_ROOMS = [
-    "home","roadmap","decisions","kitchen","kitchen-oven-range","kitchen-sink-north","bathroom","electrical",
+    "home","roadmap","decisions","kitchen","bathroom","electrical",
     "laundry","bedroom","living-dining","hallway","paint-floors","hvac","attic-access","agents"
   ];
-  var PROJECT_ROOMS = ["kitchen","kitchen-oven-range","kitchen-sink-north","bathroom","electrical","laundry","bedroom","living-dining","hallway","paint-floors","hvac","attic-access"];
+  var PROJECT_ROOMS = ["kitchen","bathroom","electrical","laundry","bedroom","living-dining","hallway","paint-floors","hvac","attic-access"];
 
   var INTERACTIVE_PLAN_MODULES = {
     "kitchen-west-ks4": {
       id: "kitchen-west-ks4",
-      room: "kitchen-oven-range",
+      room: "kitchen",
       url: "./plans/kitchen-west-ks4/index.html",
       docIdEn: "2026-11-20_Kitchen-Vent-Hood-Wall-Interactive_EN",
       docIdEs: "2026-11-20_Kitchen-Vent-Hood-Wall-Interactive_ES",
@@ -8153,9 +8126,9 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     "inicio": "home", "start": "home", "overview": "home", "this week": "home",
     "hoja de ruta": "roadmap", "schedule": "roadmap", "phases": "roadmap",
     "project planning": "decisions", "planificacion": "decisions", "planificación": "decisions", "open decisions": "decisions", "decisiones": "decisions",
-    "cocina": "kitchen",
-    "oven": "kitchen-oven-range", "range": "kitchen-oven-range", "hood": "kitchen-oven-range", "oven/range": "kitchen-oven-range", "oven and range": "kitchen-oven-range", "range wall": "kitchen-oven-range", "estufa": "kitchen-oven-range", "campana": "kitchen-oven-range", "tramo de estufa": "kitchen-oven-range",
-    "sink": "kitchen-sink-north", "north wall": "kitchen-sink-north", "sink and north wall": "kitchen-sink-north", "fregadero": "kitchen-sink-north", "muro norte": "kitchen-sink-north",
+    "cocina": "kitchen", "kitchen-oven-range": "kitchen", "kitchen-sink-north": "kitchen",
+    "oven": "kitchen", "range": "kitchen", "hood": "kitchen", "oven/range": "kitchen", "oven and range": "kitchen", "range wall": "kitchen", "estufa": "kitchen", "campana": "kitchen", "tramo de estufa": "kitchen",
+    "sink": "kitchen", "north wall": "kitchen", "sink and north wall": "kitchen", "fregadero": "kitchen", "muro norte": "kitchen",
     "bath": "bathroom", "baño": "bathroom", "bano": "bathroom", "shower": "bathroom",
     "elec": "electrical", "panel": "electrical", "lighting": "electrical", "eléctrico": "electrical", "electrico": "electrical", "electricidad": "electrical",
     "laundry closet": "laundry", "lavanderia": "laundry", "lavandería": "laundry", "murphy": "laundry", "bookcase door": "laundry", "puerta librero": "laundry",
@@ -8775,8 +8748,6 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
   // =========================================================================
   var ORDERED_PROJECTS = [
     { key: "kitchen", en: "Kitchen", es: "Cocina" },
-    { key: "kitchen-oven-range", en: "Kitchen → Oven / Range Run", es: "Cocina → Tramo de estufa y campana" },
-    { key: "kitchen-sink-north", en: "Kitchen → Sink & North Wall Runs", es: "Cocina → Fregadero y muro norte" },
     { key: "bathroom", en: "Bathroom", es: "Baño" },
     { key: "bedroom", en: "Bedroom", es: "Recámara" },
     { key: "living-dining", en: "Living & Dining", es: "Sala y comedor" },
@@ -8789,28 +8760,15 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
   ];
 
   var ORGANIZED_ABOUT_TOPICS = {
-    "kitchen-sink-north": [
-      { v: "Sink & North Wall — General", en: "Sink & North Wall — General", es: "Fregadero y muro norte — General" },
-      { v: "Sink & North Wall — 30 in Sink Base & Window Centerline", en: "Sink cabinet and window", es: "Gabinete de tarja y ventana" },
-      { v: "Sink & North Wall — Pie-Safe Built-In Shelves", en: "Pie-safe shelves", es: "Repisas pie-safe" },
-      { v: "Sink & North Wall — East Refrigerator Run (Haier)", en: "Refrigerator wall", es: "Muro del refrigerador" },
-      { v: "Sink & North Wall — North Wall Switches & Subpanel Interface", en: "North wall switches and panel wall", es: "Apagadores del muro norte y muro del tablero" }
-    ],
-    "kitchen-oven-range": [
-      { v: "Range & Hood — General", en: "Range & Hood — General", es: "Estufa y campana — General" },
-      { v: "Range & Hood — Zephyr ZSA-E30AS Mounting & Blocking (30–36 in)", en: "Hood height and wood backing", es: "Altura de la campana y refuerzos de madera" },
-      { v: "Range & Hood — 121-1/2 in Ceiling Gap & Duct Cover", en: "Gap between hood and ceiling", es: "Hueco entre la campana y el techo" },
-      { v: "Range & Hood — 6 in Rigid Vertical Duct & Roof Vent", en: "Duct and roof vent", es: "Ducto y salida al techo" },
-      { v: "Range & Hood — Viking 30 in Gas Range (VGCC5304BSS)", en: "Range and gas", es: "Estufa y gas" }
-    ],
     kitchen: [
       { v: "Kitchen — General", en: "Kitchen — General", es: "Cocina — General" },
-      { v: "Kitchen — Cabinets & Pie-Safe Shelves", en: "Cabinets and pie-safe shelves", es: "Gabinetes y repisas pie-safe" },
-      { v: "Kitchen — Appliances (Range, Hood, Fridge, DW)", en: "Appliances", es: "Equipos" },
+      { v: "Kitchen — Cabinets & Old Pie-Safe Weatherproofing", en: "Cabinets and old pie-safe recess", es: "Gabinetes y antiguo nicho pie-safe" },
+      { v: "Kitchen — Hood Height, Ceiling Gap & 6 in Vertical Duct", en: "Hood height, ceiling gap and 6 in duct", es: "Altura de campana, hueco al techo y ducto de 6 pulg" },
+      { v: "Kitchen — Appliances (Viking Range, Zephyr Hood, Haier Fridge, DW)", en: "Appliances (range, hood, fridge, dishwasher)", es: "Equipos (estufa, campana, refrigerador, lavavajillas)" },
       { v: "Kitchen — Sink, Faucet & Plumbing", en: "Sink, Faucet & Plumbing", es: "Fregadero, llave y plomería" },
       { v: "Kitchen — Countertops & Range-Wall Tile", en: "Countertops & Range-Wall Tile", es: "Cubiertas y azulejo del muro de la estufa" },
-      { v: "Kitchen — Subpanel Wall & Kitchen Wiring", en: "Panel wall and kitchen wiring", es: "Muro del tablero y cableado de cocina" },
-      { v: "Kitchen — Framing & Measurements", en: "Framing & Measurements", es: "Enmarcado y medidas" }
+      { v: "Kitchen — Dining Subpanel Wall & Circuits 1–8", en: "Subpanel wall and kitchen circuits 1–8", es: "Muro del subtablero y circuitos 1–8" },
+      { v: "Kitchen — Framing, Window & Measurements", en: "Framing, window and measurements", es: "Enmarcado, ventana y medidas" }
     ],
     bathroom: [
       { v: "Bathroom — General", en: "Bathroom — General", es: "Baño — General" },
@@ -13342,7 +13300,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       var slug = h.slice(5).split("?")[0];
       var map = {
         "bathroom-tile": "bathroom", "bathroom-wainscot": "bathroom", "bathroom-electrical": "bathroom", "bathroom-measurements": "bathroom",
-        "kitchen-west-ks4": "kitchen-oven-range", "kitchen-floor-plan": "kitchen",
+        "kitchen-west-ks4": "kitchen", "kitchen-floor-plan": "kitchen",
         "kitchen-electrical": "kitchen", "dining-subpanel": "electrical", "whole-unit-electrical": "electrical", "attic-hatch": "attic-access",
         "hvac-layout": "hvac", "attic-hvac": "hvac", "murphy-door": "laundry"
       };

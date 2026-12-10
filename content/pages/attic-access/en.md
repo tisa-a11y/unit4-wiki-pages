@@ -1,7 +1,7 @@
 # Attic Access, Walkway & Service Platform
 
 ## Concept
-The permanent attic hatch belongs outside Front Door 4 on the unconditioned landing, with a 24"×36" finished clear opening. Keep ceiling cuts on hold until the fire rating, joists and equipment route are verified.
+The permanent attic hatch belongs outside Front Door 4 on the unconditioned landing, with a 24"×36" finished clear opening. Keep ceiling cuts on hold until the joist spacing, obstructions and equipment route are verified.
 
 ## Carpentry Rules & Interactive Plans
 > **Framing & route photo hold — hold all ceiling cuts:** The 1906 common stair landing ceiling outside Front Door 4 is confirmed unrated (`24" × 36"` finished clear — custom uninsulated `3/4"` plywood lid + foam gasket wood kit applies; zero lid batts or insulation dam).
@@ -12,7 +12,7 @@ The permanent attic hatch belongs outside Front Door 4 on the unconditioned land
   <a class="u4-plan-launch-card is-primary" href="#plan:attic-hatch">
     <span class="u4-plan-launch-kicker">Interactive Plan 1 · Carpentry &amp; Lid</span>
     <strong class="u4-plan-launch-title">Attic Hatch, Wood Walkway &amp; Platform</strong>
-    <span class="u4-plan-launch-desc">24&quot; &times; 36&quot; clear opening outside Door 4, fire-rating &amp; joist check, uninsulated dust-gasketed lid &amp; 15.8 ft wood walkway.</span>
+    <span class="u4-plan-launch-desc">24&quot; &times; 36&quot; clear opening outside Door 4, joist, obstruction &amp; route check, uninsulated dust-gasketed lid &amp; 15.8 ft wood walkway.</span>
     <span class="u4-plan-launch-cta">Open Attic Hatch Plan &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:hvac-layout">
