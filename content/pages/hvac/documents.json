@@ -149,7 +149,8 @@
     "date": "2026-11-23",
     "lang": "en",
     "pairId": "u4-elec-mod2-r5-pdf",
-    "pin": true
+    "pin": true,
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_ES.pdf",
@@ -161,7 +162,8 @@
     "date": "2026-11-23",
     "lang": "es",
     "pairId": "u4-elec-mod2-r5-pdf",
-    "pin": true
+    "pin": true,
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_RU.pdf",
@@ -173,6 +175,7 @@
     "date": "2026-11-23",
     "lang": "ru",
     "pairId": "u4-elec-mod2-r5-pdf",
-    "pin": true
+    "pin": true,
+    "history": true
   }
 ]

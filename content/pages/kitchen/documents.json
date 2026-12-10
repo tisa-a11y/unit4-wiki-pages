@@ -157,7 +157,8 @@
     "lang": "en",
     "pairId": "kitchen-electrical-interactive",
     "pin": false,
-    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Интерактивный план электрики кухни и Щитка столовой · английский"
+    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Интерактивный план электрики кухни и Щитка столовой · английский",
+    "history": true
   },
   {
     "title": "Interactive-Kitchen-Electrical-Subpanel_ES.html",
@@ -169,7 +170,8 @@
     "lang": "es",
     "pairId": "kitchen-electrical-interactive",
     "pin": false,
-    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Интерактивный план электрики кухни и Щитка столовой · испанский"
+    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Интерактивный план электрики кухни и Щитка столовой · испанский",
+    "history": true
   },
   {
     "title": "Interactive-Kitchen-Electrical-Subpanel_RU.html",
@@ -181,7 +183,8 @@
     "date": "2026-11-20",
     "lang": "ru",
     "pairId": "kitchen-electrical-interactive",
-    "pin": false
+    "pin": false,
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_EN.pdf",
@@ -219,7 +222,8 @@
     "date": "2026-11-23",
     "lang": "ru",
     "pairId": "u4-elec-mod1-r5-pdf",
-    "pin": false
+    "pin": false,
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_EN.html",
@@ -231,7 +235,8 @@
     "lang": "en",
     "pairId": "u4-elec-mod1-r5-html",
     "pin": false,
-    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Модуль 1: Электросхемы кухни (веб-чертежи, Rev R5) · английский"
+    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Модуль 1: Электросхемы кухни (веб-чертежи, Rev R5) · английский",
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_ES.html",
@@ -243,7 +248,8 @@
     "lang": "es",
     "pairId": "u4-elec-mod1-r5-html",
     "pin": false,
-    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Модуль 1: Электросхемы кухни (веб-чертежи, Rev R5) · испанский"
+    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Модуль 1: Электросхемы кухни (веб-чертежи, Rev R5) · испанский",
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_RU.html",
@@ -255,7 +261,8 @@
     "date": "2026-11-23",
     "lang": "ru",
     "pairId": "u4-elec-mod1-r5-html",
-    "pin": false
+    "pin": false,
+    "history": true
   },
   {
     "title": "Kitchen-RevC-EN.html",
@@ -317,7 +324,8 @@
     "lang": "en",
     "pairId": "kitchen-floor-plan-printable-current",
     "pin": true,
-    "titleRu": "План кухни и спецификация шкафов · английский · 22 нояб."
+    "titleRu": "План кухни и спецификация шкафов · английский · 22 нояб.",
+    "history": true
   },
   {
     "title": "2026-11-22_U4_kitchen_floor-plan_R2_ES.pdf",
@@ -329,7 +337,8 @@
     "lang": "es",
     "pairId": "kitchen-floor-plan-printable-current",
     "pin": true,
-    "titleRu": "План кухни и спецификация шкафов · испанский · 22 нояб."
+    "titleRu": "План кухни и спецификация шкафов · испанский · 22 нояб.",
+    "history": true
   },
   {
     "title": "2026-11-20_U4_kitchen_floor-plan-interactive_R1_EN.pdf",
@@ -388,7 +397,8 @@
     "date": "2026-11-02",
     "lang": "en",
     "pairId": "kitchen-master-plan-r2",
-    "titleRu": "План кухни от 2 нояб. (только для ознакомления) · английский"
+    "titleRu": "План кухни от 2 нояб. (только для ознакомления) · английский",
+    "history": true
   },
   {
     "title": "2026-11-02_U4_Kitchen_Master-Plan_R2_ES.html",
@@ -399,7 +409,8 @@
     "date": "2026-11-02",
     "lang": "es",
     "pairId": "kitchen-master-plan-r2",
-    "titleRu": "План кухни от 2 нояб. (только для ознакомления) · испанский"
+    "titleRu": "План кухни от 2 нояб. (только для ознакомления) · испанский",
+    "history": true
   },
   {
     "title": "Unit4-Kitchen-RevC-EN.pdf",

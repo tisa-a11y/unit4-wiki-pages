@@ -213,7 +213,8 @@
     "date": "2026-10-30",
     "lang": "en",
     "pairId": "bathroom-blocking-r1",
-    "titleRu": "Деревянные закладные ванной (рабочий лист) · английский"
+    "titleRu": "Деревянные закладные ванной (рабочий лист) · английский",
+    "history": true
   },
   {
     "title": "Unit4-Bathroom-Blocking-BW-R1-ES.pdf",
@@ -224,6 +225,7 @@
     "date": "2026-10-30",
     "lang": "es",
     "pairId": "bathroom-blocking-r1",
-    "titleRu": "Деревянные закладные ванной (рабочий лист) · испанский"
+    "titleRu": "Деревянные закладные ванной (рабочий лист) · испанский",
+    "history": true
   }
 ]

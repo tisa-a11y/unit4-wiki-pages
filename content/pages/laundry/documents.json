@@ -137,7 +137,8 @@
     "date": "2026-11-02",
     "lang": "en",
     "pairId": "murphy-drawings-reva",
-    "titleRu": "Чертежи двери-стеллажа · английский"
+    "titleRu": "Чертежи двери-стеллажа · английский",
+    "history": true
   },
   {
     "title": "2026-11-02_U4_laundry_murphy-door-drawings_ES_RevA.pdf",
@@ -148,7 +149,8 @@
     "date": "2026-11-02",
     "lang": "es",
     "pairId": "murphy-drawings-reva",
-    "titleRu": "Чертежи двери-стеллажа · испанский"
+    "titleRu": "Чертежи двери-стеллажа · испанский",
+    "history": true
   },
   {
     "title": "Murphy Bookshelf Door — English — MD-02 R3",
@@ -159,7 +161,8 @@
     "date": "2026-11-05",
     "lang": "en",
     "pairId": "murphy-md02-r3",
-    "titleRu": "Техническое описание потайной двери-стеллажа · английский"
+    "titleRu": "Техническое описание потайной двери-стеллажа · английский",
+    "history": true
   },
   {
     "title": "Puerta Librero Murphy — Español — MD-02 R3",
@@ -170,7 +173,8 @@
     "date": "2026-11-05",
     "lang": "es",
     "pairId": "murphy-md02-r3",
-    "titleRu": "Техническое описание потайной двери-стеллажа · испанский"
+    "titleRu": "Техническое описание потайной двери-стеллажа · испанский",
+    "history": true
   },
   {
     "title": "Puerta Murphy — Hoja de trabajo — Español — MD-02 R4",
@@ -180,7 +184,8 @@
     "path": "laundry/from-remodel-hub/ (Google Doc)",
     "date": "2026-11-05",
     "lang": "es",
-    "titleRu": "Рабочий лист двери-стеллажа · испанский"
+    "titleRu": "Рабочий лист двери-стеллажа · испанский",
+    "history": true
   },
   {
     "title": "Murphy Door Measurements — Fill In Here — English and Spanish",
@@ -190,7 +195,8 @@
     "path": "laundry/from-remodel-hub/ (Google Doc)",
     "date": "2026-11-05",
     "lang": "both",
-    "titleRu": "Бланк замеров проёма под дверь-стеллаж (для заполнения)"
+    "titleRu": "Бланк замеров проёма под дверь-стеллаж (для заполнения)",
+    "history": true
   },
   {
     "title": "Murphy Bookshelf Door Build Plan — Oct 10.pdf",
@@ -200,6 +206,7 @@
     "path": "laundry/from-remodel-hub/Unit 4 - Murphy Bookshelf Door Build Plan - October 10 2026.pdf",
     "date": "2026-10-10",
     "lang": "en",
-    "titleRu": "План сборки двери-стеллажа от 10 окт."
+    "titleRu": "План сборки двери-стеллажа от 10 окт.",
+    "history": true
   }
 ]

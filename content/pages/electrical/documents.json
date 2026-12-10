@@ -9,7 +9,8 @@
     "pathEs": "./plans/whole-unit-electrical/index.html?lang=es",
     "pathRu": "./plans/whole-unit-electrical/index.html?lang=ru",
     "date": "2026-11-30",
-    "pin": true
+    "pin": true,
+    "history": true
   },
   {
     "title": "g-1-en.pdf",

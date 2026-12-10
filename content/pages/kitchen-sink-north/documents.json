@@ -1,5 +1,61 @@
 [
   {
+    "title": "diy-en.pdf",
+    "titleEn": "Kitchen Electrical Guided Plan R14 (32 pages, part by part) · English",
+    "titleEs": "Plan guiado eléctrico de cocina R14 (32 hojas, parte por parte) · inglés",
+    "titleRu": "Пошаговый электроплан кухни R14 (32 стр.) · английский",
+    "id": "2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_EN",
+    "path": "plans/kitchen-electrical/diy-en.pdf",
+    "date": "2026-12-08",
+    "rev": "R14",
+    "pages": 32,
+    "lang": "en",
+    "pairId": "u4-kitchen-electrical-diy-r14-pdf",
+    "pin": true
+  },
+  {
+    "title": "builder-en.pdf",
+    "titleEn": "Kitchen Electrical Builder Plan R14 (23 pages, for the electrician) · English",
+    "titleEs": "Plan de obra eléctrico de cocina R14 (23 hojas, para el electricista) · inglés",
+    "titleRu": "Рабочий электроплан кухни R14 (23 стр.) · английский",
+    "id": "2026-12-08_U4_Kitchen-Electrical_Builder-Plan_R14_EN",
+    "path": "plans/kitchen-electrical/builder-en.pdf",
+    "date": "2026-12-08",
+    "rev": "R14",
+    "pages": 23,
+    "lang": "en",
+    "pairId": "u4-kitchen-electrical-builder-r14-pdf",
+    "pin": true
+  },
+  {
+    "title": "diy-es.pdf",
+    "titleEn": "Kitchen Electrical Guided Plan R14 (32 pages, part by part) · Spanish",
+    "titleEs": "Plan guiado eléctrico de cocina R14 (32 hojas, parte por parte) · español",
+    "titleRu": "Пошаговый электроплан кухни R14 (32 стр.) · испанский",
+    "id": "2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_ES",
+    "path": "plans/kitchen-electrical/diy-es.pdf",
+    "date": "2026-12-08",
+    "rev": "R14",
+    "pages": 32,
+    "lang": "es",
+    "pairId": "u4-kitchen-electrical-diy-r14-pdf",
+    "pin": true
+  },
+  {
+    "title": "builder-es.pdf",
+    "titleEn": "Kitchen Electrical Builder Plan R14 (23 pages, for the electrician) · Spanish",
+    "titleEs": "Plan de obra eléctrico de cocina R14 (23 hojas, para el electricista) · español",
+    "titleRu": "Рабочий электроплан кухни R14 (23 стр.) · испанский",
+    "id": "2026-12-08_U4_Kitchen-Electrical_Builder-Plan_R14_ES",
+    "path": "plans/kitchen-electrical/builder-es.pdf",
+    "date": "2026-12-08",
+    "rev": "R14",
+    "pages": 23,
+    "lang": "es",
+    "pairId": "u4-kitchen-electrical-builder-r14-pdf",
+    "pin": true
+  },
+  {
     "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_EN.pdf",
     "titleEn": "Official Electrical Sheets — Module 1: Kitchen (E-00A to E-14, Rev R5) · English",
     "titleEs": "Hojas Eléctricas Oficiales — Módulo 1: Cocina (E-00A a E-14, Rev R5) · inglés",
@@ -9,7 +65,8 @@
     "lang": "en",
     "pairId": "u4-elec-mod1-r5-pdf",
     "pin": true,
-    "titleRu": "Официальные электросхемы — Модуль 1: Кухня (E-00A – E-14, Rev R5) · английский"
+    "titleRu": "Официальные электросхемы — Модуль 1: Кухня (E-00A – E-14, Rev R5) · английский",
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_ES.pdf",
@@ -21,7 +78,8 @@
     "lang": "es",
     "pairId": "u4-elec-mod1-r5-pdf",
     "pin": true,
-    "titleRu": "Официальные электросхемы — Модуль 1: Кухня (E-00A – E-14, Rev R5) · испанский"
+    "titleRu": "Официальные электросхемы — Модуль 1: Кухня (E-00A – E-14, Rev R5) · испанский",
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_RU.pdf",
@@ -33,7 +91,8 @@
     "date": "2026-11-23",
     "lang": "ru",
     "pairId": "u4-elec-mod1-r5-pdf",
-    "pin": true
+    "pin": true,
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_EN.html",
@@ -45,7 +104,8 @@
     "lang": "en",
     "pairId": "u4-elec-mod1-r5-html",
     "pin": true,
-    "titleRu": "Модуль 1: Электросхемы кухни (веб-чертежи, Rev R5) · английский"
+    "titleRu": "Модуль 1: Электросхемы кухни (веб-чертежи, Rev R5) · английский",
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_ES.html",
@@ -57,7 +117,8 @@
     "lang": "es",
     "pairId": "u4-elec-mod1-r5-html",
     "pin": true,
-    "titleRu": "Модуль 1: Электросхемы кухни (веб-чертежи, Rev R5) · испанский"
+    "titleRu": "Модуль 1: Электросхемы кухни (веб-чертежи, Rev R5) · испанский",
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_RU.html",
@@ -69,7 +130,8 @@
     "date": "2026-11-23",
     "lang": "ru",
     "pairId": "u4-elec-mod1-r5-html",
-    "pin": true
+    "pin": true,
+    "history": true
   },
   {
     "title": "2026-11-02_U4_Kitchen_ToScale-Sheets_R8.pdf",
@@ -79,7 +141,8 @@
     "path": "to-scale-sheets-2026-11-02-R1/2026-11-02_U4_Kitchen_ToScale-Sheets_R8.pdf",
     "date": "2026-11-02",
     "lang": "en",
-    "titleRu": "Масштабные чертежи кухни"
+    "titleRu": "Масштабные чертежи кухни",
+    "history": true
   },
   {
     "title": "2026-11-02_U4_Kitchen_Electrical-Working-Drawings_KE01-05_RevI-EN.pdf",
@@ -114,7 +177,8 @@
     "date": "2026-11-02",
     "lang": "en",
     "pairId": "kitchen-d04-infill-r1",
-    "titleRu": "Схема каркаса стены щитка (Subpanel)"
+    "titleRu": "Схема каркаса стены щитка (Subpanel)",
+    "history": true
   },
   {
     "title": "2026-11-02_U4_Kitchen-D04_Doorway-Infill-Framing_R1_ES.pdf",
@@ -125,6 +189,7 @@
     "date": "2026-11-02",
     "lang": "es",
     "pairId": "kitchen-d04-infill-r1",
-    "titleRu": "Схема каркаса стены щитка (Subpanel) · испанский"
+    "titleRu": "Схема каркаса стены щитка (Subpanel) · испанский",
+    "history": true
   }
 ]

@@ -9,7 +9,8 @@
     "lang": "en",
     "pairId": "u4-elec-mod2-r5-pdf",
     "pin": true,
-    "titleRu": "Официальные электросхемы — Модуль 2, лист E-22: Гостиная и столовая (#10/#12, Rev R5) · английский"
+    "titleRu": "Официальные электросхемы — Модуль 2, лист E-22: Гостиная и столовая (#10/#12, Rev R5) · английский",
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_ES.pdf",
@@ -21,7 +22,8 @@
     "lang": "es",
     "pairId": "u4-elec-mod2-r5-pdf",
     "pin": true,
-    "titleRu": "Официальные электросхемы — Модуль 2, лист E-22: Гостиная и столовая (#10/#12, Rev R5) · испанский"
+    "titleRu": "Официальные электросхемы — Модуль 2, лист E-22: Гостиная и столовая (#10/#12, Rev R5) · испанский",
+    "history": true
   },
   {
     "title": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_RU.pdf",
@@ -33,7 +35,8 @@
     "date": "2026-11-23",
     "lang": "ru",
     "pairId": "u4-elec-mod2-r5-pdf",
-    "pin": true
+    "pin": true,
+    "history": true
   },
   {
     "title": "2026-11-10_U4_Living-Dining_Wall-Treatments-and-Paint-Scheme_Review_R2.pdf",
