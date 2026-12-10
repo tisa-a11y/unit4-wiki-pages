@@ -172,14 +172,42 @@ class RoomPhotoSwipeStripsTests(unittest.IsolatedAsyncioTestCase):
             metrics = await mpage.evaluate("""() => {
                 const docs = document.querySelector('#sec-docs');
                 const docsTop = Math.round(docs.getBoundingClientRect().top + window.scrollY);
+                const imgs = Array.from(document.querySelectorAll('.u4-lead-pic img, .u4-photo-strip .u4-gal-card img'));
+                const cropped = imgs.filter(im => {
+                    const cs = getComputedStyle(im);
+                    if (cs.objectFit === 'cover') return true;
+                    if (!im.complete || !im.naturalWidth || !im.naturalHeight) return false;
+                    const r = im.getBoundingClientRect();
+                    if (!r.width || !r.height) return false;
+                    return Math.abs((r.width / r.height) / (im.naturalWidth / im.naturalHeight) - 1) > 0.03;
+                }).map(im => im.getAttribute('src'));
+                const leadImg = document.querySelector('.u4-lead-pic img');
+                const stripImg = document.querySelector('.u4-photo-strip .u4-gal-card img');
+                const leadRect = leadImg ? leadImg.getBoundingClientRect() : null;
+                const stripRect = stripImg ? stripImg.getBoundingClientRect() : null;
                 return {
                     docsTop,
-                    scrollScreens: (docsTop - window.innerHeight) / window.innerHeight,
+                    cropped,
+                    railDocsLink: Boolean(document.querySelector('nav.rail a.subsec-link[data-sec="sec-docs"]')),
                     overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+                    leadSrc: leadImg ? (leadImg.getAttribute('src') || '') : '',
+                    leadW: leadRect ? leadRect.width : 0,
+                    leadH: leadRect ? leadRect.height : 0,
+                    stripH: stripRect ? stripRect.height : 0,
+                    stripFit: stripImg ? getComputedStyle(stripImg).objectFit : '',
                 };
             }""")
             self.assertEqual(0, metrics["overflow"], f"Overflow on #{rk} at 390px")
-            self.assertLessEqual(metrics["scrollScreens"], 1.15, f"#{rk} Plans & Docs too far down ({metrics['docsTop']}px)")
+            # 2026-12-10 (Tisa): photos show whole at their natural aspect ratio on mobile; the 16beb1f pixel budget
+            # (Plans & Docs within 1.15 screens via 124-138px cropped images) is retired. Plans & Docs stays one tap away in the menu.
+            self.assertEqual([], metrics["cropped"], f"#{rk} images must not be cropped or squashed at 390px")
+            self.assertTrue(metrics["railDocsLink"], f"#{rk} Plans & Docs must stay one tap away in the menu")
+            if metrics["stripH"] > 0:
+                self.assertEqual("contain", metrics["stripFit"], f"#{rk} mobile swipe strip image must not crop portrait renders/diagrams")
+            if rk == "bathroom":
+                self.assertIn("2026-11-26_Unit4-Bathroom-RevR3-Locked-3Bay-Doorway-Reference-Render.jpg", metrics["leadSrc"])
+                ratio = metrics["leadH"] / max(1.0, metrics["leadW"])
+                self.assertGreater(ratio, 1.25, f"Bathroom portrait lead photo was cropped ({metrics['leadW']}x{metrics['leadH']})")
         await mctx.close()
 
 

@@ -131,5 +131,7 @@
   "2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_EN": "./plans/kitchen-electrical/packets/g-1-en.pdf",
   "2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_ES": "./plans/kitchen-electrical/packets/g-1-es.pdf",
   "2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_Builder_EN": "./plans/kitchen-electrical/packets/k-1-en.pdf",
-  "2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_Builder_ES": "./plans/kitchen-electrical/packets/k-1-es.pdf"
+  "2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_Builder_ES": "./plans/kitchen-electrical/packets/k-1-es.pdf",
+  "2026-12-10_U4_Kitchen-Hood-Exhaust_Guided-Plan_R10_EN": "./plans/kitchen-hood-exhaust/guided-en.pdf",
+  "2026-12-10_U4_Kitchen-Hood-Exhaust_Builder-Plan_R10_EN": "./plans/kitchen-hood-exhaust/builder-en.pdf"
 }

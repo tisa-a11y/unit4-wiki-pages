@@ -1269,6 +1269,11 @@ nav.rail a.subpage-link[aria-current="page"], .rail-item-row.is-child-row > a.ra
 .subdocs[hidden]{display:none!important}
 nav.rail a.sub.subsec-link{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:5px;font-size:12.2px;color:var(--muted);text-decoration:none;line-height:1.3;transition:background .12s,color .12s}
 nav.rail a.sub.subsec-link:hover,nav.rail a.sub.subsec-link.is-sec-active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+/* Mobile menu: the whole room row toggles its group (44px touch target); nested rooms show only under an open parent. */
+@media (max-width:760px){
+  nav.rail .rail-item-row > a.rail-room-link{min-height:44px}
+  nav.rail .rail-item-row.u4-parent-closed,nav.rail .subdocs.u4-parent-closed{display:none!important}
+}
 .u4-subnav-bar{max-width:74ch;margin:4px 0 16px;display:grid;gap:8px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
 .u4-subpage-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .u4-subpage-tab{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 12.8px/1.25 var(--body);text-decoration:none;white-space:nowrap;transition:background .14s,border-color .14s,color .14s}
@@ -1300,20 +1305,6 @@ nav.rail a.sub.subsec-link:hover,nav.rail a.sub.subsec-link.is-sec-active{backgr
 nav.rail a.sub.rail-doc-link{display:flex;align-items:center;gap:5px;padding:3.5px 7px;border-radius:5px;font-size:11.8px;color:var(--muted);text-decoration:none;line-height:1.3;min-width:0;max-width:100%;overflow:hidden}
 nav.rail a.sub.rail-doc-link:hover,nav.rail a.sub.rail-doc-link[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .rail-doc-label{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rail-prev-row{display:flex;align-items:center;gap:3px;margin:1px 0}
-.rail-prev-row > a.rail-prev-link{flex:1 1 auto;min-width:0;padding:5px 8px;border-radius:6px;font-size:12.5px;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:5px;overflow:hidden}
-.rail-prev-row > a.rail-prev-link:hover{background:var(--accent-soft);color:var(--accent)}
-.rail-prev-row > a.rail-prev-link[aria-current="page"]{background:var(--accent);color:var(--panel);font-weight:600}
-.rail-prev-rm{flex:none;width:22px;height:22px;border-radius:5px;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0}
-.rail-prev-rm:hover{background:var(--accent-soft);color:var(--fg)}
-.rail-prev-empty{font-size:11.8px;color:var(--muted);padding:3px 10px 6px;font-style:italic}
-.rail-prev-head{display:flex;align-items:center;justify-content:space-between;padding-right:4px}
-.rail-prev-clear{border:0;background:transparent;color:var(--muted);font:600 10.5px/1 var(--mono);cursor:pointer;padding:2px 5px;border-radius:4px}
-.rail-prev-clear:hover{color:var(--accent);background:var(--accent-soft)}
-.u4-in-prev-tag{font:600 10.5px/1.2 var(--mono);padding:1px 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line)}
-.u4-room-prev-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;padding:7px 10px;border-radius:8px;border:1px dashed var(--line);background:var(--bg);font-size:12.5px}
-.u4-room-prev-strip a{color:var(--accent);font-weight:600;text-decoration:none}
-.u4-room-prev-strip a:hover{text-decoration:underline}
 .u4-vis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:8px}
 .u4-vis-card{display:flex;flex-direction:column;border-radius:9px;border:1px solid var(--line);background:var(--panel);overflow:hidden;text-decoration:none;color:var(--fg);transition:border-color .15s}
 .u4-vis-card:hover{border-color:var(--accent)}
@@ -1328,7 +1319,10 @@ html body article h2.dec-group{font-size:19px;margin:26px 0 8px;padding:0 0 0 12
 html body .u4-lead-pic{margin:0 0 14px;max-width:74ch}
 html body .u4-lead-pic img{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:10px}
 html body .u4-lead-pic--uncropped img{max-height:none;height:auto;object-fit:contain}
+html body .u4-lead-pic--render img{width:auto;max-width:100%;max-height:520px}
+html body .u4-lead-pic--portrait img{width:auto;max-width:min(100%,420px);max-height:560px;height:auto;object-fit:contain}
 html body .u4-lead-pic figcaption{font-size:13.5px;color:var(--muted);margin-top:5px}
+@media (max-width:760px){html body .u4-lead-pic img,html body .u4-lead-pic--render img,html body .u4-lead-pic--portrait img{width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain}}
 /* 2026-11-20 (Tisa): menu bar stays as built; no page drop-down beside it; Home sections tied by a side line */
 html body .mobile select#jump{display:none!important}
 html body .u4-home-menu{display:none!important}
@@ -1353,6 +1347,64 @@ main > .bar button.small.themebtn:hover{background:var(--accent-soft)}
 .docs li a{border-radius:8px}
 .docs li a.is-interactive{border:1px solid var(--accent);border-left:4px solid var(--accent);border-radius:8px;background:var(--accent-soft);color:var(--accent)}
 .docs li a.is-interactive .u4-doc-title{min-width:0;flex:1 1 auto}
+
+/* Three Distinct Plan-Type Visual Widgets & Icons (Interactive -> Guided -> Builder -> Reference, Newest First) */
+:root{
+  --u4-pk-int-fg:#12485e;--u4-pk-int-bg:#e3eef2;--u4-pk-int-bd:#1f5f7a;--u4-pk-int-tile:#1f5f7a;--u4-pk-int-ink:#ffffff;
+  --u4-pk-gui-fg:#194d27;--u4-pk-gui-bg:#e4f0e6;--u4-pk-gui-bd:#2f6b3f;--u4-pk-gui-tile:#255d34;--u4-pk-gui-ink:#ffffff;
+  --u4-pk-bld-fg:#6e3c00;--u4-pk-bld-bg:#f7ecd9;--u4-pk-bld-bd:#9a5b06;--u4-pk-bld-tile:#854a00;--u4-pk-bld-ink:#ffffff;
+  --u4-pk-ref-fg:#333e43;--u4-pk-ref-bg:#eceff0;--u4-pk-ref-bd:#6d7b81;--u4-pk-ref-tile:#46545a;--u4-pk-ref-ink:#ffffff;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --u4-pk-int-fg:#a6dcf2;--u4-pk-int-bg:#182c36;--u4-pk-int-bd:#5ca6c4;--u4-pk-int-tile:#7cc0dc;--u4-pk-int-ink:#0d181d;
+    --u4-pk-gui-fg:#a9e6b7;--u4-pk-gui-bg:#172a1d;--u4-pk-gui-bd:#5aa86e;--u4-pk-gui-tile:#8fd19e;--u4-pk-gui-ink:#0e1d13;
+    --u4-pk-bld-fg:#f7cf86;--u4-pk-bld-bg:#2b2112;--u4-pk-bld-bd:#c4882b;--u4-pk-bld-tile:#f0b75a;--u4-pk-bld-ink:#1d1406;
+    --u4-pk-ref-fg:#cfd7da;--u4-pk-ref-bg:#20272b;--u4-pk-ref-bd:#65747a;--u4-pk-ref-tile:#a8b4b8;--u4-pk-ref-ink:#111619;
+  }
+}
+:root[data-theme="dark"],html[data-theme="dark"]{
+  --u4-pk-int-fg:#a6dcf2;--u4-pk-int-bg:#182c36;--u4-pk-int-bd:#5ca6c4;--u4-pk-int-tile:#7cc0dc;--u4-pk-int-ink:#0d181d;
+  --u4-pk-gui-fg:#a9e6b7;--u4-pk-gui-bg:#172a1d;--u4-pk-gui-bd:#5aa86e;--u4-pk-gui-tile:#8fd19e;--u4-pk-gui-ink:#0e1d13;
+  --u4-pk-bld-fg:#f7cf86;--u4-pk-bld-bg:#2b2112;--u4-pk-bld-bd:#c4882b;--u4-pk-bld-tile:#f0b75a;--u4-pk-bld-ink:#1d1406;
+  --u4-pk-ref-fg:#cfd7da;--u4-pk-ref-bg:#20272b;--u4-pk-ref-bd:#65747a;--u4-pk-ref-tile:#a8b4b8;--u4-pk-ref-ink:#111619;
+}
+.docs details.u4-doc-group{margin:16px 0 0;--pk-fg:var(--u4-pk-ref-fg);--pk-bg:var(--u4-pk-ref-bg);--pk-bd:var(--u4-pk-ref-bd);--pk-tile:var(--u4-pk-ref-tile);--pk-ink:var(--u4-pk-ref-ink)}
+.docs li{max-width:none}
+.docs details.u4-doc-group.is-kind-interactive{--pk-fg:var(--u4-pk-int-fg);--pk-bg:var(--u4-pk-int-bg);--pk-bd:var(--u4-pk-int-bd);--pk-tile:var(--u4-pk-int-tile);--pk-ink:var(--u4-pk-int-ink)}
+.docs details.u4-doc-group.is-kind-guided{--pk-fg:var(--u4-pk-gui-fg);--pk-bg:var(--u4-pk-gui-bg);--pk-bd:var(--u4-pk-gui-bd);--pk-tile:var(--u4-pk-gui-tile);--pk-ink:var(--u4-pk-gui-ink)}
+.docs details.u4-doc-group.is-kind-builder{--pk-fg:var(--u4-pk-bld-fg);--pk-bg:var(--u4-pk-bld-bg);--pk-bd:var(--u4-pk-bld-bd);--pk-tile:var(--u4-pk-bld-tile);--pk-ink:var(--u4-pk-bld-ink)}
+.docs details.u4-doc-group > summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:7px 12px;border:1px solid var(--line);border-left:4px solid var(--pk-bd);border-radius:8px;background:var(--pk-bg);color:var(--fg)}
+.docs details.u4-doc-group > summary:hover{border-color:var(--pk-bd);color:var(--fg)}
+.docs .u4-doc-group-lead{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 auto;flex-wrap:wrap}
+.docs .u4-doc-group-ico{width:28px;height:28px;border-radius:6px;background:var(--pk-tile);color:var(--pk-ink);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.docs .u4-doc-group-ico svg{width:16px;height:16px;display:block}
+.docs .u4-doc-group-hd{font-size:15px;font-weight:700;color:var(--fg);line-height:1.25}
+.docs .u4-doc-group-role{font:600 11px/1.25 var(--mono);color:var(--pk-fg);padding:2px 7px;border-radius:999px;border:1px solid var(--pk-bd);background:var(--panel);white-space:nowrap}
+.docs li a.u4-plan-card{--pk-fg:var(--u4-pk-ref-fg);--pk-bg:var(--u4-pk-ref-bg);--pk-bd:var(--u4-pk-ref-bd);--pk-tile:var(--u4-pk-ref-tile);--pk-ink:var(--u4-pk-ref-ink);display:grid;grid-template-columns:36px minmax(0,1fr);gap:6px 11px;align-items:start;min-height:54px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--pk-bd);border-radius:8px;background:var(--panel);color:var(--fg);text-decoration:none}
+.docs li a.u4-plan-card.is-kind-interactive{--pk-fg:var(--u4-pk-int-fg);--pk-bg:var(--u4-pk-int-bg);--pk-bd:var(--u4-pk-int-bd);--pk-tile:var(--u4-pk-int-tile);--pk-ink:var(--u4-pk-int-ink);background:var(--pk-bg);color:var(--fg)}
+.docs li a.u4-plan-card.is-kind-guided{--pk-fg:var(--u4-pk-gui-fg);--pk-bg:var(--u4-pk-gui-bg);--pk-bd:var(--u4-pk-gui-bd);--pk-tile:var(--u4-pk-gui-tile);--pk-ink:var(--u4-pk-gui-ink)}
+.docs li a.u4-plan-card.is-kind-builder{--pk-fg:var(--u4-pk-bld-fg);--pk-bg:var(--u4-pk-bld-bg);--pk-bd:var(--u4-pk-bld-bd);--pk-tile:var(--u4-pk-bld-tile);--pk-ink:var(--u4-pk-bld-ink)}
+.docs li a.u4-plan-card:hover{border-color:var(--pk-bd);background:var(--pk-bg);color:var(--fg)}
+.docs .u4-plan-type-tile{grid-row:1 / span 2;width:36px;height:36px;border-radius:8px;background:var(--pk-tile);color:var(--pk-ink);display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.docs .u4-plan-type-tile svg{width:19px;height:19px;display:block}
+.docs .u4-plan-card .u4-doc-title{font-size:14.5px;font-weight:600;line-height:1.35;color:var(--fg);min-width:0;overflow-wrap:anywhere}
+.docs .u4-plan-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+.docs .u4-plan-type-pill{display:inline-flex;align-items:center;gap:4px;font:700 10.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:2.5px 8px;border-radius:999px;background:var(--pk-bg);color:var(--pk-fg);border:1px solid var(--pk-bd);white-space:nowrap}
+.docs .u4-plan-card.is-kind-interactive .u4-plan-type-pill{background:var(--pk-tile);color:var(--pk-ink);border-color:var(--pk-tile)}
+.docs .u4-plan-date-pill{display:inline-flex;align-items:center;font:600 11px/1.2 var(--mono);padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--fg);border:1px solid var(--line);white-space:nowrap}
+@media (min-width:720px){
+  .docs li a.u4-plan-card{grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:8px 12px}
+  .docs .u4-plan-type-tile{grid-row:1;margin-top:0}
+  .docs .u4-plan-meta{justify-content:flex-end}
+}
+@media (max-width:460px){
+  .docs .u4-doc-group-role{display:none}
+}
+.u4-home-plan-chip-main{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.u4-home-plan-chip-ico{width:20px;height:20px;border-radius:5px;background:var(--u4-pk-int-tile);color:var(--u4-pk-int-ink);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.u4-home-plan-chip-ico svg{width:12.5px;height:12.5px;display:block}
+.u4-home-plan-chip-date{font:600 10.5px/1.2 var(--mono);color:var(--muted);white-space:nowrap;flex:none}
 nav.rail a.sub.rail-doc-link.is-interactive{flex-wrap:wrap;gap:3px 6px;padding:5px 7px;border-radius:6px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
 nav.rail a.sub.rail-doc-link.is-interactive .rail-doc-label{flex:1 1 100%;white-space:normal;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 nav.rail a.sub.rail-doc-link.is-interactive[aria-current="page"]{background:var(--accent);color:var(--panel)}
@@ -1405,42 +1457,15 @@ a.u4-inline-interactive:hover{text-decoration:underline}
 .u4-photo-strip{min-width:0;max-width:100%}
 .u4-strip-nav{display:none}
 @media (max-width:640px){
-  main{padding-top:10px}
-  main > .bar{margin-bottom:6px}
-  .u4-title-row{margin:0 0 6px}
-  .u4-room-summary{font-size:13.8px;line-height:1.36;margin:2px 0 6px}
-  html body .u4-lead-pic{margin:0 0 6px}
-  html body .u4-lead-pic img{max-height:128px}
-  html body .u4-lead-pic--uncropped img{max-height:138px;width:100%;object-fit:contain;background:var(--panel);border:1px solid var(--line)}
-  html body .u4-lead-pic figcaption{font-size:12px;line-height:1.28;margin-top:3px}
-  .u4-facts-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:4px 0 6px}
-  .u4-fact-card{padding:5px 8px;gap:1px}
-  .u4-fact-k{font-size:9.8px}
-  .u4-fact-v{font-size:12px;line-height:1.25}
-  .ck{margin:4px 0 6px;padding:6px 10px}
-  .ck h2{font-size:16px;margin:0 0 3px}
-  .ck-note{font-size:12px;margin:0 0 4px;line-height:1.3}
-  .ck li{margin:2.5px 0;gap:7px;font-size:12.8px;line-height:1.28}
-  .ck .chk{width:18px;height:18px;line-height:18px;font-size:12px}
-  .u4-hvac-human{gap:8px;margin:4px 0 8px}
-  .u4-hvac-facts,.u4-hvac-col{padding:8px 10px}
-  .u4-subpage-dir{margin:5px 0 8px}
-  .u4-gal-sec{min-width:0;max-width:100%;overflow:hidden;margin:5px 0 6px;padding:7px 10px}
-  .u4-gal-sec .gal-note{display:none}
-  .u4-gal-sec.is-empty{padding:6px 10px;margin:4px 0 6px}
-  .u4-gal-sec.is-empty .u4-gal-empty{display:none}
-  .u4-gal-sec.is-empty .u4-gal-head{margin:0}
-  .u4-gal-head{margin:0 0 3px;gap:4px 6px}
-  .u4-gal-sec h2{font-size:16.5px}
-  .u4-gal-btn{min-height:36px;padding:3px 9px;font-size:11px}
-  .u4-photo-strip .u4-strip-track{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;margin-top:4px;padding-bottom:2px}
+  html body .u4-lead-pic--portrait img{width:100%;max-width:100%;max-height:none;height:auto;object-fit:contain}
+  .u4-gal-sec{min-width:0;max-width:100%;overflow:hidden;padding:12px}
+  .u4-photo-strip .u4-strip-track{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;margin-top:8px;padding-bottom:2px}
   .u4-photo-strip .u4-strip-track::-webkit-scrollbar{display:none}
   .u4-photo-strip .u4-strip-track:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
   .u4-photo-strip .u4-gal-card{flex:0 0 100%;width:100%;max-width:100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
-  .u4-photo-strip .u4-gal-card img{height:124px;object-fit:cover}
-  .u4-photo-strip .u4-gal-meta{padding:5px 9px;gap:2px}
-  .u4-photo-strip .u4-gal-cap{font-size:12.5px;line-height:1.3}
-  .u4-strip-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px}
+  .u4-photo-strip .u4-strip-track{align-items:flex-start}
+  .u4-photo-strip .u4-gal-card img{height:auto;max-height:none;object-fit:contain}
+  .u4-strip-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
   .u4-strip-btn{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:700 20px/1 var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
   .u4-strip-btn:hover:not([disabled]){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
   .u4-strip-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -1450,8 +1475,6 @@ a.u4-inline-interactive:hover{text-decoration:underline}
   .u4-strip-dots{display:inline-flex;align-items:center;justify-content:center;gap:5px;max-width:100%;overflow:hidden}
   .u4-strip-dot{width:6px;height:6px;border-radius:50%;background:var(--line);flex:none}
   .u4-strip-dot.is-active{width:16px;border-radius:999px;background:var(--accent)}
-  .docs{margin-top:8px}
-  .docs h2{margin-top:8px;padding-top:8px}
 }
 @media (prefers-reduced-motion:reduce){
   .u4-photo-strip .u4-strip-track{scroll-behavior:auto!important}
@@ -1513,6 +1536,7 @@ a.u4-inline-interactive:hover{text-decoration:underline}
 .u4-pin-pill.is-armed{border-style:solid;border-color:var(--crimson,#b42318);background:var(--crimson,#b42318);color:#ffffff;cursor:pointer}
 :root[data-theme="dark"] .u4-pin-pill.is-armed{color:#121618;font-weight:700}
 .u4-pin-fab{position:static;flex:none;min-height:32px;height:32px;padding:4px 11px;font-size:12px}
+main > .bar .u4-pin-fab{z-index:auto!important}
 body.u4-lb-open .u4-pin-fab{display:none!important}
 .u4-pin-ghost{position:fixed;z-index:350;pointer-events:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--crimson,#b42318);background:rgba(180,35,24,.16);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center}
 .u4-pin-ghost::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--crimson,#b42318)}
@@ -1983,12 +2007,7 @@ main {
 /* U4_DEEP_UX_POLISH_END */
 
 /* U4_SIDEBAR_CLEAN_START */
-/* 1. Hide empty Previews header & message if any ever render */
-nav.rail .rail-prev-empty {
-  display: none !important;
-}
-
-/* 2. Calm, consistent sidebar spacing and section headers */
+/* Calm, consistent sidebar spacing and section headers */
 nav.rail .grp {
   margin: 18px 0 6px !important;
   padding: 0 9px;
@@ -3242,75 +3261,6 @@ function docHref(d){
 const DOC_BY_ID = {};
 Object.keys(DOCS).forEach(k=>(DOCS[k]||[]).forEach(d=>{ if(!DOC_BY_ID[d.id]) DOC_BY_ID[d.id]={d:d,key:k}; }));
 
-// ---- Persistent PDF Previews Queue (Clicking any PDF adds it to Previews!) ----
-const PREVIEWS_STORAGE_KEY = "u4_pdf_previews_v1";
-var PREVIEW_QUEUE = (function(){
-  try {
-    const raw = typeof sessionStorage !== "undefined" ? sessionStorage.getItem(PREVIEWS_STORAGE_KEY) : null;
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.filter(x => x && x.id) : [];
-  } catch (e) { return []; }
-})();
-function savePreviewQueue(){
-  try {
-    if (typeof sessionStorage !== "undefined") sessionStorage.setItem(PREVIEWS_STORAGE_KEY, JSON.stringify(PREVIEW_QUEUE));
-  } catch (e) {}
-}
-function addToPreviews(docId, roomKey, pageNum){
-  const cleanId = String(docId || "").split(":p")[0].trim();
-  if (!cleanId) return;
-  const hit = DOC_BY_ID[cleanId];
-  const d = hit ? hit.d : { id: cleanId, title: cleanId + ".pdf" };
-  const fromRoom = roomKey || (hit && hit.key) || (current && current.group==="Projects" ? current.key : "home");
-  const idx = PREVIEW_QUEUE.findIndex(x => x.id === cleanId);
-  const entry = {
-    id: cleanId,
-    roomKey: fromRoom,
-    page: pageNum || (idx >= 0 ? PREVIEW_QUEUE[idx].page : 0) || 0,
-    addedAt: Date.now()
-  };
-  if (idx >= 0) PREVIEW_QUEUE[idx] = entry;
-  else PREVIEW_QUEUE.unshift(entry);
-  if (PREVIEW_QUEUE.length > 10) PREVIEW_QUEUE = PREVIEW_QUEUE.slice(0, 10);
-  savePreviewQueue();
-}
-function removeFromPreviews(docId){
-  PREVIEW_QUEUE = PREVIEW_QUEUE.filter(x => x.id !== docId);
-  savePreviewQueue();
-  renderNav();
-  const h = location.hash.slice(1);
-  if (h.startsWith("doc:")) {
-    const activeId = h.slice(4).split(":p")[0];
-    if (activeId === docId) {
-      if (PREVIEW_QUEUE.length) {
-        location.hash = "#doc:" + PREVIEW_QUEUE[0].id;
-      } else {
-        location.hash = "#" + (window.__backTo || "home");
-      }
-    } else {
-      show(h);
-    }
-  } else if (current) {
-    show(current.key);
-  }
-}
-function clearAllPreviews(){
-  PREVIEW_QUEUE = [];
-  savePreviewQueue();
-  renderNav();
-  const h = location.hash.slice(1);
-  if (h.startsWith("doc:")) location.hash = "#" + (window.__backTo || "home");
-  else if (current) show(current.key);
-}
-function previewItemTitle(id){
-  const hit = DOC_BY_ID[id];
-  if (!hit) return id;
-  return docLabel(hit.d).t;
-}
-window.addToPreviews = addToPreviews;
-window.removeFromPreviews = removeFromPreviews;
-window.clearAllPreviews = clearAllPreviews;
-
 const LINKS = [
   ["Magicplan MASTER","Plano maestro Magicplan","Мастер-план Magicplan","Measurements & layout","Medidas y distribución","Замеры и планировка","https://cloud.magicplan.app/plan/abb2d2c6-aa1c-4a88-a57e-1260847b6410"],
   ["Unit 4 Google Drive","Google Drive Unidad 4","Google Диск — Квартира 4","Specs & drawings","Especificaciones y planos","Спецификации и чертежи","https://drive.google.com/drive/folders/1NnUfcuJfnzcjJz3XRvDQDhfvtMkrlSOr"]
@@ -3477,6 +3427,8 @@ function formatChecklistText(rawText, escFn){
   return html;
 }
 function ckBlock(key){
+  // Temporarily hidden across all room/overview pages per Tisa (2026-12-10); underlying checklist.json data is kept intact.
+  return "";
   const c=CHECKLISTS[key]; if (!c) return "";
   const es = LANG==="es", ru = LANG==="ru"; const esc=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
   const base = c.items || [];
@@ -3510,18 +3462,45 @@ function keyFactsBlock(key){
     + '</div>';
 }
 
-// Every page starts with a picture: the item marked "lead" in visuals.json, or the first one.
+// Every page starts with a picture: an explicit room lead override; else the room's first current rendering from
+// "Renders & Mockups"; else the item marked "lead" in visuals.json, or the first one. Field and reference photos stay in Reference Photos.
+const ROOM_LEAD_OVERRIDES = {
+  bathroom: {
+    img: "./documents/bathroom/owner-endorsed-concepts/2026-11-26_Unit4-Bathroom-RevR3-Locked-3Bay-Doorway-Reference-Render.jpg",
+    en: "Doorway view — 43\" white wainscot, pedestal sink, arched gold mirror, subway-tiled tub alcove, and glass screen",
+    es: "Vista desde la puerta — lambrín blanco de 43\", lavabo de pedestal, espejo dorado en arco, tina con azulejo blanco y mampara",
+    ru: "Вид от двери — белые панели 43\", раковина на пьедестале, арочное золотое зеркало, ниша ванны в белой плитке и стеклянный экран",
+    portrait: true
+  }
+};
+function roomHeroRender(key){
+  const crMap = (typeof U4_CONCEPT_RENDERS === "object" && U4_CONCEPT_RENDERS) ? U4_CONCEPT_RENDERS : {};
+  const list = Array.isArray(crMap[key]) ? crMap[key] : [];
+  return list.find(it => it && it.thumbUrl && !it.retired && !it.deferred) || null;
+}
 function leadPictureIndex(key){
+  if (ROOM_LEAD_OVERRIDES[key] || roomHeroRender(key)) return -1;
   const v = UNIFIED_VISUALS[key]; if (!v || !v.items || !v.items.length) return -1;
   return (typeof v.lead==="number" && v.items[v.lead]) ? v.lead : 0;
 }
 function leadPictureBlock(key){
-  const i = leadPictureIndex(key); if (i<0) return "";
-  const es = LANG==="es", ru = LANG==="ru"; const it = UNIFIED_VISUALS[key].items[i];
+  const es = LANG==="es", ru = LANG==="ru";
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const ov = ROOM_LEAD_OVERRIDES[key];
+  const hero = ov ? null : roomHeroRender(key);
+  if (hero) {
+    const hSrc = (ru && hero.thumbUrlRu) ? hero.thumbUrlRu : ((es && hero.thumbUrlEs) ? hero.thumbUrlEs : hero.thumbUrl);
+    const hCap = ru ? (hero.titleRu || hero.titleEn || "") : (es ? (hero.titleEs || hero.titleEn || "") : (hero.titleEn || ""));
+    // No visible caption: the same render is captioned in Renders & Mockups right below (alt text and the lightbox keep the title).
+    return '<figure class="u4-lead-pic u4-lead-pic--uncropped u4-lead-pic--render"><img src="'+esc(hSrc)+'" alt="'+esc(hCap)+'"></figure>';
+  }
+  const i = leadPictureIndex(key);
+  if (!ov && i<0) return "";
+  const it = ov || UNIFIED_VISUALS[key].items[i];
   const src = (ru && it.imgRu) ? it.imgRu : ((es && it.imgEs) ? it.imgEs : it.img);
   const cap = ru ? (it.ru || it.en) : (es ? it.es : it.en);
-  return '<figure class="u4-lead-pic'+(it.uncropped ? ' u4-lead-pic--uncropped' : '')+'"><img src="'+esc(src)+'" alt="'+esc(cap)+'"><figcaption>'+esc(cap)+'</figcaption></figure>';
+  const mod = (it.uncropped ? ' u4-lead-pic--uncropped' : '') + (it.portrait ? ' u4-lead-pic--portrait' : '');
+  return '<figure class="u4-lead-pic'+mod+'"><img src="'+esc(src)+'" alt="'+esc(cap)+'"><figcaption>'+esc(cap)+'</figcaption></figure>';
 }
 function u4GalEsc(s){ return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function u4GalOrigin(){
@@ -5059,7 +5038,7 @@ function ensureGalleryDelegation(){
     const leadImg = ev.target && ev.target.closest ? ev.target.closest(".u4-lead-pic img") : null;
     if (leadImg) {
       const fig = leadImg.closest(".u4-lead-pic");
-      const cap = fig && fig.querySelector("figcaption") ? fig.querySelector("figcaption").textContent : "";
+      const cap = fig && fig.querySelector("figcaption") ? fig.querySelector("figcaption").textContent : (leadImg.getAttribute("alt") || "");
       openGalleryLightbox([{ fullUrl: leadImg.currentSrc || leadImg.src, thumbUrl: leadImg.src, title: cap, note: "" }], 0, current ? pageLabel(current) : "");
       return;
     }
@@ -5202,9 +5181,6 @@ function getRoomSubsections(key){
   if (key === "hvac") {
     list.push({id:"sec-hvac-summary", en:"NEXT vs. Crew", es:"NEXT y cuadrilla", ru:"NEXT и бригада"});
   }
-  if (CHECKLISTS[key]) {
-    list.push({id:"sec-checklist", en:"Checklist", es:"Lista de trabajo", ru:"Чек-лист работ"});
-  }
   const pg = PAGES.find(x=>x.key===key);
   if (pg && pg.group==="Projects") {
     list.push({id:"sec-renders", en:"Renders & Mockups", es:"Renders y maquetas", ru:"Рендеры и макеты"});
@@ -5294,57 +5270,116 @@ document.addEventListener("toggle", function(ev){
     if (el.open) sessionStorage.removeItem(k); else sessionStorage.setItem(k, "0");
   } catch (e) {}
 }, true);
+const U4_PLAN_GROUP_RANK = { interactive: 0, guided: 1, builder: 2, reference: 3, other: 4 };
+function u4PlanGroupKind(gkey, sampleDoc){
+  const gk = String(gkey || "").toLowerCase();
+  if (gk.indexOf("interactive") >= 0) return "interactive";
+  if (gk.indexOf("guided") >= 0) return "guided";
+  if (gk.indexOf("builder") >= 0) return "builder";
+  if (gk.indexOf("reference") >= 0) return "reference";
+  if (sampleDoc && isInteractiveDoc(sampleDoc)) return "interactive";
+  return "other";
+}
+function u4PlanTypeIconSvg(kind){
+  if (kind === "interactive") {
+    // Interactive touch-sliders control widget icon
+    return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6.5" x2="17" y2="6.5"/><circle cx="12.5" cy="6.5" r="2.3" fill="currentColor"/><line x1="3" y1="13.5" x2="17" y2="13.5"/><circle cx="7.5" cy="13.5" r="2.3" fill="currentColor"/></svg>';
+  }
+  if (kind === "guided") {
+    // Step-by-step field crew checklist & route playbook icon
+    return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="2.5" width="13.6" height="15" rx="2.2"/><path d="M6.3 7.6l1.5 1.6 2.8-3"/><line x1="12.3" y1="7.5" x2="14.4" y2="7.5"/><path d="M6.3 12.6l1.5 1.6 2.8-3"/><line x1="12.3" y1="12.5" x2="14.4" y2="12.5"/></svg>';
+  }
+  if (kind === "builder") {
+    // Architect's drafting set-square & dimension ruler icon
+    return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3,16.8 3,3.2 16.8,16.8"/><polygon points="6.2,13.8 6.2,9.4 10.6,13.8"/><line x1="3" y1="7.5" x2="4.8" y2="7.5"/><line x1="3" y1="11.5" x2="4.8" y2="11.5"/><line x1="8.5" y1="16.8" x2="8.5" y2="15"/></svg>';
+  }
+  // Reference manual / spec sheet icon
+  return '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.2h5.2a2 2 0 0 1 2 2v10.3a1.6 1.6 0 0 0-1.6-1.6H3.5z"/><path d="M16.5 4.2h-5.2a2 2 0 0 0-2 2v10.3a1.6 1.6 0 0 1 1.6-1.6h5.6z"/></svg>';
+}
+function u4PlanGroupRoleLabel(kind){
+  const es = LANG === "es", ru = LANG === "ru";
+  if (kind === "interactive") return ru ? "Пошагово на экране" : (es ? "Paso a paso en pantalla" : "Tap-through tool");
+  if (kind === "guided") return ru ? "Пошаговый гид" : (es ? "Guía paso a paso" : "Field crew guide");
+  if (kind === "builder") return ru ? "Полные чертежи" : (es ? "Planos técnicos" : "Full trade reference");
+  if (kind === "reference") return ru ? "Инструкции" : (es ? "Manuales y fichas" : "Manuals & specs");
+  return "";
+}
+function u4PlanCardBadgeLabel(kind, d){
+  const es = LANG === "es", ru = LANG === "ru";
+  const pdfSuffix = isPdf(d) ? " · PDF" : "";
+  if (kind === "interactive") return t("interactiveBadge");
+  if (kind === "guided") return (ru ? "ПОШАГОВЫЙ" : (es ? "GUIADO" : "GUIDED")) + pdfSuffix;
+  if (kind === "builder") return (ru ? "РАБОЧИЙ" : (es ? "OBRA" : "BUILDER")) + pdfSuffix;
+  if (kind === "reference") return (ru ? "СПРАВКА" : (es ? "MANUAL" : "REFERENCE")) + pdfSuffix;
+  return String(docKind(d) || "").toUpperCase();
+}
+function u4SortDocsNewestFirst(list){
+  return (list || [])
+    .map((d, idx) => ({ d, idx, dt: String(docLabel(d).date || "") }))
+    .sort((a, b) => {
+      if (a.dt !== b.dt) {
+        if (!a.dt) return 1;
+        if (!b.dt) return -1;
+        return b.dt.localeCompare(a.dt);
+      }
+      return a.idx - b.idx;
+    })
+    .map(x => x.d);
+}
 function docsBlock(key){
   const all=DOCS[key]||[]; if(!all.length) return "";
   const active=all.filter(d=>!d.history && isDocVisibleInLang(d, all.filter(x=>!x.history), LANG));
-  const archived=all.filter(d=>d.history && isDocVisibleInLang(d, all.filter(x=>x.history), LANG));
+  const archived=u4SortDocsNewestFirst(all.filter(d=>d.history && isDocVisibleInLang(d, all.filter(x=>x.history), LANG)));
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const inPrevIds = new Set(PREVIEW_QUEUE.map(x=>x.id));
-  const roomPreviews = PREVIEW_QUEUE.filter(x => x.roomKey === key || active.some(d => d.id === x.id));
-  const prevStrip = roomPreviews.length
-    ? '<div class="u4-room-prev-strip"><span>'+esc(t("openPreviewsLbl"))+'</span> '
-      + roomPreviews.map(x => '<a href="#doc:'+esc(x.id)+'">'+esc(previewItemTitle(x.id))+'</a>').join(" · ")
-      + '</div>'
-    : "";
-  const rows=ds=>ds.map(d=>{
+  const rows=(ds, forcedKind)=>ds.map(d=>{
     const L=docLabel(d);
+    const kind = forcedKind || u4PlanGroupKind(d.groupEn || "", d);
     const dl = d.docLang || d.lang || "both";
-    const enOnlyBadge = (LANG!=="en" && dl==="en") ? ' <span class="k">'+esc(t("englishOnlyTag"))+'</span>' : '';
-    const inPrevTag = inPrevIds.has(d.id) ? ' <span class="u4-in-prev-tag">'+esc(t("inPreviews"))+'</span>' : '';
-    const isInt = isInteractiveDoc(d);
-    const baseAttr = isInt ? ' data-u4-plan-base="'+esc(hostedPlanPath(d))+'"' : '';
+    const enOnlyBadge = (LANG!=="en" && dl==="en") ? '<span class="u4-plan-date-pill">'+esc(t("englishOnlyTag"))+'</span>' : '';
+    const revBadge = d.review ? '<span class="u4-plan-date-pill">'+esc(t("awaitingReview"))+'</span>' : '';
+    const isInt = isInteractiveDoc(d) || kind === "interactive";
+    const baseAttr = isInteractiveDoc(d) ? ' data-u4-plan-base="'+esc(hostedPlanPath(d))+'"' : '';
     const dh = docHref(d);
     const isLocalDoc = isPdf(d) || isInt || dh.startsWith("#") || dh.startsWith("./wiki-docs/") || dh.startsWith("./plans/");
-    return '<li><a'+(isInt?' class="is-interactive"':'')+' href="'+dh+'"'+baseAttr+(isLocalDoc?'':' target="_blank" rel="noopener"')+'><span class="u4-doc-title">'+esc(L.t)+'</span>'+(isInt?interactivePillHtml():'')+'</a> <span class="k'+(isInt?' k-interactive':'')+'">'+docKind(d)+(L.date?' · '+niceDate(L.date):'')+'</span>'+(d.review?' <span class="k">'+esc(t("awaitingReview"))+'</span>':'')+enOnlyBadge+inPrevTag+'</li>';
+    const pillCls = "u4-plan-type-pill" + (isInt ? " u4-interactive-pill" : "");
+    const dateChip = L.date ? '<span class="u4-plan-date-pill" data-u4-plan-date="'+esc(L.date)+'">'+esc(niceDate(L.date))+'</span>' : '';
+    return '<li><a class="u4-plan-card is-kind-'+esc(kind)+(isInt?' is-interactive':'')+'" data-plan-kind="'+esc(kind)+'" href="'+dh+'"'+baseAttr+(isLocalDoc?'':' target="_blank" rel="noopener"')+'><span class="u4-plan-type-tile" data-u4-plan-icon="'+esc(kind)+'">'+u4PlanTypeIconSvg(kind)+'</span><span class="u4-doc-title">'+esc(L.t)+'</span><span class="u4-plan-meta"><span class="'+pillCls+'">'+esc(u4PlanCardBadgeLabel(kind, d))+'</span>'+dateChip+revBadge+enOnlyBadge+'</span></a></li>';
   }).join("");
   const hasGroups = active.some(d => d.groupEn || d.groupEs || d.groupRu);
   let activeHtml = "";
   if (hasGroups) {
-    const groups = [];
+    const byKey = new Map();
     active.forEach(d => {
       const gLbl = (LANG==="ru" && d.groupRu) ? d.groupRu : ((LANG==="es" && d.groupEs) ? d.groupEs : (d.groupEn || ""));
-      if (!groups.length || groups[groups.length - 1].label !== gLbl) groups.push({ label: gLbl, gkey: d.groupEn || gLbl, items: [d] });
-      else groups[groups.length - 1].items.push(d);
+      const gkey = d.groupEn || gLbl || "";
+      if (!byKey.has(gkey)) {
+        const kind = u4PlanGroupKind(gkey, d);
+        byKey.set(gkey, { label: gLbl, gkey: gkey, kind: kind, rank: U4_PLAN_GROUP_RANK[kind] ?? 4, order: byKey.size, items: [] });
+      }
+      byKey.get(gkey).items.push(d);
     });
-    // Each group is a native collapsible section, open by default; a section folded on this visit stays folded (sessionStorage, per room and group).
+    const groups = Array.from(byKey.values()).sort((a, b) => (a.rank - b.rank) || (a.order - b.order));
+    // Canonical order: Interactive Plans -> Guided Plans -> Builder Plans -> Reference; items inside each group sorted newest date first.
     activeHtml = groups.map(g => {
-      if (!g.label) return '<ul>'+rows(g.items)+'</ul>';
+      const sortedItems = u4SortDocsNewestFirst(g.items);
+      if (!g.label) return '<ul>'+rows(sortedItems, g.kind)+'</ul>';
       let folded = false;
       try { folded = sessionStorage.getItem(docGroupFoldKey(key, g.gkey)) === "0"; } catch (e) {}
-      return '<details class="u4-doc-group" data-room="'+esc(key)+'" data-group="'+esc(g.gkey)+'"'+(folded?'':' open')+'>'
-        + '<summary><span class="u4-doc-group-hd">'+esc(g.label)+' <span class="u4-doc-group-n">('+g.items.length+')</span></span></summary>'
-        + '<ul>'+rows(g.items)+'</ul></details>';
+      const roleTxt = u4PlanGroupRoleLabel(g.kind);
+      return '<details class="u4-doc-group is-kind-'+esc(g.kind)+'" data-room="'+esc(key)+'" data-group="'+esc(g.gkey)+'" data-plan-group-kind="'+esc(g.kind)+'"'+(folded?'':' open')+'>'
+        + '<summary><span class="u4-doc-group-lead"><span class="u4-doc-group-ico" data-u4-group-icon="'+esc(g.kind)+'">'+u4PlanTypeIconSvg(g.kind)+'</span><span class="u4-doc-group-hd">'+esc(g.label)+' <span class="u4-doc-group-n">('+sortedItems.length+')</span></span>'+(roleTxt?'<span class="u4-doc-group-role">'+esc(roleTxt)+'</span>':'')+'</span></summary>'
+        + '<ul>'+rows(sortedItems, g.kind)+'</ul></details>';
     }).join("");
   } else {
-    activeHtml = '<ul>'+rows(active)+'</ul>';
+    activeHtml = '<ul>'+rows(u4SortDocsNewestFirst(active))+'</ul>';
   }
   const history=archived.length?'<details><summary>'+esc(t("historyHeading"))+' ('+archived.length+')</summary><ul>'+rows(archived)+'</ul></details>':"";
-  return '<section class="docs" id="sec-docs"><h2>'+esc(t("documentsHeading"))+' ('+active.length+')</h2>'+prevStrip+activeHtml+history+'</section>';
+  return '<section class="docs" id="sec-docs"><h2>'+esc(t("documentsHeading"))+' ('+active.length+')</h2>'+activeHtml+history+'</section>';
 }
 
 function crewRoom(p, srcMd){
   const es = LANG==="es", ru = LANG==="ru"; const {secs} = crewSplit(srcMd);
-  const concept = secs.find(s=>/^(Concept|Concepto|Концепция)\b/i.test(s.h));
+  const concept = secs.find(s=>/^(?:(?:Concept|Concepto)\b|Концепция(?=$|[\s:—–-]))/i.test(s.h));
   const rest = secs.filter(s=>s!==concept && s.h);
   const label = pageLabel(p);
   let h = "";
@@ -5491,6 +5526,13 @@ function appendRailRoomNode(p, isChildSubpage){
     subBox.className = "subdocs" + (isChildSubpage ? " is-child-subdocs" : "");
     subBox.dataset.for = p.key;
     subBox.hidden = true;
+    // Every open group starts with an Overview link to the room page itself (on mobile the room name toggles the group).
+    const ov = document.createElement("a");
+    ov.className = "sub subsec-link u4-rail-room-overview";
+    ov.href = "#" + p.key;
+    ov.dataset.room = p.key;
+    ov.textContent = "· " + (ru ? "Обзор" : (es ? "Resumen" : "Overview"));
+    subBox.appendChild(ov);
     subsecs.forEach(s => {
       const sa = document.createElement("a");
       sa.className = "sub subsec-link";
@@ -5520,42 +5562,7 @@ function renderNav(){
     const o=document.createElement("option"); o.value=p.key; o.textContent=pageLabel(p); jump.appendChild(o);
   });
 
-  // 2. Previews section (only shown when at least 1 PDF preview is open)
-  if (PREVIEW_QUEUE.length) {
-    const prevHead = document.createElement("div");
-    prevHead.className = "grp rail-prev-head";
-    prevHead.innerHTML = '<span>'+t("grpPreviews")+' ('+PREVIEW_QUEUE.length+')</span>'
-      + '<button type="button" class="rail-prev-clear" data-clear-previews="1">'+t("clearAll")+'</button>';
-    rail.appendChild(prevHead);
-    PREVIEW_QUEUE.forEach(item => {
-      const row = document.createElement("div");
-      row.className = "rail-prev-row";
-      const lbl = previewItemTitle(item.id);
-      const a = document.createElement("a");
-      a.className = "rail-prev-link";
-      a.href = "#doc:" + item.id + (item.page ? ":p" + item.page : "");
-      a.dataset.doc = item.id;
-      a.title = lbl;
-      a.setAttribute("aria-current", activeDocId===item.id ? "page" : "false");
-      a.innerHTML = '<span class="rail-doc-label">📄 '+lbl.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</span>';
-      const rm = document.createElement("button");
-      rm.type = "button";
-      rm.className = "rail-prev-rm";
-      rm.dataset.rmPreview = item.id;
-      rm.setAttribute("aria-label", "Remove " + lbl);
-      rm.textContent = "×";
-      row.appendChild(a);
-      row.appendChild(rm);
-      rail.appendChild(row);
-
-      const po = document.createElement("option");
-      po.value = "doc:" + item.id;
-      po.textContent = "📄 " + lbl;
-      jump.appendChild(po);
-    });
-  }
-
-  // 3. Projects (Rooms & Subrooms with full nested subcategories & Documents!)
+  // 2. Projects (Rooms & Subrooms with full nested subcategories & Documents!)
   const projGrp = document.createElement("div"); projGrp.className="grp"; projGrp.textContent=groupLabel("Projects"); rail.appendChild(projGrp);
   const activeKey = (current && current.key) || subActive || "home";
   PAGES.filter(p=>p.group==="Projects" && !p.parent).forEach(p=>{
@@ -5619,6 +5626,17 @@ function syncSubs(activeKey, activeSecId){
     if (a) a.setAttribute("aria-expanded", open ? "true" : "false");
     const btn=document.querySelector('nav.rail button.rail-toggle[data-toggle-for="'+k+'"]');
     if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  // Nested rooms (e.g. HVAC > Attic Access) are hidden on mobile while their parent group is closed.
+  document.querySelectorAll("nav.rail .rail-item-row.is-child-row").forEach(row=>{
+    const ca = row.querySelector("a[data-key]");
+    if (!ca || !ca.dataset.parentKey) return;
+    const pk = ca.dataset.parentKey, ck = ca.dataset.key;
+    const pBox = document.querySelector('nav.rail .subdocs[data-for="'+pk+'"]');
+    const parentOpen = (pBox ? !pBox.hidden : true) || ck===subActive;
+    row.classList.toggle("u4-parent-closed", !parentOpen);
+    const cBox = document.querySelector('nav.rail .subdocs[data-for="'+ck+'"]');
+    if (cBox) cBox.classList.toggle("u4-parent-closed", !parentOpen);
   });
   document.querySelectorAll("nav.rail a.subsec-link").forEach(a=>{
     const match = (a.dataset.room===subActive && subActiveSec && a.dataset.sec===subActiveSec);
@@ -5938,13 +5956,10 @@ function show(key){
       }
     }
     const hit=DOC_BY_ID[id]; const d=hit?hit.d:{title:"Document",id:id,path:""}; const L=docLabel(d);
-    const prevHit=PREVIEW_QUEUE.find(x=>x && x.id===id);
     const docOwnRoom=(hit?PAGES.find(x=>x.key===hit.key):null);
     const fromRoom=(current && current.group==="Projects" && current.key && !String(current.key).startsWith("doc:")) ? PAGES.find(x=>x.key===current.key) : null;
     const fromRoomListsDoc=Boolean(fromRoom && (DOCS[fromRoom.key]||[]).some(x=>x && x.id===id));
-    const prevRoom=(prevHit && prevHit.roomKey) ? PAGES.find(x=>x.key===prevHit.roomKey) : null;
-    const parent=fromRoomListsDoc ? fromRoom : (prevRoom || docOwnRoom || fromRoom);
-    addToPreviews(id, parent ? parent.key : "home", targetPage);
+    const parent=fromRoomListsDoc ? fromRoom : (docOwnRoom || fromRoom);
     renderNav();
     document.getElementById("field").hidden=true;
     const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -5963,7 +5978,7 @@ function show(key){
       targetPage: targetPage || 0
     };
     const directPdfHref = PDF_BLOBS[id] ? String(PDF_BLOBS[id]) : "";
-    const directPdfLbl = LANG === "ru" ? "🖨️ Открыть / Печать PDF ↗" : (LANG === "es" ? "🖨️ Imprimir / Abrir PDF ↗" : "🖨️ Print / Open Static PDF ↗");
+    const directPdfLbl = LANG === "ru" ? "🖨️ Печать" : (LANG === "es" ? "🖨️ Imprimir" : "🖨️ Print");
     const directPdfBtn = directPdfHref
       ? '<a class="btn primary u4-direct-pdf-btn" data-direct-pdf="1" href="' + esc(directPdfHref) + '" target="_blank" rel="noopener">' + esc(directPdfLbl) + '</a>'
       : '';
@@ -6188,10 +6203,12 @@ rail.addEventListener("click",e=>{
     else setDesktopRail(false);
     return;
   }
-  const rm = e.target.closest && e.target.closest("[data-rm-preview]");
-  if (rm) { e.preventDefault(); e.stopPropagation(); removeFromPreviews(rm.dataset.rmPreview); return; }
-  const clr = e.target.closest && e.target.closest("[data-clear-previews]");
-  if (clr) { e.preventDefault(); e.stopPropagation(); clearAllPreviews(); return; }
+  // Mobile menu: a tap anywhere on a room row that has a group toggles the group and keeps the menu open.
+  if (window.innerWidth <= 760 && !e.defaultPrevented) {
+    const grpRow = e.target.closest(".rail-item-row");
+    const grpTog = grpRow && grpRow.querySelector(".rail-toggle");
+    if (grpTog) { e.preventDefault(); grpTog.click(); return; }
+  }
   const a=e.target.closest("a");
   if(!a || e.defaultPrevented) return;
   const href = a.getAttribute("href") || "";
@@ -13123,18 +13140,18 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
   "use strict";
 
   var SIDEBAR_PLANS = [
-    { id: "kitchen-electrical", en: "Kitchen Electrical", es: "Cocina: Eléctrico", ru: "Кухня: Электрика", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./wiki-pdfs/2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_EN.pdf", pdfEs: "./wiki-pdfs/2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_ES.pdf" },
-    { id: "kitchen-floor-plan", en: "Kitchen Floor Plan", es: "Cocina: Planta", ru: "Кухня: План этажа", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/kitchen/2026-11-30_U4_Kitchen_Floor-and-Cabinet-Plan_RevR4_EN.pdf", pdfEs: "./documents/kitchen/2026-11-30_U4_Kitchen_Floor-and-Cabinet-Plan_RevR4_ES.pdf" },
-    { id: "kitchen-west-ks4", en: "Range & Hood Wall", es: "Estufa y Campana", ru: "Плита и вытяжка", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/kitchen/2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_EN.pdf", pdfEs: "./documents/kitchen/2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_ES.pdf" },
-    { id: "kitchen-hood-exhaust", en: "Hood Vent & Roof Exit", es: "Ducto Campana y Azotea", ru: "Вытяжка и крыша", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./plans/kitchen-hood-exhaust/guided-en.pdf", pdfEs: "./plans/kitchen-hood-exhaust/guided-en.pdf" },
-    { id: "bathroom-tile", en: "Bathroom Tile & Niches", es: "Baño: Azulejo", ru: "Ванная: Плитка", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/bathroom/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_EN.pdf", pdfEs: "./documents/bathroom/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_ES.pdf" },
-    { id: "bathroom-wainscot", en: "Bathroom 43\" Wainscot", es: "Baño: Lambrín 43\"", ru: "Ванная: Панели 43\"", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/bathroom/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_EN.pdf", pdfEs: "./documents/bathroom/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_ES.pdf" },
-    { id: "bathroom-electrical", en: "Bathroom Electrical (#13)", es: "Baño: Eléctrico (#13)", ru: "Ванная: Электрика (#13)", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/bathroom/2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_EN.pdf", pdfEs: "./documents/bathroom/2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_ES.pdf" },
-    { id: "dining-subpanel", en: "Subpanel (20-Space)", es: "Subtablero", ru: "Щиток столовой", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./wiki-pdfs/2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_EN.pdf", pdfEs: "./wiki-pdfs/2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_ES.pdf" },
-    { id: "attic-hatch", en: "Attic Hatch & Walkway", es: "Escotilla y Pasillo", ru: "Люк и мостки", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/attic/2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_EN.pdf", pdfEs: "./documents/attic/2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_ES.pdf" },
-    { id: "hvac-layout", en: "Heating & Ducts", es: "Calefactor y Ductos", ru: "Печь и воздуховоды", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/hvac/2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_EN.pdf", pdfEs: "./documents/hvac/2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_ES.pdf" },
-    { id: "murphy-door", en: "Murphy Bookcase Door", es: "Puerta Murphy", ru: "Шкаф-дверь Murphy", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/laundry/2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_EN.pdf", pdfEs: "./documents/laundry/2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_ES.pdf" }
-  ];
+    { id: "kitchen-hood-exhaust", date: "2026-12-10", en: "Hood Vent & Roof Exit", es: "Ducto Campana y Azotea", ru: "Вытяжка и крыша", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./plans/kitchen-hood-exhaust/guided-en.pdf", pdfEs: "./plans/kitchen-hood-exhaust/guided-en.pdf" },
+    { id: "kitchen-west-ks4", date: "2026-12-10", en: "Range & Hood Wall", es: "Estufa y Campana", ru: "Плита и вытяжка", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/kitchen/2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_EN.pdf", pdfEs: "./documents/kitchen/2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_ES.pdf" },
+    { id: "kitchen-electrical", date: "2026-12-09", en: "Kitchen Electrical", es: "Cocina: Eléctrico", ru: "Кухня: Электрика", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./wiki-pdfs/2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_EN.pdf", pdfEs: "./wiki-pdfs/2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_ES.pdf" },
+    { id: "dining-subpanel", date: "2026-12-09", en: "Subpanel (20-Space)", es: "Subtablero", ru: "Щиток столовой", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./wiki-pdfs/2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_EN.pdf", pdfEs: "./wiki-pdfs/2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_ES.pdf" },
+    { id: "bathroom-electrical", date: "2026-12-08", en: "Bathroom Electrical (#13)", es: "Baño: Eléctrico (#13)", ru: "Ванная: Электрика (#13)", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/bathroom/2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_EN.pdf", pdfEs: "./documents/bathroom/2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_ES.pdf" },
+    { id: "attic-hatch", date: "2026-12-04", en: "Attic Hatch & Walkway", es: "Escotilla y Pasillo", ru: "Люк и мостки", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/attic/2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_EN.pdf", pdfEs: "./documents/attic/2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_ES.pdf" },
+    { id: "bathroom-wainscot", date: "2026-12-02", en: "Bathroom 43\" Wainscot", es: "Baño: Lambrín 43\"", ru: "Ванная: Панели 43\"", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/bathroom/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_EN.pdf", pdfEs: "./documents/bathroom/2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_ES.pdf" },
+    { id: "bathroom-tile", date: "2026-12-02", en: "Bathroom Tile & Niches", es: "Baño: Azulejo", ru: "Ванная: Плитка", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/bathroom/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_EN.pdf", pdfEs: "./documents/bathroom/2026-11-29_U4_Bathroom_Tile-Plan_RevR4_ES.pdf" },
+    { id: "kitchen-floor-plan", date: "2026-11-30", en: "Kitchen Floor Plan", es: "Cocina: Planta", ru: "Кухня: План этажа", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/kitchen/2026-11-30_U4_Kitchen_Floor-and-Cabinet-Plan_RevR4_EN.pdf", pdfEs: "./documents/kitchen/2026-11-30_U4_Kitchen_Floor-and-Cabinet-Plan_RevR4_ES.pdf" },
+    { id: "hvac-layout", date: "2026-11-30", en: "Heating & Ducts", es: "Calefactor y Ductos", ru: "Печь и воздуховоды", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/hvac/2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_EN.pdf", pdfEs: "./documents/hvac/2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_ES.pdf" },
+    { id: "murphy-door", date: "2026-11-30", en: "Murphy Bookcase Door", es: "Puerta Murphy", ru: "Шкаф-дверь Murphy", tagEn: "→", tagEs: "→", tagRu: "→", pdfEn: "./documents/laundry/2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_EN.pdf", pdfEs: "./documents/laundry/2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_ES.pdf" }
+  ].sort(function(a, b){ return String(b.date || "").localeCompare(String(a.date || "")); });
 
   function getLang() {
     var hl = (document.documentElement.getAttribute("lang") || "").toLowerCase();
@@ -13221,9 +13238,12 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
         SIDEBAR_PLANS.map(function (p) {
           var pdfHref = es ? p.pdfEs : p.pdfEn;
           var pdfTitle = ru ? "Открыть статический PDF для печати" : (es ? "Abrir / Imprimir PDF estático" : "Open / Print Static Plan PDF");
+          var pdfShortLbl = ru ? "Печать" : (es ? "Imprimir" : "Print");
+          var shortDt = (typeof niceDate === "function" && p.date) ? niceDate(p.date) : "";
+          var intSvg = (typeof u4PlanTypeIconSvg === "function") ? u4PlanTypeIconSvg("interactive") : "";
           return '<span class="u4-home-plan-pair">' +
-            '<a class="u4-home-plan-chip" href="#plan:' + p.id + '"><span>' + (ru ? (p.ru || p.en) : (es ? p.es : p.en)) + '</span><span>&rarr;</span></a>' +
-            '<a class="u4-home-plan-pdf" data-direct-pdf="1" href="' + pdfHref + '" target="_blank" rel="noopener" title="' + pdfTitle + '">&#128424; PDF &nearr;</a>' +
+            '<a class="u4-home-plan-chip" data-u4-plan-date="' + (p.date || "") + '" href="#plan:' + p.id + '"><span class="u4-home-plan-chip-main"><span class="u4-home-plan-chip-ico">' + intSvg + '</span><span>' + (ru ? (p.ru || p.en) : (es ? p.es : p.en)) + '</span></span>' + (shortDt ? '<span class="u4-home-plan-chip-date">' + shortDt + '</span>' : '<span>&rarr;</span>') + '</a>' +
+            '<a class="u4-home-plan-pdf" data-direct-pdf="1" href="' + pdfHref + '" target="_blank" rel="noopener" title="' + pdfTitle + '">&#128424; ' + pdfShortLbl + '</a>' +
           '</span>';
         }).join("") +
       "</div>";

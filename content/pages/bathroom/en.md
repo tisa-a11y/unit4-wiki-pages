@@ -4,33 +4,33 @@
   <a class="u4-plan-launch-card is-primary" href="#plan:bathroom-wainscot">
     <span class="u4-plan-launch-kicker">1. Carpentry, Door &amp; Wainscot Guide</span>
     <strong class="u4-plan-launch-title">Bathroom 43&quot; Wainscot, Outward Door &amp; Casing Plan</strong>
-    <span class="u4-plan-launch-desc">28&quot; outward door (West hinges, East knob), 1-5/8&quot; toilet furring, solid pine 1&times;6 window casing &amp; 18-stick 3-bay cut map.</span>
+    <span class="u4-plan-launch-desc">28&quot; outward door (West hinges, East knob), toilet-wall furring, solid pine 1&times;6 window casing &amp; 3-bay wainscot layout.</span>
     <span class="u4-plan-launch-cta">Open Wainscot &amp; Prep Plan &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:bathroom-electrical">
     <span class="u4-plan-launch-kicker">2. Electrical Rough-In Guide &middot; Circuit #13</span>
-    <strong class="u4-plan-launch-title">Bathroom Electrical Plan (100% Yellow 12/2)</strong>
-    <span class="u4-plan-launch-desc">Wall-by-wall 7-box rough-in: JB-BATH, BFAN on V1 GFCI LOAD, East-pier 2-gang switch (1 = ceiling, 2 = sconces) &amp; T1 bidet leg.</span>
+    <strong class="u4-plan-launch-title">Bathroom Electrical Plan (Yellow 12/2)</strong>
+    <span class="u4-plan-launch-desc">Wall-by-wall bathroom rough-in: over-tub sensor fan on vanity GFCI protection, East-pier 2-gang switch (ceiling &amp; sconces) &amp; bidet outlet.</span>
     <span class="u4-plan-launch-cta">Open Bathroom Electrical Plan &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:bathroom-tile">
     <span class="u4-plan-launch-kicker">3. Tile, Bullnose &amp; Niches Guide</span>
     <strong class="u4-plan-launch-title">Bathroom Floor Grout, Niches &amp; 3&times;6 Wall Tile Plan</strong>
-    <span class="u4-plan-launch-desc">Warm Gray floor grout, 2&times; 24&quot;&times;48&quot; porcelain niche cuts, Ice White 3&times;6 wet walls to 93-1/4&quot; &amp; 46 straight 2&quot;&times;6&quot; bullnose + 2 C1 corners (zero metal).</span>
+    <span class="u4-plan-launch-desc">Warm Gray floor grout, custom porcelain niche surrounds, Ice White 3&times;6 wet walls &amp; ceramic bullnose edges with zero metal trim.</span>
     <span class="u4-plan-launch-cta">Open Bathroom Tile Plan &rarr;</span>
   </a>
 </div>
 
 ## Concept
-Calacatta Gem 12"×24" matte floor with Warm Gray grout, American Olean Ice White 3"×6" wet-zone tile to 93-1/4" AFF (zero metal trim), and 3-bay 43" beaded wainscot. Champagne Bronze and Baroque Gold fixtures pair with a 28" outward-swing hallway door (West hinges, East knob beside the 2-gang switch).
+A bright Edwardian bathroom pairing crisp white surfaces with warm brass and gold accents: through the outward-swing door, the pedestal sink sits left, the toilet right, and the soaking tub spans the back wall. Glossy white subway tile wraps the tub alcove beside painted solid-pine wainscoting, tall pine baseboards, and matte Calacatta floor tile.
 
-## Room, Outward Door & Locked Fixtures
-- **Room & Outward Door:** 72-1/8" × 82-1/8" (69-5/16" tub back wall; 121-1/2" ceiling). Pocket door is retired — frame a solid South stud wall for a 28" × 1-3/8" outward hallway door with West hinges and East knob beside the East-pier 2-gang switch (16-5/16" West of SE, 48" AFF).
-- **West Vanity Wall (22-3/4" Centerline):** Surface-mounted Ebern 16"×24" Baroque Gold mirror cabinet (50"–73.6" AFF on 2×6 wood blocking), twin AllModern Evelien 16"×5" sconces (7-1/2" and 38" from SW, 65" AFF), 24"×18" pedestal sink, and V1 20A GFCI at 48" AFF.
-- **Tub, Shower, Glass & 10" Toilet:** Kohler 66"×32" tub (22" rim) + Delta Arcadia valve/trim + Halo 34"×58.25" brass hinged glass screen; DeerValley 10" rough-in toilet on 1-5/8" furred East wall (reduces ~12" rough-in down to 10" finished) with T1 bidet GFCI at 13" AFF.
+## Design Layout & Fixtures
+- **Entry & Room Layout:** The retired pocket door is replaced by a framed South wall with a 28-inch outward-swing hallway door (West hinges, East knob) opening cleanly between the left vanity wall and right toilet wall.
+- **West Vanity Wall:** Tisa's pedestal sink centers beneath a surface-mounted 16-by-24-inch arched gold medicine cabinet flanked by vertical satin brass sconces, with a dedicated vanity GFCI outlet alongside.
+- **Tub Alcove & East Toilet Wall:** Drop-in soaking tub with marble deck surround, Champagne Bronze shower trim, frosted window, and hinged brass glass screen on the back wall; skirted 10-inch rough-in toilet and bidet GFCI outlet on the furred East wall.
 
-## Focused Per-Trade Sequence & Active Prerequisites
-- **Window, Solid Pine Casing & Staged Drywall:** Replace the frosted tub-end window and install solid primed pine 1×6 casing + 43" sill tied into waterproofing before wall tile (zero MDF; zero tile inside casing zone). Verify staged 1/2" Mold Guard drywall sheets indoors and close zero walls until the rough-in checks pass (photos requested).
-- **Zero-Metal 3×6 Wall Tile & Custom Niches:** After the window casing and tub-to-wall waterproofing checks pass (photos requested), grout the 12×24 floor (#93 Warm Gray), set 3×6 tile to 93-1/4" AFF with 46 glossy 2"×6" bullnose pieces (42 uncut + 4 spares) + 2 pcs 2"×2" C1 corner, and cut 2× 24"×48" porcelain slabs for both niches.
-- **18-Stick 43" 3-Bay Wainscot:** Hold saw cuts until 3 blue-tape wall checks pass. Assemble 8 portrait bays (West 45-1/2" = 3, East 47-1/8" = 3, South East pier 32-5/8" = 2) on 1/8" floor shims with 2 coats of oil or shellac primer on every cut end.
-- **Circuit #13 (Subpanel · 20A Yellow 12/2):** Standard 20A Eaton breaker feeding 100% Yellow 12/2 via Attic JB-BATH: V1 LINE at 48" AFF with V1 LOAD protecting over-tub sensor fan BFAN (12-1/2" E × 15" S); T1 LINE-only; East-pier BSW Gang 1 = ceiling light BLT and Gang 2 = vanity sconces (lights stay 100% off GFCI LOAD).
+## Per-Trade Craft & Sequence Notes
+- **Window, Solid Pine Casing & Waterproofing:** Replace the frosted tub-end window and install pre-sealed solid primed pine 1×6 casing and wood sill tied into two full coats of wet-area waterproofing before wall tile (zero MDF and zero wall tile inside the casing zone).
+- **Subway Tile & Porcelain Niches:** Grout the 12×24 Calacatta matte floor in Warm Gray, then set glossy white 3×6 subway tile around the tub alcove with ceramic surface bullnose edges and custom-cut white porcelain niche slabs (no metal edge trim anywhere).
+- **Solid-Pine Wainscoting & Tall Baseboards:** After three on-site blue-tape span checks pass, build the 43-inch portrait-bay beaded wainscoting and 9-1/2-inch primed solid pine baseboards on 1/8-inch floor shims with every cut end sealed twice before installation and zero crown molding.
+- **Lighting, Fan & Bathroom Power:** Dedicated 20-amp bathroom circuit in Yellow 12/2 from the Dining Subpanel feeds the vanity and bidet GFCI outlets, protects the automatic over-tub exhaust fan, and wires two non-dimming wall switches by the door (one for the ceiling light, one for the sconces).

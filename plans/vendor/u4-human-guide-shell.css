@@ -2926,6 +2926,21 @@ button#u4hRefreshBtn.u4h-btn:hover {
   margin-top: 10px !important;
   margin-bottom: 0 !important;
 }
+/* Notes moved below the steps with `order` still come first in the DOM, so Chrome's scroll
+   anchoring picked them as the anchor and scrolled the page when a section above them opened.
+   Keep them out of anchor selection so a tapped section header stays under the finger. */
+.u4h-hold-strip,
+.u4g-hold-strip,
+#u4hHoldStrip,
+#u4gHoldStrip,
+#keUpdateLine,
+.ke-update-line,
+.u4-plan-facts,
+#u4PlanFacts,
+#u4hBody > .u4h-datum-strip,
+#u4hBody > .u4h-datum-bar {
+  overflow-anchor: none;
+}
 
 @media (max-width: 760px) {
   .u4h-topbar {
