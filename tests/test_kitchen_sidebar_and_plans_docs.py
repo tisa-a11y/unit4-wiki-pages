@@ -269,6 +269,40 @@ class KitchenSidebarAndPlansDocsTests(unittest.IsolatedAsyncioTestCase):
         finally:
             await ctx.close()
 
+    async def test_top_previews_bar_removed_across_viewports(self):
+        for rel in ("src/template.html", "index.html"):
+            src = (ROOT / rel).read_text(encoding="utf-8")
+            for removed_token in ("u4PreviewTabs", "u4-preview-tabs", "u4-ptab", "previewTabsHtml", "previewTabsLbl"):
+                self.assertFalse(removed_token in src, f"{removed_token} must be removed from {rel}")
+
+        for vp_name, vp in (("desktop", {"width": 1440, "height": 900}), ("mobile", {"width": 390, "height": 844})):
+            ctx = await self.browser.new_context(viewport=vp)
+            page = await ctx.new_page()
+            errors: list[str] = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            try:
+                await page.goto(f"{self.base_url}/?lang=en#kitchen")
+                await page.wait_for_timeout(100)
+                await page.goto(f"{self.base_url}/?lang=en#doc:2026-12-08_U4_Kitchen-Electrical_Builder-Plan_R14_EN")
+                await page.wait_for_selector("#doc .viewer", state="visible", timeout=10000)
+                await page.goto(f"{self.base_url}/?lang=en#doc:2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_EN")
+                await page.wait_for_selector("#doc .viewer", state="visible", timeout=10000)
+                state = await page.evaluate(
+                    """() => ({
+                        topPreviewBars: document.querySelectorAll('#u4PreviewTabs, .u4-preview-tabs, .u4-ptab').length,
+                        railPreviewRows: document.querySelectorAll('nav#rail .rail-prev-row').length,
+                        firstViewerChildClass: (document.querySelector('#doc .viewer') && document.querySelector('#doc .viewer').firstElementChild)
+                            ? document.querySelector('#doc .viewer').firstElementChild.className
+                            : '',
+                    })"""
+                )
+                self.assertEqual(state["topPreviewBars"], 0, f"[{vp_name}] Top Previews bar must be removed: {state}")
+                self.assertGreaterEqual(state["railPreviewRows"], 2, f"[{vp_name}] Sidebar Previews must remain intact: {state}")
+                self.assertEqual(state["firstViewerChildClass"], "vbar", f"[{vp_name}] .viewer must open directly with .vbar: {state}")
+                self.assertEqual(errors, [], f"[{vp_name}] Unexpected page errors: {errors}")
+            finally:
+                await ctx.close()
+
 
 if __name__ == "__main__":
     unittest.main()
