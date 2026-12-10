@@ -1320,6 +1320,7 @@ html body .u4-lead-pic--uncropped img{max-height:none;height:auto;object-fit:con
 html body .u4-lead-pic--render img{width:auto;max-width:100%;max-height:520px}
 html body .u4-lead-pic--portrait img{width:auto;max-width:min(100%,420px);max-height:560px;height:auto;object-fit:contain}
 html body .u4-lead-pic figcaption{font-size:13.5px;color:var(--muted);margin-top:5px}
+@media (max-width:760px){html body .u4-lead-pic img,html body .u4-lead-pic--render img,html body .u4-lead-pic--portrait img{width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain}}
 /* 2026-11-20 (Tisa): menu bar stays as built; no page drop-down beside it; Home sections tied by a side line */
 html body .mobile select#jump{display:none!important}
 html body .u4-home-menu{display:none!important}
@@ -1396,7 +1397,6 @@ a.u4-inline-interactive:hover{text-decoration:underline}
 .u4-photo-strip{min-width:0;max-width:100%}
 .u4-strip-nav{display:none}
 @media (max-width:640px){
-  html body .u4-lead-pic img{width:100%;height:auto;max-height:none;object-fit:contain}
   html body .u4-lead-pic--portrait img{width:100%;max-width:100%;max-height:none;height:auto;object-fit:contain}
   .u4-gal-sec{min-width:0;max-width:100%;overflow:hidden;padding:12px}
   .u4-photo-strip .u4-strip-track{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;margin-top:8px;padding-bottom:2px}
