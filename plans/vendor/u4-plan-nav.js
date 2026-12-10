@@ -821,7 +821,7 @@
       ? (ru ? "Включить светлую тему" : (es ? "Cambiar a modo claro" : "Switch to light mode"))
       : (ru ? "Включить тёмную тему" : (es ? "Cambiar a modo oscuro" : "Switch to dark mode"));
     var pdfAria = ru ? "Открыть статический PDF плана для печати" : (es ? "Abrir plano PDF estático para imprimir" : "Open printable static plan PDF");
-    var pdfBtnLbl = ru ? "Печать PDF" : (es ? "Imprimir PDF" : "Print PDF");
+    var pdfBtnLbl = ru ? "Печать" : (es ? "Imprimir" : "Print");
     var staticPdfHref = getStaticPdfUrl(state.planId, state.lang);
     var refreshAria = ru ? "Обновить живые данные плана" : (es ? "Actualizar datos en vivo del plano" : "Refresh live plan data & measurements");
 
@@ -1561,13 +1561,8 @@
       var pdfPair = getStaticPdfPair(state.planId);
       var primaryPdf = es ? pdfPair.es : pdfPair.en;
       var secondaryPdf = es ? pdfPair.en : pdfPair.es;
-      var primaryPdfLbl = ru
-        ? "Открыть / Печать PDF (EN) ↗"
-        : (es ? "Imprimir Plano PDF (ES) ↗" : "Open / Print Plan PDF (EN) ↗");
-      var secondaryPdfLbl = es ? "EN PDF ↗" : "ES PDF ↗";
-      var staticGroupLbl = ru
-        ? "Статический план для печати:"
-        : (es ? "Plano estático imprimible:" : "Printable Static Plan:");
+      var printWord = ru ? "Печать" : (es ? "Imprimir" : "Print");
+      var secondaryPdfLbl = es ? "EN" : "ES";
 
       for (var rIdx = 0; rIdx < roots.length; rIdx++) {
         var tl = roots[rIdx];
@@ -1639,8 +1634,7 @@
         if (pdfGrp) {
           var primaryHref = primaryPdf || pdfPair.en || "";
           pdfGrp.innerHTML =
-            '<span class="u4h-inline-pdf-lbl">&#128424; ' + esc(staticGroupLbl) + "</span>" +
-            (primaryHref ? '<a class="u4h-inline-pdf-btn is-primary" href="' + esc(primaryHref) + '" target="_blank" rel="noopener">' + esc(primaryPdfLbl) + "</a>" : "") +
+            (primaryHref ? '<a class="u4h-inline-pdf-btn is-primary" href="' + esc(primaryHref) + '" target="_blank" rel="noopener">&#128424; ' + esc(printWord) + "</a>" : "") +
             (secondaryPdf ? '<a class="u4h-inline-pdf-btn" href="' + esc(secondaryPdf) + '" target="_blank" rel="noopener">' + esc(secondaryPdfLbl) + "</a>" : "");
         }
 
