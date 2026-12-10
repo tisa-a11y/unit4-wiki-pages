@@ -5,6 +5,11 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-09 — Push gates pass the project root to the accounting airlock
+- **What:** `tools/pre_push_gate.py` and `tools/fast_preflight.py` add `--project-root <Unit 4 root> --require-project-values` to each `validate-airlock` call when the installed `renovation_accounting.py` supports it (checked with `--help`); with an older installed script nothing changes. No plan, page or data file changed.
+- **Why:** master-library PR 175 moves the restricted Drive IDs, the retired code and the timesheet title out of the skill into the project's `work-control/project-context/unit4-context-overlay.json` (`skill_script_values`); without the root the airlock would skip those checks. Tisa 2026-12-08: skills hold ways of working only.
+- **Bead:** none (companion to master-library PR 175). **SHA:** the commit that contains this entry.
+
 ## 2026-12-09 — Remove Interactive Plans from side panel, declutter plan top, and add horizontal swipe page navigation (`[RUL-20261209-01, -02, -03]`, Bead `unit4-f9t`)
 - **What:**
   1. **Side panel decluttered (`src/template.html`, `index.html`, `plans/vendor/u4-plan-nav.js`):** Removed the 10-row `#u4-rail-plans-grp` `"INTERACTIVE PLANS"` block (and its re-injecting `MutationObserver`) plus `.rail-doc-link.is-interactive` rows inside `nav#rail` room subtrees (defaulting room `Documents (N)` sub-lists collapsed), and removed the duplicate `"Interactive Plans"` group from `#u4hStandaloneRail`, leaving a calm `OVERVIEW` + `PROJECTS` side panel while keeping interactive plans organized on `#home` (`#u4-home-plans-strip`), room pages, and `<select id="jump">`.
