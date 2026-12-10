@@ -45,7 +45,7 @@ Field (crew, inside printed limits): each of the ten outlet stations (OPEN ____�
 ## 6. Checks (this save point)
 
 - `python3 tools/check_print_sheets.py diy-en.html`: PASS (0). `builder-en.html`: 16 findings, all code section numbers read as decimals (CEC 210.12, 314.16 and the like); Builder code citations are required.
-- `python3 tools/fast_preflight.py`: ok after `python3 tools/build.py`.
+- `python3 tools/fast_preflight.py`: ok after `python3 tools/build.py`. Usability gate (scratch baselines): 13 of 13 PASS. Touched unit suites OK (one flaky swipe test passed on rerun). Interactive completeness: ok for bathroom, whole-unit, dining-subpanel.
 - Every page of both PDFs rendered and read: `/private/tmp/claude-501/s/140628734046/scratchpad/wu-r13/final/`.
 - Phone 390×844, Guided (screens · words incl. drawing labels · controls), targets: part and step pages 2 screens and 220 words; decision, check and owner pages 1 1/2 screens and 260 words; 0 controls on every sheet; 0 px sideways overflow.
   Part 0: 1.39·201·0, 1.43·181·0, 1.16·131·0. Part 1: 1.76·193·0, call 1.19·257·0, 0.79·125·0, 0.95·137·0. Part 2: 1.75·172·0, call 1.00·212·0, 0.84·110·0. Part 3: 1.64·186·0, 0.99·142·0, 1.07·115·0, 0.92·123·0. Part 4: 1.47·161·0. Part 5: 1.53·178·0, 0.93·142·0. Part 6: 1.50·173·0, call 1.11·215·0, 0.73·114·0. Part 7: 1.19·250·0. Owner: 0.92·190·0. All within target.
