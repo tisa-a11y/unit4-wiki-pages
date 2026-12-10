@@ -1,4 +1,4 @@
-## This week · Nov 30 – Dec 4
+## This week · Dec 8 – Dec 14
 
 - **Bathroom: getting ready for tile.** Window and casing, door framing and the electrical rough-in. [Bathroom](#bathroom) · [Wainscot plan](#plan:bathroom-wainscot) · [Electrical plan](#plan:bathroom-electrical)
 - **Kitchen: electrical rough-in,** circuits 1 to 8, part by part from the Dining Subpanel. [Kitchen](#kitchen) · [Kitchen Electrical R14](#doc:2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_EN)

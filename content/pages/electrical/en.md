@@ -10,7 +10,7 @@
   <a class="u4-plan-launch-card" href="#doc:2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_EN">
     <span class="u4-plan-launch-kicker">2. Kitchen Electrical R14 &middot; Circuits 1 to 8</span>
     <strong class="u4-plan-launch-title">Kitchen Electrical Guided Plan R14 (part by part)</strong>
-    <span class="u4-plan-launch-desc">Part 0 start, Part 1 Dining Subpanel, then the fridge wall, sink wall, range wall and lights. The Builder Plan is on the kitchen page.</span>
+    <span class="u4-plan-launch-desc">Part 0 start, Part 1 Dining Subpanel, then the fridge wall, sink wall, range wall and lights. The 24-page Builder Plan is below in Plans &amp; Docs.</span>
     <span class="u4-plan-launch-cta">Open Kitchen Guided Plan &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:bathroom-electrical">

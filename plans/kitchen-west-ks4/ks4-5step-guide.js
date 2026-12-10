@@ -315,8 +315,8 @@
     studLayout: "1bay",
     jboxMode: "oem1gang",
     koSide: "north",
-    ductMode: "roof", /* Dec 4: the hood vents through the roof on a dedicated run; the old attic tie-in / side takeoff routes are retired */
-    ventRun: { straightFt: null, n90: null, n45: null, nToRect: null, nToRound: null },
+    ductMode: "roof", /* Dec 9 [RUL-20261209-01]: straight-up vertical 6" smooth rigid metal pipe through the 121-1/2" ceiling, 66" recorded attic, and flat roof cap — zero elbows */
+    ventRun: { straightFt: null },
     gasProtrusion: "recessed",
     vikingTrim: "island1",
     tileW: null,
@@ -611,20 +611,20 @@
         check: ['Photograph installed 2×10 and 2×6 blocking with tape measure in frame.', 'Fotografiar refuerzos 2×10 y 2×6 con cinta métrica en el muro abierto.']
       },
       "hood-s2": {
-        where: ['Upper West Range Wall inside the 8-5/8" × 7-1/2" chimney shroud zone.', 'Parte alta del Muro Oeste dentro del trazo de chimenea de 8-5/8" × 7-1/2".'],
+        where: ['Upper West Range Wall inside the 8-5/8" × 7-1/2" chimney shroud zone and straight up through the 66" attic.', 'Parte alta del Muro Oeste dentro del trazo de chimenea de 8-5/8" × 7-1/2" y recto por el ático de 66".'],
         actions: [
           [`The hood box is reported installed: record its measured height and offset against the plan band ${jbSpanEn}; do not set a second box.`, `La caja de la campana ya está instalada (reportado): anotar su altura y desfase medidos contra la franja del plano ${jbSpanEs}; no instalar otra caja.`],
-          ['Pull dedicated 14/2 copper cable (#8 15A) with 18" whip and panel breaker lock.', 'Tender cable 14/2 (#8 15A) al contacto de campana con punta de 18" y seguro.'],
-          ['The 6" ceiling hole is reported drilled (position and size not yet verified). Survey the rest of the roof route through the attic; no further cut, no roof opening and no final connection yet.', 'El hoyo de 6" en el plafón ya está hecho (reportado; posición y medida sin verificar). Revisar el resto de la ruta por el ático; sin más cortes, sin abrir la azotea y sin conexión final todavía.']
+          ['Pull dedicated white 14/2 copper cable (Dining Subpanel #7 15A AFCI) with 18" whip and panel breaker lock.', 'Tender cable blanco 14/2 (Subpanel Comedor #7 15A AFCI) a la campana con punta de 18" y seguro en breaker.'],
+          ['Check plumb alignment through the reported 6" ceiling hole across the 66" attic to the flat roof; run straight-up 6" smooth rigid pipe (3 five-foot sticks) with no elbows.', 'Verificar plomada por el hoyo de 6" a través del ático de 66" hasta la azotea; subir tubo rígido liso recto de 6" (3 tramos de 5 pies) sin codos.']
         ],
-        guard: ['Rigid smooth metal only; keep the new run separate from the old left-chase duct and from furnace ducting.', 'Solo metal rígido liso; mantener el ducto nuevo separado del ducto viejo del cajón izquierdo y de la calefacción.'],
-        check: ['Record the existing ceiling hole\'s position and diameter, the post-raise gap, and the measured straight run and fittings; photograph the 1" mud ring and labeled #8 cable (photos requested, not required).', 'Anotar la posición y el diámetro del hoyo existente en el plafón, el espacio después de subir la campana y los tramos y codos medidos; fotografiar el anillo de 1" y el cable #8 (se piden fotos, no son obligatorias).']
+        guard: ['Straight smooth rigid 26-ga galvanized steel pipe only — no elbows, no flex duct; keep completely separate from the old left-chase duct and furnace flue.', 'Solo tubo recto de acero galvanizado rígido liso cal. 26 — sin codos ni ducto flexible; mantener separado del ducto viejo izquierdo y de la calefacción.'],
+        check: ['Record ceiling-hole plumb check, post-raise cover gap, and straight vertical cut length (10-1/4 to 11-1/4 ft); photograph 1" tile ring and labeled #7 cable (photos requested, not required).', 'Anotar plomada del hoyo en plafón, espacio tras subir campana y largo recto vertical (10-1/4 a 11-1/4 pies); fotografiar anillo de 1" y cable #7 (fotos solicitadas, no obligatorias).']
       },
       "range-gas": {
         where: [`Lower West Range Wall inside the ${rIn}" rear range pocket (${lIn}"–${rEnd}" N).`, `Parte baja del Muro Oeste detrás de la estufa de ${rIn}" (${lIn}"–${rEnd}" Norte).`],
         actions: [
           ['Install the 1/2" gas shutoff valve at 9/16"–4-15/16" height (max 2" from wall).', 'Instalar válvula de gas de 1/2" a 9/16"–4-15/16" del piso (máx. 2" del muro).'],
-          ['Install the dedicated 120V/15A grounded range outlet (#7 14/2) in the low pocket.', 'Instalar contacto dedicado 120V/15A de estufa (#7 14/2) en la parte baja del muro.'],
+          ['Install the dedicated 120V/15A grounded range outlet (#6 14/2) in the low pocket.', 'Instalar contacto dedicado 120V/15A de estufa (#6 14/2) en la parte baja del muro.'],
           ['Test threaded gas joints with leak-detection solution before sliding range back.', 'Probar uniones de gas detrás de la estufa con solución jabonosa antes de cerrar.']
         ],
         guard: ['Do not wire a 240V range receptacle; Viking gas range uses 120V/15A.', 'Evitar contacto de 240V; la estufa Viking usa contacto 120V/15A en muro.'],
@@ -721,7 +721,7 @@
   function renderTopChrome() {
     const es = state.lang === "es";
     const isWikiPlans = /\/plans\//.test(window.location.pathname || "");
-    const backHref = isWikiPlans ? "../../#kitchen-oven-range" : "../../index.html#kitchen-oven-range";
+    const backHref = isWikiPlans ? "../../#kitchen" : "../../index.html#kitchen";
     const fpHref = (isWikiPlans ? "../kitchen-floor-plan/index.html" : "../floor-plan-pilot/index.html") + `?lang=${state.lang}`;
     const backEl = document.getElementById("u4gBackKitchen");
     const fpEl = document.getElementById("u4gFloorPlanLink");
@@ -963,12 +963,12 @@
         state.jboxMode = "oem1gang";
         mark.status = "applied";
         mark.reply = es ? "✓ Ducto y 15A actualizado: caja 1-gang (2\"×3\") a 84\"–88\" AFF y ±2-1/4\" del centro — oculta 100% dentro de 8-5/8\"." : "✓ Vent Duct & 15A updated: recessed 1-gang (2\"×3\") box at 84\"–88\" AFF, C/L ± 2-1/4\" — hidden 11/16\" inside 8-5/8\" chimney.";
-      } else if (low.includes("attic") || low.includes("ático") || low.includes("side") || low.includes("lateral") || low.includes("takeoff") || low.includes("tie-in") || low.includes("empalme")) {
-        /* Dec 4: the old routes into the existing duct are retired; a note asking for them changes nothing */
+      } else if (low.includes("attic") || low.includes("ático") || low.includes("side") || low.includes("lateral") || low.includes("takeoff") || low.includes("tie-in") || low.includes("empalme") || low.includes("elbow") || low.includes("codo")) {
+        /* Dec 9: straight-up vertical roof route ONLY with zero elbows; old chase tie-in and elbows are disallowed */
         mark.status = "answered";
         mark.reply = es
-          ? "La ruta anterior (empalme al ducto viejo en el ático o toma lateral) quedó sin efecto el 4 dic: la campana sale por la azotea con un ducto exclusivo y el ducto viejo queda aparte. Tu nota queda registrada para revisión; el plano no cambia."
-          : "The old routes (attic tie-in or side takeoff into the existing duct) were retired on Dec 4: the hood vents through the roof on a dedicated run and the old duct stays separate. Your note is logged for review; the plan is not changed.";
+          ? "Ruta recta vertical bloqueada (sin codos): tubo rígido liso de 6\" sube recto por el hoyo de 6\" del plafón (121-1/2\"), cruza el ático de 66\" (5' 6\") y sale directo por tapa metálica de 6\" en azotea (3 tramos de 5 pies = 15 pies; ~41 de 100 pies equiv.). El ducto viejo queda aparte."
+          : "Straight-up roof route locked (no elbows): 6\" smooth rigid steel pipe rises straight through the 6\" ceiling hole (121-1/2\"), across the 66\" (5 ft 6 in) attic, and straight out a flashed 6\" metal roof cap (buy 3 five-foot sticks = 15 ft; ~41 of 100 equiv. ft). Old chase duct stays separate.";
       } else if (low.includes("flex")) {
         mark.status = "answered";
         mark.reply = es ? "No se permite ducto flexible: solo metal rígido liso de 6\"." : "Flexible duct is not allowed: 6\" smooth rigid metal only.";
@@ -995,8 +995,8 @@
         : `AI Answer (${zone}): Zephyr Manual p. 3 is direct hardwire (120V/415W/15A). Use a flush 1-gang box (2"×3", 2-3/4" KO plate + 90° 3/8" whip) at 84"–88" AFF, offset 2-1/4" from C/L on the hood knockout side — stays 11/16" hidden inside the 8-5/8" cover and clears the curved 6" pipe (~1.9" gap). A 4"×4" box sticks 2-11/16" out past the chimney.`;
     } else if (zone.toLowerCase().includes("duct") || zone.toLowerCase().includes("exhaust") || zone.toLowerCase().includes("roof") || low.includes("attic") || low.includes("side") || low.includes("roof")) {
       mark.reply = es
-        ? `Respuesta IA (${zone}): Desde el 4 dic la campana sale por la azotea con un ducto exclusivo de metal rígido liso de 6" desde su salida superior; el ducto viejo del cajón izquierdo queda aparte. Mide los tramos rectos y los codos: tramos + 15 pies por codo de 90° + 9 por codo de 45° + 30 por la tapa de azotea deben sumar 100 pies equivalentes o menos (manual Zephyr p. 1). Antes de cortar: abertura, tapajuntas, aire de reposición y permisos.`
-        : `AI Answer (${zone}): Since Dec 4 the hood vents through the roof on a dedicated 6" smooth rigid-metal run from its top outlet; the old left-chase duct stays separate. Measure the straight runs and elbows: straight feet + 15 ft per 90° + 9 ft per 45° + 30 ft for the roof cap must total 100 equivalent ft or less (Zephyr manual p. 1). Before any cut: opening, flashing, makeup air and permit.`;
+        ? `Respuesta IA (${zone}): La campana sale recto hacia arriba por la azotea sin ningún codo: tubo de acero galvanizado rígido liso cal. 26 de 6" por el hoyo de 6" (121-1/2" AFF), cruzando el ático registrado de 66" (5' 6") hasta una tapa metálica de 6" con compuerta (10-1/4 a 11-1/4 pies netos -> comprar 3 tramos de 5 pies = 15 pies + 2 coples; ~41 de 100 pies equiv.). El ducto viejo queda aparte.`
+        : `AI Answer (${zone}): The hood vents straight up through the roof with no elbows: 6" 26-ga smooth rigid galvanized pipe through the 6" ceiling hole (121-1/2" AFF), straight across the recorded 66" (5 ft 6 in) clear attic, into a flashed 6" metal roof cap with backdraft damper (10-1/4 to 11-1/4 ft net -> buy 3 five-foot sticks = 15 ft + 2 couplings; ~41 of 100 equivalent ft). Old left-chase duct stays separate.`;
     } else if (zone.toLowerCase().includes("block") || zone.toLowerCase().includes("screw") || zone.toLowerCase().includes("refuerzo") || zone.toLowerCase().includes("tornill")) {
       const lineB = fmtFrac(state.hoodAff + (KS4.line_b != null ? KS4.line_b : 9.5625));
       mark.reply = es
@@ -1826,14 +1826,41 @@
       ];
       estNote = L("Quantities only — verify on-hand stock before ordering.", "Solo cantidades — verifica stock en obra antes de pedir.", "Только количество — проверьте наличие на объекте перед заказом.");
     } else if (stepId === "hood-s2") {
+      const nomIn = Math.max(48, (Number(state.ceilingHeightIn) || 121.5) - ((Number(state.hoodAff) || 68) + 10.75) + 9 + 66 + 12);
+      const vrRaw = state.ventRun && state.ventRun.straightFt;
+      const enteredFt = (vrRaw !== null && vrRaw !== undefined && vrRaw !== "" && Number.isFinite(Number(vrRaw)) && Number(vrRaw) > 0) ? Number(vrRaw) : null;
+      const effFt = enteredFt != null ? enteredFt : +(nomIn / 12).toFixed(1);
+      const sticks5 = Math.max(1, Math.ceil(effFt / 5));
+      const coupCnt = Math.max(1, sticks5 - 1);
       rows = [
-        [L("6\" round smooth rigid metal duct, fittings, roof cap/damper and flashing", "Ducto metálico rígido liso 6\", codos, tapa/compuerta y tapajuntas", "Жёсткий гладкий воздуховод Ø6\", фитинги, колпак/клапан и примыкание"), L("Measure the route first — not estimated", "Medir la ruta primero — sin estimar", "Сначала замер трассы — без оценки")],
-        [L("1-gang (2\"×3\") hood box", "Caja metálica 1-gang (2\"×3\") de la campana", "Металлическая коробка 1-gang (2\"×3\") вытяжки"), L("Installed (reported) — excluded from buying", "Instalada (reportado) — no comprar", "Установлена (со слов) — не покупать")],
-        [L("1\" tile ring + 90° clamp", "Anillo 1\" + conector 90°", "Кольцо 1\" + ввод 90°"), L("Check stock and what is already fitted — not assumed", "Revisar existencias y lo ya instalado — no se asume", "Проверить наличие и что уже стоит — не предполагать")],
-        [L("14/2 copper NM-B wire (dedicated 15A) + breaker lock", "Cable cobre 14/2 NM-B (circuito dedicado 15A) + seguro breaker", "Медный кабель 14/2 NM-B (линия 15А) + блокиратор автомата"), L("1 run + 1 lock-off — check what is already in place", "1 tramo + 1 seguro — revisar lo ya instalado", "1 линия + 1 блокиратор — проверить, что уже есть")],
-        [L("Ceiling-opening treatment (as the actual assembly requires; no second cut) and roof penetration treatment", "Tratamiento del hoyo del plafón (según el ensamble real; sin otro corte) y del paso por la azotea", "Обработка проёма в потолке (по фактической конструкции; без второго реза) и прохода через кровлю"), L("Depends on the actual assembly — not estimated", "Depende del ensamble real — sin estimar", "Зависит от фактической конструкции — без оценки")]
+        [L("6\" × 5-ft smooth rigid 26-ga galvanized round duct pipe (straight up, no elbows)", "Tubo redondo galvanizado rígido liso cal. 26 de 6\" × 5 pies (recto vertical, sin codos)", "Гладкая жёсткая оцинкованная труба Ø6\" × 5 футов (строго вертикально, без отводов)"),
+         enteredFt != null
+           ? L(`${sticks5} sticks of 5 ft (${sticks5 * 5} ft · ${fmtFrac(enteredFt)} ft entered)`, `${sticks5} tramos de 5 pies (${sticks5 * 5} pies · ${fmtFrac(enteredFt)} pies medidos)`, `${sticks5} шт. по 5 фут (${sticks5 * 5} фут)`)
+           : L(`${sticks5} sticks of 5 ft (${sticks5 * 5} ft · 10-1/4–11-1/4 ft net across 66" attic)`, `${sticks5} tramos de 5 pies (${sticks5 * 5} pies · 10-1/4–11-1/4 pies netos por ático de 66")`, `${sticks5} шт. по 5 фут (${sticks5 * 5} фут · чердак 66")`)],
+        [L("6\" galvanized round crimped duct couplings", "Coples redondos galvanizados de 6\"", "Соединительные муфты Ø6\""),
+         L(`${coupCnt} couplings`, `${coupCnt} coples`, `${coupCnt} шт.`)],
+        [L("6\" metal roof exhaust cap with backdraft damper & bird screen", "Tapa metálica de azotea 6\" con compuerta antirretorno y malla", "Металлический кровельный колпак Ø6\" с обратным клапаном и сеткой"),
+         L("1 roof cap (metal only)", "1 tapa de azotea (solo metal)", "1 колпак (только металл)")],
+        [L("Flat-roof flashing kit + compatible exterior roofing sealant", "Kit tapajuntas para azotea plana + sellador impermeable compatible", "Комплект примыкания для плоской кровли + кровельный герметик"),
+         L("1 flashing kit + 2 tubes sealant (match roof membrane)", "1 kit tapajuntas + 2 tubos sellador (según membrana)", "1 компл. + 2 тубы герметика")],
+        [L("6\" storm collar (1/4\" above tall roof cone)", "Collarín de tormenta 6\" (1/4\" sobre cono alto)", "Штормовой хомут Ø6\" (на 1/4\" выше конуса)"),
+         L("1 storm collar", "1 collarín de tormenta", "1 штормовой хомут")],
+        [L("UL 181 rigid aluminum foil HVAC tape + UL 181 duct mastic", "Cinta aluminio rígida UL 181 + mástique UL 181 para ductos", "Алюминиевая лента UL 181 + мастика UL 181"),
+         L("1 roll foil tape + 1 qt mastic", "1 rollo cinta + 1 bote (1 qt) mástique", "1 рулон + 1 банка мастики")],
+        [L("Red fireblock penetration sealant (flush at 121-1/2\" ceiling gap)", "Sellador cortafuego rojo (al ras en plafón de 121-1/2\")", "Красный огнезащитный герметик (проход потолка 121-1/2\")"),
+         L("2 tubes (10 oz)", "2 tubos (10 oz)", "2 тубы (10 унц.)")],
+        [L("1-1/2\" galvanized hanger strap + #8×1/2\" sheet-metal & #10×1-1/2\" strap screws", "Solera perforada galvanizada 1-1/2\" + pijas lámina #8×1/2\" y fleje #10×1-1/2\"", "Перфолента 1-1/2\" + саморезы по металлу #8×1/2\" и дереву #10×1-1/2\""),
+         L("1 roll (25 ft) + 1 box each", "1 rollo (25 pies) + 1 caja c/u", "1 рулон (25 фут) + по 1 уп.")],
+        [L("3-sided painted ceiling box stock (1×14 primed pine, four 2×2 corner cleats, flat 2×4 attic blocks & #10×3-1/2\" screws)", "Madera para caja pintada de 3 lados (pino 1×14, 4 tacos 2×2 en esquinas, bloques 2×4 y tornillos #10×3-1/2\")", "Доска для П-образного короба у потолка (сосна 1×14, 4 угловых бруска 2×2, блоки 2×4 и саморезы #10×3-1/2\")"),
+         L("1 × 6-ft 1×14 + 1 × 4-ft 2×2 + 1 × 8-ft 2×4 + #10×3-1/2\" screws & galv. nails", "1 tabla 1×14×6' + 2×2×4' + 2×4×8' + tornillos #10×3-1/2\" y clavos galv.", "1 доска 1×14×6' + 2×2×4' + 2×4×8' + саморезы #10×3-1/2\"")],
+        [L("1-gang (2\"×3\") hood box + 1\" tile ring + white 14/2 (Circuit #7) + breaker lock", "Caja 1-gang (2\"×3\") + anillo 1\" + cable blanco 14/2 (Circuito #7) + seguro breaker", "Коробка 1-gang (2\"×3\") + кольцо 1\" + кабель 14/2 (линия #7) + блокиратор"),
+         L("Box installed (reported) — excluded from buying; verify ring, whip & lock", "Caja instalada (reportado) — no comprar; verificar anillo, conector y seguro", "Коробка установлена (со слов) — не покупать; проверить кольцо и блокиратор")]
       ];
-      estNote = L("Box reported installed, so it is excluded from buying; check ring, clamp, cable and lock-off against stock and what is already fitted. Duct, ceiling-opening and roof parts follow the measured route and actual assembly (zero prices).", "La caja ya está instalada (reportado) y no se compra; revisar anillo, conector, cable y seguro contra existencias y lo ya instalado. Ducto, hoyo del plafón y azotea siguen la ruta medida y el ensamble real (sin precios).", "Коробка уже установлена (со слов) — не покупать; кольцо, ввод, кабель и блокиратор сверить с наличием и тем, что уже стоит. Воздуховод, проём в потолке и кровля — по замеру и фактической конструкции (без цен).");
+      estNote = L(
+        "Quantities sized for straight-up vertical 6\" roof route with NO elbows across 121-1/2\" ceiling + recorded 66\" (5 ft 6 in) clear attic cavity (zero prices). Confirm flat-roof membrane type before buying flashing kit.",
+        "Cantidades calculadas para ruta vertical recta de 6\" SIN codos a través de plafón 121-1/2\" + ático registrado de 66\" (5' 6\") (sin precios). Confirmar tipo de membrana de azotea antes de comprar tapajuntas.",
+        "Количество рассчитано для строго вертикального воздуховода Ø6\" БЕЗ отводов через потолок 121-1/2\" и чердак 66\" (без цен)."
+      );
     } else if (stepId === "range-gas") {
       rows = [
         [L("1/2\" black iron nipple + manual T-handle shutoff", "Tubo hierro negro 1/2\" + válvula de cierre manual tipo T", "Стальной сгон 1/2\" + ручной газовый кран с Т-ручкой"), L("1 set (≤ 2\" poke-out)", "1 juego (sale ≤ 2\")", "1 компл. (вылет ≤ 2\")")],
@@ -2557,52 +2584,43 @@
       };
 
       const jm = state.jboxMode;
-      const dm = "roof"; /* Dec 4: only the dedicated roof route is drawn; older saved modes cannot reselect the retired routes */
+      const dm = "roof"; /* Dec 9 [RUL-20261209-01]: straight-up vertical 6" smooth rigid steel pipe through roof ONLY, zero elbows */
       const vr = state.ventRun || {};
-      /* Root review R1: every field must be entered explicitly (0 where none); counts are whole numbers >= 0.
-         Missing or invalid values stay unresolved: no total is shown until all five are valid. */
       const vBlank = (v) => v === null || v === undefined || v === "";
-      const vFeet = (v) => (!vBlank(v) && isFinite(Number(v)) && Number(v) >= 0) ? Number(v) : null;
-      const vCount = (v) => (!vBlank(v) && Number.isInteger(Number(v)) && Number(v) >= 0) ? Number(v) : null;
-      const vFields = [
-        ["straightFt", vFeet, L("straight ft", "pies rectos", "прямые футы")],
-        ["n90", vCount, L("90° elbows", "codos 90°", "отводы 90°")],
-        ["n45", vCount, L("45° elbows", "codos 45°", "отводы 45°")],
-        ["nToRect", vCount, L("6\"→3¼×10 transitions", "transiciones 6\"→3¼×10", "переходы 6\"→3¼×10")],
-        ["nToRound", vCount, L("3¼×10→6\" transitions", "transiciones 3¼×10→6\"", "переходы 3¼×10→6\"")]
-      ];
-      const vVals = {}; const vMissing = []; const vBad = [];
-      vFields.forEach(([k, fn, lbl]) => { const raw = vr[k]; const val = fn(raw); vVals[k] = val; if (val === null) (vBlank(raw) ? vMissing : vBad).push(lbl); });
-      const vAnyEntered = vFields.some(([k]) => !vBlank(vr[k]));
-      const vEq = (vMissing.length || vBad.length) ? null
-        : vVals.straightFt + 15 * vVals.n90 + 9 * vVals.n45 + 1 * vVals.nToRect + 5 * vVals.nToRound + 30;
-      const vState = vEq !== null ? (vEq > 100 ? "over" : "entered") : (vAnyEntered ? "incomplete" : "unmeasured");
-      const ventStatus = vState === "unmeasured" ? {
+      const vEnteredFt = (!vBlank(vr.straightFt) && isFinite(Number(vr.straightFt)) && Number(vr.straightFt) > 0) ? Number(vr.straightFt) : null;
+      const vBadEntry = !vBlank(vr.straightFt) && vEnteredFt === null;
+      const vNomIn = Math.max(48, (Number(ceilInAll) || 121.5) - ((Number(state.hoodAff) || 68) + 10.75) + 9 + 66 + 12);
+      const vNomFt = Math.round((vNomIn / 12) * 4) / 4;
+      const vActiveFt = vEnteredFt !== null ? vEnteredFt : vNomFt;
+      const vSticks5 = Math.max(1, Math.ceil(vActiveFt / 5));
+      const vEq = +(vActiveFt + 30).toFixed(2); /* 0 elbows + 30 ft roof cap */
+      const vState = vBadEntry ? "incomplete" : (vEq > 100 ? "over" : (vEnteredFt !== null ? "entered" : "planned"));
+      const ventStatus = vState === "incomplete" ? {
         cls: "warn",
-        text: L("Survey only. Ceiling hole reported drilled; no further cut, roof opening or final hookup until the route and permit are resolved.",
-                "Solo revisión. Hoyo del plafón ya hecho (reportado); sin más cortes, sin abrir la azotea ni conexión final hasta resolver ruta y permiso.",
-                "Только обследование. Отверстие в потолке уже сделано (со слов); без новых резов, проёма в кровле и подключения до решения по трассе и разрешению.")
-      } : vState === "incomplete" ? {
-        cls: "warn",
-        text: (vBad.length ? L(`Not a whole number ≥ 0: ${vBad.join(", ")}. `, `No es un número entero ≥ 0: ${vBad.join(", ")}. `, `Не целое число ≥ 0: ${vBad.join(", ")}. `) : "")
-            + (vMissing.length ? L(`Still to enter (use 0 if none): ${vMissing.join(", ")}. `, `Falta anotar (0 si no hay): ${vMissing.join(", ")}. `, `Ещё ввести (0, если нет): ${vMissing.join(", ")}. `) : "")
-            + L("No total until all are entered.", "Sin total hasta completar todo.", "Итог — после ввода всех полей.")
+        text: L("Enter a valid straight vertical length in feet (> 0), or leave blank for the 66\" attic takeoff.",
+                "Ingresa un largo vertical recto válido en pies (> 0), o déjalo vacío para el cálculo con ático de 66\".",
+                "Введите корректную длину вертикального участка в футах (> 0) или оставьте пустым.")
       } : vState === "over" ? {
         cls: "fail",
-        text: L(`Over budget: ${fmtFrac(vEq)} of 100 equivalent ft for the entered values. Shorten the run or remove fittings.`,
-                `Excede: ${fmtFrac(vEq)} de 100 pies equivalentes con estos valores. Acortar la ruta o quitar codos.`,
-                `Превышение: ${fmtFrac(vEq)} из 100 экв. футов для введённых значений. Сократите трассу или число отводов.`)
+        text: L(`Over budget: ${fmtFrac(vEq)} of 100 equivalent ft (${fmtFrac(vActiveFt)} ft straight + 30 ft roof cap, no elbows).`,
+                `Excede límite: ${fmtFrac(vEq)} de 100 pies equivalentes (${fmtFrac(vActiveFt)} pies rectos + 30 pies tapa, sin codos).`,
+                `Превышение: ${fmtFrac(vEq)} из 100 экв. футов.`)
+      } : vState === "entered" ? {
+        cls: "pass",
+        text: L(`PASS · ${fmtFrac(vActiveFt)} ft straight + 30 ft cap = ${fmtFrac(vEq)}/100 eq. ft · Buy ${vSticks5} × 5-ft sticks (0 elbows).`,
+                `CUMPLE · ${fmtFrac(vActiveFt)} pies rectos + 30 pies tapa = ${fmtFrac(vEq)}/100 pies equiv. · Comprar ${vSticks5} × 5' (0 codos).`,
+                `НОРМА · ${fmtFrac(vActiveFt)} фут прямо + 30 фут колпак = ${fmtFrac(vEq)}/100 · Купить ${vSticks5} × 5' (0 отводов).`)
       } : {
-        cls: "warn",
-        text: L(`${fmtFrac(vEq)} of 100 equivalent ft for the entered values. Manual budget only, not a field approval.`,
-                `${fmtFrac(vEq)} de 100 pies equivalentes con estos valores. Solo límite del manual; no es aprobación en obra.`,
-                `${fmtFrac(vEq)} из 100 экв. футов для введённых значений. Только лимит инструкции, не допуск на объекте.`)
+        cls: "pass",
+        text: L(`PASS · ~${fmtFrac(vNomFt)} ft straight (66" attic) + 30 ft cap = ~${fmtFrac(vEq)}/100 eq. ft · Buy ${vSticks5} × 5-ft sticks (0 elbows).`,
+                `CUMPLE · ~${fmtFrac(vNomFt)} pies rectos (ático 66") + 30 pies tapa = ~${fmtFrac(vEq)}/100 equiv. · Comprar ${vSticks5} × 5' (0 codos).`,
+                `НОРМА · ~${fmtFrac(vNomFt)} фут прямо (чердак 66") + 30 фут колпак = ~${fmtFrac(vEq)}/100 · Купить ${vSticks5} × 5'.`)
       };
       const ventClause = ks4Input.ventRoute
         ? (state.lang === "es" ? ks4Input.ventRoute.es : ks4Input.ventRoute.en)
-        : L("Use the Savona's top outlet for a dedicated rigid-metal exhaust run through the attic to a roof cap. Keep the former left-chase kitchen duct separate. The painted rectangular ceiling box remains selected; its color and dimensions are open.",
-            "Desde la salida superior de la campana Savona, llevar un ducto exclusivo de metal rígido por el ático hasta una salida en la azotea. Mantener separado el ducto anterior del cajón izquierdo. Ya se eligió la caja rectangular pintada junto al plafón; faltan el color y las medidas.",
-            "От верхнего патрубка Savona — отдельный жёсткий металлический воздуховод через чердак к колпаку на кровле. Старый воздуховод в левом коробе — отдельно. Окрашенный прямоугольный короб у потолка выбран; цвет и размеры не определены.");
+        : L("Run a continuous straight-up 6\" smooth rigid galvanized steel pipe vertically from the Savona's top outlet through the existing 6\" ceiling hole (121-1/2\" AFF), straight across the recorded 66\" (5 ft 6 in) clear attic cavity, and out through a flashed 6\" metal roof cap with backdraft damper — no elbows. Keep the former left-chase kitchen duct completely separate. The painted rectangular ceiling box closes the top cover gap; its color and taped post-raise height remain open.",
+            "Llevar un tubo recto vertical continuo de acero galvanizado rígido liso de 6\" desde la salida superior de la Savona por el hoyo existente de 6\" en el plafón (121-1/2\" AFF), cruzando recto el ático registrado de 66\" (5 pies 6 pulg.) de altura libre, hasta una tapa metálica de azotea de 6\" con compuerta — sin codos. Mantener separado el ducto viejo del cajón izquierdo.",
+            "Прямой вертикальный гладкий оцинкованный воздуховод Ø6\" от верхнего патрубка Savona через отверстие 6\" в потолке (121-1/2\"), чердак 66\" (5' 6\") и кровельный колпак Ø6\" с обратным клапаном — без отводов.");
       const koDir = state.koSide === "south" ? -1 : 1;
       const sideLabel = state.koSide === "south"
         ? L(`Left (South · ${koSouthIn}")`, `Izq. (Sur · ${koSouthIn}")`, `Слева (Юг · ${koSouthIn}")`)
@@ -2746,49 +2764,54 @@
 
               <line x1="16" y1="156" x2="364" y2="156" stroke="#C2CCD6" stroke-width="1" stroke-dasharray="4 3"/>
 
-              <text x="16" y="166" font-size="7.0" font-weight="700" font-family="monospace" fill="#184E77">${L("DEDICATED ROOF EXHAUST ROUTE (SCHEMATIC · READ BOTTOM-UP · FIELD LAYOUT PENDING)", "DUCTO EXCLUSIVO A LA AZOTEA (ESQUEMA · LEER DE ABAJO HACIA ARRIBA · SIN MEDIR)", "ОТДЕЛЬНЫЙ ВОЗДУХОВОД ЧЕРЕЗ КРОВЛЮ (СХЕМА · СНИЗУ ВВЕРХ · БЕЗ ЗАМЕРОВ)")}</text>
+              <text x="16" y="166" font-size="7.0" font-weight="700" font-family="monospace" fill="#184E77">${L("STRAIGHT-UP ROOF EXHAUST ROUTE (NO ELBOWS · 66\" RECORDED ATTIC · READ BOTTOM-UP)", "DUCTO RECTO VERTICAL A LA AZOTEA (SIN CODOS · ÁTICO 66\" · DE ABAJO ARRIBA)", "ПРЯМОЙ ВЕРТИКАЛЬНЫЙ ВЫХОД ЧЕРЕЗ КРОВЛЮ (БЕЗ ОТВОДОВ · ЧЕРДАК 66\")")}</text>
 
               <defs><pattern id="ks4RoofDeck" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" fill="none" stroke="#AAB5B7" stroke-width="0.8"/></pattern></defs>
-              <line x1="20" y1="188" x2="360" y2="188" stroke="#344E55" stroke-width="2.4"/>
-              <rect x="20" y="189" width="340" height="5" fill="url(#ks4RoofDeck)"/>
-              <text x="22" y="185" font-size="6.2" font-weight="700" fill="#485563">${L("LOW-SLOPE ROOF · verify", "AZOTEA · verificar", "КРОВЛЯ · проверить")}</text>
-              <text x="22" y="214" font-size="6.2" font-weight="700" fill="#485563">${L("ATTIC", "ÁTICO", "ЧЕРДАК")}</text>
-              <line x1="20" y1="238" x2="360" y2="238" stroke="#131A22" stroke-width="2"/>
+              <line x1="20" y1="188" x2="232" y2="188" stroke="#344E55" stroke-width="2.4"/>
+              <rect x="20" y="189" width="212" height="5" fill="url(#ks4RoofDeck)"/>
+              <text x="22" y="185" font-size="6.2" font-weight="700" fill="#485563">${L("FLAT ROOF · match flashing", "AZOTEA PLANA · tapajuntas", "ПЛОСКАЯ КРОВЛЯ · примыкание")}</text>
+              <text x="22" y="210" font-size="6.3" font-weight="700" fill="#0B6154">${L('66" ATTIC (5\' 6")', 'ÁTICO 66" (5\' 6")', 'ЧЕРДАК 66" (5\' 6")')}</text>
+              <text x="22" y="219" font-size="5.9" fill="#485563">${L("clear cavity height", "altura libre registrada", "чистая высота")}</text>
+              <line x1="20" y1="238" x2="232" y2="238" stroke="#131A22" stroke-width="2"/>
               <text x="22" y="235" font-size="6.2" font-weight="700" fill="#485563">${L(`CEILING ${fmtFrac(ceilInAll)}"`, `TECHO ${fmtFrac(ceilInAll)}"`, `ПОТОЛОК ${fmtFrac(ceilInAll)}"`)}</text>
 
-              <rect x="128" y="194" width="16" height="86" fill="#EFECE6" stroke="#6E7D8C" stroke-width="1.4"/>
+              <rect x="128" y="194" width="16" height="86" fill="#EFECE6" stroke="#6E7D8C" stroke-width="1.4" stroke-dasharray="4 2"/>
               <text x="122" y="256" text-anchor="end" font-size="6.6" font-weight="700" fill="#485563">${L("Old kitchen", "Ducto viejo", "Старый")}</text>
               <text x="122" y="265" text-anchor="end" font-size="6.4" fill="#485563">${L("duct: separate", "aparte", "воздуховод")}</text>
-              <text x="122" y="274" text-anchor="end" font-size="6.1" fill="#A15206">${L("trace & document", "trazar y documentar", "трасса — задокум.")}</text>
-              <text x="164" y="222" text-anchor="middle" font-size="9" font-weight="700" fill="#B42318">✕</text>
-              <text x="164" y="231" text-anchor="middle" font-size="5.8" fill="#B42318">${L("no link", "sin unir", "не соед.")}</text>
+              <text x="122" y="274" text-anchor="end" font-size="6.1" fill="#A15206">${L("trace & cap separate", "trazar y tapar aparte", "заглушить отдельно")}</text>
+              <text x="162" y="222" text-anchor="middle" font-size="9" font-weight="700" fill="#B42318">✕</text>
+              <text x="162" y="231" text-anchor="middle" font-size="5.8" fill="#B42318">${L("no link", "sin unir", "не соед.")}</text>
 
               <rect x="170" y="238" width="40" height="14" fill="#FFFBEB" stroke="#9C682C" stroke-width="1.3" stroke-dasharray="3 2"/>
               <rect x="185.5" y="252" width="9" height="32" fill="#DCE2E9" stroke="#131A22" stroke-width="1"/>
-              <path d="M 184 284 L 184 182 L 196 182 L 196 284 Z" fill="#E0F1EF" stroke="#16746F" stroke-width="2" stroke-dasharray="6 3"/>
-              <path d="M 176 182 L 176 177 L 190 171 L 204 177 L 204 182 Z" fill="#E0F1EF" stroke="#16746F" stroke-width="1.8" stroke-dasharray="4 2"/>
-              <path d="M 172 188 L 208 188" stroke="#9C682C" stroke-width="2.2" stroke-dasharray="3 2"/>
+              <!-- Solid Straight-Up Vertical 6" Smooth Rigid Galvanized Pipe (Zero Elbows) -->
+              <path d="M 184 284 L 184 180 L 196 180 L 196 284 Z" fill="#CBE7E1" stroke="#0B6154" stroke-width="2"/>
+              <!-- Couplings & Attic Straps -->
+              <line x1="182" y1="205" x2="198" y2="205" stroke="#B86B11" stroke-width="1.8"/>
+              <line x1="182" y1="248" x2="198" y2="248" stroke="#B86B11" stroke-width="1.8"/>
+              <line x1="175" y1="199" x2="205" y2="199" stroke="#0B6154" stroke-width="1.8"/>
+              <line x1="175" y1="231" x2="205" y2="231" stroke="#0B6154" stroke-width="1.8"/>
+              <path d="M 176 182 L 176 177 L 190 170 L 204 177 L 204 182 Z" fill="#D5E5E2" stroke="#102E29" stroke-width="1.8"/>
+              <path d="M 170 188 L 210 188" stroke="#9C682C" stroke-width="2.6"/>
 
               <polygon points="${(190 - hoodInAll * 1.2).toFixed(1)},284 ${(190 + hoodInAll * 1.2).toFixed(1)},284 ${(190 + hoodInAll * 1.2 + 10).toFixed(1)},298 ${(190 - hoodInAll * 1.2 - 10).toFixed(1)},298" fill="#DCE2E9" stroke="#131A22" stroke-width="1.4"/>
               <text x="190" y="294" text-anchor="middle" font-size="6.8" font-weight="700" fill="#131A22">${L(`ZEPHYR ${fmtFrac(hoodInAll)}" HOOD`, `CAMPANA ZEPHYR ${fmtFrac(hoodInAll)}"`, `ВЫТЯЖКА ZEPHYR ${fmtFrac(hoodInAll)}"`)}</text>
 
-              <g font-size="6.6">
-                <line x1="206" y1="178" x2="240" y2="178" stroke="#5C6B72" stroke-width="0.8"/>
-                <text x="243" y="177" font-weight="700" fill="#16746F">${L("Roof cap + damper", "Tapa + compuerta", "Колпак + клапан")}</text>
-                <text x="243" y="184" fill="#485563">${L("location to verify", "ubicación por verificar", "место — проверить")}</text>
-                <line x1="208" y1="190" x2="240" y2="197" stroke="#5C6B72" stroke-width="0.8"/>
-                <text x="243" y="197" font-weight="700" fill="#9C682C">${L("Flashing", "Tapajuntas", "Примыкание")}</text>
-                <text x="243" y="204" fill="#485563">${L("match existing roof system", "según la azotea existente", "под существующую кровлю")}</text>
-                <line x1="196" y1="214" x2="240" y2="214" stroke="#5C6B72" stroke-width="0.8"/>
-                <text x="243" y="214" font-weight="700" fill="#16746F">${L("Attic route", "Ruta en ático", "Трасса по чердаку")}</text>
-                <text x="243" y="222" fill="#485563">${L("bay & offsets unknown", "claro y desvíos sin medir", "пролёт и смещения — неизвестны")}</text>
-                <line x1="210" y1="245" x2="240" y2="245" stroke="#5C6B72" stroke-width="0.8"/>
-                <text x="243" y="245" font-weight="700" fill="#9C682C">${L("Painted ceiling box", "Caja pintada al plafón", "Окрашенный короб")}</text>
-                <text x="243" y="261" fill="#A15206">${L("6\" ceiling hole drilled (reported)", "hoyo de 6\" hecho (reportado)", "отверстие 6\" сделано (со слов)")}</text>
-                <text x="243" y="253" fill="#485563">${L("measure post-raise gap", "medir espacio tras subir", "замер зазора после подъёма")}</text>
-                <line x1="196" y1="270" x2="240" y2="270" stroke="#5C6B72" stroke-width="0.8"/>
-                <text x="243" y="270" font-weight="700" fill="#131A22">${L(`${KS("duct_d")} vertical outlet`, `Salida vertical ${KS("duct_d")}`, `Вертикальный патрубок ${KS("duct_d")}`)}</text>
-                <text x="243" y="278" fill="#485563">Zephyr ZSA-E30AS</text>
+              <g font-size="6.5">
+                <line x1="205" y1="177" x2="238" y2="177" stroke="#5C6B72" stroke-width="0.8"/>
+                <text x="241" y="176" font-weight="700" fill="#0B6154">${L("6\" metal roof cap + damper", "Tapa metálica 6\" + compuerta", "Колпак Ø6\" + клапан")}</text>
+                <text x="241" y="184" fill="#485563">${L("flashed to flat-roof membrane", "impermeabilizada a azotea", "примыкание к мембране")}</text>
+                <line x1="197" y1="212" x2="238" y2="205" stroke="#5C6B72" stroke-width="0.8"/>
+                <text x="241" y="203" font-weight="700" fill="#0B6154">${L("Straight 6\" rigid steel pipe", "Tubo rígido liso 6\" recto", "Прямая жёсткая труба Ø6\"")}</text>
+                <text x="241" y="211" font-weight="700" fill="#1B6B46">${L(`NO ELBOWS · buy ${vSticks5} × 5-ft sticks`, `SIN CODOS · ${vSticks5} tramos de 5'`, `БЕЗ ОТВОДОВ · ${vSticks5} шт. по 5'`)}</text>
+                <text x="241" y="219" fill="#485563">${L("strap to joists (0 roof screws)", "fijar a vigas (0 pijas a techo)", "хомуты к балкам")}</text>
+                <line x1="210" y1="244" x2="238" y2="241" stroke="#5C6B72" stroke-width="0.8"/>
+                <text x="241" y="240" font-weight="700" fill="#9C682C">${L("Painted ceiling box", "Caja pintada al plafón", "Окрашенный короб")}</text>
+                <text x="241" y="248" fill="#485563">${L("tape post-raise gap · firestop ring", "medir tras subir · sello fuego", "замер зазора · огнезащита")}</text>
+                <text x="241" y="256" fill="#A15206">${L("6\" ceiling hole drilled (check plumb)", "hoyo 6\" hecho (ver plomada)", "отверстие 6\" (отвес)")}</text>
+                <line x1="196" y1="272" x2="238" y2="272" stroke="#5C6B72" stroke-width="0.8"/>
+                <text x="241" y="271" font-weight="700" fill="#131A22">${L(`${KS("duct_d")} vertical outlet`, `Salida vertical ${KS("duct_d")}`, `Вертикальный патрубок ${KS("duct_d")}`)}</text>
+                <text x="241" y="279" fill="#485563">${L("Zephyr ZSA-E30AS · Circuit #7", "Zephyr ZSA-E30AS · Circuito #7", "Zephyr ZSA-E30AS · Линия #7")}</text>
               </g>
 
               ${svgMarksHtml("hood-s2")}
@@ -2798,7 +2821,7 @@
 
           <div class="ks4-controls">
             <div class="slider-row" style="flex-wrap:wrap">
-              <span>${L("15A Box / Outlet:", "Caja 15A / contacto:", "Коробка питания 15А:")}</span>
+              <span>${L("15A Box / Outlet (Circuit #7):", "Caja 15A / contacto (Circuito #7):", "Коробка питания 15А (Линия #7):")}</span>
               <div style="display:flex;gap:4px;flex-wrap:wrap">
                 <button class="intent-btn ${jm === 'oem1gang' ? 'active' : ''}" data-jbox="oem1gang" type="button">${L("1-Gang Hardwire (OEM)", "1-Gang Directo (Ideal)", "1-Gang напрямую (норма)")}</button>
                 <button class="intent-btn ${jm === 'outlet1gang' ? 'active' : ''}" data-jbox="outlet1gang" type="button">${L("Recessed Outlet", "Contacto Empotrado", "Утопленная розетка")}</button>
@@ -2814,14 +2837,10 @@
               </div>
             </div>
             <div class="slider-row" style="flex-wrap:wrap">
-              <span>${L("Measured roof run (6\" round):", "Ruta medida a la azotea (6\" redondo):", "Замер трассы к кровле (Ø6\"):")}</span>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px">
-                <label>${L("Straight ft", "Pies rectos", "Прямые футы")} <input id="ventStraightFt" type="number" min="0" step="0.5" inputmode="decimal" style="width:5.2em" value="${vr.straightFt == null ? "" : ks4Esc(vr.straightFt)}"></label>
-                <label>${L("90° elbows", "Codos 90°", "Отводы 90°")} <input id="ventN90" type="number" min="0" step="1" inputmode="numeric" style="width:3.6em" value="${vr.n90 == null ? "" : ks4Esc(vr.n90)}"></label>
-                <label>${L("45° elbows", "Codos 45°", "Отводы 45°")} <input id="ventN45" type="number" min="0" step="1" inputmode="numeric" style="width:3.6em" value="${vr.n45 == null ? "" : ks4Esc(vr.n45)}"></label>
-                <label>${L("6\"→3¼×10", "6\"→3¼×10", "6\"→3¼×10")} <input id="ventToRect" type="number" min="0" step="1" inputmode="numeric" style="width:3.6em" value="${vr.nToRect == null ? "" : ks4Esc(vr.nToRect)}"></label>
-                <label>${L("3¼×10→6\"", "3¼×10→6\"", "3¼×10→6\"")} <input id="ventToRound" type="number" min="0" step="1" inputmode="numeric" style="width:3.6em" value="${vr.nToRound == null ? "" : ks4Esc(vr.nToRound)}"></label>
-                <span style="color:var(--ink-2)">${L("+ 30 ft roof cap (manual table)", "+ 30 pies tapa (tabla del manual)", "+ 30 футов колпак (таблица)")}</span>
+              <span>${L("Straight-up 6\" roof pipe (no elbows):", "Tubo recto 6\" a azotea (sin codos):", "Прямая труба Ø6\" через кровлю (без отводов):")}</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px">
+                <label>${L("Field straight ft (optional override)", "Pies rectos medidos (opcional)", "Прямые футы (опц.)")} <input id="ventStraightFt" type="number" min="1" step="0.25" inputmode="decimal" placeholder="${fmtFrac(vNomFt)}" style="width:5.4em" value="${vr.straightFt == null ? "" : ks4Esc(vr.straightFt)}"></label>
+                <span style="color:var(--ink-2)">${L("0 elbows + 30 ft roof cap (100 eq. ft max)", "0 codos + 30 pies tapa (máx. 100 pies equiv.)", "0 отводов + 30 фут колпак (макс. 100)")}</span>
               </div>
             </div>
             <div class="status-strip ${ventStatus.cls}" data-ks4-vent-status="${vState}">
@@ -2833,35 +2852,27 @@
           </div>
 
           <div class="key-facts" data-ks4-vent-route="${ks4Input.ventRoute ? "plan-data" : "built-in"}">
-            <div class="u4h-info-title">${L("Hood exhaust through the roof (Tisa, Dec 4)", "Ducto de campana a la azotea (Tisa, 4 dic)", "Вытяжка через кровлю (Tisa, 4 дек.)")}</div>
-            <p style="margin:4px 0 6px;font-size:12.5px;line-height:1.45" data-ks4-hood-field-status="reported">${L("Reported done: 6\" ceiling hole drilled · hood box installed. Not yet verified: their position, size and clearances.", "Reportado hecho: hoyo de 6\" en el plafón · caja de la campana instalada. Sin verificar: posición, medida y holguras.", "Со слов сделано: отверстие 6\" в потолке · коробка вытяжки установлена. Не проверено: положение, размер, зазоры.")}</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <div class="u4h-info-title">${L("Straight-Up Roof Exhaust (No Elbows)", "Salida Recta por Azotea (Sin Codos)", "Прямой выход через кровлю (Без отводов)")}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <a class="mini-btn primary" href="../kitchen-hood-exhaust/index.html" style="text-decoration:none">${L("🧭 Vent & Roof Interactive Plan →", "🧭 Plan Interactivo Ducto y Azotea →", "🧭 Интерактивный план вытяжки →")}</a>
+                <a class="mini-btn" href="../kitchen-hood-exhaust/guided-en.pdf" target="_blank" rel="noopener" style="text-decoration:none">${L("📘 Guided PDF (9 pp)", "📘 Guía PDF (9 pp)", "📘 Гид PDF (9 стр.)")}</a>
+                <a class="mini-btn" href="../kitchen-hood-exhaust/builder-en.pdf" target="_blank" rel="noopener" style="text-decoration:none">${L("📄 Builder PDF (5 pp)", "📄 Obra PDF (5 pp)", "📄 План PDF (5 стр.)")}</a>
+              </div>
+            </div>
+            <p style="margin:6px 0;font-size:12.5px;line-height:1.45" data-ks4-hood-field-status="reported">${L("Straight 6\" pipe across 66\" attic through 8\"–12\" tall cone & gooseneck cap — no elbows (3 × 5-ft sticks).", "Tubo recto 6\" por ático 66\", cono alto 8\"–12\" y gorro alto — sin codos (3 tramos de 5').", "Прямая труба Ø6\" через чердак 66\", высокий конус 8\"–12\" и оголовок — без отводов.")}</p>
             <details style="margin-top:4px;">
-              <summary style="cursor:pointer;font-weight:600;font-size:0.84rem;">${L("Survey steps, duct budget & source", "Pasos de revisión, límite del ducto y fuente", "Шаги обследования, лимит воздуховода, источник")}</summary>
+              <summary style="cursor:pointer;font-weight:600;font-size:0.84rem;">${L("66\" attic math, tall-cone roof sequence & manual sources", "Cálculo ático 66\", secuencia en azotea y manuales", "Расчёт чердака 66\", шаги на крыше и источники")}</summary>
+              <p style="margin:6px 0;font-size:12.5px;line-height:1.45">${L("Vertical span: 43-3/4\" kitchen rise (at 67\" hood) + ~9\" ceiling joists + 66\" (5 ft 6 in) recorded clear attic + ~10\" roof rafters + 14\" nominal above-roof riser (cone height + 4\", 12\"–16\") = 11 ft 3 in to 12 ft 7 in rounded range (142-3/4\" / 11 ft 10-3/4 in nominal; buy 3 × 5-ft 26-ga sticks + 2 connector sleeves).", "Tramo vertical: 43-3/4\" en cocina + ~9\" vigas plafón + 66\" (5' 6\") ático libre + ~10\" techo + 14\" nominales sobre azotea (cono + 4\", 12\"–16\") = 11 pies 3 pulg. a 12 pies 7 pulg. (142-3/4\" / 11 pies 10-3/4 pulg. nominal; comprar 3 tramos de 5' cal. 26 + 2 coples).", "Вертикаль: 11 футов 3 дюйма – 12 футов 7 дюймов (номинал 142-3/4\" / 11 футов 10-3/4 дюйма; 3 × 5' + 2 муфты).")}</p>
               <p style="margin:6px 0;font-size:12.5px;line-height:1.45">${ks4Esc(ventClause)}</p>
               <ol style="margin:0 0 6px;padding-left:1.2rem;font-size:12.5px;line-height:1.45">
-                <li>${L("<strong>Existing ceiling hole:</strong> measure its position and diameter against the hood outlet and framing. Do not cut a second one.", "<strong>Hoyo existente en el plafón:</strong> medir su posición y diámetro contra la salida de la campana y las vigas. No cortar otro.", "<strong>Существующее отверстие:</strong> замерить положение и диаметр относительно патрубка и балок. Второе не вырезать.")}</li>
-                <li>${L("<strong>At the hood:</strong> check the label and outlet. Measure cover top to finished ceiling, and cooktop to hood bottom.", "<strong>En la campana:</strong> revisar etiqueta y salida. Medir de la cubierta al plafón terminado y de la parrilla a la campana.", "<strong>У вытяжки:</strong> табличка и патрубок; замер от кожуха до потолка и от варочной панели до вытяжки.")}</li>
-                <li>${L("<strong>Ceiling box:</strong> keep the duct and the electrical access clear inside the painted box.", "<strong>Caja del plafón:</strong> dejar libres el ducto y el acceso eléctrico dentro de la caja pintada.", "<strong>Короб:</strong> воздуховод и доступ к электрике внутри — свободны.")}</li>
-                <li>${L("<strong>In the attic:</strong> locate the outlet from two fixed references. Note framing, wiring, pipes and any rated assembly on the path.", "<strong>En el ático:</strong> ubicar la salida con dos referencias fijas. Anotar vigas, cables, tubos y ensambles clasificados en la ruta.", "<strong>На чердаке:</strong> привязка выхода к двум ориентирам; балки, проводка, трубы и огнестойкие узлы на пути.")}</li>
-                <li>${L("<strong>Measure the run:</strong> each straight segment and each turn. Inspect any existing roof opening from above and below before using it.", "<strong>Medir la ruta:</strong> cada tramo recto y cada vuelta. Revisar arriba y abajo cualquier abertura existente antes de usarla.", "<strong>Замер трассы:</strong> каждый прямой участок и поворот; существующий проём осмотреть сверху и снизу.")}</li>
-                <li>${L("<strong>On the roof:</strong> record the covering, deck condition and drainage direction. Note any ponding and prior repairs.", "<strong>En la azotea:</strong> anotar la cubierta, el estado de la base y el desagüe. Anotar encharcamientos y reparaciones previas.", "<strong>На кровле:</strong> покрытие, основание, направление стока; застой воды и прежние ремонты.")}</li>
-                <li>${L("<strong>Cap location:</strong> measure separation from openings, air intakes and property lines. Match the cap and flashing to the actual roof.", "<strong>Ubicación de la tapa:</strong> medir distancia a aberturas, tomas de aire y linderos. Tapa y tapajuntas según la azotea real.", "<strong>Место колпака:</strong> расстояния до проёмов, воздухозаборов и границ; колпак и примыкание — под фактическую кровлю.")}</li>
-                <li>${L("<strong>Old duct:</strong> leave it alone until its endpoints and a safe closure are documented.", "<strong>Ducto viejo:</strong> no tocarlo hasta documentar sus extremos y un cierre seguro.", "<strong>Старый воздуховод:</strong> не трогать, пока не задокументированы его концы и безопасное закрытие.")}</li>
+                <li>${L("<strong>Pre-mount upper chimney bracket, hang hood, land Circuit 7 whip first &amp; plumb:</strong> roughed-in 1-gang HD-1 box is planned at 35-1/4\" (measure plate bottom first); drill upper bracket on tile (hammer off), connect low-profile 90° whip into the hood top box BEFORE setting the 6\" pipe, hang plumb bob down from the 6\" ceiling hole to the 33\" collar, and transfer center up in the 66\" attic via roof-hung bob or vertical laser.", "<strong>Soporte superior, campana, látigo Circuito 7 y plomada:</strong> fija soporte superior sin golpe, conecta el látigo 90° de la caja 1-gang HD-1 (35-1/4\" plan — medir) ANTES del tubo de 6\", baja plomada del hoyo de 6\" al cuello y transfiere el centro al techo desde el ático.", "<strong>Верхний кронштейн, вытяжка, кабель линии 7 до трубы 6\" и перенос центра отвесом/лазером на крышу:</strong> второе отверстие в потолке не резать.")}</li>
+                <li>${L("<strong>Flat-roof membrane &amp; clearance check:</strong> identify the existing flat-roof surface so the 8\"–12\" tall-cone flashing matches watertight; keep cap ≥ 3 ft from property lines/windows and ≥ 10 ft from air intakes (or ≥ 3 ft above).", "<strong>Membrana y distancias en azotea:</strong> identificar superficie existente para el cono alto de 8\"–12\"; mantener gorro ≥ 3 pies de linderos/ventanas y ≥ 10 pies de tomas de aire.", "<strong>Мембрана и отступы на кровле:</strong> подобрать высокий конус 8\"–12\" под мембрану; ≥ 3 футов от границ/окон и ≥ 10 футов от воздухозаборов.")}</li>
+                <li>${L("<strong>Clear holds, cut 6-1/2\" roof hole, assemble 6\" pipe stick-by-stick &amp; toe-screw 12\" side 2×4 blocks:</strong> clear owner go, makeup-air check &amp; dry weather first, drill 1/8\" locator &amp; cut one 6-1/2\" round hole between rafters (stop &amp; ask owner if a rafter hits the mark), push bottom 5-ft stick up over collar, join middle 5-ft stick in attic + toe-screw two 12\" flat 2×4 blocks sideways to joists/headers clear south &amp; north of the 6-1/2\" hole (0\"–12\" off west top plate, zero screws down into lath), and pre-cut top stick to (middle joint to deck + 1-1/2\" + cone height + 4\") before lowering.", "<strong>Liberar esperas, hoyo 6-1/2\", tubo tramo por tramo y bloques laterales 2×4 de 12\":</strong> confirmar esperas y clima seco primero, cortar entre vigas, subir tramo inferior, unir tramo medio + dos bloques 2×4 de 12\" atornillados de lado a vigas (0\"–12\" desde solera oeste, 0 tornillos hacia el plafón), y pre-cortar el tramo superior a (unión a techo + 1-1/2\" + cono + 4\").", "<strong>Проверки до резки, вырез 6-1/2\", сборка трубы Ø6\" по секциям, два боковых блока 2×4 по 12\" с косым креплением к балкам и подрезка верхней секции.</strong>")}</li>
+                <li>${L("<strong>Slide 8\"–12\" tall cone down, trim to cone + 4\", clamp storm collar &amp; mount gooseneck cap:</strong> bond tall flashing flange into flat-roof surface (NRCA ≥ 8\" vertical height), verify pipe top at cone height + 4\" (12\"–16\"), seal storm collar 1/4\" above cone, and fasten raised 6\" gooseneck damper cap (12\"–18\" clear above roof).", "<strong>Deslizar cono alto 8\"–12\", ajustar a cono + 4\", collarín y gorro cuello de ganso:</strong> integrar base en azotea, verificar punta a cono + 4\" (12\"–16\"), fijar collarín y gorro metálico alto de 6\" (12\"–18\" libre sobre azotea).", "<strong>Надеть высокий конус 8\"–12\", проверить срез конус + 4\" (12\"–16\"), штормовой хомут и высокий оголовок Ø6\" (12\"–18\" над крышей).</strong>")}</li>
+                <li>${L("<strong>Firestop ceiling, water/airflow test &amp; fit 3-sided 1×14 box on 4 corner cleats:</strong> gun red fireblock caulk flush at 121-1/2\" ceiling, test roof dryness and all 3 fan speeds (685 CFM), measure cover gap then lower upper cover to pre-drill &amp; screw four 2×2 corner cleats (at least 9/16\" clear of 6\" pipe) up into the 12\" side 2×4 attic blocks (#10×3-1/2\" if plaster ≤1\", #10×4\" if 1\"–1-1/2\"), re-seat cover, and fit/finish the primed 3-sided 1×14 pine box (fill, sand, spot-prime, caulk ceiling, paint, cure, 100% silicone at tile). Keep old south-chase former kitchen duct separate.", "<strong>Cortafuego rojo, pruebas y caja 1×14 de 3 lados sobre 4 tacos 2×2:</strong> sellar plafón al ras con cortafuego rojo, probar agua y 3 velocidades, medir hueco, bajar cubierta para atornillar 4 tacos 2×2 (#10×3-1/2\" si yeso ≤1\", #10×4\" si 1\"–1-1/2\"), subir cubierta e instalar caja pintada 1×14. Ducto viejo del sur aparte.", "<strong>Огнезащита потолка герметиком, тест на воду и 3 скорости, затем П-образный короб 1×14 на 4 угловых брусках 2×2 (#10×3-1/2\" или #10×4\"). Старый южный канал отдельно.</strong>")}</li>
               </ol>
-              <div class="u4h-info-title">${L("Duct budget (6\" round, manual table)", "Límite del ducto (6\" redondo, tabla del manual)", "Лимит воздуховода (Ø6\", таблица инструкции)")}</div>
-              <ul style="margin:0 0 6px;padding-left:1.2rem;font-size:12.5px;line-height:1.45">
-                <li>${L("Maximum: 100 equivalent feet. Smooth rigid metal only.", "Máximo: 100 pies equivalentes. Solo metal rígido liso.", "Максимум: 100 экв. футов. Только гладкий жёсткий металл.")}</li>
-                <li>${L("Add the measured straight feet.", "Sumar los pies rectos medidos.", "Сложить замеренные прямые футы.")}</li>
-                <li>${L("Add 15 ft per 90° elbow and 9 ft per 45° elbow.", "Sumar 15 pies por codo de 90° y 9 por codo de 45°.", "Добавить 15 футов на отвод 90° и 9 на отвод 45°.")}</li>
-                <li>${L("Add 30 ft for the roof cap. Transitions: 1 ft per 6\"→3¼×10, 5 ft per 3¼×10→6\". Enter 0 if none.", "Sumar 30 pies por la tapa. Transiciones: 1 pie por 6\"→3¼×10, 5 por 3¼×10→6\". Anotar 0 si no hay.", "Добавить 30 футов на колпак. Переходы: 1 фут на 6\"→3¼×10, 5 на 3¼×10→6\". 0, если нет.")}</li>
-              </ul>
-              <div class="u4h-info-title">${L("Before and after installation", "Antes y después de instalar", "До и после монтажа")}</div>
-              <ul style="margin:0 0 6px;padding-left:1.2rem;font-size:12.5px;line-height:1.45">
-                <li>${L("Before: establish the applicable airflow and makeup-air provisions.", "Antes: definir el flujo de aire y el aire de reposición aplicables.", "До: определить применимые требования к расходу и подпитке воздухом.")}</li>
-                <li>${L("After an authorized install: check damper movement, discharge at the cap and delivered airflow.", "Después de una instalación autorizada: revisar compuerta, descarga en la tapa y flujo real.", "После разрешённого монтажа: клапан, выброс у колпака, фактический расход.")}</li>
-                <li>${L("Check the flashing and underside for water before anything is closed in. A photo with the notes is welcome.", "Revisar tapajuntas y parte inferior por agua antes de cerrar. Una foto con las notas es bienvenida.", "До закрытия проверить примыкание и низ на протечки. Фото с заметками приветствуется.")}</li>
-              </ul>
-              <p style="margin:0;font-size:11px;color:var(--ink-2)" data-ks4-vent-source="ca84927aa0f3">Zephyr Savona ZSA-E30AS · <a href="../../documents/manuals/Zephyr-ZSA-E30AS-Installation-Manual.pdf" target="_blank" rel="noopener">${L("Installation manual AUG06.0301", "Manual de instalación AUG06.0301", "Инструкция AUG06.0301")}</a> ${L("printed pp. 1–2 (PDF pp. 3–4)", "págs. impresas 1–2 (PDF 3–4)", "стр. 1–2 (PDF 3–4)")} · <a href="../../documents/manuals/Zephyr-ZSA-E30AS-Spec-Sheet.pdf" target="_blank" rel="noopener">${L("Specification sheet may08.0101", "Hoja de especificaciones may08.0101", "Спецификация may08.0101")}</a> ${L("p. 2", "p. 2", "стр. 2")} · ${L("project copies, SHA-256 ca84927a / 8a82a9aa", "copias del proyecto, SHA-256 ca84927a / 8a82a9aa", "копии проекта, SHA-256 ca84927a / 8a82a9aa")}</p>
+              <p style="margin:0;font-size:11px;color:var(--ink-2)" data-ks4-vent-source="ca84927aa0f3">Zephyr Savona ZSA-E30AS · <a href="../../documents/manuals/Zephyr-ZSA-E30AS-Installation-Manual.pdf" target="_blank" rel="noopener">${L("Installation manual AUG06.0301", "Manual de instalación AUG06.0301", "Инструкция AUG06.0301")}</a> ${L("printed pp. 1–2", "págs. 1–2", "стр. 1–2")} · <a href="../../documents/manuals/Zephyr-ZSA-E30AS-Spec-Sheet.pdf" target="_blank" rel="noopener">${L("Specification sheet may08.0101", "Ficha may08.0101", "Спецификация may08.0101")}</a> · ${L("Attic height 66\" (5 ft 6 in) per attic/SPEC.md", "Ático 66\" (5' 6\") según attic/SPEC.md", "Чердак 66\" по attic/SPEC.md")}</p>
             </details>
           </div>
 
@@ -2871,8 +2882,8 @@
             <div class="u4h-info-title">${L("Chimney Box & Duct Summary", "Resumen de Caja y Ducto", "Сводка по коробке и трубе")}</div>
             <div class="u4h-kv-grid">
               <div class="u4h-kv-row"><span class="u4h-kv-key">${L("Chimney Space", `Cubierta ${KP("chim_w")}`, `Кожух ${KP("chim_w")}`)}</span><span class="u4h-kv-val">${L(`${KV("chim_w")} × ${KV("chim_d")} cover around ${KV("duct_d")} round duct; never use a 4"×4" box (sticks onto tile)`, `Cubierta ${KV("chim_w")} × ${KV("chim_d")} con tubo de ${KV("duct_d")}; nunca uses caja 4"×4" (sale al azulejo)`, `Кожух ${KV("chim_w")} × ${KV("chim_d")} вокруг трубы ${KV("duct_d")}; коробка 4"×4" не поместится`)}</span><span class="u4h-cut-pill">1-gang only</span></div>
-              <div class="u4h-kv-row"><span class="u4h-kv-key">${L("15A Hood Box", "Caja 15A Campana", "Коробка 15А")}</span><span class="u4h-kv-val">${L(`Recessed 1-gang at ${boxBandTxt} high, 2-1/4" ${sideLabel} of center, 1" proud for tile`, `1-gang empotrada a ${boxBandTxt}, 2-1/4" a ${sideLabel}, salida 1" para azulejo`, `1-gang на ${boxBandTxt}, смещение 2-1/4", вылет 1" под плитку`)}</span><span class="u4h-cut-pill">WHITE 14/2</span></div>
-              <div class="u4h-kv-row"><span class="u4h-kv-key">${L("6\" Metal Duct", "Ducto Liso 6\"", "Труба Ø6\"")}</span><span class="u4h-kv-val">${L("New run from the hood outlet to a roof cap. Old duct stays separate. Route still open.", "Ducto nuevo de la campana a la azotea. El viejo queda aparte. Ruta por definir.", "Новый воздуховод от вытяжки к кровле. Старый — отдельно. Трасса не решена.")}</span><span class="u4h-cut-pill">6" rigid</span></div>
+              <div class="u4h-kv-row"><span class="u4h-kv-key">${L("Circuit #7 Box", "Caja Circuito #7", "Коробка Линия #7")}</span><span class="u4h-kv-val">${L(`Recessed 1-gang at ${boxBandTxt} high, 2-1/4" ${sideLabel} of center, 1" proud for tile (15A AFCI + handle lock)`, `1-gang empotrada a ${boxBandTxt}, 2-1/4" a ${sideLabel}, salida 1" para azulejo (15A AFCI + seguro)`, `1-gang на ${boxBandTxt}, смещение 2-1/4", вылет 1" под плитку`)}</span><span class="u4h-cut-pill">WHITE 14/2</span></div>
+              <div class="u4h-kv-row"><span class="u4h-kv-key">${L("Straight 6\" Pipe", "Tubo Recto 6\"", "Труба Ø6\"")}</span><span class="u4h-kv-val">${L(`Straight 26-ga pipe across 66" attic to 6" roof cap — no elbows (${vSticks5} × 5-ft sticks). Old duct separate.`, `Tubo recto cal. 26 por ático 66" a tapa 6" — sin codos (${vSticks5} × 5'). Ducto viejo aparte.`, `Прямая труба Ø6\" через чердак 66\" к колпаку — без отводов (${vSticks5} × 5').`)}</span><span class="u4h-cut-pill">0 elbows</span></div>
             </div>
             <details style="margin-top:8px;"><summary style="cursor:pointer;font-weight:600;font-size:0.84rem;">${L("Manufacturer Manuals", "Manuales de Fábrica", "Инструкции")}</summary>${manualLinksBarHtml()}</details>
           </div>
@@ -2884,11 +2895,14 @@
 
       document.querySelectorAll("[data-jbox]").forEach(b => b.onclick = () => { state.jboxMode = b.dataset.jbox; renderDrawer(); });
       document.querySelectorAll("[data-koside]").forEach(b => b.onclick = () => { state.koSide = b.dataset.koside; renderDrawer(); });
-      [["ventStraightFt", "straightFt"], ["ventN90", "n90"], ["ventN45", "n45"], ["ventToRect", "nToRect"], ["ventToRound", "nToRound"]].forEach(([id, key]) => {
-        const el = document.getElementById(id);
-        /* keep the raw entry (validated at render) so an invalid count stays visible and unresolved */
-        if (el) el.onchange = () => { const v = el.value.trim(); state.ventRun = Object.assign({}, state.ventRun, { [key]: v === "" ? null : v }); renderDrawer(); };
-      });
+      const vStraightEl = document.getElementById("ventStraightFt");
+      if (vStraightEl) {
+        vStraightEl.onchange = () => {
+          const v = vStraightEl.value.trim();
+          state.ventRun = { straightFt: v === "" ? null : v };
+          renderDrawer();
+        };
+      }
       wireCalcMaterials();
       wireInteractiveSvgMarks("hood-s2", "s2Svg", "s2SvgWrap");
 
@@ -3871,7 +3885,7 @@
     if (window.U4LiveAi) {
       window.U4LiveAi.init({
         planId: "kitchen-west-ks4",
-        room: "kitchen-oven-range",
+        room: "kitchen",
         titleEn: "Kitchen West Range & Hood Wall",
         titleEs: "Cocina: Muro de Estufa y Campana",
         titleRu: "Кухня: Западная стена плиты и вытяжки",

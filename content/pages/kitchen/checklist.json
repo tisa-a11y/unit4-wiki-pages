@@ -27,9 +27,9 @@
     },
     {
       "done": false,
-      "en": "Rough in Kitchen circuits #1, #2, #4–#9 wall-by-wall (Yellow 12/2 and White 14/2) and photograph all open-wall boxes with a tape",
-      "es": "Cablear circuitos #1, #2, #4–#9 muro por muro (Amarillo 12/2 y Blanco 14/2) y fotografiar todas las cajas abiertas con cinta",
-      "ru": "Проложить линии кухни #1, #2, #4–#9 по стенам (жёлтый 12/2 и белый 14/2) и сфотографировать открытые коробки с рулеткой"
+      "en": "Rough in Kitchen circuits 1 to 8 wall-by-wall (Yellow 12/2 on 1 to 4, White 14/2 on 5 to 8) and photograph open boxes",
+      "es": "Cablear circuitos 1 a 8 muro por muro (Amarillo 12/2 en 1 a 4, Blanco 14/2 en 5 a 8) y fotografiar cajas abiertas",
+      "ru": "Проложить линии кухни 1–8 по стенам (жёлтый 12/2 на 1–4, белый 14/2 на 5–8) и сфотографировать открытые коробки"
     },
     {
       "done": false,
@@ -39,9 +39,9 @@
     },
     {
       "done": false,
-      "en": "Stage 1/2\" drywall indoors on Mon, Dec 7 (close no walls yet), then install cabinets, countertop, zero-metal tile, and floor",
-      "es": "Estibar tablaroca 1/2\" bajo techo el lun 7 dic (sin cerrar muros aún), e instalar después gabinetes, cubierta, azulejo y piso",
-      "ru": "Принять ГКЛ 1/2\" в сухой зоне в пн, 7 дек. (стены пока не зашивать), затем поставить шкафы, столешницу, плитку и пол"
+      "en": "Confirm dry indoor staging for 1/2\" drywall (close no walls yet), then install cabinets, countertop, zero-metal tile, and floor",
+      "es": "Confirmar estiba seca bajo techo de tablaroca 1/2\" (sin cerrar muros aún), e instalar después gabinetes, cubierta, azulejo y piso",
+      "ru": "Проверить сухое хранение ГКЛ 1/2\" (стены пока не зашивать), затем поставить шкафы, столешницу, плитку и пол"
     }
   ]
 }

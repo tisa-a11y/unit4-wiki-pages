@@ -45,6 +45,7 @@ EDITABLE_PLAN_PAIRS = [
     ("plans/kitchen-electrical", "kitchen/kitchen-electrical-plan-data.json", True),
     ("plans/kitchen-floor-plan", "kitchen/kitchen-cabinet-schedule.json", False),
     ("plans/kitchen-west-ks4", "kitchen/kitchen-west-ks4-plan-data.json", True),
+    ("plans/kitchen-hood-exhaust", "kitchen/kitchen-hood-exhaust-plan-data.json", False),
     ("plans/dining-subpanel", "electrical/whole-unit-electrical-master-data.json", True),
     ("plans/whole-unit-electrical", "electrical/whole-unit-electrical-master-data.json", True),
     ("plans/attic-hatch", "attic/attic-hatch-plan-data.json", False),

@@ -10,7 +10,7 @@
   <a class="u4-plan-launch-card" href="#doc:2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_EN">
     <span class="u4-plan-launch-kicker">2. Электрика кухни R14 &middot; Линии 1–8</span>
     <strong class="u4-plan-launch-title">Пошаговый электроплан кухни R14 (по частям)</strong>
-    <span class="u4-plan-launch-desc">Часть 0 начало, часть 1 щиток столовой, затем стена холодильника, стена мойки, стена плиты и свет. Рабочий план — на странице кухни.</span>
+    <span class="u4-plan-launch-desc">Часть 0 начало, часть 1 щиток столовой, затем стена холодильника, стена мойки, стена плиты и свет. Рабочий план на 24 стр. — ниже в разделе «Планы и документы».</span>
     <span class="u4-plan-launch-cta">Открыть пошаговый план кухни &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:bathroom-electrical">

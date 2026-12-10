@@ -42,9 +42,9 @@
       "electrical_box": {
         "id": "HD-1",
         "circuit": "HD",
-        "panel_space": 8,
+        "panel_space": 7,
         "amps": 15,
-        "breaker": "15A AFCI + Breaker Handle Lock-Off (BRN115AF + BRLW1)",
+        "breaker": "15A AFCI + Breaker Handle Lock-Off (Dining Subpanel Space #7, BRN115AF + BRLW1)",
         "box_type": "Flush 1-gang 2\"×3\" box set ~1\" proud for 1/2\" HardieBacker + tile (direct hardwire into Zephyr top wiring box)",
         "center_from_south_step_in": 33.0,
         "offset_from_cl_in": 2.25,
@@ -54,30 +54,34 @@
         "measure_boundary": "aff",
         "verified": "LOCKED",
         "supersedes": "Retired 4\"×4\" wall J-box at 100\" / 104\" above finished floor",
-        "source": "Zephyr Savona ZSA-E30AS Manual p. 3 + kitchen/SPEC.md (2026-11-20)"
+        "source": "Zephyr Savona ZSA-E30AS Manual p. 3 + kitchen/SPEC.md + Kitchen Electrical R14 [RUL-20261208-07]"
       },
       "source": "Zephyr Spec may08.0101 + Manual AUG06.0301",
       "vent_route": {
-        "selected": "dedicated_roof_discharge",
-        "status": "direction_selected_field_layout_pending",
-        "en": "Use the Savona's top outlet for a dedicated rigid-metal exhaust run through the attic to a roof cap. Keep the former left-chase kitchen duct separate. Record the post-raise gap, framing bay, straight lengths, fittings, roof covering and terminal clearances. The 6-in ceiling hole is reported drilled (owner report, Dec 4; position, diameter and clearances not verified); do not cut a second one. Resolve opening reuse versus a new roof opening, flashing, makeup-air applicability and permit/inspection requirements before any further cut or final connection. The painted rectangular ceiling box remains selected. Its color and dimensions are open.",
-        "es": "Desde la salida superior de la campana Savona, llevar un ducto exclusivo de metal rígido por el ático hasta una salida al exterior en la azotea. Mantener separado el ducto anterior del cajón izquierdo. Medir el espacio sobre el cubreducto después de subir la campana, el claro entre las vigas, los tramos rectos y las distancias a las aberturas y tomas de aire. Identificar la cubierta de la azotea y los codos necesarios. El hoyo de 6 pulg. en el plafón ya está hecho (reporte de la dueña, 4 dic; posición, diámetro y holguras sin verificar); no cortar otro. Antes de cualquier otro corte o de conectar, resolver si sirve una abertura existente o se necesita otra, el detalle de impermeabilización, el aire de reposición y los permisos e inspecciones aplicables. Ya se eligió la caja rectangular pintada junto al plafón. Faltan el color y las medidas.",
+        "selected": "straight_vertical_roof_discharge_zero_elbows",
+        "status": "straight_vertical_route_locked_verify_plumb_and_membrane",
+        "recorded_attic_clear_height_in": 66,
+        "net_straight_pipe_ft": "11 ft 3 in to 12 ft 7 in (142-3/4 in / 11 ft 10-3/4 in nominal)",
+        "buy_pipe_sticks": "3 x 5-ft sticks (15 ft total; all 3 oriented crimped end down) of 6-in 26-gauge smooth rigid galvanized pipe",
+        "elbows_allowed": 0,
+        "isolated_builder_plan_pdf": "plans/kitchen-hood-exhaust/builder-en.pdf",
+        "isolated_guided_plan_pdf": "plans/kitchen-hood-exhaust/guided-en.pdf",
+        "en": "Run a continuous straight-up 6\" smooth rigid 26-gauge galvanized steel pipe vertically from the Savona's top outlet through the existing 6\" ceiling hole (121-1/2\" AFF), straight across the recorded 66\" (5 ft 6 in) clear attic cavity, and out through the flat roof with zero elbows (both NRCA 8\"-minimum flat-roof termination methods are fully instructed in plans/kitchen-hood-exhaust/: Option A 8\" to 12\" tall-cone flashing jack + 6\" storm collar + raised 6\" metal gooseneck damper cap, OR Option B site-built 11\"x11\" inside 2x10/2x12 wood roof curb at least 8\" above membrane + 45-degree cant strips + wrapped base flashing + 14-1/2\"x14-1/2\" counterflashing cap adapter + raised 6\" gooseneck damper cap, 12\" to 18\" clear above the flat roof). Keep the former south-chase kitchen duct completely separate. Net vertical pipe is 11 ft 3 in to 12 ft 7 in (142-3/4 in / 11 ft 10-3/4 in nominal under Option A; 141 to 143 in nominal under Option B; buy 3 five-foot 26-gauge sticks = 15 ft, all 3 oriented crimped end down, plus 2 backup connector sleeves; 42 of 100 equivalent ft including the 30-ft roof cap). Check plumb alignment through the drilled 6\" ceiling hole (do not cut a second ceiling hole) and inspect the flat-roof slope and membrane before cutting the single 6-1/2\" roof opening. The painted rectangular ceiling box (both Option A square butt-lap 1x14 primed pine and Option B 45-degree mitered 3/4\" primed poplar on the same four 2x2 corner cleats screwed up into two 12\" flat 2x4 attic blocks are fully instructed) closes the top cover gap; its paint color and post-raise cut height remain open.",
+        "es": "Llevar un tubo recto vertical continuo de acero galvanizado rígido liso calibre 26 de 6\" desde la salida superior de la Savona por el hoyo existente de 6\" en el plafón (121-1/2\" AFF), cruzando recto el ático registrado de 66\" (5 pies 6 pulg.) de altura libre, hasta la azotea plana sin codos (ambas opciones de salida en azotea de al menos 8\" están completas en plans/kitchen-hood-exhaust/: Opción A cono alto de 8\" a 12\" + collarín de tormenta de 6\" + gorro metálico cuello de ganso de 6\", u Opción B brocal de madera 2x10/2x12 de 11\"x11\" interior y al menos 8\" de alto + chaflanes a 45° + membrana doblada arriba + tapa adaptadora 14-1/2\"x14-1/2\" + gorro cuello de ganso de 6\", 12\" a 18\" libre sobre la azotea). Mantener totalmente separado el ducto viejo del cajón sur. El tramo recto neto mide 11 pies 3 pulg. a 12 pies 7 pulg. (comprar 3 tramos de 5 pies calibre 26 = 15 pies, los 3 con extremo corrugado hacia abajo, más 2 coples de respaldo; 42 de 100 pies equivalentes contando 30 pies del gorro). Verificar plomada por el hoyo de 6\" (no cortar otro hoyo en plafón) y pendiente/membrana antes de abrir el hoyo único de 6-1/2\" en la azotea. La caja rectangular pintada (ambas opciones incluidas: Opción A pino 1x14 a tope recto y Opción B álamo 3/4\" a inglete 45° sobre los mismos cuatro tacos 2x2 atornillados a dos bloques planos 2x4 de 12\" en el ático) cierra el espacio junto al plafón; faltan el color y la altura medida tras subir la cubierta.",
         "unknowns": [
           "post_raise_cover_to_ceiling_gap",
-          "attic_framing_bay_and_offsets",
-          "straight_run_length_and_fittings",
-          "roof_covering_slope_and_condition",
-          "opening_reuse_or_new_opening",
-          "roof_cap_and_flashing_detail",
-          "terminal_clearances",
-          "makeup_air_applicability",
-          "permit_and_inspection_path",
-          "enclosure_dimensions_and_color",
-          "existing_ceiling_hole_position_diameter_and_clearance"
+          "plumb_alignment_through_drilled_6in_ceiling_hole",
+          "exact_top_stick_trim_length",
+          "flat_roof_membrane_type_for_flashing_match",
+          "terminal_clearances_3ft_lot_10ft_intake",
+          "enclosure_paint_color_and_taped_height",
+          "old_left_chase_duct_diameter_and_cap"
         ],
-        "duct_run_basis": "Zephyr manual AUG06.0301 printed p. 1 (project file SHA-256 ca84927a): 6 in round rigid smooth metal; measured straight feet + 15 ft per 90° elbow + 9 ft per 45° elbow + 1 ft per 6 in to 3-1/4 x 10 transition + 5 ft per 3-1/4 x 10 to 6 in transition + 30 ft roof cap, within 100 equivalent ft. Every count must be entered (0 where none). Field total not measured.",
-        "source": "Tisa's Dec 4 instruction (vent the hood through the roof instead of the existing duct; update only the K-S4 hood-venting portion); Zephyr Savona ZSA-E30AS installation manual AUG06.0301 printed pp. 1-2 = project file kitchen/Zephyr-Savona-ZSA-E30AS-Installation-Manual.pdf (SHA-256 ca84927aa0f3694727f81fd408dc238efebd274ab096023b943ff54c03daee03; manual index id zephyr-zsa-e30as-install); spec sheet may08.0101 = kitchen/Zephyr-Savona-ZSA-E30AS-Spec-Sheet.pdf (SHA-256 8a82a9aaa057c0d87c5fe2f89876a26f1c406ced2c99075f8b2098d5ce36efe1); kitchen/SPEC.md",
-        "date": "2026-12-04"
+        "duct_run_basis": "Tisa Dec 9 straight-up zero-elbow & flat-roof tall-cap rulings [RUL-20261209-04, -05, -06] + attic/SPEC.md recorded 66 in clear attic cavity + NRCA >= 8 in flat-roof flashing + Zephyr manual AUG06.0301 p. 1: 6 in round 26-ga smooth rigid galvanized steel straight up with 0 elbows (~12 ft straight + 0 ft elbows + 30 ft roof cap = ~42 of 100 equivalent ft max).",
+        "source": "Tisa's Dec 9 rulings [RUL-20261209-04 .. -09, -13, -14] (straight up through the roof with zero elbows; isolated hood exhaust exit Builder, Guided & Interactive plans with full instructions for both options; only HD-1 1-gang electrical box confirmed roughed in); attic/SPEC.md line 60 & hvac/SPEC.md line 53 (recorded 66 in / 5 ft 6 in clear attic cavity); Zephyr Savona ZSA-E30AS installation manual AUG06.0301 = documents/manuals/Zephyr-ZSA-E30AS-Installation-Manual.pdf; spec sheet may08.0101 = documents/manuals/Zephyr-ZSA-E30AS-Spec-Sheet.pdf; kitchen/SPEC.md",
+        "date": "2026-12-09",
+        "flashing_and_cap": "Both NRCA 8-in-minimum options fully instructed per [RUL-20261209-14]: Option A (8 to 12 in tall-cone flat-roof flashing jack + pipe trimmed to cone + 4 in) OR Option B (site-built 11x11 in inside 2x10/2x12 wood roof curb at least 8 in above membrane + 45-deg cant strips + 14-1/2x14-1/2 in counterflashing cap adapter + pipe trimmed to curb + 3 in), each with 6 in storm collar + raised 6 in metal gooseneck damper cap (12 to 18 in clear above flat roof)",
+        "isolated_interactive_plan": "plans/kitchen-hood-exhaust/index.html"
       },
       "field_reports": [
         {
@@ -237,9 +241,9 @@
   "field_overrides": [],
   "pins": [],
   "site_state": {
-    "status_now_watermark": "2026-12-07 18:17 PT",
-    "status_now_sha256": "33aea4c8bd79",
-    "status_now_sha256_12": "33aea4c8bd79",
+    "status_now_watermark": "2026-12-09",
+    "status_now_sha256": "2112ffa5f623",
+    "status_now_sha256_12": "2112ffa5f623",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
@@ -376,8 +380,8 @@
         ]
       },
       {
-        "id": "hold:kitchen:ea3073f7",
-        "text": "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
+        "id": "hold:kitchen:835c3901",
+        "text": "**Ducting & Ceiling Gap:** `6\"` round rigid smooth sheet metal ONLY (max `100` equivalent ft; zero flex duct). **Confirmed `2026-11-20` (Tisa):** the **existing duct in the left chase is dedicated solely to kitchen range exhaust** (nothing else connected — zero shared bath fans or furnace flues). **John/crew owns the kitchen duct check and work** (**NEXT HVAC / Serge & Alex are furnace/heating only — kitchen range hood exhaust is NOT in NEXT HVAC's scope**); **locked straight-up route (Dec 9, `[RUL-20261209-04, -05, -06]`):** the hood exhausts **straight vertically up with `0` elbows** through a new dedicated `6\"` `26-gauge` smooth galvanized rigid-metal run (`3 × 5-ft` sticks + `2` couplings for `11 ft 3 in to 12 ft 7 in` (`142-3/4\"` / `11 ft 10-3/4 in` nominal; `14\"` nominal above-roof pipe rise = cone height + `4\"`) net pipe) rising from the `77-3/4\"` hood collar (`67\"` hood bottom) through the `121-1/2\"` ceiling, across the **`66\"` clear attic cavity**, and straight through the flat roof (drawn with the **RECOMMENDED** low-slope assembly awaiting owner confirmation: **`8\"–12\"` tall-cone flat-roof flashing jack [`>= 8\"` NRCA vertical base flashing] + `6\"` storm collar + raised `6\"` metal gooseneck damper cap [`12\"–18\"` clear discharge opening above the flat roof]**); the old left-chase duct stays completely disconnected (trace endpoints & measure diameter before capping separately). Dedicated Builder, Guided, and Interactive vent installation plans (`plans/kitchen-hood-exhaust/`, Draft PR `#38`, staged for Tisa's publish go) + K-S4 Step 3 carry the full sequence, equipment, and supplies. Standard Savona covers reach `110\"–117\"` AFF vs. `121-1/2\"` Magicplan ceiling; the selected painted rectangular ceiling box closes that gap (measure the post-raise gap; the earlier Option A tiled soffit / Option B `Z1C-00SA` choices are superseded). Confirmed `2026-11-20` (Tisa): owned Viking `VGCC5304BSS` has LOW `1\"` island trim ONLY (NO `8\"` high backguard) — maintain non-combustible `1/2\"` HardieBacker + full-height tile behind the range, and keep Step 4 focused on checking the `1/2\"` gas shutoff (`≤ 2\"` poke-out); the range plugs into its outlet in the right base cabinet, not behind the range (Tisa, 2026-12-09: \"the range outlet should be at the right base\").",
         "source": "spec",
         "provenance": [
           "spec"
@@ -400,12 +404,72 @@
       "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
       "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
-      "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
+      "**Ducting & Ceiling Gap:** `6\"` round rigid smooth sheet metal ONLY (max `100` equivalent ft; zero flex duct). **Confirmed `2026-11-20` (Tisa):** the **existing duct in the left chase is dedicated solely to kitchen range exhaust** (nothing else connected — zero shared bath fans or furnace flues). **John/crew owns the kitchen duct check and work** (**NEXT HVAC / Serge & Alex are furnace/heating only — kitchen range hood exhaust is NOT in NEXT HVAC's scope**); **locked straight-up route (Dec 9, `[RUL-20261209-04, -05, -06]`):** the hood exhausts **straight vertically up with `0` elbows** through a new dedicated `6\"` `26-gauge` smooth galvanized rigid-metal run (`3 × 5-ft` sticks + `2` couplings for `11 ft 3 in to 12 ft 7 in` (`142-3/4\"` / `11 ft 10-3/4 in` nominal; `14\"` nominal above-roof pipe rise = cone height + `4\"`) net pipe) rising from the `77-3/4\"` hood collar (`67\"` hood bottom) through the `121-1/2\"` ceiling, across the **`66\"` clear attic cavity**, and straight through the flat roof (drawn with the **RECOMMENDED** low-slope assembly awaiting owner confirmation: **`8\"–12\"` tall-cone flat-roof flashing jack [`>= 8\"` NRCA vertical base flashing] + `6\"` storm collar + raised `6\"` metal gooseneck damper cap [`12\"–18\"` clear discharge opening above the flat roof]**); the old left-chase duct stays completely disconnected (trace endpoints & measure diameter before capping separately). Dedicated Builder, Guided, and Interactive vent installation plans (`plans/kitchen-hood-exhaust/`, Draft PR `#38`, staged for Tisa's publish go) + K-S4 Step 3 carry the full sequence, equipment, and supplies. Standard Savona covers reach `110\"–117\"` AFF vs. `121-1/2\"` Magicplan ceiling; the selected painted rectangular ceiling box closes that gap (measure the post-raise gap; the earlier Option A tiled soffit / Option B `Z1C-00SA` choices are superseded). Confirmed `2026-11-20` (Tisa): owned Viking `VGCC5304BSS` has LOW `1\"` island trim ONLY (NO `8\"` high backguard) — maintain non-combustible `1/2\"` HardieBacker + full-height tile behind the range, and keep Step 4 focused on checking the `1/2\"` gas shutoff (`≤ 2\"` poke-out); the range plugs into its outlet in the right base cabinet, not behind the range (Tisa, 2026-12-09: \"the range outlet should be at the right base\").",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
     "active_holds_count": 9,
-    "pending_triage_count": 1,
+    "pending_triage_count": 6,
     "pending_triage_notes": [
+      {
+        "item_id": "2026-12-09_1728_tisa_owner_RUL-20261209-06-Dedicated-Guided-and-Interactive-Hood-Vent-Roof-Penetration-Plans",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Tisa (`17:28:02 PT`):** *\"I want a dedicated guided plan and interactive plan just for the vent installation since roof penetration and all that is very complicated.",
+        "mtime": "2026-12-10T01:33:56+00:00"
+      },
+      {
+        "item_id": "2026-12-09_1726_tisa_owner_RUL-20261209-03-John-Confirmed-Kitchen-Hood-RoughIn-and-Flat-Roof-Cap-Height",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Timestamp (UTC):** `2026-12-10T01:27:30Z` (`2026-12-09 17:27 PT`)",
+        "mtime": "2026-12-10T01:27:56+00:00"
+      },
+      {
+        "item_id": "2026-12-09_1712_tisa_owner_RUL-20261209-02-Mobile-Interactive-Plans-Zero-Top-Blocks",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Timestamp (UTC):** `2026-12-10T01:12:00Z` (`2026-12-09 17:12 PT`)",
+        "mtime": "2026-12-10T01:12:48+00:00"
+      },
+      {
+        "item_id": "2026-12-09_1644_tisa_owner_RUL-20261209-01-Hood-Exhaust-Straight-Up-Zero-Elbows-and-Isolated-Plan",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Timestamp (UTC):** `2026-12-10T00:44:00Z` (`2026-12-09 16:44 PT`)",
+        "mtime": "2026-12-10T00:44:49+00:00"
+      },
+      {
+        "item_id": "2026-12-08_1520_John-PM_Kitchen-fridge-wall-stud-depth",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "john_lead",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Creator: John Speer (field lead); recorded by Manager Dibble, ChatGPT voice.",
+        "mtime": "2026-12-08T23:22:03+00:00"
+      },
       {
         "item_id": "2026-12-07_1723_AG-PM_RUL-20261207-09-Smoke-Detector-Existing-Wiring-Receipt",
         "status": "pending_triage",
@@ -421,13 +485,13 @@
     ],
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
-    "spec_sha256_12": "0328660a3ed2",
-    "source_generation": "d1cd7a0681a398eb"
+    "spec_sha256_12": "bc20f758edde",
+    "source_generation": "116b610d2f51cf13"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 18:17 PT",
-    "status_now_sha256": "33aea4c8bd79",
-    "status_now_sha256_12": "33aea4c8bd79",
+    "status_now_watermark": "2026-12-09",
+    "status_now_sha256": "2112ffa5f623",
+    "status_now_sha256_12": "2112ffa5f623",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
@@ -564,8 +628,8 @@
         ]
       },
       {
-        "id": "hold:kitchen:ea3073f7",
-        "text": "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
+        "id": "hold:kitchen:835c3901",
+        "text": "**Ducting & Ceiling Gap:** `6\"` round rigid smooth sheet metal ONLY (max `100` equivalent ft; zero flex duct). **Confirmed `2026-11-20` (Tisa):** the **existing duct in the left chase is dedicated solely to kitchen range exhaust** (nothing else connected — zero shared bath fans or furnace flues). **John/crew owns the kitchen duct check and work** (**NEXT HVAC / Serge & Alex are furnace/heating only — kitchen range hood exhaust is NOT in NEXT HVAC's scope**); **locked straight-up route (Dec 9, `[RUL-20261209-04, -05, -06]`):** the hood exhausts **straight vertically up with `0` elbows** through a new dedicated `6\"` `26-gauge` smooth galvanized rigid-metal run (`3 × 5-ft` sticks + `2` couplings for `11 ft 3 in to 12 ft 7 in` (`142-3/4\"` / `11 ft 10-3/4 in` nominal; `14\"` nominal above-roof pipe rise = cone height + `4\"`) net pipe) rising from the `77-3/4\"` hood collar (`67\"` hood bottom) through the `121-1/2\"` ceiling, across the **`66\"` clear attic cavity**, and straight through the flat roof (drawn with the **RECOMMENDED** low-slope assembly awaiting owner confirmation: **`8\"–12\"` tall-cone flat-roof flashing jack [`>= 8\"` NRCA vertical base flashing] + `6\"` storm collar + raised `6\"` metal gooseneck damper cap [`12\"–18\"` clear discharge opening above the flat roof]**); the old left-chase duct stays completely disconnected (trace endpoints & measure diameter before capping separately). Dedicated Builder, Guided, and Interactive vent installation plans (`plans/kitchen-hood-exhaust/`, Draft PR `#38`, staged for Tisa's publish go) + K-S4 Step 3 carry the full sequence, equipment, and supplies. Standard Savona covers reach `110\"–117\"` AFF vs. `121-1/2\"` Magicplan ceiling; the selected painted rectangular ceiling box closes that gap (measure the post-raise gap; the earlier Option A tiled soffit / Option B `Z1C-00SA` choices are superseded). Confirmed `2026-11-20` (Tisa): owned Viking `VGCC5304BSS` has LOW `1\"` island trim ONLY (NO `8\"` high backguard) — maintain non-combustible `1/2\"` HardieBacker + full-height tile behind the range, and keep Step 4 focused on checking the `1/2\"` gas shutoff (`≤ 2\"` poke-out); the range plugs into its outlet in the right base cabinet, not behind the range (Tisa, 2026-12-09: \"the range outlet should be at the right base\").",
         "source": "spec",
         "provenance": [
           "spec"
@@ -588,12 +652,72 @@
       "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
       "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
-      "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
+      "**Ducting & Ceiling Gap:** `6\"` round rigid smooth sheet metal ONLY (max `100` equivalent ft; zero flex duct). **Confirmed `2026-11-20` (Tisa):** the **existing duct in the left chase is dedicated solely to kitchen range exhaust** (nothing else connected — zero shared bath fans or furnace flues). **John/crew owns the kitchen duct check and work** (**NEXT HVAC / Serge & Alex are furnace/heating only — kitchen range hood exhaust is NOT in NEXT HVAC's scope**); **locked straight-up route (Dec 9, `[RUL-20261209-04, -05, -06]`):** the hood exhausts **straight vertically up with `0` elbows** through a new dedicated `6\"` `26-gauge` smooth galvanized rigid-metal run (`3 × 5-ft` sticks + `2` couplings for `11 ft 3 in to 12 ft 7 in` (`142-3/4\"` / `11 ft 10-3/4 in` nominal; `14\"` nominal above-roof pipe rise = cone height + `4\"`) net pipe) rising from the `77-3/4\"` hood collar (`67\"` hood bottom) through the `121-1/2\"` ceiling, across the **`66\"` clear attic cavity**, and straight through the flat roof (drawn with the **RECOMMENDED** low-slope assembly awaiting owner confirmation: **`8\"–12\"` tall-cone flat-roof flashing jack [`>= 8\"` NRCA vertical base flashing] + `6\"` storm collar + raised `6\"` metal gooseneck damper cap [`12\"–18\"` clear discharge opening above the flat roof]**); the old left-chase duct stays completely disconnected (trace endpoints & measure diameter before capping separately). Dedicated Builder, Guided, and Interactive vent installation plans (`plans/kitchen-hood-exhaust/`, Draft PR `#38`, staged for Tisa's publish go) + K-S4 Step 3 carry the full sequence, equipment, and supplies. Standard Savona covers reach `110\"–117\"` AFF vs. `121-1/2\"` Magicplan ceiling; the selected painted rectangular ceiling box closes that gap (measure the post-raise gap; the earlier Option A tiled soffit / Option B `Z1C-00SA` choices are superseded). Confirmed `2026-11-20` (Tisa): owned Viking `VGCC5304BSS` has LOW `1\"` island trim ONLY (NO `8\"` high backguard) — maintain non-combustible `1/2\"` HardieBacker + full-height tile behind the range, and keep Step 4 focused on checking the `1/2\"` gas shutoff (`≤ 2\"` poke-out); the range plugs into its outlet in the right base cabinet, not behind the range (Tisa, 2026-12-09: \"the range outlet should be at the right base\").",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
     ],
     "active_holds_count": 9,
-    "pending_triage_count": 1,
+    "pending_triage_count": 6,
     "pending_triage_notes": [
+      {
+        "item_id": "2026-12-09_1728_tisa_owner_RUL-20261209-06-Dedicated-Guided-and-Interactive-Hood-Vent-Roof-Penetration-Plans",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Tisa (`17:28:02 PT`):** *\"I want a dedicated guided plan and interactive plan just for the vent installation since roof penetration and all that is very complicated.",
+        "mtime": "2026-12-10T01:33:56+00:00"
+      },
+      {
+        "item_id": "2026-12-09_1726_tisa_owner_RUL-20261209-03-John-Confirmed-Kitchen-Hood-RoughIn-and-Flat-Roof-Cap-Height",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Timestamp (UTC):** `2026-12-10T01:27:30Z` (`2026-12-09 17:27 PT`)",
+        "mtime": "2026-12-10T01:27:56+00:00"
+      },
+      {
+        "item_id": "2026-12-09_1712_tisa_owner_RUL-20261209-02-Mobile-Interactive-Plans-Zero-Top-Blocks",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Timestamp (UTC):** `2026-12-10T01:12:00Z` (`2026-12-09 17:12 PT`)",
+        "mtime": "2026-12-10T01:12:48+00:00"
+      },
+      {
+        "item_id": "2026-12-09_1644_tisa_owner_RUL-20261209-01-Hood-Exhaust-Straight-Up-Zero-Elbows-and-Isolated-Plan",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Timestamp (UTC):** `2026-12-10T00:44:00Z` (`2026-12-09 16:44 PT`)",
+        "mtime": "2026-12-10T00:44:49+00:00"
+      },
+      {
+        "item_id": "2026-12-08_1520_John-PM_Kitchen-fridge-wall-stud-depth",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "john_lead",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Creator: John Speer (field lead); recorded by Manager Dibble, ChatGPT voice.",
+        "mtime": "2026-12-08T23:22:03+00:00"
+      },
       {
         "item_id": "2026-12-07_1723_AG-PM_RUL-20261207-09-Smoke-Detector-Existing-Wiring-Receipt",
         "status": "pending_triage",
@@ -609,8 +733,8 @@
     ],
     "untriaged_session_count": 0,
     "governing_spec": "kitchen/SPEC.md",
-    "spec_sha256_12": "0328660a3ed2",
-    "source_generation": "d1cd7a0681a398eb"
+    "spec_sha256_12": "bc20f758edde",
+    "source_generation": "116b610d2f51cf13"
   },
   "active_holds": [
     {

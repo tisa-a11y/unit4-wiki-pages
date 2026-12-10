@@ -153,7 +153,7 @@
   {
     "key": "kitchen-west-range-hood-plan-r4",
     "id": "kitchen-west-range-hood-plan-r4",
-    "room": "kitchen-oven-range",
+    "room": "kitchen",
     "rev": "R4",
     "date": "2026-11-30",
     "pages": 5,
@@ -168,7 +168,12 @@
     "aliases": [
       "range wall",
       "west wall plan",
-      "muro de la estufa"
+      "muro de la estufa",
+      "zephyr",
+      "hood blocking",
+      "range vent",
+      "campana",
+      "hood duct"
     ],
     "inMenu": false
   },
@@ -277,7 +282,7 @@
   },
   {
     "key": "interactive-hood-wall-plan",
-    "room": "kitchen-oven-range",
+    "room": "kitchen",
     "titleEn": "Interactive range and hood wall plan",
     "titleEs": "Plano interactivo del muro de estufa y campana",
     "noteEn": "Edit measurements live, circle spots, download updated PDF.",
@@ -410,87 +415,6 @@
       "модуль 2 электрика",
       "whole-unit electrical"
     ],
-    "inMenu": false
-  },
-  {
-    "key": "hood-test-hang",
-    "room": "kitchen-oven-range",
-    "titleEn": "Hood test-hang: overview and site checks",
-    "titleEs": "Prueba de campana: resumen y revisiones",
-    "noteEn": "Sheet 1 of 4: weekend scope and holds.",
-    "noteEs": "Hoja 1 de 4: alcance del fin de semana y bloqueos.",
-    "docEn": "176xbLAm3cIv9tTgyc3rgV5OvIoBHNptH",
-    "docEs": "10fBNXdW8v-4muqaQbOsJnDdd-cRGje2s",
-    "aliases": [
-      "zephyr",
-      "zephyr guide",
-      "hood guide",
-      "hood mockup",
-      "mock hookup",
-      "campana",
-      "guia de la campana",
-      "примерка вытяжки"
-    ],
-    "titleRu": "Примерка вытяжки: обзор и проверки на месте",
-    "noteRu": "Лист 1 из 4: объём работ и действующие паузы.",
-    "inMenu": false
-  },
-  {
-    "key": "hood-wall-blocking",
-    "room": "kitchen-oven-range",
-    "titleEn": "Hood test-hang: wall wood blocking",
-    "titleEs": "Prueba de campana: refuerzos de madera",
-    "noteEn": "Sheet 2 of 4: both wood backing bands.",
-    "noteEs": "Hoja 2 de 4: ambas franjas de respaldo de madera.",
-    "docEn": "1vdNvEEgbYIcpW1sSR9RFnN14a6qPr0pt",
-    "docEs": "1spkThejSoSOimEmja3awwpx2rFHX-E2c",
-    "aliases": [
-      "hood blocking",
-      "wall blocking",
-      "refuerzos campana",
-      "закладные вытяжки"
-    ],
-    "titleRu": "Примерка вытяжки: деревянные закладные стены",
-    "noteRu": "Лист 2 из 4: оба пояса деревянных закладных.",
-    "inMenu": false
-  },
-  {
-    "key": "hood-vent-duct",
-    "room": "kitchen-oven-range",
-    "titleEn": "Hood test-hang: vent and rigid duct",
-    "titleEs": "Prueba de campana: ventilación y ducto rígido",
-    "noteEn": "Sheet 3 of 4: 6-inch rigid duct route and ceiling bay.",
-    "noteEs": "Hoja 3 de 4: ducto rígido de 6 pulgadas y techo.",
-    "docEn": "1_qHAwalUzUoMT8XYsI4G1rhGS8GgwCPT",
-    "docEs": "1vLIzKTSKNEAV507kTZjNaqAe2sz-pW2O",
-    "aliases": [
-      "hood duct",
-      "range vent",
-      "ducto campana",
-      "воздуховод вытяжки"
-    ],
-    "titleRu": "Примерка вытяжки: вентиляция и жёсткий воздуховод",
-    "noteRu": "Лист 3 из 4: жёсткая труба 6 дюймов и проход у потолка.",
-    "inMenu": false
-  },
-  {
-    "key": "hood-dry-hang-wiring",
-    "room": "kitchen-oven-range",
-    "titleEn": "Hood test-hang: dry-hang, wiring and photos",
-    "titleEs": "Prueba de campana: prueba, corriente y fotos",
-    "noteEn": "Sheet 4 of 4: test-hang height, hood circuit, 5 site photos.",
-    "noteEs": "Hoja 4 de 4: altura de prueba, circuito y 5 fotos.",
-    "docEn": "2026-11-20_U4_kitchen_zephyr-savona-mock-hookup_04-hood-electrical_R2_EN",
-    "docEs": "2026-11-20_U4_kitchen_zephyr-savona-mock-hookup_04-hood-electrical_R2_ES",
-    "aliases": [
-      "hood dry hang",
-      "hood electrical",
-      "hood photos",
-      "montaje campana",
-      "питание вытяжки"
-    ],
-    "titleRu": "Примерка вытяжки: навеска, питание и фото",
-    "noteRu": "Лист 4 из 4: высота примерки, линия питания и 5 контрольных фото.",
     "inMenu": false
   },
   {

@@ -1788,7 +1788,7 @@
       "bathroom-electrical": "bathroom",
       "bathroom-measurements": "bathroom",
       "bathroom-wall-trim": "bathroom",
-      "kitchen-west-ks4": "kitchen-oven-range",
+      "kitchen-west-ks4": "kitchen",
       "kitchen-floor-plan": "kitchen",
       "kitchen-electrical": "kitchen",
       "dining-subpanel": "electrical",

@@ -9,15 +9,15 @@
     },
     {
       "done": false,
-      "en": "Daylight photos, fire-rating check and joist measurement",
-      "es": "Tomar fotos de día, revisar protección contra fuego y medir entre vigas",
-      "ru": "Сделать дневные фото, проверить класс огнестойкости потолка и замерить шаг балок"
+      "en": "Measure clear casing-to-casing wall spans and verify 28\" outward bathroom door swing",
+      "es": "Medir claros reales entre contramarcos y verificar giro exterior de 28\" de la puerta del baño",
+      "ru": "Замерить чистые простенки между наличниками и проверить открывание двери ванной 28\" наружу"
     },
     {
       "done": false,
-      "en": "Build the hatch and its light switch",
-      "es": "Construir la escotilla y su apagador de luz",
-      "ru": "Собрать чердачный люк и установить выключатель освещения чердака"
+      "en": "Install horizontal hallway outlet box on circuit 12 (wall opposite bathroom, Romex capped at attic JB-COMMON)",
+      "es": "Instalar caja horizontal del pasillo en circuito 12 (muro frente al baño, Romex tapado en JB-COMMON)",
+      "ru": "Установить горизонтальную коробку коридора на линии 12 (напротив ванной, Romex до JB-COMMON)"
     },
     {
       "done": false,
