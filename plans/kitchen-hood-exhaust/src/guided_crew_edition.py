@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Dedicated Crew-Guide Edition generator for `plans/kitchen-hood-exhaust/guided-en.html` (Rev R7).
+"""Dedicated Crew-Guide Edition generator for `plans/kitchen-hood-exhaust/guided-en.html` (Rev R8).
 
-Follows Tisa's approved Crew-Guide Form (`plans/kitchen-electrical/guided.css` + `plan-producer` §0A):
+Follows the Guided Plan field crew-guide rules (`plan-producer` §0A & `plans/kitchen-electrical/guided.css`):
 - Distinct visual identity from `builder-en.html`: warm `#fffefa` cream paper, Georgia serif Part headers,
   clean top kicker, zero engineering schedule tables on step pages, and zero 8-line prose walls.
 - Drawing-led field layout: 1 overview drawing on Part 0 + 15 dedicated `360`-unit action drawings across
   Parts 1..5 (one dedicated diagram right beside every numbered action 1, 2, 3 showing only that action's
   numbers and movement).
-- Explicit `Field Decision` and `Ask the Owner` callout boxes right at the step where each choice happens,
-  plus printable checkbox cards for Supplies to Buy (Part 6), Equipment & Tools (Part 7), and Open Decisions
-  & Sourced Limits (Part 8).
+- Explicit `Field decision` cards (naming who decides, limits & what sets them, and what each choice changes)
+  and `Ask the owner` callout boxes right at the step where each choice happens, plus printable checkbox cards
+  for Supplies to Buy (Part 6), Equipment & Tools (Part 7), and Open Decisions & Sourced Limits (Part 8).
 """
 from __future__ import annotations
 
@@ -26,14 +26,15 @@ GUIDED_CSS = """
   margin: 0.34in;
 }
 * { box-sizing: border-box; }
+.nb { white-space: nowrap; }
 html, body {
   margin: 0;
   padding: 0;
   background: #e5e9e4;
   color: #172d2c;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 9.6pt;
-  line-height: 1.36;
+  font-size: 9.4pt;
+  line-height: 1.33;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -79,7 +80,7 @@ section.sheet {
   height: 10.26in;
   max-height: 10.26in;
   margin: 14px auto;
-  padding: 0.12in 0.18in;
+  padding: 0.11in 0.17in;
   background: #fffefa;
   border: 1pt solid #b6c9c5;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
@@ -92,30 +93,30 @@ section.sheet {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 8.5pt;
+  font-size: 8.4pt;
   font-weight: 650;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #465c5a;
-  padding-bottom: 3px;
+  padding-bottom: 2px;
 }
 .g-opener {
   border-top: 3.5pt solid #116e66;
-  padding: 6px 0 6px;
+  padding: 5px 0 5px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 2.15in;
-  column-gap: 0.18in;
+  column-gap: 0.17in;
   align-items: start;
 }
 .g-opener.wide-right {
-  grid-template-columns: minmax(0, 1fr) 3.15in;
+  grid-template-columns: minmax(0, 1fr) 3.05in;
 }
 .g-opener.full {
   display: block;
 }
 .g-part-lbl {
   margin: 0;
-  font-size: 8.8pt;
+  font-size: 8.6pt;
   font-weight: 700;
   color: #116e66;
   letter-spacing: 0.02em;
@@ -123,15 +124,15 @@ section.sheet {
 .g-h1 {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 500;
-  font-size: 18.5pt;
-  line-height: 1.12;
-  margin: 2px 0 5px;
+  font-size: 17.5pt;
+  line-height: 1.11;
+  margin: 2px 0 4px;
   color: #132a28;
   letter-spacing: -0.01em;
 }
 .g-cue {
-  margin: 0 0 4px;
-  font-size: 9.8pt;
+  margin: 0 0 3px;
+  font-size: 9.5pt;
   font-weight: 650;
   color: #172d2c;
 }
@@ -140,41 +141,41 @@ section.sheet {
   padding: 4px 8px;
   background: #eef4ee;
   border-radius: 5px;
-  font-size: 8.7pt;
+  font-size: 8.5pt;
   color: #263e3c;
-  line-height: 1.3;
+  line-height: 1.28;
 }
 .g-hold-box {
-  margin: 5px 0 0;
-  padding: 5px 9px;
+  margin: 4px 0 0;
+  padding: 4px 8px;
   border-left: 3.5pt solid #a84519;
   background: #fff2e7;
-  font-size: 8.9pt;
+  font-size: 8.6pt;
   color: #4a2410;
-  line-height: 1.32;
+  line-height: 1.28;
 }
 .g-step-row {
   border-top: 1pt solid #c6d6d2;
-  padding: 7px 0 5px;
+  padding: 6px 0 4px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 3.38in;
-  column-gap: 0.18in;
+  column-gap: 0.17in;
   align-items: start;
 }
 .g-step-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 4px;
+  gap: 7px;
+  margin: 0 0 3px;
 }
 .g-num-circle {
   flex: 0 0 auto;
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
   border-radius: 50%;
   background: #116e66;
   color: #ffffff;
-  font-size: 10.5pt;
+  font-size: 10.2pt;
   font-weight: 800;
   display: inline-flex;
   align-items: center;
@@ -182,40 +183,40 @@ section.sheet {
 }
 .g-step-title {
   margin: 0;
-  font-size: 11.2pt;
+  font-size: 10.8pt;
   font-weight: 750;
-  line-height: 1.18;
+  line-height: 1.16;
   color: #122c2a;
 }
 .g-words p {
   margin: 3px 0;
-  font-size: 9.3pt;
-  line-height: 1.34;
+  font-size: 9.1pt;
+  line-height: 1.31;
 }
 .g-words b, .g-words strong {
   color: #0b4c45;
 }
 .g-decision {
-  margin: 4px 0 0;
-  padding: 4px 8px;
+  margin: 3px 0 0;
+  padding: 4px 7px;
   border-left: 3pt solid #116e66;
   background: #eaf4f2;
   border-radius: 0 4px 4px 0;
-  font-size: 8.7pt;
-  line-height: 1.3;
+  font-size: 8.5pt;
+  line-height: 1.27;
 }
 .g-ask {
-  margin: 4px 0 0;
-  padding: 4px 8px;
+  margin: 3px 0 0;
+  padding: 4px 7px;
   border-left: 3pt solid #a84519;
   background: #fff2e7;
   border-radius: 0 4px 4px 0;
-  font-size: 8.7pt;
-  line-height: 1.3;
+  font-size: 8.5pt;
+  line-height: 1.27;
 }
 .g-check-line {
-  margin: 4px 0 0;
-  font-size: 8.7pt;
+  margin: 3px 0 0;
+  font-size: 8.6pt;
   color: #14532d;
   font-weight: 600;
 }
@@ -232,27 +233,26 @@ section.sheet {
   height: auto;
 }
 .g-fig-cap {
-  font-size: 8.4pt;
+  font-size: 8.3pt;
   color: #465c5a;
   margin: 2px 3px 0;
   display: flex;
   justify-content: space-between;
 }
-/* Part 0 decision cards & Part 6/7/8 checklist cards */
 .g-fd-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  margin-top: 6px;
+  gap: 5px;
+  margin-top: 4px;
 }
 .g-fd-card {
-  padding: 5px 8px;
+  padding: 4px 7px;
   background: #f3f6ef;
   border: 1pt solid #c4d4d0;
   border-left: 3pt solid #116e66;
   border-radius: 5px;
-  font-size: 8.7pt;
-  line-height: 1.29;
+  font-size: 8.35pt;
+  line-height: 1.24;
 }
 .g-fd-card.span-2 {
   grid-column: 1 / -1;
@@ -260,8 +260,8 @@ section.sheet {
 .g-fd-title {
   font-weight: 800;
   color: #0b4c45;
-  font-size: 9.2pt;
-  margin-bottom: 2px;
+  font-size: 8.9pt;
+  margin-bottom: 1px;
 }
 .g-shop-grid {
   display: grid;
@@ -274,41 +274,35 @@ section.sheet {
   background: #ffffff;
   border: 1pt solid #c2d2ce;
   border-radius: 6px;
-  font-size: 8.6pt;
+  font-size: 8.5pt;
   line-height: 1.24;
-}
-.g-shop-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 6px;
-  margin-bottom: 3px;
 }
 .g-shop-name {
   font-weight: 750;
   color: #132a28;
-  font-size: 9.2pt;
+  font-size: 9.0pt;
 }
 .g-qty-pill {
   display: inline-block;
   padding: 2px 7px;
   background: #e2f3ef;
   border: 1pt solid #8ac2b8;
-  border-radius: 999px;
+  border-radius: 6px;
   font-weight: 800;
-  font-size: 8.4pt;
+  font-size: 8.3pt;
+  line-height: 1.24;
   color: #0b4c45;
-  margin: 2px 0 3px;
+  margin: 2px 0 2px;
 }
 .g-end-box {
   border-top: 3.5pt solid #8a6a1f;
-  padding-top: 6px;
+  padding-top: 5px;
 }
 .g-sec-head {
-  font-size: 10.6pt;
+  font-size: 10.3pt;
   font-weight: 800;
   color: #132a28;
-  margin: 7px 0 4px;
+  margin: 6px 0 3px;
 }
 .g-foot {
   border-top: 1pt solid #c6d6d2;
@@ -317,7 +311,7 @@ section.sheet {
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
-  font-size: 8.4pt;
+  font-size: 8.3pt;
   color: #465c5a;
 }
 .g-foot > span:last-child {
@@ -348,100 +342,100 @@ def svg_zone_badge(active_part: int) -> str:
             f'<text x="110" y="{y + 12.2}" text-anchor="middle" font-size="11.8" font-weight="{fw}" fill="{tfill}">{esc(label)}</text>'
         )
     return (
-        f'<svg viewBox="0 0 220 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Where you are in the vertical run">'
+        '<svg viewBox="0 0 220 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Where you are in the vertical run">'
         + "".join(rows)
         + "</svg>"
     )
 
 
 def svg_part0_overview() -> str:
-    """320x324 clear overview diagram for Part 0 (`scale ~ 0.96 -> font-size 12 = 8.7pt`)."""
-    return """<svg viewBox="0 0 320 324" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Whole straight-up hood exhaust run from range wall to tall roof cone and gooseneck cap">
-  <rect x="2" y="2" width="316" height="320" rx="6" fill="#fffefa"/>
+    """320x318 clear overview diagram for Part 0 (`font-size >= 12.3 -> >= 8.2pt`)."""
+    return """<svg viewBox="0 0 320 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Whole straight-up hood exhaust run from range wall to tall roof cone and gooseneck cap">
+  <rect x="2" y="2" width="316" height="314" rx="6" fill="#fffefa"/>
   <!-- Roof deck & rafters -->
-  <rect x="20" y="54" width="132" height="6" fill="#35524d"/>
-  <rect x="20" y="60" width="132" height="12" fill="#e8d9b5" stroke="#7a5a2a" stroke-width="1"/>
+  <rect x="20" y="52" width="128" height="6" fill="#35524d"/>
+  <rect x="20" y="58" width="128" height="11" fill="#e8d9b5" stroke="#7a5a2a" stroke-width="1"/>
   <!-- Tall cone + collar + gooseneck -->
-  <polygon points="58,54 114,54 97,28 75,28" fill="#f6dccb" stroke="#a84519" stroke-width="1.5"/>
-  <rect x="74" y="24" width="24" height="4" fill="#cbd5e1" stroke="#35524d" stroke-width="1.1"/>
-  <path d="M 77 24 L 77 10 L 112 10 L 116 22 L 96 22" fill="#d9e6e3" stroke="#123f37" stroke-width="1.6"/>
+  <polygon points="56,52 112,52 95,27 73,27" fill="#f6dccb" stroke="#a84519" stroke-width="1.5"/>
+  <rect x="72" y="23" width="24" height="4" fill="#cbd5e1" stroke="#35524d" stroke-width="1.1"/>
+  <path d="M 75 23 L 75 9 L 110 9 L 114 21 L 94 21" fill="#d9e6e3" stroke="#123f37" stroke-width="1.6"/>
   <!-- Attic cavity -->
-  <rect x="24" y="72" width="124" height="82" fill="#f4f1e6" stroke="#c5bca8" stroke-dasharray="4 3"/>
-  <text x="28" y="106" font-size="12.2" font-weight="800" fill="#123f37">66&quot;</text>
-  <text x="28" y="120" font-size="12.0" font-weight="800" fill="#123f37">Attic</text>
-  <text x="28" y="134" font-size="11.8" fill="#465c5a">(5 ft 6 in)</text>
+  <rect x="22" y="69" width="124" height="80" fill="#f4f1e6" stroke="#c5bca8" stroke-dasharray="4 3"/>
+  <text x="24" y="101" font-size="12.5" font-weight="800" fill="#123f37">66&quot;</text>
+  <text x="24" y="116" font-size="12.4" font-weight="800" fill="#123f37">Attic</text>
+  <text x="24" y="131" font-size="12.3" fill="#465c5a">5 ft 6 in</text>
   <!-- Two 12" side 2x4 blocks -->
-  <rect x="55" y="146" width="18" height="8" fill="#fde68a" stroke="#92400e" stroke-width="1.2"/>
-  <rect x="99" y="146" width="18" height="8" fill="#fde68a" stroke="#92400e" stroke-width="1.2"/>
+  <rect x="57" y="141" width="16" height="8" fill="#fde68a" stroke="#92400e" stroke-width="1.2"/>
+  <rect x="97" y="141" width="16" height="8" fill="#fde68a" stroke="#92400e" stroke-width="1.2"/>
   <!-- Ceiling -->
-  <rect x="20" y="154" width="132" height="10" fill="#e8d9b5" stroke="#7a5a2a" stroke-width="1"/>
-  <line x1="20" y1="164" x2="152" y2="164" stroke="#123f37" stroke-width="2.2"/>
+  <rect x="20" y="149" width="128" height="10" fill="#e8d9b5" stroke="#7a5a2a" stroke-width="1"/>
+  <line x1="20" y1="159" x2="148" y2="159" stroke="#123f37" stroke-width="2.2"/>
   <!-- Straight 6" pipe -->
-  <rect x="79" y="20" width="14" height="196" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.7"/>
+  <rect x="77" y="19" width="14" height="192" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.7"/>
   <!-- 3-sided wood box + stainless cover -->
-  <rect x="71" y="164" width="30" height="16" fill="#fcecd2" stroke="#9e6416" stroke-width="1.4"/>
-  <rect x="74" y="177" width="24" height="39" fill="none" stroke="#465c5a" stroke-width="1.3" stroke-dasharray="4 2"/>
+  <rect x="69" y="159" width="30" height="16" fill="#fcecd2" stroke="#9e6416" stroke-width="1.4"/>
+  <rect x="72" y="172" width="24" height="39" fill="none" stroke="#465c5a" stroke-width="1.3" stroke-dasharray="4 2"/>
   <!-- Roughed-in hood box -->
-  <rect x="91" y="202" width="8" height="11" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+  <rect x="89" y="197" width="8" height="11" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
   <!-- Hood & cabinets -->
-  <polygon points="52,230 120,230 98,216 74,216" fill="#dfe9e2" stroke="#123f37" stroke-width="1.7"/>
-  <rect x="26" y="254" width="32" height="36" fill="#eef4ee" stroke="#7b918c" stroke-width="1.2"/>
-  <rect x="58" y="254" width="56" height="36" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/>
-  <text x="86" y="276" text-anchor="middle" font-size="11.8" font-weight="800" fill="#1e3a8a">Range</text>
-  <rect x="114" y="254" width="32" height="36" fill="#eef4ee" stroke="#7b918c" stroke-width="1.2"/>
-  <line x1="18" y1="290" x2="154" y2="290" stroke="#123f37" stroke-width="2.4"/>
-  <text x="24" y="303" font-size="11.8" font-weight="700" fill="#116e66">0&quot; S</text>
-  <text x="148" y="303" text-anchor="end" font-size="11.8" font-weight="700" fill="#116e66">66-1/4&quot; N</text>
-  <text x="86" y="317" text-anchor="middle" font-size="12" font-weight="800" fill="#123f37">33&quot; center</text>
+  <polygon points="50,225 118,225 96,211 72,211" fill="#dfe9e2" stroke="#123f37" stroke-width="1.7"/>
+  <rect x="24" y="248" width="32" height="36" fill="#eef4ee" stroke="#7b918c" stroke-width="1.2"/>
+  <rect x="56" y="248" width="56" height="36" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/>
+  <text x="84" y="270" text-anchor="middle" font-size="12.3" font-weight="800" fill="#1e3a8a">Range</text>
+  <rect x="112" y="248" width="32" height="36" fill="#eef4ee" stroke="#7b918c" stroke-width="1.2"/>
+  <line x1="18" y1="284" x2="150" y2="284" stroke="#123f37" stroke-width="2.4"/>
+  <text x="22" y="298" font-size="12.3" font-weight="700" fill="#116e66">0&quot; S</text>
+  <text x="146" y="298" text-anchor="end" font-size="12.3" font-weight="700" fill="#116e66">66-1/4&quot; N</text>
+  <text x="84" y="313" text-anchor="middle" font-size="12.4" font-weight="800" fill="#123f37">33&quot; center</text>
 
   <!-- Right-hand Part callouts -->
-  <text x="162" y="22" font-size="12.2" font-weight="800" fill="#a84519">Part 4: Cone &amp; Cap</text>
-  <text x="162" y="37" font-size="11.6" fill="#39504e">8&quot;-12&quot; cone + gooseneck</text>
+  <text x="155" y="21" font-size="12.5" font-weight="800" fill="#a84519">Part 4: Cone &amp; Cap</text>
+  <text x="155" y="36" font-size="12.3" fill="#39504e">8&quot; to 12&quot; cone + cap</text>
 
-  <text x="162" y="64" font-size="12.2" font-weight="800" fill="#123f37">Part 2: 6-1/2&quot; Roof Cut</text>
-  <text x="162" y="79" font-size="11.6" fill="#39504e">Between intact rafters</text>
+  <text x="155" y="61" font-size="12.5" font-weight="800" fill="#123f37">Part 2: 6-1/2&quot; Roof Cut</text>
+  <text x="155" y="76" font-size="12.3" fill="#39504e">Between intact rafters</text>
 
-  <text x="162" y="112" font-size="12.2" font-weight="800" fill="#0c6862">Part 3: 3 Pipe Sections</text>
-  <text x="162" y="127" font-size="11.6" fill="#39504e">Straight 6&quot; (no bends)</text>
-  <text x="162" y="142" font-size="11.6" fill="#39504e">+ two 12&quot; side 2x4 blocks</text>
+  <text x="155" y="106" font-size="12.5" font-weight="800" fill="#0c6862">Part 3: 3 Pipe Sticks</text>
+  <text x="155" y="121" font-size="12.3" fill="#39504e">Crimped ends down</text>
+  <text x="155" y="136" font-size="12.3" fill="#39504e">+ two 12&quot; side 2x4s</text>
 
-  <text x="162" y="172" font-size="12.2" font-weight="800" fill="#9e6416">Part 5: 1x14 Wood Box</text>
-  <text x="162" y="187" font-size="11.6" fill="#39504e">Red firestop + 4 cleats</text>
+  <text x="155" y="166" font-size="12.5" font-weight="800" fill="#9e6416">Part 5: 1x14 Wood Box</text>
+  <text x="155" y="181" font-size="12.3" fill="#39504e">Red firestop + 4 cleats</text>
 
-  <text x="162" y="220" font-size="12.2" font-weight="800" fill="#15803d">Part 1: Hang &amp; Power</text>
-  <text x="162" y="235" font-size="11.6" fill="#39504e">Hood 67&quot; (66&quot; min)</text>
-  <text x="162" y="250" font-size="11.6" fill="#39504e">90-deg whip BEFORE pipe</text>
-  <text x="162" y="268" font-size="11.6" font-weight="700" fill="#123f37">Ceiling: 121-1/2&quot;</text>
-  <text x="162" y="284" font-size="11.6" fill="#465c5a">Cooktop: 36&quot;</text>
+  <text x="155" y="214" font-size="12.5" font-weight="800" fill="#15803d">Part 1: Hang &amp; Power</text>
+  <text x="155" y="229" font-size="12.3" fill="#39504e">Hood 67&quot; (66&quot; min)</text>
+  <text x="155" y="244" font-size="12.3" fill="#39504e">90-degree whip first</text>
+  <text x="155" y="263" font-size="12.3" font-weight="700" fill="#123f37">Ceiling: 121-1/2&quot;</text>
+  <text x="155" y="279" font-size="12.3" fill="#465c5a">Cooktop: 36&quot;</text>
 </svg>"""
 
 
-# ── 15 DEDICATED 360-UNIT ACTION DRAWINGS (font-size >= 13.5 -> >= 8.9pt in print!) ──
+# ── 15 DEDICATED 360-UNIT ACTION DRAWINGS ──
 
 def svg_p1_a1() -> str:
-    return """<svg viewBox="0 0 360 194" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Facing west: upper bracket at 111 to 116 inches, electrical plate bottom, and hood bottom at 67 inches">
-  <rect x="14" y="10" width="150" height="148" fill="#fffefa" stroke="#123f37" stroke-width="2"/>
+    return """<svg viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: upper bracket at 111 to 116 inches, electrical plate bottom, and hood bottom at 67 inches">
+  <rect x="14" y="10" width="150" height="146" fill="#fffefa" stroke="#123f37" stroke-width="2"/>
   <rect x="77" y="20" width="24" height="6" fill="#94a3b8" stroke="#123f37" stroke-width="1.2"/>
-  <rect x="93" y="56" width="10" height="14" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
-  <polygon points="48,104 130,104 103,86 75,86" fill="#dfe9e2" stroke="#123f37" stroke-width="1.8"/>
-  <rect x="52" y="126" width="74" height="32" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.3"/>
-  <text x="89" y="146" text-anchor="middle" font-size="13.2" font-weight="700" fill="#1e3a8a">Cooktop</text>
-  <text x="16" y="173" font-size="13.5" font-weight="700" fill="#116e66">0&quot; S</text>
-  <text x="162" y="173" text-anchor="end" font-size="13.5" font-weight="700" fill="#116e66">66-1/4&quot;</text>
-  <text x="89" y="188" text-anchor="middle" font-size="13.8" font-weight="800" fill="#123f37">33&quot; center</text>
+  <rect x="93" y="54" width="10" height="14" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+  <polygon points="48,102 130,102 103,84 75,84" fill="#dfe9e2" stroke="#123f37" stroke-width="1.8"/>
+  <rect x="52" y="124" width="74" height="32" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.3"/>
+  <text x="89" y="144" text-anchor="middle" font-size="13.2" font-weight="700" fill="#1e3a8a">Cooktop</text>
+  <text x="16" y="170" font-size="13.3" font-weight="700" fill="#116e66">0&quot; S</text>
+  <text x="162" y="170" text-anchor="end" font-size="13.3" font-weight="700" fill="#116e66">66-1/4&quot;</text>
+  <text x="89" y="185" text-anchor="middle" font-size="13.6" font-weight="800" fill="#123f37">33&quot; center</text>
 
-  <text x="172" y="27" font-size="13.6" font-weight="800" fill="#123f37">Bracket: 111&quot;-116&quot;</text>
-  <text x="172" y="45" font-size="13.3" fill="#465c5a">Drill tile (hammer OFF)</text>
-  <text x="172" y="72" font-size="13.6" font-weight="800" fill="#15803d">Measure plate bottom</text>
-  <text x="172" y="90" font-size="13.3" fill="#8a2f14">Hood 12&quot;+ below plate</text>
-  <text x="172" y="118" font-size="14.4" font-weight="800" fill="#0b3d37">Hood bottom: 67&quot; plan</text>
-  <text x="172" y="136" font-size="13.3" fill="#465c5a">(66&quot; min above floor)</text>
-  <text x="172" y="156" font-size="13.3" font-weight="700" fill="#116e66">6&quot; collar at 77-3/4&quot;</text>
+  <text x="172" y="26" font-size="13.5" font-weight="800" fill="#123f37">Bracket: 111&quot; to 116&quot;</text>
+  <text x="172" y="44" font-size="13.1" fill="#465c5a">Drill tile (hammer OFF)</text>
+  <text x="172" y="70" font-size="13.5" font-weight="800" fill="#15803d">Measure plate bottom</text>
+  <text x="172" y="88" font-size="13.1" fill="#8a2f14">At least 12&quot; above hood</text>
+  <text x="172" y="115" font-size="14.2" font-weight="800" fill="#0b3d37">Hood bottom: 67&quot; plan</text>
+  <text x="172" y="133" font-size="13.1" fill="#465c5a">(66&quot; min above floor)</text>
+  <text x="172" y="153" font-size="13.2" font-weight="700" fill="#116e66">6&quot; collar at 77-3/4&quot;</text>
 </svg>"""
 
 
 def svg_p1_a2() -> str:
-    return """<svg viewBox="0 0 360 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top-down view inside stainless cover showing 90-degree electrical whip connected before 6-inch pipe">
+    return """<svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: top-down view inside stainless cover showing 90-degree electrical whip connected before 6-inch pipe">
   <rect x="12" y="14" width="144" height="15" fill="#d8e2dc" stroke="#35524d" stroke-width="1.4"/>
   <text x="84" y="25" text-anchor="middle" font-size="12.8" font-weight="700" fill="#172d2c">Finished wall tile</text>
   <rect x="92" y="29" width="28" height="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
@@ -451,259 +445,255 @@ def svg_p1_a2() -> str:
   <text x="84" y="87" text-anchor="middle" font-size="12.8" fill="#172d2c">(set later)</text>
   <path d="M 112 36 Q 127 53 118 73" fill="none" stroke="#15803d" stroke-width="3.2"/>
   <circle cx="118" cy="73" r="4.5" fill="#15803d"/>
-  <text x="84" y="158" text-anchor="middle" font-size="13.0" fill="#465c5a">Top-down (8-5/8&quot; cover)</text>
+  <text x="84" y="156" text-anchor="middle" font-size="12.8" fill="#465c5a">Top-down (8-5/8&quot; cover)</text>
 
-  <text x="166" y="32" font-size="13.8" font-weight="800" fill="#8a2f14">Circuit 7 breaker OFF</text>
-  <text x="166" y="56" font-size="13.6" font-weight="800" fill="#15803d">Land 90-deg whip NOW</text>
-  <text x="166" y="75" font-size="13.2" fill="#39504e">Exit whip down or north</text>
-  <text x="166" y="93" font-size="13.2" fill="#39504e">into hood wiring box</text>
-  <text x="166" y="118" font-size="13.3" font-weight="700" fill="#8a2f14">Only 7/8&quot; to 1-3/4&quot; gap</text>
-  <text x="166" y="136" font-size="13.2" fill="#465c5a">once 6&quot; pipe is set</text>
+  <text x="164" y="32" font-size="13.6" font-weight="800" fill="#8a2f14">Circuit 7 breaker OFF</text>
+  <text x="164" y="56" font-size="13.4" font-weight="800" fill="#15803d">Land 90-degree whip</text>
+  <text x="164" y="74" font-size="13.1" fill="#39504e">Exit whip down or north</text>
+  <text x="164" y="92" font-size="13.1" fill="#39504e">into hood wiring box</text>
+  <text x="164" y="117" font-size="13.2" font-weight="700" fill="#8a2f14">Only 7/8&quot; to 1-3/4&quot; gap</text>
+  <text x="164" y="135" font-size="13.1" fill="#465c5a">once 6&quot; pipe is set</text>
 </svg>"""
 
 
 def svg_p1_a3() -> str:
-    return """<svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plumb bob down from ceiling hole to 33-inch collar, then plumb or laser up across 66-inch attic to roof deck">
+    return """<svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: plumb bob down from ceiling hole to 33-inch collar, then plumb or laser up across 66-inch attic">
   <line x1="18" y1="24" x2="156" y2="24" stroke="#7a5a2a" stroke-width="3"/>
-  <text x="20" y="17" font-size="13.2" font-weight="700" fill="#7a5a2a">Attic roof deck</text>
-  <line x1="18" y1="96" x2="156" y2="96" stroke="#123f37" stroke-width="2.4"/>
-  <rect x="75" y="91" width="24" height="10" fill="#fff3d6" stroke="#a84519" stroke-width="1.6"/>
-  <line x1="87" y1="24" x2="87" y2="142" stroke="#0c6862" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <text x="20" y="17" font-size="13.0" font-weight="700" fill="#7a5a2a">Attic roof deck</text>
+  <line x1="18" y1="94" x2="156" y2="94" stroke="#123f37" stroke-width="2.4"/>
+  <rect x="75" y="89" width="24" height="10" fill="#fff3d6" stroke="#a84519" stroke-width="1.6"/>
+  <line x1="87" y1="24" x2="87" y2="140" stroke="#0c6862" stroke-width="2.2" stroke-dasharray="5 3"/>
   <circle cx="87" cy="28" r="4.5" fill="#a84519"/>
-  <polygon points="82,134 92,134 87,144" fill="#0c6862"/>
-  <polygon points="56,158 118,158 99,146 75,146" fill="#dfe9e2" stroke="#123f37" stroke-width="1.6"/>
-  <text x="20" y="64" font-size="13.5" font-weight="800" fill="#123f37">66&quot; Attic</text>
+  <polygon points="82,132 92,132 87,142" fill="#0c6862"/>
+  <polygon points="56,156 118,156 99,144 75,144" fill="#dfe9e2" stroke="#123f37" stroke-width="1.6"/>
+  <text x="20" y="64" font-size="13.3" font-weight="800" fill="#123f37">66&quot; Attic</text>
 
-  <text x="168" y="34" font-size="14" font-weight="800" fill="#0c6862">1. Bob DOWN to 33&quot; collar</text>
-  <text x="168" y="53" font-size="13.5" fill="#39504e">Confirms 6&quot; ceiling hole</text>
-  <text x="168" y="82" font-size="14" font-weight="800" fill="#123f37">2. Transfer UP in attic</text>
-  <text x="168" y="101" font-size="13.5" fill="#39504e">Hang bob from deck or</text>
-  <text x="168" y="119" font-size="13.5" fill="#39504e">shoot vertical laser up</text>
-  <text x="168" y="146" font-size="13.6" font-weight="800" fill="#8a2f14">Rafter on mark? STOP</text>
+  <text x="168" y="34" font-size="13.8" font-weight="800" fill="#0c6862">1. Bob DOWN to 33&quot; collar</text>
+  <text x="168" y="52" font-size="13.2" fill="#39504e">Confirms 6&quot; ceiling hole</text>
+  <text x="168" y="80" font-size="13.8" font-weight="800" fill="#123f37">2. Transfer UP in attic</text>
+  <text x="168" y="99" font-size="13.2" fill="#39504e">Hang bob from deck or</text>
+  <text x="168" y="117" font-size="13.2" fill="#39504e">shoot vertical laser up</text>
+  <text x="168" y="144" font-size="13.4" font-weight="800" fill="#8a2f14">Rafter on mark? STOP</text>
 </svg>"""
 
 
 def svg_p2_a1() -> str:
-    return """<svg viewBox="0 0 360 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clear pre-cut holds, drill 1/8 inch locator hole, and check 3 foot and 10 foot roof distances">
-  <rect x="16" y="22" width="146" height="126" rx="5" fill="#eef4ee" stroke="#7b918c" stroke-width="1.5"/>
-  <circle cx="89" cy="86" r="6" fill="#a84519"/>
-  <circle cx="89" cy="86" r="34" fill="none" stroke="#116e66" stroke-width="1.6" stroke-dasharray="4 3"/>
-  <text x="89" y="45" text-anchor="middle" font-size="13.4" font-weight="700" fill="#116e66">3 ft min</text>
-  <text x="89" y="138" text-anchor="middle" font-size="13.2" fill="#172d2c">1/8&quot; locator hole</text>
+    return """<svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: clear pre-cut holds, drill 1/8 inch locator hole, and check 3 foot and 10 foot roof distances">
+  <rect x="16" y="20" width="144" height="124" rx="5" fill="#eef4ee" stroke="#7b918c" stroke-width="1.5"/>
+  <circle cx="88" cy="84" r="6" fill="#a84519"/>
+  <circle cx="88" cy="84" r="34" fill="none" stroke="#116e66" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="88" y="43" text-anchor="middle" font-size="13.2" font-weight="700" fill="#116e66">3 ft min</text>
+  <text x="88" y="135" text-anchor="middle" font-size="13.0" fill="#172d2c">1/8&quot; locator hole</text>
 
   <text x="166" y="32" font-size="13.5" font-weight="800" fill="#8a2f14">Clear holds BEFORE drill:</text>
-  <text x="166" y="51" font-size="13.3" fill="#39504e">Owner go + makeup-air</text>
-  <text x="166" y="69" font-size="13.3" fill="#39504e">+ dry roof &amp; weather</text>
-  <text x="166" y="98" font-size="13.6" font-weight="800" fill="#116e66">Roof clearance check:</text>
-  <text x="166" y="117" font-size="13.3" fill="#172d2c">3 ft from lot &amp; windows</text>
-  <text x="166" y="135" font-size="13.3" fill="#172d2c">10 ft from air intakes</text>
-  <text x="166" y="154" font-size="13.0" fill="#465c5a">(or 3 ft above intake)</text>
+  <text x="166" y="50" font-size="13.2" fill="#39504e">Owner go + makeup-air</text>
+  <text x="166" y="68" font-size="13.2" fill="#39504e">+ dry roof &amp; weather</text>
+  <text x="166" y="96" font-size="13.5" font-weight="800" fill="#116e66">Roof clearance check:</text>
+  <text x="166" y="114" font-size="13.2" fill="#172d2c">3 ft from lot &amp; windows</text>
+  <text x="166" y="132" font-size="13.2" fill="#172d2c">10 ft from air intakes</text>
+  <text x="166" y="150" font-size="12.9" fill="#465c5a">(or 3 ft above intake)</text>
 </svg>"""
 
 
 def svg_p2_a2() -> str:
-    return """<svg viewBox="0 0 360 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three flat-roof surface options matched to 8 to 12 inch tall flashing cone">
-  <rect x="14" y="14" width="332" height="44" rx="5" fill="#fffefa" stroke="#b6c9c5" stroke-width="1.3"/>
-  <text x="24" y="33" font-size="14" font-weight="800" fill="#123f37">A. Granule roll sheets (sandpaper look)</text>
-  <text x="24" y="50" font-size="13.3" fill="#465c5a">Bitumen tall cone + cold SBS adhesive</text>
+    return """<svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three flat-roof surface options matched by licensed roofer to 8 to 12 inch tall flashing cone">
+  <rect x="14" y="12" width="332" height="44" rx="5" fill="#fffefa" stroke="#b6c9c5" stroke-width="1.3"/>
+  <text x="24" y="31" font-size="13.6" font-weight="800" fill="#123f37">A. Granule roll sheets (sandpaper look)</text>
+  <text x="24" y="48" font-size="13.0" fill="#465c5a">Roofer bonds cone with cold roll adhesive</text>
 
-  <rect x="14" y="64" width="332" height="44" rx="5" fill="#fffefa" stroke="#b6c9c5" stroke-width="1.3"/>
-  <text x="24" y="83" font-size="14" font-weight="800" fill="#123f37">B. Tar &amp; gravel (loose stones on asphalt)</text>
-  <text x="24" y="100" font-size="13.1" fill="#465c5a">Scrape to smooth plies; bed in mastic &amp; fabric</text>
+  <rect x="14" y="62" width="332" height="44" rx="5" fill="#fffefa" stroke="#b6c9c5" stroke-width="1.3"/>
+  <text x="24" y="81" font-size="13.6" font-weight="800" fill="#123f37">B. Tar &amp; gravel (loose stones on asphalt)</text>
+  <text x="24" y="98" font-size="13.0" fill="#465c5a">Roofer scrapes gravel; beds in mastic &amp; fabric</text>
 
-  <rect x="14" y="114" width="332" height="46" rx="5" fill="#fffefa" stroke="#b6c9c5" stroke-width="1.3"/>
-  <text x="24" y="133" font-size="14" font-weight="800" fill="#123f37">C. Smooth rubber or plastic single-ply</text>
-  <text x="24" y="151" font-size="13.3" fill="#8a2f14">Heat-welded cone or boot curb (never asphalt)</text>
+  <rect x="14" y="112" width="332" height="46" rx="5" fill="#fffefa" stroke="#b6c9c5" stroke-width="1.3"/>
+  <text x="24" y="131" font-size="13.6" font-weight="800" fill="#123f37">C. Smooth rubber or plastic single-ply</text>
+  <text x="24" y="149" font-size="13.0" fill="#8a2f14">Roofer heat-welds cone or boot (never asphalt)</text>
 </svg>"""
 
 
 def svg_p2_a3() -> str:
-    return """<svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Single 6-1/2 inch round roof opening centered between intact rafters">
-  <rect x="16" y="48" width="152" height="8" fill="#35524d"/>
-  <rect x="16" y="56" width="152" height="11" fill="#e8d9b5" stroke="#7a5a2a" stroke-width="1.2"/>
-  <rect x="28" y="67" width="20" height="54" fill="#efe6d8" stroke="#7a5a2a" stroke-width="1.4"/>
-  <rect x="136" y="67" width="20" height="54" fill="#efe6d8" stroke="#7a5a2a" stroke-width="1.4"/>
-  <rect x="70" y="45" width="44" height="24" fill="#dcfce7" stroke="#15803d" stroke-width="2" stroke-dasharray="4 2"/>
-  <text x="92" y="142" text-anchor="middle" font-size="13.8" font-weight="800" fill="#15803d">6-1/2&quot; round hole</text>
+    return """<svg viewBox="0 0 360 166" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: single 6-1/2 inch round roof opening centered between intact rafters">
+  <rect x="16" y="46" width="152" height="8" fill="#35524d"/>
+  <rect x="16" y="54" width="152" height="11" fill="#e8d9b5" stroke="#7a5a2a" stroke-width="1.2"/>
+  <rect x="28" y="65" width="20" height="54" fill="#efe6d8" stroke="#7a5a2a" stroke-width="1.4"/>
+  <rect x="136" y="65" width="20" height="54" fill="#efe6d8" stroke="#7a5a2a" stroke-width="1.4"/>
+  <rect x="70" y="43" width="44" height="24" fill="#dcfce7" stroke="#15803d" stroke-width="2" stroke-dasharray="4 2"/>
+  <text x="92" y="140" text-anchor="middle" font-size="13.6" font-weight="800" fill="#15803d">6-1/2&quot; round hole</text>
 
-  <text x="180" y="38" font-size="14.2" font-weight="800" fill="#123f37">Cut between rafters only</text>
-  <text x="180" y="58" font-size="13.5" fill="#39504e">Gives 1/4&quot; play around</text>
-  <text x="180" y="76" font-size="13.5" fill="#39504e">the 6&quot; rigid metal pipe</text>
-  <text x="180" y="104" font-size="13.6" font-weight="700" fill="#116e66">Clean 18&quot; around hole</text>
-  <text x="180" y="130" font-size="13.5" font-weight="700" fill="#8a2f14">Leave cap off for Part 3</text>
-  <text x="180" y="149" font-size="13.2" fill="#465c5a">(Pipe lowers in first)</text>
+  <text x="180" y="36" font-size="13.8" font-weight="800" fill="#123f37">Cut between rafters only</text>
+  <text x="180" y="56" font-size="13.2" fill="#39504e">Gives 1/4&quot; play around</text>
+  <text x="180" y="74" font-size="13.2" fill="#39504e">the 6&quot; rigid metal pipe</text>
+  <text x="180" y="101" font-size="13.4" font-weight="700" fill="#116e66">Clean 18&quot; around hole</text>
+  <text x="180" y="127" font-size="13.3" font-weight="700" fill="#8a2f14">Leave cap off for Part 3</text>
+  <text x="180" y="145" font-size="13.0" fill="#465c5a">(Pipe lowers in first)</text>
 </svg>"""
 
 
 def svg_p3_a1() -> str:
-    return """<svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Push first 5-foot 26-gauge pipe section up through ceiling hole onto 77-3/4 inch hood collar">
+    return """<svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: first 5-foot 26-gauge pipe section crimped end down into 77-3/4 inch hood collar">
   <line x1="18" y1="34" x2="152" y2="34" stroke="#123f37" stroke-width="2.4"/>
-  <text x="18" y="25" font-size="13.0" fill="#465c5a">Ceiling</text>
-  <rect x="74" y="12" width="24" height="114" fill="#cbe7e1" stroke="#0c6862" stroke-width="2"/>
-  <polygon points="48,148 124,148 100,126 72,126" fill="#dfe9e2" stroke="#123f37" stroke-width="1.7"/>
-  <line x1="86" y1="98" x2="86" y2="62" stroke="#0c6862" stroke-width="2.4"/>
-  <polygon points="81,66 91,66 86,54" fill="#0c6862"/>
+  <text x="18" y="25" font-size="12.9" fill="#465c5a">Ceiling</text>
+  <rect x="74" y="12" width="24" height="112" fill="#cbe7e1" stroke="#0c6862" stroke-width="2"/>
+  <polygon points="48,146 124,146 100,124 72,124" fill="#dfe9e2" stroke="#123f37" stroke-width="1.7"/>
+  <line x1="86" y1="96" x2="86" y2="60" stroke="#0c6862" stroke-width="2.4"/>
+  <polygon points="81,64 91,64 86,52" fill="#0c6862"/>
 
-  <text x="166" y="34" font-size="14.2" font-weight="800" fill="#0c6862">1st 5-ft section (26-ga)</text>
-  <text x="166" y="54" font-size="13.5" fill="#39504e">Slide up through ceiling;</text>
-  <text x="166" y="72" font-size="13.5" fill="#39504e">seat over 77-3/4&quot; collar</text>
-  <text x="166" y="100" font-size="13.8" font-weight="800" fill="#123f37">Three #8 x 1/2&quot; screws</text>
-  <text x="166" y="119" font-size="13.5" fill="#8a2f14">Check damper flaps swing</text>
-  <text x="166" y="144" font-size="13.6" font-weight="700" fill="#116e66">Seal: foil tape + mastic</text>
+  <text x="164" y="32" font-size="13.8" font-weight="800" fill="#0c6862">1st 5-ft stick: crimp DOWN</text>
+  <text x="164" y="51" font-size="13.2" fill="#39504e">Slide up ceiling; seat crimp</text>
+  <text x="164" y="69" font-size="13.2" fill="#39504e">1-1/2&quot; in collar (or sleeve)</text>
+  <text x="164" y="96" font-size="13.5" font-weight="800" fill="#123f37">Three #8 x 1/2&quot; screws</text>
+  <text x="164" y="115" font-size="13.2" fill="#8a2f14">Check damper flaps swing</text>
+  <text x="164" y="140" font-size="13.4" font-weight="700" fill="#116e66">Seal: foil tape + mastic</text>
 </svg>"""
 
 
 def svg_p3_a2() -> str:
-    return """<svg viewBox="0 0 360 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Join middle 5-foot section in 66-inch attic and toe-screw two 12-inch flat 2x4 blocks beside hole">
-  <line x1="16" y1="138" x2="156" y2="138" stroke="#123f37" stroke-width="2.4"/>
-  <rect x="36" y="126" width="32" height="12" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>
-  <rect x="104" y="126" width="32" height="12" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>
-  <rect x="74" y="18" width="24" height="138" fill="#cbe7e1" stroke="#0c6862" stroke-width="2"/>
-  <line x1="70" y1="104" x2="102" y2="104" stroke="#a84519" stroke-width="2.6"/>
-  <line x1="54" y1="88" x2="118" y2="88" stroke="#116e66" stroke-width="2.4"/>
-  <text x="86" y="168" text-anchor="middle" font-size="13.2" fill="#465c5a">66&quot; attic floor / lath</text>
+    return """<svg viewBox="0 0 360 174" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: middle 5-foot stick crimped end down inside bottom stick and two 12-inch 2x4 blocks beside hole">
+  <line x1="16" y1="136" x2="156" y2="136" stroke="#123f37" stroke-width="2.4"/>
+  <rect x="36" y="124" width="32" height="12" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>
+  <rect x="104" y="124" width="32" height="12" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>
+  <rect x="74" y="18" width="24" height="136" fill="#cbe7e1" stroke="#0c6862" stroke-width="2"/>
+  <line x1="70" y1="102" x2="102" y2="102" stroke="#a84519" stroke-width="2.6"/>
+  <line x1="54" y1="86" x2="118" y2="86" stroke="#116e66" stroke-width="2.4"/>
+  <text x="86" y="166" text-anchor="middle" font-size="13.0" fill="#465c5a">66&quot; attic floor / lath</text>
 
-  <text x="166" y="32" font-size="14" font-weight="800" fill="#0c6862">Middle 5-ft section</text>
-  <text x="166" y="50" font-size="13.5" fill="#39504e">1-1/2&quot; lap + 3 screws + seal</text>
-  <text x="166" y="78" font-size="14" font-weight="800" fill="#92400e">Two 12&quot; flat 2x4 blocks</text>
-  <text x="166" y="96" font-size="13.5" fill="#39504e">0&quot;-12&quot; off west top plate,</text>
-  <text x="166" y="114" font-size="13.5" fill="#39504e">south &amp; north of pipe hole</text>
-  <text x="166" y="138" font-size="13.6" font-weight="800" fill="#8a2f14">Toe-screw sideways only</text>
-  <text x="166" y="156" font-size="13.3" fill="#8a2f14">(never downward into lath)</text>
+  <text x="164" y="30" font-size="13.6" font-weight="800" fill="#0c6862">2nd stick: crimp DOWN</text>
+  <text x="164" y="48" font-size="13.1" fill="#39504e">1-1/2&quot; inside bottom stick</text>
+  <text x="164" y="75" font-size="13.6" font-weight="800" fill="#92400e">Two 12&quot; flat 2x4 blocks</text>
+  <text x="164" y="93" font-size="13.1" fill="#39504e">~1/4&quot; clear south &amp; north</text>
+  <text x="164" y="111" font-size="13.1" fill="#39504e">of 6-1/2&quot; hole (0&quot; to 12&quot; E)</text>
+  <text x="164" y="135" font-size="13.3" font-weight="800" fill="#8a2f14">Toe-screw sideways only</text>
+  <text x="164" y="153" font-size="13.0" fill="#8a2f14">(never downward into lath)</text>
 </svg>"""
 
 
 def svg_p3_a3() -> str:
-    return """<svg viewBox="0 0 360 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pre-cut third 5-foot pipe section to joint-to-deck plus 1-1/2 inch plus cone plus 4 inches before lowering">
-  <rect x="18" y="64" width="136" height="8" fill="#35524d"/>
-  <rect x="28" y="72" width="18" height="62" fill="#efe6d8" stroke="#7a5a2a" stroke-width="1.3"/>
-  <rect x="126" y="72" width="18" height="62" fill="#efe6d8" stroke="#7a5a2a" stroke-width="1.3"/>
-  <rect x="74" y="22" width="24" height="126" fill="#cbe7e1" stroke="#0c6862" stroke-width="2"/>
-  <line x1="70" y1="118" x2="102" y2="118" stroke="#a84519" stroke-width="2.6"/>
-  <line x1="46" y1="98" x2="126" y2="98" stroke="#116e66" stroke-width="2.4"/>
-  <text x="86" y="164" text-anchor="middle" font-size="13.3" font-weight="700" fill="#116e66">Strap to rafter sides</text>
+    return """<svg viewBox="0 0 360 174" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: cut plain upper end of third 5-foot pipe section and lower crimped end down">
+  <rect x="18" y="62" width="136" height="8" fill="#35524d"/>
+  <rect x="28" y="70" width="18" height="62" fill="#efe6d8" stroke="#7a5a2a" stroke-width="1.3"/>
+  <rect x="126" y="70" width="18" height="62" fill="#efe6d8" stroke="#7a5a2a" stroke-width="1.3"/>
+  <rect x="74" y="20" width="24" height="126" fill="#cbe7e1" stroke="#0c6862" stroke-width="2"/>
+  <line x1="70" y1="116" x2="102" y2="116" stroke="#a84519" stroke-width="2.6"/>
+  <line x1="46" y1="96" x2="126" y2="96" stroke="#116e66" stroke-width="2.4"/>
+  <text x="86" y="162" text-anchor="middle" font-size="13.0" font-weight="700" fill="#116e66">Strap to rafter sides</text>
 
-  <text x="164" y="32" font-size="14" font-weight="800" fill="#123f37">Top stick cut formula:</text>
-  <text x="164" y="52" font-size="13.5" fill="#39504e">Joint-to-deck (~10-1/4&quot;)</text>
-  <text x="164" y="70" font-size="13.5" fill="#39504e">+ 1-1/2&quot; lap + cone + 4&quot;</text>
-  <text x="164" y="95" font-size="14.2" font-weight="800" fill="#0c6862">About 23-3/4&quot; to 27-3/4&quot;</text>
-  <text x="164" y="114" font-size="13.4" fill="#465c5a">(25-3/4&quot; for 10&quot; cone)</text>
-  <text x="164" y="140" font-size="13.6" font-weight="700" fill="#8a2f14">Never screw into roof deck</text>
+  <text x="162" y="30" font-size="13.6" font-weight="800" fill="#123f37">Cut PLAIN top end to:</text>
+  <text x="162" y="49" font-size="13.0" fill="#39504e">Middle pipe top to deck</text>
+  <text x="162" y="67" font-size="13.0" fill="#39504e">+ 1-1/2&quot; lap + cone + 4&quot;</text>
+  <text x="162" y="92" font-size="13.8" font-weight="800" fill="#0c6862">About 23-3/4&quot; to 27-3/4&quot;</text>
+  <text x="162" y="110" font-size="13.0" fill="#465c5a">(lower crimped end down)</text>
+  <text x="162" y="136" font-size="13.3" font-weight="700" fill="#8a2f14">Never screw into roof deck</text>
 </svg>"""
 
 
 def svg_p4_a1() -> str:
-    return """<svg viewBox="0 0 360 166" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Slide 8 to 12 inch tall flashing cone down over 6 inch pipe and bond flange watertight">
-  <rect x="18" y="114" width="144" height="9" fill="#35524d"/>
-  <rect x="76" y="24" width="24" height="106" fill="#cbe7e1" stroke="#0c6862" stroke-width="2"/>
-  <polygon points="40,114 136,114 106,58 70,58" fill="#f6dccb" stroke="#a84519" stroke-width="1.8"/>
-  <rect x="30" y="110" width="116" height="4" fill="#a84519"/>
-  <text x="88" y="150" text-anchor="middle" font-size="13.4" fill="#465c5a">Full perimeter bond</text>
+    return """<svg viewBox="0 0 360 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: slide 8 to 12 inch tall flashing cone down over 6 inch pipe and bond flange watertight">
+  <rect x="18" y="112" width="144" height="9" fill="#35524d"/>
+  <rect x="76" y="24" width="24" height="104" fill="#cbe7e1" stroke="#0c6862" stroke-width="2"/>
+  <polygon points="40,112 136,112 106,56 70,56" fill="#f6dccb" stroke="#a84519" stroke-width="1.8"/>
+  <rect x="30" y="108" width="116" height="4" fill="#a84519"/>
+  <text x="88" y="148" text-anchor="middle" font-size="13.2" fill="#465c5a">Full perimeter bond</text>
 
-  <text x="172" y="34" font-size="14.2" font-weight="800" fill="#a84519">8&quot; to 12&quot; tall roof cone</text>
-  <text x="172" y="54" font-size="13.5" fill="#39504e">Slide down over 6&quot; pipe;</text>
-  <text x="172" y="72" font-size="13.5" fill="#39504e">roofer laps &amp; seals flange</text>
-  <text x="172" y="90" font-size="13.5" fill="#39504e">into matching roof plies</text>
-  <text x="172" y="118" font-size="13.6" font-weight="700" fill="#116e66">At least 8&quot; tall cone</text>
-  <text x="172" y="138" font-size="13.5" fill="#8a2f14">Cover all fastener heads</text>
+  <text x="172" y="34" font-size="13.8" font-weight="800" fill="#a84519">8&quot; to 12&quot; tall roof cone</text>
+  <text x="172" y="53" font-size="13.2" fill="#39504e">Slide down over 6&quot; pipe;</text>
+  <text x="172" y="71" font-size="13.2" fill="#39504e">roofer laps &amp; seals flange</text>
+  <text x="172" y="89" font-size="13.2" fill="#39504e">into matching roof plies</text>
+  <text x="172" y="116" font-size="13.4" font-weight="700" fill="#116e66">At least 8&quot; tall cone</text>
+  <text x="172" y="136" font-size="13.2" fill="#8a2f14">Cover all fastener heads</text>
 </svg>"""
 
 
 def svg_p4_a2() -> str:
-    return """<svg viewBox="0 0 360 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trim pipe 4 inches above cone, clamp 6 inch storm collar 1/4 inch above cone, and fasten raised gooseneck cap">
-  <rect x="16" y="132" width="144" height="8" fill="#35524d"/>
-  <rect x="74" y="42" width="24" height="106" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.8"/>
-  <polygon points="40,132 132,132 104,78 68,78" fill="#f6dccb" stroke="#a84519" stroke-width="1.7"/>
-  <rect x="70" y="68" width="32" height="7" fill="#cbd5e1" stroke="#123f37" stroke-width="1.4"/>
-  <path d="M 72 68 L 72 22 L 132 22 L 138 50 L 98 50" fill="#dfe9e2" stroke="#123f37" stroke-width="1.8"/>
-  <line x1="108" y1="30" x2="120" y2="44" stroke="#8a2f14" stroke-width="2.2"/>
-  <text x="86" y="160" text-anchor="middle" font-size="13.3" font-weight="700" fill="#123f37">12&quot;-18&quot; clear above roof</text>
+    return """<svg viewBox="0 0 360 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: pipe 4 inches above cone, storm collar 1/4 inch above cone, and 12 to 18 inch clear cap height above roof">
+  <rect x="14" y="134" width="138" height="8" fill="#35524d"/>
+  <rect x="64" y="42" width="22" height="106" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.8"/>
+  <polygon points="34,134 116,134 92,80 58,80" fill="#f6dccb" stroke="#a84519" stroke-width="1.7"/>
+  <rect x="60" y="70" width="30" height="7" fill="#cbd5e1" stroke="#123f37" stroke-width="1.4"/>
+  <path d="M 62 70 L 62 24 L 118 24 L 124 52 L 86 52" fill="#dfe9e2" stroke="#123f37" stroke-width="1.8"/>
+  <line x1="96" y1="31" x2="108" y2="46" stroke="#8a2f14" stroke-width="2.2"/>
+  <!-- Clear height dimension arrow strictly ABOVE roof deck (y=52 to y=134) -->
+  <line x1="136" y1="52" x2="136" y2="134" stroke="#123f37" stroke-width="1.6"/>
+  <line x1="131" y1="52" x2="141" y2="52" stroke="#123f37" stroke-width="1.6"/>
+  <line x1="131" y1="134" x2="141" y2="134" stroke="#123f37" stroke-width="1.6"/>
+  <text x="80" y="160" text-anchor="middle" font-size="12.8" fill="#465c5a">Roof deck</text>
 
-  <text x="168" y="34" font-size="14" font-weight="800" fill="#123f37">Pipe top: cone + 4&quot;</text>
-  <text x="168" y="52" font-size="13.5" fill="#465c5a">(12&quot;-16&quot; above roof deck)</text>
-  <text x="168" y="80" font-size="14" font-weight="800" fill="#a84519">6&quot; storm collar + sealant</text>
-  <text x="168" y="98" font-size="13.5" fill="#39504e">Clamp 1/4&quot; above cone top</text>
-  <text x="168" y="126" font-size="14" font-weight="800" fill="#0c6862">Raised 6&quot; gooseneck cap</text>
-  <text x="168" y="144" font-size="13.5" fill="#39504e">Check damper &amp; pest mesh</text>
+  <text x="156" y="32" font-size="13.6" font-weight="800" fill="#123f37">Pipe top: cone + 4&quot;</text>
+  <text x="156" y="50" font-size="13.1" fill="#465c5a">(12&quot; to 16&quot; above deck)</text>
+  <text x="156" y="78" font-size="13.6" font-weight="800" fill="#a84519">6&quot; storm collar + sealant</text>
+  <text x="156" y="96" font-size="13.1" fill="#39504e">Clamp 1/4&quot; above cone top</text>
+  <text x="156" y="124" font-size="13.6" font-weight="800" fill="#0c6862">Cap: 12&quot; to 18&quot; clear</text>
+  <text x="156" y="142" font-size="13.1" fill="#39504e">above roof + pest mesh</text>
 </svg>"""
 
 
 def svg_p4_a3() -> str:
-    return """<svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Controlled garden-hose water test on roof while helper checks attic stays bone-dry, plus 3-speed fan test">
+    return """<svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: garden-hose water test on roof while helper checks attic stays bone-dry, plus 3-speed fan test">
   <rect x="16" y="76" width="144" height="8" fill="#35524d"/>
   <polygon points="46,76 126,76 102,36 70,36" fill="#f6dccb" stroke="#a84519" stroke-width="1.6"/>
   <path d="M 24 30 Q 44 30 52 58" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="4 2"/>
-  <text x="86" y="110" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">Attic stays bone-dry</text>
-  <text x="86" y="132" text-anchor="middle" font-size="13.0" fill="#465c5a">Check rafters below</text>
+  <text x="86" y="110" text-anchor="middle" font-size="13.8" font-weight="800" fill="#15803d">Attic stays bone-dry</text>
+  <text x="86" y="130" text-anchor="middle" font-size="12.9" fill="#465c5a">Check rafters below</text>
 
-  <text x="170" y="36" font-size="14.2" font-weight="800" fill="#0284c7">1. Dry-weather hose test</text>
-  <text x="170" y="55" font-size="13.5" fill="#39504e">Flow water around cone;</text>
-  <text x="170" y="73" font-size="13.5" fill="#39504e">verify rafters stay dry</text>
-  <text x="170" y="104" font-size="14.2" font-weight="800" fill="#116e66">2. Test all 3 fan speeds</text>
-  <text x="170" y="123" font-size="13.5" fill="#39504e">Strong outdoor airflow &amp;</text>
-  <text x="170" y="141" font-size="13.5" fill="#39504e">quiet damper drop on OFF</text>
+  <text x="170" y="34" font-size="13.8" font-weight="800" fill="#0284c7">1. Dry-weather hose test</text>
+  <text x="170" y="53" font-size="13.2" fill="#39504e">Flow water around cone;</text>
+  <text x="170" y="71" font-size="13.2" fill="#39504e">verify rafters stay dry</text>
+  <text x="170" y="102" font-size="13.8" font-weight="800" fill="#116e66">2. Test all 3 fan speeds</text>
+  <text x="170" y="121" font-size="13.2" fill="#39504e">Strong outdoor airflow &amp;</text>
+  <text x="170" y="139" font-size="13.2" fill="#39504e">quiet damper drop on OFF</text>
 </svg>"""
 
 
 def svg_p5_a1() -> str:
-    return """<svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gun red fireblock caulk flush at 121-1/2 inch ceiling, measure cover gap, then lower upper cover">
-  <line x1="18" y1="30" x2="154" y2="30" stroke="#123f37" stroke-width="2.6"/>
-  <rect x="73" y="14" width="26" height="136" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.8"/>
-  <circle cx="71" cy="30" r="4" fill="#dc2626"/>
-  <circle cx="101" cy="30" r="4" fill="#dc2626"/>
-  <rect x="64" y="70" width="44" height="76" fill="#e2e8f0" stroke="#35524d" stroke-width="1.6"/>
-  <line x1="48" y1="30" x2="48" y2="70" stroke="#123f37" stroke-width="1.8"/>
-  <text x="42" y="54" text-anchor="end" font-size="13.5" font-weight="800" fill="#123f37">Gap</text>
+    return """<svg viewBox="0 0 360 166" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: gun red fireblock caulk flush at 121-1/2 inch ceiling, measure cover gap, then lower upper cover">
+  <line x1="18" y1="30" x2="150" y2="30" stroke="#123f37" stroke-width="2.6"/>
+  <rect x="71" y="14" width="26" height="134" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.8"/>
+  <circle cx="69" cy="30" r="4" fill="#dc2626"/>
+  <circle cx="99" cy="30" r="4" fill="#dc2626"/>
+  <rect x="62" y="70" width="44" height="74" fill="#e2e8f0" stroke="#35524d" stroke-width="1.6"/>
+  <line x1="46" y1="30" x2="46" y2="70" stroke="#123f37" stroke-width="1.8"/>
+  <text x="40" y="54" text-anchor="end" font-size="13.3" font-weight="800" fill="#123f37">Gap</text>
 
   <text x="156" y="32" font-size="13.5" font-weight="800" fill="#dc2626">1. Red fireblock caulk</text>
-  <text x="156" y="50" font-size="13.2" fill="#39504e">Check plaster depth, then</text>
-  <text x="156" y="68" font-size="13.2" fill="#39504e">gun flush at 121-1/2&quot; ceiling</text>
-  <text x="156" y="92" font-size="13.4" font-weight="800" fill="#123f37">2. Measure ceiling gap</text>
-  <text x="156" y="109" font-size="13.1" fill="#39504e">(4-1/2&quot; to 10-1/2&quot;)</text>
-  <text x="156" y="131" font-size="13.3" font-weight="800" fill="#8a2f14">3. Lower cover for drill</text>
-  <text x="156" y="149" font-size="13.1" fill="#465c5a">Box height: gap + 1&quot; lap</text>
+  <text x="156" y="50" font-size="13.1" fill="#39504e">Check plaster depth, then</text>
+  <text x="156" y="68" font-size="13.1" fill="#39504e">gun flush at 121-1/2&quot; ceiling</text>
+  <text x="156" y="92" font-size="13.3" font-weight="800" fill="#123f37">2. Measure ceiling gap</text>
+  <text x="156" y="109" font-size="13.0" fill="#39504e">(4-1/2&quot; to 10-1/2&quot;)</text>
+  <text x="156" y="131" font-size="13.2" font-weight="800" fill="#8a2f14">3. Lower cover for drill</text>
+  <text x="156" y="149" font-size="13.0" fill="#465c5a">Box height: gap + 1&quot; lap</text>
 </svg>"""
 
 
 def svg_p5_a2_true_scale() -> str:
-    """True 1:6 equal-scale top-down ceiling box (`viewBox="0 0 320 198"` in `3.38in` box -> `1 in = 15.6 u`).
-    Wait: 3.38 in - 6px pad = 318.5 px. At viewBox width 318.5 (use 318, 15.9 u/in ~ 16 u/in -> exact 1:6 on Letter!):
-    6" pipe diameter = 6 * 15.9 = 95.4 u (r=47.7 u, x=37.3..132.7); 6" scale bar = 95.4 u directly underneath!
-    """
-    k = 15.9  # 318 px / 20 in = 15.9 px/in = 1/6 in on paper (2" = 1'-0", true 1:6!)
-    cx = 85.0
-    ty = 26.0
-    # 10-3/8" outer width = 165.0 u -> x = 2.5 .. 167.5 (shift cx=92 -> x=9.5..174.5)
+    """True 1:6 equal-scale top-down ceiling box (`viewBox="0 0 318 198"`)."""
+    k = 15.9
     cx = 92.0
-    x_out_l = cx - 5.1875 * k   # 9.5
-    x_in_l = x_out_l + 0.75 * k # 21.4
-    x_in_r = cx + 4.4375 * k    # 162.6
-    side_d = 7.625 * k          # 121.2
-    th = 0.75 * k               # 11.9
-    cl_w = 1.5 * k              # 23.85
-    cl_d = 1.75 * k             # 27.8
-    r_pipe = 3.0 * k            # 47.7 (diameter = 95.4)
-    cy_pipe = ty + 3.75 * k     # 85.6
-    px_l = cx - r_pipe          # 44.3
-    px_r = cx + r_pipe          # 139.7
-    return f"""<svg viewBox="0 0 318 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="True 1:6 equal-scale top-down 3-sided 1x14 ceiling box and four 2x2 corner cleats">
+    ty = 26.0
+    x_out_l = cx - 5.1875 * k
+    x_in_l = x_out_l + 0.75 * k
+    x_in_r = cx + 4.4375 * k
+    side_d = 7.625 * k
+    th = 0.75 * k
+    cl_w = 1.5 * k
+    cl_d = 1.75 * k
+    r_pipe = 3.0 * k
+    cy_pipe = ty + 3.75 * k
+    px_l = cx - r_pipe
+    px_r = cx + r_pipe
+    return f"""<svg viewBox="0 0 318 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Equal horizontal and vertical scale 1:6 print top-down 3-sided 1x14 ceiling box and four 2x2 corner cleats">
   <rect x="6" y="12" width="172" height="14" fill="#d8e2dc" stroke="#35524d" stroke-width="1.2"/>
   <text x="12" y="23" font-size="11.6" font-weight="700" fill="#35524d">S</text>
   <text x="92" y="23" text-anchor="middle" font-size="11.6" font-weight="700" fill="#172d2c">West wall tile</text>
   <text x="172" y="23" text-anchor="end" font-size="11.6" font-weight="700" fill="#35524d">N</text>
 
-  <!-- Two 7-5/8" side boards + 10-3/8" front board -->
   <rect x="{x_out_l:.1f}" y="{ty:.1f}" width="{th:.1f}" height="{side_d:.1f}" fill="#fcecd2" stroke="#9e6416" stroke-width="1.5"/>
   <rect x="{x_in_r:.1f}" y="{ty:.1f}" width="{th:.1f}" height="{side_d:.1f}" fill="#fcecd2" stroke="#9e6416" stroke-width="1.5"/>
   <rect x="{x_out_l:.1f}" y="{ty + side_d:.1f}" width="{10.375 * k:.1f}" height="{th:.1f}" fill="#f5d19b" stroke="#7a4206" stroke-width="1.7"/>
 
-  <!-- Four 2x2 corner cleats (1-1/2" x 1-3/4") -->
   <rect x="{x_in_l:.1f}" y="{ty:.1f}" width="{cl_w:.1f}" height="{cl_d:.1f}" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
   <rect x="{x_in_r - cl_w:.1f}" y="{ty:.1f}" width="{cl_w:.1f}" height="{cl_d:.1f}" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
   <rect x="{x_in_l:.1f}" y="{ty + side_d - cl_d:.1f}" width="{cl_w:.1f}" height="{cl_d:.1f}" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
   <rect x="{x_in_r - cl_w:.1f}" y="{ty + side_d - cl_d:.1f}" width="{cl_w:.1f}" height="{cl_d:.1f}" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
 
-  <!-- Projection ticks from 6" pipe down to 6" scale bar -->
   <line x1="{px_l:.1f}" y1="{cy_pipe:.1f}" x2="{px_l:.1f}" y2="173" stroke="#7b918c" stroke-width="0.9" stroke-dasharray="3 2"/>
   <line x1="{px_r:.1f}" y1="{cy_pipe:.1f}" x2="{px_r:.1f}" y2="173" stroke="#7b918c" stroke-width="0.9" stroke-dasharray="3 2"/>
   <circle cx="{cx:.1f}" cy="{cy_pipe:.1f}" r="{r_pipe:.1f}" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.8"/>
@@ -715,25 +705,25 @@ def svg_p5_a2_true_scale() -> str:
   <line x1="{px_r:.1f}" y1="168" x2="{px_r:.1f}" y2="178" stroke="#123f37" stroke-width="1.6"/>
   <text x="{cx:.1f}" y="191" text-anchor="middle" font-size="11.6" font-weight="700" fill="#123f37">6&quot; scale (1:6 print)</text>
 
-  <text x="184" y="34" font-size="12.2" font-weight="800" fill="#7a4206">Front: 10-3/8&quot;</text>
-  <text x="184" y="52" font-size="12.2" font-weight="800" fill="#9e6416">2 Sides: 7-5/8&quot;</text>
-  <text x="184" y="70" font-size="11.8" fill="#39504e">Inside: 8-7/8&quot; x 7-5/8&quot;</text>
-  <text x="184" y="96" font-size="12.2" font-weight="800" fill="#15803d">Four 2x2 cleats</text>
-  <text x="184" y="113" font-size="11.8" fill="#39504e">1-3/4&quot; long, 9/16&quot; clear</text>
-  <text x="184" y="134" font-size="11.8" font-weight="700" fill="#123f37">3-1/2&quot; or 4&quot; screws</text>
-  <text x="184" y="151" font-size="11.6" fill="#465c5a">up into 12&quot; 2x4s</text>
+  <text x="184" y="34" font-size="12.1" font-weight="800" fill="#7a4206">Front: 10-3/8&quot;</text>
+  <text x="184" y="51" font-size="12.1" font-weight="800" fill="#9e6416">2 Sides: 7-5/8&quot;</text>
+  <text x="184" y="68" font-size="11.7" fill="#39504e">Inside: 8-7/8&quot; x 7-5/8&quot;</text>
+  <text x="184" y="93" font-size="12.1" font-weight="800" fill="#15803d">Four 2x2 cleats</text>
+  <text x="184" y="110" font-size="11.7" fill="#39504e">1-3/4&quot; out from tile</text>
+  <text x="184" y="130" font-size="11.7" font-weight="700" fill="#123f37">3-1/2&quot; or 4&quot; screws</text>
+  <text x="184" y="147" font-size="11.6" fill="#465c5a">up into 12&quot; 2x4s</text>
 </svg>"""
 
 
 def svg_p5_a3() -> str:
-    return """<svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Finish sequence for 3-sided 1x14 pine ceiling box">
-  <rect x="14" y="14" width="332" height="134" rx="6" fill="#fffefa" stroke="#b6c9c5" stroke-width="1.3"/>
-  <text x="26" y="36" font-size="14" font-weight="800" fill="#123f37">Finish order (do not swap):</text>
-  <text x="26" y="58" font-size="13.5" fill="#39504e">1. Prime all 6 board faces &amp; cut ends first</text>
-  <text x="26" y="78" font-size="13.5" fill="#39504e">2. Pin corners (18-ga) &amp; nail to cleats (16-ga)</text>
-  <text x="26" y="98" font-size="13.6" font-weight="700" fill="#0c6862">3. Fill holes &amp; sand smooth BEFORE caulking</text>
-  <text x="26" y="118" font-size="13.5" fill="#39504e">4. Acrylic caulk ceiling seam, then final paint</text>
-  <text x="26" y="138" font-size="13.6" font-weight="800" fill="#8a2f14">5. Run 100% silicone at wall tile LAST</text>
+    return """<svg viewBox="0 0 360 158" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Finish sequence for 3-sided 1x14 pine ceiling box">
+  <rect x="14" y="12" width="332" height="134" rx="6" fill="#fffefa" stroke="#b6c9c5" stroke-width="1.3"/>
+  <text x="24" y="34" font-size="13.6" font-weight="800" fill="#123f37">Finish order (do not swap):</text>
+  <text x="24" y="55" font-size="13.1" fill="#39504e">1. Coat all 6 faces with stain-block primer</text>
+  <text x="24" y="75" font-size="13.1" fill="#39504e">2. Pin corners (18-gauge) &amp; cleats (16-gauge)</text>
+  <text x="24" y="95" font-size="13.2" font-weight="700" fill="#0c6862">3. Fill holes &amp; sand smooth BEFORE caulk</text>
+  <text x="24" y="115" font-size="13.1" fill="#39504e">4. Acrylic caulk ceiling seam, then final paint</text>
+  <text x="24" y="135" font-size="13.2" font-weight="800" fill="#8a2f14">5. Run 100% silicone at wall tile LAST</text>
 </svg>"""
 
 
@@ -755,6 +745,10 @@ def _foot(left: str, page_no: int, total: int = 9) -> str:
     )
 
 
+def _fig_nt(svg_markup: str) -> str:
+    return f'<figure class="g-fig">{svg_markup}<figcaption class="g-fig-cap"><span>Diagram — not to scale</span><span></span></figcaption></figure>'
+
+
 def build_crew_guided_html(d: dict) -> str:
     h = d["appliances"]["hood"]
     r = d["appliances"]["range"]
@@ -764,9 +758,9 @@ def build_crew_guided_html(d: dict) -> str:
         span_cls = " span-2" if idx == len(d["field_decisions"]) - 1 and len(d["field_decisions"]) % 2 == 1 else ""
         fd_cards.append(
             f'<div class="g-fd-card{span_cls}">'
-            f'<div class="g-fd-title">{esc(fd["decision"])}</div>'
-            f'<div><strong>Options &amp; range:</strong> {esc(fd["options_and_window"])}</div>'
-            f'<div><strong>How to decide:</strong> {esc(fd["how_to_choose"])}</div>'
+            f'<div class="g-fd-title">{esc(fd["decision"])} &mdash; <span style="font-weight:650;color:#39504e;">{esc(fd.get("who_decides", ""))}</span></div>'
+            f'<div><strong>Limits &amp; why:</strong> {esc(fd["options_and_window"])}</div>'
+            f'<div><strong>How to decide &amp; what changes:</strong> {esc(fd["how_to_choose"])}</div>'
             f'</div>'
         )
     fd_grid_html = "\n".join(fd_cards)
@@ -774,10 +768,11 @@ def build_crew_guided_html(d: dict) -> str:
     shop_cards = []
     for m in d["materials_to_buy"]:
         note_txt = m.get("guided_note") or m["note"]
+        buy_txt = m.get("guided_buy_qty") or m["buy_qty"]
         shop_cards.append(
             f'<div class="g-shop-card">'
             f'<div class="g-shop-name">&#9744; {esc(m["plain_item"])}</div>'
-            f'<div><span class="g-qty-pill">Buy: {esc(m["buy_qty"])}</span></div>'
+            f'<div><span class="g-qty-pill">Buy: {esc(buy_txt)}</span></div>'
             f'<div style="color:#39504e;margin-bottom:2px;">{esc(m["plain_spec"])}</div>'
             f'<div><strong>Field tip:</strong> {esc(note_txt)}</div>'
             f'</div>'
@@ -803,11 +798,10 @@ def build_crew_guided_html(d: dict) -> str:
             f'<div><strong>Check:</strong> {esc(x["check"])}</div>'
             f'</div>'
         )
-    onsite_grid_html = "\n".join(onsite_cards)
 
     open_cards = []
     for o in d["open_items"]:
-        open_cards.append(f'<div class="g-ask" style="margin-bottom:5px;"><strong>{esc(o["title"])}:</strong> {esc(o["detail"])}</div>')
+        open_cards.append(f'<div class="g-ask" style="margin-bottom:4px;"><strong>{esc(o["title"])}:</strong> {esc(o["detail"])}</div>')
     open_html = "\n".join(open_cards)
 
     return f"""<!DOCTYPE html>
@@ -827,7 +821,7 @@ def build_crew_guided_html(d: dict) -> str:
     </div>
   </div>
 
-  <!-- SHEET 1: PART 0 OVERVIEW & 5 FIELD DECISIONS -->
+  <!-- SHEET 1: PART 0 OVERVIEW, PARTS KEY & 5 FIELD DECISIONS -->
   <section class="sheet" id="g-part-0">
     <div>
       {_kicker(d, 1)}
@@ -835,30 +829,30 @@ def build_crew_guided_html(d: dict) -> str:
         <div>
           <p class="g-part-lbl">Guided Plan &middot; Part 0 &middot; Start Here</p>
           <h1 class="g-h1">How the Vent &amp; Flat-Roof Exit Work</h1>
-          <p class="g-cue">You are facing the west range wall. South step corner is 0&quot; on your left; north corner is 66-1/4&quot; on your right.</p>
-          <p style="margin:4px 0;font-size:9.2pt;">Exhaust goes <strong>straight up with no bends</strong> from the 30&quot; Zephyr hood's 6&quot; collar (33&quot; from south), through the 121-1/2&quot; ceiling and <strong>66&quot; attic</strong>, and out a recommended <strong>8&quot; to 12&quot; tall flat-roof cone</strong> and <strong>raised 6&quot; gooseneck cap</strong>. A <strong>3-sided painted 1x14 pine box</strong> closes the gap above the stainless cover.</p>
-          <p style="margin:4px 0;font-size:9.0pt;color:#39504e;"><strong>Heights:</strong> Every height is above the finished floor. Measuring off bare wood subfloor? Add <strong>3/4&quot;</strong>.</p>
+          <p class="g-cue">Facing west in the kitchen: south step corner is 0&quot; on your left; north corner is 66-1/4&quot; on your right.</p>
+          <p style="margin:3px 0;font-size:8.9pt;">Exhaust rises <strong>straight up with no bends</strong> in three 5-ft sections of 6&quot; steel pipe (all <strong>crimped ends pointing down</strong> so condensate stays inside) through the 121-1/2&quot; ceiling and <strong>66&quot; attic</strong>. Key parts: <strong>tall flashing cone</strong> (8&quot; to 12&quot; waterproof roof jack), <strong>storm collar</strong> (metal ring sealed above cone), <strong>gooseneck cap</strong> (raised curved hood with backdraft flapper &amp; screen), and <strong>3-sided 1x14 pine ceiling box</strong> on four <strong>2x2 corner cleats</strong>.</p>
+          <p style="margin:3px 0;font-size:8.7pt;color:#39504e;"><strong>Heights:</strong> Measured above finished floor. Off bare wood subfloor? Add <strong>3/4&quot; provisional</strong> (verify floor buildup on site).</p>
           <div class="g-hold-box">
-            <strong>Stop before cutting the roof:</strong> Wait for owner go, makeup-air check, dry weather, and attic plumb check. If a roof rafter sits on the 33&quot; plumb mark, stop and ask the owner.
+            <strong>Stop before cutting the roof:</strong> Wait for owner go, dry weather, attic plumb check, and the <strong>makeup-air check</strong> (heating contractor confirms enough fresh air enters the flat so the 685 cubic-feet-per-minute hood cannot pull gas-furnace exhaust backward; crew waits for owner's go). Rafter on mark? Stop and ask owner.
           </div>
-          <div class="g-grab-line" style="margin-top:5px;">
-            <strong>Where to start:</strong> Check Tools (<strong>Part 7</strong>) &amp; Supplies (<strong>Part 6</strong> — inspect roof surface in Part 2 before buying the tall cone), then work <strong>Parts 1 to 5</strong> in order. Open owner choices &amp; manuals: <strong>Part 8</strong>.
+          <div class="g-grab-line" style="margin-top:4px;">
+            <strong>Where to start:</strong> Stage Tools (<strong>Part 7</strong>) &amp; Supplies (<strong>Part 6</strong> — roofer checks roof surface in Part 2 before buying cone), then follow <strong>Parts 1 to 5</strong>. Open choices &amp; manuals: <strong>Part 8</strong>.
           </div>
         </div>
         <figure class="g-fig">
           {svg_part0_overview()}
-          <figcaption class="g-fig-cap"><span>Parts 1 to 5 overview</span><span>No elbows</span></figcaption>
+          <figcaption class="g-fig-cap"><span>Parts 1 to 5 overview (not to scale)</span><span>No elbows</span></figcaption>
         </figure>
       </div>
 
-      <div style="border-top:1pt solid #c6d6d2;padding-top:5px;margin-top:4px;">
-        <div style="font-size:10.4pt;font-weight:800;color:#132a28;">5 Field Decisions You Make on Site (How to Measure &amp; Choose)</div>
+      <div style="border-top:1pt solid #c6d6d2;padding-top:4px;margin-top:3px;">
+        <div style="font-size:10.0pt;font-weight:800;color:#132a28;">5 Field Decisions Made on Site (Who Decides, Limits &amp; What Changes)</div>
         <div class="g-fd-grid">
           {fd_grid_html}
         </div>
       </div>
     </div>
-    {_foot("Part 0 — measure the electrical cover plate and check the flat-roof surface before buying flashing or cutting.", 1)}
+    {_foot("Part 0 — measure the electrical cover plate and have the roofer check the roof surface before buying flashing.", 1)}
   </section>
 
   <!-- SHEET 2: PART 1 HANG HOOD, WIRE WHIP FIRST & PLUMB -->
@@ -878,19 +872,19 @@ def build_crew_guided_html(d: dict) -> str:
       <div class="g-step-row">
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Mount the upper bracket &amp; hang the hood</h2></div>
-          <p>Drill finished tile at <strong>33&quot; center</strong> (hammer mode OFF) and screw the upper chimney bracket at <strong>111&quot; to 116&quot; above finished floor</strong> (#10 &times; 2-1/2&quot; screws into wood backing). Hang the Zephyr hood level below it.</p>
-          <div class="g-decision"><strong>Field decision — Hood height:</strong> Measure the roughed-in electrical box cover-plate bottom (~82-1/4&quot; to 85-1/4&quot;; planned 35-1/4&quot; from south). Set hood bottom at <strong>67&quot; planned</strong> — at least <strong>66&quot;</strong> (Viking 30&quot; min over 36&quot; cooktop) and <strong>at least 12&quot; below the cover-plate bottom</strong> (70-1/4&quot; max if plate is 82-1/4&quot;).</div>
+          <p>Drill finished tile at <strong>33&quot; center</strong> (hammer mode OFF) and screw the upper chimney bracket at <strong>111&quot; to 116&quot; above finished floor</strong> (set near 114&quot; to 116&quot; so the upper cover reaches within 5&quot; to 8&quot; of the ceiling, using #10 &times; 2-1/2&quot; screws into wood backing). Hang the Zephyr hood level below it.</p>
+          <div class="g-decision"><strong>Field decision — Hood height (crew sets within range):</strong> Measure the roughed-in electrical box cover-plate bottom (~82-1/4&quot; to 85-1/4&quot;; planned 35-1/4&quot; from south). Set hood bottom at <strong>67&quot; planned</strong> — at least <strong>66&quot;</strong> (Viking manual: 30&quot; min over 36&quot; cooktop) and <strong>at least 12&quot; below the cover-plate bottom</strong> (10-3/4&quot; hood canopy + 1-1/4&quot; bend room for the 90-degree whip; 70-1/4&quot; max if plate is 82-1/4&quot;).</div>
         </div>
-        <figure class="g-fig">{svg_p1_a1()}</figure>
+        {_fig_nt(svg_p1_a1())}
       </div>
 
       <div class="g-step-row">
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Connect the 90-degree whip BEFORE the 6&quot; pipe</h2></div>
-          <p>Lock Dining Subpanel <strong>circuit 7 OFF</strong>. Have the electrician land a low-profile 90-degree flex whip from the roughed-in wall box into the hood's top wiring compartment now.</p>
+          <p>Lock Dining Subpanel <strong>circuit 7 OFF</strong>. Have the electrician land a low-profile 90-degree flex whip (1-1/2&quot; max projection, exiting down or north) from the roughed-in wall box into the hood's top wiring compartment now.</p>
           <p>Once the 6&quot; pipe is installed, only <strong>7/8&quot; to 1-3/4&quot;</strong> remains opposite the cover plate — too tight to wire afterward.</p>
         </div>
-        <figure class="g-fig">{svg_p1_a2()}</figure>
+        {_fig_nt(svg_p1_a2())}
       </div>
 
       <div class="g-step-row">
@@ -899,7 +893,7 @@ def build_crew_guided_html(d: dict) -> str:
           <p>Hang a plumb bob <strong>down</strong> from the existing 6&quot; ceiling hole (121-1/2&quot;) to confirm it hits the 33&quot; hood collar (77-3/4&quot;). Then climb into the <strong>66&quot; attic</strong> and hang the bob from the roof deck (or shoot a vertical laser up) to mark the roof cut spot.</p>
           <div class="g-ask"><strong>Ask the owner if a rafter hits your mark:</strong> Never cut a roof rafter and never cut a second ceiling hole.</div>
         </div>
-        <figure class="g-fig">{svg_p1_a3()}</figure>
+        {_fig_nt(svg_p1_a3())}
       </div>
     </div>
     {_foot("Part 1 — confirm upper bracket solid, Circuit 7 whip landed, and attic roof mark clear between rafters.", 2)}
@@ -922,17 +916,17 @@ def build_crew_guided_html(d: dict) -> str:
       <div class="g-step-row">
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Clear pre-cut holds FIRST, then drill 1/8&quot; locator</h2></div>
-          <div class="g-ask"><strong>Ask the owner before drilling:</strong> Confirm owner go, makeup-air check, and dry weather are cleared first.</div>
+          <div class="g-ask"><strong>Wait for owner go before drilling:</strong> Confirm owner release, dry weather, and the heating contractor's makeup-air check (fresh air so the 685 cubic-feet-per-minute hood cannot back-draft the gas furnace) are cleared first.</div>
           <p>Drill a <strong>1/8&quot; locator hole</strong> straight up at the attic plumb mark (seal immediately if work pauses). Measure on the roof: stay at least <strong>3 ft</strong> from lot lines and operable windows/skylights, and <strong>10 ft</strong> from air intakes (or 3 ft above).</p>
         </div>
-        <figure class="g-fig">{svg_p2_a1()}</figure>
+        {_fig_nt(svg_p2_a1())}
       </div>
 
       <div class="g-step-row">
         <div class="g-words">
-          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Identify the flat-roof surface to match the cone</h2></div>
-          <div class="g-decision"><strong>Field decision — Roof surface:</strong> Look at the roof before buying or bonding the recommended <strong>8&quot; to 12&quot; tall cone</strong>: match <strong>A (granule roll)</strong>, <strong>B (tar &amp; gravel)</strong>, or <strong>C (smooth single-ply)</strong> at right. Never put asphalt cement on rubber/plastic single-ply.</div>
-          <p>Prefer cold-applied adhesive or self-adhered plies; any torch work requires a licensed roofer with a fire watch.</p>
+          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Licensed roofer matches cone to flat-roof surface</h2></div>
+          <div class="g-decision"><strong>Field decision — Roof surface (licensed roofer selects &amp; bonds):</strong> Before buying or bonding the recommended <strong>8&quot; to 12&quot; tall cone</strong>, roofer checks whether the roof is <strong>A (granule roll)</strong>, <strong>B (tar &amp; gravel)</strong>, or <strong>C (smooth single-ply)</strong> at right. Never put asphalt cement on rubber or plastic single-ply.</div>
+          <p>Licensed roofer performs all flashing bonding (prefer cold-applied roll adhesive or self-adhered plies; fire watch if torched).</p>
         </div>
         <figure class="g-fig">{svg_p2_a2()}</figure>
       </div>
@@ -943,54 +937,54 @@ def build_crew_guided_html(d: dict) -> str:
           <p>Cut a clean <strong>6-1/2&quot; round opening</strong> centered on the locator bit between intact rafters. If the 6&quot; kitchen ceiling hole below is tight, ease it in place to 6-1/2&quot;.</p>
           <p class="g-check-line">&#10003; Brush 18&quot; of roof clean around the hole; keep old south-chase former kitchen duct untouched.</p>
         </div>
-        <figure class="g-fig">{svg_p2_a3()}</figure>
+        {_fig_nt(svg_p2_a3())}
       </div>
     </div>
     {_foot("Part 2 — keep temporary weather plug beside the hole; do not install the roof cap until the pipe rises in Part 3.", 3)}
   </section>
 
-  <!-- SHEET 4: PART 3 STRAIGHT 6" PIPE SECTIONS & 12" ATTIC BLOCKS -->
+  <!-- SHEET 4: PART 3 STRAIGHT 6" PIPE SECTIONS (ALL CRIMPED ENDS DOWN) & 12" ATTIC BLOCKS -->
   <section class="sheet" id="g-part-3">
     <div>
       {_kicker(d, 4)}
       <div class="g-opener">
         <div>
-          <p class="g-part-lbl">Guided Plan &middot; Part 3 of 5 &middot; Kitchen Ladder + 66&quot; Attic + Roof</p>
+          <p class="g-part-lbl">Guided Plan &middot; Part 3 of 5 &middot; Kitchen Ladder + 66&quot; Attic + Flat Roof</p>
           <h1 class="g-h1">Assemble Straight 6&quot; Pipe &amp; 12&quot; Attic Blocks</h1>
-          <p class="g-cue">Two people: one on the kitchen ladder at 33&quot;, one on walk-boards off the 24&quot; attic walkway.</p>
-          <div class="g-grab-line"><strong>Grab for Part 3:</strong> Three 5-ft sticks of 6&quot; 26-gauge smooth pipe + 2 sleeves &middot; tin snips, crimper &amp; gloves &middot; #8 &times; 1/2&quot; duct screws &middot; foil tape &amp; mastic &middot; 1-1/2&quot; strap + 1-1/2&quot; screws &middot; two 12&quot; 2x4 blocks + #10 &times; 3-1/2&quot; screws.</div>
+          <p class="g-cue">Two-person pass: kitchen ladder + 66&quot; attic walk-boards for sticks 1 &amp; 2, then flat roof + 66&quot; attic for top stick.</p>
+          <div class="g-grab-line"><strong>Grab for Part 3:</strong> Three 5-ft sticks of 6&quot; 26-gauge smooth pipe + 2 sleeves &middot; tin snips, crimper &amp; gloves &middot; #8 &times; 1/2&quot; duct screws &middot; foil tape &amp; mastic &middot; 1-1/2&quot; strap + 1-1/2&quot; screws &middot; 2x4 &times; 8-ft stud + #10 &times; 3-1/2&quot; screws.</div>
         </div>
         <figure class="g-fig">{svg_zone_badge(3)}</figure>
       </div>
 
       <div class="g-step-row">
         <div class="g-words">
-          <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Seat the bottom 5-ft pipe section on the hood collar</h2></div>
-          <p>Snap-lock the first 5-ft pipe section closed, push its top up into the attic, and seat the bottom snugly over the <strong>77-3/4&quot; hood collar</strong>.</p>
-          <p>Drive three <strong>#8 &times; 1/2&quot; screws</strong>, flip both hood damper flaps by hand to confirm they swing free, then seal with <strong>metal foil tape</strong> and <strong>duct mastic</strong>.</p>
+          <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Bottom 5-ft stick (crimped end DOWN) into collar</h2></div>
+          <p>Orient <strong>every pipe stick crimped end pointing DOWN</strong> so grease and condensate stay inside. Slide the first 5-ft stick up into the attic and seat its crimped lower end <strong>1-1/2&quot; inside the 77-3/4&quot; hood collar</strong> above the damper stops (or onto the collar with a 6&quot; sleeve).</p>
+          <p>Drive three <strong>#8 &times; 1/2&quot; screws</strong>, flip both hood damper flaps by hand to confirm full swing, then seal with <strong>metal foil tape</strong> and <strong>duct mastic</strong>.</p>
         </div>
-        <figure class="g-fig">{svg_p3_a1()}</figure>
+        {_fig_nt(svg_p3_a1())}
       </div>
 
       <div class="g-step-row">
         <div class="g-words">
-          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Join middle section &amp; toe-screw two 12&quot; 2x4 blocks</h2></div>
-          <p>Slip the middle 5-ft section <strong>1-1/2&quot;</strong> onto the bottom section in the 66&quot; attic (3 screws, foil tape, mastic, strap to joist side).</p>
-          <p>Press <strong>two 12&quot;-long flat 2x4 blocks</strong> on top of the ceiling lath alongside the south (26-1/4&quot;-29-3/4&quot;) and north (36-1/4&quot;-39-3/4&quot;) sides of the hole, <strong>0&quot; to 12&quot; off the west top plate</strong>. <strong>Toe-screw sideways into joists/headers (#10 &times; 3-1/2&quot;) — never downward into lath.</strong></p>
+          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Middle stick (crimp DOWN) &amp; two 12&quot; 2x4 blocks</h2></div>
+          <p>Slide the middle 5-ft stick's <strong>crimped lower end 1-1/2&quot; inside</strong> the bottom stick's plain upper end in the 66&quot; attic (3 screws, foil tape, mastic, strap to joist side).</p>
+          <p>Press <strong>two 12&quot;-long flat 2x4 blocks</strong> on ceiling lath <strong>about 1/4&quot; clear south and north of the 6-1/2&quot; hole</strong> (26-1/4&quot; to 29-3/4&quot; and 36-1/4&quot; to 39-3/4&quot; from south), <strong>0&quot; to 12&quot; east off the west top plate</strong>. <strong>Toe-screw sideways into joists (or 2x4 cross-headers toe-screwed between joists) with #10 &times; 3-1/2&quot; screws — never downward into lath.</strong></p>
         </div>
-        <figure class="g-fig">{svg_p3_a2()}</figure>
+        {_fig_nt(svg_p3_a2())}
       </div>
 
       <div class="g-step-row">
         <div class="g-words">
-          <div class="g-step-head"><span class="g-num-circle">3</span><h2 class="g-step-title">Pre-cut the top pipe section, lower &amp; strap</h2></div>
-          <div class="g-decision"><strong>Field decision — Top pipe cut:</strong> Measure middle attic joint to roof deck (~10-1/4&quot;) + <strong>1-1/2&quot; overlap + your cone height (8&quot; to 12&quot;) + 4&quot;</strong> (<strong>about 23-3/4&quot; to 27-3/4&quot;</strong>; 25-3/4&quot; for a 10&quot; cone). Cut with tin snips before lowering.</div>
-          <p>Lower crimped-end-down (use a 6&quot; sleeve on cut ends), drive 3 screws, tape and mastic, and strap to vertical rafter sides only.</p>
+          <div class="g-step-head"><span class="g-num-circle">3</span><h2 class="g-step-title">Cut PLAIN upper end of top stick, lower &amp; strap</h2></div>
+          <div class="g-decision"><strong>Field decision — Top pipe cut (crew / roofer cuts from measurement):</strong> Measure from the <strong>top end of the middle pipe section up to the top of the roof deck</strong> (~10-1/4&quot;) + <strong>1-1/2&quot; overlap + your cone height (8&quot; to 12&quot;) + 4&quot;</strong> (<strong>about 23-3/4&quot; to 27-3/4&quot;</strong>; 25-3/4&quot; for a 10&quot; cone). Cut off excess from the <strong>plain upper end</strong>.</div>
+          <p>Lower from the roof so its <strong>intact crimped lower end slides 1-1/2&quot; inside</strong> the middle stick; drive 3 screws, tape and mastic, and strap to vertical rafter sides.</p>
         </div>
-        <figure class="g-fig">{svg_p3_a3()}</figure>
+        {_fig_nt(svg_p3_a3())}
       </div>
     </div>
-    {_foot("Part 3 — total straight run is 11 ft 10-3/4 in nominal (buy 3 five-ft sections); pipe top stands cone + 4\" above roof.", 4)}
+    {_foot("Part 3 — all 3 pipe sticks point crimped end down; cut plain upper end stands cone height + 4\" above roof deck.", 4)}
   </section>
 
   <!-- SHEET 5: PART 4 TALL CONE, COLLAR, GOOSENECK CAP & TESTS -->
@@ -1002,7 +996,7 @@ def build_crew_guided_html(d: dict) -> str:
           <p class="g-part-lbl">Guided Plan &middot; Part 4 of 5 &middot; Flat Roof + 66&quot; Attic Check</p>
           <h1 class="g-h1">Flash Tall Cone, Mount Cap &amp; Test</h1>
           <p class="g-cue">On the flat roof above the kitchen west wall, with a helper checking inside the 66&quot; attic below.</p>
-          <div class="g-grab-line"><strong>Grab for Part 4:</strong> Recommended 8&quot;-12&quot; tall-cone flashing + 2 tubes compatible roof sealant &middot; 6&quot; storm collar + raised 6&quot; metal gooseneck damper cap &middot; trowel, snips, caulk gun, 1/4&quot; driver &amp; garden hose.</div>
+          <div class="g-grab-line"><strong>Grab for Part 4:</strong> Recommended 8&quot; to 12&quot; tall-cone flashing + 2 tubes compatible roof sealant &middot; 6&quot; storm collar + raised 6&quot; metal gooseneck damper cap &middot; trowel, snips, caulk gun, 1/4&quot; driver &amp; garden hose.</div>
         </div>
         <figure class="g-fig">{svg_zone_badge(4)}</figure>
       </div>
@@ -1010,19 +1004,19 @@ def build_crew_guided_html(d: dict) -> str:
       <div class="g-step-row">
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Slide the 8&quot; to 12&quot; tall cone down &amp; bond flange</h2></div>
-          <div class="g-ask"><strong>Open owner confirmation (recommended drawn):</strong> Confirm owner approval of the 8&quot;-12&quot; tall-cone flashing + gooseneck cap assembly before permanent roof tie-in.</div>
+          <div class="g-ask"><strong>Ask the owner (recommended, drawn here, waiting for owner's OK):</strong> Confirm owner approval of the 8&quot; to 12&quot; tall-cone flashing + gooseneck cap assembly before permanent roof tie-in.</div>
           <p>Slide the tall cone over the 6&quot; pipe flat onto the roof. Licensed roofer laps and bonds the base flange watertight into the roof layers so water sheds smoothly with no ponding lip.</p>
         </div>
-        <figure class="g-fig">{svg_p4_a1()}</figure>
+        {_fig_nt(svg_p4_a1())}
       </div>
 
       <div class="g-step-row">
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Trim pipe 4&quot; above cone, clamp collar &amp; set cap</h2></div>
-          <p>Verify or trim the 6&quot; pipe square at <strong>installed cone height + 4&quot;</strong> above the deck (12&quot; to 16&quot;; never cut a fixed 14&quot; on a 12&quot; cone). Clamp the <strong>6&quot; storm collar 1/4&quot; above the cone</strong> and seal its top lip.</p>
-          <p>Slip on and screw the <strong>raised 6&quot; metal gooseneck damper cap</strong> (12&quot; to 18&quot; clear opening above roof; check damper &amp; 1/4&quot;-1/2&quot; mesh).</p>
+          <p>Always measure <strong>4&quot; above your installed cone top</strong> and trim the plain upper pipe end square if needed (12&quot; to 16&quot; above roof deck). Clamp the <strong>6&quot; storm collar 1/4&quot; above the cone</strong> and seal its top lip.</p>
+          <p>Slip on and screw the <strong>raised 6&quot; metal gooseneck damper cap</strong> (12&quot; to 18&quot; clear opening above roof; check damper &amp; 1/4&quot; to 1/2&quot; mesh).</p>
         </div>
-        <figure class="g-fig">{svg_p4_a2()}</figure>
+        {_fig_nt(svg_p4_a2())}
       </div>
 
       <div class="g-step-row">
@@ -1031,7 +1025,7 @@ def build_crew_guided_html(d: dict) -> str:
           <p>Flow water from a garden hose around the flashed base while your helper checks with a headlamp in the 66&quot; attic that sheathing and rafters stay dry.</p>
           <p class="g-check-line">&#10003; Turn Circuit 7 ON, test speeds 1, 2, and 3 (685 cubic feet per minute on High), and listen for quiet damper drop.</p>
         </div>
-        <figure class="g-fig">{svg_p4_a3()}</figure>
+        {_fig_nt(svg_p4_a3())}
       </div>
     </div>
     {_foot("Part 4 — confirm attic framing stays dry under water test before building the ceiling box in Part 5.", 5)}
@@ -1046,7 +1040,7 @@ def build_crew_guided_html(d: dict) -> str:
           <p class="g-part-lbl">Guided Plan &middot; Part 5 of 5 &middot; Top of Kitchen West Wall</p>
           <h1 class="g-h1">Firestop Ceiling &amp; Fit 3-Sided 1x14 Box</h1>
           <p class="g-cue">At the top of the west range wall (111&quot; to 121-1/2&quot; above finished floor), centered on 33&quot;.</p>
-          <div class="g-grab-line"><strong>Grab for Part 5:</strong> 2 tubes red fireblock caulk &middot; 1x14 &times; 6-ft primed pine + four 2x2 cleats (1-3/4&quot; long) &middot; #10 &times; 3-1/2&quot; &amp; #10 &times; 4&quot; screws &middot; 16-ga &amp; 18-ga nailers, saw, spackle, primer, caulk &amp; 100% silicone.</div>
+          <div class="g-grab-line"><strong>Grab for Part 5:</strong> 2 tubes red fireblock caulk &middot; 1x14 &times; 6-ft primed pine + four 2x2 cleats (1-3/4&quot; long) &middot; #10 &times; 3-1/2&quot; &amp; #10 &times; 4&quot; screws &middot; 16-gauge &amp; 18-gauge nailers, saw, stain-blocking primer, spackle, caulk &amp; 100% silicone.</div>
         </div>
         <figure class="g-fig">{svg_zone_badge(5)}</figure>
       </div>
@@ -1055,30 +1049,30 @@ def build_crew_guided_html(d: dict) -> str:
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Firestop ceiling, measure cover gap, then lower cover</h2></div>
           <p>Check ceiling plaster + lath thickness at the 6&quot; hole, then gun <strong>red fireblock caulk</strong> flush around the pipe. Fit the 8-5/8&quot; &times; 7-1/2&quot; stainless covers and slide the upper cover up (111&quot; to 117&quot;).</p>
-          <div class="g-decision"><strong>Field decision — Box height:</strong> Measure remaining ceiling gap (4-1/2&quot; to 10-1/2&quot;) and add <strong>1&quot; overlap</strong> (5-1/2&quot; to 11-1/2&quot; rip height), then <strong>lower the upper cover</strong> so your drill fits.</div>
+          <div class="g-decision"><strong>Field decision — Box height (carpenter rips to measured gap):</strong> Measure remaining ceiling gap (4-1/2&quot; to 10-1/2&quot;) and add <strong>1&quot; overlap</strong> (sets 5-1/2&quot; to 11-1/2&quot; rip width for the 1x14 boards), then <strong>lower the upper cover</strong> so your drill fits.</div>
         </div>
-        <figure class="g-fig">{svg_p5_a1()}</figure>
+        {_fig_nt(svg_p5_a1())}
       </div>
 
       <div class="g-step-row">
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Screw four 2x2 corner cleats &amp; cut 1x14 boards</h2></div>
-          <p>Mark an <strong>8-7/8&quot; wide &times; 7-5/8&quot; deep</strong> ceiling rectangle (1/8&quot; play). Pre-drill and screw <strong>four 2x2 corner blocks</strong> (1-1/2&quot; tall &times; 1-3/4&quot; long, 9/16&quot; clear of pipe) up into the 12&quot; attic blocks, then <strong>re-seat the cover</strong>.</p>
-          <div class="g-decision"><strong>Field decision — Screw length:</strong> Plaster + lath <strong>1&quot; or less</strong> uses <strong>#10 &times; 3-1/2&quot;</strong> screws; <strong>1&quot; to 1-1/2&quot;</strong> uses <strong>#10 &times; 4&quot;</strong> screws. Cut two <strong>7-5/8&quot;</strong> sides + one <strong>10-3/8&quot;</strong> front.</div>
+          <p>Mark an <strong>8-7/8&quot; wide &times; 7-5/8&quot; deep</strong> ceiling rectangle (1/8&quot; play). Pre-drill and screw <strong>four 2x2 corner blocks</strong> (1-1/2&quot; tall &times; 1-1/2&quot; wide &times; <strong>1-3/4&quot; running out from wall tile</strong> so each stays 9/16&quot; clear of pipe) up into the 12&quot; attic blocks, then <strong>re-seat the cover</strong>.</p>
+          <div class="g-decision"><strong>Field decision — Screw length (carpenter checks plaster):</strong> Plaster + lath <strong>1&quot; or less</strong> uses <strong>#10 &times; 3-1/2&quot;</strong> screws; <strong>1&quot; to 1-1/2&quot;</strong> uses <strong>#10 &times; 4&quot;</strong> screws (guarantees 3/4&quot;+ wood bite). Cut two <strong>7-5/8&quot;</strong> sides + one <strong>10-3/8&quot;</strong> front.</div>
         </div>
-        <figure class="g-fig">{svg_p5_a2_true_scale()}</figure>
+        <figure class="g-fig">{svg_p5_a2_true_scale()}<figcaption class="g-fig-cap"><span>Equal horizontal &amp; vertical scale</span><span>1:6 print (2&quot; to 1 ft)</span></figcaption></figure>
       </div>
 
       <div class="g-step-row">
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">3</span><h2 class="g-step-title">Prime 6 faces, nail box, sand, paint &amp; silicone last</h2></div>
-          <p>Prime all 6 faces first. Pin corners (galv. 18-ga &times; 1-1/2&quot;) and nail to cleats (galv. 16-ga &times; 1-3/4&quot;). Fill and <strong>sand before acrylic ceiling caulk</strong>, paint, cure, then <strong>100% silicone</strong> at wall tile last.</p>
-          <div class="g-ask"><strong>Ask the owner before painting:</strong> Confirm 3-sided box build and exact ceiling-box paint shade/sheen.</div>
+          <p>Coat all 6 faces with <strong>stain-blocking primer (shellac or alkyd)</strong>. Pin corners (galvanized 18-gauge &times; 1-1/2&quot;) and nail to cleats (galvanized 16-gauge &times; 1-3/4&quot;). Fill and <strong>sand before acrylic ceiling caulk</strong>, paint, cure, then <strong>100% silicone</strong> at wall tile last.</p>
+          <div class="g-ask"><strong>Ask the owner before painting:</strong> Confirm 3-sided ceiling-box build and exact paint shade/sheen.</div>
         </div>
         <figure class="g-fig">{svg_p5_a3()}</figure>
       </div>
     </div>
-    {_foot("Part 5 — four short corner cleats never touch the 6\" pipe, and stainless cover stays removable below the 1\" lap.", 6)}
+    {_foot("Part 5 — orient 1-3/4\" cleat sides out from wall tile so cleats stay 9/16\" clear of pipe; cover stays removable.", 6)}
   </section>
 
   <!-- SHEET 7: PART 6 SUPPLIES TO BUY CHECKLIST (CARDS, ZERO BUILDER TABLES) -->
@@ -1088,13 +1082,13 @@ def build_crew_guided_html(d: dict) -> str:
       <div class="g-opener full">
         <p class="g-part-lbl">Guided Plan &middot; Part 6 &middot; Hardware &amp; Roofing Shopping Guide</p>
         <h1 class="g-h1">Supplies to Buy Checklist (8 Items)</h1>
-        <p class="g-cue">Sized for the 121-1/2&quot; ceiling, 66&quot; clear attic, recommended 8&quot;-12&quot; tall flat-roof cone, and 3-sided 1x14 pine ceiling box.</p>
+        <p class="g-cue">Sized for the 121-1/2&quot; ceiling, 66&quot; clear attic, recommended 8&quot; to 12&quot; tall flat-roof cone, and 3-sided 1x14 pine ceiling box.</p>
       </div>
       <div class="g-shop-grid">
         {shop_grid_html}
       </div>
     </div>
-    {_foot("Part 6 — check flat-roof surface in Part 2 before buying the 8\" to 12\" tall-cone flashing and sealant.", 7)}
+    {_foot("Part 6 — licensed roofer checks flat-roof surface in Part 2 before buying the 8\" to 12\" tall-cone flashing.", 7)}
   </section>
 
   <!-- SHEET 8: PART 7 EQUIPMENT, TOOLS & SAFETY CHECKLIST -->
@@ -1109,10 +1103,10 @@ def build_crew_guided_html(d: dict) -> str:
       <div class="g-shop-grid">
         {tool_grid_html}
       </div>
-      <div class="g-fd-grid" style="margin-top:7px;">
+      <div class="g-fd-grid" style="margin-top:6px;">
         <div class="g-fd-card">
           <div class="g-fd-title">Two-Person Pass (Part 3)</div>
-          <div>One person on the 8-ft kitchen ladder and one on walk-boards off the 24&quot; attic walkway for pipe assembly and 12&quot; blocks.</div>
+          <div>Kitchen ladder + 66&quot; attic walk-boards for sticks 1 &amp; 2, then flat roof + 66&quot; attic when lowering the pre-cut top stick.</div>
         </div>
         <div class="g-fd-card">
           <div class="g-fd-title">Circuit 7 Lock-Off &amp; Dry Roof</div>
@@ -1145,12 +1139,12 @@ def build_crew_guided_html(d: dict) -> str:
         <div class="g-sec-head">3. Where the Field Limits Come From &amp; Maker Manuals</div>
         <div class="g-fd-grid">
           <div class="g-fd-card">
-            <div class="g-fd-title">Hood Height &amp; Airflow (Manuals)</div>
-            <div>66&quot; min above floor (Viking manual page 11: 30&quot;-36&quot; over 36&quot; cooktop) &amp; at least 12&quot; below electrical plate; 12 ft pipe + 30 ft cap = 42 ft of Zephyr's 100-ft limit (685 cubic feet per minute).</div>
+            <div class="g-fd-title">Hood Height &amp; Airflow (Maker Manuals)</div>
+            <div>66&quot; min above floor (Viking manual page 11: 30&quot; to 36&quot; over 36&quot; cooktop) &amp; at least 12&quot; below electrical plate (10-3/4&quot; hood + 1-1/4&quot; whip); 12 ft pipe + roof cap (counts as 30 ft) = 42 ft of Zephyr's 100-ft limit.</div>
           </div>
           <div class="g-fd-card">
             <div class="g-fd-title">Roof Clearances &amp; Tall Cone</div>
-            <div>3 ft from lot/windows &amp; 10 ft from air intakes (2025 California Mechanical Code Section 502 &amp; San Francisco Mechanical Code Section 504); 8&quot; min tall cone (National Roofing Contractors Association low-slope roofing guideline).</div>
+            <div>At least 3 ft from lot lines/windows &amp; 10 ft from air intakes (set by the California and San Francisco mechanical codes); 8&quot; min vertical cone height (National Roofing Contractors Association low-slope roofing guideline).</div>
           </div>
           <div class="g-fd-card span-2">
             <div class="g-fd-title">Appliance Manuals on the Wiki</div>

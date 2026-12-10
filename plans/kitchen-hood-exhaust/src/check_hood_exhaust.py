@@ -67,6 +67,13 @@ def main() -> int:
                       }
                     });
 
+                    // Check non-breaking fractional dimensions (.nb) never split across lines
+                    sh.querySelectorAll('span.nb').forEach(nb => {
+                      if (nb.getClientRects().length > 1) {
+                        out.push(`${id} split dimension across line break: "${(nb.textContent || '').trim()}"`);
+                      }
+                    });
+
                     sh.querySelectorAll('svg').forEach((svg, vi) => {
                       const sb = svg.getBoundingClientRect();
                       const vb = svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width

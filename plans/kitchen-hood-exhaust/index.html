@@ -60,6 +60,14 @@
       color: #86efac;
     }
 
+    /* Subtle edge fade on horizontal step pill strip so overflow cues scroll cleanly */
+    #u4hBody [role="tablist"] {
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8px, #000 calc(100% - 14px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 8px, #000 calc(100% - 14px), transparent 100%);
+      padding-left: 4px;
+      padding-right: 14px;
+    }
+
     /* Segmented mobile-first field decision controls */
     .u4h-ctrl-group {
       margin-top: 8px;
@@ -79,10 +87,18 @@
       flex-wrap: wrap;
       gap: 6px;
     }
-    #u4hBody .u4h-ctrl-pills .u4h-pill {
-      min-height: 38px;
-      padding: 6px 12px;
-      font-size: 0.85rem;
+    #u4hBody .u4h-pill-group .u4h-pill {
+      min-height: 40px;
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      touch-action: manipulation;
+    }
+    #u4hBody .u4h-ctrl-pills .u4h-pill,
+    #u4hBody .u4h-quiet-opts-body .u4h-pill,
+    #u4hBody .u4h-btn {
+      min-height: 44px;
+      padding: 8px 13px;
+      font-size: 0.86rem;
       touch-action: manipulation;
     }
     .u4h-live-tip {
@@ -145,8 +161,10 @@
       justify-content: center;
     }
 
-    /* Collapsible per-step Equipment & Supplies drawer (collapsed by default, updates live) */
-    details.u4h-step-grab-drawer > summary {
+    /* Collapsible per-step Equipment & Supplies drawer (collapsed by default, updates live, >=44px tap target) */
+    details.u4h-step-grab-drawer > summary,
+    #u4hSuppliesDrawer > summary,
+    details.u4h-quiet-opts > summary {
       cursor: pointer;
       font-weight: 800;
       font-size: 0.9rem;
@@ -154,7 +172,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 28px;
+      min-height: 44px;
       user-select: none;
       touch-action: manipulation;
     }
@@ -197,14 +215,70 @@
       color: #5eead4;
     }
 
+    .u4h-print-only-banner {
+      display: none;
+    }
+
+    @media print {
+      #u4hTopbar,
+      .u4h-datum-strip,
+      #u4hBody [role="tablist"],
+      .u4h-ctrl-group,
+      .u4h-mobile-pager,
+      #u4hSuppliesDrawer,
+      #u4LiveAiRoot,
+      #u4PinRoot,
+      .u4-zp-bar,
+      .u4-pin-toolbar {
+        display: none !important;
+      }
+      html, body, #u4hBody {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding-bottom: 0 !important;
+      }
+      details.u4h-step-grab-drawer > .u4h-kv-grid {
+        display: block !important;
+      }
+      .u4h-print-only-banner {
+        display: block !important;
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid #cbd5e1;
+        font-size: 9.5pt;
+      }
+    }
+
     @media (max-width: 640px) {
-      #u4hBody .u4h-datum-strip,
-      #u4hBody .u4h-info-box,
-      #u4hBody label.u4h-check-row,
-      #u4hBody .u4h-callout,
-      #u4hBody .u4h-mobile-pager,
+      #u4hBody > .u4h-card:first-of-type {
+        padding: 7px 10px !important;
+        margin-bottom: 6px !important;
+      }
+      #u4hBody h1.u4h-title {
+        font-size: 0.96rem !important;
+        line-height: 1.2 !important;
+        margin: 0 0 5px !important;
+      }
+      #u4hBody section.u4h-card {
+        padding: 9px 11px !important;
+      }
+      #u4hBody .u4h-card-head {
+        margin-bottom: 5px !important;
+      }
+      #u4hBody h2.u4h-title {
+        font-size: 0.98rem !important;
+        line-height: 1.22 !important;
+        margin: 0 !important;
+      }
+      #u4hBody .u4h-step-meta-row {
+        margin-bottom: 3px !important;
+      }
+      /* Keep bottom datum strip clear of bottom-right 44x44 floating buttons while giving step cards full width */
+      #u4hBody .u4h-datum-strip {
+        padding-right: 64px !important;
+      }
       #u4hBody details.u4h-card ul {
-        padding-right: 68px !important;
+        padding-right: 12px !important;
       }
       /* Stack key-value Equipment & Supplies rows cleanly on narrow phones */
       #u4hBody .u4h-kv-row {
@@ -264,6 +338,6 @@
   <script src="../vendor/u4-live-ai-widget.js?v=rev013"></script>
   <script src="../vendor/u4-zoom-pan.js?v=rev013"></script>
   <script src="../vendor/u4-pin-dragger.js?v=rev017"></script>
-  <script src="./hood-exhaust-app.js?v=rev018"></script>
+  <script src="./hood-exhaust-app.js?v=rev020"></script>
 </body>
 </html>
