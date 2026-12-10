@@ -2607,14 +2607,14 @@
                 `Превышение: ${fmtFrac(vEq)} из 100 экв. футов.`)
       } : vState === "entered" ? {
         cls: "pass",
-        text: L(`PASS · ${fmtFrac(vActiveFt)} ft straight vertical + 0 elbows + 30 ft roof cap = ${fmtFrac(vEq)} of 100 equivalent ft · Buy ${vSticks5} × 5-ft sticks (${vSticks5 * 5} ft).`,
-                `CUMPLE · ${fmtFrac(vActiveFt)} pies rectos verticales + 0 codos + 30 pies tapa = ${fmtFrac(vEq)} de 100 pies equiv. · Comprar ${vSticks5} tramos de 5 pies (${vSticks5 * 5} pies).`,
-                `НОРМА · ${fmtFrac(vActiveFt)} фут прямо + 0 отводов + 30 фут колпак = ${fmtFrac(vEq)} из 100 экв. футов · Купить ${vSticks5} шт. по 5 фут.`)
+        text: L(`PASS · ${fmtFrac(vActiveFt)} ft straight + 30 ft cap = ${fmtFrac(vEq)}/100 eq. ft · Buy ${vSticks5} × 5-ft sticks (0 elbows).`,
+                `CUMPLE · ${fmtFrac(vActiveFt)} pies rectos + 30 pies tapa = ${fmtFrac(vEq)}/100 pies equiv. · Comprar ${vSticks5} × 5' (0 codos).`,
+                `НОРМА · ${fmtFrac(vActiveFt)} фут прямо + 30 фут колпак = ${fmtFrac(vEq)}/100 · Купить ${vSticks5} × 5' (0 отводов).`)
       } : {
         cls: "pass",
-        text: L(`STRAIGHT-UP TAKEOFF (66" recorded attic, NO elbows): ~${fmtFrac(vNomFt)} ft net straight pipe + 30 ft roof cap = ~${fmtFrac(vEq)} of 100 equivalent ft · Buy ${vSticks5} × 5-ft sticks (${vSticks5 * 5} ft). Verify plumb through drilled 6" ceiling hole before cutting roof.`,
-                `CÁLCULO RECTO VERTICAL (ático registrado 66", SIN codos): ~${fmtFrac(vNomFt)} pies rectos + 30 pies tapa = ~${fmtFrac(vEq)} de 100 pies equiv. · Comprar ${vSticks5} tramos de 5 pies (${vSticks5 * 5} pies). Verificar plomada por hoyo de 6" antes de abrir azotea.`,
-                `ПРЯМОЙ ВЫХОД (чердак 66", БЕЗ отводов): ~${fmtFrac(vNomFt)} фут прямой трубы + 30 фут колпак = ~${fmtFrac(vEq)} из 100 экв. футов · Купить ${vSticks5} шт. по 5 фут.`)
+        text: L(`PASS · ~${fmtFrac(vNomFt)} ft straight (66" attic) + 30 ft cap = ~${fmtFrac(vEq)}/100 eq. ft · Buy ${vSticks5} × 5-ft sticks (0 elbows).`,
+                `CUMPLE · ~${fmtFrac(vNomFt)} pies rectos (ático 66") + 30 pies tapa = ~${fmtFrac(vEq)}/100 equiv. · Comprar ${vSticks5} × 5' (0 codos).`,
+                `НОРМА · ~${fmtFrac(vNomFt)} фут прямо (чердак 66") + 30 фут колпак = ~${fmtFrac(vEq)}/100 · Купить ${vSticks5} × 5'.`)
       };
       const ventClause = ks4Input.ventRoute
         ? (state.lang === "es" ? ks4Input.ventRoute.es : ks4Input.ventRoute.en)
@@ -2853,15 +2853,16 @@
 
           <div class="key-facts" data-ks4-vent-route="${ks4Input.ventRoute ? "plan-data" : "built-in"}">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-              <div class="u4h-info-title">${L("Straight-Up Roof Exhaust Exit — No Elbows (66\" Attic Takeoff)", "Salida Recta Vertical por Azotea — Sin Codos (Ático 66\")", "Прямой выход вытяжки через кровлю — Без отводов (Чердак 66\")")}</div>
+              <div class="u4h-info-title">${L("Straight-Up Roof Exhaust (No Elbows)", "Salida Recta por Azotea (Sin Codos)", "Прямой выход через кровлю (Без отводов)")}</div>
               <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <a class="mini-btn primary" href="../kitchen-hood-exhaust/builder-en.pdf" target="_blank" rel="noopener" style="text-decoration:none">${L("📄 Hood Exhaust Builder Plan (5 pp)", "📄 Plan de Obra Salida Campana (5 pp)", "📄 Рабочий план вытяжки (5 стр.)")}</a>
-                <a class="mini-btn" href="../kitchen-hood-exhaust/guided-en.pdf" target="_blank" rel="noopener" style="text-decoration:none">${L("📘 Hood Exhaust Guided Plan (7 pp)", "📘 Guía Paso a Paso Campana (7 pp)", "📘 Пошаговый гид (7 стр.)")}</a>
+                <a class="mini-btn primary" href="../kitchen-hood-exhaust/builder-en.pdf" target="_blank" rel="noopener" style="text-decoration:none">${L("📄 Builder Plan (5 pp)", "📄 Plan Obra (5 pp)", "📄 План (5 стр.)")}</a>
+                <a class="mini-btn" href="../kitchen-hood-exhaust/guided-en.pdf" target="_blank" rel="noopener" style="text-decoration:none">${L("📘 Guided Plan (7 pp)", "📘 Guía (7 pp)", "📘 Гид (7 стр.)")}</a>
               </div>
             </div>
-            <p style="margin:6px 0;font-size:12.5px;line-height:1.45" data-ks4-hood-field-status="reported">${L("<strong>Straight vertical route only:</strong> 43-3/4\" kitchen rise (at 67\" hood) + ~9\" ceiling joists + <strong>66\" (5 ft 6 in) recorded clear attic</strong> + ~12\" roof rafters &amp; collar = <strong>10-1/4 to 11-1/4 ft net straight 6\" pipe</strong> → buy <strong>3 sticks × 5 ft (15 ft)</strong> 26-ga smooth galvanized pipe + 2 couplings, with <strong>no elbows</strong>. Existing 6\" ceiling hole &amp; 1-gang box reported done; check plumb before cutting the single roof opening.", "<strong>Solo ruta recta vertical:</strong> 43-3/4\" en cocina + ~9\" vigas plafón + <strong>66\" (5' 6\") ático libre registrado</strong> + ~12\" techo y cuello = <strong>10-1/4 a 11-1/4 pies rectos netos</strong> → comprar <strong>3 tramos × 5 pies (15 pies)</strong> cal. 26 + 2 coples, <strong>sin codos</strong>. Verificar plomada por el hoyo de 6\" antes de abrir azotea.", "<strong>Только строго вертикальная трасса:</strong> 10-1/4–11-1/4 фута прямой трубы Ø6\" через потолок 121-1/2\" и чердак 66\" → купить 3 трубы по 5 футов + 2 муфты, без отводов.")}</p>
+            <p style="margin:6px 0;font-size:12.5px;line-height:1.45" data-ks4-hood-field-status="reported">${L("Straight 6\" pipe across 66\" attic to roof cap — no elbows (3 × 5-ft sticks). Check drilled ceiling-hole plumb first.", "Tubo recto 6\" por ático de 66\" a tapa en azotea — sin codos (3 tramos de 5'). Verificar plomada primero.", "Прямая труба Ø6\" через чердак 66\" к колпаку — без отводов (3 × 5'). Сначала отвес.")}</p>
             <details style="margin-top:4px;">
-              <summary style="cursor:pointer;font-weight:600;font-size:0.84rem;">${L("Step-by-step roof exit sequence, clearances & manual sources", "Secuencia paso a paso a la azotea, distancias y manuales", "Пошаговый порядок монтажа, отступы и источники")}</summary>
+              <summary style="cursor:pointer;font-weight:600;font-size:0.84rem;">${L("66\" attic math, step sequence & manual sources", "Cálculo ático 66\", pasos y manuales", "Расчёт чердака 66\", шаги и источники")}</summary>
+              <p style="margin:6px 0;font-size:12.5px;line-height:1.45">${L("Vertical span: 43-3/4\" kitchen rise (at 67\" hood) + ~9\" ceiling joists + 66\" (5 ft 6 in) recorded clear attic + ~12\" roof rafters & collar = 10-1/4 to 11-1/4 ft net straight pipe (buy 3 × 5-ft 26-ga sticks + 2 couplings).", "Tramo vertical: 43-3/4\" en cocina + ~9\" vigas plafón + 66\" (5' 6\") ático libre registrado + ~12\" techo y cuello = 10-1/4 a 11-1/4 pies rectos netos (comprar 3 tramos de 5' cal. 26 + 2 coples).", "Вертикаль: 10-1/4–11-1/4 фут прямой трубы через потолок и чердак 66\" (3 × 5' + 2 муфты).")}</p>
               <p style="margin:6px 0;font-size:12.5px;line-height:1.45">${ks4Esc(ventClause)}</p>
               <ol style="margin:0 0 6px;padding-left:1.2rem;font-size:12.5px;line-height:1.45">
                 <li>${L("<strong>Plumb check through existing 6\" ceiling hole:</strong> drop a plumb line from the drilled 6\" ceiling hole onto the 33\" hood collar and shoot straight up to the roof deck. Do not cut a second ceiling hole.", "<strong>Plomada por el hoyo existente de 6\":</strong> bajar plomada del hoyo de 6\" al cuello de la campana (33\" desde Sur) y marcar directo bajo la cubierta de azotea. No cortar otro hoyo en plafón.", "<strong>Отвес через отверстие 6\":</strong> проверить соосность с патрубком (33\" от Юга) до кровли. Второе отверстие не резать.")}</li>
@@ -2881,7 +2882,7 @@
             <div class="u4h-kv-grid">
               <div class="u4h-kv-row"><span class="u4h-kv-key">${L("Chimney Space", `Cubierta ${KP("chim_w")}`, `Кожух ${KP("chim_w")}`)}</span><span class="u4h-kv-val">${L(`${KV("chim_w")} × ${KV("chim_d")} cover around ${KV("duct_d")} round duct; never use a 4"×4" box (sticks onto tile)`, `Cubierta ${KV("chim_w")} × ${KV("chim_d")} con tubo de ${KV("duct_d")}; nunca uses caja 4"×4" (sale al azulejo)`, `Кожух ${KV("chim_w")} × ${KV("chim_d")} вокруг трубы ${KV("duct_d")}; коробка 4"×4" не поместится`)}</span><span class="u4h-cut-pill">1-gang only</span></div>
               <div class="u4h-kv-row"><span class="u4h-kv-key">${L("Circuit #7 Box", "Caja Circuito #7", "Коробка Линия #7")}</span><span class="u4h-kv-val">${L(`Recessed 1-gang at ${boxBandTxt} high, 2-1/4" ${sideLabel} of center, 1" proud for tile (15A AFCI + handle lock)`, `1-gang empotrada a ${boxBandTxt}, 2-1/4" a ${sideLabel}, salida 1" para azulejo (15A AFCI + seguro)`, `1-gang на ${boxBandTxt}, смещение 2-1/4", вылет 1" под плитку`)}</span><span class="u4h-cut-pill">WHITE 14/2</span></div>
-              <div class="u4h-kv-row"><span class="u4h-kv-key">${L("Straight 6\" Pipe", "Tubo Recto 6\"", "Прямая труба Ø6\"")}</span><span class="u4h-kv-val">${L(`Straight vertical 26-ga smooth galvanized pipe across 66" attic to flashed 6" roof cap — NO elbows (${vSticks5} × 5-ft sticks; ~${fmtFrac(vEq)}/100 eq. ft). Old duct separate.`, `Tubo recto vertical cal. 26 por ático de 66" a tapa 6" en azotea — SIN codos (${vSticks5} × 5'; ~${fmtFrac(vEq)}/100 pies equiv.). Ducto viejo aparte.`, `Прямая вертикальная труба Ø6\" через чердак 66\" к кровельному колпаку — БЕЗ отводов (${vSticks5} × 5').`)}</span><span class="u4h-cut-pill">0 elbows</span></div>
+              <div class="u4h-kv-row"><span class="u4h-kv-key">${L("Straight 6\" Pipe", "Tubo Recto 6\"", "Труба Ø6\"")}</span><span class="u4h-kv-val">${L(`Straight 26-ga pipe across 66" attic to 6" roof cap — no elbows (${vSticks5} × 5-ft sticks). Old duct separate.`, `Tubo recto cal. 26 por ático 66" a tapa 6" — sin codos (${vSticks5} × 5'). Ducto viejo aparte.`, `Прямая труба Ø6\" через чердак 66\" к колпаку — без отводов (${vSticks5} × 5').`)}</span><span class="u4h-cut-pill">0 elbows</span></div>
             </div>
             <details style="margin-top:8px;"><summary style="cursor:pointer;font-weight:600;font-size:0.84rem;">${L("Manufacturer Manuals", "Manuales de Fábrica", "Инструкции")}</summary>${manualLinksBarHtml()}</details>
           </div>
