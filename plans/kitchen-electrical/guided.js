@@ -396,7 +396,7 @@
     const cue2='You’re facing the fridge wall. The SE corner is on your right.';
     return sheet('g-go2-boxes',
       opener(2,'Fridge wall: two outlets and the fridge outlet','You’re facing the fridge wall. The SE corner is on your right; the panel is behind this wall on the dining side.',[T_NOTE],panelMini([1,3],{1:'East 1, East 2',3:'Fridge outlet'}),'The breakers for this part: 1 (Counter #1) and 3 (the fridge).')+
-      action(2,1,'Mark the boxes.','Sources: goes.js FIELD East 1 position (4 to 18, start 10), East 2 position (30 to 52, start 45), Counter outlet height (44 up), Fridge outlet (68 to 79, start 78, center 12 up); plan data E1, E2, REF-1; electrical/SPEC circuits 1 and 2; CURRENT-DECISIONS (counter outlets sideways; fridge outlet 12 in, flush, near the north edge).',
+      action(2,1,'Mark the boxes.','Sources: goes.js FIELD East 1 position (4 to 18, start 10), East 2 position (30 to 52, start 45), Counter outlet height (44 up), Fridge outlet (68 to 79, start 78, center 12 up); plan data E1, E2, REF-1; electrical/SPEC circuits 1 and 3; CURRENT-DECISIONS (counter outlets sideways; fridge outlet 12 in, flush, near the north edge).',
         ['Measure along the wall from the SE corner.',
          '<b>East 1</b>: '+fin(E1.start)+' in from the corner, center '+fin(BOX_H)+' in above the floor, sideways.',
          '<b>East 2</b>: '+fin(E2.start)+' in, same height, sideways.',
@@ -506,7 +506,7 @@
       return draw(Y(0)+12,'Sink wall, face on: what to check before moving on',b+t);};
     return sheet('g-go3-plan',
       opener(3,'Sink wall: through the corner, two outlets and the under-sink box',cue3,[T_NOTE],panelMini([2,4,5],{2:'Cable A',4:'Dishwasher',5:'Disposal'}),'The breakers for this part: 2 (Counter #2, cable A), 4 and 5.')+
-      action(3,1,'Drill through the SE corner.','Sources: electrical/SPEC corner-joist drilling (circuit 2 cable A, 4 and 5 on one row through the SE corner); goes.js FIELD Drilled row height (30) and Through the corner framing (two holes, one from each wall, meeting in the middle; if it cannot be drilled the owner decides); CORNER_STEPS (identify every pipe, unknown pipe treated as gas; never cut a brace; outside wall, not through the siding); FIELD Runs for circuits 1 and 2 (2 in clear).',
+      action(3,1,'Drill through the SE corner.','Sources: electrical/SPEC corner-joist drilling (circuit 2 cable A, 4 and 5 on one row through the SE corner); goes.js FIELD Drilled row height (30) and Through the corner framing (two holes, one from each wall, meeting in the middle; if it cannot be drilled the owner decides); CORNER_STEPS (identify every pipe, unknown pipe treated as gas; never cut a brace; outside wall, not through the siding); FIELD Runs for circuits 1 and 3 (2 in clear).',
         ['<b>Cable A</b> of circuit 2, <b>4</b> and <b>5</b> are the only cables through the corner. One row at '+fin(ROW.start)+' in, from the panel bay along the fridge wall, through the corner framing, onto the sink wall. Stay '+fin(ROW.clear)+' in clear of the Part 2 holes.',
          'Two holes, one from each wall, meet in the corner wood.',
          'Find the pipe about '+fin(f.pipe.station_in)+' in along the sink wall first; treat a pipe you can’t name as gas. Don’t cut a brace, and don’t let the bit come out through the siding: this is an outside wall.',
