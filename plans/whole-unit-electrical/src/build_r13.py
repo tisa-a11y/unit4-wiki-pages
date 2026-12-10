@@ -441,7 +441,7 @@ def attic_box_svg(W=360, fs=14):
     H = 250
     o = [svg_open(W, H, "Attic ceiling box, side section")]
     o.append(f'<rect x="0" y="10" width="{W}" height="12" fill="#d9c9a4" stroke="#8c7444"/>')
-    o.append(t(W / 2, 40, "roof deck: no screws into it", "warn", extra=f' style="font-size:{fs}px"'))
+    o.append(t(W / 2 - 50, 40, "roof deck: no screws into it", "warn", extra=f' style="font-size:{fs}px"'))
     o.append(f'<rect x="0" y="206" width="{W}" height="10" fill="#e7ece8" stroke="#9fb3ae"/>')
     o.append(t(W - 8, 236, "ceiling below", "ctx", "end", f' style="font-size:{fs - 1}px"'))
     o.append(f'<rect x="0" y="168" width="{W}" height="38" fill="#fbf3d6" stroke="#d8c58a" stroke-dasharray="4 3"/>')

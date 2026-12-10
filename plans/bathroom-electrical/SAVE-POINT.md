@@ -20,9 +20,9 @@
 |---|---|---|---|
 | Builder Plan HTML (EN) | `plans/bathroom-electrical/builder-en.html` (`documents/bathroom/..._EN.html` = same bytes plus the `2` AI-helper/pin-dragger `<link>` + `2` `<script>` lines, as before) | 4 sheets (`BE-01..BE-04`) | `e4f330e91c0805d457bd4e05cda21e2f72916a86ee8ff6bdd203906480b487df` (documents copy `95468af896020713ed68b68378b757a7ef637be9e6693696f7e843be0bbae44d`) |
 | Builder Plan HTML (ES) | `plans/bathroom-electrical/builder-es.html` (`== documents/bathroom/..._ES.html`) | 4 sheets | `9f1e10ff3ff1c5fb9a266b92a611201c2981f99ccb64fdf916b1ae20884be5cc` (**still R5; Spanish follows at the owner's publish go**) |
-| Builder Plan PDF (EN) | `plans/bathroom-electrical/builder-en.pdf` (`== documents/bathroom/..._EN.pdf == wiki-pdfs/..._EN.pdf`) | 4 | `e96d3007d68e3b92a600b7a2cf4f97a4f84feed69ee64fc7844d0026c763bef1` |
+| Builder Plan PDF (EN) | `plans/bathroom-electrical/builder-en.pdf` (`== documents/bathroom/..._EN.pdf == wiki-pdfs/..._EN.pdf`) | 4 | `3508c12ada116ebdc74a73f6d2576c0c9ff207389a842c83b20cde55021c6481 (fix pass 2)` |
 | Builder Plan PDF (ES) | `plans/bathroom-electrical/builder-es.pdf` (`== documents/bathroom/..._ES.pdf == wiki-pdfs/..._ES.pdf`) | 4 | `864d6e1bc59e87c7dad029b3e41f96491089a4004b386b191fee84cd02134472` (**still R5; Spanish follows at the owner's publish go**) |
-| Interactive Plan App | `plans/bathroom-electrical/bathroom-electrical-app.js` | 4 steps | `d9b5b6eeb0dd0a602670721ff7bd89e29f68164ed934b5e75a0565904a8a3c86` |
+| Interactive Plan App | `plans/bathroom-electrical/bathroom-electrical-app.js` | 4 steps | `4ef39b49ce4bf5498fe343b60f57bb1acde6287adf5d68b935fa554045fe1a50 (fix pass 2)` |
 | Canonical Bathroom JSON Seed | `content/data/bathroom-plan-data.json` (not edited by R6; the app does not read `H1` from it) | — | `1f6b3525a4a7a1220382af2c198dfd55e51ad6493a5f011089eecc98838e91a7` at time of writing |
 
 ## 2. Locked (Printed as Accepted)
@@ -62,3 +62,8 @@
    ```
    Copy `builder-en.pdf` -> `documents/bathroom/2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_EN.pdf` and `wiki-pdfs/2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_EN.pdf` (same for `ES`).
 3. For Interactive Plan updates, edit `plans/bathroom-electrical/bathroom-electrical-app.js` and `content/data/bathroom-plan-data.json`, then run `node --check plans/bathroom-electrical/bathroom-electrical-app.js` and `python3 tools/check_interactive_plan_completeness.py --plan-dir plans/bathroom-electrical --seed-json content/data/bathroom-plan-data.json --require-5slot --require-status-sync --require-live-refresh --forbid-crew-and-dates --forbid-bulk-master-plans --require-inline-wire-specs`.
+
+## 6. Fix pass 2 (10 Dec 2026, R13 fix pass 2)
+- BE-01 to BE-04 print "Issued for review · 10 Dec 2026"; BE-04 "Final QC" gone. BE-01 JB-BATH text gives the drawn modeled spot (48″E × 34″S, set on site); the grab list has no purchasing status column, no store SKUs; footers drop "Zero Pricing". BE-03 draws both T1 plate options in a close-up (A horizontal at 13″, 15/16″ clear; B vertical at 14″, 1 1/16″ clear) and no longer fixes T1 vertical.
+- Interactive app (English only): plastic round sconce boxes (15-1/2 cu in or more), no strip lengths, ~112 ft now + ~32 ft later. ES and RU strings untouched and now stale on those points.
+- English HTML hash: `43e2079576e18565…`; PDF hash above (4 pages, same bytes in `documents/bathroom` and `wiki-pdfs`). `check_print_sheets.py`: 128 findings (was 138).
