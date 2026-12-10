@@ -2,16 +2,16 @@
   "en": "Pictures",
   "es": "Imágenes",
   "ru": "Изображения",
-  "noteEn": "Do not cut moulding yet. Final room palette is monochrome white color-drench; when released, lay out frames with tape from each wall centerline.",
-  "noteEs": "No cortar molduras todavía. El acabado final es blanco continuo (color drench); al liberarse, trazar marcos con cinta desde el eje de cada muro.",
-  "noteRu": "Молдинги пока не резать. Финишная отделка — единый белый цвет (color drench); после допуска разметить рамки лентой от оси каждой стены.",
+  "noteEn": "Do not cut moulding yet. Dark color-drench wraps walls, trim, and ceiling; when released, lay out frames with tape from each wall centerline.",
+  "noteEs": "No cortar molduras todavía. El acabado oscuro continuo envuelve muros, molduras y plafón; al liberarse, trazar marcos con cinta desde el eje de cada muro.",
+  "noteRu": "Молдинги пока не резать. Тёмный монохромный цвет объединяет стены, молдинги и потолок; после допуска разметить рамки лентой от оси каждой стены.",
   "items": [
     {
       "img": "./wiki-images/bedroom-moulding-furnished-revB.jpg",
       "href": "./wiki-images/bedroom-moulding-furnished-revB.jpg",
-      "en": "Two-tier wall moulding with middle chair rail & starter closet niche (palette updated to white color-drench)",
-      "es": "Molduras en dos niveles con guardasilla central y nicho de clóset inicial (paleta actualizada a blanco continuo)",
-      "ru": "Двухъярусные рамки со средним молдингом и базовой нишей шкафа (палитра обновлена на единый белый цвет)"
+      "en": "Dark color-drenched room with two-tier chair-rail moulding & starter closet niche",
+      "es": "Recámara en tono oscuro continuo con molduras de guardasilla y nicho de clóset inicial",
+      "ru": "Спальня в тёмном монохромном цвете с двухъярусными рамками, средним молдингом и базовой нишей шкафа"
     },
     {
       "img": "./wiki-images/bedroom-moulding-empty-revB.jpg",

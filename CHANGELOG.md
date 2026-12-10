@@ -5,6 +5,12 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-10 — Owner ruling correction (`[RUL-20261210-03]`): Bedroom stays dark color-drenched
+- **What:** Updated `content/pages/bedroom/{en.md,es.md,ru.md,key-facts.json,visuals.json}` and `content/pages/paint-floors/{en.md,es.md,ru.md,key-facts.json}` (plus governing Unit 4 records `bedroom/SPEC.md`, `paint-floors/SPEC.md`, `continuity/CURRENT-DECISIONS.md`, `continuity/TISA-RULINGS.md`, `STATUS-NOW.md`, and `:8791` `base-knowledge.json`) so Bedroom stays **dark color-drenched** across walls, trim, picture rails, and ceiling while Hallway, Living Room, and Dining Room use the monochrome white color-drench. Removed the `(palette updated to white color-drench)` note from `bedroom/visuals.json` since the dark color-drenched chair-rail render (`bedroom-moulding-furnished-revB.jpg`) directly matches the Bedroom's dark color-drenched direction.
+- **Why:** Verbatim owner correction from Tisa Vo (`2026-12-10 06:40 PT`, `[RUL-20261210-03]`): *"No the bedroom will still be dark color drenched"*.
+- **Test:** `python3 -W error tools/build.py && python3 tools/build.py --check`, `python3 tools/fast_preflight.py`, `13/13` `tools/usability_gate.py`, and `9/9` `tools/pre_push_gate.py`.
+- **SHA:** the commit that contains this entry.
+
 ## 2026-12-10 — Electrical page: plans back right under the key facts (`fix/electrical-page-restore-nav`)
 - **What:** The Electrical page lists `Plans & Docs` directly under the breaker list and key facts again, before the checklist and the photo sections, where its `Guides` list sat on 2026-12-08 (`c0061bc`). Done with a per-page flag (`"plansFirst": true` in `content/pages/electrical/page.json`) read by `crewRoom()` in `src/template.html`, so other rooms are unchanged; a small gap keeps the checklist card clear of the last plan row. No electrical facts, breaker numbers, titles or documents changed. At 390×844 the top of Plans & Docs moved from 1,186 px to 690 px; on desktop the side panel's `· Plans & Docs` link (first in the list) now matches the page order.
 - **With checklists hidden (PR #53, same day):** the room checklist renders nothing for now, so on the live page Plans & Docs comes right after the key facts and above `Rendered Images & Mockups` and `Reference Photos`; when checklists return, Electrical shows plans → checklist.
