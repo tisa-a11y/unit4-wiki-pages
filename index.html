@@ -1512,6 +1512,60 @@ a.u4-inline-interactive:hover{text-decoration:underline}
 .u4-gal-cap{font:600 13px/1.35 var(--body);color:var(--fg);overflow-wrap:anywhere}
 .u4-gal-sub{font:500 11px/1.3 var(--mono);color:var(--muted);overflow-wrap:anywhere}
 .u4-gal-empty{margin:8px 0 2px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.u4-photo-strip{min-width:0;max-width:100%}
+.u4-strip-nav{display:none}
+@media (max-width:640px){
+  main{padding-top:10px}
+  main > .bar{margin-bottom:6px}
+  .u4-title-row{margin:0 0 6px}
+  .u4-room-summary{font-size:13.8px;line-height:1.36;margin:2px 0 6px}
+  html body .u4-lead-pic{margin:0 0 6px}
+  html body .u4-lead-pic img{max-height:128px}
+  html body .u4-lead-pic--uncropped img{max-height:138px;width:100%;object-fit:contain;background:var(--panel);border:1px solid var(--line)}
+  html body .u4-lead-pic figcaption{font-size:12px;line-height:1.28;margin-top:3px}
+  .u4-facts-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:4px 0 6px}
+  .u4-fact-card{padding:5px 8px;gap:1px}
+  .u4-fact-k{font-size:9.8px}
+  .u4-fact-v{font-size:12px;line-height:1.25}
+  .ck{margin:4px 0 6px;padding:6px 10px}
+  .ck h2{font-size:16px;margin:0 0 3px}
+  .ck-note{font-size:12px;margin:0 0 4px;line-height:1.3}
+  .ck li{margin:2.5px 0;gap:7px;font-size:12.8px;line-height:1.28}
+  .ck .chk{width:18px;height:18px;line-height:18px;font-size:12px}
+  .u4-hvac-human{gap:8px;margin:4px 0 8px}
+  .u4-hvac-facts,.u4-hvac-col{padding:8px 10px}
+  .u4-subpage-dir{margin:5px 0 8px}
+  .u4-gal-sec{min-width:0;max-width:100%;overflow:hidden;margin:5px 0 6px;padding:7px 10px}
+  .u4-gal-sec .gal-note{display:none}
+  .u4-gal-sec.is-empty{padding:6px 10px;margin:4px 0 6px}
+  .u4-gal-sec.is-empty .u4-gal-empty{display:none}
+  .u4-gal-sec.is-empty .u4-gal-head{margin:0}
+  .u4-gal-head{margin:0 0 3px;gap:4px 6px}
+  .u4-gal-sec h2{font-size:16.5px}
+  .u4-gal-btn{min-height:36px;padding:3px 9px;font-size:11px}
+  .u4-photo-strip .u4-strip-track{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:10px;margin-top:4px;padding-bottom:2px}
+  .u4-photo-strip .u4-strip-track::-webkit-scrollbar{display:none}
+  .u4-photo-strip .u4-strip-track:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+  .u4-photo-strip .u4-gal-card{flex:0 0 100%;width:100%;max-width:100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
+  .u4-photo-strip .u4-gal-card img{height:124px;object-fit:cover}
+  .u4-photo-strip .u4-gal-meta{padding:5px 9px;gap:2px}
+  .u4-photo-strip .u4-gal-cap{font-size:12.5px;line-height:1.3}
+  .u4-strip-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px}
+  .u4-strip-btn{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:700 20px/1 var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+  .u4-strip-btn:hover:not([disabled]){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .u4-strip-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .u4-strip-btn[disabled]{background:var(--panel);color:var(--muted);border-color:var(--line);cursor:default;opacity:1}
+  .u4-strip-status{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+  .u4-strip-pos{font:600 12.5px/1.2 var(--mono);color:var(--fg)}
+  .u4-strip-dots{display:inline-flex;align-items:center;justify-content:center;gap:5px;max-width:100%;overflow:hidden}
+  .u4-strip-dot{width:6px;height:6px;border-radius:50%;background:var(--line);flex:none}
+  .u4-strip-dot.is-active{width:16px;border-radius:999px;background:var(--accent)}
+  .docs{margin-top:8px}
+  .docs h2{margin-top:8px;padding-top:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .u4-photo-strip .u4-strip-track{scroll-behavior:auto!important}
+}
 
 .u4-lb-backdrop{position:fixed;inset:0;z-index:260;background:rgba(10,14,19,.86);display:flex;align-items:center;justify-content:center;padding:16px}
 .u4-lb-backdrop[hidden]{display:none!important}
@@ -2899,6 +2953,10 @@ const UI = {
     lbOpenDoc: "Open Document / Original ↗",
     lbPrevAria: "Previous photo",
     lbNextAria: "Next photo",
+    stripPrevAria: "Previous image",
+    stripNextAria: "Next image",
+    stripRoleDesc: "photo carousel",
+    stripPosAria: "Image {cur} of {total}",
     pinPillIdle: "⊕ Drag / Tap",
     pinPillArmed: "✕ Tap spot",
     pinArmBanner: "Tap any spot on the page, photo or PDF to pin · Esc cancels",
@@ -2969,6 +3027,10 @@ const UI = {
     lbOpenDoc: "Abrir documento / original ↗",
     lbPrevAria: "Foto anterior",
     lbNextAria: "Siguiente foto",
+    stripPrevAria: "Imagen anterior",
+    stripNextAria: "Siguiente imagen",
+    stripRoleDesc: "carrusel de fotos",
+    stripPosAria: "Imagen {cur} de {total}",
     pinPillIdle: "⊕ Arrastrar / Tocar",
     pinPillArmed: "✕ Toca un punto",
     pinArmBanner: "Toca cualquier punto de la página, foto o PDF para marcar · Esc cancela",
@@ -3039,6 +3101,10 @@ const UI = {
     lbOpenDoc: "Открыть оригинал / документ ↗",
     lbPrevAria: "Предыдущее фото",
     lbNextAria: "Следующее фото",
+    stripPrevAria: "Предыдущее фото",
+    stripNextAria: "Следующее фото",
+    stripRoleDesc: "карусель фотографий",
+    stripPosAria: "Фото {cur} из {total}",
     pinPillIdle: "⊕ Отметить точку",
     pinPillArmed: "✕ Нажмите точку",
     pinArmBanner: "Нажмите любую точку на странице, фото или PDF · Esc — отмена",
@@ -3868,7 +3934,99 @@ function getActiveGalleryAuthor(draft){
   const inp = document.getElementById("u4RepSenderName");
   return (inp && inp.value.trim()) ? inp.value.trim() : "";
 }
-function renderSingleGallerySection(roomKey, kind){
+function u4FormatStripPosAria(cur1, total){
+  return String(t("stripPosAria") || "Image {cur} of {total}")
+    .replace("{cur}", String(cur1))
+    .replace("{total}", String(total));
+}
+function renderPhotoStripComponent(opts){
+  const items = Array.isArray(opts && opts.items) ? opts.items : [];
+  if (!items.length) return "";
+  const stripId = String(opts.stripId || "gallery");
+  const heading = String(opts.heading || "");
+  const total = items.length;
+  const idx = Math.max(0, Math.min(total - 1, Number(opts.activeIdx) || 0));
+  const cards = items.map((it, i) => opts.renderCardHtml(it, i)).join("");
+  const dotsHtml = (total > 1 && total <= 14)
+    ? '<span class="u4-strip-dots" data-u4-strip-dots="1" aria-hidden="true">'
+      + items.map((_, i) => '<span class="u4-strip-dot'+(i===idx?' is-active':'')+'" data-u4-strip-dot="'+i+'"></span>').join("")
+      + '</span>'
+    : "";
+  const navHtml = total > 1
+    ? '<div class="u4-strip-nav" data-u4-strip-nav="1">'
+      + '<button type="button" class="u4-strip-btn" data-u4-strip-step="-1" aria-label="'+u4GalEsc(t("stripPrevAria") + (heading ? " — " + heading : ""))+'"'+(idx <= 0 ? ' disabled' : '')+'>‹</button>'
+      + '<div class="u4-strip-status">'
+      + '<span class="u4-strip-pos" data-u4-strip-pos="1" aria-live="polite" aria-atomic="true" aria-label="'+u4GalEsc(u4FormatStripPosAria(idx + 1, total))+'">'+(idx + 1)+' / '+total+'</span>'
+      + dotsHtml
+      + '</div>'
+      + '<button type="button" class="u4-strip-btn" data-u4-strip-step="1" aria-label="'+u4GalEsc(t("stripNextAria") + (heading ? " — " + heading : ""))+'"'+(idx >= total - 1 ? ' disabled' : '')+'>›</button>'
+      + '</div>'
+    : '<div class="u4-strip-nav is-single" data-u4-strip-nav="1">'
+      + '<div class="u4-strip-status">'
+      + '<span class="u4-strip-pos" data-u4-strip-pos="1" aria-live="polite" aria-atomic="true" aria-label="'+u4GalEsc(u4FormatStripPosAria(1, 1))+'">1 / 1</span>'
+      + '</div></div>';
+  return '<div class="u4-photo-strip" data-u4-strip="'+u4GalEsc(stripId)+'" data-u4-strip-total="'+total+'" data-active-index="'+idx+'" role="region" aria-roledescription="'+u4GalEsc(t("stripRoleDesc"))+'" aria-label="'+u4GalEsc(heading + " (" + total + ")")+'">'
+    + '<div class="u4-gal-grid u4-strip-track" data-u4-strip-track="1" tabindex="0" aria-label="'+u4GalEsc(heading)+'">'
+    + cards
+    + '</div>'
+    + navHtml
+    + '</div>';
+}
+function u4ApplyPhotoStripState(stripEl, rawIdx){
+  if (!stripEl) return 0;
+  const total = Math.max(0, parseInt(stripEl.getAttribute("data-u4-strip-total") || "0", 10) || 0);
+  if (!total) return 0;
+  const idx = Math.max(0, Math.min(total - 1, Number(rawIdx) || 0));
+  stripEl.setAttribute("data-active-index", String(idx));
+  const posEl = stripEl.querySelector("[data-u4-strip-pos]");
+  if (posEl) {
+    posEl.textContent = (idx + 1) + " / " + total;
+    posEl.setAttribute("aria-label", u4FormatStripPosAria(idx + 1, total));
+  }
+  stripEl.querySelectorAll("[data-u4-strip-dot]").forEach((dot, i) => {
+    dot.classList.toggle("is-active", i === idx);
+  });
+  const prevBtn = stripEl.querySelector('[data-u4-strip-step="-1"]');
+  const nextBtn = stripEl.querySelector('[data-u4-strip-step="1"]');
+  if (prevBtn) prevBtn.disabled = idx <= 0;
+  if (nextBtn) nextBtn.disabled = idx >= total - 1;
+  return idx;
+}
+function u4ScrollPhotoStripTo(stripEl, rawIdx, smooth, moveCardFocus){
+  if (!stripEl) return;
+  const track = stripEl.querySelector("[data-u4-strip-track]");
+  const slides = track ? Array.from(track.querySelectorAll("[data-u4-strip-slide]")) : [];
+  if (!track || !slides.length) return;
+  const idx = u4ApplyPhotoStripState(stripEl, rawIdx);
+  const target = slides[idx];
+  if (target) {
+    const left = Math.max(0, target.offsetLeft - track.offsetLeft);
+    try {
+      track.scrollTo({ left: left, behavior: smooth ? "smooth" : "auto" });
+    } catch (e) {
+      track.scrollLeft = left;
+    }
+    if (moveCardFocus && typeof target.focus === "function") {
+      try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+    }
+  }
+}
+function u4SyncPhotoStripFromScroll(stripEl){
+  if (!stripEl) return;
+  const track = stripEl.querySelector("[data-u4-strip-track]");
+  const slides = track ? Array.from(track.querySelectorAll("[data-u4-strip-slide]")) : [];
+  if (!track || !slides.length) return;
+  const curLeft = track.scrollLeft;
+  const baseLeft = track.offsetLeft;
+  let bestIdx = 0;
+  let bestDist = Infinity;
+  slides.forEach((sl, i) => {
+    const dist = Math.abs((sl.offsetLeft - baseLeft) - curLeft);
+    if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+  });
+  u4ApplyPhotoStripState(stripEl, bestIdx);
+}
+function renderSingleGallerySection(roomKey, kind, prevIdx){
   const isRenders = kind === "renders";
   const items = getRoomGalleryMergedItems(roomKey, kind);
   const st = getRoomGalleryState(roomKey);
@@ -3909,21 +4067,28 @@ function renderSingleGallerySection(roomKey, kind){
   }
 
   const cardsHtml = items.length
-    ? '<div class="u4-gal-grid">' + items.map((it, idx) => {
-        const badgeCls = it.retired ? "u4-gal-tag is-retired" : (it.deferred ? "u4-gal-tag is-deferred" : (it.source === "live" ? "u4-gal-tag is-live" : "u4-gal-tag"));
-        const badgeLbl = it.retired ? t("galTagRetired") : (it.deferred ? t("galTagDeferred") : (it.source === "live" ? t("galTagUploaded") : (isRenders ? "Render" : t("galTagCurated"))));
-        const cardStateCls = it.retired ? " is-retired" : (it.deferred ? " is-deferred" : "");
-        return '<button type="button" class="u4-gal-card'+cardStateCls+'" data-u4-gal-idx="'+idx+'">'
-          + '<img src="'+u4GalEsc(it.thumbUrl)+'" alt="'+u4GalEsc(it.title)+'" loading="lazy">'
-          + '<div class="u4-gal-meta">'
-          + '<div class="u4-gal-badge-row"><span class="'+badgeCls+'">'+u4GalEsc(badgeLbl)+'</span></div>'
-          + '<span class="u4-gal-cap">'+u4GalEsc(it.title)+'</span>'
-          + (it.note ? '<span class="u4-gal-sub">'+u4GalEsc(it.note)+'</span>' : '')
-          + '</div></button>';
-      }).join("") + '</div>'
+    ? renderPhotoStripComponent({
+        stripId: roomKey + ":" + kind,
+        heading: heading,
+        items: items,
+        activeIdx: prevIdx || 0,
+        renderCardHtml: (it, idx) => {
+          const badgeCls = it.retired ? "u4-gal-tag is-retired" : (it.deferred ? "u4-gal-tag is-deferred" : (it.source === "live" ? "u4-gal-tag is-live" : "u4-gal-tag"));
+          const badgeLbl = it.retired ? t("galTagRetired") : (it.deferred ? t("galTagDeferred") : (it.source === "live" ? t("galTagUploaded") : (isRenders ? "Render" : t("galTagCurated"))));
+          const cardStateCls = it.retired ? " is-retired" : (it.deferred ? " is-deferred" : "");
+          const loadAttr = (idx === (Number(prevIdx) || 0)) ? "eager" : "lazy";
+          return '<button type="button" class="u4-gal-card'+cardStateCls+'" data-u4-gal-idx="'+idx+'" data-u4-strip-slide="'+idx+'">'
+            + '<img src="'+u4GalEsc(it.thumbUrl)+'" alt="'+u4GalEsc(it.title)+'" loading="'+loadAttr+'">'
+            + '<div class="u4-gal-meta">'
+            + '<div class="u4-gal-badge-row"><span class="'+badgeCls+'">'+u4GalEsc(badgeLbl)+'</span></div>'
+            + '<span class="u4-gal-cap">'+u4GalEsc(it.title)+'</span>'
+            + (it.note ? '<span class="u4-gal-sub">'+u4GalEsc(it.note)+'</span>' : '')
+            + '</div></button>';
+        }
+      })
     : '<p class="u4-gal-empty">'+u4GalEsc(emptyMsg)+'</p>';
 
-  return '<section class="gallery u4-gal-sec" id="'+secId+'" data-u4-gallery="'+kind+'" data-u4-room="'+u4GalEsc(roomKey)+'">'
+  return '<section class="gallery u4-gal-sec'+(items.length?'':' is-empty')+'" id="'+secId+'" data-u4-gallery="'+kind+'" data-u4-room="'+u4GalEsc(roomKey)+'">'
     + '<div class="u4-gal-head">'
     + '<div class="u4-gal-title-wrap"><h2>'+u4GalEsc(heading)+'</h2><span class="u4-gal-count">'+items.length+'</span></div>'
     + '<div class="u4-gal-actions">'
@@ -3944,10 +4109,16 @@ function rerenderRoomGalleryDom(roomKey){
   ["renders", "references"].forEach(kind => {
     const cur = document.querySelector('section.u4-gal-sec[data-u4-room="'+roomKey+'"][data-u4-gallery="'+kind+'"]');
     if (!cur || !cur.parentNode) return;
+    const oldStrip = cur.querySelector("[data-u4-strip]");
+    const savedIdx = oldStrip ? (parseInt(oldStrip.getAttribute("data-active-index") || "0", 10) || 0) : 0;
     const tmp = document.createElement("div");
-    tmp.innerHTML = renderSingleGallerySection(roomKey, kind);
+    tmp.innerHTML = renderSingleGallerySection(roomKey, kind, savedIdx);
     const next = tmp.firstElementChild;
-    if (next) cur.parentNode.replaceChild(next, cur);
+    if (next) {
+      cur.parentNode.replaceChild(next, cur);
+      const nextStrip = next.querySelector("[data-u4-strip]");
+      if (nextStrip && savedIdx > 0) u4ScrollPhotoStripTo(nextStrip, savedIdx, false, false);
+    }
   });
   if (typeof renderPinsOnSurface === "function") renderPinsOnSurface();
 }
@@ -5176,6 +5347,14 @@ function ensureGalleryDelegation(){
       fetchRoomGallery(roomKey, true);
       return;
     }
+    const stripStepBtn = ev.target.closest("[data-u4-strip-step]");
+    if (stripStepBtn) {
+      const stripEl = stripStepBtn.closest("[data-u4-strip]");
+      const step = parseInt(stripStepBtn.getAttribute("data-u4-strip-step"), 10) || 0;
+      const curIdx = stripEl ? (parseInt(stripEl.getAttribute("data-active-index") || "0", 10) || 0) : 0;
+      if (stripEl && step) u4ScrollPhotoStripTo(stripEl, curIdx + step, true, false);
+      return;
+    }
     const card = ev.target.closest("[data-u4-gal-idx]");
     if (card) {
       const idx = parseInt(card.getAttribute("data-u4-gal-idx"), 10) || 0;
@@ -5183,6 +5362,16 @@ function ensureGalleryDelegation(){
       openGalleryLightbox(items, idx, kind === "renders" ? t("rendersHeading") : t("referencesHeading"));
     }
   });
+  document.addEventListener("scroll", ev => {
+    const track = ev.target && ev.target.matches && ev.target.matches("[data-u4-strip-track]") ? ev.target : null;
+    if (!track) return;
+    const stripEl = track.closest("[data-u4-strip]");
+    if (!stripEl || track.__u4StripRaf) return;
+    track.__u4StripRaf = requestAnimationFrame(() => {
+      track.__u4StripRaf = 0;
+      u4SyncPhotoStripFromScroll(stripEl);
+    });
+  }, true);
   document.addEventListener("change", ev => {
     const inp = ev.target && ev.target.closest ? ev.target.closest("section.u4-gal-sec input[type=file]") : null;
     if (!inp || !inp.files || !inp.files[0]) return;
@@ -5202,9 +5391,32 @@ function ensureGalleryDelegation(){
   });
   document.addEventListener("keydown", ev => {
     const lb = document.getElementById("u4GalLightbox");
-    if (!lb || lb.hidden) return;
-    if (ev.key === "ArrowLeft") { ev.preventDefault(); stepGalleryLightbox(-1); }
-    else if (ev.key === "ArrowRight") { ev.preventDefault(); stepGalleryLightbox(1); }
+    if (lb && !lb.hidden) {
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); stepGalleryLightbox(-1); }
+      else if (ev.key === "ArrowRight") { ev.preventDefault(); stepGalleryLightbox(1); }
+      return;
+    }
+    const tgt = ev.target;
+    if (!tgt || (tgt.closest && tgt.closest("input, textarea, select, [contenteditable='true']"))) return;
+    const stripEl = tgt.closest ? tgt.closest("[data-u4-strip]") : null;
+    if (!stripEl) return;
+    const curIdx = parseInt(stripEl.getAttribute("data-active-index") || "0", 10) || 0;
+    const total = parseInt(stripEl.getAttribute("data-u4-strip-total") || "0", 10) || 0;
+    if (!total) return;
+    const moveFocus = Boolean(tgt.closest("[data-u4-strip-slide]"));
+    if (ev.key === "ArrowLeft") {
+      ev.preventDefault();
+      u4ScrollPhotoStripTo(stripEl, curIdx - 1, true, moveFocus);
+    } else if (ev.key === "ArrowRight") {
+      ev.preventDefault();
+      u4ScrollPhotoStripTo(stripEl, curIdx + 1, true, moveFocus);
+    } else if (ev.key === "Home") {
+      ev.preventDefault();
+      u4ScrollPhotoStripTo(stripEl, 0, true, moveFocus);
+    } else if (ev.key === "End") {
+      ev.preventDefault();
+      u4ScrollPhotoStripTo(stripEl, total - 1, true, moveFocus);
+    }
   });
 }
 function visualsBlock(key){ return roomGalleriesHtml(key); }
