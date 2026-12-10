@@ -78,8 +78,8 @@
       en: "Roof Option A (Tall-Cone Method) — 8\"–12\" tall cone + 6\" storm collar + raised 6\" gooseneck cap",
       es: "Azotea Opción A (Cono Alto) — cono 8\"–12\" + collarín 6\" + gorro cuello de ganso 6\"",
       ru: "Крыша Вариант A (Высокий конус) — конус 8\"–12\" + хомут 6\" + высокий оголовок 6\"",
-      specEn: "Buy if roofer uses Option A: cone at least 8\" tall matched to roof surface + 2 tubes roof sealant + 6\" storm collar + raised 6\" metal gooseneck damper cap (12\"–18\" clear)",
-      specEs: "Comprar si el techador elige Opción A: cono de al menos 8\" compatible con membrana + 2 tubos sellador + collarín 6\" + gorro metálico cuello de ganso 6\" (12\"–18\" libre)",
+      specEn: "Buy if crew uses Option A: cone at least 8\" tall matched to roof surface + 2 tubes roof sealant + 6\" storm collar + raised 6\" metal gooseneck damper cap (12\"–18\" clear)",
+      specEs: "Comprar si el equipo elige Opción A: cono de al menos 8\" compatible con membrana + 2 tubos sellador + collarín 6\" + gorro metálico cuello de ganso 6\" (12\"–18\" libre)",
       specRu: "Для Варианта A: конус не менее 8\" под мембрану + 2 тубы герметика + хомут 6\" + металлический оголовок 6\" с клапаном (12\"–18\" над крышей)",
       qtyEn: "If Opt A: 1 tall cone + 1 collar + 1 gooseneck cap + 2 tubes sealant",
       qtyEs: "Si Opción A: 1 cono alto + collarín + gorro 6\" + 2 tubos sellador",
@@ -92,8 +92,8 @@
       en: "Roof Option B (Wood Curb Method) — 2×10/2×12 curb + 45° cant strips + 14-1/2\" curb cap adapter + gooseneck cap",
       es: "Azotea Opción B (Brocal de Madera) — 2×10/2×12 + chaflán 45° + tapa brocal 14-1/2\" + gorro 6\"",
       ru: "Крыша Вариант B (Деревянный короб) — доска 2×10/2×12 + галтель 45° + крышка короба 14-1/2\" + оголовок 6\"",
-      specEn: "Buy if roofer uses Option B (instead of Option A): 2×10 or 2×12 × 6-ft Douglas fir (11\"×11\" inside curb at least 8\" above roof) + 6 ft 45° cant strip + roofer base-flashing plies & 2 tubes sealant + 14-1/2\"×14-1/2\" metal counterflashing cap skirt + raised 6\" gooseneck damper cap",
-      specEs: "Comprar si el techador elige Opción B: pino 2×10 o 2×12 × 6 pies (brocal 11\"×11\" interior, mínimo 8\" sobre azotea) + 6 pies chaflán 45° + membrana y 2 tubos sellador + tapa metálica 14-1/2\" + gorro cuello de ganso 6\"",
+      specEn: "Buy if crew uses Option B (instead of Option A): 2×10 or 2×12 × 6-ft Douglas fir (11\"×11\" inside curb at least 8\" above roof) + 6 ft 45° cant strip + base-flashing plies & 2 tubes sealant + 14-1/2\"×14-1/2\" metal counterflashing cap skirt + raised 6\" gooseneck damper cap",
+      specEs: "Comprar si el equipo elige Opción B: pino 2×10 o 2×12 × 6 pies (brocal 11\"×11\" interior, mínimo 8\" sobre azotea) + 6 pies chaflán 45° + membrana y 2 tubos sellador + tapa metálica 14-1/2\" + gorro cuello de ganso 6\"",
       specRu: "Для Варианта B (вместо A): доска 2×10 или 2×12 × 6 футов (короб 11\"×11\" внутри, от 8\" над крышей) + 6 футов галтели 45° + кровельная мембрана и 2 тубы герметика + фартук-крышка 14-1/2\" + оголовок 6\"",
       qtyEn: "If Opt B: 2×10/2×12 (6 ft) + 6 ft cant + 14-1/2\" curb cap + gooseneck cap + plies/sealant",
       qtyEs: "Si Opción B: 2×10/2×12 (6 pies) + chaflán + tapa 14-1/2\" + gorro 6\" + membrana/sellador",
@@ -176,12 +176,12 @@
       useRu: "Контрольное сверление с чердака после проверок и чистый вырез 6-1/2\" между стропилами"
     },
     {
-      en: "Roofing trowel, cleaner, utility knife, rain plug & roofer gear",
-      es: "Llana, limpiador, navaja, tapón de lluvia y equipo de techador",
-      ru: "Кровельный шпатель, очиститель, нож, временная заглушка и инструмент кровельщика",
-      useEn: "Licensed roofer bonds the 8\"–12\" tall flashing flange watertight into flat-roof surface",
-      useEs: "El techador certificado integra la base del cono alto de 8\"–12\" a la cubierta de azotea plana",
-      useRu: "Лицензированный кровельщик герметично вклеивает фланец конуса 8\"–12\" в мембрану плоской крыши"
+      en: "Roofing trowel, cleaner, utility knife, rain plug & flashing gear",
+      es: "Llana, limpiador, navaja, tapón de lluvia y equipo de equipo",
+      ru: "Кровельный шпатель, очиститель, нож, временная заглушка и инструмент бригады",
+      useEn: "Crew bonds the 8\"–12\" tall flashing flange watertight into flat-roof surface",
+      useEs: "El equipo integra la base del cono alto de 8\"–12\" a la cubierta de azotea plana",
+      useRu: "Бригада герметично вклеивает фланец конуса 8\"–12\" в мембрану плоской крыши"
     },
     {
       en: "Aviation tin snips (left/right) & 5-blade pipe crimper",
@@ -240,6 +240,7 @@
 
   function esc(v) {
     return String(v == null ? "" : v)
+      .replace(/(\d)-(\d+\/\d+)/g, function (m, a, b) { return a + "\u2011" + b; })
       .replace(/&/g, "&amp;").replace(/</g, "&lt;")
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
@@ -326,9 +327,9 @@
         labelEn: "Tar & Gravel",
         labelEs: "Asfalto y Grava",
         labelRu: "Битум с гравием",
-        flashEn: "Licensed roofer scrapes gravel to smooth plies and beds the 8\"–12\" tall cone flange in compatible mastic and fabric.",
-        flashEs: "El techador certificado retira grava hasta capas lisas y asienta la brida del cono de 8\"–12\" con mástique y malla.",
-        flashRu: "Лицензированный кровельщик очищает гравий и утапливает фланец конуса 8\"–12\" в совместимую мастику с тканью."
+        flashEn: "Crew scrapes gravel to smooth plies and beds the 8\"–12\" tall cone flange in compatible mastic and fabric.",
+        flashEs: "El equipo retira grava hasta capas lisas y asienta la brida del cono de 8\"–12\" con mástique y malla.",
+        flashRu: "Бригада очищает гравий и утапливает фланец конуса 8\"–12\" в совместимую мастику с тканью."
       };
     }
     if (state.membrane === "tpo") {
@@ -336,18 +337,18 @@
         labelEn: "Smooth Single-Ply",
         labelEs: "Membrana Lisa",
         labelRu: "Гладкая мембрана",
-        flashEn: "Licensed roofer heat-welds a coated metal tall-cone flange or listed 8\"–12\" single-ply boot curb (never asphalt cement).",
-        flashEs: "El techador certificado termosuelda brida metálica recubierta o bota elevada de 8\"–12\" compatible (nunca cemento asfáltico).",
-        flashRu: "Лицензированный кровельщик приваривает совместимый фланец или проходку 8\"–12\" под мембрану (без битума)."
+        flashEn: "Crew fits a listed 8\"–12\" single-ply boot curb (never asphalt cement).",
+        flashEs: "El equipo termosuelda brida metálica recubierta o bota elevada de 8\"–12\" compatible (nunca cemento asfáltico).",
+        flashRu: "Бригада приваривает совместимый фланец или проходку 8\"–12\" под мембрану (без битума)."
       };
     }
     return {
       labelEn: "Granule Roll",
       labelEs: "Rollo Granulado",
       labelRu: "Рулонное покрытие",
-      flashEn: "Licensed roofer bonds the 8\"–12\" tall cone with cold-applied roll adhesive or self-adhered plies (fire-watch if torched).",
-      flashEs: "El techador certificado integra el cono de 8\"–12\" con adhesivo en frío o capas autoadheribles (vigilancia contra fuego si usa soplete).",
-      flashRu: "Лицензированный кровельщик герметизирует конус 8\"–12\" холодным клеем или самоклеящейся заплатой."
+      flashEn: "Crew bonds the 8\"–12\" tall cone with cold-applied roll adhesive or self-adhered plies (never use a torch).",
+      flashEs: "El equipo integra el cono de 8\"–12\" con adhesivo en frío o capas autoadheribles (nunca uses soplete).",
+      flashRu: "Бригада герметизирует конус 8\"–12\" холодным клеем или самоклеящейся заплатой."
     };
   }
 
@@ -418,7 +419,7 @@
       '<text x="180" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">' + esc(t("Plumb mark from 66\" attic", "Marca de plomada desde ático 66\"", "Линия отвеса из чердака 66\"")) + '</text>' +
 
       '<text x="16" y="166" font-size="11.6" font-weight="800" fill="#b45309">' + esc(t("1. Clear holds & dry weather BEFORE 1/8\" drill", "1. Libera esperas y clima seco ANTES de broca 1/8\"", "1. Разрешение и сухая погода ДО сверла 1/8\"")) + '</text>' +
-      '<text x="16" y="186" font-size="11.6" font-weight="800" fill="#0f172a">' + esc(t("2. Roofer matches cone: ", "2. Techador iguala: ", "2. Кровельщик подбирает: ")) + esc(t(mem.labelEn, mem.labelEs, mem.labelRu)) + '</text>' +
+      '<text x="16" y="186" font-size="11.6" font-weight="800" fill="#0f172a">' + esc(t("2. Crew matches roof: ", "2. Equipo iguala: ", "2. Бригада подбирает: ")) + esc(t(mem.labelEn, mem.labelEs, mem.labelRu)) + '</text>' +
       '<text x="16" y="206" font-size="11.5" fill="#334155">' + esc(t("3. Keep 3 ft from lot/windows, 10 ft air intakes", "3. A 3 pies de linderos/ventanas y 10 pies de tomas", "3. Отступ 3 фута от окон/границ, 10 футов от притока")) + '</text>' +
       '<text x="16" y="226" font-size="11.6" font-weight="800" fill="' + (state.rafterClear ? "#15803d" : "#dc2626") + '">' + esc(state.rafterClear ? t("4. Bay clear: cut 6-1/2\" hole (pipe rises next)", "4. Claro libre: corta 6-1/2\" (tubo sube después)", "4. Пролёт чист: вырез 6-1/2\" (сначала труба)") : t("STOP: Rafter on mark — ask owner before cutting", "ALTO: Viga en marca — consulta a dueña antes", "СТОП: Балка на отметке — спросите владельца")) + '</text>' +
       '<text x="16" y="245" font-size="11.3" fill="#475569">' + esc(t("Leave old south-chase former kitchen duct alone", "Deja desconectado el ducto viejo del sur", "Старый южный канал оставить отключённым")) + '</text>' +
@@ -535,7 +536,7 @@
       '<text x="72" y="232" text-anchor="middle" font-size="11.1" font-weight="700" fill="#475569">' + esc(t("Roof deck & rafters", "Azotea y vigas", "Настил крыши")) + '</text>' +
 
       '<text x="146" y="50" font-size="11.6" font-weight="800" fill="#b45309">' + esc(t("1. Slide " + state.coneHeightIn + "\" tall cone down", "1. Desliza cono alto de " + state.coneHeightIn + "\"", "1. Наденьте конус " + state.coneHeightIn + "\"")) + '</text>' +
-      '<text x="146" y="67" font-size="11.3" fill="#334155">' + esc(t("Roofer bonds flange watertight", "Techador sella brida en techo", "Кровельщик вклеивает фланец")) + '</text>' +
+      '<text x="146" y="67" font-size="11.3" fill="#334155">' + esc(t("Crew bonds flange watertight", "Equipo sella brida en techo", "Бригада вклеивает фланец")) + '</text>' +
 
       '<text x="146" y="100" font-size="11.6" font-weight="800" fill="#92400e">' + esc(t("2. Pipe top " + trimAboveRoof + "\" above deck", "2. Tubo " + trimAboveRoof + "\" sobre azotea", "2. Труба " + trimAboveRoof + "\" над крышей")) + '</text>' +
       '<text x="146" y="117" font-size="11.3" fill="#334155">' + esc(t("Storm collar 1/4\" above cone", "Collarín 1/4\" arriba del cono", "Хомут на 1/4\" выше конуса")) + '</text>' +
@@ -663,7 +664,7 @@
       return '<div class="u4h-info-box u4h-field-ctrl-box" style="margin-top:10px;border-left:4px solid #0f766e;">' +
         '<div class="u4h-info-title">' + esc(t("Match Roof & Rafters", "Superficie y Vigas", "Крыша и стропила")) + '</div>' +
         '<div class="u4h-ctrl-group">' +
-          '<span class="u4h-ctrl-lbl">' + esc(t("Flat-roof surface (licensed roofer checks):", "Cubierta (revisa techador):", "Покрытие (кровельщик):")) + '</span>' +
+          '<span class="u4h-ctrl-lbl">' + esc(t("Flat-roof surface (crew checks):", "Cubierta (revisa equipo):", "Покрытие (бригада):")) + '</span>' +
           '<div class="u4h-ctrl-pills">' +
             '<button type="button" class="u4h-pill' + (state.membrane === "sbs" ? " is-active" : "") + '" data-mem="sbs">' + esc(t("Granule Roll", "Rollo Granulado", "Рулонное покрытие")) + '</button>' +
             '<button type="button" class="u4h-pill' + (state.membrane === "bur" ? " is-active" : "") + '" data-mem="bur">' + esc(t("Tar & Gravel", "Asfalto y Grava", "Битум + гравий")) + '</button>' +
@@ -827,7 +828,7 @@
     html += '</tbody></table></div>' +
       '<h3 class="u4h-section-title" style="margin:12px 0 6px;">' + esc(t("3. Included Option Paths & On-Site Notes", "3. Opciones Incluidas y Notas en Obra", "3. Включённые варианты и заметки")) + '</h3>' +
       '<ul style="margin:0;padding-left:18px;font-size:0.86rem;">' +
-        '<li>' + esc(t("BOTH Flat-Roof & Ceiling-Box Options Included: Roof Option A (8\"–12\" tall cone + storm collar + gooseneck cap, when roof drains cleanly) AND Roof Option B (11\"×11\" inside 2×10/2×12 wood curb at least 8\" tall + 45-degree cants + curb cap adapter, when roof ponds or roofer prefers a curb); Ceiling-Box Option A (square butt-lap 1×14 primed pine) AND Option B (45-degree mitered 3/4\" primed poplar with hidden end-grain), both on the same four 2×2 corner cleats.", "AMBAS Opciones Incluidas (Azotea y Caja): Azotea Opción A (cono alto 8\"–12\" + collarín + gorro, si drena bien) Y Opción B (brocal 2×10/2×12 interior 11\"×11\" de al menos 8\" + chaflanes 45° + tapa adaptadora, si encharca); Caja Opción A (pino 1×14 a tope recto) Y Opción B (álamo 3/4\" a inglete 45° sin veta expuesta), ambas sobre los mismos 4 tacos 2×2.", "ОБА варианта включены (крыша и короб): Крыша A (высокий конус 8\"–12\") И Крыша B (деревянный борт 2×10/2×12 не ниже 8\" с крышкой); Короб A (сосна 1×14 встык) И Короб B (тополь 3/4\" под 45°), оба на 4 брусках 2×2.")) + '</li>' +
+        '<li>' + esc(t("BOTH Flat-Roof & Ceiling-Box Options Included: Roof Option A (8\"–12\" tall cone + storm collar + gooseneck cap, when roof drains cleanly) AND Roof Option B (11\"×11\" inside 2×10/2×12 wood curb at least 8\" tall + 45-degree cants + curb cap adapter, when roof ponds or crew prefers a curb); Ceiling-Box Option A (square butt-lap 1×14 primed pine) AND Option B (45-degree mitered 3/4\" primed poplar with hidden end-grain), both on the same four 2×2 corner cleats.", "AMBAS Opciones Incluidas (Azotea y Caja): Azotea Opción A (cono alto 8\"–12\" + collarín + gorro, si drena bien) Y Opción B (brocal 2×10/2×12 interior 11\"×11\" de al menos 8\" + chaflanes 45° + tapa adaptadora, si encharca); Caja Opción A (pino 1×14 a tope recto) Y Opción B (álamo 3/4\" a inglete 45° sin veta expuesta), ambas sobre los mismos 4 tacos 2×2.", "ОБА варианта включены (крыша и короб): Крыша A (высокий конус 8\"–12\") И Крыша B (деревянный борт 2×10/2×12 не ниже 8\" с крышкой); Короб A (сосна 1×14 встык) И Короб B (тополь 3/4\" под 45°), оба на 4 брусках 2×2.")) + '</li>' +
         '<li>' + esc(t("Site & companion-plan state: Zephyr 30\" range hood is on site and the 1-gang hood electrical box on Circuit 7 is roughed in (confirmed; measure planned 35-1/4\" position & cover-plate bottom). Verify West-wall wood hood backing before wall close-in and finish wall tile under the West Range Wall Plan before final hood hang.", "Estado en obra y plan vecino: la campana Zephyr 30\" está en obra y la caja eléctrica 1-gang en Circuito 7 está instalada (confirmada; medir posición planeada 35-1/4\" y borde de tapa). Verificar refuerzos de madera antes de cerrar el muro y terminar el azulejo bajo el Plan del Muro de Estufa antes del montaje final.", "Состояние на объекте: вытяжка Zephyr 30\" на месте, коробка питания 1-gang на линии 7 заложена (подтверждено; замерить позицию 35-1/4\" и низ крышки). Проверить деревянные закладные до зашивки стены и завершить укладку плитки до финальной навески.")) + '</li>' +
         '<li>' + esc(t("Pre-Cut Makeup-Air Check (Path A vs. Path B before roof cut): heating contractor either confirms natural fresh-air infiltration passes the furnace draft check (Path A — no extra duct needed) OR installs an interlocked 6\"–8\" fresh-air makeup damper before running the 685 cubic-feet-per-minute hood near the gas furnace (Path B).", "Revisión de Aire de Reposición antes de cortar azotea (Ruta A vs. Ruta B): el técnico de calefacción confirma infiltración natural suficiente sin tiro inverso (Ruta A) O instala compuerta interconectada de aire fresco de 6\"–8\" (Ruta B).", "Проверка приточного воздуха до резки крыши (Путь A или Путь B): специалист подтверждает естественный приток без обратной тяги печи (Путь A) ИЛИ ставит сблокированный приточный клапан 6\"–8\" (Путь B).")) + '</li>' +
         '<li>' + esc(t("OPEN — Ceiling-box paint color & old south-chase former kitchen duct cap: ask owner for paint shade before topcoating; trace endpoints and measure old duct diameter before capping.", "ABIERTO — Color de caja superior y tapón del ducto viejo del sur: confirmar pintura con dueña, trazar extremos y medir diámetro viejo antes de tapar.", "ОТКРЫТО — Цвет короба у потолка и заглушка старого южного канала: уточнить оттенок у владельца и замерить диаметр старого канала.")) + '</li>' +
@@ -1029,7 +1030,7 @@
           : "Плоская крыша + чердак 66\". Переключатель Варианта A (конус, активен) и B (борт) выше.",
         grabRows: isCurb
           ? [
-              { key: t("Wood Curb Kit", "Kit Brocal", "Деревянный борт"), val: t("11\"×11\" inside (14\"×14\" outside) 2×10/2×12 curb + four 45-degree cant strips + #10 × 4\" structural screws + roofer membrane wrap", "Brocal 2×10/2×12 (11\"×11\" interior, 14\"×14\" exterior) + 4 chaflanes 45° + tornillos #10 × 4\" + membrana de techador", "Борт 2×10/2×12 (11\"×11\" внутри, 14\"×14\" снаружи) + 4 галтели 45° + саморезы #10 × 4\" + мембрана") },
+              { key: t("Wood Curb Kit", "Kit Brocal", "Деревянный борт"), val: t("11\"×11\" inside (14\"×14\" outside) 2×10/2×12 curb + four 45-degree cant strips + #10 × 4\" structural screws + membrane wrap", "Brocal 2×10/2×12 (11\"×11\" interior, 14\"×14\" exterior) + 4 chaflanes 45° + tornillos #10 × 4\" + membrana de equipo", "Борт 2×10/2×12 (11\"×11\" внутри, 14\"×14\" снаружи) + 4 галтели 45° + саморезы #10 × 4\" + мембрана") },
               { key: t("Curb Cap & Vent", "Tapa y Gorro", "Крышка и колпак"), val: t("14-1/2\"×14-1/2\" metal counterflashing cap adapter (2\" side skirt) + 6\" storm collar + raised 6\" gooseneck damper cap", "Tapa metálica adaptadora 14-1/2\"×14-1/2\" (faldón 2\") + collarín 6\" + gorro metálico cuello de ganso 6\"", "Металлическая крышка борта 14-1/2\"×14-1/2\" (юбка 2\") + хомут 6\" + высокий оголовок 6\"") },
               { key: t("Roofing Gear", "Equipo Azotea", "Инструмент"), val: t("Tape, square, trowel, caulk gun, tin snips, 1/4\" driver & garden hose", "Cinta, escuadra, llana, pistola, tijeras lámina, dado 1/4\" y manguera", "Рулетка, угольник, шпатель, пистолет, ножницы, насадка 1/4\" и шланг") }
             ]
@@ -1042,9 +1043,9 @@
           ? [
               {
                 id: "he_s4_1",
-                en: "Anchor 11\"×11\" inside (14\"×14\" outside) " + curbLbl + " curb + 45-degree cants; roofer wraps membrane up & over top.",
-                es: "Ancla brocal " + curbLbl + " (11\"×11\" interior) y chaflanes 45°; el techador sube y dobla membrana sobre el borde.",
-                ru: "Закрепите борт " + curbLbl + " (11\"×11\" внутри) и галтели 45°; кровельщик заводит мембрану через верх борта."
+                en: "Anchor 11\"×11\" inside (14\"×14\" outside) " + curbLbl + " curb + 45-degree cants; crew wraps membrane up & over top.",
+                es: "Ancla brocal " + curbLbl + " (11\"×11\" interior) y chaflanes 45°; el equipo sube y dobla membrana sobre el borde.",
+                ru: "Закрепите борт " + curbLbl + " (11\"×11\" внутри) и галтели 45°; бригада заводит мембрану через верх борта."
               },
               {
                 id: "he_s4_2",
@@ -1062,9 +1063,9 @@
           : [
               {
                 id: "he_s4_1",
-                en: "Slide " + state.coneHeightIn + "\" tall cone over 6\" pipe; licensed roofer bonds flange watertight into roof.",
-                es: "Desliza el cono alto de " + state.coneHeightIn + "\" sobre el tubo 6\"; el techador certificado sella la brida en la membrana.",
-                ru: "Наденьте высокий конус " + state.coneHeightIn + "\" на трубу 6\"; лицензированный кровельщик герметично вклеивает фланец."
+                en: "Slide " + state.coneHeightIn + "\" tall cone over 6\" pipe; crew bonds flange watertight into roof.",
+                es: "Desliza el cono alto de " + state.coneHeightIn + "\" sobre el tubo 6\"; el equipo sella la brida en la membrana.",
+                ru: "Наденьте высокий конус " + state.coneHeightIn + "\" на трубу 6\"; бригада герметично вклеивает фланец."
               },
               {
                 id: "he_s4_2",
@@ -1081,13 +1082,13 @@
             ],
         guardEn: isCurb
           ? "Never drive vertical screws into the curb top ledge — screw horizontally through the 2\" side skirt with gasketed screws only."
-          : "Always measure 4\" above your installed cone top; licensed roofer bonds flange (metal cap only, never low shingle or plastic caps).",
+          : "Always measure 4\" above your installed cone top; crew bonds flange (metal cap only, never low shingle or plastic caps).",
         guardEs: isCurb
           ? "Nunca metas tornillos verticales arriba del brocal — atornilla solo horizontalmente en el faldón lateral con rondana de neopreno."
-          : "Mide siempre 4\" arriba del cono instalado; el techador sella la brida (solo gorro metálico alto, nunca bajo ni plástico).",
+          : "Mide siempre 4\" arriba del cono instalado; el equipo sella la brida (solo gorro metálico alto, nunca bajo ni plástico).",
         guardRu: isCurb
           ? "Не крутите саморезы вертикально в верх борта — крепите крышку только сбоку в юбку 2\" с пресс-шайбой."
-          : "Всегда отмеряйте 4\" выше установленного конуса; фланец клеит кровельщик (только высокий металлический оголовок, не пластик).",
+          : "Всегда отмеряйте 4\" выше установленного конуса; фланец клеит бригада (только высокий металлический оголовок, не пластик).",
         checkEn: "Attic framing stays bone-dry under hose test, strong full-speed exhaust outdoors, quiet damper closure.",
         checkEs: "Ático seco tras prueba de agua, flujo firme a máxima velocidad afuera y cierre suave de compuertas.",
         checkRu: "Чердак сухой после пролива, мощный выброс воздуха наружу, тихое закрытие обратного клапана."

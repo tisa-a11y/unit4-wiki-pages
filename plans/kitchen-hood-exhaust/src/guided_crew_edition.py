@@ -514,18 +514,18 @@ def svg_p2_a1() -> str:
 
 
 def svg_p2_a2() -> str:
-    return """<svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three flat-roof surface options matched by licensed roofer to 8 to 12 inch tall flashing cone">
+    return """<svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three flat-roof surface options matched by crew to 8 to 12 inch tall flashing cone">
   <rect x="14" y="12" width="332" height="44" rx="5" fill="#fffefa" stroke="#b6c9c5" stroke-width="1.3"/>
   <text x="24" y="31" font-size="13.6" font-weight="800" fill="#123f37">A. Granule roll sheets (sandpaper look)</text>
-  <text x="24" y="48" font-size="13.0" fill="#465c5a">Roofer bonds cone with cold roll adhesive</text>
+  <text x="24" y="48" font-size="13.0" fill="#465c5a">Crew bonds cone with cold roll adhesive</text>
 
   <rect x="14" y="62" width="332" height="44" rx="5" fill="#fffefa" stroke="#b6c9c5" stroke-width="1.3"/>
   <text x="24" y="81" font-size="13.6" font-weight="800" fill="#123f37">B. Tar &amp; gravel (loose stones on asphalt)</text>
-  <text x="24" y="98" font-size="13.0" fill="#465c5a">Roofer scrapes gravel; beds in mastic &amp; fabric</text>
+  <text x="24" y="98" font-size="13.0" fill="#465c5a">Crew scrapes gravel; beds in mastic &amp; fabric</text>
 
   <rect x="14" y="112" width="332" height="46" rx="5" fill="#fffefa" stroke="#b6c9c5" stroke-width="1.3"/>
   <text x="24" y="131" font-size="13.6" font-weight="800" fill="#123f37">C. Smooth rubber or plastic single-ply</text>
-  <text x="24" y="149" font-size="13.0" fill="#8a2f14">Roofer heat-welds cone or boot (never asphalt)</text>
+  <text x="24" y="149" font-size="13.0" fill="#8a2f14">Crew fits a listed single-ply boot (never asphalt)</text>
 </svg>"""
 
 
@@ -614,7 +614,7 @@ def svg_p4_a1() -> str:
 
   <text x="172" y="34" font-size="13.8" font-weight="800" fill="#a84519">8&quot; to 12&quot; tall roof cone</text>
   <text x="172" y="53" font-size="13.2" fill="#39504e">Slide down over 6&quot; pipe;</text>
-  <text x="172" y="71" font-size="13.2" fill="#39504e">roofer laps &amp; seals flange</text>
+  <text x="172" y="71" font-size="13.2" fill="#39504e">crew laps &amp; seals flange</text>
   <text x="172" y="89" font-size="13.2" fill="#39504e">into matching roof plies</text>
   <text x="172" y="116" font-size="13.4" font-weight="700" fill="#116e66">At least 8&quot; tall cone</text>
   <text x="172" y="136" font-size="13.2" fill="#8a2f14">Cover all fastener heads</text>
@@ -682,7 +682,7 @@ def svg_p4b_a1() -> str:
 
 
 def svg_p4b_a2() -> str:
-    return """<svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: roofer wraps base flashing membrane up cant strips and over curb top while 6-inch pipe extends 3 inches above curb">
+    return """<svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram not to scale: crew wraps base flashing membrane up cant strips and over curb top while 6-inch pipe extends 3 inches above curb">
   <rect x="16" y="126" width="144" height="8" fill="#35524d"/>
   <rect x="76" y="34" width="24" height="106" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.8"/>
   <rect x="46" y="76" width="14" height="50" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>
@@ -694,7 +694,7 @@ def svg_p4b_a2() -> str:
   <text x="88" y="154" text-anchor="middle" font-size="12.8" fill="#465c5a">Membrane wraps curb top</text>
 
   <text x="168" y="34" font-size="13.6" font-weight="800" fill="#a84519">Wrap membrane OVER top</text>
-  <text x="168" y="53" font-size="13.1" fill="#39504e">Roofer carries base plies</text>
+  <text x="168" y="53" font-size="13.1" fill="#39504e">Crew carries base plies</text>
   <text x="168" y="71" font-size="13.1" fill="#39504e">up cant strips &amp; over curb</text>
   <text x="168" y="99" font-size="13.5" font-weight="800" fill="#0c6862">Pipe top: curb + 3&quot;</text>
   <text x="168" y="118" font-size="13.1" fill="#39504e">(12-1/4&quot; to 14-1/4&quot; above</text>
@@ -920,7 +920,7 @@ def build_crew_guided_html(d: dict) -> str:
             <strong>Stop before cutting the roof:</strong> Confirm dry weather, attic plumb check, and the heating contractor's <strong>makeup-air check</strong> (<strong>Path A:</strong> natural infiltration passes furnace draft check, OR <strong>Path B:</strong> interlocked fresh-air damper scope confirmed so the 685 cubic-feet-per-minute hood cannot pull gas-furnace exhaust backward). Rafter on mark? Stop and ask owner.
           </div>
           <div class="g-grab-line" style="margin-top:4px;">
-            <strong>Where to start:</strong> Stage Tools (<strong>Part 7</strong>) &amp; Supplies (<strong>Part 6</strong> — roofer picks Roof Option A or B in Part 2 before buying flashing), then follow <strong>Parts 1 to 3</strong>, <strong>Part 4A or 4B</strong>, and <strong>Part 5</strong>.
+            <strong>Where to start:</strong> Stage Tools (<strong>Part 7</strong>) &amp; Supplies (<strong>Part 6</strong> — crew picks Roof Option A or B in Part 2 before buying flashing), then follow <strong>Parts 1 to 3</strong>, <strong>Part 4A or 4B</strong>, and <strong>Part 5</strong>.
           </div>
         </div>
         <figure class="g-fig">
@@ -936,7 +936,7 @@ def build_crew_guided_html(d: dict) -> str:
         </div>
       </div>
     </div>
-    {_foot("Part 0 — measure the electrical cover plate and have the roofer check the roof surface before buying flashing.", 1)}
+    {_foot("Part 0 — measure the electrical cover plate and check the roof surface before buying flashing.", 1)}
   </section>
 
   <!-- SHEET 2: PART 1 HANG HOOD, WIRE WHIP FIRST & PLUMB -->
@@ -1008,9 +1008,9 @@ def build_crew_guided_html(d: dict) -> str:
 
       <div class="g-step-row">
         <div class="g-words">
-          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Licensed roofer picks Roof Option A or B &amp; matches surface</h2></div>
-          <div class="g-decision"><strong>Field decision — Roof Option A vs. Option B &amp; surface (roofer selects):</strong> Check whether the roof is <strong>A (granule roll)</strong>, <strong>B (tar &amp; gravel)</strong>, or <strong>C (smooth single-ply)</strong> at right, and pick <strong>Option A (8&quot;–12&quot; Tall Cone, Part 4A)</strong> for positive-draining roof OR <strong>Option B (2x10/2x12 Wood Curb, Part 4B)</strong> for ponding zones / thick gravel. Never put asphalt cement on single-ply.</div>
-          <p>Licensed roofer performs all flashing bonding (prefer cold-applied roll adhesive, self-adhered plies, or heat-weld; fire watch if torched).</p>
+          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Crew picks Roof Option A or B &amp; matches surface</h2></div>
+          <div class="g-decision"><strong>Field decision — Roof Option A vs. Option B &amp; surface (crew selects):</strong> Check whether the roof is <strong>A (granule roll)</strong>, <strong>B (tar &amp; gravel)</strong>, or <strong>C (smooth single-ply)</strong> at right, and pick <strong>Option A (8&quot;–12&quot; Tall Cone, Part 4A)</strong> for positive-draining roof OR <strong>Option B (2x10/2x12 Wood Curb, Part 4B)</strong> for ponding zones / thick gravel. Never put asphalt cement on single-ply.</div>
+          <p>Crew does all flashing bonding (cold-applied roll adhesive, self-adhered plies, or a listed single-ply boot; never use a torch).</p>
         </div>
         <figure class="g-fig">{svg_p2_a2()}</figure>
       </div>
@@ -1089,7 +1089,7 @@ def build_crew_guided_html(d: dict) -> str:
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Slide the 8&quot; to 12&quot; tall cone down &amp; bond flange</h2></div>
           <p>Slide the <strong>8&quot; to 12&quot; tall-cone flashing</strong> down over the 6&quot; pipe flat onto the prepped roof surface (at least 8&quot; vertical cone rise above membrane).</p>
-          <p>Licensed roofer laps and bonds the base flange watertight into the matching roof plies so water sheds smoothly with no ponding lip or exposed fastener heads.</p>
+          <p>Crew laps and bonds the base flange watertight into the matching roof plies so water sheds smoothly with no ponding lip or exposed fastener heads.</p>
         </div>
         {_fig_nt(svg_p4_a1())}
       </div>
@@ -1123,8 +1123,8 @@ def build_crew_guided_html(d: dict) -> str:
         <div>
           <p class="g-part-lbl">Guided Plan &middot; Part 4B of 5 (Roof Option B) &middot; Flat Roof + 66&quot; Attic Check</p>
           <h1 class="g-h1">Option B — Wood Roof Curb &amp; Curb-Mount Cap</h1>
-          <p class="g-cue">Use Part 4B instead of Part 4A in dead-flat ponding spots, thick tar-and-gravel buildup, or whenever the roofer prefers a curbed box.</p>
-          <div class="g-grab-line"><strong>Grab for Part 4B (Option B):</strong> 2x10 or 2x12 &times; 6-ft Douglas fir + 6 ft of 45-degree cant strip &middot; #10 &times; 3-1/2&quot; screws &middot; roofer base-flashing plies &amp; 2 tubes sealant &middot; 14-1/2&quot; &times; 14-1/2&quot; metal counterflashing cap adapter + raised 6&quot; gooseneck damper cap &amp; garden hose.</div>
+          <p class="g-cue">Use Part 4B instead of Part 4A in dead-flat ponding spots, thick tar-and-gravel buildup, or whenever the crew prefers a curbed box.</p>
+          <div class="g-grab-line"><strong>Grab for Part 4B (Option B):</strong> 2x10 or 2x12 &times; 6-ft Douglas fir + 6 ft of 45-degree cant strip &middot; #10 &times; 3-1/2&quot; screws &middot; base-flashing plies &amp; 2 tubes sealant &middot; 14-1/2&quot; &times; 14-1/2&quot; metal counterflashing cap adapter + raised 6&quot; gooseneck damper cap &amp; garden hose.</div>
         </div>
         <figure class="g-fig">{svg_zone_badge(4)}</figure>
       </div>
@@ -1141,7 +1141,7 @@ def build_crew_guided_html(d: dict) -> str:
       <div class="g-step-row">
         <div class="g-words">
           <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Wrap roof membrane over curb top; pipe 3&quot; above curb</h2></div>
-          <p>Licensed roofer laps and bonds base-flashing membrane smoothly up the 45-degree cant strips, up all 4 vertical curb walls, and <strong>all the way over the top edge of the wood curb</strong> (continuous vertical water dam).</p>
+          <p>Crew laps and bonds base-flashing membrane smoothly up the 45-degree cant strips, up all 4 vertical curb walls, and <strong>all the way over the top edge of the wood curb</strong> (continuous vertical water dam).</p>
           <p>Lower the pre-cut top 6&quot; pipe stick (crimped end down) so its plain upper end stands <strong>3&quot; above the wrapped curb top</strong> (12-1/4&quot; to 14-1/4&quot; above roof deck).</p>
         </div>
         {_fig_nt(svg_p4b_a2())}
@@ -1216,7 +1216,7 @@ def build_crew_guided_html(d: dict) -> str:
         {shop_grid_html}
       </div>
     </div>
-    {_foot("Part 6 — licensed roofer picks Roof Option A (tall cone) or Roof Option B (wood curb) in Part 2 before buying roof flashing.", 8)}
+    {_foot("Part 6 — crew picks Roof Option A (tall cone) or Roof Option B (wood curb) in Part 2 before buying roof flashing.", 8)}
   </section>
 
   <!-- SHEET 9: PART 7 EQUIPMENT, TOOLS & SAFETY CHECKLIST -->

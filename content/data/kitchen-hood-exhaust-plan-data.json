@@ -218,21 +218,21 @@
         "item": "ROOF OPTION A — 8\" to 12\" tall-cone flat-roof pipe flashing jack + storm collar + gooseneck cap",
         "plain_item": "Roof Option A (Tall-Cone Method): 8\" to 12\" tall-cone flashing + 6\" storm collar + raised 6\" gooseneck cap",
         "spec": "Buy ONLY if using Roof Option A: NRCA at-least-8\" tall-cone flat-roof flashing matched to membrane + 2 tubes roof sealant + 6\" storm collar + raised 6\" metal gooseneck damper cap (685 CFM, 1/4\"–1/2\" mesh, 12\"–18\" clear)",
-        "plain_spec": "Buy if roofer selects Option A (Tall Cone): low-slope cone at least 8\" tall matched to roof surface + 2 tubes compatible roof sealant + 6\" clamping storm collar + raised 6\" metal gooseneck damper cap (12\" to 18\" clear)",
+        "plain_spec": "Buy if crew selects Option A (Tall Cone): low-slope cone at least 8\" tall matched to roof surface + 2 tubes compatible roof sealant + 6\" clamping storm collar + raised 6\" metal gooseneck damper cap (12\" to 18\" clear)",
         "net_needed": "1 tall-cone assembly (pipe trimmed to cone + 4\": 12\" to 16\" above deck)",
         "buy_qty": "Option A: 1 tall cone (8\"–12\") + 1 storm collar + 1 gooseneck cap + 2 tubes roof sealant",
         "guided_buy_qty": "If Option A: 1 tall cone (8\" to 12\") + 6\" storm collar + raised 6\" gooseneck cap + 2 tubes roof sealant",
-        "note": "Best on positive-draining flat roofs; licensed roofer inspects membrane in Part 2 before buying and bonds flange watertight (Part 4A)."
+        "note": "Best on positive-draining flat roofs; crew inspects membrane in Part 2 before buying and bonds flange watertight (Part 4A)."
       },
       {
         "item": "ROOF OPTION B — 2x10/2x12 wood roof curb + 45° cant strips + 14-1/2\"x14-1/2\" curb-mount cap adapter + gooseneck cap",
         "plain_item": "Roof Option B (Curbed Box Method): 2x10 or 2x12 curb lumber + cant strips + 14-1/2\" curb cap adapter + raised 6\" gooseneck cap",
-        "spec": "Buy ONLY if Roof Option B: 2x10/2x12 x 6-ft DF curb (11\"x11\" inside / 14\"x14\" outside, at least 8\" tall) + 6 ft 45° cant + base-flashing plies & 2 tubes sealant + 14-1/2\"x14-1/2\" curb cap adapter + 6\" storm collar & raised 6\" gooseneck cap",
-        "plain_spec": "Buy if Option B (Wood Curb): 2x10/2x12 by 6-ft Douglas fir + 6 ft 45-degree cant strip + roofer base-flashing plies & 2 tubes sealant + 14-1/2\" metal curb cap adapter + 6\" collar & raised 6\" gooseneck cap",
+        "spec": "Buy ONLY if Roof Option B: 2x10/2x12 x 6-ft Douglas fir curb (11\"x11\" inside / 14\"x14\" outside, at least 8\" tall) + 6 ft 45° cant + base-flashing plies & 2 tubes sealant + 14-1/2\"x14-1/2\" curb cap adapter + 6\" storm collar & raised 6\" gooseneck cap",
+        "plain_spec": "Buy if Option B (Wood Curb): 2x10/2x12 by 6-ft Douglas fir + 6 ft 45-degree cant strip + base-flashing plies & 2 tubes sealant + 14-1/2\" metal curb cap adapter + 6\" collar & raised 6\" gooseneck cap",
         "net_needed": "1 curbed exit 8\"+ above roof (pipe at curb + 3\")",
         "buy_qty": "Opt B: 1 board 2x10/2x12 (6 ft) + 6 ft cant + 14-1/2\" curb cap + gooseneck cap + plies & 2 tubes sealant",
         "guided_buy_qty": "If Option B: 2x10/2x12 (6 ft) + 6 ft cant + 14-1/2\" curb cap + 6\" gooseneck cap + plies & sealant",
-        "note": "For ponding zones or thick gravel roofs; roofer wraps membrane over curb top & screws skirt horizontally (Part 4B)."
+        "note": "For ponding zones or thick gravel roofs; crew wraps membrane over curb top & screws skirt horizontally (Part 4B)."
       },
       {
         "item": "UL 181 rigid aluminum foil tape + UL 181 water-based duct mastic (Both Options)",
@@ -264,7 +264,7 @@
       {
         "item": "3-sided ceiling box stock (Option A 1x14 pine OR Option B 3/4\" poplar) + shared 2x2 cleats, 2x4 attic blocks & finish kit",
         "plain_item": "3-sided ceiling box board (Option A 1x14 pine OR Option B 3/4\" poplar) + shared 2x2 cleats, 2x4 attic blocks & finish kit",
-        "spec": "Opt A (butt-lap): 1x14 x 6-ft primed pine (10-3/8\" front + two 7-5/8\" sides) OR Opt B (45° miter): 3/4\" x 6-ft primed poplar + PVA glue (10-3/8\" front + two 8-3/8\" sides). Shared: 2x2 x 4-ft cleats + 2x4 x 8-ft blocks + #10 3-1/2\" & 4\" screws + galv. 16-ga/18-ga nails + 1 qt shellac/alkyd primer, spackle, caulk & silicone",
+        "spec": "Opt A (butt-lap): 1x14 x 6-ft primed pine (10-3/8\" front + two 7-5/8\" sides) OR Opt B (45° miter): 3/4\" x 6-ft primed poplar + wood glue (10-3/8\" front + two 8-3/8\" sides). Shared: 2x2 x 4-ft cleats + 2x4 x 8-ft blocks + #10 3-1/2\" & 4\" screws + galv. 16-ga/18-ga nails + 1 qt shellac/alkyd primer, spackle, caulk & silicone",
         "plain_spec": "Pick ONE board: Opt A 1x14 by 6-ft primed pine (straight cuts) OR Opt B 3/4\" by 6-ft primed poplar + glue (45° mitered corners). Shared: 2x2 (4 ft) cleats + 2x4 (8 ft) attic blocks + #10 screws (3-1/2\" & 4\") + 16-gauge & 18-gauge nails + 1 qt stain-blocking primer, spackle, caulk & silicone",
         "net_needed": "8-7/8\" x 7-5/8\" inside box; four 2x2 cleats; two 12\" flat 2x4 blocks beside 6-1/2\" hole",
         "buy_qty": "1 board (1x14 pine OR 3/4\" poplar + glue) + 2x2 (4 ft) + 2x4 (8 ft) + #10 3-1/2\" & 4\" screws + 16-ga/18-ga nails + primer & finish kit",
@@ -286,7 +286,7 @@
         "purpose": "Ease tight 6\" ceiling hole to 6-1/2\" if needed, drill small locator hole through roof from attic, and cut 6-1/2\" roof hole between rafters."
       },
       {
-        "tool": "Roofing trowel, cleaner, knife, rain plug & roofer cold-adhesive/weld gear (plus framing square if Option B curb)",
+        "tool": "Roofing trowel, cleaner, knife, rain plug & cold-adhesive & single-ply boot gear (plus framing square if Option B curb)",
         "purpose": "Prep roof, cover hole if paused, and bond Option A tall-cone flange OR wrap Option B wood curb & cant strips watertight."
       },
       {
@@ -341,13 +341,13 @@
       },
       {
         "decision": "2. Roof exit method (Option A vs B) & surface",
-        "who_decides": "Licensed roofer inspects flat roof in Part 2 and selects Option A or Option B + membrane bond.",
+        "who_decides": "Crew inspects flat roof in Part 2 and selects Option A or Option B + membrane bond.",
         "options_and_window": "Option A (Tall-Cone Jack, 8\" to 12\" tall) for positive-draining deck; Option B (Site-Built 2x10/2x12 Wood Curb, 11\"x11\" inside / 14\"x14\" outside, at least 8\" above membrane + 45-degree cant strips) for ponding zones or thick tar-and-gravel.",
         "how_to_choose": "Inspect slope & membrane (granule roll, tar and gravel, or smooth single-ply) before buying roof flashing. Follow Part 4A for Tall Cone or Part 4B for Wood Curb."
       },
       {
         "decision": "3. Top pipe cut (matches Option A or B)",
-        "who_decides": "Crew / roofer cuts plain upper end of third 5-ft stick from field measurement.",
+        "who_decides": "Crew / crew cuts plain upper end of third 5-ft stick from field measurement.",
         "options_and_window": "Option A: pipe top finishes at cone height + 4\" (12\" to 16\" above deck; cut ~23-3/4\" to 27-3/4\"). Option B: pipe top finishes at curb height + 3\" (12-1/4\" to 14-1/4\" above deck; cut ~24\" to 26\").",
         "how_to_choose": "Measure middle pipe top to roof deck (~10-1/4\") + 1-1/2\" lap + (cone + 4\" for Option A, or curb + 3\" for Option B). Cut excess off the plain upper end."
       },
@@ -367,7 +367,7 @@
     "open_items": [
       {
         "title": "OPEN (Both Options Included) — Flat-roof exit: Option A (8\"–12\" Tall Cone) vs. Option B (Site-Built 8\"+ Wood Curb)",
-        "detail": "Both methods meet the 8\" minimum flat-roof flashing height and use the same 3 sticks of 6\" 26-gauge pipe: licensed roofer inspects slope & membrane in Part 2 and follows Part 4A (Option A tall cone, pipe at cone + 4\") OR Part 4B (Option B 11\"x11\" inside 2x10/2x12 wood curb + cant strips + 14-1/2\" curb cap adapter, pipe at curb + 3\")."
+        "detail": "Both methods meet the 8\" minimum flat-roof flashing height and use the same 3 sticks of 6\" 26-gauge pipe: crew inspects slope & membrane in Part 2 and follows Part 4A (Option A tall cone, pipe at cone + 4\") OR Part 4B (Option B 11\"x11\" inside 2x10/2x12 wood curb + cant strips + 14-1/2\" curb cap adapter, pipe at curb + 3\")."
       },
       {
         "title": "OPEN (Both Options Included) — 3-sided ceiling box: Option A (Butt-Lap 1x14 Pine) vs. Option B (45°-Mitered 3/4\" Poplar) & paint shade",

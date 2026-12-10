@@ -1,6 +1,6 @@
 # SAVE-POINT — Isolated Kitchen Hood Exhaust & Flat-Roof Penetration Plans (`plans/kitchen-hood-exhaust/`, Rev R10)
 
-- **Watermark (`date -u`):** `2026-12-10T08:00:50Z`
+- **Watermark (`date -u`):** `2026-12-10T08:26:44Z`
 - **Bead:** `unit4-c7l` (`IN_PROGRESS`, actor `ag-unit4-pm2-macbook`)
 - **Repository & Branch:** `tisa-a11y/unit4-wiki-pages` · `feat/kitchen-hood-exhaust-20261209` (Draft PR `#38`: https://github.com/tisa-a11y/unit4-wiki-pages/pull/38)
 - **Edition & Publish State:** Staged `R10` 3-tier suite implementing **`[RUL-20261209-14]`** (*"if there are options, give instructions for both, don't make me choose what I haven't researched or had time to look into"*) and **`[RUL-20261209-13]`** (*"skip the opus reviewer"*):
@@ -17,8 +17,8 @@
   - **`[RUL-20261209-09]` & `[RUL-20261209-13]` (Tisa, `2026-12-09 22:27:54 & 23:19:58 PT`):** Run 3 independent specialized Gemini reviewers with loaded role-specific skills; skip the Claude Opus reviewer.
   - **`[RUL-20261209-14]` (Tisa, `2026-12-09 23:24:57 PT`):** *"if there are options, give instructions for both, don't make me choose what I haven't researched or had time to look into"* — Both viable options are fully drawn, dimensioned, scheduled, and instructed side by side:
     1. **Flat-Roof Penetration (`8"` minimum vertical height above membrane; both use the same `3 × 5-ft` `26-gauge` pipe sticks & `12"–18"` clear raised `6"` gooseneck damper cap):**
-       - **Roof Option A (Tall-Cone Flashing Jack — positive-draining roof):** `8"–12"` tall-cone flat-roof flashing jack bonded by licensed roofer + pipe cut to `cone + 4"` (`12"–16"` above deck; `23-3/4"–27-3/4"` pre-cut 3rd stick) + `6"` storm collar `1/4"` above cone + `6"` gooseneck cap.
-       - **Roof Option B (Site-Built Wood Roof Curb — ponding zone or thick gravel roof):** `11"×11"` inside (`14"×14"` outside) `2×10` (`9-1/4"`) or `2×12` (`11-1/4"`) Douglas fir curb anchored `8"+` above membrane + four `45°` cant strips + roofer base flashing wrapped up & over curb top + pipe cut to `curb + 3"` (`12-1/4"–14-1/4"` above deck; `~24"–26"` pre-cut 3rd stick) + `14-1/2"×14-1/2"` metal counterflashing cap adapter screwed horizontally through `2"` side skirt only + `6"` storm collar & gooseneck cap.
+       - **Roof Option A (Tall-Cone Flashing Jack — positive-draining roof):** `8"–12"` tall-cone flat-roof flashing jack bonded by crew + pipe cut to `cone + 4"` (`12"–16"` above deck; `23-3/4"–27-3/4"` pre-cut 3rd stick) + `6"` storm collar `1/4"` above cone + `6"` gooseneck cap.
+       - **Roof Option B (Site-Built Wood Roof Curb — ponding zone or thick gravel roof):** `11"×11"` inside (`14"×14"` outside) `2×10` (`9-1/4"`) or `2×12` (`11-1/4"`) Douglas fir curb anchored `8"+` above membrane + four `45°` cant strips + crew base flashing wrapped up & over curb top + pipe cut to `curb + 3"` (`12-1/4"–14-1/4"` above deck; `~24"–26"` pre-cut 3rd stick) + `14-1/2"×14-1/2"` metal counterflashing cap adapter screwed horizontally through `2"` side skirt only + `6"` storm collar & gooseneck cap.
     2. **3-Sided Painted Ceiling Box (`8-7/8" × 7-5/8"` clear inside opening on the same four `2×2` corner cleats & two `12"` `2×4` attic blocks; ripped to `measured gap + 1"`):**
        - **Ceiling-Box Option A (Square Butt-Lap `1×14` Primed Pine):** Straight `90°` cuts (`10-3/8"` front overlapping two `7-5/8"` square side returns), shellac/alkyd primer on all 6 faces, `18-gauge` corner brads + `16-gauge` cleat nails.
        - **Ceiling-Box Option B (`45°`-Mitered `3/4"` Primed Poplar — zero visible end-grain):** `45°` front miters (`10-3/8"` outer front + two `8-3/8"` outer sides), PVA-glued & cross-pinned on bench, all 6 faces primed, slid over the same 4 cleats & pinned (`16-gauge`).
@@ -38,9 +38,9 @@ Measured via headless Chrome Playwright at `390×844` CSS px (`?lang=en&embed=1`
 | Crew Screen | First SVG Top (`target <= 310 px`) | Scroll Height (`target <= 2.95 screens`) | Tappable Controls (`target <= 18 task / <= 25 total`) | Visible Words (`target <= 255 stage / <= 355 incl. SVG`) | Result |
 |---|---:|---:|---:|---:|---|
 | Step 1 (`#step-1`, Option A) | `258 px` (`<= 310 px`) | `2.66 screens` (`<= 2.95`) | `18` task / `24` total (`<= 18` / `<= 25`) | `240` stage / `314` incl. SVG (`<= 255` / `<= 355`) | PASS |
-| Step 2 (`#step-2`, Option A) | `258 px` (`<= 310 px`) | `2.76 screens` (`<= 2.95`) | `15` task / `21` total (`<= 18` / `<= 25`) | `242` stage / `316` incl. SVG (`<= 255` / `<= 355`) | PASS |
+| Step 2 (`#step-2`, Option A) | `258 px` (`<= 310 px`) | `2.74 screens` (`<= 2.95`) | `15` task / `21` total (`<= 18` / `<= 25`) | `241` stage / `315` incl. SVG (`<= 255` / `<= 355`) | PASS |
 | Step 3 (`#step-3`, Option A) | `258 px` (`<= 310 px`) | `2.63 screens` (`<= 2.95`) | `15` task / `21` total (`<= 18` / `<= 25`) | `244` stage / `333` incl. SVG (`<= 255` / `<= 355`) | PASS |
-| Step 4 (`#step-4`, Option A) | `239 px` (`<= 310 px`) | `2.62 screens` (`<= 2.95`) | `15` task / `21` total (`<= 18` / `<= 25`) | `238` stage / `319` incl. SVG (`<= 255` / `<= 355`) | PASS |
+| Step 4 (`#step-4`, Option A) | `239 px` (`<= 310 px`) | `2.59 screens` (`<= 2.95`) | `15` task / `21` total (`<= 18` / `<= 25`) | `236` stage / `317` incl. SVG (`<= 255` / `<= 355`) | PASS |
 | Step 5 (`#step-5`, Option A) | `258 px` (`<= 310 px`) | `2.79 screens` (`<= 2.95`) | `17` task / `23` total (`<= 18` / `<= 25`) | `247` stage / `341` incl. SVG (`<= 255` / `<= 355`) | PASS |
 | Step 4 (`#step-4`, Option B Curb) | `258 px` (`<= 310 px`) | `2.69 screens` (`<= 2.95`) | `14` task / `20` total (`<= 18` / `<= 25`) | `246` stage / `331` incl. SVG (`<= 255` / `<= 355`) | PASS |
 | Step 5 (`#step-5`, Option B Poplar) | `258 px` (`<= 310 px`) | `2.79 screens` (`<= 2.95`) | `17` task / `23` total (`<= 18` / `<= 25`) | `248` stage / `342` incl. SVG (`<= 255` / `<= 355`) | PASS |
@@ -48,17 +48,17 @@ Measured via headless Chrome Playwright at `390×844` CSS px (`?lang=en&embed=1`
 ## 3. Staged Artifact Inventory & SHA-256 Hashes
 | File | Role | Bytes | SHA-256 |
 |---|---|---:|---|
-| `src/hood-exhaust-data.json` | Canonical R10 dual-option dimensions, supplies (Option A & Option B), tools & 5 rule-12 field decisions | `25,019` | `e6c74b4c2a3178a931be9826ea43690fb9429077d974278477383cc25f054ac8` |
-| `src/build_hood_exhaust.py` | Deterministic R10 Technical Builder Plan (6pp HE-01..HE-06) HTML & SVG generator covering both options | `73,387` | `a50fb2de7210a00a2a37b946defd04dab52f93d2a903f0f675ab01318647a3c4` |
-| `src/guided_crew_edition.py` | Deterministic R10 Crew-Guide Edition Guided Plan (10pp, 19 diagrams incl. Part 4A & Part 4B) | `77,238` | `b811fabfa40f4db1d01ed13c6b5663b64643bd8fe0ab0e964efe0cd307b16d74` |
+| `src/hood-exhaust-data.json` | Canonical R10 dual-option dimensions, supplies (Option A & Option B), tools & 5 rule-12 field decisions | `24,989` | `83c368e660e9e20011f2ad53ecebccfff9b560e35a6a3d241db3edfb56ab4188` |
+| `src/build_hood_exhaust.py` | Deterministic R10 Technical Builder Plan (6pp HE-01..HE-06) HTML & SVG generator covering both options | `73,345` | `8f49175123549b57bcdf942d310986410342ea275eadbeb43eb069d1261e7e29` |
+| `src/guided_crew_edition.py` | Deterministic R10 Crew-Guide Edition Guided Plan (10pp, 19 diagrams incl. Part 4A & Part 4B) | `77,137` | `b495887111b26b025e408ea0526dc589b5cd165d56f40d1a11030781f36d254f` |
 | `src/check_hood_exhaust.py` | Print-sheet hygiene + Playwright overflow / SVG clip / overlap / >=8pt / nowrap-fraction gate | `6,281` | `f1c8b6e9d2b3a3d17291da4a25424dc71eccff43b2f2875a786828a4a5a856f6` |
-| `builder-en.html` | Technical Builder Plan HTML source (HE-01..HE-06) | `71,477` | `d88730e3101f7b5c2610477a1f213c728873e45d0e0135411b41086345c84a56` |
-| `builder-en.pdf` | Plain-Chrome Letter PDF (6 pages: HE-01..HE-06) | `1,001,949` | `2baf3d00790b44780e0a95e47f725dc5f984e02cbc7e34ab7360d623773b8582` |
-| `guided-en.html` | Crew-Guide Edition Guided Plan HTML source (Part 0..Part 8 incl. Part 4A & Part 4B) | `104,026` | `364275f42d452bddfb35e0218e88d578c48650ec7b747e5cb32b7fea34102665` |
-| `guided-en.pdf` | Plain-Chrome Letter PDF (10 pages: Sheet 1..10) | `1,972,790` | `b4e50bddf4b0352e7d7c5e4bde73a6fbeb8a3c36d0e68d18509289aca61c60c0` |
+| `builder-en.html` | Technical Builder Plan HTML source (HE-01..HE-06) | `71,431` | `308b493fe6312a122a3d15b95aec0c1d722e2fc15d48bc4f300dee0fa7f265eb` |
+| `builder-en.pdf` | Plain-Chrome Letter PDF (6 pages: HE-01..HE-06) | `1,001,825` | `ce299753920d36044d41237bb44ed2271ea1f9b0a9a3037bccfa816229cf685a` |
+| `guided-en.html` | Crew-Guide Edition Guided Plan HTML source (Part 0..Part 8 incl. Part 4A & Part 4B) | `103,889` | `ca0470a52beb41753508c9fda251ee02e61a79e62ab58bc9b272f7fb93b72957` |
+| `guided-en.pdf` | Plain-Chrome Letter PDF (10 pages: Sheet 1..10) | `1,972,579` | `708c99678fcf86462b2e04bfa807e53b143377caf1cf285b8c1bb994084104c0` |
 | `index.html` | Mobile-first one-step-at-a-time Interactive Plan shell, >=44px tab targets & clean @media print CSS | `10,731` | `99cd7a3e316a0730dde21b7a4c8a5b6b9e771255349e505c43ef06d00cc7172f` |
-| `hood-exhaust-app.js` | Mobile-first Interactive Plan renderer with live Roof Option A/B & Box Option A/B SVG + step toggles | `128,442` | `cab874057c10f0f50fb0d0ba66e9020acf1951ef0f9cb0a2a050f364de44347d` |
-| `content/data/kitchen-hood-exhaust-plan-data.json` | Canonical Interactive Plan JSON seed (byte-identical to SMB kitchen/) | `28,734` | `7f2e795c44cc741d1414ffcd592823c5d69a6d793eaf2b2060259c5d5686d24f` |
+| `hood-exhaust-app.js` | Mobile-first Interactive Plan renderer with live Roof Option A/B & Box Option A/B SVG + step toggles | `128,051` | `a5fe11bb8755ef258e5511a6184d9b5daca5193c5097c9c326cea82a02bd936e` |
+| `content/data/kitchen-hood-exhaust-plan-data.json` | Canonical Interactive Plan JSON seed (byte-identical to SMB kitchen/) | `28,704` | `3f5090845fefd3fd077cc12d05ee64d4b3f08b695f5b1be3fa9898ce1369ef98` |
 | `content/data/kitchen-west-ks4-plan-data.json` | Companion West Range Wall JSON seed synced 1:1 with straight-up R10 dual-option route | `61,132` | `dcfb739af8b4d65098015e808f676ce0e9a96a3788d2a47680645817a1d4c14f` |
 | `plans/vendor/u4-plan-nav.js` | Shared interactive nav & STATIC_PDF_MAP entry (EN guided-en.pdf; empty ES hidden) | `83,020` | `904c97936d5b565448717d8f343f1b57abe98893e8e74971c0e4784865b9457a` |
 
@@ -85,7 +85,7 @@ Measured via headless Chrome Playwright at `390×844` CSS px (`?lang=en&embed=1`
    ```
 
 ## 5. Open Field & Owner Items (Both Options Instructed; Printed Explicitly as Open)
-1. **OPEN (Both Options Fully Instructed — Select After Roof Check) — Flat-roof exit Option A (`8"–12"` tall cone) vs. Option B (`11"×11"` inside `2×10`/`2×12` wood curb `8"+` tall + curb cap):** Licensed roofer inspects slope and membrane in Part 2 before buying Option A or Option B flashing materials.
+1. **OPEN (Both Options Fully Instructed — Select After Roof Check) — Flat-roof exit Option A (`8"–12"` tall cone) vs. Option B (`11"×11"` inside `2×10`/`2×12` wood curb `8"+` tall + curb cap):** Crew inspects slope and membrane in Part 2 before buying Option A or Option B flashing materials.
 2. **OPEN (Both Options Fully Instructed) — 3-sided ceiling box Option A (square butt-lap `1×14` pine) vs. Option B (`45°`-mitered `3/4"` poplar) & paint color:** Both use the same four `2×2` cleats; confirm paint shade/sheen with owner before topcoat and cut height after raising covers.
 3. **OPEN (Both Paths Documented) — Pre-cut makeup-air check (Path A natural infiltration draft test vs. Path B interlocked `6"`–`8"` fresh-air damper):** Heating contractor confirms before roof cut; crew waits for owner's go.
 4. **OPEN — Old south-chase former kitchen duct cap:** Keep disconnected; trace endpoints and measure diameter before buying cap.
