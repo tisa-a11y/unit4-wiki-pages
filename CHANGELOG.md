@@ -5,6 +5,12 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-10 — Electrical page main photo: Sheet E-01 Whole-Unit Electrical Master Floor Plan (Rev R14)
+- **What:** Added high-resolution cropped Sheet `E-01` whole-unit electrical master floor plan (`wiki-images/2026-12-10_U4_electrical-master-floor-plan-E01_R14.png`, `1850×1190`) from `2026-12-10U4ElectricalMaster-SheetsRevR14EN.pdf` as `"lead": 0` in `content/pages/electrical/visuals.json` (with EN/ES/RU captions), while keeping the Dining Subpanel 1–20 breaker directory SVG (`2026-12-09_U4_dining-subpanel-breaker-list_{EN,ES,RU}.svg`) in `#electrical`'s visuals gallery. Rebuilt `index.html` via `tools/build.py`.
+- **Why:** Direct owner instruction from Tisa Vo (`2026-12-10 07:27 PT`): *"Add this electrical master plan to the main photo spot on the electrical portion of the wiki. i will get you the hmtl repo and we can run more thorough reviews later"*.
+- **Test:** `python3 tools/build.py && python3 tools/build.py --check`, `python3 tools/fast_preflight.py`, Playwright rendered screenshot inspection of `#electrical` at `390×844` (Light & Dark) and `1440×900` Desktop (`overflowX: false`, natural `1850×1190`), and `9/9` `tools/pre_push_gate.py`.
+- **SHA:** the commit that contains this entry.
+
 ## 2026-12-10 — Owner ruling correction (`[RUL-20261210-03]`): Bedroom stays dark color-drenched
 - **What:** Updated `content/pages/bedroom/{en.md,es.md,ru.md,key-facts.json,visuals.json}` and `content/pages/paint-floors/{en.md,es.md,ru.md,key-facts.json}` (plus governing Unit 4 records `bedroom/SPEC.md`, `paint-floors/SPEC.md`, `continuity/CURRENT-DECISIONS.md`, `continuity/TISA-RULINGS.md`, `STATUS-NOW.md`, and `:8791` `base-knowledge.json`) so Bedroom stays **dark color-drenched** across walls, trim, picture rails, and ceiling while Hallway, Living Room, and Dining Room use the monochrome white color-drench. Removed the `(palette updated to white color-drench)` note from `bedroom/visuals.json` since the dark color-drenched chair-rail render (`bedroom-moulding-furnished-revB.jpg`) directly matches the Bedroom's dark color-drenched direction.
 - **Why:** Verbatim owner correction from Tisa Vo (`2026-12-10 06:40 PT`, `[RUL-20261210-03]`): *"No the bedroom will still be dark color drenched"*.
