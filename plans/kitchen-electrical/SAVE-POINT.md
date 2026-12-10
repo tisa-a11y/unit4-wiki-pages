@@ -1,5 +1,48 @@
 # Kitchen electrical plan: save point
 
+## Interactive Plan rework: Dining Subpanel widget on Parts 1–7, Part 1 tick list, mobile-first cuts & print-follows-screen (2026-12-09, staged on `root/interactive-panel-widget`, DO NOT MERGE)
+
+Staged for owner review; the "Interactive Plan paused" update line (`#keUpdateLine`) stays until Tisa gives the publish go. Guided and Builder HTML/PDFs, `goes.js`, `src/template.html` navigation, `plans/vendor/u4-plan-nav.js`, and the whole-unit plan are untouched.
+
+### What changed
+- **Dining Subpanel widget (`interactive.js`, `interactive.css`):** seen from the dining room in true proportion (all 20 spaces, conduits A–D, top 8 + `2B 6 7` bundle, staggered bottom exits `1, 2A, 3, 4, 5`). Open by default on Parts 1, 6, 7 (all 8 chips); compact single-bar header with inline breaker chips on Parts 2–5 that opens the panel diagram automatically when any chip or wall box/run is tapped. Reverse tap verified on wall boxes/runs; breaker 2 shows both legs (`2A`/`2B`) with the current wall first.
+- **Part 1 tick list:** replaced old space list, filter chips, and clamp question with the widget, hold card, circuit 2 split card, attic conduit-box row (`atticArt`), stage-2 summary, and a 6-item persistent tick list (`localStorage` `ke-r14-checks` across all parts, with Clear button).
+- **Gate 13 editorial duplicates fixed:** Part 2 `Runs for circuits 1 and 3` shares one range line (`24″–34″ above the finished floor`) inside a compact expandable card; Part 8 manual links use distinct concise EN/ES labels (`manualLabel()`).
+- **Part 6 before-close ticks:** all 21 ticks (15 wall-by-wall + 6 `Every wall` / `Todos los muros`) stay visible (unfolded) with tightened wording to stay under the readability word gate (`308/320` EN, `334/355` ES).
+- **Mobile-first 390×844 cuts (no body-text shrinking):** removed redundant double bottom padding below `#keUpdateLine`, compacted Part 0 corner drawing and combined floor/counter card, single-line slider row headers with `up`/`arriba` height markers, side-by-side collapsed `Equipment & Supplies` + `Field checklist` drawers, fixed right-edge datum arrows (`← N / S →`, `← E / W →`, `← S / N →`), and fixed ES Part 1 attic labels (`Subtablero`, `solera superior`).
+- **Print follows the screen:** `Print PDF` opens `./packets/g-N-{en,es}.pdf` for the active part (RU falls back to EN) with a `Guided Plan · PDF` whole-plan link; `Cmd+P` prints the active part cleanly without controls both standalone (`interactive.css` `@media print` + `data-print-human`) and embedded in the wiki (`src/template.html` print rule + rebuilt `index.html`).
+
+### 390×844 metrics vs. targets (EN, initial load)
+`Form ctls` counts the part's form/tick controls (buttons, sliders, inputs, checkboxes); `All ctls` counts every interactive element in `.ke-part` including SVG clickable runs/boxes/handles, widget chips/toggle, open-choice links, and bottom drawers/links/Prev-Next.
+
+| Part | Target (scr / form ctls) | Screens before (main) | Screens after | Form ctls after | All ctls before -> after | Words before -> after | SVG min px |
+|---|---|---|---|---|---|---|---|
+| 0 | <= 1.5 / <= 6 | 2.33 | **1.43** (ES 1.45) | **5** | 13 -> 10 | 144 -> 87 | 11.8 |
+| 1 | — | 2.87 | 2.70 (ES 2.75) | 6 | 52 -> 22 | 216 -> 288 | 11.8 |
+| 2 | <= 2.0 / <= 10 | 3.30 | **2.00** (ES 2.12) | **6** | 38 -> 28 | 241 -> 201 | 11.2 |
+| 3 | <= 2.5 / <= 12 | 2.73 | **2.46** (ES 2.56) | **12** (+4 ticks) | 35 -> 39 | 199 -> 223 | 11.5 |
+| 4 | <= 2.5 / <= 10 | 3.42 | **2.45** (ES 2.54) | **10** | 39 -> 34 | 237 -> 222 | 11.2 |
+| 5 | — | 1.18 | 1.76 (ES 1.93) | 8 | 5 -> 22 | 56 -> 157 | 11.4 |
+| 6 | — | 2.37 | 2.92 (ES 2.95) | 21 | 16 -> 34 | 140 -> 281 | 11.8 |
+| 7 | — | 1.91 | 2.09 (ES 2.14) | 5 | 13 -> 32 | 87 -> 163 | 11.4 |
+| 8 | — | 2.76 | 2.16 (ES 2.31) | 0 | 20 -> 16 | 247 -> 252 | — |
+
+All 9 parts (EN & ES): `0` horizontal overflow (`scrollWidth === 390`), `0` small tap targets (`>= 44px`), `0` JS errors, `svgMin >= 11.2px`.
+
+### Guided IDs embedded (`#ke-guided`)
+21 sheet IDs embedded in `plans/kitchen-electrical/index.html` (EN & ES): `g-go0-design`, `g-go0-start`, `g-go1-panel`, `g-go1-stage2`, `g-go2-boxes`, `g-go2-pull`, `g-go3-plan`, `g-go3-corner`, `g-go3-sink`, `g-go3-pull`, `g-go4-plan`, `g-go4-boxes`, `g-go4-pull`, `g-go5-run`, `g-go5-boxes`, `g-go5-pull`, `g-go5-pendant`, `g-go6-check`, `g-go7-devices`, `g-go8-models`, `g-go8-takeoff` (plus `spaces`, `panel`, `manuals`; 19 sheet IDs read by `interactive.js`).
+
+### Untranslated strings left (English fallback on ES until publish pass)
+`exitWords.bundle`, `exitWords.top8`, `p1Ticks[1..5]`, `clearTicks`, `westOfFridge`, `northOfSink`, `outFromSouth`, `decideOnSite`.
+
+### Baselines refreshed (Gate 12)
+Only the 8 `tests/usability-baselines/kitchen-electrical-{desktop,mobile}-{en,es}-{light,dark}.png` files, visually inspected after the redesign; all 16 `kitchen-*` and `bathroom-tile-*` baselines untouched.
+
+### Author self-check (`plan-producer/references/review-checklist.md`)
+PASS — crew-screen test met on all 9 parts; Builder/Guided/Interactive remain distinct; 390×844 counts recorded above with Parts 0, 2, 3, 4 within EN screen/form-control targets (ES Parts 2–4 run 0.04–0.12 screens over due to longer Spanish copy; all 44px targets and readability limits pass); Print PDF + Cmd+P + RU fallback verified; controls operate without hint text.
+
+Skills loaded (`read_file`): `unit4-interactive-plan-builder` (2026-12-09-r17), `plan-producer` (2026-12-09-r26 + `references/review-checklist.md`), `unit4-ux-ui-and-usability` (2026-12-09-r7), `builder-drawings` (2026-12-08-r9), `unit4-electrical-specialist` (2026-12-08-r11).
+
 ## R14.2: Builder code sections, wall-box fill, circuit 8 takeoff & Eaton panel model; Guided rebuilt as field-decision crew guide (2026-12-09, English and Spanish)
 
 Basis: Tisa's 2026-12-09 Builder-vs-Guided direction ("Guided plans are used in the field and shouldn't be overloaded with information, but also account for open decisions to make and how to make them"), PR #43 Spanish circuit-3 fix preserved, and 2025 CEC / 2025 CBC (R-2) code check.
