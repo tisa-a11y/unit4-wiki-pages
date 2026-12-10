@@ -262,12 +262,15 @@ def audit_blocks(snapshot: Dict[str, Any], page: str, lang: str,
     if room:
         rhythm = snapshot.get('rhythm', {})
         marker = dict(selector='#doc', text='Room section order')
-        if not 4 <= rhythm.get('checklist_count', 0) <= 7:
+        # Checklists are temporarily hidden across all room overview pages (Tisa, 2026-12-10);
+        # enforce the 4–7 milestone count only when a checklist section is rendered.
+        has_checklist = rhythm.get('checklist') is not None
+        if has_checklist and not 4 <= rhythm.get('checklist_count', 0) <= 7:
             flag(marker, 'Room needs 4–7 milestone checklist items.')
         # A room with no current documents shows no Documents section (Tisa, 2026-12-09: outdated plans are removed,
         # not listed); every room that has documents must show the section. Unknown (no DOCS data) keeps the old rule.
         has_docs = rhythm.get('room_has_docs')
-        for key in ('overview', 'hero', 'checklist', 'documents', 'field_note', 'details'):
+        for key in ('overview', 'hero', 'documents', 'field_note', 'details'):
             if key == 'documents' and has_docs is False:
                 if rhythm.get(key) is not None:
                     flag(marker, 'Room has no current documents but shows a Documents section.')
