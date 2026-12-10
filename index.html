@@ -3596,6 +3596,8 @@ function formatChecklistText(rawText, escFn){
   return html;
 }
 function ckBlock(key){
+  // Temporarily hidden across all room/overview pages per Tisa (2026-12-10); underlying checklist.json data is kept intact.
+  return "";
   const c=CHECKLISTS[key]; if (!c) return "";
   const es = LANG==="es", ru = LANG==="ru"; const esc=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
   const base = c.items || [];
@@ -5334,9 +5336,6 @@ function getRoomSubsections(key){
   }
   if (key === "hvac") {
     list.push({id:"sec-hvac-summary", en:"NEXT vs. Crew", es:"NEXT y cuadrilla", ru:"NEXT и бригада"});
-  }
-  if (CHECKLISTS[key]) {
-    list.push({id:"sec-checklist", en:"Checklist", es:"Lista de trabajo", ru:"Чек-лист работ"});
   }
   const pg = PAGES.find(x=>x.key===key);
   if (pg && pg.group==="Projects") {
