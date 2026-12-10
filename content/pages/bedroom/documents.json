@@ -1,5 +1,37 @@
 [
   {
+    "title": "e-4-en.pdf",
+    "titleEn": "Room Horizontal Outlets in 4\" Trim Band & Lath-and-Plaster Wall Access (Packet E-4 · 6 Pages; use R14 Part 1 for breaker numbers) · English",
+    "titleEs": "Contactos Horizontales en Franja de 4\" y Acceso en Muros de Yeso (Paquete E-4; use R14 Parte 1 para pastillas) · inglés",
+    "titleRu": "Горизонтальные розетки в зазоре 4\" и проходка в штукатурке (Пакет E-4; автоматы по R14 ч. 1) · английский",
+    "id": "u4-packet-e-4-en",
+    "path": "documents/electrical/packets/e-4-en.pdf",
+    "date": "2026-12-06",
+    "pages": 6,
+    "lang": "en",
+    "pairId": "u4-wf-packet-e4-pdf",
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planos de obra",
+    "groupRu": "Рабочие планы"
+  },
+  {
+    "title": "e-4-es.pdf",
+    "titleEn": "Room Horizontal Outlets in 4\" Trim Band & Lath-and-Plaster Wall Access (Packet E-4 · 6 Pages; use R14 Part 1 for breaker numbers) · Spanish",
+    "titleEs": "Contactos Horizontales en Franja de 4\" y Acceso en Muros de Yeso (Paquete E-4; use R14 Parte 1 para pastillas) · español",
+    "titleRu": "Горизонтальные розетки в зазоре 4\" и проходка в штукатурке (Пакет E-4; автоматы по R14 ч. 1) · испанский",
+    "id": "u4-packet-e-4-es",
+    "path": "documents/electrical/packets/e-4-es.pdf",
+    "date": "2026-12-06",
+    "pages": 6,
+    "lang": "es",
+    "pairId": "u4-wf-packet-e4-pdf",
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planos de obra",
+    "groupRu": "Рабочие планы"
+  },
+  {
     "title": "2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_EN.pdf",
     "titleEn": "Bedroom moulding: tape-fit method · English",
     "titleEs": "Molduras de recámara: método con cinta · inglés",

@@ -27,15 +27,15 @@
     },
     {
       "done": false,
-      "en": "Hang 1/2\" Mold Guard drywall after Dec 7 delivery, prime all saw cuts twice, and install 18-stick 43\" 3-bay wainscot on 1/8\" shims",
-      "es": "Colocar tablaroca Mold Guard 1/2\" tras entrega del 7 dic, sellar cortes 2 veces y armar lambrín 43\" sobre calzas 1/8\"",
-      "ru": "Зашить влагостойкий ГКЛ 1/2\" после поставки 7 дек., дважды загрунтовать спилы и собрать панели 43\" на клиньях 1/8\""
+      "en": "Hang staged 1/2\" Mold Guard drywall, prime all saw cuts twice, and install 18-stick 43\" 3-bay wainscot on 1/8\" shims",
+      "es": "Colocar tablaroca Mold Guard 1/2\" en obra, sellar cortes 2 veces y armar lambrín 43\" sobre calzas 1/8\"",
+      "ru": "Зашить влагостойкий ГКЛ 1/2\", дважды загрунтовать спилы и собрать панели 43\" на клиньях 1/8\""
     },
     {
       "done": false,
-      "en": "Set 10\" toilet, pedestal sink, Arcadia trim, 34\" glass screen, surface cabinet B19, B20 sconces, and test V1/T1 GFCIs",
-      "es": "Instalar WC 10\", lavabo pedestal, maneral Arcadia, mampara 34\", botiquín B19, arbotantes B20 y probar GFCIs V1/T1",
-      "ru": "Установить унитаз 10\", раковину, смеситель Arcadia, шторку 34\", шкафчик B19, бра B20 и протестировать УЗО V1/T1"
+      "en": "Set 10\" toilet, pedestal sink, Arcadia trim, 34\" glass screen, surface medicine cabinet, vanity sconces, and test GFCIs",
+      "es": "Instalar WC 10\", lavabo pedestal, maneral Arcadia, mampara 34\", botiquín superficial, arbotantes y probar contactos GFCI",
+      "ru": "Установить унитаз 10\", раковину, смеситель Arcadia, шторку 34\", навесной шкафчик, бра и протестировать розетки GFCI"
     }
   ]
 }

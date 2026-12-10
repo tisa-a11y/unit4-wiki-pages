@@ -721,7 +721,7 @@
   function renderTopChrome() {
     const es = state.lang === "es";
     const isWikiPlans = /\/plans\//.test(window.location.pathname || "");
-    const backHref = isWikiPlans ? "../../#kitchen-oven-range" : "../../index.html#kitchen-oven-range";
+    const backHref = isWikiPlans ? "../../#kitchen" : "../../index.html#kitchen";
     const fpHref = (isWikiPlans ? "../kitchen-floor-plan/index.html" : "../floor-plan-pilot/index.html") + `?lang=${state.lang}`;
     const backEl = document.getElementById("u4gBackKitchen");
     const fpEl = document.getElementById("u4gFloorPlanLink");
@@ -3885,7 +3885,7 @@
     if (window.U4LiveAi) {
       window.U4LiveAi.init({
         planId: "kitchen-west-ks4",
-        room: "kitchen-oven-range",
+        room: "kitchen",
         titleEn: "Kitchen West Range & Hood Wall",
         titleEs: "Cocina: Muro de Estufa y Campana",
         titleRu: "Кухня: Западная стена плиты и вытяжки",

@@ -144,7 +144,7 @@
     {
       id: "kitchen-west-ks4",
       rel: "../kitchen-west-ks4/index.html",
-      roomHash: "kitchen-oven-range",
+      roomHash: "kitchen",
       roomEn: "Kitchen",
       roomEs: "Cocina",
       roomRu: "Кухня",

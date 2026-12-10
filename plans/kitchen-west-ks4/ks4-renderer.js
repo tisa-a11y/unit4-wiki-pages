@@ -2203,7 +2203,7 @@
     const mode = pin.mode || (pin.intent === 'ask_question' ? 'ask_question' : 'modify_plan');
     if (mode === 'ask_question') {
       try {
-        const qUrl = `${voiceOrigin}/api/unit4/knowledge?q=${encodeURIComponent(text)}&room=kitchen-oven-range`;
+        const qUrl = `${voiceOrigin}/api/unit4/knowledge?q=${encodeURIComponent(text)}&room=kitchen`;
         const res = await fetchJsonWithTimeout(qUrl, { method: 'GET' }, 4500);
         if (res.ok && res.data) {
           const answer = res.data.answer || res.data.summary || (Array.isArray(res.data.matches) && res.data.matches[0]?.snippet) || JSON.stringify(res.data).slice(0, 260);
@@ -4720,7 +4720,7 @@
     const fpTop = document.getElementById('link-full-floorplan-top');
     const fpMid = document.getElementById('link-full-floorplan');
     const langQ = `?lang=${currentLang}`;
-    const backHref = isWikiPlans ? '../../#kitchen-oven-range' : '../../index.html#kitchen-oven-range';
+    const backHref = isWikiPlans ? '../../#kitchen' : '../../index.html#kitchen';
     const fpHref = (isWikiPlans ? '../kitchen-floor-plan/index.html' : '../floor-plan-pilot/index.html') + langQ;
     if (backEl) backEl.href = backHref;
     if (fpTop) fpTop.href = fpHref;
