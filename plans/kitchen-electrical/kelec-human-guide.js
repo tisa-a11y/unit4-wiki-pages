@@ -25,11 +25,21 @@
       tx('breakers 2 and 3 swapped: 2 Counter #2 (south and west counters), 3 the fridge, its outlet 12″ up, flush. The range plugs in inside the right base; no outlet behind the range. Follow the Guided Plan while this page is redone.',
          'pastillas 2 y 3 intercambiadas: 2 Cubierta #2 (cubiertas sur y oeste), 3 el refrigerador, su caja a 12″ del piso, normal. La estufa se conecta dentro del gabinete derecho; sin contacto detrás de la estufa. Siga el Plan guiado mientras se rehace esta página.');
   }
+  /* Printing follows the screen (2026-12-09): the top bar's Print PDF opens this part's packet in the language on
+     screen (packets/g-N-en.pdf or -es.pdf; Russian has no edition, so English); the part's bottom links the whole
+     Guided PDF in the same language. Browser print (Cmd+P) prints the part itself: the shell shows the plan in print
+     only when the body carries data-print-human, and interactive.css hides the controls. */
+  function printTarget(){
+    const i=Math.max(0,KI.step||0),lg=lang==='es'?'es':'en',pair={en:'./packets/g-'+i+'-en.pdf',es:'./packets/g-'+i+'-es.pdf'};
+    if(window.U4PlanNav?.STATIC_PDF_MAP)window.U4PlanNav.STATIC_PDF_MAP['kitchen-electrical']=pair;
+    const a=document.getElementById('u4hPdfBtn');if(a)a.setAttribute('href',pair[lg]);
+  }
   function draw(){
     holdBar();
     KI.render(body,{data,lang});
     window.U4ZoomPan?.attach();window.U4PinDragger?.attach();
     window.U4PlanNav?.reportPlanContext(state());
+    printTarget();
   }
   function state(){return Object.assign(KI.context(),{revision:data.revision,liveSource:source,holds:B.guarded(data,lang)});}
   /* Live plan data after a Refresh: used only when it carries everything the drawings read. */
@@ -61,8 +71,9 @@
     const i=KI.find(params.get('step')||params.get('view')||fromHash());
     KI.step=i>=0?i:0;
     window.addEventListener('hashchange',()=>{const j=KI.find(fromHash());if(j>=0&&j!==KI.step)KI.go(j,false);});
-    KI.onStep(()=>{holdBar();window.U4ZoomPan?.attach();window.U4PinDragger?.attach();window.U4PlanNav?.reportPlanContext(state());});
-    if(window.U4PlanNav?.STATIC_PDF_MAP)window.U4PlanNav.STATIC_PDF_MAP['kitchen-electrical']={en:'./diy-en.pdf',es:'./diy-es.pdf'};
+    KI.onStep(()=>{holdBar();window.U4ZoomPan?.attach();window.U4PinDragger?.attach();window.U4PlanNav?.reportPlanContext(state());printTarget();});
+    document.body.setAttribute('data-print-human','1');
+    printTarget();
     window.U4PlanNav?.init({planId:'kitchen-electrical',headerEl:document.getElementById('u4hTopbar'),onLangChange:l=>{lang=l==='es'?'es':'en';draw();},onPlanData:model,autoHydrate:location.protocol!=='file:'});
     const navLang=window.U4PlanNav?.getLang?.();if(navLang)lang=navLang==='es'?'es':'en';
     window.U4LiveAi?.init({planId:'kitchen-electrical',room:'kitchen',titleEn:'Kitchen electrical',titleEs:'Instalación eléctrica de cocina',titleRu:'Электрика кухни',getContext:state});

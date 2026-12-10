@@ -38,20 +38,23 @@
 .ke-use { margin-top: 6px; }
 .ke-btn:focus-visible, .ke-opt:focus-visible, .ke-chip:focus-visible, .ke-tab:focus-visible, .ke-subbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-.ke-card { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 10px 12px; margin: 10px 0; }
+.ke-card { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); padding: 8px 12px; margin: 8px 0; }
 .ke-card > p { margin: 4px 0; }
 .ke-fig { margin: 8px 0 4px; }
 .ke-fig figcaption { font-size: 12.5px; color: #5d686d; margin-top: 4px; }
 .ke-svg { touch-action: pan-y pinch-zoom; }
-.ke-svg .ke-t { font-family: var(--sans); font-size: 17px; fill: #1d2326; }
-.ke-svg .ke-small { font-size: 15px; fill: #3d474b; }
-.ke-svg .ke-num { font-family: var(--mono); font-size: 13px; font-weight: 700; }
+.ke-svg .ke-t { font-family: var(--sans); font-size: 21px; fill: #1d2326; }
+/* A paper-coloured halo keeps a label readable where it crosses a line. */
+.ke-svg text { paint-order: stroke; stroke: #fffefa; stroke-width: 4px; stroke-linejoin: round; }
+.ke-svg .ke-on, .ke-svg .ke-glyph { stroke: none; }
+.ke-svg .ke-small { font-size: 19px; fill: #3d474b; }
+.ke-svg .ke-num { font-family: var(--mono); font-size: 19px; font-weight: 700; }
 .ke-svg .ke-on { fill: #ffffff; }
-.ke-svg .ke-boxlab { font-size: 15px; font-weight: 600; }
+.ke-svg .ke-boxlab { font-size: 19px; font-weight: 600; }
 .ke-svg .ke-bad { fill: #a8281c; }
 .ke-svg .ke-pipe { fill: #8a4700; }
-.ke-svg .datum { font-size: 19px; font-weight: 700; fill: #1f5f7a; }
-.ke-svg .ke-jumplab { font-size: 17px; font-weight: 700; fill: #1f5f7a; text-decoration: underline; }
+.ke-svg .datum { font-size: 22px; font-weight: 700; fill: #1f5f7a; }
+.ke-svg .ke-jumplab { font-size: 20px; font-weight: 700; fill: #1f5f7a; text-decoration: underline; }
 .ke-svg .ke-count { font-weight: 700; fill: #2f6b3f; }
 .ke-svg .ke-glyph { font-size: 16px; font-weight: 700; pointer-events: none; }
 .ke-svg .u4-svg-clickable { cursor: pointer; }
@@ -59,9 +62,9 @@
 .ke-svg .ke-handle:active { cursor: grabbing; }
 .ke-svg [role="button"]:focus-visible, .ke-svg .ke-handle:focus-visible { outline: 3px solid #1f5f7a; }
 
-.ke-slider { margin: 8px 0 4px; padding-top: 4px; border-top: 1px dashed var(--line); }
+.ke-slider { margin: 6px 0 2px; padding-top: 4px; border-top: 1px dashed var(--line); }
 .ke-slider:first-of-type { border-top: 0; }
-.ke-label { display: block; font-size: 14px; font-weight: 600; color: var(--fg); margin: 4px 0 2px; }
+.ke-label { display: block; font-size: 15px; font-weight: 700; color: var(--fg); margin: 2px 0 0; }
 .ke-ctl-row { display: flex; align-items: center; gap: 8px; }
 .ke-range { flex: 1 1 auto; min-width: 0; height: 44px; accent-color: var(--accent); }
 .ke-slider:not(.is-set) .ke-range { opacity: 0.45; }
@@ -112,7 +115,7 @@ html[data-theme="dark"] .ke-hold { background: #3a1d1a; }
 .ke-card .ke-more { margin: 8px 0 0; }
 .ke-app { border-top: 1px solid var(--line); padding: 8px 0; font-size: 14.5px; color: var(--fg); }
 .ke-app-sets { color: var(--muted); font-size: 14px; }
-.ke-app-man a, .ke-links a, .ke-more a { display: inline-flex; min-height: 44px; align-items: center; }
+.ke-app-man a, .ke-links a, .ke-more a, .ke-models a { display: inline-flex; min-height: 44px; align-items: center; }
 .ke-links { margin: 10px 0; }
 .ke-set { margin: 2px 0 4px; }
 .ke-h { margin-top: 12px; }
@@ -121,9 +124,70 @@ html[data-theme="dark"] .ke-hold { background: #3a1d1a; }
   .ke-owner-opts { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .ke-spaces { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media print { .ke-handles, .ke-chips, .ke-subnav, .ke-tabs { display: none; } }
-.ke-fig { max-width: 860px; margin-left: auto; margin-right: auto; }
-.ke-fig[data-wall="west"], .ke-fig[data-wall="panel"], .ke-fig[data-wall="stud"] { max-width: 560px; }
+.ke-fig { max-width: 720px; margin-left: auto; margin-right: auto; }
+.ke-fig[data-wall="west"], .ke-fig[data-wall="attic"] { max-width: 560px; }
+.ke-fig[data-wall="plan"], .ke-fig[data-wall="ceiling"] { max-width: 640px; }
+.ke-card .ke-fig[data-wall="corner"] { max-width: 300px; }
+
+/* The part's field cards: the allowed range as one line, then the slider and the number box. */
+.ke-range-line { margin: 2px 0 0; font-size: 14.5px; color: var(--fg); }
+.ke-out:empty, .ke-status:empty { display: none; }
+/* An open choice as one line, linked to the Guided Plan. */
+.ke-decide { border-left: 4px solid var(--open); background: var(--panel); border-radius: 0 8px 8px 0; padding: 4px 10px; margin: 10px 0; font-size: 15px; color: var(--fg); }
+.ke-decide a { display: inline-flex; align-items: center; min-height: 44px; }
+.ke-tick-text p { margin: 0 0 3px; }
+.ke-wallcheck h3 { margin-top: 12px; }
+.ke-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
+/* Previous part / Next part at the bottom of every part. */
+.ke-prevnext { display: flex; justify-content: space-between; gap: 8px; margin: 14px 0 0; }
+.ke-prevnext .ke-btn { flex: 1 1 0; min-height: 48px; font-weight: 600; }
+.ke-prevnext .ke-next { text-align: right; }
+/* Room under the last block (the hold and update lines sit below the part) for the floating Ask AI and pin buttons. */
+.u4h-main { padding-bottom: 170px; }
+#u4hBody { padding-bottom: 0 !important; }
+
+/* The Dining Subpanel widget: a one-line strip that folds it, the panel from the dining room, one chip per breaker,
+   and one line for the selected breaker. Selected: orange in the drawings, the chip filled with an orange edge. */
+.ke-pw { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); margin: 8px 0; max-width: 620px; }
+.ke-pw-strip { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--fg); font: 600 15px var(--sans); text-align: left; cursor: pointer; }
+.ke-pw-strip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ke-pw-sel { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-left: 4px solid #e8742f; padding-left: 8px; }
+.ke-pw-chev { margin-left: auto; color: var(--muted); }
+.ke-pw-body { padding: 0 10px 10px; }
+.ke-pw-body[hidden] { display: none; }
+.ke-pw-grid { display: grid; grid-template-columns: minmax(0, 58%) minmax(0, 1fr); gap: 10px; align-items: start; }
+.ke-pw.is-many .ke-pw-grid { grid-template-columns: minmax(0, 62%); justify-content: center; }
+.ke-pw-art { margin: 0; background: #fffefa; border: 1px solid #d5dcd9; border-radius: 6px; padding: 4px 2px 2px; }
+.ke-pw-art figcaption { font-size: 12.5px; color: #5d686d; text-align: center; margin: 0 0 2px; }
+.ke-pw-chips { flex-direction: column; flex-wrap: nowrap; margin: 0; }
+.ke-pw.is-many .ke-pw-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-column: 1 / -1; }
+@media (min-width: 700px) { .ke-pw.is-many .ke-pw-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ke-pw-chips .ke-chip { display: flex; gap: 6px; align-items: center; width: 100%; padding: 4px 8px; line-height: 1.2; }
+.ke-pw-chips .ke-chip-n { font-size: 16px; }
+.ke-chip-t { font-size: 14px; }
+.ke-chip[aria-pressed="true"] { box-shadow: inset 6px 0 0 #e8742f; }
+.ke-pw-line { margin: 8px 0 0; }
+.ke-pw-line p { margin: 2px 0; font-size: 14.5px; color: var(--fg); }
+.ke-pw-line .ke-muted { font-size: 13.5px; }
+.ke-svg .ke-pwn { font-family: var(--mono); font-size: 13.5px; font-weight: 700; fill: #1d2326; stroke: none; }
+.ke-svg .ke-pwn-off { fill: #8b9693; font-weight: 500; }
+.ke-svg .ke-pwn.ke-on { fill: #ffffff; }
+@media (min-width: 700px) { .ke-pw-art { max-width: 300px; } }
+.ke-svg .ke-pwl { font-family: var(--sans); font-size: 15px; font-weight: 700; fill: #1d2326; }
+.ke-svg .ke-pwl-on { fill: #c2410c; }
+
+/* Print follows the screen: the current part, in the language on screen, without controls. */
+@media print {
+  .u4h-tab-nav-shell, .ke-tabs, .ke-pw-strip, .ke-pw-chips, .ke-handles, .ke-bottom, .ke-prevnext, .ke-links, .ke-btn,
+  .ke-range, .ke-opt[aria-pressed="false"], .ke-p1check [data-reset-ticks] { display: none !important; }
+  .ke-pw-body[hidden] { display: block !important; }
+  .ke-pw-grid { grid-template-columns: 260px 1fr; }
+  .u4h-main { padding-bottom: 0; }
+  .ke-num-in { border: 0; }
+  .ke-opt[aria-pressed="true"] { background: none; color: inherit; border: 0; padding: 0; min-height: 0; }
+  .ke-fig, .ke-card, .ke-pw { break-inside: avoid; }
+}
 /* Cable jacket badges, as the printed editions show them. */
 .u4-wire-pill { display: inline-block; padding: 1px 7px; border-radius: 9px; border: 1px solid #6d6a4f; font-weight: 650; font-size: .92em; white-space: nowrap; color: #1d2a28; }
 .u4-wire-pill.wire-yellow { background: #f6d84a; }
