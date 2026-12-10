@@ -131,12 +131,14 @@ html[data-theme="dark"] .ke-hold { background: #3a1d1a; }
 
 /* The part's field cards: the allowed range as one line, then the slider and the number box. */
 .ke-range-line { margin: 2px 0 0; font-size: 14.5px; color: var(--fg); }
+.ke-range-line .ke-start { margin-left: 10px; color: var(--muted); white-space: nowrap; }
+.ke-svg .ke-pwcap { font-size: 15px; fill: #5c6663; }
 .ke-out:empty, .ke-status:empty { display: none; }
 /* An open choice as one line, linked to the Guided Plan. */
 .ke-decide { border-left: 4px solid var(--open); background: var(--panel); border-radius: 0 8px 8px 0; padding: 4px 10px; margin: 10px 0; font-size: 15px; color: var(--fg); }
 .ke-decide a { display: inline-flex; align-items: center; min-height: 44px; }
 .ke-tick-text p { margin: 0 0 3px; }
-.ke-wallcheck h3 { margin-top: 12px; }
+.ke-wallcheck h2 { margin: 16px 0 4px; font-size: 18px; }
 .ke-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
 /* Previous part / Next part at the bottom of every part. */
 .ke-prevnext { display: flex; justify-content: space-between; gap: 8px; margin: 14px 0 0; }
@@ -192,3 +194,6 @@ html[data-theme="dark"] .ke-hold { background: #3a1d1a; }
 .u4-wire-pill { display: inline-block; padding: 1px 7px; border-radius: 9px; border: 1px solid #6d6a4f; font-weight: 650; font-size: .92em; white-space: nowrap; color: #1d2a28; }
 .u4-wire-pill.wire-yellow { background: #f6d84a; }
 .u4-wire-pill.wire-white { background: #ffffff; border-color: #55706b; }
+/* Part 6: the every-wall ticks fold under one full-width line (a 44 px target). */
+.ke-every > summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 16px; }
+.ke-opt { min-width: 64px; justify-content: center; }

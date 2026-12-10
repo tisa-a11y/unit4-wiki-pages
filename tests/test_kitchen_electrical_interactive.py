@@ -228,24 +228,31 @@ class InteractivePlanBrowserTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(any("apart" in t for t in lines), lines)
 
     async def test_gap_check_flags_a_box_over_20_above_the_counter(self):
-        await self.open("fridge")
+        # The six counter outlets share one height, set once on Part 0 (2026-12-09 audit); Part 2's counter check uses it.
+        await self.open("start")
         await self.set_number("counterH", 21)
-        res = await self.page.evaluate("""() => ({
-            status: document.querySelector('[data-status="counterH"]').textContent,
-            check: [...document.querySelectorAll('[data-counter-check] .ke-line.is-bad')].map(l => l.textContent).join(' | ')
-        })""")
-        self.assertIn("Code: no box more than 20″ above the counter.", res["status"])
-        self.assertIn("Code: no box more than 20″ above the counter.", res["check"])
+        status = await self.page.evaluate("() => document.querySelector('[data-status=\"counterH\"]').textContent")
+        self.assertIn("Code: no box more than 20″ above the counter.", status)
+        for _ in range(2):
+            await self.page.click("#u4hBody .ke-next")
+        await self.page.wait_for_selector("[data-counter-check]")
+        check = await self.page.evaluate("() => [...document.querySelectorAll('[data-counter-check] .ke-line.is-bad')].map(l => l.textContent).join(' | ')")
+        self.assertIn("Code: no box more than 20″ above the counter.", check)
 
     async def test_corner_stop_card_and_owner_choice_stay_unselected_until_tapped(self):
+        # Part 3 is one scroll with the corner question first; open owner choices are one linked line, never buttons.
         await self.open("south")
-        await self.page.click('[data-wtab="3.2"]')
+        first = await self.page.evaluate("() => document.querySelector('#u4hBody .ke-part [data-choice]').dataset.choice")
+        self.assertEqual(first, "corner")
         await self.page.click('[data-choice="corner"][data-val="no"]')
         hold = await self.page.evaluate("() => (document.querySelector('.ke-hold') || {}).textContent || ''")
         self.assertIn("Stop and tell the owner", hold)
-        await self.page.click('[data-wtab="3.3"]')
-        pressed = await self.page.evaluate("() => document.querySelectorAll('.ke-owner-opt[aria-pressed=\"true\"]').length")
-        self.assertEqual(pressed, 0)
+        res = await self.page.evaluate("""() => ({
+            pressed: document.querySelectorAll('.ke-owner-opt[aria-pressed="true"], .ke-decide [aria-pressed="true"]').length,
+            open: [...document.querySelectorAll('.ke-decide a')].map(a => a.textContent)
+        })""")
+        self.assertEqual(res["pressed"], 0)
+        self.assertEqual(res["open"], ["Disposal", "Dishwasher model"])
 
     async def test_screen_text_has_no_ids_jargon_or_how_to(self):
         failures = []

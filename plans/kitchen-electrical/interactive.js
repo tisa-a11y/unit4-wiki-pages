@@ -571,7 +571,8 @@
     s+=Ln(xb+5,y0-30,X(P.studs[1][1])+4,y0-30,sb==='dim'?GREY:sb==='part'?PAPER.run:SEL,' stroke-width="1.2"')+T(X(P.studs[1][1])+6,y0-26,'2B 6 7','ke-t ke-pwl'+(sb==='sel'?' ke-pwl-on':''),'start');
     /* bottom: 1, 2A, 3, 4, 5 down the panel bay */
     P.bottom.forEach(([c,v],i)=>{const e=st([c]),y=yb+(i%2?54:38);s+=line(X(v),yb,yb+22,e)+(i%2?Ln(X(v),yb+22,X(v),y-13,'#b3bcb9',' stroke-width="1"'):'')+arrow(X(v),yb+22,false,e)+T(X(v),y,c,'ke-t ke-pwl'+(e==='sel'?' ke-pwl-on':''));});
-    const vw=X(P.studs[1][1])+52,vh=yb+62;
+    const vw=X(P.studs[1][1])+52,vh=yb+86;
+    s+=T(vw/2,vh-8,L().fromDining,'ke-t ke-pwcap');
     return '<svg class="ke-svg ke-pw-svg" viewBox="0 0 '+r1(vw)+' '+r1(vh)+'" role="img" aria-label="'+esc(L().pw+', '+L().fromDining)+'">'+s+'</svg>';
   }
   /* ---------- Part 1.2: the row of boxes above the panel, from the dining room, 11 units per inch both ways ----------
@@ -698,8 +699,9 @@
     if(part==='range'){
       for(const [k,pc] of [['W1',{from:0,to:18}],['W2',{from:48,to:66.25}]]){
         const res=C.coverage(pc,[{name:boxName(k),at:eff(k)}]);
-        out.push({ok:res.ok,text:boxName(k)+': '+C.reason(S.lang,res.v.gaps.length?{code:'gap',v:res.v}:res)});
+        out.push({ok:res.ok,text:boxName(k)+': '+C.reason(S.lang,res.v.gaps.length?{code:'gap',v:res.v}:res),plain:C.reason(S.lang,res)});
       }
+      if(out.every(o=>o.ok))out.splice(0,out.length,{ok:true,text:out[0].plain});
     }else{
       const res=C.coverage({from:-54,to:72},counterOutlets('L'));
       if(res.v.spread.length)out.push(why({code:'spread',ok:false,v:res.v}));
@@ -725,7 +727,7 @@
   function rangeLine(k){
     const s=SL[k],l=L();
     const w=s.words?l[s.words]:s.kind==='along'?(s.wall==='west'?l.fromStep:l.fromCorner):s.kind==='over'?l.aboveCounter:l.aboveFloor;
-    return inch(s.min)+' – '+inch(s.max)+' '+w+' · '+l.startAt+' '+inch(s.start);
+    return [inch(s.min)+'–'+inch(s.max)+' '+w,l.startAt+' '+inch(s.start)];
   }
   /* Heights: above the counter first for counter outlets, then above the finished floor, then from the bare subfloor. */
   function heightWords(z,over){
@@ -758,7 +760,7 @@
     const s=SL[k],l=L(),set=isSet(k),v=set?S.v[k]:s.start,st=statusOf(k);
     const id='ke-in-'+k.replace(/[^a-z0-9]/gi,''),name=quickName(k);
     return '<div class="ke-slider'+(set?' is-set':'')+'" data-slider="'+k+'" data-set="'+(set?1:0)+'">'+
-      '<label class="ke-label" for="'+id+'">'+esc(name)+'</label><p class="ke-range-line">'+esc(rangeLine(k))+'</p>'+
+      '<label class="ke-label" for="'+id+'">'+esc(name)+'</label><p class="ke-range-line">'+esc(rangeLine(k)[0])+' <span class="ke-start">'+esc(rangeLine(k)[1])+'</span></p>'+
       '<div class="ke-ctl-row"><input type="range" id="'+id+'" class="ke-range" data-key="'+k+'" min="'+s.lo+'" max="'+s.hi+'" step="0.25" value="'+v+'" aria-valuetext="'+esc(set?inch(v):l.notSet)+'">'+
       '<input type="number" class="ke-num-in" data-key="'+k+'" min="'+s.lo+'" max="'+s.hi+'" step="0.25" inputmode="decimal" value="'+(set?v:'')+'" aria-label="'+esc(name+' ('+l.inches+')')+'"><span class="ke-unit">″</span></div>'+
       '<output class="ke-out" data-out="'+k+'">'+esc(readout(k))+'</output>'+
@@ -803,7 +805,7 @@
       '<span class="ke-pw-chev" aria-hidden="true">'+(pwOpen?'▴':'▾')+'</span></button>';
     const chipsHtml='<div class="ke-chips ke-pw-chips" role="group" aria-label="'+esc(l.pw)+'">'+list.map(n=>'<button type="button" class="ke-chip" data-circuit="'+n+'" aria-pressed="'+(sel===n)+'"><span class="ke-chip-n">'+esc(n)+'</span> <span class="ke-chip-t">'+esc(shortName(n))+'</span></button>').join('')+'</div>';
     return '<section class="ke-pw'+(list.length>3?' is-many':'')+'" data-panel-widget aria-label="'+esc(l.pw)+'">'+strip+
-      '<div class="ke-pw-body" id="ke-pw-body"'+(pwOpen?'':' hidden')+'><div class="ke-pw-grid"><figure class="ke-pw-art">'+pwSvg(list)+'<figcaption>'+esc(l.fromDining)+'</figcaption></figure>'+chipsHtml+'</div>'+
+      '<div class="ke-pw-body" id="ke-pw-body"'+(pwOpen?'':' hidden')+'><div class="ke-pw-grid"><figure class="ke-pw-art">'+pwSvg(list)+'</figure>'+chipsHtml+'</div>'+
       pwLine(sel)+'</div></section>';
   }
   function pwLine(c){
@@ -956,7 +958,7 @@
      their boxes above the panel, then the check before Part 2, kept on this device. */
   function partPanel(){
     const l=L(),p=PARTS[1],b=blk('g-go1-panel',1),a=atticArt();
-    let s=head(1,Wd('g-go1-panel').intro);
+    let s=head(1,Wd('g-go1-panel').intro.split(/:\s*/)[0].replace(/[.:]?$/,'.'));
     s+=widget(p.circuits)+holdCard(l.partHold.panel,'data-crew-slot="guard"');
     s+='<div class="ke-card" data-crew-slot="actions"><h3>'+esc(b.h)+'</h3>'+prose(lines(b.text)[0])+'</div>';
     s+='<figure class="u4h-svg-wrap ke-fig" data-wall="attic"><svg class="ke-svg" viewBox="0 0 '+r1(a.W)+' '+r1(a.H)+'" role="img" aria-label="'+esc(l.atticFig)+'"><g class="ke-art">'+a.s+'</g><g class="ke-handles"></g></svg><figcaption>'+esc(l.atticCap)+'</figcaption></figure>';
@@ -985,7 +987,7 @@
     if(S.choice.corner==='no')s+=holdCard((Wd('g-go3-corner').notes[0]||{}).text||l.cornerNo,'data-crew-slot="guard"');
     s+=figure(F,southArt(F),southHandles(F),wallTitle('south'),'south')+widget(p.circuits)+boxSheet();
     s+=fieldCard(['row'])+fieldCard(['S1','S2','DW-GD','DW-GD:h']);
-    s+=counterCheck('south')+'<h3 class="ke-h">'+esc(blk('g-go3-plan',1).h)+'</h3>'+ticks(blk('g-go3-plan',1).list,'drill');
+    s+=counterCheck('south')+'<h3 class="ke-h">'+esc(blk('g-go3-plan',1).h)+'</h3>'+ticks(blk('g-go3-plan',1).list.map(x=>x.split(/(?<=\.)\s+/)[0]),'drill');
     s+=openNames(['Disposal','Dishwasher model']);
     return s+bottom('south');
   }
@@ -995,8 +997,8 @@
     s+=figure(F,westArt(F),westHandles(F),wallTitle('west'),'west')+widget(p.circuits)+boxSheet();
     s+='<div data-crew-slot="actions">'+fieldCard(['W1','W2','RG-CAB','RG-CAB:h'])+fieldCard(['cutB'])+'</div>'+counterCheck('range');
     /* What is fixed on this wall, without the later range wiring note. */
-    s+='<div class="ke-card ke-fixed" data-crew-slot="guard"><h3>'+esc(l.fixed)+'</h3>'+ul(b.list.map(x=>x.split(/(?<=\.)\s+/).filter(t=>!/THHN/.test(t)).join(' ')))+'</div>';
-    s+=openLine('Outlet on the step wall')+openLine('Range protection','ownerTitle');
+    s+='<div class="ke-card ke-fixed" data-crew-slot="guard"><h3>'+esc(l.fixed)+'</h3>'+ul(b.list.map(x=>x.split(/(?<=\.)\s+/).filter(t=>!/THHN/.test(t)).join(' ').replace(/\s*\([^)]*\)/g,'')))+'</div>';
+    s+=openLine('Outlet on the step wall')+openNames(['Range protection']);
     return s+bottom('range');
   }
   /* Part 5: the four light boxes on the plan, each with its allowed zone; drag or type the three that move. */
@@ -1016,18 +1018,19 @@
   /* Part 6: the walk before the walls close, every tick on the page. */
   function partClose(){
     const l=L();
-    let s=head(6,Wd('g-go6-check').intro)+widget(PARTS[6].circuits);
+    let s=head(6,'')+widget(PARTS[6].circuits);
     const b0=blk('g-go6-check',0),b1=blk('g-go6-check',1),cnt=closeCounts();
     const setLine=i=>{const keys={1:['E1','E2','REF-1'],2:['S1','S2','DW-GD'],3:['W1','W2','RG-CAB']}[i]||[];
       const vals=keys.filter(isBoxSet).map(k=>boxName(k)+': '+inch(boxS(k))+', '+(COUNTER_BOXES.includes(k)?inch(eff('counterH'))+' '+l.aboveCounter:inch(boxH(k))+' '+l.aboveFloor));
       return vals.length?'<p class="ke-muted ke-set">'+esc(l.setHere+' · '+vals.join('; '))+'</p>':'';};
-    s+='<h2>'+esc(b0.h)+'</h2><div data-crew-slot="check">'+b0.list.map((it,i)=>{
+    s+='<div data-crew-slot="check" aria-label="'+esc(b0.h)+'">'+b0.list.map((it,i)=>{
       const m=noBox(it).match(/^([^:]+):\s*(.*)$/),title=m?m[1]:'',rest=m?m[2]:noBox(it);
       const subs=items([rest]);
-      return '<div class="ke-wallcheck"><h3>'+esc(title)+' <span class="ke-badge" data-count="'+i+'">'+esc(l.closeCount(cnt[i][0],cnt[i][1]))+'</span></h3>'+setLine(i)+
+      return '<div class="ke-wallcheck"><h2>'+esc(title)+' <span class="ke-badge" data-count="'+i+'">'+esc(l.closeCount(cnt[i][0],cnt[i][1]))+'</span></h2>'+setLine(i)+
         '<ul class="ke-ticks">'+subs.map((x,j)=>{const id='close-'+i+'-'+j;return '<li><label><input type="checkbox" data-tick="'+id+'"'+(checks[id]?' checked':'')+'> <span>'+esc(x.charAt(0).toUpperCase()+x.slice(1))+'</span></label></li>';}).join('')+'</ul></div>';
     }).join('')+'</div>';
-    s+='<h2>'+esc(b1.h)+'</h2>'+ticks(b1.list,'every');
+    const ev=b1.list.filter((_,i)=>checks['every-'+i]).length;
+    s+='<details class="ke-card ke-every"><summary><b>'+esc(b1.h)+'</b> <span class="ke-badge" data-every-count>'+ev+'/'+b1.list.length+'</span></summary>'+ticks(b1.list,'every')+'</details>';
     s+='<div data-crew-slot="guard">'+prose(blk('g-go6-check',2).text,'ke-hold-text')+'</div>';
     return s+bottom('close');
   }
@@ -1049,7 +1052,7 @@
   const MODEL_BRAND=['Viking','Zephyr','Haier','','InSinkErator','Eaton','Leviton'];
   function partDecisions(){
     const l=L(),b0=blk('g-go8-models',0),m=Wd('g-go8-models'),t=m.tables[0]||{rows:[]};
-    let s=head(8,m.intro);
+    let s=head(8,m.intro.split(/(?<=\.)\s+/)[0]);
     s+='<h2>'+esc(b0.h)+'</h2><ul class="ke-list" data-crew-slot="actions">'+b0.list.map(x=>'<li>'+esc(noBox(x))+'</li>').join('')+'</ul>';
     const keys=Object.keys(SL).filter(isSet);
     s+='<div class="ke-card" data-crew-slot="check"><h3>'+esc(l.valuesTitle)+'</h3>'+(keys.length?'<div class="ke-table-wrap"><table class="ke-table"><tbody>'+keys.map(k=>'<tr><th scope="row">'+esc(quickName(k))+'</th><td>'+esc(readout(k))+'</td></tr>').join('')+'</tbody></table></div>':'<p class="ke-muted">'+esc(l.noValues)+'</p>')+'</div>';
@@ -1172,7 +1175,8 @@
     /* Ticks stay on this device; Part 1's count and its Clear button follow them. */
     host.querySelectorAll('[data-tick]').forEach(c=>c.addEventListener('change',()=>{checks[c.dataset.tick]=c.checked;saveChecks();
       if(/^p1-/.test(c.dataset.tick)){const n=L().p1Ticks.filter((_,i)=>checks['p1-'+i]).length,bd=host.querySelector('[data-p1count]'),rb=host.querySelector('[data-reset-ticks="p1-"]');if(bd)bd.textContent=n+'/'+L().p1Ticks.length;if(rb)rb.hidden=!n;}
-      if(PARTS[S.step].id==='close'){const cnt=closeCounts();host.querySelectorAll('[data-count]').forEach(bd=>{const i=bd.dataset.count;bd.textContent=L().closeCount(cnt[i][0],cnt[i][1]);});}}));
+      if(PARTS[S.step].id==='close'){const cnt=closeCounts();host.querySelectorAll('[data-count]').forEach(bd=>{const i=bd.dataset.count;bd.textContent=L().closeCount(cnt[i][0],cnt[i][1]);});
+        const b1=blk('g-go6-check',1).list,ev=host.querySelector('[data-every-count]');if(ev)ev.textContent=b1.filter((_,i)=>checks['every-'+i]).length+'/'+b1.length;}}));
     host.querySelectorAll('[data-reset-ticks]').forEach(b=>b.addEventListener('click',()=>{const pre=b.dataset.resetTicks;for(const k of Object.keys(checks))if(k.indexOf(pre)===0)delete checks[k];saveChecks();rerender();}));
     host.querySelectorAll('[data-pw-toggle]').forEach(b=>b.addEventListener('click',()=>{pwOpen=!pwOpen;try{localStorage.setItem('ke-pw-open',pwOpen?'1':'0');}catch(_){}
       const body=host.querySelector('#ke-pw-body');if(body)body.hidden=!pwOpen;b.setAttribute('aria-expanded',String(pwOpen));const ch=b.querySelector('.ke-pw-chev');if(ch)ch.textContent=pwOpen?'▴':'▾';}));
