@@ -1228,7 +1228,7 @@
         (idx < total - 1
           ? '<button type="button" class="u4h-btn is-primary u4h-next-big u4h-pager-btn is-next" data-step-idx="' + (idx + 1) + '">' + esc(t("Done — Next: Step " + (idx + 2) + " →", "Listo — Siguiente: Paso " + (idx + 2) + " →", "Далее: Шаг " + (idx + 2) + " →")) + '</button>'
           : '<button type="button" class="u4h-btn is-primary u4h-next-big u4h-pager-btn is-next" data-step-idx="0">' + esc(t("Back to Step 1 ↺", "Volver al Paso 1 ↺", "К Шагу 1 ↺")) + '</button>') +
-        '<button type="button" class="u4h-btn u4h-pager-btn is-print-step" data-print-step="1">🖨 ' + esc(t("Print Step", "Imprimir Paso", "Печать шага")) + '</button>' +
+        '<button type="button" class="u4h-btn u4h-pager-btn is-print-step" data-print-step="1">🖨 ' + esc(t("Print", "Imprimir", "Печать")) + '</button>' +
       '</div>';
     }
     html += '</section>';
@@ -1279,7 +1279,7 @@
         '<summary>' + esc(t("Options & PDFs ▾", "Opciones y PDFs ▾", "Опции и PDF ▾")) + '</summary>' +
         '<div class="u4h-quiet-opts-body">' +
           '<button type="button" id="u4hRefreshBtn" class="u4h-pill" data-u4-refresh="1" title="?live_refresh=1">↻ ' + esc(t("Refresh Live Data", "Actualizar Datos", "Обновить")) + '</button>' +
-          '<button type="button" class="u4h-pill" data-print-step="1">🖨 ' + esc(t("Print This Step", "Imprimir Este Paso", "Печать шага")) + '</button>' +
+          '<button type="button" class="u4h-pill" data-print-step="1">🖨 ' + esc(t("Print", "Imprimir", "Печать")) + '</button>' +
           '<button type="button" class="u4h-pill' + (state.huddle ? " is-active" : "") + '" data-huddle="1">EN + ES</button>' +
           '<button type="button" class="u4h-pill' + (state.showAll ? " is-active" : "") + '" data-show-all="1">' + esc(state.showAll ? t("1 Step at a Time", "1 Paso a la Vez", "По 1 шагу") : t("Show All 5 Steps", "Ver los 5 Pasos", "Все 5 шагов")) + '</button>' +
           '<a class="u4h-btn is-primary" href="./guided-en.pdf" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.8rem;">' + esc(t("⬇ Guided Plan PDF", "⬇ PDF Guía", "⬇ Пошаговый PDF")) + '</a>' +
