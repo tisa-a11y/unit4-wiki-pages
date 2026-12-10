@@ -1,0 +1,157 @@
+{
+  "plan_slug": "kitchen-hood-exhaust",
+  "revision": "R1",
+  "issue_date_human": "December 9, 2026",
+  "status": "Staged for review",
+  "address": "1231 11th Avenue Unit 4, San Francisco, CA",
+  "room": "Kitchen — West Range Wall (Hood Exhaust Exit)",
+  "appliances": {
+    "hood": {
+      "name": "Range Hood",
+      "model": "Zephyr Savona ZSA-E30AS",
+      "width_in": "29-7/8\"",
+      "nominal_width_in": "30\"",
+      "depth_in": "19-7/16\"",
+      "canopy_height_in": "10-3/4\"",
+      "chimney_width_in": "8-5/8\"",
+      "chimney_depth_in": "7-1/2\"",
+      "stock_cover_reach_aff_in": "110\" to 117\"",
+      "airflow_cfm": 685,
+      "outlet_in": "6\" round vertical top outlet only",
+      "power": "120 V, 60 Hz, 415 W max, hardwired on Dining Subpanel circuit 7 (15 A AFCI with breaker handle lock, white 14/2 cable)",
+      "install_manual_rel": "../../documents/manuals/Zephyr-ZSA-E30AS-Installation-Manual.pdf",
+      "spec_sheet_rel": "../../documents/manuals/Zephyr-ZSA-E30AS-Spec-Sheet.pdf"
+    },
+    "range": {
+      "name": "Gas Range",
+      "model": "Viking VGCC5304BSS",
+      "width_in": "30\"",
+      "cooktop_aff_in": "36\"",
+      "hood_clearance_above_cooktop_in": "30\" to 36\"",
+      "hood_bottom_aff_range_in": "66\" to 72\"",
+      "hood_bottom_planned_aff_in": "67\"",
+      "hood_bottom_planned_subfloor_in": "67-3/4\"",
+      "rear_trim": "1\" low island trim (full-height 1/2\" HardieBacker and tile on wall behind range)",
+      "install_manual_rel": "../../documents/manuals/Viking-VGCC5304BSS-Installation-Manual.pdf"
+    }
+  },
+  "geometry": {
+    "wall_orientation": "Facing west inside the kitchen: South step corner is 0\" on your left, North wall corner is 66-1/4\" on your right.",
+    "wall_width_in": "66-1/4\"",
+    "base_run_in": "18\" south base + 30\" range bay + 18\" north base (1/4\" scribe allowance; verify wall span in field)",
+    "hood_centerline_from_south_in": "33\"",
+    "floor_buildup_provisional_in": "3/4\"",
+    "kitchen_ceiling_aff_in": "121-1/2\"",
+    "kitchen_ceiling_subfloor_in": "122-1/4\"",
+    "hood_collar_aff_at_67_in": "77-3/4\"",
+    "hood_collar_aff_at_72_in": "82-3/4\"",
+    "kitchen_pipe_rise_at_67_in": "43-3/4\"",
+    "kitchen_pipe_rise_at_72_in": "38-3/4\"",
+    "ceiling_framing_depth_in": "9\" nominal (8\" to 10\", verify joist depth in field)",
+    "recorded_attic_clear_height_in": "66\"",
+    "recorded_attic_clear_height_ft_in": "5 ft 6 in",
+    "roof_framing_and_curb_in": "12\" nominal (10\" to 14\" roof rafters, deck, and flashing collar; verify in field)",
+    "total_straight_pipe_in": "130-3/4\" nominal (123\" to 135\" range across 66\" to 72\" hood mounting height)",
+    "total_straight_pipe_ft": "10-1/4 ft to 11-1/4 ft",
+    "elbows_count": "None (straight vertical pipe straight up through the roof)",
+    "zephyr_equivalent_length_ft": "41 equivalent ft (11 ft straight pipe + 30 ft roof cap, within 100 equivalent ft maker limit)",
+    "hd1_box": {
+      "type": "Flush 1-gang 2\" x 3\" metal box set 1\" proud of studs for 1/2\" HardieBacker and tile",
+      "height_aff_in": "83\" to 86\"",
+      "height_subfloor_in": "83-3/4\" to 86-3/4\"",
+      "station_from_south_in": "35-1/4\" (offset 2-1/4\" north of 33\" centerline, hidden 11/16\" inside 8-5/8\" cover)",
+      "field_state": "Reported installed; verify exact position and 1\" tile ring clearance against the 6\" pipe before closing wall"
+    },
+    "ceiling_hole": {
+      "size_in": "6\" opening (check clearance ring)",
+      "field_state": "Reported drilled; check center alignment directly over the 33\" hood collar before running pipe. Do not cut a second ceiling hole."
+    }
+  },
+  "materials_to_buy": [
+    {
+      "item": "6\" x 5-ft smooth rigid galvanized steel round duct pipe",
+      "spec": "26-gauge preferred (28-gauge minimum), snap-lock straight round pipe, smooth interior",
+      "net_needed": "10-1/4 ft to 11-1/4 ft straight vertical span (43-3/4\" kitchen + ceiling joists + 66\" attic + roof collar)",
+      "buy_qty": "3 sticks of 5 ft (15 ft total)",
+      "note": "Two 5-ft sticks give only 10 ft and fall 3\" to 15\" short; cut the third stick to exact roof-cap height."
+    },
+    {
+      "item": "6\" galvanized round crimped duct couplings",
+      "spec": "26-gauge galvanized steel male-crimped connector sleeves",
+      "net_needed": "1 to 2 joints where a cut section loses its factory crimp",
+      "buy_qty": "2 couplings",
+      "note": "Joins straight sections cleanly with full 1-1/2\" slip overlap."
+    },
+    {
+      "item": "6\" metal roof exhaust cap with backdraft damper and bird screen",
+      "spec": "Heavy-gauge galvanized/painted steel or aluminum roof hood rated for 685 CFM kitchen exhaust with built-in gravity/spring damper",
+      "net_needed": "1 roof terminal",
+      "buy_qty": "1 roof cap",
+      "note": "Metal only (never plastic); counts as 30 equivalent ft in the hood maker's 100 equivalent-ft table."
+    },
+    {
+      "item": "Flat-roof flashing assembly and compatible roofing sealant",
+      "spec": "Flat/low-slope roof curb, pitch-pocket, or membrane-matched target flashing + compatible elastomeric/bitumen roofing sealant",
+      "net_needed": "1 roof penetration assembly",
+      "buy_qty": "1 flat-roof flashing kit + 2 tubes roofing sealant",
+      "note": "Check existing flat-roof membrane surface (modified bitumen, built-up, or single-ply) before buying so flashing bonds watertight."
+    },
+    {
+      "item": "6\" galvanized storm collar and ceiling firestop trim collar",
+      "spec": "6\" sheet-metal weather storm collar above roof flashing cone + 6\" sheet-metal ceiling penetration trim ring",
+      "net_needed": "1 above roof + 1 at kitchen ceiling",
+      "buy_qty": "1 storm collar + 1 ceiling trim ring",
+      "note": "Sheds water above the flashing cone and closes the ceiling plaster gap cleanly inside the top ceiling box."
+    },
+    {
+      "item": "UL 181 rigid aluminum foil HVAC tape and UL 181 duct mastic",
+      "spec": "UL 181A-P / UL 181B-FX listed 2-1/2\" to 3\" foil tape + water-based UL 181 fiber-reinforced duct mastic",
+      "net_needed": "All vertical snap-lock seams and all 3 to 4 round joints",
+      "buy_qty": "1 roll foil tape + 1 quart tub mastic",
+      "note": "Seals every joint airtight after fastening; never use cloth tape."
+    },
+    {
+      "item": "Fireblock / high-temp penetration sealant",
+      "spec": "ASTM E814 / UL 1479 listed red fireblock caulk for ceiling penetration annular gap",
+      "net_needed": "Perimeter of 6\" ceiling opening",
+      "buy_qty": "2 tubes (10 oz)",
+      "note": "Draft-stops and fire-stops the gap between the 6\" metal pipe and ceiling framing/plaster."
+    },
+    {
+      "item": "Galvanized hanger strap and fasteners",
+      "spec": "1-1/2\" wide 26-gauge perforated galvanized strap + #8 x 1/2\" self-tapping sheet-metal screws + #10 x 1-1/2\" wood screws",
+      "net_needed": "2 attic brace points (ceiling joist + roof rafter side) + 3 short screws per pipe joint",
+      "buy_qty": "1 roll (25 ft) strap + 1 box #8 x 1/2\" screws + 1 box #10 x 1-1/2\" wood screws",
+      "note": "Keep 1/2\" screws clear of damper flaps; anchor wood screws to joists and rafters only, never into the roof deck."
+    },
+    {
+      "item": "Painted rectangular ceiling box stock",
+      "spec": "1x12 primed solid pine (3/4\" thick) + 2x2 wood ceiling cleats + primer and finish paint",
+      "net_needed": "4-sided rectangular collar around 8-5/8\" x 7-1/2\" cover across 4-1/2\" to 11-1/2\" top gap",
+      "buy_qty": "1 board 1x12 x 6-ft pine + 1 stick 2x2 x 8-ft cleat",
+      "note": "Cut only after measuring the exact post-raise cover-to-ceiling gap on site; paint shade is an open owner choice."
+    }
+  ],
+  "already_on_site": [
+    {
+      "item": "Zephyr Savona ZSA-E30AS 30\" stainless range hood",
+      "state": "Owned and on site (temporarily mock-hung on West wall)",
+      "check": "Confirm factory 6\" top starting collar and two damper flaps are present inside the hood carton/top outlet."
+    },
+    {
+      "item": "Hood 1-gang hardwire box (83\" to 86\" AFF, circuit 7)",
+      "state": "Reported installed on West wall; white 14/2 cable stock on site",
+      "check": "Verify 35-1/4\" station (2-1/4\" north of center), 1\" proud tile ring, and 90-degree whip connector before closing wall."
+    },
+    {
+      "item": "Upper 2x6 and lower 2x10 wood hood backing",
+      "state": "Initial blocking installed during mock-hang",
+      "check": "Confirm 8\" to 10\" center bay around 33\" centerline stays unobstructed up to the 121-1/2\" ceiling hole."
+    },
+    {
+      "item": "Old left-chase duct cap (deferred until traced)",
+      "state": "Hold purchase until old duct diameter is measured",
+      "check": "Trace old left-chase former kitchen duct first and record its diameter before buying an end cap."
+    }
+  ]
+}
