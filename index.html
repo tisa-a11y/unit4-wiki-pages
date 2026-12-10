@@ -19,7 +19,7 @@
 .u4-vd-mp-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line,#d1d5db);background:var(--bg,#fff);color:var(--fg,#1f2937);font:600 12px/1.2 var(--body);cursor:pointer}
 .u4-vd-mp-btn:hover{background:#f3f4f6}
 
-.viewer.is-packet .u4-preview-tabs,.viewer.is-packet > p.hint{display:none}
+.viewer.is-packet > p.hint{display:none}
 .viewer.is-packet h1{font-size:24px;margin:10px 0 12px}
 .u4-home-menu{margin:26px 0 8px}
 .u4-hm-group{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 10px;overflow:hidden}
@@ -1420,13 +1420,6 @@ nav.rail a.sub.rail-doc-link:hover,nav.rail a.sub.rail-doc-link[aria-current="pa
 .rail-prev-head{display:flex;align-items:center;justify-content:space-between;padding-right:4px}
 .rail-prev-clear{border:0;background:transparent;color:var(--muted);font:600 10.5px/1 var(--mono);cursor:pointer;padding:2px 5px;border-radius:4px}
 .rail-prev-clear:hover{color:var(--accent);background:var(--accent-soft)}
-.u4-preview-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
-.u4-preview-tabs-lbl{font:700 10.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:2px}
-.u4-ptab{display:inline-flex;align-items:center;gap:6px;padding:4px 8px 4px 10px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 12.5px/1.25 var(--body);max-width:260px}
-.u4-ptab.is-active{border-color:var(--accent);background:var(--accent);color:var(--panel);font-weight:600}
-.u4-ptab a{color:inherit;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.u4-ptab button{border:0;background:transparent;color:inherit;opacity:.72;cursor:pointer;font-size:13px;line-height:1;padding:0 2px}
-.u4-ptab button:hover{opacity:1}
 .u4-in-prev-tag{font:600 10.5px/1.2 var(--mono);padding:1px 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line)}
 .u4-room-prev-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;padding:7px 10px;border-radius:8px;border:1px dashed var(--line);background:var(--bg);font-size:12.5px}
 .u4-room-prev-strip a{color:var(--accent);font-weight:600;text-decoration:none}
@@ -2925,7 +2918,7 @@ const UI = {
     zoomDiagramLbl: "Diagram zoom",
     grpOverview: "Overview", grpPreviews: "Previews", grpProjects: "Projects",
     previewsEmpty: "Click any PDF to add here", clearAll: "Clear", inPreviews: "In Previews",
-    openPreviewsLbl: "Open Previews:", previewTabsLbl: "Previews:",
+    openPreviewsLbl: "Open Previews:",
     savedCopy: "Saved copy · Dec 8, 2026", latestFromDrive: "Latest from Drive", checkingDrive: "checking Drive…",
     loadLatestDrive: "Load latest from Drive", docPreview: "Document preview", sharedDecList: "Shared decision list",
     agentBrief: "Agent brief", openInDrive: "Open in Google Drive", openFullPage: "Open full page",
@@ -2995,7 +2988,7 @@ const UI = {
     zoomDiagramLbl: "Zoom de diagrama",
     grpOverview: "Resumen", grpPreviews: "Vistas previas", grpProjects: "Proyectos",
     previewsEmpty: "Toca un PDF para agregarlo aquí", clearAll: "Limpiar", inPreviews: "En vistas previas",
-    openPreviewsLbl: "Vistas previas abiertas:", previewTabsLbl: "Vistas previas:",
+    openPreviewsLbl: "Vistas previas abiertas:",
     savedCopy: "Copia guardada · 8 dic 2026", latestFromDrive: "Lo más reciente de Drive", checkingDrive: "revisando Drive…",
     loadLatestDrive: "Cargar lo más reciente", docPreview: "Vista previa del documento", sharedDecList: "Lista de decisiones",
     agentBrief: "Guía para agentes", openInDrive: "Abrir en Google Drive", openFullPage: "Abrir página completa",
@@ -3065,7 +3058,7 @@ const UI = {
     zoomDiagramLbl: "Масштаб схемы",
     grpOverview: "Обзор", grpPreviews: "Просмотр PDF", grpProjects: "Проекты",
     previewsEmpty: "Нажмите любой PDF, чтобы закрепить его здесь", clearAll: "Очистить", inPreviews: "В просмотре",
-    openPreviewsLbl: "Открытые PDF:", previewTabsLbl: "Просмотр:",
+    openPreviewsLbl: "Открытые PDF:",
     savedCopy: "Сохранённая копия · 8 дек. 2026", latestFromDrive: "Актуально из Drive", checkingDrive: "проверка Drive…",
     loadLatestDrive: "Обновить из Drive", docPreview: "Просмотр документа", sharedDecList: "Общий список решений",
     agentBrief: "Памятка для агентов", openInDrive: "Открыть в Google Drive", openFullPage: "На весь экран",
@@ -3483,22 +3476,6 @@ function previewItemTitle(id){
   const hit = DOC_BY_ID[id];
   if (!hit) return id;
   return docLabel(hit.d).t;
-}
-function previewTabsHtml(activeDocId){
-  if (!PREVIEW_QUEUE.length) return "";
-  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  return '<div class="u4-preview-tabs" id="u4PreviewTabs" role="tablist" aria-label="'+esc(t("grpPreviews"))+'">'
-    + '<span class="u4-preview-tabs-lbl">'+esc(t("previewTabsLbl"))+'</span>'
-    + PREVIEW_QUEUE.map(item => {
-        const isAct = item.id === activeDocId;
-        const lbl = previewItemTitle(item.id);
-        return '<span class="u4-ptab'+(isAct?' is-active':'')+'" role="tab" aria-selected="'+(isAct?'true':'false')+'">'
-          + '<a href="#doc:'+esc(item.id)+(item.page?':p'+item.page:'')+'" title="'+esc(lbl)+'">'+esc(lbl)+'</a>'
-          + '<button type="button" data-rm-preview="'+esc(item.id)+'" aria-label="Close '+esc(lbl)+'">×</button>'
-          + '</span>';
-      }).join("")
-    + (PREVIEW_QUEUE.length > 1 ? '<button type="button" class="rail-prev-clear" data-clear-previews="1">'+esc(t("clearAll"))+'</button>' : '')
-    + '</div>';
 }
 window.addToPreviews = addToPreviews;
 window.removeFromPreviews = removeFromPreviews;
@@ -6033,7 +6010,6 @@ function show(key){
     if (L.date) humanHintParts.push(niceDate(L.date));
     const humanHintHtml = humanHintParts.length ? '<p class="hint" style="color:var(--muted);margin:0 0 10px">'+esc(humanHintParts.join(" · "))+'</p>' : '';
     document.getElementById("doc").innerHTML='<div class="viewer">'
-      + previewTabsHtml(id)
       + '<div class="vbar"><a class="btn ghost" href="#'+(parent?parent.key:"home")+'">← '+esc(parent?pageLabel(parent):t("backShort"))+'</a>'+vbarPdfBtn+driveBtn+hostedBtn+'</div>'
       + '<h1>'+esc(L.t)+'</h1>'
       + humanHintHtml
@@ -6246,10 +6222,6 @@ rail.addEventListener("click",e=>{
   }
 });
 document.addEventListener("click", e=>{
-  const rm = e.target.closest && e.target.closest("[data-rm-preview]");
-  if (rm && !rail.contains(rm)) { e.preventDefault(); e.stopPropagation(); removeFromPreviews(rm.dataset.rmPreview); return; }
-  const clr = e.target.closest && e.target.closest("[data-clear-previews]");
-  if (clr && !rail.contains(clr)) { e.preventDefault(); e.stopPropagation(); clearAllPreviews(); return; }
   const pill = e.target.closest && e.target.closest(".u4-subpage-tab");
   if (pill && !e.defaultPrevented) {
     const href = pill.getAttribute("href") || "";
