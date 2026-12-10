@@ -1267,6 +1267,11 @@ nav.rail a.subpage-link[aria-current="page"], .rail-item-row.is-child-row > a.ra
 .subdocs[hidden]{display:none!important}
 nav.rail a.sub.subsec-link{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:5px;font-size:12.2px;color:var(--muted);text-decoration:none;line-height:1.3;transition:background .12s,color .12s}
 nav.rail a.sub.subsec-link:hover,nav.rail a.sub.subsec-link.is-sec-active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+/* Mobile menu: the whole room row toggles its group (44px touch target); nested rooms show only under an open parent. */
+@media (max-width:760px){
+  nav.rail .rail-item-row > a.rail-room-link{min-height:44px}
+  nav.rail .rail-item-row.u4-parent-closed,nav.rail .subdocs.u4-parent-closed{display:none!important}
+}
 .u4-subnav-bar{max-width:74ch;margin:4px 0 16px;display:grid;gap:8px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
 .u4-subpage-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .u4-subpage-tab{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 12.8px/1.25 var(--body);text-decoration:none;white-space:nowrap;transition:background .14s,border-color .14s,color .14s}
@@ -1312,8 +1317,10 @@ html body article h2.dec-group{font-size:19px;margin:26px 0 8px;padding:0 0 0 12
 html body .u4-lead-pic{margin:0 0 14px;max-width:74ch}
 html body .u4-lead-pic img{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:10px}
 html body .u4-lead-pic--uncropped img{max-height:none;height:auto;object-fit:contain}
+html body .u4-lead-pic--render img{width:auto;max-width:100%;max-height:520px}
 html body .u4-lead-pic--portrait img{width:auto;max-width:min(100%,420px);max-height:560px;height:auto;object-fit:contain}
 html body .u4-lead-pic figcaption{font-size:13.5px;color:var(--muted);margin-top:5px}
+@media (max-width:760px){html body .u4-lead-pic img,html body .u4-lead-pic--render img,html body .u4-lead-pic--portrait img{width:100%;max-width:100%;height:auto;max-height:none;object-fit:contain}}
 /* 2026-11-20 (Tisa): menu bar stays as built; no page drop-down beside it; Home sections tied by a side line */
 html body .mobile select#jump{display:none!important}
 html body .u4-home-menu{display:none!important}
@@ -1454,7 +1461,8 @@ a.u4-inline-interactive:hover{text-decoration:underline}
   .u4-photo-strip .u4-strip-track::-webkit-scrollbar{display:none}
   .u4-photo-strip .u4-strip-track:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
   .u4-photo-strip .u4-gal-card{flex:0 0 100%;width:100%;max-width:100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
-  .u4-photo-strip .u4-gal-card img{width:100%;height:clamp(240px,72vw,320px);object-fit:contain;background:var(--bg)}
+  .u4-photo-strip .u4-strip-track{align-items:flex-start}
+  .u4-photo-strip .u4-gal-card img{height:auto;max-height:none;object-fit:contain}
   .u4-strip-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
   .u4-strip-btn{flex:none;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:700 20px/1 var(--body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
   .u4-strip-btn:hover:not([disabled]){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
@@ -1526,6 +1534,7 @@ a.u4-inline-interactive:hover{text-decoration:underline}
 .u4-pin-pill.is-armed{border-style:solid;border-color:var(--crimson,#b42318);background:var(--crimson,#b42318);color:#ffffff;cursor:pointer}
 :root[data-theme="dark"] .u4-pin-pill.is-armed{color:#121618;font-weight:700}
 .u4-pin-fab{position:static;flex:none;min-height:32px;height:32px;padding:4px 11px;font-size:12px}
+main > .bar .u4-pin-fab{z-index:auto!important}
 body.u4-lb-open .u4-pin-fab{display:none!important}
 .u4-pin-ghost{position:fixed;z-index:350;pointer-events:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--crimson,#b42318);background:rgba(180,35,24,.16);transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center}
 .u4-pin-ghost::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--crimson,#b42318)}
@@ -3451,7 +3460,8 @@ function keyFactsBlock(key){
     + '</div>';
 }
 
-// Every page starts with a picture: an explicit room lead override, the item marked "lead" in visuals.json, or the first one.
+// Every page starts with a picture: an explicit room lead override; else the room's first current rendering from
+// "Renders & Mockups"; else the item marked "lead" in visuals.json, or the first one. Field and reference photos stay in Reference Photos.
 const ROOM_LEAD_OVERRIDES = {
   bathroom: {
     img: "./documents/bathroom/owner-endorsed-concepts/2026-11-26_Unit4-Bathroom-RevR3-Locked-3Bay-Doorway-Reference-Render.jpg",
@@ -3461,18 +3471,30 @@ const ROOM_LEAD_OVERRIDES = {
     portrait: true
   }
 };
+function roomHeroRender(key){
+  const crMap = (typeof U4_CONCEPT_RENDERS === "object" && U4_CONCEPT_RENDERS) ? U4_CONCEPT_RENDERS : {};
+  const list = Array.isArray(crMap[key]) ? crMap[key] : [];
+  return list.find(it => it && it.thumbUrl && !it.retired && !it.deferred) || null;
+}
 function leadPictureIndex(key){
-  if (ROOM_LEAD_OVERRIDES[key]) return -1;
+  if (ROOM_LEAD_OVERRIDES[key] || roomHeroRender(key)) return -1;
   const v = UNIFIED_VISUALS[key]; if (!v || !v.items || !v.items.length) return -1;
   return (typeof v.lead==="number" && v.items[v.lead]) ? v.lead : 0;
 }
 function leadPictureBlock(key){
+  const es = LANG==="es", ru = LANG==="ru";
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const ov = ROOM_LEAD_OVERRIDES[key];
+  const hero = ov ? null : roomHeroRender(key);
+  if (hero) {
+    const hSrc = (ru && hero.thumbUrlRu) ? hero.thumbUrlRu : ((es && hero.thumbUrlEs) ? hero.thumbUrlEs : hero.thumbUrl);
+    const hCap = ru ? (hero.titleRu || hero.titleEn || "") : (es ? (hero.titleEs || hero.titleEn || "") : (hero.titleEn || ""));
+    // No visible caption: the same render is captioned in Renders & Mockups right below (alt text and the lightbox keep the title).
+    return '<figure class="u4-lead-pic u4-lead-pic--uncropped u4-lead-pic--render"><img src="'+esc(hSrc)+'" alt="'+esc(hCap)+'"></figure>';
+  }
   const i = leadPictureIndex(key);
   if (!ov && i<0) return "";
-  const es = LANG==="es", ru = LANG==="ru";
   const it = ov || UNIFIED_VISUALS[key].items[i];
-  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const src = (ru && it.imgRu) ? it.imgRu : ((es && it.imgEs) ? it.imgEs : it.img);
   const cap = ru ? (it.ru || it.en) : (es ? it.es : it.en);
   const mod = (it.uncropped ? ' u4-lead-pic--uncropped' : '') + (it.portrait ? ' u4-lead-pic--portrait' : '');
@@ -5014,7 +5036,7 @@ function ensureGalleryDelegation(){
     const leadImg = ev.target && ev.target.closest ? ev.target.closest(".u4-lead-pic img") : null;
     if (leadImg) {
       const fig = leadImg.closest(".u4-lead-pic");
-      const cap = fig && fig.querySelector("figcaption") ? fig.querySelector("figcaption").textContent : "";
+      const cap = fig && fig.querySelector("figcaption") ? fig.querySelector("figcaption").textContent : (leadImg.getAttribute("alt") || "");
       openGalleryLightbox([{ fullUrl: leadImg.currentSrc || leadImg.src, thumbUrl: leadImg.src, title: cap, note: "" }], 0, current ? pageLabel(current) : "");
       return;
     }
@@ -5498,6 +5520,13 @@ function appendRailRoomNode(p, isChildSubpage){
     subBox.className = "subdocs" + (isChildSubpage ? " is-child-subdocs" : "");
     subBox.dataset.for = p.key;
     subBox.hidden = true;
+    // Every open group starts with an Overview link to the room page itself (on mobile the room name toggles the group).
+    const ov = document.createElement("a");
+    ov.className = "sub subsec-link u4-rail-room-overview";
+    ov.href = "#" + p.key;
+    ov.dataset.room = p.key;
+    ov.textContent = "· " + (ru ? "Обзор" : (es ? "Resumen" : "Overview"));
+    subBox.appendChild(ov);
     subsecs.forEach(s => {
       const sa = document.createElement("a");
       sa.className = "sub subsec-link";
@@ -5591,6 +5620,17 @@ function syncSubs(activeKey, activeSecId){
     if (a) a.setAttribute("aria-expanded", open ? "true" : "false");
     const btn=document.querySelector('nav.rail button.rail-toggle[data-toggle-for="'+k+'"]');
     if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  // Nested rooms (e.g. HVAC > Attic Access) are hidden on mobile while their parent group is closed.
+  document.querySelectorAll("nav.rail .rail-item-row.is-child-row").forEach(row=>{
+    const ca = row.querySelector("a[data-key]");
+    if (!ca || !ca.dataset.parentKey) return;
+    const pk = ca.dataset.parentKey, ck = ca.dataset.key;
+    const pBox = document.querySelector('nav.rail .subdocs[data-for="'+pk+'"]');
+    const parentOpen = (pBox ? !pBox.hidden : true) || ck===subActive;
+    row.classList.toggle("u4-parent-closed", !parentOpen);
+    const cBox = document.querySelector('nav.rail .subdocs[data-for="'+ck+'"]');
+    if (cBox) cBox.classList.toggle("u4-parent-closed", !parentOpen);
   });
   document.querySelectorAll("nav.rail a.subsec-link").forEach(a=>{
     const match = (a.dataset.room===subActive && subActiveSec && a.dataset.sec===subActiveSec);
@@ -6156,6 +6196,12 @@ rail.addEventListener("click",e=>{
     if (window.innerWidth <= 760) setMenu(false);
     else setDesktopRail(false);
     return;
+  }
+  // Mobile menu: a tap anywhere on a room row that has a group toggles the group and keeps the menu open.
+  if (window.innerWidth <= 760 && !e.defaultPrevented) {
+    const grpRow = e.target.closest(".rail-item-row");
+    const grpTog = grpRow && grpRow.querySelector(".rail-toggle");
+    if (grpTog) { e.preventDefault(); grpTog.click(); return; }
   }
   const a=e.target.closest("a");
   if(!a || e.defaultPrevented) return;
