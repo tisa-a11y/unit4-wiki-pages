@@ -600,9 +600,6 @@
     if (!host) return;
     var steps = getSteps();
     var idx = Math.max(0, Math.min(steps.length - 1, state.stepIdx));
-    var pdfHref = state.lang === "es"
-      ? "../../wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_ES.pdf"
-      : "../../wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf";
 
     var top = '<div class="u4h-datum-strip">' +
       '<span><strong>' + esc(t("Enclosure:", "Gabinete:", "Щит:")) + '</strong> ' + esc(t('Eaton BRP20L125G (20 spaces) · Top handle max 79" high', 'Eaton BRP20L125G (20 espacios) · Manija superior máx. 79" alto', 'Eaton BRP20L125G (20 мест) · Верхний рычаг макс. 79"')) + '</span>' +
@@ -614,7 +611,6 @@
           '<button type="button" class="u4h-pill' + (state.showAll ? " is-active" : "") + '" data-show-all="1">' + esc(state.showAll ? t("1 Step at a Time", "1 Paso a la Vez", "По 1 шагу") : t("Show All 3 Steps", "Ver los 3 Pasos", "Все 3 шага")) + '</button>' +
           '<a class="u4h-btn" href="../kitchen-electrical/index.html" style="text-decoration:none;font-size:0.8rem;">' + esc(t("Kitchen #1–#9 Plan →", "Cocina #1–#9 →", "Кухня #1–#9 →")) + '</a>' +
           '<a class="u4h-btn" href="../bathroom-electrical/index.html" style="text-decoration:none;font-size:0.8rem;">' + esc(t("Bathroom #13 Plan →", "Baño #13 →", "Ванная #13 →")) + '</a>' +
-          '<a class="u4h-btn is-primary" href="' + esc(pdfHref) + '" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.8rem;">' + esc(t("⬇ Panel Schedule PDF", "⬇ PDF del Subtablero", "⬇ PDF щита")) + '</a>' +
         '</div>' +
       '</details>' +
     '</div>';

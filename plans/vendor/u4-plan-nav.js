@@ -516,8 +516,8 @@
       es: "../../plans/kitchen-electrical/packets/g-1-es.pdf"
     },
     "whole-unit-electrical": {
-      en: "../../plans/kitchen-electrical/packets/g-1-en.pdf",
-      es: "../../plans/kitchen-electrical/packets/g-1-es.pdf"
+      en: "../../plans/whole-unit-electrical/diy-en.pdf",
+      es: "../../plans/whole-unit-electrical/diy-en.pdf"
     },
     "attic-hatch": {
       en: "../../documents/attic/2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_EN.pdf",
