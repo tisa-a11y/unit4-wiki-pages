@@ -840,32 +840,23 @@ async def run_suite(args: argparse.Namespace) -> Dict[str, Any]:
         attach_err_listeners(p3, "gate3-controls")
         await setup_network_stubs(p3, base_url)
         try:
-            # 3a. Verify All Plans dropdown parity across all active interactive plans
-            expected_set = set(ALL_PLAN_IDS)
+            # 3a. Verify decluttered plan topbar contract ([RUL-20261209-02]): retained controls visible, zero other-plans switchers
             for pid in ALL_PLAN_IDS:
                 await p3.goto(f"{base_url}/plans/{pid}/index.html?standalone=1&lang=en&theme=light", wait_until="domcontentloaded")
                 await p3.wait_for_timeout(450)
-                all_btn = p3.locator("#u4hAllPlansBtn")
-                if not await all_btn.is_visible():
-                    fail("gate_3_plan_controls_ai_ergonomics", f"plans/{pid}: missing #u4hAllPlansBtn")
-                    continue
-                await all_btn.click()
-                await p3.wait_for_timeout(120)
-                pop = p3.locator("#u4hAllPlansPop")
-                if not await pop.is_visible():
-                    fail("gate_3_plan_controls_ai_ergonomics", f"plans/{pid}: All Plans popover did not open")
-                else:
-                    found_ids = await p3.evaluate(r"""() => Array.from(document.querySelectorAll('#u4hAllPlansPop a[data-plan-id]')).map(a => a.getAttribute('data-plan-id'))""")
-                    if set(found_ids) != expected_set:
-                        fail("gate_3_plan_controls_ai_ergonomics", f"plans/{pid}: All Plans mismatch: found={sorted(found_ids)} expected={sorted(expected_set)}")
-                    # Press Escape and assert focus returns to #u4hAllPlansBtn
-                    await p3.keyboard.press("Escape")
-                    await p3.wait_for_timeout(100)
-                    if await pop.is_visible():
-                        fail("gate_3_plan_controls_ai_ergonomics", f"plans/{pid}: Escape did not close All Plans dropdown")
-                    focused_id = await p3.evaluate("() => document.activeElement ? document.activeElement.id : ''")
-                    if focused_id != "u4hAllPlansBtn":
-                        fail("gate_3_plan_controls_ai_ergonomics", f"plans/{pid}: Escape did not return focus to #u4hAllPlansBtn (got '{focused_id}')")
+                tb_check = await p3.evaluate(r"""() => ({
+                    hasBack: Boolean(document.getElementById('u4hBackLink') && document.getElementById('u4hBackLink').offsetWidth > 0),
+                    hasMenu: Boolean(document.getElementById('u4hSidebarBtn') && document.getElementById('u4hSidebarBtn').offsetWidth > 0),
+                    hasLang: Boolean(document.getElementById('u4hLangBtn') && document.getElementById('u4hLangBtn').offsetWidth > 0),
+                    hasTheme: Boolean(document.getElementById('u4hThemeBtn') && document.getElementById('u4hThemeBtn').offsetWidth > 0),
+                    hasRefresh: Boolean(document.getElementById('u4hRefreshBtn') && document.getElementById('u4hRefreshBtn').offsetWidth > 0),
+                    hasPdf: Boolean(document.getElementById('u4hPdfBtn') && document.getElementById('u4hPdfBtn').offsetWidth > 0),
+                    otherPlanSwitchers: document.querySelectorAll('#u4hTopbar .u4h-seg-switch, #u4hAllPlansBtn, #u4hAllPlansPop').length,
+                })""")
+                if not all((tb_check["hasBack"], tb_check["hasMenu"], tb_check["hasLang"], tb_check["hasTheme"], tb_check["hasRefresh"], tb_check["hasPdf"])):
+                    fail("gate_3_plan_controls_ai_ergonomics", f"plans/{pid}: missing required topbar control: {tb_check}")
+                if tb_check["otherPlanSwitchers"] != 0:
+                    fail("gate_3_plan_controls_ai_ergonomics", f"plans/{pid}: topbar leaked other-plan switchers ({tb_check})")
 
             # 3b. Step tabs, Next/Prev pager scroll reset, and zoom +/-/100% on kitchen-floor-plan
             await p3.goto(f"{base_url}/plans/kitchen-floor-plan/index.html?standalone=1&lang=en&theme=light", wait_until="domcontentloaded")

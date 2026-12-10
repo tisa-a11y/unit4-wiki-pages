@@ -119,11 +119,12 @@ html[data-theme="dark"] .u4-pin-float-pill.is-armed {
 
 @media (max-width: 760px) {
   #u4TopbarPinBtn.u4-pin-topbar-btn {
-    order: 8;
+    order: 7;
     min-height: 36px !important;
     height: 36px !important;
-    padding: 0 7px !important;
-    font-size: 10.5px !important;
+    padding: 0 10px !important;
+    gap: 5px !important;
+    font-size: 11px !important;
   }
 }
 
@@ -430,10 +431,28 @@ html[data-theme="dark"] .u4-pin-act.is-primary {
   transform: translateX(-50%) translateY(0);
 }
 
-/* Hide floating pill only when #u4TopbarPinBtn is visible inside an active human-mode topbar.
-   In blueprint mode on screen or on static HTML sheets (no .u4h-topbar), keep floating pill visible! */
-body.u4-mode-human:has(.u4h-topbar) .u4-pin-float-pill {
-  display: none !important;
+/* Hide floating pill on desktop (>= 761px) when #u4TopbarPinBtn is visible inside the sticky human-mode topbar.
+   On mobile (<= 760px) .u4h-topbar scrolls away, so keep a sticky bottom-right pill reachable at every scroll depth. */
+@media (min-width: 761px) {
+  body.u4-mode-human:has(.u4h-topbar) .u4-pin-float-pill {
+    display: none !important;
+  }
+}
+
+@media (max-width: 760px) {
+  :where(body.u4-mode-human:has(.u4h-topbar)) .u4-pin-float-pill:where(:not([data-moved="true"])) {
+    position: sticky;
+    display: flex;
+    width: fit-content;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    right: auto;
+    left: auto;
+    margin: -48px 12px 0 auto;
+    z-index: 94;
+  }
+  html:has(> body.u4-mode-human:has(.u4h-topbar)) {
+    scroll-padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)) !important;
+  }
 }
 
 /* Compact topbar button / floating pill provide Drag-and-Ask triggers without full-width banner clutter */
@@ -468,7 +487,7 @@ body.u4-mode-human .u4-pin-bar,
     font-weight: 400;
     line-height: 1;
   }
-  body:not(:has(> .u4-live-ai-root .u4-lai-dock)) .u4-pin-float-pill {
+  body:not(.u4-mode-human):not(:has(> .u4-live-ai-root .u4-lai-dock)) .u4-pin-float-pill {
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
   body:not(.u4-mode-human):not(:has(> .u4-live-ai-root)):has(> .u4-pin-float-pill) {

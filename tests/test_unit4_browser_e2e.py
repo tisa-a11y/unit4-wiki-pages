@@ -653,19 +653,21 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
         errors: list[str] = []
         self.page.on("pageerror", lambda err: errors.append(str(err)))
 
-        # 1. Verify #home renders 10 paired Interactive + Static PDF quick-launch pills
+        # 1. Verify #home renders 10 paired Interactive + Static PDF quick-launch pills while sidebar excludes interactive plans
         await self.page.set_viewport_size({"width": 1440, "height": 900})
         await self.page.goto(f"{self.base_url}/?lang=en#home")
         await self.page.wait_for_selector("#u4-home-plans-strip", state="visible", timeout=10000)
         home_pdfs = await self.page.evaluate(
             """() => ({
                 stripPdfs: [...document.querySelectorAll('#u4-home-plans-strip a.u4-home-plan-pdf[data-direct-pdf="1"]')].map(a => a.getAttribute('href')),
-                railPdfs: [...document.querySelectorAll('#u4-rail-plans-grp a.u4-rail-pdf-btn[data-direct-pdf="1"]')].map(a => a.getAttribute('href')),
+                hasRailPlansGrp: Boolean(document.getElementById('u4-rail-plans-grp')),
+                railInteractiveLinks: [...document.querySelectorAll('#rail a[href*="#plan:"], #rail .u4-rail-plan-link, #rail .u4-rail-pdf-btn, #rail .rail-doc-link.is-interactive')].map(a => a.getAttribute('href')),
                 overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
             })"""
         )
         self.assertEqual(len(home_pdfs["stripPdfs"]), 10, f"Expected 10 direct PDF buttons on #home strip: {home_pdfs}")
-        self.assertEqual(len(home_pdfs["railPdfs"]), 10, f"Expected 10 direct PDF buttons in sidebar: {home_pdfs}")
+        self.assertFalse(home_pdfs["hasRailPlansGrp"], f"Interactive Plans group must not appear in sidebar: {home_pdfs}")
+        self.assertEqual(home_pdfs["railInteractiveLinks"], [], f"Expected 0 interactive plan links in sidebar: {home_pdfs}")
         self.assertEqual(home_pdfs["overflowPx"], 0)
 
         # 2. Verify #doc:<id> PDF viewer exposes unmistakable direct Print / Open Static PDF button

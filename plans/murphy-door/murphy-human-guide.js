@@ -755,39 +755,6 @@
 
     if (state.step === "measure") {
       inner =
-        '<div class="u4h-photo-grid">' +
-          '<div class="u4h-photo-card">' +
-            '<img src="./assets/hallway-doorway-b-photo.png" alt="' + esc(L("Real hallway photo showing Doors A, B, and C", "Foto real del pasillo mostrando Puertas A, B y C", "Реальное фото коридора с проёмами A, B и C")) + '">' +
-            '<div class="u4h-photo-cap"><strong>' + L("Real photo — Which door to measure:", "Foto real — ¿Cuál puerta medir?", "Фото объекта — Какой проём замерять:") + "</strong> " +
-              L("Measure ONLY Middle Doorway B (laundry). NEVER measure Bathroom Door A on left.", "Mide SOLO la Puerta Central B (lavandería). NO medir Puerta A (baño a la izquierda).", "Замеряйте ТОЛЬКО средний проём B (прачечная). НИКОГДА не берите размеры двери ванной A слева.") +
-            "</div>" +
-          "</div>" +
-          '<div class="u4h-photo-card">' +
-            '<img src="./assets/murphy-bookcase-concept.png" alt="' + esc(L("Built-in bookcase visual goal", "Referencia visual del librero empotrado", "Визуальный образец встроенной шкаф-двери")) + '">' +
-            '<div class="u4h-photo-cap"><strong>' + L("Visual goal (Chantilly Lace):", "Objetivo visual (Chantilly Lace):", "Целевой вид (эмаль Chantilly Lace):") + "</strong> " +
-              L("Clean built-in look while preserving existing original crown and casings.", "Librero limpio conservando corona y chambranas originales intactas.", "Аккуратный встроенный стеллаж с полным сохранением исторического карниза и наличников.") +
-            "</div>" +
-          "</div>" +
-        "</div>" +
-
-        '<div class="u4h-kpi-grid">' +
-          '<div class="u4h-kpi">' +
-            '<div class="u4h-kpi-lbl">' + L("Valid readings", "Lecturas válidas", "Внесено замеров") + "</div>" +
-            '<div id="murKpiCount" class="u4h-kpi-val is-warn">' + m.filledCount + " / 9</div>" +
-            '<div id="murKpiCountSub" class="u4h-kpi-sub">' + L("Hold until 9/9", "Faltan medidas", "Пауза до 9/9") + "</div>" +
-          "</div>" +
-          '<div class="u4h-kpi">' +
-            '<div class="u4h-kpi-lbl">' + L("Squareness (Diag A–B)", "Escuadra (Diag A–B)", "Прямоугольность (Диаг. А–Б)") + "</div>" +
-            '<div id="murKpiSq" class="u4h-kpi-val is-warn">' + L("Enter diagonals", "Medir diagonales", "Введите диагонали") + "</div>" +
-            '<div id="murKpiSqSub" class="u4h-kpi-sub">' + L("Tolerance ≤ 1/8\"", "Tolerancia ≤ 1/8\"", "Допуск ≤ 1/8\"") + "</div>" +
-          "</div>" +
-          '<div class="u4h-kpi">' +
-            '<div class="u4h-kpi-lbl">' + L("Calculated box size", "Corte estimado caja", "Расчётный габарит корпуса") + "</div>" +
-            '<div id="murKpiBox" class="u4h-kpi-val is-info">— × —</div>' +
-            '<div id="murKpiBoxSub" class="u4h-kpi-sub">' + L("Minus gaps & hinge stack", "Resta juegos y bisagras", "Минус зазоры и пакет петель") + "</div>" +
-          "</div>" +
-        "</div>" +
-
         '<div id="murInvalidBanner" class="u4h-status is-fail" hidden></div>' +
         '<div id="murDoorABanner" class="u4h-status is-fail"' + (m.looksLikeDoorA ? "" : " hidden") + ">" +
           L(
@@ -813,6 +780,39 @@
           "</div>" +
           '<div class="u4h-cta-row">' +
             '<button type="button" class="u4h-action-btn" id="murSendBtn">' + L("📝 Send 9-point readings to PM / Tisa", "📝 Enviar medidas al PM / Tisa", "📝 Отправить все 9 замеров руководителю / Tisa") + "</button>" +
+          "</div>" +
+        "</div>" +
+
+        '<div class="u4h-kpi-grid">' +
+          '<div class="u4h-kpi">' +
+            '<div class="u4h-kpi-lbl">' + L("Valid readings", "Lecturas válidas", "Внесено замеров") + "</div>" +
+            '<div id="murKpiCount" class="u4h-kpi-val is-warn">' + m.filledCount + " / 9</div>" +
+            '<div id="murKpiCountSub" class="u4h-kpi-sub">' + L("Hold until 9/9", "Faltan medidas", "Пауза до 9/9") + "</div>" +
+          "</div>" +
+          '<div class="u4h-kpi">' +
+            '<div class="u4h-kpi-lbl">' + L("Squareness (Diag A–B)", "Escuadra (Diag A–B)", "Прямоугольность (Диаг. А–Б)") + "</div>" +
+            '<div id="murKpiSq" class="u4h-kpi-val is-warn">' + L("Enter diagonals", "Medir diagonales", "Введите диагонали") + "</div>" +
+            '<div id="murKpiSqSub" class="u4h-kpi-sub">' + L("Tolerance ≤ 1/8\"", "Tolerancia ≤ 1/8\"", "Допуск ≤ 1/8\"") + "</div>" +
+          "</div>" +
+          '<div class="u4h-kpi">' +
+            '<div class="u4h-kpi-lbl">' + L("Calculated box size", "Corte estimado caja", "Расчётный габарит корпуса") + "</div>" +
+            '<div id="murKpiBox" class="u4h-kpi-val is-info">— × —</div>' +
+            '<div id="murKpiBoxSub" class="u4h-kpi-sub">' + L("Minus gaps & hinge stack", "Resta juegos y bisagras", "Минус зазоры и пакет петель") + "</div>" +
+          "</div>" +
+        "</div>" +
+
+        '<div class="u4h-photo-grid">' +
+          '<div class="u4h-photo-card">' +
+            '<img src="./assets/hallway-doorway-b-photo.png" alt="' + esc(L("Real hallway photo showing Doors A, B, and C", "Foto real del pasillo mostrando Puertas A, B y C", "Реальное фото коридора с проёмами A, B и C")) + '">' +
+            '<div class="u4h-photo-cap"><strong>' + L("Real photo — Which door to measure:", "Foto real — ¿Cuál puerta medir?", "Фото объекта — Какой проём замерять:") + "</strong> " +
+              L("Measure ONLY Middle Doorway B (laundry). NEVER measure Bathroom Door A on left.", "Mide SOLO la Puerta Central B (lavandería). NO medir Puerta A (baño a la izquierda).", "Замеряйте ТОЛЬКО средний проём B (прачечная). НИКОГДА не берите размеры двери ванной A слева.") +
+            "</div>" +
+          "</div>" +
+          '<div class="u4h-photo-card">' +
+            '<img src="./assets/murphy-bookcase-concept.png" alt="' + esc(L("Built-in bookcase visual goal", "Referencia visual del librero empotrado", "Визуальный образец встроенной шкаф-двери")) + '">' +
+            '<div class="u4h-photo-cap"><strong>' + L("Visual goal (Chantilly Lace):", "Objetivo visual (Chantilly Lace):", "Целевой вид (эмаль Chantilly Lace):") + "</strong> " +
+              L("Clean built-in look while preserving existing original crown and casings.", "Librero limpio conservando corona y chambranas originales intactas.", "Аккуратный встроенный стеллаж с полным сохранением исторического карниза и наличников.") +
+            "</div>" +
           "</div>" +
         "</div>";
 

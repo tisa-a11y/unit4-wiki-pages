@@ -830,26 +830,6 @@
       var stObj = computeStatus(m);
       var wDir0 = m.flue.effectiveWall === "west" ? L("West", "Oeste", "Запад") : L("South", "Sur", "Юг");
       inner =
-        '<div class="u4h-kpi-grid">' +
-          '<div class="u4h-kpi">' +
-            '<div class="u4h-kpi-lbl">' + L("Warm Supplies (Kit · Liv · Bed)", "Inyecciones (Coc · Sala · Rec)", "Приток (Кухня · Гост. · Спальня)") + "</div>" +
-            '<div id="hvacKpiSupply" class="u4h-kpi-val is-info">' + m.sa1Ft + "' · " + m.sa2Ft + "' · " + m.sa3Ft + "'</div>" +
-            '<div class="u4h-kpi-sub">' + L("Insulated branches (≤ 25 ft target)", "Ductos flexibles aislados (≤ 25' ideal)", "Утеплённые ветки (цель ≤ 25 фут.)") + "</div>" +
-          "</div>" +
-          '<div class="u4h-kpi">' +
-            '<div class="u4h-kpi-lbl">' + L("Central Hall Return", "Retorno en Pasillo", "Обратка в коридоре") + "</div>" +
-            '<div id="hvacKpiReturn" class="u4h-kpi-val is-ok">' + m.ra1Ft + L(" ft", " pies", " фут.") + "</div>" +
-            '<div class="u4h-kpi-sub">' + L("+ Bedroom air-transfer grille", "+ Paso de aire en Recámara", "+ переточная решётка спальни") + "</div>" +
-          "</div>" +
-          '<div class="u4h-kpi">' +
-            '<div class="u4h-kpi-lbl">' + L("Sidewall Flue Exhaust", "Salida Lateral Horizontal", "Горизонтальный боковой выброс") + "</div>" +
-            '<div id="hvacKpiExhaust" class="u4h-kpi-val ' + (m.walk.walkPass && !m.flue.gravityIllegal ? "is-ok" : "is-fail") + '">' +
-              m.flue.runFt + L(" ft", " pies", " фут.") + " (" + wDir0 + ")" +
-            "</div>" +
-            '<div class="u4h-kpi-sub">' + L("Zero flat-roof cuts", "Cero cortes en techo plano", "Ноль проходок плоской кровли") + "</div>" +
-          "</div>" +
-        "</div>" +
-        renderColorLegendHtml() +
         '<div class="u4h-svg-wrap">' + renderDuctMapSvg(m) + "</div>" +
         '<div class="u4h-svg-hint">' + L("Tip: Drag the furnace or any room register on the map to test duct lengths & clearances.", "Consejo: Arrastra el calefactor o cualquier rejilla por cuarto para probar largos de ducto y holguras.", "Подсказка: перетащите печь или любую комнатную решётку на схеме, чтобы проверить длину воздуховодов и отступы.") + "</div>" +
         '<div id="hvacStatusBanner" class="u4h-status ' + stObj.cls + '">' + esc(stObj.txt) + "</div>" +
@@ -877,6 +857,26 @@
               '<button type="button" class="u4h-pill' + (state.dischargeDir === "right" ? " is-active" : "") + '" data-ddir="right">' + L("Supply East →", "Inyección al Este →", "Подача на Восток →") + "</button>" +
               '<button type="button" class="u4h-pill' + (state.dischargeDir === "left" ? " is-active" : "") + '" data-ddir="left">' + L("← Supply West", "← Inyección al Oeste", "← Подача на Запад") + "</button>" +
             "</div>" +
+          "</div>" +
+        "</div>" +
+        renderColorLegendHtml() +
+        '<div class="u4h-kpi-grid">' +
+          '<div class="u4h-kpi">' +
+            '<div class="u4h-kpi-lbl">' + L("Warm Supplies (Kit · Liv · Bed)", "Inyecciones (Coc · Sala · Rec)", "Приток (Кухня · Гост. · Спальня)") + "</div>" +
+            '<div id="hvacKpiSupply" class="u4h-kpi-val is-info">' + m.sa1Ft + "' · " + m.sa2Ft + "' · " + m.sa3Ft + "'</div>" +
+            '<div class="u4h-kpi-sub">' + L("Insulated branches (≤ 25 ft target)", "Ductos flexibles aislados (≤ 25' ideal)", "Утеплённые ветки (цель ≤ 25 фут.)") + "</div>" +
+          "</div>" +
+          '<div class="u4h-kpi">' +
+            '<div class="u4h-kpi-lbl">' + L("Central Hall Return", "Retorno en Pasillo", "Обратка в коридоре") + "</div>" +
+            '<div id="hvacKpiReturn" class="u4h-kpi-val is-ok">' + m.ra1Ft + L(" ft", " pies", " фут.") + "</div>" +
+            '<div class="u4h-kpi-sub">' + L("+ Bedroom air-transfer grille", "+ Paso de aire en Recámara", "+ переточная решётка спальни") + "</div>" +
+          "</div>" +
+          '<div class="u4h-kpi">' +
+            '<div class="u4h-kpi-lbl">' + L("Sidewall Flue Exhaust", "Salida Lateral Horizontal", "Горизонтальный боковой выброс") + "</div>" +
+            '<div id="hvacKpiExhaust" class="u4h-kpi-val ' + (m.walk.walkPass && !m.flue.gravityIllegal ? "is-ok" : "is-fail") + '">' +
+              m.flue.runFt + L(" ft", " pies", " фут.") + " (" + wDir0 + ")" +
+            "</div>" +
+            '<div class="u4h-kpi-sub">' + L("Zero flat-roof cuts", "Cero cortes en techo plano", "Ноль проходок плоской кровли") + "</div>" +
           "</div>" +
         "</div>" +
         renderHvacEquipDrawer();

@@ -2882,13 +2882,67 @@ button#u4hRefreshBtn.u4h-btn:hover {
   padding: 0 !important;
 }
 
+/* Move active holds, updates, datum strips & plan-facts notes BELOW the interactive plan steps
+   so zero banners or notes clutter the top above the usable drawing ([RUL-20261209-02]). */
+.u4h-main,
+.u4g-main {
+  display: flex;
+  flex-direction: column;
+}
+#u4hBody,
+#u4gBody {
+  order: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+.u4h-hold-strip,
+.u4g-hold-strip,
+#u4hHoldStrip,
+#u4gHoldStrip {
+  order: 10;
+  margin-top: 12px !important;
+  margin-bottom: 0 !important;
+}
+#keUpdateLine,
+.ke-update-line {
+  order: 11;
+  margin-top: 8px !important;
+  margin-bottom: 0 !important;
+}
+.u4-plan-facts,
+#u4PlanFacts {
+  order: 12;
+  margin-top: 8px !important;
+  margin-bottom: 0 !important;
+}
+#u4hBody:has(> .u4h-datum-strip),
+#u4hBody:has(> .u4h-datum-bar) {
+  display: flex;
+  flex-direction: column;
+}
+#u4hBody > .u4h-datum-strip,
+#u4hBody > .u4h-datum-bar {
+  order: 10;
+  margin-top: 10px !important;
+  margin-bottom: 0 !important;
+}
+
 @media (max-width: 760px) {
   .u4h-topbar {
-    padding: 5px 10px !important;
-    gap: 4px 5px !important;
+    position: relative !important;
+    top: auto !important;
+    padding: 4px 8px !important;
+    gap: 3px 5px !important;
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
+  }
+  .u4h-topbar::before {
+    content: "";
+    order: 5;
+    flex: 1 0 100%;
+    height: 0;
+    margin-top: -3px;
   }
   .u4h-nav-left,
   .u4h-nav-right {
@@ -2898,56 +2952,61 @@ button#u4hRefreshBtn.u4h-btn:hover {
     order: 1;
     margin-right: auto;
     min-height: 36px !important;
-    padding: 4px 9px !important;
-    font-size: 11.5px !important;
-    max-width: 148px;
+    padding: 4px 8px !important;
+    font-size: 11px !important;
+    max-width: 112px;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   #u4hLangBtn {
     order: 2;
+    height: 36px !important;
     min-height: 36px !important;
+    padding: 0 !important;
+    border-width: 0 !important;
+    gap: 1px !important;
+    box-sizing: border-box !important;
   }
   #u4hLangBtn .u4-seg-opt {
+    height: 36px !important;
     min-height: 36px !important;
+    padding: 0 6px !important;
+    font-size: 11px !important;
+    border-radius: 999px !important;
+    border: 1px solid var(--line) !important;
   }
   #u4hThemeBtn {
     order: 3;
+    height: 36px !important;
     min-height: 36px !important;
+    padding: 0 !important;
+    border-width: 0 !important;
+    gap: 1px !important;
+    box-sizing: border-box !important;
+  }
+  #u4hThemeBtn .u4-seg-opt {
+    height: 36px !important;
+    min-height: 36px !important;
+    padding: 0 6px !important;
+    border-radius: 999px !important;
+    border: 1px solid var(--line) !important;
   }
   #u4hSidebarBtn {
     order: 4;
     min-height: 36px !important;
-    padding: 4px 9px !important;
+    padding: 4px 8px !important;
     border-radius: 8px !important;
     font-family: var(--body) !important;
-    font-size: 12px !important;
+    font-size: 11.5px !important;
     font-weight: 700 !important;
   }
   div.u4h-seg-switch,
-  .u4h-seg-switch[role="navigation"] {
-    order: 5;
-    flex: 1 1 100%;
-    max-width: 100% !important;
-    justify-content: flex-start !important;
-    overflow-x: auto !important;
-    padding: 2px 3px !important;
-  }
-  .u4h-seg-item {
-    min-height: 36px !important;
-    padding: 4px 9px !important;
-    font-size: 11px !important;
-  }
+  .u4h-seg-switch[role="navigation"],
   .u4h-plans-menu {
-    order: 6;
-  }
-  .u4h-plans-btn {
-    min-height: 36px !important;
-    padding: 4px 8px !important;
-    font-size: 11px !important;
+    display: none !important;
   }
   #u4hRefreshBtn {
-    order: 7;
+    order: 6;
     width: 36px !important;
     height: 36px !important;
     min-width: 36px !important;
@@ -2957,29 +3016,32 @@ button#u4hRefreshBtn.u4h-btn:hover {
   #u4hPdfBtn {
     order: 9;
     margin-left: auto;
-    padding: 4px 8px !important;
+    padding: 4px 9px !important;
     min-height: 36px !important;
     font-size: 11px !important;
   }
   .u4h-main,
+  .u4g-main,
   .u4h-stage,
   #u4gBody {
-    padding-top: 6px !important;
-    padding-left: 10px !important;
-    padding-right: 10px !important;
+    padding-top: 4px !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
   }
-  .u4h-hold-strip {
-    padding: 5px 9px !important;
-    margin-bottom: 5px !important;
+  .u4-zoom-bar:has([data-u4-zoom="out"][disabled]) {
+    display: none !important;
+  }
+  .u4-plan-facts > summary {
+    min-height: 36px !important;
+    padding: 6px 8px !important;
     font-size: 11.5px !important;
-    line-height: 1.3 !important;
   }
   .u4h-datum-bar,
   .u4h-datum-strip {
-    padding: 4px 8px !important;
-    margin-bottom: 5px !important;
-    font-size: 11px !important;
-    line-height: 1.22 !important;
+    padding: 3px 7px !important;
+    margin-bottom: 4px !important;
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
     gap: 4px 6px !important;
     flex-wrap: nowrap !important;
   }
@@ -3001,7 +3063,7 @@ button#u4hRefreshBtn.u4h-btn:hover {
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
     scrollbar-width: none;
-    margin: 0 0 5px 0 !important;
+    margin: 0 0 4px 0 !important;
     gap: 4px !important;
   }
   .u4h-flat-view-tabs::-webkit-scrollbar {
@@ -3015,37 +3077,55 @@ button#u4hRefreshBtn.u4h-btn:hover {
     font-size: 11.5px !important;
   }
   .u4h-card {
-    padding: 7px 10px !important;
+    padding: 6px 8px !important;
+    margin-bottom: 4px !important;
+  }
+  .u4h-card-head {
+    padding-bottom: 4px !important;
     margin-bottom: 5px !important;
+    gap: 6px !important;
+  }
+  .u4h-compass,
+  .u4h-card-head .u4h-sub,
+  [data-pbp-card] .u4h-card-head > div > div:first-child:has(+ h2.u4h-title) {
+    display: none !important;
   }
   .u4h-title,
   h1.u4h-title,
   h2.u4h-title {
-    font-size: 15.5px !important;
-    line-height: 1.18 !important;
-    margin: 0 0 3px 0 !important;
+    font-size: 15px !important;
+    line-height: 1.16 !important;
+    margin: 0 0 2px 0 !important;
+  }
+  .ke-job h1 {
+    font-size: 17px !important;
+    line-height: 1.16 !important;
+    margin: 2px 0 2px 0 !important;
+  }
+  .ke-job .ke-where,
+  .ke-job .ke-muted {
+    font-size: 12.5px !important;
+    line-height: 1.25 !important;
+    margin: 0 0 4px 0 !important;
+  }
+  .ke-card {
+    padding: 6px 8px !important;
+    margin: 5px 0 !important;
   }
   .u4h-inline-pdf-lbl,
-  .u4h-inline-pdf-group {
+  .u4h-inline-pdf-group,
+  .u4h-tab-nav-meta {
     display: none !important;
   }
-  .u4h-tab-nav-meta {
-    flex-wrap: nowrap !important;
-    gap: 4px !important;
-  }
-  .u4h-tab-pos-badge {
-    font-size: 10.5px !important;
-    line-height: 1.15 !important;
-    white-space: nowrap !important;
-  }
-  .u4-zoom-toolbar {
-    padding: 3px 8px !important;
-    min-height: 30px !important;
+  .u4-zoom-toolbar,
+  .u4-zoom-bar {
+    padding: 2px 6px !important;
+    min-height: 28px !important;
   }
   .u4h-tab-nav-shell {
-    padding: 5px 6px !important;
-    margin: 3px 0 5px 0 !important;
-    gap: 4px !important;
+    padding: 4px 5px !important;
+    margin: 2px 0 4px 0 !important;
+    gap: 3px !important;
   }
   .u4h-tab-nav-row {
     align-items: center !important;

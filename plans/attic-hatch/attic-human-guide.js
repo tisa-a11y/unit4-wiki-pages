@@ -809,6 +809,20 @@
           );
 
       inner =
+        '<div class="u4h-svg-wrap">' + renderCarpentryMapSvg(m) + "</div>" +
+        '<div class="u4h-svg-hint">' + L('Tip: Drag the ' + FV("platform") + ' platform on the map, or tap the ' + FV("hatch") + ' hatch to inspect ceiling framing.', 'Consejo: Arrastra la plataforma ' + FV("platform") + ' en el plano, o toca la escotilla ' + FV("hatch") + ' para ver el marco y vigas.', 'Подсказка: перетащите площадку ' + FV("platform") + ' по карте или нажмите на люк ' + FV("hatch") + ', чтобы открыть схему обвязки балок.') + "</div>" +
+        '<div class="u4h-status ' + stCls + '">' + derivedSpan("walkway_limit", m.walkState, stTxt, false, m.walkFt) + "</div>" +
+        '<div class="u4h-controls">' +
+          '<div class="u4h-ctrl-row">' +
+            '<span class="u4h-ctrl-lbl">' + L('' + FV("platform") + ' Platform spot:', 'Posición de plataforma ' + FV("platform") + ':', 'Точка площадки ' + FV("platform") + ':') + "</span>" +
+            '<div class="u4h-pill-group">' +
+              '<button type="button" class="u4h-pill' + (state.preset === "sw_dining" ? " is-active" : "") + '" data-preset="sw_dining">' + L("Southwest Dining · 15.8 ft (Recommended)", "Comedor SO · 15.8 pies (Recomendado)", "ЮЗ столовая · 15.8 фут. (реком.)") + "</button>" +
+              '<button type="button" class="u4h-pill' + (state.preset === "nw_dining" ? " is-active" : "") + '" data-preset="nw_dining">' + L("Northwest Dining · 10.6 ft", "Comedor NO · 10.6 pies", "СЗ столовая · 10.6 фут.") + "</button>" +
+              '<button type="button" class="u4h-pill' + (state.preset === "east_living" ? " is-active" : "") + '" data-preset="east_living">' + L("East Living · >20 ft (Over limit)", "Sala Este · >20 pies (Excede)", "Восток гостиной · >20 фут. (превышение)") + "</button>" +
+            "</div>" +
+          "</div>" +
+        "</div>" +
+        renderMapLegend() +
         '<div class="u4h-kpi-grid">' +
           '<div class="u4h-kpi">' +
             '<div class="u4h-kpi-lbl">' + L("Finished Clear Opening", "Claro Libre Permanente", "Чистовой просвет люка") + "</div>" +
@@ -824,20 +838,6 @@
             '<div class="u4h-kpi-lbl">' + L('23/32" OSB or 3/4" Plywood', 'OSB 23/32" o Triplay 3/4"', 'Плита OSB 23/32" или фанера 3/4"') + "</div>" +
             '<div id="atticKpiSheets" class="u4h-kpi-val ' + (m.walkKnown ? "is-ok" : "is-warn") + '">' + (m.walkKnown ? m.totalSheets : "≈" + m.totalSheets) + L(" sheets 4×8 total", " hojas 4×8 total", " лист. 4×8 всего") + "</div>" +
             '<div class="u4h-kpi-sub">' + m.sheetsTxt + L(" walkway + 1 platform/lid", " pasillo + 1 plataforma/tapa", " мостки + 1 площадка/крышка") + "</div>" +
-          "</div>" +
-        "</div>" +
-        renderMapLegend() +
-        '<div class="u4h-svg-wrap">' + renderCarpentryMapSvg(m) + "</div>" +
-        '<div class="u4h-svg-hint">' + L('Tip: Drag the ' + FV("platform") + ' platform on the map, or tap the ' + FV("hatch") + ' hatch to inspect ceiling framing.', 'Consejo: Arrastra la plataforma ' + FV("platform") + ' en el plano, o toca la escotilla ' + FV("hatch") + ' para ver el marco y vigas.', 'Подсказка: перетащите площадку ' + FV("platform") + ' по карте или нажмите на люк ' + FV("hatch") + ', чтобы открыть схему обвязки балок.') + "</div>" +
-        '<div class="u4h-status ' + stCls + '">' + derivedSpan("walkway_limit", m.walkState, stTxt, false, m.walkFt) + "</div>" +
-        '<div class="u4h-controls">' +
-          '<div class="u4h-ctrl-row">' +
-            '<span class="u4h-ctrl-lbl">' + L('' + FV("platform") + ' Platform spot:', 'Posición de plataforma ' + FV("platform") + ':', 'Точка площадки ' + FV("platform") + ':') + "</span>" +
-            '<div class="u4h-pill-group">' +
-              '<button type="button" class="u4h-pill' + (state.preset === "sw_dining" ? " is-active" : "") + '" data-preset="sw_dining">' + L("Southwest Dining · 15.8 ft (Recommended)", "Comedor SO · 15.8 pies (Recomendado)", "ЮЗ столовая · 15.8 фут. (реком.)") + "</button>" +
-              '<button type="button" class="u4h-pill' + (state.preset === "nw_dining" ? " is-active" : "") + '" data-preset="nw_dining">' + L("Northwest Dining · 10.6 ft", "Comedor NO · 10.6 pies", "СЗ столовая · 10.6 фут.") + "</button>" +
-              '<button type="button" class="u4h-pill' + (state.preset === "east_living" ? " is-active" : "") + '" data-preset="east_living">' + L("East Living · >20 ft (Over limit)", "Sala Este · >20 pies (Excede)", "Восток гостиной · >20 фут. (превышение)") + "</button>" +
-            "</div>" +
           "</div>" +
         "</div>" +
         renderEquipDrawer(m);

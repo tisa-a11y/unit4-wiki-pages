@@ -602,6 +602,15 @@
           );
 
       inner =
+        '<div class="u4h-svg-wrap">' + renderFloorPlanSvg(m) + "</div>" +
+
+        '<div class="u4h-svg-hint">' +
+          '<span>' + L("👆 Tap any cabinet or appliance on the plan to inspect exact width and notes.", "👆 Toca cualquier gabinete o electrodoméstico en el plano para ver sus medidas.", "👆 Нажмите на любую тумбу или прибор на плане, чтобы увидеть точные размеры и примечания.") + "</span>" +
+          '<a class="u4h-nav-link" style="padding:3px 9px;font-size:11.5px" href="' + esc(window.U4PlanNav.planUrl("kitchen-west-ks4")) + '">' + L("Open Range Wall →", "Abrir Muro Estufa →", "Стена плиты →") + "</a>" +
+        "</div>" +
+
+        '<div class="u4h-status ' + statusCls + '">' + esc(statusMsg) + "</div>" +
+
         '<div class="u4h-kpi-grid">' +
           '<div class="u4h-kpi">' +
             '<div class="u4h-kpi-lbl">' + L("Narrowest walkway", "Paso más angosto", "Самый узкий проход") + "</div>" +
@@ -619,13 +628,6 @@
             '<div class="u4h-kpi-sub">' + L("Full-height tile (locked)", "Azulejo hasta techo", "Плитка до потолка (утв.)") + "</div>" +
           "</div>" +
         "</div>" +
-
-        '<div class="u4h-svg-hint">' +
-          '<span>' + L("👆 Tap any cabinet or appliance on the plan to inspect exact width and notes.", "👆 Toca cualquier gabinete o electrodoméstico en el plano para ver sus medidas.", "👆 Нажмите на любую тумбу или прибор на плане, чтобы увидеть точные размеры и примечания.") + "</span>" +
-          '<a class="u4h-nav-link" style="padding:3px 9px;font-size:11.5px" href="' + esc(window.U4PlanNav.planUrl("kitchen-west-ks4")) + '">' + L("Open Range Wall →", "Abrir Muro Estufa →", "Стена плиты →") + "</a>" +
-        "</div>" +
-
-        '<div class="u4h-svg-wrap">' + renderFloorPlanSvg(m) + "</div>" +
 
         '<div class="u4h-controls">' +
           '<div class="u4h-ctrl-row">' +
@@ -650,8 +652,6 @@
             "</div>" +
           "</div>" +
         "</div>" +
-
-        '<div class="u4h-status ' + statusCls + '">' + esc(statusMsg) + "</div>" +
 
         '<div class="u4h-item-card is-selected" style="margin-bottom:11px">' +
           '<div class="u4h-item-main">' +

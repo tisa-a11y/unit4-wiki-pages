@@ -5296,7 +5296,8 @@ function appendRailRoomNode(p, isChildSubpage){
     subBox.dataset.for = p.key;
     subBox.hidden = true;
     subsecs.forEach(s => {
-      if (s.isDocsGroup && Array.isArray(s.docs) && s.docs.length) {
+      const railDocs = (s.isDocsGroup && Array.isArray(s.docs)) ? s.docs.filter(d => !isInteractiveDoc(d)) : [];
+      if (s.isDocsGroup && railDocs.length) {
         const wrap = document.createElement("div");
         wrap.className = "rail-subdocs-group";
         const dRow = document.createElement("div");
@@ -5312,7 +5313,7 @@ function appendRailRoomNode(p, isChildSubpage){
         const dBtn = document.createElement("button");
         dBtn.type = "button";
         dBtn.className = "rail-toggle";
-        const dOpen = docTreeExpanded.has(p.key) || (subActive === p.key);
+        const dOpen = docTreeExpanded.has(p.key);
         dBtn.setAttribute("aria-expanded", dOpen ? "true" : "false");
         dBtn.setAttribute("aria-label", (ru ? "Показать документы: " : (es ? "Ver documentos de " : "Toggle documents for ")) + lbl);
         dBtn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>';
@@ -5322,18 +5323,16 @@ function appendRailRoomNode(p, isChildSubpage){
         const dList = document.createElement("div");
         dList.className = "rail-doc-list";
         dList.hidden = !dOpen;
-        s.docs.forEach(d => {
+        railDocs.forEach(d => {
           const da = document.createElement("a");
-          const isInt = isInteractiveDoc(d);
-          da.className = "sub rail-doc-link" + (isInt ? " is-interactive" : "");
+          da.className = "sub rail-doc-link";
           da.href = docHref(d);
-          if (isInt) da.dataset.u4PlanBase = hostedPlanPath(d);
           da.dataset.doc = d.id;
           const dh = docHref(d);
-          if (!isPdf(d) && !isInt && !dh.startsWith("#") && !dh.startsWith("./wiki-docs/") && !dh.startsWith("./plans/")) { da.target = "_blank"; da.rel = "noopener"; }
+          if (!isPdf(d) && !dh.startsWith("#") && !dh.startsWith("./wiki-docs/") && !dh.startsWith("./plans/")) { da.target = "_blank"; da.rel = "noopener"; }
           const dl = docLabel(d).t;
           da.title = dl;
-          da.innerHTML = '<span class="rail-doc-label">' + (isPdf(d) ? "📄 " : (isInt ? "" : "↗ ")) + dl.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])) + '</span>' + (isInt ? interactivePillHtml("is-mini") : "");
+          da.innerHTML = '<span class="rail-doc-label">' + (isPdf(d) ? "📄 " : "↗ ") + dl.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])) + '</span>';
           dList.appendChild(da);
         });
         dBtn.addEventListener("click", function(ev){
@@ -13003,64 +13002,8 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
       var curL = getLang();
       var es = curL === "es", ru = curL === "ru";
       var curPlan = activePlanFromHash();
-      var rail = document.getElementById("rail");
-      if (rail) {
-        var existing = document.getElementById("u4-rail-plans-grp");
-        if (existing) existing.remove();
-
-        var grpWrap = document.createElement("div");
-        grpWrap.id = "u4-rail-plans-grp";
-
-        var hdr = document.createElement("div");
-        hdr.className = "grp";
-        hdr.textContent = ru ? "Интерактивные планы" : (es ? "Planos interactivos" : "Interactive Plans");
-        grpWrap.appendChild(hdr);
-
-        SIDEBAR_PLANS.forEach(function (p) {
-          var row = document.createElement("div");
-          row.className = "rail-item-row";
-          var a = document.createElement("a");
-          a.href = "#plan:" + p.id;
-          a.className = "rail-room-link u4-rail-plan-link" + (curPlan === p.id ? " active" : "");
-          if (curPlan === p.id) a.setAttribute("aria-current", "page");
-          var spanLbl = document.createElement("span");
-          spanLbl.textContent = ru ? (p.ru || p.en) : (es ? p.es : p.en);
-          var spanTag = document.createElement("span");
-          spanTag.className = "u4-rail-plan-tag";
-          spanTag.textContent = ru ? (p.tagRu || p.tagEn) : (es ? p.tagEs : p.tagEn);
-          a.appendChild(spanLbl);
-          a.appendChild(spanTag);
-          row.appendChild(a);
-          var pdfHref = es ? p.pdfEs : p.pdfEn;
-          if (pdfHref) {
-            var pdfA = document.createElement("a");
-            pdfA.href = pdfHref;
-            pdfA.className = "u4-rail-pdf-btn";
-            pdfA.setAttribute("data-direct-pdf", "1");
-            pdfA.setAttribute("target", "_blank");
-            pdfA.setAttribute("rel", "noopener");
-            pdfA.title = ru ? "Открыть / Печать PDF" : (es ? "Imprimir PDF estático" : "Open / Print Static PDF");
-            pdfA.textContent = "PDF";
-            row.appendChild(pdfA);
-          }
-          grpWrap.appendChild(row);
-        });
-
-        var grps = rail.querySelectorAll(".grp");
-        var projectsGrp = null;
-        for (var i = 0; i < grps.length; i++) {
-          var gt = (grps[i].textContent || "").trim().toLowerCase();
-          if (gt.indexOf("project") >= 0 || gt.indexOf("proyecto") >= 0 || gt.indexOf("проект") >= 0) {
-            projectsGrp = grps[i];
-            break;
-          }
-        }
-        if (projectsGrp && projectsGrp.parentNode) {
-          projectsGrp.parentNode.insertBefore(grpWrap, projectsGrp);
-        } else {
-          rail.appendChild(grpWrap);
-        }
-      }
+      var existingRailPlans = document.getElementById("u4-rail-plans-grp");
+      if (existingRailPlans) existingRailPlans.remove();
 
       var jump = document.getElementById("jump");
       if (jump) {
@@ -13329,16 +13272,6 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     setTimeout(refreshAll, 20);
     setTimeout(refreshAll, 140);
   });
-
-  var railEl = document.getElementById("rail");
-  if (railEl && window.MutationObserver) {
-    var obs = new MutationObserver(function () {
-      if (!document.getElementById("u4-rail-plans-grp")) {
-        injectSidebarAndJumpPlans();
-      }
-    });
-    obs.observe(railEl, { childList: true });
-  }
 
   window.__u4R7RefreshAll = refreshAll;
   var docObs = window.MutationObserver ? new MutationObserver(function () {

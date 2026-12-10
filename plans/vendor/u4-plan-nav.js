@@ -787,34 +787,6 @@
     if (!host) return;
     var es = state.lang === "es", ru = state.lang === "ru";
     var cur = getPlanMeta(state.planId);
-    var activePlans = ALL_PLANS.filter(function (p) { return !p.retired; });
-    var siblings = activePlans.filter(function (p) { return p.group === cur.group; });
-
-    var segHtml = "";
-    if (siblings.length > 1) {
-      segHtml = '<div class="u4h-seg-switch" role="navigation" aria-label="' + (ru ? "Связанные планы" : (es ? "Planos relacionados" : "Related plans")) + '">' +
-        siblings.map(function (s) {
-          var active = s.id === cur.id;
-          return '<a class="u4h-seg-item' + (active ? " is-active" : "") + '" data-plan-id="' + s.id + '" href="' + esc(planUrl(s.id)) + '"' + (active ? ' aria-current="page"' : "") + '>' +
-            esc(ru ? (s.shortRu || s.shortEn) : (es ? s.shortEs : s.shortEn)) + '</a>';
-        }).join("") +
-      "</div>";
-    }
-
-    var menuHtml = '<div class="u4h-plans-menu">' +
-      '<button type="button" id="u4hAllPlansBtn" class="u4h-plans-btn" aria-expanded="' + (state.menuOpen ? "true" : "false") + '" aria-controls="u4hAllPlansPop">' +
-        (ru ? "Все планы ▾" : (es ? "Todos los planos ▾" : "All Plans ▾")) +
-      "</button>" +
-      '<div id="u4hAllPlansPop" class="u4h-plans-pop"' + (state.menuOpen ? "" : " hidden") + ">" +
-        activePlans.map(function (p) {
-          var isCur = p.id === cur.id;
-          return '<a href="' + esc(planUrl(p.id)) + '" data-plan-id="' + p.id + '" class="' + (isCur ? "is-current" : "") + '">' +
-            '<span>' + (isCur ? "✓ " : "") + esc(ru ? (p.labelRu || p.labelEn) : (es ? p.labelEs : p.labelEn)) + "</span>" +
-            '<span class="u4h-pop-room">' + esc(ru ? (p.roomRu || p.roomEn) : (es ? p.roomEs : p.roomEn)) + "</span>" +
-          "</a>";
-        }).join("") +
-      "</div>" +
-    "</div>";
 
     var isMobViewport = typeof window !== "undefined" && window.innerWidth <= 760;
     var fullBackTxt = ru ? ("Назад: " + (cur.roomRu || cur.roomEn)) : (es ? ("Volver a " + cur.roomEs) : ("Back to " + cur.roomEn));
@@ -829,14 +801,11 @@
     var pdfBtnLbl = ru ? "Печать PDF" : (es ? "Imprimir PDF" : "Print PDF");
     var staticPdfHref = getStaticPdfUrl(state.planId, state.lang);
     var refreshAria = ru ? "Обновить живые данные плана" : (es ? "Actualizar datos en vivo del plano" : "Refresh live plan data & measurements");
-    var refreshLbl = ru ? "Обновить" : (es ? "Actualizar" : "Refresh");
 
     host.innerHTML =
       '<div class="u4h-nav-left">' +
         '<button type="button" id="u4hSidebarBtn" class="u4h-mini-btn u4h-sidebar-btn" aria-expanded="' + (state.railOpen ? "true" : "false") + '" title="' + esc(sidebarAria) + '" aria-label="' + esc(sidebarAria) + '">&#9776; <span>' + esc(sidebarLbl) + "</span></button>" +
         '<a class="u4h-nav-link" id="u4hBackLink" href="' + esc(wikiBackUrl()) + '" aria-label="' + esc(fullBackTxt) + '">&larr; ' + esc(backTxt) + "</a>" +
-        segHtml +
-        menuHtml +
       "</div>" +
       '<div class="u4h-nav-right">' +
         '<button type="button" id="u4hRefreshBtn" class="u4h-mini-btn u4h-refresh-btn" title="' + esc(refreshAria) + '" aria-label="' + esc(refreshAria) + '"><span class="u4h-refresh-ic" aria-hidden="true">&#8635;</span></button>' +
@@ -863,31 +832,6 @@
       backLink.addEventListener("click", function (ev) {
         ev.preventDefault();
         postToParent({ type: "u4:nav-wiki", room: cur.roomHash, href: wikiBackUrl() });
-      });
-    }
-
-    if (isEmbedded) {
-      host.querySelectorAll("[data-plan-id]").forEach(function (a) {
-        a.addEventListener("click", function (ev) {
-          var targetId = normalizePlanId(a.getAttribute("data-plan-id"));
-          if (!targetId) return;
-          ev.preventDefault();
-          closeAllPlansMenu(false);
-          if (targetId !== state.planId) {
-            postToParent({ type: "u4:nav-plan", planId: targetId });
-          }
-        });
-      });
-    }
-
-    var allBtn = document.getElementById("u4hAllPlansBtn");
-    var pop = document.getElementById("u4hAllPlansPop");
-    if (allBtn && pop) {
-      allBtn.addEventListener("click", function (ev) {
-        ev.stopPropagation();
-        state.menuOpen = !state.menuOpen;
-        pop.hidden = !state.menuOpen;
-        allBtn.setAttribute("aria-expanded", state.menuOpen ? "true" : "false");
       });
     }
 
@@ -1363,7 +1307,6 @@
     }
     var es = state.lang === "es", ru = state.lang === "ru";
     var baseWiki = "../../index.html?lang=" + encodeURIComponent(state.lang) + "&theme=" + encodeURIComponent(state.theme);
-    var activePlans = ALL_PLANS.filter(function (p) { return !p.retired; });
     var rooms = [
       { h: "home", en: "Home", es: "Inicio", ru: "Главная" },
       { h: "roadmap", en: "Roadmap", es: "Hoja de ruta", ru: "План работ" },
@@ -1383,17 +1326,6 @@
       drawer.innerHTML =
         '<div class="u4h-grail-head"><div><strong>Unit 4 Wiki</strong><small>1231 11th Ave · Remodel</small></div>' +
         '<button type="button" class="u4h-grail-close" id="u4hStandaloneCloseBtn" aria-label="Close sidebar">&laquo;</button></div>' +
-        '<div class="u4h-grail-grp">' + esc(ru ? "Интерактивные планы" : (es ? "Planos interactivos" : "Interactive Plans")) + "</div>" +
-        activePlans.map(function (p) {
-          var isCur = p.id === state.planId;
-          var pdfHref = getStaticPdfUrl(p.id, state.lang);
-          return '<div class="u4h-grail-row">' +
-            '<a class="u4h-grail-link' + (isCur ? " is-active" : "") + '" href="' + esc(planUrl(p.id)) + '">' +
-              esc(ru ? (p.shortRu || p.shortEn) : (es ? p.shortEs : p.shortEn)) +
-            "</a>" +
-            '<a class="u4h-grail-pdf" href="' + esc(pdfHref) + '" target="_blank" rel="noopener">PDF</a>' +
-          "</div>";
-        }).join("") +
         '<div class="u4h-grail-grp">' + esc(ru ? "Разделы Wiki" : (es ? "Páginas del proyecto" : "Wiki Pages & Rooms")) + "</div>" +
         rooms.map(function (r) {
           return '<a class="u4h-grail-link" href="' + esc(baseWiki + "#" + r.h) + '">' + esc(ru ? r.ru : (es ? r.es : r.en)) + "</a>";
@@ -1706,29 +1638,159 @@
     }
   }
 
+  function _getPrimaryStepTabs() {
+    var shell = document.querySelector(".u4h-tab-nav-shell");
+    var tl = shell
+      ? shell.querySelector("[role='tablist']")
+      : document.querySelector("#u4hBody [role='tablist'], #u4gBody [role='tablist']");
+    if (!tl) return [];
+    return Array.prototype.slice.call(tl.querySelectorAll("button, [role='tab']")).filter(function (b) {
+      return !b.disabled && (b.offsetParent !== null || b.getClientRects().length > 0);
+    });
+  }
+
+  function stepBy(delta, opts) {
+    opts = opts || {};
+    var tabs = _getPrimaryStepTabs();
+    if (tabs.length < 2) return { changed: false, index: 0, total: tabs.length };
+    var curIdx = _findActiveTabIndex(tabs);
+    var dir = delta < 0 ? -1 : 1;
+    var nextIdx = Math.max(0, Math.min(tabs.length - 1, curIdx + dir));
+    if (nextIdx === curIdx || !tabs[nextIdx]) {
+      return { changed: false, index: curIdx, total: tabs.length };
+    }
+    tabs[nextIdx].click();
+    try { window.scrollTo(0, 0); } catch (_) {}
+    setTimeout(function () {
+      enhanceInteractiveTabBars();
+      try { window.scrollTo(0, 0); } catch (_) {}
+      try {
+        var refreshedShell = document.querySelector(".u4h-tab-nav-shell");
+        var activeTab = refreshedShell && refreshedShell.querySelector(".u4h-clickable-tab[aria-selected='true']");
+        if (activeTab && activeTab.scrollIntoView) activeTab.scrollIntoView({ inline: "nearest", block: "nearest" });
+        if (opts.toast && activeTab) {
+          var lbl = (activeTab.textContent || "").replace(/\s+/g, " ").trim();
+          showRefreshToast((nextIdx + 1) + " / " + tabs.length + (lbl ? " · " + lbl : ""));
+        }
+      } catch (_) {}
+    }, 20);
+    return { changed: true, index: nextIdx, total: tabs.length };
+  }
+
+  function _isSwipeBlockedTarget(target) {
+    if (!target || !target.closest) return false;
+    if (document.querySelector(".is-pin-armed")) return true;
+    if (target.closest(
+      ".u4h-topbar, .u4h-genie-rail, .u4-pin-pop, .u4-pin-dot, .u4-pin-topbar-btn, .u4-pin-float-pill, .u4-live-ai-root, " +
+      "input, textarea, select, [role='slider'], .ke-handle, [data-drag], [data-reg], [data-drag-id], " +
+      "#atticPlatformHandle, #hvacFurnaceHandle, #zephyrHoodGroup, #ks4HoodDragHandle, [cursor='grab'], [style*='grab']"
+    )) {
+      return true;
+    }
+    var zoomVp = target.closest(".u4-zoom-viewport");
+    if (zoomVp) {
+      var stage = zoomVp.querySelector(".u4-zoom-stage");
+      if (stage) {
+        var zVar = parseFloat(stage.style.getPropertyValue("--u4-zoom") || "1");
+        var mScale = /scale\(([0-9.]+)\)/.exec(stage.style.transform || "");
+        var z = mScale ? parseFloat(mScale[1]) : zVar;
+        if (isFinite(z) && z > 1.03) return true;
+      }
+    }
+    var scroller = target.closest(".u4h-enhanced-tablist, .ke-tabs, .u4h-flat-view-tabs, .ke-table-wrap, .u4b-table-wrap, pre");
+    if (scroller && scroller.scrollWidth > scroller.clientWidth + 4) {
+      return true;
+    }
+    return false;
+  }
+
+  function installSwipeStepNavigation() {
+    if (typeof document === "undefined" || window.__u4SwipeNavInstalled) return;
+    window.__u4SwipeNavInstalled = true;
+    var active = false;
+    var multiTouch = false;
+    var startX = 0;
+    var startY = 0;
+    var startTime = 0;
+    var maxAbsDy = 0;
+
+    document.addEventListener("touchstart", function (ev) {
+      if (!ev.touches || ev.touches.length !== 1) {
+        active = false;
+        multiTouch = true;
+        return;
+      }
+      if (state.mode === "blueprint" || document.documentElement.getAttribute("data-u4-print") === "1") {
+        active = false;
+        return;
+      }
+      if (_isSwipeBlockedTarget(ev.target)) {
+        active = false;
+        return;
+      }
+      var t = ev.touches[0];
+      var vw = window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 390;
+      if (t.clientX < 22 || t.clientX > vw - 22) {
+        active = false;
+        return;
+      }
+      active = true;
+      multiTouch = false;
+      startX = t.clientX;
+      startY = t.clientY;
+      startTime = Date.now();
+      maxAbsDy = 0;
+    }, { passive: true });
+
+    document.addEventListener("touchmove", function (ev) {
+      if (!active) return;
+      if (!ev.touches || ev.touches.length > 1) {
+        multiTouch = true;
+        active = false;
+        return;
+      }
+      var t = ev.touches[0];
+      var dx = t.clientX - startX;
+      var dy = t.clientY - startY;
+      maxAbsDy = Math.max(maxAbsDy, Math.abs(dy));
+      if (maxAbsDy > 48 && Math.abs(dx) < maxAbsDy) {
+        active = false;
+      }
+    }, { passive: true });
+
+    document.addEventListener("touchend", function (ev) {
+      if (!active || multiTouch) {
+        active = false;
+        return;
+      }
+      active = false;
+      var t = ev.changedTouches && ev.changedTouches[0];
+      if (!t) return;
+      var dx = t.clientX - startX;
+      var dy = t.clientY - startY;
+      var dt = Date.now() - startTime;
+      if (dt > 800) return;
+      if (Math.abs(dx) >= 52 && Math.abs(dx) > Math.max(24, Math.abs(dy) * 1.5)) {
+        stepBy(dx < 0 ? 1 : -1, { toast: true });
+      }
+    }, { passive: true });
+
+    document.addEventListener("touchcancel", function () {
+      active = false;
+      multiTouch = false;
+    }, { passive: true });
+  }
+
+  installSwipeStepNavigation();
+
   document.addEventListener("click", function (ev) {
     var arrow = ev.target && ev.target.closest ? ev.target.closest(".u4h-tab-arrow[data-u4-tab-dir]") : null;
     if (!arrow || arrow.disabled) return;
-    var shell = arrow.closest(".u4h-tab-nav-shell");
-    var tl = shell ? shell.querySelector("[role='tablist']") : null;
-    if (!tl) return;
-    var tabs = Array.prototype.slice.call(tl.querySelectorAll("button, [role='tab']"));
-    if (tabs.length < 2) return;
-    var curIdx = _findActiveTabIndex(tabs);
     var dir = arrow.getAttribute("data-u4-tab-dir") === "prev" ? -1 : 1;
-    var nextIdx = Math.max(0, Math.min(tabs.length - 1, curIdx + dir));
-    if (nextIdx !== curIdx && tabs[nextIdx]) {
+    var res = stepBy(dir, { toast: false });
+    if (res.changed) {
       ev.preventDefault();
       ev.stopPropagation();
-      tabs[nextIdx].click();
-      setTimeout(function () {
-        enhanceInteractiveTabBars();
-        try {
-          var refreshedShell = document.querySelector(".u4h-tab-nav-shell");
-          var activeTab = refreshedShell && refreshedShell.querySelector(".u4h-clickable-tab[aria-selected='true']");
-          if (activeTab && activeTab.scrollIntoView) activeTab.scrollIntoView({ inline: "nearest", block: "nearest" });
-        } catch (_) {}
-      }, 20);
     }
   }, true);
 
@@ -1777,6 +1839,7 @@
     getStaticPdfUrl: getStaticPdfUrl,
     getStaticPdfPair: getStaticPdfPair,
     enhanceInteractiveTabBars: enhanceInteractiveTabBars,
+    stepBy: stepBy,
     init: function (opts) {
       opts = opts || {};
       if (opts.planId) state.planId = normalizePlanId(opts.planId);

@@ -642,11 +642,11 @@
     }
 
     /* The issued master-sheet drawings (panel map, schedule, open items, attic branches) sit in one collapsed
-       panel so the step stays readable; nothing in them changes. */
+       panel below the active step so the primary step drawing stays high on mobile; nothing in them changes. */
     var drawings = '<details id="u4-working-drawings" class="u4-plan-facts"' + (state.drawingsOpen ? " open" : "") + '>' +
       '<summary>' + esc(t("Working drawings: panel map, schedule, attic branches", "Dibujos de trabajo: tablero, tabla, ramales del ático", "Рабочие чертежи: щит, таблица, чердак")) + '</summary>' +
       '<div class="u4-plan-facts-body"><u4-master-details lang="' + esc(state.lang) + '"></u4-master-details></div></details>';
-    host.innerHTML = top + headerCard + drawings + body;
+    host.innerHTML = top + headerCard + body + drawings;
 
     if (window.U4ZoomPan && typeof window.U4ZoomPan.attach === "function") {
       try { window.U4ZoomPan.attach(); } catch (_) {}

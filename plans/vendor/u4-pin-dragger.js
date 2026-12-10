@@ -362,8 +362,7 @@
       tb.id = "u4TopbarPinBtn";
       tb.className = "u4-pin-topbar-btn no-print";
       tb.setAttribute("aria-pressed", state.armed ? "true" : "false");
-      tb.textContent = tr("shortChip");
-      tb.title = tr("chip");
+      setTopbarPinLabel(tb);
       wireDragAndArmButton(tb);
       topRight.insertBefore(tb, topRight.firstChild);
     }
@@ -706,6 +705,14 @@
     fp.title = words;
   }
 
+  function setTopbarPinLabel(tb) {
+    var words = String(tr("shortChip")).replace(/^\u2295\s*/, "");
+    var fullWords = String(tr("chip")).replace(/^\u2295\s*/, "");
+    tb.innerHTML = '<span class="u4-pin-tb-ico" aria-hidden="true">\u2295</span><span class="u4-pin-tb-lbl">' + esc(words) + "</span>";
+    tb.setAttribute("aria-label", fullWords);
+    tb.title = tr("chip");
+  }
+
   /* The floating pill can be moved out of the way (owner rule: floating controls are draggable and never cover
      content). A quick drag still drops a pin, as before. Press and hold it (LONG_PRESS_MS) until it lifts, then drag
      to move it; let go of a long press without moving to put it back in its default spot. The spot is kept per device
@@ -1011,8 +1018,7 @@
       }
       var tb = document.getElementById("u4TopbarPinBtn");
       if (tb) {
-        tb.textContent = tr("shortChip");
-        tb.title = tr("chip");
+        setTopbarPinLabel(tb);
         tb.dataset.lang = curLangCode;
       }
 
