@@ -351,6 +351,115 @@ def _check_single_plan_clutter(plan_dir: str, plan_slug: str) -> list[str]:
     return issues
 
 
+WALL_TRIM_PLAN_RE = re.compile(
+    r"(?i)(?:"
+    r"trim[-_\s]?plan|"
+    r"trim[-_\s]?sheets|"
+    r"wall[-_\s]?trim|"
+    r"wainscot|"
+    r"moulding|molding|"
+    r"three[-_\s]?wall.*design|"
+    r"installation[-_\s]?method[-_\s]?amendment|"
+    r"u4-packet-e-4"
+    r")"
+)
+WALL_TRIM_EXCLUDE_RE = re.compile(
+    r"(?i)(?:west-range-hood|vent-hood-wall|hood-exhaust|murphy)"
+)
+WALL_TRIM_ROOM_SLUGS = ("bathroom", "bedroom", "living-dining", "hallway", "kitchen", "laundry")
+
+
+def _infer_wall_trim_rooms(doc: dict, found_in_rooms: Sequence[str]) -> tuple[str, ...]:
+    blob = " ".join(
+        str(doc.get(k) or "")
+        for k in ("id", "path", "title", "titleEn")
+    ).lower()
+    if "u4-packet-e-4" in blob or "installation-method_amendment" in blob or "tape-fit" in blob:
+        return ("bedroom", "living-dining", "hallway")
+    inferred: list[str] = []
+    if "bathroom" in blob or "wainscot" in blob:
+        inferred.append("bathroom")
+    if any(tok in blob for tok in ("living-room", "dining-room", "living-dining", "living & dining", "living and dining")):
+        inferred.append("living-dining")
+    if "bedroom" in blob:
+        inferred.append("bedroom")
+    if "hallway" in blob or "three-wall" in blob:
+        inferred.append("hallway")
+    if "kitchen" in blob:
+        inferred.append("kitchen")
+    if "laundry" in blob:
+        inferred.append("laundry")
+    if not inferred:
+        for r in found_in_rooms:
+            if r in WALL_TRIM_ROOM_SLUGS and r not in inferred:
+                inferred.append(r)
+    return tuple(inferred)
+
+
+def check_wall_trim_dual_listing(pages_root: str) -> list[str]:
+    """Ensure every active wall/trim/moulding/wainscot plan exists in BOTH its room(s) and Walls & Floors (paint-floors)."""
+    pf_doc_path = os.path.join(pages_root, "paint-floors", "documents.json")
+    if not os.path.isfile(pf_doc_path):
+        return []
+
+    docs_by_page: dict[str, dict[str, dict]] = {}
+    for slug in (*WALL_TRIM_ROOM_SLUGS, "paint-floors"):
+        dpath = os.path.join(pages_root, slug, "documents.json")
+        if not os.path.isfile(dpath):
+            continue
+        try:
+            raw = json.loads(_read_utf8(dpath))
+        except ValueError:
+            continue
+        if not isinstance(raw, list):
+            continue
+        active_map: dict[str, dict] = {}
+        for entry in raw:
+            if isinstance(entry, dict) and not entry.get("history") and entry.get("id"):
+                active_map[str(entry["id"])] = entry
+        docs_by_page[slug] = active_map
+
+    if "paint-floors" not in docs_by_page:
+        return []
+
+    seen_docs: dict[str, dict] = {}
+    doc_locations: dict[str, list[str]] = {}
+    for slug, active_map in docs_by_page.items():
+        for doc_id, entry in active_map.items():
+            seen_docs.setdefault(doc_id, entry)
+            doc_locations.setdefault(doc_id, []).append(slug)
+
+    issues: list[str] = []
+    for doc_id in sorted(seen_docs):
+        entry = seen_docs[doc_id]
+        probe = " ".join(
+            str(entry.get(k) or "")
+            for k in ("id", "path", "title", "titleEn")
+        )
+        if WALL_TRIM_EXCLUDE_RE.search(probe) or not WALL_TRIM_PLAN_RE.search(probe):
+            continue
+
+        present_in = doc_locations.get(doc_id, [])
+        target_rooms = _infer_wall_trim_rooms(entry, present_in)
+        if "paint-floors" not in present_in:
+            issues.append(
+                f"wall/trim dual-listing: {doc_id!r} ({entry.get('titleEn') or entry.get('title')}) "
+                f"is listed in {present_in} but missing from content/pages/paint-floors/documents.json (Walls & Floors)"
+            )
+        if not target_rooms:
+            issues.append(
+                f"wall/trim dual-listing: {doc_id!r} ({entry.get('titleEn') or entry.get('title')}) "
+                f"is in Walls & Floors (paint-floors) without a matching room section"
+            )
+        for room_slug in target_rooms:
+            if room_slug in docs_by_page and room_slug not in present_in:
+                issues.append(
+                    f"wall/trim dual-listing: {doc_id!r} ({entry.get('titleEn') or entry.get('title')}) "
+                    f"is missing from content/pages/{room_slug}/documents.json"
+                )
+    return issues
+
+
 def check_changed_pages_editorial(
     root: str = ROOT,
     pages: Optional[Iterable[str]] = None,
@@ -382,6 +491,8 @@ def check_changed_pages_editorial(
         issues.extend(_check_single_page_editorial(os.path.join(pages_root, slug), slug))
     for plan_slug in target_plans:
         issues.extend(_check_single_plan_clutter(os.path.join(root, "plans", plan_slug), plan_slug))
+    if check_all_if_clean or "paint-floors" in target_pages or any(r in target_pages for r in WALL_TRIM_ROOM_SLUGS):
+        issues.extend(check_wall_trim_dual_listing(pages_root))
     return issues
 
 
