@@ -8,10 +8,10 @@
 
 | File | What | Pages | SHA-256 (first 16) |
 |---|---|---|---|
-| `src/build_r13.py` | generator: facts, words and drawings for both editions | — | `c84d94d0229e1daa` |
+| `src/build_r13.py` | generator: facts, words and drawings for both editions | — | `c65877a999c10157` |
 | `src/guided.css`, `src/builder.css` | styles, taken from Kitchen electrical R14.1 | — | — |
-| `diy-en.html` / `diy-en.pdf` | Guided Plan (crew), Parts 0 to 7 plus the owner list | 23 | `b140d7e6834350ee` / `5eae74cd4d87daeb` |
-| `builder-en.html` / `builder-en.pdf` | Builder Plan, Parts 0 to 8 plus open decisions | 10 | `1f2ef84eb3f0aacc` / `bff261eeb1e2e43c` |
+| `diy-en.html` / `diy-en.pdf` | Guided Plan (crew), Parts 0 to 7 plus the owner list | 23 | `0be18cd1a644227c` / `d726b7b76c7e8e3e` |
+| `builder-en.html` / `builder-en.pdf` | Builder Plan, Parts 0 to 8 plus open decisions | 10 | `d3a3e510ede19822` / `15e96daa2e1e74b2` |
 | `index.html`, `whole-unit-elec-guide.js` | replaced Interactive page: red notice points rooms to R13 and subpanel to R14.1 Part 1; Print PDF and Cmd+P print the active part in the on-screen language with localized whole-plan PDF links | — | — |
 
 The print button (`#u4hPdfBtn`) and browser print (`Cmd+P`) on the whole-unit page print the part currently on screen, in the language currently on screen (`EN`, `ES`, or `RU`), without interactive controls, and include a localized whole-plan PDF link bar (`./diy-en.pdf`, `./builder-en.pdf`, and Kitchen R14 Part 1 `g-1-{en,es}.pdf` / `k-1-{en,es}.pdf`); the R9 master-sheet button is gone from this page and from `plans/dining-subpanel/` (which keeps Kitchen R14 Part 1). In `plans/vendor/u4-plan-nav.js` only the `whole-unit-electrical` print entry changed.
@@ -83,7 +83,7 @@ plan-producer 2026-12-09-r26 (+ review checklist), unit4-plan-producer 2026-12-0
 **What changed**
 - Merged `origin/main` (26 commits); `index.html` regenerated with `tools/build.py`; the Electrical documents list is main's plus the two R13 PDFs.
 - Kitchen links and tags: R14.1 to R14.2 (paths unchanged on `ag/kitchen-electrical-r14-2`).
-- Room-SPEC re-check (§4 above, against the SPECs rewritten 9 Dec ~22:00): bathroom, hallway, living-dining and bedroom now carry 11/12/13 with H1 on 12; the electrical SPEC now gives JB-BATH 22.5. Still open: `bathroom/SPEC.md` sconce stations (44 1/2″/71″ from the north wall) and "vertical 13″" T1; the bedroom Wall A model vs taped length (B1/B2 stay 14 1/16″ from each end, taped).
+- Room-SPEC re-check (§4 above, against the SPECs rewritten 9 Dec ~22:00): bathroom, hallway, living-dining and bedroom now carry 11/12/13 with H1 on 12; the electrical SPEC now gives JB-BATH 22.5. `hvac/SPEC.md` now gives the attic service light and GFCI outlet to the HVAC contractor (breaker 10 stays an open owner choice in CURRENT-DECISIONS). Still open: `bathroom/SPEC.md` sconce stations (44 1/2″/71″ from the north wall) and "vertical 13″" T1; the bedroom Wall A model vs taped length (B1/B2 stay 14 1/16″ from each end, taped).
 - Later hookup connector counts fit their ports (JB-COMMON 221-413 per circuit hot and neutral, grounds on two jumpered 221-415; light box a second 221-415 per group; JB-CONDUIT-A 8× 221-412, two jumpered 221-415; JB-BATH, JB-LAUNDRY counts); neutrals grouped 11–14 at conduit A.
 - Circuit 13 one value with Bathroom R6: six runs, 112 ft now; later run to JB-CONDUIT-A 32 ft in both.
 - Hallway lights both ways (owner rule: both options get full instructions): A two switches, 14/3 through the attic, neutral in both boxes; B one switch. New Guided page (Part 5 step 3) and two figures. Room-light lengths computed per room (14/2 190 ft with A; 14/3 36 ft).
