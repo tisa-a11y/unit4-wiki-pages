@@ -8,26 +8,26 @@
 
 | File | What | Pages | SHA-256 (first 16) |
 |---|---|---|---|
-| `src/build_r13.py` | generator: facts, words and drawings for both editions | — | `50776476a19c5392` |
+| `src/build_r13.py` | generator: facts, words and drawings for both editions | — | `fd253ec86d787dfc` |
 | `src/guided.css`, `src/builder.css` | styles, taken from Kitchen electrical R14.1 | — | — |
-| `diy-en.html` / `diy-en.pdf` | Guided Plan (crew), Parts 0 to 7 plus the owner list | 22 | `a626f03413e705bb` / `e6d4315807177c56` |
-| `builder-en.html` / `builder-en.pdf` | Builder Plan, Parts 0 to 8 plus open decisions | 10 | `9ef540420c02b618` / `8393be9a42862d5e` |
-| `index.html` | replaced Interactive page: red notice now points rooms to R13 and the subpanel to R14.1 Part 1 | — | — |
+| `diy-en.html` / `diy-en.pdf` | Guided Plan (crew), Parts 0 to 7 plus the owner list | 22 | `fa575e19e76cc0cb` / `41e8a05844268cee` |
+| `builder-en.html` / `builder-en.pdf` | Builder Plan, Parts 0 to 8 plus open decisions | 10 | `2295ee64e72f0581` / `c4010d3bc075c0b5` |
+| `index.html`, `whole-unit-elec-guide.js` | replaced Interactive page: red notice points rooms to R13 and subpanel to R14.1 Part 1; Print PDF and Cmd+P print the active part in the on-screen language with localized whole-plan PDF links | — | — |
 
-The print button on the whole-unit page opens `diy-en.pdf` in every language (no Spanish edition yet); the R9 master-sheet button is gone from this page and from `plans/dining-subpanel/` (which keeps Kitchen R14 Part 1). In `plans/vendor/u4-plan-nav.js` only the `whole-unit-electrical` print entry changed.
+The print button (`#u4hPdfBtn`) and browser print (`Cmd+P`) on the whole-unit page print the part currently on screen, in the language currently on screen (`EN`, `ES`, or `RU`), without interactive controls, and include a localized whole-plan PDF link bar (`./diy-en.pdf`, `./builder-en.pdf`, and Kitchen R14 Part 1 `g-1-{en,es}.pdf` / `k-1-{en,es}.pdf`); the R9 master-sheet button is gone from this page and from `plans/dining-subpanel/` (which keeps Kitchen R14 Part 1). In `plans/vendor/u4-plan-nav.js` only the `whole-unit-electrical` print entry changed.
 
 ## 2. Locked (from the electrical SPEC and CURRENT-DECISIONS)
 
 - 11 ROOMS-A, 20 A AFCI: living 3 (LS-W, LS-E, LN-1) and bedroom 3 (B1, B2, B3); 12 ROOMS-B, 20 A AFCI: dining 3 (O-1, O-2, O-3) and H1 on the hallway wall opposite the bathroom; 13 BATH, 20 A BR120 with GFCI outlets: bathroom devices only; 14 LAUN, 20 A AFCI/GFCI: the WashTower outlet at 18″, back of the closet, east wall; 8 lights, all but the bathroom and laundry closet, room feeds join 8 at the light box above the panel later.
 - Stage 2 now: Romex to JB-COMMON (11 and 12), JB-BATH (13), JB-LAUNDRY (14), capped and labelled. Later (Builder Part 8 only): Romex to JB-CONDUIT-A, #12 THHN and one green ground down conduit A.
-- Attic boxes metal and bonded: JB-COMMON and JB-BATH 4-11/16″ square by 2-1/8″; JB-LAUNDRY 4″ square from the owner's stock. Fills: JB-COMMON 32 5/8 of 42, JB-BATH 22 1/2 of 42 (four cables), JB-LAUNDRY 13 1/2 of 30 1/4, JB-CONDUIT-A 41 1/8 of 71 1/2, light box 29 of 42.
+- Attic boxes metal and bonded: JB-COMMON and JB-BATH 4-11/16″ square by 2-1/8″; JB-LAUNDRY 4″ square from the owner's stock. Fills: JB-COMMON 32 5/8 of 42, JB-BATH 22 1/2 of 42 (four cables), JB-LAUNDRY 13 1/2 of 30 1/4, JB-CONDUIT-A 41 1/16 of 71 1/2, light box 29 of 42.
 - Room outlets horizontal, old-work plastic boxes of 20 cu in or more, centred 2″ above the baseboard top in the 4″ band (modeled 9 1/2″ to 13 1/2″); B3 in the existing baseboard opening; no box in the pocket-door wall; no outlet on the panel wall.
 - Attic guard strips 1×2 within 6 ft of the hatch, the walkway and box approaches; flat for one cable, on edge where cables cross; screwed to joists only.
 
 ## 3. OPEN (printed with options; none blocks the rough-in)
 
-Owner: (1) room lights: switch type per room (plain dimmer or vacancy switch), hallway one or two switches, fittings; recommended plain dimmers in dining, living, bedroom, vacancy switch in the hallway, two hallway switches. (2) breaker 10 owner (HVAC contractor recommended). (3) bedroom closet low-voltage cable: what it serves. (4) WashTower nameplate at delivery (electrician). (5) the old switch-height box on the hallway wall facing the bathroom (hold). (6) outlet spacing past three per room (electrician confirms).
-Field (crew, inside printed limits): each of the ten outlet stations (OPEN ____″, start points printed); access per outlet (attic drill-down or local opening with patch); each attic box spot along the cable line.
+Owner: (1) room lights: switch type per room (plain dimmer or vacancy switch), hallway one or two switches, fittings; recommended plain dimmers in dining, living, bedroom, vacancy switch in the hallway, two hallway switches. (2) breaker 10 owner (HVAC contractor recommended). (3) bedroom closet low-voltage cable: what it serves. (4) WashTower nameplate at delivery (electrician). (5) the old switch-height box on the hallway wall facing the bathroom (hold). (6) outlet spacing past three per room (electrician confirms). (Bathroom R6 BE-03 also notes T1 vertical cover-plate clearance at 13″ against the 10 11/16″ lower wainscot bead.)
+Field (crew, inside printed limits): each of the ten outlet stations (OPEN ____″, start points printed); access per wall box in closed plaster (outlets and room-light switches: attic drill-down with fire-caulked top plate, or local opening with patch); each attic box spot along the cable line.
 
 ## 4. Spec conflicts found (the electrical SPEC wins; P files not edited)
 
@@ -35,7 +35,7 @@ Field (crew, inside printed limits): each of the ten outlet stations (OPEN ____�
 - `living-dining/SPEC.md` (#10 living and bedroom, #17 dining, hallway on #13) and `bedroom/SPEC.md` (#10; B1, B2 at 11 1/2″) carry the Dec 7 numbering.
 - The electrical SPEC lists JB-BATH at 27.6 cu in, which matches five 12/2 (the old H1 count); four cables come to 22 1/2. Kitchen R14.1 Builder sheet 5 prints 27 5/8.
 - The room survey model puts bedroom Wall A east of the closet at 99 1/2″; the bedroom SPEC measures 122 1/8″ from the closet-niche opening. B1 and B2 are printed as 14 1/16″ in from each end, taped on site.
-- The bathroom plan's names B20-L and B20-R are reversed for a person facing the west wall (B20-L, at 44 1/2″, is on the right); the Builder notes it.
+- The bathroom plan's names B20-L and B20-R are reversed for a person facing the west wall: measuring north from the SW door casing edge (matching Bathroom electrical plan R6 BE-02), B20-R (7 1/2″) is on your left nearer the door, V1 is at 24 1/2″, and B20-L (38″) is on your right nearer the tub (`bathroom-plan-data.json` still carries older `local_bath_y_in` `44.5`/`71.0` figures from the north wall). Both R13 editions now use the BE-02 SW-door-casing stations and BSW → B20-R → B20-L sconce order.
 - `hvac/SPEC.md` still gives breaker 10 to our crew (flagged in the electrical SPEC).
 
 ## 5. Still stale elsewhere (not edited here)
@@ -46,10 +46,10 @@ Field (crew, inside printed limits): each of the ten outlet stations (OPEN ____�
 
 - `python3 tools/check_print_sheets.py diy-en.html`: PASS (0). `builder-en.html`: 16 findings, all code section numbers read as decimals (CEC 210.12, 314.16 and the like); Builder code citations are required.
 - `python3 tools/fast_preflight.py`: ok after `python3 tools/build.py`. Usability gate (scratch baselines): 13 of 13 PASS. Touched unit suites OK (one flaky swipe test passed on rerun). Interactive completeness: ok for bathroom, whole-unit, dining-subpanel.
-- Every page of both PDFs rendered and read: `/private/tmp/claude-501/s/140628734046/scratchpad/wu-r13/final/`.
-- Phone 390×844, Guided (screens · words incl. drawing labels · controls), targets: part and step pages 2 screens and 220 words; decision, check and owner pages 1 1/2 screens and 260 words; 0 controls on every sheet; 0 px sideways overflow.
-  Part 0: 1.39·201·0, 1.43·181·0, 1.16·131·0. Part 1: 1.76·193·0, call 1.19·257·0, 0.79·125·0, 0.95·137·0. Part 2: 1.75·172·0, call 1.00·212·0, 0.84·110·0. Part 3: 1.64·186·0, 0.99·142·0, 1.07·115·0, 0.92·123·0. Part 4: 1.47·161·0. Part 5: 1.53·178·0, 0.93·142·0. Part 6: 1.50·173·0, call 1.11·215·0, 0.73·114·0. Part 7: 1.19·250·0. Owner: 0.92·190·0. All within target.
-- Author self-check (`plan-producer` review checklist, top): crew-screen test met on every Guided part page (what, where from a named start, bring, check, and the on-site call with range, limits, start, who); Builder and Guided carry different jobs (Builder: schedule, code basis, placement tables, fills, takeoff, later hookup; Guided: steps, run pictures, Your call cards, check page, owner list); 390×844 counts above; printing: the page print button opens the whole Guided PDF (English in every language), not the current part.
+- Every page of both PDFs rendered at 1400 px and read: `/private/tmp/claude-501/s/140628734046/scratchpad/ag/r13-png/`.
+- Phone 390×844, Guided (screens · visible body words incl. drawing labels · controls), targets: part and step pages 2 screens and 220 words; decision, check and owner pages 1 1/2 screens and 260 words; 0 controls on every sheet; 0 px sideways overflow.
+  Part 0: 1.41·178·0, 1.45·167·0, 1.16·108·0. Part 1: 1.76·172·0, call 1.19·234·0, 0.79·106·0, 0.98·127·0. Part 2: 1.75·153·0, call 1.06·208·0, 0.89·103·0. Part 3: 1.64·166·0, 1.05·131·0, 1.22·134·0, 0.92·106·0. Part 4: 1.47·140·0. Part 5: 1.53·157·0, 1.11·178·0. Part 6: 1.50·153·0, call 1.11·194·0, 0.73·95·0. Part 7: 1.21·234·0. Owner: 0.92·170·0. All within target (also within target including header/footer text).
+- Author self-check (`plan-producer` review checklist, top — all PASS): crew-screen test met on every Guided part page (what, where from a named start, bring, check, and the on-site call with range, limits, start, who); Builder and Guided carry different jobs (Builder: schedule, code basis, placement tables, fills, takeoff, later hookup; Guided: steps, run pictures, Your call cards, check page, owner list); 390×844 counts above; printing: `#u4hPdfBtn` and `Cmd+P` on `plans/whole-unit-electrical/index.html` print the active part in the on-screen language (`EN`, `ES`, `RU`) without interactive controls and include localized links to the whole plan PDFs.
 
 ## 7. How to change
 

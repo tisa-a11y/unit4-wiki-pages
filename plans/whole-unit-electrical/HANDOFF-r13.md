@@ -30,9 +30,7 @@ From the Claude worker to Antigravity, 9 Dec 2026. Staged for the owner's review
   - Two Interactive checklist and task lines are reworded with concrete verbs, so the editorial gate passes.
   - The Spanish Builder is untouched; Spanish comes at publish.
 - **Print buttons.**
-  - Whole-unit page: Print PDF opens `plans/whole-unit-electrical/diy-en.pdf` in EN, ES and RU. Two changes did this:
-    - the `whole-unit-electrical` entry in `plans/vendor/u4-plan-nav.js` `STATIC_PDF_MAP` (the only change in that file);
-    - the whole-unit guide now starts the header with its own plan id (it was `dining-subpanel`), in commit `2ac2c91`.
+  - Whole-unit page (`plans/whole-unit-electrical/index.html` + `whole-unit-elec-guide.js`): Print PDF (`#u4hPdfBtn`) and browser print (`Cmd+P`) print the **current part on screen, in the language on screen (`EN`, `ES`, `RU`)**, cleanly without interactive controls, and include a localized whole-plan PDF link bar (`./diy-en.pdf`, `./builder-en.pdf`, and Kitchen R14 Part 1 `g-1-{en,es}.pdf` / `k-1-{en,es}.pdf`). `STATIC_PDF_MAP["whole-unit-electrical"]` in `plans/vendor/u4-plan-nav.js` points to `diy-en.pdf`, and commit `2ac2c91` set the whole-unit header plan id to `whole-unit-electrical`.
   - Dining-subpanel page: still prints Kitchen R14 Part 1 (`g-1-en`/`g-1-es`).
   - Checked live on a local server in all three languages on both pages, with no page errors.
 - **R9 button removal.** The "⬇ Panel Schedule PDF / PDF del Subtablero" button (R9 master sheets in `wiki-pdfs`) is removed from both `plans/whole-unit-electrical/whole-unit-elec-guide.js` and `plans/dining-subpanel/whole-unit-elec-guide.js`.
@@ -41,16 +39,15 @@ From the Claude worker to Antigravity, 9 Dec 2026. Staged for the owner's review
 - The `CHANGELOG.md` entry is added.
 
 ## Remains, item by item
-1. **Push.** The pre-push run for `bb56d74` was still going when this was written. Then push `2ac2c91` and this handoff. Confirm with `git ls-remote origin root/whole-unit-electrical-r13`.
-2. **PR.** Open it against `main` and do not merge. The body is drafted at `/private/tmp/claude-501/s/140628734046/scratchpad/wu-r13/pr-body.md`. It must end with the Claude Code line, and its print bullet needs one line about commit `2ac2c91` (the plan id fix).
-3. **Owner review.** Send the staged PDFs to the owner with the open items. They are listed in `SAVE-POINT.md` §3:
+1. **Push & PR #42 (done, staged — do not merge).** Pushed to `origin/root/whole-unit-electrical-r13` and updated PR #42 body (including commit `2ac2c91`, current-part language-aware printing + whole-plan PDF links, and cross-family review fixes).
+2. **Cross-family review (done on branch).** Antigravity (Gemini 4 Carbon High) reviewed all 22 Guided pages, 10 Builder pages, and 4 Bathroom R6 pages at 1400 px (`/private/tmp/claude-501/s/140628734046/scratchpad/ag/r13-png/`, report at `/private/tmp/claude-501/s/140628734046/scratchpad/ag/r13-report.md`) and fixed all findings: SVG label/wall/run collisions and 390 px whole-unit floor-plan label sizing; West-wall Bathroom stations synced to Bathroom R6 `BE-02` (`B20-R` 7 1/2″, `V1` 24 1/2″, `B20-L` 38″ from SW door casing; `BSW → B20-R → B20-L`; South-wall door drawn; `T1` cover-plate check noted); Part 5 `White 14/3`, closed-plaster switch fishing, and hallway switch-height box hold guard; top-plate fire caulk; `JB-CONDUIT-A` exact `41 1/16 of 71 1/2` fill; and Builder Part 8 `"Later, once Stage 1 is complete and the walls are closed"` (replacing `"signed off"`).
+3. **Owner review.** Send the staged PDFs to the owner with the open items listed in `SAVE-POINT.md` §3:
    - the room-light switch type and hallway switching;
    - breaker 10;
    - the closet low-voltage cable;
    - the WashTower nameplate;
    - the old hallway switch-height box;
-   - outlet spacing.
-4. **Cross-family review.** Run a non-author review (`04 Reviews/`) before main, per wiki rule 5.
+   - outlet spacing (plus Bathroom R6 BE-03 T1 cover-plate trim clearance).
 5. **Spanish.** At the owner's publish go, make `diy-es` and `builder-es`. R12 `builder-es.*` is still in this folder and stale. Then point the `es` entry of `STATIC_PDF_MAP["whole-unit-electrical"]` at `diy-es.pdf`.
 6. **Not asked for, still stale on the replaced pages.** The "Working drawings" panel (`master-details.js`, inside the collapsed plan-facts box on both the whole-unit and dining-subpanel pages) still embeds and links the R9 sheets E-02A, E-04A and E-06A. The page notice already says "do not use"; remove the panel only if asked.
 7. **Doc targets in P (not done).** Under the Unit 4 overlay these need the plan's row in the plan module backlog and DOCUMENTATION-MAP Part D. The room SPEC conflicts in `SAVE-POINT.md` §4 also need fixing by their owner:
@@ -90,7 +87,7 @@ From the Claude worker to Antigravity, 9 Dec 2026. Staged for the owner's review
   - The fireplace and hutch are drawn for context only.
 - **Panel guide scripts:** `plans/whole-unit-electrical/whole-unit-elec-guide.js` and `plans/dining-subpanel/whole-unit-elec-guide.js` are separate copies; edit both when a change applies to both.
 - **Crew pages:**
-  - Never print the owner's name, crew names, prices, D04, ruling IDs or permit or inspection words. Say "later".
+  - Never print the owner's name, crew names, prices, the retired subpanel short code, ruling IDs or permit or inspection words. Say "later".
   - Do not read or write `continuity/TISA-RULINGS.md`.
 - **Playwright:** the browser cache is missing. Launch with `executable_path="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"`.
 

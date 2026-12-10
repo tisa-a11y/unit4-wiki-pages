@@ -58,8 +58,8 @@ def inch(x: float) -> str:
 ROOMS = {
     "kitchen": ("Kitchen", [(31.5, 108), (147, 108), (147, 234), (0, 234), (0, 174), (31.5, 174)], (74, 180)),
     "landing": ("Stair landing", [(72, 38), (147, 38), (147, 108), (72, 108)], (110, 52)),
-    "bath": ("Bathroom", [(207, 0), (279.125, 0), (279.125, 88), (207, 88)], (236, 72)),
-    "laundry": ("Laundry", [(279.125, 5.4), (315.4, 5.4), (315.4, 88), (279.125, 88)], (297, 52)),
+    "bath": ("Bathroom", [(207, 0), (279.125, 0), (279.125, 88), (207, 88)], (239, 72)),
+    "laundry": ("Laundry", [(279.125, 5.4), (315.4, 5.4), (315.4, 88), (279.125, 88)], (297, 34)),
     "bedroom": ("Bedroom", [(315.4, 0), (437.525, 0), (474, 34), (474, 96), (437.525, 136), (352, 136), (352, 88), (315.4, 88)], (425, 108)),
     "closet": ("Closet", [(315.4, 0), (338.025, 0), (338.025, 82.3125), (315.4, 82.3125)], (326.7, 40)),
     "hall": ("Hallway", [(147, 58), (207, 58), (207, 88), (352.4, 88), (352.4, 142), (147, 142)], (178, 132)),
@@ -102,13 +102,13 @@ LEGS = {
     12: [("12 Dining", ["O-1", "O-2", "O-3"]), ("12 Hall", ["H1"])],
 }
 
-# Bathroom devices (circuit 13). Stations from the north tub back wall (N-S) or the SW corner (E-W).
+# Bathroom devices (circuit 13). West wall from the SW door casing (N); east wall & ceiling from the north tub back wall (S); south wall from SE/SW.
 BATH = [
-    ("V1", "Vanity outlet (GFCI)", "West wall", 207.0, 56.0, 48.0, "56″ south of the tub back wall"),
-    ("B20-L", "Sconce, left", "West wall", 207.0, 44.5, 65.0, "44 1/2″ south of the tub back wall"),
-    ("B20-R", "Sconce, right", "West wall", 207.0, 71.0, 65.0, "71″ south of the tub back wall"),
+    ("V1", "Vanity outlet (GFCI)", "West wall", 207.0, 56.0, 48.0, "24 1/2″ north of the SW door casing"),
+    ("B20-L", "Sconce, tub side", "West wall", 207.0, 42.5, 65.0, "38″ north of the SW door casing"),
+    ("B20-R", "Sconce, door side", "West wall", 207.0, 73.0, 65.0, "7 1/2″ north of the SW door casing"),
     ("T1", "Toilet outlet (GFCI)", "East wall", 279.125, 73.4375, 13.0, "73 7/16″ south of the tub back wall"),
-    ("BSW", "Two-gang switch box", "South wall, east of the door", 262.8125, 82.125, 48.0, "55 13/16″ east of the SW corner"),
+    ("BSW", "Two-gang switch box", "South wall, east of the door", 262.8125, 82.125, 48.0, "16 5/16″ west of SE (55 13/16″ east of SW)"),
     ("BLT", "Ceiling light", "Ceiling", 243.0625, 45.0, CEIL, "middle of the room"),
     ("BFAN", "Exhaust fan", "Ceiling", 219.5, 15.0, CEIL, "12 1/2″ east of the west wall, 15″ south of the tub back wall"),
 ]
@@ -237,13 +237,19 @@ def plan(v: View, *, focus=(), label_rooms=(), outlets=(), out_labels=True, legs
     for a, b in later:
         o.append(f'<polyline points="{v.pts([a, (a[0], b[1]) if False else (b[0], a[1]), b])}" fill="none" stroke="{LATER}" stroke-width="2.2" stroke-dasharray="7 5"/>')
     if lights:
+        if fs >= 18 and v.W >= 600:
+            sbox, sfs = 15, 14
+        elif fs >= 13:
+            sbox, sfs = 12, 11
+        else:
+            sbox, sfs = 10, 9
         for name, lxy, sws in LIGHTS:
             for sw in sws:
                 if light_runs:
                     o.append(f'<polyline points="{v.pts([sw, (sw[0], lxy[1]), lxy])}" fill="none" stroke="{TEAL}" stroke-width="2" stroke-dasharray="1 0"/>')
                 sx, sy = v.X(sw[0]), v.Y(sw[1])
-                o.append(f'<rect x="{sx - 5}" y="{sy - 5}" width="10" height="10" fill="#fff" stroke="{TEAL}" stroke-width="2"/>')
-                o.append(t(sx, sy + 4, "S", "num-dk", extra=' style="font-size:9px"'))
+                o.append(f'<rect x="{sx - sbox / 2}" y="{sy - sbox / 2}" width="{sbox}" height="{sbox}" fill="#fff" stroke="{TEAL}" stroke-width="2"/>')
+                o.append(t(sx, sy + round(sfs * 0.38, 1), "S", "num-dk", extra=f' style="font-size:{sfs}px"'))
             for xy in [lxy] + ([LIGHTS_2] if name == "Hallway" else []):
                 o.append(f'<circle cx="{v.X(xy[0])}" cy="{v.Y(xy[1])}" r="7" fill="#fff" stroke="{TEAL}" stroke-width="2.2"/>')
     for oid in outlets:
@@ -531,24 +537,32 @@ def call(title, rows, aid):
 
 
 def wire(color):
-    return f'<span class="u4-wire-pill wire-{color}">{"Yellow 12/2" if color == "yellow" else "White 14/2"}</span>'
+    if color == "yellow":
+        lbl = "Yellow 12/2"
+    elif color == "white3":
+        lbl = "White 14/3"
+    else:
+        lbl = "White 14/2"
+    cls = "yellow" if color == "yellow" else "white"
+    return f'<span class="u4-wire-pill wire-{cls}">{lbl}</span>'
 
 
 def guided() -> str:
     S = Sheets(G_FOOT)
     Y12 = wire("yellow")
     W14 = wire("white")
+    W143 = wire("white3")
 
     # ---- Part 0
-    v = View(-6, -8, 514, 306, W=720, pad=12)
+    v = View(20, -8, 514, 306, W=720, pad=12)
     o = plan(v, label_rooms=("bath", "laundry", "bedroom", "hall", "dining", "living"),
              outlets=[x[0] for x in OUTLETS], out_labels=False, boxes=("JB-COMMON", "JB-BATH", "JB-LAUNDRY", "light"),
-             bath=True, laundry=True, lights=True, label="Whole unit from above, north up: every room box in this plan", room_fs=15, fs=15)
-    floor_fig = close_plan(o, v, [north(v, x=v.W - 30, y=v.H - 62),
-                                  t(v.X(285) + 12, v.Y(142) + 22, "JB-COMMON", "lab", "start", f' style="fill:{LATER}"'),
-                                  t(v.X(262) - 12, v.Y(30) + 5, "JB-BATH", "lab", "end", f' style="fill:{LATER}"'),
-                                  t(v.X(152) + 12, v.Y(200) + 5, "light box", "lab", "start", f' style="fill:{LATER}"'),
-                                  t(v.X(297), v.Y(70) + 46, "JB-LAUNDRY", "lab", extra=f' style="fill:{LATER}"')])
+             bath=True, laundry=True, lights=True, label="Whole unit from above, north up: every room box in this plan", room_fs=19, fs=19)
+    floor_fig = close_plan(o, v, [north(v, x=v.W - 34, y=v.H - 64),
+                                  t(v.X(285) - 6, v.Y(142) + 26, "JB-COMMON", "lab", "end", f' style="font-size:18px;fill:{LATER}"'),
+                                  t(v.X(250), v.Y(30) - 12, "JB-BATH", "lab", "middle", f' style="font-size:17px;fill:{LATER}"'),
+                                  t(v.X(152) + 12, v.Y(200) + 6, "light box", "lab", "start", f' style="font-size:18px;fill:{LATER}"'),
+                                  t(v.X(278), v.Y(102), "JB-LAUNDRY", "lab", "middle", f' style="font-size:17px;fill:{LATER}"')])
     S.add("g-part0", opener(
         0, "Rooms electrical: what you will build",
         "Every room outside the kitchen gets new wiring now, up to a box in the attic.",
@@ -572,7 +586,7 @@ def guided() -> str:
           "</tbody></table>"
           "<h2>Your calls on site</h2><ul>"
           "<li>Where each room outlet goes along its wall (Parts 1 and 2).</li>"
-          "<li>How to reach each outlet box: from the attic, or a small opening in the wall (Part 1).</li>"
+          "<li>How to reach each wall box in closed plaster: from the attic, or a small opening in the wall (Parts 1, 2 and 5).</li>"
           "<li>Where each attic box sits along the cable line (Part 6).</li>"
           "</ul><h2>Ask the owner first</h2><ul>"
           "<li>Before Part 5: the switch type in each room and the hallway switches. The full list is on the last page.</li>"
@@ -592,15 +606,15 @@ def guided() -> str:
     v1 = View(272, -12, 514, 306, W=360, pad=12)
     o = plan(v1, focus=("bedroom", "living", "closet"), label_rooms=("bedroom", "living"),
              outlets=["B1", "B2", "B3", "LN-1", "LS-W", "LS-E"], boxes=("JB-COMMON",), legs=LEGS[11],
-             ids_offset={"B1": (0, 24, "middle"), "B2": (0, 24, "middle"), "B3": (0, -12, "middle"), "LN-1": (0, 24, "middle"),
-                         "LS-W": (0, -14, "middle"), "LS-E": (0, -14, "middle")},
+             ids_offset={"B1": (8, 22, "start"), "B2": (0, 24, "middle"), "B3": (-10, -10, "end"), "LN-1": (10, 22, "start"),
+                         "LS-W": (-10, -14, "end"), "LS-E": (0, -14, "middle")},
              label="Living room and bedroom from above: the six outlets", fs=14, room_fs=14)
     fpx = v1.X(398.5)
     p1fig = close_plan(o, v1, [
         f'<rect x="{fpx - 31.5 * v1.s / 2}" y="{v1.Y(297.75) - 10}" width="{31.5 * v1.s}" height="10" fill="#e3d5c3" stroke="#8c7444"/>',
         t(fpx, v1.Y(297.75) - 16, "fireplace", "ctx"),
-        t(v1.X(285) - 4, v1.Y(142) + 24, "JB-COMMON", "lab", "start", ' style="font-size:13px;fill:#8a5a1c"'),
-        north(v1, x=v1.W - 30, y=v1.Y(150))])
+        t(v1.X(296), v1.Y(142) + 22, "JB-COMMON", "lab", "start", ' style="font-size:13px;fill:#8a5a1c"'),
+        north(v1, x=v1.W - 28, y=8)])
     S.add("g-part1", opener(
         1, "Living room and bedroom outlets",
         "Six outlets on breaker 11: three in the living room, three in the bedroom.",
@@ -637,9 +651,9 @@ def guided() -> str:
     ], fig(band_svg(close=True), "Close up, face-on: the plate test.")))
 
     S.add("g-part1-pull", action(3, "p1-a3", "Pull the cable.", [
-        f"<b>Bring</b>: {Y12}, about {sum(leg_lengths(BOXES['JB-COMMON']['xy'], LEGS[11][0][1]))} ft for the bedroom run and about {sum(leg_lengths(BOXES['JB-COMMON']['xy'], LEGS[11][1][1]))} ft for the living room run.",
+        f"<b>Bring</b>: {Y12}, about {sum(leg_lengths(BOXES['JB-COMMON']['xy'], LEGS[11][0][1]))} ft for the bedroom run and about {sum(leg_lengths(BOXES['JB-COMMON']['xy'], LEGS[11][1][1]))} ft for the living room run; fire caulk.",
         "<b>Bedroom run</b>: JB-COMMON, B3, B1, B2. <b>Living room run</b>: JB-COMMON, LN-1, LS-W, LS-E. Each hop goes up into the attic and down to the next box.",
-        "At the JB-COMMON spot leave 18″ of cable, ends taped. Label them “11 Bedroom” and “11 Living”. They go into the box in Part 6.",
+        "At the JB-COMMON spot leave 18″ of cable, ends taped. Label them “11 Bedroom” and “11 Living”. Seal every hole drilled through a top plate into the attic with fire caulk.",
         "<b>Check</b>: two cables in every box except the last one of each run, which has one.",
     ], fig(chain_svg("JB-COMMON", LEGS[11], label="Run picture, breaker 11"), "The two runs, as if the wall were cut open.")))
 
@@ -647,7 +661,7 @@ def guided() -> str:
     v2 = View(140, 50, 300, 306, W=360, pad=12)
     o = plan(v2, focus=("dining", "hall"), label_rooms=("dining", "hall"), outlets=["O-1", "O-2", "O-3", "H1"],
              boxes=("JB-COMMON",), bath=False, legs=LEGS[12],
-             ids_offset={"O-1": (-4, 26, "end"), "H1": (4, -12, "start"), "O-2": (0, -14, "middle"), "O-3": (0, -14, "middle")},
+             ids_offset={"O-1": (-8, 24, "end"), "H1": (4, -12, "start"), "O-2": (-8, -12, "end"), "O-3": (0, -14, "middle")},
              label="Dining room and hallway from above: the four outlets", fs=14, room_fs=14)
     hx0, hx1 = v2.X(190), v2.X(252)
     p2fig = close_plan(o, v2, [
@@ -657,7 +671,8 @@ def guided() -> str:
         t(v2.X(240), v2.Y(88) - 8, "bathroom door", "ctx"),
         t(v2.X(285) - 10, v2.Y(142) + 24, "JB-COMMON", "lab", "end", ' style="font-size:13px;fill:#8a5a1c"'),
         t(v2.X(150), v2.Y(236), "panel wall:", "ctx", "start", ' style="font-size:13px"'),
-        t(v2.X(150), v2.Y(236) + 16, "no outlets", "ctx", "start", ' style="font-size:13px"')])
+        t(v2.X(150), v2.Y(236) + 16, "no outlets", "ctx", "start", ' style="font-size:13px"'),
+        north(v2, x=v2.W - 28, y=8)])
     S.add("g-part2", opener(
         2, "Dining room and hallway outlets",
         "Four outlets on breaker 12: three in the dining room, one in the hallway.",
@@ -679,13 +694,14 @@ def guided() -> str:
         + action(2, "p2-a2", "Set the four boxes.", [
             "<b>Bring</b>: four old-work plastic boxes, 20 cu in or more.",
             "<b>Measure from</b>: the baseboard top; centre 2″ above it, lying on its side.",
+            "<b>Watch out</b>: leave the old box at switch height on that hallway wall as found.",
             "<b>Check</b>: the test plate clears both the baseboard and the line 4″ above it.",
         ]))
 
     S.add("g-part2-pull", action(3, "p2-a3", "Pull the cable.", [
-        f"<b>Bring</b>: {Y12}, about {sum(leg_lengths(BOXES['JB-COMMON']['xy'], LEGS[12][0][1]))} ft for the dining run and about {sum(leg_lengths(BOXES['JB-COMMON']['xy'], LEGS[12][1][1]))} ft for the hallway run.",
+        f"<b>Bring</b>: {Y12}, about {sum(leg_lengths(BOXES['JB-COMMON']['xy'], LEGS[12][0][1]))} ft for the dining run and about {sum(leg_lengths(BOXES['JB-COMMON']['xy'], LEGS[12][1][1]))} ft for the hallway run; fire caulk.",
         "<b>Dining run</b>: JB-COMMON, O-1, O-2, O-3. <b>Hallway run</b>: JB-COMMON to H1, on its own.",
-        "Leave 18″ at the JB-COMMON spot, ends taped, labelled “12 Dining” and “12 Hall”.",
+        "Leave 18″ at the JB-COMMON spot, ends taped, labelled “12 Dining” and “12 Hall”. Seal top-plate holes in the attic with fire caulk.",
         "<b>Check</b>: four cables now wait at the JB-COMMON spot: two for 11, two for 12.",
     ], fig(chain_svg("JB-COMMON", LEGS[12], label="Run picture, breaker 12"), "The two runs, as if the wall were cut open.")))
 
@@ -715,31 +731,33 @@ def guided() -> str:
 
     tub = (0, 33, 0, 22, "tub")
     west = wall_svg("West wall, from inside: tub on your right", 82.125,
-                    [("B20-L", 82.125 - 44.5, 65, 5, 5), ("V1", 82.125 - 56, 48, 2.5, 4), ("B20-R", 82.125 - 71, 65, 5, 5)],
-                    left="south", right="tub back wall", label="Bathroom west wall, face-on from inside", show_h=74,
-                    context=[(82.125 - 33, 82.125, 0, 22, "tub")])
+                    [("B20-R", 1.625 + 7.5, 65, 5, 5), ("V1", 1.625 + 24.5, 48, 2.5, 4), ("B20-L", 1.625 + 38.0, 65, 5, 5)],
+                    left="SW door casing", right="tub back wall", label="Bathroom west wall, face-on from inside", show_h=74,
+                    context=[(0, 1.625, 0, 74, ""), (82.125 - 33, 82.125, 0, 22, "tub")])
     east = wall_svg("East wall, from inside: tub on your left", 82.125, [("T1", 73.4375, 13, 2.5, 4)],
                     left="tub back wall", right="south", label="Bathroom east wall, face-on from inside", show_h=30,
                     context=[tub])
-    south = wall_svg("South wall, from inside: the door is to the right", 72.125, [("BSW", 72.125 - 55.8125, 48, 4, 4)],
-                     left="east corner", right="SW corner", label="Bathroom south wall, face-on from inside", show_h=60)
+    south = wall_svg("South wall, from inside: the door is to the right", 72.125, [("BSW", 16.3125, 48, 4, 4)],
+                     left="east corner", right="SW corner", label="Bathroom south wall, face-on from inside", show_h=60,
+                     context=[(37.875, 65.875, 0, 60, "door")])
     S.add("g-part3-west", action(2, "p3-a2", "West wall: the vanity outlet and the sconces.", [
-        "<b>Measure from</b>: the tub back wall (north), along the wall; heights from the finished floor.",
-        "<b>V1</b> at 48″ up, 56″ from the tub back wall.",
-        "<b>Sconces</b> at 65″ up: B20-L 44 1/2″ and B20-R 71″ from the tub back wall. Facing the wall, B20-L is the one on your right.",
+        "<b>Measure from</b>: the SW door casing edge (on your left, facing the wall); heights from the finished floor.",
+        "<b>V1</b> at 48″ up, 24 1/2″ north of the SW door casing.",
+        "<b>Sconces</b> at 65″ up: B20-R 7 1/2″ (on your left, nearer the door) and B20-L 38″ (on your right, nearer the tub) from the SW door casing.",
         "<b>Bring</b>: a deep box for V1; two fixture boxes, 15 1/2 cu in or more, for the sconces.",
         "<b>Check</b>: each box flush with where the finished wall face will be.",
     ], fig(west, "Facing the west wall, from inside the room.")))
     S.add("g-part3-es", action(3, "p3-a3", "East and south walls: the toilet outlet and the switches.", [
         "<b>T1</b>: east wall, 13″ up, 73 7/16″ from the tub back wall, standing up.",
-        "<b>BSW</b>: south wall, 48″ up, 55 13/16″ east of the SW corner: a two-gang box beside the door.",
+        "<b>Watch out</b>: test a 4 1/2″ by 2 3/4″ cover plate at T1 above the 10 11/16″ lower wainscot bead; ask the owner before setting the box if it touches.",
+        "<b>BSW</b>: south wall, 48″ up, 16 5/16″ west of the east corner (55 13/16″ east of the SW corner): a two-gang box beside the door.",
         "<b>Check</b>: the switch box clears the door casing.",
     ], fig(east, "Facing the east wall.") + fig(south, "Facing the south wall.")))
 
     S.add("g-part3-pull", action(4, "p3-a4", "Pull the cable.", [
         f"<b>Bring</b>: {Y12} for every bathroom run, about 70 ft in all.",
         "<b>Up to JB-BATH</b>: one cable each from V1, T1 and BSW. Leave 18″, ends taped, labelled “13 V1”, “13 T1”, “13 switch”.",
-        "<b>In the room</b>: V1 to the fan; BSW to the ceiling light; BSW to the left sconce, then on to the right sconce.",
+        "<b>In the room</b>: V1 to the fan; BSW to the ceiling light; BSW to the door-side sconce (B20-R), then on to the tub-side sconce (B20-L).",
         "<b>Check</b>: the ceiling boxes are set before the ceiling closes: the light on its 24 cu in box, the fan in its own housing.",
     ], fig(chain_svg("JB-BATH", [("13", ["V1", "T1", "BSW"])], label="Run picture, breaker 13"), "The three cables to the attic box.")))
 
@@ -747,8 +765,8 @@ def guided() -> str:
     vl = View(236, -6, 358, 96, W=360, pad=12)
     o = plan(vl, focus=("laundry",), label_rooms=(), laundry=True, boxes=("JB-LAUNDRY",), label="Laundry closet from above", fs=14)
     lfig = close_plan(o, vl, [
-        t(vl.X(LAUN[0]) - 12, vl.Y(LAUN[1]) + 30, "WashTower", "lab-b", "end"),
-        t(vl.X(LAUN[0]) - 12, vl.Y(LAUN[1]) + 48, "outlet, 18″ up", "lab-b", "end"),
+        t(vl.X(297.3), vl.Y(LAUN[1]) + 28, "WashTower", "lab-b", "middle", ' style="font-size:14px"'),
+        t(vl.X(297.3), vl.Y(LAUN[1]) + 45, "outlet, 18″", "lab-b", "middle", ' style="font-size:14px"'),
         t(vl.X(297), vl.Y(70) + 26, "JB-LAUNDRY", "lab", extra=' style="font-size:13px;fill:#8a5a1c"'),
         t(vl.X(297), vl.Y(5.4) + 22, "back", "ctx"),
         t(vl.X(297), vl.Y(94), "door", "ctx")])
@@ -765,8 +783,10 @@ def guided() -> str:
     # ---- Part 5: room lights
     vr = View(140, -6, 514, 306, W=360, pad=10)
     o = plan(vr, focus=("dining", "living", "bedroom", "hall"), label_rooms=("dining", "living", "bedroom", "hall"),
-             lights=True, light_runs=True, boxes=("light",), label="Room lights and switches from above", fs=12, room_fs=12)
-    rfig = close_plan(o, vr, [t(vr.X(152) + 12, vr.Y(200) + 4, "light box", "lab", "start", ' style="font-size:12px;fill:#8a5a1c"')])
+             lights=True, light_runs=True, boxes=("light",), label="Room lights and switches from above", fs=13, room_fs=13)
+    rfig = close_plan(o, vr, [
+        t(vr.X(152) + 8, vr.Y(194), "light", "lab", "start", ' style="font-size:13px;fill:#8a5a1c"'),
+        t(vr.X(152) + 8, vr.Y(194) + 14, "box", "lab", "start", ' style="font-size:13px;fill:#8a5a1c"')])
     S.add("g-part5", opener(
         5, "Room lights", "Breaker 8 feeds every light outside the bathroom and the laundry closet.",
         ["Ask the owner first: the switch type in each room, and the hallway switches.", "Lights and switches stay at their old spots."],
@@ -778,25 +798,26 @@ def guided() -> str:
         ], fig(rfig, "From above, north up.", "Circles: ceiling lights. Squares marked S: switches.")))
 
     S.add("g-part5-run", action(2, "p5-a2", "Wire one room at a time.", [
-        f"<b>Bring</b>: {W14}, about 25 ft per room plus the run to the light box above the panel, and a switch box for each switch.",
-        "Down from the attic to the switch box at 48″; from the switch box back up and across to the light.",
+        f"<b>Bring</b>: {W14}, about 25 ft per room plus the run to the light box above the panel; {W143}, about 25 ft for the hallway; a switch box for each switch; fire caulk.",
+        "Down from the attic to the switch box at 48″; from the switch box back up and across to the light. Look down the wall from the attic first: fish down where clear, or open at the box and mark for a patch. Seal top-plate holes with fire caulk.",
         "Run each room’s feed through the attic to the light box above the panel. Leave it coiled beside the box, capped, labelled “8 Dining” and so on. It joins the light box later.",
-        "<b>Check</b>: hallway, two switches: a 3-wire cable between them, whatever the owner picks.",
+        "<b>Watch out</b>: leave the old switch-height box on the hallway wall facing the bathroom as found.",
+        "<b>Check</b>: hallway, two switches: the 3-wire cable runs between them, whatever the owner picks.",
     ], fig(light_pattern_svg(), "Side view, one room.")))
 
     # ---- Part 6: attic boxes
     va = View(60, -6, 340, 250, W=360, pad=10)
     o = plan(va, focus=(), label_rooms=(), attic=True, guard=True, boxes=("JB-COMMON", "JB-BATH", "JB-LAUNDRY", "light", "conduitA"),
-             label="Attic plan: the hatch, the walkway, the cable line and the boxes", fs=12, kitchen_note=False, panel=False)
+             label="Attic plan: the hatch, the walkway, the cable line and the boxes", fs=13, kitchen_note=False, panel=False)
     afig = close_plan(o, va, [
-        t(va.X(112), va.Y(74) - 32, "hatch", "lab-b"),
-        t(va.X(285), va.Y(142) + 22, "JB-COMMON", "lab", extra=' style="font-size:12px"'),
-        t(va.X(152) + 12, va.Y(200), "light box", "lab", "start", ' style="font-size:12px"'),
-        t(va.X(262), va.Y(30) - 12, "JB-BATH", "lab", extra=' style="font-size:12px"'),
-        t(va.X(232), va.Y(142) - 8, "cable line", "ctx", extra=' style="font-size:12px"'),
-        t(va.X(300), va.Y(70) - 12, "JB-LAUNDRY", "lab", extra=' style="font-size:12px"'),
-        t(va.X(152) + 12, va.Y(228), "JB-CONDUIT-A", "lab", "start", ' style="font-size:12px"'),
-        t(va.X(196), va.Y(110), "walkway", "ctx", "start", ' style="font-size:12px"'),
+        t(va.X(112), va.Y(56) - 8, "hatch", "lab-b"),
+        t(va.X(285) - 4, va.Y(142) + 22, "JB-COMMON", "lab", "end", ' style="font-size:13px"'),
+        t(va.X(152) + 12, va.Y(200), "light box", "lab", "start", ' style="font-size:13px"'),
+        t(va.X(243), va.Y(30) - 12, "JB-BATH", "lab", "middle", ' style="font-size:13px"'),
+        t(va.X(226), va.Y(142) - 8, "cable line", "ctx", extra=' style="font-size:13px"'),
+        t(va.X(297), va.Y(104), "JB-LAUNDRY", "lab", "middle", ' style="font-size:13px"'),
+        t(va.X(152) + 12, va.Y(228), "JB-CONDUIT-A", "lab", "start", ' style="font-size:13px"'),
+        t(va.X(188), va.Y(110), "walkway", "ctx", "start", ' style="font-size:13px"'),
         north(va, x=va.W - 26, y=va.H - 52)])
     S.add("g-part6", opener(
         6, "The attic boxes", "Three metal boxes take the room cables. They stay capped.",
@@ -845,10 +866,10 @@ def guided() -> str:
           "<li>☐ Every room light and switch box in; each room’s feed coiled at the light box above the panel, labelled.</li></ul>"
           "<h2>Attic</h2><ul class='ticks'>"
           "<li>☐ JB-COMMON holds four labelled cables, JB-BATH three, JB-LAUNDRY one, all capped, covers on.</li>"
-          "<li>☐ Guard strips in place; no screws in the roof deck.</li>"
+          "<li>☐ Guard strips in place; no screws in the roof deck; top-plate holes sealed with fire caulk.</li>"
           "<li>☐ The bedroom closet ceiling stays open: the low-voltage cable is coiled at its left side and up into the attic.</li>"
           "<li>☐ Nothing is connected to the panel.</li></ul>"
-          "<h2>Photos</h2><p>One photo of every open wall and ceiling with a tape in the shot, before it closes.</p>"
+          "<h2>Photos (requested)</h2><p>A photo of every open wall and ceiling with a tape in the shot, before it closes.</p>"
           "</div>")
 
     S.add("g-owner", '<div class="endpage" id="owner-list"><p class="part-name">Whole-unit electrical · Guided Plan · End</p>'
@@ -915,16 +936,20 @@ def builder() -> str:
              later=[(BOXES["JB-COMMON"]["xy"], CONDUIT_A_BOX), (BOXES["JB-BATH"]["xy"], (BOXES["JB-BATH"]["xy"][0], 142)),
                     (BOXES["JB-LAUNDRY"]["xy"], (BOXES["JB-LAUNDRY"]["xy"][0], 142))],
              attic=False, fs=11, room_fs=12, label="Whole unit from above, north up: room devices, attic boxes and runs",
-             ids_offset={"B1": (0, 20, "middle"), "B2": (0, 20, "middle"), "B3": (0, -9, "middle"), "LN-1": (0, 18, "middle"),
-                         "LS-W": (0, -10, "middle"), "LS-E": (0, -10, "middle"), "O-1": (-8, 18, "end"), "H1": (6, -8, "start"),
-                         "O-2": (0, -10, "middle"), "O-3": (0, -10, "middle")})
-    tags = []
-    for b, (dx, dy, anc) in {"JB-COMMON": (10, 22, "start"), "JB-BATH": (10, 4, "start"), "JB-LAUNDRY": (4, 40, "start")}.items():
-        x, y = BOXES[b]["xy"]
-        tags.append(t(v.X(x) + dx, v.Y(y) + dy, b + " (attic)", "tag", anc, f' style="fill:{LATER}"'))
-    tags.append(t(v.X(152) + 12, v.Y(200) - 2, "light box (R14.1)", "tag", "start", f' style="fill:{LATER}"'))
-    tags.append(t(v.X(152) + 12, v.Y(230) + 6, "JB-CONDUIT-A (R14.1)", "tag", "start", f' style="fill:{LATER}"'))
-    tags.append(north(v, x=v.W - 30, y=v.H - 56))
+             ids_offset={"B1": (8, 20, "start"), "B2": (0, 20, "middle"), "B3": (-8, -9, "end"), "LN-1": (10, 18, "start"),
+                         "LS-W": (-8, -10, "end"), "LS-E": (0, -10, "middle"), "O-1": (-10, 18, "end"), "H1": (6, -8, "start"),
+                         "O-2": (-8, -10, "end"), "O-3": (0, -10, "middle")})
+    tags = [
+        t(v.X(285) - 6, v.Y(142) + 20, "JB-COMMON (attic)", "tag", "end", f' style="fill:{LATER}"'),
+        t(v.X(250), v.Y(14), "JB-BATH", "tag", "middle", f' style="fill:{LATER}"'),
+        t(v.X(250), v.Y(14) + 11, "(attic)", "tag", "middle", f' style="fill:{LATER}"'),
+        t(v.X(292), v.Y(102), "JB-LAUNDRY (attic)", "tag", "end", f' style="fill:{LATER}"'),
+        t(v.X(152) + 10, v.Y(194), "light box", "tag", "start", f' style="fill:{LATER}"'),
+        t(v.X(152) + 10, v.Y(194) + 12, "(R14.1)", "tag", "start", f' style="fill:{LATER}"'),
+        t(v.X(152) + 10, v.Y(236), "JB-CONDUIT-A", "tag", "start", f' style="fill:{LATER}"'),
+        t(v.X(152) + 10, v.Y(236) + 12, "(R14.1)", "tag", "start", f' style="fill:{LATER}"'),
+        north(v, x=v.W - 30, y=v.H - 56),
+    ]
     p0 = close_plan(o, v, tags)
     bsheet(S, "b-part0", "Part 0 · Start here",
            "Rooms outside the kitchen: breakers 8 and 11 to 14, Stage 2. Every room run goes now to its own attic ceiling box, capped and labelled; nothing for 11 to 14 connects to the Dining Subpanel now. The kitchen, the Dining Subpanel layout, the four conduits and the box row above the panel are in Kitchen electrical R14.1, Part 1 (not redrawn here).",
@@ -982,11 +1007,13 @@ def builder() -> str:
     v1 = View(272, -14, 514, 306, W=520, pad=12)
     o = plan(v1, focus=("bedroom", "living", "closet"), label_rooms=("bedroom", "living"), outlets=["B1", "B2", "B3", "LN-1", "LS-W", "LS-E"],
              legs=LEGS[11], boxes=("JB-COMMON",), fs=12, label="Breaker 11 from above",
-             ids_offset={"B1": (0, 20, "middle"), "B2": (0, 20, "middle"), "B3": (0, -9, "middle"), "LN-1": (0, 18, "middle"),
-                         "LS-W": (0, -10, "middle"), "LS-E": (0, -10, "middle")})
+             ids_offset={"B1": (8, 22, "start"), "B2": (0, 22, "middle"), "B3": (-10, -9, "end"), "LN-1": (12, 20, "start"),
+                         "LS-W": (-10, -10, "end"), "LS-E": (0, -10, "middle")})
     fpx = v1.X(398.5)
     f11 = close_plan(o, v1, [f'<rect x="{fpx - 31.5 * v1.s / 2}" y="{v1.Y(297.75) - 9}" width="{31.5 * v1.s}" height="9" fill="#e3d5c3" stroke="#8c7444"/>',
-                             t(fpx, v1.Y(297.75) - 14, "fireplace", "tag"), t(v1.X(285) - 4, v1.Y(142) + 22, "JB-COMMON", "tag", "start", f' style="fill:{LATER}"')])
+                             t(fpx, v1.Y(297.75) - 14, "fireplace", "tag"),
+                             t(v1.X(296), v1.Y(142) + 22, "JB-COMMON", "tag", "start", f' style="fill:{LATER}"'),
+                             north(v1, x=v1.W - 28, y=8)])
     l11 = [leg_lengths(BOXES["JB-COMMON"]["xy"], ids) for _, ids in LEGS[11]]
     bsheet(S, "b-part1", "Part 1 · Breaker 11: living room and bedroom",
            f"Six outlets, two legs, both capped in JB-COMMON. Bedroom leg JB-COMMON, B3, B1, B2 (hops about {', '.join(str(x) for x in l11[0])} ft); living leg JB-COMMON, LN-1, LS-W, LS-E (hops about {', '.join(str(x) for x in l11[1])} ft). Each hop goes up through the top plate, across the attic and down; no cable runs horizontally inside a closed wall.",
@@ -1000,11 +1027,12 @@ def builder() -> str:
     v2 = View(140, 50, 300, 306, W=420, pad=12)
     o = plan(v2, focus=("dining", "hall"), label_rooms=("dining", "hall"), outlets=["O-1", "O-2", "O-3", "H1"], legs=LEGS[12],
              boxes=("JB-COMMON",), fs=12, label="Breaker 12 from above",
-             ids_offset={"O-1": (-6, 20, "end"), "H1": (6, -8, "start"), "O-2": (0, -10, "middle"), "O-3": (0, -10, "middle")})
+             ids_offset={"O-1": (-8, 22, "end"), "H1": (6, -8, "start"), "O-2": (-8, -10, "end"), "O-3": (0, -10, "middle")})
     hx0, hx1 = v2.X(190), v2.X(252)
     f12 = close_plan(o, v2, [f'<rect x="{hx0}" y="{v2.Y(297.75) - 10}" width="{hx1 - hx0}" height="10" fill="#e3d5c3" stroke="#8c7444"/>',
                              t((hx0 + hx1) / 2, v2.Y(297.75) - 15, "hutch", "tag"),
-                             t(v2.X(285) - 8, v2.Y(142) + 20, "JB-COMMON", "tag", "end", f' style="fill:{LATER}"')])
+                             t(v2.X(285) - 8, v2.Y(142) + 22, "JB-COMMON", "tag", "end", f' style="fill:{LATER}"'),
+                             north(v2, x=v2.W - 28, y=8)])
     l12 = [leg_lengths(BOXES["JB-COMMON"]["xy"], ids) for _, ids in LEGS[12]]
     bsheet(S, "b-part2", "Part 2 · Breaker 12: dining room and hallway",
            f"Four outlets, two legs, both capped in JB-COMMON. Dining leg JB-COMMON, O-1, O-2, O-3 (hops about {', '.join(str(x) for x in l12[0])} ft); hallway leg JB-COMMON, H1 (about {l12[1][0]} ft). The Dining Subpanel wall stays clear of outlets (working space in front of the panel; owner ruling).",
@@ -1022,10 +1050,10 @@ def builder() -> str:
     fb = close_plan(o, vb, ex)
     brows = [(d, name, wall, st, inch(h) if h != CEIL else "ceiling") for d, name, wall, x, y, h, st in BATH]
     bsheet(S, "b-part3", "Part 3 · Breaker 13: bathroom",
-           "Bathroom devices only; walls and ceiling open. Three cables up to JB-BATH (V1, T1, BSW), capped. In the room: V1 LOAD to BFAN (fan stays on GFCI protection whatever the switches do); BSW gang 1 Lutron MS-VPS2H vacancy switch to BLT; BSW gang 2 Decora switch to B20-L, then B20-R. All runs yellow 12/2. Full device detail: Bathroom electrical plan R6, sheets BE-01 to BE-04.",
-           f'<div class="two"><figure class="fp14">{fb}<figcaption>Origin: north tub back wall (stations south) and the SW corner (stations east).</figcaption></figure><div>'
+           "Bathroom devices only; walls and ceiling open. Three cables up to JB-BATH (V1, T1, BSW), capped. In the room: V1 LOAD to BFAN (fan stays on GFCI protection whatever the switches do); BSW gang 1 Lutron MS-VPS2H vacancy switch to BLT; BSW gang 2 Decora switch to B20-R, then B20-L. All runs yellow 12/2. Full device detail: Bathroom electrical plan R6, sheets BE-01 to BE-04.",
+           f'<div class="two"><figure class="fp14">{fb}<figcaption>Origins: SW door casing on the west wall (stations north), north tub back wall on the east wall and ceiling (stations south), SE and SW corners on the south wall.</figcaption></figure><div>'
            + table(["Device", "What", "Wall", "Station", "Height"], brows)
-           + "<ul><li>V1, T1: 20 A self-test TR GFCI outlets, LINE only; T1 vertical.</li><li>B20-L and B20-R keep the bathroom plan’s names: facing the west wall from inside, B20-L (44 1/2″) is on the right, nearer the tub.</li><li>BLT on a 24 cu in ceiling fixture box (MSBFAN); B20 sconces on fixture boxes of 15 1/2 cu in or more; BSW two-gang.</li><li>BFAN Panasonic FV-0511VQC1, over the tub, on V1 LOAD.</li><li>Heights from the finished tile floor; mark it on the wall before the tile is down.</li></ul></div></div>")
+           + "<ul><li>V1, T1: 20 A self-test TR GFCI outlets, LINE only; T1 vertical (OPEN on BE-03: check a 4 1/2″ by 2 3/4″ cover plate against the 10 11/16″ lower wainscot bead before tile; raise above 13″ or set horizontal in Bay 3 if needed).</li><li>B20-R (7 1/2″ from SW door casing) and B20-L (38″ from SW door casing) keep the bathroom plan’s names: facing the west wall from inside, B20-R is on your left nearer the door and B20-L is on your right nearer the tub.</li><li>BLT on a 24 cu in ceiling fixture box (MSBFAN); B20 sconces on fixture boxes of 15 1/2 cu in or more; BSW two-gang.</li><li>BFAN Panasonic FV-0511VQC1, over the tub, on V1 LOAD.</li><li>Heights from the finished tile floor; mark it on the wall before the tile is down.</li></ul></div></div>")
 
     # B6: Part 4 + Part 5
     lpats = []
@@ -1046,11 +1074,14 @@ def builder() -> str:
              panel=False, label="Attic plan: hatch, walkway, cable line, boxes",
              later=[(BOXES["JB-COMMON"]["xy"], CONDUIT_A_BOX), (BOXES["JB-BATH"]["xy"], (BOXES["JB-BATH"]["xy"][0], 142)),
                     (BOXES["JB-LAUNDRY"]["xy"], (BOXES["JB-LAUNDRY"]["xy"][0], 142))])
-    fa = close_plan(o, va, [t(va.X(112), va.Y(74) - 30, "hatch 24″ by 36″", "label"), t(va.X(285), va.Y(142) + 22, "JB-COMMON", "label"),
+    fa = close_plan(o, va, [t(va.X(112), va.Y(56) - 8, "hatch 24″ by 36″", "label"),
+                            t(va.X(285) - 6, va.Y(142) + 22, "JB-COMMON", "label", "end"),
                             t(va.X(152) + 12, va.Y(200), "light box", "label", "start"),
-                            t(va.X(262), va.Y(30) - 12, "JB-BATH", "label"), t(va.X(232), va.Y(142) - 8, "cable line (spine)", "small"),
-                            t(va.X(300), va.Y(70) - 12, "JB-LAUNDRY", "label"), t(va.X(152) + 12, va.Y(230), "JB-CONDUIT-A", "label", "start"),
-                            t(va.X(182), va.Y(110), "walkway to the furnace", "small", "start"),
+                            t(va.X(243), va.Y(30) - 12, "JB-BATH", "label", "middle"),
+                            t(va.X(226), va.Y(142) - 8, "cable line (spine)", "small"),
+                            t(va.X(297), va.Y(104), "JB-LAUNDRY", "label", "middle"),
+                            t(va.X(152) + 12, va.Y(230), "JB-CONDUIT-A", "label", "start"),
+                            t(va.X(180), va.Y(110), "walkway to the furnace", "small", "start"),
                             north(va, x=va.W - 28, y=va.H - 54)])
     box_rows = []
     for b, d in BOXES.items():
@@ -1059,7 +1090,7 @@ def builder() -> str:
            "Each room circuit’s own metal ceiling box, set now, along the cable line above the hallway and dining wall (spots set on site; modeled spots shown). Every box metal, bonded (ground pigtail to the green screw, joined with the cable grounds), cables through clamps or NM connectors, labelled cover, above the insulation and reachable without cutting a ceiling (314.29), mounted on framing 1 1/2″ or more below the roof deck, never screwed into the roof deck (flat roof).",
            f'<figure class="fig-mid fp15">{fa}<figcaption>Shaded: 6 ft around the hatch. Dashed brown: later Romex to JB-CONDUIT-A. Attic clear height 66″.</figcaption></figure>'
            + table(["Box", "Metal box", "Circuits", "Cables (planned, recount on site)", "Fill, cu in"], box_rows)
-           + '<p class="legend">Fill by 314.16: #12 at 2 1/4 cu in per conductor, cable clamps count once, grounds one allowance for up to four and a quarter more for each past four. JB-COMMON: 12 conductors 27, grounds 3 3/8, clamps 2 1/4: 32 5/8. JB-BATH: 8 conductors 18, grounds 2 1/4, clamps 2 1/4: 22 1/2. JB-LAUNDRY: 4 conductors 9, grounds 2 1/4, clamps 2 1/4: 13 1/2. A box that ends up with more cables goes up a size. Guard strips (334.23, by 320.23(A)): 1×2 on both sides of any cable across joist tops within 6 ft of the hatch, the walkway or a box approach; flat (3/4″) for one cable, on edge (1 1/2″) where cables cross; screwed into joists only. Support 334.30; bored holes 300.4.</p>')
+           + '<p class="legend">Fill by 314.16: #12 at 2 1/4 cu in per conductor, cable clamps count once, grounds one allowance for up to four and a quarter more for each past four. JB-COMMON: 12 conductors 27, grounds 3 3/8, clamps 2 1/4: 32 5/8. JB-BATH: 8 conductors 18, grounds 2 1/4, clamps 2 1/4: 22 1/2. JB-LAUNDRY: 4 conductors 9, grounds 2 1/4, clamps 2 1/4: 13 1/2. A box that ends up with more cables goes up a size. Guard strips (334.23, by 320.23(A)): 1×2 on both sides of any cable across joist tops within 6 ft of the hatch, the walkway or a box approach; flat (3/4″) for one cable, on edge (1 1/2″) where cables cross; screwed into joists only. Fire caulk top-plate holes into the attic. Support 334.30; bored holes 300.4.</p>')
 
     # B8: Part 7 + takeoff
     l11 = sum(sum(x) for x in [leg_lengths(BOXES["JB-COMMON"]["xy"], ids) for _, ids in LEGS[11]])
@@ -1084,23 +1115,23 @@ def builder() -> str:
         ("Bathroom", "two-gang box; Lutron MS-VPS2H; Decora switch; 24 cu in ceiling fixture box; 2 sconce boxes"),
         ("Attic boxes", "2 metal 4-11/16″ square by 2-1/8″ with covers; 1 metal 4″ square from the owner’s stock; clamps or NM connectors; ground pigtails"),
         ("Wire caps", "for capping now: two per cable end (hot and neutral), about 25"),
-        ("Guard strips", "1×2, count on site; screws for joists"),
+        ("Guard strips", "1×2, count on site; screws for joists; fire caulk for top-plate holes"),
         ("Later, breakers", "2 BRN120AFCS (11, 12), 1 BR120 (13), 1 BRN120A1CS (14)"),
         ("Later, conduit A", "#12 THHN: 2 black, 2 red, 4 white, 1 green, about 10 ft each; lever connectors 221-412 and 221-415"),
     ]
     bsheet(S, "b-part7", "Part 7 · Before close-in; takeoff",
-           "Close-in check (trade copy). Every room box horizontal and centred in its band or in its reused opening; each station written in; access method per outlet noted; openings marked for patch; JB-COMMON 4 cables, JB-BATH 3, JB-LAUNDRY 1, every conductor capped, each cable labelled, covers on and labelled; bathroom boxes at governed heights with the fan and light housings set; laundry outlet at 18″ and the closet light untouched; each room light feed coiled at the light box above the panel; guard strips placed; nothing connected to the panel; bedroom closet ceiling left open until the low-voltage cable is coiled at its left side and up into the attic; photos of every open wall and ceiling with a tape in the shot.",
+           "Close-in check (trade copy). Every room box horizontal and centred in its band or in its reused opening; each station written in; access method per outlet noted; openings marked for patch; JB-COMMON 4 cables, JB-BATH 3, JB-LAUNDRY 1, every conductor capped, each cable labelled, covers on and labelled; bathroom boxes at governed heights with the fan and light housings set; laundry outlet at 18″ and the closet light untouched; each room light feed coiled at the light box above the panel; guard strips placed; top-plate holes fire-caulked; nothing connected to the panel; bedroom closet ceiling left open until the low-voltage cable is coiled at its left side and up into the attic; requested photos of every open wall and ceiling with a tape in the shot.",
            table(["Circuit", "Cable", "From and to", "Plan length"], take)
            + '<p class="legend">Plan lengths come from the modeled drawing plus drops to each box and 10% for routing; check each against a pull string before cutting.</p>'
            + table(["Part", "Count"], parts, "parts"))
 
     # B9: Part 8 later hookup
     bsheet(S, "b-part8", "Part 8 · Later hookup (Builder only)",
-           "After the walls are signed off and only then. This part is not on the Guided Plan.",
+           "Later, once Stage 1 is complete and the walls are closed. This part is not on the Guided Plan.",
            '<div class="two"><div><h2>Ceiling boxes to the panel</h2><ol>'
            "<li>One Romex per circuit from each ceiling box along the cable line to JB-CONDUIT-A above the panel: 11 and 12 from JB-COMMON, 13 from JB-BATH, 14 from JB-LAUNDRY.</li>"
            "<li>In JB-COMMON: per circuit 2 lever connectors 221-412 (hot and neutral, the two circuits kept apart) and the grounds in one 221-415.</li>"
-           "<li>In JB-CONDUIT-A (4-11/16″ square, 2-1/8″ deep, 1 1/2″ ring, 71 1/2 cu in): each Romex spliced to #12 THHN; one green #12 ground pulled with them and bonded to the box. Fill: 4 Romex in and 4 THHN pairs, 16 conductors at 2 1/4: 36; five grounds 2 3/4; clamps 2 1/4: 41 1/8 of 71 1/2.</li>"
+           "<li>In JB-CONDUIT-A (4-11/16″ square, 2-1/8″ deep, 1 1/2″ ring, 71 1/2 cu in): each Romex spliced to #12 THHN; one green #12 ground pulled with them and bonded to the box. Fill: 4 Romex in and 4 THHN pairs, 16 conductors at 2 1/4: 36; five grounds 2 13/16; clamps 2 1/4: 41 1/16 of 71 1/2.</li>"
            "<li>Down conduit A (1″ EMT, out the south side of the panel, bent up past the south stud) to the breakers: 11 and 12 BRN120AFCS, 13 BR120, 14 BRN120A1CS.</li>"
            "<li>Eight current-carrying #12 THHN in one conduit: 70% adjustment (310.15(C)(1)) on the 90 °C 30 A rating, 21 A, at least the 20 A breakers (240.4(D)).</li>"
            "</ol></div><div><h2>Room lights to breaker 8</h2><ol>"
@@ -1123,7 +1154,7 @@ def builder() -> str:
     ]
     field = [
         ("Room outlet stations (10)", "Along each named wall in the 4″ band", "Clear stud bay; not in a pocket-door wall; O-1 and H1, LN-1 and B3 in different bays; nothing on the panel wall", "Sheet 3 and 4 starts", "Crew"),
-        ("Access per outlet", "Attic drill-down or local opening with patch", "What is found looking down the wall from the attic", "Attic where the drop is clear", "Crew"),
+        ("Access per wall box", "Outlets and room-light switches: attic drill-down (fire-caulk top plate) or local opening with patch", "What is found looking down the wall from the attic", "Attic where the drop is clear", "Crew"),
         ("Attic box spots", "Along the cable line; above the room", "Reachable without cutting a ceiling; above insulation; 1 1/2″ below the deck; no roof screws", "Modeled spots", "Crew"),
     ]
     bsheet(S, "b-open", "Open decisions",
@@ -1140,6 +1171,7 @@ BUILDER_EXTRA_CSS = """
 .fp12 svg text{font-size:12px!important}.fp14 svg text{font-size:14px!important}.fp15 svg text{font-size:15px!important}
 .fp18 svg text{font-size:18px!important}.fp19 svg text{font-size:19px!important}
 .sheet .fig-full svg{max-height:none}
+.sheet.go svg text:not(.num-dk):not(.num-in){paint-order:stroke;stroke:#fffefa;stroke-width:2.6px;stroke-linejoin:round}
 @media print{.sheet.go .two figure svg{max-height:3.6in}}
 @media print{.sheet.go figure.fig-full{max-width:7.4in;margin:4px auto}.sheet.go figure.fig-mid{max-width:5.2in;margin:4px auto}}
 """
