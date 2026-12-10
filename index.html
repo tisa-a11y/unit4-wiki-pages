@@ -1410,20 +1410,6 @@ nav.rail a.sub.subsec-link:hover,nav.rail a.sub.subsec-link.is-sec-active{backgr
 nav.rail a.sub.rail-doc-link{display:flex;align-items:center;gap:5px;padding:3.5px 7px;border-radius:5px;font-size:11.8px;color:var(--muted);text-decoration:none;line-height:1.3;min-width:0;max-width:100%;overflow:hidden}
 nav.rail a.sub.rail-doc-link:hover,nav.rail a.sub.rail-doc-link[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
 .rail-doc-label{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rail-prev-row{display:flex;align-items:center;gap:3px;margin:1px 0}
-.rail-prev-row > a.rail-prev-link{flex:1 1 auto;min-width:0;padding:5px 8px;border-radius:6px;font-size:12.5px;color:var(--fg);text-decoration:none;display:flex;align-items:center;gap:5px;overflow:hidden}
-.rail-prev-row > a.rail-prev-link:hover{background:var(--accent-soft);color:var(--accent)}
-.rail-prev-row > a.rail-prev-link[aria-current="page"]{background:var(--accent);color:var(--panel);font-weight:600}
-.rail-prev-rm{flex:none;width:22px;height:22px;border-radius:5px;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0}
-.rail-prev-rm:hover{background:var(--accent-soft);color:var(--fg)}
-.rail-prev-empty{font-size:11.8px;color:var(--muted);padding:3px 10px 6px;font-style:italic}
-.rail-prev-head{display:flex;align-items:center;justify-content:space-between;padding-right:4px}
-.rail-prev-clear{border:0;background:transparent;color:var(--muted);font:600 10.5px/1 var(--mono);cursor:pointer;padding:2px 5px;border-radius:4px}
-.rail-prev-clear:hover{color:var(--accent);background:var(--accent-soft)}
-.u4-in-prev-tag{font:600 10.5px/1.2 var(--mono);padding:1px 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line)}
-.u4-room-prev-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;padding:7px 10px;border-radius:8px;border:1px dashed var(--line);background:var(--bg);font-size:12.5px}
-.u4-room-prev-strip a{color:var(--accent);font-weight:600;text-decoration:none}
-.u4-room-prev-strip a:hover{text-decoration:underline}
 .u4-vis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:8px}
 .u4-vis-card{display:flex;flex-direction:column;border-radius:9px;border:1px solid var(--line);background:var(--panel);overflow:hidden;text-decoration:none;color:var(--fg);transition:border-color .15s}
 .u4-vis-card:hover{border-color:var(--accent)}
@@ -2064,12 +2050,7 @@ main {
 /* U4_DEEP_UX_POLISH_END */
 
 /* U4_SIDEBAR_CLEAN_START */
-/* 1. Hide empty Previews header & message if any ever render */
-nav.rail .rail-prev-empty {
-  display: none !important;
-}
-
-/* 2. Calm, consistent sidebar spacing and section headers */
+/* Calm, consistent sidebar spacing and section headers */
 nav.rail .grp {
   margin: 18px 0 6px !important;
   padding: 0 9px;
@@ -3448,75 +3429,6 @@ function docHref(d){
 
 const DOC_BY_ID = {};
 Object.keys(DOCS).forEach(k=>(DOCS[k]||[]).forEach(d=>{ if(!DOC_BY_ID[d.id]) DOC_BY_ID[d.id]={d:d,key:k}; }));
-
-// ---- Persistent PDF Previews Queue (Clicking any PDF adds it to Previews!) ----
-const PREVIEWS_STORAGE_KEY = "u4_pdf_previews_v1";
-var PREVIEW_QUEUE = (function(){
-  try {
-    const raw = typeof sessionStorage !== "undefined" ? sessionStorage.getItem(PREVIEWS_STORAGE_KEY) : null;
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.filter(x => x && x.id) : [];
-  } catch (e) { return []; }
-})();
-function savePreviewQueue(){
-  try {
-    if (typeof sessionStorage !== "undefined") sessionStorage.setItem(PREVIEWS_STORAGE_KEY, JSON.stringify(PREVIEW_QUEUE));
-  } catch (e) {}
-}
-function addToPreviews(docId, roomKey, pageNum){
-  const cleanId = String(docId || "").split(":p")[0].trim();
-  if (!cleanId) return;
-  const hit = DOC_BY_ID[cleanId];
-  const d = hit ? hit.d : { id: cleanId, title: cleanId + ".pdf" };
-  const fromRoom = roomKey || (hit && hit.key) || (current && current.group==="Projects" ? current.key : "home");
-  const idx = PREVIEW_QUEUE.findIndex(x => x.id === cleanId);
-  const entry = {
-    id: cleanId,
-    roomKey: fromRoom,
-    page: pageNum || (idx >= 0 ? PREVIEW_QUEUE[idx].page : 0) || 0,
-    addedAt: Date.now()
-  };
-  if (idx >= 0) PREVIEW_QUEUE[idx] = entry;
-  else PREVIEW_QUEUE.unshift(entry);
-  if (PREVIEW_QUEUE.length > 10) PREVIEW_QUEUE = PREVIEW_QUEUE.slice(0, 10);
-  savePreviewQueue();
-}
-function removeFromPreviews(docId){
-  PREVIEW_QUEUE = PREVIEW_QUEUE.filter(x => x.id !== docId);
-  savePreviewQueue();
-  renderNav();
-  const h = location.hash.slice(1);
-  if (h.startsWith("doc:")) {
-    const activeId = h.slice(4).split(":p")[0];
-    if (activeId === docId) {
-      if (PREVIEW_QUEUE.length) {
-        location.hash = "#doc:" + PREVIEW_QUEUE[0].id;
-      } else {
-        location.hash = "#" + (window.__backTo || "home");
-      }
-    } else {
-      show(h);
-    }
-  } else if (current) {
-    show(current.key);
-  }
-}
-function clearAllPreviews(){
-  PREVIEW_QUEUE = [];
-  savePreviewQueue();
-  renderNav();
-  const h = location.hash.slice(1);
-  if (h.startsWith("doc:")) location.hash = "#" + (window.__backTo || "home");
-  else if (current) show(current.key);
-}
-function previewItemTitle(id){
-  const hit = DOC_BY_ID[id];
-  if (!hit) return id;
-  return docLabel(hit.d).t;
-}
-window.addToPreviews = addToPreviews;
-window.removeFromPreviews = removeFromPreviews;
-window.clearAllPreviews = clearAllPreviews;
 
 const LINKS = [
   ["Magicplan MASTER","Plano maestro Magicplan","Мастер-план Magicplan","Measurements & layout","Medidas y distribución","Замеры и планировка","https://cloud.magicplan.app/plan/abb2d2c6-aa1c-4a88-a57e-1260847b6410"],
@@ -5520,23 +5432,15 @@ function docsBlock(key){
   const active=all.filter(d=>!d.history && isDocVisibleInLang(d, all.filter(x=>!x.history), LANG));
   const archived=all.filter(d=>d.history && isDocVisibleInLang(d, all.filter(x=>x.history), LANG));
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const inPrevIds = new Set(PREVIEW_QUEUE.map(x=>x.id));
-  const roomPreviews = PREVIEW_QUEUE.filter(x => x.roomKey === key || active.some(d => d.id === x.id));
-  const prevStrip = roomPreviews.length
-    ? '<div class="u4-room-prev-strip"><span>'+esc(t("openPreviewsLbl"))+'</span> '
-      + roomPreviews.map(x => '<a href="#doc:'+esc(x.id)+'">'+esc(previewItemTitle(x.id))+'</a>').join(" · ")
-      + '</div>'
-    : "";
   const rows=ds=>ds.map(d=>{
     const L=docLabel(d);
     const dl = d.docLang || d.lang || "both";
     const enOnlyBadge = (LANG!=="en" && dl==="en") ? ' <span class="k">'+esc(t("englishOnlyTag"))+'</span>' : '';
-    const inPrevTag = inPrevIds.has(d.id) ? ' <span class="u4-in-prev-tag">'+esc(t("inPreviews"))+'</span>' : '';
     const isInt = isInteractiveDoc(d);
     const baseAttr = isInt ? ' data-u4-plan-base="'+esc(hostedPlanPath(d))+'"' : '';
     const dh = docHref(d);
     const isLocalDoc = isPdf(d) || isInt || dh.startsWith("#") || dh.startsWith("./wiki-docs/") || dh.startsWith("./plans/");
-    return '<li><a'+(isInt?' class="is-interactive"':'')+' href="'+dh+'"'+baseAttr+(isLocalDoc?'':' target="_blank" rel="noopener"')+'><span class="u4-doc-title">'+esc(L.t)+'</span>'+(isInt?interactivePillHtml():'')+'</a> <span class="k'+(isInt?' k-interactive':'')+'">'+docKind(d)+(L.date?' · '+niceDate(L.date):'')+'</span>'+(d.review?' <span class="k">'+esc(t("awaitingReview"))+'</span>':'')+enOnlyBadge+inPrevTag+'</li>';
+    return '<li><a'+(isInt?' class="is-interactive"':'')+' href="'+dh+'"'+baseAttr+(isLocalDoc?'':' target="_blank" rel="noopener"')+'><span class="u4-doc-title">'+esc(L.t)+'</span>'+(isInt?interactivePillHtml():'')+'</a> <span class="k'+(isInt?' k-interactive':'')+'">'+docKind(d)+(L.date?' · '+niceDate(L.date):'')+'</span>'+(d.review?' <span class="k">'+esc(t("awaitingReview"))+'</span>':'')+enOnlyBadge+'</li>';
   }).join("");
   const hasGroups = active.some(d => d.groupEn || d.groupEs || d.groupRu);
   let activeHtml = "";
@@ -5560,7 +5464,7 @@ function docsBlock(key){
     activeHtml = '<ul>'+rows(active)+'</ul>';
   }
   const history=archived.length?'<details><summary>'+esc(t("historyHeading"))+' ('+archived.length+')</summary><ul>'+rows(archived)+'</ul></details>':"";
-  return '<section class="docs" id="sec-docs"><h2>'+esc(t("documentsHeading"))+' ('+active.length+')</h2>'+prevStrip+activeHtml+history+'</section>';
+  return '<section class="docs" id="sec-docs"><h2>'+esc(t("documentsHeading"))+' ('+active.length+')</h2>'+activeHtml+history+'</section>';
 }
 
 function crewRoom(p, srcMd){
@@ -5737,42 +5641,7 @@ function renderNav(){
     const o=document.createElement("option"); o.value=p.key; o.textContent=pageLabel(p); jump.appendChild(o);
   });
 
-  // 2. Previews section (only shown when at least 1 PDF preview is open)
-  if (PREVIEW_QUEUE.length) {
-    const prevHead = document.createElement("div");
-    prevHead.className = "grp rail-prev-head";
-    prevHead.innerHTML = '<span>'+t("grpPreviews")+' ('+PREVIEW_QUEUE.length+')</span>'
-      + '<button type="button" class="rail-prev-clear" data-clear-previews="1">'+t("clearAll")+'</button>';
-    rail.appendChild(prevHead);
-    PREVIEW_QUEUE.forEach(item => {
-      const row = document.createElement("div");
-      row.className = "rail-prev-row";
-      const lbl = previewItemTitle(item.id);
-      const a = document.createElement("a");
-      a.className = "rail-prev-link";
-      a.href = "#doc:" + item.id + (item.page ? ":p" + item.page : "");
-      a.dataset.doc = item.id;
-      a.title = lbl;
-      a.setAttribute("aria-current", activeDocId===item.id ? "page" : "false");
-      a.innerHTML = '<span class="rail-doc-label">📄 '+lbl.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'</span>';
-      const rm = document.createElement("button");
-      rm.type = "button";
-      rm.className = "rail-prev-rm";
-      rm.dataset.rmPreview = item.id;
-      rm.setAttribute("aria-label", "Remove " + lbl);
-      rm.textContent = "×";
-      row.appendChild(a);
-      row.appendChild(rm);
-      rail.appendChild(row);
-
-      const po = document.createElement("option");
-      po.value = "doc:" + item.id;
-      po.textContent = "📄 " + lbl;
-      jump.appendChild(po);
-    });
-  }
-
-  // 3. Projects (Rooms & Subrooms with full nested subcategories & Documents!)
+  // 2. Projects (Rooms & Subrooms with full nested subcategories & Documents!)
   const projGrp = document.createElement("div"); projGrp.className="grp"; projGrp.textContent=groupLabel("Projects"); rail.appendChild(projGrp);
   const activeKey = (current && current.key) || subActive || "home";
   PAGES.filter(p=>p.group==="Projects" && !p.parent).forEach(p=>{
@@ -6155,13 +6024,10 @@ function show(key){
       }
     }
     const hit=DOC_BY_ID[id]; const d=hit?hit.d:{title:"Document",id:id,path:""}; const L=docLabel(d);
-    const prevHit=PREVIEW_QUEUE.find(x=>x && x.id===id);
     const docOwnRoom=(hit?PAGES.find(x=>x.key===hit.key):null);
     const fromRoom=(current && current.group==="Projects" && current.key && !String(current.key).startsWith("doc:")) ? PAGES.find(x=>x.key===current.key) : null;
     const fromRoomListsDoc=Boolean(fromRoom && (DOCS[fromRoom.key]||[]).some(x=>x && x.id===id));
-    const prevRoom=(prevHit && prevHit.roomKey) ? PAGES.find(x=>x.key===prevHit.roomKey) : null;
-    const parent=fromRoomListsDoc ? fromRoom : (prevRoom || docOwnRoom || fromRoom);
-    addToPreviews(id, parent ? parent.key : "home", targetPage);
+    const parent=fromRoomListsDoc ? fromRoom : (docOwnRoom || fromRoom);
     renderNav();
     document.getElementById("field").hidden=true;
     const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -6180,7 +6046,7 @@ function show(key){
       targetPage: targetPage || 0
     };
     const directPdfHref = PDF_BLOBS[id] ? String(PDF_BLOBS[id]) : "";
-    const directPdfLbl = LANG === "ru" ? "🖨️ Открыть / Печать PDF ↗" : (LANG === "es" ? "🖨️ Imprimir / Abrir PDF ↗" : "🖨️ Print / Open Static PDF ↗");
+    const directPdfLbl = LANG === "ru" ? "🖨️ Печать" : (LANG === "es" ? "🖨️ Imprimir" : "🖨️ Print");
     const directPdfBtn = directPdfHref
       ? '<a class="btn primary u4-direct-pdf-btn" data-direct-pdf="1" href="' + esc(directPdfHref) + '" target="_blank" rel="noopener">' + esc(directPdfLbl) + '</a>'
       : '';
@@ -6405,10 +6271,6 @@ rail.addEventListener("click",e=>{
     else setDesktopRail(false);
     return;
   }
-  const rm = e.target.closest && e.target.closest("[data-rm-preview]");
-  if (rm) { e.preventDefault(); e.stopPropagation(); removeFromPreviews(rm.dataset.rmPreview); return; }
-  const clr = e.target.closest && e.target.closest("[data-clear-previews]");
-  if (clr) { e.preventDefault(); e.stopPropagation(); clearAllPreviews(); return; }
   const a=e.target.closest("a");
   if(!a || e.defaultPrevented) return;
   const href = a.getAttribute("href") || "";
@@ -13592,9 +13454,10 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
         SIDEBAR_PLANS.map(function (p) {
           var pdfHref = es ? p.pdfEs : p.pdfEn;
           var pdfTitle = ru ? "Открыть статический PDF для печати" : (es ? "Abrir / Imprimir PDF estático" : "Open / Print Static Plan PDF");
+          var pdfShortLbl = ru ? "Печать" : (es ? "Imprimir" : "Print");
           return '<span class="u4-home-plan-pair">' +
             '<a class="u4-home-plan-chip" href="#plan:' + p.id + '"><span>' + (ru ? (p.ru || p.en) : (es ? p.es : p.en)) + '</span><span>&rarr;</span></a>' +
-            '<a class="u4-home-plan-pdf" data-direct-pdf="1" href="' + pdfHref + '" target="_blank" rel="noopener" title="' + pdfTitle + '">&#128424; PDF &nearr;</a>' +
+            '<a class="u4-home-plan-pdf" data-direct-pdf="1" href="' + pdfHref + '" target="_blank" rel="noopener" title="' + pdfTitle + '">&#128424; ' + pdfShortLbl + '</a>' +
           '</span>';
         }).join("") +
       "</div>";

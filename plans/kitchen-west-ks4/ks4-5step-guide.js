@@ -741,7 +741,7 @@
     if (fpEl) { fpEl.href = fpHref; fpEl.textContent = L("Full Floor Plan →", "Planta de Cocina →", "План этажа кухни →"); }
     if (langBtn) langBtn.textContent = L("Español (MX)", "Русский (RU)", "English (EN)");
     if (themeBtn) themeBtn.textContent = state.theme === "dark" ? L("☀ Light", "☀ Claro", "☀ Светлая") : L("☾ Dark", "☾ Oscuro", "☾ Тёмная");
-    if (pdfBtn) pdfBtn.textContent = L("Print / PDF", "Imprimir / PDF", "Печать / PDF");
+    if (pdfBtn) pdfBtn.textContent = L("Print", "Imprimir", "Печать");
     if (bpBtn) bpBtn.hidden = true;
     if (holdEl) {
       holdEl.innerHTML = L(

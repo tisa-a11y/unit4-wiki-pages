@@ -272,7 +272,17 @@ class KitchenSidebarAndPlansDocsTests(unittest.IsolatedAsyncioTestCase):
     async def test_top_previews_bar_removed_across_viewports(self):
         for rel in ("src/template.html", "index.html"):
             src = (ROOT / rel).read_text(encoding="utf-8")
-            for removed_token in ("u4PreviewTabs", "u4-preview-tabs", "u4-ptab", "previewTabsHtml", "previewTabsLbl"):
+            for removed_token in (
+                "u4PreviewTabs",
+                "u4-preview-tabs",
+                "u4-ptab",
+                "previewTabsHtml",
+                "previewTabsLbl",
+                "PREVIEW_QUEUE",
+                "addToPreviews",
+                "u4-room-prev-strip",
+                "rail-prev-row",
+            ):
                 self.assertFalse(removed_token in src, f"{removed_token} must be removed from {rel}")
 
         for vp_name, vp in (("desktop", {"width": 1440, "height": 900}), ("mobile", {"width": 390, "height": 844})):
@@ -290,15 +300,17 @@ class KitchenSidebarAndPlansDocsTests(unittest.IsolatedAsyncioTestCase):
                 state = await page.evaluate(
                     """() => ({
                         topPreviewBars: document.querySelectorAll('#u4PreviewTabs, .u4-preview-tabs, .u4-ptab').length,
-                        railPreviewRows: document.querySelectorAll('nav#rail .rail-prev-row').length,
+                        railPreviewRows: document.querySelectorAll('nav#rail .rail-prev-row, nav#rail .rail-prev-head').length,
                         firstViewerChildClass: (document.querySelector('#doc .viewer') && document.querySelector('#doc .viewer').firstElementChild)
                             ? document.querySelector('#doc .viewer').firstElementChild.className
                             : '',
+                        directPdfText: (document.querySelector('#doc .viewer a.u4-direct-pdf-btn') || {}).innerText || '',
                     })"""
                 )
                 self.assertEqual(state["topPreviewBars"], 0, f"[{vp_name}] Top Previews bar must be removed: {state}")
-                self.assertGreaterEqual(state["railPreviewRows"], 2, f"[{vp_name}] Sidebar Previews must remain intact: {state}")
+                self.assertEqual(state["railPreviewRows"], 0, f"[{vp_name}] Open Previews must be retired from sidebar: {state}")
                 self.assertEqual(state["firstViewerChildClass"], "vbar", f"[{vp_name}] .viewer must open directly with .vbar: {state}")
+                self.assertEqual(state["directPdfText"].strip(), "🖨️ Print", f"[{vp_name}] Print button must be icon + Print: {state}")
                 self.assertEqual(errors, [], f"[{vp_name}] Unexpected page errors: {errors}")
             finally:
                 await ctx.close()
