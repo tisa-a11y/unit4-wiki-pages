@@ -5,6 +5,12 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-10 — Whole-unit electrical R13 fix pass 1 (staged, not merged; PR 42)
+- **What:** merged `origin/main`; kitchen links to R14.2; build-review findings verified one by one and the accepted ones fixed in R13 Guided (now 23 pages, new hallway both-ways page) and Builder (10), and in Bathroom R6 (4): later-hookup lever-connector counts that fit their ports, circuit 13 one value (112 ft now, 32 ft later), hallway option A/B with a neutral in every switch box, T1 plate options drawn and printed open, B3 new box, fire caulk at every top-plate hole, plastic sconce boxes, MS-VPS2H neutral, code basis on the 2023-base numbering and Title 24 §160.5(a). English only; Spanish files stale until the publish go.
+- **Why:** Gemini build review (FAIL) of the R13 candidate; root confirmed the JB-COMMON connector and circuit 13 footage findings.
+- **Test:** print-sheet check R13 0/0 findings; 390×844 counts within target; fast preflight; pre-push gate 9/9.
+- **SHA:** the commit that contains this entry.
+
 ## 2026-12-10 — Room-page photos are swipe strips on mobile (Bead `unit4-cj7`)
 - **What:** On phones (`<= 640px`), `Rendered Images & Mockups` and `Reference Photos` are now two separate swipe strips built from one shared component (`renderPhotoStripComponent()` in `src/template.html`): one image per view, native scroll-snap, own heading and `k / N` indicator with dots, `44 px` Previous/Next buttons, Left/Right/Home/End keys, tap opens the existing zoom/pan lightbox. Empty photo sections collapse to their header and upload buttons, and the room-page top blocks (lead picture, key facts, checklist) are tighter on mobile only. Desktop keeps the multi-column grid. EN/ES/RU labels. No `content/pages/**` changes. Mobile kitchen visual baselines refreshed after inspecting the new render.
 - **Screens to Plans & Docs at 390×844 (top of Plans & Docs, px; before → after):** kitchen 3,997 → 1,685 · bathroom 5,174 → 1,761 · living-dining 3,882 → 1,108 · bedroom 3,054 → 1,422 · electrical 2,214 → 1,186 · hallway 2,134 → 923 · attic-access 2,103 → 1,271 · hvac 2,040 → 1,251 · laundry 1,993 → 1,220 · paint-floors 1,800 → 1,101.

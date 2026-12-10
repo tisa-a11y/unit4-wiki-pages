@@ -485,7 +485,14 @@ def wall_svg(title, length, items, W=360, show_h=84, fs=13, left="", right="", l
         cx, cy = X(st), Y(h)
         o.append(f'<line x1="{cx}" y1="{cy}" x2="{cx}" y2="{fy}" stroke="{TEAL}" stroke-width="1" stroke-dasharray="3 3"/>')
         o.append(f'<rect x="{round(cx - w * s / 2, 1)}" y="{round(cy - hh * s / 2, 1)}" width="{round(w * s, 1)}" height="{round(hh * s, 1)}" rx="2" fill="{TEAL}" stroke="{TEAL}" stroke-width="2"/>')
-        o.append(t(cx, cy - hh * s / 2 - 6, f"{iid} · {inch(h)}", "lab-b", extra=f' style="font-size:{fs}px"'))
+        lab = f"{iid} · {inch(h)}"
+        half = len(lab) * fs * 0.3
+        if cx - half < pad + 4:
+            o.append(t(pad + 4, cy - hh * s / 2 - 6, lab, "lab-b", "start", f' style="font-size:{fs}px"'))
+        elif cx + half > W - pad - 4:
+            o.append(t(W - pad - 4, cy - hh * s / 2 - 6, lab, "lab-b", "end", f' style="font-size:{fs}px"'))
+        else:
+            o.append(t(cx, cy - hh * s / 2 - 6, lab, "lab-b", extra=f' style="font-size:{fs}px"'))
     o.append(t(W / 2, 16, title, "lab", extra=f' style="font-size:{fs}px"'))
     o.append("</svg>")
     return "".join(o)
@@ -563,14 +570,15 @@ def hall_svg(W=360, fs=14, opt="A"):
     o.append(f'<polyline points="10,58 44,58 44,166" fill="none" stroke="{TEAL}" stroke-width="2.6"/>')
     o.append(t(12, 70, "feed", "lab", "start", f' style="font-size:{fs - 1}px"'))
     o.append(f'<rect x="36" y="166" width="16" height="22" fill="#fff" stroke="{TEAL}" stroke-width="2.2"/>')
-    o.append(t(58, 182, "switch 1", "lab-b", "start", f' style="font-size:{fs}px"'))
-    o.append(t(58, 200, "48″ up", "lab", "start", f' style="font-size:{fs - 1}px"'))
+    lx = 82 if opt == "A" else 58
+    o.append(t(lx, 182, "switch 1", "lab-b", "start", f' style="font-size:{fs}px"'))
+    o.append(t(lx, 200, "48″ up", "lab", "start", f' style="font-size:{fs - 1}px"'))
     if opt == "A":
-        o.append(f'<polyline points="52,172 60,172 60,40 {W - 60},40 {W - 60},172 {W - 52},172" fill="none" stroke="{INK}" stroke-width="3" stroke-dasharray="9 4"/>')
+        o.append(f'<polyline points="52,172 72,172 72,40 {W - 38},40 {W - 38},166" fill="none" stroke="{INK}" stroke-width="3" stroke-dasharray="9 4"/>')
         o.append(t((W) / 2, 32, "White 14/3, between the switches", "lab", extra=f' style="font-size:{fs - 1}px"'))
         o.append(f'<rect x="{W - 52}" y="166" width="16" height="22" fill="#fff" stroke="{TEAL}" stroke-width="2.2"/>')
         o.append(t(W - 58, 182, "switch 2", "lab-b", "end", f' style="font-size:{fs}px"'))
-        o.append(f'<polyline points="{W - 44},166 {W - 44},62 {l2 + 12},62 {l2},77" fill="none" stroke="{TEAL}" stroke-width="2.6"/>')
+        o.append(f'<polyline points="{W - 48},166 {W - 48},62 {l2 + 12},62 {l2},77" fill="none" stroke="{TEAL}" stroke-width="2.6"/>')
     else:
         o.append(f'<polyline points="44,166 44,62 {l1 - 12},62 {l1},77" fill="none" stroke="{TEAL}" stroke-width="2.6"/>')
     o.append("</svg>")

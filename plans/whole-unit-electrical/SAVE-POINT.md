@@ -1,17 +1,17 @@
 # SAVE POINT · Whole-unit electrical R13 (rooms outside the kitchen)
 
-- **Status:** staged for the owner's review on branch `root/whole-unit-electrical-r13`; not merged. English only (Spanish follows at the owner's publish go).
+- **Status:** fix pass 1 done (10 Dec, §10), staged for the owner's review on branch `root/whole-unit-electrical-r13`; not merged, not published. English only. **The Spanish files are stale:** `builder-es.*` here is still R12, and Bathroom R6 `builder-es.*` predates this pass; Spanish is made at the owner's publish go.
 - **Replaces:** R12 Builder sheets E-01 to E-06A (16 sheets, Dec 7: rooms on #10 and #17, furnace on 15 and 16, the retired kitchen attic boxes, no Stage 2 route). The R12 Spanish Builder (`builder-es.html/.pdf`) is left in place, untouched and stale, until the Spanish edition is made.
-- **Covers:** breakers 8 (room lights) and 11 to 14 (living and bedroom, dining and hallway, bathroom, laundry), Stage 2: every room run goes now to its own metal attic ceiling box, capped; nothing for 11 to 14 connects to the Dining Subpanel now. The kitchen and the Dining Subpanel layout stay in Kitchen electrical R14.1, Part 1 (not redrawn here).
+- **Covers:** breakers 8 (room lights) and 11 to 14 (living and bedroom, dining and hallway, bathroom, laundry), Stage 2: every room run goes now to its own metal attic ceiling box, capped; nothing for 11 to 14 connects to the Dining Subpanel now. The kitchen and the Dining Subpanel layout stay in Kitchen electrical R14.2, Part 1 (PR 47, not yet merged; same paths), not redrawn here.
 
 ## 1. Files
 
 | File | What | Pages | SHA-256 (first 16) |
 |---|---|---|---|
-| `src/build_r13.py` | generator: facts, words and drawings for both editions | — | `fd253ec86d787dfc` |
+| `src/build_r13.py` | generator: facts, words and drawings for both editions | — | `b02f08b4683775ac` |
 | `src/guided.css`, `src/builder.css` | styles, taken from Kitchen electrical R14.1 | — | — |
-| `diy-en.html` / `diy-en.pdf` | Guided Plan (crew), Parts 0 to 7 plus the owner list | 22 | `fa575e19e76cc0cb` / `41e8a05844268cee` |
-| `builder-en.html` / `builder-en.pdf` | Builder Plan, Parts 0 to 8 plus open decisions | 10 | `2295ee64e72f0581` / `c4010d3bc075c0b5` |
+| `diy-en.html` / `diy-en.pdf` | Guided Plan (crew), Parts 0 to 7 plus the owner list | 23 | `c93f7350576783c9` / `11a07febabd05bcd` |
+| `builder-en.html` / `builder-en.pdf` | Builder Plan, Parts 0 to 8 plus open decisions | 10 | `2b86923a5c86e692` / `7746b6c76eecdf53` |
 | `index.html`, `whole-unit-elec-guide.js` | replaced Interactive page: red notice points rooms to R13 and subpanel to R14.1 Part 1; Print PDF and Cmd+P print the active part in the on-screen language with localized whole-plan PDF links | — | — |
 
 The print button (`#u4hPdfBtn`) and browser print (`Cmd+P`) on the whole-unit page print the part currently on screen, in the language currently on screen (`EN`, `ES`, or `RU`), without interactive controls, and include a localized whole-plan PDF link bar (`./diy-en.pdf`, `./builder-en.pdf`, and Kitchen R14 Part 1 `g-1-{en,es}.pdf` / `k-1-{en,es}.pdf`); the R9 master-sheet button is gone from this page and from `plans/dining-subpanel/` (which keeps Kitchen R14 Part 1). In `plans/vendor/u4-plan-nav.js` only the `whole-unit-electrical` print entry changed.
@@ -75,3 +75,30 @@ plan-producer 2026-12-09-r26 (+ review checklist), unit4-plan-producer 2026-12-0
   - Bathroom R6 Builder: https://mac-mini.tailcf4007.ts.net:8446/r13/plans/bathroom-electrical/builder-en.html
 - **Note:** a first phone link sent at 2026-12-09 23:58 PST pointed at `index.html` (the replaced subpanel page); corrected to the Guided and Builder links above.
 - **Final review started:** three Antigravity reviewers (records, build, reader), same candidate, at the same time.
+
+## 10. Fix pass 1 (10 Dec 2026, Claude Opus 5.5 headless worker for the Unit 4 root seat)
+
+**Inputs:** Gemini build review (FAIL, 24 blocking, 7 minor), every finding checked against the pages, the electrical SPEC, CURRENT-DECISIONS, the manuals in P (`Lutron-MS-OPS2-MS-VPS2-Vacancy-Switch-Spec-Sheet.pdf`, `LG-WKG101HVA-Builder-Spec-Sheet.pdf`) and the page rules. Records and reader reviews fold in at phase 2.
+
+**What changed**
+- Merged `origin/main` (26 commits); `index.html` regenerated with `tools/build.py`; the Electrical documents list is main's plus the two R13 PDFs.
+- Kitchen links and tags: R14.1 to R14.2 (paths unchanged on `ag/kitchen-electrical-r14-2`).
+- Room-SPEC re-check (§4 above, against the SPECs rewritten 9 Dec ~22:00): bathroom, hallway, living-dining and bedroom now carry 11/12/13 with H1 on 12; the electrical SPEC now gives JB-BATH 22.5. Still open: `bathroom/SPEC.md` sconce stations (44 1/2″/71″ from the north wall) and "vertical 13″" T1; the bedroom Wall A model vs taped length (B1/B2 stay 14 1/16″ from each end, taped).
+- Later hookup connector counts fit their ports (JB-COMMON 221-413 per circuit hot and neutral, grounds on two jumpered 221-415; light box a second 221-415 per group; JB-CONDUIT-A 8× 221-412, two jumpered 221-415; JB-BATH, JB-LAUNDRY counts); neutrals grouped 11–14 at conduit A.
+- Circuit 13 one value with Bathroom R6: six runs, 112 ft now; later run to JB-CONDUIT-A 32 ft in both.
+- Hallway lights both ways (owner rule: both options get full instructions): A two switches, 14/3 through the attic, neutral in both boxes; B one switch. New Guided page (Part 5 step 3) and two figures. Room-light lengths computed per room (14/2 190 ft with A; 14/3 36 ft).
+- T1: already roughed in; flush with 1 5/8″ furring + 1/2″ board; plate options A (horizontal, centre 13″, 15/16″ clear) and B (vertical, centre 14″, 1 1/16″ clear) drawn in a close-up, printed OPEN on both owner lists.
+- B3: new 20 cu in old-work box in its old opening (no keep-the-box allowance). Old switch boxes replaced by 20 cu in old-work plastic boxes once their wires test dead.
+- Fire caulk at every top-plate hole, three cables at most per hole; box sizes for V1, T1 (22 cu in), BSW (32 cu in); MS-VPS2H white lead to neutral (Lutron 369666); plain TR duplex for the WashTower (LG spec sheet loads); code basis 210.12(B), Title 24 §160.5(a), 210.52(D)/(H), 404.2(C), 406.9(C).
+- Owner no-how-to rule applied: strip lengths and lever-connector use removed (R6 and R13).
+- Bathroom R6 Builder (and its `documents/bathroom` and `wiki-pdfs` copies): plastic sconce boxes (SPEC: every new wall box plastic), grab-list additions, 221-413 count, chains closed (west 1 5/8″ return; south casings and return, split verify in field), MS-VPS2H neutral, T1 options, 406.9(C) label.
+- Findings rejected, with reasons, are in the job report (`~/.local/share/u4-workers/r13-fix-1/report.md` §3): O-2/O-3 swap (pages were right), wall chains for field-decided stations, 30.3 vs 30 1/4, R6 URL (correct), 8″ conductor tail (owner rule), outlet spacing as an owner code deviation, a spare 221-412.
+
+**Pages and checks**
+- Guided 23 pages (new `g-part5-hall`), Builder 10, Bathroom R6 4; one page per sheet.
+- `tools/check_print_sheets.py`: R13 Guided 0, Builder 0; R6 138 (pre-existing baseline 137; +2 code section numbers read as decimals, −1 backend phrase).
+- 390×844 (screens · words · controls), targets as §6: Part 0 1.46·196·0, 1.50·188·0, 1.19·120·0. Part 1 1.76·170·0, call 1.28·256·0, 0.82·119·0, 1.01·130·0. Part 2 1.75·150·0, call 1.09·212·0, 0.92·104·0. Part 3 1.64·163·0, 1.17·159·0, 1.60·182·0, 0.95·112·0. Part 4 1.52·154·0. Part 5 1.55·170·0, 1.11·167·0, hallway 1.20·138·0. Part 6 1.50·150·0, call 1.11·196·0, 0.76·95·0. Part 7 1.26·247·0. Owner 1.00·194·0. Sideways overflow 0 px. All within target.
+- Rendered and looked at (PNG): the changed figure pages (Guided Part 3 west and east/south with the T1 close-up, Part 5 hallway, Part 6; Builder Parts 4–5, 8); label collisions on the hallway figure and the west-wall B20-R label fixed.
+- `tools/fast_preflight.py` ok; pre-push gate 9/9 on every push (usability 13/13).
+
+**Not changed (left):** the bathroom Interactive (`bathroom-electrical-app.js`, EN/ES/RU) still says metal octagon sconce boxes, strip 7/16″, ~45 ft and ~160 ft; Spanish files stale (above); kitchen R14.2 light-box text says one 5-port connector set fits later joins (it does not for six cables).
