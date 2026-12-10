@@ -1,34 +1,42 @@
 [
   {
-    "kEn": "Subpanel",
-    "kEs": "Subtablero",
+    "kEn": "Dining Subpanel",
+    "kEs": "Subtablero del comedor",
     "kRu": "Щиток столовой",
-    "vEn": "Eaton BRP20L125G (20-space) · East face into Dining (84\" N of SW, 65\" CL)",
-    "vEs": "Eaton BRP20L125G (20 espacios) · Cara Este al Comedor (84\" N de SO, eje 65\")",
-    "vRu": "Eaton BRP20L125G (20 мест) · Открывается в столовую (84\" С от ЮЗ, ось 65\")"
+    "vEn": "Eaton BRP20L125G (20 spaces) · opens into the Dining Room (84\" N of SW, 65\" center)",
+    "vEs": "Eaton BRP20L125G (20 espacios) · abre al comedor (84\" al norte de SO, centro a 65\")",
+    "vRu": "Eaton BRP20L125G (20 мест) · открывается в столовую (84\" С от ЮЗ, центр 65\")"
   },
   {
-    "kEn": "Subpanel circuits",
-    "kEs": "Circuitos en subtablero",
-    "kRu": "Линии в щитке",
-    "vEn": "14 circuits (#1, #2, #4–#10, #13–#17) + 6 spares (#3, #11, #12, #18–#20)",
-    "vEs": "14 circuitos (#1, #2, #4–#10, #13–#17) + 6 reservas (#3, #11, #12, #18–#20)",
-    "vRu": "14 линий (#1, #2, #4–#10, #13–#17) + 6 резерва (#3, #11, #12, #18–#20)"
+    "kEn": "Breakers",
+    "kEs": "Pastillas",
+    "kRu": "Автоматы",
+    "vEn": "1–8 kitchen · 9–10 HVAC contractor · 11–14 rooms (later) · 15–20 spares",
+    "vEs": "1–8 cocina · 9–10 contratista de calefacción · 11–14 cuartos (después) · 15–20 reservas",
+    "vRu": "1–8 кухня · 9–10 подрядчик по отоплению · 11–14 комнаты (позже) · 15–20 резерв"
   },
   {
-    "kEn": "Reference Sheets (Rev R9)",
-    "kEs": "Hojas de Referencia (Rev R9)",
-    "kRu": "Справочные листы (Ред. R9)",
-    "vEn": "E-01 to E-06 (6-Page EN/ES PDF) + Subpanel Plan",
-    "vEs": "E-01 a E-06 (PDF 6 páginas EN/ES) + Plan del Subtablero",
-    "vRu": "E-01–E-06 (6-стр. PDF EN/ES) + План щитка столовой"
+    "kEn": "Panel schedule",
+    "kEs": "Tabla del subtablero",
+    "kRu": "Схема щитка",
+    "vEn": "Kitchen Electrical R14, Part 1 (Guided and Builder PDF)",
+    "vEs": "Eléctrico de cocina R14, Parte 1 (PDF guiado y de obra)",
+    "vRu": "Электроплан кухни R14, часть 1 (PDF)"
+  },
+  {
+    "kEn": "Conduits",
+    "kEs": "Tubos",
+    "kRu": "Трубы",
+    "vEn": "A 1 in (south side; 11–14 later) · B 1-1/4 in, C 1-1/4 in, D 1 in: empty spares · each to its own metal box",
+    "vEs": "A de 1\" (lado sur; 11 a 14 después) · B de 1-1/4\", C de 1-1/4\", D de 1\": reservas vacías · cada uno a su caja metálica",
+    "vRu": "A 1\" (южная сторона; 11–14 позже) · B 1-1/4\", C 1-1/4\", D 1\": пустой резерв · каждая в свою металлическую коробку"
   },
   {
     "kEn": "Active holds",
     "kEs": "Pausas activas",
     "kRu": "Активные паузы",
-    "vEn": "Room receptacle wire pull (#10, #17) · Subpanel feeder/notch · Door 4 hatch & South CL",
-    "vEs": "Tendido de contactos (#10, #17) · Alimentador/muescas · Escotilla Puerta 4 y Eje Sur",
-    "vRu": "Протяжка розеточных линий (#10, #17) · Ввод/вырезы щитка · Люк Двери 4 и ось южного окна"
+    "vEn": "Side notches and wall closure · Door 4 hatch: mark out only",
+    "vEs": "Muescas laterales y cierre del muro · Escotilla Puerta 4: solo marcar",
+    "vRu": "Боковые вырезы и зашивка стены · Люк Двери 4: только разметка"
   }
 ]

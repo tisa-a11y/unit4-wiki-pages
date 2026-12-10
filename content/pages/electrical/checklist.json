@@ -3,39 +3,39 @@
   "steps": [
     {
       "done": true,
-      "en": "Installed 20-space Eaton Subpanel box on site and published Rev R9 circuit directory",
-      "es": "Instalado gabinete Subtablero Eaton de 20 espacios en obra y publicado directorio Rev R9",
-      "ru": "Установлен корпус 20-модульного Щитка столовой Eaton на объекте и опубликована схема Rev R9"
+      "en": "Installed the 20-space Eaton Dining Subpanel box on site",
+      "es": "Instalado en obra el gabinete Eaton del subtablero del comedor, de 20 espacios",
+      "ru": "Установлен на объекте корпус щитка столовой Eaton на 20 мест"
     },
     {
       "done": false,
-      "en": "Hold Subpanel side-entry notches & closure (80A / #4 Cu feeder locked; pending PG&E & main breaker details), and keep 30\"×36\"×78\" Dining clearance",
-      "es": "Pausar muescas laterales y cierre del Subtablero (alimentador 80A / #4 Cu fijo; pendiente PG&E y breaker principal) y mantener 30\"×36\"×78\" libres en Comedor",
-      "ru": "Подтвердить ввод (80 А или 100 А) с NEXT HVAC, держать вырезы на паузе и сохранить зону 30\"×36\"×78\" в столовой"
+      "en": "Hold the side notches and wall closure (80A feeder, #4 copper) and keep 30\"×36\"×78\" clear in the Dining Room",
+      "es": "Pausar las muescas laterales y el cierre del muro (alimentador de 80A, #4 de cobre) y dejar libres 30\"×36\"×78\" en el comedor",
+      "ru": "Держать на паузе боковые вырезы и зашивку стены (ввод 80А, медь #4) и оставить 30\"×36\"×78\" свободными в столовой"
     },
     {
       "done": false,
-      "en": "Verify bare-subfloor buildup (+3/4\"), Kitchen #1, #2, #4–#9 wall-by-wall boxes and wire pulls, Under-Sink 2-gang @ 14\", and Hood @ 83\"–86\"",
-      "es": "Verificar espesor de subpiso (+3/4\"), cajas y cables #1, #2, #4–#9 en Cocina, caja doble bajo tarja a 14\" y campana a 83\"–86\"",
-      "ru": "Проверить толщину пола (+3/4\"), коробки и кабели кухни #1, #2, #4–#9, двойную коробку мойки на 14\" и вытяжку на 83\"–86\""
+      "en": "Set four EMT conduits to the attic, each to its own metal box above the panel: A 1 in out the south side; B, C, D from the top",
+      "es": "Instalar cuatro tubos EMT al ático, cada uno a su caja metálica arriba del subtablero: A de 1\" por el lado sur; B, C y D por arriba",
+      "ru": "Поставить четыре трубы EMT на чердак, каждую в свою металлическую коробку над щитком: A 1\" с южной стороны; B, C, D сверху"
     },
     {
       "done": false,
-      "en": "Run 100% Yellow 12/2 for Bathroom #13 via Attic JB-BATH (BFAN on V1 LOAD, East-pier BSW, pre-tile T1 leg) and Laundry #14 (18\" AFF in back [RUL-20261207-08])",
-      "es": "Tender 100% Amarillo 12/2 en Baño #13 vía JB-BATH (BFAN en V1 LOAD, BSW en mocheta Este, ramal T1) y Lavandería #14 (18\" AFF al fondo [RUL-20261207-08])",
-      "ru": "Проложить 100% жёлтый 12/2 в ванной #13 через JB-BATH (BFAN на V1 LOAD, BSW на восточном простенке, ветка T1) и прачечной #14"
+      "en": "Wire kitchen circuits 1 to 8 with Kitchen Electrical R14: fridge wall, sink wall, range wall, then lights",
+      "es": "Tender los circuitos 1 a 8 de la cocina con el eléctrico de cocina R14: muro del refrigerador, de la tarja, de la estufa y luego luces",
+      "ru": "Развести кухонные линии 1–8 по электроплану кухни R14: стена холодильника, мойки, плиты, затем свет"
     },
     {
       "done": false,
-      "en": "Set boxes only for the new room outlets on #10 and #17 (12/2 Romex fished later, no empty tube); hold wire pulling until post-inspection release",
-      "es": "Instalar solo cajas para los contactos nuevos #10 y #17 (Romex 12/2 guiado después, sin tubo vacío); pausar cableado hasta inspección",
-      "ru": "Установить только коробки для новых розеток #10 и #17 (Romex 12/2 протянуть позже, без пустой трубы); протяжку держать на паузе"
+      "en": "Run Romex for 11 to 14 from the rooms up to their attic boxes and cap it there; it connects to the subpanel later",
+      "es": "Tender Romex para 11 a 14 desde los cuartos hasta sus cajas del ático y taparlo ahí; se conecta al subtablero después",
+      "ru": "Протянуть Romex для 11–14 от комнат до их коробок на чердаке и заглушить там; к щитку подключат позже"
     },
     {
       "done": false,
-      "en": "Coordinate Attic #15–#16 rough-in, screw 1×2 wood cable guard strips to joists, reuse existing smoke wiring with 10-yr battery alarms (0 smoke/LV subpanel breakers), and photograph open walls",
-      "es": "Coordinar Ático #15–#16, fijar listones de madera 1×2 junto a cables, reutilizar cableado existente de humo con alarmas de batería de 10 años (0 breakers humo/BV) y fotografiar muros abiertos",
-      "ru": "Согласовать чердак #15–#16, закрепить защитные бруски 1×2 вдоль кабелей, использовать существующую проводку датчика дыма с 10-летней батареей (0 автоматов дыма/СКТ) и снять открытые стены"
+      "en": "Screw 1×2 wood guard strips beside exposed attic cables, keep the existing smoke-alarm wiring, and photograph open walls",
+      "es": "Atornillar listones de madera 1×2 junto a los cables expuestos del ático, dejar el cableado actual de la alarma de humo y fotografiar los muros abiertos",
+      "ru": "Прикрутить бруски 1×2 вдоль открытых кабелей на чердаке, оставить существующую проводку датчика дыма и сфотографировать открытые стены"
     }
   ]
 }
