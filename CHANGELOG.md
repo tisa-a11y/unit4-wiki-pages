@@ -5,6 +5,12 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-09 — Kitchen electrical R14.1 live fix, part 2: the Spanish Builder runs circuit 3 (not 2) to the fridge
+- **What:** two leftovers from the 2/3 swap in the hand-made Spanish Builder (`builder-es.html`, Hoja 7 and 8, and its K-2 packet): the fridge outlet row said "el circuito 2 baja a ella desde su recorrido a 24″" and the runs row started "circuito 2 a 24″"; both now say circuit 3, as the English and the electrical SPEC do. The fridge outlet crew notes in `content/data/kitchen-electrical-plan-data.json` (English and Spanish; not printed) said the same and are fixed too. Rebuilt `builder-es.pdf` and `packets/k-2-es`; nothing else changes.
+- **Why:** the coordinator's R14.1 live fix asked for every circuit number left over from the swap; the first pass searched the English wording and missed these Spanish ones (found while mirroring other Builder text).
+- **Test:** print-sheet check 0 findings; every Spanish Builder page carries its own Hoja number and Hoja 7 and 8 read circuit 3; packets matched word for word; fast preflight ok; publish tests as listed in the PR.
+- **Bead:** none given (coordinator brief, 2026-12-09). **SHA:** the commit that contains this entry.
+
 ## 2026-12-09 — Kitchen electrical R14.1 live fix: the optional north-wall and step-wall outlets name circuit 1 or 2
 - **What:** the two open owner choices (outlet on the north entry wall, Part 2; outlet on the step wall, Part 4) said "circuit 1 or 3"; since the 2/3 swap the counter circuits are 1 (east) and 2 (south and west) and 3 is the fridge, so both now say "circuit 1 or 2" / "circuito 1 o 2" in `goes.js` (EN rows and ES map), `builder.js` northoutlets, the hand-made `builder-es.html` and the Interactive's ke-guided slot in `plans/kitchen-electrical/index.html`. Two source comments in `guided.js` that still said "circuits 1 and 2" for the fridge-wall runs now say "1 and 3" (comments only; no printed change). A grep of every kitchen-electrical source for other leftovers ("circuit 3 split", "fridge on 2", "2 refrigerator", "1 and 2" on the fridge wall) found none. Rebuilt: Builder 24 pages, Guided 32, all packets matched word for word, the four menu copies refreshed. `interactive.js` and `interactive.css` untouched.
 - **Why:** the coordinator's live fix to R14.1 (2026-12-09), on the owner's standing go for fixes; the old number would send the optional outlet to the fridge circuit.
