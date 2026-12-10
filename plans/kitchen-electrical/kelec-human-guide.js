@@ -22,8 +22,8 @@
     /* Update line while the Interactive Plan is redone (2026-12-08): the fridge outlet moved; the Guided Plan leads. */
     const up=document.getElementById('keUpdateLine');
     if(up)up.innerHTML='<strong>'+tx('Update','Aviso')+':</strong> '+
-      tx('fridge outlet now 12″ up, flush (not 40–56″). Follow the Guided Plan while this page is redone.',
-         'caja del refrigerador a 12″ del piso, normal (no 40–56″). Siga el Plan guiado mientras se rehace esta página.');
+      tx('breakers 2 and 3 swapped: 2 Counter #2 (south and west counters), 3 the fridge, its outlet 12″ up, flush. The range plugs in inside the right base; no outlet behind the range. Follow the Guided Plan while this page is redone.',
+         'pastillas 2 y 3 intercambiadas: 2 Cubierta #2 (cubiertas sur y oeste), 3 el refrigerador, su caja a 12″ del piso, normal. La estufa se conecta dentro del gabinete derecho; sin contacto detrás de la estufa. Siga el Plan guiado mientras se rehace esta página.');
   }
   function draw(){
     holdBar();

@@ -63,15 +63,15 @@ console.log(JSON.stringify(miss));""")
             self.assertEqual(res[bid]["start"], dev[bid]["station_in"], bid)
         for bid in ("REF-1", "DW-GD", "RG-CAB"):
             self.assertEqual(res[bid]["hstart"], dev[bid]["aff_in"], bid)
-        self.assertEqual(res["RG-1"]["at"], dev["RG-1"]["station_in"])
-        self.assertEqual(res["RG-1"]["start"], dev["RG-1"]["aff_in"])
+        self.assertNotIn("RG-1", dev)  # no outlet behind the range (2026-12-09): the range plugs in inside the right base
+        self.assertNotIn("RG-1", res)
         self.assertEqual(snap["room_geometry_in"]["counter_height_aff"] + res["counterH"]["start"], dev["E1"]["aff_in"])
 
     def test_limits_and_reasons(self):
         res = node(LOAD + r"""
 const c=id=>G.FIELD.map(r=>r.ctl).find(x=>x&&x.id===id);
 const out={};
-out.startsPass=['E1','E2','S1','S2','row','cutB','run6'].every(id=>C.range(c(id),c(id).start).ok);
+out.startsPass=['E1','E2','S1','S2','row','cutB'].every(id=>C.range(c(id),c(id).start).ok);
 out.low=C.reason('en',C.range(c('E1'),2));
 out.corner=C.aroundCorner(18,38);
 out.cornerOk=C.aroundCorner(10,30).ok;

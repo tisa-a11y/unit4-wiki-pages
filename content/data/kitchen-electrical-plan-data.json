@@ -421,11 +421,24 @@
         "breaker_type": "AFCI-Only + Wall 20A Slim GFCI",
         "eaton_cat": "BRN120AFCS",
         "cable": "12/2 Cu Yellow",
-        "serves_en": "East counter: E1 and E2, each a GFCI outlet wired on LINE only; pigtails carry power on.",
-        "serves_es": "Cubierta este: E1 y E2, cada uno un contacto GFCI conectado solo en LINE; puentes llevan la energía al siguiente."
+        "serves_en": "Counter #1 (east counter): E1 and E2, each a GFCI outlet wired on LINE only; pigtails carry power on.",
+        "serves_es": "Cubierta #1 (cubierta este): E1 y E2, cada uno un contacto GFCI conectado solo en LINE; puentes llevan la energía al siguiente."
       },
       {
         "space": 2,
+        "id": "SA-B",
+        "group": "kitchen",
+        "status": "NEW",
+        "amps": 20,
+        "poles": 1,
+        "breaker_type": "AFCI-Only + Wall 20A Slim GFCI",
+        "eaton_cat": "BRN120AFCS",
+        "cable": "12/2 Cu Yellow",
+        "serves_en": "Counter #2 (south and west counters): two 12/2 cables joined in the panel with a pigtail. Cable A through the drilled 30 in row to S1 and S2; cable B straight up out of the panel top, across the attic and down to W1 and W2, no attic splices. Every outlet a GFCI on LINE only; pigtails carry power on.",
+        "serves_es": "Cubierta #2 (cubiertas sur y oeste): dos cables 12/2 unidos en el tablero con un puente. Cable A por la fila perforada a 30 pulg. a S1 y S2; cable B directo por la parte alta del tablero, por el ático y baja a W1 y W2, sin empalmes en el ático. Cada contacto GFCI solo en LINE; puentes llevan la energía."
+      },
+      {
+        "space": 3,
         "id": "REF",
         "group": "kitchen",
         "status": "NEW",
@@ -437,19 +450,6 @@
         "serves_en": "Haier 28\" fridge REF-1 @ 78\" N of the SE corner, behind the fridge near its north edge, center 12\" above the finished floor: flush 1-gang box, plain 20A TR receptacle; the plug sits in the 2\" back clearance; protected by the dual-function breaker",
         "serves_es": "Refrigerador Haier 28\" REF-1 @ 78\" N de la esquina SE, detrás del refrigerador cerca de su borde norte, centro a 12\" sobre el piso terminado: caja sencilla al ras, contacto TR 20A; el enchufe queda en el espacio trasero de 2\"; protegido por el interruptor de doble función",
         "serves_ru": "Холодильник Haier 28\" REF-1 @ 78\" С от угла SE, за холодильником у северного края, центр 12\" от чистого пола: одинарная коробка заподлицо, розетка 20А TR; защита двухфункциональным автоматом"
-      },
-      {
-        "space": 3,
-        "id": "SA-B",
-        "group": "kitchen",
-        "status": "NEW",
-        "amps": 20,
-        "poles": 1,
-        "breaker_type": "AFCI-Only + Wall 20A Slim GFCI",
-        "eaton_cat": "BRN120AFCS",
-        "cable": "12/2 Cu Yellow",
-        "serves_en": "South and west counters: two 12/2 cables joined in the panel with a pigtail. Cable A through the drilled 30 in row to S1 and S2; cable B straight up out of the panel top, across the attic and down to W1 and W2, no attic splices. Every outlet a GFCI on LINE only; pigtails carry power on.",
-        "serves_es": "Cubiertas sur y oeste: dos cables 12/2 unidos en el tablero con un puente. Cable A por la fila perforada a 30 pulg. a S1 y S2; cable B directo por la parte alta del tablero, por el ático y baja a W1 y W2, sin empalmes en el ático. Cada contacto GFCI solo en LINE; puentes llevan la energía."
       },
       {
         "space": 4,
@@ -486,11 +486,11 @@
         "status": "NEW",
         "amps": 15,
         "poles": 1,
-        "breaker_type": "Owner choice, open: (a) standard 15A AFCI breaker with a GFCI outlet in the cabinet box, or (b) 15A dual-function breaker with the cabinet box as a covered junction",
+        "breaker_type": "Owner choice, open: (a) standard 15A AFCI breaker with a GFCI outlet as the range outlet in the right base, or (b) 15A dual-function breaker with a plain outlet",
         "eaton_cat": "BRN115AFCS (a) or BRN115A1CS (b)",
         "cable": "14/2 Cu White",
-        "serves_en": "Range: cabinet box low in the right base (north of the range), then the plain TR outlet behind the range (33 in N, 3 in AFF). Protection owner choice, open.",
-        "serves_es": "Estufa: caja baja en el gabinete derecho (al norte de la estufa) y luego el contacto TR sencillo detrás de la estufa (33 pulg. N, 3 pulg.). Protección: decisión de la propietaria, abierta."
+        "serves_en": "Range: its outlet in a box low in the right base (north of the range); the range plugs in there. No outlet behind the range. Protection owner choice, open.",
+        "serves_es": "Estufa: su contacto en una caja abajo en el gabinete derecho (al norte de la estufa); la estufa se conecta ahí. Sin contacto detrás de la estufa. Protección: decisión de la propietaria, abierta."
       },
       {
         "space": 7,
@@ -753,21 +753,21 @@
     {
       "id": "REF-1",
       "circuit": "REF",
-      "space": 2,
+      "space": 3,
       "wall": "east",
       "datum_ref": "north_from_se_corner",
       "station_in": 78.0,
       "aff_in": 12.0,
       "box_type": "1-gang regular flush plastic new-work box, nailed to a stud or blocking, not recessed: the plug sits in the 2 in back clearance the Haier QJS15HYRFS manual (p. 8) requires (owner decision 2026-12-08); plain 20A TR receptacle, protected by the dual-function breaker",
       "measure_boundary": "aff",
-      "provenance": "owner decision 2026-12-08 (toward the north edge of the fridge space; center 12 in above the finished floor, electrical SPEC circuit 2); Haier manual: grounded outlet on its own circuit, no extension cord, 2 in rear clearance",
+      "provenance": "owner decision 2026-12-08 (toward the north edge of the fridge space; center 12 in above the finished floor, electrical SPEC circuit 3); Haier manual: grounded outlet on its own circuit, no extension cord, 2 in rear clearance",
       "crew_note_en": "Regular flush box, not recessed (the plug sits in the 2 in gap the fridge manual asks for). Behind the fridge, near its north side: about 78 in north of the SE corner (4 in inside the north edge of the 54-82 in fridge space), set on site between 68 and 79 in; center 12 in above the finished floor. Circuit 2 drops to it from its 24 in run.",
       "crew_note_es": "Caja normal al ras, no empotrada (la clavija queda en el espacio de 2 pulg. que pide el manual del refrigerador). Detrás del refrigerador, cerca de su lado norte: unas 78 pulg. al norte de la esquina SE (4 pulg. dentro del borde norte del espacio de 54-82 pulg.), fijada en obra entre 68 y 79 pulg.; centro a 12 pulg. sobre el piso terminado. El circuito 2 baja a ella desde su recorrido a 24 pulg."
     },
     {
       "id": "S1",
       "circuit": "SA-B",
-      "space": 3,
+      "space": 2,
       "wall": "south",
       "datum_ref": "west_from_se_corner",
       "station_in": 30.0,
@@ -786,7 +786,7 @@
     {
       "id": "S2",
       "circuit": "SA-B",
-      "space": 3,
+      "space": 2,
       "wall": "south",
       "datum_ref": "west_from_se_corner",
       "station_in": 55.0,
@@ -840,7 +840,7 @@
     {
       "id": "W1",
       "circuit": "SA-B",
-      "space": 3,
+      "space": 2,
       "wall": "west",
       "datum_ref": "north_from_south_step_corner",
       "station_in": 9.0,
@@ -855,7 +855,7 @@
     {
       "id": "W2",
       "circuit": "SA-B",
-      "space": 3,
+      "space": 2,
       "wall": "west",
       "datum_ref": "north_from_south_step_corner",
       "station_in": 57.0,
@@ -873,32 +873,14 @@
       "space": 6,
       "wall": "west",
       "datum_ref": "north_from_south_step_corner",
-      "station_in": 62.0,
-      "aff_in": 15.0,
-      "box_type": "Deep 1-gang plastic new-work box, low on the back wall of the right 18 in base cabinet (north of the range), clear of the drawers, reachable with the door open. Owner choice, open: (a) GFCI outlet, feed on LINE, the cable to RG-1 on LOAD, with a standard AFCI breaker (range maker's manual: GFCI as the receptacle type; GFCI breaker not recommended); or (b) covered junction with a dual-function breaker. Same rough-in.",
+      "station_in": 52.0,
+      "aff_in": 12.0,
+      "box_type": "Deep 1-gang plastic new-work box, low on the back wall of the right 18 in base cabinet (north of the range), clear of the drawer slides, reachable with the door open. It is the range outlet: the range plugs in here, inside the right base; there is no outlet behind the range. The range's 4 ft cord (Viking manual pages 8 and 12) leaves the range in its connection band, 4-3/8 in high along the floor of the range opening (manual page 13), and passes into the right base low on its side. Owner choice, open: (a) 15A TR GFCI outlet with a standard AFCI breaker (range maker's manual page 4: GFCI of the receptacle type; GFCI breaker not recommended); or (b) plain 15A TR outlet with a dual-function AFCI/GFCI breaker. Same rough-in.",
       "measure_boundary": "aff",
-      "provenance": "owner decision 2026-12-08 (right base; left base has the gas connection)",
-      "status": "position set on site; protection owner choice, open",
-      "crew_note_en": "Circuit 6 drops from the attic into this cabinet's stud bay, lands here, then runs low and level to the range outlet behind the range.",
-      "crew_note_es": "El circuito 6 baja del ático por el hueco de este gabinete, llega aquí y sigue bajo y a nivel al contacto detrás de la estufa."
-    },
-    {
-      "id": "RG-1",
-      "circuit": "RG",
-      "space": 6,
-      "wall": "west",
-      "datum_ref": "north_from_south_step_corner",
-      "station_in": 33.0,
-      "aff_in": 3.0,
-      "allowed_aff_band_in": [
-        0.5625,
-        4.9375
-      ],
-      "box_type": "1-gang recessed plastic new-work box, nailed to a stud or blocking, single 15A TR receptacle, low in the range rear pocket; fed from the cabinet box RG-CAB. Protection: owner choice, open.",
-      "measure_boundary": "aff",
-      "provenance": "manual-specified",
-      "crew_note_en": "Must stay inside Viking 9/16 to 4-15/16 in low rear recessed pocket beside 1/2 in gas shutoff (<=2 in poke-out) so 30 in Viking pushes flush against full-height tile.",
-      "crew_note_es": "Dentro de la franja baja trasera Viking (9/16 a 4-15/16 pulg.) junto a la llave de gas de 1/2 pulg. (<=2 pulg. de salida)."
+      "provenance": "owner decision 2026-12-08 (right base; left base has the gas connection); owner ruling 2026-12-09: the range outlet is inside the right base, no outlet behind the range",
+      "status": "suggested start 52 in north of the step, center 12 in up, set on site within 50 to 64 in and 12 to 20 in up so the 4 ft cord reaches with slack; protection owner choice, open",
+      "crew_note_en": "Circuit 6 drops from the attic into this cabinet's stud bay and ends here. The range plugs in here.",
+      "crew_note_es": "El circuito 6 baja del ático por el hueco de este gabinete y termina aquí. La estufa se conecta aquí."
     },
     {
       "id": "HD-1",
@@ -975,11 +957,11 @@
     "east_wall": {
       "sa_a_band_in": 34.0,
       "ref_band_in": 24.0,
-      "warning": "Circuits 1 and 2 each in their own holes, 24 to 34 in AFF (circuit 1 starts at 34 in, circuit 2 at 24 in), at least 2 in from the 30 in row holes; never enter the strip behind the panel, 53 to 121.5 in"
+      "warning": "Circuits 1 and 3 each in their own holes, 24 to 34 in AFF (circuit 1 starts at 34 in, circuit 3 at 24 in), at least 2 in from the 30 in row holes; never enter the strip behind the panel, 53 to 121.5 in"
     },
     "south_wall": {
       "sink_wall_row_in": 30.0,
-      "note": "One drilled row at 30 in carries circuit 3 cable A and circuits 4 and 5, hidden behind the base cabinets, above the estimated 22 in pipe run and under the pie-safe recess."
+      "note": "One drilled row at 30 in carries circuit 2 cable A and circuits 4 and 5, hidden behind the base cabinets, above the estimated 22 in pipe run and under the pie-safe recess."
     },
     "west_wall": {
       "sa_c_band_in": 50.0,
@@ -996,8 +978,8 @@
       "nm_b_12_2_cu_yellow": {
         "circuits": [
           "#1 SA-A (East Counter)",
-          "#2 REF",
-          "#3 SA-B (South + West Counters, two cables from the panel)",
+          "#2 SA-B (South + West Counters, two cables from the panel)",
+          "#3 REF",
           "#4 DW"
         ],
         "net_ft": 79.9,
@@ -1044,9 +1026,8 @@
         "GD-R"
       ],
       "plain_tr_20a_ref_flush_box": 1,
-      "recessed_tr_15a_rg": 1,
-      "one_gang_deep_plastic_new_work_wall_boxes": 9,
-      "one_gang_wall_boxes_list": "E1, E2, S1, S2, W1, W2 and the range cabinet box RG-CAB (deep), REF-1 (flush) and RG-1 (recessed)",
+      "one_gang_deep_plastic_new_work_wall_boxes": 8,
+      "one_gang_wall_boxes_list": "E1, E2, S1, S2, W1, W2, REF-1 (flush) and the range outlet box RG-CAB (deep, in the right base)",
       "hood_box_hd1": "0 to buy: already installed; stays as it is",
       "west_wall_tile_rings_w1_w2": "Optional, 2 if used (W1, W2); must suit a horizontal box. Without rings, set each plastic box out flush with the tile.",
       "two_gang_deep_plastic_new_work_sink_box_dw_gd": 1,
@@ -1060,12 +1041,12 @@
         "BRN115A1CS_15A_dual_function": 1,
         "BRN115AFCS_15A_afci_only": 3,
         "BRLWCS_breaker_handle_lockoff_hd": 1,
-        "circuit_6_owner_choice_open": "(a) BRN115AFCS standard AFCI breaker with a GFCI outlet in the cabinet box, or (b) BRN115A1CS dual-function"
+        "circuit_6_owner_choice_open": "(a) BRN115AFCS standard AFCI breaker with a GFCI range outlet in the right base, or (b) BRN115A1CS dual-function with a plain outlet"
       },
       "rough_box_shortfalls_unit_wide": {
         "1051008_1gang_adj": "6 on hand vs ~22 needed (16 short)",
         "836204_fixture_fan_box": "3 on hand vs 6 needed (3 short)",
-        "attic_deep_plastic_jboxes_blank_cover": "0 on hand vs 4 owner-crew attic junction boxes needed (JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY, JB-COMMON): deep plastic, sized for box fill (the kitchen lighting box at least 30 cu in), with blank covers. No kitchen west attic box: circuit 3 cable B and circuits 6 and 7 run unbroken from the panel."
+        "attic_deep_plastic_jboxes_blank_cover": "0 on hand vs 4 owner-crew attic junction boxes needed (JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY, JB-COMMON): deep plastic, sized for box fill (the kitchen lighting box at least 30 cu in), with blank covers. No kitchen west attic box: circuit 2 cable B and circuits 6 and 7 run unbroken from the panel."
       },
       "kitchen_attic_deep_plastic_jboxes_30cuin_min_blank_cover": 1,
       "unit_wide_owner_attic_deep_plastic_jboxes_blank_cover": 4,
@@ -1074,9 +1055,9 @@
       "attic_cable_guard_strip_note": "Ordinary 1x2 x 8 ft wood furring lumber (3/4 in x 1-1/2 in actual, #8 x 1-1/2 in to 2 in wood screws into ceiling joists, ZERO roof screws): raised physical barriers along both sides of exposed Kitchen #2/#3/#5/#6/#7/#8/#9 attic NM-B runs within 72 in of hatches & across joist tops (CEC 334.23 / 320.23(A)); installed guard height MUST be >= cable height (3/4 in flat single; 1-1/2 in on-edge/stacked crossings) while NM-B jacket provides electrical insulation.",
       "future_240v_range_metal_4in_square_box_with_cover": "1: stays metal so the empty 1 in EMT can be grounded once it carries wire",
       "box_policy": "Every box put in is a plastic new-work box nailed to a stud, joist or blocking; grounds join in a lever connector with a pigtail to each device; no metal-box bonding. Exceptions: the hood box (already installed, stays as it is) and the future 240 V range box (metal, for the conduit ground).",
-      "steel_nail_plates_note": "Steel nail plates on every stud crossed by the 30 in sink-wall row, the 44 in W1 to W2 cut-over and the 15 in circuit 6 run on the range wall; count on site.",
-      "range_cabinet_box_device_rg_cab": "Owner choice, open: (a) one 15A TR GFCI outlet, or (b) a blank cover as a covered junction",
-      "plastic_snap_in_cable_connectors_panel": "10, one per knockout. Top: 1 for circuit 3 cable B with 6 and 7, 1 for circuit 8, 4 for circuits 11 to 14, 1 for the 6/3 future range cable. Bottom: 1 for circuit 3 cable A with 4 and 5, 1 each for circuits 1 and 2. 12 if the connectors on hand are listed for fewer than three cables (each bundle then uses two side-by-side knockouts).",
+      "steel_nail_plates_note": "Steel nail plates on every stud crossed by the 30 in sink-wall row and the 44 in W1 to W2 cut-over on the range wall; count on site.",
+      "range_cabinet_box_device_rg_cab": "Owner choice, open: (a) one 15A TR GFCI outlet, or (b) one plain 15A TR outlet. The range plugs in here.",
+      "plastic_snap_in_cable_connectors_panel": "10, one per knockout. Top: 1 for circuit 2 cable B with 6 and 7, 1 for circuit 8, 4 for circuits 11 to 14, 1 for the 6/3 future range cable. Bottom: 1 for circuit 2 cable A with 4 and 5, 1 each for circuits 1 and 3. 12 if the connectors on hand are listed for fewer than three cables (each bundle then uses two side-by-side knockouts).",
       "plastic_snap_in_cable_connectors_boxes": "One per used knockout on any box without built-in cable clamps; count on site."
     }
   },
@@ -1107,7 +1088,7 @@
   },
   "pins": [],
   "updated_at": "2026-12-07",
-  "revision_label": "2026-12-08 R14 — panel renumbered: kitchen circuits 1 to 8 (1 east counter, 2 refrigerator, 3 south and west counters, 4 dishwasher, 5 disposal, 6 range, 7 hood, 8 lights); 9 attic furnace and 10 attic service outlet (HVAC contractor); 11 living room and bedroom outlets; 12 dining room and hallway outlets; 13 bathroom; 14 laundry closet outlet; 15 to 20 spare. Stage 1 = kitchen 1 to 7 plus the kitchen lights on 8; Stage 2 = the rest, connect later.",
+  "revision_label": "2026-12-08 R14 — panel renumbered: kitchen circuits 1 to 8 (1 Counter #1, east counter; 2 Counter #2, south and west counters; 3 refrigerator; 4 dishwasher, 5 disposal, 6 range, 7 hood, 8 lights); 9 attic furnace and 10 attic service outlet (HVAC contractor); 11 living room and bedroom outlets; 12 dining room and hallway outlets; 13 bathroom; 14 laundry closet outlet; 15 to 20 spare. Stage 1 = kitchen 1 to 7 plus the kitchen lights on 8; Stage 2 = the rest, connect later.",
   "accessible_attic_jboxes": [
     {
       "id": "JB-KIT-LIGHT",
@@ -1221,55 +1202,6 @@
     },
     {
       "sp": 2,
-      "id": "REF",
-      "wire_spec": "12/2 NM-B Yellow (20A)",
-      "medium": "open_stud_bore",
-      "color": "#1D4ED8",
-      "bore_band_aff": "24 in AFF (24-3/4 in off bare subfloor) East low bore band",
-      "waypoints_in": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          141.0,
-          213.75
-        ],
-        [
-          141.0,
-          156.25
-        ]
-      ],
-      "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from the Dining Subpanel (dual-function breaker): drop in the panel bay to 24 in AFF (below the 53-121.5 in strip behind the panel), bore north along the east studs at 24 in, then drop to REF-1, a plain TR outlet in a flush box about 78 in north of the SE corner, center 12 in AFF, set on site behind the fridge near its north side.",
-      "es": "Línea dedicada 12/2 Amarillo desde el Subtablero del comedor (interruptor de doble función): baja en el hueco del tablero a 24 pulg. (debajo de la franja detrás del tablero de 53-121.5 pulg.), perfora al norte por los montantes del muro este a 24 pulg. y baja a REF-1, contacto TR sencillo en caja al ras a unas 78 pulg. al norte de la esquina SE, centro a 12 pulg., fijado en obra detrás del refrigerador cerca de su lado norte.",
-      "waypoints": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          141.0,
-          213.75
-        ],
-        [
-          141.0,
-          156.25
-        ]
-      ],
-      "wire_gauge_awg": "12/2",
-      "jacket_color": "Yellow",
-      "breaker_amps": 20,
-      "cut_length_ft": 18.0,
-      "box_type": "Flush 1-gang plastic new-work box (not recessed)",
-      "mud_ring_in": "1/2\" drywall",
-      "from_node": "Dining Subpanel (#2)",
-      "to_node": "Haier Fridge Outlet REF-1 (flush box, 12 in up)",
-      "wall_id": "east",
-      "cut_length_basis": "Plan estimate: panel bay down to 24 in, about 58 in north along the east studs, down 12 in to the outlet, plus box makeup and a 36 in labeled coil."
-    },
-    {
-      "sp": 3,
       "id": "SA-B",
       "wire_spec": "12/2 NM-B Yellow (20A)",
       "medium": "panel_split_two_cables",
@@ -1314,8 +1246,8 @@
         ]
       ],
       "hold_active": true,
-      "en": "Two 12/2 cables leave the Dining Subpanel on circuit 3, joined in the panel with a pigtail to the one 20 A breaker and its neutral. Cable A (sink wall) runs horizontally through drilled studs 30 in above the finished floor, around the SE corner through the corner framing (check on site) and along the south wall behind the base cabinets, under the old pie-safe recess, then up into S1 (about 30 in) and on to S2 (about 55 in), both mounted horizontal on new blocking in the pie-safe cover wall. Cable B (west wall) goes straight up out of the top of the panel into the attic, directly across to the point above W1, and straight down into W1 (9 in from the step, the left outlet). One unbroken cable from the panel to W1, no attic splices. A second 12/2 runs level behind the range at about 44 in AFF to W2 (57 in, the right outlet), through holes drilled in the middle of each stud, below the hood blocking (68 in and up) and above the gas outlet and the range outlet, with a steel nail plate on every stud (tile backer screws go into this wall). Every outlet is a GFCI on LINE only; pigtails carry power on. Circuit 3 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
-      "es": "Dos cables 12/2 salen del Subtablero del comedor en el circuito 3, unidos en el tablero con un puente al único interruptor de 20 A y a su neutro. Cable A (muro del fregadero): horizontal por montantes perforados a 30 pulg. sobre el piso terminado, por la esquina SE a través del armazón de la esquina (revisar en obra) y por el muro sur detrás de los gabinetes base, bajo el antiguo nicho del trinchador, y sube a S1 y sigue a S2. Cable B (muro oeste): sube directo por la parte alta del tablero al ático, cruza hasta el punto sobre W1 y baja directo a W1 (a 9 pulg. del entrante, el contacto izquierdo). Un solo cable continuo del tablero a W1, sin empalmes en el ático. Un segundo 12/2 va a nivel detrás de la estufa a unas 44 pulg. hasta W2 (57 pulg., el contacto derecho), por orificios a la mitad de cada montante, debajo del refuerzo de la campana (68 pulg. y arriba) y arriba de la salida de gas y del contacto de la estufa, con placa de acero en cada montante. Cada contacto es GFCI solo en LINE; los puentes llevan la energía. El cable B del circuito 3 y los circuitos 6 y 7 salen juntos por la parte alta del tablero por un troquel (conector listado para tres cables, o dos troqueles contiguos si es para dos) y un orificio en la solera para los tres, sellado con sellador cortafuego después del tendido, y siguen juntos por el ático hasta que cada uno baja por su propio hueco.",
+      "en": "Two 12/2 cables leave the Dining Subpanel on circuit 2, joined in the panel with a pigtail to the one 20 A breaker and its neutral. Cable A (sink wall) runs horizontally through drilled studs 30 in above the finished floor, around the SE corner through the corner framing (check on site) and along the south wall behind the base cabinets, under the old pie-safe recess, then up into S1 (about 30 in) and on to S2 (about 55 in), both mounted horizontal on new blocking in the pie-safe cover wall. Cable B (west wall) goes straight up out of the top of the panel into the attic, directly across to the point above W1, and straight down into W1 (9 in from the step, the left outlet). One unbroken cable from the panel to W1, no attic splices. A second 12/2 runs level behind the range at about 44 in AFF to W2 (57 in, the right outlet), through holes drilled in the middle of each stud, below the hood blocking (68 in and up) and above the gas outlet and the range outlet, with a steel nail plate on every stud (tile backer screws go into this wall). Every outlet is a GFCI on LINE only; pigtails carry power on. Circuit 2 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
+      "es": "Dos cables 12/2 salen del Subtablero del comedor en el circuito 2, unidos en el tablero con un puente al único interruptor de 20 A y a su neutro. Cable A (muro del fregadero): horizontal por montantes perforados a 30 pulg. sobre el piso terminado, por la esquina SE a través del armazón de la esquina (revisar en obra) y por el muro sur detrás de los gabinetes base, bajo el antiguo nicho del trinchador, y sube a S1 y sigue a S2. Cable B (muro oeste): sube directo por la parte alta del tablero al ático, cruza hasta el punto sobre W1 y baja directo a W1 (a 9 pulg. del entrante, el contacto izquierdo). Un solo cable continuo del tablero a W1, sin empalmes en el ático. Un segundo 12/2 va a nivel detrás de la estufa a unas 44 pulg. hasta W2 (57 pulg., el contacto derecho), por orificios a la mitad de cada montante, debajo del refuerzo de la campana (68 pulg. y arriba) y arriba de la salida de gas y del contacto de la estufa, con placa de acero en cada montante. Cada contacto es GFCI solo en LINE; los puentes llevan la energía. El cable B del circuito 2 y los circuitos 6 y 7 salen juntos por la parte alta del tablero por un troquel (conector listado para tres cables, o dos troqueles contiguos si es para dos) y un orificio en la solera para los tres, sellado con sellador cortafuego después del tendido, y siguen juntos por el ático hasta que cada uno baja por su propio hueco.",
       "waypoints": [
         [
           147.0,
@@ -1360,13 +1292,62 @@
       "cut_length_ft": 53.0,
       "box_type": "Deep 1-gang 22 cu in",
       "mud_ring_in": "1/2\" drywall (S1, S2) & ~1\" tile (W1, W2)",
-      "from_node": "Dining Subpanel (#3)",
+      "from_node": "Dining Subpanel (#2)",
       "to_node": "Cable A: S1 then S2 (horizontal through studs). Cable B: straight up from the panel top, across the attic, straight down to W1; a second cable level at about 44 in to W2.",
       "wall_id": "south",
       "cable_a_cut_length_ft": 20.0,
       "cable_b_cut_length_ft": 27.0,
       "cut_length_basis": "Plan estimate. Cable A: panel bay to the 30 in row, around the SE corner to S1 and S2. Cable B: up about 4-1/2 ft from the panel top, about 165 in across the attic square to the walls (a diagonal through drilled joists is shorter), straight down to W1, with box makeup (27 ft). W1 to W2: 48 in level through the studs plus makeup (6 ft).",
       "w1_w2_cut_length_ft": 6.0
+    },
+    {
+      "sp": 3,
+      "id": "REF",
+      "wire_spec": "12/2 NM-B Yellow (20A)",
+      "medium": "open_stud_bore",
+      "color": "#1D4ED8",
+      "bore_band_aff": "24 in AFF (24-3/4 in off bare subfloor) East low bore band",
+      "waypoints_in": [
+        [
+          147.0,
+          213.75
+        ],
+        [
+          141.0,
+          213.75
+        ],
+        [
+          141.0,
+          156.25
+        ]
+      ],
+      "hold_active": false,
+      "en": "Dedicated 12/2 Yellow from the Dining Subpanel (dual-function breaker): drop in the panel bay to 24 in AFF (below the 53-121.5 in strip behind the panel), bore north along the east studs at 24 in, then drop to REF-1, a plain TR outlet in a flush box about 78 in north of the SE corner, center 12 in AFF, set on site behind the fridge near its north side.",
+      "es": "Línea dedicada 12/2 Amarillo desde el Subtablero del comedor (interruptor de doble función): baja en el hueco del tablero a 24 pulg. (debajo de la franja detrás del tablero de 53-121.5 pulg.), perfora al norte por los montantes del muro este a 24 pulg. y baja a REF-1, contacto TR sencillo en caja al ras a unas 78 pulg. al norte de la esquina SE, centro a 12 pulg., fijado en obra detrás del refrigerador cerca de su lado norte.",
+      "waypoints": [
+        [
+          147.0,
+          213.75
+        ],
+        [
+          141.0,
+          213.75
+        ],
+        [
+          141.0,
+          156.25
+        ]
+      ],
+      "wire_gauge_awg": "12/2",
+      "jacket_color": "Yellow",
+      "breaker_amps": 20,
+      "cut_length_ft": 18.0,
+      "box_type": "Flush 1-gang plastic new-work box (not recessed)",
+      "mud_ring_in": "1/2\" drywall",
+      "from_node": "Dining Subpanel (#3)",
+      "to_node": "Haier Fridge Outlet REF-1 (flush box, 12 in up)",
+      "wall_id": "east",
+      "cut_length_basis": "Plan estimate: panel bay down to 24 in, about 58 in north along the east studs, down 12 in to the outlet, plus box makeup and a 36 in labeled coil."
     },
     {
       "sp": 4,
@@ -1518,12 +1499,12 @@
         ],
         [
           31.5,
-          141.25
+          122.25
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 7, across the attic with them, then down the stud bay of the right base cabinet (north of the range) into the cabinet box RG-CAB, low on the cabinet back wall. From there it runs low and level, about 15 in AFF, through holes drilled in the middle of each stud with a steel nail plate on every stud, then down to RG-1, the plain TR outlet behind the range (33 in from the south step, 3 in AFF). Protection owner choice, open: (a) GFCI outlet in the cabinet box with a standard AFCI breaker, or (b) dual-function breaker with the cabinet box as a covered junction. Same rough-in.",
-      "es": "Línea dedicada 14/2 Blanco: sube directo por la parte alta del Subtablero con el cable B del circuito 3 y el circuito 7, cruza el ático con ellos y baja por el hueco del gabinete derecho (al norte de la estufa) a la caja RG-CAB, abajo en el fondo del gabinete. De ahí va bajo y a nivel, a unas 12 pulg., por orificios a la mitad de cada montante con placa de acero en cada uno, y baja a RG-1, el contacto TR sencillo detrás de la estufa (33 pulg. del entrante sur, 3 pulg.). Protección: decisión de la propietaria, abierta.",
+      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 2 cable B and circuit 7, across the attic with them, then down the stud bay of the right base cabinet (north of the range) into the range outlet box RG-CAB, low on the cabinet back wall (suggested 52 in from the south step, 12 in AFF). The range plugs in there, inside the right base; there is no outlet behind the range. Protection owner choice, open: (a) GFCI outlet with a standard AFCI breaker, or (b) plain outlet with a dual-function breaker. Same rough-in.",
+      "es": "Línea dedicada 14/2 Blanco: sube directo por la parte alta del Subtablero con el cable B del circuito 2 y el circuito 7, cruza el ático con ellos y baja por el hueco del gabinete derecho (al norte de la estufa) a la caja del contacto de la estufa RG-CAB, abajo en el fondo del gabinete (sugerido a 52 pulg. del entrante sur, 12 pulg. de alto). La estufa se conecta ahí, dentro del gabinete derecho; no hay contacto detrás de la estufa. Protección: decisión de la propietaria, abierta.",
       "waypoints": [
         [
           147.0,
@@ -1539,19 +1520,19 @@
         ],
         [
           31.5,
-          141.25
+          122.25
         ]
       ],
       "wire_gauge_awg": "14/2",
       "jacket_color": "White",
       "breaker_amps": 15,
-      "cut_length_ft": 38.0,
-      "box_type": "Recessed 1-gang box",
+      "cut_length_ft": 34.0,
+      "box_type": "Deep 1-gang box",
       "mud_ring_in": "1/2\" drywall",
       "from_node": "Dining Subpanel (#6)",
-      "to_node": "RG-CAB (right base cabinet box), then RG-1",
+      "to_node": "RG-CAB (range outlet, in the right base cabinet)",
       "wall_id": "west",
-      "cut_length_basis": "Plan estimate: up from the panel top with the bundle, about 215 in across the attic square to the walls, down 9 ft 1 in to the cabinet box, about 27 in level and 9 in down to the range outlet, with box makeup at three ends."
+      "cut_length_basis": "Plan estimate: up from the panel top with the bundle, about 215 in across the attic square to the walls, down 9 ft 4 in to the range outlet box in the right base, with box makeup at both ends."
     },
     {
       "sp": 7,
@@ -1579,8 +1560,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 6, across the attic with them, then down inside the chimney cover (keeping the duct strip clear) to HD-1, the flush 1-gang 2x3 box already installed at 35-1/4 in from the south step, 84-1/2 in AFF. One unbroken cable, no attic splices. AFCI breaker with a handle lock. Circuit 3 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
-      "es": "Línea dedicada 14/2 Blanco: sube directo por la parte alta del Subtablero del comedor al ático, cruza hasta el punto sobre la caja de la campana y baja dentro de la chimenea (dejando libre la franja del ducto) a HD-1, la caja sencilla 2x3 ya instalada a 35-1/4 pulg. del entrante sur, a 84-1/2 pulg. Un solo cable continuo, sin empalmes en el ático. Interruptor de falla de arco con bloqueo. El cable B del circuito 3 y los circuitos 6 y 7 salen juntos por la parte alta del tablero por un troquel (conector listado para tres cables, o dos troqueles contiguos si es para dos) y un orificio en la solera para los tres, sellado con sellador cortafuego después del tendido, y siguen juntos por el ático hasta que cada uno baja por su propio hueco.",
+      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 2 cable B and circuit 6, across the attic with them, then down inside the chimney cover (keeping the duct strip clear) to HD-1, the flush 1-gang 2x3 box already installed at 35-1/4 in from the south step, 84-1/2 in AFF. One unbroken cable, no attic splices. AFCI breaker with a handle lock. Circuit 2 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
+      "es": "Línea dedicada 14/2 Blanco: sube directo por la parte alta del Subtablero del comedor al ático, cruza hasta el punto sobre la caja de la campana y baja dentro de la chimenea (dejando libre la franja del ducto) a HD-1, la caja sencilla 2x3 ya instalada a 35-1/4 pulg. del entrante sur, a 84-1/2 pulg. Un solo cable continuo, sin empalmes en el ático. Interruptor de falla de arco con bloqueo. El cable B del circuito 2 y los circuitos 6 y 7 salen juntos por la parte alta del tablero por un troquel (conector listado para tres cables, o dos troqueles contiguos si es para dos) y un orificio en la solera para los tres, sellado con sellador cortafuego después del tendido, y siguen juntos por el ático hasta que cada uno baja por su propio hueco.",
       "waypoints": [
         [
           147.0,
@@ -1720,50 +1701,6 @@
     },
     {
       "sp": 2,
-      "id": "REF",
-      "wire_spec": "12/2 NM-B Yellow (20A)",
-      "medium": "open_stud_bore",
-      "color": "#1D4ED8",
-      "bore_band_aff": "24 in AFF (24-3/4 in off bare subfloor) East low bore band",
-      "waypoints_in": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          141.0,
-          213.75
-        ],
-        [
-          141.0,
-          156.25
-        ]
-      ],
-      "hold_active": false,
-      "en": "Dedicated 12/2 Yellow from the Dining Subpanel (dual-function breaker): drop in the panel bay to 24 in AFF (below the 53-121.5 in strip behind the panel), bore north along the east studs at 24 in, then drop to REF-1, a plain TR outlet in a flush box about 78 in north of the SE corner, center 12 in AFF, set on site behind the fridge near its north side.",
-      "es": "Línea dedicada 12/2 Amarillo desde el Subtablero del comedor (interruptor de doble función): baja en el hueco del tablero a 24 pulg. (debajo de la franja detrás del tablero de 53-121.5 pulg.), perfora al norte por los montantes del muro este a 24 pulg. y baja a REF-1, contacto TR sencillo en caja al ras a unas 78 pulg. al norte de la esquina SE, centro a 12 pulg., fijado en obra detrás del refrigerador cerca de su lado norte.",
-      "waypoints": [
-        [
-          147.0,
-          213.75
-        ],
-        [
-          141.0,
-          213.75
-        ],
-        [
-          141.0,
-          156.25
-        ]
-      ],
-      "cut_length_ft": 18.0,
-      "box_type": "Flush 1-gang plastic new-work box (not recessed)",
-      "cut_length_basis": "Plan estimate: panel bay down to 24 in, about 58 in north along the east studs, down 12 in to the outlet, plus box makeup and a 36 in labeled coil.",
-      "to_node": "Haier Fridge Outlet REF-1 (flush box, 12 in up)",
-      "from_node": "Dining Subpanel (#2)"
-    },
-    {
-      "sp": 3,
       "id": "SA-B",
       "wire_spec": "12/2 NM-B Yellow (20A)",
       "medium": "attic_drop",
@@ -1808,8 +1745,8 @@
         ]
       ],
       "hold_active": true,
-      "en": "Two 12/2 cables leave the Dining Subpanel on circuit 3, joined in the panel with a pigtail to the one 20 A breaker and its neutral. Cable A (sink wall) runs horizontally through drilled studs 30 in above the finished floor, around the SE corner through the corner framing (check on site) and along the south wall behind the base cabinets, under the old pie-safe recess, then up into S1 (about 30 in) and on to S2 (about 55 in), both mounted horizontal on new blocking in the pie-safe cover wall. Cable B (west wall) goes straight up out of the top of the panel into the attic, directly across to the point above W1, and straight down into W1 (9 in from the step, the left outlet). One unbroken cable from the panel to W1, no attic splices. A second 12/2 runs level behind the range at about 44 in AFF to W2 (57 in, the right outlet), through holes drilled in the middle of each stud, below the hood blocking (68 in and up) and above the gas outlet and the range outlet, with a steel nail plate on every stud (tile backer screws go into this wall). Every outlet is a GFCI on LINE only; pigtails carry power on. Circuit 3 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
-      "es": "Dos cables 12/2 salen del Subtablero del comedor en el circuito 3, unidos en el tablero con un puente al único interruptor de 20 A y a su neutro. Cable A (muro del fregadero): horizontal por montantes perforados a 30 pulg. sobre el piso terminado, por la esquina SE a través del armazón de la esquina (revisar en obra) y por el muro sur detrás de los gabinetes base, bajo el antiguo nicho del trinchador, y sube a S1 y sigue a S2. Cable B (muro oeste): sube directo por la parte alta del tablero al ático, cruza hasta el punto sobre W1 y baja directo a W1 (a 9 pulg. del entrante, el contacto izquierdo). Un solo cable continuo del tablero a W1, sin empalmes en el ático. Un segundo 12/2 va a nivel detrás de la estufa a unas 44 pulg. hasta W2 (57 pulg., el contacto derecho), por orificios a la mitad de cada montante, debajo del refuerzo de la campana (68 pulg. y arriba) y arriba de la salida de gas y del contacto de la estufa, con placa de acero en cada montante. Cada contacto es GFCI solo en LINE; los puentes llevan la energía. El cable B del circuito 3 y los circuitos 6 y 7 salen juntos por la parte alta del tablero por un troquel (conector listado para tres cables, o dos troqueles contiguos si es para dos) y un orificio en la solera para los tres, sellado con sellador cortafuego después del tendido, y siguen juntos por el ático hasta que cada uno baja por su propio hueco.",
+      "en": "Two 12/2 cables leave the Dining Subpanel on circuit 2, joined in the panel with a pigtail to the one 20 A breaker and its neutral. Cable A (sink wall) runs horizontally through drilled studs 30 in above the finished floor, around the SE corner through the corner framing (check on site) and along the south wall behind the base cabinets, under the old pie-safe recess, then up into S1 (about 30 in) and on to S2 (about 55 in), both mounted horizontal on new blocking in the pie-safe cover wall. Cable B (west wall) goes straight up out of the top of the panel into the attic, directly across to the point above W1, and straight down into W1 (9 in from the step, the left outlet). One unbroken cable from the panel to W1, no attic splices. A second 12/2 runs level behind the range at about 44 in AFF to W2 (57 in, the right outlet), through holes drilled in the middle of each stud, below the hood blocking (68 in and up) and above the gas outlet and the range outlet, with a steel nail plate on every stud (tile backer screws go into this wall). Every outlet is a GFCI on LINE only; pigtails carry power on. Circuit 2 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
+      "es": "Dos cables 12/2 salen del Subtablero del comedor en el circuito 2, unidos en el tablero con un puente al único interruptor de 20 A y a su neutro. Cable A (muro del fregadero): horizontal por montantes perforados a 30 pulg. sobre el piso terminado, por la esquina SE a través del armazón de la esquina (revisar en obra) y por el muro sur detrás de los gabinetes base, bajo el antiguo nicho del trinchador, y sube a S1 y sigue a S2. Cable B (muro oeste): sube directo por la parte alta del tablero al ático, cruza hasta el punto sobre W1 y baja directo a W1 (a 9 pulg. del entrante, el contacto izquierdo). Un solo cable continuo del tablero a W1, sin empalmes en el ático. Un segundo 12/2 va a nivel detrás de la estufa a unas 44 pulg. hasta W2 (57 pulg., el contacto derecho), por orificios a la mitad de cada montante, debajo del refuerzo de la campana (68 pulg. y arriba) y arriba de la salida de gas y del contacto de la estufa, con placa de acero en cada montante. Cada contacto es GFCI solo en LINE; los puentes llevan la energía. El cable B del circuito 2 y los circuitos 6 y 7 salen juntos por la parte alta del tablero por un troquel (conector listado para tres cables, o dos troqueles contiguos si es para dos) y un orificio en la solera para los tres, sellado con sellador cortafuego después del tendido, y siguen juntos por el ático hasta que cada uno baja por su propio hueco.",
       "waypoints": [
         [
           147.0,
@@ -1851,12 +1788,56 @@
       "cut_length_ft": 53.0,
       "to_node": "Cable A: S1 then S2 (horizontal through studs). Cable B: straight up from the panel top, across the attic, straight down to W1; a second cable level at about 44 in to W2.",
       "mud_ring_in": "1/2\" drywall (S1, S2) & ~1\" tile (W1, W2)",
-      "from_node": "Dining Subpanel (#3)",
+      "from_node": "Dining Subpanel (#2)",
       "cable_a_cut_length_ft": 20.0,
       "cable_b_cut_length_ft": 27.0,
       "cut_length_basis": "Plan estimate. Cable A: panel bay to the 30 in row, around the SE corner to S1 and S2. Cable B: up about 4-1/2 ft from the panel top, about 165 in across the attic square to the walls (a diagonal through drilled joists is shorter), straight down to W1, with box makeup (27 ft). W1 to W2: 48 in level through the studs plus makeup (6 ft).",
       "box_type": "Deep 1-gang 22 cu in",
       "w1_w2_cut_length_ft": 6.0
+    },
+    {
+      "sp": 3,
+      "id": "REF",
+      "wire_spec": "12/2 NM-B Yellow (20A)",
+      "medium": "open_stud_bore",
+      "color": "#1D4ED8",
+      "bore_band_aff": "24 in AFF (24-3/4 in off bare subfloor) East low bore band",
+      "waypoints_in": [
+        [
+          147.0,
+          213.75
+        ],
+        [
+          141.0,
+          213.75
+        ],
+        [
+          141.0,
+          156.25
+        ]
+      ],
+      "hold_active": false,
+      "en": "Dedicated 12/2 Yellow from the Dining Subpanel (dual-function breaker): drop in the panel bay to 24 in AFF (below the 53-121.5 in strip behind the panel), bore north along the east studs at 24 in, then drop to REF-1, a plain TR outlet in a flush box about 78 in north of the SE corner, center 12 in AFF, set on site behind the fridge near its north side.",
+      "es": "Línea dedicada 12/2 Amarillo desde el Subtablero del comedor (interruptor de doble función): baja en el hueco del tablero a 24 pulg. (debajo de la franja detrás del tablero de 53-121.5 pulg.), perfora al norte por los montantes del muro este a 24 pulg. y baja a REF-1, contacto TR sencillo en caja al ras a unas 78 pulg. al norte de la esquina SE, centro a 12 pulg., fijado en obra detrás del refrigerador cerca de su lado norte.",
+      "waypoints": [
+        [
+          147.0,
+          213.75
+        ],
+        [
+          141.0,
+          213.75
+        ],
+        [
+          141.0,
+          156.25
+        ]
+      ],
+      "cut_length_ft": 18.0,
+      "box_type": "Flush 1-gang plastic new-work box (not recessed)",
+      "cut_length_basis": "Plan estimate: panel bay down to 24 in, about 58 in north along the east studs, down 12 in to the outlet, plus box makeup and a 36 in labeled coil.",
+      "to_node": "Haier Fridge Outlet REF-1 (flush box, 12 in up)",
+      "from_node": "Dining Subpanel (#3)"
     },
     {
       "sp": 4,
@@ -1998,12 +1979,12 @@
         ],
         [
           31.5,
-          141.25
+          122.25
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 7, across the attic with them, then down the stud bay of the right base cabinet (north of the range) into the cabinet box RG-CAB, low on the cabinet back wall. From there it runs low and level, about 15 in AFF, through holes drilled in the middle of each stud with a steel nail plate on every stud, then down to RG-1, the plain TR outlet behind the range (33 in from the south step, 3 in AFF). Protection owner choice, open: (a) GFCI outlet in the cabinet box with a standard AFCI breaker, or (b) dual-function breaker with the cabinet box as a covered junction. Same rough-in.",
-      "es": "Línea dedicada 14/2 Blanco: sube directo por la parte alta del Subtablero con el cable B del circuito 3 y el circuito 7, cruza el ático con ellos y baja por el hueco del gabinete derecho (al norte de la estufa) a la caja RG-CAB, abajo en el fondo del gabinete. De ahí va bajo y a nivel, a unas 12 pulg., por orificios a la mitad de cada montante con placa de acero en cada uno, y baja a RG-1, el contacto TR sencillo detrás de la estufa (33 pulg. del entrante sur, 3 pulg.). Protección: decisión de la propietaria, abierta.",
+      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 2 cable B and circuit 7, across the attic with them, then down the stud bay of the right base cabinet (north of the range) into the range outlet box RG-CAB, low on the cabinet back wall (suggested 52 in from the south step, 12 in AFF). The range plugs in there, inside the right base; there is no outlet behind the range. Protection owner choice, open: (a) GFCI outlet with a standard AFCI breaker, or (b) plain outlet with a dual-function breaker. Same rough-in.",
+      "es": "Línea dedicada 14/2 Blanco: sube directo por la parte alta del Subtablero con el cable B del circuito 2 y el circuito 7, cruza el ático con ellos y baja por el hueco del gabinete derecho (al norte de la estufa) a la caja del contacto de la estufa RG-CAB, abajo en el fondo del gabinete (sugerido a 52 pulg. del entrante sur, 12 pulg. de alto). La estufa se conecta ahí, dentro del gabinete derecho; no hay contacto detrás de la estufa. Protección: decisión de la propietaria, abierta.",
       "waypoints": [
         [
           147.0,
@@ -2019,14 +2000,14 @@
         ],
         [
           31.5,
-          141.25
+          122.25
         ]
       ],
-      "to_node": "RG-CAB (right base cabinet box), then RG-1",
+      "to_node": "RG-CAB (range outlet, in the right base cabinet)",
       "from_node": "Dining Subpanel (#6)",
-      "cut_length_ft": 38.0,
-      "cut_length_basis": "Plan estimate: up from the panel top with the bundle, about 215 in across the attic square to the walls, down 9 ft 1 in to the cabinet box, about 27 in level and 9 in down to the range outlet, with box makeup at three ends.",
-      "box_type": "Recessed 1-gang box"
+      "cut_length_ft": 34.0,
+      "cut_length_basis": "Plan estimate: up from the panel top with the bundle, about 215 in across the attic square to the walls, down 9 ft 4 in to the range outlet box in the right base, with box makeup at both ends.",
+      "box_type": "Deep 1-gang box"
     },
     {
       "sp": 7,
@@ -2054,8 +2035,8 @@
         ]
       ],
       "hold_active": false,
-      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 3 cable B and circuit 6, across the attic with them, then down inside the chimney cover (keeping the duct strip clear) to HD-1, the flush 1-gang 2x3 box already installed at 35-1/4 in from the south step, 84-1/2 in AFF. One unbroken cable, no attic splices. AFCI breaker with a handle lock. Circuit 3 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
-      "es": "Línea dedicada 14/2 Blanco: sube directo por la parte alta del Subtablero del comedor al ático, cruza hasta el punto sobre la caja de la campana y baja dentro de la chimenea (dejando libre la franja del ducto) a HD-1, la caja sencilla 2x3 ya instalada a 35-1/4 pulg. del entrante sur, a 84-1/2 pulg. Un solo cable continuo, sin empalmes en el ático. Interruptor de falla de arco con bloqueo. El cable B del circuito 3 y los circuitos 6 y 7 salen juntos por la parte alta del tablero por un troquel (conector listado para tres cables, o dos troqueles contiguos si es para dos) y un orificio en la solera para los tres, sellado con sellador cortafuego después del tendido, y siguen juntos por el ático hasta que cada uno baja por su propio hueco.",
+      "en": "Dedicated 14/2 White: straight up out of the top of the Dining Subpanel with circuit 2 cable B and circuit 6, across the attic with them, then down inside the chimney cover (keeping the duct strip clear) to HD-1, the flush 1-gang 2x3 box already installed at 35-1/4 in from the south step, 84-1/2 in AFF. One unbroken cable, no attic splices. AFCI breaker with a handle lock. Circuit 2 cable B and circuits 6 and 7 leave the panel top together through one knockout (cable connector listed for three cables, or two side-by-side knockouts if the connector is listed for two) and one top-plate hole sized for the three cables, sealed with fire caulk after the pull, and stay together across the attic until each drops down its own stud bay. Sealed and bundled, derated to 80%: the 12/2 keeps 24 A on its 20 A breaker, the 14/2 20 A on its 15 A breaker.",
+      "es": "Línea dedicada 14/2 Blanco: sube directo por la parte alta del Subtablero del comedor al ático, cruza hasta el punto sobre la caja de la campana y baja dentro de la chimenea (dejando libre la franja del ducto) a HD-1, la caja sencilla 2x3 ya instalada a 35-1/4 pulg. del entrante sur, a 84-1/2 pulg. Un solo cable continuo, sin empalmes en el ático. Interruptor de falla de arco con bloqueo. El cable B del circuito 2 y los circuitos 6 y 7 salen juntos por la parte alta del tablero por un troquel (conector listado para tres cables, o dos troqueles contiguos si es para dos) y un orificio en la solera para los tres, sellado con sellador cortafuego después del tendido, y siguen juntos por el ático hasta que cada uno baja por su propio hueco.",
       "waypoints": [
         [
           147.0,
@@ -2503,30 +2484,30 @@
       "est_cut_length_ft": 18,
       "mud_ring_or_box": "1/2 in drywall ring (E1, E2)",
       "yoke_termination": "E1 and E2: each a 20A GFCI on LINE only; pigtails carry power on.",
-      "sharpie_tag_en": "#1 SA-A EAST COUNTER (E1 GFCI LOAD → E2)",
-      "sharpie_tag_es": "#1 SA-A BARRA ESTE (E1 GFCI LOAD → E2)"
+      "sharpie_tag_en": "#1 SA-A COUNTER #1 EAST (E1 GFCI LOAD → E2)",
+      "sharpie_tag_es": "#1 SA-A CUBIERTA #1 ESTE (E1 GFCI LOAD → E2)"
     },
     {
       "sp": 2,
-      "id": "REF",
-      "breaker_sku": "Eaton BRN120A1CS (20A Dual-Function)",
-      "wire_gauge_color": "12/2 NM-B Yellow",
-      "est_cut_length_ft": 18,
-      "mud_ring_or_box": "Flush 1-gang @ 12 in AFF (not recessed)",
-      "yoke_termination": "Plain 20A TR, or a 15A or 20A TR duplex (NO wall GFCI; protected at the breaker)",
-      "sharpie_tag_en": "#2 REF HAIER FRIDGE DEDICATED (PANEL DF)",
-      "sharpie_tag_es": "#2 REF REFRI HAIER DEDICADO (DF TABLERO)"
-    },
-    {
-      "sp": 3,
       "id": "SA-B",
       "breaker_sku": "Eaton BRN120AFCS (20A AFCI-Only)",
       "wire_gauge_color": "12/2 NM-B Yellow",
       "est_cut_length_ft": 53,
       "mud_ring_or_box": "1/2 in drywall rings (S1, S2*) + 1 in West tile mud rings (W1, W2)",
       "yoke_termination": "Two cables joined in the panel with a pigtail to the 20 A breaker and neutral. Every counter outlet a 20A GFCI on LINE only; pigtails carry power on.",
-      "sharpie_tag_en": "#3 SOUTH + WEST COUNTERS (CABLE A: S1/S2 · CABLE B: W1/W2)",
-      "sharpie_tag_es": "#3 CUBIERTAS SUR + OESTE (CABLE A: S1/S2 · CABLE B: W1/W2)"
+      "sharpie_tag_en": "#2 COUNTER #2 SOUTH + WEST (CABLE A: S1/S2 · CABLE B: W1/W2)",
+      "sharpie_tag_es": "#2 CUBIERTA #2 SUR + OESTE (CABLE A: S1/S2 · CABLE B: W1/W2)"
+    },
+    {
+      "sp": 3,
+      "id": "REF",
+      "breaker_sku": "Eaton BRN120A1CS (20A Dual-Function)",
+      "wire_gauge_color": "12/2 NM-B Yellow",
+      "est_cut_length_ft": 18,
+      "mud_ring_or_box": "Flush 1-gang @ 12 in AFF (not recessed)",
+      "yoke_termination": "Plain 20A TR, or a 15A or 20A TR duplex (NO wall GFCI; protected at the breaker)",
+      "sharpie_tag_en": "#3 REF HAIER FRIDGE DEDICATED (PANEL DF)",
+      "sharpie_tag_es": "#3 REF REFRI HAIER DEDICADO (DF TABLERO)"
     },
     {
       "sp": 4,
@@ -2553,11 +2534,11 @@
     {
       "sp": 6,
       "id": "RG",
-      "breaker_sku": "Owner choice, open: Eaton BRN115AFCS (15A AFCI) with a GFCI outlet in the cabinet box, or BRN115A1CS (15A dual-function)",
+      "breaker_sku": "Owner choice, open: Eaton BRN115AFCS (15A AFCI) with a GFCI range outlet in the right base, or BRN115A1CS (15A dual-function) with a plain outlet",
       "wire_gauge_color": "14/2 NM-B White",
-      "est_cut_length_ft": 38,
-      "mud_ring_or_box": "Recessed 1-gang @ 3 in AFF low pocket",
-      "yoke_termination": "Plain 15A Recessed TR (NO wall GFCI)",
+      "est_cut_length_ft": 34,
+      "mud_ring_or_box": "Deep 1-gang in the right base cabinet: the range outlet",
+      "yoke_termination": "Owner choice, open: (a) 15A TR GFCI outlet with the AFCI breaker, or (b) plain 15A TR outlet with the dual-function breaker",
       "sharpie_tag_en": "#6 RG VIKING RANGE IGNITION (PANEL DF)",
       "sharpie_tag_es": "#6 RG IGNICIÓN VIKING (DF TABLERO)"
     },
@@ -2937,8 +2918,8 @@
           "ru": ""
         },
         "where": {
-          "en": "Two cables leave the bottom of the Dining Subpanel. Circuit 1 goes to East 1, then on to East 2. Circuit 2 goes on its own to the fridge box behind the fridge.",
-          "es": "Dos cables salen por abajo del Subtablero del comedor. El circuito 1 va a East 1 y sigue a East 2. El circuito 2 va solo a la caja detrás del refrigerador.",
+          "en": "Two cables leave the bottom of the Dining Subpanel. Circuit 1 goes to East 1, then on to East 2. Circuit 3 goes on its own to the fridge box behind the fridge.",
+          "es": "Dos cables salen por abajo del Subtablero del comedor. El circuito 1 va a East 1 y sigue a East 2. El circuito 3 va solo a la caja detrás del refrigerador.",
           "ru": ""
         },
         "grab": {
@@ -2956,19 +2937,19 @@
           {
             "id": "ke-east-wiring",
             "focus": "kitchen",
-            "en": "Two cables leave the bottom of the Dining Subpanel. Circuit 1 goes to East 1, then on to East 2. Circuit 2 goes on its own to the fridge box behind the fridge.",
-            "es": "Dos cables salen por abajo del Subtablero del comedor. El circuito 1 va a East 1 y sigue a East 2. El circuito 2 va solo a la caja detrás del refrigerador.",
+            "en": "Two cables leave the bottom of the Dining Subpanel. Circuit 1 goes to East 1, then on to East 2. Circuit 3 goes on its own to the fridge box behind the fridge.",
+            "es": "Dos cables salen por abajo del Subtablero del comedor. El circuito 1 va a East 1 y sigue a East 2. El circuito 3 va solo a la caja detrás del refrigerador.",
             "ru": ""
           }
         ],
         "guard": {
-          "en": "With power on, press Test and Reset on East 1, then on East 2: each time only that outlet goes off and comes back. Press the test button on breaker 2: the fridge outlet goes off.",
-          "es": "Con energía, oprime Test y Reset en East 1 y luego en East 2: cada vez solo ese contacto se apaga y vuelve. Oprime el botón de prueba del interruptor 2: el contacto del refri se apaga.",
+          "en": "With power on, press Test and Reset on East 1, then on East 2: each time only that outlet goes off and comes back. Press the test button on breaker 3: the fridge outlet goes off.",
+          "es": "Con energía, oprime Test y Reset en East 1 y luego en East 2: cada vez solo ese contacto se apaga y vuelve. Oprime el botón de prueba del interruptor 3: el contacto del refri se apaga.",
           "ru": ""
         },
         "check": {
-          "en": "With power on, press Test and Reset on East 1, then on East 2: each time only that outlet goes off and comes back. Press the test button on breaker 2: the fridge outlet goes off.",
-          "es": "Con energía, oprime Test y Reset en East 1 y luego en East 2: cada vez solo ese contacto se apaga y vuelve. Oprime el botón de prueba del interruptor 2: el contacto del refri se apaga.",
+          "en": "With power on, press Test and Reset on East 1, then on East 2: each time only that outlet goes off and comes back. Press the test button on breaker 3: the fridge outlet goes off.",
+          "es": "Con energía, oprime Test y Reset en East 1 y luego en East 2: cada vez solo ese contacto se apaga y vuelve. Oprime el botón de prueba del interruptor 3: el contacto del refri se apaga.",
           "ru": ""
         },
         "instruction": {
@@ -2985,8 +2966,8 @@
           {
             "id": "ke-east-wiring",
             "focus": "kitchen",
-            "en": "With power on, press Test and Reset on East 1, then on East 2: each time only that outlet goes off and comes back. Press the test button on breaker 2: the fridge outlet goes off.",
-            "es": "Con energía, oprime Test y Reset en East 1 y luego en East 2: cada vez solo ese contacto se apaga y vuelve. Oprime el botón de prueba del interruptor 2: el contacto del refri se apaga.",
+            "en": "With power on, press Test and Reset on East 1, then on East 2: each time only that outlet goes off and comes back. Press the test button on breaker 3: the fridge outlet goes off.",
+            "es": "Con energía, oprime Test y Reset en East 1 y luego en East 2: cada vez solo ese contacto se apaga y vuelve. Oprime el botón de prueba del interruptor 3: el contacto del refri se apaga.",
             "ru": ""
           }
         ]
@@ -3067,8 +3048,8 @@
           "ru": ""
         },
         "where": {
-          "en": "Three cables leave the bottom of the Dining Subpanel and share the 30″ drilled row around the southeast corner: circuit 3 cable A, circuit 4 and circuit 5. Cable A rises into South 1, then on to South 2. Circuits 4 and 5 drop into the 2-gang box under the sink.",
-          "es": "Tres cables salen por abajo del Subtablero del comedor y comparten la hilera perforada a 30″ por la esquina sureste: el cable A del circuito 3, el circuito 4 y el circuito 5. El cable A sube a South 1 y sigue a South 2. Los circuitos 4 y 5 bajan a la caja doble bajo el fregadero.",
+          "en": "Three cables leave the bottom of the Dining Subpanel and share the 30″ drilled row around the southeast corner: circuit 2 cable A, circuit 4 and circuit 5. Cable A rises into South 1, then on to South 2. Circuits 4 and 5 drop into the 2-gang box under the sink.",
+          "es": "Tres cables salen por abajo del Subtablero del comedor y comparten la hilera perforada a 30″ por la esquina sureste: el cable A del circuito 2, el circuito 4 y el circuito 5. El cable A sube a South 1 y sigue a South 2. Los circuitos 4 y 5 bajan a la caja doble bajo el fregadero.",
           "ru": ""
         },
         "grab": {
@@ -3086,8 +3067,8 @@
           {
             "id": "ke-sink-wiring",
             "focus": "kitchen",
-            "en": "Three cables leave the bottom of the Dining Subpanel and share the 30″ drilled row around the southeast corner: circuit 3 cable A, circuit 4 and circuit 5. Cable A rises into South 1, then on to South 2. Circuits 4 and 5 drop into the 2-gang box under the sink.",
-            "es": "Tres cables salen por abajo del Subtablero del comedor y comparten la hilera perforada a 30″ por la esquina sureste: el cable A del circuito 3, el circuito 4 y el circuito 5. El cable A sube a South 1 y sigue a South 2. Los circuitos 4 y 5 bajan a la caja doble bajo el fregadero.",
+            "en": "Three cables leave the bottom of the Dining Subpanel and share the 30″ drilled row around the southeast corner: circuit 2 cable A, circuit 4 and circuit 5. Cable A rises into South 1, then on to South 2. Circuits 4 and 5 drop into the 2-gang box under the sink.",
+            "es": "Tres cables salen por abajo del Subtablero del comedor y comparten la hilera perforada a 30″ por la esquina sureste: el cable A del circuito 2, el circuito 4 y el circuito 5. El cable A sube a South 1 y sigue a South 2. Los circuitos 4 y 5 bajan a la caja doble bajo el fregadero.",
             "ru": ""
           }
         ],
@@ -3107,8 +3088,8 @@
           "ru": ""
         },
         "field_trap": {
-          "en": "Label the three cables at the panel and again where they leave the row: \"3A\", \"4\", \"5\". Two cables in one box do not make their white wires interchangeable.",
-          "es": "Rotula los tres cables en el tablero y otra vez donde salen de la hilera: \"3A\", \"4\", \"5\". Dos cables en una caja no vuelven intercambiables sus neutros.",
+          "en": "Label the three cables at the panel and again where they leave the row: \"2A\", \"4\", \"5\". Two cables in one box do not make their white wires interchangeable.",
+          "es": "Rotula los tres cables en el tablero y otra vez donde salen de la hilera: \"2A\", \"4\", \"5\". Dos cables en una caja no vuelven intercambiables sus neutros.",
           "ru": ""
         },
         "checklist": [
@@ -3197,8 +3178,8 @@
           "ru": ""
         },
         "where": {
-          "en": "Three cables travel together: circuit 3 cable B, circuit 6 and circuit 7. They leave the top of the Dining Subpanel through one knockout and one top-plate hole, cross the attic together with no splices, and part only where each drops down the range wall to its own box.",
-          "es": "Tres cables van juntos: el cable B del circuito 3, el circuito 6 y el circuito 7. Salen por arriba del Subtablero del comedor por un solo orificio y un solo barreno en la solera, cruzan el ático juntos sin empalmes y se separan solo donde cada uno baja por el muro de la estufa a su caja.",
+          "en": "Three cables travel together: circuit 2 cable B, circuit 6 and circuit 7. They leave the top of the Dining Subpanel through one knockout and one top-plate hole, cross the attic together with no splices, and part only where each drops down the range wall to its own box.",
+          "es": "Tres cables van juntos: el cable B del circuito 2, el circuito 6 y el circuito 7. Salen por arriba del Subtablero del comedor por un solo orificio y un solo barreno en la solera, cruzan el ático juntos sin empalmes y se separan solo donde cada uno baja por el muro de la estufa a su caja.",
           "ru": ""
         },
         "grab": {
@@ -3216,37 +3197,37 @@
           {
             "id": "ke-range-wiring",
             "focus": "kitchen",
-            "en": "Three cables travel together: circuit 3 cable B, circuit 6 and circuit 7. They leave the top of the Dining Subpanel through one knockout and one top-plate hole, cross the attic together with no splices, and part only where each drops down the range wall to its own box.",
-            "es": "Tres cables van juntos: el cable B del circuito 3, el circuito 6 y el circuito 7. Salen por arriba del Subtablero del comedor por un solo orificio y un solo barreno en la solera, cruzan el ático juntos sin empalmes y se separan solo donde cada uno baja por el muro de la estufa a su caja.",
+            "en": "Three cables travel together: circuit 2 cable B, circuit 6 and circuit 7. They leave the top of the Dining Subpanel through one knockout and one top-plate hole, cross the attic together with no splices, and part only where each drops down the range wall to its own box.",
+            "es": "Tres cables van juntos: el cable B del circuito 2, el circuito 6 y el circuito 7. Salen por arriba del Subtablero del comedor por un solo orificio y un solo barreno en la solera, cruzan el ático juntos sin empalmes y se separan solo donde cada uno baja por el muro de la estufa a su caja.",
             "ru": ""
           }
         ],
         "guard": {
-          "en": "Fit the handle lock on breaker 7 before connecting the hood. Range protection is an owner choice (Decisions page): with (a), Test on the cabinet GFCI turns the range outlet off. Check that the plug and the gas shutoff both fit in the pocket behind the range.",
-          "es": "Pon el seguro en el interruptor 7 antes de conectar la campana. La protección de la estufa es decisión de la dueña (página de decisiones): con (a), Test en el GFCI del gabinete apaga el contacto de la estufa. Revisa que la clavija y la llave del gas quepan detrás de la estufa.",
+          "en": "Fit the handle lock on breaker 7 before connecting the hood. Range protection is an owner choice (Decisions page): with (a), Test on the GFCI in the right base turns the range off. Check that the range cord reaches the outlet in the right base.",
+          "es": "Pon el seguro en el interruptor 7 antes de conectar la campana. La protección de la estufa es decisión de la dueña (página de decisiones): con (a), Test en el GFCI del gabinete derecho apaga la estufa. Revisa que el cordón de la estufa alcance el contacto del gabinete derecho.",
           "ru": ""
         },
         "check": {
-          "en": "Fit the handle lock on breaker 7 before connecting the hood. Range protection is an owner choice (Decisions page): with (a), Test on the cabinet GFCI turns the range outlet off. Check that the plug and the gas shutoff both fit in the pocket behind the range.",
-          "es": "Pon el seguro en el interruptor 7 antes de conectar la campana. La protección de la estufa es decisión de la dueña (página de decisiones): con (a), Test en el GFCI del gabinete apaga el contacto de la estufa. Revisa que la clavija y la llave del gas quepan detrás de la estufa.",
+          "en": "Fit the handle lock on breaker 7 before connecting the hood. Range protection is an owner choice (Decisions page): with (a), Test on the GFCI in the right base turns the range off. Check that the range cord reaches the outlet in the right base.",
+          "es": "Pon el seguro en el interruptor 7 antes de conectar la campana. La protección de la estufa es decisión de la dueña (página de decisiones): con (a), Test en el GFCI del gabinete derecho apaga la estufa. Revisa que el cordón de la estufa alcance el contacto del gabinete derecho.",
           "ru": ""
         },
         "instruction": {
-          "en": "Cable B (circuit 3) drops into West 1, the left counter outlet, then a level cut-over at 44″ behind the range goes on to West 2. Both are GFCI outlets wired like East 1 and East 2: pigtails on LINE at West 1, straight to LINE at West 2. Circuit 6 drops into the range cabinet box, low in the right base cabinet, then runs level at 15″ to the plain outlet low behind the range. In the cabinet box, option (a): a GFCI outlet, the cable from the panel on LINE and the cable to the range outlet on LOAD; option (b): a covered junction, the two cables spliced straight through. Circuit 7 drops down its own stud bay into the hood’s own wiring box: hot to black, neutral to white, ground to green, through a cable clamp.",
-          "es": "El cable B (circuito 3) baja a West 1, el contacto izquierdo, y un tramo a nivel a 44″ detrás de la estufa sigue a West 2. Los dos son contactos GFCI en LINE con puentes, como en la página de puentes. El circuito 6 baja a la caja del gabinete de la estufa, abajo en el gabinete derecho, y sigue a nivel a 15″ al contacto sencillo detrás de la estufa. En la caja del gabinete, opción (a): un contacto GFCI, el cable del tablero en LINE y el cable al contacto de la estufa en LOAD; opción (b): caja de empalme con tapa, los dos cables unidos directo. El circuito 7 baja por su propio hueco a la caja de la campana: fase a negro, neutro a blanco, tierra a verde, con abrazadera.",
+          "en": "Cable B (circuit 2) drops into West 1, the left counter outlet, then a level cut-over at 44″ behind the range goes on to West 2. Both are GFCI outlets wired like East 1 and East 2: pigtails on LINE at West 1, straight to LINE at West 2. Circuit 6 drops into the range outlet box, low in the right base cabinet; the range plugs in there, and there is no outlet behind the range. Option (a): a GFCI outlet, the cable from the panel on LINE, LOAD covered; option (b): a plain outlet, protected by the AFCI/GFCI breaker. Circuit 7 drops down its own stud bay into the hood’s own wiring box: hot to black, neutral to white, ground to green, through a cable clamp.",
+          "es": "El cable B (circuito 2) baja a West 1, el contacto izquierdo, y un tramo a nivel a 44″ detrás de la estufa sigue a West 2. Los dos son contactos GFCI en LINE con puentes, como en la página de puentes. El circuito 6 baja a la caja del contacto de la estufa, abajo en el gabinete derecho; la estufa se conecta ahí y no hay contacto detrás de la estufa. Opción (a): un contacto GFCI, el cable del tablero en LINE, LOAD cubierto; opción (b): un contacto sencillo, protegido por el interruptor de doble función. El circuito 7 baja por su propio hueco a la caja de la campana: fase a negro, neutro a blanco, tierra a verde, con abrazadera.",
           "ru": ""
         },
         "field_trap": {
-          "en": "Label each cable at the panel top and again where it drops, before anything is closed: \"3B\", \"6\", \"7\". In the cabinet box also label \"from panel\" and \"to range\".",
-          "es": "Rotula cada cable arriba del tablero y otra vez donde baja, antes de cerrar: \"3B\", \"6\", \"7\". En la caja del gabinete rotula también \"del tablero\" y \"a la estufa\".",
+          "en": "Label each cable at the panel top and again where it drops, before anything is closed: \"2B\", \"6\", \"7\".",
+          "es": "Rotula cada cable arriba del tablero y otra vez donde baja, antes de cerrar: \"2B\", \"6\", \"7\".",
           "ru": ""
         },
         "checklist": [
           {
             "id": "ke-range-wiring",
             "focus": "kitchen",
-            "en": "Fit the handle lock on breaker 7 before connecting the hood. Range protection is an owner choice (Decisions page): with (a), Test on the cabinet GFCI turns the range outlet off. Check that the plug and the gas shutoff both fit in the pocket behind the range.",
-            "es": "Pon el seguro en el interruptor 7 antes de conectar la campana. La protección de la estufa es decisión de la dueña (página de decisiones): con (a), Test en el GFCI del gabinete apaga el contacto de la estufa. Revisa que la clavija y la llave del gas quepan detrás de la estufa.",
+            "en": "Fit the handle lock on breaker 7 before connecting the hood. Range protection is an owner choice (Decisions page): with (a), Test on the GFCI in the right base turns the range off. Check that the range cord reaches the outlet in the right base.",
+            "es": "Pon el seguro en el interruptor 7 antes de conectar la campana. La protección de la estufa es decisión de la dueña (página de decisiones): con (a), Test en el GFCI del gabinete derecho apaga la estufa. Revisa que el cordón de la estufa alcance el contacto del gabinete derecho.",
             "ru": ""
           }
         ]

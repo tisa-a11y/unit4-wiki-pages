@@ -1,5 +1,33 @@
 # Kitchen electrical plan: save point
 
+## Breakers 2 and 3 swapped, panel top layout, range outlet in the right base (2026-12-09, English and Spanish, staged, local commit, not pushed)
+
+Owner rulings, 2026-12-09, through the coordinator:
+- Breakers: 1 Counter #1 (east counter); 2 Counter #2 (south and west counters), split at the panel into cable 2A (sink
+  wall) and 2B (range wall), BRN120AFCS; 3 the fridge, BRN120A1CS, dropping from its 24 in run to the 12 in box. Spanish
+  "Cubierta #1 (cubierta este)", "Cubierta #2 (cubiertas sur y oeste)". Lit per part: 1 all; 2 breakers 1 and 3;
+  3 2A, 4, 5; 4 2B, 6, 7; 5 8.
+- Panel top: "any romex run that goes up to the attic should be on the outer edges of the subpanel since the studs flank
+  the box. the conduits should be centered". Every up-going cable heads north (range bundle, lights, Stage 2), so all of
+  them leave at the north (right, seen from the dining room) edge beside the stud; the two spare 1 in EMT leave from the
+  center; the south edge carries nothing up. Order center to edge: EMT, EMT, 11, 12, 13, 14, 8, bundle 2B/6/7.
+- Range outlet: "The range outlet should be at the right base". RG-CAB is the range outlet on circuit 6, back wall of the
+  right base, allowed 50 to 64 in north of the step and 12 to 20 in up, clear of the drawer slides; suggested start
+  52 in, 12 in up, set on site. Viking VGCC5304BSS manual: 4 ft cord (pages 8, 12), leaves in the 4 3/8 in band along the
+  floor of the opening (page 13), passes into the right base low on its side; worst case (cord leaving at the south end)
+  about 29 + 1 + 13 = 43 in of 48 in. Protection stays the owner's: (a) GFCI outlet with a standard AFCI breaker (manual
+  page 4) or (b) AFCI/GFCI breaker with a plain outlet. The outlet behind the range (RG-1, 3 in up in the Viking pocket),
+  its 15 in level run and its box-table row are removed everywhere. The empty future-range conduit and its covered box
+  are unchanged. Takeoff: one wall box and one outlet fewer, #6 about 34 ft, white 14/2 about 76 ft (88 ft with waste).
+
+Where: plan data, goes.js (Builder and FIELD/CTL/ES rows), guided.js and guided-words-es.js, builder.js, details.js,
+artwork.js, wiring.js, teaching.js, interactive.js and the Interactive slots in index.html (Guided words patched by hand,
+render-interactive.cjs cannot read the new Guided structure), builder-es.html by hand. Page counts unchanged: Builder
+23, Guided 32; packets match word for word.
+
+Not touched (old 2 and 3 numbers remain there): the unit-wide electrical sheets (plans/whole-unit-electrical), the e-* packets,
+documents/electrical/packets/packets.json, whole-unit-electrical-master-data.json, the dining-subpanel plan.
+
 ## Guided Plan R14 as crew task cards (2026-12-08, English and Spanish)
 
 `diy-en.html` and `diy-en.pdf` now come from `guided.js` with its own `guided.css`, called by `render-editions.cjs`
@@ -11,10 +39,10 @@ drawing of just that bit of wall, at one equal x and y scale (the two cable diag
 | Part | Sheets (Interactive anchor first) | Actions |
 |---|---|---|
 | 0 Start | g-go0-start, g-go0-floor | corners; t; check |
-| 1 Dining Subpanel | g-go1-panel, g-go1-split, g-go1-stage2, g-go1-check | knockouts; circuit 3 split (shown once); top plate holes; 11 to 14; conduits; check |
+| 1 Dining Subpanel | g-go1-panel, g-go1-split, g-go1-stage2, g-go1-check | knockouts; circuit 2 split (shown once); top plate holes; 11 to 14; conduits; check |
 | 2 Fridge wall | g-go2-boxes, g-go2-holes, g-go2-check | mark; drill; pull; check |
-| 3 Sink wall | g-go3-plan, g-go3-boxes, g-go3-pull | SE corner (3A, 4, 5 only; pipe to scale at 20 in); mark; row; pull; check |
-| 4 Range wall | g-go4-plan, g-go4-boxes, g-go4-attic, g-go4-runs, g-go4-check | counter boxes; boxes behind the range; attic bundle; level runs; pull; check |
+| 3 Sink wall | g-go3-plan, g-go3-boxes, g-go3-pull | SE corner (2A, 4, 5 only; pipe to scale at 20 in); mark; row; pull; check |
+| 4 Range wall | g-go4-plan, g-go4-boxes, g-go4-attic, g-go4-runs, g-go4-check | counter boxes; range outlet in the right base and the boxes behind the range; attic bundle; level runs; pull; check |
 | 5 Lights | g-go5-run, g-go5-boxes, g-go5-ceiling, g-go5-pull, g-go5-check | attic box; entry box; ceiling boxes; attic runs (paths as drawn); pull; check |
 | 6 Before close | g-go6-check, g-go6-photos | walk; photos; ask the owner about the entry and step walls |
 | 7 Devices | g-go7-devices, g-go7-outlets, g-go7-lights, g-go7-test | counter outlets; fridge and under-sink; range wall; dimmers and pendant; breakers and tests |
