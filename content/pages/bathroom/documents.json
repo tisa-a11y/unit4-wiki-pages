@@ -1,38 +1,5 @@
 [
   {
-    "id": "interactive-bathroom-wainscot",
-    "title": "bathroom-wainscot.html",
-    "titleEn": "Interactive Bathroom 43\" Wainscot, Outward Door & Casing Plan",
-    "titleEs": "Plan Interactivo de Lambrín 43\", Puerta Abatible 28\" y Contramarco",
-    "titleRu": "Интерактивный план панелей 43\", наружной двери 28\" и наличников",
-    "path": "./plans/bathroom-wainscot/index.html",
-    "pathEs": "./plans/bathroom-wainscot/index.html?lang=es",
-    "pathRu": "./plans/bathroom-wainscot/index.html?lang=ru",
-    "pin": true
-  },
-  {
-    "id": "interactive-bathroom-electrical",
-    "title": "bathroom-electrical.html",
-    "titleEn": "Interactive Bathroom Electrical Plan (Circuit #13 · 100% Yellow 12/2 & Wago 221)",
-    "titleEs": "Plan Interactivo Eléctrico del Baño (Circuito #13 · 100% Amarillo 12/2 y Wago 221)",
-    "titleRu": "Интерактивный электроплан ванной (Линия #13 · 100% жёлтый 12/2 и Wago 221)",
-    "path": "./plans/bathroom-electrical/index.html",
-    "pathEs": "./plans/bathroom-electrical/index.html?lang=es",
-    "pathRu": "./plans/bathroom-electrical/index.html?lang=ru",
-    "pin": true
-  },
-  {
-    "id": "interactive-bathroom-tile",
-    "title": "bathroom-tile.html",
-    "titleEn": "Interactive Bathroom Floor Grout, Niches & 3×6 Wall Tile Plan",
-    "titleEs": "Plan Interactivo de Boquilla de Piso, Nichos y Azulejo 3×6",
-    "titleRu": "Интерактивный план затирки пола, ниш и плитки 3×6",
-    "path": "./plans/bathroom-tile/index.html",
-    "pathEs": "./plans/bathroom-tile/index.html?lang=es",
-    "pathRu": "./plans/bathroom-tile/index.html?lang=ru",
-    "pin": true
-  },
-  {
     "title": "2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_EN.pdf",
     "titleEn": "Bathroom 43\" Wainscot, Door & Casing Reference Sheet (Rev R4 PDF) · English",
     "titleEs": "Hoja de Lambrín 43\", Puerta y Contramarco del Baño (PDF Rev R4) · inglés",
@@ -43,7 +10,10 @@
     "rev": "R4",
     "lang": "en",
     "pairId": "u4-bath-wainscot-r4-pdf",
-    "pin": true
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planes de obra",
+    "groupRu": "Рабочие планы"
   },
   {
     "title": "2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_ES.pdf",
@@ -56,7 +26,10 @@
     "rev": "R4",
     "lang": "es",
     "pairId": "u4-bath-wainscot-r4-pdf",
-    "pin": true
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planes de obra",
+    "groupRu": "Рабочие планы"
   },
   {
     "title": "2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_EN.pdf",
@@ -69,7 +42,10 @@
     "rev": "R4",
     "lang": "en",
     "pairId": "u4-bath-electrical-r4-pdf",
-    "pin": true
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planes de obra",
+    "groupRu": "Рабочие планы"
   },
   {
     "title": "2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_ES.pdf",
@@ -82,7 +58,10 @@
     "rev": "R4",
     "lang": "es",
     "pairId": "u4-bath-electrical-r4-pdf",
-    "pin": true
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planes de obra",
+    "groupRu": "Рабочие планы"
   },
   {
     "title": "2026-11-29_U4_Bathroom_Tile-Plan_RevR4_EN.pdf",
@@ -95,7 +74,10 @@
     "rev": "R4",
     "lang": "en",
     "pairId": "u4-bath-tile-r4-pdf",
-    "pin": true
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planes de obra",
+    "groupRu": "Рабочие планы"
   },
   {
     "title": "2026-11-29_U4_Bathroom_Tile-Plan_RevR4_ES.pdf",
@@ -108,7 +90,10 @@
     "rev": "R4",
     "lang": "es",
     "pairId": "u4-bath-tile-r4-pdf",
-    "pin": true
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planes de obra",
+    "groupRu": "Рабочие планы"
   },
   {
     "title": "Unit4-Bathroom-Wall-Trim-Plan_R3_EN.pdf",
@@ -123,7 +108,10 @@
     "pages": 2,
     "lang": "en",
     "pairId": "bathroom-wall-trim-plan-r3",
-    "pin": true
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planes de obra",
+    "groupRu": "Рабочие планы"
   },
   {
     "title": "Unit4-Bathroom-Wall-Trim-Plan_R3_ES.pdf",
@@ -138,92 +126,51 @@
     "pages": 2,
     "lang": "es",
     "pairId": "bathroom-wall-trim-plan-r3",
-    "pin": true
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planes de obra",
+    "groupRu": "Рабочие планы"
   },
   {
-    "id": "interactive-bathroom-measurements",
-    "title": "bathroom-measurements.html",
-    "titleEn": "Historical bathroom measurement viewer",
-    "titleEs": "Visor anterior de medidas del baño",
-    "titleRu": "Архивный просмотр замеров ванной",
-    "path": "./plans/bathroom-measurements/index.html?v=rev010",
-    "pathEs": "./plans/bathroom-measurements/index.html?lang=es&v=rev010",
-    "pathRu": "./plans/bathroom-measurements/index.html?lang=ru&v=rev010",
-    "pin": false,
-    "history": true
+    "id": "interactive-bathroom-wainscot",
+    "title": "bathroom-wainscot.html",
+    "titleEn": "Interactive Bathroom 43\" Wainscot, Outward Door & Casing Plan",
+    "titleEs": "Plan Interactivo de Lambrín 43\", Puerta Abatible 28\" y Contramarco",
+    "titleRu": "Интерактивный план панелей 43\", наружной двери 28\" и наличников",
+    "path": "./plans/bathroom-wainscot/index.html",
+    "pathEs": "./plans/bathroom-wainscot/index.html?lang=es",
+    "pathRu": "./plans/bathroom-wainscot/index.html?lang=ru",
+    "pin": true,
+    "groupEn": "Interactive Plans",
+    "groupEs": "Planos interactivos",
+    "groupRu": "Интерактивные планы"
   },
   {
-    "title": "Unit 4 Bathroom - Historical Working Plan - English.pdf",
-    "titleEn": "Historical — Earlier bathroom working plan · English",
-    "titleEs": "Histórico — Plan de trabajo anterior del baño · inglés",
-    "id": "1taIg19r1lPEztEDybHcrDh_H702WusVy",
-    "path": "Historical working plan reference · English",
-    "date": "2026-10-14",
-    "lang": "en",
-    "pairId": "bathroom-plan-historical",
-    "pin": false,
-    "history": true,
-    "titleRu": "Исторический рабочий план ванной · английский"
+    "id": "interactive-bathroom-electrical",
+    "title": "bathroom-electrical.html",
+    "titleEn": "Interactive Bathroom Electrical Plan (Circuit #13 · 100% Yellow 12/2 & Wago 221)",
+    "titleEs": "Plan Interactivo Eléctrico del Baño (Circuito #13 · 100% Amarillo 12/2 y Wago 221)",
+    "titleRu": "Интерактивный электроплан ванной (Линия #13 · 100% жёлтый 12/2 и Wago 221)",
+    "path": "./plans/bathroom-electrical/index.html",
+    "pathEs": "./plans/bathroom-electrical/index.html?lang=es",
+    "pathRu": "./plans/bathroom-electrical/index.html?lang=ru",
+    "pin": true,
+    "groupEn": "Interactive Plans",
+    "groupEs": "Planos interactivos",
+    "groupRu": "Интерактивные планы"
   },
   {
-    "title": "Bano Unidad 4 - Plan Historico de Trabajo - Espanol.pdf",
-    "titleEn": "Historical — Earlier bathroom working plan · Spanish",
-    "titleEs": "Histórico — Plan de trabajo anterior del baño · español",
-    "id": "1NY9eaXvYK_oICJBK8FrMnkw5iCx5lVuQ",
-    "path": "Referencia histórica del plan de trabajo · Español",
-    "date": "2026-10-14",
-    "lang": "es",
-    "pairId": "bathroom-plan-historical",
-    "pin": false,
-    "history": true,
-    "titleRu": "Исторический рабочий план ванной · испанский"
-  },
-  {
-    "title": "Unit4-Bathroom-Surfaces-R1-EN.pdf",
-    "titleEn": "Historical (R1) — Bathroom tile and surfaces · English",
-    "titleEs": "Histórico (R1) — Azulejo y superficies del baño · inglés",
-    "id": "1aYu9yWuRRFk8T5E3nQ6NDTHWpeRcrXgW",
-    "path": "2026-10-29-surfaces-R1/outputs/Unit4-Bathroom-Surfaces-R1-EN.pdf",
-    "date": "2026-10-29",
-    "lang": "en",
-    "pairId": "bathroom-surfaces-r1",
-    "titleRu": "Плитка и отделка поверхностей ванной · английский",
-    "pin": false,
-    "history": true
-  },
-  {
-    "title": "Unit4-Bathroom-Surfaces-R1-ES.pdf",
-    "titleEn": "Historical (R1) — Bathroom tile and surfaces · Spanish",
-    "titleEs": "Histórico (R1) — Azulejo y superficies del baño · español",
-    "id": "19BYgPOC5-RoRmaj-qidSJBTcEZoXR6tR",
-    "path": "2026-10-29-surfaces-R1/outputs/Unit4-Bathroom-Surfaces-R1-ES.pdf",
-    "date": "2026-10-29",
-    "lang": "es",
-    "pairId": "bathroom-surfaces-r1",
-    "titleRu": "Плитка и отделка поверхностей ванной · испанский",
-    "pin": false,
-    "history": true
-  },
-  {
-    "title": "Unit4-Bathroom-Blocking-BW-R1-EN.pdf",
-    "titleEn": "Bathroom wood backing (working sheet) · English",
-    "titleEs": "Refuerzos de madera del baño (hoja de trabajo) · inglés",
-    "id": "1Tgb82HNVsMrTEe-W3OXmvuVHm4EL1JpO",
-    "path": "2026-10-30-blocking-R1/outputs/Unit4-Bathroom-Blocking-BW-R1-EN.pdf",
-    "date": "2026-10-30",
-    "lang": "en",
-    "pairId": "bathroom-blocking-r1",
-    "titleRu": "Деревянные закладные ванной (рабочий лист) · английский"
-  },
-  {
-    "title": "Unit4-Bathroom-Blocking-BW-R1-ES.pdf",
-    "titleEn": "Bathroom wood backing (working sheet) · Spanish",
-    "titleEs": "Refuerzos de madera del baño (hoja de trabajo) · español",
-    "id": "1mAC3K0dQZUO9heLN9ac8YYR0Yl-2bE22",
-    "path": "2026-10-30-blocking-R1/outputs/Unit4-Bathroom-Blocking-BW-R1-ES.pdf",
-    "date": "2026-10-30",
-    "lang": "es",
-    "pairId": "bathroom-blocking-r1",
-    "titleRu": "Деревянные закладные ванной (рабочий лист) · испанский"
+    "id": "interactive-bathroom-tile",
+    "title": "bathroom-tile.html",
+    "titleEn": "Interactive Bathroom Floor Grout, Niches & 3×6 Wall Tile Plan",
+    "titleEs": "Plan Interactivo de Boquilla de Piso, Nichos y Azulejo 3×6",
+    "titleRu": "Интерактивный план затирки пола, ниш и плитки 3×6",
+    "path": "./plans/bathroom-tile/index.html",
+    "pathEs": "./plans/bathroom-tile/index.html?lang=es",
+    "pathRu": "./plans/bathroom-tile/index.html?lang=ru",
+    "pin": true,
+    "groupEn": "Interactive Plans",
+    "groupEs": "Planos interactivos",
+    "groupRu": "Интерактивные планы"
   }
 ]

@@ -1,11 +1,11 @@
 # Электрика и Щиток столовой
 
 <div class="u4-plan-launch-grid">
-  <a class="u4-plan-launch-card is-primary" href="#plan:dining-subpanel">
+  <a class="u4-plan-launch-card is-primary" href="#doc:2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_EN">
     <span class="u4-plan-launch-kicker">1. Корпус щитка и схема 20 автоматов</span>
-    <strong class="u4-plan-launch-title">План Щитка столовой (Eaton BRP20L125G &middot; #1&ndash;#20)</strong>
-    <span class="u4-plan-launch-desc">Гид из 3 шагов: рабочая зона 30&quot;&times;36&quot;&times;78&quot;, интерактивная карта 20 мест и изолированная шина нейтрали.</span>
-    <span class="u4-plan-launch-cta">Открыть план Щитка столовой &rarr;</span>
+    <strong class="u4-plan-launch-title">Щиток столовой: электроплан кухни R14, часть 1</strong>
+    <span class="u4-plan-launch-desc">Автоматы 1–20 по порядку, куда выходит каждый кабель, этап 2 и две запасные трубы (PDF для печати).</span>
+    <span class="u4-plan-launch-cta">Открыть щиток столовой &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:kitchen-electrical">
     <span class="u4-plan-launch-kicker">2. Электрика кухни R14 &middot; Линии 1–8</span>

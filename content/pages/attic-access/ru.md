@@ -47,6 +47,6 @@
   <ul>
     <li>Сохранить без повреждений оригинальный картинный молдинг на высоте <code>103&quot;</code>, плинтус <code>9-1/2&quot;</code>, потолочный светильник и наличники двери №4 и лестничного окна — обрамление люка не должно затрагивать исторические профили.</li>
     <li>См. <a href="#hvac/sec-hvac-summary">разделение работ NEXT и нашей бригады</a> для полной координации отопления и щитка.</li>
-    <li><strong>Печатные PDF (R4 и R6):</strong> <a href="./wiki-pdfs/2026-11-24_U4_attic_hatch_R4_EN.pdf" target="_blank" rel="noopener">План чердачного люка и настила на 2 стр. R4 (EN PDF)</a> &middot; <a href="./wiki-pdfs/2026-11-24_U4_attic_hatch_R4_ES.pdf" target="_blank" rel="noopener">Версия R4 (ES PDF)</a> &middot; <a href="./wiki-docs/attic-hatch-r6/Attic-hatch-practical-guide_R6_EN.pdf" target="_blank" rel="noopener">Практическое руководство на 8 стр. R6 (EN PDF)</a> &middot; <a href="./wiki-docs/attic-hatch-r6/Attic-hatch-practical-guide_R6_ES.pdf" target="_blank" rel="noopener">Руководство R6 (ES PDF)</a>.</li>
+    <li><strong>Печатные PDF (R6):</strong> <a href="./wiki-pdfs/2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_EN.pdf" target="_blank" rel="noopener">План чердачного люка и настила на 4 стр. R6 (EN PDF)</a> &middot; <a href="./wiki-pdfs/2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_ES.pdf" target="_blank" rel="noopener">Версия R6 (ES PDF)</a>.</li>
   </ul>
 </details>

@@ -11,7 +11,10 @@
     "pages": 4,
     "lang": "en",
     "pairId": "u4-kitchen-floor-cabinet-r4-pdf",
-    "pin": true
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planes de obra",
+    "groupRu": "Рабочие планы"
   },
   {
     "title": "2026-11-30_U4_Kitchen_Floor-and-Cabinet-Plan_RevR4_ES.pdf",
@@ -25,7 +28,10 @@
     "pages": 4,
     "lang": "es",
     "pairId": "u4-kitchen-floor-cabinet-r4-pdf",
-    "pin": true
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planes de obra",
+    "groupRu": "Рабочие планы"
   },
   {
     "title": "2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_EN.pdf",
@@ -39,7 +45,10 @@
     "pages": 5,
     "lang": "en",
     "pairId": "u4-kitchen-west-ks4-r4-pdf",
-    "pin": true
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planes de obra",
+    "groupRu": "Рабочие планы"
   },
   {
     "title": "2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_ES.pdf",
@@ -53,21 +62,10 @@
     "pages": 5,
     "lang": "es",
     "pairId": "u4-kitchen-west-ks4-r4-pdf",
-    "pin": true
-  },
-  {
-    "title": "diy-en.pdf",
-    "titleEn": "Kitchen Electrical Guided Plan R14 (32 pages, part by part) · English",
-    "titleEs": "Plan guiado eléctrico de cocina R14 (32 hojas, parte por parte) · inglés",
-    "titleRu": "Пошаговый электроплан кухни R14 (32 стр.) · английский",
-    "id": "2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_EN",
-    "path": "plans/kitchen-electrical/diy-en.pdf",
-    "date": "2026-12-08",
-    "rev": "R14",
-    "pages": 32,
-    "lang": "en",
-    "pairId": "u4-kitchen-electrical-diy-r14-pdf",
-    "pin": true
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planes de obra",
+    "groupRu": "Рабочие планы"
   },
   {
     "title": "builder-en.pdf",
@@ -81,21 +79,10 @@
     "pages": 23,
     "lang": "en",
     "pairId": "u4-kitchen-electrical-builder-r14-pdf",
-    "pin": true
-  },
-  {
-    "title": "diy-es.pdf",
-    "titleEn": "Kitchen Electrical Guided Plan R14 (32 pages, part by part) · Spanish",
-    "titleEs": "Plan guiado eléctrico de cocina R14 (32 hojas, parte por parte) · español",
-    "titleRu": "Пошаговый электроплан кухни R14 (32 стр.) · испанский",
-    "id": "2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_ES",
-    "path": "plans/kitchen-electrical/diy-es.pdf",
-    "date": "2026-12-08",
-    "rev": "R14",
-    "pages": 32,
-    "lang": "es",
-    "pairId": "u4-kitchen-electrical-diy-r14-pdf",
-    "pin": true
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planes de obra",
+    "groupRu": "Рабочие планы"
   },
   {
     "title": "builder-es.pdf",
@@ -109,7 +96,44 @@
     "pages": 23,
     "lang": "es",
     "pairId": "u4-kitchen-electrical-builder-r14-pdf",
-    "pin": true
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planes de obra",
+    "groupRu": "Рабочие планы"
+  },
+  {
+    "title": "diy-en.pdf",
+    "titleEn": "Kitchen Electrical Guided Plan R14 (32 pages, part by part) · English",
+    "titleEs": "Plan guiado eléctrico de cocina R14 (32 hojas, parte por parte) · inglés",
+    "titleRu": "Пошаговый электроплан кухни R14 (32 стр.) · английский",
+    "id": "2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_EN",
+    "path": "plans/kitchen-electrical/diy-en.pdf",
+    "date": "2026-12-08",
+    "rev": "R14",
+    "pages": 32,
+    "lang": "en",
+    "pairId": "u4-kitchen-electrical-diy-r14-pdf",
+    "pin": true,
+    "groupEn": "Guided Plans",
+    "groupEs": "Planes guiados",
+    "groupRu": "Пошаговые планы"
+  },
+  {
+    "title": "diy-es.pdf",
+    "titleEn": "Kitchen Electrical Guided Plan R14 (32 pages, part by part) · Spanish",
+    "titleEs": "Plan guiado eléctrico de cocina R14 (32 hojas, parte por parte) · español",
+    "titleRu": "Пошаговый электроплан кухни R14 (32 стр.) · испанский",
+    "id": "2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_ES",
+    "path": "plans/kitchen-electrical/diy-es.pdf",
+    "date": "2026-12-08",
+    "rev": "R14",
+    "pages": 32,
+    "lang": "es",
+    "pairId": "u4-kitchen-electrical-diy-r14-pdf",
+    "pin": true,
+    "groupEn": "Guided Plans",
+    "groupEs": "Planes guiados",
+    "groupRu": "Пошаговые планы"
   },
   {
     "title": "Interactive-Full-Kitchen-Floor-Plan_EN.html",
@@ -121,7 +145,10 @@
     "lang": "en",
     "pairId": "kitchen-floor-plan-interactive",
     "pin": true,
-    "titleRu": "Интерактивный план всей кухни и спецификация шкафов · английский"
+    "titleRu": "Интерактивный план всей кухни и спецификация шкафов · английский",
+    "groupEn": "Interactive Plans",
+    "groupEs": "Planos interactivos",
+    "groupRu": "Интерактивные планы"
   },
   {
     "title": "Interactive-Full-Kitchen-Floor-Plan_ES.html",
@@ -133,7 +160,10 @@
     "lang": "es",
     "pairId": "kitchen-floor-plan-interactive",
     "pin": true,
-    "titleRu": "Интерактивный план всей кухни и спецификация шкафов · испанский"
+    "titleRu": "Интерактивный план всей кухни и спецификация шкафов · испанский",
+    "groupEn": "Interactive Plans",
+    "groupEs": "Planos interactivos",
+    "groupRu": "Интерактивные планы"
   },
   {
     "title": "Interactive-Full-Kitchen-Floor-Plan_RU.html",
@@ -145,284 +175,23 @@
     "date": "2026-11-20",
     "lang": "ru",
     "pairId": "kitchen-floor-plan-interactive",
-    "pin": true
-  },
-  {
-    "title": "Interactive-Kitchen-Electrical-Subpanel_EN.html",
-    "titleEn": "REPLACED by Kitchen Electrical R14, do not use — Interactive kitchen electrical and Subpanel plan · English",
-    "titleEs": "REEMPLAZADO por el eléctrico de cocina R14, no usar — Plano interactivo eléctrico de cocina y Subtablero · inglés",
-    "id": "2026-11-20_Kitchen-Electrical-Interactive_EN",
-    "path": "6 coupled views, Subpanel 20-space panel & hood box routing (English)",
-    "date": "2026-11-20",
-    "lang": "en",
-    "pairId": "kitchen-electrical-interactive",
-    "pin": false,
-    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Интерактивный план электрики кухни и Щитка столовой · английский"
-  },
-  {
-    "title": "Interactive-Kitchen-Electrical-Subpanel_ES.html",
-    "titleEn": "REPLACED by Kitchen Electrical R14, do not use — Interactive kitchen electrical and Subpanel plan · Spanish",
-    "titleEs": "REEMPLAZADO por el eléctrico de cocina R14, no usar — Plano interactivo eléctrico de cocina y Subtablero · español",
-    "id": "2026-11-20_Kitchen-Electrical-Interactive_ES",
-    "path": "6 vistas acopladas, Subtablero de 20 espacios y ruta de campana (español)",
-    "date": "2026-11-20",
-    "lang": "es",
-    "pairId": "kitchen-electrical-interactive",
-    "pin": false,
-    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Интерактивный план электрики кухни и Щитка столовой · испанский"
-  },
-  {
-    "title": "Interactive-Kitchen-Electrical-Subpanel_RU.html",
-    "titleEn": "REPLACED by Kitchen Electrical R14, do not use — Interactive kitchen electrical and Subpanel plan · Russian",
-    "titleEs": "REEMPLAZADO por el eléctrico de cocina R14, no usar — Plano interactivo eléctrico de cocina y Subtablero · ruso",
-    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Интерактивный план электрики кухни и Щитка столовой · русский",
-    "id": "2026-11-20_Kitchen-Electrical-Interactive_RU",
-    "path": "6 связанных видов, 20-местный Щиток столовой и трасса вытяжки (русский)",
-    "date": "2026-11-20",
-    "lang": "ru",
-    "pairId": "kitchen-electrical-interactive",
-    "pin": false
-  },
-  {
-    "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_EN.pdf",
-    "titleEn": "REPLACED by Kitchen Electrical R14, do not use — Official Electrical Sheets — Module 1: Kitchen (E-00A to E-14, Rev R5) · English",
-    "titleEs": "REEMPLAZADO por el eléctrico de cocina R14, no usar — Hojas Eléctricas Oficiales — Módulo 1: Cocina (E-00A a E-14, Rev R5) · inglés",
-    "id": "1Emm8uxfmx1TNmCpM6mAkHwOSThP7aZDK",
-    "path": "2026-11-23-official-electrical-plans-R5 · 6 landscape blueprint sheets (English)",
-    "date": "2026-11-23",
-    "lang": "en",
-    "pairId": "u4-elec-mod1-r5-pdf",
-    "pin": false,
-    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Официальные электросхемы — Модуль 1: Кухня (E-00A – E-14, Rev R5) · английский",
-    "history": true
-  },
-  {
-    "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_ES.pdf",
-    "titleEn": "REPLACED by Kitchen Electrical R14, do not use — Official Electrical Sheets — Module 1: Kitchen (E-00A to E-14, Rev R5) · Spanish",
-    "titleEs": "REEMPLAZADO por el eléctrico de cocina R14, no usar — Hojas Eléctricas Oficiales — Módulo 1: Cocina (E-00A a E-14, Rev R5) · español",
-    "id": "1ZTNM8SjfP-j6CP1y7fG6bN1aN3ua0Tpx",
-    "path": "2026-11-23-official-electrical-plans-R5 · 6 hojas horizontales (español)",
-    "date": "2026-11-23",
-    "lang": "es",
-    "pairId": "u4-elec-mod1-r5-pdf",
-    "pin": false,
-    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Официальные электросхемы — Модуль 1: Кухня (E-00A – E-14, Rev R5) · испанский",
-    "history": true
-  },
-  {
-    "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_RU.pdf",
-    "titleEn": "REPLACED by Kitchen Electrical R14, do not use — Official Electrical Sheets — Module 1: Kitchen (E-00A to E-14, Rev R5) · Russian",
-    "titleEs": "REEMPLAZADO por el eléctrico de cocina R14, no usar — Hojas Eléctricas Oficiales — Módulo 1: Cocina (E-00A a E-14, Rev R5) · ruso",
-    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Официальные электросхемы — Модуль 1: Кухня (E-00A – E-14, Rev R5) · русский",
-    "id": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_RU",
-    "path": "wiki-pdfs/2026-11-23_U4_Module1_Kitchen-Electrical_R5_RU.pdf",
-    "date": "2026-11-23",
-    "lang": "ru",
-    "pairId": "u4-elec-mod1-r5-pdf",
-    "pin": false
-  },
-  {
-    "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_EN.html",
-    "titleEn": "REPLACED by Kitchen Electrical R14, do not use — Module 1: Kitchen Electrical Blueprints (Web Page, Rev R5) · English",
-    "titleEs": "REEMPLAZADO por el eléctrico de cocina R14, no usar — Módulo 1: Planos Eléctricos de Cocina (Página Web, Rev R5) · inglés",
-    "id": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_HTML_EN",
-    "path": "wiki-docs/2026-11-23_U4_Module1_Kitchen-Electrical_R5_EN.html",
-    "date": "2026-11-23",
-    "lang": "en",
-    "pairId": "u4-elec-mod1-r5-html",
-    "pin": false,
-    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Модуль 1: Электросхемы кухни (веб-чертежи, Rev R5) · английский"
-  },
-  {
-    "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_ES.html",
-    "titleEn": "REPLACED by Kitchen Electrical R14, do not use — Module 1: Kitchen Electrical Blueprints (Web Page, Rev R5) · Spanish",
-    "titleEs": "REEMPLAZADO por el eléctrico de cocina R14, no usar — Módulo 1: Planos Eléctricos de Cocina (Página Web, Rev R5) · español",
-    "id": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_HTML_ES",
-    "path": "wiki-docs/2026-11-23_U4_Module1_Kitchen-Electrical_R5_ES.html",
-    "date": "2026-11-23",
-    "lang": "es",
-    "pairId": "u4-elec-mod1-r5-html",
-    "pin": false,
-    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Модуль 1: Электросхемы кухни (веб-чертежи, Rev R5) · испанский"
-  },
-  {
-    "title": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_RU.html",
-    "titleEn": "REPLACED by Kitchen Electrical R14, do not use — Module 1: Kitchen Electrical Blueprints (Web Page, Rev R5) · Russian",
-    "titleEs": "REEMPLAZADO por el eléctrico de cocina R14, no usar — Módulo 1: Planos Eléctricos de Cocina (Página Web, Rev R5) · ruso",
-    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Модуль 1: Электросхемы кухни (веб-чертежи, Rev R5) · русский",
-    "id": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_HTML_RU",
-    "path": "wiki-docs/2026-11-23_U4_Module1_Kitchen-Electrical_R5_RU.html",
-    "date": "2026-11-23",
-    "lang": "ru",
-    "pairId": "u4-elec-mod1-r5-html",
-    "pin": false
-  },
-  {
-    "title": "Kitchen-RevC-EN.html",
-    "titleEn": "Kitchen drawings from Nov 2 (web page) · English",
-    "titleEs": "Planos de cocina del 2 de nov (página web) · inglés",
-    "id": "1hHeDrjPwn0b_64Hda78LFk6hP-t8RplK",
-    "path": "outputs/rev-c-2026-11-02/Kitchen-RevC-EN.html",
-    "date": "2026-11-02",
-    "lang": "en",
-    "pairId": "kitchen-revc-html",
-    "history": true,
     "pin": true,
-    "titleRu": "Чертежи кухни от 2 нояб. (веб-страница) · английский"
+    "groupEn": "Interactive Plans",
+    "groupEs": "Planos interactivos",
+    "groupRu": "Интерактивные планы"
   },
   {
-    "title": "Kitchen-RevC-ES.html",
-    "titleEn": "Kitchen drawings from Nov 2 (web page) · Spanish",
-    "titleEs": "Planos de cocina del 2 de nov (página web) · español",
-    "id": "1_0EK9jHb95d6-mLOAJX9unUm7d9eoUSQ",
-    "path": "outputs/rev-c-2026-11-02/Kitchen-RevC-ES.html",
-    "date": "2026-11-02",
-    "lang": "es",
-    "pairId": "kitchen-revc-html",
-    "history": true,
+    "id": "interactive-kitchen-electrical",
+    "title": "kitchen-electrical.html",
+    "titleEn": "Kitchen Electrical Interactive Plan: being redone, follow the Kitchen Electrical Guided Plan R14 for now",
+    "titleEs": "Plano interactivo eléctrico de cocina: se está rehaciendo, por ahora siga el Plan guiado eléctrico de cocina R14",
+    "titleRu": "Интерактивный электроплан кухни: переделывается, пока следуйте пошаговому электроплану кухни R14",
+    "path": "./plans/kitchen-electrical/index.html",
+    "pathEs": "./plans/kitchen-electrical/index.html?lang=es",
+    "pathRu": "./plans/kitchen-electrical/index.html?lang=ru",
     "pin": true,
-    "titleRu": "Чертежи кухни от 2 нояб. (веб-страница) · испанский"
-  },
-  {
-    "title": "2026-11-24_U4_kitchen_electrical_R3_EN.pdf",
-    "titleEn": "Kitchen electrical plan · English · Nov 22 (older reference)",
-    "titleEs": "Plano eléctrico de cocina · inglés · 22 nov (referencia anterior)",
-    "id": "2026-11-22_U4_kitchen_electrical_R2_EN",
-    "path": "Current Nov 22 print revision · kitchen-electrical",
-    "date": "2026-11-22",
-    "lang": "en",
-    "pairId": "kitchen-electrical-printable-current",
-    "history": true,
-    "titleRu": "Электроплан кухни R3 · английский · 24 нояб. (архивная версия)"
-  },
-  {
-    "title": "2026-11-24_U4_kitchen_electrical_R3_ES.pdf",
-    "titleEn": "Kitchen electrical plan · Spanish · Nov 22 (older reference)",
-    "titleEs": "Plano eléctrico de cocina · español · 22 nov (referencia anterior)",
-    "id": "2026-11-22_U4_kitchen_electrical_R2_ES",
-    "path": "Current Nov 22 print revision · kitchen-electrical",
-    "date": "2026-11-22",
-    "lang": "es",
-    "pairId": "kitchen-electrical-printable-current",
-    "history": true,
-    "titleRu": "Электроплан кухни R3 · испанский · 24 нояб. (архивная версия)"
-  },
-  {
-    "title": "2026-11-22_U4_kitchen_floor-plan_R2_EN.pdf",
-    "titleEn": "Kitchen floor plan and cabinet schedule · English · Nov 22",
-    "titleEs": "Plano de cocina y lista de gabinetes · inglés · 22 nov",
-    "id": "2026-11-22_U4_kitchen_floor-plan_R2_EN",
-    "path": "Current Nov 22 print revision · kitchen-floor-plan",
-    "date": "2026-11-22",
-    "lang": "en",
-    "pairId": "kitchen-floor-plan-printable-current",
-    "pin": true,
-    "titleRu": "План кухни и спецификация шкафов · английский · 22 нояб."
-  },
-  {
-    "title": "2026-11-22_U4_kitchen_floor-plan_R2_ES.pdf",
-    "titleEn": "Kitchen floor plan and cabinet schedule · Spanish · Nov 22",
-    "titleEs": "Plano de cocina y lista de gabinetes · español · 22 nov",
-    "id": "2026-11-22_U4_kitchen_floor-plan_R2_ES",
-    "path": "Current Nov 22 print revision · kitchen-floor-plan",
-    "date": "2026-11-22",
-    "lang": "es",
-    "pairId": "kitchen-floor-plan-printable-current",
-    "pin": true,
-    "titleRu": "План кухни и спецификация шкафов · испанский · 22 нояб."
-  },
-  {
-    "title": "2026-11-20_U4_kitchen_floor-plan-interactive_R1_EN.pdf",
-    "titleEn": "Printable kitchen floor plan & cabinet schedule · English (older reference)",
-    "titleEs": "Plano imprimible de cocina completa y gabinetes · inglés (referencia anterior)",
-    "id": "2026-11-20_U4_kitchen_floor-plan-interactive_R1_EN",
-    "path": "Printable full kitchen floor plan and cabinet takeoff (English)",
-    "date": "2026-11-20",
-    "lang": "en",
-    "pairId": "kitchen-floor-plan-printable",
-    "history": true,
-    "titleRu": "Печатный план кухни и спецификация шкафов · английский (архивная версия)"
-  },
-  {
-    "title": "2026-11-20_U4_kitchen_floor-plan-interactive_R1_ES.pdf",
-    "titleEn": "Printable kitchen floor plan & cabinet schedule · Spanish (older reference)",
-    "titleEs": "Plano imprimible de cocina completa y gabinetes · español (referencia anterior)",
-    "id": "2026-11-20_U4_kitchen_floor-plan-interactive_R1_ES",
-    "path": "Plano imprimible de cocina completa y lista de materiales (español)",
-    "date": "2026-11-20",
-    "lang": "es",
-    "pairId": "kitchen-floor-plan-printable",
-    "history": true,
-    "titleRu": "Печатный план кухни и спецификация шкафов · испанский (архивная версия)"
-  },
-  {
-    "title": "2026-11-20_U4_kitchen_electrical-d04-interactive_R1_EN.pdf",
-    "titleEn": "Printable kitchen electrical and Subpanel plan · English (older reference)",
-    "titleEs": "Plano imprimible eléctrico de cocina y Subtablero · inglés (referencia anterior)",
-    "id": "2026-11-20_U4_kitchen_electrical-d04-interactive_R1_EN",
-    "path": "Printable 2-page kitchen electrical & Subpanel plan (English)",
-    "date": "2026-11-20",
-    "lang": "en",
-    "pairId": "kitchen-electrical-printable",
-    "history": true,
-    "titleRu": "Печатный план электрики кухни и Щитка столовой · английский (архивная версия)"
-  },
-  {
-    "title": "2026-11-20_U4_kitchen_electrical-d04-interactive_R1_ES.pdf",
-    "titleEn": "Printable kitchen electrical and Subpanel plan · Spanish (older reference)",
-    "titleEs": "Plano imprimible eléctrico de cocina y Subtablero · español (referencia anterior)",
-    "id": "2026-11-20_U4_kitchen_electrical-d04-interactive_R1_ES",
-    "path": "Plano imprimible eléctrico de cocina y tablero Subpanel (español)",
-    "date": "2026-11-20",
-    "lang": "es",
-    "pairId": "kitchen-electrical-printable",
-    "history": true,
-    "titleRu": "Печатный план электрики кухни и Щитка столовой · испанский (архивная версия)"
-  },
-  {
-    "title": "2026-11-02_U4_Kitchen_Master-Plan_R2_EN.html",
-    "titleEn": "Kitchen plan from Nov 2 (for review only) · English",
-    "titleEs": "Plan de cocina del 2 de nov (solo para revisión) · inglés",
-    "id": "1MtSmNvzrQnAP5mfQuA3w_1wGYD2sUMAJ",
-    "path": "master-plan-2026-11-02-R2/2026-11-02_U4_Kitchen_Master-Plan_R2_EN.html",
-    "date": "2026-11-02",
-    "lang": "en",
-    "pairId": "kitchen-master-plan-r2",
-    "titleRu": "План кухни от 2 нояб. (только для ознакомления) · английский"
-  },
-  {
-    "title": "2026-11-02_U4_Kitchen_Master-Plan_R2_ES.html",
-    "titleEn": "Kitchen plan from Nov 2 (for review only) · Spanish",
-    "titleEs": "Plan de cocina del 2 de nov (solo para revisión) · español",
-    "id": "17quaLGnDuRcQyO1bmY8wzYKcyIleNA-L",
-    "path": "master-plan-2026-11-02-R2/2026-11-02_U4_Kitchen_Master-Plan_R2_ES.html",
-    "date": "2026-11-02",
-    "lang": "es",
-    "pairId": "kitchen-master-plan-r2",
-    "titleRu": "План кухни от 2 нояб. (только для ознакомления) · испанский"
-  },
-  {
-    "title": "Unit4-Kitchen-RevC-EN.pdf",
-    "titleEn": "Kitchen drawings from Nov 2 (PDF) · English (older reference)",
-    "titleEs": "Planos de cocina del 2 de nov (PDF) · inglés (referencia anterior)",
-    "id": "1zmfZZ_oTx2etOEbVycFGW18r1zcrUSWK",
-    "path": "outputs/rev-c-2026-11-02/Unit4-Kitchen-RevC-EN.pdf",
-    "date": "2026-11-02",
-    "lang": "en",
-    "pairId": "kitchen-revc-pdf",
-    "history": true,
-    "titleRu": "Чертежи кухни от 2 нояб. (PDF) · английский (архивная версия)"
-  },
-  {
-    "title": "Unit4-Kitchen-RevC-ES.pdf",
-    "titleEn": "Kitchen drawings from Nov 2 (PDF) · Spanish (older reference)",
-    "titleEs": "Planos de cocina del 2 de nov (PDF) · español (referencia anterior)",
-    "id": "18qyXoGk8oypKXmWD-SYG-EPIFgWN5VJD",
-    "path": "outputs/rev-c-2026-11-02/Unit4-Kitchen-RevC-ES.pdf",
-    "date": "2026-11-02",
-    "lang": "es",
-    "pairId": "kitchen-revc-pdf",
-    "history": true,
-    "titleRu": "Чертежи кухни от 2 нояб. (PDF) · испанский (архивная версия)"
+    "groupEn": "Interactive Plans",
+    "groupEs": "Planos interactivos",
+    "groupRu": "Интерактивные планы"
   }
 ]

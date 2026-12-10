@@ -134,6 +134,18 @@ class EditorialTests(unittest.TestCase):
         bad = dict(good, hero=7, checklist_count=8, details_open=True)
         self.assertEqual(3, len(audit_blocks(dict(blocks=[block('Verify wall clearance.')], rhythm=bad), '#hvac', 'en', room=True)))
 
+    def test_room_documents_section_follows_current_documents(self):
+        good = dict(overview=1, hero=2, checklist=3, documents=4, field_note=5,
+                    details=6, checklist_count=5, details_open=False)
+        audit = lambda r: [x['reason'] for x in audit_blocks(dict(blocks=[block('Verify wall clearance.')], rhythm=r), '#hallway', 'en', room=True)]
+        # A room with documents must show the section (also when the page gives no document data).
+        self.assertEqual(['Missing visible room section: documents.'], audit(dict(good, documents=None, room_has_docs=True)))
+        self.assertEqual(['Missing visible room section: documents.'], audit(dict(good, documents=None)))
+        self.assertEqual([], audit(dict(good, room_has_docs=True)))
+        # A room with no current documents shows no Documents section, and showing one fails.
+        self.assertEqual([], audit(dict(good, documents=None, room_has_docs=False)))
+        self.assertEqual(['Room has no current documents but shows a Documents section.'], audit(dict(good, room_has_docs=False)))
+
     def test_home_weekly_focus_lines_and_backend_airlock(self):
         good_home = dict(focus_week=100, holds_week=None, plans_strip=560, field_note=740, snapshot_card_count=0,
                          focus_line_count=4, focus_lines_without_link=0)
