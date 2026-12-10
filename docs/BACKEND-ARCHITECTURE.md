@@ -1,5 +1,6 @@
 # Unit 4 Backend Architecture, Networking & Operational Runbook (Canonical)
 
+- **Updated 2026-12-09:** Documented the three-plan-type architecture (Builder Plan, Guided Plan, Interactive Plan) and Kitchen Electrical build/packet pipeline (§7.1), collapsible room Plans & Docs grouping and retired-plan handling (§7.2), language-following Print PDF routing and replaced-plan notices (§7.3), 9-gate publishing pipeline and non-blocking `main` test list (§7.4), gated on-demand specialist packs pending `master-library` PR #179 merge (§8.3), and standalone-clone `agy -p` execution & model-routing pointers (§9).
 - **Backend, Ingress & Storage Owner:** `@ag-unit-4-backend` (`antigravity:conv:e32a9ccf`)
 - **Frontend & Style Counterpart:** `work-control/UNIT4-FRONTEND-STYLE-GUIDE.md` (`@ag-unit-4-wiki-frontend`, `antigravity:conv:0ed9bd5d`)
 - **Authority & Mandate:** Tisa Vo (`2026-11-20 PT`):
@@ -89,7 +90,7 @@ flowchart TD
 - **Canonical SMB Source:** `work-control/unit4-gemini-live-mini-r5/mini_unit4_live_server.py`
 - **Knowledge Compiler:** `work-control/unit4-gemini-live-mini-r5/build_r8_knowledge.py` (invoked automatically by `:8791`'s `90s` `origin/main` SHA watcher and `POST /api/unit4/knowledge/refresh` whenever `tisa-a11y/unit4-wiki-pages` `origin/main` advances)
 - **Published Plan-Sheet Snapshot:** `work-control/unit4-published-plan-sheets-index.json`
-- **Unit Test Suites:** `work-control/unit4-gemini-live-mini-r5/test_voice_r8_server.py` (`8/8` tests `OK`), `work-control/tests/test_unit4_dd2_voice_and_plan_qa.py` (`4/4` tests `OK`), `work-control/tests/test_unit4_lhz_auto_knowledge_discovery.py` (`4/4` tests `OK` on Python 3.14 & Mac mini Python 3.9.6), and repo `tests/test_plan_pages_ai_and_drag_ask.py` (`2/2` tests `OK`)
+- **Unit Test Suites:** `work-control/unit4-gemini-live-mini-r5/test_voice_r8_server.py` (`8/8` tests `OK`), `work-control/tests/test_unit4_dd2_voice_and_plan_qa.py` (`4/4` tests `OK`), `work-control/tests/test_unit4_lhz_auto_knowledge_discovery.py` (`4/4` tests `OK` on Python 3.14 & Mac mini Python 3.9.6), and repo `tests/test_plan_pages_ai_and_drag_ask.py` *(Superseded 2026-12-09 (see §7.4): `2/2` passing count no longer holds on `main`, where `1` pre-existing non-blocking failure is tracked)*
 - **Public Funnel Base URL:** `https://mac-mini.tailcf4007.ts.net/api/unit4`
 
 ### 2.0 Two-Path AI Helper Architecture, Automatic `origin/main` & Dynamic Room/Manual Knowledge Sync & Pin-to-Triage Contract (`2026-12-07`, `[RUL-20261207-44, -45, -54]`)
@@ -400,20 +401,20 @@ flowchart TD
 
 ---
 
-## 7. Clean 3-Layer Room Spec -> Interactive Guided Plan -> Per-Trade Reference PDF Architecture (`v4`)
+## 7. Plan Architecture, Room Documents, Printing & Publishing Pipeline (`v4`, updated `2026-12-09`)
 
-To eliminate drift between `STATUS-NOW.md`, room specs, interactive guides, and printable sheets while keeping every artifact intuitive for human builders on site, Unit 4 enforces a strict **3-Layer Model**:
+To eliminate drift between `STATUS-NOW.md`, room specs, plans, and printable sheets while keeping every artifact intuitive for human builders on site, Unit 4 pairs a single room source of truth with **three distinct plan types per room** (see §7.1 and the `plan-producer` skill for the authoritative rules):
 
 1. **Layer 1 — Governing Spec Per Room + Plan Data Resolved Per `plan_id` (`<room>/SPEC.md` + the plan's seed JSON from §3.1, e.g. `kitchen-floor-plan` -> `kitchen/kitchen-cabinet-schedule.json`; on SMB/`:8444`, mirrored to `content/data/`):**
    - Single source of truth per room so wall dimensions, openings, datums, and holds never drift across trades inside that room — while rooms remain independent of each other (working in the Bathroom never requires opening Kitchen files).
    - Carries `status_sync` (`STATUS-NOW.md` installed state + `pending_triage_notes[]`), `active_holds` (Step 1 red hold banners + SVG no-cut zones), `measured_dimensions` (`1:1` geometry + `measure_boundary` + provenance), `planned_routes` & `schedules` (orthogonal wire/pipe/duct paths with explicit wire gauge & jacket color per run + zero-price SKU BOM + cut maps), and `cold_start_playbook` (`EN | ES | RU` wall-by-wall 5-slot crew cards, with **zero hardcoded crew names or shift dates**).
-2. **Layer 2 — Focused Per-Trade Interactive Guided Plans (`plans/<slug>/index.html` = Hands-On Site Deployment):**
+2. **Layer 2 — Focused Per-Trade Interactive Guided Plans (`plans/<slug>/index.html` = Hands-On Site Deployment):** *Superseded 2026-12-09 (see §7.1): Guided Plans and Interactive Plans are now separate plan types with distinct roles and sources, rather than one combined "Interactive Guided Plan" layer; older `plans/<slug>/index.html` modules remain in place until migrated.*
    - `#home` opens with a **"Walk-In — Where to Start"** `1 -> 2 -> 3` card; each guide covers **one room and one focused trade/job** (`bathroom-electrical`, `bathroom-tile`, `bathroom-wainscot`; `kitchen-west-ks4`, `kitchen-electrical`, `kitchen-floor-plan`; `murphy-door`; `attic-hatch`; `hvac-layout`; `dining-subpanel` strictly for landing breakers at the subpanel — **zero multi-trade Master Plans**).
    - **1 Step = 1 Wall or 1 Immediate Section:** Renders **ONE straight-on `1:1` (`scaleX === scaleY`) SVG of ONLY that wall/section** + **100% of immediate info inline while doing it** (`0"` tape corner, `+t` subfloor marks, `1/2"` vs `1"` mud ring, exact wire size & color e.g. `YELLOW 12/2 (20A)` vs `WHITE 14/2 (15A)` + cut length + both ends + Sharpie tag, mistake guard, photo check) -> `Done — Next Step →`.
-3. **Layer 3 — Issued Builder Sheets & Printable Teaching Units (`?print=1&snapshot=1&lang=en|es` -> `_EN.pdf` / `_ES.pdf`) & `<200ms` `?live_refresh=1`:**
+3. **Layer 3 — Issued Builder Sheets & Printable Teaching Units (`?print=1&snapshot=1&lang=en|es` -> `_EN.pdf` / `_ES.pdf`) & `<200ms` `?live_refresh=1`:** *Superseded 2026-12-09 (see §7.1): "Printable Teaching Units" terminology is retired in favor of **Builder Plan**, **Guided Plan**, and **Interactive Plan**; new plans render static HTML/SVG editions directly and build Chrome PDFs and per-part packets rather than routing solely through `tools/generate_static_plan_pdfs.py`. The `generate_static_plan_pdfs.py` P4 S2/S3 route below remains active for legacy interactive plans not yet migrated.*
    - Generates clean single-trade reference PDFs from the same room spec and wall-by-wall logic (`1` clean wall/section per page with readable callouts, cut maps, and that trade's materials check — never a lumped multi-trade dump).
    - `GET :8444/api/unit4/plans/<plan_id>?live_refresh=1` (`Cache-Control: no-store`) swaps `planData` in memory and re-renders all SVGs, dimensions, routes, and Step-1 holds in `<200ms` while preserving `#step=`, `u4_lang`, `u4_theme`, subfloor toggle, and zoom/pan state. It does not regenerate already-issued PDFs or a deployed static export; those are regenerated and published separately and verified as such.
-   - **Issued PDF route (P4 S2, `jg-gcl.61.4`):** `tools/generate_static_plan_pdfs.py` is the one producer of the issued EN/ES plan pairs.
+   - **Issued PDF route (P4 S2, `jg-gcl.61.4`):** `tools/generate_static_plan_pdfs.py` *(Superseded 2026-12-09 for static-HTML-first plans — see §7.1; retained for legacy interactive plans)* is the producer for legacy issued EN/ES plan pairs.
      - It renders offline from a declared input: the repo `content/data/` files at the recorded commit, or an explicit `--snapshot` file (`unit4-plan-input-snapshot/1`). Backend calls get an honest offline reply, never a mock success.
      - **What counts as complete:** a fetched file is not enough. Components record the input they actually applied, after their own identity check (`window.U4AcceptedInput`: file, revision and component). A pair is `complete` only when the printed component (the guide in `#u4hBody`, `printed-guide`) applied every input it read at that file's revision, and the input has Spanish text wherever it has English. Dining-subpanel and attic-hatch can issue; both kitchens, hvac and murphy stay preview only until their guides are bound (S3). Otherwise it is `incomplete`, and can only be previewed.
      - **Printed fact bindings (P4 S3, attic-hatch first):** a guide that states plan facts declares them in a small view adapter (`FACT_DECL` in the guide; `fact_bindings` in the producer's plan spec), each with its JSON path in the accepted input. The guide applies one input revision to all of them at once, or keeps the previous values and says "Not refreshed". For such a plan, the producer reads what the printed view actually shows (`data-u4-fact` text slots, `data-u4-hold` holds, `data-u4-geom` drawing elements, and the final sheet text) and compares it with the input bytes it served: every declared fact needs at least one printed slot equal to the input, unresolved (`null`) inputs must print as unresolved, drawing ratios must match the input ratios (scale-free, so a proportional drawing makes no actual-size claim), and a changed value may not leave its built-in pair printed anywhere on the sheet. The guide's own acceptance record is not enough on its own. Printed conclusions that depend on facts (attic: kit reconciliation, joist bay gate, furnace pass and margins) carry `data-u4-derived` states that the producer recomputes from the input. A page that refuses a loaded refresh payload calls `U4PlanNav.rejectPlanData(reason)`, so the shared revision stays on the last accepted one.
@@ -429,6 +430,64 @@ To eliminate drift between `STATUS-NOW.md`, room specs, interactive guides, and 
      - `--out-dir` stages a preview and touches no issued file. It refuses a folder inside `documents/` or `wiki-pdfs/`.
      - **Issuing:** without `--out-dir`, `documents/` and `wiki-pdfs/` are written only when every requested pair is complete. The whole set is written in sequence, each file read back, with the issued manifests last. On any failure, every changed file is restored and the run reports not issued (exit 4). These are sequential writes, not atomic ones. The wiki copies are published by PR.
      - Project copies are written only by `unit4_pipeline.py`'s validated publication step, from a staged pair whose manifest says `complete` for both languages. Missing HTML or a missing Spanish edition is an unresolved result, never a title-only page or English relabelled Spanish. (`--sync-smb` and `plans/generate_official_pdfs.py` are retired.)
+
+### 7.1 Three Plan Types Per Room & Kitchen Electrical Build Pipeline (`2026-12-09`)
+
+Every room plan set follows **three distinct plan types** from one shared set of facts (authoritative authoring, readability, and review rules live in the `plan-producer` skill, `~/Agent-Skills/skills/plan-producer/SKILL.md`, and its Unit 4 overlay `unit4-plan-producer`):
+
+1. **Builder Plan** — the complete trade reference: measured elevations, wiring/framing details, panel and device schedules, box-fill tables, materials takeoff, tolerances, holds, code citations, and rationale.
+2. **Guided Plan** — field steps plus on-site field decisions and how to make them (decision range, code/manufacturer limits in plain words, planned starting point, and who settles each choice), grouped one job/part at a time without Builder schedule or code-citation overload.
+3. **Interactive Plan** — bite-size and mobile first, built from the Guided Plan: one task per screen, live field-decision controls, per-segment Equipment & Supplies, and fuller Guided notes one tap away.
+
+**Built reference pipeline (`plans/kitchen-electrical/`):**
+- **Authoring sources:**
+  - `plans/kitchen-electrical/goes.js` (with `go-lights.js`) — Builder Plan part sheets (`Part 0`–`Part 8`);
+  - `plans/kitchen-electrical/builder.js`, `details.js`, `artwork.js` — shared programmatic SVG elevations, wall/panel/box details, and artwork primitives;
+  - `plans/kitchen-electrical/guided.js` (with `guided.css` and `guided-words-es.js`) — Guided Plan crew task cards (`diy-en.html`, `diy-es.html`; `builder-es.html` is hand-maintained Spanish and not overwritten by `render-editions.cjs`).
+- **Build & sync sequence (in order):**
+  1. `node plans/kitchen-electrical/render-editions.cjs` — renders `builder-en.html`, `diy-en.html`, `diy-es.html`, and refreshes the embedded offline snapshot (`<script id="ke-issued">`) in `plans/kitchen-electrical/index.html`. (`node plans/kitchen-electrical/render-interactive.cjs` copies Guided Plan words into `<script id="ke-guided">` in `index.html`.)
+  2. `python3 tools/build_kitchen_electrical_pdfs.py` — prints the four full-edition PDFs (`builder-en.pdf`, `builder-es.pdf`, `diy-en.pdf`, `diy-es.pdf`) via plain headless Chrome (`--print-to-pdf`, Letter, CSS page size, backgrounds on, headers/footers off).
+  3. `python3 tools/build_plan_packets.py plans/kitchen-electrical/packets/packets.json` — splits the full-set HTML editions byte-for-byte into `<=10`-page per-part packets (`k-0`..`k-8-{en,es}.{html,pdf}` for Builder; `g-0`..`g-8-{en,es}.{html,pdf}` for Guided) plus `index-{en,es}.{html,pdf}`, prints each packet PDF with Chrome, and verifies sheet tally, page cap, byte-for-byte sheet parity, and word-for-word PDF text match.
+  4. Refresh the `wiki-pdfs/` menu copies (e.g., `wiki-pdfs/2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_{EN,ES}.pdf`, `wiki-pdfs/2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_{EN,ES}.pdf`, and Builder menu PDFs) from the newly built PDFs so room menu links and downloads match.
+  5. `python3 tools/build.py` — compiles root `index.html` deterministically from `src/template.html` and `content/**`. **Never hand-edit root `index.html`.**
+
+### 7.2 Room Pages: Collapsible Plan Groups, Retired Plans & Packet Menu Suppression (`2026-12-09`, PR #35 & PR #37)
+
+- **Grouped collapsible sections (`src/template.html` `docsBlock()`, built by `tools/build.py`):** Each room page's documents block (`#sec-docs`, titled **Plans & Docs** / `Planos y docs` / `Планы и документы` as of `c7bb210`) groups entries from `content/pages/<room>/documents.json` by `groupEn` / `groupEs` / `groupRu` into native `<details class="u4-doc-group" open>` sections in fixed order:
+  1. **Builder Plans** (`Planos de obra` / `Рабочие планы`)
+  2. **Guided Plans** (`Planos guiados` / `Пошаговые планы`)
+  3. **Interactive Plans** (`Planos interactivos` / `Интерактивные планы`)
+  4. **Reference** (`Documentos de referencia` / `Справочные материалы`)
+- **Default state & persistence:** Every `<details class="u4-doc-group" open>` starts expanded and displays its label and item count in `<summary>` (e.g., `Builder Plans (4)`). Folding a section persists for the current browser visit in `sessionStorage` under key `u4_docgrp:<room>:<group>`.
+- **Outdated plans off lists, files kept:** Retired/superseded plans are removed from `content/pages/*/documents.json` (eliminating `history` entries and the old History fold) while their underlying files remain untouched in the repository (zero file deletions).
+- **Packet menu suppression (`content/packets.json`):** Replaced packets were removed from `content/packets.json`, and every remaining entry carries `"inMenu": false` so room pages and the home menu no longer duplicate plans as separate Guides rows while keeping packet keys and search terms intact.
+
+### 7.3 Plan Printing, Language Routing & Replaced-Plan Notices (`2026-12-09`)
+
+- **Language-following Print PDF:** Plan pages' header Print PDF control (`#u4hPdfBtn` in `plans/vendor/u4-plan-nav.js`, resolved via per-plan entries in `STATIC_PDF_MAP` + `getStaticPdfUrl()` + `triggerPrintPdf()`, and each plan's own header/edition bar such as `plans/kitchen-electrical/interactive.js` `editions()`) opens the PDF matching the displayed language: `en` -> EN PDF, `es` -> ES PDF, and `ru` -> falls back to the EN PDF.
+- **Replaced plan pages:** `plans/dining-subpanel/index.html` and `plans/whole-unit-electrical/index.html` display a top red `#r14-replaced-notice` (`role="alert"`) in EN/ES/RU pointing to Kitchen Electrical R14 Part 1 (`g-1-{en,es}.pdf` Guided / `k-1-{en,es}.pdf` Builder), hide the retired Dec 7 hold bar, and route header Print PDF (`STATIC_PDF_MAP`) to `plans/kitchen-electrical/packets/g-1-{en,es}.pdf` (PR #39). Removal of the legacy inline R9 `"⬇ Panel Schedule PDF"` button inside `plans/dining-subpanel/whole-unit-elec-guide.js` and `plans/whole-unit-electrical/whole-unit-elec-guide.js` (still present on `origin/main` `c7bb210`) is staged on open PR #42 (`root/whole-unit-electrical-r13`).
+- **Target behavior (in progress on open PRs):** Printing the **current active part's packet** (`g-N-{en,es}.pdf`) directly from whichever part/step the reader is viewing (per `plan-producer` §0A "Printing follows the screen"), rather than always opening the full-set PDF, is in progress on open PRs and not yet merged to `origin/main`.
+
+### 7.4 Publishing Pipeline & Known Non-Blocking Test Failures on `main` (`2026-12-09`)
+
+1. **Branch & hook setup:** Create a branch from `origin/main` and enable the repository hook (`git config core.hooksPath .githooks`). Run `python3 tools/fast_preflight.py` (`<2s`) before pushing.
+2. **Pre-push gate (`.githooks/pre-push` -> `tools/pre_push_gate.py`, 9 fail-closed gates; `--no-verify` forbidden):**
+   - Gate 1: Deterministic `index.html` build parity (`tools/build.py --check`).
+   - Gate 2: JavaScript syntax check (`node --check` on all non-`.min.js` files in `plans/**/*.js`).
+   - Gate 3: Canonical SMB room seed validation (`work-control/unit4_pipeline.py validate-seeds`).
+   - Gate 4: Interactive plan completeness gate (`check_interactive_plan_completeness.py`).
+   - Gate 5: Zero-price public airlock gate (`content/data/*.json` + SMB `UNIT4-PHYSICAL-INVENTORY-LEDGER.json`).
+   - Gate 6: Printable playbook 1-wall-per-page & owner-lock gate (`check_printable_playbooks()`).
+   - Gate 7: Offline + SMB feature health & zero-leak contracts (`tests/test_unit4_feature_health.py`, `tests/test_fast_preflight.py`).
+   - Gate 8: Editorial heuristics, repair DOM & interactive plan readability suite (`test_usability_editorial.py`, `test_editorial_dom.py`, `test_interactive_plan_readability.py`, `test_wiki_repair_dom.py`).
+   - Gate 9: Full 13-gate browser usability, dark contrast, SVG collision & golden visual baselines suite (`tools/usability_gate.py`).
+3. **Pull Request & Merge:** Open a PR (`gh pr create`), pass required review (and Tisa's explicit publish go for plans), and merge to `main`.
+4. **GitHub Pages Deploy:** Merging to `main` triggers `.github/workflows/build-wiki.yml` (when `content/**`, `src/**`, or `tools/build.py` change) and GitHub's `pages-build-deployment` workflow to publish `https://tisa-a11y.github.io/unit4-wiki-pages/`.
+5. **Post-Deploy Live Byte-Compare:** Download the published files from `https://tisa-a11y.github.io/unit4-wiki-pages/` and byte-compare them against the merge commit on `origin/main` to verify live parity (while `:8791`'s `90s` `origin/main` watcher or `POST /api/unit4/knowledge/refresh` refreshes server knowledge).
+6. **Pre-existing test failures on `main` (not release blockers):**
+   - `tests/test_unit4_browser_e2e.py` — `4` pre-existing failures on `main`.
+   - `tests/test_plan_pages_ai_and_drag_ask.py` — `1` pre-existing failure on `main`.
+   - `tests/test_plan_packets.py` — fails on the stale `e-1` packet (`documents/electrical/packets/e-1-en.html`).
 
 ---
 
@@ -489,3 +548,21 @@ flowchart LR
 - **`Dining Subpanel` (`[RUL-20261207-09, -18, -19, -37, -38]` Tisa Locks, Superseding Earlier `16`-Circuit Drafts):** **`14` active circuits (`#1, #2, #4–#10, #13–#17`) + `6` open spares (`#3, #11, #12, #18–#20`)** in the `20`-space Eaton `Dining Subpanel`: two dedicated `20A` kitchen countertop small-appliance circuits (`#1` & `#2`), zero smoke-alarm or low-voltage breakers in the subpanel (smoke/CO alarms stay on existing house alarm wiring), two shared room-outlet circuits (`#10` & `#17`) daisy-chained from the attic spine across Living Room (`3`), Dining Room (`3`), and Bedroom (`3`), and the single Hallway outlet fed from Bathroom circuit `#13` (`electrical/SPEC.md` is the governing schedule).
 - **Kitchen East `13"–27.5"` N Protection Zone (`04:51 PT` Tisa Lock):** Full **`53"–121.5"` AFF** no-screw / `1/16"` steel-plate zone behind upper cabinet `E-U2`.
 - **Attic `1×2` Wooden Cable Guard Strips (`2026-11-30 16:38 PT` Tisa Lock · `2025 CEC 334.23 -> 320.23(A)`):** Ordinary `1×2 × 8 ft` wood furring lumber (`8` strips gross staging, `0` roof screws) screwed into ceiling joists along both sides of exposed attic NM-B runs within `72"` of hatches & across joist tops, standing **at least as high as the cables** (`3/4"` flat single; `1-1/2"` on-edge crossings; physical barrier while NM-B jacket insulates), enforced by `cec_box_fill_and_clearance_check.py attic-guard`.
+
+### 8.3 Gated On-Demand Specialist Packs (`2026-12-09`, `master-library` PR #179 — Pending Merge)
+
+Implemented in `tisa-a11y/master-library` branch `feat/usage-routing-and-reviews` (PR #179, **pending merge** as of `2026-12-09`; working checkout `/Users/tisavo/Code/ml-ag-usage`, `tools/specialist_pack.py` and `tools/specialist_pack_hook.py`):
+
+- **Trade-work gating (`is_trade_work()` / `infer_suites()`):** Claude Code hooks (`--pre-agent` on `PreToolUse`, `--subagent-start` on `SubagentStart`, `--prompt` on `UserPromptSubmit`) infer and attach specialist packs **only** for catalog trade-specialist `subagent_type`s, real trade authoring, or Build trade reviews — never for git/worktree plumbing, CSS/UI chrome, test/gate runs, records/docs updates, or usability/Reader reviews.
+- **On-demand section index:** `tools/specialist_pack.py` generates a `## Section index` (heading -> exact line range) at the top of every assembled pack (`~/.local/share/specialist-packs/<suites>-<pack_id>.md`) and instructs agents via `brief_block()` to read the section index first and load only the sections required for their task (via offset/limit reads) rather than reading the entire pack, while preserving the `LOADED <pack_id>` + used-facts receipt contract.
+- **Explicit brief markers:**
+  - `SPECIALIST-PACK: none (<reason>)` — opt out of pack injection with an explicit reason (`OPT_OUT_RE`, checked in `is_trade_work()` and `pre_agent()`).
+  - `SPECIALIST-PACK: trade` — explicitly force pack inference/injection even when UI/test/git/records terms also appear (`FORCE_TRADE_RE` in `tools/specialist_pack.py` and `tools/specialist_pack_hook.py`; present in `/Users/tisavo/Code/ml-ag-usage` working tree on `feat/usage-routing-and-reviews`, pending commit/merge to PR #179).
+
+---
+
+## 9. Agent Execution & Model Routing (`2026-12-09`)
+
+- **Standalone clones under active worktree hold:** While `~/.config/tisa-agents/holds/worktree.hold` is active, the pre-tool guard blocks Antigravity in linked git worktrees. Run Antigravity CLI (`agy -p`) inside standalone clones (`git clone`), and never edit the hold file.
+- **Close stdin for background CLI runs:** Always close stdin (`< /dev/null`) when launching `agy -p` in the background so the process does not block waiting on input.
+- **Model routing (pointer):** Route mechanical / non-judgment work (HTML/SVG/CSS/JS coding, tests, gate fixes, git plumbing, data sync, doc/records updates) to **Gemini 4 Neon**; reserve **Gemini 4 Carbon (High)** or **Claude Opus 5.5** strictly for judgment (architecture, design/plan decisions, trade reviews, coordination); never use Flash or retired Argon. See the `select-agent-model` skill (`~/Agent-Skills/skills/select-agent-model/SKILL.md` and `references/model-registry.md`) for the complete routing rules, `agy -p` dispatch gotchas, and agent hygiene rules.

@@ -33,6 +33,7 @@ ALL_10_PLAN_SLUGS = (
     "bathroom-wainscot",
     "kitchen-electrical",
     "kitchen-west-ks4",
+    "kitchen-hood-exhaust",
     "kitchen-floor-plan",
     "dining-subpanel",
     "attic-hatch",
@@ -108,7 +109,7 @@ class SidebarAndMobilePlanDeclutterTests(unittest.IsolatedAsyncioTestCase):
                 self.assertFalse(rail_audit["hasPlansGrp"], f"[{route}] #u4-rail-plans-grp must be removed: {rail_audit}")
                 self.assertEqual(rail_audit["railPlanLinks"], [], f"[{route}] nav#rail leaked interactive plan rows: {rail_audit}")
                 self.assertGreaterEqual(rail_audit["roomLinksCount"], 3)
-                self.assertEqual(rail_audit["jumpPlansCount"], 10)
+                self.assertEqual(rail_audit["jumpPlansCount"], len(ALL_10_PLAN_SLUGS))
 
             for lang in ("es", "ru", "en"):
                 await page.goto(f"{self.base_url}/?lang={lang}#kitchen")
@@ -133,8 +134,8 @@ class SidebarAndMobilePlanDeclutterTests(unittest.IsolatedAsyncioTestCase):
                     pdfBtns: document.querySelectorAll('#u4-home-plans-strip a.u4-home-plan-pdf[data-direct-pdf="1"]').length,
                 })"""
             )
-            self.assertEqual(home_strip["planCards"], 10)
-            self.assertEqual(home_strip["pdfBtns"], 10)
+            self.assertEqual(home_strip["planCards"], len(ALL_10_PLAN_SLUGS))
+            self.assertEqual(home_strip["pdfBtns"], len(ALL_10_PLAN_SLUGS))
 
             # Standalone plan drawer excludes Interactive Plans AND topbar excludes .u4h-seg-switch & #u4hAllPlansBtn
             await page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en")
@@ -275,10 +276,11 @@ class SidebarAndMobilePlanDeclutterTests(unittest.IsolatedAsyncioTestCase):
             has_touch=True,
         )
         page = await ctx.new_page()
+        await gate.setup_network_stubs(page, self.base_url)
         errors: list[str] = []
         page.on("pageerror", lambda err: errors.append(str(err)))
         try:
-            for slug in ("kitchen-electrical", "kitchen-floor-plan", "bathroom-tile", "attic-hatch", "murphy-door"):
+            for slug in ("kitchen-hood-exhaust", "kitchen-electrical", "kitchen-floor-plan", "bathroom-tile", "attic-hatch", "murphy-door"):
                 with self.subTest(plan=slug):
                     await page.goto(f"{self.base_url}/plans/{slug}/?standalone=1&lang=en")
                     await page.wait_for_selector(".u4h-tab-nav-shell [role='tablist'] .u4h-clickable-tab", state="visible", timeout=10000)

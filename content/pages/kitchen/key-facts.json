@@ -18,10 +18,10 @@
   {
     "kEn": "Electrical",
     "kEs": "Electricidad",
-    "vEn": "9 circuits from the new panel",
-    "vEs": "9 circuitos desde el tablero nuevo",
+    "vEn": "8 circuits from the Dining Subpanel",
+    "vEs": "8 circuitos desde el subtablero del comedor",
     "kRu": "Электрика",
-    "vRu": "9 линий от нового щитка"
+    "vRu": "8 линий от щитка столовой"
   },
   {
     "kEn": "Wait",

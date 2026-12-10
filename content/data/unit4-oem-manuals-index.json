@@ -150,7 +150,7 @@
       "brand": "Viking",
       "model": "VGCC5304BSS (30-in 5-Series Gas Range)",
       "category": "kitchen_appliance",
-      "room": "kitchen-oven-range",
+      "room": "kitchen",
       "plan_ids": [
         "kitchen-west-ks4",
         "kitchen-electrical",
@@ -177,7 +177,7 @@
       "brand": "Zephyr",
       "model": "Savona ZSA-E30AS (30-in Wall Chimney Hood)",
       "category": "kitchen_appliance",
-      "room": "kitchen-oven-range",
+      "room": "kitchen",
       "plan_ids": [
         "kitchen-west-ks4",
         "kitchen-electrical",
@@ -204,7 +204,7 @@
       "brand": "Zephyr",
       "model": "Savona ZSA-E30AS (30-in Wall Chimney Hood)",
       "category": "kitchen_appliance",
-      "room": "kitchen-oven-range",
+      "room": "kitchen",
       "plan_ids": [
         "kitchen-west-ks4",
         "kitchen-electrical",

@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitchen Hood Vent &amp; Flat-Roof Penetration — Interactive Plan</title>
+  <link rel="icon" type="image/png" href="../../wiki-images/favicon-32.png">
+  <link rel="stylesheet" href="../vendor/u4-human-guide-shell.css?v=rev017">
+  <link rel="stylesheet" href="../vendor/u4-pin-dragger.css?v=rev017">
+  <link rel="stylesheet" href="../vendor/u4-live-ai-widget.css?v=rev013">
+  <link rel="stylesheet" href="../vendor/u4-zoom-pan.css?v=rev013">
+  <link rel="stylesheet" href="../bathroom-tile/bathroom-tile-styles.css?v=rev013">
+  <style>
+    html { scroll-padding-bottom: 160px; }
+    #u4hBody { padding-bottom: 156px; }
+    #u4hBody .u4b-table th,
+    #u4hBody .u4h-tab-pos-badge {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+      letter-spacing: 0.01em !important;
+    }
+    #u4hBody details.u4h-card { padding-bottom: 24px !important; }
+    #u4hBody details.u4h-card[open] { padding-bottom: 64px !important; }
+
+    /* Theme-aware accents for Light & Dark mode (attic / phone readability >= 4.5:1) */
+    .u4h-accent-fg { color: #0f766e; }
+    [data-theme="dark"] .u4h-accent-fg,
+    .theme-dark .u4h-accent-fg,
+    body.dark .u4h-accent-fg { color: #5eead4; }
+
+    .u4h-step-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .u4h-step-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(15, 118, 110, 0.12);
+      color: #0f766e;
+    }
+    .u4h-step-pill.is-done {
+      background: rgba(21, 128, 61, 0.15);
+      color: #15803d;
+    }
+    [data-theme="dark"] .u4h-step-pill,
+    .theme-dark .u4h-step-pill {
+      background: rgba(94, 234, 212, 0.16);
+      color: #5eead4;
+    }
+    [data-theme="dark"] .u4h-step-pill.is-done,
+    .theme-dark .u4h-step-pill.is-done {
+      background: rgba(74, 222, 128, 0.18);
+      color: #86efac;
+    }
+
+    /* Subtle edge fade on horizontal step pill strip so overflow cues scroll cleanly */
+    #u4hBody [role="tablist"] {
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8px, #000 calc(100% - 14px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 8px, #000 calc(100% - 14px), transparent 100%);
+      padding-left: 4px;
+      padding-right: 14px;
+    }
+
+    /* Segmented mobile-first field decision controls */
+    .u4h-ctrl-group {
+      margin-top: 8px;
+    }
+    .u4h-ctrl-group:first-of-type {
+      margin-top: 6px;
+    }
+    .u4h-ctrl-lbl {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0.86;
+      margin-bottom: 4px;
+    }
+    .u4h-ctrl-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    #u4hBody .u4h-pill-group .u4h-pill,
+    #u4hBody .u4h-enhanced-tablist > .u4h-clickable-tab {
+      min-height: 44px !important;
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      touch-action: manipulation;
+    }
+    #u4hBody .u4h-tab-arrow {
+      width: 44px !important;
+      height: 44px !important;
+      min-height: 44px !important;
+      touch-action: manipulation;
+    }
+    #u4hBody .u4h-ctrl-pills .u4h-pill,
+    #u4hBody .u4h-quiet-opts-body .u4h-pill,
+    #u4hBody .u4h-btn {
+      min-height: 44px;
+      padding: 8px 13px;
+      font-size: 0.86rem;
+      touch-action: manipulation;
+    }
+    .u4h-live-tip {
+      margin: 9px 0 0;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      line-height: 1.38;
+      background: rgba(15, 118, 110, 0.09);
+      border-left: 3px solid #0f766e;
+    }
+    .u4h-live-tip.is-warn {
+      background: rgba(220, 38, 38, 0.1);
+      border-left-color: #dc2626;
+    }
+
+    /* Full-card touch targets on Steps in Order */
+    #u4hBody label.u4h-check-row {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      min-height: 48px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(100, 116, 139, 0.32);
+      border-radius: 9px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    #u4hBody label.u4h-check-row.is-checked {
+      background: rgba(15, 118, 110, 0.1);
+      border-color: rgba(15, 118, 110, 0.45);
+    }
+    #u4hBody label.u4h-check-row input[type="checkbox"] {
+      margin-top: 2px;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      accent-color: #0f766e;
+    }
+
+    /* Thumb-zone step pager */
+    .u4h-mobile-pager {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .u4h-mobile-pager .u4h-pager-btn {
+      min-height: 46px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      touch-action: manipulation;
+    }
+    .u4h-mobile-pager .u4h-pager-btn.is-next {
+      flex: 1 1 190px;
+      justify-content: center;
+    }
+
+    /* Collapsible per-step Equipment & Supplies drawer (collapsed by default, updates live, >=44px tap target) */
+    details.u4h-step-grab-drawer > summary,
+    #u4hSuppliesDrawer > summary,
+    details.u4h-quiet-opts > summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.9rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    details.u4h-step-grab-drawer > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.u4h-step-grab-drawer[open] > summary {
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(100, 116, 139, 0.28);
+    }
+
+    /* Hardware-store / site staging check inside drawer */
+    .u4h-supply-title-label {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .u4h-supply-title-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 1px;
+      flex-shrink: 0;
+      accent-color: #0f766e;
+    }
+    .u4h-qty-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(15, 118, 110, 0.12);
+      color: #0f766e;
+    }
+    [data-theme="dark"] .u4h-qty-badge,
+    .theme-dark .u4h-qty-badge {
+      background: rgba(94, 234, 212, 0.16);
+      color: #5eead4;
+    }
+
+    .u4h-print-only-banner {
+      display: none;
+    }
+
+    @media print {
+      #u4hTopbar,
+      .u4h-datum-strip,
+      .u4h-quiet-opts,
+      .u4h-tab-nav-shell,
+      #u4hBody [role="tablist"],
+      .u4h-field-ctrl-box .u4h-info-title,
+      .u4h-ctrl-group,
+      .u4h-mobile-pager,
+      #u4hSuppliesDrawer,
+      #u4LiveAiRoot,
+      #u4PinRoot,
+      .u4-zp-bar,
+      .u4-pin-toolbar {
+        display: none !important;
+      }
+      html, body, #u4hBody {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding-bottom: 0 !important;
+      }
+      details.u4h-step-grab-drawer > .u4h-kv-grid {
+        display: block !important;
+      }
+      .u4h-print-only-banner {
+        display: block !important;
+        margin-top: 10px;
+        padding-top: 8px;
+        border-top: 1px solid #cbd5e1;
+        font-size: 9.5pt;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #u4hBody > .u4h-card:first-of-type {
+        padding: 7px 10px !important;
+        margin-bottom: 6px !important;
+      }
+      #u4hBody h1.u4h-title {
+        font-size: 0.96rem !important;
+        line-height: 1.2 !important;
+        margin: 0 0 5px !important;
+      }
+      #u4hBody section.u4h-card {
+        padding: 9px 11px !important;
+      }
+      #u4hBody .u4h-card-head {
+        margin-bottom: 5px !important;
+      }
+      #u4hBody h2.u4h-title {
+        font-size: 0.98rem !important;
+        line-height: 1.22 !important;
+        margin: 0 !important;
+      }
+      #u4hBody .u4h-step-meta-row {
+        margin-bottom: 3px !important;
+      }
+      /* Keep bottom datum strip & live-tip box clear of bottom-right 44x44 floating buttons while giving step cards full width */
+      #u4hBody .u4h-datum-strip {
+        padding-right: 64px !important;
+      }
+      #u4hBody .u4h-live-tip {
+        padding-right: 54px !important;
+      }
+      #u4hBody details.u4h-card ul {
+        padding-right: 12px !important;
+      }
+      /* Stack key-value Equipment & Supplies rows cleanly on narrow phones */
+      #u4hBody .u4h-kv-row {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 2px !important;
+        padding: 7px 0 !important;
+      }
+      #u4hBody .u4h-kv-key {
+        font-size: 0.78rem !important;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        opacity: 0.82;
+      }
+      /* Convert wide drawer tables into readable mobile cards (zero horizontal scroll) */
+      #u4hBody details.u4h-card .u4b-table-wrap {
+        overflow-x: visible !important;
+      }
+      #u4hBody details.u4h-card table.u4b-table,
+      #u4hBody details.u4h-card table.u4b-table tbody {
+        display: block;
+        width: 100%;
+      }
+      #u4hBody details.u4h-card table.u4b-table thead {
+        display: none;
+      }
+      #u4hBody details.u4h-card table.u4b-table tr {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        border: 1px solid rgba(100, 116, 139, 0.28);
+        border-radius: 9px;
+      }
+      #u4hBody details.u4h-card table.u4b-table td {
+        display: block;
+        padding: 0 !important;
+        border: 0 !important;
+        font-size: 0.88rem;
+        line-height: 1.38;
+      }
+    }
+  </style>
+</head>
+<body class="u4-mode-human" data-print-human="1">
+  <div id="u4-human-app" class="u4h-app">
+    <header id="u4hTopbar" class="u4h-topbar"></header>
+    <main class="u4h-main">
+      <div id="u4hHoldStrip" class="u4h-hold-strip" role="status"></div>
+      <div id="u4hBody"></div>
+    </main>
+  </div>
+  <script src="../vendor/u4-plan-nav.js?v=rev017"></script>
+  <script src="../vendor/u4-live-ai-widget.js?v=rev013"></script>
+  <script src="../vendor/u4-zoom-pan.js?v=rev013"></script>
+  <script src="../vendor/u4-pin-dragger.js?v=rev017"></script>
+  <script src="./hood-exhaust-app.js?v=rev022"></script>
+</body>
+</html>
