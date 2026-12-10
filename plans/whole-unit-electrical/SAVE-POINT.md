@@ -65,3 +65,13 @@ The HTML files are also plain static pages: a direct edit works, but the next ge
 ## 8. Skills used
 
 plan-producer 2026-12-09-r26 (+ review checklist), unit4-plan-producer 2026-12-09-r8, builder-drawings 2026-12-08-r9, trade-electrical 2026-12-08-r13 (+ circuit walkthrough method), unit4-electrical-specialist 2026-12-08-r11, sf-code-check 2026-12-08-r4, unit4-ux-ui-and-usability 2026-12-09-r7, verification-before-completion 2026-12-09-r10.
+
+## 9. Review-start preview (owner)
+
+- **Opened in front of the owner:** 2026-12-10 00:08 PST, Claude Code Browser pane on the MacBook (`preview_start`, pane shown), Guided Plan `diy-en.html`.
+- **Phone link (tailnet only, Mac mini preview server `:8446`, same bytes as this branch at 15cc98f):**
+  - Guided: https://mac-mini.tailcf4007.ts.net:8446/r13/plans/whole-unit-electrical/diy-en.html
+  - Builder: https://mac-mini.tailcf4007.ts.net:8446/r13/plans/whole-unit-electrical/builder-en.html
+  - Bathroom R6 Builder: https://mac-mini.tailcf4007.ts.net:8446/r13/plans/bathroom-electrical/builder-en.html
+- **Note:** a first phone link sent at 2026-12-09 23:58 PST pointed at `index.html` (the replaced subpanel page); corrected to the Guided and Builder links above.
+- **Final review started:** three Antigravity reviewers (records, build, reader), same candidate, at the same time.
