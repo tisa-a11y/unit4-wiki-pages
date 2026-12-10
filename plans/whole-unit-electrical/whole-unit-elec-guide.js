@@ -702,7 +702,7 @@
 
     if (window.U4PlanNav && document.getElementById("u4hTopbar")) {
       window.U4PlanNav.init({
-        planId: "dining-subpanel",
+        planId: "whole-unit-electrical",
         headerEl: document.getElementById("u4hTopbar"),
         onLangChange: function (l) { state.lang = normLang(l); render(); },
         onThemeChange: function () { render(); },
