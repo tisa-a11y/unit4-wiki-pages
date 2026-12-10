@@ -490,10 +490,14 @@
     }
     const exits=(list,y,up)=>list.map((t,i)=>{const x=P.x0+18+i*(up?46:27);const dim=S.filter&&S.filter!==(up?'top':'bottom');return '<g opacity="'+(dim?0.25:1)+'">'+Ln(x,up?y:y,x,up?y-36:y+36,PAPER.run,' stroke-width="2.4"')+T(x,up?y-44:y+54,t,'ke-t ke-small')+'</g>';}).join('');
     s+=exits(['1','2A','3','4','5'],P.y0+P.hh,false);
-    s+=exits(['2B·6·7','8'].concat([]),P.y0,true).replace(/2B·6·7/,'2B 6 7');
-    const tx=P.x0+P.w-42;
-    s+='<g opacity="'+(S.filter&&S.filter!=='top'?0.25:1)+'">'+Ln(tx,P.y0,tx,P.y0-36,PAPER.run,' stroke-width="2.4"')+T(tx,P.y0-44,'11–14','ke-t ke-small')+
-      '<circle cx="'+(tx+26)+'" cy="'+(P.y0-14)+'" r="7" fill="none" stroke="'+PAPER.muted+'" stroke-width="2"/>'+'<circle cx="'+(tx+26)+'" cy="'+(P.y0-30)+'" r="7" fill="none" stroke="'+PAPER.muted+'" stroke-width="2"/>'+'</g>';
+    /* top, final (Tisa 2026-12-09; Eaton X2 knockout drawing, scaled): south to north 9 and 10 (HVAC contractor),
+       conduit C, conduit B at the center, 8, conduit D, the bundle beside the north stud; conduit A out the south side */
+    const dimT=S.filter&&S.filter!=='top'?0.25:1,nx=P.x0+P.w,at=v=>P.x0+P.w*v/14.3;
+    s+='<g opacity="'+dimT+'">'+Ln(at(11.8),P.y0,at(11.8),P.y0-30,PAPER.run,' stroke-width="2.4"')+T(at(11.8)-4,P.y0-34,'8','ke-t ke-small','end')+
+      [-9,-5,-1].map(d=>Ln(nx+d,P.y0,nx+d,P.y0-36,PAPER.run,' stroke-width="2.4"')).join('')+T(nx+4,P.y0-44,'2B 6 7','ke-t ke-small')+
+      Ln(P.x0+4,P.y0,P.x0+4,P.y0-12,PAPER.muted,' stroke-width="2.4"')+
+      [[2.6,'C'],[7.15,'B'],[13.0,'D']].map(([v,n])=>'<rect x="'+(at(v)-4)+'" y="'+(P.y0-36)+'" width="8" height="36" fill="#fff" stroke="'+PAPER.muted+'" stroke-width="1.6"/>'+T(at(v),P.y0-40,n,'ke-t ke-small')).join('')+
+      '<path d="M'+P.x0+' '+(P.y0+18)+' H'+(P.x0-22)+' V'+(P.y0-36)+'" fill="none" stroke="'+PAPER.muted+'" stroke-width="6"/>'+T(P.x0-22,P.y0-40,'A','ke-t ke-small')+'</g>';
     s+=T(10,26,S.lang==='es'?'Arriba: al ático':'Top: up to the attic','ke-t ke-small','start');
     s+=T(10,P.y0+P.hh+84,S.lang==='es'?'Abajo: por el hueco del subtablero':'Bottom: down the panel bay','ke-t ke-small','start');
     s+=T(10,P.y0+P.hh+106,S.lang==='es'?'Entrada lateral del alimentador: en pausa':'Feeder side entry: on hold','ke-t ke-small ke-bad','start');

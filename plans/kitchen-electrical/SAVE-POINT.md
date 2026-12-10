@@ -1,6 +1,68 @@
 # Kitchen electrical plan: save point
 
-## Breakers 2 and 3 swapped, panel top layout, range outlet in the right base (2026-12-09, English and Spanish, staged, local commit, not pushed)
+## R14.1 final: panel top from the knockout map, four conduits each to its own box, metal attic boxes (2026-12-09, English and Spanish)
+
+Basis: Eaton catalog CA08100002E page 33 (V1-T1-75), the X2 box knockout drawing, undimensioned; spots scaled to about
+1/8 in, "tape-check on the panel". Box 14.30 W x 21.10 H x 3.80 D; cover BRPX2A20L1F. Tisa's rules, 2026-12-09: each
+conduit to its own box; group the existing circuits; spare conduits as roomy as possible; Romex at the outer edges.
+- Panel top, south to north (from the dining room): 9 and 10 (HVAC contractor) at the two 1/2-3/4 knockouts about 1 in
+  from the south end; conduit C, 1-1/4 in EMT, empty, at the 5-ring knockout about 2.6 in; conduit B, 1-1/4 in EMT,
+  empty, the center knockout (the roomiest, for the future range or larger cables); 8 at the 1/2-3/4 knockout about
+  2.5 in from the north end; conduit D, 1 in EMT, empty, about 1.2 in, back row; the bundle 2B/6/7 about 1.0 in, front
+  row, one connector listed for three cables, beside the north stud. Unused single 1/2 in knockouts stay closed.
+- South side: conduit A, 1 in EMT, through the side knockout about 2.6 in below the top at mid-depth with 1-1/4 to 1 in
+  reducing washers, a centered 1-3/8 in hole in the south stud (39% of a 2x4), then a 90 up; later 11 to 14 as THHN
+  (4 hots: 2 black, 2 red; 4 whites; 1 green; about 10 ft each). The only bent run keeps the three top conduits empty.
+- Top plate: the bundle and 8 in two north holes, 9 and 10 in one south hole, one hole per conduit (about 1-3/4 in for
+  1-1/4 in EMT, 1-3/8 in for 1 in); a steel strap over the 1-1/4 in holes (IRC R602.6.1), Builder only.
+- Attic: each conduit to its own metal box in a row on a backer board across the joists above the panel; the two
+  6x6x4 boxes are 4.55 in apart on their conduits, so C is drawn higher than B (my layout call). Light box at the north
+  end. A 4-11/16 x 2-1/8 with a 1-1/2 in ring (41 1/8 of 71 1/2); B and C 6x6x4 screw cover (144; pull-box rule for #4
+  and up noted); D 4-11/16 x 2-1/8 (42); light box 4-11/16 (29 of 42); JB-COMMON 4-11/16 (32 5/8); JB-BATH 4-11/16
+  (27 5/8); JB-LAUNDRY 4 in owner stock (13 1/2 of 30). NEC 2020 ground allowance. Fills print as fractions.
+- Takeoff now: 1 in EMT 2 x 10 ft, 1-1/4 in 2 x 10 ft, a 1 in elbow and 2 couplings, insulated-throat connectors and
+  one-hole straps 4 of each size, reducing washers, 4 pull strings, 2 x 6x6x4, 5 x 4-11/16 with covers, one ring, the
+  4 in box on hand, 8 ground screws, a backer board, a steel strap (Builder only). No bushings.
+- Builder Part 1 is now four sheets (go1-check added for field decisions, supplies and the check): Builder 24 pages.
+
+Where: goes.js (panel front, connector table, box table, the attic row drawing, sheets go1-stage2 and go1-check,
+schedule, Part 0/6/8 rows, takeoff), guided.js (Part 1 front, top plate and attic row drawings and steps; Part 5 light
+box in the row; Part 6), go-lights.js, guided-words-es.js, builder-es.html (by hand; drawings moved over by text map,
+footers renumbered), interactive.js and the slot in index.html, details.js, teaching.js, plan data, packets.json,
+room-page Builder page counts.
+
+## R14.1 first pass: panel top on both edges, four conduits, metal attic boxes (2026-12-09; panel top, conduits and boxes superseded above)
+
+Owner rulings, 2026-12-09, through the coordinator (on top of the section below, which they supersede for the panel top):
+- Panel top, seen from the dining room: north edge (right), tight to the stud, 8 then the bundle 2B/6/7 outermost;
+  south edge only a stub for "9, 10 (HVAC contractor)"; three empty 1 in EMT from the center; a fourth EMT leaves the
+  south side of the box and bends up ("one of them can exit from the side and have a bend"). Feeder enters on the north
+  side, on hold. Top plate: two holes at the north end (the bundle; 8); drawn with the side EMT rising past the south stud.
+- "I want 4 conduit pipes going up to the ceiling": four 1 in EMT, connectors 4, bushings 8, pull strings 4.
+- 11 to 14: no Romex from the panel now. Rooms end now in JB-COMMON (11, 12), JB-BATH (13), JB-LAUNDRY (14), capped.
+  Later Romex runs from each to JB-CONDUIT-A (11, 12) or JB-CONDUIT-B (13, 14), a metal 4 in square box on top of its
+  own EMT directly above the panel, spliced there to THHN down the EMT to the breaker. Of the other two EMT, one is the
+  future range, one a spare. Schedule rows 11 to 14: "Later: THHN in EMT". Non-kitchen lights on 8 join at the attic
+  light box, later. Crew pages say "later"; no inspection or permit wording.
+- "all the junction boxes are metal": every attic junction box (JB-CONDUIT-A/B, JB-KIT-LIGHT, JB-COMMON, JB-BATH,
+  JB-LAUNDRY) is a metal 4 in square box; the light box gets a 1-1/2 in extension ring; bonding (ground pigtail to the
+  green screw) is Builder reference only. Wall outlet and switch boxes stay plastic new-work boxes. Takeoff adds
+  "2 x 4 in square metal junction boxes, on the conduit tops (owner has 4 in boxes on hand)".
+- Builder subpanel sheet, reference note: "Each knockout: one listed connector, with no more cables than it is listed
+  for, and never more than 3." (root code check: NEC 312.5(C), no San Francisco amendment).
+- Revision marker: headers "Issued for work · 9 Dec 2026" ("Para obra · 9 dic 2026"), footers "Rev R14.1"; file names
+  and wiki titles stay R14. No change line added: the cover and index carry no revision line.
+
+Where: goes.js, guided.js, guided-words-es.js, go-lights.js, builder.js, details.js, teaching.js, interactive.js
+(panel top), plan data (box mounts, policy, connector notes), the Interactive slot in index.html (by hand),
+builder-es.html (by hand, panel drawing moved over by text map), content/packets.json and the electrical
+documents.json Part 1 notes. Page counts unchanged.
+
+Follow-ups: the plan data 11 to 14 slot entries still describe the old Romex runs to JB-COMMON (not printed); the
+unit-wide sheets, e-* packets, documents/electrical/packets/packets.json, whole-unit-electrical-master-data.json and
+the dining-subpanel plan still carry the old numbers and the old panel top.
+
+## Breakers 2 and 3 swapped, panel top layout, range outlet in the right base (2026-12-09, English and Spanish, released as R14; panel top superseded above)
 
 Owner rulings, 2026-12-09, through the coordinator:
 - Breakers: 1 Counter #1 (east counter); 2 Counter #2 (south and west counters), split at the panel into cable 2A (sink

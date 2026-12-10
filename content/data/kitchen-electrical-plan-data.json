@@ -4,7 +4,7 @@
   "project": "1231 11th Avenue Unit 4, San Francisco, CA",
   "room": "kitchen",
   "target_delivery_date": "2026-11-21",
-  "revision": "Rev R14",
+  "revision": "Rev R14.1",
   "status": "PLANNING_AND_MOCKUP_ONLY_ROUGH_IN_ON_HOLD",
   "governing_sources": {
     "kitchen_spec": "https://drive.google.com/file/d/1iXinIsipgqR6ak5jdWSTmbbL5netZUhS/view",
@@ -1046,7 +1046,7 @@
       "rough_box_shortfalls_unit_wide": {
         "1051008_1gang_adj": "6 on hand vs ~22 needed (16 short)",
         "836204_fixture_fan_box": "3 on hand vs 6 needed (3 short)",
-        "attic_deep_plastic_jboxes_blank_cover": "0 on hand vs 4 owner-crew attic junction boxes needed (JB-KIT-LIGHT, JB-BATH, JB-LAUNDRY, JB-COMMON): deep plastic, sized for box fill (the kitchen lighting box at least 30 cu in), with blank covers. No kitchen west attic box: circuit 2 cable B and circuits 6 and 7 run unbroken from the panel."
+        "attic_deep_plastic_jboxes_blank_cover": "Every attic junction box is metal, bonded (ground pigtail to its green screw), with a cover (owner rulings 2026-12-09, sizes by box-fill math, NEC 2020 ground allowance). Conduit boxes in a row on a backer board directly above the panel, each conduit to its own box: JB-CONDUIT-A 4-11/16 in x 2-1/8 in with a 1-1/2 in ring (71.5 cu in; 11 to 14 later need 41 1/8); JB-CONDUIT-B and C 6x6x4 screw cover (144 cu in, empty); JB-CONDUIT-D 4-11/16 in x 2-1/8 in (42, empty). JB-KIT-LIGHT at the north end of the row, 4-11/16 in x 2-1/8 in (29 of 42). JB-COMMON 4-11/16 in (32 5/8 of 42), JB-BATH 4-11/16 in (27 5/8 of 42), JB-LAUNDRY 4 in x 2-1/8 in owner stock (13.5 of 30.3). Room cable counts are planned; a box that gets more cables steps up to a 6x6x4."
       },
       "kitchen_attic_deep_plastic_jboxes_30cuin_min_blank_cover": 1,
       "unit_wide_owner_attic_deep_plastic_jboxes_blank_cover": 4,
@@ -1054,10 +1054,10 @@
       "attic_wooden_cable_guard_strips_1x2_furring_8ft": 4,
       "attic_cable_guard_strip_note": "Ordinary 1x2 x 8 ft wood furring lumber (3/4 in x 1-1/2 in actual, #8 x 1-1/2 in to 2 in wood screws into ceiling joists, ZERO roof screws): raised physical barriers along both sides of exposed Kitchen #2/#3/#5/#6/#7/#8/#9 attic NM-B runs within 72 in of hatches & across joist tops (CEC 334.23 / 320.23(A)); installed guard height MUST be >= cable height (3/4 in flat single; 1-1/2 in on-edge/stacked crossings) while NM-B jacket provides electrical insulation.",
       "future_240v_range_metal_4in_square_box_with_cover": "1: stays metal so the empty 1 in EMT can be grounded once it carries wire",
-      "box_policy": "Every box put in is a plastic new-work box nailed to a stud, joist or blocking; grounds join in a lever connector with a pigtail to each device; no metal-box bonding. Exceptions: the hood box (already installed, stays as it is) and the future 240 V range box (metal, for the conduit ground).",
+      "box_policy": "Every wall box put in is a plastic new-work box nailed to a stud, joist or blocking; grounds join in a lever connector with a pigtail to each device. Every attic junction box is a metal 4 in square box, bonded with the ground pigtail to its green screw (owner ruling 2026-12-09). Also metal: the future 240 V range box (for the conduit ground). The hood box is already installed and stays as it is.",
       "steel_nail_plates_note": "Steel nail plates on every stud crossed by the 30 in sink-wall row and the 44 in W1 to W2 cut-over on the range wall; count on site.",
       "range_cabinet_box_device_rg_cab": "Owner choice, open: (a) one 15A TR GFCI outlet, or (b) one plain 15A TR outlet. The range plugs in here.",
-      "plastic_snap_in_cable_connectors_panel": "10, one per knockout. Top: 1 for circuit 2 cable B with 6 and 7, 1 for circuit 8, 4 for circuits 11 to 14, 1 for the 6/3 future range cable. Bottom: 1 for circuit 2 cable A with 4 and 5, 1 each for circuits 1 and 3. 12 if the connectors on hand are listed for fewer than three cables (each bundle then uses two side-by-side knockouts).",
+      "plastic_snap_in_cable_connectors_panel": "7, one per knockout: bottom 1, 2 cable A, 3, 4, 5; top 8 and the bundle (2 cable B, 6, 7). 8 if the bundle takes two knockouts. Nothing for 11 to 14 now (later THHN in the EMT). Plus insulated-throat EMT connectors: 4 at the panel (C and B 1-1/4 in, D and A 1 in) and 4 at the boxes.",
       "plastic_snap_in_cable_connectors_boxes": "One per used knockout on any box without built-in cable clamps; count on site."
     }
   },
@@ -1094,7 +1094,7 @@
       "id": "JB-KIT-LIGHT",
       "x_in": 141.0,
       "y_in": 214.0,
-      "mount": "Deep plastic junction box, at least 30 cu in, sized for box fill, with a blank cover, nailed to a joist or blocking; in the attic directly above the Dining Subpanel at the top of the east wall. All splices with 5-port lever connectors (largest size) so cables can be added later.",
+      "mount": "Metal 4-11/16 in square junction box, 2-1/8 in deep (42.0 cu in; planned fill 29, NEC 2020 grounds), no ring, at the north end of the box row on the backer board above the panel, bonded (ground pigtail to its green screw), with a blank cover, nailed to a joist or blocking; in the attic directly above the Dining Subpanel at the top of the east wall. All splices with 5-port lever connectors (largest size) so cables can be added later.",
       "circuits_served": [
         "KIT-LT (#8)"
       ],
@@ -1109,7 +1109,7 @@
       "y_in": 68.0,
       "local_bath_x_in": 36.0,
       "local_bath_y_in": 44.0,
-      "mount": "Deep plastic junction box sized for box fill (recheck fill), blank cover, nailed to a joist or blocking on Bathroom joist above insulation with green flag",
+      "mount": "Metal 4-11/16 in square, 2-1/8 in deep (42.0 cu in; planned fill 27 5/8) junction box, bonded (ground pigtail to its green screw); room cable counts are planned, a box that gets more cables steps up to a 6x6x4; blank cover, nailed to a joist or blocking on Bathroom joist above insulation with green flag",
       "circuits_served": [
         "BATH (#13)",
         "Future Bidet Split (#19)"
@@ -1122,7 +1122,7 @@
       "id": "JB-LAUNDRY",
       "x_in": 304.0,
       "y_in": 102.0,
-      "mount": "Deep plastic junction box sized for box fill (recheck fill), blank cover, nailed to a joist or blocking above Hall Laundry closet",
+      "mount": "Metal 4 in square, 2-1/8 in deep, owner stock (planned fill 13.5 of 30.3) junction box, bonded (ground pigtail to its green screw); room cable counts are planned, a box that gets more cables steps up to a 6x6x4; blank cover, nailed to a joist or blocking above Hall Laundry closet",
       "circuits_served": [
         "LAUNDRY (#14)"
       ],
@@ -1134,7 +1134,7 @@
       "id": "JB-COMMON",
       "x_in": 352.0,
       "y_in": 108.0,
-      "mount": "Deep plastic junction box sized for box fill (recheck fill), blank cover, nailed to a joist or blocking on Catwalk Spine above insulation with blue flag",
+      "mount": "Metal 4-11/16 in square, 2-1/8 in deep (42.0 cu in; planned fill 32 5/8) junction box, bonded (ground pigtail to its green screw); room cable counts are planned, a box that gets more cables steps up to a 6x6x4; blank cover, nailed to a joist or blocking on Catwalk Spine above insulation with blue flag",
       "circuits_served": [
         "Bedroom and Hall outlets (#11)"
       ],

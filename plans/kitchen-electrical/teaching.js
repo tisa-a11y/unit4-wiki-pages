@@ -66,9 +66,9 @@
         ['#6',['Top, with 2 B and 7','Arriba, con 2 B y 7'],['Across the attic together, no splices','Por el ático juntos, sin empalmes'],['The range outlet, low in the right base','El contacto de la estufa, abajo en el gabinete derecho']],
         ['#7',['Top, with 2 B and 6','Arriba, con 2 B y 6'],['Across the attic together, no splices','Por el ático juntos, sin empalmes'],['Hood box inside the chimney cover','Caja de la campana dentro de la cubierta']],
         ['#8',['Top','Arriba'],['Up to the lighting attic box, then across the attic to the north wall','Sube a la caja de alumbrado del ático, luego por el ático al muro norte'],['Entry dimmer box; two cables back up to the main light and the pendant','Caja de atenuadores; dos cables suben a la luz principal y al colgante']],
-        ['#11–14',['Top','Arriba'],['Straight up, one attic junction box each','Directo arriba, una caja de paso cada uno'],['Capped, labeled, off the breakers','Tapados, rotulados, sin interruptor']],
-        [a('Future range','Estufa futura'),['Top, 6/3','Arriba, 6/3'],['Straight up to its own attic box','Directo arriba a su propia caja'],['Capped both ends, labeled','Tapado en ambos extremos, rotulado']],
-        [a('Spares','Reserva'),['Top, two 1″ EMT','Arriba, dos EMT de 1″'],['Straight up into the attic','Directo arriba al ático'],['Empty, pull string, bushings','Vacíos, con guía y boquillas']]
+        ['#11–14',['South side, conduit A, later','Costado sur, tubo A, después'],['THHN up conduit A to its box above the panel','THHN por el tubo A a su caja arriba del subtablero'],['Box A, joined to the room cables','Caja A, unido a los cables de los cuartos']],
+        [a('Future range','Estufa futura'),['Top, conduit B, later','Arriba, tubo B, después'],['Stranded wires in conduit all the way','Conductores de hilos en tubo todo el camino'],['The range-wall box','La caja del muro de la estufa']],
+        [a('Spares','Reserva'),['Top, conduits C and D','Arriba, tubos C y D'],['Straight up into the attic','Directo arriba al ático'],['Empty, pull string, each to its own box','Vacíos, con guía, cada uno a su caja']]
       ];
       body='<table><thead><tr><th>'+a('Cable','Cable')+'</th><th>'+a('Leaves the panel','Sale del tablero')+'</th><th>'+a('Runs','Recorre')+'</th><th>'+a('Ends at','Llega a')+'</th><th>✓</th></tr></thead><tbody>'+rows.map(([c,x,y,z])=>'<tr><th>'+c+'</th><td>'+a(...x)+'</td><td>'+a(...y)+'</td><td>'+a(...z)+'</td><td>☐</td></tr>').join('')+'</tbody></table><div class="two even"><div>'+mat+'</div><div>'+tip+'</div></div>';
     }
