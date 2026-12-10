@@ -274,10 +274,17 @@ def audit_blocks(snapshot: Dict[str, Any], page: str, lang: str,
                 continue
             if rhythm.get(key) is None:
                 flag(marker, 'Missing visible room section: {}.'.format(key))
-        sequence = [rhythm.get(key) for key in ('overview', 'hero', 'checklist', 'documents', 'field_note', 'details')]
-        present = [v for v in sequence if v is not None]
-        if present != sorted(present):
-            flag(marker, 'Use overview → hero → checklist → documents → field note → collapsed details.')
+        # Plans (documents) may sit before or after the checklist: a page that sets "plansFirst" lists its plans
+        # right under the key facts (Electrical, restored 2026-12-10). Both stay after the hero and before the
+        # field note and the collapsed details.
+        out_of_order = False
+        for middle in ('checklist', 'documents'):
+            sequence = [rhythm.get(key) for key in ('overview', 'hero', middle, 'field_note', 'details')]
+            present = [v for v in sequence if v is not None]
+            if present != sorted(present):
+                out_of_order = True
+        if out_of_order:
+            flag(marker, 'Use overview → hero → checklist and documents (either order) → field note → collapsed details.')
         if rhythm.get('details_open'):
             flag(marker, 'Technical details must start collapsed.')
     if page.startswith('#home') and snapshot.get('home_rhythm') is not None:

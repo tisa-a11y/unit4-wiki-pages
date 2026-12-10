@@ -641,6 +641,8 @@ nav.rail a.sub .k,.docs .k{display:block;font-family:var(--mono);font-size:10.5p
 .docs .k{display:inline}
 .docs{max-width:74ch;margin-top:28px}
 .docs ul{padding-left:18px;display:grid;gap:4px}
+/* Plans listed before the checklist (page.json "plansFirst"): keep the checklist card clear of the last plan row. */
+.docs + .ck{margin-top:22px}
 .menubtn{font:inherit;font-weight:600;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;margin-left:auto}
 .shade{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:29}
 @media (max-width:760px){
@@ -5374,7 +5376,11 @@ function crewRoom(p, srcMd){
     h += keyFactsBlock(p.key);
   }
 
+  // A page with "plansFirst": true in its page.json lists its plans right under the key facts, before the
+  // checklist and photos (the Electrical page's Dec 8 "Guides" position, restored 2026-12-10).
+  const plansFirst = p.plansFirst === true;
   h += roomAreasBlock(p);
+  if (plansFirst) h += docsBlock(p.key);
   h += ckBlock(p.key);
 
   if (p.key==="hvac") {
@@ -5384,7 +5390,7 @@ function crewRoom(p, srcMd){
   }
 
   h += visualsBlock(p.key);
-  h += docsBlock(p.key);
+  if (!plansFirst) h += docsBlock(p.key);
 
   const detail = rest.map(s=>"## "+s.h+"\n"+s.body.join("\n")).join("\n\n");
   if (detail.trim()) {

@@ -134,6 +134,20 @@ class EditorialTests(unittest.TestCase):
         bad = dict(good, hero=7, checklist_count=8, details_open=True)
         self.assertEqual(3, len(audit_blocks(dict(blocks=[block('Verify wall clearance.')], rhythm=bad), '#hvac', 'en', room=True)))
 
+    def test_room_plans_may_come_before_the_checklist(self):
+        good = dict(overview=1, hero=2, checklist=3, documents=4, field_note=5,
+                    details=6, checklist_count=5, details_open=False)
+        audit = lambda r: [x['reason'] for x in audit_blocks(dict(blocks=[block('Verify wall clearance.')], rhythm=r), '#electrical', 'en', room=True)]
+        order_msg = 'Use overview → hero → checklist and documents (either order) → field note → collapsed details.'
+        # Plans first (right under the key facts) and plans after the checklist both pass.
+        self.assertEqual([], audit(dict(good, checklist=4, documents=3)))
+        self.assertEqual([], audit(good))
+        # Plans above the hero, below the field note or below the details still fail, as does a checklist after the field note.
+        self.assertEqual([order_msg], audit(dict(good, documents=1.5)))
+        self.assertEqual([order_msg], audit(dict(good, documents=5.5)))
+        self.assertEqual([order_msg], audit(dict(good, documents=7)))
+        self.assertEqual([order_msg], audit(dict(good, checklist=5.5)))
+
     def test_room_documents_section_follows_current_documents(self):
         good = dict(overview=1, hero=2, checklist=3, documents=4, field_note=5,
                     details=6, checklist_count=5, details_open=False)
