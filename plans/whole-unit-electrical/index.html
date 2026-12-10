@@ -11,12 +11,21 @@
   <link rel="stylesheet" href="../vendor/u4-zoom-pan.css?v=rev013">
   <link rel="stylesheet" href="../bathroom-tile/bathroom-tile-styles.css?v=rev013">
   <link rel="stylesheet" href="../whole-unit-electrical/master-details.css">
+  <style>
+    /* Replaced-plan notice: its own link colour in light and dark themes; compact on phones so the first drawing stays near the top. */
+    #r14-replaced-notice a { color: #7a1a14 !important; }
+    @media (max-width: 480px) {
+      #r14-replaced-notice { font-size: 13px !important; line-height: 1.3 !important; padding: 5px 8px !important; border-width: 2px !important; margin-bottom: 6px !important; }
+    }
+  </style>
 </head>
 <body class="u4-mode-human" data-print-human="1">
   <div id="u4-human-app" class="u4h-app">
     <header id="u4hTopbar" class="u4h-topbar"></header>
     <main class="u4h-main">
-      <div id="u4hHoldStrip" class="u4h-hold-strip" role="status"></div>
+      <div id="r14-replaced-notice" role="alert" style="margin:0 0 10px;padding:10px 12px;border:3px solid #b3261e;border-radius:6px;background:#fff4f2;color:#3b0d0a;font:600 13pt/1.35 system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact"><strong>Replaced: do not use.</strong> Breaker numbers retired. Use Kitchen Electrical R14, Part 1: <a href="../kitchen-electrical/packets/g-1-en.pdf">Guided</a> · <a href="../kitchen-electrical/packets/k-1-en.pdf">Builder</a></div>
+      <!-- Replaced plan: its hold bar printed the retired Dec 7 holds; the red notice above is the only bar shown. -->
+      <div id="u4hHoldStrip" class="u4h-hold-strip" role="status" style="display:none"></div>
       <details id="u4PlanFacts" class="u4-plan-facts"></details>
       <div id="u4hBody"></div>
     </main>
@@ -27,5 +36,25 @@
   <script src="../vendor/u4-pin-dragger.js?v=rev013"></script>
   <script src="../whole-unit-electrical/master-details.js"></script>
   <script src="./whole-unit-elec-guide.js?v=20261204-entry"></script>
+  <script>
+  /* Replaced-plan notice in the page's language. The guide sets <html lang> on every render. */
+  (function () {
+    var N = {
+      en: ["Replaced: do not use.", "Breaker numbers retired. Use Kitchen Electrical R14, Part 1:", "Guided", "g-1-en", "Builder", "k-1-en"],
+      es: ["Reemplazado, no lo use.", "Pastillas renumeradas: eléctrico de cocina R14, Parte 1:", "Guiado", "g-1-es", "De obra", "k-1-es"],
+      ru: ["Не использовать:", "номера устарели. Электроплан кухни R14, часть 1:", "Пошаговый", "g-1-en", "Рабочий", "k-1-en"]
+    };
+    var el = document.getElementById("r14-replaced-notice");
+    if (!el) return;
+    function paint() {
+      var l = String(document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
+      var n = N[l] || N.en;
+      var a = function (f, t) { return '<a href="../kitchen-electrical/packets/' + f + '.pdf">' + t + '</a>'; };
+      el.innerHTML = "<strong>" + n[0] + "</strong> " + n[1] + " " + a(n[3], n[2]) + " · " + a(n[5], n[4]);
+    }
+    paint();
+    if (window.MutationObserver) new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  })();
+  </script>
 </body>
 </html>

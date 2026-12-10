@@ -1,10 +1,12 @@
 {
   "items": [
     {
-      "img": "./wiki-images/2026-11-29_U4_electrical-master-E01_EN.png",
-      "imgEs": "./wiki-images/2026-11-29_U4_electrical-master-E01_ES.png",
-      "en": "Whole-unit electrical layout. See E-02A for cable entry, E-04A for outlets in the trim band and E-06A for the planned attic branches.",
-      "es": "Distribución eléctrica de la unidad. Ver E-02A para entradas de cables, E-04A para contactos en la franja de moldura y E-06A para ramales previstos en el ático.",
+      "img": "./wiki-images/2026-12-09_U4_dining-subpanel-breaker-list_EN.svg",
+      "imgEs": "./wiki-images/2026-12-09_U4_dining-subpanel-breaker-list_ES.svg",
+      "imgRu": "./wiki-images/2026-12-09_U4_dining-subpanel-breaker-list_RU.svg",
+      "en": "Dining Subpanel, breakers 1 to 20, by stage. Where each cable leaves the panel: Kitchen Electrical R14, Part 1.",
+      "es": "Subtablero del comedor, pastillas 1 a 20, por etapa. Por dónde sale cada cable: eléctrico de cocina R14, Parte 1.",
+      "ru": "Щиток столовой, автоматы 1–20, по этапам. Где выходит каждый кабель: электроплан кухни R14, часть 1.",
       "uncropped": true
     }
   ]

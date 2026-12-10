@@ -2,37 +2,44 @@
 
 <div class="u4-plan-launch-grid">
   <a class="u4-plan-launch-card is-primary" href="#doc:2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_ES">
-    <span class="u4-plan-launch-kicker">1. Gabinete y Tabla de 20 Espacios</span>
+    <span class="u4-plan-launch-kicker">1. Gabinete y tabla de 20 espacios</span>
     <strong class="u4-plan-launch-title">Subtablero del comedor: eléctrico de cocina R14, Parte 1</strong>
-    <span class="u4-plan-launch-desc">Pastillas 1 a 20 en orden, por dónde sale cada cable del tablero, la Etapa 2 y los dos tubos de reserva (PDF para imprimir).</span>
+    <span class="u4-plan-launch-desc">Pastillas 1 a 20 en orden, por dónde sale cada cable del subtablero, la Etapa 2 y los tubos vacíos (PDF para imprimir).</span>
     <span class="u4-plan-launch-cta">Abrir Subtablero del comedor &rarr;</span>
   </a>
-  <a class="u4-plan-launch-card" href="#plan:kitchen-electrical">
+  <a class="u4-plan-launch-card" href="#doc:2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_ES">
     <span class="u4-plan-launch-kicker">2. Eléctrico de cocina R14 &middot; Circuitos 1 a 8</span>
-    <strong class="u4-plan-launch-title">Plan eléctrico de cocina R14 (parte por parte)</strong>
-    <span class="u4-plan-launch-desc">Parte 0 inicio, Parte 1 subtablero del comedor, luego los muros del refrigerador, sur y estufa; Plan guiado, Plan de obra y paquetes.</span>
-    <span class="u4-plan-launch-cta">Abrir Plan Eléctrico de Cocina &rarr;</span>
+    <strong class="u4-plan-launch-title">Plan guiado eléctrico de cocina R14 (parte por parte)</strong>
+    <span class="u4-plan-launch-desc">Parte 0 inicio, Parte 1 subtablero del comedor, luego el muro del refrigerador, el de la tarja, el de la estufa y las luces. El Plan de obra está en la página de la cocina.</span>
+    <span class="u4-plan-launch-cta">Abrir Plan guiado de cocina &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:bathroom-electrical">
-    <span class="u4-plan-launch-kicker">3. Guía de Baño &middot; Circuito #13</span>
-    <strong class="u4-plan-launch-title">Plan Eléctrico del Baño (100% Amarillo 12/2)</strong>
-    <span class="u4-plan-launch-desc">Guía propia del Baño: caja JB-BATH en ático (4 cables 12/2), BFAN en V1 LOAD, apagador BSW en mocheta Este y ramal T1.</span>
-    <span class="u4-plan-launch-cta">Abrir Plan Eléctrico del Baño &rarr;</span>
+    <span class="u4-plan-launch-kicker">3. Baño &middot; Circuito 13</span>
+    <strong class="u4-plan-launch-title">Plan eléctrico del baño (todo amarillo 12/2)</strong>
+    <span class="u4-plan-launch-desc">El circuito 13 alimenta solo el baño: extractor, luces, apagadores y contactos GFCI. El contacto del pasillo ahora va en el circuito 12.</span>
+    <span class="u4-plan-launch-cta">Abrir Plan eléctrico del baño &rarr;</span>
   </a>
 </div>
 
 ## Concepto
-Esquema híbrido Opción 2 centrado en el Subtablero del Comedor de 20 espacios (14 circuitos + 6 reservas; la única tabla del tablero es la hoja E-02A), con guías independientes para cada cuarto.
+Un subtablero del comedor de 20 espacios alimenta toda la unidad; su tabla está en el eléctrico de cocina R14, Parte 1. Los circuitos del tablero viejo se retiran, menos la luz del clóset de lavandería y el cableado actual de la alarma de humo.
 
-Los circuitos del tablero viejo se retiran excepto la luz del clóset de lavandería, en su circuito actual. Cero interruptores para alarma de humo o bajo voltaje en el Subtablero (espacio #12 de reserva; detector con batería de 10 años [RUL-20261207-09, -18]).
+## Subtablero del comedor (1–20) y circuitos por cuarto
+- **Subtablero y espacio libre:** Eaton BRP20L125G (125A, 20 espacios) en el muro Cocina Este / Comedor Oeste. Va a 84" al norte de la esquina SO, centrado a 65" AFF, y abre hacia el comedor. Deje libres 30" × 36" × 78" al frente.
+- **Zona sin tornillos, lado de la cocina:** de 13" a 27-1/2" al norte de la esquina SE, de 53" a 77" AFF, detrás del subtablero. Ponga placas de acero de 1/16" en los barrotes arriba de esa zona.
+- **Cocina, circuitos 1 a 8 (Etapa 1):** 1 cubierta #1, la cubierta este. 2 cubierta #2, las cubiertas sur y oeste, dividido en el subtablero en cable A (muro de la tarja) y cable B (muro de la estufa). 3 refrigerador. 4 lavavajillas. 5 triturador. 6 estufa de gas, con su contacto dentro del gabinete bajo derecho. 7 campana. 8 luces (la cocina ahora; los demás cuartos se unen después en la caja de luces del ático).
+- **Cable y cajas:** en la cocina, amarillo 12/2 en 1 a 4, blanco 14/2 en 5 a 8. Las cajas de contactos y apagadores en muro son de plástico para obra nueva. Toda caja de conexiones del ático es metálica. Cada contacto de cubierta es su propio contacto GFCI, solo en LINE, en posición horizontal.
+- **Contratista de calefacción, 9 y 10:** el 9 es el calefactor del ático; el contratista de calefacción lo tiende y lo conecta. El 10 es el contacto de servicio del ático; quién lo cablea sigue abierto.
+- **Cuartos, 11 a 14 (Etapa 2):** 11 sala (3 contactos) y recámara (3). 12 comedor (3, ninguno en el muro del subtablero) y el contacto del pasillo, que se pasa al muro del pasillo frente al baño. 13 solo el baño. 14 contacto del clóset de lavandería, a 18" AFF al fondo.
+- **Etapa 2 ahora:** el Romex va de los contactos de los cuartos hasta sus propias cajas metálicas de techo en el ático: JB-COMMON (11 y 12), JB-BATH (13), JB-LAUNDRY (14). Ahí se tapan los cables. Nada se conecta al subtablero.
+- **Etapa 2 después:** el 11 a 14 van juntos con cable THHN por un solo tubo, del subtablero a una caja del ático, y ahí se unen al Romex de los cuartos.
+- **Tubos:** cuatro tubos EMT de 1" suben del subtablero al ático. Uno lleva después el 11 a 14. Los otros tres quedan totalmente vacíos para cables futuros más gruesos, como la estufa futura. El acomodo exacto sigue abierto: depende del mapa de agujeros del subtablero.
+- **Reservas:** las pastillas 15 a 20, seis juntas abajo.
+- **Alarmas de humo:** el subtablero del comedor no lleva pastilla para alarma de humo ni para bajo voltaje. Una alarma se queda en el cableado actual (unidad con batería de 10 años); otra es de pilas.
+- **Parte de arriba del subtablero:** solo el Romex de la cocina sube, por la orilla norte junto al barrote: 2 cable B, 6, 7 y luego 8. La orilla sur solo lleva el 9 y el 10, del contratista de calefacción.
 
-## Subtablero (#1–#20) y Directorio por Cuarto
-- **Subtablero y Espacio Libre:** Eaton BRP20L125G (125A, 20 espacios) en el muro Cocina Este / Comedor Oeste (84" N de SO, eje 65" AFF), abriendo al Comedor. Mantener 30" × 36" × 78" libres al frente y cero tornillos en el respaldo de Cocina (13"–27-1/2" N, 53"–121-1/2" AFF c/ placas 1/16").
-- **Cocina (circuitos 1 a 8, eléctrico de cocina R14):** 1 cubierta este (Este 1, Este 2); 2 refrigerador; 3 cubiertas del muro sur y de la estufa, dividido en el subtablero (cable A al sur, cable B arriba con 6 y 7); 4 lavavajillas; 5 triturador; 6 estufa; 7 campana; 8 luces de cocina. Amarillo 12/2 en 1 a 4, blanco 14/2 en 5 a 8. Detalle completo: el Plan guiado eléctrico de cocina R14.
-- **Contactos de los cuartos (#10 y #17), 0 contactos en muro del Subtablero y reservas:** #10 alimenta los ocho contactos nuevos de recámara, pasillo y sala (B1–B5, H1, L2, L5). #17 alimenta los contactos nuevos del comedor (D2, D3; cero contactos en el muro Oeste del Subtablero [RUL-20261207-15]). Realimentación de los existentes L1, L3, L4 y D1, D4: ABIERTO, se recomienda en #10 y #17; aún no aceptado. Dos circuitos: aceptado por la dueña, 2026-12-06 [RUL-20261206-21]. Cero interruptores de humo o bajo voltaje [RUL-20261207-18]. Reservas: #3, #11, #12, #18, #19, #20. Las alturas de los contactos están en las hojas de cada cuarto.
-- **Baño (#13), Lavandería (#14), Ático (#15–#16 + Listones 1×2) y Reservas (#3, #11, #12, #18–#20):** #13 Baño usa 100% Amarillo 12/2 vía JB-BATH (BFAN en V1 LOAD, BSW en mocheta Este con 1 = luz techo y 2 = arbotantes, T1 solo LINE); #14 Lavandería: contacto de la WashTower fijado a 18" AFF hasta el fondo del clóset [RUL-20261207-08]; #15–#16 Ático (NEXT HVAC); fijar listones de madera 1×2 sobre vigas junto a cables expuestos en ático (altura igual o mayor al cable, cero tornillos al techo).
-
-## Pausas Activas Obligatorias
-- **Pausa de contactos de los cuartos:** Colocar solo cajas para #10 y #17; no tender cable antes de la inspección. Dueña, 2026-12-06 16:30 PT [RUL-20261206-22]: el Romex de los diez contactos nuevos se tiende a la caja de conexiones ya, sin conectar. Sin empalmes en esa caja, nada conectado al interruptor, puntas tapadas y rotuladas. Contactos nuevos en muros cerrados: Romex guiado a cajas de remodelación de 20 pulg³ o más, sin tubo vacío [RUL-20261206-21]. Tubos de reserva al Subtablero del Comedor: más de uno (dueña, [RUL-20261206-22]); ABIERTO: se recomiendan dos EMT de 1-1/4 pulg., según el electricista; aún no aceptado. Nada de tubo corrugado (ENT) en un muro ni en el ático.
-- **Pausa Muescas Subtablero:** Alimentador fijo en 80A (#4 AWG Cu en EMT 1"); pausar muescas laterales y cierre de muro hasta confirmar interruptor principal.
-- **Pausa Escotilla Puerta 4 y Fotos Abiertas:** No cortar escotilla antes del trazo con NEXT, verificar subpiso (+3/4") y, si puedes, fotografiar cada muro abierto con cinta métrica.
+## Pausas activas antes de fijar o jalar cable
+- **La Etapa 2 se queda en el ático:** el Romex de los cuartos para 11 a 14 termina tapado en su caja del ático. No conecte nada al subtablero; eso va después.
+- **Pausa de la entrada lateral del subtablero:** el alimentador es de 80A (#4 AWG de cobre en tubo EMT de 1"). No corte muescas laterales ni cierre el muro hasta tener el servicio de PG&E y los datos de la pastilla principal. Nunca saque un cable por atrás del subtablero.
+- **Pausa de la escotilla de la Puerta 4:** solo marque la escotilla; todavía no corte el plafón del descanso. Primero revise el espacio entre vigas, los obstáculos y la ruta.
+- **Cables del ático y fotos:** atornille listones de madera de 1×2 a las vigas junto a los cables expuestos del ático, a 6 pies o menos de la escotilla; ningún tornillo al techo. Si puede, tome foto de cada muro abierto con la cinta a la vista.
