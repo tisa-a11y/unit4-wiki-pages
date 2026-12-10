@@ -60,7 +60,8 @@
     "noteEs": "Guía enfocada de carpintería y corte de 18 tiras para lambrín de 43\".",
     "noteRu": "Столярный план и карта раскроя 18 реек панелей 43\".",
     "docEn": "2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_EN",
-    "docEs": "2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_ES"
+    "docEs": "2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_ES",
+    "inMenu": false
   },
   {
     "key": "bathroom-electrical-plan-r4",
@@ -75,7 +76,8 @@
     "noteEs": "PDF imprimible Circuito #13: JB-BATH, BFAN en V1 LOAD, apagador BSW sin atenuador, cajas octagonales 4\"×1-1/2\" y ramal T1.",
     "noteRu": "Схема линии #13 ванной (100% жёлтый 12/2 и клеммы Wago 221).",
     "docEn": "2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_EN",
-    "docEs": "2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_ES"
+    "docEs": "2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_ES",
+    "inMenu": false
   },
   {
     "key": "bathroom-tile-plan-r4",
@@ -90,7 +92,8 @@
     "noteEs": "Guía enfocada de boquilla de piso, cortes de 2 placas 24\"×48\" y azulejo 3×6 Ice White.",
     "noteRu": "Схема затирки пола, раскроя плит 24\"×48\" для ниш и укладки плитки 3×6.",
     "docEn": "2026-11-29_U4_Bathroom_Tile-Plan_RevR4_EN",
-    "docEs": "2026-11-29_U4_Bathroom_Tile-Plan_RevR4_ES"
+    "docEs": "2026-11-29_U4_Bathroom_Tile-Plan_RevR4_ES",
+    "inMenu": false
   },
   {
     "key": "kitchen-walkin-electrical-playbook-r9",
@@ -119,7 +122,8 @@
       "kitchen electrical",
       "electrical drawings",
       "planos electricos"
-    ]
+    ],
+    "inMenu": false
   },
   {
     "key": "dining-subpanel-plan-r9",
@@ -143,7 +147,8 @@
       "subpanel interactive",
       "subtablero",
       "щиток столовой"
-    ]
+    ],
+    "inMenu": false
   },
   {
     "key": "kitchen-west-range-hood-plan-r4",
@@ -164,7 +169,8 @@
       "range wall",
       "west wall plan",
       "muro de la estufa"
-    ]
+    ],
+    "inMenu": false
   },
   {
     "key": "kitchen-floor-cabinet-plan-r4",
@@ -185,7 +191,8 @@
       "kitchen-floor-plan print",
       "kitchen master plan",
       "plan de cocina"
-    ]
+    ],
+    "inMenu": false
   },
   {
     "key": "attic-hatch-walkway-plan-r6",
@@ -210,7 +217,8 @@
       "attic opening",
       "attic plan",
       "abertura del atico"
-    ]
+    ],
+    "inMenu": false
   },
   {
     "key": "hvac-furnace-duct-plan-r5",
@@ -229,7 +237,8 @@
     "docEs": "2026-11-30_U4_HVAC_Furnace-and-Duct-Plan_RevR5_ES",
     "aliases": [
       "hvac-layout print"
-    ]
+    ],
+    "inMenu": false
   },
   {
     "key": "laundry-murphy-door-plan-r3",
@@ -252,7 +261,8 @@
       "bookcase door",
       "puerta librero",
       "puerta murphy"
-    ]
+    ],
+    "inMenu": false
   },
   {
     "key": "interactive-bathroom-measurements",
@@ -284,7 +294,8 @@
     ],
     "titleRu": "Интерактивный план стены плиты и вытяжки",
     "noteRu": "Живое изменение размеров, отметки на схеме и скачивание актуального PDF.",
-    "docRu": "2026-11-20_Kitchen-Vent-Hood-Wall-Interactive_RU"
+    "docRu": "2026-11-20_Kitchen-Vent-Hood-Wall-Interactive_RU",
+    "inMenu": false
   },
   {
     "key": "interactive-kitchen-floor-plan",
@@ -305,7 +316,8 @@
     ],
     "titleRu": "Интерактивный план всей кухни и спецификация шкафов",
     "noteRu": "Все 4 стены в связке, проверка прохода 6\" и 12\", ведомость тумб.",
-    "docRu": "2026-11-20_Kitchen-Floor-Plan-Interactive_RU"
+    "docRu": "2026-11-20_Kitchen-Floor-Plan-Interactive_RU",
+    "inMenu": false
   },
   {
     "key": "interactive-attic-hatch-plan",
@@ -325,7 +337,8 @@
     ],
     "titleRu": "Интерактивный план постоянного чердачного люка",
     "noteRu": "Проём 24\"×36\", направление балок, высота 66\" и расчёт настила.",
-    "docRu": "2026-11-20_Attic-Hatch-Interactive_RU"
+    "docRu": "2026-11-20_Attic-Hatch-Interactive_RU",
+    "inMenu": false
   },
   {
     "key": "interactive-hvac-layout",
@@ -346,7 +359,8 @@
     ],
     "titleRu": "Интерактивный план чердачной печи и воздуховодов",
     "noteRu": "Схема к обходу 24 нояб.: печь, площадка 30\"×30\", воздуховоды и GFCI.",
-    "docRu": "2026-11-20_HVAC-Layout-Interactive_RU"
+    "docRu": "2026-11-20_HVAC-Layout-Interactive_RU",
+    "inMenu": false
   },
   {
     "key": "interactive-murphy-door-plan",
@@ -366,39 +380,8 @@
     ],
     "titleRu": "Интерактивный план потайной двери-стеллажа Murphy",
     "noteRu": "Замер проёма по 9 точкам, поворот 90° в коридор и решётки вентиляции.",
-    "docRu": "2026-11-20_Murphy-Door-Interactive_RU"
-  },
-  {
-    "key": "interactive-kitchen-electrical",
-    "room": "kitchen",
-    "titleEn": "REPLACED by Kitchen Electrical R14, do not use — Kitchen Electrical Walk-In Play-by-Play (Rev R9)",
-    "titleEs": "REEMPLAZADO por el eléctrico de cocina R14, no usar — Guía Eléctrica Paso a Paso de Cocina (Rev R9)",
-    "noteEn": "Old R9 walk-in guide. Use the Kitchen Electrical Guided Plan R14.",
-    "noteEs": "Guía R9 antigua. Use el Plan guiado eléctrico de cocina R14.",
-    "docEn": "2026-11-20_Kitchen-Electrical-Interactive_EN",
-    "docEs": "2026-11-20_Kitchen-Electrical-Interactive_ES",
-    "aliases": [],
-    "titleRu": "ЗАМЕНЕНО электропланом кухни R14 — Пошаговый план электрики кухни (Ред. R9)",
-    "noteRu": "Старое руководство R9. Используйте пошаговый электроплан кухни R14.",
-    "docRu": "2026-11-20_Kitchen-Electrical-Interactive_RU",
-    "inMenu": false,
-    "history": true
-  },
-  {
-    "key": "interactive-whole-unit-electrical",
-    "room": "electrical",
-    "titleEn": "Subpanel Plan (Eaton BRP20L125G · 20-Space Breaker Schedule & Panel Box)",
-    "titleEs": "Plan del Subtablero (Eaton BRP20L125G · 20 Espacios)",
-    "noteEn": "Clickable circuit filter (#1–#16 + Existing Panel), all 6 room elevations with +t toggle, and 20-space Eaton Subpanel schedule.",
-    "noteEs": "Filtro interactivo de circuitos (#1–#16 + Tablero Existente), 6 grupos de elevaciones con +t y Subtablero Eaton.",
-    "docEn": "./plans/whole-unit-electrical/index.html",
-    "docEs": "./plans/whole-unit-electrical/index.html?lang=es",
-    "aliases": [],
-    "titleRu": "План Щитка столовой (Eaton BRP20L125G · 20 мест)",
-    "noteRu": "Интерактивный фильтр линий (#1–#16 + старый щит), развёртки 6 комнат с +t и Щиток столовой Eaton.",
-    "docRu": "./plans/whole-unit-electrical/index.html?lang=ru",
-    "inMenu": false,
-    "history": true
+    "docRu": "2026-11-20_Murphy-Door-Interactive_RU",
+    "inMenu": false
   },
   {
     "key": "whole-unit-electrical-master-r9",
@@ -426,84 +409,8 @@
       "official whole unit electrical r5",
       "модуль 2 электрика",
       "whole-unit electrical"
-    ]
-  },
-  {
-    "key": "hvac-layout-printable-current",
-    "room": "hvac",
-    "titleEn": "Attic furnace and ducts layout — print",
-    "titleEs": "Plano de calefacción y ductos en ático — imprimir",
-    "noteEn": "Nov 22 revision. Field verification holds remain.",
-    "noteEs": "Revisión del 22 de nov. Siguen las verificaciones pendientes en obra.",
-    "docEn": "2026-11-22_U4_hvac_layout_R3_EN",
-    "docEs": "2026-11-22_U4_hvac_layout_R3_ES",
-    "aliases": [],
-    "titleRu": "План чердачной печи и воздуховодов — для печати",
-    "noteRu": "Редакция R4 от 24 нояб. Полевые проверки остаются в силе.",
-    "inMenu": false,
-    "history": true
-  },
-  {
-    "key": "attic-hatch-printable-current",
-    "room": "attic-access",
-    "titleEn": "Permanent attic hatch plan — print",
-    "titleEs": "Plano de escotilla permanente del ático — imprimir",
-    "noteEn": "Nov 22 revision. Field verification holds remain.",
-    "noteEs": "Revisión del 22 de nov. Siguen las verificaciones pendientes en obra.",
-    "docEn": "2026-11-22_U4_attic_hatch_R3_EN",
-    "docEs": "2026-11-22_U4_attic_hatch_R3_ES",
-    "aliases": [],
-    "titleRu": "План постоянного чердачного люка — для печати",
-    "noteRu": "Редакция R4 от 24 нояб. Полевые проверки остаются в силе.",
-    "inMenu": false,
-    "history": true
-  },
-  {
-    "key": "kitchen-electrical-printable-current",
-    "room": "electrical",
-    "titleEn": "Official Electrical Plans — Module 1: Kitchen (Rev R5)",
-    "titleEs": "Planos Eléctricos Oficiales — Módulo 1: Cocina (Rev R5)",
-    "noteEn": "6 landscape sheets (E-00A to E-14): Panel #1–#20, 1:1 floor plan & all 4 walls.",
-    "noteEs": "6 hojas horizontales (E-00A a E-14): Panel #1–#20, planta 1:1 y los 4 muros.",
-    "docEn": "1Emm8uxfmx1TNmCpM6mAkHwOSThP7aZDK",
-    "docEs": "1ZTNM8SjfP-j6CP1y7fG6bN1aN3ua0Tpx",
-    "aliases": [],
-    "titleRu": "Официальные электросхемы — Модуль 1: Кухня (Rev R5)",
-    "noteRu": "6 альбомных листов (E-00A – E-14): щиток #1–#20, план 1:1 и все 4 стены.",
-    "docRu": "2026-11-23_U4_Module1_Kitchen-Electrical_R5_RU",
-    "history": true,
+    ],
     "inMenu": false
-  },
-  {
-    "key": "whole-unit-electrical-printable-current",
-    "room": "electrical",
-    "titleEn": "Official Electrical Plans — Module 2: Whole-Unit Segments (Rev R5)",
-    "titleEs": "Planos Eléctricos Oficiales — Módulo 2: Segmentos de la Unidad (Rev R5)",
-    "noteEn": "7 landscape sheets (E-00A to E-25): Living/Dining, Bath, Laundry, Bed/Hall, Attic & Smoke/CO.",
-    "noteEs": "7 hojas horizontales (E-00A a E-25): Sala/Comedor, Baño, Lavandería, Recámara/Pasillo, Ático y Humo/CO.",
-    "docEn": "10_htwyB2y2TxyG7GW0LkpDwUm92Eo1pY",
-    "docEs": "1FO9ANRX9COVSgNkN15_ibeJdoGa35pqK",
-    "aliases": [],
-    "titleRu": "Официальные электросхемы — Модуль 2: Вся квартира (Rev R5)",
-    "noteRu": "7 альбомных листов (E-00A – E-25): комнаты, ванная, прачечная, чердак и дым/CO.",
-    "docRu": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_RU",
-    "history": true,
-    "inMenu": false
-  },
-  {
-    "key": "kitchen-floor-plan-printable-current",
-    "room": "kitchen",
-    "titleEn": "Kitchen floor plan and cabinet schedule — print",
-    "titleEs": "Plano de cocina y lista de gabinetes — imprimir",
-    "noteEn": "Nov 22 revision. Field verification holds remain.",
-    "noteEs": "Revisión del 22 de nov. Siguen las verificaciones pendientes en obra.",
-    "docEn": "2026-11-22_U4_kitchen_floor-plan_R2_EN",
-    "docEs": "2026-11-22_U4_kitchen_floor-plan_R2_ES",
-    "aliases": [],
-    "titleRu": "План кухни и спецификация шкафов — для печати",
-    "noteRu": "Редакция от 22 нояб. Полевые проверки остаются в силе.",
-    "inMenu": false,
-    "history": true
   },
   {
     "key": "hood-test-hang",
@@ -525,7 +432,8 @@
       "примерка вытяжки"
     ],
     "titleRu": "Примерка вытяжки: обзор и проверки на месте",
-    "noteRu": "Лист 1 из 4: объём работ и действующие паузы."
+    "noteRu": "Лист 1 из 4: объём работ и действующие паузы.",
+    "inMenu": false
   },
   {
     "key": "hood-wall-blocking",
@@ -543,7 +451,8 @@
       "закладные вытяжки"
     ],
     "titleRu": "Примерка вытяжки: деревянные закладные стены",
-    "noteRu": "Лист 2 из 4: оба пояса деревянных закладных."
+    "noteRu": "Лист 2 из 4: оба пояса деревянных закладных.",
+    "inMenu": false
   },
   {
     "key": "hood-vent-duct",
@@ -561,7 +470,8 @@
       "воздуховод вытяжки"
     ],
     "titleRu": "Примерка вытяжки: вентиляция и жёсткий воздуховод",
-    "noteRu": "Лист 3 из 4: жёсткая труба 6 дюймов и проход у потолка."
+    "noteRu": "Лист 3 из 4: жёсткая труба 6 дюймов и проход у потолка.",
+    "inMenu": false
   },
   {
     "key": "hood-dry-hang-wiring",
@@ -580,153 +490,8 @@
       "питание вытяжки"
     ],
     "titleRu": "Примерка вытяжки: навеска, питание и фото",
-    "noteRu": "Лист 4 из 4: высота примерки, линия питания и 5 контрольных фото."
-  },
-  {
-    "key": "range-wall-plan",
-    "room": "kitchen-oven-range",
-    "titleEn": "Range wall plan",
-    "titleEs": "Plan del muro de la estufa",
-    "noteEn": "Full West wall drawings.",
-    "noteEs": "Planos completos del muro Oeste.",
-    "docEn": "1-aotDnDzAM9u5-qnHP4gSOi2UmVQJmaS",
-    "docEs": "1ANxZ-9tJpXd0s_3Zz1PJ0jQgpOAKXvHS",
-    "aliases": [],
-    "titleRu": "План стены плиты",
-    "noteRu": "Полный комплект чертежей западной стены.",
-    "inMenu": false,
-    "history": true
-  },
-  {
-    "key": "kitchen-plan",
-    "room": "kitchen",
-    "titleEn": "Kitchen plan",
-    "titleEs": "Plan de la cocina",
-    "noteEn": "Whole-kitchen layout.",
-    "noteEs": "Distribución de toda la cocina.",
-    "docEn": "1MtSmNvzrQnAP5mfQuA3w_1wGYD2sUMAJ",
-    "docEs": "17quaLGnDuRcQyO1bmY8wzYKcyIleNA-L",
-    "aliases": [],
-    "inMenu": false,
-    "titleRu": "Общий план кухни",
-    "noteRu": "Планировка всей кухни.",
-    "history": true
-  },
-  {
-    "key": "kitchen-electrical-drawings",
-    "room": "kitchen-sink-north",
-    "titleEn": "Kitchen electrical drawings",
-    "titleEs": "Planos eléctricos de la cocina",
-    "noteEn": "Outlets, switches, circuits.",
-    "noteEs": "Contactos, apagadores, circuitos.",
-    "docEn": "10D_YpGKMtzfC6yF6HBBVdLVfKFKu6JTG",
-    "docEs": "1_fBtZtmTohFwIO4CdC7HeKvZGp8OnUOL",
-    "aliases": [],
-    "titleRu": "Электрочертежи кухни",
-    "noteRu": "Розетки, выключатели, кабельные линии.",
-    "inMenu": false,
-    "history": true
-  },
-  {
-    "key": "panel-wall-framing",
-    "room": "electrical",
-    "titleEn": "Panel wall framing",
-    "titleEs": "Bastidor del muro del tablero",
-    "noteEn": "Framing the old doorway for the panel (Subpanel).",
-    "noteEs": "Bastidor de la puerta antigua para el tablero (Subpanel).",
-    "docEn": "17_Qe5LTY6OOIiv4-KeQnA79FIm_M2yjO",
-    "docEs": "1GsVm7VrFU897ax3yAxypfW5lowapbZKB",
-    "aliases": [],
-    "titleRu": "Каркас стены электрощитка",
-    "noteRu": "Зашивка старого проёма под щиток (Subpanel).",
-    "inMenu": false,
-    "history": true
-  },
-  {
-    "key": "bathroom-plan",
-    "room": "bathroom",
-    "titleEn": "Bathroom plan",
-    "titleEs": "Plan del baño",
-    "noteEn": "Earlier bathroom working plan reference.",
-    "noteEs": "Referencia anterior del plan de trabajo del baño.",
-    "docEn": "1taIg19r1lPEztEDybHcrDh_H702WusVy",
-    "docEs": "1NY9eaXvYK_oICJBK8FrMnkw5iCx5lVuQ",
-    "aliases": [
-      "bath plan",
-      "plan del bano",
-      "план ванной"
-    ],
-    "titleRu": "План ванной комнаты",
-    "noteRu": "Предыдущий рабочий план ванной комнаты (справочно).",
-    "inMenu": false,
-    "history": true
-  },
-  {
-    "key": "bathroom-blocking",
-    "room": "bathroom",
-    "titleEn": "Bathroom blocking",
-    "titleEs": "Refuerzos del baño",
-    "noteEn": "Where the wood backing goes.",
-    "noteEs": "Dónde van los refuerzos de madera.",
-    "docEn": "1Tgb82HNVsMrTEe-W3OXmvuVHm4EL1JpO",
-    "docEs": "1mAC3K0dQZUO9heLN9ac8YYR0Yl-2bE22",
-    "aliases": [
-      "blocking",
-      "refuerzos del bano"
-    ],
-    "inMenu": false,
-    "titleRu": "Закладные в ванной",
-    "noteRu": "Расположение деревянных закладных под аксессуары.",
-    "history": true
-  },
-  {
-    "key": "attic-hatch-guide",
-    "room": "attic-access",
-    "titleEn": "Earlier attic hatch guide (reference)",
-    "titleEs": "Guía anterior de la escotilla (referencia)",
-    "noteEn": "Current location and work holds are in Attic Access.",
-    "noteEs": "La ubicación y las pausas vigentes están en Acceso al ático.",
-    "docEn": "2026-11-19_Attic-hatch-practical-guide_R5_EN",
-    "docEs": "2026-11-19_Attic-hatch-practical-guide_R5_ES",
-    "aliases": [],
-    "inMenu": false,
-    "titleRu": "Прежняя инструкция по чердачному люку (справочно)",
-    "noteRu": "Актуальное место и паузы указаны в разделе «Люк на чердак».",
-    "history": true
-  },
-  {
-    "key": "attic-opening-plan",
-    "room": "attic-access",
-    "titleEn": "Attic opening plan and checklist",
-    "titleEs": "Plan y lista de la abertura del ático",
-    "noteEn": "Step-by-step, both languages.",
-    "noteEs": "Paso a paso, en los dos idiomas.",
-    "docEn": "2026-11-19_Attic-Opening-Plan-Interactive",
-    "docEs": "2026-11-19_Attic-Opening-Plan-Interactive",
-    "aliases": [],
-    "titleRu": "План и чек-лист проёма на чердак",
-    "noteRu": "Пошаговая схема.",
-    "inMenu": false,
-    "history": true
-  },
-  {
-    "key": "bedroom-trim-packet",
-    "room": "bedroom",
-    "titleEn": "Bedroom trim packet",
-    "titleEs": "Paquete de molduras de la recámara",
-    "noteEn": "Wall-by-wall moulding layout.",
-    "noteEs": "Trazo de molduras muro por muro.",
-    "docEn": "1jiGfPGxC122ZaippBSkCe4UBWUnMgJmQ",
-    "docEs": "1WTPBOcSCPfVmSmrbXUWiCw29XUT49XYU",
-    "aliases": [
-      "bedroom packet",
-      "trim packet",
-      "molduras de la recamara"
-    ],
-    "inMenu": false,
-    "titleRu": "Пакет раскладки молдингов спальни",
-    "noteRu": "Постенные развёртки настенных рамок.",
-    "history": true
+    "noteRu": "Лист 4 из 4: высота примерки, линия питания и 5 контрольных фото.",
+    "inMenu": false
   },
   {
     "key": "bedroom-trim-method",
@@ -740,45 +505,14 @@
     "aliases": [
       "tape fit",
       "tape-fit",
-      "metodo con cinta"
+      "metodo con cinta",
+      "bedroom packet",
+      "trim packet",
+      "molduras de la recamara"
     ],
     "titleRu": "Молдинги спальни: метод примерки малярной лентой",
-    "noteRu": "Как размечать рамки на стенах с помощью ленты."
-  },
-  {
-    "key": "bookcase-door-drawings",
-    "room": "laundry",
-    "titleEn": "Bookcase door drawings",
-    "titleEs": "Planos de la puerta librero",
-    "noteEn": "The hidden laundry door.",
-    "noteEs": "La puerta oculta de la lavandería.",
-    "docEn": "1fMS5FN0zmR0LcoTj8x7GJf7B335iJXcn",
-    "docEs": "1RyQo3l4hc0yTdMbgdO01IdbA7e3JJ8J7",
-    "aliases": [],
-    "titleRu": "Чертежи потайной двери-стеллажа",
-    "noteRu": "Скрытая дверь в нишу прачечной.",
-    "inMenu": false,
-    "history": true
-  },
-  {
-    "key": "walls-trim-outlets",
-    "room": "paint-floors",
-    "titleEn": "Historical (Nov 2 R1, superseded — do not use): Earlier walls, trim and outlets draft",
-    "titleEs": "Histórico (2 nov R1, reemplazado — no usar): Borrador anterior de muros, molduras y contactos",
-    "noteEn": "Whole unit.",
-    "noteEs": "Toda la unidad.",
-    "docEn": "1j_ol20Uk3Tbp_gCbxcynK-AVLZ2dEMoO",
-    "docEs": "2026-11-02_U4_Unidad_Muros-Molduras-Contactos_R1_ES",
-    "aliases": [
-      "walls plan",
-      "trim plan",
-      "whole unit plan",
-      "muros y molduras"
-    ],
-    "inMenu": false,
-    "titleRu": "Архив (2 нояб. R1, устарело — не использовать): Старый черновик стен, молдингов и розеток",
-    "noteRu": "По всей квартире.",
-    "history": true
+    "noteRu": "Как размечать рамки на стенах с помощью ленты.",
+    "inMenu": false
   },
   {
     "key": "bathroom-wall-trim-plan-r3",

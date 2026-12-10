@@ -1,11 +1,11 @@
 # Electricidad y Subtablero
 
 <div class="u4-plan-launch-grid">
-  <a class="u4-plan-launch-card is-primary" href="#plan:dining-subpanel">
+  <a class="u4-plan-launch-card is-primary" href="#doc:2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_ES">
     <span class="u4-plan-launch-kicker">1. Gabinete y Tabla de 20 Espacios</span>
-    <strong class="u4-plan-launch-title">Plan del Subtablero (Eaton BRP20L125G &middot; #1&ndash;#20)</strong>
-    <span class="u4-plan-launch-desc">Guía en 3 pasos del tablero: espacio libre de 30&quot;&times;36&quot;&times;78&quot;, mapa interactivo de 20 pastillas y barra neutra aislada.</span>
-    <span class="u4-plan-launch-cta">Abrir Plan del Subtablero &rarr;</span>
+    <strong class="u4-plan-launch-title">Subtablero del comedor: eléctrico de cocina R14, Parte 1</strong>
+    <span class="u4-plan-launch-desc">Pastillas 1 a 20 en orden, por dónde sale cada cable del tablero, la Etapa 2 y los dos tubos de reserva (PDF para imprimir).</span>
+    <span class="u4-plan-launch-cta">Abrir Subtablero del comedor &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:kitchen-electrical">
     <span class="u4-plan-launch-kicker">2. Eléctrico de cocina R14 &middot; Circuitos 1 a 8</span>

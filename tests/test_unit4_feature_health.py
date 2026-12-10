@@ -390,11 +390,13 @@ class OfflineRepoContractTests(unittest.TestCase):
         self.assertTrue(any("Wilma" in v for v in v2), msg=f"Expected Wilma violation, got {v2}")
 
         # 3. Embedded PACKETS display string inside compiled index.html must fail
+        # (anchor: a current packet note; the earlier bathroom plan packet left packets.json in the 2026-12-09 plans reorg)
         mut_html_3 = compiled_html.replace(
-            "Earlier bathroom working plan reference.",
+            "How to lay out frames with tape.",
             "The plan given to John.",
             1,
         )
+        self.assertNotEqual(mut_html_3, compiled_html, msg="PACKETS mutation anchor not found in index.html")
         v_emb = self._collect_public_airlock_violations(mut_html_3)
         self.assertTrue(any("index.html[PACKETS]" in v and "John" in v for v in v_emb), msg=f"Expected embedded PACKETS leak caught, got {v_emb}")
 

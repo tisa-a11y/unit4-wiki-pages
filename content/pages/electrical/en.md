@@ -1,11 +1,11 @@
 # Electrical & Subpanel
 
 <div class="u4-plan-launch-grid">
-  <a class="u4-plan-launch-card is-primary" href="#plan:dining-subpanel">
+  <a class="u4-plan-launch-card is-primary" href="#doc:2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_EN">
     <span class="u4-plan-launch-kicker">1. Panel Box &amp; 20-Space Breaker Schedule</span>
-    <strong class="u4-plan-launch-title">Subpanel Plan (Eaton BRP20L125G &middot; #1&ndash;#20)</strong>
-    <span class="u4-plan-launch-desc">3-step panel guide: 30&quot;&times;36&quot;&times;78&quot; clear working space, clickable 20-space breaker schedule &amp; floating neutral bar.</span>
-    <span class="u4-plan-launch-cta">Open Subpanel Plan &rarr;</span>
+    <strong class="u4-plan-launch-title">Dining Subpanel: Kitchen Electrical R14, Part 1</strong>
+    <span class="u4-plan-launch-desc">Breakers 1 to 20 in order, which way each cable leaves the panel, Stage 2 and the two spare conduits (printable PDF).</span>
+    <span class="u4-plan-launch-cta">Open Dining Subpanel &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:kitchen-electrical">
     <span class="u4-plan-launch-kicker">2. Kitchen Electrical R14 &middot; Circuits 1 to 8</span>

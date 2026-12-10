@@ -134,6 +134,7 @@ JS_EDITORIAL_BLOCKS = r"""
     overview: at('#sec-concept, .u4-room-summary'),
     hero: at('.u4-lead-pic img, #sec-renders img, #sec-visuals img, #doc img, #doc svg'),
     checklist: at('#sec-checklist'), documents: at('#sec-docs'),
+    room_has_docs: (() => { try { const k = decodeURIComponent((location.hash || '').slice(1)).split(/[/:?]/)[0]; return (typeof DOCS === 'object' && DOCS) ? ((DOCS[k] || []).length > 0) : null; } catch (e) { return null; } })(),
     field_note: at('#sec-field-note, #sec-report, #field'),
     details: at('#sec-details'),
     details_open: !!document.querySelector('#sec-details[open]'),
@@ -263,7 +264,14 @@ def audit_blocks(snapshot: Dict[str, Any], page: str, lang: str,
         marker = dict(selector='#doc', text='Room section order')
         if not 4 <= rhythm.get('checklist_count', 0) <= 7:
             flag(marker, 'Room needs 4–7 milestone checklist items.')
+        # A room with no current documents shows no Documents section (Tisa, 2026-12-09: outdated plans are removed,
+        # not listed); every room that has documents must show the section. Unknown (no DOCS data) keeps the old rule.
+        has_docs = rhythm.get('room_has_docs')
         for key in ('overview', 'hero', 'checklist', 'documents', 'field_note', 'details'):
+            if key == 'documents' and has_docs is False:
+                if rhythm.get(key) is not None:
+                    flag(marker, 'Room has no current documents but shows a Documents section.')
+                continue
             if rhythm.get(key) is None:
                 flag(marker, 'Missing visible room section: {}.'.format(key))
         sequence = [rhythm.get(key) for key in ('overview', 'hero', 'checklist', 'documents', 'field_note', 'details')]

@@ -1,70 +1,5 @@
 [
   {
-    "title": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_EN.pdf",
-    "titleEn": "Official Electrical Sheets — Module 2: Sheet E-24: Bedroom & Hall (#11/#12) (Rev R5) · English",
-    "titleEs": "Hojas Eléctricas Oficiales — Módulo 2: Hoja E-24: Recámara y Pasillo (#11/#12) (Rev R5) · inglés",
-    "id": "10_htwyB2y2TxyG7GW0LkpDwUm92Eo1pY",
-    "path": "2026-11-23-official-electrical-plans-R5 · Sheet E-24: Bedroom & Hall (#11/#12) (English)",
-    "date": "2026-11-23",
-    "lang": "en",
-    "pairId": "u4-elec-mod2-r5-pdf",
-    "pin": true,
-    "titleRu": "Официальные электросхемы — Модуль 2, лист E-24: Спальня и коридор (#11/#12, Rev R5) · английский",
-    "history": true
-  },
-  {
-    "title": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_ES.pdf",
-    "titleEn": "Official Electrical Sheets — Module 2: Sheet E-24: Bedroom & Hall (#11/#12) (Rev R5) · Spanish",
-    "titleEs": "Hojas Eléctricas Oficiales — Módulo 2: Hoja E-24: Recámara y Pasillo (#11/#12) (Rev R5) · español",
-    "id": "1FO9ANRX9COVSgNkN15_ibeJdoGa35pqK",
-    "path": "2026-11-23-official-electrical-plans-R5 · Hoja E-24: Recámara y Pasillo (#11/#12) (español)",
-    "date": "2026-11-23",
-    "lang": "es",
-    "pairId": "u4-elec-mod2-r5-pdf",
-    "pin": true,
-    "titleRu": "Официальные электросхемы — Модуль 2, лист E-24: Спальня и коридор (#11/#12, Rev R5) · испанский",
-    "history": true
-  },
-  {
-    "title": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_RU.pdf",
-    "titleEn": "Official Electrical Sheets — Module 2: Sheet E-24: Bedroom & Hall (#11/#12) (Rev R5) · Russian",
-    "titleEs": "Hojas Eléctricas Oficiales — Módulo 2: Hoja E-24: Recámara y Pasillo (#11/#12) (Rev R5) · ruso",
-    "titleRu": "Официальные электросхемы — Модуль 2, лист E-24: Спальня и коридор (#11/#12) (Rev R5) · русский",
-    "id": "2026-11-23_U4_Module2_Whole-Unit-Segments_R5_RU",
-    "path": "wiki-pdfs/2026-11-23_U4_Module2_Whole-Unit-Segments_R5_RU.pdf",
-    "date": "2026-11-23",
-    "lang": "ru",
-    "pairId": "u4-elec-mod2-r5-pdf",
-    "pin": true,
-    "history": true
-  },
-  {
-    "title": "2026-11-08_U4_bedroom_trim-installation-packet_R2_EN.pdf",
-    "titleEn": "Bedroom moulding packet (planning, not locked) · English",
-    "titleEs": "Paquete de molduras de recámara (planeación, no liberado) · inglés",
-    "id": "1jiGfPGxC122ZaippBSkCe4UBWUnMgJmQ",
-    "path": "2026-11-08_U4_bedroom_trim-installation-packet_R2_EN.pdf",
-    "date": "2026-11-08",
-    "lang": "en",
-    "pairId": "bedroom-r2-packet",
-    "titleRu": "Пакет раскладки молдингов спальни (проект, не утверждён) · английский",
-    "history": true,
-    "pin": false
-  },
-  {
-    "title": "2026-11-08_U4_bedroom_trim-installation-packet_R2_ES.pdf",
-    "titleEn": "Bedroom moulding packet (planning, not locked) · Spanish",
-    "titleEs": "Paquete de molduras de recámara (planeación, no liberado) · español",
-    "id": "1WTPBOcSCPfVmSmrbXUWiCw29XUT49XYU",
-    "path": "2026-11-08_U4_bedroom_trim-installation-packet_R2_ES.pdf",
-    "date": "2026-11-08",
-    "lang": "es",
-    "pairId": "bedroom-r2-packet",
-    "titleRu": "Пакет раскладки молдингов спальни (проект, не утверждён) · испанский",
-    "history": true,
-    "pin": false
-  },
-  {
     "title": "2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_EN.pdf",
     "titleEn": "Bedroom moulding: tape-fit method · English",
     "titleEs": "Molduras de recámara: método con cinta · inglés",
@@ -74,7 +9,10 @@
     "lang": "en",
     "pairId": "bedroom-r2-amend",
     "review": true,
-    "titleRu": "Молдинги спальни: метод примерки малярной лентой · английский"
+    "titleRu": "Молдинги спальни: метод примерки малярной лентой · английский",
+    "groupEn": "Guided Plans",
+    "groupEs": "Planes guiados",
+    "groupRu": "Пошаговые планы"
   },
   {
     "title": "2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_ES.pdf",
@@ -86,56 +24,9 @@
     "lang": "es",
     "pairId": "bedroom-r2-amend",
     "review": true,
-    "titleRu": "Молдинги спальни: метод примерки малярной лентой · испанский"
-  },
-  {
-    "title": "2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_EN.pdf",
-    "titleEn": "Historical (Nov 10 comparison — superseded by room chair-rail split) · English",
-    "titleEs": "Histórico (comparación 10 nov — reemplazado por decisión por cuarto) · inglés",
-    "id": "2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_EN",
-    "path": "interior-design/2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_EN.pdf",
-    "date": "2026-11-10",
-    "lang": "en",
-    "pairId": "molding-opt-a-revb",
-    "titleRu": "Архив (сравнение 10 нояб. — заменено решением по комнатам) · английский",
-    "pin": false,
-    "history": true
-  },
-  {
-    "title": "2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_ES.pdf",
-    "titleEn": "Historical (Nov 10 comparison — superseded by room chair-rail split) · Spanish",
-    "titleEs": "Histórico (comparación 10 nov — reemplazado por decisión por cuarto) · español",
-    "id": "2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_ES",
-    "path": "interior-design/2026-11-10_U4_Molding_Option-A_No-rail_Review_RevB_ES.pdf",
-    "date": "2026-11-10",
-    "lang": "es",
-    "pairId": "molding-opt-a-revb",
-    "titleRu": "Архив (сравнение 10 нояб. — заменено решением по комнатам) · испанский",
-    "pin": false,
-    "history": true
-  },
-  {
-    "title": "2026-11-02_U4_Bedroom_Wall-B_RevB_EN.pdf",
-    "titleEn": "Older bedroom south wall drawing (do not use) · English",
-    "titleEs": "Plano anterior del muro sur de la recámara (no usar) · inglés",
-    "id": "1VRVlrLHoqBleu4D6brZCzeB57skxrYOJ",
-    "path": "2026-11-02-walls-trim-outlets-R1/2026-11-02_U4_Bedroom_Wall-B_RevB_EN.pdf",
-    "date": "2026-11-02",
-    "lang": "en",
-    "pairId": "bedroom-wall-b-revb",
-    "history": true,
-    "titleRu": "Старый чертёж южной стены спальни (не использовать) · английский"
-  },
-  {
-    "title": "2026-11-02_U4_Recamara_Muro-B_RevB_ES.pdf",
-    "titleEn": "Older bedroom south wall drawing (do not use) · Spanish",
-    "titleEs": "Plano anterior del muro sur de la recámara (no usar) · español",
-    "id": "1ZtY0-QONVmxSIYP_1LPAGeKht6SPiW7w",
-    "path": "2026-11-02-walls-trim-outlets-R1/2026-11-02_U4_Recamara_Muro-B_RevB_ES.pdf",
-    "date": "2026-11-02",
-    "lang": "es",
-    "pairId": "bedroom-wall-b-revb",
-    "history": true,
-    "titleRu": "Старый чертёж южной стены спальни (не использовать) · испанский"
+    "titleRu": "Молдинги спальни: метод примерки малярной лентой · испанский",
+    "groupEn": "Guided Plans",
+    "groupEs": "Planes guiados",
+    "groupRu": "Пошаговые планы"
   }
 ]
