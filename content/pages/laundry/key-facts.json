@@ -1,34 +1,34 @@
 [
   {
-    "kEn": "Washer/dryer",
-    "kEs": "Lavadora/secadora",
-    "vEn": "LG WKG101HVA gas WashTower",
-    "vEs": "Torre a gas LG WKG101HVA",
-    "kRu": "Стирка/сушка",
-    "vRu": "Газовая колонна LG WKG101HVA"
+    "kEn": "Hidden Bookcase Front",
+    "kEs": "Frente de librero oculto",
+    "kRu": "Потайной фасад-стеллаж",
+    "vEn": "Left-pivot out-swing five-shelf Murphy bookcase conceals the laundry alcove as hallway millwork while leaving original historic casings untouched.",
+    "vEs": "Librero abatible de cinco repisas con pivote izquierdo oculta la lavandería como carpintería fija sin alterar los marcos históricos.",
+    "vRu": "Распашная пятиполочная дверь-стеллаж на левом шарнире маскирует прачечную под встроенный шкаф, сохраняя исторические наличники."
   },
   {
-    "kEn": "Door",
-    "kEs": "Puerta",
-    "vEn": "Five-panel bookcase door",
-    "vEs": "Puerta librero de cinco paneles",
-    "kRu": "Дверь",
-    "vRu": "Пятисекционная потайная дверь-стеллаж"
+    "kEn": "Stacked Gas WashTower",
+    "kEs": "Torre de lavado a gas",
+    "kRu": "Газовая колонна WashTower",
+    "vEn": "Sized around the 27-inch LG stacked gas washer-dryer tower with shared center-height controls and full door-swing clearance inside the deep closet.",
+    "vEs": "Diseñado para la torre a gas LG de 27 pulgadas con controles centrales cómodos y giro libre de puertas dentro del clóset profundo.",
+    "vRu": "Ниша рассчитана под газовую колонну LG шириной 27 дюймов с удобной центральной панелью управления и полным открыванием люков."
   },
   {
-    "kEn": "Gas box",
-    "kEs": "Caja de gas",
-    "vEn": "Relocated into closet",
-    "vEs": "Reubicada dentro del clóset",
-    "kRu": "Газовый узел",
-    "vRu": "Перенесён внутрь ниши"
+    "kEn": "Airflow & Safety Release",
+    "kEs": "Ventilación y seguridad",
+    "kRu": "Вентиляция и безопасность",
+    "vEn": "Dedicated exterior dryer exhaust pairs with high-and-low combustion makeup-air louver vents and an interior emergency door release.",
+    "vEs": "Extracción exterior dedicada combinada con rejillas altas y bajas de aire de combustión y apertura interior de emergencia.",
+    "vRu": "Отдельная наружная вытяжка сушилки дополнена верхними и нижними решётками притока воздуха и внутренней ручкой аварийного открывания."
   },
   {
-    "kEn": "Next",
-    "kEs": "Sigue",
-    "vEn": "Outlet check + open-wall photos",
-    "vEs": "Revisar contacto + fotos del muro abierto",
-    "kRu": "Далее",
-    "vRu": "Проверка розетки + фото открытых стен"
+    "kEn": "Tucked Rear Hookups",
+    "kEs": "Conexiones traseras limpias",
+    "kRu": "Скрытые подключения сзади",
+    "vEn": "Recessed gas shutoff, water and drain connections, and a low rear 20A duplex outlet hook up cleanly before the bookcase door is hung.",
+    "vEs": "Válvula de gas empotrada, agua, drenaje y contacto doble dedicado de 20A al fondo se conectan antes de colgar la puerta librero.",
+    "vRu": "Утопленный газовый кран, вода, слив и отдельная розетка 20А внизу у задней стены подключаются до навески двери-стеллажа."
   }
 ]

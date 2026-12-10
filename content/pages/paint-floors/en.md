@@ -1,7 +1,7 @@
 # Walls & Floors
 
 ## Concept
-Custom Edwardian picture-frame wall moulding aligned to original woodwork, distinct room-by-room wall and trim plans (Living Room + Dining Room, Hallway, Bedroom, and Bathroom wall and 43" wainscoting plans), one cohesive white color drench across the Hallway, Living Room and Dining Room, restored hardwood in the rooms, and matte floor tile in the kitchen.
+The unit-wide architectural envelope uniting paint, historic woodwork, tailored wall panelling, and flooring transitions across Unit 4. A monochrome white color-drench flows through the hallway, double parlor, and bedroom over restored Edwardian hardwood, shifting cleanly to matte porcelain tile in the bathroom and kitchen.
 
 ## Walls, trim and drywall
 - **Drywall staging:** 43 sheets of 1/2" drywall (41 regular and 2 moisture-resistant) are staged on site. Keep flat and dry; do not close any open wall cavity before rough-in checks clear.
@@ -12,4 +12,4 @@ Custom Edwardian picture-frame wall moulding aligned to original woodwork, disti
 - **Bathroom floor:** 12×24 floor tile is set (Warm Gray grout selected; grout after toilet flange check); keep finished tile covered with taped Ram Board.
 - **Kitchen floor:** confirm matte tile floor thickness (+t, about 3/4") before final cabinet and rough-in marks.
 - **Bedroom and room floors:** patch missing bedroom hardwood before trim and protect original wood floors.
-- **Paint:** Hallway, Living Room and Dining Room use **one single white color drench** across walls, trim and ceilings (exact white shade and surface sheens open). Prime and paint after drywall and trim prep.
+- **Paint:** Hallway, Living Room, Dining Room, and Bedroom use **one single white color drench** across walls, trim, and ceilings (exact white shade and surface sheens open). Prime and paint after drywall and trim prep.

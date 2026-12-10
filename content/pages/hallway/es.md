@@ -1,7 +1,7 @@
 # Pasillo
 
 ## Concepto
-El pasillo conecta los cuartos mediante molduras de marcos en los muros, la puerta del baño abatible hacia afuera y el contramarco de la puerta librero de lavandería.
+Un pasillo galería en blanco continuo que conecta toda la vivienda bajo un plafón interior totalmente intacto gracias a reubicar el acceso al ático afuera de la Puerta 4. Marcos inferiores bajo un riel alto visten la base y dejan libre la franja superior para colgar arte.
 
 ## Lo que corresponde aquí
 - **Escotilla del ático:** ubicada afuera de la Puerta 4 en el descanso de la escalera; no cortar plafones todavía. Ver [Acceso al ático](#attic-access).

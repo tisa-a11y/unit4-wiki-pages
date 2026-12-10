@@ -1,7 +1,7 @@
 # Laundry Closet & Hidden Murphy Bookcase Door
 
 ## Concept
-The ordered LG WKG101HVA gas WashTower goes behind the Murphy bookcase at Middle Doorway B. Confirm doorway measurements, both door swings and ventilation before cutting; move the appliance inside before hanging the bookcase.
+A full-capacity in-unit gas laundry alcove tucked discreetly off the central hallway behind an out-swing five-shelf Murphy bookcase door. From the corridor it reads as period built-in millwork preserving original door casings, while housing a single-unit stacked WashTower with ergonomic mid-height controls inside.
 
 ## Pre-Cut Gates & Interactive Plan
 > **Pre-Cut Hold & Mandatory Move-In Sequence:** Plan strictly from the ordered **LG `WKG101HVA` stacked gas WashTower** (`27" W × 74-3/8" H × 30-3/8" D`, **`55"` depth with door open** + `4"` rear clearance; legacy Samsung reference retired).

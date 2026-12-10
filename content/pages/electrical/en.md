@@ -1,5 +1,9 @@
 # Electrical & Subpanel
 
+## Concept
+A modernized whole-unit electrical backbone retiring fragile legacy circuits into a flush 20-space Subpanel in the Dining Room, framed to sit behind a future hinged picture-frame art cover. Dedicated kitchen circuits, low-profile horizontal room outlets, and four attic conduits support clean living today and expansion tomorrow.
+
+## Plans & Circuit Guides
 <div class="u4-plan-launch-grid">
   <a class="u4-plan-launch-card is-primary" href="#doc:2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_EN">
     <span class="u4-plan-launch-kicker">1. Panel box and 20-space schedule</span>
@@ -20,9 +24,6 @@
     <span class="u4-plan-launch-cta">Open Bathroom Electrical Plan &rarr;</span>
   </a>
 </div>
-
-## Concept
-One 20-space Dining Subpanel feeds the whole unit; its schedule is in Kitchen Electrical R14, Part 1. The old panel's circuits retire, except the laundry-closet light and the existing smoke-alarm wiring.
 
 ## Dining Subpanel (1–20) & Room Circuit Directory
 - **Panel and clear space:** Eaton BRP20L125G (125A, 20 spaces) in the Kitchen East / Dining West wall. It sits 84" N of the SW corner, centered 65" AFF, and opens into the Dining Room. Keep 30" × 36" × 78" clear in front.

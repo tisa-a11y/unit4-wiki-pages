@@ -1,7 +1,7 @@
 # Acceso al Ático, Pasillo y Plataforma
 
 ## Concepto
-La escotilla permanente va afuera de Puerta 4, en el descanso no acondicionado, con claro terminado de 24"×36". No cortar el plafón hasta verificar vigas, obstáculos y ruta del equipo.
+Acceso permanente al ático reubicado afuera de la Puerta Principal 4 en el descanso común para conservar intactos el plafón y las molduras del pasillo interior. Una escotilla de madera sellada contra polvo conecta directo con la pasarela hacia la plataforma del calefactor.
 
 ## Reglas de Carpintería y Planos Interactivos
 > **Pausa por fotos de vigas y ruta — no cortar plafón todavía:** El plafón común de 1906 afuera de la Puerta Principal 4 está confirmado sin clasificación cortafuego (`24" × 36"` libres terminadas — aplica tapa de triplay `3/4"` sin aislante con empaque de espuma; cero fibra ni dique).

@@ -1,7 +1,7 @@
 # Muros y pisos
 
 ## Concepto
-Molduras tipo marco eduardiano alineadas con la carpintería original, planos separados por espacio (Sala y Comedor, Pasillo, Recámara, y planos de muros y lambrín de 43" del Baño), un solo blanco continuo (color drench) en Pasillo, Sala y Comedor, madera restaurada en cuartos y piso mate en cocina.
+La envolvente arquitectónica que unifica pintura, carpintería histórica, molduras de muro y transiciones de piso en toda la vivienda. Un blanco continuo recorre pasillo, doble salón y recámara sobre duela eduardiana restaurada, dando paso a porcelanato mate en baño y cocina.
 
 ## Muros, molduras y tablaroca
 - **Tablaroca en obra:** 43 hojas de tablaroca de 1/2" (41 regulares y 2 resistentes a la humedad) estibadas en plano y en seco; no cerrar ningún muro abierto antes de revisar instalaciones ocultas.
@@ -12,4 +12,4 @@ Molduras tipo marco eduardiano alineadas con la carpintería original, planos se
 - **Piso del baño:** loseta 12×24 instalada (boquilla Warm Gray elegida; emboquillar tras revisar brida de WC); mantener cubierto con Ram Board encintado.
 - **Piso de cocina:** confirmar espesor total del piso mate (+t, aprox. 3/4") antes del trazo final de gabinetes.
 - **Pisos de madera:** resanar duela faltante en recámara antes de colocar molduras y proteger pisos originales.
-- **Pintura:** Pasillo, Sala y Comedor llevan **un solo color blanco continuo** en muros, molduras y plafones (tono exacto de blanco y brillos por definir).
+- **Pintura:** Pasillo, Sala, Comedor y Recámara llevan **un solo color blanco continuo** en muros, molduras y plafones (tono exacto de blanco y brillos por definir).

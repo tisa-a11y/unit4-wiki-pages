@@ -1,7 +1,7 @@
 # Heating, Attic Access & Subpanel
 
 ## Concept
-The attic furnace needs a permanent Door 4 hatch, service walkway and sidewall exhaust (NEXT handles heating and the exterior feeder; our crew handles carpentry, electrical and patching). Holds: do not cut ceilings or the flat roof, and do not cut the subpanel side notches yet.
+Quiet central gas forced-air heating tucked completely out of sight in the attic cavity above the dining room, freeing interior wall and closet space below. New insulated ductwork delivers balanced airflow to the rooms while exhausting horizontally through an exterior sidewall with zero roof cuts.
 
 ## Scope & Interactive Plans
 > **Walkthrough completed — 80A feeder locked; hold cuts & wall closure:** The Subpanel feeder is locked at `80A` (`#4 AWG Cu` in `1"` EMT) and the 1906 Door 4 landing ceiling is confirmed unrated.
