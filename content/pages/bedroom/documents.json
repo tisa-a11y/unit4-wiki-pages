@@ -1,5 +1,35 @@
 [
   {
+    "title": "2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_EN.pdf",
+    "titleEn": "Bedroom moulding: tape-fit method · English",
+    "titleEs": "Molduras de recámara: método con cinta · inglés",
+    "id": "2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_EN",
+    "path": "interior-design/2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_EN.pdf",
+    "date": "2026-11-10",
+    "lang": "en",
+    "pairId": "bedroom-r2-amend",
+    "review": true,
+    "titleRu": "Молдинги спальни: метод примерки малярной лентой · английский",
+    "groupEn": "Guided Plans",
+    "groupEs": "Planos guiados",
+    "groupRu": "Пошаговые планы"
+  },
+  {
+    "title": "2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_ES.pdf",
+    "titleEn": "Bedroom moulding: tape-fit method · Spanish",
+    "titleEs": "Molduras de recámara: método con cinta · español",
+    "id": "2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_ES",
+    "path": "interior-design/2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_ES.pdf",
+    "date": "2026-11-10",
+    "lang": "es",
+    "pairId": "bedroom-r2-amend",
+    "review": true,
+    "titleRu": "Молдинги спальни: метод примерки малярной лентой · испанский",
+    "groupEn": "Guided Plans",
+    "groupEs": "Planos guiados",
+    "groupRu": "Пошаговые планы"
+  },
+  {
     "title": "e-4-en.pdf",
     "titleEn": "Room Horizontal Outlets in 4\" Trim Band & Lath-and-Plaster Wall Access (Packet E-4 · 6 Pages; use R14 Part 1 for breaker numbers) · English",
     "titleEs": "Contactos Horizontales en Franja de 4\" y Acceso en Muros de Yeso (Paquete E-4; use R14 Parte 1 para pastillas) · inglés",
@@ -30,35 +60,5 @@
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
     "groupRu": "Рабочие планы"
-  },
-  {
-    "title": "2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_EN.pdf",
-    "titleEn": "Bedroom moulding: tape-fit method · English",
-    "titleEs": "Molduras de recámara: método con cinta · inglés",
-    "id": "2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_EN",
-    "path": "interior-design/2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_EN.pdf",
-    "date": "2026-11-10",
-    "lang": "en",
-    "pairId": "bedroom-r2-amend",
-    "review": true,
-    "titleRu": "Молдинги спальни: метод примерки малярной лентой · английский",
-    "groupEn": "Guided Plans",
-    "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
-  },
-  {
-    "title": "2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_ES.pdf",
-    "titleEn": "Bedroom moulding: tape-fit method · Spanish",
-    "titleEs": "Molduras de recámara: método con cinta · español",
-    "id": "2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_ES",
-    "path": "interior-design/2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_ES.pdf",
-    "date": "2026-11-10",
-    "lang": "es",
-    "pairId": "bedroom-r2-amend",
-    "review": true,
-    "titleRu": "Молдинги спальни: метод примерки малярной лентой · испанский",
-    "groupEn": "Guided Plans",
-    "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
   }
 ]

@@ -1047,11 +1047,11 @@ async def run_suite(args: argparse.Namespace) -> Dict[str, Any]:
                             if rx.search(body_txt):
                                 fail("gate_10_text_es_parity_print", f"[{vp_name}/es] #{key}: {desc}")
 
-                    if vp_name == "desktop" and key == "hvac":
+                    if vp_name == "desktop" and key == "hvac" and await page.locator("#sec-checklist").count() > 0:
                         ck_items = await page.evaluate("() => Array.from(document.querySelectorAll('#sec-checklist li')).map(li => li.innerText.trim())")
                         if len(ck_items) != 5 or any("undefined" in x.lower() or len(x) < 10 for x in ck_items):
                             fail("gate_10_text_es_parity_print", f"[{lang}] #hvac checklist invalid (count={len(ck_items)}): {ck_items}")
-                    if vp_name == "desktop" and key == "attic-access":
+                    if vp_name == "desktop" and key == "attic-access" and await page.locator("#sec-checklist").count() > 0:
                         ck_items = await page.evaluate("() => Array.from(document.querySelectorAll('#sec-checklist li')).map(li => li.innerText.trim())")
                         if len(ck_items) != 6 or any("undefined" in x.lower() or len(x) < 10 for x in ck_items):
                             fail("gate_10_text_es_parity_print", f"[{lang}] #attic-access checklist invalid (count={len(ck_items)}): {ck_items}")

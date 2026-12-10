@@ -10,25 +10,25 @@
   <a class="u4-plan-launch-card" href="#plan:kitchen-floor-plan">
     <span class="u4-plan-launch-kicker">2. Cabinet &amp; Room Layout Guide</span>
     <strong class="u4-plan-launch-title">Kitchen Floor Plan &amp; Cabinet Schedule</strong>
-    <span class="u4-plan-launch-desc">147&quot; &times; 126-1/4&quot; L-layout, 36&quot; SE corner, 24&quot; finished-front dishwasher bay, 30&quot; sink &amp; 4 coupled wall elevations.</span>
+    <span class="u4-plan-launch-desc">L-shaped layout, 36&quot; Southeast corner, 24&quot; finished-front dishwasher bay, 30&quot; sink base &amp; 4 wall elevations.</span>
     <span class="u4-plan-launch-cta">Open Kitchen Floor Plan &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:kitchen-west-ks4">
-    <span class="u4-plan-launch-kicker">3. West Wall Mockup Guide</span>
+    <span class="u4-plan-launch-kicker">3. West Wall &amp; Hood Exhaust Guides</span>
     <strong class="u4-plan-launch-title">West Range &amp; Hood Wall Plan</strong>
-    <span class="u4-plan-launch-desc">5-step guide for 30&quot; Viking gas range, 1&quot; island trim, flush Zephyr hood box (83&quot;&ndash;86&quot; AFF) &amp; tile-to-drywall seam.</span>
+    <span class="u4-plan-launch-desc">30&quot; gas range with low island trim, stainless chimney hood with painted ceiling box, straight-up roof vent &amp; full-height tile seam.</span>
     <span class="u4-plan-launch-cta">Open Range &amp; Hood Wall Plan &rarr;</span>
   </a>
 </div>
 
 ## Concept
-L-shaped 147" × 126-1/4" kitchen with dark green lower cabinets, brass hardware, and light countertops. Tile runs to the 121-1/2" ceiling behind the 30" Viking range, with no upper cabinets beside the Zephyr hood.
+A bright Edwardian L-shaped kitchen pairing prefinished cabinetry and brass hardware with light countertops and a full-height statement tile wall rising to the ceiling behind the range. Entering from the hallway, the counter-depth refrigerator starts the East run into the South window sink wall, while the gas range and chimney hood anchor the West wall.
 
-## Layout, Electrical & Rough-In Status
-- **Electrical rough-in, circuits 1 to 8:** Follow the [Kitchen Electrical Guided Plan R14](#doc:2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_EN), part by part. No screws behind the Dining Subpanel on the east wall (13"–27-1/2" N of SE, 53"–77" AFF); 1/16" steel plates on the studs above it. Keep the 48"–72" W dishwasher bay empty: the dishwasher (4) and disposal (5) share a 2-gang box inside the sink base, about 15" AFF.
-- **West Range & Hood Enclosure Review:** Measure and photograph the exact assembled-cover-to-ceiling gap on the Zephyr Savona ZSA-E30AS hood before selecting 1 of 4 ceiling-cover options (Z1C-00SA extension, custom stainless cover, small cream ceiling box, or curved cream arch).
-- **Cabinets, 24" Finished-Front Dishwasher & Window:** Factory-finished cabinet run uses a 36" diagonal SE corner, 12" trash pull-out, 24" finished-front dishwasher bay (no cabinet door panel), 30" sink base, 18" East drawers, and 30" East upper; keep kitchen window casing separate as a non-blocker.
-- **Drywall Staging & Appliance Delivery:** Confirm onsite sheet count and dry flat staging outside the kitchen for the 43 half-inch drywall sheets (staging only — close no walls). Verify physical rating plates when the 28" Haier refrigerator arrives.
+## Design Layout, Cabinetry & Appliances
+- **East-to-South L-Shaped Run:** Counter-depth stainless refrigerator, 18-inch drawers, and 30-inch upper on the East wall turn a built 36-inch Southeast corner (with adjacent open South shelving) into a 12-inch trash pull-out, 24-inch finished-front dishwasher bay, and 30-inch sink base.
+- **West Range & Chimney Hood Wall:** 30-inch gas range with low 1-inch island trim sits beneath a 30-inch stainless chimney hood (no flanking upper cabinets), backed by full-height statement tile to the ceiling finished with ceramic or painted wood trim (no metal edge trim).
+- **Painted Ceiling Box & Straight-Up Roof Vent:** A painted rectangular ceiling box closes the top chimney-to-ceiling gap, while dedicated 6-inch rigid metal ducting rises straight up through the attic and flat roof (leaving the old chase duct disconnected).
+- **Pie-Safe Closure & Kitchen Circuits:** Weatherproof, insulate, and close the old South pie-safe recess flush behind the new cabinetry; run dedicated Dining Subpanel kitchen circuits for horizontal counter GFCI outlets, appliances, and two plain entry dimmers (main ceiling light and single sink pendant).
 
 ## Active Holds Before Closing
-- **Hold Sink Cabinet, Panel Wall & Close-In:** Do not set the sink base cabinet, notch or close the Subpanel wall, or hang drywall until the full-L mockup and rough-in checks clear (photos requested).
+- **Hold Sink Base, Panel Wall & Drywall Close-In:** Keep staged half-inch drywall flat and dry outside the kitchen, and do not set the sink base, close the Dining Subpanel bay, or close walls until full-L layout marks, rough-ins, and open-wall checks clear.

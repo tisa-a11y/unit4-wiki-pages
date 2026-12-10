@@ -80,7 +80,8 @@ class WikiRepairDOMTests(unittest.IsolatedAsyncioTestCase):
         await self.page.wait_for_function("document.querySelector('#sec-concept')")
         room_text = await self.page.locator('#doc').inner_text()
         self.assertIn('do not cut ceilings', room_text)
-        self.assertIn('temporary NW bedroom-closet ceiling', room_text)
+        self.assertIn('do not cut the subpanel side notches yet', room_text)
+        self.assertEqual(0, await self.page.locator('#sec-checklist').count())
         self.assertEqual(1, await self.page.locator('#sec-details').count())
         self.assertEqual(1, await self.page.locator('nav#rail').count())
         await self.page.wait_for_function("document.querySelector('#u4AiFloatingDock')")
@@ -92,7 +93,7 @@ class WikiRepairDOMTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(0, await self.page.locator('#roomTechnical > *').count(),
                          'Previous room details must not remain on the decisions page')
         await self.page.evaluate("location.hash = 'electrical'")
-        await self.page.wait_for_function("document.querySelector('#sec-checklist')")
+        await self.page.wait_for_function("document.querySelector('#sec-facts')")
         self.assertEqual(1, await self.page.locator('#sec-details').count())
         self.assertEqual(1, await self.page.locator('nav#rail').count())
         self.assertEqual(1, await self.page.locator('#u4AiFloatingDock').count())
