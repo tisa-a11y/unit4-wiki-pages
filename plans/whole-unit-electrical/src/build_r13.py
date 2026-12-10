@@ -490,6 +490,31 @@ def wall_svg(title, length, items, W=360, show_h=84, fs=13, left="", right="", l
     o.append("</svg>")
     return "".join(o)
 
+def t1_svg(W=360, fs=13):
+    """T1 close-up, face-on, equal scale: the lower wainscot bead line and the two plate options."""
+    lo, hi, span = 7.0, 17.0, 10.0  # heights shown, inches; width of each panel, inches
+    pw = (W - 30) / 2
+    s_ = (pw - 20) / span
+    top = 40
+    H = top + (hi - lo) * s_ + 34
+    o = [svg_open(W, H, "Toilet outlet plate, the two ways, face-on")]
+    for k, (name, cx_h, pw_in, ph_in, clr) in enumerate([("A · on its side", 13.0, 4.5, 2.75, "15/16″"), ("B · standing up", 14.0, 2.75, 4.5, "1 1/16″")]):
+        x0 = 10 + k * (pw + 10)
+        Y = lambda h: top + (hi - h) * s_
+        o.append(f'<rect x="{x0}" y="{top}" width="{pw}" height="{(hi - lo) * s_}" fill="#fffefa" stroke="#9fb3ae"/>')
+        o.append(t(x0 + pw / 2, 26, name, "lab-b", extra=f' style="font-size:{fs + 1}px"'))
+        yb = Y(10.6875)
+        o.append(f'<line x1="{x0}" y1="{yb}" x2="{x0 + pw}" y2="{yb}" stroke="#8c7444" stroke-width="3"/>')
+        o.append(t(x0 + 6, yb + 18, "bead 10 11/16″", "ctx", "start", f' style="font-size:{fs}px"'))
+        cx = x0 + pw / 2 + 20
+        o.append(f'<rect x="{cx - pw_in * s_ / 2}" y="{Y(cx_h) - ph_in * s_ / 2}" width="{pw_in * s_}" height="{ph_in * s_}" rx="3" fill="#fff" stroke="{TEAL}" stroke-width="2.4"/>')
+        o.append(f'<circle cx="{cx}" cy="{Y(cx_h)}" r="3" fill="{TEAL}"/>')
+        o.append(t(x0 + 6, top + 18, f"centre {inch(cx_h)} up", "lab", "start", f' style="font-size:{fs}px"'))
+        o.append(t(x0 + pw / 2, Y(lo) + 22, f"{clr} clear of the bead", "lab", extra=f' style="font-size:{fs}px"'))
+    o.append("</svg>")
+    return "".join(o)
+
+
 def light_pattern_svg(W=360, fs=14):
     """Section: light box above the panel, attic run, switch box on the wall, cable back up to the light."""
     H = 270
@@ -690,14 +715,14 @@ def guided() -> str:
     S.add("g-part1-call", call("Where each outlet goes along its wall", [
         ("Check first:", "the studs, and anything in the bay: pipes, blocking, old cable."),
         ("Range:", "along its stretch of wall, in the band 2″ above the baseboard top."),
-        ("Start at:", "B1 14 1/16″ east of the closet opening and B2 14 1/16″ short of the east end of the wall (108 1/16″ east of the closet opening on the 122 1/8″ wall), so they mirror; B3 in the old opening; LS-W and LS-E in the middle of the clear wall each side of the fireplace; LN-1 about 127″ from the NW corner of the living room."),
+        ("Start at:", "B1 14 1/16″ east of the closet opening and B2 14 1/16″ short of the east end of the wall (108 1/16″ from the closet opening), so they mirror; B3 in the old opening; LS-W and LS-E in the middle of the clear wall each side of the fireplace; LN-1 about 127″ from the NW corner of the living room."),
         ("Limits:", "a clear stud bay; nothing in the dining and living wall (pocket doors inside); LN-1 and B3 sit on two faces of one wall, so keep them in different bays."),
         ("What sets them:", "the studs, the pocket doors, the owner’s three outlets per room."),
         ("Who settles:", "the crew, inside the limits; outside them, the owner. Write each spot in Part 7."),
     ], "p1-call1")
         + call("How to reach each box", [
             ("Options:", "from the attic, down through the top of the wall; or a small opening in the wall, patched after."),
-            ("How to pick:", "from the attic, drop a weighted string through the top of the wall. It reaches the box spot: go from the attic. It stops on a block or brace: open the wall at that block, not only at the outlet."),
+            ("How to pick:", "drop a weighted string from the attic through the top of the wall. It reaches the box: go from the attic. It stops on a block: open the wall at the block."),
             ("What it changes:", "an opening needs a patch before paint. A block you bore through gets fire caulk."),
             ("Who settles:", "the crew, spot by spot. Note it in Part 7."),
         ], "p1-call2"))
@@ -714,7 +739,6 @@ def guided() -> str:
         f"<b>Bring</b>: {Y12}, about {sum(leg_lengths(BOXES['JB-COMMON']['xy'], LEGS[11][0][1]))} ft for the bedroom run and about {sum(leg_lengths(BOXES['JB-COMMON']['xy'], LEGS[11][1][1]))} ft for the living room run; fire caulk.",
         "<b>Bedroom run</b>: JB-COMMON, B3, B1, B2. <b>Living room run</b>: JB-COMMON, LN-1, LS-W, LS-E. Each hop goes up into the attic and down to the next box.",
         "At the JB-COMMON spot leave 18″ of cable, ends taped. Label them “11 Bedroom” and “11 Living”. Seal every hole drilled through a top plate into the attic with fire caulk. No more than three cables through one hole.",
-        "Leave about 8″ of cable in each wall box.",
         "<b>Check</b>: two cables in every box except the last one of each run, which has one.",
     ], fig(chain_svg("JB-COMMON", LEGS[11], label="Run picture, breaker 11"), "The two runs, as if the wall were cut open.")))
 
@@ -762,7 +786,7 @@ def guided() -> str:
     S.add("g-part2-pull", action(3, "p2-a3", "Pull the cable.", [
         f"<b>Bring</b>: {Y12}, about {sum(leg_lengths(BOXES['JB-COMMON']['xy'], LEGS[12][0][1]))} ft for the dining run and about {sum(leg_lengths(BOXES['JB-COMMON']['xy'], LEGS[12][1][1]))} ft for the hallway run; fire caulk.",
         "<b>Dining run</b>: JB-COMMON, O-1, O-2, O-3. <b>Hallway run</b>: JB-COMMON to H1, on its own.",
-        "Leave 18″ at the JB-COMMON spot, ends taped, labelled “12 Dining” and “12 Hall”. Seal top-plate holes in the attic with fire caulk, three cables at most per hole. Leave about 8″ in each wall box.",
+        "Leave 18″ at the JB-COMMON spot, ends taped, labelled “12 Dining” and “12 Hall”. Seal top-plate holes in the attic with fire caulk, three cables at most per hole.",
         "<b>Check</b>: four cables now wait at the JB-COMMON spot: two for 11, two for 12.",
     ], fig(chain_svg("JB-COMMON", LEGS[12], label="Run picture, breaker 12"), "The two runs, as if the wall were cut open.")))
 
@@ -810,12 +834,11 @@ def guided() -> str:
         "<b>Check</b>: each box flush with where the finished wall face will be.",
     ], fig(west, "Facing the west wall, from inside the room.")))
     S.add("g-part3-es", action(3, "p3-a3", "East and south walls: the toilet outlet and the switches.", [
-        "<b>T1</b> is already roughed in: find its box, 73 7/16″ from the tub back wall. Its face comes out flush with the finished wall: 1 5/8″ furring, then 1/2″ board.",
-        "<b>The plate must clear</b> the lower wainscot bead line, 10 11/16″ up (mark it). Standing up at 13″ it clears by only 1/16″: too tight. <b>A</b>: on its side, centre 13″. <b>B</b>: standing up, centre 14″. Same cable either way; ask the owner which before you move the box.",
-        "<b>BSW</b>: south wall, 48″ up, 16 5/16″ west of the east corner (55 13/16″ east of the SW corner): a deep two-gang box, 32 cu in or more, beside the door.",
-        "<b>Bring</b>: a deep 1-gang box, 22 cu in or more, for T1 if it has to move.",
+        "<b>T1</b> is already in, 73 7/16″ from the tub back wall. Its face sits flush with the finished wall: 1 5/8″ furring, then 1/2″ board.",
+        "<b>Mark</b> the wainscot bead line, 10 11/16″ up. Standing up at 13″ the plate clears it by 1/16″: too tight. Two ways fit (close-up). Ask the owner which before you move the box; same cable.",
+        "<b>BSW</b>: south wall, 48″ up, 16 5/16″ west of the east corner: a deep two-gang box, 32 cu in or more.",
         "<b>Check</b>: the switch box clears the door casing.",
-    ], fig(east, "Facing the east wall.") + fig(south, "Facing the south wall.")))
+    ], fig(east, "Facing the east wall.") + fig(t1_svg(), "T1 close-up: the two ways the plate fits.") + fig(south, "Facing the south wall.")))
 
     S.add("g-part3-pull", action(4, "p3-a4", "Pull the cable.", [
         f"<b>Bring</b>: {Y12} for every bathroom run, about {L13} ft in all; fire caulk.",
@@ -910,8 +933,8 @@ def guided() -> str:
         ("Who settles:", "the crew. Mark each spot and note it in Part 7."),
     ], "p6-call1")
         + action(2, "p6-a2", "Set the boxes and bring the cables in.", [
-            "<b>Bring</b>: two metal boxes 4-11/16″ square, 2-1/8″ deep (JB-COMMON, JB-BATH); one 4″ square metal box from the owner’s stock (JB-LAUNDRY); covers, cable clamps, 2-port lever connectors, labels.",
-            "Screw each box to the framing. Bring each waiting cable in through a clamp. Cap every wire on its own: one wire in a 2-port lever connector, the empty lever shut.",
+            "<b>Bring</b>: two metal boxes 4-11/16″ square, 2-1/8″ deep (JB-COMMON, JB-BATH); one 4″ square metal box from the owner’s stock (JB-LAUNDRY); covers, cable clamps, 2-port lever connectors to cap the wires, labels.",
+            "Screw each box to the framing. Bring each waiting cable in through a clamp. Cap every wire on its own.",
             "<b>Check</b>: ground joined to the box’s green screw; cover on; the cover label lists every cable inside.",
         ]))
 
@@ -1092,7 +1115,7 @@ def builder() -> str:
            f"Six outlets, two legs, both capped in JB-COMMON. Bedroom leg JB-COMMON, B3, B1, B2 (hops about {', '.join(str(x) for x in l11[0])} ft); living leg JB-COMMON, LN-1, LS-W, LS-E (hops about {', '.join(str(x) for x in l11[1])} ft). Each hop goes up through the top plate, across the attic and down; no cable runs horizontally inside a closed wall.",
            f'<div class="two"><figure class="fp18">{f11}<figcaption>Modeled positions; stations OPEN, taped on site. Equal horizontal and vertical scale.</figcaption></figure><figure>{chain_svg("JB-COMMON", LEGS[11], W=360, fs=14, label="Breaker 11 run picture")}<figcaption>Run picture: daisy chain through the attic.</figcaption></figure></div>'
            + table(["Outlet", "Wall", "Station start (OPEN ____″)", "Height and orientation", "Box", "Access"], out_rows(["B3", "B1", "B2", "LN-1", "LS-W", "LS-E"], starts11))
-           + '<p class="legend">Walls are lath and plaster, closed; no conduit in any wall; no box in the 33″ pocket-door cavities of the dining and living wall (L6, D6). Access is chosen per location; neither method is preferred. Reuse an existing opening where it suits; unused old openings are marked “patch over”. Cover plate checked at 4 1/2″ by 2 3/4″ horizontal: 5/8″ clear above and below in the 4″ band. B1 and B2 mirror about the middle of Wall A. B3: the old box comes out once its wires test dead. Top plates: listed fire caulk, three cables at most per hole (Part 6). About 8″ free conductor in each box. Access: a weighted string from a top-plate pilot hole; where it stops, open at the block.</p>')
+           + '<p class="legend">Walls are lath and plaster, closed; no conduit in any wall; no box in the 33″ pocket-door cavities of the dining and living wall (L6, D6). Access is chosen per location; neither method is preferred. Reuse an existing opening where it suits; unused old openings are marked “patch over”. Cover plate checked at 4 1/2″ by 2 3/4″ horizontal: 5/8″ clear above and below in the 4″ band. B1 and B2 mirror about the middle of Wall A. B3: the old box comes out once its wires test dead. Top plates: listed fire caulk, three cables at most per hole (Part 6). Access: a weighted string from a top-plate pilot hole; where it stops, open at the block.</p>')
 
     starts12 = {"O-1": "Middle of the dining north wall, about 73 3/8″ from the NW corner; one stud bay or more from H1",
                 "O-2": "Middle of the clear pier west of the hutch", "O-3": "Middle of the clear pier east of the hutch",
@@ -1167,7 +1190,7 @@ def builder() -> str:
            "Each room circuit’s own metal ceiling box, set now, along the cable line above the hallway and dining wall (spots set on site; modeled spots shown). Every box metal, bonded (ground pigtail to the green screw, joined with the cable grounds), cables through clamps or NM connectors, labelled cover, above the insulation and reachable without cutting a ceiling (314.29), mounted on framing 1 1/2″ or more below the roof deck, never screwed into the roof deck (flat roof).",
            f'<figure class="fig-mid fp15">{fa}<figcaption>Shaded: 6 ft around the hatch. Dashed brown: later Romex to JB-CONDUIT-A. Attic clear height 66″.</figcaption></figure>'
            + table(["Box", "Metal box", "Circuits", "Cables (planned, recount on site)", "Fill, cu in"], box_rows)
-           + '<p class="legend">Fill by 314.16: #12 at 2 1/4 cu in per conductor, cable clamps count once, grounds one allowance for up to four and a quarter more for each past four. JB-COMMON: 12 conductors 27, grounds 3 3/8, clamps 2 1/4: 32 5/8. JB-BATH: 8 conductors 18, grounds 2 1/4, clamps 2 1/4: 22 1/2. JB-LAUNDRY: 4 conductors 9, grounds 2 1/4, clamps 2 1/4: 13 1/2. A box that ends up with more cables goes up a size. Guard strips (334.23, by 320.23(A)): 1×2 on both sides of any cable across joist tops within 6 ft of the hatch, the walkway or a box approach; flat (3/4″) for one cable, on edge (1 1/2″) where cables cross; screwed into joists only. Listed fire caulk (firestop sealant) at every top-plate hole into the attic, whatever the wall access, three cables at most per hole. JB-LAUNDRY: 4″ square by 2-1/8″ is 30.3 cu in in Table 314.16(A), printed 30 1/4 (rounded down). Capping now: each conductor alone in a 2-port lever connector (221-412), the empty lever closed; no twist-on caps. Support 334.30; bored holes 300.4.</p>')
+           + '<p class="legend">Fill by 314.16: #12 at 2 1/4 cu in per conductor, cable clamps count once, grounds one allowance for up to four and a quarter more for each past four. JB-COMMON: 12 conductors 27, grounds 3 3/8, clamps 2 1/4: 32 5/8. JB-BATH: 8 conductors 18, grounds 2 1/4, clamps 2 1/4: 22 1/2. JB-LAUNDRY: 4 conductors 9, grounds 2 1/4, clamps 2 1/4: 13 1/2. A box that ends up with more cables goes up a size. Guard strips (334.23, by 320.23(A)): 1×2 on both sides of any cable across joist tops within 6 ft of the hatch, the walkway or a box approach; flat (3/4″) for one cable, on edge (1 1/2″) where cables cross; screwed into joists only. Listed fire caulk (firestop sealant) at every top-plate hole into the attic, whatever the wall access, three cables at most per hole. JB-LAUNDRY: 4″ square by 2-1/8″ is 30.3 cu in in Table 314.16(A), printed 30 1/4 (rounded down). Capping now: 221-412 lever connectors, one per conductor; no twist-on caps. Support 334.30; bored holes 300.4.</p>')
 
     # B8: Part 7 + takeoff
     l11 = sum(sum(x) for x in [leg_lengths(BOXES["JB-COMMON"]["xy"], ids) for _, ids in LEGS[11]])
