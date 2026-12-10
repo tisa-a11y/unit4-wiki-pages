@@ -1,7 +1,7 @@
 # Calefacción, Acceso al Ático y Subpanel
 
 ## Concepto
-El calefactor del ático necesita acceso permanente en Puerta 4, pasillo de servicio y salida lateral (NEXT realiza calefacción y alimentador exterior; nuestra cuadrilla prepara carpintería, eléctrico y resanes). No cortar plafones ni el techo plano, ni hacer las muescas laterales del subtablero todavía.
+Calefacción central silenciosa de aire forzado a gas oculta en el ático sobre el comedor para liberar muros y clósets interiores. Ductos nuevos aislados distribuyen aire balanceado a los cuartos con descarga horizontal por muro exterior y cero cortes en la azotea.
 
 ## Alcance y Planos Interactivos
 > **Recorrido completado — alimentador de 80A definido; pausar cortes y cierre:** El alimentador del Subtablero queda definido en `80A` (`#4 AWG Cu` en EMT de `1"`) y el plafón de 1906 afuera de Puerta 4 está confirmado sin clasificación cortafuego.

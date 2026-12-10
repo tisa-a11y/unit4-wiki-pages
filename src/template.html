@@ -5403,6 +5403,7 @@ function crewRoom(p, srcMd){
     }
     h += U4_HTML[ru ? "pages/hvac/block-1.ru.html" : (es ? "pages/hvac/block-1.es.html" : "pages/hvac/block-1.en.html")];
     h += leadPictureBlock(p.key);
+    h += keyFactsBlock(p.key);
   } else {
     if (concept) {
       h += '<p class="u4-room-summary" id="sec-concept">'+render(concept.body.join("\n").trim()).replace(/^<p>|<\/p>\s*$/g, "")+'</p>';

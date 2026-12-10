@@ -1,34 +1,34 @@
 [
   {
-    "kEn": "Walls",
-    "kEs": "Muros",
-    "vEn": "A North · B East (no frames) · C South · D West",
-    "vEs": "A Norte · B Este (sin marcos) · C Sur · D Oeste",
-    "kRu": "Стены",
-    "vRu": "A Север · B Восток (без рамок) · C Юг · D Запад"
+    "kEn": "Color-Drenched Envelope",
+    "kEs": "Envolvente en blanco",
+    "kRu": "Единый белый объём",
+    "vEn": "Monochrome white finish across plaster walls, mouldings, tall 9-1/2-inch baseboards, 104-inch picture rail, and ceiling over patched original hardwood.",
+    "vEs": "Acabado blanco continuo en muros, molduras, zoclos altos de 9-1/2 pulgadas, riel superior a 104 pulgadas y plafón sobre duela original restaurada.",
+    "vRu": "Монохромная белая отделка стен, молдингов, высоких плинтусов 9-1/2 дюйма, верхнего карниза на 104 дюймах и потолка над восстановленным паркетом."
   },
   {
-    "kEn": "Trim lines",
-    "kEs": "Líneas de moldura",
-    "vEn": "9-1/2\" baseboard · 2\" chair rail (35\"–37\" AFF) · 99\" high trim",
-    "vEs": "Zoclo de 9-1/2\" · guardasilla de 2\" (35\"–37\" AFF) · moldura alta a 99\"",
-    "kRu": "Линии декора",
-    "vRu": "Плинтус 9-1/2\" · средний молдинг 2\" (35\"–37\" AFF) · верхний молдинг 99\""
+    "kEn": "Chair-Rail Wall Moulding",
+    "kEs": "Molduras con guardasilla",
+    "kRu": "Рамки со средним молдингом",
+    "vEn": "Upper and lower picture-frame panels divided by a 2-inch chair rail frame the North headboard and South walls; the East bay window stays untrimmed.",
+    "vEs": "Marcos superiores e inferiores divididos por un guardasilla de 2 pulgadas visten la cabecera Norte y el muro Sur; el ventanal Este queda liso.",
+    "vRu": "Двухъярусные рамки со средним молдингом 2 дюйма оформляют северную стену изголовья и южную стену; восточный эркер остаётся гладким."
   },
   {
-    "kEn": "Closet ceiling",
-    "kEs": "Techo del clóset",
-    "vEn": "Keep open until the cable and hatch are in",
-    "vEs": "Dejar abierto hasta tener cable y escotilla",
-    "kRu": "Потолок шкафа",
-    "vRu": "Держать открытым до прокладки кабеля и монтажа люка"
+    "kEn": "Adaptable Closet Niche",
+    "kEs": "Nicho de clóset adaptable",
+    "kRu": "Ниша шкафа на вырост",
+    "vEn": "Framed cleanly beneath the upper picture-rail line with plain drywall and a single hanging rod now, ready for future custom shelving or doors.",
+    "vEs": "Enmarcado bajo la línea del riel alto con tablaroca lisa y una barra sencilla inicial, listo para personalizarse a futuro con repisas o puertas.",
+    "vRu": "Аккуратная ниша под линией верхнего молдинга с гладкими стенами и одной штангой сейчас — открыта для будущей встроенной системы хранения."
   },
   {
-    "kEn": "Floor",
-    "kEs": "Piso",
-    "vEn": "Patch the missing hardwood",
-    "vEs": "Reparar la duela que falta",
-    "kRu": "Пол",
-    "vRu": "Восстановить недостающий паркет"
+    "kEn": "Bedside & Dresser Power",
+    "kEs": "Contactos discretos",
+    "kRu": "Розетки у кровати и комода",
+    "vEn": "Three low-profile horizontal outlets tucked above the baseboard: two flanking the bed for lamps and chargers, plus one opposite for a dresser.",
+    "vEs": "Tres contactos horizontales discretos sobre el zoclo: dos flanqueando la cama para lámparas y cargadores, y uno enfrente para cómoda.",
+    "vRu": "Три низкопрофильные горизонтальные розетки над плинтусом: две по бокам кровати для ламп и зарядок и одна напротив у комода."
   }
 ]

@@ -1,34 +1,34 @@
 [
   {
-    "kEn": "Attic hatch",
-    "kEs": "Escotilla del ático",
-    "vEn": "24\" × 36\" clear",
-    "vEs": "24\" × 36\" libres",
-    "kRu": "Чердачный люк",
-    "vRu": "Чистый световой проём 24\" × 36\""
+    "kEn": "Unbroken Gallery Ceiling",
+    "kEs": "Plafón continuo de galería",
+    "kRu": "Цельный потолок галереи",
+    "vEn": "Relocating the permanent attic hatch outside Front Door 4 keeps the interior hallway ceiling smooth and continuous from entry to living spaces.",
+    "vEs": "Reubicar la escotilla permanente afuera de la Puerta 4 mantiene el plafón interior del pasillo liso y continuo de punta a punta.",
+    "vRu": "Вынос постоянного чердачного люка наружу за дверь №4 сохраняет потолок коридора гладким и непрерывным по всей длине."
   },
   {
-    "kEn": "Laundry door",
-    "kEs": "Puerta de lavandería",
-    "vEn": "Trim only · door details on Laundry",
-    "vEs": "Solo moldura · detalles en Lavandería",
-    "kRu": "Дверь прачечной",
-    "vRu": "Только наличник · сама дверь в разделе «Прачечная»"
+    "kEn": "Elevated Rail & Art Wall",
+    "kEs": "Riel alto y zona de arte",
+    "kRu": "Высокий молдинг и картины",
+    "vEn": "A 2-1/2-inch gallery rail tops out at 41 inches to align with neighboring room frames, pairing lower wainscoting panels with open art walls above.",
+    "vEs": "Un riel de galería de 2-1/2 pulgadas sube a 41 pulgadas para alinearse con los cuartos vecinos, dejando libre la franja alta para cuadros.",
+    "vRu": "Галерейный молдинг на высоте 41 дюйм выровнен с рамками соседних комнат: внизу — филёнки, вверху — открытая стена для искусства."
   },
   {
-    "kEn": "Mouldings",
-    "kEs": "Molduras",
-    "vEn": "2-1/2\" gallery rail (38-1/2\"–41\" AFF) · frames on all walls",
-    "vEs": "Riel de 2-1/2\" (38-1/2\"–41\" AFF) · marcos en muros",
-    "kRu": "Молдинги",
-    "vRu": "Молдинг 2-1/2\" (38-1/2\"–41\" AFF) · рамки на всех стенах"
+    "kEn": "Concealed Bookcase & Doors",
+    "kEs": "Puerta librero y accesos",
+    "kRu": "Потайной стеллаж и проёмы",
+    "vEn": "Original cased doorways frame sightlines into the white double parlor and bedroom while hiding the laundry closet behind a built-in bookcase door.",
+    "vEs": "Los marcos originales abren visuales hacia sala, comedor y recámara mientras ocultan la lavandería detrás de una puerta librero.",
+    "vRu": "Исторические наличники открывают виды в жилые комнаты, а прачечная скрыта за потайной дверью-книжным стеллажом."
   },
   {
-    "kEn": "Next",
-    "kEs": "Sigue",
-    "vEn": "Horizontal outlet on circuit 12 + Doorway B casing spans",
-    "vEs": "Contacto horizontal en circuito 12 + claros en Puerta B",
-    "kRu": "Далее",
-    "vRu": "Горизонтальная розетка линии 12 + промеры проёма B"
+    "kEn": "Clean Corridor Power",
+    "kEs": "Iluminación y contacto limpio",
+    "kRu": "Свет и скрытая розетка",
+    "vEn": "Overhead gallery lighting pairs with one low-profile horizontal outlet opposite the bathroom for a vacuum or nightlight, with old boxes patched flush.",
+    "vEs": "Iluminación superior de galería con un contacto horizontal discreto frente al baño para aspiradora o luz nocturna y cajas antiguas resanadas.",
+    "vRu": "Верхний свет дополнен одной горизонтальной розеткой напротив ванной для пылесоса или ночника; старые коробки заделаны заподлицо."
   }
 ]

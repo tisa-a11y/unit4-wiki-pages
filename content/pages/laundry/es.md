@@ -1,7 +1,7 @@
 # Clóset de Lavandería y Puerta Librero Oculta Murphy
 
 ## Concepto
-La torre a gas LG WKG101HVA pedida va detrás del librero Murphy en Puerta Central B. Confirmar medidas, giro de ambas puertas y ventilación antes de cortar; meter el equipo antes de colgar el librero.
+Un centro de lavado a gas de capacidad completa integrado discretamente al pasillo detrás de una puerta librero abatible de cinco repisas. Desde afuera luce como carpintería fija de época conservando los marcos originales, y adentro aloja una torre vertical con controles centrales a altura cómoda.
 
 ## Candados de Corte y Plano Interactivo
 > **Candado Previo de Corte y Orden de Entrada:** Proyectar únicamente con la torre de lavado a gas **LG `WKG101HVA`** pedida (`27" ancho × 74-3/8" alto × 30-3/8" fondo`, **`55"` de fondo con puerta abierta** + `4"` libres atrás; referencia antigua Samsung descartada).

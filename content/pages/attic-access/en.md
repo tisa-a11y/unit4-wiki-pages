@@ -1,7 +1,7 @@
 # Attic Access, Walkway & Service Platform
 
 ## Concept
-The permanent attic hatch belongs outside Front Door 4 on the unconditioned landing, with a 24"×36" finished clear opening. Keep ceiling cuts on hold until the joist spacing, obstructions and equipment route are verified.
+Permanent attic access relocated outside Front Door 4 onto the common stair landing so Unit 4's interior hallway ceiling and gallery moulding stay unbroken. A dust-gasketed wood hatch opens onto a structural walkway leading straight to the attic furnace service platform.
 
 ## Carpentry Rules & Interactive Plans
 > **Framing & route photo hold — hold all ceiling cuts:** The 1906 common stair landing ceiling outside Front Door 4 is confirmed unrated (`24" × 36"` finished clear — custom uninsulated `3/4"` plywood lid + foam gasket wood kit applies; zero lid batts or insulation dam).

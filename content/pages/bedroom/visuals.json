@@ -1,38 +1,38 @@
 {
   "en": "Pictures",
   "es": "Imágenes",
-  "noteEn": "Do not cut moulding yet. When released, lay out frames with tape from the center of each wall.",
-  "noteEs": "No cortar molduras todavía. Cuando se libere, trazar los marcos con cinta desde el centro de cada muro.",
+  "ru": "Изображения",
+  "noteEn": "Do not cut moulding yet. Final room palette is monochrome white color-drench; when released, lay out frames with tape from each wall centerline.",
+  "noteEs": "No cortar molduras todavía. El acabado final es blanco continuo (color drench); al liberarse, trazar marcos con cinta desde el eje de cada muro.",
+  "noteRu": "Молдинги пока не резать. Финишная отделка — единый белый цвет (color drench); после допуска разметить рамки лентой от оси каждой стены.",
   "items": [
-    {
-      "img": "./wiki-images/bedroom-no-rail-concept-r1.jpg",
-      "href": "./wiki-images/bedroom-no-rail-concept-r1.jpg",
-      "en": "Wall panels without chair rail",
-      "es": "Paneles de muro sin guardasilla",
-      "ru": "Настенные рамки без среднего горизонтального молдинга"
-    },
     {
       "img": "./wiki-images/bedroom-moulding-furnished-revB.jpg",
       "href": "./wiki-images/bedroom-moulding-furnished-revB.jpg",
-      "en": "Room with furniture",
-      "es": "Cuarto con muebles",
-      "ru": "Спальня с расстановкой мебели"
+      "en": "Two-tier wall moulding with middle chair rail & starter closet niche (palette updated to white color-drench)",
+      "es": "Molduras en dos niveles con guardasilla central y nicho de clóset inicial (paleta actualizada a blanco continuo)",
+      "ru": "Двухъярусные рамки со средним молдингом и базовой нишей шкафа (палитра обновлена на единый белый цвет)"
+    },
+    {
+      "img": "./wiki-images/bedroom-moulding-empty-revB.jpg",
+      "href": "./wiki-images/bedroom-moulding-empty-revB.jpg",
+      "en": "Unfurnished room view — chair-rail moulding, clean bay window & closet niche",
+      "es": "Vista sin muebles — molduras con guardasilla, ventanal limpio y nicho de clóset",
+      "ru": "Вид без мебели — рамки со средним молдингом, чистый эркер и ниша шкафа"
     },
     {
       "img": "./wiki-images/bedroom-r2-wall-a.jpg",
       "href": "./wiki-images/bedroom-r2-wall-a.jpg",
-      "en": "Wall A, North (headboard)",
-      "es": "Muro A, Norte (cabecera)",
-      "ru": "Стена A, Северная (изголовье кровати)"
+      "en": "Wall A, North (headboard wall with chair rail)",
+      "es": "Muro A, Norte (cabecera con guardasilla)",
+      "ru": "Стена A, Северная (изголовье со средним молдингом)"
     },
     {
       "img": "./wiki-images/bedroom-r2-wall-c.jpg",
       "href": "./wiki-images/bedroom-r2-wall-c.jpg",
-      "en": "Wall C, South",
-      "es": "Muro C, Sur",
-      "ru": "Стена C, Южная"
+      "en": "Wall C, South (opposite wall with chair rail)",
+      "es": "Muro C, Sur (muro opuesto con guardasilla)",
+      "ru": "Стена C, Южная (противоположная стена со средним молдингом)"
     }
-  ],
-  "ru": "Изображения",
-  "noteRu": "Молдинги пока не резать. После допуска разметить рамки малярной лентой от оси каждой стены."
+  ]
 }

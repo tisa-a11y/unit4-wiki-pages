@@ -1,7 +1,7 @@
 # Living & Dining
 
 ## Concept
-Two-tier Edwardian picture-frame moulding with **no middle chair rail** (13-1/2"–37" lowers, 4" plain gap, 41"–100" uppers), aligned to original woodwork in one **white color drench** across walls, trim and ceilings. The 20-space `Dining Subpanel` sits flush in the Dining West wall.
+An airy Edwardian double parlor linked by original sliding pocket doors and unified in one continuous white color-drench over hardwood floors. Tall two-tier picture-frame panels without a chair rail elongate the 10-foot walls around two heritage focal points: the living room fireplace mantel and dining built-in hutch.
 
 ## Walls, outlets and trim
 - **No chair rail (`Option A`):** Living Room and Dining Room use two-tier picture frames with **zero chair rail** (`0 LF`). The Living East bay wall is paint-only. Living South uses two equal frame bays west of the fireplace mantel. Dining South frames lay out from the centered 3-bay built-in buffet after outer edges are taped.

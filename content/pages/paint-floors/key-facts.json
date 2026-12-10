@@ -1,42 +1,34 @@
 [
   {
-    "kEn": "Drywall staging",
-    "kEs": "Tablaroca en obra",
-    "kRu": "Гипсокартон ГКЛ",
-    "vEn": "43 sheets of 1/2\" drywall · hold open walls until rough-in clears",
-    "vEs": "43 hojas de 1/2\" · no cerrar muros antes de revisar obra negra",
-    "vRu": "43 листа 1/2\" · не зашивать стены до приёмки коммуникаций"
+    "kEn": "Monochrome White Envelope",
+    "kEs": "Envolvente blanca continua",
+    "kRu": "Единая белая палитра",
+    "vEn": "One cohesive white color-drench wraps walls, applied frames, 9-1/2-inch baseboards, casings, high picture rails, and ceilings across all trimmed rooms.",
+    "vEs": "Un mismo blanco continuo envuelve muros, marcos, zoclos de 9-1/2 pulgadas, contramarcos, rieles altos y plafones en todas las áreas con molduras.",
+    "vRu": "Единый белый цвет объединяет стены, накладные рамки, плинтусы 9-1/2 дюйма, наличники, верхние карнизы и потолки во всех жилых комнатах."
   },
   {
-    "kEn": "Wall trim & outlets",
-    "kEs": "Molduras y contactos",
-    "kRu": "Молдинги и розетки",
-    "vEn": "Ready-made stock (no milling) · Living/Dining no rail, Bedroom 2\" rail · horizontal-only outlets in 4\" band",
-    "vEs": "Moldura prefabricada · Sala/Comedor sin guardasilla, Recámara con 2\" · contactos solo horizontales en franja de 4\"",
-    "vRu": "Готовый профиль · Гостиная/столовая без среднего молдинга, Спальня 2\" · розетки строго горизонтально в зазоре 4\""
+    "kEn": "Room-Tailored Millwork",
+    "kEs": "Molduras según cada espacio",
+    "kRu": "Свой декор в каждой зоне",
+    "vEn": "Ready-made trim adapts by room: tall no-rail panels in Living/Dining, 2-inch chair-rail frames in Bedroom, 41-inch gallery rail in Hallway, and 43-inch pine wainscot in Bathroom.",
+    "vEs": "Moldura prefabricada por área: sin guardasilla en Sala/Comedor, con guardasilla en Recámara, riel de galería en Pasillo y lambrín de pino en Baño.",
+    "vRu": "Профиль адаптирован по зонам: высокие рамки в гостиной/столовой, средний молдинг в спальне, галерейный профиль в коридоре и сосновые панели в ванной."
   },
   {
-    "kEn": "Bathroom walls & floor",
-    "kEs": "Muros y piso del baño",
-    "kRu": "Стены и пол ванной",
-    "vEn": "43\" 3-bay wainscot + 3×6 wet-wall tile · 12×24 floor with Warm Gray grout",
-    "vEs": "Lambrín de 43\" (3 módulos) + azulejo 3×6 · piso 12×24 con boquilla Warm Gray",
-    "vRu": "Панели 43\" (3 секции) + плитка 3×6 · пол 12×24 с затиркой Warm Gray"
+    "kEn": "Hardwood & Matte Tile Floors",
+    "kEs": "Duela original y pisos mate",
+    "kRu": "Паркет и матовая плитка",
+    "vEn": "Patched and protected original Edwardian hardwood runs through the living spaces and bedroom, meeting matte Calacatta bathroom tile and matte kitchen tile.",
+    "vEs": "La duela eduardiana original restaurada recorre áreas sociales y recámara, conectando con porcelanato mate Calacatta en baño y azulejo mate en cocina.",
+    "vRu": "Отреставрированный исторический паркет в жилых комнатах и спальне сочетается с матовой плиткой Calacatta в ванной и матовой плиткой на кухне."
   },
   {
-    "kEn": "Kitchen & room floors",
-    "kEs": "Pisos de cocina y cuartos",
-    "kRu": "Полы кухни и комнат",
-    "vEn": "Kitchen matte tile (~3/4\" +t) · patch bedroom hardwood before trim",
-    "vEs": "Azulejo mate en cocina (~3/4\" +t) · reparar duela de recámara antes de molduras",
-    "vRu": "Матовая плитка кухни (~3/4\" +t) · ремонт паркета спальни до молдингов"
-  },
-  {
-    "kEn": "Paint direction",
-    "kEs": "Dirección de pintura",
-    "kRu": "Концепция покраски",
-    "vEn": "One-white color drench in Hallway, Living & Dining (shade & sheens open)",
-    "vEs": "Un solo blanco continuo en Pasillo, Sala y Comedor (tono y brillos abiertos)",
-    "vRu": "Единый белый цвет в коридоре, гостиной и столовой (оттенок и блеск уточняются)"
+    "kEn": "Low-Profile Horizontal Outlets",
+    "kEs": "Contactos horizontales bajos",
+    "kRu": "Горизонтальная линия розеток",
+    "vEn": "Every outlet on trimmed walls sits horizontally inside the 4-inch reveal above the baseboard, aligned parallel to the retained historic woodwork.",
+    "vEs": "Todos los contactos en muros con moldura van horizontales dentro de la franja de 4 pulgadas sobre el zoclo, paralelos a la carpintería original.",
+    "vRu": "Все розетки на стенах с молдингами ставятся строго горизонтально в полосе 4 дюйма над плинтусом параллельно историческому дереву."
   }
 ]

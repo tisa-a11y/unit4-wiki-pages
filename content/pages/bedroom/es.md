@@ -1,12 +1,12 @@
 # Recámara
 
 ## Concepto
-Marcos de moldura en los muros. El muro del ventanal y el nicho del clóset quedan lisos.
+Una recámara eduardiana serena en blanco continuo sobre muros, molduras y plafón con duela original restaurada. Marcos clásicos en dos niveles con guardasilla central visten la cabecera y el muro opuesto, dejando limpio el ventanal y un nicho de clóset sencillo listo para personalizarse a futuro.
 
 ## Muros y molduras
 - **Nombres de muros:** A Norte (cabecera). B Este (ventanal). C Sur. D Oeste (puerta y clóset).
 - **Molduras:** no cortar ninguna todavía.
-- **Líneas de moldura:** zoclo de 9-1/2". Moldura alta a 99".
+- **Líneas de moldura y pintura:** zoclo original de 9-1/2", guardasilla central de 2" (35"–37" NPT), marcos superiores hasta 99-1/2" bajo el riel alto original de 104" y blanco continuo en muros, molduras y plafón.
 - **Techo del clóset:** dejarlo abierto.
 - **Piso:** reparar la duela que falta.
 - **Contactos:** tres en el circuito 11, compartido con la sala. El Romex sube a la caja del ático y se tapa ahí; se conecta después. Uno reutiliza la salida existente frente a la cama.

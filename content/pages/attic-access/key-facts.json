@@ -1,34 +1,34 @@
 [
   {
-    "kEn": "Hatch",
-    "kEs": "Escotilla",
-    "vEn": "24\" × 36\" finished clear · common landing outside Front Door 4",
-    "vEs": "24\" × 36\" libres terminados · descanso común afuera de Puerta Principal 4",
-    "kRu": "Люк",
-    "vRu": "Чистый световой проём 24\" × 36\" · общая площадка у двери №4"
+    "kEn": "Exterior Landing Location",
+    "kEs": "Ubicación exterior en descanso",
+    "kRu": "Люк на общей площадке",
+    "vEn": "Full 24-by-36-inch clear opening sits outside Front Door 4 on the common landing, keeping interior ceilings intact and sized for end-first furnace passage.",
+    "vEs": "Vano libre de 24×36 pulgadas afuera de la Puerta 4 en el descanso común: preserva intactos los techos interiores y permite subir el calefactor.",
+    "vRu": "Чистый проём 24×36 дюймов вынесен на лестничную площадку за дверь №4 — потолки внутри квартиры целы, а габарит вмещает подъём печи."
   },
   {
-    "kEn": "Walkway",
-    "kEs": "Pasarela",
-    "vEn": "24\" wide · 20 ft max · 23/32\" OSB or 3/4\" plywood",
-    "vEs": "24\" de ancho · máx. 20 pies · OSB 23/32\" o triplay 3/4\"",
-    "kRu": "Настил",
-    "vRu": "Ширина 24\" · макс. 20 футов · OSB 23/32\" или фанера 3/4\""
+    "kEn": "Dust-Sealed Wood Hatch",
+    "kEs": "Tapa de madera sellada",
+    "kRu": "Пылезащитный деревянный люк",
+    "vEn": "Unrated 1906 landing ceiling uses a custom uninsulated 3/4-inch plywood lid with perimeter closed-cell foam gasket, flat wood casing, and clear latches.",
+    "vEs": "El techo original sin clasificación ignífuga lleva tapa de triplay de 3/4 de pulgada sin aislante, empaque perimetral contra polvo y cierres libres.",
+    "vRu": "В ненормируемом перекрытии 1906 года ставится крышка из фанеры 3/4 дюйма без утеплителя с контурным уплотнителем от пыли и защёлками вне проёма."
   },
   {
-    "kEn": "Platform",
-    "kEs": "Plataforma",
-    "vEn": "30\" × 30\", level",
-    "vEs": "30\" × 30\", nivelada",
-    "kRu": "Площадка",
-    "vRu": "30\" × 30\", по уровню"
+    "kEn": "Structural Service Walkway",
+    "kEs": "Pasarela estructural continua",
+    "kRu": "Прочный сервисный настил",
+    "vEn": "A 15.8-foot continuous 24-inch wood walkway and level 30-by-30-inch service platform bridge joists safely while 1-by-2 guard strips protect attic cables.",
+    "vEs": "Pasarela continua de madera de 24 pulgadas (15.8 pies) hasta la plataforma de 30×30 pulgadas, con listones de 1×2 protegiendo el cableado.",
+    "vRu": "Сплошной деревянный настил шириной 24 дюйма и длиной 15,8 фута ведёт к площадке 30×30 дюймов, а рейки 1×2 защищают кабели на чердаке."
   },
   {
-    "kEn": "Light and power",
-    "kEs": "Luz y corriente",
-    "vEn": "LED light + switch · live outlet within 25 ft",
-    "vEs": "Luz LED + apagador · contacto con corriente a 25 pies",
-    "kRu": "Свет и питание",
-    "vRu": "LED-светильник с выключателем · розетка до 25 футов"
+    "kEn": "Lighting & Closet Sequence",
+    "kEs": "Iluminación y cierre de clóset",
+    "kRu": "Свет и закрытие ниши шкафа",
+    "vEn": "Entrance-switched enclosed LED utility lighting and a live service GFCI outlet serve the attic; the temporary bedroom closet opening closes after hatch and wire checks.",
+    "vEs": "Lámpara LED cerrada con apagador al acceso y contacto GFCI activo dan servicio al ático; la abertura temporal del clóset se cierra tras concluir escotilla y cableado.",
+    "vRu": "Закрытый LED-светильник с выключателем у входа и розетка GFCI обслуживают чердак; временный проём в шкафу спальни зашивается после готовности люка и проводки."
   }
 ]

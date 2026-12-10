@@ -1,42 +1,34 @@
 [
   {
-    "kEn": "Dining Subpanel",
-    "kEs": "Subtablero del comedor",
-    "kRu": "Щиток столовой",
-    "vEn": "Eaton BRP20L125G (20 spaces) · opens into the Dining Room (84\" N of SW, 65\" center)",
-    "vEs": "Eaton BRP20L125G (20 espacios) · abre al comedor (84\" al norte de SO, centro a 65\")",
-    "vRu": "Eaton BRP20L125G (20 мест) · открывается в столовую (84\" С от ЮЗ, центр 65\")"
+    "kEn": "Art-Framed Dining Subpanel",
+    "kEs": "Subtablero oculto tras cuadro",
+    "kRu": "Щиток под откидную картину",
+    "vEn": "Flush 20-space panel fed at 80A sits centered inside an upper Dining West wall frame for a future hinged art cover, with zero outlets on that wall.",
+    "vEs": "Tablero empotrado de 20 espacios con alimentador de 80A centrado en un marco superior del comedor para futuro cuadro abatible y cero contactos en ese muro.",
+    "vRu": "Встроенный щиток на 20 мест с вводом 80А расположен в верхней рамке западной стены столовой под будущую откидную картину; розеток на этой стене нет."
   },
   {
-    "kEn": "Breakers",
-    "kEs": "Pastillas",
-    "kRu": "Автоматы",
-    "vEn": "1–8 kitchen · 9–10 HVAC contractor · 11–14 rooms (later) · 15–20 spares",
-    "vEs": "1–8 cocina · 9–10 contratista de calefacción · 11–14 cuartos (después) · 15–20 reservas",
-    "vRu": "1–8 кухня · 9–10 подрядчик по отоплению · 11–14 комнаты (позже) · 15–20 резерв"
+    "kEn": "Dedicated Kitchen Backbone",
+    "kEs": "Circuitos dedicados de cocina",
+    "kRu": "Выделенные линии кухни",
+    "vEn": "Spaces 1–8 separate East and South/West horizontal counter GFCIs, refrigerator, dishwasher, disposal option, right-cabinet gas range plug, hood, and plain entry dimmers.",
+    "vEs": "Espacios 1–8 separan contactos GFCI horizontales de cubiertas, refrigerador, lavavajillas, triturador opcional, estufa en gabinete derecho, campana y atenuadores sencillos.",
+    "vRu": "Линии 1–8 разделяют горизонтальные розетки GFCI столешниц, холодильник, посудомойку, измельчитель, розетку плиты в правом шкафу, вытяжку и простые диммеры."
   },
   {
-    "kEn": "Panel schedule",
-    "kEs": "Tabla del subtablero",
-    "kRu": "Схема щитка",
-    "vEn": "Kitchen Electrical R14, Part 1 (Guided and Builder PDF)",
-    "vEs": "Eléctrico de cocina R14, Parte 1 (PDF guiado y de obra)",
-    "vRu": "Электроплан кухни R14, часть 1 (PDF)"
+    "kEn": "Calm Room Power & Controls",
+    "kEs": "Contactos discretos en cuartos",
+    "kRu": "Аккуратные розетки в комнатах",
+    "vEn": "Spaces 11–14 replace old wiring with horizontal baseboard-band outlets across Living, Bedroom, Dining, and Hallway, dedicated Bathroom power, and a 20A Laundry outlet.",
+    "vEs": "Espacios 11–14 reemplazan circuitos viejos con contactos horizontales sobre el zoclo en Sala, Recámara, Comedor y Pasillo, además de líneas propias para Baño y Lavandería.",
+    "vRu": "Линии 11–14 заменяют старую проводку горизонтальными розетками над плинтусом в жилых комнатах и коридоре, а также отдельными линиями ванной и прачечной."
   },
   {
-    "kEn": "Conduits",
-    "kEs": "Tubos",
-    "kRu": "Трубы",
-    "vEn": "A 1 in (south side; 11–14 later) · B 1-1/4 in, C 1-1/4 in, D 1 in: empty spares · each to its own metal box",
-    "vEs": "A de 1\" (lado sur; 11 a 14 después) · B de 1-1/4\", C de 1-1/4\", D de 1\": reservas vacías · cada uno a su caja metálica",
-    "vRu": "A 1\" (южная сторона; 11–14 позже) · B 1-1/4\", C 1-1/4\", D 1\": пустой резерв · каждая в свою металлическую коробку"
-  },
-  {
-    "kEn": "Active holds",
-    "kEs": "Pausas activas",
-    "kRu": "Активные паузы",
-    "vEn": "Side notches and wall closure · Door 4 hatch: mark out only",
-    "vEs": "Muescas laterales y cierre del muro · Escotilla Puerta 4: solo marcar",
-    "vRu": "Боковые вырезы и зашивка стены · Люк Двери 4: только разметка"
+    "kEn": "Future-Ready Conduits & Spares",
+    "kEs": "Tubos y reservas a futuro",
+    "kRu": "Резерв и трубы на будущее",
+    "vEn": "Six bottom spare breaker spaces and four metal conduits rising to bonded metal attic junction boxes support Stage 2 room tie-ins and a future 240V electric range.",
+    "vEs": "Seis espacios libres inferiores y cuatro tubos metálicos hacia cajas metálicas en el ático facilitan conectar la Etapa 2 y una futura estufa eléctrica de 240V.",
+    "vRu": "Шесть резервных мест внизу щитка и четыре металлические трубы к заземлённым коробкам на чердаке готовы под второй этап и будущую электроплиту 240В."
   }
 ]

@@ -1,5 +1,9 @@
 # Electricidad y Subtablero
 
+## Concepto
+Una red eléctrica modernizada que reemplaza circuitos antiguos con un subtablero al ras de 20 espacios en el comedor, enmarcado para ocultarse tras un futuro cuadro abatible. Circuitos dedicados de cocina, contactos horizontales discretos y cuatro tubos al ático preparan la vivienda hoy y a futuro.
+
+## Planos y guías eléctricas
 <div class="u4-plan-launch-grid">
   <a class="u4-plan-launch-card is-primary" href="#doc:2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_ES">
     <span class="u4-plan-launch-kicker">1. Gabinete y tabla de 20 espacios</span>
@@ -20,9 +24,6 @@
     <span class="u4-plan-launch-cta">Abrir Plan eléctrico del baño &rarr;</span>
   </a>
 </div>
-
-## Concepto
-Un subtablero del comedor de 20 espacios alimenta toda la unidad; su tabla está en el eléctrico de cocina R14, Parte 1. Los circuitos del tablero viejo se retiran, menos la luz del clóset de lavandería y el cableado actual de la alarma de humo.
 
 ## Subtablero del comedor (1–20) y circuitos por cuarto
 - **Subtablero y espacio libre:** Eaton BRP20L125G (125A, 20 espacios) en el muro Cocina Este / Comedor Oeste. Va a 84" al norte de la esquina SO, centrado a 65" AFF, y abre hacia el comedor. Deje libres 30" × 36" × 78" al frente.
