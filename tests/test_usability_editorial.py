@@ -134,6 +134,24 @@ class EditorialTests(unittest.TestCase):
         bad = dict(good, hero=7, checklist_count=8, details_open=True)
         self.assertEqual(3, len(audit_blocks(dict(blocks=[block('Verify wall clearance.')], rhythm=bad), '#hvac', 'en', room=True)))
 
+    def test_room_plans_first_only_on_pages_that_opt_in(self):
+        good = dict(overview=1, hero=2, checklist=3, documents=4, field_note=5,
+                    details=6, checklist_count=5, details_open=False)
+        audit = lambda r: [x['reason'] for x in audit_blocks(dict(blocks=[block('Verify wall clearance.')], rhythm=r), '#electrical', 'en', room=True)]
+        strict = 'Use overview → hero → checklist → documents → field note → collapsed details.'
+        first = 'Use overview → hero → documents → checklist → field note → collapsed details (plansFirst page).'
+        plans_up = dict(good, checklist=4, documents=3)
+        # A plansFirst page passes with plans above the checklist and fails with them below it.
+        self.assertEqual([], audit(dict(plans_up, plans_first=True)))
+        self.assertEqual([first], audit(dict(good, plans_first=True)))
+        # Every other room (or an unknown setting) keeps checklist → documents, so plans moved up by mistake still fail.
+        self.assertEqual([], audit(dict(good, plans_first=False)))
+        self.assertEqual([strict], audit(dict(plans_up, plans_first=False)))
+        self.assertEqual([strict], audit(plans_up))
+        # On a plansFirst page, plans above the hero or below the field note/details, or a checklist below the field note, fail.
+        for bad in (dict(documents=1.5), dict(documents=5.5), dict(documents=7), dict(checklist=5.5)):
+            self.assertEqual([first], audit(dict(plans_up, plans_first=True, **bad)), bad)
+
     def test_room_documents_section_follows_current_documents(self):
         good = dict(overview=1, hero=2, checklist=3, documents=4, field_note=5,
                     details=6, checklist_count=5, details_open=False)

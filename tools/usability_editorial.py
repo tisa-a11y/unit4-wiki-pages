@@ -134,6 +134,7 @@ JS_EDITORIAL_BLOCKS = r"""
     overview: at('#sec-concept, .u4-room-summary'),
     hero: at('.u4-lead-pic img, #sec-renders img, #sec-visuals img, #doc img, #doc svg'),
     checklist: at('#sec-checklist'), documents: at('#sec-docs'),
+    plans_first: (() => { try { const k = decodeURIComponent((location.hash || '').slice(1)).split(/[/:?]/)[0]; const pg = (typeof PAGES === 'object' && PAGES) ? PAGES.find(x => x.key === k) : null; return pg ? pg.plansFirst === true : null; } catch (e) { return null; } })(),
     room_has_docs: (() => { try { const k = decodeURIComponent((location.hash || '').slice(1)).split(/[/:?]/)[0]; return (typeof DOCS === 'object' && DOCS) ? ((DOCS[k] || []).length > 0) : null; } catch (e) { return null; } })(),
     field_note: at('#sec-field-note, #sec-report, #field'),
     details: at('#sec-details'),
@@ -277,10 +278,18 @@ def audit_blocks(snapshot: Dict[str, Any], page: str, lang: str,
                 continue
             if rhythm.get(key) is None:
                 flag(marker, 'Missing visible room section: {}.'.format(key))
-        sequence = [rhythm.get(key) for key in ('overview', 'hero', 'checklist', 'documents', 'field_note', 'details')]
-        present = [v for v in sequence if v is not None]
+        # A page that sets "plansFirst" in its page.json lists its plans (documents) right under the key facts,
+        # before the checklist (Electrical, restored 2026-12-10). Every other room, or a page whose setting is
+        # unknown, keeps checklist → documents. Both always stay after the hero and before the field note and details.
+        if rhythm.get('plans_first') is True:
+            order = ('overview', 'hero', 'documents', 'checklist', 'field_note', 'details')
+            msg = 'Use overview → hero → documents → checklist → field note → collapsed details (plansFirst page).'
+        else:
+            order = ('overview', 'hero', 'checklist', 'documents', 'field_note', 'details')
+            msg = 'Use overview → hero → checklist → documents → field note → collapsed details.'
+        present = [v for v in (rhythm.get(key) for key in order) if v is not None]
         if present != sorted(present):
-            flag(marker, 'Use overview → hero → checklist → documents → field note → collapsed details.')
+            flag(marker, msg)
         if rhythm.get('details_open'):
             flag(marker, 'Technical details must start collapsed.')
     if page.startswith('#home') and snapshot.get('home_rhythm') is not None:
