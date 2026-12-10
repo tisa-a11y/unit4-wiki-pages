@@ -10,25 +10,25 @@
   <a class="u4-plan-launch-card" href="#plan:kitchen-floor-plan">
     <span class="u4-plan-launch-kicker">2. Planta y Gabinetes</span>
     <strong class="u4-plan-launch-title">Planta de Cocina Completa y Lista de Gabinetes</strong>
-    <span class="u4-plan-launch-desc">Trazo en L de 147&quot; &times; 126-1/4&quot;, esquinero SE de 36&quot;, lavavajillas de 24&quot; frente terminado, tarja de 30&quot; y 4 elevaciones.</span>
+    <span class="u4-plan-launch-desc">Trazo en L con esquinero Sureste de 36&quot;, lavavajillas de 24&quot; con frente terminado, tarja de 30&quot; y 4 elevaciones.</span>
     <span class="u4-plan-launch-cta">Abrir Planta de Cocina &rarr;</span>
   </a>
   <a class="u4-plan-launch-card" href="#plan:kitchen-west-ks4">
-    <span class="u4-plan-launch-kicker">3. Guía del Muro Oeste</span>
+    <span class="u4-plan-launch-kicker">3. Guía del Muro Oeste y Ducto</span>
     <strong class="u4-plan-launch-title">Plan del Muro de Estufa y Campana</strong>
-    <span class="u4-plan-launch-desc">Guía en 5 pasos para estufa Viking de 30&quot;, moldura isla 1&quot;, caja al ras de campana Zephyr (83&quot;&ndash;86&quot; AFF) y junta azulejo/tablaroca.</span>
+    <span class="u4-plan-launch-desc">Estufa de gas de 30&quot; con moldura baja, campana inoxidable con cajillo pintado a techo, salida vertical a azotea y azulejo a techo.</span>
     <span class="u4-plan-launch-cta">Abrir Plan de Estufa y Campana &rarr;</span>
   </a>
 </div>
 
 ## Concepto
-Cocina en L de 147" × 126-1/4" con gabinetes bajos verde oscuro, herrajes de latón y cubiertas claras. El azulejo sube hasta el techo de 121-1/2" detrás de la estufa Viking de 30", sin gabinetes altos junto a la campana Zephyr.
+Una cocina eduardiana luminosa en L que combina gabinetes preacabados y herrajes de latón con cubiertas claras y azulejo hasta el techo detrás de la estufa. Al entrar desde el pasillo, el refrigerador inicia el tramo Este hacia la tarja bajo la ventana Sur, con estufa de gas y campana al Oeste.
 
-## Trazo, Electricidad e Instalaciones
-- **Cableado eléctrico, circuitos 1 a 8:** Seguir el [Plan guiado eléctrico de cocina R14](#doc:2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_ES), parte por parte. Cero tornillos detrás del subtablero del comedor en el muro este (13"–27-1/2" N de SE, 53"–77" AFF); placas de acero de 1/16" en los barrotes arriba. Dejar libre el hueco de 48"–72" O del lavavajillas: el lavavajillas (4) y el triturador (5) comparten una caja doble dentro del gabinete de la tarja, a unas 15" AFF.
-- **Revisión de Cubierta de Campana Zephyr:** Medir y fotografiar la separación exacta entre la cubierta armada y el techo terminado antes de definir 1 de las 4 opciones (extensión Z1C-00SA, cubierta inoxidable, cajillo crema o arco crema).
-- **Gabinetes, Lavavajillas 24" y Ventana:** El tren de gabinetes usa esquinero diagonal SE de 36", gabinete de 12", lavavajillas de 24" con frente terminado (sin panel de puerta), tarja de 30", cajonera Este de 18" y alacena Este de 30"; mantener aparte el contramarco de ventana.
-- **Estiba de Tablaroca y Refrigerador:** Confirmar conteo en obra y estiba plana en seco fuera de la cocina para las 43 hojas de tablaroca de 1/2" (solo estibar, no cerrar muros). Verificar placa de datos al recibir el refrigerador Haier de 28".
+## Distribución, Gabinetes y Equipos
+- **Tren en L del muro Este al Sur:** Refrigerador inoxidable, cajonera de 18 pulgadas y alacena de 30 pulgadas al Este giran por el esquinero Sureste (con alacena esquinera y repisas abiertas al Sur) hacia basurero extraíble de 12 pulgadas, lavavajillas de 24 pulgadas con frente terminado y tarja de 30 pulgadas.
+- **Muro Oeste de estufa y campana:** Estufa de gas de 30 pulgadas con moldura trasera baja de 1 pulgada bajo campana tipo chimenea de acero inoxidable (sin alacenas laterales), con azulejo hasta el techo rematado en cerámica o madera pintada (cero perfiles metálicos).
+- **Cajillo pintado a techo y salida directa a azotea:** Un cajillo rectangular pintado cubre el remate superior de la campana y un ducto metálico rígido nuevo de 6 pulgadas sube recto por el ático hacia la azotea (dejando desconectado el ducto antiguo).
+- **Cierre de nicho antiguo y circuitos de cocina:** Sellar contra intemperie, aislar y cerrar al ras el antiguo nicho del muro Sur detrás de gabinetes; tender desde el subtablero del comedor circuitos propios para contactos GFCI horizontales, equipos y dos atenuadores sencillos al entrar (luz general y colgante sobre tarja).
 
 ## Pausas Activas Antes de Cerrar
-- **Pausar Tarja, Muro del Tablero y Cierre:** No fijar el gabinete de tarja, no ranurar ni cerrar el muro del Subtablero ni colocar tablaroca antes de aprobar las instalaciones abiertas (fotos si puedes).
+- **Pausar gabinete de tarja, muro del subtablero y tablaroca:** Mantener las hojas de tablaroca de 1/2 pulgada estibadas en seco fuera de la cocina y no fijar la tarja, no cerrar el vano del subtablero del comedor ni cerrar muros hasta verificar trazos en L e instalaciones abiertas.

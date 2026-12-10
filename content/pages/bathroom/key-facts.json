@@ -1,34 +1,34 @@
 [
   {
-    "kEn": "Room & outward door",
-    "kEs": "Medidas y puerta",
-    "kRu": "Размеры и дверь",
-    "vEn": "72-1/8\" × 82-1/8\" (69-5/16\" tub wall) · 28\" outward hallway door",
-    "vEs": "72-1/8\" × 82-1/8\" (tina 69-5/16\") · puerta abatible 28\" al pasillo",
-    "vRu": "72-1/8\" × 82-1/8\" (ванна 69-5/16\") · дверь 28\" наружу в коридор"
+    "kEn": "Layout & Entry",
+    "kEs": "Distribución y acceso",
+    "kRu": "Планировка и вход",
+    "vEn": "Outward-swing hallway door opens to the left-wall pedestal sink, right-wall toilet, and back-wall alcove tub with a frosted window and hinged glass screen.",
+    "vEs": "Puerta abatible al pasillo abre al lavabo de pedestal a la izquierda, inodoro a la derecha y tina al fondo con ventana esmerilada y mampara de cristal abatible.",
+    "vRu": "Распашная дверь наружу в коридор открывается к раковине на пьедестале слева, унитазу справа и ванне у дальней стены с матовым окном и стеклянной шторкой."
   },
   {
-    "kEn": "Wet-wall tile & niches",
-    "kEs": "Azulejo y nichos",
-    "kRu": "Плитка и ниши",
-    "vEn": "AO Ice White 3×6 to 93-1/4\" · 46 bullnose + C1 + 2× 24×48 niche slabs (after window)",
-    "vEs": "AO Ice White 3×6 a 93-1/4\" · 46 boleados + C1 + 2 placas 24×48 (tras ventana)",
-    "vRu": "AO Ice White 3×6 до 93-1/4\" · 46 булноузов + C1 + 2 плиты 24×48 (после окна)"
+    "kEn": "Tub & Shower Alcove",
+    "kEs": "Zona húmeda de tina",
+    "kRu": "Ниша ванны и душа",
+    "vEn": "Glossy white subway tile finished with ceramic bullnose edges (no metal trim), marble tub surround, and two recessed white porcelain shower niches.",
+    "vEs": "Azulejo blanco brillante tipo metro con remate cerámico boleado (sin perfiles metálicos), cubierta de mármol en tina y dos nichos empotrados de porcelanato blanco.",
+    "vRu": "Глянцевая белая плитка «кабанчик» с керамическим закруглённым краем без металла, мраморный борт ванны и две встроенные белые фарфоровые ниши."
   },
   {
-    "kEn": "3-bay 43\" wainscot",
-    "kEs": "Lambrín 43\" (3 bahías)",
-    "kRu": "Панели 43\" (3 секции)",
-    "vEn": "8 portrait bays · 18 sticks (West 45-1/2\", South 32-5/8\", East 47-1/8\") on 1/8\" shims",
-    "vEs": "8 bahías · 18 tiras (Oeste 45-1/2\", Sur 32-5/8\", Este 47-1/8\") sobre calzas 1/8\"",
-    "vRu": "8 рамок · 18 реек (Запад 45-1/2\", Юг 32-5/8\", Восток 47-1/8\") на клиньях 1/8\""
+    "kEn": "Dry Walls & Wood Trim",
+    "kEs": "Muros secos y carpintería",
+    "kRu": "Сухие стены и дерево",
+    "vEn": "Painted 43-inch solid-pine beaded wainscoting with 9-1/2-inch pine baseboards, solid pine window and door casings, and clean painted upper walls with no crown.",
+    "vEs": "Lambrín pintado de pino sólido a 43 pulgadas con zoclo de pino de 9-1/2 pulgadas, marcos de pino sólido en puerta y ventana, y muros altos lisos sin cornisa.",
+    "vRu": "Крашеные панели из массива сосны высотой 43 дюйма с сосновым плинтусом 9-1/2 дюйма, цельные наличники окна и двери, гладкие верхние стены без потолочного карниза."
   },
   {
-    "kEn": "Circuit #13 & fixtures",
-    "kEs": "Circuito #13 y muebles",
-    "kRu": "Линия #13 и приборы",
-    "vEn": "Subpanel 20A BR120 (7 boxes, BFAN 12.5\"E×15\"S) · B19 16×24 surface cabinet",
-    "vEs": "Subtablero 20A BR120 (7 cajas, BFAN 12.5\"E×15\"S) · botiquín B19 16×24",
-    "vRu": "Щиток столовой 20А BR120 (7 точек, BFAN 12.5\"В×15\"Ю) · шкафчик B19 16×24"
+    "kEn": "Lighting & Brass Finishes",
+    "kEs": "Iluminación y acabados",
+    "kRu": "Свет и латунные акценты",
+    "vEn": "Champagne Bronze plumbing hardware, a surface-mounted arched gold medicine cabinet flanked by satin brass sconces, and separate wall switches for the ceiling light and sconces.",
+    "vEs": "Grifería Champagne Bronze, botiquín arqueado dorado sobrepuesto flanqueado por arbotantes de latón satinado y apagadores independientes para luz de techo y arbotantes.",
+    "vRu": "Сантехника Champagne Bronze, накладной арочный золотой шкафчик с парными бра из матовой латуни по бокам и раздельные выключатели для потолочного света и бра."
   }
 ]

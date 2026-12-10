@@ -1,34 +1,34 @@
 [
   {
-    "kEn": "Room",
-    "kEs": "Cuarto",
-    "vEn": "147\" × 126\" · ceiling 121-1/2\"",
-    "vEs": "147\" × 126\" · techo 121-1/2\"",
-    "kRu": "Помещение",
-    "vRu": "147\" × 126\" · потолок 121-1/2\""
+    "kEn": "L-Shaped Layout",
+    "kEs": "Distribución en L",
+    "kRu": "Г-образная планировка",
+    "vEn": "East refrigerator and drawer run turns the Southeast corner into the South window run (trash pull-out, finished-front dishwasher, and sink), with the gas range on the West wall.",
+    "vEs": "El tramo Este de refrigerador y cajones gira en la esquina Sureste hacia el muro Sur de ventana (basurero extraíble, lavavajillas de frente terminado y tarja), con estufa al Oeste.",
+    "vRu": "Восточный ряд с холодильником и ящиками поворачивает через юго-восточный угол к южному окну (выдвижное ведро, посудомойка с готовым фасадом и мойка), газовая плита — на Западе."
   },
   {
-    "kEn": "Cabinets",
-    "kEs": "Gabinetes",
-    "vEn": "South base 12\" · East drawers 18\" · East upper 30\" · none beside hood",
-    "vEs": "Bajo Sur 12\" · cajones Este 18\" · alto Este 30\" · ninguno junto a campana",
-    "kRu": "Шкафы",
-    "vRu": "Юг низ 12\" · Восток ящики 18\" · Восток верх 30\" · без шкафов у вытяжки"
+    "kEn": "Cabinetry & Surfaces",
+    "kEs": "Gabinetes y cubiertas",
+    "kRu": "Шкафы и поверхности",
+    "vEn": "Prefinished cabinets with brass hardware, a built Southeast corner upper with adjacent open shelving on the South wall, light countertops, and the old pie-safe recess closed flush.",
+    "vEs": "Gabinetes preacabados con herrajes de latón, alacena esquinera Sureste con repisas abiertas contiguas en el muro Sur, cubiertas claras y el antiguo nicho cerrado al ras.",
+    "vRu": "Шкафы заводской отделки с латунной фурнитурой, угловой верхний шкаф на юго-востоке с открытыми полками рядом на южной стене, светлые столешницы и зашитая заподлицо старая ниша."
   },
   {
-    "kEn": "Electrical",
-    "kEs": "Electricidad",
-    "vEn": "8 circuits from the Dining Subpanel",
-    "vEs": "8 circuitos desde el subtablero del comedor",
-    "kRu": "Электрика",
-    "vRu": "8 линий от щитка столовой"
+    "kEn": "Range & Hood Wall",
+    "kEs": "Muro de estufa y campana",
+    "kRu": "Стена плиты и вытяжки",
+    "vEn": "Full-height statement tile to the ceiling (ceramic or wood edge finish, no metal trim) beneath a stainless chimney hood with a painted ceiling box venting straight through the roof.",
+    "vEs": "Azulejo protagónico hasta el techo (remate cerámico o de madera, sin metal) bajo campana de acero inoxidable con cajillo pintado a techo y ducto vertical directo hacia la azotea.",
+    "vRu": "Акцентная плитка на всю высоту до потолка (край из керамики или дерева, без металла) под стальной вытяжкой с крашеным потолочным коробом и прямым вертикальным выводом через крышу."
   },
   {
-    "kEn": "Wait",
-    "kEs": "Esperar",
-    "vEn": "Sink cabinet · closing the panel wall",
-    "vEs": "Gabinete de la tarja · cerrar el muro del tablero",
-    "kRu": "На паузе",
-    "vRu": "Тумба мойки · зашивка стены щитка"
+    "kEn": "Lighting & Power",
+    "kEs": "Iluminación y energía",
+    "kRu": "Освещение и питание",
+    "vEn": "Main ceiling light plus a single pendant centered over the sink on two plain entry dimmers, horizontal counter GFCI outlets, and dedicated kitchen circuits from the Dining Subpanel.",
+    "vEs": "Luz general de techo y lámpara colgante centrada sobre la tarja con dos atenuadores sencillos al entrar, contactos GFCI horizontales en cubierta y circuitos propios desde el subtablero del comedor.",
+    "vRu": "Основной потолочный свет и один подвесной светильник по центру мойки на двух простых диммерах у входа, горизонтальные розетки GFCI над столешницей и отдельные линии от щитка столовой."
   }
 ]

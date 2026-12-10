@@ -5231,7 +5231,7 @@ function docsBlock(key){
 
 function crewRoom(p, srcMd){
   const es = LANG==="es", ru = LANG==="ru"; const {secs} = crewSplit(srcMd);
-  const concept = secs.find(s=>/^(Concept|Concepto|Концепция)\b/i.test(s.h));
+  const concept = secs.find(s=>/^(?:(?:Concept|Concepto)\b|Концепция(?=$|[\s:—–-]))/i.test(s.h));
   const rest = secs.filter(s=>s!==concept && s.h);
   const label = pageLabel(p);
   let h = "";
