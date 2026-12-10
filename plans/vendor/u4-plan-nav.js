@@ -35,6 +35,10 @@
       apiSlug: "kitchen-west-ks4",
       localUrls: ["../../content/data/kitchen-west-ks4-plan-data.json"]
     },
+    "kitchen-hood-exhaust": {
+      apiSlug: "kitchen-hood-exhaust",
+      localUrls: ["../../content/data/kitchen-hood-exhaust-plan-data.json"]
+    },
     "bathroom-tile": {
       apiSlug: "bathroom",
       localUrls: ["../../content/data/bathroom-plan-data.json"]
@@ -150,6 +154,21 @@
       labelEn: "Kitchen West Range & Hood Wall",
       labelEs: "Cocina: Muro de Estufa y Campana",
       labelRu: "Кухня: Западная стена плиты и вытяжки",
+      group: "kitchen"
+    },
+    {
+      id: "kitchen-hood-exhaust",
+      rel: "../kitchen-hood-exhaust/index.html",
+      roomHash: "kitchen-oven-range",
+      roomEn: "Kitchen",
+      roomEs: "Cocina",
+      roomRu: "Кухня",
+      shortEn: "Hood Vent & Roof",
+      shortEs: "Ducto y Azotea",
+      shortRu: "Вытяжка и крыша",
+      labelEn: "Kitchen Hood Vent & Flat-Roof Penetration Plan",
+      labelEs: "Cocina: Ventilación de Campana y Salida por Azotea Plana",
+      labelRu: "Кухня: Вытяжка и проход плоской крыши",
       group: "kitchen"
     },
     {
@@ -507,6 +526,10 @@
       en: "../../documents/kitchen/2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_EN.pdf",
       es: "../../documents/kitchen/2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_ES.pdf"
     },
+    "kitchen-hood-exhaust": {
+      en: "../../plans/kitchen-hood-exhaust/guided-en.pdf",
+      es: ""
+    },
     "kitchen-floor-plan": {
       en: "../../documents/kitchen/2026-11-30_U4_Kitchen_Floor-and-Cabinet-Plan_RevR4_EN.pdf",
       es: "../../documents/kitchen/2026-11-30_U4_Kitchen_Floor-and-Cabinet-Plan_RevR4_ES.pdf"
@@ -541,7 +564,7 @@
   function getStaticPdfUrl(planIdOpt, langOpt) {
     var pair = getStaticPdfPair(planIdOpt);
     var l = normLang(langOpt || state.lang);
-    return l === "es" ? pair.es : pair.en;
+    return (l === "es" && pair.es) ? pair.es : pair.en;
   }
 
   function triggerPrintPdf(ev) {
@@ -1614,10 +1637,11 @@
 
         var pdfGrp = shell.querySelector(".u4h-inline-pdf-group");
         if (pdfGrp) {
+          var primaryHref = primaryPdf || pdfPair.en || "";
           pdfGrp.innerHTML =
             '<span class="u4h-inline-pdf-lbl">&#128424; ' + esc(staticGroupLbl) + "</span>" +
-            '<a class="u4h-inline-pdf-btn is-primary" href="' + esc(primaryPdf) + '" target="_blank" rel="noopener">' + esc(primaryPdfLbl) + "</a>" +
-            '<a class="u4h-inline-pdf-btn" href="' + esc(secondaryPdf) + '" target="_blank" rel="noopener">' + esc(secondaryPdfLbl) + "</a>";
+            (primaryHref ? '<a class="u4h-inline-pdf-btn is-primary" href="' + esc(primaryHref) + '" target="_blank" rel="noopener">' + esc(primaryPdfLbl) + "</a>" : "") +
+            (secondaryPdf ? '<a class="u4h-inline-pdf-btn" href="' + esc(secondaryPdf) + '" target="_blank" rel="noopener">' + esc(secondaryPdfLbl) + "</a>" : "");
         }
 
         var pBtn = shell.querySelector(".u4h-tab-arrow.is-prev");

@@ -36,6 +36,7 @@ INTERACTIVE_PLANS = (
     "bathroom-tile",
     "kitchen-electrical",
     "kitchen-west-ks4",
+    "kitchen-hood-exhaust",
     "kitchen-floor-plan",
     "dining-subpanel",
     "murphy-door",
