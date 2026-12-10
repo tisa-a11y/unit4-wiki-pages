@@ -1,6 +1,6 @@
 {
   "plan_slug": "kitchen-hood-exhaust",
-  "revision": "R5",
+  "revision": "R7",
   "issue_date_human": "December 9, 2026",
   "status": "Hold: Owner Go + Site Checks Before Roof Cut",
   "address": "1231 11th Avenue Unit 4, San Francisco, CA",
@@ -18,7 +18,7 @@
       "chimney_width_in": "8-5/8\"",
       "chimney_depth_in": "7-1/2\"",
       "collar_setback_from_tile_in": "3-3/4\"",
-      "stock_cover_reach_aff_in": "110\" to 117\"",
+      "stock_cover_reach_aff_in": "111\" to 117\"",
       "airflow_cfm": 685,
       "outlet_in": "6\" round vertical top outlet only",
       "power": "120 V, 60 Hz, 415 W max, hardwired on Dining Subpanel circuit 7 (15 A arc-fault breaker with handle lock, white 14/2 cable)",
@@ -68,7 +68,7 @@
       "inside_clear_opening": "8-7/8\" wide by 7-5/8\" deep (1/8\" clearance per side around 8-5/8\" by 7-1/2\" stainless cover)",
       "front_face": "10-3/8\" wide by (measured ceiling gap + 1\" overlap) tall, 3/4\" thick (runs past both side returns)",
       "side_returns": "2 pieces, each 7-5/8\" deep by (measured ceiling gap + 1\" overlap) tall, 3/4\" thick (butt to wall tile)",
-      "cleats": "Four 2x2 corner cleat blocks (each 1-1/2\" by 1-1/2\" by 1-3/4\" long at the 4 inside corners, sitting 9/16\" to 5/8\" clear of the 6\" pipe), pre-drilled and fastened with #10 x 3-1/2\" wood screws into two flat 2x4 attic blocks placed alongside the south and north edges of the 6-1/2\" pipe hole"
+      "cleats": "Four 2x2 corner cleat blocks (each 1-1/2\" tall vertically by 1-1/2\" wide by 1-3/4\" long at the 4 inside corners, sitting at least 9/16\" clear of the 6\" pipe), pre-drilled and fastened up from below into two 12\" flat 2x4 attic blocks (0\" to 12\" off the west-wall framing top plate alongside the south and north edges of the 6-1/2\" hole) using #10 x 3-1/2\" wood screws when ceiling plaster plus lath is 1\" or less, or #10 x 4\" wood screws when plaster plus lath is 1\" to 1-1/2\""
     },
     "hd1_box": {
       "type": "1-gang 2\" by 3\" metal wall box (2-3/4\" cover plate) set 1\" proud of studs so its face finishes flush with 1/2\" HardieBacker and tile",
@@ -99,9 +99,14 @@
       "how_to_choose": "Measure middle attic joint to roof deck, add 1-1/2\" overlap plus cone height plus 4\", pre-cut in Part 3, and trim in Part 4."
     },
     {
-      "decision": "4. Box height",
-      "options_and_window": "Rip 1x14 pine between 5-1/2\" and 12-1/2\" tall depending on where the stainless cover stops (110\" to 117\").",
-      "how_to_choose": "Raise the upper stainless cover in Part 5, measure the open ceiling gap (4-1/2\" to 11-1/2\"), and add 1\" overlap."
+      "decision": "4. Cleat screws",
+      "options_and_window": "Use #10 by 3-1/2\" wood screws when ceiling plaster plus lath is 1\" or less, or #10 by 4\" wood screws when plaster plus lath is 1\" to 1-1/2\".",
+      "how_to_choose": "Measure plaster plus lath thickness at the existing 6\" ceiling hole in Part 5 so all four 2x2 corner cleats bite at least 3/4\" into the 12\" attic blocks."
+    },
+    {
+      "decision": "5. Box height",
+      "options_and_window": "Rip 1x14 pine between 5-1/2\" and 11-1/2\" tall depending on where the stainless cover stops (111\" to 117\" above finished floor).",
+      "how_to_choose": "Raise the upper stainless cover in Part 5, measure the open ceiling gap (4-1/2\" to 10-1/2\"), and add 1\" overlap."
     }
   ],
   "materials_to_buy": [
@@ -110,9 +115,9 @@
       "plain_item": "6\" by 5-ft smooth rigid 26-gauge galvanized steel round duct pipe",
       "spec": "26-gauge snap-lock straight round pipe, smooth interior (assembled one 5-ft section at a time)",
       "plain_spec": "Straight snap-lock smooth steel pipe; assemble bottom, middle, and pre-cut top sections one by one",
-      "net_needed": "11 ft 3 in to 12 ft 7 in rounded range (11 ft 10-3/4 in nominal)",
+      "net_needed": "11 ft 3 in to 12 ft 7 in range (11 ft 10-3/4 in nominal; 3\" field allowance)",
       "buy_qty": "3 sticks of 5 ft (15 ft; 14 ft 9 in usable)",
-      "note": "Check hood collar fit first; pre-cut top stick before lowering and point crimped male ends downward."
+      "note": "Check Zephyr collar fit first; slip bottom over collar, pre-cut top stick, use sleeves on cut ends."
     },
     {
       "item": "6\" galvanized round crimped connector sleeves (couplings)",
@@ -130,7 +135,8 @@
       "plain_spec": "Recommended low-slope flashing cone at least 8\" tall matched to existing flat-roof surface (granule roll, tar and gravel, or smooth sheet)",
       "net_needed": "1 flat-roof penetration flashing assembly",
       "buy_qty": "1 tall-cone flat-roof flashing + 2 tubes roof sealant",
-      "note": "Inspect existing flat-roof surface on site before buying; licensed roofer bonds base watertight (cold adhesive or fire-watched torch)."
+      "note": "Inspect existing flat-roof surface on the roof (HE-05 step 3) before buying; licensed roofer bonds base watertight (prefer cold adhesive or fire-watched torch).",
+      "guided_note": "Inspect the flat-roof surface in Part 2 before buying; licensed roofer bonds base watertight (prefer cold adhesive or fire-watched torch)."
     },
     {
       "item": "6\" galvanized storm collar + raised 6\" metal gooseneck damper cap",
@@ -171,11 +177,11 @@
     {
       "item": "3-sided painted wood ceiling box stock, 4 corner cleats, 2x4 attic blocking & finish kit",
       "plain_item": "3-sided ceiling box board (1x14 pine), 2x2 corner cleats, 2x4 attic blocking & finish kit",
-      "spec": "Recommended 1x14 x 6-ft primed pine (13-1/4\" wide) + 2x2 x 4-ft (four 1-3/4\" corner blocks) + 2x4 x 8-ft flat attic side blocks + #10 x 3-1/2\" wood screws (and #10 x 4\" fallback if plaster exceeds 1-1/4\") + galvanized 16-ga x 1-3/4\" finish nails & 18-ga x 1-1/2\" corner brads + spackle, 1 qt primer, paintable caulk & 100% silicone",
-      "plain_spec": "Recommended 1x14 by 6-ft primed solid pine (13-1/4\" wide) + 2x2 stock for four 1-3/4\" corner blocks + 2x4 by 8-ft attic blocking + #10 by 3-1/2\" wood screws (plus #10 by 4\" if ceiling plaster exceeds 1-1/4\") + galvanized 16-gauge by 1-3/4\" finish nails & 18-gauge by 1-1/2\" corner brads + spackle, 1 quart primer, paintable acrylic caulk & 100% silicone",
-      "net_needed": "10-3/8\" front + two 7-5/8\" side returns; four 2x2 corner blocks; two flat 2x4 attic blocks clear alongside 6-1/2\" hole (south 26-1/4\" to 29-3/4\", north 36-1/4\" to 39-3/4\" from south, 0\" to 8\" off west wall; verify joists on site)",
-      "buy_qty": "1 board 1x14 x 6-ft + 1 stick 2x2 x 4-ft + 1 stud 2x4 x 8-ft + 1 box #10 x 3-1/2\" screws + galvanized 16-ga & 18-ga nails + 1 pt spackle + 1 qt primer + 1 tube paintable caulk + 1 tube 100% silicone (paint after owner picks color)",
-      "note": "Prime all 6 faces first; nail, fill, sand, spot-prime, caulk ceiling seam, and paint BEFORE running 100% silicone at wall tile."
+      "spec": "Recommended 1x14 x 6-ft primed pine + 2x2 x 4-ft (four 1-1/2\" tall x 1-3/4\" cleats) + 2x4 x 8-ft (two 12\" blocks) + #10 x 3-1/2\" (toe-screws & plaster up to 1\") + #10 x 4\" (plaster 1\" to 1-1/2\") + galv. 16-ga x 1-3/4\" & 18-ga x 1-1/2\" nails + spackle, 1 qt primer, caulk & 100% silicone",
+      "plain_spec": "Recommended 1x14 by 6-ft primed solid pine (13-1/4\" wide) + 2x2 stock for four 1-1/2\" tall by 1-3/4\" long corner blocks + 2x4 by 8-ft attic blocking + #10 by 3-1/2\" wood screws (for attic toe-screws and ceiling plaster 1\" or less) + #10 by 4\" wood screws (when ceiling plaster is 1\" to 1-1/2\") + galvanized 16-gauge by 1-3/4\" finish nails & 18-gauge by 1-1/2\" corner brads + spackle, 1 quart primer, paintable acrylic caulk & 100% silicone",
+      "net_needed": "10-3/8\" front + two 7-5/8\" sides; four 2x2 cleats; two 12\" flat 2x4 blocks clear of hole (S 26-1/4\" to 29-3/4\", N 36-1/4\" to 39-3/4\", 0\" to 12\" off west top plate)",
+      "buy_qty": "1 board 1x14 x 6-ft + 1 stick 2x2 x 4-ft + 1 stud 2x4 x 8-ft + 1 box #10 x 3-1/2\" + 1 pack #10 x 4\" screws + galv. 16-ga & 18-ga nails + spackle, 1 qt primer, caulk & silicone",
+      "note": "Toe-screw 12\" attic blocks sideways to joists (never into lath); prime 6 faces, sand, caulk & paint BEFORE 100% silicone."
     }
   ],
   "equipment_and_tools": [
@@ -233,9 +239,9 @@
       "check": "Confirm 8\" to 10\" center duct bay around 33\" from south stays clear up to the 121-1/2\" ceiling hole."
     },
     {
-      "item": "Old former kitchen duct in south wall chase (keep disconnected)",
-      "state": "Disconnected legacy duct inside south/left framed chase (not part of this hood run)",
-      "check": "Hold end-cap purchase until old duct endpoints are traced and diameter is measured."
+      "item": "Old south-chase former kitchen duct (keep disconnected)",
+      "state": "Disconnected former kitchen duct inside south wall chase (not part of this hood run)",
+      "check": "Hold end-cap purchase until old south-chase former kitchen duct endpoints are traced and diameter is measured."
     }
   ],
   "open_items": [
@@ -249,7 +255,7 @@
     },
     {
       "title": "OPEN — Makeup-air check (resolve before roof cut)",
-      "detail": "Resolve makeup-air applicability for the 685 CFM hood with the attic gas furnace before cutting the roof (recommended: confirm natural-infiltration / worst-case furnace draft test path with HVAC contractor before roof cut, then verify draft at heating commissioning; see Heating / HVAC Plan)."
+      "detail": "Resolve makeup-air applicability for the 685 cubic feet per minute hood with the attic gas furnace before cutting the roof (recommended: confirm natural-infiltration / worst-case furnace draft test path with heating contractor before roof cut, then verify draft at heating commissioning; see Heating / HVAC Plan)."
     },
     {
       "title": "OPEN — Old south-chase former kitchen duct cap",

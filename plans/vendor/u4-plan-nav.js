@@ -526,6 +526,10 @@
       en: "../../documents/kitchen/2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_EN.pdf",
       es: "../../documents/kitchen/2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_ES.pdf"
     },
+    "kitchen-hood-exhaust": {
+      en: "../../plans/kitchen-hood-exhaust/guided-en.pdf",
+      es: ""
+    },
     "kitchen-floor-plan": {
       en: "../../documents/kitchen/2026-11-30_U4_Kitchen_Floor-and-Cabinet-Plan_RevR4_EN.pdf",
       es: "../../documents/kitchen/2026-11-30_U4_Kitchen_Floor-and-Cabinet-Plan_RevR4_ES.pdf"
@@ -560,7 +564,7 @@
   function getStaticPdfUrl(planIdOpt, langOpt) {
     var pair = getStaticPdfPair(planIdOpt);
     var l = normLang(langOpt || state.lang);
-    return l === "es" ? pair.es : pair.en;
+    return (l === "es" && pair.es) ? pair.es : pair.en;
   }
 
   function triggerPrintPdf(ev) {
@@ -1633,10 +1637,11 @@
 
         var pdfGrp = shell.querySelector(".u4h-inline-pdf-group");
         if (pdfGrp) {
+          var primaryHref = primaryPdf || pdfPair.en || "";
           pdfGrp.innerHTML =
             '<span class="u4h-inline-pdf-lbl">&#128424; ' + esc(staticGroupLbl) + "</span>" +
-            '<a class="u4h-inline-pdf-btn is-primary" href="' + esc(primaryPdf) + '" target="_blank" rel="noopener">' + esc(primaryPdfLbl) + "</a>" +
-            '<a class="u4h-inline-pdf-btn" href="' + esc(secondaryPdf) + '" target="_blank" rel="noopener">' + esc(secondaryPdfLbl) + "</a>";
+            (primaryHref ? '<a class="u4h-inline-pdf-btn is-primary" href="' + esc(primaryHref) + '" target="_blank" rel="noopener">' + esc(primaryPdfLbl) + "</a>" : "") +
+            (secondaryPdf ? '<a class="u4h-inline-pdf-btn" href="' + esc(secondaryPdf) + '" target="_blank" rel="noopener">' + esc(secondaryPdfLbl) + "</a>" : "");
         }
 
         var pBtn = shell.querySelector(".u4h-tab-arrow.is-prev");

@@ -342,8 +342,8 @@ a { color: #0d5c50; }
 """
 
 
-def svg_locator_strip(active_part: int, height: int = 180) -> str:
-    """Compact vertical 'ZONE' elevation locator on the right side (x=514..590) of Guided Parts 1..5 SVGs."""
+def svg_locator_strip(active_part: int, height: int = 180, x0: int = 514) -> str:
+    """Compact vertical 'ZONE' elevation locator on the right side of Guided Parts 1..5 SVGs."""
     zones = [
         ("Cap/Cone", 28, 22, active_part == 4),
         ("Roof Deck", 52, 22, active_part in (2, 4)),
@@ -351,9 +351,10 @@ def svg_locator_strip(active_part: int, height: int = 180) -> str:
         ("Ceiling", 104, 22, active_part in (3, 5)),
         ("Kitchen", 128, 26, active_part in (1, 3)),
     ]
+    cx = x0 + 38
     out = [
-        f'<rect x="514" y="8" width="76" height="{height - 16}" fill="#f3f8f7" stroke="#9ab3ae" stroke-width="1.1" rx="4"/>',
-        '<text x="552" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#143b35">ZONE</text>',
+        f'<rect x="{x0}" y="8" width="76" height="{height - 16}" fill="#f3f8f7" stroke="#9ab3ae" stroke-width="1.1" rx="4"/>',
+        f'<text x="{cx}" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#143b35">ZONE</text>',
     ]
     for label, zy, zh, is_act in zones:
         fill = "#ffe5b4" if is_act else "#ffffff"
@@ -362,10 +363,10 @@ def svg_locator_strip(active_part: int, height: int = 180) -> str:
         fw = "800" if is_act else "600"
         tc = "#7a4206" if is_act else "#425a56"
         out.append(
-            f'<rect x="519" y="{zy}" width="66" height="{zh}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" rx="3"/>'
+            f'<rect x="{x0 + 5}" y="{zy}" width="66" height="{zh}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}" rx="3"/>'
         )
         out.append(
-            f'<text x="552" y="{round(zy + zh/2 + 3.8, 1)}" text-anchor="middle" font-size="10.5" font-weight="{fw}" fill="{tc}">{label}</text>'
+            f'<text x="{cx}" y="{round(zy + zh/2 + 3.8, 1)}" text-anchor="middle" font-size="10.5" font-weight="{fw}" fill="{tc}">{label}</text>'
         )
     return "\n  ".join(out)
 
@@ -473,7 +474,7 @@ def svg_full_vertical_section(plain_guided: bool = False) -> str:
   <text x="194" y="254" font-size="11.1" font-weight="700" fill="#2d3b42">8-5/8&quot; steel cover</text>
 
   <line x1="{X(36.3)}" y1="{round((y_hbox_hi + y_hbox_lo)/2, 1)}" x2="190" y2="286" stroke="#47635e" stroke-width="1"/>
-  <text x="194" y="285" font-size="11.1" font-weight="700" fill="#166944">1-gang box plate</text>
+  <text x="194" y="285" font-size="11.1" font-weight="700" fill="#166944">Box plate bottom</text>
   <text x="194" y="298" font-size="11.0" fill="#3f5854">~82-1/4&quot; to 85-1/4&quot;</text>
 
   <line x1="{X(47.94)}" y1="{y_hbot}" x2="190" y2="{y_hbot}" stroke="#47635e" stroke-width="1"/>
@@ -501,7 +502,9 @@ def svg_shroud_cutaway() -> str:
 
   <rect x="10" y="22" width="272" height="22" fill="#eef3f2" stroke="#8aa39e" stroke-width="1.2"/>
   <line x1="10" y1="44" x2="282" y2="44" stroke="#102e29" stroke-width="2.2"/>
-  <text x="14" y="37" font-size="10.0" fill="#2c4540">Wall + 1&quot; backer/tile</text>
+  <text x="14" y="37" font-size="10.0" font-weight="700" fill="#35524d">S</text>
+  <text x="72" y="37" text-anchor="middle" font-size="10.0" fill="#2c4540">Wall + 1&quot; backer/tile</text>
+  <text x="278" y="37" text-anchor="end" font-size="10.0" font-weight="700" fill="#35524d">N</text>
 
   <rect x="58.5" y="44" width="115" height="100" fill="#e9eff2" stroke="#102e29" stroke-width="2"/>
   <line x1="116" y1="20" x2="116" y2="152" stroke="#0b6154" stroke-width="1" stroke-dasharray="4 3"/>
@@ -603,18 +606,18 @@ def svg_flat_roof_flashing_detail(wide: bool = False) -> str:
 
 
 def svg_ceiling_box_cut_diagram() -> str:
-    """TRUE 1:6 EQUAL-SCALE (k = 13.333 units/in -> 6" = 80 units) top-down ceiling plan for Guided Part 5."""
-    loc = svg_locator_strip(5, height=186)
-    return f"""<svg viewBox="0 0 600 186" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="True 1 to 6 equal-scale top-down ceiling plan of 3-sided 1x14 pine box and four 2x2 corner cleats clear of 6 inch pipe">
-  <rect x="6" y="4" width="588" height="178" fill="#fbfdfc" stroke="#c3d4d0" rx="5"/>
-  <text x="16" y="20" font-size="10.8" font-weight="700" fill="#143b35">Ceiling Top-Down: 3-Sided 1x14 Box &amp; Four 2x2 Corner Cleats (Equal scale 1:6)</text>
+    """TRUE 1:6 EQUAL-SCALE (k = 13.333 units/in -> 6" = 80.0 units = 1.00 in across 7.97 in Letter frame) top-down ceiling plan for Guided Part 5."""
+    loc = svg_locator_strip(5, height=192, x0=550)
+    return f"""<svg viewBox="0 0 638 192" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="True 1 to 6 equal-scale top-down ceiling plan of 3-sided 1x14 pine box and four 2x2 corner cleats clear of 6 inch pipe">
+  <rect x="6" y="4" width="626" height="184" fill="#fbfdfc" stroke="#c3d4d0" rx="5"/>
+  <text x="16" y="20" font-size="11.2" font-weight="700" fill="#143b35">Ceiling Top-Down: 3-Sided 1x14 Box &amp; Four 2x2 Corner Cleats (Equal scale 1:6)</text>
 
   <!-- Tiled range wall at top (y=24..40) with explicit West wall tile & S/N labels -->
   <rect x="20" y="24" width="212" height="16" fill="#e5eeec" stroke="#35524d" stroke-width="1.2"/>
   <line x1="20" y1="40" x2="232" y2="40" stroke="#102e29" stroke-width="2.2"/>
-  <text x="26" y="36" font-size="10.5" font-weight="700" fill="#35524d">S</text>
-  <text x="126.0" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#143b35">West wall tile</text>
-  <text x="226" y="36" text-anchor="end" font-size="10.5" font-weight="700" fill="#35524d">N</text>
+  <text x="26" y="36" font-size="11.0" font-weight="700" fill="#35524d">S</text>
+  <text x="126.0" y="36" text-anchor="middle" font-size="11.0" font-weight="700" fill="#143b35">West wall tile</text>
+  <text x="226" y="36" text-anchor="end" font-size="11.0" font-weight="700" fill="#35524d">N</text>
 
   <!-- Two 3/4" x 7-5/8" side returns (10.0 x 101.7 u) -->
   <rect x="56.8" y="40.0" width="10.0" height="101.7" fill="#fcecd2" stroke="#9e6416" stroke-width="1.5"/>
@@ -623,7 +626,7 @@ def svg_ceiling_box_cut_diagram() -> str:
   <!-- Front 10-3/8" x 3/4" board (138.4 x 10.0 u) overlapping both side edges -->
   <rect x="56.8" y="141.7" width="138.4" height="10.0" fill="#f5d19b" stroke="#7a4206" stroke-width="1.7"/>
 
-  <!-- FOUR 2x2 corner cleat blocks (1-1/2" x 1-3/4" = 20.0 x 23.3 u), all 9/16"-5/8" clear of 6" pipe -->
+  <!-- FOUR 2x2 corner cleat blocks (1-1/2" x 1-3/4" = 20.0 x 23.3 u), all at least 9/16" clear of 6" pipe -->
   <rect x="66.8" y="40.0" width="20.0" height="23.3" fill="#d8f2e5" stroke="#166944" stroke-width="1.5"/>
   <rect x="165.2" y="40.0" width="20.0" height="23.3" fill="#d8f2e5" stroke="#166944" stroke-width="1.5"/>
   <rect x="66.8" y="118.4" width="20.0" height="23.3" fill="#d8f2e5" stroke="#166944" stroke-width="1.5"/>
@@ -632,26 +635,28 @@ def svg_ceiling_box_cut_diagram() -> str:
   <!-- Inner 8-5/8" x 7-1/2" stainless cover (115.0 x 100.0 u, dashed) -->
   <rect x="68.5" y="40.0" width="115.0" height="100.0" fill="none" stroke="#2d3b42" stroke-width="1.3" stroke-dasharray="4 2"/>
 
-  <!-- True-scale 6" pipe (r=40.0 u at cx=126.0, cy=90.0 -> 3-3/4" from tile, 3/4" clear front/back) -->
+  <!-- True-scale 6" pipe (r=40.0 u -> diameter 80.0 u = x 86.0..166.0) + vertical projection ticks down to 80.0 u 6" scale bar -->
+  <line x1="86.0" y1="90.0" x2="86.0" y2="165.0" stroke="#7c9893" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <line x1="166.0" y1="90.0" x2="166.0" y2="165.0" stroke="#7c9893" stroke-width="0.9" stroke-dasharray="3 2"/>
   <circle cx="126.0" cy="90.0" r="40.0" fill="#cbe7e1" stroke="#0b6154" stroke-width="1.9"/>
-  <text x="126.0" y="88" text-anchor="middle" font-size="10.6" font-weight="800" fill="#094a40">6&quot; Pipe</text>
-  <text x="126.0" y="102" text-anchor="middle" font-size="10.5" fill="#1c3d38">33&quot; center</text>
+  <text x="126.0" y="88" text-anchor="middle" font-size="11.2" font-weight="800" fill="#094a40">6&quot; Pipe</text>
+  <text x="126.0" y="102" text-anchor="middle" font-size="11.0" fill="#1c3d38">33&quot; center</text>
 
-  <!-- True 6" scale bar (80.0 u) -->
-  <line x1="22" y1="170" x2="102" y2="170" stroke="#102e29" stroke-width="2.2"/>
-  <line x1="22" y1="165" x2="22" y2="175" stroke="#102e29" stroke-width="1.6"/>
-  <line x1="102" y1="165" x2="102" y2="175" stroke="#102e29" stroke-width="1.6"/>
-  <text x="109" y="174" font-size="10.5" font-weight="700" fill="#102e29">6&quot; scale (2&quot; to 1 ft)</text>
+  <!-- True 6" scale bar (80.0 u aligned directly under 6" pipe x=86.0..166.0) -->
+  <line x1="86.0" y1="165" x2="166.0" y2="165" stroke="#102e29" stroke-width="2.2"/>
+  <line x1="86.0" y1="160" x2="86.0" y2="170" stroke="#102e29" stroke-width="1.6"/>
+  <line x1="166.0" y1="160" x2="166.0" y2="170" stroke="#102e29" stroke-width="1.6"/>
+  <text x="126.0" y="182" text-anchor="middle" font-size="11.0" font-weight="700" fill="#102e29">6&quot; scale (2&quot; to 1 ft)</text>
 
-  <!-- Right-side plain-word cut list x=242..504 -->
-  <text x="242" y="42" font-size="10.7" font-weight="700" fill="#102e29">True-Scale 1x14 Cut List (6-ft board):</text>
-  <text x="242" y="61" font-size="10.5" fill="#7a4206">1. Front board: 10-3/8&quot; wide by (gap + 1&quot;)</text>
-  <text x="242" y="79" font-size="10.5" fill="#9e6416">2. Two sides: 7-5/8&quot; deep by (gap + 1&quot;)</text>
-  <text x="242" y="97" font-size="10.5" fill="#2d3b42">3. Inside clear: 8-7/8&quot; by 7-5/8&quot; (1/8&quot; play)</text>
-  <text x="242" y="116" font-size="10.6" font-weight="700" fill="#166944">4. Four 2x2 corner blocks (1-3/4&quot; long):</text>
-  <text x="242" y="133" font-size="10.5" fill="#354c48">9/16&quot; clear of pipe; #10 x 3-1/2&quot; screws</text>
-  <text x="242" y="150" font-size="10.5" fill="#5a3609">into south &amp; north 2x4 attic blocks</text>
-  <text x="242" y="167" font-size="10.5" fill="#7a4206">5. Red fireblock caulk seals ceiling gap</text>
+  <!-- Right-side plain-word cut list x=256..536 -->
+  <text x="256" y="42" font-size="11.3" font-weight="700" fill="#102e29">True-Scale 1x14 Cut List (6-ft board):</text>
+  <text x="256" y="61" font-size="11.1" fill="#7a4206">1. Front board: 10-3/8&quot; wide by (gap + 1&quot;)</text>
+  <text x="256" y="79" font-size="11.1" fill="#9e6416">2. Two sides: 7-5/8&quot; deep by (gap + 1&quot;)</text>
+  <text x="256" y="97" font-size="11.1" fill="#2d3b42">3. Inside clear: 8-7/8&quot; by 7-5/8&quot; (1/8&quot; play)</text>
+  <text x="256" y="116" font-size="11.2" font-weight="700" fill="#166944">4. Four 2x2 corner blocks (1-3/4&quot; long):</text>
+  <text x="256" y="133" font-size="11.1" fill="#354c48">At least 9/16&quot; clear; 3-1/2&quot; or 4&quot; screws up</text>
+  <text x="256" y="150" font-size="11.1" fill="#5a3609">into 12&quot; south &amp; north 2x4 attic blocks</text>
+  <text x="256" y="167" font-size="11.1" fill="#7a4206">5. Red fireblock caulk seals ceiling gap</text>
 
   {loc}
 </svg>"""
@@ -686,7 +691,7 @@ def svg_guided_step(step_no: int) -> str:
   <text x="266" y="60" font-size="10.5" fill="#354c48">Hang bob DOWN to 33&quot; collar; shoot laser</text>
   <text x="266" y="75" font-size="10.5" fill="#354c48">or hang bob from attic roof deck to mark cut</text>
 
-  <text x="266" y="99" font-size="10.6" font-weight="700" fill="#166944">2. Box plate: 12&quot;+ above hood bottom</text>
+  <text x="266" y="99" font-size="10.6" font-weight="700" fill="#166944">2. Box plate: at least 12&quot; above hood bottom</text>
   <text x="266" y="114" font-size="10.5" fill="#7a4206">Land 90-degree whip BEFORE 6&quot; pipe</text>
   <text x="266" y="138" font-size="10.6" font-weight="700" fill="#2d3b42">3. Drill upper chimney bracket on tile now</text>
   <text x="266" y="153" font-size="10.5" fill="#354c48">Carbide/diamond bit (hammer off) before pipe</text>
@@ -862,7 +867,7 @@ def build_builder_html(d: dict) -> str:
                 <tr><td><strong>Recorded clear attic</strong></td><td><strong>66&quot; (5 ft 6 in)</strong> recorded near hallway hatch (verify at 33&quot; plumb line)</td></tr>
                 <tr><td>Flat-roof rafters + deck</td><td><strong>10&quot; nominal</strong> (8&quot; to 12&quot;, verify in field)</td></tr>
                 <tr><td><strong>Tall cone + gooseneck</strong></td><td>Recommended <strong>8&quot; to 12&quot; cone</strong> + <strong>12&quot; to 18&quot; clear cap</strong> (pipe top trimmed to cone + 4&quot;: 12&quot; to 16&quot;, 14&quot; nominal)</td></tr>
-                <tr><td><strong>Total straight 6&quot; pipe</strong></td><td><strong>11 ft 3 in to 12 ft 7 in</strong> rounded buying range (142-3/4&quot; / 11 ft 10-3/4 in nominal; includes attic &amp; cone variation) &middot; <strong>3 x 5-ft</strong></td></tr>
+                <tr><td><strong>Total straight 6&quot; pipe</strong></td><td><strong>11 ft 3 in to 12 ft 7 in</strong> rounded buying range (142-3/4&quot; / 11 ft 10-3/4 in nominal; includes 3&quot; up-or-down field attic/framing allowance) &middot; <strong>3 x 5-ft</strong></td></tr>
               </tbody>
             </table>
           </div>
@@ -913,8 +918,8 @@ def build_builder_html(d: dict) -> str:
         </div>
       </div>
       <div class="card">
-        <h3>3. Side-by-Side 2x4 Attic Blocking, Ceiling Firestop &amp; 3-Sided 1x14 Ceiling Box (Four 2x2 Corner Cleats)</h3>
-        <p><strong>Side-by-side attic blocking (clear of 6-1/2&quot; hole):</strong> In the attic, fit <strong>two flat 2x4 blocks flush on the ceiling lath clear alongside the south (26-1/4&quot; to 29-3/4&quot; from south) and north (36-1/4&quot; to 39-3/4&quot; from south) sides of the 6-1/2&quot; pipe hole</strong> (0&quot; to 8&quot; off west wall; add 2x4 cross-headers between joists first if joists run parallel to west wall — verify joist direction on site), fastened with <strong>#10 &times; 3-1/2&quot; wood screws</strong>. <strong>Firestop:</strong> Gun ASTM E814 red fireblock caulk flush into the 1/4&quot; ceiling gap around the 6&quot; pipe. <strong>Cleats &amp; covers:</strong> Slide 8-5/8&quot; &times; 7-1/2&quot; covers up to measure ceiling gap (4-1/2&quot; to 11-1/2&quot;), <strong>lower or remove upper cover for drill room</strong>, pre-drill &amp; screw <strong>four 2x2 corner cleat blocks (1-1/2&quot; &times; 1-1/2&quot; &times; 1-3/4&quot;)</strong> at the 4 inside corners of 8-7/8&quot; &times; 7-5/8&quot; (9/16&quot; to 5/8&quot; clear of pipe) into the side 2x4 blocks with #10 &times; 3-1/2&quot; screws (#10 &times; 4&quot; if plaster exceeds 1-1/4&quot;), then re-seat covers. Rip 1x14 primed pine to (gap + 1&quot; lap): two <strong>7-5/8&quot;</strong> sides + one <strong>10-3/8&quot;</strong> front. Prime all 6 faces; pin front corners with galvanized 18-ga &times; 1-1/2&quot; brads and nail box to corner cleats with galvanized 16-ga &times; 1-3/4&quot; finish nails; <strong>fill, sand, spot-prime, caulk ceiling seam, paint, let cure, then 100% silicone at wall tile last</strong>.</p>
+        <h3>3. Side-by-Side 12&quot; 2x4 Attic Blocking, Ceiling Firestop &amp; 3-Sided 1x14 Ceiling Box (Four 2x2 Corner Cleats)</h3>
+        <p><strong>Side-by-side 12&quot; attic blocking (toe-screwed to framing, clear of 6-1/2&quot; hole):</strong> In the attic, fit <strong>two flat 12&quot;-long 2x4 blocks flush on top of the ceiling lath clear alongside the south (26-1/4&quot; to 29-3/4&quot; from south) and north (36-1/4&quot; to 39-3/4&quot; from south) sides of the 6-1/2&quot; pipe hole, spanning 0&quot; to 12&quot; east off the inside face of the west-wall framing top plate</strong> (giving 4-1/8&quot; wood margin past front cleat screws at 7-7/8&quot; off top plate). <strong>Toe-screw sideways into the adjacent joist or 2x4 cross-headers between joists with #10 &times; 3-1/2&quot; screws — never drive screws downward into the ceiling lath</strong> (if a joist falls in 26-1/4&quot; to 39-3/4&quot;, drive those cleat screws straight into that joist). <strong>Firestop &amp; cleats:</strong> Gun ASTM E814 red fireblock caulk flush at ceiling. Slide covers up (111&quot; to 117&quot;) to measure gap (4-1/2&quot; to 10-1/2&quot;), <strong>lower upper cover for drill room</strong>, pre-drill &amp; screw <strong>four 2x2 corner cleats (1-1/2&quot; tall vertically &times; 1-1/2&quot; wide &times; 1-3/4&quot; long, at least 9/16&quot; clear of pipe)</strong> up into the 12&quot; blocks using <strong>#10 &times; 3-1/2&quot; screws when plaster + lath is 1&quot; or less, or #10 &times; 4&quot; screws when plaster + lath is 1&quot; to 1-1/2&quot;</strong>, then re-seat cover. Rip 1x14 pine to (gap + 1&quot;): two <strong>7-5/8&quot;</strong> sides + one <strong>10-3/8&quot;</strong> front; prime all 6 faces, pin corners (18-ga &times; 1-1/2&quot;), nail to cleats (16-ga &times; 1-3/4&quot;); <strong>fill, sand, spot-prime, caulk ceiling, paint, let cure, then 100% silicone at tile last</strong>.</p>
       </div>
     </div>
     {footer_html(d, "Never cut a roof rafter: if a rafter sits on the 33\" plumb mark, stop and ask the owner before any framing or shift.", "2 / 5")}
@@ -976,7 +981,7 @@ def build_builder_html(d: dict) -> str:
             <li><strong>Setbacks (2025 California Mechanical Code Section 502 &amp; San Francisco Mechanical Code Section 504):</strong> At least 3 ft from property lines, at least 3 ft from operable windows/doors/skylights, and at least 10 ft from mechanical air intakes (or at least 3 ft above an intake within 10 ft).</li>
             <li><strong>Recommended tall flat-roof flashing (NRCA):</strong> Minimum 8&quot; vertical base flashing above roof membrane (8&quot; to 12&quot; tall cone) + pipe trimmed to cone height + 4&quot; + clamped storm collar + 12&quot; to 18&quot; clear discharge height above roof. Licensed roofer performs membrane tie-in using cold adhesive/self-adhered plies or fire-watched torch work.</li>
             <li><strong>Rafter stop rule:</strong> Never cut a structural roof rafter; stop and ask owner if plumb mark hits a rafter.</li>
-            <li><strong>Independent metal duct:</strong> 26-gauge smooth galvanized steel only (no flex, no plastic), separate from furnace Type B flue, bath fans, and old south-chase duct; 1/4&quot; to 1/2&quot; pest mesh on cap.</li>
+            <li><strong>Independent metal duct:</strong> 26-gauge smooth galvanized steel only (no flex, no plastic), separate from furnace Type B flue, bath fans, and old south-chase former kitchen duct; 1/4&quot; to 1/2&quot; pest mesh on cap.</li>
           </ul>
         </div>
       </div>
@@ -991,14 +996,14 @@ def build_builder_html(d: dict) -> str:
       <div class="card">
         <h3>Chronological Installation Sequence (8 Physical Steps)</h3>
         <ol class="step-list">
-          <li><strong>Verify wall backing before close-in; on finished tile, mount upper bracket &amp; Zephyr hood:</strong> Verify 2x6/2x10 backing before wall close-in. After full-height tile is finished, measure roughed-in 1-gang HD-1 cover-plate bottom (~82-1/4&quot; to 85-1/4&quot; AFF; planned at 35-1/4&quot; from south — measure), drill tile with a carbide/diamond bit (hammer off) &amp; mount the upper chimney bracket (~111&quot; to 116&quot; AFF, #10 &times; 2-1/2&quot; screws) before setting pipe, and hang hood at 67&quot; AFF planned (66&quot; min and at least 12&quot; below HD-1 plate bottom).</li>
-          <li><strong>Connect Circuit 7 90-degree whip BEFORE setting 6&quot; pipe:</strong> With Dining Subpanel circuit 7 (15 A AFCI + handle lock) locked OFF, have the qualified electrician land a low-profile 90-degree flex whip (exiting down or north) from HD-1 into the hood top box before the 6&quot; pipe narrows plate clearance to 7/8&quot; to 1-3/4&quot;.</li>
-          <li><strong>Plumb existing 6&quot; ceiling hole down &amp; transfer center up to roof deck:</strong> Hang a plumb bob down from the center of the 121-1/2&quot; ceiling hole to verify alignment over the 33&quot; hood collar. In the 66&quot; attic, hang the bob from the underside of the roof deck until its point centers in the ceiling hole (or shoot a vertical laser up from hole center) and mark deck. If a rafter hits the mark, STOP and ask owner; after owner go, makeup-air check, dry-weather &amp; 3 ft / 10 ft setback checks, cut one 6-1/2&quot; roof hole between rafters.</li>
-          <li><strong>Install bottom &amp; middle 5-ft pipe sections + side-by-side 2x4 attic blocks:</strong> Push bottom 5-ft 26-gauge section up from kitchen onto 77-3/4&quot; collar (three #8 &times; 1/2&quot; screws clear of damper flaps + UL 181 tape &amp; mastic). Join middle 5-ft section in attic (crimped end down) and strap to joist side. Fit two flat 2x4 blocks flush on ceiling lath clear alongside the south (26-1/4&quot; to 29-3/4&quot;) and north (36-1/4&quot; to 39-3/4&quot;) edges of the 6-1/2&quot; hole (0&quot; to 8&quot; off west wall; verify joist direction) using #10 &times; 3-1/2&quot; wood screws.</li>
-          <li><strong>Pre-cut top pipe section, flash 8&quot; to 12&quot; tall cone, clamp storm collar &amp; set gooseneck cap:</strong> Measure middle attic joint to roof deck (~10-1/4&quot;), add 1-1/2&quot; lap + installed cone height + 4&quot; (~23-3/4&quot; to 27-3/4&quot;; 25-3/4&quot; at 10&quot; cone), pre-cut third 5-ft stick with snips, lower onto middle section, seal &amp; strap to rafter sides (no roof-deck screws). Slide tall cone over pipe &amp; bond watertight; check/trim pipe square to cone height + 4&quot; (12&quot; to 16&quot;); clamp &amp; seal 6&quot; storm collar 1/4&quot; above cone; fasten raised 6&quot; gooseneck damper cap (12&quot; to 18&quot; clear).</li>
-          <li><strong>Firestop ceiling, hose-test roof flashing &amp; test 685 CFM airflow:</strong> Gun ASTM E814 red fireblock caulk flush into the 121-1/2&quot; ceiling gap around the 6&quot; pipe. Run controlled dry-weather hose test (verify attic rafters bone-dry) and test all 3 blower speeds + quiet damper drop.</li>
-          <li><strong>Measure cover gap, lower upper cover, screw four 2x2 corner cleats &amp; re-seat cover:</strong> Fit lower/upper 8-5/8&quot; &times; 7-1/2&quot; covers to measure ceiling gap (4-1/2&quot; to 11-1/2&quot;), lower or remove upper cover for drill clearance, pre-drill &amp; screw four 1-3/4&quot;-long 2x2 corner cleats at the 4 inside corners of 8-7/8&quot; &times; 7-5/8&quot; (9/16&quot; clear of pipe) into the side 2x4 attic blocks (#10 &times; 3-1/2&quot; screws, or #10 &times; 4&quot; if plaster exceeds 1-1/4&quot;), then re-seat upper cover.</li>
-          <li><strong>Fit, sand, caulk, paint &amp; silicone 3-sided 1x14 ceiling box:</strong> Rip two 7-5/8&quot; sides and one 10-3/8&quot; front to (gap + 1&quot; lap), prime all 6 faces, pin front corners with galvanized 18-ga &times; 1-1/2&quot; brads, nail box to cleats with galvanized 16-ga &times; 1-3/4&quot; finish nails; fill, sand, spot-prime, caulk ceiling seam, paint, let cure, and run 100% silicone at wall tile last.</li>
+          <li><strong>Verify backing before close-in; mount upper bracket &amp; hood on finished tile:</strong> Confirm 2x6/2x10 backing before close-in. On finished tile, measure roughed-in 1-gang HD-1 cover-plate bottom (~82-1/4&quot; to 85-1/4&quot; AFF; planned 35-1/4&quot; — measure), drill tile (carbide/diamond bit, hammer off), mount upper bracket (~111&quot; to 116&quot; AFF, #10 &times; 2-1/2&quot; screws), and hang hood at 67&quot; AFF planned (66&quot; min, at least 12&quot; below HD-1 plate bottom).</li>
+          <li><strong>Connect Circuit 7 90-degree whip BEFORE setting 6&quot; pipe:</strong> With Dining Subpanel circuit 7 (15 A AFCI + handle lock) locked OFF, electrician lands a low-profile 90-degree flex whip (exiting down or north) from HD-1 into the hood top box before the 6&quot; pipe narrows plate clearance to 7/8&quot; to 1-3/4&quot;.</li>
+          <li><strong>Plumb 6&quot; hole, clear holds FIRST, drill 1/8&quot; locator &amp; cut 6-1/2&quot; roof hole:</strong> Hang plumb bob down from 121-1/2&quot; ceiling hole to 33&quot; collar, then transfer center up across 66&quot; attic (roof-hung bob or vertical laser). If a rafter hits mark, STOP and ask owner. <strong>Clear owner go, makeup-air check &amp; dry weather first</strong>, drill 1/8&quot; locator up (seal if paused), verify 3 ft / 10 ft setbacks, and cut one 6-1/2&quot; hole between rafters.</li>
+          <li><strong>Install bottom &amp; middle 5-ft pipe sections + 12&quot; side 2x4 attic blocks:</strong> Push bottom 5-ft 26-ga section up over 77-3/4&quot; collar (three #8 &times; 1/2&quot; screws clear of dampers + UL 181 tape &amp; mastic); join middle 5-ft section in attic &amp; strap to joist side. Fit two flat 12&quot; 2x4s on lath clear south (26-1/4&quot; to 29-3/4&quot;) &amp; north (36-1/4&quot; to 39-3/4&quot;) of hole (0&quot; to 12&quot; off west top plate), <strong>toe-screwed sideways to joists/headers (#10 &times; 3-1/2&quot;; never screw down into lath)</strong>.</li>
+          <li><strong>Pre-cut top pipe, flash 8&quot; to 12&quot; tall cone, storm collar &amp; gooseneck cap:</strong> Measure middle joint to deck (~10-1/4&quot;) + 1-1/2&quot; lap + cone + 4&quot; (~23-3/4&quot; to 27-3/4&quot;; 25-3/4&quot; at 10&quot; cone), pre-cut top stick, lower (use 6&quot; sleeve on cut ends), seal &amp; strap to rafter sides (never into deck). Bond tall cone watertight, verify pipe top at cone + 4&quot; (12&quot; to 16&quot;), seal storm collar 1/4&quot; above cone, and mount 6&quot; gooseneck cap (12&quot; to 18&quot; clear).</li>
+          <li><strong>Firestop ceiling, hose-test roof flashing &amp; test 685 CFM airflow:</strong> Gun ASTM E814 red fireblock caulk flush at 121-1/2&quot; ceiling. Run dry-weather hose test (verify attic rafters bone-dry) and test all 3 blower speeds + quiet damper drop.</li>
+          <li><strong>Measure gap, lower upper cover, screw four 2x2 cleats &amp; re-seat cover:</strong> Fit 8-5/8&quot; &times; 7-1/2&quot; covers (111&quot; to 117&quot; AFF) to measure ceiling gap (4-1/2&quot; to 10-1/2&quot;), lower upper cover for drill room, pre-drill &amp; screw four 2x2 cleats (1-1/2&quot; tall &times; 1-1/2&quot; wide &times; 1-3/4&quot; long, at least 9/16&quot; clear of pipe) up into the 12&quot; blocks (<strong>#10 &times; 3-1/2&quot; up to 1&quot; plaster, #10 &times; 4&quot; for 1&quot; to 1-1/2&quot;</strong>), then re-seat cover.</li>
+          <li><strong>Fit, sand, caulk, paint &amp; silicone 3-sided 1x14 ceiling box:</strong> Rip two 7-5/8&quot; sides + one 10-3/8&quot; front to (gap + 1&quot;), prime all 6 faces, pin corners (18-ga &times; 1-1/2&quot;), nail to cleats (16-ga &times; 1-3/4&quot;); fill, sand, spot-prime, caulk ceiling, paint, cure, and 100% silicone tile last.</li>
         </ol>
       </div>
       <div class="grid-equal">
@@ -1139,7 +1144,7 @@ def build_guided_html(d: dict) -> str:
       </div>
       <div class="g-action">
         <div class="g-action-head"><span class="g-num">1</span><span class="g-title">Measure the 1-gang electrical box cover-plate bottom, mount the upper bracket &amp; hang the hood</span></div>
-        <div>The hood's 1-gang electrical box is roughed in on the West wall (planned at 35-1/4&quot; from south — measure exact position on site). Measure its <strong>cover-plate bottom</strong> (planned band about <strong>82-1/4&quot; to 85-1/4&quot; above finished floor</strong>; add 3/4&quot; when measuring off bare wood subfloor): mount the hood bottom at <strong>67&quot; above finished floor</strong> (67-3/4&quot; off bare subfloor) — at least 66&quot; for the Viking range and at least <strong>12&quot; below the cover-plate bottom</strong> (70-1/4&quot; upper limit if plate bottom sits at 82-1/4&quot; above finished floor; 12&quot; gives 10-3/4&quot; hood height plus 1-1/4&quot; whip bend room). Drill the finished tile with a carbide or diamond tile bit (hammer mode off) and screw the Zephyr upper chimney bracket centered on 33&quot; near 111&quot; to 116&quot; (#10 &times; 2-1/2&quot; screws for 1-1/2&quot; wood bite), then hang the hood.</div>
+        <div>The hood's 1-gang electrical box is roughed in on the West wall (planned at 35-1/4&quot; from south — measure exact position on site). Measure its <strong>cover-plate bottom</strong> (planned band about <strong>82-1/4&quot; to 85-1/4&quot; above finished floor</strong>; add 3/4&quot; when measuring off bare wood subfloor): mount the hood bottom at <strong>67&quot; above finished floor</strong> (67-3/4&quot; off bare subfloor) — at least 66&quot; for the Viking range and at least <strong>12&quot; below the cover-plate bottom</strong> (70-1/4&quot; upper limit if plate bottom sits at 82-1/4&quot; above finished floor; 12&quot; gives 10-3/4&quot; hood height plus 1-1/4&quot; whip bend room). Drill the finished tile with a carbide or diamond tile bit (hammer mode off) and screw the Zephyr upper chimney bracket centered on 33&quot; near <strong>111&quot; to 116&quot; above finished floor</strong> (#10 &times; 2-1/2&quot; screws for 1-1/2&quot; wood bite), then hang the hood.</div>
         <div class="g-meta">
           <div class="g-tip"><strong>Helpful mark:</strong> Mark the 33&quot; centerline and 8-5/8&quot; stainless cover edges (28-11/16&quot; and 37-5/16&quot; from south) on painter's tape.</div>
           <div class="g-watch"><strong>Height guard:</strong> Mounting below 66&quot; breaks the Viking manual's 30&quot; minimum clearance above the 36&quot; cooktop.</div>
@@ -1172,8 +1177,8 @@ def build_guided_html(d: dict) -> str:
         {svg_guided_step(2)}
       </div>
       <div class="g-action">
-        <div class="g-action-head"><span class="g-num">1</span><span class="g-title">Confirm owner go, makeup-air check, dry weather, and 3-foot / 10-foot exterior clearances</span></div>
-        <div>Drill a small 1/8&quot; locator hole straight up at the attic plumb mark to spot the center on top of the flat roof. Confirm owner go and makeup-air applicability are resolved, then measure across the roof: keep the opening at least <strong>3 ft from property lines</strong>, at least <strong>3 ft from operable windows, doors, or skylights</strong>, and at least <strong>10 ft from any mechanical outside-air intake</strong> (or at least 3 ft above an intake within 10 ft).</div>
+        <div class="g-action-head"><span class="g-num">1</span><span class="g-title">Confirm owner go, makeup-air check, dry weather &amp; clearances FIRST, then drill 1/8&quot; locator hole</span></div>
+        <div><strong>First confirm owner go, makeup-air applicability, and clear dry weather are resolved.</strong> Only after those pre-cut holds are clear, drill a small 1/8&quot; locator hole straight up at the attic plumb mark to spot the center on top of the flat roof (seal immediately with roof sealant if work stops), and measure across the roof: keep the opening at least <strong>3 ft from property lines</strong>, at least <strong>3 ft from operable windows, doors, or skylights</strong>, and at least <strong>10 ft from any mechanical outside-air intake</strong> (or at least 3 ft above an intake within 10 ft).</div>
         <div class="g-meta">
           <div class="g-tip"><strong>Pass check:</strong> All exterior distances meet the 3 ft and 10 ft clearance rules with clear dry weather ahead.</div>
           <div class="g-watch"><strong>Dry-roof rule:</strong> Confirm any active roof leak check is dry and keep a temporary rain plug on hand before opening the roof.</div>
@@ -1210,12 +1215,12 @@ def build_guided_html(d: dict) -> str:
         {svg_guided_step(3)}
       </div>
       <div class="g-action">
-        <div class="g-action-head"><span class="g-num">1</span><span class="g-title">From the kitchen ladder: push the bottom 5-ft pipe section up and seat it on the hood collar</span></div>
-        <div>Total straight pipe is about <strong>11 ft 10-3/4 in</strong> (11 ft 3 in to 12 ft 7 in rounded range), which cannot tilt upright as one piece inside a 121-1/2&quot; room. Snap-lock the first 5-ft section closed, slide its top up through the ceiling hole into the attic, and seat its bottom onto the 77-3/4&quot; hood collar. Drive three <strong>#8 &times; 1/2&quot; pan-head screws</strong>, flip both internal hood damper flaps by hand to confirm they swing clear of the screw tips, then seal with <strong>rigid aluminum foil duct tape</strong> and <strong>duct mastic</strong>.</div>
+        <div class="g-action-head"><span class="g-num">1</span><span class="g-title">From the kitchen ladder: push the bottom 5-ft pipe section up and seat it over the hood collar</span></div>
+        <div>Total straight pipe is about <strong>11 ft 10-3/4 in</strong> (buy for 11 ft 3 in to 12 ft 7 in), which cannot tilt upright as one piece inside a 121-1/2&quot; room. Snap-lock the first 5-ft section closed, slide its top up through the ceiling hole into the attic, and seat its bottom end snugly over the 77-3/4&quot; hood collar (check Zephyr collar fit first). Drive three <strong>#8 &times; 1/2&quot; pan-head screws</strong>, flip both internal hood damper flaps by hand to confirm they swing clear of the screw tips, then seal with <strong>rigid aluminum foil duct tape</strong> and <strong>duct mastic</strong>.</div>
       </div>
       <div class="g-action">
-        <div class="g-action-head"><span class="g-num">2</span><span class="g-title">Inside the 66&quot; attic: join the middle 5-ft section &amp; screw two side 2x4 blocks clear of the pipe hole</span></div>
-        <div>Tilt the middle 5-ft section upright along the open rafter bay (or lower it down through the 6-1/2&quot; roof hole if your attic height at the plumb line is under 66&quot;), slip its <strong>crimped male end downward</strong> 1-1/2&quot; onto the bottom section, drive three #8 &times; 1/2&quot; screws, foil-tape and mastic, and strap to the ceiling joist side with 1-1/2&quot; strap and #10 &times; 1-1/2&quot; screws. <strong>Side-by-side ceiling-box blocking:</strong> inspect ceiling joist direction on site and fit <strong>two flat 2x4 blocks clear alongside the south (26-1/4&quot; to 29-3/4&quot; from south) and north (36-1/4&quot; to 39-3/4&quot; from south) sides of the 6-1/2&quot; pipe hole</strong> (0&quot; to 8&quot; off the west wall; add 2x4 cross-headers between joists first if joists run parallel to the west wall), pressed <strong>flush on top of the ceiling lath</strong> and fastened with <strong>#10 &times; 3-1/2&quot; wood screws</strong>.</div>
+        <div class="g-action-head"><span class="g-num">2</span><span class="g-title">Inside the 66&quot; attic: join the middle 5-ft section &amp; toe-screw two 12&quot; side 2x4 blocks to framing</span></div>
+        <div>Tilt the middle 5-ft section upright along the open rafter bay (or lower it through the 6-1/2&quot; roof hole if attic height is under 66&quot;), slip 1-1/2&quot; onto the bottom section, drive three #8 &times; 1/2&quot; screws, foil-tape and mastic, and strap to the ceiling joist side (#10 &times; 1-1/2&quot; screws).<br><strong>Side-by-side 12&quot; ceiling-box blocks:</strong> Cut two <strong>12&quot;-long flat 2x4 blocks</strong> and press them flush on top of the ceiling lath clear alongside the <strong>south (26-1/4&quot; to 29-3/4&quot;)</strong> and <strong>north (36-1/4&quot; to 39-3/4&quot;)</strong> edges of the 6-1/2&quot; hole, running <strong>0&quot; to 12&quot; east off the inside face of the west-wall framing top plate</strong>. <strong>Toe-screw sideways into the adjacent joist or 2x4 cross-headers (#10 &times; 3-1/2&quot;) — never screw downward into the ceiling lath</strong> (Part 5 cleat screws come up from below).</div>
       </div>
       <div class="g-action">
         <div class="g-action-head"><span class="g-num">3</span><span class="g-title">Pre-cut the top 5-ft pipe section to formula, lower it from the flat roof &amp; strap to rafter sides</span></div>
@@ -1268,18 +1273,18 @@ def build_guided_html(d: dict) -> str:
     <div>
       {header_html(d, "Part 5", "6 / 9", "Firestop Ceiling, Fit Covers & Build 3-Sided 1x14 Ceiling Box", "Seal the 121-1/2\" ceiling gap with red fireblock caulk, measure cover gap, screw 4 corner cleats, and mount the wood box", "Guided Plan")}
       <div class="equip-strip">
-        <strong>Equipment &amp; Supplies for Part 5:</strong> Caulk gun, miter/table saw, 16-ga finish &amp; 18-ga brad nailers, drill with 1/8&quot; pilot &amp; #2 Phillips/square bits, sanding sponge &amp; brush &middot; 2 tubes red fireblock caulk &middot; <strong>1x14 &times; 6-ft primed pine</strong>, 2x2 &times; 4-ft stock, <strong>#10 &times; 3-1/2&quot; wood screws</strong> (#10 &times; 4&quot; if plaster exceeds 1-1/4&quot;), galvanized 16-ga &times; 1-3/4&quot; &amp; 18-ga &times; 1-1/2&quot; nails, spackle, 1 qt primer, paintable caulk &amp; 100% silicone.
+        <strong>Equipment &amp; Supplies for Part 5:</strong> Caulk gun, miter/table saw, 16-ga finish &amp; 18-ga brad nailers, drill with 1/8&quot; pilot &amp; #2 Phillips/square bits, sanding sponge &amp; brush &middot; 2 tubes red fireblock caulk &middot; <strong>1x14 &times; 6-ft primed pine</strong>, 2x2 &times; 4-ft stock, <strong>#10 &times; 3-1/2&quot; wood screws</strong> (plaster 1&quot; or less) + <strong>#10 &times; 4&quot; wood screws</strong> (plaster 1&quot; to 1-1/2&quot;), galvanized 16-ga &times; 1-3/4&quot; &amp; 18-ga &times; 1-1/2&quot; nails, spackle, 1 qt primer, paintable caulk &amp; 100% silicone.
       </div>
       <div class="svg-frame" style="margin-bottom:4px">
         {svg_ceiling_box_cut_diagram()}
       </div>
       <div class="g-action">
         <div class="g-action-head"><span class="g-num">1</span><span class="g-title">Gun red fireblock caulk flush at the 121-1/2&quot; ceiling, measure the cover gap, then lower the upper cover</span></div>
-        <div>Fill the 1/4&quot; gap between the 6&quot; metal pipe and the 121-1/2&quot; ceiling plaster flush with <strong>red fireblock sealant</strong>. Set the lower and upper <strong>8-5/8&quot; wide by 7-1/2&quot; deep telescoping stainless covers</strong> onto the hood canopy and upper bracket, slide the upper cover up, measure the open ceiling gap (<strong>4-1/2&quot; to 11-1/2&quot;</strong>), and <strong>lower or lift off the upper cover so your drill has full vertical room</strong> for Step 2.</div>
+        <div>Check ceiling plaster + lath thickness at the 6&quot; hole first, then fill the 1/4&quot; gap flush with <strong>red fireblock sealant</strong>. Set the lower and upper <strong>8-5/8&quot; wide by 7-1/2&quot; deep telescoping stainless covers</strong> onto the hood canopy and upper bracket (111&quot; to 117&quot; above finished floor), slide the upper cover up, measure the open ceiling gap (<strong>4-1/2&quot; to 10-1/2&quot;</strong>), and <strong>lower or lift off the upper cover so your drill has full vertical room</strong> for Step 2.</div>
       </div>
       <div class="g-action">
-        <div class="g-action-head"><span class="g-num">2</span><span class="g-title">Pre-drill &amp; screw four 2x2 corner cleats into the side 2x4 attic blocks, re-seat cover &amp; cut 1x14 boards</span></div>
-        <div>Mark an <strong>8-7/8&quot; wide by 7-5/8&quot; deep</strong> rectangle on the ceiling centered at 33&quot; from south (1/8&quot; play per side around the cover). Cut <strong>four 1-3/4&quot;-long blocks from 2x2 stock</strong>, pre-drill 1/8&quot; pilot holes, and screw them into the 4 inside corners (each sits <strong>9/16&quot; to 5/8&quot; clear of the 6&quot; pipe</strong>) up into the south and north 2x4 attic blocks with <strong>#10 &times; 3-1/2&quot; wood screws</strong> (use #10 &times; 4&quot; if ceiling plaster + lath exceeds 1-1/4&quot;). <strong>Re-seat the upper stainless cover</strong>, rip <strong>1x14 primed pine</strong> to height <strong>(ceiling gap + 1&quot; overlap)</strong>, and cut <strong>two 7-5/8&quot; side returns</strong> plus <strong>one 10-3/8&quot; front board</strong>.</div>
+        <div class="g-action-head"><span class="g-num">2</span><span class="g-title">Pre-drill &amp; screw four 2x2 corner cleats up into the 12&quot; attic blocks, re-seat cover &amp; cut 1x14 boards</span></div>
+        <div>Mark an <strong>8-7/8&quot; wide by 7-5/8&quot; deep</strong> rectangle on the ceiling centered at 33&quot; from south (1/8&quot; play per side). Cut <strong>four 2x2 corner blocks (1-1/2&quot; tall vertically by 1-1/2&quot; wide by 1-3/4&quot; long)</strong>, pre-drill 1/8&quot; pilot holes, and screw them into the 4 inside corners (each sits <strong>at least 9/16&quot; clear of the 6&quot; pipe</strong>) up into the 12&quot; south and north 2x4 attic blocks (or ceiling joist if present) using <strong>#10 &times; 3-1/2&quot; wood screws when plaster + lath is 1&quot; or less, or #10 &times; 4&quot; wood screws when plaster + lath is 1&quot; to 1-1/2&quot;</strong>. <strong>Re-seat the upper stainless cover</strong>, rip <strong>1x14 primed pine</strong> to height <strong>(ceiling gap + 1&quot; overlap)</strong>, and cut <strong>two 7-5/8&quot; side returns</strong> plus <strong>one 10-3/8&quot; front board</strong>.</div>
         <div class="g-meta">
           <div class="g-tip"><strong>Pass check:</strong> All four corner cleats bite solid 2x4 attic wood at least 9/16&quot; clear of the 6&quot; pipe, and re-seated cover has 1/8&quot; play inside the dry-fit boards.</div>
           <div class="g-watch"><strong>Likely mistake:</strong> Never run full-length 2x2 side or front bars across the 6&quot; pipe — full bars collide with the pipe; use the four 1-3/4&quot; corner blocks shown above.</div>
@@ -1375,15 +1380,15 @@ def build_guided_html(d: dict) -> str:
           <ul class="step-list">
             <li><strong>Hood height window:</strong> 66&quot; minimum above finished floor (Viking manual page 11: 30&quot; to 36&quot; above 36&quot; cooktop) and at least 12&quot; below the 1-gang electrical box cover-plate bottom (set by the 10-3/4&quot; Zephyr hood canopy height plus 1-1/4&quot; 90-degree whip bend room; 70-1/4&quot; upper limit if cover-plate bottom sits at 82-1/4&quot; above finished floor; 67&quot; planned).</li>
             <li><strong>Roof setbacks:</strong> At least 3 ft from property lines and operable windows/skylights, and at least 10 ft from mechanical air intakes or 3 ft above an intake within 10 ft (2025 California Mechanical Code Section 502 &amp; San Francisco Mechanical Code Section 504).</li>
-            <li><strong>Flat-roof flashing &amp; trim height:</strong> Recommended minimum 8&quot; vertical base flashing cone (NRCA low-slope guideline), pipe trimmed to cone height + 4&quot; (12&quot; to 16&quot;), and 12&quot; to 18&quot; clear cap discharge above roof.</li>
-            <li><strong>Airflow resistance budget:</strong> 12 ft straight 6&quot; smooth steel pipe plus 30 ft raised roof cap uses 42 ft out of the Zephyr manual's 100-ft maximum equivalent duct budget.</li>
+            <li><strong>Flat-roof flashing &amp; trim height:</strong> Recommended minimum 8&quot; vertical base flashing cone (National Roofing Contractors Association low-slope roofing guideline), pipe trimmed to cone height + 4&quot; (12&quot; to 16&quot;), and 12&quot; to 18&quot; clear cap discharge above roof.</li>
+            <li><strong>Airflow resistance budget:</strong> 12 ft straight 6&quot; smooth steel pipe plus 30 ft raised roof cap uses 42 ft out of the Zephyr manual's 100-ft maximum equivalent duct budget (685 cubic feet per minute on High).</li>
           </ul>
         </div>
         <div class="card">
           <h3>Open Owner Choices &amp; Manuals</h3>
           <ul class="step-list">
             {open_items_html}
-            <li><strong>Hood Manuals:</strong> {esc(h['model'])} &middot; <a href="{esc(h['install_manual_rel'])}">Install Manual</a> &middot; <a href="{esc(h['spec_sheet_rel'])}">Spec Sheet</a> ({esc(h['install_manual_where'])})</li>
+            <li><strong>Hood Manuals:</strong> {esc(h['model'])} (685 cubic feet per minute) &middot; <a href="{esc(h['install_manual_rel'])}">Install Manual</a> &middot; <a href="{esc(h['spec_sheet_rel'])}">Spec Sheet</a> ({esc(h['install_manual_where'])})</li>
             <li><strong>Range Manual:</strong> {esc(r['model'])} &middot; <a href="{esc(r['install_manual_rel'])}">Install Manual</a> ({esc(r['install_manual_where'])})</li>
           </ul>
         </div>
@@ -1397,11 +1402,13 @@ def build_guided_html(d: dict) -> str:
 
 
 def main() -> None:
+    from guided_crew_edition import build_crew_guided_html
+
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     b_path = PLAN_DIR / "builder-en.html"
     g_path = PLAN_DIR / "guided-en.html"
     b_path.write_text(build_builder_html(data), encoding="utf-8")
-    g_path.write_text(build_guided_html(data), encoding="utf-8")
+    g_path.write_text(build_crew_guided_html(data), encoding="utf-8")
     print(f"Wrote {b_path} ({b_path.stat().st_size} bytes)")
     print(f"Wrote {g_path} ({g_path.stat().st_size} bytes)")
 

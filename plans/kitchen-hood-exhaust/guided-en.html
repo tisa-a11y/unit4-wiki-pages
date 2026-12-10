@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Kitchen Hood Vent &amp; Flat-Roof Penetration — Dedicated Guided Plan (R5)</title>
+  <title>Kitchen Hood Vent &amp; Flat-Roof Penetration — Guided Plan (R7)</title>
   <style>
 @page {
   size: letter portrait;
@@ -12,13 +12,32 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: #e9ecea;
-  color: #152220;
-  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 8.9pt;
-  line-height: 1.28;
+  background: #e5e9e4;
+  color: #172d2c;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.36;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
+}
+a { color: #0e6159; text-underline-offset: 2px; }
+.screen-bar {
+  max-width: 7.82in;
+  margin: 12px auto 0;
+  padding: 8px 14px;
+  background: #116e66;
+  color: #fffefa;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9.2pt;
+}
+.screen-bar a {
+  color: #e6fffb;
+  text-decoration: underline;
+  margin-left: 12px;
+  font-weight: 600;
 }
 @media print {
   html, body { background: #ffffff; }
@@ -26,7 +45,7 @@ html, body {
   section.sheet {
     margin: 0 !important;
     box-shadow: none !important;
-    border: 1.2pt solid #1c3d38 !important;
+    border: none !important;
     height: 10.26in !important;
     max-height: 10.26in !important;
     overflow: hidden !important;
@@ -38,1169 +57,919 @@ html, body {
     page-break-after: auto;
   }
 }
-.screen-bar {
-  max-width: 8.5in;
-  margin: 12px auto 0;
-  padding: 8px 14px;
-  background: #143b35;
-  color: #f6f9f8;
-  border-radius: 6px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 9.2pt;
-}
-.screen-bar a {
-  color: #bfe8df;
-  text-decoration: underline;
-  margin-left: 12px;
-}
 section.sheet {
   width: 7.82in;
   height: 10.26in;
   max-height: 10.26in;
   margin: 14px auto;
-  padding: 0.13in 0.18in;
-  background: #ffffff;
-  border: 1.2pt solid #1c3d38;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+  padding: 0.12in 0.18in;
+  background: #fffefa;
+  border: 1pt solid #b6c9c5;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
 }
-.tblock {
-  border-bottom: 1.5pt solid #143b35;
-  padding-bottom: 4px;
-  margin-bottom: 5px;
+.g-kicker {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-}
-.tblock-kicker {
-  font-size: 8.2pt;
-  color: #3f5854;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-.tblock-title {
-  font-size: 11.4pt;
-  font-weight: 800;
-  color: #102e29;
-  margin: 1px 0 0;
-  line-height: 1.15;
-}
-.tblock-sub {
-  font-size: 8.2pt;
-  color: #354c48;
-  margin-top: 2px;
-}
-.tblock-meta {
-  text-align: right;
-  min-width: 1.92in;
-  flex-shrink: 0;
-}
-.sheet-pill {
-  display: inline-block;
-  background: #143b35;
-  color: #ffffff;
-  font-weight: 800;
+  align-items: center;
   font-size: 8.5pt;
-  padding: 2px 8px;
-  border-radius: 4px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #465c5a;
+  padding-bottom: 3px;
 }
-.meta-rev {
-  font-size: 8.1pt;
-  color: #3f5854;
-  margin-top: 2px;
-}
-.status-pill {
-  display: inline-block;
-  margin-top: 2px;
-  background: #fdf2dc;
-  color: #7c4708;
-  border: 1px solid #d9a45b;
-  font-weight: 700;
-  font-size: 8.1pt;
-  padding: 1px 6px;
-  border-radius: 3px;
-}
-.hold-strip {
-  background: #fff7e8;
-  border: 1pt solid #d59b43;
-  border-left: 4pt solid #b86b11;
-  border-radius: 4px;
-  padding: 3.5px 7px;
-  margin-bottom: 4px;
-  font-size: 8.05pt;
-  color: #3b280c;
-}
-.hold-strip strong { color: #7a4206; }
-.terms-bar {
-  background: #f1f6f5;
-  border: 0.8pt solid #c4d5d1;
-  border-radius: 4px;
-  padding: 3px 6px;
-  margin-top: 4px;
-  font-size: 8.1pt;
-  color: #26423d;
-  line-height: 1.25;
-}
-.grid-2 {
+.g-opener {
+  border-top: 3.5pt solid #116e66;
+  padding: 6px 0 6px;
   display: grid;
-  grid-template-columns: 1.12fr 1.08fr;
-  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 2.15in;
+  column-gap: 0.18in;
   align-items: start;
 }
-.grid-equal {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  align-items: start;
+.g-opener.wide-right {
+  grid-template-columns: minmax(0, 1fr) 3.15in;
 }
-.card {
-  border: 1pt solid #c8d5d2;
-  border-radius: 5px;
-  padding: 4px 7px;
-  background: #fbfdfc;
-  margin-bottom: 4px;
-}
-.card h3 {
-  margin: 0 0 2px;
-  font-size: 8.9pt;
-  font-weight: 800;
-  color: #143b35;
-}
-.card p {
-  margin: 0 0 3px;
-  font-size: 8.05pt;
-}
-.card p:last-child { margin-bottom: 0; }
-.svg-frame {
-  border: 1pt solid #b8c9c5;
-  border-radius: 5px;
-  background: #ffffff;
-  padding: 3px 4px;
-}
-.svg-frame svg {
+.g-opener.full {
   display: block;
 }
-.svg-cap {
-  font-size: 8.1pt;
-  color: #3f5854;
-  margin-top: 2px;
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-}
-table.sched {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 8.05pt;
-  table-layout: fixed;
-  word-wrap: break-word;
-}
-table.sched th {
-  background: #143b35;
-  color: #ffffff;
-  text-align: left;
-  padding: 2.5px 5px;
-  font-weight: 700;
-  font-size: 8.1pt;
-}
-table.sched td {
-  border-bottom: 0.75pt solid #d3dfdc;
-  padding: 2px 5px;
-  vertical-align: top;
-  font-size: 8.05pt;
-}
-table.sched tr:nth-child(even) td {
-  background: #f5f9f8;
-}
-.spec-sub {
-  color: #425a56;
-  font-size: 8.0pt;
-}
-.qty-badge {
-  display: inline-block;
-  background: #e3f3ef;
-  color: #0d4a40;
-  border: 0.8pt solid #7ab5aa;
-  font-weight: 800;
-  font-size: 8.05pt;
-  padding: 1px 5px;
-  border-radius: 3px;
-  white-space: normal;
-  line-height: 1.19;
-}
-.step-list {
+.g-part-lbl {
   margin: 0;
-  padding-left: 16px;
-  font-size: 8.05pt;
+  font-size: 8.8pt;
+  font-weight: 700;
+  color: #116e66;
+  letter-spacing: 0.02em;
 }
-.step-list li {
-  margin-bottom: 1.8px;
+.g-h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  font-size: 18.5pt;
+  line-height: 1.12;
+  margin: 2px 0 5px;
+  color: #132a28;
+  letter-spacing: -0.01em;
 }
-.foot {
-  border-top: 0.8pt solid #c8d5d2;
-  padding-top: 3px;
-  margin-top: 2px;
-  font-size: 8.0pt;
-  color: #435a56;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
+.g-cue {
+  margin: 0 0 4px;
+  font-size: 9.8pt;
+  font-weight: 650;
+  color: #172d2c;
 }
-.facing-cue {
-  background: #e8f3f0;
-  border-left: 4pt solid #0f6659;
-  padding: 3.5px 7px;
-  border-radius: 4px;
-  font-size: 8.15pt;
-  margin-bottom: 4px;
-  color: #123832;
+.g-grab-line {
+  margin: 3px 0 0;
+  padding: 4px 8px;
+  background: #eef4ee;
+  border-radius: 5px;
+  font-size: 8.7pt;
+  color: #263e3c;
+  line-height: 1.3;
 }
-.equip-strip {
-  background: #f3f7f6;
-  border: 0.9pt solid #bfd0cd;
-  border-radius: 4px;
-  padding: 3.5px 7px;
-  margin-bottom: 4px;
-  font-size: 8.05pt;
-  color: #163832;
+.g-hold-box {
+  margin: 5px 0 0;
+  padding: 5px 9px;
+  border-left: 3.5pt solid #a84519;
+  background: #fff2e7;
+  font-size: 8.9pt;
+  color: #4a2410;
+  line-height: 1.32;
 }
-.g-action {
-  border: 1pt solid #bdd0cc;
-  border-radius: 6px;
-  padding: 4.5px 7px;
-  margin-bottom: 4px;
-  background: #ffffff;
-  font-size: 8.15pt;
+.g-step-row {
+  border-top: 1pt solid #c6d6d2;
+  padding: 7px 0 5px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.38in;
+  column-gap: 0.18in;
+  align-items: start;
 }
-.g-action-head {
+.g-step-head {
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 2px;
+  gap: 8px;
+  margin: 0 0 4px;
 }
-.g-num {
+.g-num-circle {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #116e66;
+  color: #ffffff;
+  font-size: 10.5pt;
+  font-weight: 800;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: #143b35;
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 8.2pt;
-  flex-shrink: 0;
 }
-.g-title {
-  font-size: 8.8pt;
-  font-weight: 800;
-  color: #102e29;
+.g-step-title {
+  margin: 0;
+  font-size: 11.2pt;
+  font-weight: 750;
+  line-height: 1.18;
+  color: #122c2a;
 }
-.g-meta {
+.g-words p {
+  margin: 3px 0;
+  font-size: 9.3pt;
+  line-height: 1.34;
+}
+.g-words b, .g-words strong {
+  color: #0b4c45;
+}
+.g-decision {
+  margin: 4px 0 0;
+  padding: 4px 8px;
+  border-left: 3pt solid #116e66;
+  background: #eaf4f2;
+  border-radius: 0 4px 4px 0;
+  font-size: 8.7pt;
+  line-height: 1.3;
+}
+.g-ask {
+  margin: 4px 0 0;
+  padding: 4px 8px;
+  border-left: 3pt solid #a84519;
+  background: #fff2e7;
+  border-radius: 0 4px 4px 0;
+  font-size: 8.7pt;
+  line-height: 1.3;
+}
+.g-check-line {
+  margin: 4px 0 0;
+  font-size: 8.7pt;
+  color: #14532d;
+  font-weight: 600;
+}
+.g-fig {
+  margin: 0;
+  padding: 3px;
+  background: #f3f6ef;
+  border: 1pt solid #b6c9c5;
+  border-radius: 6px;
+}
+.g-fig svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.g-fig-cap {
+  font-size: 8.4pt;
+  color: #465c5a;
+  margin: 2px 3px 0;
+  display: flex;
+  justify-content: space-between;
+}
+/* Part 0 decision cards & Part 6/7/8 checklist cards */
+.g-fd-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
-  font-size: 8.0pt;
-  margin-top: 3px;
+  margin-top: 6px;
 }
-.g-tip {
-  background: #f2f8f6;
-  border-radius: 4px;
-  padding: 2.5px 6px;
+.g-fd-card {
+  padding: 5px 8px;
+  background: #f3f6ef;
+  border: 1pt solid #c4d4d0;
+  border-left: 3pt solid #116e66;
+  border-radius: 5px;
+  font-size: 8.7pt;
+  line-height: 1.29;
 }
-.g-watch {
-  background: #fff6e9;
-  border-radius: 4px;
-  padding: 2.5px 6px;
-  color: #5a3609;
+.g-fd-card.span-2 {
+  grid-column: 1 / -1;
 }
-a { color: #0d5c50; }
+.g-fd-title {
+  font-weight: 800;
+  color: #0b4c45;
+  font-size: 9.2pt;
+  margin-bottom: 2px;
+}
+.g-shop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-top: 4px;
+}
+.g-shop-card {
+  padding: 4px 8px;
+  background: #ffffff;
+  border: 1pt solid #c2d2ce;
+  border-radius: 6px;
+  font-size: 8.6pt;
+  line-height: 1.24;
+}
+.g-shop-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+.g-shop-name {
+  font-weight: 750;
+  color: #132a28;
+  font-size: 9.2pt;
+}
+.g-qty-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  background: #e2f3ef;
+  border: 1pt solid #8ac2b8;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 8.4pt;
+  color: #0b4c45;
+  margin: 2px 0 3px;
+}
+.g-end-box {
+  border-top: 3.5pt solid #8a6a1f;
+  padding-top: 6px;
+}
+.g-sec-head {
+  font-size: 10.6pt;
+  font-weight: 800;
+  color: #132a28;
+  margin: 7px 0 4px;
+}
+.g-foot {
+  border-top: 1pt solid #c6d6d2;
+  padding-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 8.4pt;
+  color: #465c5a;
+}
+.g-foot > span:last-child {
+  flex-shrink: 0;
+  text-align: right;
+}
 </style>
 </head>
 <body>
   <div class="screen-bar no-print">
-    <div><strong>Unit 4 Kitchen — Dedicated Hood Vent &amp; Flat-Roof Penetration Guided Plan (R5)</strong> &middot; Step-by-step guide, equipment &amp; supplies</div>
+    <div><strong>Unit 4 Kitchen — Hood Vent &amp; Flat-Roof Exit Guided Plan (R7)</strong> &middot; Field walkthrough, decisions &amp; checklists</div>
     <div>
-      <a href="./index.html">Open Dedicated Interactive Plan</a>
-      <a href="./builder-en.html">Open Builder Plan</a>
+      <a href="./index.html">Open Mobile Interactive Plan</a>
+      <a href="./builder-en.html">Open Technical Builder Plan</a>
       <a href="../kitchen-west-ks4/">West Range Wall Plan</a>
     </div>
   </div>
 
-  <!-- PAGE 1: PART 0 OVERVIEW & 4 FIELD DECISIONS UP FRONT -->
+  <!-- SHEET 1: PART 0 OVERVIEW & 5 FIELD DECISIONS -->
   <section class="sheet" id="g-part-0">
     <div>
-      
-  <div class="tblock">
-    <div>
-      <div class="tblock-kicker">1231 11th Avenue Unit 4, San Francisco, CA &middot; Guided Plan</div>
-      <div class="tblock-title">Part 0 &middot; How the Straight-Up Vent &amp; Flat-Roof Exit Work</div>
-      <div class="tblock-sub">Step-by-step guide for the straight 6&quot; pipe, stainless chimney cover, tall flat-roof flashing, ceiling box, tools &amp; supplies</div>
-    </div>
-    <div class="tblock-meta">
-      <div><span class="sheet-pill">Part 0 (1 / 9)</span></div>
-      <div class="meta-rev">Rev R5 &middot; December 9, 2026</div>
-      <div><span class="status-pill">Hold: Owner Go + Site Checks Before Roof Cut</span></div>
-    </div>
-  </div>
-      <div class="hold-strip">
-        <strong>Before cutting the flat roof:</strong> Wait for owner go, makeup-air applicability check, dry weather with active roof/attic leak dry-check, and plumb-line verification from the existing 6&quot; ceiling hole across the 66&quot; attic before cutting the flat roof.
-      </div>
-      <div class="facing-cue">
-        <strong>You are standing in the kitchen facing west (the range wall).</strong> South step corner is 0&quot; on your left; north corner is 66-1/4&quot; on your right (18&quot; south cabinet + 30&quot; range + 18&quot; north cabinet + 1/4&quot; north filler scribe).
-      </div>
-      <div class="grid-2">
-        <div class="svg-frame">
-          <svg viewBox="0 0 356 496" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Equal-scale vertical section of straight-up 6 inch hood exhaust, stainless chimney cover, 66 inch attic, and tall flat-roof flashing">
-  <defs>
-    <pattern id="soilHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="8" stroke="#9fb0ac" stroke-width="1.2"/>
-    </pattern>
-  </defs>
-
-  <text x="8" y="14" font-size="11.2" font-weight="700" fill="#143b35">Facing West: South 0&quot; Left | North 66-1/4&quot; Right</text>
-
-  <rect x="20" y="61.5" width="164" height="19.2" fill="url(#soilHatch)" stroke="#35524d" stroke-width="1.3"/>
-  <line x1="16" y1="61.5" x2="188" y2="61.5" stroke="#143b35" stroke-width="2.4"/>
-
-  <rect x="24" y="80.7" width="156" height="126.7" fill="#f6faf9" stroke="#9ab3ae" stroke-width="1"/>
-  <text x="32" y="140.1" font-size="11.2" font-weight="700" fill="#143b35">66&quot; Attic</text>
-  <text x="32" y="154.1" font-size="11.0" fill="#3f5854">5 ft 6 in</text>
-
-  <rect x="20" y="207.4" width="164" height="17.3" fill="url(#soilHatch)" stroke="#35524d" stroke-width="1.3"/>
-  <line x1="20" y1="224.7" x2="184" y2="224.7" stroke="#143b35" stroke-width="2.1"/>
-
-  <rect x="40.0" y="224.7" width="127.2" height="233.3" fill="#ffffff" stroke="#143b35" stroke-width="1.7"/>
-
-  <rect x="40.0" y="388.9" width="34.6" height="69.1" fill="#e5eeec" stroke="#284c46" stroke-width="1.2"/>
-  <text x="57.3" y="425.4" text-anchor="middle" font-size="11.0" font-weight="700" fill="#1c3d38">18&quot;</text>
-  <rect x="74.6" y="388.9" width="57.6" height="69.1" fill="#dce4e8" stroke="#1c2a33" stroke-width="1.5"/>
-  <text x="103.4" y="415.8" text-anchor="middle" font-size="11.0" font-weight="700" fill="#132026">30&quot;</text>
-  <text x="103.4" y="438.8" text-anchor="middle" font-size="11.0" font-weight="700" fill="#132026">Range</text>
-  <rect x="132.2" y="388.9" width="34.6" height="69.1" fill="#e5eeec" stroke="#284c46" stroke-width="1.2"/>
-  <text x="149.4" y="425.4" text-anchor="middle" font-size="11.0" font-weight="700" fill="#1c3d38">18&quot;</text>
-
-  <line x1="16" y1="458.0" x2="188" y2="458.0" stroke="#102e29" stroke-width="2.4"/>
-
-  <rect x="95.1" y="243.0" width="16.6" height="65.7" fill="#d8e1e8" stroke="#2d3b42" stroke-width="1.6"/>
-  <rect x="93.4" y="224.7" width="20.0" height="20.2" fill="#fef6e2" stroke="#9e6416" stroke-width="1.5"/>
-  <rect x="97.6" y="34.6" width="11.5" height="274.1" fill="#cbe7e1" fill-opacity="0.72" stroke="#0b6154" stroke-width="1.8" stroke-dasharray="4 2"/>
-
-  <line x1="88.6" y1="200.4" x2="118.1" y2="200.4" stroke="#0b6154" stroke-width="2.1"/>
-  <line x1="88.6" y1="89.7" x2="118.1" y2="89.7" stroke="#0b6154" stroke-width="2.1"/>
-
-  <line x1="81.4" y1="61.5" x2="125.4" y2="61.5" stroke="#9e6416" stroke-width="3.0"/>
-  <polygon points="89.4,61.5 117.4,61.5 110.4,42.3 96.4,42.3" fill="#fcecd2" stroke="#9e6416" stroke-width="1.5"/>
-  <line x1="94.4" y1="40.8" x2="112.4" y2="40.8" stroke="#7a4206" stroke-width="2.2"/>
-  <path d="M 97.4 34.6 L 97.4 22.2 L 118.4 22.2 L 120.4 39.6 L 109.4 39.6" fill="#d5e5e2" stroke="#102e29" stroke-width="1.7"/>
-
-  <polygon points="74.7,329.4 132.0,329.4 111.6,308.7 95.1,308.7" fill="#cfd8de" stroke="#132026" stroke-width="1.7"/>
-  <rect x="105.8" y="294.3" width="3.8" height="5.8" fill="#d8f2e5" stroke="#166944" stroke-width="1.5"/>
-  <line x1="103.4" y1="20.2" x2="103.4" y2="388.9" stroke="#0b6154" stroke-width="1" stroke-dasharray="5 3"/>
-
-  <line x1="120.4" y1="26.2" x2="190" y2="35" stroke="#47635e" stroke-width="1"/>
-  <text x="194" y="34" font-size="11.2" font-weight="700" fill="#102e29">Gooseneck 6&quot; cap</text>
-  <text x="194" y="47" font-size="11.0" fill="#7a4206">12&quot;-18&quot; cap opening</text>
-  <text x="194" y="60" font-size="11.0" fill="#9e6416">8&quot;-12&quot; tall cone</text>
-
-  <line x1="109.1" y1="144.1" x2="190" y2="118" stroke="#47635e" stroke-width="1"/>
-  <text x="194" y="116" font-size="11.2" font-weight="700" fill="#0b6154">Straight 6&quot; pipe</text>
-  <text x="194" y="129" font-size="11.0" fill="#3f5854">no elbows (3 x 5-ft)</text>
-
-  <line x1="184" y1="224.7" x2="190" y2="194" stroke="#47635e" stroke-width="1"/>
-  <text x="194" y="194" font-size="11.1" font-weight="700" fill="#102e29">Ceiling 121-1/2&quot;</text>
-
-  <line x1="113.3" y1="234.8" x2="190" y2="224" stroke="#47635e" stroke-width="1"/>
-  <text x="194" y="224" font-size="11.1" font-weight="700" fill="#9e6416">3-sided wood box</text>
-
-  <line x1="111.6" y1="269.8" x2="190" y2="254" stroke="#47635e" stroke-width="1"/>
-  <text x="194" y="254" font-size="11.1" font-weight="700" fill="#2d3b42">8-5/8&quot; steel cover</text>
-
-  <line x1="109.7" y1="297.2" x2="190" y2="286" stroke="#47635e" stroke-width="1"/>
-  <text x="194" y="285" font-size="11.1" font-weight="700" fill="#166944">1-gang box plate</text>
-  <text x="194" y="298" font-size="11.0" fill="#3f5854">~82-1/4&quot; to 85-1/4&quot;</text>
-
-  <line x1="132.0" y1="329.4" x2="190" y2="329.4" stroke="#47635e" stroke-width="1"/>
-  <text x="194" y="328.4" font-size="11.1" font-weight="700" fill="#102e29">Hood 67&quot; above floor</text>
-  <text x="194" y="341.4" font-size="11.0" fill="#3f5854">Collar at 77-3/4&quot;</text>
-
-  <text x="194" y="392.9" font-size="11.1" font-weight="700" fill="#102e29">Cooktop 36&quot;</text>
-  <text x="194" y="456.0" font-size="11.1" font-weight="700" fill="#102e29">Floor 0&quot;</text>
-
-  <text x="40.0" y="474" font-size="11.0" font-weight="700" fill="#143b35">0&quot; S</text>
-  <text x="103.4" y="487" text-anchor="middle" font-size="11.0" font-weight="700" fill="#0b6154">33&quot; center</text>
-  <text x="167.2" y="474" text-anchor="end" font-size="11.0" font-weight="700" fill="#143b35">66-1/4&quot; N</text>
-  <line x1="196" y1="483" x2="242.1" y2="483" stroke="#102e29" stroke-width="2.2"/>
-  <line x1="196" y1="478" x2="196" y2="488" stroke="#102e29" stroke-width="1.6"/>
-  <line x1="219.0" y1="479" x2="219.0" y2="487" stroke="#102e29" stroke-width="1.3"/>
-  <line x1="242.1" y1="478" x2="242.1" y2="488" stroke="#102e29" stroke-width="1.6"/>
-  <text x="248.1" y="487" font-size="11.0" font-weight="700" fill="#102e29">24&quot; scale</text>
-</svg>
-          <div class="svg-cap"><span>Equal scale 1/4&quot; to 1 ft</span><span>Straight up &middot; no elbows</span></div>
-        </div>
+      <div class="g-kicker"><span>1231 11th Avenue &middot; Unit 4 &middot; Guided Field Plan</span><span>Rev R7 &middot; December 9, 2026 &middot; Sheet 1 of 9</span></div>
+      <div class="g-opener wide-right">
         <div>
-          <div class="card">
-            <h3>The Design &amp; Parts</h3>
-            <p>Exhaust rises <strong>straight up with no elbows</strong> from the 30&quot; Zephyr hood's 6&quot; collar (33&quot; from south, 3-3/4&quot; off wall tile) inside its <strong>8-5/8&quot; &times; 7-1/2&quot; stainless chimney cover</strong>, through the 121-1/2&quot; ceiling, and across the <strong>66&quot; attic</strong>. A <strong>3-sided painted 1x14 pine box</strong> on four 2x2 corner cleats closes the top gap; on the roof, a recommended <strong>8&quot; to 12&quot; tall cone</strong>, <strong>6&quot; storm collar</strong>, and <strong>raised 6&quot; gooseneck cap</strong> keep the cap opening 12&quot; to 18&quot; clear.</p>
+          <p class="g-part-lbl">Guided Plan &middot; Part 0 &middot; Start Here</p>
+          <h1 class="g-h1">How the Vent &amp; Flat-Roof Exit Work</h1>
+          <p class="g-cue">You are facing the west range wall. South step corner is 0&quot; on your left; north corner is 66-1/4&quot; on your right.</p>
+          <p style="margin:4px 0;font-size:9.2pt;">Exhaust goes <strong>straight up with no bends</strong> from the 30&quot; Zephyr hood's 6&quot; collar (33&quot; from south), through the 121-1/2&quot; ceiling and <strong>66&quot; attic</strong>, and out a recommended <strong>8&quot; to 12&quot; tall flat-roof cone</strong> and <strong>raised 6&quot; gooseneck cap</strong>. A <strong>3-sided painted 1x14 pine box</strong> closes the gap above the stainless cover.</p>
+          <p style="margin:4px 0;font-size:9.0pt;color:#39504e;"><strong>Heights:</strong> Every height is above the finished floor. Measuring off bare wood subfloor? Add <strong>3/4&quot;</strong>.</p>
+          <div class="g-hold-box">
+            <strong>Stop before cutting the roof:</strong> Wait for owner go, makeup-air check, dry weather, and attic plumb check. If a roof rafter sits on the 33&quot; plumb mark, stop and ask the owner.
           </div>
-          <div class="card">
-            <h3>4 Field Decisions Made on Site</h3>
-            <table class="sched">
-              <thead><tr><th style="width:24%">Decision</th><th style="width:36%">Choices on Site</th><th style="width:40%">How to Choose &amp; What It Changes</th></tr></thead>
-              <tbody>
-                <tr>
-          <td><strong>1. Hood height</strong></td>
-          <td>Between 66&quot; above finished floor and 12&quot; below the box cover-plate bottom (70-1/4&quot; if plate bottom is at 82-1/4&quot; above finished floor; 67&quot; planned).</td>
-          <td>Measure the 1-gang cover-plate bottom first (add 3/4&quot; off bare subfloor). Sets collar height in Part 1 and box height in Part 5.</td>
-        </tr>
-<tr>
-          <td><strong>2. Roof surface</strong></td>
-          <td>Granule roll sheets, tar and gravel, or smooth single-ply rubber or plastic sheet.</td>
-          <td>Inspect the roof first. Decides which 8&quot; to 12&quot; tall cone and sealant or heat-weld method you use in Parts 2 and 4.</td>
-        </tr>
-<tr>
-          <td><strong>3. Top pipe cut</strong></td>
-          <td>Cut the third 5-ft pipe stick to match framing depth and cone height (pipe top finishes 12&quot; to 16&quot; above roof deck).</td>
-          <td>Measure middle attic joint to roof deck, add 1-1/2&quot; overlap plus cone height plus 4&quot;, pre-cut in Part 3, and trim in Part 4.</td>
-        </tr>
-<tr>
-          <td><strong>4. Box height</strong></td>
-          <td>Rip 1x14 pine between 5-1/2&quot; and 12-1/2&quot; tall depending on where the stainless cover stops (110&quot; to 117&quot;).</td>
-          <td>Raise the upper stainless cover in Part 5, measure the open ceiling gap (4-1/2&quot; to 11-1/2&quot;), and add 1&quot; overlap.</td>
-        </tr>
-              </tbody>
-            </table>
-            <p style="margin-top:3px;color:#7a4206;"><strong>Pre-cut rafter stop rule:</strong> Never cut a roof rafter. If a rafter sits on the 33&quot; plumb mark in the attic, stop work and ask the owner before cutting. <span style="color:#354c48;">(Code &amp; manual limits: Part 8.)</span></p>
+          <div class="g-grab-line" style="margin-top:5px;">
+            <strong>Where to start:</strong> Check Tools (<strong>Part 7</strong>) &amp; Supplies (<strong>Part 6</strong> — inspect roof surface in Part 2 before buying the tall cone), then work <strong>Parts 1 to 5</strong> in order. Open owner choices &amp; manuals: <strong>Part 8</strong>.
           </div>
-          <div class="card">
-            <h3>Order of Work (Parts 1 to 8)</h3>
-            <p><strong>Start:</strong> Stage Tools (Part 7) &amp; Supplies (Part 6 — buy the tall roof flashing after checking the roof surface in Part 2). <strong>Part 1:</strong> Upper bracket, hood hang, wire whip <em>before</em> pipe, plumb check. <strong>Part 2:</strong> Roof surface &amp; 6-1/2&quot; cut. <strong>Part 3:</strong> Pipe one section at a time + side 2x4 attic blocks + pre-cut top stick. <strong>Part 4:</strong> Tall cone, collar, cap &amp; tests. <strong>Part 5:</strong> Firestop, covers &amp; 3-sided box. <strong>Part 8:</strong> Site items &amp; manuals.</p>
-          </div>
+        </div>
+        <figure class="g-fig">
+          <svg viewBox="0 0 320 324" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Whole straight-up hood exhaust run from range wall to tall roof cone and gooseneck cap">
+  <rect x="2" y="2" width="316" height="320" rx="6" fill="#fffefa"/>
+  <!-- Roof deck & rafters -->
+  <rect x="20" y="54" width="132" height="6" fill="#35524d"/>
+  <rect x="20" y="60" width="132" height="12" fill="#e8d9b5" stroke="#7a5a2a" stroke-width="1"/>
+  <!-- Tall cone + collar + gooseneck -->
+  <polygon points="58,54 114,54 97,28 75,28" fill="#f6dccb" stroke="#a84519" stroke-width="1.5"/>
+  <rect x="74" y="24" width="24" height="4" fill="#cbd5e1" stroke="#35524d" stroke-width="1.1"/>
+  <path d="M 77 24 L 77 10 L 112 10 L 116 22 L 96 22" fill="#d9e6e3" stroke="#123f37" stroke-width="1.6"/>
+  <!-- Attic cavity -->
+  <rect x="24" y="72" width="124" height="82" fill="#f4f1e6" stroke="#c5bca8" stroke-dasharray="4 3"/>
+  <text x="28" y="106" font-size="12.2" font-weight="800" fill="#123f37">66&quot;</text>
+  <text x="28" y="120" font-size="12.0" font-weight="800" fill="#123f37">Attic</text>
+  <text x="28" y="134" font-size="11.8" fill="#465c5a">(5 ft 6 in)</text>
+  <!-- Two 12" side 2x4 blocks -->
+  <rect x="55" y="146" width="18" height="8" fill="#fde68a" stroke="#92400e" stroke-width="1.2"/>
+  <rect x="99" y="146" width="18" height="8" fill="#fde68a" stroke="#92400e" stroke-width="1.2"/>
+  <!-- Ceiling -->
+  <rect x="20" y="154" width="132" height="10" fill="#e8d9b5" stroke="#7a5a2a" stroke-width="1"/>
+  <line x1="20" y1="164" x2="152" y2="164" stroke="#123f37" stroke-width="2.2"/>
+  <!-- Straight 6" pipe -->
+  <rect x="79" y="20" width="14" height="196" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.7"/>
+  <!-- 3-sided wood box + stainless cover -->
+  <rect x="71" y="164" width="30" height="16" fill="#fcecd2" stroke="#9e6416" stroke-width="1.4"/>
+  <rect x="74" y="177" width="24" height="39" fill="none" stroke="#465c5a" stroke-width="1.3" stroke-dasharray="4 2"/>
+  <!-- Roughed-in hood box -->
+  <rect x="91" y="202" width="8" height="11" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+  <!-- Hood & cabinets -->
+  <polygon points="52,230 120,230 98,216 74,216" fill="#dfe9e2" stroke="#123f37" stroke-width="1.7"/>
+  <rect x="26" y="254" width="32" height="36" fill="#eef4ee" stroke="#7b918c" stroke-width="1.2"/>
+  <rect x="58" y="254" width="56" height="36" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.4"/>
+  <text x="86" y="276" text-anchor="middle" font-size="11.8" font-weight="800" fill="#1e3a8a">Range</text>
+  <rect x="114" y="254" width="32" height="36" fill="#eef4ee" stroke="#7b918c" stroke-width="1.2"/>
+  <line x1="18" y1="290" x2="154" y2="290" stroke="#123f37" stroke-width="2.4"/>
+  <text x="24" y="303" font-size="11.8" font-weight="700" fill="#116e66">0&quot; S</text>
+  <text x="148" y="303" text-anchor="end" font-size="11.8" font-weight="700" fill="#116e66">66-1/4&quot; N</text>
+  <text x="86" y="317" text-anchor="middle" font-size="12" font-weight="800" fill="#123f37">33&quot; center</text>
+
+  <!-- Right-hand Part callouts -->
+  <text x="162" y="22" font-size="12.2" font-weight="800" fill="#a84519">Part 4: Cone &amp; Cap</text>
+  <text x="162" y="37" font-size="11.6" fill="#39504e">8&quot;-12&quot; cone + gooseneck</text>
+
+  <text x="162" y="64" font-size="12.2" font-weight="800" fill="#123f37">Part 2: 6-1/2&quot; Roof Cut</text>
+  <text x="162" y="79" font-size="11.6" fill="#39504e">Between intact rafters</text>
+
+  <text x="162" y="112" font-size="12.2" font-weight="800" fill="#0c6862">Part 3: 3 Pipe Sections</text>
+  <text x="162" y="127" font-size="11.6" fill="#39504e">Straight 6&quot; (no bends)</text>
+  <text x="162" y="142" font-size="11.6" fill="#39504e">+ two 12&quot; side 2x4 blocks</text>
+
+  <text x="162" y="172" font-size="12.2" font-weight="800" fill="#9e6416">Part 5: 1x14 Wood Box</text>
+  <text x="162" y="187" font-size="11.6" fill="#39504e">Red firestop + 4 cleats</text>
+
+  <text x="162" y="220" font-size="12.2" font-weight="800" fill="#15803d">Part 1: Hang &amp; Power</text>
+  <text x="162" y="235" font-size="11.6" fill="#39504e">Hood 67&quot; (66&quot; min)</text>
+  <text x="162" y="250" font-size="11.6" fill="#39504e">90-deg whip BEFORE pipe</text>
+  <text x="162" y="268" font-size="11.6" font-weight="700" fill="#123f37">Ceiling: 121-1/2&quot;</text>
+  <text x="162" y="284" font-size="11.6" fill="#465c5a">Cooktop: 36&quot;</text>
+</svg>
+          <figcaption class="g-fig-cap"><span>Parts 1 to 5 overview</span><span>No elbows</span></figcaption>
+        </figure>
+      </div>
+
+      <div style="border-top:1pt solid #c6d6d2;padding-top:5px;margin-top:4px;">
+        <div style="font-size:10.4pt;font-weight:800;color:#132a28;">5 Field Decisions You Make on Site (How to Measure &amp; Choose)</div>
+        <div class="g-fd-grid">
+          <div class="g-fd-card"><div class="g-fd-title">1. Hood height</div><div><strong>Options &amp; range:</strong> Between 66&quot; above finished floor and 12&quot; below the box cover-plate bottom (70-1/4&quot; if plate bottom is at 82-1/4&quot; above finished floor; 67&quot; planned).</div><div><strong>How to decide:</strong> Measure the 1-gang cover-plate bottom first (add 3/4&quot; off bare subfloor). Sets collar height in Part 1 and box height in Part 5.</div></div>
+<div class="g-fd-card"><div class="g-fd-title">2. Roof surface</div><div><strong>Options &amp; range:</strong> Granule roll sheets, tar and gravel, or smooth single-ply rubber or plastic sheet.</div><div><strong>How to decide:</strong> Inspect the roof first. Decides which 8&quot; to 12&quot; tall cone and sealant or heat-weld method you use in Parts 2 and 4.</div></div>
+<div class="g-fd-card"><div class="g-fd-title">3. Top pipe cut</div><div><strong>Options &amp; range:</strong> Cut the third 5-ft pipe stick to match framing depth and cone height (pipe top finishes 12&quot; to 16&quot; above roof deck).</div><div><strong>How to decide:</strong> Measure middle attic joint to roof deck, add 1-1/2&quot; overlap plus cone height plus 4&quot;, pre-cut in Part 3, and trim in Part 4.</div></div>
+<div class="g-fd-card"><div class="g-fd-title">4. Cleat screws</div><div><strong>Options &amp; range:</strong> Use #10 by 3-1/2&quot; wood screws when ceiling plaster plus lath is 1&quot; or less, or #10 by 4&quot; wood screws when plaster plus lath is 1&quot; to 1-1/2&quot;.</div><div><strong>How to decide:</strong> Measure plaster plus lath thickness at the existing 6&quot; ceiling hole in Part 5 so all four 2x2 corner cleats bite at least 3/4&quot; into the 12&quot; attic blocks.</div></div>
+<div class="g-fd-card span-2"><div class="g-fd-title">5. Box height</div><div><strong>Options &amp; range:</strong> Rip 1x14 pine between 5-1/2&quot; and 11-1/2&quot; tall depending on where the stainless cover stops (111&quot; to 117&quot; above finished floor).</div><div><strong>How to decide:</strong> Raise the upper stainless cover in Part 5, measure the open ceiling gap (4-1/2&quot; to 10-1/2&quot;), and add 1&quot; overlap.</div></div>
         </div>
       </div>
     </div>
-    
-  <div class="foot">
-    <span>Part 0 — inspect flat-roof surface type and measure the roughed-in hood box cover plate before cutting or buying flashing.</span>
-    <span>Kitchen — West Range Wall (Hood Exhaust &amp; Flat-Roof Exit) &middot; Page 1 / 9</span>
-  </div>
+    <div class="g-foot"><span>Part 0 — measure the electrical cover plate and check the flat-roof surface before buying flashing or cutting.</span><span>Hood Vent &amp; Flat-Roof Exit &middot; Guided Plan &middot; 1 / 9</span></div>
   </section>
 
-  <!-- PAGE 2: PART 1 HANG HOOD, CONNECT ELECTRICAL WHIP FIRST & PLUMB CHECK -->
+  <!-- SHEET 2: PART 1 HANG HOOD, WIRE WHIP FIRST & PLUMB -->
   <section class="sheet" id="g-part-1">
     <div>
-      
-  <div class="tblock">
-    <div>
-      <div class="tblock-kicker">1231 11th Avenue Unit 4, San Francisco, CA &middot; Guided Plan</div>
-      <div class="tblock-title">Part 1 &middot; Hang the Hood, Wire the Electrical Whip &amp; Plumb Ceiling Hole</div>
-      <div class="tblock-sub">Pre-mount the upper chimney bracket on finished tile, hang the hood, wire the top box before pipe, and plumb the roof deck</div>
-    </div>
-    <div class="tblock-meta">
-      <div><span class="sheet-pill">Part 1 (2 / 9)</span></div>
-      <div class="meta-rev">Rev R5 &middot; December 9, 2026</div>
-      <div><span class="status-pill">Hold: Owner Go + Site Checks Before Roof Cut</span></div>
-    </div>
-  </div>
-      <div class="equip-strip">
-        <strong>Equipment &amp; Supplies for Part 1:</strong> 25-ft tape &middot; Plumb bob with string (plus vertical plumb-dot laser if available) &middot; 8-ft ladder &amp; headlamp &middot; Drill/driver with carbide spear-point or diamond tile bit (hammer off) &amp; #2 Phillips/square bit &middot; Zephyr mounting screws + #10 &times; 2-1/2&quot; upper-bracket screws &middot; Low-profile 90-degree flex whip (Circuit 7 locked OFF).
-      </div>
-      <div class="svg-frame" style="margin-bottom:4px">
-        <svg viewBox="0 0 600 180" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hang hood, drill upper bracket, connect Circuit 7 90-degree whip first, and check plumb line">
-  <rect x="6" y="4" width="588" height="172" fill="#fbfdfc" stroke="#c3d4d0" rx="5"/>
-  <text x="16" y="21" font-size="10.8" font-weight="700" fill="#102e29">Hang Hood, Wire Whip First &amp; Plumb Ceiling Hole (Diagram — not to scale)</text>
-  <line x1="28" y1="34" x2="256" y2="34" stroke="#102e29" stroke-width="2.3"/>
-  <rect x="134" y="29" width="32" height="10" fill="#fff3d6" stroke="#b86b11" stroke-width="1.7"/>
-  <rect x="132" y="45" width="36" height="5" fill="#94a3b8" stroke="#334155" stroke-width="1.1"/>
-
-  <line x1="150" y1="39" x2="150" y2="112" stroke="#0b6154" stroke-width="2" stroke-dasharray="5 3"/>
-  <circle cx="150" cy="105" r="4.2" fill="#0b6154"/>
-
-  <rect x="159" y="68" width="12" height="17" fill="#d8f2e5" stroke="#166944" stroke-width="1.6"/>
-  <path d="M 165 85 L 165 112" stroke="#166944" stroke-width="2.1"/>
-
-  <polygon points="88,132 212,132 176,112 124,112" fill="#cfd8de" stroke="#102e29" stroke-width="1.8"/>
-  <text x="150" y="146" text-anchor="middle" font-size="10.6" font-weight="700" fill="#102e29">Zephyr 30&quot; Hood (67&quot;)</text>
-
-  <line x1="36" y1="164" x2="150" y2="164" stroke="#143b35" stroke-width="1.7"/>
-  <line x1="36" y1="159" x2="36" y2="169" stroke="#143b35" stroke-width="1.9"/>
-  <line x1="150" y1="159" x2="150" y2="169" stroke="#143b35" stroke-width="1.9"/>
-  <text x="93" y="159" text-anchor="middle" font-size="10.5" font-weight="800" fill="#143b35">33&quot; from south</text>
-
-  <text x="266" y="45" font-size="10.7" font-weight="700" fill="#7a4206">1. Existing 6&quot; ceiling hole (121-1/2&quot;)</text>
-  <text x="266" y="60" font-size="10.5" fill="#354c48">Hang bob DOWN to 33&quot; collar; shoot laser</text>
-  <text x="266" y="75" font-size="10.5" fill="#354c48">or hang bob from attic roof deck to mark cut</text>
-
-  <text x="266" y="99" font-size="10.6" font-weight="700" fill="#166944">2. Box plate: 12&quot;+ above hood bottom</text>
-  <text x="266" y="114" font-size="10.5" fill="#7a4206">Land 90-degree whip BEFORE 6&quot; pipe</text>
-  <text x="266" y="138" font-size="10.6" font-weight="700" fill="#2d3b42">3. Drill upper chimney bracket on tile now</text>
-  <text x="266" y="153" font-size="10.5" fill="#354c48">Carbide/diamond bit (hammer off) before pipe</text>
-
-  <rect x="514" y="8" width="76" height="164" fill="#f3f8f7" stroke="#9ab3ae" stroke-width="1.1" rx="4"/>
-  <text x="552" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#143b35">ZONE</text>
-  <rect x="519" y="28" width="66" height="22" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="42.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">Cap/Cone</text>
-  <rect x="519" y="52" width="66" height="22" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="66.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">Roof Deck</text>
-  <rect x="519" y="76" width="66" height="26" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="92.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">66" Attic</text>
-  <rect x="519" y="104" width="66" height="22" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="118.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">Ceiling</text>
-  <rect x="519" y="128" width="66" height="26" fill="#ffe5b4" stroke="#b86b11" stroke-width="2.0" rx="3"/>
-  <text x="552" y="144.8" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7a4206">Kitchen</text>
-</svg>
-      </div>
-      <div class="g-action">
-        <div class="g-action-head"><span class="g-num">1</span><span class="g-title">Measure the 1-gang electrical box cover-plate bottom, mount the upper bracket &amp; hang the hood</span></div>
-        <div>The hood's 1-gang electrical box is roughed in on the West wall (planned at 35-1/4&quot; from south — measure exact position on site). Measure its <strong>cover-plate bottom</strong> (planned band about <strong>82-1/4&quot; to 85-1/4&quot; above finished floor</strong>; add 3/4&quot; when measuring off bare wood subfloor): mount the hood bottom at <strong>67&quot; above finished floor</strong> (67-3/4&quot; off bare subfloor) — at least 66&quot; for the Viking range and at least <strong>12&quot; below the cover-plate bottom</strong> (70-1/4&quot; upper limit if plate bottom sits at 82-1/4&quot; above finished floor; 12&quot; gives 10-3/4&quot; hood height plus 1-1/4&quot; whip bend room). Drill the finished tile with a carbide or diamond tile bit (hammer mode off) and screw the Zephyr upper chimney bracket centered on 33&quot; near 111&quot; to 116&quot; (#10 &times; 2-1/2&quot; screws for 1-1/2&quot; wood bite), then hang the hood.</div>
-        <div class="g-meta">
-          <div class="g-tip"><strong>Helpful mark:</strong> Mark the 33&quot; centerline and 8-5/8&quot; stainless cover edges (28-11/16&quot; and 37-5/16&quot; from south) on painter's tape.</div>
-          <div class="g-watch"><strong>Height guard:</strong> Mounting below 66&quot; breaks the Viking manual's 30&quot; minimum clearance above the 36&quot; cooktop.</div>
+      <div class="g-kicker"><span>1231 11th Avenue &middot; Unit 4 &middot; Guided Field Plan</span><span>Rev R7 &middot; December 9, 2026 &middot; Sheet 2 of 9</span></div>
+      <div class="g-opener">
+        <div>
+          <p class="g-part-lbl">Guided Plan &middot; Part 1 of 5 &middot; Kitchen Range Wall</p>
+          <h1 class="g-h1">Hang the Hood, Wire Power &amp; Plumb</h1>
+          <p class="g-cue">Facing west in the kitchen (wall tile finished). South step corner is 0&quot; on your left; hood center is 33&quot;.</p>
+          <div class="g-grab-line"><strong>Grab for Part 1:</strong> 25-ft tape &middot; plumb bob (+ vertical laser) &middot; 8-ft ladder &amp; headlamp &middot; drill with carbide/diamond tile bit (hammer OFF) &middot; #10 &times; 2-1/2&quot; bracket screws &middot; low-profile 90-degree electrical whip.</div>
         </div>
+        <figure class="g-fig"><svg viewBox="0 0 220 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Where you are in the vertical run"><rect x="6" y="6" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="18.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Roof Cone &amp; Cap (Part 4)</text><rect x="6" y="25" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="37.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Flat-Roof Cut (Part 2)</text><rect x="6" y="44" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="56.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">66&quot; Attic &amp; Pipe (Part 3)</text><rect x="6" y="63" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="75.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Ceiling &amp; 1x14 Box (Part 5)</text><rect x="6" y="82" width="208" height="17" rx="4" fill="#116e66" stroke="#0b4c45" stroke-width="1.2"/><text x="110" y="94.2" text-anchor="middle" font-size="11.8" font-weight="800" fill="#ffffff">Kitchen Range Wall (Part 1)</text></svg></figure>
       </div>
-      <div class="g-action">
-        <div class="g-action-head"><span class="g-num">2</span><span class="g-title">Connect the Circuit 7 90-degree electrical whip into the hood BEFORE installing the 6&quot; pipe</span></div>
-        <div>The 6&quot; pipe sits <strong>3/4&quot; off the tile at 33&quot; center</strong> and leaves only <strong>7/8&quot; to 1-3/4&quot;</strong> along its curved back across the 2-3/4&quot; cover plate. With Dining Subpanel circuit 7 locked OFF, have the qualified electrician connect a low-profile 90-degree flex whip (exiting down or north) from the 1-gang box into the hood's top wiring compartment now before any pipe blocks access.</div>
-      </div>
-      <div class="g-action">
-        <div class="g-action-head"><span class="g-num">3</span><span class="g-title">Hang a plumb bob down from the 6&quot; ceiling hole, then transfer center up to the attic roof deck</span></div>
-        <div>First hang the plumb bob <strong>down</strong> from the center of the existing 6&quot; ceiling hole (121-1/2&quot;) to confirm it points straight to the 33&quot; hood collar (77-3/4&quot;). Next climb into the <strong>66&quot; attic</strong> (verify clear height at this spot) and hold the plumb-bob string against the underside of the roof deck until the bob point hangs centered in the 6&quot; ceiling hole below (or shoot a vertical plumb-dot laser straight up from the hole center), then mark the roof deck.</div>
-        <div class="g-meta">
-          <div class="g-tip"><strong>Pass check:</strong> Ceiling hole aligns over the 33&quot; collar below and attic roof mark lands cleanly between rafters above.</div>
-          <div class="g-watch"><strong>Stop rule:</strong> Never cut a second ceiling hole and never cut a roof rafter. If a rafter sits on the mark, STOP and ask the owner.</div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Mount the upper bracket &amp; hang the hood</h2></div>
+          <p>Drill finished tile at <strong>33&quot; center</strong> (hammer mode OFF) and screw the upper chimney bracket at <strong>111&quot; to 116&quot; above finished floor</strong> (#10 &times; 2-1/2&quot; screws into wood backing). Hang the Zephyr hood level below it.</p>
+          <div class="g-decision"><strong>Field decision — Hood height:</strong> Measure the roughed-in electrical box cover-plate bottom (~82-1/4&quot; to 85-1/4&quot;; planned 35-1/4&quot; from south). Set hood bottom at <strong>67&quot; planned</strong> — at least <strong>66&quot;</strong> (Viking 30&quot; min over 36&quot; cooktop) and <strong>at least 12&quot; below the cover-plate bottom</strong> (70-1/4&quot; max if plate is 82-1/4&quot;).</div>
         </div>
+        <figure class="g-fig"><svg viewBox="0 0 360 194" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Facing west: upper bracket at 111 to 116 inches, electrical plate bottom, and hood bottom at 67 inches">
+  <rect x="14" y="10" width="150" height="148" fill="#fffefa" stroke="#123f37" stroke-width="2"/>
+  <rect x="77" y="20" width="24" height="6" fill="#94a3b8" stroke="#123f37" stroke-width="1.2"/>
+  <rect x="93" y="56" width="10" height="14" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+  <polygon points="48,104 130,104 103,86 75,86" fill="#dfe9e2" stroke="#123f37" stroke-width="1.8"/>
+  <rect x="52" y="126" width="74" height="32" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.3"/>
+  <text x="89" y="146" text-anchor="middle" font-size="13.2" font-weight="700" fill="#1e3a8a">Cooktop</text>
+  <text x="16" y="173" font-size="13.5" font-weight="700" fill="#116e66">0&quot; S</text>
+  <text x="162" y="173" text-anchor="end" font-size="13.5" font-weight="700" fill="#116e66">66-1/4&quot;</text>
+  <text x="89" y="188" text-anchor="middle" font-size="13.8" font-weight="800" fill="#123f37">33&quot; center</text>
+
+  <text x="172" y="27" font-size="13.6" font-weight="800" fill="#123f37">Bracket: 111&quot;-116&quot;</text>
+  <text x="172" y="45" font-size="13.3" fill="#465c5a">Drill tile (hammer OFF)</text>
+  <text x="172" y="72" font-size="13.6" font-weight="800" fill="#15803d">Measure plate bottom</text>
+  <text x="172" y="90" font-size="13.3" fill="#8a2f14">Hood 12&quot;+ below plate</text>
+  <text x="172" y="118" font-size="14.4" font-weight="800" fill="#0b3d37">Hood bottom: 67&quot; plan</text>
+  <text x="172" y="136" font-size="13.3" fill="#465c5a">(66&quot; min above floor)</text>
+  <text x="172" y="156" font-size="13.3" font-weight="700" fill="#116e66">6&quot; collar at 77-3/4&quot;</text>
+</svg></figure>
+      </div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Connect the 90-degree whip BEFORE the 6&quot; pipe</h2></div>
+          <p>Lock Dining Subpanel <strong>circuit 7 OFF</strong>. Have the electrician land a low-profile 90-degree flex whip from the roughed-in wall box into the hood's top wiring compartment now.</p>
+          <p>Once the 6&quot; pipe is installed, only <strong>7/8&quot; to 1-3/4&quot;</strong> remains opposite the cover plate — too tight to wire afterward.</p>
+        </div>
+        <figure class="g-fig"><svg viewBox="0 0 360 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top-down view inside stainless cover showing 90-degree electrical whip connected before 6-inch pipe">
+  <rect x="12" y="14" width="144" height="15" fill="#d8e2dc" stroke="#35524d" stroke-width="1.4"/>
+  <text x="84" y="25" text-anchor="middle" font-size="12.8" font-weight="700" fill="#172d2c">Finished wall tile</text>
+  <rect x="92" y="29" width="28" height="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+  <rect x="34" y="29" width="100" height="88" fill="none" stroke="#35524d" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <circle cx="84" cy="73" r="34" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="84" y="71" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0c6862">6&quot; Pipe</text>
+  <text x="84" y="87" text-anchor="middle" font-size="12.8" fill="#172d2c">(set later)</text>
+  <path d="M 112 36 Q 127 53 118 73" fill="none" stroke="#15803d" stroke-width="3.2"/>
+  <circle cx="118" cy="73" r="4.5" fill="#15803d"/>
+  <text x="84" y="158" text-anchor="middle" font-size="13.0" fill="#465c5a">Top-down (8-5/8&quot; cover)</text>
+
+  <text x="166" y="32" font-size="13.8" font-weight="800" fill="#8a2f14">Circuit 7 breaker OFF</text>
+  <text x="166" y="56" font-size="13.6" font-weight="800" fill="#15803d">Land 90-deg whip NOW</text>
+  <text x="166" y="75" font-size="13.2" fill="#39504e">Exit whip down or north</text>
+  <text x="166" y="93" font-size="13.2" fill="#39504e">into hood wiring box</text>
+  <text x="166" y="118" font-size="13.3" font-weight="700" fill="#8a2f14">Only 7/8&quot; to 1-3/4&quot; gap</text>
+  <text x="166" y="136" font-size="13.2" fill="#465c5a">once 6&quot; pipe is set</text>
+</svg></figure>
+      </div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">3</span><h2 class="g-step-title">Plumb down to collar, then up to attic roof deck</h2></div>
+          <p>Hang a plumb bob <strong>down</strong> from the existing 6&quot; ceiling hole (121-1/2&quot;) to confirm it hits the 33&quot; hood collar (77-3/4&quot;). Then climb into the <strong>66&quot; attic</strong> and hang the bob from the roof deck (or shoot a vertical laser up) to mark the roof cut spot.</p>
+          <div class="g-ask"><strong>Ask the owner if a rafter hits your mark:</strong> Never cut a roof rafter and never cut a second ceiling hole.</div>
+        </div>
+        <figure class="g-fig"><svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plumb bob down from ceiling hole to 33-inch collar, then plumb or laser up across 66-inch attic to roof deck">
+  <line x1="18" y1="24" x2="156" y2="24" stroke="#7a5a2a" stroke-width="3"/>
+  <text x="20" y="17" font-size="13.2" font-weight="700" fill="#7a5a2a">Attic roof deck</text>
+  <line x1="18" y1="96" x2="156" y2="96" stroke="#123f37" stroke-width="2.4"/>
+  <rect x="75" y="91" width="24" height="10" fill="#fff3d6" stroke="#a84519" stroke-width="1.6"/>
+  <line x1="87" y1="24" x2="87" y2="142" stroke="#0c6862" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <circle cx="87" cy="28" r="4.5" fill="#a84519"/>
+  <polygon points="82,134 92,134 87,144" fill="#0c6862"/>
+  <polygon points="56,158 118,158 99,146 75,146" fill="#dfe9e2" stroke="#123f37" stroke-width="1.6"/>
+  <text x="20" y="64" font-size="13.5" font-weight="800" fill="#123f37">66&quot; Attic</text>
+
+  <text x="168" y="34" font-size="14" font-weight="800" fill="#0c6862">1. Bob DOWN to 33&quot; collar</text>
+  <text x="168" y="53" font-size="13.5" fill="#39504e">Confirms 6&quot; ceiling hole</text>
+  <text x="168" y="82" font-size="14" font-weight="800" fill="#123f37">2. Transfer UP in attic</text>
+  <text x="168" y="101" font-size="13.5" fill="#39504e">Hang bob from deck or</text>
+  <text x="168" y="119" font-size="13.5" fill="#39504e">shoot vertical laser up</text>
+  <text x="168" y="146" font-size="13.6" font-weight="800" fill="#8a2f14">Rafter on mark? STOP</text>
+</svg></figure>
       </div>
     </div>
-    
-  <div class="foot">
-    <span>Part 1 — wall tile must already be finished before starting Part 1; finish bracket, hood, whip, and plumb check before roof cut.</span>
-    <span>Kitchen — West Range Wall (Hood Exhaust &amp; Flat-Roof Exit) &middot; Page 2 / 9</span>
-  </div>
+    <div class="g-foot"><span>Part 1 — confirm upper bracket solid, Circuit 7 whip landed, and attic roof mark clear between rafters.</span><span>Hood Vent &amp; Flat-Roof Exit &middot; Guided Plan &middot; 2 / 9</span></div>
   </section>
 
-  <!-- PAGE 3: PART 2 FLAT-ROOF CHECKS, PLAIN-SIGHT SURFACE MATCH & 6-1/2" ROOF OPENING -->
+  <!-- SHEET 3: PART 2 ROOF CLEARANCES, SURFACE CHOICE & 6-1/2" CUT -->
   <section class="sheet" id="g-part-2">
     <div>
-      
-  <div class="tblock">
-    <div>
-      <div class="tblock-kicker">1231 11th Avenue Unit 4, San Francisco, CA &middot; Guided Plan</div>
-      <div class="tblock-title">Part 2 &middot; Check Roof Clearances, Identify Roof Surface &amp; Cut 6-1/2&quot; Hole</div>
-      <div class="tblock-sub">Confirm owner go, makeup-air check, dry weather, 3-ft / 10-ft clearances, and roof surface type before cutting one hole</div>
-    </div>
-    <div class="tblock-meta">
-      <div><span class="sheet-pill">Part 2 (3 / 9)</span></div>
-      <div class="meta-rev">Rev R5 &middot; December 9, 2026</div>
-      <div><span class="status-pill">Hold: Owner Go + Site Checks Before Roof Cut</span></div>
-    </div>
-  </div>
-      <div class="equip-strip">
-        <strong>Equipment &amp; Supplies for Part 2:</strong> 25-ft tape measure &middot; Drill with long 1/8&quot; locator bit &middot; 6-1/2&quot; hole saw or reciprocating saw &middot; Headlamp, safety glasses, N95 mask &amp; gloves &middot; Temporary weather tarp/plug &amp; roof cleaner (licensed roofer on flat roof in dry weather).
-      </div>
-      <div class="svg-frame" style="margin-bottom:4px">
-        <svg viewBox="0 0 600 176" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verify flat-roof setbacks and surface type, then cut single 6-1/2 inch round opening between rafters">
-  <rect x="6" y="4" width="588" height="168" fill="#fbfdfc" stroke="#c3d4d0" rx="5"/>
-  <text x="16" y="21" font-size="10.9" font-weight="700" fill="#143b35">Single 6-1/2&quot; Roof Cut Between Rafters (Diagram — not to scale)</text>
-
-  <rect x="30" y="58" width="224" height="8" fill="#3a4c49"/>
-  <rect x="30" y="66" width="224" height="10" fill="#e5dcd0" stroke="#7c7060" stroke-width="1"/>
-  <rect x="54" y="76" width="22" height="52" fill="#efe6d8" stroke="#7c7060" stroke-width="1.3"/>
-  <rect x="206" y="76" width="22" height="52" fill="#efe6d8" stroke="#7c7060" stroke-width="1.3"/>
-
-  <rect x="122" y="56" width="38" height="22" fill="#fff3d6" stroke="#b86b11" stroke-width="1.8" stroke-dasharray="4 2"/>
-  <line x1="141" y1="32" x2="141" y2="136" stroke="#0b6154" stroke-width="2" stroke-dasharray="5 3"/>
-  <text x="141" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0b6154">Attic plumb mark on deck</text>
-
-  <text x="270" y="46" font-size="10.7" font-weight="700" fill="#102e29">1. Owner go + makeup-air + dry roof</text>
-  <text x="270" y="65" font-size="10.5" fill="#354c48">2. At least 3 ft from lot lines &amp; windows</text>
-  <text x="270" y="84" font-size="10.5" fill="#354c48">3. 10 ft from air intakes (or 3 ft above)</text>
-  <text x="270" y="104" font-size="10.6" font-weight="700" fill="#9e6416">4. Match tall cone to roof surface first</text>
-  <text x="270" y="124" font-size="10.6" font-weight="700" fill="#7a4206">5. Cut 6-1/2&quot; hole between rafters only</text>
-  <text x="270" y="142" font-size="10.5" fill="#5a3609">(If rafter hits mark, stop &amp; ask owner)</text>
-
-  <rect x="514" y="8" width="76" height="160" fill="#f3f8f7" stroke="#9ab3ae" stroke-width="1.1" rx="4"/>
-  <text x="552" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#143b35">ZONE</text>
-  <rect x="519" y="28" width="66" height="22" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="42.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">Cap/Cone</text>
-  <rect x="519" y="52" width="66" height="22" fill="#ffe5b4" stroke="#b86b11" stroke-width="2.0" rx="3"/>
-  <text x="552" y="66.8" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7a4206">Roof Deck</text>
-  <rect x="519" y="76" width="66" height="26" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="92.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">66" Attic</text>
-  <rect x="519" y="104" width="66" height="22" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="118.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">Ceiling</text>
-  <rect x="519" y="128" width="66" height="26" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="144.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">Kitchen</text>
-</svg>
-      </div>
-      <div class="g-action">
-        <div class="g-action-head"><span class="g-num">1</span><span class="g-title">Confirm owner go, makeup-air check, dry weather, and 3-foot / 10-foot exterior clearances</span></div>
-        <div>Drill a small 1/8&quot; locator hole straight up at the attic plumb mark to spot the center on top of the flat roof. Confirm owner go and makeup-air applicability are resolved, then measure across the roof: keep the opening at least <strong>3 ft from property lines</strong>, at least <strong>3 ft from operable windows, doors, or skylights</strong>, and at least <strong>10 ft from any mechanical outside-air intake</strong> (or at least 3 ft above an intake within 10 ft).</div>
-        <div class="g-meta">
-          <div class="g-tip"><strong>Pass check:</strong> All exterior distances meet the 3 ft and 10 ft clearance rules with clear dry weather ahead.</div>
-          <div class="g-watch"><strong>Dry-roof rule:</strong> Confirm any active roof leak check is dry and keep a temporary rain plug on hand before opening the roof.</div>
+      <div class="g-kicker"><span>1231 11th Avenue &middot; Unit 4 &middot; Guided Field Plan</span><span>Rev R7 &middot; December 9, 2026 &middot; Sheet 3 of 9</span></div>
+      <div class="g-opener">
+        <div>
+          <p class="g-part-lbl">Guided Plan &middot; Part 2 of 5 &middot; 66&quot; Attic &amp; Flat Roof</p>
+          <h1 class="g-h1">Check Roof Surface &amp; Cut 6-1/2&quot; Opening</h1>
+          <p class="g-cue">In the 66&quot; attic and on the flat roof directly over the kitchen west wall, in clear dry weather only.</p>
+          <div class="g-grab-line"><strong>Grab for Part 2:</strong> 25-ft tape &middot; drill with long 1/8&quot; locator bit &middot; 6-1/2&quot; hole saw or reciprocating saw &middot; headlamp, glasses, N95 &amp; gloves &middot; roof cleaner &amp; temporary rain plug.</div>
         </div>
+        <figure class="g-fig"><svg viewBox="0 0 220 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Where you are in the vertical run"><rect x="6" y="6" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="18.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Roof Cone &amp; Cap (Part 4)</text><rect x="6" y="25" width="208" height="17" rx="4" fill="#116e66" stroke="#0b4c45" stroke-width="1.2"/><text x="110" y="37.2" text-anchor="middle" font-size="11.8" font-weight="800" fill="#ffffff">Flat-Roof Cut (Part 2)</text><rect x="6" y="44" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="56.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">66&quot; Attic &amp; Pipe (Part 3)</text><rect x="6" y="63" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="75.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Ceiling &amp; 1x14 Box (Part 5)</text><rect x="6" y="82" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="94.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Kitchen Range Wall (Part 1)</text></svg></figure>
       </div>
-      <div class="g-action">
-        <div class="g-action-head"><span class="g-num">2</span><span class="g-title">Look at the flat-roof surface so you buy and bond the matching 8&quot; to 12&quot; tall cone</span></div>
-        <div>Identify what covers the roof before buying or setting the tall-cone flashing: <strong>(A) Granule-surfaced roll sheets</strong> (looks like coarse mineral sandpaper in lapped 3-ft rolls) uses an asphalt/bitumen tall cone and compatible asphalt roof cement; <strong>(B) Tar and gravel</strong> (loose/embedded gravel over black asphalt) has the roofer scrape gravel to smooth black plies and bed the flange in roof mastic and reinforcing fabric; <strong>(C) Smooth rubber or plastic sheet</strong> (single smooth white, gray, or black sheet) uses a matching heat-welded flange or tall rubber boot curb.</div>
-        <div class="g-meta">
-          <div class="g-tip"><strong>Fire safety:</strong> Prefer cold-applied adhesive or self-adhered flashing plies; any open-flame torch work is by the licensed roofer with a fire watch.</div>
-          <div class="g-watch"><strong>Likely mistake:</strong> Mixing asphalt roof cement onto a rubber or plastic single-ply roof chemical-burns the sheet and causes leaks.</div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Clear pre-cut holds FIRST, then drill 1/8&quot; locator</h2></div>
+          <div class="g-ask"><strong>Ask the owner before drilling:</strong> Confirm owner go, makeup-air check, and dry weather are cleared first.</div>
+          <p>Drill a <strong>1/8&quot; locator hole</strong> straight up at the attic plumb mark (seal immediately if work pauses). Measure on the roof: stay at least <strong>3 ft</strong> from lot lines and operable windows/skylights, and <strong>10 ft</strong> from air intakes (or 3 ft above).</p>
         </div>
+        <figure class="g-fig"><svg viewBox="0 0 360 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clear pre-cut holds, drill 1/8 inch locator hole, and check 3 foot and 10 foot roof distances">
+  <rect x="16" y="22" width="146" height="126" rx="5" fill="#eef4ee" stroke="#7b918c" stroke-width="1.5"/>
+  <circle cx="89" cy="86" r="6" fill="#a84519"/>
+  <circle cx="89" cy="86" r="34" fill="none" stroke="#116e66" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="89" y="45" text-anchor="middle" font-size="13.4" font-weight="700" fill="#116e66">3 ft min</text>
+  <text x="89" y="138" text-anchor="middle" font-size="13.2" fill="#172d2c">1/8&quot; locator hole</text>
+
+  <text x="166" y="32" font-size="13.5" font-weight="800" fill="#8a2f14">Clear holds BEFORE drill:</text>
+  <text x="166" y="51" font-size="13.3" fill="#39504e">Owner go + makeup-air</text>
+  <text x="166" y="69" font-size="13.3" fill="#39504e">+ dry roof &amp; weather</text>
+  <text x="166" y="98" font-size="13.6" font-weight="800" fill="#116e66">Roof clearance check:</text>
+  <text x="166" y="117" font-size="13.3" fill="#172d2c">3 ft from lot &amp; windows</text>
+  <text x="166" y="135" font-size="13.3" fill="#172d2c">10 ft from air intakes</text>
+  <text x="166" y="154" font-size="13.0" fill="#465c5a">(or 3 ft above intake)</text>
+</svg></figure>
       </div>
-      <div class="g-action">
-        <div class="g-action-head"><span class="g-num">3</span><span class="g-title">Cut one clean 6-1/2&quot; round roof opening centered between the rafters</span></div>
-        <div>Saw a clean <strong>6-1/2&quot; round opening</strong> through the roof surface and wood sheathing centered on the locator hole between the rafters (1/4&quot; play around the 6&quot; pipe). If the existing 6&quot; kitchen ceiling hole below feels tight, ease that same hole to 6-1/2&quot; round so the pipe slides smoothly without cutting a second hole.</div>
-        <div class="g-meta">
-          <div class="g-tip"><strong>Pass check:</strong> Clean 6-1/2&quot; circle between intact rafters, 18&quot; of roof around hole brushed clean and dry.</div>
-          <div class="g-watch"><strong>Order guard:</strong> Do not mount the roof cap yet — the pipe sections assemble through this hole first in Part 3.</div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Identify the flat-roof surface to match the cone</h2></div>
+          <div class="g-decision"><strong>Field decision — Roof surface:</strong> Look at the roof before buying or bonding the recommended <strong>8&quot; to 12&quot; tall cone</strong>: match <strong>A (granule roll)</strong>, <strong>B (tar &amp; gravel)</strong>, or <strong>C (smooth single-ply)</strong> at right. Never put asphalt cement on rubber/plastic single-ply.</div>
+          <p>Prefer cold-applied adhesive or self-adhered plies; any torch work requires a licensed roofer with a fire watch.</p>
         </div>
+        <figure class="g-fig"><svg viewBox="0 0 360 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three flat-roof surface options matched to 8 to 12 inch tall flashing cone">
+  <rect x="14" y="14" width="332" height="44" rx="5" fill="#fffefa" stroke="#b6c9c5" stroke-width="1.3"/>
+  <text x="24" y="33" font-size="14" font-weight="800" fill="#123f37">A. Granule roll sheets (sandpaper look)</text>
+  <text x="24" y="50" font-size="13.3" fill="#465c5a">Bitumen tall cone + cold SBS adhesive</text>
+
+  <rect x="14" y="64" width="332" height="44" rx="5" fill="#fffefa" stroke="#b6c9c5" stroke-width="1.3"/>
+  <text x="24" y="83" font-size="14" font-weight="800" fill="#123f37">B. Tar &amp; gravel (loose stones on asphalt)</text>
+  <text x="24" y="100" font-size="13.1" fill="#465c5a">Scrape to smooth plies; bed in mastic &amp; fabric</text>
+
+  <rect x="14" y="114" width="332" height="46" rx="5" fill="#fffefa" stroke="#b6c9c5" stroke-width="1.3"/>
+  <text x="24" y="133" font-size="14" font-weight="800" fill="#123f37">C. Smooth rubber or plastic single-ply</text>
+  <text x="24" y="151" font-size="13.3" fill="#8a2f14">Heat-welded cone or boot curb (never asphalt)</text>
+</svg></figure>
+      </div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">3</span><h2 class="g-step-title">Cut one 6-1/2&quot; round hole between rafters</h2></div>
+          <p>Cut a clean <strong>6-1/2&quot; round opening</strong> centered on the locator bit between intact rafters. If the 6&quot; kitchen ceiling hole below is tight, ease it in place to 6-1/2&quot;.</p>
+          <p class="g-check-line">&#10003; Brush 18&quot; of roof clean around the hole; keep old south-chase former kitchen duct untouched.</p>
+        </div>
+        <figure class="g-fig"><svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Single 6-1/2 inch round roof opening centered between intact rafters">
+  <rect x="16" y="48" width="152" height="8" fill="#35524d"/>
+  <rect x="16" y="56" width="152" height="11" fill="#e8d9b5" stroke="#7a5a2a" stroke-width="1.2"/>
+  <rect x="28" y="67" width="20" height="54" fill="#efe6d8" stroke="#7a5a2a" stroke-width="1.4"/>
+  <rect x="136" y="67" width="20" height="54" fill="#efe6d8" stroke="#7a5a2a" stroke-width="1.4"/>
+  <rect x="70" y="45" width="44" height="24" fill="#dcfce7" stroke="#15803d" stroke-width="2" stroke-dasharray="4 2"/>
+  <text x="92" y="142" text-anchor="middle" font-size="13.8" font-weight="800" fill="#15803d">6-1/2&quot; round hole</text>
+
+  <text x="180" y="38" font-size="14.2" font-weight="800" fill="#123f37">Cut between rafters only</text>
+  <text x="180" y="58" font-size="13.5" fill="#39504e">Gives 1/4&quot; play around</text>
+  <text x="180" y="76" font-size="13.5" fill="#39504e">the 6&quot; rigid metal pipe</text>
+  <text x="180" y="104" font-size="13.6" font-weight="700" fill="#116e66">Clean 18&quot; around hole</text>
+  <text x="180" y="130" font-size="13.5" font-weight="700" fill="#8a2f14">Leave cap off for Part 3</text>
+  <text x="180" y="149" font-size="13.2" fill="#465c5a">(Pipe lowers in first)</text>
+</svg></figure>
       </div>
     </div>
-    
-  <div class="foot">
-    <span>Part 2 — never cut a roof rafter; if work pauses after cutting the hole, seal it immediately with a temporary weather cover.</span>
-    <span>Kitchen — West Range Wall (Hood Exhaust &amp; Flat-Roof Exit) &middot; Page 3 / 9</span>
-  </div>
+    <div class="g-foot"><span>Part 2 — keep temporary weather plug beside the hole; do not install the roof cap until the pipe rises in Part 3.</span><span>Hood Vent &amp; Flat-Roof Exit &middot; Guided Plan &middot; 3 / 9</span></div>
   </section>
 
-  <!-- PAGE 4: PART 3 INSTALL STRAIGHT 6" PIPE SECTION BY SECTION + SIDE 2x4 ATTIC BLOCKS + PRE-CUT TOP STICK -->
+  <!-- SHEET 4: PART 3 STRAIGHT 6" PIPE SECTIONS & 12" ATTIC BLOCKS -->
   <section class="sheet" id="g-part-3">
     <div>
-      
-  <div class="tblock">
-    <div>
-      <div class="tblock-kicker">1231 11th Avenue Unit 4, San Francisco, CA &middot; Guided Plan</div>
-      <div class="tblock-title">Part 3 &middot; Build the Straight 6&quot; Pipe One Section at a Time + Attic Blocks</div>
-      <div class="tblock-sub">Bottom section from kitchen, middle section + two side 2x4 ceiling blocks in 66&quot; attic, and pre-cut top section from roof</div>
-    </div>
-    <div class="tblock-meta">
-      <div><span class="sheet-pill">Part 3 (4 / 9)</span></div>
-      <div class="meta-rev">Rev R5 &middot; December 9, 2026</div>
-      <div><span class="status-pill">Hold: Owner Go + Site Checks Before Roof Cut</span></div>
-    </div>
-  </div>
-      <div class="equip-strip">
-        <strong>Equipment &amp; Supplies for Part 3:</strong> 25-ft tape, tin snips &amp; crimper &middot; Impact driver with 1/4&quot; hex &amp; #2 Phillips/square driver bits &middot; Tape squeegee, mastic brush &amp; gloves &middot; <strong>3 five-foot sections</strong> of 6&quot; 26-gauge smooth pipe + 2 connector sleeves &middot; #8 &times; 1/2&quot; sheet-metal screws &middot; Foil duct tape &amp; 1 qt mastic &middot; 1-1/2&quot; strap + #10 &times; 1-1/2&quot; strap screws &middot; <strong>2x4 &times; 8-ft stud + #10 &times; 3-1/2&quot; wood screws</strong>.
-      </div>
-      <div class="svg-frame" style="margin-bottom:4px">
-        <svg viewBox="0 0 600 180" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Assemble three 5-foot 26-gauge 6 inch pipe sections one at a time with pre-cut top stick and side 2x4 attic blocks">
-  <rect x="6" y="4" width="588" height="172" fill="#fbfdfc" stroke="#c3d4d0" rx="5"/>
-  <text x="16" y="21" font-size="10.9" font-weight="700" fill="#143b35">Build Pipe One Section at a Time + Side 2x4 Attic Blocks (Diagram — not to scale)</text>
-  <line x1="30" y1="46" x2="246" y2="46" stroke="#102e29" stroke-width="2.3"/>
-  <text x="34" y="38" font-size="10.5" font-weight="700" fill="#102e29">Flat roof deck</text>
-  <line x1="30" y1="126" x2="246" y2="126" stroke="#102e29" stroke-width="2.0"/>
-  <text x="34" y="84" font-size="10.6" font-weight="700" fill="#143b35">66&quot; clear attic</text>
-  <text x="34" y="99" font-size="10.5" fill="#354c48">(5 ft 6 in)</text>
-
-  <!-- Two flat 2x4 attic blocks placed clear alongside south & north edges of 6-1/2" hole -->
-  <rect x="134" y="118" width="24" height="8" fill="#fde68a" stroke="#92400e" stroke-width="1.3"/>
-  <rect x="198" y="118" width="24" height="8" fill="#fde68a" stroke="#92400e" stroke-width="1.3"/>
-
-  <rect x="162" y="24" width="32" height="142" fill="#cbe7e1" stroke="#0b6154" stroke-width="2"/>
-  <line x1="159" y1="68" x2="197" y2="68" stroke="#b86b11" stroke-width="2.4"/>
-  <line x1="159" y1="114" x2="197" y2="114" stroke="#b86b11" stroke-width="2.4"/>
-  <line x1="138" y1="56" x2="218" y2="56" stroke="#0b6154" stroke-width="2.4"/>
-  <line x1="138" y1="106" x2="218" y2="106" stroke="#0b6154" stroke-width="2.4"/>
-
-  <text x="262" y="42" font-size="10.6" font-weight="700" fill="#0b6154">3. Pre-cut top stick (~23-3/4&quot; to 27-3/4&quot;)</text>
-  <text x="262" y="57" font-size="10.5" fill="#354c48">Joint to deck + 1-1/2&quot; lap + cone + 4&quot;</text>
-
-  <text x="262" y="80" font-size="10.6" font-weight="700" fill="#7a4206">2. Join middle 5-ft stick in 66&quot; attic</text>
-  <text x="262" y="95" font-size="10.5" fill="#5a3609">+ south &amp; north 2x4 blocks beside hole</text>
-
-  <text x="262" y="118" font-size="10.5" fill="#354c48">Three 1/2&quot; screws + metal foil tape &amp; mastic</text>
-
-  <text x="262" y="141" font-size="10.6" font-weight="700" fill="#0b6154">1. Push bottom 5-ft stick up from kitchen</text>
-  <text x="262" y="156" font-size="10.5" fill="#354c48">Seat on 77-3/4&quot; collar; check damper flaps</text>
-
-  <rect x="514" y="8" width="76" height="164" fill="#f3f8f7" stroke="#9ab3ae" stroke-width="1.1" rx="4"/>
-  <text x="552" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#143b35">ZONE</text>
-  <rect x="519" y="28" width="66" height="22" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="42.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">Cap/Cone</text>
-  <rect x="519" y="52" width="66" height="22" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="66.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">Roof Deck</text>
-  <rect x="519" y="76" width="66" height="26" fill="#ffe5b4" stroke="#b86b11" stroke-width="2.0" rx="3"/>
-  <text x="552" y="92.8" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7a4206">66" Attic</text>
-  <rect x="519" y="104" width="66" height="22" fill="#ffe5b4" stroke="#b86b11" stroke-width="2.0" rx="3"/>
-  <text x="552" y="118.8" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7a4206">Ceiling</text>
-  <rect x="519" y="128" width="66" height="26" fill="#ffe5b4" stroke="#b86b11" stroke-width="2.0" rx="3"/>
-  <text x="552" y="144.8" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7a4206">Kitchen</text>
-</svg>
-      </div>
-      <div class="g-action">
-        <div class="g-action-head"><span class="g-num">1</span><span class="g-title">From the kitchen ladder: push the bottom 5-ft pipe section up and seat it on the hood collar</span></div>
-        <div>Total straight pipe is about <strong>11 ft 10-3/4 in</strong> (11 ft 3 in to 12 ft 7 in rounded range), which cannot tilt upright as one piece inside a 121-1/2&quot; room. Snap-lock the first 5-ft section closed, slide its top up through the ceiling hole into the attic, and seat its bottom onto the 77-3/4&quot; hood collar. Drive three <strong>#8 &times; 1/2&quot; pan-head screws</strong>, flip both internal hood damper flaps by hand to confirm they swing clear of the screw tips, then seal with <strong>rigid aluminum foil duct tape</strong> and <strong>duct mastic</strong>.</div>
-      </div>
-      <div class="g-action">
-        <div class="g-action-head"><span class="g-num">2</span><span class="g-title">Inside the 66&quot; attic: join the middle 5-ft section &amp; screw two side 2x4 blocks clear of the pipe hole</span></div>
-        <div>Tilt the middle 5-ft section upright along the open rafter bay (or lower it down through the 6-1/2&quot; roof hole if your attic height at the plumb line is under 66&quot;), slip its <strong>crimped male end downward</strong> 1-1/2&quot; onto the bottom section, drive three #8 &times; 1/2&quot; screws, foil-tape and mastic, and strap to the ceiling joist side with 1-1/2&quot; strap and #10 &times; 1-1/2&quot; screws. <strong>Side-by-side ceiling-box blocking:</strong> inspect ceiling joist direction on site and fit <strong>two flat 2x4 blocks clear alongside the south (26-1/4&quot; to 29-3/4&quot; from south) and north (36-1/4&quot; to 39-3/4&quot; from south) sides of the 6-1/2&quot; pipe hole</strong> (0&quot; to 8&quot; off the west wall; add 2x4 cross-headers between joists first if joists run parallel to the west wall), pressed <strong>flush on top of the ceiling lath</strong> and fastened with <strong>#10 &times; 3-1/2&quot; wood screws</strong>.</div>
-      </div>
-      <div class="g-action">
-        <div class="g-action-head"><span class="g-num">3</span><span class="g-title">Pre-cut the top 5-ft pipe section to formula, lower it from the flat roof &amp; strap to rafter sides</span></div>
-        <div>Measure from the top of the middle pipe section in the attic up to the top of the flat-roof deck (typically <strong>about 10-1/4&quot;</strong>). Add <strong>1-1/2&quot; bottom overlap + your flashing cone height (8&quot; to 12&quot;) + 4&quot;</strong> (<strong>about 23-3/4&quot; to 27-3/4&quot; total; 25-3/4&quot; for a 10&quot; cone</strong>), and <strong>cut the third 5-ft stick on the roof with tin snips before lowering it</strong> (an uncut 5-ft stick would stick up 4 ft). Lower the cut piece crimped-end-down 1-1/2&quot; onto the middle section, drive three #8 &times; 1/2&quot; screws, tape and mastic, and strap to the vertical sides of the roof rafters.</div>
-        <div class="g-meta">
-          <div class="g-tip"><strong>Pass check:</strong> Pre-cut pipe stands cone height + 4&quot; (12&quot; to 16&quot;) above the roof deck, and both side 2x4 blocks sit clear of the 6&quot; pipe.</div>
-          <div class="g-watch"><strong>Roof-deck guard:</strong> Keep straps clear of the 24&quot; attic walkway from the hallway hatch and never drive screws upward into the roof deck.</div>
+      <div class="g-kicker"><span>1231 11th Avenue &middot; Unit 4 &middot; Guided Field Plan</span><span>Rev R7 &middot; December 9, 2026 &middot; Sheet 4 of 9</span></div>
+      <div class="g-opener">
+        <div>
+          <p class="g-part-lbl">Guided Plan &middot; Part 3 of 5 &middot; Kitchen Ladder + 66&quot; Attic + Roof</p>
+          <h1 class="g-h1">Assemble Straight 6&quot; Pipe &amp; 12&quot; Attic Blocks</h1>
+          <p class="g-cue">Two people: one on the kitchen ladder at 33&quot;, one on walk-boards off the 24&quot; attic walkway.</p>
+          <div class="g-grab-line"><strong>Grab for Part 3:</strong> Three 5-ft sticks of 6&quot; 26-gauge smooth pipe + 2 sleeves &middot; tin snips, crimper &amp; gloves &middot; #8 &times; 1/2&quot; duct screws &middot; foil tape &amp; mastic &middot; 1-1/2&quot; strap + 1-1/2&quot; screws &middot; two 12&quot; 2x4 blocks + #10 &times; 3-1/2&quot; screws.</div>
         </div>
+        <figure class="g-fig"><svg viewBox="0 0 220 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Where you are in the vertical run"><rect x="6" y="6" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="18.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Roof Cone &amp; Cap (Part 4)</text><rect x="6" y="25" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="37.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Flat-Roof Cut (Part 2)</text><rect x="6" y="44" width="208" height="17" rx="4" fill="#116e66" stroke="#0b4c45" stroke-width="1.2"/><text x="110" y="56.2" text-anchor="middle" font-size="11.8" font-weight="800" fill="#ffffff">66&quot; Attic &amp; Pipe (Part 3)</text><rect x="6" y="63" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="75.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Ceiling &amp; 1x14 Box (Part 5)</text><rect x="6" y="82" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="94.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Kitchen Range Wall (Part 1)</text></svg></figure>
+      </div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Seat the bottom 5-ft pipe section on the hood collar</h2></div>
+          <p>Snap-lock the first 5-ft pipe section closed, push its top up into the attic, and seat the bottom snugly over the <strong>77-3/4&quot; hood collar</strong>.</p>
+          <p>Drive three <strong>#8 &times; 1/2&quot; screws</strong>, flip both hood damper flaps by hand to confirm they swing free, then seal with <strong>metal foil tape</strong> and <strong>duct mastic</strong>.</p>
+        </div>
+        <figure class="g-fig"><svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Push first 5-foot 26-gauge pipe section up through ceiling hole onto 77-3/4 inch hood collar">
+  <line x1="18" y1="34" x2="152" y2="34" stroke="#123f37" stroke-width="2.4"/>
+  <text x="18" y="25" font-size="13.0" fill="#465c5a">Ceiling</text>
+  <rect x="74" y="12" width="24" height="114" fill="#cbe7e1" stroke="#0c6862" stroke-width="2"/>
+  <polygon points="48,148 124,148 100,126 72,126" fill="#dfe9e2" stroke="#123f37" stroke-width="1.7"/>
+  <line x1="86" y1="98" x2="86" y2="62" stroke="#0c6862" stroke-width="2.4"/>
+  <polygon points="81,66 91,66 86,54" fill="#0c6862"/>
+
+  <text x="166" y="34" font-size="14.2" font-weight="800" fill="#0c6862">1st 5-ft section (26-ga)</text>
+  <text x="166" y="54" font-size="13.5" fill="#39504e">Slide up through ceiling;</text>
+  <text x="166" y="72" font-size="13.5" fill="#39504e">seat over 77-3/4&quot; collar</text>
+  <text x="166" y="100" font-size="13.8" font-weight="800" fill="#123f37">Three #8 x 1/2&quot; screws</text>
+  <text x="166" y="119" font-size="13.5" fill="#8a2f14">Check damper flaps swing</text>
+  <text x="166" y="144" font-size="13.6" font-weight="700" fill="#116e66">Seal: foil tape + mastic</text>
+</svg></figure>
+      </div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Join middle section &amp; toe-screw two 12&quot; 2x4 blocks</h2></div>
+          <p>Slip the middle 5-ft section <strong>1-1/2&quot;</strong> onto the bottom section in the 66&quot; attic (3 screws, foil tape, mastic, strap to joist side).</p>
+          <p>Press <strong>two 12&quot;-long flat 2x4 blocks</strong> on top of the ceiling lath alongside the south (26-1/4&quot;-29-3/4&quot;) and north (36-1/4&quot;-39-3/4&quot;) sides of the hole, <strong>0&quot; to 12&quot; off the west top plate</strong>. <strong>Toe-screw sideways into joists/headers (#10 &times; 3-1/2&quot;) — never downward into lath.</strong></p>
+        </div>
+        <figure class="g-fig"><svg viewBox="0 0 360 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Join middle 5-foot section in 66-inch attic and toe-screw two 12-inch flat 2x4 blocks beside hole">
+  <line x1="16" y1="138" x2="156" y2="138" stroke="#123f37" stroke-width="2.4"/>
+  <rect x="36" y="126" width="32" height="12" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>
+  <rect x="104" y="126" width="32" height="12" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>
+  <rect x="74" y="18" width="24" height="138" fill="#cbe7e1" stroke="#0c6862" stroke-width="2"/>
+  <line x1="70" y1="104" x2="102" y2="104" stroke="#a84519" stroke-width="2.6"/>
+  <line x1="54" y1="88" x2="118" y2="88" stroke="#116e66" stroke-width="2.4"/>
+  <text x="86" y="168" text-anchor="middle" font-size="13.2" fill="#465c5a">66&quot; attic floor / lath</text>
+
+  <text x="166" y="32" font-size="14" font-weight="800" fill="#0c6862">Middle 5-ft section</text>
+  <text x="166" y="50" font-size="13.5" fill="#39504e">1-1/2&quot; lap + 3 screws + seal</text>
+  <text x="166" y="78" font-size="14" font-weight="800" fill="#92400e">Two 12&quot; flat 2x4 blocks</text>
+  <text x="166" y="96" font-size="13.5" fill="#39504e">0&quot;-12&quot; off west top plate,</text>
+  <text x="166" y="114" font-size="13.5" fill="#39504e">south &amp; north of pipe hole</text>
+  <text x="166" y="138" font-size="13.6" font-weight="800" fill="#8a2f14">Toe-screw sideways only</text>
+  <text x="166" y="156" font-size="13.3" fill="#8a2f14">(never downward into lath)</text>
+</svg></figure>
+      </div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">3</span><h2 class="g-step-title">Pre-cut the top pipe section, lower &amp; strap</h2></div>
+          <div class="g-decision"><strong>Field decision — Top pipe cut:</strong> Measure middle attic joint to roof deck (~10-1/4&quot;) + <strong>1-1/2&quot; overlap + your cone height (8&quot; to 12&quot;) + 4&quot;</strong> (<strong>about 23-3/4&quot; to 27-3/4&quot;</strong>; 25-3/4&quot; for a 10&quot; cone). Cut with tin snips before lowering.</div>
+          <p>Lower crimped-end-down (use a 6&quot; sleeve on cut ends), drive 3 screws, tape and mastic, and strap to vertical rafter sides only.</p>
+        </div>
+        <figure class="g-fig"><svg viewBox="0 0 360 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pre-cut third 5-foot pipe section to joint-to-deck plus 1-1/2 inch plus cone plus 4 inches before lowering">
+  <rect x="18" y="64" width="136" height="8" fill="#35524d"/>
+  <rect x="28" y="72" width="18" height="62" fill="#efe6d8" stroke="#7a5a2a" stroke-width="1.3"/>
+  <rect x="126" y="72" width="18" height="62" fill="#efe6d8" stroke="#7a5a2a" stroke-width="1.3"/>
+  <rect x="74" y="22" width="24" height="126" fill="#cbe7e1" stroke="#0c6862" stroke-width="2"/>
+  <line x1="70" y1="118" x2="102" y2="118" stroke="#a84519" stroke-width="2.6"/>
+  <line x1="46" y1="98" x2="126" y2="98" stroke="#116e66" stroke-width="2.4"/>
+  <text x="86" y="164" text-anchor="middle" font-size="13.3" font-weight="700" fill="#116e66">Strap to rafter sides</text>
+
+  <text x="164" y="32" font-size="14" font-weight="800" fill="#123f37">Top stick cut formula:</text>
+  <text x="164" y="52" font-size="13.5" fill="#39504e">Joint-to-deck (~10-1/4&quot;)</text>
+  <text x="164" y="70" font-size="13.5" fill="#39504e">+ 1-1/2&quot; lap + cone + 4&quot;</text>
+  <text x="164" y="95" font-size="14.2" font-weight="800" fill="#0c6862">About 23-3/4&quot; to 27-3/4&quot;</text>
+  <text x="164" y="114" font-size="13.4" fill="#465c5a">(25-3/4&quot; for 10&quot; cone)</text>
+  <text x="164" y="140" font-size="13.6" font-weight="700" fill="#8a2f14">Never screw into roof deck</text>
+</svg></figure>
       </div>
     </div>
-    
-  <div class="foot">
-    <span>Part 3 — place the south and north flat 2x4 ceiling blocks clear alongside the pipe hole so Part 5 corner cleats hit solid wood.</span>
-    <span>Kitchen — West Range Wall (Hood Exhaust &amp; Flat-Roof Exit) &middot; Page 4 / 9</span>
-  </div>
+    <div class="g-foot"><span>Part 3 — total straight run is 11 ft 10-3/4 in nominal (buy 3 five-ft sections); pipe top stands cone + 4&quot; above roof.</span><span>Hood Vent &amp; Flat-Roof Exit &middot; Guided Plan &middot; 4 / 9</span></div>
   </section>
 
-  <!-- PAGE 5: PART 4 TALL ROOF FLASHING, STORM COLLAR, GOOSENECK CAP & TESTS -->
+  <!-- SHEET 5: PART 4 TALL CONE, COLLAR, GOOSENECK CAP & TESTS -->
   <section class="sheet" id="g-part-4">
     <div>
-      
-  <div class="tblock">
-    <div>
-      <div class="tblock-kicker">1231 11th Avenue Unit 4, San Francisco, CA &middot; Guided Plan</div>
-      <div class="tblock-title">Part 4 &middot; Flash the Tall Roof Cone, Mount Gooseneck Cap &amp; Run Live Tests</div>
-      <div class="tblock-sub">Slide the 8&quot; to 12&quot; cone over the pipe, trim 4&quot; above cone, clamp storm collar, mount raised cap, and test</div>
-    </div>
-    <div class="tblock-meta">
-      <div><span class="sheet-pill">Part 4 (5 / 9)</span></div>
-      <div class="meta-rev">Rev R5 &middot; December 9, 2026</div>
-      <div><span class="status-pill">Hold: Owner Go + Site Checks Before Roof Cut</span></div>
-    </div>
-  </div>
-      <div class="equip-strip">
-        <strong>Equipment &amp; Supplies for Part 4:</strong> 25-ft tape, roofing trowel, tin snips, 1/4&quot; nut driver, caulk gun &amp; garden hose &middot; Recommended <strong>8&quot; to 12&quot; tall-cone flat-roof flashing</strong> + 2 tubes exterior roof sealant &middot; <strong>6&quot; storm collar</strong> + <strong>raised 6&quot; metal gooseneck damper cap</strong> (1/4&quot; to 1/2&quot; pest screen).
-      </div>
-      <div class="svg-frame" style="margin-bottom:4px">
-        <svg viewBox="0 0 600 180" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tall-cone flat-roof flashing, cone plus 4 inch pipe trim, storm collar, and raised 6 inch gooseneck damper cap">
-  <rect x="6" y="4" width="588" height="172" fill="#fbfdfc" stroke="#c3d4d0" rx="5"/>
-  <text x="16" y="21" font-size="10.9" font-weight="700" fill="#143b35">Tall Roof Cone (8&quot; to 12&quot;), Pipe Trim &amp; Gooseneck Cap (Diagram — not to scale)</text>
-
-  <rect x="128" y="46" width="38" height="122" fill="#cbe7e1" stroke="#0b6154" stroke-width="2"/>
-  <line x1="72" y1="116" x2="222" y2="116" stroke="#9e6416" stroke-width="3.4"/>
-  <polygon points="98,116 196,116 170,76 124,76" fill="#fcecd2" stroke="#9e6416" stroke-width="1.7"/>
-  <polygon points="118,75 176,75 169,68 125,68" fill="#f5d19b" stroke="#7a4206" stroke-width="1.6"/>
-
-  <path d="M 124 64 L 124 28 L 210 28 L 220 56 L 170 56" fill="#d5e5e2" stroke="#102e29" stroke-width="1.9"/>
-  <line x1="174" y1="34" x2="189" y2="52" stroke="#b86b11" stroke-width="2.2"/>
-
-  <line x1="230" y1="56" x2="230" y2="116" stroke="#7a4206" stroke-width="1.5"/>
-  <line x1="225" y1="56" x2="235" y2="56" stroke="#7a4206" stroke-width="1.5"/>
-  <line x1="225" y1="116" x2="235" y2="116" stroke="#7a4206" stroke-width="1.5"/>
-  <text x="238" y="90" font-size="10.6" font-weight="700" fill="#7a4206">12&quot;-18&quot;</text>
-
-  <rect x="38" y="116" width="214" height="6" fill="#3a4c49"/>
-  <rect x="38" y="122" width="214" height="8" fill="#e5dcd0" stroke="#7c7060" stroke-width="1"/>
-  <rect x="58" y="130" width="22" height="38" fill="#efe6d8" stroke="#7c7060" stroke-width="1.3"/>
-  <rect x="212" y="130" width="22" height="38" fill="#efe6d8" stroke="#7c7060" stroke-width="1.3"/>
-
-  <line x1="80" y1="150" x2="212" y2="150" stroke="#0b6154" stroke-width="2.5"/>
-  <circle cx="80" cy="150" r="3" fill="#102e29"/>
-  <circle cx="212" cy="150" r="3" fill="#102e29"/>
-
-  <text x="284" y="44" font-size="10.6" font-weight="700" fill="#102e29">Raised 6&quot; gooseneck damper cap</text>
-  <text x="284" y="59" font-size="10.5" fill="#7a4206">12&quot; to 18&quot; clear + 1/4&quot; to 1/2&quot; mesh</text>
-  <text x="284" y="83" font-size="10.6" font-weight="700" fill="#7a4206">6&quot; storm collar 1/4&quot; above cone</text>
-  <text x="284" y="107" font-size="10.6" font-weight="700" fill="#9e6416">8&quot; to 12&quot; cone (4&quot; pipe above cone)</text>
-  <text x="284" y="122" font-size="10.5" fill="#354c48">12&quot; to 16&quot; pipe top (14&quot; at 10&quot; cone)</text>
-  <text x="284" y="147" font-size="10.6" font-weight="700" fill="#0b6154">Strap to rafter sides only</text>
-  <text x="284" y="162" font-size="10.5" fill="#354c48">Never screw upward into deck</text>
-
-  <rect x="514" y="8" width="76" height="164" fill="#f3f8f7" stroke="#9ab3ae" stroke-width="1.1" rx="4"/>
-  <text x="552" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#143b35">ZONE</text>
-  <rect x="519" y="28" width="66" height="22" fill="#ffe5b4" stroke="#b86b11" stroke-width="2.0" rx="3"/>
-  <text x="552" y="42.8" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7a4206">Cap/Cone</text>
-  <rect x="519" y="52" width="66" height="22" fill="#ffe5b4" stroke="#b86b11" stroke-width="2.0" rx="3"/>
-  <text x="552" y="66.8" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7a4206">Roof Deck</text>
-  <rect x="519" y="76" width="66" height="26" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="92.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">66" Attic</text>
-  <rect x="519" y="104" width="66" height="22" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="118.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">Ceiling</text>
-  <rect x="519" y="128" width="66" height="26" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="144.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">Kitchen</text>
-</svg>
-      </div>
-      <div class="g-action">
-        <div class="g-action-head"><span class="g-num">1</span><span class="g-title">Slide the 8&quot; to 12&quot; tall flashing cone down over the pipe and bond into the flat-roof surface</span></div>
-        <div>On the flat roof, slide the <strong>8&quot; to 12&quot; tall-cone pipe flashing</strong> down over the protruding 6&quot; pipe until its flat base sits snug on the prepped roof surface. Have the licensed roofer bond and lap the flashing flange watertight into the matching roof layers so water sheds smoothly past the cone with no ponding lip.</div>
-        <div class="g-meta">
-          <div class="g-tip"><strong>Pass check:</strong> Vertical cone rises at least 8&quot; above the flat roof with full perimeter bond and no open seam gaps.</div>
-          <div class="g-watch"><strong>Watch out:</strong> Never leave nail or screw heads exposed on a flat-roof flange without full membrane/sealant cover.</div>
+      <div class="g-kicker"><span>1231 11th Avenue &middot; Unit 4 &middot; Guided Field Plan</span><span>Rev R7 &middot; December 9, 2026 &middot; Sheet 5 of 9</span></div>
+      <div class="g-opener">
+        <div>
+          <p class="g-part-lbl">Guided Plan &middot; Part 4 of 5 &middot; Flat Roof + 66&quot; Attic Check</p>
+          <h1 class="g-h1">Flash Tall Cone, Mount Cap &amp; Test</h1>
+          <p class="g-cue">On the flat roof above the kitchen west wall, with a helper checking inside the 66&quot; attic below.</p>
+          <div class="g-grab-line"><strong>Grab for Part 4:</strong> Recommended 8&quot;-12&quot; tall-cone flashing + 2 tubes compatible roof sealant &middot; 6&quot; storm collar + raised 6&quot; metal gooseneck damper cap &middot; trowel, snips, caulk gun, 1/4&quot; driver &amp; garden hose.</div>
         </div>
+        <figure class="g-fig"><svg viewBox="0 0 220 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Where you are in the vertical run"><rect x="6" y="6" width="208" height="17" rx="4" fill="#116e66" stroke="#0b4c45" stroke-width="1.2"/><text x="110" y="18.2" text-anchor="middle" font-size="11.8" font-weight="800" fill="#ffffff">Roof Cone &amp; Cap (Part 4)</text><rect x="6" y="25" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="37.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Flat-Roof Cut (Part 2)</text><rect x="6" y="44" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="56.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">66&quot; Attic &amp; Pipe (Part 3)</text><rect x="6" y="63" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="75.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Ceiling &amp; 1x14 Box (Part 5)</text><rect x="6" y="82" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="94.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Kitchen Range Wall (Part 1)</text></svg></figure>
       </div>
-      <div class="g-action">
-        <div class="g-action-head"><span class="g-num">2</span><span class="g-title">Check/trim pipe square 4&quot; above the cone top, clamp the 6&quot; storm collar &amp; mount the gooseneck cap</span></div>
-        <div>Check that the 6&quot; pipe top sits square at <strong>installed cone height + 4&quot;</strong> above the roof deck (<strong>12&quot; to 16&quot; pipe top above deck</strong>; 14&quot; for a 10&quot; cone — leaving a full 4&quot; above the cone top for the 1/4&quot; gap, 1-1/2&quot; storm collar band, and 2-1/4&quot; cap slip-on throat). Clamp the <strong>6&quot; storm collar</strong> tight <strong>1/4&quot; above the cone top</strong> and seal its upper lip with exterior roof sealant. Slip and screw the <strong>raised 6&quot; metal gooseneck exhaust cap</strong> onto the pipe so its exhaust opening sits <strong>12&quot; to 18&quot; clear above the flat roof</strong>.</div>
-        <div class="g-meta">
-          <div class="g-tip"><strong>Damper &amp; screen check:</strong> Reach inside the gooseneck throat before fastening to verify the backdraft damper swings smoothly and the 1/4&quot; to 1/2&quot; pest mesh is secure.</div>
-          <div class="g-watch"><strong>Watch out:</strong> Never cut to a fixed 14&quot; if using a 12&quot; cone — always measure 4&quot; above your actual installed cone top.</div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Slide the 8&quot; to 12&quot; tall cone down &amp; bond flange</h2></div>
+          <div class="g-ask"><strong>Open owner confirmation (recommended drawn):</strong> Confirm owner approval of the 8&quot;-12&quot; tall-cone flashing + gooseneck cap assembly before permanent roof tie-in.</div>
+          <p>Slide the tall cone over the 6&quot; pipe flat onto the roof. Licensed roofer laps and bonds the base flange watertight into the roof layers so water sheds smoothly with no ponding lip.</p>
         </div>
+        <figure class="g-fig"><svg viewBox="0 0 360 166" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Slide 8 to 12 inch tall flashing cone down over 6 inch pipe and bond flange watertight">
+  <rect x="18" y="114" width="144" height="9" fill="#35524d"/>
+  <rect x="76" y="24" width="24" height="106" fill="#cbe7e1" stroke="#0c6862" stroke-width="2"/>
+  <polygon points="40,114 136,114 106,58 70,58" fill="#f6dccb" stroke="#a84519" stroke-width="1.8"/>
+  <rect x="30" y="110" width="116" height="4" fill="#a84519"/>
+  <text x="88" y="150" text-anchor="middle" font-size="13.4" fill="#465c5a">Full perimeter bond</text>
+
+  <text x="172" y="34" font-size="14.2" font-weight="800" fill="#a84519">8&quot; to 12&quot; tall roof cone</text>
+  <text x="172" y="54" font-size="13.5" fill="#39504e">Slide down over 6&quot; pipe;</text>
+  <text x="172" y="72" font-size="13.5" fill="#39504e">roofer laps &amp; seals flange</text>
+  <text x="172" y="90" font-size="13.5" fill="#39504e">into matching roof plies</text>
+  <text x="172" y="118" font-size="13.6" font-weight="700" fill="#116e66">At least 8&quot; tall cone</text>
+  <text x="172" y="138" font-size="13.5" fill="#8a2f14">Cover all fastener heads</text>
+</svg></figure>
       </div>
-      <div class="g-action">
-        <div class="g-action-head"><span class="g-num">3</span><span class="g-title">Run a controlled dry-weather water test and test all 3 hood fan speeds</span></div>
-        <div>Flow water from a garden hose around the flashed base on the roof while a helper checks from the 66&quot; attic with a headlamp that the wood sheathing and rafters stay completely dry. Turn Dining Subpanel circuit 7 ON and run fan speeds 1, 2, and 3 (685 cubic feet per minute on High): verify strong outdoor discharge and listen for quiet damper closure when shut off.</div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Trim pipe 4&quot; above cone, clamp collar &amp; set cap</h2></div>
+          <p>Verify or trim the 6&quot; pipe square at <strong>installed cone height + 4&quot;</strong> above the deck (12&quot; to 16&quot;; never cut a fixed 14&quot; on a 12&quot; cone). Clamp the <strong>6&quot; storm collar 1/4&quot; above the cone</strong> and seal its top lip.</p>
+          <p>Slip on and screw the <strong>raised 6&quot; metal gooseneck damper cap</strong> (12&quot; to 18&quot; clear opening above roof; check damper &amp; 1/4&quot;-1/2&quot; mesh).</p>
+        </div>
+        <figure class="g-fig"><svg viewBox="0 0 360 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trim pipe 4 inches above cone, clamp 6 inch storm collar 1/4 inch above cone, and fasten raised gooseneck cap">
+  <rect x="16" y="132" width="144" height="8" fill="#35524d"/>
+  <rect x="74" y="42" width="24" height="106" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.8"/>
+  <polygon points="40,132 132,132 104,78 68,78" fill="#f6dccb" stroke="#a84519" stroke-width="1.7"/>
+  <rect x="70" y="68" width="32" height="7" fill="#cbd5e1" stroke="#123f37" stroke-width="1.4"/>
+  <path d="M 72 68 L 72 22 L 132 22 L 138 50 L 98 50" fill="#dfe9e2" stroke="#123f37" stroke-width="1.8"/>
+  <line x1="108" y1="30" x2="120" y2="44" stroke="#8a2f14" stroke-width="2.2"/>
+  <text x="86" y="160" text-anchor="middle" font-size="13.3" font-weight="700" fill="#123f37">12&quot;-18&quot; clear above roof</text>
+
+  <text x="168" y="34" font-size="14" font-weight="800" fill="#123f37">Pipe top: cone + 4&quot;</text>
+  <text x="168" y="52" font-size="13.5" fill="#465c5a">(12&quot;-16&quot; above roof deck)</text>
+  <text x="168" y="80" font-size="14" font-weight="800" fill="#a84519">6&quot; storm collar + sealant</text>
+  <text x="168" y="98" font-size="13.5" fill="#39504e">Clamp 1/4&quot; above cone top</text>
+  <text x="168" y="126" font-size="14" font-weight="800" fill="#0c6862">Raised 6&quot; gooseneck cap</text>
+  <text x="168" y="144" font-size="13.5" fill="#39504e">Check damper &amp; pest mesh</text>
+</svg></figure>
+      </div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">3</span><h2 class="g-step-title">Run garden-hose leak check &amp; 3-speed fan test</h2></div>
+          <p>Flow water from a garden hose around the flashed base while your helper checks with a headlamp in the 66&quot; attic that sheathing and rafters stay dry.</p>
+          <p class="g-check-line">&#10003; Turn Circuit 7 ON, test speeds 1, 2, and 3 (685 cubic feet per minute on High), and listen for quiet damper drop.</p>
+        </div>
+        <figure class="g-fig"><svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Controlled garden-hose water test on roof while helper checks attic stays bone-dry, plus 3-speed fan test">
+  <rect x="16" y="76" width="144" height="8" fill="#35524d"/>
+  <polygon points="46,76 126,76 102,36 70,36" fill="#f6dccb" stroke="#a84519" stroke-width="1.6"/>
+  <path d="M 24 30 Q 44 30 52 58" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="4 2"/>
+  <text x="86" y="110" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">Attic stays bone-dry</text>
+  <text x="86" y="132" text-anchor="middle" font-size="13.0" fill="#465c5a">Check rafters below</text>
+
+  <text x="170" y="36" font-size="14.2" font-weight="800" fill="#0284c7">1. Dry-weather hose test</text>
+  <text x="170" y="55" font-size="13.5" fill="#39504e">Flow water around cone;</text>
+  <text x="170" y="73" font-size="13.5" fill="#39504e">verify rafters stay dry</text>
+  <text x="170" y="104" font-size="14.2" font-weight="800" fill="#116e66">2. Test all 3 fan speeds</text>
+  <text x="170" y="123" font-size="13.5" fill="#39504e">Strong outdoor airflow &amp;</text>
+  <text x="170" y="141" font-size="13.5" fill="#39504e">quiet damper drop on OFF</text>
+</svg></figure>
       </div>
     </div>
-    
-  <div class="foot">
-    <span>Part 4 — do not close the kitchen ceiling box in Part 5 until the attic underside tests bone-dry.</span>
-    <span>Kitchen — West Range Wall (Hood Exhaust &amp; Flat-Roof Exit) &middot; Page 5 / 9</span>
-  </div>
+    <div class="g-foot"><span>Part 4 — confirm attic framing stays dry under water test before building the ceiling box in Part 5.</span><span>Hood Vent &amp; Flat-Roof Exit &middot; Guided Plan &middot; 5 / 9</span></div>
   </section>
 
-  <!-- PAGE 6: PART 5 FIRESTOP, STAINLESS COVERS & TRUE-SCALE 4-CLEAT 3-SIDED CEILING BOX -->
+  <!-- SHEET 6: PART 5 FIRESTOP, 4 CORNER CLEATS & 3-SIDED 1x14 BOX -->
   <section class="sheet" id="g-part-5">
     <div>
-      
-  <div class="tblock">
-    <div>
-      <div class="tblock-kicker">1231 11th Avenue Unit 4, San Francisco, CA &middot; Guided Plan</div>
-      <div class="tblock-title">Part 5 &middot; Firestop Ceiling, Fit Covers &amp; Build 3-Sided 1x14 Ceiling Box</div>
-      <div class="tblock-sub">Seal the 121-1/2&quot; ceiling gap with red fireblock caulk, measure cover gap, screw 4 corner cleats, and mount the wood box</div>
-    </div>
-    <div class="tblock-meta">
-      <div><span class="sheet-pill">Part 5 (6 / 9)</span></div>
-      <div class="meta-rev">Rev R5 &middot; December 9, 2026</div>
-      <div><span class="status-pill">Hold: Owner Go + Site Checks Before Roof Cut</span></div>
-    </div>
-  </div>
-      <div class="equip-strip">
-        <strong>Equipment &amp; Supplies for Part 5:</strong> Caulk gun, miter/table saw, 16-ga finish &amp; 18-ga brad nailers, drill with 1/8&quot; pilot &amp; #2 Phillips/square bits, sanding sponge &amp; brush &middot; 2 tubes red fireblock caulk &middot; <strong>1x14 &times; 6-ft primed pine</strong>, 2x2 &times; 4-ft stock, <strong>#10 &times; 3-1/2&quot; wood screws</strong> (#10 &times; 4&quot; if plaster exceeds 1-1/4&quot;), galvanized 16-ga &times; 1-3/4&quot; &amp; 18-ga &times; 1-1/2&quot; nails, spackle, 1 qt primer, paintable caulk &amp; 100% silicone.
-      </div>
-      <div class="svg-frame" style="margin-bottom:4px">
-        <svg viewBox="0 0 600 186" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="True 1 to 6 equal-scale top-down ceiling plan of 3-sided 1x14 pine box and four 2x2 corner cleats clear of 6 inch pipe">
-  <rect x="6" y="4" width="588" height="178" fill="#fbfdfc" stroke="#c3d4d0" rx="5"/>
-  <text x="16" y="20" font-size="10.8" font-weight="700" fill="#143b35">Ceiling Top-Down: 3-Sided 1x14 Box &amp; Four 2x2 Corner Cleats (Equal scale 1:6)</text>
-
-  <!-- Tiled range wall at top (y=24..40) with explicit West wall tile & S/N labels -->
-  <rect x="20" y="24" width="212" height="16" fill="#e5eeec" stroke="#35524d" stroke-width="1.2"/>
-  <line x1="20" y1="40" x2="232" y2="40" stroke="#102e29" stroke-width="2.2"/>
-  <text x="26" y="36" font-size="10.5" font-weight="700" fill="#35524d">S</text>
-  <text x="126.0" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#143b35">West wall tile</text>
-  <text x="226" y="36" text-anchor="end" font-size="10.5" font-weight="700" fill="#35524d">N</text>
-
-  <!-- Two 3/4" x 7-5/8" side returns (10.0 x 101.7 u) -->
-  <rect x="56.8" y="40.0" width="10.0" height="101.7" fill="#fcecd2" stroke="#9e6416" stroke-width="1.5"/>
-  <rect x="185.2" y="40.0" width="10.0" height="101.7" fill="#fcecd2" stroke="#9e6416" stroke-width="1.5"/>
-
-  <!-- Front 10-3/8" x 3/4" board (138.4 x 10.0 u) overlapping both side edges -->
-  <rect x="56.8" y="141.7" width="138.4" height="10.0" fill="#f5d19b" stroke="#7a4206" stroke-width="1.7"/>
-
-  <!-- FOUR 2x2 corner cleat blocks (1-1/2" x 1-3/4" = 20.0 x 23.3 u), all 9/16"-5/8" clear of 6" pipe -->
-  <rect x="66.8" y="40.0" width="20.0" height="23.3" fill="#d8f2e5" stroke="#166944" stroke-width="1.5"/>
-  <rect x="165.2" y="40.0" width="20.0" height="23.3" fill="#d8f2e5" stroke="#166944" stroke-width="1.5"/>
-  <rect x="66.8" y="118.4" width="20.0" height="23.3" fill="#d8f2e5" stroke="#166944" stroke-width="1.5"/>
-  <rect x="165.2" y="118.4" width="20.0" height="23.3" fill="#d8f2e5" stroke="#166944" stroke-width="1.5"/>
-
-  <!-- Inner 8-5/8" x 7-1/2" stainless cover (115.0 x 100.0 u, dashed) -->
-  <rect x="68.5" y="40.0" width="115.0" height="100.0" fill="none" stroke="#2d3b42" stroke-width="1.3" stroke-dasharray="4 2"/>
-
-  <!-- True-scale 6" pipe (r=40.0 u at cx=126.0, cy=90.0 -> 3-3/4" from tile, 3/4" clear front/back) -->
-  <circle cx="126.0" cy="90.0" r="40.0" fill="#cbe7e1" stroke="#0b6154" stroke-width="1.9"/>
-  <text x="126.0" y="88" text-anchor="middle" font-size="10.6" font-weight="800" fill="#094a40">6&quot; Pipe</text>
-  <text x="126.0" y="102" text-anchor="middle" font-size="10.5" fill="#1c3d38">33&quot; center</text>
-
-  <!-- True 6" scale bar (80.0 u) -->
-  <line x1="22" y1="170" x2="102" y2="170" stroke="#102e29" stroke-width="2.2"/>
-  <line x1="22" y1="165" x2="22" y2="175" stroke="#102e29" stroke-width="1.6"/>
-  <line x1="102" y1="165" x2="102" y2="175" stroke="#102e29" stroke-width="1.6"/>
-  <text x="109" y="174" font-size="10.5" font-weight="700" fill="#102e29">6&quot; scale (2&quot; to 1 ft)</text>
-
-  <!-- Right-side plain-word cut list x=242..504 -->
-  <text x="242" y="42" font-size="10.7" font-weight="700" fill="#102e29">True-Scale 1x14 Cut List (6-ft board):</text>
-  <text x="242" y="61" font-size="10.5" fill="#7a4206">1. Front board: 10-3/8&quot; wide by (gap + 1&quot;)</text>
-  <text x="242" y="79" font-size="10.5" fill="#9e6416">2. Two sides: 7-5/8&quot; deep by (gap + 1&quot;)</text>
-  <text x="242" y="97" font-size="10.5" fill="#2d3b42">3. Inside clear: 8-7/8&quot; by 7-5/8&quot; (1/8&quot; play)</text>
-  <text x="242" y="116" font-size="10.6" font-weight="700" fill="#166944">4. Four 2x2 corner blocks (1-3/4&quot; long):</text>
-  <text x="242" y="133" font-size="10.5" fill="#354c48">9/16&quot; clear of pipe; #10 x 3-1/2&quot; screws</text>
-  <text x="242" y="150" font-size="10.5" fill="#5a3609">into south &amp; north 2x4 attic blocks</text>
-  <text x="242" y="167" font-size="10.5" fill="#7a4206">5. Red fireblock caulk seals ceiling gap</text>
-
-  <rect x="514" y="8" width="76" height="170" fill="#f3f8f7" stroke="#9ab3ae" stroke-width="1.1" rx="4"/>
-  <text x="552" y="22" text-anchor="middle" font-size="10.5" font-weight="800" fill="#143b35">ZONE</text>
-  <rect x="519" y="28" width="66" height="22" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="42.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">Cap/Cone</text>
-  <rect x="519" y="52" width="66" height="22" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="66.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">Roof Deck</text>
-  <rect x="519" y="76" width="66" height="26" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="92.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">66" Attic</text>
-  <rect x="519" y="104" width="66" height="22" fill="#ffe5b4" stroke="#b86b11" stroke-width="2.0" rx="3"/>
-  <text x="552" y="118.8" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7a4206">Ceiling</text>
-  <rect x="519" y="128" width="66" height="26" fill="#ffffff" stroke="#bfd0cd" stroke-width="1.0" rx="3"/>
-  <text x="552" y="144.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#425a56">Kitchen</text>
-</svg>
-      </div>
-      <div class="g-action">
-        <div class="g-action-head"><span class="g-num">1</span><span class="g-title">Gun red fireblock caulk flush at the 121-1/2&quot; ceiling, measure the cover gap, then lower the upper cover</span></div>
-        <div>Fill the 1/4&quot; gap between the 6&quot; metal pipe and the 121-1/2&quot; ceiling plaster flush with <strong>red fireblock sealant</strong>. Set the lower and upper <strong>8-5/8&quot; wide by 7-1/2&quot; deep telescoping stainless covers</strong> onto the hood canopy and upper bracket, slide the upper cover up, measure the open ceiling gap (<strong>4-1/2&quot; to 11-1/2&quot;</strong>), and <strong>lower or lift off the upper cover so your drill has full vertical room</strong> for Step 2.</div>
-      </div>
-      <div class="g-action">
-        <div class="g-action-head"><span class="g-num">2</span><span class="g-title">Pre-drill &amp; screw four 2x2 corner cleats into the side 2x4 attic blocks, re-seat cover &amp; cut 1x14 boards</span></div>
-        <div>Mark an <strong>8-7/8&quot; wide by 7-5/8&quot; deep</strong> rectangle on the ceiling centered at 33&quot; from south (1/8&quot; play per side around the cover). Cut <strong>four 1-3/4&quot;-long blocks from 2x2 stock</strong>, pre-drill 1/8&quot; pilot holes, and screw them into the 4 inside corners (each sits <strong>9/16&quot; to 5/8&quot; clear of the 6&quot; pipe</strong>) up into the south and north 2x4 attic blocks with <strong>#10 &times; 3-1/2&quot; wood screws</strong> (use #10 &times; 4&quot; if ceiling plaster + lath exceeds 1-1/4&quot;). <strong>Re-seat the upper stainless cover</strong>, rip <strong>1x14 primed pine</strong> to height <strong>(ceiling gap + 1&quot; overlap)</strong>, and cut <strong>two 7-5/8&quot; side returns</strong> plus <strong>one 10-3/8&quot; front board</strong>.</div>
-        <div class="g-meta">
-          <div class="g-tip"><strong>Pass check:</strong> All four corner cleats bite solid 2x4 attic wood at least 9/16&quot; clear of the 6&quot; pipe, and re-seated cover has 1/8&quot; play inside the dry-fit boards.</div>
-          <div class="g-watch"><strong>Likely mistake:</strong> Never run full-length 2x2 side or front bars across the 6&quot; pipe — full bars collide with the pipe; use the four 1-3/4&quot; corner blocks shown above.</div>
+      <div class="g-kicker"><span>1231 11th Avenue &middot; Unit 4 &middot; Guided Field Plan</span><span>Rev R7 &middot; December 9, 2026 &middot; Sheet 6 of 9</span></div>
+      <div class="g-opener">
+        <div>
+          <p class="g-part-lbl">Guided Plan &middot; Part 5 of 5 &middot; Top of Kitchen West Wall</p>
+          <h1 class="g-h1">Firestop Ceiling &amp; Fit 3-Sided 1x14 Box</h1>
+          <p class="g-cue">At the top of the west range wall (111&quot; to 121-1/2&quot; above finished floor), centered on 33&quot;.</p>
+          <div class="g-grab-line"><strong>Grab for Part 5:</strong> 2 tubes red fireblock caulk &middot; 1x14 &times; 6-ft primed pine + four 2x2 cleats (1-3/4&quot; long) &middot; #10 &times; 3-1/2&quot; &amp; #10 &times; 4&quot; screws &middot; 16-ga &amp; 18-ga nailers, saw, spackle, primer, caulk &amp; 100% silicone.</div>
         </div>
+        <figure class="g-fig"><svg viewBox="0 0 220 104" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Where you are in the vertical run"><rect x="6" y="6" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="18.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Roof Cone &amp; Cap (Part 4)</text><rect x="6" y="25" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="37.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Flat-Roof Cut (Part 2)</text><rect x="6" y="44" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="56.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">66&quot; Attic &amp; Pipe (Part 3)</text><rect x="6" y="63" width="208" height="17" rx="4" fill="#116e66" stroke="#0b4c45" stroke-width="1.2"/><text x="110" y="75.2" text-anchor="middle" font-size="11.8" font-weight="800" fill="#ffffff">Ceiling &amp; 1x14 Box (Part 5)</text><rect x="6" y="82" width="208" height="17" rx="4" fill="#ffffff" stroke="#b6c9c5" stroke-width="1.2"/><text x="110" y="94.2" text-anchor="middle" font-size="11.8" font-weight="600" fill="#39504e">Kitchen Range Wall (Part 1)</text></svg></figure>
       </div>
-      <div class="g-action">
-        <div class="g-action-head"><span class="g-num">3</span><span class="g-title">Prime all 6 faces, nail to corner cleats, fill &amp; sand BEFORE caulk/paint, then silicone tile LAST</span></div>
-        <div>Prime <strong>all 6 faces and cut ends</strong> first. Pin the front board onto the two side edges with <strong>galvanized 18-gauge &times; 1-1/2&quot; brads</strong>, then nail the U-box onto the four 2x2 ceiling cleats with <strong>galvanized 16-gauge &times; 1-3/4&quot; finish nails</strong>. <strong>Exact finish order:</strong> fill nail holes, <strong>sand smooth</strong>, spot-prime, gun <strong>paintable acrylic caulk</strong> at the ceiling seam, apply final paint (after owner picks color), let cure, and run <strong>100% silicone</strong> at the wall tile last.</div>
-        <div class="g-meta">
-          <div class="g-tip"><strong>Pass check:</strong> Box sits tight to ceiling, front overlaps both sides cleanly, and stainless cover remains removable below the 1&quot; lap.</div>
-          <div class="g-watch"><strong>Finish guard:</strong> Sand before caulking (sanding smears caulk), and never put 100% silicone on before final paint cures (paint will not stick to silicone).</div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">1</span><h2 class="g-step-title">Firestop ceiling, measure cover gap, then lower cover</h2></div>
+          <p>Check ceiling plaster + lath thickness at the 6&quot; hole, then gun <strong>red fireblock caulk</strong> flush around the pipe. Fit the 8-5/8&quot; &times; 7-1/2&quot; stainless covers and slide the upper cover up (111&quot; to 117&quot;).</p>
+          <div class="g-decision"><strong>Field decision — Box height:</strong> Measure remaining ceiling gap (4-1/2&quot; to 10-1/2&quot;) and add <strong>1&quot; overlap</strong> (5-1/2&quot; to 11-1/2&quot; rip height), then <strong>lower the upper cover</strong> so your drill fits.</div>
         </div>
+        <figure class="g-fig"><svg viewBox="0 0 360 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gun red fireblock caulk flush at 121-1/2 inch ceiling, measure cover gap, then lower upper cover">
+  <line x1="18" y1="30" x2="154" y2="30" stroke="#123f37" stroke-width="2.6"/>
+  <rect x="73" y="14" width="26" height="136" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.8"/>
+  <circle cx="71" cy="30" r="4" fill="#dc2626"/>
+  <circle cx="101" cy="30" r="4" fill="#dc2626"/>
+  <rect x="64" y="70" width="44" height="76" fill="#e2e8f0" stroke="#35524d" stroke-width="1.6"/>
+  <line x1="48" y1="30" x2="48" y2="70" stroke="#123f37" stroke-width="1.8"/>
+  <text x="42" y="54" text-anchor="end" font-size="13.5" font-weight="800" fill="#123f37">Gap</text>
+
+  <text x="156" y="32" font-size="13.5" font-weight="800" fill="#dc2626">1. Red fireblock caulk</text>
+  <text x="156" y="50" font-size="13.2" fill="#39504e">Check plaster depth, then</text>
+  <text x="156" y="68" font-size="13.2" fill="#39504e">gun flush at 121-1/2&quot; ceiling</text>
+  <text x="156" y="92" font-size="13.4" font-weight="800" fill="#123f37">2. Measure ceiling gap</text>
+  <text x="156" y="109" font-size="13.1" fill="#39504e">(4-1/2&quot; to 10-1/2&quot;)</text>
+  <text x="156" y="131" font-size="13.3" font-weight="800" fill="#8a2f14">3. Lower cover for drill</text>
+  <text x="156" y="149" font-size="13.1" fill="#465c5a">Box height: gap + 1&quot; lap</text>
+</svg></figure>
+      </div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">2</span><h2 class="g-step-title">Screw four 2x2 corner cleats &amp; cut 1x14 boards</h2></div>
+          <p>Mark an <strong>8-7/8&quot; wide &times; 7-5/8&quot; deep</strong> ceiling rectangle (1/8&quot; play). Pre-drill and screw <strong>four 2x2 corner blocks</strong> (1-1/2&quot; tall &times; 1-3/4&quot; long, 9/16&quot; clear of pipe) up into the 12&quot; attic blocks, then <strong>re-seat the cover</strong>.</p>
+          <div class="g-decision"><strong>Field decision — Screw length:</strong> Plaster + lath <strong>1&quot; or less</strong> uses <strong>#10 &times; 3-1/2&quot;</strong> screws; <strong>1&quot; to 1-1/2&quot;</strong> uses <strong>#10 &times; 4&quot;</strong> screws. Cut two <strong>7-5/8&quot;</strong> sides + one <strong>10-3/8&quot;</strong> front.</div>
+        </div>
+        <figure class="g-fig"><svg viewBox="0 0 318 198" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="True 1:6 equal-scale top-down 3-sided 1x14 ceiling box and four 2x2 corner cleats">
+  <rect x="6" y="12" width="172" height="14" fill="#d8e2dc" stroke="#35524d" stroke-width="1.2"/>
+  <text x="12" y="23" font-size="11.6" font-weight="700" fill="#35524d">S</text>
+  <text x="92" y="23" text-anchor="middle" font-size="11.6" font-weight="700" fill="#172d2c">West wall tile</text>
+  <text x="172" y="23" text-anchor="end" font-size="11.6" font-weight="700" fill="#35524d">N</text>
+
+  <!-- Two 7-5/8" side boards + 10-3/8" front board -->
+  <rect x="9.5" y="26.0" width="11.9" height="121.2" fill="#fcecd2" stroke="#9e6416" stroke-width="1.5"/>
+  <rect x="162.6" y="26.0" width="11.9" height="121.2" fill="#fcecd2" stroke="#9e6416" stroke-width="1.5"/>
+  <rect x="9.5" y="147.2" width="165.0" height="11.9" fill="#f5d19b" stroke="#7a4206" stroke-width="1.7"/>
+
+  <!-- Four 2x2 corner cleats (1-1/2" x 1-3/4") -->
+  <rect x="21.4" y="26.0" width="23.9" height="27.8" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+  <rect x="138.7" y="26.0" width="23.9" height="27.8" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+  <rect x="21.4" y="119.4" width="23.9" height="27.8" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+  <rect x="138.7" y="119.4" width="23.9" height="27.8" fill="#dcfce7" stroke="#15803d" stroke-width="1.4"/>
+
+  <!-- Projection ticks from 6" pipe down to 6" scale bar -->
+  <line x1="44.3" y1="85.6" x2="44.3" y2="173" stroke="#7b918c" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <line x1="139.7" y1="85.6" x2="139.7" y2="173" stroke="#7b918c" stroke-width="0.9" stroke-dasharray="3 2"/>
+  <circle cx="92.0" cy="85.6" r="47.7" fill="#cbe7e1" stroke="#0c6862" stroke-width="1.8"/>
+  <text x="92.0" y="82.6" text-anchor="middle" font-size="12.2" font-weight="800" fill="#0b4c45">6&quot; Pipe</text>
+  <text x="92.0" y="98.6" text-anchor="middle" font-size="11.6" fill="#172d2c">33&quot; center</text>
+
+  <line x1="44.3" y1="173" x2="139.7" y2="173" stroke="#123f37" stroke-width="2.2"/>
+  <line x1="44.3" y1="168" x2="44.3" y2="178" stroke="#123f37" stroke-width="1.6"/>
+  <line x1="139.7" y1="168" x2="139.7" y2="178" stroke="#123f37" stroke-width="1.6"/>
+  <text x="92.0" y="191" text-anchor="middle" font-size="11.6" font-weight="700" fill="#123f37">6&quot; scale (1:6 print)</text>
+
+  <text x="184" y="34" font-size="12.2" font-weight="800" fill="#7a4206">Front: 10-3/8&quot;</text>
+  <text x="184" y="52" font-size="12.2" font-weight="800" fill="#9e6416">2 Sides: 7-5/8&quot;</text>
+  <text x="184" y="70" font-size="11.8" fill="#39504e">Inside: 8-7/8&quot; x 7-5/8&quot;</text>
+  <text x="184" y="96" font-size="12.2" font-weight="800" fill="#15803d">Four 2x2 cleats</text>
+  <text x="184" y="113" font-size="11.8" fill="#39504e">1-3/4&quot; long, 9/16&quot; clear</text>
+  <text x="184" y="134" font-size="11.8" font-weight="700" fill="#123f37">3-1/2&quot; or 4&quot; screws</text>
+  <text x="184" y="151" font-size="11.6" fill="#465c5a">up into 12&quot; 2x4s</text>
+</svg></figure>
+      </div>
+
+      <div class="g-step-row">
+        <div class="g-words">
+          <div class="g-step-head"><span class="g-num-circle">3</span><h2 class="g-step-title">Prime 6 faces, nail box, sand, paint &amp; silicone last</h2></div>
+          <p>Prime all 6 faces first. Pin corners (galv. 18-ga &times; 1-1/2&quot;) and nail to cleats (galv. 16-ga &times; 1-3/4&quot;). Fill and <strong>sand before acrylic ceiling caulk</strong>, paint, cure, then <strong>100% silicone</strong> at wall tile last.</p>
+          <div class="g-ask"><strong>Ask the owner before painting:</strong> Confirm 3-sided box build and exact ceiling-box paint shade/sheen.</div>
+        </div>
+        <figure class="g-fig"><svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Finish sequence for 3-sided 1x14 pine ceiling box">
+  <rect x="14" y="14" width="332" height="134" rx="6" fill="#fffefa" stroke="#b6c9c5" stroke-width="1.3"/>
+  <text x="26" y="36" font-size="14" font-weight="800" fill="#123f37">Finish order (do not swap):</text>
+  <text x="26" y="58" font-size="13.5" fill="#39504e">1. Prime all 6 board faces &amp; cut ends first</text>
+  <text x="26" y="78" font-size="13.5" fill="#39504e">2. Pin corners (18-ga) &amp; nail to cleats (16-ga)</text>
+  <text x="26" y="98" font-size="13.6" font-weight="700" fill="#0c6862">3. Fill holes &amp; sand smooth BEFORE caulking</text>
+  <text x="26" y="118" font-size="13.5" fill="#39504e">4. Acrylic caulk ceiling seam, then final paint</text>
+  <text x="26" y="138" font-size="13.6" font-weight="800" fill="#8a2f14">5. Run 100% silicone at wall tile LAST</text>
+</svg></figure>
       </div>
     </div>
-    
-  <div class="foot">
-    <span>Part 5 — lower the upper cover before screwing ceiling cleats, and apply 100% silicone at wall tile only after paint cures.</span>
-    <span>Kitchen — West Range Wall (Hood Exhaust &amp; Flat-Roof Exit) &middot; Page 6 / 9</span>
-  </div>
+    <div class="g-foot"><span>Part 5 — four short corner cleats never touch the 6&quot; pipe, and stainless cover stays removable below the 1&quot; lap.</span><span>Hood Vent &amp; Flat-Roof Exit &middot; Guided Plan &middot; 6 / 9</span></div>
   </section>
 
-  <!-- PAGE 7: PART 6 COMPLETE SUPPLIES SHOPPING CHECKLIST -->
+  <!-- SHEET 7: PART 6 SUPPLIES TO BUY CHECKLIST (CARDS, ZERO BUILDER TABLES) -->
   <section class="sheet" id="g-part-6">
     <div>
-      
-  <div class="tblock">
-    <div>
-      <div class="tblock-kicker">1231 11th Avenue Unit 4, San Francisco, CA &middot; Guided Plan</div>
-      <div class="tblock-title">Part 6 &middot; Complete Supplies to Buy Checklist</div>
-      <div class="tblock-sub">Every material and fastener needed for the straight-up 6&quot; hood vent, tall flat-roof flashing, and 3-sided 1x14 ceiling box</div>
-    </div>
-    <div class="tblock-meta">
-      <div><span class="sheet-pill">Part 6 (7 / 9)</span></div>
-      <div class="meta-rev">Rev R5 &middot; December 9, 2026</div>
-      <div><span class="status-pill">Hold: Owner Go + Site Checks Before Roof Cut</span></div>
-    </div>
-  </div>
-      <div class="card">
-        <h3>Supplies to Buy &amp; Exact Quantities (Sized for 121-1/2&quot; Ceiling + 66&quot; Attic + Tall Flat-Roof Assembly)</h3>
-        <table class="sched">
-          <thead>
-            <tr>
-              <th style="width:40%">Supply Item &amp; Plain Specification</th>
-              <th style="width:26%">Buy Quantity</th>
-              <th style="width:34%">Ordering &amp; Field Check</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-          <td>&#9744; <strong>6&quot; by 5-ft smooth rigid 26-gauge galvanized steel round duct pipe</strong><br><span class="spec-sub">Straight snap-lock smooth steel pipe; assemble bottom, middle, and pre-cut top sections one by one</span></td>
-          <td><span class="qty-badge">3 sticks of 5 ft (15 ft; 14 ft 9 in usable)</span></td>
-          <td>Check hood collar fit first; pre-cut top stick before lowering and point crimped male ends downward.</td>
-        </tr>
-<tr>
-          <td>&#9744; <strong>6&quot; galvanized round crimped connector sleeves (couplings)</strong><br><span class="spec-sub">26-gauge steel male-crimped connector sleeves (1-1/2&quot; slip overlap on each side)</span></td>
-          <td><span class="qty-badge">2 connector sleeves</span></td>
-          <td>Uncut 5-ft sections slip together directly; keep 2 connector sleeves on hand for cut ends.</td>
-        </tr>
-<tr>
-          <td>&#9744; <strong>8&quot; to 12&quot; tall-cone flat-roof pipe flashing + compatible exterior roof sealant</strong><br><span class="spec-sub">Recommended low-slope flashing cone at least 8&quot; tall matched to existing flat-roof surface (granule roll, tar and gravel, or smooth sheet)</span></td>
-          <td><span class="qty-badge">1 tall-cone flat-roof flashing + 2 tubes roof sealant</span></td>
-          <td>Inspect existing flat-roof surface on site before buying; licensed roofer bonds base watertight (cold adhesive or fire-watched torch).</td>
-        </tr>
-<tr>
-          <td>&#9744; <strong>6&quot; galvanized storm collar + raised 6&quot; metal gooseneck exhaust cap with damper</strong><br><span class="spec-sub">Recommended clamping storm collar + heavy-metal 6&quot; gooseneck cap holding exhaust opening 12&quot; to 18&quot; clear above flat roof with internal damper and 1/4&quot; to 1/2&quot; pest screen</span></td>
-          <td><span class="qty-badge">1 storm collar + 1 raised 6&quot; gooseneck damper cap</span></td>
-          <td>Metal only (never plastic or a low 3&quot; to 5&quot; shingle cap); adds 30 ft of airflow resistance out of 100 ft allowed.</td>
-        </tr>
-<tr>
-          <td>&#9744; <strong>Rigid aluminum foil metal-duct tape + water-based fiber-reinforced duct mastic</strong><br><span class="spec-sub">Listed 2-1/2&quot; to 3&quot; rigid aluminum foil tape and water-based duct mastic rated for metal exhaust ducts (UL 181)</span></td>
-          <td><span class="qty-badge">1 roll foil tape + 1 quart tub duct mastic</span></td>
-          <td>Seal each joint airtight right after driving three 1/2&quot; screws; never use gray cloth tape.</td>
-        </tr>
-<tr>
-          <td>&#9744; <strong>1-1/2&quot; perforated galvanized hanger strap + sheet-metal, strap &amp; upper-bracket wood screws</strong><br><span class="spec-sub">1-1/2&quot; wide 26-gauge galvanized strap + #8 by 1/2&quot; pan-head sheet-metal screws + #10 by 1-1/2&quot; strap wood screws + #10 by 2-1/2&quot; stainless wood screws (1-1/2&quot; bite through tile &amp; backer into 2x6 backing)</span></td>
-          <td><span class="qty-badge">1 roll (25 ft) strap + 1 box #8 x 1/2&quot; + 1 box #10 x 1-1/2&quot; + pack #10 x 2-1/2&quot; screws</span></td>
-          <td>Keep 1/2&quot; collar screws clear of hood damper flaps; drive 1-1/2&quot; strap screws into joist and rafter sides only, never into roof deck.</td>
-        </tr>
-<tr>
-          <td>&#9744; <strong>Red fireblock penetration caulk for the 121-1/2&quot; ceiling opening</strong><br><span class="spec-sub">Listed red fire-rated penetration sealant gunned flush around the 6&quot; pipe at the 121-1/2&quot; ceiling plaster</span></td>
-          <td><span class="qty-badge">2 tubes (10 oz) red fireblock caulk</span></td>
-          <td>Seals the 1/4&quot; ceiling opening fire- and draft-tight inside the closed wood ceiling box.</td>
-        </tr>
-<tr>
-          <td>&#9744; <strong>3-sided ceiling box board (1x14 pine), 2x2 corner cleats, 2x4 attic blocking &amp; finish kit</strong><br><span class="spec-sub">Recommended 1x14 by 6-ft primed solid pine (13-1/4&quot; wide) + 2x2 stock for four 1-3/4&quot; corner blocks + 2x4 by 8-ft attic blocking + #10 by 3-1/2&quot; wood screws (plus #10 by 4&quot; if ceiling plaster exceeds 1-1/4&quot;) + galvanized 16-gauge by 1-3/4&quot; finish nails &amp; 18-gauge by 1-1/2&quot; corner brads + spackle, 1 quart primer, paintable acrylic caulk &amp; 100% silicone</span></td>
-          <td><span class="qty-badge">1 board 1x14 x 6-ft + 1 stick 2x2 x 4-ft + 1 stud 2x4 x 8-ft + 1 box #10 x 3-1/2&quot; screws + galvanized 16-ga &amp; 18-ga nails + 1 pt spackle + 1 qt primer + 1 tube paintable caulk + 1 tube 100% silicone (paint after owner picks color)</span></td>
-          <td>Prime all 6 faces first; nail, fill, sand, spot-prime, caulk ceiling seam, and paint BEFORE running 100% silicone at wall tile.</td>
-        </tr>
-          </tbody>
-        </table>
+      <div class="g-kicker"><span>1231 11th Avenue &middot; Unit 4 &middot; Guided Field Plan</span><span>Rev R7 &middot; December 9, 2026 &middot; Sheet 7 of 9</span></div>
+      <div class="g-opener full">
+        <p class="g-part-lbl">Guided Plan &middot; Part 6 &middot; Hardware &amp; Roofing Shopping Guide</p>
+        <h1 class="g-h1">Supplies to Buy Checklist (8 Items)</h1>
+        <p class="g-cue">Sized for the 121-1/2&quot; ceiling, 66&quot; clear attic, recommended 8&quot;-12&quot; tall flat-roof cone, and 3-sided 1x14 pine ceiling box.</p>
+      </div>
+      <div class="g-shop-grid">
+        <div class="g-shop-card"><div class="g-shop-name">&#9744; 6&quot; by 5-ft smooth rigid 26-gauge galvanized steel round duct pipe</div><div><span class="g-qty-pill">Buy: 3 sticks of 5 ft (15 ft; 14 ft 9 in usable)</span></div><div style="color:#39504e;margin-bottom:2px;">Straight snap-lock smooth steel pipe; assemble bottom, middle, and pre-cut top sections one by one</div><div><strong>Field tip:</strong> Check Zephyr collar fit first; slip bottom over collar, pre-cut top stick, use sleeves on cut ends.</div></div>
+<div class="g-shop-card"><div class="g-shop-name">&#9744; 6&quot; galvanized round crimped connector sleeves (couplings)</div><div><span class="g-qty-pill">Buy: 2 connector sleeves</span></div><div style="color:#39504e;margin-bottom:2px;">26-gauge steel male-crimped connector sleeves (1-1/2&quot; slip overlap on each side)</div><div><strong>Field tip:</strong> Uncut 5-ft sections slip together directly; keep 2 connector sleeves on hand for cut ends.</div></div>
+<div class="g-shop-card"><div class="g-shop-name">&#9744; 8&quot; to 12&quot; tall-cone flat-roof pipe flashing + compatible exterior roof sealant</div><div><span class="g-qty-pill">Buy: 1 tall-cone flat-roof flashing + 2 tubes roof sealant</span></div><div style="color:#39504e;margin-bottom:2px;">Recommended low-slope flashing cone at least 8&quot; tall matched to existing flat-roof surface (granule roll, tar and gravel, or smooth sheet)</div><div><strong>Field tip:</strong> Inspect the flat-roof surface in Part 2 before buying; licensed roofer bonds base watertight (prefer cold adhesive or fire-watched torch).</div></div>
+<div class="g-shop-card"><div class="g-shop-name">&#9744; 6&quot; galvanized storm collar + raised 6&quot; metal gooseneck exhaust cap with damper</div><div><span class="g-qty-pill">Buy: 1 storm collar + 1 raised 6&quot; gooseneck damper cap</span></div><div style="color:#39504e;margin-bottom:2px;">Recommended clamping storm collar + heavy-metal 6&quot; gooseneck cap holding exhaust opening 12&quot; to 18&quot; clear above flat roof with internal damper and 1/4&quot; to 1/2&quot; pest screen</div><div><strong>Field tip:</strong> Metal only (never plastic or a low 3&quot; to 5&quot; shingle cap); adds 30 ft of airflow resistance out of 100 ft allowed.</div></div>
+<div class="g-shop-card"><div class="g-shop-name">&#9744; Rigid aluminum foil metal-duct tape + water-based fiber-reinforced duct mastic</div><div><span class="g-qty-pill">Buy: 1 roll foil tape + 1 quart tub duct mastic</span></div><div style="color:#39504e;margin-bottom:2px;">Listed 2-1/2&quot; to 3&quot; rigid aluminum foil tape and water-based duct mastic rated for metal exhaust ducts (UL 181)</div><div><strong>Field tip:</strong> Seal each joint airtight right after driving three 1/2&quot; screws; never use gray cloth tape.</div></div>
+<div class="g-shop-card"><div class="g-shop-name">&#9744; 1-1/2&quot; perforated galvanized hanger strap + sheet-metal, strap &amp; upper-bracket wood screws</div><div><span class="g-qty-pill">Buy: 1 roll (25 ft) strap + 1 box #8 x 1/2&quot; + 1 box #10 x 1-1/2&quot; + pack #10 x 2-1/2&quot; screws</span></div><div style="color:#39504e;margin-bottom:2px;">1-1/2&quot; wide 26-gauge galvanized strap + #8 by 1/2&quot; pan-head sheet-metal screws + #10 by 1-1/2&quot; strap wood screws + #10 by 2-1/2&quot; stainless wood screws (1-1/2&quot; bite through tile &amp; backer into 2x6 backing)</div><div><strong>Field tip:</strong> Keep 1/2&quot; collar screws clear of hood damper flaps; drive 1-1/2&quot; strap screws into joist and rafter sides only, never into roof deck.</div></div>
+<div class="g-shop-card"><div class="g-shop-name">&#9744; Red fireblock penetration caulk for the 121-1/2&quot; ceiling opening</div><div><span class="g-qty-pill">Buy: 2 tubes (10 oz) red fireblock caulk</span></div><div style="color:#39504e;margin-bottom:2px;">Listed red fire-rated penetration sealant gunned flush around the 6&quot; pipe at the 121-1/2&quot; ceiling plaster</div><div><strong>Field tip:</strong> Seals the 1/4&quot; ceiling opening fire- and draft-tight inside the closed wood ceiling box.</div></div>
+<div class="g-shop-card"><div class="g-shop-name">&#9744; 3-sided ceiling box board (1x14 pine), 2x2 corner cleats, 2x4 attic blocking &amp; finish kit</div><div><span class="g-qty-pill">Buy: 1 board 1x14 x 6-ft + 1 stick 2x2 x 4-ft + 1 stud 2x4 x 8-ft + 1 box #10 x 3-1/2&quot; + 1 pack #10 x 4&quot; screws + galv. 16-ga &amp; 18-ga nails + spackle, 1 qt primer, caulk &amp; silicone</span></div><div style="color:#39504e;margin-bottom:2px;">Recommended 1x14 by 6-ft primed solid pine (13-1/4&quot; wide) + 2x2 stock for four 1-1/2&quot; tall by 1-3/4&quot; long corner blocks + 2x4 by 8-ft attic blocking + #10 by 3-1/2&quot; wood screws (for attic toe-screws and ceiling plaster 1&quot; or less) + #10 by 4&quot; wood screws (when ceiling plaster is 1&quot; to 1-1/2&quot;) + galvanized 16-gauge by 1-3/4&quot; finish nails &amp; 18-gauge by 1-1/2&quot; corner brads + spackle, 1 quart primer, paintable acrylic caulk &amp; 100% silicone</div><div><strong>Field tip:</strong> Toe-screw 12&quot; attic blocks sideways to joists (never into lath); prime 6 faces, sand, caulk &amp; paint BEFORE 100% silicone.</div></div>
       </div>
     </div>
-    
-  <div class="foot">
-    <span>Part 6 — confirm existing flat-roof surface type on site before buying the 8&quot; to 12&quot; tall-cone flashing.</span>
-    <span>Kitchen — West Range Wall (Hood Exhaust &amp; Flat-Roof Exit) &middot; Page 7 / 9</span>
-  </div>
+    <div class="g-foot"><span>Part 6 — check flat-roof surface in Part 2 before buying the 8&quot; to 12&quot; tall-cone flashing and sealant.</span><span>Hood Vent &amp; Flat-Roof Exit &middot; Guided Plan &middot; 7 / 9</span></div>
   </section>
 
-  <!-- PAGE 8: PART 7 COMPLETE EQUIPMENT & TOOLS CHECKLIST -->
+  <!-- SHEET 8: PART 7 EQUIPMENT, TOOLS & SAFETY CHECKLIST -->
   <section class="sheet" id="g-part-7">
     <div>
-      
-  <div class="tblock">
-    <div>
-      <div class="tblock-kicker">1231 11th Avenue Unit 4, San Francisco, CA &middot; Guided Plan</div>
-      <div class="tblock-title">Part 7 &middot; Complete Equipment &amp; Tools Checklist</div>
-      <div class="tblock-sub">Every tool and safety item needed across the kitchen ladder, 66&quot; attic, and flat-roof flashing tie-in</div>
-    </div>
-    <div class="tblock-meta">
-      <div><span class="sheet-pill">Part 7 (8 / 9)</span></div>
-      <div class="meta-rev">Rev R5 &middot; December 9, 2026</div>
-      <div><span class="status-pill">Hold: Owner Go + Site Checks Before Roof Cut</span></div>
-    </div>
-  </div>
-      <div class="card">
-        <h3>Equipment &amp; Tools to Bring on Site (9 Tool Groups)</h3>
-        <table class="sched">
-          <thead>
-            <tr>
-              <th style="width:43%">Equipment / Tool</th>
-              <th style="width:57%">Where &amp; How Used</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-          <td>&#9744; <strong>Plumb bob with string (plus vertical plumb-dot laser if available) &amp; 25-ft tape measure</strong></td>
-          <td>Hang plumb bob down from 6&quot; ceiling hole to 33&quot; hood collar, then hang from attic roof deck (or shoot vertical laser up) to mark roof cut.</td>
-        </tr>
-<tr>
-          <td>&#9744; <strong>8-ft fiberglass step ladder, attic walk-board/kneepads &amp; LED headlamp</strong></td>
-          <td>Reach 121-1/2&quot; ceiling safely and work across joists off the 24&quot; hallway-hatch attic walkway.</td>
-        </tr>
-<tr>
-          <td>&#9744; <strong>6-1/2&quot; hole saw or reciprocating saw (wood/bi-metal blade) &amp; drill with long 1/8&quot; locator bit</strong></td>
-          <td>Ease tight 6&quot; ceiling hole to 6-1/2&quot; if needed, drill small locator hole through roof from attic, and cut 6-1/2&quot; roof hole between rafters.</td>
-        </tr>
-<tr>
-          <td>&#9744; <strong>Roofing trowel, cleaner, knife, rain plug &amp; roofer cold-adhesive/torch gear</strong></td>
-          <td>Prep roof, cover hole if paused, and bond 8&quot; to 12&quot; tall-cone flange watertight.</td>
-        </tr>
-<tr>
-          <td>&#9744; <strong>Left/right aviation tin snips &amp; 5-blade sheet-metal pipe crimper</strong></td>
-          <td>Pre-cut top 5-ft 26-gauge pipe section before lowering, trim final top to cone height + 4&quot;, and crimp cut end if needed.</td>
-        </tr>
-<tr>
-          <td>&#9744; <strong>Impact driver / drill with 1/4&quot; hex nut-driver bit, carbide spear-point or diamond tile bit (hammer off), 1/8&quot; wood pilot bit &amp; #2 Phillips / square bits</strong></td>
-          <td>Drill upper chimney bracket holes cleanly through tile, pre-drill 2x2 cleats, and drive 1/2&quot; duct, 1-1/2&quot; strap, 2-1/2&quot; bracket, and 3-1/2&quot; blocking/cleat screws.</td>
-        </tr>
-<tr>
-          <td>&#9744; <strong>Foil-tape plastic squeegee, 2&quot; disposable mastic brush &amp; 10-oz caulk gun</strong></td>
-          <td>Burnish foil tape, brush mastic, and gun roof sealant, red fireblock, paintable caulk, and 100% silicone.</td>
-        </tr>
-<tr>
-          <td>&#9744; <strong>Miter saw / table saw, 16-gauge finish nailer &amp; 18-gauge brad nailer, putty knife, sanding sponge &amp; paintbrush</strong></td>
-          <td>Rip and cut 3-sided 1x14 ceiling box, prime all 6 faces, fasten to corner cleats, fill, sand, caulk, and paint.</td>
-        </tr>
-<tr>
-          <td>&#9744; <strong>Cut-resistant sheet-metal gloves, safety glasses, N95 dust mask &amp; garden hose (dry-weather water test)</strong></td>
-          <td>Protect hands from 26-gauge cut edges, shield eyes/lungs overhead, and test flat-roof flashing watertightness.</td>
-        </tr>
-          </tbody>
-        </table>
+      <div class="g-kicker"><span>1231 11th Avenue &middot; Unit 4 &middot; Guided Field Plan</span><span>Rev R7 &middot; December 9, 2026 &middot; Sheet 8 of 9</span></div>
+      <div class="g-opener full">
+        <p class="g-part-lbl">Guided Plan &middot; Part 7 &middot; Site Staging Checklist</p>
+        <h1 class="g-h1">Equipment, Tools &amp; Crew Safety (9 Tool Groups)</h1>
+        <p class="g-cue">Stage every tool, rain plug, and sealant tube before cutting the flat-roof opening in Part 2.</p>
       </div>
-      <div class="card" style="margin-top:5px">
-        <h3>Pre-Work Crew &amp; Safety Readiness</h3>
-        <ul class="step-list">
-          <li><strong>Two-person pass for Part 3:</strong> Have one person on the 8-ft step ladder in the kitchen and one person on walk-boards off the 24&quot; hallway-hatch attic walkway when joining the three pipe sections and installing the south and north 2x4 ceiling blocks.</li>
-          <li><strong>Licensed roofer &amp; rain protection:</strong> Flat-roof cutting and tall-cone flashing require dry weather, a temporary weather plug/tarp on standby, and cold-applied adhesive or fire-watched roofing tools matched to the roof surface.</li>
-          <li><strong>Electrical lock-off:</strong> Keep Dining Subpanel circuit 7 (15-amp arc-fault breaker with handle lock) locked OFF until the low-profile 90-degree flex whip is landed and closed inside the hood wiring compartment.</li>
-        </ul>
+      <div class="g-shop-grid">
+        <div class="g-shop-card"><div class="g-shop-name">&#9744; Plumb bob with string (plus vertical plumb-dot laser if available) &amp; 25-ft tape measure</div><div style="color:#39504e;margin-top:2px;">Hang plumb bob down from 6&quot; ceiling hole to 33&quot; hood collar, then hang from attic roof deck (or shoot vertical laser up) to mark roof cut.</div></div>
+<div class="g-shop-card"><div class="g-shop-name">&#9744; 8-ft fiberglass step ladder, attic walk-board/kneepads &amp; LED headlamp</div><div style="color:#39504e;margin-top:2px;">Reach 121-1/2&quot; ceiling safely and work across joists off the 24&quot; hallway-hatch attic walkway.</div></div>
+<div class="g-shop-card"><div class="g-shop-name">&#9744; 6-1/2&quot; hole saw or reciprocating saw (wood/bi-metal blade) &amp; drill with long 1/8&quot; locator bit</div><div style="color:#39504e;margin-top:2px;">Ease tight 6&quot; ceiling hole to 6-1/2&quot; if needed, drill small locator hole through roof from attic, and cut 6-1/2&quot; roof hole between rafters.</div></div>
+<div class="g-shop-card"><div class="g-shop-name">&#9744; Roofing trowel, cleaner, knife, rain plug &amp; roofer cold-adhesive/torch gear</div><div style="color:#39504e;margin-top:2px;">Prep roof, cover hole if paused, and bond 8&quot; to 12&quot; tall-cone flange watertight.</div></div>
+<div class="g-shop-card"><div class="g-shop-name">&#9744; Left/right aviation tin snips &amp; 5-blade sheet-metal pipe crimper</div><div style="color:#39504e;margin-top:2px;">Pre-cut top 5-ft 26-gauge pipe section before lowering, trim final top to cone height + 4&quot;, and crimp cut end if needed.</div></div>
+<div class="g-shop-card"><div class="g-shop-name">&#9744; Impact driver / drill with 1/4&quot; hex nut-driver bit, carbide spear-point or diamond tile bit (hammer off), 1/8&quot; wood pilot bit &amp; #2 Phillips / square bits</div><div style="color:#39504e;margin-top:2px;">Drill upper chimney bracket holes cleanly through tile, pre-drill 2x2 cleats, and drive 1/2&quot; duct, 1-1/2&quot; strap, 2-1/2&quot; bracket, and 3-1/2&quot; blocking/cleat screws.</div></div>
+<div class="g-shop-card"><div class="g-shop-name">&#9744; Foil-tape plastic squeegee, 2&quot; disposable mastic brush &amp; 10-oz caulk gun</div><div style="color:#39504e;margin-top:2px;">Burnish foil tape, brush mastic, and gun roof sealant, red fireblock, paintable caulk, and 100% silicone.</div></div>
+<div class="g-shop-card"><div class="g-shop-name">&#9744; Miter saw / table saw, 16-gauge finish nailer &amp; 18-gauge brad nailer, putty knife, sanding sponge &amp; paintbrush</div><div style="color:#39504e;margin-top:2px;">Rip and cut 3-sided 1x14 ceiling box, prime all 6 faces, fasten to corner cleats, fill, sand, caulk, and paint.</div></div>
+<div class="g-shop-card"><div class="g-shop-name">&#9744; Cut-resistant sheet-metal gloves, safety glasses, N95 dust mask &amp; garden hose (dry-weather water test)</div><div style="color:#39504e;margin-top:2px;">Protect hands from 26-gauge cut edges, shield eyes/lungs overhead, and test flat-roof flashing watertightness.</div></div>
+      </div>
+      <div class="g-fd-grid" style="margin-top:7px;">
+        <div class="g-fd-card">
+          <div class="g-fd-title">Two-Person Pass (Part 3)</div>
+          <div>One person on the 8-ft kitchen ladder and one on walk-boards off the 24&quot; attic walkway for pipe assembly and 12&quot; blocks.</div>
+        </div>
+        <div class="g-fd-card">
+          <div class="g-fd-title">Circuit 7 Lock-Off &amp; Dry Roof</div>
+          <div>Keep Dining Subpanel circuit 7 locked OFF during whip hookup; open the flat roof only in dry weather with a rain plug ready.</div>
+        </div>
       </div>
     </div>
-    
-  <div class="foot">
-    <span>Part 7 — stage all tools, foil tape, mastic, storm collar, and temporary weather plug before opening the flat-roof deck.</span>
-    <span>Kitchen — West Range Wall (Hood Exhaust &amp; Flat-Roof Exit) &middot; Page 8 / 9</span>
-  </div>
+    <div class="g-foot"><span>Part 7 — wear cut-resistant gloves when handling cut 26-gauge pipe ends.</span><span>Hood Vent &amp; Flat-Roof Exit &middot; Guided Plan &middot; 8 / 9</span></div>
   </section>
 
-  <!-- PAGE 9: PART 8 ON-SITE ITEMS, FIELD LIMITS, OPEN ITEMS & MANUALS -->
+  <!-- SHEET 9: PART 8 OPEN OWNER DECISIONS, ON-SITE ITEMS, LIMITS & MANUALS -->
   <section class="sheet" id="g-part-8">
     <div>
-      
-  <div class="tblock">
-    <div>
-      <div class="tblock-kicker">1231 11th Avenue Unit 4, San Francisco, CA &middot; Guided Plan</div>
-      <div class="tblock-title">Part 8 &middot; On-Site Items, Sourced Limits, Open Choices &amp; Manuals</div>
-      <div class="tblock-sub">Verified vs planned site items, code &amp; manual limits, open owner choices, and wiki manual links</div>
-    </div>
-    <div class="tblock-meta">
-      <div><span class="sheet-pill">Part 8 (9 / 9)</span></div>
-      <div class="meta-rev">Rev R5 &middot; December 9, 2026</div>
-      <div><span class="status-pill">Hold: Owner Go + Site Checks Before Roof Cut</span></div>
-    </div>
-  </div>
-      <div class="card">
-        <h3>On-Site &amp; Companion-Plan Items (Verify State &amp; Fit Only)</h3>
-        <table class="sched">
-          <thead>
-            <tr>
-              <th style="width:30%">Item</th>
-              <th style="width:32%">Recorded Site State</th>
-              <th style="width:38%">Pre-Install Check</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-          <td><strong>Zephyr Savona ZSA-E30AS 30&quot; stainless range hood + telescoping covers</strong></td>
-          <td>Owned and on site (remove temporary mock-hang for full-height wall tile, then final-hang with Zephyr mounting screws)</td>
-          <td>Verify factory 6&quot; top collar (3-3/4&quot; from wall), two damper flaps, upper chimney wall bracket (#10 x 2-1/2&quot; screws for 1-1/2&quot; wood bite), and 8-5/8&quot; by 7-1/2&quot; stainless covers.</td>
-        </tr>
-<tr>
-          <td><strong>Hood 1-gang electrical wall box (Dining Subpanel circuit 7)</strong></td>
-          <td>Roughed in on West wall (confirmed); planned at 35-1/4&quot; from south — measure exact position on site (low-profile 90-degree flex whip &amp; white 14/2 cable come from Kitchen Electrical Plan supplies)</td>
-          <td>Measure exact installed cover-plate bottom (~82-1/4&quot; to 85-1/4&quot; above finished floor) before mounting hood; connect 90-degree whip BEFORE setting 6&quot; pipe.</td>
-        </tr>
-<tr>
-          <td><strong>West wall wood hood backing (upper 2x6 and lower 2x10 bands)</strong></td>
-          <td>Planned in West wall framing — verify installed positions and 1-1/2&quot; wood screw bite in field before closing wall or hanging hood</td>
-          <td>Confirm 8&quot; to 10&quot; center duct bay around 33&quot; from south stays clear up to the 121-1/2&quot; ceiling hole.</td>
-        </tr>
-<tr>
-          <td><strong>Old former kitchen duct in south wall chase (keep disconnected)</strong></td>
-          <td>Disconnected legacy duct inside south/left framed chase (not part of this hood run)</td>
-          <td>Hold end-cap purchase until old duct endpoints are traced and diameter is measured.</td>
-        </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="grid-equal" style="margin-top:4px">
-        <div class="card">
-          <h3>Sourced Field Decision Limits</h3>
-          <ul class="step-list">
-            <li><strong>Hood height window:</strong> 66&quot; minimum above finished floor (Viking manual page 11: 30&quot; to 36&quot; above 36&quot; cooktop) and at least 12&quot; below the 1-gang electrical box cover-plate bottom (set by the 10-3/4&quot; Zephyr hood canopy height plus 1-1/4&quot; 90-degree whip bend room; 70-1/4&quot; upper limit if cover-plate bottom sits at 82-1/4&quot; above finished floor; 67&quot; planned).</li>
-            <li><strong>Roof setbacks:</strong> At least 3 ft from property lines and operable windows/skylights, and at least 10 ft from mechanical air intakes or 3 ft above an intake within 10 ft (2025 California Mechanical Code Section 502 &amp; San Francisco Mechanical Code Section 504).</li>
-            <li><strong>Flat-roof flashing &amp; trim height:</strong> Recommended minimum 8&quot; vertical base flashing cone (NRCA low-slope guideline), pipe trimmed to cone height + 4&quot; (12&quot; to 16&quot;), and 12&quot; to 18&quot; clear cap discharge above roof.</li>
-            <li><strong>Airflow resistance budget:</strong> 12 ft straight 6&quot; smooth steel pipe plus 30 ft raised roof cap uses 42 ft out of the Zephyr manual's 100-ft maximum equivalent duct budget.</li>
-          </ul>
+      <div class="g-kicker"><span>1231 11th Avenue &middot; Unit 4 &middot; Guided Field Plan</span><span>Rev R7 &middot; December 9, 2026 &middot; Sheet 9 of 9</span></div>
+      <div class="g-end-box">
+        <p class="g-part-lbl">Guided Plan &middot; Part 8 &middot; Decisions, On-Site Checks &amp; Manuals</p>
+        <h1 class="g-h1">Open Owner Decisions, Site Items &amp; Limits</h1>
+
+        <div class="g-sec-head">1. Open Owner Decisions (What Is Drawn vs. When to Ask)</div>
+        <div class="g-ask" style="margin-bottom:5px;"><strong>OPEN (Recommended drawn) — Flat-roof tall flashing + gooseneck cap &amp; 3-sided pine ceiling-box build:</strong> Straight-up no-elbow route and painted rectangular ceiling box are decided; the 8&quot; to 12&quot; tall-cone flashing + storm collar + raised 6&quot; gooseneck cap (12&quot; to 18&quot; clear above roof) and 3-sided 1x14 primed pine collar on four 2x2 corner cleats are recommended and drawn awaiting owner confirmation.</div>
+<div class="g-ask" style="margin-bottom:5px;"><strong>OPEN — Ceiling-box paint color &amp; sheen:</strong> Ask owner before topcoating (recommended: match kitchen ceiling white in wipeable satin/semi-gloss enamel).</div>
+<div class="g-ask" style="margin-bottom:5px;"><strong>OPEN — Makeup-air check (resolve before roof cut):</strong> Resolve makeup-air applicability for the 685 cubic feet per minute hood with the attic gas furnace before cutting the roof (recommended: confirm natural-infiltration / worst-case furnace draft test path with heating contractor before roof cut, then verify draft at heating commissioning; see Heating / HVAC Plan).</div>
+<div class="g-ask" style="margin-bottom:5px;"><strong>OPEN — Old south-chase former kitchen duct cap:</strong> Keep disconnected; trace endpoints and measure diameter before capping separately.</div>
+
+        <div class="g-sec-head">2. Items Already On Site or in Companion Plans (Verify Fit First)</div>
+        <div class="g-shop-grid">
+          <div class="g-shop-card"><div class="g-shop-name">Zephyr Savona ZSA-E30AS 30&quot; stainless range hood + telescoping covers</div><div style="color:#39504e;"><strong>Now:</strong> Owned and on site (remove temporary mock-hang for full-height wall tile, then final-hang with Zephyr mounting screws)</div><div><strong>Check:</strong> Verify factory 6&quot; top collar (3-3/4&quot; from wall), two damper flaps, upper chimney wall bracket (#10 x 2-1/2&quot; screws for 1-1/2&quot; wood bite), and 8-5/8&quot; by 7-1/2&quot; stainless covers.</div></div>
+          <div class="g-shop-card"><div class="g-shop-name">Hood 1-gang electrical wall box (Dining Subpanel circuit 7)</div><div style="color:#39504e;"><strong>Now:</strong> Roughed in on West wall (confirmed); planned at 35-1/4&quot; from south — measure exact position on site (low-profile 90-degree flex whip &amp; white 14/2 cable come from Kitchen Electrical Plan supplies)</div><div><strong>Check:</strong> Measure exact installed cover-plate bottom (~82-1/4&quot; to 85-1/4&quot; above finished floor) before mounting hood; connect 90-degree whip BEFORE setting 6&quot; pipe.</div></div>
+          <div class="g-shop-card"><div class="g-shop-name">West wall wood hood backing (upper 2x6 and lower 2x10 bands)</div><div style="color:#39504e;"><strong>Now:</strong> Planned in West wall framing — verify installed positions and 1-1/2&quot; wood screw bite in field before closing wall or hanging hood</div><div><strong>Check:</strong> Confirm 8&quot; to 10&quot; center duct bay around 33&quot; from south stays clear up to the 121-1/2&quot; ceiling hole.</div></div>
+          <div class="g-shop-card"><div class="g-shop-name">Old south-chase former kitchen duct (keep disconnected)</div><div style="color:#39504e;"><strong>Now:</strong> Disconnected former kitchen duct inside south wall chase (not part of this hood run)</div><div><strong>Check:</strong> Hold end-cap purchase until old south-chase former kitchen duct endpoints are traced and diameter is measured.</div></div>
         </div>
-        <div class="card">
-          <h3>Open Owner Choices &amp; Manuals</h3>
-          <ul class="step-list">
-            <li><strong>OPEN (Recommended drawn) — Flat-roof tall flashing + gooseneck cap &amp; 3-sided pine ceiling-box build:</strong> Straight-up no-elbow route and painted rectangular ceiling box are decided; the 8&quot; to 12&quot; tall-cone flashing + storm collar + raised 6&quot; gooseneck cap (12&quot; to 18&quot; clear above roof) and 3-sided 1x14 primed pine collar on four 2x2 corner cleats are recommended and drawn awaiting owner confirmation.</li>
-<li><strong>OPEN — Ceiling-box paint color &amp; sheen:</strong> Ask owner before topcoating (recommended: match kitchen ceiling white in wipeable satin/semi-gloss enamel).</li>
-<li><strong>OPEN — Makeup-air check (resolve before roof cut):</strong> Resolve makeup-air applicability for the 685 CFM hood with the attic gas furnace before cutting the roof (recommended: confirm natural-infiltration / worst-case furnace draft test path with HVAC contractor before roof cut, then verify draft at heating commissioning; see Heating / HVAC Plan).</li>
-<li><strong>OPEN — Old south-chase former kitchen duct cap:</strong> Keep disconnected; trace endpoints and measure diameter before capping separately.</li>
-            <li><strong>Hood Manuals:</strong> Zephyr Savona ZSA-E30AS &middot; <a href="../../documents/manuals/Zephyr-ZSA-E30AS-Installation-Manual.pdf">Install Manual</a> &middot; <a href="../../documents/manuals/Zephyr-ZSA-E30AS-Spec-Sheet.pdf">Spec Sheet</a> (on the wiki Manuals page under Zephyr Savona)</li>
-            <li><strong>Range Manual:</strong> Viking VGCC5304BSS &middot; <a href="../../documents/manuals/Viking-VGCC5304BSS-Installation-Manual.pdf">Install Manual</a> (on the wiki Manuals page under Viking Range)</li>
-          </ul>
+
+        <div class="g-sec-head">3. Where the Field Limits Come From &amp; Maker Manuals</div>
+        <div class="g-fd-grid">
+          <div class="g-fd-card">
+            <div class="g-fd-title">Hood Height &amp; Airflow (Manuals)</div>
+            <div>66&quot; min above floor (Viking manual page 11: 30&quot;-36&quot; over 36&quot; cooktop) &amp; at least 12&quot; below electrical plate; 12 ft pipe + 30 ft cap = 42 ft of Zephyr's 100-ft limit (685 cubic feet per minute).</div>
+          </div>
+          <div class="g-fd-card">
+            <div class="g-fd-title">Roof Clearances &amp; Tall Cone</div>
+            <div>3 ft from lot/windows &amp; 10 ft from air intakes (2025 California Mechanical Code Section 502 &amp; San Francisco Mechanical Code Section 504); 8&quot; min tall cone (National Roofing Contractors Association low-slope roofing guideline).</div>
+          </div>
+          <div class="g-fd-card span-2">
+            <div class="g-fd-title">Appliance Manuals on the Wiki</div>
+            <div><strong>Range Hood:</strong> Zephyr Savona ZSA-E30AS &middot; <a href="../../documents/manuals/Zephyr-ZSA-E30AS-Installation-Manual.pdf">Install Manual</a> &middot; <a href="../../documents/manuals/Zephyr-ZSA-E30AS-Spec-Sheet.pdf">Spec Sheet</a> (on the wiki Manuals page under Zephyr Savona) &nbsp;|&nbsp; <strong>Gas Range:</strong> Viking VGCC5304BSS &middot; <a href="../../documents/manuals/Viking-VGCC5304BSS-Installation-Manual.pdf">Install Manual</a> (on the wiki Manuals page under Viking Range)</div>
+          </div>
         </div>
       </div>
     </div>
-    
-  <div class="foot">
-    <span>Part 8 — ask the owner before choosing ceiling-box paint or if a roof rafter sits on the 33&quot; plumb mark.</span>
-    <span>Kitchen — West Range Wall (Hood Exhaust &amp; Flat-Roof Exit) &middot; Page 9 / 9</span>
-  </div>
+    <div class="g-foot"><span>Part 8 — Circuit 7 cable is in Kitchen Electrical Plan (Part 4); wall backing &amp; tile are in West Range Wall Plan.</span><span>Hood Vent &amp; Flat-Roof Exit &middot; Guided Plan &middot; 9 / 9</span></div>
   </section>
 </body>
 </html>

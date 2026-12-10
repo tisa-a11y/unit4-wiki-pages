@@ -3,27 +3,28 @@
 
   /* ═══════════════════════════════════════════════════════════════════════════
    * UNIT 4 — DEDICATED KITCHEN HOOD VENT & FLAT-ROOF PENETRATION INTERACTIVE PLAN
-   * Built directly from the R5 Dedicated Guided Plan (`guided-en.html/pdf`).
+   * Built directly from the R6 Dedicated Guided Plan (`guided-en.html/pdf`).
    * Hydrates live from U4PlanNav.loadPlanTruth("kitchen-hood-exhaust") ->
    *   content/data/kitchen-hood-exhaust-plan-data.json (?live_refresh=1 supported).
    *
-   * 5 Focused Physical Steps (Straight-Up 6" 26-Gauge Pipe · 0 Elbows):
+   * 5 Focused Physical Steps (Straight-Up 6" 26-Gauge Pipe · No Elbows):
    *   Step 1: Upper Chimney Bracket, Hang Hood, Wire Circuit 7 Whip First & Plumb
-   *   Step 2: Flat-Roof Clearances, Membrane Match & 6-1/2" Roof Cut
-   *   Step 3: Build Pipe One Section at a Time + Side 2x4 Attic Blocks + Pre-Cut Top Stick
-   *   Step 4: Slide 8"-12" Tall Flashing Cone, Trim to Cone+4", Storm Collar, Cap & Test
-   *   Step 5: Red Fireblock Caulk, Covers & 3-Sided 1x14 Pine Box on Four 2x2 Corner Cleats
+   *   Step 2: Clear Pre-Cut Holds, Roof Clearances, Membrane Match & 6-1/2" Cut
+   *   Step 3: Build Pipe One Section at a Time + 12" Side 2x4 Attic Blocks + Top Cut
+   *   Step 4: Slide 8"-12" Tall Flashing Cone, Trim 4" Above Cone, Collar, Cap & Test
+   *   Step 5: Red Fireblock Caulk, Lower Cover for 4 Cleats & 3-Sided 1x14 Pine Box
    *
-   * Zero crew names, zero shift dates, zero prices, zero top clutter on mobile.
+   * Phone-native 360-unit SVGs (>=10.6px text on 390px phone), plain human words,
+   * zero crew names, zero shift dates, zero prices, zero top clutter on mobile.
    * ═══════════════════════════════════════════════════════════════════════════ */
 
-  var UI_KEY = "u4_ui_khood_vent_v1";
+  var UI_KEY = "u4_ui_khood_vent_v2";
 
   var state = {
     lang: "en",
     view: "steps",
     stepIdx: 0,
-    bareSubfloor: true,
+    bareSubfloor: false,
     subfloorIn: 0.75,
     hoodAffIn: 67,
     hd1BoxBottomIn: 83,
@@ -31,11 +32,15 @@
     rafterClear: true,
     coneHeightIn: 10,
     coverTopAffIn: 114,
+    plasterOver1In: false,
+    stepGrabOpen: false,
+    drawerOpen: false,
     showAll: false,
     huddle: false,
     checked: {},
+    suppliesChecked: {},
     data: null,
-    liveRev: "rev-20261209-hood-exhaust-r5",
+    liveRev: "rev-20261209-hood-exhaust-r7",
     liveSource: "seed"
   };
 
@@ -44,10 +49,10 @@
       en: "6\" × 5-ft smooth rigid 26-gauge galvanized duct pipe",
       es: "Tubo rígido liso galvanizado calibre 26 de 6\" × 5 pies",
       ru: "Гладкая оцинкованная труба 6\" × 5 футов (26-gauge)",
-      specEn: "Straight snap-lock steel pipe; pre-cut top stick, crimped ends point down",
-      specEs: "Tubo recto con costura; recortar tramo superior, corrugado hacia abajo",
-      specRu: "Прямая стальная труба с замком; подрезать верхнюю секцию, гофрой вниз",
-      qtyEn: "3 sticks of 5 ft (15 ft)",
+      specEn: "Straight snap-lock smooth steel pipe; check collar fit first and pre-cut top section",
+      specEs: "Tubo recto con costura; verificar ajuste en cuello y recortar tramo superior",
+      specRu: "Прямая стальная труба с замком; проверить посадку на патрубок и подрезать верхнюю секцию",
+      qtyEn: "3 sections of 5 ft (15 ft)",
       qtyEs: "3 tramos de 5 pies (15 pies)",
       qtyRu: "3 секции по 5 футов (15 футов)",
       steps: [3]
@@ -56,8 +61,8 @@
       en: "6\" galvanized round crimped connector sleeves (couplings)",
       es: "Coples conectores redondos galvanizados corrugados de 6\"",
       ru: "Соединительные гофрированные муфты 6\" из оцинкованной стали",
-      specEn: "26-gauge male-crimped connector sleeves (1-1/2\" overlap each side)",
-      specEs: "Coples calibre 26 (traslape de 1-1/2\" por lado)",
+      specEn: "26-gauge male-crimped connector sleeves (1-1/2\" overlap on each side for cut ends)",
+      specEs: "Coples calibre 26 (traslape de 1-1/2\" por lado para extremos cortados)",
       specRu: "Муфты 26-gauge с гофрой (нахлёст 1-1/2\" с каждой стороны)",
       qtyEn: "2 connector sleeves",
       qtyEs: "2 coples conectores",
@@ -68,10 +73,10 @@
       en: "8\"–12\" tall-cone flat-roof pipe flashing + roof sealant",
       es: "Tapajuntas de cono alto 8\"–12\" para azotea plana + sellador",
       ru: "Высокий кровельный проход 8\"–12\" для плоской крыши + герметик",
-      specEn: "Recommended vertical cone at least 8\" tall matched to flat-roof surface",
+      specEn: "Recommended vertical cone at least 8\" tall matched to existing flat-roof surface",
       specEs: "Cono recomendado de al menos 8\" de altura compatible con la membrana",
       specRu: "Рекомендуемый высокий конус не менее 8\" под тип кровельной мембраны",
-      qtyEn: "1 tall flashing + 2 tubes sealant",
+      qtyEn: "1 tall flashing + 2 tubes roof sealant",
       qtyEs: "1 cono alto + 2 tubos sellador",
       qtyRu: "1 высокий проход + 2 тубы герметика",
       steps: [2, 4]
@@ -80,60 +85,60 @@
       en: "6\" storm collar + raised 6\" metal gooseneck damper cap",
       es: "Collarín de tormenta 6\" + gorro cuello de ganso 6\" con compuerta",
       ru: "Штормовой хомут 6\" + высокий металлический оголовок 6\" с клапаном",
-      specEn: "Recommended metal cap rated 685 CFM, damper & pest screen, 12\"–18\" clear",
-      specEs: "Gorro metálico recomendado 685 CFM con compuerta y malla, 12\"–18\" libre",
-      specRu: "Металлический оголовок на 685 CFM с обратным клапаном и сеткой (12\"–18\" над крышей)",
+      specEn: "Recommended heavy-metal cap (685 cubic feet per minute rated), damper & pest mesh, 12\"–18\" clear",
+      specEs: "Gorro metálico recomendado con compuerta y malla, descarga 12\"–18\" libre sobre azotea",
+      specRu: "Металлический оголовок с обратным клапаном и сеткой (выброс 12\"–18\" над крышей)",
       qtyEn: "1 storm collar + 1 gooseneck cap",
       qtyEs: "1 collarín + 1 gorro alto 6\"",
       qtyRu: "1 хомут + 1 высокий оголовок 6\"",
       steps: [4]
     },
     {
-      en: "UL 181 rigid aluminum foil tape + UL 181 duct mastic",
-      es: "Cinta rígida de aluminio UL 181 + mástique UL 181 para ductos",
-      ru: "Жёсткая алюминиевая лента UL 181 + мастика UL 181 для воздуховодов",
-      specEn: "Seals all 3 lengthwise seams and all round slip joints airtight",
-      specEs: "Sella herméticamente costuras longitudinales y uniones redondas",
-      specRu: "Герметизация всех 3 продольных швов и всех круговых стыков",
-      qtyEn: "1 roll tape + 1 quart mastic",
+      en: "Rigid aluminum foil metal-duct tape + water-based duct mastic",
+      es: "Cinta rígida de aluminio para ductos + mástique para ductos",
+      ru: "Жёсткая алюминиевая лента + мастика для металлических воздуховодов",
+      specEn: "Listed metal-duct foil tape and fiber-reinforced mastic for all seams and round joints",
+      specEs: "Cinta rígida de aluminio listada y mástique para sellar costuras y uniones redondas",
+      specRu: "Сертифицированная алюминиевая лента и мастика для всех швов и стыков",
+      qtyEn: "1 roll foil tape + 1 quart mastic",
       qtyEs: "1 rollo cinta + 1 cuarto mástique",
-      qtyRu: "1 рулон ленты + 1 банка мастики (0,95 л)",
+      qtyRu: "1 рулон ленты + 1 банка мастики",
       steps: [3]
     },
     {
-      en: "1-1/2\" galvanized hanger strap + sheet-metal & wood strap screws",
-      es: "Fleje galvanizado perforado 1-1/2\" + pijas para lámina y fleje",
-      ru: "Перфорированная оцинкованная лента 1-1/2\" + саморезы по металлу и дереву",
-      specEn: "#8 × 1/2\" pan-head duct screws + #10 × 1-1/2\" wood strap screws",
-      specEs: "Pijas #8 × 1/2\" para ducto + tornillos #10 × 1-1/2\" para fleje en vigas",
-      specRu: "Саморезы #8 × 1/2\" для трубы + #10 × 1-1/2\" для крепления ленты к балкам",
-      qtyEn: "25-ft roll + 1 box each screw",
-      qtyEs: "Rollo 25 pies + 1 caja c/tornillo",
-      qtyRu: "Рулон 25 футов + по 1 упаковке саморезов",
-      steps: [3, 4]
+      en: "1-1/2\" galvanized hanger strap + duct, strap & upper-bracket screws",
+      es: "Fleje galvanizado perforado 1-1/2\" + tornillos para ducto, fleje y soporte",
+      ru: "Перфорированная лента 1-1/2\" + саморезы для трубы, ленты и кронштейна",
+      specEn: "#8 × 1/2\" sheet-metal screws + #10 × 1-1/2\" strap wood screws + #10 × 2-1/2\" bracket screws",
+      specEs: "Pijas #8 × 1/2\" para ducto + tornillos #10 × 1-1/2\" para fleje + #10 × 2-1/2\" soporte",
+      specRu: "Саморезы #8 × 1/2\" для трубы + #10 × 1-1/2\" для ленты + #10 × 2-1/2\" для кронштейна",
+      qtyEn: "25-ft roll + 1 box 1/2\" + 1 box 1-1/2\" + pack 2-1/2\" screws",
+      qtyEs: "Rollo 25 pies + cajas 1/2\" y 1-1/2\" + paquete 2-1/2\"",
+      qtyRu: "Рулон 25 футов + упаковки саморезов 1/2\", 1-1/2\" и 2-1/2\"",
+      steps: [1, 3, 4]
     },
     {
       en: "Red fireblock penetration caulk (121-1/2\" ceiling seal)",
       es: "Sellador rojo cortafuego para paso en plafón de 121-1/2\"",
       ru: "Красный огнестойкий герметик для прохода потолка 121-1/2\"",
-      specEn: "ASTM E814 listed red sealant gunned flush around 6\" pipe at ceiling plaster",
-      specEs: "Sellador rojo listado aplicado al ras alrededor del tubo de 6\" en plafón",
-      specRu: "Огнестойкий герметик ASTM E814 заподлицо вокруг трубы 6\" в потолке",
-      qtyEn: "2 tubes (10 oz) fireblock caulk",
-      qtyEs: "2 tubos (10 oz) cortafuego",
+      specEn: "Listed red fire-rated sealant gunned flush around the 6\" pipe at the ceiling plaster",
+      specEs: "Sellador rojo cortafuego aplicado al ras alrededor del tubo de 6\" en plafón",
+      specRu: "Красный огнестойкий герметик заподлицо вокруг трубы 6\" в потолке",
+      qtyEn: "2 tubes (10 oz) red fireblock caulk",
+      qtyEs: "2 tubos (10 oz) cortafuego rojo",
       qtyRu: "2 тубы (по 10 унций) огнестойкого герметика",
       steps: [5]
     },
     {
-      en: "3-sided ceiling box 1×14 pine, four 2×2 corner cleats, side 2×4 attic blocks & finish kit",
-      es: "Pino 1×14 para caja de 3 lados, 4 tacos 2×2 en esquinas, bloques laterales 2×4 y acabado",
-      ru: "Доска сосны 1×14 для П-образного короба, 4 угловых бруска 2×2, боковые блоки 2×4 и отделка",
-      specEn: "1×14 × 6-ft primed pine + 2×2 × 4-ft + 2×4 × 8-ft (clear south & north of 6-1/2\" hole) + #10 × 3-1/2\" wood screws (#10 × 4\" fallback) + galvanized 16-ga × 1-3/4\" & 18-ga × 1-1/2\" nails + spackle, 1 qt primer, caulk & 100% silicone",
-      specEs: "Pino 1×14 × 6 pies + 2×2 × 4 pies + 2×4 × 8 pies (al sur y norte del hoyo 6-1/2\") + tornillos #10 × 3-1/2\" (#10 × 4\" respaldo) + clavos galv. cal. 16 y cal. 18 + resanador, 1 cuarto primer, acrílico y silicón 100%",
-      specRu: "Грунтованная сосна 1×14 × 6 футов + 2×2 × 4 фута + 2×4 × 8 футов (сбоку от отверстия 6-1/2\") + саморезы #10 × 3-1/2\" (#10 × 4\" запас) + оцинк. гвозди 16-ga и 18-ga + шпаклёвка, грунт, акрил и 100% силикон",
-      qtyEn: "1 board 1×14 + 2×2 + 2×4 + 3-1/2\" screws & finish kit",
-      qtyEs: "1 tabla 1×14 + 2×2 + 2×4 + tornillos 3-1/2\" y kit",
-      qtyRu: "1 доска 1×14 + 2×2 + 2×4 + саморезы 3-1/2\" и набор",
+      en: "3-sided ceiling box 1×14 pine, four 2×2 corner cleats, 12\" 2×4 attic blocks & finish kit",
+      es: "Pino 1×14 para caja de 3 lados, 4 tacos 2×2 en esquinas, bloques 2×4 de 12\" y acabado",
+      ru: "Доска сосны 1×14 для П-образного короба, 4 угловых бруска 2×2, блоки 2×4 (12\") и отделка",
+      specEn: "1×14 × 6-ft primed pine + 2×2 × 4-ft (four 1-1/2\" tall × 1-3/4\" long cleats) + 2×4 × 8-ft (two 12\" side blocks) + #10 × 3-1/2\" screws (toe-screws & plaster up to 1\") + #10 × 4\" screws (plaster 1\"–1-1/2\") + galv. 16-ga × 1-3/4\" & 18-ga × 1-1/2\" nails + spackle, 1 qt primer, caulk & 100% silicone",
+      specEs: "Pino 1×14 × 6 pies + 2×2 × 4 pies + 2×4 × 8 pies (dos bloques de 12\") + tornillos #10 × 3-1/2\" (ático y yeso hasta 1\") + #10 × 4\" (yeso 1\"–1-1/2\") + clavos galv. cal. 16 y 18 + resanador, 1 cuarto primer, acrílico y silicón 100%",
+      specRu: "Грунтованная сосна 1×14 × 6 футов + 2×2 × 4 фута + 2×4 × 8 футов (два блока 12\") + саморезы #10 × 3-1/2\" (до 1\" штукатурки) + #10 × 4\" (1\"–1-1/2\" штукатурки) + оцинк. гвозди 16-ga и 18-ga + шпаклёвка, грунт, акрил и 100% силикон",
+      qtyEn: "1 board 1×14 + 2×2 + 2×4 + 1 box 3-1/2\" + 1 pack 4\" screws & finish kit",
+      qtyEs: "1 tabla 1×14 + 2×2 + 2×4 + caja 3-1/2\" + paquete 4\" y kit",
+      qtyRu: "1 доска 1×14 + 2×2 + 2×4 + саморезы 3-1/2\" и 4\" и набор",
       steps: [3, 5]
     }
   ];
@@ -159,9 +164,9 @@
       en: "6-1/2\" hole saw or reciprocating saw + long 1/8\" locator bit",
       es: "Sierra cortacírculos de 6-1/2\" o sierra sable + broca guía larga 1/8\"",
       ru: "Коронка 6-1/2\" или сабельная пила + длинное направляющее сверло 1/8\"",
-      useEn: "Drills small locator hole from attic and cuts clean 6-1/2\" opening between rafters",
-      useEs: "Perfora guía desde el ático y corta abertura limpia de 6-1/2\" entre vigas",
-      useRu: "Контрольное сверление с чердака и чистый вырез 6-1/2\" строго между стропилами"
+      useEn: "Drills small locator hole from attic after holds clear and cuts 6-1/2\" opening between rafters",
+      useEs: "Perfora guía desde el ático tras liberar esperas y corta abertura limpia de 6-1/2\" entre vigas",
+      useRu: "Контрольное сверление с чердака после проверок и чистый вырез 6-1/2\" между стропилами"
     },
     {
       en: "Roofing trowel, cleaner, utility knife, rain plug & roofer gear",
@@ -175,25 +180,25 @@
       en: "Aviation tin snips (left/right) & 5-blade pipe crimper",
       es: "Tijeras de aviación para lámina y engargoladora de 5 hojas",
       ru: "Рычажные ножницы по металлу (левые/правые) и 5-лезвийный гофратор",
-      useEn: "Pre-cuts top 5-ft 26-gauge pipe stick before lowering and trims square to cone + 4\"",
-      useEs: "Recorta el tercer tramo calibre 26 antes de bajarlo y ajusta a cono + 4\"",
-      useRu: "Предварительная подрезка верхней секции 26-gauge до опускания и точный срез на конус + 4\""
+      useEn: "Pre-cuts top 5-ft 26-gauge pipe section before lowering and trims square 4\" above cone",
+      useEs: "Recorta el tramo superior calibre 26 antes de bajarlo y ajusta 4\" arriba del cono",
+      useRu: "Предварительная подрезка верхней секции 26-gauge до опускания и точный срез 4\" выше конуса"
     },
     {
       en: "Impact driver / drill with 1/4\" hex, carbide/diamond tile bit (hammer off), 1/8\" pilot & #2 bits",
       es: "Atornillador / taladro con punta 1/4\", broca carburo/diamante (sin percusión), guía 1/8\" y puntas #2",
       ru: "Шуруповёрт / дрель с насадкой 1/4\", сверлом по плитке (без удара), сверлом 1/8\" и битами #2",
-      useEn: "Drills upper bracket on tile (hammer off); pre-drives 1/8\" cleat pilots and drives 1/2\", 1-1/2\", and 3-1/2\" screws",
-      useEs: "Perfora soporte superior sin golpe; guía de 1/8\" en tacos y atornilla pijas 1/2\", 1-1/2\" y 3-1/2\"",
-      useRu: "Сверление плитки без удара под верхний кронштейн, пилотные отверстия 1/8\" и крепёж саморезами 1/2\", 1-1/2\" и 3-1/2\""
+      useEn: "Drills upper bracket on tile (hammer off); pre-drills 2×2 cleats and drives 1/2\", 1-1/2\", 2-1/2\", 3-1/2\" & 4\" screws",
+      useEs: "Perfora soporte superior sin golpe; guía de 1/8\" en tacos y atornilla pijas 1/2\" a 4\"",
+      useRu: "Сверление плитки без удара, пилотные отверстия 1/8\" и крепёж саморезами от 1/2\" до 4\""
     },
     {
       en: "Foil-tape squeegee, 2\" mastic brush & 10-oz caulk gun",
       es: "Espátula para cinta aluminio, brocha de 2\" y pistola de calafateo",
       ru: "Шпатель для фольгированной ленты, кисть 2\" для мастики и пистолет для герметика",
-      useEn: "Burnishes UL 181 tape, coats mastic, and guns roof/fireblock/caulk/silicone",
-      useEs: "Asienta cinta UL 181, aplica mástique y sella azotea, plafón y azulejo",
-      useRu: "Прикатка ленты UL 181, нанесение мастики и герметизация крыши, потолка и плитки"
+      useEn: "Burnishes metal foil duct tape, coats mastic, and guns roof/fireblock/caulk/silicone",
+      useEs: "Asienta cinta de aluminio, aplica mástique y sella azotea, plafón y azulejo",
+      useRu: "Прикатка алюминиевой ленты, нанесение мастики и герметизация крыши, потолка и плитки"
     },
     {
       en: "Miter/table saw, 16-ga finish & 18-ga brad nailers, sanding sponge & brush",
@@ -234,7 +239,7 @@
 
   function bi(en, es, ru) {
     if (state.huddle) {
-      return esc(en) + '<div style="margin-top:4px;padding-top:4px;border-top:1px dashed rgba(100,116,139,0.28);color:#0f766e;font-size:0.93em;"><strong>ES:</strong> ' + esc(es || en) + '</div>';
+      return esc(en) + '<div class="u4h-accent-fg" style="margin-top:4px;padding-top:4px;border-top:1px dashed rgba(100,116,139,0.28);font-size:0.93em;"><strong>ES:</strong> ' + esc(es || en) + '</div>';
     }
     return esc(t(en, es, ru));
   }
@@ -263,7 +268,9 @@
         rafterClear: state.rafterClear,
         coneHeightIn: state.coneHeightIn,
         coverTopAffIn: state.coverTopAffIn,
-        checked: state.checked
+        plasterOver1In: state.plasterOver1In,
+        checked: state.checked,
+        suppliesChecked: state.suppliesChecked
       }));
     } catch (_) {}
   }
@@ -279,8 +286,10 @@
         if (p.membrane === "sbs" || p.membrane === "bur" || p.membrane === "tpo") state.membrane = p.membrane;
         if (typeof p.rafterClear === "boolean") state.rafterClear = p.rafterClear;
         if (typeof p.coneHeightIn === "number" && p.coneHeightIn >= 8 && p.coneHeightIn <= 12) state.coneHeightIn = p.coneHeightIn;
-        if (typeof p.coverTopAffIn === "number" && p.coverTopAffIn >= 110 && p.coverTopAffIn <= 117) state.coverTopAffIn = p.coverTopAffIn;
+        if (typeof p.coverTopAffIn === "number" && p.coverTopAffIn >= 111 && p.coverTopAffIn <= 117) state.coverTopAffIn = p.coverTopAffIn;
+        if (typeof p.plasterOver1In === "boolean") state.plasterOver1In = p.plasterOver1In;
         if (p.checked && typeof p.checked === "object") state.checked = p.checked;
+        if (p.suppliesChecked && typeof p.suppliesChecked === "object") state.suppliesChecked = p.suppliesChecked;
       }
     } catch (_) {}
   }
@@ -297,40 +306,40 @@
   function getMembraneSpec() {
     if (state.membrane === "bur") {
       return {
-        labelEn: "Built-Up Tar & Gravel",
-        labelEs: "Asfalto Multicapa y Grava",
-        labelRu: "Многослойный битум с гравием",
-        flashEn: "Spud gravel clean; embed 8\"–12\" tall cone flange in compatible mastic and reinforcing fabric plies.",
-        flashEs: "Retira grava hasta capas lisas; asienta la brida del cono de 8\"–12\" con mástique y malla de refuerzo.",
-        flashRu: "Очистите гравий до гладкого слоя; утопите фланец конуса 8\"–12\" в совместимую мастику с армирующей тканью."
+        labelEn: "Tar & Gravel",
+        labelEs: "Asfalto y Grava",
+        labelRu: "Битум с гравием",
+        flashEn: "Roofer scrapes gravel to smooth plies and beds the 8\"–12\" tall cone flange in compatible mastic and fabric.",
+        flashEs: "El techador retira grava hasta capas lisas y asienta la brida del cono de 8\"–12\" con mástique y malla.",
+        flashRu: "Очистите гравий до гладкого слоя; утопите фланец конуса 8\"–12\" в совместимую мастику с тканью."
       };
     }
     if (state.membrane === "tpo") {
       return {
-        labelEn: "Single-Ply TPO / PVC / EPDM",
-        labelEs: "Membrana TPO / PVC / EPDM",
-        labelRu: "Однослойная мембрана TPO / PVC / EPDM",
-        flashEn: "Use heat-welded coated metal tall-cone flange or listed 8\"–12\" EPDM pipe-boot curb system.",
-        flashEs: "Usa brida metálica recubierta termosoldada o bota con brocal elevado de 8\"–12\" compatible.",
-        flashRu: "Используйте свариваемый фланец с покрытием или сертифицированную проходку 8\"–12\" под мембрану."
+        labelEn: "Smooth Single-Ply",
+        labelEs: "Membrana Lisa",
+        labelRu: "Гладкая мембрана",
+        flashEn: "Use a matching heat-welded coated metal tall-cone flange or listed 8\"–12\" rubber boot curb (never asphalt cement).",
+        flashEs: "Usa brida metálica recubierta termosoldada o bota elevada de 8\"–12\" compatible (nunca cemento asfáltico).",
+        flashRu: "Используйте свариваемый фланец или сертифицированную проходку 8\"–12\" под мембрану (без битума)."
       };
     }
     return {
-      labelEn: "Modified Bitumen (SBS)",
-      labelEs: "Bitumen Modificado (SBS)",
-      labelRu: "Модифицированный битум (SBS)",
-      flashEn: "Prime membrane and bond 8\"–12\" tall-cone metal jack with torch or self-adhered SBS target ply.",
-      flashEs: "Imprima la superficie y sella el cono metálico de 8\"–12\" con parche SBS adherido o termofusionado.",
-      flashRu: "Загрунтуйте мембрану и герметично вклейте металлический конус 8\"–12\" с заплатой SBS."
+      labelEn: "Granule Roll (SBS)",
+      labelEs: "Rollo Granulado (SBS)",
+      labelRu: "Рулонный битум (SBS)",
+      flashEn: "Use cold-applied SBS adhesive or self-adhered plies on the 8\"–12\" cone (roofer fire-watch if torched).",
+      flashEs: "Prefiere adhesivo SBS en frío o parche autoadherible en el cono de 8\"–12\" (vigilancia contra fuego si se usa soplete).",
+      flashRu: "Предпочтительно холодный клей SBS или самоклеящаяся заплата для конуса 8\"–12\"."
     };
   }
 
-  /* ── 5 PROGRAMMATIC STEP SVGS (Equal-scale elevations / top-down 1:6 / schematic roof details) ── */
+  /* ── 5 PHONE-NATIVE 360-UNIT PROGRAMMATIC SVGS (>=10.6px text on 390px phone) ── */
 
   function buildStep1PlumbSvg() {
-    var k = 3.2, ox = 56, oy = 32;
+    var k = 2.0, ox = 18, oy = 32;
     var W = 66.25, H = 121.5;
-    var svgW = 626, svgH = Math.round(oy + H * k + 40);
+    var svgW = 360, svgH = 314;
     function X(inS) { return (ox + inS * k).toFixed(1); }
     function Y(aff) { return (oy + (H - aff) * k).toFixed(1); }
 
@@ -341,55 +350,61 @@
       ? t("subfloor +3/4\"", "subpiso +3/4\"", "черн. пол +3/4\"")
       : t("finished floor", "piso terminado", "чист. пол");
 
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 West Range Wall Hood Hang, Circuit 7 Whip and 6-Inch Plumb Check">' +
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 West Range Wall Hood Hang, Electrical Whip and 6-Inch Plumb Check">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="16" y="20" font-size="11.4" font-weight="800" fill="#0f172a">' + esc(t("STEP 1 · FACING WEST: HANG HOOD, LAND WHIP FIRST & PLUMB 6\" HOLE (EQUAL SCALE)", "PASO 1 · MIRANDO AL OESTE: COLGAR CAMPANA, CONECTAR CABLE Y PLOMADA (ESCALA IGUAL)", "ШАГ 1 · ВИД НА ЗАПАД: ВЫТЯЖКА, КАБЕЛЬ И ОТВЕС 6\" (РАВНЫЙ МАСШТАБ)")) + '</text>' +
-      '<rect x="' + ox + '" y="' + oy + '" width="' + (W * k).toFixed(1) + '" height="' + (H * k).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>' +
-      '<line x1="' + (ox - 12) + '" y1="' + Y(121.5) + '" x2="' + (ox + W * k + 12).toFixed(1) + '" y2="' + Y(121.5) + '" stroke="#0f172a" stroke-width="3"/>' +
-      '<rect x="' + X(30) + '" y="' + (Number(Y(121.5)) - 5).toFixed(1) + '" width="' + (6 * k).toFixed(1) + '" height="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>' +
-      '<line x1="' + X(33) + '" y1="' + Y(121.5) + '" x2="' + X(33) + '" y2="' + Y(collarAff) + '" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="6 4"/>' +
-      '<circle cx="' + X(33) + '" cy="' + (Number(Y(collarAff)) - 6).toFixed(1) + '" r="4.5" fill="#0f766e"/>' +
-      '<rect x="' + X(34.25) + '" y="' + Y(state.hd1BoxBottomIn + 3) + '" width="' + (2 * k).toFixed(1) + '" height="' + (3 * k).toFixed(1) + '" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>' +
-      '<line x1="' + X(35.25) + '" y1="' + Y(state.hd1BoxBottomIn) + '" x2="' + X(35.25) + '" y2="' + Y(collarAff) + '" stroke="#15803d" stroke-width="2.4"/>' +
-      '<polygon points="' + X(18.06) + ',' + Y(state.hoodAffIn) + ' ' + X(47.94) + ',' + Y(state.hoodAffIn) + ' ' + X(37.31) + ',' + Y(collarAff) + ' ' + X(28.69) + ',' + Y(collarAff) + '" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>' +
-      '<rect x="' + X(0) + '" y="' + Y(36) + '" width="' + (18 * k).toFixed(1) + '" height="' + (36 * k).toFixed(1) + '" fill="#e2e8f0" stroke="#475569" stroke-width="1.3"/>' +
-      '<rect x="' + X(18) + '" y="' + Y(36) + '" width="' + (30 * k).toFixed(1) + '" height="' + (36 * k).toFixed(1) + '" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.6"/>' +
-      '<text x="' + X(33) + '" y="' + Y(19) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e3a8a">Viking 30"</text>' +
-      '<rect x="' + X(48) + '" y="' + Y(36) + '" width="' + (18 * k).toFixed(1) + '" height="' + (36 * k).toFixed(1) + '" fill="#e2e8f0" stroke="#475569" stroke-width="1.3"/>' +
-      '<line x1="' + (ox - 12) + '" y1="' + Y(0) + '" x2="' + (ox + W * k + 12).toFixed(1) + '" y2="' + Y(0) + '" stroke="#0f172a" stroke-width="2.6"/>' +
-      '<text x="292" y="54" font-size="11" font-weight="800" fill="#b45309">' + esc(t("Existing 6\" ceiling hole at ", "Hoyo existente 6\" en plafón a ", "Отверстие 6\" в потолке ")) + esc(tapeMark(121.5)) + '</text>' +
-      '<text x="292" y="70" font-size="10.2" fill="#334155">' + esc(t("Hang bob DOWN to collar; laser/bob UP in attic", "Plomada ABAJO al cuello; láser/plomada en ático", "Отвес ВНИЗ к патрубку; лазер/отвес на чердаке")) + '</text>' +
-      '<text x="292" y="122" font-size="10.8" font-weight="800" fill="#15803d">' + esc(t("Roughed-in 1-gang HD-1 (35-1/4\" plan — measure)", "Caja 1-gang HD-1 instalada (35-1/4\" plan — medir)", "Коробка 1-gang HD-1 (план 35-1/4\" — замерить)")) + '</text>' +
-      '<text x="292" y="138" font-size="10.2" font-weight="700" fill="#b91c1c">' + esc(t("Plate bottom " + tapeMark(plateBottom) + " · land 90° whip BEFORE pipe", "Tapa inferior " + tapeMark(plateBottom) + " · látigo 90° ANTES del tubo", "Низ крышки " + tapeMark(plateBottom) + " · кабель 90° ДО трубы")) + '</text>' +
-      '<text x="292" y="190" font-size="11" font-weight="800" fill="#0f172a">' + esc(t("Hood bottom: ", "Base campana: ", "Низ вытяжки: ")) + esc(tapeMark(state.hoodAffIn)) + ' (' + esc(datumWord) + ')</text>' +
-      '<text x="292" y="206" font-size="10.2" font-weight="700" fill="' + (whipOk ? "#15803d" : "#dc2626") + '">' + esc(whipOk ? t("PASS: clears Viking 30\"–36\" & plate bottom − 12\"", "PASA: cumple Viking 30\"–36\" y tapa − 12\"", "НОРМА: проходит по высоте и крышке − 12\"") : t("TOO HIGH: less than 12\" below plate — lower hood", "MUY ALTA: menos de 12\" bajo tapa — baja campana", "СЛИШКОМ ВЫСОКО: менее 12\" до крышки")) + '</text>' +
-      '<text x="292" y="222" font-size="10.2" fill="#334155">' + esc(t("6\" hood top collar sits at ", "Cuello superior 6\" queda a ", "Патрубок 6\" на высоте ")) + esc(tapeMark(collarAff)) + '</text>' +
-      '<text x="' + X(0) + '" y="' + (svgH - 18) + '" font-size="9.8" font-weight="700" fill="#0f766e">' + esc(t("0\" South", "0\" Sur", "0\" Юг")) + '</text>' +
-      '<text x="' + X(33) + '" y="' + (svgH - 6) + '" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">' + esc(t("33\" Centerline", "33\" Centro", "33\" Ось")) + '</text>' +
-      '<text x="' + X(66.25) + '" y="' + (svgH - 18) + '" text-anchor="end" font-size="9.8" font-weight="700" fill="#0f766e">' + esc(t("66-1/4\" North", "66-1/4\" Norte", "66-1/4\" Север")) + '</text>' +
+      '<text x="12" y="19" font-size="11.6" font-weight="800" fill="#0f172a">' + esc(t("Step 1 · Facing West (Equal X/Y Scale)", "Paso 1 · Mirando al Oeste (Escala Igual)", "Шаг 1 · Вид на запад (Равный масштаб)")) + '</text>' +
+      '<rect x="' + ox + '" y="' + oy + '" width="' + (W * k).toFixed(1) + '" height="' + (H * k).toFixed(1) + '" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>' +
+      '<line x1="10" y1="' + Y(121.5) + '" x2="158" y2="' + Y(121.5) + '" stroke="#0f172a" stroke-width="2.6"/>' +
+      '<rect x="' + X(30) + '" y="' + (Number(Y(121.5)) - 4).toFixed(1) + '" width="' + (6 * k).toFixed(1) + '" height="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>' +
+      '<line x1="' + X(33) + '" y1="' + Y(121.5) + '" x2="' + X(33) + '" y2="' + Y(collarAff) + '" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 3"/>' +
+      '<circle cx="' + X(33) + '" cy="' + (Number(Y(collarAff)) - 5).toFixed(1) + '" r="3.8" fill="#0f766e"/>' +
+      '<rect x="' + X(34.25) + '" y="' + Y(state.hd1BoxBottomIn + 3) + '" width="' + (2 * k).toFixed(1) + '" height="' + (3 * k).toFixed(1) + '" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>' +
+      '<line x1="' + X(35.25) + '" y1="' + Y(state.hd1BoxBottomIn) + '" x2="' + X(35.25) + '" y2="' + Y(collarAff) + '" stroke="#15803d" stroke-width="2.2"/>' +
+      '<polygon points="' + X(18.06) + ',' + Y(state.hoodAffIn) + ' ' + X(47.94) + ',' + Y(state.hoodAffIn) + ' ' + X(37.31) + ',' + Y(collarAff) + ' ' + X(28.69) + ',' + Y(collarAff) + '" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8"/>' +
+      '<rect x="' + X(0) + '" y="' + Y(36) + '" width="' + (18 * k).toFixed(1) + '" height="' + (36 * k).toFixed(1) + '" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>' +
+      '<rect x="' + X(18) + '" y="' + Y(36) + '" width="' + (30 * k).toFixed(1) + '" height="' + (36 * k).toFixed(1) + '" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>' +
+      '<text x="' + X(33) + '" y="' + Y(16) + '" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1e3a8a">Range</text>' +
+      '<rect x="' + X(48) + '" y="' + Y(36) + '" width="' + (18 * k).toFixed(1) + '" height="' + (36 * k).toFixed(1) + '" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>' +
+      '<line x1="10" y1="' + Y(0) + '" x2="158" y2="' + Y(0) + '" stroke="#0f172a" stroke-width="2.4"/>' +
+      '<text x="' + X(0) + '" y="294" font-size="11.2" font-weight="700" fill="#0f766e">' + esc(t("0\" S", "0\" S", "0\" Ю")) + '</text>' +
+      '<text x="' + X(33) + '" y="307" text-anchor="middle" font-size="11.4" font-weight="800" fill="#0f172a">' + esc(t("33\" center", "33\" centro", "33\" центр")) + '</text>' +
+      '<text x="' + X(66.25) + '" y="294" text-anchor="end" font-size="11.2" font-weight="700" fill="#0f766e">' + esc(t("66-1/4\" N", "66-1/4\" N", "66-1/4\" С")) + '</text>' +
+
+      '<text x="166" y="48" font-size="11.8" font-weight="800" fill="#b45309">' + esc(t("6\" ceiling hole: ", "Hoyo 6\" plafón: ", "Отверстие 6\": ")) + esc(tapeMark(121.5)) + '</text>' +
+      '<text x="166" y="65" font-size="11.4" fill="#334155">' + esc(t("Plumb down, then up in attic", "Plomada abajo y en el ático", "Отвес вниз, затем на чердаке")) + '</text>' +
+
+      '<text x="166" y="102" font-size="11.8" font-weight="800" fill="#15803d">' + esc(t("Hood electrical box", "Caja eléctrica campana", "Коробка питания")) + '</text>' +
+      '<text x="166" y="119" font-size="11.4" fill="#334155">' + esc(t("35-1/4\" plan — measure", "35-1/4\" plan — medir", "План 35-1/4\" — замерить")) + '</text>' +
+      '<text x="166" y="136" font-size="11.4" font-weight="700" fill="#b91c1c">' + esc(t("Plate bottom: ", "Borde tapa: ", "Низ крышки: ")) + esc(tapeMark(plateBottom)) + '</text>' +
+      '<text x="166" y="153" font-size="11.4" font-weight="700" fill="#b91c1c">' + esc(t("Wire 90° whip BEFORE pipe", "Conecta cable ANTES del tubo", "Кабель 90° ДО трубы")) + '</text>' +
+
+      '<text x="166" y="192" font-size="11.8" font-weight="800" fill="#0f172a">' + esc(t("Hood bottom: ", "Base campana: ", "Низ вытяжки: ")) + esc(tapeMark(state.hoodAffIn)) + '</text>' +
+      '<text x="166" y="209" font-size="11.3" fill="#475569">(' + esc(datumWord) + ')</text>' +
+      '<text x="166" y="229" font-size="11.4" font-weight="800" fill="' + (whipOk ? "#15803d" : "#dc2626") + '">' + esc(whipOk ? t("PASS: at least 12\" below plate", "PASA: al menos 12\" bajo tapa", "НОРМА: от 12\" ниже крышки") : t("TOO HIGH: under 12\" below plate", "MUY ALTA: menos de 12\" a tapa", "ВЫСОКО: менее 12\" до крышки")) + '</text>' +
+      '<text x="166" y="248" font-size="11.4" fill="#334155">' + esc(t("6\" hood collar: ", "Cuello 6\": ", "Патрубок 6\": ")) + esc(tapeMark(collarAff)) + '</text>' +
     '</svg></div>';
   }
 
   function buildStep2RoofCutSvg() {
     var mem = getMembraneSpec();
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 560 228" role="img" aria-label="Step 2 Flat-Roof Clearances, Membrane Match and 6-1/2 Inch Cut Between Rafters">' +
-      '<rect x="0" y="0" width="560" height="228" fill="#f8fafc" rx="8"/>' +
-      '<text x="16" y="22" font-size="11.4" font-weight="800" fill="#0f172a">' + esc(t("STEP 2 · FLAT-ROOF SETBACKS, MEMBRANE MATCH & 6-1/2\" CUT (SCHEMATIC)", "PASO 2 · RETIROS EN AZOTEA, MEMBRANA Y CORTE REDONDO 6-1/2\" (ESQUEMA)", "ШАГ 2 · ОТСТУПЫ НА КРЫШЕ, МЕМБРАНА И ВЫРЕЗ 6-1/2\" (СХЕМА)")) + '</text>' +
-      '<rect x="34" y="84" width="236" height="9" fill="#334155"/>' +
-      '<rect x="34" y="93" width="236" height="12" fill="#e2e8f0" stroke="#64748b"/>' +
-      '<rect x="60" y="105" width="24" height="68" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>' +
-      '<rect x="220" y="105" width="24" height="68" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>' +
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 360 256" role="img" aria-label="Step 2 Clear Holds, Roof Clearances, Membrane Match and 6-1/2 Inch Cut">' +
+      '<rect x="0" y="0" width="360" height="256" fill="#f8fafc" rx="8"/>' +
+      '<text x="12" y="20" font-size="11.6" font-weight="800" fill="#0f172a">' + esc(t("Step 2 · Flat-Roof Checks & 6-1/2\" Cut", "Paso 2 · Revisión de Azotea y Corte 6-1/2\"", "Шаг 2 · Проверки крыши и вырез 6-1/2\"")) + '</text>' +
+      '<rect x="28" y="48" width="304" height="8" fill="#334155"/>' +
+      '<rect x="28" y="56" width="304" height="10" fill="#e2e8f0" stroke="#64748b"/>' +
+      '<rect x="58" y="66" width="24" height="48" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>' +
+      '<rect x="278" y="66" width="24" height="48" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>' +
       (state.rafterClear
-        ? '<rect x="130" y="82" width="44" height="25" fill="#dcfce7" stroke="#15803d" stroke-width="2" stroke-dasharray="5 3"/>'
-        : '<rect x="140" y="105" width="24" height="68" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>') +
-      '<line x1="152" y1="44" x2="152" y2="196" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="6 4"/>' +
-      '<text x="152" y="214" text-anchor="middle" font-size="10.4" font-weight="800" fill="#0f766e">' + esc(t("Plumb mark across 66\" attic", "Marca de plomada en ático de 66\"", "Линия отвеса через чердак 66\"")) + '</text>' +
-      '<text x="290" y="56" font-size="10.8" font-weight="800" fill="#0f172a">' + esc(t("Selected Roof: ", "Azotea elegida: ", "Кровля: ")) + esc(t(mem.labelEn, mem.labelEs, mem.labelRu)) + '</text>' +
-      '<text x="290" y="76" font-size="10.2" fill="#334155">' + esc(t("Keep 3 ft from lot lines & windows", "Mantén 3 pies a linderos y ventanas", "Минимум 3 фута от границ и окон")) + '</text>' +
-      '<text x="290" y="94" font-size="10.2" fill="#334155">' + esc(t("Keep 10 ft from mechanical air intakes", "Mantén 10 pies a tomas de aire exterior", "Минимум 10 футов от притока воздуха")) + '</text>' +
-      '<text x="290" y="122" font-size="10.6" font-weight="800" fill="' + (state.rafterClear ? "#15803d" : "#dc2626") + '">' + esc(state.rafterClear ? t("Rafter Bay Clear: Cut 6-1/2\" hole", "Claro libre entre vigas: Corta hoyo 6-1/2\"", "Пролёт свободен: вырез 6-1/2\"") : t("STOP: Rafter on plumb — ask owner first", "ALTO: Viga en plomada — consulta a dueña", "СТОП: Балка на линии отвеса")) + '</text>' +
-      '<text x="290" y="144" font-size="10.1" fill="#92400e">' + esc(t("Do NOT mount cap yet — pipe goes up first", "NO pongas el gorro aún — el tubo sube primero", "Колпак пока не ставить — сначала труба")) + '</text>' +
-      '<text x="290" y="164" font-size="10.1" fill="#475569">' + esc(t("Old south-chase duct stays disconnected", "Ducto viejo del sur queda desconectado", "Старый южный канал не подключать")) + '</text>' +
+        ? '<rect x="156" y="46" width="48" height="22" fill="#dcfce7" stroke="#15803d" stroke-width="2" stroke-dasharray="5 3"/>'
+        : '<rect x="168" y="66" width="24" height="48" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>') +
+      '<line x1="180" y1="30" x2="180" y2="124" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="5 3"/>' +
+      '<text x="180" y="140" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f766e">' + esc(t("Plumb mark from 66\" attic", "Marca de plomada desde ático 66\"", "Линия отвеса из чердака 66\"")) + '</text>' +
+
+      '<text x="16" y="166" font-size="11.6" font-weight="800" fill="#b45309">' + esc(t("1. Clear holds & dry weather BEFORE 1/8\" drill", "1. Libera esperas y clima seco ANTES de broca 1/8\"", "1. Разрешение и сухая погода ДО сверла 1/8\"")) + '</text>' +
+      '<text x="16" y="186" font-size="11.6" font-weight="800" fill="#0f172a">' + esc(t("2. Roof surface: ", "2. Superficie: ", "2. Покрытие: ")) + esc(t(mem.labelEn, mem.labelEs, mem.labelRu)) + '</text>' +
+      '<text x="16" y="206" font-size="11.5" fill="#334155">' + esc(t("3. Keep 3 ft from lot/windows, 10 ft air intakes", "3. A 3 pies de linderos/ventanas y 10 pies de tomas", "3. Отступ 3 фута от окон/границ, 10 футов от притока")) + '</text>' +
+      '<text x="16" y="226" font-size="11.6" font-weight="800" fill="' + (state.rafterClear ? "#15803d" : "#dc2626") + '">' + esc(state.rafterClear ? t("4. Bay clear: cut 6-1/2\" hole (pipe rises next)", "4. Claro libre: corta 6-1/2\" (tubo sube después)", "4. Пролёт чист: вырез 6-1/2\" (сначала труба)") : t("STOP: Rafter on mark — ask owner before cutting", "ALTO: Viga en marca — consulta a dueña antes", "СТОП: Балка на отметке — спросите владельца")) + '</text>' +
+      '<text x="16" y="245" font-size="11.3" fill="#475569">' + esc(t("Leave old south-chase former kitchen duct alone", "Deja desconectado el ducto viejo del sur", "Старый южный канал оставить отключённым")) + '</text>' +
     '</svg></div>';
   }
 
@@ -402,147 +417,256 @@
     var inRem = fmtIn(totalIn - ftWhole * 12).replace('"', " in");
     var totalFtIn = ftWhole + " ft " + inRem;
     var preCutEst = fmtIn(10.25 + 1.5 + trimAboveRoof);
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 604 242" role="img" aria-label="Step 3 Straight 6-Inch 26-Gauge Pipe One Section at a Time Plus Two Side 2x4 Attic Blocks">' +
-      '<rect x="0" y="0" width="604" height="242" fill="#f8fafc" rx="8"/>' +
-      '<text x="16" y="22" font-size="11.3" font-weight="800" fill="#0f172a">' + esc(t("STEP 3 · PIPE 1 STICK AT A TIME + SIDE 2×4 BLOCKS & PRE-CUT TOP", "PASO 3 · TUBO 1 TRAMO A LA VEZ + BLOQUES LATERALES 2×4 Y RECORTE", "ШАГ 3 · ТРУБА ПО СЕКЦИЯМ + БОКОВЫЕ БЛОКИ 2×4 И ПОДРЕЗКА")) + '</text>' +
-      '<line x1="34" y1="62" x2="254" y2="62" stroke="#0f172a" stroke-width="2.6"/>' +
-      '<text x="38" y="53" font-size="10.4" font-weight="700" fill="#0f172a">' + esc(t("Flat roof deck", "Cubierta de azotea", "Плоская крыша")) + '</text>' +
-      '<line x1="34" y1="168" x2="254" y2="168" stroke="#0f172a" stroke-width="2.2"/>' +
-      '<text x="40" y="114" font-size="10.8" font-weight="800" fill="#0f766e">' + esc(t("66\" Clear Attic", "Ático libre 66\"", "Чердак 66\"")) + '</text>' +
-      '<text x="40" y="130" font-size="10.1" fill="#475569">(5 ft 6 in)</text>' +
-      '<rect x="134" y="158" width="26" height="10" fill="#fde68a" stroke="#92400e" stroke-width="1.4"/>' +
-      '<rect x="208" y="158" width="26" height="10" fill="#fde68a" stroke="#92400e" stroke-width="1.4"/>' +
-      '<rect x="166" y="32" width="36" height="186" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.2"/>' +
-      '<line x1="162" y1="92" x2="206" y2="92" stroke="#b45309" stroke-width="2.6"/>' +
-      '<line x1="162" y1="152" x2="206" y2="152" stroke="#b45309" stroke-width="2.6"/>' +
-      '<line x1="134" y1="76" x2="234" y2="76" stroke="#15803d" stroke-width="2.8"/>' +
-      '<line x1="134" y1="144" x2="234" y2="144" stroke="#15803d" stroke-width="2.8"/>' +
-      '<text x="268" y="48" font-size="10.4" font-weight="800" fill="#0f766e">' + esc(t("Pre-cut Stick 3 (~" + preCutEst + "): " + trimAboveRoof + "\" above roof", "Pre-corta Tramo 3 (~" + preCutEst + "): " + trimAboveRoof + "\" sobre techo", "Подрежьте секцию 3 (~" + preCutEst + "): " + trimAboveRoof + "\" над крышей")) + '</text>' +
-      '<text x="268" y="76" font-size="10.3" font-weight="800" fill="#b45309">' + esc(t("Crimped male ends point DOWN to hood", "Extremos corrugados apuntan ABAJO", "Гофрированный конец направлен ВНИЗ")) + '</text>' +
-      '<text x="268" y="94" font-size="10.1" fill="#334155">' + esc(t("Three #8 × 1/2\" screws + UL 181 tape & mastic", "Tres pijas #8 × 1/2\" + cinta UL 181 y mástique", "3 самореза 1/2\" + лента UL 181 и мастика")) + '</text>' +
-      '<text x="268" y="122" font-size="10.3" font-weight="800" fill="#92400e">' + esc(t("Side 2×4 blocks clear S & N of hole (#10 × 3-1/2\")", "Bloques 2×4 al sur y norte del hoyo (#10 × 3-1/2\")", "Боковые блоки 2×4 сбоку от отверстия (#10 × 3-1/2\")")) + '</text>' +
-      '<text x="268" y="144" font-size="10.2" font-weight="700" fill="#15803d">' + esc(t("1-1/2\" strap to joist/rafter sides (0 deck screws)", "Fleje 1-1/2\" al costado de vigas (0 al techo)", "Лента 1-1/2\" к боковинам балок (не в настил)")) + '</text>' +
-      '<text x="268" y="180" font-size="10.4" font-weight="800" fill="#0f172a">' + esc(t("Net straight pipe: ", "Tramo recto neto: ", "Чистая длина: ")) + esc(fmtIn(totalIn)) + ' (' + esc(totalFtIn) + ')</text>' +
-      '<text x="268" y="198" font-size="10.1" fill="#0f766e">' + esc(t("Buy 3 sticks of 5 ft (42 of 100 eq. ft, 0 elbows)", "Compra 3 tramos de 5 pies (42 de 100 pies eq., 0 codos)", "Купить 3 трубы по 5 футов (без колен)")) + '</text>' +
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 360 274" role="img" aria-label="Step 3 Straight 6-Inch Pipe One Section at a Time Plus Two 12-Inch Side 2x4 Attic Blocks">' +
+      '<rect x="0" y="0" width="360" height="274" fill="#f8fafc" rx="8"/>' +
+      '<text x="12" y="20" font-size="11.6" font-weight="800" fill="#0f172a">' + esc(t("Step 3 · 3 Pipe Sections & 12\" Side 2×4 Blocks", "Paso 3 · 3 Tramos de Tubo y Bloques 2×4 de 12\"", "Шаг 3 · 3 секции трубы и боковые блоки 2×4 (12\")")) + '</text>' +
+      '<line x1="14" y1="62" x2="146" y2="62" stroke="#0f172a" stroke-width="2.4"/>' +
+      '<text x="16" y="53" font-size="11.2" font-weight="700" fill="#0f172a">' + esc(t("Roof deck", "Azotea", "Крыша")) + '</text>' +
+      '<line x1="14" y1="184" x2="146" y2="184" stroke="#0f172a" stroke-width="2.2"/>' +
+      '<text x="16" y="120" font-size="11.4" font-weight="800" fill="#0f766e">' + esc(t("66\" Attic", "Ático 66\"", "Чердак 66\"")) + '</text>' +
+      '<text x="16" y="136" font-size="11.0" fill="#475569">(5 ft 6 in)</text>' +
+      '<rect x="56" y="174" width="22" height="10" fill="#fde68a" stroke="#92400e" stroke-width="1.4"/>' +
+      '<rect x="114" y="174" width="22" height="10" fill="#fde68a" stroke="#92400e" stroke-width="1.4"/>' +
+      '<rect x="82" y="32" width="28" height="214" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>' +
+      '<line x1="79" y1="96" x2="113" y2="96" stroke="#b45309" stroke-width="2.4"/>' +
+      '<line x1="79" y1="164" x2="113" y2="164" stroke="#b45309" stroke-width="2.4"/>' +
+      '<line x1="60" y1="78" x2="132" y2="78" stroke="#15803d" stroke-width="2.6"/>' +
+      '<line x1="60" y1="152" x2="132" y2="152" stroke="#15803d" stroke-width="2.6"/>' +
+
+      '<text x="156" y="48" font-size="11.6" font-weight="800" fill="#0f766e">' + esc(t("Top section cut: ~" + preCutEst, "Corte superior: ~" + preCutEst, "Верхняя секция: ~" + preCutEst)) + '</text>' +
+      '<text x="156" y="65" font-size="11.3" fill="#334155">' + esc(t("Pipe top " + trimAboveRoof + "\" above roof deck", "Tubo sube " + trimAboveRoof + "\" sobre azotea", "Выступ " + trimAboveRoof + "\" над крышей")) + '</text>' +
+
+      '<text x="156" y="96" font-size="11.5" font-weight="800" fill="#b45309">' + esc(t("Seat bottom over 6\" collar", "Asienta tramo bajo en cuello", "Нижняя секция на патрубок")) + '</text>' +
+      '<text x="156" y="113" font-size="11.3" fill="#334155">' + esc(t("3 screws + foil tape & mastic", "3 pijas + cinta aluminio y mástique", "3 самореза + фольга и мастика")) + '</text>' +
+
+      '<text x="156" y="144" font-size="11.5" font-weight="800" fill="#92400e">' + esc(t("Two 12\" side 2×4 blocks", "Dos bloques 2×4 de 12\"", "Два боковых блока 2×4 (12\")")) + '</text>' +
+      '<text x="156" y="161" font-size="11.3" fill="#334155">' + esc(t("Toe-screw to joists (not lath)", "Atornilla de lado a vigas", "Косой шуруп в балки (не вниз)")) + '</text>' +
+      '<text x="156" y="182" font-size="11.3" font-weight="700" fill="#15803d">' + esc(t("Strap into rafter sides only", "Fleje solo al costado de vigas", "Лента только в бок стропил")) + '</text>' +
+
+      '<text x="156" y="216" font-size="11.6" font-weight="800" fill="#0f172a">' + esc(t("Total: ", "Total: ", "Всего: ")) + esc(fmtIn(totalIn)) + '</text>' +
+      '<text x="156" y="233" font-size="11.3" fill="#334155">(' + esc(totalFtIn) + ')</text>' +
+      '<text x="156" y="254" font-size="11.3" font-weight="700" fill="#0f766e">' + esc(t("3 five-ft sticks (42 of 100 ft)", "3 tramos de 5' (42 de 100 pies)", "3 секции по 5' (запас тяги)")) + '</text>' +
     '</svg></div>';
   }
 
   function buildStep4FlashingCapSvg() {
     var trimAboveRoof = state.coneHeightIn + 4;
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 584 232" role="img" aria-label="Step 4 Tall 8 to 12 Inch Flat-Roof Flashing Cone, Cone Plus 4 Inch Trim, Storm Collar and Gooseneck Cap">' +
-      '<rect x="0" y="0" width="584" height="232" fill="#f8fafc" rx="8"/>' +
-      '<text x="16" y="22" font-size="11.4" font-weight="800" fill="#0f172a">' + esc(t("STEP 4 · " + state.coneHeightIn + "\" CONE, TRIM PIPE TO " + trimAboveRoof + "\", STORM COLLAR & GOOSENECK CAP", "PASO 4 · CONO " + state.coneHeightIn + "\", RECORTAR TUBO A " + trimAboveRoof + "\", COLLARÍN Y GORRO 6\"", "ШАГ 4 · КОНУС " + state.coneHeightIn + "\", ПОДРЕЗКА ТРУБЫ " + trimAboveRoof + "\", ХОМУТ И ОГОЛОВОК 6\"")) + '</text>' +
-      '<rect x="132" y="64" width="38" height="148" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.1"/>' +
-      '<line x1="68" y1="152" x2="234" y2="152" stroke="#b45309" stroke-width="4"/>' +
-      '<polygon points="96,152 206,152 176,104 126,104" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>' +
-      '<polygon points="121,102 181,102 174,94 128,94" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>' +
-      '<path d="M 126 90 L 126 42 L 216 42 L 226 78 L 174 78" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>' +
-      '<line x1="180" y1="48" x2="196" y2="72" stroke="#b45309" stroke-width="2.4"/>' +
-      '<line x1="238" y1="78" x2="238" y2="152" stroke="#92400e" stroke-width="1.6"/>' +
-      '<line x1="233" y1="78" x2="243" y2="78" stroke="#92400e" stroke-width="1.6"/>' +
-      '<line x1="233" y1="152" x2="243" y2="152" stroke="#92400e" stroke-width="1.6"/>' +
-      '<text x="247" y="119" font-size="10.4" font-weight="800" fill="#92400e">12"–18"</text>' +
-      '<rect x="38" y="152" width="226" height="7" fill="#334155"/>' +
-      '<rect x="38" y="159" width="226" height="10" fill="#e2e8f0" stroke="#64748b"/>' +
-      '<text x="294" y="54" font-size="10.6" font-weight="800" fill="#0f172a">' + esc(t("3. Raised 6\" gooseneck damper cap", "3. Gorro metálico alto 6\" con compuerta", "3. Высокий металлический оголовок 6\"")) + '</text>' +
-      '<text x="294" y="71" font-size="10.1" fill="#334155">' + esc(t("12\"–18\" clear above flat roof + pest screen", "Descarga 12\"–18\" libre sobre azotea + malla", "Выброс 12\"–18\" над крышей + сетка")) + '</text>' +
-      '<text x="294" y="99" font-size="10.6" font-weight="800" fill="#92400e">' + esc(t("2. Trim pipe to " + trimAboveRoof + "\" (cone + 4\") & clamp storm collar", "2. Tubo a " + trimAboveRoof + "\" (cono + 4\") y collarín 1/4\" arriba", "2. Труба " + trimAboveRoof + "\" (конус + 4\") и штормовой хомут")) + '</text>' +
-      '<text x="294" y="129" font-size="10.6" font-weight="800" fill="#b45309">' + esc(t("1. Slide " + state.coneHeightIn + "\" tall cone over pipe & bond flange", "1. Desliza cono alto de " + state.coneHeightIn + "\" e integra la base", "1. Наденьте высокий конус " + state.coneHeightIn + "\" на трубу")) + '</text>' +
-      '<text x="294" y="147" font-size="10.1" fill="#334155">' + esc(t("Leaves full 4\" above cone for collar + cap throat", "Deja 4\" arriba del cono para collarín y gorro", "Запас 4\" над конусом под хомут и колпак")) + '</text>' +
-      '<text x="294" y="182" font-size="10.5" font-weight="800" fill="#15803d">' + esc(t("4. Dry-weather hose test + 3-speed fan check", "4. Prueba de agua en seco + 3 velocidades", "4. Пролив водой и проверка 3 скоростей")) + '</text>' +
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 360 264" role="img" aria-label="Step 4 Tall 8 to 12 Inch Flat-Roof Flashing Cone, Storm Collar and Gooseneck Cap">' +
+      '<rect x="0" y="0" width="360" height="264" fill="#f8fafc" rx="8"/>' +
+      '<text x="12" y="20" font-size="11.6" font-weight="800" fill="#0f172a">' + esc(t("Step 4 · " + state.coneHeightIn + "\" Cone, Storm Collar & Gooseneck Cap", "Paso 4 · Cono " + state.coneHeightIn + "\", Collarín y Gorro 6\"", "Шаг 4 · Конус " + state.coneHeightIn + "\", хомут и оголовок 6\"")) + '</text>' +
+      '<rect x="58" y="62" width="28" height="148" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>' +
+      '<line x1="18" y1="154" x2="128" y2="154" stroke="#b45309" stroke-width="3.6"/>' +
+      '<polygon points="34,154 110,154 90,106 54,106" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>' +
+      '<polygon points="50,104 94,104 88,96 56,96" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>' +
+      '<path d="M 54 92 L 54 44 L 116 44 L 124 78 L 88 78" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.8"/>' +
+      '<line x1="92" y1="50" x2="105" y2="72" stroke="#b45309" stroke-width="2.2"/>' +
+      '<line x1="130" y1="78" x2="130" y2="154" stroke="#92400e" stroke-width="1.5"/>' +
+      '<line x1="126" y1="78" x2="134" y2="78" stroke="#92400e" stroke-width="1.5"/>' +
+      '<line x1="126" y1="154" x2="134" y2="154" stroke="#92400e" stroke-width="1.5"/>' +
+      '<text x="72" y="232" text-anchor="middle" font-size="11.2" font-weight="800" fill="#92400e">12"–18" clear</text>' +
+      '<rect x="14" y="154" width="122" height="6" fill="#334155"/>' +
+      '<rect x="14" y="160" width="122" height="9" fill="#e2e8f0" stroke="#64748b"/>' +
+
+      '<text x="146" y="50" font-size="11.6" font-weight="800" fill="#b45309">' + esc(t("1. Slide " + state.coneHeightIn + "\" tall cone down", "1. Desliza cono alto de " + state.coneHeightIn + "\"", "1. Наденьте конус " + state.coneHeightIn + "\"")) + '</text>' +
+      '<text x="146" y="67" font-size="11.3" fill="#334155">' + esc(t("Bond base into roof surface", "Integra brida en la membrana", "Вклейте фланец в мембрану")) + '</text>' +
+
+      '<text x="146" y="100" font-size="11.6" font-weight="800" fill="#92400e">' + esc(t("2. Pipe top " + trimAboveRoof + "\" above deck", "2. Tubo " + trimAboveRoof + "\" sobre azotea", "2. Труба " + trimAboveRoof + "\" над крышей")) + '</text>' +
+      '<text x="146" y="117" font-size="11.3" fill="#334155">' + esc(t("Storm collar 1/4\" above cone", "Collarín 1/4\" arriba del cono", "Хомут на 1/4\" выше конуса")) + '</text>' +
+
+      '<text x="146" y="152" font-size="11.6" font-weight="800" fill="#0f172a">' + esc(t("3. Raised 6\" gooseneck cap", "3. Gorro cuello de ganso 6\"", "3. Высокий оголовок 6\"")) + '</text>' +
+      '<text x="146" y="169" font-size="11.3" fill="#334155">' + esc(t("12\"–18\" clear + pest screen", "12\"–18\" libre + malla", "12\"–18\" + защитная сетка")) + '</text>' +
+
+      '<text x="146" y="204" font-size="11.6" font-weight="800" fill="#15803d">' + esc(t("4. Dry-weather hose test", "4. Prueba de agua en seco", "4. Пролив водой в сухую погоду")) + '</text>' +
+      '<text x="146" y="221" font-size="11.3" fill="#334155">' + esc(t("Check attic dry + 3 fan speeds", "Ático seco + 3 velocidades", "Чердак сухой + 3 скорости")) + '</text>' +
     '</svg></div>';
   }
 
   function buildStep5CeilingBoxSvg() {
     var gapIn = Math.max(2, 121.5 - state.coverTopAffIn) + 1.0;
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 592 222" role="img" aria-label="Step 5 True-Scale 1 to 6 Top-Down Ceiling Box With Four 2x2 Corner Cleats and 1x14 Pine Cuts">' +
-      '<rect x="0" y="0" width="592" height="222" fill="#f8fafc" rx="8"/>' +
-      '<text x="16" y="22" font-size="11.3" font-weight="800" fill="#0f172a">' + esc(t("STEP 5 · TOP-DOWN 1:6 CEILING BOX: FOUR 2×2 CORNER CLEATS & 1×14 PINE", "PASO 5 · PLANTA 1:6 EN PLAFÓN: 4 TACOS 2×2 EN ESQUINAS Y PINO 1×14", "ШАГ 5 · ПЛАН 1:6 У ПОТОЛКА: 4 УГЛОВЫХ БРУСКА 2×2 И КОРОБ 1×14")) + '</text>' +
-      '<rect x="24" y="34" width="212" height="14" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>' +
-      '<text x="30" y="44" font-size="8.8" font-weight="700" fill="#0f766e">S</text>' +
-      '<text x="130" y="44" text-anchor="middle" font-size="8.8" font-weight="700" fill="#334155">' + esc(t("West wall tile", "Azulejo muro oeste", "Плитка западной стены")) + '</text>' +
-      '<text x="230" y="44" text-anchor="end" font-size="8.8" font-weight="700" fill="#0f766e">N</text>' +
-      '<line x1="24" y1="48" x2="236" y2="48" stroke="#0f172a" stroke-width="2.2"/>' +
-      '<rect x="60.8" y="48.0" width="10.0" height="101.7" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>' +
-      '<rect x="189.2" y="48.0" width="10.0" height="101.7" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>' +
-      '<rect x="60.8" y="149.7" width="138.4" height="10.0" fill="#fde68a" stroke="#92400e" stroke-width="1.8"/>' +
-      '<rect x="70.8" y="48.0" width="20.0" height="23.3" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>' +
-      '<rect x="169.2" y="48.0" width="20.0" height="23.3" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>' +
-      '<rect x="70.8" y="126.4" width="20.0" height="23.3" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>' +
-      '<rect x="169.2" y="126.4" width="20.0" height="23.3" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>' +
-      '<rect x="72.5" y="48.0" width="115.0" height="100.0" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="4 2"/>' +
-      '<circle cx="130.0" cy="98.0" r="40.0" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>' +
-      '<text x="130.0" y="96" text-anchor="middle" font-size="10.4" font-weight="800" fill="#0f766e">6" Pipe</text>' +
-      '<text x="130.0" y="110" text-anchor="middle" font-size="10.0" fill="#0f172a">33" C/L</text>' +
-      '<line x1="26" y1="184" x2="106" y2="184" stroke="#0f172a" stroke-width="2.2"/>' +
-      '<line x1="26" y1="179" x2="26" y2="189" stroke="#0f172a" stroke-width="1.6"/>' +
-      '<line x1="106" y1="179" x2="106" y2="189" stroke="#0f172a" stroke-width="1.6"/>' +
-      '<text x="114" y="188" font-size="10.1" font-weight="700" fill="#0f172a">6" scale (1:6)</text>' +
-      '<text x="256" y="54" font-size="10.5" font-weight="800" fill="#dc2626">' + esc(t("1. Red fireblock caulk gunned flush at ceiling", "1. Cortafuego rojo aplicado al ras en plafón", "1. Огнестойкий герметик заподлицо в потолке")) + '</text>' +
-      '<text x="256" y="82" font-size="10.5" font-weight="800" fill="#15803d">' + esc(t("2. Lower cover → screw four 2×2 cleats (9/16\" clear)", "2. Baja cubierta → atornilla 4 tacos 2×2 (9/16\" libres)", "2. Опустите кожух → 4 бруска 2×2 (зазор 9/16\")")) + '</text>' +
-      '<text x="256" y="99" font-size="10.0" fill="#334155">' + esc(t("#10 × 3-1/2\" screws into side 2×4 blocks, then re-seat", "Tornillos #10 × 3-1/2\" a bloques 2×4 y sube cubierta", "Саморезы #10 × 3-1/2\" в блоки 2×4, затем верните кожух")) + '</text>' +
-      '<text x="256" y="126" font-size="10.5" font-weight="800" fill="#0f172a">' + esc(t("3. 3-sided 1×14 box (10-3/8\"×7-5/8\"): rip ", "3. Caja 1×14 de 3 lados (10-3/8\"×7-5/8\"): alto ", "3. П-образный короб 1×14 (10-3/8\"×7-5/8\"): ")) + esc(fmtIn(gapIn)) + '</text>' +
-      '<text x="256" y="145" font-size="10.0" fill="#334155">' + esc(t("Galvanized 16-ga × 1-3/4\" nails + 18-ga corner brads", "Clavos galv. cal. 16 × 1-3/4\" + cal. 18 en esquinas", "Оцинкованные гвозди 16-ga × 1-3/4\" + шпильки 18-ga")) + '</text>' +
-      '<text x="256" y="170" font-size="10.1" fill="#0f766e">' + esc(t("Fill → sand → prime → caulk ceiling → paint → silicone", "Resanar → lijar → sellar plafón → pintar → silicón", "Шпаклёвка → шлифовка → акрил → краска → силикон")) + '</text>' +
-      '<text x="256" y="190" font-size="10.0" fill="#92400e">' + esc(t("Ask owner for exact ceiling-box paint color first", "Pregunta a la dueña el color de pintura antes", "Уточните цвет краски у владельца")) + '</text>' +
+    /* Equal X/Y scale: k = 10.0 u/in -> 6" pipe = r=30 (diameter 60 u, x=62..122), 6" scale bar = 60 u (x=62..122) */
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 360 266" role="img" aria-label="Step 5 Equal-Scale Top-Down Ceiling Box With Four 2x2 Corner Cleats and 1x14 Pine Cuts">' +
+      '<rect x="0" y="0" width="360" height="266" fill="#f8fafc" rx="8"/>' +
+      '<text x="12" y="20" font-size="11.5" font-weight="800" fill="#0f172a">' + esc(t("Step 5 · Top-Down Ceiling Box (Equal X/Y Scale)", "Paso 5 · Planta de Caja en Plafón (Escala Igual)", "Шаг 5 · План короба у потолка (Равный масштаб)")) + '</text>' +
+      '<rect x="14" y="34" width="156" height="16" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>' +
+      '<text x="19" y="46" font-size="11.0" font-weight="700" fill="#0f766e">S</text>' +
+      '<text x="92" y="46" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">' + esc(t("West wall tile", "Azulejo oeste", "Плитка стены")) + '</text>' +
+      '<text x="165" y="46" text-anchor="end" font-size="11.0" font-weight="700" fill="#0f766e">N</text>' +
+      '<line x1="14" y1="50" x2="170" y2="50" stroke="#0f172a" stroke-width="2"/>' +
+
+      /* 3-sided 1x14 pine box at k=10 u/in: front 10.375" (103.8 u), sides 3/4" x 7.625" (7.5 x 76.25 u) */
+      '<rect x="40.1" y="50.0" width="7.5" height="76.3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>' +
+      '<rect x="136.4" y="50.0" width="7.5" height="76.3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>' +
+      '<rect x="40.1" y="126.3" width="103.8" height="7.5" fill="#fde68a" stroke="#92400e" stroke-width="1.6"/>' +
+
+      /* Four 2x2 corner cleats (1.5" x 1.75" = 15.0 x 17.5 u) */
+      '<rect x="47.6" y="50.0" width="15.0" height="17.5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>' +
+      '<rect x="121.4" y="50.0" width="15.0" height="17.5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>' +
+      '<rect x="47.6" y="108.8" width="15.0" height="17.5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>' +
+      '<rect x="121.4" y="108.8" width="15.0" height="17.5" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>' +
+
+      /* Inner 8-5/8" x 7-1/2" cover (86.25 x 75.0 u) */
+      '<rect x="48.9" y="50.0" width="86.3" height="75.0" fill="none" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 2"/>' +
+
+      /* Projection lines from 6" pipe (x=62..122) straight down to 6" scale bar (x=62..122) */
+      '<line x1="62.0" y1="87.5" x2="62.0" y2="164.0" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3 2"/>' +
+      '<line x1="122.0" y1="87.5" x2="122.0" y2="164.0" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="3 2"/>' +
+      '<circle cx="92.0" cy="87.5" r="30.0" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.9"/>' +
+      '<text x="92.0" y="85" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f766e">6" Pipe</text>' +
+      '<text x="92.0" y="100" text-anchor="middle" font-size="10.4" fill="#0f172a">at 33"</text>' +
+
+      '<line x1="62.0" y1="164" x2="122.0" y2="164" stroke="#0f172a" stroke-width="2.2"/>' +
+      '<line x1="62.0" y1="159" x2="62.0" y2="169" stroke="#0f172a" stroke-width="1.6"/>' +
+      '<line x1="122.0" y1="159" x2="122.0" y2="169" stroke="#0f172a" stroke-width="1.6"/>' +
+      '<text x="92.0" y="182" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0f172a">' + esc(t("6\" scale bar", "Escala 6\"", "Шкала 6\"")) + '</text>' +
+      '<text x="92.0" y="197" text-anchor="middle" font-size="10.8" fill="#475569">' + esc(t("(equal X/Y scale)", "(escala X/Y igual)", "(равный масштаб)")) + '</text>' +
+
+      '<text x="178" y="48" font-size="11.5" font-weight="800" fill="#dc2626">' + esc(t("1. Red fireblock caulk", "1. Cortafuego rojo", "1. Огнестойкий герметик")) + '</text>' +
+      '<text x="178" y="64" font-size="11.2" fill="#334155">' + esc(t("Gunned flush at ceiling", "Aplicado al ras en plafón", "Заподлицо в потолке")) + '</text>' +
+
+      '<text x="178" y="92" font-size="11.5" font-weight="800" fill="#15803d">' + esc(t("2. Lower cover, screw cleats", "2. Baja cubierta, 4 tacos", "2. Опустите кожух, 4 бруска")) + '</text>' +
+      '<text x="178" y="108" font-size="11.2" fill="#334155">' + esc(t("Four 2×2 cleats (9/16\" clear)", "Cuatro 2×2 (9/16\" libres)", "Четыре 2×2 (зазор 9/16\")")) + '</text>' +
+      '<text x="178" y="124" font-size="11.2" fill="#334155">' + esc(state.plasterOver1In ? t("#10 × 4\" into 12\" 2×4 blocks", "#10 × 4\" a bloques de 12\"", "#10 × 4\" в блоки 12\"") : t("#10 × 3-1/2\" into 12\" 2×4s", "#10 × 3-1/2\" a bloques 12\"", "#10 × 3-1/2\" в блоки 12\"")) + '</text>' +
+
+      '<text x="178" y="152" font-size="11.5" font-weight="800" fill="#0f172a">' + esc(t("3. 1×14 pine box: ", "3. Caja pino 1×14: ", "3. Короб 1×14: ")) + esc(fmtIn(gapIn)) + '</text>' +
+      '<text x="178" y="168" font-size="11.2" fill="#334155">' + esc(t("Prime all 6 faces before nail", "Imprima 6 caras antes", "Грунт 6 граней до сборки")) + '</text>' +
+      '<text x="178" y="188" font-size="11.2" fill="#0f766e">' + esc(t("Fill, sand, caulk, then paint", "Resanar, lijar, sellar, pintar", "Шпаклёвка, шлифовка, краска")) + '</text>' +
+      '<text x="178" y="204" font-size="11.2" fill="#0f766e">' + esc(t("100% silicone at tile last", "Silicón 100% al azulejo al final", "100% силикон к плитке в конце")) + '</text>' +
+      '<text x="178" y="226" font-size="11.1" font-weight="700" fill="#92400e">' + esc(t("Ask owner paint color first", "Confirma color con dueña", "Уточните цвет у владельца")) + '</text>' +
     '</svg></div>';
   }
 
   function renderStepFieldControls(stepNum) {
     if (stepNum === 1) {
+      var plateBottom = state.hd1BoxBottomIn - 0.75;
+      var gapIn = plateBottom - state.hoodAffIn;
+      var whipOk = gapIn >= 12.0;
+      var hoodMark = tapeMark(state.hoodAffIn);
+      var collarMark = tapeMark(state.hoodAffIn + 10.75);
+      var maxHoodMark = tapeMark(plateBottom - 12.0);
+      var tipTxt = whipOk
+        ? t("Pass: " + fmtIn(gapIn) + " whip gap (12\" min). Mark hood " + hoodMark + ", collar " + collarMark + ".",
+            "Pasa: " + fmtIn(gapIn) + " libres a tapa (mín. 12\"). Marca campana " + hoodMark + ", cuello " + collarMark + ".",
+            "Норма: " + fmtIn(gapIn) + " до крышки (мин. 12\"). Вытяжка " + hoodMark + ", патрубок " + collarMark + ".")
+        : t("Stop: only " + fmtIn(gapIn) + " below plate (need 12\"). Lower hood to " + maxHoodMark + " or below.",
+            "Alto: solo " + fmtIn(gapIn) + " bajo tapa (mín. 12\"). Baja campana a " + maxHoodMark + " o menos.",
+            "Стоп: всего " + fmtIn(gapIn) + " до крышки (нужно 12\"). Опустите до " + maxHoodMark + ".");
       return '<div class="u4h-info-box" style="margin-top:10px;border-left:4px solid #0f766e;">' +
-        '<div class="u4h-info-title">' + esc(t("Live Field Tape & Height Controls", "Controles de Piso y Altura en Obra", "Настройка пола и высоты вытяжки")) + '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">' +
-          '<button type="button" class="u4h-pill' + (state.bareSubfloor ? " is-active" : "") + '" data-floor-bare="1">' + esc(t("Bare Subfloor (+3/4\")", "Subpiso (+3/4\")", "Черновой пол (+3/4\")")) + '</button>' +
-          '<button type="button" class="u4h-pill' + (!state.bareSubfloor ? " is-active" : "") + '" data-floor-bare="0">' + esc(t("Finished Floor", "Piso Terminado", "Чистовой пол")) + '</button>' +
-          [66, 67, 70, 71].map(function (h) {
-            return '<button type="button" class="u4h-pill' + (state.hoodAffIn === h ? " is-active" : "") + '" data-hood-h="' + h + '">' + esc(t("Hood " + h + "\"", "Campana " + h + "\"", "Вытяжка " + h + "\"")) + (h === 67 ? " ★" : "") + '</button>';
-          }).join("") +
-          [83, 84.5, 86].map(function (bh) {
-            var pb = fmtIn(bh - 0.75);
-            return '<button type="button" class="u4h-pill' + (state.hd1BoxBottomIn === bh ? " is-active" : "") + '" data-box-h="' + bh + '">' + esc(t("Plate " + pb, "Tapa " + pb, "Крышка " + pb)) + '</button>';
-          }).join("") +
-        '</div></div>';
+        '<div class="u4h-info-title">' + esc(t("Adjust to Your Wall", "Ajusta a Tu Muro", "Подстройка под замеры")) + '</div>' +
+        '<div class="u4h-ctrl-group">' +
+          '<span class="u4h-ctrl-lbl">' + esc(t("Floor:", "Piso:", "Пол:")) + '</span>' +
+          '<div class="u4h-ctrl-pills">' +
+            '<button type="button" class="u4h-pill' + (!state.bareSubfloor ? " is-active" : "") + '" data-floor-bare="0">' + esc(t("Finished", "Terminado", "Чистовой")) + '</button>' +
+            '<button type="button" class="u4h-pill' + (state.bareSubfloor ? " is-active" : "") + '" data-floor-bare="1">' + esc(t("Subfloor (+3/4\")", "Subpiso (+3/4\")", "Черновой (+3/4\")")) + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="u4h-ctrl-group">' +
+          '<span class="u4h-ctrl-lbl">' + esc(t("Hood bottom:", "Base campana:", "Низ вытяжки:")) + '</span>' +
+          '<div class="u4h-ctrl-pills">' +
+            [66, 67, 70, 71].map(function (h) {
+              var lbl = h === 67 ? (h + "\"" + t(" (plan)", " (plan)", " (план)")) : (h + "\"");
+              return '<button type="button" class="u4h-pill' + (state.hoodAffIn === h ? " is-active" : "") + '" data-hood-h="' + h + '">' + esc(lbl) + '</button>';
+            }).join("") +
+          '</div>' +
+        '</div>' +
+        '<div class="u4h-ctrl-group">' +
+          '<span class="u4h-ctrl-lbl">' + esc(t("Electrical plate bottom:", "Borde inferior tapa:", "Низ крышки коробки:")) + '</span>' +
+          '<div class="u4h-ctrl-pills">' +
+            [83, 84.5, 86].map(function (bh) {
+              var pb = fmtIn(bh - 0.75);
+              return '<button type="button" class="u4h-pill' + (state.hd1BoxBottomIn === bh ? " is-active" : "") + '" data-box-h="' + bh + '">' + esc(pb) + '</button>';
+            }).join("") +
+          '</div>' +
+        '</div>' +
+        '<p class="u4h-live-tip' + (whipOk ? "" : " is-warn") + '">' + esc(tipTxt) + '</p>' +
+      '</div>';
     }
     if (stepNum === 2) {
       var mem = getMembraneSpec();
+      var step2Tip = state.rafterClear
+        ? t(mem.flashEn, mem.flashEs, mem.flashRu)
+        : t("STOP: Do not cut a roof rafter or add an elbow. Drop a photo pin and ask the owner.",
+            "ALTO: No cortes una viga ni agregues codos. Deja un pin con foto y consulta a la dueña.",
+            "СТОП: Не режьте балку крыши и не ставьте отводы. Отметьте пин с фото и спросите владельца.");
       return '<div class="u4h-info-box" style="margin-top:10px;border-left:4px solid #0f766e;">' +
-        '<div class="u4h-info-title">' + esc(t("Select Flat-Roof Membrane & Rafter Check", "Elige Membrana de Azotea y Claro de Vigas", "Выбор мембраны крыши и проверка балок")) + '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">' +
-          '<button type="button" class="u4h-pill' + (state.membrane === "sbs" ? " is-active" : "") + '" data-mem="sbs">' + esc(t("Modified Bitumen (SBS)", "Bitumen SBS", "Битум SBS")) + '</button>' +
-          '<button type="button" class="u4h-pill' + (state.membrane === "bur" ? " is-active" : "") + '" data-mem="bur">' + esc(t("Built-Up Tar & Gravel", "Multicapa / Grava", "Битум + гравий")) + '</button>' +
-          '<button type="button" class="u4h-pill' + (state.membrane === "tpo" ? " is-active" : "") + '" data-mem="tpo">' + esc(t("Single-Ply TPO / EPDM", "TPO / PVC / EPDM", "Мембрана TPO / EPDM")) + '</button>' +
-          '<button type="button" class="u4h-pill' + (state.rafterClear ? " is-active" : "") + '" data-rafter="1">' + esc(t("Bay Clear", "Claro Libre", "Пролёт чист")) + '</button>' +
-          '<button type="button" class="u4h-pill' + (!state.rafterClear ? " is-active" : "") + '" data-rafter="0">' + esc(t("Rafter Hits Plumb", "Viga en Plomada", "Балка на отвесе")) + '</button>' +
+        '<div class="u4h-info-title">' + esc(t("Match Roof & Rafters", "Superficie y Vigas", "Крыша и стропила")) + '</div>' +
+        '<div class="u4h-ctrl-group">' +
+          '<span class="u4h-ctrl-lbl">' + esc(t("Flat-roof surface:", "Cubierta:", "Покрытие:")) + '</span>' +
+          '<div class="u4h-ctrl-pills">' +
+            '<button type="button" class="u4h-pill' + (state.membrane === "sbs" ? " is-active" : "") + '" data-mem="sbs">' + esc(t("Granule Roll (SBS)", "Rollo SBS", "Рулон SBS")) + '</button>' +
+            '<button type="button" class="u4h-pill' + (state.membrane === "bur" ? " is-active" : "") + '" data-mem="bur">' + esc(t("Tar & Gravel", "Asfalto y Grava", "Битум + гравий")) + '</button>' +
+            '<button type="button" class="u4h-pill' + (state.membrane === "tpo" ? " is-active" : "") + '" data-mem="tpo">' + esc(t("Smooth Single-Ply", "Membrana Lisa", "Гладкая мембрана")) + '</button>' +
+          '</div>' +
         '</div>' +
-        '<p style="margin:6px 0 0;font-size:0.86rem;">' + esc(t(mem.flashEn, mem.flashEs, mem.flashRu)) + '</p>' +
+        '<div class="u4h-ctrl-group">' +
+          '<span class="u4h-ctrl-lbl">' + esc(t("Rafter bay at plumb mark:", "Vigas en plomada:", "Пролёт стропил:")) + '</span>' +
+          '<div class="u4h-ctrl-pills">' +
+            '<button type="button" class="u4h-pill' + (state.rafterClear ? " is-active" : "") + '" data-rafter="1">' + esc(t("Bay clear", "Claro libre", "Свободно")) + '</button>' +
+            '<button type="button" class="u4h-pill' + (!state.rafterClear ? " is-active" : "") + '" data-rafter="0">' + esc(t("Hits rafter", "Toca viga", "Попало в балку")) + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<p class="u4h-live-tip' + (state.rafterClear ? "" : " is-warn") + '">' + esc(step2Tip) + '</p>' +
       '</div>';
     }
     if (stepNum === 3 || stepNum === 4) {
+      var trimIn = state.coneHeightIn + 4;
+      var preCutIn = fmtIn(10.25 + 1.5 + trimIn);
+      var coneTip = stepNum === 3
+        ? t("Pre-cut top 5-ft section to ~" + preCutIn + " so pipe stands " + trimIn + "\" above roof (" + state.coneHeightIn + "\" cone + 4\").",
+            "Pre-corta el tramo superior a ~" + preCutIn + " para dejar " + trimIn + "\" sobre azotea (cono " + state.coneHeightIn + "\" + 4\").",
+            "Подрежьте верхнюю секцию до ~" + preCutIn + " для выступа " + trimIn + "\" над крышей (конус " + state.coneHeightIn + "\" + 4\").")
+        : t("Trim pipe square " + trimIn + "\" above roof deck (" + state.coneHeightIn + "\" cone + 4\") for storm collar and cap.",
+            "Corta el tubo a escuadra a " + trimIn + "\" sobre azotea (cono " + state.coneHeightIn + "\" + 4\") para collarín y gorro.",
+            "Подрежьте трубу ровно на " + trimIn + "\" над крышей (конус " + state.coneHeightIn + "\" + 4\") под хомут и оголовок.");
       return '<div class="u4h-info-box" style="margin-top:10px;border-left:4px solid #0f766e;">' +
-        '<div class="u4h-info-title">' + esc(t("Installed Flashing Cone Height → Pipe Trim Height (Cone + 4\")", "Altura del Cono → Altura Final del Tubo (Cono + 4\")", "Высота конуса → Высота обрезки трубы (конус + 4\")")) + '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">' +
-          [8, 10, 12].map(function (ch) {
-            return '<button type="button" class="u4h-pill' + (state.coneHeightIn === ch ? " is-active" : "") + '" data-cone-h="' + ch + '">' + esc(t(ch + "\" Cone → Trim " + (ch + 4) + "\"", "Cono " + ch + "\" → Tubo " + (ch + 4) + "\"", "Конус " + ch + "\" → Труба " + (ch + 4) + "\"")) + (ch === 10 ? " ★" : "") + '</button>';
-          }).join("") +
-        '</div></div>';
+        '<div class="u4h-info-title">' + esc(t("Match Tall Flashing Cone", "Altura del Cono Alto", "Высота кровельного конуса")) + '</div>' +
+        '<div class="u4h-ctrl-group">' +
+          '<span class="u4h-ctrl-lbl">' + esc(t("Cone height:", "Cono:", "Конус:")) + '</span>' +
+          '<div class="u4h-ctrl-pills">' +
+            [8, 10, 12].map(function (ch) {
+              var lbl = ch === 10 ? (ch + "\"" + t(" (nominal)", " (nominal)", " (номинал)")) : (ch + "\"");
+              return '<button type="button" class="u4h-pill' + (state.coneHeightIn === ch ? " is-active" : "") + '" data-cone-h="' + ch + '">' + esc(lbl) + '</button>';
+            }).join("") +
+          '</div>' +
+        '</div>' +
+        '<p class="u4h-live-tip">' + esc(coneTip) + '</p>' +
+      '</div>';
     }
     if (stepNum === 5) {
+      var boxH = fmtIn(122.5 - state.coverTopAffIn);
+      var screwLen = state.plasterOver1In ? '#10 × 4"' : '#10 × 3-1/2"';
       return '<div class="u4h-info-box" style="margin-top:10px;border-left:4px solid #0f766e;">' +
-        '<div class="u4h-info-title">' + esc(t("Measured Stainless Cover Top Reach", "Alcance Real de Cubierta Inoxidable", "Высота верха кожуха")) + '</div>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">' +
-          [110, 112, 114, 117].map(function (c) {
-            return '<button type="button" class="u4h-pill' + (state.coverTopAffIn === c ? " is-active" : "") + '" data-cov-h="' + c + '">' + esc(t("Cover " + c + "\" → Box " + fmtIn(122.5 - c), "Cubierta " + c + "\" → Caja " + fmtIn(122.5 - c), "Кожух " + c + "\" → Короб " + fmtIn(122.5 - c))) + '</button>';
-          }).join("") +
-        '</div></div>';
+        '<div class="u4h-info-title">' + esc(t("Match Plaster & Cover Height", "Espesor de Yeso y Cubierta", "Толщина потолка и кожух")) + '</div>' +
+        '<div class="u4h-ctrl-group">' +
+          '<span class="u4h-ctrl-lbl">' + esc(t("Ceiling plaster + lath:", "Yeso + listón:", "Штукатурка:")) + '</span>' +
+          '<div class="u4h-ctrl-pills">' +
+            '<button type="button" class="u4h-pill' + (!state.plasterOver1In ? " is-active" : "") + '" data-plaster="0">' + esc(t("Up to 1\" (3-1/2\" screws)", "Hasta 1\" (pija 3-1/2\")", "До 1\" (саморез 3-1/2\")")) + '</button>' +
+            '<button type="button" class="u4h-pill' + (state.plasterOver1In ? " is-active" : "") + '" data-plaster="1">' + esc(t("1\"–1-1/2\" (4\" screws)", "1\"–1-1/2\" (pija 4\")", "1\"–1-1/2\" (саморез 4\")")) + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="u4h-ctrl-group">' +
+          '<span class="u4h-ctrl-lbl">' + esc(t("Measured cover top:", "Tope de cubierta:", "Верх кожуха:")) + '</span>' +
+          '<div class="u4h-ctrl-pills">' +
+            [111, 114, 116, 117].map(function (c) {
+              var lbl = c === 114 ? (c + "\"" + t(" (nominal)", " (nominal)", " (номинал)")) : (c + "\"");
+              return '<button type="button" class="u4h-pill' + (state.coverTopAffIn === c ? " is-active" : "") + '" data-cov-h="' + c + '">' + esc(lbl) + '</button>';
+            }).join("") +
+          '</div>' +
+        '</div>' +
+        '<p class="u4h-live-tip">' + esc(t("Cut 1×14 box " + boxH + " tall and drive four " + screwLen + " cleat screws into 12\" blocks.", "Corta caja 1×14 de " + boxH + " y usa cuatro tornillos " + screwLen + " en bloques de 12\".", "Высота короба 1×14 — " + boxH + "; крепите 4 бруска саморезами " + screwLen + ".")) + '</p>' +
+      '</div>';
     }
     return "";
   }
 
   function renderFullEquipmentAndSuppliesDrawer() {
-    var html = '<details class="u4h-card" style="margin-top:12px;padding:10px 14px;">' +
-      '<summary style="cursor:pointer;font-weight:800;color:#0f766e;">🧰 ' +
-        esc(t("Full Equipment, Tools, Supplies Buy List & Printable PDFs ▾", "Lista Completa de Equipo, Herramientas, Materiales y PDFs ▾", "Полный список инструмента, материалов и PDF ▾")) +
+    var gotCount = 0;
+    SUPPLIES_SCHEDULE.forEach(function (_, idx) {
+      if (state.suppliesChecked["sup_" + idx]) gotCount += 1;
+    });
+    var gotBadge = ' (' + gotCount + '/' + SUPPLIES_SCHEDULE.length + ' ' + t("staged", "listos", "готово") + ')';
+    var html = '<details id="u4hSuppliesDrawer" class="u4h-card"' + (state.drawerOpen ? " open" : "") + ' style="margin-top:12px;padding:10px 14px;">' +
+      '<summary class="u4h-accent-fg" style="cursor:pointer;font-weight:800;">🧰 ' +
+        esc(t("Full Equipment, Tools, Supplies Buy List & PDFs" + gotBadge + " ▾", "Equipo, Herramientas, Materiales y PDFs" + gotBadge + " ▾", "Инструмент, материалы и PDF" + gotBadge + " ▾")) +
       '</summary>' +
       '<div style="margin-top:10px;">' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
@@ -552,17 +676,23 @@
           '<a class="u4h-btn" href="../../documents/manuals/Zephyr-ZSA-E30AS-Installation-Manual.pdf" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.82rem;">' + esc(t("Zephyr Hood Manual", "Manual Campana Zephyr", "Инструкция Zephyr")) + '</a>' +
           '<a class="u4h-btn" href="../../documents/manuals/Viking-VGCC5304BSS-Installation-Manual.pdf" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.82rem;">' + esc(t("Viking Range Manual", "Manual Estufa Viking", "Инструкция Viking")) + '</a>' +
         '</div>' +
-        '<h3 class="u4h-section-title" style="margin:0 0 6px;">' + esc(t("1. Supplies to Buy (Sized for 121-1/2\" Ceiling + 66\" Attic + Tall Roof Cone)", "1. Materiales a Comprar (Plafón 121-1/2\" + Ático 66\" + Cono Alto)", "1. Материалы к покупке")) + '</h3>' +
+        '<h3 class="u4h-section-title" style="margin:0 0 6px;">' + esc(t("1. Supplies to Buy (Tap items to check off as you shop or stage)", "1. Materiales a Comprar (Toca cada renglón para marcar en tienda u obra)", "1. Материалы к покупке (отмечайте купленное)")) + '</h3>' +
         '<div class="u4b-table-wrap"><table class="u4b-table"><thead><tr>' +
           '<th>' + esc(t("Supply Item", "Material", "Материал")) + '</th>' +
           '<th>' + esc(t("Specification", "Especificación", "Спецификация")) + '</th>' +
           '<th>' + esc(t("Buy Quantity", "Cantidad", "Кол-во")) + '</th>' +
         '</tr></thead><tbody>';
 
-    SUPPLIES_SCHEDULE.forEach(function (m) {
-      html += '<tr><td><strong>' + esc(t(m.en, m.es, m.ru)) + '</strong></td>' +
+    SUPPLIES_SCHEDULE.forEach(function (m, sIdx) {
+      var sid = "sup_" + sIdx;
+      var sDone = Boolean(state.suppliesChecked[sid]);
+      html += '<tr style="' + (sDone ? "opacity:0.74;" : "") + '">' +
+        '<td><label class="u4h-supply-title-label">' +
+          '<input type="checkbox" data-sup-chk="' + sid + '"' + (sDone ? " checked" : "") + ' aria-label="' + esc(m.en) + '">' +
+          '<strong>' + esc(t(m.en, m.es, m.ru)) + '</strong>' +
+        '</label></td>' +
         '<td>' + esc(t(m.specEn, m.specEs, m.specRu)) + '</td>' +
-        '<td><strong>' + esc(t(m.qtyEn, m.qtyEs, m.qtyRu)) + '</strong></td></tr>';
+        '<td><span class="u4h-qty-badge">' + esc(t(m.qtyEn, m.qtyEs, m.qtyRu)) + '</span></td></tr>';
     });
 
     html += '</tbody></table></div>' +
@@ -578,11 +708,12 @@
     });
 
     html += '</tbody></table></div>' +
-      '<h3 class="u4h-section-title" style="margin:12px 0 6px;">' + esc(t("3. Open Items & Already On-Site Notes", "3. Puntos Abiertos y Equipo ya en Obra", "3. Открытые вопросы и наличие на объекте")) + '</h3>' +
+      '<h3 class="u4h-section-title" style="margin:12px 0 6px;">' + esc(t("3. Open Owner Choices & On-Site Notes", "3. Decisiones Abiertas y Notas en Obra", "3. Открытые решения владельца и заметки")) + '</h3>' +
       '<ul style="margin:0;padding-left:18px;font-size:0.86rem;">' +
-        '<li>' + esc(t("On site / roughed in: Zephyr ZSA-E30AS 30\" hood (on site) and roughed-in 1-gang HD-1 box on Circuit 7 (measure planned 35-1/4\" position & plate bottom, and verify planned 2x6/2x10 wall backing before hanging).", "En obra / instalado: campana Zephyr ZSA-E30AS 30\" (en obra) y caja 1-gang HD-1 en Circuito 7 (medir posición planeada 35-1/4\" y tapa, y verificar refuerzos planeados 2x6/2x10 antes de colgar).", "На объекте / заложено: вытяжка Zephyr 30\" (на месте) и коробка 1-gang HD-1 на линии 7 (замерить плановую позицию 35-1/4\" и крышку, проверить закладные 2x6/2x10 до навески).")) + '</li>' +
-        '<li>' + esc(t("OPEN — Makeup-air applicability check (pre-cut hold): resolve before cutting roof (recommended: HVAC contractor confirms natural-infiltration / worst-case furnace draft test path before cut, verified at commissioning with hood at 685 CFM).", "ABIERTO — Revisión de aire de reposición (espera previa al corte): resolver antes de abrir azotea (recomendado: técnico HVAC confirma ruta de infiltración natural / prueba de tiro antes del corte, verificada al comisionar con campana a 685 CFM).", "ОТКРЫТО — Проверка приточного воздуха (до резки крыши): согласовать до выреза крыши (рекомендация: подрядчик HVAC подтверждает схему проверки тяги печи при вытяжке 685 CFM).")) + '</li>' +
-        '<li>' + esc(t("OPEN — Ceiling box paint color & old south-chase duct cap: ask owner for paint shade; trace endpoints and measure old duct diameter before capping.", "ABIERTO — Color de caja superior y tapón del ducto viejo del sur: confirmar pintura con dueña, trazar extremos y medir diámetro viejo.", "ОТКРЫТО — Цвет короба у потолка и заглушка старого южного канала: уточнить оттенок у владельца и замерить диаметр старого канала.")) + '</li>' +
+        '<li>' + esc(t("OPEN (Recommended drawn — awaiting owner confirmation): 8\"–12\" tall-cone flat-roof flashing + 6\" storm collar + raised 6\" gooseneck cap (12\"–18\" clear above roof) and 3-sided 1×14 primed pine ceiling box on four 2×2 corner cleats.", "ABIERTO (Recomendado dibujado — pendiente confirmación de dueña): cono alto 8\"–12\" + collarín 6\" + gorro cuello de ganso 6\" (12\"–18\" libre) y caja de pino 1×14 de 3 lados sobre cuatro tacos 2×2.", "ОТКРЫТО (Рекомендовано на чертеже — ждёт подтверждения владельца): высокий конус 8\"–12\" + хомут 6\" + оголовок 6\" (12\"–18\" над крышей) и П-образный короб 1×14 на 4 угловых брусках 2×2.")) + '</li>' +
+        '<li>' + esc(t("On site / roughed in: Zephyr 30\" range hood (on site) and roughed-in 1-gang hood electrical box on Circuit 7 (measure planned 35-1/4\" position & cover-plate bottom, and verify planned 2×6/2×10 wall backing before hanging).", "En obra / instalado: campana Zephyr 30\" (en obra) y caja eléctrica 1-gang en Circuito 7 (medir posición planeada 35-1/4\" y tapa, y verificar refuerzos planeados 2×6/2×10 antes de colgar).", "На объекте / заложено: вытяжка Zephyr 30\" (на месте) и коробка питания 1-gang на линии 7 (замерить плановую позицию 35-1/4\" и крышку, проверить закладные 2×6/2×10).")) + '</li>' +
+        '<li>' + esc(t("OPEN — Makeup-air check (resolve before roof cut): resolve before cutting roof (recommended: heating contractor confirms natural-infiltration / furnace draft test path before cut, verified at heating commissioning).", "ABIERTO — Revisión de aire de reposición (resolver antes de cortar azotea): recomendado confirmar ruta de prueba de tiro con técnico de calefacción antes del corte y verificar al comisionar.", "ОТКРЫТО — Проверка приточного воздуха (до резки крыши): согласовать со специалистом по отоплению до выреза крыши и проверить тягу печи при пуске.")) + '</li>' +
+        '<li>' + esc(t("OPEN — Ceiling-box paint color & old south-chase former kitchen duct cap: ask owner for paint shade before topcoating; trace endpoints and measure old duct diameter before capping.", "ABIERTO — Color de caja superior y tapón del ducto viejo del sur: confirmar pintura con dueña, trazar extremos y medir diámetro viejo antes de tapar.", "ОТКРЫТО — Цвет короба у потолка и заглушка старого южного канала: уточнить оттенок у владельца и замерить диаметр старого канала.")) + '</li>' +
       '</ul>' +
       '</div></details>';
     return html;
@@ -598,35 +729,35 @@
     return [
       {
         num: 1,
-        pillEn: "1. Plumb & Whip",
-        pillEs: "1. Plomada y Cable",
-        pillRu: "1. Отвес и кабель",
+        pillEn: "1. Hang & Plumb",
+        pillEs: "1. Campana y Plomo",
+        pillRu: "1. Вытяжка и отвес",
         badgeEn: "STEP 1 OF 5 · UPPER BRACKET, HOOD HANG, WHIP & PLUMB",
         badgeEs: "PASO 1 DE 5 · SOPORTE, CAMPANA, CABLEADO Y PLOMADA",
         badgeRu: "ШАГ 1 ИЗ 5 · КРОНШТЕЙН, ВЫТЯЖКА, КАБЕЛЬ И ОТВЕС",
         titleEn: "Mount Upper Bracket & Hood, Wire Whip First & Plumb 6\" Hole",
-        titleEs: "Fijar Soporte y Campana, Conectar Látigo y Plomear Hoyo 6\"",
-        titleRu: "Монтаж кронштейна и вытяжки, кабель линии 7 и отвес 6\"",
+        titleEs: "Fijar Soporte y Campana, Conectar Cable y Plomear Hoyo 6\"",
+        titleRu: "Монтаж кронштейна и вытяжки, кабель питания и отвес 6\"",
         svgFn: buildStep1PlumbSvg,
-        whereEn: "Facing west at the range wall: south step corner is 0\" on left, hood center is 33\" (3-3/4\" off tile).",
+        whereEn: "Facing west at the range wall: south step corner is 0\" on your left, hood center is 33\" (3-3/4\" off tile).",
         whereEs: "Mirando al oeste frente a la estufa: esquina sur es 0\" a tu izquierda, centro a 33\" (3-3/4\" del azulejo).",
         whereRu: "Лицом на запад к стене плиты: южный угол 0\" слева, ось вытяжки 33\" (3-3/4\" от плитки).",
         grabRows: [
-          { key: t("Tools", "Herramienta", "Инструмент"), val: t("25-ft tape, plumb bob (+ vertical laser), 8-ft ladder, carbide/diamond tile bit (hammer off), 1/8\" & #2 bits", "Cinta 25 pies, plomada (+ láser vertical), escalera, broca carburo/diamante sin golpe y puntas #2", "Рулетка 25 футов, отвес (+ лазер), стремянка, сверло по плитке без удара и биты #2"), tag: t("Equip", "Equipo", "Инстр.") },
-          { key: t("Hood & Bracket", "Campana", "Вытяжка"), val: t("Zephyr hood (on site) at " + hoodMark + " + upper wall bracket (~111\"–116\")", "Campana Zephyr (en obra) a " + hoodMark + " + soporte superior (~111\"–116\")", "Вытяжка Zephyr (на месте) на " + hoodMark + " + верхний кронштейн"), tag: t("Mount", "Fijar", "Монтаж") },
-          { key: t("Circuit 7 Whip", "Circuito 7", "Линия 7"), val: t("Low-profile 90° whip from roughed-in 1-gang box (planned 35-1/4\" — measure)", "Látigo 90° bajo perfil desde caja 1-gang instalada (35-1/4\" plan — medir)", "Низкопрофильный ввод 90° из коробки 1-gang (план 35-1/4\" — замерить)"), tag: "15A AFCI" }
+          { key: t("Tools", "Herramienta", "Инструмент"), val: t("25-ft tape, plumb bob (+ vertical laser), 8-ft ladder, carbide/diamond tile bit (hammer off), 1/8\" & #2 bits", "Cinta 25 pies, plomada (+ láser vertical), escalera, broca carburo/diamante sin golpe y puntas #2", "Рулетка 25 футов, отвес (+ лазер), стремянка, сверло по плитке без удара и биты #2") },
+          { key: t("Hood & Bracket", "Campana", "Вытяжка"), val: t("Zephyr 30\" hood (on site) at " + hoodMark + " + upper wall bracket (111\"–116\" above floor, #10 × 2-1/2\" screws)", "Campana Zephyr 30\" (en obra) a " + hoodMark + " + soporte superior (111\"–116\", tornillos #10 × 2-1/2\")", "Вытяжка Zephyr 30\" на " + hoodMark + " + верхний кронштейн (111\"–116\", саморезы #10 × 2-1/2\")") },
+          { key: t("Circuit 7 Whip", "Circuito 7", "Линия 7"), val: t("Low-profile 90-degree whip from roughed-in hood electrical box (planned 35-1/4\" — measure)", "Látigo 90° bajo perfil desde caja eléctrica instalada (35-1/4\" plan — medir)", "Низкопрофильный ввод 90° из коробки питания вытяжки (план 35-1/4\" — замерить)") }
         ],
         actions: [
           {
             id: "he_s1_1",
-            en: "Measure 1-gang cover plate bottom, mount Zephyr upper bracket on tile (~111\"–116\"), and hang hood at " + hoodMark + ".",
-            es: "Mide el borde inferior de la tapa 1-gang, fija el soporte sobre azulejo (~111\"–116\") y cuelga campana a " + hoodMark + ".",
-            ru: "Замерьте низ крышки 1-gang, закрепите верхний кронштейн на плитке и повесьте вытяжку на " + hoodMark + "."
+            en: "Measure the electrical box cover-plate bottom, screw the upper bracket on tile (111\"–116\"), and hang hood at " + hoodMark + ".",
+            es: "Mide el borde inferior de la tapa eléctrica, fija el soporte sobre azulejo (111\"–116\") y cuelga campana a " + hoodMark + ".",
+            ru: "Замерьте низ крышки коробки, закрепите кронштейн на плитке (111\"–116\") и повесьте вытяжку на " + hoodMark + "."
           },
           {
             id: "he_s1_2",
-            en: "With Circuit 7 locked OFF, land the low-profile 90-degree whip into the hood BEFORE setting 6\" pipe.",
-            es: "Con Circuito 7 bloqueado APAGADO, conecta el látigo de 90° en la campana ANTES del tubo 6\".",
+            en: "With Circuit 7 locked OFF at Dining Subpanel, connect the 90-degree whip into the hood BEFORE setting 6\" pipe.",
+            es: "Con Circuito 7 bloqueado APAGADO, conecta el látigo de 90° en la campana ANTES de poner el tubo 6\".",
             ru: "Отключив автомат 7, подключите ввод 90° к вытяжке ДО установки трубы 6\"."
           },
           {
@@ -636,11 +767,11 @@
             ru: "Опустите отвес ВНИЗ к патрубку (" + collarMark + "), затем на чердаке перенесите центр ВВЕРХ отвесом или лазером."
           }
         ],
-        guardEn: "Never cut a second ceiling hole or set the 6\" pipe before mounting the upper bracket and whip.",
-        guardEs: "No cortes otro hoyo en el plafón ni pongas el tubo de 6\" antes del soporte y el cable.",
+        guardEn: "Never cut a second ceiling hole or set the 6\" pipe before mounting the upper bracket and electrical whip.",
+        guardEs: "No cortes otro hoyo en el plafón ni pongas el tubo de 6\" antes del soporte superior y el cable.",
         guardRu: "Не режьте второе отверстие в потолке и не ставьте трубу 6\" до кронштейна и питания.",
         checkEn: "Upper bracket & hood solid, Circuit 7 whip landed, and roof plumb mark verified in 66\" attic.",
-        checkEs: "Soporte y campana firmes, látigo Circuito 7 conectado y marca lista en el ático de 66\".",
+        checkEs: "Soporte y campana firmes, cable Circuito 7 conectado y marca lista en el ático de 66\".",
         checkRu: "Кронштейн и вытяжка закреплены, питание подключено, точка на крыше отмечена."
       },
       {
@@ -648,27 +779,27 @@
         pillEn: "2. Roof Cut",
         pillEs: "2. Corte Azotea",
         pillRu: "2. Вырез крыши",
-        badgeEn: "STEP 2 OF 5 · FLAT-ROOF SETBACKS, MEMBRANE & 6-1/2\" CUT",
-        badgeEs: "PASO 2 DE 5 · RETIROS, MEMBRANA Y CORTE DE 6-1/2\" EN AZOTEA",
-        badgeRu: "ШАГ 2 ИЗ 5 · ОТСТУПЫ, МЕМБРАНА И ВЫРЕЗ КРЫШИ 6-1/2\"",
-        titleEn: "Verify Roof Clearances, Match Membrane & Cut 6-1/2\" Hole",
-        titleEs: "Verificar Retiros, Igualar Membrana y Cortar Hoyo de 6-1/2\"",
-        titleRu: "Проверка отступов, подбор прохода под мембрану и вырез 6-1/2\"",
+        badgeEn: "STEP 2 OF 5 · CLEAR HOLDS, ROOF SETBACKS & 6-1/2\" CUT",
+        badgeEs: "PASO 2 DE 5 · LIBERAR ESPERAS, RETIROS Y CORTE DE 6-1/2\"",
+        badgeRu: "ШАГ 2 ИЗ 5 · ПРОВЕРКИ, ОТСТУПЫ И ВЫРЕЗ КРЫШИ 6-1/2\"",
+        titleEn: "Clear Pre-Cut Holds, Match Roof Surface & Cut 6-1/2\" Hole",
+        titleEs: "Liberar Esperas, Igualar Superficie y Cortar Hoyo de 6-1/2\"",
+        titleRu: "Проверки до резки, подбор прохода и вырез 6-1/2\"",
         svgFn: buildStep2RoofCutSvg,
-        whereEn: "Inside the 66\" clear attic and on the flat roof directly over the kitchen west wall in dry weather.",
+        whereEn: "In the 66\" attic and on the flat roof over the kitchen west wall in dry weather.",
         whereEs: "Dentro del ático libre de 66\" y sobre la azotea plana encima del muro oeste, solo en clima seco.",
         whereRu: "На чердаке (66\") и на плоской крыше над западной стеной кухни в сухую погоду.",
         grabRows: [
-          { key: t("Cutting Tools", "Corte", "Инструмент"), val: t("Drill with long 1/8\" locator bit, 6-1/2\" hole saw, safety gear", "Taladro con broca guía larga 1/8\", sierra 6-1/2\", equipo seguridad", "Сверло 1/8\", коронка 6-1/2\", СИЗ"), tag: t("Equip", "Equipo", "Инстр.") },
-          { key: t("Tall Flashing", "Cono Alto", "Фартук"), val: t("8\"–12\" tall-cone flat-roof jack for " + mem.labelEn, "Cono alto 8\"–12\" para " + mem.labelEs, "Высокий проход 8\"–12\" (" + mem.labelRu + ")"), tag: t("1 kit", "1 pieza", "1 компл.") },
-          { key: t("Prep & Cover", "Limpieza", "Очистка"), val: t("Roof cleaner, trowel, knife & temporary rain plug", "Limpiador, llana, navaja y tapón temporal de lluvia", "Очиститель, шпатель, нож и временная заглушка"), tag: t("Roofer", "Techador", "Кровля") }
+          { key: t("Cutting Tools", "Corte", "Инструмент"), val: t("Long 1/8\" locator bit, 6-1/2\" hole saw or recip saw, safety gear", "Taladro con broca guía larga 1/8\", sierra 6-1/2\" y equipo de seguridad", "Длинное сверло 1/8\", коронка 6-1/2\" и защита") },
+          { key: t("Tall Flashing", "Cono Alto", "Фартук"), val: t("Tall 8\"–12\" roof cone + 2 tubes roof sealant for " + mem.labelEn, "1 cono alto 8\"–12\" y 2 tubos de sellador para " + mem.labelEs, "1 высокий проход 8\"–12\" и 2 тубы герметика (" + mem.labelRu + ")") },
+          { key: t("Prep & Cover", "Limpieza", "Очистка"), val: t("Roof cleaner, trowel, utility knife & temporary rain plug", "Limpiador, llana, navaja y tapón temporal contra lluvia", "Очиститель, шпатель, нож и временная заглушка от дождя") }
         ],
         actions: [
           {
             id: "he_s2_1",
-            en: "Drill 1/8\" locator hole up; verify owner release, dry weather, 3 ft lot/window, and 10 ft air-intake clearance.",
-            es: "Perfora guía de 1/8\"; confirma autorización, clima seco, 3 pies a linderos/ventanas y 10 pies a tomas de aire.",
-            ru: "Просверлите отверстие 1/8\"; проверьте разрешение владельца, сухую погоду, 3 фута от границ/окон и 10 футов от притока."
+            en: "Confirm owner go, makeup-air check, and dry weather FIRST; drill 1/8\" locator up and check 3 ft / 10 ft setbacks.",
+            es: "Confirma autorización, aire de reposición y clima seco PRIMERO; luego perfora guía 1/8\" y mide retiros de 3 y 10 pies.",
+            ru: "СНАЧАЛА подтвердите разрешение владельца, приток воздуха и сухую погоду; затем сверлите 1/8\" и проверьте 3 / 10 футов."
           },
           {
             id: "he_s2_2",
@@ -683,10 +814,10 @@
             ru: "Вырежьте круглое отверстие 6-1/2\" строго между балками и очистите 18\" мембраны вокруг."
           }
         ],
-        guardEn: "Never cut a roof rafter (if a rafter hits the mark, STOP and ask owner) and do not mount the cap yet.",
-        guardEs: "Nunca cortes una viga del techo (si choca, ALTO y consulta a la dueña) ni pongas el gorro todavía.",
-        guardRu: "Не режьте балки крыши (при попадании в балку СТОП) и не ставьте колпак до подъёма трубы.",
-        checkEn: "Clean 6-1/2\" opening cut between intact rafters in dry weather, old south-chase duct untouched.",
+        guardEn: "Never cut a roof rafter (STOP and ask owner if hit); seal 1/8\" hole if paused, and set pipe before cap.",
+        guardEs: "Nunca cortes una viga (si choca, ALTO y consulta a dueña), sella guía 1/8\" si pausas, y sube el tubo antes del gorro.",
+        guardRu: "Не режьте стропила (при попадании СТОП), закройте отверстие 1/8\" при паузе и не ставьте колпак до трубы.",
+        checkEn: "Clean 6-1/2\" opening cut between rafters in dry weather; old south-chase former kitchen duct untouched.",
         checkEs: "Abertura limpia de 6-1/2\" entre vigas intactas en seco, dejando desconectado el ducto viejo del sur.",
         checkRu: "Чистый вырез 6-1/2\" между балками готов, старый южный канал не затронут."
       },
@@ -695,141 +826,141 @@
         pillEn: "3. Pipe & Blocks",
         pillEs: "3. Tubo y Bloques",
         pillRu: "3. Труба и блоки",
-        badgeEn: "STEP 3 OF 5 · STICK-BY-STICK 6\" PIPE, SIDE 2×4 BLOCKS & PRE-CUT TOP",
-        badgeEs: "PASO 3 DE 5 · TUBO 6\" TRAMO POR TRAMO, BLOQUES LATERALES 2×4 Y RECORTE",
-        badgeRu: "ШАГ 3 ИЗ 5 · СБОРКА ТРУБЫ 6\" ПО СЕКЦИЯМ И БОКОВЫЕ БЛОКИ 2×4",
-        titleEn: "Assemble 6\" Pipe One Stick at a Time & Fit Side 2×4 Blocks",
-        titleEs: "Armar Tubo 6\" un Tramo a la Vez y Fijar Bloques Laterales 2×4",
-        titleRu: "Сборка трубы 6\" по секциям и монтаж боковых блоков 2×4",
+        badgeEn: "STEP 3 OF 5 · 6\" PIPE SECTIONS, 12\" SIDE 2×4 BLOCKS & TOP CUT",
+        badgeEs: "PASO 3 DE 5 · TRAMOS DE TUBO 6\", BLOQUES 2×4 DE 12\" Y CORTE SUPERIOR",
+        badgeRu: "ШАГ 3 ИЗ 5 · СБОРКА ТРУБЫ 6\" И БОКОВЫЕ БЛОКИ 2×4 (12\")",
+        titleEn: "Assemble 6\" Pipe Section by Section & Toe-Screw 12\" 2×4 Blocks",
+        titleEs: "Armar Tubo 6\" Tramo por Tramo y Fijar Bloques 2×4 de 12\"",
+        titleRu: "Сборка трубы 6\" по секциям и боковые блоки 2×4 (12\")",
         svgFn: buildStep3PipeSvg,
-        whereEn: "Two-person pass: one on kitchen ladder at 33\", one on walk-boards off the 24\" attic walkway.",
+        whereEn: "Two people: one on kitchen ladder at 33\", one on walk-boards off 24\" attic walkway.",
         whereEs: "Entre dos personas: una en escalera a 33\" y otra sobre tablón desde el pasillo del ático de 66\".",
         whereRu: "Работа вдвоём: один на стремянке у вытяжки (33\"), второй на настиле чердака (66\").",
         grabRows: [
-          { key: t("6\" Pipe", "Tubo 6\"", "Труба 6\""), val: t("3 × 5-ft 26-ga sticks + 2 sleeves", "3 tramos 5' cal. 26 + 2 coples", "3 трубы по 5 футов + 2 муфты"), tag: t("0 elbows", "0 codos", "0 колен") },
-          { key: t("Side 2×4s", "Bloques 2×4", "Блоки 2×4"), val: t("Two flat 2×4 blocks (S 26-1/4\"–29-3/4\", N 36-1/4\"–39-3/4\") + #10 × 3-1/2\" screws", "Dos bloques 2×4 (sur 26-1/4\"–29-3/4\", norte 36-1/4\"–39-3/4\") + #10 × 3-1/2\"", "Два блока 2×4 (юг 26-1/4\"–29-3/4\", север 36-1/4\"–39-3/4\") + #10 × 3-1/2\""), tag: "#10×3-1/2\"" },
-          { key: t("Seal & Strap", "Sello y Fleje", "Крепёж"), val: t("UL 181 tape + mastic, #8 × 1/2\" screws, 1-1/2\" strap + #10 × 1-1/2\"", "Cinta UL 181 + mástique, pijas #8 × 1/2\", fleje 1-1/2\" + #10 × 1-1/2\"", "Лента UL 181 + мастика, саморезы 1/2\", лента 1-1/2\" + саморезы 1-1/2\""), tag: "UL 181" }
+          { key: t("6\" Pipe", "Tubo 6\"", "Труба 6\""), val: t("Three 5-ft 26-gauge smooth pipe sections + 2 sleeves (straight run, no bends)", "3 tramos lisos cal. 26 de 5 pies y 2 coples (recto sin codos)", "3 гладкие трубы 26-gauge по 5 футов и 2 муфты (прямой участок)") },
+          { key: t("12\" Side 2×4s", "Bloques 2×4", "Блоки 2×4"), val: t("Two 12\" flat 2×4 blocks (0\"–12\" off west plate, beside hole) + #10 × 3-1/2\" toe-screws", "Dos bloques planos 2×4 de 12\" (0\"–12\" desde solera oeste, sur y norte) + tornillos #10 × 3-1/2\"", "Два плоских блока 2×4 по 12\" (0\"–12\" от верхней обвязки стены) + саморезы #10 × 3-1/2\"") },
+          { key: t("Seal & Strap", "Sello y Fleje", "Крепёж"), val: t("Foil duct tape, mastic, #8 × 1/2\" duct screws, 1-1/2\" strap & #10 × 1-1/2\" wood screws", "Cinta aluminio, mástique, pijas #8 × 1/2\", fleje 1-1/2\" y tornillos #10 × 1-1/2\"", "Алюминиевая лента, мастика, саморезы 1/2\", лента 1-1/2\" и саморезы 1-1/2\"") }
         ],
         actions: [
           {
             id: "he_s3_1",
-            en: "Push bottom 5-ft stick onto collar; drive three #8 × 1/2\" screws clear of dampers, tape & mastic.",
-            es: "Sube el tramo inferior al cuello; pon 3 pijas #8 × 1/2\" libres de compuertas, cinta UL 181 y mástique.",
-            ru: "Подайте нижнюю секцию на патрубок вытяжки (3 самореза 1/2\" мимо заслонок, лента UL 181 и мастика)."
+            en: "Seat bottom 5-ft section on hood collar with three #8 × 1/2\" screws clear of dampers, foil-tape & mastic.",
+            es: "Sube el tramo inferior sobre el cuello; pon 3 pijas #8 × 1/2\" libres de compuertas, cinta aluminio y mástique.",
+            ru: "Подайте нижнюю секцию на патрубок вытяжки (3 самореза 1/2\" мимо заслонок, фольга и мастика)."
           },
           {
             id: "he_s3_2",
-            en: "Join middle 5-ft stick in attic; screw two flat 2×4 blocks clear south & north of hole (#10 × 3-1/2\").",
-            es: "Une el tramo medio en el ático; atornilla dos bloques planos 2×4 al sur y norte del hoyo (#10 × 3-1/2\").",
-            ru: "Соедините среднюю секцию и закрепите два блока 2×4 с юга и севера от отверстия (#10 × 3-1/2\")."
+            en: "Join middle section in attic; set two 12\" flat 2×4s beside hole and toe-screw sideways to joists.",
+            es: "Une el tramo medio en ático; asienta dos bloques 2×4 de 12\" al lado del hoyo y atornilla de lado a vigas.",
+            ru: "Соедините среднюю секцию; уложите два блока 2×4 (12\") сбоку от отверстия и закрепите косо к балкам."
           },
           {
             id: "he_s3_3",
-            en: "Pre-cut Stick 3 (joint-to-deck + 1-1/2\" + " + state.coneHeightIn + "\" cone + 4\"), lower from roof, seal & strap to rafters.",
-            es: "Pre-corta el tercer tramo (unión-techo + 1-1/2\" + cono " + state.coneHeightIn + "\" + 4\"), bájalo, sella y fija a vigas.",
-            ru: "Подрежьте секцию 3 (стык-крыша + 1-1/2\" + конус " + state.coneHeightIn + "\" + 4\"), опустите сверху и закрепите к стропилам."
+            en: "Pre-cut top section (joint-to-deck + 1-1/2\" + " + state.coneHeightIn + "\" cone + 4\"), lower in, seal & strap.",
+            es: "Pre-corta el tramo superior (unión-techo + 1-1/2\" + cono " + state.coneHeightIn + "\" + 4\"), bájalo, sella y fija a vigas.",
+            ru: "Подрежьте верхнюю секцию (стык-крыша + 1-1/2\" + конус " + state.coneHeightIn + "\" + 4\"), опустите сверху и закрепите."
           }
         ],
-        guardEn: "Keep both 2×4 blocks clear of the 6-1/2\" hole (header first if joists run parallel); zero roof-deck screws.",
-        guardEs: "Deja ambos bloques 2×4 fuera del hoyo de 6-1/2\" (travesaños si vigas son paralelas) y 0 tornillos al techo.",
-        guardRu: "Ставьте оба блока 2×4 вне отверстия 6-1/2\" (перемычки при параллельных балках) и не крутите саморезы в крышу.",
-        checkEn: "Straight 6\" pipe sealed, side 2×4 blocks solid, top stands " + trimAboveRoof + "\" above roof deck.",
-        checkEs: "Tubo recto 6\" sellado, bloques laterales 2×4 firmes y punta a " + trimAboveRoof + "\" sobre la azotea.",
-        checkRu: "Прямая труба 6\" герметична, боковые блоки 2×4 закреплены, верх выступает на " + trimAboveRoof + "\" над крышей."
+        guardEn: "Toe-screw 12\" blocks sideways into joists or headers — never screw down into lath or up into roof deck.",
+        guardEs: "Atornilla los bloques de 12\" de lado a las vigas — nunca hacia abajo al plafón ni hacia arriba al techo.",
+        guardRu: "Крепите блоки 12\" сбоку в балки — никогда не крутите саморезы вниз в штукатурку или вверх в крышу.",
+        checkEn: "Straight 6\" pipe sealed, 12\" 2×4 blocks toe-screwed solid, pipe top " + trimAboveRoof + "\" above roof.",
+        checkEs: "Tubo recto 6\" sellado, bloques laterales de 12\" firmes y punta a " + trimAboveRoof + "\" sobre la azotea.",
+        checkRu: "Прямая труба 6\" герметична, боковые блоки 12\" закреплены, верх выступает на " + trimAboveRoof + "\" над крышей."
       },
       {
         num: 4,
-        pillEn: "4. Tall Cone & Cap",
+        pillEn: "4. Cone & Cap",
         pillEs: "4. Cono y Gorro",
         pillRu: "4. Конус и колпак",
-        badgeEn: "STEP 4 OF 5 · TALL FLAT-ROOF FLASHING, CONE+4\" TRIM & GOOSENECK CAP",
-        badgeEs: "PASO 4 DE 5 · CONO ALTO 8\"–12\", ALTURA CONO+4\" Y GORRO CUELLO DE GANSO",
-        badgeRu: "ШАГ 4 ИЗ 5 · ВЫСОКИЙ ПРОХОД 8\"–12\", ОБРЕЗКА КОНУС+4\" И ОГОЛОВОК",
-        titleEn: "Flash " + state.coneHeightIn + "\" Tall Cone, Trim to " + trimAboveRoof + "\", Set Cap & Test",
-        titleEs: "Integrar Cono de " + state.coneHeightIn + "\", Ajustar a " + trimAboveRoof + "\", Gorro 6\" y Probar",
-        titleRu: "Монтаж конуса " + state.coneHeightIn + "\", подрезка " + trimAboveRoof + "\", оголовок 6\" и тест",
+        badgeEn: "STEP 4 OF 5 · TALL FLAT-ROOF FLASHING, STORM COLLAR & GOOSENECK CAP",
+        badgeEs: "PASO 4 DE 5 · CONO ALTO 8\"–12\", COLLARÍN Y GORRO CUELLO DE GANSO",
+        badgeRu: "ШАГ 4 ИЗ 5 · ВЫСОКИЙ ПРОХОД 8\"–12\", ХОМУТ И ОГОЛОВОК 6\"",
+        titleEn: "Flash " + state.coneHeightIn + "\" Tall Cone, Pipe Top " + trimAboveRoof + "\" Above Roof, Cap & Test",
+        titleEs: "Integrar Cono " + state.coneHeightIn + "\", Tubo " + trimAboveRoof + "\" Sobre Azotea, Gorro y Probar",
+        titleRu: "Монтаж конуса " + state.coneHeightIn + "\", труба " + trimAboveRoof + "\" над крышей, оголовок и тест",
         svgFn: buildStep4FlashingCapSvg,
-        whereEn: "On the flat roof above the kitchen west wall (licensed roofer bonds membrane) plus attic check below.",
-        whereEs: "En la azotea plana sobre la cocina oeste (techador sella membrana) con revisión simultánea en ático.",
-        whereRu: "На плоской крыше над западной стеной кухни и контроль снизу с чердака.",
+        whereEn: "Flat roof over west wall + attic. Recommended tall-cone & gooseneck assembly — open awaiting owner confirmation.",
+        whereEs: "En azotea plana sobre cocina oeste + ático. Conjunto recomendado de cono alto y gorro — abierto a confirmación de dueña.",
+        whereRu: "На плоской крыше над кухней + чердак. Рекомендуемый узел высокого конуса и оголовка — ждёт подтверждения владельца.",
         grabRows: [
-          { key: t("Tall Flashing", "Cono + Sellador", "Конус"), val: t("8\"–12\" tall-cone flat-roof jack + compatible roof sealant", "Cono alto 8\"–12\" para azotea plana + sellador compatible", "Высокий проход 8\"–12\" + кровельный герметик"), tag: t("1 + 2 tubes", "1 + 2 tubos", "1 + 2 тубы") },
-          { key: t("Collar & Cap", "Collarín y Gorro", "Хомут и колпак"), val: t("6\" storm collar + raised 6\" metal gooseneck damper cap", "Collarín 6\" + gorro metálico cuello de ganso 6\" con compuerta", "Штормовой хомут 6\" + высокий оголовок 6\" с клапаном"), tag: t("12\"–18\" clear", "12\"–18\" libre", "12\"–18\" над крышей") },
-          { key: t("Roofing Gear", "Equipo Azotea", "Инструмент"), val: t("25-ft tape, trowel, caulk gun, tin snips, nut driver & garden hose", "Cinta, llana, pistola calafateo, tijeras lámina y manguera", "Рулетка, шпатель, пистолет, ножницы и шланг для теста"), tag: t("Equip", "Equipo", "Инстр.") }
+          { key: t("Tall Flashing", "Cono y Sellador", "Конус"), val: t("Recommended 8\"–12\" tall-cone roof flashing + 2 tubes compatible roof sealant", "1 cono alto recomendado de 8\"–12\" para azotea plana y 2 tubos de sellador compatible", "1 высокий проход 8\"–12\" для плоской крыши и 2 тубы кровельного герметика") },
+          { key: t("Collar & Cap", "Collarín y Gorro", "Хомут и колпак"), val: t("6\" storm collar + raised 6\" metal gooseneck damper cap (12\"–18\" clear above roof)", "1 collarín de tormenta de 6\" y 1 gorro metálico cuello de ganso de 6\" (12\"–18\" libre sobre azotea)", "1 штормовой хомут 6\" и 1 высокий металлический оголовок 6\" с клапаном (12\"–18\" над крышей)") },
+          { key: t("Roofing Gear", "Equipo Azotea", "Инструмент"), val: t("Tape, trowel, caulk gun, tin snips, 1/4\" driver & garden hose", "Cinta, llana, pistola calafateo, tijeras lámina, dado 1/4\" y manguera de prueba", "Рулетка, шпатель, пистолет, ножницы, насадка 1/4\" и садовый шланг") }
         ],
         actions: [
           {
             id: "he_s4_1",
-            en: "Slide the " + state.coneHeightIn + "\" tall flashing cone down over the 6\" pipe and bond its flange watertight into the roof membrane.",
+            en: "Slide " + state.coneHeightIn + "\" tall cone over 6\" pipe and bond flange watertight into roof membrane.",
             es: "Desliza el cono alto de " + state.coneHeightIn + "\" sobre el tubo de 6\" e integra su brida herméticamente en la membrana.",
             ru: "Наденьте высокий конус " + state.coneHeightIn + "\" сверху на трубу 6\" и герметично вклейте фланец в мембрану крыши."
           },
           {
             id: "he_s4_2",
-            en: "Trim pipe square to " + trimAboveRoof + "\" above roof (cone + 4\"), clamp 6\" storm collar 1/4\" above cone, and caulk lip.",
+            en: "Trim pipe square at " + trimAboveRoof + "\" above deck (cone + 4\"), clamp storm collar 1/4\" above cone & seal.",
             es: "Ajusta el tubo a " + trimAboveRoof + "\" sobre el techo (cono + 4\"), aprieta el collarín 1/4\" arriba del cono y sella.",
             ru: "Проверьте/подрежьте трубу ровно на " + trimAboveRoof + "\" над крышей (конус + 4\"), затяните хомут на 1/4\" выше конуса."
           },
           {
             id: "he_s4_3",
-            en: "Fasten raised 6\" gooseneck damper cap (12\"–18\" clear above roof), run dry-weather hose test, and test 3 fan speeds.",
+            en: "Fasten 6\" gooseneck damper cap (12\"–18\" clear), run hose leak test, and test all 3 speeds.",
             es: "Fija el gorro metálico alto de 6\" (12\"–18\" libre sobre azotea), haz prueba de agua y prueba las 3 velocidades.",
             ru: "Установите высокий оголовок 6\" (12\"–18\" над крышей), пролейте водой и проверьте все 3 скорости вытяжки."
           }
         ],
-        guardEn: "Always measure cone height + 4\" (never a fixed 14\" on a 12\" cone), and never use plastic or squat shingle caps.",
-        guardEs: "Siempre mide cono + 4\" (no 14\" fijos en cono de 12\"), ni uses gorro bajo de 3\"–5\" o de plástico.",
+        guardEn: "Measure cone + 4\" above deck (never 14\" on a 12\" cone); never use plastic or low shingle caps.",
+        guardEs: "Siempre mide cono + 4\" sobre azotea (no 14\" fijos en cono de 12\"), ni uses gorro bajo de 3\"–5\" o plástico.",
         guardRu: "Всегда оставляйте ровно конус + 4\" трубы под хомут и оголовок; низкие и пластиковые колпаки запрещены.",
-        checkEn: "Attic framing stays bone-dry under hose test, strong 685 CFM exhaust outdoors, quiet damper drop.",
-        checkEs: "Ático seco tras prueba de agua, flujo firme de 685 CFM afuera y cierre suave de compuertas.",
-        checkRu: "Чердак сухой после пролива, мощный выброс 685 CFM наружу, тихое закрытие клапана."
+        checkEn: "Attic framing stays bone-dry under hose test, strong full-speed exhaust outdoors, quiet damper closure.",
+        checkEs: "Ático seco tras prueba de agua, flujo firme a máxima velocidad afuera y cierre suave de compuertas.",
+        checkRu: "Чердак сухой после пролива, мощный выброс воздуха наружу, тихое закрытие обратного клапана."
       },
       {
         num: 5,
-        pillEn: "5. Firestop & Box",
+        pillEn: "5. Seal & Box",
         pillEs: "5. Sello y Caja",
-        pillRu: "5. Огнезащита и короб",
+        pillRu: "5. Герметик и короб",
         badgeEn: "STEP 5 OF 5 · RED FIRESTOP & 3-SIDED 1×14 BOX (4 CORNER CLEATS)",
         badgeEs: "PASO 5 DE 5 · CORTAFUEGO ROJO Y CAJA 1×14 (4 TACOS 2×2)",
         badgeRu: "ШАГ 5 ИЗ 5 · ОГНЕЗАЩИТА И П-ОБРАЗНЫЙ КОРОБ 1×14 (4 БРУСКА)",
-        titleEn: "Firestop Ceiling, Fit Covers & Build 3-Sided 1×14 Box",
-        titleEs: "Sellar Plafón, Poner Cubiertas y Armar Caja 1×14",
-        titleRu: "Огнезащита потолка, кожух и П-образный короб 1×14",
+        titleEn: "Firestop Ceiling, Screw 4 Cleats & Fit 3-Sided 1×14 Box",
+        titleEs: "Sellar Plafón, Atornillar 4 Tacos y Armar Caja 1×14",
+        titleRu: "Огнезащита потолка, 4 бруска и П-образный короб 1×14",
         svgFn: buildStep5CeilingBoxSvg,
-        whereEn: "On 8-ft ladder at top of kitchen west wall (110\" to 121-1/2\" above floor).",
-        whereEs: "En escalera en la parte alta del muro oeste (110\" a 121-1/2\" sobre piso).",
-        whereRu: "На стремянке у верха западной стены кухни (от 110\" до потолка 121-1/2\").",
+        whereEn: "Top of west wall (111\"–121-1/2\"). Recommended 3-sided 1×14 box on 4 cleats — open awaiting owner confirmation.",
+        whereEs: "Parte alta del muro oeste (111\"–121-1/2\"). Caja recomendada 1×14 sobre 4 tacos 2×2 — abierta a confirmación de dueña.",
+        whereRu: "Верх западной стены (111\"–121-1/2\"). Рекомендуемый короб 1×14 на 4 брусках 2×2 — ждёт подтверждения владельца.",
         grabRows: [
-          { key: t("Firestop", "Cortafuego", "Огнезащита"), val: t("ASTM E814 red fireblock caulk gunned flush", "Sellador rojo cortafuego aplicado al ras", "Красный огнестойкий герметик заподлицо"), tag: t("2 tubes", "2 tubos", "2 тубы") },
-          { key: t("1×14 + Cleats", "Pino 1×14", "Сосна 1×14"), val: t("1×14 pine (10-3/8\" front + two 7-5/8\" sides, rip " + boxCut + ") + four 1-3/4\" 2×2 cleats", "Pino 1×14 (10-3/8\" + dos 7-5/8\", alto " + boxCut + ") + cuatro tacos 2×2 de 1-3/4\"", "Сосна 1×14 (10-3/8\" + два 7-5/8\", высота " + boxCut + ") + 4 бруска 2×2"), tag: boxCut },
-          { key: t("Finish Kit", "Acabado", "Отделка"), val: t("#10 × 3-1/2\" screws, galv. 16-ga & 18-ga nails, spackle, primer, caulk & silicone", "Tornillos #10 × 3-1/2\", clavos galv. cal. 16 y 18, resanador, primer, acrílico y silicón", "Саморезы #10 × 3-1/2\", оцинк. гвозди 16-ga и 18-ga, шпаклёвка, грунт, акрил и силикон"), tag: t("Finish", "Acabado", "Набор") }
+          { key: t("Firestop", "Cortafuego", "Огнезащита"), val: t("2 tubes red fireblock caulk gunned flush at ceiling", "2 tubos de sellador rojo cortafuego aplicado al ras en el plafón", "2 тубы красного огнестойкого герметика заподлицо в потолке") },
+          { key: t("1×14 + Cleats", "Pino 1×14", "Сосна 1×14"), val: t("1×14 pine (10-3/8\" front, two 7-5/8\" sides, " + boxCut + " tall) + four 2×2 cleats (1-3/4\" long)", "Pino 1×14 (frente 10-3/8\" + dos lados 7-5/8\", alto " + boxCut + ") + cuatro tacos 2×2 (1-1/2\" alto × 1-3/4\" largo)", "Сосна 1×14 (10-3/8\" + две боковины 7-5/8\", высота " + boxCut + ") + 4 бруска 2×2 (1-1/2\" × 1-3/4\")") },
+          { key: t("Screws & Finish", "Tornillos y Kit", "Крепёж и отделка"), val: t("#10 × 3-1/2\" (up to 1\" plaster) & #10 × 4\" (1\"–1-1/2\") screws, galv. 16-ga/18-ga nails, spackle, primer, caulk, silicone", "Tornillos #10 × 3-1/2\" (yeso hasta 1\") y #10 × 4\" (1\"–1-1/2\"), clavos galv. cal. 16/18, resanador, primer, acrílico, silicón", "Саморезы #10 × 3-1/2\" (до 1\") и #10 × 4\" (1\"–1-1/2\"), оцинк. гвозди 16-ga/18-ga, шпаклёвка, грунт, акрил, силикон") }
         ],
         actions: [
           {
             id: "he_s5_1",
-            en: "Gun red fireblock caulk flush at 121-1/2\" ceiling, slide covers up to measure gap + 1\" (" + boxCut + "), then lower upper cover.",
-            es: "Sella al ras con cortafuego rojo en plafón, sube cubiertas para medir hueco + 1\" (" + boxCut + ") y baja la cubierta superior.",
-            ru: "Заполните потолок огнестойким герметиком, поднимите кожух для замера зазора + 1\" (" + boxCut + "), затем опустите верхний кожух."
+            en: "Check plaster depth, gun red fireblock flush, measure cover gap + 1\" (" + boxCut + "), then lower cover.",
+            es: "Mide espesor de yeso, sella con cortafuego rojo, sube cubiertas para medir hueco + 1\" (" + boxCut + ") y baja cubierta.",
+            ru: "Проверьте толщину штукатурки, нанесите герметик, замерьте зазор кожуха + 1\" (" + boxCut + ") и опустите верхний кожух."
           },
           {
             id: "he_s5_2",
-            en: "Pre-drill and screw four 1-3/4\" 2×2 corner cleats (9/16\" clear of pipe) into side 2×4 blocks (#10 × 3-1/2\"), then re-seat cover.",
-            es: "Pre-perfora y atornilla 4 tacos 2×2 de 1-3/4\" (9/16\" libres) a los bloques 2×4 con #10 × 3-1/2\", y vuelve a subir la cubierta.",
-            ru: "Просверлите и закрепите 4 угловых бруска 2×2 (1-3/4\") саморезами #10 × 3-1/2\" в боковые блоки 2×4, затем верните кожух."
+            en: "Pre-drill and screw four 2×2 cleats into 12\" 2×4 blocks (3-1/2\" up to 1\" plaster, 4\" for 1\"–1-1/2\"), then re-seat cover.",
+            es: "Pre-perfora y atornilla 4 tacos 2×2 a bloques de 12\" (3-1/2\" hasta 1\" de yeso, 4\" de 1\"–1-1/2\") y sube cubierta.",
+            ru: "Закрепите 4 бруска 2×2 в блоки 12\" (3-1/2\" до 1\" штукатурки, 4\" при 1\"–1-1/2\"), затем верните кожух."
           },
           {
             id: "he_s5_3",
-            en: "Prime 6 faces, pin corners (18-ga), nail to cleats (16-ga × 1-3/4\"); fill, sand, prime, caulk ceiling, paint, then silicone tile.",
+            en: "Prime 6 faces, pin corners (18-ga), nail to cleats (16-ga); fill, sand, caulk ceiling, paint & silicone tile.",
             es: "Imprima 6 caras, fija esquinas (cal. 18), clava a tacos (cal. 16); resana, lija, sella plafón, pinta y silicón al azulejo.",
             ru: "Загрунтуйте 6 граней, скрепите углы (18-ga), прибейте к брускам (16-ga); шпаклёвка, шлифовка, акрил, краска, затем силикон."
           }
         ],
-        guardEn: "Lower the upper cover before driving cleat screws (#10 × 4\" if plaster >1-1/4\"); sand BEFORE caulking and confirm paint color first.",
-        guardEs: "Baja la cubierta antes de atornillar los 4 tacos (#10 × 4\" si yeso >1-1/4\"); lija ANTES del acrílico y confirma color.",
-        guardRu: "Опустите кожух до крепления 4 брусков (#10 × 4\" при толстой штукатурке); шлифуйте ДО акрила и уточните цвет.",
-        checkEn: "Ceiling firestopped, 4 cleats clear of pipe, 3-sided 1×14 box flush to ceiling & tile, cover removable.",
-        checkEs: "Plafón sellado, 4 tacos libres del tubo, caja 1×14 limpia contra plafón y azulejo, cubierta desmontable.",
-        checkRu: "Потолок герметизирован, 4 бруска не касаются трубы, короб 1×14 плотно примыкает к потолку и плитке."
+        guardEn: "Lower cover before screwing cleats (use 4\" screws over 1\" plaster); sand BEFORE caulk and ask owner paint color.",
+        guardEs: "Baja la cubierta antes de atornillar tacos (usa 4\" si el yeso pasa de 1\"); lija ANTES del acrílico y confirma color.",
+        guardRu: "Опустите кожух до крепления брусков (саморезы 4\" при штукатурке толще 1\"); шлифуйте ДО акрила и уточните цвет.",
+        checkEn: "Ceiling firestopped, 4 cleats solid in 12\" blocks, 1×14 box flush, cover removable.",
+        checkEs: "Plafón sellado, 4 tacos firmes en bloques de 12\", caja 1×14 limpia contra plafón y azulejo, cubierta desmontable.",
+        checkRu: "Потолок герметизирован, 4 бруска надёжно в блоках 12\", короб 1×14 плотно примыкает к потолку и плитке."
       }
     ];
   }
@@ -846,9 +977,19 @@
   }
 
   function renderSingleStep(st, idx, total) {
+    var doneCount = 0;
+    st.actions.forEach(function (a) { if (state.checked[a.id]) doneCount += 1; });
+    var allDone = doneCount === st.actions.length;
+    var progTxt = allDone
+      ? t("✓ All " + st.actions.length + " done", "✓ " + st.actions.length + " de " + st.actions.length + " listos", "✓ Все " + st.actions.length + " готовы")
+      : t(doneCount + " of " + st.actions.length + " checked", doneCount + " de " + st.actions.length + " marcados", doneCount + " из " + st.actions.length);
+
     var html = '<section class="u4h-card" data-pbp-card="' + idx + '" style="margin-bottom:14px;">' +
-      '<div class="u4h-card-head"><div>' +
-        '<div style="font-size:0.78rem;font-weight:700;color:#0f766e;margin-bottom:3px;">' + esc(t(st.badgeEn, st.badgeEs, st.badgeRu)) + '</div>' +
+      '<div class="u4h-card-head"><div style="width:100%;">' +
+        '<div class="u4h-step-meta-row">' +
+          '<span class="u4h-step-pill">' + esc(t("Step " + st.num + " of " + total, "Paso " + st.num + " de " + total, "Шаг " + st.num + " из " + total)) + '</span>' +
+          '<span class="u4h-step-pill' + (allDone ? " is-done" : "") + '">' + esc(progTxt) + '</span>' +
+        '</div>' +
         '<h2 class="u4h-title">' + bi(st.titleEn, st.titleEs, st.titleRu) + '</h2>' +
       '</div></div>' +
       st.svgFn() +
@@ -857,38 +998,50 @@
         '<div class="u4h-info-title">' + esc(t("Where to Stand", "Dónde Pararte", "Рабочая зона")) + '</div>' +
         '<div style="margin:2px 0 0;">' + bi(st.whereEn, st.whereEs, st.whereRu) + '</div>' +
       '</div>' +
-      '<div class="u4h-info-box" data-crew-slot="grab" style="margin-top:10px;border-left:4px solid #0284c7;">' +
-        '<div class="u4h-info-title">' + esc(t("Equipment & Supplies for This Step", "Equipo y Materiales de Este Paso", "Инструмент и материалы шага")) + '</div>' +
-        renderKvRows(st.grabRows) +
-      '</div>' +
       '<div data-crew-slot="actions" style="margin-top:12px;">' +
-        '<h3 class="u4h-section-title" style="margin:0 0 8px;">' + esc(t("Steps in Order", "Pasos en Orden", "Пошагово")) + '</h3>';
+        '<h3 class="u4h-section-title" style="margin:0 0 8px;">' + esc(t("Tap Each Step as You Finish", "Toca Cada Paso al Terminar", "Отмечайте выполненные шаги")) + '</h3>';
 
     st.actions.forEach(function (a, ai) {
       var done = Boolean(state.checked[a.id]);
-      html += '<div class="u4h-check-row" data-substep="' + esc(a.id) + '" style="display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:8px;border:1px solid rgba(100,116,139,0.28);border-radius:8px;cursor:pointer;background:' + (done ? "rgba(15,118,110,0.08)" : "transparent") + ';">' +
-        '<input type="checkbox" data-chk="' + esc(a.id) + '"' + (done ? " checked" : "") + ' style="margin-top:4px;width:18px;height:18px;flex-shrink:0;" aria-label="Action ' + (ai + 1) + '">' +
+      html += '<label class="u4h-check-row' + (done ? " is-checked" : "") + '" data-substep="' + esc(a.id) + '">' +
+        '<input type="checkbox" data-chk="' + esc(a.id) + '"' + (done ? " checked" : "") + ' aria-label="Action ' + (ai + 1) + '">' +
         '<div><strong>' + (ai + 1) + '.</strong> ' + bi(a.en, a.es, a.ru) + '</div>' +
-      '</div>';
+      '</label>';
     });
 
     html += '</div>' +
       '<div class="u4h-callout" data-crew-slot="guard" style="margin-top:10px;padding:10px 12px;border-radius:8px;border-left:4px solid #dc2626;background:rgba(220,38,38,0.07);">' +
         '<strong>' + esc(t("Watch Out:", "Cuidado:", "Внимание:")) + '</strong> ' + bi(st.guardEn, st.guardEs, st.guardRu) +
       '</div>' +
-      '<div class="u4h-info-box" data-crew-slot="check" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">' +
-        '<p style="margin:0;flex:1 1 240px;"><strong>' + esc(t("Ready for Next Step:", "Listo cuando:", "Готово, когда:")) + '</strong> ' + bi(st.checkEn, st.checkEs, st.checkRu) + '</p>';
+      '<div class="u4h-info-box" data-crew-slot="check" style="margin-top:10px;">' +
+        '<p style="margin:0;"><strong>' + esc(t("Ready for Next Step:", "Listo cuando:", "Готово, когда:")) + '</strong> ' + bi(st.checkEn, st.checkEs, st.checkRu) + '</p>' +
+      '</div>' +
+      '<details class="u4h-info-box u4h-step-grab-drawer" data-crew-slot="grab"' + (state.stepGrabOpen ? " open" : "") + ' style="margin-top:10px;border-left:4px solid #0284c7;">' +
+        '<summary class="u4h-accent-fg"><span>🔧 ' + esc(t("Equipment & Supplies (Step " + st.num + ")", "Equipo y Materiales (Paso " + st.num + ")", "Инструмент и материалы (Шаг " + st.num + ")")) + '</span><span>▾</span></summary>' +
+        renderKvRows(st.grabRows) +
+      '</details>';
 
     if (!state.showAll) {
-      html += '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+      html += '<div class="u4h-mobile-pager">' +
         (idx > 0 ? '<button type="button" class="u4h-btn u4h-pager-btn is-prev" data-step-idx="' + (idx - 1) + '">← ' + esc(t("Step " + idx, "Paso " + idx, "Шаг " + idx)) + '</button>' : '') +
         (idx < total - 1
           ? '<button type="button" class="u4h-btn is-primary u4h-next-big u4h-pager-btn is-next" data-step-idx="' + (idx + 1) + '">' + esc(t("Done — Next: Step " + (idx + 2) + " →", "Listo — Siguiente: Paso " + (idx + 2) + " →", "Далее: Шаг " + (idx + 2) + " →")) + '</button>'
-          : '<button type="button" class="u4h-btn is-primary u4h-next-big u4h-pager-btn is-next" data-step-idx="0">' + esc(t("Review From Step 1 ↺", "Revisar desde Paso 1 ↺", "К Шагу 1 ↺")) + '</button>') +
+          : '<button type="button" class="u4h-btn is-primary u4h-next-big u4h-pager-btn is-next" data-step-idx="0">' + esc(t("Back to Step 1 ↺", "Volver al Paso 1 ↺", "К Шагу 1 ↺")) + '</button>') +
       '</div>';
     }
-    html += '</div></section>';
+    html += '</section>';
     return html;
+  }
+
+  function syncActiveStepTabScroll() {
+    try {
+      var tl = document.querySelector("#u4hBody [role='tablist']");
+      var act = tl && tl.querySelector("[role='tab'][aria-selected='true'], .is-active");
+      if (tl && act) {
+        var targetLeft = act.offsetLeft - Math.max(0, (tl.clientWidth - act.offsetWidth) / 2);
+        tl.scrollLeft = Math.max(0, targetLeft);
+      }
+    } catch (_) {}
   }
 
   function render() {
@@ -903,14 +1056,18 @@
 
     var host = document.getElementById("u4hBody");
     if (!host) return;
+    var existingDrawer = document.getElementById("u4hSuppliesDrawer");
+    if (existingDrawer) state.drawerOpen = Boolean(existingDrawer.open);
+    var existingStepGrab = host.querySelector("details.u4h-step-grab-drawer");
+    if (existingStepGrab) state.stepGrabOpen = Boolean(existingStepGrab.open);
     var steps = getSteps();
     var idx = Math.max(0, Math.min(steps.length - 1, state.stepIdx));
 
     var datumBar = '<div class="u4h-datum-strip">' +
       '<span><strong>' + esc(t("Route:", "Ruta:", "Маршрут:")) + '</strong> ' +
-        esc(t("Straight 6\" rigid pipe (0 elbows) · 66\" attic · 8\"–12\" tall cone + gooseneck cap",
-              "Tubo recto 6\" (0 codos) · Ático 66\" · Cono alto 8\"–12\" + gorro cuello de ganso",
-              "Прямая труба 6\" (без колен) · Чердак 66\" · Высокий конус 8\"–12\" + оголовок")) +
+        esc(t("Straight 6\" pipe (no bends) · 66\" attic · 8\"–12\" tall cone + gooseneck cap",
+              "Tubo recto 6\" (sin codos) · Ático 66\" · cono alto 8\"–12\" + gorro cuello de ganso",
+              "Прямая труба 6\" (без отводов) · Чердак 66\" · высокий конус 8\"–12\" + оголовок")) +
       '</span>' +
       '<details class="u4h-quiet-opts">' +
         '<summary>' + esc(t("Options & PDFs ▾", "Opciones y PDFs ▾", "Опции и PDF ▾")) + '</summary>' +
@@ -942,6 +1099,9 @@
     }
 
     host.innerHTML = datumBar + headerCard + body;
+    syncActiveStepTabScroll();
+    setTimeout(syncActiveStepTabScroll, 45);
+    setTimeout(syncActiveStepTabScroll, 140);
 
     if (window.U4ZoomPan && typeof window.U4ZoomPan.attach === "function") {
       try { window.U4ZoomPan.attach(); } catch (_) {}
@@ -1036,23 +1196,42 @@
     window.addEventListener("hashchange", function () { if (syncFromHash()) render(); });
     var host = document.getElementById("u4hBody");
     if (host) {
+      host.addEventListener("toggle", function (ev) {
+        if (ev.target && ev.target.id === "u4hSuppliesDrawer") {
+          state.drawerOpen = Boolean(ev.target.open);
+        } else if (ev.target && ev.target.classList && ev.target.classList.contains("u4h-step-grab-drawer")) {
+          state.stepGrabOpen = Boolean(ev.target.open);
+        }
+      }, true);
       host.addEventListener("change", function (ev) {
+        var prevY = window.scrollY;
         var chk = ev.target.closest("[data-chk]");
         if (chk) {
           state.checked[chk.getAttribute("data-chk")] = Boolean(chk.checked);
           saveProgress();
           render();
+          window.scrollTo(0, prevY);
+          return;
+        }
+        var supChk = ev.target.closest("[data-sup-chk]");
+        if (supChk) {
+          state.drawerOpen = true;
+          state.suppliesChecked[supChk.getAttribute("data-sup-chk")] = Boolean(supChk.checked);
+          saveProgress();
+          render();
+          window.scrollTo(0, prevY);
         }
       });
       host.addEventListener("click", function (ev) {
-        if (ev.target.closest("input[type='checkbox']") || ev.target.closest("a[href]") || ev.target.closest("summary")) return;
-        var b = ev.target.closest("[data-step-idx],[data-floor-bare],[data-hood-h],[data-box-h],[data-mem],[data-rafter],[data-cone-h],[data-cov-h],[data-huddle],[data-show-all]");
+        if (ev.target.closest("input[type='checkbox']") || ev.target.closest("label") || ev.target.closest("a[href]") || ev.target.closest("summary")) return;
+        var b = ev.target.closest("[data-step-idx],[data-floor-bare],[data-hood-h],[data-box-h],[data-mem],[data-rafter],[data-cone-h],[data-cov-h],[data-plaster],[data-huddle],[data-show-all]");
         if (!b) return;
-        if (b.hasAttribute("data-step-idx")) {
+        var isStepNav = b.hasAttribute("data-step-idx");
+        var prevY = window.scrollY;
+        if (isStepNav) {
           state.stepIdx = parseInt(b.getAttribute("data-step-idx"), 10) || 0;
           state.showAll = false;
           saveProgress();
-          window.scrollTo(0, 0);
         } else if (b.hasAttribute("data-floor-bare")) {
           state.bareSubfloor = b.getAttribute("data-floor-bare") === "1";
           saveProgress();
@@ -1074,12 +1253,16 @@
         } else if (b.hasAttribute("data-cov-h")) {
           state.coverTopAffIn = parseFloat(b.getAttribute("data-cov-h")) || 114;
           saveProgress();
+        } else if (b.hasAttribute("data-plaster")) {
+          state.plasterOver1In = b.getAttribute("data-plaster") === "1";
+          saveProgress();
         } else if (b.hasAttribute("data-huddle")) {
           state.huddle = !state.huddle;
         } else if (b.hasAttribute("data-show-all")) {
           state.showAll = !state.showAll;
         }
         render();
+        window.scrollTo(0, isStepNav ? 0 : prevY);
       });
     }
     render();
