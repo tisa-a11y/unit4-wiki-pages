@@ -34,7 +34,7 @@
     huddle: false,
     checked: {},
     data: null,
-    liveRev: "rev-20261209-hood-exhaust-r2",
+    liveRev: "rev-20261209-hood-exhaust-r3",
     liveSource: "seed"
   };
 
@@ -110,9 +110,9 @@
       steps: [5]
     },
     {
-      en: "3-sided ceiling box pine, 2×2 cleats, fasteners & caulks",
-      es: "Pino 1×12 para caja de 3 lados, listón 2×2, clavos y selladores",
-      ru: "Доска сосны 1×12 для П-образного короба, брусок 2×2 и крепёж",
+      en: "3-sided ceiling box 1×14 pine, 2×2 cleats, 2×4 blocking & caulks",
+      es: "Pino 1×14 para caja de 3 lados, listón 2×2, bloqueo 2×4 y selladores",
+      ru: "Доска сосны 1×14 для П-образного короба, брусок 2×2 и крепёж",
       specEn: "1×12 × 6-ft primed pine + 2×2 × 8-ft + #10 × 3\" screws + 18-ga brads",
       specEs: "Pino 1×12 × 6 pies + 2×2 × 8 pies + tornillos #10 × 3\" + clavos cal. 18",
       qtyEn: "1 board + 1 cleat + caulk & silicone",
@@ -167,8 +167,8 @@
     {
       en: "Miter saw, 18-gauge brad nailer, sanding sponge & trim brush",
       es: "Sierra ingleteadora, clavadora calibre 18, lija y brocha angular",
-      useEn: "Builds and finishes the 3-sided 1×12 painted rectangular ceiling collar",
-      useEs: "Arma y detalla la caja rectangular pintada de 3 lados junto al plafón"
+      useEn: "Cuts and finishes the 3-sided 1×14 painted ceiling collar (10-3/8\" front + two 7-5/8\" sides)",
+      useEs: "Corta y detalla la caja pintada de 3 lados en pino 1×14 (frente 10-3/8\" + lados 7-5/8\")"
     },
     {
       en: "Cut-resistant gloves, safety glasses & N95 dust mask",
@@ -404,10 +404,10 @@
   }
 
   function buildStep5CeilingBoxSvg() {
-    var gapIn = Math.max(2, 121.5 - state.coverTopAffIn);
+    var gapIn = Math.max(2, 121.5 - state.coverTopAffIn) + 1.0;
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 560 218" role="img" aria-label="Step 5 Ceiling Firestop Ring and 3-Sided 1x12 Painted Wood Ceiling Box">' +
       '<rect x="0" y="0" width="560" height="218" fill="#f8fafc" rx="8"/>' +
-      '<text x="16" y="22" font-size="11.5" font-weight="800" fill="#0f172a">' + esc(t("STEP 5 · CEILING FIRESTOP & 3-SIDED 1×12 PAINTED WOOD BOX", "PASO 5 · SELLO CORTAFUEGO Y CAJA PINTADA DE 3 LADOS (1×12)", "ШАГ 5 · ОГНЕЗАЩИТА ПОТОЛКА И П-ОБРАЗНЫЙ КОРОБ 1×12")) + '</text>' +
+      '<text x="16" y="22" font-size="11.5" font-weight="800" fill="#0f172a">' + esc(t("STEP 5 · COVERS, FIRESTOP & 3-SIDED 1×14 PAINTED WOOD BOX", "PASO 5 · CUBIERTAS, CORTAFUEGO Y CAJA PINTADA DE 3 LADOS (1×14)", "ШАГ 5 · ОГНЕЗАЩИТА ПОТОЛКА И П-ОБРАЗНЫЙ КОРОБ 1×12")) + '</text>' +
       '<line x1="34" y1="54" x2="274" y2="54" stroke="#0f172a" stroke-width="2.8"/>' +
       '<text x="38" y="45" font-size="10.3" font-weight="700" fill="#0f172a">' + esc(t("Finished ceiling 121-1/2\"", "Plafón terminado 121-1/2\"", "Чистовой потолок 121-1/2\"")) + '</text>' +
       '<rect x="130" y="49" width="60" height="7" fill="#ef4444"/>' +
@@ -416,7 +416,7 @@
       '<rect x="138" y="34" width="44" height="152" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 3"/>' +
       '<text x="288" y="58" font-size="10.7" font-weight="800" fill="#dc2626">' + esc(t("1. Red fireblock caulk + 6\" metal trim ring", "1. Sellador rojo cortafuego + anillo 6\"", "1. Огнестойкий герметик + кольцо 6\"")) + '</text>' +
       '<text x="288" y="88" font-size="10.7" font-weight="800" fill="#b45309">' + esc(t("2. 2×2 cleats (#10 × 3\" screws into joists)", "2. Listones 2×2 (tornillos #10 × 3\" a vigas)", "2. Бруски 2×2 (саморезы #10 × 3\" в балки)")) + '</text>' +
-      '<text x="288" y="118" font-size="10.7" font-weight="800" fill="#0f172a">' + esc(t("3. 3-sided 1×12 pine U-collar: rip to ", "3. Collar 1×12 de 3 lados: cortar a ", "3. П-образный короб 1×12: высота ")) + esc(fmtIn(gapIn)) + '</text>' +
+      '<text x="288" y="118" font-size="10.7" font-weight="800" fill="#0f172a">' + esc(t("3. 3-sided 1×14 box (10-3/8\"×7-5/8\"): height ", "3. Caja 1×14 de 3 lados (10-3/8\"×7-5/8\"): alto ", "3. П-образный короб 1×12: высота ")) + esc(fmtIn(gapIn)) + '</text>' +
       '<text x="288" y="136" font-size="10.1" fill="#334155">' + esc(t("Front + 2 sides return cleanly to wall tile", "Frente + 2 lados cierran contra el azulejo", "Фасад и 2 боковины примыкают к плитке")) + '</text>' +
       '<text x="288" y="164" font-size="10.2" fill="#0f766e">' + esc(t("Paintable caulk at ceiling · 100% silicone at tile", "Acrílico pintable en plafón · Silicón 100% en azulejo", "Акрил у потолка · 100% силикон у плитки")) + '</text>' +
       '<text x="288" y="184" font-size="10.1" fill="#92400e">' + esc(t("Ask owner for exact ceiling-box paint color first", "Pregunta a la dueña el color de pintura antes", "Уточните цвет краски у владельца")) + '</text>' +
@@ -457,7 +457,7 @@
         '<div class="u4h-info-title">' + esc(t("Measured Stainless Cover Top Reach", "Alcance Real de Cubierta Inoxidable", "Высота верха кожуха")) + '</div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">' +
           [110, 112, 114, 117].map(function (c) {
-            return '<button type="button" class="u4h-pill' + (state.coverTopAffIn === c ? " is-active" : "") + '" data-cov-h="' + c + '">' + esc(t("Cover " + c + "\" → Box " + fmtIn(121.5 - c), "Cubierta " + c + "\" → Caja " + fmtIn(121.5 - c), "Кожух " + c + "\" → Короб " + fmtIn(121.5 - c))) + '</button>';
+            return '<button type="button" class="u4h-pill' + (state.coverTopAffIn === c ? " is-active" : "") + '" data-cov-h="' + c + '">' + esc(t("Cover " + c + "\" → Box " + fmtIn(122.5 - c), "Cubierta " + c + "\" → Caja " + fmtIn(122.5 - c), "Кожух " + c + "\" → Короб " + fmtIn(122.5 - c))) + '</button>';
           }).join("") +
         '</div></div>';
     }
@@ -471,7 +471,7 @@
       '</summary>' +
       '<div style="margin-top:10px;">' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
-          '<a class="u4h-btn is-primary" href="./guided-en.pdf" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.82rem;">' + esc(t("⬇ Dedicated Guided Plan PDF (8 pp)", "⬇ PDF Guía Paso a Paso (8 págs.)", "⬇ Пошаговый PDF (8 стр.)")) + '</a>' +
+          '<a class="u4h-btn is-primary" href="./guided-en.pdf" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.82rem;">' + esc(t("⬇ Dedicated Guided Plan PDF (9 pp)", "⬇ PDF Guía Paso a Paso (9 págs.)", "⬇ Пошаговый PDF (9 стр.)")) + '</a>' +
           '<a class="u4h-btn" href="./builder-en.pdf" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.82rem;">' + esc(t("⬇ Builder Plan PDF (5 pp)", "⬇ PDF Plano de Obra (5 págs.)", "⬇ Строительный PDF (5 стр.)")) + '</a>' +
           '<a class="u4h-btn" href="../kitchen-west-ks4/index.html" style="text-decoration:none;font-size:0.82rem;">' + esc(t("← West Range Wall Plan", "← Plan Muro de Estufa", "← План западной стены")) + '</a>' +
           '<a class="u4h-btn" href="../../documents/manuals/Zephyr-ZSA-E30AS-Installation-Manual.pdf" target="_blank" rel="noopener" style="text-decoration:none;font-size:0.82rem;">' + esc(t("Zephyr Hood Manual", "Manual Campana Zephyr", "Инструкция Zephyr")) + '</a>' +
@@ -517,7 +517,7 @@
     var collarMark = tapeMark(state.hoodAffIn + 10.75);
     var hoodMark = tapeMark(state.hoodAffIn);
     var mem = getMembraneSpec();
-    var boxCut = fmtIn(Math.max(2, 121.5 - state.coverTopAffIn));
+    var boxCut = fmtIn(Math.max(2, 121.5 - state.coverTopAffIn) + 1.0);
 
     return [
       {
@@ -637,8 +637,8 @@
         actions: [
           {
             id: "he_s3_1",
-            en: "Snap-lock the three 5-ft 26-gauge sticks with crimped male ends pointing DOWN toward the hood.",
-            es: "Cierra las costuras de los tres tramos de 5 pies con el extremo corrugado apuntando ABAJO hacia la campana.",
+            en: "Push bottom 5-ft 26-gauge section up from kitchen onto hood collar (check damper flaps clear 1/2\" screws, then tape & mastic).",
+            es: "Sube el tramo inferior de 5 pies desde la cocina al cuello de campana (revisa compuertas libres de pijas 1/2\", cinta y mástique).",
             ru: "Соберите три 5-футовые трубы гофрированным концом ВНИЗ к вытяжке."
           },
           {
@@ -725,7 +725,7 @@
         whereRu: "На стремянке у верха западной стены кухни (от 110\" до потолка 121-1/2\").",
         grabRows: [
           { key: t("Firestop", "Cortafuego", "Огнезащита"), val: t("Red fireblock caulk + 6\" sheet-metal ceiling trim collar", "Sellador rojo cortafuego + anillo metálico de 6\" para plafón", "Огнестойкий герметик + потолочное кольцо 6\""), tag: t("2 tubes + 1", "2 tubos + 1", "2 тубы + 1") },
-          { key: t("3-Sided Box", "Caja 3 Lados", "П-короб"), val: t("1×12 × 6-ft primed pine (rip to " + boxCut + ") + 2×2 × 8-ft cleat", "Pino 1×12 × 6 pies (cortar a " + boxCut + ") + listón 2×2 × 8 pies", "Сосна 1×12 (высота " + boxCut + ") + брусок 2×2"), tag: boxCut },
+          { key: t("3-Sided Box", "Caja 3 Lados", "П-короб"), val: t("1×14 × 6-ft primed pine (10-3/8\"×7-5/8\", rip " + boxCut + ") + 2×2 × 8-ft cleat", "Pino 1×14 × 6 pies (10-3/8\"×7-5/8\", alto " + boxCut + ") + listón 2×2 × 8 pies", "Сосна 1×12 (высота " + boxCut + ") + брусок 2×2"), tag: boxCut },
           { key: t("Finish Kit", "Acabado", "Отделка"), val: t("#10 × 3\" cleat screws, 18-ga brads, miter saw, caulk & 100% silicone", "Tornillos #10 × 3\", clavos cal. 18, ingleteadora, acrílico y silicón", "Саморезы 3\", шпильки 18-ga, торцовка, акрил и силикон"), tag: t("Equip+Sup", "Equipo+Mat", "Набор") }
         ],
         actions: [
@@ -737,14 +737,14 @@
           },
           {
             id: "he_s5_2",
-            en: "Raise upper stainless cover, tape exact gap (" + boxCut + "), and screw 2×2 cleats to joists with #10 × 3\" screws.",
-            es: "Sube la cubierta inoxidable, mide el hueco real (" + boxCut + ") y atornilla listones 2×2 a vigas con #10 × 3\".",
+            en: "Mount stainless covers, tape ceiling gap + 1\" lap (" + boxCut + "), and screw 2×2 cleats to joists with #10 × 3\" screws.",
+            es: "Instala cubiertas inoxidables, mide hueco + 1\" (" + boxCut + ") y atornilla listones 2×2 a vigas con #10 × 3\".",
             ru: "Поднимите кожух, замерьте зазор (" + boxCut + ") и закрепите бруски 2×2 к балкам саморезами #10 × 3\"."
           },
           {
             id: "he_s5_3",
-            en: "Attach primed and painted 3-sided 1×12 collar returning to tile, caulk ceiling seam, and run 100% silicone at tile.",
-            es: "Fija la caja pintada de 3 lados (1×12) cerrando contra el azulejo; aplica acrílico al plafón y silicón 100% al azulejo.",
+            en: "Prime all 6 faces, nail 3-sided 1×14 box, fill & caulk ceiling BEFORE final paint, then run 100% silicone at tile last.",
+            es: "Imprima 6 caras, clava caja 1×14 de 3 lados, resana y sella plafón ANTES de pintar, y aplica silicón 100% al azulejo al final.",
             ru: "Установите окрашенный П-образный короб 1×12 впритык к плитке; акрил у потолка, 100% силикон у плитки."
           }
         ],
