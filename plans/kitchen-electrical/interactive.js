@@ -27,14 +27,15 @@
       useStart:'Use suggested',notSet:'Not set',suggested:'suggested',
       along:{east:'From the SE corner',south:'From the SE corner',west:'From the step corner'},
       upFloor:'Above the floor',overCounter:'Above the counter',runUp:'Height above the finished floor',
+      upShort:'up',
       fromCorner:'from the SE corner',fromStep:'north of the step',aboveCounter:'above the counter',aboveFloor:'above the finished floor',fromSub:'from the bare subfloor',
       onCounter:c=>'on a '+inch(c)+' counter',
-      rangeLimits:'Range and limits',whatSets:'What sets the limit',startAt:'Start at',who:'Who settles it',
+      rangeLimits:'Range and limits',whatSets:'What sets the limit',startAt:'Start at',startShort:'Start',who:'Who settles it',
       ok:'OK',out:'Out of range',unset:'Not set',
       counterCheck:'Counter check',usingSuggested:'Spots not set yet count at their suggested start.',
       quick:'Quick check',qWhat:'Spot',qRange:'Range',qNow:'Now',qMark:'Mark',
       boxSheet:'Box',close:'Close',faces:'Faces',joins:'Joins here',device:'Device',why:'Why here',height:'Height',distance:'Along the wall',
-      ownerTitle:'Owner choice, open',ownerNote:'Noted on this screen; the owner decides.',sameWay:'Built now either way',other:'Something else: write it down',otherPh:'Write the other choice',
+      ownerTitle:'Owner choice, open',ownerShort:'Open',ownerNote:'Noted on this screen; the owner decides.',sameWay:'Built now either way',other:'Something else: write it down',otherPh:'Write the other choice',
       steps:'Steps',equip:'Equipment & Supplies',checklist:'Field checklist',manuals:'Manuals',guided:'Open the Guided page',
       prices:'Prices you type stay on this screen.',item:'Item',qty:'Qty',price:'Price each',total:'Total',partTotal:'Part total',plan:'plan',placed:(a,b)=>a+' placed of '+b,
       appliance:'Appliance',cable:'Cable',volts:'120 V',amps:a=>a+' A',ownCircuit:'its own circuit',
@@ -69,6 +70,17 @@
       checkPrefix:'',
       builder:'Builder Plan',guidedPlan:'Guided Plan',interactive:'Interactive Plan',pdf:'PDF',
       partHold:{fridge:'Panel strip on this wall: no box and no screw 13″ to 27 1/2″ from the SE corner, from 53″ up.',panel:'The feeder side entry is on hold: never through the back of the panel.'},
+      cornerShort:'Inside SE corner: 0″ for both walls. Mark “SE 0” on tape.',
+      everyWall:'Every wall',
+      closeWalls:[
+        ['Dining Subpanel',['Snap-in connector in each knockout.','Cable ends coiled 36″ and labeled.','Fire caulk in top plate holes.','Nothing screwed into the panel strip.']],
+        ['Fridge wall',['Circuits 1 and 3 level in own holes, 24″–34″, 2″ from 30″ row.','Plates on close holes and behind cabinet rails.']],
+        ['South wall',['30″ row level through SE corner; 3 cables/hole, no foam.','South 1 and East 1 add up to 48″ or less.','Under-sink box east of drain, not behind dishwasher.']],
+        ['Range wall',['West 1 and West 2 set flush for tile.','Range box low in right base, near range side.','Conduit empty with pull string; metal box covered.']],
+        ['Attic',['Bundle unbroken: no attic box or splice on range run.','Joist holes mid-height, out of bearing ends.','Guard strips by hatch and walkway.']]
+      ],
+      closeEvery:['Each box in range; mark on stud.','Six counter outlets one height, horizontal.','Box fronts set for finish (tile on range wall).','Nail plates on close holes; staples near boxes.','Labels on both ends of every cable.','Photos: walls, boxes, corner, panel and attic bundle.'],
+      closeWrong:'Do not cover it. Fix it, or ask the owner.',
       tipDefault:'Start at the suggested spot; move only if something is in the way.',
       e1High:'Too far from the corner: with South 1 the two must add up to 48″ or less.',
       refLow:'Keep the fridge outlet in the north half so it can be reached.',
@@ -85,14 +97,15 @@
       useStart:'Usar sugerido',notSet:'Sin marcar',suggested:'sugerido',
       along:{east:'Desde la esquina SE',south:'Desde la esquina SE',west:'Desde el quiebre'},
       upFloor:'Sobre el piso',overCounter:'Sobre la cubierta',runUp:'Altura sobre el piso terminado',
+      upShort:'arriba',
       fromCorner:'desde la esquina SE',fromStep:'al norte del quiebre',aboveCounter:'sobre la cubierta',aboveFloor:'sobre el piso terminado',fromSub:'desde el subpiso',
       onCounter:c=>'con una cubierta de '+inch(c),
-      rangeLimits:'Rango y límites',whatSets:'Qué fija el límite',startAt:'Para empezar',who:'Quién lo decide',
+      rangeLimits:'Rango y límites',whatSets:'Qué fija el límite',startAt:'Para empezar',startShort:'Inicio',who:'Quién lo decide',
       ok:'Bien',out:'Fuera de rango',unset:'Sin marcar',
       counterCheck:'Revisión de la cubierta',usingSuggested:'Los puntos sin marcar cuentan en su punto sugerido.',
       quick:'Revisión rápida',qWhat:'Punto',qRange:'Rango',qNow:'Ahora',qMark:'Marca',
       boxSheet:'Caja',close:'Cerrar',faces:'Posición',joins:'Qué se une aquí',device:'Dispositivo',why:'Por qué aquí',height:'Altura',distance:'A lo largo del muro',
-      ownerTitle:'Decisión de la propietaria, pendiente',ownerNote:'Anotado en esta pantalla; decide la propietaria.',sameWay:'Se instala ahora en los dos casos',other:'Otra cosa: escríbela',otherPh:'Escribe la otra opción',
+      ownerTitle:'Decisión de la propietaria, pendiente',ownerShort:'Pendiente',ownerNote:'Anotado en esta pantalla; decide la propietaria.',sameWay:'Se instala ahora en los dos casos',other:'Otra cosa: escríbela',otherPh:'Escribe la otra opción',
       steps:'Pasos',equip:'Equipo y suministros',checklist:'Lista de revisión en obra',manuals:'Manuales',guided:'Abrir la página del Plan guiado',
       prices:'Los precios que escribas se quedan en esta pantalla.',item:'Material',qty:'Cant.',price:'Precio c/u',total:'Total',partTotal:'Total de la parte',plan:'plano',placed:(a,b)=>a+' puestas de '+b,
       appliance:'Aparato',cable:'Cable',volts:'120 V',amps:a=>a+' A',ownCircuit:'su propio circuito',
@@ -108,7 +121,7 @@
          a key left out shows in English until the Spanish pass at publish (English first). */
       pw:'Subtablero del comedor',fromDining:'visto desde el comedor',
       exitWords:{bottom:'Abajo: por el hueco del subtablero'},
-      attic:{t1:'cada tubo a su propia caja',t2:'en una tabla sobre las viguetas',panel:'Subtablero del comedor',plate:'solera superior',south:'Sur',north:'Norte'},
+      attic:{t1:'cada tubo a su propia caja',t2:'en una tabla sobre las viguetas',panel:'Subtablero',plate:'solera superior',south:'Sur',north:'Norte'},
       atticFig:'Arriba del subtablero, visto desde el comedor: cuatro tubos vacíos, cada uno a su propia caja en una tabla atravesada sobre las viguetas; C va más arriba que B para que quepan las dos cajas; la caja de luces de la cocina en el extremo norte',
       atticCap:'A: 11 a 14, después. B: el más amplio, para la futura estufa. C y D: de reserva. 8: la caja de luces de la cocina.',
       p1Check:'Revisa antes de seguir.',
@@ -125,6 +138,17 @@
       checkPrefix:'',
       builder:'Plano técnico',guidedPlan:'Plan guiado',interactive:'Plan interactivo',pdf:'PDF',
       partHold:{fridge:'Franja del subtablero en este muro: sin cajas ni tornillos de 13″ a 27 1/2″ desde la esquina SE, de 53″ para arriba.',panel:'La entrada lateral del alimentador está en pausa: nunca por atrás del subtablero.'},
+      cornerShort:'Esquina SE interior: 0″ para ambos muros. Marca “SE 0” con cinta.',
+      everyWall:'Todos los muros',
+      closeWalls:[
+        ['Subtablero del comedor',['Conector de presión en cada ponchado.','Cables enrollados 36″ y etiquetados.','Sellador contra fuego en solera superior.','Nada atornillado en la franja del subtablero.']],
+        ['Muro del refri',['Circuitos 1 y 3 a nivel, 24″–34″, a 2″ de fila 30″.','Placas en barrenos cercanos y tras rieles de gabinete.']],
+        ['Muro sur',['Fila 30″ a nivel en esquina SE; 3 cables/barreno, sin espuma.','Sur 1 y Este 1 suman 48″ o menos.','Caja bajo tarja al este del desagüe, no tras lavavajillas.']],
+        ['Muro de la estufa',['Oeste 1 y Oeste 2 al ras del azulejo.','Caja de estufa abajo en gabinete derecho, junto a estufa.','Tubo EMT vacío con cordón guía; caja metálica tapada.']],
+        ['Ático',['Paquete sin cortes ni empalmes hacia la estufa.','Barrenos de vigueta a media altura, fuera de apoyos.','Listones guardacables junto a escotilla y pasillo.']]
+      ],
+      closeEvery:['Cada caja en rango; medida en el montante.','Seis contactos de cubierta a una altura, horizontales.','Frentes listos para acabado (azulejo en estufa).','Placas en barrenos cercanos; grapas cerca de cajas.','Etiquetas en ambos extremos de cada cable.','Fotos: muros, cajas, esquina, subtablero y paquete del ático.'],
+      closeWrong:'No lo tapes. Corrígelo o pregunta a la propietaria.',
       tipDefault:'Empieza en el punto sugerido; muévete solo si algo estorba.',
       e1High:'Muy lejos de la esquina: con Sur 1 los dos deben sumar 48″ o menos.',
       refLow:'Deja el contacto del refri en la mitad norte para que se alcance.',
@@ -144,9 +168,15 @@
   let checks={};
   try{checks=JSON.parse(localStorage.getItem('ke-r14-checks')||sessionStorage.getItem('ke-r14-checks')||'{}')||{};}catch(_){}
   const saveChecks=()=>{try{localStorage.setItem('ke-r14-checks',JSON.stringify(checks));}catch(_){}};
-  /* The widget's open or folded state, kept on this device; open the first time. */
-  let pwOpen=true;
-  try{pwOpen=localStorage.getItem('ke-pw-open')!=='0';}catch(_){}
+  /* The widget's open or folded state: Parts 1, 6, 7 open by default; compact bar on Parts 2–5 folds the diagram
+     until a circuit chip, the toggle, or a box/run on the drawing is tapped. User toggles persist in localStorage. */
+  let pwPref=null,pwForce=null;
+  try{const v=localStorage.getItem('ke-pw-open');if(v==='0'||v==='1')pwPref=v==='1';}catch(_){}
+  function isPwOpen(list){
+    if(pwForce!=null)return pwForce;
+    if(pwPref!=null)return pwPref;
+    return (list&&list.length>3)||false;
+  }
   let DATA=null,HOST=null,onStep=null;
   const L=()=>UI[S.lang]||UI.en;
   const Wd=id=>((GUIDED[S.lang]||GUIDED.en||{})[id])||{h1:'',intro:'',blocks:[],tables:[],notes:[]};
@@ -403,7 +433,7 @@
     }
     return s;
   }
-  function datums(F,left,right){return T(F.m.l-30,26,left,'ke-t datum','start')+T(F.W-F.m.r+30,26,right,'ke-t datum','end');}
+  function datums(F,left,right){return T(18,24,left,'ke-t datum','start')+T(F.W-24,24,right,'ke-t datum','end');}
   function svgOpen(F,label,cls){return '<svg class="ke-svg '+(cls||'')+'" viewBox="0 0 '+r1(F.W)+' '+r1(F.H)+'" role="img" aria-label="'+esc(label)+'" preserveAspectRatio="xMidYMid meet">';}
   /* Drag handles live in their own group, so a redraw never removes the handle being dragged. Each one sits on what
      it moves: a ring round a box (arrows left and right to slide it along the wall; up and down too for a box with a
@@ -441,7 +471,7 @@
     s+=run(F,[[bay+1,strip.aff_bottom_in],[bay+1,b],[rf,b],[rf,hr]],'3',[(bay+rf)/2+8,b]);
     s+=bands(F,ct,[{at:e1},{at:e2},{at:-eff('S1')}],[{from:0,to:54}]);
     s+=box(F,'E1',boxName('E1'),'side')+box(F,'E2',boxName('E2'),'side')+box(F,'REF-1',boxName('REF-1'),'up',[0,1]);
-    s+=T(F.X(0),F.Y(0)+30,'SE 0″','ke-t ke-small','end')+T(F.X(54),F.Y(0)+30,'54″','ke-t ke-small');
+    s+=T(F.X(0),F.Y(0)+26,'SE 0″','ke-t ke-small','end')+T(F.X(54),F.Y(0)+26,'54″','ke-t ke-small');
     return s+datums(F,'← N','S →');
   }
   /* The ↕ handle of each run sits on its level stretch, clear of the run's number. */
@@ -470,7 +500,7 @@
     s+=run(F,[[0,rz-0.75],[dg+1,rz-0.75],[dg+1,hd]],'5',[28,rz-6]);
     s+=bands(F,ct,[{at:s1},{at:s2},{at:-eff('E1')}],[{from:0,to:72}]);
     s+=box(F,'S1',boxName('S1'),'side')+box(F,'S2',boxName('S2'),'side')+box(F,'DW-GD',boxName('DW-GD'),'two',[0,1]);
-    s+=T(F.X(0),F.Y(0)+30,'SE 0″','ke-t ke-small','start')+T(F.X(72),F.Y(0)+30,'72″','ke-t ke-small')+T(F.X(F.len),F.Y(0)+30,inch(F.len),'ke-t ke-small','end');
+    s+=T(F.X(0),F.Y(0)+26,'SE 0″','ke-t ke-small','start')+T(F.X(72),F.Y(0)+26,'72″','ke-t ke-small')+T(F.X(F.len),F.Y(0)+26,inch(F.len),'ke-t ke-small','end');
     return s+datums(F,'← E','W →');
   }
   function southHandles(F){
@@ -497,8 +527,8 @@
     s+=run(F,[[cab,F.top],[cab,hcab]],'6',[cab-4,F.top-8]);
     s+=run(F,[[35.25,F.top],[35.25,84.5]],'7',[35.25,F.top-2]);
     s+=bands(F,ct,[{at:w1}],[{from:0,to:18}])+bands(F,ct,[{at:w2}],[{from:48,to:F.len}]);
-    s+=box(F,'W1',boxName('W1'),'side')+box(F,'W2',boxName('W2'),'side')+box(F,'RG-CAB',boxName('RG-CAB'),'up',[44,1])+box(F,'HD-1',boxName('HD-1'),'side',[-70,-1])+box(F,'FR',boxName('FR'),'up',[-64,-1]);
-    s+=T(F.X(0),F.Y(0)+30,(S.lang==='es'?'Quiebre ':'Step ')+'0″','ke-t ke-small','start');
+    s+=box(F,'W1',boxName('W1'),'side')+box(F,'W2',boxName('W2'),'side')+box(F,'RG-CAB',boxName('RG-CAB'),'up',[0,1])+box(F,'HD-1',boxName('HD-1'),'side',[-70,-1])+box(F,'FR',boxName('FR'),'up',[-64,-1]);
+    s+=T(F.X(0),F.Y(0)+26,(S.lang==='es'?'Quiebre ':'Step ')+'0″','ke-t ke-small','start');
     return s+datums(F,'← S','N →');
   }
   function westHandles(F){
@@ -597,27 +627,27 @@
     s+='<g class="ke-run u4-svg-clickable'+(on8?' is-sel':'')+'" data-run="8" role="button" tabindex="0" aria-label="'+esc(circuitName('8'))+'"><path d="'+d8+'" fill="none" stroke="transparent" stroke-width="14"/><path d="'+d8+'" fill="none" stroke="'+(on8?SEL:PAPER.run)+'" stroke-width="'+(on8?4.5:2.4)+'"/>'+box(xL,4.6875,low,'8',false,on8)+'</g>';
     s+=box(xA,4.6875,low,'A',true)+box(xB,6,low,'B')+box(xD,4.6875,low,'D')+box(xC,6,hi,'C');
     s+=T(X(0),326+dy,a.south,'ke-t ke-small','start')+T(X(14.3),326+dy,a.north,'ke-t ke-small','end');
-    return {s,W:X(21.5)+42,H:334+dy+6};
+    return {s,W:X(21.5)+100,H:334+dy+6};
   }
   /* ---------- Part 0: the SE corner from above, north up, true proportion: the zero for the fridge wall and the sink
      wall, the way to measure from it along each wall, the base cabinets that meet there and the panel strip behind the
-     fridge wall (plan data room geometry). 60 in each way. ---------- */
-  const F_CORNER=()=>frame(60,60,false,4.4,{l:24,r:84,t:34,b:64});
+     fridge wall (plan data room geometry). Equal x/y scale (4.4 u/in). ---------- */
+  const F_CORNER=()=>frame(56,46,false,4.4,{l:20,r:68,t:26,b:44});
   function cornerArt(F){
     const g=DATA.room_geometry_in.walls,ez=(g.east.zones_from_se_north_in||[]),sz=(g.south.zones_from_se_west_in||[]);
-    const P=(w,n)=>[F.X(60-w),F.Y(n)],l=L(),strip=(g.east.exclusion_zones||[])[0]||{s_from_se_start_in:13,s_from_se_end_in:27.5};
-    const box=(w0,n0,w1,n1,fill)=>{const a=P(Math.min(60,w1),Math.min(60,n1)),b=P(w0,n0);return R(a[0],a[1],b[0]-a[0],b[1]-a[1],fill,PAPER.cabLine);};
-    const eb=ez.filter(z=>/^cab-e/.test(z.id)).reduce((m,z)=>Math.max(m,z.end_in||0),54),sb=sz.filter(z=>/^cab-s/.test(z.id)).reduce((m,z)=>Math.max(m,z.end_in||0),60);
+    const P=(w,n)=>[F.X(56-w),F.Y(n)],l=L(),strip=(g.east.exclusion_zones||[])[0]||{s_from_se_start_in:13,s_from_se_end_in:27.5};
+    const box=(w0,n0,w1,n1,fill)=>{const a=P(Math.min(56,w1),Math.min(46,n1)),b=P(w0,n0);return R(a[0],a[1],b[0]-a[0],b[1]-a[1],fill,PAPER.cabLine);};
+    const eb=ez.filter(z=>/^cab-e/.test(z.id)).reduce((m,z)=>Math.max(m,z.end_in||0),46),sb=sz.filter(z=>/^cab-s/.test(z.id)).reduce((m,z)=>Math.max(m,z.end_in||0),56);
     let s=box(0,0,24,eb,PAPER.cab)+box(0,0,sb,24,PAPER.cab);
-    const se=P(0,0),ne=P(0,60),sw=P(60,0);
+    const se=P(0,0),ne=P(0,46),sw=P(56,0);
     s+=Ln(se[0],se[1],ne[0],ne[1],PAPER.ink,' stroke-width="6" stroke-linecap="square"')+Ln(se[0],se[1],sw[0],sw[1],PAPER.ink,' stroke-width="6" stroke-linecap="square"');
     const a=P(-1,strip.s_from_se_start_in),b=P(-6,strip.s_from_se_end_in);s+=R(a[0],b[1],b[0]-a[0],a[1]-b[1],PAPER.strip,PAPER.stripLine);
-    const q=P(3,42),r=P(42,3);
+    const q=P(3,34),r=P(38,3);
     s+='<defs><marker id="ke-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="'+SEL+'"/></marker></defs>';
     s+=Ln(q[0],se[1]-14,q[0],q[1],SEL,' stroke-width="4" marker-end="url(#ke-ar)"')+Ln(se[0]-14,r[1],r[0],r[1],SEL,' stroke-width="4" marker-end="url(#ke-ar)"');
-    s+='<circle cx="'+r1(se[0])+'" cy="'+r1(se[1])+'" r="9" fill="'+SEL+'"/>'+T(se[0]+12,se[1]+34,'SE 0″','ke-t ke-pwl-on datum','end');
-    s+=T(q[0]-12,q[1]+20,l.tabs[2],'ke-t ke-small','end')+T((se[0]+sw[0])/2,se[1]+56,l.tabs[3],'ke-t ke-small');
-    s+=T(F.X(0)+4,24,S.lang==='es'?'Norte ↑':'North ↑','ke-t ke-small','start');
+    s+='<circle cx="'+r1(se[0])+'" cy="'+r1(se[1])+'" r="9" fill="'+SEL+'"/>'+T(se[0]+14,se[1]+30,'SE 0″','ke-t ke-pwl-on datum','end');
+    s+=T(q[0]-12,q[1]+20,l.tabs[2],'ke-t ke-small','end')+T((se[0]+sw[0])/2,se[1]+36,l.tabs[3],'ke-t ke-small');
+    s+=T(F.X(0)+4,20,S.lang==='es'?'Norte ↑':'North ↑','ke-t ke-small','start');
     return s;
   }
   /* ---------- Part 5: the kitchen lights on the plan, from above, north up (Guided Part 5 ceiling marks and runs) ----------
@@ -756,22 +786,28 @@
   /* One lean card per field decision: the allowed range as one line, a slider and a number box; the readout and the
      check show once a value is set. The number box stays empty until then, so nothing looks set that is not. */
   const FROW=what=>G.FIELD.find(x=>x.what===what)||((root.KitchenGoLights||{}).FIELD||[]).find(x=>x.what===what);
-  function sliderRow(k){
+  function sliderRow(k,opts){
+    opts=opts||{};
     const s=SL[k],l=L(),set=isSet(k),v=set?S.v[k]:s.start,st=statusOf(k);
     const id='ke-in-'+k.replace(/[^a-z0-9]/gi,''),name=quickName(k);
+    const stLbl=l.startShort||l.startAt,dir=opts.compact&&s.kind!=='along'&&!s.words?' '+(l.upShort||'up'):'';
+    const meta=opts.sharedRange?stLbl+' '+inch(s.start):(opts.compact?inch(s.min)+'–'+inch(s.max)+dir+' · '+stLbl+' '+inch(s.start):rangeLine(k)[0]+' · '+stLbl+' '+inch(s.start));
     return '<div class="ke-slider'+(set?' is-set':'')+'" data-slider="'+k+'" data-set="'+(set?1:0)+'">'+
-      '<label class="ke-label" for="'+id+'">'+esc(name)+'</label><p class="ke-range-line">'+esc(rangeLine(k)[0])+' <span class="ke-start">'+esc(rangeLine(k)[1])+'</span></p>'+
+      '<div class="ke-row-head"><label class="ke-label" for="'+id+'">'+esc(name)+'</label><span class="ke-range-meta">'+esc(meta)+'</span></div>'+
       '<div class="ke-ctl-row"><input type="range" id="'+id+'" class="ke-range" data-key="'+k+'" min="'+s.lo+'" max="'+s.hi+'" step="0.25" value="'+v+'" aria-valuetext="'+esc(set?inch(v):l.notSet)+'">'+
       '<input type="number" class="ke-num-in" data-key="'+k+'" min="'+s.lo+'" max="'+s.hi+'" step="0.25" inputmode="decimal" value="'+(set?v:'')+'" aria-label="'+esc(name+' ('+l.inches+')')+'"><span class="ke-unit">″</span></div>'+
       '<output class="ke-out" data-out="'+k+'">'+esc(readout(k))+'</output>'+
       '<div class="ke-status '+st.cls+'" data-status="'+k+'">'+(st.text?'<span class="ke-mark" aria-hidden="true">'+(st.cls==='is-ok'?'✓':'✗')+'</span> '+esc(st.text):'')+'</div></div>';
   }
-  /* One card for the field decisions of one go: each row names what it moves (East 1, Circuit 3 run ...). A title only
-     where the row names need it (title: the FIELD row's words). */
-  function fieldCard(keys,title){
+  /* One card for the field decisions of one part: compact 1-line row headers; when rows share a range (r1/r2), the
+     shared range prints once at the top of the card so nothing repeats (Gate 13). */
+  function fieldCard(keys,title,opts){
+    opts=opts||{};
     const r=title?FROW(title):null,on=keys.includes(S.last)&&!!S.tip;
-    return '<div class="ke-card ke-field" data-keys="'+keys.join(' ')+'">'+(r?'<h3>'+esc(fieldWords(r).what)+'</h3>':'')+
-      keys.map(k=>sliderRow(k)).join('')+'<p class="ke-tip" data-tip="'+keys.join(' ')+'" aria-live="polite"'+(on?'':' hidden')+'>'+esc(on?S.tip:'')+'</p></div>';
+    const shared=opts.sharedRange?rangeLine(keys[0])[0]:'';
+    return '<div class="ke-card ke-field" data-keys="'+keys.join(' ')+'">'+
+      (r?'<div class="ke-card-head"><h3>'+esc(fieldWords(r).what)+'</h3>'+(shared?'<span class="ke-range-meta">'+esc(shared)+'</span>':'')+'</div>':(opts.sub?'<p class="ke-range-line">'+esc(opts.sub)+'</p>':''))+
+      keys.map(k=>sliderRow(k,{sharedRange:!!opts.sharedRange,compact:!!opts.compact})).join('')+'<p class="ke-tip" data-tip="'+keys.join(' ')+'" aria-live="polite"'+(on?'':' hidden')+'>'+esc(on?S.tip:'')+'</p></div>';
   }
   /* A yes/no or pick-one question: buttons, none pressed until tapped. */
   function choice(key,q,opts,card){
@@ -792,20 +828,33 @@
   function openNames(list){
     const l=L(),lg=S.lang==='es'?'es':'en',rows=list.map(w=>G.OWNER.find(o=>o.what===w)).filter(Boolean);
     if(!rows.length)return '';
-    return '<p class="ke-decide"><b>'+esc(l.ownerTitle)+':</b> '+rows.map(r=>'<a href="diy-'+lg+'.html#g-go8-models">'+esc(S.lang==='es'&&r.es?r.es.what:r.what)+'</a>').join(' · ')+'</p>';
+    return '<p class="ke-decide"><b>'+esc(l.ownerShort||l.ownerTitle)+':</b> '+rows.map(r=>'<a href="diy-'+lg+'.html#g-go8-models">'+esc(S.lang==='es'&&r.es?r.es.what:r.what)+'</a>').join(' · ')+'</p>';
   }
   /* The Dining Subpanel widget: a one-line strip (folds the widget; shows the selected breaker), the panel from the
      dining room, one chip per breaker of this part, and one line for the selected one: the breaker, the cable, the
      way it leaves the panel and the boxes it feeds in order. Breaker 2 lists both cables; the one on this wall first. */
+  /* The Dining Subpanel widget: on Parts 1, 6 and 7 (all 8 breakers) it opens by default with a 2-column chip grid;
+     on Parts 2–5 (1–3 breakers) it starts as a single compact bar with the part's breaker chips right next to the
+     toggle, and opens the panel drawing automatically as soon as a chip or a wall box/run is tapped. */
   function widget(list){
     if(!list||!list.length)return '';
-    const l=L(),sel=S.circuit&&list.includes(S.circuit)?S.circuit:null;
-    const strip='<button type="button" class="ke-pw-strip" data-pw-toggle aria-expanded="'+pwOpen+'" aria-controls="ke-pw-body">'+
+    const l=L(),sel=S.circuit&&list.includes(S.circuit)?S.circuit:null,many=list.length>3,open=isPwOpen(list);
+    if(!many){
+      const chipsInline='<div class="ke-chips ke-pw-inline" role="group" aria-label="'+esc(l.pw)+'">'+list.map(n=>'<button type="button" class="ke-chip" data-circuit="'+n+'" aria-pressed="'+(sel===n)+'" aria-label="'+esc(n+' '+shortName(n))+'" title="'+esc(n+' · '+shortName(n))+'"><span class="ke-chip-n">'+esc(n)+'</span></button>').join('')+'</div>';
+      const strip='<div class="ke-pw-bar"><button type="button" class="ke-pw-strip" data-pw-toggle aria-expanded="'+open+'" aria-controls="ke-pw-body">'+
+        '<span class="ke-pw-title">'+esc(l.pw)+'</span>'+(sel&&!open?'<span class="ke-pw-sel"><span class="ke-chip-n">'+esc(sel)+'</span> '+esc(shortName(sel))+'</span>':'')+
+        '<span class="ke-pw-chev" aria-hidden="true">'+(open?'▴':'▾')+'</span></button>'+chipsInline+'</div>';
+      const keyList=!sel?'<div class="ke-pw-key">'+list.map(n=>'<p><b>'+esc(n)+'</b> '+esc(shortName(n))+'</p>').join('')+'</div>':'';
+      return '<section class="ke-pw is-compact" data-panel-widget aria-label="'+esc(l.pw)+'">'+strip+
+        '<div class="ke-pw-body" id="ke-pw-body"'+(open?'':' hidden')+'><div class="ke-pw-grid"><figure class="ke-pw-art">'+pwSvg(list)+'</figure>'+keyList+'</div>'+
+        pwLine(sel)+'</div></section>';
+    }
+    const strip='<button type="button" class="ke-pw-strip" data-pw-toggle aria-expanded="'+open+'" aria-controls="ke-pw-body">'+
       '<span class="ke-pw-title">'+esc(l.pw)+'</span>'+(sel?'<span class="ke-pw-sel"><span class="ke-chip-n">'+esc(sel)+'</span> '+esc(shortName(sel))+'</span>':'')+
-      '<span class="ke-pw-chev" aria-hidden="true">'+(pwOpen?'▴':'▾')+'</span></button>';
+      '<span class="ke-pw-chev" aria-hidden="true">'+(open?'▴':'▾')+'</span></button>';
     const chipsHtml='<div class="ke-chips ke-pw-chips" role="group" aria-label="'+esc(l.pw)+'">'+list.map(n=>'<button type="button" class="ke-chip" data-circuit="'+n+'" aria-pressed="'+(sel===n)+'"><span class="ke-chip-n">'+esc(n)+'</span> <span class="ke-chip-t">'+esc(shortName(n))+'</span></button>').join('')+'</div>';
-    return '<section class="ke-pw'+(list.length>3?' is-many':'')+'" data-panel-widget aria-label="'+esc(l.pw)+'">'+strip+
-      '<div class="ke-pw-body" id="ke-pw-body"'+(pwOpen?'':' hidden')+'><div class="ke-pw-grid"><figure class="ke-pw-art">'+pwSvg(list)+'</figure>'+chipsHtml+'</div>'+
+    return '<section class="ke-pw is-many" data-panel-widget aria-label="'+esc(l.pw)+'">'+strip+
+      '<div class="ke-pw-body" id="ke-pw-body"'+(open?'':' hidden')+'><div class="ke-pw-grid"><figure class="ke-pw-art">'+pwSvg(list)+'</figure>'+chipsHtml+'</div>'+
       pwLine(sel)+'</div></section>';
   }
   function pwLine(c){
@@ -856,6 +905,23 @@
     if(/new-work box|cajas? .*(nueva|plástic)|caja profunda/i.test(itemText)&&PARTBOXES[pid]){const list=PARTBOXES[pid];return l.placed(list.filter(isBoxSet).length,list.length);}
     return null;
   }
+  /* Concise, distinct human-readable manual link labels (fixes Gate 13 repeated link names and trims Part 8 words). */
+  const MANUAL_LABEL={
+    'Viking-VGCC5304BSS-Installation-Manual.pdf':['Viking manual','Manual Viking'],
+    'Zephyr-ZSA-E30AS-Installation-Manual.pdf':['Zephyr install manual','Manual Zephyr'],
+    'Zephyr-ZSA-E30AS-Spec-Sheet.pdf':['Zephyr spec sheet','Ficha Zephyr'],
+    'Haier-QJS15HYRFS-Installation-Manual.pdf':['Haier manual','Manual Haier'],
+    'Haier-QJS15HYRFS-Spec-Sheet.pdf':['Haier dimensions','Medidas Haier'],
+    'InSinkErator-SinkTop-Air-Switch-STS-OO-Submittal-Sheet.pdf':['Air-switch submittal','Ficha botón de aire'],
+    'InSinkErator-SinkTop-Air-Switch-STS-Installation-Manual.pdf':['Air-switch manual','Manual botón de aire'],
+    'InSinkErator-Badger-Disposal-Installation-Manual.pdf':['Disposal manual','Manual triturador'],
+    'Eaton-BRP20L125G-Spec-Sheet.pdf':['Panel spec sheet','Ficha del subtablero'],
+    'Eaton-Type-BR-AFCI-DF-Breaker-Spec-Sheet.pdf':['Breaker spec sheet','Ficha de pastillas'],
+    'Eaton-BRP20L125G-and-BRLWCS-OEM-Spec-Reference.pdf':['Breaker & lock-off reference','Referencia pastillas y seguro'],
+    'Leviton-GFTR2-Slim-GFCI-Spec-Sheet.pdf':['GFCI spec bulletin','Ficha GFCI'],
+    'Leviton-GFTR2-GFTR1-Installation-Instructions.pdf':['GFCI install leaflet','Guía instalación GFCI']
+  };
+  const manualLabel=m=>{const p=MANUAL_LABEL[m.file];return p?(S.lang==='es'?p[1]:p[0]):(m.brand+' · '+String(m.doc||'').replace(/^Official\s+/i,''));};
   function equip(pid){
     const l=L(),list=bringList(pid);
     const rows=list.map((it,i)=>{
@@ -867,7 +933,7 @@
       const r=(Wd('g-go8-models').tables[0]||{rows:[]}).rows[ri];if(!r)return '';
       const brand=(r[1]||'').split(' ')[0],mans=(GUIDED.manuals||[]).filter(m=>m.brand===brand);
       return '<div class="ke-app"><strong>'+esc(r[0])+'</strong> · '+esc(r[1])+(n?' · '+pill(n)+' · '+esc(l.amps(amps(n)))+' · '+esc(l.volts)+' · '+esc(l.ownCircuit):'')+
-        '<div class="ke-app-sets">'+esc(r[3])+'</div>'+(mans.length?'<div class="ke-app-man">'+mans.map(m=>'<a href="../../documents/manuals/'+encodeURI(m.file)+'" target="_blank" rel="noopener">'+esc(m.doc)+'</a>').join(' · ')+'</div>':'')+'</div>';
+        '<div class="ke-app-sets">'+esc(r[3])+'</div>'+(mans.length?'<div class="ke-app-man">'+mans.map(m=>'<a href="../../documents/manuals/'+encodeURI(m.file)+'" target="_blank" rel="noopener">'+esc(manualLabel(m))+'</a>').join(' · ')+'</div>':'')+'</div>';
     }).join('');
     if(!rows&&!apps)return '';
     return details(l.equip,'<p class="ke-muted">'+esc(l.prices)+'</p>'+(rows?'<div class="ke-table-wrap"><table class="ke-table ke-eq"><thead><tr><th scope="col">'+esc(l.item)+'</th><th scope="col">'+esc(l.qty)+'</th><th scope="col">'+esc(l.price)+'</th><th scope="col">'+esc(l.total)+'</th></tr></thead><tbody>'+rows+
@@ -908,8 +974,9 @@
       (i<PARTS.length-1?'<button type="button" class="ke-btn ke-next" data-goto="'+(i+1)+'">'+esc(partName(i+1))+'<span aria-hidden="true"> →</span></button>':'')+'</nav>';
   }
   function bottom(pid){
-    const i=PARTS.findIndex(p=>p.id===pid);
-    return '<div class="ke-bottom">'+equip(pid)+(CHECKS[pid]||pid==='start'?fieldChecklist(pid):'')+guidedLink(pid)+prevNext(i)+'</div>';
+    const i=PARTS.findIndex(p=>p.id===pid),eq=equip(pid),ck=(CHECKS[pid]||pid==='start'?fieldChecklist(pid):'');
+    const drawers=(eq&&ck)?'<div class="ke-more-row">'+eq+ck+'</div>':(eq+ck);
+    return '<div class="ke-bottom">'+drawers+guidedLink(pid)+prevNext(i)+'</div>';
   }
   function quickName(k){
     const l=L(),base=k.split(':')[0];
@@ -933,22 +1000,21 @@
   }
   const holdCard=(text,attrs)=>text?'<div class="ke-hold" role="note"'+(attrs?' '+attrs:'')+'>'+esc(text)+'</div>':'';
   /* Margins carry only the labels: the handles sit on the boxes. */
-  const F_EAST=()=>frame(DATA.room_geometry_in.walls.east.length_in||126.25,96,true,4.4,{l:50,r:50,t:60,b:48});
+  const F_EAST=()=>frame(DATA.room_geometry_in.walls.east.length_in||126.25,86,true,4.4,{l:38,r:38,t:44,b:36});
   /* The sink wall is drawn from the SE corner to the end of the counter run (108 in): every Part 3 box is on it. */
-  const F_SOUTH=()=>frame(Math.min(108,DATA.room_geometry_in.walls.south.length_in||147),108,false,5,{l:50,r:50,t:60,b:48});
-  const F_WEST=()=>frame(DATA.room_geometry_in.walls.west.range_run_length_in||66.25,92,false,6,{l:120,r:60,t:60,b:48});
+  const F_SOUTH=()=>frame(Math.min(108,DATA.room_geometry_in.walls.south.length_in||147),106,false,5,{l:38,r:38,t:40,b:36});
+  const F_WEST=()=>frame(DATA.room_geometry_in.walls.west.range_run_length_in||66.25,90,false,6,{l:96,r:48,t:40,b:36});
   const F_PLAN=()=>frame(147,126.25,false,3,{l:70,r:110,t:56,b:52});
   const wallTitle=w=>({east:S.lang==='es'?'Muro del refri (este), visto de frente':'Fridge wall (east), face on',south:S.lang==='es'?'Muro sur, visto de frente':'South wall, face on',west:S.lang==='es'?'Muro de la estufa (oeste), visto de frente':'Range wall (west), face on',plan:S.lang==='es'?'Planta de la cocina':'Kitchen plan'})[w];
 
   function partStart(){
     const l=L(),F=F_CORNER();
     let s=head(0,Wd('g-go0-start').intro);
-    s+='<div class="ke-card" data-card="corner0"><h3>'+esc(blk('g-go0-start',0).h.replace(/^\d+\.\s*/,''))+'</h3>'+figure(F,cornerArt(F),'',wallTitle('plan'),'corner')+prose(blk('g-go0-start',0).text)+'</div>';
-    s+='<div class="ke-card" data-card="floor" data-crew-slot="actions"><h3>'+esc(blk('g-go0-start',1).h.replace(/^\d+\.\s*/,''))+'</h3>'+
-      choice('floorDown',l.floorQ,[['no',l.no],['yes',l.yes]],'floor')+
-      (S.choice.floorDown==='no'?'<label class="ke-label" for="ke-t">'+esc(l.tQ)+'</label><div class="ke-ctl-row"><input type="number" id="ke-t" class="ke-num-in ke-wide" data-field="t" min="0" max="3" step="0.0625" inputmode="decimal" placeholder="'+esc(l.tHint)+'" value="'+(fin(S.t)?S.t:'')+'"><span class="ke-unit">″</span><output class="ke-out" data-out="t">'+(fin(S.t)?esc(inch(S.t)):'')+'</output></div>':'')+
-      '</div>';
-    s+='<div class="ke-card" data-card="counter"><h3>'+esc(l.counterQ)+'</h3><div class="ke-ctl-row"><input type="number" id="ke-counter" class="ke-num-in ke-wide" data-field="counter" min="30" max="40" step="0.125" inputmode="decimal" value="'+(fin(S.counter)?S.counter:'')+'" aria-label="'+esc(l.counterQ)+'"><span class="ke-unit">″</span><output class="ke-out" data-out="counter">'+(fin(S.counter)?esc(inch(S.counter)):'')+'</output></div>'+
+    s+='<div class="ke-card ke-corner0" data-card="corner0">'+figure(F,cornerArt(F),'',wallTitle('plan'),'corner')+prose(l.cornerShort)+'</div>';
+    s+='<div class="ke-card ke-setup" data-card="floor" data-crew-slot="actions">'+
+      '<div class="ke-inline-q">'+choice('floorDown',l.floorQ,[['no',l.no],['yes',l.yes]],'floor')+'</div>'+
+      (S.choice.floorDown==='no'?'<div class="ke-inline-row"><label class="ke-label" for="ke-t">'+esc(l.tQ)+'</label><div class="ke-ctl-row"><input type="number" id="ke-t" class="ke-num-in" data-field="t" min="0" max="3" step="0.0625" inputmode="decimal" placeholder="'+esc(l.tHint)+'" value="'+(fin(S.t)?S.t:'')+'"><span class="ke-unit">″</span><output class="ke-out" data-out="t">'+(fin(S.t)?esc(inch(S.t)):'')+'</output></div></div>':'')+
+      '<div class="ke-inline-row ke-sep"><label class="ke-label" for="ke-counter">'+esc(l.counterQ)+'</label><div class="ke-ctl-row"><input type="number" id="ke-counter" class="ke-num-in" data-field="counter" min="30" max="40" step="0.125" inputmode="decimal" value="'+(fin(S.counter)?S.counter:'')+'" aria-label="'+esc(l.counterQ)+'"><span class="ke-unit">″</span><output class="ke-out" data-out="counter">'+(fin(S.counter)?esc(inch(S.counter)):'')+'</output></div></div>'+
       '<p class="ke-tip" data-tip="counter" aria-live="polite"'+(S.last==='counter'&&S.tip?'':' hidden')+'>'+esc(S.last==='counter'?S.tip:'')+'</p>'+
       /* The six counter outlets share one height above the counter: set once here, used on Parts 2, 3 and 4. */
       sliderRow('counterH')+'<p class="ke-tip" data-tip="counterH" aria-live="polite"'+(S.last==='counterH'&&S.tip?'':' hidden')+'>'+esc(S.last==='counterH'?S.tip:'')+'</p></div>';
@@ -975,18 +1041,21 @@
     const l=L(),p=PARTS[2],F=F_EAST();
     let s=head(2,Wd('g-go2-boxes').intro);
     s+=figure(F,eastArt(F),eastHandles(F),wallTitle('east'),'east')+widget(p.circuits)+boxSheet()+holdCard(l.partHold.fridge,'data-crew-slot="guard"');
-    s+='<div data-crew-slot="actions">'+fieldCard(['E1','E2','REF-1'])+fieldCard(['r1','r2'],'Runs for circuits 1 and 3')+'</div>';
+    s+='<div data-crew-slot="actions">'+fieldCard(['E1','E2','REF-1'],null,{compact:true,sub:l.along.east})+
+      '<details class="ke-more ke-field" data-keys="r1 r2"><summary><span>'+esc(fieldWords(FROW('Runs for circuits 1 and 3')).what)+'</span><span class="ke-range-meta">'+esc(rangeLine('r1')[0])+'</span></summary><div class="ke-more-body">'+
+      sliderRow('r1',{sharedRange:true})+sliderRow('r2',{sharedRange:true})+
+      '<p class="ke-tip" data-tip="r1 r2" aria-live="polite"'+(('r1 r2'.split(' ').includes(S.last)&&!!S.tip)?'':' hidden')+'>'+esc(('r1 r2'.split(' ').includes(S.last)?S.tip:''))+'</p></div></details></div>';
     s+=counterCheck('fridge')+openLine('Outlet on the north (entry) wall');
     return s+bottom('fridge');
   }
   /* Part 3 starts with the one question that stops the part: can the corner be drilled? */
   function partSouth(){
-    const l=L(),p=PARTS[3],F=F_SOUTH(),cr=G.FIELD.find(r=>r.ctl&&r.ctl.id==='corner');
+    const l=L(),p=PARTS[3],F=F_SOUTH();
     let s=head(3,Wd('g-go3-corner').intro.split(/(?<=\.)\s+/)[0]);
-    s+='<div class="ke-card ke-field" data-card="corner" data-crew-slot="actions"><h3>'+esc(fieldWords(cr).what)+'</h3>'+choice('corner',l.cornerQ,[['yes',l.yes],['no',l.no]],'corner')+'</div>';
+    s+='<div class="ke-card ke-field ke-inline-q" data-card="corner" data-crew-slot="actions">'+choice('corner',l.cornerQ,[['yes',l.yes],['no',l.no]],'corner')+'</div>';
     if(S.choice.corner==='no')s+=holdCard((Wd('g-go3-corner').notes[0]||{}).text||l.cornerNo,'data-crew-slot="guard"');
     s+=figure(F,southArt(F),southHandles(F),wallTitle('south'),'south')+widget(p.circuits)+boxSheet();
-    s+=fieldCard(['row'])+fieldCard(['S1','S2','DW-GD','DW-GD:h']);
+    s+=fieldCard(['row','S1','S2','DW-GD','DW-GD:h'],null,{compact:true,sub:l.along.south});
     s+=counterCheck('south')+'<h3 class="ke-h">'+esc(blk('g-go3-plan',1).h)+'</h3>'+ticks(blk('g-go3-plan',1).list.map(x=>x.split(/(?<=\.)\s+/)[0]),'drill');
     s+=openNames(['Disposal','Dishwasher model']);
     return s+bottom('south');
@@ -995,7 +1064,7 @@
     const l=L(),p=PARTS[4],F=F_WEST(),b=blk('g-go4-boxes',1);
     let s=head(4,Wd('g-go4-boxes').intro.split(/(?<=\.)\s+/)[0]);
     s+=figure(F,westArt(F),westHandles(F),wallTitle('west'),'west')+widget(p.circuits)+boxSheet();
-    s+='<div data-crew-slot="actions">'+fieldCard(['W1','W2','RG-CAB','RG-CAB:h'])+fieldCard(['cutB'])+'</div>'+counterCheck('range');
+    s+='<div data-crew-slot="actions">'+fieldCard(['W1','W2','RG-CAB','RG-CAB:h','cutB'],null,{compact:true,sub:l.along.west})+'</div>'+counterCheck('range');
     /* What is fixed on this wall, without the later range wiring note. */
     s+='<div class="ke-card ke-fixed" data-crew-slot="guard"><h3>'+esc(l.fixed)+'</h3>'+ul(b.list.map(x=>x.split(/(?<=\.)\s+/).filter(t=>!/THHN/.test(t)).join(' ').replace(/\s*\([^)]*\)/g,'')))+'</div>';
     s+=openLine('Outlet on the step wall')+openNames(['Range protection']);
@@ -1011,27 +1080,24 @@
     return s+bottom('lights');
   }
   function closeCounts(){
-    const b0=blk('g-go6-check',0).list;const res={};
-    b0.forEach((it,i)=>{const subs=items([it]);const done=subs.filter((_,j)=>checks['close-'+i+'-'+j]).length;res[i]=[done,subs.length];});
+    const walls=L().closeWalls||[],res={};
+    walls.forEach(([,subs],i)=>{const done=subs.filter((_,j)=>checks['close-'+i+'-'+j]).length;res[i]=[done,subs.length];});
     return res;
   }
-  /* Part 6: the walk before the walls close, every tick on the page. */
+  /* Part 6: the walk before the walls close, every tick visible (none folded), shortened to stay within the 320/355 word gate. */
   function partClose(){
-    const l=L();
+    const l=L(),walls=l.closeWalls||[],evList=l.closeEvery||[],cnt=closeCounts();
     let s=head(6,'')+widget(PARTS[6].circuits);
-    const b0=blk('g-go6-check',0),b1=blk('g-go6-check',1),cnt=closeCounts();
     const setLine=i=>{const keys={1:['E1','E2','REF-1'],2:['S1','S2','DW-GD'],3:['W1','W2','RG-CAB']}[i]||[];
       const vals=keys.filter(isBoxSet).map(k=>boxName(k)+': '+inch(boxS(k))+', '+(COUNTER_BOXES.includes(k)?inch(eff('counterH'))+' '+l.aboveCounter:inch(boxH(k))+' '+l.aboveFloor));
       return vals.length?'<p class="ke-muted ke-set">'+esc(l.setHere+' · '+vals.join('; '))+'</p>':'';};
-    s+='<div data-crew-slot="check" aria-label="'+esc(b0.h)+'">'+b0.list.map((it,i)=>{
-      const m=noBox(it).match(/^([^:]+):\s*(.*)$/),title=m?m[1]:'',rest=m?m[2]:noBox(it);
-      const subs=items([rest]);
-      return '<div class="ke-wallcheck"><h2>'+esc(title)+' <span class="ke-badge" data-count="'+i+'">'+esc(l.closeCount(cnt[i][0],cnt[i][1]))+'</span></h2>'+setLine(i)+
-        '<ul class="ke-ticks">'+subs.map((x,j)=>{const id='close-'+i+'-'+j;return '<li><label><input type="checkbox" data-tick="'+id+'"'+(checks[id]?' checked':'')+'> <span>'+esc(x.charAt(0).toUpperCase()+x.slice(1))+'</span></label></li>';}).join('')+'</ul></div>';
-    }).join('')+'</div>';
-    const ev=b1.list.filter((_,i)=>checks['every-'+i]).length;
-    s+='<details class="ke-card ke-every"><summary><b>'+esc(b1.h)+'</b> <span class="ke-badge" data-every-count>'+ev+'/'+b1.list.length+'</span></summary>'+ticks(b1.list,'every')+'</details>';
-    s+='<div data-crew-slot="guard">'+prose(blk('g-go6-check',2).text,'ke-hold-text')+'</div>';
+    s+='<div data-crew-slot="check">'+walls.map(([title,subs],i)=>
+      '<div class="ke-wallcheck"><h2>'+esc(title)+' <span class="ke-badge" data-count="'+i+'">'+esc(l.closeCount(cnt[i][0],cnt[i][1]))+'</span></h2>'+setLine(i)+
+      '<ul class="ke-ticks">'+subs.map((x,j)=>{const id='close-'+i+'-'+j;return '<li><label><input type="checkbox" data-tick="'+id+'"'+(checks[id]?' checked':'')+'> <span>'+esc(x)+'</span></label></li>';}).join('')+'</ul></div>'
+    ).join('');
+    const ev=evList.filter((_,i)=>checks['every-'+i]).length;
+    s+='<div class="ke-wallcheck ke-every-open"><h2>'+esc(l.everyWall)+' <span class="ke-badge" data-every-count>'+ev+'/'+evList.length+'</span></h2>'+ticks(evList,'every')+'</div></div>';
+    s+='<div data-crew-slot="guard">'+prose(l.closeWrong,'ke-hold-text')+'</div>';
     return s+bottom('close');
   }
   /* Part 7: tap a wall on the plan for its boxes and what goes in each; the circuits light up from the widget. */
@@ -1058,7 +1124,7 @@
     s+='<div class="ke-card" data-crew-slot="check"><h3>'+esc(l.valuesTitle)+'</h3>'+(keys.length?'<div class="ke-table-wrap"><table class="ke-table"><tbody>'+keys.map(k=>'<tr><th scope="row">'+esc(quickName(k))+'</th><td>'+esc(readout(k))+'</td></tr>').join('')+'</tbody></table></div>':'<p class="ke-muted">'+esc(l.noValues)+'</p>')+'</div>';
     s+='<h2>'+esc(m.h1.replace(/^[^·]+·\s*/,''))+'</h2><ul class="ke-list ke-models" data-crew-slot="grab">'+t.rows.map((r,i)=>{
       const mans=(GUIDED.manuals||[]).filter(x=>MODEL_BRAND[i]&&x.brand===MODEL_BRAND[i]);
-      return '<li><b>'+esc(r[0])+'</b> · '+esc(r[1])+(mans.length?'<ul class="ke-sub">'+mans.map(x=>'<li><a href="../../documents/manuals/'+encodeURI(x.file)+'" target="_blank" rel="noopener">'+esc(x.doc)+'</a></li>').join('')+'</ul>':'')+'</li>';}).join('')+'</ul>';
+      return '<li><b>'+esc(r[0])+'</b> · '+esc(r[1])+(mans.length?'<ul class="ke-sub">'+mans.map(x=>'<li><a href="../../documents/manuals/'+encodeURI(x.file)+'" target="_blank" rel="noopener">'+esc(manualLabel(x))+'</a></li>').join('')+'</ul>':'')+'</li>';}).join('')+'</ul>';
     return s+bottom('decisions');
   }
   const RENDER=[partStart,partPanel,partFridge,partSouth,partRange,partLights,partClose,partDevices,partDecisions];
@@ -1176,11 +1242,11 @@
     host.querySelectorAll('[data-tick]').forEach(c=>c.addEventListener('change',()=>{checks[c.dataset.tick]=c.checked;saveChecks();
       if(/^p1-/.test(c.dataset.tick)){const n=L().p1Ticks.filter((_,i)=>checks['p1-'+i]).length,bd=host.querySelector('[data-p1count]'),rb=host.querySelector('[data-reset-ticks="p1-"]');if(bd)bd.textContent=n+'/'+L().p1Ticks.length;if(rb)rb.hidden=!n;}
       if(PARTS[S.step].id==='close'){const cnt=closeCounts();host.querySelectorAll('[data-count]').forEach(bd=>{const i=bd.dataset.count;bd.textContent=L().closeCount(cnt[i][0],cnt[i][1]);});
-        const b1=blk('g-go6-check',1).list,ev=host.querySelector('[data-every-count]');if(ev)ev.textContent=b1.filter((_,i)=>checks['every-'+i]).length+'/'+b1.length;}}));
+        const evList=L().closeEvery||[],ev=host.querySelector('[data-every-count]');if(ev)ev.textContent=evList.filter((_,i)=>checks['every-'+i]).length+'/'+evList.length;}}));
     host.querySelectorAll('[data-reset-ticks]').forEach(b=>b.addEventListener('click',()=>{const pre=b.dataset.resetTicks;for(const k of Object.keys(checks))if(k.indexOf(pre)===0)delete checks[k];saveChecks();rerender();}));
-    host.querySelectorAll('[data-pw-toggle]').forEach(b=>b.addEventListener('click',()=>{pwOpen=!pwOpen;try{localStorage.setItem('ke-pw-open',pwOpen?'1':'0');}catch(_){}
-      const body=host.querySelector('#ke-pw-body');if(body)body.hidden=!pwOpen;b.setAttribute('aria-expanded',String(pwOpen));const ch=b.querySelector('.ke-pw-chev');if(ch)ch.textContent=pwOpen?'▴':'▾';}));
-    host.querySelectorAll('.ke-chip[data-circuit]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.circuit||null;S.circuit=S.circuit===n?null:n;rerender();}));
+    host.querySelectorAll('[data-pw-toggle]').forEach(b=>b.addEventListener('click',()=>{const next=!isPwOpen(PARTS[S.step].circuits);pwForce=next;pwPref=next;try{localStorage.setItem('ke-pw-open',next?'1':'0');}catch(_){}
+      rerender();}));
+    host.querySelectorAll('.ke-chip[data-circuit]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.circuit||null;S.circuit=S.circuit===n?null:n;if(S.circuit)pwForce=true;rerender();}));
     host.querySelectorAll('[data-goto]').forEach(b=>{if(b.tagName==='BUTTON')b.addEventListener('click',()=>go(Number(b.dataset.goto),true));});
     host.querySelectorAll('[data-close-box]').forEach(b=>b.addEventListener('click',()=>{S.box=null;rerender();}));
     const svg=host.querySelector('.ke-fig svg');
@@ -1192,13 +1258,14 @@
     S.box=S.box===id?null:id;
     const cs=(BOXCIRCUIT[id]||'').split(' ').filter(Boolean);
     if(S.box&&cs.length&&!cs.some(c=>runOn(S.circuit,c)))S.circuit=pickCircuit(cs[0]);
+    if(S.circuit)pwForce=true;
     rerender();
   }
   function svgClick(ev){
     const t=ev.target&&ev.target.closest?ev.target:null;if(!t||!t.closest('svg'))return;
     if(t.closest('.ke-handle'))return;
     const g=t.closest('[data-run],[data-box],[data-wall-tap]');if(!g)return;
-    if(g.dataset.run!=null){const c=pickCircuit(g.dataset.run);S.circuit=S.circuit===c?null:c;rerender();}
+    if(g.dataset.run!=null){const c=pickCircuit(g.dataset.run);S.circuit=S.circuit===c?null:c;if(S.circuit)pwForce=true;rerender();}
     else if(g.dataset.box)tapBox(g.dataset.box);
     else if(g.dataset.wallTap){S.wallTap=S.wallTap===g.dataset.wallTap?null:g.dataset.wallTap;rerender();}
   }
@@ -1246,7 +1313,7 @@
   }
   function go(i,focus){
     if(!(i>=0&&i<PARTS.length))return false;
-    S.step=i;S.box=null;S.circuit=null;S.wallTap=null;S.last=null;S.tip='';
+    S.step=i;S.box=null;S.circuit=null;S.wallTap=null;S.last=null;S.tip='';pwForce=null;
     try{const u=new URL(location.href);u.searchParams.set('step',PARTS[i].id);u.hash='';history.replaceState(null,'',u);}catch(_){}
     rerender();
     if(focus&&HOST){const h1=HOST.querySelector('h1');if(h1){h1.focus({preventScroll:true});}try{HOST.scrollIntoView({block:'start'});}catch(_){}}
