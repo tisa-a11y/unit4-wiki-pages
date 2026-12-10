@@ -8,10 +8,10 @@
 
 | File | What | Pages | SHA-256 (first 16) |
 |---|---|---|---|
-| `src/build_r13.py` | generator: facts, words and drawings for both editions | — | `b02f08b4683775ac` |
+| `src/build_r13.py` | generator: facts, words and drawings for both editions | — | `c84d94d0229e1daa` |
 | `src/guided.css`, `src/builder.css` | styles, taken from Kitchen electrical R14.1 | — | — |
-| `diy-en.html` / `diy-en.pdf` | Guided Plan (crew), Parts 0 to 7 plus the owner list | 23 | `c93f7350576783c9` / `11a07febabd05bcd` |
-| `builder-en.html` / `builder-en.pdf` | Builder Plan, Parts 0 to 8 plus open decisions | 10 | `2b86923a5c86e692` / `7746b6c76eecdf53` |
+| `diy-en.html` / `diy-en.pdf` | Guided Plan (crew), Parts 0 to 7 plus the owner list | 23 | `b140d7e6834350ee` / `5eae74cd4d87daeb` |
+| `builder-en.html` / `builder-en.pdf` | Builder Plan, Parts 0 to 8 plus open decisions | 10 | `1f2ef84eb3f0aacc` / `bff261eeb1e2e43c` |
 | `index.html`, `whole-unit-elec-guide.js` | replaced Interactive page: red notice points rooms to R13 and subpanel to R14.1 Part 1; Print PDF and Cmd+P print the active part in the on-screen language with localized whole-plan PDF links | — | — |
 
 The print button (`#u4hPdfBtn`) and browser print (`Cmd+P`) on the whole-unit page print the part currently on screen, in the language currently on screen (`EN`, `ES`, or `RU`), without interactive controls, and include a localized whole-plan PDF link bar (`./diy-en.pdf`, `./builder-en.pdf`, and Kitchen R14 Part 1 `g-1-{en,es}.pdf` / `k-1-{en,es}.pdf`); the R9 master-sheet button is gone from this page and from `plans/dining-subpanel/` (which keeps Kitchen R14 Part 1). In `plans/vendor/u4-plan-nav.js` only the `whole-unit-electrical` print entry changed.
@@ -98,7 +98,7 @@ plan-producer 2026-12-09-r26 (+ review checklist), unit4-plan-producer 2026-12-0
 - Guided 23 pages (new `g-part5-hall`), Builder 10, Bathroom R6 4; one page per sheet.
 - `tools/check_print_sheets.py`: R13 Guided 0, Builder 0; R6 138 (pre-existing baseline 137; +2 code section numbers read as decimals, −1 backend phrase).
 - 390×844 (screens · words · controls), targets as §6: Part 0 1.46·196·0, 1.50·188·0, 1.19·120·0. Part 1 1.76·170·0, call 1.28·256·0, 0.82·119·0, 1.01·130·0. Part 2 1.75·150·0, call 1.09·212·0, 0.92·104·0. Part 3 1.64·163·0, 1.17·159·0, 1.60·182·0, 0.95·112·0. Part 4 1.52·154·0. Part 5 1.55·170·0, 1.11·167·0, hallway 1.20·138·0. Part 6 1.50·150·0, call 1.11·196·0, 0.76·95·0. Part 7 1.26·247·0. Owner 1.00·194·0. Sideways overflow 0 px. All within target.
-- Rendered and looked at (PNG): the changed figure pages (Guided Part 3 west and east/south with the T1 close-up, Part 5 hallway, Part 6; Builder Parts 4–5, 8); label collisions on the hallway figure and the west-wall B20-R label fixed.
+- Rendered and looked at (PNG, `tools/pdf_pages.js`): Guided sheets 1, 2, 5, 6, 12, 13, 14, 17, 18, 19, 20, 22, 23; Builder sheets 2, 3, 5, 6, 8, 9, 10; Bathroom R6 BE-01 and BE-03. Fixed from the look: hallway figure line through the switch 1 label, west-wall B20-R label over the wall edge, T1 close-up label touching plate B, takeoff capping count (24, not 32), R6 BE-01 photo-check text pushed off the sheet (R6 text then checked page by page against the pre-pass PDF: nothing clipped). Guided sheets 3, 7, 9, 10, 15, 16, 21 and Builder 1, 4, 7 changed by a sentence each: checked by the 390×844 counts and the print-sheet checker, not opened as PNG.
 - `tools/fast_preflight.py` ok; pre-push gate 9/9 on every push (usability 13/13).
 
 **Not changed (left):** the bathroom Interactive (`bathroom-electrical-app.js`, EN/ES/RU) still says metal octagon sconce boxes, strip 7/16″, ~45 ft and ~160 ft; Spanish files stale (above); kitchen R14.2 light-box text says one 5-port connector set fits later joins (it does not for six cables).

@@ -513,7 +513,7 @@ def t1_svg(W=360, fs=13):
         yb = Y(10.6875)
         o.append(f'<line x1="{x0}" y1="{yb}" x2="{x0 + pw}" y2="{yb}" stroke="#8c7444" stroke-width="3"/>')
         o.append(t(x0 + 6, yb + 18, "bead 10 11/16″", "ctx", "start", f' style="font-size:{fs}px"'))
-        cx = x0 + pw / 2 + 20
+        cx = x0 + pw - 12 - pw_in * s_ / 2
         o.append(f'<rect x="{cx - pw_in * s_ / 2}" y="{Y(cx_h) - ph_in * s_ / 2}" width="{pw_in * s_}" height="{ph_in * s_}" rx="3" fill="#fff" stroke="{TEAL}" stroke-width="2.4"/>')
         o.append(f'<circle cx="{cx}" cy="{Y(cx_h)}" r="3" fill="{TEAL}"/>')
         o.append(t(x0 + 6, top + 18, f"centre {inch(cx_h)} up", "lab", "start", f' style="font-size:{fs}px"'))
@@ -1225,7 +1225,7 @@ def builder() -> str:
         ("Bathroom", "V1 and T1 deep 1-gang plastic, 22 cu in or more (T1 already in); deep 2-gang plastic, 32 cu in or more (BSW); 1/2″ rings for V1 and BSW; Lutron MS-VPS2H; Decora switch; 24 cu in ceiling fixture box; 2 plastic sconce boxes"),
         ("Switch boxes", "5 old-work plastic, 20 cu in or more (dining, living, bedroom, hallway 2; 4 with hallway B)"),
         ("Attic boxes", "2 metal 4-11/16″ square by 2-1/8″ with covers; 1 metal 4″ square from the owner’s stock; clamps or NM connectors; ground pigtails"),
-        ("Capping now", "221-412, one per conductor end (hot and neutral): attic boxes 12 cables and the 4 light feeds, 32"),
+        ("Capping now", "221-412, one per conductor end (hot and neutral): 8 cables in the attic boxes and the 4 light feeds, 24"),
         ("Guard strips", "1×2, count on site; screws for joists; fire caulk for top-plate holes"),
         ("Later, breakers", "2 BRN120AFCS (11, 12), 1 BR120 (13), 1 BRN120A1CS (14)"),
         ("Later, conduit A", "#12 THHN: 2 black, 2 red, 4 white, 1 green, about 10 ft each; marker tape 11 to 14 for each hot and neutral pair"),
