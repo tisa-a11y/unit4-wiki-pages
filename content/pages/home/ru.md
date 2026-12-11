@@ -1,6 +1,5 @@
-## Эта неделя · 8–14 дек.
+## Эта и следующая недели · Электрика
 
-- **Ванная: подготовка к плитке.** Окно и наличник, обрамление двери и черновая электрика. [Ванная](#bathroom) · [План панелей](#plan:bathroom-wainscot) · [Электроплан ванной](#plan:bathroom-electrical)
-- **Кухня: черновая электрика (Rev R14.2),** линии 1–8, часть за частью от подщитка. [Кухня](#kitchen) · [Электрика](#electrical) · [Интерактивный план R14.2](#plan:kitchen-electrical) · [Пошаговый PDF R14.2](#doc:2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_EN)
-- **Согласование работ по электрике, чердаку и молдингам** с решениями среды (питание щитка, место люка на чердак, молдинги). [Электрика](#electrical) · [Чердак](#attic-access) · [Молдинги спальни](#bedroom)
-- **Прачечная: подготовка к доставке техники 14 дек.** [Прачечная](#laundry) · [План двери Мерфи](#plan:murphy-door)
+- **Электрика кухни** · [Полное руководство](#doc:2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_EN) · [Обзор кухни](#kitchen)
+- **Участки по стенам** · [Стена с холодильником](#doc:2026-12-10_U4_Kitchen-Electrical_Guided_Part-2_Fridge-Wall_EN) · [Стена с мойкой](#doc:2026-12-10_U4_Kitchen-Electrical_Guided_Part-3_Sink-Wall_EN) · [Стена с плитой](#doc:2026-12-10_U4_Kitchen-Electrical_Guided_Part-4_Range-Wall_EN) · [Освещение кухни](#doc:2026-12-10_U4_Kitchen-Electrical_Guided_Part-5_Kitchen-Lights_EN)
+- **Электрический подщиток (Только для электрика)** · [Руководство к части 1](#doc:2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_EN) · [Обзор электрики](#electrical)

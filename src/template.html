@@ -372,51 +372,6 @@ html[data-theme="dark"] .u4-wpin-btn.is-primary {
   color: #1f5f7a;
   flex-shrink: 0;
 }
-/* Home Quick-Launch Strip */
-#u4-home-plans-strip {
-  margin: 12px 0 16px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1.5px solid rgba(31, 95, 122, 0.34);
-  background: rgba(31, 95, 122, 0.07);
-}
-.u4-home-plans-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 9px;
-}
-.u4-home-plans-title {
-  font-size: 13px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #1f5f7a;
-}
-.u4-home-plans-chips {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 8px;
-}
-.u4-home-plan-chip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 11px;
-  border-radius: 7px;
-  border: 1px solid rgba(31, 95, 122, 0.3);
-  background: rgba(255, 255, 255, 0.72);
-  color: inherit !important;
-  font-size: 12.5px;
-  font-weight: 700;
-  text-decoration: none !important;
-}
-.u4-home-plan-chip:hover {
-  border-color: #1f5f7a;
-}
 /* Dark Theme Overrides */
 html[data-theme="dark"] .u4-plan-launch-card {
   border-color: rgba(124, 192, 220, 0.35);
@@ -431,8 +386,7 @@ html[data-theme="dark"] .u4-plan-launch-card:hover {
   background: rgba(124, 192, 220, 0.2);
 }
 html[data-theme="dark"] .u4-plan-launch-kicker,
-html[data-theme="dark"] .u4-plan-launch-cta,
-html[data-theme="dark"] .u4-home-plans-title {
+html[data-theme="dark"] .u4-plan-launch-cta {
   color: #8fd0ec;
 }
 html[data-theme="dark"] .u4-phase-card {
@@ -459,14 +413,6 @@ html[data-theme="dark"] .u4-inline-plan-pill.is-alt {
 html[data-theme="dark"] .u4-rail-plan-tag {
   background: rgba(124, 192, 220, 0.18);
   color: #8fd0ec;
-}
-html[data-theme="dark"] #u4-home-plans-strip {
-  border-color: rgba(124, 192, 220, 0.32);
-  background: rgba(124, 192, 220, 0.08);
-}
-html[data-theme="dark"] .u4-home-plan-chip {
-  background: rgba(24, 31, 35, 0.88);
-  border-color: rgba(124, 192, 220, 0.28);
 }
 </style>
 </head><body>
@@ -889,14 +835,6 @@ main > .bar #path{display:none!important}
 .docs li a:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .docs .k{margin-left:auto;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:11px}
 .docs .k-interactive{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
-.docs details.u4-doc-group{margin:14px 0 0}
-.docs details.u4-doc-group > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:2px 4px;border-bottom:1px solid var(--line);font-size:15px;font-weight:700;letter-spacing:.01em;color:var(--fg);cursor:pointer}
-.docs details.u4-doc-group > summary::-webkit-details-marker{display:none}
-.docs details.u4-doc-group > summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--fg);border-bottom:2px solid var(--fg);transform:rotate(45deg);transition:transform 160ms ease;flex:none;margin-right:6px}
-.docs details.u4-doc-group[open] > summary::after{transform:rotate(-135deg)}
-.docs details.u4-doc-group > summary:hover{color:var(--accent)}
-.docs details.u4-doc-group > summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-.docs .u4-doc-group-n{font-weight:600;color:var(--muted)}
 .docs details:not(.u4-doc-group){margin:16px 0 0}
 .docs details:not(.u4-doc-group) > summary{min-height:44px;display:flex;align-items:center;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}
 
@@ -1293,10 +1231,12 @@ nav.rail a.sub.subsec-link:hover,nav.rail a.sub.subsec-link.is-sec-active{backgr
 .u4-subpage-row-arrow{flex:none;font:700 15px/1 var(--mono);color:var(--accent)}
 
 /* Wave 3F: Scannable Key Facts Strip, Sidebar Previews & Subroom Document Trees */
-.u4-facts-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;max-width:74ch;margin:10px 0 16px}
+.u4-facts-strip{display:grid;grid-template-columns:1fr;gap:12px;max-width:74ch;margin:16px 0 24px}
+@media(min-width:700px){.u4-facts-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .u4-fact-card{padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--panel);display:grid;gap:3px}
-.u4-fact-k{font:700 10.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.u4-fact-v{font:600 13px/1.35 var(--body);color:var(--fg)}
+.u4-fact-k{font:600 13px/1.4 var(--body);color:var(--muted)}
+.u4-fact-v{font:400 16px/1.55 var(--body);color:var(--fg)}
+@media(max-width:760px){.u4-subpage-tab,.u4-subsec-pill{min-height:44px;box-sizing:border-box;font-size:14px}.u4-subsec-pills{gap:8px}}
 .u4-room-summary{max-width:70ch;font-size:15px;line-height:1.5;color:var(--fg);margin:4px 0 12px}
 .rail-subdocs-group{margin:2px 0}
 .rail-subcat-row{display:flex;align-items:center;gap:2px}
@@ -1352,6 +1292,7 @@ main > .bar button.small.themebtn:hover{background:var(--accent-soft)}
 
 /* Three Distinct Plan-Type Visual Widgets & Icons (Interactive -> Guided -> Builder -> Reference, Newest First) */
 :root{
+  --u4-doc-group-surface:#e5ecef;
   --u4-pk-int-fg:#12485e;--u4-pk-int-bg:#e3eef2;--u4-pk-int-bd:#1f5f7a;--u4-pk-int-tile:#1f5f7a;--u4-pk-int-ink:#ffffff;
   --u4-pk-gui-fg:#194d27;--u4-pk-gui-bg:#e4f0e6;--u4-pk-gui-bd:#2f6b3f;--u4-pk-gui-tile:#255d34;--u4-pk-gui-ink:#ffffff;
   --u4-pk-bld-fg:#6e3c00;--u4-pk-bld-bg:#f7ecd9;--u4-pk-bld-bd:#9a5b06;--u4-pk-bld-tile:#854a00;--u4-pk-bld-ink:#ffffff;
@@ -1359,6 +1300,7 @@ main > .bar button.small.themebtn:hover{background:var(--accent-soft)}
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
+    --u4-doc-group-surface:#26343b;
     --u4-pk-int-fg:#a6dcf2;--u4-pk-int-bg:#182c36;--u4-pk-int-bd:#5ca6c4;--u4-pk-int-tile:#7cc0dc;--u4-pk-int-ink:#0d181d;
     --u4-pk-gui-fg:#a9e6b7;--u4-pk-gui-bg:#172a1d;--u4-pk-gui-bd:#5aa86e;--u4-pk-gui-tile:#8fd19e;--u4-pk-gui-ink:#0e1d13;
     --u4-pk-bld-fg:#f7cf86;--u4-pk-bld-bg:#2b2112;--u4-pk-bld-bd:#c4882b;--u4-pk-bld-tile:#f0b75a;--u4-pk-bld-ink:#1d1406;
@@ -1366,47 +1308,110 @@ main > .bar button.small.themebtn:hover{background:var(--accent-soft)}
   }
 }
 :root[data-theme="dark"],html[data-theme="dark"]{
+  --u4-doc-group-surface:#26343b;
   --u4-pk-int-fg:#a6dcf2;--u4-pk-int-bg:#182c36;--u4-pk-int-bd:#5ca6c4;--u4-pk-int-tile:#7cc0dc;--u4-pk-int-ink:#0d181d;
   --u4-pk-gui-fg:#a9e6b7;--u4-pk-gui-bg:#172a1d;--u4-pk-gui-bd:#5aa86e;--u4-pk-gui-tile:#8fd19e;--u4-pk-gui-ink:#0e1d13;
   --u4-pk-bld-fg:#f7cf86;--u4-pk-bld-bg:#2b2112;--u4-pk-bld-bd:#c4882b;--u4-pk-bld-tile:#f0b75a;--u4-pk-bld-ink:#1d1406;
   --u4-pk-ref-fg:#cfd7da;--u4-pk-ref-bg:#20272b;--u4-pk-ref-bd:#65747a;--u4-pk-ref-tile:#a8b4b8;--u4-pk-ref-ink:#111619;
 }
-.docs details.u4-doc-group{margin:16px 0 0;--pk-fg:var(--u4-pk-ref-fg);--pk-bg:var(--u4-pk-ref-bg);--pk-bd:var(--u4-pk-ref-bd);--pk-tile:var(--u4-pk-ref-tile);--pk-ink:var(--u4-pk-ref-ink)}
+/* Plans & Docs heading, plan-type summaries, and document rows. */
+.docs > .u4-docs-heading{font:700 28px/1.15 var(--display);margin:0 0 18px;padding:0;border:0}
+.docs .u4-docs-count{font:400 14px/1.3 var(--body);color:var(--muted);white-space:nowrap}
+.docs details.u4-doc-group{
+  --pk-bd:var(--u4-pk-ref-bd);
+  --pk-tile:var(--u4-pk-ref-tile);
+  --pk-ink:var(--u4-pk-ref-ink);
+  margin:0 0 16px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--panel);
+}
+.docs details.u4-doc-group.is-kind-interactive{--pk-bd:var(--u4-pk-int-bd);--pk-tile:var(--u4-pk-int-tile);--pk-ink:var(--u4-pk-int-ink)}
+.docs details.u4-doc-group.is-kind-guided{--pk-bd:var(--u4-pk-gui-bd);--pk-tile:var(--u4-pk-gui-tile);--pk-ink:var(--u4-pk-gui-ink)}
+.docs details.u4-doc-group.is-kind-builder{--pk-bd:var(--u4-pk-bld-bd);--pk-tile:var(--u4-pk-bld-tile);--pk-ink:var(--u4-pk-bld-ink)}
+.docs details.u4-doc-group > summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  min-height:68px;
+  padding:12px 18px 12px 13px;
+  border-left:3px solid var(--pk-bd);
+  border-radius:7px;
+  background:var(--u4-doc-group-surface);
+  color:var(--fg);
+  cursor:pointer;
+  list-style:none;
+}
+.docs details.u4-doc-group[open] > summary{border-radius:7px 7px 0 0}
+.docs details.u4-doc-group > summary::-webkit-details-marker{display:none}
+.docs details.u4-doc-group > summary::after{
+  content:"";
+  flex:none;
+  width:8px;
+  height:8px;
+  margin-right:2px;
+  border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+  transform:rotate(-45deg);
+}
+.docs details.u4-doc-group[open] > summary::after{transform:rotate(45deg)}
+.docs details.u4-doc-group > summary:hover .u4-doc-group-hd{color:var(--accent)}
+.docs details.u4-doc-group > summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.docs .u4-doc-group-lead{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.docs .u4-doc-group-ico{width:20px;height:20px;border-radius:4px;background:var(--pk-tile);color:var(--pk-ink);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.docs .u4-doc-group-ico svg{width:18px;height:18px;display:block}
+.docs .u4-doc-group-copy{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.docs .u4-doc-group-hd{font:700 20px/1.2 var(--body)}
+.docs .u4-doc-group-n{font:400 13px/1.3 var(--body);margin-left:4px;color:var(--muted);white-space:nowrap}
+.docs .u4-doc-group-role{font:400 13px/1.4 var(--body);color:var(--muted)}
+.docs ul{gap:0!important}
+.docs details.u4-doc-group > .u4-doc-group-items{padding:0 16px;border-top:1px solid var(--line)}
+.docs details.u4-doc-group > .u4-doc-group-items > ul{margin:0;padding:0!important}
+.docs details.u4-plan-family{margin:0;border-bottom:1px solid var(--line)}
+.docs details.u4-plan-family:last-child{border-bottom:0}
+.docs details.u4-plan-family > summary{display:flex;align-items:center;min-height:44px;padding:5px 8px;cursor:pointer;list-style:none;font:650 16px/1.3 var(--body);color:var(--fg)}
+.docs details.u4-plan-family > summary::-webkit-details-marker{display:none}
+.docs details.u4-plan-family > summary::before{content:"";width:7px;height:7px;margin-right:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);flex:none}
+.docs details.u4-plan-family[open] > summary::before{transform:rotate(45deg)}
+.docs details.u4-plan-family > summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.docs .u4-plan-family-parts{margin:0 0 0 24px;padding:0 8px 0 12px!important;border-left:2px solid var(--line)}
 .docs li{max-width:none}
-.docs details.u4-doc-group.is-kind-interactive{--pk-fg:var(--u4-pk-int-fg);--pk-bg:var(--u4-pk-int-bg);--pk-bd:var(--u4-pk-int-bd);--pk-tile:var(--u4-pk-int-tile);--pk-ink:var(--u4-pk-int-ink)}
-.docs details.u4-doc-group.is-kind-guided{--pk-fg:var(--u4-pk-gui-fg);--pk-bg:var(--u4-pk-gui-bg);--pk-bd:var(--u4-pk-gui-bd);--pk-tile:var(--u4-pk-gui-tile);--pk-ink:var(--u4-pk-gui-ink)}
-.docs details.u4-doc-group.is-kind-builder{--pk-fg:var(--u4-pk-bld-fg);--pk-bg:var(--u4-pk-bld-bg);--pk-bd:var(--u4-pk-bld-bd);--pk-tile:var(--u4-pk-bld-tile);--pk-ink:var(--u4-pk-bld-ink)}
-.docs details.u4-doc-group > summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:7px 12px;border:1px solid var(--line);border-left:4px solid var(--pk-bd);border-radius:8px;background:var(--pk-bg);color:var(--fg)}
-.docs details.u4-doc-group > summary:hover{border-color:var(--pk-bd);color:var(--fg)}
-.docs .u4-doc-group-lead{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 auto;flex-wrap:wrap}
-.docs .u4-doc-group-ico{width:28px;height:28px;border-radius:6px;background:var(--pk-tile);color:var(--pk-ink);display:inline-flex;align-items:center;justify-content:center;flex:none}
-.docs .u4-doc-group-ico svg{width:16px;height:16px;display:block}
-.docs .u4-doc-group-hd{font-size:15px;font-weight:700;color:var(--fg);line-height:1.25}
-.docs .u4-doc-group-role{font:600 11px/1.25 var(--mono);color:var(--pk-fg);padding:2px 7px;border-radius:999px;border:1px solid var(--pk-bd);background:var(--panel);white-space:nowrap}
-.docs li a.u4-plan-card{--pk-fg:var(--u4-pk-ref-fg);--pk-bg:var(--u4-pk-ref-bg);--pk-bd:var(--u4-pk-ref-bd);--pk-tile:var(--u4-pk-ref-tile);--pk-ink:var(--u4-pk-ref-ink);display:grid;grid-template-columns:36px minmax(0,1fr);gap:6px 11px;align-items:start;min-height:54px;padding:10px 12px;border:1px solid var(--line);border-left:4px solid var(--pk-bd);border-radius:8px;background:var(--panel);color:var(--fg);text-decoration:none}
-.docs li a.u4-plan-card.is-kind-interactive{--pk-fg:var(--u4-pk-int-fg);--pk-bg:var(--u4-pk-int-bg);--pk-bd:var(--u4-pk-int-bd);--pk-tile:var(--u4-pk-int-tile);--pk-ink:var(--u4-pk-int-ink);background:var(--pk-bg);color:var(--fg)}
-.docs li a.u4-plan-card.is-kind-guided{--pk-fg:var(--u4-pk-gui-fg);--pk-bg:var(--u4-pk-gui-bg);--pk-bd:var(--u4-pk-gui-bd);--pk-tile:var(--u4-pk-gui-tile);--pk-ink:var(--u4-pk-gui-ink)}
-.docs li a.u4-plan-card.is-kind-builder{--pk-fg:var(--u4-pk-bld-fg);--pk-bg:var(--u4-pk-bld-bg);--pk-bd:var(--u4-pk-bld-bd);--pk-tile:var(--u4-pk-bld-tile);--pk-ink:var(--u4-pk-bld-ink)}
-.docs li a.u4-plan-card:hover{border-color:var(--pk-bd);background:var(--pk-bg);color:var(--fg)}
-.docs .u4-plan-type-tile{grid-row:1 / span 2;width:36px;height:36px;border-radius:8px;background:var(--pk-tile);color:var(--pk-ink);display:inline-flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
-.docs .u4-plan-type-tile svg{width:19px;height:19px;display:block}
-.docs .u4-plan-card .u4-doc-title{font-size:14.5px;font-weight:600;line-height:1.35;color:var(--fg);min-width:0;overflow-wrap:anywhere}
-.docs .u4-plan-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
-.docs .u4-plan-type-pill{display:inline-flex;align-items:center;gap:4px;font:700 10.5px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:2.5px 8px;border-radius:999px;background:var(--pk-bg);color:var(--pk-fg);border:1px solid var(--pk-bd);white-space:nowrap}
-.docs .u4-plan-card.is-kind-interactive .u4-plan-type-pill{background:var(--pk-tile);color:var(--pk-ink);border-color:var(--pk-tile)}
-.docs .u4-plan-date-pill{display:inline-flex;align-items:center;font:600 11px/1.2 var(--mono);padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--fg);border:1px solid var(--line);white-space:nowrap}
-@media (min-width:720px){
-  .docs li a.u4-plan-card{grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:8px 12px}
-  .docs .u4-plan-type-tile{grid-row:1;margin-top:0}
-  .docs .u4-plan-meta{justify-content:flex-end}
+.docs li + li{border-top:1px solid var(--line)}
+.docs li a.u4-plan-card{
+  display:grid;
+  grid-template-columns:18px minmax(0,1fr) 20px;
+  gap:4px 10px;
+  align-items:start;
+  min-height:44px;
+  padding:8px 6px;
+  border:0;
+  border-radius:4px;
+  background:transparent;
+  color:var(--fg);
+  text-decoration:none;
 }
+.docs li a.u4-plan-card:hover{background:var(--bg)}
+.docs li a.u4-plan-card:hover .u4-doc-title{text-decoration:underline}
+.docs li a.u4-plan-card:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;background:var(--bg)}
+.docs .u4-plan-type-tile{grid-area:1 / 1;display:grid;place-items:center;width:18px;height:20px;color:var(--muted)}
+.docs .u4-plan-type-tile svg{width:18px;height:18px;display:block}
+.docs .u4-plan-card .u4-doc-title{grid-area:1 / 2;font:500 16px/1.4 var(--body);min-width:0;overflow-wrap:anywhere}
+.docs .u4-plan-meta{grid-area:2 / 2;display:flex;align-items:center;flex-wrap:wrap;gap:3px 7px;min-width:0;color:var(--muted)}
+.docs .u4-plan-type-pill{padding:0}
+.docs .u4-plan-date-pill{display:inline-flex;align-items:center;gap:4px;font:400 12px/1.4 var(--body);text-transform:none;letter-spacing:normal;padding:0;border:0;border-radius:0;background:transparent;color:var(--muted);white-space:normal}
+.docs .u4-plan-meta > span + span::before{content:"·";margin-right:4px;color:var(--muted)}
+.docs .u4-plan-row-arrow{grid-area:1 / 3 / span 2;align-self:center;text-align:right;font:500 17px/1 var(--body);color:var(--muted)}
+.docs .u4-plan-card.is-family-full .u4-doc-title{font-weight:700}
+.docs .u4-plan-card.is-family-full .u4-plan-date-pill{font-weight:650;color:var(--accent)}
+.docs li a.u4-plan-card:hover .u4-plan-row-arrow{color:var(--accent)}
 @media (max-width:460px){
-  .docs .u4-doc-group-role{display:none}
+  .docs details.u4-doc-group > summary{padding:12px 13px 12px 10px;gap:10px}
+  .docs details.u4-doc-group > .u4-doc-group-items{padding:0 8px}
+  .docs .u4-plan-family-parts{margin-left:12px;padding-left:8px!important}
+  .docs .u4-doc-group-lead{gap:10px}
+  .docs li a.u4-plan-card{gap:4px 8px;padding:7px 5px}
 }
-.u4-home-plan-chip-main{display:inline-flex;align-items:center;gap:6px;min-width:0}
-.u4-home-plan-chip-ico{width:20px;height:20px;border-radius:5px;background:var(--u4-pk-int-tile);color:var(--u4-pk-int-ink);display:inline-flex;align-items:center;justify-content:center;flex:none}
-.u4-home-plan-chip-ico svg{width:12.5px;height:12.5px;display:block}
-.u4-home-plan-chip-date{font:600 10.5px/1.2 var(--mono);color:var(--muted);white-space:nowrap;flex:none}
 nav.rail a.sub.rail-doc-link.is-interactive{flex-wrap:wrap;gap:3px 6px;padding:5px 7px;border-radius:6px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
 nav.rail a.sub.rail-doc-link.is-interactive .rail-doc-label{flex:1 1 100%;white-space:normal;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 nav.rail a.sub.rail-doc-link.is-interactive[aria-current="page"]{background:var(--accent);color:var(--panel)}
@@ -1519,16 +1524,60 @@ a.u4-inline-interactive:hover{text-decoration:underline}
 .u4-zoom-inline-view.is-panning{cursor:grabbing}
 .u4-zoom-inline-stage{position:relative;display:inline-block;max-width:100%;transform-origin:center center}
 .u4-zoom-inline-stage svg{display:block;max-width:100%;height:auto}
-.u4-pdf-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:8px 0 10px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
-.u4-pdf-page-hint{font:500 12px/1.2 var(--mono);color:var(--muted);margin-left:auto}
-.u4-pdf-zoom-viewport{position:relative;overflow:auto;max-height:76vh;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);touch-action:pan-x pan-y}
+#doc:has(>.viewer.is-pdf), .viewer.is-pdf{max-width:none}
+main:has(>#doc>.viewer.is-pdf){padding-top:14px;padding-bottom:12px!important}
+main:has(>#doc>.viewer.is-pdf) > .bar{margin-bottom:8px}
+main:has(>#doc>.viewer.is-pdf) > .bar :is(#backBtn,#status,#u4PinDragPill){display:none!important}
+.u4-pdf-heading{display:flex;align-items:center;flex-wrap:wrap;gap:0 14px;margin-bottom:6px}
+.viewer.is-pdf .u4-pdf-heading h1{flex:1 1 240px;margin:6px 0;font-size:clamp(18px,2vw,23px);text-wrap:pretty;overflow-wrap:anywhere}
+.u4-pdf-heading .vbar .btn{display:inline-flex;align-items:center;min-height:44px;padding:5px 8px}
+.u4-pdf-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:4px 8px;border:1px solid var(--line);border-radius:8px 8px 0 0;background:var(--panel)}
+.u4-pdf-controls,.u4-pdf-page-controls{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.u4-pdf-toolbar [hidden],.u4-pdf-short-label{display:none}
+.u4-pdf-actions{margin-inline-start:auto}
+.u4-pdf-toolbar :is(button,input,.u4-direct-pdf-btn){min-width:44px;min-height:44px}
+.u4-pdf-toolbar .u4-zoom-bar{padding:0;gap:0}
+.u4-pdf-toolbar .u4-zoom-pct{min-width:56px}
+.u4-pdf-tool,.u4-pdf-toolbar .u4-direct-pdf-btn{
+  display:inline-flex;align-items:center;justify-content:center;padding:0 8px;border:1px solid transparent;
+  border-radius:6px;background:transparent;color:var(--fg);font:600 13px/1.1 var(--body);white-space:nowrap;cursor:pointer
+}
+.u4-pdf-tool:hover,.u4-pdf-toolbar .u4-direct-pdf-btn:hover,.u4-pdf-tool[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+.u4-pdf-tool[aria-pressed="true"]{border-color:var(--accent)}
+.u4-pdf-tool:disabled{opacity:.45;cursor:default}
+.u4-pdf-page-controls{font:600 13px/1 var(--mono);color:var(--muted)}
+.u4-pdf-page-controls input{width:44px;padding:0 3px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;text-align:center;appearance:textfield}
+.u4-pdf-page-controls input::-webkit-inner-spin-button,.u4-pdf-page-controls input::-webkit-outer-spin-button{appearance:none;margin:0}
+.u4-pdf-page-total{padding:0 3px}
+.u4-pdf-toolbar :focus-visible,.u4-pdf-zoom-viewport:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.u4-pdf-zoom-viewport{
+  position:relative;height:var(--u4-pdf-viewport-height,65dvh);min-height:200px;overflow:auto;
+  overflow-anchor:none;overscroll-behavior:contain;scrollbar-gutter:stable;
+  border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;background:var(--bg);touch-action:pan-x pan-y
+}
 .u4-pdf-zoom-viewport.is-zoomed{cursor:grab}
-.u4-pdf-zoom-viewport.is-zoomed.is-panning{cursor:grabbing}
-.u4-pdf-zoom-sizer{position:relative;min-width:100%}
-.u4-pdf-zoom-stage{position:relative;transform-origin:0 0;display:inline-block;min-width:100%}
-.u4-pdf-page-card{display:grid;gap:4px;margin-bottom:14px;justify-items:start}
-.u4-pdf-page-box{position:relative;display:inline-block;max-width:100%}
-.u4-pdf-page-box .pdfpage{display:block;max-width:100%;height:auto}
+.u4-pdf-zoom-viewport.is-panning{cursor:grabbing;user-select:none}
+.u4-pdf-zoom-sizer{position:relative;min-height:100%;overflow:clip}
+.u4-pdf-zoom-stage{position:absolute;top:12px;left:12px;transform-origin:0 0}
+.u4-pdf-zoom-stage > .pdfpages{gap:16px;justify-items:center}
+.u4-pdf-zoom-stage .msg{margin:12px;color:var(--muted)}
+.u4-pdf-page-card{display:grid;gap:4px;justify-items:start}
+.u4-pdf-page-box{position:relative;background:#fff;border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,.22)}
+.u4-pdf-page-box .pdfpage{display:block;width:100%;height:100%;border:0;border-radius:inherit;box-shadow:none}
+.viewer.is-pdf .vframe{height:var(--u4-pdf-viewport-height,65dvh);min-height:200px}
+@media (max-width:760px){
+  main:has(>#doc>.viewer.is-pdf){padding-top:7px}
+  main:has(>#doc>.viewer.is-pdf) > .bar{display:none}
+  .u4-pdf-heading{gap:0 6px}
+  .viewer.is-pdf .u4-pdf-heading h1{flex-basis:170px}
+  .u4-pdf-toolbar{gap:4px 6px;padding:3px 5px}
+  .u4-pdf-actions{margin-inline-start:0}
+}
+@media (max-width:460px){
+  .u4-pdf-long-label{display:none}
+  .u4-pdf-short-label{display:inline}
+  .u4-pdf-toolbar .u4-pin-pill{padding-inline:7px}
+}
 .u4-pin-layer{position:absolute;inset:0;pointer-events:none;z-index:12;overflow:visible}
 .u4-pin-host{position:relative!important}
 
@@ -2689,39 +2738,10 @@ nav.rail a.u4-rail-pdf-btn::before {
   display: none !important;
   content: none !important;
 }
-.u4-home-plan-pair {
-  display: inline-flex;
-  align-items: stretch;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  background: var(--panel);
-}
-.u4-home-plan-pair .u4-home-plan-chip {
-  border: 0 !important;
-  border-radius: 0 !important;
-  flex: 1 1 auto;
-}
 :root[data-theme="dark"] .u4-lead-pic img[src$=".svg"] {
   background: #ecefed;
   border: 1.5px solid #39444a;
   padding: 6px;
-}
-.u4-home-plan-pdf {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 6px 9px;
-  border-left: 1px solid var(--line);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--accent);
-  background: var(--bg);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.u4-home-plan-pdf:hover {
-  background: var(--accent-soft);
 }
 /* U4_SIDEBAR_POLISH_V1_CSS_END */
 </style>
@@ -4120,119 +4140,6 @@ function u4SetupTransformZoom(viewportEl, stageEl, barEl, opts){
   apply();
   return ctrl;
 }
-function u4SetupScrollZoom(viewportEl, stageEl, sizerEl, barEl){
-  if (!viewportEl || !stageEl || !sizerEl || viewportEl.__u4ZoomCtrl) return viewportEl && viewportEl.__u4ZoomCtrl;
-  const st = { scale: 1, baseW: 0, baseH: 0 };
-  const measureBase = () => {
-    const prevT = stageEl.style.transform;
-    stageEl.style.transform = "";
-    st.baseW = Math.max(stageEl.scrollWidth || stageEl.offsetWidth || viewportEl.clientWidth || 320, 200);
-    st.baseH = Math.max(stageEl.scrollHeight || stageEl.offsetHeight || 240, 120);
-    stageEl.style.transform = prevT;
-    if (st.scale > 1.001) {
-      sizerEl.style.width = Math.ceil(st.baseW * st.scale) + "px";
-      sizerEl.style.height = Math.ceil(st.baseH * st.scale) + "px";
-    } else {
-      sizerEl.style.width = "";
-      sizerEl.style.height = "";
-    }
-  };
-  const apply = (nextScale, focalX, focalY) => {
-    if (!st.baseW || !st.baseH) measureBase();
-    const oldScale = st.scale;
-    st.scale = u4ClampZoom(nextScale);
-    const vr = viewportEl.getBoundingClientRect();
-    const fx = typeof focalX === "number" ? (focalX - vr.left) : (vr.width / 2);
-    const fy = typeof focalY === "number" ? (focalY - vr.top) : (vr.height / 2);
-    const docX = (viewportEl.scrollLeft + fx) / (oldScale || 1);
-    const docY = (viewportEl.scrollTop + fy) / (oldScale || 1);
-
-    if (st.scale > 1.001) {
-      sizerEl.style.width = Math.ceil(st.baseW * st.scale) + "px";
-      sizerEl.style.height = Math.ceil(st.baseH * st.scale) + "px";
-      stageEl.style.transform = "scale(" + st.scale + ")";
-      viewportEl.scrollLeft = Math.max(0, docX * st.scale - fx);
-      viewportEl.scrollTop = Math.max(0, docY * st.scale - fy);
-    } else {
-      stageEl.style.transform = "";
-      sizerEl.style.width = "";
-      sizerEl.style.height = "";
-      if (oldScale > 1.001) { viewportEl.scrollLeft = 0; }
-    }
-    viewportEl.classList.toggle("is-zoomed", st.scale > 1.001);
-    if (barEl) {
-      const pct = barEl.querySelector("[data-u4-zoom-reset]");
-      const bOut = barEl.querySelector("[data-u4-zoom-out]");
-      const bIn = barEl.querySelector("[data-u4-zoom-in]");
-      if (pct) pct.textContent = Math.round(st.scale * 100) + "%";
-      if (bOut) bOut.disabled = st.scale <= 1.01;
-      if (bIn) bIn.disabled = st.scale >= 2.99;
-    }
-    if (typeof window.__u4PositionActivePinSteer === "function") window.__u4PositionActivePinSteer();
-  };
-  if (barEl) {
-    barEl.addEventListener("click", ev => {
-      if (ev.target.closest("[data-u4-zoom-out]")) apply(st.scale - 0.25);
-      else if (ev.target.closest("[data-u4-zoom-in]")) apply(st.scale + 0.25);
-      else if (ev.target.closest("[data-u4-zoom-reset]")) apply(1);
-    });
-  }
-  viewportEl.addEventListener("wheel", ev => {
-    if (!ev.ctrlKey && !ev.metaKey) return;
-    ev.preventDefault();
-    apply(st.scale + (ev.deltaY < 0 ? 0.2 : -0.2), ev.clientX, ev.clientY);
-  }, { passive: false });
-
-  let pan = null;
-  viewportEl.addEventListener("pointerdown", ev => {
-    if (st.scale <= 1.01 || window.__u4PinArmed || window.__u4PinDragging) return;
-    if (ev.pointerType === "mouse" && ev.button !== 0) return;
-    if (ev.target.closest("button, a, input, .u4-pin-marker, [data-u4-pin-trigger]")) return;
-    pan = { id: ev.pointerId, sx: ev.clientX, sy: ev.clientY, sl: viewportEl.scrollLeft, stp: viewportEl.scrollTop };
-    viewportEl.classList.add("is-panning");
-    try { viewportEl.setPointerCapture(ev.pointerId); } catch(e){}
-  });
-  viewportEl.addEventListener("pointermove", ev => {
-    if (!pan || ev.pointerId !== pan.id) return;
-    viewportEl.scrollLeft = pan.sl - (ev.clientX - pan.sx);
-    viewportEl.scrollTop = pan.stp - (ev.clientY - pan.sy);
-  });
-  const endPan = ev => {
-    if (!pan || (ev && ev.pointerId !== pan.id)) return;
-    pan = null;
-    viewportEl.classList.remove("is-panning");
-  };
-  viewportEl.addEventListener("pointerup", endPan);
-  viewportEl.addEventListener("pointercancel", endPan);
-
-  let pinch = null;
-  viewportEl.addEventListener("touchstart", ev => {
-    if (ev.touches && ev.touches.length === 2) {
-      const dx = ev.touches[0].clientX - ev.touches[1].clientX;
-      const dy = ev.touches[0].clientY - ev.touches[1].clientY;
-      pinch = { dist: Math.hypot(dx, dy) || 1, startScale: st.scale, mx: (ev.touches[0].clientX + ev.touches[1].clientX) / 2, my: (ev.touches[0].clientY + ev.touches[1].clientY) / 2 };
-    }
-  }, { passive: true });
-  viewportEl.addEventListener("touchmove", ev => {
-    if (!pinch || !ev.touches || ev.touches.length !== 2) return;
-    ev.preventDefault();
-    const dx = ev.touches[0].clientX - ev.touches[1].clientX;
-    const dy = ev.touches[0].clientY - ev.touches[1].clientY;
-    const d = Math.hypot(dx, dy) || 1;
-    apply(pinch.startScale * (d / pinch.dist), pinch.mx, pinch.my);
-  }, { passive: false });
-  viewportEl.addEventListener("touchend", ev => { if (!ev.touches || ev.touches.length < 2) pinch = null; }, { passive: true });
-
-  const ctrl = {
-    getScale: () => st.scale,
-    setScale: (z, fx, fy) => apply(z, fx, fy),
-    measureBase,
-    reset: () => apply(1)
-  };
-  viewportEl.__u4ZoomCtrl = ctrl;
-  apply(1);
-  return ctrl;
-}
 function enhanceZoomableInlineContent(docEl){
   if (!docEl) return;
   docEl.querySelectorAll(".mdbody svg").forEach((svg, idx) => {
@@ -4420,7 +4327,7 @@ function setUniversalPinArmed(on){
   document.querySelectorAll("[data-u4-pin-trigger]").forEach(btn => {
     btn.classList.toggle("is-armed", u4PinState.armed);
     btn.setAttribute("aria-pressed", u4PinState.armed ? "true" : "false");
-    btn.textContent = u4PinState.armed ? t("pinPillArmed") : t("pinPillIdle");
+    syncUniversalPinButtonLabel(btn);
   });
   const ban = document.getElementById("u4PinArmBanner");
   if (ban) {
@@ -4428,10 +4335,18 @@ function setUniversalPinArmed(on){
     ban.hidden = !u4PinState.armed;
   }
 }
-function syncUniversalPinChromeLabels(){
-  document.querySelectorAll("[data-u4-pin-trigger]").forEach(btn => {
+function syncUniversalPinButtonLabel(btn){
+  if (btn.id === "u4PdfPinBtn"){
+    const labels = pdfViewerLabels();
+    btn.textContent = u4PinState.armed ? "✕" : "⊕ " + labels.pin;
+    btn.setAttribute("aria-label", u4PinState.armed ? labels.cancelPin : labels.pinSpot);
+    btn.title = btn.getAttribute("aria-label");
+  } else {
     btn.textContent = u4PinState.armed ? t("pinPillArmed") : t("pinPillIdle");
-  });
+  }
+}
+function syncUniversalPinChromeLabels(){
+  document.querySelectorAll("[data-u4-pin-trigger]").forEach(syncUniversalPinButtonLabel);
   const ban = document.getElementById("u4PinArmBanner");
   if (ban) ban.textContent = t("pinArmBanner");
   document.querySelectorAll(".u4-zoom-inline-head > span").forEach(sp => { sp.textContent = t("zoomDiagramLbl"); });
@@ -4465,7 +4380,7 @@ function stampDocPinAnchors(){
 function resolvePinDropTarget(clientX, clientY){
   const el = document.elementFromPoint(clientX, clientY);
   if (!el) return null;
-  if (el.closest("[data-u4-pin-trigger], #u4ActivePinSteer, .u4-zoom-bar, #u4AiFloatingDock, #u4VoiceChatDialog, nav.rail, .bar, .mobile, #u4CameraModal")) return null;
+  if (el.closest("[data-u4-pin-trigger], #u4ActivePinSteer, .u4-zoom-bar, .u4-pdf-toolbar, #u4AiFloatingDock, #u4VoiceChatDialog, nav.rail, .bar, .mobile, #u4CameraModal")) return null;
 
   const lb = document.getElementById("u4GalLightbox");
   if (lb && !lb.hidden) {
@@ -5300,20 +5215,20 @@ function u4PlanTypeIconSvg(kind){
 }
 function u4PlanGroupRoleLabel(kind){
   const es = LANG === "es", ru = LANG === "ru";
-  if (kind === "interactive") return ru ? "Пошагово на экране" : (es ? "Paso a paso en pantalla" : "Tap-through tool");
-  if (kind === "guided") return ru ? "Пошаговый гид" : (es ? "Guía paso a paso" : "Field crew guide");
-  if (kind === "builder") return ru ? "Полные чертежи" : (es ? "Planos técnicos" : "Full trade reference");
-  if (kind === "reference") return ru ? "Инструкции" : (es ? "Manuales y fichas" : "Manuals & specs");
+  if (kind === "interactive") return ru ? "Открыть план" : (es ? "Abrir el plan" : "Open the plan");
+  if (kind === "guided") return ru ? "Инструкции по шагам" : (es ? "Instrucciones paso a paso" : "Step-by-step instructions");
+  if (kind === "builder") return ru ? "Чертежи и размеры" : (es ? "Planos y medidas" : "Drawings and dimensions");
+  if (kind === "reference") return ru ? "Руководства и характеристики" : (es ? "Manuales y especificaciones" : "Manuals and specifications");
   return "";
 }
 function u4PlanCardBadgeLabel(kind, d){
   const es = LANG === "es", ru = LANG === "ru";
   const pdfSuffix = isPdf(d) ? " · PDF" : "";
-  if (kind === "interactive") return t("interactiveBadge");
-  if (kind === "guided") return (ru ? "ПОШАГОВЫЙ" : (es ? "GUIADO" : "GUIDED")) + pdfSuffix;
-  if (kind === "builder") return (ru ? "РАБОЧИЙ" : (es ? "OBRA" : "BUILDER")) + pdfSuffix;
-  if (kind === "reference") return (ru ? "СПРАВКА" : (es ? "MANUAL" : "REFERENCE")) + pdfSuffix;
-  return String(docKind(d) || "").toUpperCase();
+  if (kind === "interactive") return ru ? "Интерактивный" : (es ? "Interactivo" : "Interactive");
+  if (kind === "guided") return (ru ? "Пошаговый" : (es ? "Guiado" : "Guided")) + pdfSuffix;
+  if (kind === "builder") return (ru ? "Рабочий" : (es ? "Obra" : "Builder")) + pdfSuffix;
+  if (kind === "reference") return (ru ? "Справка" : (es ? "Manual" : "Reference")) + pdfSuffix;
+  return String(docKind(d) || "");
 }
 function u4SortDocsNewestFirst(list){
   return (list || [])
@@ -5333,19 +5248,33 @@ function docsBlock(key){
   const active=all.filter(d=>!d.history && isDocVisibleInLang(d, all.filter(x=>!x.history), LANG));
   const archived=u4SortDocsNewestFirst(all.filter(d=>d.history && isDocVisibleInLang(d, all.filter(x=>x.history), LANG)));
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const rows=(ds, forcedKind)=>ds.map(d=>{
+  const rows=(ds, forcedKind, familyRole)=>ds.map(d=>{
     const L=docLabel(d);
+    const shortTitle = (LANG === "es" ? d.menuTitleEs : LANG === "ru" ? d.menuTitleRu : d.menuTitleEn) || L.t;
+    const menuTitle = d.familyRole === "part" && Number.isFinite(Number(d.partNumber)) ? String(d.partNumber)+" · "+shortTitle : shortTitle;
+    const menuNote = LANG === "es" ? d.menuNoteEs : LANG === "ru" ? d.menuNoteRu : d.menuNoteEn;
     const kind = forcedKind || u4PlanGroupKind(d.groupEn || "", d);
     const dl = d.docLang || d.lang || "both";
     const enOnlyBadge = (LANG!=="en" && dl==="en") ? '<span class="u4-plan-date-pill">'+esc(t("englishOnlyTag"))+'</span>' : '';
-    const revBadge = d.review ? '<span class="u4-plan-date-pill">'+esc(t("awaitingReview"))+'</span>' : '';
+    const reviewBadge = d.review ? '<span class="u4-plan-date-pill">'+esc(t("awaitingReview"))+'</span>' : '';
     const isInt = isInteractiveDoc(d) || kind === "interactive";
     const baseAttr = isInteractiveDoc(d) ? ' data-u4-plan-base="'+esc(hostedPlanPath(d))+'"' : '';
     const dh = docHref(d);
     const isLocalDoc = isPdf(d) || isInt || dh.startsWith("#") || dh.startsWith("./wiki-docs/") || dh.startsWith("./plans/");
-    const pillCls = "u4-plan-type-pill" + (isInt ? " u4-interactive-pill" : "");
-    const dateChip = L.date ? '<span class="u4-plan-date-pill" data-u4-plan-date="'+esc(L.date)+'">'+esc(niceDate(L.date))+'</span>' : '';
-    return '<li><a class="u4-plan-card is-kind-'+esc(kind)+(isInt?' is-interactive':'')+'" data-plan-kind="'+esc(kind)+'" href="'+dh+'"'+baseAttr+(isLocalDoc?'':' target="_blank" rel="noopener"')+'><span class="u4-plan-type-tile" data-u4-plan-icon="'+esc(kind)+'">'+u4PlanTypeIconSvg(kind)+'</span><span class="u4-doc-title">'+esc(L.t)+'</span><span class="u4-plan-meta"><span class="'+pillCls+'">'+esc(u4PlanCardBadgeLabel(kind, d))+'</span>'+dateChip+revBadge+enOnlyBadge+'</span></a></li>';
+    const pillCls = "u4-plan-type-pill sr-only" + (isInt ? " u4-interactive-pill" : "");
+    const dateChip = !d.familyId && L.date ? '<span class="u4-plan-date-pill" data-u4-plan-date="'+esc(L.date)+'">'+esc(niceDate(L.date))+'</span>' : '';
+    const singlePage = Number(d.pages) === 1;
+    const pageUnit = LANG === "ru" ? "стр." : LANG === "es" ? (singlePage ? "hoja" : "hojas") : (singlePage ? "page" : "pages");
+    const pages = !d.familyId && d.pages ? '<span class="u4-plan-date-pill">'+esc(d.pages)+' '+pageUnit+'</span>' : '';
+    const note = d.familyRole === "full" ? '<span class="u4-plan-date-pill">'+esc(LANG === "es" ? "Plano completo" : LANG === "ru" ? "Полный план" : "Full plan")+'</span>' : (menuNote ? '<span class="u4-plan-date-pill">'+esc(menuNote)+'</span>' : '');
+    const familyAttrs = d.familyId ? ' data-family-id="'+esc(d.familyId)+'" data-family-role="'+esc(d.familyRole||'')+'"'+(d.familyRole === "part" ? ' data-part-number="'+esc(d.partNumber)+'"' : '') : '';
+    const familyClass = d.familyRole === "full" ? ' is-family-full' : (d.familyRole === "part" ? ' is-family-part' : '');
+    return '<li><a class="u4-plan-card is-kind-'+esc(kind)+familyClass+(isInt?' is-interactive':'')+'" data-plan-kind="'+esc(kind)+'"'+familyAttrs+' href="'+dh+'"'+baseAttr+(isLocalDoc?'':' target="_blank" rel="noopener"')+'>'
+      + '<span class="u4-plan-type-tile" data-u4-plan-icon="'+esc(kind)+'">'+u4PlanTypeIconSvg(kind)+'</span>'
+      + '<span class="u4-doc-title">'+esc(menuTitle)+'</span>'
+      + '<span class="'+pillCls+'">'+esc(u4PlanCardBadgeLabel(kind, d))+'</span>'
+      + '<span class="u4-plan-meta">'+dateChip+pages+note+reviewBadge+enOnlyBadge+'</span>'
+      + '<span class="u4-plan-row-arrow" aria-hidden="true">→</span></a></li>';
   }).join("");
   const hasGroups = active.some(d => d.groupEn || d.groupEs || d.groupRu);
   let activeHtml = "";
@@ -5368,15 +5297,34 @@ function docsBlock(key){
       let folded = false;
       try { folded = sessionStorage.getItem(docGroupFoldKey(key, g.gkey)) === "0"; } catch (e) {}
       const roleTxt = u4PlanGroupRoleLabel(g.kind);
+      const renderFamily = family => {
+        const familyItems = family.items || [];
+        const parentDoc = familyItems.find(d => d.familyRole === "full");
+        const parts = familyItems.filter(d => d.familyRole === "part").sort((a,b) => Number(a.partNumber)-Number(b.partNumber) || String(a.path).localeCompare(String(b.path)));
+        const familyTitle = LANG === "es" ? family.titleEs : LANG === "ru" ? family.titleRu : family.titleEn;
+        const heading = familyTitle || family.id;
+        const parentHtml = parentDoc ? '<ul class="u4-plan-family-parent">'+rows([parentDoc],g.kind,'full')+'</ul>' : '';
+        const partsHtml = parts.length ? '<ul class="u4-plan-family-parts">'+rows(parts,g.kind,'part')+'</ul>' : '';
+        return '<details class="u4-plan-family" data-family-id="'+esc(family.id)+'" open><summary>'+esc(heading)+'</summary>'+parentHtml+partsHtml+'</details>';
+      };
+      const familyGroups = new Map();
+      sortedItems.filter(d=>d.familyId).forEach(d=>{
+        if (!familyGroups.has(d.familyId)) familyGroups.set(d.familyId,{id:d.familyId,titleEn:d.familyTitleEn,titleEs:d.familyTitleEs,titleRu:d.familyTitleRu,items:[]});
+        familyGroups.get(d.familyId).items.push(d);
+      });
+      const families = Array.from(familyGroups.values()).filter(family=>family.items.some(d=>d.familyRole === "full"));
+      const familyIds = new Set(families.map(family=>family.id));
+      const familyHtml = families.map(renderFamily).join("");
+      const legacyItems = sortedItems.filter(d=>!familyIds.has(d.familyId));
       return '<details class="u4-doc-group is-kind-'+esc(g.kind)+'" data-room="'+esc(key)+'" data-group="'+esc(g.gkey)+'" data-plan-group-kind="'+esc(g.kind)+'"'+(folded?'':' open')+'>'
-        + '<summary><span class="u4-doc-group-lead"><span class="u4-doc-group-ico" data-u4-group-icon="'+esc(g.kind)+'">'+u4PlanTypeIconSvg(g.kind)+'</span><span class="u4-doc-group-hd">'+esc(g.label)+' <span class="u4-doc-group-n">('+sortedItems.length+')</span></span>'+(roleTxt?'<span class="u4-doc-group-role">'+esc(roleTxt)+'</span>':'')+'</span></summary>'
-        + '<ul>'+rows(sortedItems, g.kind)+'</ul></details>';
+        + '<summary><span class="u4-doc-group-lead"><span class="u4-doc-group-ico" data-u4-group-icon="'+esc(g.kind)+'">'+u4PlanTypeIconSvg(g.kind)+'</span><span class="u4-doc-group-copy"><span class="u4-doc-group-hd">'+esc(g.label)+' <span class="u4-doc-group-n">('+sortedItems.length+')</span></span>'+(roleTxt?'<span class="u4-doc-group-role">'+esc(roleTxt)+'</span>':'')+'</span></span></summary>'
+        + '<div class="u4-doc-group-items">'+(legacyItems.length?'<ul>'+rows(legacyItems, g.kind)+'</ul>':'')+familyHtml+'</div></details>';
     }).join("");
   } else {
     activeHtml = '<ul>'+rows(u4SortDocsNewestFirst(active))+'</ul>';
   }
   const history=archived.length?'<details><summary>'+esc(t("historyHeading"))+' ('+archived.length+')</summary><ul>'+rows(archived)+'</ul></details>':"";
-  return '<section class="docs" id="sec-docs"><h2>'+esc(t("documentsHeading"))+' ('+active.length+')</h2>'+activeHtml+history+'</section>';
+  return '<section class="docs" id="sec-docs"><h2 class="u4-docs-heading">'+esc(t("documentsHeading"))+' <span class="u4-docs-count">('+active.length+')</span></h2>'+activeHtml+history+'</section>';
 }
 
 function crewRoom(p, srcMd){
@@ -5399,6 +5347,11 @@ function crewRoom(p, srcMd){
   }
   h += roomSubnavBar(p);
 
+  // Crew navigation comes before the room's imagery and background facts.
+  const plansFirst = p.plansFirst === true;
+  h += roomAreasBlock(p);
+  if (plansFirst) h += docsBlock(p.key);
+
   if (p.key==="hvac") {
     if (concept) {
       h += '<p class="u4-room-summary" id="sec-concept">'+render(concept.body.join("\n").trim()).replace(/^<p>|<\/p>\s*$/g, "")+'</p>';
@@ -5414,11 +5367,6 @@ function crewRoom(p, srcMd){
     h += keyFactsBlock(p.key);
   }
 
-  // A page with "plansFirst": true in its page.json lists its plans right under the key facts, before the
-  // checklist and photos (the Electrical page's Dec 8 "Guides" position, restored 2026-12-10).
-  const plansFirst = p.plansFirst === true;
-  h += roomAreasBlock(p);
-  if (plansFirst) h += docsBlock(p.key);
   h += ckBlock(p.key);
 
   if (p.key==="hvac") {
@@ -5441,7 +5389,7 @@ function crewRoom(p, srcMd){
 
 // Navigation, Subroom Subcategories & Previews State
 const rail = document.getElementById("rail"), jump = document.getElementById("jump");
-var pdfLibP=null, pdfTok=0, subActive=null, subActiveSec=null, subCollapsed=new Set(), subExpanded=new Set(), docTreeExpanded=new Set();
+var pdfLibP=null, activePdfView=null, subActive=null, subActiveSec=null, subCollapsed=new Set(), subExpanded=new Set(), docTreeExpanded=new Set();
 
 function parseRoomAndSection(rawKey){
   const raw = String(rawKey || "").trim();
@@ -5798,39 +5746,405 @@ function loadPdfLib(){
   pdfLibP=new Promise((res,rej)=>{ const s=document.createElement("script"); s.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"; s.onload=()=>{ try{ window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; res(window.pdfjsLib);}catch(e){rej(e);} }; s.onerror=rej; document.head.appendChild(s); });
   return pdfLibP;
 }
-async function renderPdf(url, id, targetPage){
-  const tok=++pdfTok; const box=document.getElementById("pdfpages"); if(!box) return;
-  const fallback=()=>{
-    if(tok!==pdfTok) return;
-    const vp=document.getElementById("u4PdfZoomViewport");
-    if (vp && vp.parentNode) vp.outerHTML='<div class="vframe"><iframe src="'+url+(targetPage?("#page="+targetPage):"")+'" title="PDF"></iframe></div>';
-    else box.innerHTML='<div class="vframe"><iframe src="'+url+(targetPage?("#page="+targetPage):"")+'" title="PDF"></iframe></div>';
-  };
-  try{
-    const lib=await loadPdfLib();
-    const pdf=await lib.getDocument({url:url}).promise;
-    if (tok!==pdfTok) return;
-    const hint = document.getElementById("u4PdfPageHint");
-    const pgLabel = pdf.numPages + " " + (LANG==="ru" ? "стр." : (LANG==="es" ? (pdf.numPages===1?"página":"páginas") : ("page"+(pdf.numPages>1?"s":""))));
-    if (hint) hint.textContent = pgLabel;
-    box.innerHTML="";
-    const vpEl = document.getElementById("u4PdfZoomViewport");
-    const W=Math.min((vpEl && vpEl.clientWidth ? (vpEl.clientWidth - 28) : box.clientWidth) || 800, 1000), dpr=Math.min(window.devicePixelRatio||1, 2.5);
-    for (let n=1;n<=pdf.numPages;n++){
-      if (tok!==pdfTok) return;
-      const page=await pdf.getPage(n); const v1=page.getViewport({scale:1}); const scale=W/v1.width; const vp=page.getViewport({scale:scale*dpr});
-      const card=document.createElement("div"); card.className="u4-pdf-page-card";
-      const lbl=document.createElement("div"); lbl.className="u4-pdf-page-lbl"; lbl.textContent=(LANG==="ru"?"Страница ":(LANG==="es"?"Página ":"Page "))+n+" / "+pdf.numPages;
-      const pbox=document.createElement("div"); pbox.className="u4-pdf-page-box u4-pin-host"; pbox.dataset.pageNumber=String(n); pbox.dataset.docId=String(id||"");
-      const c=document.createElement("canvas"); c.width=Math.floor(vp.width); c.height=Math.floor(vp.height); c.style.width=Math.floor(vp.width/dpr)+"px"; c.className="pdfpage"; c.dataset.pageNumber=String(n);
-      const layer=document.createElement("div"); layer.className="u4-pin-layer";
-      pbox.appendChild(c); pbox.appendChild(layer); card.appendChild(lbl); card.appendChild(pbox);
-      box.appendChild(card); await page.render({canvasContext:c.getContext("2d"), viewport:vp}).promise;
-      if (vpEl && vpEl.__u4ZoomCtrl && vpEl.__u4ZoomCtrl.measureBase) vpEl.__u4ZoomCtrl.measureBase();
-      renderPinsOnSurface();
-      if (targetPage && n===targetPage && card.scrollIntoView) card.scrollIntoView({behavior:"smooth", block:"start"});
+function pdfViewerLabels(){
+  if (LANG === "es") return { width:"Ajustar ancho", shortWidth:"Ancho", fit:"Página entera", shortFit:"Entera", previous:"Página anterior", next:"Página siguiente", page:"Página", print:"Imprimir", pin:"Marcar", pinSpot:"Marcar un punto", cancelPin:"Cancelar marca", controls:"Controles del PDF", view:"Visor de PDF" };
+  if (LANG === "ru") return { width:"По ширине", shortWidth:"Ширина", fit:"Вся страница", shortFit:"Лист", previous:"Предыдущая страница", next:"Следующая страница", page:"Страница", print:"Печать", pin:"Метка", pinSpot:"Отметить точку", cancelPin:"Отменить отметку", controls:"Управление PDF", view:"Просмотр PDF" };
+  return { width:"Fit width", shortWidth:"Width", fit:"Fit page", shortFit:"Full page", previous:"Previous page", next:"Next page", page:"Page", print:"Print", pin:"Pin", pinSpot:"Pin a spot", cancelPin:"Cancel pin", controls:"PDF controls", view:"PDF viewer" };
+}
+
+function pdfWorkspaceHtml(url){
+  const esc = u4GalEsc;
+  const l = pdfViewerLabels();
+  const fitButton = (id, label, shortLabel) => '<button class="u4-pdf-tool" type="button" id="'+id+'" aria-pressed="false" title="'+esc(label)+'" aria-label="'+esc(label)+'" disabled>'
+    + '<span class="u4-pdf-long-label">'+esc(label)+'</span><span class="u4-pdf-short-label">'+esc(shortLabel)+'</span></button>';
+  const arrowButton = (id, label, arrow) => '<button class="u4-pdf-tool" type="button" id="'+id+'" title="'+esc(label)+'" aria-label="'+esc(label)+'" disabled>'+arrow+'</button>';
+  return '<div class="u4-pdf-toolbar" id="u4PdfToolbar" role="group" aria-label="'+esc(l.controls)+'">'
+    + '<div class="u4-pdf-controls">'+u4ZoomBarHtml("pdf")
+    + fitButton("u4PdfFitWidth", l.width, l.shortWidth)+fitButton("u4PdfFitPage", l.fit, l.shortFit)+'</div>'
+    + '<div class="u4-pdf-page-controls">'
+    + arrowButton("u4PdfPrev", l.previous, "‹")
+    + '<input id="u4PdfPage" type="number" min="1" step="1" inputmode="numeric" aria-label="'+esc(l.page)+'" aria-describedby="u4PdfPageHint" disabled>'
+    + '<span class="u4-pdf-page-total" id="u4PdfPageTotal" aria-hidden="true"></span>'
+    + arrowButton("u4PdfNext", l.next, "›")
+    + '<span class="sr-only" id="u4PdfPageHint" role="status"></span></div>'
+    + '<div class="u4-pdf-controls u4-pdf-actions">'
+    + '<button type="button" class="u4-pin-pill" id="u4PdfPinBtn" data-u4-pin-trigger="1" aria-pressed="false" aria-label="'+esc(l.pinSpot)+'" title="'+esc(l.pinSpot)+'">⊕ '+esc(l.pin)+'</button>'
+    + '<a class="btn u4-direct-pdf-btn" data-direct-pdf="1" href="'+esc(url)+'" target="_blank" rel="noopener" title="'+esc(l.print)+'" aria-label="'+esc(l.print)+'">'
+    + '<svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6V2.5h8V6M4 11.5H2.5v-4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v4H12"/><rect x="4" y="9.5" width="8" height="4" rx="0.5"/></svg></a></div></div>'
+    + '<div class="u4-pdf-zoom-viewport" id="u4PdfZoomViewport" tabindex="0" role="region" aria-label="'+esc(l.view)+'">'
+    + '<div class="u4-pdf-zoom-sizer" id="u4PdfZoomSizer"><div class="u4-pdf-zoom-stage" id="u4PdfZoomStage">'
+    + '<div class="pdfpages" id="pdfpages"><p class="msg" role="status">'+esc(t("loadingDoc"))+'</p></div></div></div></div>';
+}
+
+function renderPdf(url, id, targetPage){
+  const viewport = document.getElementById("u4PdfZoomViewport");
+  const stage = document.getElementById("u4PdfZoomStage");
+  const sizer = document.getElementById("u4PdfZoomSizer");
+  const container = document.getElementById("pdfpages");
+  const toolbar = document.getElementById("u4PdfToolbar");
+  const viewer = viewport.closest(".viewer");
+  const labels = pdfViewerLabels();
+  const elements = Object.fromEntries(["Prev", "Next", "Page", "PageTotal", "PageHint", "FitWidth", "FitPage"].map(key => [key, document.getElementById("u4Pdf" + key)]));
+  const zoomOut = toolbar.querySelector("[data-u4-zoom-out]");
+  const zoomIn = toolbar.querySelector("[data-u4-zoom-in]");
+  const zoomReset = toolbar.querySelector("[data-u4-zoom-reset]");
+  const pages = [];
+  const inset = 12;
+  const maxScale = 4;
+  let baseW = 0, baseH = 0;
+  let scale = 1, mode = "width", stageLeft = inset;
+  let currentPage = 0, requestedPage = targetPage || 1;
+  let width = 0, height = 0;
+  let disposed = false, loadingTask = null, renderTask = null;
+  let paintTimer = 0, painting = false, repaint = false, scrollFrame = 0;
+  let paintAfter = 0;
+  const cached = new Set();
+  const fitWidth = () => Math.max(1, width - 2 * inset) / baseW;
+  [zoomOut, zoomIn, zoomReset].forEach(button => { button.disabled = true; });
+
+  function syncPageControls(number){
+    if (number === currentPage) return;
+    currentPage = number;
+    if (document.activeElement !== elements.Page) elements.Page.value = String(number);
+    elements.PageHint.textContent = labels.page + " " + number + " / " + pages.length;
+    elements.Prev.disabled = number === 1;
+    elements.Next.disabled = number === pages.length;
+    if (window.__u4ActiveDocContext?.id === id) window.__u4ActiveDocContext.targetPage = number;
+  }
+
+  function pageInView(){
+    const top = viewport.scrollTop + inset;
+    // A page stays current until its last line is nearly out of the viewport.
+    return (pages.find(entry => (entry.top + entry.labelHeight + entry.height) * scale + inset > top + 2)
+      || pages[pages.length - 1])?.number || 1;
+  }
+
+  function schedulePaint(delay = 120){
+    window.clearTimeout(paintTimer);
+    paintTimer = window.setTimeout(paintVisible, Math.max(delay, paintAfter - performance.now()));
+  }
+
+  function fittedScale(number){
+    const entry = pages[number - 1];
+    if (mode === "width") return fitWidth();
+    return Math.min(fitWidth(), Math.max(1, height - 2 * inset) / (entry.height + entry.labelHeight));
+  }
+
+  function layout(nextScale){
+    scale = nextScale;
+    const drawnWidth = baseW * scale;
+    stageLeft = Math.max(inset, (width - drawnWidth) / 2);
+    sizer.style.width = Math.max(width, Math.ceil(drawnWidth + 2 * inset)) + "px";
+    // Keep even a short final sheet reachable at the same top alignment.
+    const last = pages[pages.length - 1];
+    sizer.style.height = Math.max(Math.ceil(baseH * scale) + 2 * inset, Math.ceil(last.top * scale) + height) + "px";
+    stage.style.left = stageLeft + "px";
+    stage.style.transform = "scale(" + scale + ")";
+    viewport.classList.toggle("is-zoomed", viewport.scrollWidth > viewport.clientWidth + 1);
+    zoomReset.textContent = Math.round(scale * 100) + "%";
+    zoomOut.disabled = scale <= minimumScale() + 0.001;
+    zoomIn.disabled = scale >= maxScale - 0.001;
+    elements.FitWidth.setAttribute("aria-pressed", String(mode === "width"));
+    elements.FitPage.setAttribute("aria-pressed", String(mode === "page"));
+  }
+
+  function minimumScale(){
+    return Math.min(0.25, fitWidth());
+  }
+
+  function setZoom(nextScale, clientX, clientY){
+    if (!pages.length) return;
+    const bounds = viewport.getBoundingClientRect();
+    const entry = pages[pageInView() - 1];
+    const x = clientX === undefined ? width / 2 : clientX - bounds.left - viewport.clientLeft;
+    const y = clientY === undefined
+      ? Math.min(height / 2, Math.max(inset, (entry.top + entry.labelHeight + entry.height / 2) * scale + inset - viewport.scrollTop))
+      : clientY - bounds.top - viewport.clientTop;
+    const docX = (viewport.scrollLeft + x - stageLeft) / scale;
+    const docY = (viewport.scrollTop + y - inset) / scale;
+    mode = "custom";
+    layout(Math.max(minimumScale(), Math.min(Math.max(maxScale, fitWidth()), nextScale)));
+    viewport.scrollLeft = docX * scale + stageLeft - x;
+    viewport.scrollTop = docY * scale + inset - y;
+    syncPageControls(pageInView());
+    paintAfter = performance.now() + 120;
+    schedulePaint();
+    window.__u4PositionActivePinSteer?.();
+  }
+
+  function goToPage(number){
+    if (disposed) return false;
+    requestedPage = number;
+    if (!pages.length) return true;
+    number = Math.max(1, Math.min(pages.length, Math.round(number) || pageInView()));
+    if (mode !== "custom") layout(fittedScale(number));
+    viewport.scrollTop = pages[number - 1].top * scale;
+    elements.Page.value = String(number);
+    syncPageControls(number);
+    schedulePaint(0);
+    return true;
+  }
+
+  function fit(nextMode){
+    mode = nextMode;
+    goToPage(pageInView());
+  }
+
+  function syncScrolledPage(){
+    const number = pageInView();
+    if (number === currentPage) return;
+    if (mode === "page") {
+      const nextScale = fittedScale(number);
+      if (Math.abs(nextScale - scale) > 0.0001) {
+        const entry = pages[number - 1];
+        const offset = viewport.scrollTop / scale - entry.top;
+        // Keep the viewing position on the new sheet when the document changes scale.
+        const lastVisibleOffset = Math.max(0, entry.labelHeight + entry.height - 3 / nextScale);
+        const anchor = Math.max(0, Math.min(offset, lastVisibleOffset));
+        layout(nextScale);
+        viewport.scrollTop = (entry.top + anchor) * scale;
+      }
     }
-  }catch(e){ fallback(); }
+    syncPageControls(number);
+  }
+
+  function resizeViewer(){
+    if (disposed) return;
+    const availableHeight = Math.floor(window.innerHeight - (viewport.getBoundingClientRect().top + window.scrollY) - 12);
+    viewer.style.setProperty("--u4-pdf-viewport-height", availableHeight + "px");
+    const nextWidth = viewport.clientWidth;
+    const nextHeight = viewport.clientHeight;
+    if ((width === nextWidth && height === nextHeight) || !nextWidth) return;
+    const active = pages.length ? pageInView() : requestedPage;
+    const x = (viewport.scrollLeft + width / 2 - stageLeft) / scale;
+    const y = (viewport.scrollTop + height / 2 - inset) / scale;
+    width = nextWidth;
+    height = nextHeight;
+    if (!pages.length) return;
+    if (mode === "custom") {
+      layout(scale);
+      viewport.scrollLeft = x * scale + stageLeft - width / 2;
+      viewport.scrollTop = y * scale + inset - height / 2;
+      // At the end of a short document, scroll clamping can shift the anchor.
+      if (pageInView() !== active) goToPage(active);
+      schedulePaint();
+    } else {
+      goToPage(active);
+    }
+  }
+
+  function createPage(page, number){
+    const dimensions = page.getViewport({scale:1});
+    const card = document.createElement("div");
+    card.className = "u4-pdf-page-card";
+    const label = document.createElement("div");
+    label.className = "u4-pdf-page-lbl";
+    label.textContent = labels.page + " " + number + " / " + pages.length;
+    const box = document.createElement("div");
+    box.className = "u4-pdf-page-box u4-pin-host";
+    box.dataset.pageNumber = String(number);
+    box.dataset.docId = id;
+    box.style.width = dimensions.width + "px";
+    box.style.height = dimensions.height + "px";
+    const canvas = document.createElement("canvas");
+    canvas.className = "pdfpage";
+    canvas.dataset.pageNumber = String(number);
+    canvas.width = canvas.height = 0;
+    const layer = document.createElement("div");
+    layer.className = "u4-pin-layer";
+    box.append(canvas, layer);
+    card.append(label, box);
+    return { number, page, card, box, canvas, width:dimensions.width, height:dimensions.height, renderScale:0 };
+  }
+
+  function clearPage(entry){
+    entry.canvas.width = entry.canvas.height = 0;
+    delete entry.canvas.dataset.renderedScale;
+    entry.renderScale = 0;
+  }
+
+  async function paintVisible(){
+    if (disposed || !pages.length) return;
+    if (painting) { repaint = true; return; }
+    painting = true;
+    const y = viewport.scrollTop;
+    const visible = pages.filter(entry => (entry.top + entry.labelHeight + entry.height) * scale + inset > y && entry.top * scale < y + height);
+    const active = pages[pageInView() - 1];
+    const keep = new Set([...visible, pages[active.number], pages[active.number - 2]].filter(Boolean));
+    for (const entry of cached) {
+      if (keep.has(entry)) continue;
+      clearPage(entry);
+      entry.page.cleanup();
+      cached.delete(entry);
+    }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const pixelBudget = Math.min(5_000_000, 15_000_000 / keep.size);
+    try {
+      for (const entry of keep) {
+        if (disposed || repaint) break;
+        // A reserve canvas keeps the previous bitmap visible until a sharper one is ready.
+        const resolution = Math.min(scale * dpr, Math.sqrt(pixelBudget / (entry.width * entry.height)), 4096 / Math.max(entry.height, entry.width));
+        if (Math.abs(resolution - entry.renderScale) < 0.05 && entry.renderScale) continue;
+        const vp = entry.page.getViewport({scale:resolution});
+        const nextCanvas = entry.canvas.cloneNode(false);
+        nextCanvas.width = Math.ceil(vp.width);
+        nextCanvas.height = Math.ceil(vp.height);
+        renderTask = entry.page.render({canvasContext:nextCanvas.getContext("2d"), viewport:vp});
+        await renderTask.promise;
+        if (disposed) break;
+        entry.canvas.replaceWith(nextCanvas);
+        clearPage(entry);
+        entry.canvas = nextCanvas;
+        entry.renderScale = resolution;
+        nextCanvas.dataset.renderedScale = String(resolution);
+        cached.add(entry);
+      }
+    } catch (err) {
+      if (!disposed) useNativePdf();
+    } finally {
+      renderTask = null;
+      painting = false;
+      if (repaint && !disposed) { repaint = false; schedulePaint(0); }
+    }
+  }
+
+  const observer = new ResizeObserver(resizeViewer);
+  [viewport, viewer.querySelector(".u4-pdf-heading"), toolbar, document.querySelector(".mobile"), document.querySelector("main > .bar")].forEach(el => {
+    if (el) observer.observe(el);
+  });
+  window.addEventListener("resize", resizeViewer);
+  resizeViewer();
+
+  function dispose(){
+    disposed = true;
+    observer.disconnect();
+    window.removeEventListener("resize", resizeViewer);
+    window.clearTimeout(paintTimer);
+    window.cancelAnimationFrame(scrollFrame);
+    renderTask?.cancel();
+    loadingTask?.destroy().catch(() => {});
+    for (const entry of cached) clearPage(entry);
+    cached.clear();
+  }
+
+  function useNativePdf(){
+    const page = currentPage || requestedPage;
+    dispose();
+    setUniversalPinArmed(false);
+    toolbar.querySelector("#u4PdfPinBtn").hidden = true;
+    toolbar.querySelector(".u4-pdf-controls").hidden = true;
+    toolbar.querySelector(".u4-pdf-page-controls").hidden = true;
+    const frame = document.createElement("div");
+    frame.className = "vframe";
+    const iframe = document.createElement("iframe");
+    iframe.src = url + (page > 1 ? "#page=" + page : "");
+    iframe.title = labels.view;
+    frame.append(iframe);
+    viewport.replaceWith(frame);
+    viewer.style.removeProperty("--u4-pdf-viewport-height");
+  }
+
+  zoomIn.addEventListener("click", () => setZoom(scale * 1.25));
+  zoomOut.addEventListener("click", () => setZoom(scale / 1.25));
+  zoomReset.addEventListener("click", () => fit("width"));
+  elements.FitWidth.addEventListener("click", () => fit("width"));
+  elements.FitPage.addEventListener("click", () => fit("page"));
+  elements.Prev.addEventListener("click", () => goToPage(pageInView() - 1));
+  elements.Next.addEventListener("click", () => goToPage(pageInView() + 1));
+  elements.Page.addEventListener("change", () => {
+    if (Number(elements.Page.value) !== currentPage) goToPage(Number(elements.Page.value));
+  });
+  elements.Page.addEventListener("keydown", event => {
+    if (event.key === "Enter") { event.preventDefault(); goToPage(Number(elements.Page.value)); }
+    if (event.key === "Escape") elements.Page.value = String(pageInView());
+  });
+  elements.Page.addEventListener("blur", () => { elements.Page.value = String(pageInView()); });
+
+  viewport.addEventListener("keydown", event => {
+    if (event.target !== viewport || !pages.length || event.ctrlKey || event.metaKey || event.altKey) return;
+    const number = pageInView();
+    const next = { ArrowLeft:number - 1, ArrowRight:number + 1, Home:1, End:pages.length }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    goToPage(next);
+  });
+  viewport.addEventListener("scroll", () => {
+    if (!scrollFrame) scrollFrame = window.requestAnimationFrame(() => {
+      scrollFrame = 0;
+      if (pages.length) syncScrolledPage();
+      window.__u4PositionActivePinSteer?.();
+    });
+    schedulePaint(35);
+  }, {passive:true});
+  viewport.addEventListener("wheel", event => {
+    if (!event.ctrlKey && !event.metaKey) return;
+    event.preventDefault();
+    const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1);
+    setZoom(scale * Math.exp(-pixels * 0.004), event.clientX, event.clientY);
+  }, {passive:false});
+
+  let pan = null;
+  viewport.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "mouse" || event.button !== 0 || scale <= fitWidth()
+        || window.__u4PinArmed || window.__u4PinDragging || document.querySelector("main.u4-page-pin-armed")
+        || event.target.closest("button, a, input, .u4-pin-marker, [data-u4-pin-trigger]")) return;
+    pan = {id:event.pointerId, x:event.clientX, y:event.clientY, left:viewport.scrollLeft, top:viewport.scrollTop};
+    viewport.classList.add("is-panning");
+    viewport.setPointerCapture(event.pointerId);
+  });
+  viewport.addEventListener("pointermove", event => {
+    if (!pan || pan.id !== event.pointerId) return;
+    viewport.scrollLeft = pan.left - (event.clientX - pan.x);
+    viewport.scrollTop = pan.top - (event.clientY - pan.y);
+  });
+  viewport.addEventListener("lostpointercapture", () => {
+    pan = null;
+    viewport.classList.remove("is-panning");
+  });
+
+  let pinch = null;
+  const pinchDistance = touches => Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY) || 1;
+  viewport.addEventListener("touchstart", event => {
+    if (event.touches.length === 2 && !window.__u4PinArmed) pinch = {distance:pinchDistance(event.touches), scale};
+  }, {passive:true});
+  viewport.addEventListener("touchmove", event => {
+    if (!pinch || event.touches.length !== 2) return;
+    event.preventDefault();
+    const [first, second] = event.touches;
+    setZoom(pinch.scale * pinchDistance(event.touches) / pinch.distance, (first.clientX + second.clientX) / 2, (first.clientY + second.clientY) / 2);
+  }, {passive:false});
+  for (const type of ["touchcancel", "touchend"]) viewport.addEventListener(type, () => { pinch = null; }, {passive:true});
+
+  activePdfView = {dispose, goToPage};
+  async function load(){
+    try {
+      const library = await loadPdfLib();
+      if (disposed) return;
+      loadingTask = library.getDocument({url});
+      const pdf = await loadingTask.promise;
+      const entries = await Promise.all(Array.from({length:pdf.numPages}, (_, index) => pdf.getPage(index + 1)));
+      if (disposed) return;
+      pages.length = entries.length;
+      entries.forEach((page, index) => { pages[index] = createPage(page, index + 1); });
+      baseW = Math.max(...pages.map(entry => entry.width));
+      stage.style.width = baseW + "px";
+      container.replaceChildren(...pages.map(entry => entry.card));
+      // Measure the fixed, unscaled stage once. Its width never depends on the scroll sizer.
+      for (const entry of pages) {
+        entry.top = entry.card.offsetTop;
+        entry.labelHeight = entry.box.offsetTop - entry.top;
+      }
+      baseH = stage.offsetHeight;
+      for (const button of [zoomOut, zoomIn, zoomReset, elements.FitWidth, elements.FitPage, elements.Page]) button.disabled = false;
+      elements.Page.max = String(pages.length);
+      elements.PageTotal.textContent = "/ " + pages.length;
+      goToPage(requestedPage);
+      renderPinsOnSurface();
+    } catch (err) {
+      if (!disposed) useNativePdf();
+    }
+  }
+  load();
 }
 
 function scrollToTargetSection(targetSectionId){
@@ -5900,9 +6214,10 @@ function openPlanShell(planSpec){
 }
 
 function show(key){
+  activePdfView?.dispose();
+  activePdfView = null;
   const __planRoute = parsePlanHash(key);
   if (__planRoute){
-    pdfTok++;
     openPlanShell(__planRoute);
     return;
   }
@@ -5934,7 +6249,6 @@ function show(key){
     return r;
   }
   markActivePacket(null);
-  pdfTok++;
   const bbtn=document.getElementById("backBtn");
   if (key==="decisions") decFilter="agenda";
   if (key && key.startsWith("decisions:")){ decFilter=key.slice(10)||"agenda"; key="decisions"; window.__backTo="decisions"; }
@@ -5980,25 +6294,11 @@ function show(key){
       roomLabel: parent ? pageLabel(parent) : t("unitTitle"),
       targetPage: targetPage || 0
     };
-    const directPdfHref = PDF_BLOBS[id] ? String(PDF_BLOBS[id]) : "";
-    const directPdfLbl = LANG === "ru" ? "🖨️ Печать" : (LANG === "es" ? "🖨️ Imprimir" : "🖨️ Print");
-    const directPdfBtn = directPdfHref
-      ? '<a class="btn primary u4-direct-pdf-btn" data-direct-pdf="1" href="' + esc(directPdfHref) + '" target="_blank" rel="noopener">' + esc(directPdfLbl) + '</a>'
-      : '';
-    const pdfStageHtml = PDF_BLOBS[id]
-      ? '<div class="u4-pdf-toolbar" id="u4PdfToolbar">'
-        + u4ZoomBarHtml("pdf")
-        + '<button type="button" class="u4-pin-pill" id="u4PdfPinBtn" data-u4-pin-trigger="1" aria-pressed="false">'+esc(t("pinPillIdle"))+'</button>'
-        + directPdfBtn
-        + '<span class="u4-pdf-page-hint" id="u4PdfPageHint"></span>'
-        + '</div>'
-        + '<div class="u4-pdf-zoom-viewport" id="u4PdfZoomViewport">'
-        + '<div class="u4-pdf-zoom-sizer" id="u4PdfZoomSizer">'
-        + '<div class="u4-pdf-zoom-stage" id="u4PdfZoomStage">'
-        + '<div class="pdfpages" id="pdfpages"><p class="msg">'+esc(t("loadingDoc"))+'</p></div>'
-        + '</div></div></div>'
-      : '<div class="vframe"><iframe src="'+esc(frameSrc)+'" title="'+esc(L.t)+'" loading="lazy"></iframe></div>'+hintHtml;
-    const vbarPdfBtn = PDF_BLOBS[id] ? '' : directPdfBtn;
+    const pdfUrl = PDF_BLOBS[id];
+    const backLink = '<a class="btn ghost" href="#'+(parent?parent.key:"home")+'">← '+esc(parent?pageLabel(parent):t("backShort"))+'</a>';
+    const viewerBar = '<div class="vbar">'+backLink+driveBtn+hostedBtn+'</div>';
+    const pdfMenuTitle = (LANG === "es" ? d.menuTitleEs : LANG === "ru" ? d.menuTitleRu : d.menuTitleEn) || L.t;
+    const pdfTitle = d.familyRole === "part" && Number.isFinite(Number(d.partNumber)) ? String(d.partNumber)+" · "+pdfMenuTitle : pdfMenuTitle;
     const rawPath = String(d.path || "").trim();
     const isRawFilePath = /^(?:\.\/)?(?:plans|documents|wiki-pdfs|wiki-docs|interior-design)\//i.test(rawPath) || /\.(?:pdf|html)$/i.test(rawPath);
     const pagesMeta = d.pages ? (d.pages + " " + (LANG === "ru" ? "стр." : (LANG === "es" ? "hojas" : "pages"))) : "";
@@ -6007,26 +6307,22 @@ function show(key){
     else if (pagesMeta) humanHintParts.push(pagesMeta);
     if (L.date) humanHintParts.push(niceDate(L.date));
     const humanHintHtml = humanHintParts.length ? '<p class="hint" style="color:var(--muted);margin:0 0 10px">'+esc(humanHintParts.join(" · "))+'</p>' : '';
-    document.getElementById("doc").innerHTML='<div class="viewer">'
-      + '<div class="vbar"><a class="btn ghost" href="#'+(parent?parent.key:"home")+'">← '+esc(parent?pageLabel(parent):t("backShort"))+'</a>'+vbarPdfBtn+driveBtn+hostedBtn+'</div>'
-      + '<h1>'+esc(L.t)+'</h1>'
-      + humanHintHtml
-      + pdfStageHtml
-      + '</div>';
-    if (PDF_BLOBS[id]) {
-      u4SetupScrollZoom(
-        document.getElementById("u4PdfZoomViewport"),
-        document.getElementById("u4PdfZoomStage"),
-        document.getElementById("u4PdfZoomSizer"),
-        document.querySelector("#u4PdfToolbar .u4-zoom-bar")
-      );
-      renderPdf(PDF_BLOBS[id], id, targetPage);
+    const doc = document.getElementById("doc");
+    if (pdfUrl) {
+      doc.innerHTML = '<div class="viewer is-pdf"><div class="u4-pdf-heading">'+viewerBar
+        + '<h1 title="'+esc(L.t)+'">'+esc(pdfTitle)+'</h1></div>'
+        + pdfWorkspaceHtml(pdfUrl) + '</div>';
+      window.scrollTo(0, 0);
+      renderPdf(pdfUrl, id, targetPage);
+    } else {
+      doc.innerHTML = '<div class="viewer">'+viewerBar+'<h1>'+esc(L.t)+'</h1>'+humanHintHtml
+        + '<div class="vframe"><iframe src="'+esc(frameSrc)+'" title="'+esc(L.t)+'" loading="lazy"></iframe></div>'+hintHtml+'</div>';
     }
     mountUniversalPinUi();
     renderPinsOnSurface();
     setStatus("", t("docPreview"), false);
     window.__backTo = parent?parent.key:"home"; var bb=document.getElementById("backBtn"); if(bb) bb.hidden=false;
-    if (!targetPage) window.scrollTo(0,0);
+    if (!targetPage && !pdfUrl) window.scrollTo(0,0);
     return;
   }
   window.__u4ActiveDocContext = null;
@@ -10578,10 +10874,7 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
         return { ok: false, code: "NO_ACTIVE_DOCUMENT", hint: "Call open_document first to open a PDF plan." };
       }
       var docId = view.docId;
-      var canvas = document.querySelector('.pdfpage[data-page-number="' + pageNum + '"]');
-      if (canvas && canvas.scrollIntoView) {
-        canvas.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
+      if (!activePdfView || !activePdfView.goToPage(pageNum)) {
         location.hash = "#doc:" + docId + ":p" + pageNum;
         if (typeof show === "function") show("doc:" + docId + ":p" + pageNum);
         else if (typeof window.show === "function") window.show("doc:" + docId + ":p" + pageNum);
@@ -11414,11 +11707,13 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     }
 
     if (targetHint === "pdf" || view.kind === "doc") {
-      var boxes = Array.prototype.slice.call(document.querySelectorAll(".u4-pdf-page-box"));
+      var boxes = Array.prototype.slice.call(document.querySelectorAll(".u4-pdf-page-box:has(canvas[data-rendered-scale])"));
+      var pdfViewport = document.getElementById("u4PdfZoomViewport");
+      var pdfBounds = pdfViewport && pdfViewport.getBoundingClientRect();
       var bestBox = boxes.find(function(b) {
         var r = b.getBoundingClientRect();
-        return r.bottom > 80 && r.top < window.innerHeight - 60 && b.querySelector("canvas.pdfpage");
-      }) || boxes.find(function(b){ return b.querySelector("canvas.pdfpage"); });
+        return pdfBounds && r.bottom > pdfBounds.top && r.top < pdfBounds.bottom;
+      });
       if (bestBox) {
         var pdfCanvas = bestBox.querySelector("canvas.pdfpage");
         if (pdfCanvas && pdfCanvas.width > 0) {
@@ -13215,50 +13510,6 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
     }
   }
 
-  function injectHomeQuickPlans() {
-    var h = String(window.location.hash || "#home");
-    var isHome = (h === "" || h === "#" || h === "#home" || h.indexOf("#home/") === 0);
-    var existing = document.getElementById("u4-home-plans-strip");
-    if (!isHome) {
-      if (existing) existing.remove();
-      return;
-    }
-    var pageHost = document.getElementById("doc") || document.querySelector("main article");
-    if (!pageHost || activePlanFromHash()) return;
-    var curLang = getLang();
-    if (existing && pageHost.contains(existing) && existing.dataset.lang === curLang) return;
-    if (existing) existing.remove();
-
-    var es = curLang === "es", ru = curLang === "ru";
-    var strip = document.createElement("section");
-    strip.id = "u4-home-plans-strip";
-    strip.dataset.lang = curLang;
-    strip.innerHTML =
-      '<div class="u4-home-plans-head">' +
-        '<span class="u4-home-plans-title">' + (ru ? "Интерактивные планы и PDF для печати" : (es ? "Planos Interactivos y PDFs Imprimibles" : "Interactive Plans & Printable Static PDFs")) + "</span>" +
-      "</div>" +
-      '<div class="u4-home-plans-chips">' +
-        SIDEBAR_PLANS.map(function (p) {
-          var pdfHref = es ? p.pdfEs : p.pdfEn;
-          var pdfTitle = ru ? "Открыть статический PDF для печати" : (es ? "Abrir / Imprimir PDF estático" : "Open / Print Static Plan PDF");
-          var pdfShortLbl = ru ? "Печать" : (es ? "Imprimir" : "Print");
-          var shortDt = (typeof niceDate === "function" && p.date) ? niceDate(p.date) : "";
-          var intSvg = (typeof u4PlanTypeIconSvg === "function") ? u4PlanTypeIconSvg("interactive") : "";
-          return '<span class="u4-home-plan-pair">' +
-            '<a class="u4-home-plan-chip" data-u4-plan-date="' + (p.date || "") + '" href="#plan:' + p.id + '"><span class="u4-home-plan-chip-main"><span class="u4-home-plan-chip-ico">' + intSvg + '</span><span>' + (ru ? (p.ru || p.en) : (es ? p.es : p.en)) + '</span></span>' + (shortDt ? '<span class="u4-home-plan-chip-date">' + shortDt + '</span>' : '<span>&rarr;</span>') + '</a>' +
-            '<a class="u4-home-plan-pdf" data-direct-pdf="1" href="' + pdfHref + '" target="_blank" rel="noopener" title="' + pdfTitle + '">&#128424; ' + pdfShortLbl + '</a>' +
-          '</span>';
-        }).join("") +
-      "</div>";
-
-    var editorial = pageHost.querySelector(".u4-home-editorial");
-    if (editorial && editorial.parentNode) {
-      editorial.parentNode.insertBefore(strip, editorial.nextSibling);
-    } else {
-      pageHost.appendChild(strip);
-    }
-  }
-
   var HVAC_SUMMARY_FALLBACK_EN =
     '<div class="u4-plan-launch-grid">' +
       '<a class="u4-plan-launch-card is-primary" href="#plan:hvac-layout">' +
@@ -13437,7 +13688,6 @@ if (window.claude && claude.use) claude.use("mcp").then(m=>{ if (m){ mcp=m; unwa
 
   function refreshAll() {
     injectSidebarAndJumpPlans();
-    injectHomeQuickPlans();
     ensureSubsectionVisible();
   }
 

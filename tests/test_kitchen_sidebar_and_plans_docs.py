@@ -305,16 +305,18 @@ class KitchenSidebarAndPlansDocsTests(unittest.IsolatedAsyncioTestCase):
                     """() => ({
                         topPreviewBars: document.querySelectorAll('#u4PreviewTabs, .u4-preview-tabs, .u4-ptab').length,
                         railPreviewRows: document.querySelectorAll('nav#rail .rail-prev-row, nav#rail .rail-prev-head').length,
-                        firstViewerChildClass: (document.querySelector('#doc .viewer') && document.querySelector('#doc .viewer').firstElementChild)
-                            ? document.querySelector('#doc .viewer').firstElementChild.className
-                            : '',
+                        viewerBack: Boolean(document.querySelector('#doc .viewer .vbar a')),
                         directPdfText: (document.querySelector('#doc .viewer a.u4-direct-pdf-btn') || {}).innerText || '',
+                        directPdfLabel: document.querySelector('#doc .viewer a.u4-direct-pdf-btn')?.getAttribute('aria-label'),
+                        directPdfIcon: Boolean(document.querySelector('#doc .viewer a.u4-direct-pdf-btn svg')),
                     })"""
                 )
                 self.assertEqual(state["topPreviewBars"], 0, f"[{vp_name}] Top Previews bar must be removed: {state}")
                 self.assertEqual(state["railPreviewRows"], 0, f"[{vp_name}] Open Previews must be retired from sidebar: {state}")
-                self.assertEqual(state["firstViewerChildClass"], "vbar", f"[{vp_name}] .viewer must open directly with .vbar: {state}")
-                self.assertEqual(state["directPdfText"].strip(), "🖨️ Print", f"[{vp_name}] Print button must be icon + Print: {state}")
+                self.assertTrue(state["viewerBack"], f"[{vp_name}] Viewer must retain its back link: {state}")
+                self.assertEqual(state["directPdfText"].strip(), "", f"[{vp_name}] Print button must be icon-only: {state}")
+                self.assertEqual(state["directPdfLabel"], "Print")
+                self.assertTrue(state["directPdfIcon"])
                 self.assertEqual(errors, [], f"[{vp_name}] Unexpected page errors: {errors}")
             finally:
                 await ctx.close()

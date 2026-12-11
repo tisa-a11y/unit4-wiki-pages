@@ -648,27 +648,27 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
 
     async def test_all_10_plans_top_tab_arrows_and_static_printable_pdfs(self):
         """Verifies all 10 interactive plans expose 1:1 static printable EN/ES PDFs (HTTP 200 %PDF-),
-        direct Print PDF buttons (#u4hPdfBtn + inline .u4h-inline-pdf-btn + #home/#rail/#doc PDF buttons),
+        direct Print PDF buttons (#u4hPdfBtn, inline .u4h-inline-pdf-btn, and #doc PDF buttons),
         and working top ← Prev / Next → arrow buttons across every interactive tablist."""
         errors: list[str] = []
         self.page.on("pageerror", lambda err: errors.append(str(err)))
 
-        # 1. Verify #home renders 10 paired Interactive + Static PDF quick-launch pills while sidebar excludes interactive plans
+        # 1. Verify Home keeps the weekly focus and the sidebar excludes the interactive-plan directory
         await self.page.set_viewport_size({"width": 1440, "height": 900})
         await self.page.goto(f"{self.base_url}/?lang=en#home")
-        await self.page.wait_for_selector("#u4-home-plans-strip", state="visible", timeout=10000)
-        home_pdfs = await self.page.evaluate(
+        await self.page.wait_for_selector("#u4-home-focus-week", state="visible", timeout=10000)
+        home_nav = await self.page.evaluate(
             """() => ({
-                stripPdfs: [...document.querySelectorAll('#u4-home-plans-strip a.u4-home-plan-pdf[data-direct-pdf="1"]')].map(a => a.getAttribute('href')),
+                hasPlanStrip: Boolean(document.getElementById('u4-home-plans-strip')),
                 hasRailPlansGrp: Boolean(document.getElementById('u4-rail-plans-grp')),
                 railInteractiveLinks: [...document.querySelectorAll('#rail a[href*="#plan:"], #rail .u4-rail-plan-link, #rail .u4-rail-pdf-btn, #rail .rail-doc-link.is-interactive')].map(a => a.getAttribute('href')),
                 overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth)
             })"""
         )
-        self.assertEqual(len(home_pdfs["stripPdfs"]), 10, f"Expected 10 direct PDF buttons on #home strip: {home_pdfs}")
-        self.assertFalse(home_pdfs["hasRailPlansGrp"], f"Interactive Plans group must not appear in sidebar: {home_pdfs}")
-        self.assertEqual(home_pdfs["railInteractiveLinks"], [], f"Expected 0 interactive plan links in sidebar: {home_pdfs}")
-        self.assertEqual(home_pdfs["overflowPx"], 0)
+        self.assertFalse(home_nav["hasPlanStrip"], f"Home must omit the all-plans directory: {home_nav}")
+        self.assertFalse(home_nav["hasRailPlansGrp"], f"Interactive Plans group must not appear in sidebar: {home_nav}")
+        self.assertEqual(home_nav["railInteractiveLinks"], [], f"Expected 0 interactive plan links in sidebar: {home_nav}")
+        self.assertEqual(home_nav["overflowPx"], 0)
 
         # 2. Verify #doc:<id> PDF viewer exposes unmistakable direct Print / Open Static PDF button
         await self.page.goto(f"{self.base_url}/?lang=en#doc:2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN")
@@ -758,13 +758,13 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
                     self.assertEqual(errors, [], f"Runtime errors on {slug}: {errors}")
                     continue
                 self.assertTrue(nav_info["topPdfHref"].endswith("_EN.pdf"), f"Expected _EN.pdf on {slug}, got {nav_info['topPdfHref']}")
-                self.assertEqual(nav_info["inlinePdfHref"], nav_info["topPdfHref"])
+                self.assertEqual(nav_info["inlinePdfHref"], "", "Print belongs once in the toolbar, not duplicated inside part navigation")
                 self.assertTrue(nav_info["hasShell"], f"Missing .u4h-tab-nav-shell arrow bar on {slug}: {nav_info}")
                 self.assertGreaterEqual(nav_info["tabCount"], 2, f"Expected >=2 tabs on {slug}")
                 self.assertEqual(nav_info["activeIdx"], 0)
                 self.assertTrue(nav_info["prevDisabled"])
                 self.assertFalse(nav_info["nextDisabled"])
-                self.assertIn(f"Tab 1 of {nav_info['tabCount']}", nav_info["badgeTxt"])
+                self.assertIn(f"1 / {nav_info['tabCount']}", nav_info["badgeTxt"])
 
                 # Verify both EN and ES static PDFs resolve to real %PDF- files >= 40 KB
                 for lang_key in ("en", "es"):
@@ -791,7 +791,7 @@ class Unit4BrowserE2ETests(unittest.IsolatedAsyncioTestCase):
                 )
                 self.assertEqual(step2["activeIdx"], 1, f"Next → arrow did not advance to Tab 2 on {slug}: {step2}")
                 self.assertFalse(step2["prevDisabled"])
-                self.assertIn(f"Tab 2 of {nav_info['tabCount']}", step2["badgeTxt"])
+                self.assertIn(f"2 / {nav_info['tabCount']}", step2["badgeTxt"])
 
                 # Click top ← Prev arrow button -> returns to Tab 1
                 await self.page.click(".u4h-tab-nav-shell .u4h-tab-arrow.is-prev")

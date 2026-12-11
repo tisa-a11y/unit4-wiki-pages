@@ -3,9 +3,9 @@
 Contracts verified:
   1. Every room page orders collapsible plan groups strictly:
      Interactive Plans -> Guided Plans -> Builder Plans -> Reference.
-  2. Within every plan group (and on #home #u4-home-plans-strip), plans are sorted
-     by ISO date descending (most recent first).
-  3. Interactive, Guided, and Builder plan sections and cards render 3 distinct
+  2. Plans sort newest first within each group. Room catalogs appear before galleries.
+  3. Home links to the current electrical documents and the two relevant room pages.
+  4. Interactive, Guided, and Builder plan sections and cards render 3 distinct
      inline vector icons and 3 distinct visual widget color treatments in Light and Dark,
      with EN/ES/RU labels and zero horizontal overflow at 390x844 and 1440x900.
 """
@@ -73,24 +73,35 @@ class PlanSectionOrderAndTypeWidgetsTests(unittest.IsolatedAsyncioTestCase):
             page = await ctx.new_page()
             await gate.setup_network_stubs(page, self.base_url)
 
-            # 1. Check #home quick-plans strip newest-first date ordering + interactive icons
-            await page.goto(f"{self.base_url}/index.html?lang=en&theme=light#home", wait_until="domcontentloaded")
-            await page.wait_for_selector("#u4-home-plans-strip", timeout=10000)
-            home_state = await page.evaluate("""() => {
-                const chips = [...document.querySelectorAll('#u4-home-plans-strip a.u4-home-plan-chip')];
-                return {
-                    dates: chips.map(a => a.getAttribute('data-u4-plan-date') || ''),
-                    iconCount: document.querySelectorAll('#u4-home-plans-strip .u4-home-plan-chip-ico svg').length,
-                    chipCount: chips.length,
-                    overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
-                };
-            }""")
-            self.assertEqual(0, home_state["overflow"])
-            self.assertGreaterEqual(home_state["chipCount"], 10)
-            self.assertEqual(home_state["chipCount"], home_state["iconCount"])
-            self.assertEqual(home_state["dates"], sorted(home_state["dates"], reverse=True), f"#home plans not newest-first: {home_state['dates']}")
+            # Home exposes only the current electrical routes in each locale.
+            for lang in ("en", "es", "ru"):
+                await page.goto(f"{self.base_url}/index.html?lang={lang}&theme=light#home", wait_until="domcontentloaded")
+                focus = page.locator("#u4-home-focus-week")
+                await focus.wait_for(timeout=10000)
+                suffix = "ES" if lang == "es" else "EN"
+                electrical_parts = "2026-12-10_U4_Kitchen-Electrical_Guided_Part-"
+                expected_links = [
+                    f"#doc:2026-12-08_U4_Kitchen-Electrical_Guided-Plan_R14_{suffix}",
+                    "#kitchen",
+                    f"#doc:{electrical_parts}2_Fridge-Wall_{suffix}",
+                    f"#doc:{electrical_parts}3_Sink-Wall_{suffix}",
+                    f"#doc:{electrical_parts}4_Range-Wall_{suffix}",
+                    f"#doc:{electrical_parts}5_Kitchen-Lights_{suffix}",
+                    f"#doc:2026-12-08_U4_Kitchen-Electrical_R14_Part-1-Dining-Subpanel_{suffix}",
+                    "#electrical",
+                ]
+                links = await focus.locator("a").evaluate_all("(links) => links.map(a => a.getAttribute('href'))")
+                self.assertEqual(expected_links, links)
+                self.assertEqual(0, await page.locator("#u4-home-plans-strip").count())
+                self.assertFalse(await page.evaluate("document.documentElement.scrollWidth > window.innerWidth"))
 
-            # 2. Check all room pages across EN/ES/RU on Kitchen + all rooms in EN
+                await focus.locator(f'a[href="{expected_links[0]}"]').click()
+                await page.locator("#doc .viewer").wait_for(timeout=10000)
+                doc = await page.evaluate("window.__u4ActiveDocContext")
+                self.assertEqual(expected_links[0].removeprefix("#doc:"), doc["id"])
+                self.assertTrue(await page.locator("#doc .u4-direct-pdf-btn").get_attribute("href"))
+
+            # Check room catalogs across EN/ES/RU on Kitchen, Electrical, and Bathroom, and all rooms in EN.
             rooms = await page.evaluate("() => PAGES.filter(p => !['home','roadmap','decisions'].includes(p.key)).map(p => p.key)")
             for rk in rooms:
                 langs = ("en", "es", "ru") if rk in ("kitchen", "electrical", "bathroom") else ("en",)
@@ -100,9 +111,12 @@ class PlanSectionOrderAndTypeWidgetsTests(unittest.IsolatedAsyncioTestCase):
                         await page.wait_for_selector("#sec-docs", timeout=10000)
                         await page.wait_for_timeout(80)
                         st = await page.evaluate("""() => {
-                            const groups = [...document.querySelectorAll('#sec-docs details.u4-doc-group')];
+                            const docs = document.getElementById('sec-docs');
+                            const groups = [...docs.querySelectorAll('details.u4-doc-group')];
+                            const galleries = [...document.querySelectorAll('#sec-renders, #sec-visuals')];
                             return {
                                 overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+                                docsBeforeGalleries: galleries.every(g => Boolean(docs.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING)),
                                 groups: groups.map(g => {
                                     const kind = g.getAttribute('data-plan-group-kind') || 'other';
                                     const sum = g.querySelector('summary');
@@ -126,6 +140,7 @@ class PlanSectionOrderAndTypeWidgetsTests(unittest.IsolatedAsyncioTestCase):
                             };
                         }""")
                         self.assertEqual(0, st["overflow"], f"Overflow on #{rk} ({lang}/{theme} @ {vp['width']}w)")
+                        self.assertTrue(st["docsBeforeGalleries"], f"Plans & Docs must precede the galleries on #{rk}")
                         ranks = [RANK_MAP[g["kind"]] for g in st["groups"]]
                         self.assertEqual(ranks, sorted(ranks), f"#{rk} ({lang}) wrong group order: {[g['kind'] for g in st['groups']]}")
                         for g in st["groups"]:
