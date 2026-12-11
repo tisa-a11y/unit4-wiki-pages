@@ -43,3 +43,7 @@
 - `tools/fast_preflight.py` (`42` JS files) -> `ok: true`
 - `tools/check_interactive_plan_completeness.py` -> `0 warnings`
 - `tools/build.py --check` -> `index.html is up to date`
+
+## 2026-12-10 · Rev R14.2 Full Visual Audit & Dual-Section Publish (`#electrical` + `#kitchen`)
+- Fixed all Guided, Builder, and Interactive SVG label collisions, Sheet 9 `splitPicture` side-KO exit (bottom closed for 80 A feeder), Interactive Part 5 `lightsArt()` diagram + step cards, visible Sink/Range framing photos, sibling drag-handle labels, and `10 Dec 2026` / `10 dic 2026` issue dates across all 42 EN/ES PDFs.
+- Published Interactive Plan R14.2, Full Guided Plan (24 pp) + Parts 0–8, Full Builder Plan (23 pp) + Parts 0–8, and standalone `Drilling Corner Studs for Romex Cables` Visual Field Manual (3 pp, EN/ES + HTML sources) at the top of both `#electrical` and `#kitchen` (`plansFirst: true`).

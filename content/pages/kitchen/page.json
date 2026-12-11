@@ -19,5 +19,6 @@
     "kitchen/sink"
   ],
   "path": "kitchen/SPEC.md",
-  "fileId": "1uXLXinU7-Wv_ctHjrMZHxREKpg1Pe-hv"
+  "fileId": "1uXLXinU7-Wv_ctHjrMZHxREKpg1Pe-hv",
+  "plansFirst": true
 }

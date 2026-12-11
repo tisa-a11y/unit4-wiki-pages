@@ -227,7 +227,7 @@
       const it=noBox(raw).replace(/\n/g,' ');
       const words=it.split(/\s+/).length,commas=(it.match(/,/g)||[]).length;
       if(words>24||commas>=4){
-        const sent=x=>x.split(/\s+/).length>24?(x.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g)||[x]):[x];
+        const sent=x=>x.split(/\s+/).length>24?x.split(/(?<!\b\d\.)(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚ¿¡])/):[x];
         const parts=it.split(/;\s+/).reduce((a,x)=>a.concat(sent(x)),[]).map(x=>x.trim()).filter(Boolean);
         if(parts.length>1){parts.forEach(p=>out.push(p));continue;}
       }
@@ -278,8 +278,16 @@
   const BOXITEM={E1:['g-go2-boxes',1,0],E2:['g-go2-boxes',1,1],'REF-1':['g-go2-boxes',1,2],S1:['g-go3-boxes',0,0],S2:['g-go3-boxes',0,1],'DW-GD':['g-go3-boxes',0,2],W1:['g-go4-counter',0,0],W2:['g-go4-counter',0,1],'RG-CAB':['g-go4-counter',1,0],'HD-1':['g-go4-counter',1,1],FR:['g-go4-counter',1,2]};
   const DEVROWS={E1:[0],E2:[1],'REF-1':[2],S1:[3],S2:[4],'DW-GD':[5,6],W1:[7],W2:[8],'RG-CAB':[9],'HD-1':[10],FR:[11]};
   const BOXCIRCUIT={E1:'1',E2:'1','REF-1':'3',S1:'2A',S2:'2A','DW-GD':'4 5',W1:'2B',W2:'2B','RG-CAB':'6','HD-1':'7',FR:''};
+  const FALLBACK_NAMES={
+    en:{E1:'East 1',E2:'East 2','REF-1':'Fridge outlet',S1:'South 1',S2:'South 2','DW-GD':'Under-sink 2-gang',W1:'West 1',W2:'West 2','RG-CAB':'Range outlet','HD-1':'Hood box',FR:'Future 240 V'},
+    es:{E1:'Este 1',E2:'Este 2','REF-1':'Contacto del refri',S1:'Sur 1',S2:'Sur 2','DW-GD':'Caja doble bajo tarja',W1:'Oeste 1',W2:'Oeste 2','RG-CAB':'Contacto estufa','HD-1':'Caja campana',FR:'Caja futura 240 V'}
+  };
   function boxItem(id){const p=BOXITEM[id];return p?(blk(p[0],p[1]).list[p[2]]||''):'';}
-  function boxName(id){return (lines(boxItem(id))[0]||'').split(/[,.:]/)[0].trim();}
+  function boxName(id){
+    const raw=(lines(boxItem(id))[0]||'').split(/[,.:(]/)[0].trim();
+    if(raw&&raw.length<=24)return raw;
+    return ((FALLBACK_NAMES[S.lang]||FALLBACK_NAMES.en)[id])||raw;
+  }
 
   /* ---------- Drawing frame: true proportion, one scale for x and y. ---------- */
   const PAPER={ink:'#1d2326',muted:'#5d686d',cab:'#e7ebe8',cabLine:'#9aa5a1',app:'#dfe8ec',open:'#1f5f7a',strip:'#f6dcd7',stripLine:'#a8281c',run:'#15766a',row:'#6c777c',ok:'rgba(47,107,63,0.45)',bad:'#a8281c',pipe:'#b35c00',handle:'#1f5f7a'};
@@ -339,11 +347,22 @@
   function datums(F,left,right){return T(F.m.l-30,26,left,'ke-t datum','start')+T(F.W-F.m.r+30,26,right,'ke-t datum','end');}
   function svgOpen(F,label,cls){return '<svg class="ke-svg '+(cls||'')+'" viewBox="0 0 '+r1(F.W)+' '+r1(F.H)+'" role="img" aria-label="'+esc(label)+'" preserveAspectRatio="xMidYMid meet">';}
   /* Drag handles live in their own group, so a redraw never removes the handle being dragged. */
+  function handleShort(key){
+    const es=S.lang==='es';
+    const M={
+      E1:es?'Este 1':'East 1',E2:es?'Este 2':'East 2','REF-1':es?'Refri':'Fridge','REF-1:h':es?'Alt. refri':'Fridge H',
+      S1:es?'Sur 1':'South 1',S2:es?'Sur 2':'South 2','DW-GD':es?'Bajo tarja':'Under-sink','DW-GD:h':es?'Alt. tarja':'2-gang H',
+      W1:es?'Oeste 1':'West 1',W2:es?'Oeste 2':'West 2','RG-CAB':es?'Estufa':'Range','RG-CAB:h':es?'Alt. estufa':'Range H',
+      counterH:es?'Alt. cajas':'Boxes H',r1:es?'Ruta 1':'Run 1',r2:es?'Ruta 3':'Run 3',row:es?'Ruta 30″':'30″ row',cutB:es?'Cruce 2B':'2B cut'
+    };
+    return M[key]||'';
+  }
   function handleXY(F,key,x,y,glyph){
-    const set=isSet(key);
+    const set=isSet(key),tag=handleShort(key);
     return '<g class="ke-handle u4-drag-move" data-key="'+key+'" data-value="'+(isSet(key)?S.v[key]:'')+'" role="slider" tabindex="0" aria-label="'+esc(quickName(key)+' · '+sliderLabel(key))+'" aria-valuemin="'+SL[key].lo+'" aria-valuemax="'+SL[key].hi+'" aria-valuenow="'+(isSet(key)?S.v[key]:SL[key].start)+'" transform="translate('+r1(x)+' '+r1(y)+')">'+
       '<circle r="16" fill="'+(set?PAPER.handle:'#ffffff')+'" stroke="'+PAPER.handle+'" stroke-width="2.4"'+(set?'':' stroke-dasharray="5 3"')+'/>'+
-      '<text class="ke-t ke-glyph" y="6" text-anchor="middle" fill="'+(set?'#ffffff':PAPER.handle)+'">'+glyph+'</text></g>';
+      '<text class="ke-t ke-glyph" y="6" text-anchor="middle" fill="'+(set?'#ffffff':PAPER.handle)+'">'+glyph+'</text></g>'+
+      (tag?'<text class="ke-t ke-hlabel" data-hlabel="'+key+'" x="'+r1(x)+'" y="'+r1(y+28)+'" text-anchor="middle" style="font-size:10.5px;fill:#374246;pointer-events:none">'+esc(tag)+'</text>':'');
   }
 
   /* ---------- East wall (part 2): face on, north on the left, the SE corner on the right. ---------- */
@@ -362,14 +381,15 @@
     /* The drilled row (part 3) runs from the south-side panel knockouts (13 in) down to 30 in and south to the SE corner. */
     const rz=eff('row');
     s+=Ln(F.X(13),F.Y(55),F.X(6),F.Y(55),PAPER.row,' stroke-width="2" stroke-dasharray="7 4"')+Ln(F.X(6),F.Y(55),F.X(6),F.Y(rz),PAPER.row,' stroke-width="2" stroke-dasharray="7 4"')+Ln(F.X(6),F.Y(rz),F.X(0),F.Y(rz),PAPER.row,' stroke-width="2" stroke-dasharray="7 4"');
-    s+=T(F.X(13)-8,F.Y(rz)+5,(S.lang==='es'?'Hilera ':'Row ')+inch(rz)+' · CTR 2, DW, DISP','ke-t ke-small','end');
+    s+=R(F.X(52),F.Y(rz)-11,F.X(31)-F.X(52),18,'#ffffff','none',' opacity="0.92" rx="3"');
+    s+=T(F.X(31.5),F.Y(rz)+4,(S.lang==='es'?'Ruta ':'Row ')+inch(rz)+' · 2A, 4, 5','ke-t ke-small','end');
     /* CTR 1 (#1): lower south-side knockout (13 in) straight down into East 1, then straight level across at a (start 44 in = box height) into East 2. REF (#3): lower north-side knockout (27.5 in) down to b (24 in) and north to fridge box. */
     const a=eff('r1'),b=eff('r2'),e1=eff('E1'),e2=eff('E2'),rf=eff('REF-1'),h1=boxH('E1'),hr=boxH('REF-1');
-    s+=run(F,[[13,57],[e1,57],[e1,h1]],'1',[e1,51.5]);
+    s+=run(F,[[13,57],[e1,57],[e1,h1]],'1',[e1,52.5]);
     s+=run(F,[[e1,h1],[e1,a],[e2,a],[e2,h1]],'1',[(e1+e2)/2,a]);
     s+=run(F,[[27.5,56],[29.5,56],[29.5,b],[rf,b],[rf,hr]],'3',[(29.5+rf)/2+6,b]);
     s+=bands(F,ct,[{at:e1},{at:e2},{at:-eff('S1')}],[{from:0,to:54}]);
-    s+=box(F,'E1',boxName('E1'),'side')+box(F,'E2',boxName('E2'),'side')+box(F,'REF-1',boxName('REF-1'),'up');
+    s+=box(F,'E1',boxName('E1'),'side',[0,1])+box(F,'E2',boxName('E2'),'side')+box(F,'REF-1',boxName('REF-1'),'up');
     s+=T(F.X(0),F.Y(0)+112,'SE 0″','ke-t ke-small','end')+T(F.X(54),F.Y(0)+112,'54″','ke-t ke-small');
     return s+datums(F,'← N','S →');
   }
@@ -404,7 +424,12 @@
     const w=f('south-window');if(w.start_in!=null)s+=zrect(F,w.start_in,w.end_in,w.sill_aff_in,w.head_aff_in,'#eef5f8',PAPER.open)+T(F.X((w.start_in+w.end_in)/2),F.Y(w.head_aff_in)+22,S.lang==='es'?'Ventana':'Window','ke-t ke-small');
     const d=f('rear-door');if(d.start_in!=null)s+=zrect(F,d.start_in,d.end_in,0,d.height_aff_in,'none',PAPER.open,' stroke-dasharray="8 5"')+T(F.X((d.start_in+d.end_in)/2),F.Y(d.height_aff_in/2),S.lang==='es'?'Puerta trasera':'Rear door','ke-t ke-small');
     const ps=f('pie-safe-niche');if(ps.photo_scaled_start_in!=null)s+=zrect(F,ps.photo_scaled_start_in,ps.photo_scaled_end_in,ct,ps.aff_top_photo_in,'none',PAPER.cabLine,' stroke-dasharray="3 3"')+T(F.X((ps.photo_scaled_start_in+ps.photo_scaled_end_in)/2),F.Y(ps.aff_top_photo_in)-8,S.lang==='es'?'Muro nuevo sobre la alacena':'New cover wall','ke-t ke-small');
-    const p=f('foam-pipe');if(p.station_in!=null)s+=Ln(F.X(p.station_in),F.Y(p.run_aff_in),F.X(p.run_end_in),F.Y(p.run_aff_in),PAPER.pipe,' stroke-width="3" stroke-dasharray="9 5"')+T(F.X(p.station_in)+4,F.Y(p.run_aff_in)+20,S.lang==='es'?'Tubo aprox. 20″: identifícalo':'Pipe about 20″: identify it','ke-t ke-small ke-pipe','start');
+    const p=f('foam-pipe');if(p.station_in!=null){
+      s+=Ln(F.X(p.station_in),F.Y(p.run_end_in||72),F.X(p.station_in),F.Y(p.run_aff_in||22),PAPER.pipe,' stroke-width="3" stroke-dasharray="9 5"');
+      s+=Ln(F.X(p.station_in),F.Y(p.run_aff_in||22),F.X(p.run_end_in||72),F.Y(p.run_aff_in||22),PAPER.pipe,' stroke-width="2.4" stroke-dasharray="7 5" opacity="0.7"');
+      s+=R(F.X(1.5),F.Y(65),146,20,'#fff8f2',PAPER.pipe,' rx="4" stroke-width="1"');
+      s+=T(F.X(p.station_in)-4,F.Y(60),S.lang==='es'?'Tubo ~20″: identifícalo':'Pipe ~20″: identify first','ke-t ke-small ke-pipe','end');
+    }
     s+=Ln(F.X(87),F.Y(ct)-4,F.X(87),F.Y(ct)+10,PAPER.muted,' stroke-width="2"')+T(F.X(87),F.Y(ct)-10,(S.lang==='es'?'Centro de la tarja ':'Sink center ')+'87″','ke-t ke-small');
     /* Cable A, 4 and 5 on one level row from the corner; A rises to South 1 then South 2, 4 and 5 drop into the under-sink box. */
     const rz=eff('row'),s1=eff('S1'),s2=eff('S2'),dg=eff('DW-GD'),hc=boxH('S1'),hd=boxH('DW-GD');
@@ -434,15 +459,17 @@
     s+=zrect(F,hcx-15,hcx+15,(hb[0]+hb[1])/2,hc.hood_canopy_top_at_67_5_aff_in||82,'#f2f4f3',PAPER.cabLine)+T(F.X(hcx),F.Y(70),S.lang==='es'?'Campana':'Hood','ke-t ke-small');
     s+=Ln(F.X(0),F.Y(68),F.X(F.len),F.Y(68),PAPER.muted,' stroke-width="1.4" stroke-dasharray="3 4"');
     const fx=fixedRow();
-    s+=Ln(F.X(fx.at),F.Y(F.top),F.X(fx.at),F.Y(fx.up+2),PAPER.muted,' stroke-width="4" stroke-dasharray="2 3"')+T(F.X(fx.at)+6,F.Y(fx.up+28),S.lang==='es'?'Tubo vacío (futuro 240 V)':'Empty conduit (future 240 V)','ke-t ke-small','start');
+    s+=Ln(F.X(fx.at),F.Y(F.top),F.X(fx.at),F.Y(fx.up+2),PAPER.muted,' stroke-width="4" stroke-dasharray="2 3"');
+    s+=R(F.X(19.5),F.Y(58),130,20,'#ffffff',PAPER.cabLine,' rx="4" opacity="0.92"');
+    s+=T(F.X(fx.at)-5,F.Y(54),S.lang==='es'?'Tubo vacío (240 V)':'Empty 1″ conduit','ke-t ke-small','end');
     /* Cable B, 6 and 7 drop from the attic: B into West 1 then level to West 2; 6 into the range outlet in the right base; 7 to the hood box. */
     const w1=eff('W1'),w2=eff('W2'),cb=eff('cutB'),hw=boxH('W1'),cab=eff('RG-CAB'),hcab=boxH('RG-CAB');
     s+=run(F,[[w1,F.top],[w1,hw]],'2B',[w1+4,F.top-8]);
     s+=run(F,[[w1+1,hw],[w1+1,cb],[w2,cb],[w2,hw]],'2B');
-    s+=run(F,[[cab,F.top],[cab,hcab]],'6',[cab-4,F.top-8]);
-    s+=run(F,[[35.25,F.top],[35.25,84.5]],'7',[35.25,F.top-2]);
+    s+=run(F,[[cab,F.top],[cab,hcab]],'6',[cab+4,F.top-8]);
+    s+=run(F,[[35.25,F.top],[35.25,84.5]],'7',[35.25,F.top-3]);
     s+=bands(F,ct,[{at:w1}],[{from:0,to:18}])+bands(F,ct,[{at:w2}],[{from:48,to:F.len}]);
-    s+=box(F,'W1',boxName('W1'),'side')+box(F,'W2',boxName('W2'),'side')+box(F,'RG-CAB',boxName('RG-CAB'),'up',[0,1])+box(F,'HD-1',boxName('HD-1'),'side',[60,-1])+box(F,'FR',boxName('FR'),'up',[-64,-1]);
+    s+=box(F,'W1',boxName('W1'),'side')+box(F,'W2',boxName('W2'),'side')+box(F,'RG-CAB',boxName('RG-CAB'),'up',[26,1])+box(F,'HD-1',boxName('HD-1'),'side',[-54,1])+box(F,'FR',boxName('FR'),'up',[-58,-1]);
     s+=T(F.X(0),F.Y(0)+112,(S.lang==='es'?'Quiebre ':'Step ')+'0″','ke-t ke-small','start');
     return s+datums(F,'← S','N →');
   }
@@ -488,7 +515,7 @@
     }
     if(sub==='1.1'){
       s+=T(P.x0+P.w/2,48,S.lang==='es'?'1A · Espacios 1 a 20 (toca un espacio)':'1A · Spaces 1 to 20 (tap any space)','ke-t ke-small');
-      s+=T(P.x0,P.y0+P.hh+30,S.lang==='es'?'Sur (nones)':'South (odd)','ke-t ke-small','start')+T(P.x0+P.w,P.y0+P.hh+30,S.lang==='es'?'Norte (pares)':'North (even)','ke-t ke-small','end');
+      s+=T(P.x0+60,P.y0+P.hh+30,S.lang==='es'?'Sur (nones)':'South (odd)','ke-t ke-small','end')+T(P.x0+85,P.y0+P.hh+30,S.lang==='es'?'Norte (pares)':'North (even)','ke-t ke-small','start');
     }else if(sub==='1.2'){
       const dimS=S.filter&&S.filter!=='bottom'?0.25:1,dimT=S.filter&&S.filter!=='top'?0.25:1,nx=P.x0+P.w,at=v=>P.x0+P.w*v/14.3;
       s+='<g opacity="'+dimS+'">'+
@@ -643,28 +670,44 @@
   }
 
   /* ---------- Equipment & Supplies, checklist, manuals, steps, Guided link ---------- */
-  const MANUAL_PART={Eaton:1,Haier:2,InSinkErator:3,Viking:4,Zephyr:4,Leviton:7,WAGO:7,Southwire:0};
-  const APPLIANCES={fridge:[[2,'2']],south:[[3,'4'],[4,'5']],range:[[0,'6'],[1,'7']],panel:[[5,'']],devices:[[6,'']]};
-  const TAKEOFF={fridge:[0,4],south:[1,5,6],range:[2,3,7,8]};
-  const BRING={start:['g-go0-start',4],panel:['g-go1-stage2',2],fridge:['g-go2-pull',3],south:['g-go3-boxes',1],range:['g-go4-pull',3]};
+  const MANUAL_PART={Eaton:1,Haier:2,InSinkErator:3,Viking:4,Zephyr:4,Leviton:7,WAGO:7,Southwire:5};
+  const CABLE_FT={fridge:{'12/2':36},south:{'12/2':36,'14/2':16},range:{'12/2':33,'14/2':60},lights:{'14/2':66}};
+  const BRING_SHEETS={
+    start:['g-go0-start','g-go0-floor'],
+    panel:['g-go1-split','g-go1-stage2'],
+    fridge:['g-go2-boxes','g-go2-holes'],
+    south:['g-go3-boxes','g-go3-pull'],
+    range:['g-go4-counter','g-go4-boxes','g-go4-runs'],
+    lights:['g-go5-run','g-go5-boxes','g-go5-pull']
+  };
   const PARTBOXES={fridge:['E1','E2','REF-1'],south:['S1','S2','DW-GD'],range:['W1','W2','RG-CAB']};
   function bringList(pid){
-    const b=BRING[pid];if(!b)return [];
-    const tx=blk(b[0],b[1]),all=[tx.text].concat(tx.list).join('\n');
-    let line=lines(all).find(x=>/^(Bring|Lleva|Llevar|Qué llevar|Trae)\s*:/i.test(x))||(/^(Bring|Lleva|Llevar|Qué llevar)$/i.test(tx.h)?lines(tx.text)[0]:'');
-    line=String(line||'').replace(/^[^:]{2,14}:\s*/,'').replace(/\.$/,'');
-    return line?line.split(/,\s+|\s+(?:and|y)\s+(?=[a-z0-9])/).map(x=>x.trim()).filter(Boolean):[];
+    const ids=BRING_SHEETS[pid]||[];
+    const seen=new Set(),out=[];
+    for(const sid of ids){
+      for(const b of (Wd(sid).blocks||[])){
+        const all=[b.text].concat(b.list||[]).join('\n');
+        for(const raw of lines(all)){
+          if(/^(Tools & parts|Bring|Herramientas|Lleva|Llevar|Qué llevar|Trae)\s*:/i.test(raw)){
+            const clean=raw.replace(/^[^:]{2,28}:\s*/,'').replace(/\.$/,'');
+            for(const tok of clean.split(/,\s+/)){
+              const t=tok.trim();
+              if(t&&!seen.has(t.toLowerCase())){seen.add(t.toLowerCase());out.push(t);}
+            }
+          }
+        }
+      }
+    }
+    return out;
   }
   function cableQty(pid,word){
-    const t=(Wd('g-go8-takeoff').tables[0]||{rows:[]}).rows;
-    let sum=0;for(const i of TAKEOFF[pid]||[]){const r=t[i];if(r&&r[1].indexOf(word)>=0){const m=(r[3]||'').match(/(\d+)\s*ft/);if(m)sum+=Number(m[1]);}}
-    return sum;
+    return (CABLE_FT[pid]&&CABLE_FT[pid][word])||0;
   }
   function autoQty(pid,itemText){
     const l=L();
     if(/12\/2/.test(itemText)){const n=cableQty(pid,'12/2');if(n)return (S.lang==='es'?'aprox. ':'about ')+n+' ft ('+l.plan+')';}
     if(/14\/2/.test(itemText)){const n=cableQty(pid,'14/2');if(n)return (S.lang==='es'?'aprox. ':'about ')+n+' ft ('+l.plan+')';}
-    if(/new-work box|cajas? .*(nueva|plástic)|caja profunda/i.test(itemText)&&PARTBOXES[pid]){const list=PARTBOXES[pid];return l.placed(list.filter(isBoxSet).length,list.length);}
+    if(/plastic box|new-work box|cajas? plástic|caja profunda/i.test(itemText)&&PARTBOXES[pid]){const list=PARTBOXES[pid];return l.placed(list.filter(isBoxSet).length,list.length);}
     return null;
   }
   function equip(pid){
@@ -674,15 +717,9 @@
       return '<tr data-eq="'+key+'"><th scope="row">'+esc(it)+'</th><td>'+(a!=null?'<span class="ke-auto" data-auto="'+key+'">'+esc(a)+'</span>':'<input type="number" class="ke-qty" data-qty="'+key+'" min="0" step="1" value="'+(fin(S.qty[key])?S.qty[key]:'')+'" aria-label="'+esc(l.qty+': '+it)+'">')+'</td>'+
         '<td><input type="number" class="ke-price" data-price="'+key+'" min="0" step="0.01" value="'+(fin(S.price[key])?S.price[key]:'')+'" aria-label="'+esc(l.price+': '+it)+'"></td><td class="ke-rowtotal" data-rowtotal="'+key+'"></td></tr>';
     }).join('');
-    const apps=(APPLIANCES[pid]||[]).map(([ri,n])=>{
-      const r=(Wd('g-go8-models').tables[0]||{rows:[]}).rows[ri];if(!r)return '';
-      const brand=(r[1]||'').split(' ')[0],mans=(GUIDED.manuals||[]).filter(m=>m.brand===brand);
-      return '<div class="ke-app"><strong>'+esc(r[0])+'</strong> · '+esc(r[1])+(n?' · '+pill(n)+' · '+esc(l.amps(amps(n)))+' · '+esc(l.volts)+' · '+esc(l.ownCircuit):'')+
-        '<div class="ke-app-sets">'+esc(r[3])+'</div>'+(mans.length?'<div class="ke-app-man">'+mans.map(m=>'<a href="../../documents/manuals/'+encodeURI(m.file)+'" target="_blank" rel="noopener">'+esc(m.doc)+'</a>').join(' · ')+'</div>':'')+'</div>';
-    }).join('');
-    if(!rows&&!apps)return '';
-    return details(l.equip,'<p class="ke-muted">'+esc(l.prices)+'</p>'+(rows?'<div class="ke-table-wrap"><table class="ke-table ke-eq"><thead><tr><th scope="col">'+esc(l.item)+'</th><th scope="col">'+esc(l.qty)+'</th><th scope="col">'+esc(l.price)+'</th><th scope="col">'+esc(l.total)+'</th></tr></thead><tbody>'+rows+
-      '</tbody><tfoot><tr><th scope="row" colspan="3">'+esc(l.partTotal)+'</th><td class="ke-parttotal" data-parttotal="'+pid+'"></td></tr></tfoot></table></div>':'')+apps,' data-crew-slot="grab"');
+    if(!rows)return '';
+    return details(l.equip,'<p class="ke-muted">'+esc(l.prices)+'</p><div class="ke-table-wrap"><table class="ke-table ke-eq"><thead><tr><th scope="col">'+esc(l.item)+'</th><th scope="col">'+esc(l.qty)+'</th><th scope="col">'+esc(l.price)+'</th><th scope="col">'+esc(l.total)+'</th></tr></thead><tbody>'+rows+
+      '</tbody><tfoot><tr><th scope="row" colspan="3">'+esc(l.partTotal)+'</th><td class="ke-parttotal" data-parttotal="'+pid+'"></td></tr></tfoot></table></div>',' data-crew-slot="grab"');
   }
   function eqTotals(){
     let sum=0,any=false;
@@ -698,27 +735,32 @@
     if(!list.length)return '';
     return details(L().manuals,'<ul class="ke-list">'+list.map(m=>'<li><a href="../../documents/manuals/'+encodeURI(m.file)+'" target="_blank" rel="noopener">'+esc(m.brand+' '+m.model)+'</a> · '+esc(m.doc)+'</li>').join('')+'</ul>');
   }
-  const CHECKS={panel:[['g-go1-stage2',1],['g-go1-stage2',0,[1]]],fridge:[['g-go2-pull',2]],south:[['g-go3-pull',2]],range:[['g-go4-pull',2]]};
-  const WATCH={panel:['g-go1-panel',0,2],fridge:['g-go2-pull',2,3],south:['g-go3-plan',1,0],range:['g-go4-pull',0,4]};
+  const CHECKS={panel:[['g-go1-split',0],['g-go1-stage2',0]],fridge:[['g-go2-holes',1]],south:[['g-go3-pull',1]],range:[['g-go4-runs',1]],lights:[['g-go5-pull',1]]};
+  const WATCH={panel:['g-go1-split',0,1],fridge:['g-go2-holes',0,2],south:['g-go3-plan',1,0],range:['g-go4-plan',1,0],lights:['g-go5-run',1,0]};
+  function partIntro(sid){
+    const ls=lines(blk(sid,0).text);
+    return ls[1]||ls[0]||Wd(sid).intro||'';
+  }
   function fieldChecklist(pid){
     const l=L(),src=CHECKS[pid];
     let list=[];
-    if(pid==='start')list=S.lang==='es'?['Escribe “SE 0” con cinta en el muro del refri y en el muro sur.','Mide una muestra del piso terminado y anota t junto al 0″.','Revisa que tengas las cajas de plástico y los conectores a presión para las partes 1 a 4.']
-      :['Write “SE 0” on tape on the fridge wall and on the south wall.','Measure a sample of the finished floor build-up and write t beside the 0″.','Check the plastic new-work boxes and snap-in connectors are on hand for parts 1 to 4.'];
+    if(pid==='start')list=S.lang==='es'?['Escribe “SE 0” con cinta en el muro del refri y en el muro sur.','Mide una muestra del piso terminado y anota t junto al 0″.','Revisa que tengas las cajas de plástico y los conectores a presión para las partes 2 a 5.']
+      :['Write “SE 0” on tape on the fridge wall and on the south wall.','Measure a sample of the finished floor build-up and write t beside the 0″.','Check the plastic new-work boxes and snap-on connectors are on hand for parts 2 to 5.'];
     else for(const [id,b,only] of src||[]){const li=blk(id,b).list;list=list.concat(only?only.map(i=>li[i]).filter(Boolean):li);}
-    const w=WATCH[pid]?blk(WATCH[pid][0],WATCH[pid][1]).list[WATCH[pid][2]]:'';
-    const where=pid==='start'?lines(blk('g-go0-start',0).text)[0]:Wd(PARTS.find(p=>p.id===pid).link).intro;
+    const w=WATCH[pid]?(blk(WATCH[pid][0],WATCH[pid][1]).list[WATCH[pid][2]]||''):'';
+    const where=pid==='start'?lines(blk('g-go0-start',0).text)[0]:partIntro(PARTS.find(p=>p.id===pid).link);
     return details(l.checklist,prose(where,'ke-muted')+(pid==='start'?'<div class="ke-checkrows">'+list.map((x,i)=>{const id='start-'+i;return '<label class="u4h-check-row"><input type="checkbox" data-tick="'+id+'"'+(checks[id]?' checked':'')+'> '+esc(x)+'</label>';}).join('')+'</div>':ticks(list,pid))+
       (w?'<p class="ke-watch"><strong>'+esc(l.watch)+':</strong> '+esc(noBox(w))+'</p>':'')+'<p class="ke-muted">'+esc(l.photo)+'</p>',' data-crew-slot="check"');
   }
   function stepsMore(pid){
     const l=L();let s='';
-    const add=(id,i)=>{const b=blk(id,i);if(b.list.length||b.text)s+='<h4>'+esc(b.h)+'</h4>'+ul(b.list)+prose(b.text.split('\n').filter(x=>!/^(Bring|Lleva|Llevar|Qué llevar|Trae)\s*:/i.test(x)).join('\n'));};
-    if(pid==='panel'){add('g-go1-panel',0);add('g-go1-stage2',0);}
-    if(pid==='fridge'){add('g-go2-boxes',1);add('g-go2-pull',0);add('g-go2-pull',1);}
-    if(pid==='south'){add('g-go3-plan',1);add('g-go3-boxes',0);add('g-go3-boxes',1);add('g-go3-tools',0);add('g-go3-pull',0);}
-    if(pid==='range'){add('g-go4-plan',0);add('g-go4-pull',0);}
-    if(pid==='start'){add('g-go0-design',0);add('g-go0-start',2);}
+    const addAll=id=>{for(const b of (Wd(id).blocks||[])){if(b.h&&(b.list.length||b.text))s+='<h4>'+esc(b.h)+'</h4>'+ul(b.list)+prose(b.text.split('\n').filter(x=>!/^(Tools & parts|Bring|Herramientas|Lleva|Llevar|Qué llevar|Trae)\s*:/i.test(x)).join('\n'));}};
+    if(pid==='panel'){addAll('g-go1-panel');addAll('g-go1-split');addAll('g-go1-stage2');}
+    if(pid==='fridge'){addAll('g-go2-boxes');addAll('g-go2-holes');}
+    if(pid==='south'){addAll('g-go3-plan');addAll('g-go3-boxes');addAll('g-go3-tools');addAll('g-go3-pull');}
+    if(pid==='range'){addAll('g-go4-plan');addAll('g-go4-counter');addAll('g-go4-boxes');addAll('g-go4-runs');}
+    if(pid==='lights'){addAll('g-go5-run');addAll('g-go5-boxes');addAll('g-go5-pull');}
+    if(pid==='start'){addAll('g-go0-start');addAll('g-go0-floor');}
     return details(l.steps,s);
   }
   function guidedLink(pid){
@@ -836,46 +878,64 @@
     if(!PH||!PH[which])return '';
     const es=S.lang==='es';
     if(which==='sinkWall'){
-      const sum=es?'Foto real del muro de la tarja (muro falso 2×4, cavidad trasera, tubo ~20″ y desagüe)':'Real site photo of sink wall (new 2×4 cover wall, rear cavity, ~20″ pipe & drain)';
+      const sum=es?'Foto real del muro de la tarja (antes de tablaroca)':'Real framing photo of sink wall (before drywall)';
       const cap=es?'De frente al muro sur: postes nuevos 2×4 con cavidad trasera vacía (26″–59″), tubo a ~20″ a la izquierda y desagüe bajo la ventana.':'Facing the sink wall: new 2×4 cover-wall studs with empty rear cavity (26″–59″), ~20″ pipe on the left, and sink drain under the window.';
-      return details(sum,'<figure class="ke-fig" style="margin:6px 0"><img src="'+PH.sinkWall.uri+'" alt="'+esc(cap)+'" style="width:100%;height:auto;border-radius:6px;display:block"><figcaption>'+esc(cap)+'</figcaption></figure>');
+      return '<div class="ke-card"><h3 style="margin-top:0">'+esc(sum)+'</h3><figure class="ke-fig" style="margin:6px 0"><img src="'+PH.sinkWall.uri+'" alt="'+esc(cap)+'" style="width:100%;max-height:320px;object-fit:cover;border-radius:6px;display:block"><figcaption>'+esc(cap)+'</figcaption></figure></div>';
     }
     if(which==='rangeWall'){
-      const sum=es?'Foto real del muro de la estufa (caja alta de campana, tiros metálicos y salida de gas)':'Real site photo of range wall (high hood box, metal flues & gas stub)';
+      const sum=es?'Foto real del muro de la estufa (antes de tablaroca)':'Real framing photo of range wall (before drywall)';
       const cap=es?'De frente al muro oeste: caja alta de campana arriba al centro, tiros metálicos verticales (mantener cables lejos del metal) y salida de gas abajo.':'Facing the range wall: high hood box top-center, vertical sheet-metal flues (keep cables off metal), and low brass gas stub.';
-      return details(sum,'<figure class="ke-fig" style="margin:6px 0"><img src="'+PH.rangeWall.uri+'" alt="'+esc(cap)+'" style="width:100%;height:auto;border-radius:6px;display:block"><figcaption>'+esc(cap)+'</figcaption></figure>');
+      return '<div class="ke-card"><h3 style="margin-top:0">'+esc(sum)+'</h3><figure class="ke-fig" style="margin:6px 0"><img src="'+PH.rangeWall.uri+'" alt="'+esc(cap)+'" style="width:100%;max-height:320px;object-fit:cover;border-radius:6px;display:block"><figcaption>'+esc(cap)+'</figcaption></figure></div>';
     }
     return '';
   }
-  function hwPhotoCard(){
+  function hwPhotoCard(openNow){
     if(!PH||!PH.impactDriver)return '';
     const es=S.lang==='es';
-    const sum=es?'Fotos de herramientas y herrajes (atornillador de impacto, brocas, Wago 221, GFCI y cajas)':'Photos of tools & hardware (impact driver, bits, Wago 221, GFCI & boxes)';
+    const sum=es?'Fotos de herramientas y herrajes':'Tool & hardware photos';
     const items=[
-      [PH.impactDriver.uri,es?'Atornillador de impacto compacto (+ broca corta hexagonal de 1/4″)':'Compact impact driver (+ 1/4″ hex stubby auger)'],
-      [PH.spadeBit.uri,es?'✕ Broca plana de paleta (NO usar: atrapa clavos)':'✕ Flat spade bit (DO NOT use: grabs nails)'],
-      [PH.caulkGun.uri,es?'Sellador contra fuego (solo en solera superior o bloqueos)':'Fire-block caulk (ceiling top plate or fireblocks only)'],
+      [PH.impactDriver.uri,es?'Atornillador de impacto compacto (+ broca corta hex 1/4″)':'Compact impact driver (+ 1/4″ hex stubby auger)'],
+      [PH.spadeBit.uri,es?'✕ Broca plana de paleta (no usar: atrapa clavos)':'✕ Flat spade bit (do not use: grabs nails)'],
+      [PH.caulkGun.uri,es?'Sellador contra fuego (solo solera superior o bloqueos)':'Fire-block caulk (ceiling top plate or fireblocks only)'],
       [PH.box1g.uri,es?'Caja plástica profunda de obra nueva':'Deep plastic new-work wall box'],
       [PH.wago221.uri,es?'Conector de palanca Wago 221':'Wago 221 lever connector'],
-      [PH.gfci20a.uri,es?'Contacto GFCI 20 A resistente a manipulación (solo en LINE)':'20 A tamper-resistant GFCI outlet (LINE only)']
+      [PH.gfci20a.uri,es?'Contacto GFCI 20 A resistente a manipulación (solo LINE)':'20 A tamper-resistant GFCI outlet (LINE only)']
     ];
-    return details(sum,'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:6px 0">'+
-      items.map(it=>'<figure style="margin:0;padding:6px;border:1px solid #cdd8d5;border-radius:6px;background:#fff"><img src="'+it[0]+'" alt="'+esc(it[1])+'" style="width:100%;height:88px;object-fit:contain;display:block"><figcaption style="font-size:12.5px;margin-top:4px">'+esc(it[1])+'</figcaption></figure>').join('')+'</div>');
+    const grid='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:6px 0">'+
+      items.map(it=>'<figure style="margin:0;padding:6px;border:1px solid #cdd8d5;border-radius:6px;background:#fff"><img src="'+it[0]+'" alt="'+esc(it[1])+'" style="width:100%;height:84px;object-fit:contain;display:block"><figcaption style="font-size:12px;margin-top:4px;color:#1d2326">'+esc(it[1])+'</figcaption></figure>').join('')+'</div>';
+    return openNow?'<div class="ke-card"><h3 style="margin-top:0">'+esc(sum)+'</h3>'+grid+'</div>':details(sum,grid);
+  }
+  function coverWallSvg(){
+    const es=S.lang==='es';
+    let s='<svg class="ke-svg" viewBox="0 0 680 162" role="img" aria-label="'+esc(es?'Vista superior del muro falso y tamaños de barreno':'Cover-wall top view and hole sizes')+'">';
+    s+=R(8,8,664,80,'#f7faf8','#bfd0cc',' rx="8"');
+    s+=T(20,26,es?'A. Muro falso nuevo 2×4 (26″–59″, vista superior): engrapa DETRÁS de los postes (0 hoyos)':'A. New 2×4 cover wall (26″–59″, top view): staple to BACK of wood studs (0 holes)','ke-t ke-small','start');
+    s+=R(20,34,640,5,'#8c9c98','none');
+    s+='<circle cx="52" cy="50" r="8" fill="#fad2cf" stroke="#b53324" stroke-width="1.5"/>';
+    s+=T(68,54,es?'Tiro cancelado (cable lejos del metal)':'Dead flue (keep wire off metal)','ke-t ke-small ke-bad','start');
+    s+=R(28,60,624,4,'#f2c418','#7a5a10',' rx="2"');
+    for(const x of [150,330,510]){s+=R(x+1,57,14,5,'#1f5f7a','none',' rx="1"');s+=R(x,64,16,16,'#e8d9b5','#7a5a2a');}
+    s+=R(20,80,640,5,'#dadce0','#7f8c89');
+    s+=R(8,96,664,58,'#fffefa','#bfd0cc',' rx="8"');
+    s+=T(20,116,es?'B. Postes sólidos — tamaño de broca corta (hex 1/4″):':'B. Solid studs — 1/4″ hex stubby auger size by cable count:','ke-t ke-small','start');
+    s+=T(20,138,es?'1 cable: hoyo 3/4″   ·   2 cables: hoyo 7/8″ a 1″   ·   3 cables máx.: hoyo 1″ (+ placa 1/16″)':'1 cable: 3/4″ hole   ·   2 cables: 7/8″ to 1″ hole   ·   3 cables max: 1″ hole (+ 1/16″ steel plate)','ke-t ke-small','start');
+    return s+'</svg>';
   }
   function partSouth(){
     const p=PARTS[3],sub=S.sub.south||'3.1';
-    let s=head(3,blk('g-go3-plan',0).text.split('\n')[1]||'');
+    let s=head(3,partIntro('g-go3-plan'));
     if(sub==='3.2'){
       const st=studArt();
-      s+='<figure class="u4h-svg-wrap ke-fig" data-wall="stud"><svg class="ke-svg ke-stud" viewBox="0 0 '+st.W+' '+st.H+'" role="img" aria-label="'+esc(wallTitle('stud'))+'"><g class="ke-art">'+st.s+'</g><g class="ke-handles"></g></svg><figcaption>'+esc(wallTitle('stud'))+'</figcaption></figure>'+subnav(p);
+      s+=subnav(p)+'<div class="ke-card">'+coverWallSvg()+'</div>';
+      s+='<figure class="u4h-svg-wrap ke-fig" data-wall="stud"><svg class="ke-svg ke-stud" viewBox="0 0 '+st.W+' '+st.H+'" role="img" aria-label="'+esc(wallTitle('stud'))+'"><g class="ke-art">'+st.s+'</g><g class="ke-handles"></g></svg><figcaption>'+esc(wallTitle('stud'))+'</figcaption></figure>';
       s+='<div data-crew-slot="actions">'+fieldCard('Drilled row height',['row'])+studCard()+'</div>';
       s+='<div class="ke-card" data-crew-slot="guard"><h3>'+esc(blk('g-go3-boxes',1).h.replace(/^\d+\s*/,''))+'</h3>'+ul(blk('g-go3-boxes',1).list)+ul(blk('g-go3-tools',0).list)+'</div>';
-      s+=hwPhotoCard()+sitePhotoCard('sinkWall');
+      s+=hwPhotoCard(true)+sitePhotoCard('sinkWall');
     }else{
       const F=F_SOUTH();
-      s+=figure(F,southArt(F),southHandles(F),wallTitle('south'),'south')+chips(p.circuits)+subnav(p)+boxSheet();
+      s+=figure(F,southArt(F),southHandles(F),wallTitle('south'),'south')+chips(p.circuits)+subnav(p)+boxSheet()+sitePhotoCard('sinkWall');
       s+='<div data-crew-slot="actions">'+fieldCard('Sink wall outlet height',['counterH'])+fieldCard('South 1 position',['S1'])+fieldCard('South 2 position',['S2'])+fieldCard('Under-sink box',['DW-GD','DW-GD:h'])+'</div>'+counterCheck('south');
-      s+=sitePhotoCard('sinkWall')+ownerCard('Disposal')+ownerCard('Dishwasher model');
+      s+=ownerCard('Disposal')+ownerCard('Dishwasher model');
     }
     return s+(sub==='3.2'?quick(['row']):quick(['counterH','S1','S2','DW-GD','DW-GD:h']))+bottom('south');
   }
@@ -887,7 +947,7 @@
   }
   function partRange(){
     const l=L(),p=PARTS[4],sub=S.sub.range||'4.1',F=F_WEST();
-    let s=head(4,Wd('g-go4-boxes').intro.split(/(?<=\.)\s+/)[0]);
+    let s=head(4,partIntro('g-go4-plan'));
     s+=figure(F,westArt(F),westHandles(F),wallTitle('west'),'west')+sitePhotoCard('rangeWall')+chips(p.circuits)+subnav(p)+boxSheet();
     if(sub==='4.1'){
       s+='<div data-crew-slot="actions">'+fieldCard('West 1 and West 2 positions',['W1','W2'])+fieldCard('Counter outlet height, all six',['counterH'])+'</div>'+counterCheck('range')+ownerCard('Outlet on the step wall');
@@ -904,15 +964,69 @@
     }
     return s+quick(sub==='4.1'?['counterH','W1','W2']:sub==='4.2'?['cutB']:['RG-CAB','RG-CAB:h'])+bottom('range');
   }
+  function lightsArt(){
+    const es=S.lang==='es';
+    let s='<svg class="ke-svg" viewBox="0 0 700 324" role="img" aria-label="'+esc(es?'Circuito 8 de luces de cocina y caja metálica en ático':'Circuit 8 kitchen lights and metal attic box')+'">';
+    /* Attic zone top, kitchen below */
+    s+=R(14,12,672,84,'#f4f1e6','#b59a63',' rx="6"');
+    s+=T(674,30,es?'Ático (sobre el techo)':'Attic (above ceiling)','ke-t ke-small','end');
+    s+=R(14,104,672,206,'#f9fbfa','#9aa5a1',' rx="6"');
+    /* Subpanel bottom-left -> Cable 1 up to Metal Attic Box (size TBD) */
+    s+=R(30,212,118,54,'#dfe9e2','#1d2326',' rx="4" stroke-width="1.8"');
+    s+=T(89,235,es?'Subtablero':'Subpanel','ke-t ke-boxlab');
+    s+=T(89,253,es?'Pastilla 8 (15 A)':'Breaker 8 (15 A)','ke-t ke-small');
+    /* Metal attic box (size TBD) — extra wide for Spanish text */
+    s+=R(24,22,292,62,'#fdf5e2','#1d2326',' rx="4" stroke-width="1.8" stroke-dasharray="5 3"');
+    s+=T(170,46,es?'Caja metálica en ático (por definir)':'Metal attic light box (size TBD)','ke-t ke-small');
+    s+=T(170,67,es?'Deriva cocina + resto del depto.':'Branches kitchen + apartment','ke-t ke-small ke-bad');
+    /* Cable 1 */
+    s+=Ln(89,212,89,84,PAPER.run,' stroke-width="3"');
+    s+='<circle cx="89" cy="150" r="11" fill="#ffffff" stroke="'+PAPER.run+'" stroke-width="1.8"/>'+T(89,155,'1','ke-t ke-num');
+    /* Cable 2 across attic and down to Entry 2-gang dimmer box */
+    s+=R(506,198,166,68,'#e7ebe8','#1d2326',' rx="4" stroke-width="1.8"');
+    s+=T(589,221,es?'Caja doble entrada':'Entry 2-gang box','ke-t ke-boxlab');
+    s+=T(589,239,es?'2 atenuadores simples':'2 plain dimmers','ke-t ke-small');
+    s+=T(589,256,es?'6″ de esquina NE · 48″ alt.':'6″ from NE · 48″ up','ke-t ke-small');
+    s+='<path d="M 316 52 L 589 52 L 589 198" fill="none" stroke="'+PAPER.run+'" stroke-width="3"/>';
+    s+='<circle cx="442" cy="52" r="11" fill="#ffffff" stroke="'+PAPER.run+'" stroke-width="1.8"/>'+T(442,57,'2','ke-t ke-num');
+    /* Cable 3 up from dimmers to Main Ceiling Light */
+    s+='<path d="M 556 198 L 556 74 L 424 74 L 424 146" fill="none" stroke="'+PAPER.run+'" stroke-width="2.6"/>';
+    s+='<circle cx="496" cy="74" r="10" fill="#ffffff" stroke="'+PAPER.run+'" stroke-width="1.6"/>'+T(496,79,'3','ke-t ke-num');
+    s+='<circle cx="424" cy="158" r="13" fill="#ffffff" stroke="#1d2326" stroke-width="2"/>';
+    s+=T(424,190,es?'Luz central (58″ × 75″)':'Main light (58″ × 75″)','ke-t ke-small');
+    /* Cable 4 + attic jumpers to 2 south flush mounts + 87" sink pendant */
+    s+='<path d="M 532 198 L 532 88 L 182 88 L 182 146" fill="none" stroke="'+PAPER.run+'" stroke-width="2.6"/>';
+    s+='<path d="M 304 88 L 304 146 M 258 88 L 258 146" fill="none" stroke="'+PAPER.run+'" stroke-width="2.2" stroke-dasharray="5 3"/>';
+    s+='<circle cx="362" cy="88" r="10" fill="#ffffff" stroke="'+PAPER.run+'" stroke-width="1.6"/>'+T(362,93,'4','ke-t ke-num');
+    s+='<circle cx="304" cy="158" r="11" fill="#ffffff" stroke="#1d2326" stroke-width="1.8"/>';
+    s+='<circle cx="258" cy="158" r="11" fill="#ffffff" stroke="#1d2326" stroke-width="1.8"/>';
+    s+='<polygon points="170,170 194,170 188,150 176,150" fill="#ffffff" stroke="'+PAPER.run+'" stroke-width="2"/>';
+    s+=T(281,190,es?'2 plafones sur':'2 flush mounts','ke-t ke-small');
+    s+=T(182,190,es?'Colgante 87″':'87″ pendant','ke-t ke-small');
+    s+=T(350,295,es?'Blanco 14/2 (15 A) · 4 cajas de techo aptas para luminaria · sellar solera superior':'White 14/2 (15 A) · 4 fixture-rated ceiling boxes · fire-caulk top-plate holes','ke-t ke-small');
+    return s+'</svg>';
+  }
   function partLights(){
-    /* Part 5 reads the four Guided lights pages (g-go5-*), in the page's language. */
-    const ids=['g-go5-run','g-go5-boxes','g-go5-pull','g-go5-pendant'];
-    let s=head(5,Wd(ids[0]).intro);
+    const es=S.lang==='es',ids=['g-go5-run','g-go5-boxes','g-go5-pull'];
+    let s=head(5,partIntro('g-go5-run'));
+    s+='<figure class="u4h-svg-wrap ke-fig" data-wall="lights">'+lightsArt()+'<figcaption>'+esc(es?'Circuito 8: caja metálica en ático (tamaño por definir), 2 atenuadores en entrada y 4 luces de techo':'Circuit 8: metal attic box (size TBD), 2 entry dimmers, and 4 ceiling light boxes')+'</figcaption></figure>';
+    s+=chips(['8']);
+    s+='<div data-crew-slot="actions">';
     ids.forEach(id=>{
-      const w=Wd(id),body=w.blocks.map(b=>(b.h?'<h3>'+esc(b.h)+'</h3>':'')+ul(b.list||[])+(b.text?prose(b.text):'')).join('')+(w.tables||[]).map(t=>tableHtml(t)).join('');
-      if(body)s+=details((w.h1||'').replace(/^[^·]+·\s*/,''),body);
+      const w=Wd(id);
+      (w.blocks||[]).forEach(b=>{
+        if(!b.h)return;
+        const body=ul(b.list||[])+(b.text?prose(b.text.split('\n').filter(x=>!/^(Tools & parts|Herramientas)/i.test(x)).join('\n')):'');
+        if(b.h||body)s+='<div class="ke-card"><h3>'+esc(b.h)+'</h3>'+body+'</div>';
+      });
     });
-    return s+guidedLink('lights');
+    s+='</div>';
+    if(PH&&PH.ceilingBox){
+      const cap=es?'Caja de techo apta para luminaria (4 en total: 1 central, 2 plafones sur, 1 colgante a 87″) y conectores Wago 221':'Fixture-rated ceiling box (4 total: 1 main, 2 south flush mounts, 1 sink pendant at 87″) & Wago 221 lever connectors';
+      s+='<div class="ke-card"><h3 style="margin-top:0">'+esc(es?'Cajas de techo y conectores':'Ceiling boxes & connectors')+'</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px"><figure style="margin:0;padding:8px;border:1px solid #cdd8d5;border-radius:6px;background:#fff"><img src="'+PH.ceilingBox.uri+'" alt="'+esc(cap)+'" style="width:100%;height:96px;object-fit:contain;display:block"><figcaption style="font-size:12px;margin-top:4px;color:#1d2326">'+esc(es?'Caja de techo para luminaria (×4)':'Fixture-rated ceiling box (×4)')+'</figcaption></figure>'+(PH.wago221?'<figure style="margin:0;padding:8px;border:1px solid #cdd8d5;border-radius:6px;background:#fff"><img src="'+PH.wago221.uri+'" alt="Wago 221" style="width:100%;height:96px;object-fit:contain;display:block"><figcaption style="font-size:12px;margin-top:4px;color:#1d2326">'+esc(es?'Conectores Wago 221':'Wago 221 lever connectors')+'</figcaption></figure>':'')+'</div></div>';
+    }
+    s+=ownerCard('Pendant fixture')+ownerCard('Dimmer model');
+    return s+bottom('lights');
   }
   function closeCounts(){
     const src=blk('g-go6-check',1).list.length?blk('g-go6-check',1).list:blk('g-go6-check',0).list;
@@ -937,7 +1051,7 @@
     s+=figure(F,planArt(F),'',wallTitle('plan'),'plan')+'<p class="ke-muted">'+esc(l.wallJump)+'</p>';
     const b1=blk('g-go7-devices',1),b2=blk('g-go7-outlets',0),b3=blk('g-go7-lights',0);
     s+='<h2>'+esc(b1.h.replace(/^\d+\s*/,''))+'</h2><div data-crew-slot="check">'+ticks(b1.list.concat(b2.list,b3.list),'devices')+'</div>';
-    s+='<div data-crew-slot="actions">'+hwPhotoCard()+'</div>';
+    s+='<div data-crew-slot="actions">'+hwPhotoCard(true)+'</div>';
     s+=manuals('devices')+guidedLink('devices');
     return s;
   }
@@ -963,8 +1077,10 @@
     }).join('')+'</div>';
   }
   function editions(){
-    const l=L(),lg=S.lang==='es'?'es':'en';
-    return '<nav class="ke-editions" aria-label="'+esc(l.interactive)+'"><a href="builder-'+lg+'.html">'+esc(l.builder)+'</a><a href="diy-'+lg+'.html">'+esc(l.guidedPlan)+'</a><span aria-current="page">'+esc(l.interactive)+'</span><a href="diy-'+lg+'.pdf">'+esc(l.pdf)+'</a></nav>';
+    const l=L(),lg=S.lang==='es'?'es':'en',n=S.step;
+    const partLbl=S.lang==='es'?'PDF Parte '+n:'Part '+n+' PDF';
+    const fullLbl=S.lang==='es'?'PDF completo (24 h.)':'Full PDF (24 pp)';
+    return '<nav class="ke-editions" aria-label="'+esc(l.interactive)+'"><a href="packets/g-'+n+'-'+lg+'.pdf">'+esc(partLbl)+'</a><a href="diy-'+lg+'.pdf">'+esc(fullLbl)+'</a><a href="diy-'+lg+'.html">'+esc(l.guidedPlan)+'</a><a href="builder-'+lg+'.html">'+esc(l.builder)+'</a><span aria-current="page">'+esc(l.interactive)+'</span></nav>';
   }
 
   /* ---------- Render and live refresh ---------- */
@@ -1000,6 +1116,7 @@
         const tmp=document.createElementNS('http://www.w3.org/2000/svg','g');
         tmp.innerHTML=wall==='east'?eastHandles(F):wall==='south'?southHandles(F):westHandles(F);
         tmp.querySelectorAll('.ke-handle').forEach(n=>{const cur=hs.querySelector('.ke-handle[data-key="'+n.dataset.key+'"]');if(cur){cur.setAttribute('transform',n.getAttribute('transform'));cur.setAttribute('data-value',n.getAttribute('data-value'));cur.setAttribute('aria-valuenow',n.getAttribute('aria-valuenow'));cur.innerHTML=n.innerHTML;}});
+        tmp.querySelectorAll('[data-hlabel]').forEach(n=>{const cur=hs.querySelector('[data-hlabel="'+n.dataset.hlabel+'"]');if(cur){cur.setAttribute('x',n.getAttribute('x'));cur.setAttribute('y',n.getAttribute('y'));}});
       }
     }
     for(const k of Object.keys(SL)){
@@ -1163,5 +1280,5 @@
   const showsHold=()=>[0,1,2,3,4,6].includes(S.step);
 
   root.KitchenInteractive={PARTS,find,render,go,context,showsHold,state:S,set,choose,
-    get step(){return S.step;},set step(i){S.step=i;},onStep:fn=>{onStep=fn;}};
+    get step(){return S.step;},set step(i){S.step=i;},onStep:fn=>{onStep=fn;},getStep:()=>S.step};
 })(window);

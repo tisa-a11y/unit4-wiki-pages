@@ -62,13 +62,13 @@
     let b='';const cy=118;
     b+='<rect x="8" y="8" width="704" height="'+(cy-8)+'" fill="#f4f1e6" stroke="none"/>';
     b+=L(8,cy,712,cy,'floor');
-    b+=T(704,26,'Attic','datum','end')+T(704,cy+20,'Kitchen','datum','end');
+    b+=T(704,26,'Attic','datum','end')+T(24,cy+20,'Kitchen','datum','start');
     /* panel and cable 1 */
     b+=R(36,222,128,64,'cab')+M(100,246,['Subpanel','breaker 8'],'label',undefined,16);
     b+=P([[100,222],[100,88]],WALL)+num_(100,170,1);
-    b+='<rect x="34" y="34" width="144" height="54" fill="#fdf5e2" stroke="#1d4945" stroke-width="1.8" stroke-dasharray="5 3"/>'+M(106,52,['Metal light box (size TBD)'],'tag')+T(106,68,'kitchen & apartment branch','tiny');
+    b+='<rect x="12" y="32" width="196" height="56" fill="#fdf5e2" stroke="#1d4945" stroke-width="1.8" stroke-dasharray="5 3"/>'+M(110,52,['Metal light box (size TBD)'],'tag')+T(110,69,'kitchen & apartment branch','tiny');
     /* cable 2: across and down */
-    b+=P([[178,64],[286,64]],ATTIC)+P([[286,64],[286,206]],WALL)+num_(232,64,2);
+    b+=P([[208,64],[286,64]],ATTIC)+P([[286,64],[286,206]],WALL)+num_(247,64,2);
     b+=R(240,206,150,56,'shell')+M(315,226,['Entry box','2 dimmers'],'label',undefined,16);
     b+=T(315,280,'Kitchen dimmer split','tag');
     /* cables 3 and 4 + attic jumpers to 2 flush-mount holes */
@@ -166,7 +166,7 @@
     b+=R(px-7,Y(C),14,5,'symbol')+L(px,Y(C)+5,px,st,'arrow');
     b+='<path d="M'+(px-4.5*k)+' '+sb+' L'+(px+4.5*k)+' '+sb+' L'+(px+4)+' '+st+' L'+(px-4)+' '+st+' Z" fill="#fff" stroke="#15766a" stroke-width="2"/>';
     /* labels */
-    b+=M(X(SH/2),Y(C)+22,['2 east holes: flush mounts only (no hanging pendant)'],'small');
+    b+=M(X(3),Y(C)+16,['2 east holes: flush mounts only','(no hanging pendant)'],'small','start',13);
     b+=M(X(CU/2),Y(91),['Corner','upper,','built'],'small');
     b+=M(X((CU+SH)/2),Y(89)+4,['Open shelves'],'small')+M(X((CU+SH)/2),Y(76)+4,['(planned)'],'small')+M(X((CU+SH)/2),Y(62)+4,['width not set'],'small');
     b+=T(X(111),Y(110),'Window','small','start')+L(X(110),Y(108),X(105),Y(101),'leader')+M(X((f.door.start_in+f.door.end_in)/2),Y(48),['Rear','door'],'small');
@@ -245,7 +245,6 @@
   function builderLights(d,l){
     const s1=page(d,l,'go5-run','Part '+GO+': Kitchen Lights — Circuit Run','Circuit 8, done as its own pass after the outlet and appliance circuits. 15 A, white 14/2, AFCI breaker; the lights need no GFCI. This is where the attic light box comes in.',
       fig(runPicture(),'Run picture of circuit 8, a diagram, not to scale. One cable up, one across and down, the split at the entry box, two back up.')+
-      quote('one line goes up to the attic junction box … then it runs horizontally to the attic before going down to the 2 gang box switch location, here they’re split into two. hence one line runs down to the 2 gang box, 2 go back up to the attic and reach its respective light')+
       '<h2>Cables in this part</h2>'+cableTable(d)+
       '<h2>Which wires join where</h2>'+joinTable()+
       '<p class="legend">The metal attic lighting junction box (box size to be determined) is the main hub where the lights for both the kitchen and the entire apartment (all other rooms except the bathroom and laundry closet) branch from on Circuit 8.</p>');
@@ -254,7 +253,7 @@
       '<h2>Box placement</h2>'+placement(d));
     const s3=page(d,l,'go5-pendant','Part '+GO+': Kitchen Lights — Flush Mounts & Sink Pendant','Why the switch is at the entry, what the pendant must clear, and what the owner has not chosen yet.',
       fig(pendantElevation(d),'South wall from inside the kitchen, SE corner on the left, equal horizontal and vertical scale. Hatched: nothing hangs here.','fig-mid')+'<div class="two even"><div><h2>The switch, and why</h2>'+ul(WHY_ENTRY)+
-      quote('3 way switches are not … easy when there’s no good place to put the switch')+'</div><div><h2>The pendant</h2>'+ul(pendantLimits(d))+quote('consider where it lands so that it doesn’t block the uppers or planned shelving')+'</div></div>'+
+      '</div><div><h2>The pendant</h2>'+ul(pendantLimits(d))+'</div></div>'+
       '<h2>Owner choices, open</h2>'+table(['Owner choice, open','The options','Built now either way'],OWNER.map(o=>[o.what,o.options,o.same]))+
       '<p class="legend">Limits for the fixture: the pendant list above. Limits for the dimmers: plain single-location LED wall dimmers, rated for the lamps they run when two sit side by side in one box.</p>');
     const s4=page(d,l,'go5-attic','Part '+GO+': Kitchen Lights — Joist Holes & Check','How the attic runs are drilled and sealed, what is settled on site, and what to bring.',

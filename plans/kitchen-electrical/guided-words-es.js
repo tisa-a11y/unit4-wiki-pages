@@ -1,5 +1,13 @@
 /* Spanish lookup dictionary for guided.js (R14.2). */
 const WORDS = {
+  "(fire caulk)": "(sello fuego)",
+  "{n} ¼″ edge": "borde {n} ¼″",
+  "{n} cable: ¾″": "{n} cable: ¾″",
+  "B. Solid stud + plate": "B. Poste sólido + placa",
+  "1 ¼″ edge": "borde 1 ¼″",
+  "C. Hole size": "C. Tamaño hoyo",
+  "1 cable: ¾″": "1 cable: ¾″",
+  "Issued for work · 10 Dec 2026": "Emitido para obra · 10 dic 2026",
   "{n} {n}th Avenue · Unit {n}": "{n} {n}th Avenue · Unidad {n}",
   "Issued for work · {n} Dec {n}": "Para obra · {n} dic {n}",
   "Kitchen electrical · Guided Plan · Part {n}": "Cocina · Plan guiado eléctrico · Parte {n}",
@@ -1061,7 +1069,7 @@ const WORDS = {
   "{n}″ sink pendant · {n} east holes: flush mounts": "Colgante tarja {n}″ · {n} huecos este: plafones",
   "{n} flush mounts": "{n} plafones",
   "Run white {n}/{n} up to attic, across, and down": "Sube el blanco {n}/{n} al ático, cruza y baja",
-  "All lighting runs use {pill} on {n} A Circuit {n}:": "Todo el alumbrado usa {pill} en Circuito {n} de {n} A:",
+  "All lighting runs use {pill} on {n} A Circuit {n}:": "Todo el alumbrado usa {pill} de {n} A (Circuito {n}):",
   "<b>{n}. Up to attic:</b> Cable {n} rises from a {n}″ Subpanel coil into the metal attic light box (size TBD).": "<b>{n}. Subir al ático:</b> el Cable {n} sube desde un rollo de {n}″ en el subtablero a la caja metálica en ático (tamaño por def.).",
   "<b>{n}. Across &amp; down:</b> Cable {n} crosses the attic and drops into the {n}-gang entry dimmer box.": "<b>{n}. Cruzar y bajar:</b> el Cable {n} cruza el ático y baja a la caja de entrada ({n} módulos).",
   "<b>{n}. Up, across &amp; down to lights:</b> Cables {n} &amp; {n} rise back into the attic to feed the main light, {n} flush mounts, and {n}″ sink pendant.": "<b>{n}. Subir, cruzar y bajar a luces:</b> los Cables {n} y {n} vuelven al ático hacia la luz central, {n} plafones y colgante a {n}″.",

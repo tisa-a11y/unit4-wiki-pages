@@ -59,12 +59,23 @@
     const i=KI.find(params.get('step')||params.get('view')||fromHash());
     KI.step=i>=0?i:0;
     window.addEventListener('hashchange',()=>{const j=KI.find(fromHash());if(j>=0&&j!==KI.step)KI.go(j,false);});
-    KI.onStep(()=>{holdBar();window.U4ZoomPan?.attach();window.U4PinDragger?.attach();window.U4PlanNav?.reportPlanContext(state());});
-    if(window.U4PlanNav?.STATIC_PDF_MAP)window.U4PlanNav.STATIC_PDF_MAP['kitchen-electrical']={en:'./diy-en.pdf',es:'./diy-es.pdf'};
+    function syncPartPrint(){
+      const n=typeof KI.getStep==='function'?KI.getStep():(KI.step||0);
+      const map={en:'./packets/g-'+n+'-en.pdf',es:'./packets/g-'+n+'-es.pdf'};
+      if(window.U4PlanNav?.STATIC_PDF_MAP)window.U4PlanNav.STATIC_PDF_MAP['kitchen-electrical']=map;
+      document.querySelectorAll('a[href*="diy-en.pdf"],a[href*="diy-es.pdf"],a[href*="packets/g-"]').forEach(a=>{
+        if(a.closest('.ke-editions'))return;
+        if(/\bES\b/.test(a.textContent.trim()))a.setAttribute('href',map.es);
+        else a.setAttribute('href',lang==='es'?map.es:map.en);
+      });
+    }
+    KI.onStep(()=>{holdBar();syncPartPrint();window.U4ZoomPan?.attach();window.U4PinDragger?.attach();window.U4PlanNav?.reportPlanContext(state());});
+    if(window.U4PlanNav?.STATIC_PDF_MAP)window.U4PlanNav.STATIC_PDF_MAP['kitchen-electrical']={en:'./packets/g-0-en.pdf',es:'./packets/g-0-es.pdf'};
     window.U4PlanNav?.init({planId:'kitchen-electrical',headerEl:document.getElementById('u4hTopbar'),onLangChange:l=>{lang=l==='es'?'es':'en';draw();},onPlanData:model,autoHydrate:location.protocol!=='file:'});
     const navLang=window.U4PlanNav?.getLang?.();if(navLang)lang=navLang==='es'?'es':'en';
     window.U4LiveAi?.init({planId:'kitchen-electrical',room:'kitchen',titleEn:'Kitchen electrical',titleEs:'Instalación eléctrica de cocina',titleRu:'Электрика кухни',getContext:state});
     draw();
+    syncPartPrint();
   }
   document.addEventListener('DOMContentLoaded',boot,{once:true});
 })();

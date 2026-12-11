@@ -150,7 +150,7 @@
   /* Run picture: one line per cable, each box in order. */
   function runPicture(rows,noteLines,label){
     let b='';const y0=40,dy=56,px=20;
-    b+=R(px,y0-14,112,dy*rows.length-14,'cab')+M(px+56,y0+dy*rows.length/2-26,['Dining','Subpanel'],'label');
+    b+=R(px,y0-14,112,dy*rows.length-14,'cab')+T(px+56,y0+dy*rows.length/2-18,'Subpanel','label');
     rows.forEach(([name,boxes,later],i)=>{
       const y=y0+i*dy+8;let x=132;const st=later?CABLE2:CABLE;
       boxes.forEach(([bn,where],j)=>{
@@ -170,24 +170,28 @@
     b+='<rect x="235" y="110" width="50" height="22" fill="#fffefa" stroke="#1d4945" stroke-width="2"/>'+T(260,125,'2','tag');
     b+=brk(300,'6')+brk(340,'7');
     b+='<rect x="300" y="175" width="30" height="18" fill="#f3e9c8" stroke="#7a5a2a" stroke-width="1.4"/>';
-    b+=P([[260,132],[260,184],[300,184]],'fill="none" stroke="#9f482b" stroke-width="2.4"');
+    b+=P([[260,132],[260,180],[300,180]],'fill="none" stroke="#9f482b" stroke-width="2.4"');
     /* 6, 7 and cable B leave the panel top together at its north edge (right, seen from the dining room), tight to the stud */
     b+=P([[315,110],[315,100],[396,100],[396,30]],UP)+P([[355,110],[355,104],[404,104],[404,30]],UP);
     b+=P([[330,184],[412,184],[412,30]],UPB);
-    b+=P([[315,193],[315,250],[700,250]],AC);
-    b+=R(600,242,20,16,'symbol')+R(670,242,20,16,'symbol');
+    /* Cable A exits lower south-side (left) knockout with snap-on plastic connector; bottom stays closed for 80 A feeder */
+    b+='<rect x="215" y="191" width="10" height="10" rx="2" fill="#fffefa" stroke="#15766a" stroke-width="1.6"/>';
+    b+=P([[300,188],[250,188],[250,196],[196,196],[196,256],[700,256]],AC);
+    b+='<rect x="306" y="220" width="28" height="14" fill="#fdf5e2" stroke="#9f482b" stroke-width="1.3" stroke-dasharray="3 2"/>';
+    b+=R(600,248,20,16,'symbol')+R(670,248,20,16,'symbol');
     lab+=T(424,36,'Up to the range wall with 6 and 7','label','start');
     lab+=T(424,54,view==='south'?'Cable B: part 4':view==='range'?'Cable B, 6 and 7: this part':'Cable B, 6, 7: part 4','small','start');
-    lab+=T(424,72,'The three leave the panel top together,','small','start')+T(424,86,'at its north edge, beside the stud','small','start');
-    lab+=T(335,238,'Right to the sink-wall counter outlets','label','start');
-    lab+=T(335,268,view==='range'?'Cable A: part 3':'Cable A, 30″ sink-wall route','small','start');
-    lab+=T(610,276,'South 1','tag')+T(680,276,'South 2','tag');
-    lab+=L(235,121,214,121,'leader')+T(210,125,'Breaker 2, 20 A: both cables','small','end');
-    lab+=T(210,147,'Breakers 6 and 7: their own cables','small','end');
-    lab+=T(210,171,'Subpanel','label','end')+T(210,187,'(dining side of the fridge wall)','small','end');
-    lab+=L(300,190,214,208,'leader')+T(210,212,'Cable A and cable B join here','small','end');
-    lab+=T(224,104,'South','tiny','start')+T(424,104,'North','tiny','start');
-    return svg(720,286,'Circuit 2 splits inside the Subpanel: cable A to the south wall, cable B up the north edge with circuits 6 and 7',b+lab);
+    lab+=T(424,72,'Top north knockout (snap-on connector),','small','start')+T(424,86,'stapled up north stud to attic','small','start');
+    lab+=T(350,231,'Bottom closed: 80 A feeder only','tiny','start');
+    lab+=T(212,248,'Out lower south-side knockout to 30″ sink-wall route','label','start');
+    lab+=T(212,274,view==='range'?'Cable A: part 3':'Cable A (with #4 & #5), 30″ sink-wall route','small','start');
+    lab+=T(610,280,'South 1','tag')+T(680,280,'South 2','tag');
+    lab+=L(235,121,206,121,'leader')+T(202,125,'Breaker 2, 20 A: both cables','small','end');
+    lab+=T(202,145,'Breakers 6 and 7: their own cables','small','end');
+    lab+=T(202,167,'Subpanel (electrician only)','label','end');
+    lab+=L(300,182,186,182,'leader')+T(182,185,'Cable A & B splice','small','end');
+    lab+=T(226,104,'South (side KOs)','tiny','start')+T(424,104,'North','tiny','start');
+    return svg(720,288,'Circuit 2 splits inside the Subpanel: cable A out lower south-side knockout to south wall, cable B up top-north knockout with circuits 6 and 7',b+lab);
   }
   /* Fridge wall, facing east (SE corner on the right): bands where each box can move, the runs for circuits 1 and 3.
      5 drawing units per inch, equal x and y. */
@@ -215,8 +219,8 @@
     /* REF (#3): out lower north-side knockout (27.5 in) down to 24 in, level north to 78 in, straight down to 12 in */
     b+=P([[X(27.5),Y(56)],[X(29.5),Y(56)],[X(29.5),Y(24)],[X(78),Y(24)],[X(78),Y(12)]],CABLE);
     b+=R(X(10)-7,Y(44)-4,14,8,'symbol')+R(X(45)-7,Y(44)-4,14,8,'symbol')+R(X(78)-4,Y(12)-7,8,14,'symbol');
-    lab+=T(X(13),Y(49.5),'East 1','tag','end')+T(X(45),Y(49.5),'East 2','tag')+M(X(76.6),Y(20.4),['Fridge outlet,','12″ up'],'tag','start',13);
-    lab+=T(X(26),Y(44)-6,'CTR 1, level at 44″','tag')+T(X(62),Y(24)-5,'REF, 24″','tag');
+    lab+=T(X(9),Y(49.8),'East 1','tag','middle')+T(X(45),Y(49.8),'East 2','tag')+M(X(75),Y(16.5),['Fridge outlet,','12″ up'],'tag','end',13);
+    lab+=T(X(28),Y(44)-6,'CTR 1, level at 44″','tag')+T(X(61),Y(24)-5,'REF, 24″','tag');
     lab+=M(X(5),Y(30)+14,['30″ row,','part 3'],'tiny');
     lab+=M(X(20.25),Y(57.6),['Panel:','no screws'],'tiny','middle',11);
     lab+=T(X(44),Y(56.6),'Upper cabinet','tiny');
@@ -259,63 +263,171 @@
     b+=M(X(depth)+8,oy+70,['Closer than','1 1/4″: a','1/16″ steel','nail plate'],'small','start');
     return svg(200,oy+156,'One stud hole: centered, at least 1 1/4 inches from each face',b);
   }
-  /* South wall, outlet zones, facing south (SE corner on the left). 5 drawing units per inch. */
+  /* South wall, outlet zones, facing south (SE corner on the left). Equal X/Y scale (4.8 px/in). */
   function sinkZones(d){
-    const g=d.room_geometry_in,w=g.walls.south,C=g.counter_height_aff,k=5,ox=60,top=66,oy=30;
+    const g=d.room_geometry_in,w=g.walls.south,C=g.counter_height_aff,k=4.7,ox=108,top=64,oy=26;
     const X=s=>ox+s*k,Y=h=>oy+(top-h)*k;
     const f=id=>w.wall_features_from_se_west_in.find(v=>v.id===id),z=id=>w.zones_from_se_west_in.find(v=>v.id===id);
     const win=f('south-window'),door=f('rear-door'),pie=f('pie-safe-niche'),pipe=f('foam-pipe');
     const s1=dev(d,'S1'),s2=dev(d,'S2'),sk=dev(d,'DW-GD'),e1=dev(d,'E1');
-    let b=R(X(0),Y(top),126*k,top*k,'shell'),lab='';
-    for(const [id,name] of [['cab-s-corner','Corner base'],['cab-s-trash','Pullout'],['cab-s-dw','Dishwasher'],['cab-s-sink','Sink base'],['cab-s-filler','']]){const v=z(id);b+=R(X(v.start_in),Y(C),(v.end_in-v.start_in)*k,C*k,'cab');if(name)lab+=T(id==='cab-s-corner'?X(9):X((v.start_in+v.end_in)/2),Y(5),name,'tiny');}
+    let b='<defs><pattern id="dwhatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f3f5f4"/><line x1="0" y1="0" x2="0" y2="8" stroke="#c8d4d0" stroke-width="2"/></pattern></defs>',lab='';
+    b+=R(X(0),Y(top),126*k,top*k,'shell');
+    for(const [id,name] of [['cab-s-corner','Corner base'],['cab-s-trash','Pullout'],['cab-s-dw','Dishwasher'],['cab-s-sink','Sink base'],['cab-s-filler','']]){
+      const v=z(id);
+      if(id==='cab-s-dw')b+='<rect x="'+X(v.start_in)+'" y="'+Y(C)+'" width="'+(v.end_in-v.start_in)*k+'" height="'+C*k+'" fill="url(#dwhatch)" stroke="#74928b" stroke-width="1.2"/>';
+      else b+=R(X(v.start_in),Y(C),(v.end_in-v.start_in)*k,C*k,'cab');
+      if(name)lab+=T(id==='cab-s-corner'?X(11):X((v.start_in+v.end_in)/2),Y(4.5),name,'tiny');
+    }
+    lab+=T(X(60),Y(14),'No boxes behind','tiny');
     b+=R(X(win.start_in),Y(top),(win.end_in-win.start_in)*k,(top-win.sill_aff_in)*k,'opening');
-    lab+=M(X(win.center_in),Y(62),['Window:','no outlet','fits below'],'tiny');
+    lab+=M(X(win.center_in),Y(59.5),['Window (73″–107″):','no outlet fits below'],'tiny');
     b+='<rect x="'+X(108)+'" y="'+Y(top)+'" width="'+(door.start_in-108)*k+'" height="'+top*k+'" fill="#f6e2d6" stroke="#9f482b" stroke-dasharray="4 3"/>';
     lab+=D.vtxt(X(112.2)+4,Y(top/2),'Door casing to come','tiny');
     b+=R(X(door.start_in),Y(top),(126-door.start_in)*k,top*k,'opening');
-    lab+=M(X(121.2),Y(56),['Rear','door'],'tiny');
+    lab+=M(X(121.2),Y(54),['Rear','door'],'tiny');
     const p0=pie.photo_scaled_start_in,p1=pie.photo_scaled_end_in;
     b+='<rect x="'+X(p0)+'" y="'+Y(top)+'" width="'+(p1-p0)*k+'" height="'+(top-pie.aff_bottom_model_in)*k+'" fill="#eef4ee" stroke="#567881" stroke-dasharray="6 4"/>';
-    lab+=M(X((p0+p1)/2),Y(63.2),['Old pie-safe recess:','new cover wall'],'tiny');
-    b+=P([[X(pipe.station_in),Y(top)],[X(pipe.station_in),Y(0)]],'fill="none" stroke="#b8642f" stroke-width="4" opacity=".8" stroke-dasharray="8 4"');
-    lab+=M(X(pipe.station_in)-6,Y(52),['Pipe ~20″:','identify','on site'],'tiny','end');
-    b+=L(X(0),Y(C),X(win.start_in),Y(C),'floor');
+    lab+=M(X((p0+p1)/2),Y(60.5),['New 2×4 cover wall (26″–59″):','empty rear cavity behind studs'],'tiny');
+    b+=P([[X(pipe.station_in),Y(top)],[X(pipe.station_in),Y(0)]],'fill="none" stroke="#b8642f" stroke-width="3.6" opacity=".85" stroke-dasharray="8 4"');
+    lab+=M(X(pipe.station_in)-5,Y(50.5),['Pipe ~20″:','identify first'],'tiny','end');
+    b+=L(X(0),Y(C),X(108),Y(C),'floor');
     b+='<line x1="'+X(0)+'" x2="'+X(72)+'" y1="'+Y(C+20)+'" y2="'+Y(C+20)+'" stroke="#932f26" stroke-width="1" stroke-dasharray="3 3"/>';
-    lab+=M(X(1),Y(C+20)-18,['Code top','limit 56″'],'tiny','start',12);
-    const zone=(a,z0,h0,h1)=>'<rect x="'+X(a)+'" y="'+Y(h1)+'" width="'+(z0-a)*k+'" height="'+(h1-h0)*k+'" fill="#bfe6d6" stroke="#15766a" stroke-width="1"/>';
+    lab+=T(X(1.5),Y(C+20)-4,'56″ code top','tiny','start');
+    /* Sink drain stub at 87", 18" AFF */
+    b+='<circle cx="'+X(87)+'" cy="'+Y(18)+'" r="5.8" fill="#fffefa" stroke="#567881" stroke-width="1.8"/>';
+    lab+=T(X(87),Y(12.2),'87″ drain','tiny');
+    /* Allowed green adjustment bands */
+    const zone=(a,z0,h0,h1)=>'<rect x="'+X(a)+'" y="'+Y(h1)+'" width="'+(z0-a)*k+'" height="'+(h1-h0)*k+'" fill="#bfe6d6" stroke="#15766a" stroke-width="1.1"/>';
     b+=zone(27,38,42,48)+zone(48,58,42,48)+zone(74,82,14,20);
-    b+=P([[X(0),Y(30)],[X(sk.station_in),Y(30)],[X(sk.station_in),Y(sk.aff_in)+6]],CABLE)+P([[X(s1.station_in),Y(30)],[X(s1.station_in),Y(s1.aff_in)]],CABLE)+P([[X(s2.station_in),Y(30)],[X(s2.station_in),Y(s2.aff_in)]],CABLE);
-    lab+=T(X(60),Y(30)+14,'30″ row: A, 4, 5','tag');
+    /* Incoming callout at SE 0" corner from East-wall Subpanel bay + 3 cables along 30" route */
+    b+=P([[16,Y(30)],[X(0),Y(30)]],'fill="none" stroke="#15766a" stroke-width="3.2"');
+    b+='<polygon points="'+(X(0)-2)+','+Y(30)+' '+(X(0)-9)+','+(Y(30)-4)+' '+(X(0)-9)+','+(Y(30)+4)+'" fill="#15766a"/>';
+    lab+=M(48,Y(30)+14,['From East','Subpanel bay','(36″ coils)'],'tiny','middle',11);
+    b+=P([[X(0),Y(30)],[X(sk.station_in),Y(30)],[X(sk.station_in),Y(sk.aff_in)+6]],CABLE);
+    b+=P([[X(s1.station_in),Y(30)],[X(s1.station_in),Y(s1.aff_in)]],CABLE)+P([[X(s1.station_in)+4,Y(s1.aff_in)],[X(s1.station_in)+4,Y(30)],[X(s2.station_in),Y(30)],[X(s2.station_in),Y(s2.aff_in)]],CABLE);
+    b+='<rect x="'+X(36)+'" y="'+(Y(30)+3)+'" width="126" height="15" rx="3" fill="#fffefa" fill-opacity="0.92"/>';
+    lab+=T(X(49.5),Y(30)+14,'30″ route: 2A, #4, #5','tag');
     const spot=(s,h)=>R(X(s)-7,Y(h)-4,14,8,'symbol');
     b+=spot(s1.station_in,s1.aff_in)+spot(s2.station_in,s2.aff_in)+R(X(sk.station_in)-6,Y(sk.aff_in)-6,12,12,'symbol');
-    lab+=T(X(27)+2,Y(48)-6,'South 1','tag','start')+T(X(58),Y(48)-6,'South 2','tag','end');
-    lab+=T(X(82)+6,Y(17)+4,'Under-sink box','tag','start');
-    for(const h of [15,30,36,44,56]){b+=L(ox-8,Y(h),ox,Y(h),'dim');lab+=T(ox-11,Y(h)+4,inch(h),'tiny','end');}
-    lab+=T(X(0),Y(top)-10,'East end (SE corner)','datum','start')+T(X(126),Y(top)-10,'West','datum','end');
-    const cy=Y(0)+20;
-    const bar=(a,z0,yy,text)=>'<rect x="'+X(a)+'" y="'+(yy-5)+'" width="'+(z0-a)*k+'" height="7" fill="#7cc4ad"/>'+T(X(z0)+5,yy+3,text,'tiny','start');
-    b+=bar(0,24-e1.station_in,cy,'East 1, around the corner');
-    b+=bar(s1.station_in-24,s1.station_in+24,cy+16,'South 1');
-    b+=bar(s2.station_in-24,72,cy+32,'South 2, to the sink edge');
-    lab+=M(X(0),cy+54,['Counter covered within 24″ of an outlet; the sink breaks the counter at 72″.','The 6″ filler right of the sink is under 12″ and needs no outlet.'],'tiny','start');
-    const sy=cy+92;b+=L(X(0),sy,X(126),sy,'dim');
-    const tick=(s,row)=>{b+=L(X(s),sy-4,X(s),sy+4,'dim');lab+=T(X(s),sy+16+row*14,inch(s),'tiny');};
-    [0,26,55,72,102].forEach(s=>tick(s,0));[20,30,59,87,108].forEach(s=>tick(s,1));
-    return svg(720,sy+40,'South wall: the suggested outlet spots and the band each can move within',b+lab);
+    lab+=T(X(s1.station_in),Y(48)-6,'South 1 (30″)','tag')+T(X(s2.station_in),Y(48)-6,'South 2 (55″)','tag');
+    /* Place 2-gang label cleanly to the right of X(76) drop line inside the 72"-102" sink base */
+    lab+=M(X(78.2),Y(31.5),['2-gang (76″, 15″):','#4 left · #5 right'],'tiny','start',11.5);
+    for(const h of [15,36,44,56]){b+=L(ox-7,Y(h),ox,Y(h),'dim');lab+=T(ox-10,Y(h)+4,inch(h),'tiny','end');}
+    b+=L(ox-7,Y(30),ox,Y(30),'dim');lab+=T(ox-10,Y(30)-5,'30″','tiny','end');
+    lab+=T(X(0),Y(top)-9,'SE corner (0″)','datum','start')+T(X(126),Y(top)-9,'West','datum','end');
+    const cy=Y(0)+16;
+    const bar=(a,z0,yy,text)=>'<rect x="'+X(a)+'" y="'+(yy-5)+'" width="'+(z0-a)*k+'" height="6" fill="#7cc4ad"/>'+T(X(z0)+5,yy+2,text,'tiny','start');
+    b+=bar(0,24-e1.station_in,cy,'East 1 wrap (40″ around corner with South 1, 48″ max)');
+    b+=bar(s1.station_in-24,s1.station_in+24,cy+13,'South 1 coverage (24″ each way)');
+    b+=bar(s2.station_in-24,72,cy+26,'South 2 coverage (31″ to 72″ sink edge)');
+    const sy=cy+46;b+=L(X(0),sy,X(126),sy,'dim');
+    const tick=(s,row)=>{b+=L(X(s),sy-4,X(s),sy+4,'dim');lab+=T(X(s),sy+14+row*13,inch(s),'tiny');};
+    [0,26,48,59,76,102].forEach(s=>tick(s,0));[20,30,55,72,87,108].forEach(s=>tick(s,1));
+    return svg(720,sy+34,'South sink wall elevation from inside the kitchen (equal scale): 30 inch route from East Subpanel bay, South 1 at 30 in, South 2 at 55 in, and Under-sink 2-gang at 76 in east of the 87 in drain',b+lab);
   }
-  /* The real site photo of the south wall with new 2x4 cover-wall studs, rear cavity, ~20 in pipe & sink drain. */
+  /* Annotated real site framing photo of the Unit 4 south sink wall (compact panoramic crop for Sheet 10). */
   function sinkPhoto(){
-    const W=700,H=525;let b='<image href="'+PH.sinkWall.uri+'" x="0" y="0" width="'+W+'" height="'+H+'"/>';
-    const tag=(x,y,lines)=>{const w=210,h=12+lines.length*16;
-      return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="#fffefa" fill-opacity="0.93" stroke="#1d4945" stroke-width="1.6"/>'+
-        lines.map((s,i)=>T(x+10,y+17+i*16,s,'small','start')).join('');};
-    b+=tag(16,420,['~20″ pipe: identify first,','keep 30″ route clear']);
-    b+=tag(160,16,['New 2×4 cover wall (26″–59″):','empty rear cavity behind studs']);
-    b+=tag(385,56,['South 1 & South 2 sideways','on new 2×4 blocking']);
-    b+=tag(410,420,['Sink drain: 2-gang under-sink','box goes left (east) of drain']);
-    return svg(W,H,'Unit 4 south sink wall site photo showing new 2x4 cover-wall studs, empty rear cavity, 20 inch pipe and sink drain',b);
+    const W=720,H=268;
+    let b='<defs><clipPath id="sinkphclip"><rect x="0" y="0" width="'+W+'" height="'+H+'" rx="6"/></clipPath></defs>';
+    b+='<g clip-path="url(#sinkphclip)"><image href="'+PH.sinkWall.uri+'" x="0" y="-62" width="'+W+'" height="392" preserveAspectRatio="xMidYMid slice"/></g>';
+    b+='<rect x="0.8" y="0.8" width="'+(W-1.6)+'" height="'+(H-1.6)+'" rx="6" fill="none" stroke="#1d4945" stroke-width="1.4"/>';
+    const tag=(x,y,w,lines)=>{const h=10+lines.length*15;
+      return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="#fffefa" fill-opacity="0.94" stroke="#1d4945" stroke-width="1.5"/>'+
+        lines.map((s,i)=>T(x+9,y+15+i*15,s,'tiny','start')).join('');};
+    b+=tag(14,214,208,['1. ~20″ pipe: identify first,','keep 30″ route clear']);
+    b+=tag(152,12,242,['2. New 2×4 cover wall (26″–59″):','empty rear cavity behind wood studs']);
+    b+=tag(428,12,276,['3. South 1 (30″) and South 2 (55″):','horizontal on new 2×4 blocking at 44″ up']);
+    b+=tag(418,214,286,['4. Sink drain (87″): upright 2-gang box','goes left (east) of drain at 76″, 15″ up']);
+    return svg(W,H,'Unit 4 south sink wall site framing photo showing 20 inch pipe, new 2x4 cover-wall studs with empty rear cavity, blocking zone, and sink drain',b);
   }
+  /* Three-panel Sink Wall engineering detail: A) Top-down cover-wall cavity section; B) Solid-stud hole chart & nail plate; C) Box wiring (#2A LINE-only & 2-gang separate neutrals). */
+  function sinkEngineeringSvg(){
+    let b='',lab='';
+    /* Panel A (top full-width): Top-down plan section from SE corner across 26"-59" cover wall to 76" under-sink box */
+    b+='<rect x="4" y="4" width="712" height="156" rx="5" fill="#f7faf8" stroke="#9ab0aa" stroke-width="1.3"/>';
+    lab+=T(16,21,'A. Top-down section at 30″ up: SE corner, new 2×4 cover-wall cavity (26″–59″), and solid studs','label','start');
+    /* Old backing / exterior south wall */
+    lab+=T(382,38,'Existing exterior / backing wall','tiny');
+    b+='<rect x="52" y="43" width="646" height="9" fill="#8c9c98" stroke="#5b6b68" stroke-width="1"/>';
+    /* East wall stub on left (SE 0" corner) */
+    b+='<rect x="42" y="43" width="10" height="90" fill="#8c9c98" stroke="#5b6b68" stroke-width="1"/>';
+    lab+=D.vtxt(26,90,'East wall','tiny');
+    /* Rear empty cavity (x=226..496 = 26"..59") */
+    b+='<rect x="226" y="52" width="270" height="44" fill="#eef4ee" stroke="#567881" stroke-width="1" stroke-dasharray="4 3"/>';
+    b+='<circle cx="272" cy="71" r="10.5" fill="#fad2cf" stroke="#b53324" stroke-width="1.5"/>';
+    b+='<circle cx="334" cy="71" r="10.5" fill="#fad2cf" stroke="#b53324" stroke-width="1.5"/>';
+    lab+=T(354,68,'Dead metal flues:','tiny','start')+T(354,81,'keep cables off metal','tiny','start');
+    /* ~20" pipe */
+    b+='<circle cx="184" cy="73" r="7.5" fill="#f6e2d6" stroke="#b8642f" stroke-width="1.8"/>';
+    lab+=T(184,61,'~20″ pipe','tiny');
+    /* Solid studs left (0"-26") & right (59"-76") */
+    for(const sx of [62,130,530,608]){
+      b+='<rect x="'+sx+'" y="52" width="18" height="72" fill="#e8d9b5" stroke="#7a5a2a" stroke-width="1.2"/>';
+      b+='<circle cx="'+(sx+9)+'" cy="92" r="5" fill="#fffefa" stroke="#15766a" stroke-width="1.6"/>';
+      b+='<rect x="'+(sx-1)+'" y="123" width="20" height="3.5" fill="#4f5b60"/>';
+    }
+    lab+=T(105,70,'Solid studs:','tiny')+T(105,82,'1″ hole + plate','tiny');
+    /* New 2x4 cover-wall wood studs (3.5" deep, y=96..124) with cables stapled to BACK (y=92) */
+    for(const sx of [240,322,404,478]){
+      b+='<rect x="'+sx+'" y="96" width="18" height="28" fill="#e8d9b5" stroke="#7a5a2a" stroke-width="1.3"/>';
+      b+='<rect x="'+(sx+2)+'" y="89" width="14" height="5" rx="1" fill="#1d4945"/>';
+    }
+    /* Continuous 3-cable bundle at 30" AFF */
+    b+='<path d="M 48 39 L 48 92 L 664 92 L 664 108" fill="none" stroke="#f2c418" stroke-width="4.2" stroke-linejoin="round"/>';
+    b+='<path d="M 48 39 L 48 92 L 664 92 L 664 108" fill="none" stroke="#15766a" stroke-width="1.6" stroke-dasharray="6 4"/>';
+    /* Under-sink 2-gang box at x=650 */
+    b+='<rect x="650" y="104" width="28" height="20" fill="#fffefa" stroke="#15766a" stroke-width="2"/>';
+    lab+=T(664,84,'76″ 2-gang','tiny');
+    /* Kitchen 1/2" drywall face across front (y=124..131) */
+    b+='<rect x="52" y="124" width="646" height="7" fill="#dadce0" stroke="#7f8c89" stroke-width="1"/>';
+    b+='<rect x="224" y="101" width="276" height="15" rx="2" fill="#fffefa" fill-opacity="0.88"/>';
+    lab+=T(362,112,'Staple cables to BACK of new 3 1/2″ wood studs (0 holes)','tag');
+    lab+=T(132,149,'1/16″ nail plates on solid studs','tiny')+T(375,149,'Kitchen 1/2″ drywall face','tiny')+T(604,149,'Corner post: see Drilling Manual','tiny');
 
+    /* Panel B (bottom-left): Solid-stud cross-section, 1/16" nail plate & 1/2/3-cable hole chart */
+    b+='<rect x="4" y="168" width="348" height="176" rx="5" fill="#fffefa" stroke="#9ab0aa" stroke-width="1.3"/>';
+    lab+=T(16,186,'B. Solid studs: stubby auger holes and plate','label','start');
+    /* Stud cross-section */
+    b+='<rect x="18" y="204" width="68" height="88" fill="#e8d9b5" stroke="#7a5a2a" stroke-width="1.4"/>';
+    b+='<circle cx="52" cy="248" r="13" fill="#fffefa" stroke="#15766a" stroke-width="2.2"/>';
+    lab+=T(52,252,'1″','tag')+T(52,199,'3 1/2″ stud','tiny');
+    /* Hammer-on pronged nail plate on kitchen face (right side of stud) */
+    b+='<rect x="86" y="224" width="5" height="48" fill="#4f5b60"/>';
+    b+=L(78,229,86,229,'floor')+L(78,267,86,267,'floor');
+    b+=L(18,304,39,304,'dim')+L(65,304,86,304,'dim');
+    lab+=T(28,318,'1 1/4″','tiny')+T(76,318,'1 1/4″','tiny');
+    lab+=T(98,214,'1/16″ steel plate:','tag','start')+T(98,228,'hammer prongs','tiny','start')+T(98,241,'flat on stud face','tiny','start')+T(98,254,'(no screws; no','tiny','start')+T(98,267,'caulk sideways)','tiny','start');
+    /* 1 / 2 / 3 cable hole circles on right side of Panel B */
+    b+='<line x1="204" y1="196" x2="204" y2="332" stroke="#d5e0dc" stroke-width="1"/>';
+    b+='<circle cx="222" cy="214" r="8" fill="#fffefa" stroke="#15766a" stroke-width="1.8"/><circle cx="222" cy="214" r="3.2" fill="#f2c418" stroke="#7a5a10" stroke-width="1"/>';
+    lab+=T(238,218,'1 cable: 3/4″','small','start');
+    b+='<circle cx="222" cy="254" r="10" fill="#fffefa" stroke="#15766a" stroke-width="1.8"/><circle cx="218.5" cy="254" r="3.1" fill="#f2c418" stroke="#7a5a10" stroke-width="1"/><circle cx="225.5" cy="254" r="3.1" fill="#f2c418" stroke="#7a5a10" stroke-width="1"/>';
+    lab+=T(238,258,'2 cables: 7/8″–1″','small','start');
+    b+='<circle cx="222" cy="298" r="11.5" fill="#fffefa" stroke="#15766a" stroke-width="2"/><circle cx="218" cy="300" r="3" fill="#f2c418" stroke="#7a5a10" stroke-width="1"/><circle cx="226" cy="300" r="3" fill="#f2c418" stroke="#7a5a10" stroke-width="1"/><circle cx="222" cy="293.5" r="2.8" fill="#ffffff" stroke="#4f5f5c" stroke-width="1"/>';
+    lab+=T(238,296,'3 max: 1″ hole','small','start')+T(238,311,'(2A + #4 + #5)','tiny','start');
+
+    /* Panel C (bottom-right): Box connections (South 1/2 LINE-only & Under-sink 2-gang separate circuits) */
+    b+='<rect x="364" y="168" width="352" height="176" rx="5" fill="#fffefa" stroke="#9ab0aa" stroke-width="1.3"/>';
+    lab+=T(376,186,'C. Box wiring: LINE-only and 2-gang split','label','start');
+    /* Top sub-box: South 1 -> South 2 */
+    b+='<rect x="374" y="196" width="332" height="60" rx="4" fill="#f7faf8" stroke="#bfd0cc" stroke-width="1"/>';
+    b+=R(382,212,52,28,'symbol')+R(486,212,52,28,'symbol');
+    lab+=T(408,229,'South 1','tag')+T(512,229,'South 2','tag');
+    b+=P([[434,226],[486,226]],CABLE);
+    lab+=T(460,219,'2A 12/2','tiny');
+    lab+=T(548,213,'Wago 221 pigtails','tiny','start')+T(548,226,'to LINE only','tiny','start')+T(548,239,'(tape LOAD screws)','tiny','start');
+    /* Bottom sub-box: Under-sink deep 2-gang (32+ cu in) */
+    b+='<rect x="374" y="264" width="332" height="72" rx="4" fill="#f7faf8" stroke="#bfd0cc" stroke-width="1"/>';
+    b+='<rect x="382" y="274" width="104" height="50" rx="3" fill="#fffefa" stroke="#1d4945" stroke-width="1.8"/>';
+    b+='<rect x="388" y="282" width="42" height="34" fill="#fff3c4" stroke="#7a5a10" stroke-width="1.2"/>';
+    b+='<rect x="438" y="282" width="42" height="34" fill="#ffffff" stroke="#5b6b68" stroke-width="1.2"/>';
+    lab+=T(409,297,'#4 DW','tiny')+T(409,310,'20 A','tiny');
+    lab+=T(459,297,'#5 DISP','tiny')+T(459,310,'15 A','tiny');
+    lab+=T(496,282,'Deep 2-gang (32+ cu in):','tag','start');
+    lab+=T(496,297,'Join bare grounds ONLY.','tiny','start');
+    lab+=T(496,311,'Keep #4 and #5 hots and','tiny','start')+T(496,324,'neutrals separate.','tag','start');
+    return svg(720,348,'Sink wall engineering details: A) top-down cover-wall cavity stapling and solid-stud nail plates; B) 1/4 inch hex stubby auger hole sizes; C) LINE-only counter GFCIs and under-sink 2-gang two-circuit separation',b+lab);
+  }
   /* Divided Part 1 Subpanel Drawings:
      1) panelFront() -> Breaker Directory ONLY (20 spaces, large legible tags & names, zero cables/conduits).
      2) panelRomexSvg() -> Romex Knockouts & Weight-Bearing Flanking Studs ONLY (zero conduits, zero 20-space clutter). */
@@ -428,7 +540,7 @@
     lab+=T(X(0),Y(top)-10,'South (step corner)','datum','start')+T(X(Lw),Y(top)-10,'North','datum','end');
     const sy=Y(0)+30;b+=L(X(0),sy,X(Lw),sy,'dim');
     const tick=(s,row)=>{b+=L(X(s),sy-4,X(s),sy+4,'dim');lab+=T(X(s),sy+16+row*14,inch(s),'tiny');};
-    [0,18,33,48,57].forEach(s=>tick(s,0));[9,42,52].forEach(s=>tick(s,1));
+    [0,18,33,48,57,66.25].forEach(s=>tick(s,0));[9,42,52].forEach(s=>tick(s,1));
     return svg(720,sy+38,'West range wall facing west: boxes, runs and the empty conduit',b+lab);
   }
   /* Attic view, north up: the bundle from above the panel to the range wall. */
@@ -463,9 +575,9 @@
   function placementSouth(d){
     const v=id=>dev(d,id);
     return table(PLACE_HEAD,[
-      ['South 1','#2 cable A, GFCI outlet; the cable goes on to South 2',cStart(v('S1').station_in,'west of the SE corner, measured around the pipe',v('S1').aff_in),cRange('27″ to 38″ from the corner'),'Horizontal, on new blocking in the cover wall','Owner: horizontal, to code. Code (CEC 210.52(C)(1)): 24″ coverage with East 1 around the corner'],
-      ['South 2','#2 cable A, GFCI outlet, last on cable A',cStart(v('S2').station_in,'west of the SE corner',v('S2').aff_in),cRange('48″ to 58″ from the corner'),'Horizontal, on new blocking in the cover wall','Owner: horizontal, to code. Code (CEC 210.52(C)(1)): covers the counter to the sink edge at 72″'],
-      ['Under-sink box','#4 left and #5 right: two GFCI outlets in a deep 2-gang box. Only the two grounds join; hots and neutrals never touch',inch(v('DW-GD').station_in)+' west of the SE corner, 11″ east of the sink center; '+inch(v('DW-GD').aff_in)+' up ('+inch(v('DW-GD').aff_in+T_FLOOR)+' from the bare subfloor)','Along the wall: 74″ to 82″ from the corner, inside the sink base, east of the drain.<br>Height: 14″ to 20″ up.','Vertical 2-gang','Buttons easier to see and reach; box higher off the cabinet floor if the sink leaks. Never behind the dishwasher']
+      ['South 1','#2 cable A (20 A), horizontal GFCI on LINE only; feeds South 2',cStart(v('S1').station_in,'west of the SE corner',v('S1').aff_in),cRange('27″ to 38″ from the SE corner'),'Horizontal, on new 2×4 blocking in cover wall','Code (CEC 210.52(C)(1)): keeps East 1 + South 1 within 48″ around the SE corner'],
+      ['South 2','#2 cable A (20 A), horizontal GFCI on LINE only; end of cable A',cStart(v('S2').station_in,'west of the SE corner',v('S2').aff_in),cRange('48″ to 58″ from the SE corner'),'Horizontal, on new 2×4 blocking in cover wall','Code (CEC 210.52(C)(1)): covers counter up to the 72″ sink edge (6″ right filler under 12″ needs no outlet)'],
+      ['Under-sink 2-gang','#4 DW (left, 20 A) & #5 DISP (right, 15 A): two GFCIs in a deep 2-gang (32+ cu in). Join bare grounds only; keep hots & neutrals separate',inch(v('DW-GD').station_in)+' west of the SE corner (11″ east of the 87″ sink drain); '+inch(v('DW-GD').aff_in)+' up ('+inch(v('DW-GD').aff_in+T_FLOOR)+' from bare subfloor)','Along the wall: 74″ to 82″ from the SE corner, inside sink base, east of drain.<br>Height: 14″ to 20″ up.','Vertical deep 2-gang','Accessible inside the 30″ sink base, clear of drain pipes and high off cabinet floor; never behind the 48″–72″ dishwasher']
     ]);
   }
   const len=(d,n)=>'about '+route(d,n).cut_length_ft+' ft';
@@ -476,10 +588,10 @@
     ]);
   }
   function cableTable2(d,l){
-    return table(['Circuit','Cable','Breaker','Route','Plan length'],[
-      ['2A · Sink counters',B.wirePill(d,2,l),'20 A AFCI, shared with 2B','Lower south-side Subpanel knockout (snap-on plastic connector), 30″ route (stapled behind new cover-wall studs in empty cavity, or centered 1″ holes in solid studs), to South 1, then South 2','about '+route(d,2).cable_a_cut_length_ft+' ft'],
-      ['#4',B.wirePill(d,4,l),'20 A AFCI','Shares 30″ route with cable A (behind cover-wall studs or 1″ centered holes), down into under-sink box, left outlet',len(d,4)],
-      ['#5',B.wirePill(d,5,l),'15 A AFCI','Shares 30″ route with cable A (behind cover-wall studs or 1″ centered holes), down into under-sink box, right outlet',len(d,5)]
+    return table(['Circuit','Cable','Breaker','Route (leave 36″ labeled coils at Subpanel bay)','Plan length'],[
+      ['2A · Sink counters',B.wirePill(d,2,l),'20 A AFCI (splits with 2B in Subpanel)','From 36″ coil at Subpanel bay (lower south-side KO by electrician), level at 30″ around SE corner (behind 2×4 cover-wall studs or 1″ centered solid-stud holes) to South 1 (30″), then South 2 (55″)','about '+route(d,2).cable_a_cut_length_ft+' ft'],
+      ['4 · Dishwasher',B.wirePill(d,4,l),'20 A AFCI','From 36″ coil at Subpanel bay, shares 30″ route with 2A & #5 past dishwasher bay to 76″, drops to under-sink 2-gang (left GFCI)',len(d,4)],
+      ['5 · Disposal',B.wirePill(d,5,l),'15 A AFCI','From 36″ coil at Subpanel bay, shares 30″ route with 2A & #4 past dishwasher bay to 76″, drops to under-sink 2-gang (right GFCI)',len(d,5)]
     ]);
   }
   /* Field decisions that are not a box spot (box spots are in the placement tables). */
@@ -691,36 +803,28 @@
 
   /* ---------- Part 3: south wall (sink) ---------- */
   function builderSouth(d,l){
-    const s1=page(d,l,'go3-boxes','Part 3: Sink Wall — Boxes & Cables','Circuit 2 (CTR 2) splits inside the panel when wiring this wall: CTR 2 sink cable, DW (#4) and DISP (#5) leave lower south-side knockouts and share the 30″ sink-wall route (stapled behind new cover-wall studs in the empty rear cavity, or through centered 1″ holes in solid studs).',
-      fig(splitPicture('south'),'Seen from the south wall: circuit 2 splits inside the panel, the owner’s decision; the panel enclosure is the junction, no new box.')+
-      quote('all the circuits on this wall should do the same')+
+    const s1=page(d,l,'go3-boxes','Part 3: Sink Wall — Elevation, Boxes & Cables','Facing the south sink wall from inside the kitchen (SE corner 0″ on the left). Three cables (2A counter yellow 12/2, #4 dishwasher yellow 12/2, and #5 disposal white 14/2) run from 36″ labeled coils at the East-wall Subpanel bay along one level 30″ route onto this wall.',
+      fig(sinkZones(d),'South sink wall elevation (equal scale). Dark teal squares: target box centers (South 1 at 30″, South 2 at 55″, Under-sink 2-gang at 76″). Mint bands: allowed on-site adjustment zones. Hatched bay (48″–72″): dishwasher keep-out (never place a box behind the dishwasher).')+
       '<h2>Box placement</h2>'+placementSouth(d)+
-      '<h2>Cables in this part</h2>'+cableTable2(d,l)+'<p class="legend">The south wall elevation, with the 30″ route and where each box may move, is on sheet %ZONES%.</p>');
-    const s3=page(d,l,'go3-zones','Part 3: Sink Wall — Box Zones & Heights','The sink boxes are the owner’s main worry: placed to code, horizontal, each with its reason and its limits.',
-      quote('i’m most worried about the placement of the sink boxes')+quote('placed to be according to code. also make them horizontal')+
-      ul([
-        'The sink is set at 87″ from the SE corner (sink base 72″ to 102″); the cabinets leave no better layout. The owner: this is the best that fits.',
-        'The window runs from about 73″ to 107″: nothing fits under it. A door casing still goes in by the rear door, and there is no space at all to the right of the window: keep boxes clear of both.',
-        'The 6″ filler right of the sink is under 12″: no outlet needed there.',
-        'So both south counter outlets go left of the sink, on new blocking in the cover wall over the old pie-safe recess (26″ to 59″). If South 1 moves, recheck East 1 and South 2.'
-      ])+
-      fig(sinkZones(d),'South wall from inside, equal scale. Teal: the 30″ route; cable A rises to South 1 and South 2, 4 and 5 drop to the under-sink box. Dark marks: suggested spots. Light boxes: where each box can move and still meet code. Bars: which outlet covers which part of the counter. Brown dashed: the pipe at about 20″, to identify on site.'));
-    const s4=page(d,l,'go3-cables','Part 3: Sink Wall — Cover-Wall Route, Studs & Check','How the cables run behind the new cover-wall studs or through solid studs, hole sizing, nail plates, and open owner choices.',
-      '<div class="two even"><div><h2>Cover-wall rear cavity vs. solid studs</h2>'+ul([
-        '<strong>Behind the new 2×4 cover wall (empty rear cavity)</strong>: confirm old flue vents are completely dead and disconnected and identify the ~20″ pipe first (treat unknown pipes as gas), then staple cable A, 4 and 5 to the <strong>back of the new 3 1/2″ wood studs</strong> (3 1/2″ behind drywall, keeping wire off sheet-metal flues; fire-block cavity top and bottom before drywall).',
-        '<strong>Solid studs (no rear cavity)</strong>: bore centered holes level at 30″ using a <strong>compact impact driver (or right-angle drill)</strong> with an impact-rated <strong>1/4″ hex stubby auger bit</strong> (4 1/2″ to 6″ long; never 7/16″ fat shanks in an impact chuck, and no flat spade bits; stop and shift 2″ if hitting a nail).',
-        '<strong>Hole size by cable count</strong>: <strong>3/4″</strong> for 1 cable, <strong>7/8″ to 1″</strong> for 2 cables, <strong>1″</strong> for 3 cables max (within 40% = 1 3/8″ limit on a 3 1/2″ bearing stud; never notch).',
-        '<strong>1/16″ pronged steel nail plates &amp; fire caulk</strong>: hammer built-in plate teeth flat onto the 1 1/2″ stud front over every 1″ hole and where cable turns forward into a box (CEC 300.4(A)(1)); sideways stud holes stay uncaulked — squeeze fire caulk only around cables crossing a ceiling top plate or solid fireblocking.'
-      ])+'</div><div>'+fig(holeNarrow(),'Solid-stud cross-section: centered hole and hammer-on 1/16 inch steel nail plate.','fig-small')+note('Three cables share each 1″ hole: the check','<p>Cable A, 4 and 5. More than two cables in one sealed fireblock hole are six current-carrying wires at 80%, capped at the 60 °C value (CEC 334.80): 12/2 keeps 20 A, 14/2 keeps 15 A. Both pass. Never a fourth cable.</p>')+'</div></div>'+
-      '<h2>Field decisions in this part</h2>'+fieldRest(3)+
-      '<h2>Owner choices that touch this part</h2>'+ownerTable(3)+
-      note('Disposal: two options, same rough-in','<p><strong>Option A</strong>: a disposal worked by an air push button by the faucet, in one 1 1/4″ hole placed at countertop templating. A thin air tube runs to a small control box under the sink; the control box plugs into the right outlet and the disposal plugs into it. No electricity at the button. <strong>Option B</strong>: no disposal; the right outlet stays a spare. No wall switch either way.</p>')+
-      '<div class="two even"><div><h2>Equipment & Supplies for part 3</h2><p>Compact impact driver (or right-angle drill), 3/4″ and 1″ impact-rated stubby auger bits (1/4″ hex shank); laser, tape, level; 1/16″ pronged steel nail plates and fire caulk; yellow 12/2 (cable A, 4) and white 14/2 (5); two 1-gang and one deep 2-gang plastic new-work box; 2×4 blocking; snap-on connectors, insulated staples, labels; eye and hearing protection.</p></div><div><h2>Check before part 4</h2>'+ul([
-        'Boxes inside their ranges, measured on the studs; South 1 and 2 at the East 1 and 2 height above the counter.',
-        'Rear-cavity cables stapled to wood studs clear of metal flues; solid-stud holes centered with hammered 1/16″ nail plates.',
-        'Under the sink: hots and neutrals of 4 and 5 apart and tagged. 36″ coils labeled at both ends.'
+      '<h2>Cables in Part 3</h2>'+cableTable2(d,l));
+    const s3=page(d,l,'go3-zones','Part 3: Sink Wall — Site Framing & 30″ Routing Details','Open-wall framing landmarks before drywall, top-down section through the 26″–59″ new 2×4 cover wall vs. solid studs, auger hole sizing, and box terminations.',
+      fig(sinkPhoto(),'Actual Unit 4 South Sink Wall framing before drywall: (1) ~20″ vertical pipe on left; (2) new 2×4 cover-wall studs (26″–59″) with empty rear cavity; (3) horizontal counter-box blocking zone; (4) 87″ sink drain under window (2-gang box mounts to its left at 76″).')+
+      fig(sinkEngineeringSvg(),'Engineering details: (A) top-down section at 30″ AFF showing back-of-stud stapling inside the 26″–59″ cover-wall cavity and 1″ centered holes with 1/16″ plates in solid studs (for packed corner studs, use the standalone Drilling Corner Studs Manual); (B) hole sizes by cable count; (C) LINE-only counter GFCIs and separated circuits in the under-sink 2-gang box.'));
+    const s4=page(d,l,'go3-cables','Part 3: Sink Wall — Framing Rules, Choices & Check','Framing protection rules, ampacity verification, on-site tolerances, open appliance choices, and pre-drywall inspection checklist.',
+      '<div class="two even"><div><h2>Cover-wall cavity vs. solid studs</h2>'+ul([
+        '<strong>New 2×4 cover wall (26″–59″ empty rear cavity)</strong>: confirm old metal flues are dead/disconnected and identify the ~20″ pipe first (treat unknown pipes as gas). Staple 2A, #4 and #5 to the <strong>back face of the new 3 1/2″ wood studs</strong> (3 1/2″ behind drywall, clear of sheet-metal flues; fire-block cavity top and bottom before drywall).',
+        '<strong>Solid studs (0″–26″ &amp; 59″–76″, no rear cavity)</strong>: bore centered level holes at 30″ using a <strong>compact impact driver (or right-angle drill)</strong> and <strong>1/4″ hex stubby auger bit</strong> (<strong>3/4″</strong> for 1 cable, <strong>7/8″–1″</strong> for 2, <strong>1″</strong> for 3 max; never use flat spade bits or notch bearing studs; shift 2″ if hitting a nail).',
+        '<strong>1/16″ pronged steel nail plates &amp; fire caulk</strong>: hammer built-in plate prongs flat onto the 1 1/2″ stud face over every 1″ hole and where wire turns into a box (CEC 300.4(A)(1)). Leave sideways stud holes uncaulked; apply fire caulk only at ceiling top plates or fireblocks.'
+      ])+'</div><div>'+note(' Why counter outlets sit at 30″ & 55″ (no box right of sink)','<p>The window spans 73″–107″ (no counter outlet fits below the sill), future door casing fills 108″–116″, and the 6″ counter filler right of the 72″–102″ sink base is under 12″ (needs no receptacle per CEC 210.52(C)(1)). Placing horizontal GFCIs at <strong>30″</strong> and <strong>55″</strong> covers every inch of counter from 0″ to 72″ while keeping East 1 plus South 1 at 40″ (within 48″ max) around the SE corner.</p>')+note('Three-cable ampacity check (2A, #4, #5)','<p>Sideways stud holes stay uncaulked. Even where 2A (12/2), #4 (12/2) and #5 (14/2) pass together through any fire-blocked penetration (6 current-carrying conductors at 80% per CEC 334.80, 60 °C cap), 12/2 keeps 20 A and 14/2 keeps 15 A. Never add a fourth cable to a 1″ hole.</p>')+'</div></div>'+
+      '<h2>Field decisions in Part 3</h2>'+fieldRest(3)+
+      '<h2>Open owner choices &amp; disposal rough-in</h2>'+ownerTable(3)+
+      note('Disposal rough-in: identical for both options','<p><strong>Option A (air switch)</strong>: 1 1/4″ countertop air button connects via air tube to a plug-in control module on the right under-sink GFCI (#5). <strong>Option B (no disposal)</strong>: right GFCI stays a dedicated under-sink spare. No wall switch is roughed in either way.</p>')+
+      '<div class="two even"><div><h2>Equipment &amp; Supplies for Part 3</h2><p>Compact impact driver (or right-angle drill), 3/4″ and 1″ impact-rated stubby auger bits (1/4″ hex shank); laser, tape, level; 1/16″ pronged steel nail plates and fire caulk; yellow 12/2 (2A, #4) and white 14/2 (#5); two deep 1-gang and one deep 2-gang (32+ cu in) plastic new-work boxes; 2×4 blocking; snap-on connectors, insulated staples, Wago 221 lever connectors, labels.</p></div><div><h2>Check before Part 4</h2>'+ul([
+        'South 1 (30″) and South 2 (55″) horizontal at Part 2 height (44″ up); East 1 plus South 1 within 48″ around SE corner; no box behind 48″–72″ dishwasher.',
+        'Rear-cavity cables stapled behind wood studs off metal flues; solid-stud holes centered with hammered 1/16″ steel nail plates.',
+        'Under-sink 2-gang (76″, east of 87″ drain): #4 left &amp; #5 right hots/neutrals kept separate; 36″ labeled coils left at Subpanel bay.'
       ])+'</div></div>');
-    return (s1+s3+s4).split('%ZONES%').join(sheetOf(s3));
+    return s1+s3+s4;
   }
 
   /* ---------- Part 4: west range wall ---------- */
@@ -1177,7 +1281,7 @@
     'Dishwasher model':{what:'Modelo del lavavajillas',options:'Un lavavajillas de frente terminado de 24″; modelo pendiente.',same:'El circuito 4 y el contacto izquierdo bajo la tarja se instalan en los dos casos.'},
     'Range protection':{what:'Protección de la estufa',options:'(a) Un contacto GFCI en el gabinete bajo derecho con una pastilla AFCI normal: recomendado, porque el manual de Viking (página 4) desaconseja una pastilla GFCI. (b) Una pastilla AFCI/GFCI con un contacto sencillo.',same:'La caja del contacto en el gabinete derecho y su cable se instalan en los dos casos. Para empezar: (a).'},
     'Outlet on the step wall':{what:'Contacto en el muro del quiebre',options:'(a) Un contacto cerca de la esquina del quiebre, en el circuito 1 o 2. (b) Ninguno, donde gabinetes fijos cubren ese muro.',same:'En el muro de la estufa no cambia nada. La propietaria y el electricista acuerdan la separación de contactos ahí.'},
-    'Pendant fixture':{what:'Lámpara colgante',options:'(a) La sugerencia del diseñador de iluminación, no elegida: una pantalla de vidrio opalino de unas 9″ de ancho en un tubo rígido de latón. (b) Una lámpara semi-empotrada de techo en el mismo lugar, la alternativa del diseñador.',same:'La caja del colgante a 87″, su cable y su atenuador se instalan en los dos casos.'},
+    'Pendant fixture':{what:'Lámpara colgante y plafones',options:'El hueco sobre la tarja (87″) queda como lámpara colgante (modelo abierto; base de pantalla a 68″). Los dos huecos este llevan plafones (modelos abiertos). Agrupación de atenuadores abierta: (a) 2 plafones en Atenuador 2 con el colgante, o (b) 2 plafones en Atenuador 1 con la luz central.',same:'Las cuatro cajas de techo (central, 2 plafones, 1 colgante a 87″) y la caja doble de entrada para atenuadores se instalan igual.'},
     'Dimmer model':{what:'Modelo de atenuador',options:'Dos atenuadores de pared sencillos; modelo aún sin elegir. Sin hub, sin control remoto, sin emparejar, sin sensor.',same:'La caja doble y los tres cables se instalan en los dos casos.'},
   };
   G.FIELD.forEach(r=>{if(CTL[r.what])r.ctl=CTL[r.what];if(ES[r.what])r.es=ES[r.what];});
