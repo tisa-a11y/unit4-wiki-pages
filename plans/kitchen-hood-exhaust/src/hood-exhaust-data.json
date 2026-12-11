@@ -92,7 +92,7 @@
     {
       "decision": "Top pipe cut",
       "who_decides": "Measure after the lower pipe is seated and the roof assembly is resolved.",
-      "options_and_window": "After seating the lower and middle pipe, measure from the actual middle-pipe top to the pipe-top elevation required by the selected roof assembly. Add the actual insertion into the middle pipe. No nominal third-pipe cut is released.",
+      "options_and_window": "After seating the lower and middle pipe, measure from the actual middle-pipe top to the pipe-top elevation required by the selected roof assembly. Add the actual overlap/insertion at that joint, per the confirmed connection. No nominal third-pipe cut is released.",
       "how_to_choose": "Include every real joint insertion. Old nominal cut examples are withdrawn."
     },
     {
@@ -267,7 +267,7 @@
     "oem_max_equivalent_length_ft": 100,
     "oem_roof_cap_allowance_ft": 30,
     "joint_insertion_actual_in": null,
-    "cut_rule": "After seating the lower and middle pipe, measure from the actual middle-pipe top to the pipe-top elevation required by the selected roof assembly. Add the actual insertion into the middle pipe. No nominal third-pipe cut is released.",
+    "cut_rule": "After seating the lower and middle pipe, measure from the actual middle-pipe top to the pipe-top elevation required by the selected roof assembly. Add the actual overlap/insertion at that joint, per the confirmed connection. No nominal third-pipe cut is released.",
     "source_refs": {
       "hood_manual": "../../documents/manuals/Zephyr-ZSA-E30AS-Installation-Manual.pdf",
       "range_manual": "../../documents/manuals/Viking-VGCC5304BSS-Installation-Manual.pdf"
