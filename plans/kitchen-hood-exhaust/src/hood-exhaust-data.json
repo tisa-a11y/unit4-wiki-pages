@@ -318,5 +318,50 @@
       "No final roof, support, joint or penetration assembly selected.",
       "No source basis found in reviewed provisions for a universal cone, curb or eight-inch upstand; product requirements remain open."
     ]
+  },
+  "installation_detail_proposal": {
+    "status": "Technical proposal for replacement English draft; not owner-approved or a field release",
+    "source_report": "to-triage/2026-12-11_agent_Hood-Remaining-Installation-Detail.md",
+    "start": "Existing installed Zephyr ZSA-E30AS outlet; hood hanging complete",
+    "route": "Dedicated straight 6-inch rigid metal duct, no elbows",
+    "joint": {
+      "type": "Matching round snap-lock metal pipe, longitudinal seam fully locked",
+      "direction": "Crimped male end points upward with airflow; upper plain end receives it",
+      "engagement": "Fully engage the actual pipe product; mark a witness line before assembly. Exact engagement dimension remains unverified against purchased product and adopted standard.",
+      "fastening": "Proposed three evenly spaced short galvanized sheet-metal screws per ordinary pipe joint. Screws capture both sheets. Hood outlet is a distinct connection: keep moving damper clear.",
+      "fastener_size": "Proposed #8; nominal 1/2-inch length only after verifying sheet stack and damper clearance. Not quoted from hood manual.",
+      "seal": "UL 181A-P aluminum foil tape suitable for rigid metal ducts; clean, dry, degrease, center over all circumferential joints and longitudinal seams, press and burnish. Tape does not carry duct weight."
+    },
+    "cut_method": [
+      "Measure assembled reach with actual overlaps, not the sum of stock lengths.",
+      "Mark a square cut around the full circumference, cut with snips and deburr.",
+      "Reform the product-compatible crimp where needed; retain a suitable factory end at the hood connection when practical.",
+      "Leave final roof segment uncut until selected roof assembly establishes required pipe-end elevation."
+    ],
+    "support": {
+      "status": "OPEN — actual framing attachment not yet resolved",
+      "principle": "Duct weight transfers through positive duct-to-support fastening into sound framing; not through decorative cover, hood or roof flashing.",
+      "candidate": "Conventional mechanically fastened galvanized straps or fabricated split riser band with positive bearing; select detail after framing faces/bearing surfaces are known.",
+      "gap": "No verified complete strap or band, bearing, wood-fastener and upper-restraint detail for actual location. Do not invent stock, spans, screw counts or load limits."
+    },
+    "tools": [
+      "Tape measure",
+      "Level or plumb laser",
+      "Marker",
+      "Tin snips",
+      "Crimper and hand seamer",
+      "Deburring tool",
+      "Driver and nut driver",
+      "Plastic squeegee",
+      "Clean rags",
+      "Cut-resistant gloves and eye protection",
+      "Work light and safe working platform"
+    ],
+    "roof_boundary": "Roof-covering-dependent flashing, outlet model, penetration size and above-roof rise remain open. No universal cone, curb, blocks or eight-inch rise established by bounded code review.",
+    "sources": {
+      "hood_manual": "https://docs.zephyronline.com/docs/brand_essentials/products/manuals/savonaa_manual.pdf",
+      "crimp_direction": "https://www.imperialgroup.ca/faqs-tips?category=50",
+      "tape_candidate": "https://www.amcor.com/product-listing/nashua-324a-ul-181a-p-b-fx-listed-premium-cold-weather-foil-tape"
+    }
   }
 }
