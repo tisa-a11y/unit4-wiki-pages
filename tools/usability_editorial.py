@@ -132,6 +132,9 @@ JS_EDITORIAL_BLOCKS = r"""
   const at = sel => { const el = document.querySelector(sel); return el && visible(el) ? el.getBoundingClientRect().top + scrollY : null; };
   return {blocks, rhythm: {
     overview: at('#sec-concept, .u4-room-summary'),
+    lead_image: at('.u4-lead-pic img'),
+    key_facts: at('.u4-facts-strip'),
+    gallery: at('#sec-renders, #sec-visuals'),
     hero: at('.u4-lead-pic img, #sec-renders img, #sec-visuals img, #doc img, #doc svg'),
     checklist: at('#sec-checklist'), documents: at('#sec-docs'),
     plans_first: (() => { try { const k = decodeURIComponent((location.hash || '').slice(1)).split(/[/:?]/)[0]; const pg = (typeof PAGES === 'object' && PAGES) ? PAGES.find(x => x.key === k) : null; return pg ? pg.plansFirst === true : null; } catch (e) { return null; } })(),
@@ -278,18 +281,16 @@ def audit_blocks(snapshot: Dict[str, Any], page: str, lang: str,
                 continue
             if rhythm.get(key) is None:
                 flag(marker, 'Missing visible room section: {}.'.format(key))
-        # A page that sets "plansFirst" in its page.json lists its plans (documents) right under the key facts,
-        # before the checklist (Electrical, restored 2026-12-10). Every other room, or a page whose setting is
-        # unknown, keeps checklist → documents. Both always stay after the hero and before the field note and details.
-        if rhythm.get('plans_first') is True:
-            order = ('overview', 'hero', 'documents', 'checklist', 'field_note', 'details')
-            msg = 'Use overview → hero → documents → checklist → field note → collapsed details (plansFirst page).'
-        else:
-            order = ('overview', 'hero', 'checklist', 'documents', 'field_note', 'details')
-            msg = 'Use overview → hero → checklist → documents → field note → collapsed details.'
-        present = [v for v in (rhythm.get(key) for key in order) if v is not None]
-        if present != sorted(present):
-            flag(marker, msg)
+        # Current room overview contract: Docs precede lead imagery, key facts and the gallery.
+        # Keep the remaining overview sequence checks independent so missing optional visuals do not hide a bad Docs position.
+        documents = rhythm.get('documents')
+        visuals = [rhythm.get(key) for key in ('lead_image', 'key_facts', 'gallery') if rhythm.get(key) is not None]
+        if documents is not None and visuals and documents >= min(visuals):
+            flag(marker, 'Place Plans & Docs before the lead image, key facts and gallery.')
+        tail_order = ('checklist', 'field_note', 'details')
+        tail = [v for v in (rhythm.get(key) for key in tail_order) if v is not None]
+        if tail != sorted(tail):
+            flag(marker, 'Use checklist → field note → collapsed details after Plans & Docs.')
         if rhythm.get('details_open'):
             flag(marker, 'Technical details must start collapsed.')
     if page.startswith('#home') and snapshot.get('home_rhythm') is not None:

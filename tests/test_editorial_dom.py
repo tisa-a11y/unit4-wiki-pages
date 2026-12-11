@@ -137,9 +137,9 @@ class EditorialDOMTests(unittest.TestCase):
         page = self.browser.new_page()
         self.addCleanup(page.close)
         page.set_content('''<main><article id="doc"><p id="sec-concept">Verify the kitchen hood.</p>
+        <section id="sec-docs">Documents</section>
         <figure class="u4-lead-pic"><img width="20" height="20" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'/%3E"><figcaption>See above</figcaption></figure>
-        <section id="sec-checklist"><ul><li>Check wall 1.</li><li>Check wall 2.</li><li>Check wall 3.</li><li>Check wall 4.</li></ul></section>
-        <section id="sec-docs">Documents</section></article>
+        <section id="sec-checklist"><ul><li>Check wall 1.</li><li>Check wall 2.</li><li>Check wall 3.</li><li>Check wall 4.</li></ul></section></article>
         <section id="field">Field note</section>
         <details id="sec-details"><summary>Technical details</summary><p>Hidden reference</p></details></main>''')
         snapshot = page.evaluate(JS_EDITORIAL_BLOCKS)

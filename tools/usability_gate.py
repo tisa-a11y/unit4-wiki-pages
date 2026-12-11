@@ -1161,6 +1161,9 @@ async def run_suite(args: argparse.Namespace) -> Dict[str, Any]:
                 # unmount the remaining tabs and silently skip their audit.
                 plan_url = p13.url
                 steps = [(None, None)]
+                chooser = p13.locator(".u4h-part-picker:not([open]) > .u4h-part-summary:visible").first
+                if await chooser.count():
+                    await chooser.click()
                 for attribute in ("data-step", "data-jump-sheet"):
                     values = await p13.locator("button[" + attribute + "]:visible").evaluate_all("(els, attr) => [...new Set(els.map(e => e.getAttribute(attr)))]", attribute)
                     steps.extend((attribute, value) for value in values)
@@ -1170,6 +1173,8 @@ async def run_suite(args: argparse.Namespace) -> Dict[str, Any]:
                     label = "plans/" + pid
                     if attribute is not None:
                         button = p13.locator("button[" + attribute + "=" + json.dumps(step) + "]:visible").first
+                        if not await button.count() and await chooser.count():
+                            await chooser.click()
                         if not await button.count():
                             fail("gate_13_editorial_audit", "plans/" + pid + ": unreachable step " + step)
                             continue
