@@ -6,6 +6,7 @@ import html
 from fractions import Fraction
 from pathlib import Path
 import json
+import re
 
 PLAN_DIR=Path(__file__).resolve().parent.parent
 
@@ -45,7 +46,7 @@ def mounting_svg(f):
 def assembly_svg(d):
     f=d['resolved_facts'];s=2;floor=490;ceiling=floor-f['ceiling_plan_aff_in']*s;bottom=floor-f['hood_bottom_planned_aff_in']*s
     width=number(d['appliances']['hood']['width_in'])*s;canopy=number(d['appliances']['hood']['canopy_height_in'])*s
-    center=96;pipe=f['duct_diameter_in']*s
+    center=96;pipe=f['duct_diameter_in']*s;range_top=floor-number(d['appliances']['range']['cooktop_aff_in'])*s
     body=f'''<rect x="16" y="82" width="158" height="{ceiling-82}" class="zone"/>
 <path d="M12 82H181M12 {ceiling}H181" class="hidden"/>
 <path d="M{center-pipe/2} 82V155M{center+pipe/2} 82V155M{center-pipe/2} 179V{ceiling}M{center+pipe/2} 179V{ceiling}" class="open-line"/>
@@ -53,7 +54,7 @@ def assembly_svg(d):
 <rect x="{center-pipe/2}" y="{ceiling}" width="{pipe}" height="{bottom-canopy-ceiling}" class="duct"/>
 <rect x="86" y="{ceiling+12}" width="20" height="{bottom-canopy-ceiling-12}" class="cover"/>
 <path d="M{center-10} {bottom-canopy}H{center+10}L{center+width/2} {bottom}H{center-width/2}Z" class="metal"/>
-<rect x="66" y="421" width="60" height="69" class="metal"/>
+<rect x="66" y="{range_top}" width="60" height="{floor-range_top}" class="metal"/>
 <path d="M12 490H181" class="dim"/><path d="M80 45H120V73H80Z" class="open-box"/>
 <text x="18" y="67" class="fine">Roof</text><text x="22" y="122" class="fine">Attic</text><text x="20" y="{ceiling-9}" class="fine">Ceiling</text><text x="19" y="393" class="fine">Kitchen</text>
 <path d="M120 55H191" class="leader"/><text x="199" y="52" class="label">Roof assembly open</text><text x="199" y="72" class="sub">Product / height open</text>
@@ -69,8 +70,8 @@ def cut_svg():
 <rect x="90" y="184" width="88" height="111" class="metal"/><path d="M94 53H174V219H94Z" class="duct"/>
 <path d="M27 184H211" class="dim"/><text x="215" y="184" class="label">Seated middle</text><text x="215" y="203" class="label">pipe top</text>
 <path d="M69 53V184M64 53H74M64 184H74" class="dim"/><text x="59" y="124" text-anchor="end" class="label">A</text>
-<path d="M194 184V219M189 184H199M189 219H199" class="dim"/><text x="209" y="231" class="label">J: actual insertion</text>
-<text x="28" y="325" class="fine">Measurement diagram only · no cut size is issued</text>''','Measure A from the seated middle-pipe top to required pipe top. Add J, the actual insertion of the upper piece into the middle piece.',340)
+<path d="M194 184V219M189 184H199M189 219H199" class="dim"/><text x="209" y="231" class="label">J: joint overlap</text>
+<text x="28" y="325" class="fine">Nesting schematic · joint direction still open</text>''','Measure A from the seated middle-pipe top to required pipe top. Add J, the actual overlap or insertion at the joint. Nesting is schematic; joint direction remains open.',340)
 
 def component_card(key,title,description):
     manifest=json.loads((PLAN_DIR/'assets/component-reference/source-manifest.json').read_text())
@@ -78,3 +79,31 @@ def component_card(key,title,description):
     src=f'assets/component-reference/{key}.jpg'
     attribution=f'<a class="photo-source" href="{esc(entry["source_page_url"])}">Photo: {esc(entry["manufacturer"])}</a>'
     return f'<figure class="component"><img src="{src}" alt="{esc(entry["alt_en"])}"><figcaption><strong>Example · {esc(title)}</strong>{esc(description)}<br>{attribution}</figcaption></figure>'
+
+def crew_requirements(d):
+    """Plain field wording from the accepted basis; Builder retains source comparison.
+
+    Extract variable ratings/distances from the owning source strings so a future
+    basis change cannot leave a copied number silently stale in Guided.
+    """
+    source=d['resolved_facts']['verified_requirements']
+    def field(key,pattern):
+        found=re.search(pattern,source[key])
+        if not found:
+            raise ValueError(f'Update crew wording for changed source field: {key}')
+        return found.group(1)
+    rating=field('joint_seal',r'(UL\s+181A)')
+    separation=field('roof_survey',r'minimum separation: ([^)]+)')
+    height=field('roof_survey',r'minimum discharge height: ([^)]+)')
+    screen=field('cap_screen',r'openings (.+?) inch;')
+    return {
+        'outlet':source['outlet'],
+        'joint_seal':f'Mechanically fasten and seal connections. Check for {rating} mastic or metal tape. The exact products, fasteners and joint detail still need confirmation.',
+        'cap_screen':f'Check corrosion-resistant screen openings of {screen} inch on the actual cap.',
+        'backdraft':'Check that the backdraft protection works with the actual hood and cap.',
+        'roof_survey':f'Measure from the proposed outlet to property lines and building openings: at least {separation}. Check for at least {height} public ways, and locate every air intake.',
+        'intake_separation':'Air-intake separation still needs confirmation before choosing the exit.',
+        'waterproofing':'Use a complete flashing detail compatible with this roof covering and its installation instructions. The roof assembly is still open.',
+        'ceiling_closure':'Identify the ceiling assembly and the penetration protection it needs before closing the opening.',
+        'makeup_air':'Check interaction with combustion appliances and other exhaust fans. The makeup-air design is still open.'
+    }
