@@ -1,3 +1,36 @@
+# SAVE-POINT — Hood attic installation sample; full R11 remains withdrawn
+
+## Current bounded sample — 2026-12-11T13:08:16Z
+
+**Partial installation-detail preview only. Not a completed plan, approved design or field release.** The rejected full Builder/Guided/sample editions remain visibly withdrawn, with their old PDFs unchanged. The hood is already hung. No remounting content enters this new sample.
+
+### Candidate and source chain
+
+- One new preview: `attic-assembly-preview-en.html`, with the **Builder attic installation detail first** and its matching **Guided attic work section** second. Their joint geometry and proposed working facts use the same `installation_detail_proposal` in root-owned `src/hood-exhaust-data.json` (source commit `05379a1`).
+- The C20 basis is `to-triage/2026-12-11_agent_Hood-Remaining-Installation-Detail.md`. Root integrates the technical proposal; it is not owner approval. Three equally spaced short sheet-metal screws are explicitly a construction proposal. Exact screw length, actual product engagement, support attachment and roof system remain unresolved.
+- Existing generators reused: `src/build_hood_exhaust.py --attic-sample-only` calls the bounded Builder detail and Guided section; shared fact resolution is in `src/hood_plan_common.py`. This command does not regenerate or replace the rejected editions.
+- The work stays in one continuous attic section: protect/plumb; lock/cut/deburr; hand-held dry-fit one joint at a time; establish permanent support before transferring weight; fasten; seal; check. No free-standing stack on the hood. Quick links return to Prepare / Fit / Support / Seal / Check. Tools collapse on screen and expand in print.
+- Current HTML: `http://127.0.0.1:8768/plans/kitchen-hood-exhaust/attic-assembly-preview-en.html`. The Guided section is `#attic-assembly`, Builder detail `#builder-attic-detail`. Local Mac-only serving; no phone-reachable unmerged HTML route is claimed.
+
+### Early presentation and direct checks
+
+- Root reported actually opening the sample in visible Codex in-app browser tab 6 and using `#action-3`; desktop dark rendering, top-aligned instructions and one-joint-at-a-time wording were observed. This receipt was recorded near the live UTC check at **2026-12-11T13:06:47Z**; it is an early partial preview, **not formal final review or owner approval**.
+- Python compilation and `git diff --check`: pass. `fast_preflight.py`: `{"ok": true, "js_checked": 42, "elapsed_sec": 19.95}` before headless rendering. No shared navigation/theme template changed; direct isolated-view checks used, no full suite or push gate run by this author.
+- Three configurations checked: 390×844 light/dark and 1440×1000 light. Zero horizontal overflow, SVG label clipping or duplicate IDs. All five in-section links used and landed visibly; tools opened/closed. Print tools visible; minimum effective SVG text **8.77 pt**. One clipping label found during authoring was fixed and all three configurations rerun.
+- Phone metrics, tools collapsed: Builder **3.86 screens / 616 words / 4 links**; Guided **5.20 screens / 750 visible words / 6 controls**. The Guided work group exceeds the earlier **2–2.5-screen** preset. This is recorded, not called a target pass: Tisa's later direction and root's explicit instruction preserve substantive work together rather than removing instructions or splitting it into sparse pages. The five action links provide return points within the continuous section.
+- Plain Chrome PDF: **5 letter pages (2 Builder + 3 Guided)**. Padding/diagram layout tightened, print labels retained at readable size. It remains a partial sample packet, not a reissued full plan. Phone, desktop and rasterized print checked; further print consolidation may follow feedback, without removing needed instructions.
+- Render/check receipts: `/tmp/hood-field-guide/attic-sample-checks.json`; `/tmp/hood-field-guide/attic-attic-assembly-390-light.png` and `-390-dark.png`; `/tmp/hood-field-guide/attic-attic-assembly-1440-light.png`; Builder equivalents replace `attic-assembly` with `builder-attic-detail`; print pages `/tmp/hood-field-guide/attic-print-final-1.png` through `-5.png`.
+- HTML SHA256: `8d32851a24bc320760e9286b5b02d9ae694f3a35677caaaa8218fd5e4dcc0dee`
+- PDF SHA256: `65471a79cc6c3662c62680f2d5d702eac0c214964f563427c56decee40c3d6ef`
+
+### Next step / ownership
+
+Root reviews this bounded rendered sample and carries the actual framing attachment and roof proposal forward. **Do not expand the full set until root requests it.** Do not push, publish, translate or revise Interactive in this author subtask. Roof report is available at `to-triage/2026-12-11_agent_Hood-Roof-Detail-Proposal.md` for the later stage; not integrated here. Root owns JSON/canonical records and branch push. Author owns the existing renderers, new preview HTML/PDF and this save point; preserve all other owners' changes.
+
+Loaded for this pass: plan-producer **r31**, unit4-plan-producer **r13**, builder-drawings **r10**, UX **r9**; routed trade-hvac **r3**, unit4-hvac-and-venting **r3**, sf-code-check **r4**, trade-carpentry, unit4-attic-framing-and-fire **r3**, unit4-interactive-plan-builder. Technical co-author supplied the C20 report; this author did not claim structural verification.
+
+---
+
 # SAVE-POINT — Kitchen Hood Exhaust: withdrawn / owner rejected
 
 ## Current status — 2026-12-11T12:34:15Z

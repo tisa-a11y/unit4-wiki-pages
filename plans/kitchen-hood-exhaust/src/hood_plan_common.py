@@ -10,6 +10,21 @@ import re
 
 PLAN_DIR=Path(__file__).resolve().parent.parent
 
+def installation_sample_facts(d):
+    """Resolve the replacement sample from the shared technical proposal."""
+    proposal=d['installation_detail_proposal']
+    joint=proposal['joint']
+    counts={'two':2,'three':3,'four':4,'five':5,'six':6}
+    match=re.search(r'\b(two|three|four|five|six|[2-6])\s+evenly spaced',joint['fastening'],re.I)
+    if not match:
+        raise ValueError('The proposed joint needs a stated screw count before drawing.')
+    token=match.group(1).lower()
+    count=counts[token] if token in counts else int(token)
+    tape=re.search(r'UL\s*181A-P',joint['seal'])
+    if not tape:
+        raise ValueError('The shared proposal must state its tape rating.')
+    return {'proposal':proposal,'joint':joint,'screw_count':count,'tape_rating':'UL 181A-P','diameter':d['resolved_facts']['duct_diameter_in']}
+
 def esc(value):
     return html.escape(str(value), quote=True)
 

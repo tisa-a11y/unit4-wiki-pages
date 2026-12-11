@@ -69,6 +69,22 @@ def build_builder_html(d):
     return withdraw_html('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kitchen hood exhaust — Builder review draft</title><style>'+CSS+'</style></head><body><header class="top no-print"><strong>Hood exhaust · Builder draft</strong><a href="builder-en.pdf">PDF</a><a href="guided-en.html">Field guide</a></header><nav class="contents no-print" aria-label="Builder sheets">'+nav+'</nav><main>'+''.join(pages)+'</main></body></html>')
 
 
+def build_attic_builder_detail(d, joint_drawing):
+    """Bounded replacement Builder detail; not a reissue of withdrawn sheets."""
+    from hood_plan_common import installation_sample_facts
+    f=installation_sample_facts(d);p=f['proposal'];j=f['joint']
+    sources=p['sources']
+    joint_drawing=joint_drawing.replace('up-arrow-', 'builder-up-arrow-')
+    body='<p class="eyebrow">Builder Plan · Proposed attic installation detail</p><h1>Installed hood to attic riser</h1><p class="intro">Starting datum: the actual installed hood outlet. The hood is already hung. This detail covers the remaining straight '+dims(f['diameter'])+' rigid-metal duct.</p>'
+    body+='<div class="status"><strong>Technical proposal — not a field release.</strong> '+esc(d['governing_hold'])+'</div>'
+    body+='<div class="work"><div><h2>Ordinary pipe connection</h2><p>'+esc(j['type'])+'. '+esc(j['direction'])+'.</p><p>'+esc(j['engagement'])+'</p><p>'+esc(j['fastening'])+'</p><p><strong>Fastener sizing proposal:</strong> '+esc(j['fastener_size'])+'</p><p class="tip">Do not apply an ordinary pipe overlap to the hood’s shorter collar. Seat to the actual collar geometry and verify the full damper sweep before placing screws.</p></div><figure class="detail">'+joint_drawing+'<figcaption>Section through the ordinary pipe joint. Engagement is measured from the actual product; no nominal lap is issued.</figcaption></figure></div>'
+    body+='<div class="work text-only"><div><h2>Cut and fit from the assembled run</h2><ol>'+''.join('<li>'+esc(x)+'</li>' for x in p['cut_method'])+'</ol><p><strong>Final-piece measurement:</strong> from the seated lower-pipe end to the required upper-pipe end, plus only the actual overlap at that connection. The selected roof assembly must establish the required upper end before this length can be issued.</p><p><strong>Air seal:</strong> '+esc(j['seal'])+' Seal exposed fastening penetrations as well; follow the tape maker’s bare-metal application directions.</p></div></div>'
+    body+='<div class="work text-only"><div><h2>Support comes before load transfer</h2><p>'+esc(p['support']['principle'])+'</p><p>Dry-fit one joint at a time with a helper holding the pieces. Set them down when not held; do not leave a stack bearing on the hood while support is unresolved. After the attachment detail is complete, install it before transferring the riser’s weight.</p><div class="open"><strong>'+esc(p['support']['status'])+'</strong><p>'+esc(p['support']['gap'])+'</p></div><p>Record the actual pipe-to-framing relationship. One complete detail must show the positive duct grip, bearing or attachment, framing fasteners and restraint against movement. Do not treat a loose hoop as a vertical support.</p></div></div>'
+    body+='<div class="check"><h2>Interfaces that stay open</h2><p>'+esc(p['roof_boundary'])+'</p><p>Metal-cover extension remains deferred. Final electrical connection, ceiling closure and makeup-air checks remain with their coordinated details; this duct sample does not release them.</p></div>'
+    body+='<p class="small"><strong>Source basis:</strong> <a href="'+esc(sources['hood_manual'])+'">Zephyr Savona manual, printed page 2</a> (metal duct, screws and taped joints); <a href="'+esc(sources['crimp_direction'])+'">Imperial duct FAQ</a> (crimp direction); <a href="'+esc(sources['tape_candidate'])+'">manufacturer foil-tape reference</a>. Screw count/size are identified construction proposals; a universal numerical lap or structural support capacity is not claimed.</p><p class="ending no-print"><a href="#attic-assembly">Read the matching Guided work section ↓</a></p>'
+    return '<section class="paper builder-detail" id="builder-attic-detail">'+body+'</section>'
+
+
 def build_readability_sample(guided_html):
     """Keep the early two-section sample synchronized with the full English guide."""
     style=re.search(r'<style>(.*?)</style>',guided_html,re.S).group(1)
@@ -83,8 +99,12 @@ def build_readability_sample(guided_html):
     return withdraw_html('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hood exhaust — English readability sample</title><style>'+style+'</style></head><body><header class="top no-print"><small><strong>Kitchen hood exhaust</strong><br>English readability sample</small><a href="#hood-mount">Hood mounting</a></header><main>'+body+'</main></body></html>')
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);group=parser.add_mutually_exclusive_group();group.add_argument('--builder-only',action='store_true');group.add_argument('--guided-only',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);group=parser.add_mutually_exclusive_group();group.add_argument('--builder-only',action='store_true');group.add_argument('--guided-only',action='store_true');group.add_argument('--attic-sample-only',action='store_true');args=parser.parse_args()
     d=json.loads(DATA_PATH.read_text())
+    if args.attic_sample_only:
+        from guided_crew_edition import build_attic_assembly_sample
+        (PLAN_DIR/'attic-assembly-preview-en.html').write_text(nowrap_fractions(build_attic_assembly_sample(d)))
+        return
     if not args.guided_only:
         (PLAN_DIR/'builder-en.html').write_text(nowrap_fractions(build_builder_html(d)))
     if not args.builder_only:
