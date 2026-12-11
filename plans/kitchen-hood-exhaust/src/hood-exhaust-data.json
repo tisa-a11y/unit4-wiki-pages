@@ -1,8 +1,8 @@
 {
   "plan_slug": "kitchen-hood-exhaust",
-  "revision": "R11-DRAFT",
+  "revision": "R11-WITHDRAWN",
   "issue_date_human": "December 11, 2026",
-  "status": "Draft — technical review · Survey only",
+  "status": "Withdrawn — owner rejected scope and field usefulness",
   "address": "1231 11th Avenue Unit 4, San Francisco, CA",
   "room": "Kitchen — West Range Wall (Hood Exhaust & Flat-Roof Exit)",
   "governing_hold": "Survey only. Confirm the actual straight route and framing, a dry roof/attic, a compatible roof outlet and waterproofing detail, and the makeup-air requirements before installation, further cuts or final connections. Do not cut a second ceiling opening. Keep the old chase separate.",
@@ -193,7 +193,7 @@
   "already_on_site": [
     {
       "item": "Zephyr Savona ZSA-E30AS 30\" stainless range hood + telescoping covers",
-      "state": "Owned and on site (remove temporary mock-hang for full-height wall tile, then final-hang with Zephyr mounting screws)",
+      "state": "Hood already hung — owner confirmed December 11. Do not repeat mounting as remaining work.",
       "check": "Check exact model, 6-inch outlet/damper, mounting holes and cover parts against the original manual. Actual mounting and cover heights remain unverified."
     },
     {
@@ -239,7 +239,9 @@
     "builder_audit": "R10 source audit found cancelled box work, unsupported roof details and an omitted collar overlap in the nominal top-pipe cut. Do not use R10 cut quantities as field instructions.",
     "cover": "No ceiling box. Sheet-metal extension remains an open decision; further detailing is deferred.",
     "priority": "Attic duct and roof exit; Builder technical basis first, then Guided, then Interactive.",
-    "consumer_status": "This is the English review candidate. Interactive R10 has not yet been reconciled; Spanish waits for approval of English."
+    "consumer_status": "This is the English review candidate. Interactive R10 has not yet been reconciled; Spanish waits for approval of English.",
+    "owner_review": "REJECTED December 11: hood already hung; remaining scope is installed hood outlet to roof. Too little content on too many pages; practical installation instructions required.",
+    "scope": "Remaining duct-to-roof work only. No hood re-hanging instructions."
   },
   "resolved_facts": {
     "duct_diameter_in": 6,
@@ -293,7 +295,9 @@
       "waterproofing": "Use flashing and a complete detail compatible with the actual roof covering and its approved installation instructions. No cone, curb, opening size or upstand height is selected.",
       "ceiling_closure": "Identify the actual ceiling assembly and matching penetration protection; a generic caulk or mineral-wool recipe is not established.",
       "makeup_air": "Evaluate interaction with combustion appliances and concurrent exhaust. No natural-infiltration pass, damper size or control design is established."
-    }
+    },
+    "hood_hanging_status": "Complete — owner confirmed December 11",
+    "remaining_work_start": "Installed hood exhaust outlet"
   },
   "code_basis": {
     "review_record": "to-triage/2026-12-11_agent_Hood-SF-Code-Check.md",
