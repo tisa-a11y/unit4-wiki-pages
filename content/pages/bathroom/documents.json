@@ -12,7 +12,13 @@
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
     "groupRu": "Интерактивные планы",
-    "date": "2026-12-08"
+    "date": "2026-12-08",
+    "menuTitleEn": "Bathroom electrical",
+    "menuTitleEs": "Electricidad del baño",
+    "menuTitleRu": "Электрика ванной",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "id": "interactive-bathroom-wainscot",
@@ -27,7 +33,13 @@
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
     "groupRu": "Интерактивные планы",
-    "date": "2026-12-02"
+    "date": "2026-12-02",
+    "menuTitleEn": "Bathroom wainscot",
+    "menuTitleEs": "Zócalo de madera del baño",
+    "menuTitleRu": "Обшивка стен ванной",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "id": "interactive-bathroom-tile",
@@ -42,7 +54,13 @@
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
     "groupRu": "Интерактивные планы",
-    "date": "2026-12-02"
+    "date": "2026-12-02",
+    "menuTitleEn": "Bathroom tile & niches",
+    "menuTitleEs": "Azulejos y nichos del baño",
+    "menuTitleRu": "Плитка и ниши в ванной",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "Unit4-Bathroom-Wall-Trim-Plan_R3_EN.pdf",
@@ -60,7 +78,13 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Bathroom wainscot & door trim",
+    "menuTitleEs": "Zócalo y moldura de puerta del baño",
+    "menuTitleRu": "Обшивка и дверная отделка ванной",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "Unit4-Bathroom-Wall-Trim-Plan_R3_ES.pdf",
@@ -78,7 +102,13 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Bathroom wainscot & door trim",
+    "menuTitleEs": "Zócalo y moldura de puerta del baño",
+    "menuTitleRu": "Обшивка и дверная отделка ванной",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_EN.pdf",
@@ -94,7 +124,13 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Bathroom wainscot",
+    "menuTitleEs": "Zócalo de madera del baño",
+    "menuTitleRu": "Обшивка стен ванной",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "2026-11-29_U4_Bathroom_Wainscot-Plan_RevR4_ES.pdf",
@@ -110,7 +146,13 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Bathroom wainscot",
+    "menuTitleEs": "Zócalo de madera del baño",
+    "menuTitleRu": "Обшивка стен ванной",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_EN.pdf",
@@ -126,7 +168,13 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Bathroom electrical",
+    "menuTitleEs": "Electricidad del baño",
+    "menuTitleRu": "Электрика ванной",
+    "menuNoteEn": "Circuit 13 & JB-BATH",
+    "menuNoteEs": "Circuito 13 y JB-BATH",
+    "menuNoteRu": "Цепь 13 и JB-BATH"
   },
   {
     "title": "2026-11-29_U4_Bathroom_Electrical-Plan_RevR4_ES.pdf",
@@ -142,7 +190,13 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Bathroom electrical",
+    "menuTitleEs": "Electricidad del baño",
+    "menuTitleRu": "Электрика ванной",
+    "menuNoteEn": "Circuit 13 & JB-BATH",
+    "menuNoteEs": "Circuito 13 y JB-BATH",
+    "menuNoteRu": "Цепь 13 и JB-BATH"
   },
   {
     "title": "2026-11-29_U4_Bathroom_Tile-Plan_RevR4_EN.pdf",
@@ -158,7 +212,13 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Bathroom tile & niches",
+    "menuTitleEs": "Azulejos y nichos del baño",
+    "menuTitleRu": "Плитка и ниши в ванной",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "2026-11-29_U4_Bathroom_Tile-Plan_RevR4_ES.pdf",
@@ -174,6 +234,12 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Bathroom tile & niches",
+    "menuTitleEs": "Azulejos y nichos del baño",
+    "menuTitleRu": "Плитка и ниши в ванной",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   }
 ]

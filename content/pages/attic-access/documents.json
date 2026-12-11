@@ -12,7 +12,13 @@
     "titleRu": "Интерактивный план постоянного чердачного люка · английский",
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
-    "groupRu": "Интерактивные планы"
+    "groupRu": "Интерактивные планы",
+    "menuTitleEn": "Attic hatch & walkway",
+    "menuTitleEs": "Acceso al ático y pasarela",
+    "menuTitleRu": "Люк и проход на чердаке",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "Permanent-Attic-Hatch-Interactive_ES.html",
@@ -27,7 +33,13 @@
     "titleRu": "Интерактивный план постоянного чердачного люка · испанский",
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
-    "groupRu": "Интерактивные планы"
+    "groupRu": "Интерактивные планы",
+    "menuTitleEn": "Attic hatch & walkway",
+    "menuTitleEs": "Acceso al ático y pasarela",
+    "menuTitleRu": "Люк и проход на чердаке",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "Interactive-Attic-Hatch_RU.html",
@@ -42,7 +54,13 @@
     "pin": true,
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
-    "groupRu": "Интерактивные планы"
+    "groupRu": "Интерактивные планы",
+    "menuTitleEn": "Attic hatch & walkway",
+    "menuTitleEs": "Acceso al ático y pasarela",
+    "menuTitleRu": "Люк и проход на чердаке",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_EN.pdf",
@@ -59,7 +77,13 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Attic hatch & walkway",
+    "menuTitleEs": "Acceso al ático y pasarela",
+    "menuTitleRu": "Люк и проход на чердаке",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "2026-11-30_U4_Attic_Hatch-and-Walkway-Plan_RevR6_ES.pdf",
@@ -76,6 +100,12 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Attic hatch & walkway",
+    "menuTitleEs": "Acceso al ático y pasarela",
+    "menuTitleRu": "Люк и проход на чердаке",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   }
 ]
