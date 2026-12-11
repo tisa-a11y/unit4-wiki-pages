@@ -1,5 +1,28 @@
 # SAVE-POINT — Isolated Kitchen Hood Exhaust & Flat-Roof Penetration Plans (`plans/kitchen-hood-exhaust/`, Rev R10)
 
+## English readability sample — 2026-12-11T11:32:39Z
+
+**Current task:** Tisa requires an approved English version before Spanish, and an actual field guide: work-sized segments, dominant images/diagrams, useful tips, tools and materials, and no dense paragraphs. This is an early rendered sample, not a published or complete installation guide. The inherited R10 release state below is historical: PR #38 was merged; its “staged” wording is stale.
+
+- **Working branch:** `feat/hood-readable-english-20261211`. Remote branch presence was independently verified by root at `e9dc93740465783f4e5f1cd89395adaf352e80f2` before new drawing. Initial ordinary push failed on unrelated Kitchen Electrical Gate 8 readability issues; root owns their correction and the eventual normal-hook push. No gate bypass is authorized.
+- **Files:** `readability-preview-en.html` is the standalone editable English HTML (inline SVG/CSS and embedded real photo); `readability-preview-en.pdf` is its plain-Chrome, 2-page Letter print. Published Builder, Guided and Interactive files are unchanged by the sample.
+- **Scope:** Part 0 explains the hood / stainless cover / painted ceiling box / straight metal duct / attic / roof relationship. Part 5 illustrates the complete board-sizing segment: actual gap + 1-inch overlap, then the two existing corner-joint options. Mounting, finishing and the other work parts remain for the full English Guided draft.
+- **Source limits:** `kitchen/SPEC.md` says current post-raise hood height, actual floor buildup and assembled-cover gap remain unverified. No historical nine-inch gap or planned 67-inch hood height is printed as a measured fact. Ceiling-box dimensions and the 1-inch overlap are inherited from `src/hood-exhaust-data.json` R10 and `src/guided_crew_edition.py` Part 5; they are not a new field verification. Roof fitting and joint choices remain open. Roof product/membrane fit is unverified, and the sample gives no roof construction release.
+- **Photo:** existing `wiki-images/kitchen-west-range-open-studs.jpeg` (Oct 26 source `IMG_5152.jpeg`, matching P03 in the kitchen source register), used only as historical wall orientation. It does not show a mounted hood or the current gap. The diagram is explanatory, not a field-measured elevation.
+- **Loaded skills:** `plan-producer` r30, `unit4-plan-producer` r12, `builder-drawings` r10, `unit4-ux-ui-and-usability` r8, `unit4-interactive-plan-builder` r18, plus page-usefulness and review-checklist references. Current repo AGENTS, frontend guide, backend architecture, product contracts and content write routes were consulted. No trade redesign or specialist approval is claimed.
+- **Author readback:** inspected desktop, 390×844 light/dark, and both rasterized PDF pages. Native next/back links work. No horizontal overflow, SVG text clipping or sub-44px link target in checked renders. PDF has 2 pages; navigation and controls do not print.
+- **390×844 page audit:** Part 0 = 1,239px / **1.47 screens** (target 1.5), **181 words** (target 220), 1 body link (target 6), main diagram begins at 215px within the part. Part 5 = 1,646px / **1.95 screens** (target 2.5), **265 words** (target 300), 2 body links (target 10), first diagram at 346px; tooling is before the drawing in this static Guided sample. The top sample navigation adds one 44px link. Retained photo/assembly diagram and meaningful gap/joint diagrams; removed duplicate order descriptions and tiny in-diagram joint labels. Core work is visible without expanding controls. Both existing options remain visibly open.
+- **Not complete:** root presentation/feedback, full English rewrite, full plan technical/reader review, standard push hook and publication. No Spanish output was touched.
+
+### Sample rebuild
+
+Open `readability-preview-en.html` in plain Chrome and Print → Save as PDF (Letter, backgrounds on, headers/footers off), or use the plain headless Chrome command in §4 below with this filename. No build framework or package install is needed. PNG readbacks are temporary author evidence in `/tmp/hood-readable-preview/`.
+
+### Sample hashes
+- `readability-preview-en.html` — SHA-256 `68f50287c750161e8ab2ffc059e5714bc7ae9f1a740bade1b64f15380ef0c1a5`
+- `readability-preview-en.pdf` — SHA-256 `b606fc12e7867e07e30dc4639b6eb02088878570db8dbd6c87c26787fee5aea1`
+
+
 - **Watermark (`date -u`):** `2026-12-10T08:26:44Z`
 - **Bead:** `unit4-c7l` (`IN_PROGRESS`, actor `ag-unit4-pm2-macbook`)
 - **Repository & Branch:** `tisa-a11y/unit4-wiki-pages` · `feat/kitchen-hood-exhaust-20261209` (Draft PR `#38`: https://github.com/tisa-a11y/unit4-wiki-pages/pull/38)
