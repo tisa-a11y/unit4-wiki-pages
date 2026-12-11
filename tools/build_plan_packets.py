@@ -62,6 +62,8 @@ WORDS = {
         "index": "Index",
         "index_title": "{set} · packets",
         "index_lead": "One packet is one job for one visit. Each packet starts with a cover page that says what it is for, what is locked, what is open and which packet comes next.",
+        "index_lead_nocover": "Each standalone part opens directly on the first page of that part (no cover page).",
+        "total_nocover": "{n} pages in all.",
         "col_packet": "Packet",
         "col_for": "For",
         "col_sheets": "Sheets",
@@ -95,6 +97,8 @@ WORDS = {
         "index": "Índice",
         "index_title": "{set} · paquetes",
         "index_lead": "Un paquete es un trabajo para una visita. Cada paquete empieza con una portada que dice para qué sirve, qué está fijado, qué sigue abierto y qué paquete sigue.",
+        "index_lead_nocover": "Cada parte independiente abre directamente en la primera página de esa parte (sin portada).",
+        "total_nocover": "{n} páginas en total.",
         "col_packet": "Paquete",
         "col_for": "Para",
         "col_sheets": "Hojas",
@@ -417,12 +421,17 @@ class PlanSet:
             return suffix.replace("</html>", vendor_scripts + "</html>", 1)
         return suffix + vendor_scripts
 
+    def has_cover(self, lang: str, p: dict | None = None) -> bool:
+        cfg = (p or {}).get("coverPage", self.m.get("coverPage", True))
+        return bool(cfg.get(lang, True)) if isinstance(cfg, dict) else bool(cfg)
+
     def packet_html(self, lang: str, p: dict) -> str:
         prefix, sheets, _, suffix = self.full[(p["source"], lang)]
-        title = f'{WORDS[lang]["packet"]} {p["key"]} · {tr(p, "title", lang)} · {tr(self.m, "title", lang)}'
+        title = f'{tr(p, "title", lang)} · {tr(self.m, "title", lang)}' if not self.has_cover(lang, p) else f'{WORDS[lang]["packet"]} {p["key"]} · {tr(p, "title", lang)} · {tr(self.m, "title", lang)}'
         nav_re = self.m["sources"][p["source"]].get("navRegex", self.m.get("navRegex"))
         head = self.head(prefix, title, nav_re)
-        body = self.nav(lang, p) + self.cover(lang, p) + "".join(sheets[s] for s in p["sheets"])
+        cover_html = self.cover(lang, p) if self.has_cover(lang, p) else ""
+        body = self.nav(lang, p) + cover_html + "".join(sheets[s] for s in p["sheets"])
         return head + body + self.tail(suffix)
 
     def index_html(self, lang: str) -> str:
@@ -435,7 +444,8 @@ class PlanSet:
         h = [self.nav(lang, None), '<div class="pk-cover pk-index" data-packet-index="1">']
         h.append(f'<div class="pk-kicker"><span>{esc(w["unit"])}</span><span>{esc(set_title)}</span></div>')
         h.append(f'<h1>{esc(w["index_title"].format(set=set_title))}</h1>')
-        h.append(f'<p class="pk-lead">{esc(tr(self.m, "note", lang))}</p><p>{esc(w["index_lead"])}</p>')
+        lead_key = "index_lead" if self.has_cover(lang) else "index_lead_nocover"
+        h.append(f'<p class="pk-lead">{esc(tr(self.m, "note", lang))}</p><p>{esc(w[lead_key])}</p>')
         total = 0
         for src, spec in self.m["sources"].items():
             h.append(f'<h2>{esc(tr(spec, "title", lang))}</h2>')
@@ -453,7 +463,8 @@ class PlanSet:
         notes = [tr(d, "note", lang) for d in self.m.get("dropped", []) if tr(d, "note", lang)]
         if notes:
             h.append(f'<h2>{esc(w["dropped"])}</h2><ul>' + "".join(f"<li>{esc(n)}</li>" for n in notes) + "</ul>")
-        h.append(f'<p>{esc(w["total"].format(n=total))}</p>')
+        tot_key = "total" if self.has_cover(lang) else "total_nocover"
+        h.append(f'<p>{esc(w[tot_key].format(n=total))}</p>')
         h.append(f'<div class="pk-foot"><span>{esc(w["index_foot"])}</span><span>{esc(set_title)}</span></div></div>')
         return head + "".join(h) + self.tail(suffix)
 
@@ -586,9 +597,13 @@ def check(ps: PlanSet, chrome: str, compare_pdf: bool = True) -> list[str]:
                     used = 0
                     for p in ps.packets_of(src):
                         pages = pdf_texts(ps.out / fname(p["key"], lang, "pdf"))
-                        if not pages or re.sub(r"\s", "", WORDS[lang]["cover_foot"]).lower() not in re.sub(r"\s", "", pages[0]).lower():
-                            problems.append(f"{p['key']}-{lang}: page 1 is not the packet cover")
-                        for i, t in enumerate(pages[1:], start=2):
+                        if ps.has_cover(lang, p):
+                            if not pages or re.sub(r"\s", "", WORDS[lang]["cover_foot"]).lower() not in re.sub(r"\s", "", pages[0]).lower():
+                                problems.append(f"{p['key']}-{lang}: page 1 is not the packet cover")
+                            body_pages = list(enumerate(pages[1:], start=2))
+                        else:
+                            body_pages = list(enumerate(pages, start=1))
+                        for i, t in body_pages:
                             if pool[squash(t)] > 0:
                                 pool[squash(t)] -= 1
                                 used += 1

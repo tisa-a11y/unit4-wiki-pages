@@ -42,18 +42,19 @@
 
   /* ---------- Field decisions and open owner choices of this part (same shape as FIELD and OWNER in goes.js) ---------- */
   const FIELD=[
-    {box:true,go:GO,what:'Attic light box',range:'At the north end of the row of boxes on the backer board above the Dining Subpanel (part 1); above the insulation, the top at least 1 1/2″ below the roof deck',governs:'Owner: a junction box right at the top for the lights. Code: a junction box stays reachable',start:'North end of the box row above the panel',who:'Electrician, within the range'},
+    {box:true,go:GO,what:'Attic light box',range:'Metal junction box (box size to be determined) at the north end of the row of boxes on the backer board above the Subpanel (part 1); above the insulation, top at least 1 1/2″ below the roof deck',governs:'Main metal lighting junction box where the lights for both the kitchen and the entire apartment branch from. Code: junction box stays reachable and sized for total conductor fill',code:'CEC 314.29',start:'North end of the box row above the panel (size to be determined)',who:'Electrician, within the range'},
     {box:true,go:GO,what:'Entry dimmer box',range:'4″ to 10″ west of the NE corner on the entry wall, on the nearest stud, the plate clear of the corner trim; center 48″ up',governs:'Owner: at the entry, the first thing the right hand finds walking in. Trade practice: 48″ up',start:'6″ from the corner, 48″ up',who:'Electrician, within the range'},
     {box:true,go:GO,what:'Main ceiling light box',range:'Within 6″ of the start in any direction, on a joist side or on blocking between two joists; never cut a joist',governs:'The room: the middle of the open floor between the counter fronts. Framing: the box is fastened to wood',start:'58″ west of the fridge wall, 75″ north of the south wall',brief:'58″ west, 75″ north',who:'Electrician, within the range'},
-    {box:true,go:GO,what:'Pendant box',range:'On the sink center, 87″: not moved along the wall. 12″ to 14″ out from the finished south wall. Where a joist is in the way, set the box on blocking between the joists',governs:'Owner: one pendant centered on the sink, clear of the corner upper and the shelves',start:'87″ west of the SE corner, 13″ out',brief:'87″, 13″ out',who:'Electrician; 87″ is fixed'},
+    {box:true,go:GO,what:'Pendant box',range:'Three existing south-counter ceiling holes (about 13″ to 14 1/2″ out from the south wall; verify centers on site): two east holes for flush-mount lights, and the over-the-sink hole fixed on 87″ (12″ to 14″ out) for the pendant light. Fasten boxes to a joist or blocking',governs:'Owner: 3 ceiling holes on the south run — 2 east holes used for flush mounts (clearing the corner upper and shelves) while the over-the-sink hole at 87″ remains a pendant',start:'Sink pendant 87″ west, 13″ out; 2 east holes flush-mount',brief:'87″ pendant + 2 flush holes',who:'Electrician; 87″ sink pendant is fixed'},
     {go:GO,what:'Attic path of each run',range:'Straight or diagonal, whichever is shorter, through holes drilled in the middle of each joist: 2″ or more from the top and bottom, no wider than a third of the joist depth, out of the bearing ends',governs:'Framing limits. Owner: a diagonal is fine when it is still drilled',start:'A diagonal to each light, marked with a straight line first',brief:'A diagonal to each light',short:'Straight or diagonal, whichever is shorter, through holes drilled in the middle of each joist',who:'Electrician'},
-    {go:GO,what:'Holes through the top plate of the entry wall',range:'Centered in the plate. The three cables in one hole, or one hole each. Fire caulk in every hole',governs:'Code: cables sharing a sealed hole are checked together: three 14/2 make six wires at 80%, 14/2 keeps 20 A, more than the 15 A it needs',start:'One hole for the three',brief:'One hole for the three',short:'One hole for the three, or one each, centered in the plate; fire caulk in every hole',who:'Electrician, within the limits'}
+    {go:GO,what:'Holes through the top plate of the entry wall',range:'Centered in the plate. The three cables in one hole, or one hole each. Fire caulk in every hole',governs:'Code: three cables in one sealed hole are derated together: six wires at 80%, never above the 60 °C value, so 14/2 still carries the 15 A it needs',code:'CEC 334.80',start:'One hole for the three',brief:'One hole for the three',short:'One hole for the three, or one each, centered in the plate; fire caulk in every hole',who:'Electrician, within the limits'}
   ];
   const OWNER=[
-    {go:GO,what:'Pendant fixture',options:'(a) The lighting designer’s suggestion, not chosen: a milk-glass shade about 9″ wide on a rigid brass stem. (b) A semi-flush ceiling light at the same spot, the designer’s backup.',same:'The pendant box at 87″, its cable and its dimmer go in either way.'},
+    {go:GO,what:'Pendant fixture',options:'Over-the-sink hole (87″) remains a pendant light (fixture model open; shade bottom 68″ up). Two east ceiling holes get flush-mount fixtures (models open). Dimmer grouping open: (a) 2 flush mounts on Dimmer 2 with the sink pendant, or (b) 2 flush mounts on Dimmer 1 with the main ceiling light.',same:'All four ceiling boxes (main, 2 flush mounts, 1 sink pendant) and the 2-gang entry dimmer box go in either way.'},
     {go:GO,what:'Dimmer model',options:'Two plain wall dimmers; model not chosen yet. No hub, no remote, no pairing, no sensor.',same:'The 2-gang box and all three cables go in either way.'}
   ];
-  const fieldRest=()=>table(['Decision','Range and limits','What sets the limit','Start at','Who settles it'],FIELD.filter(f=>!f.box).map(f=>[f.what,f.range,f.governs,f.start,f.who]));
+  const gov=f=>(f.code?f.governs.replace('Code:','Code ('+f.code+'):'):f.governs)+(f.codeNote||'');
+  const fieldRest=()=>table(['Decision','Range and limits','What sets the limit','Start at','Who settles it'],FIELD.filter(f=>!f.box).map(f=>[f.what,f.range,gov(f),f.start,f.who]));
 
   /* ---------- Drawings ---------- */
   /* Run picture, a diagram: the attic above the ceiling line, the kitchen below. Solid: in a wall. Dashed: open attic. */
@@ -63,20 +64,22 @@
     b+=L(8,cy,712,cy,'floor');
     b+=T(704,26,'Attic','datum','end')+T(704,cy+20,'Kitchen','datum','end');
     /* panel and cable 1 */
-    b+=R(36,222,128,64,'cab')+M(100,246,['Dining Subpanel','breaker 8'],'label',undefined,16);
-    b+=P([[100,222],[100,84]],WALL)+num_(100,170,1);
-    b+=R(52,44,96,40,'shell')+M(100,60,['Attic light box'],'tag')+T(100,74,'above the panel','tiny');
+    b+=R(36,222,128,64,'cab')+M(100,246,['Subpanel','breaker 8'],'label',undefined,16);
+    b+=P([[100,222],[100,88]],WALL)+num_(100,170,1);
+    b+='<rect x="34" y="34" width="144" height="54" fill="#fdf5e2" stroke="#1d4945" stroke-width="1.8" stroke-dasharray="5 3"/>'+M(106,52,['Metal light box (size TBD)'],'tag')+T(106,68,'kitchen & apartment branch','tiny');
     /* cable 2: across and down */
-    b+=P([[148,64],[286,64]],ATTIC)+P([[286,64],[286,206]],WALL)+num_(218,64,2);
+    b+=P([[178,64],[286,64]],ATTIC)+P([[286,64],[286,206]],WALL)+num_(232,64,2);
     b+=R(240,206,150,56,'shell')+M(315,226,['Entry box','2 dimmers'],'label',undefined,16);
-    b+=T(315,280,'The split is here','tag');
-    /* cables 3 and 4: back up, one to each light */
-    b+=P([[330,206],[330,90]],WALL)+P([[330,90],[500,90],[500,cy]],ATTIC)+num_(420,90,3);
-    b+=P([[362,206],[362,50]],WALL)+P([[362,50],[640,50],[640,cy]],ATTIC)+num_(560,50,4);
-    b+=R(486,cy-6,28,12,'symbol')+'<path d="M478 '+(cy+8)+' L522 '+(cy+8)+' L514 '+(cy+26)+' L486 '+(cy+26)+' Z" fill="#fff" stroke="#15766a" stroke-width="2"/>';
-    b+=T(500,cy+46,'Main ceiling light','tag');
-    b+=R(626,cy-6,28,12,'symbol')+L(640,cy+6,640,cy+78,'arrow')+'<path d="M626 '+(cy+102)+' L654 '+(cy+102)+' L645 '+(cy+78)+' L635 '+(cy+78)+' Z" fill="#fff" stroke="#15766a" stroke-width="2"/>';
-    b+=T(640,cy+122,'Pendant over the sink','tag');
+    b+=T(315,280,'Kitchen dimmer split','tag');
+    /* cables 3 and 4 + attic jumpers to 2 flush-mount holes */
+    b+=P([[330,206],[330,90]],WALL)+P([[330,90],[454,90],[454,cy]],ATTIC)+num_(398,90,3);
+    b+=P([[362,206],[362,50]],WALL)+P([[362,50],[662,50],[662,cy]],ATTIC)+P([[540,50],[540,cy]],ATTIC)+P([[596,50],[596,cy]],ATTIC)+num_(488,50,4);
+    b+=R(440,cy-6,28,12,'symbol')+'<path d="M432 '+(cy+8)+' L476 '+(cy+8)+' L468 '+(cy+24)+' L440 '+(cy+24)+' Z" fill="#fff" stroke="#15766a" stroke-width="2"/>';
+    b+=T(454,cy+42,'Main light','tag');
+    for(const fx of [540,596])b+=R(fx-12,cy-5,24,10,'symbol')+'<rect x="'+(fx-14)+'" y="'+(cy+6)+'" width="28" height="10" rx="2" fill="#fff" stroke="#15766a" stroke-width="1.8"/>';
+    b+=T(568,cy+34,'2 flush mounts','tag')+T(568,cy+48,'(existing holes)','tiny');
+    b+=R(648,cy-6,28,12,'symbol')+L(662,cy+6,662,cy+78,'arrow')+'<path d="M648 '+(cy+102)+' L676 '+(cy+102)+' L667 '+(cy+78)+' L657 '+(cy+78)+' Z" fill="#fff" stroke="#15766a" stroke-width="2"/>';
+    b+=T(662,cy+122,'Sink pendant (87″)','tag');
     /* key */
     b+=P([[36,318],[80,318]],WALL)+T(88,322,'In a wall: pulled before the walls close','small','start');
     b+=P([[36,338],[80,338]],ATTIC)+T(88,342,'In the open attic','small','start');
@@ -102,7 +105,7 @@
     b+=L(X(W)-8,Y(26),X(W)-1,Y(20),'leader');
     /* the panel behind the fridge wall, the attic box above it and where it may move */
     b+='<rect x="'+(X(0)+1)+'" y="'+Y(27.5)+'" width="9" height="'+(14.5*k)+'" fill="#f3ceb3" stroke="#9f482b" stroke-width="1.4"/>';
-    b+=M(X(0)+16,Y(f.pc)-6,['Dining','Subpanel,','behind','this wall'],'small','start');
+    b+=M(X(0)+16,Y(f.pc)-6,['Subpanel,','behind','this wall'],'small','start');
     const zone=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#d9efe6" stroke="#15766a" stroke-width="1" stroke-dasharray="3 3"/>';
     /* the light box at the north end of the row of boxes above the panel (part 1): about 11″ north of the panel center */
     const ax=X(5),ay=Y(f.pc+11);
@@ -115,26 +118,28 @@
     b+=zone(px-5,Y(14),10,2*k);
     /* runs: cable 2 along the fridge wall; 3 and 4 on the diagonal, with the square path shown light */
     b+=P([[ax,ay-7],[ax,ey+8],[ex+2,ey+8]],ATTIC);
-    b+=P([[ex-3,ey+8],[mx+5,my-6]],ATTIC)+P([[ex-8,ey+9],[px+3,py-8]],ATTIC);
+    const f1x=X(17.75),f2x=X(53.75);
+    b+=P([[ex-3,ey+8],[mx+5,my-6]],ATTIC)+P([[ex-8,ey+9],[px+3,py-8]],ATTIC)+P([[px,py],[f2x,py],[f1x,py]],ATTIC);
     b+=num_(ax-16,Y(70),2)+num_((ex+mx)/2+12,(ey+my)/2-8,3)+num_((ex+px)/2-18,(ey+py)/2+34,4);
-    b+=R(ax-6,ay-6,12,12,'symbol')+R(ex-6,ey-6,12,12,'symbol');
-    b+='<circle cx="'+mx+'" cy="'+my+'" r="8" fill="#fff" stroke="#15766a" stroke-width="2.2"/><circle cx="'+px+'" cy="'+py+'" r="8" fill="#fff" stroke="#15766a" stroke-width="2.2"/>';
+    b+='<rect x="'+(ax-7)+'" y="'+(ay-7)+'" width="14" height="14" fill="#fdf5e2" stroke="#1d4945" stroke-width="1.8" stroke-dasharray="4 2"/>'+R(ex-6,ey-6,12,12,'symbol');
+    for(const [cx,cy0] of [[mx,my],[px,py],[f1x,py],[f2x,py]])b+='<circle cx="'+cx+'" cy="'+cy0+'" r="8" fill="#fff" stroke="#15766a" stroke-width="2.2"/>';
+    b+=T((f1x+f2x)/2,py-14,'2 flush-mount holes','tag');
     /* labels */
     b+=M(ex-14,ey-34,['Entry box, 2 dimmers',inch(f.sw.station_in)+' from the NE corner, '+inch(f.sw.aff_in)+' up'],'tag','end');
     b+=L(ex-10,ey-22,ex-3,ey-8,'leader');
-    b+=M(ax-22,ay+26,['Attic light box,','north of the panel'],'tag','end');
-    b+=L(ax-20,ay+18,ax-7,ay+5,'leader');
+    b+=M(X(0)+14,ay-34,['Metal light box','(size TBD): kitchen','& apartment branch'],'small','start');
+    b+=L(X(0)+12,ay-14,ax+7,ay-2,'leader');
     b+=M(mx-20,my+30,['Main ceiling light',inch(f.lm.east_west_x_in)+' from the','fridge wall, '+inch(f.lm.south_north_y_in),'from the south wall'],'tag','end');
     b+=L(mx-18,my+22,mx-7,my+7,'leader');
     /* pendant dimensions */
     const dy=Y(0)+26;
     b+=L(px,dy,X(0),dy,'dim')+L(px,dy-6,px,dy+6,'dim')+L(X(0),dy-6,X(0),dy+6,'dim');
-    b+=T((px+X(0))/2,dy+16,'Pendant: '+inch(f.sink)+' from the SE corner, on the sink center','tag');
+    b+=T((px+X(0))/2,dy+16,'3 south holes: 2 east flush mounts + sink pendant at '+inch(f.sink),'tag');
     b+=L(px-30,py,px-30,Y(0),'dim')+L(px-36,py,px-24,py,'dim')+L(px-36,Y(0),px-24,Y(0),'dim');
     b+=T(px-36,(py+Y(0))/2+4,inch(f.out)+' out','tag','end');
     b+=T((X(f.win.start_in)+X(f.win.end_in))/2+44,Y(0)+16,'Window','small')+T((X(f.door.start_in)+X(f.door.end_in))/2,Y(0)+16,'Rear door','small');
     b+=T(X(0)+8,Y(0)+16,'SE corner','datum','start');
-    b+=T(X(N)+4,Y(H)-54,'Entry wall (north)','datum','start')+D.vtxt(X(0)+96,Y(66),'Fridge wall (east)','datum')+D.vtxt(X(N)-14,Y(H-A/2),'West range wall','datum');
+    b+=T(X(N)+4,Y(H)-54,'Entry wall (north)','datum','start')+D.vtxt(X(0)+114,Y(96),'Fridge wall (east)','datum')+D.vtxt(X(N)-14,Y(H-A/2),'West range wall','datum');
     b+=T(40,oy+4,'N','label')+L(40,oy+12,40,oy+46,'arrow')+'<path d="M35 '+(oy+20)+' L40 '+(oy+11)+' L45 '+(oy+20)+'" class="arrow"/>';
     /* scale bar */
     const sx=30,sy=Y(0)+26;b+=L(sx,sy,sx+24*k,sy,'dim')+L(sx,sy-5,sx,sy+5,'dim')+L(sx+24*k,sy-5,sx+24*k,sy+5,'dim')+T(sx+12*k,sy+16,'24″','small');
@@ -155,12 +160,13 @@
     b+=R(X(f.win.start_in),Y(f.win.head_aff_in),(f.win.end_in-f.win.start_in)*k,(f.win.head_aff_in-f.win.sill_aff_in)*k,'opening');
     b+=R(X(f.door.start_in),Y(f.door.height_aff_in),(f.door.end_in-f.door.start_in)*k,f.door.height_aff_in*k,'opening');
     b+=R(X(0),Y(f.counter),108*k,f.counter*k,'cab')+'<rect x="'+X(72)+'" y="'+Y(f.counter)+'" width="'+(30*k)+'" height="'+(f.counter*k)+'" fill="none" stroke="#74928b"/>';
-    /* the pendant */
+    /* 2 east flush mounts + 1 sink pendant */
+    for(const fx of [17.75,53.75])b+='<rect x="'+(X(fx)-11)+'" y="'+Y(C)+'" width="22" height="7" rx="2" fill="#fff" stroke="#15766a" stroke-width="2"/>';
     const px=X(f.sink),sb=Y(f.shade),st=Y(f.shade+8);
     b+=R(px-7,Y(C),14,5,'symbol')+L(px,Y(C)+5,px,st,'arrow');
     b+='<path d="M'+(px-4.5*k)+' '+sb+' L'+(px+4.5*k)+' '+sb+' L'+(px+4)+' '+st+' L'+(px-4)+' '+st+' Z" fill="#fff" stroke="#15766a" stroke-width="2"/>';
     /* labels */
-    b+=M(X(SH/2),Y(C)+24,['Nothing hangs here'],'small');
+    b+=M(X(SH/2),Y(C)+22,['2 east holes: flush mounts only (no hanging pendant)'],'small');
     b+=M(X(CU/2),Y(91),['Corner','upper,','built'],'small');
     b+=M(X((CU+SH)/2),Y(89)+4,['Open shelves'],'small')+M(X((CU+SH)/2),Y(76)+4,['(planned)'],'small')+M(X((CU+SH)/2),Y(62)+4,['width not set'],'small');
     b+=T(X(111),Y(110),'Window','small','start')+L(X(110),Y(108),X(105),Y(101),'leader')+M(X((f.door.start_in+f.door.end_in)/2),Y(48),['Rear','door'],'small');
@@ -193,25 +199,25 @@
   function placement(d){
     const f=facts(d),sub=h=>'<span class="legend">'+inch(h+T_FLOOR)+' from the bare subfloor</span>';
     return table(['Box','Start at','Where it may move','Height','Faces','Why here'],[
-      ['Attic light box<br><span class="legend">4-11/16″ square metal, 2-1/8″ deep, blank cover; fill 29 of 42 cu in; bonded: the ground pigtail to its green screw</span>','At the north end of the box row above the Dining Subpanel','On the backer board with the conduit boxes (part 1)','Above the insulation; the top 1 1/2″ or more below the roof deck','Cover reachable from the attic','The owner: a junction box right at the top for the lights. Later lights join here'],
-      ['Entry dimmer box<br><span class="legend">deep 2-gang plastic, 24 cu in or more</span>',inch(f.sw.station_in)+' west of the NE corner, on the entry wall','4″ to 10″ from the corner, on the nearest stud, the plate clear of the corner trim','Center '+inch(f.sw.aff_in)+' above the floor<br>'+sub(f.sw.aff_in),'Upright','The first thing the right hand finds walking in from the hallway. No other spot works'],
-      ['Main ceiling light box<br><span class="legend">plastic, rated to hold the fixture</span>',inch(f.lm.east_west_x_in)+' west of the fridge wall, '+inch(f.lm.south_north_y_in)+' north of the south wall','6″ in any direction, on a joist side or on blocking','Ceiling','Down','The middle of the open floor between the counter fronts'],
-      ['Pendant box<br><span class="legend">plastic, rated to hold the fixture</span>',inch(f.sink)+' west of the SE corner, '+inch(f.out)+' out from the finished south wall','Stays on '+inch(f.sink)+'. 12″ to 14″ out. On blocking between joists if a joist is in the way','Ceiling','Down','The owner: one pendant centered on the sink, clear of the corner upper and the shelves']
+      ['Attic metal lighting junction box<br><span class="legend">metal box — size to be determined, blank cover, bonded to green ground screw</span>','North end of the box row above the Subpanel','On the backer board with the conduit boxes (part 1)','Above insulation; top 1 1/2″ or more below the roof deck','Cover reachable from the attic','Main metal junction box where the lights for both the kitchen and the entire apartment branch from on Circuit 8'],
+      ['Entry dimmer box<br><span class="legend">deep 2-gang plastic, 24 cu in or more</span>',inch(f.sw.station_in)+' west of the NE corner, on the entry wall','4″ to 10″ from the corner, on the nearest stud, the plate clear of the corner trim','Center '+inch(f.sw.aff_in)+' above the floor<br>'+sub(f.sw.aff_in),'Upright','The first thing the right hand finds walking in from the hallway'],
+      ['Main ceiling light box<br><span class="legend">fixture-rated ceiling box</span>',inch(f.lm.east_west_x_in)+' west of the fridge wall, '+inch(f.lm.south_north_y_in)+' north of the south wall','6″ in any direction, on a joist side or on blocking','Ceiling','Down','Middle of the open floor between the counter fronts'],
+      ['3 south-counter ceiling holes<br><span class="legend">3 fixture-rated boxes: 2 flush mounts + 1 sink pendant</span>','Existing 3 south holes (~17 3/4″, ~53 3/4″, and '+inch(f.sink)+' sink center), ~'+inch(f.out)+' out','Verify existing hole centers on site; '+inch(f.sink)+' sink pendant stays centered on sink, 12″ to 14″ out; fasten to joist or blocking','Ceiling','Down','Two east holes take flush-mount lights (clearing corner upper & shelves); over-the-sink hole at '+inch(f.sink)+' remains a pendant']
     ]);
   }
   function cableTable(d){
     const f=facts(d),ft=n=>n?n+' ft':'measure';
     return table(['Cable','From','To','Where it lies','Plan length'],[
-      ['1','Breaker 8, top of the Dining Subpanel','Attic light box','Straight up inside the panel’s own stud bay, through the top plate',ft(f.legs.panel_to_attic_box)],
-      ['2','Attic light box','Entry dimmer box','Across the attic above the fridge wall, then straight down the entry wall',ft(f.legs.attic_box_to_entry_dimmers)],
-      ['3','Entry dimmer box','Main ceiling light','Straight up the entry wall, then across the attic',ft(f.legs.dimmers_to_main_light)],
-      ['4','Entry dimmer box','Pendant over the sink','Straight up the entry wall, then across the attic',ft(f.legs.dimmers_to_pendant)]
-    ])+'<p class="legend">All four: white 14/2 on a 15 A AFCI breaker. Lengths are plan estimates square to the walls, with 12″ at each end; a diagonal is shorter. Measure before cutting.</p>';
+      ['1','Breaker 8, top of the Subpanel','Attic metal lighting junction box (size TBD)','Straight up inside the panel stud bay, through fire-caulked top plate',ft(f.legs.panel_to_attic_box)],
+      ['2','Attic metal lighting junction box','Entry 2-gang dimmer box','Across the attic above the fridge wall, then straight down the entry wall',ft(f.legs.attic_box_to_entry_dimmers)],
+      ['3','Entry 2-gang dimmer box (Dimmer 1)','Main ceiling light','Straight up the entry wall, then across the attic',ft(f.legs.dimmers_to_main_light)],
+      ['4 + 2 attic jumpers','Entry 2-gang dimmer box (Dimmer 2)','Sink pendant + 2 south flush-mount holes','Up entry wall, across attic, daisy-chained between the 3 south ceiling boxes (or chain flush mounts from Dimmer 1 per owner choice)',ft(f.legs.dimmers_to_pendant)+' + ~10 ft jumpers']
+    ])+'<p class="legend">All runs: white 14/2 on 15 A AFCI Breaker 8. Keeping the two flush-mount jumpers in the attic leaves only three 14/2 cables inside the 24 cu in 2-gang entry box. Measure before cutting.</p>';
   }
   const joinTable=()=>table(['Box','Which wires join'],[
-    ['Attic light box','Cable 1 to cable 2, 3 ports free for later.'],
-    ['Entry box','Cable 2 feeds both dimmers; dimmer 1 to cable 3 (main light), dimmer 2 to cable 4 (pendant).'],
-    ['Each light','Its own cable.']
+    ['Attic metal lighting junction box (size TBD)','Cable 1 feeds Cable 2 (kitchen) plus open lever-connector ports where the lights for the rest of the apartment branch off after Stage 1.'],
+    ['Entry 2-gang dimmer box','Cable 2 feeds both plain dimmers; Dimmer 1 feeds Cable 3, Dimmer 2 feeds Cable 4 (only 3 cables in this box).'],
+    ['Main light & 3 south ceiling holes','2 east holes take flush mounts and the 87″ sink hole remains a pendant, linked in the attic per owner dimmer grouping.']
   ]);
   const ATTIC_RULES=[
     'Find the joists from the attic first: which way they run and where they fall. Never cut or notch a joist for a light or a cable.',
@@ -228,30 +234,30 @@
     'Two plain dimmers, one for the main light and one for the pendant. No hub, no remote, no pairing, no sensor.'
   ];
   const pendantLimits=d=>{const f=facts(d);return [
-    'One pendant, on the sink center: '+inch(f.sink)+' west of the SE corner, '+inch(f.out)+' out from the finished south wall.',
+    'Three existing ceiling holes along the south counter run (~'+inch(f.out)+' out): the over-the-sink hole ('+inch(f.sink)+' west of the SE corner) remains a pendant light, while the two east holes are used for flush-mount lights.',
     'Shade bottom '+inch(f.shade)+' above the finished floor: '+inch(f.shade-f.counter)+' above the counter, '+inch(f.ceil-f.shade)+' down from the '+inch(f.ceil)+' ceiling. The fixture must reach that drop.',
-    'Nothing hangs between the SE corner and the window: the corner upper is built and open shelves are planned right next to it.',
+    'No hanging fixture between the SE corner and the window: using flush-mount lights in the two east holes keeps full clearance above the built corner upper and planned open shelves.',
     'The shade stays clear of the shelf ends and the window trim, and behind the counter edge.',
     'The ceiling box carries the fixture’s weight from the framing, never from the ceiling finish.'
   ];};
 
   /* ---------- Builder Plan ---------- */
   function builderLights(d,l){
-    const s1=page(d,l,'go5-run','Part '+GO+' · Kitchen lights: the run','Circuit 8, done as its own pass after the outlet and appliance circuits. 15 A, white 14/2, AFCI breaker; the lights need no GFCI. This is where the attic light box comes in.',
+    const s1=page(d,l,'go5-run','Part '+GO+': Kitchen Lights — Circuit Run','Circuit 8, done as its own pass after the outlet and appliance circuits. 15 A, white 14/2, AFCI breaker; the lights need no GFCI. This is where the attic light box comes in.',
       fig(runPicture(),'Run picture of circuit 8, a diagram, not to scale. One cable up, one across and down, the split at the entry box, two back up.')+
       quote('one line goes up to the attic junction box … then it runs horizontally to the attic before going down to the 2 gang box switch location, here they’re split into two. hence one line runs down to the 2 gang box, 2 go back up to the attic and reach its respective light')+
       '<h2>Cables in this part</h2>'+cableTable(d)+
       '<h2>Which wires join where</h2>'+joinTable()+
-      '<p class="legend">The split is planned at the entry box because both dimmers are there. The attic light box is the place to join the other rooms’ lights to circuit 8 later, which is why it gets the largest lever connectors.</p>');
-    const s2=page(d,l,'go5-boxes','Part '+GO+' · Kitchen lights: the attic view and the four boxes','Seen from above. Each box has a start point and a range; the exact spot between the joists is set on site.',
-      fig(atticPlan(d),'Kitchen from above, north up, equal horizontal and vertical scale. Squares: the attic light box and the entry box. Circles: the two lights. Light green: where each box may move. Dashed green: attic runs, drawn on the diagonal; a run square to the walls is the other way. Joists are not drawn: find them from the attic.')+
+      '<p class="legend">The metal attic lighting junction box (box size to be determined) is the main hub where the lights for both the kitchen and the entire apartment (all other rooms except the bathroom and laundry closet) branch from on Circuit 8.</p>');
+    const s2=page(d,l,'go5-boxes','Part '+GO+': Kitchen Lights — Ceiling & Attic Boxes','Seen from above. Each box has a start point and a range; the exact spot between the joists is set on site.',
+      fig(atticPlan(d),'Kitchen from above, north up, equal horizontal and vertical scale. Squares: the attic light box and the entry box. Circles: the four ceiling lights (main, 2 flush mounts, sink pendant). Light green: where each box may move. Dashed green: attic runs, drawn on the diagonal; a run square to the walls is the other way. Joists are not drawn: find them from the attic.')+
       '<h2>Box placement</h2>'+placement(d));
-    const s3=page(d,l,'go5-pendant','Part '+GO+' · Kitchen lights: the switch, the pendant, open choices','Why the switch is at the entry, what the pendant must clear, and what the owner has not chosen yet.',
+    const s3=page(d,l,'go5-pendant','Part '+GO+': Kitchen Lights — Flush Mounts & Sink Pendant','Why the switch is at the entry, what the pendant must clear, and what the owner has not chosen yet.',
       fig(pendantElevation(d),'South wall from inside the kitchen, SE corner on the left, equal horizontal and vertical scale. Hatched: nothing hangs here.','fig-mid')+'<div class="two even"><div><h2>The switch, and why</h2>'+ul(WHY_ENTRY)+
       quote('3 way switches are not … easy when there’s no good place to put the switch')+'</div><div><h2>The pendant</h2>'+ul(pendantLimits(d))+quote('consider where it lands so that it doesn’t block the uppers or planned shelving')+'</div></div>'+
       '<h2>Owner choices, open</h2>'+table(['Owner choice, open','The options','Built now either way'],OWNER.map(o=>[o.what,o.options,o.same]))+
       '<p class="legend">Limits for the fixture: the pendant list above. Limits for the dimmers: plain single-location LED wall dimmers, rated for the lamps they run when two sit side by side in one box.</p>');
-    const s4=page(d,l,'go5-attic','Part '+GO+' · Kitchen lights: attic holes, fire caulk and the check','How the attic runs are drilled and sealed, what is settled on site, and what to bring.',
+    const s4=page(d,l,'go5-attic','Part '+GO+': Kitchen Lights — Joist Holes & Check','How the attic runs are drilled and sealed, what is settled on site, and what to bring.',
       fig(joistHole(),'Where the hole goes in each joist. A diagram, not to scale.')+
       '<div class="two even"><div><h2>In the attic</h2>'+ul(ATTIC_RULES)+'</div><div><h2>Top plates and fire caulk</h2>'+ul([
         'Cable 1 has its own hole in the top plate above the panel.',
@@ -260,7 +266,7 @@
         'In the entry wall the three cables run only straight up and down, in the stud bay of the box.'
       ])+'</div></div>'+
       '<h2>Field decisions in this part</h2>'+fieldRest()+
-      '<div class="two even"><div><h2>Equipment & Supplies for part '+GO+'</h2><p>Right-angle drill and 3/4″ bit, chalk line, laser, tape, headlamp; white 14/2, about '+(facts(d).r.cut_length_ft||66)+' ft by the plan estimate; one 4-11/16″ square metal box, 2-1/8″ deep, with a blank cover; one deep 2-gang plastic new-work box; two plastic ceiling boxes rated to hold a fixture; 2× blocking; 5-port, 3-port and 2-port lever connectors (Wago 221); snap-in connectors, insulated staples, fire caulk, labels; 1×2 strips if any cable lies on the joist tops near the hatch; a 15 A AFCI breaker; eye protection.</p></div><div><h2>Check before part '+NEXT+'</h2>'+ul([
+      '<div class="two even"><div><h2>Equipment & Supplies for part '+GO+'</h2><p>Compact impact driver (or right-angle drill) and 3/4″ stubby auger bit (1/4″ hex), chalk line, laser, tape, headlamp; white 14/2, about '+(facts(d).r.cut_length_ft||66)+' ft by the plan estimate; one metal attic lighting junction box with blank cover and ground screw (box size to be determined); one deep 2-gang plastic new-work box; four fixture-rated ceiling boxes (main light, two flush mounts, one sink pendant); 2× blocking; 5-port, 3-port and 2-port lever connectors (Wago 221); snap-in connectors, insulated staples, fire caulk, labels; 1×2 strips if any cable lies on the joist tops near the hatch; a 15 A AFCI breaker; eye protection.</p></div><div><h2>Check before part '+NEXT+'</h2>'+ul([
         'Four white 14/2 cables, each labeled at both ends: 1 panel, 2 entry feed, 3 main light, 4 pendant.',
         'The attic light box at the north end of the box row above the panel, cover reachable, nothing joined in it but cables 1 and 2.',
         'Entry box inside its range, center 48″ up; three cables in it, running straight up.',
@@ -277,10 +283,10 @@
       fig(runPicture(),'Follow the numbers: 1 up, 2 across and down, 3 and 4 back up. Solid lines are inside a wall; dashed lines lie in the open attic.')+
       quote('one line goes up to the attic junction box … then it runs horizontally to the attic before going down to the 2 gang box switch location, here they’re split into two. hence one line runs down to the 2 gang box, 2 go back up to the attic and reach its respective light')+
       '<div class="two even"><div><h2>The parts</h2>'+ul([
-        '<strong>Attic light box</strong>: new in this part. A junction box in the attic directly above the Dining Subpanel.',
+        '<strong>Attic metal lighting junction box (size to be determined)</strong>: the metal junction box above the Subpanel where the lights for both the kitchen and the entire apartment branch from.',
         '<strong>Entry box</strong>: a 2-gang box on the entry wall with two dimmers. The circuit splits here.',
         '<strong>Main ceiling light</strong>, in the middle of the open floor.',
-        '<strong>One pendant</strong>, centered on the sink.',
+        '<strong>Three south-counter ceiling holes</strong>: two east holes used for <strong>flush-mount lights</strong>, and the over-the-sink hole (87″) remaining a <strong>pendant light</strong>.',
         'The range is lit by the hood’s own light.'
       ])+'<h2>The circuit</h2><p>Circuit 8: 15 A, white 14/2, on an AFCI breaker. The lights need no GFCI.</p></div><div><h2>Why the switch is at the entry</h2>'+ul(WHY_ENTRY)+
       quote('3 way switches are not … easy when there’s no good place to put the switch')+'</div></div>',true);
@@ -288,10 +294,10 @@
       fig(atticPlan(d),'The kitchen from above, north up. Start each box at its mark and move it only inside the light green area. Joists are not drawn: find them from the attic.')+
       '<div class="two even"><div><h2>From the kitchen</h2>'+ul([
         '<strong>Entry box</strong>, upright, 2-gang. Start '+inch(f.sw.station_in)+' west of the NE corner, center '+inch(f.sw.aff_in)+' up ('+inch(f.sw.aff_in+T_FLOOR)+' from the bare subfloor).<br>Along the wall: 4″ to 10″ from the corner, on the nearest stud, the plate clear of the corner trim.',
-        '<strong>Pendant</strong>: mark the ceiling '+inch(f.sink)+' west of the SE corner and '+inch(f.out)+' out from the finished south wall.<br>'+inch(f.sink)+' does not move. Out from the wall: 12″ to 14″.',
+        '<strong>Three south-counter ceiling holes</strong>: verify the 3 existing holes along the south counter (~'+inch(f.out)+' out). The <strong>two east holes take flush-mount lights</strong>; the <strong>over-the-sink hole at '+inch(f.sink)+' remains a pendant light</strong> (12″ to 14″ out; '+inch(f.sink)+' does not move).',
         '<strong>Main light</strong>: mark the ceiling '+inch(f.lm.east_west_x_in)+' west of the fridge wall and '+inch(f.lm.south_north_y_in)+' north of the south wall.<br>It may move 6″ in any direction to land beside a joist.'
       ])+'</div><div><h2>From the attic</h2>'+ul([
-        '<strong>Attic light box</strong>: directly above the Dining Subpanel, on a joist side or on blocking, above the insulation, its top 1 1/2″ or more below the roof deck. It may move 12″ either way along the fridge wall. Keep the cover where a person can reach it.',
+        '<strong>Attic metal lighting junction box (size to be determined)</strong>: at the north end of the board above the Subpanel, above insulation, top 1 1/2″ or more below the roof deck, cover reachable. Lights for the kitchen and the entire apartment branch here.',
         'Set each <strong>ceiling box</strong> on a joist side, or on blocking between two joists when the mark falls between them. The pendant box holds a hanging fixture: fasten it to wood.',
         'Never cut or notch a joist. No screw goes into the roof deck.'
       ])+'</div></div>',true);
@@ -301,7 +307,7 @@
         '<strong>Cable 1</strong>: from the top of the panel straight up through the top plate, in its own hole, into the attic light box. About '+f.legs.panel_to_attic_box+' ft.',
         '<strong>Cable 2</strong>: from the attic light box across the attic above the fridge wall, then straight down the entry wall into the entry box. About '+f.legs.attic_box_to_entry_dimmers+' ft.',
         '<strong>Cable 3</strong>: from the entry box straight up, then across the attic to the main light. About '+f.legs.dimmers_to_main_light+' ft.',
-        '<strong>Cable 4</strong>: from the entry box straight up, then across the attic to the pendant. About '+f.legs.dimmers_to_pendant+' ft.'
+        '<strong>Cable 4 + 2 attic jumpers</strong>: from the entry box up and across the attic to the sink pendant and the two south flush-mount holes (about '+f.legs.dimmers_to_pendant+' ft plus ~10 ft for the two jumpers).'
       ])+'<p class="legend">Lengths are plan estimates. Measure your own path before cutting.</p><h2>Label</h2><p>Both ends of every cable, as you pull it: 1 panel, 2 entry feed, 3 main light, 4 pendant. Cables 3 and 4 look the same in the entry box.</p></div></div>'+
       '<h2>Which wires join where</h2>'+joinTable()+
       '<div class="two even"><div><h2>Seal</h2>'+ul([
@@ -319,7 +325,7 @@
         'Pendant box on 87″, fastened to wood.',
         'Joist holes in the middle; fire caulk in every top plate hole.'
       ])+'</div></div>'+
-      '<p class="legend"><strong>Bring</strong>: right-angle drill and 3/4″ bit, chalk line, tape, headlamp, white 14/2, one 4-11/16″ square metal box, 2-1/8″ deep, with a blank cover, one deep 2-gang plastic new-work box, two plastic ceiling boxes rated to hold a fixture, 2× blocking, lever connectors (Wago 221; 5-port for the attic light box), snap-in connectors, staples, fire caulk, labels, eye protection.</p>',true);
+      '<p class="legend"><strong>Bring</strong>: compact impact driver (or right-angle drill) and 3/4″ stubby auger bit (1/4″ hex), chalk line, tape, headlamp, white 14/2, one metal attic lighting junction box with blank cover and ground screw (box size to be determined), one deep 2-gang plastic new-work box, four fixture-rated ceiling boxes (main light, two flush mounts, one sink pendant), 2× blocking, lever connectors (Wago 221; 5-port for the attic light box), snap-in connectors, staples, fire caulk, labels, eye protection.</p>',true);
     return s1+s2+s3+s4;
   }
 

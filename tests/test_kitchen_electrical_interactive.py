@@ -237,15 +237,15 @@ class InteractivePlanBrowserTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("Code: no box more than 20″ above the counter.", res["status"])
         self.assertIn("Code: no box more than 20″ above the counter.", res["check"])
 
-    async def test_corner_stop_card_and_owner_choice_stay_unselected_until_tapped(self):
+    async def test_south_has_no_corner_drill_gate_and_owner_choice_stays_unselected(self):
         await self.open("south")
-        await self.page.click('[data-wtab="3.2"]')
-        await self.page.click('[data-choice="corner"][data-val="no"]')
-        hold = await self.page.evaluate("() => (document.querySelector('.ke-hold') || {}).textContent || ''")
-        self.assertIn("Stop and tell the owner", hold)
-        await self.page.click('[data-wtab="3.3"]')
+        corner_ctl = await self.page.evaluate("() => document.querySelectorAll('[data-choice=\"corner\"]').length")
+        self.assertEqual(corner_ctl, 0)
         pressed = await self.page.evaluate("() => document.querySelectorAll('.ke-owner-opt[aria-pressed=\"true\"]').length")
         self.assertEqual(pressed, 0)
+        await self.page.click('[data-wtab="3.2"]')
+        row_slider = await self.page.evaluate("() => document.querySelectorAll('[data-slider=\"row\"]').length")
+        self.assertEqual(row_slider, 1)
 
     async def test_screen_text_has_no_ids_jargon_or_how_to(self):
         failures = []

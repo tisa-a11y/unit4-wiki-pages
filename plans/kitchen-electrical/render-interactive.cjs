@@ -33,7 +33,7 @@ function parse(body) {
   });
   let current = null;
   const open = h => { current = {h, list: [], text: []}; sec.blocks.push(current); return current; };
-  const re = /<h1>([\s\S]*?)<\/h1>|<p class="intro">([\s\S]*?)<\/p>|<h2>([\s\S]*?)<\/h2>|<(ul|ol)[^>]*>([\s\S]*?)<\/\4>|<p class="owner-words">[\s\S]*?<\/p>|<p[^>]*>([\s\S]*?)<\/p>|<table>([\s\S]*?)<\/table>/g;
+  const re = /<h1>([\s\S]*?)<\/h1>|<p class="intro">([\s\S]*?)<\/p>|<h2>([\s\S]*?)<\/h2>|<(ul|ol)[^>]*>([\s\S]*?)<\/\4>|<p class="owner-words">[\s\S]*?<\/p>|<p[^>]*>([\s\S]*?)<\/p>|<table\b[^>]*>([\s\S]*?)<\/table>/g;
   for (const m of b.matchAll(re)) {
     if (m[1] !== undefined) sec.h1 = text(m[1]);
     else if (m[2] !== undefined) sec.intro = text(m[2]);
@@ -54,7 +54,7 @@ function edition(file) {
   const out = {};
   for (const [id, body] of Object.entries(raw)) out[id] = parse(body);
   const panel = raw['g-go1-panel'] || '';
-  out.spaces = figureTexts(panel, 'small').slice(0, 20);
+  out.spaces = figureTexts(panel, '(?:lab-b|ctx)').slice(0, 20);
   return out;
 }
 

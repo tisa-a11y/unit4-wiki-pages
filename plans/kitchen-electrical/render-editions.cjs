@@ -26,7 +26,8 @@ const GL=require('./go-lights.js');
 /* The Guided Plan: crew task cards, one numbered action per drawing, in guided.js with its own guided.css. */
 const GV=require('./guided.js');
 B.resetSheets();emit('builder','en',G.builderGo0(data,'en')+G.builderPanel(data,'en')+G.builderFridge(data,'en')+G.builderSouth(data,'en')+G.builderWest(data,'en')+GL.builderLights(data,'en')+G.builderBeforeClose(data,'en')+G.builderDevices(data,'en')+G.builderReference(data,'en'));
-for(const l of ['en','es'])emit('diy',l,GV.guided(data,l),l==='es'?guidedCss+GV.ES_PRINT_CSS:guidedCss);
+const diyLangs=(process.env.KE_LANGS||(process.argv.includes('--all-langs')?'en,es':'en')).split(',');
+for(const l of diyLangs)emit('diy',l,GV.guided(data,l),l==='es'?guidedCss+GV.ES_PRINT_CSS:guidedCss);
 
 // Embed only fields required by the drawings. Project status records and raw metadata stay out of the fallback.
 const pick=(v,keys)=>Object.fromEntries(keys.filter(k=>k in v).map(k=>[k,v[k]]));

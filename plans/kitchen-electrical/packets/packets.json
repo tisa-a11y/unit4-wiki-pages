@@ -18,8 +18,8 @@
       "es": "plans/kitchen-electrical/builder-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 24,
-        "es": 24
+        "en": 23,
+        "es": 23
       }
     },
     "diy": {
@@ -29,8 +29,8 @@
       "es": "plans/kitchen-electrical/diy-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 32,
-        "es": 32
+        "en": 24,
+        "es": 24
       }
     }
   },
@@ -39,26 +39,26 @@
     {
       "key": "K-0",
       "source": "builder",
-      "titleEn": "Part 0 · Start",
-      "titleEs": "Parte 0 · Inicio",
-      "noteEn": "For the electrician.",
-      "noteEs": "Para el electricista.",
+      "titleEn": "Part 0: Before You Start",
+      "titleEs": "Parte 0: Antes de empezar",
+      "noteEn": "Builder Plan · Part 0: Before You Start.",
+      "noteEs": "Plan de obra · Parte 0: Antes de empezar.",
       "sheets": [
         "go0-start",
         "go0-corner"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 2,
+        "es": 2
       }
     },
     {
       "key": "K-1",
       "source": "builder",
-      "titleEn": "Part 1 · Dining Subpanel",
-      "titleEs": "Parte 1 · Subtablero del comedor",
-      "noteEn": "For the electrician.",
-      "noteEs": "Para el electricista.",
+      "titleEn": "Part 1: Subpanel (Electrician Only)",
+      "titleEs": "Parte 1: Subtablero (Solo electricista)",
+      "noteEn": "Electrician only — crew skips Part 1.",
+      "noteEs": "Solo electricista — la cuadrilla salta la Parte 1.",
       "sheets": [
         "go1-layout",
         "go1-split",
@@ -66,20 +66,37 @@
         "go1-check"
       ],
       "pages": {
-        "en": 5,
-        "es": 5
+        "en": 4,
+        "es": 4
       }
     },
     {
       "key": "K-2",
       "source": "builder",
-      "titleEn": "Part 2 · Fridge wall",
-      "titleEs": "Parte 2 · Muro del refrigerador",
-      "noteEn": "For the electrician.",
-      "noteEs": "Para el electricista.",
+      "titleEn": "Part 2: Fridge Wall",
+      "titleEs": "Parte 2: Muro del refri",
+      "noteEn": "Builder Plan · Part 2: Fridge Wall.",
+      "noteEs": "Plan de obra · Parte 2: Muro del refri.",
       "sheets": [
         "go2-boxes",
         "go2-runs"
+      ],
+      "pages": {
+        "en": 2,
+        "es": 2
+      }
+    },
+    {
+      "key": "K-3",
+      "source": "builder",
+      "titleEn": "Part 3: Sink Wall",
+      "titleEs": "Parte 3: Muro de la tarja",
+      "noteEn": "Builder Plan · Part 3: Sink Wall.",
+      "noteEs": "Plan de obra · Parte 3: Muro de la tarja.",
+      "sheets": [
+        "go3-boxes",
+        "go3-zones",
+        "go3-cables"
       ],
       "pages": {
         "en": 3,
@@ -87,30 +104,12 @@
       }
     },
     {
-      "key": "K-3",
-      "source": "builder",
-      "titleEn": "Part 3 · South wall (sink)",
-      "titleEs": "Parte 3 · Muro sur (tarja)",
-      "noteEn": "For the electrician.",
-      "noteEs": "Para el electricista.",
-      "sheets": [
-        "go3-boxes",
-        "go3-corner",
-        "go3-zones",
-        "go3-cables"
-      ],
-      "pages": {
-        "en": 5,
-        "es": 5
-      }
-    },
-    {
       "key": "K-4",
       "source": "builder",
-      "titleEn": "Part 4 · West range wall",
-      "titleEs": "Parte 4 · Muro oeste de la estufa",
-      "noteEn": "For the electrician.",
-      "noteEs": "Para el electricista.",
+      "titleEn": "Part 4: Range Wall",
+      "titleEs": "Parte 4: Muro de la estufa",
+      "noteEn": "Builder Plan · Part 4: Range Wall.",
+      "noteEs": "Plan de obra · Parte 4: Muro de la estufa.",
       "sheets": [
         "go4-boxes",
         "go4-bundle",
@@ -118,17 +117,17 @@
         "go4-check"
       ],
       "pages": {
-        "en": 5,
-        "es": 5
+        "en": 4,
+        "es": 4
       }
     },
     {
       "key": "K-5",
       "source": "builder",
-      "titleEn": "Part 5 · Kitchen lights",
-      "titleEs": "Parte 5 · Luces de cocina",
-      "noteEn": "For the electrician.",
-      "noteEs": "Para el electricista.",
+      "titleEn": "Part 5: Kitchen Lights",
+      "titleEs": "Parte 5: Luces de cocina",
+      "noteEn": "Builder Plan · Part 5: Kitchen Lights.",
+      "noteEs": "Plan de obra · Parte 5: Luces de cocina.",
       "sheets": [
         "go5-run",
         "go5-boxes",
@@ -136,117 +135,116 @@
         "go5-attic"
       ],
       "pages": {
-        "en": 5,
-        "es": 5
-      }
-    },
-    {
-      "key": "K-6",
-      "source": "builder",
-      "titleEn": "Part 6 · Before the walls close",
-      "titleEs": "Parte 6 · Antes de cerrar los muros",
-      "noteEn": "For the electrician.",
-      "noteEs": "Para el electricista.",
-      "sheets": [
-        "go6-check"
-      ],
-      "pages": {
-        "en": 2,
-        "es": 2
-      }
-    },
-    {
-      "key": "K-7",
-      "source": "builder",
-      "titleEn": "Part 7 · Devices after close-in",
-      "titleEs": "Parte 7 · Dispositivos después de cerrar",
-      "noteEn": "For the electrician.",
-      "noteEs": "Para el electricista.",
-      "sheets": [
-        "go7-devices"
-      ],
-      "pages": {
-        "en": 2,
-        "es": 2
-      }
-    },
-    {
-      "key": "K-8",
-      "source": "builder",
-      "titleEn": "Part 8 · Decisions, models and takeoff",
-      "titleEs": "Parte 8 · Decisiones, modelos y cantidades",
-      "noteEn": "For the electrician.",
-      "noteEs": "Para el electricista.",
-      "sheets": [
-        "go8-decisions",
-        "go8-takeoff"
-      ],
-      "pages": {
-        "en": 3,
-        "es": 3
-      }
-    },
-    {
-      "key": "G-0",
-      "source": "diy",
-      "titleEn": "Part 0 · Start",
-      "titleEs": "Parte 0 · Inicio",
-      "noteEn": "To follow on site.",
-      "noteEs": "Para seguir en obra.",
-      "sheets": [
-        "g-go0-start",
-        "g-go0-floor"
-      ],
-      "pages": {
-        "en": 3,
-        "es": 3
-      }
-    },
-    {
-      "key": "G-1",
-      "source": "diy",
-      "titleEn": "Part 1 · Dining Subpanel",
-      "titleEs": "Parte 1 · Subtablero del comedor",
-      "noteEn": "To follow on site.",
-      "noteEs": "Para seguir en obra.",
-      "sheets": [
-        "g-go1-panel",
-        "g-go1-split",
-        "g-go1-stage2",
-        "g-go1-check"
-      ],
-      "pages": {
-        "en": 5,
-        "es": 5
-      }
-    },
-    {
-      "key": "G-2",
-      "source": "diy",
-      "titleEn": "Part 2 · Fridge wall",
-      "titleEs": "Parte 2 · Muro del refrigerador",
-      "noteEn": "To follow on site.",
-      "noteEs": "Para seguir en obra.",
-      "sheets": [
-        "g-go2-boxes",
-        "g-go2-holes",
-        "g-go2-check"
-      ],
-      "pages": {
         "en": 4,
         "es": 4
       }
     },
     {
+      "key": "K-6",
+      "source": "builder",
+      "titleEn": "Part 6: Before Closing Walls",
+      "titleEs": "Parte 6: Antes de cerrar muros",
+      "noteEn": "Builder Plan · Part 6: Before Closing Walls.",
+      "noteEs": "Plan de obra · Parte 6: Antes de cerrar muros.",
+      "sheets": [
+        "go6-check"
+      ],
+      "pages": {
+        "en": 1,
+        "es": 1
+      }
+    },
+    {
+      "key": "K-7",
+      "source": "builder",
+      "titleEn": "Part 7: Outlets, Switches & Lights",
+      "titleEs": "Parte 7: Contactos, apagadores y luces",
+      "noteEn": "Builder Plan · Part 7: Outlets, Switches & Lights.",
+      "noteEs": "Plan de obra · Parte 7: Contactos, apagadores y luces.",
+      "sheets": [
+        "go7-devices"
+      ],
+      "pages": {
+        "en": 1,
+        "es": 1
+      }
+    },
+    {
+      "key": "K-8",
+      "source": "builder",
+      "titleEn": "Part 8: Decisions, Models & Takeoff",
+      "titleEs": "Parte 8: Decisiones, modelos y cantidades",
+      "noteEn": "Builder Plan · Part 8: Decisions, Models & Takeoff.",
+      "noteEs": "Plan de obra · Parte 8: Decisiones, modelos y cantidades.",
+      "sheets": [
+        "go8-decisions",
+        "go8-takeoff"
+      ],
+      "pages": {
+        "en": 2,
+        "es": 2
+      }
+    },
+    {
+      "key": "G-0",
+      "source": "diy",
+      "titleEn": "Part 0: Before You Start",
+      "titleEs": "Parte 0: Antes de empezar",
+      "noteEn": "Guided Plan · Part 0: Before You Start.",
+      "noteEs": "Plan guiado · Parte 0: Antes de empezar.",
+      "sheets": [
+        "g-go0-start",
+        "g-go0-floor"
+      ],
+      "pages": {
+        "en": 2,
+        "es": 2
+      }
+    },
+    {
+      "key": "G-1",
+      "source": "diy",
+      "titleEn": "Part 1: Subpanel (Electrician Only)",
+      "titleEs": "Parte 1: Subtablero (Solo electricista)",
+      "noteEn": "Electrician only — crew skips Part 1.",
+      "noteEs": "Solo electricista — la cuadrilla salta la Parte 1.",
+      "sheets": [
+        "g-go1-panel",
+        "g-go1-split",
+        "g-go1-stage2"
+      ],
+      "pages": {
+        "en": 3,
+        "es": 3
+      }
+    },
+    {
+      "key": "G-2",
+      "source": "diy",
+      "titleEn": "Part 2: Fridge Wall",
+      "titleEs": "Parte 2: Muro del refri",
+      "noteEn": "Guided Plan · Part 2: Fridge Wall.",
+      "noteEs": "Plan guiado · Parte 2: Muro del refri.",
+      "sheets": [
+        "g-go2-boxes",
+        "g-go2-holes"
+      ],
+      "pages": {
+        "en": 2,
+        "es": 2
+      }
+    },
+    {
       "key": "G-3",
       "source": "diy",
-      "titleEn": "Part 3 · South wall (sink)",
-      "titleEs": "Parte 3 · Muro sur (tarja)",
-      "noteEn": "To follow on site.",
-      "noteEs": "Para seguir en obra.",
+      "titleEn": "Part 3: Sink Wall",
+      "titleEs": "Parte 3: Muro de la tarja",
+      "noteEn": "Guided Plan · Part 3: Sink Wall.",
+      "noteEs": "Plan guiado · Parte 3: Muro de la tarja.",
       "sheets": [
         "g-go3-plan",
         "g-go3-boxes",
+        "g-go3-tools",
         "g-go3-pull"
       ],
       "pages": {
@@ -257,51 +255,32 @@
     {
       "key": "G-4",
       "source": "diy",
-      "titleEn": "Part 4 · West range wall",
-      "titleEs": "Parte 4 · Muro oeste de la estufa",
-      "noteEn": "To follow on site.",
-      "noteEs": "Para seguir en obra.",
+      "titleEn": "Part 4: Range Wall",
+      "titleEs": "Parte 4: Muro de la estufa",
+      "noteEn": "Guided Plan · Part 4: Range Wall.",
+      "noteEs": "Plan guiado · Parte 4: Muro de la estufa.",
       "sheets": [
         "g-go4-plan",
+        "g-go4-counter",
         "g-go4-boxes",
-        "g-go4-attic",
-        "g-go4-runs",
-        "g-go4-check"
+        "g-go4-runs"
       ],
       "pages": {
-        "en": 6,
-        "es": 6
+        "en": 4,
+        "es": 4
       }
     },
     {
       "key": "G-5",
       "source": "diy",
-      "titleEn": "Part 5 · Kitchen lights",
-      "titleEs": "Parte 5 · Luces de cocina",
-      "noteEn": "To follow on site.",
-      "noteEs": "Para seguir en obra.",
+      "titleEn": "Part 5: Kitchen Lights",
+      "titleEs": "Parte 5: Luces de cocina",
+      "noteEn": "Guided Plan · Part 5: Kitchen Lights.",
+      "noteEs": "Plan guiado · Parte 5: Luces de cocina.",
       "sheets": [
         "g-go5-run",
         "g-go5-boxes",
-        "g-go5-ceiling",
-        "g-go5-pull",
-        "g-go5-check"
-      ],
-      "pages": {
-        "en": 6,
-        "es": 6
-      }
-    },
-    {
-      "key": "G-6",
-      "source": "diy",
-      "titleEn": "Part 6 · Before the walls close",
-      "titleEs": "Parte 6 · Antes de cerrar los muros",
-      "noteEn": "To follow on site.",
-      "noteEs": "Para seguir en obra.",
-      "sheets": [
-        "g-go6-check",
-        "g-go6-photos"
+        "g-go5-pull"
       ],
       "pages": {
         "en": 3,
@@ -309,44 +288,60 @@
       }
     },
     {
+      "key": "G-6",
+      "source": "diy",
+      "titleEn": "Part 6: Before Closing Walls",
+      "titleEs": "Parte 6: Antes de cerrar muros",
+      "noteEn": "Guided Plan · Part 6: Before Closing Walls.",
+      "noteEs": "Plan guiado · Parte 6: Antes de cerrar muros.",
+      "sheets": [
+        "g-go6-check"
+      ],
+      "pages": {
+        "en": 1,
+        "es": 1
+      }
+    },
+    {
       "key": "G-7",
       "source": "diy",
-      "titleEn": "Part 7 · Devices after close-in",
-      "titleEs": "Parte 7 · Dispositivos después de cerrar",
-      "noteEn": "To follow on site.",
-      "noteEs": "Para seguir en obra.",
+      "titleEn": "Part 7: Outlets, Switches & Lights",
+      "titleEs": "Parte 7: Contactos, apagadores y luces",
+      "noteEn": "Guided Plan · Part 7: Outlets, Switches & Lights.",
+      "noteEs": "Plan guiado · Parte 7: Contactos, apagadores y luces.",
       "sheets": [
         "g-go7-devices",
         "g-go7-outlets",
-        "g-go7-lights",
-        "g-go7-test"
+        "g-go7-lights"
       ],
       "pages": {
-        "en": 5,
-        "es": 5
+        "en": 3,
+        "es": 3
       }
     },
     {
       "key": "G-8",
       "source": "diy",
-      "titleEn": "Part 8 · Decisions, models and takeoff",
-      "titleEs": "Parte 8 · Decisiones, modelos y cantidades",
-      "noteEn": "To follow on site.",
-      "noteEs": "Para seguir en obra.",
+      "titleEn": "Part 8: Open Choices & Supplies",
+      "titleEs": "Parte 8: Opciones pendientes y materiales",
+      "noteEn": "Guided Plan · Part 8: Open Choices & Supplies.",
+      "noteEs": "Plan guiado · Parte 8: Opciones pendientes y materiales.",
       "sheets": [
         "g-go8-models",
-        "g-go8-decided",
-        "g-go8-limits",
-        "g-go8-takeoff"
+        "g-go8-supplies"
       ],
       "pages": {
-        "en": 5,
-        "es": 5
+        "en": 2,
+        "es": 2
       }
     }
   ],
   "indexPages": {
     "en": 1,
     "es": 1
+  },
+  "coverPage": {
+    "en": false,
+    "es": false
   }
 }

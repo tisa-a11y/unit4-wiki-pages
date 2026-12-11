@@ -10,7 +10,7 @@
    Equipment & Supplies live in S.price only and are gone on reload. */
 (function(root){
   'use strict';
-  const B=root.KitchenBuilder,G=root.KitchenGoes,C=root.KitchenChecks;
+  const B=root.KitchenBuilder,G=root.KitchenGoes,C=root.KitchenChecks,PH=root.KitchenPhotos||{};
   const GUIDED=JSON.parse((document.getElementById('ke-guided')||{}).textContent||'{}');
   const inch=C.inch;
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19,9 +19,9 @@
   /* ---------- Words the Interactive Plan adds (controls, buttons, tips). Everything else is Guided text. ---------- */
   const UI={
     en:{
-      part:'Part',tabs:['Start','Dining Subpanel','Fridge wall','South wall (sink)','West range wall','Kitchen lights','Before the walls close','Devices after close-in','Decisions and models'],
+      part:'Part',tabs:['Start','Subpanel (electrician only)','Fridge wall','South wall (sink)','West range wall','Kitchen lights','Before the walls close','Devices after close-in','Decisions and models'],
       soon:'coming next',
-      subs:{'1.1':'1.1 Panel layout','1.2':'1.2 Stage 2 and spares','2.1':'2.1 Counter outlets','2.2':'2.2 Fridge outlet and runs','3.1':'3.1 Plan and row','3.2':'3.2 Through the corner','3.3':'3.3 Sink wall boxes','4.1':'4.1 Counter outlets','4.2':'4.2 Behind the range','4.3':'4.3 Range outlet and attic'},
+      subs:{'1.1':'1.1 Spaces & legend','1.2':'1.2 Romex & bearing studs','1.3':'1.3 Conduits (electrician only)','2.1':'2.1 Counter outlets','2.2':'2.2 Fridge outlet and runs','3.1':'3.1 Sink wall boxes','3.2':'3.2 Route & stud check','4.1':'4.1 Counter outlets','4.2':'4.2 Behind the range','4.3':'4.3 Range outlet and attic'},
       subNav:'Sections of this part',
       chips:'Tap a cable to follow it',showAll:'Show all cables',cableA:'cable A',cableB:'cable B',
       useStart:'Use suggested',notSet:'Not set',suggested:'suggested',
@@ -45,12 +45,11 @@
       counterTip:c=>'Counter outlet heights now count from a '+inch(c)+' counter.',
       spots:'Spots you set on site',goPart:n=>'Part '+n,
       wallJump:'Tap a wall to open its part.',
-      panelTap:'Tap a space for its cable and exit.',bottom:'Bottom',top:'Top',allSpaces:'All spaces',
+      panelTap:'Tap a space for its cable and exit.',bottom:'Sides',top:'Top',allSpaces:'All spaces',
       space:'Space',breaker:'Breaker',exit:'Leaves by',serves:'Serves',inPart:'Part',
-      clampQ:'Is your clamp rated for three cables?',clampYes:'One knockout for the bundle: the clamp holds all three.',clampNo:'Use two knockouts side by side; keep the three cables together above the panel.',
+      clampQ:'Does your top snap-on plastic connector hold three Romex cables?',clampYes:'One top knockout holds CTR 2, RNG and HOOD together.',clampNo:'Use two top knockouts side by side with snap-on plastic connectors.',
       holesQ:'Cables in each top plate hole',holeNames:['The bundle (cable B, 6, 7)','Stage 2 (11 to 14)','Lights (8)'],add:'Add one',remove:'Remove one',cables:'2-wire cables',
       split:'Circuit 2 splits in the panel',
-      cornerQ:'Can the corner be drilled?',cornerNo:'Stop and tell the owner. No notching, no new route.',cornerStopped:'The corner is on hold: no pulls through it until the owner decides.',
       studQ:'Hole check for one stud',studDepth:'Stud depth',studHole:'Hole size',studEdge:'Hole edge to the stud face',studHint:['3 1/2','1','1 1/4'],
       atticQ:'Attic path for the bundle',diagonal:'The diagonal',alongJ:'Along the joists',
       atticTip:'Holes at mid-height, at least 2″ from top and bottom, never wider than a third of the joist depth, out of the bearing ends.',
@@ -61,7 +60,7 @@
       openChoice:'open',noted:'noted',
       checkPrefix:'',
       builder:'Builder Plan',guidedPlan:'Guided Plan',interactive:'Interactive Plan',pdf:'PDF',
-      partHold:{fridge:'Panel strip on this wall: no box and no screw 13″ to 27 1/2″ from the SE corner, from 53″ up.',panel:'The feeder side entry is on hold: never through the back of the panel.'},
+      partHold:{fridge:'Panel strip on this wall: no box and no screw 13″ to 27 1/2″ from the SE corner, from 53″ up.',panel:'Electrician only — crew skips Part 1 (leaves 36″ labeled coils at the Subpanel bay on Parts 2 to 5). Bottom reserved for 80 A feeder conduit (on hold).'},
       tipDefault:'Start at the suggested spot; move only if something is in the way.',
       e1High:'Too far from the corner: with South 1 the two must add up to 48″ or less.',
       refLow:'Keep the fridge outlet in the north half so it can be reached.',
@@ -70,9 +69,9 @@
       notedTip:'Noted on this screen; the owner decides. Nothing on the drawing changes.'
     },
     es:{
-      part:'Parte',tabs:['Inicio','Subtablero del comedor','Muro del refri','Muro sur (tarja)','Muro oeste de la estufa','Luces de la cocina','Antes de cerrar los muros','Dispositivos después de cerrar','Decisiones y modelos'],
+      part:'Parte',tabs:['Inicio','Subtablero (solo electricista)','Muro del refri','Muro sur (tarja)','Muro oeste de la estufa','Luces de la cocina','Antes de cerrar los muros','Dispositivos después de cerrar','Decisiones y modelos'],
       soon:'sigue después',
-      subs:{'1.1':'1.1 Acomodo del subtablero','1.2':'1.2 Etapa 2 y reservas','2.1':'2.1 Contactos de cubierta','2.2':'2.2 Contacto del refri y recorridos','3.1':'3.1 Plan y hilera','3.2':'3.2 A través de la esquina','3.3':'3.3 Cajas del muro de la tarja','4.1':'4.1 Contactos de cubierta','4.2':'4.2 Detrás de la estufa','4.3':'4.3 Contacto de la estufa y ático'},
+      subs:{'1.1':'1.1 Espacios y leyenda','1.2':'1.2 Romex y postes de carga','1.3':'1.3 Tubos (solo electricista)','2.1':'2.1 Contactos de cubierta','2.2':'2.2 Contacto del refri y recorridos','3.1':'3.1 Cajas del muro de la tarja','3.2':'3.2 Ruta y revisión de poste','4.1':'4.1 Contactos de cubierta','4.2':'4.2 Detrás de la estufa','4.3':'4.3 Contacto de la estufa y ático'},
       subNav:'Secciones de esta parte',
       chips:'Toca un cable para seguirlo',showAll:'Ver todos los cables',cableA:'cable A',cableB:'cable B',
       useStart:'Usar sugerido',notSet:'Sin marcar',suggested:'sugerido',
@@ -96,12 +95,11 @@
       counterTip:c=>'Las alturas de los contactos de cubierta cuentan ahora desde una cubierta de '+inch(c)+'.',
       spots:'Puntos que fijas en obra',goPart:n=>'Parte '+n,
       wallJump:'Toca un muro para abrir su parte.',
-      panelTap:'Toca un espacio para ver su cable y su salida.',bottom:'Abajo',top:'Arriba',allSpaces:'Todos los espacios',
+      panelTap:'Toca un espacio para ver su cable y su salida.',bottom:'Costados',top:'Arriba',allSpaces:'Todos los espacios',
       space:'Espacio',breaker:'Pastilla',exit:'Sale por',serves:'Alimenta',inPart:'Parte',
-      clampQ:'¿Tu abrazadera es para tres cables?',clampYes:'Un solo agujero para el paquete: la abrazadera sujeta los tres.',clampNo:'Usa dos agujeros lado a lado; mantén los tres cables juntos arriba del subtablero.',
+      clampQ:'¿Tu conector plástico a presión superior acepta tres cables Romex?',clampYes:'Una salida superior sujeta CTR 2, RNG y HOOD juntos.',clampNo:'Usa dos salidas superiores lado a lado con conectores plásticos a presión.',
       holesQ:'Cables en cada barreno de la solera superior',holeNames:['El paquete (cable B, 6, 7)','Etapa 2 (11 a 14)','Luces (8)'],add:'Agregar uno',remove:'Quitar uno',cables:'cables de 2 conductores',
       split:'El circuito 2 se divide en el subtablero',
-      cornerQ:'¿Se puede barrenar la esquina?',cornerNo:'Para y avísale a la propietaria. Sin muescas, sin ruta nueva.',cornerStopped:'La esquina está en pausa: no se jala nada por ahí hasta que decida la propietaria.',
       studQ:'Revisión del barreno en un montante',studDepth:'Ancho del montante',studHole:'Tamaño del barreno',studEdge:'Del borde del barreno a la cara del montante',studHint:['3 1/2','1','1 1/4'],
       atticQ:'Ruta del paquete en el ático',diagonal:'En diagonal',alongJ:'A lo largo de las viguetas',
       atticTip:'Barrenos a media altura, a 2″ mín. de arriba y abajo, nunca más de un tercio del peralte, fuera de los extremos de apoyo.',
@@ -112,7 +110,7 @@
       openChoice:'pendiente',noted:'anotado',
       checkPrefix:'',
       builder:'Plano técnico',guidedPlan:'Plan guiado',interactive:'Plan interactivo',pdf:'PDF',
-      partHold:{fridge:'Franja del subtablero en este muro: sin cajas ni tornillos de 13″ a 27 1/2″ desde la esquina SE, de 53″ para arriba.',panel:'La entrada lateral del alimentador está en pausa: nunca por atrás del subtablero.'},
+      partHold:{fridge:'Franja del subtablero en este muro: sin cajas ni tornillos de 13″ a 27 1/2″ desde la esquina SE, de 53″ para arriba.',panel:'Solo electricista — la cuadrilla salta la Parte 1 (deja rollos rotulados de 36″ en el hueco del subtablero en las Partes 2 a 5). Fondo reservado para el tubo alimentador de 80 A (en pausa).'},
       tipDefault:'Empieza en el punto sugerido; muévete solo si algo estorba.',
       e1High:'Muy lejos de la esquina: con Sur 1 los dos deben sumar 48″ o menos.',
       refLow:'Deja el contacto del refri en la mitad norte para que se alcance.',
@@ -135,9 +133,9 @@
   /* ---------- The parts, in the owner's order (Guided numbering, part 5 the lights pages to come). ---------- */
   const PARTS=[
     {id:'start',link:'g-go0-start'},
-    {id:'panel',link:'g-go1-panel',subs:['1.1','1.2']},
+    {id:'panel',link:'g-go1-panel',subs:['1.1','1.2','1.3']},
     {id:'fridge',link:'g-go2-boxes',subs:['2.1','2.2'],circuits:['1','3']},
-    {id:'south',link:'g-go3-plan',subs:['3.1','3.2','3.3'],circuits:['2A','4','5']},
+    {id:'south',link:'g-go3-plan',subs:['3.1','3.2'],circuits:['2A','4','5']},
     {id:'range',link:'g-go4-plan',subs:['4.1','4.2','4.3'],circuits:['2B','6','7']},
     {id:'lights',link:'g-go5-run'},
     {id:'close',link:'g-go6-check'},
@@ -277,8 +275,7 @@
   const circuitName=n=>{const m=String(n).match(/^(\d+)([AB])?$/);return '#'+m[1]+(m[2]?' '+(m[2]==='A'?L().cableA:L().cableB):'');};
 
   /* ---------- Box names and Guided box words ---------- */
-  const BOXITEM={E1:['g-go2-boxes',0,0],E2:['g-go2-boxes',0,1],'REF-1':['g-go2-boxes',0,2],S1:['g-go3-sink',0,0],S2:['g-go3-sink',0,1],'DW-GD':['g-go3-sink',0,2],
-    W1:['g-go4-boxes',0,0],W2:['g-go4-boxes',0,1],'RG-CAB':['g-go4-boxes',0,2],'HD-1':['g-go4-boxes',1,1],FR:['g-go4-boxes',1,2]};
+  const BOXITEM={E1:['g-go2-boxes',1,0],E2:['g-go2-boxes',1,1],'REF-1':['g-go2-boxes',1,2],S1:['g-go3-boxes',0,0],S2:['g-go3-boxes',0,1],'DW-GD':['g-go3-boxes',0,2],W1:['g-go4-counter',0,0],W2:['g-go4-counter',0,1],'RG-CAB':['g-go4-counter',1,0],'HD-1':['g-go4-counter',1,1],FR:['g-go4-counter',1,2]};
   const DEVROWS={E1:[0],E2:[1],'REF-1':[2],S1:[3],S2:[4],'DW-GD':[5,6],W1:[7],W2:[8],'RG-CAB':[9],'HD-1':[10],FR:[11]};
   const BOXCIRCUIT={E1:'1',E2:'1','REF-1':'3',S1:'2A',S2:'2A','DW-GD':'4 5',W1:'2B',W2:'2B','RG-CAB':'6','HD-1':'7',FR:''};
   function boxItem(id){const p=BOXITEM[id];return p?(blk(p[0],p[1]).list[p[2]]||''):'';}
@@ -362,15 +359,15 @@
     s+=Ln(F.X(0),F.Y(ct),F.X(54),F.Y(ct),PAPER.ink,' stroke-width="2.4"');
     s+=zrect(F,strip.s_from_se_start_in,strip.s_from_se_end_in,strip.aff_bottom_in,strip.aff_top_in,PAPER.strip,PAPER.stripLine,' stroke-dasharray="6 3"');
     s+=T(F.X((strip.s_from_se_start_in+strip.s_from_se_end_in)/2),F.Y(strip.aff_top_in)-10,S.lang==='es'?'Franja del subtablero':'Panel strip','ke-t ke-small ke-bad');
-    /* The drilled row (part 3) runs from the panel bay to the corner: cable A, 4 and 5. */
+    /* The drilled row (part 3) runs from the south-side panel knockouts (13 in) down to 30 in and south to the SE corner. */
     const rz=eff('row');
-    s+=Ln(F.X(bay),F.Y(strip.aff_bottom_in),F.X(bay),F.Y(rz),PAPER.row,' stroke-width="2" stroke-dasharray="7 4"')+Ln(F.X(bay),F.Y(rz),F.X(0),F.Y(rz),PAPER.row,' stroke-width="2" stroke-dasharray="7 4"');
-    s+=T(F.X(bay)-8,F.Y(rz)+5,(S.lang==='es'?'Hilera ':'Row ')+inch(rz)+' · A, 4, 5','ke-t ke-small','end');
-    /* Circuit 1: panel bay south to East 1, East 1 north to East 2. Circuit 3: panel bay north to the fridge box. */
+    s+=Ln(F.X(13),F.Y(55),F.X(6),F.Y(55),PAPER.row,' stroke-width="2" stroke-dasharray="7 4"')+Ln(F.X(6),F.Y(55),F.X(6),F.Y(rz),PAPER.row,' stroke-width="2" stroke-dasharray="7 4"')+Ln(F.X(6),F.Y(rz),F.X(0),F.Y(rz),PAPER.row,' stroke-width="2" stroke-dasharray="7 4"');
+    s+=T(F.X(13)-8,F.Y(rz)+5,(S.lang==='es'?'Hilera ':'Row ')+inch(rz)+' · CTR 2, DW, DISP','ke-t ke-small','end');
+    /* CTR 1 (#1): lower south-side knockout (13 in) straight down into East 1, then straight level across at a (start 44 in = box height) into East 2. REF (#3): lower north-side knockout (27.5 in) down to b (24 in) and north to fridge box. */
     const a=eff('r1'),b=eff('r2'),e1=eff('E1'),e2=eff('E2'),rf=eff('REF-1'),h1=boxH('E1'),hr=boxH('REF-1');
-    s+=run(F,[[bay-1,strip.aff_bottom_in],[bay-1,a],[e1,a],[e1,h1]],'1',[(bay+e1)/2,a]);
-    s+=run(F,[[e1,a],[e2,a],[e2,h1]],'1');
-    s+=run(F,[[bay+1,strip.aff_bottom_in],[bay+1,b],[rf,b],[rf,hr]],'3',[(bay+rf)/2+8,b]);
+    s+=run(F,[[13,57],[e1,57],[e1,h1]],'1',[e1,51.5]);
+    s+=run(F,[[e1,h1],[e1,a],[e2,a],[e2,h1]],'1',[(e1+e2)/2,a]);
+    s+=run(F,[[27.5,56],[29.5,56],[29.5,b],[rf,b],[rf,hr]],'3',[(29.5+rf)/2+6,b]);
     s+=bands(F,ct,[{at:e1},{at:e2},{at:-eff('S1')}],[{from:0,to:54}]);
     s+=box(F,'E1',boxName('E1'),'side')+box(F,'E2',boxName('E2'),'side')+box(F,'REF-1',boxName('REF-1'),'up');
     s+=T(F.X(0),F.Y(0)+112,'SE 0″','ke-t ke-small','end')+T(F.X(54),F.Y(0)+112,'54″','ke-t ke-small');
@@ -437,7 +434,7 @@
     s+=zrect(F,hcx-15,hcx+15,(hb[0]+hb[1])/2,hc.hood_canopy_top_at_67_5_aff_in||82,'#f2f4f3',PAPER.cabLine)+T(F.X(hcx),F.Y(70),S.lang==='es'?'Campana':'Hood','ke-t ke-small');
     s+=Ln(F.X(0),F.Y(68),F.X(F.len),F.Y(68),PAPER.muted,' stroke-width="1.4" stroke-dasharray="3 4"');
     const fx=fixedRow();
-    s+=Ln(F.X(fx.at),F.Y(F.top),F.X(fx.at),F.Y(fx.up+2),PAPER.muted,' stroke-width="4" stroke-dasharray="2 3"')+T(F.X(fx.at)+6,F.Y(fx.up+28),S.lang==='es'?'Tubo vacío':'Empty conduit','ke-t ke-small','start');
+    s+=Ln(F.X(fx.at),F.Y(F.top),F.X(fx.at),F.Y(fx.up+2),PAPER.muted,' stroke-width="4" stroke-dasharray="2 3"')+T(F.X(fx.at)+6,F.Y(fx.up+28),S.lang==='es'?'Tubo vacío (futuro 240 V)':'Empty conduit (future 240 V)','ke-t ke-small','start');
     /* Cable B, 6 and 7 drop from the attic: B into West 1 then level to West 2; 6 into the range outlet in the right base; 7 to the hood box. */
     const w1=eff('W1'),w2=eff('W2'),cb=eff('cutB'),hw=boxH('W1'),cab=eff('RG-CAB'),hcab=boxH('RG-CAB');
     s+=run(F,[[w1,F.top],[w1,hw]],'2B',[w1+4,F.top-8]);
@@ -470,16 +467,17 @@
     s+=T(F.m.l+147*F.K/2,F.m.t-22,S.lang==='es'?'Norte ↑':'North ↑','ke-t ke-small');
     if(mode==='close'){
       const c=closeCounts();
-      const put=(w,nn,k)=>{const p=P(w,nn);return T(p[0],p[1],L().closeCount(c[k][0],c[k][1]),'ke-t ke-small ke-count');};
+      const put=(w,nn,k)=>{if(!c[k])return '';const p=P(w,nn);return T(p[0],p[1],L().closeCount(c[k][0],c[k][1]),'ke-t ke-small ke-count');};
       s+=put(36,60,1)+put(54,30,2)+put(100,70,3)+put(60,110,4);
     }
     return s;
   }
-  /* ---------- Dining Subpanel front (part 1): the 20 spaces, top and bottom exits. ---------- */
+  /* ---------- Subpanel front (electrician only) (part 1): the 20 spaces, top and bottom exits. ---------- */
   const PANEL={x0:130,y0:96,w:145,hh:240};
-  const BOTTOM=['1','2','3','4','5'],TOP=['2','6','7','8','11','12','13','14','15','16','17','18','19','20'];
+  const BOTTOM=['1','2','3','4','5','11','12','13','14'],TOP=['2','6','7','8','15','16','17','18','19','20'];
   function panelArt(){
-    const P=PANEL;let s=R(P.x0,P.y0,P.w,P.hh,'#f2f4f3',PAPER.ink,' stroke-width="2.4"');
+    const P=PANEL,sub=S.sub.panel||'1.1';
+    let s=R(P.x0,P.y0,P.w,P.hh,'#f2f4f3',PAPER.ink,' stroke-width="2.4"');
     const inTop=n=>TOP.includes(String(n)),inBot=n=>BOTTOM.includes(String(n));
     for(let n=1;n<=20;n++){
       const r=Math.floor((n-1)/2),c=(n-1)%2,x=P.x0+12+c*64,y=P.y0+20+r*20;
@@ -488,19 +486,25 @@
       s+='<g class="ke-space u4-svg-clickable" data-space="'+n+'" role="button" tabindex="0" aria-label="'+esc(L().space+' '+n)+'" opacity="'+(dim?0.25:1)+'">'+
         R(x,y,57,18,sel?'#1f5f7a':(n<=8?'#ffffff':'#eef1ef'),PAPER.ink,' stroke-width="'+(sel?2.4:1.2)+'"')+T(x+28.5,y+14,String(n),'ke-t ke-num'+(sel?' ke-on':''))+'</g>';
     }
-    const exits=(list,y,up)=>list.map((t,i)=>{const x=P.x0+18+i*(up?46:27);const dim=S.filter&&S.filter!==(up?'top':'bottom');return '<g opacity="'+(dim?0.25:1)+'">'+Ln(x,up?y:y,x,up?y-36:y+36,PAPER.run,' stroke-width="2.4"')+T(x,up?y-44:y+54,t,'ke-t ke-small')+'</g>';}).join('');
-    s+=exits(['1','2A','3','4','5'],P.y0+P.hh,false);
-    /* top, final (Tisa 2026-12-09; Eaton X2 knockout drawing, scaled): south to north 9 and 10 (HVAC contractor),
-       conduit C, conduit B at the center, 8, conduit D, the bundle beside the north stud; conduit A out the south side */
-    const dimT=S.filter&&S.filter!=='top'?0.25:1,nx=P.x0+P.w,at=v=>P.x0+P.w*v/14.3;
-    s+='<g opacity="'+dimT+'">'+Ln(at(11.8),P.y0,at(11.8),P.y0-30,PAPER.run,' stroke-width="2.4"')+T(at(11.8)-4,P.y0-34,'8','ke-t ke-small','end')+
-      [-9,-5,-1].map(d=>Ln(nx+d,P.y0,nx+d,P.y0-36,PAPER.run,' stroke-width="2.4"')).join('')+T(nx+4,P.y0-44,'2B 6 7','ke-t ke-small')+
-      Ln(P.x0+4,P.y0,P.x0+4,P.y0-12,PAPER.muted,' stroke-width="2.4"')+
-      [[2.6,'C'],[7.15,'B'],[13.0,'D']].map(([v,n])=>'<rect x="'+(at(v)-4)+'" y="'+(P.y0-36)+'" width="8" height="36" fill="#fff" stroke="'+PAPER.muted+'" stroke-width="1.6"/>'+T(at(v),P.y0-40,n,'ke-t ke-small')).join('')+
-      '<path d="M'+P.x0+' '+(P.y0+18)+' H'+(P.x0-22)+' V'+(P.y0-36)+'" fill="none" stroke="'+PAPER.muted+'" stroke-width="6"/>'+T(P.x0-22,P.y0-40,'A','ke-t ke-small')+'</g>';
-    s+=T(10,26,S.lang==='es'?'Arriba: al ático':'Top: up to the attic','ke-t ke-small','start');
-    s+=T(10,P.y0+P.hh+84,S.lang==='es'?'Abajo: por el hueco del subtablero':'Bottom: down the panel bay','ke-t ke-small','start');
-    s+=T(10,P.y0+P.hh+106,S.lang==='es'?'Entrada lateral del alimentador: en pausa':'Feeder side entry: on hold','ke-t ke-small ke-bad','start');
+    if(sub==='1.1'){
+      s+=T(P.x0+P.w/2,48,S.lang==='es'?'1A · Espacios 1 a 20 (toca un espacio)':'1A · Spaces 1 to 20 (tap any space)','ke-t ke-small');
+      s+=T(P.x0,P.y0+P.hh+30,S.lang==='es'?'Sur (nones)':'South (odd)','ke-t ke-small','start')+T(P.x0+P.w,P.y0+P.hh+30,S.lang==='es'?'Norte (pares)':'North (even)','ke-t ke-small','end');
+    }else if(sub==='1.2'){
+      const dimS=S.filter&&S.filter!=='bottom'?0.25:1,dimT=S.filter&&S.filter!=='top'?0.25:1,nx=P.x0+P.w,at=v=>P.x0+P.w*v/14.3;
+      s+='<g opacity="'+dimS+'">'+
+        [['CTR 1',136],['CTR 2',162],['DW',188],['DISP',214]].map(([t,dy])=>Ln(P.x0-36,P.y0+dy,P.x0,P.y0+dy,PAPER.run,' stroke-width="2.6"')+T(P.x0-42,P.y0+dy+4,t,'ke-t ke-small','end')).join('')+
+        Ln(P.x0+P.w,P.y0+168,P.x0+P.w+36,P.y0+168,PAPER.run,' stroke-width="2.6"')+T(P.x0+P.w+42,P.y0+172,'REF','ke-t ke-small','start')+'</g>';
+      s+='<g opacity="'+dimT+'">'+Ln(at(11.8),P.y0,at(11.8),P.y0-30,PAPER.run,' stroke-width="2.6"')+T(at(11.8)-6,P.y0-36,'LT','ke-t ke-small','end')+
+        [-8,-4,0].map(d=>Ln(nx+d,P.y0,nx+d,P.y0-36,PAPER.run,' stroke-width="2.4"')).join('')+T(nx+6,P.y0-42,'CTR 2, RNG, HOOD','ke-t ke-small','middle')+'</g>';
+      s+='<rect x="'+(P.x0+P.w/2-6)+'" y="'+(P.y0+P.hh)+'" width="12" height="28" fill="#fdf5e2" stroke="#9f482b" stroke-width="1.8" stroke-dasharray="4 3"/>';
+      s+=T(P.x0+P.w/2,P.y0+P.hh+52,S.lang==='es'?'Fondo reservado: tubo alimentador 80 A (en pausa)':'Bottom reserved: 80 A feeder conduit (on hold)','ke-t ke-small ke-bad');
+    }else{
+      const at=v=>P.x0+P.w*v/14.3;
+      s+='<g>'+[[2.6,'C'],[7.15,'B'],[13.0,'D']].map(([v,n])=>'<rect x="'+(at(v)-5)+'" y="'+(P.y0-40)+'" width="10" height="40" fill="#fff" stroke="'+PAPER.muted+'" stroke-width="1.8"/>'+T(at(v),P.y0-46,n,'ke-t ke-small')).join('')+
+        '<path d="M'+P.x0+' '+(P.y0+20)+' H'+(P.x0-26)+' V'+(P.y0-40)+'" fill="none" stroke="'+PAPER.muted+'" stroke-width="7"/>'+T(P.x0-26,P.y0-46,'A','ke-t ke-small')+'</g>';
+      s+=T(P.x0+P.w/2,26,S.lang==='es'?'Solo electricista · Tubos A a D':'Electrician only · Conduits A to D','ke-t ke-small ke-bad');
+      s+=T(P.x0+P.w/2,P.y0+P.hh+42,S.lang==='es'?'Tamaños de cajas de tubos: por definir':'Conduit box sizes: to be determined','ke-t ke-small');
+    }
     return s;
   }
   /* ---------- One stud, to scale (part 3.2): the hole, the 1 1/4″ zones on each face, the 40% limit. ---------- */
@@ -626,7 +630,7 @@
     const l=L(),it=lines(boxItem(id)),dev=(DEVROWS[id]||[]).map(i=>(Wd('g-go7-devices').tables[0]||{rows:[]}).rows[i]).filter(Boolean);
     const z=boxH(id),s=boxS(id),over=COUNTER_BOXES.includes(id)?eff('counterH'):NaN;
     const wall=BOXITEM[id][0];
-    const why=wall==='g-go2-boxes'?blk('g-go2-boxes',2).text:wall==='g-go3-sink'?blk('g-go3-sink',2).text:(fieldWords(row(id)||row('W1'))||{}).governs;
+    const why=wall==='g-go2-boxes'?blk('g-go2-boxes',2).text:wall==='g-go3-plan'?(fieldWords(row(id)||row('S1'))||{}).governs:(fieldWords(row(id)||row('W1'))||{}).governs;
     return '<div class="ke-card ke-boxsheet" data-sheet="'+id+'" aria-live="polite"><div class="ke-sheet-head"><h3>'+esc(boxName(id))+'</h3><button type="button" class="ke-btn ke-close" data-close-box>'+esc(l.close)+'</button></div>'+
       '<dl class="ke-dl">'+
       '<dt>'+esc(l.height)+'</dt><dd>'+esc(fin(z)?heightWords(z,over):'')+'</dd>'+
@@ -642,7 +646,7 @@
   const MANUAL_PART={Eaton:1,Haier:2,InSinkErator:3,Viking:4,Zephyr:4,Leviton:7,WAGO:7,Southwire:0};
   const APPLIANCES={fridge:[[2,'2']],south:[[3,'4'],[4,'5']],range:[[0,'6'],[1,'7']],panel:[[5,'']],devices:[[6,'']]};
   const TAKEOFF={fridge:[0,4],south:[1,5,6],range:[2,3,7,8]};
-  const BRING={start:['g-go0-start',4],panel:['g-go1-stage2',2],fridge:['g-go2-pull',3],south:['g-go3-pull',2],range:['g-go4-pull',3]};
+  const BRING={start:['g-go0-start',4],panel:['g-go1-stage2',2],fridge:['g-go2-pull',3],south:['g-go3-boxes',1],range:['g-go4-pull',3]};
   const PARTBOXES={fridge:['E1','E2','REF-1'],south:['S1','S2','DW-GD'],range:['W1','W2','RG-CAB']};
   function bringList(pid){
     const b=BRING[pid];if(!b)return [];
@@ -712,7 +716,7 @@
     const add=(id,i)=>{const b=blk(id,i);if(b.list.length||b.text)s+='<h4>'+esc(b.h)+'</h4>'+ul(b.list)+prose(b.text.split('\n').filter(x=>!/^(Bring|Lleva|Llevar|Qué llevar|Trae)\s*:/i.test(x)).join('\n'));};
     if(pid==='panel'){add('g-go1-panel',0);add('g-go1-stage2',0);}
     if(pid==='fridge'){add('g-go2-boxes',1);add('g-go2-pull',0);add('g-go2-pull',1);}
-    if(pid==='south'){add('g-go3-plan',0);add('g-go3-pull',1);}
+    if(pid==='south'){add('g-go3-plan',1);add('g-go3-boxes',0);add('g-go3-boxes',1);add('g-go3-tools',0);add('g-go3-pull',0);}
     if(pid==='range'){add('g-go4-plan',0);add('g-go4-pull',0);}
     if(pid==='start'){add('g-go0-design',0);add('g-go0-start',2);}
     return details(l.steps,s);
@@ -758,7 +762,7 @@
   const F_SOUTH=()=>frame(DATA.room_geometry_in.walls.south.length_in||147,108,false,4,{l:44,r:140,t:60,b:124});
   const F_WEST=()=>frame(DATA.room_geometry_in.walls.west.range_run_length_in||66.25,92,false,6,{l:44,r:214,t:60,b:124});
   const F_PLAN=()=>frame(147,126.25,false,3,{l:70,r:110,t:56,b:52});
-  const wallTitle=w=>({east:S.lang==='es'?'Muro del refri (este), visto de frente':'Fridge wall (east), face on',south:S.lang==='es'?'Muro sur, visto de frente':'South wall, face on',west:S.lang==='es'?'Muro de la estufa (oeste), visto de frente':'Range wall (west), face on',plan:S.lang==='es'?'Planta de la cocina':'Kitchen plan',panel:S.lang==='es'?'Frente del subtablero':'Dining Subpanel front',stud:S.lang==='es'?'Un montante, a escala':'One stud, to scale'})[w];
+  const wallTitle=w=>({east:S.lang==='es'?'Muro del refri (este), visto de frente':'Fridge wall (east), face on',south:S.lang==='es'?'Muro sur, visto de frente':'South wall, face on',west:S.lang==='es'?'Muro de la estufa (oeste), visto de frente':'Range wall (west), face on',plan:S.lang==='es'?'Planta de la cocina':'Kitchen plan',panel:S.lang==='es'?'Frente del subtablero (solo electricista)':'Subpanel front (electrician only)',stud:S.lang==='es'?'Un montante, a escala':'One stud, to scale'})[w];
 
   function partStart(){
     const l=L(),F=F_PLAN();
@@ -786,12 +790,16 @@
     s+='<div class="ke-spaces" role="group" aria-label="'+esc(l.panelTap)+'">'+(GUIDED[S.lang]||GUIDED.en).spaces.map((nm,i)=>'<button type="button" class="ke-spacebtn" data-space="'+(i+1)+'" aria-pressed="'+(S.space===i+1)+'"><span class="ke-chip-n">'+(i+1)+'</span> '+esc(nm)+'</button>').join('')+'</div>';
     if(sub==='1.1'){
       const b=blk('g-go1-panel',1);
-      s+='<div class="ke-card" data-crew-slot="actions"><h3>'+esc(b.h)+'</h3>'+prose(lines(b.text)[0])+'</div>';
+      s+='<div class="ke-card" data-crew-slot="actions"><h3>'+esc(b.h)+'</h3>'+ul(b.list)+'</div>';
+    }else if(sub==='1.2'){
+      const b=blk('g-go1-panel',0);
+      s+='<div class="ke-card" data-crew-slot="actions"><h3>'+esc(b.h)+'</h3>'+ul(b.list)+'</div>';
       s+='<div class="ke-card" data-card="clamp">'+choice('clamp',l.clampQ,[['yes',l.yes],['no',l.no]],'clamp')+'</div>';
     }else{
+      s+=holdCard(S.lang==='es'?'Solo electricista: toda la tubería (tubos A a D, sus barrenos y sus cajas en el ático) es solo para el electricista. Tamaños de cajas por definir.':'Electrician only: all conduit work (conduits A to D, their stud/top-plate holes, and their attic boxes) is for the electrician only. Conduit box sizes to be determined.');
       s+=holesCard();
       const st=G.FIELD.find(r=>r.ctl&&r.ctl.id==='stage2box'),w=fieldWords(st);
-      s+='<div class="ke-card" data-card="stage2box" data-crew-slot="actions"><h3>'+esc(w.what)+'</h3>'+prose(l.startAt+': '+w.start)+limits(st)+'</div>';
+      s+='<div class="ke-card" data-card="stage2box" data-crew-slot="actions"><h3>'+esc(w.what)+(S.lang==='es'?' (solo electricista)':' (electrician only)')+'</h3>'+prose((S.lang==='es'?'Tamaños de cajas por definir. ':'Conduit box sizes to be determined. ')+l.startAt+': '+w.start)+limits(st)+'</div>';
     }
     return s+bottom('panel');
   }
@@ -824,32 +832,52 @@
     }
     return s+quick(sub==='2.1'?['counterH','E1','E2']:['REF-1','REF-1:h','r1','r2'])+bottom('fridge');
   }
+  function sitePhotoCard(which){
+    if(!PH||!PH[which])return '';
+    const es=S.lang==='es';
+    if(which==='sinkWall'){
+      const sum=es?'Foto real del muro de la tarja (muro falso 2×4, cavidad trasera, tubo ~20″ y desagüe)':'Real site photo of sink wall (new 2×4 cover wall, rear cavity, ~20″ pipe & drain)';
+      const cap=es?'De frente al muro sur: postes nuevos 2×4 con cavidad trasera vacía (26″–59″), tubo a ~20″ a la izquierda y desagüe bajo la ventana.':'Facing the sink wall: new 2×4 cover-wall studs with empty rear cavity (26″–59″), ~20″ pipe on the left, and sink drain under the window.';
+      return details(sum,'<figure class="ke-fig" style="margin:6px 0"><img src="'+PH.sinkWall.uri+'" alt="'+esc(cap)+'" style="width:100%;height:auto;border-radius:6px;display:block"><figcaption>'+esc(cap)+'</figcaption></figure>');
+    }
+    if(which==='rangeWall'){
+      const sum=es?'Foto real del muro de la estufa (caja alta de campana, tiros metálicos y salida de gas)':'Real site photo of range wall (high hood box, metal flues & gas stub)';
+      const cap=es?'De frente al muro oeste: caja alta de campana arriba al centro, tiros metálicos verticales (mantener cables lejos del metal) y salida de gas abajo.':'Facing the range wall: high hood box top-center, vertical sheet-metal flues (keep cables off metal), and low brass gas stub.';
+      return details(sum,'<figure class="ke-fig" style="margin:6px 0"><img src="'+PH.rangeWall.uri+'" alt="'+esc(cap)+'" style="width:100%;height:auto;border-radius:6px;display:block"><figcaption>'+esc(cap)+'</figcaption></figure>');
+    }
+    return '';
+  }
+  function hwPhotoCard(){
+    if(!PH||!PH.impactDriver)return '';
+    const es=S.lang==='es';
+    const sum=es?'Fotos de herramientas y herrajes (atornillador de impacto, brocas, Wago 221, GFCI y cajas)':'Photos of tools & hardware (impact driver, bits, Wago 221, GFCI & boxes)';
+    const items=[
+      [PH.impactDriver.uri,es?'Atornillador de impacto compacto (+ broca corta hexagonal de 1/4″)':'Compact impact driver (+ 1/4″ hex stubby auger)'],
+      [PH.spadeBit.uri,es?'✕ Broca plana de paleta (NO usar: atrapa clavos)':'✕ Flat spade bit (DO NOT use: grabs nails)'],
+      [PH.caulkGun.uri,es?'Sellador contra fuego (solo en solera superior o bloqueos)':'Fire-block caulk (ceiling top plate or fireblocks only)'],
+      [PH.box1g.uri,es?'Caja plástica profunda de obra nueva':'Deep plastic new-work wall box'],
+      [PH.wago221.uri,es?'Conector de palanca Wago 221':'Wago 221 lever connector'],
+      [PH.gfci20a.uri,es?'Contacto GFCI 20 A resistente a manipulación (solo en LINE)':'20 A tamper-resistant GFCI outlet (LINE only)']
+    ];
+    return details(sum,'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:6px 0">'+
+      items.map(it=>'<figure style="margin:0;padding:6px;border:1px solid #cdd8d5;border-radius:6px;background:#fff"><img src="'+it[0]+'" alt="'+esc(it[1])+'" style="width:100%;height:88px;object-fit:contain;display:block"><figcaption style="font-size:12.5px;margin-top:4px">'+esc(it[1])+'</figcaption></figure>').join('')+'</div>');
+  }
   function partSouth(){
-    const l=L(),p=PARTS[3],sub=S.sub.south||'3.1';
-    let s=head(3,sub==='3.3'?Wd('g-go3-sink').intro:Wd('g-go3-corner').intro);
+    const p=PARTS[3],sub=S.sub.south||'3.1';
+    let s=head(3,blk('g-go3-plan',0).text.split('\n')[1]||'');
     if(sub==='3.2'){
       const st=studArt();
       s+='<figure class="u4h-svg-wrap ke-fig" data-wall="stud"><svg class="ke-svg ke-stud" viewBox="0 0 '+st.W+' '+st.H+'" role="img" aria-label="'+esc(wallTitle('stud'))+'"><g class="ke-art">'+st.s+'</g><g class="ke-handles"></g></svg><figcaption>'+esc(wallTitle('stud'))+'</figcaption></figure>'+subnav(p);
-      if(S.choice.corner==='no')s+=holdCard((Wd('g-go3-corner').notes[0]||{}).text||l.cornerNo,'data-crew-slot="guard"');
-      const cr=G.FIELD.find(r=>r.ctl&&r.ctl.id==='corner');
-      s+='<div class="ke-card ke-field" data-card="corner" data-crew-slot="actions"><h3>'+esc(fieldWords(cr).what)+'</h3>'+choice('corner',l.cornerQ,[['yes',l.yes],['no',l.no]],'corner')+limits(cr)+'</div>';
-      s+=studCard();
-      s+=ul(blk('g-go3-corner',1).list)+prose(blk('g-go3-corner',1).text);
-      s+=details(blk('g-go3-corner',0).h+' ('+blk('g-go3-corner',0).list.length+')',ticks(blk('g-go3-corner',0).list,'corner'));
+      s+='<div data-crew-slot="actions">'+fieldCard('Drilled row height',['row'])+studCard()+'</div>';
+      s+='<div class="ke-card" data-crew-slot="guard"><h3>'+esc(blk('g-go3-boxes',1).h.replace(/^\d+\s*/,''))+'</h3>'+ul(blk('g-go3-boxes',1).list)+ul(blk('g-go3-tools',0).list)+'</div>';
+      s+=hwPhotoCard()+sitePhotoCard('sinkWall');
     }else{
       const F=F_SOUTH();
       s+=figure(F,southArt(F),southHandles(F),wallTitle('south'),'south')+chips(p.circuits)+subnav(p)+boxSheet();
-      if(S.choice.corner==='no')s+=holdCard(l.cornerStopped,'data-crew-slot="guard"');
-      if(sub==='3.1'){
-        s+='<div data-crew-slot="actions">'+fieldCard('Drilled row height',['row'])+'</div>';
-        s+='<h3 class="ke-h">'+esc(blk('g-go3-plan',1).h)+'</h3>'+ticks(blk('g-go3-plan',1).list,'drill');
-      }else{
-        s+='<div data-crew-slot="actions">'+fieldCard('Sink wall outlet height',['counterH'])+fieldCard('South 1 position',['S1'])+fieldCard('South 2 position',['S2'])+fieldCard('Under-sink box',['DW-GD','DW-GD:h'])+'</div>'+counterCheck('south');
-        s+=ownerCard('Disposal')+ownerCard('Dishwasher model');
-        s+=details(S.lang==='es'?'Por qué está tan justo':'Why it is tight',ul(blk('g-go3-pull',0).list));
-      }
+      s+='<div data-crew-slot="actions">'+fieldCard('Sink wall outlet height',['counterH'])+fieldCard('South 1 position',['S1'])+fieldCard('South 2 position',['S2'])+fieldCard('Under-sink box',['DW-GD','DW-GD:h'])+'</div>'+counterCheck('south');
+      s+=sitePhotoCard('sinkWall')+ownerCard('Disposal')+ownerCard('Dishwasher model');
     }
-    return s+(sub==='3.1'?quick(['row']):sub==='3.3'?quick(['counterH','S1','S2','DW-GD','DW-GD:h']):'')+bottom('south');
+    return s+(sub==='3.2'?quick(['row']):quick(['counterH','S1','S2','DW-GD','DW-GD:h']))+bottom('south');
   }
   function studCard(){
     const l=L(),keys=[['d',l.studDepth,0],['dia',l.studHole,1],['e',l.studEdge,2]];
@@ -860,7 +888,7 @@
   function partRange(){
     const l=L(),p=PARTS[4],sub=S.sub.range||'4.1',F=F_WEST();
     let s=head(4,Wd('g-go4-boxes').intro.split(/(?<=\.)\s+/)[0]);
-    s+=figure(F,westArt(F),westHandles(F),wallTitle('west'),'west')+chips(p.circuits)+subnav(p)+boxSheet();
+    s+=figure(F,westArt(F),westHandles(F),wallTitle('west'),'west')+sitePhotoCard('rangeWall')+chips(p.circuits)+subnav(p)+boxSheet();
     if(sub==='4.1'){
       s+='<div data-crew-slot="actions">'+fieldCard('West 1 and West 2 positions',['W1','W2'])+fieldCard('Counter outlet height, all six',['counterH'])+'</div>'+counterCheck('range')+ownerCard('Outlet on the step wall');
     }else if(sub==='4.2'){
@@ -887,50 +915,41 @@
     return s+guidedLink('lights');
   }
   function closeCounts(){
-    const b0=blk('g-go6-check',0).list;const res={};
-    b0.forEach((it,i)=>{const subs=items([it]);const done=subs.filter((_,j)=>checks['close-'+i+'-'+j]).length;res[i]=[done,subs.length];});
+    const src=blk('g-go6-check',1).list.length?blk('g-go6-check',1).list:blk('g-go6-check',0).list;
+    const res={};
+    src.forEach((it,i)=>{const subs=items([it]);const done=subs.filter((_,j)=>checks['close-'+i+'-'+j]).length;res[i]=[done,subs.length];});
     return res;
   }
   function partClose(){
     const l=L(),F=F_PLAN();
-    let s=head(6,Wd('g-go6-check').intro);
+    let s=head(6,blk('g-go6-check',0).text.split('\n')[1]||Wd('g-go6-check').intro);
     s+=figure(F,planArt(F,'close'),'',wallTitle('plan'),'plan');
-    const b0=blk('g-go6-check',0),b1=blk('g-go6-check',1),cnt=closeCounts();
-    const setLine=i=>{const keys={1:['E1','E2','REF-1'],2:['S1','S2','DW-GD'],3:['W1','W2','RG-CAB']}[i]||[];
-      const vals=keys.filter(isBoxSet).map(k=>boxName(k)+': '+inch(boxS(k))+', '+(COUNTER_BOXES.includes(k)?inch(eff('counterH'))+' '+l.aboveCounter:inch(boxH(k))+' '+l.aboveFloor));
-      return vals.length?'<p class="ke-muted ke-set">'+esc(l.setHere+' · '+vals.join('; '))+'</p>':'';};
-    s+='<h2>'+esc(b0.h)+'</h2><div data-crew-slot="check">'+b0.list.map((it,i)=>{
-      const m=noBox(it).match(/^([^:]+):\s*(.*)$/),title=m?m[1]:'',rest=m?m[2]:noBox(it);
-      const subs=items([rest]);
-      return '<details class="ke-more ke-wallcheck"><summary>'+esc(title)+' <span class="ke-badge" data-count="'+i+'">'+esc(l.closeCount(cnt[i][0],cnt[i][1]))+'</span></summary><div class="ke-more-body">'+setLine(i)+
-        '<ul class="ke-ticks">'+subs.map((x,j)=>{const id='close-'+i+'-'+j;return '<li><label><input type="checkbox" data-tick="'+id+'"'+(checks[id]?' checked':'')+'> '+esc(x.charAt(0).toUpperCase()+x.slice(1))+'</label></li>';}).join('')+'</ul></div></details>';
-    }).join('')+'</div>';
-    s+='<h2>'+esc(b1.h)+'</h2>'+ticks(b1.list,'every');
-    s+='<div data-crew-slot="guard">'+prose(blk('g-go6-check',2).text,'ke-hold-text')+'</div>';
+    const b1=blk('g-go6-check',1),b2=blk('g-go6-check',2);
+    s+='<h2>'+esc(b1.h.replace(/^\d+\s*/,''))+'</h2><div data-crew-slot="check">'+ticks(b1.list,'close')+'</div>';
+    s+='<h2>'+esc(b2.h.replace(/^\d+\s*/,''))+'</h2>'+ticks(b2.list,'photos');
+    s+='<div data-crew-slot="guard">'+prose(b2.text.split('\n')[0]||'','ke-hold-text')+'</div>';
     s+=guidedLink('close');
     return s;
   }
   function partDevices(){
     const l=L(),F=F_PLAN();
-    let s=head(7,Wd('g-go7-devices').intro);
+    let s=head(7,blk('g-go7-devices',0).text.split('\n')[1]||Wd('g-go7-devices').intro);
     s+=figure(F,planArt(F),'',wallTitle('plan'),'plan')+'<p class="ke-muted">'+esc(l.wallJump)+'</p>';
-    const b0=blk('g-go7-devices',0),b1=blk('g-go7-devices',1);
-    s+='<h2>'+esc(b1.h)+'</h2><div data-crew-slot="check">'+ticks(b1.list,'devices')+'</div>';
-    s+='<div data-crew-slot="actions">'+details(b0.h,ul(b0.list))+'</div>';
-    s+=details(Wd('g-go7-devices').h1.replace(/^[^·]+·\s*/,''),tableHtml(Wd('g-go7-devices').tables[0]),' data-crew-slot="grab"');
+    const b1=blk('g-go7-devices',1),b2=blk('g-go7-outlets',0),b3=blk('g-go7-lights',0);
+    s+='<h2>'+esc(b1.h.replace(/^\d+\s*/,''))+'</h2><div data-crew-slot="check">'+ticks(b1.list.concat(b2.list,b3.list),'devices')+'</div>';
+    s+='<div data-crew-slot="actions">'+hwPhotoCard()+'</div>';
     s+=manuals('devices')+guidedLink('devices');
     return s;
   }
   function partDecisions(){
     const l=L();
-    let s=head(8,Wd('g-go8-models').intro);
+    let s=head(8,blk('g-go8-models',0).text.split('\n')[1]||Wd('g-go8-models').intro);
     s+='<div data-crew-slot="actions">'+G.OWNER.map(o=>ownerCard(o.what,true)).join('')+'</div>';
     const keys=Object.keys(SL).filter(isSet);
     s+='<div class="ke-card" data-crew-slot="check"><h3>'+esc(l.valuesTitle)+'</h3>'+(keys.length?'<div class="ke-table-wrap"><table class="ke-table"><tbody>'+keys.map(k=>'<tr><th scope="row">'+esc(quickName(k))+'</th><td>'+esc(readout(k))+'</td></tr>').join('')+'</tbody></table></div>':'<p class="ke-muted">'+esc(l.noValues)+'</p>')+'</div>';
-    const m=Wd('g-go8-models'),t=Wd('g-go8-takeoff');
-    s+=details(m.h1.replace(/^[^·]+·\s*/,''),tableHtml(m.tables[0]),' data-crew-slot="grab"');
-    s+=details(blk('g-go8-models',1).h,ul(blk('g-go8-models',1).list));
-    s+=details(t.h1.replace(/^[^·]+·\s*/,''),tableHtml(t.tables[0])+prose(blk('g-go8-takeoff',0).text,'ke-muted')+tableHtml(t.tables[1]));
+    const m=Wd('g-go8-models');
+    if(m.tables[1])s+=details(blk('g-go8-models',2).h||l.equip,tableHtml(m.tables[1]),' data-crew-slot="grab"');
+    s+=hwPhotoCard();
     s+='<div data-crew-slot="guard">'+manuals('decisions',true)+'</div>'+guidedLink('decisions');
     return s;
   }
@@ -1020,14 +1039,14 @@
     const l=L(),r=check(k),x=S.v[k];
     if(!fin(x))return '';
     if(k==='E1'&&x>SL.E1.max)return l.e1High;
-    if(k==='S1'&&x>(SL.S1.min+SL.S1.max)/2)return blk('g-go3-sink',1).text;
+    if(k==='S1'&&x>(SL.S1.min+SL.S1.max)/2)return blk('g-go3-plan',1).list[1]||'';
     if(k==='REF-1'&&x<SL['REF-1'].min)return l.refLow;
     if((k==='r1'||k==='r2')&&r.code==='strip')return l.stripTip;
     if((k==='r1'||k==='r2')&&!r.ok)return blk('g-go2-boxes',1).list[2]||C.reason(S.lang,r);
     if(k==='counterH'&&r.code==='codeHigh')return C.reason(S.lang,r);
     if(k==='counterH'&&!r.ok)return l.heightHigh;
-    if(k==='row')return (blk('g-go3-plan',1).list[1]||'');
-    if(k.indexOf('DW-GD')===0)return blk('g-go3-pull',2).list[2]||'';
+    if(k==='row')return (blk('g-go3-boxes',0).list[0]||'');
+    if(k.indexOf('DW-GD')===0)return blk('g-go3-plan',1).list[2]||'';
     if(k==='cutB'||k.indexOf('RG-CAB')===0)return fieldWords(row(k.split(':')[0])).governs;
     if(!r.ok)return C.reason(S.lang,r);
     return l.tipDefault;
@@ -1040,7 +1059,6 @@
     S.last=({floorDown:'floor'})[key]||key;
     S.tip=key==='floorDown'?(v==='no'?(blk('g-go0-start',1).text.split(/(?<=\.)\s+/).slice(-1)[0]||l.floorNoTip):v==='yes'?l.floorYesTip:'')
       :key==='clamp'?(v==='yes'?l.clampYes:v==='no'?l.clampNo:'')
-      :key==='corner'?(v==='yes'?prose(blk('g-go3-corner',1).text).replace(/<[^>]+>/g,''):v==='no'?l.cornerNo:'')
       :key==='attic'?(v?l.atticTip:''):'';
     rerender();
   }
