@@ -137,7 +137,7 @@
     {id:'fridge',link:'g-go2-boxes',subs:['2.1','2.2'],circuits:['1','3']},
     {id:'south',link:'g-go3-plan',subs:['3.1','3.2'],circuits:['2A','4','5']},
     {id:'range',link:'g-go4-plan',subs:['4.1','4.2','4.3'],circuits:['2B','6','7']},
-    {id:'lights',link:'g-go5-run'},
+    {id:'lights',link:'g-go5-run',subs:['5.1','5.2','5.3']},
     {id:'close',link:'g-go6-check'},
     {id:'devices',link:'g-go7-devices'},
     {id:'decisions',link:'g-go8-models'}
@@ -633,7 +633,7 @@
       '<p class="ke-tip" data-tip="'+(card||key)+'" aria-live="polite"'+(S.last===(card||key)&&S.tip?'':' hidden')+'>'+esc(S.last===(card||key)?S.tip:'')+'</p></div>';
   }
   /* Owner choice: option cards, none selected; the last one adds a note line. Never drawn as decided. */
-  function ownerCard(what,brief){
+  function ownerCard(what,brief,plainSame){
     const r=G.OWNER.find(o=>o.what===what);if(!r)return '';
     const w=S.lang==='es'&&r.es?r.es:r,l=L(),key='owner:'+r.what;
     const opts=/^\([a-z]\)\s/.test(w.options)?w.options.split(/\s+(?=\([a-z]\)\s)/).map(x=>x.trim()):[];
@@ -643,7 +643,7 @@
         '<button type="button" class="ke-opt ke-owner-opt" data-choice="'+esc(key)+'" data-val="other" aria-pressed="'+(pick==='other')+'">'+esc(l.other)+'</button></div>':prose(w.options))+
       (pick==='other'?'<input type="text" class="ke-note-in" data-note="'+esc(key)+'" value="'+esc(S.note[key]||'')+'" placeholder="'+esc(l.otherPh)+'" aria-label="'+esc(l.otherPh)+'">':'')+
       (pick!=null?'<p class="ke-tip" aria-live="polite">'+esc(l.notedTip)+'</p>':'')+
-      (brief?'':prose(l.sameWay+': '+w.same,'ke-same'))+'</div>';
+      (brief?'':prose((plainSame?'':l.sameWay+': ')+w.same,'ke-same'))+'</div>';
   }
   function chips(list){
     if(!list||!list.length)return '';
@@ -794,7 +794,7 @@
   function subnav(p){
     if(!p.subs)return '';
     const cur=S.sub[p.id]||p.subs[0];
-    return '<div class="ke-subnav" role="group" aria-label="'+esc(L().subNav)+'">'+p.subs.map(s=>'<button type="button" class="ke-subbtn" data-wtab="'+s+'" aria-pressed="'+(s===cur)+'">'+esc(L().subs[s])+'</button>').join('')+'</div>';
+    return '<div class="ke-subnav" role="group" aria-label="'+esc(L().subNav)+'">'+p.subs.map(s=>'<button type="button" class="ke-subbtn" data-wtab="'+s+'" aria-pressed="'+(s===cur)+'">'+esc(L().subs[s]||lightSectionLabel(s))+'</button>').join('')+'</div>';
   }
   function figure(F,art,handles,label,wall){
     return '<figure class="u4h-svg-wrap ke-fig" data-wall="'+(wall||'')+'">'+svgOpen(F,label)+'<g class="ke-art">'+art+'</g><g class="ke-handles">'+(handles||'')+'</g></svg><figcaption>'+esc(label)+'</figcaption></figure>';
@@ -878,9 +878,9 @@
     if(!PH||!PH[which])return '';
     const es=S.lang==='es';
     if(which==='sinkWall'){
-      const sum=es?'Foto real del muro de la tarja (antes de tablaroca)':'Real framing photo of sink wall (before drywall)';
+      const sum=es?'Foto del muro de la tarja (antes de tablaroca)':'Framing photo of sink wall (before drywall)';
       const cap=es?'De frente al muro sur: postes nuevos 2×4 con cavidad trasera vacía (26″–59″), tubo a ~20″ a la izquierda y desagüe bajo la ventana.':'Facing the sink wall: new 2×4 cover-wall studs with empty rear cavity (26″–59″), ~20″ pipe on the left, and sink drain under the window.';
-      return '<div class="ke-card"><h3 style="margin-top:0">'+esc(sum)+'</h3><figure class="ke-fig" style="margin:6px 0"><img src="'+PH.sinkWall.uri+'" alt="'+esc(cap)+'" style="width:100%;max-height:320px;object-fit:cover;border-radius:6px;display:block"><figcaption>'+esc(cap)+'</figcaption></figure></div>';
+      return '<div class="ke-card"><h3 style="margin-top:0">'+esc(sum)+'</h3><figure class="ke-fig" style="margin:6px 0"><img src="'+PH.sinkWall.uri+'" alt="'+esc(cap)+'" style="width:100%;max-height:320px;object-fit:cover;border-radius:6px;display:block"><figcaption>'+esc(cap.replace(/^[^:]+: /,''))+'</figcaption></figure></div>';
     }
     if(which==='rangeWall'){
       const sum=es?'Foto real del muro de la estufa (antes de tablaroca)':'Real framing photo of range wall (before drywall)';
@@ -935,7 +935,7 @@
       const F=F_SOUTH();
       s+=figure(F,southArt(F),southHandles(F),wallTitle('south'),'south')+chips(p.circuits)+subnav(p)+boxSheet()+sitePhotoCard('sinkWall');
       s+='<div data-crew-slot="actions">'+fieldCard('Sink wall outlet height',['counterH'])+fieldCard('South 1 position',['S1'])+fieldCard('South 2 position',['S2'])+fieldCard('Under-sink box',['DW-GD','DW-GD:h'])+'</div>'+counterCheck('south');
-      s+=ownerCard('Disposal')+ownerCard('Dishwasher model');
+      s+=ownerCard('Disposal',false,true)+ownerCard('Dishwasher model',false,true);
     }
     return s+(sub==='3.2'?quick(['row']):quick(['counterH','S1','S2','DW-GD','DW-GD:h']))+bottom('south');
   }
@@ -1006,26 +1006,41 @@
     s+=T(350,295,es?'Blanco 14/2 (15 A) · 4 cajas de techo aptas para luminaria · sellar solera superior':'White 14/2 (15 A) · 4 fixture-rated ceiling boxes · fire-caulk top-plate holes','ke-t ke-small');
     return s+'</svg>';
   }
+  // Reuse the already-issued headings in each language for the subsection buttons.
+  function lightSectionLabel(sub){
+    const source={'5.1':['g-go5-run',1],'5.2':['g-go5-boxes',0],'5.3':['g-go5-pull',0]}[sub];
+    return source?blk(source[0],source[1]).h.replace(/^\d+\s+/,sub+' '):'';
+  }
+  // Numbered cable legs have their own heading and instruction, matching their route in the drawing.
+  function lightRunSteps(list){
+    return list.map(text=>{
+      const leg=text.match(/^(\d+\. [^:]+):\s*(.+)$/);
+      return leg?'<section class="ke-card ke-run-leg"><h4>'+esc(leg[1])+'</h4>'+prose(leg[2])+'</section>':ul([text]);
+    }).join('');
+  }
   function partLights(){
-    const es=S.lang==='es',ids=['g-go5-run','g-go5-boxes','g-go5-pull'];
+    const es=S.lang==='es',p=PARTS[5],sub=S.sub.lights||'5.1';
+    const ids=[{'5.1':'g-go5-run','5.2':'g-go5-boxes','5.3':'g-go5-pull'}[sub]];
     let s=head(5,partIntro('g-go5-run'));
     s+='<figure class="u4h-svg-wrap ke-fig" data-wall="lights">'+lightsArt()+'<figcaption>'+esc(es?'Circuito 8: caja metálica en ático (tamaño por definir), 2 atenuadores en entrada y 4 luces de techo':'Circuit 8: metal attic box (size TBD), 2 entry dimmers, and 4 ceiling light boxes')+'</figcaption></figure>';
-    s+=chips(['8']);
+    s+=chips(['8'])+subnav(p);
     s+='<div data-crew-slot="actions">';
     ids.forEach(id=>{
       const w=Wd(id);
       (w.blocks||[]).forEach(b=>{
         if(!b.h)return;
-        const body=ul(b.list||[])+(b.text?prose(b.text.split('\n').filter(x=>!/^(Tools & parts|Herramientas)/i.test(x)).join('\n')):'');
+        const body=(id==='g-go5-pull'?lightRunSteps(b.list||[]):ul(b.list||[]))+(b.text?prose(b.text.split('\n').filter(x=>!/^(Tools & parts|Herramientas)/i.test(x)).join('\n')):'');
         if(b.h||body)s+='<div class="ke-card"><h3>'+esc(b.h)+'</h3>'+body+'</div>';
       });
     });
     s+='</div>';
-    if(PH&&PH.ceilingBox){
+    if(sub==='5.2'&&PH&&PH.ceilingBox){
       const cap=es?'Caja de techo apta para luminaria (4 en total: 1 central, 2 plafones sur, 1 colgante a 87″) y conectores Wago 221':'Fixture-rated ceiling box (4 total: 1 main, 2 south flush mounts, 1 sink pendant at 87″) & Wago 221 lever connectors';
       s+='<div class="ke-card"><h3 style="margin-top:0">'+esc(es?'Cajas de techo y conectores':'Ceiling boxes & connectors')+'</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px"><figure style="margin:0;padding:8px;border:1px solid #cdd8d5;border-radius:6px;background:#fff"><img src="'+PH.ceilingBox.uri+'" alt="'+esc(cap)+'" style="width:100%;height:96px;object-fit:contain;display:block"><figcaption style="font-size:12px;margin-top:4px;color:#1d2326">'+esc(es?'Caja de techo para luminaria (×4)':'Fixture-rated ceiling box (×4)')+'</figcaption></figure>'+(PH.wago221?'<figure style="margin:0;padding:8px;border:1px solid #cdd8d5;border-radius:6px;background:#fff"><img src="'+PH.wago221.uri+'" alt="Wago 221" style="width:100%;height:96px;object-fit:contain;display:block"><figcaption style="font-size:12px;margin-top:4px;color:#1d2326">'+esc(es?'Conectores Wago 221':'Wago 221 lever connectors')+'</figcaption></figure>':'')+'</div></div>';
     }
-    s+=ownerCard('Pendant fixture')+ownerCard('Dimmer model');
+    if(sub==='5.2')s+=ownerCard('Pendant fixture')+ownerCard('Dimmer model');
+    // The unresolved grouping affects the cable runs as well as the ceiling boxes.
+    if(sub==='5.3')s+=prose(blk('g-go5-boxes',1).text.split('\n')[0]);
     return s+bottom('lights');
   }
   function closeCounts(){

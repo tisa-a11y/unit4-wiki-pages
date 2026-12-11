@@ -179,6 +179,66 @@ class InteractivePlanBrowserTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(state, {"pressed": 0, "checked": 0, "typed": 0, "set": 0, "handles": 0, "sheets": 0}, f"{step} {sub}")
         self.assertEqual(self.errors, [])
 
+    async def test_lighting_subsections_preserve_guided_actions_and_stay_readable(self):
+        from test_interactive_plan_readability import (
+            EXTRACT_READABILITY_JS, MAX_STEP_WORDS_EN, MAX_STEP_WORDS_ES,
+            MAX_BLOCK_WORDS_EN, MAX_BLOCK_WORDS_ES,
+        )
+        normalize = lambda text: re.sub(r"[:\s]+", " ", text).strip()
+        for lang, stage_limit, block_limit in (
+            ("en", MAX_STEP_WORDS_EN, MAX_BLOCK_WORDS_EN),
+            ("es", MAX_STEP_WORDS_ES, MAX_BLOCK_WORDS_ES),
+        ):
+            for width in (390, 1100):
+                await self.page.set_viewport_size({"width": width, "height": 900})
+                await self.open("lights", lang)
+                sections = await self.page.locator("[data-wtab]").evaluate_all(
+                    "buttons => buttons.map(button => button.dataset.wtab)"
+                )
+                self.assertEqual(sections, ["5.1", "5.2", "5.3"])
+                seen = []
+                for section in sections:
+                    await self.page.click(f'[data-wtab="{section}"]')
+                    self.assertEqual(await self.page.locator(
+                        '.ke-subbtn[aria-pressed="true"]'
+                    ).get_attribute("data-wtab"), section)
+                    snapshot = await self.page.evaluate(EXTRACT_READABILITY_JS)
+                    label = f"{lang} {width}px {section}"
+                    self.assertLessEqual(snapshot["stage_words"], stage_limit, label)
+                    for block in snapshot["blocks"]:
+                        self.assertLessEqual(block["words"], block_limit, (label, block))
+                    self.assertLessEqual(await self.page.evaluate(
+                        "document.documentElement.scrollWidth - window.innerWidth"
+                    ), 2, label)
+                    seen.append(await self.page.locator('.ke-part').inner_text())
+                    if section in ("5.2", "5.3"):
+                        question = await self.page.evaluate(
+                            "JSON.parse(document.querySelector('#ke-guided').textContent)"
+                            f".{lang}['g-go5-boxes'].blocks[1].text.split('\\n')[0]"
+                        )
+                        self.assertIn(normalize(question), normalize(seen[-1]), label)
+                source = await self.page.evaluate(
+                    "lang => { const words=JSON.parse(document.querySelector('#ke-guided').textContent)[lang];"
+                    "return ['g-go5-run','g-go5-boxes','g-go5-pull'].flatMap(id=>"
+                    "words[id].blocks.filter(b=>b.h).flatMap(b=>[b.h,...b.list,..."
+                    "b.text.split('\\n').filter(t=>! /^(Tools & parts|Herramientas)/i.test(t))])); }", lang
+                )
+                all_seen = normalize(" ".join(seen))
+                for text in source:
+                    self.assertIn(normalize(text), all_seen, (lang, width, text))
+                await self.page.click('[data-wtab="5.2"]')
+                self.assertEqual(await self.page.locator('.ke-owner').count(), 2)
+                self.assertEqual(await self.page.locator(
+                    '.ke-owner [aria-pressed="true"]'
+                ).count(), 0)
+                await self.page.locator('.ke-chip[data-circuit="8"]').click()
+                await self.page.click('[data-wtab="5.3"]')
+                await self.page.click('[data-wtab="5.2"]')
+                self.assertEqual(await self.page.locator(
+                    '.ke-chip[data-circuit="8"][aria-pressed="true"]'
+                ).count(), 1)
+        self.assertEqual(self.errors, [])
+
     async def test_drag_and_slider_stay_in_sync(self):
         await self.open("fridge")
         handle = self.page.locator('.ke-handle[data-key="E1"]')
