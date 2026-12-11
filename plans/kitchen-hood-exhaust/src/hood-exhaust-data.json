@@ -116,8 +116,8 @@
     {
       "item": "Duct connections and seals",
       "plain_item": "Duct connections and seals",
-      "spec": "Compatible duct connections, mechanical fasteners and sealant rated for the actual metal duct.",
-      "plain_spec": "Compatible duct connections, mechanical fasteners and sealant rated for the actual metal duct.",
+      "spec": "Compatible mechanical connections and seals; reviewed 2025 requirement specifies UL 181A mastic or metal tape. Confirm applicable requirement and actual products.",
+      "plain_spec": "Compatible mechanical connections and seals; reviewed 2025 requirement specifies UL 181A mastic or metal tape. Confirm applicable requirement and actual products.",
       "net_needed": "Measure joint count and confirm product instructions.",
       "buy_qty": "Verify stock and measured requirement",
       "guided_buy_qty": "Verify stock and measured requirement",
@@ -235,7 +235,7 @@
     }
   ],
   "source_status": {
-    "basis": "Kitchen SPEC and CURRENT-DECISIONS, December 11; exact appliance manuals; current SF code review pending.",
+    "basis": "Kitchen SPEC and CURRENT-DECISIONS, December 11; exact appliance manuals; bounded SF/CA primary-source review completed December 11. Applicable project edition and final assembly remain unresolved.",
     "builder_audit": "R10 source audit found cancelled box work, unsupported roof details and an omitted collar overlap in the nominal top-pipe cut. Do not use R10 cut quantities as field instructions.",
     "cover": "No ceiling box. Sheet-metal extension remains an open decision; further detailing is deferred.",
     "priority": "Attic duct and roof exit; Builder technical basis first, then Guided, then Interactive.",
@@ -282,6 +282,37 @@
     "electrical_cable": "white 14/2 copper + equipment ground",
     "inferred_whip_allowance_in": 12,
     "inferred_whip_allowance_status": "planning allowance, not OEM; verify the actual connector, box and cover clearance",
-    "roof_covering_status": "Owner answered Not known yet, December 11; identify on site before selecting waterproofing."
+    "roof_covering_status": "Owner answered Not known yet, December 11; identify on site before selecting waterproofing.",
+    "verified_requirements": {
+      "outlet": "Independent smooth metal hood duct discharges outdoors; never into the attic or old chase.",
+      "joint_seal": "Mechanically fasten and seal connections. The reviewed 2025 domestic requirement specifies UL 181A mastic or metal tape. Exact product, fasteners and joint detail remain open.",
+      "cap_screen": "Corrosion-resistant screen openings 1/4 to 1/2 inch; verify the actual domestic cap.",
+      "backdraft": "Backdraft protection required in reviewed domestic provisions; verify actual damper and hood/cap compatibility.",
+      "roof_survey": "Record property lines and building openings (reviewed minimum separation: 3 ft), public ways (reviewed minimum discharge height: 10 ft above), and every ventilation intake. These are survey checks, not a selected exit location.",
+      "intake_separation": "2022 domestic rule states 10 ft from forced-air inlets; 2025 refers to intake classification and Table 402.4.1. Resolve applicability/classification before positioning. No 3-ft-above shortcut is verified.",
+      "waterproofing": "Use flashing and a complete detail compatible with the actual roof covering and its approved installation instructions. No cone, curb, opening size or upstand height is selected.",
+      "ceiling_closure": "Identify the actual ceiling assembly and matching penetration protection; a generic caulk or mineral-wool recipe is not established.",
+      "makeup_air": "Evaluate interaction with combustion appliances and concurrent exhaust. No natural-infiltration pass, damper size or control design is established."
+    }
+  },
+  "code_basis": {
+    "review_record": "to-triage/2026-12-11_agent_Hood-SF-Code-Check.md",
+    "review_sha256": "e4b175c628e4e4518c7d11c04dab7d5e9cdb2a507f38193c1952bab6cb0a4fdf",
+    "applicable_edition": null,
+    "status": "Conditional source basis; not final installation compliance or a selected assembly.",
+    "sources": {
+      "cmc_2025": "https://epubs.iapmo.org/2025/CMC/",
+      "cmc_2022": "https://epubs.iapmo.org/2022/CMC/index.html",
+      "sf_domestic_hood": "https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_building/0-0-0-85367",
+      "sf_m07": "https://media.api.sf.gov/documents/Information_Sheet_M-07_8.6.26.pdf",
+      "cbc_roof_2025": "https://codes.iccsafe.org/content/CABC2025P2/chapter-15-roof-assemblies-and-rooftop-structures",
+      "cbc_penetration_2025": "https://codes.iccsafe.org/content/CABC2025P2/chapter-7-fire-and-smoke-protection-features"
+    },
+    "limitations": [
+      "Applicable edition not established; no accepted plan-review date found.",
+      "2022 and 2025 CMC domestic provisions compared; historic SF amendments and 2022 CBC not fully reviewed.",
+      "No final roof, support, joint or penetration assembly selected.",
+      "No source basis found in reviewed provisions for a universal cone, curb or eight-inch upstand; product requirements remain open."
+    ]
   }
 }
