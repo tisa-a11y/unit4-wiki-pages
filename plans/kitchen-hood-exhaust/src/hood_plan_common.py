@@ -107,3 +107,15 @@ def crew_requirements(d):
         'ceiling_closure':'Identify the ceiling assembly and the penetration protection it needs before closing the opening.',
         'makeup_air':'Check interaction with combustion appliances and other exhaust fans. The makeup-air design is still open.'
     }
+
+def withdraw_html(doc):
+    """Quarantine the owner-rejected R11 candidate without changing its work content."""
+    banner='<aside id="plan-withdrawal" role="alert"><strong>Withdrawn · Owner rejected this edition</strong>The hood is already hung. The remaining duct-to-roof instructions are being rebuilt. Do not build from this plan.</aside>'
+    style='<style id="withdrawal-style">#plan-withdrawal{position:sticky;top:0;z-index:1000;padding:12px 18px;background:#7b1e24;color:#fff;font:16px/1.4 system-ui,sans-serif;border-bottom:3px solid #e7a8aa}#plan-withdrawal strong{display:block;margin-bottom:3px}.sheet:before{content:"Withdrawn — rejected edition; do not build from this plan.";display:block;padding:8px 10px;margin-bottom:14px;border:2px solid #a33137;color:#a33137;background:#fff;font:700 14px/1.35 system-ui,sans-serif}@media print{#plan-withdrawal{position:static}}</style>'
+    if 'id="plan-withdrawal"' not in doc:
+        doc=doc.replace('<body>','<body>'+banner,1)
+    if 'id="withdrawal-style"' not in doc:
+        doc=doc.replace('</head>',style+'</head>',1)
+    doc=re.sub(r'<title>(?!Withdrawn)(.*?)</title>',r'<title>Withdrawn — \1</title>',doc,count=1,flags=re.S)
+    doc=re.sub(r'(<a[^>]+href="(?:builder-en|guided-en|readability-preview-en)\.pdf"[^>]*>)PDF(</a>)',r'\1Rejected PDF\2',doc)
+    return doc

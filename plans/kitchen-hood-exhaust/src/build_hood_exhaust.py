@@ -5,7 +5,7 @@ Use --builder-only or --guided-only for a bounded regeneration. PDFs use plain C
 from __future__ import annotations
 import argparse,json,re
 from pathlib import Path
-from hood_plan_common import esc,inch,dims,number,svg,mounting_svg,assembly_svg,cut_svg,component_card
+from hood_plan_common import esc,inch,dims,number,svg,mounting_svg,assembly_svg,cut_svg,component_card,withdraw_html
 
 HERE=Path(__file__).resolve().parent
 PLAN_DIR=HERE.parent
@@ -66,7 +66,7 @@ def build_builder_html(d):
     pages.append(sheet(d,'he-06','Materials, prerequisites and checks','A working technical schedule. Verify stock and actual requirements before arranging material.',body))
     labels=['Route & datums','Mount & power','Duct & support','Roof functions','Field cut','Materials & checks']
     nav=''.join(f'<a href="#he-{i+1:02}">{label}</a>' for i,label in enumerate(labels))
-    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kitchen hood exhaust — Builder review draft</title><style>'+CSS+'</style></head><body><header class="top no-print"><strong>Hood exhaust · Builder draft</strong><a href="builder-en.pdf">PDF</a><a href="guided-en.html">Field guide</a></header><nav class="contents no-print" aria-label="Builder sheets">'+nav+'</nav><main>'+''.join(pages)+'</main></body></html>'
+    return withdraw_html('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kitchen hood exhaust — Builder review draft</title><style>'+CSS+'</style></head><body><header class="top no-print"><strong>Hood exhaust · Builder draft</strong><a href="builder-en.pdf">PDF</a><a href="guided-en.html">Field guide</a></header><nav class="contents no-print" aria-label="Builder sheets">'+nav+'</nav><main>'+''.join(pages)+'</main></body></html>')
 
 
 def build_readability_sample(guided_html):
@@ -80,7 +80,7 @@ def build_readability_sample(guided_html):
     sections[1]=sections[1].replace('</section>','<nav class="part-nav no-print"><a href="#overview">Back to overview</a></nav></section>')
     body=''.join(sections).replace('g-part-0','overview').replace('g-part-1','hood-mount')
     style=style.replace('#g-part-1','#hood-mount')
-    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hood exhaust — English readability sample</title><style>'+style+'</style></head><body><header class="top no-print"><small><strong>Kitchen hood exhaust</strong><br>English readability sample</small><a href="#hood-mount">Hood mounting</a></header><main>'+body+'</main></body></html>'
+    return withdraw_html('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hood exhaust — English readability sample</title><style>'+style+'</style></head><body><header class="top no-print"><small><strong>Kitchen hood exhaust</strong><br>English readability sample</small><a href="#hood-mount">Hood mounting</a></header><main>'+body+'</main></body></html>')
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);group=parser.add_mutually_exclusive_group();group.add_argument('--builder-only',action='store_true');group.add_argument('--guided-only',action='store_true');args=parser.parse_args()

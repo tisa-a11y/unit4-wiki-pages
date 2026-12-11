@@ -1,6 +1,30 @@
-# SAVE-POINT — Kitchen Hood Exhaust English review draft
+# SAVE-POINT — Kitchen Hood Exhaust: withdrawn / owner rejected
 
-## Current R11 draft — 2026-12-11T12:16:50Z
+## Current status — 2026-12-11T12:34:15Z
+
+**Withdrawn. Tisa rejected candidate `637b45397978b5fa1082d07a93660984a52042df`. Do not build from or publish that edition.** Its source/history is preserved. It was pushed to the working branch after the normal gates, but there is no PR, merge, publication or owner approval.
+
+**Accepted current field state: the hood is already hung.** The remaining scope is the connection/duct route above the installed hood, through the attic to the roof exit. Do not send the crew through remounting instructions. The owner rejected the many short pages and component descriptions in place of useful installation steps and requirements. The replacement must use a few substantive work groupings; component photos should explain the installation detail they serve.
+
+**Current action is quarantine only.** Builder, Guided and sample HTML each show a sticky “Withdrawn · Owner rejected this edition” banner, plus a withdrawn label on every section. Their generators apply the same quarantine so regeneration cannot silently restore an apparently current draft. Links to the old candidate PDFs are labeled “Rejected PDF.” Work content has not been redesigned. Await the vent-design specialist's technical brief before a new Builder/Guided edition.
+
+- Root owns the governing rejection record and `src/hood-exhaust-data.json` status (`R11-WITHDRAWN`).
+- Correct Mac-local preview URLs: `http://127.0.0.1:8768/plans/kitchen-hood-exhaust/builder-en.html`, `http://127.0.0.1:8768/plans/kitchen-hood-exhaust/guided-en.html`, and `http://127.0.0.1:8768/plans/kitchen-hood-exhaust/readability-preview-en.html`. Earlier receipts omitted the `plans/kitchen-hood-exhaust/` path; corrected below. No remote HTML/iPhone route is claimed.
+- **PDFs were not regenerated for this withdrawal.** Their bytes remain those of the rejected candidate. Root renamed the Drive copies WITHDRAWN/REJECTED. The unchanged local PDFs are historical; the HTML banners do not retroactively alter PDF bytes.
+- Direct quarantine check: all three in-memory generators retained exactly one withdrawal banner; all six 390px/1440px anchored previews showed the sticky banner and per-section withdrawn label with no horizontal overflow. Generator Python compilation passed. No broad push gate was run for this local quarantine; no push is authorized in this subtask.
+- Next owner: root obtains the buildable technical brief; the plan author then rebuilds Builder first for only the remaining installed-hood-to-roof work, and derives a compact useful Guided edition. Preserve the current source/data/photo ownership and the rejected history.
+
+### Unchanged rejected PDF pins
+
+- `readability-preview-en.pdf`: `f7fdd67f809b6a67e886c633a1f65b99fe64632678af049d626b679d2d3c7e28`
+- `builder-en.pdf`: `0e75a171fe0fe282130d0a76794bfd55d14e7e1084bd3a5f54a4992654392a05`
+- `guided-en.pdf`: `fbedda07f317771d8f9b0a7f852b55ed8aa42d368278f879bdef7c422d424806`
+
+---
+
+# Rejected R11 candidate — historical author receipt
+
+## Rejected candidate 637b453 — previous author record — 2026-12-11T12:16:50Z
 
 **Status: corrected Builder and matching English Guided presentation draft; technical review still open.** Survey/preparation only. No installation release, English approval, push, merge or publication is claimed. Spanish waits for Tisa's approved English version. Interactive remains the older R10 consumer and still requires source reconciliation.
 
@@ -10,7 +34,7 @@
 - Root owns `src/hood-exhaust-data.json`, canonical project records, source/code acceptance, ordinary push gates and PR/publication. Root committed R11 facts and component photos in `510eab6`; the accepted code basis and generalized joint-overlap rule are included through root commit `5871087`.
 - `/root/hood_english_sample` owns Builder/Guided renderers, new focused `src/hood_plan_common.py`, their EN HTML/PDFs, sample HTML/PDF and this save point. Preserve the other owners' changes.
 - Current outputs: **Builder 6 Letter pages; Guided 10 Letter pages/work segments; sample 2 Letter pages.** This supersedes the first 9-page readability draft committed in `b07540e`.
-- Root presented the corrected English candidate visibly to Tisa in the Codex in-app browser at **2026-12-11T12:15:12Z**: `http://127.0.0.1:8768/guided-en.html` overview, then `#g-part-4` roof photographs; the tab was marked Deliverable. Root also visually read Builder `#he-04`. This is a Mac-local preview; no remote HTML/iPhone route is claimed. Owner approval and publication remain pending. Independent technical re-review is in progress against the pinned candidate.
+- Root presented the corrected English candidate visibly to Tisa in the Codex in-app browser at **2026-12-11T12:15:12Z**: `http://127.0.0.1:8768/plans/kitchen-hood-exhaust/guided-en.html` overview, then `#g-part-4` roof photographs; the tab was marked Deliverable. Root also visually read Builder `#he-04`. This is a Mac-local preview; no remote HTML/iPhone route is claimed. Owner approval and publication remain pending. Independent technical re-review is in progress against the pinned candidate.
 
 ### What was corrected
 

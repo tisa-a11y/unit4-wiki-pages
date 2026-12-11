@@ -31,7 +31,7 @@ def page(ident, part, title, where, kit, body):
 
 
 def build_crew_guided_html(d: dict) -> str:
-    from hood_plan_common import assembly_svg,mounting_svg,cut_svg,component_card,inch,dims,esc,crew_requirements
+    from hood_plan_common import assembly_svg,mounting_svg,cut_svg,component_card,inch,dims,esc,crew_requirements,withdraw_html
     f=d['resolved_facts'];req=crew_requirements(d);r=lambda key:esc(req[key]);repo=Path(__file__).resolve().parents[3]
     photo='data:image/jpeg;base64,'+base64.b64encode((repo/'wiki-images/kitchen-west-range-open-studs.jpeg').read_bytes()).decode()
     review='<div class="review-banner"><strong>Draft · Technical review in progress</strong></div>'
@@ -90,4 +90,4 @@ def build_crew_guided_html(d: dict) -> str:
         nav=f'<nav class="next-row no-print" aria-label="Work segment navigation">{prev}{nxt}</nav><p class="paper-number">Kitchen hood exhaust · {esc(d["revision"])} · {i+1} / {len(pages)}</p>'
         output.append(doc.replace('</section>',nav+'</section>'))
     contents=''.join(f'<a href="#{ident}">{label}</a>' for ident,label in zip(ids,labels))
-    return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kitchen hood exhaust — Guided review draft</title><style>'+GUIDED_CSS+'</style></head><body><header class="top no-print"><div><strong>Hood exhaust</strong><br><small>English Guided Plan</small></div><a href="#g-part-2">Attic &amp; roof</a><a href="guided-en.pdf">PDF</a></header><details class="guide-contents no-print" id="guide-contents"><summary>Choose a work section</summary><nav class="section-nav" aria-label="Guide contents">'+contents+'</nav></details><main>'+''.join(output)+'</main></body></html>'
+    return withdraw_html('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kitchen hood exhaust — Guided review draft</title><style>'+GUIDED_CSS+'</style></head><body><header class="top no-print"><div><strong>Hood exhaust</strong><br><small>English Guided Plan</small></div><a href="#g-part-2">Attic &amp; roof</a><a href="guided-en.pdf">PDF</a></header><details class="guide-contents no-print" id="guide-contents"><summary>Choose a work section</summary><nav class="section-nav" aria-label="Guide contents">'+contents+'</nav></details><main>'+''.join(output)+'</main></body></html>')
