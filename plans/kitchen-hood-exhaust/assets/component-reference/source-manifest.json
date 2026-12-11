@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "purpose": "Manufacturer component photographs imported for the hood guide. These illustrate component appearance, not a selected product set or Unit 4 field conditions.",
+  "assets": [
+    {
+      "file": "round-metal-duct-example.jpg",
+      "source_image_url": "https://imperialgroup.s3.amazonaws.com/product/Galvanized_RoundPipe_hires.jpg",
+      "downloaded_at_utc": "2026-12-11T11:49:41+00:00",
+      "sha256": "f662f82758d9cf9b92eb8f79e5294fd72a39e089a0be55fdf62e6292e46ff257",
+      "bytes": 300718,
+      "manufacturer": "Imperial Manufacturing Group",
+      "product_name": "Galvanized Round Pipe product family",
+      "source_page_url": "https://www.imperialgroup.ca/product/galvanized-duct-pipe-fittings/round/pipe-elbows/round-pipe/",
+      "caption_en": "EXAMPLE — Smooth round metal duct. The ribbed end is crimped smaller to fit into the next section.",
+      "alt_en": "Two galvanized round duct sections with smooth walls and crimped ends on a white background.",
+      "use_limits": [
+        "Product-family photo: pictured diameter and gauge are not verified. The source lists 6-inch, 26-gauge models, but this photo does not identify one.",
+        "Use the Builder Plan for required diameter, gauge, joint direction and fastening."
+      ],
+      "status": "reference_example",
+      "unit4_site_photo": false,
+      "selected_product": false,
+      "attribution": "Image source: Imperial Manufacturing Group",
+      "visual_review": "Checked as a manufacturer photograph of the stated component; no dimensions drawn on the photograph.",
+      "width_px": 1500,
+      "height_px": 1500,
+      "media_type": "image/jpeg"
+    },
+    {
+      "file": "pipe-flashing-example.jpg",
+      "source_image_url": "https://cdn.famcomfg.com/2013/04/FP_MAIN-scaled.jpg",
+      "downloaded_at_utc": "2026-12-11T11:49:41+00:00",
+      "sha256": "a6af31530e8e7bebbb5af38882188730a18f2ab431c744ec4bfc69fc4b7414ba",
+      "bytes": 83921,
+      "manufacturer": "FAMCO",
+      "product_name": "FP Pipe Flashing — Flat Pitch Roof",
+      "source_page_url": "https://www.famcomfg.com/product/pipe-flashing-flat-pitch-roof/",
+      "caption_en": "EXAMPLE — Pipe flashing. Its collar and flat flange form part of the weatherproofing around a pipe.",
+      "alt_en": "Galvanized pipe flashing with a raised round collar and a broad flat flange.",
+      "roof_compatibility": "Unknown for Unit 4; actual roof membrane and complete detail remain unverified.",
+      "use_limits": [
+        "Manufacturer says this flashing is not designed to support a cap.",
+        "No claim that this piece mates with the pictured cap or that either is selected.",
+        "Do not interpret the visible collar height as a required project dimension."
+      ],
+      "status": "reference_example",
+      "unit4_site_photo": false,
+      "selected_product": false,
+      "attribution": "Image source: FAMCO",
+      "visual_review": "Checked as a manufacturer photograph of the stated component; no dimensions drawn on the photograph.",
+      "width_px": 2560,
+      "height_px": 2560,
+      "media_type": "image/jpeg"
+    },
+    {
+      "file": "roof-exhaust-cap-example.jpg",
+      "source_image_url": "https://cdn.famcomfg.com/2019/06/GN_MAIN-1-scaled.jpg",
+      "downloaded_at_utc": "2026-12-11T11:49:41+00:00",
+      "sha256": "93cc8de45a1f0ed935e5bb35775240a1f23606cc40f28da182207a4cf7a144d7",
+      "bytes": 104980,
+      "manufacturer": "FAMCO",
+      "product_name": "GN Goose Neck Exhaust Roof Vent — Galvanized",
+      "source_page_url": "https://www.famcomfg.com/product/goose-neck-exhaust-roof-vent-galvanized/",
+      "caption_en": "EXAMPLE — Roof exhaust cap. The curved cover shelters the screened outlet; this product also has a damper inside.",
+      "alt_en": "Galvanized gooseneck exhaust roof cap with a screened outlet and flat base flange.",
+      "roof_compatibility": "Unknown for Unit 4; this photograph does not establish flat-roof suitability.",
+      "use_limits": [
+        "Manufacturer describes a kitchen/bath exhaust product family including 6-inch size; exact size in photo is not verified.",
+        "The damper is described by the manufacturer but not visible in this photograph.",
+        "The flat base flange does not establish compatibility with the Unit 4 roof.",
+        "Do not depict this cap and the separate flashing example as a selected assembly."
+      ],
+      "status": "reference_example",
+      "unit4_site_photo": false,
+      "selected_product": false,
+      "attribution": "Image source: FAMCO",
+      "visual_review": "Checked as a manufacturer photograph of the stated component; no dimensions drawn on the photograph.",
+      "width_px": 2560,
+      "height_px": 2560,
+      "media_type": "image/jpeg"
+    },
+    {
+      "file": "duct-support-ring-example.jpg",
+      "source_image_url": null,
+      "source_pdf_url": "https://stlpimeuscprod.z1.web.core.windows.net/assets/ODlmZjk1MzEtMTFjMC00ODZkLTg2MTYtYzQ0MzExMjNkOTUw/5250527831060242351/DRSN.pdf",
+      "source_pdf_sha256": "aa34fed85ef1c8a690e35f4cc30f28f1138baa18ad8eda3c3421f09761b0b7b7",
+      "source_pdf_page": 1,
+      "source_pdf_image_name": "Im1.jpg",
+      "downloaded_at_utc": "2026-12-11T11:50:51+00:00",
+      "sha256": "2269816ed3d66541ff96bd25879915763a5bb42c8312383751fcdca9a723b920",
+      "bytes": 10976,
+      "extraction": "Embedded photographic image Im1.jpg extracted from PDF page 1; no crop or drawn overlay.",
+      "manufacturer": "Lindab",
+      "product_name": "DRSN Circular Suspension",
+      "source_page_url": "https://www.lindab.com/Catalog/ventilation-systems/air-distribution/duct-suspension-and-support-systems/circular-suspensions/drsn/",
+      "caption_en": "EXAMPLE — Duct support ring. The metal band closes around the duct and connects to a separate support.",
+      "alt_en": "Circular metal duct suspension ring with two bolted closure tabs and a mounting connection.",
+      "use_limits": [
+        "Mechanism example only; not a selected support or verified fit for the project duct.",
+        "The manufacturer offers metric sizes; do not substitute 150 mm for 6 inches based on this picture.",
+        "The image does not show a completed connection to framing or prove axial restraint for a vertical riser."
+      ],
+      "status": "reference_example",
+      "unit4_site_photo": false,
+      "selected_product": false,
+      "attribution": "Image source: Lindab",
+      "visual_review": "Checked as a manufacturer photograph of the stated component; no dimensions drawn on the photograph.",
+      "width_px": 502,
+      "height_px": 396,
+      "media_type": "image/jpeg"
+    }
+  ]
+}

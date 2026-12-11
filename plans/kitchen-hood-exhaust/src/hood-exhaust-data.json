@@ -1,12 +1,12 @@
 {
   "plan_slug": "kitchen-hood-exhaust",
-  "revision": "R10",
-  "issue_date_human": "December 9, 2026",
-  "status": "Hold: Pre-Cut Site & Air Checks · Both Options Included",
+  "revision": "R11-DRAFT",
+  "issue_date_human": "December 11, 2026",
+  "status": "Draft — technical review · Survey only",
   "address": "1231 11th Avenue Unit 4, San Francisco, CA",
   "room": "Kitchen — West Range Wall (Hood Exhaust & Flat-Roof Exit)",
-  "governing_hold": "Before cutting the flat roof: confirm dry weather with active roof/attic leak dry-check, plumb-line check from the existing 6\" ceiling hole across the 66\" attic, and heating contractor makeup-air check (Path A natural infiltration passes draft check, or Path B interlocked fresh-air damper scope confirmed so the 685 cubic-feet-per-minute hood cannot pull gas-furnace exhaust backward).",
-  "rafter_stop_rule": "Never cut a roof rafter. If a rafter sits on the 33\" plumb mark in the attic, stop work and ask the owner before cutting.",
+  "governing_hold": "Survey only. Confirm the actual straight route and framing, a dry roof/attic, a compatible roof outlet and waterproofing detail, and the makeup-air requirements before installation, further cuts or final connections. Do not cut a second ceiling opening. Keep the old chase separate.",
+  "rafter_stop_rule": "Never cut a roof rafter. If framing crosses the proposed straight route, stop and resolve the route before cutting.",
   "appliances": {
     "hood": {
       "name": "Range Hood",
@@ -32,7 +32,7 @@
       "width_in": "30\"",
       "cooktop_aff_in": "36\"",
       "hood_clearance_above_cooktop_in": "30\" to 36\" (Viking installation manual page 11)",
-      "hood_bottom_aff_range_in": "66\" minimum up to 12\" below the roughed-in 1-gang electrical box cover-plate bottom (70-1/4\" if cover-plate bottom sits at 82-1/4\" above finished floor; 72\" Viking ceiling if plate sits higher)",
+      "hood_bottom_aff_range_in": "30 to 36 inches above the actual cooktop per Viking manual; with a 36-inch cooktop this is 66 to 72 inches above finished floor. Also verify the actual electrical connection clearance; the former 12-inch plate allowance was a planning calculation, not an OEM requirement.",
       "hood_bottom_planned_aff_in": "67\"",
       "hood_bottom_planned_subfloor_in": "67-3/4\"",
       "rear_trim": "1\" low island trim (full-height 1/2\" HardieBacker and tile on wall behind range)",
@@ -57,188 +57,149 @@
     "recorded_attic_clear_height_in": "66\"",
     "recorded_attic_clear_height_ft_in": "5 ft 6 in (recorded near attic hatch; verify clear height at 33\" hood plumb line)",
     "roof_framing_in": "10\" nominal (8\" to 12\" flat-roof rafters and sheathing; verify in field)",
-    "above_roof_flashing_cone_in": "Option A: 8\" to 12\" tall-cone flashing jack (cone + 4\" pipe top = 12\" to 16\") | Option B: 2x10/2x12 wood roof curb at least 8\" above membrane (curb + 3\" pipe top = 12-1/4\" to 14-1/4\")",
-    "above_roof_cap_discharge_clear_in": "12\" to 18\" clear discharge opening above flat roof under BOTH Option A and Option B (raised 6\" metal gooseneck damper cap)",
-    "above_roof_pipe_riser_in": "Option A: cone height + 4\" (12\" to 16\"; 14\" nominal at 10\" cone) | Option B: curb height + 3\" (12-1/4\" at 2x10 curb; 14-1/4\" at 2x12 curb)",
-    "total_straight_pipe_in": "142-3/4\" nominal Option A / 141\" to 143\" nominal Option B (135\" to 151\" full buying range across both options, 67\" to 72\" hood, and 3\" framing variation)",
-    "total_straight_pipe_ft": "11 ft 3 in to 12 ft 7 in rounded buying range across both Option A and Option B (3 sticks of 5 ft = 15 ft)",
+    "above_roof_flashing_cone_in": "OPEN — measure the actual route and resolve the selected roof assembly before a final cut or quantity.",
+    "above_roof_cap_discharge_clear_in": "OPEN — measure the actual route and resolve the selected roof assembly before a final cut or quantity.",
+    "above_roof_pipe_riser_in": "OPEN — measure the actual route and resolve the selected roof assembly before a final cut or quantity.",
+    "total_straight_pipe_in": "OPEN — measure the actual route and resolve the selected roof assembly before a final cut or quantity.",
+    "total_straight_pipe_ft": "OPEN — measure the actual route and resolve the selected roof assembly before a final cut or quantity.",
     "elbows_count": "None (straight vertical 6\" pipe assembled one 5-ft section at a time)",
-    "zephyr_equivalent_length_ft": "42 equivalent ft under both options (12 ft straight 6\" smooth pipe plus 30 ft raised roof cap; maker limit is 100)",
-    "ceiling_box_cuts": {
-      "inside_clear_opening": "8-7/8\" wide by 7-5/8\" deep under both Option A and Option B (1/8\" clearance per side around 8-5/8\" by 7-1/2\" stainless cover)",
-      "option_a_butt_lap_pine": "Option A (Square Butt-Lap 1x14 Primed Pine): one 10-3/8\" square front face overlapping two 7-5/8\" square side returns, ripped to (measured ceiling gap + 1\" overlap) tall",
-      "option_b_mitered_poplar": "Option B (45-Degree Mitered 3/4\" Primed Poplar): one 10-3/8\" outer-width mitered front + two 8-3/8\" outer-depth mitered sides (glued & cross-pinned on bench so zero end-grain shows on front edges), ripped to (measured ceiling gap + 1\" overlap) tall",
-      "cleats": "Shared by Option A & Option B: four 2x2 corner cleat blocks (each 1-1/2\" tall vertically by 1-1/2\" wide by 1-3/4\" running out from wall tile so each stays at least 9/16\" clear of the 6\" pipe), pre-drilled slightly toward the outer boards and fastened up from below into two 12\" flat 2x4 attic blocks (0\" to 12\" off the west-wall top plate flush alongside the south and north edges of the 6-1/2\" hole, ~1/4\" clear of the 6\" pipe) using #10 x 3-1/2\" screws up to 1\" plaster or #10 x 4\" screws for 1\" to 1-1/2\" plaster"
-    },
+    "zephyr_equivalent_length_ft": "Actual straight length plus the maker’s roof-cap allowance of 30 equivalent feet; total must stay within the maker’s 100-foot limit. Actual airflow is not established by this calculation.",
     "hd1_box": {
       "type": "1-gang 2\" by 3\" metal wall box (2-3/4\" cover plate) set 1\" proud of studs so its face finishes flush with 1/2\" HardieBacker and tile",
       "height_aff_in": "Measure installed cover-plate bottom on site (planned band about 82-1/4\" to 85-1/4\" above finished floor; add 3/4\" off bare subfloor)",
       "station_from_south_in": "Roughed in on West wall (confirmed); planned at 35-1/4\" from south corner — measure exact position on site",
       "depth_behind_pipe_in": "3/4\" directly behind 6\" pipe at 33\" centerline (3-3/4\" pipe center), widening along curved pipe wall to 7/8\" to 1-3/4\" across the 2-3/4\" cover plate",
-      "field_state": "Roughed in on site (confirmed); connect a low-profile 90-degree flex whip (exiting down or north) into the hood top box BEFORE setting the 6\" pipe, and keep hood bottom at least 12\" below the cover-plate bottom (10-3/4\" hood body plus 1-1/4\" whip bend room)."
+      "field_state": "Roughed in, reported. Actual position and whip clearance require measurement; final electrical connection remains on hold. The former 12-inch spacing rule was a geometric planning allowance, not an OEM requirement."
     },
     "ceiling_hole": {
-      "size_in": "Existing 6\" opening (enlarge in place to 6-1/2\" round if tight; never cut a second ceiling hole)",
-      "field_state": "Reported drilled at 121-1/2\" ceiling; hang a plumb bob down to confirm center over the 33\" hood collar, then transfer center up across the 66\" attic to the roof deck before cutting."
+      "size_in": "Existing opening reported approximately 6 inches; verify actual size and center. No enlargement or second opening is released.",
+      "field_state": "Reported drilled. Survey its alignment with the planned 33-inch hood centerline; measure the attic at that location. The 66-inch near-hatch reading is not the hood-axis height."
     }
   },
   "field_decisions": [
     {
-      "decision": "1. Hood height",
-      "who_decides": "Crew sets on site within range (67\" planned; ask owner if plate forces above 70-1/4\").",
-      "options_and_window": "66\" minimum above finished floor (Viking manual: 30\" minimum above 36\" cooktop) up to 12\" below the electrical cover-plate bottom (10-3/4\" hood canopy plus 1-1/4\" whip bend room; 70-1/4\" max if plate sits at 82-1/4\").",
-      "how_to_choose": "Measure the cover-plate bottom first (add 3/4\" provisional off bare subfloor — verify). Changes 6\" collar height in Part 1 and ceiling-box height in Part 5."
+      "decision": "Actual route and datums",
+      "who_decides": "Field survey records the existing conditions.",
+      "options_and_window": "Record hood height, floor buildup, ceiling opening, attic height at the hood, framing, roof surface/slope and adjacent openings.",
+      "how_to_choose": "Use a common datum; keep proposed values separate from measurements."
     },
     {
-      "decision": "2. Roof exit method (Option A vs B) & surface",
-      "who_decides": "Crew inspects flat roof in Part 2 and selects Option A or Option B + membrane bond.",
-      "options_and_window": "Option A (Tall-Cone Jack, 8\" to 12\" tall) for positive-draining deck; Option B (Site-Built 2x10/2x12 Wood Curb, 11\"x11\" inside / 14\"x14\" outside, at least 8\" above membrane + 45-degree cant strips) for ponding zones or thick tar-and-gravel.",
-      "how_to_choose": "Inspect slope & membrane (granule roll, tar and gravel, or smooth single-ply) before buying roof flashing. Follow Part 4A for Tall Cone or Part 4B for Wood Curb."
+      "decision": "Roof assembly",
+      "who_decides": "Open for review after the site survey and manufacturer/code check.",
+      "options_and_window": "No cone, curb, cap model, opening size or above-roof rise is selected.",
+      "how_to_choose": "Match the outlet, support and waterproofing detail to the actual roof. Do not select by appearance alone."
     },
     {
-      "decision": "3. Top pipe cut (matches Option A or B)",
-      "who_decides": "Crew / crew cuts plain upper end of third 5-ft stick from field measurement.",
-      "options_and_window": "Option A: pipe top finishes at cone height + 4\" (12\" to 16\" above deck; cut ~23-3/4\" to 27-3/4\"). Option B: pipe top finishes at curb height + 3\" (12-1/4\" to 14-1/4\" above deck; cut ~24\" to 26\").",
-      "how_to_choose": "Measure middle pipe top to roof deck (~10-1/4\") + 1-1/2\" lap + (cone + 4\" for Option A, or curb + 3\" for Option B). Cut excess off the plain upper end."
+      "decision": "Top pipe cut",
+      "who_decides": "Measure after the lower pipe is seated and the roof assembly is resolved.",
+      "options_and_window": "After seating the lower and middle pipe, measure from the actual middle-pipe top to the pipe-top elevation required by the selected roof assembly. Add the actual insertion into the middle pipe. No nominal third-pipe cut is released.",
+      "how_to_choose": "Include every real joint insertion. Old nominal cut examples are withdrawn."
     },
     {
-      "decision": "4. Cleat screws",
-      "who_decides": "Finish carpenter selects after measuring ceiling plaster plus lath at the 6\" hole.",
-      "options_and_window": "#10 by 3-1/2\" wood screws when plaster plus lath is 1\" or less, or #10 by 4\" wood screws when 1\" to 1-1/2\" (guarantees 3/4\"+ wood bite into the 12\" attic blocks through 1-1/2\" cleats).",
-      "how_to_choose": "Check plaster thickness at the 6\" hole in Part 5 before driving screws. Anchors the four 2x2 corner cleats used by both Ceiling-Box Option A and Option B."
-    },
-    {
-      "decision": "5. Ceiling box joinery (Option A vs B) & height",
-      "who_decides": "Finish carpenter picks Option A (square butt-lap pine) or Option B (45-degree mitered poplar) and rips to measured gap + 1\".",
-      "options_and_window": "5-1/2\" to 11-1/2\" rip height (4-1/2\" to 10-1/2\" ceiling gap + 1\" overlap), 8-7/8\" x 7-5/8\" clear inside. Option A: 1x14 pine (10-3/8\" front + two 7-5/8\" square sides). Option B: 3/4\" poplar (10-3/8\" mitered front + two 8-3/8\" mitered sides).",
-      "how_to_choose": "Use Option A for fast straight 90-degree cuts; use Option B to hide front end-grain seams under white enamel. Ask owner paint shade/sheen before topcoat."
+      "decision": "Metal-cover extension",
+      "who_decides": "Open; deferred.",
+      "options_and_window": "No ceiling box.",
+      "how_to_choose": "Leave the upper cover detail open while the attic-to-roof work is resolved."
     }
   ],
   "materials_to_buy": [
     {
-      "item": "6\" x 5-ft smooth rigid galvanized steel round duct pipe (Both Options)",
-      "plain_item": "6\" by 5-ft smooth rigid 26-gauge galvanized steel round duct pipe (used in all options)",
-      "spec": "26-gauge snap-lock straight round pipe, smooth interior (all 3 sections oriented crimped end down; cut plain upper end of top stick)",
-      "plain_spec": "Straight snap-lock smooth steel pipe; install all 3 sections crimped end pointing down and cut plain top end of third section",
-      "net_needed": "11 ft 3 in to 12 ft 7 in across both Roof Option A (142-3/4\" nom.) and Roof Option B (141\"–143\" nom.)",
-      "buy_qty": "3 sticks of 5 ft (15 ft; 14 ft 9 in usable)",
-      "note": "Lower 1st stick straight down from 66\" attic through ceiling hole into 77-3/4\" hood collar (all 3 crimped ends down); cut plain upper end of 3rd stick."
+      "item": "6-inch smooth rigid metal duct",
+      "plain_item": "6-inch smooth rigid metal duct",
+      "spec": "26-gauge galvanized steel is the existing planned specification; confirm purchased duct and joints against the applicable requirement.",
+      "plain_spec": "26-gauge galvanized steel is the existing planned specification; confirm purchased duct and joints against the applicable requirement.",
+      "net_needed": "Measure the full run, including actual joint insertions.",
+      "buy_qty": "Verify stock and measured requirement",
+      "guided_buy_qty": "Verify stock and measured requirement",
+      "note": "Three 5-foot sticks were a preliminary stock basis, not a verified quantity."
     },
     {
-      "item": "6\" galvanized round crimped connector sleeves / couplings (Both Options)",
-      "plain_item": "6\" galvanized round crimped connector sleeves (couplings — backup for all options)",
-      "spec": "26-gauge galvanized steel male-crimped connector sleeves (1-1/2\" slip overlap each side)",
-      "plain_spec": "26-gauge steel male-crimped connector sleeves (1-1/2\" slip overlap on each side)",
-      "net_needed": "Adapter backup if hood collar needs outer slip fit or a field re-cut removes a crimp",
-      "buy_qty": "2 connector sleeves",
-      "note": "With all 3 sections crimped-end-down and the top stick cut at its plain upper end, standard joints slip directly; keep 2 sleeves on hand for collar fit or field re-cuts."
+      "item": "Duct connections and seals",
+      "plain_item": "Duct connections and seals",
+      "spec": "Compatible duct connections, mechanical fasteners and sealant rated for the actual metal duct.",
+      "plain_spec": "Compatible duct connections, mechanical fasteners and sealant rated for the actual metal duct.",
+      "net_needed": "Measure joint count and confirm product instructions.",
+      "buy_qty": "Verify stock and measured requirement",
+      "guided_buy_qty": "Verify stock and measured requirement",
+      "note": "Keep fasteners clear of the hood damper. Do not use cloth duct tape."
     },
     {
-      "item": "ROOF OPTION A — 8\" to 12\" tall-cone flat-roof pipe flashing jack + storm collar + gooseneck cap",
-      "plain_item": "Roof Option A (Tall-Cone Method): 8\" to 12\" tall-cone flashing + 6\" storm collar + raised 6\" gooseneck cap",
-      "spec": "Buy ONLY if using Roof Option A: NRCA at-least-8\" tall-cone flat-roof flashing matched to membrane + 2 tubes roof sealant + 6\" storm collar + raised 6\" metal gooseneck damper cap (685 CFM, 1/4\"–1/2\" mesh, 12\"–18\" clear)",
-      "plain_spec": "Buy if crew selects Option A (Tall Cone): low-slope cone at least 8\" tall matched to roof surface + 2 tubes compatible roof sealant + 6\" clamping storm collar + raised 6\" metal gooseneck damper cap (12\" to 18\" clear)",
-      "net_needed": "1 tall-cone assembly (pipe trimmed to cone + 4\": 12\" to 16\" above deck)",
-      "buy_qty": "Option A: 1 tall cone (8\"–12\") + 1 storm collar + 1 gooseneck cap + 2 tubes roof sealant",
-      "guided_buy_qty": "If Option A: 1 tall cone (8\" to 12\") + 6\" storm collar + raised 6\" gooseneck cap + 2 tubes roof sealant",
-      "note": "Best on positive-draining flat roofs; crew inspects membrane in Part 2 before buying and bonds flange watertight (Part 4A)."
+      "item": "Independent duct supports",
+      "plain_item": "Independent duct supports",
+      "spec": "Support the vertical duct from sound framing; verify wrap/clamp, fastening and spacing before installation.",
+      "plain_spec": "Support the vertical duct from sound framing; verify wrap/clamp, fastening and spacing before installation.",
+      "net_needed": "Support locations and quantities are unmeasured.",
+      "buy_qty": "Verify stock and measured requirement",
+      "guided_buy_qty": "Verify stock and measured requirement",
+      "note": "R10 proposed strap and screws without a complete verified load-bearing detail. Never use roof sheathing or the hood cover as the support."
     },
     {
-      "item": "ROOF OPTION B — 2x10/2x12 wood roof curb + 45° cant strips + 14-1/2\"x14-1/2\" curb-mount cap adapter + gooseneck cap",
-      "plain_item": "Roof Option B (Curbed Box Method): 2x10 or 2x12 curb lumber + cant strips + 14-1/2\" curb cap adapter + raised 6\" gooseneck cap",
-      "spec": "Buy ONLY if Roof Option B: 2x10/2x12 x 6-ft Douglas fir curb (11\"x11\" inside / 14\"x14\" outside, at least 8\" tall) + 6 ft 45° cant + base-flashing plies & 2 tubes sealant + 14-1/2\"x14-1/2\" curb cap adapter + 6\" storm collar & raised 6\" gooseneck cap",
-      "plain_spec": "Buy if Option B (Wood Curb): 2x10/2x12 by 6-ft Douglas fir + 6 ft 45-degree cant strip + base-flashing plies & 2 tubes sealant + 14-1/2\" metal curb cap adapter + 6\" collar & raised 6\" gooseneck cap",
-      "net_needed": "1 curbed exit 8\"+ above roof (pipe at curb + 3\")",
-      "buy_qty": "Opt B: 1 board 2x10/2x12 (6 ft) + 6 ft cant + 14-1/2\" curb cap + gooseneck cap + plies & 2 tubes sealant",
-      "guided_buy_qty": "If Option B: 2x10/2x12 (6 ft) + 6 ft cant + 14-1/2\" curb cap + 6\" gooseneck cap + plies & sealant",
-      "note": "For ponding zones or thick gravel roofs; crew wraps membrane over curb top & screws skirt horizontally (Part 4B)."
+      "item": "Roof outlet and waterproofing system",
+      "plain_item": "Roof outlet and waterproofing system",
+      "spec": "OPEN — compatible complete detail for the actual roof and 6-inch domestic hood exhaust.",
+      "plain_spec": "OPEN — compatible complete detail for the actual roof and 6-inch domestic hood exhaust.",
+      "net_needed": "Not selected.",
+      "buy_qty": "Verify stock and measured requirement",
+      "guided_buy_qty": "Verify stock and measured requirement",
+      "note": "No cone/curb dimensions, cap height, hole size, adhesive recipe or roof materials quantity is released."
     },
     {
-      "item": "UL 181 rigid aluminum foil tape + UL 181 water-based duct mastic (Both Options)",
-      "plain_item": "Rigid aluminum foil metal-duct tape + water-based fiber-reinforced duct mastic",
-      "spec": "UL 181A-P / UL 181B-FX listed 2-1/2\" to 3\" foil tape + UL 181 water-based duct mastic",
-      "plain_spec": "Listed 2-1/2\" to 3\" rigid aluminum foil tape and water-based duct mastic rated for rigid metal exhaust ducts (never cloth duct tape)",
-      "net_needed": "All 3 lengthwise snap-lock seams and all round slip joints",
-      "buy_qty": "1 roll foil tape + 1 quart tub duct mastic",
-      "note": "Seal each joint airtight right after driving three 1/2\" screws; never use gray cloth tape."
+      "item": "Ceiling penetration closure",
+      "plain_item": "Ceiling penetration closure",
+      "spec": "Match the actual ceiling assembly and required penetration detail.",
+      "plain_spec": "Match the actual ceiling assembly and required penetration detail.",
+      "net_needed": "Opening and assembly to confirm.",
+      "buy_qty": "Verify stock and measured requirement",
+      "guided_buy_qty": "Verify stock and measured requirement",
+      "note": "Sealant color or an ASTM label alone does not establish a matching assembly."
     },
     {
-      "item": "Galvanized hanger strap, sheet-metal screws & bracket/strap/curb wood screws (Both Options)",
-      "plain_item": "1-1/2\" perforated galvanized hanger strap + sheet-metal, strap & upper-bracket wood screws",
-      "spec": "1-1/2\" wide 26-gauge galvanized strap + #8 x 1/2\" pan-head self-tapping screws + #10 x 1-1/2\" strap wood screws + #10 x 2-1/2\" stainless wood screws for upper chimney bracket",
-      "plain_spec": "1-1/2\" wide 26-gauge galvanized strap + #8 by 1/2\" pan-head sheet-metal screws + #10 by 1-1/2\" strap wood screws + #10 by 2-1/2\" stainless wood screws (1-1/2\" bite through tile & backer into 2x6 backing)",
-      "net_needed": "2 attic strap brace points + 3 short 1/2\" screws per pipe joint + 2 upper chimney bracket screws",
-      "buy_qty": "1 roll (25 ft) strap + 1 box #8 x 1/2\" + 1 box #10 x 1-1/2\" + pack #10 x 2-1/2\" screws",
-      "note": "Keep 1/2\" collar screws clear of hood damper flaps; drive 1-1/2\" strap screws into joist and rafter sides only, never into roof deck."
-    },
-    {
-      "item": "Red fireblock penetration caulk — 121-1/2\" ceiling annular seal (Both Options)",
-      "plain_item": "Red fireblock penetration caulk for the 121-1/2\" ceiling opening",
-      "spec": "ASTM E814 listed red intumescent/elastomeric fireblock sealant",
-      "plain_spec": "Listed red fire-rated penetration sealant gunned flush around the 6\" pipe at the 121-1/2\" ceiling plaster",
-      "net_needed": "1/4\" annular perimeter around 6\" pipe at 121-1/2\" kitchen ceiling",
-      "buy_qty": "2 tubes (10 oz) red fireblock caulk",
-      "note": "Seals the 1/4\" ceiling opening fire- and draft-tight inside the closed wood ceiling box."
-    },
-    {
-      "item": "3-sided ceiling box stock (Option A 1x14 pine OR Option B 3/4\" poplar) + shared 2x2 cleats, 2x4 attic blocks & finish kit",
-      "plain_item": "3-sided ceiling box board (Option A 1x14 pine OR Option B 3/4\" poplar) + shared 2x2 cleats, 2x4 attic blocks & finish kit",
-      "spec": "Opt A (butt-lap): 1x14 x 6-ft primed pine (10-3/8\" front + two 7-5/8\" sides) OR Opt B (45° miter): 3/4\" x 6-ft primed poplar + wood glue (10-3/8\" front + two 8-3/8\" sides). Shared: 2x2 x 4-ft cleats + 2x4 x 8-ft blocks + #10 3-1/2\" & 4\" screws + galv. 16-ga/18-ga nails + 1 qt shellac/alkyd primer, spackle, caulk & silicone",
-      "plain_spec": "Pick ONE board: Opt A 1x14 by 6-ft primed pine (straight cuts) OR Opt B 3/4\" by 6-ft primed poplar + glue (45° mitered corners). Shared: 2x2 (4 ft) cleats + 2x4 (8 ft) attic blocks + #10 screws (3-1/2\" & 4\") + 16-gauge & 18-gauge nails + 1 qt stain-blocking primer, spackle, caulk & silicone",
-      "net_needed": "8-7/8\" x 7-5/8\" inside box; four 2x2 cleats; two 12\" flat 2x4 blocks beside 6-1/2\" hole",
-      "buy_qty": "1 board (1x14 pine OR 3/4\" poplar + glue) + 2x2 (4 ft) + 2x4 (8 ft) + #10 3-1/2\" & 4\" screws + 16-ga/18-ga nails + primer & finish kit",
-      "guided_buy_qty": "1 board (Opt A 1x14 pine OR Opt B 3/4\" poplar + glue) + 2x2 (4 ft) + 2x4 (8 ft) + #10 screws (3-1/2\" & 4\"), 16/18-gauge nails, primer & finish kit",
-      "note": "Both Option A & Option B use the same four 2x2 cleats and keep cover removable; 100% silicone at tile last."
+      "item": "Metal cover extension",
+      "plain_item": "Metal cover extension",
+      "spec": "OPEN — deferred.",
+      "plain_spec": "OPEN — deferred.",
+      "net_needed": "Not selected.",
+      "buy_qty": "Verify stock and measured requirement",
+      "guided_buy_qty": "Verify stock and measured requirement",
+      "note": "No ceiling-box boards, box backing, cleats or paint kit."
     }
   ],
   "equipment_and_tools": [
     {
-      "tool": "Plumb bob with string (plus vertical plumb-dot laser if available) & 25-ft tape measure",
-      "purpose": "Hang plumb bob down from 6\" ceiling hole to 33\" hood collar, then hang from attic roof deck (or shoot vertical laser up) to mark roof cut."
+      "tool": "Tape, level and plumb bob or laser",
+      "purpose": "Survey the actual route from the existing ceiling opening to the roof."
     },
     {
-      "tool": "8-ft fiberglass step ladder, attic walk-board/kneepads & LED headlamp",
-      "purpose": "Reach 121-1/2\" ceiling safely and work across joists off attic walk-boards / 24\" attic walkway."
+      "tool": "Ladder, attic walk-boards, headlamp and kneepads",
+      "purpose": "Reach the work and stay on sound framing; never stand on ceiling plaster."
     },
     {
-      "tool": "6-1/2\" hole saw or reciprocating saw (wood/bi-metal blade) & drill with long 1/8\" locator bit",
-      "purpose": "Ease tight 6\" ceiling hole to 6-1/2\" if needed, drill small locator hole through roof from attic, and cut 6-1/2\" roof hole between rafters."
+      "tool": "Gloves, eye protection and dust protection",
+      "purpose": "Protect hands from metal edges and eyes from overhead debris."
     },
     {
-      "tool": "Roofing trowel, cleaner, knife, rain plug & cold-adhesive & single-ply boot gear (plus framing square if Option B curb)",
-      "purpose": "Prep roof, cover hole if paused, and bond Option A tall-cone flange OR wrap Option B wood curb & cant strips watertight."
+      "tool": "Snips, crimper and driver",
+      "purpose": "For confirmed duct fit-up after the joint and support detail are settled; no top cut from an old nominal number."
     },
     {
-      "tool": "Left/right aviation tin snips & 5-blade sheet-metal pipe crimper",
-      "purpose": "Cut plain upper end of third 5-ft 26-gauge pipe section before lowering (cone + 4\" for Option A, or curb + 3\" for Option B) and crimp only if needed."
+      "tool": "Temporary weather protection and matching roof tools",
+      "purpose": "Select after the complete roof detail is resolved, before any roof opening."
     },
     {
-      "tool": "Impact driver / drill with 1/4\" hex nut-driver bit, carbide spear-point or diamond tile bit (hammer off), 1/8\" wood pilot bit & #2 Phillips / square bits",
-      "purpose": "Drill upper chimney bracket holes cleanly through tile, pre-drill 2x2 cleats, and drive 1/2\" duct, 1-1/2\" strap, 2-1/2\" bracket, and 3-1/2\"/4\" screws."
-    },
-    {
-      "tool": "Foil-tape plastic squeegee, 2\" disposable mastic brush & 10-oz caulk gun",
-      "purpose": "Burnish foil tape, brush mastic, and gun roof sealant, red fireblock, paintable caulk, and 100% silicone."
-    },
-    {
-      "tool": "Miter saw / table saw (90° square for Option A or 45° bevel for Option B), 16-gauge & 18-gauge nailers, clamps, sanding sponge & paintbrush",
-      "purpose": "Rip and join 3-sided ceiling box (Option A butt-lap pine or Option B 45-degree mitered poplar), prime all 6 faces, fasten to corner cleats, sand, caulk, and paint."
-    },
-    {
-      "tool": "Cut-resistant sheet-metal gloves, safety glasses, N95 dust mask & garden hose (dry-weather water test)",
-      "purpose": "Protect hands from 26-gauge cut edges, shield eyes/lungs overhead, and test flat-roof flashing watertightness."
+      "tool": "Headlamp and controlled water-test equipment",
+      "purpose": "Check the completed roof detail with a helper observing below."
     }
   ],
   "already_on_site": [
     {
       "item": "Zephyr Savona ZSA-E30AS 30\" stainless range hood + telescoping covers",
       "state": "Owned and on site (remove temporary mock-hang for full-height wall tile, then final-hang with Zephyr mounting screws)",
-      "check": "Verify factory 6\" top collar (3-3/4\" from wall), two damper flaps, upper chimney wall bracket (#10 x 2-1/2\" screws for 1-1/2\" wood bite), and 8-5/8\" by 7-1/2\" stainless covers."
+      "check": "Check exact model, 6-inch outlet/damper, mounting holes and cover parts against the original manual. Actual mounting and cover heights remain unverified."
     },
     {
       "item": "Hood 1-gang electrical wall box (Dining Subpanel circuit 7)",
       "state": "Roughed in on West wall (confirmed); planned at 35-1/4\" from south — measure exact position on site (low-profile 90-degree flex whip & white 14/2 cable come from Kitchen Electrical Plan supplies)",
-      "check": "Measure exact installed cover-plate bottom (~82-1/4\" to 85-1/4\" above finished floor) before mounting hood; connect 90-degree whip BEFORE setting 6\" pipe."
+      "check": "Record actual box/cover-plate position and space for the approved connection. Final hookup remains on hold; the duct must not block future access."
     },
     {
       "item": "West wall wood hood backing (upper 2x6 and lower 2x10 bands)",
@@ -253,20 +214,74 @@
   ],
   "open_items": [
     {
-      "title": "OPEN (Both Options Included) — Flat-roof exit: Option A (8\"–12\" Tall Cone) vs. Option B (Site-Built 8\"+ Wood Curb)",
-      "detail": "Both methods meet the 8\" minimum flat-roof flashing height and use the same 3 sticks of 6\" 26-gauge pipe: crew inspects slope & membrane in Part 2 and follows Part 4A (Option A tall cone, pipe at cone + 4\") OR Part 4B (Option B 11\"x11\" inside 2x10/2x12 wood curb + cant strips + 14-1/2\" curb cap adapter, pipe at curb + 3\")."
+      "title": "OPEN — roof assembly",
+      "detail": "Confirm actual roof covering, slope/drainage, framing and outlet clearances; select a compatible supported exhaust outlet and waterproofing detail. No cone/curb requirement has been established."
     },
     {
-      "title": "OPEN (Both Options Included) — 3-sided ceiling box: Option A (Butt-Lap 1x14 Pine) vs. Option B (45°-Mitered 3/4\" Poplar) & paint shade",
-      "detail": "Both options mount on the same four 2x2 corner cleats (8-7/8\" x 7-5/8\" inside opening) and rip to (measured ceiling gap + 1\"): Option A uses straight 90-degree square cuts (10-3/8\" front overlapping two 7-5/8\" sides); Option B uses glued & cross-pinned 45-degree front miters (10-3/8\" front + two 8-3/8\" sides) to hide front end-grain. Ask owner paint shade/sheen before topcoat."
+      "title": "OPEN — makeup air",
+      "detail": "Determine the applicable requirement and combustion-appliance interaction. Neither a natural-infiltration pass nor a generic 6–8-inch damper is a resolved design."
     },
     {
-      "title": "OPEN (Both Paths Documented) — Pre-cut makeup-air check: Path A (Natural Infiltration) vs. Path B (Interlocked Damper)",
-      "detail": "Before cutting the roof, heating contractor checks whether the 685 cubic-feet-per-minute hood can back-draft the attic gas furnace: Path A confirms natural infiltration passes worst-case draft check (verified at heating start-up, 0 added kitchen duct); Path B adds an interlocked 6\"–8\" fresh-air makeup damper in heating scope via current relay on Circuit 7 (straight-up 6\" hood pipe installs identically either way)."
+      "title": "OPEN — duct supports and penetration closure",
+      "detail": "Resolve a positive load-bearing support arrangement and closure matching the actual ceiling assembly."
     },
     {
-      "title": "OPEN — Old south-chase former kitchen duct cap",
-      "detail": "Keep disconnected; trace endpoints and measure diameter before capping separately."
+      "title": "OPEN — metal-cover extension",
+      "detail": "Deferred. No ceiling box."
+    },
+    {
+      "title": "OPEN — old chase closure",
+      "detail": "Keep it separate; trace its endpoints and measure its diameter before selecting a closure."
     }
-  ]
+  ],
+  "source_status": {
+    "basis": "Kitchen SPEC and CURRENT-DECISIONS, December 11; exact appliance manuals; current SF code review pending.",
+    "builder_audit": "R10 source audit found cancelled box work, unsupported roof details and an omitted collar overlap in the nominal top-pipe cut. Do not use R10 cut quantities as field instructions.",
+    "cover": "No ceiling box. Sheet-metal extension remains an open decision; further detailing is deferred.",
+    "priority": "Attic duct and roof exit; Builder technical basis first, then Guided, then Interactive.",
+    "consumer_status": "This is the English review candidate. Interactive R10 has not yet been reconciled; Spanish waits for approval of English."
+  },
+  "resolved_facts": {
+    "duct_diameter_in": 6,
+    "duct_material": "smooth rigid metal",
+    "route": "straight vertical, zero elbows",
+    "hood_model": "Zephyr Savona ZSA-E30AS",
+    "range_model": "Viking VGCC5304BSS",
+    "hood_bottom_planned_aff_in": 67,
+    "hood_bottom_measured_aff_in": null,
+    "ceiling_plan_aff_in": 121.5,
+    "floor_buildup_provisional_in": 0.75,
+    "floor_buildup_measured_in": null,
+    "wall_plan_width_in": 66.25,
+    "centerline_planned_from_south_in": 33,
+    "attic_height_near_hatch_in": 66,
+    "attic_height_at_hood_in": null,
+    "roof_deck_measured_aff_in": null,
+    "roof_covering": null,
+    "roof_terminal_model": null,
+    "roof_opening_size_in": null,
+    "pipe_top_above_roof_in": null,
+    "cover_extension_detail": null,
+    "oem_mounting_rise_in": "9-9/16",
+    "oem_mounting_spread_in": "9-27/32",
+    "oem_max_equivalent_length_ft": 100,
+    "oem_roof_cap_allowance_ft": 30,
+    "joint_insertion_actual_in": null,
+    "cut_rule": "After seating the lower and middle pipe, measure from the actual middle-pipe top to the pipe-top elevation required by the selected roof assembly. Add the actual insertion into the middle pipe. No nominal third-pipe cut is released.",
+    "source_refs": {
+      "hood_manual": "../../documents/manuals/Zephyr-ZSA-E30AS-Installation-Manual.pdf",
+      "range_manual": "../../documents/manuals/Viking-VGCC5304BSS-Installation-Manual.pdf"
+    },
+    "cooktop_clearance_min_in": 30,
+    "cooktop_clearance_max_in": 36,
+    "hood_mount_wood_bite_min_in": 1.5,
+    "electrical_circuit": 7,
+    "electrical_voltage": 120,
+    "electrical_hz": 60,
+    "electrical_branch_amp": 15,
+    "electrical_cable": "white 14/2 copper + equipment ground",
+    "inferred_whip_allowance_in": 12,
+    "inferred_whip_allowance_status": "planning allowance, not OEM; verify the actual connector, box and cover clearance",
+    "roof_covering_status": "Owner answered Not known yet, December 11; identify on site before selecting waterproofing."
+  }
 }
