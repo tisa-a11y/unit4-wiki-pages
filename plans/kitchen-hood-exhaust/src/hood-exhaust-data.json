@@ -1,5 +1,17 @@
 {
   "plan_slug": "kitchen-hood-exhaust",
+  "field_edition": {
+    "revision": "R12",
+    "status": "Review only · No cutting",
+    "scope": "Installed hood to roof. Use field_edition.py for both new views. Entries below this object describe withdrawn editions or historical samples only.",
+    "parts": ["Layout", "Support", "Dry fit", "Seal"],
+    "sources": [
+      {"Hood manual": "https://docs.zephyronline.com/docs/brand_essentials/products/manuals/savonaa_manual.pdf", "SF hood requirements": "https://media.api.sf.gov/documents/Information_Sheet_M-07_8.6.26.pdf", "Mechanical code · exhaust outlets": "https://epubs.iapmo.org/2025/CMC/"},
+      {"Mechanical code · duct supports": "https://epubs.iapmo.org/2025/CMC/"},
+      {"Cap photo · shape only, stock screen too fine": "https://www.artiscaps.com/products/roof-vent-caps/", "Pipe end direction": "https://www.imperialgroup.ca/faqs-tips?category=50"},
+      {"Flange detail · page 4-4": "https://www.jm.com/content/dam/jm/global/en/commercial-roofing/Installation-Application_Guides/RS-7868-BUR-Application-Guide.pdf#page=61", "Foil tape example": "https://www.amcor.com/product-listing/nashua-324a-ul-181a-p-b-fx-listed-premium-cold-weather-foil-tape"}
+    ]
+  },
   "revision": "R11-WITHDRAWN",
   "issue_date_human": "December 11, 2026",
   "status": "Withdrawn — owner rejected scope and field usefulness",

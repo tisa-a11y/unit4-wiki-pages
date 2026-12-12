@@ -105,12 +105,10 @@ def main():
         from guided_crew_edition import build_attic_assembly_sample
         (PLAN_DIR/'attic-assembly-preview-en.html').write_text(nowrap_fractions(build_attic_assembly_sample(d)))
         return
-    if not args.guided_only:
-        (PLAN_DIR/'builder-en.html').write_text(nowrap_fractions(build_builder_html(d)))
-    if not args.builder_only:
-        from guided_crew_edition import build_crew_guided_html
-        guided=nowrap_fractions(build_crew_guided_html(d))
-        (PLAN_DIR/'guided-en.html').write_text(guided)
-        (PLAN_DIR/'readability-preview-en.html').write_text(build_readability_sample(guided))
+    from field_edition import render
+    for kind in ("builder","guided"):
+        if (args.guided_only and kind=="builder") or (args.builder_only and kind=="guided"):
+            continue
+        (PLAN_DIR/f"{kind}-en.html").write_text(render(d["field_edition"], kind))
 if __name__=='__main__':
     main()

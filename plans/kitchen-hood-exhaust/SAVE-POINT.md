@@ -1,3 +1,25 @@
+# Kitchen hood exhaust R12 · English review · December 11, 2026
+
+Start with [Builder](builder-en.html) or [Builder PDF](builder-en.pdf), then [Guided](guided-en.html) or [Guided PDF](guided-en.pdf). Four matching parts cover layout, support, dry fit and sealing. The installed hood is the starting point. No box. Decorative metal extension deferred.
+
+**Survey and mockup only.** This is a design proposal on draft PR #56. It does not authorize purchases, cutting, loading, hookup or publication. The interactive plan and the live site remain older editions. English approval precedes translation. Reconcile the interactive plan before publication.
+
+## How to change this plan
+
+- Edit the two work sequences in `src/field_edition.py`, Builder first. Figures, equipment, cautions, field labels and navigation are shared. Only `field_edition` in `src/hood-exhaust-data.json` feeds these views. Its other entries serve as historical inputs to previous samples.
+- From this folder run `python3 src/build_hood_exhaust.py` then `python3 src/check_hood_exhaust.py`. In Chrome print each English HTML to PDF on Letter at 100% with background graphics on and browser headers and footers off. Use a fresh profile for blank PDF forms. Confirm four pages and check photo orientation.
+- Serve the repository over localhost for the shared measurement log. Entries are browser-local, never a synced construction record. Direct file opens work for reading and printing only. Full photos use the owner’s attic and roof JPEGs from December 11 with identifying metadata removed. The small previews keep the print versions portable.
+
+## Design checks before field use
+
+- Verify the actual outlet, ceiling opening and rated closure, flue service, wiring, loose fill, local framing and roof clearances. Confirm applicable edition and ventilation intake classification before locating the hole. Check the [SF M-07 gas table](https://media.api.sf.gov/documents/Information_Sheet_M-07_8.6.26.pdf), SFMC §504.3, [CMC](https://epubs.iapmo.org/2025/CMC/) §§402.4.1, 502.1, 502.2.1 and 504 and the [Savona manual](https://docs.zephyronline.com/docs/brand_essentials/products/manuals/savonaa_manual.pdf). Confirm makeup air and pressure interaction with fuel appliances, including at simultaneous maximum exhaust. Verify the whip and damper before blocking access.
+- SMACNA HVAC Duct Construction Standards, Metal and Flexible, fourth edition, Fig. 5-10 informs the split-band proposal. The upper guide is for lateral restraint. Two channels are one lower support. Obtain load data for the actual pipe gauge, band fixings, connection to steel, spans, brackets, wood members and anchors before transferring any load. No assumed span, universal number of supports or order quantity.
+- [Artis hard-connect illustration](https://www.artiscaps.com/wp-content/uploads/J-Vent-Roof-Vent-Cap-Hard-Connect-Galvanized.pdf) illustrates form only. Stock ⅛″ mesh is outside the reviewed ¼″ to ½″ opening range. Proposed ⅜″ clear screen and 29 sq in net area are design targets. Verify fabrication, acceptance, duct compatibility, pressure loss, wind attachment, corrosion resistance, metal flashing thickness under applicable CBC §1503.2.1, flange width and socket depth. No selected stock SKU.
+- [JM BUR guide §4.3, printed page 4-4](https://www.jm.com/content/dam/jm/global/en/commercial-roofing/Installation-Application_Guides/RS-7868-BUR-Application-Guide.pdf#page=61) supplies the conditional asphalt flange treatment. Verify actual binder, wood nailers, flange elevation above highest water, compatible stripping materials, laps, cure and surfacing. Stop if incompatible. Record final cap height and actual joint overlaps during dry fit. No automatic tall cone or curb.
+
+## Historical notes below · superseded for R12
+
+
 # SAVE-POINT — Hood attic installation sample; full R11 remains withdrawn
 
 ## Current bounded sample — 2026-12-11T13:08:16Z
