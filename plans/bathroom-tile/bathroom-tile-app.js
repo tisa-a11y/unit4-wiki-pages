@@ -105,7 +105,7 @@
         grabRows: [
           {
             key: t("Floor Grout & Base", "Boquilla Piso y Zoclo", "Затирка пола и плинтус"),
-            val: t("MAPEI #93 Warm Gray (floor only) + 18 pcs 3\"×12\" bullnose base", "MAPEI #93 Warm Gray (solo piso) + 18 pzas zoclo boleado 3\"×12\"", "MAPEI #93 Warm Gray (только пол) + 18 шт. плинтуса 3\"×12\""),
+            val: t("MAPEI #93 Warm Gray (floor only); dry-wall base is the 1×8 pine wainscot base", "MAPEI #93 Warm Gray (solo piso); el zoclo en muros secos es la base de pino 1×8", "MAPEI #93 Warm Gray (только пол) + 18 шт. плинтуса 3\"×12\""),
             tag: t("Floor only", "Solo piso", "Пол")
           },
           {
@@ -134,8 +134,8 @@
           },
           {
             id: "t1c",
-            en: "Install 18 pieces of 3\"×12\" bullnose base on dry walls and grout the 12\"×24\" floor in #93 Warm Gray.",
-            es: "Instala 18 piezas de zoclo boleado 3\"×12\" en muros secos y emboquilla el piso 12\"×24\" con #93 Warm Gray.",
+            en: "Grout the 12\"×24\" floor in #93 Warm Gray. No tile base on the dry walls: the pine wainscot base goes there.",
+            es: "Emboquilla el piso 12\"×24\" con #93 Warm Gray. Sin zoclo de azulejo en muros secos: ahí va la base de pino.",
             ru: "Установите 18 шт. плинтуса 3\"×12\" в сухих зонах и затрите пол 12\"×24\" составом #93 Warm Gray."
           },
           {
@@ -439,7 +439,7 @@
     function by(y) { return oy + y * S; }
     var doorHingeX = 7.5, doorLatchX = 35.5;
     var swingArc = "M " + bx(doorLatchX).toFixed(1) + " " + by(H).toFixed(1) + " A " + (28 * S).toFixed(1) + " " + (28 * S).toFixed(1) + " 0 0 1 " + bx(doorHingeX).toFixed(1) + " " + by(H + 28).toFixed(1);
-    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 1:1 Bathroom Floor Grout and 3x12 Base Plan">' +
+    return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Bathroom Floor Grout Plan">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
       '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0f172a">STEP 1 · FLOOR GROUT (#93 WARM GRAY) &amp; 3"×12" BASE (1:1)</text>' +
       '<text x="' + bx(W / 2).toFixed(1) + '" y="40" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">← 72-1/8" Width (66"×32" Tub + East Valve Pocket) · 82-1/8" Depth →</text>' +
@@ -451,7 +451,7 @@
       '<line x1="' + ox + '" y1="' + by(56).toFixed(1) + '" x2="' + bx(W).toFixed(1) + '" y2="' + by(56).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.2"/>' +
       '<line x1="' + bx(24).toFixed(1) + '" y1="' + by(32).toFixed(1) + '" x2="' + bx(24).toFixed(1) + '" y2="' + by(H).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.2"/>' +
       '<line x1="' + bx(48).toFixed(1) + '" y1="' + by(32).toFixed(1) + '" x2="' + bx(48).toFixed(1) + '" y2="' + by(H).toFixed(1) + '" stroke="#cbd5e1" stroke-width="1.2"/>' +
-      /* 3x12 Bullnose Base broken cleanly at 28" South doorway */
+      /* Dry perimeter: pine wainscot base (no tile base) */
       '<polyline class="u4-orth-route" points="' + ox + ',' + by(35).toFixed(1) + ' ' + ox + ',' + by(H).toFixed(1) + ' ' + bx(doorHingeX).toFixed(1) + ',' + by(H).toFixed(1) + '" fill="none" stroke="#0f766e" stroke-width="4.2"/>' +
       '<polyline class="u4-orth-route" points="' + bx(doorLatchX).toFixed(1) + ',' + by(H).toFixed(1) + ' ' + bx(W).toFixed(1) + ',' + by(H).toFixed(1) + ' ' + bx(W).toFixed(1) + ',' + by(35).toFixed(1) + '" fill="none" stroke="#0f766e" stroke-width="4.2"/>' +
       '<line x1="' + bx(doorHingeX).toFixed(1) + '" y1="' + by(H).toFixed(1) + '" x2="' + bx(doorLatchX).toFixed(1) + '" y2="' + by(H).toFixed(1) + '" stroke="#ffffff" stroke-width="5"/>' +
@@ -459,7 +459,7 @@
       '<path d="' + swingArc + '" fill="none" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5 3"/>' +
       '<text x="' + bx(23).toFixed(1) + '" y="' + by(H + 15).toFixed(1) + '" text-anchor="middle" font-size="8.4" font-weight="800" fill="#166534">28" Outward Door (Grout Out Threshold · Base Stops at Jambs)</text>' +
       badgeSvg(bx(W / 2), by(45.5), "12\"×24\" FLOOR -> #93 WARM GRAY GROUT", "#334155", "#ffffff") +
-      badgeSvg(bx(W / 2), by(60), "DRY PERIMETER -> 18 pcs 3\"×12\" BULLNOSE BASE", "#0f766e", "#ffffff") +
+      badgeSvg(bx(W / 2), by(60), "DRY WALLS -> PINE WAINSCOT BASE (NO TILE BASE)", "#0f766e", "#ffffff") +
       badgeSvg(bx(W / 2), by(73), "COVER FULL FLOOR IN TAPED RAM BOARD", "#b45309", "#ffffff") +
     '</svg></div>';
   }

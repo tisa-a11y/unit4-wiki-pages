@@ -1,3 +1,25 @@
+# Bathroom 43" Pine Wainscot — Save Point (Rev R6 · English · 2026-12-14)
+
+- **Source of truth:** `src/data/bathroom-wainscot.json` + `src/svg_diagrams.py`, built by `src/build_bathroom_wainscot.py` (Builder + Guided, HTML + PDF). Interactive: `index.html` + `bathroom-wainscot-app.js` (same numbers).
+- **Stack (Dec 13–14 purchase):** 1/8" shim · 1×8 base to 7-3/8" · 1×3 stiles 29-3/8" · 1×6 rail to 42-1/4" · 1×2 flat cap to 43" · 8167 bead · owned cove. No adhesive or glue. 0 MDF. 1/8+7-1/4+29-3/8+5-1/2+3/4 = 43".
+- **Item 3:** BW-08 / Guided Parts 2–3: 8A West drawn; 8B East Option A (proud, pine end-cap) vs Option B (flush) — OPEN for Tisa.
+- **English only.** No `_ES` edition until Tisa approves. The R5 EN/ES files in this folder are superseded by `builder-en.*` / `guided-en.*` and are no longer listed on the wiki.
+
+| File | Pages | sha256[:12] |
+|---|---:|---|
+| `builder-en.html` / `.pdf` | 9 | `efca1356ea31` / `22953e707a21` |
+| `guided-en.html` / `.pdf` | 6 | `d0c2b070443b` / `81f666294abf` |
+| `bathroom-wainscot-app.js` | — | `eb0f23193fef` |
+
+## Checks run (2026-12-14)
+- `tools/fast_preflight.py`: pass.
+- `tools/check_interactive_plan_completeness.py --plan-dir plans/bathroom-wainscot --require-5slot --require-live-refresh --forbid-crew-and-dates`: pass, 0 warnings.
+- `tools/check_print_sheets.py`: editorial findings remain (Builder 83, down from 112 in R5; Guided 35), mostly all-caps drawing titles and repeated header/footer lines; 0 decimals, 0 split fractions, 0 prices, names or retired codes.
+- Every PDF page rasterized and looked at (Builder 9, Guided 6); Interactive Parts 1–3 looked at on a 390×844 phone view, dark theme.
+
+---
+
+## Prior save point (R5, 2026-12-08) — history
 # Bathroom 43" Primed Pine Wainscot, Window/Door Casing & 28" Door — Save Point (Rev R5 · Stage 1 Builder Plan)
 
 - **UTC Watermark (`date -u`):** `2026-12-08T07:49:44Z`

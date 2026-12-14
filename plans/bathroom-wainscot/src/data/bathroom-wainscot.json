@@ -1,8 +1,8 @@
 {
   "schema_version": "2.3.1",
   "plan_id": "bathroom-wainscot",
-  "revision": "R5",
-  "issue_date": "2026-12-08",
+  "revision": "R6",
+  "issue_date": "2026-12-14",
   "bead_id": "unit4-ctj",
   "branch": "feat/bathroom-wainscot-20261207",
   "publication_state": "HELD_STAGED_FOR_OWNER_REVIEW",
@@ -13,11 +13,11 @@
   },
   "titles": {
     "builder": {
-      "en": "Unit 4 Bathroom — 43\" Primed Pine Wainscot (9-1/2\" Base), Window/Door Casing & 28\" Door Builder Plan (Rev R5)",
+      "en": "Unit 4 Bathroom — 43\" Primed Pine Wainscot (7-1/4\" Base), Window/Door Casing & 28\" Door Builder Plan (Rev R6)",
       "es": "Baño Unidad 4 — Plan Constructivo de Lambrín de Pino de 43\" (Base 9-1/2\"), Chambranas y Puerta de 28\" (Rev R5)"
     },
     "guided": {
-      "en": "Unit 4 Bathroom — 43\" Primed Pine Wainscot (9-1/2\" Base) Step-by-Step Guided Plan (Rev R5)",
+      "en": "Unit 4 Bathroom — 43\" Primed Pine Wainscot Step-by-Step Guided Plan (Rev R6)",
       "es": "Baño Unidad 4 — Plan Guiado Paso a Paso de Lambrín de Pino de 43\" (Base 9-1/2\") (Rev R5)"
     }
   },
@@ -130,7 +130,7 @@
       "RUL-20261207-48",
       "JB-BATH 2026-12-07 21:09 PT"
     ],
-    "pointer_en": "Open-wall hold before drywall or wainscot: rough in the horizontal hallway baseboard outlet (in the 9-1/2\" hallway baseboard on the doorway wall before setting that baseboard; horizontal position OPEN: ____ in.) and pull its yellow 12/2 cable straight up to the attic Bathroom junction box first — see the Bathroom Electrical Plan for shared 20A Bathroom Circuit 13, box-fill, attic cable guard, and electrician checks.",
+    "pointer_en": "Open-wall hold before drywall or wainscot: rough in the horizontal hallway baseboard outlet (in the hallway baseboard on the doorway wall before setting that baseboard; horizontal position OPEN: ____ in.) and pull its yellow 12/2 cable straight up to the attic Bathroom junction box first — see the Bathroom Electrical Plan for shared 20A Bathroom Circuit 13, box-fill, attic cable guard, and electrician checks.",
     "pointer_es": "Pausa de muro abierto antes de tablaroca o lambrín: instalar primero el contacto horizontal en el rodapié de 9-1/2\" del pasillo (en el muro de la puerta antes de colocar ese rodapié; posición ABIERTA: ____ pulg.) y subir su cable amarillo 12/2 hasta la caja de unión del Baño en el ático — ver el Plan Eléctrico del Baño para el Circuito 13 compartido de 20A, llenado de caja, guarda-cables en ático y revisión del electricista."
   },
   "tag_key": {
@@ -141,19 +141,19 @@
     {
       "id": "L1",
       "badge_kind": "locked",
-      "ruling": "RUL-20261207-31, RUL-20261207-40",
-      "item_en": "9-1/2\" Primed Solid Pine Baseboard & 3/4\" Solid Pine Assembly",
+      "ruling": "Dec 13–14 purchased stack (reverts Dec 7 9-1/2\" base)",
+      "item_en": "7-1/4\" Primed Pine Base, 29-3/8\" Stiles & 43\" Flat Cap Ledge",
       "item_es": "Rodapié de Pino Sólido de 9-1/2\" y Ensamble en Pino Sólido de 3/4\"",
-      "detail_en": "Three dry walls use full 9-1/2\" × 3/4\" primed solid pine base on 1/8\" shims (Warm Gray 100% silicone last), 27-1/8\" 1×3 pine stiles, 5-1/2\" (1×6) pine rail, 3/4\" × 1-1/2\" pine cap at 43\" AFF, and 1-1/16\" × 3/4\" solid pine panel bead and under-cap cove.",
+      "detail_en": "Three dry walls: 1/8\" floor shim (Warm Gray silicone gap last), 1×8 pine base 1/8\"–7-3/8\", 1×3 pine stiles 29-3/8\" long (7-3/8\"–36-3/4\"), 1×6 pine top rail 36-3/4\"–42-1/4\", 1×2 flat cap ledge 42-1/4\"–43\" flush with the 43\" window stool (no ripping), mitered pine panel bead in every bay and the owned cove under the cap. 1/8 + 7-1/4 + 29-3/8 + 5-1/2 + 3/4 = 43\".",
       "detail_es": "Tres muros secos usan rodapié real de pino sólido 9-1/2\" × 3/4\" sobre calzas de 1/8\" (silicona 100% Warm Gray al final), montantes 1×3 de 27-1/8\", riel 1×6 de 5-1/2\", nariz 3/4\" × 1-1/2\" a 43\" SNPT y junquillo/moldura de pino sólido de 1-1/16\" × 3/4\"."
     },
     {
       "id": "L2",
       "badge_kind": "locked",
-      "ruling": "RUL-20261207-48",
-      "item_en": "Pre-Sealed 1×6 Pine Tub Window Casing, 43\" Wood Stool & 28\" Door",
+      "ruling": "Dec 13–14 site status",
+      "item_en": "Reused Window Casing, Site-Made 43\" Stool & 28\" Door Casing",
       "item_es": "Chambrana de Pino 1×6 Pre-Sellada en Ventana, Repisa 43\" y Puerta 28\"",
-      "detail_en": "Cut tub-window 1×6 (5-1/2\") solid pine casing and 43\" wood stool to fit first, brush 2 coats of shellac or oil sealer on all faces, backs and cut ends before install, then paint. The 28\" × 1-3/8\" door swings outward (West hinges, East latch).",
+      "detail_en": "Reuse the existing tub-window casing (already prepped; buy none). The 43\" window stool is made on site. Door casing for the 28\" outward-swing South door is expected on site: count and check its condition before buying; buy only if short. Seal all six sides of new or re-cut wood before install, then paint. The door swings outward (West hinges, East latch).",
       "detail_es": "Cortar a medida chambrana de pino 1×6 (5-1/2\") y repisa de 43\" primero, aplicar 2 manos de goma laca o aceite en caras, reversos y cantos antes de instalar, y pintar después. La puerta 28\" × 1-3/8\" abre afuera (bisagras Oeste, chapa Este)."
     },
     {
@@ -162,44 +162,62 @@
       "ruling": "RUL-20261207-36, -38, -48",
       "item_en": "Hallway Horizontal Baseboard Outlet Before Wall Closes",
       "item_es": "Contacto Horizontal en Rodapié del Pasillo Antes de Cerrar",
-      "detail_en": "The horizontal hallway outlet mounts in the 9-1/2\" hallway baseboard on the doorway wall before that base is set; yellow 12/2 cable runs up the open wall to the attic Bathroom junction box (electrician confirms Circuit 13 code rule, AFCI/GFCI at Dining Subpanel, and 9-1/2\" base fit).",
+      "detail_en": "The horizontal hallway outlet mounts in the hallway baseboard on the doorway wall before that base is set; yellow 12/2 cable runs up the open wall to the attic Bathroom junction box (electrician confirms Circuit 13 code rule, AFCI/GFCI at Dining Subpanel, and hallway base fit).",
       "detail_es": "El contacto horizontal del pasillo va en el rodapié de 9-1/2\" antes de fijarlo; el cable amarillo 12/2 sube por muro abierto a la caja del Baño en ático (electricista confirma regla del Circuito 13, AFCI/GFCI en Subtablero del Comedor y ajuste en base de 9-1/2\")."
     },
     {
       "id": "P1",
-      "badge_kind": "parked",
-      "ruling": "RUL-20261207-31 (parks RUL-20261207-24)",
-      "item_en": "Toilet Position, Tank Clearance & Pull/Reset Hold",
+      "badge_kind": "locked",
+      "ruling": "Dec 13–14 sequence",
+      "item_en": "Temporary Toilet Pull & Reset for the East Wall",
       "item_es": "Posición del Inodoro, Holgura de Tanque y Retiro/Reinstalación",
-      "detail_en": "Toilet position, 16-1/2\" tank clearance (9-7/8\" drain center to drywall, 9-1/8\" to 3/4\" pine), and pulling or resetting the toilet before East-wall wainscot are parked on hold.",
+      "detail_en": "The installed toilet is pulled temporarily so the 1-5/8\" East furring and East wainscot can go in, then reset on a new seal. Check tank clearance to the finished pine face before resetting.",
       "detail_es": "Posición del inodoro, holgura de tanque de 16-1/2\" (9-7/8\" del drenaje a tablaroca, 9-1/8\" al pino de 3/4\") y retiro o reinstalación antes del lambrín Este quedan en espera."
     },
     {
       "id": "O1",
       "badge_kind": "open",
       "ruling": "SPEC.md Pre-Cut Field Tape Gate",
-      "item_en": "Three Pre-Cut Clear Spans & South Pier 28\" Clear-Wood Rule",
+      "item_en": "South Pier: One Clear-Span Rule",
       "item_es": "Tres Claros Reales Antes de Cortar y Regla de 28\" en Mocheta Sur",
-      "detail_en": "Set 43\" stool, 5-1/2\" casings, 1-5/8\" East furring and 35\" tile bullnoses first, then tape clear spans: West (~45-1/2\"), East (~47-1/8\"), South clear wood (East corner stile face to door casing: 28\" or wider uses 2-Bay [drawn ~31-7/8\"]; under 28\" is OPEN between Option 1-Bay [recommended] and Option 2-Narrow).",
+      "detail_en": "Set the 43\" stool, casings, 1-5/8\" East furring and 35\" tile edges first, then tape the clear spans: West (~45-1/2\"), East (~47-1/8\"), South clear wood from the East corner stile face to the door casing. One rule for South: 28\" or wider = 2 bays (drawn at ~31-7/8\"); under 28\" = 1 bay. The interactive plan works out the bays from the taped number.",
       "detail_es": "Fijar repisa 43\", chambranas 5-1/2\", tiras Este 1-5/8\" y bullnose 35\" primero y medir claros: Oeste (~45-1/2\"), Este (~47-1/8\"), madera libre Sur (cara del montante Este de esquina al marco: 28\" o más usa 2 Paneles [~31-7/8\"]; menos de 28\" queda ABIERTO entre Opción 1 Panel [recomendada] y Opción 2 Angostos)."
     },
     {
       "id": "O2",
       "badge_kind": "open",
       "ruling": "bathroom/SPEC.md Paint Open Item",
-      "item_en": "Bathroom White Paint, Shade & Sheen Ladder",
+      "item_en": "Bathroom Paint Shade & Sheen",
       "item_es": "Pintura Blanca del Baño, Tono y Escala de Brillos",
-      "detail_en": "White shade and sheen ladder across upper walls, ceiling, and pine wainscot, casings and door are OPEN — Recommended: confirm sample boards in bathroom light (moisture-resistant matte upper walls with waterborne alkyd satin or semi-gloss trim).",
+      "detail_en": "Shade and sheen for upper walls, ceiling, wainscot, casings and door are OPEN. Finish order is fixed: fill nail holes, let dry, sand, spot-prime, then 2 coats of enamel.",
       "detail_es": "Tono blanco y escala de brillos en muros altos, techo y lambrín, chambranas y puerta están ABIERTOS — Recomendado: confirmar muestras con luz del baño (mate antihumedad arriba y esmalte alquídico satinado o semibrillante en pino)."
     },
     {
       "id": "O3",
       "badge_kind": "open",
       "ruling": "RUL-20261207-03, -36, -48 & Dec 4 Site Photos",
-      "item_en": "Toilet Outlet Height (Spec 13\" vs. 15-1/2\" Rec.), Outlet Positions & Site Checks",
+      "item_en": "Toilet Outlet (Horizontal or Vertical at 15-1/2\") & Vanity Outlet",
       "item_es": "Altura Contacto Inodoro (Espec. 13\" vs. 15-1/2\" Rec.), Contactos y Revisión",
-      "detail_en": "Toilet GFCI outlet is OPEN (spec lists 13\" AFF; recommended horizontal at 15-1/2\" AFF in East Bay 3, or horizontal at 13\" AFF, with flush extender); tape hallway baseboard outlet and horizontal vanity outlet positions; confirm Dec 4 West recessed box is removed for surface mirror cabinet; check jamb to 2-gang bath switch is at least 6-7/16\" (6-3/16\" tight minimum).",
+      "detail_en": "Toilet GFCI outlet is centered at 15-1/2\" AFF in East Bay 3 with a flush extender. OPEN: horizontal plate (bottom 14-1/8\", 5-11/16\" above the bead) or vertical plate (bottom 13-1/4\", 4-13/16\" above the bead). Vanity outlet: horizontal, at least 36\" from the inner tub rim and below the 50\" mirror-cabinet bottom (position OPEN with the bathroom electrical plan). Check at least 6-7/16\" from the door jamb to the 2-gang bath switch.",
       "detail_es": "Contacto GFCI de inodoro ABIERTO (espec. indica 13\" SNPT; recomendado horizontal a 15-1/2\" SNPT en Panel 3 Este, o horizontal a 13\" SNPT, con extensor a ras); medir contactos de pasillo y lavabo; confirmar retiro de caja empotrada Oeste (foto 4 dic) para botiquín superficial; verificar al menos 6-7/16\" de jamba al apagador doble (mínimo 6-3/16\")."
+    },
+    {
+      "id": "L4",
+      "badge_kind": "locked",
+      "ruling": "Tisa, Dec 13–14",
+      "item_en": "No Construction Adhesive or Wood Glue",
+      "item_es": "",
+      "detail_en": "No adhesive anywhere in the unit. Stiles are nailed into studs (or the screwed East furring); rails and beads are pinned. No glue on any joint.",
+      "detail_es": ""
+    },
+    {
+      "id": "O4",
+      "badge_kind": "open",
+      "ruling": "RUL-20261209-14",
+      "item_en": "Item 3: Wainscot Meets the 35\" Tile Edges (8A West, 8B East)",
+      "item_es": "",
+      "detail_en": "West (8A): flush plane under the 43\" sill; the 3/4\" North stile stops 1/8\" south of the 2×6 bullnose with a Frost silicone joint, and the 1×2 cap meets the sill as one line. East (8B): the 1-5/8\" toilet-wall furring sits ~2\" proud of the shower tile plane. Option A keeps it proud and closes the edge with a full-height pine end-cap return. Option B builds it flush with a 1/8\" Frost joint. Choice OPEN.",
+      "detail_es": ""
     }
   ],
   "room_geometry": {
@@ -240,9 +258,9 @@
     },
     "vertical_stack": {
       "shim_in": 0.125,
-      "base_wood_h_in": 9.5,
-      "base_top_aff_in": 9.625,
-      "stile_h_in": 27.125,
+      "base_wood_h_in": 7.25,
+      "base_top_aff_in": 7.375,
+      "stile_h_in": 29.375,
       "stile_top_aff_in": 36.75,
       "top_rail_h_in": 5.5,
       "top_rail_top_aff_in": 42.25,
@@ -256,8 +274,8 @@
       "bead_face_w_in": 1.0625,
       "bead_proj_in": 0.75,
       "double_face_deduct_in": 2.125,
-      "outer_clear_h_in": 27.125,
-      "inner_sight_h_in": 25.0
+      "outer_clear_h_in": 29.375,
+      "inner_sight_h_in": 27.25
     }
   },
   "walls": {
@@ -278,7 +296,7 @@
       "outer_bay_center_in": 11.875,
       "inner_sight_side_in": 9.625,
       "inner_sight_center_in": 9.75,
-      "inner_sight_h_in": 25.0,
+      "inner_sight_h_in": 27.25,
       "cap_len_in": 45.375,
       "cove_len_in": 45.375,
       "stiles": [
@@ -314,8 +332,8 @@
           "x1": 14.25,
           "outer_frac": "11-3/4\"",
           "inner_frac": "9-5/8\"",
-          "inner_h_frac": "25\"",
-          "stick": "Stick 9"
+          "inner_h_frac": "27-1/4\"",
+          "stick": "Stick 11"
         },
         {
           "id": "west_bay_2",
@@ -323,8 +341,8 @@
           "x1": 28.625,
           "outer_frac": "11-7/8\"",
           "inner_frac": "9-3/4\"",
-          "inner_h_frac": "25\"",
-          "stick": "Stick 10"
+          "inner_h_frac": "27-1/4\"",
+          "stick": "Stick 12"
         },
         {
           "id": "west_bay_3",
@@ -332,8 +350,8 @@
           "x1": 42.875,
           "outer_frac": "11-3/4\"",
           "inner_frac": "9-5/8\"",
-          "inner_h_frac": "25\"",
-          "stick": "Stick 11"
+          "inner_h_frac": "27-1/4\"",
+          "stick": "Stick 13"
         }
       ],
       "fixtures": {
@@ -413,8 +431,8 @@
           "x1": 14.6875,
           "outer_frac": "12-1/16\"",
           "inner_frac": "9-15/16\"",
-          "inner_h_frac": "25\"",
-          "stick": "Stick 12"
+          "inner_h_frac": "27-1/4\"",
+          "stick": "Stick 14"
         },
         {
           "id": "east_bay_2",
@@ -422,8 +440,8 @@
           "x1": 29.3125,
           "outer_frac": "12-1/8\"",
           "inner_frac": "10\"",
-          "inner_h_frac": "25\"",
-          "stick": "Stick 13"
+          "inner_h_frac": "27-1/4\"",
+          "stick": "Stick 15"
         },
         {
           "id": "east_bay_3",
@@ -431,8 +449,8 @@
           "x1": 43.875,
           "outer_frac": "12-1/16\"",
           "inner_frac": "9-15/16\"",
-          "inner_h_frac": "25\"",
-          "stick": "Stick 14"
+          "inner_h_frac": "27-1/4\"",
+          "stick": "Stick 16"
         }
       ],
       "fixtures": {
@@ -447,10 +465,17 @@
           "from_35_tile_in": 38.4375,
           "spec_y_aff": 13.0,
           "recommended_y_aff": 15.5,
-          "plate_bottom_at_15_5_frac": "14-1/8\"",
-          "clear_above_bead_at_15_5_frac": "3-7/16\"",
-          "plate_bottom_at_13_frac": "11-5/8\"",
-          "clear_above_bead_at_13_frac": "15/16\""
+          "datum_y_aff": 15.5,
+          "options": {
+            "horizontal": {
+              "plate_bottom_frac": "14-1/8\"",
+              "clear_above_bead_frac": "5-11/16\""
+            },
+            "vertical": {
+              "plate_bottom_frac": "13-1/4\"",
+              "clear_above_bead_frac": "4-13/16\""
+            }
+          }
         }
       }
     },
@@ -473,7 +498,7 @@
       "stile_w_in": 2.5,
       "outer_bay_drawn_in": 12.1875,
       "inner_sight_drawn_in": 10.0625,
-      "inner_sight_h_in": 25.0,
+      "inner_sight_h_in": 27.25,
       "stiles_drawn": [
         {
           "id": "south_stile_1",
@@ -501,8 +526,8 @@
           "x1": 15.4375,
           "outer_frac": "12-3/16\"",
           "inner_frac": "10-1/16\"",
-          "inner_h_frac": "25\"",
-          "stick": "Stick 15"
+          "inner_h_frac": "27-1/4\"",
+          "stick": "Stick 17"
         },
         {
           "id": "south_bay_2",
@@ -510,8 +535,8 @@
           "x1": 30.125,
           "outer_frac": "12-3/16\"",
           "inner_frac": "10-1/16\"",
-          "inner_h_frac": "25\"",
-          "stick": "Stick 16"
+          "inner_h_frac": "27-1/4\"",
+          "stick": "Stick 18"
         }
       ],
       "alternates": {
@@ -559,14 +584,19 @@
       "underlapped_w_frac": "2-1/2\"",
       "overlapping_pine_rip_frac": "1-3/4\"",
       "visible_both_faces_pine_frac": "1-3/4\""
-    }
+    },
+    "east_cap_to_corner_in": 47.0,
+    "south_cap_butt_in": 31.125,
+    "south_cap_mitered_alt_in": 32.625,
+    "east_cove_in": 46.25,
+    "south_cove_coped_in": 31.875
   },
   "sticks_18_schedule": [
     {
       "no": "1",
       "group": "base",
-      "type_en": "9-1/2\" × 3/4\" Pine Base",
-      "type_es": "Base Pino 9-1/2\" × 3/4\"",
+      "type_en": "1×8 Pine Base",
+      "type_es": "Base Pino 1×8",
       "cuts": [
         {
           "len_in": 47.0,
@@ -588,20 +618,25 @@
     {
       "no": "2",
       "group": "base",
-      "type_en": "9-1/2\" Base + Rips",
-      "type_es": "Base 9-1/2\" + Tiras",
+      "type_en": "1×8 Base + Corner Stile",
+      "type_es": "Base 1×8 + Montante Esquina",
       "cuts": [
         {
           "len_in": 31.875,
           "label_en": "31-7/8\" South Base",
           "label_es": "31-7/8\" Base Sur"
+        },
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" East Corner Stile (3-1/4\" wide)",
+          "label_es": "29-3/8\" Montante Esquina Este (3-1/4\")"
         }
       ],
       "end_trim_in": 0.5,
-      "kerfs_in": 0.125,
-      "used_in": 32.5,
-      "offcut_in": 63.5,
-      "offcut_frac": "63-1/2\""
+      "kerfs_in": 0.25,
+      "used_in": 62.0,
+      "offcut_in": 34.0,
+      "offcut_frac": "34\""
     },
     {
       "no": "3",
@@ -610,26 +645,26 @@
       "type_es": "Montantes Pino 1×3",
       "cuts": [
         {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" West Stile 1",
-          "label_es": "27-1/8\" Montante O 1"
+          "len_in": 29.375,
+          "label_en": "29-3/8\" West Stile 1",
+          "label_es": "29-3/8\" Montante O 1"
         },
         {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" West Stile 2",
-          "label_es": "27-1/8\" Montante O 2"
+          "len_in": 29.375,
+          "label_en": "29-3/8\" West Stile 2",
+          "label_es": "29-3/8\" Montante O 2"
         },
         {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" West Stile 3",
-          "label_es": "27-1/8\" Montante O 3"
+          "len_in": 29.375,
+          "label_en": "29-3/8\" West Stile 3",
+          "label_es": "29-3/8\" Montante O 3"
         }
       ],
       "end_trim_in": 0.5,
       "kerfs_in": 0.375,
-      "used_in": 82.25,
-      "offcut_in": 13.75,
-      "offcut_frac": "13-3/4\""
+      "used_in": 89.0,
+      "offcut_in": 7.0,
+      "offcut_frac": "7\""
     },
     {
       "no": "4",
@@ -638,26 +673,26 @@
       "type_es": "Montantes Pino 1×3",
       "cuts": [
         {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" West Stile 4",
-          "label_es": "27-1/8\" Montante O 4"
+          "len_in": 29.375,
+          "label_en": "29-3/8\" West Stile 4",
+          "label_es": "29-3/8\" Montante O 4"
         },
         {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" South Stile 1",
-          "label_es": "27-1/8\" Montante S 1"
+          "len_in": 29.375,
+          "label_en": "29-3/8\" South Stile 1",
+          "label_es": "29-3/8\" Montante S 1"
         },
         {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" South Stile 2",
-          "label_es": "27-1/8\" Montante S 2"
+          "len_in": 29.375,
+          "label_en": "29-3/8\" South Stile 2",
+          "label_es": "29-3/8\" Montante S 2"
         }
       ],
       "end_trim_in": 0.5,
       "kerfs_in": 0.375,
-      "used_in": 82.25,
-      "offcut_in": 13.75,
-      "offcut_frac": "13-3/4\""
+      "used_in": 89.0,
+      "offcut_in": 7.0,
+      "offcut_frac": "7\""
     },
     {
       "no": "5",
@@ -666,26 +701,26 @@
       "type_es": "Montantes Pino 1×3",
       "cuts": [
         {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" South Stile 3",
-          "label_es": "27-1/8\" Montante S 3"
+          "len_in": 29.375,
+          "label_en": "29-3/8\" South Stile 3",
+          "label_es": "29-3/8\" Montante S 3"
         },
         {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" East Stile 1",
-          "label_es": "27-1/8\" Montante E 1"
+          "len_in": 29.375,
+          "label_en": "29-3/8\" East Stile 1",
+          "label_es": "29-3/8\" Montante E 1"
         },
         {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" East Stile 2",
-          "label_es": "27-1/8\" Montante E 2"
+          "len_in": 29.375,
+          "label_en": "29-3/8\" East Stile 2",
+          "label_es": "29-3/8\" Montante E 2"
         }
       ],
       "end_trim_in": 0.5,
       "kerfs_in": 0.375,
-      "used_in": 82.25,
-      "offcut_in": 13.75,
-      "offcut_frac": "13-3/4\""
+      "used_in": 89.0,
+      "offcut_in": 7.0,
+      "offcut_frac": "7\""
     },
     {
       "no": "6",
@@ -694,32 +729,32 @@
       "type_es": "Montantes Pino 1×3",
       "cuts": [
         {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" East Stile 3",
-          "label_es": "27-1/8\" Montante E 3"
+          "len_in": 29.375,
+          "label_en": "29-3/8\" East Stile 3",
+          "label_es": "29-3/8\" Montante E 3"
         },
         {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" Spare Stile 1",
-          "label_es": "27-1/8\" Repuesto 1"
+          "len_in": 29.375,
+          "label_en": "29-3/8\" Spare Stile 1",
+          "label_es": "29-3/8\" Repuesto 1"
         },
         {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" Spare Stile 2",
-          "label_es": "27-1/8\" Repuesto 2"
+          "len_in": 29.375,
+          "label_en": "29-3/8\" Spare Stile 2",
+          "label_es": "29-3/8\" Repuesto 2"
         }
       ],
       "end_trim_in": 0.5,
       "kerfs_in": 0.375,
-      "used_in": 82.25,
-      "offcut_in": 13.75,
-      "offcut_frac": "13-3/4\""
+      "used_in": 89.0,
+      "offcut_in": 7.0,
+      "offcut_frac": "7\""
     },
     {
       "no": "7",
       "group": "rail",
       "type_en": "1×6 Pine Top Rail",
-      "type_es": "Riel Superior 1×6",
+      "type_es": "Riel Pino 1×6",
       "cuts": [
         {
           "len_in": 47.0,
@@ -741,8 +776,8 @@
     {
       "no": "8",
       "group": "rail",
-      "type_en": "1×6 Rail + Cap Strips",
-      "type_es": "Riel 1×6 + Tiras Nariz",
+      "type_en": "1×6 Pine Top Rail",
+      "type_es": "Riel Pino 1×6",
       "cuts": [
         {
           "len_in": 31.875,
@@ -758,364 +793,375 @@
     },
     {
       "no": "9",
-      "group": "bead",
-      "type_en": "West Bay 1 Bead",
-      "type_es": "Junquillo Oeste 1",
+      "group": "cap",
+      "type_en": "1×2 Flat Cap",
+      "type_es": "Tapa Plana 1×2",
       "cuts": [
         {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 11.75,
-          "label_en": "11-3/4\"",
-          "label_es": "11-3/4\""
-        },
-        {
-          "len_in": 11.75,
-          "label_en": "11-3/4\"",
-          "label_es": "11-3/4\""
-        }
-      ],
-      "end_trim_in": 0.5,
-      "kerfs_in": 0.5,
-      "used_in": 78.75,
-      "offcut_in": 17.25,
-      "offcut_frac": "17-1/4\""
-    },
-    {
-      "no": "10",
-      "group": "bead",
-      "type_en": "West Bay 2 Bead",
-      "type_es": "Junquillo Oeste 2",
-      "cuts": [
-        {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 11.875,
-          "label_en": "11-7/8\"",
-          "label_es": "11-7/8\""
-        },
-        {
-          "len_in": 11.875,
-          "label_en": "11-7/8\"",
-          "label_es": "11-7/8\""
-        }
-      ],
-      "end_trim_in": 0.5,
-      "kerfs_in": 0.5,
-      "used_in": 79.0,
-      "offcut_in": 17.0,
-      "offcut_frac": "17\""
-    },
-    {
-      "no": "11",
-      "group": "bead",
-      "type_en": "West Bay 3 Bead",
-      "type_es": "Junquillo Oeste 3",
-      "cuts": [
-        {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 11.75,
-          "label_en": "11-3/4\"",
-          "label_es": "11-3/4\""
-        },
-        {
-          "len_in": 11.75,
-          "label_en": "11-3/4\"",
-          "label_es": "11-3/4\""
-        }
-      ],
-      "end_trim_in": 0.5,
-      "kerfs_in": 0.5,
-      "used_in": 78.75,
-      "offcut_in": 17.25,
-      "offcut_frac": "17-1/4\""
-    },
-    {
-      "no": "12",
-      "group": "bead",
-      "type_en": "East Bay 1 Bead",
-      "type_es": "Junquillo Este 1",
-      "cuts": [
-        {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 12.0625,
-          "label_en": "12-1/16\"",
-          "label_es": "12-1/16\""
-        },
-        {
-          "len_in": 12.0625,
-          "label_en": "12-1/16\"",
-          "label_es": "12-1/16\""
-        }
-      ],
-      "end_trim_in": 0.5,
-      "kerfs_in": 0.5,
-      "used_in": 79.375,
-      "offcut_in": 16.625,
-      "offcut_frac": "16-5/8\""
-    },
-    {
-      "no": "13",
-      "group": "bead",
-      "type_en": "East Bay 2 Bead",
-      "type_es": "Junquillo Este 2",
-      "cuts": [
-        {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 12.125,
-          "label_en": "12-1/8\"",
-          "label_es": "12-1/8\""
-        },
-        {
-          "len_in": 12.125,
-          "label_en": "12-1/8\"",
-          "label_es": "12-1/8\""
-        }
-      ],
-      "end_trim_in": 0.5,
-      "kerfs_in": 0.5,
-      "used_in": 79.5,
-      "offcut_in": 16.5,
-      "offcut_frac": "16-1/2\""
-    },
-    {
-      "no": "14",
-      "group": "bead",
-      "type_en": "East Bay 3 Bead",
-      "type_es": "Junquillo Este 3",
-      "cuts": [
-        {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 12.0625,
-          "label_en": "12-1/16\"",
-          "label_es": "12-1/16\""
-        },
-        {
-          "len_in": 12.0625,
-          "label_en": "12-1/16\"",
-          "label_es": "12-1/16\""
-        }
-      ],
-      "end_trim_in": 0.5,
-      "kerfs_in": 0.5,
-      "used_in": 79.375,
-      "offcut_in": 16.625,
-      "offcut_frac": "16-5/8\""
-    },
-    {
-      "no": "15",
-      "group": "bead",
-      "type_en": "South Bay 1 Bead",
-      "type_es": "Junquillo Sur 1",
-      "cuts": [
-        {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 12.1875,
-          "label_en": "12-3/16\"",
-          "label_es": "12-3/16\""
-        },
-        {
-          "len_in": 12.1875,
-          "label_en": "12-3/16\"",
-          "label_es": "12-3/16\""
-        }
-      ],
-      "end_trim_in": 0.5,
-      "kerfs_in": 0.5,
-      "used_in": 79.625,
-      "offcut_in": 16.375,
-      "offcut_frac": "16-3/8\""
-    },
-    {
-      "no": "16",
-      "group": "bead",
-      "type_en": "South Bay 2 Bead",
-      "type_es": "Junquillo Sur 2",
-      "cuts": [
-        {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 27.125,
-          "label_en": "27-1/8\" (45°)",
-          "label_es": "27-1/8\" (45°)"
-        },
-        {
-          "len_in": 12.1875,
-          "label_en": "12-3/16\"",
-          "label_es": "12-3/16\""
-        },
-        {
-          "len_in": 12.1875,
-          "label_en": "12-3/16\"",
-          "label_es": "12-3/16\""
-        }
-      ],
-      "end_trim_in": 0.5,
-      "kerfs_in": 0.5,
-      "used_in": 79.625,
-      "offcut_in": 16.375,
-      "offcut_frac": "16-3/8\""
-    },
-    {
-      "no": "17",
-      "group": "cove",
-      "type_en": "Pine Under-Cap Cove",
-      "type_es": "Moldura Bajo Tapa",
-      "cuts": [
-        {
-          "len_in": 46.25,
-          "label_en": "46-1/4\" East Cove",
-          "label_es": "46-1/4\" Moldura Este"
+          "len_in": 47.0,
+          "label_en": "47\" East Cap (to corner)",
+          "label_es": "47\" Tapa Este (a esquina)"
         },
         {
           "len_in": 45.375,
-          "label_en": "45-3/8\" West Cove",
-          "label_es": "45-3/8\" Moldura Oeste"
+          "label_en": "45-3/8\" West Cap",
+          "label_es": "45-3/8\" Tapa Oeste"
         }
       ],
       "end_trim_in": 0.5,
       "kerfs_in": 0.25,
-      "used_in": 92.375,
-      "offcut_in": 3.625,
-      "offcut_frac": "3-5/8\""
+      "used_in": 93.125,
+      "offcut_in": 2.875,
+      "offcut_frac": "2-7/8\""
     },
     {
-      "no": "18",
-      "group": "cove",
-      "type_en": "Pine Under-Cap Cove",
-      "type_es": "Moldura Bajo Tapa",
+      "no": "10",
+      "group": "cap",
+      "type_en": "1×2 Flat Cap",
+      "type_es": "Tapa Plana 1×2",
       "cuts": [
         {
-          "len_in": 32.625,
-          "label_en": "32-5/8\" S Cove (31-7/8\" coped)",
-          "label_es": "32-5/8\" Sur (31-7/8\" copada)"
+          "len_in": 31.125,
+          "label_en": "31-1/8\" South Cap (butt)",
+          "label_es": "31-1/8\" Tapa Sur (a tope)"
         }
       ],
       "end_trim_in": 0.5,
       "kerfs_in": 0.125,
-      "used_in": 33.25,
-      "offcut_in": 62.75,
-      "offcut_frac": "62-3/4\""
+      "used_in": 31.75,
+      "offcut_in": 64.25,
+      "offcut_frac": "64-1/4\""
+    },
+    {
+      "no": "11",
+      "group": "bead",
+      "type_en": "West Bay 1 Bead",
+      "type_es": "Junquillo West Bay 1 Bead",
+      "cuts": [
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 11.75,
+          "label_en": "11-3/4\"",
+          "label_es": "11-3/4\""
+        },
+        {
+          "len_in": 11.75,
+          "label_en": "11-3/4\"",
+          "label_es": "11-3/4\""
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 83.25,
+      "offcut_in": 12.75,
+      "offcut_frac": "12-3/4\""
+    },
+    {
+      "no": "12",
+      "group": "bead",
+      "type_en": "West Bay 2 Bead",
+      "type_es": "Junquillo West Bay 2 Bead",
+      "cuts": [
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 11.875,
+          "label_en": "11-7/8\"",
+          "label_es": "11-7/8\""
+        },
+        {
+          "len_in": 11.875,
+          "label_en": "11-7/8\"",
+          "label_es": "11-7/8\""
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 83.5,
+      "offcut_in": 12.5,
+      "offcut_frac": "12-1/2\""
+    },
+    {
+      "no": "13",
+      "group": "bead",
+      "type_en": "West Bay 3 Bead",
+      "type_es": "Junquillo West Bay 3 Bead",
+      "cuts": [
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 11.75,
+          "label_en": "11-3/4\"",
+          "label_es": "11-3/4\""
+        },
+        {
+          "len_in": 11.75,
+          "label_en": "11-3/4\"",
+          "label_es": "11-3/4\""
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 83.25,
+      "offcut_in": 12.75,
+      "offcut_frac": "12-3/4\""
+    },
+    {
+      "no": "14",
+      "group": "bead",
+      "type_en": "East Bay 1 Bead",
+      "type_es": "Junquillo East Bay 1 Bead",
+      "cuts": [
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 12.0625,
+          "label_en": "12-1/16\"",
+          "label_es": "12-1/16\""
+        },
+        {
+          "len_in": 12.0625,
+          "label_en": "12-1/16\"",
+          "label_es": "12-1/16\""
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 83.875,
+      "offcut_in": 12.125,
+      "offcut_frac": "12-1/8\""
+    },
+    {
+      "no": "15",
+      "group": "bead",
+      "type_en": "East Bay 2 Bead",
+      "type_es": "Junquillo East Bay 2 Bead",
+      "cuts": [
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 12.125,
+          "label_en": "12-1/8\"",
+          "label_es": "12-1/8\""
+        },
+        {
+          "len_in": 12.125,
+          "label_en": "12-1/8\"",
+          "label_es": "12-1/8\""
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 84.0,
+      "offcut_in": 12.0,
+      "offcut_frac": "12\""
+    },
+    {
+      "no": "16",
+      "group": "bead",
+      "type_en": "East Bay 3 Bead",
+      "type_es": "Junquillo East Bay 3 Bead",
+      "cuts": [
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 12.0625,
+          "label_en": "12-1/16\"",
+          "label_es": "12-1/16\""
+        },
+        {
+          "len_in": 12.0625,
+          "label_en": "12-1/16\"",
+          "label_es": "12-1/16\""
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 83.875,
+      "offcut_in": 12.125,
+      "offcut_frac": "12-1/8\""
+    },
+    {
+      "no": "17",
+      "group": "bead",
+      "type_en": "South Bay 1 Bead",
+      "type_es": "Junquillo South Bay 1 Bead",
+      "cuts": [
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 12.1875,
+          "label_en": "12-3/16\"",
+          "label_es": "12-3/16\""
+        },
+        {
+          "len_in": 12.1875,
+          "label_en": "12-3/16\"",
+          "label_es": "12-3/16\""
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 84.125,
+      "offcut_in": 11.875,
+      "offcut_frac": "11-7/8\""
+    },
+    {
+      "no": "18",
+      "group": "bead",
+      "type_en": "South Bay 2 Bead",
+      "type_es": "Junquillo South Bay 2 Bead",
+      "cuts": [
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 29.375,
+          "label_en": "29-3/8\" (45°)",
+          "label_es": "29-3/8\" (45°)"
+        },
+        {
+          "len_in": 12.1875,
+          "label_en": "12-3/16\"",
+          "label_es": "12-3/16\""
+        },
+        {
+          "len_in": 12.1875,
+          "label_en": "12-3/16\"",
+          "label_es": "12-3/16\""
+        }
+      ],
+      "end_trim_in": 0.5,
+      "kerfs_in": 0.5,
+      "used_in": 84.125,
+      "offcut_in": 11.875,
+      "offcut_frac": "11-7/8\""
     }
   ],
   "materials_schedule": [
     {
       "code": "01",
-      "item_en": "9-1/2\" × 3/4\" Flat Primed Solid Pine Baseboard × 96\" (Sticks 1–2)",
+      "item_en": "1×8 Primed Pine Base (3/4\" × 7-1/4\") × 8 ft (Sticks 1–2)",
       "item_es": "Rodapié Plano de Pino Sólido Imprimado 9-1/2\" × 3/4\" × 96\" (Tramos 1–2)",
-      "sku_en": "Full 9-1/2\" × 3/4\" S4S primed solid pine (or rip 1×12 pine to 9-1/2\")",
+      "sku_en": "1×8×8 primed S4S pine (3/4\" × 7-1/4\" actual)",
       "sku_es": "Pino sólido imprimado S4S de 9-1/2\" × 3/4\" real (o cortar al hilo una tabla 1×12 a 9-1/2\")",
-      "qty_en": "2 × 8-ft (~10-1/2 LF; Stick 2 rips East corner stile + 47\" East cap)",
+      "qty_en": "2 boards (Stick 2 offcut gives the 3-1/4\" East corner stile)",
       "qty_es": "2 × 8 pies (~10-1/2 PL; Tramo 2 da montante esquina Este + nariz Este 47\")",
       "unit_en": "8-ft boards",
       "unit_es": "Tablas de 8 pies"
     },
     {
       "code": "02",
-      "item_en": "Primed Solid Pine 1×3 × 96\" Vertical Stiles (2-1/2\" × 27-1/8\" · Sticks 3–6)",
+      "item_en": "1×3 Primed Pine Stiles (3/4\" × 2-1/2\") × 8 ft (Sticks 3–6)",
       "item_es": "Montantes Verticales de Pino Sólido 1×3 × 96\" (2-1/2\" × 27-1/8\" · Tramos 3–6)",
-      "sku_en": "S4S primed solid pine 1×3 × 96\" (3/4\" × 2-1/2\" actual)",
+      "sku_en": "1×3×8 primed finger-jointed pine (3/4\" × 2-1/2\" actual)",
       "sku_es": "Pino sólido imprimado S4S 1×3 × 96\" (3/4\" × 2-1/2\" real)",
-      "qty_en": "4 × 8-ft (10 stiles + 2 spares)",
+      "qty_en": "4 boards (10 stiles at 29-3/8\" + 2 spares)",
       "qty_es": "4 × 8 pies (10 montantes + 2 repuestos)",
       "unit_en": "8-ft boards",
       "unit_es": "Tablas de 8 pies"
     },
     {
       "code": "03",
-      "item_en": "Primed Solid Pine 1×6 × 96\" Top Rail & Cap Rips (Sticks 7–8)",
+      "item_en": "1×6 Primed Pine Top Rail (3/4\" × 5-1/2\") × 8 ft (Sticks 7–8)",
       "item_es": "Riel Superior de Pino Sólido 1×6 × 96\" y Tiras de Nariz (Tramos 7–8)",
-      "sku_en": "S4S primed solid pine 1×6 × 96\" (3/4\" × 5-1/2\" actual; Stick 8 offcut rips two 1-1/2\" strips)",
+      "sku_en": "1×6×8 primed S4S pine",
       "sku_es": "Pino sólido imprimado S4S 1×6 × 96\" (3/4\" × 5-1/2\" real; sobrante Tramo 8 da 2 tiras de 1-1/2\")",
-      "qty_en": "2 × 8-ft (rails + 45-3/8\" West & 31-1/8\" South caps)",
+      "qty_en": "2 boards",
       "qty_es": "2 × 8 pies (rieles + narices Oeste 45-3/8\" y Sur 31-1/8\")",
       "unit_en": "8-ft boards",
       "unit_es": "Tablas de 8 pies"
     },
     {
       "code": "04",
-      "item_en": "Solid Pine #8167 45° Panel Bead & Under-Cap Cove (Sticks 9–18)",
+      "item_en": "8167 Primed Pine Base Cap as Panel Bead × 8 ft (Sticks 11–18) + Owned Cove",
       "item_es": "Junquillo a 45° y Moldura Bajo Tapa en Pino Sólido #8167 (Tramos 9–18)",
-      "sku_en": "Profile #8167 solid pine panel moulding (1-1/16\" face × 3/4\" projection)",
+      "sku_en": "8167 primed pine base cap (1-1/16\" × 3/4\"); cove under the cap is owned stock",
       "sku_es": "Moldura de pino sólido perfil #8167 (cara 1-1/16\" × proyección 3/4\")",
-      "qty_en": "10 × 8-ft (8 bays + 2 cove sticks)",
+      "qty_en": "8 boards (one per bay)",
       "qty_es": "10 × 8 pies (8 paneles + 2 molduras tapa)",
       "unit_en": "8-ft moulding",
       "unit_es": "Molduras de 8 pies"
     },
     {
+      "code": "04B",
+      "item_en": "1×2 Primed Pine Flat Cap Ledge (3/4\" × 1-1/2\") × 8 ft (Sticks 9–10)",
+      "item_es": "",
+      "sku_en": "1×2×8 primed pine, laid flat; no ripping",
+      "sku_es": "",
+      "qty_en": "2 boards",
+      "qty_es": "",
+      "unit_en": "8-ft boards",
+      "unit_es": ""
+    },
+    {
       "code": "05",
-      "item_en": "Tub-Wall Window 1×6 (5-1/2\") Solid Pine Casing, 43\" Wood Stool & 28\" Door Casing",
+      "item_en": "Window Casing (Reused), 43\" Stool & 28\" Door Casing",
       "item_es": "Chambrana de Pino Sólido 1×6 (5-1/2\") de Ventana, Repisa 43\" y Marco Puerta 28\"",
-      "sku_en": "S4S primed solid pine 1×6 (5-1/2\" × 3/4\", 3/16\" jamb reveal; cut to fit and pre-seal all 6 sides)",
+      "sku_en": "Reuse existing window casing; stool made on site; door casing on site — count and check before buying",
       "sku_es": "Pino sólido 1×6 (5-1/2\" × 3/4\", retiro 3/16\"; cortar a medida y pre-sellar las 6 caras)",
-      "qty_en": "1 window set + 28\" door casing set",
+      "qty_en": "Buy only if the door casing is short",
       "qty_es": "1 juego ventana + juego puerta 28\"",
-      "unit_en": "8-ft boards + stool",
+      "unit_en": "Verify on site",
       "unit_es": "Tablas 8 pies + repisa"
     },
     {
@@ -1131,9 +1177,9 @@
     },
     {
       "code": "07",
-      "item_en": "Type 304/316 Stainless Finish Nails (2-1/2\", 2\" & 1-1/2\") & #9 × 3\" Structural Screws",
+      "item_en": "Stainless Finish Nails & #9 × 3\" Screws (No Adhesive)",
       "item_es": "Clavos Inox Tipo 304/316 (2-1/2\", 2\" y 1-1/2\") y Tornillos Estructurales #9 × 3\"",
-      "sku_en": "2-1/2\" 15- or 16-gauge SS (studs, East furring & stile toe-nails); 2\" 16- or 18-gauge SS (cap at 12\" O.C.); 1-1/2\" 18-gauge SS brads (beads & cove); #9 × 3\" coated screws (furring)",
+      "sku_en": "2-1/2\" 15-ga stainless finish nails (base, stiles and rail into studs or the screwed 1-5/8\" East furring); 2\" 16-ga stainless (cap, 12\" O.C.); 1-1/2\" 18-ga stainless brads (beads & cove); #9 × 3\" coated screws (East furring)",
       "sku_es": "Inox 2-1/2\" calibre 15 o 16 (postes, tiras Este y montantes); inox 2\" calibre 16 o 18 (nariz a 12\"); clavillos inox 1-1/2\" calibre 18 (molduras); tornillos #9 × 3\" (tiras)",
       "qty_en": "3 stainless nail packs + 1 screw box",
       "qty_es": "3 paquetes inox + 1 caja tornillos",
@@ -1142,9 +1188,9 @@
     },
     {
       "code": "08",
-      "item_en": "Coatings & Prep: Drywall Sealer, Shellac/Oil Wood Sealer, Nail Filler, Caulk & Enamel",
+      "item_en": "Fill, Sand, Spot-Prime & Enamel",
       "item_es": "Preparación y Pintura: Sellador Muro, Goma Laca/Aceite, Resanador, Acrílico y Esmalte",
-      "sku_en": "Drywall sealer + pigmented shellac/oil wood sealer + wood filler & 180/220 sandpaper + acrylic-urethane caulk + alkyd enamel (white OPEN)",
+      "sku_en": "Wood filler, 180/220 sandpaper, spot primer, acrylic-urethane caulk, enamel (shade and sheen OPEN)",
       "sku_es": "Sellador muro + goma laca/aceite + resanador de madera y lija 180/220 + acrílico-uretano pintable + esmalte alquídico (blanco ABIERTO)",
       "qty_en": "1 qt sealer + filler + 2 caulk + 1 gal enamel",
       "qty_es": "1 cuarto sello + pasta + 2 acrílico + 1 gal",
@@ -1204,5 +1250,24 @@
       "id": "GP-10",
       "element": "beads_cap_fill_enamel_and_silicone"
     }
-  ]
+  ],
+  "owned_cove": {
+    "note_en": "Owned cove under the cap (not one of the 18 bought boards)",
+    "note_es": "Moldura propia bajo la tapa (no es parte de las 18 tablas)",
+    "cuts": [
+      {
+        "len_in": 46.25,
+        "label_en": "46-1/4\" East Cove"
+      },
+      {
+        "len_in": 45.375,
+        "label_en": "45-3/8\" West Cove"
+      },
+      {
+        "len_in": 32.625,
+        "label_en": "32-5/8\" South Cove blank, coped to 31-7/8\""
+      }
+    ]
+  },
+  "stack_closure_en": "1/8\" shim + 7-1/4\" base + 29-3/8\" stile + 5-1/2\" rail + 3/4\" cap = 43\" AFF"
 }
