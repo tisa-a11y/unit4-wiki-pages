@@ -29,8 +29,8 @@
       "es": "plans/kitchen-electrical/diy-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 25,
-        "es": 25
+        "en": 24,
+        "es": 24
       }
     }
   },
@@ -82,7 +82,7 @@
         "go2-runs"
       ],
       "pages": {
-        "en": 3,
+        "en": 2,
         "es": 3
       }
     },
@@ -197,8 +197,8 @@
         "g-go0-floor"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 2,
+        "es": 2
       }
     },
     {
@@ -249,7 +249,7 @@
       ],
       "pages": {
         "en": 5,
-        "es": 5
+        "es": 4
       }
     },
     {
@@ -267,7 +267,7 @@
       ],
       "pages": {
         "en": 4,
-        "es": 5
+        "es": 4
       }
     },
     {
@@ -331,8 +331,8 @@
         "g-go8-supplies"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 2,
+        "es": 2
       }
     }
   ],
