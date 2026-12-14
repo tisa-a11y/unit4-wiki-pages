@@ -21,7 +21,7 @@
     en:{
       part:'Part',tabs:['Start','Subpanel (electrician only)','Fridge wall','South wall (sink)','West range wall','Kitchen lights','Before the walls close','Devices after close-in','Decisions and models'],
       soon:'coming next',
-      subs:{'1.1':'1.1 Spaces & legend','1.2':'1.2 Romex & bearing studs','1.3':'1.3 Conduits (electrician only)','2.1':'2.1 Counter outlets','2.2':'2.2 Fridge outlet and runs','3.1':'3.1 Sink wall boxes','3.2':'3.2 Route & stud check','4.1':'4.1 Counter outlets','4.2':'4.2 Behind the range','4.3':'4.3 Range outlet and attic'},
+      subs:{'1.1':'1.1 Spaces & legend','1.2':'1.2 Cables & doorframe studs','1.3':'1.3 Conduits & feeder (elec.)','2.1':'2.1 Counter outlets','2.2':'2.2 Fridge outlet and runs','3.1':'3.1 Sink wall boxes','3.2':'3.2 Route & stud check','4.1':'4.1 Counter outlets','4.2':'4.2 Behind the range','4.3':'4.3 Range outlet and attic'},
       subNav:'Sections of this part',
       chips:'Tap a cable to follow it',showAll:'Show all cables',cableA:'cable A',cableB:'cable B',
       useStart:'Use suggested',notSet:'Not set',suggested:'suggested',
@@ -71,7 +71,7 @@
     es:{
       part:'Parte',tabs:['Inicio','Subtablero (solo electricista)','Muro del refri','Muro sur (tarja)','Muro oeste de la estufa','Luces de la cocina','Antes de cerrar los muros','Dispositivos después de cerrar','Decisiones y modelos'],
       soon:'sigue después',
-      subs:{'1.1':'1.1 Espacios y leyenda','1.2':'1.2 Romex y postes de carga','1.3':'1.3 Tubos (solo electricista)','2.1':'2.1 Contactos de cubierta','2.2':'2.2 Contacto del refri y recorridos','3.1':'3.1 Cajas del muro de la tarja','3.2':'3.2 Ruta y revisión de poste','4.1':'4.1 Contactos de cubierta','4.2':'4.2 Detrás de la estufa','4.3':'4.3 Contacto de la estufa y ático'},
+      subs:{'1.1':'1.1 Espacios y leyenda','1.2':'1.2 Cables y marco de puerta','1.3':'1.3 Tubos y alimentador','2.1':'2.1 Contactos de cubierta','2.2':'2.2 Contacto del refri y recorridos','3.1':'3.1 Cajas del muro de la tarja','3.2':'3.2 Ruta y revisión de poste','4.1':'4.1 Contactos de cubierta','4.2':'4.2 Detrás de la estufa','4.3':'4.3 Contacto de la estufa y ático'},
       subNav:'Secciones de esta parte',
       chips:'Toca un cable para seguirlo',showAll:'Ver todos los cables',cableA:'cable A',cableB:'cable B',
       useStart:'Usar sugerido',notSet:'Sin marcar',suggested:'sugerido',
@@ -110,7 +110,7 @@
       openChoice:'pendiente',noted:'anotado',
       checkPrefix:'',
       builder:'Plano técnico',guidedPlan:'Plan guiado',interactive:'Plan interactivo',pdf:'PDF',
-      partHold:{fridge:'Franja del subtablero en este muro: sin cajas ni tornillos de 13″ a 27 1/2″ desde la esquina SE, de 53″ para arriba.',panel:'Solo electricista — la cuadrilla salta la Parte 1 (deja rollos rotulados de 36″ en el hueco del subtablero en las Partes 2 a 5). Fondo reservado para el tubo alimentador de 80 A (en pausa).'},
+      partHold:{fridge:'Franja del subtablero en este muro: sin cajas ni tornillos de 13″ a 27 1/2″ desde la esquina SE, de 53″ para arriba.',panel:'Solo electricista — la cuadrilla salta la Parte 1 (deja rollos de 36″). Alimentador 80 A: EMT 1″ por muro sur al costado sur. Cables de abajo se quedan con conector.'},
       tipDefault:'Empieza en el punto sugerido; muévete solo si algo estorba.',
       e1High:'Muy lejos de la esquina: con Sur 1 los dos deben sumar 48″ o menos.',
       refLow:'Deja el contacto del refri en la mitad norte para que se alcance.',
@@ -384,20 +384,15 @@
     s+=R(F.X(52),F.Y(rz)-11,F.X(31)-F.X(52),18,'#ffffff','none',' opacity="0.92" rx="3"');
     s+=T(F.X(31.5),F.Y(rz)+4,(S.lang==='es'?'Ruta ':'Row ')+inch(rz)+' · 2A, 4, 5','ke-t ke-small','end');
     const a=eff('r1'),b=eff('r2'),e1=eff('E1'),e2=eff('E2'),rf=eff('REF-1'),h1=boxH('E1'),hr=boxH('REF-1');
-    if(S.lang==='en'){
-      s+=run(F,G.eastCounterPath(strip,e1,h1,a),'1',[e1,a]);
-      s+=run(F,[[e1,h1],[e2,h1]],'1',[(e1+e2)/2,h1]);
-      s+=T(F.X(36),F.Y(a)-4,'#1 home run · '+inch(a),'ke-t ke-small','end');
-      s+=T(F.X(32),F.Y(55),'#1 + #3 · north exits','ke-t ke-small','end');
-    }else{
-      s+=run(F,[[13,57],[e1,57],[e1,h1]],'1',[e1,52.5]);
-      s+=run(F,[[e1,h1],[e1,a],[e2,a],[e2,h1]],'1',[(e1+e2)/2,a]);
-    }
+    s+=run(F,G.eastCounterPath(strip,e1,h1,a),'1',[e1,a]);
+    s+=run(F,[[e1,h1],[e2,h1]],'1',[(e1+e2)/2,h1]);
+    s+=T(F.X(36),F.Y(a)-4,(S.lang==='es'?'#1 recorrido · ':'#1 home run · ')+inch(a),'ke-t ke-small','end');
+    s+=T(F.X(32),F.Y(55),S.lang==='es'?'#1 y #3 · salidas norte (izq.)':'#1 + #3 · north exits (left)','ke-t ke-small','end');
     s+=run(F,[[27.5,56],[29.5,56],[29.5,b],[rf,b],[rf,hr]],'3',[(29.5+rf)/2+6,b]);
     s+=bands(F,ct,[{at:e1},{at:e2},{at:-eff('S1')}],[{from:0,to:54}]);
     s+=box(F,'E1',boxName('E1'),'side',[0,1])+box(F,'E2',boxName('E2'),'side')+box(F,'REF-1',boxName('REF-1'),'up');
     s+=T(F.X(0),F.Y(0)+112,'SE 0″','ke-t ke-small','end')+T(F.X(54),F.Y(0)+112,'54″','ke-t ke-small');
-    return s+datums(F,'← N','S →');
+    return s+datums(F,S.lang==='es'?'← NORTE (desde cocina: norte = izq.)':'← NORTH (from kitchen: north = left)',S.lang==='es'?'SUR →':'SOUTH →');
   }
   /* Handles sit off the wall face so they never cover a box or a label: the ↔ handles on a rail under the floor
      line, one under each box; the ↕ handles in the right margin, each in its own column, level with its line. */
@@ -505,43 +500,70 @@
     }
     return s;
   }
-  /* ---------- Subpanel front (electrician only) (part 1): the 20 spaces, top and bottom exits. ---------- */
+  /* ---------- Subpanel front & back (electrician only) (part 1) ---------- */
   const PANEL={x0:130,y0:96,w:145,hh:240};
   const BOTTOM=['1','2','3','4','5','11','12','13','14'],TOP=['2','6','7','8','15','16','17','18','19','20'];
+  function esPanelSvg(raw){
+    const map=[
+      ['FRONT · from dining room','FRENTE · desde el comedor'],
+      ['BACK · seen from kitchen','ESPALDA · visto desde la cocina'],
+      ['(from the kitchen: north = left)','(desde la cocina: norte = izq.)'],
+      ['Dining Subpanel','Subtablero'],
+      ['Subpanel BACK','Espalda tablero'],
+      ['Doorframe studs','Postes del marco'],
+      ['(not structural)','(no estructurales)'],
+      ['Recessed blocking:','Bloque hundido:'],
+      ['Recessed blocking','Bloque hundido'],
+      ['holds panel','sostiene tablero'],
+      ['1-1/4″+ behind','1-1/4″+ atrás'],
+      ['stud faces (never','de postes (nunca'],
+      ['on stud face);','en cara); placa'],
+      ['plate if closer','si más cerca'],
+      ['No rear KO','Sin paso atrás'],
+      ['No rear entry','Sin paso atrás'],
+      ['SOUTH (left)','SUR (izq.)'],
+      ['NORTH (right)','NORTE (der.)'],
+      ['NORTH (left)','NORTE (izq.)'],
+      ['SOUTH (right)','SUR (der.)'],
+      ['SOUTH · left','SUR · izq.'],
+      ['NORTH · right','NORTE · der.'],
+      ['80 A feeder · 1″ EMT','Alim. 80 A · EMT 1″'],
+      ['80 A feeder','Alim. 80 A'],
+      ['1″ EMT (south)','EMT 1″ (sur)'],
+      ['High, south ext. wall','Alto, muro ext. sur'],
+      ['Conduit A (1″)','Tubo A (1″)'],
+      ['(Part 1C)','(Parte 1C)'],
+      ['2A · Sink','2A · Tarja'],
+      ['4 · Dishwasher','4 · Lavavajillas'],
+      ['5 · Disposal','5 · Triturador'],
+      ['3 · Fridge','3 · Refri'],
+      ['1 · East counters','1 · Cubierta este'],
+      ['8 · Lights','8 · Luces'],
+      ['Bottom KOs: existing branch cables stay','Abajo: cables existentes se quedan'],
+      ['(listed connectors · no longer reserved)','(conectores listados · sin reserva)'],
+      ['Attic backer board · from dining room','Tabla en ático · desde el comedor'],
+      ['Top plate','Solera sup.']
+    ];
+    let s=raw;
+    for(const [a,b] of map)s=s.split(a).join(b);
+    return s;
+  }
   function panelArt(){
-    const sub=S.sub.panel||'1.1',en=S.lang==='en',P=en&&sub==='1.1'?{...PANEL,x0:85,w:235}:PANEL;
-    if(en&&sub==='1.3')return G.atticRow().replace('<svg ','<svg x="18" y="16" width="369" height="350" ');
-    if(en&&sub==='1.2')return G.panelRomexSvg().replace('<svg ','<svg x="12" y="4" width="381" height="296" ');
+    const sub=S.sub.panel||'1.1',en=S.lang==='en';
+    const xform=raw=>(en?raw:esPanelSvg(raw));
+    if(sub==='1.3')return xform(G.atticRow()).replace('<svg ','<svg x="0" y="6" width="405" height="332" ');
+    if(sub==='1.2')return xform(G.panelRomexSvg()).replace('<svg ','<svg x="0" y="4" width="405" height="338" ');
+    const P=PANEL;
     let s=R(P.x0,P.y0,P.w,P.hh,'#f2f4f3',PAPER.ink,' stroke-width="2.4"');
-    const inTop=n=>TOP.includes(String(n)),inBot=n=>BOTTOM.includes(String(n));
     for(let n=1;n<=20;n++){
-      const r=Math.floor((n-1)/2),c=(n-1)%2,w=en?101:57,x=P.x0+12+c*(en?112:64),y=P.y0+20+r*20;
-      const dim=!en&&S.filter&&!(S.filter==='top'?inTop(n):inBot(n));
-      const sel=S.space===n, mark=en?G.BREAKER_MARKS[n]:'';
-      const label=String(n)+(mark?(mark==='*'?' *':' '+mark):'');
-      const shortLabel=L().space+' '+n+(mark?' · '+(mark==='*'?'AFCI/GFCI':mark):'');
-      s+='<g class="ke-space u4-svg-clickable" data-space="'+n+'" role="button" tabindex="0" aria-label="'+esc(shortLabel)+'" opacity="'+(dim?0.25:1)+'">'+
-        R(x,y,w,18,sel?'#1f5f7a':(n<=8?'#ffffff':'#eef1ef'),PAPER.ink,' stroke-width="'+(sel?2.4:1.2)+'"')+T(x+w/2,y+14,label,'ke-t ke-num'+(sel?' ke-on':''),'middle',en?' style="font-size:14.5px"':'')+'</g>';
+      const r=Math.floor((n-1)/2),c=(n-1)%2,w=57,x=P.x0+12+c*64,y=P.y0+20+r*20;
+      const sel=S.space===n;
+      s+='<g class="ke-space u4-svg-clickable" data-space="'+n+'" role="button" tabindex="0" aria-label="'+esc(L().space+' '+n)+'">'+
+        R(x,y,w,18,sel?'#1f5f7a':(n<=8?'#ffffff':'#eef1ef'),PAPER.ink,' stroke-width="'+(sel?2.4:1.2)+'"')+T(x+w/2,y+14,String(n),'ke-t ke-num'+(sel?' ke-on':''))+'</g>';
     }
-    if(sub==='1.1'){
-      s+=T(P.x0+P.w/2,48,S.lang==='es'?'1A · Espacios 1 a 20 (toca un espacio)':'1A · Spaces 1 to 20 (tap any space)','ke-t ke-small');
-      s+=T(P.x0+60,P.y0+P.hh+30,S.lang==='es'?'Sur (nones)':'South (odd)','ke-t ke-small','end')+T(P.x0+85,P.y0+P.hh+30,S.lang==='es'?'Norte (pares)':'North (even)','ke-t ke-small','start');
-    }else if(sub==='1.2'){
-      const dimS=S.filter&&S.filter!=='bottom'?0.25:1,dimT=S.filter&&S.filter!=='top'?0.25:1,nx=P.x0+P.w,at=v=>P.x0+P.w*v/14.3;
-      s+='<g opacity="'+dimS+'">'+
-        [['CTR 1',136],['CTR 2',162],['DW',188],['DISP',214]].map(([t,dy])=>Ln(P.x0-36,P.y0+dy,P.x0,P.y0+dy,PAPER.run,' stroke-width="2.6"')+T(P.x0-42,P.y0+dy+4,t,'ke-t ke-small','end')).join('')+
-        Ln(P.x0+P.w,P.y0+168,P.x0+P.w+36,P.y0+168,PAPER.run,' stroke-width="2.6"')+T(P.x0+P.w+42,P.y0+172,'REF','ke-t ke-small','start')+'</g>';
-      s+='<g opacity="'+dimT+'">'+Ln(at(11.8),P.y0,at(11.8),P.y0-30,PAPER.run,' stroke-width="2.6"')+T(at(11.8)-6,P.y0-36,'LT','ke-t ke-small','end')+
-        [-8,-4,0].map(d=>Ln(nx+d,P.y0,nx+d,P.y0-36,PAPER.run,' stroke-width="2.4"')).join('')+T(nx+6,P.y0-42,'CTR 2, RNG, HOOD','ke-t ke-small','middle')+'</g>';
-      s+='<rect x="'+(P.x0+P.w/2-6)+'" y="'+(P.y0+P.hh)+'" width="12" height="28" fill="#fdf5e2" stroke="#9f482b" stroke-width="1.8" stroke-dasharray="4 3"/>';
-      s+=T(P.x0+P.w/2,P.y0+P.hh+52,S.lang==='es'?'Fondo reservado: tubo alimentador 80 A (en pausa)':'Bottom reserved: 80 A feeder conduit (on hold)','ke-t ke-small ke-bad');
-    }else{
-      const at=v=>P.x0+P.w*v/14.3;
-      s+='<g>'+[[2.6,'C'],[7.15,'B'],[13.0,'D']].map(([v,n])=>'<rect x="'+(at(v)-5)+'" y="'+(P.y0-40)+'" width="10" height="40" fill="#fff" stroke="'+PAPER.muted+'" stroke-width="1.8"/>'+T(at(v),P.y0-46,n,'ke-t ke-small')).join('')+
-        '<path d="M'+P.x0+' '+(P.y0+20)+' H'+(P.x0-26)+' V'+(P.y0-40)+'" fill="none" stroke="'+PAPER.muted+'" stroke-width="7"/>'+T(P.x0-26,P.y0-46,'A','ke-t ke-small')+'</g>';
-      s+=T(P.x0+P.w/2,26,S.lang==='es'?'Solo electricista · Tubos A a D':'Electrician only · Conduits A to D','ke-t ke-small ke-bad');
-      s+=T(P.x0+P.w/2,P.y0+P.hh+42,S.lang==='es'?'Tamaños de cajas de tubos: por definir':'Conduit box sizes: to be determined','ke-t ke-small');
-    }
+    s+=T(P.x0+P.w/2,48,en?'1A · Spaces 1 to 20 (tap any space)':'1A · Espacios 1 a 20 (toca un espacio)','ke-t ke-small');
+    s+=T(P.x0+60,P.y0+P.hh+26,en?'SOUTH (odd)':'SUR (nones)','ke-t ke-small','end')+T(P.x0+85,P.y0+P.hh+26,en?'NORTH (even)':'NORTE (pares)','ke-t ke-small','start');
+    s+=T(P.x0+P.w/2,P.y0+P.hh+46,en?'(from the kitchen: north = left)':'(desde la cocina: norte = izq.)','ke-t ke-small');
     return s;
   }
   /* ---------- One stud, to scale (part 3.2): the hole, the 1 1/4″ zones on each face, the 40% limit. ---------- */
@@ -836,47 +858,48 @@
     const l=L(),p=PARTS[1],sub=S.sub.panel||'1.1';
     let s=head(1,Wd('g-go1-panel').intro);
     const P=PANEL,W=P.x0*2+P.w,en=S.lang==='en';
-    const directory=en&&sub==='1.1';
-    const H=en?(sub==='1.3'?380:308):P.y0+P.hh+120;
-    if(!directory)s+='<figure class="u4h-svg-wrap ke-fig" data-wall="panel"><svg class="ke-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(wallTitle('panel'))+'"><g class="ke-art">'+panelArt()+'</g><g class="ke-handles"></g></svg><figcaption>'+esc(wallTitle('panel'))+'</figcaption></figure>';
-    if(!en)s+='<div class="ke-chips" role="group" aria-label="'+esc(l.panelTap)+'">'+[['bottom',l.bottom],['top',l.top],['',l.allSpaces]].map(f=>'<button type="button" class="ke-chip" data-filter="'+f[0]+'" aria-pressed="'+((S.filter||'')===f[0]&&!!f[0])+'">'+esc(f[1])+'</button>').join('')+'</div>';
+    const directory=sub==='1.1';
+    const H=sub==='1.3'?352:346;
+    if(!directory){
+      s+='<figure class="u4h-svg-wrap ke-fig" data-wall="panel"><svg class="ke-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(wallTitle('panel'))+'"><g class="ke-art">'+panelArt()+'</g><g class="ke-handles"></g></svg><figcaption>'+esc(wallTitle('panel'))+'</figcaption></figure>';
+      if(sub==='1.2'){
+        const backSvg=(en?G.panelBackSvg():esPanelSvg(G.panelBackSvg())).replace('<svg ','<svg class="ke-svg" ');
+        const backCap=en?'Subpanel back (seen from the kitchen: north = left)':'Espalda del subtablero (visto desde la cocina: norte = izq.)';
+        s+='<figure class="u4h-svg-wrap ke-fig" data-wall="panel-back">'+backSvg+'<figcaption>'+esc(backCap)+'</figcaption></figure>';
+      }
+    }
     s+=subnav(p)+holdCard(l.partHold.panel,'data-crew-slot="guard"')+spaceCard();
-    if(!en)s+='<div class="ke-spaces" role="group" aria-label="'+esc(l.panelTap)+'">'+(GUIDED[S.lang]||GUIDED.en).spaces.map((nm,i)=>
-      '<button type="button" class="ke-spacebtn" data-space="'+(i+1)+'" aria-pressed="'+(S.space===i+1)+'"><span class="ke-chip-n">'+(i+1)+'</span> '+esc(nm)+'</button>'
-    ).join('')+'</div>';
     if(directory){
-      const circuitButton=circuit=>{
-        if(circuit==='15–20')return circuit;
-        const n=Number(circuit),name=GUIDED.en.spaces[n-1];
-        return '<button type="button" class="ke-spacebtn ke-directory-space" data-space="'+n+'" aria-pressed="'+(S.space===n)+'" aria-label="'+esc('Circuit '+n+' · '+name)+'">'+n+'</button>';
-      };
-      s+='<section class="ke-card ke-breaker-directory-card" data-crew-slot="actions"><h3>Breaker protection</h3>'+G.breakerDirectoryHtml(circuitButton)+'</section>';
-    }else if(sub==='1.1'){
-      const b=blk('g-go1-panel',1);
-      s+='<div class="ke-card" data-crew-slot="actions"><h3>'+esc(b.h)+'</h3>'+ul(b.list)+'</div>';
+      const tbl=Wd('g-go1-panel').tables[0];
+      if(en){
+        const circuitButton=circuit=>{
+          if(circuit==='15–20')return circuit;
+          const n=Number(circuit),name=GUIDED.en.spaces[n-1];
+          return '<button type="button" class="ke-spacebtn ke-directory-space" data-space="'+n+'" aria-pressed="'+(S.space===n)+'" aria-label="'+esc('Circuit '+n+' · '+name)+'">'+n+'</button>';
+        };
+        s+='<section class="ke-card ke-breaker-directory-card" data-crew-slot="actions"><h3>Breaker protection</h3>'+G.breakerDirectoryHtml(circuitButton)+'</section>';
+      }else if(tbl&&tbl.rows.length){
+        const bodyRows=tbl.rows.map(r=>r.length===1?'<tr class="directory-group"><th colspan="3">'+esc(r[0])+'</th></tr>':'<tr class="directory-row"><th scope="row">'+(r[0]==='15–20'?esc(r[0]):'<button type="button" class="ke-spacebtn ke-directory-space" data-space="'+esc(r[0])+'" aria-pressed="'+(S.space===Number(r[0]))+'" aria-label="'+esc('Circuito '+r[0]+' · '+r[1])+'">'+esc(r[0])+'</button>')+'</th><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('');
+        s+='<section class="ke-card ke-breaker-directory-card" data-crew-slot="actions"><h3>Protección de pastillas</h3><div class="breaker-directory"><table><thead><tr>'+tbl.head.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+bodyRows+'</tbody></table></div></section>';
+      }
     }else if(sub==='1.2'){
-      const b=blk(en?'g-go1-split':'g-go1-panel',0);
-      s+='<div class="ke-card" data-crew-slot="actions"><h3>'+esc(b.h)+'</h3>'+ul(b.list)+'</div>';
+      const b0=blk('g-go1-split',0),b1=blk('g-go1-split',1);
+      s+='<div class="ke-card" data-crew-slot="actions"><h3>'+esc(b0.h)+'</h3>'+ul(b0.list)+'</div>';
+      if(b1.h)s+='<div class="ke-card"><h3>'+esc(b1.h)+'</h3>'+ul(b1.list)+'</div>';
       s+='<div class="ke-card" data-card="clamp">'+choice('clamp',l.clampQ,[['yes',l.yes],['no',l.no]],'clamp')+'</div>';
-    }else if(en){
+    }else{
       const b=blk('g-go1-stage2',0);
       s+='<div class="ke-card" data-crew-slot="actions"><h3>'+esc(b.h)+'</h3>'+ul(b.list)+'</div>';
-    }else{
-      s+=holdCard(S.lang==='es'?'Solo electricista: toda la tubería (tubos A a D, sus barrenos y sus cajas en el ático) es solo para el electricista. Tamaños de cajas por definir.':'Electrician only: all conduit work (conduits A to D, their stud/top-plate holes, and their attic boxes) is for the electrician only. Conduit box sizes to be determined.');
-      s+=holesCard();
-      const st=G.FIELD.find(r=>r.ctl&&r.ctl.id==='stage2box'),w=fieldWords(st);
-      s+='<div class="ke-card" data-card="stage2box" data-crew-slot="actions"><h3>'+esc(w.what)+(S.lang==='es'?' (solo electricista)':' (electrician only)')+'</h3>'+prose((S.lang==='es'?'Tamaños de cajas por definir. ':'Conduit box sizes to be determined. ')+l.startAt+': '+w.start)+limits(st)+'</div>';
     }
     return s+bottom('panel');
   }
   function spaceCard(){
     const n=S.space;if(!n)return '';
     const l=L(),t=(GUIDED[S.lang]||GUIDED.en).panel||{rows:[]};
-    const en=S.lang==='en';
-    const r=t.rows.find(x=>x[0]===String(n))||(en&&(n===9||n===10)?t.rows.find(x=>x[0]==='9, 10'):null)||(n>=15?t.rows.find(x=>/^15/.test(x[0])):null);
+    const r=t.rows.find(x=>x[0]===String(n))||((n===9||n===10)?t.rows.find(x=>x[0]==='9, 10'):null)||(n>=15?t.rows.find(x=>/^15/.test(x[0])):null);
     const name=(GUIDED[S.lang]||GUIDED.en).spaces[n-1];
     return '<div class="ke-card ke-spacecard" data-spacecard="'+n+'" aria-live="polite"><div class="ke-sheet-head"><h3>'+esc(l.space+' '+n+' · '+name)+'</h3><button type="button" class="ke-btn ke-close" data-close-space>'+esc(l.close)+'</button></div>'+
-      (r?'<dl class="ke-dl"><dt>'+esc(l.breaker)+'</dt><dd>'+esc(r[en?2:1])+'</dd><dt>'+esc(l.cable)+'</dt><dd>'+(/^[1-8]$/.test(String(n))?pill(n):esc(r[en?3:2]))+'</dd><dt>'+esc(l.exit)+'</dt><dd>'+esc(r[en?4:3])+'</dd><dt>'+esc(l.serves)+'</dt><dd>'+esc(r[en?1:4])+'</dd><dt>'+esc(l.inPart)+'</dt><dd>'+esc(r[5])+'</dd></dl>':'')+'</div>';
+      (r?'<dl class="ke-dl"><dt>'+esc(l.breaker)+'</dt><dd>'+esc(r[2])+'</dd><dt>'+esc(l.cable)+'</dt><dd>'+(/^[1-8]$/.test(String(n))?pill(n):esc(r[3]))+'</dd><dt>'+esc(l.exit)+'</dt><dd>'+esc(r[4])+'</dd><dt>'+esc(l.serves)+'</dt><dd>'+esc(r[1])+'</dd><dt>'+esc(l.inPart)+'</dt><dd>'+esc(r[5])+'</dd></dl>':'')+'</div>';
   }
   function holesCard(){
     const l=L(),r=G.FIELD.find(x=>x.ctl&&x.ctl.id==='holes'),w=fieldWords(r),max=r.ctl.max;
@@ -895,7 +918,7 @@
     if(sub==='2.1'){
       s+='<div data-crew-slot="actions">'+fieldCard('Counter outlet height, all six',['counterH'])+fieldCard('East 1 position',['E1'])+fieldCard('East 2 position',['E2'])+'</div>'+counterCheck('fridge')+ownerCard('Outlet on the north (entry) wall');
     }else{
-      s+=holdCard(l.partHold.fridge,'data-crew-slot="guard"')+'<div data-crew-slot="actions">'+fieldCard('Fridge outlet',['REF-1','REF-1:h'])+fieldCard(S.lang==='en'?'Runs for circuits 1 and 3':'Runs for circuits 1 and 2',['r1','r2'])+'</div>';
+      s+=holdCard(l.partHold.fridge,'data-crew-slot="guard"')+'<div data-crew-slot="actions">'+fieldCard('Fridge outlet',['REF-1','REF-1:h'])+fieldCard('Runs for circuits 1 and 3',['r1','r2'])+'</div>';
     }
     return s+quick(sub==='2.1'?['counterH','E1','E2']:['REF-1','REF-1:h','r1','r2'])+bottom('fridge');
   }
@@ -986,7 +1009,6 @@
       const at=G.FIELD.find(r=>r.ctl&&r.ctl.id==='attic');
       s+='<div data-crew-slot="actions">'+fieldCard('Range outlet, in the right base',['RG-CAB','RG-CAB:h'])+
         '<div class="ke-card ke-field" data-card="attic"><h3>'+esc(fieldWords(at).what)+'</h3>'+choice('attic',l.atticQ,[['diagonal',l.diagonal],['along',l.alongJ]],'attic')+limits(at)+'</div></div>';
-      s+=ownerCard('Range protection');
     }
     return s+quick(sub==='4.1'?['counterH','W1','W2']:sub==='4.2'?['cutB']:['RG-CAB','RG-CAB:h'])+bottom('range');
   }

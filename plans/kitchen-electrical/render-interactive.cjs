@@ -54,10 +54,10 @@ function edition(file) {
   const raw = sections(file);
   const out = {};
   for (const [id, body] of Object.entries(raw)) out[id] = parse(body);
-  const panel = raw['g-go1-panel'] || '';
-  out.spaces = file==='diy-en.html'
-    ? G.BREAKER_DIRECTORY.filter(row=>row.circuit).flatMap(row=>row.circuit==='15–20'?Array(6).fill(row.serves):[decode(row.serves)])
-    : figureTexts(panel, '(?:lab-b|ctx)').slice(0, 20);
+  const dirRows = ((out['g-go1-panel'] && out['g-go1-panel'].tables && out['g-go1-panel'].tables[0]) || {rows: []}).rows.filter(r => r.length >= 3);
+  out.spaces = dirRows.length
+    ? dirRows.flatMap(r => /^15/.test(r[0]) ? Array(6).fill(r[1]) : [r[1]])
+    : G.BREAKER_DIRECTORY.filter(row=>row.circuit).flatMap(row=>row.circuit==='15–20'?Array(6).fill(row.serves):[decode(row.serves)]);
   return out;
 }
 
@@ -84,7 +84,7 @@ function panelTable(html, source) {
 }
 const seed = JSON.parse(fs.readFileSync(path.join(root, '../../content/data/kitchen-electrical-plan-data.json'), 'utf8'));
 en.panel = panelTable(G.panelSchedule(seed, 'en'), 'English breaker details');
-es.panel = panelTable(fs.readFileSync(path.join(root, 'builder-es.html'), 'utf8'), 'builder-es.html');
+es.panel = panelTable(G.panelSchedule(seed, 'es'), 'Spanish breaker details');
 
 const slot = {en, es, manuals};
 const entry = path.join(root, 'index.html'), base = fs.readFileSync(entry, 'utf8');

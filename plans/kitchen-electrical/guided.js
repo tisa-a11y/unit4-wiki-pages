@@ -1,4 +1,4 @@
-/* Kitchen electrical, R14.2 Guided Plan — drawing-led crew guide.
+/* Kitchen electrical, R14.3 Guided Plan — drawing-led crew guide.
    Simple human titles ("Part 3: Sink Wall"), short scannable bullet lines (2–4 per step), and large equal-scale
    diagrams that carry all heights, distances, allowed site ranges, bit sizes, nail-plate rules and wire gauges
    directly on the SVG rather than burying numbers in prose blocks. */
@@ -84,7 +84,7 @@
   }
 
   function panelMini(lit,labels={},title='Subpanel'){
-    const x0=146,w=88,y0=24,rh=16.5,cw=36;
+    const x0=146,w=88,y0=34,rh=16.5,cw=36;
     let b=rect(x0,y0,w,10*rh+8,'rx="4" fill="#dfe9e2" stroke="#1d4945" stroke-width="2"'),t='';
     for(let r=0;r<10;r++)for(const side of [0,1]){
       const n=2*r+1+side,x=side?x0+w-6-cw:x0+6,y=y0+4+r*rh,on=lit.includes(n);
@@ -94,8 +94,9 @@
         b+=side?line(x0+w-6,ry,x0+w+4,ry,'stroke="#0c6862" stroke-width="1.8"'):line(x0-4,ry,x0+6,ry,'stroke="#0c6862" stroke-width="1.8"');
         t+=side?T(x0+w+7,ry+4.5,labels[n],'lab-b','start'):T(x0-7,ry+4.5,labels[n],'lab-b','end');}
     }
-    t+=T(x0+w/2,y0-8,title,'lab-b')+T(x0+w/2,y0+10*rh+23,'seen from dining room','ctx');
-    return draw(y0+10*rh+30,'Subpanel breaker map for this part',b+t);
+    t+=T(x0+w/2,14,title,'lab-b')+T(x0-6,28,'SOUTH','ctx','end')+T(x0+w+6,28,'NORTH','ctx','start');
+    t+=T(x0+w/2,y0+10*rh+22,'seen from dining room','ctx')+T(x0+w/2,y0+10*rh+37,'(from the kitchen: north = left)','ctx');
+    return draw(y0+10*rh+44,'Subpanel breaker map for this part',b+t);
   }
 
   function plan(f,o={}){
@@ -204,110 +205,35 @@
 
   /* =============================== Part 1: Subpanel (Electrician Only) =============================== */
   function part1(d){
-    const cue1='Facing the Subpanel from the dining room. South is on your left.';
-    const directorySvg=()=>{
-      if(LANG==='en')return G.breakerDirectoryHtml();
-      const en=LANG==='en',x0=en?110:146,w=en?160:88,y0=24,rh=en?23:19,cw=en?68:36,h=10*rh+8;
-      const LBL={
-        1:en?'East counters':'East counters (20A)',2:en?'Sink & range':'Sink & range (20A)',
-        3:en?'Fridge':'Fridge (20A)',4:en?'Dishwasher':'Dishwasher (20A)',
-        5:en?'Disposal':'Disposal (15A)',6:en?'Range':'Oven / range (15A)',
-        7:en?'Vent hood':'Vent hood (15A)',8:en?'Lights':'Lights (15A)',
-        9:en?'Furnace':'Furnace (HVAC)',10:en?'Attic outlet':'Attic outlet (HVAC)',
-        11:en?'Living & bed':'Living & bed (later)',12:en?'Dining & hall':'Dining & hall (later)',
-        13:en?'Bathroom':'Bathroom (later)',14:en?'Laundry (later)':'Laundry (later)'
-      };
-      let b=rect(x0,y0,w,h,'rx="4" fill="#dfe9e2" stroke="#1d4945" stroke-width="2"'),t='';
-      for(let r=0;r<10;r++)for(const side of [0,1]){
-        const n=2*r+1+side,x=side?x0+w-6-cw:x0+6,y=y0+4+r*rh,k1=n<=8,s2=n>=11&&n<=14,hv=n===9||n===10;
-        b+=rect(x,y,cw,rh-3.5,'rx="2" fill="'+(k1?'#0c6862':s2?'#7a6a2a':hv?'#7d8b88':'#f1f3f2')+'" stroke="#9fb0ac"');
-        b+='<text x="'+r1(x+cw/2)+'" y="'+r1(y+rh-5)+'" text-anchor="middle" style="font-size:13.5px;font-weight:750;fill:'+(k1||s2||hv?'#fff':'#697875')+';stroke:none">'+n+(en&&G.BREAKER_MARKS[n]?(G.BREAKER_MARKS[n]==='*'?' *':' '+G.BREAKER_MARKS[n]):'')+'</text>';
-        const nm=LBL[n]||'Spare';
-        t+=side?T(x0+w+7,y+11.5,nm,k1?'lab-b':'ctx','start'):T(x0-7,y+11.5,nm,k1?'lab-b':'ctx','end');
-      }
-      t+=T(x0-7,15,'South (odd)','lab-b','end')+T(x0+w+7,15,'North (even)','lab-b','start');
-      if(en)t+=T(190,y0+h+18,G.BREAKER_KEY,'lab-b');
-      return draw(y0+h+(en?29:8),'Subpanel 20-space breaker map from the dining room',b+t);
-    };
-    const romexSvg=()=>{
-      if(LANG==='en')return G.panelRomexSvg();
-      const x0=156,w=92,y0=64,h=172,bot=y0+h;
-      let b='',t='';
-      b+=rect(102,22,176,12,'fill="#e8d9b5" stroke="#7a5a2a" stroke-width="1.3"');
-      t+=T(96,32,'top plate','ctx','end');
-      for(const sx of [x0-13,x0+w+3])b+=rect(sx,34,10,h+48,'fill="#efe4c8" stroke="#b59a63" stroke-width="1.2"');
-      b+=rect(x0,y0,w,h,'rx="4" fill="#dfe9e2" stroke="#1d4945" stroke-width="2"');
-      t+=T(x0+w/2,y0+46,'Subpanel','lab-b')+T(x0+w/2,y0+64,'14 ¼″ × 21″','ctx')+T(x0+w/2,y0+82,'snap-on plastic','ctx')+T(x0+w/2,y0+96,'connectors','ctx');
-      [['1 · East counters',y0+104],['2A · Sink outlets',y0+124],['4 · Dishwasher',y0+144],['5 · Disposal',y0+164]].forEach(([nm,yy])=>{
-        b+=line(126,yy,x0,yy,'stroke="#0c6862" stroke-width="3"');
-        b+=rect(x0-14,yy-5,2.5,10,'fill="#4f5b60"')+rect(x0-3,yy-5,2.5,10,'fill="#4f5b60"');
-        t+=T(122,yy+4.5,nm,'lab-b','end');
-      });
-      t+=T(122,y0+88,'2″+ vertical gap','ctx','end');
-      const yr=y0+134;
-      b+=line(x0+w,yr,268,yr,'stroke="#0c6862" stroke-width="3"');
-      b+=rect(x0+w+1,yr-5,2.5,10,'fill="#4f5b60"')+rect(x0+w+12,yr-5,2.5,10,'fill="#4f5b60"');
-      t+=T(272,yr+4.5,'#3 Fridge','lab-b','start')+T(272,yr+20,'1/16″ nail plates','ctx','start');
-      b+=line(x0+w-26,y0,x0+w-26,12,'stroke="#0c6862" stroke-width="3"');
-      for(const dx of [-3.5,0,3.5])b+=line(x0+w-9+dx,y0,x0+w-9+dx,12,'stroke="#0c6862" stroke-width="2.3"');
-      b+=staple(x0+w-4,48,true);
-      t+=T(x0+w-32,15,'#8 Lights (¾″ hole)','lab-b','end')+T(x0+w+6,15,'2B, 6, 7 (1″ hole)','lab-b','start')+T(x0+w+16,52,'staple to stud','ctx','start');
-      b+=rect(x0+w/2-7,bot,14,20,'fill="#fdf5e2" stroke="#9f482b" stroke-width="1.8" stroke-dasharray="4 3"');
-      t+=T(190,bot+35,'Bottom closed: 80 A feeder conduit only (on hold)','warn','middle');
-      return draw(bot+44,'Subpanel cable knockouts, bearing studs and nail plates',b+t);
-    };
-    const conduits=()=>{
-      if(LANG==='en')return G.atticRow();
-      let b='',t='';const k=9.0,X=v=>110+k*v,yp=258,low=162,hi=102;
-      b+=rect(X(-10),42,X(21)-X(-10),128,'fill="#efe4c8" stroke="#b59a63" stroke-width="1.2"');
-      b+=rect(14,210,340,14,'fill="#e8d9b5" stroke="#7a5a2a" stroke-width="1.4"')+T(16,192,'top plate','ctx','start')+T(16,204,'(fire caulk)','ctx','start');
-      for(const [s0,s1] of [[-1.6,-0.1],[14.4,15.9]])b+=rect(X(s0),224,X(s1)-X(s0),84,'fill="#efe4c8" stroke="#b59a63" stroke-width="1"');
-      b+=rect(X(0),yp,X(14.3)-X(0),50,'rx="4" fill="#dfe9e2" stroke="#1d4945" stroke-width="2"')+T(X(7.15),yp+32,'Subpanel','lab-b');
-      const emt=(x,y1,y2,od)=>rect(x-od*k/2,y1,od*k,y2-y1,'fill="#e9eef0" stroke="#35524d" stroke-width="1.6"')+line(x,y1+2,x,y2,'stroke="#a84519" stroke-width="1.2" stroke-dasharray="3 3"');
-      const box=(x,sz,bot,n)=>{const w=sz*k;return rect(x-w/2,bot-w,w,w,'rx="2" fill="#fdf5e2" stroke="#35524d" stroke-width="2" stroke-dasharray="5 3"')+T(x,bot-w/2+5,n,'lab-b');};
-      const xA=X(-6.5),xC=X(2.6),xB=X(7.15),xD=X(13.1),xL=X(18.3);
-      b+=emt(xC,hi,yp,1.51)+emt(xB,low,yp,1.51)+emt(xD,low,yp,1.163);
-      const ya=yp+2.6*k,sd=[[X(0),ya],[xA,ya],[xA,low]];
-      b+=path(sd,'stroke="#35524d" stroke-width="12" stroke-linejoin="round"')+path(sd,'stroke="#e9eef0" stroke-width="8.6" stroke-linejoin="round"')+path(sd,'stroke="#a84519" stroke-width="1.2" stroke-dasharray="3 3"');
-      b+=path([[X(11.8),yp],[X(11.8),194],[xL,194],[xL,low]],'stroke="#0c6862" stroke-width="2.6"');
-      b+=box(xA,4.8,low,'A')+box(xB,5.2,low,'B')+box(xD,4.8,low,'D')+box(xL,4.8,low,'LT')+box(xC,5.2,hi,'C');
-      t+=T(190,18,'Electrician only · Conduits A–D & LT light box','warn')+T(190,35,'All 5 dashed metal box sizes: TBD','lab-b');
-      t+=T(190,326,'A: other rooms · B: future range · C, D: spares','ctx','middle');
-      return draw(336,'Electrician only: four empty conduits and metal LT light box (all sizes TBD)',b+t);
-    };
+    const cue1='Facing the Subpanel from the dining room. SOUTH is on your left, NORTH on your right (from the kitchen: north = left).';
+    const directorySvg=()=>G.breakerDirectoryHtml();
+    const romexSvg=()=>G.panelRomexSvg();
+    const backSvg=()=>G.panelBackSvg();
+    const conduits=()=>G.atticRow();
     return sheet('g-go1-panel',
-      '<div class="endpage is-elec">'+progStrip(1)+'<p class="part-name">Guided Plan · Electrician Only</p><h1>Part 1: Subpanel (Electrician Only)</h1>'+(LANG==='en'?'':'<p class="cue">'+cue1+'</p>')+'<p class="ask"><b>Crew skips Part 1:</b> all Subpanel breakers, knockouts, and conduits are for the electrician only. Crew leaves 36″ labeled coils at the Subpanel bay on Parts 2 to 5.</p></div>'+
-      action(1,1,'Breaker protection',LANG==='en'?'Sources: goes.js BREAKER_DIRECTORY.':'Sources: goes.js panelFront.',
-        LANG==='en'?[]:['<b>Spaces 1–8 (teal):</b> kitchen circuits.',
-         '<b>Spaces 9–10 (grey):</b> furnace and attic outlet by HVAC contractor.',
-         '<b>Spaces 11–14 (brown):</b> other rooms pulled later in Conduit A.',
-         '<b>Spaces 15–20:</b> open spares.'],
-        [],LANG==='en'?'':cue1,directorySvg(),''))+
+      '<div class="endpage is-elec">'+progStrip(1)+'<p class="part-name">Guided Plan · Electrician Only</p><h1>Part 1: Subpanel (Electrician Only)</h1><p class="ask"><b>Crew skips Part 1:</b> all Subpanel breakers, knockouts, feeder, and conduits are for the electrician only. Crew leaves 36″ labeled coils at the Subpanel bay on Parts 2 to 5.</p></div>'+
+      action(1,1,'Breaker protection','Sources: goes.js BREAKER_DIRECTORY.',[], [],'',directorySvg(),''))+
     sheet('g-go1-split',
-      action(1,2,'Cable knockouts & bearing studs','Sources: goes.js panelRomexSvg; Eaton BRP20L125G.',
-        LANG==='en'?[
-         '<b>Lower right (north):</b> #1 east counters and #3 fridge. One listed NM connector and stud hole per cable.',
-         '<b>Lower left (south):</b> 2A sink counters, #4 dishwasher and #5 disposal.',
-         '<b>Top north:</b> #8 lights, #2B range counters, #6 range and #7 hood.',
-         G.FEEDER_HOLD, 'Check factory knockout and north stud fit before boring the cable holes.'
-        ]:['Fit <b>snap-on plastic connectors</b> on all side and top cable knockouts.',
-         'Keep bottom knockouts closed for the <b>80 A feeder conduit</b> (on hold).',
-         'Drill centered <b>¾″–1″ holes</b> with a compact impact driver (or right-angle drill) and ¼″-hex stubby auger bit (never notch; no flat spade bits).',
-         'Space south-stud holes <b>2″+ apart</b> vertically and fit <b>1/16″ steel nail plates</b> on both stud faces.'],
-        [withWhat('compact impact driver (or right-angle drill), ¾″ & 1″ stubby auger bits (¼″ hex), 7 snap-on plastic connectors, 1/16″ pronged nail plates, fire caulk.')],
-        'Side and top cable exits only.',romexSvg(),''))+
+      action(1,2,'Cable exits — front (from dining room)','Sources: goes.js panelRomexSvg; Eaton BRP20L125G.',
+        ['<b>Lower right (NORTH):</b> #1 east counters and #3 fridge, each in a listed connector (from the kitchen: north = left).',
+         '<b>Lower left (SOUTH):</b> 2A sink, #4 dishwasher, #5 disposal. <b>80 A feeder</b> (1″ EMT) enters high on the SOUTH side.',
+         '<b>Bottom knockouts:</b> existing branch cables stay, each in a listed connector. <b>Top north:</b> #8 lights and 2B, #6, #7. No rear entry.'],
+        [withWhat('compact impact driver (or right-angle drill), ¾″ & 1″ stubby auger bits (¼″ hex), listed snap-on plastic connectors, 1/16″ nail plates, fire caulk.')],
+        'Front view from dining room (SOUTH left, NORTH right).',romexSvg(),'')+
+      action(1,3,'Back of subpanel — seen from kitchen','Sources: goes.js panelBackSvg; owner decisions 14 Dec 2026.',
+        ['<b>NORTH is on your LEFT</b> from the kitchen: #1 and #3 exit lower left; Conduit A exits upper left.',
+         '<b>SOUTH is on your RIGHT:</b> 80 A feeder (1″ EMT) enters high right from south exterior wall; 2A, #4, #5 exit lower right.',
+         '<b>Doorframe studs (not structural):</b> cables on recessed blocking must sit <b>1 ¼″+ behind stud faces</b>; never on a stud face; plate holes closer than 1 ¼″.'],
+        [],
+        'Mirrored back view from kitchen (NORTH left, SOUTH right).',backSvg(),''))+
     sheet('g-go1-stage2',
-      action(1,3,'Empty conduits A–D & attic boxes','Sources: goes.js builderPanel Part 1C.',
-        LANG==='en'?[
-         '<b>A:</b> 1″ EMT out the upper right (north). Turn up outside the D and LT routes to its own metal box.',
-         '<b>B, C and D:</b> exit through the top to their own metal boxes. Leave all four empty with pull strings until after inspection.',
-         G.NORTH_FIT
-        ]:['Install empty conduits <b>A, B, C, D</b> with pull strings to metal attic boxes above insulation.',
-         '<b>All conduit box sizes and the LT metal light box size are TBD</b> (LT branches lights for the kitchen and entire apartment).',
-         'Fit a steel top-plate strap over the 1 ¼″ holes and fire caulk every attic penetration.'],
-        [withWhat(LANG==='en'?'1″ and 1¼″ EMT, fittings, backer, steel strap and pull strings. Metal boxes: A, D and LT are 4-11/16″ square × 2-1/8″ deep. A also takes a 1½″ extension. B and C are 6″ × 6″ × 4″ with screw covers.':'1″ & 1 ¼″ EMT, 1″ 90° elbow, couplings, insulated-throat connectors, reducing washers, 4 metal conduit boxes (sizes TBD), backer board, steel strap, pull strings.')],
-        'Conduit work (electrician only).',conduits(),'')+
-      checkBar(1,4,LANG==='en'?'Spaces labeled. Separate connectors for #1 and #3. Bottom knockouts closed. Nail plates in place. Four empty conduits with their own metal boxes.':'Spaces 1–20 labeled; snap-on connectors on side & top exits; bottom closed for feeder; nail plates on studs; conduits A–D & TBD boxes mounted.'));
+      action(1,4,'80 A feeder, empty conduits A–D & attic boxes','Sources: goes.js builderPanel Part 1C.',
+        ['<b>80 A feeder:</b> 1″ EMT high through the south exterior wall into a SOUTH-side knockout (confirm clearance from 2A/4/5 &amp; HVAC, lug bending space, exterior seal).',
+         '<b>Conduit A:</b> 1″ EMT out upper NORTH side (right from dining; left from kitchen) to its own metal box.',
+         '<b>Conduits B, C, D:</b> out the top to separate metal boxes. Leave all four empty with pull strings until after inspection.'],
+        [withWhat('1″ and 1¼″ EMT, fittings, exterior seal/flashing, backer, steel strap and pull strings. Metal boxes: A, D and LT are 4-11/16″ square × 2-1/8″ deep (A adds 1½″ extension); B and C are 6″ × 6″ × 4″.')],
+        'Conduits &amp; feeder (electrician only).',conduits(),'')+
+      checkBar(1,5,'Spaces labeled (6: AFCI + GFCI outlet). Listed connectors on side, top and existing bottom cables. 80 A feeder south side. Recessed-blocking cables 1 ¼″+ behind stud faces. Conduits A–D mounted.'));
   }
 
   /* =============================== Part 2: Fridge Wall =============================== */
@@ -323,13 +249,13 @@
       const st=f.strip;
       if(opt.panel)b+=R(st.s_from_se_start_in,st.s_from_se_end_in,st.aff_bottom_in,hmax,opt.panel==='skip'?'fill="url(#hatch)" stroke="#9f482b" stroke-width="1.6"':'fill="#e9eef0" stroke="#567881" stroke-width="1.4" stroke-dasharray="5 3"');
       b+=Wl.floor+Wl.corner;
-      let t=T(X(0),19,'SE corner (0″)','lab-b','end')+T(X(S0),19,'north','ctx','start');
+      let t=T(X(0),19,'SOUTH · SE (0″)','lab-b','end')+T(X(S0),19,'NORTH (left)','ctx','start');
       if(opt.counterLabel)t+=T(X(f.drawerBase.end_in)+4,Y(COUNTER-3.4),'36″ counter','ctx','start');
       if(opt.fridgeLabel)t+=T(X((f.fridge.start_in+f.fridge.end_in)/2),Y(opt.fridgeLabel),'fridge bay','ctx');
       return {...Wl,b,t};
     };
     const paths=F=>{const {X,Y}=F;return {
-      c1:LANG==='en'?G.eastCounterPath(f.strip,E1.start,BOX_H,undefined,1.4).map(([s,h])=>[X(s),Y(h)]):[[X(13),Y(57)],[X(E1.start),Y(57)],[X(E1.start),Y(BOX_H+1.4)]],
+      c1:G.eastCounterPath(f.strip,E1.start,BOX_H,undefined,1.4).map(([s,h])=>[X(s),Y(h)]),
       c1b:[[X(E1.start+2.25),Y(BOX_H)],[X(E2.start-2.25),Y(BOX_H)]],
       c2:[[X(27.5),Y(56)],[X(29.5),Y(56)],[X(29.5),Y(RUNS.start2)],[X(FR.start),Y(RUNS.start2)],[X(FR.start),Y(FRIDGE_H+2.25)]]};};
     const mark=()=>{const F=frame(60,{panel:'skip',counterLabel:true,fridgeLabel:48}),{X,Y}=F;let b=F.b,t=F.t;const st=f.strip;
@@ -348,33 +274,31 @@
       t+=T(X(st.s_from_se_end_in)-6,Y(56),'Subpanel back (53″+): no holes','warn','end');
       b+=R(13,0,ROW.start-ROW.clear,ROW.start+ROW.clear,'fill="#e4e8e6" stroke="#8a9a96" stroke-dasharray="4 3"');
       b+=line(X(13),Y(ROW.start),X(0),Y(ROW.start),'stroke="#69817b" stroke-width="1.6" stroke-dasharray="6 4"');
-      t+=LANG==='en'?T(X(0)-5,Y(30)+20,'30″ row · Part 3','ctx','end'):T(X(14)-4,Y(30),'Part 3 row at 30″ (keep 2″ gap)','ctx','end');
+      t+=T(X(0)-5,Y(30)+20,'30″ row · Part 3','ctx','end');
       b+=F.box(E1.start,BOX_H,true,'#c9d3d1')+F.box(E2.start,BOX_H,true,'#c9d3d1');
       b+=holes(X(E2.start-2.5),Y(BOX_H),X(E1.start+2.5),Y(BOX_H))+holes(X(FR.start),Y(RUNS.start2),X(29.5),Y(RUNS.start2));
-      t+=T(X(28),Y(BOX_H+5),LANG==='en'?'E1 to E2: '+inch(BOX_H):'#1: straight level at '+inch(BOX_H),'lab-b');
-      if(LANG==='en'){
+      t+=T(X(28),Y(BOX_H+5),'East 1 to East 2: '+inch(BOX_H),'lab-b');
+      {
         const home=G.EAST_COUNTER_HOME.start;
         b+=holes(X(E1.start),Y(home),X(G.EAST_COUNTER_HOME.dropStation),Y(home));
         t+=T(X(24),Y(home)+16,'#1 home run: 34″','lab-b');
       }
       t+=T(X(56),Y(RUNS.start2)+19,inch(RUNS.start2)+' up (24″–28″)','big')+T(X(56),Y(RUNS.start2)+35,'#3 Fridge holes','lab-b');
-      t+=T(190,Y(3.5),'¾″–1″ centered auger · never notch · 1/16″ plates','ctx');
-      return draw(Y(0)+12,'Fridge wall stud holes: #1 level at 44 inches, #3 level at 24 inches',b+t);};
+      t+=T(190,Y(3.5),'¾″–1″ centered · blocking 1 ¼″+ back · 1/16″ plates','ctx');
+      return draw(Y(0)+12,'Fridge wall stud holes: #1 home run at 34 inches, East 1 to East 2 at 44 inches, #3 at 24 inches',b+t);};
     const pull=()=>{const F=frame(62,{panel:'ghost',fridgeLabel:50}),{X,Y}=F,P=paths(F);let b=F.b,t=F.t;const st=f.strip;
       t+=T(X(f.bay),Y(59.5),'Subpanel','lab-b')+T(X(36),Y(59.5),'leave 36″ coils','ctx','end');
-      b+=cable(P.c1,'yellow',LANG==='en'?3.2:6.5)+cable(P.c1b,'yellow')+cable(P.c2,'yellow',LANG==='en'?3.2:6.5);
+      b+=cable(P.c1,'yellow',3.2)+cable(P.c1b,'yellow')+cable(P.c2,'yellow',3.2);
       b+=F.box(E1.start,BOX_H,true)+F.box(E2.start,BOX_H,true)+F.box(FR.start,FRIDGE_H,false);
       t+=T(X(E1.start)-12,Y(BOX_H+1),'East 1','lab-b','start')+T(X(E2.start),Y(BOX_H+5.8),'East 2','lab-b','middle')+T(X(FR.start)+10,Y(FRIDGE_H-1),'Fridge','lab-b','start');
-      b+=badge(X(10),Y(LANG==='en'?G.EAST_COUNTER_HOME.start:51.5),'1')+badge(X(28),Y(BOX_H),'1')+badge(X(56),Y(RUNS.start2),'3');
-      if(LANG==='en'){
-        t+=T(X(32),Y(53),'#1 + #3 · lower north exits','lab-b','end');
-        t+=T(X(51),Y(34)+9,'#1 home run · 34″','lab-b');
-        t+=T(X(45),Y(BOX_H-4),'E1 to E2 · 44″','ctx');
-      }else t+=T(X(31),Y(BOX_H-7.2),'straight across at 44″','ctx','middle');
+      b+=badge(X(10),Y(G.EAST_COUNTER_HOME.start),'1')+badge(X(28),Y(BOX_H),'1')+badge(X(56),Y(RUNS.start2),'3');
+      t+=T(X(31),Y(54.8),'#1, #3 · north exits (left)','lab-b','end');
+      t+=T(X(51),Y(34)+9,'#1 home run · 34″','lab-b');
+      t+=T(X(45),Y(BOX_H-4),'East 1 to East 2 · 44″','ctx');
       const ny=Y(0)+22;
       b+=cable([[24,ny-5],[54,ny-5]],'yellow');t+=T(62,ny,'Yellow 12/2 (20 A) · staple within 8″','lab-b','start');
       return draw(ny+10,'Fridge wall cable paths for #1 east counters and #3 fridge',b+t);};
-    const cue2='Face the fridge wall. Measure left (north) from the SE corner on your right.';
+    const cue2='Face the fridge wall. Measure left (north) from the SE corner on your right (from the kitchen: north = left).';
     return sheet('g-go2-boxes',
       opener(2,cue2,[T_NOTE],panelMini([1,3],{1:'#1 · East outlets',3:'#3 · Fridge'}),'Part 2 uses breakers 1 and 3.')+
       action(2,1,'Mark the 3 outlet boxes','Sources: goes.js FIELD East 1, East 2, Fridge outlet.',
@@ -385,19 +309,19 @@
          withWhat('tape measure, level, 2 deep 1-gang plastic boxes, 1 regular flush 1-gang box.')],
         'SE corner is on your right.',mark(),'Green bands show how far each box may shift on site.'))+
     sheet('g-go2-holes',
-      action(2,2,'Drill the bearing studs','Sources: goes.js FIELD Runs for circuits 1 and 3.',
+      action(2,2,'Drill the studs & check panel framing','Sources: goes.js FIELD Runs for circuits 1 and 3.',
         ['Use a <b>compact impact driver</b> (or right-angle drill) with a <b>¾″–1″ stubby auger bit (¼″ hex)</b> — no flat spade bits.',
-         LANG==='en'?'Use separate centered hole rows: #1 home run <b>34″</b>, East 1 to East 2 <b>44″</b>, and #3 fridge <b>24″</b>. Keep at least 2″ from Part 3’s 30″ row.':'Drill centered holes straight across at <b>44″</b> between East 1 and East 2 and at <b>24″</b> to the fridge (1 cable: ¾″; 2–3 cables: 1″).',
-         'Never notch studs; hammer <b>1/16″ pronged steel nail plates</b> flat onto stud fronts over close holes.'],
+         'Use separate centered hole rows: #1 home run <b>34″</b>, East 1 to East 2 <b>44″</b>, and #3 fridge <b>24″</b> (keep 2″ from Part 3’s 30″ row).',
+         'Panel doorframe studs are not structural. Cables on recessed blocking must sit <b>1 ¼″+ behind stud faces</b>; never on a stud face; plate holes closer than 1 ¼″.'],
         [withWhat('compact impact driver (or right-angle drill), ¾″ & 1″ stubby auger bits (¼″ hex), 1/16″ pronged nail plates.')],
-        'Dotted lines: centered auger holes.',drill(),LANG==='en'?'Measure from finished floor. With a ¾″ floor, mark 34¾″, 44¾″ and 24¾″ from bare wood.':'')+
+        'Dotted lines: centered auger holes.',drill(),'Measure from finished floor. With a ¾″ floor, mark 34¾″, 44¾″ and 24¾″ from bare wood.')+
       action(2,3,'Pull yellow 12/2 cables','Sources: plan data routes 1 and 3.',
-        [LANG==='en'?'<b>#1 East counters</b> '+f.pill(1)+' from the lower north exit. Drop outside the strip, turn south at 34″, and rise into East 1. Run the second cable level at 44″ to East 2.':'Pull <b>#1 east counter outlets</b> '+f.pill(1)+' straight down into East 1, then straight across at 44″ to East 2.',
-         (LANG==='en'?'From its separate lower north exit, pull <b>#3 fridge</b> ':'Pull <b>#3 fridge</b> ')+f.pill(3)+' along the 24″ row and down into the 12″ fridge box.',
+        ['<b>#1 East counters</b> '+f.pill(1)+' from the lower north exit (left from kitchen). Drop outside the strip, turn south at 34″ to East 1, then level at 44″ to East 2.',
+         'From its separate lower north exit, pull <b>#3 fridge</b> '+f.pill(3)+' along the 24″ row and down into the 12″ fridge box.',
          'Staple within <b>8″</b> of boxes and leave <b>36″ labeled coils</b> at the Subpanel bay.'],
         [withWhat('yellow 12/2 cable, snap-on plastic connectors, insulated staples, labels.')],
-        'Numbers match breaker spaces.',pull(),LANG==='en'?'Exit locations are schematic. The electrician verifies clearances before drilling.':'')+
-      checkBar(2,4,'Boxes level and set for drywall, nail plates & staples installed, 36″ coils labeled at both ends.'));
+        'Numbers match breaker spaces.',pull(),'Exit locations are schematic. The electrician verifies clearances before drilling.')+
+      checkBar(2,4,'Boxes level and set for drywall, nail plates & staples installed, recessed-blocking setback checked, 36″ coils labeled at both ends.'));
   }
 
   /* =============================== Part 3: Sink Wall =============================== */
@@ -911,7 +835,7 @@
         ['All boxes sit inside green zones; counter outlets share one height; range boxes sit proud for tile.',
          'All stud holes are centered (no notches) with <b>1/16″ steel nail plates</b> and staples within 8″.',
          'Cables are labeled at both ends with <b>36″ coils</b> at the Subpanel; empty 1″ range conduit has pull string.',
-         'Every top-plate hole is sealed with fire caulk.'+(LANG==='en'?' Electrician checks #1 and #3 lower north, Conduit A upper north, and bottom knockouts closed.':'')],
+         'Every top-plate hole is sealed with fire caulk. Electrician checks #1 and #3 lower north, 80 A feeder south side, existing bottom connectors, and 1 ¼″ setback on recessed blocking.'],
         [withWhat('tape measure, marker, flashlight, spare labels, 1/16″ nail plates, fire caulk.')],
         '',walk(),'Squares: wall boxes. Circles: 4 ceiling lights.')+
       action(6,2,'Take tape-measure photos before drywall','Source: goes.js builderBeforeClose.',
@@ -1008,11 +932,10 @@
          withWhat('1 plain 20 A outlet + plate, 1 × 20 A GFCI, 1 × 15 A GFCI, 2-gang plate.')],
         '',faces(),'')+
       action(7,4,'Install range outlet, hood & blank cover','Sources: goes.js DEVICES.',
-        ['<b>Range cabinet box:</b> 15 A outlet inside right base cabinet.',
+        ['<b>Range cabinet box:</b> 15 A GFCI outlet on LINE only inside right base cabinet (standard 15 A AFCI breaker).',
          '<b>Vent hood:</b> hardwire straight from the high hood box.',
          '<b>Empty 240 V box:</b> fit a blank metal cover (conduit stays empty).'],
-        [ask('15 A GFCI outlet in cabinet (recommended), or plain 15 A outlet on an AFCI/GFCI breaker?'),
-         withWhat('15 A outlet + plate, blank metal cover.')],
+        [withWhat('15 A GFCI outlet + plate, blank metal cover.')],
         '',rangeDevices(),''))+
     sheet('g-go7-lights',
       action(7,5,'Install dimmers, flush mounts & pendant','Sources: go-lights.js OWNER.',
@@ -1039,14 +962,13 @@
       ['Short step wall outlet','One outlet near step corner on circuit 1 or 2, or none where cabinets cover wall','Part 4'],
       ['Disposal','Air-button disposal by faucet, or no disposal (circuit 5 & right outlet go in now)','Parts 3, 7'],
       ['Dishwasher model','24″ finished-front dishwasher model open (circuit 4 & left outlet go in now)','Parts 3, 7'],
-      ['Range protection','15 A GFCI outlet + AFCI breaker (recommended), or plain 15 A outlet + AFCI/GFCI breaker','Parts 4, 7'],
       ['Ceiling light fixtures & grouping','Models open for main light, 2 east flush mounts & 87″ sink pendant; group flush mounts on Dimmer 1 or 2','Parts 5, 7'],
       ['Dimmer model','Two plain LED wall dimmers (no hub, no remote, no pairing, no sensor)','Parts 5, 7']
     ];
     const shop=[
       ['Romex cable','Yellow 12/2: ~'+yBuy+' ft ('+yFt+' ft plan + 15%) · White 14/2: ~'+wBuy+' ft ('+wFt+' ft plan + 15% + ~10 ft flush jumpers)'],
-      ['Type BR breakers','20 A AFCI ×3 (#1, #2, #4); 20 A AFCI/GFCI ×1 (#3); 15 A AFCI ×3 (#5, #7, #8); #6 breaker per owner choice; handle lock ×1 (#7)'],
-      ['Outlets & dimmers','20 A GFCI ×7; 15 A GFCI ×1 (or ×2); plain 20 A ×1 (fridge); plain LED dimmers ×2'],
+      ['Type BR breakers','20 A AFCI ×3 (#1, #2, #4); 20 A AFCI/GFCI ×1 (#3); 15 A AFCI ×4 (#5, #6, #7, #8); handle lock ×1 (#7)'],
+      ['Outlets & dimmers','20 A GFCI ×7; 15 A GFCI ×2 (#5 under sink, #6 range right base); plain 20 A ×1 (fridge); plain LED dimmers ×2'],
       ['Plastic & ceiling boxes','Deep 1-gang plastic ×7 (6 counters + range); flush 1-gang ×1 (fridge); deep 2-gang ×2 (under-sink + entry); fixture-rated ceiling boxes ×4'],
       ['Conduits & metal boxes','Electrician: 1″ & 1 ¼″ EMT + fittings, empty 1″ range conduit + covered metal box, 4 metal conduit boxes (sizes TBD), 1 metal attic light box (size TBD)'],
       ['Drilling & hardware','Compact impact driver (or right-angle drill); ¾″ & 1″ impact-rated stubby auger bits (¼″ hex shank); snap-on plastic connectors; Wago lever connectors; 1/16″ pronged steel nail plates; staples; fire caulk; pull strings; 1×2 guard strips; labels']
