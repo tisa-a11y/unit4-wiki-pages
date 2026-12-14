@@ -1,667 +1,867 @@
-"""R13. Builder defines the off-the-shelf assembly and code basis. Guided walks the crew step by step."""
+"""R14. Visual step-by-step kitchen hood exhaust guide (Guided = 4 pages, Builder = 5 pages)."""
 from html import escape
+import re
+
+_NB_FRAC_RE = re.compile(r"(\b\d+-\d+/\d+″?|\b\d+/\d+″?|\b\d+″–\d+″)")
+
+
+def nb(text: str) -> str:
+    """Escape text and keep fractional inch dimensions together on one line."""
+    escaped = escape(text)
+    return _NB_FRAC_RE.sub(r'<span class="nb">\1</span>', escaped)
+
 
 CSS = """
 *{box-sizing:border-box}
-html{scroll-padding-top:76px;background:#eef2f0;color:#152f3c;font:17px/1.44 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+html{scroll-padding-top:72px;background:#eef3f1;color:#142d39;font:16.5px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 body{margin:0}
-a{color:#04625f;text-underline-offset:3px}
-nav{position:sticky;top:0;z-index:3;background:#102e3d;color:white;padding:6px 8px;display:flex;justify-content:center;align-items:center;gap:6px}
-nav a,nav button{color:inherit;text-decoration:none;line-height:1.2;font-family:inherit;font-weight:650;font-size:15px;border:0;border-radius:8px;background:none;display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;cursor:pointer;white-space:nowrap}
-nav a:hover,nav a[aria-current],nav button:hover{background:#c9f4e9;color:#103b40}
-nav .other{border:1px solid #769398}
-main{max-width:1040px;margin:auto;padding:16px}
-section{background:white;border:1px solid #ccdad7;padding:clamp(18px,3.2vw,34px);border-radius:16px;margin:0 0 22px}
+a{color:#05635d;text-underline-offset:3px}
+.nb{white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;background:#102e3d;color:#fff;padding:6px 10px;display:flex;justify-content:center;align-items:center;gap:6px}
+nav a{color:inherit;text-decoration:none;line-height:1.2;font-weight:650;font-size:15px;border:0;border-radius:8px;display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;white-space:nowrap}
+nav a:hover,nav a[aria-current]{background:#c9f4e9;color:#103b40}
+nav .other{border:1px solid #769398;margin-left:4px}
+main{max-width:1020px;margin:0 auto;padding:18px 16px 28px}
+section.sheet{background:#fff;border:1px solid #cddbd7;padding:clamp(20px,3vw,32px);border-radius:16px;margin:0 0 22px}
 header,footer{display:flex;justify-content:space-between;gap:10px;align-items:center}
-header{color:#17685e;font-size:14px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
-header em{font-size:13px;font-weight:650;letter-spacing:0;text-transform:none;color:#8b401e;background:#fff1df;padding:5px 9px;border-radius:6px;font-style:normal}
-h1{font-size:clamp(26px,3.8vw,36px);line-height:1.1;letter-spacing:-.03em;margin:12px 0 6px}
-p{margin:0 0 8px}
-.lead{font-size:18px;line-height:1.34;margin-bottom:14px;color:#315363;font-weight:500}
-.pair,.grid,.fields,.shop-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.pair{margin-bottom:14px}
-figure{margin:0;background:#f1f6f5;border-radius:11px;overflow:hidden;display:flex;flex-direction:column}
-figure>a{display:block}
-img,svg{display:block;width:100%;height:230px;object-fit:cover}
-img.attic{object-position:center 40%}
-img.roof{object-position:center 39%}
-figcaption{font-size:14.5px;line-height:1.34;padding:8px 11px;color:#264959;border-top:1px solid #cfddda}
-svg text{font:600 14px Arial,sans-serif;fill:#173e50}
-svg .minor{font:13px Arial,sans-serif}
-svg .accent{fill:#00675e}
-svg .cut{fill:#9a411b}
+header{color:#0f685e;font-size:14px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+header em{font-size:13px;font-weight:650;letter-spacing:0;text-transform:none;color:#7f3b18;background:#fff1de;padding:5px 10px;border-radius:999px;font-style:normal}
+h1{font-size:clamp(25px,3.4vw,33px);line-height:1.12;letter-spacing:-.025em;margin:10px 0 6px;color:#102935}
+.lead{font-size:17px;line-height:1.38;margin:0 0 18px;color:#355563;font-weight:450}
+.parts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 18px}
+.part-card{background:#f8fbfa;border:1px solid #d1e0dc;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.part-media{background:#fff;padding:10px;display:flex;align-items:center;justify-content:center;height:185px;border-bottom:1px solid #e1ece9}
+.part-media img{width:100%;height:100%;object-fit:contain;display:block}
+.part-media svg{width:100%;height:100%;display:block}
+.part-info{padding:11px 12px 12px;display:flex;flex-direction:column;gap:3px}
+.part-info strong{font-size:15.5px;line-height:1.25;color:#102b37}
+.part-info span{font-size:14px;line-height:1.3;color:#355664}
+.safety{background:#fff4df;border-left:5px solid #c45f1d;color:#622e10;padding:13px 16px;border-radius:9px;font-size:16px;line-height:1.42;margin:4px 0 0}
+.safety strong{color:#4d2108}
+.steps{display:flex;flex-direction:column;gap:14px}
+.step-card{display:grid;grid-template-columns:256px 1fr;gap:18px;align-items:center;background:#f9fcfb;border:1px solid #d3e1dd;border-radius:13px;padding:13px}
+.step-visual{margin:0;border-radius:10px;overflow:hidden;border:1px solid #cfdeda;background:#fff;display:flex;flex-direction:column}
+.step-visual>a{display:block;line-height:0}
+.step-visual img.site-photo{display:block;width:100%;height:152px;object-fit:cover}
+.step-visual img.attic{object-position:center 40%}
+.step-visual img.roof{object-position:center 42%}
+.step-visual svg{display:block;width:100%;height:auto;background:#f5faf8}
+.step-visual figcaption{font-size:13px;line-height:1.3;padding:7px 9px;color:#274a59;background:#eff6f4;border-top:1px solid #d3e1dd}
+.step-body{display:flex;flex-direction:column;gap:7px;min-width:0}
+.step-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.step-badge{display:inline-flex;align-items:center;justify-content:center;background:#0c6e62;color:#fff;font-size:14px;font-weight:750;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.step-card h2{font-size:19px;line-height:1.22;margin:0;color:#102935;letter-spacing:-.01em}
+.step-card p{margin:0;font-size:16px;line-height:1.46;color:#203f4d}
+.step-card p strong{color:#0b4d45}
+svg text{font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-weight:700;fill:#163949}
+svg .teal{fill:#08665c}
+svg .warm{fill:#8c3d19}
+svg .blue{fill:#145680}
 svg path,svg line,svg circle,svg rect{vector-effect:non-scaling-stroke}
-.shop{background:#eef7f5;border:1px solid #b5d6ce;border-radius:10px;padding:11px 13px;margin:0 0 13px}
-.shop-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;font-size:15px;color:#0e4f49}
-.shop-head span{font-size:13.5px;color:#8b401e;font-weight:650}
-.shop-grid{gap:6px 16px;list-style:none;margin:0;padding:0}
-.shop-grid li{font-size:14px;line-height:1.3;padding:4px 0;border-top:1px solid #cfe3de;color:#173642}
-.shop-grid li:nth-child(-n+2){border-top:0;padding-top:0}
-.shop .qty{display:inline-block;font-weight:750;color:#005f56;margin-right:5px}
-.shop .sku{display:block;font-size:13px;color:#3d5d6b}
-article{padding:10px 0 3px;border-top:1px solid #ccdad7}
-h2{font-size:18.5px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
-h2 b{display:inline-block;color:#006c60;margin-right:7px}
-article p{margin:0}
-.grid{gap:11px 22px}
-aside,.kit{padding:11px 13px;margin:12px 0;line-height:1.36;border-radius:7px}
-aside{background:#fff2df;border-left:4px solid #bd5a1e;color:#6a3313}
-.kit{background:#e6f4f0;color:#194944}
-.fields{grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
-label{font-size:14px;font-weight:650;display:flex;flex-direction:column;justify-content:space-between}
-input{font:inherit;color:#0a514b;width:100%;min-width:0;border:1px solid #829c9e;border-radius:6px;margin-top:5px;padding:10px;background:white;min-height:44px}
-footer{margin-top:13px;font-size:15px;border-top:1px solid #ccdad7;padding-top:10px;flex-wrap:wrap}
-footer a{font-weight:650;display:inline-flex;align-items:center;min-height:44px;padding:4px 6px}
-.refs{font-size:14px;line-height:1.4;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.spec-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 16px}
+.spec-table th,.spec-table td{border-bottom:1px solid #d2e0dc;padding:7px 8px;text-align:left;vertical-align:top}
+.spec-table th{background:#eaf5f2;color:#0e4f48;font-weight:750;font-size:14px}
+.spec-table td.qty{font-weight:700;color:#0a5c53;white-space:nowrap}
+.spec-table td.sku{color:#32515f;font-size:13.5px}
+.checks-box{background:#f3f9f7;border:1px solid #c3dcd5;border-radius:12px;padding:14px 16px}
+.checks-box h2{font-size:17.5px;margin:0 0 10px;color:#0c5149}
+.checks-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.checks-list li{font-size:14.5px;line-height:1.38;color:#1c3b48;padding-left:14px;position:relative}
+.checks-list li::before{content:"•";position:absolute;left:0;color:#0c6e62;font-weight:700}
+.refs{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
 .refs a{display:inline-flex;align-items:center;min-height:44px;padding:4px 2px}
-small{font-size:14px;color:#4b626d}
-a:focus-visible,button:focus-visible,input:focus{outline:3px solid #ec853a;outline-offset:2px}
+footer{margin-top:16px;font-size:14.5px;border-top:1px solid #d1dfdb;padding-top:10px;flex-wrap:wrap;color:#3d5c69}
+footer a{font-weight:650;display:inline-flex;align-items:center;min-height:44px;padding:4px 6px}
+a:focus-visible{outline:3px solid #ec853a;outline-offset:2px}
 .mini{display:none}
 @media(prefers-color-scheme:dark){
- html{background:#101619;color:#e7eef0}
+ html{background:#10171a;color:#e7eff1}
  a{color:#7cd8cd}
  nav{background:#0b202b;color:#f1f6f5}
- nav a:hover,nav a[aria-current],nav button:hover{background:#7cd8cd;color:#0b202b}
+ nav a:hover,nav a[aria-current]{background:#7cd8cd;color:#0b202b}
  nav .other{border-color:#5f8790}
- section{background:#172126;border-color:#324852}
+ section.sheet{background:#172227;border-color:#314852}
  header{color:#7cd8cd}
  header em{background:#3c2616;color:#ffd5ae}
+ h1{color:#f0f6f8}
  .lead{color:#bdd0d8}
- figure{background:#ecefed;border:1px solid #3c545e}
- figcaption{color:#1c3a47;background:#e3ecea;border-top-color:#c6d7d3}
- .shop{background:#142b30;border-color:#2b535b;color:#e3eff2}
- .shop-head{color:#8ce2d7}
- .shop-head span{color:#ffca99}
- .shop-grid li{border-top-color:#264850;color:#e3eff2}
- .shop .qty{color:#8ce2d7}
- .shop .sku{color:#a8c5ce}
- article{border-top-color:#314750}
- h2 b{color:#7cd8cd}
- .kit{background:#153634;color:#d6f1eb}
- aside{background:#362213;border-left-color:#ec8a3f;color:#ffdebd}
- input{background:#0f191e;color:#dff5f1;border-color:#4b6a74}
- footer{border-top-color:#314750}
- small{color:#a8bec7}
+ .part-card{background:#1d2b31;border-color:#344e59}
+ .part-media{background:#ffffff;border-bottom-color:#344e59}
+ .part-info strong{color:#f0f6f8}
+ .part-info span{color:#c0d3dc}
+ .safety{background:#382414;border-left-color:#ee8e42;color:#ffe2c4}
+ .safety strong{color:#fff0dc}
+ .step-card{background:#1c2930;border-color:#324a54}
+ .step-visual{border-color:#3b5662;background:#f5faf8}
+ .step-visual figcaption{background:#e5efec;color:#1b3b49;border-top-color:#c6d8d3}
+ .step-badge{background:#7cd8cd;color:#0b242a}
+ .step-card h2{color:#f1f7f9}
+ .step-card p{color:#d8e5ea}
+ .step-card p strong{color:#8ce5da}
+ .spec-table th{background:#173539;color:#92e6db;border-bottom-color:#2e555d}
+ .spec-table td{border-bottom-color:#2c434d;color:#dce8ec}
+ .spec-table td.qty{color:#8ce5da}
+ .spec-table td.sku{color:#b1cad4}
+ .checks-box{background:#162e32;border-color:#2d555d}
+ .checks-box h2{color:#92e6db}
+ .checks-list li{color:#d8e6eb}
+ .checks-list li::before{color:#7cd8cd}
+ footer{border-top-color:#314852;color:#acc2cb}
 }
 @media(max-width:680px){
- html{font-size:16px;scroll-padding-top:62px}
- main{padding:8px}
- section{padding:14px;border-radius:12px}
- nav{gap:2px;padding:4px 3px}
- nav a,nav button{font-size:13.5px;padding:6px 6px}
+ html{font-size:16px;scroll-padding-top:60px}
+ main{padding:8px 8px 20px}
+ section.sheet{padding:14px;border-radius:12px;margin-bottom:14px}
+ nav{gap:2px;padding:4px 4px}
+ nav a{font-size:13px;padding:6px 5px}
+ nav .other{margin-left:2px}
  .mini{display:inline}
  .wide{display:none}
- header{flex-wrap:wrap;gap:5px;font-size:11.5px;letter-spacing:.025em}
- header em{font-size:11.5px;padding:4px 7px;white-space:nowrap}
- .lead{font-size:16.5px}
- .grid,.pair,.shop-grid{grid-template-columns:1fr;gap:10px}
- .shop-head{flex-direction:column;gap:2px}
- .shop-grid li:nth-child(2){border-top:1px solid #cfe3de;padding-top:4px}
- .fields{grid-template-columns:1fr 1fr}
- svg{height:auto}
- img{height:186px}
- h2{font-size:17.5px}
- article{padding-top:9px}
- figcaption{font-size:14px}
- .kit,aside{padding:10px 11px}
- footer{font-size:14px}
+ header{font-size:12px;flex-wrap:wrap;gap:6px}
+ header em{font-size:12px;padding:4px 8px}
+ h1{font-size:23px}
+ .lead{font-size:15.5px;margin-bottom:14px}
+ .parts-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .part-media{height:126px;padding:8px}
+ .part-info{padding:8px 9px 10px}
+ .part-info strong{font-size:14px}
+ .part-info span{font-size:13px}
+ .safety{font-size:14.5px;padding:11px 12px}
+ .step-card{grid-template-columns:1fr;gap:12px;padding:12px}
+ .step-visual img.site-photo{height:176px}
+ .step-card h2{font-size:17.5px}
+ .step-card p{font-size:15.5px}
+ .spec-table{font-size:13px}
+ .spec-table th,.spec-table td{padding:6px 5px}
+ footer{font-size:13.5px}
 }
 @media(max-width:360px){
- nav a,nav button{font-size:12.5px;padding:6px 4px}
+ nav a{font-size:12px;padding:6px 4px}
 }
-@page{size:letter;margin:.35in}
+@page{size:letter;margin:.34in}
 @media print{
  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
- html,body,main{background:white;color:#152f3c;margin:0;padding:0;font:10.5pt/1.28 Arial,sans-serif}
- nav,.screen{display:none}
- section.sheet{background:white;border:0;padding:0;margin:0;break-after:page;border-radius:0}
- section:last-child{break-after:auto}
- header{color:#17685e;font-size:8.5pt}
- header em{background:#fff1df;color:#8b401e;font-size:8.5pt;padding:3px 7px}
- h1{font-size:19pt;margin:6px 0 4px;color:#152f3c}
- .lead{font-size:10.5pt;margin-bottom:8px;color:#315363}
- .pair,.grid,.shop-grid{grid-template-columns:1fr 1fr;gap:8px 16px}
- .pair{margin-bottom:8px}
- figure{background:#f1f6f5;border:0}
- img,svg{height:172px}
- section#b-part-1 img,section#b-part-1 svg,section#g-part-1 img,section#g-part-1 svg{height:158px}
- figcaption{background:#f1f6f5;color:#264959;border-top-color:#cfddda;padding:5px 7px;font-size:8.5pt;line-height:1.25}
- .shop{background:#eef7f5;border:1px solid #b5d6ce;padding:6px 9px;margin:0 0 8px}
- .shop-head{font-size:9pt;margin-bottom:4px;color:#0e4f49}
- .shop-head span{font-size:8.4pt;color:#8b401e}
- .shop-grid{gap:2px 12px}
- .shop-grid li{font-size:8.3pt;line-height:1.18;padding:2px 0;border-top-color:#cfe3de;color:#173642}
- .shop .qty{color:#005f56}
- .shop .sku{display:inline;font-size:8.1pt;color:#3d5d6b;margin-left:4px}
- .grid article{padding:6px 0 2px;border-top-color:#ccdad7}
- h2{font-size:10.8pt;margin:0 0 3px;color:#152f3c}
- h2 b{color:#006c60}
- .fields{margin:7px 0;grid-template-columns:repeat(4,1fr);gap:8px}
- input{min-height:0;padding:3px 4px;font-size:9pt;border:0;border-bottom:1px solid #5c777f;border-radius:0;background:white;color:#0a514b}
- input::placeholder{color:transparent}
- label,small,.refs,footer{font-size:8.4pt;color:#264959}
- .refs{gap:2px 10px}
- .refs a,footer a{min-height:0;padding:0;display:inline}
- .kit{background:#e6f4f0;color:#194944;margin:7px 0;padding:6px 9px;font-size:9.5pt}
- aside{background:#fff2df;border-left-color:#bd5a1e;color:#6a3313;margin:7px 0;padding:6px 9px;font-size:9.5pt}
- footer{margin-top:7px;padding-top:5px;border-top-color:#ccdad7}
- a{text-decoration:none;color:#135456}
- figure,.shop,aside{break-inside:avoid}
+ html,body,main{background:#fff;color:#142d39;margin:0;padding:0;font:10pt/1.3 Arial,sans-serif}
+ nav,.screen{display:none!important}
+ section.sheet{background:#fff;border:0;padding:0;margin:0;break-after:page;border-radius:0}
+ section.sheet:last-child{break-after:auto}
+ header{color:#0f685e;font-size:8.5pt}
+ header em{background:#fff1de;color:#7f3b18;font-size:8.5pt;padding:3px 8px}
+ h1{font-size:18pt;margin:5px 0 4px;color:#102935}
+ .lead{font-size:10pt;margin:0 0 12px;color:#355563}
+ .parts-grid{grid-template-columns:repeat(3,1fr);gap:11px;margin:0 0 14px}
+ .part-card{background:#f8fbfa;border:1px solid #c9dad6;border-radius:9px;break-inside:avoid}
+ .part-media{height:178px;padding:8px;background:#fff;border-bottom-color:#dde8e5}
+ .part-info{padding:8px 10px 9px}
+ .part-info strong{font-size:9.8pt;color:#102b37}
+ .part-info span{font-size:8.8pt;color:#355664}
+ .safety{background:#fff4df;border-left:4px solid #c45f1d;color:#622e10;padding:9px 12px;font-size:9.8pt;margin:6px 0 0;break-inside:avoid}
+ .steps{gap:12px}
+ .step-card{grid-template-columns:242px 1fr;gap:14px;padding:10px 12px;border-radius:10px;background:#f9fcfb;border:1px solid #cddcd8;break-inside:avoid}
+ .step-visual{border-color:#c8dad5;background:#fff}
+ .step-visual img.site-photo{height:142px}
+ .step-visual svg{width:240px;height:142px;background:#f5faf8}
+ .step-visual figcaption{font-size:8.2pt;padding:4px 7px;background:#eff6f4;color:#274a59}
+ .step-badge{background:#0c6e62;color:#fff;font-size:8.5pt;padding:2px 8px}
+ .step-card h2{font-size:11.2pt;color:#102935}
+ .step-card p{font-size:9.6pt;line-height:1.34;color:#203f4d}
+ section.dense-4 .lead{margin-bottom:8px}
+ section.dense-4 .steps{gap:8px}
+ section.dense-4 .step-card{padding:8px 10px;gap:12px}
+ section.dense-4 .step-visual svg{width:240px;height:136px}
+ section.dense-4 .step-card h2{font-size:10.6pt}
+ section.dense-4 .step-card p{font-size:9.2pt;line-height:1.3}
+ .spec-table{font-size:8.6pt;margin:0 0 10px}
+ .spec-table th,.spec-table td{padding:4.5px 6px}
+ .spec-table th{font-size:8.6pt;background:#eaf5f2;color:#0e4f48}
+ .spec-table td.sku{font-size:8.3pt}
+ .checks-box{padding:10px 12px;background:#f3f9f7;border:1px solid #c3dcd5;break-inside:avoid}
+ .checks-box h2{font-size:10.5pt;margin:0 0 6px}
+ .checks-list{gap:5px}
+ .checks-list li{font-size:8.8pt;line-height:1.3}
+ footer{margin-top:10px;padding-top:6px;font-size:8.4pt;border-top-color:#cbd9d5;color:#3d5c69}
+ footer a{min-height:0;padding:0;display:inline;text-decoration:none}
 }
 """
 
 
-def draw(key, title, body):
+def svg_wrap(key: str, title: str, body: str, vb: str = "0 0 320 190") -> str:
     return (
-        f'<svg viewBox="0 0 360 206" role="img" aria-label="{escape(title)}">'
-        f'<defs><marker id="{key}" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">'
-        f'<path d="M0 0L6 3 0 6Z" fill="#08796e"/></marker></defs>'
-        f'<g stroke="#36596b" stroke-width="1.7" fill="none" stroke-linejoin="round">'
-        + body.replace("ARROW", f'marker-end="url(#{key})"')
+        f'<svg viewBox="{vb}" role="img" aria-label="{escape(title)}">'
+        f'<defs><marker id="{key}" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto">'
+        f'<path d="M0 0L7 3.5 0 7Z" fill="#08665c"/></marker></defs>'
+        f'<g stroke="#2d5061" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round">'
+        + body.replace("__ARROW__", f'marker-end="url(#{key})"')
         + "</g></svg>"
     )
 
 
-def note(x, y, s, c=""):
-    return f'<text x="{x}" y="{y}" class="{c}" stroke="none">{escape(s)}</text>'
+def txt(x: int, y: int, s: str, cls: str = "", size: int = 16, anchor: str = "start") -> str:
+    cls_attr = f' class="{cls}"' if cls else ""
+    anc_attr = f' text-anchor="{anchor}"' if anchor != "start" else ""
+    return f'<text x="{x}" y="{y}" font-size="{size}"{cls_attr}{anc_attr} stroke="none">{escape(s)}</text>'
 
 
-def photo(name, caption, alt):
-    return (
-        f'<figure><a href="assets/{name}.jpg" target="_blank" rel="noopener">'
-        f'<img class="{name}" src="assets/{name}-preview.jpg" alt="{escape(alt)}">'
-        f"</a><figcaption>{caption}</figcaption></figure>"
+def supplies_card_svg() -> str:
+    body = (
+        # Top-left: metal hanger strap roll with holes
+        '<circle cx="47" cy="40" r="22" fill="#d5e1e6"/>'
+        '<circle cx="47" cy="40" r="10" fill="#ffffff"/>'
+        '<path d="M62 54 L76 62" stroke="#5c7684" stroke-width="5"/>'
+        '<circle cx="47" cy="24" r="2" fill="#2d5061" stroke="none"/>'
+        '<circle cx="62" cy="40" r="2" fill="#2d5061" stroke="none"/>'
+        '<circle cx="47" cy="56" r="2" fill="#2d5061" stroke="none"/>'
+        '<circle cx="32" cy="40" r="2" fill="#2d5061" stroke="none"/>'
+        # Top-center: 3 short hex screws
+        '<g fill="#738c99">'
+        '<rect x="108" y="24" width="12" height="7" rx="1"/>'
+        '<path d="M111 31 V55 L114 60 L117 55 V31 Z" fill="#b4c5cd"/>'
+        '<rect x="126" y="28" width="12" height="7" rx="1"/>'
+        '<path d="M129 35 V57 L132 62 L135 57 V35 Z" fill="#b4c5cd"/>'
+        '<rect x="144" y="24" width="12" height="7" rx="1"/>'
+        '<path d="M147 31 V55 L150 60 L153 55 V31 Z" fill="#b4c5cd"/>'
+        '</g>'
+        # Top-right: silver foil tape roll
+        '<ellipse cx="210" cy="40" rx="22" ry="18" fill="#c7d9de"/>'
+        '<ellipse cx="210" cy="40" rx="10" ry="8" fill="#ffffff"/>'
+        '<path d="M228 48 L248 56 L242 64 L218 56 Z" fill="#dff0ed"/>'
+        # Bottom-left: black roof cement pail
+        '<path d="M44 106 H94 L89 138 H49 Z" fill="#2f3942"/>'
+        '<rect x="41" y="100" width="56" height="8" rx="2" fill="#4f5d69"/>'
+        '<path d="M48 100 C48 88 90 88 90 100" stroke="#4f5d69" stroke-width="2"/>'
+        # Bottom-right: yellow mesh roll + caulk tube
+        '<rect x="148" y="106" width="44" height="28" rx="4" fill="#f7cf46" stroke="#a67c14"/>'
+        '<path d="M158 106 V134 M168 106 V134 M178 106 V134 M148 115 H192 M148 124 H192" stroke="#b58918" stroke-width="1"/>'
+        '<rect x="206" y="108" width="14" height="30" rx="2" fill="#d4e3e8"/>'
+        '<path d="M209 108 L213 94 L217 108 Z" fill="#2f3942"/>'
+        + txt(47, 81, "Strap", size=15, anchor="middle")
+        + txt(132, 81, "Screws", size=15, anchor="middle")
+        + txt(212, 81, "Foil tape", size=15, anchor="middle")
+        + txt(69, 156, "Roof cement", size=15, anchor="middle")
+        + txt(186, 156, "Mesh & caulk", size=15, anchor="middle")
+    )
+    return svg_wrap(
+        "sup",
+        "Supplies on site: metal strap, short screws, silver foil tape, black roof cement, yellow mesh, and caulk.",
+        body,
+        vb="0 0 260 165",
     )
 
 
-def fig(key, desc, drawing, caption):
-    return "<figure>" + draw(key, desc, drawing) + "<figcaption>" + caption + "</figcaption></figure>"
-
-
-def pictures():
-    route = fig(
-        "axis",
-        "Attic elevation facing the two old metal flues, with the straight 6-inch single-wall hood duct just to their right.",
-        '<path fill="#d4ab79" d="M14 30H347V42H14Z M14 159H347V174H14Z"/>'
-        '<path fill="#bdccd1" d="M50 42H79V159H50Z M88 42H119V159H88Z"/>'
-        '<path d="M183 25H225V179H183Z" fill="#b5e9dc" stroke="#08796e" stroke-dasharray="5 3"/>'
-        '<path d="M204 150V54" stroke="#08796e" stroke-width="3" ARROW/>'
-        '<path d="M243 43V158 M237 43H249 M237 158H249"/>'
-        + note(14, 22, "Roof deck")
-        + note(28, 193, "Old flues")
-        + note(180, 197, "New 6″", "accent")
-        + note(164, 19, "Plumb line", "accent")
-        + note(255, 92, "Measure")
-        + note(255, 110, "straight up")
-        + note(254, 146, "Ceiling", "minor"),
-        "Photo direction · Face the two old metal flues. Plumb straight up from the hung hood collar just to their right.",
-    )
-
-    support_plan = fig(
-        "splan",
-        "Top view of a 2x4 wood cross-block screwed between two ceiling joists with two galvanized hanger straps holding the 6-inch pipe.",
-        '<g fill="#dfba89"><rect x="26" y="28" width="28" height="150"/><rect x="306" y="28" width="28" height="150"/></g>'
-        '<rect x="54" y="50" width="252" height="28" fill="#ebd0a6"/>'
-        '<path d="M146 116V64H102 M214 116V64H258" stroke="#627d8a" stroke-width="6.5" stroke-linecap="round"/>'
-        '<circle cx="180" cy="116" r="34" fill="white" stroke="#047465" stroke-width="4.5"/>'
+def step2_svg() -> str:
+    body = (
+        # Two wood ceiling beams (left and right)
+        '<rect x="18" y="34" width="26" height="122" rx="2" fill="#dfb987"/>'
+        '<rect x="276" y="34" width="26" height="122" rx="2" fill="#dfb987"/>'
+        # 2x4 wood block screwed between beams
+        '<rect x="44" y="54" width="232" height="24" fill="#f0d8b2"/>'
+        # Two steel hanger straps from pipe onto 2x4 block
+        '<path d="M124 118 V66 H84 M196 118 V66 H236" stroke="#597280" stroke-width="6.5"/>'
+        # 6-inch round metal pipe
+        '<circle cx="160" cy="118" r="36" fill="#ffffff" stroke="#08665c" stroke-width="4.5"/>'
+        # Screw heads on beam ends, block, and pipe sides
         + "".join(
-            f'<circle cx="{x}" cy="{y}" r="3.5" fill="#18394a"/>'
+            f'<circle cx="{x}" cy="{y}" r="3.2" fill="#173847" stroke="none"/>'
             for x, y in [
-                (40, 58),
-                (40, 70),
-                (320, 58),
-                (320, 70),
-                (112, 64),
-                (130, 64),
-                (230, 64),
-                (248, 64),
-                (146, 104),
-                (146, 126),
-                (214, 104),
-                (214, 126),
+                (31, 61), (31, 71), (289, 61), (289, 71),
+                (94, 66), (110, 66), (210, 66), (226, 66),
+                (124, 108), (124, 128), (196, 108), (196, 128),
             ]
         )
-        + '<path d="M174 26L174 49 M292 38L315 56 M102 138L142 120 M246 138L218 122"/>'
-        + note(22, 20, "Joist")
-        + note(120, 22, "2×4 cross-block")
-        + note(302, 20, "Joist")
-        + note(232, 42, "#10 × 3″", "minor")
-        + note(156, 121, "6″ pipe", "accent")
-        + note(58, 154, "3/4″ straps")
-        + note(216, 154, "2 screws each", "minor")
-        + note(84, 198, "Framing carries pipe weight", "accent"),
-        "Looking down at joists · Screw a snug 2×4 block between sound joists (no joist cuts, clear of old wires). Two straps carry the pipe.",
+        # Subtle leader lines
+        + '<path d="M210 29 L196 52 M114 166 L123 136 M206 166 L197 136" stroke="#537280" stroke-width="1.4"/>'
+        + txt(14, 24, "Ceiling beam")
+        + txt(212, 24, "2×4 block", anchor="middle")
+        + txt(160, 123, "6″ pipe", cls="teal", size=15, anchor="middle")
+        + txt(160, 182, "2 metal straps", cls="teal", anchor="middle")
+    )
+    return svg_wrap(
+        "s2",
+        "Top view of a 2x4 block screwed between two ceiling beams with two metal straps holding the 6-inch pipe.",
+        body,
     )
 
-    support_side = fig(
-        "sside",
-        "Side elevation in the attic showing lower 2x4 block and load straps, inline Fantech RSK6 spring damper, and upper rafter sway strap.",
-        '<rect x="14" y="24" width="66" height="26" fill="#d1ae80"/>'
-        '<rect x="14" y="150" width="88" height="26" fill="#d1ae80"/>'
-        '<path d="M62 150V176"/>'
-        '<rect x="106" y="12" width="52" height="182" fill="#e2f4f1"/>'
-        '<path d="M80 35H163V45H80Z" fill="#8da5b0"/>'
-        '<rect x="110" y="76" width="44" height="44" fill="#c6ebe2" stroke="#08796e" stroke-dasharray="4 3"/>'
-        '<path d="M132 106L116 86 M132 106L148 86" stroke="#08796e" stroke-width="2.5"/>'
-        '<circle cx="132" cy="106" r="3" fill="#08796e"/>'
-        '<path d="M132 130V60" stroke="#08796e" stroke-width="2.5" ARROW/>'
-        '<path d="M68 150H163V160H68Z M106 138H158V150H106Z" fill="#73949f"/>'
+
+def step3_svg() -> str:
+    body = (
+        # Roof boards strip at very top (no screws into it)
+        '<rect x="12" y="10" width="296" height="10" fill="#e6cfa9"/>'
+        # Roof beam on left
+        '<rect x="14" y="20" width="60" height="34" rx="2" fill="#d7ae78"/>'
+        # Vertical 6-inch pipe
+        '<rect x="102" y="10" width="54" height="170" fill="#dff3ee" stroke="#2d5061"/>'
+        # Top strap looping around pipe and screwed into SIDE of roof beam
+        '<path d="M74 33 H162 V43 H74 Z" fill="#7c96a3"/>'
+        '<circle cx="64" cy="38" r="3.5" fill="#173847" stroke="none"/>'
+        # Inline spring flapper inside pipe
+        '<rect x="106" y="84" width="46" height="46" rx="3" fill="#bce8dc" stroke="#08665c" stroke-width="2"/>'
+        '<path d="M129 116 L113 94 M129 116 L145 94" stroke="#08665c" stroke-width="2.6"/>'
+        '<circle cx="129" cy="116" r="3.2" fill="#08665c" stroke="none"/>'
+        '<path d="M129 156 V64" stroke="#08665c" stroke-width="3" __ARROW__/>'
+        + txt(14, 74, "Roof beam")
+        + txt(174, 44, "Top strap")
+        + txt(174, 105, "Spring flapper", cls="teal")
+        + txt(174, 132, "ARROW UP ↑", cls="teal")
+    )
+    return svg_wrap(
+        "s3",
+        "Side view of the 6-inch spring flapper inside the attic pipe with arrow pointing up and one top strap screwed to the side of a roof beam.",
+        body,
+    )
+
+
+def step5_svg() -> str:
+    body = (
+        # Wood roof boards
+        '<rect x="14" y="34" width="292" height="120" rx="4" fill="#f1e4ce"/>'
+        '<path d="M14 64 H306 M14 94 H306 M14 124 H306" stroke="#d5c09e" stroke-width="1.2"/>'
+        # Two roof beams clear on left and right
+        '<rect x="26" y="34" width="30" height="120" fill="#cfa36d"/>'
+        '<rect x="264" y="34" width="30" height="120" fill="#cfa36d"/>'
+        # Clean 6-1/4 inch round hole centered between beams
+        '<circle cx="160" cy="94" r="38" fill="#ffffff" stroke="#08665c" stroke-width="3" stroke-dasharray="6 4"/>'
+        '<circle cx="160" cy="94" r="3.5" fill="#9a4018" stroke="none"/>'
+        # Clean jigsaw graphic cutting the circle edge
+        '<rect x="190" y="64" width="44" height="22" rx="6" fill="#2d5061"/>'
+        '<path d="M196 64 C202 52 224 52 228 64" stroke="#2d5061" stroke-width="4.5"/>'
+        '<path d="M190 77 L176 81" stroke="#08665c" stroke-width="3"/>'
+        # Dimension arrows inside/below hole
+        '<path d="M160 135 V158" stroke="#08665c" stroke-width="1.6"/>'
+        + txt(14, 24, "Roof beam")
+        + txt(306, 24, "Roof beam", anchor="end")
+        + txt(160, 178, "6-1/4″ hole", cls="teal", anchor="middle")
+    )
+    return svg_wrap(
+        "s5",
+        "Top view of a clean 6-1/4-inch round hole cut through the wood roof between two roof beams.",
+        body,
+    )
+
+
+def step6_svg() -> str:
+    body = (
+        # Flat roof deck
+        '<rect x="12" y="148" width="296" height="16" fill="#dfb987"/>'
+        # Lower pipe below roof
+        '<rect x="92" y="148" width="40" height="36" fill="#c7dae0"/>'
+        # 12-inch tall cone sitting flat on roof
+        '<path d="M72 146 L90 84 H134 L152 146 Z" fill="#bcd1da"/>'
+        '<path d="M56 146 H168" stroke="#2d5061" stroke-width="4.5"/>'
+        # Green top cut pipe sticking up 4 to 6 inches above cone
+        '<rect x="92" y="46" width="40" height="102" fill="#9de2d0" fill-opacity="0.72" stroke="#08665c" stroke-width="2.2"/>'
+        # Dimension bracket for 4-6 inch rise above cone
+        '<path d="M74 46 H84 M74 84 H84 M78 46 V84" stroke="#08665c" stroke-width="2"/>'
+        # Screened rain cap hovering above top of pipe
+        '<rect x="90" y="29" width="44" height="10" fill="#bcd1da"/>'
+        '<rect x="92" y="19" width="40" height="10" fill="#eef6f4" stroke-dasharray="2 2"/>'
+        '<path d="M72 19 L112 7 L152 19 Z" fill="#98b4c0"/>'
+        # Leaders to right labels
+        '<path d="M150 22 L166 22 M136 66 L166 66 M146 116 L166 116 M136 172 L166 172" stroke="#537280" stroke-width="1.4"/>'
+        + txt(172, 28, "Rain cap")
+        + txt(172, 72, "Sticks up 4″–6″", cls="teal")
+        + txt(172, 122, "12″ tall cone")
+        + txt(172, 178, "Lower pipe")
+    )
+    return svg_wrap(
+        "s6",
+        "Side view of the 12-inch tall roof cone with the green top pipe sticking up 4 to 6 inches above it and the rain cap on top.",
+        body,
+    )
+
+
+def step7_svg() -> str:
+    body = (
+        # Wood roof deck
+        '<rect x="12" y="138" width="296" height="22" fill="#dfb987"/>'
+        # Existing black tar surface
+        '<path d="M12 135 H308" stroke="#2e3740" stroke-width="5"/>'
+        # Pipe through roof
+        '<rect x="82" y="22" width="38" height="156" fill="#d8edf1"/>'
+        # 12-inch tall cone & flat base
+        '<path d="M62 131 L80 54 H122 L140 131 Z" fill="#b9ced7"/>'
+        '<path d="M40 131 H162" stroke="#2d5061" stroke-width="4.5"/>'
+        # Black roof cement courses covering flat base and extending 4 in past edges
+        '<path d="M18 133 L42 125 H68 M134 125 H160 L186 133" stroke="#2c353e" stroke-width="7"/>'
+        # Yellow fiberglass mesh embedded inside black cement
+        '<path d="M24 131 L44 125 H66 M136 125 H158 L180 131" stroke="#f7ca38" stroke-width="3" stroke-dasharray="6 3"/>'
+        # Clean gravel pushed back around outside
         + "".join(
-            f'<circle cx="{x}" cy="{y}" r="3" fill="#18394a"/>'
-            for x, y in [(68, 40), (116, 144), (148, 144), (78, 155), (92, 155)]
+            f'<circle cx="{x}" cy="{y}" r="3.2" fill="#77848a" stroke="none"/>'
+            for x, y in [
+                (198, 130), (208, 128), (218, 130), (229, 129),
+                (240, 130), (252, 128), (264, 130), (276, 129),
+                (288, 130), (299, 129),
+            ]
         )
-        + note(16, 18, "Rafter")
-        + note(14, 195, "Joist + 2×4")
-        + note(174, 37, "Upper sway strap")
-        + note(174, 53, "Side of rafter only", "minor")
-        + note(174, 93, "RSK6 inline damper", "accent")
-        + note(174, 109, "Air ↑ · blades clear", "minor")
-        + note(174, 152, "2×4 block + 2 straps", "accent")
-        + note(174, 168, "Carries pipe weight", "minor"),
-        "Side view · Lower straps hold weight on the 2×4. Insert the RSK6 damper arrow up in open attic. Loop one upper strap to the rafter side.",
+        # Leaders
+        + '<path d="M128 52 L148 44 M156 120 L166 94" stroke="#537280" stroke-width="1.4"/>'
+        + txt(154, 48, "12″ cone")
+        + txt(138, 86, "Cement + yellow mesh", cls="warm", size=15)
+        + txt(248, 117, "Gravel")
+        + txt(216, 180, "Wood roof")
+    )
+    return svg_wrap(
+        "s7",
+        "Cross-section showing the flat metal base sealed in black roof cement and yellow mesh with gravel pushed back outside.",
+        body,
     )
 
-    joint = fig(
-        "fit",
-        "Dry-fit cut diagram showing clear gap between lower pipe and top section plus bottom and top overlaps.",
-        '<path d="M111 15V61H166V15 M111 191V149L115 144V125H162V144L166 149V191" fill="#c7d8df"/>'
-        '<path d="M108 146V58L115 52V39H162V52L169 58V146Z" fill="#a0e2d0" fill-opacity=".63" stroke="#08796e" stroke-width="2"/>'
-        '<path d="M96 39H70V146H96 M178 61H194V125H178 M171 39H203 M171 146H203" stroke="#90522f"/>'
-        '<path d="M139 112V75" stroke="#08796e" ARROW stroke-width="3"/>'
-        + note(14, 84, "Cut")
-        + note(12, 102, "length")
-        + note(207, 44, "Top overlap")
-        + note(207, 93, "Clear gap")
-        + note(207, 147, "Bottom overlap")
-        + note(175, 20, "Rain cap", "minor")
-        + note(176, 185, "Lower pipe", "minor"),
-        "Dry fit · Green is the cut top pipe. Cut length is clear gap plus bottom overlap plus top overlap so pipe finishes 4″–6″ above the cone.",
+
+def step8_svg() -> str:
+    body = (
+        # Top of 12-inch tall cone
+        '<path d="M56 184 L70 124 H104 L118 184 Z" fill="#b9ced7"/>'
+        # 6-inch pipe rising above cone
+        '<rect x="70" y="54" width="34" height="130" fill="#d8edf1"/>'
+        # Storm ring clamped 1/4 in above cone
+        '<path d="M64 120 L70 107 H104 L110 120 Z" fill="#7c97a4"/>'
+        # Bold black caulk bead along top edge of storm ring
+        '<path d="M69 105 H105" stroke="#08665c" stroke-width="5"/>'
+        # Screened rain cap screwed on top of pipe
+        '<rect x="68" y="46" width="38" height="15" fill="#bcd1da"/>'
+        '<circle cx="75" cy="54" r="2.6" fill="#173847" stroke="none"/>'
+        '<circle cx="87" cy="54" r="2.6" fill="#173847" stroke="none"/>'
+        '<circle cx="99" cy="54" r="2.6" fill="#173847" stroke="none"/>'
+        '<rect x="70" y="30" width="34" height="16" fill="#eef6f4" stroke-dasharray="2 2"/>'
+        '<path d="M78 30 V46 M87 30 V46 M96 30 V46 M70 38 H104" stroke="#64808c" stroke-width="1"/>'
+        '<path d="M48 30 L87 10 L126 30 Z" fill="#96b2bf"/>'
+        # Leaders
+        '<path d="M110 42 L120 42 M109 104 L120 100 M112 117 L120 134" stroke="#537280" stroke-width="1.4"/>'
+        + txt(124, 46, "Screened cap · 3 screws")
+        + txt(124, 104, "Black caulk", cls="teal")
+        + txt(124, 142, "Storm ring")
+    )
+    return svg_wrap(
+        "s8",
+        "Close-up showing the storm ring clamped above the cone with black caulk on its top edge and the screened rain cap screwed on top.",
+        body,
     )
 
-    cap = fig(
-        "cap",
-        "Cross-section of FAMCO TFP6 12-inch tall-cone flat-roof flashing, cold 3-course Henry 208R and 183 mesh patch, storm collar with polyurethane sealant, and FAMCO CTS6 screened rain cap.",
-        '<path fill="#d7b182" d="M12 156H122V174H12Z M178 156H348V174H178Z"/>'
-        '<path d="M12 153H122 M178 153H348" stroke="#323949" stroke-width="4.5"/>'
-        + "".join(
-            f'<circle cx="{x}" cy="{y}" r="2.3" fill="#6d787d" stroke="none"/>'
-            for x, y in [(20, 149), (28, 147), (36, 149), (266, 149), (276, 147), (286, 149), (298, 148), (312, 149), (326, 148), (338, 149)]
-        )
-        + '<rect x="130" y="48" width="40" height="146" fill="#d8ebef"/>'
-        '<path d="M150 184V118" stroke="#08796e" stroke-width="2.6" ARROW/>'
-        '<path d="M108 148L128 84H172L192 148Z" fill="#b7cdd6"/>'
-        '<path d="M74 148H226" stroke="#36596b" stroke-width="4.5"/>'
-        '<path d="M46 151L74 143H110 M190 143H226L254 151" stroke="#af561e" stroke-width="6"/>'
-        '<path d="M52 149L76 143H108 M192 143H224L248 149" stroke="#f1c232" stroke-width="2.2" stroke-dasharray="4 3"/>'
-        '<path d="M126 82L130 72H170L174 82Z" fill="#8ea7b2"/>'
-        '<path d="M128 70H172" stroke="#08796e" stroke-width="3.2"/>'
-        '<rect x="128" y="44" width="44" height="12" fill="#b7cdd6"/>'
-        '<rect x="130" y="29" width="40" height="15" fill="#eef5f4" stroke-dasharray="2 2"/>'
-        '<path d="M140 29V44 M150 29V44 M160 29V44 M130 37H170" stroke="#64808c" stroke-width="1"/>'
-        '<path d="M110 29L150 11L190 29Z" fill="#9fb9c5"/>'
-        '<path d="M90 62L126 62 M78 122L94 142 M86 190L127 185 M190 24L203 24 M176 74L203 68 M182 104L203 104 M234 142L244 134 M240 181L240 174"/>'
-        + note(14, 56, "4″–6″ above", "minor")
-        + note(14, 71, "tall cone", "minor")
-        + note(14, 118, "Flat flange")
-        + note(32, 194, "6″ pipe", "accent")
-        + note(206, 24, "Rain cap + 1/4″")
-        + note(206, 68, "Storm collar + PL", "accent")
-        + note(206, 104, "12″ tall cone")
-        + note(206, 130, "3-course + mesh", "cut")
-        + note(206, 194, "Wood roof deck", "minor"),
-        "Section · Bed the FAMCO TFP6 flat flange in Henry 208R, seal with 3-course Henry 183 mesh, caulk storm collar top lip, and screw on CTS6 cap.",
+
+def step9_svg() -> str:
+    body = (
+        # Left: end view of 6-inch pipe with 3 evenly spaced screws
+        '<circle cx="76" cy="86" r="46" fill="#ffffff" stroke="#2d5061" stroke-width="2.2"/>'
+        '<circle cx="76" cy="86" r="40" fill="none" stroke="#5aa191" stroke-width="1.6"/>'
+        '<circle cx="76" cy="43" r="5" fill="#08665c" stroke="none"/>'
+        '<circle cx="38" cy="108" r="5" fill="#08665c" stroke="none"/>'
+        '<circle cx="114" cy="108" r="5" fill="#08665c" stroke="none"/>'
+        # Right: side view of pipe joint + foil tape over round joint & vertical side seam
+        '<rect x="190" y="28" width="58" height="118" fill="#d3e3e8"/>'
+        # Vertical side seam foil tape strip
+        '<rect x="212" y="28" width="14" height="118" fill="#bce8dc" stroke="#08665c" stroke-dasharray="4 3"/>'
+        # Horizontal round-joint foil tape wrap
+        '<rect x="180" y="68" width="78" height="36" rx="2" fill="#9edfd0" fill-opacity="0.88" stroke="#08665c" stroke-width="2"/>'
+        '<path d="M180 86 H258" stroke="#2d5061" stroke-width="1.8" stroke-dasharray="5 3"/>'
+        + txt(219, 20, "Side seam", cls="teal", anchor="middle")
+        + txt(76, 174, "3 short screws", anchor="middle")
+        + txt(219, 174, "Silver foil tape", cls="teal", anchor="middle")
+    )
+    return svg_wrap(
+        "s9",
+        "End view of three short screws spaced around a pipe joint and side view of silver foil tape sealing the joint and side seam.",
+        body,
     )
 
-    seam = fig(
-        "seam",
-        "Three #8 x 1/2-inch screws spaced 120 degrees apart on an ordinary round joint, sealed with UL 181A-P foil tape.",
-        '<circle cx="87" cy="95" r="55" fill="white"/><circle cx="87" cy="95" r="49" stroke="#539687"/>'
-        + "".join(
-            f'<circle cx="{x}" cy="{y}" r="5" fill="#126b61"/>'
-            for x, y in [(87, 43), (42, 121), (132, 121)]
-        )
-        + '<path d="M206 26V105H267V26 M211 185V75H262V185" fill="#d2e2e7"/>'
-        '<path d="M197 70H276V113H197Z" fill="#a4d9cc" fill-opacity=".8"/>'
-        '<path d="M198 91H223M249 91H276" stroke-width="3"/>'
-        '<path d="M267 104H282 M263 75H282"/>'
-        + note(34, 23, "End view")
-        + note(50, 91, "3 screws")
-        + note(46, 108, "120° apart", "minor")
-        + note(28, 176, "Ordinary joint")
-        + note(192, 20, "Foil tape")
-        + note(286, 80, "Seat")
-        + note(286, 108, "Edge")
-        + note(278, 155, "Both")
-        + note(278, 172, "layers"),
-        "Fasten first · Drive three #8 × 1/2″ screws (12, 4, 8 o’clock) through both walls, keep dampers clear, then burnish UL 181A-P foil tape.",
+
+def step10_svg() -> str:
+    body = (
+        # Roof deck line + sealed cone at top
+        '<rect x="12" y="66" width="128" height="10" fill="#dfb987"/>'
+        '<rect x="66" y="14" width="32" height="162" fill="#d8edf1"/>'
+        '<path d="M52 66 L64 26 H100 L112 66 Z" fill="#b9ced7"/>'
+        # Gentle garden hose water spray droplets on roof
+        '<path d="M14 38 L30 34" stroke="#145680" stroke-width="4.5"/>'
+        '<path d="M34 34 Q46 28 56 42 M35 40 Q45 38 54 52 M36 46 Q44 48 50 60" stroke="#2d87ba" stroke-width="2" stroke-dasharray="3 3"/>'
+        # Dry attic check circle below roof
+        '<circle cx="118" cy="96" r="13" fill="#c7f0e4" stroke="#08665c" stroke-width="2"/>'
+        '<path d="M112 96 L116 101 L125 91" stroke="#08665c" stroke-width="2.6"/>'
+        # Kitchen ceiling line + fireblock caulk + 6-inch trim ring at bottom
+        '<rect x="12" y="136" width="128" height="10" fill="#e5d5bc"/>'
+        '<circle cx="64" cy="136" r="4.5" fill="#c95922" stroke="none"/>'
+        '<circle cx="100" cy="136" r="4.5" fill="#c95922" stroke="none"/>'
+        '<rect x="52" y="146" width="60" height="10" rx="2" fill="#8fa7b3"/>'
+        # Labels on right
+        + txt(150, 44, "Hose test on roof", cls="blue")
+        + txt(150, 101, "Watch dry in attic", cls="teal")
+        + txt(150, 156, "Caulk + trim ring")
+    )
+    return svg_wrap(
+        "s10",
+        "Hose water test around the roof cone while watching dry inside the attic, and fireblock caulk plus trim ring at the kitchen ceiling.",
+        body,
     )
 
+
+def site_photo(name: str, caption: str, alt: str) -> str:
+    return (
+        f'<figure class="step-visual">'
+        f'<a href="assets/{name}.jpg" target="_blank" rel="noopener">'
+        f'<img class="site-photo {name}" src="assets/{name}-preview.jpg" alt="{escape(alt)}">'
+        f"</a>"
+        f"<figcaption>{nb(caption)}</figcaption>"
+        f"</figure>"
+    )
+
+
+def diagram_box(svg_html: str) -> str:
+    return f'<figure class="step-visual">{svg_html}</figure>'
+
+
+PARTS_ON_SITE = [
+    (
+        "img",
+        "assets/component-reference/round-metal-duct-example.jpg",
+        "6-inch round metal pipe sections showing crimped end",
+        "6″ round metal pipe",
+        "7 pieces (2 ft each)",
+    ),
+    (
+        "img",
+        "assets/component-reference/spring-damper.jpg",
+        "6-inch round metal spring flapper",
+        "6″ spring flapper",
+        "1 piece (goes in attic pipe)",
+    ),
+    (
+        "img",
+        "assets/component-reference/tall-cone-flashing.jpg",
+        "12-inch tall flat-roof metal cone flashing on flat base",
+        "12″ tall flat-roof cone",
+        "1 piece (flat base)",
+    ),
+    (
+        "img",
+        "assets/component-reference/storm-collar.jpg",
+        "6-inch metal storm ring",
+        "6″ metal storm ring",
+        "1 piece (sits above cone)",
+    ),
+    (
+        "img",
+        "assets/component-reference/screened-rain-cap.jpg",
+        "6-inch rain cap with bird screen",
+        "6″ rain cap with screen",
+        "1 piece (top of pipe)",
+    ),
+    (
+        "svg",
+        None,
+        None,
+        "Metal strap, screws & foil tape",
+        "Short 1/2″ screws, black roof cement, yellow mesh & caulk",
+    ),
+]
+
+
+def build_step_pages():
     return [
-        (
-            photo(
-                "attic",
-                "Actual attic · Find the pair of old metal flues near the back. Run the new 6″ pipe straight up just to their right. Tap for full view.",
-                "Unit 4 attic showing the two old metal flues, timber joists, conduit, and wiring",
-            ),
-            route,
-        ),
-        (support_plan, support_side),
-        (
-            photo(
-                "roof",
-                "Actual tar-and-gravel roof · Locate the exit from below on a dry day, clear of any ponding low spot. Tap for full view.",
-                "Unit 4 flat tar-and-gravel roof showing gravel surfacing and existing vent pipes",
-            ),
-            joint,
-        ),
-        (cap, seam),
+        {
+            "badge": "Steps 1–3",
+            "title": "Run the pipe up & hold its weight",
+            "lead": "Line up the straight path in the attic, support the pipe on a 2×4 block, and slide in the spring flapper.",
+            "dense": False,
+            "steps": [
+                (
+                    1,
+                    site_photo(
+                        "attic",
+                        "Unit 4 attic — new pipe goes just right of these two old pipes",
+                        "Unit 4 attic showing the two old metal pipes and wood ceiling beams",
+                    ),
+                    "Shine a laser straight up next to the old pipes",
+                    (
+                        "Shine a laser or drop a string straight up from the top of the hood through the ceiling hole. "
+                        "In the attic, your new 6″ pipe goes <strong>just right of the two old metal pipes</strong> — "
+                        "never tie into them, and keep the wall electrical box clear."
+                    ),
+                ),
+                (
+                    2,
+                    diagram_box(step2_svg()),
+                    "Screw a 2×4 between the ceiling beams & strap the pipe",
+                    (
+                        "Cut a 2×4 block snug between two ceiling beams next to the pipe and screw it in "
+                        "(clear of old wires; never cut into the beams). Snap the pipe seam shut with the "
+                        "<strong>crimped narrow end pointing UP</strong>, and screw two metal straps from the pipe to "
+                        "the 2×4 so the wood — <strong>not the hood</strong> — holds the weight."
+                    ),
+                ),
+                (
+                    3,
+                    diagram_box(step3_svg()),
+                    "Slide in the 6″ spring flapper & add one top strap",
+                    (
+                        "Slide the 6″ spring flapper into the pipe in the attic where you can reach it, with the "
+                        "<strong>arrow pointing UP</strong>, and push both flaps by hand so they swing freely. "
+                        "Wrap one metal strap higher up and screw it to the <strong>side of a roof beam</strong> so "
+                        "the pipe cannot wobble (never screw up into the roof boards)."
+                    ),
+                ),
+            ],
+        },
+        {
+            "badge": "Steps 4–6",
+            "title": "Cut the roof hole & test-fit the pipe",
+            "lead": "Work on a dry day. Scrape the gravel back to black tar, cut one clean round hole, and test-fit the tall cone before opening cement.",
+            "dense": False,
+            "steps": [
+                (
+                    4,
+                    site_photo(
+                        "roof",
+                        "Unit 4 tar-and-gravel roof — scrape gravel back 12″ to black tar",
+                        "Unit 4 flat tar-and-gravel roof",
+                    ),
+                    "Scrape loose gravel back 12″ on a dry day",
+                    (
+                        "Only open the roof in dry weather, and check from inside the attic first that your spot misses "
+                        "the roof beams and has dry, solid wood. Up on the roof, scrape loose gravel back about 12″ all "
+                        "around your mark until you reach clean black tar."
+                    ),
+                ),
+                (
+                    5,
+                    diagram_box(step5_svg()),
+                    "Cut a clean 6-1/4″ round hole",
+                    (
+                        "Put a drop cloth below to catch dust and tar crumbs, then drill one small center mark up from "
+                        "the attic. Cut a smooth 6-1/4″ round hole straight through the wood roof so the 6″ pipe slides "
+                        "up without forcing, and never cut a roof beam."
+                    ),
+                ),
+                (
+                    6,
+                    diagram_box(step6_svg()),
+                    "Test-fit the tall cone & cut the top pipe",
+                    (
+                        "Set the 12″ tall roof cone flat on the scraped tar (no cement yet) and slide the 6″ pipe up "
+                        "through it. Cut the top pipe so it sticks up <strong>4″ to 6″ above the top of the cone</strong> "
+                        "(add the overlap where the pipes slip together), and test-fit the screened rain cap before opening cement."
+                    ),
+                ),
+            ],
+        },
+        {
+            "badge": "Steps 7–10",
+            "title": "Seal the roof cold & tape indoor joints",
+            "lead": "No torch needed. Bed the flat base in black roof cement and yellow mesh, clamp the storm ring, tape every indoor seam, and hose-test.",
+            "dense": True,
+            "steps": [
+                (
+                    7,
+                    diagram_box(step7_svg()),
+                    "Seal the flat base with black cement & yellow mesh",
+                    (
+                        "Spread a 1/8″ layer of black roof cement on the clean tar, press the flat metal base down hard, "
+                        "and screw the edges into the wood roof. Spread cement 4″ past all four edges, press the 6″ yellow "
+                        "mesh flat into it, cover all yellow mesh with a second coat, and push clean gravel back outside (no torch)."
+                    ),
+                ),
+                (
+                    8,
+                    diagram_box(step8_svg()),
+                    "Clamp the storm ring & screw on the rain cap",
+                    (
+                        "Slide the 6″ metal storm ring down around the pipe to 1/4″ above the cone, tighten its tab snug, "
+                        "and run a smooth bead of black roof caulk around its top edge against the pipe. Screw the 6″ "
+                        "screened rain cap onto the pipe top with three short 1/2″ screws."
+                    ),
+                ),
+                (
+                    9,
+                    diagram_box(step9_svg()),
+                    "Put 3 short screws & silver foil tape on every indoor joint",
+                    (
+                        "Inside the attic and kitchen, put <strong>three short 1/2″ screws</strong> evenly around each "
+                        "pipe joint — check first that no screw touches the moving flaps at the hood or attic flapper. "
+                        "Wipe dust off the metal and press <strong>silver foil tape</strong> tight over every joint, screw head, and side seam."
+                    ),
+                ),
+                (
+                    10,
+                    diagram_box(step10_svg()),
+                    "Seal the ceiling gap & hose-test for leaks",
+                    (
+                        "Fill the gap around the pipe at the kitchen ceiling with fireblock caulk and slide on the 6″ "
+                        "trim ring. Gently spray water around the roof cone with a garden hose while a helper watches "
+                        "inside the attic to make sure no drops get in."
+                    ),
+                ),
+            ],
+        },
     ]
 
 
-FIELDS = [
-    ("Collar to ceiling · in", "Ceiling to roof deck · in", "Lot / window clear · ft", "Straight run + 30 · ft"),
-    ("Joist clear span · in", "Block height · in", "Damper blades clear", "Rafter strap solid"),
-    ("Clear gap · in", "Bottom overlap · in", "Top overlap · in", "Top cut length · in"),
-    ("Pipe above cone · in", "All seams foil-taped", "Hose / rain dry check", "Outside airflow ok"),
-]
+def wrap_body_fractions(html_snippet: str) -> str:
+    """Wrap fractional inch strings outside HTML tags in <span class='nb'>."""
+    parts = re.split(r"(<[^>]+>)", html_snippet)
+    for idx in range(0, len(parts), 2):
+        parts[idx] = _NB_FRAC_RE.sub(r'<span class="nb">\1</span>', parts[idx])
+    return "".join(parts)
 
-KITS = [
-    "Plumb laser or plumb bob, tape measure, pencil, headlamp, walk-boards over joists, and roof fall gear. Check the 12 off-the-shelf items above before cutting.",
-    "Saw, drill/driver, level, snips, gloves, ~4 ft of 2×4 lumber, #10 × 3″ wood screws, Oatey 3/4″ galvanized hanger strap, #8 × 1/2″ hex screws, and Fantech RSK6 damper.",
-    "Stiff scraper and broom for gravel, jigsaw or keyhole saw, tin snips, crimper, file, marker, gloves, 6″ 26-ga pipe, FAMCO TFP6 12″ tall cone, and FAMCO CTS6 rain cap.",
-    "Margin trowel, utility knife, rags, caulk gun, squeegee, Henry 208R Wet Patch, Henry 183 yellow mesh, Loctite PL, storm collar, Nashua 324A foil tape, 3M FB 136, and 6″ trim collar.",
-]
-
-HOLDS = [
-    "Keep Dining Subpanel circuit 7 locked off and whip access open. Confirm straight plumb path clear of framing, old flues, and porcelain wiring before cutting. Never buy 2-layer Type B gas vent pipe.",
-    "Carry all duct weight on the 2×4 cross-block and hanger straps — never hang pipe weight on the Zephyr hood or flashing. Never notch a joist and never drive fasteners into roof sheathing.",
-    "Dry weather only. Verify dry sound wood roof decking from below before cutting, never cut a rafter, and stay out of any roof ponding low spot. Keep flashing unsealed until dry-fit passes.",
-    "Cold-applied Henry 208R and 183 mesh only — no torch or hot kettle. Confirm both hood collar flaps and RSK6 attic blades swing freely before taping. Decorative upper hood cover stays open.",
-]
-
-BUILDER = [
-    (
-        "Off-the-shelf bill of materials & straight route",
-        "Zephyr Savona ZSA-E30AS is already hung. Run dedicated 6″ single-wall 26-ga galvanized steel straight up through attic and tar-and-gravel roof, with no elbows and no ceiling box.",
-        [
-            (
-                "Verify plumb axis & lockout",
-                "Lock out Dining Subpanel circuit 7 and keep whip access clear. Plumb the hung Zephyr 6″ collar center through the existing ceiling opening and transfer two wall offsets into the attic just right of the two old metal flues.",
-            ),
-            (
-                "Use single-wall 26-ga steel only",
-                "Order the 12 off-the-shelf parts above (7 pcs 6″ × 24″ Imperial GV0380). Never substitute 2-layer Type B double-wall gas vent pipe (aluminum inner liner, unsealed under positive fan pressure, 6-5/8″ outside diameter).",
-            ),
-            (
-                "Check roof clearances (2025 CMC §502)",
-                "Verify discharge sits at least 3 ft from property lines and building openings/windows, at least 10 ft above any public way, and clear of ventilation intakes per 2025 CMC Table 402.4.1. Never connect into old flues.",
-            ),
-            (
-                "Equivalent length & makeup air",
-                "Check Zephyr limit: straight run in feet plus 30 ft roof-cap allowance stays well under 100 equivalent ft (SFMC §504 / SF M-07). Confirm makeup air and fuel-appliance draft safety; decorative stainless cover stays open.",
-            ),
-        ],
-    ),
-    (
-        "2×4 cross-block, hanger straps & attic damper",
-        "Transfer vertical riser weight into existing sound ceiling joists with simple carpentry and galvanized strap. Add an accessible inline backdraft damper (2025 CMC §504.1.1) and one rafter sway loop.",
-        [
-            (
-                "Install 2×4 ceiling cross-block",
-                "Cut ~4 ft of 2×4 lumber snug between two sound ceiling joists right beside the 6″ plumb line. Fasten ends with #10 × 3″ wood screws. Make no joist notches and maintain clear separation from porcelain/knob-and-tube wiring.",
-            ),
-            (
-                "Anchor two 3/4″ load straps",
-                "Lock longitudinal pipe seams (crimped end up). Fasten two strips of Oatey 3/4″ galvanized perforated strap to the 26-ga pipe wall (two #8 × 1/2″ screws per strap, clear of seams) and anchor both straps to the 2×4 block.",
-            ),
-            (
-                "Install Fantech RSK6 inline damper",
-                "Insert the 6″ galvanized spring backdraft damper inside the accessible vertical attic riser with the Air ↑ arrow pointing up (2025 CMC §504.1.1). Verify both butterfly blades swing fully open and close without hitting screws.",
-            ),
-            (
-                "Brace top at rafter side",
-                "Loop one upper 3/4″ galvanized hanger strap around the pipe and fasten to the vertical side of an adjacent roof rafter to stop lateral sway. Drive no fasteners into roof sheathing; ease temporary support and verify plumb.",
-            ),
-        ],
-    ),
-    (
-        "Cut tar-and-gravel roof & dry-fit tall cone",
-        "Confirmed tar-and-gravel flat roof. On a dry day, prepare clean asphalt, cut a clean 6-1/4″ opening clear of rafters, and dry-fit FAMCO TFP6 12″ tall-cone flashing and FAMCO CTS6 cap before sealing.",
-        [
-            (
-                "Inspect deck & clear 12″ gravel ring",
-                "Verify dry, solid wood decking and clear rafter bay from below first. On top, confirm the exit sits out of any ponding low spot, then scrape loose gravel back 12″ all around down to clean, solid asphalt.",
-            ),
-            (
-                "Cut 6-1/4″ round roof opening",
-                "Protect below, transfer the plumb center up, and cut a clean 6-1/4″ round hole through the roof deck clear of rafters so the 6″ 26-ga pipe slides straight through without forcing or racking the lower joints.",
-            ),
-            (
-                "Dry-set FAMCO TFP6 tall cone",
-                "Place the 6″ single-wall flat-roof tall-cone flashing (12″ cone rise on flat base; not B-vent or shingle cap) flat on the scraped asphalt. Slide the vertical pipe up through the cone and verify full seating on the lower riser.",
-            ),
-            (
-                "Measure & cut top riser piece",
-                "Size the top section so pipe top finishes 4″–6″ above the 12″ cone top (16″–18″ above deck). Cut length is clear gap plus bottom overlap plus top overlap. Cut square, deburr, and dry-fit the FAMCO CTS6 1/4″-screened rain cap.",
-            ),
-        ],
-    ),
-    (
-        "Cold 3-course tar seal, storm collar, tape & test",
-        "Complete cold-applied tar-and-gravel waterproofing (no torch, no hot kettle), lock and foil-tape every indoor duct seam, close the ceiling opening, and verify water-tightness and outdoor airflow.",
-        [
-            (
-                "Bed & fasten TFP6 flat flange",
-                "Lift the flashing, trowel an even 1/8″ bed of Henry 208R Rubberized Wet Patch onto clean dry asphalt, and press the flat flange down firmly so cement squeezes out all four edges. Fasten flange perimeter into sound wood decking.",
-            ),
-            (
-                "Apply 3-course Henry 208R + 183 mesh",
-                "Trowel Course 1 of Henry 208R 4″ past all four flange edges, embed Henry 183 6″ yellow fiberglass mesh flat with 2″ corner overlaps, cover all yellow mesh completely with Course 2 of Henry 208R, and press clean dry gravel around perimeter.",
-            ),
-            (
-                "Clamp storm collar & screw CTS6 cap",
-                "Slide the Imperial 6″ storm collar to 1/4″ above the tall-cone top, tighten firmly, and tool a continuous bead of Loctite PL Roof & Flashing polyurethane sealant along its upper lip. Fasten the FAMCO CTS6 rain cap with three #8 × 1/2″ screws.",
-            ),
-            (
-                "Fasten, foil-tape, fireblock & test",
-                "Drive three #8 × 1/2″ screws (12, 4, 8 o’clock) at each indoor joint, confirm Zephyr and RSK6 flaps swing clear, wipe metal clean, and burnish Nashua 324A (UL 181A-P) foil tape over joints, heads, and seams. Seal ceiling with 3M FB 136 and 6″ trim collar; verify dry attic under hose/rain test and outdoor airflow once circuit 7 is live.",
-            ),
-        ],
-    ),
-]
-
-GUIDED = [
-    (
-        "Grab the exact parts & check the straight path",
-        "The Zephyr hood is already hung. You are running one straight 6″ metal pipe up through the attic and out the flat tar-and-gravel roof — simple, off-the-shelf parts, no elbows, no ceiling box.",
-        [
-            (
-                "Power off & line up the ceiling hole",
-                "Turn off Dining Subpanel circuit 7 and keep the electrical box easy to reach. Shine a laser or drop a plumb line straight up from the hung hood’s 6″ collar through the ceiling opening, and measure from two walls so you find the exact spot in the attic.",
-            ),
-            (
-                "Buy single-wall 26-ga pipe — not B-vent",
-                "Grab the 12 exact store items listed above. Make sure the pipe is single-wall 26-ga galvanized steel (Imperial GV0380). Never buy 2-layer Type B gas vent pipe — its loose inner liner leaks fan air and will not fit 6″ single-wall flashing.",
-            ),
-            (
-                "Check the attic just right of the old pipes",
-                "Walk on boards across the joists and match the attic photo. Your new 6″ pipe runs straight up just right of the two old metal flues. Stay clear of old porcelain wiring and rafters, and never tie into an old flue.",
-            ),
-            (
-                "Check roof spacing before cutting",
-                "Make sure the roof exit will sit at least 3 ft from windows and property lines and at least 10 ft above any walkway. Measure the straight height in feet and add 30 ft for the cap — keep the total under 100 ft. Leave the upper stainless cover for later.",
-            ),
-        ],
-    ),
-    (
-        "Support the pipe on wood & add the attic damper",
-        "A simple 2×4 block and two metal hanger straps hold the whole pipe cleanly from the ceiling joists so no weight ever sits on the hung hood. Then slip in the spring damper and one top brace.",
-        [
-            (
-                "Screw a 2×4 block between two joists",
-                "Measure the gap between two solid ceiling joists right beside the pipe line. Cut a snug piece of 2×4 and fasten both ends with #10 × 3″ wood screws. Never cut into a joist and keep wood and screws well away from old wires.",
-            ),
-            (
-                "Hang the pipe weight on two straps",
-                "Snap the pipe’s side seam shut with the crimped end pointing up. Screw two strips of 3/4″ galvanized hanger strap to the pipe (two short #8 × 1/2″ screws each, away from seams) and fasten both straps tight onto the 2×4 block.",
-            ),
-            (
-                "Slip in the Fantech RSK6 spring damper",
-                "Slide the 6″ spring backdraft damper into the vertical pipe where you can reach it in the attic, with the Air ↑ arrow pointing up. Reach in and push both flaps to make sure they open and snap shut smoothly with no screws in the way.",
-            ),
-            (
-                "Add one sway strap near the roof",
-                "Wrap one piece of 3/4″ hanger strap around the upper pipe and screw it into the side of a nearby roof rafter so the pipe cannot wobble. Never drive screws up into the flat roof boards. Let go of temporary props once plumb.",
-            ),
-        ],
-    ),
-    (
-        "Cut the flat roof & dry-fit the tall cone",
-        "Pick a dry day. Clear the loose gravel down to solid tar, cut one clean round hole, set the tall-cone flashing dry, and size the last pipe section so it sticks up cleanly above the cone.",
-        [
-            (
-                "Check dry wood & scrape gravel back 12″",
-                "Check from inside the attic first to be sure the roof boards are dry, solid, and clear of rafters. Up on the roof, pick a spot out of any rain puddle zone and scrape loose gravel back about 12″ all around down to clean black tar.",
-            ),
-            (
-                "Cut a clean 6-1/4″ round hole",
-                "Protect the kitchen and attic below. Mark the plumb center from inside, then cut a smooth 6-1/4″ round hole through the roof deck — big enough for the 6″ pipe to slide straight through without bending or forcing.",
-            ),
-            (
-                "Dry-fit the FAMCO TFP6 tall cone",
-                "Set the 12″ tall-cone flat-roof flashing flat on the clean scraped tar (check that it fits 6″ single-wall pipe, not B-vent or a sloped shingle roof). Push the pipe up through the cone and check that the bottom sits cleanly on the lower pipe.",
-            ),
-            (
-                "Measure, cut & test-fit the rain cap",
-                "Size the top pipe so its rim finishes 4″–6″ above the top of the 12″ cone (16″–18″ above the roof). Measure the clear gap, add both real joint overlaps, cut square, smooth sharp edges, and test-fit the FAMCO CTS6 screened cap before opening cement.",
-            ),
-        ],
-    ),
-    (
-        "Seal the roof cold, tape inside & test",
-        "No torch and no hot kettle needed. Seal the flashing flange cold with Wet Patch and yellow fiberglass mesh, clamp and caulk the storm collar, screw and foil-tape indoor joints, and test.",
-        [
-            (
-                "Bed the flat flange in Henry 208R",
-                "Lift the tall cone and spread an even 1/8″ layer of Henry 208R Wet Patch on the clean dry tar. Press the metal flange down hard until black cement squeezes out all four edges, then fasten the flange edges down into solid roof wood.",
-            ),
-            (
-                "Do the 3-course mesh patch & gravel",
-                "Spread Course 1 of Henry 208R 4″ past every metal edge. Press 6″ Henry 183 yellow fiberglass mesh flat into the wet cement (overlap corners 2″). Spread Course 2 of Henry 208R until no yellow shows, then press clean dry gravel back around the edge.",
-            ),
-            (
-                "Add storm collar, sealant & rain cap",
-                "Slide the 6″ storm collar down to 1/4″ above the tall-cone top and tighten it snug. Run a smooth bead of Loctite PL Roof & Flashing around its top lip where it hugs the pipe, then screw the FAMCO CTS6 screened rain cap on with three #8 × 1/2″ screws.",
-            ),
-            (
-                "Screw, foil-tape, seal ceiling & check",
-                "Inside, put three #8 × 1/2″ screws (12, 4, 8 o’clock) in every pipe joint while checking that both hood and attic damper flaps swing freely. Wipe dust off and rub Nashua 324A foil tape tight over all joints, screw heads, and seams. Seal the ceiling gap with 3M FB 136 and snap on the 6″ trim collar; hose-test for a dry attic and check strong outdoor airflow once power is connected.",
-            ),
-        ],
-    ),
-]
 
 JS = """
-const parts = [...document.querySelectorAll('section')], links = [...document.querySelectorAll('[data-jump]')], other = document.querySelector('.other');
+const parts=[...document.querySelectorAll('section.sheet')],links=[...document.querySelectorAll('[data-jump]')],other=document.querySelector('.other');
 function showPart(){
- let index=parts.filter(s=>s.getBoundingClientRect().top<=100).length-1;
- index=Math.max(0,index);
- links.forEach((a,i)=>i===index?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
- other.href=other.href.split('#')[0]+'#'+other.dataset.prefix+'-part-'+(index+1);
+ let i=parts.filter(s=>s.getBoundingClientRect().top<=96).length-1;
+ i=Math.max(0,i);
+ links.forEach((a,k)=>k===i?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+ if(other){
+  const maxOther=parseInt(other.dataset.max||'4',10);
+  const target=Math.min(i+1,maxOther);
+  other.href=other.href.split('#')[0]+'#'+other.dataset.prefix+'-part-'+target;
+ }
 }
-addEventListener('scroll',showPart,{passive:true}); addEventListener('load',showPart); showPart();
-const boxes=[...document.querySelectorAll('input')];
-function localOnly(){document.querySelectorAll('.storage').forEach(x=>x.textContent='Notes stay on this page only. Print before leaving.')}
-function loadFields(){
- try{
-  if(location.protocol==='file:'){localOnly();return}
-  boxes.forEach(x=>{x.value=localStorage.getItem(x.id)||''})
- }catch(e){localOnly()}
-}
-loadFields();addEventListener('storage',loadFields);addEventListener('pageshow',loadFields);
-boxes.forEach(x=>x.addEventListener('input',()=>{
- try{if(location.protocol!=='file:')localStorage.setItem(x.id,x.value)}catch(e){localOnly()}
-}));
+addEventListener('scroll',showPart,{passive:true});
+addEventListener('load',showPart);
+showPart();
 """
 
 
-def render_shopping(items, kind):
-    heading = "Exact shopping list (12 off-the-shelf items)" if kind == "guided" else "Bill of materials · exact off-the-shelf items"
-    sub = "Single-wall 26-ga steel only · Never Type B gas pipe"
-    rows = []
-    for item in items:
-        qty = escape(item["qty"])
-        name = escape(item["name"])
-        sku = escape(item["sku"])
-        rows.append(
-            f'<li><span class="qty">{qty}</span><strong>{name}</strong>'
-            f'<span class="sku">{sku}</span></li>'
+def render_page1_parts() -> str:
+    cards = []
+    for media_kind, src, alt, name, qty in PARTS_ON_SITE:
+        if media_kind == "img":
+            media = f'<img src="{escape(src)}" alt="{escape(alt)}">'
+        else:
+            media = supplies_card_svg()
+        cards.append(
+            f'<div class="part-card">'
+            f'<div class="part-media">{media}</div>'
+            f'<div class="part-info"><strong>{nb(name)}</strong><span>{nb(qty)}</span></div>'
+            f"</div>"
         )
-    return (
-        f'<div class="shop"><div class="shop-head"><strong>{heading}</strong><span>{sub}</span></div>'
-        f'<ul class="shop-grid">{"".join(rows)}</ul></div>'
+    return '<div class="parts-grid">' + "".join(cards) + "</div>"
+
+
+def render_builder_page5(data: dict) -> str:
+    rows = []
+    for item in data.get("shopping_list", []):
+        rows.append(
+            "<tr>"
+            f'<td class="qty">{nb(item["qty"])}</td>'
+            f'<td>{nb(item["name"])}</td>'
+            f'<td class="sku">{nb(item["sku"])}</td>'
+            "</tr>"
+        )
+    table_html = (
+        '<table class="spec-table">'
+        "<thead><tr><th>Qty</th><th>Part</th><th>Model / Store SKU</th></tr></thead>"
+        f'<tbody>{"".join(rows)}</tbody></table>'
     )
+    notes_html = (
+        '<div class="checks-box">'
+        "<h2>Pre-Checked Engineering &amp; Code Notes (Already Verified — Not Crew Tasks)</h2>"
+        '<ul class="checks-list">'
+        "<li><strong>Hood already mounted:</strong> Zephyr Savona ZSA-E30AS (6″ round vertical outlet, Dining Subpanel circuit 7, 15 A breaker); upper stainless cover extension stays deferred (no ceiling box).</li>"
+        "<li><strong>Duct equivalent length — PASSED (about 41 eq. ft, well under 100 eq. ft max):</strong> About 11 ft straight vertical 26-ga galvanized pipe (no elbows) plus 30 ft cap allowance equals about 41 eq. ft (Zephyr manual p. 2 max 100 eq. ft).</li>"
+        "<li><strong>Rooftop clearances — PASSED (2025 CMC §502.2.1):</strong> Exits beside existing interior flues in the center of the multi-story flat roof (well over 3 ft from lot lines and windows, over 30 ft above public walkways, and clear of rooftop intakes).</li>"
+        "<li><strong>Makeup air — CHECKED (2022/2025 CMC Ch. 5 &amp; Ch. 7, SF DBI M-07):</strong> Multi-unit R-2 scope does not trigger the 400 CFM single-family CRC damper rule, and Unit 4 has no in-unit open natural-draft gravity flues (no in-unit water heater; new attic furnace under C-20 scope uses mechanical power-vent or sealed direct-vent).</li>"
+        "</ul></div>"
+    )
+    sources = data.get("sources", {})
+    refs = "".join(
+        f'<a target="_blank" rel="noopener" href="{escape(url)}">{escape(label)}</a>'
+        for label, url in sources.items()
+    )
+    return table_html + notes_html + (f'<div class="refs screen">{refs}</div>' if refs else "")
 
 
-def render(data, kind):
+def render(data: dict, kind: str) -> str:
     prefix = kind[0]
     alt = "guided" if kind == "builder" else "builder"
-    title = "Hood exhaust · " + kind.title() + " · " + data["revision"]
-    labels = data["parts"]
-    short_labels = data.get("short_parts") or labels
+    is_builder = kind == "builder"
+    total_pages = 5 if is_builder else 4
+    other_max = 4 if is_builder else 5
+    labels = data["builder_parts"] if is_builder else data["guided_parts"]
+    short_labels = data["builder_short_parts"] if is_builder else data["guided_short_parts"]
+    rev = data.get("revision", "R14")
+    title = f"Kitchen hood exhaust · {kind.title()} · {rev}"
+
     nav = "".join(
-        f'<a data-jump href="#{prefix}-part-{i}" aria-label="Part {i} {escape(label)}">'
+        f'<a data-jump href="#{prefix}-part-{i}" aria-label="Page {i} {escape(label)}">'
         f'<span class="wide">{i}\u00a0{escape(label)}</span>'
         f'<span class="mini">{i}\u00a0{escape(short_labels[i - 1])}</span></a>'
         for i, label in enumerate(labels, 1)
     )
-    nav += f'<a class="other" data-prefix="{alt[0]}" href="{alt}-en.html#{alt[0]}-part-1">{alt.title()}</a>'
-    output = [
+    nav += (
+        f'<a class="other" data-prefix="{alt[0]}" data-max="{other_max}" '
+        f'href="{alt}-en.html#{alt[0]}-part-1">{alt.title()}</a>'
+    )
+
+    sections_html = []
+
+    # Page 1: Parts on Site
+    p1_footer = (
+        f'<footer><span>Kitchen hood · {escape(rev)} · Page 1 of {total_pages}</span>'
+        f'<a class="screen" href="{kind}-en.pdf">Print PDF</a>'
+        f'<a class="screen" href="{alt}-en.html#{alt[0]}-part-1">{alt.title()} view</a>'
+        f'<a href="#{prefix}-part-2">Next · {escape(labels[1])} ›</a></footer>'
+    )
+    sections_html.append(
+        f'<section class="sheet" id="{prefix}-part-1">'
+        f'<header>{kind.title()} · Page 1 of {total_pages} <em>{escape(data["status"])}</em></header>'
+        f"<h1>Vent the kitchen hood straight out the flat roof</h1>"
+        f'<p class="lead">The hood is already mounted on the wall. Use the parts on site below to run one straight 6″ metal pipe up through the attic and out the tar-and-gravel roof.</p>'
+        f"{render_page1_parts()}"
+        f'<div class="safety"><strong>Before you start:</strong> Turn off the kitchen hood breaker (#7) at the Dining Subpanel. Leave the upper stainless hood cover off for later.</div>'
+        f"{p1_footer}</section>"
+    )
+
+    # Pages 2–4: Visual DIY Step Pages (Steps 1–10)
+    for page_offset, spec in enumerate(build_step_pages(), start=2):
+        step_cards = []
+        for step_num, visual_html, step_title, step_body in spec["steps"]:
+            step_cards.append(
+                f'<article class="step-card">'
+                f"{visual_html}"
+                f'<div class="step-body">'
+                f'<div class="step-head"><span class="step-badge">Step {step_num}</span><h2>{nb(step_title)}</h2></div>'
+                f"<p>{wrap_body_fractions(step_body)}</p>"
+                f"</div></article>"
+            )
+        nxt = page_offset + 1 if page_offset < total_pages else 1
+        nxt_label = (
+            f"Next · {escape(labels[page_offset])} ›"
+            if page_offset < total_pages
+            else "Back to Parts on Site ↑"
+        )
+        cls_extra = " dense-4" if spec["dense"] else ""
+        nxt_cls = ' class="screen"' if page_offset == total_pages else ""
+        sections_html.append(
+            f'<section class="sheet{cls_extra}" id="{prefix}-part-{page_offset}">'
+            f'<header>{kind.title()} · Page {page_offset} of {total_pages} <em>{escape(spec["badge"])}</em></header>'
+            f"<h1>{nb(spec['title'])}</h1>"
+            f'<p class="lead">{nb(spec["lead"])}</p>'
+            f'<div class="steps">{"".join(step_cards)}</div>'
+            f'<footer><span>Kitchen hood · {escape(rev)} · Page {page_offset} of {total_pages}</span>'
+            f'<a class="screen" href="{kind}-en.pdf">Print PDF</a>'
+            f'<a class="screen" href="{alt}-en.html#{alt[0]}-part-{page_offset}">{alt.title()} · Page {page_offset}</a>'
+            f'<a{nxt_cls} href="#{prefix}-part-{nxt}">{nxt_label}</a></footer>'
+            f"</section>"
+        )
+
+    # Page 5 (Builder ONLY): Owner Materials List & Pre-Checked Specs
+    if is_builder:
+        sections_html.append(
+            f'<section class="sheet" id="b-part-5">'
+            f"<header>Builder · Page 5 of 5 <em>Owner &amp; PM reference</em></header>"
+            f"<h1>Owner materials list &amp; pre-checked specs</h1>"
+            f'<p class="lead">Ordering codes for the owner and engineering checks already completed — not crew tasks.</p>'
+            f"{render_builder_page5(data)}"
+            f'<footer><span>Kitchen hood · {escape(rev)} · Page 5 of 5</span>'
+            f'<a class="screen" href="builder-en.pdf">Print PDF</a>'
+            f'<a class="screen" href="guided-en.html#g-part-1">Guided view</a>'
+            f'<a class="screen" href="#b-part-1">Back to Parts ↑</a></footer>'
+            f"</section>"
+        )
+
+    return (
         f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width,initial-scale=1">'
         f"<title>{escape(title)}</title><style>{CSS}</style></head><body>"
-        f'<nav aria-label="Work areas">{nav}</nav><main>'
-    ]
-    sections = BUILDER if kind == "builder" else GUIDED
-    pics = pictures()
-    shop_html = render_shopping(data.get("shopping_list", []), kind)
-    for j, (heading, lead, actions) in enumerate(sections):
-        i = j + 1
-        block = "".join(
-            f"<article><h2><b>{k}</b>{escape(h)}</h2><p>{escape(t)}</p></article>"
-            for k, (h, t) in enumerate(actions, 1)
-        )
-        inputs = "".join(
-            f'<label>{escape(field)}<input id="hood-r13-{i}-{k}" autocomplete="off" maxlength="32"></label>'
-            for k, field in enumerate(FIELDS[j], 1)
-        )
-        src_items = data["sources"][j].items()
-        if kind == "guided":
-            src_items = [
-                (label, url)
-                for label, url in src_items
-                if "CMC" not in label
-            ]
-        refs = "".join(
-            f'<a target="_blank" rel="noopener" href="{escape(url)}">{escape(label)}</a>'
-            for label, url in src_items
-        )
-        nxt = i + 1 if i < 4 else 1
-        end = f"Next · {escape(labels[i])} ›" if i < 4 else "Back to parts & route ↑"
-        mid_box = shop_html if i == 1 else f'<div class="kit"><strong>Bring</strong> · {escape(KITS[j])}</div>'
-        output.append(
-            f"""<section class="sheet" id="{prefix}-part-{i}">
-<header>{kind} · Part {i} of 4 <em>{escape(data['status'])}</em></header>
-<h1>{escape(heading)}</h1><p class="lead">{escape(lead)}</p>
-<div class="pair">{''.join(pics[j])}</div>
-{mid_box}
-<div class="grid">{block}</div>
-<aside><strong>Watch out</strong> · {escape(HOLDS[j])}</aside>
-<div class="fields">{inputs}</div><p class="screen"><small class="storage">Entries stay in this browser and carry across both views. Print to keep a copy.</small></p>
-<div class="refs">{refs}</div>
-<footer><span>Kitchen hood · {escape(data['revision'])} · {i} / 4 · Equal-proportion sketches</span>
-<a class="screen" href="{kind}-en.pdf">Blank PDF</a>
-<a class="screen" href="{alt}-en.html#{alt[0]}-part-{i}">{alt.title()} · Part {i}</a>
-<a href="#{prefix}-part-{nxt}">{end}</a></footer></section>"""
-        )
-    return "".join(output) + f"</main><script>{JS}</script></body></html>"
+        f'<nav aria-label="Guide pages">{nav}</nav>'
+        f'<main>{"".join(sections_html)}</main>'
+        f"<script>{JS}</script></body></html>"
+    )

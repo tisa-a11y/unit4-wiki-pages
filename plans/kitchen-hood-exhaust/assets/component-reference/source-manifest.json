@@ -108,6 +108,66 @@
       "width_px": 502,
       "height_px": 396,
       "media_type": "image/jpeg"
+    },
+    {
+      "file": "spring-damper.jpg",
+      "sha256": "41f23de049dfb7c63d5661d579213cec0e37d825ca862c06474db11282800101",
+      "bytes": 16092,
+      "manufacturer": "Fantech",
+      "product_name": "RSK6 6-inch Spring Inline Backdraft Damper",
+      "caption_en": "6-inch spring flapper (goes in attic pipe).",
+      "alt_en": "6-inch round galvanized spring butterfly damper on a white background.",
+      "status": "r14_part_photo",
+      "unit4_site_photo": false,
+      "selected_product": true,
+      "width_px": 640,
+      "height_px": 507,
+      "media_type": "image/jpeg"
+    },
+    {
+      "file": "tall-cone-flashing.jpg",
+      "sha256": "7e9948f6509b709128b266e66d5654d1c0dc6805bb7ae689d38aee380fe4df73",
+      "bytes": 27161,
+      "manufacturer": "FAMCO",
+      "product_name": "TFP6 12-inch Tall-Cone Flat-Roof Flashing",
+      "caption_en": "12-inch tall flat-roof cone (flat base).",
+      "alt_en": "12-inch tall galvanized metal flat-roof cone flashing on a white background.",
+      "status": "r14_part_photo",
+      "unit4_site_photo": false,
+      "selected_product": true,
+      "width_px": 640,
+      "height_px": 640,
+      "media_type": "image/jpeg"
+    },
+    {
+      "file": "storm-collar.jpg",
+      "sha256": "d12c6934c02aec946fdb0b5db4da17b49cd04eb69bdd4b4566e1b3c90f0355b1",
+      "bytes": 25778,
+      "manufacturer": "Imperial Manufacturing Group",
+      "product_name": "6-inch Galvanized Storm Collar",
+      "caption_en": "6-inch metal storm ring (sits above cone).",
+      "alt_en": "6-inch galvanized metal storm collar ring with locking tab on a white background.",
+      "status": "r14_part_photo",
+      "unit4_site_photo": false,
+      "selected_product": true,
+      "width_px": 640,
+      "height_px": 640,
+      "media_type": "image/jpeg"
+    },
+    {
+      "file": "screened-rain-cap.jpg",
+      "sha256": "e71a4a1c532405984b3f4c8b913d839864f649e0fb6417088f2d3ebdacd84fa4",
+      "bytes": 34202,
+      "manufacturer": "FAMCO",
+      "product_name": "CTS6 6-inch Cone-Top Rain Cap with 1/4-inch Screen",
+      "caption_en": "6-inch rain cap with screen (top of pipe).",
+      "alt_en": "6-inch galvanized cone-top rain cap with wire bird screen on a white background.",
+      "status": "r14_part_photo",
+      "unit4_site_photo": false,
+      "selected_product": true,
+      "width_px": 640,
+      "height_px": 640,
+      "media_type": "image/jpeg"
     }
   ]
 }

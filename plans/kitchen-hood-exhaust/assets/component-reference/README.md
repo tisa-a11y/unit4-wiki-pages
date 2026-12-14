@@ -6,10 +6,14 @@ Keep these files separate from room reference photos and owner concepts. Use the
 
 | File | Suggested English caption | Manufacturer source |
 | --- | --- | --- |
-| [round-metal-duct-example.jpg](round-metal-duct-example.jpg) | EXAMPLE — Smooth round metal duct. The ribbed end is crimped smaller to fit into the next section. | [Imperial Manufacturing Group](https://www.imperialgroup.ca/product/galvanized-duct-pipe-fittings/round/pipe-elbows/round-pipe/) |
-| [pipe-flashing-example.jpg](pipe-flashing-example.jpg) | EXAMPLE — Pipe flashing. Its collar and flat flange form part of the weatherproofing around a pipe. | [FAMCO](https://www.famcomfg.com/product/pipe-flashing-flat-pitch-roof/) |
-| [roof-exhaust-cap-example.jpg](roof-exhaust-cap-example.jpg) | EXAMPLE — Roof exhaust cap. The curved cover shelters the screened outlet; this product also has a damper inside. | [FAMCO](https://www.famcomfg.com/product/goose-neck-exhaust-roof-vent-galvanized/) |
-| [duct-support-ring-example.jpg](duct-support-ring-example.jpg) | EXAMPLE — Duct support ring. The metal band closes around the duct and connects to a separate support. | [Lindab](https://www.lindab.com/Catalog/ventilation-systems/air-distribution/duct-suspension-and-support-systems/circular-suspensions/drsn/) |
+| [round-metal-duct-example.jpg](round-metal-duct-example.jpg) | 6″ round metal pipe sections (crimped end fits into next piece). | [Imperial Manufacturing Group](https://www.imperialgroup.ca/product/galvanized-duct-pipe-fittings/round/pipe-elbows/round-pipe/) |
+| [spring-damper.jpg](spring-damper.jpg) | 6″ round spring flapper (goes inside attic pipe, arrow pointing up). | [Fantech RSK6](https://www.fantech.net/) |
+| [tall-cone-flashing.jpg](tall-cone-flashing.jpg) | 12″ tall flat-roof metal cone flashing on a flat base. | [FAMCO TFP6](https://www.famcomfg.com/product/tall-cone-flat-roof-flashing-galvanized/) |
+| [storm-collar.jpg](storm-collar.jpg) | 6″ metal storm collar ring (clamps just above the tall cone). | [Imperial Manufacturing Group](https://www.imperialgroup.ca/) |
+| [screened-rain-cap.jpg](screened-rain-cap.jpg) | 6″ cone-top rain cap with built-in 1/4″ bird screen. | [FAMCO CTS6](https://www.famcomfg.com/product/cone-top-vent-cap-galvanized/) |
+| [pipe-flashing-example.jpg](pipe-flashing-example.jpg) | Historical reference — Pipe flashing example (unused in R14). | [FAMCO](https://www.famcomfg.com/product/pipe-flashing-flat-pitch-roof/) |
+| [roof-exhaust-cap-example.jpg](roof-exhaust-cap-example.jpg) | Historical reference — Gooseneck roof exhaust cap (unused in R14). | [FAMCO](https://www.famcomfg.com/product/goose-neck-exhaust-roof-vent-galvanized/) |
+| [duct-support-ring-example.jpg](duct-support-ring-example.jpg) | Historical reference — Duct support ring (unused in R14). | [Lindab](https://www.lindab.com/Catalog/ventilation-systems/air-distribution/duct-suspension-and-support-systems/circular-suspensions/drsn/) |
 
 ## Source and use notes
 
