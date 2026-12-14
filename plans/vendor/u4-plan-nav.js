@@ -1,5 +1,5 @@
 /* ============================================================================
-   Unit 4 Interactive Plans — Unified Top Bar, Sibling Switcher, Print Bridge
+   Unit 4 Interactive Plans — Plan Toolbar, Part Navigation, Print Bridge
    & Persistent Shell Iframe Bridge (All 7 Interactive Room Plans · EN | ES | RU)
    ============================================================================ */
 (function () {
@@ -118,9 +118,9 @@
       roomEn: "Kitchen",
       roomEs: "Cocina",
       roomRu: "Кухня",
-      shortEn: "Electrical (#1–#8)",
-      shortEs: "Eléctrico (#1–#8)",
-      shortRu: "Электрика (#1–#8)",
+      shortEn: "Kitchen electrical",
+      shortEs: "Electricidad de cocina",
+      shortRu: "Электрика кухни",
       labelEn: "Kitchen Electrical Walk-In Plan (Steps 1–5)",
       labelEs: "Guía Eléctrica Paso a Paso de Cocina (Pasos 1–5)",
       labelRu: "Пошаговый план электрики кухни (Шаги 1–5)",
@@ -814,21 +814,20 @@
     var isMobViewport = typeof window !== "undefined" && window.innerWidth <= 760;
     var fullBackTxt = ru ? ("Назад: " + (cur.roomRu || cur.roomEn)) : (es ? ("Volver a " + cur.roomEs) : ("Back to " + cur.roomEn));
     var backTxt = isMobViewport ? (ru ? (cur.roomRu || cur.roomEn) : (es ? cur.roomEs : cur.roomEn)) : fullBackTxt;
-    var sidebarLbl = ru ? "Меню" : (es ? "Menú" : (isMobViewport ? "Menu" : (state.railOpen && isEmbedded ? "Sidebar" : "Sidebar")));
+    var sidebarLbl = ru ? "Меню" : (es ? "Menú" : "Menu");
+    var planTitle = ru ? (cur.shortRu || cur.shortEn) : (es ? cur.shortEs : cur.shortEn);
     var sidebarAria = ru ? "Боковое меню навигации" : (es ? "Menú de navegación" : "Toggle navigation sidebar");
     var langAria = ru ? "Язык" : (es ? "Idioma" : "Language");
     var themeAria = state.theme === "dark"
       ? (ru ? "Включить светлую тему" : (es ? "Cambiar a modo claro" : "Switch to light mode"))
       : (ru ? "Включить тёмную тему" : (es ? "Cambiar a modo oscuro" : "Switch to dark mode"));
     var pdfAria = ru ? "Открыть статический PDF плана для печати" : (es ? "Abrir plano PDF estático para imprimir" : "Open printable static plan PDF");
-    var pdfBtnLbl = ru ? "Печать" : (es ? "Imprimir" : "Print");
     var staticPdfHref = getStaticPdfUrl(state.planId, state.lang);
     var refreshAria = ru ? "Обновить живые данные плана" : (es ? "Actualizar datos en vivo del plano" : "Refresh live plan data & measurements");
 
     host.innerHTML =
       '<div class="u4h-nav-left">' +
-        '<button type="button" id="u4hSidebarBtn" class="u4h-mini-btn u4h-sidebar-btn" aria-expanded="' + (state.railOpen ? "true" : "false") + '" title="' + esc(sidebarAria) + '" aria-label="' + esc(sidebarAria) + '">&#9776; <span>' + esc(sidebarLbl) + "</span></button>" +
-        '<a class="u4h-nav-link" id="u4hBackLink" href="' + esc(wikiBackUrl()) + '" aria-label="' + esc(fullBackTxt) + '">&larr; ' + esc(backTxt) + "</a>" +
+        '<a class="u4h-nav-link" id="u4hBackLink" href="' + esc(wikiBackUrl()) + '" aria-label="' + esc(fullBackTxt) + '"><span class="u4h-back-label">&larr; ' + esc(backTxt) + '</span><span class="u4h-plan-title">' + esc(planTitle) + '</span></a>' +
       "</div>" +
       '<div class="u4h-nav-right">' +
         '<button type="button" id="u4hRefreshBtn" class="u4h-mini-btn u4h-refresh-btn" title="' + esc(refreshAria) + '" aria-label="' + esc(refreshAria) + '"><span class="u4h-refresh-ic" aria-hidden="true">&#8635;</span></button>' +
@@ -839,8 +838,9 @@
           '<button type="button" class="u4-seg-opt' + (state.lang === "ru" ? " is-active" : "") + '" role="radio" data-lang="ru" aria-checked="' + (state.lang === "ru" ? "true" : "false") + '" tabindex="' + (state.lang === "ru" ? "0" : "-1") + '">RU</button>' +
         '</div>' +
         '<button type="button" id="u4hThemeBtn" class="u4h-mini-btn u4h-bin-switch" role="switch" aria-checked="' + (state.theme === "dark" ? "true" : "false") + '" aria-label="' + themeAria + '"><span class="u4-seg-thumb" aria-hidden="true"></span><span class="u4-seg-opt is-a"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></span><span class="u4-seg-opt is-b"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 9.9A5.4 5.4 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z"/></svg></span></button>' +
-        '<a id="u4hPdfBtn" class="u4h-mini-btn primary u4h-pdf-direct" href="' + esc(staticPdfHref) + '" target="_blank" rel="noopener" title="' + esc(pdfAria) + '" aria-label="' + esc(pdfAria) + '"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6V2.5h8V6M4 11.5H2.5v-4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v4H12"/><rect x="4" y="9.5" width="8" height="4" rx="0.5"/></svg><span>' + esc(pdfBtnLbl) + '</span></a>' +
-      "</div>";
+        '<a id="u4hPdfBtn" class="u4h-mini-btn primary u4h-pdf-direct" href="' + esc(staticPdfHref) + '" target="_blank" rel="noopener" title="' + esc(pdfAria) + '" aria-label="' + esc(pdfAria) + '"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6V2.5h8V6M4 11.5H2.5v-4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v4H12"/><rect x="4" y="9.5" width="8" height="4" rx="0.5"/></svg></a>' +
+      "</div>" +
+      '<button type="button" id="u4hSidebarBtn" class="u4h-mini-btn u4h-sidebar-btn" aria-expanded="' + (state.railOpen ? "true" : "false") + '" title="' + esc(sidebarAria) + '" aria-label="' + esc(sidebarAria) + '">&#9776; <span>' + esc(sidebarLbl) + '</span></button>';
 
     var sidebarBtn = document.getElementById("u4hSidebarBtn");
     if (sidebarBtn) {
@@ -1511,8 +1511,8 @@
   });
 
   /* ==========================================================================
-     Universal Top Tab Stepper (`← Prev` / `Next →` Arrows + Clickable Tab Chrome
-     + Direct Static Printable PDF Links) Across All 10 Interactive Plans
+     Shared Part Navigation (Previous / Current Part / Next)
+     The disclosure retains each plan's own buttons and handlers.
      ========================================================================== */
   var _enhancingTabs = false;
 
@@ -1540,7 +1540,7 @@
       for (var rr = 0; rr < rawRoots.length; rr++) {
         var cand = rawRoots[rr];
         if (!cand || cand.closest("#u4hTopbar, #blueprint-sheet-shell, #u4PrintRoot")) continue;
-        if (cand.offsetParent === null && cand.getClientRects().length === 0) continue;
+        if (cand.offsetParent === null && cand.getClientRects().length === 0 && !cand.closest(".u4h-part-picker")) continue;
         if (cand.querySelectorAll("button, [role='tab']").length >= 2) roots.push(cand);
       }
       if (roots.length > 1) {
@@ -1558,12 +1558,6 @@
         roots = [roots[roots.length - 1]];
       }
       var es = state.lang === "es", ru = state.lang === "ru";
-      var pdfPair = getStaticPdfPair(state.planId);
-      var primaryPdf = es ? pdfPair.es : pdfPair.en;
-      var secondaryPdf = es ? pdfPair.en : pdfPair.es;
-      var printWord = ru ? "Печать" : (es ? "Imprimir" : "Print");
-      var secondaryPdfLbl = es ? "EN" : "ES";
-
       for (var rIdx = 0; rIdx < roots.length; rIdx++) {
         var tl = roots[rIdx];
         if (!tl || tl.closest("#u4hTopbar, #blueprint-sheet-shell, #u4PrintRoot")) continue;
@@ -1587,17 +1581,12 @@
           shell.className = "u4h-tab-nav-shell u4h-pager no-print";
           shell.setAttribute("aria-label", ru ? "Навигация по вкладкам плана" : (es ? "Navegación de pestañas del plano" : "Interactive plan tab navigation"));
 
-          var metaRow = document.createElement("div");
-          metaRow.className = "u4h-tab-nav-meta";
-          var posSpan = document.createElement("span");
-          posSpan.className = "u4h-tab-pos-badge";
-          metaRow.appendChild(posSpan);
-
-          if (rIdx === 0) {
-            var pdfWrap = document.createElement("div");
-            pdfWrap.className = "u4h-inline-pdf-group";
-            metaRow.appendChild(pdfWrap);
-          }
+          var picker = document.createElement("details");
+          picker.className = "u4h-part-picker";
+          var summary = document.createElement("summary");
+          summary.className = "u4h-part-summary";
+          summary.innerHTML = '<span class="u4h-part-current"></span><span class="u4h-tab-pos-badge"></span><span class="u4h-part-chevron" aria-hidden="true">⌄</span>';
+          picker.appendChild(summary);
 
           var navRow = document.createElement("div");
           navRow.className = "u4h-tab-nav-row";
@@ -1614,41 +1603,35 @@
 
           tl.parentNode.insertBefore(shell, tl);
           navRow.appendChild(prevBtn);
-          navRow.appendChild(tl);
+          picker.appendChild(tl);
+          navRow.appendChild(picker);
           navRow.appendChild(nextBtn);
-          shell.appendChild(metaRow);
           shell.appendChild(navRow);
         }
 
         var posEl = shell.querySelector(".u4h-tab-pos-badge");
-        if (posEl) {
-          var stepWord = ru
-            ? ("Вкладка " + (actIdx + 1) + " из " + tabs.length)
-            : (es
-              ? ("Pestaña " + (actIdx + 1) + " de " + tabs.length)
-              : ("Tab " + (actIdx + 1) + " of " + tabs.length));
-          posEl.textContent = stepWord;
-        }
-
-        var pdfGrp = shell.querySelector(".u4h-inline-pdf-group");
-        if (pdfGrp) {
-          var primaryHref = primaryPdf || pdfPair.en || "";
-          pdfGrp.innerHTML =
-            (primaryHref ? '<a class="u4h-inline-pdf-btn is-primary" href="' + esc(primaryHref) + '" target="_blank" rel="noopener">&#128424; ' + esc(printWord) + "</a>" : "") +
-            (secondaryPdf ? '<a class="u4h-inline-pdf-btn" href="' + esc(secondaryPdf) + '" target="_blank" rel="noopener">' + esc(secondaryPdfLbl) + "</a>" : "");
-        }
+        var currentLabel = (tabs[actIdx].textContent || "").replace(/\s+/g, " ").trim();
+        var progress = (actIdx + 1) + " / " + tabs.length;
+        if (posEl && posEl.textContent !== progress) posEl.textContent = progress;
+        var currentEl = shell.querySelector(".u4h-part-current");
+        if (currentEl && currentEl.textContent !== currentLabel) currentEl.textContent = currentLabel;
+        var summaryEl = shell.querySelector(".u4h-part-summary");
+        if (summaryEl) summaryEl.setAttribute("aria-label", (ru ? "Выбрать часть" : (es ? "Elegir parte" : "Choose part")) + ": " + currentLabel + ", " + progress);
+        shell.setAttribute("aria-label", ru ? "Части плана" : (es ? "Partes del plano" : "Plan parts"));
 
         var pBtn = shell.querySelector(".u4h-tab-arrow.is-prev");
         var nBtn = shell.querySelector(".u4h-tab-arrow.is-next");
         if (pBtn) {
           pBtn.disabled = actIdx <= 0;
-          pBtn.setAttribute("aria-label", ru ? "Предыдущая вкладка" : (es ? "Pestaña anterior" : "Previous tab"));
-          pBtn.innerHTML = '&larr; <span class="u4h-arrow-txt">' + esc(ru ? "Назад" : (es ? "Anterior" : "Prev")) + "</span>";
+          pBtn.setAttribute("aria-label", ru ? "Предыдущая часть" : (es ? "Parte anterior" : "Previous part"));
+          var prevMarkup = '← <span class="u4h-arrow-txt">' + esc(ru ? "Назад" : (es ? "Anterior" : "Previous")) + "</span>";
+          if (pBtn.innerHTML !== prevMarkup) pBtn.innerHTML = prevMarkup;
         }
         if (nBtn) {
           nBtn.disabled = actIdx >= tabs.length - 1;
-          nBtn.setAttribute("aria-label", ru ? "Следующая вкладка" : (es ? "Siguiente pestaña" : "Next tab"));
-          nBtn.innerHTML = '<span class="u4h-arrow-txt">' + esc(ru ? "Далее" : (es ? "Siguiente" : "Next")) + "</span> &rarr;";
+          nBtn.setAttribute("aria-label", ru ? "Следующая часть" : (es ? "Siguiente parte" : "Next part"));
+          var nextMarkup = '<span class="u4h-arrow-txt">' + esc(ru ? "Далее" : (es ? "Siguiente" : "Next")) + "</span> →";
+          if (nBtn.innerHTML !== nextMarkup) nBtn.innerHTML = nextMarkup;
         }
       }
     } finally {
@@ -1662,8 +1645,11 @@
       ? shell.querySelector("[role='tablist']")
       : document.querySelector("#u4hBody [role='tablist'], #u4gBody [role='tablist']");
     if (!tl) return [];
+    // A closed disclosure hides the list without disabling its Previous/Next targets.
     return Array.prototype.slice.call(tl.querySelectorAll("button, [role='tab']")).filter(function (b) {
-      return !b.disabled && (b.offsetParent !== null || b.getClientRects().length > 0);
+      if (b.disabled || b.hidden || b.getAttribute("aria-hidden") === "true") return false;
+      var style = window.getComputedStyle(b);
+      return style.display !== "none" && style.visibility !== "hidden" && style.visibility !== "collapse";
     });
   }
 
@@ -1801,7 +1787,26 @@
 
   installSwipeStepNavigation();
 
+  var arrowSelectedTab = null;
+
   document.addEventListener("click", function (ev) {
+    var chosenTab = ev.target && ev.target.closest ? ev.target.closest(".u4h-part-picker [role='tab']") : null;
+    if (chosenTab) {
+      var pickerWasOpen = chosenTab.closest(".u4h-part-picker").open;
+      var keepPickerOpen = pickerWasOpen && chosenTab === arrowSelectedTab;
+      setTimeout(function () {
+        enhanceInteractiveTabBars();
+        var picker = document.querySelector(".u4h-part-picker");
+        if (!picker) return;
+        picker.open = keepPickerOpen;
+        if (keepPickerOpen) {
+          var activeTab = picker.querySelector("[role='tab'][aria-selected='true']");
+          if (activeTab) activeTab.focus();
+        } else if (pickerWasOpen) {
+          picker.querySelector("summary").focus();
+        }
+      }, 0);
+    }
     var arrow = ev.target && ev.target.closest ? ev.target.closest(".u4h-tab-arrow[data-u4-tab-dir]") : null;
     if (!arrow || arrow.disabled) return;
     var dir = arrow.getAttribute("data-u4-tab-dir") === "prev" ? -1 : 1;
@@ -1813,9 +1818,16 @@
   }, true);
 
   document.addEventListener("keydown", function (ev) {
+    var openPicker = ev.target && ev.target.closest ? ev.target.closest(".u4h-part-picker[open]") : null;
+    if (ev.key === "Escape" && openPicker) {
+      openPicker.open = false;
+      openPicker.querySelector("summary").focus();
+      ev.preventDefault();
+      return;
+    }
     if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
     var tabBtn = ev.target && ev.target.closest ? ev.target.closest(".u4h-tab-nav-shell [role='tablist'] button, .u4h-tab-nav-shell [role='tab']") : null;
-    if (!tabBtn) return;
+    if (!openPicker || !tabBtn) return;
     var tl = tabBtn.closest("[role='tablist']");
     if (!tl) return;
     var tabs = Array.prototype.slice.call(tl.querySelectorAll("button, [role='tab']"));
@@ -1825,11 +1837,9 @@
     var nextIdx = Math.max(0, Math.min(tabs.length - 1, curIdx + delta));
     if (nextIdx !== curIdx && tabs[nextIdx]) {
       ev.preventDefault();
-      tabs[nextIdx].click();
-      setTimeout(function () {
-        var newTabs = document.querySelectorAll(".u4h-tab-nav-shell [role='tablist'] button, .u4h-tab-nav-shell [role='tab']");
-        if (newTabs[nextIdx] && newTabs[nextIdx].focus) newTabs[nextIdx].focus();
-      }, 25);
+      arrowSelectedTab = tabs[nextIdx];
+      arrowSelectedTab.click();
+      arrowSelectedTab = null;
     }
   });
 

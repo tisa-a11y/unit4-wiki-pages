@@ -105,6 +105,12 @@ html[data-theme="dark"] .ke-hold { background: #3a1d1a; }
 .ke-table { border-collapse: collapse; width: 100%; font-size: 14px; }
 .ke-table th, .ke-table td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; color: var(--fg); }
 .ke-table thead th { color: var(--muted); font-weight: 600; }
+.ke-breaker-directory-card .breaker-directory table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.ke-breaker-directory-card th, .ke-breaker-directory-card td { padding: 4px 5px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.ke-breaker-directory-card .directory-group th { padding-top: 9px; background: var(--panel); }
+.ke-breaker-directory-card .is-highlight td:last-child { font-weight: 700; }
+.ke-breaker-directory-card .ke-directory-space { min-width: 44px; min-height: 44px; padding: 3px; justify-content: center; }
+.ke-breaker-directory-card .directory-note { margin: 8px 0 0; font-size: 13px; line-height: 1.35; }
 .ke-eq input { width: 74px; min-height: 44px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); font: 15px var(--mono); }
 .ke-more { border: 1px solid var(--line); border-radius: 8px; background: var(--panel); margin: 8px 0; }
 .ke-more > summary { min-height: 44px; display: flex; align-items: center; padding: 0 12px; cursor: pointer; font-weight: 600; color: var(--fg); }

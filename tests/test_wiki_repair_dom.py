@@ -43,11 +43,12 @@ class WikiRepairDOMTests(unittest.IsolatedAsyncioTestCase):
         for language in ('en', 'es'):
             await self.page.emulate_media(media='screen')
             await self.page.goto(self.base_url + '/plans/bathroom-tile/?standalone=1&lang=' + language)
-            await self.page.wait_for_selector('#u4hBody [role="tablist"] [data-step-idx]', timeout=10000)
+            await self.page.locator('.u4h-part-summary').wait_for(timeout=10000)
             self.assertEqual(5, await self.page.locator('#u4hBody [role="tablist"] [data-step-idx]').count())
             for step_idx in range(5):
                 with self.subTest(language=language, step_idx=step_idx):
                     errors.clear()
+                    await self.page.locator('.u4h-part-summary').click()
                     await self.page.locator(f'#u4hBody [role="tablist"] [data-step-idx="{step_idx}"]').click()
                     await self.page.wait_for_timeout(120)
                     self.assertEqual([], errors, 'Runtime errors in real tile plan')

@@ -12,7 +12,13 @@
     "titleRu": "Интерактивный план потайной двери-стеллажа Murphy · английский",
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
-    "groupRu": "Интерактивные планы"
+    "groupRu": "Интерактивные планы",
+    "menuTitleEn": "Murphy bookcase door",
+    "menuTitleEs": "Puerta librero Murphy",
+    "menuTitleRu": "Потайная дверь-книжный шкаф",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "Murphy-Bookcase-Door-Interactive_ES.html",
@@ -27,7 +33,13 @@
     "titleRu": "Интерактивный план потайной двери-стеллажа Murphy · испанский",
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
-    "groupRu": "Интерактивные планы"
+    "groupRu": "Интерактивные планы",
+    "menuTitleEn": "Murphy bookcase door",
+    "menuTitleEs": "Puerta librero Murphy",
+    "menuTitleRu": "Потайная дверь-книжный шкаф",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "Interactive-Murphy-Door_RU.html",
@@ -42,7 +54,13 @@
     "pin": true,
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
-    "groupRu": "Интерактивные планы"
+    "groupRu": "Интерактивные планы",
+    "menuTitleEn": "Murphy bookcase door",
+    "menuTitleEs": "Puerta librero Murphy",
+    "menuTitleRu": "Потайная дверь-книжный шкаф",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_EN.pdf",
@@ -59,7 +77,13 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Murphy bookcase door",
+    "menuTitleEs": "Puerta librero Murphy",
+    "menuTitleRu": "Потайная дверь-книжный шкаф",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "2026-11-30_U4_Laundry_Murphy-Bookcase-Door-Plan_RevR3_ES.pdf",
@@ -76,6 +100,12 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Murphy bookcase door",
+    "menuTitleEs": "Puerta librero Murphy",
+    "menuTitleRu": "Потайная дверь-книжный шкаф",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   }
 ]

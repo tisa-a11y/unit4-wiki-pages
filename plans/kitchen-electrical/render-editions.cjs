@@ -10,7 +10,7 @@ const data = JSON.parse(fs.readFileSync(path.join(root,'../../content/data/kitch
 const css = fs.readFileSync(path.join(root,'editions.css'),'utf8');
 const guidedCss = fs.readFileSync(path.join(root,'guided.css'),'utf8');
 function emit(product, lang, content, sheetCss=css){
-  const title = D.tx(lang, product==='builder'?'Kitchen electrical · Builder Plan':'Kitchen electrical · Guided Plan',product==='builder'?'Cocina · Plan de obra eléctrico':'Cocina · Plan guiado eléctrico');
+  const title = (lang==='en'?B.REVIEW_STATUS+' · ':'')+D.tx(lang, product==='builder'?'Kitchen electrical · Builder Plan':'Kitchen electrical · Guided Plan',product==='builder'?'Cocina · Plan de obra eléctrico':'Cocina · Plan guiado eléctrico');
   const other=lang==='es'?'en':'es';
   const nav='<a href="'+product+'-'+lang+'.pdf">PDF</a> · <a href="'+product+'-'+other+'.html">'+(other==='es'?'Español':'English')+'</a> · <a href="'+(product==='builder'?'diy':'builder')+'-'+lang+'.html">'+D.tx(lang,product==='builder'?'Guided Plan':'Builder Plan',product==='builder'?'Plan guiado':'Plan de obra')+'</a> · <a href="index.html?lang='+lang+'">'+D.tx(lang,'Interactive Plan','Plan interactivo')+'</a>';
   const vendorCss='<link rel="stylesheet" href="../vendor/u4-live-ai-widget.css"><link rel="stylesheet" href="../vendor/u4-pin-dragger.css">';

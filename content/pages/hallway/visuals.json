@@ -6,11 +6,18 @@
   "lead": 0,
   "items": [
     {
-      "img": "./wiki-docs/attic-hatch-r5/assets/John-original-landing-photo.jpg",
-      "href": "./wiki-docs/attic-hatch-r5/assets/John-original-landing-photo.jpg",
-      "en": "Site photo of the Door 4 landing hatch spot",
-      "es": "Foto de obra del lugar de la escotilla junto a Puerta 4",
-      "ru": "Фото с объекта: зона будущего чердачного люка у двери №4"
+      "img": "./documents/hallway/reference-photos/2026-12-04_Hallway-Looking-East_IMG_0791.jpeg",
+      "href": "./documents/hallway/reference-photos/2026-12-04_Hallway-Looking-East_IMG_0791.jpeg",
+      "en": "Interior hallway, looking east",
+      "es": "Pasillo interior, vista hacia el este",
+      "ru": "Внутренний коридор, вид на восток"
+    },
+    {
+      "img": "./documents/hallway/reference-photos/2026-12-04_Hallway-Looking-West_IMG_0790.jpeg",
+      "href": "./documents/hallway/reference-photos/2026-12-04_Hallway-Looking-West_IMG_0790.jpeg",
+      "en": "Interior hallway, looking west",
+      "es": "Pasillo interior, vista hacia el oeste",
+      "ru": "Внутренний коридор, вид на запад"
     }
   ],
   "ru": "Изображения",

@@ -14,7 +14,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Subpanel",
+    "menuTitleEs": "Subtablero",
+    "menuTitleRu": "Подщит",
+    "menuNoteEn": "Electrician only",
+    "menuNoteEs": "Solo electricista",
+    "menuNoteRu": "Только для электрика",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 1
   },
   {
     "title": "g-1-es.pdf",
@@ -31,7 +43,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Subpanel",
+    "menuTitleEs": "Subtablero",
+    "menuTitleRu": "Подщит",
+    "menuNoteEn": "Electrician only",
+    "menuNoteEs": "Solo electricista",
+    "menuNoteRu": "Только для электрика",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 1
   },
   {
     "title": "2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_EN.pdf",
@@ -46,7 +70,13 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Bedroom installation method",
+    "menuTitleEs": "Método de instalación del dormitorio",
+    "menuTitleRu": "Метод установки в спальне",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_ES.pdf",
@@ -61,7 +91,13 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Bedroom installation method",
+    "menuTitleEs": "Método de instalación del dormitorio",
+    "menuTitleRu": "Метод установки в спальне",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "k-1-en.pdf",
@@ -78,7 +114,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Subpanel",
+    "menuTitleEs": "Subtablero",
+    "menuTitleRu": "Подщит",
+    "menuNoteEn": "Electrician only",
+    "menuNoteEs": "Solo electricista",
+    "menuNoteRu": "Только для электрика",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 1
   },
   {
     "title": "k-1-es.pdf",
@@ -95,7 +143,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Subpanel",
+    "menuTitleEs": "Subtablero",
+    "menuTitleRu": "Подщит",
+    "menuNoteEn": "Electrician only",
+    "menuNoteEs": "Solo electricista",
+    "menuNoteRu": "Только для электрика",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 1
   },
   {
     "title": "e-4-en.pdf",
@@ -111,7 +171,13 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Room outlets & plaster access",
+    "menuTitleEs": "Contactos de habitación y acceso al yeso",
+    "menuTitleRu": "Розетки в комнате и проход через штукатурку",
+    "menuNoteEn": "Use Part 1 for breaker numbers",
+    "menuNoteEs": "Use la parte 1 para los números de interruptor",
+    "menuNoteRu": "Номера автоматов см. en la parte 1"
   },
   {
     "title": "e-4-es.pdf",
@@ -127,6 +193,12 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Room outlets & plaster access",
+    "menuTitleEs": "Contactos de habitación y acceso al yeso",
+    "menuTitleRu": "Розетки в комнате и проход через штукатурку",
+    "menuNoteEn": "Use Part 1 for breaker numbers",
+    "menuNoteEs": "Use la parte 1 para los números de interruptor",
+    "menuNoteRu": "Номера автоматов см. en la parte 1"
   }
 ]

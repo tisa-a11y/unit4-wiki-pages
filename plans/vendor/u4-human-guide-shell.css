@@ -2501,220 +2501,117 @@ html[data-theme="dark"] .u4h-wire-badge.is-white {
   min-height: 34px;
 }
 
+/* One readable current-part control, with the original part buttons inside its disclosure. */
 .u4h-tab-nav-shell {
-  background: var(--rail, #ecedea);
-  border: 1.5px solid var(--rule-strong, #c5ccc9);
-  border-radius: 8px;
-  padding: 8px 10px;
-  margin: 6px 0 12px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
-
-.u4h-tab-nav-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-}
-
-.u4h-tab-pos-badge {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--fg);
-  letter-spacing: 0.01em;
-}
-
-.u4h-inline-pdf-group {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.u4h-inline-pdf-lbl {
-  font-family: var(--body);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--fg);
-}
-
-.u4h-inline-pdf-btn,
-#u4hBody a.u4h-inline-pdf-btn,
-#u4gBody a.u4h-inline-pdf-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 32px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1.5px solid var(--accent);
-  background: var(--panel);
-  color: var(--accent) !important;
-  font-family: var(--body);
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: none !important;
-  cursor: pointer;
-  transition: background 120ms ease, color 120ms ease, transform 80ms ease;
-}
-
-.u4h-inline-pdf-btn:hover,
-#u4hBody a.u4h-inline-pdf-btn:hover,
-#u4gBody a.u4h-inline-pdf-btn:hover {
-  background: var(--accent-soft);
-  color: var(--accent) !important;
-}
-
-.u4h-inline-pdf-btn.is-primary,
-#u4hBody a.u4h-inline-pdf-btn.is-primary,
-#u4gBody a.u4h-inline-pdf-btn.is-primary {
-  background: var(--accent) !important;
-  color: var(--panel) !important;
-}
-
-.u4h-inline-pdf-btn.is-primary:hover,
-#u4hBody a.u4h-inline-pdf-btn.is-primary:hover,
-#u4gBody a.u4h-inline-pdf-btn.is-primary:hover {
-  background: var(--cobalt-hover, #17495e) !important;
-  color: var(--panel) !important;
-}
-
 .u4h-tab-nav-row {
   display: flex;
-  align-items: stretch;
-  gap: 7px;
+  align-items: flex-start;
+  gap: 8px;
   width: 100%;
-  max-width: 100%;
   min-width: 0;
 }
-
 .u4h-tab-arrow {
-  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  min-height: 40px;
+  flex: 0 0 auto;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 48px;
   padding: 0 12px;
-  border-radius: 7px;
-  border: 1.5px solid var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 8px;
   background: var(--panel);
-  color: var(--accent);
-  font-family: var(--body);
-  font-size: 13px;
-  font-weight: 700;
+  color: var(--fg);
+  font: 600 14px var(--body);
   cursor: pointer;
-  white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-  transition: background 120ms ease, color 120ms ease, opacity 120ms ease;
 }
-
 .u4h-tab-arrow.is-next:not(:disabled) {
   background: var(--accent);
-  color: var(--panel) !important;
+  color: var(--panel);
+  border-color: var(--accent);
 }
-
-.u4h-tab-arrow:hover:not(:disabled) {
-  background: var(--accent-soft);
-  color: var(--accent);
+.u4h-tab-arrow:hover:not(:disabled) { filter: brightness(0.94); }
+.u4h-tab-arrow:disabled { color: var(--muted); opacity: 0.45; cursor: default; }
+.u4h-part-picker {
+  flex: 1 1 0%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--fg);
+  overflow: hidden;
 }
-
-.u4h-tab-arrow.is-next:hover:not(:disabled) {
-  background: var(--cobalt-hover, #17495e);
-  color: var(--panel) !important;
+.u4h-part-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  cursor: pointer;
+  list-style: none;
 }
-
-.u4h-tab-arrow:disabled {
-  opacity: 0.38;
-  border-color: var(--line);
-  color: var(--muted);
-  background: var(--bg);
-  box-shadow: none;
-  cursor: not-allowed;
-}
-
-.u4h-enhanced-tablist {
-  flex: 1 1 0% !important;
-  width: 0 !important;
-  min-width: 0 !important;
+.u4h-part-summary::-webkit-details-marker { display: none; }
+.u4h-part-summary:hover { background: var(--accent-soft); }
+.u4h-part-current { font: 600 14px/1.35 var(--body); overflow-wrap: anywhere; }
+.u4h-tab-pos-badge { font: 500 12px var(--mono); color: var(--muted); white-space: nowrap; }
+.u4h-part-chevron { font-size: 18px; color: var(--accent); }
+.u4h-part-picker[open] .u4h-part-chevron { transform: rotate(180deg); }
+.u4h-part-picker > .u4h-enhanced-tablist {
+  width: 100% !important;
   max-width: 100% !important;
+  min-width: 0 !important;
   margin: 0 !important;
-  display: flex !important;
-  flex-wrap: wrap !important;
-  justify-content: flex-start !important;
-  gap: 6px !important;
-  align-items: stretch;
+  padding: 6px !important;
+  box-sizing: border-box;
+  border-top: 1px solid var(--line);
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px !important;
   overflow: visible !important;
 }
-
-.u4h-enhanced-tablist > .u4h-clickable-tab {
-  flex: 1 1 auto;
-  min-width: 0;
-  max-width: 100%;
-  min-height: 40px;
-  padding: 7px 10px !important;
-  border-radius: 7px !important;
-  border: 1.5px solid var(--rule-strong, #c5ccc9) !important;
-  border-bottom-width: 3px !important;
-  background: var(--panel) !important;
+.u4h-part-picker:not([open]) > .u4h-enhanced-tablist { display: none !important; }
+.u4h-part-picker .u4h-clickable-tab {
+  width: 100%;
+  min-height: 44px;
+  margin: 0 !important;
+  padding: 10px !important;
+  border: 1px solid transparent !important;
+  border-radius: 5px !important;
+  background: transparent !important;
   color: var(--fg) !important;
-  font-family: var(--body);
-  font-size: 12.6px !important;
-  font-weight: 700 !important;
+  font: 500 14px/1.4 var(--body) !important;
+  text-align: left;
   white-space: normal !important;
-  text-align: center;
-  line-height: 1.25 !important;
-  cursor: pointer !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-  transition: background 120ms ease, border-color 120ms ease, transform 80ms ease;
+  overflow-wrap: anywhere;
+  box-shadow: none !important;
+  cursor: pointer;
 }
-
-.u4h-enhanced-tablist > .u4h-clickable-tab:hover {
-  border-color: var(--accent) !important;
+.u4h-part-picker .u4h-clickable-tab:hover { background: var(--accent-soft) !important; }
+.u4h-part-picker .u4h-clickable-tab[aria-selected="true"] {
   background: var(--accent-soft) !important;
-  color: var(--accent) !important;
-}
-
-.u4h-enhanced-tablist > .u4h-clickable-tab.is-active,
-.u4h-enhanced-tablist > .u4h-clickable-tab.active,
-.u4h-enhanced-tablist > .u4h-clickable-tab[aria-selected="true"] {
-  background: var(--accent) !important;
   border-color: var(--accent) !important;
-  border-bottom-color: var(--cobalt-hover, #17495e) !important;
-  color: var(--panel) !important;
-  box-shadow: 0 2px 6px rgba(31, 95, 122, 0.25);
+  color: var(--accent) !important;
+  font-weight: 700 !important;
 }
-
-@media (max-width: 680px) {
-  .u4h-tab-nav-shell {
-    padding: 7px 8px;
-  }
-  .u4h-tab-nav-row {
-    gap: 5px;
-  }
-  .u4h-tab-arrow {
-    padding: 0 8px;
-    min-width: 34px;
-    min-height: 38px;
-    font-size: 13px;
-  }
-  .u4h-arrow-txt {
-    display: none;
-  }
-  .u4h-enhanced-tablist {
-    flex-wrap: wrap !important;
-    gap: 5px !important;
-  }
-  .u4h-enhanced-tablist > .u4h-clickable-tab {
-    flex: 1 1 calc(50% - 5px);
-    min-height: 36px;
-    padding: 5px 7px !important;
-    font-size: 11.8px !important;
-  }
+.u4h-part-summary:focus-visible,
+.u4h-tab-arrow:focus-visible,
+.u4h-part-picker .u4h-clickable-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+@media (max-width: 760px) {
+  .u4h-tab-nav-shell { margin-bottom: 12px; }
+  .u4h-tab-nav-row { gap: 6px; }
+  .u4h-tab-arrow { padding: 0 10px; }
+  .u4h-arrow-txt { display: none; }
+  .u4h-part-summary { padding: 8px; gap: 6px; }
+  .u4h-part-current { font-size: 13px; }
+  .u4h-part-picker > .u4h-enhanced-tablist { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ============================================================================
@@ -2943,98 +2840,6 @@ button#u4hRefreshBtn.u4h-btn:hover {
 }
 
 @media (max-width: 760px) {
-  .u4h-topbar {
-    position: relative !important;
-    top: auto !important;
-    padding: 4px 8px !important;
-    gap: 3px 5px !important;
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-  }
-  .u4h-topbar::before {
-    content: "";
-    order: 5;
-    flex: 1 0 100%;
-    height: 0;
-    margin-top: -3px;
-  }
-  .u4h-nav-left,
-  .u4h-nav-right {
-    display: contents !important;
-  }
-  #u4hBackLink {
-    order: 1;
-    margin-right: auto;
-    min-height: 36px !important;
-    padding: 4px 8px !important;
-    font-size: 11px !important;
-    max-width: 112px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  #u4hLangBtn {
-    order: 2;
-    height: 36px !important;
-    min-height: 36px !important;
-    padding: 0 !important;
-    border-width: 0 !important;
-    gap: 1px !important;
-    box-sizing: border-box !important;
-  }
-  #u4hLangBtn .u4-seg-opt {
-    height: 36px !important;
-    min-height: 36px !important;
-    padding: 0 6px !important;
-    font-size: 11px !important;
-    border-radius: 999px !important;
-    border: 1px solid var(--line) !important;
-  }
-  #u4hThemeBtn {
-    order: 3;
-    height: 36px !important;
-    min-height: 36px !important;
-    padding: 0 !important;
-    border-width: 0 !important;
-    gap: 1px !important;
-    box-sizing: border-box !important;
-  }
-  #u4hThemeBtn .u4-seg-opt {
-    height: 36px !important;
-    min-height: 36px !important;
-    padding: 0 6px !important;
-    border-radius: 999px !important;
-    border: 1px solid var(--line) !important;
-  }
-  #u4hSidebarBtn {
-    order: 4;
-    min-height: 36px !important;
-    padding: 4px 8px !important;
-    border-radius: 8px !important;
-    font-family: var(--body) !important;
-    font-size: 11.5px !important;
-    font-weight: 700 !important;
-  }
-  div.u4h-seg-switch,
-  .u4h-seg-switch[role="navigation"],
-  .u4h-plans-menu {
-    display: none !important;
-  }
-  #u4hRefreshBtn {
-    order: 6;
-    width: 36px !important;
-    height: 36px !important;
-    min-width: 36px !important;
-    min-height: 36px !important;
-    padding: 0 !important;
-  }
-  #u4hPdfBtn {
-    order: 9;
-    margin-left: auto;
-    padding: 4px 9px !important;
-    min-height: 36px !important;
-    font-size: 11px !important;
-  }
   .u4h-main,
   .u4g-main,
   .u4h-stage,
@@ -3127,47 +2932,10 @@ button#u4hRefreshBtn.u4h-btn:hover {
     padding: 6px 8px !important;
     margin: 5px 0 !important;
   }
-  .u4h-inline-pdf-lbl,
-  .u4h-inline-pdf-group,
-  .u4h-tab-nav-meta {
-    display: none !important;
-  }
   .u4-zoom-toolbar,
   .u4-zoom-bar {
     padding: 2px 6px !important;
     min-height: 28px !important;
-  }
-  .u4h-tab-nav-shell {
-    padding: 4px 5px !important;
-    margin: 2px 0 4px 0 !important;
-    gap: 3px !important;
-  }
-  .u4h-tab-nav-row {
-    align-items: center !important;
-  }
-  .u4h-tab-arrow {
-    align-self: center !important;
-    height: 36px !important;
-    min-height: 36px !important;
-    max-height: 38px !important;
-    min-width: 34px !important;
-    padding: 0 7px !important;
-  }
-  .u4h-enhanced-tablist {
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    scrollbar-width: none;
-    gap: 4px !important;
-  }
-  .u4h-enhanced-tablist::-webkit-scrollbar {
-    display: none;
-  }
-  .u4h-enhanced-tablist > .u4h-clickable-tab {
-    flex: 0 0 auto !important;
-    min-height: 34px !important;
-    padding: 4px 8px !important;
-    font-size: 11.5px !important;
-    white-space: nowrap !important;
   }
 }
 
@@ -3199,3 +2967,132 @@ button#u4hRefreshBtn.u4h-btn:hover {
 .u4-plan-facts .u4h-fact-stale { color: #a8281c; font-weight: 700; }
 html[data-theme="dark"] .u4-plan-facts [data-u4-unresolved="1"] { color: #f2b45c; }
 html[data-theme="dark"] .u4-plan-facts .u4h-fact-stale { color: #ff8a7a; }
+
+/* Plan navigation component. These selectors own the shared toolbar, including later-loaded plan CSS. */
+#u4hTopbar {
+  --u4-nav-surface: #e6edf0;
+  --u4-nav-line: #becdd4;
+  display: grid !important;
+  grid-template-columns: minmax(160px, 1fr) auto auto;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 8px 20px !important;
+  background: var(--u4-nav-surface) !important;
+  border-bottom: 1px solid var(--u4-nav-line);
+  box-shadow: none;
+}
+html[data-theme="dark"] #u4hTopbar {
+  --u4-nav-surface: #20333f;
+  --u4-nav-line: #405864;
+}
+#u4hTopbar::before { display: none; }
+#u4hTopbar .u4h-nav-left { display: block !important; min-width: 0; width: auto; }
+#u4hTopbar .u4h-nav-right {
+  display: flex !important;
+  flex-flow: row nowrap;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  min-width: 0;
+}
+#u4hTopbar #u4hBackLink {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  line-height: 1.15;
+  white-space: normal;
+  color: var(--fg);
+}
+.u4h-back-label { font: 500 11px/1.2 var(--body); color: var(--accent); }
+.u4h-plan-title { font: 600 17px/1.2 var(--body); }
+#u4hTopbar .u4h-mini-btn,
+#u4hTopbar #u4TopbarPinBtn.u4-pin-topbar-btn {
+  min-width: 44px !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  padding: 0 10px !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--u4-nav-line) !important;
+  background: var(--panel) !important;
+  color: var(--fg) !important;
+  font: 600 13px var(--body) !important;
+  justify-content: center;
+  box-sizing: border-box;
+}
+#u4hTopbar #u4hRefreshBtn,
+#u4hTopbar #u4hPdfBtn,
+#u4hTopbar #u4hThemeBtn { width: 44px !important; }
+#u4hTopbar #u4hPdfBtn svg { width: 18px; height: 18px; }
+#u4hTopbar #u4hLangBtn {
+  display: flex;
+  gap: 0;
+  min-width: 132px;
+  height: 44px;
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  border-radius: 6px;
+  background: var(--panel);
+}
+#u4hTopbar #u4hLangBtn .u4-seg-opt {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 5px;
+  font: 600 12px var(--body);
+}
+#u4hTopbar #u4hLangBtn .u4-seg-thumb,
+#u4hTopbar #u4hThemeBtn .u4-seg-thumb { display: none; }
+#u4hTopbar #u4hThemeBtn .u4-seg-opt {
+  min-width: 0;
+  padding: 0;
+  color: var(--fg);
+  background: transparent;
+}
+#u4hTopbar #u4hThemeBtn[aria-checked="true"] .is-b,
+#u4hTopbar #u4hThemeBtn[aria-checked="false"] .is-a { display: none; }
+#u4hTopbar #u4hThemeBtn svg { width: 18px; height: 18px; }
+#u4hTopbar #u4TopbarPinBtn .u4-pin-tb-lbl { display: none; }
+#u4hTopbar #u4TopbarPinBtn .u4-pin-tb-ico { font-size: 22px; }
+#u4hTopbar #u4TopbarPinBtn.is-armed {
+  background: var(--crimson-soft) !important;
+  color: var(--crimson) !important;
+  border-color: var(--crimson) !important;
+}
+#u4hTopbar .u4h-mini-btn:hover,
+#u4hTopbar #u4TopbarPinBtn:hover { border-color: var(--accent) !important; }
+#u4hTopbar #u4hSidebarBtn { order: 0; margin: 0; }
+@media (max-width: 1100px) {
+  #u4hTopbar {
+    position: relative !important;
+    top: auto !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "identity menu" "tools tools";
+    grid-template-rows: 44px 44px;
+    gap: 0 !important;
+    padding: 0 12px !important;
+    min-height: 88px;
+    border-bottom: 0;
+    box-shadow: inset 0 -1px var(--u4-nav-line);
+  }
+  #u4hTopbar .u4h-nav-left { grid-area: identity; }
+  #u4hTopbar #u4hSidebarBtn { grid-area: menu; }
+  #u4hTopbar .u4h-nav-right { grid-area: tools; justify-content: flex-start; }
+  #u4hTopbar #u4hPdfBtn { margin-left: auto; }
+  #u4hTopbar .u4h-plan-title { font-size: 16px; }
+}
+@media (max-width: 360px) {
+  #u4hTopbar { padding-inline: 4px !important; }
+  #u4hTopbar .u4h-nav-right { gap: 1px; }
+  #u4hTopbar #u4TopbarPinBtn { width: 44px !important; }
+}
+@media print { #u4hTopbar { display: none !important; } }

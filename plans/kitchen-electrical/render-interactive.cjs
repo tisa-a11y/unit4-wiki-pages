@@ -6,6 +6,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = __dirname;
+const G = require('./goes.js');
 
 const ENT = {'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'",'&nbsp;':' '};
 const decode = s => s.replace(/&(?:amp|lt|gt|quot|#39|nbsp);/g, m => ENT[m]);
@@ -54,7 +55,9 @@ function edition(file) {
   const out = {};
   for (const [id, body] of Object.entries(raw)) out[id] = parse(body);
   const panel = raw['g-go1-panel'] || '';
-  out.spaces = figureTexts(panel, '(?:lab-b|ctx)').slice(0, 20);
+  out.spaces = file==='diy-en.html'
+    ? G.BREAKER_DIRECTORY.filter(row=>row.circuit).flatMap(row=>row.circuit==='15–20'?Array(6).fill(row.serves):[decode(row.serves)])
+    : figureTexts(panel, '(?:lab-b|ctx)').slice(0, 20);
   return out;
 }
 
@@ -72,16 +75,16 @@ const manuals = index.manuals
   .map(m => ({brand: m.brand, model: String(m.model).replace(/\s*\(.*$/, ''), doc: String(m.doc_type).replace(/\s*\(.*$/, ''), file: m.filename}));
 
 /* The Dining Subpanel schedule (space, breaker, cable, exit, what it serves, part) as the Builder Plan prints it. */
-function panelTable(file) {
-  const html = fs.readFileSync(path.join(root, file), 'utf8');
+function panelTable(html, source) {
   for (const t of html.matchAll(/<table>([\s\S]*?)<\/table>/g)) {
     const rows = [...t[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(r => [...r[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map(c => text(c[1]).replace(/ Cu NM-B/g, '')));
     if (rows.length > 10 && /^(Space|Espacio)$/.test(rows[0][0])) return {head: rows[0], rows: rows.slice(1)};
   }
-  throw Error(file + ': panel schedule table not found');
+  throw Error(source + ': panel schedule table not found');
 }
-en.panel = panelTable('builder-en.html');
-es.panel = panelTable('builder-es.html');
+const seed = JSON.parse(fs.readFileSync(path.join(root, '../../content/data/kitchen-electrical-plan-data.json'), 'utf8'));
+en.panel = panelTable(G.panelSchedule(seed, 'en'), 'English breaker details');
+es.panel = panelTable(fs.readFileSync(path.join(root, 'builder-es.html'), 'utf8'), 'builder-es.html');
 
 const slot = {en, es, manuals};
 const entry = path.join(root, 'index.html'), base = fs.readFileSync(entry, 'utf8');

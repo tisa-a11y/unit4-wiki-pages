@@ -2,8 +2,7 @@
 
 Covers Tisa's 2026-12-09 directives ([RUL-20261209-01, -02, -03]):
   1. Remove Interactive Plans from the side panel (`nav#rail` on desktop & mobile `☰ Menu`, and standalone
-     `#u4hStandaloneRail` drawer), while keeping `#u4-home-plans-strip` on `#home`, room-page plan links, and
-     `<select id="jump">` intact.
+     `#u4hStandaloneRail` drawer), while keeping room-page plan links and `<select id="jump">` intact.
   2. Remove other-plans switchers (`.u4h-seg-switch` and `All Plans ▾` `#u4hAllPlansBtn`) from `.u4h-topbar`
      while keeping `(← <Room>, EN/ES/RU, ☀/☾, ↻, ⊕ Note / Pin, Print PDF, ☰ Menu)`.
   3. Move active hold banners (`#u4hHoldStrip`, `#u4gHoldStrip`), update banners (`#keUpdateLine`), datum
@@ -127,15 +126,8 @@ class SidebarAndMobilePlanDeclutterTests(unittest.IsolatedAsyncioTestCase):
                 self.assertGreaterEqual(reinjected["mainInteractiveCount"], 1)
 
             await page.goto(f"{self.base_url}/?lang=en#home")
-            await page.wait_for_selector("#u4-home-plans-strip", state="visible", timeout=10000)
-            home_strip = await page.evaluate(
-                """() => ({
-                    planCards: document.querySelectorAll('#u4-home-plans-strip a.u4-home-plan-chip').length,
-                    pdfBtns: document.querySelectorAll('#u4-home-plans-strip a.u4-home-plan-pdf[data-direct-pdf="1"]').length,
-                })"""
-            )
-            self.assertEqual(home_strip["planCards"], len(ALL_10_PLAN_SLUGS))
-            self.assertEqual(home_strip["pdfBtns"], len(ALL_10_PLAN_SLUGS))
+            await page.wait_for_selector("#u4-home-focus-week", state="visible", timeout=10000)
+            self.assertEqual(0, await page.locator("#u4-home-plans-strip").count())
 
             # Standalone plan drawer excludes Interactive Plans AND topbar excludes .u4h-seg-switch & #u4hAllPlansBtn
             await page.goto(f"{self.base_url}/plans/kitchen-electrical/?standalone=1&lang=en")
@@ -283,7 +275,7 @@ class SidebarAndMobilePlanDeclutterTests(unittest.IsolatedAsyncioTestCase):
             for slug in ("kitchen-hood-exhaust", "kitchen-electrical", "kitchen-floor-plan", "bathroom-tile", "attic-hatch", "murphy-door"):
                 with self.subTest(plan=slug):
                     await page.goto(f"{self.base_url}/plans/{slug}/?standalone=1&lang=en")
-                    await page.wait_for_selector(".u4h-tab-nav-shell [role='tablist'] .u4h-clickable-tab", state="visible", timeout=10000)
+                    await page.wait_for_selector(".u4h-part-summary", state="visible", timeout=10000)
                     await page.wait_for_timeout(160)
 
                     active0 = await page.evaluate(

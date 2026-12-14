@@ -13,7 +13,13 @@
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
     "groupRu": "Интерактивные планы",
-    "date": "2026-12-10"
+    "date": "2026-12-10",
+    "menuTitleEn": "Kitchen electrical",
+    "menuTitleEs": "Electricidad de cocina",
+    "menuTitleRu": "Электрика кухни",
+    "menuNoteEn": "Part 1 subpanel is electrician only",
+    "menuNoteEs": "El subtablero de la parte 1 es solo para electricistas",
+    "menuNoteRu": "Подщит в части 1 предназначен только для электрика"
   },
   {
     "title": "Interactive-Range-and-Hood-Wall-Plan_EN.html",
@@ -28,7 +34,13 @@
     "titleRu": "Интерактивный план стены плиты и вытяжки · английский",
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
-    "groupRu": "Интерактивные планы"
+    "groupRu": "Интерактивные планы",
+    "menuTitleEn": "Range & hood wall",
+    "menuTitleEs": "Pared de estufa y campana",
+    "menuTitleRu": "Стена плиты и вытяжки",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "Interactive-Range-and-Hood-Wall-Plan_ES.html",
@@ -43,7 +55,13 @@
     "titleRu": "Интерактивный план стены плиты и вытяжки · испанский",
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
-    "groupRu": "Интерактивные планы"
+    "groupRu": "Интерактивные планы",
+    "menuTitleEn": "Range & hood wall",
+    "menuTitleEs": "Pared de estufa y campana",
+    "menuTitleRu": "Стена плиты и вытяжки",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "Interactive-Range-Hood-Wall_RU.html",
@@ -58,7 +76,13 @@
     "pin": true,
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
-    "groupRu": "Интерактивные планы"
+    "groupRu": "Интерактивные планы",
+    "menuTitleEn": "Range & hood wall",
+    "menuTitleEs": "Pared de estufa y campana",
+    "menuTitleRu": "Стена плиты и вытяжки",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "id": "interactive-kitchen-hood-exhaust",
@@ -73,7 +97,13 @@
     "pin": true,
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
-    "groupRu": "Интерактивные планы"
+    "groupRu": "Интерактивные планы",
+    "menuTitleEn": "Hood exhaust & roof exit",
+    "menuTitleEs": "Ducto de campana y salida al techo",
+    "menuTitleRu": "Вытяжной канал и выход на крышу",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "Interactive-Full-Kitchen-Floor-Plan_EN.html",
@@ -88,7 +118,13 @@
     "titleRu": "Интерактивный план всей кухни и спецификация шкафов · английский",
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
-    "groupRu": "Интерактивные планы"
+    "groupRu": "Интерактивные планы",
+    "menuTitleEn": "Kitchen layout & cabinets",
+    "menuTitleEs": "Distribución y gabinetes de cocina",
+    "menuTitleRu": "Планировка кухни и шкафы",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "Interactive-Full-Kitchen-Floor-Plan_ES.html",
@@ -103,7 +139,13 @@
     "titleRu": "Интерактивный план всей кухни и спецификация шкафов · испанский",
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
-    "groupRu": "Интерактивные планы"
+    "groupRu": "Интерактивные планы",
+    "menuTitleEn": "Kitchen layout & cabinets",
+    "menuTitleEs": "Distribución y gabinetes de cocina",
+    "menuTitleRu": "Планировка кухни и шкафы",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "Interactive-Full-Kitchen-Floor-Plan_RU.html",
@@ -118,7 +160,13 @@
     "pin": true,
     "groupEn": "Interactive Plans",
     "groupEs": "Planos interactivos",
-    "groupRu": "Интерактивные планы"
+    "groupRu": "Интерактивные планы",
+    "menuTitleEn": "Kitchen layout & cabinets",
+    "menuTitleEs": "Distribución y gabinetes de cocina",
+    "menuTitleRu": "Планировка кухни и шкафы",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "diy-en.pdf",
@@ -135,7 +183,18 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Kitchen electrical",
+    "menuTitleEs": "Electricidad de cocina",
+    "menuTitleRu": "Электрика кухни",
+    "menuNoteEn": "Part 1 subpanel is electrician only",
+    "menuNoteEs": "El subtablero de la parte 1 es solo para electricistas",
+    "menuNoteRu": "Подщит в части 1 предназначен только для электрика",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "full"
   },
   {
     "title": "diy-es.pdf",
@@ -152,7 +211,18 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Kitchen electrical",
+    "menuTitleEs": "Electricidad de cocina",
+    "menuTitleRu": "Электрика кухни",
+    "menuNoteEn": "Part 1 subpanel is electrician only",
+    "menuNoteEs": "El subtablero de la parte 1 es solo para electricistas",
+    "menuNoteRu": "Подщит в части 1 предназначен только для электрика",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "full"
   },
   {
     "title": "g-0-en.pdf",
@@ -169,7 +239,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Before you start",
+    "menuTitleEs": "Antes de empezar",
+    "menuTitleRu": "Перед началом",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 0
   },
   {
     "title": "g-0-es.pdf",
@@ -186,7 +268,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Before you start",
+    "menuTitleEs": "Antes de empezar",
+    "menuTitleRu": "Перед началом",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 0
   },
   {
     "title": "g-1-en.pdf",
@@ -203,7 +297,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Subpanel",
+    "menuTitleEs": "Subtablero",
+    "menuTitleRu": "Подщит",
+    "menuNoteEn": "Electrician only",
+    "menuNoteEs": "Solo electricista",
+    "menuNoteRu": "Только для электрика",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 1
   },
   {
     "title": "g-1-es.pdf",
@@ -220,7 +326,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Subpanel",
+    "menuTitleEs": "Subtablero",
+    "menuTitleRu": "Подщит",
+    "menuNoteEn": "Electrician only",
+    "menuNoteEs": "Solo electricista",
+    "menuNoteRu": "Только для электрика",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 1
   },
   {
     "title": "g-2-en.pdf",
@@ -237,7 +355,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Fridge wall",
+    "menuTitleEs": "Pared del refrigerador",
+    "menuTitleRu": "Стена холодильника",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 2
   },
   {
     "title": "g-2-es.pdf",
@@ -254,7 +384,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Fridge wall",
+    "menuTitleEs": "Pared del refrigerador",
+    "menuTitleRu": "Стена холодильника",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 2
   },
   {
     "title": "g-3-en.pdf",
@@ -271,7 +413,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Sink wall",
+    "menuTitleEs": "Pared del fregadero",
+    "menuTitleRu": "Стена мойки",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 3
   },
   {
     "title": "g-3-es.pdf",
@@ -288,7 +442,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Sink wall",
+    "menuTitleEs": "Pared del fregadero",
+    "menuTitleRu": "Стена мойки",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 3
   },
   {
     "title": "g-4-en.pdf",
@@ -305,7 +471,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Range wall",
+    "menuTitleEs": "Pared de la estufa",
+    "menuTitleRu": "Стена плиты",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 4
   },
   {
     "title": "g-4-es.pdf",
@@ -322,7 +500,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Range wall",
+    "menuTitleEs": "Pared de la estufa",
+    "menuTitleRu": "Стена плиты",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 4
   },
   {
     "title": "g-5-en.pdf",
@@ -339,7 +529,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Kitchen lights",
+    "menuTitleEs": "Luces de cocina",
+    "menuTitleRu": "Освещение кухни",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 5
   },
   {
     "title": "g-5-es.pdf",
@@ -356,7 +558,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Kitchen lights",
+    "menuTitleEs": "Luces de cocina",
+    "menuTitleRu": "Освещение кухни",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 5
   },
   {
     "title": "g-6-en.pdf",
@@ -373,7 +587,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Before closing walls",
+    "menuTitleEs": "Antes de cerrar los muros",
+    "menuTitleRu": "Перед закрытием стен",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 6
   },
   {
     "title": "g-6-es.pdf",
@@ -390,7 +616,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Before closing walls",
+    "menuTitleEs": "Antes de cerrar los muros",
+    "menuTitleRu": "Перед закрытием стен",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 6
   },
   {
     "title": "g-7-en.pdf",
@@ -407,7 +645,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Outlets, switches & lights",
+    "menuTitleEs": "Contactos, apagadores y luces",
+    "menuTitleRu": "Розетки, выключатели и свет",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 7
   },
   {
     "title": "g-7-es.pdf",
@@ -424,7 +674,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Outlets, switches & lights",
+    "menuTitleEs": "Contactos, apagadores y luces",
+    "menuTitleRu": "Розетки, выключатели и свет",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 7
   },
   {
     "title": "g-8-en.pdf",
@@ -441,7 +703,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Decisions & appliance manuals",
+    "menuTitleEs": "Decisiones y manuales de electrodomésticos",
+    "menuTitleRu": "Решения и инструкции к приборам",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 8
   },
   {
     "title": "g-8-es.pdf",
@@ -458,7 +732,19 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Decisions & appliance manuals",
+    "menuTitleEs": "Decisiones y manuales de electrodomésticos",
+    "menuTitleRu": "Решения и инструкции к приборам",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-guided",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 8
   },
   {
     "title": "2026-12-10_U4_Drilling-Corner-Studs-Romex-Manual_EN.pdf",
@@ -475,7 +761,13 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Drilling corner studs",
+    "menuTitleEs": "Perforación de montantes de esquina",
+    "menuTitleRu": "Сверление угловых стоек",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "2026-12-10_U4_Drilling-Corner-Studs-Romex-Manual_ES.pdf",
@@ -492,7 +784,13 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Drilling corner studs",
+    "menuTitleEs": "Perforación de montantes de esquina",
+    "menuTitleRu": "Сверление угловых стоек",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "guided-en.pdf",
@@ -526,7 +824,13 @@
     "pin": true,
     "groupEn": "Guided Plans",
     "groupEs": "Planos guiados",
-    "groupRu": "Пошаговые планы"
+    "groupRu": "Пошаговые планы",
+    "menuTitleEn": "Hood exhaust & roof exit",
+    "menuTitleEs": "Ducto de campana y salida al techo",
+    "menuTitleRu": "Вытяжной канал и выход на крышу",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "builder-en.pdf",
@@ -543,7 +847,18 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Kitchen electrical",
+    "menuTitleEs": "Electricidad de cocina",
+    "menuTitleRu": "Электрика кухни",
+    "menuNoteEn": "Part 1 subpanel is electrician only",
+    "menuNoteEs": "El subtablero de la parte 1 es solo para electricistas",
+    "menuNoteRu": "Подщит в части 1 предназначен только для электрика",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "full"
   },
   {
     "title": "builder-es.pdf",
@@ -560,7 +875,18 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Kitchen electrical",
+    "menuTitleEs": "Electricidad de cocina",
+    "menuTitleRu": "Электрика кухни",
+    "menuNoteEn": "Part 1 subpanel is electrician only",
+    "menuNoteEs": "El subtablero de la parte 1 es solo para electricistas",
+    "menuNoteRu": "Подщит в части 1 предназначен только для электрика",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "full"
   },
   {
     "title": "k-0-en.pdf",
@@ -577,7 +903,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Before you start",
+    "menuTitleEs": "Antes de empezar",
+    "menuTitleRu": "Перед началом",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 0
   },
   {
     "title": "k-0-es.pdf",
@@ -594,7 +932,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Before you start",
+    "menuTitleEs": "Antes de empezar",
+    "menuTitleRu": "Перед началом",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 0
   },
   {
     "title": "k-1-en.pdf",
@@ -611,7 +961,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Subpanel",
+    "menuTitleEs": "Subtablero",
+    "menuTitleRu": "Подщит",
+    "menuNoteEn": "Electrician only",
+    "menuNoteEs": "Solo electricista",
+    "menuNoteRu": "Только для электрика",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 1
   },
   {
     "title": "k-1-es.pdf",
@@ -628,7 +990,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Subpanel",
+    "menuTitleEs": "Subtablero",
+    "menuTitleRu": "Подщит",
+    "menuNoteEn": "Electrician only",
+    "menuNoteEs": "Solo electricista",
+    "menuNoteRu": "Только для электрика",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 1
   },
   {
     "title": "k-2-en.pdf",
@@ -645,7 +1019,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Fridge wall",
+    "menuTitleEs": "Pared del refrigerador",
+    "menuTitleRu": "Стена холодильника",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 2
   },
   {
     "title": "k-2-es.pdf",
@@ -662,7 +1048,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Fridge wall",
+    "menuTitleEs": "Pared del refrigerador",
+    "menuTitleRu": "Стена холодильника",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 2
   },
   {
     "title": "k-3-en.pdf",
@@ -679,7 +1077,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Sink wall",
+    "menuTitleEs": "Pared del fregadero",
+    "menuTitleRu": "Стена мойки",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 3
   },
   {
     "title": "k-3-es.pdf",
@@ -696,7 +1106,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Sink wall",
+    "menuTitleEs": "Pared del fregadero",
+    "menuTitleRu": "Стена мойки",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 3
   },
   {
     "title": "k-4-en.pdf",
@@ -713,7 +1135,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Range wall",
+    "menuTitleEs": "Pared de la estufa",
+    "menuTitleRu": "Стена плиты",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 4
   },
   {
     "title": "k-4-es.pdf",
@@ -730,7 +1164,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Range wall",
+    "menuTitleEs": "Pared de la estufa",
+    "menuTitleRu": "Стена плиты",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 4
   },
   {
     "title": "k-5-en.pdf",
@@ -747,7 +1193,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Kitchen lights",
+    "menuTitleEs": "Luces de cocina",
+    "menuTitleRu": "Освещение кухни",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 5
   },
   {
     "title": "k-5-es.pdf",
@@ -764,7 +1222,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Kitchen lights",
+    "menuTitleEs": "Luces de cocina",
+    "menuTitleRu": "Освещение кухни",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 5
   },
   {
     "title": "k-6-en.pdf",
@@ -781,7 +1251,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Before closing walls",
+    "menuTitleEs": "Antes de cerrar los muros",
+    "menuTitleRu": "Перед закрытием стен",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 6
   },
   {
     "title": "k-6-es.pdf",
@@ -798,7 +1280,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Before closing walls",
+    "menuTitleEs": "Antes de cerrar los muros",
+    "menuTitleRu": "Перед закрытием стен",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 6
   },
   {
     "title": "k-7-en.pdf",
@@ -815,7 +1309,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Outlets, switches & lights",
+    "menuTitleEs": "Contactos, apagadores y luces",
+    "menuTitleRu": "Розетки, выключатели и свет",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 7
   },
   {
     "title": "k-7-es.pdf",
@@ -832,7 +1338,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Outlets, switches & lights",
+    "menuTitleEs": "Contactos, apagadores y luces",
+    "menuTitleRu": "Розетки, выключатели и свет",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 7
   },
   {
     "title": "k-8-en.pdf",
@@ -849,7 +1367,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Decisions & appliance manuals",
+    "menuTitleEs": "Decisiones y manuales de electrodomésticos",
+    "menuTitleRu": "Решения и инструкции к приборам",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 8
   },
   {
     "title": "k-8-es.pdf",
@@ -866,7 +1396,19 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Decisions & appliance manuals",
+    "menuTitleEs": "Decisiones y manuales de electrodomésticos",
+    "menuTitleRu": "Решения и инструкции к приборам",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": "",
+    "familyId": "kitchen-electrical-builder",
+    "familyTitleEn": "Kitchen electrical",
+    "familyTitleEs": "Electricidad de cocina",
+    "familyTitleRu": "Электрика кухни",
+    "familyRole": "part",
+    "partNumber": 8
   },
   {
     "title": "builder-en.pdf",
@@ -900,7 +1442,13 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Hood exhaust & roof exit",
+    "menuTitleEs": "Ducto de campana y salida al techo",
+    "menuTitleRu": "Вытяжной канал и выход на крышу",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "2026-11-30_U4_Kitchen_Floor-and-Cabinet-Plan_RevR4_EN.pdf",
@@ -917,7 +1465,13 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Kitchen layout & cabinets",
+    "menuTitleEs": "Distribución y gabinetes de cocina",
+    "menuTitleRu": "Планировка кухни и шкафы",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "2026-11-30_U4_Kitchen_Floor-and-Cabinet-Plan_RevR4_ES.pdf",
@@ -934,7 +1488,13 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Kitchen layout & cabinets",
+    "menuTitleEs": "Distribución y gabinetes de cocina",
+    "menuTitleRu": "Планировка кухни и шкафы",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_EN.pdf",
@@ -951,7 +1511,13 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Range & hood wall",
+    "menuTitleEs": "Pared de estufa y campana",
+    "menuTitleRu": "Стена плиты и вытяжки",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "2026-11-30_U4_Kitchen_West-Range-Hood-Plan_RevR4_ES.pdf",
@@ -968,7 +1534,13 @@
     "pin": true,
     "groupEn": "Builder Plans",
     "groupEs": "Planos de obra",
-    "groupRu": "Рабочие планы"
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Range & hood wall",
+    "menuTitleEs": "Pared de estufa y campana",
+    "menuTitleRu": "Стена плиты и вытяжки",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "Zephyr-Savona-ZSA-E30AS-Installation-Manual.pdf",
@@ -982,7 +1554,13 @@
     "titleRu": "Руководство по установке вытяжки Zephyr",
     "groupEn": "Reference",
     "groupEs": "Documentos de referencia",
-    "groupRu": "Справочные материалы"
+    "groupRu": "Справочные материалы",
+    "menuTitleEn": "Zephyr installation manual",
+    "menuTitleEs": "Manual de instalación Zephyr",
+    "menuTitleRu": "Руководство по установке Zephyr",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   },
   {
     "title": "Zephyr-Savona-ZSA-E30AS-Spec-Sheet.pdf",
@@ -996,6 +1574,12 @@
     "titleRu": "Паспортные характеристики вытяжки Zephyr",
     "groupEn": "Reference",
     "groupEs": "Documentos de referencia",
-    "groupRu": "Справочные материалы"
+    "groupRu": "Справочные материалы",
+    "menuTitleEn": "Zephyr specification sheet",
+    "menuTitleEs": "Ficha técnica Zephyr",
+    "menuTitleRu": "Технические характеристики Zephyr",
+    "menuNoteEn": "",
+    "menuNoteEs": "",
+    "menuNoteRu": ""
   }
 ]

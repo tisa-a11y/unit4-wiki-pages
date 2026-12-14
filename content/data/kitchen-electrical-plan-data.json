@@ -1153,12 +1153,12 @@
       "bore_band_aff": "24 to 34 in above the finished floor, in its own holes behind the base cabinets; start 34 in (24-3/4 to 34-3/4 in off the bare subfloor). At least 2 in from the 30 in row holes; out of the strip behind the panel (53 in and up).",
       "waypoints_in": [
         [
-          147.0,
-          213.75
+          147,
+          206.75
         ],
         [
           143.5,
-          213.75
+          205.75
         ],
         [
           143.5,
@@ -1170,16 +1170,16 @@
         ]
       ],
       "hold_active": true,
-      "en": "East wall below the protected area; check the bore height in the open wall. E1 and E2 are each a GFCI outlet on LINE only; pigtails carry power on.",
+      "en": "Circuit 1 exits lower north (right, facing the panel from Dining) in its own listed NM connector. Drop north of the no-screw strip, cross south below the panel to E1 at the 34 in home-run row and rise into the box. The separate E1-to-E2 leg follows box height (44 in suggested). Field-confirm knockout and stud-hole fit. E1 and E2 are individual GFCIs on LINE only.",
       "es": "Muro este debajo de la zona protegida; revisa la altura de perforación. E1 y E2 son cada uno un contacto GFCI solo en LINE; puentes llevan la energía.",
       "waypoints": [
         [
-          147.0,
-          213.75
+          147,
+          206.75
         ],
         [
           143.5,
-          213.75
+          205.75
         ],
         [
           143.5,
@@ -1657,12 +1657,12 @@
       "bore_band_aff": "24 to 34 in above the finished floor, in its own holes behind the base cabinets; start 34 in (24-3/4 to 34-3/4 in off the bare subfloor). At least 2 in from the 30 in row holes; out of the strip behind the panel (53 in and up).",
       "waypoints_in": [
         [
-          147.0,
-          213.75
+          147,
+          206.75
         ],
         [
           143.5,
-          213.75
+          205.75
         ],
         [
           143.5,
@@ -1674,16 +1674,16 @@
         ]
       ],
       "hold_active": true,
-      "en": "East wall below the protected area; check the bore height in the open wall. E1 and E2 are each a GFCI outlet on LINE only; pigtails carry power on.",
+      "en": "Circuit 1 exits lower north (right, facing the panel from Dining) in its own listed NM connector. Drop north of the no-screw strip, cross south below the panel to E1 at the 34 in home-run row and rise into the box. The separate E1-to-E2 leg follows box height (44 in suggested). Field-confirm knockout and stud-hole fit. E1 and E2 are individual GFCIs on LINE only.",
       "es": "Muro este debajo de la zona protegida; revisa la altura de perforación. E1 y E2 son cada uno un contacto GFCI solo en LINE; puentes llevan la energía.",
       "waypoints": [
         [
-          147.0,
-          213.75
+          147,
+          206.75
         ],
         [
           143.5,
-          213.75
+          205.75
         ],
         [
           143.5,
