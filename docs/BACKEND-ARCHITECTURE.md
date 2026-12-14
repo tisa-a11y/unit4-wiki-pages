@@ -468,19 +468,25 @@ Every room plan set follows **three distinct plan types** from one shared set of
 - **Replaced plan pages:** `plans/dining-subpanel/index.html` and `plans/whole-unit-electrical/index.html` display a top red `#r14-replaced-notice` (`role="alert"`) in EN/ES/RU pointing to Kitchen Electrical R14 Part 1 (`g-1-{en,es}.pdf` Guided / `k-1-{en,es}.pdf` Builder), hide the retired Dec 7 hold bar, and route header Print PDF (`STATIC_PDF_MAP`) to `plans/kitchen-electrical/packets/g-1-{en,es}.pdf` (PR #39). Removal of the legacy inline R9 `"⬇ Panel Schedule PDF"` button inside `plans/dining-subpanel/whole-unit-elec-guide.js` and `plans/whole-unit-electrical/whole-unit-elec-guide.js` (still present on `origin/main` `c7bb210`) is staged on open PR #42 (`root/whole-unit-electrical-r13`).
 
 
-### 7.4 Publishing Pipeline & Known Non-Blocking Test Failures on `main` (`2026-12-09`)
+### 7.4 Publishing Pipeline & Known Non-Blocking Test Failures on `main` (Updated `2026-12-14`, `unit4-6uy`, `[RUL-20261214-03]`)
 
-1. **Branch & hook setup:** Create a branch from `origin/main` and enable the repository hook (`git config core.hooksPath .githooks`). Run `python3 tools/fast_preflight.py` (`<2s`) before pushing.
-2. **Pre-push gate (`.githooks/pre-push` -> `tools/pre_push_gate.py`, 9 fail-closed gates; `--no-verify` forbidden):**
-   - Gate 1: Deterministic `index.html` build parity (`tools/build.py --check`).
-   - Gate 2: JavaScript syntax check (`node --check` on all non-`.min.js` files in `plans/**/*.js`).
-   - Gate 3: Canonical SMB room seed validation (`work-control/unit4_pipeline.py validate-seeds`).
-   - Gate 4: Interactive plan completeness gate (`check_interactive_plan_completeness.py`).
-   - Gate 5: Zero-price public airlock gate (`content/data/*.json` + SMB `UNIT4-PHYSICAL-INVENTORY-LEDGER.json`).
-   - Gate 6: Printable playbook 1-wall-per-page & owner-lock gate (`check_printable_playbooks()`).
-   - Gate 7: Offline + SMB feature health & zero-leak contracts (`tests/test_unit4_feature_health.py`, `tests/test_fast_preflight.py`).
-   - Gate 8: Editorial heuristics, repair DOM & interactive plan readability suite (`test_usability_editorial.py`, `test_editorial_dom.py`, `test_interactive_plan_readability.py`, `test_wiki_repair_dom.py`).
-   - Gate 9: Full 13-gate browser usability, dark contrast, SVG collision & golden visual baselines suite (`tools/usability_gate.py`).
+1. **Branch & hook setup:** Create a branch from `origin/main` and enable the repository hook (`git config core.hooksPath .githooks`). Run `python3 tools/fast_preflight.py` (`<12s`) before pushing.
+2. **Pre-push gate (`.githooks/pre-push` -> `tools/pre_push_gate.py`, 3-tier fail-closed impact scaling + exact-tree pass receipt; `--no-verify` forbidden):**
+   - **Changed-file impact classification (`collect_changed_files_against_base()` + `classify_push_impact()`):** Inspects the union of `origin/main...HEAD`, unstaged/staged diffs against `HEAD`, and untracked non-ignored files, scaling gate runtime by impact while failing closed to **Tier 3** on any unknown path, core/shared code (`src/`, `plans/vendor/`, `tools/`, `.githooks/`, `tests/`, `content/packets.json`, `wiki-images/**`), unresolved `origin/main`, empty diff, or explicit `--full-gates` / `UNIT4_PRE_PUSH_FULL=1`:
+     - **Tier 1 (`<5s` Copy / Markdown / Docs / Metadata Fast Path):** Triggered when every changed file is page copy/metadata (`content/pages/<slug>/{en,es,ru}.md` or `checklist/key-facts/visuals/documents/page.json`), rebuilt `index.html`, `CHANGELOG.md`, `README.md`, `docs/**`, `04 Reviews/**`, `documents/manuals/*.{md,json}`, `content/data/unit4-oem-manuals-index.json`, or `wiki-assets/unit4-backend-knowledge.json`. Runs Gate 0 (`tools/fast_preflight.py`), Gate 1 (`build.py --check`), Gate 3 (`validate-seeds`), Gate 5 (Zero-Price Public Airlock), Gate 7 (`test_unit4_feature_health.py`, `test_fast_preflight.py`), and fast Gate 8 non-browser DOM checks (`test_usability_editorial.py`, `test_editorial_dom.py`); skips JS syntax, interactive plan completeness loop, printable playbooks, and 13-page Playwright `usability_gate.py`.
+     - **Tier 2 (`~15s` Scoped Plan / Room Seed Path):** Triggered when changes combine Tier 1 paths with scoped `plans/<slug>/**` (matching `usability_gate.py --only-pages` plan slugs) and/or mapped `content/data/<seed>.json` files. Runs Gates 0, 1, conditional 2 (JS syntax when `.js` changed), 3, scoped 4 (affected `EDITABLE_PLAN_PAIRS`), 5, 7, 8, and Gate 9 scoped via `tools/usability_gate.py --only-pages <sorted-affected-pages>`.
+     - **Tier 3 (Full 9-Gate + 13-Page Playwright Suite):** Runs all 9 gates unconditionally:
+       - Gate 0: Fast changed-page editorial preflight (`tools/fast_preflight.py --editorial-only`).
+       - Gate 1: Deterministic `index.html` build parity (`tools/build.py --check`).
+       - Gate 2: JavaScript syntax check (`node --check` on all non-`.min.js` files in `plans/**/*.js`).
+       - Gate 3: Canonical SMB room seed validation (`work-control/unit4_pipeline.py validate-seeds`).
+       - Gate 4: Interactive plan completeness gate (`check_interactive_plan_completeness.py` across all `EDITABLE_PLAN_PAIRS`).
+       - Gate 5: Zero-price public airlock gate (`content/data/*.json` + SMB `UNIT4-PHYSICAL-INVENTORY-LEDGER.json`).
+       - Gate 6: Printable playbook 1-wall-per-page & owner-lock gate (`check_printable_playbooks()`).
+       - Gate 7: Offline + SMB feature health & zero-leak contracts (`tests/test_unit4_feature_health.py`, `tests/test_fast_preflight.py`).
+       - Gate 8: Editorial heuristics, repair DOM & interactive plan readability suite (`test_usability_editorial.py`, `test_editorial_dom.py`, `test_interactive_plan_readability.py`, `test_wiki_repair_dom.py`).
+       - Gate 9: Full 13-gate browser usability, dark contrast, SVG collision & golden visual baselines suite (`tools/usability_gate.py`).
+   - **Exact-tree pass receipt (`.git/unit4-pre-push-pass-receipt.json`, TTL `900s`):** Keyed on `compute_exact_tree_digest()` (1-byte sensitive across `HEAD^{tree}`, index stage, and all tracked/untracked worktree bytes) and tagged with `"tier": 1 | 2 | 3` so an immediate `git push` after a local gate run skips duplicate work while a lower-tier receipt never satisfies a higher-tier requirement (`--no-receipt` / `UNIT4_PRE_PUSH_FORCE=1` bypasses cached receipts).
 3. **Pull Request & Merge:** Open a PR (`gh pr create`), pass required review (and Tisa's explicit publish go for plans), and merge to `main`.
 4. **GitHub Pages Deploy:** Merging to `main` triggers `.github/workflows/build-wiki.yml` (when `content/**`, `src/**`, or `tools/build.py` change) and GitHub's `pages-build-deployment` workflow to publish `https://tisa-a11y.github.io/unit4-wiki-pages/`.
 5. **Post-Deploy Live Byte-Compare:** Download the published files from `https://tisa-a11y.github.io/unit4-wiki-pages/` and byte-compare them against the merge commit on `origin/main` to verify live parity (while `:8791`'s `90s` `origin/main` watcher or `POST /api/unit4/knowledge/refresh` refreshes server knowledge).

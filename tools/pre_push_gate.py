@@ -57,6 +57,227 @@ EDITABLE_PLAN_PAIRS = [
     ("plans/murphy-door", "laundry/murphy-door-plan-data.json", False),
 ]
 
+# Valid wiki page keys and interactive plan slugs accepted by `tools/usability_gate.py --only-pages`.
+USABILITY_GATE_WIKI_PAGES = frozenset({
+    "home",
+    "roadmap",
+    "decisions",
+    "kitchen",
+    "bathroom",
+    "hvac",
+    "attic-access",
+    "electrical",
+    "laundry",
+    "bedroom",
+    "living-dining",
+    "hallway",
+    "paint-floors",
+})
+
+USABILITY_GATE_PLAN_SLUGS = frozenset({
+    "kitchen-west-ks4",
+    "kitchen-floor-plan",
+    "kitchen-electrical",
+    "dining-subpanel",
+    "attic-hatch",
+    "hvac-layout",
+    "murphy-door",
+    "bathroom-wainscot",
+    "bathroom-electrical",
+    "bathroom-tile",
+})
+
+TIER1_PAGE_FILES = frozenset({
+    "en.md",
+    "es.md",
+    "ru.md",
+    "checklist.json",
+    "key-facts.json",
+    "visuals.json",
+    "documents.json",
+    "page.json",
+})
+
+TIER1_EXACT_FILES = frozenset({
+    "index.html",
+    "CHANGELOG.md",
+    "README.md",
+    "content/data/unit4-oem-manuals-index.json",
+    "wiki-assets/unit4-backend-knowledge.json",
+})
+
+TIER3_PREFIXES = (
+    "src/",
+    "plans/vendor/",
+    "tools/",
+    ".githooks/",
+    "tests/",
+)
+
+TIER3_EXACT_FILES = frozenset({
+    "content/packets.json",
+    "content/data/pdf-files.json",
+    "content/data/document-dates.json",
+})
+
+DATA_SEED_TO_PAGES: Dict[str, tuple[str, ...]] = {
+    "bathroom-plan-data.json": ("bathroom", "bathroom-electrical", "bathroom-tile", "bathroom-wainscot"),
+    "kitchen-electrical-plan-data.json": ("kitchen", "electrical", "kitchen-electrical"),
+    "kitchen-cabinet-schedule.json": ("kitchen", "kitchen-floor-plan"),
+    "kitchen-plan-data.json": ("kitchen", "kitchen-floor-plan"),
+    "kitchen-west-ks4-plan-data.json": ("kitchen", "kitchen-west-ks4"),
+    "whole-unit-electrical-master-data.json": ("electrical", "dining-subpanel"),
+    "attic-hatch-plan-data.json": ("attic-access", "attic-hatch"),
+    "hvac-layout-plan-data.json": ("hvac", "hvac-layout"),
+    "murphy-door-plan-data.json": ("laundry", "murphy-door"),
+    "laundry-plan-data.json": ("laundry", "murphy-door"),
+    "bedroom-plan-data.json": ("bedroom",),
+    "living-dining-plan-data.json": ("living-dining",),
+    "hallway-plan-data.json": ("hallway",),
+}
+
+
+def _normalize_rel_path(path: str) -> str:
+    norm = str(path).strip().replace("\\", "/")
+    while norm.startswith("./"):
+        norm = norm[2:]
+    return norm.lstrip("/")
+
+
+def collect_changed_files_against_base(root: str = ROOT, base_ref: str = "origin/main") -> Optional[list[str]]:
+    """Return sorted changed/untracked repo paths vs `base_ref`, or None if git/base_ref cannot be resolved."""
+    try:
+        ref_check = subprocess.run(
+            ["git", "rev-parse", "--verify", "--quiet", base_ref],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+        if ref_check.returncode != 0:
+            return None
+        changed: set[str] = set()
+        git_cmds = (
+            ["git", "diff", "--name-only", "-z", f"{base_ref}...HEAD"],
+            ["git", "diff", "--name-only", "-z", "HEAD"],
+            ["git", "ls-files", "--others", "--exclude-standard", "-z"],
+        )
+        for cmd in git_cmds:
+            res = subprocess.run(cmd, cwd=root, capture_output=True, text=False, timeout=10)
+            if res.returncode != 0:
+                return None
+            for raw in res.stdout.decode("utf-8", errors="surrogateescape").split("\0"):
+                norm = _normalize_rel_path(raw)
+                if norm:
+                    changed.add(norm)
+        return sorted(changed)
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+
+def classify_push_impact(changed_files: Optional[Sequence[str]], *, force_full: bool = False) -> Dict[str, Any]:
+    """Classify changed repo paths into fail-closed Tier 3 (full), Tier 2 (scoped plan/seed), or Tier 1 (copy/docs)."""
+    all_plan_dirs = [p for p, _, _ in EDITABLE_PLAN_PAIRS]
+
+    def _tier3(reason: str) -> Dict[str, Any]:
+        return {
+            "tier": 3,
+            "reason": reason,
+            "only_pages": [],
+            "plan_dirs": list(all_plan_dirs),
+            "run_js_check": True,
+            "run_playbooks": True,
+        }
+
+    if force_full:
+        return _tier3("forced full gates (--full-gates or UNIT4_PRE_PUSH_FULL=1)")
+    if changed_files is None:
+        return _tier3("cannot resolve base ref or git diff (fail-closed)")
+
+    norm_files = sorted({_normalize_rel_path(p) for p in changed_files if str(p or "").strip()})
+    if not norm_files:
+        return _tier3("no changed files detected against base ref (fail-closed)")
+
+    seed_basename_to_plan_dirs: Dict[str, list[str]] = {}
+    valid_editable_plan_dirs: set[str] = set()
+    for pdir, sjson, _ in EDITABLE_PLAN_PAIRS:
+        valid_editable_plan_dirs.add(pdir)
+        seed_basename_to_plan_dirs.setdefault(os.path.basename(sjson), []).append(pdir)
+
+    tier2_triggered = False
+    only_pages: set[str] = set()
+    plan_dirs: set[str] = set()
+    run_js_check = False
+
+    for path in norm_files:
+        if path.startswith(TIER3_PREFIXES) or path in TIER3_EXACT_FILES:
+            return _tier3(f"core/shared path changed: {path}")
+
+        if path in TIER1_EXACT_FILES:
+            continue
+        if path.startswith("docs/") or path.startswith("04 Reviews/"):
+            continue
+        if path.startswith("documents/manuals/"):
+            rel_man = path[len("documents/manuals/"):]
+            if "/" not in rel_man and (rel_man.endswith(".md") or rel_man.endswith(".json")):
+                continue
+            return _tier3(f"unscoped manual asset changed: {path}")
+
+        if path.startswith("content/pages/"):
+            parts = path.split("/")
+            if len(parts) == 4 and parts[2] in USABILITY_GATE_WIKI_PAGES and parts[3] in TIER1_PAGE_FILES:
+                only_pages.add(parts[2])
+                continue
+            return _tier3(f"unscoped content/pages path changed: {path}")
+
+        if path.startswith("plans/"):
+            parts = path.split("/")
+            if len(parts) >= 3:
+                plan_slug = parts[1]
+                if plan_slug != "vendor" and plan_slug in USABILITY_GATE_PLAN_SLUGS:
+                    tier2_triggered = True
+                    only_pages.add(plan_slug)
+                    pdir = f"plans/{plan_slug}"
+                    if pdir in valid_editable_plan_dirs:
+                        plan_dirs.add(pdir)
+                    if path.endswith(".js") and not path.endswith(".min.js"):
+                        run_js_check = True
+                    continue
+            return _tier3(f"plan path outside Tier 2 --only-pages allowlist: {path}")
+
+        if path.startswith("content/data/"):
+            parts = path.split("/")
+            if len(parts) == 3 and parts[2] in DATA_SEED_TO_PAGES:
+                tier2_triggered = True
+                for pg in DATA_SEED_TO_PAGES[parts[2]]:
+                    only_pages.add(pg)
+                for pdir in seed_basename_to_plan_dirs.get(parts[2], ()):
+                    plan_dirs.add(pdir)
+                continue
+            return _tier3(f"unscoped content/data path changed: {path}")
+
+        return _tier3(f"unrecognized/high-impact path changed: {path}")
+
+    if tier2_triggered:
+        sorted_pages = sorted(only_pages)
+        return {
+            "tier": 2,
+            "reason": f"scoped plan/seed change ({len(norm_files)} file(s); pages={','.join(sorted_pages)})",
+            "only_pages": sorted_pages,
+            "plan_dirs": sorted(plan_dirs),
+            "run_js_check": run_js_check,
+            "run_playbooks": False,
+        }
+
+    return {
+        "tier": 1,
+        "reason": f"copy/docs/metadata-only change ({len(norm_files)} file(s))",
+        "only_pages": [],
+        "plan_dirs": [],
+        "run_js_check": False,
+        "run_playbooks": False,
+    }
+
 
 def _resolve_git_dir(root: str = ROOT) -> Optional[str]:
     try:
@@ -165,6 +386,7 @@ def write_pass_receipt(
     *,
     ttl_seconds: Optional[int] = None,
     now_epoch: Optional[float] = None,
+    tier: int = 3,
 ) -> str:
     """Atomically write a short-lived pass receipt inside `.git/` (never dirtying the working tree)."""
     rpath = _receipt_path(root)
@@ -176,6 +398,7 @@ def write_pass_receipt(
     payload = {
         "schema": "unit4-pre-push-pass-receipt/1",
         "tree_digest": digest,
+        "tier": int(tier),
         "created_epoch": round(now_val, 3),
         "ttl_seconds": ttl_val,
         "pid": os.getpid(),
@@ -196,8 +419,9 @@ def load_valid_pass_receipt(
     tree_digest: Optional[str] = None,
     *,
     now_epoch: Optional[float] = None,
+    min_tier: int = 1,
 ) -> Optional[Dict[str, Any]]:
-    """Return the receipt dict iff it exists, matches `tree_digest` byte-for-byte, and has not expired."""
+    """Return the receipt dict iff it exists, matches `tree_digest` byte-for-byte, meets `min_tier`, and has not expired."""
     rpath = _receipt_path(root)
     if not rpath or not os.path.isfile(rpath) or os.path.islink(rpath):
         return None
@@ -214,7 +438,10 @@ def load_valid_pass_receipt(
     try:
         created = float(data["created_epoch"])
         ttl = min(int(data.get("ttl_seconds", DEFAULT_RECEIPT_TTL_SEC)), _configured_receipt_ttl())
+        rec_tier = int(data.get("tier", 3))
     except (KeyError, TypeError, ValueError):
+        return None
+    if rec_tier < int(min_tier):
         return None
     if ttl <= 0:
         return None
@@ -223,6 +450,7 @@ def load_valid_pass_receipt(
     if age < -5.0 or age > ttl:
         return None
     out = dict(data)
+    out["tier"] = rec_tier
     out["age_seconds"] = round(max(0.0, age), 2)
     return out
 
@@ -299,7 +527,8 @@ def is_pure_delete_push(stdin_text: str) -> bool:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(add_help=True, description=__doc__)
-    parser.add_argument("--no-receipt", action="store_true", help="Force full 9-gate run ignoring any cached tree pass receipt")
+    parser.add_argument("--no-receipt", action="store_true", help="Ignore any cached tree pass receipt")
+    parser.add_argument("--full-gates", action="store_true", help="Force Tier 3 full 9-gate + 13-page Playwright run")
     # Git passes `<remote_name> <remote_url>` positional args to `.githooks/pre-push` if forwarded
     parser.add_argument("git_hook_args", nargs="*", help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
@@ -310,7 +539,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print("[pre-push] Remote ref deletion only (local_sha=0000...); skipping 9-gate content suite.", flush=True)
             return 0
 
-    force_run = args.no_receipt or os.environ.get("UNIT4_PRE_PUSH_FORCE", "").strip() in ("1", "true", "yes")
+    force_run = args.no_receipt or os.environ.get("UNIT4_PRE_PUSH_FORCE", "").strip().lower() in ("1", "true", "yes")
+    force_full = args.full_gates or os.environ.get("UNIT4_PRE_PUSH_FULL", "").strip().lower() in ("1", "true", "yes")
+    changed_files = collect_changed_files_against_base(ROOT)
+    impact = classify_push_impact(changed_files, force_full=force_full)
+    tier = int(impact["tier"])
+    print(f"[pre-push] Impact classification: Tier {tier} — {impact['reason']}", flush=True)
+
     tree_digest: Optional[str] = None
     try:
         tree_digest = compute_exact_tree_digest(ROOT)
@@ -318,29 +553,36 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         tree_digest = None
 
     if not force_run and tree_digest:
-        receipt = load_valid_pass_receipt(ROOT, tree_digest)
+        receipt = load_valid_pass_receipt(ROOT, tree_digest, min_tier=tier)
         if receipt is not None:
             print(
-                f"[pre-push] Valid pass receipt for exact tree {tree_digest[:12]} "
+                f"[pre-push] Valid Tier {receipt['tier']} pass receipt for exact tree {tree_digest[:12]} "
                 f"({receipt['age_seconds']}s old, ttl={receipt['ttl_seconds']}s); skipping duplicate run.",
                 flush=True,
             )
             return 0
 
-    run_step("0/9 Fast static & changed-page editorial preflight", [sys.executable, "tools/fast_preflight.py", "--editorial-only"])
+    if tier in (1, 2):
+        run_step("0/9 Fast static & changed-page editorial preflight", [sys.executable, "tools/fast_preflight.py"])
+    else:
+        run_step("0/9 Fast static & changed-page editorial preflight", [sys.executable, "tools/fast_preflight.py", "--editorial-only"])
+
     run_step("1/9 Deterministic index.html build parity", [sys.executable, "tools/build.py", "--check"])
 
-    node_bin = "/opt/homebrew/bin/node" if os.path.exists("/opt/homebrew/bin/node") else "node"
-    js_files = sorted(
-        p for p in glob.glob(os.path.join(ROOT, "plans", "**", "*.js"), recursive=True)
-        if not p.endswith(".min.js")
-    )
-    print(f"[pre-push] 2/9 JavaScript syntax check ({len(js_files)} files)", flush=True)
-    for jf in js_files:
-        r = subprocess.run([node_bin, "--check", jf], cwd=ROOT)
-        if r.returncode != 0:
-            print(f"[pre-push] JS syntax error in {jf}", file=sys.stderr)
-            return r.returncode
+    if impact["run_js_check"]:
+        node_bin = "/opt/homebrew/bin/node" if os.path.exists("/opt/homebrew/bin/node") else "node"
+        js_files = sorted(
+            p for p in glob.glob(os.path.join(ROOT, "plans", "**", "*.js"), recursive=True)
+            if not p.endswith(".min.js")
+        )
+        print(f"[pre-push] 2/9 JavaScript syntax check ({len(js_files)} files)", flush=True)
+        for jf in js_files:
+            r = subprocess.run([node_bin, "--check", jf], cwd=ROOT)
+            if r.returncode != 0:
+                print(f"[pre-push] JS syntax error in {jf}", file=sys.stderr)
+                return r.returncode
+    else:
+        print(f"[pre-push] 2/9 Tier {tier}: no plan JS files changed; skipping JS syntax check.", flush=True)
 
     if not os.path.isdir(U4_SMB):
         print(f"[pre-push] FAILED: Canonical SMB mount missing or unreachable: {U4_SMB}", file=sys.stderr)
@@ -356,21 +598,33 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         sys.executable, os.path.join(U4_SMB, "work-control/unit4_pipeline.py"), "validate-seeds"
     ])
 
-    print(f"[pre-push] 4/9 Interactive Plan Completeness Gate ({len(EDITABLE_PLAN_PAIRS)} plans)", flush=True)
-    for pdir, sjson, is_elec in EDITABLE_PLAN_PAIRS:
-        cmd = [
-            sys.executable, COMPLETENESS_SCRIPT,
-            "--plan-dir", os.path.join(ROOT, pdir),
-            "--seed-json", os.path.join(U4_SMB, sjson),
-            "--require-5slot", "--require-status-sync", "--require-live-refresh",
-            "--forbid-crew-and-dates", "--forbid-bulk-master-plans",
-        ]
-        if is_elec:
-            cmd.append("--require-inline-wire-specs")
-        r = subprocess.run(cmd, cwd=ROOT)
-        if r.returncode != 0:
-            print(f"[pre-push] FAILED completeness on {pdir}", file=sys.stderr)
-            return r.returncode
+    if tier == 1:
+        print("[pre-push] 4/9 Tier 1 copy/docs-only change: skipping interactive plan completeness loop.", flush=True)
+    else:
+        target_plan_dirs = set(impact["plan_dirs"])
+        pairs_to_check = (
+            list(EDITABLE_PLAN_PAIRS)
+            if tier == 3
+            else [pair for pair in EDITABLE_PLAN_PAIRS if pair[0] in target_plan_dirs]
+        )
+        if pairs_to_check:
+            print(f"[pre-push] 4/9 Interactive Plan Completeness Gate ({len(pairs_to_check)} plans)", flush=True)
+            for pdir, sjson, is_elec in pairs_to_check:
+                cmd = [
+                    sys.executable, COMPLETENESS_SCRIPT,
+                    "--plan-dir", os.path.join(ROOT, pdir),
+                    "--seed-json", os.path.join(U4_SMB, sjson),
+                    "--require-5slot", "--require-status-sync", "--require-live-refresh",
+                    "--forbid-crew-and-dates", "--forbid-bulk-master-plans",
+                ]
+                if is_elec:
+                    cmd.append("--require-inline-wire-specs")
+                r = subprocess.run(cmd, cwd=ROOT)
+                if r.returncode != 0:
+                    print(f"[pre-push] FAILED completeness on {pdir}", file=sys.stderr)
+                    return r.returncode
+        else:
+            print(f"[pre-push] 4/9 Tier {tier}: no editable interactive plan pairs affected; skipping completeness loop.", flush=True)
 
     print("[pre-push] 5/9 Zero-Price Public Airlock Gate", flush=True)
     plan_or_bom_suffixes = ("-plan-data.json", "cabinet-schedule.json", "electrical-master-data.json", "inventory-ledger.json")
@@ -395,42 +649,73 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(f"[pre-push] Airlock violation in {smb_ledger}: {r.stdout} {r.stderr}", file=sys.stderr)
         return r.returncode
 
-    check_printable_playbooks()
+    if impact["run_playbooks"]:
+        check_printable_playbooks()
+    else:
+        print(f"[pre-push] 6/9 Tier {tier}: no printable playbooks changed; skipping playbook gate.", flush=True)
 
     env_smb = dict(os.environ, UNIT4_SMB_CHECK="1", UNIT4_SMB_ROOT=U4_SMB, PYTHONDONTWRITEBYTECODE="1") if os.path.isdir(U4_SMB) else None
     run_step("7/9 Offline + SMB Feature Health & Zero-Leak Contracts", [
         sys.executable, "-m", "unittest", "tests/test_unit4_feature_health.py", "tests/test_fast_preflight.py"
     ], env=env_smb)
-    _py_candidates = [
-        os.path.join(ROOT, ".venv", "bin", "python3"),
-        os.path.expanduser("~/Code/unit4-wiki-pages/.venv/bin/python3"),
-        "/opt/homebrew/bin/python3",
-        sys.executable,
-    ]
-    gate_py = sys.executable
-    for _cand in _py_candidates:
-        if os.path.isfile(_cand):
-            _probe = subprocess.run([_cand, "-c", "import playwright"], capture_output=True)
-            if _probe.returncode == 0:
-                gate_py = _cand
-                break
-    run_step("8/9 Editorial Heuristics, Repair DOM & Interactive Plan Readability Suite", [
-        gate_py, "-m", "unittest",
-        "tests/test_usability_editorial.py",
-        "tests/test_editorial_dom.py",
-        "tests/test_interactive_plan_readability.py",
-        "tests/test_wiki_repair_dom.py",
-    ])
-    run_step("9/9 Full 13-Gate Browser Usability, Dark Contrast, SVG Collision & Parity Suite", [
-        gate_py, "tools/usability_gate.py",
-    ])
+
+    if tier == 1:
+        run_step("8/9 Fast Editorial Heuristics & DOM Contract Suite", [
+            sys.executable, "-m", "unittest",
+            "tests/test_usability_editorial.py",
+            "tests/test_editorial_dom.py",
+        ])
+        files_preview = ", ".join((changed_files or [])[:6])
+        if changed_files and len(changed_files) > 6:
+            files_preview += f", +{len(changed_files) - 6} more"
+        print(
+            f"[pre-push] 9/9 Tier 1 copy/docs-only change ({files_preview}): "
+            "skipping 13-page Playwright suite (fast_preflight + DOM/airlock checks passed).",
+            flush=True,
+        )
+    else:
+        _py_candidates = [
+            os.path.join(ROOT, ".venv", "bin", "python3"),
+            os.path.expanduser("~/Code/unit4-wiki-pages/.venv/bin/python3"),
+            "/opt/homebrew/bin/python3",
+            sys.executable,
+        ]
+        gate_py = sys.executable
+        for _cand in _py_candidates:
+            if os.path.isfile(_cand):
+                _probe = subprocess.run([_cand, "-c", "import playwright"], capture_output=True)
+                if _probe.returncode == 0:
+                    gate_py = _cand
+                    break
+        run_step("8/9 Editorial Heuristics, Repair DOM & Interactive Plan Readability Suite", [
+            gate_py, "-m", "unittest",
+            "tests/test_usability_editorial.py",
+            "tests/test_editorial_dom.py",
+            "tests/test_interactive_plan_readability.py",
+            "tests/test_wiki_repair_dom.py",
+        ])
+        if tier == 2:
+            scoped_arg = ",".join(impact["only_pages"])
+            run_step(f"9/9 Tier 2 Scoped Browser Usability Suite (--only-pages {scoped_arg})", [
+                gate_py, "tools/usability_gate.py", "--only-pages", scoped_arg,
+            ])
+        else:
+            run_step("9/9 Full 13-Gate Browser Usability, Dark Contrast, SVG Collision & Parity Suite", [
+                gate_py, "tools/usability_gate.py",
+            ])
 
     try:
         post_digest = compute_exact_tree_digest(ROOT)
-        write_pass_receipt(ROOT, post_digest)
-        print(f"[pre-push] ALL 9 GATES PASSED (recorded pass receipt for tree {post_digest[:12]}).", flush=True)
+        write_pass_receipt(ROOT, post_digest, tier=tier)
+        if tier == 3:
+            print(f"[pre-push] ALL 9 GATES PASSED (recorded Tier 3 pass receipt for tree {post_digest[:12]}).", flush=True)
+        else:
+            print(f"[pre-push] TIER {tier} PRE-PUSH GATES PASSED (recorded Tier {tier} pass receipt for tree {post_digest[:12]}).", flush=True)
     except Exception:
-        print("[pre-push] ALL 9 GATES PASSED.", flush=True)
+        if tier == 3:
+            print("[pre-push] ALL 9 GATES PASSED.", flush=True)
+        else:
+            print(f"[pre-push] TIER {tier} PRE-PUSH GATES PASSED.", flush=True)
     return 0
 
 

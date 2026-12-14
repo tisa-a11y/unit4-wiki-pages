@@ -267,6 +267,82 @@ class Slice1WikiToolingTests(unittest.TestCase):
         ppg.write_pass_receipt(str(tmp), d_staged, ttl_seconds=600, now_epoch=time.time() - 601)
         self.assertIsNone(ppg.load_valid_pass_receipt(str(tmp), d_staged))
 
+        # Tier-aware pass receipt: Tier 1 receipt records tier=1 and cannot satisfy Tier 3 min_tier
+        ppg.write_pass_receipt(str(tmp), d_staged, ttl_seconds=600, tier=1)
+        rec_t1 = ppg.load_valid_pass_receipt(str(tmp), d_staged, min_tier=1)
+        self.assertIsNotNone(rec_t1)
+        self.assertEqual(rec_t1["tier"], 1)
+        self.assertIsNone(ppg.load_valid_pass_receipt(str(tmp), d_staged, min_tier=3))
+
+    def test_classify_push_impact_three_tiers_and_fail_closed(self):
+        # Tier 1: copy, markdown, docs, manuals metadata, rebuilt index.html -> skips Playwright
+        t1 = ppg.classify_push_impact([
+            "content/pages/home/en.md",
+            "content/pages/home/es.md",
+            "content/pages/home/ru.md",
+            "index.html",
+            "CHANGELOG.md",
+            "docs/BACKEND-ARCHITECTURE.md",
+            "documents/manuals/UNIT4-OEM-MANUALS-INDEX.json",
+            "content/data/unit4-oem-manuals-index.json",
+        ])
+        self.assertEqual(t1["tier"], 1)
+        self.assertEqual(t1["only_pages"], [])
+        self.assertEqual(t1["plan_dirs"], [])
+        self.assertFalse(t1["run_js_check"])
+        self.assertFalse(t1["run_playbooks"])
+
+        # Tier 2: scoped plan + room seed + wiki room copy -> scoped --only-pages
+        t2 = ppg.classify_push_impact([
+            "plans/murphy-door/index.html",
+            "content/data/murphy-door-plan-data.json",
+            "content/pages/laundry/en.md",
+        ])
+        self.assertEqual(t2["tier"], 2)
+        self.assertEqual(t2["only_pages"], ["laundry", "murphy-door"])
+        self.assertEqual(t2["plan_dirs"], ["plans/murphy-door"])
+        self.assertFalse(t2["run_js_check"])
+        self.assertFalse(t2["run_playbooks"])
+        # Verify every Tier 2 only_pages slug is accepted by usability_gate.resolve_only_pages_scope
+        scope_t2 = ug.resolve_only_pages_scope(t2["only_pages"], ROOT)
+        self.assertEqual(scope_t2["wiki_keys"], ["laundry"])
+        self.assertEqual(scope_t2["plan_ids"], ["murphy-door"])
+
+        # Tier 2 with plan JS file enables JS syntax check
+        t2_js = ppg.classify_push_impact([
+            "plans/murphy-door/murphy-door-guide.js",
+            "content/data/laundry-plan-data.json",
+        ])
+        self.assertEqual(t2_js["tier"], 2)
+        self.assertTrue(t2_js["run_js_check"])
+
+        # Every DATA_SEED_TO_PAGES target must remain valid for usability_gate --only-pages
+        for seed_name, slugs in ppg.DATA_SEED_TO_PAGES.items():
+            resolved = ug.resolve_only_pages_scope(list(slugs), ROOT)
+            self.assertTrue(resolved["active"], seed_name)
+
+        # Tier 3 fail-closed cases
+        for case_files in (
+            ["src/template.html"],
+            ["tools/pre_push_gate.py"],
+            ["plans/vendor/u4-plan-nav.js"],
+            ["plans/kitchen-hood-exhaust/index.html"],
+            ["wiki-images/kitchen-hero.jpg"],
+            ["content/packets.json"],
+            ["content/data/pdf-files.json"],
+            ["content/data/unknown-seed.json"],
+            [],
+            None,
+        ):
+            t3 = ppg.classify_push_impact(case_files)
+            self.assertEqual(t3["tier"], 3, f"Expected Tier 3 fail-closed for {case_files!r}, got {t3!r}")
+            self.assertTrue(t3["run_js_check"])
+            self.assertTrue(t3["run_playbooks"])
+
+        # Explicit force_full overrides Tier 1 to Tier 3
+        t3_forced = ppg.classify_push_impact(["CHANGELOG.md"], force_full=True)
+        self.assertEqual(t3_forced["tier"], 3)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

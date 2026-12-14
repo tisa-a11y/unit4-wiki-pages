@@ -1405,7 +1405,7 @@
       ],
       "ru": [
         "Инструмент: Зелёный лазер 360°, уровень 6 фут., рулетка 25 фут., струбцины, клинья, чертилка, влагомер и фасадный герметик для pie-safe.",
-        "Поставки техники: Холодильник Haier QJS15HYRFS — пн 14 дек (10:00–14:00); посудомойка 24\" с собственным чистовым фасадом."
+        "Поставки техники: Холодильник Haier QJS15HYRFS — сб 9 янв 2027 (10:00–14:00); посудомойка 24\" с собственным чистовым фасадом."
       ]
     },
     "steps": [
@@ -1711,9 +1711,9 @@
     "where_to_start_es": "Iniciar en Esquina SE de Cocina (0 pulg. paño a paño): trazar con cinta azul corridas Sur (102 pulg. + 6/12 pulg. de remate) y Este (82 pulg.) y anotar las medidas antes de mover plomería (fotos solicitadas, no obligatorias)."
   },
   "site_state": {
-    "status_now_watermark": "2026-12-07 18:17 PT",
-    "status_now_sha256": "33aea4c8bd79",
-    "status_now_sha256_12": "33aea4c8bd79",
+    "status_now_watermark": "2026-12-14",
+    "status_now_sha256": "7ecae4882f08",
+    "status_now_sha256_12": "7ecae4882f08",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
@@ -1850,16 +1850,16 @@
         ]
       },
       {
-        "id": "hold:kitchen:ea3073f7",
-        "text": "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
+        "id": "hold:kitchen:4a29eb94",
+        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
         "source": "spec",
         "provenance": [
           "spec"
         ]
       },
       {
-        "id": "hold:kitchen:4a29eb94",
-        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+        "id": "hold:kitchen:d4af9696",
+        "text": "**East-wall route clarification (current owner direction):** with the electrician standing in the Dining Room facing the panel, the right side is north; standing in the kitchen facing EAST toward the shared panel wall, north is LEFT. Circuit 1 leaves the panel on the LOWER north/right side in its own listed NM connector and its own stud hole, outside the panel no-screw strip, with no screw strip crossed. The suggested route is 34 in AFF to E1, then a separate E1-to-E2 level run suggested at 44 in AFF. Circuit 3 remains on the LOWER north/right route in its own connector and stud hole on its 24 in AFF run to the refrigerator box; its outlet remains 12 in AFF. Factory knockout, listed fittings, north-stud bore and top-plate fit are field-verify items. The old south-side conduit-A direction is superseded. The 80A feeder entry remains ON HOLD: keep the bottom knockout closed; no rear entry.",
         "source": "spec",
         "provenance": [
           "spec"
@@ -1874,14 +1874,14 @@
       "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
       "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
-      "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
-      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
+      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+      "**East-wall route clarification (current owner direction):** with the electrician standing in the Dining Room facing the panel, the right side is north; standing in the kitchen facing EAST toward the shared panel wall, north is LEFT. Circuit 1 leaves the panel on the LOWER north/right side in its own listed NM connector and its own stud hole, outside the panel no-screw strip, with no screw strip crossed. The suggested route is 34 in AFF to E1, then a separate E1-to-E2 level run suggested at 44 in AFF. Circuit 3 remains on the LOWER north/right route in its own connector and stud hole on its 24 in AFF run to the refrigerator box; its outlet remains 12 in AFF. Factory knockout, listed fittings, north-stud bore and top-plate fit are field-verify items. The old south-side conduit-A direction is superseded. The 80A feeder entry remains ON HOLD: keep the bottom knockout closed; no rear entry."
     ],
     "active_holds_count": 9,
-    "pending_triage_count": 1,
+    "pending_triage_count": 12,
     "pending_triage_notes": [
       {
-        "item_id": "2026-12-07_1723_AG-PM_RUL-20261207-09-Smoke-Detector-Existing-Wiring-Receipt",
+        "item_id": "2026-12-11_Codex_Plans-UI-Redesign",
         "status": "pending_triage",
         "badge": "PENDING TRIAGE — NOT YET LOCKED",
         "entry_kind": "agent_finding",
@@ -1889,19 +1889,103 @@
         "gate_decision": "route_agent_proposal",
         "photo_verified": false,
         "evidence_available": false,
-        "summary": "- **Owner Ruling (2026-12-07 17:18:54 PT, antigravity:conv:3b859310):** \"we'll just re-use the current wiring for the smoke detector and a 10 year batterly life one.",
-        "mtime": "2026-12-08T01:24:43+00:00"
+        "summary": "Updated 2026-12-11T11:18:02.618537+00:00",
+        "mtime": "2026-12-11T13:43:02+00:00"
+      },
+      {
+        "item_id": "2026-12-11_agent_Hood-R11-Technical-ReReview",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "**PASS — faithful English survey/review draft at `637b45397978b5fa1082d07a93660984a52042df`.** No remaining high-impact contradiction found in this bounded Builder-first review.",
+        "mtime": "2026-12-11T12:20:26+00:00"
+      },
+      {
+        "item_id": "2026-12-11_agent_Hood-SF-Code-Check",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- Created UTC: 2026-12-11T12:00:57Z",
+        "mtime": "2026-12-11T12:00:58+00:00"
+      },
+      {
+        "item_id": "2026-12-11_agent_Hood-Builder-Source-Audit",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "**FAIL — the current Builder contains superseded work and an internal cut-length error.** Roof and makeup-air details remain unverified, not proven wrong.",
+        "mtime": "2026-12-11T11:47:08+00:00"
+      },
+      {
+        "item_id": "2026-12-11_Codex_Wiki-Editor-Handoff",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Speaker role: agent. Prepared for Tisa, 2026-12-11T11:09:55Z.",
+        "mtime": "2026-12-11T11:09:57+00:00"
+      },
+      {
+        "item_id": "2026-12-10_0620_AG-PM_Session-17b34094-Tooling-Slices-Previews-Bar-and-Wall-Trim-Dual-Listing",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "session_notes",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Session (agent_proposal, Pending Triage): 2026-12-10_0620_AG-PM_Session-17b34094-Tooling-Slices-Previews-Bar-and-Wall-Trim-Dual-Listing.md",
+        "mtime": "2026-12-10T14:18:36+00:00"
+      },
+      {
+        "item_id": "2026-12-09_1728_tisa_owner_RUL-20261209-06-Dedicated-Guided-and-Interactive-Hood-Vent-Roof-Penetration-Plans",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Tisa (`17:28:02 PT`):** *\"I want a dedicated guided plan and interactive plan just for the vent installation since roof penetration and all that is very complicated.",
+        "mtime": "2026-12-10T01:33:56+00:00"
+      },
+      {
+        "item_id": "2026-12-09_1726_tisa_owner_RUL-20261209-03-John-Confirmed-Kitchen-Hood-RoughIn-and-Flat-Roof-Cap-Height",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Timestamp (UTC):** `2026-12-10T01:27:30Z` (`2026-12-09 17:27 PT`)",
+        "mtime": "2026-12-10T01:27:56+00:00"
       }
     ],
-    "untriaged_session_count": 0,
+    "untriaged_session_count": 1,
     "governing_spec": "kitchen/SPEC.md",
-    "spec_sha256_12": "0328660a3ed2",
-    "source_generation": "d1cd7a0681a398eb"
+    "spec_sha256_12": "2cfbf945d198",
+    "source_generation": "914628c4ea7e1f38"
   },
   "status_sync": {
-    "status_now_watermark": "2026-12-07 18:17 PT",
-    "status_now_sha256": "33aea4c8bd79",
-    "status_now_sha256_12": "33aea4c8bd79",
+    "status_now_watermark": "2026-12-14",
+    "status_now_sha256": "7ecae4882f08",
+    "status_now_sha256_12": "7ecae4882f08",
     "this_week_crew_owner": "West range/hood blocking & >=6-in duct -> 12/2 & 14/2 rough-in -> 1/2-in backer/drywall",
     "installed_on_site": [
       "Hood decision card — checked off in Todoist Dec 2 (reported completion; completer not recorded; selected option not on the card).",
@@ -2038,16 +2122,16 @@
         ]
       },
       {
-        "id": "hold:kitchen:ea3073f7",
-        "text": "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
+        "id": "hold:kitchen:4a29eb94",
+        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
         "source": "spec",
         "provenance": [
           "spec"
         ]
       },
       {
-        "id": "hold:kitchen:4a29eb94",
-        "text": "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+        "id": "hold:kitchen:d4af9696",
+        "text": "**East-wall route clarification (current owner direction):** with the electrician standing in the Dining Room facing the panel, the right side is north; standing in the kitchen facing EAST toward the shared panel wall, north is LEFT. Circuit 1 leaves the panel on the LOWER north/right side in its own listed NM connector and its own stud hole, outside the panel no-screw strip, with no screw strip crossed. The suggested route is 34 in AFF to E1, then a separate E1-to-E2 level run suggested at 44 in AFF. Circuit 3 remains on the LOWER north/right route in its own connector and stud hole on its 24 in AFF run to the refrigerator box; its outlet remains 12 in AFF. Factory knockout, listed fittings, north-stud bore and top-plate fit are field-verify items. The old south-side conduit-A direction is superseded. The 80A feeder entry remains ON HOLD: keep the bottom knockout closed; no rear entry.",
         "source": "spec",
         "provenance": [
           "spec"
@@ -2062,14 +2146,14 @@
       "**Kitchen East riser zone & non-kitchen wire pulls:** keep the full-height Kitchen East `13\"–27.5\"` N × `53\"–121.5\"` AFF zone a red no-screw zone protected with continuous `1/16\"` steel plates; hold all wire pulls in non-kitchen empty ENT until the SF DBI electrical rough-in inspection is signed off ([`6hvRcQ7Gmh3fG5m7`](https://app.todoist.com/app/task/6hvRcQ7Gmh3fG5m7)).",
       "✅ Subpanel location at **`Dining Subpanel` (dining-side wall)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
       "**Close-in hold:** close no walls until framing, blocking and rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed (photos requested, not required).",
-      "**Wire-pull hold:** no wire pulls in non-kitchen runs before the electrical rough-in inspection.",
-      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel)."
+      "✅ Subpanel location at **`Dining Subpanel` (dining-side wall, zero outlets on subpanel wall `[RUL-20261207-15]`)** — side-entry details and blocking on `Dining Subpanel` are **on hold** pending side-entry resolution (never route behind subpanel).",
+      "**East-wall route clarification (current owner direction):** with the electrician standing in the Dining Room facing the panel, the right side is north; standing in the kitchen facing EAST toward the shared panel wall, north is LEFT. Circuit 1 leaves the panel on the LOWER north/right side in its own listed NM connector and its own stud hole, outside the panel no-screw strip, with no screw strip crossed. The suggested route is 34 in AFF to E1, then a separate E1-to-E2 level run suggested at 44 in AFF. Circuit 3 remains on the LOWER north/right route in its own connector and stud hole on its 24 in AFF run to the refrigerator box; its outlet remains 12 in AFF. Factory knockout, listed fittings, north-stud bore and top-plate fit are field-verify items. The old south-side conduit-A direction is superseded. The 80A feeder entry remains ON HOLD: keep the bottom knockout closed; no rear entry."
     ],
     "active_holds_count": 9,
-    "pending_triage_count": 1,
+    "pending_triage_count": 12,
     "pending_triage_notes": [
       {
-        "item_id": "2026-12-07_1723_AG-PM_RUL-20261207-09-Smoke-Detector-Existing-Wiring-Receipt",
+        "item_id": "2026-12-11_Codex_Plans-UI-Redesign",
         "status": "pending_triage",
         "badge": "PENDING TRIAGE — NOT YET LOCKED",
         "entry_kind": "agent_finding",
@@ -2077,14 +2161,98 @@
         "gate_decision": "route_agent_proposal",
         "photo_verified": false,
         "evidence_available": false,
-        "summary": "- **Owner Ruling (2026-12-07 17:18:54 PT, antigravity:conv:3b859310):** \"we'll just re-use the current wiring for the smoke detector and a 10 year batterly life one.",
-        "mtime": "2026-12-08T01:24:43+00:00"
+        "summary": "Updated 2026-12-11T11:18:02.618537+00:00",
+        "mtime": "2026-12-11T13:43:02+00:00"
+      },
+      {
+        "item_id": "2026-12-11_agent_Hood-R11-Technical-ReReview",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "**PASS — faithful English survey/review draft at `637b45397978b5fa1082d07a93660984a52042df`.** No remaining high-impact contradiction found in this bounded Builder-first review.",
+        "mtime": "2026-12-11T12:20:26+00:00"
+      },
+      {
+        "item_id": "2026-12-11_agent_Hood-SF-Code-Check",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- Created UTC: 2026-12-11T12:00:57Z",
+        "mtime": "2026-12-11T12:00:58+00:00"
+      },
+      {
+        "item_id": "2026-12-11_agent_Hood-Builder-Source-Audit",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "**FAIL — the current Builder contains superseded work and an internal cut-length error.** Roof and makeup-air details remain unverified, not proven wrong.",
+        "mtime": "2026-12-11T11:47:08+00:00"
+      },
+      {
+        "item_id": "2026-12-11_Codex_Wiki-Editor-Handoff",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "agent_finding",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Speaker role: agent. Prepared for Tisa, 2026-12-11T11:09:55Z.",
+        "mtime": "2026-12-11T11:09:57+00:00"
+      },
+      {
+        "item_id": "2026-12-10_0620_AG-PM_Session-17b34094-Tooling-Slices-Previews-Bar-and-Wall-Trim-Dual-Listing",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "session_notes",
+        "speaker_authority": "agent",
+        "gate_decision": "route_agent_proposal",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "Session (agent_proposal, Pending Triage): 2026-12-10_0620_AG-PM_Session-17b34094-Tooling-Slices-Previews-Bar-and-Wall-Trim-Dual-Listing.md",
+        "mtime": "2026-12-10T14:18:36+00:00"
+      },
+      {
+        "item_id": "2026-12-09_1728_tisa_owner_RUL-20261209-06-Dedicated-Guided-and-Interactive-Hood-Vent-Roof-Penetration-Plans",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Tisa (`17:28:02 PT`):** *\"I want a dedicated guided plan and interactive plan just for the vent installation since roof penetration and all that is very complicated.",
+        "mtime": "2026-12-10T01:33:56+00:00"
+      },
+      {
+        "item_id": "2026-12-09_1726_tisa_owner_RUL-20261209-03-John-Confirmed-Kitchen-Hood-RoughIn-and-Flat-Roof-Cap-Height",
+        "status": "pending_triage",
+        "badge": "PENDING TRIAGE — NOT YET LOCKED",
+        "entry_kind": "field_measurement",
+        "speaker_authority": "tisa_owner",
+        "gate_decision": "review_field_note",
+        "photo_verified": false,
+        "evidence_available": false,
+        "summary": "- **Timestamp (UTC):** `2026-12-10T01:27:30Z` (`2026-12-09 17:27 PT`)",
+        "mtime": "2026-12-10T01:27:56+00:00"
       }
     ],
-    "untriaged_session_count": 0,
+    "untriaged_session_count": 1,
     "governing_spec": "kitchen/SPEC.md",
-    "spec_sha256_12": "0328660a3ed2",
-    "source_generation": "d1cd7a0681a398eb"
+    "spec_sha256_12": "2cfbf945d198",
+    "source_generation": "914628c4ea7e1f38"
   },
   "active_holds": [
     "**No wall close-in:** do not hang drywall or HardieBacker over any open cavity until framing, blocking, plumbing, gas and electrical rough-ins are checked, their open-wall tape measurements are recorded, and any required inspection has passed. Verification photos are requested, not required.",
