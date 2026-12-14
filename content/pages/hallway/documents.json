@@ -1,5 +1,28 @@
 [
   {
+    "title": "Unit4-Hallway-Trim-Plan-Sheets_R5_EN.pdf",
+    "titleEn": "Hallway Trim — Builder Plan (Rev R5 · 10 Pages) · English",
+    "titleEs": "Molduras de Pasillo — Plano de Obra (Rev R5 · 10 Páginas) · inglés",
+    "titleRu": "Молдинги (Коридор) — рабочий план (Rev R5 · 10 стр.) · английский",
+    "id": "u4-hallway-trim-builder-plan-r5-en",
+    "path": "plans/trim-sheets/hallway/Unit4-Hallway-Trim-Plan-Sheets_R5_EN.pdf",
+    "htmlPath": "plans/trim-sheets/hallway/Unit4-Hallway-Trim-Plan-Sheets_R5_EN.html",
+    "date": "2026-12-14",
+    "pages": 10,
+    "lang": "en",
+    "pairId": "u4-hallway-trim-builder-plan",
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planos de obra",
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Hallway trim Builder Plan (R5)",
+    "menuTitleEs": "Plano de obra de molduras: Pasillo (R5)",
+    "menuTitleRu": "Рабочий план молдингов: Коридор (R5)",
+    "menuNoteEn": "2-1/2\" gallery rail · middle North panel locked · H1 on Face R",
+    "menuNoteEs": "Riel 2-1/2\" · marco central norte fijo · H1 en Cara R",
+    "menuNoteRu": "Рейка 2-1/2\" · центральная северная панель · H1 на стене R"
+  },
+  {
     "title": "Murphy-Bookcase-Door-Interactive_EN.html",
     "titleEn": "Murphy bookcase door interactive plan · English",
     "titleEs": "Plano interactivo de la puerta librero Murphy · inglés",
