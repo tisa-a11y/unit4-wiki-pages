@@ -11,6 +11,9 @@
 | `guided-en.html` / `.pdf` | 6 | `d0c2b070443b` / `81f666294abf` |
 | `bathroom-wainscot-app.js` | — | `eb0f23193fef` |
 
+## Independent review (2026-12-14)
+- Cross-family, non-author: Gemini (`gemini-4-neon-high`, Antigravity `agy -p`, plan mode). First pass: 7 blocking (stale station-table stick numbers, stale 9-1/2" section geometry and outlet clearance, Stile 1 vs Stile 4, 2-Narrow option, new-casing wording, 8B Option B geometry, tile base leftovers). All 7 fixed, plus non-blocking: cap overhang in app, owner name in crew text, PARKED toilet labels. Not fixed: `src/tools/check_bathroom_wainscot.py` still targets R5 (non-blocking #8); Spanish source strings still R5 (#10; no Spanish edition is built).
+
 ## Checks run (2026-12-14)
 - `tools/fast_preflight.py`: pass.
 - `tools/check_interactive_plan_completeness.py --plan-dir plans/bathroom-wainscot --require-5slot --require-live-refresh --forbid-crew-and-dates`: pass, 0 warnings.

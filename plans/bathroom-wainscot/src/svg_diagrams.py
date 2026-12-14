@@ -175,7 +175,7 @@ def svg_key_plan(data: Dict[str, Any], lang: str, W: int = 530, H: int = 548) ->
         f'<text x="{bx(45.0):.1f}" y="{by(64.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#1e3a2f">BW-05</text>',
         # Left margin callouts (all plain words)
         f'<text x="134" y="{by(13.0):.1f}" text-anchor="end" font-size="10.9" font-weight="800" fill="#92400e">' + esc(tr(lang, '5-1/2" Pine Window', 'Ventana Pino 5-1/2"')) + '</text>',
-        f'<text x="134" y="{by(18.5):.1f}" text-anchor="end" font-size="10.8" font-weight="700" fill="#b45309">' + esc(tr(lang, '(Pre-Seal · 43" Stool)', '(Pre-Sellar · Repisa 43")')) + '</text>',
+        f'<text x="134" y="{by(18.5):.1f}" text-anchor="end" font-size="10.8" font-weight="700" fill="#b45309">' + esc(tr(lang, '(Reused · 43" Stool)', '(Reusada · Repisa 43")')) + '</text>',
         f'<text x="134" y="{by(35.0):.1f}" text-anchor="end" font-size="10.9" font-weight="800" fill="#0284c7">' + esc(tr(lang, '35" Tile Bullnose', 'Bullnose a 35"')) + '</text>',
         f'<text x="134" y="{by(53.0):.1f}" text-anchor="end" font-size="11.0" font-weight="800" fill="#15803d">' + esc(tr(lang, 'West ~45-1/2"', 'Oeste ~45-1/2"')) + '</text>',
         f'<text x="134" y="{by(58.5):.1f}" text-anchor="end" font-size="10.8" font-weight="700" fill="#166534">' + esc(tr(lang, '(Assumed · Verify)', '(Asumido · Verificar)')) + '</text>',
@@ -219,25 +219,25 @@ def svg_order_of_work_strip(data: Dict[str, Any], lang: str, W: int = 966, H: in
          tr(lang, "1-5/8\" furring (#9×3\")", "Tiras 1-5/8\" (#9×3\")"),
          tr(lang, "1/2\" drywall & skim", "Tablaroca 1/2\" y pasta")),
         ("2", "#b45309", "#fffbeb",
-         tr(lang, "2. Cut & Seal Trim", "2. Cortar y Sellar"),
-         tr(lang, "Cut 43\" stool & casings", "Cortar repisa y marcos"),
-         tr(lang, "2 coats shellac or oil", "2 manos goma laca"),
-         tr(lang, "on all faces & cut ends", "en las 6 caras y cantos")),
+         tr(lang, "2. Stool & Casing", "2. Repisa y Marcos"),
+         tr(lang, "Make the 43\" stool", "Hacer repisa de 43\""),
+         tr(lang, "Reuse window casing", "Reusar marco ventana"),
+         tr(lang, "Count door casing", "Contar marco puerta")),
         ("3", "#0369a1", "#f0f9ff",
          tr(lang, "3. Casings & Tile", "3. Marcos y Azulejo"),
          tr(lang, "Set 43\" wood stool", "Fijar repisa de 43\""),
-         tr(lang, "5-1/2\" pine casings", "Chambranas de 5-1/2\""),
+         tr(lang, "Set window & door casing", "Fijar marcos"),
          tr(lang, "& 35\" tile bullnose", "y bullnose a 35\"")),
         ("4", "#0f766e", "#f0fdfa",
          tr(lang, "4. Tape 3 Spans", "4. Medir 3 Claros"),
          tr(lang, "Tape West, East, South", "Medir Oeste, Este, Sur"),
          tr(lang, "Recompute bay widths", "Recalcular paneles"),
-         tr(lang, "(Toilet check: PARKED)", "(Inodoro: EN ESPERA)")),
+         tr(lang, "Pull toilet for East", "Retirar inodoro (Este)")),
         ("5", "#d97706", "#fefce8",
          tr(lang, "5. Cut & Seal Ends", "5. Cortar y Sellar"),
          tr(lang, "Cut 18 pine sticks", "Cortar 18 tramos"),
-         tr(lang, "2 coats shellac or oil", "2 manos goma laca"),
-         tr(lang, "on every fresh cut", "en cada corte nuevo")),
+         tr(lang, "Seal every fresh cut", "Sellar cada corte"),
+         tr(lang, "end before nailing", "antes de clavar")),
         ("6", "#15803d", "#f0fdf4",
          tr(lang, "6. Paint & Nail", "6. Pintar y Clavar"),
          tr(lang, "Paint panel drywall", "Pintar paños de muro"),
@@ -268,7 +268,7 @@ def svg_order_of_work_strip(data: Dict[str, Any], lang: str, W: int = 966, H: in
         elif i == 1:
             p.append(f'<rect x="{mx + 14:.1f}" y="{my + 24}" width="{mw - 28:.1f}" height="26" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>')
             p.append(f'<rect x="{mx + 14:.1f}" y="{my + 24}" width="{mw - 28:.1f}" height="26" fill="none" stroke="#f59e0b" stroke-width="3.0" stroke-dasharray="4,2"/>')
-            p.append(f'<text x="{mx + mw / 2:.1f}" y="{my + 76}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#92400e">' + esc(tr(lang, "All 6 Sides", "6 Caras")) + '</text>')
+            p.append(f'<text x="{mx + mw / 2:.1f}" y="{my + 76}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#92400e">' + esc(tr(lang, "Reuse Casing", "Reusar Marco")) + '</text>')
         elif i == 2:
             p.append(f'<rect x="{mx + 12:.1f}" y="{my + 12}" width="22" height="70" fill="#fde68a" stroke="#92400e" stroke-width="1.3"/>')
             p.append(f'<rect x="{mx + mw - 36:.1f}" y="{my + 12}" width="24" height="70" fill="#bae6fd" stroke="#0284c7" stroke-width="1.3"/>')
@@ -342,7 +342,7 @@ def svg_west_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 5
         f'<rect x="{wx(45.5):.1f}" y="{wy(43.0):.1f}" width="{2.0 * S:.1f}" height="{43.0 * S:.1f}" fill="#bae6fd" stroke="#0369a1" stroke-width="1.1"/>',
         # 1/8" Frost silicone joint at 45-3/8" to 45-1/2"
         f'<rect x="{wx(45.375):.1f}" y="{wy(43.0):.1f}" width="{0.125 * S + 1.4:.1f}" height="{43.0 * S:.1f}" fill="#38bdf8"/>',
-        # Frosted window with 1x6 (5-1/2") pre-sealed solid pine casing & 43" wood stool
+        # Frosted window with reused casing & 43" wood stool
         f'<rect x="{wx(46.5):.1f}" y="{wy(81.0):.1f}" width="{31.5 * S:.1f}" height="{38.0 * S:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>',
         f'<rect id="we_win_glass" x="{wx(52.0):.1f}" y="{wy(75.5):.1f}" width="{20.5 * S:.1f}" height="{32.5 * S:.1f}" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>',
         f'<line x1="{wx(52.0):.1f}" y1="{wy(59.5):.1f}" x2="{wx(72.5):.1f}" y2="{wy(59.5):.1f}" stroke="#334155" stroke-width="2.0"/>',
@@ -350,7 +350,7 @@ def svg_west_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 5
         f'<text data-fit-rect="we_win_glass" x="{wx(62.25):.1f}" y="{wy(69.5):.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#78350f">' + esc(tr(lang, "Frosted", "Ventana")) + '</text>',
         f'<text data-fit-rect="we_win_glass" x="{wx(62.25):.1f}" y="{wy(65.0):.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#78350f">' + esc(tr(lang, "Window", "Esmerilada")) + '</text>',
         f'<text data-fit-rect="we_win_glass" x="{wx(62.25):.1f}" y="{wy(54.2):.1f}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#92400e">' + esc(tr(lang, '5-1/2" Pine', 'Pino 5-1/2"')) + '</text>',
-        f'<text data-fit-rect="we_win_glass" x="{wx(62.25):.1f}" y="{wy(49.8):.1f}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b45309">' + esc(tr(lang, "Pre-Seal 6 Sides", "Pre-Sellar")) + '</text>',
+        f'<text data-fit-rect="we_win_glass" x="{wx(62.25):.1f}" y="{wy(49.8):.1f}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b45309">' + esc(tr(lang, "Reused Casing", "Marco Reusado")) + '</text>',
         f'<rect x="{wx(50.125):.1f}" y="{wy(22.0):.1f}" width="{32.0 * S:.1f}" height="{22.0 * S:.1f}" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>',
         f'<line x1="{wx(50.125):.1f}" y1="{wy(20.5):.1f}" x2="{wx(82.125):.1f}" y2="{wy(20.5):.1f}" stroke="#94a3b8" stroke-width="1.2"/>',
         f'<text x="{wx(66.1):.1f}" y="{wy(12.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#1e3a8a">' + esc(tr(lang, '32" Tub End (22")', 'Tina 32" (22")')) + '</text>',
@@ -500,7 +500,7 @@ def svg_east_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 5
         f'font-size="10.9" font-weight="800" fill="#14532d">'
         + esc(tr(lang, '7-1/4" Pine Base (1/8" Shims)', 'Base Pino 7-1/4" (Calzas 1/8")')) + '</text>'
     )
-    p.append(f'<text x="{ex(58.6):.1f}" y="{ey(65.0):.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#475569">' + esc(tr(lang, "Parked Toilet (9-1/8\" to Pine)", "Inodoro en Espera (9-1/8\" al Pino)")) + '</text>')
+    p.append(f'<text x="{ex(58.6):.1f}" y="{ey(65.0):.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#475569">' + esc(tr(lang, "Toilet: Pull & Reset (9-1/8\" to Pine)", "Inodoro en Espera (9-1/8\" al Pino)")) + '</text>')
     # Horizontal Toilet GFCI outlet in Bay 3 (centered 15-1/2" AFF; horizontal vs vertical OPEN)
     t1_x = 35.0 + 38.4375
     p.append(f'<rect x="{ex(t1_x) - 10.2:.1f}" y="{ey(15.5) - 6.2:.1f}" width="20.4" height="12.5" rx="2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.1"/>')
@@ -673,18 +673,15 @@ def svg_south_pier_alternates(data: Dict[str, Any], lang: str, W: int = 510, H: 
         common_defs("sa"),
         f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
         f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="11.9" font-weight="800" fill="#1e3a2f">'
-        + esc(tr(lang, "4. SOUTH PIER ALTERNATES (OPEN PENDING CLEAR-SPAN TAPE)", "4. ALTERNATIVAS DE MOCHETA SUR (ABIERTO A MEDICIÓN)")) + '</text>',
+        + esc(tr(lang, "4. SOUTH PIER: ONE RULE FROM THE CLEAR-WOOD TAPE", "4. ALTERNATIVAS DE MOCHETA SUR (ABIERTO A MEDICIÓN)")) + '</text>',
         f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="10.9" font-weight="700" fill="#475569">'
         + esc(tr(lang, 'Clear Wood = 3/4" East Corner Stile Face to 5-1/2" Door Casing = ____ in.', 'Madera Libre = Cara 3/4" Montante Este a Chambrana 5-1/2" = ____ pulg.')) + '</text>',
         draw_pier(16.0, 32.625, 2,
                   tr(lang, '28"+ Clear: 2-Bay', '28"+ Libre: 2 Paneles'),
                   tr(lang, '~31-7/8" clear (2 @ 12-3/16")', '~31-7/8" libre (2 de 12-3/16")'), "#15803d"),
-        draw_pier(192.0, 27.125, 1,
-                  tr(lang, 'Option 1-Bay (< 28")', 'Opción 1 Panel (< 28")'),
-                  tr(lang, '~26-3/8" clear (21-3/8" · Rec.)', '~26-3/8" libre (21-3/8" · Rec.)'), "#b45309"),
-        draw_pier(346.0, 27.125, 2,
-                  tr(lang, 'Option 2-Narrow (< 28")', 'Opción 2 Angostos (< 28")'),
-                  tr(lang, '~26-3/8" clear (2 @ 9-7/16")', '~26-3/8" libre (2 de 9-7/16")'), "#0369a1"),
+        draw_pier(268.0, 27.125, 1,
+                  tr(lang, 'Under 28" Clear: 1-Bay', 'Menos de 28": 1 Panel'),
+                  tr(lang, '~26-3/8" clear (1 @ 21-3/8")', '~26-3/8" libre (1 de 21-3/8")'), "#b45309"),
     ]
     y_box = 322.0
     p.append(f'<rect x="16" y="{y_box:.1f}" width="{W - 32}" height="148" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>')
@@ -692,9 +689,8 @@ def svg_south_pier_alternates(data: Dict[str, Any], lang: str, W: int = 510, H: 
         (True, "#92400e", tr(lang, "CLOSED SOUTH DECISION RULE (ONE DATUM = CLEAR WOOD SPAN):", "REGLA DE DECISIÓN SUR (UN SOLO DATO = MADERA LIBRE):")),
         (False, "#0f172a", tr(lang, "1. Set 3/4\" East corner stile & 5-1/2\" door casing; tape clear wood = ____ in.", "1. Fijar montante Este (3/4\") y chambrana (5-1/2\"); medir claro = ____ pulg.")),
         (False, "#15803d", tr(lang, "• 28\" or wider clear wood: build 2-Bay Layout, bay = (clear − 7-1/2\") ÷ 2", "• 28\" o más libres: armar 2 Paneles, cada vano = (claro − 7-1/2\") ÷ 2")),
-        (False, "#15803d", tr(lang, "  (at ~31-7/8\" clear / ~32-5/8\" bare: 12-3/16\" bays, 10-1/16\" × 25\" sight).", "  (en ~31-7/8\" libres / ~32-5/8\" esquina: vanos 12-3/16\", libre 10-1/16\"×25\").")),
-        (False, "#b45309", tr(lang, "• Under 28\" clear wood (OPEN owner choice): Option 1-Bay (Recommended:", "• Menos de 28\" libres (decisión ABIERTA): Opción 1 Panel (Recomendada:")),
-        (False, "#b45309", tr(lang, "  clear − 5\", saves 1 stile) or Option 2-Narrow ((clear − 7-1/2\") ÷ 2).", "  claro − 5\", ahorra 1 montante) u Opción 2 Angostos ((claro − 7-1/2\") ÷ 2).")),
+        (False, "#15803d", tr(lang, "  (at ~31-7/8\" clear / ~32-5/8\" bare: 12-3/16\" bays, 10-1/16\" × 27-1/4\" sight).", "  (en ~31-7/8\" libres / ~32-5/8\" esquina: vanos 12-3/16\", libre 10-1/16\"×25\").")),
+        (False, "#b45309", tr(lang, "• Under 28\" clear wood: build 1 bay, bay = clear − 5\" (2 stiles).", "• Menos de 28\" libres: 1 panel, vano = claro − 5\" (2 montantes).")),
     ]
     for idx, (bold, col, txt) in enumerate(lines):
         p.append(f'<text x="25" y="{y_box + 20 + idx * 21.0:.1f}" font-size="10.8" font-weight="{"800" if bold else "700"}" fill="{col}">{esc(txt)}</text>')
@@ -789,15 +785,15 @@ def svg_wall_section_43(data: Dict[str, Any], lang: str, W: int = 470, H: int = 
         f'<rect x="{x_wd:.1f}" y="{sy(42.25):.1f}" width="{w_wd:.1f}" height="{5.5 * S:.1f}" fill="#bbf7d0" stroke="#166534" stroke-width="1.3"/>',
         f'<polygon points="{x_wd + w_wd:.1f},{sy(42.25):.1f} {x_wd + w_cap - 1.0:.1f},{sy(42.25):.1f} {x_wd + w_wd:.1f},{sy(41.1875):.1f}" fill="#fde68a" stroke="#b45309" stroke-width="1.1"/>',
         f'<rect x="{x_wd:.1f}" y="{sy(36.75):.1f}" width="{w_wd:.1f}" height="{29.375 * S:.1f}" fill="#ecfdf5" stroke="#15803d" stroke-width="1.3"/>',
-        f'<rect x="{x_dw:.1f}" y="{sy(36.75):.1f}" width="{w_wd:.1f}" height="{1.0625 * S:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.0"/>',
-        f'<rect x="{x_dw:.1f}" y="{sy(10.6875):.1f}" width="{w_wd:.1f}" height="{1.0625 * S:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.0"/>',
+        f'<rect x="{x_wd + w_wd:.1f}" y="{sy(36.75):.1f}" width="{w_wd:.1f}" height="{1.0625 * S:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.0"/>',
+        f'<rect x="{x_wd + w_wd:.1f}" y="{sy(8.4375):.1f}" width="{w_wd:.1f}" height="{1.0625 * S:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.0"/>',
         f'<rect x="{x_wd:.1f}" y="{sy(7.375):.1f}" width="{w_wd:.1f}" height="{7.25 * S:.1f}" fill="#bbf7d0" stroke="#166534" stroke-width="1.5"/>',
-        # Fastener lines: 2" vertical nail cap-to-rail, 2-1/2" rail & base nails into stud/furring, angled 2-1/2" stile toe-nails into rail & base
+        # Fastener lines: 2" vertical nail cap-to-rail; 2-1/2" nails straight into stud/furring at rail, stile and base (no toe-nails, no glue)
         f'<line x1="{x_wd + 3.4:.1f}" y1="{sy(43.0):.1f}" x2="{x_wd + 3.4:.1f}" y2="{sy(41.0):.1f}" stroke="#1e3a8a" stroke-width="1.7"/>',
         f'<line x1="{x_wd + w_wd + 1:.1f}" y1="{sy(39.5):.1f}" x2="{x_stud + 11:.1f}" y2="{sy(39.5):.1f}" stroke="#1e3a8a" stroke-width="1.8"/>',
         f'<line x1="{x_wd + w_wd + 1:.1f}" y1="{sy(5.5):.1f}" x2="{x_stud + 11:.1f}" y2="{sy(5.5):.1f}" stroke="#1e3a8a" stroke-width="1.8"/>',
-        f'<line x1="{x_wd + w_wd:.1f}" y1="{sy(35.3):.1f}" x2="{x_wd + 1.5:.1f}" y2="{sy(37.9):.1f}" stroke="#1d4ed8" stroke-width="1.6"/>',
-        f'<line x1="{x_wd + w_wd:.1f}" y1="{sy(11.1):.1f}" x2="{x_wd + 1.5:.1f}" y2="{sy(8.5):.1f}" stroke="#1d4ed8" stroke-width="1.6"/>',
+        f'<line x1="{x_wd + w_wd + 1:.1f}" y1="{sy(30.0):.1f}" x2="{x_stud + 11:.1f}" y2="{sy(30.0):.1f}" stroke="#1d4ed8" stroke-width="1.6"/>',
+        f'<line x1="{x_wd + w_wd + 1:.1f}" y1="{sy(14.0):.1f}" x2="{x_stud + 11:.1f}" y2="{sy(14.0):.1f}" stroke="#1d4ed8" stroke-width="1.6"/>',
         f'<rect x="{x_wd - 1:.1f}" y="{sy(0.125) - 1.5:.1f}" width="{w_wd + 4:.1f}" height="3.2" fill="#f59e0b" stroke="#92400e" stroke-width="0.9"/>',
         f'<rect x="18" y="{sy(0):.1f}" width="116" height="12" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.6"/>',
     ]
@@ -877,8 +873,7 @@ def svg_typical_bay_detail(data: Dict[str, Any], lang: str, W: int = 470, H: int
         (tr(lang, "East Side Bays 1 & 3", "Este Laterales (Paneles 1 y 3)"), '12-1/16"', '9-15/16" × 27-1/4"'),
         (tr(lang, "East Center Bay 2 (Toilet)", "Este Central (Panel 2 Inodoro)"), '12-1/8"', '10" × 27-1/4"'),
         (tr(lang, "South 2-Bay (28\"+ clear)", "Sur 2 Paneles (28\"+ libre)"), '12-3/16"', '10-1/16" × 27-1/4"'),
-        (tr(lang, "South Option 1-Bay (< 28\")", "Sur Opción 1 Panel (< 28\")"), '21-3/8"', '19-1/4" × 27-1/4"'),
-        (tr(lang, "South Option 2-Narrow (< 28\")", "Sur Opción 2 Angostos (< 28\")"), '9-7/16"', '7-5/16" × 27-1/4"'),
+        (tr(lang, "South 1-Bay (under 28\")", "Sur 1 Panel (< 28\")"), '21-3/8"', '19-1/4" × 27-1/4"'),
     ]
     for idx, (c1, c2, c3) in enumerate(trows):
         ry = 304 + idx * 25.5
@@ -902,7 +897,7 @@ def svg_four_cap_terminations(data: Dict[str, Any], lang: str, W: int = 540, H: 
         f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="12.0" font-weight="800" fill="#1e3a2f">'
         + esc(tr(lang, '8. FOUR CAP-END TERMINATION DETAILS (43" AFF · 3/4" PINE)', '8. CUATRO DETALLES DE REMATE DE TAPA SUPERIOR (43" SNPT)')) + '</text>',
         f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="10.9" font-weight="700" fill="#475569">'
-        + esc(tr(lang, "Schematic Details · Brush 2 Coats Shellac or Oil Sealer on Every Cut End", "Detalles Esquemáticos · Sellar Todo Canto Cortado con 2 Manos de Goma Laca")) + '</text>',
+        + esc(tr(lang, "Schematic Details · Seal Every Fresh Cut End", "Detalles Esquemáticos · Sellar Cada Corte")) + '</text>',
         # (a) Butt into 1x6 (5-1/2") solid pine door casing
         '<rect x="16" y="48" width="246" height="226" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>',
         f'<text x="139" y="67" text-anchor="middle" font-size="11.1" font-weight="800" fill="#1e3a2f">' + esc(tr(lang, '(a) Butt Into 5-1/2" Door Casing', '(a) Tope Contra Chambrana 5-1/2"')) + '</text>',
@@ -928,7 +923,7 @@ def svg_four_cap_terminations(data: Dict[str, Any], lang: str, W: int = 540, H: 
         f'<text x="348" y="106" text-anchor="middle" font-size="10.9" font-weight="800" fill="#b91c1c">' + esc(tr(lang, '43" TOP PLANE', 'NIVEL 43" SNPT')) + '</text>',
         f'<text x="457" y="165" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0369a1">' + esc(tr(lang, '35" Tile Bullnose', 'Bullnose a 35"')) + '</text>',
         f'<text x="457" y="182" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0284c7">' + esc(tr(lang, '1/8" Frost Silicone', '1/8" Silicona Frost')) + '</text>',
-        f'<text x="401" y="246" text-anchor="middle" font-size="10.8" font-weight="800" fill="#92400e">' + esc(tr(lang, "Pre-Seal All 6 Stool & Casing Sides", "Pre-Sellar las 6 Caras de Repisa/Marco")) + '</text>',
+        f'<text x="401" y="246" text-anchor="middle" font-size="10.8" font-weight="800" fill="#92400e">' + esc(tr(lang, "Seal Any Fresh Cut on Stool & Casing", "Sellar Cortes en Repisa y Marco")) + '</text>',
         f'<text x="401" y="263" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">' + esc(tr(lang, 'Tile stops at outer edge of 5-1/2" casing', 'Azulejo termina al exterior del marco')) + '</text>',
         # (c) Stop against 35" wet-wall 2"x6" bullnose
         '<rect x="16" y="288" width="246" height="228" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>',
@@ -1020,14 +1015,16 @@ def svg_wood_to_tile_joint(data: Dict[str, Any], lang: str, W: int = 410, H: int
         oy = 284.0
         p.append(lbl(ox, 258, title, col="#7c2d12" if proud else "#075985", fs=10.6))
         p.append(framing(ox, oy, -5.0, 5.4))
-        p.append(rect(ox, oy, -5.0, 0, 0, 0.5, DW, "#64748b"))
-        p.append(rect(ox, oy, -5.0, 0.5, -2.0, 0.875, TILE, "#0284c7"))
-        p.append(rect(ox, oy, -2.0, 0.5, 0, 0.875, BULL, "#0369a1", 1.3))
+        tb = 0.5 if proud else 0.875   # tile back (backer, plus build-out for flush)
+        tf = tb + 0.375                # tile face
+        p.append(rect(ox, oy, -5.0, 0, 0, tb, DW, "#64748b"))
+        p.append(rect(ox, oy, -5.0, tb, -2.0, tf, TILE, "#0284c7"))
+        p.append(rect(ox, oy, -2.0, tb, 0, tf, BULL, "#0369a1", 1.3))
         fur = 1.625 if proud else 0.0
         if proud:
             p.append(rect(ox, oy, 0.125, 0, 5.4, fur, FUR, "#a16207"))
-        face = fur + 0.5 + 0.75 if proud else 0.875
-        dw1 = fur + 0.5 if proud else 0.125
+        face = fur + 0.5 + 0.75 if proud else 1.25
+        dw1 = fur + 0.5 if proud else 0.5
         p.append(rect(ox, oy, 0.125, fur, 5.4, dw1, DW, "#64748b"))
         if proud:
             p.append(rect(ox, oy, 0.125, 0.875, 0.875, face, PINE, "#15803d", 1.4))      # end-cap return
@@ -1037,9 +1034,9 @@ def svg_wood_to_tile_joint(data: Dict[str, Any], lang: str, W: int = 410, H: int
             notes = [tr(lang, 'Full-height pine end-cap,', 'Remate de pino completo,'), tr(lang, 'primed all 6 sides, 1/8" off', 'imprimado 6 caras, a 1/8"'),
                      tr(lang, 'the bullnose + Frost silicone;', 'del bullnose + silicona Frost;'), tr(lang, 'mitered 1×2 cap return.', 'tapa 1×2 con retorno a inglete.')]
         else:
-            p.append(rect(ox, oy, 0.125, 0.125, 2.625, face, PINE, "#15803d", 1.4))
-            p.append(rect(ox, oy, 2.625, 0.125, 5.4, face, DW, "#64748b"))
-            p.append(rect(ox, oy, 0.0, 0.5, 0.125, 0.875, SIL, "#0284c7", 1.0))
+            p.append(rect(ox, oy, 0.125, 0, 5.4, 0.5, DW, "#64748b"))
+            p.append(rect(ox, oy, 0.125, 0.5, 2.625, 1.25, PINE, "#15803d", 1.4))
+            p.append(rect(ox, oy, 0.0, 0.875, 0.125, 1.25, SIL, "#0284c7", 1.0))
             p.append(f'<path d="M {ox + 0.125 * s:.1f},{oy + 0.125 * s:.1f} L {ox + 0.125 * s:.1f},{oy + (face + 0.75) * s:.1f} L {ox + 5.4 * s:.1f},{oy + (face + 0.75) * s:.1f}" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="5 3"/>')
             notes = [tr(lang, 'Pine face flush with the tile;', 'Pino a ras del azulejo;'), tr(lang, '1/8" Frost silicone joint;', 'junta Frost 1/8";'),
                      tr(lang, '1×2 cap mitered back to', 'tapa 1×2 con inglete'), tr(lang, 'the wall (self-return).', 'de regreso al muro.')]

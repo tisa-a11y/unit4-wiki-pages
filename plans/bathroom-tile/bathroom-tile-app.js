@@ -92,9 +92,9 @@
         pillEn: "1. Floor & Prep",
         pillEs: "1. Piso y Prep",
         pillRu: "1. Пол и база",
-        badgeEn: "Step 1 of 5 · Floor Grout (#93 Warm Gray), 3\"×12\" Base & Pre-Tile Gate",
-        badgeEs: "Paso 1 de 5 · Boquilla de Piso (#93 Warm Gray), Zoclo 3\"×12\" y Filtro Previo",
-        badgeRu: "Шаг 1 из 5 · Затирка пола (#93 Warm Gray), плинтус 3\"×12\" и проверка",
+        badgeEn: "Step 1 of 5 · Floor Grout (#93 Warm Gray) & Pre-Tile Gate",
+        badgeEs: "Paso 1 de 5 · Boquilla de Piso (#93 Warm Gray) y Filtro Previo",
+        badgeRu: "Шаг 1 из 5 · Затирка пола (#93 Warm Gray) и проверка",
         titleEn: "Verify Window & Waterproofing, Grout 12\"×24\" Floor & Cover with Ram Board",
         titleEs: "Verifica Ventana e Impermeabilización, Emboquilla Piso 12\"×24\" y Cubre con Ram Board",
         titleRu: "Проверьте окно и гидроизоляцию, затрите пол 12\"×24\" и укройте картоном",
@@ -104,8 +104,8 @@
         whereRu: "Работайте по уложенному матовому керамограниту Calacatta Gem 12\"×24\" по направлению к южной двери.",
         grabRows: [
           {
-            key: t("Floor Grout & Base", "Boquilla Piso y Zoclo", "Затирка пола и плинтус"),
-            val: t("MAPEI #93 Warm Gray (floor only); dry-wall base is the 1×8 pine wainscot base", "MAPEI #93 Warm Gray (solo piso); el zoclo en muros secos es la base de pino 1×8", "MAPEI #93 Warm Gray (только пол) + 18 шт. плинтуса 3\"×12\""),
+            key: t("Floor Grout", "Boquilla de Piso", "Затирка пола"),
+            val: t("MAPEI #93 Warm Gray (floor only); dry-wall base is the 1×8 pine wainscot base", "MAPEI #93 Warm Gray (solo piso); el zoclo en muros secos es la base de pino 1×8", "MAPEI #93 Warm Gray (только пол); на сухих стенах — сосновый плинтус 1×8"),
             tag: t("Floor only", "Solo piso", "Пол")
           },
           {
@@ -134,9 +134,9 @@
           },
           {
             id: "t1c",
-            en: "Grout the 12\"×24\" floor in #93 Warm Gray. No tile base on the dry walls: the pine wainscot base goes there.",
-            es: "Emboquilla el piso 12\"×24\" con #93 Warm Gray. Sin zoclo de azulejo en muros secos: ahí va la base de pino.",
-            ru: "Установите 18 шт. плинтуса 3\"×12\" в сухих зонах и затрите пол 12\"×24\" составом #93 Warm Gray."
+            en: "Grout the 12\"×24\" floor in #93 Warm Gray; leave the dry walls bare at the floor for the pine wainscot base.",
+            es: "Emboquilla el piso 12\"×24\" con #93 Warm Gray; dejar los muros secos sin zoclo de azulejo para la base de pino.",
+            ru: "Затрите пол 12\"×24\" составом #93 Warm Gray; сухие стены оставьте без плиточного плинтуса под сосновый плинтус."
           },
           {
             id: "t1d",
@@ -148,9 +148,9 @@
         guardEn: "Do not start wall tile until the frosted window, solid 1×6 pine casing, and RedGard photo check pass. Never use #77 Frost on the floor.",
         guardEs: "No inicies azulejo de muro sin ventana esmerilada, marco de pino 1×6 y foto de RedGard aprobada. Nunca uses #77 Frost en el piso.",
         guardRu: "Не начинайте облицовку стен без готового окна, соснового наличника 1×6 и фото гидроизоляции RedGard.",
-        checkEn: "Floor grouted in #93 Warm Gray, 3\"×12\" base set, Ram Board taped down, and wall tile stock verified.",
-        checkEs: "Piso con boquilla #93 Warm Gray, zoclo colocado, Ram Board sellado y material de muro verificado.",
-        checkRu: "Пол затёрт (#93 Warm Gray), плинтус установлен, Ram Board проклеен, запас плитки проверен."
+        checkEn: "Floor grouted in #93 Warm Gray, Ram Board taped down, and wall tile stock verified.",
+        checkEs: "Piso con boquilla #93 Warm Gray, Ram Board sellado y material de muro verificado.",
+        checkRu: "Пол затёрт (#93 Warm Gray), Ram Board проклеен, запас плитки проверен."
       },
       {
         num: 2,
@@ -441,7 +441,7 @@
     var swingArc = "M " + bx(doorLatchX).toFixed(1) + " " + by(H).toFixed(1) + " A " + (28 * S).toFixed(1) + " " + (28 * S).toFixed(1) + " 0 0 1 " + bx(doorHingeX).toFixed(1) + " " + by(H + 28).toFixed(1);
     return '<div class="u4h-svg-wrap"><svg viewBox="0 0 ' + svgW + ' ' + svgH + '" role="img" aria-label="Step 1 Bathroom Floor Grout Plan">' +
       '<rect x="0" y="0" width="' + svgW + '" height="' + svgH + '" fill="#f8fafc" rx="8"/>' +
-      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0f172a">STEP 1 · FLOOR GROUT (#93 WARM GRAY) &amp; 3"×12" BASE (1:1)</text>' +
+      '<text x="' + (svgW / 2).toFixed(1) + '" y="22" text-anchor="middle" font-size="11.6" font-weight="800" fill="#0f172a">STEP 1 · FLOOR GROUT (#93 WARM GRAY)</text>' +
       '<text x="' + bx(W / 2).toFixed(1) + '" y="40" text-anchor="middle" font-size="8.4" font-weight="700" fill="#475569">← 72-1/8" Width (66"×32" Tub + East Valve Pocket) · 82-1/8" Depth →</text>' +
       compassRoseTileSvg(svgW - 32, 70) +
       '<rect x="' + ox + '" y="' + oy + '" width="' + (W * S).toFixed(1) + '" height="' + (H * S).toFixed(1) + '" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.6"/>' +

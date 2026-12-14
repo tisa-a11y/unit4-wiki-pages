@@ -280,13 +280,13 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
     w_rows = [
         (tr(lang, "West Baseboard", "Base Oeste"), tr(lang, '0" – 45-3/8" (7-1/4" pine on 1/8" shims)', '0" – 45-3/8" (pino 7-1/4" sobre calzas 1/8")'), "1"),
         (tr(lang, "Stile 1 (Left)", "Montante 1 (Izq.)"), tr(lang, '0" – 2-1/2" (29-3/8" tall, nails to stud)', '0" – 2-1/2" (alto 29-3/8", clavado a poste)'), "3"),
-        (tr(lang, "Bay 1 (Left)", "Panel 1 (Izq.)"), tr(lang, '2-1/2" – 14-1/4" (11-3/4" bay · 9-5/8" × 27-1/4" sight)', '2-1/2" – 14-1/4" (vano 11-3/4" · 9-5/8"×27-1/4" libre)'), "9"),
+        (tr(lang, "Bay 1 (Left)", "Panel 1 (Izq.)"), tr(lang, '2-1/2" – 14-1/4" (11-3/4" bay · 9-5/8" × 27-1/4" sight)', '2-1/2" – 14-1/4" (vano 11-3/4" · 9-5/8"×27-1/4" libre)'), "13"),
         (tr(lang, "Stile 2", "Montante 2"), tr(lang, '14-1/4" – 16-3/4" (nail 2-1/2" 15-ga SS into stud; no glue)', '14-1/4" – 16-3/4" (clavar 2-1/2" a riel y base)'), "3"),
-        (tr(lang, "Bay 2 (Center)", "Panel 2 (Centro)"), tr(lang, '16-3/4" – 28-5/8" (11-7/8" bay · 9-3/4"×27-1/4" sight)', '16-3/4" – 28-5/8" (vano 11-7/8" · 9-3/4"×27-1/4" libre)'), "10"),
+        (tr(lang, "Bay 2 (Center)", "Panel 2 (Centro)"), tr(lang, '16-3/4" – 28-5/8" (11-7/8" bay · 9-3/4"×27-1/4" sight)', '16-3/4" – 28-5/8" (vano 11-7/8" · 9-3/4"×27-1/4" libre)'), "12"),
         (tr(lang, "Stile 3", "Montante 3"), tr(lang, '28-5/8" – 31-1/8" (nail 2-1/2" 15-ga SS into stud; no glue)', '28-5/8" – 31-1/8" (clavar 2-1/2" a riel y base)'), "3"),
-        (tr(lang, "Bay 3 (Right)", "Panel 3 (Der.)"), tr(lang, '31-1/8" – 42-7/8" (11-3/4" bay · 9-5/8" × 27-1/4" sight)', '31-1/8" – 42-7/8" (vano 11-3/4" · 9-5/8"×27-1/4" libre)'), "11"),
+        (tr(lang, "Bay 3 (Right)", "Panel 3 (Der.)"), tr(lang, '31-1/8" – 42-7/8" (11-3/4" bay · 9-5/8" × 27-1/4" sight)', '31-1/8" – 42-7/8" (vano 11-3/4" · 9-5/8"×27-1/4" libre)'), "13"),
         (tr(lang, "Stile 4 (At Tile)", "Montante 4 (Azulejo)"), tr(lang, '42-7/8" – 45-3/8" (plus 1/8" Frost silicone to 45-1/2")', '42-7/8" – 45-3/8" (más 1/8" silicona Frost a 45-1/2")'), "4"),
-        (tr(lang, "Rail / Cap / Cove", "Riel / Nariz / Moldura"), tr(lang, '0" – 45-3/8" (43" AFF / 44-3/4" subfloor)', '0" – 45-3/8" (43" SNPT / 44-3/4" subpiso)'), "7, 8, 17"),
+        (tr(lang, "Rail / Cap / Cove", "Riel / Nariz / Moldura"), tr(lang, '0" – 45-3/8" (43" AFF / 44-3/4" subfloor)', '0" – 45-3/8" (43" SNPT / 44-3/4" subpiso)'), tr(lang, "7, 9, owned cove", "7, 9, moldura propia")),
     ]
     w_tbl = "".join(
         f'<tr><td class="nowrap"><strong>{htxt(a)}</strong></td><td class="num">{htxt(b)}</td><td class="num nowrap">{htxt(c)}</td></tr>'
@@ -317,8 +317,8 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
             tr(lang, 'BW-03 — West Sink Wall Face-On Elevation (Drawn on Assumed ~45-1/2" Span — Verify in Field)', 'BW-03 — Alzado Frontal Muro Oeste Lavabo (Dibujado sobre Claro Asumido ~45-1/2" — Verificar en Obra)'),
             tr(lang, "West Wall · Equal Scale", "Muro Oeste · Escala Igual"),
             bw03_body, ftr_l, ftr_r,
-            f'<div class="ok-bar"><strong>{htxt(tr(lang, "WEST MEASUREMENT BOUNDARY & WINDOW SEALING:", "LÍMITE DE MEDICIÓN OESTE Y SELLADO DE VENTANA:"))}</strong> '
-            f'{htxt(tr(lang, "Measured clear from the 3/4\" projecting face of the perpendicular South 1×6 (5-1/2\") door casing (0\") to the West 35\" shower tile bullnose edge (~45-1/2\", deducting 1/8\" Frost silicone joint to give 45-3/8\" wood). Cut and seal all 6 sides of 5-1/2\" pine window casing and 43\" wood stool twice before install.", "Medido libre desde la cara saliente de 3/4\" de la chambrana perpendicular Sur 1×6 (0\") hasta el bullnose Oeste a 35\" (~45-1/2\", restando 1/8\" de silicona Frost para dar 45-3/8\" de madera). Cortar y pre-sellar las 6 caras de chambrana 5-1/2\" y repisa 43\" con 2 manos antes de instalar."))}</div>',
+            f'<div class="ok-bar"><strong>{htxt(tr(lang, "WEST MEASUREMENT BOUNDARY & WINDOW CASING:", "LÍMITE DE MEDICIÓN OESTE Y SELLADO DE VENTANA:"))}</strong> '
+            f'{htxt(tr(lang, "Measured clear from the 3/4\" projecting face of the perpendicular South 1×6 (5-1/2\") door casing (0\") to the West 35\" shower tile bullnose edge (~45-1/2\", deducting 1/8\" Frost silicone joint to give 45-3/8\" wood). Window casing is reused; seal any fresh cut on the casing or the 43\" stool before install.", "Medido libre desde la cara saliente de 3/4\" de la chambrana perpendicular Sur 1×6 (0\") hasta el bullnose Oeste a 35\" (~45-1/2\", restando 1/8\" de silicona Frost para dar 45-3/8\" de madera). Cortar y pre-sellar las 6 caras de chambrana 5-1/2\" y repisa 43\" con 2 manos antes de instalar."))}</div>',
         )
     )
 
@@ -327,13 +327,13 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         (tr(lang, "Tile Joint", "Junta Azulejo"), tr(lang, '0" – 1/8" (Frost 100% silicone movement joint)', '0" – 1/8" (junta de movimiento silicona Frost)'), "—"),
         (tr(lang, "East Baseboard", "Base Este"), tr(lang, '1/8" – 47-1/8" (47" wood · 7-1/4" pine on 1/8" shims)', '1/8" – 47-1/8" (47" madera · pino 7-1/4" y calzas)'), "1"),
         (tr(lang, "Stile 1 (At Tile)", "Montante 1 (Azulejo)"), tr(lang, '1/8" – 2-5/8" (29-3/8" tall, nails to East furring)', '1/8" – 2-5/8" (alto 29-3/8", clavado a tiras Este)'), "5"),
-        (tr(lang, "Bay 1 (Left)", "Panel 1 (Izq.)"), tr(lang, '2-5/8" – 14-11/16" (12-1/16" · 9-15/16"×27-1/4" sight)', '2-5/8" – 14-11/16" (12-1/16" · 9-15/16"×27-1/4" libre)'), "12"),
+        (tr(lang, "Bay 1 (Left)", "Panel 1 (Izq.)"), tr(lang, '2-5/8" – 14-11/16" (12-1/16" · 9-15/16"×27-1/4" sight)', '2-5/8" – 14-11/16" (12-1/16" · 9-15/16"×27-1/4" libre)'), "14"),
         (tr(lang, "Stile 2", "Montante 2"), tr(lang, '14-11/16" – 17-3/16" (nail 2-1/2" 15-ga SS into stud; no glue)', '14-11/16" – 17-3/16" (clavar 2-1/2" a riel y base)'), "5"),
-        (tr(lang, "Bay 2 (Toilet)", "Panel 2 (Inodoro)"), tr(lang, '17-3/16" – 29-5/16" (12-1/8" · 10"×27-1/4" sight)', '17-3/16" – 29-5/16" (12-1/8" · 10"×27-1/4" libre)'), "13"),
+        (tr(lang, "Bay 2 (Toilet)", "Panel 2 (Inodoro)"), tr(lang, '17-3/16" – 29-5/16" (12-1/8" · 10"×27-1/4" sight)', '17-3/16" – 29-5/16" (12-1/8" · 10"×27-1/4" libre)'), "15"),
         (tr(lang, "Stile 3", "Montante 3"), tr(lang, '29-5/16" – 31-13/16" (nail 2-1/2" 15-ga SS into stud; no glue)', '29-5/16" – 31-13/16" (clavar 2-1/2" a riel y base)'), "6"),
-        (tr(lang, "Bay 3 (Right)", "Panel 3 (Der.)"), tr(lang, '31-13/16" – 43-7/8" (12-1/16" · toilet GFCI ~38-7/16")', '31-13/16" – 43-7/8" (12-1/16" · GFCI a ~38-7/16")'), "14"),
+        (tr(lang, "Bay 3 (Right)", "Panel 3 (Der.)"), tr(lang, '31-13/16" – 43-7/8" (12-1/16" · toilet GFCI ~38-7/16")', '31-13/16" – 43-7/8" (12-1/16" · GFCI a ~38-7/16")'), "16"),
         (tr(lang, "Stile 4 (Corner)", "Montante 4 (Esquina)"), tr(lang, '43-7/8" – 47-1/8" (3-1/4" Option A: 2-1/2" + 3/4")', '43-7/8" – 47-1/8" (3-1/4" Opción A: 2-1/2" + 3/4")'), "2"),
-        (tr(lang, "Rail / Cap / Cove", "Riel / Nariz / Moldura"), tr(lang, 'Rail & cap 47" (to 47-1/8") · cove 46-1/4" (to 46-3/8")', 'Riel y nariz 47" (a 47-1/8") · moldura 46-1/4" (a 46-3/8")'), "7, 2, 17"),
+        (tr(lang, "Rail / Cap / Cove", "Riel / Nariz / Moldura"), tr(lang, 'Rail & cap 47" (to 47-1/8") · cove 46-1/4" (to 46-3/8")', 'Riel y nariz 47" (a 47-1/8") · moldura 46-1/4" (a 46-3/8")'), tr(lang, "7, 9, owned cove", "7, 9, moldura propia")),
     ]
     e_tbl = "".join(
         f'<tr><td class="nowrap"><strong>{htxt(a)}</strong></td><td class="num">{htxt(b)}</td><td class="num nowrap">{htxt(c)}</td></tr>'
@@ -353,15 +353,15 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         '          <ul>'
         f'            <li>{htxt(tr(lang, "Left (pink membrane): Wet shower zone stopping at 35\" seam.", "Izquierda (membrana rosa): Zona húmeda hasta la junta de 35\"."))}</li>'
         f'            <li>{htxt(tr(lang, "Right (green drywall): ~47-1/8\" East dry wall over 1-5/8\" furring.", "Derecha (tablaroca verde): Muro seco Este (~47-1/8\") sobre tiras 1-5/8\"."))}</li>'
-        f'            <li>{htxt(tr(lang, "Lower right: Parked toilet zone & open toilet GFCI cutout.", "Abajo derecha: Zona de inodoro en espera y recorte GFCI abierto."))}</li>'
+        f'            <li>{htxt(tr(lang, "Lower right: toilet zone (pull and reset) & toilet GFCI cutout.", "Abajo derecha: Zona de inodoro en espera y recorte GFCI abierto."))}</li>'
         '          </ul>'
         '        </div>'
         '      </div>'
         f'      <h2>{htxt(tr(lang, "East Tape Stations (Assumed ~47-1/8\" Span — Verify)", "Estaciones Muro Este (Claro Asumido ~47-1/8\" — Verificar)"))}</h2>'
         f'      <table class="compact-tbl"><thead><tr><th style="width:27%;">{htxt(tr(lang, "Piece", "Pieza"))}</th><th>{htxt(tr(lang, "From 35\" Tile Edge (0\")", "Desde Azulejo a 35\" (0\")"))}</th><th style="width:16%;">{htxt(tr(lang, "Stick", "Tramo"))}</th></tr></thead><tbody>{e_tbl}</tbody></table>'
         '    </div>'
-        f'    <div class="note-box nb-warn"><strong>{htxt(tr(lang, "TOILET GFCI HEIGHT & ORIENTATION (OPEN — SPEC LISTS 13\" AFF):", "ALTURA Y ORIENTACIÓN GFCI INODORO (ABIERTO — ESPEC. 13\" SNPT):"))}</strong> '
-        f'{htxt(tr(lang, "Recommended: mount horizontal at 15-1/2\" AFF center in Bay 3 (~38-7/16\" from 35\" tile, over 36\" from tub rim; plate bottom at 14-1/8\" clears 10-11/16\" bead by 3-7/16\"), or horizontal at existing 13\" AFF spec height (plate bottom at 11-5/8\", clearing bead by 15/16\") with flush box extender (CEC 314.20). East = ____ in.", "Recomendado: montar horizontal a 15-1/2\" SNPT en Panel 3 (~38-7/16\" desde 35\", a más de 36\" de la tina; base de placa a 14-1/8\" libra por 3-7/16\" el junquillo de 10-11/16\"), o horizontal en los 13\" SNPT actuales (base de placa a 11-5/8\", libre 15/16\") con extensor a ras (CEC 314.20). Este = ____ pulg."))}</div>'
+        f'    <div class="note-box nb-warn"><strong>{htxt(tr(lang, "TOILET GFCI (CENTER 15-1/2\" AFF · HORIZONTAL OR VERTICAL OPEN):", "ALTURA Y ORIENTACIÓN GFCI INODORO (ABIERTO — ESPEC. 13\" SNPT):"))}</strong> '
+        f'{htxt(tr(lang, "Center at 15-1/2\" AFF in Bay 3 (~38-7/16\" from the 35\" tile, over 36\" from the tub rim) with a flush box extender (CEC 314.20). Horizontal plate: bottom 14-1/8\", 5-11/16\" above the 8-7/16\" bead top. Vertical plate: bottom 13-1/4\", 4-13/16\" above the bead. East = ____ in.", "Centro a 15-1/2\" SNPT en Panel 3 con extensor a ras. Este = ____ pulg."))}</div>'
         '  </div>'
         '</div>'
     )
@@ -372,7 +372,7 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
             tr(lang, "East Wall · Equal Scale", "Muro Este · Escala Igual"),
             bw04_body, ftr_l, ftr_r,
             f'<div class="ok-bar"><strong>{htxt(tr(lang, "EAST 1-5/8\" FURRING (#9 × 3\" SCREWS), 2-1/2\" STAINLESS NAILS & CORNER:", "ENGROSADO ESTE DE 1-5/8\" (TORNILLOS #9 × 3\"), CLAVOS INOX DE 2-1/2\" Y ESQUINA:"))}</strong> '
-            f'{htxt(tr(lang, "1-5/8\" solid-wood furring (#9 × 3\" structural screws into every 2×4 stud) + 1/2\" drywall leaves 9-7/8\" drain center to drywall and 9-1/8\" to 3/4\" pine (16-1/2\" tank clearance PARKED). Drive 2-1/2\" 15- or 16-gauge stainless nails into the screwed furring (1-1/4\" bite). East corner stile is 3-1/4\" from Stick 2.", "Tiras de madera de 1-5/8\" (tornillos #9 × 3\" en cada poste 2×4) + tablaroca 1/2\" dejan 9-7/8\" del drenaje a tablaroca y 9-1/8\" al pino 3/4\" (tanque de 16-1/2\" EN ESPERA). Clavar inox 2-1/2\" calibre 15 o 16 a las tiras (agarre 1-1/4\"). Montante esquina Este mide 3-1/4\" del Tramo 2."))}</div>',
+            f'{htxt(tr(lang, "1-5/8\" solid-wood furring (#9 × 3\" structural screws into every 2×4 stud) + 1/2\" drywall leaves 9-7/8\" drain center to drywall and 9-1/8\" to 3/4\" pine (check tank clearance before resetting the toilet). Drive 2-1/2\" 15- or 16-gauge stainless nails into the screwed furring (1-1/4\" bite). East corner stile is 3-1/4\" from Stick 2.", "Tiras de madera de 1-5/8\" (tornillos #9 × 3\" en cada poste 2×4) + tablaroca 1/2\" dejan 9-7/8\" del drenaje a tablaroca y 9-1/8\" al pino 3/4\" (tanque de 16-1/2\" EN ESPERA). Clavar inox 2-1/2\" calibre 15 o 16 a las tiras (agarre 1-1/4\"). Montante esquina Este mide 3-1/4\" del Tramo 2."))}</div>',
         )
     )
 
@@ -381,11 +381,11 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         (tr(lang, "East Overlap", "Espesor Este"), tr(lang, '0" – 3/4" (occupied by 3/4" East base, corner stile & rail)', '0" – 3/4" (ocupado por espesor Este de 3/4")'), "—"),
         (tr(lang, "South Baseboard", "Base Sur"), tr(lang, '3/4" – 32-5/8" (31-7/8" wood · 7-1/4" pine on 1/8" shims)', '3/4" – 32-5/8" (31-7/8" madera · pino 7-1/4" y calzas)'), "2"),
         (tr(lang, "Stile 1 (Corner)", "Montante 1 (Esquina)"), tr(lang, '3/4" – 3-1/4" (2-1/2" visible face, butts East stile)', '3/4" – 3-1/4" (cara visible 2-1/2", topa montante Este)'), "4"),
-        (tr(lang, "Bay 1 (Left)", "Panel 1 (Izq.)"), tr(lang, '3-1/4" – 15-7/16" (12-3/16" · 10-1/16"×27-1/4" sight)', '3-1/4" – 15-7/16" (12-3/16" · 10-1/16"×27-1/4" libre)'), "15"),
+        (tr(lang, "Bay 1 (Left)", "Panel 1 (Izq.)"), tr(lang, '3-1/4" – 15-7/16" (12-3/16" · 10-1/16"×27-1/4" sight)', '3-1/4" – 15-7/16" (12-3/16" · 10-1/16"×27-1/4" libre)'), "17"),
         (tr(lang, "Stile 2 (2-Bay)", "Montante 2 (2 Paneles)"), tr(lang, '15-7/16" – 17-15/16" (center stile when clear wood 28"+)', '15-7/16" – 17-15/16" (montante central si claro es 28"+)'), "4"),
-        (tr(lang, "Bay 2 (2-Bay)", "Panel 2 (2 Paneles)"), tr(lang, '17-15/16" – 30-1/8" (12-3/16" · 10-1/16"×27-1/4" sight)', '17-15/16" – 30-1/8" (12-3/16" · 10-1/16"×27-1/4" libre)'), "16"),
+        (tr(lang, "Bay 2 (2-Bay)", "Panel 2 (2 Paneles)"), tr(lang, '17-15/16" – 30-1/8" (12-3/16" · 10-1/16"×27-1/4" sight)', '17-15/16" – 30-1/8" (12-3/16" · 10-1/16"×27-1/4" libre)'), "18"),
         (tr(lang, "Stile 3 (Casing)", "Montante 3 (Marco)"), tr(lang, '30-1/8" – 32-5/8" (butts 5-1/2" pine door casing)', '30-1/8" – 32-5/8" (topa chambrana 5-1/2" de puerta)'), "5"),
-        (tr(lang, "Rail / Cap / Cove", "Riel / Nariz / Moldura"), tr(lang, 'Rail 31-7/8" · cap 31-1/8" (from 1-1/2") · coped cove 31-7/8"', 'Riel 31-7/8" · nariz 31-1/8" (desde 1-1/2") · moldura 31-7/8"'), "8, 8, 18"),
+        (tr(lang, "Rail / Cap / Cove", "Riel / Nariz / Moldura"), tr(lang, 'Rail 31-7/8" · 1×2 cap 31-1/8" · coped owned cove 31-7/8"', 'Riel 31-7/8" · nariz 31-1/8" (desde 1-1/2") · moldura 31-7/8"'), tr(lang, "8, 10, owned cove", "8, 10, moldura propia")),
         (tr(lang, "28\" Outward Door", "Puerta 28\" Afuera"), tr(lang, '28" × 1-3/8" outward (West hinges, East latch, 5-1/2" casing)', '28" × 1-3/8" afuera (bisagras Oeste, chapa Este, marco 5-1/2")'), tr(lang, "Verify", "Verificar")),
     ]
     s_tbl = "".join(
@@ -601,7 +601,7 @@ def build_guided_html(data: Dict[str, Any], lang: str = "en") -> str:
         tools_base, ["1×8 primed pine base (2 boards)", "1/8\" floor shims", "2-1/2\" 15-ga stainless finish nails", "Wood sealer for cut ends"]))
     sheets.append(part("G-02", 3, "Part 2 — West Wall (Sink Wall)", "Part 2 of 5",
         [svgd.svg_west_elevation(data, lang), svgd.svg_wood_to_tile_joint(data, lang, 410, 530)],
-        ["Stile 1 (North) stops 1/8\" short of the tile bullnose (detail 8A).",
+        ["Stile 4 (North, at the tile) stops 1/8\" short of the bullnose (detail 8A).",
          "Nail 4 stiles, 29-3/8\" long, into studs at the marks on the drawing.",
          "Pin the 1×6 top rail on top of the stiles (36-3/4\" to 42-1/4\").",
          "Check each bay is square before the bead goes in (Part 5).",
@@ -613,7 +613,7 @@ def build_guided_html(data: Dict[str, Any], lang: str = "en") -> str:
         ["Pull the toilet for now; reset it after the East wainscot is done.",
          "Screw the 1-5/8\" furring to the studs, then drywall.",
          "Nail stiles with 2-1/2\" 15-ga stainless finish nails into the screwed furring.",
-         "At the tile: build Option A or B from detail 8B (Tisa picks).",
+         "At the tile: build Option A or B from detail 8B (choice still open).",
          "Toilet outlet: centered at 15-1/2\" in Bay 3 (horizontal or vertical: open).",
          "Run the East cap all the way to the corner."],
         tools_base + ["Drill/driver"], ["1×3 stiles (3) + corner stile", "1×6 top rail, 47\"", "#9 × 3\" screws (furring)", "Stainless finish nails"],
