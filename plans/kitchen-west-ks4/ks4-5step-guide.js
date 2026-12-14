@@ -2856,8 +2856,8 @@
               <div class="u4h-info-title">${L("Straight-Up Roof Exhaust (No Elbows)", "Salida Recta por Azotea (Sin Codos)", "Прямой выход через кровлю (Без отводов)")}</div>
               <div style="display:flex;gap:6px;flex-wrap:wrap">
                 <a class="mini-btn primary" href="../kitchen-hood-exhaust/index.html" style="text-decoration:none">${L("🧭 Vent & Roof Interactive Plan →", "🧭 Plan Interactivo Ducto y Azotea →", "🧭 Интерактивный план вытяжки →")}</a>
-                <a class="mini-btn" href="../kitchen-hood-exhaust/guided-en.pdf" target="_blank" rel="noopener" style="text-decoration:none">${L("📘 Guided PDF (9 pp)", "📘 Guía PDF (9 pp)", "📘 Гид PDF (9 стр.)")}</a>
-                <a class="mini-btn" href="../kitchen-hood-exhaust/builder-en.pdf" target="_blank" rel="noopener" style="text-decoration:none">${L("📄 Builder PDF (5 pp)", "📄 Obra PDF (5 pp)", "📄 План PDF (5 стр.)")}</a>
+                <a class="mini-btn" href="${L("../kitchen-hood-exhaust/guided-en.pdf", "../kitchen-hood-exhaust/guided-es.pdf", "../kitchen-hood-exhaust/guided-en.pdf")}" target="_blank" rel="noopener" style="text-decoration:none">${L("📘 Guided PDF (4 pp)", "📘 Guía PDF (4 pp)", "📘 Гид PDF (4 стр.)")}</a>
+                <a class="mini-btn" href="${L("../kitchen-hood-exhaust/builder-en.pdf", "../kitchen-hood-exhaust/builder-es.pdf", "../kitchen-hood-exhaust/builder-en.pdf")}" target="_blank" rel="noopener" style="text-decoration:none">${L("📄 Builder PDF (5 pp)", "📄 Obra PDF (5 pp)", "📄 План PDF (5 стр.)")}</a>
               </div>
             </div>
             <p style="margin:6px 0;font-size:12.5px;line-height:1.45" data-ks4-hood-field-status="reported">${L("Straight 6\" pipe across 66\" attic through 8\"–12\" tall cone & gooseneck cap — no elbows (3 × 5-ft sticks).", "Tubo recto 6\" por ático 66\", cono alto 8\"–12\" y gorro alto — sin codos (3 tramos de 5').", "Прямая труба Ø6\" через чердак 66\", высокий конус 8\"–12\" и оголовок — без отводов.")}</p>
