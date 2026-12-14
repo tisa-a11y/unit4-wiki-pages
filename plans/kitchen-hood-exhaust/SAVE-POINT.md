@@ -1,53 +1,43 @@
-# Kitchen hood exhaust R14 · English visual step-by-step review · December 14, 2026
+# Kitchen hood exhaust R14 (EN + ES) · Visual DIY step-by-step · December 14, 2026
 
-- **Watermark (`date -u`):** `2026-12-14T11:04:15Z`
-- **Bead:** `unit4-c7l` | **Branch:** `feat/hood-readable-english-20261211` (Draft PR `#56`; staged for owner English review — NOT merged to `main`, NOT published `[RUL-20261206-11]`)
-- **Presented to Tisa (`2026-12-14T11:04Z`):**
-  - **Built-in Browser Preview:** `http://127.0.0.1:8768/plans/kitchen-hood-exhaust/guided-en.html` (and `builder-en.html`)
-  - **Phone-Reachable Guided PDF (Google Drive):** `https://drive.google.com/file/d/1jBz-TGUdSo7nYS534KTKVfi4pRP92J5l/view` (`2026-12-14 Hood Exhaust R14 English Guided.pdf`, 4 Letter pages)
-  - **Phone-Reachable Builder PDF (Google Drive):** `https://drive.google.com/file/d/1teqnlE7rR0tMw5WQZ--6oe_LnsdxfwG7/view` (`2026-12-14 Hood Exhaust R14 English Builder.pdf`, 5 Letter pages)
-- **Author runtime:** Google Antigravity CLI, headless, Gemini 4 Neon (High) (parent orchestrator `@ag-mbp-57ae6142`, Google Antigravity IDE, Gemini 4 Carbon Medium)
-- **Scope (`[RUL-20261214-06]`):** Rebuilt `guided-en.html/pdf` (**4 Letter pages**) and `builder-en.html/pdf` (**5 Letter pages**) as an everyday-English visual step-by-step guide with **one real photo or clean color SVG diagram beside every single step (Steps 1–10)**.
-  - **Zero SKUs, store `#` numbers, brand/model codes, `<input>` forms, `Bring` paragraphs, link dumps, or engineering/code homework** anywhere in `guided-en` (all 4 pages) or in Pages 1–4 (Steps 1–10) of `builder-en`.
-  - **Page 1 (`Parts on Site`):** 6-card visual photo grid (`3×2` desktop/print, `2×3` mobile) using real white-background product photos (`round-metal-duct-example.jpg`, `spring-damper.jpg`, `tall-cone-flashing.jpg`, `storm-collar.jpg`, `screened-rain-cap.jpg`) + clean supplies illustration SVG, plain everyday names/quantities, and 1-line `Before you start` safety bar (`Dining Subpanel` breaker `#7`; upper stainless hood cover left off for later).
-  - **Page 2 (`Attic Pipe`, Steps 1–3):** Step 1 (Unit 4 attic site photo `assets/attic-preview.jpg` -> straight laser line just right of the two old pipes), Step 2 (`2×4` block between ceiling beams + 2 metal straps SVG), Step 3 (`6″` spring flapper `ARROW UP ↑` + top strap to side of roof beam SVG).
-  - **Page 3 (`Roof Hole`, Steps 4–6):** Step 4 (Unit 4 roof site photo `assets/roof-preview.jpg` -> dry-day `12″` gravel scrape to black tar), Step 5 (clean `6-1/4″` round hole between roof beams SVG), Step 6 (test-fit `12″` tall cone & cut top pipe `4″–6″` above cone SVG).
-  - **Page 4 (`Seal & Tape`, Steps 7–10):** Step 7 (cold black roof cement + `6″` yellow mesh + gravel SVG), Step 8 (storm ring + black roof caulk + screened rain cap with 3 screws SVG), Step 9 (3 short `1/2″` screws + silver foil tape on all indoor joints & seams SVG), Step 10 (ceiling fireblock caulk + `6″` trim ring & roof hose-test watched from attic SVG).
-  - **Page 5 (`Builder` ONLY — `Owner Materials List & Pre-Checked Specs`):** 12-row owner ordering table (`Qty | Part | Model / Store SKU`, zero prices) plus 4 pre-checked engineering/code notes (hood already mounted, duct equivalent length `~41 eq. ft` well under `100 eq. ft`, rooftop clearances `2025 CMC §502.2.1` passed, makeup air checked `2022/2025 CMC Ch. 5 & Ch. 7, SF DBI M-07`). Spanish waits for approved English (`[RUL-20261208-12]`).
+- **Watermark (`date -u`):** `2026-12-14T11:29:43Z`
+- **Bead:** `unit4-c7l` | **Branch:** `feat/hood-readable-english-20261211` (Draft PR `#56`; staged for owner final publish go — NOT merged to `main` `[RUL-20261206-11]`)
+- **Presented to Tisa (`2026-12-14T11:29:43Z`):**
+  - **Built-in Browser Preview:** `http://127.0.0.1:8768/plans/kitchen-hood-exhaust/guided-en.html` (with live `ES` toggle to `guided-es.html` and `Builder` toggle to `builder-en.html` / `builder-es.html`)
+  - **Phone-Reachable Crew Guided — English (4 Letter pp):** `https://drive.google.com/file/d/16yWKn9lJ2EyhP0gMMC9vxE1am_vDTb4H/view` (`2026-12-14 Hood Exhaust R14 Crew Guided - English.pdf`)
+  - **Phone-Reachable Crew Guided — Mexican Spanish (4 Letter pp):** `https://drive.google.com/file/d/1IFtmnDyqDaznLknAo3QuFc7Xwvv0zHrK/view` (`2026-12-14 Hood Exhaust R14 Crew Guided - Espanol.pdf`)
+  - **Phone-Reachable Builder — English (5 Letter pp):** `https://drive.google.com/file/d/1cqAIpgGbxO0ADyIG0PPHz7Tkccnav15p/view` (`2026-12-14 Hood Exhaust R14 Builder - English.pdf`)
+  - **Phone-Reachable Builder — Mexican Spanish (5 Letter pp):** `https://drive.google.com/file/d/1I9DRUZcUG3Xr8GPZYlGczY_i_pAazLqR/view` (`2026-12-14 Hood Exhaust R14 Builder - Espanol.pdf`)
+- **Author runtime:** Google Antigravity IDE (`@ag-mbp-57ae6142`, Gemini 4 Carbon Medium)
+- **Scope (`[RUL-20261214-06]`, `[RUL-20261214-07]`, `[RUL-20261214-08]`, `[RUL-20261214-09]`):**
+  - **Page 1 (`Materials & Supplies` / `Materiales e insumos`):** Upfront 3-point `Check on site & measure before going to the store` box instructing the crew to check Unit 4 stock first (explicitly noting the existing `6″` pipe section and perforated metal strap roll on site), double-check total vertical pipe measurement (`~12–14 ft` estimated total minus the piece on site, buying any convenient pipe lengths and cutting to fit — zero `2 ft each` mandate), and test-fit the cone, storm ring, spring flapper, and rain cap on `6″` single-wall pipe at the store counter (not loose `6-5/8″` B-vent), followed by the 6-card visual photo grid and 1-line `Dining Subpanel` breaker `#7` safety bar.
+  - **Pages 2–4 (`Steps 1–10` / `Pasos 1–10`):** Visual DIY layout with **one dedicated photo or clean color SVG diagram beside every step** in plain everyday English and natural Mexican construction Spanish; **Step 5 (`Cut a 6-1/2″ to 7″ round hole`)** carries an explicit **`Ask John` / `Pregúntale a John`** flag deferring cutting-tool choice to John with physical tar context (sticky asphalt tar on the `1″` wood roof boards gums up large hole saws immediately, and the `6-1/2″–7″` cut edge need not be machine-perfect because the wide `14″×14″` flat cone base and 3-course roof cement patch cover and seal over it completely).
+  - **Page 5 (`Builder` ONLY — EN & ES):** 12-row owner materials table (zero prices) plus 4 pre-checked engineering/code notes (`~41–42 eq. ft <= 100 eq. ft`, `2025 CMC §502.2.1` central roof clearances, `2022/2025 CMC` + `SF DBI M-07` R-2 makeup-air check).
 
-## R14 File Pins (SHA-256)
+## R14 (EN + ES) File Pins (SHA-256)
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| `guided-en.html` | `36,561` | `f5b2fc128727960b5187d7b0d46709e3cb644da0982feadbdfda7805c003d795` |
-| `guided-en.pdf` | `3,893,710` | `e3306901a801127ad7e738a035c47ad48e4f1cbf62592e52924a83986726882a` |
-| `builder-en.html` | `41,269` | `891f707bb8a46d285b1a652ad3405e9065fc89f1e64fa12223b6e62537108c39` |
-| `builder-en.pdf` | `4,039,807` | `df817326d36b60c5c70bb731ad93ff0d31c29dfe150b6a60e0419f59c079d304` |
-| `src/field_edition.py` | `44,242` | `80a88248004cec321bb1810e4ad8d7607fcb5570b69e3412a08012f1c5e3c89d` |
-| `src/hood-exhaust-data.json` | `29,388` | `39fec70dbc38546bf2fb0babfb3b5045a6089e76f9531fecc18398674ca00c82` |
-| `assets/component-reference/README.md` | `3,399` | `fe493c69e5443146626ec56c8d19330fdc58aa3b14d89285748a7a95b11c5c8a` |
-| `assets/component-reference/source-manifest.json` | `9,074` | `5badcd26796f500b6b24096a8d7341b0d4a4b371b5bf17f0f03a617203fc99ed` |
+| `guided-en.html` | `40,534` | `e7e4fec3760288c18e7a28d811664acc0de51c9b4e685738acae27eeb849a384` |
+| `guided-en.pdf` | `3,982,367` | `0368b673d537b7c8c31ab9e4122c2cefbd4e887a419b9c490c56462de1da1435` |
+| `guided-es.html` | `41,055` | `24ecb734109bbd63ddc5b05c72ced37fe4fd33c9ad6441d5ab9dbc21f97e666a` |
+| `guided-es.pdf` | `3,988,141` | `372b4baa6073cae3a07e61039b465cebcf9294d06ed33d7aa7a0fe6e5134f31d` |
+| `builder-en.html` | `45,351` | `28de3756b1d02f629a7ac1b7c0293ce2543ed73835beacc216bac84bc032489e` |
+| `builder-en.pdf` | `4,110,476` | `6e9fffa0af925de5754ea2ba278e3992ee596bb7560fb7d22655beeefb893fdd` |
+| `builder-es.html` | `46,067` | `36d6882a2be9763837c8de8fdee07a645f7156e30a6ed664c8ee72bad12ab25a` |
+| `builder-es.pdf` | `4,108,482` | `ee773f97c66eb716b9a22229649828bddebe05d88d0579f563c9d884e677f88f` |
+| `src/field_edition.py` | `65,783` | `8cb4ee37560856e835288a51d4c7f51e9004553199d3b70fd4c6d673b5733c78` |
+| `src/hood-exhaust-data.json` | `32,603` | `f5df94862da2c241119891093f556fab07fe5ac0b7a7af84e781f0e164306f3a` |
+| `src/build_hood_exhaust.py` | `25,492` | `8e3c5af023b2baf9be4252fd20b611420305a0ab84991cd224c1b2daa9cd05e8` |
+| `src/check_hood_exhaust.py` | `6,379` | `04c3c3c758d11bfb262d9310ac3c277d6bfd9f3d0a869c616b9d32d413ad7e08` |
 
-## R14 Checks & Visual Verification
+## R14 (EN + ES) Checks & Visual Verification
 
-- `python3 plans/kitchen-hood-exhaust/src/build_hood_exhaust.py`: PASS
-- `/Users/tisavo/Code/unit4-wiki-pages/.venv/bin/python3 plans/kitchen-hood-exhaust/src/check_hood_exhaust.py`: `PRINT SHEETS PASS (0 findings) {}` / `CHECKS PASS (0 print-sheet, overflow, clip, overlap, or <8pt typography findings)`
-- Plain Chrome headless PDFs: `guided-en.pdf` = **4 Letter pages** (`612×792 pt`), `builder-en.pdf` = **5 Letter pages** (`612×792 pt`); all 9 PDF pages rasterized via PDFKit into `/tmp/hood-r14-renders/` and visually inspected via `read_file`.
-- Playwright `390×844` mobile light & dark + `1440×1000` desktop checks on both HTML files: **6/6 PASS** (`0` horizontal overflow, `0` nav overflow, `7/7` images loaded, `0` `<44px` tap targets, `0` console/page errors); PNG renders saved in `/tmp/hood-r14-renders/` and visually inspected via `read_file`.
-- `python3 tools/fast_preflight.py`: `{"ok": true, "js_checked": 42, "elapsed_sec": 23.87}`
-- Hygiene scan across R14 outputs & `SAVE-POINT.md`: `0` currency symbols, `0` retired 3-character panel codes, `0` permit/inspection terms, `0` SKUs/brands/jargon/forms on Guided (Pages 1–4) or Builder Pages 1–4.
-
-## R14 Skills Loaded (`read_file`)
-
-- `/Users/tisavo/Agent-Skills/skills/plan-producer/SKILL.md` (`2026-12-11-r31`)
-- `/Users/tisavo/Agent-Skills/skills/unit4-plan-producer/SKILL.md` (`2026-12-11-r13`)
-- `/Users/tisavo/Agent-Skills/skills/builder-drawings/SKILL.md` (`2026-12-09-r10`)
-- `/Users/tisavo/Agent-Skills/skills/unit4-ux-ui-and-usability/SKILL.md` (`2026-12-11-r9`)
-- `/Users/tisavo/Agent-Skills/skills/trade-hvac/SKILL.md` (`2026-12-09-r3`)
-- `/Users/tisavo/Agent-Skills/skills/unit4-hvac-and-venting/SKILL.md` (`2026-12-09-r3`)
-- `/Users/tisavo/Agent-Skills/skills/sf-code-check/SKILL.md` (`2026-12-08-r4`)
-- `/Users/tisavo/Agent-Skills/skills/trade-carpentry/SKILL.md` (`2026-12-04-r1`)
-- `/Users/tisavo/Agent-Skills/skills/unit4-attic-framing-and-fire/SKILL.md` (`2026-12-09-r3`)
+- `python3 plans/kitchen-hood-exhaust/src/build_hood_exhaust.py`: PASS (`guided-en.html`, `guided-es.html`, `builder-en.html`, `builder-es.html`)
+- `/Users/tisavo/Code/unit4-wiki-pages/.venv/bin/python3 plans/kitchen-hood-exhaust/src/check_hood_exhaust.py`: `PRINT SHEETS PASS (0 findings) {}` / `CHECKS PASS (0 print-sheet, overflow, clip, overlap, or <8pt typography findings)` across all 4 files
+- Plain Chrome headless PDFs: `guided-en.pdf` = **4 Letter pages**, `guided-es.pdf` = **4 Letter pages**, `builder-en.pdf` = **5 Letter pages**, `builder-es.pdf` = **5 Letter pages**; all pages visually inspected via `read_file`
+- Playwright `390×844` mobile light & dark + `1440×1000` desktop checks across all 4 HTML files: **12/12 PASS** (`0` horizontal overflow, `0` nav overflow, `7/7` images loaded, `0` `<44px` tap targets)
+- Hygiene scan across all 4 HTMLs & `SAVE-POINT.md`: `0` currency symbols, `0` retired 3-character panel codes, `0` permit/inspection terms, `0` SKUs/forms/homework on Guided or Builder Pages 1–4.
 
 ---
 

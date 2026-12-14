@@ -106,9 +106,10 @@ def main():
         (PLAN_DIR/'attic-assembly-preview-en.html').write_text(nowrap_fractions(build_attic_assembly_sample(d)))
         return
     from field_edition import render
-    for kind in ("builder","guided"):
-        if (args.guided_only and kind=="builder") or (args.builder_only and kind=="guided"):
-            continue
-        (PLAN_DIR/f"{kind}-en.html").write_text(render(d["field_edition"], kind))
+    for lang in ("en","es"):
+        for kind in ("builder","guided"):
+            if (args.guided_only and kind=="builder") or (args.builder_only and kind=="guided"):
+                continue
+            (PLAN_DIR/f"{kind}-{lang}.html").write_text(render(d["field_edition"], kind, lang))
 if __name__=='__main__':
     main()
