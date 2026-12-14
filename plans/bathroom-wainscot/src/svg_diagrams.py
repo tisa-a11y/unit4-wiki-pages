@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Programmatic equal-scale SVG diagram builders for Unit 4 Bathroom Wainscot Rev R5.
 
-All drawings use equal horizontal and vertical scale (not full size, with each figure's
-plotted print ratio and graphic scale bar), human-readable fractions (zero decimals),
-face-on wall orientation, and plain-language labels.
+All drawings use equal horizontal and vertical scale with each figure's plotted print ratio
+and graphic scale bar, human-readable fractions (no decimals), face-on wall orientation,
+and plain human labels (no code operators, raw internal tags, or negative filler).
 """
 from __future__ import annotations
 
@@ -23,8 +23,8 @@ def scale_bar_svg(x: float, y: float, px_per_in: float, inches: int, lang: str, 
     seg = 12 if inches >= 24 else (6 if inches >= 12 else 1)
     n = max(1, inches // seg)
     parts: List[str] = []
-    line1 = tr(lang, "Equal H & V scale (not full size)", "Escala H y V igual (sin tam. real)")
-    line2 = tr(lang, f"Print ratio {ratio_txt}", f"Impresión {ratio_txt}")
+    line1 = tr(lang, "Equal horizontal & vertical scale", "Escala horizontal y vertical igual")
+    line2 = tr(lang, f"Print ratio {ratio_txt}", f"Proporción impresa {ratio_txt}")
     cx = x + (inches * px_per_in) / 2.0
     parts.append(
         f'<text x="{cx:.1f}" y="{y - 16:.1f}" text-anchor="middle" '
@@ -79,11 +79,11 @@ def pill_svg(
     bg: str = "#ffffff",
     stroke: str = "#cbd5e1",
     fg: str = "#0f172a",
-    fs: float = 11.1,
-    pad_x: float = 9.0,
+    fs: float = 11.0,
+    pad_x: float = 8.5,
     rect_id: str = "",
 ) -> str:
-    w = max(44.0, len(text) * (fs * 0.56) + pad_x * 2)
+    w = max(44.0, len(text) * (fs * 0.555) + pad_x * 2)
     h = fs + 7.0
     rid_attr = f' id="{esc(rect_id)}"' if rect_id else ""
     fit_attr = f' data-fit-rect="{esc(rect_id)}"' if rect_id else ""
@@ -113,13 +113,13 @@ def common_defs(prefix: str) -> str:
 
 
 # ==============================================================================
-# DIAGRAM 1: ROOM KEY PLAN (72-1/8" x 82-1/8", NORTH UP)
+# FIGURE 1 (BW-01): ROOM KEY PLAN (72-1/8" x 82-1/8", NORTH UP)
 # ==============================================================================
-def svg_key_plan(data: Dict[str, Any], lang: str, W: int = 540, H: int = 548) -> str:
+def svg_key_plan(data: Dict[str, Any], lang: str, W: int = 530, H: int = 548) -> str:
     S = 3.55
     rw = 72.125 * S
     rh = 82.125 * S
-    ox = 142.0
+    ox = 148.0
     oy = 56.0
 
     def bx(xin: float) -> float:
@@ -132,73 +132,176 @@ def svg_key_plan(data: Dict[str, Any], lang: str, W: int = 540, H: int = 548) ->
         f'<svg id="svg-key-plan" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
         common_defs("kp"),
         f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-        f'<text x="{W / 2:.1f}" y="19" text-anchor="middle" font-size="12.2" font-weight="800" fill="#1e3a2f">'
-        + esc(tr(lang, '1. ROOM KEY PLAN — 72-1/8" × 82-1/8" (NORTH UP · VERIFY SPANS)', '1. PLANTA LLAVE DEL BAÑO — 72-1/8" × 82-1/8" (NORTE ARRIBA)')) + '</text>',
-        f'<text x="{W / 2:.1f}" y="36" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">'
-        + esc(tr(lang, 'Green = 3 Dry 43" Primed Pine Walls (9-1/2" Base · No Ceiling Crown)', 'Verde = 3 Muros Secos Pino 43" (Base 9-1/2" · Sin Cornisa de Techo)')) + '</text>',
+        f'<text x="{W / 2:.1f}" y="19" text-anchor="middle" font-size="11.9" font-weight="800" fill="#1e3a2f">'
+        + esc(tr(lang, '1. ROOM KEY PLAN — 72-1/8" × 82-1/8" (NORTH UP · VERIFY SPANS)', '1. PLANTA LLAVE DEL BAÑO — 72-1/8" × 82-1/8" (NORTE ARRIBA · VERIFICAR CLAROS)')) + '</text>',
+        f'<text x="{W / 2:.1f}" y="36" text-anchor="middle" font-size="10.9" font-weight="700" fill="#475569">'
+        + esc(tr(lang, 'Green = Three Dry 43" Primed Solid Pine Walls (9-1/2" Baseboard)', 'Verde = Tres Muros Secos en Pino Sólido de 43" (Rodapié de 9-1/2")')) + '</text>',
         f'<rect x="{ox - 12:.1f}" y="{oy - 12:.1f}" width="{rw + 24:.1f}" height="{rh + 24:.1f}" fill="#e2e8f0" stroke="#475569" stroke-width="1.4"/>',
         f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{rw:.1f}" height="{rh:.1f}" fill="#fcfdfd" stroke="#0f172a" stroke-width="2.0"/>',
         f'<rect x="{ox:.1f}" y="{oy:.1f}" width="{66.0 * S:.1f}" height="{32.0 * S:.1f}" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>',
         f'<rect x="{ox + 13:.1f}" y="{oy + 11:.1f}" width="{66.0 * S - 26:.1f}" height="{32.0 * S - 22:.1f}" rx="6" fill="#ffffff" stroke="#60a5fa" stroke-width="1.2"/>',
         f'<rect x="{bx(66.0):.1f}" y="{oy:.1f}" width="{6.125 * S:.1f}" height="{32.0 * S:.1f}" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2" stroke-dasharray="4,2"/>',
-        f'<text x="{bx(33.0):.1f}" y="{by(14.5):.1f}" text-anchor="middle" font-size="11.2" font-weight="800" fill="#1e3a8a">'
+        f'<text x="{bx(33.0):.1f}" y="{by(14.5):.1f}" text-anchor="middle" font-size="11.1" font-weight="800" fill="#1e3a8a">'
         + esc(tr(lang, '66" × 32" Alcove Tub', 'Tina de 66" × 32"')) + '</text>',
-        f'<text x="{bx(33.0):.1f}" y="{by(22.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="700" fill="#1e40af">'
+        f'<text x="{bx(33.0):.1f}" y="{by(22.5):.1f}" text-anchor="middle" font-size="10.9" font-weight="700" fill="#1e40af">'
         + esc(tr(lang, 'Square Apron · 22" AFF', 'Faldón Recto · 22" SNPT')) + '</text>',
         f'<line x1="{ox - 6:.1f}" y1="{by(35.0):.1f}" x2="{ox + 16:.1f}" y2="{by(35.0):.1f}" stroke="#0284c7" stroke-width="2.4"/>',
         f'<line x1="{bx(72.125) - 16:.1f}" y1="{by(35.0):.1f}" x2="{bx(72.125) + 6:.1f}" y2="{by(35.0):.1f}" stroke="#0284c7" stroke-width="2.4"/>',
         f'<rect x="{ox - 12:.1f}" y="{by(5.0):.1f}" width="12" height="{28.0 * S:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>',
         f'<rect x="{ox:.1f}" y="{by(4.0):.1f}" width="5.5" height="{31.0 * S:.1f}" fill="#fde68a" stroke="#92400e" stroke-width="1.1"/>',
-        f'<rect x="{ox - 12:.1f}" y="{by(44.0):.1f}" width="12" height="{26.0 * S:.1f}" fill="url(#kp_stud)" stroke="#b45309" stroke-width="1.2"/>',
         f'<rect x="{ox:.1f}" y="{by(45.0):.1f}" width="{18.0 * S:.1f}" height="{24.0 * S:.1f}" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2"/>',
         f'<rect x="{ox:.1f}" y="{by(49.0):.1f}" width="{3.54 * S:.1f}" height="{15.75 * S:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>',
         f'<rect x="{bx(72.125 - 1.625):.1f}" y="{by(35.0):.1f}" width="{1.625 * S:.1f}" height="{47.125 * S:.1f}" fill="url(#kp_fur)" stroke="#334155" stroke-width="1.3"/>',
-        f'<ellipse cx="{bx(59.0):.1f}" cy="{by(58.5):.1f}" rx="{8.5 * S:.1f}" ry="{6.5 * S:.1f}" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>',
-        f'<text x="{bx(59.0):.1f}" y="{by(59.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="700" fill="#334155">WC</text>',
+        f'<ellipse cx="{bx(58.5):.1f}" cy="{by(58.5):.1f}" rx="{9.0 * S:.1f}" ry="{6.8 * S:.1f}" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>',
+        f'<text x="{bx(58.5):.1f}" y="{by(59.8):.1f}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">' + esc(tr(lang, "Toilet", "Inodoro")) + '</text>',
         f'<line x1="{ox + 2.5:.1f}" y1="{by(35.0):.1f}" x2="{ox + 2.5:.1f}" y2="{by(80.5):.1f}" stroke="#15803d" stroke-width="5.0"/>',
         f'<line x1="{bx(72.125 - 1.625) - 2.5:.1f}" y1="{by(35.0):.1f}" x2="{bx(72.125 - 1.625) - 2.5:.1f}" y2="{by(82.125) - 2.5:.1f}" stroke="#15803d" stroke-width="5.0"/>',
         f'<line x1="{bx(39.5):.1f}" y1="{by(82.125) - 2.5:.1f}" x2="{bx(72.125 - 1.625) - 2.5:.1f}" y2="{by(82.125) - 2.5:.1f}" stroke="#15803d" stroke-width="5.0"/>',
+        # Door opening, casings, outward door leaf & swing arc
         f'<rect x="{bx(6.25):.1f}" y="{by(82.125) - 3:.1f}" width="{28.0 * S:.1f}" height="16" fill="#ffffff"/>',
         f'<rect x="{bx(0.75):.1f}" y="{by(82.125) - 4:.1f}" width="{5.5 * S:.1f}" height="4" fill="#fde68a" stroke="#92400e" stroke-width="1.0"/>',
         f'<rect x="{bx(34.25):.1f}" y="{by(82.125) - 4:.1f}" width="{5.5 * S:.1f}" height="4" fill="#fde68a" stroke="#92400e" stroke-width="1.0"/>',
         f'<line x1="{bx(6.25):.1f}" y1="{by(82.125) + 11:.1f}" x2="{bx(6.25):.1f}" y2="{by(82.125 + 28.0) + 11:.1f}" stroke="#92400e" stroke-width="3.0"/>',
         f'<path d="M {bx(6.25):.1f} {by(82.125 + 28.0) + 11:.1f} A {28.0 * S:.1f} {28.0 * S:.1f} 0 0 0 {bx(34.25):.1f} {by(82.125) + 11:.1f}" fill="none" stroke="#b45309" stroke-width="1.4" stroke-dasharray="5,3"/>',
-        f'<rect x="{bx(54.0):.1f}" y="{by(82.125) - 8:.1f}" width="14" height="8" rx="1.5" fill="#1d4ed8"/>',
+        # Bath switch (blue) & Hallway baseboard outlet (yellow)
+        f'<rect x="{bx(51.0):.1f}" y="{by(82.125) - 8:.1f}" width="14" height="8" rx="1.5" fill="#1d4ed8"/>',
         f'<rect x="{bx(48.0):.1f}" y="{by(82.125) + 12:.1f}" width="16" height="8" rx="1.5" fill="#eab308" stroke="#713f12" stroke-width="1.2"/>',
+        # Sheet pointers
         f'<line x1="{bx(32.0):.1f}" y1="{by(57.0):.1f}" x2="{bx(14.0):.1f}" y2="{by(57.0):.1f}" stroke="#1e3a2f" stroke-width="1.6" marker-end="url(#kp_arr)"/>',
         f'<text x="{bx(26.0):.1f}" y="{by(54.0):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#1e3a2f">BW-03</text>',
-        f'<line x1="{bx(36.0):.1f}" y1="{by(47.0):.1f}" x2="{bx(56.0):.1f}" y2="{by(47.0):.1f}" stroke="#1e3a2f" stroke-width="1.6" marker-end="url(#kp_arr)"/>',
-        f'<text x="{bx(44.0):.1f}" y="{by(44.0):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#1e3a2f">BW-04</text>',
-        f'<line x1="{bx(46.0):.1f}" y1="{by(67.0):.1f}" x2="{bx(46.0):.1f}" y2="{by(78.0):.1f}" stroke="#1e3a2f" stroke-width="1.6" marker-end="url(#kp_arr)"/>',
-        f'<text x="{bx(46.0):.1f}" y="{by(64.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#1e3a2f">BW-05</text>',
-        # Left margin callouts
-        f'<text x="128" y="{by(13.0):.1f}" text-anchor="end" font-size="11.0" font-weight="800" fill="#92400e">' + esc(tr(lang, '1×6 (5-1/2") Win', 'Ventana Pino 1×6')) + '</text>',
-        f'<text x="128" y="{by(18.5):.1f}" text-anchor="end" font-size="11.0" font-weight="700" fill="#b45309">' + esc(tr(lang, '(Pre-Seal · 43" Sill)', '(Pre-Sellar · 43")')) + '</text>',
-        f'<text x="128" y="{by(35.0):.1f}" text-anchor="end" font-size="11.0" font-weight="800" fill="#0284c7">' + esc(tr(lang, '35" Tile Bullnose', 'Bullnose a 35"')) + '</text>',
-        f'<text x="128" y="{by(53.0):.1f}" text-anchor="end" font-size="11.2" font-weight="800" fill="#15803d">' + esc(tr(lang, 'West ~45-1/2"', 'Oeste ~45-1/2"')) + '</text>',
-        f'<text x="128" y="{by(58.5):.1f}" text-anchor="end" font-size="11.0" font-weight="700" fill="#166534">' + esc(tr(lang, '(Assumed · Verify)', '(Asumido · Verif.)')) + '</text>',
-        f'<text x="128" y="{by(79.0):.1f}" text-anchor="end" font-size="11.0" font-weight="800" fill="#b91c1c">' + esc(tr(lang, 'West Tape 0"', 'Cinta 0" Oeste')) + '</text>',
+        f'<line x1="{bx(36.0):.1f}" y1="{by(45.5):.1f}" x2="{bx(56.0):.1f}" y2="{by(45.5):.1f}" stroke="#1e3a2f" stroke-width="1.6" marker-end="url(#kp_arr)"/>',
+        f'<text x="{bx(44.0):.1f}" y="{by(42.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#1e3a2f">BW-04</text>',
+        f'<line x1="{bx(45.0):.1f}" y1="{by(67.0):.1f}" x2="{bx(45.0):.1f}" y2="{by(78.0):.1f}" stroke="#1e3a2f" stroke-width="1.6" marker-end="url(#kp_arr)"/>',
+        f'<text x="{bx(45.0):.1f}" y="{by(64.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#1e3a2f">BW-05</text>',
+        # Left margin callouts (all plain words)
+        f'<text x="134" y="{by(13.0):.1f}" text-anchor="end" font-size="10.9" font-weight="800" fill="#92400e">' + esc(tr(lang, '5-1/2" Pine Window', 'Ventana Pino 5-1/2"')) + '</text>',
+        f'<text x="134" y="{by(18.5):.1f}" text-anchor="end" font-size="10.8" font-weight="700" fill="#b45309">' + esc(tr(lang, '(Pre-Seal · 43" Stool)', '(Pre-Sellar · Repisa 43")')) + '</text>',
+        f'<text x="134" y="{by(35.0):.1f}" text-anchor="end" font-size="10.9" font-weight="800" fill="#0284c7">' + esc(tr(lang, '35" Tile Bullnose', 'Bullnose a 35"')) + '</text>',
+        f'<text x="134" y="{by(53.0):.1f}" text-anchor="end" font-size="11.0" font-weight="800" fill="#15803d">' + esc(tr(lang, 'West ~45-1/2"', 'Oeste ~45-1/2"')) + '</text>',
+        f'<text x="134" y="{by(58.5):.1f}" text-anchor="end" font-size="10.8" font-weight="700" fill="#166534">' + esc(tr(lang, '(Assumed · Verify)', '(Asumido · Verificar)')) + '</text>',
+        f'<text x="134" y="{by(79.0):.1f}" text-anchor="end" font-size="10.9" font-weight="800" fill="#b91c1c">' + esc(tr(lang, 'West Tape 0"', 'Cinta 0" Oeste')) + '</text>',
+        # Door label cleanly LEFT of vertical door leaf & swing arc (0 overlap)
+        f'<line data-leader="1" x1="140" y1="{by(98.0):.1f}" x2="{bx(6.25) - 3.0:.1f}" y2="{by(98.0):.1f}" stroke="#92400e" stroke-width="1.2"/>',
+        f'<text x="136" y="{by(95.5):.1f}" text-anchor="end" font-size="10.9" font-weight="800" fill="#92400e">' + esc(tr(lang, '28" Outward Door', 'Puerta 28" Afuera')) + '</text>',
+        f'<text x="136" y="{by(101.0):.1f}" text-anchor="end" font-size="10.8" font-weight="700" fill="#475569">' + esc(tr(lang, 'West Hinges, East Latch', 'Bisagras O, Chapa E')) + '</text>',
         # Right margin callouts
-        f'<text x="{bx(72.125) + 15:.1f}" y="{by(35.0):.1f}" text-anchor="start" font-size="11.0" font-weight="800" fill="#0284c7">' + esc(tr(lang, 'East 0" (35" Tile)', 'Este 0" (Tope 35")')) + '</text>',
-        f'<text x="{bx(72.125) + 15:.1f}" y="{by(50.5):.1f}" text-anchor="start" font-size="11.2" font-weight="800" fill="#15803d">' + esc(tr(lang, 'East ~47-1/8"', 'Este ~47-1/8"')) + '</text>',
-        f'<text x="{bx(72.125) + 15:.1f}" y="{by(56.0):.1f}" text-anchor="start" font-size="11.0" font-weight="700" fill="#334155">' + esc(tr(lang, '3 Bays on 1-5/8"', '3 Tab. sobre 1-5/8"')) + '</text>',
-        f'<text x="{bx(72.125) + 15:.1f}" y="{by(61.5):.1f}" text-anchor="start" font-size="11.0" font-weight="700" fill="#475569">' + esc(tr(lang, 'East Furring', 'Engrosado Este')) + '</text>',
-        f'<text x="{bx(72.125) + 15:.1f}" y="{by(80.0):.1f}" text-anchor="start" font-size="11.0" font-weight="800" fill="#b91c1c">' + esc(tr(lang, 'SE Corner = S 0"', 'Esq. SE = Sur 0"')) + '</text>',
-        # Bottom callouts
-        f'<text x="{bx(21.0):.1f}" y="{by(82.125) + 45:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#92400e">' + esc(tr(lang, '28" Outward Door', 'Puerta 28" Afuera')) + '</text>',
-        f'<text x="{bx(21.0):.1f}" y="{by(82.125) + 60:.1f}" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">' + esc(tr(lang, '(Hinge W / Latch E)', '(Bis. O / Chapa E)')) + '</text>',
-        f'<text x="{bx(59.0):.1f}" y="{by(82.125) + 35:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#15803d">' + esc(tr(lang, 'South Pier + BSW', 'Mocheta Sur + BSW')) + '</text>',
-        f'<text x="{bx(59.0):.1f}" y="{by(82.125) + 50:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#854d0e">' + esc(tr(lang, 'Hall Baseboard H1', 'H1 Rodapié Pasillo')) + '</text>',
-        f'<text x="{bx(59.0):.1f}" y="{by(82.125) + 65:.1f}" text-anchor="middle" font-size="11.0" font-weight="700" fill="#b91c1c">' + esc(tr(lang, '(Wire Open Wall)', '(Cablear Abierto)')) + '</text>',
-        scale_bar_svg(198.0, H - 28.0, S, 36, lang, '~7/16" = 1\'-0"'),
-        compass_svg(W - 40.0, H - 36.0, lang),
+        f'<text x="{bx(72.125) + 14:.1f}" y="{by(35.0):.1f}" text-anchor="start" font-size="10.8" font-weight="800" fill="#0284c7">' + esc(tr(lang, 'East 0" (35" Tile)', 'Este 0" (Azulejo 35")')) + '</text>',
+        f'<text x="{bx(72.125) + 14:.1f}" y="{by(50.5):.1f}" text-anchor="start" font-size="10.9" font-weight="800" fill="#15803d">' + esc(tr(lang, 'East ~47-1/8"', 'Este ~47-1/8"')) + '</text>',
+        f'<text x="{bx(72.125) + 14:.1f}" y="{by(56.0):.1f}" text-anchor="start" font-size="10.8" font-weight="700" fill="#334155">' + esc(tr(lang, '3 Bays on 1-5/8"', '3 Paneles en 1-5/8"')) + '</text>',
+        f'<text x="{bx(72.125) + 14:.1f}" y="{by(61.5):.1f}" text-anchor="start" font-size="10.8" font-weight="700" fill="#475569">' + esc(tr(lang, 'East Furring', 'Engrosado Este')) + '</text>',
+        f'<text x="{bx(72.125) + 14:.1f}" y="{by(80.0):.1f}" text-anchor="start" font-size="10.8" font-weight="800" fill="#b91c1c">' + esc(tr(lang, 'SE Corner = South 0"', 'Esquina SE = Sur 0"')) + '</text>',
+        # Bottom right callouts (well clear of swing arc ending at bx(34.25))
+        f'<text x="{bx(56.0):.1f}" y="{by(82.125) + 34:.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#15803d">' + esc(tr(lang, 'South Pier & Bath Switch', 'Mocheta Sur y Apagador')) + '</text>',
+        f'<text x="{bx(56.0):.1f}" y="{by(82.125) + 49:.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#854d0e">' + esc(tr(lang, 'Hall Baseboard Outlet', 'Contacto Base Pasillo')) + '</text>',
+        f'<text x="{bx(56.0):.1f}" y="{by(82.125) + 64:.1f}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b91c1c">' + esc(tr(lang, '(Rough In Open Wall)', '(Cablear Muro Abierto)')) + '</text>',
+        scale_bar_svg(212.0, H - 27.0, S, 36, lang, '~7/16" = 1\'-0"'),
+        compass_svg(W - 36.0, H - 35.0, lang),
         '</svg>',
     ]
     return "".join(p)
 
 
 # ==============================================================================
-# DIAGRAM 2A: WEST SINK WALL FACE-ON ELEVATION (ASSUMED ~45-1/2" SPAN)
+# FIGURE 2 (BW-02): ILLUSTRATED 7-STAGE CHRONOLOGICAL ORDER OF WORK
+# ==============================================================================
+def svg_order_of_work_strip(data: Dict[str, Any], lang: str, W: int = 966, H: int = 236) -> str:
+    p: List[str] = [
+        f'<svg id="svg-order-strip" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
+        common_defs("ow"),
+        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+        f'<text x="{W / 2:.1f}" y="17" text-anchor="middle" font-size="12.0" font-weight="800" fill="#1e3a2f">'
+        + esc(tr(lang, "2. ILLUSTRATED 7-STAGE CHRONOLOGICAL ORDER OF WORK", "2. SECUENCIA CRONOLÓGICA ILUSTRADA DE 7 ETAPAS DE TRABAJO")) + '</text>',
+    ]
+    cards = [
+        ("1", "#dc2626", "#fef2f2",
+         tr(lang, "1. Open-Wall Prep", "1. Muro Abierto"),
+         tr(lang, "Hall outlet in base", "Contacto en pasillo"),
+         tr(lang, "1-5/8\" furring (#9×3\")", "Tiras 1-5/8\" (#9×3\")"),
+         tr(lang, "1/2\" drywall & skim", "Tablaroca 1/2\" y pasta")),
+        ("2", "#b45309", "#fffbeb",
+         tr(lang, "2. Cut & Seal Trim", "2. Cortar y Sellar"),
+         tr(lang, "Cut 43\" stool & casings", "Cortar repisa y marcos"),
+         tr(lang, "2 coats shellac or oil", "2 manos goma laca"),
+         tr(lang, "on all faces & cut ends", "en las 6 caras y cantos")),
+        ("3", "#0369a1", "#f0f9ff",
+         tr(lang, "3. Casings & Tile", "3. Marcos y Azulejo"),
+         tr(lang, "Set 43\" wood stool", "Fijar repisa de 43\""),
+         tr(lang, "5-1/2\" pine casings", "Chambranas de 5-1/2\""),
+         tr(lang, "& 35\" tile bullnose", "y bullnose a 35\"")),
+        ("4", "#0f766e", "#f0fdfa",
+         tr(lang, "4. Tape 3 Spans", "4. Medir 3 Claros"),
+         tr(lang, "Tape West, East, South", "Medir Oeste, Este, Sur"),
+         tr(lang, "Recompute bay widths", "Recalcular paneles"),
+         tr(lang, "(Toilet check: PARKED)", "(Inodoro: EN ESPERA)")),
+        ("5", "#d97706", "#fefce8",
+         tr(lang, "5. Cut & Seal Ends", "5. Cortar y Sellar"),
+         tr(lang, "Cut 18 pine sticks", "Cortar 18 tramos"),
+         tr(lang, "2 coats shellac or oil", "2 manos goma laca"),
+         tr(lang, "on every fresh cut", "en cada corte nuevo")),
+        ("6", "#15803d", "#f0fdf4",
+         tr(lang, "6. Paint & Nail", "6. Pintar y Clavar"),
+         tr(lang, "Paint panel drywall", "Pintar paños de muro"),
+         tr(lang, "2-1/2\" stainless nails", "Clavos inox de 2-1/2\""),
+         tr(lang, "1-1/2\" brads on beads", "Clavillos 1-1/2\" moldura")),
+        ("7", "#7e22ce", "#faf5ff",
+         tr(lang, "7. Fill, Enamel, Seal", "7. Resanar y Esmalte"),
+         tr(lang, "Fill, sand, spot-prime", "Resanar, lijar, sellar"),
+         tr(lang, "Caulk, 2 coats enamel", "Acrílico y 2 esmaltes"),
+         tr(lang, "Pull shims, silicone", "Sacar calzas, silicona")),
+    ]
+    cw = 130.0
+    gap = 6.6
+    x0 = 8.0
+    for i, (_num, stroke, bg, t1, l1, l2, l3) in enumerate(cards):
+        cx = x0 + i * (cw + gap)
+        p.append(f'<rect x="{cx:.1f}" y="25" width="{cw:.1f}" height="205" rx="6" fill="{bg}" stroke="{stroke}" stroke-width="1.5"/>')
+        p.append(f'<text x="{cx + cw / 2:.1f}" y="42" text-anchor="middle" font-size="10.9" font-weight="800" fill="{stroke}">{esc(t1)}</text>')
+        mx, my, mw, mh = cx + 8, 49, cw - 16, 94
+        p.append(f'<rect x="{mx:.1f}" y="{my}" width="{mw:.1f}" height="{mh}" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.0"/>')
+        if i == 0:
+            p.append(f'<rect x="{mx + 10:.1f}" y="{my + 8}" width="12" height="78" fill="url(#ow_stud)" stroke="#b45309"/>')
+            p.append(f'<rect x="{mx + 28:.1f}" y="{my + 66}" width="18" height="12" fill="#fde047" stroke="#a16207" stroke-width="1.3"/>')
+            p.append(f'<line x1="{mx + 37:.1f}" y1="{my + 66}" x2="{mx + 37:.1f}" y2="{my + 20}" stroke="#eab308" stroke-width="2.8"/>')
+            p.append(f'<rect x="{mx + 26:.1f}" y="{my + 8}" width="28" height="14" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>')
+            p.append(f'<text x="{mx + 58:.1f}" y="{my + 20}" font-size="10.8" font-weight="800" fill="#0f172a">' + esc(tr(lang, "Attic", "Ático")) + '</text>')
+            p.append(f'<text x="{mx + 52:.1f}" y="{my + 76}" font-size="10.8" font-weight="800" fill="#854d0e">12/2</text>')
+        elif i == 1:
+            p.append(f'<rect x="{mx + 14:.1f}" y="{my + 24}" width="{mw - 28:.1f}" height="26" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>')
+            p.append(f'<rect x="{mx + 14:.1f}" y="{my + 24}" width="{mw - 28:.1f}" height="26" fill="none" stroke="#f59e0b" stroke-width="3.0" stroke-dasharray="4,2"/>')
+            p.append(f'<text x="{mx + mw / 2:.1f}" y="{my + 76}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#92400e">' + esc(tr(lang, "All 6 Sides", "6 Caras")) + '</text>')
+        elif i == 2:
+            p.append(f'<rect x="{mx + 12:.1f}" y="{my + 12}" width="22" height="70" fill="#fde68a" stroke="#92400e" stroke-width="1.3"/>')
+            p.append(f'<rect x="{mx + mw - 36:.1f}" y="{my + 12}" width="24" height="70" fill="#bae6fd" stroke="#0284c7" stroke-width="1.3"/>')
+            p.append(f'<line x1="{mx + 34:.1f}" y1="{my + 44}" x2="{mx + mw - 36:.1f}" y2="{my + 44}" stroke="#d97706" stroke-width="3.0"/>')
+        elif i == 3:
+            p.append(f'<line x1="{mx + 12:.1f}" y1="{my + 36}" x2="{mx + mw - 12:.1f}" y2="{my + 36}" stroke="#b91c1c" stroke-width="2.0" marker-start="url(#ow_arrRed)" marker-end="url(#ow_arrRed)"/>')
+            p.append(f'<text x="{mx + mw / 2:.1f}" y="{my + 27}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0f172a">' + esc(tr(lang, "____ in.", "____ pulg.")) + '</text>')
+            p.append(f'<text x="{mx + mw / 2:.1f}" y="{my + 72}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0f766e">' + esc(tr(lang, "3 Clear Spans", "3 Claros")) + '</text>')
+        elif i == 4:
+            p.append(f'<rect x="{mx + 12:.1f}" y="{my + 34}" width="66" height="24" fill="#bbf7d0" stroke="#15803d" stroke-width="1.3"/>')
+            p.append(f'<rect x="{mx + 74:.1f}" y="{my + 34}" width="6" height="24" fill="#f59e0b"/>')
+            p.append(f'<circle cx="{mx + 92:.1f}" cy="{my + 24}" r="11" fill="#e2e8f0" stroke="#475569" stroke-width="1.3" stroke-dasharray="3,2"/>')
+            p.append(f'<text x="{mx + mw / 2:.1f}" y="{my + 80}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#92400e">' + esc(tr(lang, "2× Sealer", "2× Sellador")) + '</text>')
+        elif i == 5:
+            p.append(f'<line x1="{mx + 8:.1f}" y1="{my + 16}" x2="{mx + mw - 8:.1f}" y2="{my + 16}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2"/>')
+            for bx_i in range(3):
+                p.append(f'<rect x="{mx + 14 + bx_i * 30:.1f}" y="{my + 24}" width="22" height="42" fill="#f8fafc" stroke="#15803d" stroke-width="1.2"/>')
+            p.append(f'<rect x="{mx + 12:.1f}" y="{my + 68}" width="{mw - 24:.1f}" height="16" fill="#d1fae5" stroke="#166534"/>')
+        else:
+            p.append(f'<rect x="{mx + 8:.1f}" y="{my + 12}" width="{mw - 16:.1f}" height="30" rx="4" fill="#ede9fe" stroke="#7e22ce"/>')
+            p.append(f'<text x="{mx + mw / 2:.1f}" y="{my + 31}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#6b21a8">' + esc(tr(lang, "1. Fill & Enamel", "1. Resane/Esmalte")) + '</text>')
+            p.append(f'<rect x="{mx + 8:.1f}" y="{my + 52}" width="{mw - 16:.1f}" height="30" rx="4" fill="#e0f2fe" stroke="#0284c7"/>')
+            p.append(f'<text x="{mx + mw / 2:.1f}" y="{my + 71}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0369a1">' + esc(tr(lang, "2. Silicone Last", "2. Silicona Final")) + '</text>')
+
+        p.append(f'<text x="{cx + cw / 2:.1f}" y="166" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0f172a">{esc(l1)}</text>')
+        p.append(f'<text x="{cx + cw / 2:.1f}" y="185" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">{esc(l2)}</text>')
+        p.append(f'<text x="{cx + cw / 2:.1f}" y="204" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">{esc(l3)}</text>')
+    p.append('</svg>')
+    return "".join(p)
+
+
+# ==============================================================================
+# FIGURE 3A (BW-03): WEST SINK WALL FACE-ON ELEVATION (ASSUMED ~45-1/2" SPAN)
 # ==============================================================================
 def svg_west_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 540) -> str:
     S = 4.55
@@ -217,45 +320,44 @@ def svg_west_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 5
         f'<svg id="svg-west-elev" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
         common_defs("we"),
         f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="12.0" font-weight="800" fill="#1e3a2f">'
-        + esc(tr(lang, '2A. WEST SINK WALL — FACE-ON (DRAWN ON ASSUMED ~45-1/2" SPAN — VERIFY)', '2A. MURO OESTE LAVABO — FRONTAL (SOBRE CLARO ASUMIDO ~45-1/2" — VERIFICAR)')) + '</text>',
-        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">'
-        + esc(tr(lang, '← Left 0" = 3/4" Edge of South 1×6 Door Casing | Facing West (CL = 22-3/4") | North 43" Stool →', '← Izq. 0" = Canto 3/4" Chambrana Sur 1×6 | Mirando al Oeste (Eje 22-3/4") | Repisa 43" Norte →')) + '</text>',
+        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="11.8" font-weight="800" fill="#1e3a2f">'
+        + esc(tr(lang, '3A. WEST SINK WALL — FACE-ON (DRAWN ON ASSUMED ~45-1/2" SPAN — VERIFY)', '3A. MURO OESTE LAVABO — FRONTAL (SOBRE CLARO ASUMIDO ~45-1/2" — VERIFICAR)')) + '</text>',
+        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">'
+        + esc(tr(lang, 'Left 0" = 3/4" Face of South 1×6 Door Casing | Facing West (Wood CL = 22-11/16") | North 43" Stool', 'Izq. 0" = Cara 3/4" Chambrana Sur 1×6 | Mirando al Oeste (Eje Madera = 22-11/16") | Repisa 43" Norte')) + '</text>',
         # Perpendicular South wall section (-4.75" to -0.75") + projecting 3/4" edge of South 1x6 door casing (-0.75" to 0")
         f'<rect x="{wx(-4.75):.1f}" y="{wy(top_aff):.1f}" width="{4.0 * S:.1f}" height="{top_aff * S:.1f}" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>',
         f'<rect x="{wx(-0.75):.1f}" y="{wy(82.0):.1f}" width="{0.75 * S:.1f}" height="{82.0 * S:.1f}" fill="#fde68a" stroke="#92400e" stroke-width="1.3"/>',
-        f'<text x="{wx(-2.75):.1f}" y="{wy(68.5):.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#92400e" transform="rotate(-90 {wx(-2.75):.1f} {wy(68.5):.1f})">'
-        + esc(tr(lang, '3/4" EDGE S. CASING', 'CANTO 3/4" CHAMB. SUR')) + '</text>',
-        # Upper dry wall + dashed 16" O.C. studs & 2x6 blocking
+        f'<text x="{wx(-2.75):.1f}" y="{wy(68.5):.1f}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#92400e" transform="rotate(-90 {wx(-2.75):.1f} {wy(68.5):.1f})">'
+        + esc(tr(lang, '3/4" SOUTH CASING EDGE', 'CANTO 3/4" CHAMBRANA SUR')) + '</text>',
+        # Upper dry wall + dashed 16" O.C. studs
         f'<rect x="{wx(0):.1f}" y="{wy(top_aff):.1f}" width="{45.5 * S:.1f}" height="{(top_aff - 43.0) * S:.1f}" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>',
-        f'<rect x="{wx(14.0):.1f}" y="{wy(73.625):.1f}" width="{17.5 * S:.1f}" height="{23.625 * S:.1f}" fill="#fef3c7" fill-opacity="0.35" stroke="#d97706" stroke-width="1.0" stroke-dasharray="4,2"/>',
     ]
     for stud_x in (11.0, 27.0, 43.0):
         p.append(f'<line x1="{wx(stud_x):.1f}" y1="{wy(86.0):.1f}" x2="{wx(stud_x):.1f}" y2="{wy(0.5):.1f}" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3,3"/>')
 
     p.extend([
-        # Wet North half of West wall (45-1/2" -> 82-1/8")
+        # Wet North half of West wall (45-1/2" to 82-1/8")
         f'<rect x="{wx(45.5):.1f}" y="{wy(top_aff):.1f}" width="{36.625 * S:.1f}" height="{(top_aff - 43.0) * S:.1f}" fill="#ecfdf5" stroke="#64748b" stroke-width="1.1"/>',
         f'<rect x="{wx(45.5):.1f}" y="{wy(43.0):.1f}" width="{36.625 * S:.1f}" height="{43.0 * S:.1f}" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2"/>',
         f'<rect x="{wx(45.5):.1f}" y="{wy(43.0):.1f}" width="{2.0 * S:.1f}" height="{43.0 * S:.1f}" fill="#bae6fd" stroke="#0369a1" stroke-width="1.1"/>',
-        # 1/8" #5077 silicone joint at 45-3/8" -> 45-1/2"
+        # 1/8" Frost silicone joint at 45-3/8" to 45-1/2"
         f'<rect x="{wx(45.375):.1f}" y="{wy(43.0):.1f}" width="{0.125 * S + 1.4:.1f}" height="{43.0 * S:.1f}" fill="#38bdf8"/>',
         # Frosted window with 1x6 (5-1/2") pre-sealed solid pine casing & 43" wood stool
         f'<rect x="{wx(46.5):.1f}" y="{wy(81.0):.1f}" width="{31.5 * S:.1f}" height="{38.0 * S:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>',
-        f'<rect x="{wx(52.0):.1f}" y="{wy(75.5):.1f}" width="{20.5 * S:.1f}" height="{32.5 * S:.1f}" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>',
+        f'<rect id="we_win_glass" x="{wx(52.0):.1f}" y="{wy(75.5):.1f}" width="{20.5 * S:.1f}" height="{32.5 * S:.1f}" fill="#f1f5f9" stroke="#334155" stroke-width="1.4"/>',
         f'<line x1="{wx(52.0):.1f}" y1="{wy(59.5):.1f}" x2="{wx(72.5):.1f}" y2="{wy(59.5):.1f}" stroke="#334155" stroke-width="2.0"/>',
         f'<rect x="{wx(45.5):.1f}" y="{wy(43.0):.1f}" width="{33.5 * S:.1f}" height="{0.75 * S:.1f}" fill="#d97706" stroke="#78350f" stroke-width="1.3"/>',
-        f'<text x="{wx(62.25):.1f}" y="{wy(68.2):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#78350f">' + esc(tr(lang, 'Frosted Win', 'Ventana')) + '</text>',
-        f'<text x="{wx(62.25):.1f}" y="{wy(64.2):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#92400e">' + esc(tr(lang, '5-1/2" Pine', 'Pino 5-1/2"')) + '</text>',
-        f'<text x="{wx(62.25):.1f}" y="{wy(54.0):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#b45309">' + esc(tr(lang, 'Pre-Seal All', 'Pre-Sellar')) + '</text>',
-        f'<text x="{wx(62.25):.1f}" y="{wy(50.2):.1f}" text-anchor="middle" font-size="11.0" font-weight="700" fill="#b91c1c">' + esc(tr(lang, '(No MDF)', '(Sin MDF)')) + '</text>',
+        f'<text data-fit-rect="we_win_glass" x="{wx(62.25):.1f}" y="{wy(69.5):.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#78350f">' + esc(tr(lang, "Frosted", "Ventana")) + '</text>',
+        f'<text data-fit-rect="we_win_glass" x="{wx(62.25):.1f}" y="{wy(65.0):.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#78350f">' + esc(tr(lang, "Window", "Esmerilada")) + '</text>',
+        f'<text data-fit-rect="we_win_glass" x="{wx(62.25):.1f}" y="{wy(54.2):.1f}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#92400e">' + esc(tr(lang, '5-1/2" Pine', 'Pino 5-1/2"')) + '</text>',
+        f'<text data-fit-rect="we_win_glass" x="{wx(62.25):.1f}" y="{wy(49.8):.1f}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#b45309">' + esc(tr(lang, "Pre-Seal 6 Sides", "Pre-Sellar")) + '</text>',
         f'<rect x="{wx(50.125):.1f}" y="{wy(22.0):.1f}" width="{32.0 * S:.1f}" height="{22.0 * S:.1f}" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>',
         f'<line x1="{wx(50.125):.1f}" y1="{wy(20.5):.1f}" x2="{wx(82.125):.1f}" y2="{wy(20.5):.1f}" stroke="#94a3b8" stroke-width="1.2"/>',
         f'<text x="{wx(66.1):.1f}" y="{wy(12.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#1e3a8a">' + esc(tr(lang, '32" Tub End (22")', 'Tina 32" (22")')) + '</text>',
-        f'<text x="{wx(66.1):.1f}" y="{wy(8.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="700" fill="#0369a1">' + esc(tr(lang, 'Square Apron', 'Faldón Recto')) + '</text>',
-        f'<text x="{wx(64.0):.1f}" y="{wy(32.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">' + esc(tr(lang, '43" Wood Stool', 'Repisa 43"')) + '</text>',
-        f'<text x="{wx(64.0):.1f}" y="{wy(28.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="700" fill="#0284c7">' + esc(tr(lang, '+ 35" Tile Stop', '+ Bullnose 35"')) + '</text>',
-        # 43" Primed Solid Pine Stack spanning 0" -> 45-3/8" (leaving 1/8" silicone joint at 45-3/8" -> 45-1/2")
+        f'<text x="{wx(66.1):.1f}" y="{wy(8.5):.1f}" text-anchor="middle" font-size="10.9" font-weight="700" fill="#0369a1">' + esc(tr(lang, "Square Apron", "Faldón Recto")) + '</text>',
+        f'<text x="{wx(64.0):.1f}" y="{wy(32.5):.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0369a1">' + esc(tr(lang, '43" Wood Stool', 'Repisa de 43"')) + '</text>',
+        f'<text x="{wx(64.0):.1f}" y="{wy(28.5):.1f}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0284c7">' + esc(tr(lang, '& 35" Tile Bullnose', 'y Bullnose a 35"')) + '</text>',
+        # 43" Primed Solid Pine Stack spanning 0" to 45-3/8" (leaving 1/8" Frost silicone joint at 45-3/8" to 45-1/2")
         f'<rect x="{wx(0):.1f}" y="{wy(0.125):.1f}" width="{45.375 * S:.1f}" height="{0.125 * S + 1.2:.1f}" fill="#f59e0b"/>',
         f'<rect id="we_base_rect" x="{wx(0):.1f}" y="{wy(9.625):.1f}" width="{45.375 * S:.1f}" height="{9.5 * S:.1f}" fill="#d1fae5" stroke="#166534" stroke-width="1.5"/>',
         f'<rect x="{wx(0):.1f}" y="{wy(36.75):.1f}" width="{45.375 * S:.1f}" height="{27.125 * S:.1f}" fill="#ffffff" stroke="#166534" stroke-width="1.2"/>',
@@ -275,48 +377,51 @@ def svg_west_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 5
         p.append(f'<line x1="{wx(bx0):.1f}" y1="{wy(9.625):.1f}" x2="{wx(ix0):.1f}" y2="{wy(iy0):.1f}" stroke="#15803d" stroke-width="1.0"/>')
         p.append(f'<line x1="{wx(bx1):.1f}" y1="{wy(9.625):.1f}" x2="{wx(ix1):.1f}" y2="{wy(iy0):.1f}" stroke="#15803d" stroke-width="1.0"/>')
         cx_b = wx((bx0 + bx1) / 2.0)
-        p.append(f'<text data-fit-rect="{sid_r}" x="{cx_b:.1f}" y="{wy(25.2):.1f}" text-anchor="middle" font-size="11.2" font-weight="800" fill="#14532d">B{idx}</text>')
+        bay_lbl = tr(lang, f"Bay {idx}", f"Panel {idx}")
+        p.append(f'<text data-fit-rect="{sid_r}" x="{cx_b:.1f}" y="{wy(24.6):.1f}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#14532d">{esc(bay_lbl)}</text>')
 
     p.append(
         f'<text data-fit-rect="we_base_rect" x="{wx(22.6875):.1f}" y="{wy(4.5):.1f}" text-anchor="middle" '
-        f'font-size="11.0" font-weight="800" fill="#14532d">'
+        f'font-size="10.9" font-weight="800" fill="#14532d">'
         + esc(tr(lang, '9-1/2" Pine Base (1/8" Shims)', 'Base Pino 9-1/2" (Calzas 1/8")')) + '</text>'
     )
-    # Ghosted 24" pedestal + drain & copper stubs
-    p.append(f'<ellipse cx="{wx(22.75):.1f}" cy="{wy(31.5):.1f}" rx="{12.0 * S:.1f}" ry="{2.2 * S:.1f}" fill="#ffffff" fill-opacity="0.86" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2"/>')
-    p.append(f'<circle cx="{wx(22.75):.1f}" cy="{wy(19.0):.1f}" r="5.2" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/>')
-    p.append(f'<circle cx="{wx(20.5):.1f}" cy="{wy(15.0):.1f}" r="3.0" fill="#fed7aa" stroke="#b45309" stroke-width="1.1"/>')
-    p.append(f'<circle cx="{wx(25.0):.1f}" cy="{wy(15.0):.1f}" r="3.0" fill="#fed7aa" stroke="#b45309" stroke-width="1.1"/>')
-    # CL = 22-3/4" + Surface B19 + B20-L (Left=South) / B20-R (Right=North) + V1 (verify)
-    p.append(f'<line x1="{wx(22.75):.1f}" y1="{wy(84.5):.1f}" x2="{wx(22.75):.1f}" y2="{wy(9.625):.1f}" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="5,3"/>')
-    p.append(f'<rect x="{wx(14.8125):.1f}" y="{wy(73.625):.1f}" width="{15.75 * S:.1f}" height="{23.625 * S:.1f}" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>')
-    p.append(f'<rect x="{wx(13.5):.1f}" y="{wy(75.5):.1f}" width="{18.5 * S:.1f}" height="{26.0 * S:.1f}" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,3"/>')
-    p.append(f'<text x="{wx(22.75):.1f}" y="{wy(65.0):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#92400e">' + esc(tr(lang, 'Surface B19', 'B19 Superf.')) + '</text>',)
-    p.append(f'<text x="{wx(22.75):.1f}" y="{wy(60.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="700" fill="#b91c1c">' + esc(tr(lang, 'Check Photo', 'Ver Foto 4 Dic')) + '</text>')
-    for sx, lbl in ((7.5, "B20-L"), (38.0, "B20-R")):
+    # Ghosted 24" pedestal + drain & copper stubs (positioned cleanly clear of Bay 2 label at 24.6")
+    p.append(f'<ellipse cx="{wx(22.6875):.1f}" cy="{wy(32.2):.1f}" rx="{12.0 * S:.1f}" ry="{2.0 * S:.1f}" fill="#ffffff" fill-opacity="0.86" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2"/>')
+    p.append(f'<circle cx="{wx(22.6875):.1f}" cy="{wy(18.5):.1f}" r="5.0" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/>')
+    p.append(f'<circle cx="{wx(20.4):.1f}" cy="{wy(14.8):.1f}" r="2.9" fill="#fed7aa" stroke="#b45309" stroke-width="1.1"/>')
+    p.append(f'<circle cx="{wx(25.0):.1f}" cy="{wy(14.8):.1f}" r="2.9" fill="#fed7aa" stroke="#b45309" stroke-width="1.1"/>')
+    # True Wood Centerline = 22-11/16" stopping at 43" cap (never crossing Bay 2!)
+    p.append(f'<line x1="{wx(22.6875):.1f}" y1="{wy(82.5):.1f}" x2="{wx(22.6875):.1f}" y2="{wy(43.0):.1f}" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="5,3"/>')
+    p.append(f'<rect id="we_b19_rect" x="{wx(14.8125):.1f}" y="{wy(73.625):.1f}" width="{15.75 * S:.1f}" height="{23.625 * S:.1f}" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>')
+    p.append(f'<rect x="{wx(13.5):.1f}" y="{wy(75.2):.1f}" width="{18.375 * S:.1f}" height="{25.6 * S:.1f}" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,3"/>')
+    p.append(f'<text data-fit-rect="we_b19_rect" x="{wx(22.6875):.1f}" y="{wy(63.8):.1f}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#92400e">' + esc(tr(lang, "Surface", "Botiquín")) + '</text>')
+    p.append(f'<text data-fit-rect="we_b19_rect" x="{wx(22.6875):.1f}" y="{wy(59.4):.1f}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#92400e">' + esc(tr(lang, "Mirror", "Superf.")) + '</text>')
+    p.append(f'<text x="{wx(22.6875):.1f}" y="{wy(84.4):.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0369a1">' + esc(tr(lang, 'Wood CL = 22-11/16" (Verify Photo Box)', 'Eje 22-11/16" (Verificar Caja Foto)')) + '</text>')
+
+    for sx, lbl_en, lbl_es in ((7.5, "Left", "Izq."), (38.0, "Right", "Der.")):
         p.append(f'<rect x="{wx(sx - 2.5):.1f}" y="{wy(73.0):.1f}" width="{5.0 * S:.1f}" height="{16.0 * S:.1f}" rx="3" fill="#fef08a" stroke="#a16207" stroke-width="1.3"/>')
-        p.append(f'<text x="{wx(sx):.1f}" y="{wy(76.2):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#713f12">{lbl}</text>')
-    p.append(f'<rect x="{wx(11.8):.1f}" y="{wy(50.2):.1f}" width="11" height="17" rx="2" fill="#15803d" stroke="#ffffff" stroke-width="1.0"/>')
-    p.append(f'<text x="{wx(7.8):.1f}" y="{wy(45.5):.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#166534">' + esc(tr(lang, 'V1 48" (ver.)', 'V1 48" (ver.)')) + '</text>')
-    p.append(f'<text x="{wx(22.75):.1f}" y="{wy(84.8):.1f}" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0369a1">' + esc(tr(lang, 'CL = 22-3/4" · 2×6 Blocking', 'Eje 22-3/4" · Bloqueo 2×6')) + '</text>')
+        p.append(f'<text x="{wx(sx):.1f}" y="{wy(75.5):.1f}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#713f12">' + esc(tr(lang, lbl_en, lbl_es)) + '</text>')
+    # Horizontal Vanity GFCI outlet at 48" AFF (4.5" wide x 2.75" tall -> plate top at 49-3/8", clearing 50" mirror bottom by 5/8")
+    p.append(f'<rect x="{wx(8.5 - 2.25):.1f}" y="{wy(49.375):.1f}" width="{4.5 * S:.1f}" height="{2.75 * S:.1f}" rx="2" fill="#15803d" stroke="#ffffff" stroke-width="1.0"/>')
+    p.append(f'<text x="{wx(7.3):.1f}" y="{wy(52.2):.1f}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#166534">' + esc(tr(lang, 'Vanity 48" (OPEN)', 'Lavabo 48" (ABIERTO)')) + '</text>')
 
     p.append(f'<line x1="{wx(-5.0):.1f}" y1="{wy(0):.1f}" x2="{wx(83.0):.1f}" y2="{wy(0):.1f}" stroke="#0f172a" stroke-width="2.4"/>')
     p.append(f'<line x1="16" y1="{wy(43.0):.1f}" x2="16" y2="{wy(0):.1f}" stroke="#1e3a2f" stroke-width="1.3" marker-start="url(#we_arr)" marker-end="url(#we_arr)"/>')
-    p.append(f'<text x="31" y="{wy(21.5):.1f}" text-anchor="middle" font-size="11.2" font-weight="800" fill="#166534" transform="rotate(-90 31 {wy(21.5):.1f})">' + esc(tr(lang, '43" AFF (9-1/2" Pine)', '43" SNPT (Pino 9-1/2")')) + '</text>')
+    p.append(f'<text x="31" y="{wy(21.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#166534" transform="rotate(-90 31 {wy(21.5):.1f})">' + esc(tr(lang, '43" AFF (9-1/2" Pine)', '43" SNPT (Pino 9-1/2")')) + '</text>')
     y_dim = wy(0) + 18.0
     p.append(f'<line x1="{wx(0):.1f}" y1="{y_dim:.1f}" x2="{wx(45.5):.1f}" y2="{y_dim:.1f}" stroke="#1e3a2f" stroke-width="1.4" marker-start="url(#we_arr)" marker-end="url(#we_arr)"/>')
-    p.append(pill_svg(wx(22.75), y_dim, tr(lang, '~45-1/2" (45-3/8" + 1/8" · OPEN)', '~45-1/2" (45-3/8" + 1/8" · ABIERTO)'), "#ecfdf5", "#166534", "#14532d", 10.9))
-    p.append(f'<text x="{wx(1.25):.1f}" y="{y_dim + 23:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">0"–2-1/2"</text>')
-    p.append(f'<text x="{wx(15.5):.1f}" y="{y_dim + 39:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">14-1/4"–16-3/4"</text>')
-    p.append(f'<text x="{wx(29.875):.1f}" y="{y_dim + 23:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">28-5/8"–31-1/8"</text>')
-    p.append(f'<text x="{wx(44.125):.1f}" y="{y_dim + 39:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">42-7/8"–45-3/8"</text>')
+    p.append(pill_svg(wx(22.75), y_dim, tr(lang, '~45-1/2" (45-3/8" + 1/8" · OPEN)', '~45-1/2" (45-3/8" + 1/8" · ABIERTO)'), "#ecfdf5", "#166534", "#14532d", 10.8))
+    p.append(f'<text x="{wx(1.25):.1f}" y="{y_dim + 23:.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0369a1">0"–2-1/2"</text>')
+    p.append(f'<text x="{wx(15.5):.1f}" y="{y_dim + 39:.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0369a1">14-1/4"–16-3/4"</text>')
+    p.append(f'<text x="{wx(29.875):.1f}" y="{y_dim + 23:.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0369a1">28-5/8"–31-1/8"</text>')
+    p.append(f'<text x="{wx(44.125):.1f}" y="{y_dim + 39:.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0369a1">42-7/8"–45-3/8"</text>')
     p.append(scale_bar_svg(wx(60.0), y_dim + 24.0, S, 24, lang, '~9/16" = 1\'-0"'))
     p.append('</svg>')
     return "".join(p)
 
 
 # ==============================================================================
-# DIAGRAM 2B: EAST TOILET WALL FACE-ON ELEVATION (ASSUMED ~47-1/8" SPAN)
+# FIGURE 3B (BW-04): EAST TOILET WALL FACE-ON ELEVATION (ASSUMED ~47-1/8" SPAN)
 # ==============================================================================
 def svg_east_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 540) -> str:
     S = 4.55
@@ -324,8 +429,8 @@ def svg_east_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 5
     oy = 52.0
     top_aff = 88.0
 
-    def ex(room_y: float) -> float:
-        return ox + room_y * S
+    def ex(pos_in: float) -> float:
+        return ox + pos_in * S
 
     def ey(aff: float) -> float:
         return oy + (top_aff - aff) * S
@@ -335,18 +440,20 @@ def svg_east_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 5
         f'<svg id="svg-east-elev" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
         common_defs("ee"),
         f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="12.0" font-weight="800" fill="#1e3a2f">'
-        + esc(tr(lang, '2B. EAST TOILET WALL — FACE-ON (DRAWN ON ASSUMED ~47-1/8" SPAN — VERIFY)', '2B. MURO ESTE INODORO — FRONTAL (SOBRE CLARO ASUMIDO ~47-1/8" — VERIFICAR)')) + '</text>',
-        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">'
-        + esc(tr(lang, '← Left 0" = 35" Tile Bullnose (1/8" Joint) | Facing East | SE Corner (47-1/8") →', '← Izq. 0" = Bullnose 35" (Junta 1/8") | Mirando al Este | Esquina SE (47-1/8") →')) + '</text>',
+        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="11.8" font-weight="800" fill="#1e3a2f">'
+        + esc(tr(lang, '3B. EAST TOILET WALL — FACE-ON (DRAWN ON ASSUMED ~47-1/8" SPAN — VERIFY)', '3B. MURO ESTE INODORO — FRONTAL (SOBRE CLARO ASUMIDO ~47-1/8" — VERIFICAR)')) + '</text>',
+        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">'
+        + esc(tr(lang, 'Left 0" = 35" Tile Bullnose (1/8" Joint) | Facing East | Southeast Corner (47-1/8")', 'Izq. 0" = Bullnose a 35" (Junta 1/8") | Mirando al Este | Esquina Sureste (47-1/8")')) + '</text>',
         f'<rect x="{ex(0):.1f}" y="{ey(top_aff):.1f}" width="{35.0 * S:.1f}" height="{top_aff * S:.1f}" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>',
         f'<rect x="{ex(33.0):.1f}" y="{ey(top_aff):.1f}" width="{2.0 * S:.1f}" height="{top_aff * S:.1f}" fill="#bae6fd" stroke="#0369a1" stroke-width="1.2"/>',
         f'<rect x="{ex(0):.1f}" y="{ey(22.0):.1f}" width="{32.0 * S:.1f}" height="{22.0 * S:.1f}" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>',
-        f'<circle cx="{ex(14.0):.1f}" cy="{ey(46.0):.1f}" r="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>',
-        f'<rect x="{ex(12.8):.1f}" y="{ey(28.0):.1f}" width="10" height="5" rx="2" fill="#fde68a" stroke="#b45309" stroke-width="1.1"/>',
-        f'<text x="{ex(16.0):.1f}" y="{ey(68.0):.1f}" text-anchor="middle" font-size="11.1" font-weight="800" fill="#0369a1">' + esc(tr(lang, '3×6 Shower Tile', 'Azulejo Ducha 3×6')) + '</text>',
-        f'<text x="{ex(16.0):.1f}" y="{ey(63.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="700" fill="#0284c7">' + esc(tr(lang, '2"×6" Bullnose @ 35"', 'Bullnose 2"×6" a 35"')) + '</text>',
-        f'<text x="{ex(16.0):.1f}" y="{ey(59.0):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#b91c1c">' + esc(tr(lang, '(No Metal Trim)', '(Sin Perfil Metálico)')) + '</text>',
+        # Shower valve & tub spout — both cleanly labeled
+        f'<circle cx="{ex(10.5):.1f}" cy="{ey(46.0):.1f}" r="7.5" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>',
+        f'<text x="{ex(21.5):.1f}" y="{ey(45.2):.1f}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#78350f">' + esc(tr(lang, "Valve", "Válvula")) + '</text>',
+        f'<rect x="{ex(8.5):.1f}" y="{ey(28.0):.1f}" width="10" height="5" rx="2" fill="#fde68a" stroke="#b45309" stroke-width="1.1"/>',
+        f'<text x="{ex(21.5):.1f}" y="{ey(26.8):.1f}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#78350f">' + esc(tr(lang, "Tub Spout", "Salida Tina")) + '</text>',
+        f'<text x="{ex(16.0):.1f}" y="{ey(68.0):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">' + esc(tr(lang, "3×6 Shower Tile", "Azulejo Ducha 3×6")) + '</text>',
+        f'<text x="{ex(16.0):.1f}" y="{ey(63.2):.1f}" text-anchor="middle" font-size="10.9" font-weight="700" fill="#0284c7">' + esc(tr(lang, '2"×6" Bullnose at 35"', 'Bullnose 2"×6" a 35"')) + '</text>',
         f'<text x="{ex(16.0):.1f}" y="{ey(12.0):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#1e3a8a">' + esc(tr(lang, '32" Tub End (22")', 'Tina 32" (22")')) + '</text>',
         f'<rect x="{ex(35.125):.1f}" y="{ey(top_aff):.1f}" width="{47.0 * S:.1f}" height="{(top_aff - 43.0) * S:.1f}" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>',
     ]
@@ -354,11 +461,11 @@ def svg_east_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 5
         p.append(f'<line x1="{ex(stud_y):.1f}" y1="{ey(86.0):.1f}" x2="{ex(stud_y):.1f}" y2="{ey(0.5):.1f}" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3,3"/>')
 
     p.extend([
-        f'<text x="{ex(58.6):.1f}" y="{ey(80.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#334155">' + esc(tr(lang, '1/2" Drywall Over 1-5/8" Furring', 'Tablaroca 1/2" Sobre Tiras 1-5/8"')) + '</text>',
-        f'<text x="{ex(58.6):.1f}" y="{ey(76.0):.1f}" text-anchor="middle" font-size="11.0" font-weight="700" fill="#334155">' + esc(tr(lang, '(12" -> 10" WC · 3-1/2" SS Nails)', '(WC 12" -> 10" · Clavos Inox 3-1/2")')) + '</text>',
-        # 1/8" #5077 silicone joint at 35" -> 35-1/8"
+        f'<text x="{ex(58.6):.1f}" y="{ey(81.0):.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#334155">' + esc(tr(lang, '1/2" Drywall on 1-5/8" Furring', 'Tablaroca 1/2" en Tiras de 1-5/8"')) + '</text>',
+        f'<text x="{ex(58.6):.1f}" y="{ey(76.2):.1f}" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">' + esc(tr(lang, '(#9×3" Screws · 2-1/2" SS Nails)', '(Tornillos #9×3" · Clavos Inox 2-1/2")')) + '</text>',
+        # 1/8" Frost silicone joint at 35" to 35-1/8"
         f'<rect x="{ex(35.0):.1f}" y="{ey(43.0):.1f}" width="{0.125 * S + 1.4:.1f}" height="{43.0 * S:.1f}" fill="#38bdf8"/>',
-        # 47" wood stack (1/8" -> 47-1/8")
+        # 47" wood stack (1/8" to 47-1/8"; under-cap cove stops at 46-3/8" South rail face)
         f'<rect x="{ex(35.125):.1f}" y="{ey(0.125):.1f}" width="{47.0 * S:.1f}" height="{0.125 * S + 1.2:.1f}" fill="#f59e0b"/>',
         f'<rect id="ee_base_rect" x="{ex(35.125):.1f}" y="{ey(9.625):.1f}" width="{47.0 * S:.1f}" height="{9.5 * S:.1f}" fill="#d1fae5" stroke="#166534" stroke-width="1.5"/>',
         f'<rect x="{ex(35.125):.1f}" y="{ey(36.75):.1f}" width="{47.0 * S:.1f}" height="{27.125 * S:.1f}" fill="#ffffff" stroke="#166534" stroke-width="1.2"/>',
@@ -367,7 +474,7 @@ def svg_east_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 5
     ])
     for st in edata["stiles"]:
         p.append(f'<rect x="{ex(35.0 + st["x0"]):.1f}" y="{ey(36.75):.1f}" width="{(st["x1"] - st["x0"]) * S:.1f}" height="{27.125 * S:.1f}" fill="#bbf7d0" stroke="#15803d" stroke-width="1.3"/>')
-    # Dashed 3/4" overlap line on E-S4 (46-3/8" -> 47-1/8" covered by South S-S1)
+    # Dashed 3/4" overlap line on East corner stile (46-3/8" to 47-1/8" covered by South corner stile)
     p.append(f'<line x1="{ex(35.0 + 46.375):.1f}" y1="{ey(43.0):.1f}" x2="{ex(35.0 + 46.375):.1f}" y2="{ey(0):.1f}" stroke="#15803d" stroke-width="1.1" stroke-dasharray="3,2"/>')
 
     for idx, bay in enumerate(edata["bays"], start=1):
@@ -381,44 +488,46 @@ def svg_east_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 5
         p.append(f'<line x1="{ex(bx0):.1f}" y1="{ey(9.625):.1f}" x2="{ex(ix0):.1f}" y2="{ey(iy0):.1f}" stroke="#15803d" stroke-width="1.0"/>')
         p.append(f'<line x1="{ex(bx1):.1f}" y1="{ey(9.625):.1f}" x2="{ex(ix1):.1f}" y2="{ey(iy0):.1f}" stroke="#15803d" stroke-width="1.0"/>')
         cx_b = ex((bx0 + bx1) / 2.0)
-        p.append(f'<text data-fit-rect="{sid_r}" x="{cx_b:.1f}" y="{ey(30.5):.1f}" text-anchor="middle" font-size="11.2" font-weight="800" fill="#14532d">B{idx}</text>')
+        bay_lbl = tr(lang, f"Bay {idx}", f"Panel {idx}")
+        p.append(f'<text data-fit-rect="{sid_r}" x="{cx_b:.1f}" y="{ey(31.2):.1f}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#14532d">{esc(bay_lbl)}</text>')
 
+    # Ghosted parked toilet tank & bowl rim stopping above base text so zero lines cross base label
     wc_x = 58.25
-    p.append(f'<rect x="{ex(wc_x - 8.0):.1f}" y="{ey(27.5):.1f}" width="{16.0 * S:.1f}" height="{11.5 * S:.1f}" rx="3" fill="#ffffff" fill-opacity="0.45" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2"/>')
-    p.append(f'<rect x="{ex(wc_x - 6.5):.1f}" y="{ey(16.0):.1f}" width="{13.0 * S:.1f}" height="{16.0 * S:.1f}" rx="4" fill="#ffffff" fill-opacity="0.45" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2"/>')
+    p.append(f'<rect x="{ex(wc_x - 8.25):.1f}" y="{ey(28.0):.1f}" width="{16.5 * S:.1f}" height="{11.0 * S:.1f}" rx="3" fill="#ffffff" fill-opacity="0.55" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2"/>')
+    p.append(f'<rect x="{ex(wc_x - 6.5):.1f}" y="{ey(17.0):.1f}" width="{13.0 * S:.1f}" height="{6.8 * S:.1f}" rx="4" fill="#ffffff" fill-opacity="0.55" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,2"/>')
     p.append(
         f'<text data-fit-rect="ee_base_rect" x="{ex(58.625):.1f}" y="{ey(4.5):.1f}" text-anchor="middle" '
-        f'font-size="11.0" font-weight="800" fill="#14532d">'
+        f'font-size="10.9" font-weight="800" fill="#14532d">'
         + esc(tr(lang, '9-1/2" Pine Base (1/8" Shims)', 'Base Pino 9-1/2" (Calzas 1/8")')) + '</text>'
     )
-    p.append(f'<text x="{ex(56.0):.1f}" y="{ey(62.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#475569">' + esc(tr(lang, '10" WC (Hold / Parked)', 'WC 10" (En Espera)')) + '</text>')
-    # T1 raised cleanly inside E-B3 sight opening at 15-1/2" AFF center; leader stops at pill bottom border clear of text
-    t1_x = 72.84375
-    p.append(f'<rect x="{ex(t1_x) - 5.5:.1f}" y="{ey(15.5) - 8.5:.1f}" width="11" height="17" rx="2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.1"/>')
+    p.append(f'<text x="{ex(58.6):.1f}" y="{ey(65.0):.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#475569">' + esc(tr(lang, "Parked Toilet (9-1/8\" to Pine)", "Inodoro en Espera (9-1/8\" al Pino)")) + '</text>')
+    # Horizontal Toilet GFCI outlet in Bay 3 (recommended 15-1/2" AFF, OPEN vs 13" spec)
+    t1_x = 35.0 + 38.4375
+    p.append(f'<rect x="{ex(t1_x) - 10.2:.1f}" y="{ey(15.5) - 6.2:.1f}" width="20.4" height="12.5" rx="2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.1"/>')
     p.append(
-        f'<polyline data-leader="1" points="{ex(t1_x) + 6.0:.1f},{ey(15.5):.1f} {ex(76.8):.1f},{ey(15.5):.1f} '
-        f'{ex(76.8):.1f},{ey(47.2):.1f} {ex(64.5):.1f},{ey(48.2):.1f}" fill="none" stroke="#1d4ed8" stroke-width="1.2"/>'
+        f'<polyline data-leader="1" points="{ex(t1_x) + 10.8:.1f},{ey(15.5):.1f} {ex(77.5):.1f},{ey(15.5):.1f} '
+        f'{ex(77.5):.1f},{ey(48.0):.1f} {ex(61.5):.1f},{ey(49.2):.1f}" fill="none" stroke="#1d4ed8" stroke-width="1.2"/>'
     )
-    p.append(pill_svg(ex(63.5), ey(51.0), tr(lang, 'T1 @ 15-1/2" (Flush Box)', 'T1 @ 15-1/2" (Caja a Ras)'), "#eff6ff", "#2563eb", "#1e40af", 11.0))
+    p.append(pill_svg(ex(59.5), ey(52.2), tr(lang, 'Toilet GFCI: 15-1/2" Rec. (OPEN · Spec 13")', 'GFCI Inodoro: 15-1/2" Rec. (ABIERTO · 13")'), "#eff6ff", "#2563eb", "#1e40af", 10.7))
 
     p.append(f'<rect x="{ex(82.125):.1f}" y="{ey(top_aff):.1f}" width="8" height="{top_aff * S:.1f}" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>')
     p.append(f'<line x1="{ex(-2.0):.1f}" y1="{ey(0):.1f}" x2="{ex(84.5):.1f}" y2="{ey(0):.1f}" stroke="#0f172a" stroke-width="2.4"/>')
     p.append(f'<line x1="{W - 28:.1f}" y1="{ey(43.0):.1f}" x2="{W - 28:.1f}" y2="{ey(0):.1f}" stroke="#1e3a2f" stroke-width="1.3" marker-start="url(#ee_arr)" marker-end="url(#ee_arr)"/>')
-    p.append(f'<text x="{W - 14:.1f}" y="{ey(21.5):.1f}" text-anchor="middle" font-size="11.2" font-weight="800" fill="#166534" transform="rotate(-90 {W - 14:.1f} {ey(21.5):.1f})">' + esc(tr(lang, '43" AFF Cap', 'Tapa 43" SNPT')) + '</text>')
+    p.append(f'<text x="{W - 14:.1f}" y="{ey(21.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#166534" transform="rotate(-90 {W - 14:.1f} {ey(21.5):.1f})">' + esc(tr(lang, '43" AFF Cap', 'Tapa 43" SNPT')) + '</text>')
     y_dim = ey(0) + 18.0
     p.append(f'<line x1="{ex(35.0):.1f}" y1="{y_dim:.1f}" x2="{ex(82.125):.1f}" y2="{y_dim:.1f}" stroke="#1e3a2f" stroke-width="1.4" marker-start="url(#ee_arr)" marker-end="url(#ee_arr)"/>')
-    p.append(pill_svg(ex(58.56), y_dim, tr(lang, '~47-1/8" (1/8" + 47" · OPEN)', '~47-1/8" (1/8" + 47" · ABIERTO)'), "#ecfdf5", "#166534", "#14532d", 10.9))
-    p.append(f'<text x="{ex(38.2):.1f}" y="{y_dim + 23:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">1/8"–2-5/8"</text>')
-    p.append(f'<text x="{ex(50.9):.1f}" y="{y_dim + 39:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">14-11/16"–17-3/16"</text>')
-    p.append(f'<text x="{ex(65.5):.1f}" y="{y_dim + 23:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">29-5/16"–31-13/16"</text>')
-    p.append(f'<text x="{ex(79.5):.1f}" y="{y_dim + 39:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">43-7/8"–47-1/8"</text>')
+    p.append(pill_svg(ex(58.56), y_dim, tr(lang, '~47-1/8" (1/8" + 47" · OPEN)', '~47-1/8" (1/8" + 47" · ABIERTO)'), "#ecfdf5", "#166534", "#14532d", 10.8))
+    p.append(f'<text x="{ex(38.2):.1f}" y="{y_dim + 23:.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0369a1">1/8"–2-5/8"</text>')
+    p.append(f'<text x="{ex(50.9):.1f}" y="{y_dim + 39:.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0369a1">14-11/16"–17-3/16"</text>')
+    p.append(f'<text x="{ex(65.5):.1f}" y="{y_dim + 23:.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0369a1">29-5/16"–31-13/16"</text>')
+    p.append(f'<text x="{ex(79.5):.1f}" y="{y_dim + 39:.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0369a1">43-7/8"–47-1/8"</text>')
     p.append(scale_bar_svg(ex(-0.5), y_dim + 24.0, S, 24, lang, '~9/16" = 1\'-0"'))
     p.append('</svg>')
     return "".join(p)
 
 
 # ==============================================================================
-# DIAGRAM 2C: SOUTH ENTRY WALL FACE-ON ELEVATION (ASSUMED ~32-5/8" PIER)
+# FIGURE 3C (BW-05): SOUTH ENTRY WALL FACE-ON ELEVATION (ASSUMED ~32-5/8" PIER)
 # ==============================================================================
 def svg_south_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 540) -> str:
     S = 4.65
@@ -437,20 +546,21 @@ def svg_south_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 
         f'<svg id="svg-south-elev" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
         common_defs("se"),
         f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="12.0" font-weight="800" fill="#1e3a2f">'
-        + esc(tr(lang, '2C. SOUTH ENTRY WALL — FACE-ON (ASSUMED ~32-5/8" PIER + 28" DOOR — VERIFY)', '2C. MURO SUR ENTRADA — FRONTAL (MOCHETA ~32-5/8" + PUERTA 28" — VERIFICAR)')) + '</text>',
-        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">'
-        + esc(tr(lang, '← Left 0" = SE Corner (0"–3/4" East E-S4) | Facing South | 5-1/2" Casing + 28" Door →', '← Izq. 0" = Esquina SE (0"–3/4" E-S4 Este) | Mirando al Sur | Chambrana 5-1/2" + Puerta 28" →')) + '</text>',
+        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="11.8" font-weight="800" fill="#1e3a2f">'
+        + esc(tr(lang, '3C. SOUTH ENTRY WALL — FACE-ON (ASSUMED ~32-5/8" PIER + 28" DOOR — VERIFY)', '3C. MURO SUR ENTRADA — FRONTAL (MOCHETA ~32-5/8" + PUERTA 28" — VERIFICAR)')) + '</text>',
+        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">'
+        + esc(tr(lang, 'Left 0" = Bare SE Corner (0"–3/4" East Pine) | Facing South | 5-1/2" Casing + 28" Door', 'Izq. 0" = Esquina SE (0"–3/4" Pino Este) | Mirando al Sur | Chambrana 5-1/2" + Puerta 28"')) + '</text>',
         f'<rect x="{sx(0):.1f}" y="{sy(top_aff):.1f}" width="{72.125 * S:.1f}" height="{top_aff * S:.1f}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.6"/>',
         f'<line x1="{sx(16.0):.1f}" y1="{sy(86.0):.1f}" x2="{sx(16.0):.1f}" y2="{sy(0.5):.1f}" stroke="#cbd5e1" stroke-width="1.0" stroke-dasharray="3,3"/>',
-        # 0" -> 3/4" occupied by East wall 3/4" pine (E-Base, E-S4, E-Rail)
-        f'<rect x="{sx(0):.1f}" y="{sy(43.0):.1f}" width="{0.75 * S:.1f}" height="{43.0 * S:.1f}" fill="#86efac" stroke="#14532d" stroke-width="1.2"/>',
-        # South wood stack (3/4" -> 32-5/8" = 31-7/8" clear wood run)
+        # 0" to 3/4" occupied by East wall 3/4" pine (East Base, East Corner Stile, East Rail)
+        f'<rect x="{sx(0):.1f}" y="{sy(42.25):.1f}" width="{0.75 * S:.1f}" height="{42.25 * S:.1f}" fill="#86efac" stroke="#14532d" stroke-width="1.2"/>',
+        # South wood stack: 31-7/8" base & rail (3/4" to 32-5/8"), 1-1/2" East cap nose + 31-1/8" South cap
         f'<rect x="{sx(0.75):.1f}" y="{sy(0.125):.1f}" width="{31.875 * S:.1f}" height="{0.125 * S + 1.2:.1f}" fill="#f59e0b"/>',
         f'<rect id="se_base_rect" x="{sx(0.75):.1f}" y="{sy(9.625):.1f}" width="{31.875 * S:.1f}" height="{9.5 * S:.1f}" fill="#d1fae5" stroke="#166534" stroke-width="1.5"/>',
         f'<rect x="{sx(0.75):.1f}" y="{sy(36.75):.1f}" width="{31.875 * S:.1f}" height="{27.125 * S:.1f}" fill="#ffffff" stroke="#166534" stroke-width="1.2"/>',
         f'<rect x="{sx(0.75):.1f}" y="{sy(42.25):.1f}" width="{31.875 * S:.1f}" height="{5.5 * S:.1f}" fill="#d1fae5" stroke="#166534" stroke-width="1.4"/>',
-        f'<rect x="{sx(0):.1f}" y="{sy(43.0):.1f}" width="{32.625 * S:.1f}" height="{0.75 * S + 0.8:.1f}" fill="#86efac" stroke="#14532d" stroke-width="1.5"/>',
+        f'<rect x="{sx(0):.1f}" y="{sy(43.0):.1f}" width="{1.5 * S:.1f}" height="{0.75 * S + 0.8:.1f}" fill="#4ade80" stroke="#14532d" stroke-width="1.4"/>',
+        f'<rect x="{sx(1.5):.1f}" y="{sy(43.0):.1f}" width="{31.125 * S:.1f}" height="{0.75 * S + 0.8:.1f}" fill="#86efac" stroke="#14532d" stroke-width="1.5"/>',
     ]
     for st in sdata["stiles_drawn"]:
         p.append(f'<rect x="{sx(st["x0"]):.1f}" y="{sy(36.75):.1f}" width="{(st["x1"] - st["x0"]) * S:.1f}" height="{27.125 * S:.1f}" fill="#bbf7d0" stroke="#15803d" stroke-width="1.3"/>')
@@ -465,13 +575,20 @@ def svg_south_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 
         p.append(f'<line x1="{sx(bx0):.1f}" y1="{sy(9.625):.1f}" x2="{sx(ix0):.1f}" y2="{sy(iy0):.1f}" stroke="#15803d" stroke-width="1.0"/>')
         p.append(f'<line x1="{sx(bx1):.1f}" y1="{sy(9.625):.1f}" x2="{sx(ix1):.1f}" y2="{sy(iy0):.1f}" stroke="#15803d" stroke-width="1.0"/>')
         cx_b = sx((bx0 + bx1) / 2.0)
-        p.append(f'<text data-fit-rect="{sid_r}" x="{cx_b:.1f}" y="{sy(24.5):.1f}" text-anchor="middle" font-size="11.2" font-weight="800" fill="#14532d">B{idx}</text>')
+        bay_lbl = tr(lang, f"Bay {idx}", f"Panel {idx}")
+        p.append(f'<text data-fit-rect="{sid_r}" x="{cx_b:.1f}" y="{sy(24.5):.1f}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#14532d">{esc(bay_lbl)}</text>')
 
-    # Dashed Hallway horizontal baseboard outlet H1 on opposite (hallway) side of South wall
-    p.append(f'<rect x="{sx(3.0):.1f}" y="{sy(8.4):.1f}" width="16" height="8.5" rx="1.5" fill="#fef08a" fill-opacity="0.7" stroke="#a16207" stroke-width="1.2" stroke-dasharray="3,2"/>')
+    # Dashed Hallway horizontal baseboard outlet on opposite (hallway) side of South wall, WITH explicit leader
+    h1_rx = sx(2.2)
+    h1_ry = sy(8.2)
+    p.append(f'<rect x="{h1_rx:.1f}" y="{h1_ry:.1f}" width="18" height="9" rx="1.5" fill="#fef08a" fill-opacity="0.85" stroke="#a16207" stroke-width="1.3" stroke-dasharray="3,2"/>')
     p.append(
-        f'<text data-fit-rect="se_base_rect" x="{sx(16.6875):.1f}" y="{sy(2.8):.1f}" text-anchor="middle" '
-        f'font-size="10.9" font-weight="800" fill="#14532d">'
+        f'<polyline data-leader="1" points="{sx(1.9):.1f},{sy(79.2):.1f} {sx(1.9):.1f},{sy(9.0):.1f}" '
+        f'fill="none" stroke="#a16207" stroke-width="1.2" stroke-dasharray="3,2"/>'
+    )
+    p.append(
+        f'<text data-fit-rect="se_base_rect" x="{sx(18.5):.1f}" y="{sy(2.8):.1f}" text-anchor="middle" '
+        f'font-size="10.8" font-weight="800" fill="#14532d">'
         + esc(tr(lang, '9-1/2" Pine Base', 'Base Pino 9-1/2"')) + '</text>'
     )
     # 5-1/2" (1x6) East casing (32.625..38.125) + 28" door (38.125..66.125) + 5-1/2" West casing (66.125..71.625)
@@ -480,523 +597,38 @@ def svg_south_elevation(data: Dict[str, Any], lang: str, W: int = 590, H: int = 
     p.append(f'<rect x="{sx(66.125):.1f}" y="{sy(80.0):.1f}" width="{5.5 * S:.1f}" height="{80.0 * S:.1f}" fill="#fde68a" stroke="#92400e" stroke-width="1.2"/>')
     p.append(f'<rect x="{sx(38.125):.1f}" y="{sy(80.0):.1f}" width="{28.0 * S:.1f}" height="{80.0 * S:.1f}" fill="#ffffff" stroke="#0f172a" stroke-width="1.6"/>')
     p.append(f'<circle cx="{sx(40.8):.1f}" cy="{sy(36.0):.1f}" r="3.8" fill="#b45309"/>')
+    p.append(f'<text x="{sx(43.2):.1f}" y="{sy(35.3):.1f}" text-anchor="start" font-size="10.8" font-weight="700" fill="#92400e">' + esc(tr(lang, "Knob", "Chapa")) + '</text>')
     p.append(f'<rect x="{sx(65.4):.1f}" y="{sy(68.0):.1f}" width="4" height="12" fill="#475569"/>')
     p.append(f'<rect x="{sx(65.4):.1f}" y="{sy(16.0):.1f}" width="4" height="12" fill="#475569"/>')
-    p.append(f'<text x="{sx(35.375):.1f}" y="{sy(42.0):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#92400e" transform="rotate(-90 {sx(35.375):.1f} {sy(42.0):.1f})">' + esc(tr(lang, '5-1/2" (1×6) PINE CASING', 'CHAMB. PINO 1×6 (5-1/2")')) + '</text>')
-    p.append(f'<text x="{sx(52.125):.1f}" y="{sy(58.0):.1f}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">' + esc(tr(lang, '28" × 1-3/8" DOOR', 'PUERTA 28" × 1-3/8"')) + '</text>')
-    p.append(f'<text x="{sx(52.125):.1f}" y="{sy(53.0):.1f}" text-anchor="middle" font-size="11.0" font-weight="700" fill="#92400e">' + esc(tr(lang, 'Latch East (Left)', 'Chapa Este (Izq.)')) + '</text>')
-    p.append(f'<text x="{sx(52.125):.1f}" y="{sy(48.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">' + esc(tr(lang, 'Hinges West (Right)', 'Bisagras Oeste (Der.)')) + '</text>')
-    p.append(f'<text x="{sx(52.125):.1f}" y="{sy(44.0):.1f}" text-anchor="middle" font-size="11.0" font-weight="700" fill="#15803d">' + esc(tr(lang, 'Outward · 1/8" Gap', 'Afuera · Junta 1/8"')) + '</text>')
+    p.append(f'<text x="{sx(35.375):.1f}" y="{sy(42.0):.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#92400e" transform="rotate(-90 {sx(35.375):.1f} {sy(42.0):.1f})">' + esc(tr(lang, '5-1/2" (1×6) PINE CASING', 'CHAMBRANA PINO 1×6 (5-1/2")')) + '</text>')
+    p.append(f'<text x="{sx(52.125):.1f}" y="{sy(58.0):.1f}" text-anchor="middle" font-size="11.3" font-weight="800" fill="#0f172a">' + esc(tr(lang, '28" × 1-3/8" DOOR', 'PUERTA 28" × 1-3/8"')) + '</text>')
+    p.append(f'<text x="{sx(52.125):.1f}" y="{sy(53.0):.1f}" text-anchor="middle" font-size="10.9" font-weight="700" fill="#92400e">' + esc(tr(lang, "Latch East (Left)", "Chapa Este (Izq.)")) + '</text>')
+    p.append(f'<text x="{sx(52.125):.1f}" y="{sy(48.5):.1f}" text-anchor="middle" font-size="10.9" font-weight="700" fill="#475569">' + esc(tr(lang, "Hinges West (Right)", "Bisagras Oeste (Der.)")) + '</text>')
+    p.append(f'<text x="{sx(52.125):.1f}" y="{sy(44.0):.1f}" text-anchor="middle" font-size="10.9" font-weight="700" fill="#15803d">' + esc(tr(lang, 'Outward · 1/8" Gap', 'Afuera · Holgura 1/8"')) + '</text>')
 
-    p.append(f'<rect x="{sx(16.3125) - 9:.1f}" y="{sy(48.0) - 8:.1f}" width="18" height="16" rx="2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>')
-    p.append(f'<rect x="{sx(29.0) - 9:.1f}" y="{sy(48.0) - 8:.1f}" width="18" height="16" rx="2" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/>')
-    p.append(pill_svg(sx(16.3), sy(63.5), tr(lang, 'BSW @ 48" (No Dimmers)', 'BSW @ 48" (Sin Atenuad.)'), "#eff6ff", "#2563eb", "#1e40af", 11.0))
-    p.append(pill_svg(sx(16.3), sy(72.5), tr(lang, 'Need >= 6-3/16" Jamb-to-Box', 'Req. >= 6-3/16" Jamba-Caja'), "#fef2f2", "#dc2626", "#b91c1c", 11.0))
-    p.append(pill_svg(sx(16.3), sy(81.5), tr(lang, 'Hall H1 in Base (OPEN: ____")', 'H1 en Base Pas. (ABIERTO)'), "#fefce8", "#ca8a04", "#854d0e", 11.0))
+    # ONE 2-gang bath switch box (no duplicate unlabelled red box)
+    p.append(f'<rect x="{sx(24.5) - 9:.1f}" y="{sy(48.0) - 8:.1f}" width="18" height="16" rx="2" fill="#1d4ed8" stroke="#ffffff" stroke-width="1.2"/>')
+    p.append(pill_svg(sx(16.6), sy(62.5), tr(lang, '2-Gang Bath Switch at 48"', 'Apagador Doble a 48" SNPT'), "#eff6ff", "#2563eb", "#1e40af", 10.8))
+    p.append(pill_svg(sx(16.6), sy(71.8), tr(lang, 'At Least 6-7/16" Jamb to Box', 'Mínimo 6-7/16" Jamba a Caja'), "#fef2f2", "#dc2626", "#b91c1c", 10.8))
+    p.append(pill_svg(sx(16.6), sy(81.2), tr(lang, 'Hall Outlet in Base (OPEN: ____")', 'Contacto Pasillo (ABIERTO: ____")'), "#fefce8", "#ca8a04", "#854d0e", 10.7))
 
     p.append(f'<line x1="{sx(-2.0):.1f}" y1="{sy(0):.1f}" x2="{sx(74.0):.1f}" y2="{sy(0):.1f}" stroke="#0f172a" stroke-width="2.4"/>')
     p.append(f'<line x1="20" y1="{sy(43.0):.1f}" x2="20" y2="{sy(0):.1f}" stroke="#1e3a2f" stroke-width="1.3" marker-start="url(#se_arr)" marker-end="url(#se_arr)"/>')
-    p.append(f'<text x="36" y="{sy(21.5):.1f}" text-anchor="middle" font-size="11.2" font-weight="800" fill="#166534" transform="rotate(-90 36 {sy(21.5):.1f})">' + esc(tr(lang, '43" AFF', '43" SNPT')) + '</text>')
+    p.append(f'<text x="36" y="{sy(21.5):.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#166534" transform="rotate(-90 36 {sy(21.5):.1f})">' + esc(tr(lang, '43" AFF', '43" SNPT')) + '</text>')
 
     y_dim = sy(0) + 18.0
     p.append(f'<line x1="{sx(0):.1f}" y1="{y_dim:.1f}" x2="{sx(32.625):.1f}" y2="{y_dim:.1f}" stroke="#1e3a2f" stroke-width="1.4" marker-start="url(#se_arr)" marker-end="url(#se_arr)"/>')
-    p.append(pill_svg(sx(16.31), y_dim, tr(lang, '~32-5/8" (31-7/8" Wood · OPEN)', '~32-5/8" (31-7/8" Mad. · ABIERTO)'), "#fffbeb", "#d97706", "#92400e", 10.9))
-    p.append(f'<text x="{sx(2.0):.1f}" y="{y_dim + 23:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">3/4"–3-1/4"</text>')
-    p.append(f'<text x="{sx(16.6875):.1f}" y="{y_dim + 39:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">15-7/16"–17-15/16"</text>')
-    p.append(f'<text x="{sx(31.375):.1f}" y="{y_dim + 23:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">30-1/8"–32-5/8"</text>')
+    p.append(pill_svg(sx(16.31), y_dim, tr(lang, '~32-5/8" (~31-7/8" Wood · OPEN)', '~32-5/8" (~31-7/8" Madera · ABIERTO)'), "#fffbeb", "#d97706", "#92400e", 10.8))
+    p.append(f'<text x="{sx(2.0):.1f}" y="{y_dim + 23:.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0369a1">3/4"–3-1/4"</text>')
+    p.append(f'<text x="{sx(16.6875):.1f}" y="{y_dim + 39:.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0369a1">15-7/16"–17-15/16"</text>')
+    p.append(f'<text x="{sx(31.375):.1f}" y="{y_dim + 23:.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0369a1">30-1/8"–32-5/8"</text>')
     p.append(scale_bar_svg(sx(50.0), y_dim + 26.0, S, 24, lang, '~9/16" = 1\'-0"'))
     p.append('</svg>')
     return "".join(p)
 
 
 # ==============================================================================
-# DIAGRAM 3: FLOOR-TO-CAP WALL SECTION (0" TO 43" AFF · 9-1/2" PINE)
-# ==============================================================================
-def svg_wall_section_43(data: Dict[str, Any], lang: str, W: int = 470, H: int = 530) -> str:
-    S = 9.0
-    oy = 48.0
-    top_aff = 45.0
-
-    def sy(aff: float) -> float:
-        return oy + (top_aff - aff) * S
-
-    x_stud = 46.0
-    w_stud = 3.5 * S
-    x_dw = x_stud + w_stud
-    w_dw = 0.5 * S
-    x_wd = x_dw + w_dw
-    w_wd = 0.75 * S
-    w_cap = 1.5 * S
-
-    p: List[str] = [
-        f'<svg id="svg-wall-sec" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
-        common_defs("ws"),
-        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="12.0" font-weight="800" fill="#1e3a2f">'
-        + esc(tr(lang, '3. FLOOR-TO-CAP SECTION (0" -> 43" AFF · 9-1/2" PINE)', '3. CORTE PISO A TAPA (0" -> 43" SNPT · PINO 9-1/2")')) + '</text>',
-        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="11.0" font-weight="700" fill="#15803d">'
-        + esc(tr(lang, 'Stack: 1/8" + 9-1/2" + 27-1/8" + 5-1/2" + 3/4" = 43" AFF', 'Suma: 1/8" + 9-1/2" + 27-1/8" + 5-1/2" + 3/4" = 43" SNPT')) + '</text>',
-        f'<rect x="{x_stud:.1f}" y="{sy(45.0):.1f}" width="{w_stud:.1f}" height="{45.0 * S:.1f}" fill="url(#ws_stud)" stroke="#b45309" stroke-width="1.3"/>',
-        # Horizontal 2x6 rail & base blocking inside stud cavity
-        f'<rect x="{x_stud + 2:.1f}" y="{sy(42.5):.1f}" width="{w_stud - 4:.1f}" height="{5.5 * S:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.1" stroke-dasharray="3,2"/>',
-        f'<rect x="{x_stud + 2:.1f}" y="{sy(9.5):.1f}" width="{w_stud - 4:.1f}" height="{5.5 * S:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.1" stroke-dasharray="3,2"/>',
-        f'<rect x="{x_dw:.1f}" y="{sy(45.0):.1f}" width="{w_dw:.1f}" height="{45.0 * S:.1f}" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>',
-        f'<rect x="{x_wd:.1f}" y="{sy(43.0):.1f}" width="{w_cap:.1f}" height="{0.75 * S:.1f}" fill="#86efac" stroke="#14532d" stroke-width="1.5"/>',
-        f'<rect x="{x_wd:.1f}" y="{sy(42.25):.1f}" width="{w_wd:.1f}" height="{5.5 * S:.1f}" fill="#bbf7d0" stroke="#166534" stroke-width="1.3"/>',
-        f'<polygon points="{x_wd + w_wd:.1f},{sy(42.25):.1f} {x_wd + w_cap - 1.0:.1f},{sy(42.25):.1f} {x_wd + w_wd:.1f},{sy(41.1875):.1f}" fill="#fde68a" stroke="#b45309" stroke-width="1.1"/>',
-        f'<rect x="{x_wd:.1f}" y="{sy(36.75):.1f}" width="{w_wd:.1f}" height="{27.125 * S:.1f}" fill="#ecfdf5" stroke="#15803d" stroke-width="1.3"/>',
-        f'<rect x="{x_dw:.1f}" y="{sy(36.75):.1f}" width="{w_wd:.1f}" height="{1.0625 * S:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.0"/>',
-        f'<rect x="{x_dw:.1f}" y="{sy(10.6875):.1f}" width="{w_wd:.1f}" height="{1.0625 * S:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.0"/>',
-        f'<rect x="{x_wd:.1f}" y="{sy(9.625):.1f}" width="{w_wd:.1f}" height="{9.5 * S:.1f}" fill="#bbf7d0" stroke="#166534" stroke-width="1.5"/>',
-        # 15/16ga stainless finish nail lines into studs
-        f'<line x1="{x_wd + w_wd + 1:.1f}" y1="{sy(39.5):.1f}" x2="{x_stud + 10:.1f}" y2="{sy(39.5):.1f}" stroke="#1e3a8a" stroke-width="1.8"/>',
-        f'<line x1="{x_wd + w_wd + 1:.1f}" y1="{sy(5.5):.1f}" x2="{x_stud + 10:.1f}" y2="{sy(5.5):.1f}" stroke="#1e3a8a" stroke-width="1.8"/>',
-        f'<rect x="{x_wd - 1:.1f}" y="{sy(0.125) - 1.5:.1f}" width="{w_wd + 4:.1f}" height="3.2" fill="#f59e0b" stroke="#92400e" stroke-width="0.9"/>',
-        f'<rect x="18" y="{sy(0):.1f}" width="120" height="12" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.6"/>',
-    ]
-    cx_txt = 132.0
-    rows = [
-        (sy(42.6), 74.0, "#14532d",
-         tr(lang, '42-1/4"–43": 3/4" × 1-1/2" Pine Cap Nose', '42-1/4"–43": Nariz Pino 3/4" × 1-1/2"'),
-         tr(lang, 'Flush with 43" West wood window stool', 'A ras con repisa Oeste de madera a 43"')),
-        (sy(39.5), 138.0, "#166534",
-         tr(lang, '36-3/4"–42-1/4": 5-1/2" (1×6) Pine Rail', '36-3/4"–42-1/4": Riel Pino 1×6 (5-1/2")'),
-         tr(lang, '15/16 ga SS nails into studs + #8167 cove', 'Clavos inox 15/16 ga a postes + #8167')),
-        (sy(23.5), 208.0, "#0f172a",
-         tr(lang, '9-5/8"–36-3/4": 27-1/8" 1×3 Pine Stiles', '9-5/8"–36-3/4": Montantes 1×3 (27-1/8")'),
-         tr(lang, '2-1/2" W/S & 3-1/2" E SS nails (25" sight H)', 'Inox 2-1/2" O/S y 3-1/2" Este (25" libre)')),
-        (sy(15.0), 278.0, "#334155",
-         tr(lang, 'Wall: 2×4 Studs, 2×6 Blocks & 1/2" Board', 'Muro: Postes 2×4, Bloqueos 2×6 y 1/2"'),
-         tr(lang, 'Zero stud shims · No ceiling crown molding', 'Cero calzas · Sin cornisa de techo')),
-        (sy(5.0), 352.0, "#14532d",
-         tr(lang, '1/8"–9-5/8": True 9-1/2" Pine Baseboard', '1/8"–9-5/8": Base Real Pino Sólido 9-1/2"'),
-         tr(lang, 'True 9-1/2" × 3/4" (not 9-1/4" 1×10) · 2× seal', '9-1/2" × 3/4" real (no 1×10) · 2× sellador')),
-        (sy(0.1), 426.0, "#92400e",
-         tr(lang, '0"–1/8": Plastic Shim + #5093 Silicone Last', '0"–1/8": Calza 1/8" + Silicona #5093 Final'),
-         tr(lang, 'Paint 2 coats alkyd enamel first, silicone last', '2 manos esmalte primero, silicona al final')),
-    ]
-    for y_src, y_lbl, col, line1, line2 in rows:
-        p.append(f'<polyline points="{x_wd + w_cap + 3:.1f},{y_src:.1f} {cx_txt - 12:.1f},{y_lbl:.1f} {cx_txt - 3:.1f},{y_lbl:.1f}" fill="none" stroke="{col}" stroke-width="1.1"/>')
-        p.append(f'<text x="{cx_txt:.1f}" y="{y_lbl + 3:.1f}" font-size="11.1" font-weight="800" fill="{col}">{esc(line1)}</text>')
-        p.append(f'<text x="{cx_txt:.1f}" y="{y_lbl + 19:.1f}" font-size="11.0" font-weight="700" fill="#475569">{esc(line2)}</text>')
-
-    p.append(scale_bar_svg(120.0, H - 25.0, S, 12, lang, '~1-1/8" = 1\'-0"'))
-    p.append('</svg>')
-    return "".join(p)
-
-
-# ==============================================================================
-# DIAGRAM 4: ENLARGED TYPICAL BAY & #8167 PINE SIGHT-OPENING DETAIL
-# ==============================================================================
-def svg_typical_bay_detail(data: Dict[str, Any], lang: str, W: int = 470, H: int = 530) -> str:
-    p: List[str] = [
-        f'<svg id="svg-bay-detail" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
-        common_defs("bd"),
-        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="12.0" font-weight="800" fill="#1e3a2f">'
-        + esc(tr(lang, '4. TYPICAL BAY & #8167 PINE SIGHT-OPENING MATH', '4. DETALLE DE TABLERO Y PAÑO LIBRE (#8167 PINO)')) + '</text>',
-        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">'
-        + esc(tr(lang, 'Schematic Corner · Sight Opening = Outer Bay − (2 × 1-1/16" = 2-1/8")', 'Esquema · Paño Libre = Vano Interior − (2 × 1-1/16" = 2-1/8")')) + '</text>',
-        '<rect x="24" y="48" width="422" height="196" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>',
-        '<rect x="38" y="60" width="202" height="36" fill="#d1fae5" stroke="#166534" stroke-width="1.5"/>',
-        '<rect x="38" y="96" width="54" height="136" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>',
-        '<polygon points="92,96 238,96 238,121 117,121" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>',
-        '<polygon points="92,96 117,121 117,232 92,232" fill="#fde68a" stroke="#b45309" stroke-width="1.4"/>',
-        '<line x1="92" y1="96" x2="117" y2="121" stroke="#dc2626" stroke-width="2.0"/>',
-        '<circle cx="152" cy="109" r="2.8" fill="#1e3a8a"/><circle cx="212" cy="109" r="2.8" fill="#1e3a8a"/>',
-        '<circle cx="105" cy="154" r="2.8" fill="#1e3a8a"/><circle cx="105" cy="206" r="2.8" fill="#1e3a8a"/>',
-        f'<text x="139" y="82" text-anchor="middle" font-size="11.2" font-weight="800" fill="#14532d">' + esc(tr(lang, '1×6 Pine Rail (5-1/2")', 'Riel Pino 1×6 (5-1/2")')) + '</text>',
-        f'<text x="65" y="168" text-anchor="middle" font-size="11.0" font-weight="800" fill="#14532d" transform="rotate(-90 65 168)">' + esc(tr(lang, '1×3 Pine Stile (2-1/2")', 'Montante Pino (2-1/2")')) + '</text>',
-        f'<text x="250" y="78" font-size="11.1" font-weight="800" fill="#b91c1c">' + esc(tr(lang, '45° Mitre Joint (Dab Glue)', 'Inglete a 45° (Gota Pegamento)')) + '</text>',
-        f'<text x="250" y="98" font-size="11.0" font-weight="700" fill="#334155">' + esc(tr(lang, 'Long-point = Outer Clear Bay', 'Punta larga = Vano interior')) + '</text>',
-        f'<text x="250" y="120" font-size="11.0" font-weight="800" fill="#92400e">' + esc(tr(lang, '#8167 Solid Pine Panel Bead', 'Junquillo Pino Sólido #8167')) + '</text>',
-        f'<text x="250" y="139" font-size="11.0" font-weight="700" fill="#92400e">' + esc(tr(lang, '1-1/16" Face × 3/4" Projection', 'Cara 1-1/16" × Proyección 3/4"')) + '</text>',
-        f'<text x="250" y="162" font-size="11.0" font-weight="800" fill="#1e3a8a">' + esc(tr(lang, '18 ga SS Brads on Beads Only', 'Brads Inox 18 ga en Junquillo')) + '</text>',
-        f'<text x="250" y="181" font-size="11.0" font-weight="700" fill="#475569">' + esc(tr(lang, '15/16 ga SS Nails on Stiles/Rail', 'Inox 15/16 ga en Riel/Montante')) + '</text>',
-        f'<text x="180" y="196" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">' + esc(tr(lang, 'INNER SIGHT', 'PAÑO LIBRE')) + '</text>',
-        f'<text x="180" y="214" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">' + esc(tr(lang, '25" Exact Height', '25" Alto Exacto')) + '</text>',
-        '<rect x="24" y="254" width="422" height="262" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>',
-        f'<text x="235" y="273" text-anchor="middle" font-size="11.3" font-weight="800" fill="#1e3a2f">'
-        + esc(tr(lang, 'ASSUMED #8167 SIGHT OPENINGS (RECOMPUTE FROM TAPES)', 'PAÑOS LIBRES ASUMIDOS #8167 (AJUSTAR CON CINTA)')) + '</text>',
-        '<rect x="34" y="281" width="402" height="23" fill="#e8f0ec" stroke="#cbd5e1" stroke-width="1.0"/>',
-        f'<text x="42" y="297" font-size="11.0" font-weight="800" fill="#0f172a">' + esc(tr(lang, 'Bay Location', 'Ubicación Tablero')) + '</text>',
-        f'<text x="230" y="297" font-size="11.0" font-weight="800" fill="#0f172a">' + esc(tr(lang, 'Outer (Long)', 'Vano (Larga)')) + '</text>',
-        f'<text x="336" y="297" font-size="11.0" font-weight="800" fill="#92400e">' + esc(tr(lang, 'Inner Sight', 'Paño Libre')) + '</text>',
-    ]
-    trows = [
-        (tr(lang, "All Bays Vertical Height", "Altura Vertical (Todos)"), '27-1/8"', '25"'),
-        (tr(lang, "West Sides (W-B1, W-B3)", "Oeste Lat. (W-B1, W-B3)"), '11-3/4"', '9-5/8" × 25"'),
-        (tr(lang, "West Center (W-B2 @ CL)", "Oeste Centro (W-B2)"), '11-7/8"', '9-3/4" × 25"'),
-        (tr(lang, "East Sides (E-B1, E-B3)", "Este Lat. (E-B1, E-B3)"), '12-1/16"', '9-15/16" × 25"'),
-        (tr(lang, "East Center (E-B2 WC)", "Este Centro (E-B2 WC)"), '12-1/8"', '10" × 25"'),
-        (tr(lang, "South 2-Bay (~32-5/8\")", "Sur 2-Tab (~32-5/8\")"), '12-3/16"', '10-1/16" × 25"'),
-        (tr(lang, "South Alt B1 (~27-1/8\")", "Sur Alt B1 (~27-1/8\")"), '21-3/8"', '19-1/4" × 25"'),
-        (tr(lang, "South Alt B2 (~27-1/8\")", "Sur Alt B2 (~27-1/8\")"), '9-7/16"', '7-5/16" × 25"'),
-    ]
-    for idx, (c1, c2, c3) in enumerate(trows):
-        ry = 304 + idx * 25.5
-        bg = "#f8fafc" if idx % 2 == 1 else "#ffffff"
-        p.append(f'<rect x="34" y="{ry:.1f}" width="402" height="25.5" fill="{bg}" stroke="#e2e8f0" stroke-width="0.9"/>')
-        p.append(f'<text x="42" y="{ry + 17:.1f}" font-size="11.0" font-weight="700" fill="#0f172a">{esc(c1)}</text>')
-        p.append(f'<text x="230" y="{ry + 17:.1f}" font-size="11.0" font-weight="700" fill="#334155">{esc(c2)}</text>')
-        p.append(f'<text x="336" y="{ry + 17:.1f}" font-size="11.0" font-weight="800" fill="#92400e">{esc(c3)}</text>')
-    p.append('</svg>')
-    return "".join(p)
-
-
-# ==============================================================================
-# DIAGRAM 5: FOUR CAP-END TERMINATION DETAILS (4-UP SCHEMATIC DETAIL)
-# ==============================================================================
-def svg_four_cap_terminations(data: Dict[str, Any], lang: str, W: int = 540, H: int = 530) -> str:
-    p: List[str] = [
-        f'<svg id="svg-cap-terms" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
-        common_defs("ct"),
-        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="12.2" font-weight="800" fill="#1e3a2f">'
-        + esc(tr(lang, '5. FOUR CAP-END TERMINATION DETAILS (43" AFF · 3/4" PINE)', '5. CUATRO DETALLES DE REMATE DE TAPA SUPERIOR (43" SNPT)')) + '</text>',
-        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">'
-        + esc(tr(lang, 'Schematic Details · Seal All Cut Pine End-Grain With 2 Coats Shellac/Oil Sealer', 'Detalles Esquemáticos · Sellar Cantos con 2 Manos de Goma Laca o Aceite')) + '</text>',
-        # (a) Butt into 1x6 (5-1/2") solid pine door casing
-        '<rect x="16" y="48" width="246" height="226" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>',
-        f'<text x="139" y="67" text-anchor="middle" font-size="11.3" font-weight="800" fill="#1e3a2f">' + esc(tr(lang, '(a) Butt Into 5-1/2" Door Casing', '(a) Tope Contra Chambrana 5-1/2"')) + '</text>',
-        '<rect x="34" y="82" width="54" height="142" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>',
-        '<rect x="88" y="114" width="144" height="16" fill="#86efac" stroke="#14532d" stroke-width="1.4"/>',
-        '<polygon points="88,114 102,114 88,130" fill="#4ade80" stroke="#14532d" stroke-width="1.1"/>',
-        '<rect x="88" y="130" width="144" height="58" fill="#d1fae5" stroke="#166534" stroke-width="1.3"/>',
-        '<rect x="88" y="188" width="38" height="36" fill="#bbf7d0" stroke="#15803d" stroke-width="1.3"/>',
-        f'<text x="61" y="156" text-anchor="middle" font-size="11.0" font-weight="800" fill="#92400e" transform="rotate(-90 61 156)">' + esc(tr(lang, '1×6 PINE (5-1/2")', 'PINO 1×6 (5-1/2")')) + '</text>',
-        f'<text x="162" y="106" text-anchor="middle" font-size="11.0" font-weight="800" fill="#14532d">' + esc(tr(lang, 'Clip/Return 3/4" Nose', 'Retornar Vuelo 3/4"')) + '</text>',
-        f'<text x="162" y="162" text-anchor="middle" font-size="11.0" font-weight="700" fill="#166534">' + esc(tr(lang, 'Square Butt Tight', 'Tope Recto Ajustado')) + '</text>',
-        f'<text x="139" y="246" text-anchor="middle" font-size="11.0" font-weight="700" fill="#334155">' + esc(tr(lang, '3/16" jamb reveal · no raw end-grain', 'Retiro 3/16" · sin canto crudo')) + '</text>',
-        f'<text x="139" y="263" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">' + esc(tr(lang, 'Acrylic caulk wood-to-wood', 'Acrílico pintable madera-madera')) + '</text>',
-        # (b) Flush junction w/ 43" wood window stool
-        '<rect x="278" y="48" width="246" height="226" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>',
-        f'<text x="401" y="67" text-anchor="middle" font-size="11.3" font-weight="800" fill="#1e3a2f">' + esc(tr(lang, '(b) Flush 43" Window Stool', '(b) Enrase Repisa Ventana 43"')) + '</text>',
-        '<rect x="292" y="114" width="112" height="16" fill="#86efac" stroke="#14532d" stroke-width="1.4"/>',
-        '<rect x="404" y="114" width="104" height="16" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>',
-        '<rect x="414" y="80" width="52" height="34" fill="#fde68a" stroke="#92400e" stroke-width="1.4"/>',
-        '<rect x="292" y="130" width="112" height="58" fill="#d1fae5" stroke="#166534" stroke-width="1.3"/>',
-        '<rect x="406" y="130" width="102" height="92" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>',
-        '<line x1="290" y1="114" x2="512" y2="114" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>',
-        f'<text x="348" y="106" text-anchor="middle" font-size="11.0" font-weight="800" fill="#b91c1c">' + esc(tr(lang, '43" AFF FLUSH', 'A RAS 43" SNPT')) + '</text>',
-        f'<text x="456" y="165" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">' + esc(tr(lang, '35" Tile Bullnose', 'Bullnose a 35"')) + '</text>',
-        f'<text x="456" y="182" text-anchor="middle" font-size="11.0" font-weight="700" fill="#0284c7">' + esc(tr(lang, '1/8" #5077 Gap', 'Junta 1/8" #5077')) + '</text>',
-        f'<text x="401" y="246" text-anchor="middle" font-size="11.0" font-weight="800" fill="#92400e">' + esc(tr(lang, 'Pre-Seal All Stool/Casing Sides', 'Pre-Sellar Caras/Reversos/Cantos')) + '</text>',
-        f'<text x="401" y="263" text-anchor="middle" font-size="11.0" font-weight="700" fill="#b91c1c">' + esc(tr(lang, 'No MDF · No Tile Inside Casing', 'Sin MDF · Sin Azulejo en Marco')) + '</text>',
-        # (c) Stop against 35" wet-wall 2"x6" bullnose
-        '<rect x="16" y="288" width="246" height="228" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>',
-        f'<text x="139" y="307" text-anchor="middle" font-size="11.3" font-weight="800" fill="#1e3a2f">' + esc(tr(lang, '(c) 35" Shower Bullnose Stop', '(c) Tope Bullnose Ducha 35"')) + '</text>',
-        '<rect x="32" y="324" width="90" height="140" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>',
-        '<rect x="122" y="346" width="12" height="118" fill="#38bdf8" stroke="#0369a1" stroke-width="1.2"/>',
-        '<rect x="134" y="346" width="110" height="16" fill="#86efac" stroke="#14532d" stroke-width="1.4"/>',
-        '<rect x="134" y="362" width="110" height="54" fill="#d1fae5" stroke="#166534" stroke-width="1.3"/>',
-        '<rect x="134" y="416" width="42" height="48" fill="#bbf7d0" stroke="#15803d" stroke-width="1.3"/>',
-        f'<text x="77" y="388" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">' + esc(tr(lang, '3×6 Wall Tile', 'Azulejo 3×6')) + '</text>',
-        f'<text x="77" y="405" text-anchor="middle" font-size="11.0" font-weight="700" fill="#0369a1">' + esc(tr(lang, '2"×6" Bullnose', 'Bullnose 2"×6"')) + '</text>',
-        f'<text x="190" y="338" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0284c7">' + esc(tr(lang, '1/8" Silicone Joint', 'Junta 1/8" Silicona')) + '</text>',
-        f'<text x="139" y="486" text-anchor="middle" font-size="11.0" font-weight="800" fill="#1e3a8a">' + esc(tr(lang, 'Frost #5077 Silicone Last', 'Silicona #5077 Frost al Final')) + '</text>',
-        f'<text x="139" y="503" text-anchor="middle" font-size="11.0" font-weight="700" fill="#b91c1c">' + esc(tr(lang, 'Never hard-butt pine to tile', 'Nunca pegar pino a tope al azulejo')) + '</text>',
-        # (d) 45-deg mitred self-return
-        '<rect x="278" y="288" width="246" height="228" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>',
-        f'<text x="401" y="307" text-anchor="middle" font-size="11.3" font-weight="800" fill="#1e3a2f">' + esc(tr(lang, '(d) 45° Mitred Self-Return', '(d) Retorno Propio a 45°')) + '</text>',
-        '<rect x="304" y="332" width="194" height="20" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>',
-        '<polygon points="304,352 442,352 414,380 304,380" fill="#86efac" stroke="#14532d" stroke-width="1.4"/>',
-        '<polygon points="442,352 442,380 414,380" fill="#4ade80" stroke="#14532d" stroke-width="1.4"/>',
-        '<line x1="442" y1="352" x2="414" y2="380" stroke="#dc2626" stroke-width="2.0"/>',
-        f'<text x="401" y="346" text-anchor="middle" font-size="11.0" font-weight="700" fill="#334155">' + esc(tr(lang, 'Top-Down Plan View of Cap End', 'Vista en Planta del Retorno')) + '</text>',
-        f'<text x="364" y="370" text-anchor="middle" font-size="11.0" font-weight="800" fill="#14532d">' + esc(tr(lang, 'Cap Nose (1-1/2")', 'Nariz (1-1/2")')) + '</text>',
-        f'<text x="462" y="398" text-anchor="middle" font-size="11.0" font-weight="800" fill="#b91c1c">' + esc(tr(lang, '45° Wedge', 'Cuña 45°')) + '</text>',
-        f'<text x="401" y="432" text-anchor="middle" font-size="11.0" font-weight="700" fill="#0f172a">' + esc(tr(lang, 'Glue + 23/18 ga SS pin return', 'Pegar + retorno clavado con pin inox')) + '</text>',
-        f'<text x="401" y="452" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">' + esc(tr(lang, 'Carries profile cleanly to wall', 'Cierra el perfil limpio al muro')) + '</text>',
-        f'<text x="401" y="486" text-anchor="middle" font-size="11.0" font-weight="800" fill="#166534">' + esc(tr(lang, 'No exposed end-grain', 'Sin veta transversal expuesta')) + '</text>',
-        '</svg>',
-    ]
-    return "".join(p)
-
-
-# ==============================================================================
-# DIAGRAM 6: INSIDE SE CORNER IN PLAN VIEW (3/4" SOLID PINE)
-# ==============================================================================
-def svg_se_corner_plan(data: Dict[str, Any], lang: str, W: int = 445, H: int = 530) -> str:
-    p: List[str] = [
-        f'<svg id="svg-se-corner" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
-        common_defs("sc"),
-        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="12.2" font-weight="800" fill="#1e3a2f">'
-        + esc(tr(lang, '6. INSIDE SE CORNER IN PLAN VIEW (3/4" PINE)', '6. ESQUINA INTERIOR SE EN PLANTA (PINO DE 3/4")')) + '</text>',
-        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">'
-        + esc(tr(lang, 'Schematic Plan · Board Thickness = 3/4" Solid Primed Pine', 'Planta Esquemática · Espesor de Tabla = 3/4" Pino Sólido')) + '</text>',
-        # Box 1: Wrong unadjusted
-        '<rect x="16" y="48" width="413" height="142" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>',
-        f'<text x="28" y="67" font-size="11.2" font-weight="800" fill="#b91c1c">' + esc(tr(lang, '✗ WRONG: Two Unadjusted 2-1/2" (1×3) Stiles', '✗ INCORRECTO: Dos Montantes 1×3 (2-1/2") Sin Ajuste')) + '</text>',
-        '<g transform="translate(22,0)"><rect x="330" y="76" width="22" height="94" fill="#cbd5e1" stroke="#475569"/>',
-        '<rect x="236" y="150" width="116" height="20" fill="#cbd5e1" stroke="#475569"/>',
-        '<rect x="310.5" y="85" width="19.5" height="65" fill="#fecaca" stroke="#b91c1c" stroke-width="1.4"/>',
-        '<rect x="245.5" y="130.5" width="65" height="19.5" fill="#fca5a5" stroke="#991b1b" stroke-width="1.4"/></g>',
-        f'<text x="28" y="92" font-size="11.0" font-weight="700" fill="#7f1d1d">' + esc(tr(lang, 'S-S1 covers 3/4" of E-S4:', 'S-S1 tapa 3/4" de E-S4:')) + '</text>',
-        f'<text x="28" y="112" font-size="11.1" font-weight="800" fill="#b91c1c">' + esc(tr(lang, '• East visible shrinks to 1-3/4"', '• Cara Este baja a 1-3/4"')) + '</text>',
-        f'<text x="28" y="131" font-size="11.1" font-weight="800" fill="#7f1d1d">' + esc(tr(lang, '• South visible stays 2-1/2"', '• Cara Sur queda en 2-1/2"')) + '</text>',
-        f'<text x="28" y="152" font-size="11.0" font-weight="700" fill="#475569">' + esc(tr(lang, '(3/4" visual mismatch at corner)', '(Desfase visual de 3/4" en esquina)')) + '</text>',
-        # Box 2: Option A (Recommended & Drawn)
-        '<rect x="16" y="200" width="413" height="156" rx="5" fill="#ecfdf5" stroke="#86efac" stroke-width="1.4"/>',
-        f'<text x="28" y="219" font-size="11.2" font-weight="800" fill="#14532d">' + esc(tr(lang, '✓ OPTION A (RECOMMENDED — 2-1/2" BOTH FACES)', '✓ OPCIÓN A (RECOMENDADA — 2-1/2" AMBOS MUROS)')) + '</text>',
-        '<g transform="translate(22,0)"><rect x="330" y="232" width="22" height="106" fill="#cbd5e1" stroke="#475569"/>',
-        '<rect x="236" y="318" width="116" height="20" fill="#cbd5e1" stroke="#475569"/>',
-        '<rect x="310.5" y="233.5" width="19.5" height="84.5" fill="#86efac" stroke="#15803d" stroke-width="1.5"/>',
-        '<rect x="245.5" y="298.5" width="65" height="19.5" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/></g>',
-        f'<text x="28" y="244" font-size="11.1" font-weight="800" fill="#166534">' + esc(tr(lang, 'Rip E-S4 = 2-1/2" + 3/4" = 3-1/4" W:', 'Cortar E-S4 = 2-1/2" + 3/4" = 3-1/4":')) + '</text>',
-        f'<text x="28" y="265" font-size="11.0" font-weight="800" fill="#0f172a">' + esc(tr(lang, '• E-S4: 43-7/8"–47-1/8" (2-1/2" vis.)', '• E-S4: 43-7/8"–47-1/8" (2-1/2" vis.)')) + '</text>',
-        f'<text x="28" y="286" font-size="11.0" font-weight="700" fill="#15803d">' + esc(tr(lang, '• S-S1: 3/4"–3-1/4" (butts E-S4 face)', '• S-S1: 3/4"–3-1/4" (topa cara E-S4)')) + '</text>',
-        f'<text x="28" y="307" font-size="11.0" font-weight="700" fill="#15803d">' + esc(tr(lang, '• Ripped from Stick #02 63-1/2" offcut', '• Sale del sobrante 63-1/2" de #02')) + '</text>',
-        f'<text x="28" y="334" font-size="11.1" font-weight="800" fill="#14532d">' + esc(tr(lang, 'Both corner faces read 2-1/2"', 'Ambas caras visibles miden 2-1/2"')) + '</text>',
-        # Box 3: Option B
-        '<rect x="16" y="366" width="413" height="150" rx="5" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.3"/>',
-        f'<text x="28" y="385" font-size="11.2" font-weight="800" fill="#0369a1">' + esc(tr(lang, '✓ OPTION B (MATCHED 1-3/4" PAIR FROM 1×3 STOCK)', '✓ OPCIÓN B (PAR IGUAL DE 1-3/4" CON TABLA 1×3)')) + '</text>',
-        '<g transform="translate(22,0)"><rect x="330" y="396" width="22" height="96" fill="#cbd5e1" stroke="#475569"/>',
-        '<rect x="236" y="472" width="116" height="20" fill="#cbd5e1" stroke="#475569"/>',
-        '<rect x="310.5" y="407" width="19.5" height="65" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>',
-        '<rect x="265.0" y="452.5" width="45.5" height="19.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/></g>',
-        f'<text x="28" y="410" font-size="11.0" font-weight="800" fill="#075985">' + esc(tr(lang, 'Keep E-S4 = 2-1/2"; rip S-S1 = 1-3/4":', 'E-S4 = 2-1/2"; rebajar S-S1 = 1-3/4":')) + '</text>',
-        f'<text x="28" y="432" font-size="11.1" font-weight="800" fill="#0f172a">' + esc(tr(lang, '• S-S1 = 2-1/2" − 3/4" = 1-3/4"', '• S-S1 = 2-1/2" − 3/4" = 1-3/4"')) + '</text>',
-        f'<text x="28" y="453" font-size="11.1" font-weight="800" fill="#0369a1">' + esc(tr(lang, '• Both visible faces = 1-3/4"', '• Ambas caras visibles = 1-3/4"')) + '</text>',
-        f'<text x="28" y="476" font-size="11.0" font-weight="700" fill="#334155">' + esc(tr(lang, 'Scribe S-S1 back-bevel to corner;', 'Plantillar S-S1 al plomo; suma 3/4"')) + '</text>',
-        f'<text x="28" y="495" font-size="11.0" font-weight="700" fill="#334155">' + esc(tr(lang, 'adds 3/4" to East & South bay spans.', 'al claro de tableros Este y Sur.')) + '</text>',
-        '</svg>',
-    ]
-    return "".join(p)
-
-
-# ==============================================================================
-# DIAGRAM 7: WOOD-TO-TILE 1/8" SILICONE EXPANSION JOINT SECTION
-# ==============================================================================
-def svg_wood_to_tile_joint(data: Dict[str, Any], lang: str, W: int = 410, H: int = 530) -> str:
-    p: List[str] = [
-        f'<svg id="svg-tile-joint" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
-        common_defs("tj"),
-        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="12.0" font-weight="800" fill="#1e3a2f">'
-        + esc(tr(lang, '7. PINE-TO-TILE 1/8" SILICONE JOINT (35" STOP)', '7. JUNTA PINO-AZULEJO DE 1/8" CON SILICONA (35")')) + '</text>',
-        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">'
-        + esc(tr(lang, 'Schematic Plan Section · Zero Stud Shims · Zero Metal Trim', 'Corte Esquemático · Cero Calzas · Sin Perfil Metálico')) + '</text>',
-        '<rect x="20" y="64" width="370" height="54" fill="url(#tj_stud)" stroke="#b45309" stroke-width="1.5"/>',
-        f'<text x="205" y="96" text-anchor="middle" font-size="11.2" font-weight="800" fill="#78350f">'
-        + esc(tr(lang, '2×4 Wood Stud Plane (Zero Stud Shims)', 'Plano de Postes 2×4 (Cero Calzas)')) + '</text>',
-        '<rect x="20" y="118" width="174" height="24" fill="#cbd5e1" stroke="#475569" stroke-width="1.3"/>',
-        '<rect x="20" y="142" width="176" height="6" fill="#ef4444"/>',
-        '<rect x="20" y="148" width="176" height="10" fill="#e2e8f0" stroke="#64748b" stroke-width="1.0"/>',
-        '<rect x="20" y="158" width="102" height="20" fill="#bae6fd" stroke="#0284c7" stroke-width="1.4"/>',
-        '<path d="M 122,158 L 184,158 Q 196,158 196,170 L 196,178 L 122,178 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5"/>',
-        '<rect x="196" y="118" width="194" height="29" fill="#e2e8f0" stroke="#334155" stroke-width="1.3"/>',
-        '<polygon points="196,147 316,147 196,154" fill="#fef08a" stroke="#ca8a04" stroke-width="1.0"/>',
-        '<rect x="196" y="154" width="14" height="40" rx="3" fill="#38bdf8" stroke="#0284c7" stroke-width="1.4"/>',
-        '<rect x="210" y="151" width="150" height="43" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>',
-        '<rect x="210" y="151" width="5" height="43" fill="#f59e0b"/>',
-        f'<text x="106" y="134" text-anchor="middle" font-size="11.0" font-weight="800" fill="#1e293b">' + esc(tr(lang, '7/16" Cement Backer', 'Panel Cemento 7/16"')) + '</text>',
-        f'<text x="294" y="136" text-anchor="middle" font-size="11.0" font-weight="800" fill="#1e293b">' + esc(tr(lang, '1/2" Drywall', 'Tablaroca 1/2"')) + '</text>',
-        f'<text x="92" y="172" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0c4a6e">' + esc(tr(lang, 'Tile + 2"×6" Bullnose', 'Azulejo + Bullnose')) + '</text>',
-        f'<text x="288" y="177" text-anchor="middle" font-size="11.0" font-weight="800" fill="#14532d">' + esc(tr(lang, '3/4" Pine Stile', 'Montante Pino 3/4"')) + '</text>',
-    ]
-    notes = [
-        ("#dc2626", "#fef2f2",
-         tr(lang, '1. Wet (<35"): Waterproofing + Bullnose', '1. Húmedo (<35"): Membrana + Bullnose'),
-         tr(lang, '7/16" cement backer + 2 coats membrane + 2"×6".', 'Panel cemento 7/16" + 2 manos membrana + 2"×6".')),
-        ("#ca8a04", "#fefce8",
-         tr(lang, '2. Step (~1/16"): Setting-Compound Skim', '2. Escalón (~1/16"): Desvanecido con Pasta'),
-         tr(lang, 'Feather 10"–12" wide onto drywall (0 stud shims).', 'Desvanecer 10"–12" hacia tablaroca (0 calzas).')),
-        ("#d97706", "#fffbeb",
-         tr(lang, '3. Wood Sealer: 2 Coats Shellac/Oil Primer', '3. Sellado Pino: 2 Manos Goma Laca/Aceite'),
-         tr(lang, 'Seal window stool/casing all sides & all cut ends.', 'Sellar repisa/marco completo y todo canto cortado.')),
-        ("#0284c7", "#f0f9ff",
-         tr(lang, '4. 1/8" Gap: Frost #5077 Silicone Last', '4. Junta 1/8": Silicona #5077 Frost al Final'),
-         tr(lang, 'Paint 2 coats enamel first; dry grout, then seal.', '2 manos esmalte primero; secar boquilla y sellar.')),
-    ]
-    for idx, (stroke, bg, h1, h2) in enumerate(notes):
-        ny = 224 + idx * 72
-        p.append(f'<rect x="16" y="{ny}" width="{W - 32}" height="62" rx="4" fill="{bg}" stroke="{stroke}" stroke-width="1.3"/>')
-        p.append(f'<text x="26" y="{ny + 23}" font-size="11.1" font-weight="800" fill="#0f172a">{esc(h1)}</text>')
-        p.append(f'<text x="26" y="{ny + 44}" font-size="11.0" font-weight="700" fill="#334155">{esc(h2)}</text>')
-    p.append('</svg>')
-    return "".join(p)
-
-
-# ==============================================================================
-# DIAGRAM 8: PROPORTIONAL 18-STICK x 96" PRIMED PINE CUT-YIELD MAP
-# ==============================================================================
-def svg_18_stick_cut_map(data: Dict[str, Any], lang: str, W: int = 610, H: int = 548) -> str:
-    ox = 114.0
-    bar_w_total = float(W) - ox - 68.0
-    S = bar_w_total / 96.0
-    oy = 54.0
-    row_h = 26.2
-
-    p: List[str] = [
-        f'<svg id="svg-18-sticks" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
-        common_defs("sk"),
-        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="12.2" font-weight="800" fill="#1e3a2f">'
-        + esc(tr(lang, '8. PROPORTIONAL 18-STICK × 96" PRIMED PINE CUT-YIELD MAP', '8. MAPA DE CORTE — 18 TRAMOS × 96" EN PINO SÓLIDO IMPRIMADO')) + '</text>',
-        f'<text x="{W / 2:.1f}" y="34" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">'
-        + esc(tr(lang, 'Horizontal Scale (~9/16" = 1\'-0") · 1/2" End Trim + 1/8" Kerfs + 45° Long-Point', 'Escala Horizontal (~9/16" = 1\'-0") · Escuadrado 1/2" + Sangrías 1/8" + Punta Larga')) + '</text>',
-    ]
-    for tick in (0, 24, 48, 72, 96):
-        tx = ox + tick * S
-        p.append(f'<line x1="{tx:.1f}" y1="{oy - 4:.1f}" x2="{tx:.1f}" y2="{oy + 18 * row_h:.1f}" stroke="#e2e8f0" stroke-width="1.0"/>')
-        p.append(f'<text x="{tx:.1f}" y="{oy - 7:.1f}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#475569">{tick}"</text>')
-
-    palette = {
-        "base": ("#dcfce7", "#15803d", "#14532d"),
-        "stile": ("#e0f2fe", "#0369a1", "#0c4a6e"),
-        "rail": ("#fef3c7", "#b45309", "#78350f"),
-        "bead": ("#fae8ff", "#a21caf", "#701a75"),
-        "cove": ("#ccfbf1", "#0f766e", "#134e4a"),
-    }
-    short_type = {
-        "#01": ("9-1/2\" Base", "Base 9-1/2\""), "#02": ("9-1/2\" Base+", "Base 9-1/2\"+"),
-        "#03": ("1×3 Stile", "Mont. 1×3"), "#04": ("1×3 Stile", "Mont. 1×3"),
-        "#05": ("1×3 Stile", "Mont. 1×3"), "#06": ("1×3 Stile", "Mont. 1×3"),
-        "#07": ("1×6 Rail", "Riel 1×6"), "#08": ("1×6 Rail+", "Riel 1×6+"),
-        "#09": ("#8167 W-B1", "#8167 W-B1"), "#10": ("#8167 W-B2", "#8167 W-B2"),
-        "#11": ("#8167 W-B3", "#8167 W-B3"), "#12": ("#8167 E-B1", "#8167 E-B1"),
-        "#13": ("#8167 E-B2", "#8167 E-B2"), "#14": ("#8167 E-B3", "#8167 E-B3"),
-        "#15": ("#8167 S-B1", "#8167 S-B1"), "#16": ("#8167 S-B2*", "#8167 S-B2*"),
-        "#17": ("#8167 Cove", "Mold. #8167"), "#18": ("#8167 Cove", "Mold. #8167"),
-    }
-
-    for idx, st in enumerate(data["sticks_18_schedule"]):
-        ry = oy + idx * row_h + 2.0
-        bh = 19.5
-        fill, stroke, fg = palette[st["group"]]
-        st_lbl = short_type[st["no"]][1 if lang == "es" else 0]
-        p.append(f'<text x="6" y="{ry + 14.2:.1f}" font-size="11.0" font-weight="800" fill="#0f172a">{esc(st["no"])}</text>')
-        p.append(f'<text x="36" y="{ry + 14.2:.1f}" font-size="11.0" font-weight="700" fill="#334155">{esc(st_lbl)}</text>')
-        cur_in = 0.0
-        p.append(f'<rect x="{ox:.1f}" y="{ry:.1f}" width="{0.5 * S:.1f}" height="{bh:.1f}" fill="#94a3b8"/>')
-        cur_in += 0.5
-        for c_i, cut in enumerate(st["cuts"]):
-            clen = float(cut["len_in"])
-            cx0 = ox + cur_in * S
-            cw = clen * S
-            is_spare = ("Spare" in cut["label_en"]) or ("Rep." in cut["label_es"])
-            cfill = "#fef9c3" if is_spare else fill
-            rid = f"sk_{idx}_{c_i}"
-            p.append(f'<rect id="{rid}" x="{cx0:.1f}" y="{ry:.1f}" width="{cw:.1f}" height="{bh:.1f}" fill="{cfill}" stroke="{stroke}" stroke-width="1.1"/>')
-            if st["group"] == "bead":
-                p.append(f'<line x1="{cx0:.1f}" y1="{ry + bh:.1f}" x2="{cx0 + 3.5:.1f}" y2="{ry:.1f}" stroke="{stroke}" stroke-width="0.9"/>')
-                p.append(f'<line x1="{cx0 + cw - 3.5:.1f}" y1="{ry:.1f}" x2="{cx0 + cw:.1f}" y2="{ry + bh:.1f}" stroke="{stroke}" stroke-width="0.9"/>')
-            raw_lbl = cut["label_es" if lang == "es" else "label_en"]
-            p.append(f'<text data-fit-rect="{rid}" x="{cx0 + cw / 2:.1f}" y="{ry + 14.1:.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="{fg}">{esc(raw_lbl)}</text>')
-            cur_in += clen + 0.125
-        rem_in = max(0.0, 96.0 - cur_in)
-        if rem_in > 0.2:
-            p.append(f'<rect x="{ox + cur_in * S:.1f}" y="{ry:.1f}" width="{rem_in * S:.1f}" height="{bh:.1f}" fill="url(#sk_off)" stroke="#94a3b8" stroke-width="0.9"/>')
-        off_short = st["offcut_frac"].split(" ")[0]
-        p.append(f'<text x="{ox + bar_w_total + 5:.1f}" y="{ry + 14.2:.1f}" font-size="11.0" font-weight="800" fill="#475569">+{esc(off_short)}</text>')
-
-    p.append('</svg>')
-    return "".join(p)
-
-
-# ==============================================================================
-# DIAGRAM 9: NUMBERED 7-STAGE CHRONOLOGICAL ORDER-OF-WORK STRIP
-# ==============================================================================
-def svg_order_of_work_strip(data: Dict[str, Any], lang: str, W: int = 966, H: int = 236) -> str:
-    p: List[str] = [
-        f'<svg id="svg-order-strip" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
-        common_defs("ow"),
-        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-        f'<text x="{W / 2:.1f}" y="17" text-anchor="middle" font-size="12.0" font-weight="800" fill="#1e3a2f">'
-        + esc(tr(lang, '9. ILLUSTRATED 7-STAGE CHRONOLOGICAL ORDER OF WORK', '9. SECUENCIA CRONOLÓGICA ILUSTRADA DE 7 ETAPAS DE TRABAJO')) + '</text>',
-    ]
-    cards = [
-        ("1", "#dc2626", "#fef2f2",
-         tr(lang, "1. Open-Wall Prep", "1. Muro Abierto"),
-         tr(lang, "Hall H1 in base", "H1 en base pasillo"),
-         tr(lang, "1-5/8\" furring + 2×6", "Tiras 1-5/8\" + 2×6"),
-         tr(lang, "1/2\" board + skim", "Tablaroca + pasta")),
-        ("2", "#b45309", "#fffbeb",
-         tr(lang, "2. Pre-Seal Wood", "2. Pre-Sellar Pino"),
-         tr(lang, "2 coats shellac/oil", "2 manos goma laca"),
-         tr(lang, "on ALL faces, backs", "en caras, reversos"),
-         tr(lang, "& ends of 43\" stool", "y cantos de repisa")),
-        ("3", "#0369a1", "#f0f9ff",
-         tr(lang, "3. Casings & Tile", "3. Marcos y Azulejo"),
-         tr(lang, "Set 43\" wood stool", "Fijar repisa 43\""),
-         tr(lang, "5-1/2\" pine casings", "Chambranas 5-1/2\""),
-         tr(lang, "& 35\" tile bullnose", "y bullnose a 35\"")),
-        ("4", "#0f766e", "#f0fdfa",
-         tr(lang, "4. Tape 3 Spans", "4. Medir 3 Claros"),
-         tr(lang, "Tape W, E & S spans", "Medir claros O, E, S"),
-         tr(lang, "Recompute bay widths", "Recalcular tableros"),
-         tr(lang, "(WC pull: PARKED)", "(WC: EN ESPERA)")),
-        ("5", "#d97706", "#fefce8",
-         tr(lang, "5. Cut & Seal Ends", "5. Cortar y Sellar"),
-         tr(lang, "Cut 18 pine sticks", "Cortar 18 tramos"),
-         tr(lang, "2 coats shellac/oil", "2 manos goma laca"),
-         tr(lang, "on every fresh cut", "en cada corte nuevo")),
-        ("6", "#15803d", "#f0fdf4",
-         tr(lang, "6. Paint & Nail", "6. Pintar y Clavar"),
-         tr(lang, "Paint panel drywall", "Pintar paños muro"),
-         tr(lang, "15/16 ga SS -> studs", "Inox 15/16 ga postes"),
-         tr(lang, "18 ga beads + caulk", "18 ga + acrílico")),
-        ("7", "#7e22ce", "#faf5ff",
-         tr(lang, "7. Enamel -> Sil.", "7. Esmalte -> Sil."),
-         tr(lang, "2 coats alkyd enamel", "2 manos esmalte"),
-         tr(lang, "Cure, pull shims,", "Secar, sacar calzas,"),
-         tr(lang, "100% silicone last", "silicona al final")),
-    ]
-    cw = 130.0
-    gap = 6.6
-    x0 = 8.0
-    for i, (num, stroke, bg, t1, l1, l2, l3) in enumerate(cards):
-        cx = x0 + i * (cw + gap)
-        p.append(f'<rect x="{cx:.1f}" y="25" width="{cw:.1f}" height="205" rx="6" fill="{bg}" stroke="{stroke}" stroke-width="1.5"/>')
-        p.append(f'<text x="{cx + cw / 2:.1f}" y="42" text-anchor="middle" font-size="11.0" font-weight="800" fill="{stroke}">{esc(t1)}</text>')
-        mx, my, mw, mh = cx + 8, 49, cw - 16, 94
-        p.append(f'<rect x="{mx:.1f}" y="{my}" width="{mw:.1f}" height="{mh}" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.0"/>')
-        if i == 0:
-            p.append(f'<rect x="{mx + 10:.1f}" y="{my + 8}" width="12" height="78" fill="url(#ow_stud)" stroke="#b45309"/>')
-            p.append(f'<rect x="{mx + 28:.1f}" y="{my + 66}" width="18" height="12" fill="#fde047" stroke="#a16207" stroke-width="1.3"/>')
-            p.append(f'<line x1="{mx + 37:.1f}" y1="{my + 66}" x2="{mx + 37:.1f}" y2="{my + 20}" stroke="#eab308" stroke-width="2.8"/>')
-            p.append(f'<rect x="{mx + 26:.1f}" y="{my + 8}" width="28" height="14" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>')
-            p.append(f'<text x="{mx + 60:.1f}" y="{my + 20}" font-size="11.0" font-weight="800" fill="#0f172a">' + esc(tr(lang, "Attic", "Ático")) + '</text>')
-            p.append(f'<text x="{mx + 60:.1f}" y="{my + 76}" font-size="11.0" font-weight="800" fill="#854d0e">H1 12/2</text>')
-        elif i == 1:
-            p.append(f'<rect x="{mx + 14:.1f}" y="{my + 24}" width="{mw - 28:.1f}" height="26" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>')
-            p.append(f'<rect x="{mx + 14:.1f}" y="{my + 24}" width="{mw - 28:.1f}" height="26" fill="none" stroke="#f59e0b" stroke-width="3.0" stroke-dasharray="4,2"/>')
-            p.append(f'<text x="{mx + mw / 2:.1f}" y="{my + 76}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#92400e">' + esc(tr(lang, "All 6 Sides", "6 Caras")) + '</text>')
-        elif i == 2:
-            p.append(f'<rect x="{mx + 12:.1f}" y="{my + 12}" width="22" height="70" fill="#fde68a" stroke="#92400e" stroke-width="1.3"/>')
-            p.append(f'<rect x="{mx + mw - 36:.1f}" y="{my + 12}" width="24" height="70" fill="#bae6fd" stroke="#0284c7" stroke-width="1.3"/>')
-            p.append(f'<line x1="{mx + 34:.1f}" y1="{my + 44}" x2="{mx + mw - 36:.1f}" y2="{my + 44}" stroke="#d97706" stroke-width="3.0"/>')
-        elif i == 3:
-            p.append(f'<line x1="{mx + 12:.1f}" y1="{my + 36}" x2="{mx + mw - 12:.1f}" y2="{my + 36}" stroke="#b91c1c" stroke-width="2.0" marker-start="url(#ow_arrRed)" marker-end="url(#ow_arrRed)"/>')
-            p.append(f'<text x="{mx + mw / 2:.1f}" y="{my + 27}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0f172a">' + esc(tr(lang, "____ in.", "____ pulg.")) + '</text>')
-            p.append(f'<text x="{mx + mw / 2:.1f}" y="{my + 72}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0f766e">' + esc(tr(lang, "3 Real Tapes", "3 Medidas")) + '</text>')
-        elif i == 4:
-            p.append(f'<rect x="{mx + 12:.1f}" y="{my + 34}" width="66" height="24" fill="#bbf7d0" stroke="#15803d" stroke-width="1.3"/>')
-            p.append(f'<rect x="{mx + 74:.1f}" y="{my + 34}" width="6" height="24" fill="#f59e0b"/>')
-            p.append(f'<circle cx="{mx + 92:.1f}" cy="{my + 24}" r="11" fill="#e2e8f0" stroke="#475569" stroke-width="1.3" stroke-dasharray="3,2"/>')
-            p.append(f'<text x="{mx + mw / 2:.1f}" y="{my + 80}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#92400e">' + esc(tr(lang, "2× Sealer", "2× Sello")) + '</text>')
-        elif i == 5:
-            p.append(f'<line x1="{mx + 8:.1f}" y1="{my + 16}" x2="{mx + mw - 8:.1f}" y2="{my + 16}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2"/>')
-            for bx_i in range(3):
-                p.append(f'<rect x="{mx + 14 + bx_i * 30:.1f}" y="{my + 24}" width="22" height="42" fill="#f8fafc" stroke="#15803d" stroke-width="1.2"/>')
-            p.append(f'<rect x="{mx + 12:.1f}" y="{my + 68}" width="{mw - 24:.1f}" height="16" fill="#d1fae5" stroke="#166534"/>')
-        else:
-            p.append(f'<rect x="{mx + 10:.1f}" y="{my + 12}" width="{mw - 20:.1f}" height="30" rx="4" fill="#ede9fe" stroke="#7e22ce"/>')
-            p.append(f'<text x="{mx + mw / 2:.1f}" y="{my + 31}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#6b21a8">' + esc(tr(lang, "1st: Enamel", "1°: Esmalte")) + '</text>')
-            p.append(f'<rect x="{mx + 10:.1f}" y="{my + 52}" width="{mw - 20:.1f}" height="30" rx="4" fill="#e0f2fe" stroke="#0284c7"/>')
-            p.append(f'<text x="{mx + mw / 2:.1f}" y="{my + 71}" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0369a1">' + esc(tr(lang, "2nd: Silicone", "2°: Silicona")) + '</text>')
-
-        p.append(f'<text x="{cx + cw / 2:.1f}" y="166" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0f172a">{esc(l1)}</text>')
-        p.append(f'<text x="{cx + cw / 2:.1f}" y="185" text-anchor="middle" font-size="11.0" font-weight="700" fill="#334155">{esc(l2)}</text>')
-        p.append(f'<text x="{cx + cw / 2:.1f}" y="204" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">{esc(l3)}</text>')
-    p.append('</svg>')
-    return "".join(p)
-
-
-# ==============================================================================
-# DIAGRAM 10: SIDE-BY-SIDE SOUTH ENTRY PIER ALTERNATES (~32-5/8" vs ~27-1/8")
+# FIGURE 4 (BW-06 LEFT): SIDE-BY-SIDE SOUTH ENTRY PIER ALTERNATES
 # ==============================================================================
 def svg_south_pier_alternates(data: Dict[str, Any], lang: str, W: int = 510, H: int = 530) -> str:
     S = 4.1
@@ -1006,22 +638,23 @@ def svg_south_pier_alternates(data: Dict[str, Any], lang: str, W: int = 510, H: 
     def py(aff: float) -> float:
         return oy + (top_aff - aff) * S
 
-    def draw_pier(ox: float, rough_in: float, bays: int, heading: str, sub: str, bsw_x: float, badge_col: str) -> str:
+    def draw_pier(ox: float, rough_in: float, bays: int, heading: str, sub: str, badge_col: str) -> str:
         out: List[str] = []
         pw = rough_in * S
         wood_in = rough_in - 0.75
-        out.append(f'<text x="{ox + pw / 2:.1f}" y="58" text-anchor="middle" font-size="11.1" font-weight="800" fill="{badge_col}">{esc(heading)}</text>')
-        out.append(f'<text x="{ox + pw / 2:.1f}" y="73" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">{esc(sub)}</text>')
+        bsw_x = rough_in - 7.5
+        out.append(f'<text x="{ox + pw / 2:.1f}" y="58" text-anchor="middle" font-size="10.9" font-weight="800" fill="{badge_col}">{esc(heading)}</text>')
+        out.append(f'<text x="{ox + pw / 2:.1f}" y="73" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">{esc(sub)}</text>')
         out.append(f'<rect x="{ox:.1f}" y="{py(top_aff):.1f}" width="{pw:.1f}" height="{top_aff * S:.1f}" fill="#f8fafc" stroke="#334155" stroke-width="1.3"/>')
         out.append(f'<rect x="{ox + pw:.1f}" y="{py(top_aff):.1f}" width="{3.2 * S:.1f}" height="{top_aff * S:.1f}" fill="#fde68a" stroke="#92400e" stroke-width="1.1"/>')
-        # 0" -> 3/4" East E-S4 edge
-        out.append(f'<rect x="{ox:.1f}" y="{py(43.0):.1f}" width="{0.75 * S:.1f}" height="{43.0 * S:.1f}" fill="#86efac" stroke="#14532d" stroke-width="1.0"/>')
+        out.append(f'<rect x="{ox:.1f}" y="{py(42.25):.1f}" width="{0.75 * S:.1f}" height="{42.25 * S:.1f}" fill="#86efac" stroke="#14532d" stroke-width="1.0"/>')
         wx0 = ox + 0.75 * S
         ww = wood_in * S
         out.append(f'<rect x="{wx0:.1f}" y="{py(9.625):.1f}" width="{ww:.1f}" height="{9.5 * S:.1f}" fill="#d1fae5" stroke="#166534" stroke-width="1.4"/>')
         out.append(f'<rect x="{wx0:.1f}" y="{py(36.75):.1f}" width="{ww:.1f}" height="{27.125 * S:.1f}" fill="#ffffff" stroke="#166534" stroke-width="1.1"/>')
         out.append(f'<rect x="{wx0:.1f}" y="{py(42.25):.1f}" width="{ww:.1f}" height="{5.5 * S:.1f}" fill="#d1fae5" stroke="#166534" stroke-width="1.3"/>')
-        out.append(f'<rect x="{ox:.1f}" y="{py(43.0):.1f}" width="{pw:.1f}" height="{0.75 * S + 0.8:.1f}" fill="#86efac" stroke="#14532d" stroke-width="1.4"/>')
+        out.append(f'<rect x="{ox:.1f}" y="{py(43.0):.1f}" width="{1.5 * S:.1f}" height="{0.75 * S + 0.8:.1f}" fill="#4ade80" stroke="#14532d" stroke-width="1.2"/>')
+        out.append(f'<rect x="{ox + 1.5 * S:.1f}" y="{py(43.0):.1f}" width="{(rough_in - 1.5) * S:.1f}" height="{0.75 * S + 0.8:.1f}" fill="#86efac" stroke="#14532d" stroke-width="1.4"/>')
         stile_w = 2.5
         bay_w = (wood_in - (bays + 1) * stile_w) / bays
         for i in range(bays + 1):
@@ -1039,32 +672,432 @@ def svg_south_pier_alternates(data: Dict[str, Any], lang: str, W: int = 510, H: 
         f'<svg id="svg-south-alts" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
         common_defs("sa"),
         f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="12.0" font-weight="800" fill="#1e3a2f">'
-        + esc(tr(lang, '10. SOUTH PIER ALTERNATES (OPEN PENDING CASING TAPE CHECK)', '10. ALTERNATIVAS MOCHETA SUR (ABIERTO A MEDICIÓN CON CINTA)')) + '</text>',
-        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="11.0" font-weight="700" fill="#475569">'
-        + esc(tr(lang, 'Tape Clear Span From 3/4" E-S4 Face to 5-1/2" Door Casing = ____ in.', 'Medir Claro Desde Cara 3/4" de E-S4 a Chambrana 5-1/2" = ____ pulg.')) + '</text>',
+        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="11.9" font-weight="800" fill="#1e3a2f">'
+        + esc(tr(lang, "4. SOUTH PIER ALTERNATES (OPEN PENDING CLEAR-SPAN TAPE)", "4. ALTERNATIVAS DE MOCHETA SUR (ABIERTO A MEDICIÓN)")) + '</text>',
+        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="10.9" font-weight="700" fill="#475569">'
+        + esc(tr(lang, 'Clear Wood = 3/4" East Corner Stile Face to 5-1/2" Door Casing = ____ in.', 'Madera Libre = Cara 3/4" Montante Este a Chambrana 5-1/2" = ____ pulg.')) + '</text>',
         draw_pier(16.0, 32.625, 2,
-                  tr(lang, 'Drawn: ~32-5/8" (2-Bay)', 'Dibujado: ~32-5/8" (2-Tab)'),
-                  tr(lang, '2 @ 12-3/16" outer', '2 @ 12-3/16" ext.'), 16.3125, "#15803d"),
+                  tr(lang, '28"+ Clear: 2-Bay', '28"+ Libre: 2 Paneles'),
+                  tr(lang, '~31-7/8" clear (2 @ 12-3/16")', '~31-7/8" libre (2 de 12-3/16")'), "#15803d"),
         draw_pier(192.0, 27.125, 1,
-                  tr(lang, 'Alt B1: ~27-1/8" (1-Bay)', 'Alt B1: ~27-1/8" (1-Tab)'),
-                  tr(lang, '1 @ 21-3/8" (Recommended)', '1 @ 21-3/8" (Recomendado)'), 21.0, "#b45309"),
+                  tr(lang, 'Option 1-Bay (< 28")', 'Opción 1 Panel (< 28")'),
+                  tr(lang, '~26-3/8" clear (21-3/8" · Rec.)', '~26-3/8" libre (21-3/8" · Rec.)'), "#b45309"),
         draw_pier(346.0, 27.125, 2,
-                  tr(lang, 'Alt B2: ~27-1/8" (2-Bay)', 'Alt B2: ~27-1/8" (2-Tab)'),
-                  tr(lang, '2 @ 9-7/16" narrow', '2 @ 9-7/16" angosto'), 21.0, "#0369a1"),
+                  tr(lang, 'Option 2-Narrow (< 28")', 'Opción 2 Angostos (< 28")'),
+                  tr(lang, '~26-3/8" clear (2 @ 9-7/16")', '~26-3/8" libre (2 de 9-7/16")'), "#0369a1"),
     ]
-    y_box = 326.0
-    p.append(f'<rect x="16" y="{y_box:.1f}" width="{W - 32}" height="142" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>')
+    y_box = 322.0
+    p.append(f'<rect x="16" y="{y_box:.1f}" width="{W - 32}" height="148" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>')
     lines = [
-        (True, "#92400e", tr(lang, 'FIELD GATE BEFORE CUTTING STICKS #02, #04–#05, #08, #15–#16:', 'COMPUERTA ANTES DE CORTAR TRAMOS #02, #04–#05, #08, #15–#16:')),
-        (False, "#0f172a", tr(lang, '1. Set East corner stile E-S4 (3/4") & 5-1/2" East door casing first.', '1. Fijar primero montante Este E-S4 (3/4") y chambrana Este 5-1/2".')),
-        (False, "#0f172a", tr(lang, '2. Tape clear South wood span (E-S4 face -> door casing) = ____ in.', '2. Medir claro de madera Sur (cara E-S4 -> chambrana) = ____ pulg.')),
-        (False, "#15803d", tr(lang, '• If ~31"–32" clear wood: Drawn 2-Bay (2 × 12-3/16" / 10-1/16").', '• Si mide ~31"–32" libres: 2 Tableros (2 × 12-3/16" / 10-1/16").')),
-        (False, "#b45309", tr(lang, '• If ~24-1/2"–26-3/8" clear (OPEN owner confirm): Alt B1 1-Bay', '• Si mide ~24-1/2"–26-3/8" (confirmar propietaria): Alt B1 1-Tab')),
-        (False, "#b45309", tr(lang, '  (21-3/8" outer / 19-1/4" × 25" sight; 2 stiles — saves 1 stile).', '  (21-3/8" ext. / 19-1/4" × 25" libre; 2 montantes — ahorra 1 montante).')),
+        (True, "#92400e", tr(lang, "CLOSED SOUTH DECISION RULE (ONE DATUM = CLEAR WOOD SPAN):", "REGLA DE DECISIÓN SUR (UN SOLO DATO = MADERA LIBRE):")),
+        (False, "#0f172a", tr(lang, "1. Set 3/4\" East corner stile & 5-1/2\" door casing; tape clear wood = ____ in.", "1. Fijar montante Este (3/4\") y chambrana (5-1/2\"); medir claro = ____ pulg.")),
+        (False, "#15803d", tr(lang, "• 28\" or wider clear wood: build 2-Bay Layout, bay = (clear − 7-1/2\") ÷ 2", "• 28\" o más libres: armar 2 Paneles, cada vano = (claro − 7-1/2\") ÷ 2")),
+        (False, "#15803d", tr(lang, "  (at ~31-7/8\" clear / ~32-5/8\" bare: 12-3/16\" bays, 10-1/16\" × 25\" sight).", "  (en ~31-7/8\" libres / ~32-5/8\" esquina: vanos 12-3/16\", libre 10-1/16\"×25\").")),
+        (False, "#b45309", tr(lang, "• Under 28\" clear wood (OPEN owner choice): Option 1-Bay (Recommended:", "• Menos de 28\" libres (decisión ABIERTA): Opción 1 Panel (Recomendada:")),
+        (False, "#b45309", tr(lang, "  clear − 5\", saves 1 stile) or Option 2-Narrow ((clear − 7-1/2\") ÷ 2).", "  claro − 5\", ahorra 1 montante) u Opción 2 Angostos ((claro − 7-1/2\") ÷ 2).")),
     ]
     for idx, (bold, col, txt) in enumerate(lines):
-        p.append(f'<text x="26" y="{y_box + 20 + idx * 20.4:.1f}" font-size="11.0" font-weight="{"800" if bold else "700"}" fill="{col}">{esc(txt)}</text>')
+        p.append(f'<text x="25" y="{y_box + 20 + idx * 21.0:.1f}" font-size="10.8" font-weight="{"800" if bold else "700"}" fill="{col}">{esc(txt)}</text>')
     p.append(scale_bar_svg(206.0, H - 22.0, S, 24, lang, '~1/2" = 1\'-0"'))
+    p.append('</svg>')
+    return "".join(p)
+
+
+# ==============================================================================
+# FIGURE 5 (BW-06 RIGHT): INSIDE SE CORNER IN PLAN VIEW (3/4" SOLID PINE)
+# ==============================================================================
+def svg_se_corner_plan(data: Dict[str, Any], lang: str, W: int = 445, H: int = 530) -> str:
+    p: List[str] = [
+        f'<svg id="svg-se-corner" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
+        common_defs("sc"),
+        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="11.9" font-weight="800" fill="#1e3a2f">'
+        + esc(tr(lang, '5. INSIDE SOUTHEAST CORNER IN PLAN VIEW (3/4" PINE)', '5. ESQUINA INTERIOR SURESTE EN PLANTA (PINO 3/4")')) + '</text>',
+        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="10.9" font-weight="700" fill="#475569">'
+        + esc(tr(lang, 'Schematic Plan · Board Thickness = 3/4" Solid Primed Pine', 'Planta Esquemática · Espesor de Tabla = 3/4" Pino Sólido')) + '</text>',
+        # Box 1: Wrong unadjusted
+        '<rect x="16" y="48" width="413" height="142" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>',
+        f'<text x="28" y="67" font-size="11.1" font-weight="800" fill="#b91c1c">' + esc(tr(lang, '✗ WRONG: Two Unadjusted 2-1/2" (1×3) Corner Stiles', '✗ INCORRECTO: Dos Montantes 1×3 (2-1/2") Sin Ajuste')) + '</text>',
+        '<g transform="translate(22,0)"><rect x="330" y="76" width="22" height="94" fill="#cbd5e1" stroke="#475569"/>',
+        '<rect x="236" y="150" width="116" height="20" fill="#cbd5e1" stroke="#475569"/>',
+        '<rect x="310.5" y="85" width="19.5" height="65" fill="#fecaca" stroke="#b91c1c" stroke-width="1.4"/>',
+        '<rect x="245.5" y="130.5" width="65" height="19.5" fill="#fca5a5" stroke="#991b1b" stroke-width="1.4"/></g>',
+        f'<text x="28" y="92" font-size="10.9" font-weight="700" fill="#7f1d1d">' + esc(tr(lang, 'South stile covers 3/4" of East stile:', 'Montante Sur tapa 3/4" del Este:')) + '</text>',
+        f'<text x="28" y="112" font-size="11.0" font-weight="800" fill="#b91c1c">' + esc(tr(lang, '• East visible shrinks to 1-3/4"', '• Cara Este baja a 1-3/4"')) + '</text>',
+        f'<text x="28" y="131" font-size="11.0" font-weight="800" fill="#7f1d1d">' + esc(tr(lang, '• South visible stays 2-1/2"', '• Cara Sur queda en 2-1/2"')) + '</text>',
+        f'<text x="28" y="152" font-size="10.9" font-weight="700" fill="#475569">' + esc(tr(lang, '(3/4" visual mismatch at corner)', '(Desfase visual de 3/4" en esquina)')) + '</text>',
+        # Box 2: Option A (Recommended & Drawn)
+        '<rect x="16" y="200" width="413" height="156" rx="5" fill="#ecfdf5" stroke="#86efac" stroke-width="1.4"/>',
+        f'<text x="28" y="219" font-size="11.1" font-weight="800" fill="#14532d">' + esc(tr(lang, '✓ OPTION A (RECOMMENDED — 2-1/2" BOTH FACES)', '✓ OPCIÓN A (RECOMENDADA — 2-1/2" AMBOS MUROS)')) + '</text>',
+        '<g transform="translate(22,0)"><rect x="330" y="232" width="22" height="106" fill="#cbd5e1" stroke="#475569"/>',
+        '<rect x="236" y="318" width="116" height="20" fill="#cbd5e1" stroke="#475569"/>',
+        '<rect x="310.5" y="233.5" width="19.5" height="84.5" fill="#86efac" stroke="#15803d" stroke-width="1.5"/>',
+        '<rect x="245.5" y="298.5" width="65" height="19.5" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/></g>',
+        f'<text x="28" y="244" font-size="11.0" font-weight="800" fill="#166534">' + esc(tr(lang, 'Rip East stile = 2-1/2" + 3/4" = 3-1/4":', 'Cortar montante Este = 3-1/4":')) + '</text>',
+        f'<text x="28" y="265" font-size="10.9" font-weight="800" fill="#0f172a">' + esc(tr(lang, '• East stile: 43-7/8"–47-1/8" (2-1/2" visible)', '• Este: 43-7/8"–47-1/8" (2-1/2" visible)')) + '</text>',
+        f'<text x="28" y="286" font-size="10.9" font-weight="700" fill="#15803d">' + esc(tr(lang, '• South stile: 3/4"–3-1/4" (butts East face)', '• Sur: 3/4"–3-1/4" (topa cara Este)')) + '</text>',
+        f'<text x="28" y="307" font-size="10.9" font-weight="700" fill="#15803d">' + esc(tr(lang, '• Ripped from Stick 2 (63-1/2" offcut)', '• Sale del sobrante 63-1/2" del Tramo 2')) + '</text>',
+        f'<text x="28" y="334" font-size="11.0" font-weight="800" fill="#14532d">' + esc(tr(lang, 'Both corner faces read 2-1/2"', 'Ambas caras visibles miden 2-1/2"')) + '</text>',
+        # Box 3: Option B
+        '<rect x="16" y="366" width="413" height="150" rx="5" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="1.3"/>',
+        f'<text x="28" y="385" font-size="11.1" font-weight="800" fill="#0369a1">' + esc(tr(lang, '✓ OPTION B (MATCHED 1-3/4" PAIR FROM 1×3 STOCK)', '✓ OPCIÓN B (PAR IGUAL DE 1-3/4" CON TABLA 1×3)')) + '</text>',
+        '<g transform="translate(22,0)"><rect x="330" y="396" width="22" height="96" fill="#cbd5e1" stroke="#475569"/>',
+        '<rect x="236" y="472" width="116" height="20" fill="#cbd5e1" stroke="#475569"/>',
+        '<rect x="310.5" y="407" width="19.5" height="65" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>',
+        '<rect x="265.0" y="452.5" width="45.5" height="19.5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/></g>',
+        f'<text x="28" y="410" font-size="10.9" font-weight="800" fill="#075985">' + esc(tr(lang, 'Keep East = 2-1/2"; rip South = 1-3/4":', 'Este = 2-1/2"; rebajar Sur = 1-3/4":')) + '</text>',
+        f'<text x="28" y="432" font-size="11.0" font-weight="800" fill="#0f172a">' + esc(tr(lang, '• South stile = 2-1/2" − 3/4" = 1-3/4"', '• Montante Sur = 2-1/2" − 3/4" = 1-3/4"')) + '</text>',
+        f'<text x="28" y="453" font-size="11.0" font-weight="800" fill="#0369a1">' + esc(tr(lang, '• Both visible faces = 1-3/4"', '• Ambas caras visibles = 1-3/4"')) + '</text>',
+        f'<text x="28" y="476" font-size="10.9" font-weight="700" fill="#334155">' + esc(tr(lang, 'Scribe South stile back-bevel to corner;', 'Ajustar montante Sur con bisel posterior')) + '</text>',
+        f'<text x="28" y="495" font-size="10.9" font-weight="700" fill="#334155">' + esc(tr(lang, 'adds 3/4" to East and South bay spans.', 'a esquina; suma 3/4" al claro Este y Sur.')) + '</text>',
+        '</svg>',
+    ]
+    return "".join(p)
+
+
+# ==============================================================================
+# FIGURE 6 (BW-07 LEFT): FLOOR-TO-CAP WALL SECTION (0" TO 43" AFF · 9-1/2" PINE)
+# ==============================================================================
+def svg_wall_section_43(data: Dict[str, Any], lang: str, W: int = 470, H: int = 530) -> str:
+    S = 9.0
+    oy = 48.0
+    top_aff = 45.0
+
+    def sy(aff: float) -> float:
+        return oy + (top_aff - aff) * S
+
+    x_stud = 44.0
+    w_stud = 3.5 * S
+    x_dw = x_stud + w_stud
+    w_dw = 0.5 * S
+    x_wd = x_dw + w_dw
+    w_wd = 0.75 * S
+    w_cap = 1.5 * S
+
+    p: List[str] = [
+        f'<svg id="svg-wall-sec" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
+        common_defs("ws"),
+        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="11.9" font-weight="800" fill="#1e3a2f">'
+        + esc(tr(lang, '6. FLOOR-TO-CAP SECTION (0" TO 43" AFF · 9-1/2" PINE)', '6. CORTE DE PISO A TAPA (0" A 43" SNPT · PINO 9-1/2")')) + '</text>',
+        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="10.9" font-weight="700" fill="#15803d">'
+        + esc(tr(lang, 'Stack: 1/8" + 9-1/2" + 27-1/8" + 5-1/2" + 3/4" = 43" AFF', 'Suma: 1/8" + 9-1/2" + 27-1/8" + 5-1/2" + 3/4" = 43" SNPT')) + '</text>',
+        # Closed drywall over 2x4 stud (or #9x3"-screwed 1-5/8" East furring)
+        f'<rect x="{x_stud:.1f}" y="{sy(45.0):.1f}" width="{w_stud:.1f}" height="{45.0 * S:.1f}" fill="url(#ws_stud)" stroke="#b45309" stroke-width="1.3"/>',
+        f'<rect x="{x_dw:.1f}" y="{sy(45.0):.1f}" width="{w_dw:.1f}" height="{45.0 * S:.1f}" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>',
+        f'<rect x="{x_wd:.1f}" y="{sy(43.0):.1f}" width="{w_cap:.1f}" height="{0.75 * S:.1f}" fill="#86efac" stroke="#14532d" stroke-width="1.5"/>',
+        f'<rect x="{x_wd:.1f}" y="{sy(42.25):.1f}" width="{w_wd:.1f}" height="{5.5 * S:.1f}" fill="#bbf7d0" stroke="#166534" stroke-width="1.3"/>',
+        f'<polygon points="{x_wd + w_wd:.1f},{sy(42.25):.1f} {x_wd + w_cap - 1.0:.1f},{sy(42.25):.1f} {x_wd + w_wd:.1f},{sy(41.1875):.1f}" fill="#fde68a" stroke="#b45309" stroke-width="1.1"/>',
+        f'<rect x="{x_wd:.1f}" y="{sy(36.75):.1f}" width="{w_wd:.1f}" height="{27.125 * S:.1f}" fill="#ecfdf5" stroke="#15803d" stroke-width="1.3"/>',
+        f'<rect x="{x_dw:.1f}" y="{sy(36.75):.1f}" width="{w_wd:.1f}" height="{1.0625 * S:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.0"/>',
+        f'<rect x="{x_dw:.1f}" y="{sy(10.6875):.1f}" width="{w_wd:.1f}" height="{1.0625 * S:.1f}" fill="#fef3c7" stroke="#b45309" stroke-width="1.0"/>',
+        f'<rect x="{x_wd:.1f}" y="{sy(9.625):.1f}" width="{w_wd:.1f}" height="{9.5 * S:.1f}" fill="#bbf7d0" stroke="#166534" stroke-width="1.5"/>',
+        # Fastener lines: 2" vertical nail cap-to-rail, 2-1/2" rail & base nails into stud/furring, angled 2-1/2" stile toe-nails into rail & base
+        f'<line x1="{x_wd + 3.4:.1f}" y1="{sy(43.0):.1f}" x2="{x_wd + 3.4:.1f}" y2="{sy(41.0):.1f}" stroke="#1e3a8a" stroke-width="1.7"/>',
+        f'<line x1="{x_wd + w_wd + 1:.1f}" y1="{sy(39.5):.1f}" x2="{x_stud + 11:.1f}" y2="{sy(39.5):.1f}" stroke="#1e3a8a" stroke-width="1.8"/>',
+        f'<line x1="{x_wd + w_wd + 1:.1f}" y1="{sy(5.5):.1f}" x2="{x_stud + 11:.1f}" y2="{sy(5.5):.1f}" stroke="#1e3a8a" stroke-width="1.8"/>',
+        f'<line x1="{x_wd + w_wd:.1f}" y1="{sy(35.3):.1f}" x2="{x_wd + 1.5:.1f}" y2="{sy(37.9):.1f}" stroke="#1d4ed8" stroke-width="1.6"/>',
+        f'<line x1="{x_wd + w_wd:.1f}" y1="{sy(11.1):.1f}" x2="{x_wd + 1.5:.1f}" y2="{sy(8.5):.1f}" stroke="#1d4ed8" stroke-width="1.6"/>',
+        f'<rect x="{x_wd - 1:.1f}" y="{sy(0.125) - 1.5:.1f}" width="{w_wd + 4:.1f}" height="3.2" fill="#f59e0b" stroke="#92400e" stroke-width="0.9"/>',
+        f'<rect x="18" y="{sy(0):.1f}" width="116" height="12" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.6"/>',
+    ]
+    cx_txt = 128.0
+    rows = [
+        (sy(42.6), 74.0, "#14532d",
+         tr(lang, '42-1/4"–43": 3/4" × 1-1/2" Pine Cap', '42-1/4"–43": Nariz Pino 3/4" × 1-1/2"'),
+         tr(lang, '2" stainless nails at 12" O.C. into rail edge', 'Clavos inox 2" cada 12" al canto del riel')),
+        (sy(39.5), 138.0, "#166534",
+         tr(lang, '36-3/4"–42-1/4": 5-1/2" (1×6) Pine Rail', '36-3/4"–42-1/4": Riel Pino 1×6 (5-1/2")'),
+         tr(lang, '2-1/2" 15- or 16-gauge SS nails + pine cove', 'Clavos inox 2-1/2" cal. 15 o 16 + moldura')),
+        (sy(23.5), 208.0, "#0f172a",
+         tr(lang, '9-5/8"–36-3/4": 27-1/8" 1×3 Pine Stiles', '9-5/8"–36-3/4": Montantes 1×3 (27-1/8")'),
+         tr(lang, 'Toe-nail 2-1/2" SS into rail & base (25" sight)', 'Clavar 2-1/2" en ángulo a riel y base (25" libre)')),
+        (sy(15.0), 278.0, "#334155",
+         tr(lang, 'Wall: 1/2" Drywall on 2×4 Studs / Furring', 'Muro: Tablaroca 1/2" en Postes / Tiras'),
+         tr(lang, 'East 1-5/8" furring uses #9 × 3" screws', 'Tiras Este 1-5/8" con tornillos #9 × 3"')),
+        (sy(5.0), 352.0, "#14532d",
+         tr(lang, '1/8"–9-5/8": Full 9-1/2" Pine Baseboard', '1/8"–9-5/8": Rodapié Real Pino 9-1/2"'),
+         tr(lang, '2-1/2" SS nails (1-1/4" bite) · seal ends 2×', 'Clavos inox 2-1/2" (agarre 1-1/4") · sellar 2×')),
+        (sy(0.1), 426.0, "#92400e",
+         tr(lang, '0"–1/8": Shim + Warm Gray Silicone Last', '0"–1/8": Calza + Silicona Warm Gray Final'),
+         tr(lang, 'Fill, sand, caulk & 2 coats enamel first', 'Resanar, lijar, acrílico y 2 esmaltes antes')),
+    ]
+    for y_src, y_lbl, col, line1, line2 in rows:
+        p.append(f'<polyline points="{x_wd + w_cap + 3:.1f},{y_src:.1f} {cx_txt - 11:.1f},{y_lbl:.1f} {cx_txt - 3:.1f},{y_lbl:.1f}" fill="none" stroke="{col}" stroke-width="1.1"/>')
+        p.append(f'<text x="{cx_txt:.1f}" y="{y_lbl + 3:.1f}" font-size="10.9" font-weight="800" fill="{col}">{esc(line1)}</text>')
+        p.append(f'<text x="{cx_txt:.1f}" y="{y_lbl + 19:.1f}" font-size="10.8" font-weight="700" fill="#475569">{esc(line2)}</text>')
+
+    p.append(scale_bar_svg(128.0, H - 25.0, S, 12, lang, '~1-1/8" = 1\'-0"'))
+    p.append('</svg>')
+    return "".join(p)
+
+
+# ==============================================================================
+# FIGURE 7 (BW-07 RIGHT): ENLARGED TYPICAL BAY & PINE BEAD SIGHT-OPENING DETAIL
+# ==============================================================================
+def svg_typical_bay_detail(data: Dict[str, Any], lang: str, W: int = 470, H: int = 530) -> str:
+    p: List[str] = [
+        f'<svg id="svg-bay-detail" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
+        common_defs("bd"),
+        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="11.9" font-weight="800" fill="#1e3a2f">'
+        + esc(tr(lang, "7. TYPICAL BAY & PINE BEAD SIGHT-OPENING MATH", "7. DETALLE DE PANEL Y CÁLCULO DE PAÑO LIBRE")) + '</text>',
+        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="10.9" font-weight="700" fill="#475569">'
+        + esc(tr(lang, 'Schematic Corner · Sight Opening = Outer Bay − (2 × 1-1/16" = 2-1/8")', 'Esquema · Paño Libre = Vano Exterior − (2 × 1-1/16" = 2-1/8")')) + '</text>',
+        '<rect x="24" y="48" width="422" height="196" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>',
+        '<rect x="38" y="60" width="198" height="36" fill="#d1fae5" stroke="#166534" stroke-width="1.5"/>',
+        '<rect x="38" y="96" width="54" height="136" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>',
+        '<polygon points="92,96 234,96 234,121 117,121" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>',
+        '<polygon points="92,96 117,121 117,232 92,232" fill="#fde68a" stroke="#b45309" stroke-width="1.4"/>',
+        '<line x1="92" y1="96" x2="117" y2="121" stroke="#dc2626" stroke-width="2.0"/>',
+        '<circle cx="150" cy="109" r="2.8" fill="#1e3a8a"/><circle cx="208" cy="109" r="2.8" fill="#1e3a8a"/>',
+        '<circle cx="105" cy="154" r="2.8" fill="#1e3a8a"/><circle cx="105" cy="206" r="2.8" fill="#1e3a8a"/>',
+        f'<text x="137" y="82" text-anchor="middle" font-size="11.0" font-weight="800" fill="#14532d">' + esc(tr(lang, '1×6 Pine Rail (5-1/2")', 'Riel Pino 1×6 (5-1/2")')) + '</text>',
+        f'<text x="65" y="168" text-anchor="middle" font-size="10.9" font-weight="800" fill="#14532d" transform="rotate(-90 65 168)">' + esc(tr(lang, '1×3 Pine Stile (2-1/2")', 'Montante Pino (2-1/2")')) + '</text>',
+        f'<text x="244" y="78" font-size="10.9" font-weight="800" fill="#b91c1c">' + esc(tr(lang, "45° Mitre Joint (Brad-Nailed)", "Junta a 45° (Con Clavillos)")) + '</text>',
+        f'<text x="244" y="98" font-size="10.8" font-weight="700" fill="#334155">' + esc(tr(lang, "Long-point = Outer Clear Bay", "Punta larga = Vano entre tablas")) + '</text>',
+        f'<text x="244" y="120" font-size="10.9" font-weight="800" fill="#92400e">' + esc(tr(lang, "Solid Pine Panel Bead", "Junquillo de Pino Sólido")) + '</text>',
+        f'<text x="244" y="139" font-size="10.8" font-weight="700" fill="#92400e">' + esc(tr(lang, '1-1/16" Face × 3/4" Projection', 'Cara 1-1/16" × Proyección 3/4"')) + '</text>',
+        f'<text x="244" y="162" font-size="10.8" font-weight="800" fill="#1e3a8a">' + esc(tr(lang, '1-1/2" 18-Gauge SS Brads', 'Clavillos Inox 1-1/2" Cal. 18')) + '</text>',
+        f'<text x="244" y="181" font-size="10.8" font-weight="700" fill="#475569">' + esc(tr(lang, "Angle into solid pine frame", "En ángulo al marco de pino")) + '</text>',
+        f'<text x="178" y="196" text-anchor="middle" font-size="11.0" font-weight="800" fill="#0f172a">' + esc(tr(lang, "INNER SIGHT", "PAÑO LIBRE")) + '</text>',
+        f'<text x="178" y="214" text-anchor="middle" font-size="10.9" font-weight="700" fill="#475569">' + esc(tr(lang, '25" Exact Height', '25" Alto Exacto')) + '</text>',
+        '<rect x="24" y="254" width="422" height="262" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>',
+        f'<text x="235" y="273" text-anchor="middle" font-size="11.1" font-weight="800" fill="#1e3a2f">'
+        + esc(tr(lang, "ASSUMED SIGHT OPENINGS (RECOMPUTE FROM TAPES)", "PAÑOS LIBRES ASUMIDOS (AJUSTAR A MEDIDAS EN OBRA)")) + '</text>',
+        '<rect x="34" y="281" width="402" height="23" fill="#e8f0ec" stroke="#cbd5e1" stroke-width="1.0"/>',
+        f'<text x="42" y="297" font-size="10.9" font-weight="800" fill="#0f172a">' + esc(tr(lang, "Bay Location", "Ubicación del Panel")) + '</text>',
+        f'<text x="234" y="297" font-size="10.9" font-weight="800" fill="#0f172a">' + esc(tr(lang, "Outer (Long)", "Vano (Larga)")) + '</text>',
+        f'<text x="336" y="297" font-size="10.9" font-weight="800" fill="#92400e">' + esc(tr(lang, "Inner Sight", "Paño Libre")) + '</text>',
+    ]
+    trows = [
+        (tr(lang, "All Bays Vertical Height", "Altura Vertical (Todos)"), '27-1/8"', '25"'),
+        (tr(lang, "West Side Bays 1 & 3", "Oeste Laterales (Paneles 1 y 3)"), '11-3/4"', '9-5/8" × 25"'),
+        (tr(lang, "West Center Bay 2", "Oeste Central (Panel 2)"), '11-7/8"', '9-3/4" × 25"'),
+        (tr(lang, "East Side Bays 1 & 3", "Este Laterales (Paneles 1 y 3)"), '12-1/16"', '9-15/16" × 25"'),
+        (tr(lang, "East Center Bay 2 (Toilet)", "Este Central (Panel 2 Inodoro)"), '12-1/8"', '10" × 25"'),
+        (tr(lang, "South 2-Bay (28\"+ clear)", "Sur 2 Paneles (28\"+ libre)"), '12-3/16"', '10-1/16" × 25"'),
+        (tr(lang, "South Option 1-Bay (< 28\")", "Sur Opción 1 Panel (< 28\")"), '21-3/8"', '19-1/4" × 25"'),
+        (tr(lang, "South Option 2-Narrow (< 28\")", "Sur Opción 2 Angostos (< 28\")"), '9-7/16"', '7-5/16" × 25"'),
+    ]
+    for idx, (c1, c2, c3) in enumerate(trows):
+        ry = 304 + idx * 25.5
+        bg = "#f8fafc" if idx % 2 == 1 else "#ffffff"
+        p.append(f'<rect x="34" y="{ry:.1f}" width="402" height="25.5" fill="{bg}" stroke="#e2e8f0" stroke-width="0.9"/>')
+        p.append(f'<text x="42" y="{ry + 17:.1f}" font-size="10.8" font-weight="700" fill="#0f172a">{esc(c1)}</text>')
+        p.append(f'<text x="234" y="{ry + 17:.1f}" font-size="10.8" font-weight="700" fill="#334155">{esc(c2)}</text>')
+        p.append(f'<text x="336" y="{ry + 17:.1f}" font-size="10.8" font-weight="800" fill="#92400e">{esc(c3)}</text>')
+    p.append('</svg>')
+    return "".join(p)
+
+
+# ==============================================================================
+# FIGURE 8 (BW-08 LEFT): FOUR CAP-END TERMINATION DETAILS
+# ==============================================================================
+def svg_four_cap_terminations(data: Dict[str, Any], lang: str, W: int = 540, H: int = 530) -> str:
+    p: List[str] = [
+        f'<svg id="svg-cap-terms" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
+        common_defs("ct"),
+        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="12.0" font-weight="800" fill="#1e3a2f">'
+        + esc(tr(lang, '8. FOUR CAP-END TERMINATION DETAILS (43" AFF · 3/4" PINE)', '8. CUATRO DETALLES DE REMATE DE TAPA SUPERIOR (43" SNPT)')) + '</text>',
+        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="10.9" font-weight="700" fill="#475569">'
+        + esc(tr(lang, "Schematic Details · Brush 2 Coats Shellac or Oil Sealer on Every Cut End", "Detalles Esquemáticos · Sellar Todo Canto Cortado con 2 Manos de Goma Laca")) + '</text>',
+        # (a) Butt into 1x6 (5-1/2") solid pine door casing
+        '<rect x="16" y="48" width="246" height="226" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>',
+        f'<text x="139" y="67" text-anchor="middle" font-size="11.1" font-weight="800" fill="#1e3a2f">' + esc(tr(lang, '(a) Butt Into 5-1/2" Door Casing', '(a) Tope Contra Chambrana 5-1/2"')) + '</text>',
+        '<rect x="34" y="82" width="54" height="142" fill="#fde68a" stroke="#92400e" stroke-width="1.5"/>',
+        '<rect x="88" y="114" width="144" height="16" fill="#86efac" stroke="#14532d" stroke-width="1.4"/>',
+        '<polygon points="88,114 102,114 88,130" fill="#4ade80" stroke="#14532d" stroke-width="1.1"/>',
+        '<rect x="88" y="130" width="144" height="58" fill="#d1fae5" stroke="#166534" stroke-width="1.3"/>',
+        '<rect x="88" y="188" width="38" height="36" fill="#bbf7d0" stroke="#15803d" stroke-width="1.3"/>',
+        f'<text x="61" y="156" text-anchor="middle" font-size="10.9" font-weight="800" fill="#92400e" transform="rotate(-90 61 156)">' + esc(tr(lang, '1×6 PINE (5-1/2")', 'PINO 1×6 (5-1/2")')) + '</text>',
+        f'<text x="162" y="106" text-anchor="middle" font-size="10.9" font-weight="800" fill="#14532d">' + esc(tr(lang, 'Return 3/4" Nose & Cove', 'Retornar Vuelo de 3/4"')) + '</text>',
+        f'<text x="162" y="162" text-anchor="middle" font-size="10.9" font-weight="700" fill="#166534">' + esc(tr(lang, "Square Butt Rail & Base", "Tope Recto Riel y Base")) + '</text>',
+        f'<text x="139" y="246" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">' + esc(tr(lang, '3/16" jamb reveal · 45° return on cove', 'Retiro 3/16" · retorno 45° en moldura')) + '</text>',
+        f'<text x="139" y="263" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">' + esc(tr(lang, "Acrylic caulk at wood-to-wood seam", "Acrílico pintable en unión de madera")) + '</text>',
+        # (b) Flush junction w/ 43" wood window stool
+        '<rect x="278" y="48" width="246" height="226" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>',
+        f'<text x="401" y="67" text-anchor="middle" font-size="11.1" font-weight="800" fill="#1e3a2f">' + esc(tr(lang, '(b) Flush 43" Window Stool', '(b) Enrase con Repisa de 43"')) + '</text>',
+        '<rect x="292" y="114" width="110" height="16" fill="#86efac" stroke="#14532d" stroke-width="1.4"/>',
+        '<rect x="406" y="114" width="102" height="16" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>',
+        '<rect x="414" y="80" width="52" height="34" fill="#fde68a" stroke="#92400e" stroke-width="1.4"/>',
+        '<rect x="292" y="130" width="110" height="58" fill="#d1fae5" stroke="#166534" stroke-width="1.3"/>',
+        '<rect x="406" y="130" width="102" height="92" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.3"/>',
+        '<line x1="290" y1="114" x2="512" y2="114" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5,3"/>',
+        f'<text x="348" y="106" text-anchor="middle" font-size="10.9" font-weight="800" fill="#b91c1c">' + esc(tr(lang, '43" TOP PLANE', 'NIVEL 43" SNPT')) + '</text>',
+        f'<text x="457" y="165" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0369a1">' + esc(tr(lang, '35" Tile Bullnose', 'Bullnose a 35"')) + '</text>',
+        f'<text x="457" y="182" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0284c7">' + esc(tr(lang, '1/8" Frost Silicone', '1/8" Silicona Frost')) + '</text>',
+        f'<text x="401" y="246" text-anchor="middle" font-size="10.8" font-weight="800" fill="#92400e">' + esc(tr(lang, "Pre-Seal All 6 Stool & Casing Sides", "Pre-Sellar las 6 Caras de Repisa/Marco")) + '</text>',
+        f'<text x="401" y="263" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">' + esc(tr(lang, 'Tile stops at outer edge of 5-1/2" casing', 'Azulejo termina al exterior del marco')) + '</text>',
+        # (c) Stop against 35" wet-wall 2"x6" bullnose
+        '<rect x="16" y="288" width="246" height="228" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>',
+        f'<text x="139" y="307" text-anchor="middle" font-size="11.1" font-weight="800" fill="#1e3a2f">' + esc(tr(lang, '(c) 35" Shower Bullnose Stop', '(c) Tope en Bullnose Ducha 35"')) + '</text>',
+        '<rect x="32" y="324" width="90" height="140" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>',
+        '<rect x="122" y="346" width="12" height="118" fill="#38bdf8" stroke="#0369a1" stroke-width="1.2"/>',
+        '<rect x="134" y="346" width="110" height="16" fill="#86efac" stroke="#14532d" stroke-width="1.4"/>',
+        '<rect x="134" y="362" width="110" height="54" fill="#d1fae5" stroke="#166534" stroke-width="1.3"/>',
+        '<rect x="134" y="416" width="42" height="48" fill="#bbf7d0" stroke="#15803d" stroke-width="1.3"/>',
+        f'<text x="77" y="388" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0369a1">' + esc(tr(lang, "3×6 Wall Tile", "Azulejo 3×6")) + '</text>',
+        f'<text x="77" y="405" text-anchor="middle" font-size="10.9" font-weight="700" fill="#0369a1">' + esc(tr(lang, '2"×6" Bullnose', 'Bullnose 2"×6"')) + '</text>',
+        f'<text x="190" y="338" text-anchor="middle" font-size="10.9" font-weight="800" fill="#0284c7">' + esc(tr(lang, '1/8" Silicone Joint', 'Junta 1/8" Silicona')) + '</text>',
+        f'<text x="139" y="486" text-anchor="middle" font-size="10.9" font-weight="800" fill="#1e3a8a">' + esc(tr(lang, "Frost Silicone Applied Last", "Silicona Frost Aplicada al Final")) + '</text>',
+        f'<text x="139" y="503" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">' + esc(tr(lang, 'Hold pine 1/8" back from bullnose', 'Dejar holgura de 1/8" al bullnose')) + '</text>',
+        # (d) 45-deg mitred self-return
+        '<rect x="278" y="288" width="246" height="228" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>',
+        f'<text x="401" y="307" text-anchor="middle" font-size="11.1" font-weight="800" fill="#1e3a2f">' + esc(tr(lang, "(d) 45° Mitred Self-Return", "(d) Retorno Propio a 45°")) + '</text>',
+        '<rect x="304" y="332" width="194" height="20" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>',
+        '<polygon points="304,352 442,352 414,380 304,380" fill="#86efac" stroke="#14532d" stroke-width="1.4"/>',
+        '<polygon points="442,352 442,380 414,380" fill="#4ade80" stroke="#14532d" stroke-width="1.4"/>',
+        '<line x1="442" y1="352" x2="414" y2="380" stroke="#dc2626" stroke-width="2.0"/>',
+        f'<text x="401" y="346" text-anchor="middle" font-size="10.8" font-weight="700" fill="#334155">' + esc(tr(lang, "Top-Down Plan View of Return", "Vista en Planta del Retorno")) + '</text>',
+        f'<text x="364" y="370" text-anchor="middle" font-size="10.9" font-weight="800" fill="#14532d">' + esc(tr(lang, 'Cap Nose (1-1/2")', 'Nariz (1-1/2")')) + '</text>',
+        f'<text x="462" y="398" text-anchor="middle" font-size="10.9" font-weight="800" fill="#b91c1c">' + esc(tr(lang, "45° Wedge", "Cuña 45°")) + '</text>',
+        f'<text x="401" y="432" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0f172a">' + esc(tr(lang, "18-gauge stainless brad return", "Retorno con clavillo inox calibre 18")) + '</text>',
+        f'<text x="401" y="452" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">' + esc(tr(lang, "East cap & cove at 35\" tile stop;", "Nariz y moldura Este en azulejo 35\";")) + '</text>',
+        f'<text x="401" y="470" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">' + esc(tr(lang, "South & West cove at door casing", "moldura Sur y Oeste en chambrana")) + '</text>',
+        f'<text x="401" y="498" text-anchor="middle" font-size="10.8" font-weight="800" fill="#166534">' + esc(tr(lang, "Covers end grain cleanly to wall", "Cierra la veta transversal al muro")) + '</text>',
+        '</svg>',
+    ]
+    return "".join(p)
+
+
+# ==============================================================================
+# FIGURE 9 (BW-08 RIGHT): PINE-TO-TILE 1/8" SILICONE JOINT SECTION
+# ==============================================================================
+def svg_wood_to_tile_joint(data: Dict[str, Any], lang: str, W: int = 410, H: int = 530) -> str:
+    p: List[str] = [
+        f'<svg id="svg-tile-joint" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
+        common_defs("tj"),
+        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="11.8" font-weight="800" fill="#1e3a2f">'
+        + esc(tr(lang, '9. PINE-TO-TILE 1/8" SILICONE JOINT (35" EDGE)', '9. JUNTA PINO-AZULEJO DE 1/8" CON SILICONA (35")')) + '</text>',
+        f'<text x="{W / 2:.1f}" y="35" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">'
+        + esc(tr(lang, 'Schematic Plan Section · 2"×6" Ceramic Bullnose Edge', 'Corte Esquemático en Planta · Remate Bullnose 2"×6"')) + '</text>',
+        '<rect x="20" y="60" width="370" height="50" fill="url(#tj_stud)" stroke="#b45309" stroke-width="1.5"/>',
+        f'<text x="205" y="90" text-anchor="middle" font-size="11.0" font-weight="800" fill="#78350f">'
+        + esc(tr(lang, "Wood Framing / Furring Support Plane", "Plano de Bastidor / Tiras de Madera")) + '</text>',
+        '<rect x="20" y="110" width="174" height="24" fill="#cbd5e1" stroke="#475569" stroke-width="1.3"/>',
+        '<rect x="20" y="134" width="176" height="6" fill="#ef4444"/>',
+        '<rect x="20" y="140" width="176" height="10" fill="#e2e8f0" stroke="#64748b" stroke-width="1.0"/>',
+        '<rect id="tj_flat_tile" x="20" y="150" width="102" height="22" fill="#bae6fd" stroke="#0284c7" stroke-width="1.4"/>',
+        '<path d="M 122,150 L 184,150 Q 196,150 196,162 L 196,172 L 122,172 Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="1.5"/>',
+        '<rect x="196" y="110" width="194" height="29" fill="#e2e8f0" stroke="#334155" stroke-width="1.3"/>',
+        '<polygon points="196,139 316,139 196,146" fill="#fef08a" stroke="#ca8a04" stroke-width="1.0"/>',
+        '<rect x="196" y="146" width="14" height="40" rx="3" fill="#38bdf8" stroke="#0284c7" stroke-width="1.4"/>',
+        '<rect x="210" y="143" width="150" height="43" fill="#bbf7d0" stroke="#15803d" stroke-width="1.5"/>',
+        '<rect x="210" y="143" width="5" height="43" fill="#f59e0b"/>',
+        f'<text x="106" y="126" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1e293b">' + esc(tr(lang, '7/16" Cement Backer', 'Panel Cemento 7/16"')) + '</text>',
+        f'<text x="294" y="128" text-anchor="middle" font-size="10.8" font-weight="800" fill="#1e293b">' + esc(tr(lang, '1/2" Drywall', 'Tablaroca 1/2"')) + '</text>',
+        f'<text data-fit-rect="tj_flat_tile" x="71" y="165" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0c4a6e">' + esc(tr(lang, "3×6 Tile", "Azulejo 3×6")) + '</text>',
+        f'<line data-leader="1" x1="158" y1="173" x2="158" y2="191" stroke="#0369a1" stroke-width="1.2"/>',
+        f'<text x="148" y="205" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0369a1">' + esc(tr(lang, '2"×6" Bullnose', 'Bullnose 2"×6"')) + '</text>',
+        f'<text x="288" y="169" text-anchor="middle" font-size="10.9" font-weight="800" fill="#14532d">' + esc(tr(lang, '3/4" Pine Stile', 'Montante Pino 3/4"')) + '</text>',
+    ]
+    notes = [
+        ("#dc2626", "#fef2f2",
+         tr(lang, '1. Wet Zone (0"–35"): Membrane & Bullnose', '1. Zona Húmeda (0"–35"): Membrana y Bullnose'),
+         tr(lang, '7/16" cement backer, 2 coats membrane & 2"×6".', 'Panel cemento 7/16", 2 manos membrana y 2"×6".')),
+        ("#ca8a04", "#fefce8",
+         tr(lang, '2. Plane Transition & East 35" Field Check', '2. Transición de Plano y Revisión Este a 35"'),
+         tr(lang, 'Skim 10"–12" on flush wall; verify East furring step.', 'Desvanecer 10"–12"; verificar escalón Este a 35".')),
+        ("#d97706", "#fffbeb",
+         tr(lang, "3. Wood Sealer: 2 Coats Shellac or Oil Primer", "3. Sellado del Pino: 2 Manos Goma Laca/Aceite"),
+         tr(lang, "Seal window stool, casings & every cut pine end.", "Sellar repisa, chambranas y todo canto cortado.")),
+        ("#0284c7", "#f0f9ff",
+         tr(lang, '4. 1/8" Gap: Frost Silicone Applied Last', '4. Junta 1/8": Silicona Frost Aplicada al Final'),
+         tr(lang, "Complete 2 enamel coats & grout cure, then seal.", "Terminar 2 manos de esmalte y boquilla, y sellar.")),
+    ]
+    for idx, (stroke, bg, h1, h2) in enumerate(notes):
+        ny = 224 + idx * 72
+        p.append(f'<rect x="16" y="{ny}" width="{W - 32}" height="62" rx="4" fill="{bg}" stroke="{stroke}" stroke-width="1.3"/>')
+        p.append(f'<text x="26" y="{ny + 23}" font-size="10.9" font-weight="800" fill="#0f172a">{esc(h1)}</text>')
+        p.append(f'<text x="26" y="{ny + 44}" font-size="10.8" font-weight="700" fill="#334155">{esc(h2)}</text>')
+    p.append('</svg>')
+    return "".join(p)
+
+
+# ==============================================================================
+# FIGURE 10 (BW-09): PROPORTIONAL 18-STICK x 96" PRIMED PINE CUT-YIELD MAP
+# ==============================================================================
+def svg_18_stick_cut_map(data: Dict[str, Any], lang: str, W: int = 610, H: int = 548) -> str:
+    ox = 118.0
+    bar_w_total = float(W) - ox - 64.0
+    S = bar_w_total / 96.0
+    oy = 54.0
+    row_h = 26.2
+
+    p: List[str] = [
+        f'<svg id="svg-18-sticks" viewBox="0 0 {W} {H}" width="{W}" height="{H}" xmlns="http://www.w3.org/2000/svg">',
+        common_defs("sk"),
+        f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
+        f'<text x="{W / 2:.1f}" y="18" text-anchor="middle" font-size="11.9" font-weight="800" fill="#1e3a2f">'
+        + esc(tr(lang, '10. PROPORTIONAL 18-STICK × 96" PRIMED PINE CUT-YIELD MAP', '10. MAPA PROPORCIONAL DE CORTE — 18 TRAMOS × 96" EN PINO')) + '</text>',
+        f'<text x="{W / 2:.1f}" y="34" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">'
+        + esc(tr(lang, 'Horizontal Scale (~9/16" = 1\'-0") · 1/2" Reference End Trim + 1/8" Kerfs + 45° Long-Point', 'Escala Horizontal (~9/16" = 1\'-0") · Escuadrado 1/2" en Punta + Sangrías 1/8" + Punta Larga')) + '</text>',
+    ]
+    for tick in (0, 24, 48, 72, 96):
+        tx = ox + tick * S
+        p.append(f'<line x1="{tx:.1f}" y1="{oy - 4:.1f}" x2="{tx:.1f}" y2="{oy + 18 * row_h:.1f}" stroke="#e2e8f0" stroke-width="1.0"/>')
+        p.append(f'<text x="{tx:.1f}" y="{oy - 7:.1f}" text-anchor="middle" font-size="10.9" font-weight="800" fill="#475569">{tick}"</text>')
+
+    palette = {
+        "base": ("#dcfce7", "#15803d", "#14532d"),
+        "stile": ("#e0f2fe", "#0369a1", "#0c4a6e"),
+        "rail": ("#fef3c7", "#b45309", "#78350f"),
+        "bead": ("#fae8ff", "#a21caf", "#701a75"),
+        "cove": ("#ccfbf1", "#0f766e", "#134e4a"),
+    }
+    short_type = {
+        "1": ('9-1/2" Base', 'Base 9-1/2"'),
+        "2": ('9-1/2" Base+', 'Base 9-1/2"+'),
+        "3": ("1×3 Stile", "Montante 1×3"),
+        "4": ("1×3 Stile", "Montante 1×3"),
+        "5": ("1×3 Stile", "Montante 1×3"),
+        "6": ("1×3 Stile", "Montante 1×3"),
+        "7": ("1×6 Rail", "Riel 1×6"),
+        "8": ("1×6 Rail+", "Riel 1×6+"),
+        "9": ("West Bay 1", "Panel O 1"),
+        "10": ("West Bay 2", "Panel O 2"),
+        "11": ("West Bay 3", "Panel O 3"),
+        "12": ("East Bay 1", "Panel E 1"),
+        "13": ("East Bay 2", "Panel E 2"),
+        "14": ("East Bay 3", "Panel E 3"),
+        "15": ("South Bay 1", "Panel S 1"),
+        "16": ("South Bay 2", "Panel S 2"),
+        "17": ("Pine Cove", "Moldura Tapa"),
+        "18": ("Pine Cove", "Moldura Tapa"),
+    }
+
+    for idx, st in enumerate(data["sticks_18_schedule"]):
+        ry = oy + idx * row_h + 2.0
+        bh = 19.5
+        fill, stroke, fg = palette[st["group"]]
+        st_lbl = short_type[st["no"]][1 if lang == "es" else 0]
+        p.append(f'<text x="6" y="{ry + 14.2:.1f}" font-size="10.8" font-weight="800" fill="#0f172a">{esc(st["no"])}</text>')
+        p.append(f'<text x="26" y="{ry + 14.2:.1f}" font-size="10.8" font-weight="700" fill="#334155">{esc(st_lbl)}</text>')
+        cur_in = 0.0
+        p.append(f'<rect x="{ox:.1f}" y="{ry:.1f}" width="{0.5 * S:.1f}" height="{bh:.1f}" fill="#94a3b8"/>')
+        cur_in += 0.5
+        for c_i, cut in enumerate(st["cuts"]):
+            clen = float(cut["len_in"])
+            cx0 = ox + cur_in * S
+            cw = clen * S
+            is_spare = ("Spare" in cut["label_en"]) or ("Repuesto" in cut["label_es"])
+            cfill = "#fef9c3" if is_spare else fill
+            rid = f"sk_{idx}_{c_i}"
+            p.append(f'<rect id="{rid}" x="{cx0:.1f}" y="{ry:.1f}" width="{cw:.1f}" height="{bh:.1f}" fill="{cfill}" stroke="{stroke}" stroke-width="1.1"/>')
+            if st["group"] == "bead":
+                p.append(f'<line x1="{cx0:.1f}" y1="{ry + bh:.1f}" x2="{cx0 + 3.5:.1f}" y2="{ry:.1f}" stroke="{stroke}" stroke-width="0.9"/>')
+                p.append(f'<line x1="{cx0 + cw - 3.5:.1f}" y1="{ry:.1f}" x2="{cx0 + cw:.1f}" y2="{ry + bh:.1f}" stroke="{stroke}" stroke-width="0.9"/>')
+            raw_lbl = cut["label_es" if lang == "es" else "label_en"]
+            p.append(f'<text data-fit-rect="{rid}" x="{cx0 + cw / 2:.1f}" y="{ry + 14.0:.1f}" text-anchor="middle" font-size="10.7" font-weight="800" fill="{fg}">{esc(raw_lbl)}</text>')
+            cur_in += clen + 0.125
+        rem_in = max(0.0, 96.0 - cur_in)
+        if rem_in > 0.2:
+            p.append(f'<rect x="{ox + cur_in * S:.1f}" y="{ry:.1f}" width="{rem_in * S:.1f}" height="{bh:.1f}" fill="url(#sk_off)" stroke="#94a3b8" stroke-width="0.9"/>')
+        off_short = st["offcut_frac"]
+        p.append(f'<text x="{ox + bar_w_total + 5:.1f}" y="{ry + 14.2:.1f}" font-size="10.8" font-weight="800" fill="#475569">+{esc(off_short)}</text>')
+
     p.append('</svg>')
     return "".join(p)
