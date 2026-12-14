@@ -505,6 +505,9 @@
   const BOTTOM=['1','2','3','4','5','11','12','13','14'],TOP=['2','6','7','8','15','16','17','18','19','20'];
   function esPanelSvg(raw){
     const map=[
+      ['Front of Dining Subpanel from dining room: SOUTH left (80 A feeder high, 2A/4/5 lower), NORTH right (3 and 1 lower), top future conduits C, B and D plus HVAC, 8 Lights and 2B/6/7, existing bottom cables stay, and Conduit A (Phase 2) out its own bottom-north knockout.','Frente del subtablero desde el comedor: SUR izq. (alimentador 80 A arriba, 2A/4/5 abajo), NORTE der. (3 y 1 abajo), tubos futuros arriba C, B y D más HVAC, 8 Luces y 2B/6/7, cables de abajo se quedan y Tubo A (Fase 2) en su propia salida abajo-norte.'],
+      ['Back of Dining Subpanel seen from the kitchen: NORTH on the left (3 and 1 lower, Conduit A out its own bottom-left knockout), SOUTH on the right (80 A feeder high, 2A/4/5 lower), mirrored top future conduits D, B and C plus 2B/6/7, 8 Lights and HVAC, flanking doorframe studs and recessed blocking, existing bottom cables stay.','Espalda del subtablero vista desde la cocina: NORTE a la izq. (3 y 1 abajo, Tubo A en su propia salida abajo-izq.), SUR a la der. (alimentador 80 A arriba, 2A/4/5 abajo), tubos futuros arriba D, B y C más 2B/6/7, 8 Luces y HVAC, postes del marco, bloque hundido y cables de abajo se quedan.'],
+      ['Subpanel conduits from dining room: 80 A feeder enters high on the SOUTH (left) side; Conduits C (spare), B (future range) and D (spare) leave the top; Conduit A (Phase 2, rest of building) leaves its own bottom knockout at the NORTH (right) end and is routed by the electrician to Box A.','Tubos del subtablero desde el comedor: el alimentador 80 A entra arriba por el costado SUR (izq.); los tubos C (reserva), B (estufa futura) y D (reserva) salen por arriba; el Tubo A (Fase 2, resto del edificio) sale por su propia salida abajo en el extremo NORTE (der.) y el electricista lo lleva a Caja A.'],
       ['FRONT · from dining room','FRENTE · desde el comedor'],
       ['BACK · seen from kitchen','ESPALDA · visto desde la cocina'],
       ['(from the kitchen: north = left)','(desde la cocina: norte = izq.)'],
@@ -531,16 +534,26 @@
       ['80 A feeder','Alim. 80 A'],
       ['1″ EMT (south)','EMT 1″ (sur)'],
       ['High, south ext. wall','Alto, muro ext. sur'],
-      ['Conduit A (1″)','Tubo A (1″)'],
-      ['(Part 1C)','(Parte 1C)'],
+      ['B · 1-1/4″ EMT · future range','B · EMT 1-1/4″ · estufa futura'],
+      ['C · 1-1/4″ EMT · spare','C · EMT 1-1/4″ · reserva'],
+      ['D · 1″ EMT · spare','D · EMT 1″ · reserva'],
+      ['A · 1″ EMT · Phase 2 (rest of building) · bottom','A · EMT 1″ · Fase 2 (resto del edificio) · abajo'],
+      ['Own bottom-north KO (not shared with branch cables) · routed by electrician','Salida propia abajo-norte (separada de cables) · ruta por electricista'],
+      ['Own bottom-north KO · routed by electrician to Box A','Salida propia abajo-norte · electricista lleva a Caja A'],
+      ['Existing bottom cables stay','Cables de abajo se quedan'],
+      ['(own listed connectors)','(conectores listados)'],
+      ['A (own KO)','A (propia)'],
+      ['Routed by','Ruta definida'],
+      ['electrician','por electricista'],
+      ['to Box A','a Caja A'],
+      ['Box A','Caja A'],
+      ['Phase 2','Fase 2'],
       ['2A · Sink','2A · Tarja'],
       ['4 · Dishwasher','4 · Lavavajillas'],
       ['5 · Disposal','5 · Triturador'],
       ['3 · Fridge','3 · Refri'],
       ['1 · East counters','1 · Cubierta este'],
       ['8 · Lights','8 · Luces'],
-      ['Bottom KOs: existing branch cables stay','Abajo: cables existentes se quedan'],
-      ['(listed connectors · no longer reserved)','(conectores listados · sin reserva)'],
       ['Attic backer board · from dining room','Tabla en ático · desde el comedor'],
       ['Top plate','Solera sup.']
     ];
@@ -551,8 +564,8 @@
   function panelArt(){
     const sub=S.sub.panel||'1.1',en=S.lang==='en';
     const xform=raw=>(en?raw:esPanelSvg(raw));
-    if(sub==='1.3')return xform(G.atticRow()).replace('<svg ','<svg x="0" y="6" width="405" height="332" ');
-    if(sub==='1.2')return xform(G.panelRomexSvg()).replace('<svg ','<svg x="0" y="4" width="405" height="338" ');
+    if(sub==='1.3')return xform(G.atticRow()).replace('<svg ','<svg x="0" y="0" width="560" height="358" ');
+    if(sub==='1.2')return xform(G.panelRomexSvg()).replace('<svg ','<svg x="0" y="0" width="480" height="384" ');
     const P=PANEL;
     let s=R(P.x0,P.y0,P.w,P.hh,'#f2f4f3',PAPER.ink,' stroke-width="2.4"');
     for(let n=1;n<=20;n++){
@@ -857,9 +870,10 @@
   function partPanel(){
     const l=L(),p=PARTS[1],sub=S.sub.panel||'1.1';
     let s=head(1,Wd('g-go1-panel').intro);
-    const P=PANEL,W=P.x0*2+P.w,en=S.lang==='en';
+    const P=PANEL,en=S.lang==='en';
     const directory=sub==='1.1';
-    const H=sub==='1.3'?352:346;
+    const W=sub==='1.3'?560:sub==='1.2'?480:P.x0*2+P.w;
+    const H=sub==='1.3'?358:sub==='1.2'?384:346;
     if(!directory){
       s+='<figure class="u4h-svg-wrap ke-fig" data-wall="panel"><svg class="ke-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(wallTitle('panel'))+'"><g class="ke-art">'+panelArt()+'</g><g class="ke-handles"></g></svg><figcaption>'+esc(wallTitle('panel'))+'</figcaption></figure>';
       if(sub==='1.2'){

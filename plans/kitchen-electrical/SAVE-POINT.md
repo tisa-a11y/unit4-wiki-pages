@@ -1,5 +1,29 @@
 # Kitchen Electrical Plan — SAVE-POINT (`Rev R14.3`, 2026-12-14)
 
+## 2026-12-14 11:58 UTC · `Rev R14.3` follow-up: top future conduits B/C/D & bottom-north Conduit A
+
+- **Owner clarification applied (Tisa, 2026-12-14)**:
+  - **Conduit A (`1″ EMT`, Phase 2 — rest of building, circuits 11–14 later)**: moved off the upper north side to a **bottom knockout at the north end** of the subpanel, in its **own knockout** (not shared with existing bottom branch cables), routed by the electrician to `JB-CONDUIT-A` (`Box A` in Guided/Interactive). Removed every prior "upper north side / turns up outside D" reference across Builder, Guided, Interactive, and Spanish (`Part 0`, `1A/1B/1C/1D`, `Part 6`).
+  - **Future top conduits B, C, D**: added as dashed EMT exiting the **top** of the subpanel in both Part 1B drawings (`panelRomexSvg()` front and mirrored `panelBackSvg()` kitchen-side back, with north = left in back view) as well as Part 1C (`atticRow()`), Guided, Interactive, and Spanish — clear of `HVAC`, `8 · Lights`, and `2B · 6 · 7` with zero overlaps.
+  - **Purpose labels on every drawing**:
+    - EN: `A · 1″ EMT · Phase 2 (rest of building) · bottom`, `B · 1-1/4″ EMT · future range`, `C · 1-1/4″ EMT · spare`, `D · 1″ EMT · spare`
+    - ES: `A · EMT 1″ · Fase 2 (resto del edificio) · abajo`, `B · EMT 1-1/4″ · estufa futura`, `C · EMT 1-1/4″ · reserva`, `D · EMT 1″ · reserva`
+- **Verification**:
+  - `build_kitchen_electrical_pdfs.py --check-figures`: `0` overlaps, `0` struck borders, `0` outside labels on all 12 edited Part 1B/1C figures across EN & ES Builder and Guided; visual inspection of Playwright PNGs of `go1-split`, `go1-stage2` (EN & ES), `g-go1-split`, `g-go1-stage2` (EN & ES), and Interactive `1.2`/`1.3` (EN & ES).
+  - `tests/test_kitchen_electrical_interactive.py`: `14/14 PASS`; `UNIT4_PUBLISH=1 tests/test_kitchen_electrical_public_airlock.py`: `16/16 PASS`.
+
+| R14.3 Artifact (follow-up) | Pages | Bytes | SHA-256 (first 16) |
+|---|---:|---:|---|
+| `builder-en.pdf` | 25 | 1,801,786 | `8c90a847313c9dc1` |
+| `builder-es.pdf` | 26 | 1,836,648 | `8ec861cd97b8bc02` |
+| `diy-en.pdf` | 25 | 2,294,324 | `6ba070d49127d020` |
+| `diy-es.pdf` | 25 | 2,393,499 | `c9e2424e2c7beb9d` |
+| `packets/k-1-en.pdf` | 4 | 673,492 | `b3cac077807586e7` |
+| `packets/k-1-es.pdf` | 4 | 688,460 | `a531e537eba1d893` |
+| `packets/g-1-en.pdf` | 3 | 684,575 | `6dc6e3986f769785` |
+| `packets/g-1-es.pdf` | 3 | 699,228 | `323cbd021b9370ff` |
+| `index.html` | 1 | 62,972 | `f3d13a818089b7da` |
+
 ## 2026-12-14 11:11 UTC · `Rev R14.3` Subpanel redraw, kitchen-back view, and Mexican Spanish sync
 
 - **Settled owner decisions applied (2026-12-14, `continuity/CURRENT-DECISIONS.md`)**:

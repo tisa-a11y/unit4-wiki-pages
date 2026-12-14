@@ -214,14 +214,15 @@
       '<div class="endpage is-elec">'+progStrip(1)+'<p class="part-name">Guided Plan · Electrician Only</p><h1>Part 1: Subpanel (Electrician Only)</h1><p class="ask"><b>Crew skips Part 1:</b> all Subpanel breakers, knockouts, feeder, and conduits are for the electrician only. Crew leaves 36″ labeled coils at the Subpanel bay on Parts 2 to 5.</p></div>'+
       action(1,1,'Breaker protection','Sources: goes.js BREAKER_DIRECTORY.',[], [],'',directorySvg(),''))+
     sheet('g-go1-split',
-      action(1,2,'Cable exits — front (from dining room)','Sources: goes.js panelRomexSvg; Eaton BRP20L125G.',
+      action(1,2,'Cable exits & future conduits — front','Sources: goes.js panelRomexSvg; Eaton BRP20L125G.',
         ['<b>Lower right (NORTH):</b> #1 east counters and #3 fridge, each in a listed connector (from the kitchen: north = left).',
          '<b>Lower left (SOUTH):</b> 2A sink, #4 dishwasher, #5 disposal. <b>80 A feeder</b> (1″ EMT) enters high on the SOUTH side.',
-         '<b>Bottom knockouts:</b> existing branch cables stay, each in a listed connector. <b>Top north:</b> #8 lights and 2B, #6, #7. No rear entry.'],
+         '<b>Top:</b> future conduits <b>B</b> (1-1/4″ future range), <b>C</b> (1-1/4″ spare) and <b>D</b> (1″ spare), plus HVAC, #8 lights and 2B, #6, #7.',
+         '<b>Bottom:</b> existing branch cables stay (listed connectors); <b>Conduit A</b> (1″ Phase 2) leaves its own bottom-north knockout (routed by electrician to Box A). No rear entry.'],
         [withWhat('compact impact driver (or right-angle drill), ¾″ & 1″ stubby auger bits (¼″ hex), listed snap-on plastic connectors, 1/16″ nail plates, fire caulk.')],
         'Front view from dining room (SOUTH left, NORTH right).',romexSvg(),'')+
       action(1,3,'Back of subpanel — seen from kitchen','Sources: goes.js panelBackSvg; owner decisions 14 Dec 2026.',
-        ['<b>NORTH is on your LEFT</b> from the kitchen: #1 and #3 exit lower left; Conduit A exits upper left.',
+        ['<b>NORTH is on your LEFT</b> from the kitchen: #1 and #3 exit lower left; <b>Conduit A</b> leaves its own bottom-left knockout; top conduits <b>D, B, C</b> run mirrored.',
          '<b>SOUTH is on your RIGHT:</b> 80 A feeder (1″ EMT) enters high right from south exterior wall; 2A, #4, #5 exit lower right.',
          '<b>Doorframe studs (not structural):</b> cables on recessed blocking must sit <b>1 ¼″+ behind stud faces</b>; never on a stud face; plate holes closer than 1 ¼″.'],
         [],
@@ -229,11 +230,11 @@
     sheet('g-go1-stage2',
       action(1,4,'80 A feeder, empty conduits A–D & attic boxes','Sources: goes.js builderPanel Part 1C.',
         ['<b>80 A feeder:</b> 1″ EMT high through the south exterior wall into a SOUTH-side knockout (confirm clearance from 2A/4/5 &amp; HVAC, lug bending space, exterior seal).',
-         '<b>Conduit A:</b> 1″ EMT out upper NORTH side (right from dining; left from kitchen) to its own metal box.',
-         '<b>Conduits B, C, D:</b> out the top to separate metal boxes. Leave all four empty with pull strings until after inspection.'],
+         '<b>Conduit A (bottom, north end):</b> 1″ EMT for Phase 2 (rest of building, circuits 11–14 later). Leaves its own bottom knockout at the NORTH end (not shared with existing bottom cables), routed by the electrician to Box A.',
+         '<b>Conduits B, C, D (top):</b> straight up to separate metal boxes — <b>B</b> (1-1/4″ future range), <b>C</b> (1-1/4″ spare), <b>D</b> (1″ spare). Leave all four empty with pull strings until after inspection.'],
         [withWhat('1″ and 1¼″ EMT, fittings, exterior seal/flashing, backer, steel strap and pull strings. Metal boxes: A, D and LT are 4-11/16″ square × 2-1/8″ deep (A adds 1½″ extension); B and C are 6″ × 6″ × 4″.')],
         'Conduits &amp; feeder (electrician only).',conduits(),'')+
-      checkBar(1,5,'Spaces labeled (6: AFCI + GFCI outlet). Listed connectors on side, top and existing bottom cables. 80 A feeder south side. Recessed-blocking cables 1 ¼″+ behind stud faces. Conduits A–D mounted.'));
+      checkBar(1,5,'Spaces labeled (6: AFCI + GFCI outlet). Listed connectors on side, top and existing bottom cables. 80 A feeder south side. Top conduits B, C, D & bottom-north Conduit A mounted.'));
   }
 
   /* =============================== Part 2: Fridge Wall =============================== */
