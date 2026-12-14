@@ -178,7 +178,6 @@
       '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">' +
       '<a class="u4h-btn" href="./builder-en.pdf" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;">Builder Plan PDF</a>' +
       '<a class="u4h-btn" href="./guided-en.pdf" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;">Guided Plan PDF</a>' +
-      '<button type="button" id="u4hRefreshBtn" class="u4h-pill" data-u4-refresh="1" title="?live_refresh=1" style="min-height:44px;">↻ Refresh</button>' +
       "</div></div>" + card(ps[idx], idx);
     if (window.U4ZoomPan && typeof window.U4ZoomPan.attach === "function") { try { window.U4ZoomPan.attach(); } catch (_) {} }
     if (window.U4PlanNav && typeof window.U4PlanNav.reportPlanContext === "function") {
