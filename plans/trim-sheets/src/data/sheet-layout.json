@@ -3,36 +3,35 @@
   "LR-00": [
    {
     "sid": "LR-00",
-    "title": "Cover: status, locked decisions, open items",
+    "title": "Cover: locked rules & field checks",
     "blocks": [
      0,
      1,
-     2,
-     3
+     2
     ]
    },
    {
     "sid": "LR-00a",
-    "title": "How to read these sheets; sheet list",
+    "title": "How to read this plan; sheet list",
     "blocks": [
+     3,
      4,
      5,
-     6,
-     7
+     6
     ]
    },
    {
     "sid": "LR-00b",
-    "title": "Key plan",
+    "title": "Living Room key plan",
     "blocks": [
-     8
+     7
     ]
    }
   ],
   "LR-01": [
    {
     "sid": "LR-01",
-    "title": "Heights and the typical frame",
+    "title": "Vertical heights & frame corners",
     "blocks": [
      0,
      1,
@@ -41,7 +40,7 @@
    },
    {
     "sid": "LR-01a",
-    "title": "Typical frame corner and tape-fit order",
+    "title": "Frame corner & tape-fit order",
     "blocks": [
      3
     ]
@@ -50,7 +49,7 @@
   "LR-02": [
    {
     "sid": "LR-02",
-    "title": "Living north (LN): 27/54/27 vs. 3 equal frames (OPEN)",
+    "title": "Living north (LN): 1:2:1 vs 3 bays",
     "blocks": [
      0,
      1,
@@ -64,27 +63,25 @@
   "LR-03": [
    {
     "sid": "LR-03",
-    "title": "Living south (LS): fireplace wall (170 in. taped)",
+    "title": "Living south (LS): 170\" fireplace",
     "blocks": []
    },
    {
     "sid": "LR-03a",
-    "title": "Living south (LS): exceptions and overmantel detail",
+    "title": "Living south (LS): overmantel detail",
     "blocks": [
      0,
      1,
      2,
      3,
-     4,
-     5,
-     6
+     4
     ]
    },
    {
     "sid": "LR-03b",
-    "title": "Living south (LS): overmantel detail",
+    "title": "Living south (LS): 170\" fireplace, continued",
     "blocks": [
-     7
+     5
     ]
    }
   ],
@@ -96,49 +93,41 @@
      0,
      1,
      2,
-     3,
-     4
+     3
     ]
    },
    {
     "sid": "LR-04a",
-    "title": "Living west (LW): pocket pier detail",
+    "title": "Living west (LW): pocket-pier detail",
     "blocks": [
-     5
+     4
     ]
    }
   ],
   "LR-05": [
    {
     "sid": "LR-05",
-    "title": "Outlets: horizontal plate rule & rough-in",
+    "title": "Living Room receptacles (Circuit 11)",
     "blocks": [
      0,
-     1
+     1,
+     2,
+     3
     ]
    },
    {
     "sid": "LR-05a",
-    "title": "Outlets: lath-and-plaster rough-in access",
+    "title": "Living Room receptacle locations",
     "blocks": [
-     2
-    ]
-   },
-   {
-    "sid": "LR-05b",
-    "title": "Outlets: Living Room cards (L-N1, L-S1, L-S2)",
-    "blocks": [
-     3,
      4,
-     5,
-     6
+     5
     ]
    }
   ],
   "LR-06": [
    {
     "sid": "LR-06",
-    "title": "Living Room frame schedule",
+    "title": "Schedule & Living + Dining takeoff",
     "blocks": [
      0,
      1,
@@ -148,12 +137,14 @@
    },
    {
     "sid": "LR-06a",
-    "title": "Wall widths, stock shortlist and Living Room method",
+    "title": "Stock, fastening & order of work",
     "blocks": [
      4,
      5,
      6,
-     7
+     7,
+     8,
+     9
     ]
    }
   ]
@@ -162,36 +153,35 @@
   "DR-00": [
    {
     "sid": "DR-00",
-    "title": "Cover: status, locked decisions, open items",
+    "title": "Cover: locked rules & field checks",
     "blocks": [
      0,
      1,
-     2,
-     3
+     2
     ]
    },
    {
     "sid": "DR-00a",
-    "title": "How to read these sheets; sheet list",
+    "title": "How to read this plan; sheet list",
     "blocks": [
+     3,
      4,
      5,
-     6,
-     7
+     6
     ]
    },
    {
     "sid": "DR-00b",
-    "title": "Key plan",
+    "title": "Dining Room key plan",
     "blocks": [
-     8
+     7
     ]
    }
   ],
   "DR-01": [
    {
     "sid": "DR-01",
-    "title": "Heights and the typical frame",
+    "title": "Vertical heights & frame corners",
     "blocks": [
      0,
      1,
@@ -200,7 +190,7 @@
    },
    {
     "sid": "DR-01a",
-    "title": "Typical frame corner and tape-fit order",
+    "title": "Frame corner & tape-fit order",
     "blocks": [
      3
     ]
@@ -209,14 +199,13 @@
   "DR-02": [
    {
     "sid": "DR-02",
-    "title": "Dining north (DN): 2 bays vs. 3 frames (OPEN), O-1",
+    "title": "Dining north (DN): 2 vs 3 bays, O-1",
     "blocks": [
      0,
      1,
      2,
      3,
-     4,
-     5
+     4
     ]
    }
   ],
@@ -228,40 +217,35 @@
      0,
      1,
      2,
-     3,
-     4
+     3
     ]
    },
    {
     "sid": "DR-03a",
-    "title": "Dining east (DE): pocket pier detail",
+    "title": "Dining east (DE): pocket-pier detail",
     "blocks": [
-     5
+     4
     ]
    }
   ],
   "DR-04": [
    {
     "sid": "DR-04",
-    "title": "Dining south (DS): 3-bay built-in buffet (taped)",
+    "title": "Dining south (DS): 145-11/16\" buffet",
     "blocks": [
      0,
      1,
-     2
+     2,
+     3
     ]
    },
    {
     "sid": "DR-04a",
-    "title": "Dining south (DS): taped sizes and sizing rule",
+    "title": "Dining south (DS): taped dimensions",
     "blocks": [
-     3,
      4,
      5,
-     6,
-     7,
-     8,
-     9,
-     10
+     6
     ]
    }
   ],
@@ -273,12 +257,52 @@
      0,
      1,
      2,
-     3
+     3,
+     4
     ]
    },
    {
     "sid": "DR-05a",
-    "title": "Dining west (DW): notes and Subpanel detail",
+    "title": "Dining west (DW): Subpanel detail",
+    "blocks": [
+     5
+    ]
+   }
+  ],
+  "DR-06": [
+   {
+    "sid": "DR-06",
+    "title": "Dining Room receptacles (Circuit 12)",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "DR-06a",
+    "title": "Dining Room receptacle locations",
+    "blocks": [
+     4,
+     5
+    ]
+   }
+  ],
+  "DR-07": [
+   {
+    "sid": "DR-07",
+    "title": "Schedule & Living + Dining takeoff",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "DR-07a",
+    "title": "Stock, fastening & order of work",
     "blocks": [
      4,
      5,
@@ -288,97 +312,13 @@
      9
     ]
    }
-  ],
-  "DR-06": [
-   {
-    "sid": "DR-06",
-    "title": "Outlets: horizontal plate rule & rough-in",
-    "blocks": [
-     0,
-     1
-    ]
-   },
-   {
-    "sid": "DR-06a",
-    "title": "Outlets: lath-and-plaster rough-in access",
-    "blocks": [
-     2
-    ]
-   },
-   {
-    "sid": "DR-06b",
-    "title": "Outlets: Dining Room cards (O-1, O-2, O-3)",
-    "blocks": [
-     3,
-     4,
-     5,
-     6
-    ]
-   }
-  ],
-  "DR-07": [
-   {
-    "sid": "DR-07",
-    "title": "Dining Room frame schedule",
-    "blocks": [
-     0,
-     1
-    ]
-   },
-   {
-    "sid": "DR-07a",
-    "title": "Wall widths, stock shortlist and Dining Room method",
-    "blocks": [
-     2,
-     3,
-     4,
-     5,
-     6
-    ]
-   },
-   {
-    "sid": "DR-07b",
-    "title": "Dining Room method, holds and lead-safe work",
-    "blocks": [
-     7
-    ]
-   }
   ]
  },
  "br": {
   "BR-00": [
    {
     "sid": "BR-00",
-    "title": "Cover: status, locked decisions, open items",
-    "blocks": [
-     0,
-     1,
-     2,
-     3
-    ]
-   },
-   {
-    "sid": "BR-00a",
-    "title": "How to read these sheets; sheet list",
-    "blocks": [
-     4,
-     5,
-     6,
-     7
-    ]
-   },
-   {
-    "sid": "BR-00b",
-    "title": "Key plan",
-    "blocks": [
-     8
-    ]
-   }
-  ],
-  "BR-01": [
-   {
-    "sid": "BR-01",
-    "title": "Heights and details",
+    "title": "Cover: locked rules & field checks",
     "blocks": [
      0,
      1,
@@ -386,25 +326,52 @@
     ]
    },
    {
-    "sid": "BR-01a",
-    "title": "Rail ends and rail lengths",
+    "sid": "BR-00a",
+    "title": "How to read this plan; sheet list",
     "blocks": [
      3,
-     4
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "sid": "BR-00b",
+    "title": "Bedroom key plan",
+    "blocks": [
+     7
+    ]
+   }
+  ],
+  "BR-01": [
+   {
+    "sid": "BR-01",
+    "title": "Heights, rail ends & frame corners",
+    "blocks": [
+     0,
+     1
+    ]
+   },
+   {
+    "sid": "BR-01a",
+    "title": "Chair rail ends & stock lengths",
+    "blocks": [
+     2,
+     3
     ]
    },
    {
     "sid": "BR-01b",
-    "title": "Typical frame corner and tape-fit order",
+    "title": "Frame corner & tape-fit order",
     "blocks": [
-     5
+     4
     ]
    }
   ],
   "BR-02": [
    {
     "sid": "BR-02",
-    "title": "Wall A: north, headboard wall (B1, B2 bedside)",
+    "title": "Wall A: north headboard wall",
     "blocks": [
      0,
      1,
@@ -419,7 +386,20 @@
   "BR-03": [
    {
     "sid": "BR-03",
-    "title": "Wall C: south, shared with Living (B3 opposite bed)",
+    "title": "Wall C: south wall opposite bed",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "BR-04": [
+   {
+    "sid": "BR-04",
+    "title": "Bedroom receptacles (Circuit 11)",
     "blocks": [
      0,
      1,
@@ -430,36 +410,24 @@
     ]
    }
   ],
-  "BR-04": [
+  "BR-05": [
    {
-    "sid": "BR-04",
-    "title": "Outlets: horizontal plate rule & rough-in",
+    "sid": "BR-05",
+    "title": "Bedroom schedule & stick takeoff",
     "blocks": [
      0,
-     1
+     1,
+     2,
+     3
     ]
    },
    {
-    "sid": "BR-04a",
-    "title": "Outlets: lath-and-plaster rough-in access",
+    "sid": "BR-05a",
+    "title": "Bedroom stock & order of work",
     "blocks": [
-     2
-    ]
-   },
-   {
-    "sid": "BR-04b",
-    "title": "Outlets: Bedroom cards (B1, B2, B3)",
-    "blocks": [
-     3,
      4,
      5,
-     6
-    ]
-   },
-   {
-    "sid": "BR-04c",
-    "title": "Frame schedule",
-    "blocks": [
+     6,
      7,
      8,
      9
@@ -471,36 +439,35 @@
   "H-00": [
    {
     "sid": "H-00",
-    "title": "Cover: status, locked decisions, open items",
+    "title": "Cover: locked rules & field checks",
     "blocks": [
      0,
      1,
-     2,
-     3
+     2
     ]
    },
    {
     "sid": "H-00a",
-    "title": "How to read these sheets; sheet list",
+    "title": "How to read this plan; sheet list",
     "blocks": [
+     3,
      4,
      5,
-     6,
-     7
+     6
     ]
    },
    {
     "sid": "H-00b",
-    "title": "Key plan",
+    "title": "Hallway key plan",
     "blocks": [
-     8
+     7
     ]
    }
   ],
   "H-01": [
    {
     "sid": "H-01",
-    "title": "Face E: entry face (≈32-9/16 × 21 in. provisional)",
+    "title": "Face E: entry face (32-9/16\" × 21\" panel)",
     "blocks": [
      0,
      1,
@@ -511,16 +478,17 @@
    },
    {
     "sid": "H-01a",
-    "title": "Face E: rail ends and corners",
+    "title": "Hallway rail ends & frame corner",
     "blocks": [
-     5
+     5,
+     6
     ]
    }
   ],
   "H-02": [
    {
     "sid": "H-02",
-    "title": "Face L: doorway wall (L-P2 / L-P3 / both OPEN) & H1",
+    "title": "Face L: north doorway wall (middle panel)",
     "blocks": [
      0,
      1,
@@ -528,22 +496,12 @@
      3,
      4
     ]
-   },
-   {
-    "sid": "H-02a",
-    "title": "Face L: three OPEN pier choices compared",
-    "blocks": [
-     5,
-     6,
-     7,
-     8
-    ]
    }
   ],
   "H-03": [
    {
     "sid": "H-03",
-    "title": "Face R: long south wall (zero outlets; wire box HOLD)",
+    "title": "Face R: south wall (3 panels & H1)",
     "blocks": [
      0,
      1,
@@ -557,7 +515,7 @@
   "H-04": [
    {
     "sid": "H-04",
-    "title": "Decided 38-1/2–41 in. gallery rail & room bands",
+    "title": "Hallway band alignment & takeoff",
     "blocks": [
      0,
      1
@@ -565,11 +523,22 @@
    },
    {
     "sid": "H-04a",
-    "title": "Hallway provisional moulding takeoff",
+    "title": "Hallway stock & fastening",
     "blocks": [
      2,
-     3,
-     4
+     3
+    ]
+   },
+   {
+    "sid": "H-04b",
+    "title": "Hallway stock, fastening & order",
+    "blocks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
     ]
    }
   ]

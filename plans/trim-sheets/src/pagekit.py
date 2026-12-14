@@ -1,12 +1,4 @@
-"""Shared page shell for the Unit 4 trim-plan update pages (static, self-contained HTML).
-
-The style tokens and base rules are carried over from the existing
-living-dining/Unit4-Living-Dining-Trim-Plan_R1_EN.html so the update stays in
-the same HTML/SVG chain rather than a new framework.
-
-Each room is its own plan (owner direction, Dec 4: separate Bedroom, Living/Dining and
-Hallway trim plans). Pages share only this shell and a small navigation strip.
-"""
+"""Shared page shell for the Unit 4 trim Builder Plan pages (static, self-contained HTML)."""
 import re
 
 from trimdraw import Svg, C, FONT, esc
@@ -63,7 +55,6 @@ figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.4;max-
 .stack>*+*{margin-top:12px}
 table{width:100%;border-collapse:collapse;margin:10px 0 14px}
 .table-scroll{overflow-x:auto}
-@media (max-width:760px){table.access thead{display:none}table.access,table.access tbody,table.access tr,table.access td{display:block;width:auto}table.access tr{border:1px solid var(--border);border-radius:8px;margin:0 0 12px;padding:8px 12px;background:var(--bg)}table.access td{border:0;padding:3px 0}table.access td::before{content:attr(data-label) ": ";font-weight:700;color:var(--muted)}table.access td:first-child{font-size:17px}table.access td:first-child::before{content:"Outlet "}table.widths td:first-child::before{content:"Wall "}}
 th,td{text-align:left;padding:6px 8px;font-size:13.5px;line-height:1.35;vertical-align:top;overflow-wrap:break-word}
 th.num,td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 th{background:var(--primary);color:#fff;font-weight:700}
@@ -80,34 +71,14 @@ tr{break-inside:avoid;page-break-inside:avoid}
 .ev.prop{color:var(--open);border-color:var(--open);border-style:dashed;background:var(--open-soft)}
 .ev.unk{color:var(--muted);border-color:var(--muted);border-style:dotted;background:var(--surface)}
 .ev.hold{color:var(--crimson);border-color:var(--crimson);background:var(--crimson-soft)}
-.cuu{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:10px 0}
-@media (min-width:900px){.cuu{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.cuu>div{border:1px solid var(--border);border-radius:6px;padding:10px 12px;background:#fff;min-width:0}
-.cuu h3{margin:0 0 6px;font-size:14.5px}
-.cuu ul{margin:0;padding-inline-start:18px}
-.cuu li{font-size:13.5px}
-.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0}
-@media (min-width:820px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.card{border:1px solid var(--border);border-radius:6px;padding:12px 14px;background:#fff;min-width:0}
-.card h3{margin:0 0 4px;font-size:16px}
-.card p{font-size:13.5px;margin:0 0 6px}
-.card .go{font-weight:700}
-.hero-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:10px 0 12px}
-@media (min-width:760px){.hero-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.hero-pair figure{margin:0}
-.hero-pair img{width:100%;height:210px;object-fit:cover;border:1px solid var(--border);border-radius:4px;background:var(--surface)}
-.small{font-size:13px;color:var(--muted)}
 .foot{font-size:12.5px;color:var(--muted);border-top:1px solid var(--border);margin-top:28px;padding-top:8px}
-@media (max-width:640px){main.document-flow{padding:14px 12px 40px}h1{font-size:22px}h2{font-size:17px}}
 @media print{.nav,.pan-hint{display:none!important}.svg-scroll{overflow:visible}main.document-flow{max-width:none;padding:0}
  .svg-frame svg{min-width:0!important}}
 '''
 
-EV_WORDS = {'rec': 'REC', 'lock': 'LOCKED', 'model': 'MODEL', 'obs': 'OBS', 'inf': 'INF', 'prop': 'PROPOSED',
-            'unk': 'UNKNOWN', 'hold': 'HOLD'}
+EV_WORDS = {'rec': 'Spec', 'lock': 'LOCKED', 'model': 'Scan', 'obs': 'Photo', 'inf': 'Calc', 'prop': 'OPEN',
+            'unk': 'Field', 'hold': 'HOLD'}
 
-# Figures registered while a page is being built; written beside the page as
-# stand-alone .svg files so a drawing can be opened on its own and zoomed.
 FIGURES = []
 
 
@@ -121,21 +92,18 @@ def fig(svg, caption, fid=None, scroll=True):
     hint = ''
     if fid:
         FIGURES.append((fid, svg))
-        hint = (f'<div class="pan-hint"><span class="swipe">↔ Swipe the drawing sideways to see all of it. </span>'
+        hint = (f'<div class="pan-hint"><span class="swipe">Swipe the drawing sideways to see all of it. </span>'
                 f'<a href="figures/{fid}.svg">Open this drawing on its own</a> to zoom.</div>')
-    # the hint sits above the drawing so a phone reader sees it before the cropped view
     return f'<figure class="svg-frame"{idattr}>{hint}{inner}<figcaption>{caption}</figcaption></figure>'
 
 
 def standalone_svg(svg):
-    """The same drawing as a stand-alone file: it fits the window and can be pinch-zoomed."""
     out = re.sub(r' style="[^"]*"', f' style="font-family:{FONT};background:#fcfdfd;max-width:100%;height:auto"', svg,
                  count=1)
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + out + '\n'
 
 
 def write_page(dst, html_text):
-    """Write the page and the stand-alone copies of its registered figures."""
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(html_text)
     fdir = dst.parent / 'figures'
@@ -149,9 +117,10 @@ def write_page(dst, html_text):
 
 
 def nav(here):
-    items = [('index', 'Trim plans: start', '../index.html'), ('bedroom', 'Bedroom plan', '../bedroom/Unit4-Bedroom-Trim-Plan_R3_EN.html'),
-             ('living-dining', 'Living &amp; Dining plan', '../living-dining/Unit4-Living-Dining-Trim-Plan_R2_EN.html'),
-             ('hallway', 'Hallway study', '../hallway/Unit4_Hallway_Three-Wall_Design-Review_R4_EN.html')]
+    items = [('index', 'Trim plans: start', '../index.html'),
+             ('bedroom', 'Bedroom plan', '../bedroom/Unit4-Bedroom-Trim-Plan_R4_EN.html'),
+             ('living-dining', 'Living &amp; Dining plan', '../living-dining/Unit4-Living-Dining-Trim-Plan_R3_EN.html'),
+             ('hallway', 'Hallway plan', '../hallway/Unit4-Hallway-Trim-Plan_R5_EN.html')]
     out = []
     for key, label, href in items:
         if here == 'index':
@@ -164,33 +133,30 @@ def nav(here):
 
 
 def legend(fid, study=False, schematic=False, new=True, outlets=None, history=False, open_label=False):
-    """Line-meaning legend that survives monochrome printing."""
-    items = [('ret', 'RETAINED: existing trim, stays')]
+    """Line-meaning and tag legend defined cleanly for the site reader."""
+    items = [('ret', 'Retained: existing trim stays')]
     if new:
-        items.append(('new', 'NEW: locked design'))
+        items.append(('new', 'New: locked trim line'))
     if schematic:
-        items.append(('sch', 'NEW, width not taped yet'))
+        items.append(('sch', 'New: tape wall width first'))
     if study:
-        items.append(('study', 'OPEN: recommended, not yet accepted' if open_label else 'STUDY: proposed, not selected'))
-    items += [('hold', 'HOLD or no-screw zone'), ('ctx', 'CONTEXT: furniture, not trim')]
-    if history:
-        items.append(('hist', 'HISTORY: earlier edition, reference only'))
+        items.append(('study', 'OPEN: recommended layout option'))
+    items += [('hold', 'HOLD or no-fastener zone'), ('ctx', 'Context: furniture outline')]
     col_w = 250
     cols = 2
     rows = (len(items) + cols - 1) // cols
-    ev_items = (('rec', 'REC', 'recorded in the project'), ('obs', 'OBS', 'seen in photo/drawing: verify'),
-                ('inf', 'INF', 'worked out, not recorded'), ('prop', 'PROP', 'proposed, not accepted'),
-                ('model', 'SCAN', 'from scan model, not taped'), ('prop', 'STUDY', 'proportion/design study'),
-                ('unk', 'UNK', 'unknown: verify on site'))
+    ev_items = (('lock', 'LOCKED', 'owner decision'), ('lock', 'DECIDED', 'decided room band'),
+                ('rec', 'Spec', 'in room or electrical spec'), ('obs', 'Photo', 'seen in photo, verify'),
+                ('model', 'Scan', 'from floor scan, tape first'), ('prop', 'OPEN', 'open choice or field check'),
+                ('hold', 'HOLD', 'hold until prerequisite clears'), ('unk', 'Field', 'write in from tape'))
     ev_rows = (len(ev_items) + cols - 1) // cols
-    out_items = [('plate', 'new opening, on room circuit: horizontal in 4" gap'),
-                 ('exist', 'existing opening (seen in photo, verify): horizontal'),
-                 ('r1', 'new opening in 9-1/2" baseboard (Bath #13, before base set)'),
-                 ('patch', 'unused existing hole ("patch over") or local patch')]
+    out_items = [('plate', 'new outlet: horizontal in 4" gap'),
+                 ('exist', 'existing outlet spot: horizontal, verify'),
+                 ('patch', 'unused old hole: patch flush before trim')]
     out_items = [it for it in out_items if outlets and it[0] in outlets]
     w = 24 + col_w * cols
     h = 16 + rows * 26 + 24 + ev_rows * 24 + 6 + (26 + len(out_items) * 22 if out_items else 0)
-    g = Svg(w, h, fid, 'Legend: what each line style, outlet symbol and evidence tag means')
+    g = Svg(w, h, fid, 'Legend: line styles, outlet symbols and status tags')
     for i, (k, label) in enumerate(items):
         x = 12 + (i % cols) * col_w
         y = 10 + (i // cols) * 26
@@ -206,36 +172,27 @@ def legend(fid, study=False, schematic=False, new=True, outlets=None, history=Fa
             g.rect(x, y, 34, 14, fill=f'url(#{fid}-hold)', stroke=C['crimson'], sw=1, dash='4 2')
         elif k == 'ctx':
             g.rect(x, y, 34, 14, fill='none', stroke=C['ctx'], sw=1.1, dash='2 3')
-        elif k == 'hist':
-            g.rect(x, y, 34, 14, fill='none', stroke=C['muted'], sw=1.1, dash='4 3')
         g.text(x + 42, y + 11.5, label, size=11.5)
     y0 = 16 + rows * 26 + 8
-    g.text(12, y0 + 1, 'Evidence tags', size=11.5, weight=700)
+    g.text(12, y0 + 1, 'Status and measurement tags', size=11.5, weight=700)
     for i, (kind, word, expl) in enumerate(ev_items):
         x = 12 + (i % cols) * col_w
         y = y0 + 22 + (i // cols) * 24
         g.tag(x, y, word, kind=kind, size=10)
-        g.text(x + 54, y, expl, size=11)
+        g.text(x + 68, y, expl, size=11)
     if out_items:
         y1 = y0 + 22 + ev_rows * 24 + 4
-        g.text(12, y1, 'Outlets and access', size=11.5, weight=700)
+        g.text(12, y1, 'Outlet and patch symbols', size=11.5, weight=700)
         for i, (k, label) in enumerate(out_items):
             y = y1 + 10 + i * 22
             if k == 'plate':
                 g.rect(16, y + 2, 24, 12, fill='#ffffff', stroke=C['fg'], sw=1.2, rx=1.5)
                 g.circle(24.5, y + 8, 1.2, fill=C['fg'])
                 g.circle(31.5, y + 8, 1.2, fill=C['fg'])
-            elif k == 'rec18':
-                g.rect(23, y, 12, 16, fill='none', stroke=C['crimson'], sw=1.1, dash='2.5 2')
             elif k == 'exist':
                 g.rect(14, y + 2, 24, 12, fill='#ffffff', stroke=C['muted'], sw=1.15, dash='3 2', rx=1.5)
                 g.circle(22.5, y + 8, 1.1, fill=C['muted'])
                 g.circle(29.5, y + 8, 1.1, fill=C['muted'])
-                g.text(41, y + 12, '?', size=10.5, weight=700, fill=C['muted'])
-            elif k == 'r1':
-                g.rect(14, y + 2, 24, 12, fill='#ffffff', stroke=C['muted'], sw=1, dash='1.5 2.5', rx=1.5)
-                g.circle(22.5, y + 8, 1.0, fill=C['muted'])
-                g.circle(29.5, y + 8, 1.0, fill=C['muted'])
                 g.text(41, y + 12, '?', size=10.5, weight=700, fill=C['muted'])
             elif k == 'patch':
                 g.rect(16, y + 1, 24, 14, fill=C['opensoft'], stroke=C['open'], sw=1.3, dash='4 3')

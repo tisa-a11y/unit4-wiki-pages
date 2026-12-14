@@ -2,14 +2,6 @@
 """Checks on the built sheet sets (the static sheets HTML and its PDF). Prints findings; exit 1 if any check fails.
 
     python3 -B src/tools/check_sheet_sets.py [--json out.json]
-
-Needs Google Chrome only. The PDF page count and page size are read from the PDF file itself, in plain Python.
-Checked in Chrome, sheet by sheet:
-  fit        every block, drawing and title block lies inside its sheet; nothing is clipped; no title-block line is cut short
-  lettering  every HTML text and every drawing label prints at 8 pt (10.66 CSS px) or more
-  overlap    no two labels inside one drawing overlap each other, and none runs off its drawing
-  content    no picture, link or script; no price, no retired wording, no crew name
-  pdf        one PDF page per sheet, each page 11 x 8.5 in.
 """
 import html as htmllib
 import json
@@ -23,15 +15,16 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / 'trim-update' if (ROOT / 'trim-update').is_dir() else ROOT
-SETS = [('living-room', 'Unit4-Living-Room-Trim-Plan-Sheets_R2_EN'),
-        ('dining-room', 'Unit4-Dining-Room-Trim-Plan-Sheets_R2_EN'),
-        ('bedroom', 'Unit4-Bedroom-Trim-Plan-Sheets_R3_EN'),
-        ('hallway', 'Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN')]
+SETS = [('living-room', 'Unit4-Living-Room-Trim-Plan-Sheets_R3_EN'),
+        ('dining-room', 'Unit4-Dining-Room-Trim-Plan-Sheets_R3_EN'),
+        ('bedroom', 'Unit4-Bedroom-Trim-Plan-Sheets_R4_EN'),
+        ('hallway', 'Unit4-Hallway-Trim-Plan-Sheets_R5_EN')]
 BANNED = [r'\$\s?\d', r'\bhutch', r'French window', r'empty conduit', r'\bENT\b', r'endorsed', r'\bJohn\b', r'\bErvin\b', r'\bTisa\b', r'Tisa’s', r"Tisa's", r'Todoist',
           r'\bD0[1-4]\b', r'\bL0[1-4]\b', r'wire-free', r'no wire before', r'new feed', r'reused circuit', r'magicplan\.app', r'drive\.google',
           r'\bRUL-[A-Za-z0-9_-]*', r'\bIMG_\d+', r'\b[\w-]+\.(?:json|py|md|html|pdf)\b', r'\b\d+\.\d+\b', r'\bHX-[A-Z0-9]+\b',
           r'57 pages', r'Letter landscape', r'OWNER DEC\b', r'SITE FIT', r'SW\?', r'\bTBD\b', r'R2 model', r'SPEC F1', r'sym\.-?net', r'\bOPEN W\b',
-          r'179-3/4', r'179\.75', r'bite-?size', r'DIY\s+(?:guide|teaching)', r'true scale', r'\b1:1\b', r'Magicplan', r'Earlier study']
+          r'179-3/4', r'179\.75', r'bite-?size', r'DIY\s+(?:guide|teaching)', r'true scale', r'\b1:1\b', r'Magicplan', r'Earlier study',
+          r'\badhesive\b', r'\bglued\b', r'\bglue\b', r'WM164', r'circuit\s*#?10\b', r'circuit\s*#?17\b', r'Bath\s*#?13\b']
 SRC_BANNED = [r'\bTisa\b', r'TISA_', r'179-3/4', r'179\.75']
 
 JS = r'''
@@ -58,7 +51,6 @@ JS = r'''
     for (const sel of ['.tb-title', '.tb-hold', '.tb-sid'])
       { const e = tb.querySelector(sel); if (e && e.scrollWidth > e.clientWidth + 1) f.push('fit: title block text cut short: ' + sel + ' "' + e.textContent.slice(0, 60) + '"'); }
     for (const cell of tb.children) if (cell.scrollHeight > cell.clientHeight + 1) f.push('fit: title block cell too tall: ' + cell.className);
-    // lettering, HTML
     let minHtml = 99;
     const walker = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
@@ -67,7 +59,6 @@ JS = r'''
       const fs = parseFloat(getComputedStyle(pe).fontSize); minHtml = Math.min(minHtml, fs);
       if (fs < 10.66) f.push('lettering: HTML text ' + fs.toFixed(2) + 'px: "' + n.textContent.trim().slice(0, 40) + '"');
     }
-    // lettering and overlap, drawings
     let minSvg = 99, nText = 0;
     sheet.querySelectorAll('svg').forEach(svg => {
       const vb = svg.viewBox.baseVal, r = R(svg); if (!vb || !vb.width) return;
@@ -84,9 +75,8 @@ JS = r'''
       for (let x = 0; x < texts.length; x++) for (let y = x + 1; y < texts.length; y++) {
         const a = texts[x], b = texts[y];
         if (!a.s.trim() || !b.s.trim()) continue;
-        if (a.s === b.s && Math.abs(a.r.left - b.r.left) < 0.6 && Math.abs(a.r.top - b.r.top) < 0.6) continue;   // a halo copy
+        if (a.s === b.s && Math.abs(a.r.left - b.r.left) < 0.6 && Math.abs(a.r.top - b.r.top) < 0.6) continue;
         const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
-        // glyph boxes carry about 2.5 px of empty leading above and below: ignore that band
         if (w > 2.5 && h > 5.5) f.push('overlap: labels overlap in ' + svg.id + ': "' + a.s.slice(0, 34) + '" / "' + b.s.slice(0, 34) + '" (' + w.toFixed(0) + '×' + h.toFixed(0) + ')');
       }
       const inners = Array.from(svg.querySelectorAll('rect[data-frame-inner]')).map(el => ({id: el.getAttribute('data-frame-inner'), r: R(el)}));
@@ -115,15 +105,50 @@ CHROME = (os.environ.get('CHROME') or next((c for c in ['/Applications/Google Ch
 
 
 def pdf_pages(path):
-    """Page count and the size of each page in points, read from the PDF bytes (Chrome writes these uncompressed)."""
+    """Page count and the size of each page in points."""
     data = path.read_bytes()
     pages = len(re.findall(rb'/Type\s*/Page(?![A-Za-z])', data))
     sizes = sorted({(m.group(1).decode(), m.group(2).decode()) for m in re.finditer(rb'/MediaBox\s*\[\s*0\s+0\s+([\d.]+)\s+([\d.]+)\s*\]', data)})
     return pages, sizes
 
 
+def _selenium_eval(html_path):
+    """Fast headless Chrome DOM evaluation via Selenium WebDriver when available (never hangs in offline Linux containers)."""
+    from selenium import webdriver
+    from selenium.webdriver.chrome import options as chrome_options
+    from selenium.webdriver.chrome import service as chrome_service
+
+    with tempfile.TemporaryDirectory(prefix='trim_chk_') as td:
+        xdg_cfg = os.path.join(td, '.config')
+        xdg_cache = os.path.join(td, '.cache')
+        os.makedirs(os.path.join(xdg_cfg, 'chromium', 'Crash Reports'), exist_ok=True)
+        os.makedirs(xdg_cache, exist_ok=True)
+        env = {**os.environ, 'HOME': td, 'XDG_CONFIG_HOME': xdg_cfg, 'XDG_CACHE_HOME': xdg_cache, 'CHROME_CONFIG_HOME': xdg_cfg}
+        opts = chrome_options.Options()
+        for flag in ('--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu',
+                     '--disable-software-rasterizer', '--disable-extensions', '--no-first-run',
+                     '--no-default-browser-check', '--disable-crash-reporter', '--allow-file-access-from-files',
+                     '--window-size=1200,900', f'--user-data-dir={td}', f'--crash-dumps-dir={td}'):
+            opts.add_argument(flag)
+        drv = webdriver.Chrome(options=opts, service=chrome_service.Service(env=env))
+        try:
+            drv.get(html_path.resolve().as_uri())
+            drv.execute_async_script('const cb = arguments[arguments.length - 1]; document.fonts.ready.then(() => cb(true));')
+            return drv.execute_script(f'return ({JS})();')
+        finally:
+            try:
+                drv.quit()
+            except Exception:
+                pass
+
+
 def in_chrome(html_path):
-    """Run the checks inside headless Chrome on a copy of the page; the page itself stays script-free."""
+    """Run the checks inside headless Chrome; prefers WebDriver if installed, else CLI --dump-dom."""
+    try:
+        import selenium  # noqa: F401
+        return _selenium_eval(html_path)
+    except ImportError:
+        pass
     if not CHROME:
         raise SystemExit('Google Chrome was not found. Set CHROME=/path/to/chrome.')
     run = ('document.fonts.ready.then(() => { const r = (' + JS + ')(); const e = document.createElement("script"); '
@@ -132,8 +157,9 @@ def in_chrome(html_path):
     with tempfile.TemporaryDirectory() as td:
         tmp = pathlib.Path(td) / 'check.html'
         tmp.write_text(text)
-        dom = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', f'--user-data-dir={td}/profile',
-                              '--window-size=1200,900', '--virtual-time-budget=8000', '--dump-dom', tmp.as_uri()],
+        dom = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage',
+                              f'--user-data-dir={td}/profile', '--window-size=1200,900', '--virtual-time-budget=8000',
+                              '--dump-dom', tmp.as_uri()],
                              check=True, capture_output=True, text=True, timeout=240).stdout
     m = re.search(r'<script type="application/json" id="report">(.*?)</script>', dom, flags=re.S)
     if not m:
@@ -150,7 +176,7 @@ def main():
         sheets = in_chrome(html)
         static = [t for t in ('<script', '<img', '<iframe', '<link', 'href=', 'src=') if t in text]
         plain = re.sub(r'<[^>]+>', ' ', re.sub(r'<!--.*?-->', ' ', re.sub(r'<style.*?</style>', ' ', text, flags=re.S), flags=re.S))
-        words = sorted({m.group(0) for pat in BANNED for m in re.finditer(pat, plain, flags=re.I if 'diy' in pat.lower() or 'bite' in pat.lower() else 0)})
+        words = sorted({m.group(0) for pat in BANNED for m in re.finditer(pat, plain, flags=re.I if pat.startswith(r'\badhesive|\bglue') or 'diy' in pat.lower() or 'bite' in pat.lower() else 0)})
         pages, size = (None, None)
         if pdf.exists():
             pages, sizes = pdf_pages(pdf)

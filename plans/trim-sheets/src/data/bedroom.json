@@ -2,9 +2,9 @@
   "room": "bedroom",
   "title": "Bedroom",
   "sheet_prefix": "BED",
-  "revision": "R3 draft",
-  "issue_date": "2026-12-06",
-  "status": "DRAFT FOR OWNER REVIEW — NOT A CUT, ORDER OR INSTALL RELEASE",
+  "revision": "R4",
+  "issue_date": "2026-12-14",
+  "status": "Builder Plan · Verify untaped wall spans on site",
   "geometry_basis": "bedroom/packet-R2-source/build_packet.py (R2, 2026-11-08) — frame sizes, gaps, end margins and heights reused unchanged",
   "datums": {
     "base_top": 9.5,
@@ -25,26 +25,26 @@
       "right_dir": "EAST",
       "length": 122.125,
       "length_class": "model",
-      "length_label": "122-1/8\" — niche opening line to bay corner (scan model; tape before layout)",
+      "length_label": "122-1/8\" niche opening line to bay corner (floor scan; tape before cutting)",
       "boundary": "wall plane, opening line to inside corner",
-      "station0": "0 = closet-niche opening line (string from the Wall D face)",
+      "station0": "Station 0: closet-niche opening line (string from Wall D face)",
       "cl": 61.0625,
-      "cl_label": "CL 61-1/16\" from 0",
+      "cl_label": "CL 61-1/16\"",
       "show_from_cl": true,
       "ctx_left": {
         "w": 27.25,
         "kind": "niche",
         "lines": [
-          "CLOSET NICHE + JAMB",
-          "~27-1/4\" W of Wall D (scan)",
-          "22-1/2\" clear (room spec) · NO trim"
+          "Closet niche and jamb",
+          "about 27-1/4\" west of Wall D",
+          "22-1/2\" clear · plain wall"
         ],
         "base_continues": true,
         "high_continues": true
       },
       "end_right": {
         "kind": "inside-corner",
-        "label": "inside corner · bay return ~13-13/16\" (model) · Wall B: paint only"
+        "label": "inside corner · bay return about 13-13/16\" · Wall B: paint only"
       },
       "frames": [
         {
@@ -119,7 +119,7 @@
           "y1": 37,
           "end_left": "return",
           "end_right": "butt",
-          "label": "NEW 2\" chair rail 35–37"
+          "label": "New rail 35\" to 37\""
         }
       ],
       "devices": [
@@ -128,9 +128,9 @@
           "x": 14.0625,
           "aff": 11.5,
           "orient": "h",
-          "note": "station ____",
+          "note": "tape station ____",
           "note_kind": "open",
-          "record": "new opening on shared room circuit (REC: #10; west bedside, for bedside lamp & charger): horizontal plate in 4 in. gap; station OPEN to tape (14-1/16 in. from 0 on scan model).",
+          "record": "new horizontal opening in 4 in. gap on shared Room Circuit 11",
           "station_note": "14-1/16\" from 0 (open)",
           "access": {
             "faceplate_position": "not established",
@@ -145,10 +145,10 @@
           "x": 108.0625,
           "aff": 11.5,
           "orient": "h",
-          "note": "station ____",
+          "note": "tape station ____",
           "note_side": "left",
           "note_kind": "open",
-          "record": "new opening on shared room circuit (REC: #10; east bedside, for bedside lamp & charger): horizontal plate in 4 in. gap; station OPEN to tape (108-1/16 in. from 0 on scan model).",
+          "record": "new horizontal opening in 4 in. gap on shared Room Circuit 11",
           "station_note": "108-1/16\" from 0 (open)",
           "access": {
             "faceplate_position": "not established",
@@ -171,15 +171,15 @@
       ],
       "bands": [
         {
-          "y0": 37.5,
-          "y1": 50.0,
+          "y0": 41.5,
+          "y1": 53.0,
           "x0": 27.5625,
           "x1": 94.5625,
           "outline": false,
           "lines": [
-            "headboard zone 37–55",
-            "dotted bed (ht. open,",
-            "≤51\" keeps 4\" reveal)"
+            "headboard zone 37\" to 55\"",
+            "dotted bed (height open,",
+            "up to 51\" keeps 4\" reveal)"
           ],
           "label_dx": 15.0
         }
@@ -223,50 +223,42 @@
       "patches": [],
       "badge": [
         "model",
-        "WIDTH FROM THE SCAN MODEL — NOT TAPED"
+        "Width from floor scan — tape first"
       ],
       "runs_to": "the inside corner at the bay return (east)",
-      "source_line": "Sizes on this wall are from the scan model, not a tape. The wall is 122-1/8 in. on the scan model.",
+      "source_line": "Horizontal width from floor scan (122-1/8 in.); tape full wall before cutting. Vertical datums 9-1/2 in. baseboard and 104 in. upper rail confirmed.",
       "sheet_notes": [
-        "{{rec}} Station 0 = closet-niche opening line (projected from Wall D face per room spec; 0 trim inside niche — scan measures ~27-1/4 in. north plane W of Wall D incl. jamb/return vs. 22-1/2 in. room-spec clear interior niche width).",
-        "{{unk|WRITE IN}} Niche opening line to bay corner = ____ · B1 station = ____ · B2 station = ____.",
-        "{{lock|LOCKED}} Baseboard top 9-1/2 in. & upper-rail underside 104 in. (94-1/2 in. clear) confirmed. Local check: floor to base = ____ · floor to rail = ____.",
-        "{{rec}} Struck from CL: red marks give edges from CL (4-9/16 + 19 + 4 + 67 + 4 + 19 + 4-9/16 = 122-1/8 in.).",
-        "{{prop|OPEN}} Lower centre frame H-E (67 × 17-1/2 in., dashed) sits behind bed: install or omit behind mattress is OPEN.",
-        "{{lock|LOCKED}} Two bedside outlets B1 (W) & B2 (E) for lamps & chargers: new openings, new 12/2 cable on one of the two shared room circuits (zero old-panel circuits kept; horizontal in 4 in. gap; no centreline outlet). {{rec}} Electrical record assigns circuit #10; standard 4-1/2 × 2-3/4 in. plate (plate style OPEN)."
+        "{{rec|Spec}} Station 0 is the closet-niche opening line (plumb string from Wall D face; niche stays plain wall with one rod).",
+        "{{unk|Field}} Write in from tape: niche line to bay corner: ____ · B1 station: ____ · B2 station: ____.",
+        "{{lock|LOCKED}} Vertical datums: baseboard top 9-1/2 in., upper-rail underside 104 in. (94-1/2 in. clear). Check: base ____ · rail ____.",
+        "{{rec|Spec}} Struck from centreline: 4-9/16 + 19 + 4 + 67 + 4 + 19 + 4-9/16 adds to 122-1/8 in.",
+        "{{prop|OPEN}} Lower centre frame H-E (67 by 17-1/2 in., dashed) sits behind bed: install or omit behind mattress is open.",
+        "{{lock|LOCKED}} Bedside outlets B1 (west) and B2 (east): new horizontal openings centred in 4 in. gap on Circuit 11 (4-1/2 by 2-3/4 in. plate)."
       ],
-      "tags": [
-        {
-          "x": 33.5,
-          "h": 21.5,
-          "word": "OPEN",
-          "kind": "prop",
-          "text": "keep H-E?"
-        }
-      ]
+      "tags": []
     },
     {
       "id": "C",
       "sheet": "BED-C",
-      "title": "Wall C — south, shared with Living",
+      "title": "Wall C — south, shared with Living Room",
       "facing": "S",
       "left_dir": "EAST",
       "right_dir": "WEST",
       "length": 120.625,
       "length_class": "model",
-      "length_label": "120-5/8\" — bay corner to entry corner (scan model; tape before layout)",
+      "length_label": "120-5/8\" bay corner to entry corner (floor scan; tape before cutting)",
       "boundary": "inside corner to inside corner",
-      "station0": "0 = bay corner (east end)",
+      "station0": "Station 0: bay corner (east end)",
       "cl": 60.3125,
-      "cl_label": "CL 60-5/16\" from 0",
+      "cl_label": "CL 60-5/16\"",
       "show_from_cl": true,
       "end_left": {
         "kind": "inside-corner",
-        "label": "inside corner · bay return ~14-3/16\" (model) · Wall B: paint only"
+        "label": "inside corner · bay return about 14-3/16\" · Wall B: paint only"
       },
       "end_right": {
         "kind": "inside-corner",
-        "label": "entry corner · Wall D: no rail, no frames"
+        "label": "entry corner · Wall D: plain wall"
       },
       "frames": [
         {
@@ -323,7 +315,7 @@
           "y1": 37,
           "end_left": "butt",
           "end_right": "butt",
-          "label": "NEW 2\" chair rail 35–37"
+          "label": "New rail 35\" to 37\""
         }
       ],
       "devices": [
@@ -339,7 +331,7 @@
             2.0,
             8.5
           ],
-          "record": "existing opening (baseboard hole seen in photo, verify), taking new 12/2 cable on shared room circuit (REC: #10 in electrical record; zero old-panel circuits kept); exact horizontal station OPEN to tape (____)."
+          "record": "existing baseboard opening taking new cable on shared Room Circuit 11"
         }
       ],
       "ladder": [
@@ -377,18 +369,17 @@
       "patches": [],
       "badge": [
         "model",
-        "WIDTH FROM THE SCAN MODEL — NOT TAPED"
+        "Width from floor scan — tape first"
       ],
       "runs_to": "the entry corner (west)",
-      "source_line": "Sizes on this wall are from the scan model, not a tape. The wall is 120-5/8 in. on the scan model.",
+      "source_line": "Horizontal width from floor scan (120-5/8 in.); tape full wall before cutting. Vertical datums 9-1/2 in. baseboard and 104 in. upper rail confirmed.",
       "sheet_notes": [
-        "{{rec}} Chain holds 4 in. end margins and 4 in. reveals (4 + 30-13/16 + 4 + 43 + 4 + 30-13/16 + 4 = 120-5/8 in. exact; red numbers give frame edges from CL).",
-        "{{lock|LOCKED}} ONE opposite-wall outlet on Wall C (B3, for dresser, mirror, TV & vacuum) using the one existing Bedroom outlet opening, taking new 12/2 cable daisy-chained on one of the two shared room circuits (zero old-panel circuits kept; horizontal plate; unused existing holes: patch over). {{rec}} Electrical record assigns circuit #10. {{obs|OBS}} Baseboard opening (~5 in. AFF right of centre): seen in photo, verify; exact horizontal station OPEN (____).",
-        "{{unk|WRITE IN}} Entry corner to existing baseboard opening B3 = ____ · floor to plate centre = ____ · bay corner to entry corner = ____.",
-        "{{lock|LOCKED}} Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) confirmed. Local check: floor to base = ____ · floor to rail = ____.",
-        "{{rec}} Whether electrical code wall-spacing rules require more than 3 Bedroom outlets is for the electrician."
+        "{{rec|Spec}} Chain holds 4 in. end margins and 4 in. reveals (4 + 30-13/16 + 4 + 43 + 4 + 30-13/16 + 4 adds to 120-5/8 in.; red marks show distances from centreline).",
+        "{{lock|LOCKED}} One opposite-wall outlet B3 on Wall C (for dresser, mirror, TV and vacuum) reuses the existing baseboard opening with a horizontal plate on shared Room Circuit 11; patch any unused old holes flush.",
+        "{{unk|Field}} Write in from tape: entry corner to B3 centre: ____ · floor to B3 centre: ____ · bay corner to entry corner: ____.",
+        "{{rec|Spec}} This wall backs Living North: locate studs, wires and pipes before driving 2 in. brads or 2-1/2 in. rail nails."
       ],
-      "base_label": "RETAINED",
+      "base_label": "Retained",
       "stack_narrow_labels": true
     }
   ],
@@ -396,8 +387,8 @@
     "frames": 12,
     "pieces": 48,
     "frames_net_lf": 144.04,
-    "rail_net_lf": 20.23,
-    "status": "provisional takeoff at 59 in. uppers & 30-13/16 in. Wall C side bays (1,737 in. = 144.75 LF frames; 242-3/4 in. = 20.23 LF rail; R2 99 in. packet was 143.17 LF); not an order"
+    "rail_net_lf": 20.35,
+    "status": "12 frames (144 LF net, 20 packed 8-ft sticks; 11 frames / 130 LF / 18 sticks without H-E) + 20-3/8 LF chair rail (3 packed 8-ft sticks or 2 seamless 12-ft sticks)"
   },
   "sources": [
     {

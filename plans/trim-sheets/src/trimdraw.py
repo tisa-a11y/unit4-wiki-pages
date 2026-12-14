@@ -1,33 +1,29 @@
-"""Drawing helpers for the Unit 4 trim-plan update (stdlib only, static SVG).
+"""Drawing helpers for the Unit 4 trim Builder Plans (stdlib only, static SVG).
 
 Everything here is computed from numbers in src/data/*.json. Equal X and Y
 scale in every elevation and plan (scale X == scale Y). Line meaning does not
 rely on colour alone:
 
-  RETAINED   hatched grey band, thin outline          (existing trim, stays)
-  NEW        solid heavy outline, light fill           (locked design, new trim)
-  SCHEMATIC  long-dash outline                         (width waits for field tape)
-  STUDY      short-dash amber outline                  (hallway study, not selected)
-  HOLD       crimson cross-hatch + text label          (recorded hold / no-screw zone)
-  CONTEXT    dotted outline                            (furniture, adjacent rooms)
+  Retained   hatched grey band, thin outline          (existing trim, stays)
+  New        solid heavy outline, light fill           (locked design, new trim)
+  Schematic  long-dash outline                         (width waits for field tape)
+  Open       short-dash amber outline                  (open choice, drawn to recommendation)
+  Hold       crimson cross-hatch + text label          (recorded hold / no-fastener zone)
+  Context    dotted outline                            (furniture, adjacent rooms)
 """
 from fractions import Fraction
 import html
 
 FONT = "'DejaVu Sans','IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif"
 
-# Sheet (print) mode. The sheet builder sets this before any figure is drawn:
-#   scale     SVG units per inch of wall on every elevation. 4.0 with 1 unit = 1 CSS px = 1/96 in. is 1/2 in. = 1 ft (1:24).
-#   min_font  smallest lettering in CSS px on the sheet. 10.67 px = 8 pt.
-#   show      {figure id: k}: a figure shown at k CSS px per SVG unit (default 1). Its lettering floor becomes min_font / k units,
-#             so the smallest text still prints at 8 pt. Elevations are always shown at k = 1 so the stated scale is true.
-# None (the default) leaves every figure exactly as the screen pages drew it.
 PRINT = None
-_FLOOR = [0.0]   # lettering floor of the figure being drawn, in SVG units
+_FLOOR = [0.0]
 
 
 def _fs(size):
     return max(size, _FLOOR[0]) if PRINT else size
+
+
 C = dict(
     fg='#1d2326', muted='#5d686d', border='#d9dedc', surface='#f4f5f3', paper='#fcfdfd',
     wall='#fbfbf8', frieze='#f3f4f1',
@@ -42,12 +38,11 @@ def esc(s):
     return html.escape(str(s), quote=False)
 
 
-def fr(x, approx=True):
-    """Inches as a mixed fraction to the nearest 1/16. Marks inexact values with ≈."""
+def fr(x, approx=False):
+    """Inches as a mixed fraction to the nearest 1/16 (no symbol shorthand)."""
     neg = x < 0
     x = abs(x)
     n = round(x * 16)
-    exact = abs(x * 16 - n) < 1e-6
     q = Fraction(n, 16)
     w = q.numerator // q.denominator
     f = q - w
@@ -57,10 +52,10 @@ def fr(x, approx=True):
         s = f'{f.numerator}/{f.denominator}'
     else:
         s = f'{w}'
-    return ('-' if neg else '') + ('' if exact or not approx else '≈') + s
+    return ('-' if neg else '') + s
 
 
-def inch(x, approx=True):
+def inch(x, approx=False):
     return fr(x, approx) + '"'
 
 
@@ -100,7 +95,6 @@ class Svg:
         if PRINT:
             _FLOOR[0] = PRINT['min_font'] / PRINT.get('show', {}).get(fid, 1.0)
 
-    # -- primitives ---------------------------------------------------------
     def add(self, s):
         self.o.append(s)
 
@@ -193,7 +187,6 @@ class Svg:
             self.text(x + tw + 7, y + i * lead, row, size=size)
         return y + max(1, len(rows)) * lead + 6
 
-    # -- shared defs --------------------------------------------------------
     def defs(self):
         p = self.fid
         return (
@@ -214,17 +207,14 @@ class Svg:
         )
 
     def render(self, min_width=None, max_scale=1.3):
-        """min-width keeps lettering readable on a phone (the figure pans sideways);
-        max-width stops small details from blowing up on a wide screen."""
         if min_width is None:
             min_width = round(self.w * 0.9)
         min_width = min(min_width, round(self.w))
         style = (f'width:100%;height:auto;display:block;margin:0 auto;min-width:{min_width}px;'
                  f'max-width:{round(self.w * max_scale)}px;')
         if PRINT:
-            # a sheet shows a figure at k CSS px per unit (1 for every elevation), so lettering and the stated scale are true on paper
             k = PRINT.get('show', {}).get(self.fid, 1.0)
-            style = f'width:{self.w * k:.1f}px;height:{self.h * k:.1f}px;display:block;' 
+            style = f'width:{self.w * k:.1f}px;height:{self.h * k:.1f}px;display:block;'
         head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w:.0f} {self.h:.0f}" role="img" '
                 f'aria-labelledby="{self.fid}-t" style="{style}font-family:{FONT};">'
                 f'<title id="{self.fid}-t">{esc(self.title)}</title>')
@@ -235,9 +225,6 @@ class Svg:
             + ''.join(self.o) + '</svg>'
 
 
-# ---------------------------------------------------------------------------
-# dimension helpers
-# ---------------------------------------------------------------------------
 def hdim(g, x1, x2, y, label, size=11.5, color=C['fg'], below=False, tick=4.5, dash=None, weight=None, raise_by=0):
     """Horizontal dimension with slash ticks. Label above the line (or below)."""
     g.line(x1, y, x2, y, stroke=color, sw=0.9, dash=dash)
@@ -262,40 +249,26 @@ def vdim(g, x, y1, y2, label, size=11.5, color=C['fg'], tick=4.5, side='right', 
 
 
 def band_path(x, y, w, h, f):
-    """Even-odd path of a rectangular moulding band drawn INSIDE the outside bounds."""
+    """Even-odd path of a rectangular moulding band drawn inside the outside bounds."""
     return (f'M{x:.2f} {y:.2f}h{w:.2f}v{h:.2f}h{-w:.2f}Z '
             f'M{x + f:.2f} {y + f:.2f}h{w - 2 * f:.2f}v{h - 2 * f:.2f}h{-(w - 2 * f):.2f}Z')
 
 
-# ---------------------------------------------------------------------------
-# face-on wall elevation
-# ---------------------------------------------------------------------------
 FRAME_STYLE = {
-    # status: (stroke, fill, dash, stroke width)
     'locked': (C['primary'], C['newfill'], None, 1.7),
     'recorded': (C['primary'], C['newfill'], None, 1.7),
     'schematic': (C['primary'], '#eaf2f5', '9 4', 1.5),
     'study': (C['open'], C['opensoft'], '5 3', 1.5),
     'preview': (C['open'], '#fbf4e6', '3 3', 1.3),
-    'history': (C['muted'], 'none', '4 3', 1.1),   # a previous edition, kept for reference
-    'hold': (C['crimson'], C['crimsonsoft'], '7 3 2 3', 1.5),   # drawn where the plan would put it; not released (owner decision pending)
-    'proposed': (C['open'], C['opensoft'], '5 3', 1.5),        # OPEN: drawn to a recommendation the owner has not accepted
+    'history': (C['muted'], 'none', '4 3', 1.1),
+    'hold': (C['crimson'], C['crimsonsoft'], '7 3 2 3', 1.5),
+    'proposed': (C['open'], C['opensoft'], '5 3', 1.5),
 }
 SOLID = ('locked', 'recorded')
 
 
 def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
-    """Face-on elevation of one wall. Returns SVG markup.
-
-    wall keys: sheet, title, facing, left_dir, right_dir, length, length_label, length_class, station0,
-    ctx_left/ctx_right {w, lines, base_continues}, end_left/end_right {kind, label},
-    frames, rails, devices, panels, openings, zones, furniture, bands, notes_on_wall, tags,
-    cl, cl_label, show_from_cl, ladder, ladder_notes, ladder_note_pad, pieces, chain_edges,
-    frame_status (default for frames and rails), badge, crown, crop_h (draw only the lower wall),
-    stack_narrow_labels (a narrow frame gets id / width / height on three lines instead of a rotated label),
-    field_hold (a fixed object on the wall that is decided but not measured: drawn as a symbol zone with a measure row; see below),
-    subtitle (replaces the standard line under the title, for a wall where one thing is not drawn to scale).
-    """
+    """Face-on elevation of one wall. Returns SVG markup."""
     opts = opts or {}
     L = wall['length']
     cropped = 'crop_h' in wall
@@ -317,13 +290,11 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     len_lbl = (wall.get('length_label_print') if P else None) or wall.get('length_label', inch(L))
     dim_rows = wall.get('dim_rows')
     if P:
-        # sheet mode: the title, the status badge and the end notes are printed by the sheet, so the margins are tight
         ML = 16
         MT = (56 if from_cl else (48 if has_cl else 24)) + (28 if ozc else 0)
-        MB = 124 + (17 if est_w(len_lbl, 11.5) > (fx1 - fx0) * s - 10 else 0)
+        MB = 128 + (17 if est_w(len_lbl, 11.5) > (fx1 - fx0) * s - 10 else 0)
         if dim_rows:
             MB = 38 + 34 * (len(dim_rows) - 1) + 34
-    # narrow walls: keep room for the title strip and stack the end notes
     narrow_wall = (not P) and (ML + Wpx + MR) < 720
     if narrow_wall:
         MB += 30
@@ -333,17 +304,17 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     X = lambda x: ML + (cl_w + x) * s
     Y = lambda h: MT + (ceil - h) * s
     f = datums.get('frame_face_nominal', 1.25)
-    base_top, high_u = datums['base_top'], datums['high_under']
+    base_top = wall.get('base_top', datums['base_top'])
+    high_u = wall.get('high_under', datums['high_under'])
     high_face = datums.get('high_face_symbol', 2.0)
     default_status = wall.get('frame_status', 'locked')
     pid = fid
 
-    # sheet title strip (on a printed sheet the title block carries these)
-    face_word = {'N': 'NORTH', 'S': 'SOUTH', 'E': 'EAST', 'W': 'WEST'}[wall['facing']]
+    face_word = {'N': 'north', 'S': 'south', 'E': 'east', 'W': 'west'}[wall['facing']]
     if not P:
         g.text(ML, 20, f"{wall['sheet']}  ·  {wall['title']}", size=15, weight=700)
-        g.text(ML, 39, wall.get('subtitle') or (f"Face-on, standing in the room facing {face_word}.  Equal X and Y scale.  "
-                                                f"Heights AFF; bare subfloor = AFF + t (t not measured)."), size=11.5, fill=C['muted'])
+        g.text(ML, 39, wall.get('subtitle') or (f"Face-on, standing in the room facing {face_word}. Equal horizontal and vertical scale. "
+                                                f"Heights above finished floor."), size=11.5, fill=C['muted'])
         if wall.get('badge'):
             kind, txt = wall['badge']
             g.tag(vbw - 10, 22, txt, kind=kind, size=11, anchor='end')
@@ -356,7 +327,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         if wall.get('crown'):
             g.rect(X(-cl_w), Y(ceil), Wpx, 3.0 * s, fill=f'url(#{pid}-ret)', stroke=C['ret'], sw=0.9)
 
-    # context zones (same wall plane continuing, or the adjacent opening)
+    # context zones
     for side, key in (('L', 'ctx_left'), ('R', 'ctx_right')):
         cz = wall.get(key)
         if not cz:
@@ -364,7 +335,6 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         x0 = -cl_w if side == 'L' else L
         xb = X(0) if side == 'L' else X(L)
         if cz.get('plain'):
-            # the same wall, drawn in full beyond station 0 (for example the window end of Dining west)
             g.line(xb, Y(ceil) - 6, xb, Y(0) + 6, stroke=C['fg'], sw=0.9, dash='7 3 1.5 3')
             continue
         g.rect(X(x0), Y(ceil), cz['w'] * s, Hpx, fill=f'url(#{pid}-ctx)', op=0.75)
@@ -382,26 +352,21 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
                 g.text(x_first + i * step + 4, Y(min(60, ceil * 0.55)), ln, size=11, fill=C['fg'], anchor='middle',
                        weight=700 if i == 0 else None, rot=-90, halo=True)
 
-    # where the retained base and high trim run (they stop at openings)
+    # retained base and high trim
     openings = wall.get('openings', [])
     x_lo = -cl_w if wall.get('ctx_left', {}).get('base_continues', True) else 0
     x_hi = L + cr_w if wall.get('ctx_right', {}).get('base_continues', True) else L
     solid = []
     cuts = sorted((o['x0'] - o.get('casing', 0), o['x1'] + o.get('casing', 0)) for o in openings
                   if o.get('cuts_base', True))
-    # field_hold: a fixed object whose place and size are NOT measured. It is drawn as a symbol on the wall centre, one third
-    # of the wall wide. That third is a drawing convention only: no data file holds a position or a size for the object, and
-    # nothing on the sheet gives its edges a number. The retained base is drawn up to the symbol, not through it.
     hold = wall.get('field_hold')
     if hold:
         hx0, hx1 = L / 3, 2 * L / 3
         cuts = sorted(cuts + [(hx0, hx1)])
-    # A low built-in whose size is not on record: a dashed placeholder outline. The base is drawn up to it, not through it.
     builtin = wall.get('builtin')
     if builtin:
         ovh = builtin.get('overhang', 1.0) if builtin.get('style') in ('dining_hutch', 'fireplace_mantel') else 0.0
         cuts = sorted(cuts + [(builtin['x0'] + ovh, builtin['x1'] - ovh)])
-    # Something known to be on the wall whose place and size are not on record (zigzag edges: not an outline to scale from).
     placeholders = wall.get('placeholders', [])
     cuts = sorted(cuts + [(ph['x0'], ph['x1']) for ph in placeholders if ph.get('cuts_base') or ph.get('new_base')])
     cur = x_lo
@@ -416,18 +381,17 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     hi_cutters += [dict(x0=wn['x0'], x1=wn['x1'], casing=wn.get('casing', 0)) for wn in wall.get('windows', []) if wn.get('cuts_high', True)]
     hi_cutters += [dict(x0=ph['x0'], x1=ph['x1']) for ph in placeholders if ph.get('cuts_high') or ph.get('new_high')]
     for o in hi_cutters:
-        if True:
-            nr = []
-            oa, ob = o['x0'] - o.get('casing', 0), o['x1'] + o.get('casing', 0)
-            for a, b in hi_ranges:
-                if ob <= a or oa >= b:
-                    nr.append((a, b))
-                else:
-                    if oa > a:
-                        nr.append((a, oa))
-                    if ob < b:
-                        nr.append((ob, b))
-            hi_ranges = nr
+        nr = []
+        oa, ob = o['x0'] - o.get('casing', 0), o['x1'] + o.get('casing', 0)
+        for a, b in hi_ranges:
+            if ob <= a or oa >= b:
+                nr.append((a, b))
+            else:
+                if oa > a:
+                    nr.append((a, oa))
+                if ob < b:
+                    nr.append((ob, b))
+        hi_ranges = nr
     if not cropped:
         for a, b in hi_ranges:
             g.rect(X(a), Y(high_u + high_face), (b - a) * s, high_face * s, fill=f'url(#{pid}-ret)', stroke=C['ret'],
@@ -446,7 +410,6 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         if cw and ear:
             hmid = min(h + cw * 0.52, ceil)
             htop = min(h + cw + 0.8, ceil)
-            # Side casings up to head h, architrave band, plus flared head-cornice ears projecting `ear` past side casings (IMG_0789)
             g.rect(X(o['x0'] - cw), Y(h), cw * s, h * s, fill=f'url(#{pid}-ret)', stroke=C['ret'], sw=1.0)
             g.rect(X(o['x1']), Y(h), cw * s, h * s, fill=f'url(#{pid}-ret)', stroke=C['ret'], sw=1.0)
             g.rect(X(o['x0'] - cw), Y(hmid), (o['x1'] - o['x0'] + 2 * cw) * s, (hmid - h) * s,
@@ -454,7 +417,6 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             g.poly([(X(o['x0'] - cw), Y(hmid)), (X(o['x1'] + cw), Y(hmid)),
                     (X(o['x1'] + cw + ear), Y(htop)), (X(o['x0'] - cw - ear), Y(htop))],
                    fill=f'url(#{pid}-ret)', stroke=C['fg'], sw=1.15)
-            # Plumb projection datum lines from flared head-ear tips down to bottom 4" reveal dimension ticks [RUL-20261207-26]
             for ex_tip in (o['x0'] - cw - ear, o['x1'] + cw + ear):
                 g.line(X(ex_tip), Y(htop), X(ex_tip), Y(0) + 4, stroke=C['open'], sw=0.95, dash='4 3')
         elif cw:
@@ -469,7 +431,6 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             g.line(X(mid), Y(h), X(mid), Y(0), stroke=C['muted'], sw=1)
         tr = o.get('transom')
         if tr:
-            # a transom light over the door head: seen in a photo, height not on record, so it is dashed
             tt = min(tr['top'], ceil)
             bar = tr.get('bar', 2.0)
             if cw:
@@ -480,7 +441,6 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
                 g.text(X((o['x0'] + o['x1']) / 2), Y(tt) + 13 + i * 13, ln, size=10.5, fill=C['fg'], anchor='middle',
                        weight=700 if i == 0 else None, halo=True)
         if o.get('hinge'):
-            # door-swing convention: the apex of the dashed V points at the hinge side
             hx = o['x0'] if o['hinge'] == 'left' else o['x1']
             fx = o['x1'] if o['hinge'] == 'left' else o['x0']
             g.poly([(X(fx), Y(h)), (X(hx), Y(h / 2)), (X(fx), Y(0))], stroke=C['muted'], sw=0.8, dash='5 4',
@@ -492,11 +452,11 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             ow = max(est_w(ln, _fs(11.5)) for ln in rows) + 10
             g.rect(ocx - ow / 2, ly - 12.5, ow, len(rows) * 15 + 3, fill=fill, rx=2)
         for i, ln in enumerate(rows):
-            col = C['crimson'] if ln.isupper() and ('NO ' in ln or 'HOLD' in ln) else C['fg']
+            col = C['crimson'] if ('no ' in ln.lower() or 'hold' in ln.lower()) else C['fg']
             g.text(X((o['x0'] + o['x1']) / 2 + o.get('label_dx', 0)), ly + i * 15, ln, size=11.5, fill=col, anchor='middle',
                    weight=700 if i == 0 else None, halo=True)
 
-    # windows: a sash window with a stool, an apron, wall below it and the baseboard running on under it
+    # windows
     for wn in wall.get('windows', []):
         cw = wn.get('casing', 0)
         wx0, wx1, head, sill = wn['x0'], wn['x1'], wn['head'], wn['sill']
@@ -522,11 +482,10 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             g.text(X((wx0 + wx1) / 2), Y(wn.get('label_h', head - 6)) + i * 14, ln, size=10.5, fill=C['fg'], anchor='middle',
                    weight=700 if i == 0 else None, halo=True)
 
-    # placeholders: zigzag edges mean "it is there; its edges are not on record"
+    # placeholders
     for ph in placeholders:
         px0, px1, py0, py1 = ph['x0'], ph['x1'], ph.get('y0', 0), min(ph['y1'], ceil)
         if ph.get('style') == 'dashed':
-            # planned doorway infill: light muted dashed outline so frames and baseboard read cleanly in foreground
             g.rect(X(px0), Y(py1), (px1 - px0) * s, (py1 - py0) * s, fill='#fdfcf8', stroke='#9aa2a6', sw=0.85, dash='5 4', op=0.62)
             if ph.get('new_base'):
                 g.rect(X(px0), Y(base_top), (px1 - px0) * s, base_top * s, fill='#eef4f7', stroke=C['primary'], sw=0.95, dash='5 3', op=0.85)
@@ -550,11 +509,9 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             frieze_h, plinth_h, sh_t = 1.75, 3.5, 1.15
             cx0, cx1 = bx0 + ovh, bx1 - ovh
             cw = cx1 - cx0
-            # Taped [RUL-20261207-22]: 72" cabinet base, 15.5" side bays, 32" center bay -> 4 stiles = (72 - 63)/4 = 2.25"
             w_side = builtin.get('side_bay_in', 15.5) * (cw / 72.0)
             w_mid = builtin.get('center_bay_in', 32.0) * (cw / 72.0)
             st_w = (cw - 2 * w_side - w_mid) / 4.0
-            # White cabinet carcass, plinth, under-cornice frieze rail, and projecting flat top mantel
             g.rect(X(cx0), Y(btop - cap_h), cw * s, (btop - cap_h) * s, fill='#faf8f3', stroke=C['fg'], sw=1.1)
             g.rect(X(bx0), Y(btop), (bx1 - bx0) * s, cap_h * s, fill='#faf8f3', stroke=C['fg'], sw=1.2)
             iy0, iy1 = plinth_h, btop - cap_h - frieze_h
@@ -566,13 +523,11 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             rx0, rx1 = mx1 + st_w, cx1 - st_w
             y_upper_div = iy1 - ih * 0.34
             y_side_lo = iy0 + (y_upper_div - sh_t - iy0) / 2
-            # Left and right 15-1/2" 3-shelf open side bays (dark stained wood interior)
             for sx0, sx1 in ((lx0, lx1), (rx0, rx1)):
                 bw = (sx1 - sx0) * s
                 g.rect(X(sx0), Y(iy1), bw, ih * s, fill='#d9d0c1', stroke=C['muted'], sw=0.9)
                 for sy in (y_upper_div, y_side_lo + sh_t / 2):
                     g.rect(X(sx0), Y(sy), bw, sh_t * s, fill='#faf8f3', stroke=C['fg'], sw=0.85)
-            # Center 32" upper open display bay with flanking decorative pilasters/columns
             mw = (mx1 - mx0) * s
             up_h = iy1 - y_upper_div
             g.rect(X(mx0), Y(iy1), mw, up_h * s, fill='#f2efe9', stroke=C['muted'], sw=0.9)
@@ -581,7 +536,6 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
                 g.rect(X(col_x), Y(iy1), col_w * s, up_h * s, fill='#faf8f3', stroke=C['fg'], sw=0.75)
             y_low_top = y_upper_div - sh_t
             g.rect(X(mx0), Y(y_upper_div), mw, sh_t * s, fill='#faf8f3', stroke=C['fg'], sw=0.95)
-            # Lower center divided down the middle into 2x2 = 4 open white shelf cubbies (per field photo [RUL-20261207-22])
             div_w = 1.25
             m_mid = (mx0 + mx1) / 2
             dx0, dx1 = mx0, m_mid - div_w / 2
@@ -602,10 +556,8 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             cap_h = builtin.get('cap', 2.25)
             cx0, cx1 = bx0 + ovh, bx1 - ovh
             cw = cx1 - cx0
-            # White painted fireplace surround body (58-3/4") + projecting 65" mantel shelf (3-1/8" overhang each side) at 48-1/4" AFF
             g.rect(X(cx0), Y(btop - cap_h), cw * s, (btop - cap_h) * s, fill='#faf8f3', stroke=C['fg'], sw=1.15)
             g.rect(X(bx0), Y(btop), (bx1 - bx0) * s, cap_h * s, fill='#faf8f3', stroke=C['fg'], sw=1.25)
-            # Inner surround breast & firebox opening schematic
             fb_w, fb_h = min(30.0, cw * 0.51), min(25.5, (btop - cap_h) * 0.56)
             fb_x0 = (cx0 + cx1 - fb_w) / 2
             g.rect(X(cx0 + 4.5), Y(btop - cap_h - 4.0), (cw - 9.0) * s, (btop - cap_h - 4.0) * s, fill='none', stroke=C['muted'], sw=0.8)
@@ -617,20 +569,19 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             g.rect(X(bx0), Y(btop), (bx1 - bx0) * s, btop * s, fill='#f0ece2', stroke=C['fg'], sw=1.5, dash='8 4')
             g.line(X(bx0), Y(btop - builtin.get('cap', 2.0)), X(bx1), Y(btop - builtin.get('cap', 2.0)), stroke=C['fg'], sw=0.9, dash='8 4')
 
-    # hold / no-screw zones
+    # hold / no-fastener zones
     for z in wall.get('zones', []):
         g.rect(X(z['x0']), Y(min(z['y1'], ceil)), (z['x1'] - z['x0']) * s, (min(z['y1'], ceil) - z['y0']) * s,
                fill=f'url(#{pid}-hold)', stroke=C['crimson'], sw=0.95, dash='4 2', op=0.45)
 
     if hold:
-        # hatched from the floor to the underside of the high trim; the side edges are break lines, not edges
         g.rect(X(hx0), Y(high_u), (hx1 - hx0) * s, high_u * s, fill=f'url(#{pid}-hold)', op=0.6)
         nz = max(10, int(high_u * s // 16))
         for xx in (hx0, hx1):
             g.poly([(X(xx) + (3.5 if i % 2 else -3.5), Y(high_u) + high_u * s * i / nz) for i in range(nz + 1)],
                    stroke=C['crimson'], sw=1.3, close=False)
 
-    # context bands inside the wall field (e.g. headboard zone, clear gallery)
+    # context bands inside the wall field
     for b in wall.get('bands', []):
         if b.get('outline', True):
             g.rect(X(b['x0']), Y(b['y1']), (b['x1'] - b['x0']) * s, (b['y1'] - b['y0']) * s, fill='none',
@@ -664,7 +615,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             x = X(r['x1'])
             g.line(x, Y(r['y1']), x, Y(r['y0']), stroke=stroke, sw=2.2)
 
-    # frames: moulding band drawn inside the outside bounds; labels deferred until after the centreline
+    # frames
     deferred = []
     for fm in wall.get('frames', []) + wall.get('diagram_frames', []):
         st = fm.get('status', default_status)
@@ -672,7 +623,6 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         x, y = X(fm['x0']), Y(fm['y1'])
         w, h = (fm['x1'] - fm['x0']) * s, (fm['y1'] - fm['y0']) * s
         if wall.get('zones'):
-            # Keep frame interior 100% opaque wall colour over pocket-cavity hatching so zero pink hatch sits behind labels
             g.rect(x, y, w, h, fill=C['wall'])
         g.path(band_path(x, y, w, h, f * s), fill=fill, rule='evenodd')
         g.rect(x, y, w, h, stroke=stroke, sw=sw, dash=dash)
@@ -697,7 +647,6 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
                 deferred.append((cx, cy - 2, fm['id'], 12.5, C['fg'], 700, None))
                 deferred.append((cx, cy + 13, size_txt, 11.5, stroke, None, None))
             elif wall.get('stack_narrow_labels') and not fm.get('size_label') and w_in >= max(56, est_w(inch(wd), 11.5) * 0.96 + 6) and h >= 58:
-                # narrow frame: id, width and height on three lines instead of a rotated label
                 deferred.append((cx, cy - 11, fm['id'], 12.5, C['fg'], 700, None))
                 deferred.append((cx, cy + 4, inch(wd), 11.5, stroke, None, None))
                 deferred.append((cx, cy + 18, f'× {inch(ht)}', 11.5, stroke, None, None))
@@ -736,7 +685,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             deferred.append((X((ph['x0'] + ph['x1']) / 2 + ph.get('label_dx', 0)), Y(ph.get('label_h', ph['y1'] * 0.5)) + i * 14, ln, 11 if i == 0 else 10.67,
                              C['crimson'], 700 if i == 0 else None, None))
 
-    # vertical no-nail riser zones (e.g. Dining Subpanel 53"–121-1/2" AFF riser bay crossing DW-U1 top rail)
+    # vertical no-nail riser zones
     for rz in wall.get('riser_zones', []):
         rz_y0, rz_y1 = rz['y0'], min(rz['y1'], ceil)
         g.rect(X(rz['x0']), Y(rz_y1), (rz['x1'] - rz['x0']) * s, (rz_y1 - rz_y0) * s,
@@ -745,7 +694,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             deferred.append((X((rz['x0'] + rz['x1']) / 2), Y(rz.get('label_h', (rz_y0 + rz_y1) / 2)) + i * 12.5,
                              ln, 10.67, C['crimson'], 700 if i == 0 else None, None))
 
-    # panels (e.g. the Dining Subpanel cover): provisional outline, hatched when a hold is recorded
+    # panels (e.g. Subpanel cover)
     for pn in wall.get('panels', []):
         g.rect(X(pn['x0']), Y(pn['y1']), (pn['x1'] - pn['x0']) * s, (pn['y1'] - pn['y0']) * s,
                fill=f'url(#{pid}-hold)' if pn.get('hold') else '#ffffff', stroke=C['crimson'] if pn.get('hold') else C['fg'],
@@ -760,10 +709,9 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             deferred.append((X((pn['x0'] + pn['x1']) / 2), Y(pn['y1']) - 8 - (len(pn['lines']) - 1 - i) * 13, ln,
                              10.5, C['crimson'] if pn.get('hold') else C['fg'], 700 if i == 0 else None, None))
 
-    # devices (all room receptacles are horizontal-only 4-1/2" x 2-3/4" plates [RUL-20261204-10, -12, RUL-20261207-03])
+    # devices
     for d in wall.get('devices', []):
         if d.get('kind') == 'switch_approx':
-            # Approximate unmeasured wall switch / device box (e.g. IMG_0787 on LN, DR-02 Hall switch, H-01/H-02 TBD switches)
             sw_w, sw_h = 2.75, 4.5
             cy_aff = d.get('aff', 48.0)
             col = C['crimson'] if d.get('hold') else C['open']
@@ -771,7 +719,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             g.rect(X(d['x'] - sw_w / 2), Y(cy_aff + sw_h / 2), sw_w * s, sw_h * s, fill=fill_c, stroke=col, sw=1.2, dash='3 2', rx=1.5)
             g.line(X(d['x']), Y(cy_aff + 0.9), X(d['x']), Y(cy_aff - 0.9), stroke=col, sw=1.3)
             side = -1 if d.get('label_left') else 1
-            ll = d.get('label_lines') or [d.get('label', 'SW?')]
+            ll = d.get('label_lines') or [d.get('label', 'Switch')]
             ly0 = Y(d.get('label_h', cy_aff)) + 4 - (len(ll) - 1) * 6.5
             tx = (X(d['x']) if d.get('label_center') else (X(d['x'] + side * sw_w / 2) + side * 5)) + d.get('label_dx', 0) * s
             if d.get('label_dx'):
@@ -783,7 +731,6 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         if d.get('status') == 'existing':
             zb, zt = d.get('zone', (3.0, 13.0))
             if zt > 20:
-                # switch-height open junction/wire box (e.g. Hallway H-03 44"–52" open wire box), not a room receptacle
                 zw = d.get('zw', 5.2)
                 is_hold = bool(d.get('hold'))
                 col = C['crimson'] if is_hold else C['muted']
@@ -797,19 +744,16 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
                     deferred.append((X(d['x'] + side * zw / 2) + side * 5, ly0 + i * 13, ln, 10.8, col, 700 if i == 0 else None,
                                      'end' if side < 0 else 'start'))
                 continue
-            # existing room receptacle: horizontal-only 4.5" x 2.75" dashed plate (in 4" gap or in baseboard as photographed)
             pw, ph = 4.5, 2.75
             cy_aff = d.get('aff', 5.5 if d.get('in_baseboard') else 11.5)
             g.rect(X(d['x'] - pw / 2), Y(cy_aff + ph / 2), pw * s, ph * s, fill='#ffffff', stroke=C['muted'], sw=1.15, dash='3 2', rx=1.5)
             g.circle(X(d['x'] - 0.85), Y(cy_aff), 1.05, fill=C['muted'])
             g.circle(X(d['x'] + 0.85), Y(cy_aff), 1.05, fill=C['muted'])
             if d.get('label_in_gap'):
-                # Place label centred in the clear 9.5"–13.5" 4" gap above the baseboard with a short leader down to the baseboard opening
                 g.line(X(d['x']), Y(cy_aff + ph / 2), X(d['x']), Y(10.1), stroke=C['muted'], sw=0.85)
                 deferred.append((X(d['x'] + d.get('label_dx', 0)), Y(11.5) + 3.6, d.get('label') or (d.get('id', '') + '?'), 10.67, C['muted'], 700,
                                  d.get('label_anchor')))
             elif d.get('label_below_floor'):
-                # Leader down into clear white margin below floor line 0" so zero text sits on baseboard hatch
                 g.line(X(d['x']), Y(cy_aff - ph / 2), X(d['x']), Y(0) + 4, stroke=C['muted'], sw=0.85)
                 deferred.append((X(d['x'] + d.get('label_dx', 0)), Y(0) + 14.5, d.get('label') or (d.get('id', '') + '?'), 10.67, C['muted'], 700,
                                  d.get('label_anchor')))
@@ -822,7 +766,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         pw, ph = (4.5, 2.75) if d.get('orient', 'h') == 'h' else (2.75, 4.5)
         x, y = X(d['x'] - pw / 2), Y(d['aff'] + ph / 2)
         st = d.get('status', 'rec')
-        ghost = bool(d.get('ghost'))   # an earlier recorded position that conflicts with the current rule
+        ghost = bool(d.get('ghost'))
         if ghost:
             g.rect(x, y, pw * s, ph * s, fill='none', stroke=C['crimson'], sw=1, dash='2.5 2')
         elif st == 'unknown':
@@ -866,19 +810,19 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     if has_cl:
         xcl = X(wall['cl'])
         g.line(xcl, Y(ceil) - 30, xcl, Y(0) + 10, stroke=C['crimson'], sw=1.1, dash='10 3 2 3')
-        g.text(xcl, Y(ceil) - ((44 if P else 64) if from_cl else 34), wall.get('cl_label', 'CL'), size=11.5,
+        g.text(xcl, Y(ceil) - ((44 if P else 64) if from_cl else 34), wall.get('cl_label', 'Centreline'), size=11.5,
                fill=C['crimson'], anchor='middle', weight=700)
 
-    # frame edges measured from the centreline (layout is struck from CL)
+    # frame edges measured from the centreline
     if from_cl:
         edges = sorted({round(v, 4) for fm in wall['frames'] for v in (fm['x0'], fm['x1'])})
-        g.text(X(-cl_w), Y(ceil) - (44 if P else 42), 'frame edges, inches from CL', size=10, fill=C['crimson'])
+        g.text(X(-cl_w), Y(ceil) - (44 if P else 42), 'edges from CL (in.)', size=10, fill=C['crimson'])
         for k, e in enumerate(edges):
             ty = Y(ceil) - (9 if k % 2 == 0 else 23)
             g.line(X(e), Y(ceil), X(e), ty + 3, stroke=C['crimson'], sw=0.7)
             g.text(X(e), ty, fr(abs(e - wall['cl'])), size=10.5, fill=C['crimson'], anchor='middle', weight=700)
 
-    # deliberate openings / patch areas, when one has been chosen for this wall (none is assumed)
+    # patches
     for pt in wall.get('patches', []):
         g.rect(X(pt['x0']), Y(pt['y1']), (pt['x1'] - pt['x0']) * s, (pt['y1'] - pt['y0']) * s, fill=C['opensoft'],
                stroke=C['open'], sw=1.3, dash='4 3')
@@ -895,7 +839,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             deferred.append((X((pt['x0'] + pt['x1']) / 2), Y(pt['y1']) - 5, pt.get('label', 'opening / patch'), 10, C['open'],
                              700, None))
 
-    # outside pocket-zone callout banner above ceiling line, with leaders into each hatched pocket cavity
+    # outside pocket-zone callout banner above ceiling line
     if ozc and wall.get('zones'):
         zcx = X(L / 2)
         zbw = est_w(ozc, _fs(10.67)) + 18
@@ -903,8 +847,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         g.rect(zcx - zbw / 2, zby, zbw, 19, fill=C['crimsonsoft'], stroke=C['crimson'], sw=1.1, rx=3)
         g.text(zcx, zby + 13.3, ozc, size=10.67, fill=C['crimson'], anchor='middle', weight=700)
         fxs = [(fm['x0'], fm['x1']) for fm in wall.get('frames', [])]
-        for zi, z in enumerate(wall['zones']):
-            # Drop vertical leader into the open hatched strip between frame edge and casing (avoiding frames & labels)
+        for z in wall['zones']:
             cand_x = (z['x0'] + z['x1']) / 2
             for fx0_f, fx1_f in fxs:
                 if z['x0'] < fx1_f < z['x1'] and (z['x1'] - fx1_f) >= 3.0:
@@ -919,7 +862,6 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             g.poly([(sx_z, zby + 19), (tx_z, zby + 19), (tx_z, ty_z)], stroke=C['crimson'], sw=1.1, close=False)
             g.poly([(tx_z, ty_z + 4), (tx_z - 3.2, ty_z - 2.5), (tx_z + 3.2, ty_z - 2.5)], fill=C['crimson'])
 
-    # labels that must stay readable over layout lines
     if builtin_pill:
         bxp, byp, bwp, bhp = builtin_pill
         g.rect(bxp, byp, bwp, bhp, fill='#ffffff', stroke=C['crimson'], sw=0.85, dash='3 2', rx=3, op=0.98)
@@ -958,15 +900,18 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             tx = X(tg['x']) + (tw + 6 if tg.get('anchor', 'start') == 'start' else -tw - 6)
             g.text(tx, Y(tg['h']), tg['text'], size=10.5, anchor=tg.get('anchor', 'start'), halo=True)
 
-    # edge badges
+    # edge badges (no arrow glyphs, plain words)
     by = Y(ceil) + (16 if not wall.get('crown') else 16 + 3 * s)
-    g.text(X(-cl_w) + 6, by, f"← {wall['left_dir']}", size=12, weight=700, fill=C['primary'], halo=True)
-    g.text(X(L + cr_w) - 6, by, f"{wall['right_dir']} →", size=12, weight=700, fill=C['primary'], anchor='end', halo=True)
+    short_dir = Wpx < 190
+    ld_word = wall['left_dir'][0] if short_dir else wall['left_dir'].capitalize()
+    rd_word = wall['right_dir'][0] if short_dir else wall['right_dir'].capitalize()
+    g.text(X(-cl_w) + 6, by, f"Left: {ld_word}", size=12, weight=700, fill=C['primary'], halo=True)
+    g.text(X(L + cr_w) - 6, by, f"Right: {rd_word}", size=12, weight=700, fill=C['primary'], anchor='end', halo=True)
 
     # retained labels on the wall
     lab_x = X(L + cr_w) - 8
     if not cropped:
-        hi_txt = wall.get('high_label', 'RETAINED high trim · underside 104" · face not recorded')
+        hi_txt = wall.get('high_label', f'Retained upper rail · underside {inch(high_u)}')
         g.text(lab_x, Y(high_u + high_face) - 5, hi_txt, size=10.5, fill=C['muted'], anchor='end', halo=True)
     if solid:
         base_clear = list(solid)
@@ -987,7 +932,7 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
                 base_clear = nxt
         a, b = max(base_clear or solid, key=lambda ab: ab[1] - ab[0])
         room = (b - a) * s - 10
-        for cand in (wall.get('base_label', 'RETAINED baseboard · top 9-1/2"'), 'RETAINED base 9-1/2"', 'RETAINED'):
+        for cand in (wall.get('base_label', 'Retained baseboard · top 9-1/2"'), 'Retained base 9-1/2"', 'Retained'):
             if not cand:
                 break
             if est_w(cand, _fs(10.5)) <= room:
@@ -1012,14 +957,13 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         lbl = wall.get('ladder_labels', {}).get(key, lbl)
         g.text(xr + 13, yy + 4, lbl, size=11, fill=C['crimson'] if key in wall.get('ladder_labels', {}) else C['fg'],
                weight=700 if key in wall.get('ladder_labels', {}) else None)
-        key = str(int(h)) if float(h).is_integer() else str(h)
         if key in notes:
             g.text(xr + 13 + est_w(lbl, 11) + 8, yy + 4, notes[key], size=10, fill=C['muted'])
     g.line(xr, Y(ceil), xr + 9, Y(ceil), stroke=C['muted'], sw=0.9)
     if cropped:
         g.text(xr + 13, Y(ceil) + 4, f'cut at {fr(ceil)}" (wall continues)', size=10, fill=C['muted'])
     else:
-        g.text(xr + 13, Y(ceil) + 4, wall.get('ceiling_label') or f'≈{fr(ceil, approx=False)}" ceiling (model)', size=10, fill=C['muted'])
+        g.text(xr + 13, Y(ceil) + 4, wall.get('ceiling_label') or f'about {fr(ceil)}" ceiling', size=10, fill=C['muted'])
         if wall.get('ceiling_note'):
             g.text(xr + 13, Y(ceil) + 17, wall['ceiling_note'], size=10, fill=C['open'], weight=700)
     pcs = [h for h in wall.get('pieces', []) if h <= ceil]
@@ -1035,13 +979,11 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     y1 = Y(0) + 38
     edges = wall.get('chain_edges')
     if dim_rows:
-        # rows of named dimensions, used where a size is a blank to be filled in
         for ri, row in enumerate(dim_rows):
             for sg in row:
                 hdim(g, X(sg['x0']), X(sg['x1']), y1 + ri * 34, sg.get('label'), size=sg.get('size', 11), color=C[sg.get('color', 'crimson')],
                      dash=sg.get('dash'), weight=700 if sg.get('bold', True) else None, raise_by=sg.get('raise_by', 0))
     elif hold:
-        # no chain and no stations: the three lengths that must be measured, each between two named points
         for a, b, lbl in ((0, hx0, hold['left_measure']), (hx0, hx1, hold['width_measure']), (hx1, L, hold['right_measure'])):
             hdim(g, X(a), X(b), y1, lbl, size=11, color=C['crimson'], dash='6 3', weight=700)
     elif edges:
@@ -1050,25 +992,36 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             seg = (b - a) * s
             narrow = est_w(lbl, 10.5) > seg - 8
             hdim(g, X(a), X(b), y1, lbl, size=10.5 if narrow else 11.5, raise_by=12 if narrow else 0)
-        g.text(xr + 34, y1 + 27, '← stations from 0', size=10, fill=C['muted'])
-        for i, e in enumerate(edges):
-            g.text(X(e), y1 + (21 if i % 2 == 0 else 33), fr(e), size=10, fill=C['muted'], anchor='middle')
-    y3 = y1 + 56
-    measured = wall.get('length_class') in ('model', 'recorded', 'derived')
+        g.text(xr + 34, y1 + 27, 'stations from 0 (in.)', size=10, fill=C['muted'])
+        row_last_x = [-999.0, -999.0, -999.0]
+        row_ys = (20, 31, 42)
+        for e in edges:
+            xe = X(e)
+            lbl_e = fr(e)
+            hw = est_w(lbl_e, _fs(10)) / 2 + 4
+            chosen = 0
+            for r_idx in range(3):
+                if xe - hw >= row_last_x[r_idx]:
+                    chosen = r_idx
+                    break
+            else:
+                chosen = min(range(3), key=lambda r_idx: row_last_x[r_idx])
+            row_last_x[chosen] = xe + hw
+            g.text(xe, y1 + row_ys[chosen], lbl_e, size=10, fill=C['muted'], anchor='middle')
+    y3 = y1 + 60
+    measured = wall.get('length_class') in ('model', 'recorded', 'derived', 'taped')
     if dim_rows:
         y3 = y1 + (len(dim_rows) - 1) * 34
     elif est_w(len_lbl, 11.5) > (fx1 - fx0) * s - 10:
-        # the label is wider than the wall: dimension line alone, label on its own line below
         hdim(g, X(fx0), X(fx1), y3, None, dash=None if measured else '8 4')
         y3 += 17
         g.text(X(fx0), y3, len_lbl, size=11.5, weight=700)
     else:
         hdim(g, X(fx0), X(fx1), y3, len_lbl, size=11.5, weight=700, dash=None if measured else '8 4')
     g.poly([(X(0), y3 + 9), (X(0) + 9, y3 + 15), (X(0), y3 + 21)], fill=C['fg'])
-    g.text(X(0) + 13, y3 + 20, (wall.get('station0_print') if P else None) or wall.get('station0', '0'), size=11, weight=700)
+    g.text(X(0) + 13, y3 + 20, (wall.get('station0_print') if P else None) or wall.get('station0', 'Station 0'), size=11, weight=700)
     el, er = wall.get('end_left') or {}, wall.get('end_right') or {}
     if P:
-        # the sheet prints the end conditions; the drawing carries a graphic scale instead
         el, er = {}, {}
     stack_ends = est_w(el.get('label', ''), 10.5) + est_w(er.get('label', ''), 10.5) + 24 > Wpx
     if el.get('label'):
@@ -1078,7 +1031,6 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
             g.text(X(-cl_w), y3 + 52, 'right end: ' + er['label'], size=10.5, fill=C['muted'])
         else:
             g.text(X(L + cr_w), y3 + 38, er['label'], size=10.5, fill=C['muted'], anchor='end')
-    # corner marks at wall ends
     for key, xx in (('end_left', 0), ('end_right', L)):
         e = wall.get(key)
         if e and e.get('kind') == 'inside-corner':
@@ -1086,7 +1038,6 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
         if e and e.get('kind') == 'outside-corner':
             g.line(X(xx), Y(ceil), X(xx), Y(0), stroke=C['fg'], sw=2.6)
     if cropped:
-        # break line: the wall continues above
         zz = []
         n = max(8, int(Wpx // 26))
         for i in range(n + 1):
@@ -1095,19 +1046,16 @@ def elevation(wall, datums, fid, scale=None, target_px=700, opts=None):
     return g.render(min_width=opts.get('min_width', min(820, round(vbw * 0.92))), max_scale=opts.get('max_scale', 1.3))
 
 
-# ---------------------------------------------------------------------------
-# key plan from the preserved Magicplan vector (model geometry)
-# ---------------------------------------------------------------------------
 def plan(unit, fid, bbox, px_per_m, face_styles, title, room_fill=None, labels=None, extras=None, notes=None,
          compass_at=None, min_width=None, pad=(26, 46, 26, 14)):
-    """North-up key plan. bbox = (xmin, ymin, xmax, ymax) in metres (plan-global)."""
+    """North-up key plan."""
     x0, y0, x1, y1 = bbox
     pl, pt, pr, pb = pad
     notes = notes or []
     w = (x1 - x0) * px_per_m + pl + pr
     plan_h = (y1 - y0) * px_per_m
     h = pt + plan_h + 34 + 14 * len(notes) + pb
-    g = Svg(w, h, fid, title, 'North is up. Drawn to scale from the floor-plan scan model (model geometry).')
+    g = Svg(w, h, fid, title, 'North is up. Floor-plan outline to equal horizontal and vertical scale.')
     PX = lambda x: pl + (x - x0) * px_per_m
     PY = lambda y: pt + (y - y0) * px_per_m
     clip = f'{fid}-clip'
@@ -1122,13 +1070,12 @@ def plan(unit, fid, bbox, px_per_m, face_styles, title, room_fill=None, labels=N
     for ex in (extras or []):
         ex(g, PX, PY, px_per_m)
     g.add('</g>')
-    # trim faces
     for code, st in face_styles.items():
         fc = unit['faces'][code]
         (ax, ay), (bx, by) = fc['from'], fc['to']
         dx, dy = bx - ax, by - ay
         ln = (dx * dx + dy * dy) ** 0.5
-        nx, ny = dy / ln, -dx / ln   # points out of the room (station 0 is on the viewer's left)
+        nx, ny = dy / ln, -dx / ln
         off = st.get('off', 0.075)
         ox, oy = -nx * off, -ny * off
         for u, v in (st.get('segments') or [(0.0, 1.0)]):
@@ -1142,26 +1089,21 @@ def plan(unit, fid, bbox, px_per_m, face_styles, title, room_fill=None, labels=N
         g.text(PX(lb['at'][0]), PY(lb['at'][1]), lb['text'], size=lb.get('size', 12), fill=lb.get('fill', C['fg']),
                anchor=lb.get('anchor', 'middle'), weight=lb.get('weight'), italic=lb.get('italic', False),
                halo=lb.get('halo', True), rot=lb.get('rot'))
-    # compass
     cx, cy = compass_at or (w - 34, 34)
     g.circle(cx, cy, 15, fill='#ffffff', stroke=C['primary'], sw=1.2)
     g.poly([(cx, cy - 12), (cx - 4.5, cy + 3), (cx, cy - 1), (cx + 4.5, cy + 3)], fill=C['primary'])
     g.text(cx, cy - 19, 'N', size=12.5, weight=700, fill=C['primary'], anchor='middle')
-    # scale bar: 5 ft
     sb = 5 * 12 / unit['m_to_in'] * px_per_m
     sx, sy = pl, pt + plan_h + 20
     g.line(sx, sy, sx + sb, sy, stroke=C['fg'], sw=1.4)
     for k in (0, 1):
         g.line(sx + sb * k, sy - 4, sx + sb * k, sy + 4, stroke=C['fg'], sw=1.2)
-    g.text(sx + sb + 6, sy + 4, '5 ft · model scale', size=10.5, fill=C['muted'])
+    g.text(sx + sb + 6, sy + 4, '5 ft scale bar', size=10.5, fill=C['muted'])
     for i, nt in enumerate(notes):
         g.text(pl, sy + 22 + i * 14, nt, size=10.5, fill=C['muted'])
     return g.render(min_width=min_width)
 
 
-# ---------------------------------------------------------------------------
-# datum ladder (height stacks side by side)
-# ---------------------------------------------------------------------------
 def ladder(columns, fid, title, top=108, scale=4.1, guides=None, col_w=138, gap=64, notes=None, min_width=None):
     """columns: [{title, sub, status, bands:[{y0,y1,kind,label,status}], marks:[h,...]}]"""
     notes = notes or []
@@ -1172,7 +1114,6 @@ def ladder(columns, fid, title, top=108, scale=4.1, guides=None, col_w=138, gap=
     g = Svg(w, h, fid, title)
     Y = lambda v: MT + (top - v) * scale
     for gv in (guides or []):
-        # Draw guide across left stub and across each column, pausing across each column's mark-label gutter [x+col_w+1, x+col_w+54]
         g.line(ML - 44, Y(gv['h']), ML + col_w, Y(gv['h']), stroke=gv.get('color', C['border']), sw=gv.get('sw', 1),
                dash=gv.get('dash', '3 3'))
         for ci in range(1, n):

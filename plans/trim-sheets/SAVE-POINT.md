@@ -1,127 +1,76 @@
-# Trim plan sheets: save point, 7 Dec 2026
+# Trim plan sheets: save point, 14 Dec 2026
 
-**Status: HELD STAGED ONLY on Draft PR #24 (`[RUL-20261207-20]`, `0` trimwork pages published to `main`)** (`date -u`: `2026-12-08T08:19:55Z` · Draft PR #24 on branch `staged/trim-sheets-save-point-20261206` · **four separate individual-room Builder Plan PDFs (`[RUL-20261207-23, -47]`: Living Room 16pp, Dining Room 18pp, Bedroom 12pp, Hallway 10pp = 56 pages)** incorporating `[RUL-20261207-21..30]`, `[RUL-20261207-32..38]`, `[RUL-20261207-41..43]`, `[RUL-20261207-46..50, -52]`, the 30-item Claude Root 4-Opus Audit fix pass of `3125753`, and the 9-item + Opus pre-publish polish pass on `ce4f928` · **next action**: hold staged for non-author review and owner's final publish go `[RUL-20261206-11]`). Not a cut, order or install release. Nothing here is published to the live wiki or installed anywhere. The owner decides on publishing.
-
-This folder is one complete edition of the Unit 4 trim Builder Plan as **four separate individual-room paged PDFs** (`Living Room`, `Dining Room`, `Bedroom`, `Hallway`), with everything needed to change it and print it again. Beads `unit4-xtm`, `unit4-7b9`. Built HTML-first on GitHub (`[RUL-20261206-26, -33]`) and updated for `[RUL-20261207-03, -05, -06, -10, -13..15, -17, -20..30, -32..38, -41..43, -46..50, -52]`.
-
-If you are the next editor, read section 4, "How to change and rebuild this plan".
+**Status: FINALIZED ENGLISH BUILDER PLANS READY FOR PUBLISH TO `main`** (`date -u`: `2026-12-14T10:14:00Z` · **four separate individual-room Builder Plan PDFs: Living Room R3 [15pp], Dining Room R3 [16pp], Bedroom R4 [11pp], Hallway R5 [10pp] = 52 pages** · reconciled against `CURRENT-DECISIONS.md` [`2026-12-14`], `electrical/SPEC.md` [`Rev R13`/`R14`], `living-dining/SPEC.md`, `bedroom/SPEC.md`, `hallway/SPEC.md`, and the Dec 8 pre-publish check · Spanish `_ES` edition queued immediately after owner sign-off on these finalized English Builder Plans per the Dec 11 English-first rule).
 
 ```
 SAVE-POINT.md          this file
-living-room/           Living Room sheets: HTML and its PDF (LR-00..LR-06a, 16 pages)
-dining-room/           Dining Room sheets: HTML and its PDF (DR-00..DR-07b, 18 pages)
-bedroom/               Bedroom sheets: HTML and its PDF (BR-00..BR-04c, 12 pages)
-hallway/               Hallway sheets: HTML and its PDF (H-00..H-04a, 10 pages)
-src/                   the source: data (JSON) and generator (Python)
+living-room/           Living Room R3 HTML + PDF (LR-00..LR-06a, 15 pages)
+dining-room/           Dining Room R3 HTML + PDF (DR-00..DR-07a, 16 pages)
+bedroom/               Bedroom R4 HTML + PDF (BR-00..BR-05a, 11 pages)
+hallway/               Hallway R5 HTML + PDF (H-00..H-04b, 10 pages)
+src/                   JSON geometry + Python SVG/HTML/PDF generator & checkers
   data/                living-dining.json, bedroom.json, hallway.json, unit-plan.json, sheet-layout.json
-  build_sheet_sets.py  the builder you run
-  tools/check_sheet_sets.py
+  build_sheet_sets.py  generator (--refit --pdf)
+  tools/               check_sheet_sets.py, update_wiki_documents_json.py
 ```
 
-## 1. The four individual-room Builder Plan PDFs
+## 1. The four finalized individual-room Builder Plan PDFs (14 Dec 2026)
 
-| Room Set | Rev | PDF | Pages |
-|---|---|---|---|
-| Living Room | R2 | `living-room/Unit4-Living-Room-Trim-Plan-Sheets_R2_EN.pdf` | 16 |
-| Dining Room | R2 | `dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R2_EN.pdf` | 18 |
-| Bedroom | R3 | `bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.pdf` | 12 |
-| Hallway | R4 | `hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.pdf` | 10 |
+| Room Set | Rev | PDF | Pages | Procurement Group |
+|---|---|---|---|---|
+| Living Room | R3 | `living-room/Unit4-Living-Room-Trim-Plan-Sheets_R3_EN.pdf` | 15 | Group 1: Living + Dining Together (`1-1/4"` matching profile, `0 LF` chair rail) |
+| Dining Room | R3 | `dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R3_EN.pdf` | 16 | Group 1: Living + Dining Together (`1-1/4"` matching profile, `0 LF` chair rail) |
+| Bedroom | R4 | `bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R4_EN.pdf` | 11 | Group 2: Bedroom (`1-1/4"` frames + middle chair rail at `36"` AFF; dark color-drench) |
+| Hallway | R5 | `hallway/Unit4-Hallway-Trim-Plan-Sheets_R5_EN.pdf` | 10 | Group 3: Hallway (`1-1/4"` lower `21"` frames + `2-1/2"` gallery rail `38-1/2"`–`41"` AFF) |
 
-56 pages in all (`25` numbered base sheets: Living Room `7`, Dining Room `8`, Bedroom `5`, Hallway `5`). Letter landscape (`11 × 8.5 in.`). Every sheet has a title block with `"Builder Plan"` (`[RUL-20261207-47]`), a single-room key plan, scale bar (`1/2 in. = 1 ft` on elevations), and sheet number. Lettering is 8 pt (`10.66 CSS px`) or larger. Zero pictures, zero `$` pricing, zero crew names, zero personal first names (`"owner"` used throughout), zero decimals, and zero backend plumbing (`0` ruling IDs, `0` photo/file names, `0` internal study tags or superseded history notes on user-facing sheets `[RUL-20261207-49, -50]`).
+52 pages total (`11 × 8.5 in.` Letter landscape, `1/2 in. = 1 ft` equal H/V elevation scale, `>= 8 pt` / `10.66 CSS px` minimum lettering, `0` external assets/scripts, `0` banned internal/decimal/retired tokens).
 
-sha256 of the files in this save point:
-
-```
-d859af2b1f729f3424791e18d0a2202b8219b866b28eb0b91e4d513f44e1dc26  living-room/Unit4-Living-Room-Trim-Plan-Sheets_R2_EN.pdf
-08f7225f9c528160e6d9487574743d12b31d7fc2edc86573483348ff3a23bbf7  living-room/Unit4-Living-Room-Trim-Plan-Sheets_R2_EN.html
-a5ae5ab3d998118825ca6d01f1237097cd062d1cb37ee92e11d4379a66927597  dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R2_EN.pdf
-66ceb202ffbc028dc42fe5523884eaefb2a2a4c318e48abe6e700b6ac4dc9631  dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R2_EN.html
-5d3f6f318332e161523b9d4d830374bce59083689d8d4ff9110b6a8efa964870  bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.pdf
-d28aad6d927c820676f7fc38b75e15376041400315b822e3c9f2dd22fca291a2  bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R3_EN.html
-6f710e782a35d3a4adf5646f1f31cdd137328c6a42189b1c04df32f03b66f957  hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.pdf
-44d2462c66b1da0ebe8c299640c8bcb309abad6102872131b5abafee741ff88f  hallway/Unit4_Hallway_Three-Wall_Design-Review-Sheets_R4_EN.html
-```
-
-Source files (first 12 characters of sha256):
+### Artifact SHA-256 hashes
 
 ```
-38e70aed6cb1  src/build_sheet_sets.py
-2c9bd14726e8  src/build_trim_update.py
-91198e294f9d  src/details.py
-e78b9b840d10  src/pagekit.py
-e57a658408ef  src/trimdraw.py
-d349986d8913  src/tools/check_sheet_sets.py
-80526da1c360  src/data/bedroom.json
-7072a8d1713a  src/data/hallway.json
-88720e04dd90  src/data/living-dining.json
-7b07f1117f53  src/data/sheet-layout.json
+807da54b725557edf349fa22a5e980835896e1d71e148cf1ca721fa44f1b4ffd  living-room/Unit4-Living-Room-Trim-Plan-Sheets_R3_EN.pdf
+fc4a5144b10f97901dc3f73561b5be579c491d306e3494417af69a4178e370d8  living-room/Unit4-Living-Room-Trim-Plan-Sheets_R3_EN.html
+ccb23dccf451338fa7060673218539b8472f6612b966b594ffcdd4a4b4a8a189  dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R3_EN.pdf
+5540f533e1d55dd2812b3e6bfdd4afede1db062404b10329cfaad9acef328ef4  dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R3_EN.html
+ad46714598fa4b003b5cd2728cec63c760048d05ead4937d5ef040e210d80e97  bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R4_EN.pdf
+10a5b75f4eb05ae3b4337b934a56c33b4a32aad30097b616c6af26a1eed75323  bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R4_EN.html
+358bde02dbaee76e5282862fcfafc7292acd2f914959dbc53635dba24d665dd2  hallway/Unit4-Hallway-Trim-Plan-Sheets_R5_EN.pdf
+13f0940c20c0342e137f6eb9ff6d77b9b052e8b2c80e55c33e7463f36a6ab7a1  hallway/Unit4-Hallway-Trim-Plan-Sheets_R5_EN.html
+```
+
+### Source SHA-256 prefixes (12 chars)
+
+```
+9721e35a5ec2  src/build_sheet_sets.py
+c60c5a477fd5  src/build_trim_update.py
+fd3cbd00bf65  src/details.py
+ef2b50374368  src/pagekit.py
+f362fefbcef8  src/trimdraw.py
+d64070cbffcb  src/tools/check_sheet_sets.py
+df66cd652ee7  src/data/bedroom.json
+48a72b11e1cc  src/data/hallway.json
+42c30a580985  src/data/living-dining.json
+a4f0dc7de614  src/data/sheet-layout.json
 b6811ecbf661  src/data/unit-plan.json
 ```
 
-## 2. Locked & decided rulings incorporated on the sheets
+## 2. Key Dec 8–14 reconciliations locked into R3 / R4 / R5
 
-| What | Ledger row |
-|---|---|
-| Four separate individual-room trim Builder Plan PDFs (Living Room, Dining Room, Hallway, Bedroom) with `"Builder Plan"` in the title block and human-readable fractional/plain-language copy (`0` ruling IDs, `0` photo/file names, `0` decimals, `0` internal tags or superseded history notes on sheets). | RUL-20261207-10, RUL-20261207-23, RUL-20261207-47, RUL-20261207-49, RUL-20261207-50 |
-| Living Room & Dining Room: Option A, no middle chair rail (`0 LF`). Bedroom: Option B with a `2 in.` middle chair rail (`35–37 in.` AFF; Wall C `4 + 30-13/16 + 4 + 43 + 4 + 30-13/16 + 4 = 120-5/8 in.`). Ready-made stock, zero milling. | RUL-20261202-01, RUL-20261202-04, RUL-20261207-17 |
-| Hallway gallery chair rail height `DECIDED` (owner delegated, designer recommendation): `2-1/2 in.` chair rail at `38-1/2 to 41 in.` AFF (`HX-41` in design study record, rail top on shared `41 in.` upper-frame line of Living/Dining & Bedroom; `≈19-3/4 LF` gross / `≈18-3/4 LF` after 2 in. casing allowance, exact solver `19.66 / 18.83 LF`, never pooled with Bedroom `2 in.` rail `≈20-1/4 LF`), `21 in.` lower frames at `13-1/2 to 34-1/2 in.` AFF, and empty upper gallery wall `41 to 104 in.` AFF (superseding `39-1/2–42 in.` R3 study and retiring `HX-B` and `HX-37`, kept off user-facing sheets). | RUL-20261207-42, RUL-20261207-43, RUL-20261207-50 |
-| Confirmed vertical datums: `9-1/2 in.` baseboard top, `104 in.` rail underside (`94-1/2 in.` clear) in Dining, Bedroom & Hallway; in Living Room printed as `9-1/2 in.` confirmed baseboard top while `104 in.` room-spec rail stays `OPEN` pending re-tape (`103-1/2 in.` on fireplace photo). | RUL-20261207-21, RUL-20261207-26, RUL-20261207-27 |
-| Living south (`LS`): taped `170 in.` governs (earlier untaped scan width retired); 3 upper & 2 lower stacked frames (`≈44-1/2 in.` flanks `4 in.` off `65 in.` shelf ends + `LS-U2` locked at `≈65 in.` shelf width × `≈43-3/4 in.` at `56-1/4–100 in.` AFF, `4 in.` to side frames); all labelled *"hold 4 in, cut to fit on site"*. | RUL-20261207-26..30 |
-| Dining south (`DS`): field-taped `76-1/4 × 54-1/2 in.` 3-bay built-in buffet (`72 in.` base + `2-1/8 in.` overhangs; an original upper top piece appears not to have existed, retiring `T3`); `DS-U2` locked at `≈76-1/4 in.` mantel width × `≈37-1/2 in.` (`62-1/2–100 in.` AFF, `4 in. ` to side frames; Exception 2 `≈6-1/8 in.` beside base `LOCKED`); side gaps drawn on `146 in.` mantel-end assumption (`145-11/16 in.` full-wall tape vs `≈146-5/8 in.` superseded scan) pending re-tape. | RUL-20261204-22, RUL-20261206-16, RUL-20261207-22, -25, -26, -28, -30 |
-| No old-panel circuit reused; TWO shared daisy-chained room circuits branching from the attic spine & junction boxes (`0` old-panel circuits reused; specific circuit assignment `#10` Living & Bedroom, `#17` Dining tagged `REC` from electrical record; unused holes `"patch over"`; Face R switch-height wire box `"electrician to confirm, then patch, or as the electrician directs"`). | RUL-20261207-32, RUL-20261207-37 |
-| Ten ruled room outlets (`100%` horizontal-only; standard `4-1/2 × 2-3/4 in.` plate dimensions, plate style `OPEN`): Living `3` (`L-S1, L-S2` + `1` North `L-N1`; `0` East bay); Dining `3` (`O-1` North recommended at `71-3/4 in.` `OPEN` w/ `≈68-7/16 in.` alt + `O-2, O-3` flanking buffet; `0` on `DW`, plus `53–121-1/2 in.` AFF no-nail riser bay above `Dining Subpanel`); Bedroom `3` (`B1, B2` new bedside openings + `B3` opposite bed using the `1` existing Bedroom baseboard opening `[RUL-20261207-41]`, photo observation marked `"seen in photo, verify"`, taking new `12/2` on shared room circuit `REC: #10`); Hallway `1` (`H1` horizontal **IN the `9-1/2 in.` hallway baseboard** `[RUL-20261207-48]` on hallway side of still-open Bathroom wall `Face L`, installed **before** setting that baseboard and **before** closing the Bathroom wall, fed on Bathroom circuit `REC: #13` with 4 neutral electrician checks: `CEC 210.52(H)` vs `210.11(C)(3)` re-feed fallback, `AFCI` `210.12(A)`, Bath GFCI `LINE` vs `LOAD`, and confirming box + horizontal plate fit the `9-1/2 in.` baseboard). | RUL-20261207-03, -15, -33..38, -41, -48 |
-| Firm white colour-drench decision across walls, trim and ceilings (exact white shade and sheen ladder open). Static paged PDFs with no concept pictures; held staged unpublished. | RUL-20261206-07, -14, RUL-20261207-06, -13, -20 |
+1. **Three independent procurement groups & strict Living + Dining matching lock**:
+   - **Group 1 (Living + Dining combined)**: strictly matching `1-1/4"` solid hardwood picture-frame profile across both rooms, **NO chair rail (`0 LF`)** in either room (`416-1/2 LF` net / `479 LF` at `+15%` = **`59` `8-ft` sticks packed / `64` order** with 2-bay `DN`; `429 LF` net / `493-1/4 LF` at `+15%` = **`60` packed / `66` order** with 3-bay `DN`).
+   - **Group 2 (Bedroom independent)**: `1-1/4"` picture-frame moulding (`144 LF` net / **`20` `8-ft` sticks packed / `22` order** with `H-E`; `130 LF` net / **`18` packed / `20` order** without `H-E`) + middle chair rail centered at `36"` AFF (`20-3/8 LF` net = **`3` `8-ft` sticks packed / `4` order** with 1 stud scarf/wall, or **`2 × 12-ft` seamless / `3` order**), **monochrome dark color-drench**.
+   - **Group 3 (Hallway independent)**: `2-1/2"` gallery chair rail at `38-1/2"`–`41"` AFF (`19-2/3 LF` net = **`3` `8-ft` sticks packed / `4` order**, or **`2 × 12-ft` seamless / `3` order`; never pooled with Bedroom rail) + `21"` lower frames at `13-1/2"`–`34-1/2"` AFF (`43-7/8 LF` net = **`7` `8-ft` sticks packed / `8` order** for Option 1 `L-P2` only; `40-3/4 LF` = **`6` packed / `7` order** Option 2; `50-1/2 LF` = **`7` packed / `8` order** Option 3; `+7-5/8 LF` / `+0` to `+1` stick if `E-1` double-outlined), **white color-drench**, zero ceiling crown (`104"` upper rail stays).
+2. **Living Room `103-1/2"` confirmed rail datum**: `94"` clear wall space (`9-1/2"` base to `103-1/2"` rail underside), `58-1/2"` upper side frames (`41"`–`99-1/2"` AFF), `65" × 43-1/4"` `LS-U2` (`56-1/4"`–`99-1/2"` AFF).
+3. **Dining South `145-11/16"` single taped closure**: side flanks `26-3/4"` east / `26-11/16"` west (`4 + 26-3/4 + 4 + 76-1/4 + 4 + 26-11/16 + 4 = 145-11/16"`), retiring the old `146"` working split.
+4. **Hallway `Face R` & `H-D1` rail terminations + `H1` relocation**: `Face R` dimensioned with four `4"` gaps and three `29-7/16" × 21"` panels (`R-1`, `R-2`, `R-3`); `H-D1` shows mitred `45°` self-returns `1/4"` clear of door casings/P4, `45°` outside mitre wrap at `P0`, and square butt-and-scribe at `P7`/`P1`; `H1` relocated to `Face R` south wall opposite Bathroom horizontal in the `4"` gap above `9-1/2"` baseboard on **Circuit 12** (retiring the Dec 7 `Face L` in-baseboard Bath-circuit arrangement).
+5. **Whole-Unit Electrical Plan Rev R14 circuit sync**: Circuit `11` (`Living` + `Bedroom` daisy-chained: `L-N1`, `L-S1`, `L-S2`, `B1`, `B2`, `B3`), Circuit `12` (`Dining` + `Hallway`: `O-1`, `O-2`, `O-3`, `H1`), `"Subpanel"` nomenclature on `DW`.
+6. **Zero construction adhesive & pre-1978 lead-safe / wood-sealing order of work**: `18-ga` `2"` brads into studs + `23-ga` opposing angled pins into wood lath (`23-ga` short pins only on pocket piers & Subpanel riser bay; `15-ga`/`16-ga` `2-1/2"` finish nails into studs on rails & `DW` baseboard infill), prime/seal all faces, backs, and cut ends, `4"` spacer block check against existing rails/baseboards.
 
-## 3. Open items printed as OPEN on the sheets
-
-| Item | Open question / working value | Where drawn |
-|---|---|---|
-| Object gap (`8 in.`) | `≈8 in.` clear vertical gap above `48-1/4 in.` fireplace shelf (`LS-U2`) and `54-1/2 in.` buffet top (`DS-U2`) is a working value open for owner | LR-03..03b, DR-04..04a |
-| Living `LN` bays, rail & untaped walls | `LN` `27/54/27` (`1:2:1`) vs. three equal frames; Living rail `104 in.` spec vs `103-1/2 in.` fireplace photo; unverified `LN` (`124 in.` note vs `≈127-13/16 in.` scan + switch clash on `IMG_0787`) & `LW`/`DE` (`IMG_0789` flared head-casing ears) | LR-00..06, DR-03 |
-| Dining `DN` count & `DS` side-gap edge | `DN` two equal `42-1/2 in.` bays vs. three frames across `≈97 in.` clear run (+ `DN-U1` switch clash); re-tape `DS` `35-3/16 in.` L & `34-9/16 in.` R gaps to both `76-1/4 in.` mantel ends and `72 in.` cabinet base | DR-00, DR-02, DR-04, DR-04a |
-| Outlet stations & spacing | Exact taped stations for all 10 ruled outlets (`L-N1, L-S1, L-S2, O-1..O-3, B1..B3, H1`); electrician confirms wall-spacing (>3) and Hallway `H1` (`CEC 210.52(H)` / `210.11(C)(3)`, `AFCI` `210.12(A)`, Bath GFCI `LINE` vs `LOAD`, and `9-1/2 in.` baseboard box/plate fit `[RUL-20261207-48]`) | LR-02/05b, DR-02/06b, BR-02..04b, H-00/02 |
-| Bedroom `H-E` & split threshold | Whether to install or omit `H-E` (`67 × 17-1/2 in.`, dashed) behind bed; split threshold (`~60 in.` vs `48 in.`) with named wide-frame exceptions (54 in. Living north centre, ≈65 in. Living overmantel, ≈76-1/4 in. Dining over-buffet, 67 in. Bedroom headboard) | BR-00/02/04c, LR-01, DR-01, BR-01 |
-| Hallway pier & outline choices | Face L frames-on-piers (`L-P2 only` `43-7/8 LF` [`43.90`], `L-P3 only` `40-3/4 LF` [`40.75`], or `both L-P2 + L-P3` `50-1/2 LF` [`50.50`] single `E-1`; unframed pier is `rail only`, never called `"plain"`), Face E single vs. double outline (`+7-5/8 LF` [`+7.60`]), narrow end piers (`L-P1` & `Face R` west pier), and `Face R` switch-height open wire box `HOLD` (`≈3–7 in.` above `41 in.` rail) | H-00..04a |
-| Profile SKU, plate style & white shade | Counter-match `1-1/4 in.` profile (`Ornamental 589` vs `House of Fara 719`); plate style selection (confirming standard `4-1/2 × 2-3/4 in.` height); exact white shade & sheen ladder | LR-06a, DR-07a, BR-04c, H-04a, covers |
-
-## 4. How to change and rebuild this plan
-
-Edit geometry in `src/data/{living-dining,bedroom,hallway}.json` or wording/layout in `src/build_trim_update.py` and `src/build_sheet_sets.py`, then run from `plans/trim-sheets/`:
-
-```bash
-python3 -B src/build_sheet_sets.py --refit --pdf
-python3 -B src/tools/check_sheet_sets.py
-```
-
-Each room's static `.html` file is self-contained (inline SVG, zero scripts/external assets) and prints 1:1 to its `.pdf` in plain Google Chrome (`Letter` landscape, `0` margins).
-
-## 5. Checks run on this save point (`2026-12-08T08:19:55Z`)
+## 3. Checks run (`2026-12-14T10:13Z`)
 
 | Check | Result |
 |---|---|
-| `python3 -B src/build_sheet_sets.py --refit --pdf` | `16 + 18 + 12 + 10 = 56` sheets across 4 individual-room PDFs (`792 × 612 pt`) |
-| `python3 -B src/tools/check_sheet_sets.py` | **`CHECKS PASS`, `0` findings** across 56 pages and `1,759` drawing labels (`476 + 533 + 414 + 336`), including `.box, .card, .src` horizontal overflow check, `rect[data-frame-inner]` inner-moulding label-fit gate, `0` banned backend/decimal/shorthand/scale tokens (`0` `RUL-*`, `0` `IMG_*`, `0` file names, `0` `\d+\.\d+`, `0` `HX-*`, `0` `true scale`/`1:1`/`Magicplan`), and `0` `src/*.py` personal-name or retired-dimension hits; smallest lettering `10.66 px` (`8.00 pt`); `0` outside files/scripts |
-| Visual PNG inspection (`Playwright` + Chrome) | All 56 rendered `.sheet` PNGs rendered to `/private/tmp/trim-r3-fix-pngs/` and visually inspected (`0` `CL` crossings on `LR-03` & `DR-04`, `0` inner-frame label crossings across all sets, `H-02`/`H-02a` `H1` unobstructed inside `9-1/2 in.` baseboard with leader to `4 in.` gap, `DR-05`/`DR-05a` `53–121-1/2 in.` no-nail riser bay + dashed `DW-U2`/`DW-L2`, `H-04` clean 3-column room-band alignment) |
-| Staged branch gate (`[RUL-20261207-20]`) | Pushed to `origin/staged/trim-sheets-save-point-20261206` (Draft PR #24) ONLY; `0` trimwork pages on `origin/main` |
-
-## 6. Canonical specialist skills loaded (`read_file`) & calculator receipts (`[RUL-20261204-03]`, `[RUL-20261207-46..50, -52]`)
-
-- **Skills loaded (`read_file`):**
-  1. `/Users/tisavo/Agent-Skills/skills/plan-producer/SKILL.md` (`2026-12-08-r10`, refreshed across `2026-12-07-r5` and `2026-12-07-r3` from `2026-12-06-r2` for §0A Builder Plan / Guided Plan / Interactive Plan, §4 human readability & backend plumbing off user-facing sheets, and §6 3-reviewer standard `[RUL-20261207-47, -49, -50, -52]`) + `references/review-checklist.md`
-  2. `/Users/tisavo/Agent-Skills/skills/unit4-plan-producer/SKILL.md` (`2026-12-07-r2`, refreshed from `2026-12-07-r1`) + `references/specialists-unit4.md`
-  3. `/Users/tisavo/Agent-Skills/skills/builder-drawings/SKILL.md` (`2026-12-07-r6`, refreshed across `2026-12-07-r5` / `-r4` from `2026-12-06-r3` for §2.4 one fact one value, §2.5 `LOCKED` vs `DECIDED`/`REC`/`OPEN`, §3.5 equal horizontal and vertical scale, §3.10–12 cover-plate clearance against trim, and §4 frame-edge/decimal/tag checker scope)
-  4. `/Users/tisavo/Agent-Skills/skills/unit4-interactive-plan-builder/SKILL.md` (`2026-12-08-r9`, refreshed from `2026-12-07-r2` / `-r1`)
-  5. `/Users/tisavo/Agent-Skills/skills/unit4-ux-ui-and-usability/SKILL.md` (`2026-12-07-r5`, refreshed from `2026-12-04-r4`)
-  6. `/Users/tisavo/Agent-Skills/skills/interior-designer/SKILL.md` (`2026-12-04-r2`)
-  7. `/Users/tisavo/Agent-Skills/skills/unit4-interior-designer/SKILL.md` (`2026-12-04-r2`)
-  8. `/Users/tisavo/Agent-Skills/skills/design-color-cohesion/SKILL.md` (`2026-12-04-r1`)
-  9. `/Users/tisavo/Agent-Skills/skills/millwork-paneling-moulding/SKILL.md` (`2026-12-04-r3`)
-  10. `/Users/tisavo/Agent-Skills/skills/trade-carpentry/SKILL.md` (`2026-12-04-r1`)
-  11. `/Users/tisavo/Agent-Skills/skills/cabinet-schedule/SKILL.md` (`2026-12-04-r1`)
-  12. `/Users/tisavo/Agent-Skills/skills/unit4-electrical-specialist/SKILL.md` (`2026-11-30-r6`)
-  13. `/Users/tisavo/Agent-Skills/skills/sf-code-check/SKILL.md` (`2026-12-04-r3`)
-  14. `/Users/tisavo/Agent-Skills/skills/renovation-governing-docs/SKILL.md` (`2026-12-04-r2`)
-  15. `/Users/tisavo/Agent-Skills/skills/verification-before-completion/SKILL.md` (`2026-12-07-r8`)
-- **Specialist suite & Hallway `38-1/2–41 in.` (`13-1/2–34-1/2 in.` `21 in.` lower frames, `38-1/2–41 in.` `2-1/2 in.` rail) calculator receipts:**
-  - `specialist_suite.py brief millwork-paneling-moulding --json` (exit `0`, `pack_id: carpentry.millwork-paneling-moulding`, `schema_version: 1.1.0`)
-  - `.agents/skills/millwork-paneling-moulding/scripts/stick_yield_and_bay_solver.py` (`bays` + `sticks --stock 96 --json`, exit `0`): `Face E` `32.577 × 21 in.` (`closure_within_16th: true`); `Face L` `L-P2` `37.5 × 21 in.` (`true`), `L-P3` `18.625 × 21 in.` (`true`); `Face R` `3 × 29.4375 × 21 in.` (`true`); single-outline `E-1` kerf-aware `8-ft` sticks: `L-P2 only` `43.90 LF` (`43-7/8 LF`, `7` sticks, `21.61%` offcut), `L-P3 only` `40.75 LF` (`40-3/4 LF`, `6` sticks, `15.10%` offcut), `both L-P2 + L-P3` `50.50 LF` (`50-1/2 LF`, `7` sticks, `9.82%` offcut); double-outline `E-1` `+7.60 LF` (`+7-5/8 LF`, `51.49 / 48.35 / 58.10 LF` = `≈51-1/2 / ≈48-3/8 / ≈58-1/8 LF` after casing, or `52.66 / 49.18 / 59.61 LF` = `≈52-3/4 / ≈49-1/4 / ≈59-5/8 LF` pre-casing); `2-1/2 in.` rail `19.66 LF` (`≈19-3/4 LF`) gross / `18.83 LF` (`≈18-3/4 LF`) after 2 in. casing allowance.
+| `python3 -B src/build_sheet_sets.py --refit --pdf` | `15 + 16 + 11 + 10 = 52` pages (`792 × 612 pt`) |
+| `python3 -B src/tools/check_sheet_sets.py` | **`CHECKS PASS` (`0` findings across 52 pages and `1,587` drawing labels; min text `10.66 px` / `8.00 pt`; `0` banned tokens; `0` external files/scripts)** |
+| `python3 tools/check_print_sheets.py` | **`PRINT SHEETS PASS (0 findings) {}`** across all 4 HTMLs |
+| Visual PNG inspection | Rendered & inspected all 4 full-set contact sheets (`living_r3`, `dining_r3_v2`, `bedroom_r4_v2`, `hallway_r5_v2`): zero label collisions, zero orphan continuation pages |
