@@ -224,7 +224,7 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         '  <div class="card" style="flex:1; justify-content:space-between;">'
         '    <div>'
         f'      <div class="key-bar">{htxt(tag_key)}</div>'
-        f'      <h2>{htxt(tr(lang, "Owner Decisions: Locked, Parked & Open Field Checks", "Decisiones de Propietaria: Fijos, en Espera y Puntos Abiertos"))}</h2>'
+        f'      <h2>{htxt(tr(lang, "Owner Decisions: Locked & Open Field Checks", "Decisiones de Propietaria: Fijos, en Espera y Puntos Abiertos"))}</h2>'
         f'      <table class="compact-tbl"><tbody>{dec_rows}</tbody></table>'
         '    </div>'
         f'    <div class="note-box nb-open"><strong>{htxt(tr(lang, "PRE-CUT FIELD WRITE-IN:", "REGISTRO EN OBRA ANTES DE CORTAR:"))}</strong> '
@@ -235,7 +235,7 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
     sheets.append(
         sheet_wrap(
             "BW-01", 1, total, kicker,
-            tr(lang, 'BW-01 — Room Key Plan, Terms & Locked 7-1/4" Pine vs. Parked and Open Decisions', 'BW-01 — Planta Llave, Términos y Decisiones Fijas de Pino 7-1/4" vs. en Espera y Abiertas'),
+            tr(lang, 'BW-01 — Room Key Plan, Terms & Locked 7-1/4" Pine & Open Decisions', 'BW-01 — Planta Llave, Términos y Decisiones Fijas de Pino 7-1/4" vs. en Espera y Abiertas'),
             tr(lang, "Staged Draft · Equal Scale", "Borrador · Escala Igual"),
             bw01_body, ftr_l, ftr_r,
             f'<div class="gate-bar"><strong>{htxt(h1_ptr)}</strong></div>',
@@ -280,7 +280,7 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
     w_rows = [
         (tr(lang, "West Baseboard", "Base Oeste"), tr(lang, '0" – 45-3/8" (7-1/4" pine on 1/8" shims)', '0" – 45-3/8" (pino 7-1/4" sobre calzas 1/8")'), "1"),
         (tr(lang, "Stile 1 (Left)", "Montante 1 (Izq.)"), tr(lang, '0" – 2-1/2" (29-3/8" tall, nails to stud)', '0" – 2-1/2" (alto 29-3/8", clavado a poste)'), "3"),
-        (tr(lang, "Bay 1 (Left)", "Panel 1 (Izq.)"), tr(lang, '2-1/2" – 14-1/4" (11-3/4" bay · 9-5/8" × 27-1/4" sight)', '2-1/2" – 14-1/4" (vano 11-3/4" · 9-5/8"×27-1/4" libre)'), "13"),
+        (tr(lang, "Bay 1 (Left)", "Panel 1 (Izq.)"), tr(lang, '2-1/2" – 14-1/4" (11-3/4" bay · 9-5/8" × 27-1/4" sight)', '2-1/2" – 14-1/4" (vano 11-3/4" · 9-5/8"×27-1/4" libre)'), "11"),
         (tr(lang, "Stile 2", "Montante 2"), tr(lang, '14-1/4" – 16-3/4" (nail 2-1/2" 15-ga SS into stud; no glue)', '14-1/4" – 16-3/4" (clavar 2-1/2" a riel y base)'), "3"),
         (tr(lang, "Bay 2 (Center)", "Panel 2 (Centro)"), tr(lang, '16-3/4" – 28-5/8" (11-7/8" bay · 9-3/4"×27-1/4" sight)', '16-3/4" – 28-5/8" (vano 11-7/8" · 9-3/4"×27-1/4" libre)'), "12"),
         (tr(lang, "Stile 3", "Montante 3"), tr(lang, '28-5/8" – 31-1/8" (nail 2-1/2" 15-ga SS into stud; no glue)', '28-5/8" – 31-1/8" (clavar 2-1/2" a riel y base)'), "3"),
@@ -500,9 +500,18 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         from fractions import Fraction
         q = Fraction(x).limit_denominator(16); w = int(q); r = q - w
         return f'{w}-{r.numerator}/{r.denominator}"' if (w and r) else (f'{w}"' if not r else f'{r.numerator}/{r.denominator}"')
+    def _cuts(st):
+        from collections import Counter
+        lab = [tr(lang, c["label_en"], c["label_es"]) for c in st["cuts"]]
+        if st["group"] == "bead":
+            cnt = Counter(_fr(c["len_in"]) for c in st["cuts"])
+            return " + ".join(f"{n} × {k}" for k, n in cnt.items())
+        if st["group"] == "stile":
+            return f'3 × {_fr(st["cuts"][0]["len_in"])}'
+        return " + ".join(lab)
     sk_rows = [
         (st["no"], tr(lang, st["type_en"], st["type_es"]),
-         " + ".join(tr(lang, c["label_en"], c["label_es"]) for c in st["cuts"]), st["offcut_frac"])
+         _cuts(st), st["offcut_frac"])
         for st in data["sticks_18_schedule"]
     ]
     sk_tbl = "".join(
@@ -593,7 +602,7 @@ def build_guided_html(data: Dict[str, Any], lang: str = "en") -> str:
     sheets.append(part("G-01", 2, "Part 1 — Before You Cut: Edges, Tapes & the Base on All Three Walls", "Part 1 of 5",
         [svgd.svg_wall_section_43(data, lang, 470, 530), svgd.svg_exploded_stack(data, lang, 400, 540)],
         ["Wait until the 43\" window stool, the door casing, the 1-5/8\" East furring and the 35\" tile edges are in.",
-         f'Tape the three clear spans: West (~45-1/2\"), East (~47-1/8\"), South clear wood. Write them on Sheet G-00.',
+         f'Tape the three clear spans: West (~45-1/2\"), East (~47-1/8\"), South clear wood. Write them here: West ____ in. · East ____ in. · South ____ in.',
          "Set 1/8\" shims on the floor along each wall.",
          "Cut the 1×8 base to the taped spans. Seal every fresh cut end.",
          "Nail the base into studs with 2-1/2\" 15-ga stainless finish nails. No adhesive.",

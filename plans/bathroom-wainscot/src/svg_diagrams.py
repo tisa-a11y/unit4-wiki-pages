@@ -1025,8 +1025,8 @@ def svg_wood_to_tile_joint(data: Dict[str, Any], lang: str, W: int = 410, H: int
             p.append(rect(ox, oy, 0.125, 0, 5.4, fur, FUR, "#a16207"))
         face = fur + 0.5 + 0.75 if proud else 1.25
         dw1 = fur + 0.5 if proud else 0.5
-        p.append(rect(ox, oy, 0.125, fur, 5.4, dw1, DW, "#64748b"))
         if proud:
+            p.append(rect(ox, oy, 0.125, fur, 5.4, dw1, DW, "#64748b"))
             p.append(rect(ox, oy, 0.125, 0.875, 0.875, face, PINE, "#15803d", 1.4))      # end-cap return
             p.append(rect(ox, oy, 0.875, dw1, 5.4, face, PINE, "#15803d", 1.4))           # stile
             p.append(rect(ox, oy, 0.0, 0.5, 0.125, 0.875, SIL, "#0284c7", 1.0))
@@ -1037,7 +1037,7 @@ def svg_wood_to_tile_joint(data: Dict[str, Any], lang: str, W: int = 410, H: int
             p.append(rect(ox, oy, 0.125, 0, 5.4, 0.5, DW, "#64748b"))
             p.append(rect(ox, oy, 0.125, 0.5, 2.625, 1.25, PINE, "#15803d", 1.4))
             p.append(rect(ox, oy, 0.0, 0.875, 0.125, 1.25, SIL, "#0284c7", 1.0))
-            p.append(f'<path d="M {ox + 0.125 * s:.1f},{oy + 0.125 * s:.1f} L {ox + 0.125 * s:.1f},{oy + (face + 0.75) * s:.1f} L {ox + 5.4 * s:.1f},{oy + (face + 0.75) * s:.1f}" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="5 3"/>')
+            p.append(f'<path d="M {ox + 0.125 * s:.1f},{oy + 0.5 * s:.1f} L {ox + 0.125 * s:.1f},{oy + (face + 0.75) * s:.1f} L {ox + 5.4 * s:.1f},{oy + (face + 0.75) * s:.1f}" fill="none" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="5 3"/>')
             notes = [tr(lang, 'Pine face flush with the tile;', 'Pino a ras del azulejo;'), tr(lang, '1/8" Frost silicone joint;', 'junta Frost 1/8";'),
                      tr(lang, '1×2 cap mitered back to', 'tapa 1×2 con inglete'), tr(lang, 'the wall (self-return).', 'de regreso al muro.')]
         cx = ox - 0.0
@@ -1051,7 +1051,7 @@ def svg_wood_to_tile_joint(data: Dict[str, Any], lang: str, W: int = 410, H: int
         p.append(f'<rect x="{x}" y="{yk}" width="12" height="12" fill="{c}" stroke="#334155" stroke-width="1"/>')
         p.append(lbl(x + 16, yk + 10, n, "start", "#334155", 10.6, "700"))
     p.append(lbl(16, 478, tr(lang, 'Dashed purple = 1×2 cap at 43" seen from above.', 'Morado punteado = tapa 1×2 a 43".'), "start", "#6d28d9", 10.6, "700"))
-    p.append(scale_bar_svg(160.0, 508.0, s, 6, lang, '~1-1/4" = 1"'))
+    p.append(scale_bar_svg(160.0, 508.0, s, 6, lang, '~1-7/8" = 1\'-0"'))
     p.append('</svg>')
     return "".join(p)
 
@@ -1113,7 +1113,7 @@ def svg_18_stick_cut_map(data: Dict[str, Any], lang: str, W: int = 610, H: int =
         ry = oy + idx * row_h + 2.0
         bh = 19.5
         fill, stroke, fg = palette[st["group"]]
-        st_lbl = tr(lang, st["type_en"], st["type_es"]).replace(" Pine", "").replace(" Bead", "")[:13]
+        st_lbl = tr(lang, st["type_en"], st["type_es"]).replace(" Pine", "").replace(" Bead", "").replace(" + Corner Stile", "+").replace(" Top Rail", " Rail")
         p.append(f'<text x="6" y="{ry + 14.2:.1f}" font-size="10.8" font-weight="800" fill="#0f172a">{esc(st["no"])}</text>')
         p.append(f'<text x="26" y="{ry + 14.2:.1f}" font-size="10.8" font-weight="700" fill="#334155">{esc(st_lbl)}</text>')
         cur_in = 0.0
@@ -1183,6 +1183,6 @@ def svg_exploded_stack(data: Dict[str, Any], lang: str, W: int = 430, H: int = 5
     p.append(f'<text x="{x0:.1f}" y="{H - 24:.1f}" font-size="10.8" font-weight="700" fill="#334155">{esc(_cl[0] + " +")}</text>')
     if len(_cl) > 1:
         p.append(f'<text x="{x0:.1f}" y="{H - 10:.1f}" font-size="10.8" font-weight="700" fill="#334155">{esc("29-3/8" + _cl[1])}</text>')
-    p.append(scale_bar_svg(255.0, 205.0, s, 12, lang, '~7/8" = 1\'-0"'))
+    p.append(scale_bar_svg(255.0, 205.0, s, 12, lang, '~1-3/16" = 1\'-0"'))
     p.append('</svg>')
     return "".join(p)
