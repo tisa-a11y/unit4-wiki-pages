@@ -1,0 +1,1090 @@
+{
+ "lr": {
+  "LR-00": [
+   {
+    "sid": "LR-00",
+    "title": "Cover: locked rules & field checks",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "LR-00a",
+    "title": "How to read this plan; sheet list",
+    "blocks": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "sid": "LR-00b",
+    "title": "Living Room key plan",
+    "blocks": [
+     7
+    ]
+   }
+  ],
+  "LR-01": [
+   {
+    "sid": "LR-01",
+    "title": "Vertical heights & frame corners",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "LR-01a",
+    "title": "Frame corner & tape-fit order",
+    "blocks": [
+     3
+    ]
+   }
+  ],
+  "LR-02": [
+   {
+    "sid": "LR-02",
+    "title": "Living north (LN): 1:2:1 vs 3 bays",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "LR-03": [
+   {
+    "sid": "LR-03",
+    "title": "Living south (LS): 170\" fireplace",
+    "blocks": []
+   },
+   {
+    "sid": "LR-03a",
+    "title": "Living south (LS): overmantel detail",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "sid": "LR-03b",
+    "title": "Living south (LS): 170\" fireplace, continued",
+    "blocks": [
+     5
+    ]
+   }
+  ],
+  "LR-04": [
+   {
+    "sid": "LR-04",
+    "title": "Living west (LW): pocket-door wall",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "LR-04a",
+    "title": "Living west (LW): pocket-pier detail",
+    "blocks": [
+     4
+    ]
+   }
+  ],
+  "LR-05": [
+   {
+    "sid": "LR-05",
+    "title": "Living Room receptacles (Circuit 11)",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "LR-05a",
+    "title": "Living Room receptacle locations",
+    "blocks": [
+     4,
+     5
+    ]
+   }
+  ],
+  "LR-06": [
+   {
+    "sid": "LR-06",
+    "title": "Schedule & Living + Dining takeoff",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "LR-06a",
+    "title": "Stock, fastening & order of work",
+    "blocks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ "dr": {
+  "DR-00": [
+   {
+    "sid": "DR-00",
+    "title": "Cover: locked rules & field checks",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "DR-00a",
+    "title": "How to read this plan; sheet list",
+    "blocks": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "sid": "DR-00b",
+    "title": "Dining Room key plan",
+    "blocks": [
+     7
+    ]
+   }
+  ],
+  "DR-01": [
+   {
+    "sid": "DR-01",
+    "title": "Vertical heights & frame corners",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "DR-01a",
+    "title": "Frame corner & tape-fit order",
+    "blocks": [
+     3
+    ]
+   }
+  ],
+  "DR-02": [
+   {
+    "sid": "DR-02",
+    "title": "Dining north (DN): 2 vs 3 bays, O-1",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "DR-03": [
+   {
+    "sid": "DR-03",
+    "title": "Dining east (DE): pocket-door wall",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "DR-03a",
+    "title": "Dining east (DE): pocket-pier detail",
+    "blocks": [
+     4
+    ]
+   }
+  ],
+  "DR-04": [
+   {
+    "sid": "DR-04",
+    "title": "Dining south (DS): 145-11/16\" buffet",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "DR-04a",
+    "title": "Dining south (DS): taped dimensions",
+    "blocks": [
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "DR-05": [
+   {
+    "sid": "DR-05",
+    "title": "Dining west (DW): window and Subpanel wall",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "sid": "DR-05a",
+    "title": "Dining west (DW): Subpanel detail",
+    "blocks": [
+     5
+    ]
+   }
+  ],
+  "DR-06": [
+   {
+    "sid": "DR-06",
+    "title": "Dining Room receptacles (Circuit 12)",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "DR-06a",
+    "title": "Dining Room receptacle locations",
+    "blocks": [
+     4,
+     5
+    ]
+   }
+  ],
+  "DR-07": [
+   {
+    "sid": "DR-07",
+    "title": "Schedule & Living + Dining takeoff",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "DR-07a",
+    "title": "Stock, fastening & order of work",
+    "blocks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ "br": {
+  "BR-00": [
+   {
+    "sid": "BR-00",
+    "title": "Cover: locked rules & field checks",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "BR-00a",
+    "title": "How to read this plan; sheet list",
+    "blocks": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "sid": "BR-00b",
+    "title": "Bedroom key plan",
+    "blocks": [
+     7
+    ]
+   }
+  ],
+  "BR-01": [
+   {
+    "sid": "BR-01",
+    "title": "Heights, rail ends & frame corners",
+    "blocks": [
+     0,
+     1
+    ]
+   },
+   {
+    "sid": "BR-01a",
+    "title": "Chair rail ends & stock lengths",
+    "blocks": [
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "BR-01b",
+    "title": "Frame corner & tape-fit order",
+    "blocks": [
+     4
+    ]
+   }
+  ],
+  "BR-02": [
+   {
+    "sid": "BR-02",
+    "title": "Wall A: north headboard wall",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "BR-03": [
+   {
+    "sid": "BR-03",
+    "title": "Wall C: south wall opposite bed",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "BR-04": [
+   {
+    "sid": "BR-04",
+    "title": "Bedroom receptacles (Circuit 11)",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "BR-05": [
+   {
+    "sid": "BR-05",
+    "title": "Bedroom schedule & stick takeoff",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "BR-05a",
+    "title": "Bedroom stock & order of work",
+    "blocks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ "h": {
+  "H-00": [
+   {
+    "sid": "H-00",
+    "title": "Cover: locked rules & field checks",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "H-00a",
+    "title": "How to read this plan; sheet list",
+    "blocks": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "sid": "H-00b",
+    "title": "Hallway key plan",
+    "blocks": [
+     7
+    ]
+   }
+  ],
+  "H-01": [
+   {
+    "sid": "H-01",
+    "title": "Face E: entry face (32-9/16\" × 21\" panel)",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "sid": "H-01a",
+    "title": "Hallway rail ends & frame corner",
+    "blocks": [
+     5,
+     6
+    ]
+   }
+  ],
+  "H-02": [
+   {
+    "sid": "H-02",
+    "title": "Face L: north doorway wall (middle panel)",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "H-03": [
+   {
+    "sid": "H-03",
+    "title": "Face R: south wall (3 panels & H1)",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "H-04": [
+   {
+    "sid": "H-04",
+    "title": "Hallway band alignment & takeoff",
+    "blocks": [
+     0,
+     1
+    ]
+   },
+   {
+    "sid": "H-04a",
+    "title": "Hallway stock & fastening",
+    "blocks": [
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "H-04b",
+    "title": "Hallway stock, fastening & order",
+    "blocks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ "lr_es": {
+  "LR-00": [
+   {
+    "sid": "LR-00",
+    "title": "Portada: reglas fijas y revisión en obra",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "LR-00a",
+    "title": "Cómo leer este plano; índice de hojas",
+    "blocks": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "sid": "LR-00b",
+    "title": "Planta llave de Sala",
+    "blocks": [
+     7
+    ]
+   }
+  ],
+  "LR-01": [
+   {
+    "sid": "LR-01",
+    "title": "Alturas verticales y esquinas de marcos",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "LR-01a",
+    "title": "Esquina típica y orden con cinta",
+    "blocks": [
+     3
+    ]
+   }
+  ],
+  "LR-02": [
+   {
+    "sid": "LR-02",
+    "title": "Sala norte (LN): 1:2:1 vs 3 tramos",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "LR-03": [
+   {
+    "sid": "LR-03",
+    "title": "Sala sur (LS): chimenea de 170\"",
+    "blocks": []
+   },
+   {
+    "sid": "LR-03a",
+    "title": "Sala sur (LS): detalle sobre repisa",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "sid": "LR-03b",
+    "title": "Sala sur (LS): chimenea de 170\" (cont.)",
+    "blocks": [
+     5
+    ]
+   }
+  ],
+  "LR-04": [
+   {
+    "sid": "LR-04",
+    "title": "Sala oeste (LW): puerta corrediza",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "LR-04a",
+    "title": "Sala oeste (LW): detalle corredizo",
+    "blocks": [
+     4
+    ]
+   }
+  ],
+  "LR-05": [
+   {
+    "sid": "LR-05",
+    "title": "Contactos de Sala (Circuito 11)",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "LR-05a",
+    "title": "Ubicación de contactos en Sala",
+    "blocks": [
+     4,
+     5
+    ]
+   }
+  ],
+  "LR-06": [
+   {
+    "sid": "LR-06",
+    "title": "Marcos y tiras Sala + Comedor",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "LR-06a",
+    "title": "Perfiles, fijación y orden de trabajo",
+    "blocks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ "dr_es": {
+  "DR-00": [
+   {
+    "sid": "DR-00",
+    "title": "Portada: reglas fijas y revisión en obra",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "DR-00a",
+    "title": "Cómo leer este plano; índice de hojas",
+    "blocks": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "sid": "DR-00b",
+    "title": "Planta llave de Comedor",
+    "blocks": [
+     7
+    ]
+   }
+  ],
+  "DR-01": [
+   {
+    "sid": "DR-01",
+    "title": "Alturas verticales y esquinas de marcos",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "DR-01a",
+    "title": "Esquina típica y orden con cinta",
+    "blocks": [
+     3
+    ]
+   }
+  ],
+  "DR-02": [
+   {
+    "sid": "DR-02",
+    "title": "Comedor norte (DN): 2 vs 3 tramos, O-1",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "DR-03": [
+   {
+    "sid": "DR-03",
+    "title": "Comedor este (DE): puerta corrediza",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "DR-03a",
+    "title": "Comedor este (DE): detalle corredizo",
+    "blocks": [
+     4
+    ]
+   }
+  ],
+  "DR-04": [
+   {
+    "sid": "DR-04",
+    "title": "Comedor sur (DS): trinchador de 145-11/16\"",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "DR-04a",
+    "title": "Comedor sur (DS): medidas con cinta",
+    "blocks": [
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "DR-05": [
+   {
+    "sid": "DR-05",
+    "title": "Comedor oeste (DW): ventana y Subtablero",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "sid": "DR-05a",
+    "title": "Comedor oeste (DW): detalle de Subtablero",
+    "blocks": [
+     5
+    ]
+   }
+  ],
+  "DR-06": [
+   {
+    "sid": "DR-06",
+    "title": "Contactos de Comedor (Circuito 12)",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "DR-06a",
+    "title": "Ubicación de contactos en Comedor",
+    "blocks": [
+     4,
+     5
+    ]
+   }
+  ],
+  "DR-07": [
+   {
+    "sid": "DR-07",
+    "title": "Marcos y tiras Sala + Comedor",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "DR-07a",
+    "title": "Perfiles, fijación y orden de trabajo",
+    "blocks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ "br_es": {
+  "BR-00": [
+   {
+    "sid": "BR-00",
+    "title": "Portada: reglas fijas y revisión en obra",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "BR-00a",
+    "title": "Cómo leer este plano; índice de hojas",
+    "blocks": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "sid": "BR-00b",
+    "title": "Planta llave de Recámara",
+    "blocks": [
+     7
+    ]
+   }
+  ],
+  "BR-01": [
+   {
+    "sid": "BR-01",
+    "title": "Alturas, remates de riel y esquinas",
+    "blocks": [
+     0,
+     1
+    ]
+   },
+   {
+    "sid": "BR-01a",
+    "title": "Remates de guardasilla y largos de tira",
+    "blocks": [
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "BR-01b",
+    "title": "Esquina típica y orden con cinta",
+    "blocks": [
+     4
+    ]
+   }
+  ],
+  "BR-02": [
+   {
+    "sid": "BR-02",
+    "title": "Muro A: muro norte de cabecera",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  ],
+  "BR-03": [
+   {
+    "sid": "BR-03",
+    "title": "Muro C: muro sur frente a cama",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "BR-04": [
+   {
+    "sid": "BR-04",
+    "title": "Contactos de Recámara (Circuito 11)",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "BR-05": [
+   {
+    "sid": "BR-05",
+    "title": "Tabla de marcos y tiras de Recámara",
+    "blocks": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "BR-05a",
+    "title": "Perfiles y orden de trabajo en Recámara",
+    "blocks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ]
+ },
+ "h_es": {
+  "H-00": [
+   {
+    "sid": "H-00",
+    "title": "Portada: reglas fijas y revisión en obra",
+    "blocks": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "sid": "H-00a",
+    "title": "Cómo leer este plano; índice de hojas",
+    "blocks": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   {
+    "sid": "H-00b",
+    "title": "Planta llave de Pasillo",
+    "blocks": [
+     7
+    ]
+   }
+  ],
+  "H-01": [
+   {
+    "sid": "H-01",
+    "title": "Cara E: entrada (marco 32-9/16\" × 21\")",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "sid": "H-01a",
+    "title": "Remates de riel y esquina típica en Pasillo",
+    "blocks": [
+     5,
+     6
+    ]
+   }
+  ],
+  "H-02": [
+   {
+    "sid": "H-02",
+    "title": "Cara L: muro norte (marco central)",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "H-03": [
+   {
+    "sid": "H-03",
+    "title": "Cara R: muro sur (3 marcos y H1)",
+    "blocks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "H-04": [
+   {
+    "sid": "H-04",
+    "title": "Franjas y tiras de Pasillo",
+    "blocks": [
+     0,
+     1
+    ]
+   },
+   {
+    "sid": "H-04a",
+    "title": "Cuantificación de molduras de Pasillo",
+    "blocks": [
+     2,
+     3
+    ]
+   },
+   {
+    "sid": "H-04b",
+    "title": "Perfiles, fijación y orden en Pasillo",
+    "blocks": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ]
+   }
+  ]
+ }
+}
