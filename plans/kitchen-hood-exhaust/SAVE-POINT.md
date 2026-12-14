@@ -1,4 +1,282 @@
-# SAVE-POINT — Isolated Kitchen Hood Exhaust & Flat-Roof Penetration Plans (`plans/kitchen-hood-exhaust/`, Rev R10)
+# Kitchen hood exhaust R14 (EN + ES) · Visual DIY step-by-step · December 14, 2026
+
+- **Watermark (`date -u`):** `2026-12-14T11:29:43Z`
+- **Bead:** `unit4-c7l` | **Branch:** `feat/hood-readable-english-20261211` (Draft PR `#56`; staged for owner final publish go — NOT merged to `main` `[RUL-20261206-11]`)
+- **Presented to Tisa (`2026-12-14T11:29:43Z`):**
+  - **Built-in Browser Preview:** `http://127.0.0.1:8768/plans/kitchen-hood-exhaust/guided-en.html` (with live `ES` toggle to `guided-es.html` and `Builder` toggle to `builder-en.html` / `builder-es.html`)
+  - **Phone-Reachable Crew Guided — English (4 Letter pp):** `https://drive.google.com/file/d/16yWKn9lJ2EyhP0gMMC9vxE1am_vDTb4H/view` (`2026-12-14 Hood Exhaust R14 Crew Guided - English.pdf`)
+  - **Phone-Reachable Crew Guided — Mexican Spanish (4 Letter pp):** `https://drive.google.com/file/d/1IFtmnDyqDaznLknAo3QuFc7Xwvv0zHrK/view` (`2026-12-14 Hood Exhaust R14 Crew Guided - Espanol.pdf`)
+  - **Phone-Reachable Builder — English (5 Letter pp):** `https://drive.google.com/file/d/1cqAIpgGbxO0ADyIG0PPHz7Tkccnav15p/view` (`2026-12-14 Hood Exhaust R14 Builder - English.pdf`)
+  - **Phone-Reachable Builder — Mexican Spanish (5 Letter pp):** `https://drive.google.com/file/d/1I9DRUZcUG3Xr8GPZYlGczY_i_pAazLqR/view` (`2026-12-14 Hood Exhaust R14 Builder - Espanol.pdf`)
+- **Author runtime:** Google Antigravity IDE (`@ag-mbp-57ae6142`, Gemini 4 Carbon Medium)
+- **Scope (`[RUL-20261214-06]`, `[RUL-20261214-07]`, `[RUL-20261214-08]`, `[RUL-20261214-09]`):**
+  - **Page 1 (`Materials & Supplies` / `Materiales e insumos`):** Upfront 3-point `Check on site & measure before going to the store` box instructing the crew to check Unit 4 stock first (explicitly noting the existing `6″` pipe section and perforated metal strap roll on site), double-check total vertical pipe measurement (`~12–14 ft` estimated total minus the piece on site, buying any convenient pipe lengths and cutting to fit — zero `2 ft each` mandate), and test-fit the cone, storm ring, spring flapper, and rain cap on `6″` single-wall pipe at the store counter (not loose `6-5/8″` B-vent), followed by the 6-card visual photo grid and 1-line `Dining Subpanel` breaker `#7` safety bar.
+  - **Pages 2–4 (`Steps 1–10` / `Pasos 1–10`):** Visual DIY layout with **one dedicated photo or clean color SVG diagram beside every step** in plain everyday English and natural Mexican construction Spanish; **Step 5 (`Cut a 6-1/2″ to 7″ round hole`)** carries an explicit **`Ask John` / `Pregúntale a John`** flag deferring cutting-tool choice to John with physical tar context (sticky asphalt tar on the `1″` wood roof boards gums up large hole saws immediately, and the `6-1/2″–7″` cut edge need not be machine-perfect because the wide `14″×14″` flat cone base and 3-course roof cement patch cover and seal over it completely).
+  - **Page 5 (`Builder` ONLY — EN & ES):** 12-row owner materials table (zero prices) plus 4 pre-checked engineering/code notes (`~41–42 eq. ft <= 100 eq. ft`, `2025 CMC §502.2.1` central roof clearances, `2022/2025 CMC` + `SF DBI M-07` R-2 makeup-air check).
+
+## R14 (EN + ES) File Pins (SHA-256)
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `guided-en.html` | `40,534` | `e7e4fec3760288c18e7a28d811664acc0de51c9b4e685738acae27eeb849a384` |
+| `guided-en.pdf` | `3,982,367` | `0368b673d537b7c8c31ab9e4122c2cefbd4e887a419b9c490c56462de1da1435` |
+| `guided-es.html` | `41,055` | `24ecb734109bbd63ddc5b05c72ced37fe4fd33c9ad6441d5ab9dbc21f97e666a` |
+| `guided-es.pdf` | `3,988,141` | `372b4baa6073cae3a07e61039b465cebcf9294d06ed33d7aa7a0fe6e5134f31d` |
+| `builder-en.html` | `45,351` | `28de3756b1d02f629a7ac1b7c0293ce2543ed73835beacc216bac84bc032489e` |
+| `builder-en.pdf` | `4,110,476` | `6e9fffa0af925de5754ea2ba278e3992ee596bb7560fb7d22655beeefb893fdd` |
+| `builder-es.html` | `46,067` | `36d6882a2be9763837c8de8fdee07a645f7156e30a6ed664c8ee72bad12ab25a` |
+| `builder-es.pdf` | `4,108,482` | `ee773f97c66eb716b9a22229649828bddebe05d88d0579f563c9d884e677f88f` |
+| `src/field_edition.py` | `65,783` | `8cb4ee37560856e835288a51d4c7f51e9004553199d3b70fd4c6d673b5733c78` |
+| `src/hood-exhaust-data.json` | `32,603` | `f5df94862da2c241119891093f556fab07fe5ac0b7a7af84e781f0e164306f3a` |
+| `src/build_hood_exhaust.py` | `25,492` | `8e3c5af023b2baf9be4252fd20b611420305a0ab84991cd224c1b2daa9cd05e8` |
+| `src/check_hood_exhaust.py` | `6,379` | `04c3c3c758d11bfb262d9310ac3c277d6bfd9f3d0a869c616b9d32d413ad7e08` |
+
+## R14 (EN + ES) Checks & Visual Verification
+
+- `python3 plans/kitchen-hood-exhaust/src/build_hood_exhaust.py`: PASS (`guided-en.html`, `guided-es.html`, `builder-en.html`, `builder-es.html`)
+- `/Users/tisavo/Code/unit4-wiki-pages/.venv/bin/python3 plans/kitchen-hood-exhaust/src/check_hood_exhaust.py`: `PRINT SHEETS PASS (0 findings) {}` / `CHECKS PASS (0 print-sheet, overflow, clip, overlap, or <8pt typography findings)` across all 4 files
+- Plain Chrome headless PDFs: `guided-en.pdf` = **4 Letter pages**, `guided-es.pdf` = **4 Letter pages**, `builder-en.pdf` = **5 Letter pages**, `builder-es.pdf` = **5 Letter pages**; all pages visually inspected via `read_file`
+- Playwright `390×844` mobile light & dark + `1440×1000` desktop checks across all 4 HTML files: **12/12 PASS** (`0` horizontal overflow, `0` nav overflow, `7/7` images loaded, `0` `<44px` tap targets)
+- Hygiene scan across all 4 HTMLs & `SAVE-POINT.md`: `0` currency symbols, `0` retired 3-character panel codes, `0` permit/inspection terms, `0` SKUs/forms/homework on Guided or Builder Pages 1–4.
+
+---
+
+## Historical notes below · superseded for R14
+
+# Kitchen hood exhaust R13 · English review · December 14, 2026
+
+- **Watermark (`date -u`):** `2026-12-14T10:07:02Z`
+- **Bead:** `unit4-c7l` | **Branch:** `feat/hood-readable-english-20261211` (Draft PR `#56`; staged for owner English review — NOT merged to `main`, NOT published `[RUL-20261206-11]`)
+- **Presented to Tisa (`2026-12-14T10:12Z`):**
+  - **Built-in Browser Preview:** `http://127.0.0.1:8768/plans/kitchen-hood-exhaust/guided-en.html` (and `builder-en.html`) opened in Antigravity built-in browser pane
+  - **Phone-Reachable Guided PDF (Google Drive):** `https://drive.google.com/file/d/1jBz-TGUdSo7nYS534KTKVfi4pRP92J5l/view` (`2026-12-14 Hood Exhaust R13 English Guided.pdf`, 4 Letter pages)
+  - **Phone-Reachable Builder PDF (Google Drive):** `https://drive.google.com/file/d/1teqnlE7rR0tMw5WQZ--6oe_LnsdxfwG7/view` (`2026-12-14 Hood Exhaust R13 English Builder.pdf`, 4 Letter pages)
+- **Author runtime:** Google Antigravity CLI, headless, Gemini 4 Neon (High)
+- **Scope (`[RUL-20261214-05]`):** English Builder (`builder-en.html/pdf`, 4 Letter pages) and Guided (`guided-en.html/pdf`, 4 Letter pages) rewritten for the confirmed tar-and-gravel flat roof using 12 exact off-the-shelf items (zero prices). Installed `Zephyr Savona ZSA-E30AS` is the starting point; decorative upper stainless cover extension stays open/deferred; no ceiling box. Spanish waits for approved English (`[RUL-20261208-12]`).
+- **Removed from R12:** 2-channel steel rail shelf, split steel band with bolted ears, clips, structural load-table homework, custom shop-fabricated J-cap, `29 sq in` / `3/8"` custom mesh homework, and commercial hot/torch/JM-primer/cap-sheet & airflow/combustion-meter clutter.
+- **Four matching parts (`Parts & route`, `Attic support`, `Roof dry-fit`, `Seal & test`):**
+  1. **Part 1 (`Parts & route`):** 12-item off-the-shelf Shopping List (`7 pcs 6"×24" 26-ga` `Imperial GV0380` `#607441` — single-wall only, never 2-layer Type B gas vent; `Fantech RSK6` `#105887833`; `FAMCO TFP6` `12"` flat-roof tall cone; `Imperial #8330929` storm collar; `FAMCO CTS6` `1/4"`-screened rain cap; `Oatey #301700` `3/4"×10-ft` hanger strap + `~4 ft` `2×4` & `#10×3"` screws; `#8×1/2"` hex screws `#35258`; `Nashua 324A` `UL 181A-P` foil tape `#2561123`; `Henry 208R` Wet Patch `1 gal`; `Henry 183` `6"×25-ft` yellow fiberglass mesh `#50255571`; `Loctite PL Roof & Flashing` `#68457`; `3M FB 136` `#98434` + `Imperial BM0370` `6"` trim collar `#37415`), plumb check right of old flues (`assets/attic-preview.jpg`), `Dining Subpanel` circuit `7` lockout, clearances (`3 ft` openings/lot line, `10 ft` public way, `100` eq. ft limit).
+  2. **Part 2 (`Attic support`):** Redrawn plan & side-elevation SVGs showing `2×4` cross-block screwed between sound joists (`#10×3"` screws, no joist notches, clear of porcelain wiring), two `3/4"` galvanized load straps (`2× #8×1/2"` screws each), accessible vertical `Fantech RSK6` inline spring backdraft damper (`Air ↑`, blades free of screws), and one upper rafter-side sway strap (no roof-deck fasteners).
+  3. **Part 3 (`Roof dry-fit`):** Confirmed tar-and-gravel flat roof (`assets/roof-preview.jpg`) + dry-fit cut-length SVG (`Clear gap + Bottom overlap + Top overlap`). Dry-day `12"` gravel scrape to solid asphalt outside ponding, `6-1/4"` round deck hole clear of rafters, dry-fit `FAMCO TFP6` `12"` tall cone, top pipe cut to finish `4"–6"` above cone (`16"–18"` above deck), dry-fit `FAMCO CTS6` cap.
+  4. **Part 4 (`Seal & test`):** Redrawn roof-section SVG (`FAMCO TFP6` tall cone + cold 3-course `Henry 208R`/`183` mesh + `Imperial #8330929` storm collar + `Loctite PL` + `FAMCO CTS6` cap) + 3-screw & `UL 181A-P` foil tape SVG; ceiling fireblock (`3M FB 136`) + `Imperial BM0370` trim collar; hose/rain dry check & multi-speed outdoor airflow test once circuit `7` is live.
+
+## R13 File Pins (SHA-256)
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `builder-en.html` | `37,470` | `e4888ce24b7002a47b51ac73cdc1626f9b5cd5227c7064dfd9ef86b49292b064` |
+| `builder-en.pdf` | `3,433,760` | `394cf4083a943a8eac1e07beca4e1c48c570b7af0b2be77b71a40d4921e4cc1b` |
+| `guided-en.html` | `37,538` | `677edb97d76e494fd702c9f7e9cac2a45d98c6f5e81ec5bbb8338b85e53993d5` |
+| `guided-en.pdf` | `3,429,328` | `7a09bba6896e0d434cef89e133a4bea23d4320d905a96f815d0beabb1397308b` |
+| `src/field_edition.py` | `39,327` | `f091925d0859b6ecc5745a29fe6aa0a647ed7f39e7c07ed205e31530248d9659` |
+| `src/hood-exhaust-data.json` | `29,985` | `f309b89eb3a9fb642ebac8639386d4af20eeff17b0cf29e77c97dcbbb0dc4631` |
+
+## R13 Checks & Visual Verification
+
+- `python3 plans/kitchen-hood-exhaust/src/build_hood_exhaust.py`: PASS
+- `/Users/tisavo/Code/unit4-wiki-pages/.venv/bin/python3 plans/kitchen-hood-exhaust/src/check_hood_exhaust.py`: `PRINT SHEETS PASS (0 findings) {}` / `CHECKS PASS (0 print-sheet, overflow, clip, overlap, or <8pt typography findings)`
+- Plain Chrome headless PDFs: `builder-en.pdf` = **4 Letter pages**, `guided-en.pdf` = **4 Letter pages**; all 8 PDF pages visually inspected via `read_file`.
+- Playwright `390×844` mobile light & dark + `1440×1000` desktop checks on both HTML files: **6/6 PASS** (`0` horizontal overflow, `0` broken images, `0` `<44px` tap targets, `0` console/page errors); PNG renders saved in `/tmp/hood-r13-renders/`.
+- `python3 tools/fast_preflight.py`: `{"ok": true, "js_checked": 42, "elapsed_sec": 10.72}`
+- Hygiene scan across R13 outputs: `0` currency symbols, `0` retired 3-character panel codes, `0` permit/inspection terms, `0` retired R12 steel-rail/J-cap/JM terms.
+
+## R13 Skills Loaded (`read_file`)
+
+- `/Users/tisavo/Agent-Skills/skills/plan-producer/SKILL.md` (`2026-12-11-r31`)
+- `/Users/tisavo/Agent-Skills/skills/unit4-plan-producer/SKILL.md` (`2026-12-11-r13`)
+- `/Users/tisavo/Agent-Skills/skills/builder-drawings/SKILL.md` (`2026-12-09-r10`)
+- `/Users/tisavo/Agent-Skills/skills/unit4-ux-ui-and-usability/SKILL.md` (`2026-12-11-r9`)
+- `/Users/tisavo/Agent-Skills/skills/trade-hvac/SKILL.md` (`2026-12-09-r3`)
+- `/Users/tisavo/Agent-Skills/skills/unit4-hvac-and-venting/SKILL.md` (`2026-12-09-r3`)
+- `/Users/tisavo/Agent-Skills/skills/sf-code-check/SKILL.md` (`2026-12-08-r4`)
+- `/Users/tisavo/Agent-Skills/skills/trade-carpentry/SKILL.md` (`2026-12-04-r1`)
+- `/Users/tisavo/Agent-Skills/skills/unit4-attic-framing-and-fire/SKILL.md` (`2026-12-09-r3`)
+
+---
+
+## Historical notes below · superseded for R13
+
+# Kitchen hood exhaust R12 · English review · December 11, 2026
+
+Start with [Builder](builder-en.html) or [Builder PDF](builder-en.pdf), then [Guided](guided-en.html) or [Guided PDF](guided-en.pdf). Four matching parts cover layout, support, dry fit and sealing. The installed hood is the starting point. No box. Decorative metal extension deferred.
+
+**Survey and mockup only.** This is a design proposal on draft PR #56. It does not authorize purchases, cutting, loading, hookup or publication. The interactive plan and the live site remain older editions. English approval precedes translation. Reconcile the interactive plan before publication.
+
+## How to change this plan
+
+- Edit the two work sequences in `src/field_edition.py`, Builder first. Figures, equipment, cautions, field labels and navigation are shared. Only `field_edition` in `src/hood-exhaust-data.json` feeds these views. Its other entries serve as historical inputs to previous samples.
+- From this folder run `python3 src/build_hood_exhaust.py` then `python3 src/check_hood_exhaust.py`. In Chrome print each English HTML to PDF on Letter at 100% with background graphics on and browser headers and footers off. Use a fresh profile for blank PDF forms. Confirm four pages and check photo orientation.
+- Serve the repository over localhost for the shared measurement log. Entries are browser-local, never a synced construction record. Direct file opens work for reading and printing only. Full photos use the owner’s attic and roof JPEGs from December 11 with identifying metadata removed. The small previews keep the print versions portable.
+
+## Design checks before field use
+
+- Verify the actual outlet, ceiling opening and rated closure, flue service, wiring, loose fill, local framing and roof clearances. Confirm applicable edition and ventilation intake classification before locating the hole. Check the [SF M-07 gas table](https://media.api.sf.gov/documents/Information_Sheet_M-07_8.6.26.pdf), SFMC §504.3, [CMC](https://epubs.iapmo.org/2025/CMC/) §§402.4.1, 502.1, 502.2.1 and 504 and the [Savona manual](https://docs.zephyronline.com/docs/brand_essentials/products/manuals/savonaa_manual.pdf). Confirm makeup air and pressure interaction with fuel appliances, including at simultaneous maximum exhaust. Verify the whip and damper before blocking access.
+- SMACNA HVAC Duct Construction Standards, Metal and Flexible, fourth edition, Fig. 5-10 informs the split-band proposal. The upper guide is for lateral restraint. Two channels are one lower support. Obtain load data for the actual pipe gauge, band fixings, connection to steel, spans, brackets, wood members and anchors before transferring any load. No assumed span, universal number of supports or order quantity.
+- [Artis hard-connect illustration](https://www.artiscaps.com/wp-content/uploads/J-Vent-Roof-Vent-Cap-Hard-Connect-Galvanized.pdf) illustrates form only. Stock ⅛″ mesh is outside the reviewed ¼″ to ½″ opening range. Proposed ⅜″ clear screen and 29 sq in net area are design targets. Verify fabrication, acceptance, duct compatibility, pressure loss, wind attachment, corrosion resistance, metal flashing thickness under applicable CBC §1503.2.1, flange width and socket depth. No selected stock SKU.
+- [JM BUR guide §4.3, printed page 4-4](https://www.jm.com/content/dam/jm/global/en/commercial-roofing/Installation-Application_Guides/RS-7868-BUR-Application-Guide.pdf#page=61) supplies the conditional asphalt flange treatment. Verify actual binder, wood nailers, flange elevation above highest water, compatible stripping materials, laps, cure and surfacing. Stop if incompatible. Record final cap height and actual joint overlaps during dry fit. No automatic tall cone or curb.
+
+## Historical notes below · superseded for R12
+
+
+# SAVE-POINT — Hood attic installation sample; full R11 remains withdrawn
+
+## Current bounded sample — 2026-12-11T13:08:16Z
+
+**Partial installation-detail preview only. Not a completed plan, approved design or field release.** The rejected full Builder/Guided/sample editions remain visibly withdrawn, with their old PDFs unchanged. The hood is already hung. No remounting content enters this new sample.
+
+### Candidate and source chain
+
+- One new preview: `attic-assembly-preview-en.html`, with the **Builder attic installation detail first** and its matching **Guided attic work section** second. Their joint geometry and proposed working facts use the same `installation_detail_proposal` in root-owned `src/hood-exhaust-data.json` (source commit `05379a1`).
+- The C20 basis is `to-triage/2026-12-11_agent_Hood-Remaining-Installation-Detail.md`. Root integrates the technical proposal; it is not owner approval. Three equally spaced short sheet-metal screws are explicitly a construction proposal. Exact screw length, actual product engagement, support attachment and roof system remain unresolved.
+- Existing generators reused: `src/build_hood_exhaust.py --attic-sample-only` calls the bounded Builder detail and Guided section; shared fact resolution is in `src/hood_plan_common.py`. This command does not regenerate or replace the rejected editions.
+- The work stays in one continuous attic section: protect/plumb; lock/cut/deburr; hand-held dry-fit one joint at a time; establish permanent support before transferring weight; fasten; seal; check. No free-standing stack on the hood. Quick links return to Prepare / Fit / Support / Seal / Check. Tools collapse on screen and expand in print.
+- Current HTML: `http://127.0.0.1:8768/plans/kitchen-hood-exhaust/attic-assembly-preview-en.html`. The Guided section is `#attic-assembly`, Builder detail `#builder-attic-detail`. Local Mac-only serving; no phone-reachable unmerged HTML route is claimed.
+
+### Early presentation and direct checks
+
+- Root reported actually opening the sample in visible Codex in-app browser tab 6 and using `#action-3`; desktop dark rendering, top-aligned instructions and one-joint-at-a-time wording were observed. This receipt was recorded near the live UTC check at **2026-12-11T13:06:47Z**; it is an early partial preview, **not formal final review or owner approval**.
+- Python compilation and `git diff --check`: pass. `fast_preflight.py`: `{"ok": true, "js_checked": 42, "elapsed_sec": 19.95}` before headless rendering. No shared navigation/theme template changed; direct isolated-view checks used, no full suite or push gate run by this author.
+- Three configurations checked: 390×844 light/dark and 1440×1000 light. Zero horizontal overflow, SVG label clipping or duplicate IDs. All five in-section links used and landed visibly; tools opened/closed. Print tools visible; minimum effective SVG text **8.77 pt**. One clipping label found during authoring was fixed and all three configurations rerun.
+- Phone metrics, tools collapsed: Builder **3.86 screens / 616 words / 4 links**; Guided **5.20 screens / 750 visible words / 6 controls**. The Guided work group exceeds the earlier **2–2.5-screen** preset. This is recorded, not called a target pass: Tisa's later direction and root's explicit instruction preserve substantive work together rather than removing instructions or splitting it into sparse pages. The five action links provide return points within the continuous section.
+- Plain Chrome PDF: **5 letter pages (2 Builder + 3 Guided)**. Padding/diagram layout tightened, print labels retained at readable size. It remains a partial sample packet, not a reissued full plan. Phone, desktop and rasterized print checked; further print consolidation may follow feedback, without removing needed instructions.
+- Render/check receipts: `/tmp/hood-field-guide/attic-sample-checks.json`; `/tmp/hood-field-guide/attic-attic-assembly-390-light.png` and `-390-dark.png`; `/tmp/hood-field-guide/attic-attic-assembly-1440-light.png`; Builder equivalents replace `attic-assembly` with `builder-attic-detail`; print pages `/tmp/hood-field-guide/attic-print-final-1.png` through `-5.png`.
+- HTML SHA256: `8d32851a24bc320760e9286b5b02d9ae694f3a35677caaaa8218fd5e4dcc0dee`
+- PDF SHA256: `65471a79cc6c3662c62680f2d5d702eac0c214964f563427c56decee40c3d6ef`
+
+### Next step / ownership
+
+Root reviews this bounded rendered sample and carries the actual framing attachment and roof proposal forward. **Do not expand the full set until root requests it.** Do not push, publish, translate or revise Interactive in this author subtask. Roof report is available at `to-triage/2026-12-11_agent_Hood-Roof-Detail-Proposal.md` for the later stage; not integrated here. Root owns JSON/canonical records and branch push. Author owns the existing renderers, new preview HTML/PDF and this save point; preserve all other owners' changes.
+
+Loaded for this pass: plan-producer **r31**, unit4-plan-producer **r13**, builder-drawings **r10**, UX **r9**; routed trade-hvac **r3**, unit4-hvac-and-venting **r3**, sf-code-check **r4**, trade-carpentry, unit4-attic-framing-and-fire **r3**, unit4-interactive-plan-builder. Technical co-author supplied the C20 report; this author did not claim structural verification.
+
+---
+
+# SAVE-POINT — Kitchen Hood Exhaust: withdrawn / owner rejected
+
+## Current status — 2026-12-11T12:34:15Z
+
+**Withdrawn. Tisa rejected candidate `637b45397978b5fa1082d07a93660984a52042df`. Do not build from or publish that edition.** Its source/history is preserved. It was pushed to the working branch after the normal gates, but there is no PR, merge, publication or owner approval.
+
+**Accepted current field state: the hood is already hung.** The remaining scope is the connection/duct route above the installed hood, through the attic to the roof exit. Do not send the crew through remounting instructions. The owner rejected the many short pages and component descriptions in place of useful installation steps and requirements. The replacement must use a few substantive work groupings; component photos should explain the installation detail they serve.
+
+**Current action is quarantine only.** Builder, Guided and sample HTML each show a sticky “Withdrawn · Owner rejected this edition” banner, plus a withdrawn label on every section. Their generators apply the same quarantine so regeneration cannot silently restore an apparently current draft. Links to the old candidate PDFs are labeled “Rejected PDF.” Work content has not been redesigned. Await the vent-design specialist's technical brief before a new Builder/Guided edition.
+
+- Root owns the governing rejection record and `src/hood-exhaust-data.json` status (`R11-WITHDRAWN`).
+- Correct Mac-local preview URLs: `http://127.0.0.1:8768/plans/kitchen-hood-exhaust/builder-en.html`, `http://127.0.0.1:8768/plans/kitchen-hood-exhaust/guided-en.html`, and `http://127.0.0.1:8768/plans/kitchen-hood-exhaust/readability-preview-en.html`. Earlier receipts omitted the `plans/kitchen-hood-exhaust/` path; corrected below. No remote HTML/iPhone route is claimed.
+- **PDFs were not regenerated for this withdrawal.** Their bytes remain those of the rejected candidate. Root renamed the Drive copies WITHDRAWN/REJECTED. The unchanged local PDFs are historical; the HTML banners do not retroactively alter PDF bytes.
+- Direct quarantine check: all three in-memory generators retained exactly one withdrawal banner; all six 390px/1440px anchored previews showed the sticky banner and per-section withdrawn label with no horizontal overflow. Generator Python compilation passed. No broad push gate was run for this local quarantine; no push is authorized in this subtask.
+- Next owner: root obtains the buildable technical brief; the plan author then rebuilds Builder first for only the remaining installed-hood-to-roof work, and derives a compact useful Guided edition. Preserve the current source/data/photo ownership and the rejected history.
+
+### Unchanged rejected PDF pins
+
+- `readability-preview-en.pdf`: `f7fdd67f809b6a67e886c633a1f65b99fe64632678af049d626b679d2d3c7e28`
+- `builder-en.pdf`: `0e75a171fe0fe282130d0a76794bfd55d14e7e1084bd3a5f54a4992654392a05`
+- `guided-en.pdf`: `fbedda07f317771d8f9b0a7f852b55ed8aa42d368278f879bdef7c422d424806`
+
+---
+
+# Rejected R11 candidate — historical author receipt
+
+## Rejected candidate 637b453 — previous author record — 2026-12-11T12:16:50Z
+
+**Status: corrected Builder and matching English Guided presentation draft; technical review still open.** Survey/preparation only. No installation release, English approval, push, merge or publication is claimed. Spanish waits for Tisa's approved English version. Interactive remains the older R10 consumer and still requires source reconciliation.
+
+### Current ownership and checkpoint
+
+- Worktree `/Users/tisavo/.codex/worktrees/hood-readable/unit4-wiki-pages`, branch `feat/hood-readable-english-20261211`.
+- Root owns `src/hood-exhaust-data.json`, canonical project records, source/code acceptance, ordinary push gates and PR/publication. Root committed R11 facts and component photos in `510eab6`; the accepted code basis and generalized joint-overlap rule are included through root commit `5871087`.
+- `/root/hood_english_sample` owns Builder/Guided renderers, new focused `src/hood_plan_common.py`, their EN HTML/PDFs, sample HTML/PDF and this save point. Preserve the other owners' changes.
+- Current outputs: **Builder 6 Letter pages; Guided 10 Letter pages/work segments; sample 2 Letter pages.** This supersedes the first 9-page readability draft committed in `b07540e`.
+- Root presented the corrected English candidate visibly to Tisa in the Codex in-app browser at **2026-12-11T12:15:12Z**: `http://127.0.0.1:8768/plans/kitchen-hood-exhaust/guided-en.html` overview, then `#g-part-4` roof photographs; the tab was marked Deliverable. Root also visually read Builder `#he-04`. This is a Mac-local preview; no remote HTML/iPhone route is claimed. Owner approval and publication remain pending. Independent technical re-review is in progress against the pinned candidate.
+
+### What was corrected
+
+1. Replaced the R10 Builder renderer with six focused technical sheets: field datums; mounting/power; duct joints/support; roof functions/site inputs; seated-pipe cut formula; materials/prerequisites/checks.
+2. Removed canceled wood-box fabrication, box-only backing/cleats and related buying lists from active Builder/Guided/sample outputs. Metal-cover extension remains one compact open/deferred item.
+3. Removed assumed cone/curb geometry, nominal top-pipe cuts, roof-hole diameter, membrane adhesive recipes, universal roof-upstand claims and generic ceiling caulk/fireblock recipes. Actual roof covering, assembly and penetration closure remain open. The only owner-confirmed roof condition is an SF flat roof.
+4. The shared JSON `resolved_facts` now supplies planned datums, dimensions and known/open state to both renderers. The common module renders source-based mounting geometry, dashed/broken unmeasured attic/roof zones and the field-cut diagram. Planned 67-inch hood bottom, 121½-inch ceiling and provisional ¾-inch floor buildup remain explicitly provisional; the range glyph now uses its source-planned36-inch cooktop datum; no near-hatch attic reading is used as the hood-axis height.
+5. Top-piece formula: measure **A** from the actual seated middle-pipe top to the selected assembly's required pipe top, then add **J**, the actual overlap/insertion at the joint per the confirmed connection. The nesting diagram is explicitly schematic and does not select joint direction. The hood and lower joints must already be seated. No numerical field cut is issued, and cap engagement is not counted twice.
+6. OEM mounting uses the shared 9 9/16-inch rise / 9 27/32-inch spread and actual hood/template verification. Viking 30–36-inch clearance and the SPEC's minimum 1½-inch wood bite are retained with screw selection open. Grounding, individual 120V/60Hz supply and circuit7 status are visible; the 12-inch whip allowance is labeled a planning allowance, not an OEM requirement or verified fit.
+7. Guided is a practical reader of the same basis, with tools at each segment, clear hold boundaries and an immediate **Attic & roof** jump. It adds a measured top-piece segment after the roof selection segment. Visible work sections are now sequential **Parts1–10** in reading order; existing anchor IDs remain compatible. The deferred metal extension has no part number.
+8. Four real manufacturer photographs explain pipe, support ring, flashing and cap. Every caption says **Example**, states its limits and links to the source. The ring is not a selected vertical support; separate flashing is not cap support; the cap has its own flange; the two roof photos are not shown as mating components. The historical Unit4 west-wall photograph is clearly earlier, before the hood was installed.
+
+### SF code audit and exact remaining work
+
+The separate source audit was read in full: `P/to-triage/2026-12-11_agent_Hood-SF-Code-Check.md` (UTC `2026-12-11T12:00:57Z`, SHA256 `e4b175c628e4e4518c7d11c04dab7d5e9cdb2a507f38193c1952bab6cb0a4fdf`). It grades the original Builder, **not this later candidate**. Applicable project code edition remains unknown; the report distinguishes 2022/2025 CMC. Do not copy backend permit/inspection discussion onto crew pages.
+
+- The present candidate preserves the audit's UNKNOWN status for exact duct gauge requirement, joint direction/insertion/screw recipe, vertical load-bearing support/spacing, ceiling assembly/closure, roof assembly and makeup-air design. Secure sealed metal joints, independent support, exterior discharge and equipment grounding are explained without inventing the unresolved detail.
+- **Accepted source integration complete:** all nine `resolved_facts.verified_requirements` are reflected in Builder and Guided. Builder retains the conditional2022/2025 comparison and primary links. Guided uses `crew_requirements()` for plain field wording; variable product ratings/screen sizes/distances are read from the owning source strings and fail explicitly if that source format changes. Guided carries the useful UL181A rating,3ft opening/property check,10ft-above-public-way check,screen/backdraft/weatherproofing checks, and unresolved intake separation without backend edition/table prose.
+- **Next:** finish independent re-review of the exact committed candidate; resolve any findings; root handles the ordinary push gates and Tisa’s English approval. The original code-audit receipt is not a PASS for this new plan. Installation remains held; no unresolved detail was silently selected.
+- Actual site survey still needed: hood/floor/cover values, existing ceiling opening/axis, framing and attic height at that axis, roof covering/slope/condition, adjacent openings/intakes/property edges and selected roof/support/closure details. No final connection or cutting release follows from this save point.
+- Root received a roof aerial screenshot at `P/to-triage/2026-12-11_tisa_owner_Hood-Roof-Aerial-Reference.png`; it is general roof-layout evidence with unknown imagery date, not proof of roofing material. It has not been inserted into these sheets. Closer roof photos were offered for later.
+
+### Author checks and limits
+
+- `python3 tools/fast_preflight.py`: `{"ok": true, "js_checked": 42, "elapsed_sec": 11.31}`.
+- Current folder checker: `PRINT SHEETS PASS (0 findings) {}` / `CHECKS PASS (0 print-sheet, overflow, clip, overlap, or <8pt typography findings)`.
+- Plain Chrome outputs: **Builder6, Guided10, sample2 Letter pages**. Rasterized all18 final pages and inspected the complete `pin-*-contact.png` sheets plus the full-size code/roof pages and phone roof/support views. No split footer page, clipped label or missing photo was found.
+- Direct Chrome **390×844 light/dark** and **1440×1000 light** checks on Builder and Guided: zero page errors, missing images, horizontal overflow, SVG text clipping or visible link/summary targets under44px. All contents links were clicked. The Guided header attic link lands at the route top within1px of the16px anchor offset; no smooth-scroll timing dependency remains.
+- The regenerated sample was separately checked at the same three view settings with working mount/back links and zero geometry/target errors.
+- **390×844 usefulness audit:** unchanged targets: overview at most1.5screens/6controls; work sections at most2–2.5screens/10–12controls. All sections pass; none required raised targets. Word references are220overview/300work, also met. Controls below count the section; the headerPDF/attic links plus contents summary add3global controls at the page top (overview total5). Visual work segments retain their diagrams/photos. Supplies and final checks are compact reference/checklist segments.
+
+| Part / area | Screens | Words | Section controls | Result |
+|---|---:|---:|---:|---|
+| 1 Overview | 1.45 | 148 | 2 | PASS |
+| 2 Hood mounting | 1.58 | 245 | 2 | PASS |
+| 3 Power access | 1.37 | 182 | 3 | PASS |
+| 4 Attic survey | 1.42 | 182 | 2 | PASS |
+| 5 Duct joints | 1.57 | 233 | 3 | PASS |
+| 6 Duct supports | 1.48 | 205 | 3 | PASS |
+| 7 Roof exit | 1.66 | 254 | 4 | PASS |
+| 8 Final pipe cut | 1.58 | 206 | 2 | PASS |
+| 9 Supplies/tools | 1.39 | 154 | 2 | PASS |
+| 10 Final checks | 1.53 | 199 | 4 | PASS |
+
+- A retired-prescription scan of all three active HTML outputs found no old27¼-inch cut,6½-inch roof-hole prescription,NRCA claim,ASTME814 sealant recipe,box attic-block instruction or cone/curb cut formula.
+- Evidence: `/tmp/hood-field-guide/final-author-checks.json`, `pin-builder-contact.png`, `pin-guided-contact.png`, `pin-sample-contact.png` (temporary author evidence, not publication assets). All9 final desktop/mobile/light/dark configurations passed page errors, image load, horizontal overflow, SVG containment and44px targets; source cut-rule equality and visible Parts1–10 were also checked. Layout checks do not establish field fit, code applicability or installation compliance.
+
+### How to change/rebuild the English candidate
+
+Editable standalone HTML remains directly usable in plain Chrome. For durable regeneration, edit the owning data/renderer and run:
+
+```bash
+python3 plans/kitchen-hood-exhaust/src/build_hood_exhaust.py
+```
+
+This rebuilds Builder, Guided and the synchronized two-section sample from the current shared data. `--builder-only` updates only Builder; `--guided-only` updates Guided and sample. `src/hood_plan_common.py` is a focused helper for shared dimension/diagram/photo rendering, not a new application framework. No Interactive/Spanish file is regenerated.
+
+Print each HTML in plain Chrome → Save as PDF, Letter, backgrounds on, browser headers/footers off. Then run:
+
+```bash
+python3 tools/fast_preflight.py
+/Users/tisavo/Code/unit4-wiki-pages/.venv/bin/python3 plans/kitchen-hood-exhaust/src/check_hood_exhaust.py
+```
+
+Root retains normal push orchestration. Never bypass the hook; no merge/publication without the owner's applicable authorization.
+
+### Loaded skills
+
+`plan-producer`r30; `unit4-plan-producer`r12; `builder-drawings`r10; `unit4-ux-ui-and-usability`r8; `unit4-interactive-plan-builder`r18; page-usefulness/review-checklist references. Re-ran skill routing for Builder edits and consulted baseline and required plan sources. The separate code review's specialist loading is documented in its own receipt and is not claimed as this author's independent code approval.
+
+### Current file pins
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `src/hood-exhaust-data.json` | 20,958 | `2d052dca92d8100010f3031e893f34d4afc6ead13b19dbee19e9bfcee001e1e9` |
+| `src/build_hood_exhaust.py` | 21,522 | `fc0b71f058e948bb338c2ca49d7b9d7f14745cf8e60dc2f2691b3a4addd54fd1` |
+| `src/guided_crew_edition.py` | 31,856 | `1db60bfbd37ad1f673672adfc155d292da124ca39a99f70863158a49e8d747d9` |
+| `src/hood_plan_common.py` | 8,455 | `f2385ef4da293b07f6cf748f94ade12f13c226aecef06f4198c67a172008ed42` |
+| `builder-en.html` | 26,576 | `1835478754afe3093ddff7fae132e8639006293c645dbcd6a184a80545b93f60` |
+| `builder-en.pdf` | 1,009,372 | `0e75a171fe0fe282130d0a76794bfd55d14e7e1084bd3a5f54a4992654392a05` |
+| `guided-en.html` | 765,956 | `fb582e014a78101b823df9952a87e5c2e356734353064f8fb864b4884470ca43` |
+| `guided-en.pdf` | 1,783,212 | `fbedda07f317771d8f9b0a7f852b55ed8aa42d368278f879bdef7c422d424806` |
+| `readability-preview-en.html` | 745,018 | `66783249931b98a258e5a5a75246b779f96d6a3e0317e8c08c0e849afecf3617` |
+| `readability-preview-en.pdf` | 911,026 | `f7fdd67f809b6a67e886c633a1f65b99fe64632678af049d626b679d2d3c7e28` |
+| `assets/component-reference/source-manifest.json` | 6,668 | `021c2c8886e60e1ac62521659aad2bb0aea8062cfbb322ca868e5db3514b7937` |
+
+## Historical R10 save point (superseded where the current draft and owner direction say otherwise)
+
+The following preserved receipt describes the previous R10 edition. Its “staged” wording is stale because PR #38 was merged. Its canceled ceiling-box instructions, presumed exhaustive roof options and nominal field dimensions are historical, not current instructions.
 
 - **Watermark (`date -u`):** `2026-12-10T08:26:44Z`
 - **Bead:** `unit4-c7l` (`IN_PROGRESS`, actor `ag-unit4-pm2-macbook`)
@@ -74,14 +352,14 @@ Measured via headless Chrome Playwright at `390×844` CSS px (`?lang=en&embed=1`
    ```
 3. Rebuild `builder-en.pdf` (6 pages) and `guided-en.pdf` (10 pages) with plain Google Chrome and isolated `--user-data-dir`:
    ```bash
-   TMP_CHROME_DIR="$(mktemp -d)"
+   TMP_CHROME_DIR="USD (mktemp -d)"
    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --no-pdf-header-footer \
-     --user-data-dir="$TMP_CHROME_DIR/b" --print-to-pdf=plans/kitchen-hood-exhaust/builder-en.pdf \
-     "file://$(pwd)/plans/kitchen-hood-exhaust/builder-en.html"
+     --user-data-dir="USD TMP_CHROME_DIR/b" --print-to-pdf=plans/kitchen-hood-exhaust/builder-en.pdf \
+     "file://USD (pwd)/plans/kitchen-hood-exhaust/builder-en.html"
    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --no-pdf-header-footer \
-     --user-data-dir="$TMP_CHROME_DIR/g" --print-to-pdf=plans/kitchen-hood-exhaust/guided-en.pdf \
-     "file://$(pwd)/plans/kitchen-hood-exhaust/guided-en.html"
-   rm -rf "$TMP_CHROME_DIR"
+     --user-data-dir="USD TMP_CHROME_DIR/g" --print-to-pdf=plans/kitchen-hood-exhaust/guided-en.pdf \
+     "file://USD (pwd)/plans/kitchen-hood-exhaust/guided-en.html"
+   rm -rf "USD TMP_CHROME_DIR"
    ```
 
 ## 5. Open Field & Owner Items (Both Options Instructed; Printed Explicitly as Open)

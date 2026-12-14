@@ -1,4 +1,62 @@
-# Kitchen Electrical Plan — SAVE-POINT (`Rev R14.2`, 2026-12-10)
+# Kitchen Electrical Plan — SAVE-POINT (`Rev R14.3`, 2026-12-14)
+
+## 2026-12-14 11:58 UTC · `Rev R14.3` follow-up: top future conduits B/C/D & bottom-north Conduit A
+
+- **Owner clarification applied (Tisa, 2026-12-14)**:
+  - **Conduit A (`1″ EMT`, Phase 2 — rest of building, circuits 11–14 later)**: moved off the upper north side to a **bottom knockout at the north end** of the subpanel, in its **own knockout** (not shared with existing bottom branch cables), routed by the electrician to `JB-CONDUIT-A` (`Box A` in Guided/Interactive). Removed every prior "upper north side / turns up outside D" reference across Builder, Guided, Interactive, and Spanish (`Part 0`, `1A/1B/1C/1D`, `Part 6`).
+  - **Future top conduits B, C, D**: added as dashed EMT exiting the **top** of the subpanel in both Part 1B drawings (`panelRomexSvg()` front and mirrored `panelBackSvg()` kitchen-side back, with north = left in back view) as well as Part 1C (`atticRow()`), Guided, Interactive, and Spanish — clear of `HVAC`, `8 · Lights`, and `2B · 6 · 7` with zero overlaps.
+  - **Purpose labels on every drawing**:
+    - EN: `A · 1″ EMT · Phase 2 (rest of building) · bottom`, `B · 1-1/4″ EMT · future range`, `C · 1-1/4″ EMT · spare`, `D · 1″ EMT · spare`
+    - ES: `A · EMT 1″ · Fase 2 (resto del edificio) · abajo`, `B · EMT 1-1/4″ · estufa futura`, `C · EMT 1-1/4″ · reserva`, `D · EMT 1″ · reserva`
+- **Verification**:
+  - `build_kitchen_electrical_pdfs.py --check-figures`: `0` overlaps, `0` struck borders, `0` outside labels on all 12 edited Part 1B/1C figures across EN & ES Builder and Guided; visual inspection of Playwright PNGs of `go1-split`, `go1-stage2` (EN & ES), `g-go1-split`, `g-go1-stage2` (EN & ES), and Interactive `1.2`/`1.3` (EN & ES).
+  - `tests/test_kitchen_electrical_interactive.py`: `14/14 PASS`; `UNIT4_PUBLISH=1 tests/test_kitchen_electrical_public_airlock.py`: `16/16 PASS`.
+
+| R14.3 Artifact (follow-up) | Pages | Bytes | SHA-256 (first 16) |
+|---|---:|---:|---|
+| `builder-en.pdf` | 25 | 1,801,786 | `8c90a847313c9dc1` |
+| `builder-es.pdf` | 26 | 1,836,648 | `8ec861cd97b8bc02` |
+| `diy-en.pdf` | 25 | 2,294,324 | `6ba070d49127d020` |
+| `diy-es.pdf` | 25 | 2,393,499 | `c9e2424e2c7beb9d` |
+| `packets/k-1-en.pdf` | 4 | 673,492 | `b3cac077807586e7` |
+| `packets/k-1-es.pdf` | 4 | 688,460 | `a531e537eba1d893` |
+| `packets/g-1-en.pdf` | 3 | 684,575 | `6dc6e3986f769785` |
+| `packets/g-1-es.pdf` | 3 | 699,228 | `323cbd021b9370ff` |
+| `index.html` | 1 | 62,972 | `f3d13a818089b7da` |
+
+## 2026-12-14 11:11 UTC · `Rev R14.3` Subpanel redraw, kitchen-back view, and Mexican Spanish sync
+
+- **Settled owner decisions applied (2026-12-14, `continuity/CURRENT-DECISIONS.md`)**:
+  1. **Circuits 1 & 3 north-side exits**: leave the Dining Subpanel's **NORTH** side (`RIGHT` facing the panel door from dining = `LEFT` seen from the kitchen / back of the panel). Every subpanel drawing labels `SOUTH` and `NORTH` and adds `(from the kitchen: north = left)` (ES: `(desde la cocina: norte = izq.)`).
+  2. **80 A feeder south-side entry**: `1″ EMT` comes high through the **SOUTH exterior wall** directly into a **SOUTH-SIDE knockout** (never from north; no longer bottom). Electrician confirms clearance from `2A/4/5` south-side connectors and HVAC conduit, lug bending space, and exterior seal/flashing.
+  3. **Bottom knockouts no longer reserved**: branch cables already run out the bottom stay, each in a listed connector.
+  4. **Flanking doorframe studs & recessed blocking**: removed every `"weight-bearing flanking studs"` wording and `CBC 2308.5.10` 40% bearing-stud drilling limit for this bay. The two flanking studs are the old doorframe and are **not structural**; everything between them is **recessed blocking** that holds the panel. Cables may lie on the recessed blocking only if they sit at least **1-1/4″ behind the flanking stud faces**; never on a stud face; holes closer than 1-1/4″ get a 1/16″ steel nail plate.
+  5. **Range circuit 6 settled**: standard 15 A AFCI breaker + 15 A GFCI outlet in the right base cabinet (removed from open owner choices).
+- **New Part 1B drawing (`panelBackSvg()`)**: added the mirrored **BACK of the subpanel as seen from the kitchen** (`NORTH` on the left, `SOUTH` on the right) in Builder Part 1B (`go1-split`), Guided Part 1B (`g-go1-split`), and Interactive Step `1.2` (`EN` & `ES`), showing mirrored exits, flanking doorframe studs, recessed blocking setback rule, existing bottom cables staying, and the 80 A feeder entering the south side on the right.
+- **Mexican Spanish full rebuild**: re-translated `builder-es.html` from the new `builder-en.html` into Mexican Spanish (`subtablero`, `pastilla`, `costado norte/sur`, `contacto`, `cubierta`, `barreno`, `placa de acero`, 23 sheets, exact SVG parity), added R14.3 phrases to `guided-words-es.js`, and rebuilt `diy-es.html`, `guided-words.js`, and `index.html`.
+- **Red STOP box preserved verbatim**: kept the 2026-12-14 red STOP / ALTO correction box intact at the top of `builder-en.html`, `builder-es.html`, `diy-en.html`, `diy-es.html`, and their standalone packets.
+- **Revision bumped `R14.2` -> `R14.3`** across printable Builder/Guided editions and packets; `#8` cable jacket badge restored on Part 1C (`go1-stage2` EN & ES).
+- **Checks verified**:
+  - `python3 tools/pre_push_gate.py`: **PASS (9/9 Tier 2 gates, 13/13 browser usability gates across desktop/mobile EN/ES light/dark, 44/44 readability/editorial tests, 0 warnings)**.
+  - `tests/test_kitchen_electrical_interactive.py` (15/15 PASS) and `UNIT4_PUBLISH=1 tests/test_kitchen_electrical_public_airlock.py` (16/16 PASS across EN & ES).
+  - Visual inspection of Playwright print-media PNGs of changed EN/ES sheets (`go1-split`, `go1-stage2`, `go2-boxes`, `g-go1-split`, `g-go2-holes`) + `--check-figures` confirmed 0 overlaps and 0 struck borders on all edited/new Part 1B/1C subpanel SVGs.
+  - Note on `tools/build_plan_packets.py`: wrote all 38 packet HTMLs/PDFs + `index-{en,es}.html/.pdf` and updated `packets.json` with exact sheet tally (0 missing/duplicate); its PDF word-comparison check exits `1` only because the verbatim red STOP box in `prefix` prints on page 1 of every packet and pushes `index-{en,es}.pdf` to 2 pages (pre-existing behavior from commit `c772dbf`).
+
+| R14.3 Artifact | Pages | Bytes | SHA-256 (first 16) |
+|---|---:|---:|---|
+| `builder-en.pdf` | 25 | 2,201,143 | `09c2d4f5c336d12e` |
+| `builder-es.pdf` | 26 | 2,241,667 | `52607d9809b911ef` |
+| `diy-en.pdf` | 25 | 2,499,940 | `5f8d7d3b981ff3ab` |
+| `diy-es.pdf` | 25 | 2,604,414 | `56f6a448370b8c48` |
+| `packets/k-1-en.pdf` | 4 | 655,917 | `cb5b10d2c79ac1b0` |
+| `packets/k-1-es.pdf` | 4 | 675,056 | `43d56ab37e86ef43` |
+| `packets/g-1-en.pdf` | 3 | 675,801 | `af610260c42fe617` |
+| `packets/g-1-es.pdf` | 3 | 687,148 | `ef0733da75b9c1be` |
+| `packets/k-2-en.pdf` | 3 | 506,321 | `1f9bb53e4c3fe703` |
+| `packets/k-2-es.pdf` | 4 | 518,535 | `d61e715ba8b6a8d6` |
+| `packets/g-2-en.pdf` | 3 | 780,180 | `916dbd2c54a15bfe` |
+| `packets/g-2-es.pdf` | 3 | 790,682 | `15c193c1204845e9` |
+| `index.html` | 1 | 62,086 | `ef15dca577d3b8a4` |
 
 ## 2026-12-11 13:27 UTC · English Part 1 breaker directory for owner review
 

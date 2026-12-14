@@ -1,4 +1,4 @@
-/* Kitchen electrical, Guided Plan (R14.2). Phone first (390 px), then Letter print with plain Chrome.
+/* Kitchen electrical, Guided Plan (R14.3). Phone first (390 px), then Letter print with plain Chrome.
    Drawing-led layout: wide 380-unit SVGs carry all heights, distances, ranges and bit/wire specs directly on the
    diagram, paired with 2 to 4 short scannable bullet lines on the left. Zero dense prose blocks. */
 :root{--ink:#172d2c;--muted:#4a605e;--teal:#0f6b63;--line:#bfd0cc;--paper:#fffefa;--soft:#eef5f0;color-scheme:light;
@@ -122,11 +122,11 @@ svg .num-dk{font-size:14px;font-weight:800;fill:#123f37;stroke:none}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 
-/* Give the English breaker directory the full working width on screen and on paper. */
-html[lang="en"] #p1-a1 {
+/* Give the breaker directory the full working width on screen and on paper (EN & ES). */
+#p1-a1 {
   display: block;
 }
-html[lang="en"] #p1-a1 figure {
+#p1-a1 figure {
   width: 100%;
   max-width: none;
   margin: 0;
@@ -135,31 +135,31 @@ html[lang="en"] #p1-a1 figure {
   border-radius: 0;
   background: transparent;
 }
-html[lang="en"] #p1-a1 .breaker-directory table {
+#p1-a1 .breaker-directory table {
   margin: 4px 0 0;
   font-size: 14px;
 }
-html[lang="en"] #p1-a1 .breaker-directory th,
-html[lang="en"] #p1-a1 .breaker-directory td {
+#p1-a1 .breaker-directory th,
+#p1-a1 .breaker-directory td {
   padding: 4px 7px;
   border-bottom: 1px solid #d6dfdb;
   line-height: 1.2;
 }
-html[lang="en"] #p1-a1 .breaker-directory thead {
+#p1-a1 .breaker-directory thead {
   background: transparent;
   border-bottom: 2px solid #879a95;
 }
-html[lang="en"] #p1-a1 .breaker-directory thead th {
+#p1-a1 .breaker-directory thead th {
   color: #405653;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .035em;
 }
-html[lang="en"] #p1-a1 .breaker-directory th[scope="row"] {
+#p1-a1 .breaker-directory th[scope="row"] {
   width: 12%;
   font-weight: 750;
 }
-html[lang="en"] #p1-a1 .breaker-directory .directory-group th {
+#p1-a1 .breaker-directory .directory-group th {
   padding-top: 8px;
   padding-bottom: 3px;
   border-bottom: 1px solid #aebbb7;
@@ -168,10 +168,10 @@ html[lang="en"] #p1-a1 .breaker-directory .directory-group th {
   font-weight: 750;
   letter-spacing: .025em;
 }
-html[lang="en"] #p1-a1 .breaker-directory .is-highlight {
+#p1-a1 .breaker-directory .is-highlight {
   background: #f2f6f3;
 }
-html[lang="en"] #p1-a1 .breaker-directory .directory-note {
+#p1-a1 .breaker-directory .directory-note {
   margin: 7px 0 0;
   padding-top: 5px;
   border-top: 1px solid #d6dfdb;
@@ -180,10 +180,10 @@ html[lang="en"] #p1-a1 .breaker-directory .directory-note {
   line-height: 1.35;
 }
 @media print {
-  html[lang="en"] #p1-a1 { display: block; }
-  html[lang="en"] #p1-a1 .action { display: block; }
-  html[lang="en"] #p1-a1 .breaker-directory table { font-size: 9.7pt; }
-  html[lang="en"] #p1-a1 .breaker-directory th,
-  html[lang="en"] #p1-a1 .breaker-directory td { padding: 3px 6px; }
-  html[lang="en"] #p1-a1 .breaker-directory .directory-note { font-size: 8.8pt; }
+  #p1-a1 { display: block; }
+  #p1-a1 .action { display: block; }
+  #p1-a1 .breaker-directory table { font-size: 9.7pt; }
+  #p1-a1 .breaker-directory th,
+  #p1-a1 .breaker-directory td { padding: 3px 6px; }
+  #p1-a1 .breaker-directory .directory-note { font-size: 8.8pt; }
 }

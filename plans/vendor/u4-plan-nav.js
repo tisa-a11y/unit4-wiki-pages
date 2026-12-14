@@ -528,7 +528,7 @@
     },
     "kitchen-hood-exhaust": {
       en: "../../plans/kitchen-hood-exhaust/guided-en.pdf",
-      es: ""
+      es: "../../plans/kitchen-hood-exhaust/guided-es.pdf"
     },
     "kitchen-floor-plan": {
       en: "../../documents/kitchen/2026-11-30_U4_Kitchen_Floor-and-Cabinet-Plan_RevR4_EN.pdf",

@@ -1,0 +1,437 @@
+{
+  "room": "bedroom",
+  "title": "Bedroom",
+  "sheet_prefix": "BED",
+  "revision": "R4",
+  "issue_date": "2026-12-14",
+  "status": "Builder Plan · Verify untaped wall spans on site",
+  "geometry_basis": "bedroom/packet-R2-source/build_packet.py (R2, 2026-11-08) — frame sizes, gaps, end margins and heights reused unchanged",
+  "datums": {
+    "base_top": 9.5,
+    "high_under": 104.0,
+    "high_face_symbol": 2.0,
+    "ceiling": 121.5,
+    "reveal": 4.0,
+    "frame_face_nominal": 1.25,
+    "note": "Baseboard top 9-1/2 in. and upper-rail underside 104 in. (94-1/2 in. clear wall space) are owner-confirmed field datums; the high-trim face, projections and floor build-up t are not recorded."
+  },
+  "walls": [
+    {
+      "id": "A",
+      "sheet": "BED-A",
+      "title": "Wall A — north, headboard wall",
+      "facing": "N",
+      "left_dir": "WEST",
+      "right_dir": "EAST",
+      "length": 122.125,
+      "length_class": "model",
+      "length_label": "122-1/8\" niche opening line to bay corner (floor scan; tape before cutting)",
+      "boundary": "wall plane, opening line to inside corner",
+      "station0": "Station 0: closet-niche opening line (string from Wall D face)",
+      "cl": 61.0625,
+      "cl_label": "CL 61-1/16\"",
+      "show_from_cl": true,
+      "ctx_left": {
+        "w": 27.25,
+        "kind": "niche",
+        "lines": [
+          "Closet niche and jamb",
+          "about 27-1/4\" west of Wall D",
+          "22-1/2\" clear · plain wall"
+        ],
+        "base_continues": true,
+        "high_continues": true
+      },
+      "end_right": {
+        "kind": "inside-corner",
+        "label": "inside corner · bay return about 13-13/16\" · Wall B: paint only"
+      },
+      "frames": [
+        {
+          "id": "H-A",
+          "x0": 4.5625,
+          "x1": 23.5625,
+          "y0": 41,
+          "y1": 100
+        },
+        {
+          "id": "H-B",
+          "x0": 27.5625,
+          "x1": 94.5625,
+          "y0": 55,
+          "y1": 100,
+          "label_dx": 15.0
+        },
+        {
+          "id": "H-C",
+          "x0": 98.5625,
+          "x1": 117.5625,
+          "y0": 41,
+          "y1": 100
+        },
+        {
+          "id": "H-D",
+          "x0": 4.5625,
+          "x1": 23.5625,
+          "y0": 13.5,
+          "y1": 31,
+          "label_lead": 12.2,
+          "label_lines": [
+            "H-D",
+            "19\" ×",
+            "17-1/2\""
+          ]
+        },
+        {
+          "id": "H-E",
+          "x0": 27.5625,
+          "x1": 94.5625,
+          "y0": 13.5,
+          "y1": 31,
+          "status": "proposed",
+          "label_dx": 15.0,
+          "label_lead": 13.0,
+          "label_lines": [
+            "H-E · OPEN",
+            "67\" × 17-1/2\""
+          ]
+        },
+        {
+          "id": "H-F",
+          "x0": 98.5625,
+          "x1": 117.5625,
+          "y0": 13.5,
+          "y1": 31,
+          "label_lead": 12.2,
+          "label_lines": [
+            "H-F",
+            "19\" ×",
+            "17-1/2\""
+          ]
+        }
+      ],
+      "rails": [
+        {
+          "id": "RAIL-A",
+          "x0": 0,
+          "x1": 122.125,
+          "y0": 35,
+          "y1": 37,
+          "end_left": "return",
+          "end_right": "butt",
+          "label": "New rail 35\" to 37\""
+        }
+      ],
+      "devices": [
+        {
+          "id": "B1",
+          "x": 14.0625,
+          "aff": 11.5,
+          "orient": "h",
+          "note": "tape station ____",
+          "note_kind": "open",
+          "record": "new horizontal opening in 4 in. gap on shared Room Circuit 11",
+          "station_note": "14-1/16\" from 0 (open)",
+          "access": {
+            "faceplate_position": "not established",
+            "same_bay_entry_above": "not identified",
+            "method": "attic drill-down or local opening (patch)",
+            "opening_or_patch": "none marked"
+          },
+          "label_side": "left"
+        },
+        {
+          "id": "B2",
+          "x": 108.0625,
+          "aff": 11.5,
+          "orient": "h",
+          "note": "tape station ____",
+          "note_side": "left",
+          "note_kind": "open",
+          "record": "new horizontal opening in 4 in. gap on shared Room Circuit 11",
+          "station_note": "108-1/16\" from 0 (open)",
+          "access": {
+            "faceplate_position": "not established",
+            "same_bay_entry_above": "not identified",
+            "method": "attic drill-down or local opening (patch)",
+            "opening_or_patch": "none marked"
+          },
+          "label_side": "right"
+        }
+      ],
+      "furniture": [
+        {
+          "kind": "bed",
+          "x0": 31.0625,
+          "x1": 91.0625,
+          "y0": 0,
+          "y1": 51,
+          "lines": []
+        }
+      ],
+      "bands": [
+        {
+          "y0": 41.5,
+          "y1": 53.0,
+          "x0": 27.5625,
+          "x1": 94.5625,
+          "outline": false,
+          "lines": [
+            "headboard zone 37\" to 55\"",
+            "dotted bed (height open,",
+            "up to 51\" keeps 4\" reveal)"
+          ],
+          "label_dx": 15.0
+        }
+      ],
+      "ladder": [
+        0,
+        9.5,
+        13.5,
+        31,
+        35,
+        37,
+        41,
+        55,
+        100,
+        104
+      ],
+      "ladder_notes": {
+        "55": "H-B bottom"
+      },
+      "pieces": [
+        0,
+        9.5,
+        13.5,
+        31,
+        35,
+        37,
+        41,
+        100,
+        104
+      ],
+      "chain_edges": [
+        0,
+        4.5625,
+        23.5625,
+        27.5625,
+        94.5625,
+        98.5625,
+        117.5625,
+        122.125
+      ],
+      "patches": [],
+      "badge": [
+        "model",
+        "Width from floor scan — tape first"
+      ],
+      "runs_to": "the inside corner at the bay return (east)",
+      "source_line": "Horizontal width from floor scan (122-1/8 in.); tape full wall before cutting. Vertical datums 9-1/2 in. baseboard and 104 in. upper rail confirmed.",
+      "sheet_notes": [
+        "{{rec|Spec}} Station 0 is the closet-niche opening line (plumb string from Wall D face; niche stays plain wall with one rod).",
+        "{{unk|Field}} Write in from tape: niche line to bay corner: ____ · B1 station: ____ · B2 station: ____.",
+        "{{lock|LOCKED}} Vertical datums: baseboard top 9-1/2 in., upper-rail underside 104 in. (94-1/2 in. clear). Check: base ____ · rail ____.",
+        "{{rec|Spec}} Struck from centreline: 4-9/16 + 19 + 4 + 67 + 4 + 19 + 4-9/16 adds to 122-1/8 in.",
+        "{{prop|OPEN}} Lower centre frame H-E (67 by 17-1/2 in., dashed) sits behind bed: install or omit behind mattress is open.",
+        "{{lock|LOCKED}} Bedside outlets B1 (west) and B2 (east): new horizontal openings centred in 4 in. gap on Circuit 11 (4-1/2 by 2-3/4 in. plate)."
+      ],
+      "tags": []
+    },
+    {
+      "id": "C",
+      "sheet": "BED-C",
+      "title": "Wall C — south, shared with Living Room",
+      "facing": "S",
+      "left_dir": "EAST",
+      "right_dir": "WEST",
+      "length": 120.625,
+      "length_class": "model",
+      "length_label": "120-5/8\" bay corner to entry corner (floor scan; tape before cutting)",
+      "boundary": "inside corner to inside corner",
+      "station0": "Station 0: bay corner (east end)",
+      "cl": 60.3125,
+      "cl_label": "CL 60-5/16\"",
+      "show_from_cl": true,
+      "end_left": {
+        "kind": "inside-corner",
+        "label": "inside corner · bay return about 14-3/16\" · Wall B: paint only"
+      },
+      "end_right": {
+        "kind": "inside-corner",
+        "label": "entry corner · Wall D: plain wall"
+      },
+      "frames": [
+        {
+          "id": "C-U1",
+          "x0": 4.0,
+          "x1": 34.8125,
+          "y0": 41,
+          "y1": 100
+        },
+        {
+          "id": "C-U2",
+          "x0": 38.8125,
+          "x1": 81.8125,
+          "y0": 41,
+          "y1": 100,
+          "label_dx": 10.5
+        },
+        {
+          "id": "C-U3",
+          "x0": 85.8125,
+          "x1": 116.625,
+          "y0": 41,
+          "y1": 100
+        },
+        {
+          "id": "C-L1",
+          "x0": 4.0,
+          "x1": 34.8125,
+          "y0": 13.5,
+          "y1": 31
+        },
+        {
+          "id": "C-L2",
+          "x0": 38.8125,
+          "x1": 81.8125,
+          "y0": 13.5,
+          "y1": 31,
+          "label_dx": 10.5
+        },
+        {
+          "id": "C-L3",
+          "x0": 85.8125,
+          "x1": 116.625,
+          "y0": 13.5,
+          "y1": 31
+        }
+      ],
+      "rails": [
+        {
+          "id": "RAIL-C",
+          "x0": 0,
+          "x1": 120.625,
+          "y0": 35,
+          "y1": 37,
+          "end_left": "butt",
+          "end_right": "butt",
+          "label": "New rail 35\" to 37\""
+        }
+      ],
+      "devices": [
+        {
+          "id": "B3",
+          "label": "B3 (existing · tape ____)",
+          "x": 101.2,
+          "status": "existing",
+          "orient": "h",
+          "in_baseboard": true,
+          "label_in_gap": true,
+          "zone": [
+            2.0,
+            8.5
+          ],
+          "record": "existing baseboard opening taking new cable on shared Room Circuit 11"
+        }
+      ],
+      "ladder": [
+        0,
+        9.5,
+        13.5,
+        31,
+        35,
+        37,
+        41,
+        100,
+        104
+      ],
+      "pieces": [
+        0,
+        9.5,
+        13.5,
+        31,
+        35,
+        37,
+        41,
+        100,
+        104
+      ],
+      "chain_edges": [
+        0,
+        4.0,
+        34.8125,
+        38.8125,
+        81.8125,
+        85.8125,
+        116.625,
+        120.625
+      ],
+      "patches": [],
+      "badge": [
+        "model",
+        "Width from floor scan — tape first"
+      ],
+      "runs_to": "the entry corner (west)",
+      "source_line": "Horizontal width from floor scan (120-5/8 in.); tape full wall before cutting. Vertical datums 9-1/2 in. baseboard and 104 in. upper rail confirmed.",
+      "sheet_notes": [
+        "{{rec|Spec}} Chain holds 4 in. end margins and 4 in. reveals (4 + 30-13/16 + 4 + 43 + 4 + 30-13/16 + 4 adds to 120-5/8 in.; red marks show distances from centreline).",
+        "{{lock|LOCKED}} One opposite-wall outlet B3 on Wall C (for dresser, mirror, TV and vacuum) reuses the existing baseboard opening with a horizontal plate on shared Room Circuit 11; patch any unused old holes flush.",
+        "{{unk|Field}} Write in from tape: entry corner to B3 centre: ____ · floor to B3 centre: ____ · bay corner to entry corner: ____.",
+        "{{rec|Spec}} This wall backs Living North: locate studs, wires and pipes before driving 2 in. brads or 2-1/2 in. rail nails."
+      ],
+      "base_label": "Retained",
+      "stack_narrow_labels": true
+    }
+  ],
+  "recorded_takeoff": {
+    "frames": 12,
+    "pieces": 48,
+    "frames_net_lf": 144.04,
+    "rail_net_lf": 20.35,
+    "status": "12 frames (144 LF net, 20 packed 8-ft sticks; 11 frames / 130 LF / 18 sticks without H-E) + 20-3/8 LF chair rail (3 packed 8-ft sticks or 2 seamless 12-ft sticks)"
+  },
+  "sources": [
+    {
+      "path": "bedroom/SPEC.md",
+      "sha256": "7c0fe85437021932db4bf5bf00907ea2d5b0d13ea14a03ebac0a6dbfcfd52a7d",
+      "used_for": "Dec 2 lock (Option B with 2 in. rail), alignment rule F2, Wall A origin F1, open items"
+    },
+    {
+      "path": "bedroom/packet-R2-source/build_packet.py",
+      "sha256": "816a87761710841651c2760d9a655befdbb7fdf3837a80f9c67efbdfb0f0c00f",
+      "used_for": "frame coordinates, wall lengths, heights, rail, outlet stations, plan"
+    },
+    {
+      "path": "bedroom/2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment.md",
+      "sha256": "db7e03c3688b7b081243fadeb5c6b3c1f2f18cba5c749e024474201f4964ca11",
+      "used_for": "tape-fit method replacing jig and preassembly"
+    },
+    {
+      "path": "interior-design/hallway-three-wall-review-R1/sources/live-master-floorplan.svg",
+      "sha256": "2c3d3c43775cf4bb8df6b2b219e9aec68fd00561d1557fa89d84050134fb93c4",
+      "used_for": "key plan outline; niche-plus-opening depth ~27-1/4 in. (model)"
+    },
+    {
+      "path": "electrical/SPEC.md",
+      "sha256": "0c310f6da0fc9c8eeb7942222d8428a48d4a28888c561b3c52431fa51cedd3d9",
+      "used_for": "outlet IDs and circuit-10 record; Owner Direction of 2026-12-04 (outlet band rule, lath-and-plaster access table, existing circuits to be retired)"
+    },
+    {
+      "path": "electrical/whole-unit-electrical-master-data.json",
+      "sha256": "17fe7614047a7f7fdc2ca2d078fb6a6e37654d3bab9a15aa79d11b10c28aab2a",
+      "used_for": "per-outlet model (new or existing, wall, station and datum, modelled height); read for comparison, no coordinate adopted"
+    }
+  ],
+  "outlet_rule": {
+    "source": "owner, 2026-12-04 & 2026-12-07",
+    "words": "outlets should be horizontal and centered in the 4-inch space margin between the baseboard and start of the trim; horizontal-only orientation across all room receptacles",
+    "drawn_as": "horizontal-only 4-1/2 by 2-3/4 in. plate, centre midway between the retained baseboard top (as it sits) and the lower frame's bottom outside edge (11-1/2 in. AFF on recorded guides), or dashed horizontal plate inside the baseboard where photographed",
+    "height_clarification": "No fixed AFF: the faceplate is centred in the actual finished gap between the baseboard top as it sits and the lower frame's bottom edge. 11-1/2 in. applies only if those edges are at 9-1/2 and 13-1/2 in.",
+    "reuse": "owner, 2026-12-04 & 2026-12-07: an existing suitable opening may be reused as it sits (horizontal-only orientation); Wall C has a photographed existing baseboard receptacle."
+  },
+  "wall_substrate": {
+    "source": "owner, 2026-12-04, relayed by oversight",
+    "fact": "existing walls are lath and plaster; cavities commonly have obstructions",
+    "access": "two agreed ways in: from the attic down, or a controlled selective opening with a patch; the way used is marked per outlet; unknown where not evidenced"
+  }
+}

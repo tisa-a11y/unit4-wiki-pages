@@ -20,7 +20,12 @@ REPO_DIR = PLAN_DIR.parent.parent
 
 
 def main() -> int:
-    htmls = [PLAN_DIR / "builder-en.html", PLAN_DIR / "guided-en.html"]
+    htmls = [
+        PLAN_DIR / "builder-en.html",
+        PLAN_DIR / "guided-en.html",
+        PLAN_DIR / "builder-es.html",
+        PLAN_DIR / "guided-es.html",
+    ]
     for p in htmls:
         if not p.is_file():
             print(f"MISSING: {p}", file=sys.stderr)

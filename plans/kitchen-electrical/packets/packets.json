@@ -18,8 +18,8 @@
       "es": "plans/kitchen-electrical/builder-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 24,
-        "es": 24
+        "en": 25,
+        "es": 26
       }
     },
     "diy": {
@@ -29,8 +29,8 @@
       "es": "plans/kitchen-electrical/diy-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 24,
-        "es": 24
+        "en": 25,
+        "es": 25
       }
     }
   },
@@ -67,7 +67,7 @@
       ],
       "pages": {
         "en": 4,
-        "es": 5
+        "es": 4
       }
     },
     {
@@ -82,8 +82,8 @@
         "go2-runs"
       ],
       "pages": {
-        "en": 2,
-        "es": 3
+        "en": 3,
+        "es": 4
       }
     },
     {
@@ -151,7 +151,7 @@
       ],
       "pages": {
         "en": 1,
-        "es": 1
+        "es": 2
       }
     },
     {
@@ -197,8 +197,8 @@
         "g-go0-floor"
       ],
       "pages": {
-        "en": 2,
-        "es": 2
+        "en": 3,
+        "es": 3
       }
     },
     {

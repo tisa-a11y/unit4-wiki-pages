@@ -1,5 +1,28 @@
 [
   {
+    "title": "Unit4-Bedroom-Trim-Plan-Sheets_R4_EN.pdf",
+    "titleEn": "Bedroom Trim — Builder Plan (Rev R4 · 11 Pages) · English",
+    "titleEs": "Molduras de Recámara — Plano de Obra (Rev R4 · 11 Páginas) · inglés",
+    "titleRu": "Молдинги (Спальня) — рабочий план (Rev R4 · 11 стр.) · английский",
+    "id": "u4-bedroom-trim-builder-plan-r4-en",
+    "path": "plans/trim-sheets/bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R4_EN.pdf",
+    "htmlPath": "plans/trim-sheets/bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R4_EN.html",
+    "date": "2026-12-14",
+    "pages": 11,
+    "lang": "en",
+    "pairId": "u4-bedroom-trim-builder-plan",
+    "pin": true,
+    "groupEn": "Builder Plans",
+    "groupEs": "Planos de obra",
+    "groupRu": "Рабочие планы",
+    "menuTitleEn": "Bedroom trim Builder Plan (R4)",
+    "menuTitleEs": "Plano de obra de molduras: Recámara (R4)",
+    "menuTitleRu": "Рабочий план молдингов: Спальня (R4)",
+    "menuNoteEn": "36\" chair rail · dark color-drench · independent profile group",
+    "menuNoteEs": "Guardasilla 36\" · acabado oscuro · grupo independiente",
+    "menuNoteRu": "Молдинг 36\" · тёмная окраска · отдельная группа"
+  },
+  {
     "title": "2026-11-10_U4_Bedroom_R2_Installation-Method_Amendment_EN.pdf",
     "titleEn": "Bedroom moulding: tape-fit method · English",
     "titleEs": "Molduras de recámara: método con cinta · inglés",
