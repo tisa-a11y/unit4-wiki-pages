@@ -1,20 +1,35 @@
 {
   "plan_slug": "kitchen-hood-exhaust",
   "field_edition": {
-    "revision": "R12",
-    "status": "Review only · No cutting",
-    "scope": "Installed hood to roof. Use field_edition.py for both new views. Entries below this object describe withdrawn editions or historical samples only.",
-    "parts": ["Layout", "Support", "Dry fit", "Seal"],
+    "revision": "R13",
+    "status": "English review · Tar-and-gravel roof",
+    "scope": "Installed Zephyr Savona ZSA-E30AS hood straight up through attic and tar-and-gravel flat roof using off-the-shelf 6-inch 26-ga single-wall duct, 2x4 wood cross-block + galvanized hanger straps, Fantech RSK6 attic inline damper, FAMCO TFP6 12-inch tall-cone flashing, cold 3-course Henry 208R + Henry 183 seal, storm collar, and FAMCO CTS6 1/4-inch screened rain cap.",
+    "parts": ["Parts & route", "Attic support", "Roof dry-fit", "Seal & test"],
+    "short_parts": ["Parts", "Support", "Dry-fit", "Seal"],
+    "shopping_list": [
+      {"qty": "7 pcs (14 ft)", "name": "6″ × 24″ 26-ga Galvanized Round Duct Pipe", "sku": "Imperial GV0380 · Lowe’s #607441", "note": "Single-wall steel only; never 2-layer Type B gas vent"},
+      {"qty": "1", "name": "6″ Galvanized Spring Inline Backdraft Damper", "sku": "Fantech RSK6 · Lowe’s #105887833", "note": "Vertical in accessible attic, arrow up"},
+      {"qty": "1", "name": "6″ Single-Wall Flat-Roof Tall-Cone Flashing", "sku": "FAMCO TFP6 · 12″ cone, flat base", "note": "For 6″ single-wall pipe, not B-vent or shingle cap"},
+      {"qty": "1", "name": "6″ Galvanized Storm Collar", "sku": "Imperial #8330929", "note": "Clamps 1/4″ above tall-cone top"},
+      {"qty": "1", "name": "6″ Galvanized Cone-Top Rain Cap (1/4″ screen)", "sku": "FAMCO CTS6", "note": "Built-in 1/4″ bird screen"},
+      {"qty": "1 roll + ~4 ft", "name": "3/4″ × 10-ft Galv. Hanger Strap + 2×4 Block", "sku": "Oatey #301700 · #10 × 3″ wood screws", "note": "Joist cross-block, load straps & upper sway loop"},
+      {"qty": "1 pk", "name": "#8 × 1/2″ Self-Tapping Hex Sheet-Metal Screws", "sku": "Lowe’s #35258", "note": "3 per round joint, 2 per hanger strap"},
+      {"qty": "1 roll", "name": "UL 181A-P Cold-Weather Foil Tape", "sku": "Nashua 324A · Lowe’s #2561123", "note": "Seals joints, screw heads & long seams"},
+      {"qty": "1 gal", "name": "Henry 208R Rubberized Wet Patch Roof Cement", "sku": "Cold-applied trowel grade", "note": "Flange bed + 3-course roof patch"},
+      {"qty": "1 roll", "name": "Henry 183 6″ × 25-ft Yellow Fiberglass Mesh", "sku": "#50255571", "note": "Embedded between Wet Patch courses"},
+      {"qty": "1 tube", "name": "Loctite PL Roof & Flashing Polyurethane Sealant", "sku": "#68457", "note": "Seals top lip of storm collar to pipe"},
+      {"qty": "1 tube + 1", "name": "3M FB 136 Fire Block + 6″ Ceiling Trim Collar", "sku": "#98434 · Imperial BM0370 (#37415)", "note": "Closes kitchen ceiling gap around pipe"}
+    ],
     "sources": [
-      {"Hood manual": "https://docs.zephyronline.com/docs/brand_essentials/products/manuals/savonaa_manual.pdf", "SF hood requirements": "https://media.api.sf.gov/documents/Information_Sheet_M-07_8.6.26.pdf", "Mechanical code · exhaust outlets": "https://epubs.iapmo.org/2025/CMC/"},
-      {"Mechanical code · duct supports": "https://epubs.iapmo.org/2025/CMC/"},
-      {"Cap photo · shape only, stock screen too fine": "https://www.artiscaps.com/products/roof-vent-caps/", "Pipe end direction": "https://www.imperialgroup.ca/faqs-tips?category=50"},
-      {"Flange detail · page 4-4": "https://www.jm.com/content/dam/jm/global/en/commercial-roofing/Installation-Application_Guides/RS-7868-BUR-Application-Guide.pdf#page=61", "Foil tape example": "https://www.amcor.com/product-listing/nashua-324a-ul-181a-p-b-fx-listed-premium-cold-weather-foil-tape"}
+      {"Hood manual": "https://docs.zephyronline.com/docs/brand_essentials/products/manuals/savonaa_manual.pdf", "SF M-07 hood rules": "https://media.api.sf.gov/documents/Information_Sheet_M-07_8.6.26.pdf", "2025 CMC Ch. 5": "https://epubs.iapmo.org/2025/CMC/"},
+      {"2025 CMC §504.1.1 damper": "https://epubs.iapmo.org/2025/CMC/", "Pipe crimp direction": "https://www.imperialgroup.ca/faqs-tips?category=50"},
+      {"FAMCO TFP6 tall cone": "https://www.famcomfg.com/product/tall-cone-flat-roof-flashing-galvanized/", "FAMCO CTS6 rain cap": "https://www.famcomfg.com/product/cone-top-vent-cap-galvanized/"},
+      {"Henry 208R Wet Patch": "https://www.henry.com/retail/roof-repair-cements-and-patch/208r-rubberized-wet-patch-roof-cement/", "Nashua 324A foil tape": "https://www.amcor.com/product-listing/nashua-324a-ul-181a-p-b-fx-listed-premium-cold-weather-foil-tape"}
     ]
   },
-  "revision": "R11-WITHDRAWN",
-  "issue_date_human": "December 11, 2026",
-  "status": "Withdrawn — owner rejected scope and field usefulness",
+  "revision": "R13",
+  "issue_date_human": "December 14, 2026",
+  "status": "English review — tar-and-gravel flat roof, off-the-shelf parts",
   "address": "1231 11th Avenue Unit 4, San Francisco, CA",
   "room": "Kitchen — West Range Wall (Hood Exhaust & Flat-Roof Exit)",
   "governing_hold": "Survey only. Confirm the actual straight route and framing, a dry roof/attic, a compatible roof outlet and waterproofing detail, and the makeup-air requirements before installation, further cuts or final connections. Do not cut a second ceiling opening. Keep the old chase separate.",
@@ -116,64 +131,84 @@
   ],
   "materials_to_buy": [
     {
-      "item": "6-inch smooth rigid metal duct",
-      "plain_item": "6-inch smooth rigid metal duct",
-      "spec": "26-gauge galvanized steel is the existing planned specification; confirm purchased duct and joints against the applicable requirement.",
-      "plain_spec": "26-gauge galvanized steel is the existing planned specification; confirm purchased duct and joints against the applicable requirement.",
-      "net_needed": "Measure the full run, including actual joint insertions.",
-      "buy_qty": "Verify stock and measured requirement",
-      "guided_buy_qty": "Verify stock and measured requirement",
-      "note": "Three 5-foot sticks were a preliminary stock basis, not a verified quantity."
+      "item": "6\" x 24\" 26-ga Galvanized Round Duct Pipe (Imperial GV0380, Lowe's #607441)",
+      "plain_item": "6-inch x 24-inch 26-ga galvanized single-wall round duct pipe",
+      "spec": "Single-wall 26-ga galvanized steel round duct pipe; never use 2-layer Type B double-wall gas vent pipe.",
+      "plain_spec": "Single-wall 26-ga steel duct straight through attic; never Type B gas vent.",
+      "net_needed": "Straight vertical run from hung hood collar to 4\"-6\" above 12\" tall cone",
+      "buy_qty": "7 pcs (14 ft gross)",
+      "guided_buy_qty": "7 pieces (24 in each)",
+      "note": "Measure actual straight run plus overlaps before cutting the top piece."
     },
     {
-      "item": "Duct connections and seals",
-      "plain_item": "Duct connections and seals",
-      "spec": "Compatible mechanical connections and seals; reviewed 2025 requirement specifies UL 181A mastic or metal tape. Confirm applicable requirement and actual products.",
-      "plain_spec": "Compatible mechanical connections and seals; reviewed 2025 requirement specifies UL 181A mastic or metal tape. Confirm applicable requirement and actual products.",
-      "net_needed": "Measure joint count and confirm product instructions.",
-      "buy_qty": "Verify stock and measured requirement",
-      "guided_buy_qty": "Verify stock and measured requirement",
-      "note": "Keep fasteners clear of the hood damper. Do not use cloth duct tape."
+      "item": "6\" Galvanized Spring Inline Backdraft Damper (Fantech RSK6, Lowe's #105887833)",
+      "plain_item": "6-inch spring inline backdraft damper (Fantech RSK6)",
+      "spec": "Galvanized 6-inch inline spring butterfly damper mounted vertically in accessible attic section, AIR arrow pointing up.",
+      "plain_spec": "Installs inside vertical 6-inch pipe in accessible attic, arrow pointing up.",
+      "net_needed": "1",
+      "buy_qty": "1",
+      "guided_buy_qty": "1",
+      "note": "Keep screws clear so butterfly blades swing freely."
     },
     {
-      "item": "Independent duct supports",
-      "plain_item": "Independent duct supports",
-      "spec": "Support the vertical duct from sound framing; verify wrap/clamp, fastening and spacing before installation.",
-      "plain_spec": "Support the vertical duct from sound framing; verify wrap/clamp, fastening and spacing before installation.",
-      "net_needed": "Support locations and quantities are unmeasured.",
-      "buy_qty": "Verify stock and measured requirement",
-      "guided_buy_qty": "Verify stock and measured requirement",
-      "note": "R10 proposed strap and screws without a complete verified load-bearing detail. Never use roof sheathing or the hood cover as the support."
+      "item": "6\" Single-Wall Flat-Roof Tall-Cone Flashing (FAMCO TFP6)",
+      "plain_item": "6-inch single-wall flat-roof tall-cone flashing (FAMCO TFP6)",
+      "spec": "12-inch tall cone on flat base flange sized for 6-inch single-wall pipe (not 6-5/8\" B-vent, 10\" chimney, or sloped shingle cap).",
+      "plain_spec": "12-inch tall cone on flat base for 6-inch single-wall pipe.",
+      "net_needed": "1",
+      "buy_qty": "1",
+      "guided_buy_qty": "1",
+      "note": "Set flat on scraped tar-and-gravel roof outside any ponding low spot."
     },
     {
-      "item": "Roof outlet and waterproofing system",
-      "plain_item": "Roof outlet and waterproofing system",
-      "spec": "OPEN — compatible complete detail for the actual roof and 6-inch domestic hood exhaust.",
-      "plain_spec": "OPEN — compatible complete detail for the actual roof and 6-inch domestic hood exhaust.",
-      "net_needed": "Not selected.",
-      "buy_qty": "Verify stock and measured requirement",
-      "guided_buy_qty": "Verify stock and measured requirement",
-      "note": "No cone/curb dimensions, cap height, hole size, adhesive recipe or roof materials quantity is released."
+      "item": "6\" Galvanized Storm Collar (Imperial #8330929) + 6\" Cone-Top Rain Cap w/ 1/4\" Screen (FAMCO CTS6)",
+      "plain_item": "6-inch storm collar + 6-inch cone-top rain cap with 1/4-inch bird screen",
+      "spec": "Imperial #8330929 6-inch storm collar clamped 1/4-inch above tall cone; FAMCO CTS6 6-inch galvanized cone-top cap with 1/4-inch bird screen.",
+      "plain_spec": "Storm collar clamps 1/4 inch above tall cone; screened rain cap screws onto pipe top.",
+      "net_needed": "1 each",
+      "buy_qty": "1 storm collar + 1 rain cap",
+      "guided_buy_qty": "1 storm collar + 1 rain cap",
+      "note": "Seal storm collar top lip to pipe with Loctite PL Roof & Flashing."
     },
     {
-      "item": "Ceiling penetration closure",
-      "plain_item": "Ceiling penetration closure",
-      "spec": "Match the actual ceiling assembly and required penetration detail.",
-      "plain_spec": "Match the actual ceiling assembly and required penetration detail.",
-      "net_needed": "Opening and assembly to confirm.",
-      "buy_qty": "Verify stock and measured requirement",
-      "guided_buy_qty": "Verify stock and measured requirement",
-      "note": "Sealant color or an ASTM label alone does not establish a matching assembly."
+      "item": "3/4\" x 10-ft Galvanized Hanger Strap (Oatey #301700) + ~4 ft 2x4 Wood Cross-Block & #10 x 3\" Wood Screws",
+      "plain_item": "3/4-inch galvanized hanger strap + 2x4 wood cross-block + #10 x 3-inch wood screws",
+      "spec": "2x4 cross-block screwed between two sound ceiling joists; two hanger straps carry pipe weight onto block; one upper loop braces to rafter side.",
+      "plain_spec": "Wood block between joists + metal straps carry the pipe weight so the hood carries none.",
+      "net_needed": "1 roll strap + ~4 ft 2x4 + wood screws",
+      "buy_qty": "1 roll strap + ~4 ft 2x4 + wood screws",
+      "guided_buy_qty": "1 roll strap + ~4 ft 2x4 + wood screws",
+      "note": "Never notch a joist or drive fasteners into roof sheathing."
     },
     {
-      "item": "Metal cover extension",
-      "plain_item": "Metal cover extension",
-      "spec": "OPEN — deferred.",
-      "plain_spec": "OPEN — deferred.",
-      "net_needed": "Not selected.",
-      "buy_qty": "Verify stock and measured requirement",
-      "guided_buy_qty": "Verify stock and measured requirement",
-      "note": "No ceiling-box boards, box backing, cleats or paint kit."
+      "item": "#8 x 1/2\" Self-Tapping Hex Sheet-Metal Screws (Lowe's #35258) + UL 181A-P Foil Tape (Nashua 324A, Lowe's #2561123)",
+      "plain_item": "#8 x 1/2-inch sheet-metal screws + UL 181A-P foil tape (Nashua 324A)",
+      "spec": "3 screws per ordinary pipe joint (120 deg apart) and 2 per strap; burnished UL 181A-P cold-weather foil tape on every round joint, screw head and long seam.",
+      "plain_spec": "3 screws per joint, then foil tape rubbed tight over every seam and screw head.",
+      "net_needed": "1 pack screws + 1 roll foil tape",
+      "buy_qty": "1 pk screws + 1 roll tape",
+      "guided_buy_qty": "1 pack screws + 1 roll foil tape",
+      "note": "Verify hood collar flap and attic damper blades swing 100% clear."
+    },
+    {
+      "item": "Henry 208R Wet Patch (1 gal) + Henry 183 6\" x 25-ft Yellow Mesh (#50255571) + Loctite PL Roof & Flashing (#68457)",
+      "plain_item": "Henry 208R Wet Patch + Henry 183 yellow fiberglass mesh + Loctite PL Roof & Flashing",
+      "spec": "Cold-applied 3-course flange seal on scraped tar-and-gravel roof (1/8\" bed, Course 1 4\" past flange, yellow mesh w/ 2\" corner laps, Course 2 full cover); polyurethane sealant at storm collar lip.",
+      "plain_spec": "Cold 3-course patch seals the tall-cone base; polyurethane seals the storm collar top lip.",
+      "net_needed": "1 gal cement + 1 roll mesh + 1 tube sealant",
+      "buy_qty": "1 gal + 1 roll + 1 tube",
+      "guided_buy_qty": "1 gal cement + 1 roll mesh + 1 tube sealant",
+      "note": "Dry-day install; no torch or hot kettle."
+    },
+    {
+      "item": "3M FB 136 Fire Block Sealant (#98434) + 6\" Ceiling Trim Collar (Imperial BM0370, #37415)",
+      "plain_item": "3M FB 136 fireblock sealant + 6-inch ceiling trim collar",
+      "spec": "Seal annular gap at kitchen ceiling penetration and finish with 6-inch galvanized trim collar.",
+      "plain_spec": "Seals the ceiling gap around the pipe and covers the cut edge cleanly.",
+      "net_needed": "1 tube sealant + 1 trim collar",
+      "buy_qty": "1 tube + 1 collar",
+      "guided_buy_qty": "1 tube + 1 collar",
+      "note": "Decorative stainless upper hood cover extension remains open/deferred; no ceiling box."
     }
   ],
   "equipment_and_tools": [
@@ -226,24 +261,20 @@
   ],
   "open_items": [
     {
-      "title": "OPEN — roof assembly",
-      "detail": "Confirm actual roof covering, slope/drainage, framing and outlet clearances; select a compatible supported exhaust outlet and waterproofing detail. No cone/curb requirement has been established."
+      "title": "OPEN — metal-cover extension",
+      "detail": "Deferred. No ceiling box. Decorative upper stainless chimney cover extension stays open for later."
     },
     {
       "title": "OPEN — makeup air",
-      "detail": "Determine the applicable requirement and combustion-appliance interaction. Neither a natural-infiltration pass nor a generic 6–8-inch damper is a resolved design."
-    },
-    {
-      "title": "OPEN — duct supports and penetration closure",
-      "detail": "Resolve a positive load-bearing support arrangement and closure matching the actual ceiling assembly."
-    },
-    {
-      "title": "OPEN — metal-cover extension",
-      "detail": "Deferred. No ceiling box."
+      "detail": "Confirm makeup air and combustion safety for nearby fuel-burning appliances before final hood commissioning."
     },
     {
       "title": "OPEN — old chase closure",
-      "detail": "Keep it separate; trace its endpoints and measure its diameter before selecting a closure."
+      "detail": "Keep the old south-chase duct separate; trace its endpoints and measure its diameter before selecting a closure."
+    },
+    {
+      "title": "OPEN — final electrical hookup",
+      "detail": "Keep Dining Subpanel circuit 7 locked off and whip access clear until electrician connects the hood."
     }
   ],
   "source_status": {
@@ -271,10 +302,10 @@
     "attic_height_near_hatch_in": 66,
     "attic_height_at_hood_in": null,
     "roof_deck_measured_aff_in": null,
-    "roof_covering": null,
-    "roof_terminal_model": null,
-    "roof_opening_size_in": null,
-    "pipe_top_above_roof_in": null,
+    "roof_covering": "Tar and gravel flat roof (owner confirmed December 14)",
+    "roof_terminal_model": "FAMCO TFP6 12\" tall-cone flat-roof flashing + Imperial #8330929 storm collar + FAMCO CTS6 1/4\"-screened cone-top rain cap",
+    "roof_opening_size_in": "6-1/4\"",
+    "pipe_top_above_roof_in": "16\" to 18\" (4\" to 6\" above 12\" tall-cone top)",
     "cover_extension_detail": null,
     "oem_mounting_rise_in": "9-9/16",
     "oem_mounting_spread_in": "9-27/32",
@@ -296,7 +327,7 @@
     "electrical_cable": "white 14/2 copper + equipment ground",
     "inferred_whip_allowance_in": 12,
     "inferred_whip_allowance_status": "planning allowance, not OEM; verify the actual connector, box and cover clearance",
-    "roof_covering_status": "Owner answered Not known yet, December 11; identify on site before selecting waterproofing.",
+    "roof_covering_status": "Owner confirmed tar-and-gravel flat roof, December 14; cold 3-course Henry 208R + Henry 183 mesh detail on scraped asphalt.",
     "verified_requirements": {
       "outlet": "Independent smooth metal hood duct discharges outdoors; never into the attic or old chase.",
       "joint_seal": "Mechanically fasten and seal connections. The reviewed 2025 domestic requirement specifies UL 181A mastic or metal tape. Exact product, fasteners and joint detail remain open.",
