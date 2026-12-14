@@ -18,8 +18,8 @@
       "es": "plans/kitchen-electrical/builder-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 23,
-        "es": 23
+        "en": 24,
+        "es": 24
       }
     },
     "diy": {
@@ -48,8 +48,8 @@
         "go0-corner"
       ],
       "pages": {
-        "en": 2,
-        "es": 2
+        "en": 3,
+        "es": 3
       }
     },
     {
@@ -67,7 +67,7 @@
       ],
       "pages": {
         "en": 4,
-        "es": 4
+        "es": 5
       }
     },
     {
@@ -83,7 +83,7 @@
       ],
       "pages": {
         "en": 2,
-        "es": 2
+        "es": 3
       }
     },
     {
@@ -99,8 +99,8 @@
         "go3-cables"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 4,
+        "es": 4
       }
     },
     {
@@ -117,8 +117,8 @@
         "go4-check"
       ],
       "pages": {
-        "en": 4,
-        "es": 4
+        "en": 5,
+        "es": 5
       }
     },
     {
@@ -135,8 +135,8 @@
         "go5-attic"
       ],
       "pages": {
-        "en": 4,
-        "es": 4
+        "en": 5,
+        "es": 5
       }
     },
     {
@@ -165,8 +165,8 @@
         "go7-devices"
       ],
       "pages": {
-        "en": 1,
-        "es": 1
+        "en": 2,
+        "es": 2
       }
     },
     {
@@ -181,8 +181,8 @@
         "go8-takeoff"
       ],
       "pages": {
-        "en": 2,
-        "es": 2
+        "en": 3,
+        "es": 3
       }
     },
     {
@@ -230,8 +230,8 @@
         "g-go2-holes"
       ],
       "pages": {
-        "en": 2,
-        "es": 2
+        "en": 3,
+        "es": 3
       }
     },
     {
@@ -248,7 +248,7 @@
         "g-go3-pull"
       ],
       "pages": {
-        "en": 4,
+        "en": 5,
         "es": 4
       }
     },
@@ -283,8 +283,8 @@
         "g-go5-pull"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 4,
+        "es": 4
       }
     },
     {
@@ -298,8 +298,8 @@
         "g-go6-check"
       ],
       "pages": {
-        "en": 1,
-        "es": 1
+        "en": 2,
+        "es": 2
       }
     },
     {
@@ -315,8 +315,8 @@
         "g-go7-lights"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 4,
+        "es": 4
       }
     },
     {
@@ -337,8 +337,8 @@
     }
   ],
   "indexPages": {
-    "en": 1,
-    "es": 1
+    "en": 2,
+    "es": 2
   },
   "coverPage": {
     "en": false,

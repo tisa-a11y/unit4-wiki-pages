@@ -1,5 +1,59 @@
 # Kitchen Electrical Plan — SAVE-POINT (`Rev R14.2`, 2026-12-10)
 
+## 2026-12-11 13:27 UTC · English Part 1 breaker directory for owner review
+
+- The Builder, Guided and Interactive Part 1 directories use one shared circuit list in `goes.js`. It groups circuits 1–8 and 9–14, then gives spare circuits 15–20 one row. The list identifies the dual-function breakers on 3 and 14, the open GFCI decision on 6, and the standard breaker with GFCI outlets on 13.
+- Interactive circuit numbers 1–14 still open the circuit detail. The separate knockout and conduit drawings and later wall circuit highlights remain available.
+- Plain Chrome rebuilt full English editions and the two Part 1 packets. Packet HTML matches the full sheets. All other English full-edition HTML sheets, 43 Spanish files, and the Interactive Spanish data match the prior draft. Browser checks at 390 px and 1280 px and the print sheet audit passed.
+- The English draft is ready for owner review. Spanish translation, the governing SMB route text update, and publication are pending.
+
+| English PDF | Pages | Bytes | SHA-256 (first 16) |
+|---|---:|---:|---|
+| `builder-en.pdf` | 23 | 2,058,246 | `e64eaa08d6a18fbd` |
+| `diy-en.pdf` | 24 | 2,371,930 | `7dd4de2326262496` |
+| `packets/k-1-en.pdf` | 4 | 512,201 | `aee2c9e5ae78f3ba` |
+| `packets/g-1-en.pdf` | 3 | 554,165 | `5a0b1b3c8bfcf690` |
+
+Rebuild the English HTML with `node plans/kitchen-electrical/render-editions.cjs` and refresh the Interactive data with `node plans/kitchen-electrical/render-interactive.cjs`. Print the English full editions and Part 1 packets from their HTML in Chrome with CSS page size and background graphics, browser headers off.
+
+## 2026-12-11 12:17 UTC · English Parts 1 and 2 draft for owner review
+
+- Part 1 is electrician only. Breaker spaces 3 (fridge) and 14 (laundry, later) carry the AFCI/GFCI asterisk. Space 6 stays open and unstarred. The printed Guided directory fills the working width.
+- Facing the panel from Dining, circuits 1 and 3 use separate lower north/right exits. Circuit 1 drops outside the protected strip, crosses south on the 34″ AFF home-run row and rises to East 1. The separate East 1–East 2 cable stays at box height (44″ suggested). Circuit 3 uses its 24″ row.
+- Conduit A (1″ EMT) leaves upper north/right and turns up outside the other routes to its own attic box. B, C and D leave the top. The electrician verifies the factory knockouts, fittings and framing clearances before drilling. The 80 A feeder entry remains on hold. Keep bottom knockouts closed and leave the back intact.
+- The latest English Part 3 keeps the wall drawings in place of the sink-wall photo. The English Part 6 check reflects the new panel exits. Plain Chrome printed both full English editions and the Guided and Builder packets for Parts 1, 2, 3 and 6.
+- Verified Parts 1 and 2 in Interactive at 390 px and 1280 px. The revised packet sheets match the full HTML section bytes and the packet page counts. The print sheet audit reported zero findings. The 43 Spanish files and the Spanish Interactive words snapshot match the prior revision.
+- Owner review precedes the Spanish translation and release. The current SMB governing route text still needs its coordinated update. The archived Dec 8 PDFs in `wiki-pdfs/` are not the current catalog targets.
+
+| English PDF | Pages | Bytes | SHA-256 (first 16) |
+|---|---:|---:|---|
+| `builder-en.pdf` | 23 | 2,091,099 | `38b4ac71e53da413` |
+| `diy-en.pdf` | 24 | 2,372,718 | `2249e899d65e3a5b` |
+| `packets/g-1-en.pdf` | 3 | 566,052 | `3b9ae5447bbe6db5` |
+| `packets/k-1-en.pdf` | 4 | 551,098 | `84d9a689845fee98` |
+| `packets/g-2-en.pdf` | 2 | 677,461 | `fd379bbc4859ed89` |
+| `packets/k-2-en.pdf` | 2 | 436,207 | `5eb7b22630c4d257` |
+| `packets/g-3-en.pdf` | 4 | 763,533 | `44e8bd07e08e9703` |
+| `packets/k-3-en.pdf` | 3 | 574,533 | `66cec16cf10cf7e8` |
+| `packets/g-6-en.pdf` | 1 | 406,916 | `e74ba31e58aac990` |
+| `packets/k-6-en.pdf` | 1 | 248,764 | `1adc9b394b417e35` |
+
+## 2026-12-11 11:48 UTC · English Part 3 sink-wall revision for owner review
+
+- The English Builder Plan retains the sink-wall elevation and engineering diagrams. Its framing photo was removed from sheet 10.
+- The English Guided Plan uses the existing box-placement elevation beside the framing landmarks on sheet 8. The English Interactive Plan retains its existing drawings in steps 3.1 and 3.2.
+- All 43 Spanish source and output files, shared photo assets and the generated Interactive index match the prior revision byte for byte. Other English full-edition HTML sheets match the prior revision byte for byte.
+- Printed and visually checked the affected pages in both full editions and both standalone packets. Verified both Interactive steps at 390×844 in English and Spanish, with zero horizontal overflow. The English steps had no sink-wall photo. The Spanish steps retained their reference photo.
+- Print sheet audit found zero issues. All 22 Kitchen Electrical Interactive and plan-packet tests passed.
+- Owner review and approval of the English change are pending. English PDFs were rebuilt from their HTML in plain Chrome. The previous check results below are historical.
+
+| English PDF | Pages | Bytes | SHA-256 (first 16) |
+|---|---:|---:|---|
+| `builder-en.pdf` | 23 | 2,132,607 | `2e8e4dbf0d48c4e3` |
+| `diy-en.pdf` | 24 | 2,255,236 | `7657d5eb8c9c0be1` |
+| `packets/k-3-en.pdf` | 3 | 578,476 | `39d5a2634e211263` |
+| `packets/g-3-en.pdf` | 4 | 767,836 | `c8528488a442b263` |
+
 ## Status
 - **State**: Published-ready (`EN` + `ES` full plans, coverless standalone Parts `0..8`, Interactive Plan `EN`/`ES` parity, and wiki JSON/DOM catalogs synced on linear branch `feat/kitchen-electrical-r14-2-20261210` directly on top of `origin/main` `75f41eb`).
 - **Owner rulings applied (`2026-12-10`)**:
