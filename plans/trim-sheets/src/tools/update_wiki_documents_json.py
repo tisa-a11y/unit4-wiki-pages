@@ -50,8 +50,8 @@ LIVING = _pair(
 DINING = _pair(
     "Unit4-Dining-Room-Trim-Plan-Sheets", "dining-room", "R3", 16,
     "u4-dining-room-trim-builder-plan", "Dining Room", "Comedor", "Столовая",
-    "No chair rail · matches Living Room 1-1/4\" profile",
-    "Sin guardasilla · mismo perfil 1-1/4\" que Sala",
+    "Dining walls around the built-in hutch · same frame profile as the Living Room",
+    "Muros del comedor alrededor del aparador fijo · mismo perfil que la Sala",
     "Без среднего молдинга · единый профиль с гостиной",
 )
 BEDROOM = _pair(
