@@ -609,7 +609,7 @@
     {circuit:'3',serves:'Fridge',protection:'AFCI/GFCI',highlight:true},
     {circuit:'4',serves:'Dishwasher',protection:'AFCI'},
     {circuit:'5',serves:'Disposal',protection:'AFCI'},
-    {circuit:'6',serves:'Range',protection:'AFCI; GFCI method open'},
+    {circuit:'6',serves:'Range',protection:'AFCI breaker + GFCI outlet in right base'},
     {circuit:'7',serves:'Vent hood',protection:'AFCI'},
     {circuit:'8',serves:'Lights',protection:'AFCI'},
     {group:'Later · circuits 9–14'},
@@ -622,7 +622,7 @@
     {circuit:'15–20',serves:'Spare',protection:'—'}
   ];
   function breakerDirectoryHtml(renderCircuit = circuit => circuit){
-    return '<div class="breaker-directory"><table><thead><tr><th scope="col">Circuit</th><th scope="col">Serves</th><th scope="col">Breaker protection</th></tr></thead><tbody>'+BREAKER_DIRECTORY.map(r=>r.group?'<tr class="directory-group"><th colspan="3">'+r.group+'</th></tr>':'<tr class="directory-row'+(r.highlight?' is-highlight':'')+'"><th scope="row">'+renderCircuit(r.circuit)+'</th><td>'+r.serves+'</td><td>'+r.protection+'</td></tr>').join('')+'</tbody></table><p class="directory-note"><strong>Circuit 6:</strong> GFCI method open: AFCI breaker with GFCI outlet, or dual-function AFCI/GFCI breaker. <strong>Circuit 12:</strong> supplier confirmation open.</p></div>';
+    return '<div class="breaker-directory"><table><thead><tr><th scope="col">Circuit</th><th scope="col">Serves</th><th scope="col">Breaker protection</th></tr></thead><tbody>'+BREAKER_DIRECTORY.map(r=>r.group?'<tr class="directory-group"><th colspan="3">'+r.group+'</th></tr>':'<tr class="directory-row'+(r.highlight?' is-highlight':'')+'"><th scope="row">'+renderCircuit(r.circuit)+'</th><td>'+r.serves+'</td><td>'+r.protection+'</td></tr>').join('')+'</tbody></table><p class="directory-note"><strong>Circuit 6:</strong> standard AFCI breaker; GFCI outlet in the right base cabinet (owner decision 2026-12-14). <strong>Circuit 12:</strong> supplier confirmation open.</p></div>';
   }
   function panelSchedule(d,l){
     const W=n=>B.wirePill(d,n,l);
