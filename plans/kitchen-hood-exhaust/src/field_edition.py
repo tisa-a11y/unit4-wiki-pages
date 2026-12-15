@@ -325,26 +325,35 @@ def step3_svg(es: bool = False) -> str:
 
 def step5_svg(es: bool = False) -> str:
     body = (
-        '<rect x="14" y="34" width="292" height="120" rx="4" fill="#f1e4ce"/>'
-        '<path d="M14 64 H306 M14 94 H306 M14 124 H306" stroke="#d5c09e" stroke-width="1.2"/>'
-        '<rect x="26" y="34" width="30" height="120" fill="#cfa36d"/>'
-        '<rect x="264" y="34" width="30" height="120" fill="#cfa36d"/>'
-        # Outer 14x14 cone base footprint preview (light dashed outline showing wide patch coverage)
-        '<rect x="92" y="42" width="136" height="104" rx="4" fill="#e5efe9" fill-opacity="0.45" stroke="#6d8d87" stroke-width="1.4" stroke-dasharray="4 4"/>'
-        # 6-1/2 to 7 inch round hole centered between beams
-        '<circle cx="160" cy="94" r="39" fill="#ffffff" stroke="#08665c" stroke-width="3" stroke-dasharray="6 4"/>'
-        '<circle cx="160" cy="76" r="3.5" fill="#9a4018" stroke="none"/>'
-        '<rect x="89" y="88" width="142" height="25" rx="12.5" fill="#fff3dd" stroke="#c46a16" stroke-width="1.6"/>'
-        '<path d="M160 135 V158" stroke="#08665c" stroke-width="1.6"/>'
-        + txt(14, 24, "Viga azotea" if es else "Roof beam")
-        + txt(306, 24, "Viga azotea" if es else "Roof beam", anchor="end")
-        + txt(160, 105, "John: herramienta" if es else "Ask John: tool", cls="warm", size=15, anchor="middle")
-        + txt(160, 178, "Hoyo de 6-1/2″–7″" if es else "6-1/2″–7″ hole", cls="teal", anchor="middle")
+        # Wood roof boards band (leaves clean top y=0..34 and bottom y=152..190 label strips with zero overlay!)
+        '<rect x="14" y="34" width="292" height="114" rx="4" fill="#f1e4ce"/>'
+        '<path d="M14 62 H306 M14 91 H306 M14 120 H306" stroke="#d5c09e" stroke-width="1.2"/>'
+        # Two roof beams clear on left and right
+        '<rect x="24" y="34" width="26" height="114" fill="#cfa36d"/>'
+        '<rect x="270" y="34" width="26" height="114" fill="#cfa36d"/>'
+        # Outer 14x14 cone base footprint preview showing wide metal flange coverage
+        '<rect x="100" y="39" width="120" height="104" rx="4" fill="#e3f0ec" fill-opacity="0.6" stroke="#5b827b" stroke-width="1.5" stroke-dasharray="5 4"/>'
+        # 6-1/2 to 7 inch traced cut circle (dashed)
+        '<circle cx="160" cy="91" r="36" fill="#ffffff" stroke="#08665c" stroke-width="2.8" stroke-dasharray="6 4"/>'
+        # Inner 6-inch pipe reference circle showing 1/4 to 1/2 in gap all around
+        '<circle cx="160" cy="91" r="28" fill="#f4fbf9" stroke="#85b5ac" stroke-width="1.4"/>'
+        # 1/2-inch starter drill hole on inside bottom-left edge of traced cut line
+        '<circle cx="137" cy="113" r="5" fill="#c45f1d" stroke="#ffffff" stroke-width="1.2"/>'
+        # Clean Sawzall/jigsaw blade cutting along top-right edge of circle
+        '<path d="M193 77 L218 68 L221 76 L195 84 Z" fill="#2d5061" stroke="none"/>'
+        '<rect x="217" y="63" width="28" height="15" rx="4" fill="#173847"/>'
+        # Clean leader lines out to margin labels (zero text overlaying wood or circle!)
+        '<path d="M37 34 V27 M210 39 L224 27 M134 118 L104 158 M182 121 L212 158" stroke="#537280" stroke-width="1.5"/>'
+        + txt(14, 23, "Viga azotea" if es else "Roof beam", size=15)
+        + txt(306, 23, "Base cono 14″×14″" if es else "14″×14″ cone base", size=15, anchor="end")
+        + txt(160, 96, "6″", cls="teal", size=15, anchor="middle")
+        + txt(14, 176, "Broca inicial 1/2″" if es else "1/2″ starter hole", cls="warm", size=15)
+        + txt(306, 176, "Corte 6-1/2″–7″" if es else "6-1/2″–7″ cut", cls="teal", size=15, anchor="end")
     )
     title = (
-        "Vista superior del hoyo redondo de 6-1/2 a 7 pulgadas centrado entre dos vigas de la azotea, cubierto por la base plana del cono; John decide la herramienta."
+        "Vista superior sin texto encima: trazar un círculo de 6-1/2 a 7 pulgadas alrededor del tubo de 6 pulgadas, hacer un barreno inicial de 1/2 pulgada en el borde interior y cortar dentro de la base de 14x14 del cono."
         if es
-        else "Top view of a 6-1/2 to 7 inch round hole centered between two roof beams inside the wide cone base; Ask John for tool choice."
+        else "Top view with clear margin labels: trace a 6-1/2 to 7 inch circle around the 6-inch pipe, drill a 1/2-inch starter hole on the inside edge, and cut inside the 14x14 cone base."
     )
     return svg_wrap("s5", title, body)
 
@@ -537,7 +546,7 @@ def get_parts_cards(es: bool = False):
                 None,
                 None,
                 "Cemento de techo, malla e insumos",
-                "Cemento asfáltico en frío, malla amarilla 6″, sellador negro, cinta aluminio, fleje, pijas 1/2″, sellador cortafuego y anillo 6″",
+                "Cemento asfáltico en frío, malla amarilla 6″, sellador negro, cinta aluminio, fleje, pijas 1/2″, sellador cortafuego, anillo 6″ y 1 segueta económica para madera/chapopote",
             ),
         ]
     return [
@@ -581,7 +590,7 @@ def get_parts_cards(es: bool = False):
             None,
             None,
             "Roof cement, mesh & supplies",
-            "Black roof cement, 6″ yellow mesh, black roof caulk, foil tape, metal strap, 1/2″ screws, fire caulk & 6″ trim ring",
+            "Black roof cement, 6″ yellow mesh, black roof caulk, foil tape, metal strap, 1/2″ screws, fire caulk, 6″ trim ring & 1 spare wood/demo blade (for tar)",
         ),
     ]
 
@@ -660,18 +669,22 @@ def build_step_pages(es: bool = False):
                     (
                         5,
                         diagram_box(step5_svg(True)),
-                        "Abre un hoyo redondo de 6-1/2″ a 7″",
+                        "Abre un hoyo de 6-1/2″ a 7″ (sin broca sierra grande)",
                         (
-                            "Pon una lona abajo para atrapar polvo y chapopote, y pasa una broca guía desde el ático. "
-                            "Abre un <strong>hoyo redondo de 6-1/2″ a 7″</strong> en las tablas del techo entre las vigas "
-                            "(nunca cortes una viga) para que la costura del tubo de 6″ suba sin atorarse."
+                            "Pon una lona abajo y pasa una broca guía desde el ático. Centra un tramo del tubo de 6″ sobre la marca, "
+                            "traza un círculo <strong>1/4″ a 1/2″ más ancho todo alrededor (6-1/2″ a 7″ de diámetro)</strong>, haz "
+                            "<strong>un barreno inicial de 1/2″</strong> en el borde interior de la línea con una broca normal y corta "
+                            "alrededor con <strong>sierra sable (Sawzall) o caladora</strong> usando una segueta económica de madera/demolición "
+                            "que no importe llenar de chapopote (no compres ni uses broca sierra de 6-1/2″: se tapa al instante con el chapopote "
+                            "pegajoso y patea fuerte en las tablas gruesas de 1″ de 1906). <strong>El corte no necesita quedar perfecto:</strong> "
+                            "esa holgura de 1/4″–1/2″ deja que la costura del tubo suba sin atorarse, y la base plana de 14″×14″ del cono más "
+                            "el cemento cubren todo — solo mantén el hoyo <strong>menor a 7-1/2″</strong> para que la base apoye en madera firme "
+                            "y <strong>nunca cortes una viga</strong>."
                         ),
                         (
                             '<div class="ask-flag"><span class="flag-pill">Pregúntale a John</span>'
-                            "<strong>Elección de herramienta:</strong> John decide con qué herramienta cortar el hoyo. "
-                            "<em>Contexto para John:</em> el chapopote pegajoso sobre las tablas tapa de inmediato las brocas sierra "
-                            "grandes (hole saws), y el corte no tiene que quedar perfecto porque la base plana de 14″×14″ del cono y "
-                            "el parche de cemento lo cubren y sellan por completo.</div>"
+                            "<strong>Pregúntale a John específicamente qué sierra y qué segueta usar</strong> de la herramienta que ya "
+                            "tienen (a lo mucho lleva una segueta económica de repuesto para madera/clavos para no manchar de chapopote una hoja limpia).</div>"
                         ),
                     ),
                     (
@@ -813,18 +826,22 @@ def build_step_pages(es: bool = False):
                 (
                     5,
                     diagram_box(step5_svg(False)),
-                    "Cut a 6-1/2″ to 7″ round hole",
+                    "Cut a 6-1/2″ to 7″ hole (skip big hole saws)",
                     (
-                        "Put a drop cloth below to catch dust and tar crumbs, then drill one small center mark up from "
-                        "the attic. Cut a <strong>6-1/2″ to 7″ round hole</strong> straight through the wood roof between "
-                        "the beams (never cut a roof beam) so the 6″ pipe seam slides through easily without binding."
+                        "Put a drop cloth below and drill one small center mark up from the attic. Hold a piece of 6″ pipe centered on "
+                        "the mark, trace a circle <strong>1/4″ to 1/2″ wider all around (6-1/2″ to 7″ across)</strong>, drill <strong>one "
+                        "1/2″ starter hole</strong> on the inside edge of the line with a regular drill bit, and cut around the circle with "
+                        "a <strong>Sawzall (reciprocating saw) or jigsaw</strong> using an inexpensive wood/demo blade you don't mind getting "
+                        "tar on (don't buy or use a 6-1/2″ hole saw — sticky asphalt tar gums it up instantly and it kicks hard in 1″ thick "
+                        "1906 roof boards). <strong>The hole doesn't need to be perfect:</strong> that extra 1/4″–1/2″ gap lets the pipe seam "
+                        "slide straight up without binding, and the wide 14″×14″ flat cone base and roof cement patch cover it completely — "
+                        "just keep the hole <strong>under 7-1/2″</strong> so the metal flange rests on solid wood all around, and "
+                        "<strong>never cut a roof beam</strong>."
                     ),
                     (
                         '<div class="ask-flag"><span class="flag-pill">Ask John</span>'
-                        "<strong>Tool choice for cutting the hole:</strong> Defer to John on which tool to use. "
-                        "<em>Context for John:</em> sticky asphalt tar on top of the wood boards gums up big hole saws right "
-                        "away, and the hole edge doesn't need to be perfect since the wide 14″×14″ flat cone base and roof "
-                        "cement patch cover and seal over it completely.</div>"
+                        "<strong>Ask John specifically which saw and blade to use</strong> from the tools already in the kit "
+                        "(at most grab one cheap spare wood/nail-cutting blade so you don't gum up a clean blade with tar).</div>"
                     ),
                 ),
                 (
@@ -1068,9 +1085,9 @@ def render(data: dict, kind: str, lang: str = "en") -> str:
         else "The hood is already mounted on the wall. Check what we already have on site, double-check the vertical pipe measurement, and bring this sheet to buy only what is missing."
     )
     p1_safety = (
-        '<div class="safety"><strong>Antes de empezar a instalar:</strong> Apaga la pastilla #7 de la campana en el Subpanel del Comedor. Deja sin poner la vista superior de acero inoxidable.</div>'
+        '<div class="safety"><strong>Nota:</strong> Deja sin poner la vista superior de acero inoxidable para después.</div>'
         if es
-        else '<div class="safety"><strong>Before starting installation:</strong> Turn off the kitchen hood breaker (#7) at the Dining Subpanel. Leave the upper stainless hood cover off for later.</div>'
+        else '<div class="safety"><strong>Note:</strong> Leave the upper stainless hood cover off for later.</div>'
     )
     p1_footer = (
         f'<footer><span>{hood_short} · {escape(rev)} · {page_word} 1 {of_word} {total_pages}</span>'

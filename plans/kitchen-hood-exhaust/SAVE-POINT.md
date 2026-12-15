@@ -1,32 +1,31 @@
 # Kitchen hood exhaust R14 (EN + ES) · Visual DIY step-by-step · December 14, 2026
 
-- **Watermark (`date -u`):** `2026-12-14T11:29:43Z`
-- **Bead:** `unit4-c7l` | **Branch:** `feat/hood-readable-english-20261211` (Draft PR `#56`; staged for owner final publish go — NOT merged to `main` `[RUL-20261206-11]`)
-- **Presented to Tisa (`2026-12-14T11:29:43Z`):**
-  - **Built-in Browser Preview:** `http://127.0.0.1:8768/plans/kitchen-hood-exhaust/guided-en.html` (with live `ES` toggle to `guided-es.html` and `Builder` toggle to `builder-en.html` / `builder-es.html`)
-  - **Phone-Reachable Crew Guided — English (4 Letter pp):** `https://drive.google.com/file/d/16yWKn9lJ2EyhP0gMMC9vxE1am_vDTb4H/view` (`2026-12-14 Hood Exhaust R14 Crew Guided - English.pdf`)
-  - **Phone-Reachable Crew Guided — Mexican Spanish (4 Letter pp):** `https://drive.google.com/file/d/1IFtmnDyqDaznLknAo3QuFc7Xwvv0zHrK/view` (`2026-12-14 Hood Exhaust R14 Crew Guided - Espanol.pdf`)
-  - **Phone-Reachable Builder — English (5 Letter pp):** `https://drive.google.com/file/d/1cqAIpgGbxO0ADyIG0PPHz7Tkccnav15p/view` (`2026-12-14 Hood Exhaust R14 Builder - English.pdf`)
-  - **Phone-Reachable Builder — Mexican Spanish (5 Letter pp):** `https://drive.google.com/file/d/1I9DRUZcUG3Xr8GPZYlGczY_i_pAazLqR/view` (`2026-12-14 Hood Exhaust R14 Builder - Espanol.pdf`)
+- **Watermark (`date -u`):** `2026-12-15T05:00:17Z`
+- **Bead:** `unit4-c7l` | **Published on `origin/main`:** PR `#56` (`580d029`) + Step 5 & Page 1 refinement (`[RUL-20261214-05..11]`)
+- **Live Crew Wiki URLs:**
+  - **Crew Guided — English (4 Letter pp):** `https://tisa-a11y.github.io/unit4-wiki-pages/plans/kitchen-hood-exhaust/guided-en.pdf` (`guided-en.html`)
+  - **Crew Guided — Mexican Spanish (4 Letter pp):** `https://tisa-a11y.github.io/unit4-wiki-pages/plans/kitchen-hood-exhaust/guided-es.pdf` (`guided-es.html`)
+  - **Builder — English (5 Letter pp):** `https://tisa-a11y.github.io/unit4-wiki-pages/plans/kitchen-hood-exhaust/builder-en.pdf` (`builder-en.html`)
+  - **Builder — Mexican Spanish (5 Letter pp):** `https://tisa-a11y.github.io/unit4-wiki-pages/plans/kitchen-hood-exhaust/builder-es.pdf` (`builder-es.html`)
 - **Author runtime:** Google Antigravity IDE (`@ag-mbp-57ae6142`, Gemini 4 Carbon Medium)
-- **Scope (`[RUL-20261214-06]`, `[RUL-20261214-07]`, `[RUL-20261214-08]`, `[RUL-20261214-09]`):**
-  - **Page 1 (`Materials & Supplies` / `Materiales e insumos`):** Upfront 3-point `Check on site & measure before going to the store` box instructing the crew to check Unit 4 stock first (explicitly noting the existing `6″` pipe section and perforated metal strap roll on site), double-check total vertical pipe measurement (`~12–14 ft` estimated total minus the piece on site, buying any convenient pipe lengths and cutting to fit — zero `2 ft each` mandate), and test-fit the cone, storm ring, spring flapper, and rain cap on `6″` single-wall pipe at the store counter (not loose `6-5/8″` B-vent), followed by the 6-card visual photo grid and 1-line `Dining Subpanel` breaker `#7` safety bar.
-  - **Pages 2–4 (`Steps 1–10` / `Pasos 1–10`):** Visual DIY layout with **one dedicated photo or clean color SVG diagram beside every step** in plain everyday English and natural Mexican construction Spanish; **Step 5 (`Cut a 6-1/2″ to 7″ round hole`)** carries an explicit **`Ask John` / `Pregúntale a John`** flag deferring cutting-tool choice to John with physical tar context (sticky asphalt tar on the `1″` wood roof boards gums up large hole saws immediately, and the `6-1/2″–7″` cut edge need not be machine-perfect because the wide `14″×14″` flat cone base and 3-course roof cement patch cover and seal over it completely).
+- **Scope (`[RUL-20261214-06..11]`):**
+  - **Page 1 (`Materials & Supplies` / `Materiales e insumos`):** Upfront 3-point `Check on site & measure before going to the store` box instructing the crew to check Unit 4 stock first (explicitly noting the existing `6″` pipe section and perforated metal strap roll on site), double-check total vertical pipe measurement (`~12–14 ft` estimated total minus the piece on site, buying any convenient pipe lengths and cutting to fit — zero `2 ft each` mandate), and test-fit the cone, storm ring, spring flapper, and rain cap on `6″` single-wall pipe at the store counter (not loose `6-5/8″` B-vent), followed by the 6-card visual photo grid (including `1 spare wood/demo blade (for tar)` on Card 6) and a clean 1-line note to leave the upper stainless hood cover off for later (unhooked breaker `#7` turn-off warning removed per `[RUL-20261214-11]`).
+  - **Pages 2–4 (`Steps 1–10` / `Pasos 1–10`):** Visual DIY layout with **one dedicated photo or clean color SVG diagram beside every step** in plain everyday English and natural Mexican construction Spanish; **Step 5 (`Cut a 6-1/2″ to 7″ round hole`)** teaches the practical tar-and-gravel method (`[RUL-20261214-11]`): skip buying or using a `6-1/2″` hole saw (gums up immediately with sticky asphalt tar and kicks hard in `1″` 1906 roof boards); trace `1/4″–1/2″` wider around a piece of `6″` pipe (`6-1/2″ to 7″` across), drill one `1/2″` starter hole inside the line, and cut around the circle with a Sawzall or jigsaw + spare wood/demo blade; explains why the hole need not be perfect (`1/4″–1/2″` seam clearance covered completely by the `14″×14″` flat cone base and 3-course roof cement patch, keeping `< 7-1/2″` and never cutting a roof beam); clean margin-labeled SVG diagram with zero text overlaying the hole; and an `ASK JOHN` / `PREGÚNTALE A JOHN` callout to ask John specifically which saw and blade to use.
   - **Page 5 (`Builder` ONLY — EN & ES):** 12-row owner materials table (zero prices) plus 4 pre-checked engineering/code notes (`~41–42 eq. ft <= 100 eq. ft`, `2025 CMC §502.2.1` central roof clearances, `2022/2025 CMC` + `SF DBI M-07` R-2 makeup-air check).
 
 ## R14 (EN + ES) File Pins (SHA-256)
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| `guided-en.html` | `40,534` | `e7e4fec3760288c18e7a28d811664acc0de51c9b4e685738acae27eeb849a384` |
-| `guided-en.pdf` | `3,982,367` | `0368b673d537b7c8c31ab9e4122c2cefbd4e887a419b9c490c56462de1da1435` |
-| `guided-es.html` | `41,055` | `24ecb734109bbd63ddc5b05c72ced37fe4fd33c9ad6441d5ab9dbc21f97e666a` |
-| `guided-es.pdf` | `3,988,141` | `372b4baa6073cae3a07e61039b465cebcf9294d06ed33d7aa7a0fe6e5134f31d` |
-| `builder-en.html` | `45,351` | `28de3756b1d02f629a7ac1b7c0293ce2543ed73835beacc216bac84bc032489e` |
-| `builder-en.pdf` | `4,110,476` | `6e9fffa0af925de5754ea2ba278e3992ee596bb7560fb7d22655beeefb893fdd` |
-| `builder-es.html` | `46,067` | `36d6882a2be9763837c8de8fdee07a645f7156e30a6ed664c8ee72bad12ab25a` |
-| `builder-es.pdf` | `4,108,482` | `ee773f97c66eb716b9a22229649828bddebe05d88d0579f563c9d884e677f88f` |
-| `src/field_edition.py` | `65,783` | `8cb4ee37560856e835288a51d4c7f51e9004553199d3b70fd4c6d673b5733c78` |
+| `guided-en.html` | `41,544` | `4e7aa8973b7db33a7bebf6cf0d42f765e15ae597584957c892498699ae68e6e2` |
+| `guided-en.pdf` | `3,973,060` | `047c48f7d8035f2a65ea56bf8570a3533938efc6b917c1de2ecefc5759b81fc9` |
+| `guided-es.html` | `42,124` | `25ebf679c5f91b9a24cf877b76e43cfdf401445be16098ff600af311577242f2` |
+| `guided-es.pdf` | `3,979,335` | `fa73d48fed71a77b765b75257e150ca4e48afdc3509a642fad0d43a10f42526b` |
+| `builder-en.html` | `46,361` | `1d18e445c714fce19d761b962cd866945fa5d4bcb517a7b9f16f77ae7ec30d02` |
+| `builder-en.pdf` | `4,101,373` | `920ac56dcccfc96d7ff84616d42a397bd26d825c1192e29362588ab433bab155` |
+| `builder-es.html` | `47,136` | `9008caeeddf737b2de92c6f7c9946b06fb2b0623ecf959ef266327436fa334ba` |
+| `builder-es.pdf` | `4,099,352` | `0dfc3cbbae03099cc7de8038127e5db5c659f452d8a5a8c2badb972ab226cc3d` |
+| `src/field_edition.py` | `67,994` | `0e07b4f68bd6799267a8affa1a556bfa49c405a497e5a09edc1696ddec16e660` |
 | `src/hood-exhaust-data.json` | `32,603` | `f5df94862da2c241119891093f556fab07fe5ac0b7a7af84e781f0e164306f3a` |
 | `src/build_hood_exhaust.py` | `25,492` | `8e3c5af023b2baf9be4252fd20b611420305a0ab84991cd224c1b2daa9cd05e8` |
 | `src/check_hood_exhaust.py` | `6,379` | `04c3c3c758d11bfb262d9310ac3c277d6bfd9f3d0a869c616b9d32d413ad7e08` |
