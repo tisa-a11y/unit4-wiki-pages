@@ -18,8 +18,8 @@
       "es": "plans/kitchen-electrical/builder-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 25,
-        "es": 26
+        "en": 26,
+        "es": 27
       }
     },
     "diy": {
@@ -29,8 +29,8 @@
       "es": "plans/kitchen-electrical/diy-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 25,
-        "es": 25
+        "en": 26,
+        "es": 26
       }
     }
   },
@@ -48,8 +48,8 @@
         "go0-corner"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 4,
+        "es": 4
       }
     },
     {
@@ -66,8 +66,8 @@
         "go1-check"
       ],
       "pages": {
-        "en": 5,
-        "es": 5
+        "en": 6,
+        "es": 6
       }
     },
     {
@@ -82,8 +82,8 @@
         "go2-runs"
       ],
       "pages": {
-        "en": 4,
-        "es": 4
+        "en": 5,
+        "es": 5
       }
     },
     {
@@ -99,8 +99,8 @@
         "go3-cables"
       ],
       "pages": {
-        "en": 4,
-        "es": 4
+        "en": 5,
+        "es": 5
       }
     },
     {
@@ -117,8 +117,8 @@
         "go4-check"
       ],
       "pages": {
-        "en": 5,
-        "es": 5
+        "en": 6,
+        "es": 6
       }
     },
     {
@@ -135,8 +135,8 @@
         "go5-attic"
       ],
       "pages": {
-        "en": 5,
-        "es": 5
+        "en": 6,
+        "es": 6
       }
     },
     {
@@ -150,8 +150,8 @@
         "go6-check"
       ],
       "pages": {
-        "en": 2,
-        "es": 2
+        "en": 3,
+        "es": 3
       }
     },
     {
@@ -165,8 +165,8 @@
         "go7-devices"
       ],
       "pages": {
-        "en": 2,
-        "es": 3
+        "en": 3,
+        "es": 4
       }
     },
     {
@@ -181,8 +181,8 @@
         "go8-takeoff"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 4,
+        "es": 4
       }
     },
     {
@@ -197,8 +197,8 @@
         "g-go0-floor"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 4,
+        "es": 4
       }
     },
     {
@@ -214,8 +214,8 @@
         "g-go1-stage2"
       ],
       "pages": {
-        "en": 4,
-        "es": 4
+        "en": 5,
+        "es": 5
       }
     },
     {
@@ -230,8 +230,8 @@
         "g-go2-holes"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 4,
+        "es": 4
       }
     },
     {
@@ -248,8 +248,8 @@
         "g-go3-pull"
       ],
       "pages": {
-        "en": 5,
-        "es": 5
+        "en": 6,
+        "es": 6
       }
     },
     {
@@ -266,8 +266,8 @@
         "g-go4-runs"
       ],
       "pages": {
-        "en": 5,
-        "es": 5
+        "en": 6,
+        "es": 6
       }
     },
     {
@@ -283,8 +283,8 @@
         "g-go5-pull"
       ],
       "pages": {
-        "en": 4,
-        "es": 4
+        "en": 5,
+        "es": 5
       }
     },
     {
@@ -298,8 +298,8 @@
         "g-go6-check"
       ],
       "pages": {
-        "en": 2,
-        "es": 2
+        "en": 3,
+        "es": 3
       }
     },
     {
@@ -315,8 +315,8 @@
         "g-go7-lights"
       ],
       "pages": {
-        "en": 4,
-        "es": 4
+        "en": 5,
+        "es": 5
       }
     },
     {
@@ -331,14 +331,14 @@
         "g-go8-supplies"
       ],
       "pages": {
-        "en": 3,
-        "es": 3
+        "en": 4,
+        "es": 4
       }
     }
   ],
   "indexPages": {
-    "en": 2,
-    "es": 2
+    "en": 3,
+    "es": 3
   },
   "coverPage": {
     "en": false,

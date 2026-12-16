@@ -1,5 +1,22 @@
 # Kitchen Electrical Plan — SAVE-POINT (`Rev R14.3`, 2026-12-14)
 
+## 2026-12-16 · STOP page 2: kitchen ceiling lights (5 recessed + sink pendant)
+
+- **Owner record 2026-12-16:** "Kitchen 5-Can Recessed + Sink Pendant Plan", plus the greenlight E-06. Tisa, 2026-12-16: "we will run the lights after the cabinets are in".
+  - The main light, the 2 flush mounts and the 87″ pendant are replaced by R1–R5: 4″ canless IC airtight JA8 downlights on Dimmer 1.
+  - P1 goes at 91-1/2″ W, 13″ N on Dimmer 2.
+  - The lights run after the cabinets, except the entry-box cables and P1's braced box, which go in before close-in.
+- **A second STOP/ALTO box** follows the outlet box in `render-editions.cjs` and `builder-es.html`, on its own page.
+- **Electrician check** (Claude Opus subagent): 5 must-fix items, all applied.
+  - R1's range narrowed to 83–86″ W, for the hood lip.
+  - R4 at 36–40″ N, taped from P1.
+  - R2 three-cable splice box.
+  - Pre-close-in items.
+  - Finished-face datum.
+- **Gemini cross-family review:** pass 1 found 2 blocking items (the R2 4″ square box at least 1-1/2″ deep, and ES "vuelta de cable"), both applied. Pass 2 receipt is in `04 Reviews/`.
+- **Records:** `electrical/SPEC.md` circuit 8 and `continuity/CURRENT-DECISIONS.md`.
+- **Still to do:** the Part 5 drawings and data (L1-MAIN, T1-T2-T3) are not redrawn yet.
+
 ## 2026-12-16 · `Rev R14.3` + 16 Dec STOP box: counter outlets lowered, West 2 to the north wall
 
 - **Owner ruling (locked 2026-12-16):** the owner record for the Kitchen 9-in stone ledge. Tisa, 2026-12-16: "the two west wall outlets how they need to be lowered".
