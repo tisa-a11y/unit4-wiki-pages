@@ -1,5 +1,43 @@
 # Kitchen Electrical Plan — SAVE-POINT (`Rev R14.3`, 2026-12-14)
 
+## 2026-12-16 · `Rev R14.3` + 16 Dec STOP box: counter outlets lowered, West 2 to the north wall
+
+- **Owner ruling (locked 2026-12-16):** the owner record for the Kitchen 9-in stone ledge. Tisa, 2026-12-16: "the two west wall outlets how they need to be lowered".
+  - W1 and the new W2-N go to a box center of 39-1/2″ AFF `+t`.
+  - W2 leaves the west wall. It goes on the North partition wall, 6″ east of the finished west wall face: 5-1/2″ to 6″, never more, so the code reach of 24″ or less holds.
+  - E1, E2, S1 and S2 go to 42″.
+- **Done as a crew STOP box**, the same pattern as 14 Dec. It is the `STOP_BOX` constant in `render-editions.cjs`; the hand-made `builder-es.html` carries the same ES box.
+  - It prints on its own first page, so every packet sheet stays whole.
+  - Every height gives the finished floor and the bare subfloor, assuming a 3/4″ floor.
+  - It also carries the range-wall stone-ledge blocking and cleat rules:
+    - the W1 bay blocking starts at 41″;
+    - cables pass behind the blocking, at least 1-1/4″ from the stud faces;
+    - nail plates sit below the blocking.
+- **Checks:**
+  - electrician check (Claude Opus subagent): 3 must-fix items, all applied;
+  - Gemini cross-family review: pass 1 found 4 blocking items, all applied, and pass 2 is filed in `04 Reviews/`;
+  - `fast_preflight` ok;
+  - `test_kitchen_electrical_interactive` 14/14;
+  - `test_kitchen_electrical_public_airlock` 16/16;
+  - `build_plan_packets.py`: only the existing STOP-box page-1 and index-2-page warnings remain.
+- **Still to do (redraw):**
+  - plan data `kitchen_devices` `aff_in` and W2 position, and the stale west bore band of 50;
+  - every drawing and table that shows 44″ or W2 on the west wall;
+  - the Interactive page has no STOP box, the same as 14 Dec.
+  - The Dining Subpanel single-pass greenlight of 16 Dec (R15: Stage 2 and Conduit A retired) is NOT folded in.
+- Records: `electrical/SPEC.md`, `continuity/CURRENT-DECISIONS.md`, and the change note `to-triage/2026-12-16_1425_agent_CHANGE-NOTE_Kitchen-Counter-Outlets-Lowered-STOP-Box.md`.
+
+| Artifact | Pages | Bytes | SHA-256 (first 16) |
+|---|---:|---:|---|
+| `builder-en.pdf` | 25 | 2,257,953 | `67353fa40f7fa610` |
+| `builder-es.pdf` | 26 | 2,298,123 | `5caca69bc0459d01` |
+| `diy-en.pdf` | 25 | 2,550,913 | `84b8e9c5a39d9831` |
+| `diy-es.pdf` | 25 | 2,658,951 | `3dd85e08517700c1` |
+| `packets/k-4-en.pdf` | 5 | 674,968 | `a4924600c62ffbb1` |
+| `packets/k-4-es.pdf` | 5 | 687,144 | `985bb0bfc6b80f51` |
+| `packets/g-4-en.pdf` | 5 | 1,061,528 | `c61126f286b277de` |
+| `packets/g-4-es.pdf` | 5 | 1,074,411 | `88089175c325557a` |
+
 ## 2026-12-14 11:58 UTC · `Rev R14.3` follow-up: top future conduits B/C/D & bottom-north Conduit A
 
 - **Owner clarification applied (Tisa, 2026-12-14)**:
