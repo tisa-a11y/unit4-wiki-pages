@@ -152,7 +152,7 @@
       { title: "Part 2 — West Wall (Sink Wall)", svg: elevation("west", "West wall, face-on") + tileJoint("8A West tile edge, looking down"),
         where: "West wall, from the South door casing to the North tile edge.",
         grab: '4 stiles at 29-3/8" · 1×6 rail · stainless finish nails',
-        actions: ['Stile 4 (North, at the tile) stops 1/8" short of the bullnose (Item 3, 8A).', "Nail 4 stiles into studs at the bay marks.", 'Pin the 1×6 rail on top (36-3/4" to 42-1/4").', 'Nail a hidden 3/4" pine pad (primed all 6 sides) into the sink blocking in Bay 2, flush with Stiles 2 and 3, behind the sink bolts.', 'Check the sink before mounting: no back lip above 36-3/4"; spout no higher than about 41-1/2".', 'Check the sill bottom: at 42-7/8", trim 1/8" off all stiles.', "Keep the vanity outlet horizontal and below the 50\" mirror cabinet."],
+        actions: ['Stile 4 (North, at the tile) stops 1/8" short of the bullnose (Item 3, 8A).', "Nail 4 stiles into studs at the bay marks.", 'Pin the 1×6 rail on top (36-3/4" to 42-1/4").', 'Nail a hidden 3/4" pine pad (primed all 6 sides) into the sink blocking in Bay 2, flush with Stiles 2 and 3, behind the sink bolts.', 'Check the sink before mounting: no back lip above 36-3/4"; spout no higher than about 41-1/2".', 'Check the sill: its horn overhangs ~1" past the tile line; if its bottom reads 42-7/8", trim 1/8" off all stiles; a new sill above 43" keeps the cap at 43" with a 45° return.', "Keep the vanity outlet horizontal and below the 50\" mirror cabinet."],
         guard: 'Cap top stays at 43", tucked under the window sill. Never raise it to the sill top (~44-3/8").', check: "Each bay is square and the widths match the drawing." },
       { title: "Part 3 — East Wall (Toilet Wall)", svg: elevation("east", "East wall, face-on") + tileJoint("8B East tile edge, looking down (same joint)") + eastTransitionSvg(),
         where: "East wall, from the 35\" tile edge to the Southeast corner.",
@@ -166,8 +166,8 @@
         guard: "Re-tape after the door casing is on; the bay count follows the tape.", check: "Bays are equal and the corner shows 2-1/2\" on both faces." },
       { title: "Part 5 — Beads, Cap, Under-Cap, Paint & Silicone", svg: stackSvg() + ucSvg(), ucOpts: true,
         where: "All three walls.",
-        grab: '8 pine bead boards · 2 cap boards · under-cap moulding (owner picks) · 18-ga brads · filler · primer · enamel · silicone',
-        actions: ['Miter a bead frame in every bay; pin with 1-1/2" 18-ga stainless brads.', 'Lay the 1×2 cap flat at 43"; nail 2" stainless at 12" O.C.', 'Under-cap moulding: fit the owner\'s pick under the cap (cap top stays at 43"); brads at 12" O.C., no glue.', "Fill holes, let dry, sand, spot-prime, then 2 coats of enamel.", "Pull shims. Silicone last: Warm Gray at the floor, Frost at the tile."],
+        grab: '8 pine bead boards (10 with C1/C2) · 2 cap boards · under-cap moulding (owner picks) · 18-ga brads · filler · primer · enamel · silicone',
+        actions: ['Miter a bead frame in every bay; pin with 1-1/2" 18-ga stainless brads.', 'Lay the cap flat at 43" (1×2; 1×3 only with option C2); nail 2" stainless at 12" O.C.', 'Under-cap moulding: fit the owner\'s pick under the cap (cap top stays at 43"); prime 2 coats first; 1-1/2" 18-ga stainless brads at 12" O.C., no glue.', "Fill holes, let dry, sand, spot-prime, then 2 coats of enamel.", "Pull shims. Silicone last: Warm Gray at the floor, Frost at the tile."],
         guard: "Paint shade and sheen are open — don't buy paint yet.", check: "All 8 bays (or 7 with a 1-bay South) beaded, capped and painted." }
     ];
   }

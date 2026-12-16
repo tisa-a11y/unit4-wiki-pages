@@ -344,6 +344,8 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         '<div class="body-row">'
         f'  <div class="card" style="width:604px; flex-shrink:0;">'
         f'    <div class="svg-wrap" style="height:546px;">{svgd.svg_east_elevation(data, lang, 590, 540)}</div>'
+        f'    <div class="note-box nb-warn"><strong>{htxt(tr(lang, "TOILET GFCI (CENTER 15-1/2\" AFF · HORIZONTAL OR VERTICAL OPEN):", "ALTURA Y ORIENTACIÓN GFCI INODORO (ABIERTO — ESPEC. 13\" SNPT):"))}</strong> '
+        f'{htxt(tr(lang, "Center at 15-1/2\" AFF in Bay 3 (~38-7/16\" from the 35\" tile, over 36\" from the tub rim) with a flush box extender (CEC 314.20). Horizontal plate: bottom 14-1/8\", 5-11/16\" above the 8-7/16\" bead top. Vertical plate: bottom 13-1/4\", 4-13/16\" above the bead. East = ____ in.", "Centro a 15-1/2\" SNPT en Panel 3 con extensor a ras. Este = ____ pulg."))}</div>'
         '  </div>'
         '  <div class="card" style="flex:1; justify-content:space-between;">'
         '    <div>'
@@ -361,8 +363,6 @@ def build_builder_html(data: Dict[str, Any], photos: Dict[str, Any], lang: str) 
         f'      <h2>{htxt(tr(lang, "East Tape Stations (Assumed ~47-1/8\" Span — Verify)", "Estaciones Muro Este (Claro Asumido ~47-1/8\" — Verificar)"))}</h2>'
         f'      <table class="compact-tbl"><thead><tr><th style="width:27%;">{htxt(tr(lang, "Piece", "Pieza"))}</th><th>{htxt(tr(lang, "From 35\" Tile Edge (0\")", "Desde Azulejo a 35\" (0\")"))}</th><th style="width:16%;">{htxt(tr(lang, "Stick", "Tramo"))}</th></tr></thead><tbody>{e_tbl}</tbody></table>'
         '    </div>'
-        f'    <div class="note-box nb-warn"><strong>{htxt(tr(lang, "TOILET GFCI (CENTER 15-1/2\" AFF · HORIZONTAL OR VERTICAL OPEN):", "ALTURA Y ORIENTACIÓN GFCI INODORO (ABIERTO — ESPEC. 13\" SNPT):"))}</strong> '
-        f'{htxt(tr(lang, "Center at 15-1/2\" AFF in Bay 3 (~38-7/16\" from the 35\" tile, over 36\" from the tub rim) with a flush box extender (CEC 314.20). Horizontal plate: bottom 14-1/8\", 5-11/16\" above the 8-7/16\" bead top. Vertical plate: bottom 13-1/4\", 4-13/16\" above the bead. East = ____ in.", "Centro a 15-1/2\" SNPT en Panel 3 con extensor a ras. Este = ____ pulg."))}</div>'
         '  </div>'
         '</div>'
     )
@@ -665,7 +665,7 @@ def build_guided_html(data: Dict[str, Any], lang: str = "en") -> str:
     sheets.append(sheet_wrap("G-00", 1, total, kicker, "Start Here — The Design, the 6 Layers & Where Each Wall Is", "Design Intro", intro, ftr_l, ftr_r))
     tools_base = ["Tape measure & pencil", "Mitre saw", "Level & laser", "15-ga finish nailer", "Stud finder", "Dust control (HEPA vacuum)"]
     sheets.append(part("G-01", 2, "Part 1 — Before You Cut: Edges, Tapes & the Base on All Three Walls", "Part 1 of 5",
-        [svgd.svg_wall_section_43(data, lang, 470, 530), svgd.svg_exploded_stack(data, lang, 400, 540)],
+        [fit(svgd.svg_wall_section_43(data, lang, 470, 530), 470), fit(svgd.svg_exploded_stack(data, lang, 400, 540), 470)],
         ["Wait until the window sill (bottom at 43\"), the door casing and the 35\" tile edges are in.",
          f'Tape the three clear spans: West (~45-1/2\"), East (~47-1/8\"), South clear wood. Write them here: West ____ in. · East ____ in. · South ____ in.',
          "Set 1/8\" shims on the floor along each wall.",

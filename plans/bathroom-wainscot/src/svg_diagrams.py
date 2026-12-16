@@ -219,7 +219,7 @@ def svg_order_of_work_strip(data: Dict[str, Any], lang: str, W: int = 966, H: in
          tr(lang, "Walls closed flat", "Muros cerrados"),
          tr(lang, "1/2\" drywall & skim", "Tablaroca 1/2\" y pasta")),
         ("2", "#b45309", "#fffbeb",
-         tr(lang, "2. Stool & Casing", "2. Repisa y Marcos"),
+         tr(lang, "2. Sill & Casing", "2. Repisa y Marcos"),
          tr(lang, "Make the sill", "Hacer repisa de 43\""),
          tr(lang, "Reuse window casing", "Reusar marco ventana"),
          tr(lang, "Count door casing", "Contar marco puerta")),
@@ -1031,7 +1031,7 @@ def svg_wood_to_tile_joint(data: Dict[str, Any], lang: str, W: int = 410, H: int
     notes = [
         tr(lang, '• Pine (3/4") stands about 3/8" proud of the tile face. That is normal.', '• El pino queda ~3/8" más afuera que el azulejo.'),
         tr(lang, '• End stile stops 1/8" from the bullnose; ease its outer corner 1/16".', '• Montante a 1/8" del bullnose; matar la arista 1/16".'),
-        tr(lang, '• Cap top stays at 43" and tucks under the sill; 45° mitered return.', '• Tapa a 43" bajo la repisa; retorno a 45°.'),
+        tr(lang, '• Cap top stays at 43" (West: under the sill); 45° mitered return.', '• Tapa a 43" bajo la repisa; retorno a 45°.'),
         tr(lang, '• Prime and paint the wood first; silicone goes in last.', '• Pintar la madera primero; silicona al final.'),
     ]
     for i, n in enumerate(notes):
@@ -1222,7 +1222,7 @@ def svg_under_cap_options(data: Dict[str, Any], lang: str, W: int = 1000, H: int
             return y43 + (43.0 - aff) * s
 
         cap_d, t, h = float(o["cap_d"]), float(o["t"]), float(o["h"])
-        p.append(f'<rect x="{px + 6:.1f}" y="52" width="{pw - 12:.1f}" height="{H - 92}" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>')
+        p.append(f'<rect x="{px + 6:.1f}" y="52" width="{pw - 12:.1f}" height="{H - 110}" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>')
         p.append(f'<rect x="{x0 - 0.45 * s:.1f}" y="{Y(43.5):.1f}" width="{0.45 * s:.1f}" height="{4.3 * s:.1f}" fill="url(#uc_stud)" stroke="#94a3b8" stroke-width="1"/>')
         p.append(f'<rect x="{x0:.1f}" y="{Y(42.25):.1f}" width="{0.75 * s:.1f}" height="{3.05 * s:.1f}" fill="#d1fae5" stroke="#166534" stroke-width="1.3"/>')
         p.append(f'<rect x="{x0:.1f}" y="{Y(43):.1f}" width="{cap_d * s:.1f}" height="{0.75 * s:.1f}" fill="#86efac" stroke="#14532d" stroke-width="1.4"/>')
@@ -1255,7 +1255,7 @@ def svg_under_cap_options(data: Dict[str, Any], lang: str, W: int = 1000, H: int
                 yy += 14
             else:
                 yy += 5
-    p.append(scale_bar_svg(W / 2 - 50, H - 6, s, 3, lang, '~4-1/4" = 1\'-0"'))
+    p.append(scale_bar_svg(W / 2 - 50, H - 26, s, 3, lang, '~4-1/4" = 1\'-0"'))
     p.append('</svg>')
     return "".join(p)
 
@@ -1267,7 +1267,7 @@ def svg_east_transition_mockup(data: Dict[str, Any], lang: str, W: int = 640, H:
     """Face-on East wall, North (tub end) at left, full 82-1/8" length, floor to 96". Equal scale (4.6 px/in).
     Tile 0-35" up to 93-1/4"; 2x6 bullnose 33-35" full height; wainscot 35-1/8"-82-1/8" to 43"; painted drywall above."""
     S = 5.0
-    ox, oy = 60.0, 50.0          # x of North wall, y of 96" AFF
+    ox, oy = 24.0, 50.0          # x of North wall, y of 96" AFF
 
     def X(xin: float) -> float:
         return ox + xin * S
@@ -1331,9 +1331,9 @@ def svg_east_transition_mockup(data: Dict[str, Any], lang: str, W: int = 640, H:
     p.append(num(3, 40.0, 46.5))
     p.append(num(4, 39.0, 72))
     p.append(num(5, 39.0, 92.5))
-    p.append(num(6, tcx - 13.5, 26))
+    p.append(num(6, tcx, 33.5))
     p.append(num(7, E0 + 38.4, 21.5))
-    p.append(scale_bar_svg(X(WL) + 20, H - 120, S, 24, lang, '~5/8" = 1\'-0"'))
+    p.append(scale_bar_svg(X(WL) + 36, H - 120, S, 24, lang, '~5/8" = 1\'-0"'))
     p.append('</svg>')
     return "".join(p)
 
