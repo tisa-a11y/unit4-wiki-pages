@@ -12,7 +12,7 @@
   - Sill field notes: horn overhangs ~1"; trim 1/8" off stiles if the sill bottom reads 42-7/8"; cap stays at 43" with a 45° return if a new sill sits higher.
 - **Tisa, 2026-12-16 (in this session):** mock up the toilet-wall tile to board-and-batten transition. New **BW-11** and Guided **G-03B** (face-on East wall, numbered points, plan cut at 60"); simplified version in interactive Part 3.
 - **Cross-family review pass 1 (Gemini) fixes:** BW-02 row 07 "Nail packs"; wiki cards rev/date R7 2026-12-16; "3/8\" step" label clear of the line; "43\" stool" wording → "sill (bottom at 43\")"; BW-05 switch-margin callout no longer clipped.
-- **Publish gate:** HOLD. No merge, publish or John email until Tisa reviews the staged preview and gives her go.
+- **Published 2026-12-16 on Tisa's go** ("you have my express approval to send it when it's completed and live"): PR #62 merged `d2eeb4c`, live bytes verified for both PDFs, the app and both index pages. Emailed John in the R6 thread with the tile-edge pages (BW-03, BW-08, BW-11) attached separately plus both full PDFs. Cross-family review receipt: `04 Reviews/2026-12-16_Bathroom-Wainscot-R7_Cross-Family-Review_Gemini.md` (3 passes, Blocking: None). Under-cap choice tracked as Needs-Tisa `nt-20261216-6842`.
 - **Source of truth:** `src/data/bathroom-wainscot.json` + `src/svg_diagrams.py`, built by `src/build_bathroom_wainscot.py`. Interactive: `index.html` + `bathroom-wainscot-app.js` (`?v=r7b`). English only.
 
 | File | Pages | sha256[:12] |
