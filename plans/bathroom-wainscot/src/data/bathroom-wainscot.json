@@ -1,8 +1,8 @@
 {
   "schema_version": "2.3.1",
   "plan_id": "bathroom-wainscot",
-  "revision": "R6",
-  "issue_date": "2026-12-14",
+  "revision": "R7",
+  "issue_date": "2026-12-16",
   "bead_id": "unit4-ctj",
   "branch": "feat/bathroom-wainscot-20261207",
   "publication_state": "HELD_STAGED_FOR_OWNER_REVIEW",
@@ -13,11 +13,11 @@
   },
   "titles": {
     "builder": {
-      "en": "Unit 4 Bathroom — 43\" Primed Pine Wainscot (7-1/4\" Base), Window/Door Casing & 28\" Door Builder Plan (Rev R6)",
+      "en": "Unit 4 Bathroom — 43\" Primed Pine Wainscot (7-1/4\" Base), Window/Door Casing & 28\" Door Builder Plan (Rev R7)",
       "es": "Baño Unidad 4 — Plan Constructivo de Lambrín de Pino de 43\" (Base 9-1/2\"), Chambranas y Puerta de 28\" (Rev R5)"
     },
     "guided": {
-      "en": "Unit 4 Bathroom — 43\" Primed Pine Wainscot Step-by-Step Guided Plan (Rev R6)",
+      "en": "Unit 4 Bathroom — 43\" Primed Pine Wainscot Step-by-Step Guided Plan (Rev R7)",
       "es": "Baño Unidad 4 — Plan Guiado Paso a Paso de Lambrín de Pino de 43\" (Base 9-1/2\") (Rev R5)"
     }
   },
@@ -144,16 +144,16 @@
       "ruling": "Dec 13–14 purchased stack (reverts Dec 7 9-1/2\" base)",
       "item_en": "7-1/4\" Primed Pine Base, 29-3/8\" Stiles & 43\" Flat Cap Ledge",
       "item_es": "Rodapié de Pino Sólido de 9-1/2\" y Ensamble en Pino Sólido de 3/4\"",
-      "detail_en": "Three dry walls: 1/8\" floor shim (Warm Gray silicone gap last), 1×8 pine base 1/8\"–7-3/8\", 1×3 pine stiles 29-3/8\" long (7-3/8\"–36-3/4\"), 1×6 pine top rail 36-3/4\"–42-1/4\", 1×2 flat cap ledge 42-1/4\"–43\" flush with the 43\" window stool (no ripping), mitered pine panel bead in every bay and the owned cove under the cap. 1/8 + 7-1/4 + 29-3/8 + 5-1/2 + 3/4 = 43\".",
+      "detail_en": "1/8\" shim (Warm Gray silicone last), 1×8 base to 7-3/8\", 1×3 stiles 29-3/8\" to 36-3/4\", 1×6 rail to 42-1/4\", 1×2 cap to 43\" tucked under the sill (sill bottom 43\"). Pine bead in every bay. Under-cap moulding is OPEN (BW-10).",
       "detail_es": "Tres muros secos usan rodapié real de pino sólido 9-1/2\" × 3/4\" sobre calzas de 1/8\" (silicona 100% Warm Gray al final), montantes 1×3 de 27-1/8\", riel 1×6 de 5-1/2\", nariz 3/4\" × 1-1/2\" a 43\" SNPT y junquillo/moldura de pino sólido de 1-1/16\" × 3/4\"."
     },
     {
       "id": "L2",
       "badge_kind": "locked",
       "ruling": "Dec 13–14 site status",
-      "item_en": "Reused Window Casing, Site-Made 43\" Stool & 28\" Door Casing",
+      "item_en": "Reused Window Casing, Site-Made Sill (Bottom at 43\") & 28\" Door Casing",
       "item_es": "Chambrana de Pino 1×6 Pre-Sellada en Ventana, Repisa 43\" y Puerta 28\"",
-      "detail_en": "Reuse the existing tub-window casing (already prepped; buy none). The 43\" window stool is made on site. Door casing for the 28\" outward-swing South door is expected on site: count and check its condition before buying; buy only if short. Seal all six sides of new or re-cut wood before install, then paint. The door swings outward (West hinges, East latch).",
+      "detail_en": "Reuse the old window casing (buy none). The window sill (bottom at 43\") is made on site. Door casing should be on site: count it, buy only if short. Seal every fresh cut.",
       "detail_es": "Cortar a medida chambrana de pino 1×6 (5-1/2\") y repisa de 43\" primero, aplicar 2 manos de goma laca o aceite en caras, reversos y cantos antes de instalar, y pintar después. La puerta 28\" × 1-3/8\" abre afuera (bisagras Oeste, chapa Este)."
     },
     {
@@ -162,7 +162,7 @@
       "ruling": "RUL-20261207-36, -38, -48",
       "item_en": "Hallway Horizontal Baseboard Outlet Before Wall Closes",
       "item_es": "Contacto Horizontal en Rodapié del Pasillo Antes de Cerrar",
-      "detail_en": "The horizontal hallway outlet mounts in the hallway baseboard on the doorway wall before that base is set; yellow 12/2 cable runs up the open wall to the attic Bathroom junction box (electrician confirms Circuit 13 code rule, AFCI/GFCI at Dining Subpanel, and hallway base fit).",
+      "detail_en": "Rough in the hallway baseboard outlet and run its 12/2 cable up to the attic Bathroom junction box before the wall closes.",
       "detail_es": "El contacto horizontal del pasillo va en el rodapié de 9-1/2\" antes de fijarlo; el cable amarillo 12/2 sube por muro abierto a la caja del Baño en ático (electricista confirma regla del Circuito 13, AFCI/GFCI en Subtablero del Comedor y ajuste en base de 9-1/2\")."
     },
     {
@@ -171,7 +171,7 @@
       "ruling": "Dec 13–14 sequence",
       "item_en": "Temporary Toilet Pull & Reset for the East Wall",
       "item_es": "Posición del Inodoro, Holgura de Tanque y Retiro/Reinstalación",
-      "detail_en": "The installed toilet is pulled temporarily so the 1-5/8\" East furring and East wainscot can go in, then reset on a new seal. Check tank clearance to the finished pine face before resetting.",
+      "detail_en": "Pull the installed toilet for the East wall, then reset on a new seal. Check tank clearance to the finished pine first.",
       "detail_es": "Posición del inodoro, holgura de tanque de 16-1/2\" (9-7/8\" del drenaje a tablaroca, 9-1/8\" al pino de 3/4\") y retiro o reinstalación antes del lambrín Este quedan en espera."
     },
     {
@@ -180,7 +180,7 @@
       "ruling": "SPEC.md Pre-Cut Field Tape Gate",
       "item_en": "South Pier: One Clear-Span Rule",
       "item_es": "Tres Claros Reales Antes de Cortar y Regla de 28\" en Mocheta Sur",
-      "detail_en": "Set the 43\" stool, casings, 1-5/8\" East furring and 35\" tile edges first, then tape the clear spans: West (~45-1/2\"), East (~47-1/8\"), South clear wood from the East corner stile face to the door casing. One rule for South: 28\" or wider = 2 bays (drawn at ~31-7/8\"); under 28\" = 1 bay. The interactive plan works out the bays from the taped number.",
+      "detail_en": "Tape the clear wood span after casings and tile edges are in. 28\" or wider = 2 bays; under 28\" = 1 bay.",
       "detail_es": "Fijar repisa 43\", chambranas 5-1/2\", tiras Este 1-5/8\" y bullnose 35\" primero y medir claros: Oeste (~45-1/2\"), Este (~47-1/8\"), madera libre Sur (cara del montante Este de esquina al marco: 28\" o más usa 2 Paneles [~31-7/8\"]; menos de 28\" queda ABIERTO entre Opción 1 Panel [recomendada] y Opción 2 Angostos)."
     },
     {
@@ -189,7 +189,7 @@
       "ruling": "bathroom/SPEC.md Paint Open Item",
       "item_en": "Bathroom Paint Shade & Sheen",
       "item_es": "Pintura Blanca del Baño, Tono y Escala de Brillos",
-      "detail_en": "Shade and sheen for upper walls, ceiling, wainscot, casings and door are OPEN. Finish order is fixed: fill nail holes, let dry, sand, spot-prime, then 2 coats of enamel.",
+      "detail_en": "Shade and sheen are OPEN. Finish order is fixed: fill, sand, spot-prime, 2 coats of enamel, silicone last.",
       "detail_es": "Tono blanco y escala de brillos en muros altos, techo y lambrín, chambranas y puerta están ABIERTOS — Recomendado: confirmar muestras con luz del baño (mate antihumedad arriba y esmalte alquídico satinado o semibrillante en pino)."
     },
     {
@@ -198,7 +198,7 @@
       "ruling": "RUL-20261207-03, -36, -48 & Dec 4 Site Photos",
       "item_en": "Toilet Outlet (Horizontal or Vertical at 15-1/2\") & Vanity Outlet",
       "item_es": "Altura Contacto Inodoro (Espec. 13\" vs. 15-1/2\" Rec.), Contactos y Revisión",
-      "detail_en": "Toilet GFCI outlet is centered at 15-1/2\" AFF in East Bay 3 with a flush extender. OPEN: horizontal plate (bottom 14-1/8\", 5-11/16\" above the bead) or vertical plate (bottom 13-1/4\", 4-13/16\" above the bead). Vanity outlet: horizontal, at least 36\" from the inner tub rim and below the 50\" mirror-cabinet bottom (position OPEN with the bathroom electrical plan). Check at least 6-7/16\" from the door jamb to the 2-gang bath switch.",
+      "detail_en": "Toilet GFCI centered at 15-1/2\" in East Bay 3 with a flush extender; plate horizontal or vertical is OPEN. Vanity outlet per the electrical plan.",
       "detail_es": "Contacto GFCI de inodoro ABIERTO (espec. indica 13\" SNPT; recomendado horizontal a 15-1/2\" SNPT en Panel 3 Este, o horizontal a 13\" SNPT, con extensor a ras); medir contactos de pasillo y lavabo; confirmar retiro de caja empotrada Oeste (foto 4 dic) para botiquín superficial; verificar al menos 6-7/16\" de jamba al apagador doble (mínimo 6-3/16\")."
     },
     {
@@ -207,17 +207,25 @@
       "ruling": "Owner, Dec 13–14",
       "item_en": "No Construction Adhesive or Wood Glue",
       "item_es": "",
-      "detail_en": "No adhesive anywhere in the unit. Stiles are nailed into studs (or the screwed East furring); rails and beads are pinned. No glue on any joint.",
+      "detail_en": "Nails only, unit-wide. No construction adhesive and no wood glue on any joint.",
       "detail_es": ""
     },
     {
       "id": "O4",
-      "badge_kind": "open",
-      "ruling": "RUL-20261209-14",
-      "item_en": "Item 3: Wainscot Meets the 35\" Tile Edges (8A West, 8B East)",
+      "badge_kind": "locked",
+      "ruling": "Dec 16 site photo review; Tisa, Dec 16 (keep the bullnose)",
+      "item_en": "Item 3: Wainscot Meets the 35\" Tile Edges (Same Joint West & East)",
       "item_es": "",
-      "detail_en": "West (8A): flush plane under the 43\" sill; the 3/4\" North stile stops 1/8\" south of the 2×6 bullnose with a Frost silicone joint, and the 1×2 cap meets the sill as one line. East (8B): the 1-5/8\" toilet-wall furring sits ~2\" proud of the shower tile plane. Option A keeps it proud and closes the edge with a full-height pine end-cap return. Option B builds it flush with a 1/8\" Frost joint. Choice OPEN.",
+      "detail_en": "West and East walls are both flat: stile 1/8\" off the 2×6 bullnose, pine about 3/8\" proud of the tile, Frost silicone tooled at tile depth (BW-08).",
       "detail_es": ""
+    },
+    {
+      "id": "O5",
+      "badge_kind": "open",
+      "item_en": "Under-Cap Moulding (A, B1, B2, C1 or C2)",
+      "item_es": "Pintura Blanca del Baño, Tono y Escala de Brillos",
+      "detail_en": "OPEN owner choice. Cap top stays at 43\" in every option. A owned cove (0 to buy) · B1/B2 base cap (2 boards) · C1 8167 (+2) · C2 8167 under a 1×3 cap (+2 and 2 1×3). See BW-10.",
+      "detail_es": "Tono blanco y escala de brillos en muros altos, techo y lambrín, chambranas y puerta están ABIERTOS — Recomendado: confirmar muestras con luz del baño (mate antihumedad arriba y esmalte alquídico satinado o semibrillante en pino)."
     }
   ],
   "room_geometry": {
@@ -1133,9 +1141,9 @@
     },
     {
       "code": "04",
-      "item_en": "8167 Primed Pine Base Cap as Panel Bead × 8 ft (Sticks 11–18) + Owned Cove",
+      "item_en": "8167 Primed Pine Base Cap as Panel Bead × 8 ft (Sticks 11–18)",
       "item_es": "Junquillo a 45° y Moldura Bajo Tapa en Pino Sólido #8167 (Tramos 9–18)",
-      "sku_en": "8167 primed pine base cap (1-1/16\" × 3/4\"); cove under the cap is owned stock",
+      "sku_en": "8167 primed pine base cap (1-1/16\" × 3/4\"), mitered in each bay",
       "sku_es": "Moldura de pino sólido perfil #8167 (cara 1-1/16\" × proyección 3/4\")",
       "qty_en": "8 boards (one per bay)",
       "qty_es": "10 × 8 pies (8 paneles + 2 molduras tapa)",
@@ -1154,10 +1162,21 @@
       "unit_es": ""
     },
     {
+      "code": "04C",
+      "item_en": "Under-Cap Moulding Under the 43\" Cap — OPEN (BW-10)",
+      "item_es": "",
+      "sku_en": "A owned cove · B1 slim base cap · B2 deeper base cap · C1 8167 · C2 8167 + 1×3 cap; solid wood only",
+      "sku_es": "",
+      "qty_en": "A 0 · B1/B2 2 boards · C1 +2 8167 · C2 +2 8167 + 2 1×3",
+      "qty_es": "",
+      "unit_en": "Pick first",
+      "unit_es": ""
+    },
+    {
       "code": "05",
-      "item_en": "Window Casing (Reused), 43\" Stool & 28\" Door Casing",
+      "item_en": "Window Casing (Reused), Sill (Bottom at 43\") & 28\" Door Casing",
       "item_es": "Chambrana de Pino Sólido 1×6 (5-1/2\") de Ventana, Repisa 43\" y Marco Puerta 28\"",
-      "sku_en": "Reuse existing window casing; stool made on site; door casing on site — count and check before buying",
+      "sku_en": "Reuse existing window casing; sill made on site; door casing on site — count and check before buying",
       "sku_es": "Pino sólido 1×6 (5-1/2\" × 3/4\", retiro 3/16\"; cortar a medida y pre-sellar las 6 caras)",
       "qty_en": "Buy only if the door casing is short",
       "qty_es": "1 juego ventana + juego puerta 28\"",
@@ -1166,24 +1185,24 @@
     },
     {
       "code": "06",
-      "item_en": "1-5/8\" East Furring, Open-Wall 2×6 Backing, 1/2\" Drywall & Flush Box Extender",
+      "item_en": "Flush Box Extender (East Toilet Outlet)",
       "item_es": "Engrosado Este 1-5/8\", Respaldo 2×6, Tablaroca 1/2\" Antihumedad y Extensor a Ras",
-      "sku_en": "1-5/8\" solid-wood furring + 1/2\" moisture-resistant drywall + setting compound + listed 1-gang flush extender",
+      "sku_en": "Listed 1-gang flush box extender (walls are already closed flat)",
       "sku_es": "Tiras de madera 1-5/8\" + tablaroca 1/2\" antihumedad + pasta de fraguado + extensor certificado de 1 caja a ras",
-      "qty_en": "2 sheets + furring + 1 extender",
+      "qty_en": "1 extender",
       "qty_es": "2 hojas + tiras + 1 extensor",
-      "unit_en": "4×8 sheets + lumber",
+      "unit_en": "Each",
       "unit_es": "Hojas 4×8 + madera"
     },
     {
       "code": "07",
-      "item_en": "Stainless Finish Nails & #9 × 3\" Screws (No Adhesive)",
+      "item_en": "Stainless Finish Nails (No Adhesive)",
       "item_es": "Clavos Inox Tipo 304/316 (2-1/2\", 2\" y 1-1/2\") y Tornillos Estructurales #9 × 3\"",
-      "sku_en": "2-1/2\" 15-ga stainless finish nails (base, stiles and rail into studs or the screwed 1-5/8\" East furring); 2\" 16-ga stainless (cap, 12\" O.C.); 1-1/2\" 18-ga stainless brads (beads & cove); #9 × 3\" coated screws (East furring)",
+      "sku_en": "2-1/2\" 15-ga stainless finish nails (base, stiles and rail into studs); 2\" 16-ga stainless (cap, 12\" O.C.); 1-1/2\" 18-ga stainless brads (beads & under-cap moulding)",
       "sku_es": "Inox 2-1/2\" calibre 15 o 16 (postes, tiras Este y montantes); inox 2\" calibre 16 o 18 (nariz a 12\"); clavillos inox 1-1/2\" calibre 18 (molduras); tornillos #9 × 3\" (tiras)",
-      "qty_en": "3 stainless nail packs + 1 screw box",
+      "qty_en": "3 stainless nail packs",
       "qty_es": "3 paquetes inox + 1 caja tornillos",
-      "unit_en": "Nail & screw packs",
+      "unit_en": "Nail packs",
       "unit_es": "Paquetes clavos/tornillos"
     },
     {
@@ -1269,5 +1288,104 @@
       }
     ]
   },
-  "stack_closure_en": "1/8\" shim + 7-1/4\" base + 29-3/8\" stile + 5-1/2\" rail + 3/4\" cap = 43\" AFF"
+  "stack_closure_en": "1/8\" shim + 7-1/4\" base + 29-3/8\" stile + 5-1/2\" rail + 3/4\" cap = 43\" AFF",
+  "under_cap_options": {
+    "ruling": "OPEN owner choice [RUL-20261209-14]; cap top stays at 43\" in every option",
+    "options": [
+      {
+        "id": "A",
+        "name_en": "A · Owned cove",
+        "profile_en": "Owned solid-wood cove, 5/8\" deep or less",
+        "t": 0.625,
+        "h": 0.625,
+        "shape": "cove",
+        "cap_d": 1.5,
+        "lip_en": "1/8\"–1/4\"",
+        "buy_en": "0 boards (check at least 11 ft of cove on site)",
+        "buy_n": 0,
+        "bead_total": 8,
+        "cap_en": "1×2 cap"
+      },
+      {
+        "id": "B1",
+        "name_en": "B1 · Slim base cap",
+        "profile_en": "Slim solid-wood base cap, 3/8\" × 1-1/4\", flipped",
+        "t": 0.375,
+        "h": 1.25,
+        "shape": "basecap",
+        "cap_d": 1.5,
+        "lip_en": "3/8\"",
+        "buy_en": "2 boards × 8 ft",
+        "buy_n": 2,
+        "bead_total": 8,
+        "cap_en": "1×2 cap"
+      },
+      {
+        "id": "B2",
+        "name_en": "B2 · Deeper base cap",
+        "profile_en": "Solid-wood base cap 1/2\"–9/16\" deep, flipped",
+        "t": 0.5625,
+        "h": 1.75,
+        "shape": "basecap",
+        "cap_d": 1.5,
+        "lip_en": "3/16\"–1/4\"",
+        "buy_en": "2 boards × 8 ft",
+        "buy_n": 2,
+        "bead_total": 8,
+        "cap_en": "1×2 cap"
+      },
+      {
+        "id": "C1",
+        "name_en": "C1 · 8167 under 1×2",
+        "profile_en": "8167 pine base cap (same as the bay bead), flipped",
+        "t": 0.6875,
+        "h": 1.0625,
+        "shape": "basecap",
+        "cap_d": 1.5,
+        "lip_en": "0\"–1/16\" (nearly flush)",
+        "buy_en": "+2 boards of 8167 (10 in all; 8 stay for the bays)",
+        "buy_n": 2,
+        "bead_total": 10,
+        "cap_en": "1×2 cap"
+      },
+      {
+        "id": "C2",
+        "name_en": "C2 · 8167 under 1×3",
+        "profile_en": "8167 flipped, under a deeper 1×3 flat cap",
+        "t": 0.6875,
+        "h": 1.0625,
+        "shape": "basecap",
+        "cap_d": 2.5,
+        "lip_en": "about 1\" (less if the 1×3 is ripped to 2\")",
+        "buy_en": "+2 boards of 8167 and 2 boards of 1×3 × 8 ft (the 1×3 replaces the two 1×2 cap boards)",
+        "buy_n": 4,
+        "bead_total": 10,
+        "cap_en": "1×3 cap"
+      }
+    ],
+    "cut_map_en": [
+      "Under-cap board 1 (8 ft): East run (~47\") + West run (~45-7/8\"), mitered returns. No splices.",
+      "Under-cap board 2 (8 ft): South run (~31-7/8\") + four 45° return wedges; ~57-1/2\" left as a spare for a miscut.",
+      "Option A uses the owned cove instead: East 46-1/4\", West 45-3/8\", South coped to 31-7/8\"."
+    ],
+    "fasten_en": "Solid wood only, 0 MDF. Prime all faces, backs and 45° cuts with 2 coats before pinning. 1-1/2\" 18-ga stainless brads at 12\" O.C. No glue, no adhesive."
+  },
+  "pedestal_spacer": {
+    "pad_en": "Hidden 3/4\" solid-pine spacer pad in West Bay 2: prime all 6 sides, nail into the 2×6 sink blocking, flush with the faces of Stiles 2 and 3, behind the sink's hanger bolts. Without it the bolts pull the porcelain against the stiles and crack it.",
+    "checks_en": [
+      "Before mounting the sink: no raised back lip above 36-3/4\" (bottom of the rail).",
+      "Faucet spout no higher than about 41-1/2\" so it clears the cap (underside 42-1/4\")."
+    ],
+    "pad_aff": [
+      27.0,
+      33.0
+    ],
+    "short_en": "Hidden 3/4\" pine pad in Bay 2, primed 6 sides, nailed to the sink blocking flush with Stiles 2 and 3, behind the hanger bolts (keeps the bolts from cracking the porcelain). Before mounting: no back lip above 36-3/4\"; spout no higher than ~41-1/2\"."
+  },
+  "sill_notes_en": [
+    "The sill's left end (horn) overhangs about 1\" South past the 35\" tile line; the cap tucks under it.",
+    "If the installed sill bottom measures 42-7/8\", trim 1/8\" off all stiles so the cap still tucks under.",
+    "If the new window puts the sill above 43\", keep the cap at 43\"; end it with a 45° self-return 1/8\" short of the casing or tile."
+  ],
+  "sill_short_en": "The sill horn overhangs ~1\" past the 35\" line. If the sill bottom reads 42-7/8\", trim 1/8\" off all stiles. If a new sill sits above 43\", keep the cap at 43\" with a 45° return 1/8\" short."
 }

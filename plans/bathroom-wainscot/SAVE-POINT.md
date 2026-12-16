@@ -1,4 +1,34 @@
-# Bathroom 43" Pine Wainscot — Save Point (Rev R6 · English · 2026-12-14)
+# Bathroom 43" Pine Wainscot — Save Point (Rev R7 · English · 2026-12-16)
+
+- **Why R7:** the Dec 16 site-photo review (to-triage `2026-12-16_tisa_owner_Bathroom-Wainscot-Cap-Sill-and-Tile-Depth-Report.pdf`) found three drawing errors in R6, checked against `content/data/bathroom-plan-data.json` (`west_sill_bottom_tile_edge` z=43, owner tape photo) and the Dec 4 East wall photo (IMG_0794):
+  1. 43" is the **bottom** of the West window sill (top ~44-3/8"). The cap top stays at 43", tucked under the sill. BW-03, BW-08(b) and all "flush with the 43\" stool" wording fixed.
+  2. 3/4" pine sits ~3/8" **proud** of 3×6 tile + thinset. Item 3 detail redrawn (true proportion, 28 px/in).
+  3. The East wall is already closed flat (no 1-5/8" furring step). 8B Options A/B, the furring screws and the East option toggle removed; East uses the same joint as the West.
+- **Tisa, 2026-12-16:** keep the 2×6 bullnose on both 35" edges (the report's square-cut field-tile option was declined). Tile stops at 35" and runs up to the underside of the sill.
+- **Also fixed:** BW-01 decisions list overflowed the page in R6 (last two hidden); all nine now fit. Toilet label no longer claims 9-1/8" to pine; "check tank clearance before reset" instead. Cut lengths and stick map unchanged from R6.
+- **Added to R7 (Dec 16 owner record `2026-12-16_tisa_owner_Bathroom-Wainscot-R6-Fixes-Under-Cap-Options-and-Pedestal-Spacer.md`, relayed by the side chat with Tisa's "yes, pass them on and hold the publish"):**
+  - Under-cap moulding is an OPEN owner choice `[RUL-20261209-14]` (no longer the owned cove by default): options A / B1 / B2 / C1 / C2 drawn side by side at true proportion on new **BW-10** and Guided **G-05B**, referenced from BW-01 (decision O5), BW-02 (row 04C), BW-07, BW-08 and BW-09; live selector with board counts in the interactive Part 5. No prices or store item numbers in crew pages.
+  - West pedestal sink: hidden 3/4" pine spacer pad in Bay 2 (BW-03 drawing + note, Guided Part 2, interactive Part 2) and pre-mount checks (no back lip above 36-3/4"; spout ≤ ~41-1/2").
+  - Sill field notes: horn overhangs ~1"; trim 1/8" off stiles if the sill bottom reads 42-7/8"; cap stays at 43" with a 45° return if a new sill sits higher.
+- **Tisa, 2026-12-16 (in this session):** mock up the toilet-wall tile to board-and-batten transition. New **BW-11** and Guided **G-03B** (face-on East wall, numbered points, plan cut at 60"); simplified version in interactive Part 3.
+- **Cross-family review pass 1 (Gemini) fixes:** BW-02 row 07 "Nail packs"; wiki cards rev/date R7 2026-12-16; "3/8\" step" label clear of the line; "43\" stool" wording → "sill (bottom at 43\")"; BW-05 switch-margin callout no longer clipped.
+- **Publish gate:** HOLD. No merge, publish or John email until Tisa reviews the staged preview and gives her go.
+- **Source of truth:** `src/data/bathroom-wainscot.json` + `src/svg_diagrams.py`, built by `src/build_bathroom_wainscot.py`. Interactive: `index.html` + `bathroom-wainscot-app.js` (`?v=r7b`). English only.
+
+| File | Pages | sha256[:12] |
+|---|---:|---|
+| `builder-en.html` / `.pdf` | 11 | `bcf146ca56d1` / `cae1d4c25ecc` |
+| `guided-en.html` / `.pdf` | 8 | `5fb908d3f39f` / `ef12471ffd7a` |
+| `bathroom-wainscot-app.js` | — | `0af27f6a5fec` |
+
+## Checks run (2026-12-16)
+- `tools/fast_preflight.py`: pass. Interactive completeness (`--require-5slot --require-live-refresh --forbid-crew-and-dates`): pass, 0 warnings. `test_interactive_plan_readability`, `test_usability_editorial`: OK.
+- `tools/check_print_sheets.py`: advisory findings at R6 level (Builder 82 both; Guided 35 → 39, from the new labels), all-caps titles, repeated header/footer lines and "=" chains; no decimals, prices, names or codes.
+- Builder pages 1, 3, 4, 8 and Guided pages 1, 3, 4 rasterized and looked at; Interactive Part 3 looked at on a 375×812 phone view, dark theme.
+
+---
+
+## Prior save point (R6, 2026-12-14) — history
 
 - **Source of truth:** `src/data/bathroom-wainscot.json` + `src/svg_diagrams.py`, built by `src/build_bathroom_wainscot.py` (Builder + Guided, HTML + PDF). Interactive: `index.html` + `bathroom-wainscot-app.js` (same numbers).
 - **Stack (Dec 13–14 purchase):** 1/8" shim · 1×8 base to 7-3/8" · 1×3 stiles 29-3/8" · 1×6 rail to 42-1/4" · 1×2 flat cap to 43" · 8167 bead · owned cove. No adhesive or glue. 0 MDF. 1/8+7-1/4+29-3/8+5-1/2+3/4 = 43".
