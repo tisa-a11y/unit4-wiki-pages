@@ -144,16 +144,16 @@
       "ruling": "Dec 13–14 purchased stack (reverts Dec 7 9-1/2\" base)",
       "item_en": "7-1/4\" Primed Pine Base, 29-3/8\" Stiles & 43\" Flat Cap Ledge",
       "item_es": "Rodapié de Pino Sólido de 9-1/2\" y Ensamble en Pino Sólido de 3/4\"",
-      "detail_en": "1/8\" shim (Warm Gray silicone last), 1×8 base to 7-3/8\", 1×3 stiles 29-3/8\" to 36-3/4\", 1×6 rail to 42-1/4\", 1×2 cap to 43\" tucked under the sill (sill bottom 43\"). Pine bead in every bay, owned cove under the cap.",
+      "detail_en": "1/8\" shim (Warm Gray silicone last), 1×8 base to 7-3/8\", 1×3 stiles 29-3/8\" to 36-3/4\", 1×6 rail to 42-1/4\", 1×2 cap to 43\" tucked under the sill (sill bottom 43\"). Pine bead in every bay. Under-cap moulding is OPEN (BW-10).",
       "detail_es": "Tres muros secos usan rodapié real de pino sólido 9-1/2\" × 3/4\" sobre calzas de 1/8\" (silicona 100% Warm Gray al final), montantes 1×3 de 27-1/8\", riel 1×6 de 5-1/2\", nariz 3/4\" × 1-1/2\" a 43\" SNPT y junquillo/moldura de pino sólido de 1-1/16\" × 3/4\"."
     },
     {
       "id": "L2",
       "badge_kind": "locked",
       "ruling": "Dec 13–14 site status",
-      "item_en": "Reused Window Casing, Site-Made 43\" Stool & 28\" Door Casing",
+      "item_en": "Reused Window Casing, Site-Made Sill (Bottom at 43\") & 28\" Door Casing",
       "item_es": "Chambrana de Pino 1×6 Pre-Sellada en Ventana, Repisa 43\" y Puerta 28\"",
-      "detail_en": "Reuse the old window casing (buy none). The 43\" window stool is made on site. Door casing should be on site: count it, buy only if short. Seal every fresh cut.",
+      "detail_en": "Reuse the old window casing (buy none). The window sill (bottom at 43\") is made on site. Door casing should be on site: count it, buy only if short. Seal every fresh cut.",
       "detail_es": "Cortar a medida chambrana de pino 1×6 (5-1/2\") y repisa de 43\" primero, aplicar 2 manos de goma laca o aceite en caras, reversos y cantos antes de instalar, y pintar después. La puerta 28\" × 1-3/8\" abre afuera (bisagras Oeste, chapa Este)."
     },
     {
@@ -218,6 +218,14 @@
       "item_es": "",
       "detail_en": "West and East walls are both flat: stile 1/8\" off the 2×6 bullnose, pine about 3/8\" proud of the tile, Frost silicone tooled at tile depth (BW-08).",
       "detail_es": ""
+    },
+    {
+      "id": "O5",
+      "badge_kind": "open",
+      "item_en": "Under-Cap Moulding (A, B1, B2, C1 or C2)",
+      "item_es": "Pintura Blanca del Baño, Tono y Escala de Brillos",
+      "detail_en": "OPEN owner choice. Cap top stays at 43\" in every option. A owned cove (0 to buy) · B1/B2 base cap (2 boards) · C1 8167 (+2) · C2 8167 under a 1×3 cap (+2 and 2 1×3). See BW-10.",
+      "detail_es": "Tono blanco y escala de brillos en muros altos, techo y lambrín, chambranas y puerta están ABIERTOS — Recomendado: confirmar muestras con luz del baño (mate antihumedad arriba y esmalte alquídico satinado o semibrillante en pino)."
     }
   ],
   "room_geometry": {
@@ -1133,9 +1141,9 @@
     },
     {
       "code": "04",
-      "item_en": "8167 Primed Pine Base Cap as Panel Bead × 8 ft (Sticks 11–18) + Owned Cove",
+      "item_en": "8167 Primed Pine Base Cap as Panel Bead × 8 ft (Sticks 11–18)",
       "item_es": "Junquillo a 45° y Moldura Bajo Tapa en Pino Sólido #8167 (Tramos 9–18)",
-      "sku_en": "8167 primed pine base cap (1-1/16\" × 3/4\"); cove under the cap is owned stock",
+      "sku_en": "8167 primed pine base cap (1-1/16\" × 3/4\"), mitered in each bay",
       "sku_es": "Moldura de pino sólido perfil #8167 (cara 1-1/16\" × proyección 3/4\")",
       "qty_en": "8 boards (one per bay)",
       "qty_es": "10 × 8 pies (8 paneles + 2 molduras tapa)",
@@ -1154,8 +1162,19 @@
       "unit_es": ""
     },
     {
+      "code": "04C",
+      "item_en": "Under-Cap Moulding Under the 43\" Cap — OPEN (BW-10)",
+      "item_es": "",
+      "sku_en": "A owned cove · B1 slim base cap · B2 deeper base cap · C1 8167 · C2 8167 + 1×3 cap; solid wood only",
+      "sku_es": "",
+      "qty_en": "A 0 · B1/B2 2 boards · C1 +2 8167 · C2 +2 8167 + 2 1×3",
+      "qty_es": "",
+      "unit_en": "Pick first",
+      "unit_es": ""
+    },
+    {
       "code": "05",
-      "item_en": "Window Casing (Reused), 43\" Stool & 28\" Door Casing",
+      "item_en": "Window Casing (Reused), Sill (Bottom at 43\") & 28\" Door Casing",
       "item_es": "Chambrana de Pino Sólido 1×6 (5-1/2\") de Ventana, Repisa 43\" y Marco Puerta 28\"",
       "sku_en": "Reuse existing window casing; stool made on site; door casing on site — count and check before buying",
       "sku_es": "Pino sólido 1×6 (5-1/2\" × 3/4\", retiro 3/16\"; cortar a medida y pre-sellar las 6 caras)",
@@ -1183,7 +1202,7 @@
       "sku_es": "Inox 2-1/2\" calibre 15 o 16 (postes, tiras Este y montantes); inox 2\" calibre 16 o 18 (nariz a 12\"); clavillos inox 1-1/2\" calibre 18 (molduras); tornillos #9 × 3\" (tiras)",
       "qty_en": "3 stainless nail packs",
       "qty_es": "3 paquetes inox + 1 caja tornillos",
-      "unit_en": "Nail & screw packs",
+      "unit_en": "Nail packs",
       "unit_es": "Paquetes clavos/tornillos"
     },
     {
@@ -1269,5 +1288,104 @@
       }
     ]
   },
-  "stack_closure_en": "1/8\" shim + 7-1/4\" base + 29-3/8\" stile + 5-1/2\" rail + 3/4\" cap = 43\" AFF"
+  "stack_closure_en": "1/8\" shim + 7-1/4\" base + 29-3/8\" stile + 5-1/2\" rail + 3/4\" cap = 43\" AFF",
+  "under_cap_options": {
+    "ruling": "OPEN owner choice [RUL-20261209-14]; cap top stays at 43\" in every option",
+    "options": [
+      {
+        "id": "A",
+        "name_en": "A · Owned cove",
+        "profile_en": "Owned solid-wood cove, 5/8\" deep or less",
+        "t": 0.625,
+        "h": 0.625,
+        "shape": "cove",
+        "cap_d": 1.5,
+        "lip_en": "1/8\"–1/4\"",
+        "buy_en": "0 boards (check at least 11 ft of cove on site)",
+        "buy_n": 0,
+        "bead_total": 8,
+        "cap_en": "1×2 cap"
+      },
+      {
+        "id": "B1",
+        "name_en": "B1 · Slim base cap",
+        "profile_en": "Slim solid-wood base cap, 3/8\" × 1-1/4\", flipped",
+        "t": 0.375,
+        "h": 1.25,
+        "shape": "basecap",
+        "cap_d": 1.5,
+        "lip_en": "3/8\"",
+        "buy_en": "2 boards × 8 ft",
+        "buy_n": 2,
+        "bead_total": 8,
+        "cap_en": "1×2 cap"
+      },
+      {
+        "id": "B2",
+        "name_en": "B2 · Deeper base cap",
+        "profile_en": "Solid-wood base cap 1/2\"–9/16\" deep, flipped",
+        "t": 0.5625,
+        "h": 1.75,
+        "shape": "basecap",
+        "cap_d": 1.5,
+        "lip_en": "3/16\"–1/4\"",
+        "buy_en": "2 boards × 8 ft",
+        "buy_n": 2,
+        "bead_total": 8,
+        "cap_en": "1×2 cap"
+      },
+      {
+        "id": "C1",
+        "name_en": "C1 · 8167 under 1×2",
+        "profile_en": "8167 pine base cap (same as the bay bead), flipped",
+        "t": 0.6875,
+        "h": 1.0625,
+        "shape": "basecap",
+        "cap_d": 1.5,
+        "lip_en": "0\"–1/16\" (nearly flush)",
+        "buy_en": "+2 boards of 8167 (10 in all; 8 stay for the bays)",
+        "buy_n": 2,
+        "bead_total": 10,
+        "cap_en": "1×2 cap"
+      },
+      {
+        "id": "C2",
+        "name_en": "C2 · 8167 under 1×3",
+        "profile_en": "8167 flipped, under a deeper 1×3 flat cap",
+        "t": 0.6875,
+        "h": 1.0625,
+        "shape": "basecap",
+        "cap_d": 2.5,
+        "lip_en": "about 1\" (less if the 1×3 is ripped to 2\")",
+        "buy_en": "+2 boards of 8167 and 2 boards of 1×3 × 8 ft (the 1×3 replaces the two 1×2 cap boards)",
+        "buy_n": 4,
+        "bead_total": 10,
+        "cap_en": "1×3 cap"
+      }
+    ],
+    "cut_map_en": [
+      "Under-cap board 1 (8 ft): East run (~47\") + West run (~45-7/8\"), mitered returns. No splices.",
+      "Under-cap board 2 (8 ft): South run (~31-7/8\") + four 45° return wedges; ~57-1/2\" left as a spare for a miscut.",
+      "Option A uses the owned cove instead: East 46-1/4\", West 45-3/8\", South coped to 31-7/8\"."
+    ],
+    "fasten_en": "Solid wood only, 0 MDF. Prime all faces, backs and 45° cuts with 2 coats before pinning. 1-1/2\" 18-ga stainless brads at 12\" O.C. No glue, no adhesive."
+  },
+  "pedestal_spacer": {
+    "pad_en": "Hidden 3/4\" solid-pine spacer pad in West Bay 2: prime all 6 sides, nail into the 2×6 sink blocking, flush with the faces of Stiles 2 and 3, behind the sink's hanger bolts. Without it the bolts pull the porcelain against the stiles and crack it.",
+    "checks_en": [
+      "Before mounting the sink: no raised back lip above 36-3/4\" (bottom of the rail).",
+      "Faucet spout no higher than about 41-1/2\" so it clears the cap (underside 42-1/4\")."
+    ],
+    "pad_aff": [
+      27.0,
+      33.0
+    ],
+    "short_en": "Hidden 3/4\" pine pad in Bay 2, primed 6 sides, nailed to the sink blocking flush with Stiles 2 and 3, behind the hanger bolts (keeps the bolts from cracking the porcelain). Before mounting: no back lip above 36-3/4\"; spout no higher than ~41-1/2\"."
+  },
+  "sill_notes_en": [
+    "The sill's left end (horn) overhangs about 1\" South past the 35\" tile line; the cap tucks under it.",
+    "If the installed sill bottom measures 42-7/8\", trim 1/8\" off all stiles so the cap still tucks under.",
+    "If the new window puts the sill above 43\", keep the cap at 43\"; end it with a 45° self-return 1/8\" short of the casing or tile."
+  ],
+  "sill_short_en": "The sill horn overhangs ~1\" past the 35\" line. If the sill bottom reads 42-7/8\", trim 1/8\" off all stiles. If a new sill sits above 43\", keep the cap at 43\" with a 45° return 1/8\" short."
 }

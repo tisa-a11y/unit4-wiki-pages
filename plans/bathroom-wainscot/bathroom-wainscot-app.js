@@ -1,6 +1,7 @@
-/* Unit 4 Bathroom 43" Pine Wainscot — Interactive Plan, Rev R6 (English first).
+/* Unit 4 Bathroom 43" Pine Wainscot — Interactive Plan, Rev R7 (English first).
  * Same numbers as builder-en.html / guided-en.html (src/data/bathroom-wainscot.json).
- * Parts 1–5. Live controls: three taped spans (South pier bay rule). Item 3: same flat-wall tile joint West and East.
+ * Parts 1–5. Live controls: three taped spans (South pier bay rule) and the under-cap moulding option (OPEN owner choice).
+ * Item 3: same flat-wall tile joint West and East.
  * No adhesive, no glue, 0 MDF. Phone-first: taps >= 44px, drawing text >= 11px.
  */
 (function () {
@@ -8,7 +9,8 @@
 
   var STACK = { shim: 0.125, baseTop: 7.375, stileTop: 36.75, railTop: 42.25, cap: 43, stile: 29.375, stileW: 2.5, bead: 1.0625 };
   var KEY = "u4-bath-wainscot-r6";
-  var state = load() || { part: 0, west: 45.5, east: 47.125, south: 31.875, done: {} };
+  var state = load() || { part: 0, west: 45.5, east: 47.125, south: 31.875, uc: "A", done: {} };
+  if (!state.uc) state.uc = "A";
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (_) { return null; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} }
@@ -92,6 +94,52 @@
     return '<svg viewBox="0 0 ' + VW + " " + VH + '" role="img" aria-label="' + esc(title) + '" style="width:100%;max-width:460px;height:auto;display:block;margin:0 auto;">' + g + "</svg>";
   }
 
+  // ---- under-cap moulding options (OPEN owner choice; same as BW-10) ----
+  var UC = [
+    { id: "A", name: "A · Owned cove", t: 0.625, h: 0.625, cove: true, cap: 1.5, lip: '1/8"–1/4"', buy: [["Under-cap boards to buy", "0 (check at least 11 ft of owned cove)"], ["8167 bead boards", "8"], ["Cap boards", "2 × 1×2"]] },
+    { id: "B1", name: "B1 · Slim base cap", t: 0.375, h: 1.25, cap: 1.5, lip: '3/8"', buy: [["Under-cap boards to buy", "2 × 8 ft slim base cap"], ["8167 bead boards", "8"], ["Cap boards", "2 × 1×2"]] },
+    { id: "B2", name: "B2 · Deeper base cap", t: 0.5625, h: 1.75, cap: 1.5, lip: '3/16"–1/4"', buy: [["Under-cap boards to buy", "2 × 8 ft deeper base cap"], ["8167 bead boards", "8"], ["Cap boards", "2 × 1×2"]] },
+    { id: "C1", name: "C1 · 8167 under 1×2", t: 0.6875, h: 1.0625, cap: 1.5, lip: '0"–1/16"', buy: [["Under-cap boards to buy", "+2 × 8167"], ["8167 bead boards", "10 (8 bays + 2 under-cap)"], ["Cap boards", "2 × 1×2"]] },
+    { id: "C2", name: "C2 · 8167 under 1×3", t: 0.6875, h: 1.0625, cap: 2.5, lip: 'about 1"', buy: [["Under-cap boards to buy", "+2 × 8167"], ["8167 bead boards", "10 (8 bays + 2 under-cap)"], ["Cap boards", "2 × 1×3 (replace the 1×2)"]] }
+  ];
+  function ucOpt() { for (var i = 0; i < UC.length; i++) if (UC[i].id === state.uc) return UC[i]; return UC[0]; }
+  function ucSvg() {
+    var o = ucOpt(), s = 40, VW = 360, VH = 230, x0 = 120, y43 = 50, g = '<rect width="360" height="230" fill="#ffffff"/>';
+    function Y(a) { return y43 + (43 - a) * s; }
+    g += '<rect x="' + (x0 - 16) + '" y="' + Y(43.4) + '" width="16" height="' + 4.2 * s + '" fill="#f1f5f9" stroke="#94a3b8"/>';
+    g += '<rect x="' + x0 + '" y="' + Y(42.25) + '" width="' + 0.75 * s + '" height="' + 3.0 * s + '" fill="#d1fae5" stroke="#166534"/>';
+    g += '<rect x="' + x0 + '" y="' + Y(43) + '" width="' + o.cap * s + '" height="' + 0.75 * s + '" fill="#86efac" stroke="#14532d" stroke-width="1.5"/>';
+    var cx = x0 + 0.75 * s, cy = Y(42.25), tt = o.t * s, hh = o.h * s;
+    g += o.cove ? '<path d="M ' + cx + ',' + cy + ' L ' + (cx + tt) + ',' + cy + ' Q ' + (cx + 0.12 * tt) + ',' + (cy + 0.12 * hh) + ' ' + cx + ',' + (cy + hh) + ' Z" fill="#fde68a" stroke="#92400e" stroke-width="1.4"/>'
+      : '<path d="M ' + cx + ',' + cy + ' L ' + (cx + tt) + ',' + cy + ' L ' + (cx + tt) + ',' + (cy + 0.3 * hh) + ' C ' + (cx + tt) + ',' + (cy + 0.7 * hh) + ' ' + (cx + 0.15 * tt) + ',' + (cy + 0.55 * hh) + ' ' + cx + ',' + (cy + hh) + ' Z" fill="#fde68a" stroke="#92400e" stroke-width="1.4"/>';
+    g += '<line x1="' + (x0 - 16) + '" y1="' + Y(43) + '" x2="350" y2="' + Y(43) + '" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5,3"/>';
+    g += '<text x="348" y="' + (Y(43) - 6) + '" text-anchor="end" font-size="13" font-weight="800" fill="#b91c1c">43" cap top</text>';
+    g += '<text x="' + (x0 + 0.9 * s) + '" y="' + Y(40.2) + '" font-size="12" font-weight="700" fill="#166534">1×6 rail</text>';
+    g += '<text x="' + (x0 - 22) + '" y="' + Y(41.5) + '" text-anchor="end" font-size="12" font-weight="700" fill="#475569">wall</text>';
+    g += '<text x="' + VW / 2 + '" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a2f">Under-cap ' + esc(o.name) + ' · side view</text>';
+    g += '<text x="' + VW / 2 + '" y="' + (VH - 10) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Lip under the cap: ' + esc(o.lip) + '</text>';
+    return '<svg viewBox="0 0 ' + VW + " " + VH + '" role="img" aria-label="Under-cap moulding option ' + esc(o.id) + '" style="width:100%;max-width:460px;height:auto;display:block;margin:12px auto 0;">' + g + "</svg>";
+  }
+  function eastTransitionSvg() {
+    // Face-on East wall near the 35" tile edge: tile 0–35" to 93-1/4"; bullnose 33–35"; wainscot to 43"; painted wall above.
+    var S = 3.4, ox = 20, oy = 30, VW = 360, VH = 380, g = '<rect width="360" height="380" fill="#ffffff"/>';
+    function X(x) { return ox + x * S; }
+    function Y(a) { return oy + (96 - a) * S; }
+    function R(x0, a0, x1, a1, f, st) { return '<rect x="' + X(x0) + '" y="' + Y(a1) + '" width="' + (x1 - x0) * S + '" height="' + (a1 - a0) * S + '" fill="' + f + '" stroke="' + st + '"/>'; }
+    g += R(0, 0, 82.125, 96, "#f8fafc", "#94a3b8") + R(0, 22, 35, 93.25, "#e0f2fe", "#0284c7") + R(32, 0, 35, 22, "#e0f2fe", "#0284c7");
+    g += R(0, 0, 32, 22, "#ffffff", "#0f172a") + R(33, 0, 35, 93.25, "#7dd3fc", "#0369a1");
+    g += R(35.125, 0.125, 82.125, 7.375, "#d1fae5", "#166534") + R(35.125, 36.75, 82.125, 42.25, "#d1fae5", "#166534") + R(35.125, 42.25, 82.125, 43, "#86efac", "#14532d");
+    [[0.125, 2.625], [14.6875, 17.1875], [29.3125, 31.8125], [43.875, 47.125]].forEach(function (p) { g += R(35 + p[0], 7.375, 35 + p[1], 36.75, "#bbf7d0", "#15803d"); });
+    g += '<text x="' + X(16) + '" y="' + Y(60) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">tile</text>';
+    g += '<text x="' + X(60) + '" y="' + Y(68) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">painted wall</text>';
+    g += '<text x="' + X(16) + '" y="' + Y(10) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">tub</text>';
+    g += '<text x="' + X(58) + '" y="' + Y(38.2) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">wainscot</text>';
+    g += '<text x="' + X(34) + '" y="' + (Y(0) + 16) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">35" bullnose</text>';
+    g += '<text x="' + (X(82.125) + 2) + '" y="' + (Y(43) + 4) + '" font-size="12" font-weight="800" fill="#b91c1c">43"</text>';
+    g += '<text x="' + VW / 2 + '" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a2f">East wall: tile edge meets the wainscot</text>';
+    return '<svg viewBox="0 0 ' + VW + " " + VH + '" role="img" aria-label="East wall tile-to-wainscot mock-up" style="width:100%;max-width:460px;height:auto;display:block;margin:12px auto 0;">' + g + "</svg>";
+  }
+
   // ---- the five parts (5-slot crew card) ----
   function parts() {
     var s = wall("south");
@@ -104,22 +152,22 @@
       { title: "Part 2 — West Wall (Sink Wall)", svg: elevation("west", "West wall, face-on") + tileJoint("8A West tile edge, looking down"),
         where: "West wall, from the South door casing to the North tile edge.",
         grab: '4 stiles at 29-3/8" · 1×6 rail · stainless finish nails',
-        actions: ['Stile 4 (North, at the tile) stops 1/8" short of the bullnose (Item 3, 8A).', "Nail 4 stiles into studs at the bay marks.", 'Pin the 1×6 rail on top (36-3/4" to 42-1/4").', "Keep the vanity outlet horizontal and below the 50\" mirror cabinet."],
+        actions: ['Stile 4 (North, at the tile) stops 1/8" short of the bullnose (Item 3, 8A).', "Nail 4 stiles into studs at the bay marks.", 'Pin the 1×6 rail on top (36-3/4" to 42-1/4").', 'Nail a hidden 3/4" pine pad (primed all 6 sides) into the sink blocking in Bay 2, flush with Stiles 2 and 3, behind the sink bolts.', 'Check the sink before mounting: no back lip above 36-3/4"; spout no higher than about 41-1/2".', 'Check the sill bottom: at 42-7/8", trim 1/8" off all stiles.', "Keep the vanity outlet horizontal and below the 50\" mirror cabinet."],
         guard: 'Cap top stays at 43", tucked under the window sill. Never raise it to the sill top (~44-3/8").', check: "Each bay is square and the widths match the drawing." },
-      { title: "Part 3 — East Wall (Toilet Wall)", svg: elevation("east", "East wall, face-on") + tileJoint("8B East tile edge, looking down (same joint)"),
+      { title: "Part 3 — East Wall (Toilet Wall)", svg: elevation("east", "East wall, face-on") + tileJoint("8B East tile edge, looking down (same joint)") + eastTransitionSvg(),
         where: "East wall, from the 35\" tile edge to the Southeast corner.",
         grab: '3 stiles + 3-1/4" corner stile · 1×6 rail · stainless nails · flush box extender',
-        actions: ["Pull the toilet for now; reset it after this wall.", 'The wall is already closed flat with the shower board: no furring step.', 'Nail stiles with 2-1/2" 15-ga stainless into studs.', "At the tile: stile 1/8\" off the bullnose, pine about 3/8\" proud (same joint as the West).", 'Toilet outlet centered at 15-1/2" in Bay 3.'],
+        actions: ["Pull the toilet for now; reset it after this wall.", 'The wall is already closed flat with the shower board: no furring step.', 'Nail stiles with 2-1/2" 15-ga stainless into studs.', "At the tile: stile 1/8\" off the bullnose, pine about 3/8\" proud (same joint as the West).", 'Toilet outlet centered at 15-1/2" in Bay 3.', 'At 43": end the cap and under-cap moulding with a 45° return, 1/8" short of the bullnose.', 'Above 43": paint the wall, then a small Frost silicone bead where the bullnose meets it.'],
         guard: "Check tank clearance to the finished pine face before resetting the toilet.", check: "East cap runs all the way to the corner." },
       { title: "Part 4 — South Pier & Southeast Corner", svg: elevation("south", "South pier, face-on"),
         where: "South wall between the East corner and the door casing.",
         grab: (s.bays + 1) + ' stiles · 1×6 rail · stainless nails',
         actions: ['Set the 3-1/4" East corner stile first (South face shows 2-1/2").', 'South clear wood = ' + fr(state.south) + ' → ' + s.bays + (s.bays === 1 ? " bay" : " bays") + ' (28" or wider = 2 bays; under 28" = 1 bay).', "Nail the stiles into studs; pin the rail.", 'Cut the South cap to butt the East cap (31-1/8" as drawn).'],
         guard: "Re-tape after the door casing is on; the bay count follows the tape.", check: "Bays are equal and the corner shows 2-1/2\" on both faces." },
-      { title: "Part 5 — Beads, Cap, Cove, Paint & Silicone", svg: stackSvg(),
+      { title: "Part 5 — Beads, Cap, Under-Cap, Paint & Silicone", svg: stackSvg() + ucSvg(), ucOpts: true,
         where: "All three walls.",
-        grab: '8 pine bead boards · 2 1×2 cap boards · owned cove · 18-ga brads · filler · primer · enamel · silicone',
-        actions: ['Miter a bead frame in every bay; pin with 1-1/2" 18-ga stainless brads.', 'Lay the 1×2 cap flat at 43"; nail 2" stainless at 12" O.C.', 'Cove: East 46-1/4", West 45-3/8", South coped to 31-7/8".', "Fill holes, let dry, sand, spot-prime, then 2 coats of enamel.", "Pull shims. Silicone last: Warm Gray at the floor, Frost at the tile."],
+        grab: '8 pine bead boards · 2 cap boards · under-cap moulding (owner picks) · 18-ga brads · filler · primer · enamel · silicone',
+        actions: ['Miter a bead frame in every bay; pin with 1-1/2" 18-ga stainless brads.', 'Lay the 1×2 cap flat at 43"; nail 2" stainless at 12" O.C.', 'Under-cap moulding: fit the owner\'s pick under the cap (cap top stays at 43"); brads at 12" O.C., no glue.', "Fill holes, let dry, sand, spot-prime, then 2 coats of enamel.", "Pull shims. Silicone last: Warm Gray at the floor, Frost at the tile."],
         guard: "Paint shade and sheen are open — don't buy paint yet.", check: "All 8 bays (or 7 with a 1-bay South) beaded, capped and painted." }
     ];
   }
@@ -140,6 +188,17 @@
         }).join("") + "</div>";
     }
     var opts = "";
+    if (p.ucOpts) {
+      var o = ucOpt();
+      opts = '<div class="u4h-info-box" style="margin-top:10px;"><strong>Under-cap moulding — owner\'s choice (OPEN):</strong>' +
+        '<div class="u4h-pill-group" role="radiogroup" aria-label="Under-cap option" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">' +
+        UC.map(function (u) { return '<button type="button" class="u4h-pill' + (u.id === o.id ? " is-active" : "") + '" data-uc="' + u.id + '" role="radio" aria-checked="' + (u.id === o.id) + '" style="min-height:44px;min-width:56px;">' + u.id + "</button>"; }).join("") +
+        "</div>" +
+        '<table style="width:100%;margin-top:8px;border-collapse:collapse;font-size:15px;"><tbody>' +
+        o.buy.map(function (r) { return '<tr><td style="padding:4px 6px;border-top:1px solid rgba(127,127,127,.3);">' + esc(r[0]) + '</td><td style="padding:4px 6px;border-top:1px solid rgba(127,127,127,.3);font-weight:700;">' + esc(r[1]) + "</td></tr>"; }).join("") +
+        "</tbody></table>" +
+        '<div style="margin-top:6px;font-size:14px;">Cut map (B1–C2): board 1 = East ~47" + West ~45-7/8"; board 2 = South ~31-7/8" + four 45° returns (~57-1/2" spare). Don\'t buy until the owner picks.</div></div>';
+    }
     return '<section class="u4h-card" style="padding:12px 14px;">' +
       '<h2 style="margin:0 0 8px;">' + esc(p.title) + "</h2>" +
       '<div class="u4h-zoom-wrap">' + p.svg + "</div>" + opts + inputs +
@@ -157,7 +216,7 @@
   function render() {
     var ps = parts(), idx = Math.max(0, Math.min(4, state.part | 0));
     var hold = document.getElementById("u4hHoldStrip");
-    if (hold) hold.innerHTML = "<strong>Rules:</strong> no adhesive, no glue · 0 MDF · tape the 3 spans before cutting · cap top at 43\" under the window sill · keep the 2×6 bullnose.";
+    if (hold) hold.innerHTML = "<strong>Rules:</strong> nails only · 0 MDF · tape 3 spans first · cap top 43\" under the sill · keep the bullnose · under-cap OPEN.";
     var host = document.getElementById("u4hBody");
     if (!host) return;
     var pills = ps.map(function (p, i) {
@@ -178,9 +237,10 @@
   }
 
   document.addEventListener("click", function (e) {
-    var t = e.target.closest ? e.target.closest("[data-part],[data-u4-refresh]") : null;
+    var t = e.target.closest ? e.target.closest("[data-part],[data-uc],[data-u4-refresh]") : null;
     if (!t) return;
     if (t.hasAttribute("data-part")) { state.part = +t.getAttribute("data-part"); save(); render(); window.scrollTo(0, 0); }
+    else if (t.hasAttribute("data-uc")) { state.uc = t.getAttribute("data-uc"); save(); render(); }
     else if (t.hasAttribute("data-u4-refresh")) { window.location.search = "?live_refresh=1"; }
   });
   document.addEventListener("change", function (e) {
@@ -197,7 +257,7 @@
   window.U4PLAN = {
     getState: function () {
       var p = parts()[Math.max(0, Math.min(4, state.part | 0))];
-      return { planId: "bathroom-wainscot", part: (state.part | 0) + 1, summary: "Bathroom 43\" Wainscot · " + p.title + " · spans W " + fr(state.west) + ", E " + fr(state.east) + ", S " + fr(state.south) };
+      return { planId: "bathroom-wainscot", part: (state.part | 0) + 1, summary: "Bathroom 43\" Wainscot · " + p.title + " · spans W " + fr(state.west) + ", E " + fr(state.east) + ", S " + fr(state.south) + " · under-cap option " + state.uc + " (OPEN)" };
     }
   };
 

@@ -6,13 +6,20 @@
   3. The East wall is already closed flat (no 1-5/8" furring step). 8B Options A/B, the furring screws and the East option toggle removed; East uses the same joint as the West.
 - **Tisa, 2026-12-16:** keep the 2×6 bullnose on both 35" edges (the report's square-cut field-tile option was declined). Tile stops at 35" and runs up to the underside of the sill.
 - **Also fixed:** BW-01 decisions list overflowed the page in R6 (last two hidden); all nine now fit. Toilet label no longer claims 9-1/8" to pine; "check tank clearance before reset" instead. Cut lengths and stick map unchanged from R6.
-- **Source of truth:** `src/data/bathroom-wainscot.json` + `src/svg_diagrams.py`, built by `src/build_bathroom_wainscot.py`. Interactive: `index.html` + `bathroom-wainscot-app.js` (`?v=r7`). English only.
+- **Added to R7 (Dec 16 owner record `2026-12-16_tisa_owner_Bathroom-Wainscot-R6-Fixes-Under-Cap-Options-and-Pedestal-Spacer.md`, relayed by the side chat with Tisa's "yes, pass them on and hold the publish"):**
+  - Under-cap moulding is an OPEN owner choice `[RUL-20261209-14]` (no longer the owned cove by default): options A / B1 / B2 / C1 / C2 drawn side by side at true proportion on new **BW-10** and Guided **G-05B**, referenced from BW-01 (decision O5), BW-02 (row 04C), BW-07, BW-08 and BW-09; live selector with board counts in the interactive Part 5. No prices or store item numbers in crew pages.
+  - West pedestal sink: hidden 3/4" pine spacer pad in Bay 2 (BW-03 drawing + note, Guided Part 2, interactive Part 2) and pre-mount checks (no back lip above 36-3/4"; spout ≤ ~41-1/2").
+  - Sill field notes: horn overhangs ~1"; trim 1/8" off stiles if the sill bottom reads 42-7/8"; cap stays at 43" with a 45° return if a new sill sits higher.
+- **Tisa, 2026-12-16 (in this session):** mock up the toilet-wall tile to board-and-batten transition. New **BW-11** and Guided **G-03B** (face-on East wall, numbered points, plan cut at 60"); simplified version in interactive Part 3.
+- **Cross-family review pass 1 (Gemini) fixes:** BW-02 row 07 "Nail packs"; wiki cards rev/date R7 2026-12-16; "3/8\" step" label clear of the line; "43\" stool" wording → "sill (bottom at 43\")"; BW-05 switch-margin callout no longer clipped.
+- **Publish gate:** HOLD. No merge, publish or John email until Tisa reviews the staged preview and gives her go.
+- **Source of truth:** `src/data/bathroom-wainscot.json` + `src/svg_diagrams.py`, built by `src/build_bathroom_wainscot.py`. Interactive: `index.html` + `bathroom-wainscot-app.js` (`?v=r7b`). English only.
 
 | File | Pages | sha256[:12] |
 |---|---:|---|
-| `builder-en.html` / `.pdf` | 9 | `14e9bfcbb103` / `cfee0ac1af06` |
-| `guided-en.html` / `.pdf` | 6 | `6ead868e62f3` / `b6b75ec115b1` |
-| `bathroom-wainscot-app.js` | — | `0616b452279f` |
+| `builder-en.html` / `.pdf` | 11 | `bcf146ca56d1` / `cae1d4c25ecc` |
+| `guided-en.html` / `.pdf` | 8 | `5fb908d3f39f` / `ef12471ffd7a` |
+| `bathroom-wainscot-app.js` | — | `0af27f6a5fec` |
 
 ## Checks run (2026-12-16)
 - `tools/fast_preflight.py`: pass. Interactive completeness (`--require-5slot --require-live-refresh --forbid-crew-and-dates`): pass, 0 warnings. `test_interactive_plan_readability`, `test_usability_editorial`: OK.
