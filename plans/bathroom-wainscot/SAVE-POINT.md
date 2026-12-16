@@ -1,4 +1,27 @@
-# Bathroom 43" Pine Wainscot — Save Point (Rev R6 · English · 2026-12-14)
+# Bathroom 43" Pine Wainscot — Save Point (Rev R7 · English · 2026-12-16)
+
+- **Why R7:** the Dec 16 site-photo review (to-triage `2026-12-16_tisa_owner_Bathroom-Wainscot-Cap-Sill-and-Tile-Depth-Report.pdf`) found three drawing errors in R6, checked against `content/data/bathroom-plan-data.json` (`west_sill_bottom_tile_edge` z=43, owner tape photo) and the Dec 4 East wall photo (IMG_0794):
+  1. 43" is the **bottom** of the West window sill (top ~44-3/8"). The cap top stays at 43", tucked under the sill. BW-03, BW-08(b) and all "flush with the 43\" stool" wording fixed.
+  2. 3/4" pine sits ~3/8" **proud** of 3×6 tile + thinset. Item 3 detail redrawn (true proportion, 28 px/in).
+  3. The East wall is already closed flat (no 1-5/8" furring step). 8B Options A/B, the furring screws and the East option toggle removed; East uses the same joint as the West.
+- **Tisa, 2026-12-16:** keep the 2×6 bullnose on both 35" edges (the report's square-cut field-tile option was declined). Tile stops at 35" and runs up to the underside of the sill.
+- **Also fixed:** BW-01 decisions list overflowed the page in R6 (last two hidden); all nine now fit. Toilet label no longer claims 9-1/8" to pine; "check tank clearance before reset" instead. Cut lengths and stick map unchanged from R6.
+- **Source of truth:** `src/data/bathroom-wainscot.json` + `src/svg_diagrams.py`, built by `src/build_bathroom_wainscot.py`. Interactive: `index.html` + `bathroom-wainscot-app.js` (`?v=r7`). English only.
+
+| File | Pages | sha256[:12] |
+|---|---:|---|
+| `builder-en.html` / `.pdf` | 9 | `14e9bfcbb103` / `cfee0ac1af06` |
+| `guided-en.html` / `.pdf` | 6 | `6ead868e62f3` / `b6b75ec115b1` |
+| `bathroom-wainscot-app.js` | — | `0616b452279f` |
+
+## Checks run (2026-12-16)
+- `tools/fast_preflight.py`: pass. Interactive completeness (`--require-5slot --require-live-refresh --forbid-crew-and-dates`): pass, 0 warnings. `test_interactive_plan_readability`, `test_usability_editorial`: OK.
+- `tools/check_print_sheets.py`: advisory findings at R6 level (Builder 82 both; Guided 35 → 39, from the new labels), all-caps titles, repeated header/footer lines and "=" chains; no decimals, prices, names or codes.
+- Builder pages 1, 3, 4, 8 and Guided pages 1, 3, 4 rasterized and looked at; Interactive Part 3 looked at on a 375×812 phone view, dark theme.
+
+---
+
+## Prior save point (R6, 2026-12-14) — history
 
 - **Source of truth:** `src/data/bathroom-wainscot.json` + `src/svg_diagrams.py`, built by `src/build_bathroom_wainscot.py` (Builder + Guided, HTML + PDF). Interactive: `index.html` + `bathroom-wainscot-app.js` (same numbers).
 - **Stack (Dec 13–14 purchase):** 1/8" shim · 1×8 base to 7-3/8" · 1×3 stiles 29-3/8" · 1×6 rail to 42-1/4" · 1×2 flat cap to 43" · 8167 bead · owned cove. No adhesive or glue. 0 MDF. 1/8+7-1/4+29-3/8+5-1/2+3/4 = 43".
