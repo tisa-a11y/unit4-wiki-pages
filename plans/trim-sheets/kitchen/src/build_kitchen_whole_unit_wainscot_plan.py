@@ -958,7 +958,7 @@ def svg_electrical_clearances() -> str:
          '40" stone upstand (4" H) · screwless plate',
          [('36"–40" Stone Upstand', 0, 26, C['stonefill']),
           ('42" Horizontal GFCI', 34, 26, '#f7f3e8')],
-         '5/8" clear reveal above 40" upstand'),
+         'about 1/2" clear reveal above 40" upstand'),
         (294, '3. North SW-ENTRY Dimmers (48" AFF)',
          '6" W of NE corner · Circuit 8 plain dimmers',
          [('35-1/4"–36" 1×2 Cap', 0, 12, C['crownfill']),
@@ -968,7 +968,7 @@ def svg_electrical_clearances() -> str:
          'Centered inside recessed Shaker drywall bays',
          [('0"–9-1/2" Baseboard', 0, 22, C['retfill']),
           ('13-1/2" Horizontal Outlet', 38, 26, '#ffffff')],
-         '2-5/8" above base · 10-3/4"+ off stiles'),
+         '2-5/8" above base · 10-1/2"+ off stiles'),
     ]
     for y0, title, sub, bars, foot in zones:
         g.rect(10, y0 - 10, 460, 122, fill='#fafbfa', stroke=C['border'], sw=1.1, rx=5)
@@ -1454,7 +1454,7 @@ def build_sheets() -> str:
         '<div class="col">'
         '<h2>West Range Chimney Breast (66-1/4")</h2>'
         '<div class="box hold"><div class="box-t">Before the Backer Goes On (Rough-In Hold)</div>'
-        '<p>2×6 ledge blocking between studs at 40-1/4" to 45-3/4" AFF (in the W1 bay it starts at 41"). Three 1/4" steel L-cleats at 43-3/4" AFF. Cables stay behind the blocking at least 1-1/4" from the stud faces, with nail plates. Hood height and the upper shroud: VERIFY IN FIELD before cutting C-6L / C-6R.</p></div>'
+        '<p>2×6 ledge blocking between studs at 40-1/4" to 45-3/4" AFF (in the W1 bay it starts at 41"). Three 1/4" steel L-cleats at 43-3/4" AFF; notch the backer around their legs (screw lengths: KW-10). Cables stay behind the blocking at least 1-1/4" from the stud faces, with nail plates. Hood height and the upper shroud: VERIFY IN FIELD before cutting C-6L / C-6R.</p></div>'
         '<table><thead><tr><th>Element</th><th class="num">Station / AFF</th><th>Specification</th></tr></thead><tbody>'
         '<tr><td><strong>Stone Ledge</strong></td><td class="num">0"–66-1/4" N<br>36"–45" AFF</td><td>3/4" heatproof stone riser (36" to 43-3/4") + continuous 1-1/4" × 3-1/2" deep cap ledge (43-3/4" to 45"). Natural or sintered stone only; slab OPEN.</td></tr>'
         '<tr><td><strong>W1 Left GFCI</strong></td><td class="num"><strong>9" N</strong><br><strong>39-1/2" AFF</strong></td><td>Horizontal Biscuit GFCI, screwless plate, in ~1-1/4" stone/backer mud ring.</td></tr>'
@@ -1526,9 +1526,9 @@ def build_sheets() -> str:
         '<h2>Fastening &amp; Priming (Mechanical Only)</h2>'
         '<table><thead><tr><th style="width:32%">Part</th><th>Fasteners &amp; Sealing</th></tr></thead><tbody>'
         '<tr><td><strong>Pre-Drywall Blocking</strong></td><td>2×4 flat blocks flush with joist bottoms along parallel walls, at East 13"–27-1/2" N and both hood returns; two 3" screws per end.</td></tr>'
-        '<tr><td><strong>West Ledge Blocking &amp; Cleats</strong></td><td>2×6 blocking: two 3" screws through each stud. Cleat and backer screws 2" max, ending in the blocking. Nail plates where cables cross.</td></tr>'
+        '<tr><td><strong>West Ledge Blocking &amp; Cleats</strong></td><td>2×6 blocking: two 3" screws through each stud. Cleats: #12 screws, 1-1/2" long max. Backer: 1-1/4" cement-board screws. Both stop inside the blocking. Notch the backer around the cleat legs. Nail plates where cables cross.</td></tr>'
         '<tr><td><strong>4" MDF Crown</strong></td><td>15-ga 2-1/2" nails into joists, blocking and top plate, 16" on center (ceiling only over the Subpanel). Pre-drill return tips; 2 coats shellac on cut MDF.</td></tr>'
-        '<tr><td><strong>Rail, Cap &amp; Stiles</strong></td><td>Rail and baseboard: two 15-ga 2-1/2" nails per stud. Cap: 18-ga 2" brads into the rail every 8"–12", plus 15-ga angled at studs. Stiles: 18-ga 2" brads + 23-ga pins (1-3/8" max), opposing angles.</td></tr>'
+        '<tr><td><strong>Rail, Cap &amp; Stiles</strong></td><td>Rail and baseboard: two 15-ga 2-1/2" nails per stud. Cap: 18-ga 2" brads into the rail every 8"–12", plus 15-ga 2-1/2" angled at studs. Stiles: 18-ga 2" brads + 23-ga pins (1-3/8" max), opposing angles.</td></tr>'
         '</tbody></table>'
         '</div>'
         '<div class="col">'
