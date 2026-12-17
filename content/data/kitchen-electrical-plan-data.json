@@ -521,7 +521,7 @@
         "breaker_type": "AFCI-Only",
         "eaton_cat": "BRN115AFCS",
         "cable": "14/2 Cu White",
-        "serves_en": "Kitchen lights: straight up to the lighting attic box above the panel, then the entry dimmers (north wall, 6 in west of the NE corner, 48 in up), the main light and the pendant on the sink center.",
+        "serves_en": "Lights, all but bathroom and laundry closet: Kitchen Light Box (4-11/16 x 2-1/8 in metal) above the panel — where the four room-light 14/2 feeds (Dining, Living, Bedroom, Hallway) join circuit 8, spliced live now (Rev R15, no conduit) — then entry 2-gang (north wall, 6 in west of NE corner, 48 in up, two plain dimmers) -> five 4 in recessed downlights R1–R5 (Dimmer 1, draft) and the sink pendant P1 (Dimmer 2, 91-1/2 in W on sink-base center, draft).",
         "serves_es": "Luces de cocina: directo a la caja de alumbrado del ático sobre el tablero, luego los atenuadores de la entrada (muro norte, 6 pulg. al oeste de la esquina NE, a 48 pulg.), la luz principal y el colgante en el eje del fregadero."
       },
       {
@@ -542,27 +542,27 @@
         "space": 10,
         "id": "ATTIC-SVC",
         "group": "unit",
-        "status": "HVAC SCOPE",
-        "amps": 15,
+        "status": "HVAC CONTRACTOR (OPEN: OR OUR CREW)",
+        "amps": null,
         "poles": 1,
-        "breaker_type": "15A AFCI/Std + LINE-Only 15A TR GFCI (HVAC contractor scope)",
-        "eaton_cat": "By HVAC contractor",
-        "cable": "14/2 Cu White",
-        "serves_en": "Attic Service LINE GFCI <=25 ft only (LOAD taped; attic lights/switch on #8 [RUL-20261204-14])",
+        "breaker_type": "Per HVAC contractor (open: or our crew)",
+        "eaton_cat": "By HVAC contractor (open: or our crew)",
+        "cable": "By HVAC contractor (open: or our crew)",
+        "serves_en": "Attic service outlet; owner is HVAC contractor (open: or our crew — the older hvac/SPEC.md line giving it to our crew conflicts and is flagged, not changed).",
         "serves_es": "Solo contacto GFCI de servicio en ático <=25 pies (LOAD encintado; luces de ático en #8 [RUL-20261204-14])",
         "serves_ru": "Только сервисная розетка GFCI чердака <=25 футов (свет чердака на #8 [RUL-20261204-14])"
       },
       {
         "space": 11,
-        "id": "COMMON-R",
+        "id": "ROOMS-A",
         "group": "unit",
-        "status": "NEW ONLY",
+        "status": "NEW",
         "amps": 20,
         "poles": 1,
         "breaker_type": "AFCI-Only",
         "eaton_cat": "BRN120AFCS",
         "cable": "12/2 Cu Yellow",
-        "serves_en": "New Bedroom & Living Outlets ONLY (L2, L5 Plain White TR @ 18\" AFF + Bed B1-B5 Plain Black TR @ 11-1/2\" AFF; 12/2 Romex fished from old-work boxes to JB-COMMON, spliced there and landed now; no empty tube in any wall). Dining and Hallway outlets are on #12.",
+        "serves_en": "Living Room 3 + Bedroom 3 outlets, daisy-chained, horizontal; wired and connected now (Rev R15, one pass): spliced in JB-COMMON to the circuit 11 12/2 home run, straight into space 11. Dining Room 3 outlets and the Hallway outlet are on #12.",
         "serves_es": "SOLO Contactos Nuevos de Recámara y Sala (L2, L5 Blancos @ 18\" AFF + Rec B1-B5 Negros @ 11-1/2\" AFF; Romex 12/2 pasado desde cajas de remodelación a JB-COMMON, empalmado ahí y conectado ahora; sin tubo vacío en ningún muro). Los contactos del comedor y del pasillo van en #12.",
         "serves_ru": "ТОЛЬКО новые розетки спальни и гостиной (L2, L5 белые @ 18\" AFF + спальня B1-B5 чёрные @ 11-1/2\" AFF; Romex 12/2 протянут от коробок для готовых стен до JB-COMMON, соединён там и подключён сейчас; без пустых труб в стенах). Розетки столовой и коридора — на #12."
       },
@@ -714,10 +714,10 @@
       "owner_supplied_handle_locks": "1x BRLWCS (confirm vs BRLW1)",
       "owner_supplied_tr_receptacles": 23,
       "hvac_contractor_scope_circuits": [
-        15,
-        16
+        9,
+        10
       ],
-      "note": "Owner electrical team pulls and labels 36 in coils for Spaces #1 to #8 (kitchen) and #11 to #14 (other rooms; wired and connected in the same pass, changed 2026-12-16): 12 owner-scope circuits. Spaces #9 and #10 are the heating contractor's (attic furnace and attic service outlet). Spaces #15 to #20 are open spares. No smoke-alarm or low-voltage breakers."
+      "note": "Owner electrical team pulls and labels 36 in coils for Spaces #1 to #8 (kitchen, plus the four room-light 14/2 feeds spliced on #8 in the Kitchen Light Box) and #11 to #14 (other rooms; wired and connected in the same pass, Rev R15): 12 owner-scope circuits. Space #9 is the HVAC contractor's (attic furnace); Space #10 (attic service outlet) is the HVAC contractor's (open: or our crew; the older hvac/SPEC.md line giving it to our crew conflicts and is flagged, not changed). Spaces #15 to #20 are open spares. No smoke-alarm or low-voltage breakers."
     }
   },
   "kitchen_devices": [
@@ -1740,7 +1740,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Circuit 8, kitchen lights: one 14/2 from breaker 8 straight up to the kitchen lighting attic box directly above the Dining Subpanel. From that box one 14/2 runs across the attic and down into the north wall to the entry 2-gang box (6 in west of the NE corner, 48 in up), which holds two plain dimmers. Before the north wall closes, only the entry box and its three cables go in (the feed, and one leg up to the attic for each dimmer), pulled up through the top plate. DRAFT, positions not fixed: Dimmer 1 feeds five 4 in recessed downlights R1 to R5 (entry box to R2, R2 to R3, R2 to R1, R1 to R4, R4 to R5); Dimmer 2 feeds the sink pendant P1. The owner sets the light layout after the cabinets are in and final; no ceiling hole until then. Then, after the ceiling drywall and the cabinets: mark each spot from below and drill the holes, set each box from the attic over its hole, then run the attic cables.",
+      "en": "Circuit 8, lights (all but bathroom and laundry closet): one 14/2 from breaker 8 straight up to the Kitchen Light Box (4-11/16 x 2-1/8 in metal) directly above the Dining Subpanel, where the four room-light 14/2 feeds (Dining, Living, Bedroom, Hallway) join circuit 8, spliced live now (Rev R15; no conduit). From that box one 14/2 runs across the attic and down into the north wall to the entry 2-gang box (6 in west of the NE corner, 48 in up), which holds two plain dimmers. Before the north wall closes, only the entry box and its three cables go in (the feed, and one leg up to the attic for each dimmer), pulled up through the top plate. DRAFT, positions not fixed: Dimmer 1 feeds five 4 in recessed downlights R1 to R5 (entry box to R2, R2 to R3, R2 to R1, R1 to R4, R4 to R5); Dimmer 2 feeds the sink pendant P1 (91-1/2 in W on the sink-base center). The owner sets the light layout after the cabinets are in and final; no ceiling hole until then. Then, after the ceiling drywall and the cabinets: mark each spot from below and drill the holes, set each box from the attic over its hole, then run the attic cables.",
       "es": "Circuito 8, luces de cocina: un 14/2 del interruptor 8 sube directo a la caja de alumbrado del ático, justo sobre el Subtablero. De esa caja un 14/2 cruza el ático y baja por el muro norte a la caja doble de la entrada (6 pulg. al oeste de la esquina NE, 48 pulg. de alto), con dos atenuadores sencillos. Antes de cerrar el muro norte solo van la caja de la entrada y sus tres cables (la alimentación y una pierna al ático por cada atenuador), subidos por la solera superior. BORRADOR, posiciones no fijas: el Atenuador 1 alimenta cinco luces empotradas de 4 pulg., R1 a R5 (caja de entrada a R2, R2 a R3, R2 a R1, R1 a R4, R4 a R5); el Atenuador 2 alimenta el colgante del fregadero P1. La dueña decide el acomodo de las luces cuando los gabinetes estén puestos y finales; ningún hueco en el techo hasta entonces. Después de la tablaroca del techo y de los gabinetes: marca cada lugar desde abajo y barrena los huecos, pon cada caja desde el ático sobre su hueco y luego tiende los cables del ático.",
       "waypoints": [
         [
@@ -1760,11 +1760,11 @@
       "jacket_color": "White",
       "breaker_amps": 15,
       "cut_length_ft": 24.0,
-      "cut_length_basis": "Plan estimate for the cables that go in now: panel to the lighting attic box 7 ft; box to the entry dimmer box 17 ft (12 in of makeup at both ends). The two dimmer legs and the light runs are measured after the owner sets the layout, once the cabinets are in.",
+      "cut_length_basis": "Plan estimate for the cables that go in now: panel to the Kitchen Light Box 7 ft; box to the entry dimmer box 17 ft (12 in of makeup at both ends). The two dimmer legs and the light runs are measured after the owner sets the layout, once the cabinets are in.",
       "box_type": "Deep 2-gang plastic new-work box, two dimmers, feed plus two legs: 22.0 of 24 cu in (electrical SPEC circuit 8)",
       "mud_ring_in": "1/2\" drywall",
       "from_node": "Dining Subpanel",
-      "to_node": "Lighting attic box above the panel, entry dimmers; then (after the cabinets, draft layout) R1 to R5 and P1",
+      "to_node": "Kitchen Light Box above the panel (splices Dining, Living, Bedroom & Hallway room-light feeds live now), entry dimmers; then (after the cabinets, draft layout) R1 to R5 and P1",
       "wall_id": "north",
       "leg_cut_lengths_ft": {
         "panel_to_attic_box": 7,
@@ -2208,7 +2208,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Circuit 8, kitchen lights: one 14/2 from breaker 8 straight up to the kitchen lighting attic box directly above the Dining Subpanel. From that box one 14/2 runs across the attic and down into the north wall to the entry 2-gang box (6 in west of the NE corner, 48 in up), which holds two plain dimmers. Before the north wall closes, only the entry box and its three cables go in (the feed, and one leg up to the attic for each dimmer), pulled up through the top plate. DRAFT, positions not fixed: Dimmer 1 feeds five 4 in recessed downlights R1 to R5 (entry box to R2, R2 to R3, R2 to R1, R1 to R4, R4 to R5); Dimmer 2 feeds the sink pendant P1. The owner sets the light layout after the cabinets are in and final; no ceiling hole until then. Then, after the ceiling drywall and the cabinets: mark each spot from below and drill the holes, set each box from the attic over its hole, then run the attic cables.",
+      "en": "Circuit 8, lights (all but bathroom and laundry closet): one 14/2 from breaker 8 straight up to the Kitchen Light Box (4-11/16 x 2-1/8 in metal) directly above the Dining Subpanel, where the four room-light 14/2 feeds (Dining, Living, Bedroom, Hallway) join circuit 8, spliced live now (Rev R15; no conduit). From that box one 14/2 runs across the attic and down into the north wall to the entry 2-gang box (6 in west of the NE corner, 48 in up), which holds two plain dimmers. Before the north wall closes, only the entry box and its three cables go in (the feed, and one leg up to the attic for each dimmer), pulled up through the top plate. DRAFT, positions not fixed: Dimmer 1 feeds five 4 in recessed downlights R1 to R5 (entry box to R2, R2 to R3, R2 to R1, R1 to R4, R4 to R5); Dimmer 2 feeds the sink pendant P1 (91-1/2 in W on the sink-base center). The owner sets the light layout after the cabinets are in and final; no ceiling hole until then. Then, after the ceiling drywall and the cabinets: mark each spot from below and drill the holes, set each box from the attic over its hole, then run the attic cables.",
       "es": "Circuito 8, luces de cocina: un 14/2 del interruptor 8 sube directo a la caja de alumbrado del ático, justo sobre el Subtablero. De esa caja un 14/2 cruza el ático y baja por el muro norte a la caja doble de la entrada (6 pulg. al oeste de la esquina NE, 48 pulg. de alto), con dos atenuadores sencillos. Antes de cerrar el muro norte solo van la caja de la entrada y sus tres cables (la alimentación y una pierna al ático por cada atenuador), subidos por la solera superior. BORRADOR, posiciones no fijas: el Atenuador 1 alimenta cinco luces empotradas de 4 pulg., R1 a R5 (caja de entrada a R2, R2 a R3, R2 a R1, R1 a R4, R4 a R5); el Atenuador 2 alimenta el colgante del fregadero P1. La dueña decide el acomodo de las luces cuando los gabinetes estén puestos y finales; ningún hueco en el techo hasta entonces. Después de la tablaroca del techo y de los gabinetes: marca cada lugar desde abajo y barrena los huecos, pon cada caja desde el ático sobre su hueco y luego tiende los cables del ático.",
       "waypoints": [
         [
@@ -2224,16 +2224,14 @@
           108.0
         ]
       ],
-      "cut_length_ft": 66.0,
-      "cut_length_basis": "Plan estimate, square to the walls: panel to the lighting attic box 7 ft; box to the entry dimmer box 17 ft; dimmer box to the main light 17 ft and to the pendant 25 ft. Each includes 12 in of makeup at both ends. A diagonal through drilled joists is shorter. Measure on site before cutting.",
+      "cut_length_ft": 24.0,
+      "cut_length_basis": "Plan estimate for the cables that go in now: panel to the Kitchen Light Box 7 ft; box to the entry dimmer box 17 ft (12 in of makeup at both ends). The two dimmer legs and the light runs are measured after the owner sets the layout, once the cabinets are in.",
       "leg_cut_lengths_ft": {
         "panel_to_attic_box": 7,
-        "attic_box_to_entry_dimmers": 17,
-        "dimmers_to_main_light": 17,
-        "dimmers_to_pendant": 25
+        "attic_box_to_entry_dimmers": 17
       },
-      "box_type": "Deep 2-gang plastic new-work box; 24.0 cu in required by the project box-fill checker (three 14/2 cables, two dimmers, grounds, clamps); verify actual box, devices, wiring and fill",
-      "to_node": "Lighting attic box above the panel, entry dimmers, main light and pendant",
+      "box_type": "Deep 2-gang plastic new-work box, two dimmers, feed plus two legs: 22.0 of 24 cu in (electrical SPEC circuit 8)",
+      "to_node": "Kitchen Light Box above the panel (splices Dining, Living, Bedroom & Hallway room-light feeds live now), entry dimmers; then (after the cabinets, draft layout) R1 to R5 and P1",
       "from_node": "Dining Subpanel"
     },
     {
@@ -2279,7 +2277,7 @@
     {
       "sp": 10,
       "id": "ATTIC-SVC",
-      "wire_spec": "14/2 NM-B White (HVAC contractor scope)",
+      "wire_spec": "By HVAC contractor (open: or our crew)",
       "medium": "hvac_contractor_attic",
       "color": "#0F766E",
       "bore_band_aff": "Orthogonal Attic joist-side run + 72 in Hatch guard strips (0 roof screws)",
@@ -2314,7 +2312,7 @@
         ]
       ],
       "hold_active": true,
-      "en": "HVAC contractor scope: feeds 15A TR GFCI <=25 ft from F1 wired LINE-only (stays live when F1 disconnect is off, LOAD taped), 2x enclosed LEDs screwed to horizontal 2x4 blocking >=1-1/2 in below flat roof deck, and Door 4 Hatch Switch with 1x2 guard strips.",
+      "en": "Attic service outlet; owner is HVAC contractor (open: or our crew — the older hvac/SPEC.md line giving it to our crew conflicts and is flagged, not changed).",
       "es": "Alcance del contratista HVAC: alimenta GFCI 15A <=25 pies de F1 conectado solo en LINE (sigue vivo al apagar F1, LOAD encintado), 2 luces LED cerradas sobre bloqueo 2x4 >=1-1/2 pulg. bajo el techo plano (cero tornillos al techo) y apagador en Escotilla Puerta 4.",
       "ru": "Зона подрядчика HVAC: питает УЗО 15А <=25 фут. от F1 только на LINE (работает при отключении F1, LOAD изолирован), 2 закрытых LED на перемычках 2x4 >=1-1/2\" ниже плоской крыши и выключатель у люка Двери 4.",
       "waypoints": [
@@ -2350,7 +2348,7 @@
     },
     {
       "sp": 11,
-      "id": "COMMON-R",
+      "id": "ROOMS-A",
       "wire_spec": "12/2 NM-B Yellow fished from old-work boxes to JB-COMMON; spliced and landed now (no empty tube in any wall)",
       "medium": "closed_wall_fished_romex",
       "color": "#0284C7",
@@ -2378,7 +2376,7 @@
         ]
       ],
       "hold_active": false,
-      "en": "Orthogonal attic spine to JB-COMMON. #11 serves the Bedroom and Living outlets only (L2/L5, Bed B1–B5 @ 11-1/2 in black horizontal). The three Dining Room outlets (O-1, O-2, O-3; none on the Dining Subpanel wall) and the Hallway outlet H1 (on the hallway wall opposite the bathroom) are on breaker #12 (DINING-R), also fished to JB-COMMON. One pass (changed 2026-12-16): 12/2 Romex fished from each old-work box to JB-COMMON, spliced there to the circuit home run and landed on its breaker now; no empty tube in any wall.",
+      "en": "Living Room 3 + Bedroom 3 outlets (B3 reusing existing opening opposite bed), daisy-chained, horizontal; wired and connected now (Rev R15, one pass): 12/2 Romex fished to JB-COMMON, spliced there to the circuit 11 12/2 home run, straight into space 11 (no empty tube in any wall). Dining Room 3 outlets (zero on the Dining Subpanel wall) and the Hallway outlet (opposite the bathroom) are on space 12.",
       "es": "Troncal ortogonal en ático hacia JB-COMMON. #11 alimenta solo los contactos de Recámara y Sala (L2/L5, Recámara B1–B5 @ 11-1/2 pulg.). Los tres contactos del comedor (O-1, O-2, O-3; ninguno en el muro del Subtablero Comedor) y el contacto del pasillo H1 (en el muro del pasillo frente al baño) van en el interruptor #12 (DINING-R), también pasados a JB-COMMON. Una sola pasada (cambio del 2026-12-16): Romex 12/2 pasado desde cada caja de remodelación a JB-COMMON, empalmado ahí a la línea del circuito y conectado ahora a su interruptor; sin tubo vacío en ningún muro.",
       "ru": "Ортогональная магистраль чердака к JB-COMMON. #11 питает только розетки спальни и гостиной (L2/L5, спальня B1–B5 @ 11-1/2\"). Три розетки столовой (O-1, O-2, O-3; на стене щитка столовой розеток нет) и розетка коридора H1 (на стене коридора напротив ванной) — на автомате #12 (DINING-R), тоже протянуты к JB-COMMON. Один проход (изменено 2026-12-16): Romex 12/2 соединён в JB-COMMON и подключён к автомату сейчас; без пустых труб в стенах.",
       "waypoints": [
@@ -2707,9 +2705,9 @@
       "breaker_sku": "Eaton BRN115AFCS (15A AFCI)",
       "wire_gauge_color": "14/2 NM-B White",
       "est_cut_length_ft": 16,
-      "mud_ring_or_box": "Deep 2-gang under-sink RIGHT @ 14 in AFF",
-      "yoke_termination": "15A Slim GFCI LINE-ONLY (tape LOAD) + Air Switch",
-      "sharpie_tag_en": "#5 SPARE RIGHT YOKE, NO DISPOSAL (SEP NEUTRAL)",
+      "mud_ring_or_box": "Deep 2-gang under-sink RIGHT @ 15 in AFF (78-1/2 to 80 in W, aim 79 in)",
+      "yoke_termination": "15A Slim GFCI LINE-ONLY (tape LOAD); active disposal outlet for a tenant (no disposal, no air switch installed)",
+      "sharpie_tag_en": "#5 GD DISPOSAL OUTLET RIGHT YOKE (ACTIVE, NO DISPOSAL INSTALLED, SEP NEUTRAL)",
       "sharpie_tag_es": "#5 GD TRITURADOR DER (NEUTRO SEPARADO)"
     },
     {
@@ -2739,11 +2737,11 @@
       "id": "LT",
       "breaker_sku": "Eaton BRN115AFCS (15A AFCI)",
       "wire_gauge_color": "14/2 NM-B White",
-      "est_cut_length_ft": 66,
-      "est_cut_length_basis": "Plan estimate: Dining Subpanel straight up to the lighting attic box above the panel, 7 ft; box across the attic and down the north wall to the entry dimmer box, 17 ft; dimmer box back up and on a diagonal through the joists to the main light, 15 ft, and to the pendant, 20 ft. Each includes 12 in of makeup at both ends. Measure on site before cutting.",
-      "mud_ring_or_box": "Deep 2-gang plastic new-work box; 24.0 cu in required by the project box-fill checker; confirm marked volume and actual fill.",
-      "yoke_termination": "2x Dimmers -> Main Light, Sink Pendant",
-      "sharpie_tag_en": "#8 LT KITCHEN 2 DIMMERS & CEILING LIGHTS",
+      "est_cut_length_ft": 24,
+      "est_cut_length_basis": "Plan estimate for the cables that go in now: panel to the Kitchen Light Box 7 ft; box to the entry dimmer box 17 ft (12 in of makeup at both ends). The two dimmer legs and the light runs are measured after the owner sets the layout, once the cabinets are in.",
+      "mud_ring_or_box": "Kitchen Light Box 4-11/16 x 2-1/8 in metal above panel + Deep 2-gang plastic entry box (22.0 of 24 cu in)",
+      "yoke_termination": "Kitchen Light Box splices Dining, Living, Bedroom & Hallway 14/2 light feeds live now; Entry 2-gang: Dimmer 1 -> R1–R5 (draft), Dimmer 2 -> Sink Pendant P1 (draft)",
+      "sharpie_tag_en": "#8 LT LIGHTS (ALL BUT BATH & LAUNDRY): ROOMS + KITCHEN 2 DIMMERS",
       "sharpie_tag_es": "#8 LT 2 ATENUADORES Y LUCES COCINA"
     },
     {
@@ -2760,23 +2758,23 @@
     {
       "sp": 10,
       "id": "ATTIC-SVC",
-      "breaker_sku": "Eaton BR115 (15A Standard, HVAC contractor scope)",
-      "wire_gauge_color": "14/2 NM-B White (HVAC contractor scope)",
+      "breaker_sku": "By HVAC contractor (open: or our crew)",
+      "wire_gauge_color": "By HVAC contractor (open: or our crew)",
       "est_cut_length_ft": 46,
-      "mud_ring_or_box": "GFCI <=25 ft of F1 + 2x Enclosed LEDs + Hatch SW",
-      "yoke_termination": "15A TR GFCI LINE-ONLY (stays live w/ F1 off)",
-      "sharpie_tag_en": "#10 ATTIC SERVICE GFCI + 2 LEDS (HVAC CONTRACTOR)",
+      "mud_ring_or_box": "Attic service outlet",
+      "yoke_termination": "Attic service outlet (HVAC contractor; open: or our crew — older hvac/SPEC.md conflict flagged, not changed)",
+      "sharpie_tag_en": "#10 ATTIC-SVC ATTIC SERVICE OUTLET (HVAC CONTRACTOR; OPEN: OR OUR CREW)",
       "sharpie_tag_es": "#10 SERVICIO ÁTICO GFCI + 2 LEDS (CONTRATISTA HVAC)"
     },
     {
       "sp": 11,
-      "id": "COMMON-R",
+      "id": "ROOMS-A",
       "breaker_sku": "Eaton BRN120AFCS (20A AFCI-Only)",
       "wire_gauge_color": "12/2 Yellow Romex, fished to JB-COMMON",
       "est_cut_length_ft": 85,
-      "mud_ring_or_box": "Old-work boxes, 20 cu in or more (L2/L5, B1–B5 11.5 in); Hallway H1 is on #12",
-      "yoke_termination": "SPLICE AT JB-COMMON AND LAND NOW (one pass, changed 2026-12-16)",
-      "sharpie_tag_en": "#11 COMMON-R BED / LIVING",
+      "mud_ring_or_box": "Living Room 3 + Bedroom 3 outlets, daisy-chained, horizontal (Hallway outlet is on #12)",
+      "yoke_termination": "Spliced in JB-COMMON to the circuit 11 12/2 home run, straight into space 11 (wired and connected now, Rev R15)",
+      "sharpie_tag_en": "#11 ROOMS-A LIVING (3) + BEDROOM (3) OUTLETS",
       "sharpie_tag_es": "#11 COMUNES RECÁMARA / SALA",
       "est_post_inspection_full_cut_ft": 338
     },

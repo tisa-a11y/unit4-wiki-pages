@@ -44,7 +44,7 @@
     const wpWest=null;
     const westDests=alsoWest?d.kitchen_devices.filter(v=>[].concat(v.space).includes(n)&&v.wall==='west').map(v=>({pt:[ww-north,step-v.station_in],label:shortName(l,v.id)})):[];
     const first=destinations[0].pt;
-    /* #9: only the kitchen part is drawn. The run that reaches SW-ENTRY is in the whole-unit electrical set; its entry position is not located here. */
+    /* #8: only the kitchen part is drawn. The run that reaches SW-ENTRY is in the whole-unit electrical set; its entry position is not located here. */
     const upstream=!!B.circuits[n].upstream;
     if(wp && !upstream)b+=stroke(pair(start,wp),'#15766a')+stroke(pair(wp,first),'#15766a',false,true);
     else if(upstream)b+=stroke(pair(first,wp),'#15766a');

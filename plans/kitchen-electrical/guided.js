@@ -484,7 +484,7 @@
       t+=check(X(83),Y(5),'36″ coils labeled both ends','end');
       return draw(Y(0)+12,'Sink wall rough-in checks',b+t);};
     return sheet('g-go3-plan',
-      opener(3,cue3,[T_NOTE],panelMini([2,4,5],{2:'2A · Sink outlets',4:'#4 · Dishwasher',5:'#5 · Spare'}),'Part 3 uses breakers 2, 4 and 5.')+
+      opener(3,cue3,[T_NOTE],panelMini([2,4,5],{2:'2A · Sink outlets',4:'#4 · Dishwasher',5:'#5 · Disposal'}),'Part 3 uses breakers 2, 4 and 5.')+
       action(3,1,'Spot the cover wall, pipe & drain','Sources: goes.js FIELD South 1, South 2, Under-sink box and plan data south wall.',
         ['<b>~20″ pipe:</b> identify it first (treat unknown pipes as gas) and confirm old flues behind the recess are dead.',
          '<b>New 2×4 cover wall (26″–59″):</b> empty cavity behind the new wood studs lets cables run behind the studs.',
@@ -513,7 +513,7 @@
     sheet('g-go3-pull',
       action(3,5,'Pull & label the 3 sink-wall cables','Sources: plan data routes 2, 4, 5.',
         ['<b>2A sink outlets</b> '+f.pill(2)+' (Part 4 runs 2B): Subpanel bay to South 1, plus jumper to South 2.',
-         '<b>#4 dishwasher</b> '+f.pill(4)+' (left) &amp; <b>#5 spare</b> '+f.pill(5)+' (right): Subpanel bay to under-sink 2-gang box. No disposal is installed; the outlet for one stays.',
+         '<b>#4 dishwasher</b> '+f.pill(4)+' (left) &amp; <b>#5 disposal</b> '+f.pill(5)+' (right): Subpanel bay to under-sink 2-gang box. No disposal is installed; the outlet for one stays.',
          'Staple within <b>8″</b> of sink boxes and leave <b>36″ labeled coils</b> at the Subpanel.'],
         [withWhat('yellow 12/2 (2A, #4), white 14/2 (#5), snap-on plastic connectors, staples, labels.')],
         'Two cable colors: yellow 12/2 and white 14/2.',pull(),'')+
@@ -879,7 +879,7 @@
       b+=plate(158,54,202,108)+gfci(206,108)+gfci(312,108);
       t+=T(65,36,'Fridge (12″ up)','lab-b')+T(65,182,'Plain 20 A','lab-b')+T(65,199,'(GFCI at breaker)','ctx');
       t+=T(259,36,'Under-sink 2-gang (15″ up)','lab-b')+T(206,182,'20 A GFCI','lab-b')+T(206,199,'#4 Dishwasher','ctx');
-      t+=T(312,182,'15 A GFCI','lab-b')+T(312,199,'#5 Spare','ctx');
+      t+=T(312,182,'15 A GFCI','lab-b')+T(312,199,'#5 Disposal','ctx');
       return draw(212,'Fridge outlet and under-sink 2-gang outlets',b+t);};
     const rangeDevices=()=>{
       const k=4.5,Wl=wall({k,s0:0,s1:A,hmax:48,dir:'ltr',ox:(VW-A*k)/2,oy:26});const {X,Y,R}=Wl;let b=Wl.base,t='';
