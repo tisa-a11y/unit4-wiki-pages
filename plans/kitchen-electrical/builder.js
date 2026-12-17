@@ -148,10 +148,9 @@
     return '<p class="legend openflag" data-open-flag="'+key+'"><strong>'+tx(l,'Open item ','Punto abierto ')+no+'</strong> · '+tx(l,...item.title)+tx(l,'. See the Decisions page.','. Ver la página de decisiones.')+'</p>';
   }
   const drawnToRec=()=>'';
+  /* R15 (2026-12-16): the feeder side and the one pass are settled; no hold is left for the crew. */
   function guarded(d,l) {
-    return tx(l,'Keep the Subpanel side entry, final box positions and wall closing on hold. Marking and measuring can go ahead.',
-    'Siguen pendientes la entrada lateral al Subtablero, la posición final de las cajas y el cierre de muros. Se puede trazar y medir.',
-    'Боковой ввод щита столовой, окончательные точки коробок и зашивка стен на удержании. Разметку и замеры можно делать.');
+    return '';
   }
   const wallSource=()=>'';
   const sourceLine=()=>'';

@@ -18,8 +18,8 @@
       "es": "plans/kitchen-electrical/builder-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 29,
-        "es": 31
+        "en": 27,
+        "es": 29
       }
     },
     "diy": {
@@ -49,7 +49,7 @@
       ],
       "pages": {
         "en": 5,
-        "es": 6
+        "es": 5
       }
     },
     {
@@ -67,7 +67,7 @@
       ],
       "pages": {
         "en": 7,
-        "es": 8
+        "es": 7
       }
     },
     {
@@ -82,8 +82,8 @@
         "go2-runs"
       ],
       "pages": {
-        "en": 6,
-        "es": 7
+        "en": 5,
+        "es": 6
       }
     },
     {
@@ -100,7 +100,7 @@
       ],
       "pages": {
         "en": 6,
-        "es": 8
+        "es": 6
       }
     },
     {
@@ -118,8 +118,8 @@
         "go4-check"
       ],
       "pages": {
-        "en": 9,
-        "es": 9
+        "en": 8,
+        "es": 8
       }
     },
     {
@@ -137,7 +137,7 @@
       ],
       "pages": {
         "en": 7,
-        "es": 8
+        "es": 7
       }
     },
     {
@@ -152,7 +152,7 @@
       ],
       "pages": {
         "en": 4,
-        "es": 5
+        "es": 4
       }
     },
     {
@@ -167,7 +167,7 @@
       ],
       "pages": {
         "en": 4,
-        "es": 6
+        "es": 5
       }
     },
     {
@@ -183,7 +183,7 @@
       ],
       "pages": {
         "en": 5,
-        "es": 6
+        "es": 5
       }
     },
     {
@@ -340,7 +340,7 @@
   ],
   "indexPages": {
     "en": 4,
-    "es": 5
+    "es": 4
   },
   "coverPage": {
     "en": false,

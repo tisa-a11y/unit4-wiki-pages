@@ -1,5 +1,15 @@
 # Kitchen Electrical Plan — SAVE-POINT (`Rev R15`, 2026-12-16)
 
+## 2026-12-16 · `Rev R15` fix round: the cross-family review's seven blocking findings
+
+- Hold strip removed (no hold left; Part 0 says only "One or two spare conduits: not yet decided. Light positions are a draft, not fixed").
+- Kitchen Light Box: one name, 4-11/16″ × 2-1/8″ metal, six 14/2 spliced live now; retired conduit boxes A and D gone from Guided Parts 5 and 8; spare boxes and EMT per R15.
+- Interactive Part 2: circuits 1 and 3 run 24″ to 34″ in every language.
+- One pass in Part 6 and Guided Part 7 (no "nothing connected", no late landing of breakers).
+- West 1 adjustable box or tile ring in every supplies list and box table; W2-N rules on the Interactive Part 4.1 card.
+- Guided Part 3: sink centre 91 1/2″, under-sink box 78 1/2″ to 80″ (aim 79″) from the delivered cabinet or the vendor's final drawing, no disposal; ES figure matches EN.
+- Label collisions fixed (14/2 wire label, the West 2 blocking note, R4, R5 and the DRAFT callout, the Spanish plate card); "centrado" and the 1-3/8″ bore in Spanish; Spanish panel term "Subtablero"; blank overflow pages removed; plan data to R15 (revision, circuit 12 rows, JB-BATH fill, playbook, connectors, W1 box).
+
 ## 2026-12-16 · `Rev R15`: the whole unit wired and connected in one pass
 
 Source: `electrical/SPEC.md` section "Rev R15 change, 2026-12-16: the whole unit is wired and connected in one pass" (Tisa: "this is the greenlight to wire everything up"). The plan revision goes to R15 to match that governing revision.
@@ -14,10 +24,10 @@ Source: `electrical/SPEC.md` section "Rev R15 change, 2026-12-16: the whole unit
 
 | Artifact | Pages | Bytes | SHA-256 (first 16) |
 |---|---:|---:|---|
-| builder-en.pdf | 29 | 2447972 | 270ea2f55f550ea5 |
-| builder-es.pdf | 31 | 2503226 | 5ab4cd3664319d0d |
-| diy-en.pdf | 28 | 2641026 | 26528d3a79b48efc |
-| diy-es.pdf | 28 | 2764618 | 63d069325497e765 |
+| builder-en.pdf | 27 | 1993505 | 58c20603e9f97fee |
+| builder-es.pdf | 29 | 2050223 | 3bc561211c8722c3 |
+| diy-en.pdf | 28 | 2392509 | 7e4e50005cc87963 |
+| diy-es.pdf | 28 | 2432528 | 4d82befc79b2e33c |
 
 ## 2026-12-16 · `Rev R14.4`: the 16 Dec decisions drawn into the Builder, Guided and Interactive plans
 

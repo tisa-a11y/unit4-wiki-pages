@@ -65,7 +65,7 @@
       e1High:'Too far from the corner: with South 1 the two must add up to 48″ or less.',
       refLow:'Keep the fridge outlet in the north half so it can be reached.',
       stripTip:'Panel strip: no box, no screw.',
-      heightHigh:'Above the plan range: the six counter outlets share one height, 6″ to 12″ above the counter.',
+      heightHigh:'Above the plan height: East and South outlets 6″ above the counter (42″ up); West 1 and West 2 3 ½″ above (39 ½″ up).',
       notedTip:'Noted on this screen; the owner decides. Nothing on the drawing changes.'
     },
     es:{
@@ -110,12 +110,12 @@
       openChoice:'pendiente',noted:'anotado',
       checkPrefix:'',
       builder:'Plano técnico',guidedPlan:'Plan guiado',interactive:'Plan interactivo',pdf:'PDF',
-      partHold:{fridge:'Franja del subtablero en este muro: sin cajas ni tornillos de 13″ a 27 1/2″ desde la esquina SE, de 53″ para arriba.',panel:'Solo electricista — la cuadrilla salta la Parte 1 (deja rollos de 36″). Alimentador 80 A: EMT 1″ por muro sur al costado sur. Cables de abajo se quedan con conector.'},
+      partHold:{fridge:'Franja del subtablero en este muro: sin cajas ni tornillos de 13″ a 27 1/2″ desde la esquina SE, de 53″ para arriba.',panel:'Solo electricista — la cuadrilla salta la Parte 1 (deja rollos de 36″ rotulados en el hueco del subtablero en las Partes 2 a 5). Alimentador 80 A: EMT 1″ a la salida del costado sur por un barreno centrado de 1-3/8″ en el poste sur. Cables de abajo se quedan con conector.'},
       tipDefault:'Empieza en el punto sugerido; muévete solo si algo estorba.',
       e1High:'Muy lejos de la esquina: con Sur 1 los dos deben sumar 48″ o menos.',
       refLow:'Deja el contacto del refri en la mitad norte para que se alcance.',
       stripTip:'Franja del subtablero: sin cajas, sin tornillos.',
-      heightHigh:'Arriba del rango del plano: los seis contactos de cubierta van a una sola altura, de 6″ a 12″ sobre la cubierta.',
+      heightHigh:'Arriba de la altura del plano: Este y Sur a 6″ sobre la cubierta (42″ de alto); Oeste 1 y Oeste 2 a 3 ½″ sobre ella (39 ½″ de alto).',
       notedTip:'Anotado en esta pantalla; decide la propietaria. El dibujo no cambia.'
     }
   };
@@ -155,7 +155,7 @@
   /* key -> slider: [field ctl id, lower limit, upper limit, suggested start, slider span from, to, kind] */
   function sliders(){
     const c=id=>ctlOf(id)||{};
-    const r12=c('runs12'), home=S.lang==='en'?G.EAST_COUNTER_HOME:{min:r12.min,max:r12.max,start:r12.start1};
+    const r12=c('runs12'), home=G.EAST_COUNTER_HOME;
     return {
       counterH:{ctl:'counterH',min:c('counterH').min,max:c('counterH').max,start:c('counterH').start,lo:0,hi:24,kind:'over'},
       E1:{ctl:'E1',min:c('E1').min,max:c('E1').max,start:c('E1').start,lo:0,hi:54,kind:'along',wall:'east'},
@@ -163,7 +163,7 @@
       'REF-1':{ctl:'REF-1',min:c('REF-1').min,max:c('REF-1').max,start:c('REF-1').start,lo:54,hi:82,kind:'along',wall:'east'},
       'REF-1:h':{ctl:'REF-1',min:c('REF-1').hmin,max:c('REF-1').hmax,start:c('REF-1').hstart,lo:30,hi:69.75,kind:'up'},
       r1:{ctl:'runs12',...home,lo:12,hi:60,kind:'run',circuit:1},
-      r2:{ctl:'runs12',min:r12.min,max:S.lang==='en'?28:r12.max,start:r12.start2,lo:12,hi:60,kind:'run',circuit:3},
+      r2:{ctl:'runs12',min:r12.min,max:r12.max,start:r12.start2,lo:12,hi:60,kind:'run',circuit:3},
       S1:{ctl:'S1',min:c('S1').min,max:c('S1').max,start:c('S1').start,lo:0,hi:72,kind:'along',wall:'south'},
       S2:{ctl:'S2',min:c('S2').min,max:c('S2').max,start:c('S2').start,lo:0,hi:72,kind:'along',wall:'south'},
       'DW-GD':{ctl:'DW-GD',min:c('DW-GD').min,max:c('DW-GD').max,start:c('DW-GD').start,lo:75,hi:108,kind:'along',wall:'south'},
@@ -1033,7 +1033,7 @@
     let s=head(4,partIntro('g-go4-plan'));
     s+=figure(F,westArt(F),westHandles(F),wallTitle('west'),'west')+sitePhotoCard('rangeWall')+chips(p.circuits)+subnav(p)+boxSheet();
     if(sub==='4.1'){
-      s+='<div data-crew-slot="actions">'+fieldCard('West 1 and West 2 positions',['W1','W2'])+fieldCard('Counter outlet heights',['counterH'])+'</div>'+counterCheck('range')+ownerCard('Outlet on the step wall');
+      s+='<div data-crew-slot="actions">'+fieldCard('West 1 and West 2 positions',['W1','W2'],'<p class="ke-note">'+esc(S.lang==='es'?'Oeste 2: en bloque 2× nuevo, nunca en el poste de la esquina. Poste de esquina a más de 4 1/2″ de los postes sin forrar del muro oeste: detente y pregunta antes de cortar.':'West 2: on new 2× blocking, never on the corner post. Corner post more than 4 1/2″ from the bare west studs: stop and ask before cutting.')+'</p>')+fieldCard('Counter outlet heights',['counterH'])+'</div>'+counterCheck('range')+ownerCard('Outlet on the step wall');
     }else if(sub==='4.2'){
       s+='<div data-crew-slot="actions">'+fieldCard('Cable B cut-over, West 1 to West 2',['cutB'])+'</div>';
       const b=blk('g-go4-boxes',1);
@@ -1057,7 +1057,7 @@
     s+=T(89,239,es?'Subtablero':'Subpanel','ke-t ke-boxlab');
     s+=T(89,257,es?'Pastilla 8 (15 A)':'Breaker 8 (15 A)','ke-t ke-small');
     s+=R(24,22,250,54,'#fdf5e2','#1d2326',' rx="4" stroke-width="1.8" stroke-dasharray="5 3"');
-    s+=T(149,44,es?'Caja metálica en ático (por definir)':'Metal attic light box (size TBD)','ke-t ke-small');
+    s+=T(149,44,es?'Caja de luces de la cocina (metálica 4-11/16″)':'Kitchen Light Box (4-11/16″ metal)','ke-t ke-small');
     s+=T(149,63,es?'Deriva cocina + resto del depto.':'Branches kitchen + apartment','ke-t ke-small');
     s+=Ln(89,216,89,76,PAPER.run,' stroke-width="3"');
     s+='<circle cx="89" cy="160" r="11" fill="#ffffff" stroke="'+PAPER.run+'" stroke-width="1.8"/>'+T(89,165,'1','ke-t ke-num');
@@ -1156,14 +1156,14 @@
   function editions(){
     const l=L(),lg=S.lang==='es'?'es':'en',n=S.step;
     const partLbl=S.lang==='es'?'PDF Parte '+n:'Part '+n+' PDF';
-    const fullLbl=S.lang==='es'?'PDF completo (24 h.)':'Full PDF (24 pp)';
+    const fullLbl=S.lang==='es'?'PDF completo (28 h.)':'Full PDF (28 pp)';
     return '<nav class="ke-editions" aria-label="'+esc(l.interactive)+'"><a href="packets/g-'+n+'-'+lg+'.pdf">'+esc(partLbl)+'</a><a href="diy-'+lg+'.pdf">'+esc(fullLbl)+'</a><a href="diy-'+lg+'.html">'+esc(l.guidedPlan)+'</a><a href="builder-'+lg+'.html">'+esc(l.builder)+'</a><span aria-current="page">'+esc(l.interactive)+'</span></nav>';
   }
 
   /* ---------- Render and live refresh ---------- */
   /* Crew-facing change box, 16 Dec 2026 (electrical/SPEC.md Rev R15). */
   function changeBox(){
-    const t=S.lang==='es'?['CAMBIO 16 dic 2026: una sola pasada','Cambio del 16 dic 2026: toda la unidad se cablea y se conecta en una sola pasada.','No hay espera de Etapa 2.','El alimentador entra por el costado sur del Subtablero del comedor.','Los tubos A y D no se instalan.']:['CHANGED 16 Dec 2026: one pass','Changed 16 Dec 2026: the whole unit is wired and connected in one pass.','There is no Stage 2 hold.','The feeder enters the south side of the Dining Subpanel.','Conduit A and Conduit D are not installed.'];
+    const t=S.lang==='es'?['CAMBIO 16 dic 2026: una sola pasada','Toda la unidad se cablea y se conecta en una sola pasada.','No hay espera de Etapa 2.','El alimentador entra por el costado sur del Subtablero.','Los tubos A y D no se instalan.']:['CHANGED 16 Dec 2026: one pass','The whole unit is wired and connected in one pass.','There is no Stage 2 hold.','The feeder enters the south side of the Dining Subpanel.','Conduit A and Conduit D are not installed.'];
     return '<div role="alert" class="ke-change" style="border:4px solid #b00020;background:#fff0f0;color:#000;padding:10px 14px;margin:0 0 12px;font:600 15px/1.4 system-ui,sans-serif"><div style="font-size:18px;color:#b00020">'+esc(t[0])+'</div><ul style="margin:.3em 0 0 1.1em;padding:0">'+t.slice(1).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
   }
   function render(host,ctx){

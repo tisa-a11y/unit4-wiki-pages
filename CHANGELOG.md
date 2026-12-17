@@ -5,6 +5,11 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-16 — Kitchen electrical R15 fix round (cross-family review)
+- **What:** the seven blocking findings of the gemini-4-carbon-high review of PR #69 fixed in every edition and the plan data (hold strip, Kitchen Light Box, circuit 1 and 3 runs in Spanish, one-pass wording in Parts 6 and 7, West 1 box and W2-N rules, Guided Part 3 sink and under-sink, label collisions and Spanish wording), plus the cheap non-blocking items.
+- **Why:** root checked each finding against electrical/SPEC.md Rev R15; all seven were real.
+- **Branch:** `fix/kitchen-elec-absorb-dec16-decisions` (PR #69, not merged).
+
 ## 2026-12-16 — Kitchen electrical R15: whole unit wired and connected in one pass
 - **What:** Builder, Guided and Interactive kitchen electrical plans (EN and ES), plan data and packets: Stage 2 hold, Conduit A and Conduit D removed; feeder into the Dining Subpanel south-side knockout (centred 1-3/8″ south-stud bore); spare Conduit B and optional C ("one or two spare conduits: not yet decided"); 11 to 14 as four cables through two top-plate holes, two per hole; Kitchen Light Box splices the four room-light feeds now; crew-facing change box at the top of every edition; revision R15.
 - **Why:** `electrical/SPEC.md` Rev R15 (Tisa, 2026-12-16: "this is the greenlight to wire everything up"); the crew is wiring now and the plan still showed two stages.
