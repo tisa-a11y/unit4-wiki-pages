@@ -6,12 +6,14 @@
 
 ## 1. Files & Hashes
 
+- **2026-12-16 notice update (`unit4-ehd`):** Added a 1-page Rev R15 read-first notice sheet (`#R15-NOTICE`, EN in `builder-en.html`, ES in `builder-es.html`) at the front of the Rev R14 Builder Plan and rebuilt `builder-en.pdf` / `builder-es.pdf` (`16 -> 17` pages; sheets `E-01..E-06A` unchanged) so crews see the owner's one-pass wiring decision (electrical spec Rev R15) while the Rev R15 redraw is in progress. Also added a top notice banner to `index.html`.
+
 | Artifact | Path | Pages | SHA-256 |
 |---|---|---|---|
-| Builder Plan HTML (EN) | `plans/whole-unit-electrical/builder-en.html` | 16 (`E-01..E-06A`) | `ab4c5c76d3633ff177dd1c506a3f534a1761e3c7a63ddd4719b5a7913175f597` |
-| Builder Plan HTML (ES) | `plans/whole-unit-electrical/builder-es.html` | 16 (`E-01..E-06A`) | `50e8999cff24875d7efd1d82d51ff4ed68aa56635d22f515e6c66e8ad4bae1a6` |
-| Builder Plan PDF (EN) | `plans/whole-unit-electrical/builder-en.pdf` | 16 | `485f0a98946b82a5323e65b1d33e39d69bbe367fde1cb079b14d04af9e94bb51` |
-| Builder Plan PDF (ES) | `plans/whole-unit-electrical/builder-es.pdf` | 16 | `e0bc11cfca05d5ea00e31c6244b561f483ce41d5624d44088e85420e488a74dd` |
+| Builder Plan HTML (EN) | `plans/whole-unit-electrical/builder-en.html` | 17 (`R15-NOTICE`, `E-01..E-06A`) | `9337e651b126d25a76b27dee33ac895cfca47a956f3a1da0a893a10929bd1660` |
+| Builder Plan HTML (ES) | `plans/whole-unit-electrical/builder-es.html` | 17 (`R15-NOTICE`, `E-01..E-06A`) | `f9497ea55a2d096fbf60301be986323ad01e77a38cc1186257d413f244e39754` |
+| Builder Plan PDF (EN) | `plans/whole-unit-electrical/builder-en.pdf` | 17 | `753dd2a36255c06a26debc1f852e76a994756afbd7b6b87d3f74556297addb3d` |
+| Builder Plan PDF (ES) | `plans/whole-unit-electrical/builder-es.pdf` | 17 | `2730aec4ac868eba23b805e317c6c86bcb15292e8623000d12d57eded3e3edb8` |
 | Interactive Plan App | `plans/whole-unit-electrical/whole-unit-elec-guide.js` | 5 steps | `a0ac9e6170806fdffeb59c58c18b15b6dce5408776241a21b1ad81b7a070ced9` |
 | Attic Detail App | `plans/whole-unit-electrical/master-details.js` | — | `9ded35b74f334eb94b13e3c0794ac559e7f17adcf8ca88831f651ce309bb6425` |
 

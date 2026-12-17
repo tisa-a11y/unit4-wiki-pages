@@ -1,4 +1,45 @@
-# Kitchen Electrical Plan — SAVE-POINT (`Rev R14.3`, 2026-12-14)
+# Kitchen Electrical Plan — SAVE-POINT (`Rev R15`, 2026-12-16)
+
+## 2026-12-16 · `Rev R15` fix round: the cross-family review's seven blocking findings
+
+- Hold strip removed (no hold left; Part 0 says only "One or two spare conduits: not yet decided. Light positions are a draft, not fixed").
+- Kitchen Light Box: one name, 4-11/16″ × 2-1/8″ metal, six 14/2 spliced live now; retired conduit boxes A and D gone from Guided Parts 5 and 8; spare boxes and EMT per R15.
+- Interactive Part 2: circuits 1 and 3 run 24″ to 34″ in every language.
+- One pass in Part 6 and Guided Part 7 (no "nothing connected", no late landing of breakers).
+- West 1 adjustable box or tile ring in every supplies list and box table; W2-N rules on the Interactive Part 4.1 card.
+- Guided Part 3: sink centre 91 1/2″, under-sink box 78 1/2″ to 80″ (aim 79″) from the delivered cabinet or the vendor's final drawing, no disposal; ES figure matches EN.
+- Label collisions fixed (14/2 wire label, the West 2 blocking note, R4, R5 and the DRAFT callout, the Spanish plate card); "centrado" and the 1-3/8″ bore in Spanish; Spanish panel term "Subtablero"; blank overflow pages removed; plan data to R15 (revision, circuit 12 rows, JB-BATH fill, playbook, connectors, W1 box).
+
+## 2026-12-16 · `Rev R15`: the whole unit wired and connected in one pass
+
+Source: `electrical/SPEC.md` section "Rev R15 change, 2026-12-16: the whole unit is wired and connected in one pass" (Tisa: "this is the greenlight to wire everything up"). The plan revision goes to R15 to match that governing revision.
+
+- **One pass:** the two-stage story is gone from Part 0, the Part 1 sheets (Builder go1-*, Guided g-go1-*), the breaker directory and schedule, the DECIDED row (now "One pass"), the WALL_CHECKS Subpanel and Attic rows, the FIELD rows, the parts list and the plan data notes. Circuits 1 to 8 and 11 to 14 and the room-light feeds are pulled, landed and connected now.
+- **Dining Subpanel:** 80 A feeder into the south-side knockout through a centred 1-3/8″ bore in the south stud; Conduits A and D and their boxes are not installed; spare Conduit B (top centre) and optional Conduit C, each to its own covered 6 × 6 × 4″ box; "One or two spare conduits: not yet decided" printed; 11 to 14 leave the top north half as four cables through two top-plate holes, two per hole. Front, back and attic drawings redrawn.
+- **Attic boxes:** the Kitchen Light Box (4-11/16″ × 2-1/8″) splices the four room-light feeds now; 11 to 14 splice in JB-COMMON, JB-BATH and JB-LAUNDRY now.
+- **Change box** (STOP style, EN and ES) at the top of the Builder and Guided plans and in the Interactive plan. The two STOP boxes stay; their feeder line now names the south-stud bore.
+- **Not changed (conflict for root):** circuits 1 and 3 still leave the lower NORTH side, per Tisa's 2026-12-14 words in CURRENT-DECISIONS; the R15 knockout table says the north side is closed and lists 1, 2A, 3, 4, 5 at the bottom.
+- Gate 12 visual baselines for kitchen-electrical updated after looking at the captures (the change box moves the page down).
+- Checks: fast_preflight ok; interactive 14/14; airlock 16/16; figure check: no new findings against main; packets: 74 existing problems plus 32 from the new change-box front page (the same kind as the existing STOP-box pages).
+
+| Artifact | Pages | Bytes | SHA-256 (first 16) |
+|---|---:|---:|---|
+| builder-en.pdf | 27 | 1993505 | 58c20603e9f97fee |
+| builder-es.pdf | 29 | 2050223 | 3bc561211c8722c3 |
+| diy-en.pdf | 28 | 2392509 | 7e4e50005cc87963 |
+| diy-es.pdf | 28 | 2432528 | 4d82befc79b2e33c |
+
+## 2026-12-16 · `Rev R14.4`: the 16 Dec decisions drawn into the Builder, Guided and Interactive plans
+
+- **Order of work for the lights (corrects the entry below):** before the north wall closes, only the entry dimmer box and its three cables go in (cable 2 and the two dimmer legs, coiled in the attic), plus cable 1 to the attic light box. No ceiling hole, no pendant box and no bracing before the ceiling drywall and the cabinets. The line below that says "P1's braced box … before close-in" is superseded.
+- **Lights are a DRAFT:** R1–R5 and P1 are drawn at their draft spots with their ranges; every Part 5 sheet carries the DRAFT heading and the "Draft · Owner review" stamp in every language. P1's fixture and hang height are printed as open.
+- **Counter outlets:** E1, E2, S1, S2 at 42″; W1 and W2 at 39-1/2″, under the stone ledge (plan data, FIELD rows, every drawing).
+- **West 2 on the north wall (W2-N):** centre 5-3/4″ east of the bare west wall studs (5-1/2″ to 6-1/2″, never more; about 4-1/8″ to 5-1/8″ from the finished stone face), on new 2× blocking, never on the corner post; reach check 23-1/2″ or less (code maximum 24″). A new Builder sheet `go4-north` and a new Guided sheet `g-go4-north` draw it; packets K-4 and G-4 carry them.
+- **Sink run (cabinet changes 2026-12-15/16):** corner base 0–36″, 15″ base 36–51″, dishwasher 51–75″, 33″ sink base 75–108″. The sink centre 91-1/2″ is derived and follows the cabinet order; it is printed that way. The under-sink 2-gang box sits at 78 1/2″ to 80″ (aim 79″), set with the plumber. No disposal: circuit 5 and the right outlet stay for a tenant.
+- **STOP boxes:** kept. Their "drawings still show …" lines now say the drawings show the change; the West 2 bullet carries the corrected bare-stud window.
+- **Spanish:** generated editions through `guided-words-es.js`; `builder-es.html` rebuilt sheet by sheet from the English Builder with a translation memory taken from the R14.3 pair, plus new Spanish for every new line.
+- **Not changed here:** the two-stage hold and feeder text (Part 0, Part 1, the "Two stages" decision row); the wiki room pages outside this plan.
+
 
 ## 2026-12-16 · STOP page 2: kitchen ceiling lights (5 recessed + sink pendant)
 
@@ -41,7 +82,7 @@
   - plan data `kitchen_devices` `aff_in` and W2 position, and the stale west bore band of 50;
   - every drawing and table that shows 44″ or W2 on the west wall;
   - the Interactive page has no STOP box, the same as 14 Dec.
-  - The Dining Subpanel single-pass greenlight of 16 Dec (R15: Stage 2 and Conduit A retired) is NOT folded in.
+  - The Dining Subpanel single-pass greenlight of 16 Dec is folded in by `Rev R15` (entry above).
 - Records: `electrical/SPEC.md`, `continuity/CURRENT-DECISIONS.md`, and the change note `to-triage/2026-12-16_1425_agent_CHANGE-NOTE_Kitchen-Counter-Outlets-Lowered-STOP-Box.md`.
 
 | Artifact | Pages | Bytes | SHA-256 (first 16) |
