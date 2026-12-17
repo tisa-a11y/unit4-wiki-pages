@@ -27,9 +27,9 @@ Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
 
 | File | SHA-256 |
 |---|---|
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `b3a2e914fc38c32f47991da2726d90f47f6183093074058605622d4ff4b9d0f7` |
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `e789419e41f87da7b85bdb85347ebb324985966f0d7402abfa0cc04cc7ca41bb` |
-| `src/build_kitchen_whole_unit_wainscot_plan.py` | `2d018fdac2367d165990c573d8e63bb6b2fab17ab2776ead14c731eecd3cdb43` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `e7b8814d8285e4c21c6629afaf5ed9152ddf7690a592f86816e0e41c3189d38f` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `07a3fcd73ca57920b7137e95f4b1c316a5c0e68d317a864b2e19730e1c51df68` |
+| `src/build_kitchen_whole_unit_wainscot_plan.py` | `1fab6baaa267018525baaef434124046fb6f27f885764ad7a2597c4b73180e7f` |
 
 As-authored (to-triage) hashes, kept for provenance: PDF `decdafa37b15…`, HTML `07639b405e52…`, source tar `a80979581100…`. The first commit on the branch holds those bytes unchanged.
 
@@ -221,3 +221,24 @@ The generator writes the HTML and the plain-Chrome PDF into this folder and runs
   - a KW-05 label nudge.
 - Checks: generator audit 0; `check_print_sheets.py` 0; `fast_preflight.py` ok; all 12 pages rasterized and looked at.
 - Round 6 confirms the fixes on `edc3c4e`.
+
+## Review (16 Dec 2026, round 6): Blocking None on all three roles
+
+- Candidate `edc3c4e`. 0 candidate bytes changed during the review.
+- Results:
+  - Build: Blocking: None, PASS (chat `9cef3ea717076b24`).
+  - Reader: Blocking: None, PASS (chat `8ed57d8b8ad744bd`).
+  - Records: Blocking: None, PASS (chat `0cb24512cbb85fdf`).
+- Records noted (non-blocking) that KW-09 and KW-10 still called the old South-wall recess "sealed". Tisa's 18:51 PT ruling `[RUL-20261216-12]` seals only the top rain gap; the side vents stay open.
+  - Because a crew could read "sealed" as sealing the vents shut, this was fixed at `d4aae04`.
+  - KW-10 Step 1 also names the South shelf blocking (kitchen/SPEC §7).
+  - The KW-11 base note moves out of the * footnote.
+- Records round 7 confirms `d4aae04`.
+- Kept for the next revision (round 6 non-blocking):
+  - the Step-corner base return;
+  - countersunk cleat screws;
+  - priming after cutting;
+  - rail and cap return length;
+  - the KW-04 base graphic;
+  - label nudges on KW-05 and KW-06;
+  - the KD-3 station wording.
