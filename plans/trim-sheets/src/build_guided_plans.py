@@ -27,6 +27,180 @@ sys.path.insert(0, str(SRC_DIR))
 
 from trimdraw import Svg, band_path, inch, spread  # noqa: E402
 
+import re
+
+_GUIDED_ES: dict[str, str] = {
+    # Room names
+    "Living Room": "Sala",
+    "Dining Room": "Comedor",
+    "Bedroom": "Recámara",
+    "Hallway": "Pasillo",
+    "Living": "Sala",
+    "Dining": "Comedor",
+    # Mini-locator & SVG fixed labels
+    "Room map (North up)": "Mapa (Norte arriba)",
+    "South wall": "Muro sur",
+    "North wall": "Muro norte",
+    "West wall": "Muro oeste",
+    "East wall": "Muro este",
+    "East bay": "Mirador este",
+    "East entry": "Entrada este",
+    "West pocket-door wall": "Muro oeste puertas corredizas",
+    "East pocket-door wall": "Muro este puertas corredizas",
+    "South fireplace wall": "Muro sur de chimenea",
+    "South buffet wall": "Muro sur de aparador fijo",
+    "West Subpanel wall": "Muro oeste de Subtablero",
+    "North headboard wall": "Muro norte de cabecera",
+    "East entry wall": "Muro este de entrada",
+    "North doorway wall": "Muro norte de puertas",
+    "South gallery wall": "Muro sur de galería",
+    "East bay-window wall (paint only)": "Mirador este (solo pintura)",
+    "West entry and closet wall (plain)": "Muro oeste de entrada y clóset (liso)",
+    "Closet": "Nicho",
+    "niche": "clóset",
+    "(plain)": "(liso)",
+    "Hallway opening": "Vano a pasillo",
+    "Pocket doors": "Puertas corredizas",
+    "Bath door": "Puerta baño",
+    "Bath": "Baño",
+    "Laundry": "Lavado",
+    "Dining door": "Puerta comedor",
+    "Hallway door": "Puerta pasillo",
+    "Hall door": "Puerta pasillo",
+    "Entry door": "Puerta entrada",
+    "Door": "Puerta",
+    "Window pair": "Par de ventanas",
+    "Paint only — no added wall frames": "Solo pintura — sin marcos nuevos",
+    "White color-drench across bay trim": "Pintura blanca integral en mirador",
+    "Dark color-drench across bay trim": "Pintura oscura integral en mirador",
+    "Open closet niche": "Nicho de clóset abierto",
+    "Plain wall (no frames)": "Muro liso (sin marcos)",
+    "Closet ceiling HOLD (attic)": "PAUSA plafón clóset (ático)",
+    "OPEN behind bed": "ABIERTO tras cama",
+    "Pins-only riser": "Ducto: solo pines",
+    "Subpanel": "Subtablero",
+    "Wire box HOLD": "PAUSA caja cables",
+    # Nav short labels
+    "1·South": "1·Sur",
+    "2·North": "2·Norte",
+    "3·West": "3·Oeste",
+    "4·East Bay": "4·Mirador",
+    "2·East": "2·Este",
+    "3·North": "3·Norte",
+    "4·West HOLD": "4·Oeste PAUSA",
+    "1·North": "1·Norte",
+    "2·South": "2·Sur",
+    "3·East Bay": "3·Mirador",
+    "4·West Plain": "4·Oeste Liso",
+    "1·East Entry": "1·Entrada",
+    "2·North Doors": "2·Puertas N",
+    "3·South Gallery": "3·Galería S",
+    # Orientations
+    "Facing South · Left: East, Right: West": "Mirando al Sur · Izq.: Este, Der.: Oeste",
+    "Facing North · Left: West, Right: East": "Mirando al Norte · Izq.: Oeste, Der.: Este",
+    "Facing West · Left: South, Right: North": "Mirando al Oeste · Izq.: Sur, Der.: Norte",
+    "Facing East · Left: North, Right: South": "Mirando al Este · Izq.: Norte, Der.: Sur",
+    # Wall titles
+    'Wall 1 of 4 · South Fireplace Wall — 170" taped': 'Muro 1 de 4 · Muro Sur de Chimenea — 170" medido',
+    'Wall 2 of 4 · North Wall — ~124" clear (tape first)': 'Muro 2 de 4 · Muro Norte — ~124" libres (medir con cinta)',
+    'Wall 3 of 4 · West Pocket-Door Wall — ~140" (tape piers)': 'Muro 3 de 4 · Muro Oeste Corredizas — ~140" (medir tramos)',
+    'Wall 4 of 4 · East Bay-Window Wall — Paint Only': 'Muro 4 de 4 · Mirador Este — Solo Pintura',
+    'Wall 1 of 4 · South Built-In Buffet Wall — 145-11/16" taped': 'Muro 1 de 4 · Muro Sur Aparador Fijo — 145-11/16" medido',
+    'Wall 2 of 4 · East Pocket-Door Wall — ~155-3/4" (tape piers)': 'Muro 2 de 4 · Muro Este Corredizas — ~155-3/4" (medir tramos)',
+    'Wall 3 of 4 · North Wall — ~97" clear (2 vs 3 bays open)': 'Muro 3 de 4 · Muro Norte — ~97" libres (2 vs 3 tramos abierto)',
+    'Wall 4 of 4 · West Window & Dining Subpanel Wall — HOLD': 'Muro 4 de 4 · Muro Oeste Ventana y Subtablero — PAUSA',
+    'Wall 1 of 4 · North Headboard Wall — ~122-1/8" + closet niche': 'Muro 1 de 4 · Muro Norte Cabecera — ~122-1/8" + nicho clóset',
+    'Wall 2 of 4 · South Wall (Opposite Bed) — ~120-5/8" (tape first)': 'Muro 2 de 4 · Muro Sur (Frente a Cama) — ~120-5/8" (medir antes)',
+    'Wall 3 of 4 · East Bay-Window Wall — Paint Only': 'Muro 3 de 4 · Mirador Este — Solo Pintura',
+    'Wall 4 of 4 · West Entry & Closet Wall — Plain Wall': 'Muro 4 de 4 · Muro Oeste Entrada y Clóset — Muro Liso',
+    'Wall 1 of 3 · East Entry Wall — ~40-9/16"': 'Muro 1 de 3 · Muro Este de Entrada — ~40-9/16"',
+    'Wall 2 of 3 · North Doorway Wall — ~145-1/2" (Bath & Laundry)': 'Muro 2 de 3 · Muro Norte de Puertas — ~145-1/2" (Baño y Lavado)',
+    'Wall 3 of 3 · South Gallery Wall — ~106-5/16" + Dining Door': 'Muro 3 de 3 · Muro Sur de Galería — ~106-5/16" + Puerta Comedor',
+    # Fact keys
+    "Heights": "Alturas",
+    "This wall": "Este muro",
+    "Profile": "Perfil",
+    "Scope": "Alcance",
+    "Finish": "Acabado",
+    "Room total": "Total cuarto",
+    "Hold": "Pausa",
+    "Subpanel": "Subtablero",
+    "Shade": "Tono",
+    # Common profile facts
+    'Shared store choice: 1-1/4"×3/8" (105671), 1-3/4"×9/16" primed (158485), or 1-3/4"×3/4" (123318) · 30 sticks (8 ft) this room.': 'Elección compartida en tienda: 1-1/4"×3/8" (105671), 1-3/4"×9/16" imprimada (158485) o 1-3/4"×3/4" (123318) · 30 tiras (8 pies) en Sala.',
+    'Shared store choice: 105671, 158485, or 123318 · 34 sticks (2-bay North) or 36 sticks (3-bay North).': 'Elección compartida en tienda: 105671, 158485 o 123318 · 34 tiras (Norte 2 tramos) o 36 tiras (Norte 3 tramos).',
+    'Shared store choice: 105671, 158485, or 123318 · 22 sticks (with Lower 2) or 20 sticks (without) + 36" chair rail.': 'Elección compartida en tienda: 105671, 158485 o 123318 · 22 tiras (con Inferior 2) o 20 tiras (sin él) + guardasilla a 36".',
+    'Shared store choice: 105671, 158485, or 123318 · 8 frame sticks (8 ft) + 2-1/2" gallery chair rail (3×12 ft).': 'Elección compartida en tienda: 105671, 158485 o 123318 · 8 tiras de marco (8 pies) + riel de galería 2-1/2" (3×12 pies).',
+    # Fact values — Living Room
+    '9-1/2" base · 13-1/2" to 37" lower · 41" to 99-1/2" upper · 103-1/2" rail (all gaps 4", no chair rail).': 'Zoclo 9-1/2" · inf. 13-1/2" a 37" · sup. 41" a 99-1/2" · riel 103-1/2" (claros de 4", sin guardasilla).',
+    'Plumb inner stiles 4" off 65" shelf ends · 8" shelf gap open · 2 horizontal outlets in 4" gap.': 'Verticales a plomo a 4" de repisa de 65" · claro de 8" sobre repisa abierto · 2 contactos horizontales en franja de 4".',
+    '9-1/2" base · 13-1/2" to 37" lower · 41" to 99-1/2" upper · 103-1/2" upper rail.': 'Zoclo 9-1/2" · inf. 13-1/2" a 37" · sup. 41" a 99-1/2" · riel superior 103-1/2".',
+    '0" at hallway casing · 1:2:1 wide centre vs 3 equal bays open · hold 4" off switch · 1 outlet.': '0" en contramarco a pasillo · centro ancho 1:2:1 vs 3 tramos iguales abierto · dejar 4" al apagador · 1 contacto.',
+    'Hold 4" plumb off flared top head-casing ears · hatched pocket cavities: 23-ga angled pins only.': 'Dejar 4" a plomo de las puntas del cabezal · zonas achuradas de corredizas: solo pines cal. 23 en ángulo.',
+    'No picture-frame moulding on the angled 3-window bay wall.': 'Sin marcos de moldura en el mirador angulado de 3 ventanas.',
+    'Retained 9-1/2" baseboard, window casings, and 103-1/2" picture rail get white color-drench paint.': 'Zoclo original de 9-1/2", contramarcos y riel de 103-1/2" llevan pintura blanca monocromática integral.',
+    '3 horizontal outlets across room · 30 sticks (8 ft) across the 3 framed walls.': '3 contactos horizontales en el cuarto · 30 tiras (8 pies) en los 3 muros con marcos.',
+    # Fact values — Dining Room
+    '9-1/2" base · 13-1/2" to 37" lower · 41" to 100" upper · 104" upper rail (all gaps 4", no chair rail).': 'Zoclo 9-1/2" · inf. 13-1/2" a 37" · sup. 41" a 100" · riel 104" (claros de 4", sin guardasilla).',
+    'Re-tape side gaps to 76-1/4" mantel & 72" base · 4" plumb off mantel · 8" top gap open · 2 outlets.': 'Rectificar claros a cubierta de 76-1/4" y base de 72" · 4" a plomo de cubierta · claro sup. 8" abierto · 2 contactos.',
+    '9-1/2" base · 13-1/2" to 37" lower · 41" to 100" upper · 104" upper rail.': 'Zoclo 9-1/2" · inf. 13-1/2" a 37" · sup. 41" a 100" · riel superior 104".',
+    'Unequal North & South piers · 4" plumb off flared top ears · pockets: 23-ga angled pins only.': 'Tramos Norte y Sur desiguales · 4" a plomo de puntas del cabezal · corredizas: solo pines cal. 23 en ángulo.',
+    '0" at hallway-door casing · hold 4" off switch · 2 equal bays vs 3 equal bays open · 1 outlet.': '0" en contramarco a pasillo · dejar 4" al apagador · 2 tramos iguales vs 3 tramos iguales abierto · 1 contacto.',
+    'HOLD wall frames until former kitchen doorway is framed & plastered flush and base/rail infill.': 'PAUSAR marcos hasta cerrar y enyesar a paño antiguo vano a cocina e instalar relleno de zoclo y riel.',
+    'Keep Upper 1 clear around Dining Subpanel door · 23-ga angled pins only over riser · no outlets here.': 'Dejar Superior 1 libre alrededor del Subtablero · solo pines cal. 23 en ángulo sobre ducto · 0 contactos aquí.',
+    # Fact values — Bedroom
+    '9-1/2" base · 13-1/2" to 31" lower · 36" middle chair rail · 41" to 100" upper (55" over bed) · 104" rail.': 'Zoclo 9-1/2" · inf. 13-1/2" a 31" · guardasilla 36" · sup. 41" a 100" (55" sobre cama) · riel 104".',
+    '0" plumb string at closet niche (mitred self-return) · Lower 2 behind bed open · 2 bedside outlets.': '0" a plomo en nicho de clóset (retorno a 45°) · Inferior 2 tras cama abierto · 2 contactos junto a cama.',
+    '9-1/2" base · 13-1/2" to 31" lower · 36" middle chair rail · 41" to 100" upper · 104" upper rail.': 'Zoclo 9-1/2" · inf. 13-1/2" a 31" · guardasilla 36" · sup. 41" a 100" · riel superior 104".',
+    'Corner-to-corner 36" chair rail · 3 symmetrical bays · scan shared Living wall · reuse base outlet.': 'Guardasilla a 36" de esquina a esquina · 3 tramos simétricos · escanear muro compartido · reusar contacto en zoclo.',
+    'No picture frames and no 36" middle chair rail on the angled 3-window bay wall.': 'Sin marcos de moldura ni guardasilla de 36" en el mirador angulado de 3 ventanas.',
+    'Retained 9-1/2" baseboard, bay casings, and 104" picture rail get dark color-drench paint.': 'Zoclo original de 9-1/2", contramarcos y riel de 104" llevan pintura oscura monocromática integral.',
+    'Confirm dark color-drench shade and sheen on room-light sample boards before topcoat.': 'Confirmar tono oscuro y brillo con muestras en luz real del cuarto antes de aplicar acabado final.',
+    'Entry door wall and walk-in closet niche stay plain dark color-drench (no frames, no chair rail).': 'Muro de entrada y nicho de clóset quedan lisos en pintura oscura integral (sin marcos ni guardasilla).',
+    'Leave closet ceiling open until attic-hatch framing & fireblocking are signed off.': 'Dejar plafón del clóset abierto hasta aprobar marco de escotilla de ático y cortafuegos.',
+    '3 horizontal outlets total · match chair-rail projection (at least 3/4" if 3/4" frame profile chosen).': '3 contactos horizontales en total · igualar saliente de guardasilla (mínimo 3/4" si se elige marco de 3/4").',
+    # Fact values — Hallway
+    '9-1/2" base · 13-1/2" to 34-1/2" lower panel (21" tall) · 38-1/2" to 41" gallery rail · 104" upper rail.': 'Zoclo 9-1/2" · marco inf. 13-1/2" a 34-1/2" (21" alto) · riel de galería 38-1/2" a 41" · riel sup. 104".',
+    'Scribe rail at left corner · 45-deg outside wrap on right · 1 vs 2 outlines open · check entry door swing.': 'Ajustar riel en esquina izq. · vuelta ext. a 45° a la der. · 1 vs 2 contornos abierto · revisar giro de puerta.',
+    '9-1/2" base · 13-1/2" to 34-1/2" middle panel · 38-1/2" to 41" gallery rail · upper wall open for art.': 'Zoclo 9-1/2" · marco central 13-1/2" a 34-1/2" · riel de galería 38-1/2" a 41" · parte alta libre para cuadros.',
+    'Stop rail 1/4" off door casings with mitred self-returns · 1 middle panel only; end stretches rail only.': 'Detener riel a 1/4" de contramarcos con retornos a 45° · solo 1 marco central; extremos solo con riel.',
+    '9-1/2" base · 13-1/2" to 34-1/2" lower panels (21" tall) · 38-1/2" to 41" gallery rail · 104" upper rail.': 'Zoclo 9-1/2" · marcos inf. 13-1/2" a 34-1/2" (21" alto) · riel de galería 38-1/2" a 41" · riel sup. 104".',
+    '3 equal lower panels · 1 horizontal outlet · electrician HOLD on open wire box · west pier plain.': '3 marcos inferiores iguales · 1 contacto horizontal · PAUSA eléctrica en caja abierta · tramo oeste liso.',
+}
+
+_GUIDED_ES_RE: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"^0 to (\d+) ft scale$"), r"Escala 0 a \1 pies"),
+    (re.compile(r"^(.+) wide$"), r"\1 ancho"),
+    (re.compile(r"^Mantel (.+)$"), r"Repisa \1"),
+    (re.compile(r"^Buffet (.+)$"), r"Aparador \1"),
+    (re.compile(r"^top (.+) \(base (.+)\)$"), r"alto \1 (base \2)"),
+    (re.compile(r"^top (.+)$"), r"alto \1"),
+    (re.compile(r"^Bed headboard \(up to (.+)\)$"), r"Cabecera cama (hasta \1)"),
+    (re.compile(r"^verify ~(.+)$"), r"verificar ~\1"),
+    (re.compile(r"^bay span ~(.+)$"), r"mirador ~\1"),
+    (re.compile(r"^room span ~(.+)$"), r"cuarto ~\1"),
+]
+
+
+def _g_tr(s: str, lang: str) -> str:
+    if lang != "es" or not s:
+        return s
+    if s in _GUIDED_ES:
+        return _GUIDED_ES[s]
+    for pat, repl in _GUIDED_ES_RE:
+        if pat.match(s):
+            return pat.sub(repl, s)
+    return s
+
+
+class _GuidedSvg(Svg):
+    def __init__(self, w: float, h: float, fid: str, title: str, lang: str = "en") -> None:
+        super().__init__(w, h, fid, title)
+        self._lang = lang
+
+    def text(self, x: float, y: float, txt: object, **kw) -> None:  # type: ignore[override]
+        super().text(x, y, _g_tr(str(txt), self._lang), **kw)
+
 TRIM_ROOT = SRC_DIR.parent
 DATA_DIR = SRC_DIR / "data"
 
@@ -110,8 +284,9 @@ def draw_true_scale_wall(
     fid: str,
     *,
     height_ticks: list[float] | None = None,
+    lang: str = "en",
 ) -> str:
-    """Render one wall at exact 1:1 scale S=4.00 inside fixed viewBox (780 x 548)."""
+    """Render one wall at exact 1:1 scale S=4.00 inside fixed viewBox (780 x 554)."""
     L = float(wall["length"])
     ceil = float(wall.get("ceiling", datums["ceiling"]))
     cl_w = float(wall.get("ctx_left", {}).get("w", 0.0))
@@ -131,7 +306,9 @@ def draw_true_scale_wall(
     X = lambda x_in: ox + (cl_w + x_in) * S
     Y = lambda y_in: oy_top + (ceil - y_in) * S
 
-    g = Svg(VB_W, VB_H, fid, f"{wall.get('plain_name') or wall.get('sheet', fid)} — 1:1 true-scale elevation")
+    w_label = _g_tr(str(wall.get("plain_name") or wall.get("sheet", fid)), lang)
+    t_suffix = "elevación a escala 1:1" if lang == "es" else "1:1 true-scale elevation"
+    g = _GuidedSvg(VB_W, VB_H, fid, f"{w_label} — {t_suffix}", lang=lang)
     _add_patterns(g)
 
     f_nom = float(datums.get("frame_face_nominal", 1.75))
@@ -483,10 +660,13 @@ def draw_mini_locator(
     active_edge: tuple[tuple[float, float], tuple[float, float]],
     room_label: tuple[float, float, str],
     active_tag: str,
+    *,
+    lang: str = "en",
 ) -> str:
     """Compact North-up room-locator mini-map (220 x 172) highlighting the active wall in bold teal."""
     W, H = 220, 172
-    g = Svg(W, H, fid, f"North-up locator: {active_tag}")
+    loc_title = f"Mapa norte arriba: {_g_tr(active_tag, lang)}" if lang == "es" else f"North-up locator: {active_tag}"
+    g = _GuidedSvg(W, H, fid, loc_title, lang=lang)
     x0, y0, x1, y1 = bbox
     pad_l, pad_t = 10.0, 24.0
     avail_w, avail_h = W - 20.0, H - 34.0
@@ -587,11 +767,13 @@ def _make_bedroom_west_wall(ceil_in: float, high_u: float) -> dict:
     }
 
 
-def build_rooms(data: dict[str, dict]) -> list[dict]:
+def build_rooms(data: dict[str, dict], lang: str = "en") -> list[dict]:
     ld = data["ld"]
     bd = data["bd"]
     hw = data["hw"]
     unit = data["unit"]
+    suf = "ES" if lang == "es" else "EN"
+    other_suf = "EN" if lang == "es" else "ES"
 
     ld_walls = {w["id"]: w for w in ld["walls"]}
     bd_walls = {w["id"]: w for w in bd["walls"]}
@@ -612,7 +794,7 @@ def build_rooms(data: dict[str, dict]) -> list[dict]:
     bd_common_profile = "Shared store choice: 105671, 158485, or 123318 · 22 sticks (with Lower 2) or 20 sticks (without) + 36\" chair rail."
     hw_common_profile = "Shared store choice: 105671, 158485, or 123318 · 8 frame sticks (8 ft) + 2-1/2\" gallery chair rail (3×12 ft)."
 
-    return [
+    rooms = [
         # 1. LIVING ROOM — 4 pages (1 wall per page, identical 1:1 scale)
         {
             "slug": "living-room",
@@ -741,7 +923,7 @@ def build_rooms(data: dict[str, dict]) -> list[dict]:
                                                  (fc["DW"]["from"], fc["DW"]["to"]), (0.55, 3.30, "Dining"), "West wall"),
                     "facts": [
                         ("Hold", "HOLD wall frames until former kitchen doorway is framed & plastered flush and base/rail infill."),
-                        ("Subpanel", "Keep Upper 1 clear around Dining Subpanel door · 23-ga pins + adhesive only over riser · no outlets here."),
+                        ("Subpanel", "Keep Upper 1 clear around Dining Subpanel door · 23-ga angled pins only over riser · no outlets here."),
                         ("Profile", dr_common_profile),
                     ],
                 },
@@ -868,6 +1050,46 @@ def build_rooms(data: dict[str, dict]) -> list[dict]:
             ],
         },
     ]
+    if lang == "es":
+        # Re-build SVGs & strings in single-language Mexican Spanish
+        wall_Lookup = {
+            ("living-room", 0): (ld_walls["LS"], ld["datums"], [9.5, 13.5, 37, 41, 48.25, 56.25, 99.5, 103.5], lr_bbox, {"living": "#e6f2f6"}, (fc["LS"]["from"], fc["LS"]["to"]), (4.55, 3.30, "Living"), "South wall"),
+            ("living-room", 1): (ld_walls["LN"], ld["datums"], [9.5, 13.5, 37, 41, 99.5, 103.5], lr_bbox, {"living": "#e6f2f6"}, (fc["LN"]["from"], fc["LN"]["to"]), (4.55, 3.30, "Living"), "North wall"),
+            ("living-room", 2): (ld_walls["LW"], ld["datums"], [9.5, 13.5, 37, 41, 80.0625, 99.5, 103.5], lr_bbox, {"living": "#e6f2f6"}, (fc["LW"]["from"], fc["LW"]["to"]), (4.55, 3.30, "Living"), "West wall"),
+            ("living-room", 3): (lr_east_bay, ld["datums"], [9.5, 24.0, 96.0, 103.5], lr_bbox, {"living": "#e6f2f6"}, ((6.75, 1.55), (6.75, 5.10)), (4.55, 3.30, "Living"), "East bay"),
+            ("dining-room", 0): (ld_walls["DS"], ld["datums"], [9.5, 13.5, 37, 41, 54.5, 62.5, 100, 104], dr_bbox, {"dining": "#e6f2f6"}, (fc["DS"]["from"], fc["DS"]["to"]), (0.55, 3.30, "Dining"), "South wall"),
+            ("dining-room", 1): (ld_walls["DE"], ld["datums"], [9.5, 13.5, 37, 41, 80.0625, 100, 104], dr_bbox, {"dining": "#e6f2f6"}, (fc["DE"]["from"], fc["DE"]["to"]), (0.55, 3.30, "Dining"), "East wall"),
+            ("dining-room", 2): (ld_walls["DN"], ld["datums"], [9.5, 13.5, 37, 41, 100, 104], dr_bbox, {"dining": "#e6f2f6"}, (fc["DN"]["from"], fc["DN"]["to"]), (0.55, 3.30, "Dining"), "North wall"),
+            ("dining-room", 3): (ld_walls["DW"], ld["datums"], [9.5, 13.5, 37, 41, 54, 76, 100, 104], dr_bbox, {"dining": "#e6f2f6"}, (fc["DW"]["from"], fc["DW"]["to"]), (0.55, 3.30, "Dining"), "West wall"),
+            ("bedroom", 0): (bd_walls["A"], bd["datums"], [9.5, 13.5, 31, 36, 41, 55, 100, 104], bd_bbox, {"bedroom": "#e6f2f6", "niche": "#f4efe2"}, (fc["BED-A"]["from"], fc["BED-A"]["to"]), (5.10, -0.55, "Bedroom"), "North wall"),
+            ("bedroom", 1): (bd_walls["C"], bd["datums"], [9.5, 13.5, 31, 36, 41, 100, 104], bd_bbox, {"bedroom": "#e6f2f6", "niche": "#f4efe2"}, (fc["BED-C"]["from"], fc["BED-C"]["to"]), (5.10, -0.55, "Bedroom"), "South wall"),
+            ("bedroom", 2): (bd_east_bay, bd["datums"], [9.5, 24.0, 96.0, 104.0], bd_bbox, {"bedroom": "#e6f2f6", "niche": "#f4efe2"}, ((6.80, -1.85), (6.80, 0.95)), (5.10, -0.55, "Bedroom"), "East bay"),
+            ("bedroom", 3): (bd_west_plain, bd["datums"], [9.5, 80.0, 98.0, 104.0], bd_bbox, {"bedroom": "#e6f2f6", "niche": "#f4efe2"}, ((3.42, 1.35), (3.42, -2.24)), (5.10, -0.55, "Bedroom"), "West wall"),
+            ("hallway", 0): (hw_walls["E"], hw["datums"], [9.5, 13.5, 34.5, 41, 104], hw_bbox, {"hall": "#e6f2f6"}, (fc["HALL-E"]["from"], fc["HALL-E"]["to"]), (0.85, 0.25, "Hallway"), "East entry"),
+            ("hallway", 1): (hw_walls["L"], hw["datums"], [9.5, 13.5, 34.5, 41, 79.31, 104], hw_bbox, {"hall": "#e6f2f6"}, (fc["HALL-L"]["from"], fc["HALL-L"]["to"]), (0.85, 0.25, "Hallway"), "North wall"),
+            ("hallway", 2): (hw_walls["R"], hw["datums"], [9.5, 13.5, 34.5, 41, 79.85, 104], hw_bbox, {"hall": "#e6f2f6"}, (fc["HALL-R"]["from"], fc["HALL-R"]["to"]), (0.85, 0.25, "Hallway"), "South wall"),
+        }
+        for r in rooms:
+            r["room_name"] = _g_tr(r["room_name"], "es")
+            r["stem"] = r["stem"].replace("_EN", f"_{suf}")
+            r["pdf_name"] = r["pdf_name"].replace("_EN.pdf", f"_{suf}.pdf")
+            r["builder_html"] = r["builder_html"].replace("_EN.html", f"_{suf}.html")
+            r["alt_lang_html"] = r["stem"].replace(f"_{suf}", f"_{other_suf}") + ".html"
+            r["lang"] = "es"
+            px = {"living-room": "lr", "dining-room": "dr", "bedroom": "bd", "hallway": "hw"}[r["slug"]]
+            for idx, pg in enumerate(r["pages"]):
+                w_obj, d_obj, h_ticks, b_box, r_fill, a_edge, r_lbl, a_tag = wall_Lookup[(r["slug"], idx)]
+                pg["nav_short"] = _g_tr(pg["nav_short"], "es")
+                pg["wall_title"] = _g_tr(pg["wall_title"], "es")
+                pg["orientation"] = _g_tr(pg["orientation"], "es")
+                pg["svg"] = draw_true_scale_wall(w_obj, d_obj, f"{px}-w{idx+1}", height_ticks=h_ticks, lang="es")
+                pg["locator"] = draw_mini_locator(unit, f"{px}-m{idx+1}", b_box, r_fill, a_edge, r_lbl, a_tag, lang="es")
+                pg["facts"] = [(_g_tr(k, "es"), _g_tr(v, "es")) for k, v in pg["facts"]]
+    else:
+        for r in rooms:
+            r["alt_lang_html"] = r["stem"].replace("_EN", "_ES") + ".html"
+            r["lang"] = "en"
+    return rooms
 
 
 CSS = """
@@ -960,27 +1182,48 @@ ROOM_LINKS = [
 
 
 def render_html(room: dict) -> str:
+    lang = room.get("lang", "en")
+    is_es = lang == "es"
     nav_btns = []
     for slug, label, href in ROOM_LINKS:
         cur = ' aria-current="page"' if slug == room["slug"] else ""
-        nav_btns.append(f'<a href="{esc(href)}"{cur}>{esc(label)}</a>')
+        lh = href.replace("_EN.html", "_ES.html") if is_es else href
+        ll = _g_tr(label, lang)
+        nav_btns.append(f'<a href="{esc(lh)}"{cur}>{esc(ll)}</a>')
     for idx, pg in enumerate(room["pages"], start=1):
         nav_btns.append(f'<a class="wjump" href="#wall-{idx}">{esc(pg["nav_short"])}</a>')
-    nav_btns.append(f'<a class="act" href="{esc(room["pdf_name"])}">PDF ({len(room["pages"])}p)</a>')
-    nav_btns.append(f'<a class="act" href="{esc(room["builder_html"])}">Builder Plan</a>')
+    pdf_lbl = f'PDF ({len(room["pages"])}p)'
+    bldr_lbl = "Plano de Obra" if is_es else "Builder Plan"
+    alt_lbl = "EN" if is_es else "ES"
+    nav_btns.append(f'<a class="act" href="{esc(room["pdf_name"])}">{esc(pdf_lbl)}</a>')
+    nav_btns.append(f'<a class="act" href="{esc(room["builder_html"])}">{esc(bldr_lbl)}</a>')
+    nav_btns.append(f'<a class="act" href="{esc(room["alt_lang_html"])}" hreflang="{"en" if is_es else "es"}">{alt_lbl}</a>')
 
     sections = []
     total_p = len(room["pages"])
+    scale_tag = "Escala exacta 1:1" if is_es else "Exact 1:1 Scale"
     for idx, pg in enumerate(room["pages"], start=1):
         htag = "h1" if idx == 1 else "h2"
         facts_html = "".join(
             f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in pg["facts"]
         )
+        if is_es:
+            foot_left = (
+                f'Guía de Molduras de {esc(room["room_name"])} ({esc(room["rev"])}) · '
+                f'Página {idx} de {total_p} (1 muro por página · escala idéntica 1/2" = 1\'-0" en todos los muros)'
+            )
+            foot_right = "Continuo: medido · Punteado: medir con cinta / abierto · Achurado: solo pines / pausa"
+        else:
+            foot_left = (
+                f'{esc(room["room_name"])} Trim Guided Plan ({esc(room["rev"])}) · '
+                f'Page {idx} of {total_p} (1 wall per page · identical 1/2" = 1\'-0" print scale across all walls)'
+            )
+            foot_right = "Solid: taped · Dashed: tape first / open · Hatched: pins only / hold"
         sections.append(
             f'<section class="wall-sheet" id="wall-{idx}">'
             f'<header class="sheet-head">'
             f'<{htag}>{esc(room["room_name"])} ({esc(room["rev"])}) — {esc(pg["wall_title"])}</{htag}>'
-            f'<span class="orient">{esc(pg["orientation"])} · Exact 1:1 Scale</span>'
+            f'<span class="orient">{esc(pg["orientation"])} · {scale_tag}</span>'
             f'</header>'
             f'<div class="sheet-body">'
             f'<figure class="wall-stage">{pg["svg"]}</figure>'
@@ -990,18 +1233,23 @@ def render_html(room: dict) -> str:
             f'</aside>'
             f'</div>'
             f'<footer class="sheet-foot">'
-            f'<span>{esc(room["room_name"])} Trim Guided Plan ({esc(room["rev"])}) · Page {idx} of {total_p} (1 wall per page · identical 1/2" = 1\'-0" print scale across all walls)</span>'
-            f'<span class="legend-key">Solid: taped · Dashed: tape first / open · Hatched: pins only / hold</span>'
+            f'<span>{foot_left}</span>'
+            f'<span class="legend-key">{foot_right}</span>'
             f'</footer>'
             f'</section>'
         )
 
-    title_txt = f'{room["room_name"]} Trim — Wall-by-Wall Guided Plan ({room["rev"]} · {total_p} Wall Pages)'
+    if is_es:
+        title_txt = f'Molduras de {room["room_name"]} — Guía Muro por Muro ({room["rev"]} · {total_p} Páginas)'
+        nav_aria = "Guías de molduras por cuarto"
+    else:
+        title_txt = f'{room["room_name"]} Trim — Wall-by-Wall Guided Plan ({room["rev"]} · {total_p} Wall Pages)'
+        nav_aria = "Room trim guides"
     return (
-        f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{esc(title_txt)}</title><style>{CSS}</style></head><body>'
-        f'<nav class="roombar" aria-label="Room trim guides">{"".join(nav_btns)}</nav>'
+        f'<nav class="roombar" aria-label="{esc(nav_aria)}">{"".join(nav_btns)}</nav>'
         f'<main>{"".join(sections)}</main></body></html>\n'
     )
 
@@ -1031,25 +1279,28 @@ def print_pdf(html_path: pathlib.Path, pdf_path: pathlib.Path) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--room", choices=["living-room", "dining-room", "bedroom", "hallway"], default=None)
+    ap.add_argument("--en-only", action="store_true", help="Emit English (_EN) only")
     ap.add_argument("--pdf", action="store_true")
     args = ap.parse_args()
 
     data = load_data()
-    rooms = build_rooms(data)
-    if args.room:
-        rooms = [r for r in rooms if r["slug"] == args.room]
+    langs = ["en"] if args.en_only else ["en", "es"]
+    for lg in langs:
+        rooms = build_rooms(data, lang=lg)
+        if args.room:
+            rooms = [r for r in rooms if r["slug"] == args.room]
 
-    for room in rooms:
-        out_dir = TRIM_ROOT / room["slug"]
-        out_dir.mkdir(parents=True, exist_ok=True)
-        hp = out_dir / f'{room["stem"]}.html'
-        pp = out_dir / room["pdf_name"]
-        hp.write_text(render_html(room), encoding="utf-8")
-        msg = f'Wrote {hp.relative_to(TRIM_ROOT)} ({len(room["pages"])} wall pages, 1 wall/page)'
-        if args.pdf:
-            print_pdf(hp, pp)
-            msg += f" + {pp.name}"
-        print(msg)
+        for room in rooms:
+            out_dir = TRIM_ROOT / room["slug"]
+            out_dir.mkdir(parents=True, exist_ok=True)
+            hp = out_dir / f'{room["stem"]}.html'
+            pp = out_dir / room["pdf_name"]
+            hp.write_text(render_html(room), encoding="utf-8")
+            msg = f'Wrote {hp.relative_to(TRIM_ROOT)} ({len(room["pages"])} wall pages, 1 wall/page)'
+            if args.pdf:
+                print_pdf(hp, pp)
+                msg += f" + {pp.name}"
+            print(msg)
     return 0
 
 

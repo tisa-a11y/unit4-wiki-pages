@@ -206,7 +206,7 @@ def main():
         bad += len(src_hits)
         print('SOURCE HYGIENE FAIL:', src_hits)
     type3_hits = []
-    for pdf_f in sorted(OUT.glob('*/*_EN.pdf')):
+    for pdf_f in sorted(OUT.glob('*/*_E[NS].pdf')):
         t3_n = len(re.findall(rb'/Subtype\s*/Type3\b', pdf_f.read_bytes()))
         if t3_n:
             type3_hits.append(f'{pdf_f.name}:Type3={t3_n}')

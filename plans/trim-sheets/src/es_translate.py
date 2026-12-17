@@ -7,8 +7,8 @@ and SVG callouts into idiomatic single-language residential carpentry & electric
 from __future__ import annotations
 
 import copy
+import html as htmllib
 import re
-from bs4 import BeautifulSoup, Comment, NavigableString
 
 PLAN_NAMES_ES = {
     'Living Room trim': 'Molduras de Sala',
@@ -17,7 +17,7 @@ PLAN_NAMES_ES = {
     'Hallway trim': 'Molduras de Pasillo',
 }
 
-ISSUE_DATE_ES = '14 dic 2026'
+ISSUE_DATE_ES = '17 dic 2026'
 
 # Exact string dictionary (covers SVG texts and HTML texts)
 EXACT: dict[str, str] = {
@@ -62,6 +62,8 @@ EXACT: dict[str, str] = {
     'Tape untaped spans before cutting sticks.': 'Medir tramos antes de cortar.',
     '· 14 Dec 2026 · EN': '· 14 dic 2026 · ES',
     '· 15 Dec 2026 · EN': '· 15 dic 2026 · ES',
+    '· 16 Dec 2026 · EN': '· 16 dic 2026 · ES',
+    '· 17 Dec 2026 · EN': '· 17 dic 2026 · ES',
     'Locked profile': 'Perfil definido',
     'Living + Dining locked 1-3/4" profile (Lowe’s #123318)': 'Sala + Comedor perfil definido de 1-3/4" (Lowe’s #123318)',
     'Locked Living + Dining 1-3/4 in. solid hardwood stock': 'Perfil definido de madera sólida de 1-3/4" para Sala y Comedor',
@@ -1049,15 +1051,21 @@ EXACT: dict[str, str] = {
 }
 
 # Regex fallback rules for structured numeric/code tokens
-REGEX_RULES: list[tuple[re.Pattern[str], str]] = [
+REGEX_RULES: list[tuple[re.Pattern[str], object]] = [
     (re.compile(r'^(\d+) of (\d+)$'), r'\1 de \2'),
+    (re.compile(r'^Page (\d+) of (\d+)$'), r'Página \1 de \2'),
     (re.compile(r'^SHEET ([A-Za-z0-9-]+) · page (\d+) of (\d+) · (.*)$'),
      lambda m: f"HOJA {m.group(1)} · página {m.group(2)} de {m.group(3)} · {translate_str(m.group(4))}"),
-    (re.compile(r'^Unit 4 — (.*?) — Builder Plan — Rev (R\d+) \(1[45] Dec 2026, EN\)$'),
+    (re.compile(r'^Unit 4 — (.*?) — Builder Plan — Rev (R\d+) \(1[4-9] Dec 2026, EN\)$'),
      lambda m: f"Unidad 4 — {PLAN_NAMES_ES.get(m.group(1), translate_str(m.group(1)))} — Plano de Obra — Rev {m.group(2)} ({ISSUE_DATE_ES}, ES)"),
     (re.compile(r'^Sheets ([A-Za-z0-9-]+) to ([A-Za-z0-9-]+)\.$'), r'Hojas \1 a \2.'),
     (re.compile(r'^Sheets ([A-Za-z0-9-, ]+)\.$'), r'Hojas \1.'),
     (re.compile(r'^Sheet ([A-Za-z0-9-]+)\.$'), r'Hoja \1.'),
+    (re.compile(r'^Upper (\d+)$'), r'Superior \1'),
+    (re.compile(r'^Lower (\d+)$'), r'Inferior \1'),
+    (re.compile(r'^Panel (\d+)$'), r'Marco \1'),
+    (re.compile(r'^([\d/-]+(?:"|\s*in\.)?)\s+AFF$'), lambda m: m.group(1).replace(' in.', '"') + ' NPT'),
+    (re.compile(r'^(\d+)\s+sticks$'), r'\1 tiras'),
     (re.compile(r'^([−+\d/-]+"?) to ([−+\d/-]+"?)$'), r'\1 a \2'),
     (re.compile(r'^(\d+) \((\d+) pcs\)$'), r'\1 (\2 pzas)'),
     (re.compile(r'^\+(\d+) \((\d+) pcs\)$'), r'+\1 (\2 pzas)'),
@@ -1077,7 +1085,7 @@ REGEX_RULES: list[tuple[re.Pattern[str], str]] = [
 
 # Tokens that are legitimately identical in EN and ES (codes, dimensions, proper brand/SKU names)
 PASSTHROUGH_PATTERNS = [
-    re.compile(r'^[A-Z]{1,3}(?:-[A-Z0-9]+)?[:]?$'),  # Wall/frame/sheet/outlet codes: LN, LN-U1, BR-00a, P0, N, A, C, O-1
+    re.compile(r'^[A-Z]{1,3}(?:-[A-Za-z0-9]+)?[:]?$'),  # Wall/frame/sheet/outlet codes: LN, LN-U1, BR-00a, P0, N, A, C, O-1
     re.compile(r'^Rev R\d+$'),
     re.compile(r'^DW-U1\s+39-3/4" × 59"$'),
     re.compile(r'^E-1 · 32-9/16"$'),
@@ -1113,29 +1121,54 @@ def translate_str(s: str) -> str:
     return s
 
 
+def _load_dec17_extra() -> None:
+    try:
+        from es_builder_dec17 import EXACT_DEC17  # type: ignore
+        EXACT.update(EXACT_DEC17)
+    except Exception:
+        pass
+
+
+_TAG_OR_SPECIAL_RE = re.compile(
+    r'(<style\b[^>]*>.*?</style>|<script\b[^>]*>.*?</script>|<!--.*?-->|<[^>]+>)',
+    flags=re.S | re.I,
+)
+_ATTR_XLATE_RE = re.compile(r'\b(data-title|aria-label)="([^"]*)"')
+
+
+def _xlate_attr_match(m: re.Match[str]) -> str:
+    attr_name, raw_val = m.group(1), m.group(2)
+    unesc = htmllib.unescape(raw_val)
+    tr = translate_str(unesc)
+    if tr == unesc:
+        return m.group(0)
+    return f'{attr_name}="{htmllib.escape(tr, quote=True)}"'
+
+
 def translate_html_fragment(fragment: str) -> str:
-    """Translate all text nodes and data-title attributes in an HTML/SVG fragment."""
+    """Translate all text nodes and data-title/aria-label attributes in an HTML/SVG fragment (stdlib only)."""
     if not fragment:
         return fragment
-    soup = BeautifulSoup(fragment, 'html.parser')
-    for el in list(soup.find_all(string=True)):
-        if isinstance(el, Comment):
-            new_c = translate_str(str(el))
-            if new_c != str(el):
-                el.replace_with(Comment(new_c))
+    _load_dec17_extra()
+    parts = _TAG_OR_SPECIAL_RE.split(fragment)
+    out: list[str] = []
+    for idx, tok in enumerate(parts):
+        if not tok:
             continue
-        if el.parent and el.parent.name in ('style', 'script'):
-            continue
-        orig = str(el)
-        tr = translate_str(orig)
-        if tr != orig:
-            el.replace_with(NavigableString(tr))
-    for tag in soup.find_all(attrs={'data-title': True}):
-        tag['data-title'] = translate_str(tag['data-title'])
-    for tag in soup.find_all(attrs={'aria-label': True}):
-        tag['aria-label'] = translate_str(tag['aria-label'])
-    return str(soup)
-
+        if idx % 2 == 1:
+            if tok.startswith('<!--'):
+                inner = tok[4:-3]
+                tr_c = translate_str(inner)
+                out.append(f'<!--{tr_c}-->' if tr_c != inner else tok)
+            elif tok.lower().startswith(('<style', '<script')):
+                out.append(tok)
+            else:
+                out.append(_ATTR_XLATE_RE.sub(_xlate_attr_match, tok))
+        else:
+            unesc = htmllib.unescape(tok)
+            tr = translate_str(unesc)
+            out.append(htmllib.escape(tr, quote=False) if tr != unesc else tok)
+    return ''.join(out)
 
 
 CONT_EXTRA = {
@@ -1143,6 +1176,7 @@ CONT_EXTRA = {
     'Hallway site order of work': 'Orden de trabajo en Pasillo',
 }
 EXACT.update(CONT_EXTRA)
+_load_dec17_extra()
 
 
 def translate_layout(en_layout: dict) -> dict:
