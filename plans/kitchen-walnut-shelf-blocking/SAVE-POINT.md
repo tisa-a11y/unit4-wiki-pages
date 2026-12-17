@@ -8,9 +8,9 @@
 ## Files
 | File | SHA-256 |
 |---|---|
-| `builder-en.html` | `778d5ad4b7ff5bbdca385515f9ba3f4c9e8170dc0349fc975b94b98303bed264` |
-| `builder-en.pdf` (7 Letter landscape pages) | `f81ddb5ee166a17003bd80110ed92b92e51ea238a65b6b821577ea7287e119b0` |
-| `src/build_shelf_blocking_plan.py` | `eea693d9574e24130967bae9cadcb54082dcf5781ed5c4081dfff95e3f012f3d` |
+| `builder-en.html` | `fbfc31a2f8c21af252e8f27d865eb390dd33a4919cfbe5ca5087c1d97915cc33` |
+| `builder-en.pdf` (7 Letter landscape pages) | `a735268e555a34b5d0b75cb1ee084faada4314cfd596e1c464bc4211fe80225f` |
+| `src/build_shelf_blocking_plan.py` | `8706a5ad296afe5ced54aad9c9a09b207e367d0951fb747e31b25ee6b2faddee` |
 | `assets/pie-safe-top-slit.jpg` (crop of `wiki-images/kitchen-south-sink-open-studs.jpg`, top of the pie safe; embedded in KSH-04) | `6c765a11c1e61791643eb964af972f8bcdc2cec8d97ae86fed0b396ac7e1ebc8` |
 | `assets/south-wall-2026-11-21.jpg` (resized IMG_6104; no longer used on a sheet, kept) | `6861f62e5cb41ceb03e26dc571bcb6780507840d82dc5df9af862b4f4c4958c9` |
 
@@ -27,7 +27,7 @@ Rebuild: `python3 plans/kitchen-walnut-shelf-blocking/src/build_shelf_blocking_p
 - Mounting M1/M2/M3: OPEN, owner later. Blocking drawn for all three.
 - PM suggestions on the sheets (labelled): solid backing 46 to 86 AFF at the two M3 bracket lines (the write-up blocks only 46 to 52 for Shelf 1; Shelves 2/3 bracket legs reach 60-7/8 and 75-1/8, below Rows 2/3); two screws per block end.
 - Open list: KSH-06 (17 items).
-- PM review fixes (2026-12-16 evening): picture rail removed from KSH-01 per Tisa's ruling of no existing moulding (`[RUL-20261216-10]`, `-11`), noted as open-list row 17; KSH-01 legend moved below the drawing so no text crosses a drawn object.
+- PM review fixes (2026-12-16 evening): picture rail removed from KSH-01 per Tisa's ruling of no existing moulding (`[RUL-20261216-10]`, `-11`), noted as open-list row 17; KSH-01 legend moved below the drawing so no text crosses a drawn object; KSH-00 names the source in plain words (walnut shelves write-up in to-triage, 16 Dec 2026, Google Doc; layout from the kitchen wainscot and crown sheet set R1), no Drive link on the sheet.
 
 ## Checks
 - Sheet audit (copied DOM checker): PASS, 0 findings, min SVG label 11.5 px, min HTML 12 px, no banned words, no decimals, no `$`.

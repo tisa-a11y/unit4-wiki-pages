@@ -892,6 +892,7 @@ def build_sheets() -> str:
         '<div class="note"><strong>Row 1, 2, 3</strong>: the blocking rows behind shelves 1, 2, 3.</div>'
         '<div class="note"><strong>Suggestion</strong> (orange dashed): the project manager\'s suggestion, not yet the owner\'s decision.</div>'
         f'<div class="note">{SRC_KEY}</div>'
+        '<div class="note">Built from the walnut shelves write-up filed in the project\'s to-triage folder on 16 Dec 2026 (Google Doc), and on the kitchen wainscot and crown sheet set R1 for the sheet layout.</div>'
         '<h2>Not in this plan</h2>'
         '<p class="small">The sink pendant (its own lighting plan), the outlets themselves (electrical plan), the cabinets (cabinet plan) and wall finishes.</p>'
         '</div></div>'
