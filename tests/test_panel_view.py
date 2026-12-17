@@ -13,18 +13,20 @@ DATA = json.loads((ROOT / 'content' / 'data' / 'whole-unit-electrical-master-dat
 ROWS = DATA['subpanel_schedule_20_spaces']
 
 
-def test_schedule_has_twenty_spaces_fourteen_circuits_six_spares():
+def test_schedule_has_twenty_spaces_twelve_circuits_eight_spares():
     assert [r['space'] for r in ROWS] == list(range(1, 21))
     spares = [r['space'] for r in ROWS if r['status'] == 'SPARE']
-    assert spares == [3, 11, 12, 18, 19, 20]
-    assert len(ROWS) - len(spares) == 14
+    assert spares == [13, 14, 15, 16, 17, 18, 19, 20]
+    assert len(ROWS) - len(spares) == 12
 
 
-def test_rows_10_and_17_are_settled_on_the_owner_row():
-    for n in (10, 17):
-        row = ROWS[n - 1]
-        assert row['status'] == 'SETTLED'
-        assert 'RUL-20261206-21' in json.dumps(row)
+def test_rows_9_and_10_are_the_settled_room_outlet_circuits():
+    assert ROWS[8]['status'] == 'SETTLED' and 'living' in ROWS[8]['name']['en'].lower()
+    assert ROWS[9]['status'] == 'SETTLED' and 'dining' in ROWS[9]['name']['en'].lower()
+    assert ROWS[10]['status'] == 'SETTLED' and 'bathroom' in ROWS[10]['name']['en'].lower()
+    assert ROWS[11]['status'] == 'SETTLED' and 'laundry' in ROWS[11]['name']['en'].lower()
+    assert ROWS[2]['status'] == 'SETTLED' and 'refrigerator' in ROWS[2]['name']['en'].lower()
+    assert ROWS[7]['status'] == 'SETTLED' and 'lights' in ROWS[7]['name']['en'].lower()
 
 
 def test_check_passes_on_the_committed_tree():
@@ -40,14 +42,16 @@ def test_stale_patterns_catch_superseded_claims():
         assert any(re.search(p, text) for p, _ in pv.STALE_ANYWHERE), text
     bad_in_plans = ['D004', 'blue ENT', 'empty ENT', 'recommended, not yet accepted', 'one circuit or two',
                     'Under-Cabinet LEDs', '3-gang', 'three switched cables', '#14 Laundry 20A duplex at 38" AFF',
-                    '#3 West kitchen counter', '#12 Smoke and CO alarms', 'JB-SMOKE-LT']
+                    '#3 West kitchen counter', '#12 Smoke and CO alarms', 'JB-SMOKE-LT',
+                    '#4 Refrigerator', '#9 Lighting', '#17 Dining room outlets', '#15 Attic furnace']
     for text in bad_in_plans:
         assert any(re.search(p, text) for p, _ in pv.STALE_IN_PLANS), text
 
 
 def test_accepted_wording_is_not_flagged():
-    ok = ['No under-cabinet lighting [RUL-20261206-25]', 'Space 17 · settled', 'Spares 3, 11, 12, 18, 19, 20: no cable',
-          '#14 WashTower duplex at 18" AFF all the way in the back [RUL-20261207-08]']
+    ok = ['No under-cabinet lighting [RUL-20261206-25]', 'Spaces 9 and 10 · settled in one pass',
+          'Spares 13, 14, 15, 16, 17, 18, 19, 20: no cable',
+          '#12 WashTower duplex at 18" AFF all the way in the back [RUL-20261207-08]']
     for text in ok:
         cleaned = pv.NEG_OK.sub('', text)
         assert not any(re.search(p, cleaned) for p, _ in pv.STALE_ANYWHERE + pv.STALE_IN_PLANS), text

@@ -20,19 +20,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 NOTICE_ID = 'id="r14-replaced-notice"'
 
-# Replaced documents and plan pages that still print the retired schedule, with the languages their notice speaks.
+# Replaced documents that still print the retired schedule, with the languages their notice speaks.
 NOTICE_PAGES = {
     "documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.html": ("en",),
     "documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_ES.html": ("es",),
-    "plans/dining-subpanel/index.html": ("en", "es", "ru"),
-    "plans/whole-unit-electrical/index.html": ("en", "es", "ru"),
 }
+RECONCILED_PLAN_PAGES = (
+    "plans/dining-subpanel/index.html",
+    "plans/whole-unit-electrical/index.html",
+)
 NOTICE_WORDS = {
     "en": ("Kitchen Electrical R14", "Part 1"),
     "es": ("eléctrico de cocina R14", "Parte 1"),
     "ru": ("электроплан кухни R14", "часть 1"),
 }
-PLAN_PAGES = [p for p, langs in NOTICE_PAGES.items() if len(langs) == 3]
 
 ELECTRICAL = ROOT / "content" / "pages" / "electrical"
 RETIRED = re.compile(
@@ -110,22 +111,23 @@ class ReplacedPlanNoticeTests(unittest.TestCase):
             problems += notice_problems(rel, path.read_text(encoding="utf-8"), langs)
         self.assertEqual(problems, [])
 
-    def test_plan_page_notice_follows_the_page_language(self):
-        for rel in PLAN_PAGES:
+    def test_reconciled_plan_pages_drop_temporary_notices_and_show_hold_strip(self):
+        for rel in RECONCILED_PLAN_PAGES:
             text = (ROOT / rel).read_text(encoding="utf-8")
-            self.assertIn("MutationObserver", text, msg=f"{rel}: notice must repaint when the guide sets <html lang>")
-            self.assertIn('attributeFilter: ["lang"]', text, msg=rel)
-            # The retired hold bar ("hold wire pull for #10 and #17") stays hidden; the notice is the page's only bar.
-            self.assertRegex(text, r'<div id="u4hHoldStrip"[^>]*style="display:none"', msg=f"{rel}: retired hold bar must stay hidden")
+            self.assertNotIn('id="r14-replaced-notice"', text, msg=f"{rel}: reconciled page must not show replaced notice")
+            self.assertNotIn('id="r15-one-pass-notice"', text, msg=f"{rel}: reconciled page must not show temporary out-of-date banner")
+            self.assertNotRegex(text, r'<div id="u4hHoldStrip"[^>]*style="display:none"', msg=f"{rel}: reconciled hold strip must be visible")
 
     def test_notice_check_fails_closed(self):
-        rel = PLAN_PAGES[0]
+        rel = "documents/electrical/2026-11-30_U4_Dining-Subpanel_Breaker-and-JBox-Plan_RevR9_EN.html"
         text = (ROOT / rel).read_text(encoding="utf-8")
-        self.assertTrue(notice_problems(rel, text.replace(NOTICE_ID, 'id="gone"'), ("en", "es", "ru")))
-        self.assertTrue(notice_problems(rel, text.replace("Parte 1", "Parte uno"), ("en", "es", "ru")))
-        self.assertTrue(notice_problems(rel, text.replace("k-1-en", "k-9-en"), ("en", "es", "ru")))
-        moved = text.replace('id="u4hHoldStrip"', 'id="tmp"').replace(NOTICE_ID, NOTICE_ID + ' data-x="1"')
-        moved = moved.replace('<main class="u4h-main">', '<main class="u4h-main"><div id="u4hHoldStrip"></div>', 1)
+        self.assertTrue(notice_problems(rel, text.replace(NOTICE_ID, 'id="gone"'), ("en",)))
+        self.assertTrue(notice_problems(rel, text.replace("Part 1", "Part one"), ("en",)))
+        self.assertTrue(notice_problems(rel, text.replace("k-1-en", "k-9-en"), ("en",)))
+        moved = text.replace(NOTICE_ID, NOTICE_ID + ' data-x="1"')
+        moved = moved.replace("<body>", '<body><div id="u4hHoldStrip"></div>', 1)
+        if '<div id="u4hHoldStrip">' not in moved:
+            moved = re.sub(r"(<body[^>]*>)", r'\1<div id="u4hHoldStrip"></div>', moved, count=1)
         self.assertTrue(notice_problems(rel, moved, ("en",)))
 
 
