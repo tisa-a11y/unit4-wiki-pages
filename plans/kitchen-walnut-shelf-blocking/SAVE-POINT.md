@@ -1,17 +1,18 @@
 # Kitchen South Wall: Walnut Shelf Blocking and Shelf Plan · Builder Plan R1 (EN) · SAVE POINT
 
 - **Status:** STAGED for Tisa's review. English only. Not merged, not published. Draft PR on branch `kitchen-walnut-shelf-blocking-plan` (brief named this branch; the overlay's `feat/<slug>-<date>` pattern was not used).
-- **Written:** 2026-12-16 18:46 PST (`date`).
+- **Written:** 2026-12-16 18:46 PST; updated 19:05 PST for the pie-safe slit method (`date`).
 - **Author runtime:** Claude Code subagent, Anthropic Claude Opus 5.5 (`claude-opus-5-5`), started by the Unit 4 PM seat (Claude Code, Fable 5.2).
 - **Not yet done (plan-producer §6):** presentation to Tisa at review start, the three-role review, Guided and Interactive plans, Spanish. No served phone preview route exists for unmerged plan pages (overlay).
 
 ## Files
 | File | SHA-256 |
 |---|---|
-| `builder-en.html` | `639c1f8fc389f731f4944c96763f5158a9fcaa66b209d1654d377c8bc8792596` |
-| `builder-en.pdf` (7 Letter landscape pages) | `54eba907144488e4311095500fd6965cd8efc240ffd5251dc16f569fb43847c3` |
-| `src/build_shelf_blocking_plan.py` | `abbad087fce13c368194e942f16296cd4d803d653cfcac1ad2f72ec41410d6ff` |
-| `assets/south-wall-2026-11-21.jpg` (resized copy of IMG_6104, embedded in KSH-04) | `6861f62e5cb41ceb03e26dc571bcb6780507840d82dc5df9af862b4f4c4958c9` |
+| `builder-en.html` | `982bfbd8fd5f41e041109279a5efbbd2af456b270b98b0ac95128fe38be07aaa` |
+| `builder-en.pdf` (7 Letter landscape pages) | `205b4f51ea911b9011a9aa2238ae4fe3f9241ac269bfcb61194482c57e860a91` |
+| `src/build_shelf_blocking_plan.py` | `dd39aa91ad4189c765df0ca644d4ec5a39720cf64b57ebc73a5ce326b46dc821` |
+| `assets/pie-safe-top-slit.jpg` (crop of `wiki-images/kitchen-south-sink-open-studs.jpg`, top of the pie safe; embedded in KSH-04) | `6c765a11c1e61791643eb964af972f8bcdc2cec8d97ae86fed0b396ac7e1ebc8` |
+| `assets/south-wall-2026-11-21.jpg` (resized IMG_6104; no longer used on a sheet, kept) | `6861f62e5cb41ceb03e26dc571bcb6780507840d82dc5df9af862b4f4c4958c9` |
 
 Rebuild: `python3 plans/kitchen-walnut-shelf-blocking/src/build_shelf_blocking_plan.py` (writes HTML, plain headless Chrome PDF, runs the DOM sheet audit). Needs `plans/trim-sheets/src/data/unit-plan.json` for the key plan.
 
@@ -22,13 +23,14 @@ Rebuild: `python3 plans/kitchen-walnut-shelf-blocking/src/build_shelf_blocking_p
 
 ## Locked vs open
 - From the write-up (taken as settled per Tisa: "it already determined the height"): shelves 26-1/2 to about 66 W, bottoms 54 / 68-1/4 / 82-1/2 AFF, 11 deep, 1-3/4 thick (for M1); blocking 2x6 flat, #10 x 3, 24 to 70 W, rows centred 54-3/4 / 69 / 83-1/4.
-- Rulings (Tisa 2026-12-16): pie safe top sealed before walled off; method `[RUL-20261216-12]` (18:51 PT): seal the top gaps against rain from inside, leave the side vents open for airflow, no work from outside; product is the crew's pick. KSH-00, KSH-04, KSH-06 updated to it. The kitchen record now reads the 22 Nov "no open shelves" as about the recess itself, so that item left the open list.
+- Rulings (Tisa 2026-12-16): pie safe top sealed before walled off; method `[RUL-20261216-12]` (18:51 PT) and the PM's follow-up from Tisa's zoomed photo (kitchen/SPEC.md pie-safe line): the gap is the thin full-width slit where the sloped top board meets the back boards, daylight at its left end; from inside, mist and hand-scrape (lead-safe, HEPA), foam backer rod, full-width polyurethane bead, wood strip first if over about 1/2 in.; no canned foam alone, no lid, no flashing tape, no outside work; the three round side vents stay open; the cover wall is built tight. KSH-00, KSH-04, KSH-06 carry it. The kitchen record now reads the 22 Nov "no open shelves" as about the recess itself, so that item left the open list.
 - Mounting M1/M2/M3: OPEN, owner later. Blocking drawn for all three.
-- PM suggestions on the sheets (labelled): pie-safe top seal method (plywood or 2x plus exterior polyurethane sealant, lead-safe handling); solid backing 46 to 86 AFF at the two M3 bracket lines (the write-up blocks only 46 to 52 for Shelf 1; Shelves 2/3 bracket legs reach 60-7/8 and 75-1/8, below Rows 2/3); two screws per block end.
+- PM suggestions on the sheets (labelled): solid backing 46 to 86 AFF at the two M3 bracket lines (the write-up blocks only 46 to 52 for Shelf 1; Shelves 2/3 bracket legs reach 60-7/8 and 75-1/8, below Rows 2/3); two screws per block end.
 - Open list: KSH-06 (16 items).
 
 ## Checks
 - Sheet audit (copied DOM checker): PASS, 0 findings, min SVG label 11.5 px, min HTML 12 px, no banned words, no decimals, no `$`.
 - PDF: 7 pages, plain headless Chrome.
 - By eye: every sheet rendered (Chrome screenshot of the HTML, cropped per sheet, because no PDF rasterizer is installed on this Mac) and opened; overlaps and clipped labels fixed. Orientation: facing south, SE corner 0 at left.
-- Not run: 390x844 audit (Builder Plan only), `tools/fast_preflight.py`, the three-role review.
+- `tools/fast_preflight.py`: ok. Pre-push gate: ALL 9 GATES PASSED on each push.
+- Not run: 390x844 audit (Builder Plan only), the three-role review.

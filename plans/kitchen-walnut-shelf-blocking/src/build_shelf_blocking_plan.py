@@ -793,35 +793,42 @@ def svg_option(kind: str) -> str:
 
 
 def pie_diagram() -> str:
-    w, h = 330, 250
-    g = Svg(w, h, 'svg-pie', 'Pie safe top closure, side view, diagram not to scale')
-    g.rect(30, 20, 40, 210, fill='#e7ddc9', stroke=C['ctx'], sw=1.0)
-    g.text(50, 244, 'outside wall', size=11.5, anchor='middle', fill=C['muted'])
-    g.rect(70, 120, 150, 10, fill='#c9b08a', stroke='#7a6040', sw=1.0)
-    g.text(145, 146, 'pie safe top board (Ph)', size=11.5, anchor='middle')
-    g.rect(70, 40, 150, 80, fill='#3b3b3b', op=0.55)
-    g.text(145, 70, 'dark open band', size=11.5, anchor='middle', fill='#ffffff', weight=700)
-    g.text(145, 86, 'end not seen (V)', size=11.5, anchor='middle', fill='#ffffff')
-    g.rect(70, 112, 150, 8, fill=C['opensoft'], stroke=C['open'], sw=1.6, dash='4 2')
-    g.circle(74, 116, 5, fill=C['open'])
-    g.circle(216, 116, 5, fill=C['open'])
-    g.text(236, 90, 'seal across the', size=11.5, fill=C['open'], weight=700)
-    g.text(236, 104, 'top gap, from', size=11.5, fill=C['open'], weight=700)
-    g.text(236, 118, 'inside', size=11.5, fill=C['open'], weight=700)
-    g.rect(220, 20, 10, 210, fill='#f4f4f2', stroke=C['fg'], sw=1.0)
-    g.text(236, 200, 'new cover', size=11.5, weight=700)
-    g.text(236, 214, 'wall, later', size=11.5, weight=700)
-    g.text(8, 14, 'Diagram, not to scale', size=11.5, weight=700, fill=C['muted'])
+    w, h = 470, 250
+    g = Svg(w, h, 'svg-pie', 'Pie safe top slit, side view, diagram not to scale')
+    g.text(8, 16, 'Side view, diagram not to scale', size=11.5, weight=700, fill=C['muted'])
+    # back boards (outside wall side) on the left
+    g.rect(40, 30, 22, 205, fill='#e7ddc9', stroke=C['ctx'], sw=1.0)
+    g.text(51, 246, 'back boards', size=11.5, anchor='middle', fill=C['muted'])
+    # sloped top board, low at the back
+    g.poly([(62, 118), (300, 70), (300, 80), (62, 128)], fill='#c9b08a', stroke='#7a6040', sw=1.0)
+    g.text(190, 128, 'sloped top board (Ph)', size=11.5, anchor='middle')
+    # slit + seal at the joint
+    g.circle(68, 121, 6, fill='#ffffff', stroke=C['open'], sw=1.4)
+    g.poly([(62, 112), (80, 108), (80, 116), (62, 120)], fill=C['open'], op=0.85)
+    g.line(86, 106, 150, 50, stroke=C['open'], sw=1.0)
+    g.text(154, 40, 'slit at the joint, full width:', size=11.5, fill=C['open'], weight=700)
+    g.text(154, 54, 'backer rod + sealant bead', size=11.5, fill=C['open'], weight=700)
+    # shelf and vents
+    g.line(62, 190, 300, 190, stroke='#9a8a70', sw=3)
+    g.text(180, 182, 'pie safe shelf', size=11.5, anchor='middle', fill=C['muted'])
+    g.text(180, 160, 'round side vents stay open', size=11.5, anchor='middle', fill=C['lock'], weight=700)
+    # cover wall in front
+    g.rect(308, 30, 10, 205, fill='#f4f4f2', stroke=C['fg'], sw=1.2)
+    g.text(326, 150, 'new cover wall:', size=11.5, weight=700)
+    g.text(326, 164, 'build it tight', size=11.5, weight=700)
+    g.text(326, 178, '(keeps outside air', size=11.5)
+    g.text(326, 192, 'out of the kitchen)', size=11.5)
+    g.text(190, 236, '← outside  |  kitchen →', size=11.5, fill=C['muted'], anchor='middle')
     return g.render()
 
 
 def photo_html() -> str:
     import base64
-    p = HERE.parent / 'assets' / 'south-wall-2026-11-21.jpg'
+    p = HERE.parent / 'assets' / 'pie-safe-top-slit.jpg'
     if not p.exists():
         return '<p class="small">Site photo missing from assets.</p>'
     b64 = base64.b64encode(p.read_bytes()).decode('ascii')
-    return f'<img alt="South wall open, 21 Nov" style="width:100%;display:block;border:1px solid #cfd6d4" src="data:image/jpeg;base64,{b64}">'
+    return f'<img alt="Top of the old pie safe, close-up" style="width:100%;display:block;border:1px solid #cfd6d4" src="data:image/jpeg;base64,{b64}">'
 
 
 SHEETS_CSS = """
@@ -846,8 +853,8 @@ def build_sheets() -> str:
          'Blocking before drywall', 'About 1 in. per ft on paper', 'KS', ['kitchen']),
         ('KSH-03', 'Section, fastening and clearances', 'Through Row 1 and Shelf 1 · open-wall check',
          'No cable behind blocking', 'About 2 in. per ft on paper', 'KS', ['kitchen']),
-        ('KSH-04', 'Pie safe: seal the top first', 'Seal the top gaps from inside, keep vents',
-         'Seal top; leave side vents open', 'Photo and diagram', 'KS', ['kitchen']),
+        ('KSH-04', 'Pie safe: seal the top first', 'Top slit sealed from inside; vents open',
+         'Seal top slit; side vents stay open', 'Photo and diagram', 'KS', ['kitchen']),
         ('KSH-05', 'Owner choice: shelf mounting', 'Three options; the blocking serves all three',
          'Open until the owner chooses', 'Diagrams, equal scale', None, ['kitchen']),
         ('KSH-06', 'Open items and checks on site', 'Measure, confirm or decide before the step named',
@@ -863,14 +870,14 @@ def build_sheets() -> str:
         f'<p>Staged English Builder Plan, Rev R1, {ISSUE_DATE}. Three dark walnut shelves on the south sink wall, between the SE corner upper and the south window, over the 15" base and the dishwasher. Shelf heights, positions and blocking are taken from the shelving write-up of 16 Dec. How the shelves are mounted is <strong>not chosen yet</strong>; the blocking is laid out so every option stays open.</p>'
         '<h2>Order of work</h2>'
         '<ol>'
-        '<li><strong>Seal the pie safe top against rain (required).</strong> From inside, seal the gaps at the top of the old pie safe before the wall is closed over. Leave the side vent openings open for airflow. No work from outside. See KSH-04.</li>'
+        '<li><strong>Seal the pie safe top slit against rain (required).</strong> From inside: clean the joint, press in foam backer rod, run a full-width bead of polyurethane sealant. The round side vents stay open. No work from outside. See KSH-04.</li>'
         '<li><strong>Install the blocking.</strong> Three rows of 2x6 laid flat between studs, 24" to 70" W, centres 54-3/4", 69", 83-1/4". Add the brass-bracket backing too (suggestion), so any mounting can be chosen later. See KSH-02 and KSH-03.</li>'
         '<li><strong>Open-wall check.</strong> Measure and write down every band, stud and box position from the SE corner and from the bare subfloor. A photo with a tape in the frame is requested, not required. See KSH-03.</li>'
         '<li><strong>Close in</strong> with 1/2" drywall only when the kitchen close-in hold is met (kitchen record).</li>'
         '<li><strong>Shelves come last:</strong> after the SE corner upper and its crown, the counter and stone upstand, and the window casing are in. Mount per the owner\'s choice (KSH-05). Measure the real span and set equal 2-1/2" gaps at both ends.</li>'
         '</ol>'
         '<div class="box hold"><div class="box-t">Holds</div>'
-        '<div class="note">Do not close the wall over the pie safe until its top gaps are sealed against rain (owner, 16 Dec). Leave the side vents open.</div>'
+        '<div class="note">Do not close the wall over the pie safe until its top slit is sealed against rain (owner, 16 Dec). The side vents stay open, so build the cover wall tight.</div>'
         '<div class="note">Do not cut walnut to length until the outer edge of the window casing is measured.</div>'
         '<div class="note">Do not drill for brackets until the owner picks the mounting.</div></div>'
         '</div><div class="col">'
@@ -949,23 +956,24 @@ def build_sheets() -> str:
     # ---- KSH-04 ----
     B.append(
         f'<div class="grid-pie"><div class="col">{photo_html()}'
-        '<p class="caption">Site photo, 21 Nov, before the shelf plan: standing in the kitchen facing south. Old pie safe recess with new studs in front of it, window to the right. Not measured; the top of the recess is out of frame.</p>'
+        '<p class="caption">Site photo, not measured. Close-up of the top of the old pie safe, looking up from the kitchen: the sloped top board meets the back boards in a thin slit across the full width, with daylight at its left end. The round vents are on the left side panel.</p>'
         f'<div class="svg-wrap">{pie_diagram()}</div></div><div class="col">'
-        '<h2>Seal the pie safe top before the wall is closed</h2>'
-        '<div class="box hold"><div class="box-t">Required (owner, 16 Dec)</div>'
-        '<div class="note"><strong>Seal the gaps at the top against rain, working from inside.</strong> The outside of the pie safe is two stories up: no work from outside.</div>'
-        '<div class="note"><strong>Leave the side vent openings open</strong> for airflow. Do not screen, block or fully close the recess, so moisture is not trapped.</div>'
-        '<div class="note">The sealing product is the crew\'s pick.</div></div>'
-        '<div class="box sugg"><div class="box-t">Suggestion: how to seal the top (project manager)</div>'
-        '<ol><li>Treat the old paint as lead: mist, hand-scrape loose paint, HEPA vacuum. No dry sanding.</li>'
-        '<li>Plywood or a 2x cut to fit across the top gap.</li>'
-        '<li>Exterior polyurethane sealant at its edges.</li></ol></div>'
+        '<h2>Seal the pie safe top slit before the wall is closed</h2>'
+        '<div class="box hold"><div class="box-t">Required (owner, 16 Dec): all from inside, no outside work</div>'
+        '<ol><li>Mist and hand-scrape loose paint at the joint. Treat the old paint as lead; HEPA vacuum. No dry sanding.</li>'
+        '<li>Press foam backer rod into the slit.</li>'
+        '<li>Run a full-width bead of polyurethane sealant over it.</li>'
+        '<li>If the cleaned slit is wider than about 1/2", fit a wood strip first, then seal.</li></ol>'
+        '<div class="note">Canned spray foam alone is not the seal. No lid and no flashing tape.</div>'
+        '<div class="note"><strong>The three round side vents stay open</strong> for airflow.</div></div>'
+        '<div class="box"><div class="box-t">Because the vents stay open</div>'
+        '<div class="note">The new cover wall is what keeps outside air out of the kitchen. Build it tight: framing, drywall and seams with no open gaps.</div></div>'
         '<div class="box open"><div class="box-t">Requested check (not required)</div>'
-        '<div class="note">Before sealing, shine a flashlight up the top gap and take a photo of where it leads.</div></div>'
+        '<div class="note">Before sealing, shine a flashlight into the slit and take a photo of where it leads.</div></div>'
         '<h2>Seen in the photos, to verify on site (Ph)</h2>'
         '<div class="note">Recess left of the window, from about counter height up, about 26" to 59" W (E).</div>'
-        '<div class="note">A dark open band above the top board; where it ends is not visible.</div>'
-        '<div class="note">Two vent holes in a side panel: these stay open.</div>'
+        '<div class="note">The slit at the top: its width once cleaned.</div>'
+        '<div class="note">Three round vents in the left side panel: these stay open.</div>'
         '<div class="note">Dark, stained wood near the window base; moisture and cause not known.</div>'
         '<div class="box"><div class="box-t">How the shelves relate</div>'
         '<div class="note">The walnut shelves go on the finished wall face after the recess is covered. They are not shelves inside the recess. The kitchen record\'s "no open shelves" (22 Nov) is about the recess itself.</div></div>'
@@ -1005,8 +1013,8 @@ def build_sheets() -> str:
     # ---- KSH-06 ----
     items = [
         ('Shelf mounting M1, M2 or M3', 'Owner, later', 'Shelves (step 5)'),
-        ('Pie safe: where the top gap leads (flashlight photo requested), water damage, exact outline', 'Crew, on site', 'Step 1'),
-        ('Pie safe top seal product (plywood or 2x plus exterior sealant suggested)', 'Crew', 'Step 1'),
+        ('Pie safe: slit width once cleaned (wood strip if over about 1/2"), where it leads (flashlight photo requested)', 'Crew, on site', 'Step 1'),
+        ('Pie safe: water damage and exact outline, about 26" to 59" W', 'Crew, on site', 'Step 1'),
         ('Brass-bracket backing at 33" and 59" W, 46" to 86" (suggestion)', 'Owner or project manager', 'Step 2'),
         ('S1 and S2 height: 42" (electrical record) or 44" (write-up)', 'Electrician and owner', 'Step 2'),
         ('With M3: S1 at about 30" is 3" from the 33" bracket, needs 4"', 'With the mounting choice', 'Step 5'),
