@@ -22,18 +22,24 @@ Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
   - Recorded in `continuity/CURRENT-DECISIONS.md` and `kitchen/SPEC.md` (Concept, §7) by the PM seat.
   - Carried at `d4aae04` (KW-09 S1/S2, KW-10 Step 1).
 - **Sink pendant: SETTLED (Tisa, 16 Dec 2026, 18:44 PT, `[RUL-20261216-09]`).** It sits at the centre of the new sink base, 91-1/2" W, which KW-02 already draws.
-- **Still open, all Tisa's.** The PM seat is bringing these three to her; do not ask in this session.
-  - The West nook: 1 bay or 2 bays.
-  - The Group 1 (Living + Dining) frame profile.
+- **West Nook: two equal panels: SETTLED (Tisa, 16 Dec 2026, 19:01 PT, `[RUL-20261216-13]`).** Her words: "two equal panels sounds fine, but there's the return that's also empty".
+  - Recorded in `continuity/CURRENT-DECISIONS.md` section B by the PM seat.
+  - The sheets draw two equal 25-3/4" bays with one centre stile, and a 3-1/4" corner stile at the step corner (millwork review).
+  - The records say "about 26-1/8"". The 3/8" difference comes from the corner stile: the nook face of that stile shows 2-1/2" instead of 1-3/4". The nook bays now match the 25-3/4" step bay.
+  - Her second clause ("the return that's also empty") is still open in CURRENT-DECISIONS, and the PM seat is asking her about it. The Step return stays one bay, as drawn.
+- **W2-N (root's clause, 16 Dec 2026, in `electrical/SPEC.md` cable B and CURRENT-DECISIONS):** centre 5-3/4" E of the bare west studs (window 5-1/2" to 6-1/2"), about 4-1/8" to 5-1/8" from the stone face. Taped reach to the range-side counter end 23-1/2" or less (code 24"). The box sits on new 2x blocking, never on the corner post. If the post face is more than 4-1/2" from the bare studs: stop and ask. Carried at `a6884c4`.
+- **Still open, all Tisa's.** The PM seat is bringing these to her; do not ask in this session.
+  - The Group 1 (Living + Dining) frame profile (she decides at the store).
   - Whether the whole-unit rollup (KW-01, KW-11) stays on this kitchen plan.
+  - Which "return" her nook clause means.
 
 ## Files
 
 | File | SHA-256 |
 |---|---|
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `e7b8814d8285e4c21c6629afaf5ed9152ddf7690a592f86816e0e41c3189d38f` |
-| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `07a3fcd73ca57920b7137e95f4b1c316a5c0e68d317a864b2e19730e1c51df68` |
-| `src/build_kitchen_whole_unit_wainscot_plan.py` | `1fab6baaa267018525baaef434124046fb6f27f885764ad7a2597c4b73180e7f` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.html` | `0d4bd6a70d42bc1d48b60e83b8ecaad376df532abf11dc5e7779338cdce8db20` |
+| `Unit4-Kitchen-and-Whole-Unit-Wainscot-Crown-Plan-Sheets_R1_EN.pdf` (12 pages) | `67bc458d7ca52aea52731e2a51a3f7bb0093231a0e790ed9fbbcffd916e4e2d3` |
+| `src/build_kitchen_whole_unit_wainscot_plan.py` | `fadf978bcb62e0a96205cee3ed2c561ab675528758c50a48ec21753aa995c675` |
 
 As-authored (to-triage) hashes, kept for provenance: PDF `decdafa37b15…`, HTML `07639b405e52…`, source tar `a80979581100…`. The first commit on the branch holds those bytes unchanged.
 
@@ -259,3 +265,29 @@ The generator writes the HTML and the plain-Chrome PDF into this folder and runs
   - The KW-11 North-base note could move onto its own line (next revision).
 - **Review status: Blocking: None on the final sheets.** All three roles passed in round 6, and Records confirmed the post-review wording change in round 7.
 - Staged for Tisa. Not merged, not published, no Spanish.
+
+## Fix pass after round 7 (16 Dec 2026, commit `a6884c4`)
+
+Inputs came from the PM seat (Claude Code, Fable 5.2): root's W2-N clause, Tisa's two-panel nook ruling, and a millwork review by the PM seat's Claude Opus subagent, which used outside research.
+
+- **Records re-hashed before relying on them** (SHA-256):
+  - `electrical/SPEC.md` `d103cec4dc50…`
+  - `continuity/CURRENT-DECISIONS.md` `1edbe921925c…`
+  - `kitchen/SPEC.md` `dae7c5b4a66e…`
+- **West Nook: two equal 25-3/4" bays.**
+  - Stiles: south end 0" to 2-1/2"; centre 28-1/4" to 30-3/4" N.
+  - The 3-1/4" corner stile, ripped from 1×4, sits on the nook side at 56-1/2" to 59-3/4" N. The step stile butts its face, so both faces show 2-1/2".
+  - Stile count: 8 × 1×3 plus 1 corner stile from the spare 1×4 stick. The order stays at 12 × 8-ft.
+  - W-NOOK stays at 44" N, in the north bay (bay centre 43-5/8").
+- **W2-N reach:** now "23-1/2" or less" on KW-04, KD-1 and KW-11 row 6. KW-04 adds the corner-post stop rule.
+- **Millwork findings taken:**
+  - rip only the base and the 1 corner stile (the KW-03 note and subtitle, the KW-10 header);
+  - smooth Level 5 drywall in the bays (KW-03);
+  - KD-4: the cap stands 1-1/2" proud, so self-return it at a thinner casing (check on site);
+  - the spare crown stick covers a recut (KW-10);
+  - the fridge pier stays base only.
+- **Millwork finding not taken:** a 1×10 base at 9-1/4". The plan keeps a 1×12 ripped to 9-1/2", which the review allowed.
+- **Priming:** Tisa's "prime it after it's on" comment was about the dry-room picture-frame moulding. The whole-unit rollup sheets (KW-01, KW-11) print no priming rule. The kitchen KW-10 Step 4 pre-prime comes from the 16 Dec kitchen owner record, §3.
+- **Picture rail:** the sheets show none in the Kitchen. The 103-1/2" / 104" rails on KW-01 belong to Groups 1 and 3.
+- **Checks:** generator audit 0; `check_print_sheets.py` 0; `fast_preflight.py` ok; all 12 pages rasterized and looked at.
+- Review round 8 (Build, Reader, Records) runs on this candidate.
