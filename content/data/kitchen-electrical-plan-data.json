@@ -576,9 +576,9 @@
         "breaker_type": "AFCI-Only (same as #11)",
         "eaton_cat": "BRN120AFCS",
         "cable": "12/2 Cu Yellow",
-        "serves_en": "Dining Room Outlets (D1-D4: D2, D3 new; D1, D4 existing, re-fed) and the Hallway outlet H1 (Plain White TR @ 18\" AFF); 12/2 Romex fished from old-work boxes to JB-COMMON, spliced there and landed now; no empty tube in any wall",
-        "serves_es": "Contactos del Comedor (D1-D4: D2, D3 nuevos; D1, D4 existentes, realimentados) y el contacto del Pasillo H1 (Blanco @ 18\" AFF); Romex 12/2 pasado desde cajas de remodelación a JB-COMMON, empalmado ahí y conectado ahora; sin tubo vacío en ningún muro",
-        "serves_ru": "Розетки столовой (D1-D4: D2, D3 новые; D1, D4 существующие, переподключаются) и розетка коридора H1 (белая @ 18\" AFF); Romex 12/2 протянут от коробок для готовых стен до JB-COMMON, соединён там и подключён сейчас; без пустых труб в стенах"
+        "serves_en": "Dining Room 3 outlets (O-1, O-2, O-3; none on the Dining Subpanel wall) and the Hallway outlet H1 (on the hallway wall opposite the bathroom); 12/2 Romex fished from old-work boxes to JB-COMMON, spliced there and landed now; no empty tube in any wall",
+        "serves_es": "3 contactos del Comedor (O-1, O-2, O-3; ninguno en el muro del Subtablero Comedor) y el contacto del Pasillo H1 (en el muro del pasillo frente al baño); Romex 12/2 pasado desde cajas de remodelación a JB-COMMON, empalmado ahí y conectado ahora; sin tubo vacío en ningún muro",
+        "serves_ru": "3 розетки столовой (O-1, O-2, O-3; на стене щитка столовой розеток нет) и розетка коридора H1 (на стене коридора напротив ванной); Romex 12/2 протянут от коробок для готовых стен до JB-COMMON, соединён там и подключён сейчас; без пустых труб в стенах"
       },
       {
         "space": 13,
@@ -1275,11 +1275,11 @@
       "mount": "Metal 4-11/16 in square, 2-1/8 in deep (42.0 cu in; planned fill 32 5/8) junction box, bonded (ground pigtail to its green screw); room cable counts are planned, a box that gets more cables steps up to a 6x6x4; blank cover, nailed to a joist or blocking on Catwalk Spine above insulation with blue flag",
       "circuits_served": [
         "Bedroom and Living outlets (#11)",
-        "Dining and Hallway outlets (#12)"
+        "Dining Room 3 outlets (O-1, O-2, O-3; none on the Dining Subpanel wall) and Hallway outlet H1 (opposite the bathroom) (#12)"
       ],
-      "en": "Common receptacle junction on the spine: #11 (Bedroom, Living) and #12 (Dining, Hallway) each splice to their own home run; check fill.",
-      "es": "Caja común en la troncal: #11 (recámara, sala) y #12 (comedor, pasillo), cada uno empalmado a su propia línea; revisa el llenado.",
-      "ru": "Общая коробка на магистрали: #11 (спальня, гостиная) и #12 (столовая, коридор), каждая на свою линию; проверьте заполнение."
+      "en": "Common receptacle junction on the spine: #11 (Bedroom, Living) and #12 (Dining Room 3 outlets O-1, O-2, O-3, none on the Dining Subpanel wall, plus Hallway outlet H1 on the hallway wall opposite the bathroom) each splice to their own home run; check fill.",
+      "es": "Caja común en la troncal: #11 (recámara, sala) y #12 (3 contactos del comedor O-1, O-2, O-3, ninguno en el muro del Subtablero Comedor, más el contacto del pasillo H1 en el muro del pasillo frente al baño), cada uno empalmado a su propia línea; revisa el llenado.",
+      "ru": "Общая коробка на магистрали: #11 (спальня, гостиная) и #12 (3 розетки столовой O-1, O-2, O-3, без розеток на стене щитка столовой, плюс розетка коридора H1 на стене коридора напротив ванной), каждая на свою линию; проверьте заполнение."
     }
   ],
   "planned_wire_routes": [
@@ -2389,10 +2389,10 @@
           108.0
         ]
       ],
-      "hold_active": true,
-      "en": "Orthogonal attic spine to JB-COMMON. #11 serves the Bedroom and Living outlets only (L2/L5, Bed B1–B5 @ 11-1/2 in black horizontal). Dining outlets D1–D4 and the Hallway outlet H1 @ 18 in are on breaker #12 (DINING-R), also fished to JB-COMMON. One pass (changed 2026-12-16): 12/2 Romex fished from each old-work box to JB-COMMON, spliced there to the circuit home run and landed on its breaker now; no empty tube in any wall.",
-      "es": "Troncal ortogonal en ático hacia JB-COMMON. #11 alimenta solo los contactos de Recámara y Sala (L2/L5, Recámara B1–B5 @ 11-1/2 pulg.). Los contactos del comedor D1–D4 y el del pasillo H1 @ 18 pulg. van en el interruptor #12 (DINING-R), también pasados a JB-COMMON. Una sola pasada (cambio del 2026-12-16): Romex 12/2 pasado desde cada caja de remodelación a JB-COMMON, empalmado ahí a la línea del circuito y conectado ahora a su interruptor; sin tubo vacío en ningún muro.",
-      "ru": "Ортогональная магистраль чердака к JB-COMMON. #11 питает только розетки спальни и гостиной (L2/L5, спальня B1–B5 @ 11-1/2\"). Розетки столовой D1–D4 и розетка коридора H1 @ 18\" — на автомате #12 (DINING-R), тоже протянуты к JB-COMMON. Один проход (изменено 2026-12-16): Romex 12/2 соединён в JB-COMMON и подключён к автомату сейчас; без пустых труб в стенах.",
+      "hold_active": false,
+      "en": "Orthogonal attic spine to JB-COMMON. #11 serves the Bedroom and Living outlets only (L2/L5, Bed B1–B5 @ 11-1/2 in black horizontal). The three Dining Room outlets (O-1, O-2, O-3; none on the Dining Subpanel wall) and the Hallway outlet H1 (on the hallway wall opposite the bathroom) are on breaker #12 (DINING-R), also fished to JB-COMMON. One pass (changed 2026-12-16): 12/2 Romex fished from each old-work box to JB-COMMON, spliced there to the circuit home run and landed on its breaker now; no empty tube in any wall.",
+      "es": "Troncal ortogonal en ático hacia JB-COMMON. #11 alimenta solo los contactos de Recámara y Sala (L2/L5, Recámara B1–B5 @ 11-1/2 pulg.). Los tres contactos del comedor (O-1, O-2, O-3; ninguno en el muro del Subtablero Comedor) y el contacto del pasillo H1 (en el muro del pasillo frente al baño) van en el interruptor #12 (DINING-R), también pasados a JB-COMMON. Una sola pasada (cambio del 2026-12-16): Romex 12/2 pasado desde cada caja de remodelación a JB-COMMON, empalmado ahí a la línea del circuito y conectado ahora a su interruptor; sin tubo vacío en ningún muro.",
+      "ru": "Ортогональная магистраль чердака к JB-COMMON. #11 питает только розетки спальни и гостиной (L2/L5, спальня B1–B5 @ 11-1/2\"). Три розетки столовой (O-1, O-2, O-3; на стене щитка столовой розеток нет) и розетка коридора H1 (на стене коридора напротив ванной) — на автомате #12 (DINING-R), тоже протянуты к JB-COMMON. Один проход (изменено 2026-12-16): Romex 12/2 соединён в JB-COMMON и подключён к автомату сейчас; без пустых труб в стенах.",
       "waypoints": [
         [
           147.0,
@@ -2445,10 +2445,10 @@
           108.0
         ]
       ],
-      "hold_active": true,
-      "en": "Circuit 12 (DINING-R): Dining Room outlets D1–D4 and the Hallway outlet H1 @ 18 in, fished from old-work boxes to JB-COMMON, spliced there to the circuit 12 home run and landed on breaker 12 now (one pass, Rev R15). The home run follows the circuit 11 attic spine to the panel.",
-      "es": "Circuito 12 (DINING-R): contactos del comedor D1–D4 y el contacto del pasillo H1 @ 18 pulg., pasados desde cajas de remodelación a JB-COMMON, empalmados ahí a la línea del circuito 12 y conectados ahora al interruptor 12 (una sola pasada, Rev R15). La línea sigue la troncal del circuito 11 en el ático hasta el tablero.",
-      "ru": "Цепь 12 (DINING-R): розетки столовой D1–D4 и розетка коридора H1 @ 18\", протянуты к JB-COMMON, соединены там с линией цепи 12 и подключены к автомату 12 сейчас (один проход, Rev R15). Линия идёт по чердачной магистрали цепи 11 до щита.",
+      "hold_active": false,
+      "en": "Circuit 12 (DINING-R): three Dining Room outlets (O-1, O-2, O-3; none on the Dining Subpanel wall) and the Hallway outlet H1 (on the hallway wall opposite the bathroom), fished from old-work boxes to JB-COMMON, spliced there to the circuit 12 home run and landed on breaker 12 now (one pass, Rev R15). The home run follows the circuit 11 attic spine to the panel.",
+      "es": "Circuito 12 (DINING-R): tres contactos del comedor (O-1, O-2, O-3; ninguno en el muro del Subtablero Comedor) y el contacto del pasillo H1 (en el muro del pasillo frente al baño), pasados desde cajas de remodelación a JB-COMMON, empalmados ahí a la línea del circuito 12 y conectados ahora al interruptor 12 (una sola pasada, Rev R15). La línea sigue la troncal del circuito 11 en el ático hasta el tablero.",
+      "ru": "Цепь 12 (DINING-R): три розетки столовой (O-1, O-2, O-3; на стене щитка столовой розеток нет) и розетка коридора H1 (на стене коридора напротив ванной), протянуты к JB-COMMON, соединены там с линией цепи 12 и подключены к автомату 12 сейчас (один проход, Rev R15). Линия идёт по чердачной магистрали цепи 11 до щита.",
       "waypoints": [
         [
           147.0,
@@ -2797,7 +2797,7 @@
       "id": "DINING-R",
       "breaker_sku": "Eaton BRN120AFCS (20A AFCI-Only)",
       "wire_gauge_color": "12/2 Yellow Romex, fished to JB-COMMON",
-      "mud_ring_or_box": "Old-work boxes, 20 cu in or more (Dining D1–D4; Hallway H1 18 in)",
+      "mud_ring_or_box": "Old-work boxes, 20 cu in or more (Dining Room 3 outlets: O-1, O-2, O-3, none on Dining Subpanel wall; Hallway outlet H1 on hallway wall opposite bathroom)",
       "yoke_termination": "SPLICE AT JB-COMMON AND LAND NOW (one pass, changed 2026-12-16)",
       "sharpie_tag_en": "#12 DINING-R DINING / HALL",
       "sharpie_tag_es": "#12 COMEDOR / PASILLO"
