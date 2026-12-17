@@ -9,14 +9,15 @@ Source: `electrical/SPEC.md` section "Rev R15 change, 2026-12-16: the whole unit
 - **Attic boxes:** the Kitchen Light Box (4-11/16″ × 2-1/8″) splices the four room-light feeds now; 11 to 14 splice in JB-COMMON, JB-BATH and JB-LAUNDRY now.
 - **Change box** (STOP style, EN and ES) at the top of the Builder and Guided plans and in the Interactive plan. The two STOP boxes stay; their feeder line now names the south-stud bore.
 - **Not changed (conflict for root):** circuits 1 and 3 still leave the lower NORTH side, per Tisa's 2026-12-14 words in CURRENT-DECISIONS; the R15 knockout table says the north side is closed and lists 1, 2A, 3, 4, 5 at the bottom.
+- Gate 12 visual baselines for kitchen-electrical updated after looking at the captures (the change box moves the page down).
 - Checks: fast_preflight ok; interactive 14/14; airlock 16/16; figure check: no new findings against main; packets: 74 existing problems plus 32 from the new change-box front page (the same kind as the existing STOP-box pages).
 
 | Artifact | Pages | Bytes | SHA-256 (first 16) |
 |---|---:|---:|---|
-| builder-en.pdf | 29 | 2447972 | 6a2aacaed511bbe4 |
-| builder-es.pdf | 31 | 2503224 | d9f781dc3d161f50 |
-| diy-en.pdf | 28 | 2641026 | 50a7581933a87f1b |
-| diy-es.pdf | 28 | 2764618 | 42565c7b4f73161f |
+| builder-en.pdf | 29 | 2447972 | 270ea2f55f550ea5 |
+| builder-es.pdf | 31 | 2503226 | 5ab4cd3664319d0d |
+| diy-en.pdf | 28 | 2641026 | 26528d3a79b48efc |
+| diy-es.pdf | 28 | 2764618 | 63d069325497e765 |
 
 ## 2026-12-16 · `Rev R14.4`: the 16 Dec decisions drawn into the Builder, Guided and Interactive plans
 

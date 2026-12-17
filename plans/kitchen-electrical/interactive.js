@@ -1163,7 +1163,7 @@
   /* ---------- Render and live refresh ---------- */
   /* Crew-facing change box, 16 Dec 2026 (electrical/SPEC.md Rev R15). */
   function changeBox(){
-    const t=S.lang==='es'?['CAMBIO 16 dic 2026: una sola pasada','Cambio del 16 dic 2026: toda la unidad se cablea y se conecta en una sola pasada.','No hay espera de Etapa 2.','El alimentador entra por el costado sur del Dining Subpanel.','Los tubos A y D no se instalan.']:['CHANGED 16 Dec 2026: one pass','Changed 16 Dec 2026: the whole unit is wired and connected in one pass.','There is no Stage 2 hold.','The feeder enters the south side of the Dining Subpanel.','Conduit A and Conduit D are not installed.'];
+    const t=S.lang==='es'?['CAMBIO 16 dic 2026: una sola pasada','Cambio del 16 dic 2026: toda la unidad se cablea y se conecta en una sola pasada.','No hay espera de Etapa 2.','El alimentador entra por el costado sur del Subtablero del comedor.','Los tubos A y D no se instalan.']:['CHANGED 16 Dec 2026: one pass','Changed 16 Dec 2026: the whole unit is wired and connected in one pass.','There is no Stage 2 hold.','The feeder enters the south side of the Dining Subpanel.','Conduit A and Conduit D are not installed.'];
     return '<div role="alert" class="ke-change" style="border:4px solid #b00020;background:#fff0f0;color:#000;padding:10px 14px;margin:0 0 12px;font:600 15px/1.4 system-ui,sans-serif"><div style="font-size:18px;color:#b00020">'+esc(t[0])+'</div><ul style="margin:.3em 0 0 1.1em;padding:0">'+t.slice(1).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
   }
   function render(host,ctx){
