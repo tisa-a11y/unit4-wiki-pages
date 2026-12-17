@@ -76,8 +76,8 @@ tr{break-inside:avoid;page-break-inside:avoid}
  .svg-frame svg{min-width:0!important}}
 '''
 
-EV_WORDS = {'rec': 'Spec', 'lock': 'LOCKED', 'model': 'Scan', 'obs': 'Photo', 'inf': 'Calc', 'prop': 'OPEN',
-            'unk': 'Field', 'hold': 'HOLD'}
+EV_WORDS = {'rec': 'RULE', 'lock': 'LOCKED', 'model': 'VERIFY', 'obs': 'VERIFY', 'inf': 'RULE', 'prop': 'OPEN',
+            'unk': 'VERIFY', 'hold': 'HOLD'}
 
 FIGURES = []
 
@@ -136,23 +136,24 @@ def legend(fid, study=False, schematic=False, new=True, outlets=None, history=Fa
     """Line-meaning and tag legend defined cleanly for the site reader."""
     items = [('ret', 'Retained: existing trim stays')]
     if new:
-        items.append(('new', 'New: locked trim line'))
+        items.append(('new', 'New: settled layout (1-3/4" drawn)'))
     if schematic:
-        items.append(('sch', 'New: tape wall width first'))
+        items.append(('sch', 'New: untaped span — verify first'))
     if study:
         items.append(('study', 'OPEN: recommended layout option'))
-    items += [('hold', 'HOLD or no-fastener zone'), ('ctx', 'Context: furniture outline')]
+    items += [('hold', 'HOLD or pins-only zone'), ('ctx', 'Context: furniture outline')]
     col_w = 250
     cols = 2
     rows = (len(items) + cols - 1) // cols
-    ev_items = (('lock', 'LOCKED', 'owner decision'), ('lock', 'DECIDED', 'decided room band'),
-                ('rec', 'Spec', 'in room or electrical spec'), ('obs', 'Photo', 'seen in photo, verify'),
-                ('model', 'Scan', 'from floor scan, tape first'), ('prop', 'OPEN', 'open choice or field check'),
-                ('hold', 'HOLD', 'hold until prerequisite clears'), ('unk', 'Field', 'write in from tape'))
+    ev_items = (('lock', 'LOCKED', 'settled owner decision'),
+                ('lock', 'DECIDED', 'settled room band or datum'),
+                ('prop', 'OPEN', 'open choice (owner or site)'),
+                ('hold', 'HOLD', 'hold until prerequisite clears'),
+                ('unk', 'VERIFY', 'measure on site with steel tape'))
     ev_rows = (len(ev_items) + cols - 1) // cols
-    out_items = [('plate', 'new outlet: horizontal in 4" gap'),
-                 ('exist', 'existing outlet spot: horizontal, verify'),
-                 ('patch', 'unused old hole: patch flush before trim')]
+    out_items = [('plate', 'new outlet: horizontal in 4" gap above baseboard'),
+                 ('exist', 'existing outlet spot: horizontal, verify in field'),
+                 ('patch', 'unused old hole: patch flush before priming')]
     out_items = [it for it in out_items if outlets and it[0] in outlets]
     w = 24 + col_w * cols
     h = 16 + rows * 26 + 24 + ev_rows * 24 + 6 + (26 + len(out_items) * 22 if out_items else 0)
@@ -174,7 +175,7 @@ def legend(fid, study=False, schematic=False, new=True, outlets=None, history=Fa
             g.rect(x, y, 34, 14, fill='none', stroke=C['ctx'], sw=1.1, dash='2 3')
         g.text(x + 42, y + 11.5, label, size=11.5)
     y0 = 16 + rows * 26 + 8
-    g.text(12, y0 + 1, 'Status and measurement tags', size=11.5, weight=700)
+    g.text(12, y0 + 1, 'Status and field-check tags', size=11.5, weight=700)
     for i, (kind, word, expl) in enumerate(ev_items):
         x = 12 + (i % cols) * col_w
         y = y0 + 22 + (i // cols) * 24

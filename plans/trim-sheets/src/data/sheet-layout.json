@@ -3,7 +3,7 @@
   "LR-00": [
    {
     "sid": "LR-00",
-    "title": "Cover: locked rules & field checks",
+    "title": "Cover: settled rules & open choices",
     "blocks": [
      0,
      1,
@@ -31,25 +31,27 @@
   "LR-01": [
    {
     "sid": "LR-01",
-    "title": "Vertical heights & frame corners",
+    "title": "Vertical heights, margins & corners",
     "blocks": [
      0,
      1,
-     2
+     2,
+     3
     ]
    },
    {
     "sid": "LR-01a",
-    "title": "Frame corner & tape-fit order",
+    "title": "Frame corner & tape-fit sequence",
     "blocks": [
-     3
+     4,
+     5
     ]
    }
   ],
   "LR-02": [
    {
     "sid": "LR-02",
-    "title": "Living north (LN): 1:2:1 vs 3 bays",
+    "title": "North wall: bay options & switch check",
     "blocks": [
      0,
      1,
@@ -58,37 +60,46 @@
      4,
      5
     ]
+   },
+   {
+    "sid": "LR-02a",
+    "title": "North wall: bay options & switch check, continued",
+    "blocks": [
+     6
+    ]
    }
   ],
   "LR-03": [
    {
     "sid": "LR-03",
-    "title": "Living south (LS): 170\" fireplace",
+    "title": "South fireplace wall & overmantel",
     "blocks": []
    },
    {
     "sid": "LR-03a",
-    "title": "Living south (LS): overmantel detail",
+    "title": "South fireplace wall: rules & field checks",
     "blocks": [
      0,
      1,
      2,
      3,
-     4
+     4,
+     5,
+     6
     ]
    },
    {
     "sid": "LR-03b",
-    "title": "Living south (LS): 170\" fireplace, continued",
+    "title": "South fireplace wall: overmantel detail",
     "blocks": [
-     5
+     7
     ]
    }
   ],
   "LR-04": [
    {
     "sid": "LR-04",
-    "title": "Living west (LW): pocket-door wall",
+    "title": "West pocket-door wall & pier section",
     "blocks": [
      0,
      1,
@@ -98,7 +109,7 @@
    },
    {
     "sid": "LR-04a",
-    "title": "Living west (LW): pocket-pier detail",
+    "title": "West pocket-door wall: pier detail",
     "blocks": [
      4
     ]
@@ -127,7 +138,7 @@
   "LR-06": [
    {
     "sid": "LR-06",
-    "title": "Schedule & Living + Dining takeoff",
+    "title": "Frame schedule, profile candidates & takeoff",
     "blocks": [
      0,
      1,
@@ -137,10 +148,16 @@
    },
    {
     "sid": "LR-06a",
-    "title": "Stock, fastening & order of work",
+    "title": "Open profile candidates (store choice)",
     "blocks": [
      4,
-     5,
+     5
+    ]
+   },
+   {
+    "sid": "LR-06b",
+    "title": "Fastening schedule & site order of work",
+    "blocks": [
      6,
      7,
      8,
