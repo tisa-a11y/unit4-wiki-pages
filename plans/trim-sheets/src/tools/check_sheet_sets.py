@@ -205,6 +205,14 @@ def main():
     if src_hits:
         bad += len(src_hits)
         print('SOURCE HYGIENE FAIL:', src_hits)
+    type3_hits = []
+    for pdf_f in sorted(OUT.glob('*/*_EN.pdf')):
+        t3_n = len(re.findall(rb'/Subtype\s*/Type3\b', pdf_f.read_bytes()))
+        if t3_n:
+            type3_hits.append(f'{pdf_f.name}:Type3={t3_n}')
+    if type3_hits:
+        bad += len(type3_hits)
+        print('PDF TYPE3 FONT FAIL (causes blobby PDF.js glyphs):', type3_hits)
     if '--json' in sys.argv:
         pathlib.Path(sys.argv[sys.argv.index('--json') + 1]).write_text(json.dumps(report, indent=1))
     print('CHECKS', 'PASS' if bad == 0 else f'FAIL ({bad})')

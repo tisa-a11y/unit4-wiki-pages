@@ -12,7 +12,7 @@ CSS = r'''
  @bottom-right{content:"Page " counter(page) " of " counter(pages);font-family:'DejaVu Sans','IBM Plex Sans',sans-serif;font-size:8.5pt;color:#5d686d}}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg)}
-body{font-family:'DejaVu Sans','IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+body{font-family:'DejaVu Sans','IBM Plex Sans','Helvetica Neue',Helvetica,Arial,sans-serif;
  font-size:15px;line-height:1.5;color:var(--fg);-webkit-text-size-adjust:100%}
 main.document-flow{max-width:1080px;margin:0 auto;padding:22px 28px 48px}
 .title-banner{border-bottom:2.5px solid var(--primary);padding-bottom:10px;margin-bottom:12px}

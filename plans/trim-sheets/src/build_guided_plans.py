@@ -872,7 +872,7 @@ def build_rooms(data: dict[str, dict]) -> list[dict]:
 
 CSS = """
 *{box-sizing:border-box}
-html{background:#edf2f0;color:#18262d;font:14px/1.38 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;scroll-behavior:smooth}
+html{background:#edf2f0;color:#18262d;font:14px/1.38 "Helvetica Neue",Helvetica,Arial,sans-serif;scroll-behavior:smooth}
 body{margin:0}
 nav.roombar{position:sticky;top:0;z-index:10;background:#102e3d;color:#fff;padding:4px 10px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}
 nav.roombar a{color:inherit;background:transparent;border:0;text-decoration:none;font:700 12.5px/1.15 inherit;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:6px 10px;white-space:nowrap}
@@ -897,7 +897,7 @@ dl.fact-box dt{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-
 dl.fact-box dd{margin:0;font-size:12.5px;line-height:1.34;color:#1c333d}
 footer.sheet-foot{margin-top:8px;padding-top:6px;border-top:1px solid #e0ebe8;font-size:11.8px;color:#415c67;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .legend-key{font-weight:700;color:#125e73}
-svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+svg text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
 a:focus-visible{outline:3px solid #ec853a;outline-offset:2px}
 @media(prefers-color-scheme:dark){
  html{background:#10171a;color:#e7eff1}

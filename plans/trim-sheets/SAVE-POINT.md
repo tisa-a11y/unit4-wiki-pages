@@ -3,7 +3,7 @@
 - **Status:** **DRAFT STAGED FOR OWNER REVIEW — DO NOT PUBLISH OR MERGE WITHOUT TISA'S GO** (`[RUL-20261206-11]`)
 - **Bead:** `unit4-xtm` (`unit4-dm0` and `unit4-7b9` folded into `unit4-xtm` by root on `2026-12-17T08:07Z`)
 - **Branch & Draft PR:** `trim-sheets-dec15-handoff` in `tisa-a11y/unit4-wiki-pages`, Draft PR `#72` (`https://github.com/tisa-a11y/unit4-wiki-pages/pull/72`)
-- **UTC watermark:** `2026-12-17T11:20:00Z`
+- **UTC watermark:** `2026-12-17T11:37:00Z`
 - **Authoring seat:** Google Antigravity (desktop app), Gemini 4 Carbon (High), conversation `2adc9125-d8bc-4fd0-9831-dcd664ad59ef` (`BEADS_ACTOR=ag-mbp-2adc9125`)
 - **Skills loaded (`~/.gemini/config/skills/`):** `skill-routing` (`2026-12-16-r1`), `plan-producer` (`2026-12-16-r36` + `references/plan-type-specs.md` + `references/review-checklist.md` + `references/page-usefulness-audit.md`), `unit4-plan-producer` (`2026-12-16-r17`), `builder-drawings` (`2026-12-16-r11`), `millwork-paneling-moulding` (`2026-12-08-r4`), `unit4-ux-ui-and-usability` (`2026-12-16-r10`), `trade-carpentry` (`2026-12-04-r1`), `interior-designer` (`2026-12-16-r6`), `sf-code-check` (`2026-12-16-r7`), `using-git-worktrees` (`2026-12-04-r5`).
 
@@ -49,35 +49,35 @@ Heights are measured in inches above the finished floor (`AFF` on Builder Plans;
 
 | File | Wall Pages (`1` Wall / Page, `1/2" = 1'-0"`) | SHA-256 |
 |---|---|---|
-| `living-room/Unit4-Living-Room-Trim-Guided-Plan_R3_EN.html` | `4` pages (`South Fireplace`, `North`, `West Pocket Doors`, `East Bay`) | `64a3bfe96501eb118873aa5d1afb2778f288a1a120a1c8028886e9aacd216e50` |
-| `living-room/Unit4-Living-Room-Trim-Guided-Plan_R3_EN.pdf` | `4` Letter landscape pages (`1` wall/page) | `a1af02a2bd2c1b557620fad82898ea26c44bfa05d209b484e3f148c9492afb4d` |
-| `dining-room/Unit4-Dining-Room-Trim-Guided-Plan_R3_EN.html` | `4` pages (`South Buffet`, `East Pocket Doors`, `North`, `West Subpanel HOLD`) | `3283ffea947458fd4a9a7b630db90a39a60cf7c2a7408ba179670c87e480b50a` |
-| `dining-room/Unit4-Dining-Room-Trim-Guided-Plan_R3_EN.pdf` | `4` Letter landscape pages (`1` wall/page) | `833efd1fde39a55f90fcb78643c0201be4a592c39691e54cf49a1d4f8e290616` |
-| `bedroom/Unit4-Bedroom-Trim-Guided-Plan_R4_EN.html` | `4` pages (`North Headboard`, `South`, `East Bay`, `West Entry & Closet`) | `63426fce51e3621410c3833bae166200f57f220ac5468ef015f34cd61c199ae3` |
-| `bedroom/Unit4-Bedroom-Trim-Guided-Plan_R4_EN.pdf` | `4` Letter landscape pages (`1` wall/page) | `f8a463ca566c5581963ab4a87539feac9b9490ad29f2d6898639109c79c449ed` |
-| `hallway/Unit4-Hallway-Trim-Guided-Plan_R5_EN.html` | `3` pages (`East Entry`, `North Doors`, `South Gallery`) | `1a8967ecbd4603c84e58232ad372e0e3c5a29d95d8388e2504664e92400b19ad` |
-| `hallway/Unit4-Hallway-Trim-Guided-Plan_R5_EN.pdf` | `3` Letter landscape pages (`1` wall/page) | `6c0f85b670e2203c114e541a1ae48e78bbd3bbe87662e7945b3abe49bfc2f87c` |
-| `src/build_guided_plans.py` | 1-wall-per-page `1:1` scale Guided Plan HTML/SVG/PDF generator | `7a18450240656a9aa345593f299e5a729d84cc3337fdd06de561b4bcb0678714` |
+| `living-room/Unit4-Living-Room-Trim-Guided-Plan_R3_EN.html` | `4` pages (`South Fireplace`, `North`, `West Pocket Doors`, `East Bay`) | `57e361ab661831ce52222fdf5f63a4ac2775b6f8045861d32fdbfe1ef1124d63` |
+| `living-room/Unit4-Living-Room-Trim-Guided-Plan_R3_EN.pdf` | `4` Letter landscape pages (`1` wall/page, `Type3=0`) | `9ae513ba1eb0cda55a70330746c3968eb1c235577791cc6ad2c537f5b3e527cc` |
+| `dining-room/Unit4-Dining-Room-Trim-Guided-Plan_R3_EN.html` | `4` pages (`South Buffet`, `East Pocket Doors`, `North`, `West Subpanel HOLD`) | `a6008a5ac6bc6d3ece24ee0d72cb019772adb5868e817e5d9acbffc13509cab1` |
+| `dining-room/Unit4-Dining-Room-Trim-Guided-Plan_R3_EN.pdf` | `4` Letter landscape pages (`1` wall/page, `Type3=0`) | `fd0c3929fb442e19968dfbe793e7b6514cd49d3a9d99d645a29ad35e3f3e740f` |
+| `bedroom/Unit4-Bedroom-Trim-Guided-Plan_R4_EN.html` | `4` pages (`North Headboard`, `South`, `East Bay`, `West Entry & Closet`) | `e43a94197e48614c1a9aa4b9611862c40ef11607dbb0de5711dba4b52607c270` |
+| `bedroom/Unit4-Bedroom-Trim-Guided-Plan_R4_EN.pdf` | `4` Letter landscape pages (`1` wall/page, `Type3=0`) | `43f1ca6c612a11a088c9d53d408cdb5b5df5f822c9e08c3d6824021f31545ac3` |
+| `hallway/Unit4-Hallway-Trim-Guided-Plan_R5_EN.html` | `3` pages (`East Entry`, `North Doors`, `South Gallery`) | `98d10134926c30058b3fdc44867ae258d3d66f8285936116279b47f50616e16a` |
+| `hallway/Unit4-Hallway-Trim-Guided-Plan_R5_EN.pdf` | `3` Letter landscape pages (`1` wall/page, `Type3=0`) | `9da0b84fda4013ca8bb88dea4aa24ddb68c954099f17eba9926f6f90791f8e16` |
+| `src/build_guided_plans.py` | 1-wall-per-page `1:1` scale Guided Plan HTML/SVG/PDF generator | `9ec136fffb4afa4b6c76ee97a63d4c71b667db5c4ecd3f63442bec9a03e27ebd` |
 | `src/tools/update_wiki_documents_json.py` | Dual-listing & `pdf-files.json` updater | `caccbf700c6d67a60464eb699bac9bac2bc8ebaf9f7c2db5a3640c3ddc10d484` |
 
-### 3B. Reissued English Builder Plans (`61` Letter landscape pages)
+### 3B. Reissued English Builder Plans (`61` Letter landscape pages, `Type3=0`)
 
 | File | Pages / Role | SHA-256 |
 |---|---|---|
-| `living-room/Unit4-Living-Room-Trim-Plan-Sheets_R3_EN.html` | `17` sheets (`LR-00`..`LR-06b`) | `397fcaea3e5e2eac170f63e109f0ba1394781c976635aff9f238b084d583c2c6` |
-| `living-room/Unit4-Living-Room-Trim-Plan-Sheets_R3_EN.pdf` | `17` Letter landscape pages | `9f53e08780b4b66dfd9fb6c1ae6ef67dc79060fab8f6e8995e8c8ea350818a47` |
-| `dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R3_EN.html` | `18` sheets (`DR-00`..`DR-07b`) | `e4a1c7d327849c9577b2e9b1c3c0aaf91f029495cf7d64cc824cf02c220cbb73` |
-| `dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R3_EN.pdf` | `18` Letter landscape pages | `f864b614d9751bc5bcf4f3191c8f52f8e07b8f6ab8ad634ecf4c4cd196dbb502` |
-| `bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R4_EN.html` | `13` sheets (`BR-00`..`BR-05b`) | `94ddc22db4cf46157f432b186246ece7a9512b3ef1088a73e4439859d95b540e` |
-| `bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R4_EN.pdf` | `13` Letter landscape pages | `7637301e9251ecfd83bb4dd06d7f86ceef5cfce39c0d75b431c3e360ea106652` |
-| `hallway/Unit4-Hallway-Trim-Plan-Sheets_R5_EN.html` | `13` sheets (`H-00`..`H-04d`) | `c3c4561a4eb2887b7e0776e06173a8355bef14bbb1b3ef6eae05f9d621de999e` |
-| `hallway/Unit4-Hallway-Trim-Plan-Sheets_R5_EN.pdf` | `13` Letter landscape pages | `3f647590312a0ec2508a3575af641c4ddb6b5051db48c696935df62bc350dfd5` |
+| `living-room/Unit4-Living-Room-Trim-Plan-Sheets_R3_EN.html` | `17` sheets (`LR-00`..`LR-06b`) | `105d2cd2b7f78b326c394ebf6620b16c4d5f63d8543c6deb761ac1539b7ba0a2` |
+| `living-room/Unit4-Living-Room-Trim-Plan-Sheets_R3_EN.pdf` | `17` Letter landscape pages (`Type3=0`) | `7537ae80af4c9a0f5cb5c653db71efbb20f11143eba0d8d3c21f5f226f57b598` |
+| `dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R3_EN.html` | `18` sheets (`DR-00`..`DR-07b`) | `8885d5ddf9caf8472a001e39902ae78f110c84144885ed95959f640f096b7e7e` |
+| `dining-room/Unit4-Dining-Room-Trim-Plan-Sheets_R3_EN.pdf` | `18` Letter landscape pages (`Type3=0`) | `f21396a7535f5f40cba99efe71d263c634519ae8ea16aeaaea497bf3dded5cca` |
+| `bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R4_EN.html` | `13` sheets (`BR-00`..`BR-05b`) | `2fd36f0736cd37a79a55665f21a331f4186e58688827d7fe9e06537f4c3caeb5` |
+| `bedroom/Unit4-Bedroom-Trim-Plan-Sheets_R4_EN.pdf` | `13` Letter landscape pages (`Type3=0`) | `bd8d40236ed12906bdc31707569b448e456bc86d92c52f17a43dffe0c49d16ba` |
+| `hallway/Unit4-Hallway-Trim-Plan-Sheets_R5_EN.html` | `13` sheets (`H-00`..`H-04d`) | `f91e5de0219c35146396cdfd8201da3c5e9b23b1cc77e4f1d09205fcc950625b` |
+| `hallway/Unit4-Hallway-Trim-Plan-Sheets_R5_EN.pdf` | `13` Letter landscape pages (`Type3=0`) | `d8786f33207d5dda2934df981f476d34fbe39f4a0c5b0fdbfc1ae8dd96ac3e99` |
 | `src/build_sheet_sets.py` | Sheet paginator & schedules | `bc49afdcfab854375adcbbba6600e0bb6f97a461e49431d86a14e5781048c055` |
 | `src/build_trim_update.py` | Figure & key-plan builder | `6c890c0cdf74b8739e67b7782147bbb17298358c41dafd02b3e68abe3ebe97db` |
 | `src/details.py` | Section & detail SVG generator | `47943c19de5646ab157507a32023887852fc6387a018cc5edb98922562e80a73` |
-| `src/pagekit.py` | Legend, frame row & CSS helpers | `e6fa26a716be904a3a53215785a696576965aa5957132f5e8a2416339535ebf3` |
-| `src/trimdraw.py` | `1:1` room elevation SVG engine | `f85c6b55152543f6273effc043da68b9ae86fc80eaa928a47556712040705632` |
-| `src/tools/check_sheet_sets.py` | Sheet & PDF verification gate | `d7a9f16220efcb729cbed98d3189e8a4773c49523acaa6ed468ef698ecc128be` |
+| `src/pagekit.py` | Legend, frame row & CSS helpers | `736ac13530c1640c53db19531858fd93d9270fb7d137202dd63bdc3188b99839` |
+| `src/trimdraw.py` | `1:1` room elevation SVG engine (`rect` text halos, `0` Type3 strokes) | `282385c953dae01f1f4c3c40e6a6b526201af1597ab006a915a81ce6ecb1cf8f` |
+| `src/tools/check_sheet_sets.py` | Sheet, PDF & `Type3=0` font verification gate | `3b2b4e25717eb4da627cfb86eb2277c14fb53c86cf07f433660cf5f3e2416e06` |
 | `src/data/living-dining.json` | Living & Dining room geometry/notes | `b71a5c24722d1f192cea2c42587fc624ad4a8ac5714ab42060a58e6d6e816b5f` |
 | `src/data/bedroom.json` | Bedroom geometry/notes | `c24b4ae71f69d3d4960b99797220419558f11f59bdd486f33951d95a507c5dbb` |
 | `src/data/hallway.json` | Hallway geometry/notes | `21b95dad64bf572a31d77444df93e53c70704baa67b4ca80d71fab5a28750075` |
@@ -115,7 +115,7 @@ All eight plans (`4` Guided Plans + `4` Builder Plans) are dual-listed in **both
   2. **Bay/panel options:** Living North `1 : 2 : 1` wide-middle vs `3` equal bays; Dining North `2` equal bays vs `3` equal bays; Bedroom North `Lower 2` behind bed vs plain wall; Hallway East entry panel single outline vs double inner outline; `8 in.` working gap above Living fireplace shelf and Dining buffet top.
   3. **Finish & device selections:** Horizontal receptacle cover-plate style; exact white color-drench shade/sheen (Living, Dining, Hallway) and exact dark color-drench shade/sheen (Bedroom) after room-light sample boards.
 - **Author checks completed (`2026-12-17`):**
-  - `check_sheet_sets.py`: `CHECKS PASS` (`0` findings across `1,527` Builder drawing labels + `src/*.py` hygiene).
+  - `check_sheet_sets.py`: `CHECKS PASS` (`0` findings across `1,527` Builder drawing labels + `src/*.py` hygiene + `0` `/Subtype /Type3` fonts across all `8` Guided & Builder PDFs).
   - `tools/check_print_sheets.py`: `PRINT SHEETS PASS (0 findings)` across all `8` HTML plans (`4` Builder + `4` Guided).
   - `tools/fast_preflight.py`: `{"ok": true, "js_checked": 42}` (including `check_wall_trim_dual_listing`, `build.py --check`, JS syntax, seed validation, and backend airlock).
   - Visual & Playwright inspection: all `61 / 61` Builder PDF pages + all `15 / 15` 1-wall-per-page Guided PDF pages rendered at `150 DPI` and visually inspected; all `15 / 15` wall pages verified for exact `1:1` architectural scale (`Δ = 0.00000 px/in`) on `1280×900` desktop and `390×844` mobile; all `4` Crew Wiki routes (`#living-dining`, `#bedroom`, `#hallway`, `#paint-floors`) and `#doc:<id>` PDF/HTML viewers verified in Playwright.

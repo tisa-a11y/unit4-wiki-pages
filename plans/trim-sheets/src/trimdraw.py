@@ -14,7 +14,7 @@ rely on colour alone:
 from fractions import Fraction
 import html
 
-FONT = "'DejaVu Sans','IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif"
+FONT = "'DejaVu Sans','IBM Plex Sans','Helvetica Neue',Helvetica,Arial,sans-serif"
 
 PRINT = None
 _FLOOR = [0.0]
@@ -145,6 +145,22 @@ class Svg:
     def text(self, x, y, s, size=12, fill=C['fg'], anchor='start', weight=None, rot=None, italic=False,
              halo=False):
         size = _fs(size)
+        txt = str(s)
+        if halo and txt.strip():
+            bw = len(txt) * size * 0.56 + 4.0
+            bh = size * 1.06
+            if anchor == 'middle':
+                bx = x - bw / 2.0
+            elif anchor == 'end':
+                bx = x - bw - 1.0
+            else:
+                bx = x - 2.0
+            by = y - size * 0.82
+            xf = f' transform="rotate({rot} {x:.2f} {y:.2f})"' if rot is not None else ''
+            self.o.append(
+                f'<rect x="{bx:.2f}" y="{by:.2f}" width="{bw:.2f}" height="{bh:.2f}" '
+                f'rx="2.2" fill="{C["paper"]}" opacity="0.88"{xf}/>'
+            )
         a = f'<text x="{x:.2f}" y="{y:.2f}" font-size="{size}" fill="{fill}"'
         if anchor != 'start':
             a += f' text-anchor="{anchor}"'
@@ -154,8 +170,6 @@ class Svg:
             a += ' font-style="italic"'
         if rot is not None:
             a += f' transform="rotate({rot} {x:.2f} {y:.2f})"'
-        if halo:
-            a += f' stroke="{C["paper"]}" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round"'
         self.o.append(a + f'>{esc(s)}</text>')
 
     def lines(self, x, y, rows, size=11, lead=None, **kw):
