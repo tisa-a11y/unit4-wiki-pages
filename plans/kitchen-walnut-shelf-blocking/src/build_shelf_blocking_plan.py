@@ -270,7 +270,7 @@ def title_block(sid: str, title: str, sub: str, hold: str, scale_note: str,
         '</div>'
         '<div class="tb-cell tb-status">'
         '<div class="tb-st small">Staged Builder Plan · EN · DRAFT</div>'
-        '<div class="small">Off bare subfloor: add t (3/4" est.)</div>'
+        '<div class="small">From the subfloor: add about 3/4\u00a0in.</div>'
         f'<div class="tb-hold small">{esc(hold)}</div>'
         '</div>'
         '<div class="tb-cell tb-rev">'
@@ -522,21 +522,24 @@ th.num, td.num {
 # -----------------------------------------------------------------------------
 # KITCHEN SOUTH WALL: WALNUT SHELF BLOCKING & SHELF PLAN (R1, EN) — sheet bodies
 # Facts come from the 16 Dec 2026 shelving write-up (sections 3 to 5), the kitchen
-# and electrical records and the 21 Nov site photos. Every number lives once in D.
+# and electrical records and the site photos. Every number lives once in D.
+# Number style (readability pass): number, a non-breaking space, then "in.";
+# fractions written trade style 68-1/4 in. (Unicode glyphs cannot show 11/16 or 15/16).
 # -----------------------------------------------------------------------------
 
-T_BUILDUP = 0.75   # finished floor build-up t, estimated, verify
+T_BUILDUP = 0.75   # finished floor build-up, estimated, check on site
+NB = ' '
 
 D = dict(
     wall=147.0, ceiling=121.5,
     counter=36.0, upstand=40.0,
-    bases=[(0.0, 36.0, 'Lazy susan corner base'), (36.0, 51.0, '15" base'),
-           (51.0, 75.0, 'Dishwasher bay'), (75.0, 108.0, 'Sink base')],
+    bases=[(0.0, 36.0, ['Lazy susan corner base', '36 in. wide']), (36.0, 51.0, ['15 in.', 'base']),
+           (51.0, 75.0, ['Dishwasher bay', '24 in. wide']), (75.0, 108.0, ['Sink base', '33 in. wide'])],
     filler=(108.0, 111.5),
     upper=(0.0, 24.0, 54.0, 94.0), crown=(94.0, 97.0, 26.5),
     shelf_x=(26.5, 66.0), shelf_bottoms=[54.0, 68.25, 82.5], shelf_t=1.75, shelf_d=11.0,
     rows_x=(24.0, 70.0), rows=[(52.0, 57.5), (66.25, 71.75), (80.5, 86.0)], row_c=[54.75, 69.0, 83.25],
-    m3_cl=[33.0, 59.0], m3_leg=7.375, m3_lower=(46.0, 52.0), m3_x=[(31.0, 35.0), (57.0, 61.0)],
+    m3_cl=[33.0, 59.0], m3_leg=7.375,
     aksel=(29.25, 63.25),
     win=(72.875, 106.6875), sill=45.9375, head=104.0625, casing_edge=(68.5, 69.5),
     s1=30.0, s2=55.0, s_aff_e=42.0, s_aff_w=44.0,
@@ -544,179 +547,162 @@ D = dict(
     door_casing=114.0, door=(116.375, 142.25), door_h=78.625,
 )
 
-SRC_KEY = ('Sources: <strong>W</strong> shelving write-up, 16 Dec · <strong>K</strong> kitchen record · '
-           '<strong>E</strong> electrical record · <strong>Ph</strong> site photos, 21 Nov (not measured) · '
-           '<strong>Calc</strong> worked out from these · <strong>V</strong> verify in field')
+
+def IN(x: float) -> str:
+    """A measurement: number, non-breaking space, in."""
+    return f'{fr(x)}{NB}in.'
+
+
+def RNG(a: float, b: float, about: bool = False) -> str:
+    return f'{IN(a)} to {"about " if about else ""}{IN(b)}'
 
 
 def sub(x: float) -> str:
-    return inch(x + T_BUILDUP)
+    return IN(x + T_BUILDUP)
+
+
+FLOOR_WORDS = ('Heights are above the finished floor. The floor is bare subfloor now: '
+               f'add the floor build-up, about {IN(T_BUILDUP)} (check on site), to measure from the subfloor.')
 
 
 def svg_south_wall() -> str:
-    w, h = 1008, 700
+    w, h = 1004, 700
     g = Svg(w, h, 'svg-ksh01', 'South wall elevation, facing south, SE corner at 0 in. on the left')
-    s = 4.2
-    ox, top = 160, 62
+    s = 4.0
+    ox, top = 200, 80
     X = lambda x: ox + x * s
     Y = lambda z: top + (D['ceiling'] - z) * s
-    # wall
     g.rect(X(0), Y(D['ceiling']), D['wall'] * s, D['ceiling'] * s, fill=C['wall'], stroke=C['fg'], sw=2.0)
     # pie safe outline (estimated)
     px0, px1 = D['pie']
-    g.poly([(X(px0), Y(D['counter'])), (X(px0), Y(110)), ], stroke=C['open'], sw=1.6, dash='7 4', close=False)
-    g.poly([(X(px1), Y(D['counter'])), (X(px1), Y(110)), ], stroke=C['open'], sw=1.6, dash='7 4', close=False)
-    g.text(X((px0 + px1) / 2), Y(115), 'Old pie safe recess, about 26" to 59" (E, Ph)', size=11.5, fill=C['open'], anchor='middle', weight=700, halo=True)
-    g.text(X((px0 + px1) / 2), Y(111.5), 'top end not recorded (V)', size=11.5, fill=C['open'], anchor='middle', halo=True)
+    for px in (px0, px1):
+        g.poly([(X(px), Y(D['counter'])), (X(px), Y(110))], stroke=C['open'], sw=1.6, dash='7 4', close=False)
+    g.text(X((px0 + px1) / 2), Y(115.5), f'Old pie safe recess, about {RNG(px0, px1)}', size=11.5, fill=C['open'], anchor='middle', weight=700, halo=True)
+    g.text(X((px0 + px1) / 2), Y(112), 'top end: check on site', size=11.5, fill=C['open'], anchor='middle', halo=True)
     # bases + counter
-    for x0, x1, name in D['bases']:
+    for x0, x1, lines in D['bases']:
         g.rect(X(x0), Y(D['counter'] - 1.5), (x1 - x0) * s, (D['counter'] - 1.5) * s, fill=C['cabfill'], stroke=C['cab'], sw=1.0)
-        g.text(X((x0 + x1) / 2), Y(18), name, size=11.5, anchor='middle', weight=700)
-        g.text(X((x0 + x1) / 2), Y(13.5), f'{fr(x0)}"–{fr(x1)}"', size=11.5, anchor='middle', fill=C['muted'])
+        g.text(X((x0 + x1) / 2), Y(18.5), lines[0], size=11.5, anchor='middle', weight=700)
+        g.text(X((x0 + x1) / 2), Y(14.5), lines[1], size=11.5, anchor='middle', weight=700 if lines[1] == 'base' else None, fill=C['fg'] if lines[1] == 'base' else C['muted'])
     f0, f1 = D['filler']
     g.rect(X(f0), Y(D['counter'] - 1.5), (f1 - f0) * s, (D['counter'] - 1.5) * s, fill='#ffffff', stroke=C['cab'], sw=1.0, dash='3 2')
     g.rect(X(0), Y(D['counter']), f1 * s, 1.5 * s, fill=C['stonefill'], stroke=C['stone'], sw=1.0)
     g.rect(X(0), Y(D['upstand']), f1 * s, 4.0 * s, fill=C['stonefill'], stroke=C['stone'], sw=0.8)
-    # corner upper + crown
     ux0, ux1, ub, ut = D['upper']
     g.rect(X(ux0), Y(ut), (ux1 - ux0) * s, (ut - ub) * s, fill=C['cabfill'], stroke=C['cab'], sw=1.2)
     g.text(X(12), Y(76), 'SE corner', size=11.5, anchor='middle', weight=700)
     g.text(X(12), Y(72.5), 'upper', size=11.5, anchor='middle', weight=700)
-    g.text(X(12), Y(68), '54" to 94"', size=11.5, anchor='middle', fill=C['muted'])
     c0, c1, cx = D['crown']
     g.rect(X(0), Y(c1), cx * s, (c1 - c0) * s, fill=C['crownfill'], stroke=C['crown'], sw=1.0)
-    # blocking rows (hidden, dashed hatch)
     rx0, rx1 = D['rows_x']
     for b0, b1 in D['rows']:
         g.rect(X(rx0), Y(b1), (rx1 - rx0) * s, (b1 - b0) * s, fill=f'url(#{g.fid}-ret)', stroke=C['ret'], sw=1.0, dash='4 2')
-    for (m0, m1), cl in zip(D['m3_x'], D['m3_cl']):
+    for cl in D['m3_cl']:
         g.rect(X(cl - 2.75), Y(86.0), 5.5 * s, (86.0 - 46.0) * s, fill='none', stroke=C['open'], sw=1.3, dash='3 3')
-    # shelves
     sx0, sx1 = D['shelf_x']
     for b in D['shelf_bottoms']:
         g.rect(X(sx0), Y(b + D['shelf_t']), (sx1 - sx0) * s, D['shelf_t'] * s, fill='#5b3a23', stroke='#3a2414', sw=1.0)
-    # window
     wx0, wx1 = D['win']
     g.rect(X(wx0), Y(D['head']), (wx1 - wx0) * s, (D['head'] - D['sill']) * s, fill='#eef5f8', stroke=C['fg'], sw=1.4)
-    g.text(X((wx0 + wx1) / 2), Y(80), 'South window', size=12, anchor='middle', weight=700)
-    g.text(X((wx0 + wx1) / 2), Y(76), 'clear opening 72-7/8" to', size=11.5, anchor='middle', fill=C['muted'])
-    g.text(X((wx0 + wx1) / 2), Y(72.5), '106-11/16" (W)', size=11.5, anchor='middle', fill=C['muted'])
+    g.text(X((wx0 + wx1) / 2), Y(78), 'South window', size=12, anchor='middle', weight=700)
     ce0, ce1 = D['casing_edge']
     g.rect(X(ce0), Y(D['head'] + 2), (wx0 - ce0) * s, (D['head'] + 2 - D['sill'] + 1) * s, fill='none', stroke=C['open'], sw=1.3, dash='5 3')
-    # outlets
     for xx, nm in ((D['s1'], 'S1'), (D['s2'], 'S2')):
         g.rect(X(xx) - 8, Y(D['s_aff_e']) - 5, 16, 10, fill='#ffffff', stroke=C['primary'], sw=1.6)
         g.text(X(xx), Y(D['s_aff_e']) + 18, nm, size=11.5, anchor='middle', weight=700, fill=C['primary'], halo=True)
-    # pipe
-    g.line(X(D['pipe']), Y(D['counter']), X(D['pipe']), Y(52), stroke=C['crimson'], sw=1.4, dash='2 3')
-    g.text(X(D['pipe']) - 4, Y(48.5), 'pipe ~20" (E, V)', size=11.5, fill=C['crimson'], anchor='end', halo=True)
-    # door
+    g.line(X(D['pipe']), Y(D['counter']), X(D['pipe']), Y(52), stroke=C['crimson'], sw=1.6, dash='2 3')
     d0, d1 = D['door']
     g.rect(X(D['door_casing']), Y(D['door_h'] + 2.5), (d1 + 2.5 - D['door_casing']) * s, (D['door_h'] + 2.5) * s, fill='#ffffff', stroke=C['ctx'], sw=1.0)
     g.rect(X(d0), Y(D['door_h']), (d1 - d0) * s, D['door_h'] * s, fill='#f3f1ec', stroke=C['fg'], sw=1.2)
     g.text(X((d0 + d1) / 2), Y(46), 'Rear door', size=12, anchor='middle', weight=700)
-    g.text(X((d0 + d1) / 2), Y(42.5), '78-5/8" high (W)', size=11.5, anchor='middle', fill=C['muted'])
-    # orientation
-    g.text(X(0), 22, '← East (SE corner, tape 0")', size=12.5, weight=700, fill=C['primary'])
-    g.text(X(D['wall']), 22, 'West →', size=12.5, weight=700, fill=C['primary'], anchor='end')
-    g.text(X(D['wall'] / 2), 22, 'Facing south, standing in the kitchen', size=12.5, weight=700, anchor='middle')
-    # top chain
+    g.text(X((d0 + d1) / 2), Y(42.5), f'{IN(D["door_h"])} high', size=11.5, anchor='middle', fill=C['muted'])
+    g.text(X(0), 16, f'← East (SE corner, tape at 0{NB}in.)', size=12.5, weight=700, fill=C['primary'])
+    g.text(X(D['wall']), 16, 'West →', size=12.5, weight=700, fill=C['primary'], anchor='end')
+    g.text(X(D['wall'] / 2) + 40, 16, 'Facing south, standing in the kitchen', size=12.5, weight=700, anchor='middle')
+    # top chain of widths
     cy = Y(D['ceiling']) - 10
     chain = [0, 24, 26.5, 66.0, 68.5, 72.875, 106.6875, 114.0, 116.375, 142.25, 147.0]
     for a, b in zip(chain, chain[1:]):
-        lab = fr(b - a) + '"'
-        g.hdim(X(a), X(b), cy, lab if (b - a) * s > 30 else '', size=11.5)
-    small = [(24, 26.5, '2-1/2"'), (66.0, 68.5, '2-1/2"'), (114.0, 116.375, '2-3/8"')]
-    for a, b, lab in small:
-        g.text(X((a + b) / 2), cy - 16, lab, size=11.5, anchor='middle', weight=700, halo=True)
-    # bottom chain + labels
-    by = Y(0) + 22
-    g.hdim(X(0), X(D['wall']), by + 26, '147" south wall, SE corner to SW corner (W)', size=12, below=True)
-    g.text(X(0), by + 4, 'Finished floor (AFF 0). Bare subfloor is t lower (t about 3/4", V). Cabinet stations from the write-up (W).', size=11.5, fill=C['muted'])
-    # height dims on left
+        wid = (b - a) * s
+        g.hdim(X(a), X(b), cy, IN(b - a) if wid > 60 else '', size=11.5)
+    for a, b, r in [(24, 26.5, 1), (66.0, 68.5, 1), (68.5, 72.875, 2), (106.6875, 114.0, 1), (114.0, 116.375, 2)]:
+        g.text(X((a + b) / 2), cy - (20 if r == 1 else 34), IN(b - a), size=11.5, anchor='middle', weight=700, halo=True)
+    by = Y(0) + 20
+    g.text(X(0), by + 2, f'Floor line: 0{NB}in. at the finished floor.', size=11.5, fill=C['muted'])
+    g.hdim(X(0), X(D['wall']), by + 22, f'{IN(D["wall"])} south wall, SE corner to SW corner', size=12.5, below=True)
+    # key heights, larger and bolder
     lx = ox - 12
-    hs = [(D['counter'], 'counter 36"'), (D['sill'], 'sill 45-15/16"'), (54.0, 'shelf 1 bottom 54"'),
-          (68.25, 'shelf 2 bottom 68-1/4"'), (82.5, 'shelf 3 bottom 82-1/2"'), (94.0, 'upper top 94"'),
-          (D['head'], 'window head 104-1/16"'), (D['ceiling'], 'ceiling 121-1/2"')]
+    hs = [(D['counter'], f'counter {IN(36)}'), (D['sill'], f'sill {IN(D["sill"])}'), (54.0, f'shelf 1 bottom {IN(54)}'),
+          (68.25, f'shelf 2 bottom {IN(68.25)}'), (82.5, f'shelf 3 bottom {IN(82.5)}'), (94.0, f'upper top {IN(94)}'),
+          (D['head'], f'window head {IN(D["head"])}'), (D['ceiling'], f'ceiling {IN(D["ceiling"])}')]
     for z, lab in hs:
         g.line(lx - 4, Y(z), ox, Y(z), stroke=C['fg'], sw=0.8)
-        g.text(lx - 6, Y(z) + 4, lab, size=11.5, anchor='end', weight=700, halo=True)
+        g.text(lx - 6, Y(z) + 4.5, lab, size=13, anchor='end', weight=800, halo=True)
     g.line(lx, Y(0), lx, Y(D['ceiling']), stroke=C['fg'], sw=0.8)
-    # callouts right side over door zone
-    cxp = X(D['door_casing']) + 8
-    # legend in clear space below the drawing (moved off the door and window)
-    ly = by + 62
+    # legend below the drawing
+    ly = by + 64
     leg = [
-        (0, 'Brown: 3 walnut shelves, later, 26-1/2" to about 66" W (W)', '#5b3a23'),
-        (0, 'Grey hatch: 2x6 blocking rows, now, 24" to 70" W (W)', C['ret']),
-        (1, 'Orange dash: extra blocking for brass brackets (suggestion)', C['open']),
-        (1, 'Orange box at window: casing outer edge 68-1/2" to 69-1/2" (W, V)', C['open']),
+        (0, 'Brown: walnut shelves, put up last', '#5b3a23'),
+        (0, 'Grey hatch: 2x6 blocking rows, put in now', C['ret']),
+        (0, f'Red dots: pipe, about 20{NB}in. from the corner (check on site)', C['crimson']),
+        (1, 'Orange dash: extra backing for brass brackets (suggestion)', C['open']),
+        (1, 'Orange box: outer edge of the window casing (check on site)', C['open']),
+        (1, 'Heights above the finished floor', C['muted']),
     ]
     rows = {0: 0, 1: 0}
     for col, t, c in leg:
-        g.text(X(0) + col * 420, ly + rows[col] * 17, t, size=11.5, weight=700, fill=c)
+        g.text(X(0) - 190 + col * 470, ly + rows[col] * 17, t, size=11.5, weight=700, fill=c)
         rows[col] += 1
-    g.text(X(D['wall']) - 2, Y(D['ceiling']) + 16, 'Equal horizontal and vertical scale', size=11.5, anchor='end', fill=C['muted'])
+    g.text(X(D['wall']) - 4, Y(D['ceiling']) + 16, 'Equal horizontal and vertical scale', size=11.5, anchor='end', fill=C['muted'])
     return g.render()
 
 
 def svg_blocking_zoom() -> str:
-    w, h = 610, 702
+    w, h = 604, 640
     g = Svg(w, h, 'svg-ksh02', 'Blocking elevation, shelf zone, facing south')
-    s = 8.4
+    s = 8.0
     x_lo, x_hi, z_lo, z_hi = 14.0, 76.0, 38.0, 90.0
-    ox, top = 30, 54
+    ox, top = 16, 66
     X = lambda x: ox + (x - x_lo) * s
     Y = lambda z: top + (z_hi - z) * s
     g.rect(X(x_lo), Y(z_hi), (x_hi - x_lo) * s, (z_hi - z_lo) * s, fill=C['wall'], stroke=C['border'], sw=1.0)
-    # counter/upstand at bottom
     g.rect(X(x_lo), Y(D['upstand']), (x_hi - x_lo) * s, (D['upstand'] - z_lo) * s, fill=C['stonefill'], stroke=C['stone'], sw=0.8)
-    g.text(X(x_lo) + 6, Y(z_lo) - 6, 'stone upstand to 40" (W)', size=11.5, fill=C['stone'])
-    # corner upper
     g.rect(X(x_lo), Y(z_hi), (24 - x_lo) * s, (z_hi - 54) * s, fill=C['cabfill'], stroke=C['cab'], sw=1.0)
-    g.text(X(19), Y(70), 'SE', size=11.5, anchor='middle', weight=700)
-    g.text(X(19), Y(68), 'corner', size=11.5, anchor='middle', weight=700)
-    g.text(X(19), Y(66), 'upper', size=11.5, anchor='middle', weight=700)
-    # window
+    for k, t in enumerate(('SE', 'corner', 'upper')):
+        g.text(X(19), Y(70 - 2.2 * k), t, size=11.5, anchor='middle', weight=700)
     g.rect(X(D['win'][0]), Y(z_hi), (x_hi - D['win'][0]) * s, (z_hi - D['sill']) * s, fill='#eef5f8', stroke=C['fg'], sw=1.2)
     ce0, ce1 = D['casing_edge']
     g.rect(X(ce0), Y(z_hi), (ce1 - ce0) * s, (z_hi - D['sill'] + 1) * s, fill=C['opensoft'], stroke=C['open'], sw=1.2, dash='4 2')
-    g.text(X(74.4), Y(75), 'window', size=11.5, anchor='middle', weight=700, rot=-90)
-    # rows
+    g.text(X(74.5), Y(75), 'window', size=11.5, anchor='middle', weight=700, rot=-90)
     rx0, rx1 = D['rows_x']
     for i, ((b0, b1), c) in enumerate(zip(D['rows'], D['row_c']), start=1):
         g.rect(X(rx0), Y(b1), (rx1 - rx0) * s, (b1 - b0) * s, fill=f'url(#{g.fid}-ret)', stroke=C['fg'], sw=1.2)
-        g.text(X(47), Y(c) + 4, f'Row {i}: 2x6 flat, centre {fr(c)}"', size=12, anchor='middle', weight=700, halo=True)
-    # M3 suggestion bays: solid from 46 to 86
+        g.text(X(47), Y(c) + 4.5, f'Row {i}: 2x6 flat, centre {IN(c)}', size=12.5, anchor='middle', weight=800, halo=True)
     for cl in D['m3_cl']:
         g.rect(X(cl - 2.75), Y(86.0), 5.5 * s, (86.0 - 46.0) * s, fill='none', stroke=C['open'], sw=2.0, dash='5 3')
         g.line(X(cl), Y(87.5), X(cl), Y(44.5), stroke=C['open'], sw=1.0, dash='9 3 2 3')
-    g.text(X(33), Y(88.6), 'about 33"', size=11.5, anchor='middle', fill=C['open'], weight=700, halo=True)
-    g.text(X(59), Y(88.6), 'about 59"', size=11.5, anchor='middle', fill=C['open'], weight=700, halo=True)
-    g.text(X(46), Y(63.0), 'Suggestion: solid wood 46" to 86"', size=11.5, anchor='middle', fill=C['open'], weight=700, halo=True)
+        g.text(X(cl), Y(88.6), f'about {IN(cl)}', size=11.5, anchor='middle', fill=C['open'], weight=700, halo=True)
+    g.text(X(46), Y(63.2), f'Suggestion: solid wood {RNG(46, 86)}', size=11.5, anchor='middle', fill=C['open'], weight=700, halo=True)
     g.text(X(46), Y(61.2), 'at the two brass-bracket lines', size=11.5, anchor='middle', fill=C['open'], weight=700, halo=True)
-    # shelves outline (later)
     sx0, sx1 = D['shelf_x']
     for b in D['shelf_bottoms']:
         g.rect(X(sx0), Y(b + D['shelf_t']), (sx1 - sx0) * s, D['shelf_t'] * s, fill='none', stroke='#5b3a23', sw=1.4, dash='6 3')
-    # outlets
     for xx, nm in ((D['s1'], 'S1'), (D['s2'], 'S2')):
         g.rect(X(xx) - 1.875 * s, Y(D['s_aff_e']) - 1.125 * s, 3.75 * s, 2.25 * s, fill='#ffffff', stroke=C['primary'], sw=1.6)
         g.text(X(xx), Y(D['s_aff_e']) + 4, nm, size=11.5, anchor='middle', weight=700, fill=C['primary'])
-    # pipe
     g.line(X(D['pipe']), Y(z_lo), X(D['pipe']), Y(52), stroke=C['crimson'], sw=2.0, dash='2 3')
     g.text(X(D['pipe']) + 4, Y(48), 'pipe', size=11.5, fill=C['crimson'], weight=700, halo=True)
-    # dims: row span
-    g.hdim(X(rx0), X(rx1), Y(z_hi) - 14, '46" of blocking, 24" to 70" W from SE corner (W)', size=11.5)
-    g.hdim(X(sx0), X(sx1), Y(z_lo) + 26, 'shelves 26-1/2" to about 66" W (W)', size=11.5, below=False)
-    g.text(X(x_lo), Y(z_hi) - 34, '← East (tape 0" at SE corner, 14" off this view)', size=11.5, weight=700, fill=C['primary'])
-    g.text(X(x_hi), Y(z_hi) - 34, 'West →', size=11.5, weight=700, fill=C['primary'], anchor='end')
-    # right-side height ticks for band edges
+    g.text(X(x_lo) + 6, Y(z_lo) - 6, f'stone upstand to {IN(40)}', size=11.5, fill=C['stone'])
+    g.hdim(X(rx0), X(rx1), Y(z_hi) - 16, f'Blocking: {RNG(24, 70)} from the SE corner', size=12)
+    g.hdim(X(sx0), X(sx1), Y(z_lo) + 24, f'Shelves: {RNG(26.5, 66, about=True)}', size=12, below=True)
+    g.text(X(x_lo), 18, f'← East (the SE corner is {IN(14)} left of this view)', size=11.5, weight=700, fill=C['primary'])
+    g.text(X(x_hi), 18, 'West →', size=11.5, weight=700, fill=C['primary'], anchor='end')
     rxl = X(x_hi) + 4
     for z in (46.0, 52.0, 57.5, 66.25, 71.75, 80.5, 86.0):
         g.line(X(x_hi), Y(z), rxl + 2, Y(z), stroke=C['fg'], sw=0.7)
-        g.text(rxl + 4, Y(z) + 4, fr(z) + '"', size=11.5, weight=700)
-    g.text(X(x_lo), Y(z_lo) + 48, 'Heights above finished floor. Box outlines 3-3/4" x 2-1/4", approximate; electrician sets the boxes.', size=11.5, fill=C['muted'])
+        g.text(rxl + 4, Y(z) + 4.5, IN(z), size=12.5, weight=800)
+    g.text(X(x_lo), Y(z_lo) + 66, 'Heights above the finished floor.', size=11.5, fill=C['muted'])
+    g.text(X(x_lo), Y(z_lo) + 82, 'Outlet box outlines are approximate; the electrician sets the boxes.', size=11.5, fill=C['muted'])
     return g.render()
 
 
@@ -724,38 +710,30 @@ def svg_section() -> str:
     w, h = 470, 430
     g = Svg(w, h, 'svg-ksh03', 'Section through Row 1 and Shelf 1, side view')
     s = 17.0
-    ox, top = 222, 46
+    ox, top = 200, 46
     X = lambda d: ox + d * s          # d = inches from finished wall face into the room (negative = into wall)
     Y = lambda z: top + (61.0 - z) * s
-    # stud (behind)
     g.rect(X(-0.5 - 3.5), Y(61), 3.5 * s, (61 - 45) * s, fill='#efe6d6', stroke=C['ctx'], sw=1.0)
     g.text(X(-2.75), Y(46.4), 'stud', size=11.5, anchor='middle', fill=C['muted'])
-    # block
     b0, b1 = D['rows'][0]
     g.rect(X(-2.0), Y(b1), 1.5 * s, (b1 - b0) * s, fill=f'url(#{g.fid}-ret)', stroke=C['fg'], sw=1.4)
-    # drywall
     g.rect(X(-0.5), Y(61), 0.5 * s, (61 - 45) * s, fill='#f4f4f2', stroke=C['fg'], sw=1.0)
-    # shelf
     sb = D['shelf_bottoms'][0]
     g.rect(X(0), Y(sb + D['shelf_t']), D['shelf_d'] * s, D['shelf_t'] * s, fill='#8a5a36', stroke='#3a2414', sw=1.2)
-    # rod (M1 example)
     g.line(X(0), Y(sb + D['shelf_t'] / 2), X(6.0), Y(sb + D['shelf_t'] / 2), stroke='#222', sw=3.0)
-    # screw from drywall face 2-1/2 long
     zz = 56.6
     g.line(X(0), Y(zz), X(-2.5), Y(zz), stroke=C['crimson'], sw=2.2)
     g.rect(X(-2.5) - 2, Y(zz + 0.9), 0.5 * s + 4, 1.8 * s, fill=C['crimsonsoft'], stroke=C['crimson'], sw=0.8, dash='2 2', op=0.85)
-    # labels
-    g.text(X(-2.0) - 6, Y(b1) - 40, '2x6 flat, 1-1/2" deep', size=11.5, anchor='end', weight=700, halo=True)
-    g.text(X(-2.0) - 6, Y(b1) - 24, 'room face flush with', size=11.5, anchor='end', halo=True)
-    g.text(X(-2.0) - 6, Y(b1) - 8, 'stud face (W)', size=11.5, anchor='end', halo=True)
-    g.text(X(-4.0) - 8, Y(b0) + 30, 'screw tip 1/2" behind', size=11.5, anchor='end', fill=C['crimson'], weight=700, halo=True)
-    g.text(X(-4.0) - 8, Y(b0) + 46, 'block: no cable here (Calc)', size=11.5, anchor='end', fill=C['crimson'], weight=700, halo=True)
-    g.text(X(0.3), Y(60.3), '1/2" drywall (K)', size=11.5, weight=700)
-    g.text(X(5.5), Y(sb + D['shelf_t']) - 6, 'walnut shelf 11" deep (W)', size=11.5, anchor='middle', weight=700)
-    g.text(X(3.0), Y(sb) + 16, 'concealed rod (option M1 shown)', size=11.5, weight=700, fill='#222')
-    g.hdim(X(0), X(D['shelf_d']), Y(sb) + 44, '11"', size=11.5)
-    g.vdim(X(D['shelf_d']) + 12, Y(sb + D['shelf_t']), Y(sb), '1-3/4"', size=11.5, side='right')
-    g.vdim(X(-4.6), Y(b1), Y(b0), '5-1/2" block', size=11.5, side='left')
+    for k, t in enumerate(('2x6 laid flat,', f'1-1/2{NB}in. deep,', 'room face flush', 'with the studs')):
+        g.text(X(-4.0) - 8, Y(b1) - 62 + 15 * k, t, size=11.5, anchor='end', weight=700 if k == 0 else None, halo=True)
+    for k, t in enumerate(('screw tip ends', f'1/2{NB}in. behind', 'the block:', 'no cable here')):
+        g.text(X(-4.0) - 8, Y(b0) + 24 + 15 * k, t, size=11.5, anchor='end', fill=C['crimson'], weight=700, halo=True)
+    g.text(X(0.3), Y(60.3), f'1/2{NB}in. drywall', size=11.5, weight=700)
+    g.text(X(5.5), Y(sb + D['shelf_t']) - 6, f'walnut shelf, {IN(11)} deep', size=11.5, anchor='middle', weight=700)
+    g.text(X(2.0), Y(sb) + 16, 'concealed rod (option M1 shown)', size=11.5, weight=700, fill='#222')
+    g.hdim(X(0), X(D['shelf_d']), Y(sb) + 44, IN(11), size=12.5)
+    g.vdim(X(D['shelf_d']) + 10, Y(sb + D['shelf_t']), Y(sb), IN(1.75), size=12.5, side='right')
+    g.vdim(X(-4.6), Y(b1), Y(b0), f'{IN(5.5)} block', size=12.5, side='left')
     g.text(X(-0.5), Y(45.3) + 2, '← in the wall | room →', size=11.5, anchor='middle', fill=C['muted'])
     g.text(8, 20, 'Section at Row 1 (Rows 2 and 3 the same). Equal scale.', size=11.5, weight=700)
     return g.render()
@@ -781,11 +759,11 @@ def svg_option(kind: str) -> str:
         g.text(X(6.2), Y(zb) + 18, 'aluminium rail in a slot', size=11.5, anchor='middle')
     else:
         g.poly([(X(0), Y(zb)), (X(9.875), Y(zb)), (X(0), Y(zb - D['m3_leg']))], fill='#d8b25a', stroke='#8c6a1e', sw=1.2)
-        g.text(X(5.3), Y(zb - 3.0), 'brass L-bracket', size=11.5)
-        g.text(X(5.3), Y(zb - 3.0) + 15, 'leg 7-3/8" down', size=11.5)
+        g.text(X(5.0), Y(zb - 3.0), 'brass L-bracket,', size=11.5)
+        g.text(X(5.0), Y(zb - 3.0) + 15, f'leg {IN(D["m3_leg"])} down', size=11.5)
     g.text(X(-2.0) - 4, Y(11.0) - 6, '2x6 block', size=11.5, anchor='end', fill=C['muted'])
-    lab = {'M1': '1-3/4" to 2"', 'M2': '1-1/4" or 1-1/2"', 'M3': '1-1/4" to 1-1/2"'}[kind]
-    g.text(X(11), Y(zb + th) - 6, 'shelf ' + lab, size=11.5, weight=700, anchor='end')
+    lab = {'M1': RNG(1.75, 2), 'M2': f'{IN(1.25)} or {IN(1.5)}', 'M3': RNG(1.25, 1.5)}[kind]
+    g.text(X(0.25), Y(zb + th) - 6, 'shelf ' + lab, size=11.5, weight=700)
     return g.render()
 
 
@@ -793,28 +771,21 @@ def pie_diagram() -> str:
     w, h = 470, 250
     g = Svg(w, h, 'svg-pie', 'Pie safe top slit, side view, diagram not to scale')
     g.text(8, 16, 'Side view, diagram not to scale', size=11.5, weight=700, fill=C['muted'])
-    # back boards (outside wall side) on the left
     g.rect(40, 30, 22, 205, fill='#e7ddc9', stroke=C['ctx'], sw=1.0)
     g.text(51, 246, 'back boards', size=11.5, anchor='middle', fill=C['muted'])
-    # sloped top board, low at the back
     g.poly([(62, 118), (300, 70), (300, 80), (62, 128)], fill='#c9b08a', stroke='#7a6040', sw=1.0)
-    g.text(190, 128, 'sloped top board (Ph)', size=11.5, anchor='middle')
-    # slit + seal at the joint
+    g.text(190, 128, 'sloped top board', size=11.5, anchor='middle')
     g.circle(68, 121, 6, fill='#ffffff', stroke=C['open'], sw=1.4)
     g.poly([(62, 112), (80, 108), (80, 116), (62, 120)], fill=C['open'], op=0.85)
     g.line(86, 106, 150, 50, stroke=C['open'], sw=1.0)
     g.text(154, 40, 'slit at the joint, full width:', size=11.5, fill=C['open'], weight=700)
     g.text(154, 54, 'backer rod + sealant bead', size=11.5, fill=C['open'], weight=700)
-    # shelf and vents
     g.line(62, 190, 300, 190, stroke='#9a8a70', sw=3)
     g.text(180, 182, 'pie safe shelf', size=11.5, anchor='middle', fill=C['muted'])
     g.text(180, 160, 'round side vents stay open', size=11.5, anchor='middle', fill=C['lock'], weight=700)
-    # cover wall in front
     g.rect(308, 30, 10, 205, fill='#f4f4f2', stroke=C['fg'], sw=1.2)
-    g.text(326, 150, 'new cover wall:', size=11.5, weight=700)
-    g.text(326, 164, 'build it tight', size=11.5, weight=700)
-    g.text(326, 178, '(keeps outside air', size=11.5)
-    g.text(326, 192, 'out of the kitchen)', size=11.5)
+    for k, t in enumerate(('new cover wall:', 'build it tight', '(keeps outside air', 'out of the kitchen)')):
+        g.text(326, 150 + 14 * k, t, size=11.5, weight=700 if k < 2 else None)
     g.text(190, 236, '← outside  |  kitchen →', size=11.5, fill=C['muted'], anchor='middle')
     return g.render()
 
@@ -837,16 +808,31 @@ SHEETS_CSS = """
 .box.sugg { border-left-color: var(--open); background:#fffaf0; border-style:dashed; border-left-style:solid; }
 .opt { border:1px solid var(--border); border-radius:4px; padding:6px; }
 .opt h3 { font-size:11pt; margin:0 0 4px; color:var(--primary); }
+td.num, th.num { font-variant-numeric: tabular-nums lining-nums; }
+ul.m { margin:2px 0 4px; padding-left:16px; }
+ul.m li { font-size:10pt; margin-bottom:1px; }
+table.prov td, table.prov th { padding:2px 4px; }
 """
+
+
+def ml(*items: str) -> str:
+    """A short list, one measurement per line, label first."""
+    return '<ul class="m">' + ''.join(f'<li>{t}</li>' for t in items) + '</ul>'
+
+
+def tbl(head: list[str], rows: list[list[str]], num_cols: tuple = ()) -> str:
+    th = ''.join(f'<th class="num">{h}</th>' if i in num_cols else f'<th>{h}</th>' for i, h in enumerate(head))
+    tr = ''.join('<tr>' + ''.join(f'<td class="num">{c}</td>' if i in num_cols else f'<td>{c}</td>' for i, c in enumerate(r)) + '</tr>' for r in rows)
+    return f'<table><tr>{th}</tr>{tr}</table>'
 
 
 def build_sheets() -> str:
     sheets_meta = [
         ('KSH-00', 'Walnut shelves: work order and key', 'South sink wall · pie safe first, then blocking',
          'Seal pie safe top before close-in', 'Overview', None, ['kitchen']),
-        ('KSH-01', 'South wall elevation with shelves', 'Facing south · Left: East (SE 0 in.), Right: West',
+        ('KSH-01', 'South wall elevation with shelves', 'Facing south · Left: East (SE corner), Right: West',
          'Mounting not chosen; block for all', 'About 1/2 in. per ft on paper', 'KS', ['kitchen']),
-        ('KSH-02', 'Blocking rows and heights', 'Shelf zone 14 in. to 76 in. from SE corner',
+        ('KSH-02', 'Blocking rows and heights', 'Shelf zone, 14 in. to 76 in. from the SE corner',
          'Blocking before drywall', 'About 1 in. per ft on paper', 'KS', ['kitchen']),
         ('KSH-03', 'Section, fastening and clearances', 'Through Row 1 and Shelf 1 · open-wall check',
          'No cable behind blocking', 'About 2 in. per ft on paper', 'KS', ['kitchen']),
@@ -856,70 +842,69 @@ def build_sheets() -> str:
          'Open until the owner chooses', 'Diagrams, equal scale', None, ['kitchen']),
         ('KSH-06', 'Open items and checks on site', 'Measure, confirm or decide before the step named',
          'Fill the blanks on site', 'List', None, ['kitchen']),
+        ('KSH-07', 'Where each number comes from', 'Sources for every measurement on these sheets',
+         'Check-on-site items marked', 'Table', None, ['kitchen']),
     ]
     total_pg = len(sheets_meta)
     B: list[str] = []
     a = D
     # ---- KSH-00 ----
+    shelf_rows = [['1', IN(54), IN(55.75), sub(54), 'plates and bowls'],
+                  ['2', IN(68.25), IN(70), sub(68.25), 'glasses, mugs, salad plates'],
+                  ['3', IN(82.5), IN(84.25), sub(82.5), 'serving bowls, pitchers']]
     B.append(
         '<div class="grid-2"><div class="col">'
         '<h1>Kitchen South Wall: Walnut Shelf Blocking and Shelf Plan</h1>'
-        f'<p>Staged English Builder Plan, Rev R1, {ISSUE_DATE}. Three dark walnut shelves on the south sink wall, between the SE corner upper and the south window, over the 15" base and the dishwasher. Shelf heights, positions and blocking are taken from the shelving write-up of 16 Dec. How the shelves are mounted is <strong>not chosen yet</strong>; the blocking is laid out so every option stays open.</p>'
+        f'<p>Staged English Builder Plan, Rev R1, {ISSUE_DATE}. Three dark walnut shelves on the south sink wall, between the SE corner upper and the south window, over the 15{NB}in. base and the dishwasher. How the shelves are mounted is <strong>not chosen yet</strong>; the blocking is laid out so every option stays open.</p>'
         '<h2>Order of work</h2>'
         '<ol>'
         '<li><strong>Seal the pie safe top slit against rain (required).</strong> From inside: clean the joint, press in foam backer rod, run a full-width bead of polyurethane sealant. The round side vents stay open. No work from outside. See KSH-04.</li>'
-        '<li><strong>Install the blocking.</strong> Three rows of 2x6 laid flat between studs, 24" to 70" W, centres 54-3/4", 69", 83-1/4". Add the brass-bracket backing too (suggestion), so any mounting can be chosen later. See KSH-02 and KSH-03.</li>'
+        '<li><strong>Install the blocking:</strong> three rows of 2x6 laid flat between studs, plus the suggested brass-bracket backing, so any mounting can be chosen later. Heights on KSH-02.</li>'
         '<li><strong>Open-wall check.</strong> Measure and write down every band, stud and box position from the SE corner and from the bare subfloor. A photo with a tape in the frame is requested, not required. See KSH-03.</li>'
-        '<li><strong>Close in</strong> with 1/2" drywall only when the kitchen close-in hold is met (kitchen record).</li>'
-        '<li><strong>Shelves come last:</strong> after the SE corner upper and its crown, the counter and stone upstand, and the window casing are in. Mount per the owner\'s choice (KSH-05). Measure the real span and set equal 2-1/2" gaps at both ends.</li>'
+        f'<li><strong>Close in</strong> with 1/2{NB}in. drywall only when the kitchen close-in hold is met.</li>'
+        f'<li><strong>Shelves come last:</strong> after the SE corner upper and its crown, the counter and stone upstand, and the window casing are in. Mount per the owner\'s choice (KSH-05). Leave an equal {IN(2.5)} gap at each end.</li>'
         '</ol>'
         '<div class="box hold"><div class="box-t">Holds</div>'
-        '<div class="note">Do not close the wall over the pie safe until its top slit is sealed against rain (owner, 16 Dec). The side vents stay open, so build the cover wall tight.</div>'
+        '<div class="note">Do not close the wall over the pie safe until its top slit is sealed against rain. The side vents stay open, so build the cover wall tight.</div>'
         '<div class="note">Do not cut walnut to length until the outer edge of the window casing is measured.</div>'
         '<div class="note">Do not drill for brackets until the owner picks the mounting.</div></div>'
         '</div><div class="col">'
-        '<h2>Shelves at a glance (W)</h2>'
-        '<table><tr><th>Shelf</th><th class="num">Bottom AFF</th><th class="num">Top AFF</th><th>Use</th></tr>'
-        '<tr><td>1</td><td class="num">54"</td><td class="num">55-3/4"</td><td>plates and bowls; level with the corner upper bottom</td></tr>'
-        '<tr><td>2</td><td class="num">68-1/4"</td><td class="num">70"</td><td>glasses, mugs, salad plates</td></tr>'
-        '<tr><td>3</td><td class="num">82-1/2"</td><td class="num">84-1/4"</td><td>serving bowls, pitchers</td></tr></table>'
-        '<p class="small">Each shelf 11" deep, 1-3/4" thick solid walnut (for option M1), 26-1/2" to about 66" W, about 39-1/2" long. Tops shown for 1-3/4" stock.</p>'
+        '<h2>Shelves at a glance</h2>'
+        + tbl(['Shelf', 'Bottom', 'Top', 'Bottom off subfloor', 'Use'], shelf_rows, num_cols=(1, 2, 3)) +
+        '<p class="small">Bottom and top: above the finished floor. Subfloor column adds the floor build-up, about 3/4 in. Tops are for 1-3/4 in. walnut (option M1).</p>'
+        + tbl(['Each shelf', 'Size'], [['Depth', IN(11)], ['Thickness (option M1)', IN(1.75)], ['Left end, from the SE corner', IN(26.5)],
+                                        ['Right end, from the SE corner', f'about {IN(66)}'], ['Length', f'about {IN(39.5)}']], num_cols=(1,)) +
         '<h2>Key</h2>'
-        '<div class="note"><strong>W</strong>: inches from the SE corner along the south wall, tape 0" at the corner (left when facing south).</div>'
-        '<div class="note"><strong>AFF</strong>: above the finished floor. The floor is bare subfloor now: add t (about 3/4", to verify) to measure from the subfloor.</div>'
-        '<div class="note"><strong>S1, S2</strong>: the two sink-wall counter outlets (electrical plan).</div>'
-        '<div class="note"><strong>M1, M2, M3</strong>: the three mounting options on KSH-05.</div>'
-        '<div class="note"><strong>Row 1, 2, 3</strong>: the blocking rows behind shelves 1, 2, 3.</div>'
-        '<div class="note"><strong>Suggestion</strong> (orange dashed): the project manager\'s suggestion, not yet the owner\'s decision.</div>'
-        f'<div class="note">{SRC_KEY}</div>'
-        '<div class="note">Built from the walnut shelves write-up filed in the project\'s to-triage folder on 16 Dec 2026 (Google Doc), and on the kitchen wainscot and crown sheet set R1 for the sheet layout.</div>'
-        '<h2>Not in this plan</h2>'
-        '<p class="small">The sink pendant (its own lighting plan), the outlets themselves (electrical plan), the cabinets (cabinet plan) and wall finishes.</p>'
+        '<div class="note"><strong>From the SE corner</strong>: measured along the south wall, tape at 0 in. in the corner (left when facing south).</div>'
+        f'<div class="note"><strong>Heights</strong> are above the finished floor. The floor is bare subfloor now: add the floor build-up, about {IN(0.75)}, to measure from the subfloor.</div>'
+        '<div class="note"><strong>S1, S2</strong>: the two sink-wall counter outlets. <strong>M1, M2, M3</strong>: the mounting options on KSH-05. <strong>Row 1, 2, 3</strong>: the blocking behind shelves 1, 2, 3.</div>'
+        '<div class="note"><strong>Suggestion</strong> (orange dashed): the project manager\'s suggestion, not yet the owner\'s decision. <strong>Check on site</strong>: not yet measured.</div>'
+        '<div class="note">Built from the walnut shelves write-up filed in the project\'s to-triage folder on 16 Dec 2026 (Google Doc), and on the kitchen wainscot and crown sheet set R1 for the sheet layout. Sources for each number: KSH-07.</div>'
+        '<p class="small">Not in this plan: the sink pendant, the outlets themselves, the cabinets and wall finishes.</p>'
         '</div></div>'
     )
     # ---- KSH-01 ----
     B.append(f'<div class="grid-elev1"><div class="svg-wrap">{svg_south_wall()}</div></div>')
     # ---- KSH-02 ----
-    rows_tbl = ''.join(
-        f'<tr><td>Row {i}</td><td class="num">{fr(c)}"</td><td class="num">{fr(b0)}" to {fr(b1)}"</td><td class="num">{sub(b0)} to {sub(b1)}</td></tr>'
-        for i, ((b0, b1), c) in enumerate(zip(a['rows'], a['row_c']), start=1))
+    rows_tbl = (tbl(['Row', 'Centre', 'Bottom', 'Top'],
+                    [[f'Row {i}', IN(c), IN(b0), IN(b1)] for i, ((b0, b1), c) in enumerate(zip(a['rows'], a['row_c']), 1)],
+                    num_cols=(1, 2, 3))
+                + tbl(['Row, from the subfloor', 'Bottom', 'Top'],
+                      [[f'Row {i}', sub(b0), sub(b1)] for i, (b0, b1) in enumerate(a['rows'], 1)], num_cols=(1, 2)))
     B.append(
         f'<div class="grid-zoom"><div class="col"><div class="svg-wrap">{svg_blocking_zoom()}</div></div><div class="col">'
-        '<h2>Blocking rows (W)</h2>'
-        '<table><tr><th>Row</th><th class="num">Centre</th><th class="num">Band AFF</th><th class="num">Band off subfloor</th></tr>'
-        f'{rows_tbl}</table>'
-        '<p class="small">2x6 laid flat between studs, room face flush with the stud faces, from 24" to 70" W: one stud bay past each shelf end. Each block ends on a stud.</p>'
+        '<h2>Blocking rows</h2>'
+        f'<p class="small">Heights above the finished floor; subfloor columns add the floor build-up, about {IN(0.75)}</p>'
+        + rows_tbl +
+        f'<p class="small">2x6 laid flat between studs, room face flush with the stud faces, from {RNG(24, 70)} from the SE corner: one stud bay past each shelf end. Each block ends on a stud.</p>'
         '<div class="box sugg"><div class="box-t">Suggestion: backing for brass brackets (add now so every option stays open)</div>'
-        '<div class="note">In the stud bays at about 33" and 59" W, make the wall solid wood from 46" to 86" AFF: fill the gaps under and between the rows with 2x blocks cut to fit.</div>'
-        '<div class="note">Why: brass L-brackets (M3) have a 7-3/8" leg below each shelf. Under Shelf 1 it reaches 46-5/8"; under Shelves 2 and 3 it reaches 60-7/8" and 75-1/8", below Rows 2 and 3 (Calc). The write-up adds a lower block for Shelf 1 only (46" to 52").</div>'
-        '<div class="note">Keep it above the S1 and S2 boxes and clear of the pipe at about 20" W.</div></div>'
-        '<h2>Shelf heights</h2>'
-        '<table><tr><th>Shelf</th><th class="num">Bottom AFF</th><th class="num">Off subfloor</th></tr>'
-        + ''.join(f'<tr><td>{i}</td><td class="num">{fr(b)}"</td><td class="num">{sub(b)}</td></tr>' for i, b in enumerate(a['shelf_bottoms'], 1)) +
-        '</table>'
+        '<div class="note">At the two bracket lines, make the wall solid wood from bottom to top, filling the gaps under and between the rows with 2x blocks cut to fit:</div>'
+        + ml(f'Bracket lines: about {IN(33)} and {IN(59)} from the SE corner', f'Solid wood from: {IN(46)}', f'Solid wood to: {IN(86)}') +
+        f'<div class="note">Why: a brass bracket has a {IN(7.375)} leg below its shelf. The leg ends at:</div>'
+        + ml(f'Shelf 1: {IN(46.625)}', f'Shelf 2: {IN(60.875)}, below Row 2', f'Shelf 3: {IN(75.125)}, below Row 3') +
+        '<div class="note">The write-up adds a lower block under Shelf 1 only. Keep the backing above the S1 and S2 boxes and clear of the pipe.</div></div>'
         '<div class="box open"><div class="box-t">Check before marking</div>'
-        '<div class="note">The write-up gives the row centres as "AFF (+t)"; each centre is 3/4" above its shelf bottom, the same as t. If they are meant off the subfloor, every band drops 3/4". Each 1-3/4" shelf stays inside its band either way (Calc); check the bracket plate height against the band once the mounting is chosen.</div></div>'
-        f'<p class="small">{SRC_KEY}</p>'
+        '<div class="note">The write-up labels the row centres "above the finished floor (plus build-up)". If they were meant from the subfloor, every band drops by the build-up. Each walnut shelf stays inside its band either way. Check the bracket plate height against its band once the mounting is chosen.</div></div>'
         '</div></div>'
     )
     # ---- KSH-03 ----
@@ -927,28 +912,31 @@ def build_sheets() -> str:
         f'<div class="grid-sec"><div class="col"><div class="svg-wrap">{svg_section()}</div>'
         '<h2>Open-wall check (step 3)</h2>'
         '<table><tr><th>Measure and write down</th><th>Reading</th></tr>'
-        '<tr><td>Each row: top and bottom, off the bare subfloor</td><td>____ / ____ / ____</td></tr>'
-        '<tr><td>Stud centres, 20" to 76" W from SE corner</td><td>__________</td></tr>'
-        '<tr><td>S1 and S2 box centres (W, height)</td><td>____ / ____</td></tr>'
-        '<tr><td>Pipe near 20" W: position and top</td><td>____</td></tr>'
-        '<tr><td>Cable routes near 24" to 70" W</td><td>____</td></tr></table>'
+        '<tr><td>Each row: bottom and top, from the bare subfloor</td><td>___ / ___ / ___</td></tr>'
+        f'<tr><td>Stud centres, {RNG(20, 76)} from the SE corner</td><td>__________</td></tr>'
+        '<tr><td>S1 and S2 box centres: distance from the corner and height</td><td>____ / ____</td></tr>'
+        f'<tr><td>Pipe near {IN(20)}: position and top</td><td>____</td></tr>'
+        f'<tr><td>Cable routes, {RNG(24, 70)} from the SE corner</td><td>____</td></tr></table>'
         '<p class="small">A straight-on photo with a tape hooked on the bare subfloor is requested, not required.</p>'
         '</div><div class="col">'
-        '<h2>Fastening (W unless noted)</h2>'
+        '<h2>Fastening</h2>'
         '<table><tr><th>Piece</th><th>Fastener and placement</th></tr>'
-        '<tr><td>2x6 blocking</td><td>#10 x 3" structural wood screws, end-screwed through the stud or toe-screwed. Two per end is the suggestion; the write-up gives no count.</td></tr>'
-        '<tr><td>M1 steel bracket</td><td>At least six #12 x 2-1/2" pan or truss-head structural wood screws per bracket, through the drywall into the blocking.</td></tr>'
+        '<tr><td>2x6 blocking</td><td>#10 x 3 in. structural wood screws, end-screwed through the stud or toe-screwed. Two per end is the suggestion; the write-up gives no count.</td></tr>'
+        '<tr><td>M1 steel bracket</td><td>At least six #12 x 2-1/2 in. pan or truss-head structural wood screws per bracket, through the drywall into the blocking.</td></tr>'
         '<tr><td>M2 aluminium rail</td><td>Into the blocking; the write-up gives no screw size. Follow the maker\'s instructions.</td></tr>'
         '<tr><td>M3 brass brackets</td><td>#10 or #12 brass wood screws into the blocking.</td></tr></table>'
         '<h2>Clearances</h2>'
         '<div class="box hold"><div class="box-t">No cable or pipe behind any block</div>'
-        '<div class="note">A 2-1/2" screw through 1/2" drywall ends 1/2" behind a 1-1/2" block (Calc). Keep every cable out of the bays behind the rows and the suggested backing, 46" to 86" AFF, 24" to 70" W. Coordinate cable routes with the electrician.</div></div>'
-        '<div class="note">S1 and S2 boxes stay below the blocking: centres 42" AFF on the electrical record (the write-up says 44"). Blocking starts at 46".</div>'
-        '<div class="note">Pipe at about 20" W: blocking starts at 24" W. Measure the pipe (E).</div>'
-        '<div class="note">Nail plates wherever a drilled hole is within 1-1/4" of the stud face (E).</div>'
+        '<div class="note">A bracket screw passes the block and ends inside the stud bay:</div>'
+        + ml(f'Screw length: {IN(2.5)}', f'Drywall: {IN(0.5)}', f'Block: {IN(1.5)}', f'Screw tip behind the block: {IN(0.5)}') +
+        '<div class="note">Keep every cable out of the bays behind the rows and the suggested backing. Coordinate cable routes with the electrician.</div>'
+        + ml(f'No-cable zone, height: {RNG(46, 86)}', f'No-cable zone, from the SE corner: {RNG(24, 70)}') + '</div>'
+        '<div class="note">S1 and S2 boxes stay below the blocking:</div>'
+        + ml(f'Box centres, electrical record: {IN(42)}', f'Box centres, write-up: {IN(44)}', f'Lowest blocking: {IN(46)}') +
+        f'<div class="note">Pipe at about {IN(20)} from the corner (check on site); blocking starts at {IN(24)} from the corner.</div>'
+        f'<div class="note">Nail plates wherever a drilled hole is within {IN(1.25)} of the stud face.</div>'
         '<div class="note">Old studs may be rough-sawn and thicker than new lumber: set each block flush to the room face, not to the back.</div>'
-        '<div class="note">The cover wall over the old recess carries the shelves: its studs must be fixed top and bottom (V).</div>'
-        f'<p class="small">{SRC_KEY}</p>'
+        '<div class="note">The cover wall over the old recess carries the shelves: its studs must be fixed top and bottom (check on site).</div>'
         '</div></div>'
     )
     # ---- KSH-04 ----
@@ -961,15 +949,15 @@ def build_sheets() -> str:
         '<ol><li>Mist and hand-scrape loose paint at the joint. Treat the old paint as lead; HEPA vacuum. No dry sanding.</li>'
         '<li>Press foam backer rod into the slit.</li>'
         '<li>Run a full-width bead of polyurethane sealant over it.</li>'
-        '<li>If the cleaned slit is wider than about 1/2", fit a wood strip first, then seal.</li></ol>'
+        f'<li>If the cleaned slit is wider than about {IN(0.5)}, fit a wood strip first, then seal.</li></ol>'
         '<div class="note">Canned spray foam alone is not the seal. No lid and no flashing tape.</div>'
         '<div class="note"><strong>The three round side vents stay open</strong> for airflow.</div></div>'
         '<div class="box"><div class="box-t">Because the vents stay open</div>'
         '<div class="note">The new cover wall is what keeps outside air out of the kitchen. Build it tight: framing, drywall and seams with no open gaps.</div></div>'
         '<div class="box open"><div class="box-t">Requested check (not required)</div>'
         '<div class="note">Before sealing, shine a flashlight into the slit and take a photo of where it leads.</div></div>'
-        '<h2>Seen in the photos, to verify on site (Ph)</h2>'
-        '<div class="note">Recess left of the window, from about counter height up, about 26" to 59" W (E).</div>'
+        '<h2>Seen in the photos: check on site</h2>'
+        f'<div class="note">Recess left of the window, from about counter height up, about {RNG(26, 59)} from the SE corner.</div>'
         '<div class="note">The slit at the top: its width once cleaned.</div>'
         '<div class="note">Three round vents in the left side panel: these stay open.</div>'
         '<div class="note">Dark, stained wood near the window base; moisture and cause not known.</div>'
@@ -983,58 +971,105 @@ def build_sheets() -> str:
         '<p><strong>Open: the owner chooses later.</strong> The blocking on KSH-02 serves all three: build it now either way. The write-up recommends M1.</p>'
         '<div class="grid-3">'
         f'<div class="opt"><h3>M1 · Concealed steel rods</h3>{svg_option("M1")}'
-        '<div class="note">Steel wall bar 34" long with 3 rods, 1/2" x 6", hidden in the back of the shelf. No hardware shows.</div>'
-        '<div class="note"><strong>Shelf:</strong> 1-3/4" to 2" walnut. Heights as drawn.</div>'
-        '<div class="note"><strong>Wall:</strong> Rows 1 to 3. Bar about 29-1/4" to 63-1/4" W, inside the rows (Calc).</div>'
-        '<div class="note"><strong>Outlets:</strong> no parts near S1, S2.</div>'
-        '<div class="note"><strong>Load:</strong> 80 to 100 lb per rod, 240+ lb per shelf.</div></div>'
+        '<div class="note">A steel wall bar with three rods hidden in the back of the shelf. No hardware shows.</div>'
+        + ml(f'Wall bar: {IN(34)} long', f'Rods: {IN(0.5)} across, {IN(6)} long', f'Shelf: {RNG(1.75, 2)} walnut, heights as drawn',
+             f'Bar position: {RNG(29.25, 63.25)} from the SE corner, inside the rows') +
+        '<div class="note"><strong>Outlets:</strong> no parts near S1, S2. <strong>Load:</strong> 80 to 100 lb per rod, 240 lb or more per shelf.</div></div>'
         f'<div class="opt"><h3>M2 · Aluminium rail</h3>{svg_option("M2")}'
-        '<div class="note">Interlocking aluminium wall and shelf rails cut to 34" to 36", set screws underneath. Needs a routed slot along the shelf back.</div>'
-        '<div class="note"><strong>Shelf:</strong> 1-1/2" or 1-1/4" walnut, thinner than drawn.</div>'
-        '<div class="note"><strong>Wall:</strong> Rows 1 to 3.</div>'
-        '<div class="note"><strong>Heights:</strong> the write-up gives heights for 1-3/4" stock only. Which face stays put is open.</div>'
-        '<div class="note"><strong>Load:</strong> up to 300 lb.</div></div>'
+        '<div class="note">Interlocking aluminium wall and shelf rails, set screws underneath. Needs a routed slot along the shelf back.</div>'
+        + ml(f'Rails: cut to {RNG(34, 36)}', f'Shelf: {IN(1.5)} or {IN(1.25)} walnut, thinner than drawn', 'Wall: Rows 1 to 3') +
+        '<div class="note"><strong>Heights:</strong> the write-up gives heights for the thicker M1 shelf only; which face stays put is open. <strong>Load:</strong> up to 300 lb.</div></div>'
         f'<div class="opt"><h3>M3 · Exposed cast brass brackets</h3>{svg_option("M3")}'
-        '<div class="note">Two brackets per shelf, six in all, 9-7/8" deep x 7-3/8" high, at about 33" and 59" W.</div>'
-        '<div class="note"><strong>Shelf:</strong> 1-1/4" to 1-1/2" walnut, thinner than drawn.</div>'
-        '<div class="note"><strong>Wall:</strong> Rows 1 to 3 plus the solid backing at the bracket lines (suggestion, KSH-02).</div>'
-        '<div class="note"><strong>Outlets:</strong> boxes at least 4" from a bracket centreline (W). S1 at about 30" is 3" from 33": move one or the other.</div></div>'
+        '<div class="note">Two brackets per shelf, six in all.</div>'
+        + ml(f'Bracket: {IN(9.875)} deep, {IN(7.375)} high', f'Bracket lines: about {IN(33)} and {IN(59)} from the SE corner',
+             f'Shelf: {RNG(1.25, 1.5)} walnut, thinner than drawn', 'Wall: Rows 1 to 3 plus the suggested backing') +
+        f'<div class="note"><strong>Outlets:</strong> boxes at least {IN(4)} from a bracket centreline. S1 sits about {IN(3)} from the first bracket line: move one or the other.</div></div>'
         '</div>'
         '<h2>Hardware named in the write-up</h2>'
         '<table><tr><th>Option</th><th>Product</th></tr>'
-        '<tr><td>M1</td><td>Shelfology Aksel HD 34" concealed steel floating bracket, SHF160856</td></tr>'
-        '<tr><td>M2</td><td>Hovr Classic (1-1/2" shelf) or Hovr Slim (1-1/4" shelf), aluminium bracket system</td></tr>'
-        '<tr><td>M3</td><td>Solid cast brass L-bracket about 9-7/8" x 7-3/8", for example House of Antique Hardware classic cast brass, or Rejuvenation 10" solid brass</td></tr></table>'
-        '<p class="small">All three mount after drywall, the corner upper and the window casing, laser-levelled at 54", 68-1/4" and 82-1/2" AFF (for 1-3/4" shelves).</p>'
+        f'<tr><td>M1</td><td>Shelfology Aksel HD, {IN(34)}, concealed steel floating bracket, SHF160856</td></tr>'
+        f'<tr><td>M2</td><td>Hovr Classic (for a {IN(1.5)} shelf) or Hovr Slim (for a {IN(1.25)} shelf), aluminium bracket system</td></tr>'
+        f'<tr><td>M3</td><td>Solid cast brass L-bracket, about {IN(9.875)} by {IN(7.375)}; for example House of Antique Hardware classic cast brass, or Rejuvenation {IN(10)} solid brass</td></tr></table>'
+        '<p class="small">All three mount after drywall, the corner upper and the window casing, laser-levelled at the shelf bottom heights on KSH-00.</p>'
         '</div>'
     )
     # ---- KSH-06 ----
     items = [
         ('Shelf mounting M1, M2 or M3', 'Owner, later', 'Shelves (step 5)'),
-        ('Pie safe: slit width once cleaned (wood strip if over about 1/2"), where it leads (flashlight photo requested)', 'Crew, on site', 'Step 1'),
-        ('Pie safe: water damage and exact outline, about 26" to 59" W', 'Crew, on site', 'Step 1'),
-        ('Brass-bracket backing at 33" and 59" W, 46" to 86" (suggestion)', 'Owner or project manager', 'Step 2'),
-        ('S1 and S2 height: 42" (electrical record) or 44" (write-up)', 'Electrician and owner', 'Step 2'),
-        ('With M3: S1 at about 30" is 3" from the 33" bracket, needs 4"', 'With the mounting choice', 'Step 5'),
-        ('Row centres "AFF (+t)": off the finished floor or the subfloor', 'Crew, before marking', 'Step 2'),
-        ('Finished floor build-up t, about 3/4"', 'Crew, measure', 'Step 2'),
-        ('Window casing outer edge, about 68-1/2" to 69-1/2" W; sets shelf length', 'Crew, after casing', 'Step 5'),
-        ('Window head trim: write-up gives about 96" to 100" AFF, head 104-1/16"', 'Crew, measure', 'Step 5'),
-        ('Stud positions in the cover wall and old wall, 20" to 76" W', 'Crew, open wall', 'Step 2'),
-        ('Pipe near 20" W: position and height', 'Crew, measure', 'Step 2'),
-        ('Thinner shelves (M2, M3): keep bottoms or tops at the drawn heights', 'With the mounting choice', 'Step 5'),
-        ('Shelf depth 11": the write-up lists depth with the mounting decision', 'Owner to confirm', 'Step 5'),
-        ('Left end: 2-1/2" gap drawn; write-up also shows a butt joint to the corner upper', 'Owner to confirm', 'Step 5'),
-        ('Base run below: write-up 15" base; kitchen record lists a 12" trash pull-out', 'Cabinet plan', 'Context only'),
-        ('Write-up mentions a picture rail at 103"; the owner has since ruled out any existing moulding (walls and ceiling fully demoed). Not drawn', 'Settled by owner', 'Records only'),
+        (f'Pie safe slit: width once cleaned (wood strip if over about {IN(0.5)}); where it leads (flashlight photo requested)', 'Crew, on site', 'Step 1'),
+        (f'Pie safe: water damage and exact outline, about {RNG(26, 59)} from the SE corner', 'Crew, on site', 'Step 1'),
+        ('Brass-bracket backing at the two bracket lines (suggestion, KSH-02)', 'Owner or project manager', 'Step 2'),
+        (f'S1 and S2 box height: {IN(42)} on the electrical record, {IN(44)} in the write-up', 'Electrician and owner', 'Step 2'),
+        (f'With M3: S1 is about {IN(3)} from a bracket line; the write-up asks for {IN(4)}', 'With the mounting choice', 'Step 5'),
+        ('Row centres: measured from the finished floor or from the subfloor', 'Crew, before marking', 'Step 2'),
+        (f'Floor build-up, about {IN(0.75)}', 'Crew, measure', 'Step 2'),
+        (f'Outer edge of the window casing, about {RNG(68.5, 69.5)} from the SE corner; sets shelf length', 'Crew, after casing', 'Step 5'),
+        (f'Window head trim height: the write-up gives about {RNG(96, 100)}', 'Crew, measure', 'Step 5'),
+        (f'Stud positions in the cover wall and old wall, {RNG(20, 76)} from the SE corner', 'Crew, open wall', 'Step 2'),
+        (f'Pipe near {IN(20)} from the corner: position and height', 'Crew, measure', 'Step 2'),
+        ('Thinner shelves (M2, M3): keep the bottoms or the tops at the drawn heights', 'With the mounting choice', 'Step 5'),
+        (f'Shelf depth {IN(11)}: the write-up lists depth with the mounting decision', 'Owner to confirm', 'Step 5'),
+        (f'Left end: {IN(2.5)} gap drawn; the write-up also shows a butt joint to the corner upper', 'Owner to confirm', 'Step 5'),
+        (f'Base run below: the write-up shows a {IN(15)} base; the kitchen record lists a {IN(12)} trash pull-out', 'Cabinet plan', 'Context only'),
+        ('The write-up mentions a picture rail; the owner has since ruled out any existing moulding (walls and ceiling fully demoed). Not drawn', 'Settled by owner', 'Records only'),
     ]
     B.append(
         '<div class="body"><h2>Open items and checks on site</h2>'
         '<table><tr><th>#</th><th>Item</th><th>Who settles</th><th>Before</th></tr>'
-        + ''.join(f'<tr><td>{i}</td><td>{esc(t)}</td><td>{esc(w_)}</td><td>{esc(b)}</td></tr>' for i, (t, w_, b) in enumerate(items, 1))
+        + ''.join(f'<tr><td>{i}</td><td>{t}</td><td>{w_}</td><td>{b}</td></tr>' for i, (t, w_, b) in enumerate(items, 1))
         + '</table>'
         '<p class="small">Items 5, 7, 8, 11 and 12 are measured or confirmed on site during step 2.</p>'
         '</div>'
+    )
+    # ---- KSH-07 ----
+    W, K, E, PH, CALC, PM = ('Write-up', 'Kitchen record', 'Electrical record', 'Site photos',
+                             'Worked out', 'PM suggestion')
+    left = [
+        ('Shelf left end', IN(26.5), W, ''),
+        ('Shelf right end', f'about {IN(66)}', W, ''),
+        ('Shelf 1 bottom', IN(54), W, ''),
+        ('Shelf 2 bottom', IN(68.25), W, ''),
+        ('Shelf 3 bottom', IN(82.5), W, ''),
+        ('Shelf depth; thickness', f'{IN(11)}; {IN(1.75)}', W, ''),
+        ('End gaps', f'{IN(2.5)} each', W, ''),
+        ('Blocking span', RNG(24, 70), W, ''),
+        ('Row 1 centre', IN(54.75), W, ''),
+        ('Row 2 centre', IN(69), W, ''),
+        ('Row 3 centre', IN(83.25), W, ''),
+        ('Fasteners', '#10 x 3 in.; #12 x 2-1/2 in.', W, ''),
+        ('Brass bracket size', f'{IN(9.875)} by {IN(7.375)}', W, ''),
+        ('Brass bracket lines', f'about {IN(33)} and {IN(59)}', W, ''),
+        ('Solid backing at bracket lines', RNG(46, 86), PM, ''),
+        ('Leg ends, screw tip, M1 bar', 'see KSH-02, -03, -05', CALC, ''),
+    ]
+    right = [
+        ('Wall length', IN(147), W, ''),
+        ('Ceiling height', IN(121.5), W, ''),
+        ('Corner upper, width', RNG(0, 24), W, ''),
+        ('Corner upper, height', RNG(54, 94), W, ''),
+        ('Counter; stone upstand top', f'{IN(36)}; {IN(40)}', W, ''),
+        ('Window clear opening', RNG(72.875, 106.6875), W, ''),
+        ('Window sill', IN(45.9375), W, ''),
+        ('Window head', IN(104.0625), W, ''),
+        ('Window casing outer edge', f'about {RNG(68.5, 69.5)}', W, 'check on site'),
+        ('Rear door', RNG(116.375, 142.25), W, ''),
+        ('Rear door height', IN(78.625), W, ''),
+        ('S1 and S2 positions', f'about {IN(30)} and {IN(55)}', E, 'check on site'),
+        ('S1 and S2 height', IN(42), E, ''),
+        ('Pipe', f'about {IN(20)}', E, 'check on site'),
+        ('Pie safe recess', f'about {RNG(26, 59)}', f'{E}; {PH}', 'check on site'),
+        ('Pie safe slit and vents', 'not measured', PH, 'check on site'),
+        ('Floor build-up', f'about {IN(0.75)}', K, 'check on site'),
+        ('Drywall', IN(0.5), K, ''),
+    ]
+    def ptab(rows):
+        return ('<table class="prov"><tr><th>What</th><th class="num">Value</th><th>Source</th></tr>'
+                + ''.join(f'<tr><td>{w_}{"<br><strong>check on site</strong>" if st else ""}</td><td class="num">{v}</td><td>{src}</td></tr>' for w_, v, src, st in rows)
+                + '</table>')
+    B.append(
+        '<div class="body"><h2>Where each number comes from</h2>'
+        '<p class="small">Positions are from the SE corner along the south wall; heights are above the finished floor. Write-up: the walnut shelves write-up of 16 Dec. Worked out: calculated from the other numbers. PM suggestion: the project manager\'s suggestion.</p>'
+        f'<div class="grid-2" style="height:auto;align-items:start">{ptab(left)}{ptab(right)}</div></div>'
     )
 
     assert len(B) == len(sheets_meta)

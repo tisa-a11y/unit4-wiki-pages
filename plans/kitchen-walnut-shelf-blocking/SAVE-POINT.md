@@ -8,9 +8,9 @@
 ## Files
 | File | SHA-256 |
 |---|---|
-| `builder-en.html` | `fbfc31a2f8c21af252e8f27d865eb390dd33a4919cfbe5ca5087c1d97915cc33` |
-| `builder-en.pdf` (7 Letter landscape pages) | `a735268e555a34b5d0b75cb1ee084faada4314cfd596e1c464bc4211fe80225f` |
-| `src/build_shelf_blocking_plan.py` | `8706a5ad296afe5ced54aad9c9a09b207e367d0951fb747e31b25ee6b2faddee` |
+| `builder-en.html` | `df0bfdb2d5f1ee2d8c384a722cdc37cf53c0b36ca974fbff069bd12d17968f89` |
+| `builder-en.pdf` (8 Letter landscape pages) | `a8bc91fb07989c02bb9d960ba2dd43333f1f8b5c1a2a48a68a2964a35d9010f8` |
+| `src/build_shelf_blocking_plan.py` | `0cc86fe9408a19e96bcf99a5a06ce7e413f4d5be0cd0542f0023106a3957a460` |
 | `assets/pie-safe-top-slit.jpg` (crop of `wiki-images/kitchen-south-sink-open-studs.jpg`, top of the pie safe; embedded in KSH-04) | `6c765a11c1e61791643eb964af972f8bcdc2cec8d97ae86fed0b396ac7e1ebc8` |
 | `assets/south-wall-2026-11-21.jpg` (resized IMG_6104; no longer used on a sheet, kept) | `6861f62e5cb41ceb03e26dc571bcb6780507840d82dc5df9af862b4f4c4958c9` |
 
@@ -31,7 +31,13 @@ Rebuild: `python3 plans/kitchen-walnut-shelf-blocking/src/build_shelf_blocking_p
 
 ## Checks
 - Sheet audit (copied DOM checker): PASS, 0 findings, min SVG label 11.5 px, min HTML 12 px, no banned words, no decimals, no `$`.
-- PDF: 7 pages, plain headless Chrome.
+- PDF: 8 pages, plain headless Chrome.
 - By eye: every sheet rendered (Chrome screenshot of the HTML, cropped per sheet, because no PDF rasterizer is installed on this Mac) and opened; overlaps and clipped labels fixed. Orientation: facing south, SE corner 0 at left.
 - `tools/fast_preflight.py`: ok. Pre-push gate: ALL 9 GATES PASSED on each push.
 - Not run: 390x844 audit (Builder Plan only), the three-role review.
+
+## Readability pass (PM request with Tisa's words, 2026-12-16 ~19:35 PST)
+- Number style: number, non-breaking space, `in.`; fractions trade style `68-1/4 in.` (Unicode fraction glyphs cannot show 11/16 or 15/16, so one style throughout). Fastener sizes (`#10 x 3 in.`) and lumber (`2x6`) as the trade writes them.
+- No sentence carries three or more measurements: those became lists or tables (label first). Ranges read `24 in. to 70 in. from the SE corner`. Single-letter position and source codes removed from text and drawings; AFF and t replaced by plain words; subfloor heights in their own columns.
+- New sheet KSH-07, "Where each number comes from"; only field-verify items say "check on site". Key heights on drawings are 12.5 to 13 px bold; notes stay 11.5 px.
+- No value changed.
