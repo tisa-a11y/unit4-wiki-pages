@@ -15,14 +15,16 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / 'trim-update' if (ROOT / 'trim-update').is_dir() else ROOT
-SETS = [('living-room', 'Unit4-Living-Room-Trim-Plan-Sheets_R3_EN'),
-        ('dining-room', 'Unit4-Dining-Room-Trim-Plan-Sheets_R3_EN'),
-        ('bedroom', 'Unit4-Bedroom-Trim-Plan-Sheets_R4_EN'),
-        ('hallway', 'Unit4-Hallway-Trim-Plan-Sheets_R5_EN'),
-        ('living-room', 'Unit4-Living-Room-Trim-Plan-Sheets_R3_ES'),
-        ('dining-room', 'Unit4-Dining-Room-Trim-Plan-Sheets_R3_ES'),
-        ('bedroom', 'Unit4-Bedroom-Trim-Plan-Sheets_R4_ES'),
-        ('hallway', 'Unit4-Hallway-Trim-Plan-Sheets_R5_ES')]
+EN_SETS = [('living-room', 'Unit4-Living-Room-Trim-Plan-Sheets_R3_EN'),
+           ('dining-room', 'Unit4-Dining-Room-Trim-Plan-Sheets_R3_EN'),
+           ('bedroom', 'Unit4-Bedroom-Trim-Plan-Sheets_R4_EN'),
+           ('hallway', 'Unit4-Hallway-Trim-Plan-Sheets_R5_EN')]
+ES_SETS = [('living-room', 'Unit4-Living-Room-Trim-Plan-Sheets_R3_ES'),
+           ('dining-room', 'Unit4-Dining-Room-Trim-Plan-Sheets_R3_ES'),
+           ('bedroom', 'Unit4-Bedroom-Trim-Plan-Sheets_R4_ES'),
+           ('hallway', 'Unit4-Hallway-Trim-Plan-Sheets_R5_ES')]
+SETS = EN_SETS + ([pair for pair in ES_SETS if (OUT / pair[0] / f'{pair[1]}.html').exists()]
+                  if '--require-es' not in sys.argv else ES_SETS)
 BANNED = [r'\$\s?\d', r'\bhutch', r'French window', r'empty conduit', r'\bENT\b', r'endorsed', r'\bJohn\b', r'\bErvin\b', r'\bTisa\b', r'Tisa’s', r"Tisa's", r'Todoist',
           r'\bD0[1-4]\b', r'\bL0[1-4]\b', r'wire-free', r'no wire before', r'new feed', r'reused circuit', r'magicplan\.app', r'drive\.google',
           r'\bRUL-[A-Za-z0-9_-]*', r'\bIMG_\d+', r'\b[\w-]+\.(?:json|py|md|html|pdf)\b', r'\b\d+\.\d+\b', r'\bHX-[A-Z0-9]+\b',
