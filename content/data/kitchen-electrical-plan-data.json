@@ -309,21 +309,16 @@
   },
   "interactive_option_toggles": {
     "counter_outlet_height_mode": {
-      "default": "44_aff_ke_revi",
+      "default": "42_aff_east_south_west_in_place",
       "options": {
-        "44_aff_ke_revi": {
-          "aff_in": 44.0,
-          "above_counter_in": 8.0,
-          "label_en": "44 in above floor (8 in above counter — KE Rev I)",
-          "label_es": "44 pulg. sobre piso (8 pulg. sobre cubierta)"
-        },
-        "41_aff_ks7_r8": {
-          "aff_in": 41.0,
-          "above_counter_in": 5.0,
-          "label_en": "41 in above floor (5 in above counter — K-S7 proposal)",
-          "label_es": "41 pulg. sobre piso (5 pulg. sobre cubierta)"
+        "42_aff_east_south_west_in_place": {
+          "east_south_aff_in": 42.0,
+          "east_south_above_counter_in": 6.0,
+          "west_aff_in": null,
+          "label_en": "East (E1, E2) and South (S1, S2) counter outlets at 42 in AFF +t (6 in above 36 in counter, 2 in above 40 in upstand), horizontal; West range wall counter outlets (W1, W2) stay in place on the west wall (do not lower, do not move to north wall) and change to horizontal (measure on site; no height printed)"
         }
-      }
+      },
+      "decided": "DECIDED 2026-12-16 / 2026-12-17 (owner; electrical/SPEC.md counter outlet height): East E1, E2 and South S1, S2 centre 42 in AFF +t, horizontal; West W1 and W2 stay about where they are on the west range wall and are made horizontal (neither lowered to 39-1/2 in nor moved to the north wall; field measurement to take, no height carried). Code maximum 20 in above the counter."
     },
     "sink_control_mode": {
       "default": "none_no_disposal",
@@ -674,7 +669,7 @@
         "breaker_type": "Open Spare",
         "eaton_cat": "Open Spare",
         "cable": "-",
-        "serves_en": "Open Spare (Future Toilet Bidet Split from Bath J-Box)",
+        "serves_en": "Open spare space (no breaker, no cable).",
         "serves_es": "Reserva Libre (Futuro Bidet Inodoro desde Caja Baño)",
         "serves_ru": "Свободный резерв (будущее биде от коробки ванной)"
       },
@@ -1237,10 +1232,9 @@
       "local_bath_y_in": 44.0,
       "mount": "Metal 4-11/16 in square, 2-1/8 in deep (42.0 cu in; planned fill 22-1/2) junction box, bonded (ground pigtail to its green screw); room cable counts are planned, a box that gets more cables steps up to a 6x6x4; blank cover, nailed to a joist or blocking on Bathroom joist above insulation with green flag",
       "circuits_served": [
-        "BATH (#13)",
-        "Future Bidet Split (#19)"
+        "BATH (#13)"
       ],
-      "en": "Bathroom Attic J-Box (@ 36 in E x 44 in S) splits #13 12/2 homerun into V1, BSW/lights/fan, and separate tagged pre-tile T1 bidet leg for Spare #19 using 3x Wago 221-415 + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
+      "en": "Bathroom Attic J-Box (@ 36 in E x 44 in S, metal 4-11/16 x 2-1/8 in, bonded) splices the circuit #13 12/2 home run (straight from space 13, wired and connected now, Rev R15) to the bathroom 12/2 legs — V1 (48 in West GFCI, feeding BFAN), BSW (48 in South switch box for BLT and B20 sconces), and T1 (13 in East GFCI, pre-tile leg on circuit #13) — using 3x Wago 221-415 (hots, neutrals, grounds) + 1x2 wood furring cable guard strips along exposed joist-top approaches (height >= cable height; 0 roof screws).",
       "es": "Caja Ático Baño (@ 36 pulg. E x 44 pulg. S) divide la línea #13 calibre 12/2 hacia V1, apagador/luces/extractor y ramal separado T1 pre-azulejo para Reserva #19 con 3x Wago 221-415 + listones guardacables de madera 1x2 junto a cables expuestos sobre viguetas (altura >= cable; 0 tornillos al techo).",
       "ru": "Чердачная коробка ванной делит ввод #13 12/2 на V1, выключатель/свет/вентилятор и отдельный спуск T1 под будущий автомат #19 клеммами Wago 221-415 + защитные деревянные планки 1x2 вдоль открытых кабелей по балкам (высота >= кабеля; 0 саморезов в крышу)."
     },
@@ -1297,7 +1291,7 @@
         ]
       ],
       "hold_active": true,
-      "en": "Circuit 1 exits lower north (right, facing the panel from Dining) in its own listed NM connector. Drop north of the no-screw strip, cross south below the panel to E1 at the 34 in home-run row and rise into the box. The separate E1-to-E2 leg follows box height (44 in suggested). Field-confirm knockout and stud-hole fit. E1 and E2 are individual GFCIs on LINE only.",
+      "en": "Circuit 1 exits lower north (right, facing the panel from Dining) in its own listed NM connector. Drop north of the no-screw strip, cross south below the panel to E1 at the 34 in home-run row and rise into the box. The separate E1-to-E2 leg follows box height (42 in AFF +t suggested). Field-confirm knockout and stud-hole fit. E1 and E2 are individual GFCIs on LINE only.",
       "es": "Muro este debajo de la zona protegida; revisa la altura de perforación. E1 y E2 son cada uno un contacto GFCI solo en LINE; puentes llevan la energía.",
       "waypoints": [
         [
@@ -1799,7 +1793,7 @@
         ]
       ],
       "hold_active": true,
-      "en": "Circuit 1 exits lower north (right, facing the panel from Dining) in its own listed NM connector. Drop north of the no-screw strip, cross south below the panel to E1 at the 34 in home-run row and rise into the box. The separate E1-to-E2 leg follows box height (44 in suggested). Field-confirm knockout and stud-hole fit. E1 and E2 are individual GFCIs on LINE only.",
+      "en": "Circuit 1 exits lower north (right, facing the panel from Dining) in its own listed NM connector. Drop north of the no-screw strip, cross south below the panel to E1 at the 34 in home-run row and rise into the box. The separate E1-to-E2 leg follows box height (42 in AFF +t suggested). Field-confirm knockout and stud-hole fit. E1 and E2 are individual GFCIs on LINE only.",
       "es": "Muro este debajo de la zona protegida; revisa la altura de perforación. E1 y E2 son cada uno un contacto GFCI solo en LINE; puentes llevan la energía.",
       "waypoints": [
         [
@@ -2510,7 +2504,7 @@
           ]
         },
         {
-          "leg": "T1-BIDET-SPARE19",
+          "leg": "T1-EAST",
           "waypoints_in": [
             [
               243.0,
@@ -2575,7 +2569,7 @@
         }
       ],
       "hold_active": false,
-      "en": "Run 100% 12/2 Yellow from BR120 via Attic joists to Bath J-Box, splitting into 4 orthogonal drops: V1 West 48 in LINE GFCI, pre-tile T1 East 13 in LINE GFCI (tagged for Spare #19), BSW South 48 in, and BLT/B20/BFAN.",
+      "en": "Run 100% 12/2 Yellow from space 13 (BR120) via Attic joists to JB-BATH, splicing on circuit #13 to the bathroom drops: V1 West 48 in GFCI (feeding BFAN), pre-tile T1 East 13 in LINE GFCI (on circuit #13), and BSW South 48 in (feeding BLT and B20 sconces).",
       "es": "Tender 100% 12/2 Amarillo desde BR120 por ático a Caja Baño con 4 bajadas ortogonales: V1 Oeste 48 pulg. GFCI LINE, T1 Este 13 pulg. pre-azulejo (etiquetado Reserva #19), BSW Sur 48 pulg. y BLT/B20/BFAN.",
       "ru": "Трасса 100% 12/2 жёлтый от BR120 через чердак в Bath JB с делением на 4 ортогональных спуска: (1) V1 Запад 48\" УЗО только LINE, (2) T1 Восток 13\" УЗО только LINE (отдельный спуск до плитки под биде #19!), (3) BSW Юг 48\", (4) BLT, 2 бра B20 (65\") и BFAN.",
       "waypoints": [
@@ -2795,8 +2789,8 @@
       "wire_gauge_color": "100% 12/2 NM-B Yellow",
       "est_cut_length_ft": 157,
       "mud_ring_or_box": "7 Bath boxes via JB-BATH, metal 4-11/16 x 2-1/8 in (42 cu in, 22-1/2 cu in fill)",
-      "yoke_termination": "T1=20A GFCI LINE-ONLY (tagged #19); V1=20A GFCI LINE->BFAN LOAD; BSW East Pier (Sw1=BLT, Sw2=B20)",
-      "sharpie_tag_en": "#13 BATH 20A (TAG T1 LEG IN JB-BATH FOR #19)",
+      "yoke_termination": "T1=20A GFCI LINE-ONLY (on #13); V1=20A GFCI LINE->BFAN LOAD; BSW East Pier (Sw1=BLT, Sw2=B20)",
+      "sharpie_tag_en": "#13 BATH 20A (V1, T1, BSW, SCONCES, BLT, BFAN VIA JB-BATH)",
       "sharpie_tag_es": "#13 BAÑO 20A (ETIQUETAR T1 EN CAJA PARA #19)",
       "est_net_ft": 135.9,
       "pre_jb_homerun_leg_ft": 92

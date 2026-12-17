@@ -1,4 +1,45 @@
-# Kitchen Electrical Plan — SAVE-POINT (`Rev R15`, 2026-12-16)
+# Kitchen Electrical Plan — SAVE-POINT (`Rev R15`, 2026-12-17)
+
+## 2026-12-17 · `Rev R15` English correction: west range wall counter outlets stay in place (horizontal) + sweep label/data fixes (`unit4-d34.3`)
+
+- **Task & branch:** `unit4-d34.3` · branch `kitchen-electrical-west-wall-outlets-stay` (merged `origin/main` `df15d2b`).
+- **Last source for two-box west range wall:** commit `35d6167` (pre-2026-12-16 two-box west range wall geometry merged into current `main` `Rev R15`, keeping `main` current for East/South `42″` counter outlets, `12″` fridge outlet, one-pass Dining Subpanel `Part 1A–1D`, and `Part 5` draft ceiling lights).
+- **spec checked:** `2026-12-17 10:09:34 UTC (2026-12-17 02:09:34 PT)` (`kitchen/SPEC.md` line 216 "West range wall ledge and counter outlets: CURRENT RULE"; `electrical/SPEC.md` lines 56, 84, 115, 138–139, 144, 146, 147, 149).
+- **What changed and why:**
+  1. **West range wall counter outlets (`W1`, `W2`):** On 2026-12-17 the owner withdrew lowering the west wall counter outlets to `39-1/2″` and moving the right-hand outlet to `W2-N` on the north wall (`[RUL-20261217-22..-31, -58]`). Both `W1` (left of range, `~9″` N of south step, range `4″–14″`) and `W2` (right of range, `~57″` N, range `52″–62″`) stay in place on the west range wall, are not lowered, do not move to the north wall, and change to horizontal orientation (`20 A` GFCI on `LINE` only). No height is printed for `W1` or `W2` (field measurement to take). Removed everywhere in English: `39-1/2″`, `W2-N`, Builder sheet `go4-north`, Guided sheet `g-go4-north`, `5-3/4″` bare-stud window, corner-post bore / `4-1/2″` stop-and-ask, north-wall `2×` blocking, and `23-1/2″` reach check.
+  2. **Stone ledge removed from electrical drawings (`[RUL-20261217-30, -59, -64]`):** Removed the `9″` stone riser, `45″` cap ledge, `43-3/4″` steel cleats, `40-1/4″–45-3/4″` (`41″` in `W1` bay) `2×6` blocking band, and `"1-gang adjustable box (or tile ring), flush with the 3/4″ stone"`. Printed in their place: *"The stone ledge on this wall is being decided; its blocking height is not final; this wall is not closed with board until told; see the west range wall plan."*
+  3. **Cable B route (`#2` Counter #2, range wall):** Up from the Dining Subpanel top with circuits 6 and 7, across the attic (no splice), down to `W1`, then level through centered `3/4″` mid-stud holes across the wall behind the range to `W2` (`6 ft` plan cut length, `53 ft` circuit 2 total; Yellow `12/2` total `105 ft` / `121 ft` w/ 15% waste), staying below any ledge blocking (drops behind blocking `>= 1-1/4″` from stud faces or down the next bay entering from the side; `1/16″` steel nail plates within `1-1/4″` of a stud face).
+  4. **Sweep label & English data fixes:** Fixed three `#5 Spare` labels in `guided.js` (`#5 · Disposal` / `#5 disposal` / `#5 Disposal` in `diy-en.{html,pdf}`, `index.html`, and packets `g-3-en`, `g-7-en`); fixed `details.js` comment `/* #9:` -> `/* #8:`; reconciled English `content/data/kitchen-electrical-plan-data.json` wording for spaces `8`, `10`, and `11`, east-wall `E1`-to-`E2` leg height (`42 in AFF +t suggested`, replacing `44 in suggested`), `JB-BATH` / circuit `#13` `T1` leg (on circuit `#13`, removing `Spare #19`), and `interactive_option_toggles.counter_outlet_height_mode` (`42_aff_east_south_west_in_place`).
+  5. **On hold / untouched:** Spanish editions, Spanish packets, and Spanish drawing/JSON strings skipped per owner 2026-12-17 directive (*"skip the spanish for now"*); `0` `*-es.*` or `guided-words-es.js` files modified. Unused `plans/kitchen-electrical/kitchen-electrical-renderer.js` left untouched.
+- **Changed English sheets & packets:**
+  - **Builder Plan (`builder-en.html`, `builder-en.pdf`, `27 -> 26` pages):** STOP prefix page 2 (`counter outlets & west range wall`), `go0-start` (Sheet 1), `go0-corner` (Sheet 2), `go2-runs` (Sheet 8), `go4-boxes` (Sheet 12), `go4-bundle` (Sheet 13), `go4-cables` (Sheet 14), `go4-check` (Sheet 15), `go6-check` (Sheet 20), `go7-devices` (Sheet 21), `go8-decisions` (Sheet 22), `go8-takeoff` (Sheet 23); **removed:** `go4-north`.
+  - **Guided Plan (`diy-en.html`, `diy-en.pdf`, `28 -> 27` pages):** STOP prefix page 2, `g-go0-floor` (Sheet 2), `g-go3-plan` (Sheet 8), `g-go3-runs` (Sheet 11), `g-go4-plan` (Sheet 12), `g-go4-counter` (Sheet 13), `g-go4-boxes` (Sheet 14), `g-go4-runs` (Sheet 15), `g-go6-check` (Sheet 19), `g-go7-devices` (Sheet 20), `g-go7-outlets` (Sheet 21), `g-go8-models` (Sheet 23); **removed:** `g-go4-north`.
+  - **Interactive Plan (`plans/kitchen-electrical/index.html`):** Rebuilt with updated `goes.js`, `guided.js`, `interactive.js`, and embedded `#ke-issued` (`content/data/kitchen-electrical-plan-data.json`).
+  - **English Packets (`plans/kitchen-electrical/packets/`):** Rebuilt `packets.json` (`k-4` `4` sheets / `7` pp, `g-4` `4` sheets / `7` pp, full totals `26` / `27` / `101` pp), `index-en.{html,pdf}`, `k-0-en..k-8-en.{html,pdf}`, and `g-0-en..g-8-en.{html,pdf}` (every packet carries the updated STOP prefix box; `k-0`, `k-2`, `k-4`, `k-6`, `k-7`, `k-8` and `g-0`, `g-3`, `g-4`, `g-6`, `g-7`, `g-8` also carry updated body sheets).
+
+| Artifact | Pages | Bytes | SHA-256 (first 16) |
+|---|---:|---:|---|
+| `builder-en.pdf` | 26 | 2350410 | `fe47d1d8f818c3e2` |
+| `diy-en.pdf` | 27 | 2597153 | `30cc3cbd5da69105` |
+| `packets/index-en.pdf` | 4 | 353993 | `2ff919662b2cf2ae` |
+| `packets/k-0-en.pdf` | 5 | 620095 | `530cb60072f45925` |
+| `packets/k-1-en.pdf` | 7 | 753647 | `ad1d9566298d4637` |
+| `packets/k-2-en.pdf` | 5 | 589425 | `01b8dbcf62d2c9dc` |
+| `packets/k-3-en.pdf` | 6 | 724965 | `dd1a6a7289dcccf5` |
+| `packets/k-4-en.pdf` | 7 | 725476 | `4189f4a5b5f2c7cd` |
+| `packets/k-5-en.pdf` | 7 | 851159 | `ba816d481e90d05f` |
+| `packets/k-6-en.pdf` | 4 | 399127 | `e5fe2ad4cd478f0c` |
+| `packets/k-7-en.pdf` | 4 | 427021 | `b06e8681ee34aac0` |
+| `packets/k-8-en.pdf` | 5 | 452459 | `f5b6e99bca8cb1e3` |
+| `packets/g-0-en.pdf` | 5 | 836759 | `2d31d618905244cb` |
+| `packets/g-1-en.pdf` | 6 | 770706 | `7ead90ad2c17f1f8` |
+| `packets/g-2-en.pdf` | 5 | 864766 | `fb73738d14586200` |
+| `packets/g-3-en.pdf` | 7 | 936926 | `92235e739edba8f8` |
+| `packets/g-4-en.pdf` | 7 | 1105123 | `b96a279deb296d95` |
+| `packets/g-5-en.pdf` | 6 | 878625 | `8148b04c28daf2c8` |
+| `packets/g-6-en.pdf` | 4 | 579434 | `6521b3ca4816a109` |
+| `packets/g-7-en.pdf` | 6 | 827033 | `471911477a4aa814` |
+| `packets/g-8-en.pdf` | 5 | 562610 | `a01462bfb6ba8e46` |
 
 ## 2026-12-16 · `Rev R15` fix round: the cross-family review's seven blocking findings
 

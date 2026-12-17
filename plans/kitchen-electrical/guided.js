@@ -608,8 +608,8 @@
       b+=F.box(W1.start,YS,true,'#c9d3d1')+F.box(W2.start,YS,true,'#c9d3d1')+F.box(CAB.station_in,CAB.aff_in,false,'#c9d3d1');
       b+=holes(X(W1.start),Y(38),X(W2.start),Y(38));
       t+=T(X(33),Y(HBL+7),inch(HBL)+'+ hood blocking: do not drill','warn');
-      t+=T(X(33),Y(56),'2B level behind range: West 1 to West 2','lab-b');
-      t+=T(X(33),Y(50),'Below ledge blocking · ¾″ holes · plates','ctx');
+      t+=T(X(33),Y(56),'2B level: West 1 to West 2','lab-b');
+      t+=T(X(33),Y(50),'Below ledge blocking · ¾″ holes','ctx');
       return draw(Y(0)+12,'Range wall level cut-over for 2B across behind the range from West 1 to West 2, below any ledge blocking',b+t);};
     const pts=F=>{const {X,Y}=F,top=96;return {
       b1:[[X(W1.start-1.6),Y(top)],[X(W1.start-1.6),Y(YS+1.4)]],
@@ -868,7 +868,7 @@
       t+=T(X(P.W)-12,Y(P.H-e('E1'))+5,'East 1','lab-b','end')+T(X(P.W)-12,Y(P.H-e('E2'))+5,'East 2','lab-b','end');
       t+=T(X(P.W-e('S1')),Y(P.H)+22,'South 1','lab-b')+T(X(P.W-e('S2')),Y(P.H)-13,'South 2','lab-b');
       t+=T(X(P.W-P.N)+12,Y(P.A-e('W1'))+5,'West 1','lab-b','start')+T(X(P.W-P.N)+12,Y(P.A-e('W2'))+5,'West 2','lab-b','start');
-      t+=T(X(P.W/2)-16,Y(P.H*0.62),'All 6: 20 A GFCI · sideways · LINE only','lab-b');
+      t+=T(X(P.W/2)-16,Y(P.H*0.56),'All 6: 20 A GFCI · sideways · LINE only','lab-b');
       return draw(Y(P.H)+30,'Six sideways 20 A GFCI counter outlets',b+t);};
     const faces=()=>{let b='',t='';
       const plate=(x,y,w,h)=>rect(x,y,w,h,'rx="6" fill="#fffefa" stroke="#123f37" stroke-width="2.2"');

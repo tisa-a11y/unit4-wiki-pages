@@ -91,7 +91,7 @@
     b+=T(X(W)-12,Y(H-pc)+4,'Subpanel (back)','tag','end');
     b+=sq(X(W-dv('S1').station_in),Y(H),'South 1','middle',0,24)+sq(X(W-dv('S2').station_in),Y(H),'South 2','middle',0,38)+sq(X(W-dv('DW-GD').station_in),Y(H),'Under sink','middle',0,24);
     const wx=X(W-N);
-    for(const [id,lab,dy,anc,dx] of [['W1','West 1',4],['W2','West 2',8],['RG-CAB','Range outlet (right base)',4,'start',10]]){const v=dv(id);if(v)b+=sq(wx,Y(A-v.station_in),lab,anc||'end',dx||-10,dy);}
+    for(const [id,lab,dy,anc,dx] of [['W1','West 1',4],['W2','West 2',-2],['RG-CAB','Range outlet (right base)',4,'start',10]]){const v=dv(id);if(v)b+=sq(wx,Y(A-v.station_in),lab,anc||'end',dx||-10,dy);}
     const sw=dv('SW-ENTRY');if(sw)b+=sq(X(W-sw.station_in),Y(0),'Entry dimmers','middle',0,-12);
     /* ceiling lights: the draft layout (positions not fixed; set by the owner once the cabinets are in) */
     for(const v of d.kitchen_devices.filter(v=>v.wall==='ceiling'))b+='<circle cx="'+X(W-v.east_west_x_in)+'" cy="'+Y(H-v.south_north_y_in)+'" r="'+(v.id==='P1'?7:5.5)+'" fill="#fff" stroke="#15766a" stroke-width="2" stroke-dasharray="3 2"/>';
