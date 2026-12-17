@@ -5,14 +5,14 @@
       "img": "./wiki-images/2026-12-09_U4_dining-subpanel-breaker-list_EN.svg",
       "imgEs": "./wiki-images/2026-12-09_U4_dining-subpanel-breaker-list_ES.svg",
       "imgRu": "./wiki-images/2026-12-09_U4_dining-subpanel-breaker-list_RU.svg",
-      "en": "Dining Subpanel, breakers 1 to 20, by stage. Where each cable leaves the panel: Kitchen Electrical R14.2, Part 1. Out of date: one-pass wiring now, see the notice above.",
+      "en": "Dining Subpanel, breakers 1 to 20, wired in one pass. Where each cable leaves the panel: Kitchen Electrical Plan, Part 1.",
       "es": "Subtablero del comedor, pastillas 1 a 20, por etapa. Por dónde sale cada cable: eléctrico de cocina R14.2, Parte 1. Desactualizado: cableado en una sola pasada, vea el aviso arriba.",
       "ru": "Щиток столовой, автоматы 1–20, по этапам. Где выходит каждый кабель: электроплан кухни R14, часть 1. Устарело: проводка за один проход, см. уведомление выше.",
       "uncropped": true
     },
     {
       "img": "./wiki-images/2026-12-10_U4_electrical-master-floor-plan-E01_R14.png",
-      "en": "Electrical overview.",
+      "en": "Electrical floor-plan overview (breaker numbers 1 to 14 current; all circuits now connect in one pass with one or two top spare conduits rather than two stages).",
       "es": "Resumen eléctrico.",
       "ru": "Обзор электрики.",
       "uncropped": true
