@@ -6,12 +6,14 @@
 
 ## 1. Files & Hashes
 
+- **Notice update (`unit4-3d4`):** Replaced the 1-page read-first notice sheet (`#R15-NOTICE`, EN in `builder-en.html`, ES in `builder-es.html`) at the front of the Whole-Unit Electrical Builder Plan with an 8-point plain-name notice warning that these older sheets print old breaker numbers and giving the current Dining Subpanel breaker list plus one-pass wiring rules, updated the compact top banner on `index.html`, and rebuilt `builder-en.pdf` / `builder-es.pdf` (`17` pages; sheets `E-01..E-06A` unchanged).
+
 | Artifact | Path | Pages | SHA-256 |
 |---|---|---|---|
-| Builder Plan HTML (EN) | `plans/whole-unit-electrical/builder-en.html` | 16 (`E-01..E-06A`) | `ab4c5c76d3633ff177dd1c506a3f534a1761e3c7a63ddd4719b5a7913175f597` |
-| Builder Plan HTML (ES) | `plans/whole-unit-electrical/builder-es.html` | 16 (`E-01..E-06A`) | `50e8999cff24875d7efd1d82d51ff4ed68aa56635d22f515e6c66e8ad4bae1a6` |
-| Builder Plan PDF (EN) | `plans/whole-unit-electrical/builder-en.pdf` | 16 | `485f0a98946b82a5323e65b1d33e39d69bbe367fde1cb079b14d04af9e94bb51` |
-| Builder Plan PDF (ES) | `plans/whole-unit-electrical/builder-es.pdf` | 16 | `e0bc11cfca05d5ea00e31c6244b561f483ce41d5624d44088e85420e488a74dd` |
+| Builder Plan HTML (EN) | `plans/whole-unit-electrical/builder-en.html` | 17 (`R15-NOTICE`, `E-01..E-06A`) | `e2ca5a0b9bbb81942ef515cd518686f48de97e9152b07e7d1d13f14d2d73cd07` |
+| Builder Plan HTML (ES) | `plans/whole-unit-electrical/builder-es.html` | 17 (`R15-NOTICE`, `E-01..E-06A`) | `7afc9590c1f8b23608f730cb5cf333e97039b73388342e3c13cbfebaef2fd8a3` |
+| Builder Plan PDF (EN) | `plans/whole-unit-electrical/builder-en.pdf` | 17 | `6709f433d68b1d6ad75195bf07f9c0720c15540e80b32c1cf15fc4a6a435b170` |
+| Builder Plan PDF (ES) | `plans/whole-unit-electrical/builder-es.pdf` | 17 | `d2029a3951699190b40e9652b721267aec10ae6a34308e98ab92967c17c0e880` |
 | Interactive Plan App | `plans/whole-unit-electrical/whole-unit-elec-guide.js` | 5 steps | `a0ac9e6170806fdffeb59c58c18b15b6dce5408776241a21b1ad81b7a070ced9` |
 | Attic Detail App | `plans/whole-unit-electrical/master-details.js` | — | `9ded35b74f334eb94b13e3c0794ac559e7f17adcf8ca88831f651ce309bb6425` |
 

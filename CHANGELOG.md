@@ -5,6 +5,11 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-16 — Read-first one-pass wiring and old breaker numbers notice on electrical pages (`unit4-3d4`)
+- **What:** Updated the read-first notice in English and Mexican Spanish on the Whole-Unit Electrical Builder Plan (`plans/whole-unit-electrical/builder-{en,es}.{html,pdf}`, 17 pages) and Dining Subpanel Builder Plan (`plans/dining-subpanel/builder-{en,es}.{html,pdf}`, 8 pages) to an 8-point plain-name notice warning of old breaker numbers and giving the current Dining Subpanel breaker list; updated the 5-point plain-name notice on the Whole-Unit Electrical Master Sheets (`documents/electrical/2026-12-10_U4_Electrical_Master-Sheets_RevR14_{EN,ES}.html` -> `wiki-pdfs/2026-12-10_U4_Electrical_Master-Sheets_RevR14_{EN,ES}.pdf`, 13 pages) and the wiki `#electrical` page (`content/pages/electrical/{en,es,ru}.md` + `src/template.html` -> `index.html`) with the Conduit C knockout seal sentence and the old-breaker-number pointer; updated the compact top banners on `plans/whole-unit-electrical/index.html` and `plans/dining-subpanel/index.html`; and replaced revision-code note lines with plain-name pointers plus `OUT OF DATE, do not do:` checklist prefixes (`key-facts.json`, `visuals.json`, `checklist.json`, `documents.json`, `packets.json`, `bedroom`, `living-dining`, `hallway`, `roadmap`, `paint-floors`).
+- **Why:** The two older builder plans (Whole-Unit Electrical and Dining Subpanel) print old breaker numbers (room outlets on 10 and 17, hallway outlet on 13, space 3 as a spare), so crews need an explicit warning and the current breaker list alongside the one-pass wiring rules and plain plan names while the replacement sheets are in progress.
+- **Task / Branch:** `unit4-3d4` · `fix/electrical-notice-old-breaker-numbers`.
+
 ## 2026-12-16 — Kitchen electrical R15 fix round (cross-family review)
 - **What:** the seven blocking findings of the gemini-4-carbon-high review of PR #69 fixed in every edition and the plan data (hold strip, Kitchen Light Box, circuit 1 and 3 runs in Spanish, one-pass wording in Parts 6 and 7, West 1 box and W2-N rules, Guided Part 3 sink and under-sink, label collisions and Spanish wording), plus the cheap non-blocking items.
 - **Why:** root checked each finding against electrical/SPEC.md Rev R15; all seven were real.

@@ -1,7 +1,19 @@
 # Electrical & Subpanel
 
+## READ FIRST: the whole-unit electrical sheets are being replaced
+<ol>
+  <li>Wire and connect everything in one pass. Every circuit, spaces 1 to 8 and 11 to 14, and each room-light 14/2 feed, is pulled, landed and connected now in NM-B cable, before the walls close.</li>
+  <li>Do not build these. They are retired: the Stage 2 hold (cap in the attic and connect later); Conduit A and its box JB-CONDUIT-A; the THHN transition wires and their splices; Conduit D and its box JB-CONDUIT-D.</li>
+  <li><p>Circuits 11 to 14: each room's cable runs up to its attic junction box as drawn (JB-COMMON for 11 and 12, JB-BATH for 13, JB-LAUNDRY for 14).</p><p>There it is spliced to that circuit's 12/2 home run, and the home run goes straight to its breaker space in the Dining Subpanel. The room-light 14/2 feeds join circuit 8 in the Kitchen Light Box above the panel.</p></li>
+  <li><p>The feeder enters the Dining Subpanel through the south side knockout. No feeder and no conduit enters the north side.</p><p>Circuits 1 and 3 still leave the north side as cable. Top of the panel: one or two empty spare conduits only (Conduit B, and Conduit C if a second one is run). If only one is run, seal the Conduit C knockout.</p></li>
+  <li>Kitchen circuits: follow the Kitchen Electrical plan. Where a sheet here and that plan differ, the Kitchen Electrical plan governs.</li>
+</ol>
+<p>The Whole-Unit Electrical Builder Plan and the Dining Subpanel plan print old breaker numbers. Read the first sheet of each before using them. The current breaker list is in the Kitchen Electrical Builder Plan, Part 1A.</p>
+
 ## Concept
 A modernized whole-unit electrical backbone retiring fragile legacy circuits into a flush 20-space Subpanel in the Dining Room, framed to sit behind a future hinged picture-frame art cover. Dedicated kitchen circuits, low-profile horizontal room outlets, and four attic conduits support clean living today and expansion tomorrow.
+
+Out of date, being replaced: wiring is one pass. See the notice on the electrical page.
 
 ## Plans & Circuit Guides
 <div class="u4-plan-launch-grid">

@@ -13,3 +13,5 @@ Where each room stands, what comes next, and what stays on hold until verified.
 | **Living & Dining** | Option A with no chair rail (13-1/2"–37" lowers, 41"–99" uppers) & ready-made trim stock locked | Match 1-1/4" profile sample at trim counter and tape-fit frames from wall centerlines | Cutting moulding before profile SKU check; connecting the room outlets to the subpanel (later) |
 | **Hallway** | 28" outward-swing bathroom door & Door 4 hatch basis set; R3 trim layout drafted | Photograph Door 4 hatch markout and measure finished casing-to-casing hallway piers | Cutting the landing ceiling or hallway moulding before checks clear |
 | **Walls & Floors** | Bathroom floor laid; 43 sheets of 1/2" drywall staged for count/condition check | Confirm kitchen finished-floor thickness (+t ~ 3/4") and verify dry flat drywall staging | Closing any open wall cavity before rough-in sign-off |
+
+Electrical & Living/Dining rows: Out of date, being replaced: wiring is one pass. See the notice on the electrical page.

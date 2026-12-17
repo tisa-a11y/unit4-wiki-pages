@@ -6,12 +6,14 @@
 
 ## 1. Files & Hashes
 
+- **Notice update (`unit4-3d4`):** Replaced the 1-page read-first notice sheet (`#R15-NOTICE`, EN in `builder-en.html`, ES in `builder-es.html`) at the front of the Dining Subpanel Builder Plan with an 8-point plain-name notice warning that these older sheets print old breaker numbers and giving the current Dining Subpanel breaker list plus one-pass wiring rules, updated the compact top banner on `index.html`, and rebuilt `builder-en.pdf` / `builder-es.pdf` (`8` pages; sheets `DS-01..DS-07` unchanged).
+
 | Artifact | Path | Pages | SHA-256 |
 |---|---|---|---|
-| Builder Plan HTML (EN) | `plans/dining-subpanel/builder-en.html` | 7 (`DS-01..DS-07`) | `3711406e62d7c6df40071a896c48a5bb469d53a5259137413300641129b6be64` |
-| Builder Plan HTML (ES) | `plans/dining-subpanel/builder-es.html` | 7 (`DS-01..DS-07`) | `91bae8ac153558bfb56e1cd454a044c5f86e80eb484a4940ee2eb3db41871e07` |
-| Builder Plan PDF (EN) | `plans/dining-subpanel/builder-en.pdf` | 7 | `10dc3eacc4949d8368163625923812de2dd98ab218a78f6c0018aac16414810d` |
-| Builder Plan PDF (ES) | `plans/dining-subpanel/builder-es.pdf` | 7 | `ccf949ebf42cfee14b41eabb19dcec8c332ac0055bcf4bfecde003a3074b6942` |
+| Builder Plan HTML (EN) | `plans/dining-subpanel/builder-en.html` | 8 (`R15-NOTICE`, `DS-01..DS-07`) | `2100d3e439195740122b99c25774f2465ba12235b422968a634affc2c8338328` |
+| Builder Plan HTML (ES) | `plans/dining-subpanel/builder-es.html` | 8 (`R15-NOTICE`, `DS-01..DS-07`) | `b399fb6b02a2c92a41f975b147b31c7ce2b30ec8bdb13548fd3c6b1678ba4fc3` |
+| Builder Plan PDF (EN) | `plans/dining-subpanel/builder-en.pdf` | 8 | `5b45eca1fcd41825ee4980b4a64d72556523f5f45939f6a14a12004253f3dfc3` |
+| Builder Plan PDF (ES) | `plans/dining-subpanel/builder-es.pdf` | 8 | `79118beeb679b04a67ae235b7678d315d777635ba832e3d73563af0f8ce56941` |
 | Interactive Plan App | `plans/dining-subpanel/whole-unit-elec-guide.js` | 3 steps | `c1f0c3b84355eeeab14de9727925ed3508bf817dda983c8ef62c9a5dc0e33407` |
 | Canonical Electrical Seed | `content/data/whole-unit-electrical-master-data.json` | — | `2544d63b0832d9a642cc18639aeab385e5ee01d873fd5980a1f20b616a7ed58c` |
 

@@ -1,7 +1,19 @@
 # Electricidad y Subtablero
 
+## LEA PRIMERO: las hojas eléctricas de toda la unidad se están reemplazando
+<ol>
+  <li>Cablee y conecte todo en una sola pasada. Cada circuito, espacios 1 al 8 y 11 al 14, y cada alimentación 14/2 de luces de cuarto, se jala, se remata y se conecta ahora en cable NM-B, antes de cerrar los muros.</li>
+  <li>No construya esto. Están retirados: la espera de Etapa 2 (tapar en el ático y conectar después); el Tubo A y su caja JB-CONDUIT-A; los cables de transición THHN y sus empalmes; el Tubo D y su caja JB-CONDUIT-D.</li>
+  <li><p>Circuitos 11 al 14: el cable de cada cuarto sube a su caja de empalme en el ático como está dibujado (JB-COMMON para 11 y 12, JB-BATH para 13, JB-LAUNDRY para 14).</p><p>Ahí se empalma con el cable 12/2 de ese circuito, que va directo a su espacio de breaker en el Dining Subpanel. Las alimentaciones 14/2 de luces de cuarto se unen al circuito 8 en la caja de luces de la cocina arriba del tablero.</p></li>
+  <li><p>El alimentador entra al Dining Subpanel por la salida del costado sur. Ningún alimentador ni tubo entra por el lado norte.</p><p>Los circuitos 1 y 3 siguen saliendo por el lado norte como cable. Arriba del tablero: solo uno o dos tubos vacíos de reserva (Tubo B, y Tubo C si se instala un segundo). Si solo se instala uno, selle la salida del Tubo C.</p></li>
+  <li>Circuitos de la cocina: siga el plan eléctrico de la Cocina. Donde una hoja de aquí y ese plan no coincidan, manda el plan eléctrico de la Cocina.</li>
+</ol>
+<p>El Plan de obra eléctrico de toda la unidad y el plan del Dining Subpanel imprimen números de pastilla antiguos. Lea la primera hoja de cada uno antes de usarlos. La lista actual de pastillas está en Cocina · Plan de obra eléctrico, Parte 1A: Subtablero — Directorio de pastillas (Solo electricista).</p>
+
 ## Concepto
 Una red eléctrica modernizada que reemplaza circuitos antiguos con un Subtablero al ras de 20 espacios en el comedor, enmarcado para ocultarse tras un futuro cuadro abatible. Circuitos dedicados de cocina, contactos horizontales discretos y cuatro tubos al ático preparan la vivienda hoy y a futuro.
+
+Desactualizado, en reemplazo: el cableado es en una sola pasada. Vea el aviso en la página de electricidad.
 
 ## Planos y guías eléctricas
 <div class="u4-plan-launch-grid">
