@@ -1,6 +1,6 @@
 # Dining Subpanel Builder Plan: save point, 2026-12-17
 
-**Status: staged on branch `dining-subpanel-breaker-numbers-reconciled` (Step B complete: DS-01..DS-07 brought to one pass to `electrical/SPEC.md`), waiting for Steps B–F and root review.** Not a cut, order or install release.
+**Status: staged on branch `dining-subpanel-breaker-numbers-reconciled` (Step C complete: DS-01..DS-07 current and #R15-NOTICE removed (7 pages) to `electrical/SPEC.md`), waiting for Steps B–F and root review.** Not a cut, order or install release.
 
 - **Location:** `tisa-a11y/unit4-wiki-pages` branch `dining-subpanel-breaker-numbers-reconciled` (`/Users/tisavo/Code/unit4-wiki-pages-dining-subpanel-20261217`).
 - **Last source on `origin/main`:** commit `a618b1909762151d0e2207b0a77efa3e13dbcdf8` (`Merge pull request #74 from tisa-a11y/fix/electrical-r14-notice-one-pass`).
@@ -16,8 +16,8 @@
 
 | Artifact | Path | Pages | SHA-256 |
 |---|---|---|---|
-| Builder Plan HTML (EN) | `plans/dining-subpanel/builder-en.html` | 8 (`R15-NOTICE`, `DS-01..DS-07`; `DS-01..DS-07` updated to one pass in Step B) | `abf145039bd7fd0279d3e9be064a727bcf5b00ec4eca2e1650cb0fb998917a79` |
-| Builder Plan PDF (EN) | `plans/dining-subpanel/builder-en.pdf` | 8 | `eca2c6704a39f071c108b599c7ff87e4d6605ba6be12c83d8984ed38ed97c5c6` |
+| Builder Plan HTML (EN) | `plans/dining-subpanel/builder-en.html` | 7 (`DS-01..DS-07` (`#R15-NOTICE` removed)) | `2c891512af9a88687ac4f0740f987573640678f94dc40c82829c7e7755e0187f` |
+| Builder Plan PDF (EN) | `plans/dining-subpanel/builder-en.pdf` | 7 | `8f0e2023da06a13405eb99fbb8d2c462f31befa5494b1705e224d2c323924860` |
 
 ## 2. Locked (from `electrical/SPEC.md` Rev R15 L3–64 & Dining Subpanel Schedule L127–151)
 
