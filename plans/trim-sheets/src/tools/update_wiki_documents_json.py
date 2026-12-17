@@ -43,15 +43,13 @@ def _make_entries(
     for lang, sfx, lang_en, lang_es, lang_ru in langs:
         fname = f"{stem}_{rev}_{sfx}"
         if is_guided:
-            p_en = "1 Page" if pages == 1 else f"{pages} Pages"
-            p_es = "1 Página" if pages == 1 else f"{pages} Páginas"
-            title_en = f"{en_room} Trim — 1-Page Wall-by-Wall Guided Plan (Rev {rev} · {p_en}) · {lang_en}"
-            title_es = f"Molduras de {es_room} — Guía Mural en 1 Página (Rev {rev} · {p_es}) · {lang_es}"
-            title_ru = f"Молдинги ({ru_room}) — постенный план на 1 стр. (Rev {rev} · {pages} стр.) · {lang_ru}"
+            title_en = f"{en_room} Trim — Wall-by-Wall Guided Plan (Rev {rev} · {pages} Pages) · {lang_en}"
+            title_es = f"Molduras de {es_room} — Guía Mural Pared por Pared (Rev {rev} · {pages} Páginas) · {lang_es}"
+            title_ru = f"Молдинги ({ru_room}) — постенный план (Rev {rev} · {pages} стр.) · {lang_ru}"
             group_en, group_es, group_ru = "Guided Plans", "Planos guiados", "Пошаговые планы"
-            menu_en = f"{en_room} trim — 1-Page Wall-by-Wall Guided Plan ({rev})"
-            menu_es = f"Molduras de {es_room} — guía mural en 1 página ({rev})"
-            menu_ru = f"Молдинги ({ru_room}) — постенный план на 1 стр. ({rev})"
+            menu_en = f"{en_room} trim — Wall-by-Wall Guided Plan ({rev})"
+            menu_es = f"Molduras de {es_room} — guía mural pared por pared ({rev})"
+            menu_ru = f"Молдинги ({ru_room}) — постенный план ({rev})"
         else:
             title_en = f"{en_room} Trim — Builder Plan (Rev {rev} · {pages} Pages) · {lang_en}"
             title_es = f"Molduras de {es_room} — Plano de Obra (Rev {rev} · {pages} Páginas) · {lang_es}"
@@ -96,14 +94,14 @@ def build_catalog(include_es: bool) -> tuple[dict[str, list[dict]], list[dict]]:
         stem="Unit4-Living-Room-Trim-Guided-Plan",
         folder="living-room",
         rev="R3",
-        pages=1,
+        pages=4,
         pair_id="u4-living-room-trim-guided-plan",
         en_room="Living Room",
         es_room="Sala",
         ru_room="Гостиная",
-        note_en="1 page · all walls to identical 1:1 scale · fireplace, North, pocket doors & room map",
-        note_es="1 página · todos los muros a escala 1:1 · chimenea, muro norte, puertas corredizas y mapa",
-        note_ru="1 стр. · все стены в масштабе 1:1 · камин, северная стена, раздвижные двери и план комнаты",
+        note_en="1 wall per page (4 pages) · exact 1:1 scale · fireplace, North, pocket doors & East bay",
+        note_es="1 muro por página (4 páginas) · escala 1:1 · chimenea, norte, puertas corredizas y mirador",
+        note_ru="1 стена на стр. (4 стр.) · масштаб 1:1 · камин, север, раздвижные двери и эркер",
         include_es=include_es,
     )
     dr_g = _make_entries(
@@ -111,14 +109,14 @@ def build_catalog(include_es: bool) -> tuple[dict[str, list[dict]], list[dict]]:
         stem="Unit4-Dining-Room-Trim-Guided-Plan",
         folder="dining-room",
         rev="R3",
-        pages=1,
+        pages=4,
         pair_id="u4-dining-room-trim-guided-plan",
         en_room="Dining Room",
         es_room="Comedor",
         ru_room="Столовая",
-        note_en="1 page · all 4 walls to identical 1:1 scale · built-in buffet, pocket doors & Subpanel hold",
-        note_es="1 página · los 4 muros a escala 1:1 · aparador fijo, puertas corredizas y subtablero",
-        note_ru="1 стр. · все 4 стены в масштабе 1:1 · встроенный буфет, раздвижные двери и подщиток",
+        note_en="1 wall per page (4 pages) · exact 1:1 scale · built-in buffet, pocket doors, North & Subpanel hold",
+        note_es="1 muro por página (4 páginas) · escala 1:1 · aparador fijo, puertas corredizas, norte y subtablero",
+        note_ru="1 стена на стр. (4 стр.) · масштаб 1:1 · встроенный буфет, раздвижные двери, север и подщиток",
         include_es=include_es,
     )
     br_g = _make_entries(
@@ -126,14 +124,14 @@ def build_catalog(include_es: bool) -> tuple[dict[str, list[dict]], list[dict]]:
         stem="Unit4-Bedroom-Trim-Guided-Plan",
         folder="bedroom",
         rev="R4",
-        pages=1,
+        pages=4,
         pair_id="u4-bedroom-trim-guided-plan",
         en_room="Bedroom",
         es_room="Recámara",
         ru_room="Спальня",
-        note_en="1 page · all walls to identical 1:1 scale · 36\" middle chair rail, headboard & dark paint",
-        note_es="1 página · todos los muros a escala 1:1 · guardasilla central a 36\", cabecera y pintura oscura",
-        note_ru="1 стр. · все стены в масштабе 1:1 · средний молдинг 36\", изголовье и тёмная окраска",
+        note_en="1 wall per page (4 pages) · exact 1:1 scale · 36\" middle chair rail, headboard, bay & closet",
+        note_es="1 muro por página (4 páginas) · escala 1:1 · guardasilla central a 36\", cabecera, mirador y clóset",
+        note_ru="1 стена на стр. (4 стр.) · масштаб 1:1 · средний молдинг 36\", изголовье, эркер и ниша",
         include_es=include_es,
     )
     hw_g = _make_entries(
@@ -141,14 +139,14 @@ def build_catalog(include_es: bool) -> tuple[dict[str, list[dict]], list[dict]]:
         stem="Unit4-Hallway-Trim-Guided-Plan",
         folder="hallway",
         rev="R5",
-        pages=1,
+        pages=3,
         pair_id="u4-hallway-trim-guided-plan",
         en_room="Hallway",
         es_room="Pasillo",
         ru_room="Коридор",
-        note_en="1 page · all 3 walls to identical 1:1 scale · 41\" gallery chair rail, 21\" lower panels & map",
-        note_es="1 página · los 3 muros a escala 1:1 · riel de galería a 41\", paneles bajos de 21\" y mapa",
-        note_ru="1 стр. · все 3 стены в масштабе 1:1 · галерейная рейка 41\", нижние панели 21\" и план",
+        note_en="1 wall per page (3 pages) · exact 1:1 scale · East entry, North doors & South gallery",
+        note_es="1 muro por página (3 páginas) · escala 1:1 · entrada este, puertas norte y galería sur",
+        note_ru="1 стена на стр. (3 стр.) · масштаб 1:1 · восточный вход, северные двери и южная галерея",
         include_es=include_es,
     )
 
