@@ -2,7 +2,7 @@
   "room": "hallway",
   "title": "Hallway",
   "revision": "R5",
-  "issue_date": "2026-12-14",
+  "issue_date": "2026-12-17",
   "geometry_basis": "interior-design/hallway-three-wall-review-R3/sources/build_review_r3.py and verified-wall-map.json — R3 composition and study values reused unchanged",
   "datums": {
     "base_top": 9.5,
@@ -10,7 +10,7 @@
     "high_face_symbol": 2.0,
     "ceiling": 121.5,
     "reveal": 4.0,
-    "frame_face_nominal": 1.25,
+    "frame_face_nominal": 1.75,
     "rail_bottom": 38.5,
     "rail_top": 41,
     "rail_face": 2.5,
@@ -24,8 +24,8 @@
   "walls": {
     "E": {
       "id": "H-E",
-      "sheet": "H-E",
-      "title": "Face E — entry face, seen from Door 4",
+      "sheet": "East entry wall",
+      "title": "East entry wall — facing unit entry door",
       "facing": "E",
       "left_dir": "NORTH",
       "right_dir": "SOUTH",
@@ -33,34 +33,35 @@
       "length_class": "model",
       "frame_status": "study",
       "crown": false,
-      "length_label": "about 40-9/16\" scan face, P7 to P0 · tape before cutting",
-      "station0": "Station 0: P7 inside corner at lightwell wall",
+      "length_label": "Working wall width: about 40-9/16\" corner to corner (verify in field)",
+      "station0": "0\" start: north-west lightwell inside corner",
       "badge": [
         "prop",
-        "Rail 38-1/2\" to 41\" decided · outline open"
+        "Gallery rail decided · 1 vs 2 outlines OPEN"
       ],
       "end_left": {
         "kind": "inside-corner",
-        "label": "P7 · inside corner"
+        "label": "north-west inside corner at lightwell wall"
       },
       "end_right": {
         "kind": "outside-corner",
-        "label": "P0 · projecting corner to Face L (45° outside mitre wrap)"
+        "label": "west outside corner wrapping to North doorway wall"
       },
       "high_label": "Retained upper rail · 104\"",
       "base_label": "Retained baseboard",
       "frames": [
         {
-          "id": "E-1",
+          "id": "Entry panel",
           "x0": 4,
           "x1": 36.5625,
           "y0": 13.5,
           "y1": 34.5,
           "label_lead": 12.6,
           "label_lines": [
-            "E-1 · 32-9/16\"",
-            "× 21\" (OPEN)",
-            "1 vs 2 outlines"
+            "Entry panel",
+            "Width 32-9/16\"",
+            "Height 21\"",
+            "1 vs 2 outlines OPEN"
           ]
         }
       ],
@@ -72,7 +73,7 @@
           "y0": 38.5,
           "y1": 41,
           "status": "locked",
-          "label": "Decided rail 38-1/2\" to 41\""
+          "label": "Gallery rail · top at 41\" AFF"
         }
       ],
       "bands": [
@@ -113,13 +114,12 @@
         36.5625,
         40.5625
       ],
-      "runs_to": "the projecting corner P0",
-      "source_line": "Horizontal width from floor scan (about 40-9/16 in. P7 to P0); tape finished face before cutting.",
+      "runs_to": "the west outside corner",
+      "source_line": "Horizontal span awaits field tape from the north-west inside corner to the west outside corner before cutting.",
       "sheet_notes": [
-        "{{lock|DECIDED}} Hallway 2-1/2 in. gallery chair rail sits at 38-1/2 to 41 in. AFF (rail top aligns with the 41 in. upper-frame bottom across adjacent rooms), with 21 in. lower frame at 13-1/2 to 34-1/2 in. AFF and clear upper gallery from 41 to 104 in. AFF.",
-        "{{prop|OPEN}} Face E lower frame E-1 (about 32-9/16 by 21 in. before corner check): single outline matching all other rooms (recommended) versus adding a second inner outline 2 in. inside the first (leaving 3/4 in. flat wall between 1-1/4 in. mouldings).",
-        "{{unk|Field}} Write in from tape: P7 to P0 finished width: ____ · switch or intercom edge: ____ · Door 4 open sweep clearance: ____.",
-        "{{lock|LOCKED}} Original 9-1/2 in. baseboard and 104 in. upper rail stay (no ceiling crown). Local height check: base top ____ · upper rail ____."
+        "{{lock|DECIDED}} On the East entry wall, the gallery chair rail scribes into the north-west inside corner and wraps the west outside corner at a 45° mitre with its top at 41 in. AFF.",
+        "{{prop|OPEN}} Entry panel outline choice: single picture-frame outline matching all other rooms (recommended) versus adding a second inner outline 2 in. inside the outer edge (see candidate table for flat wall gap).",
+        "{{lock|LOCKED}} Retained baseboard and retained upper picture rail stay in place (no ceiling crown exists in the Hallway)."
       ],
       "tags": [
         {
@@ -127,27 +127,46 @@
           "h": 97.2,
           "word": "OPEN",
           "kind": "prop",
-          "text": "1 vs. 2 outlines"
+          "text": "1 outline vs 2 outlines"
         }
       ],
-      "length_label_print": "about 40-9/16\" scan face, P7 to P0",
-      "station0_print": "Station 0: P7 inside corner",
+      "length_label_print": "Working width: about 40-9/16\" (verify)",
+      "station0_print": "0\" start: north-west inside corner",
       "devices": [
         {
           "kind": "switch_approx",
           "x": 5.5,
           "aff": 50.5,
           "label_lines": [
-            "Switch — verify",
-            "position: ____"
+            "Wall switch",
+            "verify position"
           ]
         }
+      ],
+      "plain_name": "East entry wall",
+      "field_blanks": [
+        [
+          "North-west corner (0 in.) to west outside corner",
+          "____ in."
+        ],
+        [
+          "North-west corner (0 in.) to wall switch or intercom edge",
+          "____ in."
+        ],
+        [
+          "Entry door open-leaf clearance to new trim projection",
+          "____ in."
+        ],
+        [
+          "Finished floor (0 in. AFF) to upper-rail underside",
+          "____ in."
+        ]
       ]
     },
     "L": {
       "id": "H-L",
-      "sheet": "H-L",
-      "title": "Face L — north doorway wall: middle stretch framed (37-1/2\" × 21\")",
+      "sheet": "North doorway wall",
+      "title": "North doorway wall — Bathroom & Laundry doors",
       "facing": "N",
       "left_dir": "WEST",
       "right_dir": "EAST",
@@ -155,15 +174,15 @@
       "length_class": "model",
       "frame_status": "locked",
       "crown": false,
-      "length_label": "145-1/2\" scan face, P0 to P1 (10-15/16 + 28 + 49-1/2 + 28-7/16 + 28-5/8)",
-      "station0": "Station 0: P0 projecting corner at Face E",
+      "length_label": "Working wall length: 145-1/2\" from west outside corner to Bedroom corner",
+      "station0": "0\" start: west outside corner from East entry wall",
       "end_left": {
         "kind": "outside-corner",
-        "label": "P0 · projecting corner"
+        "label": "west outside corner"
       },
       "end_right": {
         "kind": "inside-corner",
-        "label": "P1 · inside corner at the Bedroom-door wall"
+        "label": "north-east inside corner at Bedroom door wall"
       },
       "high_label": "Retained upper rail · 104\"",
       "base_label": "Retained baseboard · 9-1/2\"",
@@ -189,7 +208,7 @@
               145.5
             ]
           ],
-          "label": "Decided 2-1/2\" rail 38-1/2\" to 41\"",
+          "label": "Gallery rail · top at 41\" AFF",
           "label_x": 86.4375
         }
       ],
@@ -230,10 +249,10 @@
           "label_h": 62,
           "opaque_label_bg": true,
           "lines": [
-            "Bath door A",
-            "28\" slab, swings",
-            "out into hall",
-            "hinge west"
+            "Bathroom door",
+            "Slab width: 28\"",
+            "Swings out into hall",
+            "Hinge on west jamb"
           ]
         },
         {
@@ -243,15 +262,15 @@
           "casing": 2,
           "kind": "door",
           "lines": [
-            "Laundry door B",
-            "Murphy bookcase",
-            "pivot side open"
+            "Laundry closet door",
+            "Bookcase door",
+            "Pivot side open"
           ]
         }
       ],
       "badge": [
         "lock",
-        "Middle pier L-P2 framed · tape clear span"
+        "Middle panel framed · tape clear spans"
       ],
       "notes_on_wall": [
         {
@@ -262,7 +281,7 @@
             "only"
           ],
           "bold": false,
-          "size": 10
+          "size": 10.67
         },
         {
           "x": 132.15,
@@ -272,13 +291,13 @@
             "only"
           ],
           "bold": false,
-          "size": 10
+          "size": 10.67
         },
         {
           "x": 63.66,
           "h": 57.5,
           "lines": [
-            "L-P2 · about 49-1/2\" middle wall"
+            "Middle wall stretch between doors"
           ]
         }
       ],
@@ -295,26 +314,25 @@
           ]
         }
       ],
-      "runs_to": "the corner P1",
-      "source_line": "Horizontal piers from floor scan (145-1/2 in. P0 to P1); door casings drawn as 2 in. allowance symbols. Tape finished casing-to-casing piers before cutting.",
+      "runs_to": "the north-east inside corner",
+      "source_line": "Casing-to-casing pier widths await field tape (door casings are drawn with a 2 in. symbol allowance until taped).",
       "sheet_notes": [
-        "{{lock|LOCKED}} North doorway wall lower framing: 1 lower frame on the wide middle stretch between Bath door A and Laundry door B (L-P2, 37-1/2 by 21 in. after 2 in. casing symbol). Narrower end stretches L-P1 and L-P3 carry the 2-1/2 in. chair rail only.",
-        "{{lock|DECIDED}} 2-1/2 in. gallery rail runs at 38-1/2 to 41 in. AFF across all three stretches, stopping 1/4 in. clear of retained door casings with mitred self-returns and wrapping outside corner P0.",
-        "{{lock|LOCKED}} Original Hallway baseboard, door casings and 104 in. upper rail stay. Confirm Bath door A outward swing stop and Laundry Murphy-door pivot clearance before pinning mouldings.",
-        "{{unk|Field}} Write in taped clear casing-to-casing spans: L-P1 ____ · middle L-P2 ____ · east L-P3 ____ · switch edge ____."
+        "{{lock|LOCKED}} Middle stretch between the Bathroom door and Laundry closet door takes 1 lower picture-frame panel; the narrower west and east end stretches carry the gallery chair rail only.",
+        "{{lock|DECIDED}} Gallery chair rail runs across all three stretches with its top at 41 in. AFF, stopping 1/4 in. clear of retained door casings with mitred self-returns and wrapping the west outside corner.",
+        "{{lock|LOCKED}} Retained baseboard, door casings and upper picture rail stay. Verify Bathroom outward-swing door stop and Laundry bookcase-door sweep clearance before pinning trim."
       ],
       "frames": [
         {
-          "id": "L-P2",
+          "id": "Middle panel",
           "x0": 44.9375,
           "x1": 82.4375,
           "y0": 13.5,
           "y1": 34.5,
           "label_lead": 12.6,
           "label_lines": [
-            "L-P2 · 37-1/2\" × 21\"",
-            "(between Bath &",
-            "Laundry doors)"
+            "Middle panel",
+            "Width 37-1/2\"",
+            "Height 21\""
           ],
           "status": "locked"
         }
@@ -326,15 +344,34 @@
           "x": 43.2,
           "aff": 49.5,
           "label_lines": [
-            "Switch — verify",
-            "position: ____"
+            "Wall switch",
+            "verify position"
           ]
         }
+      ],
+      "plain_name": "North doorway wall",
+      "field_blanks": [
+        [
+          "West outside corner (0 in.) to Bathroom west casing edge",
+          "____ in."
+        ],
+        [
+          "Bathroom east casing edge to Laundry west casing edge",
+          "____ in."
+        ],
+        [
+          "Laundry east casing edge to north-east corner",
+          "____ in."
+        ],
+        [
+          "Bathroom east casing edge to wall switch edge",
+          "____ in."
+        ]
       ]
     },
     "L1": {
       "id": "H-L1",
-      "sheet": "H-L1",
+      "sheet": "North doorway wall",
       "title": "Option 1 (recommended): frame on L-P2 only, L-P3 rail only",
       "facing": "N",
       "left_dir": "WEST",
@@ -343,15 +380,15 @@
       "length_class": "model",
       "frame_status": "study",
       "crown": false,
-      "length_label": "145-1/2\" scan face, P0 to P1 (10-15/16 + 28 + 49-1/2 + 28-7/16 + 28-5/8)",
-      "station0": "Station 0: P0 projecting corner at Face E",
+      "length_label": "Working wall length: 145-1/2\" corner to corner",
+      "station0": "0\" start: west outside corner",
       "end_left": {
         "kind": "outside-corner",
-        "label": "P0 · projecting corner"
+        "label": "west outside corner"
       },
       "end_right": {
         "kind": "inside-corner",
-        "label": "P1 · inside corner at the Bedroom-door wall"
+        "label": "north-east inside corner"
       },
       "high_label": "Retained upper rail · 104\"",
       "base_label": "Retained baseboard · 9-1/2\"",
@@ -416,7 +453,7 @@
           "hinge": "left",
           "opaque_label_bg": true,
           "lines": [
-            "Bath door A",
+            "Bathroom door",
             "hinge west"
           ]
         },
@@ -427,19 +464,18 @@
           "casing": 2,
           "kind": "door",
           "lines": [
-            "Laundry door B",
-            "Murphy door"
+            "Laundry door",
+            "bookcase door"
           ]
         }
       ],
       "frames": [
         {
-          "id": "L-P2",
+          "id": "Middle panel",
           "x0": 44.9375,
           "x1": 82.4375,
           "y0": 13.5,
-          "y1": 34.5,
-          "size_label": "37-1/2\" × 21\" (after casing)"
+          "y1": 34.5
         }
       ],
       "notes_on_wall": [
@@ -467,13 +503,14 @@
         "prop",
         "Option 1 (recommended) — OPEN"
       ],
-      "runs_to": "the corner P1",
+      "runs_to": "the north-east inside corner",
       "source_line": "Horizontal piers from floor scan (145-1/2 in. P0 to P1); door casings drawn as 2 in. allowance symbols. Tape finished casing-to-casing piers before cutting.",
-      "devices": []
+      "devices": [],
+      "plain_name": "North doorway wall"
     },
     "L2": {
       "id": "H-L2",
-      "sheet": "H-L2",
+      "sheet": "North doorway wall",
       "title": "Option 2: frame on L-P3 only, L-P2 rail only (Option 3 frames both)",
       "facing": "N",
       "left_dir": "WEST",
@@ -482,15 +519,15 @@
       "length_class": "model",
       "frame_status": "study",
       "crown": false,
-      "length_label": "145-1/2\" scan face, P0 to P1 (Option 2)",
-      "station0": "Station 0: P0 projecting corner at Face E",
+      "length_label": "Working wall length: 145-1/2\" corner to corner",
+      "station0": "0\" start: west outside corner",
       "end_left": {
         "kind": "outside-corner",
-        "label": "P0 · projecting corner"
+        "label": "west outside corner"
       },
       "end_right": {
         "kind": "inside-corner",
-        "label": "P1 · inside corner at the Bedroom-door wall"
+        "label": "north-east inside corner"
       },
       "high_label": "Retained upper rail · 104\"",
       "base_label": "Retained baseboard · 9-1/2\"",
@@ -555,7 +592,7 @@
           "hinge": "left",
           "opaque_label_bg": true,
           "lines": [
-            "Bath door A",
+            "Bathroom door",
             "hinge west"
           ]
         },
@@ -566,25 +603,19 @@
           "casing": 2,
           "kind": "door",
           "lines": [
-            "Laundry door B",
-            "Murphy door"
+            "Laundry door",
+            "bookcase door"
           ]
         }
       ],
       "frames": [
         {
-          "id": "L-P3",
+          "id": "East end panel",
           "x0": 122.875,
           "x1": 141.5,
           "y0": 13.5,
           "y1": 34.5,
-          "label_lead": 11.4,
-          "label_lines": [
-            "L-P3",
-            "18-5/8\"",
-            "× 21\"",
-            "(OPEN)"
-          ]
+          "label_lead": 11.4
         }
       ],
       "notes_on_wall": [
@@ -612,14 +643,15 @@
         "prop",
         "Option 2 — L-P3 only (OPEN)"
       ],
-      "runs_to": "the corner P1",
+      "runs_to": "the north-east inside corner",
       "source_line": "Horizontal piers from floor scan (145-1/2 in. P0 to P1); door casings drawn as 2 in. allowance symbols. Tape finished casing-to-casing piers before cutting.",
-      "devices": []
+      "devices": [],
+      "plain_name": "North doorway wall"
     },
     "R": {
       "id": "H-R",
-      "sheet": "H-R",
-      "title": "Face R — south wall opposite Bathroom: three equal panels & H1",
+      "sheet": "South gallery wall",
+      "title": "South gallery wall — three lower panels & outlet",
       "facing": "S",
       "left_dir": "EAST",
       "right_dir": "WEST",
@@ -631,19 +663,19 @@
       "length_class": "model",
       "frame_status": "study",
       "crown": false,
-      "length_label": "106-5/16\" scan run to Dining jamb (+ 33-11/16\" door + 11-5/8\" west pier, 151-5/8\" total)",
-      "station0": "Station 0: P4 projecting corner at Living return",
+      "length_label": "Working framed run: 106-5/16\" from east outside corner to Dining door jamb",
+      "station0": "0\" start: east outside corner at Living Room return",
       "badge": [
         "prop",
-        "Rail 38-1/2\" to 41\" decided · panel widths to tape"
+        "Gallery rail decided · tape panel span"
       ],
       "end_left": {
         "kind": "outside-corner",
-        "label": "P4 · projecting corner (self-return; 13-7/16\" return stays plain)"
+        "label": "east outside corner (self-return; Living return stays plain)"
       },
       "end_right": {
         "kind": "inside-corner",
-        "label": "P5 · entry wall"
+        "label": "south-west inside corner past Dining door"
       },
       "high_label": "Retained upper rail · 104\"",
       "base_label": "Retained baseboard · 9-1/2\"",
@@ -655,9 +687,9 @@
           "casing": 2,
           "kind": "door",
           "lines": [
-            "Dining door",
-            "scan jamb at",
-            "106-5/16\""
+            "Dining Room door",
+            "Jamb at 106-5/16\"",
+            "(verify in field)"
           ],
           "transom": {
             "top": 97.0,
@@ -678,51 +710,48 @@
           "y0": 38.5,
           "y1": 41,
           "status": "locked",
-          "label": "Decided 2-1/2\" rail 38-1/2\" to 41\"",
+          "label": "Gallery rail · top at 41\" AFF",
           "label_x": 64.0
         }
       ],
       "frames": [
         {
-          "id": "R-1",
+          "id": "Panel 1",
           "x0": 4.0,
           "x1": 33.4375,
           "y0": 13.5,
           "y1": 34.5,
-          "size_label": "29-7/16\" × 21\" (verify)",
           "label_lead": 11.2,
           "label_lines": [
-            "R-1",
-            "29-7/16\" × 21\"",
-            "(verify)"
+            "Panel 1",
+            "Width 29-7/16\"",
+            "Height 21\""
           ]
         },
         {
-          "id": "R-2",
+          "id": "Panel 2",
           "x0": 37.4375,
           "x1": 66.875,
           "y0": 13.5,
           "y1": 34.5,
-          "size_label": "29-7/16\" × 21\" (verify)",
           "label_lead": 11.2,
           "label_lines": [
-            "R-2",
-            "29-7/16\" × 21\"",
-            "(verify)"
+            "Panel 2",
+            "Width 29-7/16\"",
+            "Height 21\""
           ]
         },
         {
-          "id": "R-3",
+          "id": "Panel 3",
           "x0": 70.875,
           "x1": 100.3125,
           "y0": 13.5,
           "y1": 34.5,
-          "size_label": "29-7/16\" × 21\" (verify)",
           "label_lead": 11.2,
           "label_lines": [
-            "R-3",
-            "29-7/16\" × 21\"",
-            "(verify)"
+            "Panel 3",
+            "Width 29-7/16\"",
+            "Height 21\""
           ]
         }
       ],
@@ -744,12 +773,12 @@
           "x": 145.8,
           "h": 62,
           "lines": [
-            "11-5/8\"",
-            "west pier"
+            "West pier",
+            "plain"
           ],
           "bold": false,
           "italic": true,
-          "size": 10
+          "size": 10.67
         }
       ],
       "ladder": [
@@ -785,12 +814,12 @@
       ],
       "devices": [
         {
-          "id": "H1",
+          "id": "Hallway outlet",
           "x": 52.15625,
           "aff": 11.5,
           "orient": "h",
           "status": "proposed",
-          "note": "Circuit 12 · tape ____",
+          "note": "",
           "note_kind": "open",
           "label_side": "left",
           "record": "One Hallway horizontal receptacle H1 on south wall opposite Bathroom (shared Room Circuit 12; horizontal in 4 in. gap above kept 9-1/2 in. baseboard or verified existing spot; exact station confirmed on site)."
@@ -806,29 +835,47 @@
           ],
           "label_left": true,
           "label_lines": [
-            "HOLD: open wire box (44\" to 52\")",
-            "electrician confirms, then patch"
+            "HOLD: open wire box",
+            "electrician clears, then patch"
           ],
           "record": "Open switch-height wire box on Face R (3 to 7 in. above 41 in. rail): HOLD for electrician check before patching flush."
         }
       ],
-      "runs_to": "the west corner, past the Dining door",
-      "source_line": "Floor-scan run (104-5/16 in. clear after 2 in. Dining casing symbol: three 29-7/16 in. panels, four 4 in. gaps; verify).",
+      "runs_to": "the south-west inside corner past the Dining door",
+      "source_line": "Framed run east of the Dining door awaits field tape; divide the taped clear corner-to-casing span (minus four 4 in. reveals) equally across three panels.",
       "sheet_notes": [
-        "{{lock|DECIDED}} 2-1/2 in. gallery rail runs P4 to 1/4 in. clear of Dining casing (mitred self-returns), above three 21 in. panels (13-1/2 to 34-1/2 in. AFF).",
-        "{{prop|OPEN}} Taped width rule: clear corner-to-casing span minus 16 in. (four 4 in. gaps) divided by 3 (modeled 29-7/16 by 21 in.; 11-5/8 in. west pier unframed).",
-        "{{lock|LOCKED}} Hallway outlet H1 sits on this wall opposite Bathroom, horizontal in 4 in. gap above 9-1/2 in. base on Circuit 12. Station: ____.",
-        "{{hold|HOLD}} Open wire box (44 to 52 in. AFF): electrician confirms inactive and clears for flush patch before paint. P4 to box: ____.",
-        "{{unk|Field}} Tape: P4 to Dining casing edge: ____ · Dining casing width: ____ · transom top: ____."
+        "{{lock|DECIDED}} Gallery chair rail runs from the east outside corner to 1/4 in. clear of the Dining door casing (mitred self-returns at both ends), above three equal lower panels.",
+        "{{unk|VERIFY}} Equal-panel width rule: tape clear span from the east outside corner to the Dining door outer casing edge, subtract the four 4 in. reveals, and divide equally across three panels (west pier past Dining door stays plain).",
+        "{{lock|LOCKED}} Hallway outlet mounts horizontally below the three south panels (centred at 11-1/2 in. AFF above the baseboard, or at the verified existing spot) on Room Circuit 12; patch unused plaster holes.",
+        "{{hold|HOLD}} Switch-height open wire box above the gallery rail: electrician confirms inactive status and clears for a flush plaster patch before painting."
       ],
       "tags": [
         {
           "x": 2,
           "h": 58.0,
-          "word": "OPEN",
-          "kind": "prop",
-          "text": "three equal 21\" panels (29-7/16\" after 2\" casing; verify in field)"
+          "word": "VERIFY",
+          "kind": "unk",
+          "text": "Three equal lower panels — divide taped clear span after four 4\" reveals"
         }
+      ],
+      "plain_name": "South gallery wall",
+      "field_blanks": [
+        [
+          "East outside corner (0 in.) to Dining door outer casing edge",
+          "____ in."
+        ],
+        [
+          "Dining door casing width",
+          "____ in."
+        ],
+        [
+          "East outside corner (0 in.) to Hallway outlet centre",
+          "____ in."
+        ],
+        [
+          "East outside corner (0 in.) to open wire box centre",
+          "____ in."
+        ]
       ]
     }
   },

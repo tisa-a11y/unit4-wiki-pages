@@ -205,7 +205,7 @@ def living_dining_page():
             'DE': dict(color=C['primary'], label='East pocket wall', label_at=(1.22, 3.3), dash='9 4',
                        segments=[(0, de['north_pier_in'] / de_tot), ((de['north_pier_in'] + de['opening_in']) / de_tot, 1)]),
             'DS': dict(color=C['primary'], label='South buffet wall (taped)', label_at=(-0.05, 4.84)),
-            'DW': dict(color=C['primary'], label='West Subpanel wall (hold)', label_at=(-1.05, 1.92), dash='9 4'),
+            'DW': dict(color=C['primary'], label='West Subpanel wall (hold)', label_at=(-0.92, 1.92), dash='9 4'),
         },
         'Dining Room key plan', room_fill={'dining': '#e8f1f5'},
         labels=[
@@ -307,15 +307,15 @@ def hallway_page():
     key = plan(
         UNIT, 'hall-key', (-2.4, -1.5, 3.8, 1.78), 136,
         {
-            'HALL-E': dict(color=C['primary'], label='East entry wall', label_at=(-0.82, -0.6), dash='5 3', size=12.5),
-            'HALL-L': dict(color=C['primary'], label='North doorway wall (middle panel + rail)', label_at=(1.36, 0.18), dash='5 3', size=11.5,
+            'HALL-E': dict(color=C['primary'], label='East entry wall', label_at=(-0.86, -0.6), dash='5 3', size=12.5),
+            'HALL-L': dict(color=C['primary'], label='North doorway wall (middle panel + rail)', label_at=(1.55, 0.18), dash='5 3', size=11.5,
                            segments=[(0, 10.9375 / Ltot), (38.9375 / Ltot, 88.4375 / Ltot), (116.875 / Ltot, 1)]),
             'HALL-R': dict(color=C['primary'], label='South gallery wall (3 panels + outlet)', label_at=(0.58, 0.86), dash='5 3', size=11.5),
         },
         'Hallway key plan with door sweeps', room_fill={'hall': '#e8f1f5'},
         labels=[
             dict(at=(-2.12, -0.52), text='Entry door', size=11, weight=700, rot=-90),
-            dict(at=(-1.15, -1.22), text='lightwell window', size=10.67, fill=C['muted']),
+            dict(at=(-1.32, -1.22), text='lightwell window', size=10.67, fill=C['muted']),
             dict(at=(0.24, -0.4), text='Bathroom door', size=10.67, weight=700),
             dict(at=(0.24, -0.24), text='hinge west', size=10.67, fill=C['crimson']),
             dict(at=(2.21, -0.4), text='Laundry door', size=10.67, weight=700),
