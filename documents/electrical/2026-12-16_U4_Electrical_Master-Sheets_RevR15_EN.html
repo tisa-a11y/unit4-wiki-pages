@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unit 4 Whole-Unit Electrical · Builder Plan (EN)</title>
+  <style>
+:root {
+  --ink: #162a28;
+  --muted: #4a5f5d;
+  --teal: #0f6a62;
+  --teal-dark: #0a4c46;
+  --line: #b5c8c4;
+  --paper: #fffefa;
+  --soft: #eef5f2;
+  --amber: #945d14;
+  --amber-soft: #fdf5e2;
+  --rust: #a63620;
+  --rust-soft: #fdece8;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+@page {
+  size: letter;
+  margin: 0.28in 0.38in;
+  background: var(--paper);
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10.4pt;
+  line-height: 1.24;
+  color: var(--ink);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+@media screen {
+  html, body { background: #e5eae6; }
+  main { max-width: 960px; margin: 0 auto; padding: 14px 14px 36px; }
+  .editionbar {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 16px 0;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 10.5pt;
+    font-weight: 650;
+  }
+  .sheet {
+    background: var(--paper);
+    border-top: 4px solid var(--teal);
+    padding: 18px 22px 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(21, 47, 38, 0.08);
+    border-radius: 2px;
+  }
+}
+@media print {
+  .editionbar { display: none !important; }
+  .sheet {
+    background: var(--paper);
+    border-top: 3px solid var(--teal);
+    padding: 4px 0 0;
+    margin: 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .sheet + .sheet {
+    break-before: page;
+    page-break-before: always;
+  }
+}
+.kicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 9.3pt;
+  font-weight: 700;
+  color: var(--muted);
+}
+.sheet-badge {
+  background: var(--teal);
+  color: #ffffff;
+  padding: 1px 7px;
+  border-radius: 3px;
+  font-size: 9.3pt;
+  font-weight: 700;
+}
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15.8pt;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 3px 0 2px;
+  color: var(--ink);
+}
+h2 {
+  font-size: 10.4pt;
+  font-weight: 700;
+  line-height: 1.16;
+  margin: 4px 0 2px;
+  color: var(--teal-dark);
+}
+p { margin: 2px 0; }
+.intro {
+  font-size: 9.7pt;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+figure {
+  margin: 3px 0 4px;
+  background: #f4f7f5;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 4px 5px;
+}
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ke-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: start;
+  margin-bottom: 4px;
+}
+.ke-pair figure {
+  margin: 0;
+  padding: 3px 5px;
+}
+.ke-pair figure svg {
+  max-height: 2.24in;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
+}
+.ke-label { font-size: 14.2px; font-weight: 700; }
+.ke-small, .ke-tag { font-size: 13px; font-weight: 700; }
+.ke-tiny { font-size: 12px; font-weight: 400; }
+figcaption {
+  font-size: 9.2pt;
+  color: var(--muted);
+  margin-top: 2px;
+  line-height: 1.2;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 3px 0;
+  font-size: 9.6pt;
+  line-height: 1.16;
+}
+th, td {
+  text-align: left;
+  padding: 2px 4px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.dir-table {
+  table-layout: fixed;
+  font-size: 9.0pt;
+  line-height: 1.1;
+}
+.dir-table th, .dir-table td {
+  padding: 1.3px 3.4px;
+}
+.compact-table {
+  font-size: 9.2pt;
+  line-height: 1.13;
+}
+.compact-table th, .compact-table td {
+  padding: 1.5px 3.4px;
+}
+thead th {
+  background: #e6efec;
+  color: var(--ink);
+  font-weight: 700;
+  border-bottom: 1.5px solid var(--teal);
+}
+tbody tr:nth-child(even) { background: #f8fbf9; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  align-items: start;
+}
+@media (max-width: 640px) {
+  .two, .ke-pair { grid-template-columns: 1fr; }
+  .sheet { padding: 14px 10px; }
+}
+.callout {
+  padding: 3.5px 8px;
+  margin: 3.5px 0;
+  border-radius: 4px;
+  border-left: 4px solid var(--teal);
+  background: var(--soft);
+  font-size: 9.5pt;
+  line-height: 1.19;
+}
+.callout.hold {
+  background: var(--rust-soft);
+  border-left-color: var(--rust);
+}
+.callout.open {
+  background: var(--amber-soft);
+  border-left-color: var(--amber);
+}
+ul, ol {
+  margin: 2px 0 2.5px;
+  padding-left: 16px;
+}
+li { margin-bottom: 1.5px; }
+a {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.wire-pill {
+  display: inline-block;
+  padding: 0 4.5px;
+  border-radius: 7px;
+  border: 1px solid #6b684d;
+  font-weight: 700;
+  font-size: 8.8pt;
+  white-space: nowrap;
+  color: #192624;
+}
+.pill-y { background: #f6d84a; }
+.pill-w { background: #ffffff; border-color: #55706b; }
+.pill-t { background: #e2eff2; border-color: #466a73; }
+.pill-g { background: #ecefed; border-color: #7c8f8b; color: #425451; }
+.st-pill {
+  display: inline-block;
+  padding: 0 4.5px;
+  border-radius: 3px;
+  font-weight: 750;
+  font-size: 8.8pt;
+  white-space: nowrap;
+}
+.st-s1 { background: #dff0ea; color: #0b534b; }
+.st-s2 { background: #faeacc; color: #78490d; }
+.st-hv { background: #e8eceb; color: #3c4f4c; }
+.st-op { background: #fde6cf; color: #8c3b14; }
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+  padding-top: 3px;
+  font-size: 9.2pt;
+  color: var(--muted);
+}
+</style>
+  <link rel="stylesheet" href="../../plans/vendor/u4-live-ai-widget.css">
+  <link rel="stylesheet" href="../../plans/vendor/u4-pin-dragger.css">
+</head>
+<body data-page-fill="natural">
+  
+  <main class="document-flow">
+    <section class="sheet canvas-page" id="E-01">
+  <div class="kicker">
+    <span>1231 11th Ave · Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span><span class="sheet-badge">E-01</span> &nbsp; One-Pass Wiring</span>
+  </div>
+  <h1>E-01 · Whole-unit electrical floor plan, one-pass scope and sheet index</h1>
+  <p class="intro">Twelve-sheet Whole-Unit Electrical Builder Plan: two-stage split, Conduits A and D, and THHN transition splices are retired; spaces 1 to 12 wire and land in one pass, with spaces 13 to 20 as eight open spares.</p>
+  
+    <figure>
+      <svg role="img" aria-label="Unit 4 architectural electrical floor plan at equal horizontal and vertical scale, North up, one-pass wiring" viewBox="0 0 780 444" xmlns="http://www.w3.org/2000/svg"><title>Unit 4 architectural electrical floor plan at equal horizontal and vertical scale, North up, one-pass wiring</title><defs>
+      <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f6a62"/>
+      </marker>
+      <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#1b5c87"/>
+      </marker>
+      <marker id="arrPurp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#6b3fa0"/>
+      </marker>
+      <marker id="arrAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#945d14"/>
+      </marker>
+      <pattern id="noBoxHatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <rect width="7" height="7" fill="#fdece8"/>
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#a63620" stroke-width="1.4" opacity="0.55"/>
+      </pattern>
+      
+    </defs><rect x="0" y="0" width="780" height="444" fill="#f4f7f5" rx="4"/><polygon points="97.8,69.0 178.8,69.0 178.8,144.6 97.8,144.6" fill="#f1f3f2" stroke="#90a4a0" stroke-width="1.4" stroke-dasharray="4 2"/><polygon points="54.0,144.6 178.8,144.6 178.8,280.7 20.0,280.7 20.0,215.9 54.0,215.9" fill="#eef7f4" stroke="#162a28" stroke-width="2.2"/><polygon points="243.6,28.0 321.5,28.0 321.5,123.0 243.6,123.0" fill="#f4faf7" stroke="#162a28" stroke-width="2.2"/><polygon points="321.5,33.8 360.6,33.8 360.6,123.0 321.5,123.0" fill="#f6f5fa" stroke="#162a28" stroke-width="2.2"/><polygon points="360.6,28.0 492.5,28.0 531.9,64.7 531.9,131.7 492.5,174.9 400.2,174.9 400.2,123.0 360.6,123.0" fill="#fffefa" stroke="#162a28" stroke-width="2.2"/><polygon points="360.6,28.0 385.1,28.0 385.1,116.9 360.6,116.9" fill="#fbf6ea" stroke="#967a4b" stroke-width="1.4" stroke-dasharray="3 2"/><polygon points="178.8,90.6 243.6,90.6 243.6,123.0 400.6,123.0 400.6,181.4 178.8,181.4" fill="#f9fbfa" stroke="#162a28" stroke-width="2.0"/><polygon points="178.8,181.4 337.2,181.4 337.2,349.6 178.8,349.6" fill="#fffefa" stroke="#162a28" stroke-width="2.2"/><polygon points="337.2,181.4 531.3,181.4 568.6,220.2 568.6,306.6 531.3,349.6 337.2,349.6" fill="#fffefa" stroke="#162a28" stroke-width="2.2"/><rect x="62.1" y="254.8" width="116.6" height="25.9" fill="#e2ece8" stroke="#b5c8c4"/><rect x="152.8" y="190.0" width="25.9" height="90.7" fill="#e2ece8" stroke="#b5c8c4"/><rect x="150.7" y="187.8" width="28.1" height="32.4" fill="#d5e0dc" stroke="#465b58"/><rect x="54.0" y="164.1" width="27.0" height="32.4" fill="#d5e0dc" stroke="#465b58"/><rect x="227.4" y="329.3" width="64.8" height="20.2" fill="#eadbc0" stroke="#967a4b" stroke-width="1.3"/><rect x="432.6" y="331.5" width="36.7" height="18.1" fill="#eadbc0" stroke="#967a4b" stroke-width="1.3"/><rect x="332.7" y="293.7" width="8.6" height="38.9" fill="url(#noBoxHatch)" stroke="#a63620" stroke-width="1.2"/><rect x="243.6" y="28.0" width="77.9" height="30.2" fill="#dfeef2" stroke="#567881" stroke-width="1.2"/><rect x="326.7" y="36.6" width="29.2" height="30.2" fill="#e4e7ee" stroke="#465b58" stroke-dasharray="3 2"/><polyline points="141.0,107.9 201.4,107.9 201.4,278.6" fill="none" stroke="#cdb688" stroke-width="8" stroke-linecap="square" opacity="0.4"/><rect x="128.0" y="88.5" width="25.9" height="38.9" fill="#fdece8" stroke="#a63620" stroke-width="1.6" stroke-dasharray="4 2"/><rect x="176.6" y="151.1" width="5.4" height="25.9" fill="#fffefa"/><rect x="176.6" y="99.3" width="5.4" height="23.8" fill="#fffefa"/><rect x="261.9" y="120.9" width="28.1" height="5.4" fill="#fffefa"/><rect x="326.7" y="120.9" width="28.1" height="5.4" fill="#fffefa"/><rect x="396.9" y="138.2" width="6.5" height="28.1" fill="#fffefa"/><rect x="242.5" y="179.2" width="32.4" height="5.4" fill="#fffefa"/><rect x="357.0" y="179.2" width="32.4" height="5.4" fill="#fffefa"/><rect x="334.3" y="250.5" width="6.5" height="41.0" fill="#fffefa"/><polyline points="327.8,181.4 188.5,181.4 188.5,250.5 180.9,250.5" fill="none" stroke="#945d14" stroke-width="2.6" marker-end="url(#arrAmb)"/><polyline points="305.1,64.7 305.1,181.4" fill="none" stroke="#945d14" stroke-width="2.1"/><polyline points="340.8,112.2 340.8,181.4" fill="none" stroke="#945d14" stroke-width="2.1"/><polyline points="188.5,237.5 207.9,151.1" fill="none" stroke="#0f6a62" stroke-width="1.5" stroke-dasharray="4 3"/><polyline points="188.5,237.5 259.8,226.7" fill="none" stroke="#0f6a62" stroke-width="1.5" stroke-dasharray="4 3"/><polyline points="259.8,226.7 449.8,226.7" fill="none" stroke="#0f6a62" stroke-width="1.5" stroke-dasharray="4 3"/><polyline points="259.8,226.7 449.8,118.7" fill="none" stroke="#0f6a62" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="207.9" cy="136.0" r="4.3" fill="#fffefa" stroke="#0a4c46" stroke-width="1.7"/><circle cx="280.3" cy="226.7" r="4.3" fill="#fffefa" stroke="#0a4c46" stroke-width="1.7"/><circle cx="449.8" cy="226.7" r="4.3" fill="#fffefa" stroke="#0a4c46" stroke-width="1.7"/><circle cx="449.8" cy="118.7" r="4.3" fill="#fffefa" stroke="#0a4c46" stroke-width="1.7"/><circle cx="86.4" cy="180.3" r="3.3" fill="#fffefa" stroke="#1b5c87" stroke-width="1.5" stroke-dasharray="2.5 1.8"/><circle cx="146.4" cy="180.3" r="3.3" fill="#fffefa" stroke="#1b5c87" stroke-width="1.5" stroke-dasharray="2.5 1.8"/><circle cx="146.4" cy="241.8" r="3.3" fill="#fffefa" stroke="#1b5c87" stroke-width="1.5" stroke-dasharray="2.5 1.8"/><circle cx="86.4" cy="241.8" r="3.3" fill="#fffefa" stroke="#1b5c87" stroke-width="1.5" stroke-dasharray="2.5 1.8"/><circle cx="38.4" cy="241.8" r="3.3" fill="#fffefa" stroke="#1b5c87" stroke-width="1.5" stroke-dasharray="2.5 1.8"/><circle cx="79.9" cy="266.7" r="4.0" fill="#fdf5e2" stroke="#6b3fa0" stroke-width="1.7"/><polyline points="178.8,295.8 178.8,273.2" fill="none" stroke="#a63620" stroke-width="3.2" marker-end="url(#arrAmb)"/><polyline points="334.3,179.2 334.3,164.1 446.6,164.1 446.6,170.6" fill="none" stroke="#1b5c87" stroke-width="2.0" marker-end="url(#arrBlue)"/><polyline points="440.1,170.6 440.1,138.2 406.6,138.2 406.6,37.7" fill="none" stroke="#1b5c87" stroke-width="2.0" marker-end="url(#arrBlue)"/><polyline points="413.1,35.6 413.1,47.4 477.9,47.4 477.9,37.7" fill="none" stroke="#1b5c87" stroke-width="2.0" marker-end="url(#arrBlue)"/><polyline points="334.3,185.7 334.3,198.6 465.0,198.6 465.0,187.8" fill="none" stroke="#1b5c87" stroke-width="2.0" marker-end="url(#arrBlue)"/><polyline points="458.5,187.8 458.5,213.8 382.9,213.8 382.9,342.3" fill="none" stroke="#1b5c87" stroke-width="2.0" marker-end="url(#arrBlue)"/><polyline points="395.8,344.4 395.8,319.6 509.2,319.6 509.2,342.3" fill="none" stroke="#1b5c87" stroke-width="2.0" marker-end="url(#arrBlue)"/><polyline points="321.3,185.7 321.3,198.6 292.2,198.6 292.2,187.8" fill="none" stroke="#6b3fa0" stroke-width="2.0" marker-end="url(#arrPurp)"/><polyline points="285.7,187.8 285.7,213.8 223.0,213.8 223.0,321.8 203.6,321.8 203.6,342.3" fill="none" stroke="#6b3fa0" stroke-width="2.0" marker-end="url(#arrPurp)"/><polyline points="210.1,344.4 210.1,326.1 311.6,326.1 311.6,342.3" fill="none" stroke="#6b3fa0" stroke-width="2.0" marker-end="url(#arrPurp)"/><polyline points="321.3,177.0 321.3,164.1 274.9,164.1 274.9,173.8" fill="none" stroke="#6b3fa0" stroke-width="2.0" marker-end="url(#arrPurp)"/><polyline points="298.6,64.7 249.0,64.7 249.0,77.7" fill="none" stroke="#0f6a62" stroke-width="1.8" marker-end="url(#arrTeal)"/><polyline points="311.6,64.7 318.1,64.7 318.1,106.8" fill="none" stroke="#0f6a62" stroke-width="1.8" marker-end="url(#arrTeal)"/><polyline points="305.1,71.2 305.1,117.6" fill="none" stroke="#0f6a62" stroke-width="1.8" marker-end="url(#arrTeal)"/><polyline points="340.8,105.8 357.0,105.8 357.0,51.8" fill="none" stroke="#0f6a62" stroke-width="1.9" marker-end="url(#arrTeal)"/><polyline points="175.5,254.8 169.0,254.8 169.0,269.9 175.5,269.9" fill="none" stroke="#0f6a62" stroke-width="2.1"/><polyline points="175.5,252.6 169.0,252.6 169.0,196.5 175.5,196.5" fill="none" stroke="#0f6a62" stroke-width="2.1"/><polyline points="175.5,265.6 165.8,265.6 165.8,277.5 93.4,277.5" fill="none" stroke="#0f6a62" stroke-width="2.2" marker-end="url(#arrTeal)"/><polyline points="175.5,246.2 162.6,246.2 162.6,179.2 58.9,179.2" fill="none" stroke="#0f6a62" stroke-width="2.1" stroke-dasharray="6 3" marker-end="url(#arrTeal)"/><rect x="173.1" y="264.4" width="7" height="11" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="173.1" y="226.6" width="7" height="11" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="173.1" y="191.0" width="7" height="11" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="140.9" y="275.1" width="11" height="7" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="113.9" y="275.1" width="11" height="7" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="87.9" y="275.1" width="11" height="7" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="52.1" y="200.7" width="7" height="11" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="52.1" y="148.9" width="7" height="11" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="52.1" y="157.5" width="7" height="11" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="441.1" y="169.2" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><rect x="401.1" y="27.7" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><rect x="472.4" y="27.7" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><rect x="459.5" y="180.0" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><rect x="381.7" y="343.1" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><rect x="503.7" y="343.1" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><rect x="286.7" y="180.0" width="11" height="7" rx="1.5" fill="#6b3fa0" stroke="#ffffff" stroke-width="1.2"/><rect x="200.3" y="343.1" width="11" height="7" rx="1.5" fill="#6b3fa0" stroke="#ffffff" stroke-width="1.2"/><rect x="306.1" y="343.1" width="11" height="7" rx="1.5" fill="#6b3fa0" stroke="#ffffff" stroke-width="1.2"/><rect x="269.4" y="174.6" width="11" height="7" rx="1.5" fill="#6b3fa0" stroke="#ffffff" stroke-width="1.2"/><rect x="243.3" y="74.3" width="7" height="11" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="315.7" y="101.3" width="7" height="11" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="301.6" y="115.4" width="7" height="11" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><circle cx="282.4" cy="77.7" r="4.5" fill="#fffefa" stroke="#0f6a62" stroke-width="1.8"/><circle cx="257.6" cy="43.1" r="4" fill="#fffefa" stroke="#0f6a62" stroke-width="1.8"/><rect x="354.5" y="41.9" width="7" height="11" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="175.5" y="247.2" width="7" height="24" fill="#a63620" stroke="#ffffff" stroke-width="1.2"/><rect x="182.7" y="231.8" width="11.5" height="11.5" rx="1.5" fill="#fdf5e2" stroke="#945d14" stroke-width="2.1"/><rect x="182.7" y="257.7" width="11.5" height="11.5" rx="1.5" fill="#fdf5e2" stroke="#945d14" stroke-width="2.1"/><rect x="322.1" y="175.6" width="11.5" height="11.5" rx="1.5" fill="#fdf5e2" stroke="#945d14" stroke-width="2.1"/><rect x="299.4" y="59.0" width="11.5" height="11.5" rx="1.5" fill="#fdf5e2" stroke="#945d14" stroke-width="2.1"/><rect x="335.0" y="103.2" width="11.5" height="11.5" rx="1.5" fill="#fdf5e2" stroke="#945d14" stroke-width="2.1"/><line x1="174.4" y1="271.0" x2="151.8" y2="302.3" stroke="#a63620" stroke-width="1.3"/><line x1="184.2" y1="266.7" x2="156.1" y2="323.9" stroke="#945d14" stroke-width="1.2"/><line x1="327.8" y1="174.9" x2="341.8" y2="149.0" stroke="#945d14" stroke-width="1.2"/><line x1="298.6" y1="61.5" x2="238.2" y2="47.4" stroke="#945d14" stroke-width="1.2"/><line x1="340.8" y1="102.5" x2="340.8" y2="23.7" stroke="#945d14" stroke-width="1.2" stroke-dasharray="2 2"/><g id="plan-labels"><text x="259.8" y="342.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#967a4b">Hutch</text><text x="450.9" y="343.4" text-anchor="middle" font-size="10.2" font-weight="700" fill="#967a4b">Firepl.</text><text x="282.4" y="47.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#355861">Tub</text><text x="460.6" y="165.7" text-anchor="start" font-size="11" font-weight="700" fill="#1b5c87">B3</text><text x="406.6" y="22.2" text-anchor="middle" font-size="11" font-weight="700" fill="#1b5c87">B1</text><text x="477.9" y="22.2" text-anchor="middle" font-size="11" font-weight="700" fill="#1b5c87">B2</text><text x="477.0" y="199.5" text-anchor="start" font-size="11" font-weight="700" fill="#1b5c87">LN-1</text><text x="387.2" y="363.6" text-anchor="middle" font-size="11" font-weight="700" fill="#1b5c87">LS-W</text><text x="509.2" y="363.6" text-anchor="middle" font-size="11" font-weight="700" fill="#1b5c87">LS-E</text><rect x="302.7" y="189.1" width="23.8" height="12.5" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="305.2" y="198.5" text-anchor="start" font-size="11" font-weight="700" fill="#6b3fa0">O-1</text><text x="205.8" y="363.6" text-anchor="middle" font-size="11" font-weight="700" fill="#6b3fa0">O-2</text><text x="311.6" y="363.6" text-anchor="middle" font-size="11" font-weight="700" fill="#6b3fa0">O-3</text><text x="264.9" y="170.1" text-anchor="end" font-size="11" font-weight="700" fill="#6b3fa0">H1</text><text x="138.8" y="80.9" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a5f5d">Landing</text><rect x="82.4" y="122.7" width="112.7" height="12.0" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="138.8" y="131.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#a63620">24×36 Hatch (hold)</text><text x="116.1" y="206.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0a4c46">Kitchen</text><text x="116.1" y="220.2" text-anchor="middle" font-size="11" font-weight="700" fill="#0a4c46">One pass (#1–#8)</text><text x="274.9" y="99.3" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0a4c46">Bath #11</text><rect x="318.4" y="73.9" width="42.5" height="10.7" rx="2" fill="#eef3f1" fill-opacity="0.90"/><text x="339.7" y="82.0" text-anchor="middle" font-size="9.4" font-weight="700" fill="#0a4c46">Laundry</text><text x="339.7" y="95.0" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0a4c46">(#12)</text><text x="233.8" y="151.1" text-anchor="middle" font-size="12" font-weight="700" fill="#162a28">Hallway</text><text x="469.3" y="84.2" text-anchor="middle" font-size="13.5" font-weight="700" fill="#162a28">Bedroom</text><text x="469.3" y="100.4" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1b5c87">Leg 9A: B3 to B1, B2</text><text x="285.7" y="250.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#162a28">Dining room</text><text x="287.8" y="266.7" text-anchor="middle" font-size="10.4" font-weight="700" fill="#6b3fa0">Leg 10A: O-1 to O-2, O-3</text><text x="477.9" y="254.8" text-anchor="middle" font-size="13.5" font-weight="700" fill="#162a28">Living room</text><text x="477.9" y="271.0" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1b5c87">Leg 9B: LN-1 to LS-W, LS-E</text><text x="149.6" y="305.6" text-anchor="end" font-size="10.8" font-weight="700" fill="#a63620">Dining Subpanel (80 A S.)</text><text x="153.9" y="327.2" text-anchor="end" font-size="10.6" font-weight="700" fill="#945d14">Light Box &amp; Box B (+C)</text><rect x="341.5" y="138.6" width="85.0" height="12.3" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="344.0" y="147.9" text-anchor="start" font-size="10.8" font-weight="700" fill="#945d14">Box JB-COMMON</text><text x="234.9" y="47.4" text-anchor="end" font-size="10.8" font-weight="700" fill="#945d14">Box JB-BATH</text><text x="340.8" y="19.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#945d14">Box JB-LAUNDRY</text></g><rect x="584" y="10" width="188" height="372" rx="4" fill="#fffefa" stroke="#b5c8c4" stroke-width="1.4"/><polygon points="756,20 750,36 762,36" fill="#162a28"/><text x="756.0" y="49.0" text-anchor="middle" font-size="12" font-weight="700" fill="#162a28">N</text><text x="596.0" y="31.0" text-anchor="start" font-size="12.8" font-weight="700" fill="#162a28">Circuit &amp; symbol key</text><text x="596.0" y="46.0" text-anchor="start" font-size="10.8" font-weight="400" fill="#4a5f5d">Equal X &amp; Y scale</text><line x1="596" y1="66" x2="626" y2="66" stroke="#0f6a62" stroke-width="2.4" marker-end="url(#arrTeal)"/><text x="633.0" y="70.0" text-anchor="start" font-size="11" font-weight="700" fill="#162a28">Kitchen 1–8 &amp; lights</text><line x1="596" y1="88" x2="626" y2="88" stroke="#1b5c87" stroke-width="2.4" marker-end="url(#arrBlue)"/><text x="633.0" y="92.0" text-anchor="start" font-size="11" font-weight="700" fill="#162a28">Brk 9 attic hops (6)</text><line x1="596" y1="110" x2="626" y2="110" stroke="#6b3fa0" stroke-width="2.4" marker-end="url(#arrPurp)"/><text x="633.0" y="114.0" text-anchor="start" font-size="11" font-weight="700" fill="#162a28">Brk 10 attic hops (4)</text><line x1="596" y1="132" x2="626" y2="132" stroke="#0f6a62" stroke-width="2.4" stroke-dasharray="4 3" marker-end="url(#arrTeal)"/><text x="633.0" y="136.0" text-anchor="start" font-size="11" font-weight="700" fill="#162a28">Room lights (#8 live)</text><line x1="596" y1="154" x2="626" y2="154" stroke="#945d14" stroke-width="2.4" marker-end="url(#arrAmb)"/><text x="633.0" y="158.0" text-anchor="start" font-size="11" font-weight="700" fill="#162a28">9–12 12/2 home runs</text><rect x="600.5" y="174.5" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><text x="622.0" y="182.0" text-anchor="start" font-size="11.2" font-weight="700" fill="#162a28">Wall outlet (horiz.)</text><rect x="600.5" y="193.5" width="11" height="11" rx="1.5" fill="#fdf5e2" stroke="#945d14" stroke-width="2.1"/><text x="622.0" y="203.0" text-anchor="start" font-size="11" font-weight="700" fill="#162a28">Metal attic J-box (5/6)</text><rect x="600" y="214" width="12" height="12" fill="#a63620"/><text x="622.0" y="224.0" text-anchor="start" font-size="11.2" font-weight="700" fill="#162a28">Dining Subpanel</text><rect x="600" y="235" width="12" height="12" fill="url(#noBoxHatch)" stroke="#a63620"/><text x="622.0" y="245.0" text-anchor="start" font-size="11.2" font-weight="700" fill="#162a28">Pocket-door no-box</text><text x="596.0" y="265.0" text-anchor="start" font-size="10.6" font-weight="700" fill="#0a4c46">Box IDs: B: Bed · L: Living</text><text x="596.0" y="279.0" text-anchor="start" font-size="10.6" font-weight="700" fill="#0a4c46">O: Dining · H: Hallway</text><line x1="596" y1="290" x2="760" y2="290" stroke="#b5c8c4"/><text x="596.0" y="306.0" text-anchor="start" font-size="11.6" font-weight="700" fill="#162a28">Shared attic spine rule:</text><text x="596.0" y="321.0" text-anchor="start" font-size="10.6" font-weight="400" fill="#4a5f5d">Attic spine above Hall/Dining</text><text x="596.0" y="335.0" text-anchor="start" font-size="10.6" font-weight="400" fill="#4a5f5d">is a shared physical pathway,</text><text x="596.0" y="349.0" text-anchor="start" font-size="10.6" font-weight="700" fill="#162a28">never a shared circuit or</text><text x="596.0" y="363.0" text-anchor="start" font-size="10.6" font-weight="700" fill="#162a28">neutral: 9–12 each pull</text><text x="596.0" y="376.0" text-anchor="start" font-size="10.6" font-weight="700" fill="#0a4c46">their own 12/2 to panel now.</text><rect x="18" y="388" width="754" height="46" rx="4" fill="#fffefa" stroke="#b5c8c4"/><line x1="32" y1="414" x2="161.6" y2="414" stroke="#162a28" stroke-width="2.4"/><line x1="32.0" y1="408" x2="32.0" y2="420" stroke="#162a28" stroke-width="1.8"/><text x="32.0" y="403.0" text-anchor="middle" font-size="10.8" font-weight="700" fill="#162a28">0 ft</text><line x1="96.8" y1="408" x2="96.8" y2="420" stroke="#162a28" stroke-width="1.8"/><text x="96.8" y="403.0" text-anchor="middle" font-size="10.8" font-weight="700" fill="#162a28">5 ft</text><line x1="161.6" y1="408" x2="161.6" y2="420" stroke="#162a28" stroke-width="1.8"/><text x="161.6" y="403.0" text-anchor="middle" font-size="10.8" font-weight="700" fill="#162a28">10 ft</text><text x="180.0" y="407.0" text-anchor="start" font-size="11.2" font-weight="700" fill="#0a4c46">One pass active now: Kitchen 1 to 8 + rooms 9 to 12 + room lights on 8 wired and landed in NM-B.</text><text x="180.0" y="424.0" text-anchor="start" font-size="11.1" font-weight="700" fill="#162a28">80 A feeder enters south-side KO (1″ EMT); 1 or 2 top 1 1/4″ EMT spares (B, and C if run; A &amp; D retired).</text></svg>
+      <figcaption>Architectural floor plan from above (North up, equal horizontal and vertical scale). Every active branch circuit (spaces 1 to 12, plus all four non-kitchen room-light feeds joining Circuit 8 in the Kitchen Light Box) is pulled, spliced, and landed in NM-B cable in one pass before walls close.</figcaption>
+    </figure>
+    <div class="two">
+      <div class="callout hold">
+        <strong>One-pass wall closure, south-side feeder &amp; floor datum (+t):</strong>
+        <ul>
+          <li><strong>South-side 80 A feeder &amp; Dining collar:</strong> 80 A feeder (3× #4 + 1× #8 Cu in 1″ EMT, insulating bushing) enters the <strong>south-side knockout</strong> via a centered 1 3/8″ bore in the 13″ N stud (no north feeder/conduit; no rear entry). All walls close after open-wall tape measurements and photos except the <strong>Dining-side subpanel stud-bay collar</strong> until the licensed electrician lands the feeder and sets 1 or 2 top spares.</li>
+          <li><strong>Door 4 hatch (Hold) &amp; floor datum:</strong> Mark out 24″ × 36″ hatch only (no joist cut yet). Add finish build-up <strong>+t (~3/4″)</strong> off bare subfloor in Kitchen and Laundry; Bathroom reads off laid tile and closed-plaster trim bands read 2″ above existing 9 1/2″ baseboard.</li>
+        </ul>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th>Sheet</th><th>Scope in this Builder Plan</th><th>Circuits</th></tr></thead>
+          <tbody>
+            <tr><td><strong>E-02, E-03</strong></td><td>Dining Subpanel knockouts, back view, 1–2 spares &amp; 1–20 directory</td><td>1 to 20</td></tr>
+            <tr><td><strong>E-04, E-05</strong></td><td>Kitchen East fridge wall (42″ AFF) &amp; South 33″ sink run</td><td>1, 2A, 3, 4, 5</td></tr>
+            <tr><td><strong>E-06</strong></td><td>Kitchen West range wall (W1, W2) &amp; draft 5-can + P1 lights</td><td>2B, 6, 7, 8</td></tr>
+            <tr><td><strong>E-07, E-08</strong></td><td>Room daisy chains &amp; 4″ horizontal trim band (one pass)</td><td>9, 10</td></tr>
+            <tr><td><strong>E-09, E-10</strong></td><td>Bath, Laundry, 5 (or 6) metal attic boxes, room lights &amp; roles</td><td>11, 12, 8</td></tr>
+            <tr><td><strong>E-11, E-12</strong></td><td>Open owner choices, OEM manuals, one-pass takeoff &amp; checks</td><td>All</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    
+  <footer>
+    <span>Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span>Sheet E-01 · Page 1 of 12</span>
+  </footer>
+</section>
+<section class="sheet canvas-page" id="E-02">
+  <div class="kicker">
+    <span>1231 11th Ave · Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span><span class="sheet-badge">E-02</span> &nbsp; One-Pass Wiring</span>
+  </div>
+  <h1>E-02 · Dining Subpanel knockouts, back view and above-panel boxes</h1>
+  <p class="intro">Unified one-pass panel views (shared with the Kitchen Electrical Plan): south-side 80 A feeder, side/top NM-B exits, 1 or 2 top 1 1/4″ EMT spares (B, and C if run), and Conduits A & D retired.</p>
+  
+    <div class="ke-pair">
+      <figure>
+        <svg role="img" aria-label="Front of Dining Subpanel from dining room: South left (80 A feeder high, 2A/4/5 lower), North right (3 and 1 lower), top spare conduits C (if 2nd spare) and B plus 8 Lights, 9 to 12 and 2B/6/7, existing bottom cables stay; Conduits A and D not installed." viewBox="0 0 480 384" xmlns="http://www.w3.org/2000/svg"><title>Front of Dining Subpanel from dining room</title><g fill="#173d38" font-family="Arial, Helvetica, sans-serif" font-size="12">
+  <text class="ke-label" x="240" y="14" text-anchor="middle">Front · from dining room (65″ AFF center)</text>
+  <text class="ke-tiny" x="240" y="27" text-anchor="middle">(from the kitchen: north is left)</text>
+  <rect x="148" y="116" width="184" height="10" fill="#e8d9b5" stroke="#7a5a2a"/>
+  <rect x="174" y="126" width="132" height="178" fill="#f6efe0" stroke="#cbb88a" stroke-dasharray="3 2"/>
+  <rect x="162" y="126" width="12" height="178" fill="#efe4c8" stroke="#b59a63"/>
+  <rect x="306" y="126" width="12" height="178" fill="#efe4c8" stroke="#b59a63"/>
+  <rect x="178" y="148" width="124" height="150" rx="4" fill="#dfe9e2" stroke="#1d4945" stroke-width="2"/>
+  <text class="ke-tag" x="240" y="176" text-anchor="middle">Dining Subpanel</text>
+  <text class="ke-tiny" x="240" y="194" text-anchor="middle">Doorframe studs</text>
+  <text class="ke-tiny" x="240" y="207" text-anchor="middle">(not structural)</text>
+  <text class="ke-tiny" x="240" y="226" text-anchor="middle">Recessed blocking</text>
+  <text class="ke-tiny" x="240" y="239" text-anchor="middle">holds panel</text>
+  <text class="ke-tiny" x="240" y="260" text-anchor="middle">No rear entry</text>
+  <text class="ke-tag" x="8" y="139" text-anchor="start">South (left)</text>
+  <text class="ke-tag" x="472" y="139" text-anchor="end">North (right)</text>
+  <path d="M8 176 L178 176" fill="none" stroke="#35524d" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M8 176 L178 176" fill="none" stroke="#f9fbfa" stroke-width="5.5" stroke-linejoin="round"/>
+  <rect x="174" y="170" width="6" height="12" fill="#35524d"/>
+  <text class="ke-tag" x="8" y="163" text-anchor="start" fill="#9f482b">80 A feeder · 1″ EMT</text>
+  <text class="ke-tiny" x="8" y="192" text-anchor="start">South KO, 1 3/8″ bore</text>
+  <path d="M178 228 L146 228" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="176" y="224" width="4" height="8" fill="#35524d"/><text class="ke-tag" x="140" y="232" text-anchor="end">2A · Sink</text>
+  <path d="M178 252 L146 252" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="176" y="248" width="4" height="8" fill="#35524d"/><text class="ke-tag" x="140" y="256" text-anchor="end">4 · Dishwasher</text>
+  <path d="M178 276 L146 276" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="176" y="272" width="4" height="8" fill="#35524d"/><text class="ke-tag" x="140" y="280" text-anchor="end">5 · Disposal</text>
+  <path d="M302 232 L334 232" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="300" y="228" width="4" height="8" fill="#35524d"/><text class="ke-tag" x="340" y="236" text-anchor="start">3 · Fridge</text>
+  <path d="M302 264 L334 264" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="300" y="260" width="4" height="8" fill="#35524d"/><text class="ke-tag" x="340" y="268" text-anchor="start">1 · East counters</text>
+  <path d="M204 148 L204 78" fill="none" stroke="#536b66" stroke-width="4.4" stroke-dasharray="5 3" stroke-linejoin="round"/><rect x="200" y="144" width="8" height="5" fill="#35524d"/>
+  <path d="M204 78 L192 78" fill="none" stroke="#536b66" stroke-width="1.2"/><text class="ke-tiny" x="188" y="82" text-anchor="end">C · 1 1/4″ EMT · OPEN 2nd</text>
+  <path d="M236 148 L236 44" fill="none" stroke="#536b66" stroke-width="4.4" stroke-dasharray="5 3" stroke-linejoin="round"/><rect x="232" y="144" width="8" height="5" fill="#35524d"/>
+  <path d="M236 44 L224 44" fill="none" stroke="#536b66" stroke-width="1.2"/><text class="ke-tiny" x="220" y="48" text-anchor="end">B · 1 1/4″ EMT · future range</text>
+  <path d="M256 148 L256 62" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M256 62 L268 62" fill="none" stroke="#15766a" stroke-width="1.2"/><text class="ke-tiny" x="272" y="66" text-anchor="start">8 · Lights</text>
+  <path d="M268 148 L268 82" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M271 148 L271 82" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M277 148 L277 82" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M280 148 L280 82" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M281 82 L286 82" fill="none" stroke="#15766a" stroke-width="1.2"/><text class="ke-tiny" x="290" y="86" text-anchor="start">9–12 · 4 cables, 2 holes</text>
+  <path d="M288 148 L288 101" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M292 148 L292 101" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M296 148 L296 101" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <text class="ke-tiny" x="304" y="105" text-anchor="start">2B · 6 · 7</text>
+  <path d="M198 298 L198 322" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="195" y="295" width="6" height="5" fill="#35524d"/>
+  <path d="M220 298 L220 322" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="217" y="295" width="6" height="5" fill="#35524d"/>
+  <text class="ke-tiny" x="188" y="320" text-anchor="end">Existing bottom cables stay</text>
+  <text class="ke-tiny" x="188" y="333" text-anchor="end">(own listed connectors)</text>
+  <text class="ke-tag" x="240" y="358" text-anchor="middle">Conduits A and D: not installed</text>
+  <text class="ke-tiny" x="240" y="372" text-anchor="middle">OPEN: 1 or 2 spare conduits (B alone, or B and C)</text>
+</g></svg>
+        <figcaption>Front from Dining (South left, North right).</figcaption>
+      </figure>
+      <figure>
+        <svg role="img" aria-label="Back of Dining Subpanel seen from the kitchen: North on the left (3 and 1 lower), South on the right (80 A feeder high, 2A/4/5 lower), mirrored top: 2B/6/7, 9 to 12, 8 Lights, spare conduits B and C; Conduits A and D not installed." viewBox="0 0 480 384" xmlns="http://www.w3.org/2000/svg"><title>Back of Dining Subpanel seen from the kitchen</title><g fill="#173d38" font-family="Arial, Helvetica, sans-serif" font-size="12">
+  <text class="ke-label" x="240" y="14" text-anchor="middle">Back · seen from kitchen</text>
+  <text class="ke-tiny" x="240" y="27" text-anchor="middle">(from the kitchen: north is left)</text>
+  <rect x="148" y="116" width="184" height="10" fill="#e8d9b5" stroke="#7a5a2a"/>
+  <rect x="174" y="126" width="132" height="178" fill="#f6efe0" stroke="#cbb88a" stroke-dasharray="3 2"/>
+  <rect x="162" y="126" width="12" height="178" fill="#efe4c8" stroke="#b59a63"/>
+  <rect x="306" y="126" width="12" height="178" fill="#efe4c8" stroke="#b59a63"/>
+  <rect x="178" y="148" width="124" height="150" rx="4" fill="#f3e3d8" stroke="#9f482b" stroke-width="2"/>
+  <text class="ke-tag" x="240" y="168" text-anchor="middle">Subpanel back</text>
+  <text class="ke-tiny" x="240" y="183" text-anchor="middle">Doorframe studs</text>
+  <text class="ke-tiny" x="240" y="196" text-anchor="middle">(not structural)</text>
+  <text class="ke-tiny" x="240" y="213" text-anchor="middle">Recessed blocking:</text>
+  <text class="ke-tiny" x="240" y="226" text-anchor="middle">1 1/4″+ behind</text>
+  <text class="ke-tiny" x="240" y="239" text-anchor="middle">stud faces (never</text>
+  <text class="ke-tiny" x="240" y="252" text-anchor="middle">on stud face);</text>
+  <text class="ke-tiny" x="240" y="265" text-anchor="middle">plate if closer</text>
+  <text class="ke-tiny" x="240" y="285" text-anchor="middle">No rear KO</text>
+  <text class="ke-tag" x="8" y="139" text-anchor="start">North (left)</text>
+  <text class="ke-tag" x="472" y="139" text-anchor="end">South (right)</text>
+  <path d="M472 176 L302 176" fill="none" stroke="#35524d" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M472 176 L302 176" fill="none" stroke="#f9fbfa" stroke-width="5.5" stroke-linejoin="round"/>
+  <rect x="300" y="170" width="6" height="12" fill="#35524d"/>
+  <text class="ke-tag" x="472" y="163" text-anchor="end" fill="#9f482b">80 A feeder · 1″ EMT</text>
+  <text class="ke-tiny" x="472" y="192" text-anchor="end">South KO, 1 3/8″ bore</text>
+  <path d="M178 232 L146 232" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="176" y="228" width="4" height="8" fill="#35524d"/><text class="ke-tag" x="140" y="236" text-anchor="end">3 · Fridge</text>
+  <path d="M178 264 L146 264" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="176" y="260" width="4" height="8" fill="#35524d"/><text class="ke-tag" x="140" y="268" text-anchor="end">1 · East counters</text>
+  <path d="M302 228 L334 228" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="300" y="224" width="4" height="8" fill="#35524d"/><text class="ke-tag" x="340" y="232" text-anchor="start">2A · Sink</text>
+  <path d="M302 252 L334 252" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="300" y="248" width="4" height="8" fill="#35524d"/><text class="ke-tag" x="340" y="256" text-anchor="start">4 · Dishwasher</text>
+  <path d="M302 276 L334 276" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="300" y="272" width="4" height="8" fill="#35524d"/><text class="ke-tag" x="340" y="280" text-anchor="start">5 · Disposal</text>
+  <path d="M184 148 L184 101" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M188 148 L188 101" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M192 148 L192 101" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <text class="ke-tiny" x="176" y="105" text-anchor="end">2B · 6 · 7</text>
+  <path d="M200 148 L200 82" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M203 148 L203 82" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M209 148 L209 82" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M212 148 L212 82" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M199 82 L194 82" fill="none" stroke="#15766a" stroke-width="1.2"/><text class="ke-tiny" x="190" y="86" text-anchor="end">9–12 · 4 cables, 2 holes</text>
+  <path d="M224 148 L224 62" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M224 62 L212 62" fill="none" stroke="#15766a" stroke-width="1.2"/><text class="ke-tiny" x="208" y="66" text-anchor="end">8 · Lights</text>
+  <path d="M244 148 L244 44" fill="none" stroke="#536b66" stroke-width="4.4" stroke-dasharray="5 3" stroke-linejoin="round"/><rect x="240" y="144" width="8" height="5" fill="#35524d"/>
+  <path d="M244 44 L256 44" fill="none" stroke="#536b66" stroke-width="1.2"/><text class="ke-tiny" x="260" y="48" text-anchor="start">B · 1 1/4″ EMT · future range</text>
+  <path d="M276 148 L276 78" fill="none" stroke="#536b66" stroke-width="4.4" stroke-dasharray="5 3" stroke-linejoin="round"/><rect x="272" y="144" width="8" height="5" fill="#35524d"/>
+  <path d="M276 78 L288 78" fill="none" stroke="#536b66" stroke-width="1.2"/><text class="ke-tiny" x="292" y="82" text-anchor="start">C · 1 1/4″ EMT · OPEN 2nd</text>
+  <path d="M260 298 L260 322" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="257" y="295" width="6" height="5" fill="#35524d"/>
+  <path d="M282 298 L282 322" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="279" y="295" width="6" height="5" fill="#35524d"/>
+  <text class="ke-tiny" x="292" y="320" text-anchor="start">Existing bottom cables stay</text>
+  <text class="ke-tiny" x="292" y="333" text-anchor="start">(own listed connectors)</text>
+  <text class="ke-tag" x="240" y="358" text-anchor="middle">Conduits A and D: not installed</text>
+  <text class="ke-tiny" x="240" y="372" text-anchor="middle">OPEN: 1 or 2 spare conduits (B alone, or B and C)</text>
+</g></svg>
+        <figcaption>Back from Kitchen (North left, South right).</figcaption>
+      </figure>
+    </div>
+    <div class="ke-pair">
+      <figure>
+        <svg role="img" aria-label="Subpanel from the dining room: 80 A feeder enters the South (left) side; spare conduits B (future range) and C (OPEN 2nd) and light cable 8 leave the top; circuits 9 to 12 leave the top north half as four cables, two per top-plate hole; Conduits A and D are not installed." viewBox="0 0 560 358" xmlns="http://www.w3.org/2000/svg"><title>Attic backer board and top-plate holes above Dining Subpanel</title><g fill="#173d38" font-family="Arial, Helvetica, sans-serif" font-size="12">
+  <rect x="12" y="23" width="536" height="110" fill="#efe4c8" stroke="#b59a63"/>
+  <rect x="12" y="151" width="536" height="12" fill="#e8d9b5" stroke="#7a5a2a"/>
+  <rect x="196" y="185" width="166" height="62" rx="3" fill="#dfe9e2" stroke="#1d4945" stroke-width="2"/>
+  <path d="M12 213 L196 213" fill="none" stroke="#35524d" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M12 213 L196 213" fill="none" stroke="#f9fbfa" stroke-width="7" stroke-linejoin="round"/>
+  <text class="ke-tiny" x="12" y="200" text-anchor="start" fill="#9f482b">80 A feeder · 1″ EMT</text>
+  <text class="ke-tiny" x="12" y="230" text-anchor="start">South KO, 1 3/8″ bore</text>
+  <path d="M216 185 L216 120" fill="none" stroke="#35524d" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M216 185 L216 120" fill="none" stroke="#f9fbfa" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M266 185 L266 64" fill="none" stroke="#35524d" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M266 185 L266 64" fill="none" stroke="#f9fbfa" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M336 185 L336 40" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M340 185 L340 40" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M348 185 L348 40" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M352 185 L352 40" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M304 185 L304 119" fill="none" stroke="#15766a" stroke-width="2.4"/>
+  <path d="M220 247 L220 270" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="217" y="244" width="6" height="5" fill="#35524d"/>
+  <path d="M242 247 L242 270" fill="none" stroke="#15766a" stroke-width="2.4"/><rect x="239" y="244" width="6" height="5" fill="#35524d"/>
+  <text class="ke-tiny" x="208" y="266" text-anchor="end">Existing bottom cables stay</text>
+  <text class="ke-tiny" x="208" y="280" text-anchor="end">(own listed connectors)</text>
+  <rect x="196" y="88" width="40" height="32" rx="3" fill="#fff7df" stroke="#35524d" stroke-width="1.6" stroke-dasharray="4 3"/><text class="ke-label" x="216" y="109" text-anchor="middle">C</text>
+  <rect x="246" y="32" width="40" height="32" rx="3" fill="#fff7df" stroke="#35524d" stroke-width="1.6" stroke-dasharray="4 3"/><text class="ke-label" x="266" y="53" text-anchor="middle">B</text>
+  <rect x="286" y="88" width="36" height="31" rx="3" fill="#fff7df" stroke="#35524d" stroke-width="1.6" stroke-dasharray="4 3"/><text class="ke-label" x="304" y="108.5" text-anchor="middle">Lt</text>
+  <path d="M246 48 L236 48" fill="none" stroke="#35524d" stroke-width="1.2"/><text class="ke-tiny" x="232" y="52" text-anchor="end">B · 1 1/4″ EMT · future range</text>
+  <path d="M196 104 L186 104" fill="none" stroke="#35524d" stroke-width="1.2"/><text class="ke-tiny" x="182" y="108" text-anchor="end">C · 1 1/4″ EMT · OPEN 2nd</text>
+  <path d="M356 48 L366 48" fill="none" stroke="#15766a" stroke-width="1.2"/><text class="ke-tiny" x="370" y="52" text-anchor="start">9–12 · 4 × 12/2</text><text class="ke-tiny" x="370" y="66" text-anchor="start">2 per hole, to</text><text class="ke-tiny" x="370" y="80" text-anchor="start">their attic boxes</text>
+  <path d="M322 104 L332 104" fill="none" stroke="#15766a" stroke-width="1.2"/><text class="ke-tiny" x="370" y="108" text-anchor="start">Lt: 4 room lights</text><text class="ke-tiny" x="370" y="122" text-anchor="start">spliced live now</text>
+  <text class="ke-tag" x="280" y="302" text-anchor="middle">Conduits A and D: not installed</text>
+  <text class="ke-tiny" x="280" y="317" text-anchor="middle">OPEN: 1 or 2 spare conduits (B alone, or B and C)</text>
+  <text class="ke-label" x="280" y="15" text-anchor="middle">Attic backer board · from dining room (1 1/2″+ below roof deck)</text>
+  <text class="ke-small" x="20" y="147" text-anchor="start">Top plate (fire caulk)</text>
+  <text class="ke-label" x="279" y="221" text-anchor="middle">Dining Subpanel</text>
+  <text class="ke-label" x="16" y="338" text-anchor="start">South · left</text>
+  <text class="ke-label" x="544" y="338" text-anchor="end">North · right</text>
+  <text class="ke-tiny" x="280" y="351" text-anchor="middle">(from the kitchen: north is left)</text>
+</g></svg>
+        <figcaption>Above-panel backer board &amp; top plate (from Dining).</figcaption>
+      </figure>
+      <div class="callout" style="margin: 0">
+        <strong>Main-lug Eaton BRP20L125G (14 5/16″ × 21 1/8″ × 3 13/16″, cover BRPX2A20L1F, 65″ AFF center):</strong>
+        <ul>
+          <li><strong>Working space:</strong> 30″ W × 36″ D × 78″ H clear (CEC 110.26(A)); top handle ~72 1/2″ AFF (under 79″ limit, CEC 240.24(A)).</li>
+          <li><strong>Protection:</strong> No local main breaker; protected by accessible 80 A feeder breaker downstairs.</li>
+          <li><strong>Framing &amp; trim:</strong> Bore 1 3/4″ top-plate holes for 1 1/4″ EMT w/ steel strap + fire caulk; cables on recessed blocking sit 1 1/4″+ behind stud faces (never on a stud face); keep OML43 moulding clear of cover (90°+ swing, uncaulked).</li>
+        </ul>
+      </div>
+    </div>
+    <table class="compact-table">
+      <thead>
+        <tr><th>Panel face &amp; offset</th><th>Assigned run</th><th>Connector, non-structural doorframe stud / plate bore &amp; destination</th><th>Qty</th></tr>
+      </thead>
+      <tbody><tr><td class='nowrap'><strong>Lower north side</strong></td><td class='nowrap'>Circuits 1 &amp; 3 (Kitchen East)</td><td>Right from Dining, left from Kitchen: two listed NM connectors &amp; separate stud holes (34″ &amp; 24″ AFF)</td><td class='nowrap'>2 NM</td></tr><tr><td class='nowrap'><strong>Lower south side</strong></td><td class='nowrap'>Circuits 2A, 4, 5 (30″ row)</td><td>Left from Dining, right from Kitchen: three listed NM connectors spaced 2″+ vertically; 1/16″ nail plates</td><td class='nowrap'>3 NM</td></tr><tr><td class='nowrap'><strong>South side (2 5/8″ down)</strong></td><td class='nowrap'>80 A main feeder (1″ EMT)</td><td>3× #4 + 1× #8 Cu through centered 1 3/8″ bore in 13″ N south stud, plastic insulating bushing (never north)</td><td class='nowrap'>1 EMT</td></tr><tr><td class='nowrap'><strong>Top, north edge (1″ from N)</strong></td><td class='nowrap'>Range bundle: 2B, 6, 7</td><td>3-cable listed snap-on connector into one fire-caulked 1″ top-plate hole (unbroken across attic)</td><td class='nowrap'>1 NM</td></tr><tr><td class='nowrap'><strong>Top, north half (1″–4″ N)</strong></td><td class='nowrap'>Circuits 9, 10, 11, 12</td><td>Four Yellow 12/2 home runs in two listed 2-cable NM clamps &amp; two fire-caulked top-plate holes (2/hole)</td><td class='nowrap'>2 NM</td></tr><tr><td class='nowrap'><strong>Top, north-inner (~2 1/2″ N)</strong></td><td class='nowrap'>Circuit 8 unit lights</td><td>White 14/2 in listed connector via 3/4″ hole straight to Kitchen Light Box (4-11/16″ metal, 42 cu in)</td><td class='nowrap'>1 NM</td></tr><tr><td class='nowrap'><strong>Top, center (7 1/8″)</strong></td><td class='nowrap'>Conduit B (1 1/4″ EMT)</td><td>Primary empty spare to JB-CONDUIT-B (6×6×4″ metal, 144 cu in, pull string) for future 240 V range</td><td class='nowrap'>1 EMT</td></tr><tr><td class='nowrap'><strong>Top, south-ctr (2 5/8″ S)</strong></td><td class='nowrap'>Conduit C (1 1/4″ EMT, OPEN)</td><td>Second empty spare to JB-CONDUIT-C (6×6×4″ metal, 144 cu in); seal KO if only 1 spare run (A &amp; D retired)</td><td class='nowrap'>0 or 1</td></tr><tr><td class='nowrap'><strong>Top S (1″) &amp; Bottom KOs</strong></td><td class='nowrap'>Closed top S · Bottom cables</td><td>Top south 1/2–3/4″ factory KOs stay closed; existing bottom cables stay in listed clamps</td><td class='nowrap'>As run</td></tr></tbody>
+    </table>
+    
+  <footer>
+    <span>Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span>Sheet E-02 · Page 2 of 12</span>
+  </footer>
+</section>
+<section class="sheet canvas-page" id="E-03">
+  <div class="kicker">
+    <span>1231 11th Ave · Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span><span class="sheet-badge">E-03</span> &nbsp; One-Pass Wiring</span>
+  </div>
+  <h1>E-03 · Complete 1 to 20 Dining Subpanel breaker directory</h1>
+  <p class="intro">Gap-free 1 to 20 single-pass schedule: 1 to 8 kitchen & unit lights, 9 to 12 rooms, bathroom & laundry landed directly in Yellow 12/2 now, and 13 to 20 eight open spares.</p>
+  
+    <table class="dir-table">
+      <colgroup>
+        <col style="width: 5.8%">
+        <col style="width: 10.6%">
+        <col style="width: 18.6%">
+        <col style="width: 12.6%">
+        <col style="width: 11.4%">
+        <col style="width: 8.6%">
+        <col style="width: 32.4%">
+      </colgroup>
+      <thead>
+        <tr><th>Sp.</th><th>Circuit</th><th>Eaton Type BR breaker</th><th>Wire</th><th>Panel exit</th><th>Pass</th><th>Devices served &amp; protection notes</th></tr>
+      </thead>
+      <tbody><tr><td class='nowrap'><strong>1</strong></td><td>Counter #1</td><td>20 A AFCI (BRN120AFCS)</td><td><span class="wire-pill pill-y">Yellow 12/2</span></td><td class='nowrap'>Lower N side</td><td><span class="st-pill st-s1">One pass</span></td><td>Kitchen east counter: E1 (10″ N) then E2 (45″ N) at 42″ AFF, horiz. GFCI on LINE</td></tr><tr><td class='nowrap'><strong>2</strong></td><td>Counter #2</td><td>20 A AFCI (BRN120AFCS)</td><td><span class="wire-pill pill-y">12/2 ×2 Yel.</span></td><td class='nowrap'>2A S / 2B top</td><td><span class="st-pill st-s1">One pass</span></td><td>Splits in panel (Wago 221-413): 2A south S1, S2 (42″) &amp; 2B west W1, W2 (horiz., stay near current spots; see Kitchen Electrical &amp; West Range Wall plans)</td></tr><tr><td class='nowrap'><strong>3</strong></td><td>Refrigerator</td><td>20 A Dual-Func. (BRN120A1CS)</td><td><span class="wire-pill pill-y">Yellow 12/2</span></td><td class='nowrap'>Lower N side</td><td><span class="st-pill st-s1">One pass</span></td><td>Haier QJS15HYRFS: flush 1-gang plastic box at 12″ AFF near north edge (78″ N)</td></tr><tr><td class='nowrap'><strong>4</strong></td><td>Dishwasher</td><td>20 A AFCI (BRN120AFCS)</td><td><span class="wire-pill pill-y">Yellow 12/2</span></td><td class='nowrap'>Lower S (30″)</td><td><span class="st-pill st-s1">One pass</span></td><td>24″ dishwasher (51″–75″ W, model OPEN): left under-sink 20 A GFCI at 79″ W, LINE only</td></tr><tr><td class='nowrap'><strong>5</strong></td><td>Disposal out.</td><td>15 A AFCI (BRN115AFCS)</td><td><span class="wire-pill pill-w">White 14/2</span></td><td class='nowrap'>Lower S (30″)</td><td><span class="st-pill st-s1">One pass</span></td><td>Unswitched right under-sink 15 A GFCI on LINE for tenant future disposal (none installed)</td></tr><tr><td class='nowrap'><strong>6</strong></td><td>Gas range</td><td>15 A AFCI (BRN115AFCS)</td><td><span class="wire-pill pill-w">White 14/2</span></td><td class='nowrap'>Top N bundle</td><td><span class="st-pill st-s1">One pass</span></td><td>Viking VGCC5304BSS: 4 ft cord plugs in right-base 15 A GFCI outlet (50″–64″ N; no box behind range)</td></tr><tr><td class='nowrap'><strong>7</strong></td><td>Range hood</td><td>15 A AFCI + handle lock</td><td><span class="wire-pill pill-w">White 14/2</span></td><td class='nowrap'>Top N bundle</td><td><span class="st-pill st-s1">One pass</span></td><td>Zephyr Savona ZSA-E30AS: hardwired in existing hood box at 83″–86″ AFF + BRLWCS lock</td></tr><tr><td class='nowrap'><strong>8</strong></td><td>Unit lights</td><td>15 A AFCI (BRN115AFCS)</td><td><span class="wire-pill pill-w">White 14/2</span></td><td class='nowrap'>Top N (2 1/2″)</td><td><span class="st-pill st-s1">One pass</span></td><td>Kitchen Light Box: SW-ENTRY (draft 5× 4″ cans + P1) + Dining, Living, Bed, Hall spliced live now</td></tr><tr><td class='nowrap'><strong>9</strong></td><td>Rooms A</td><td>20 A AFCI (BRN120AFCS)</td><td><span class="wire-pill pill-y">Yellow 12/2</span></td><td class='nowrap'>Top N (2 holes)</td><td><span class="st-pill st-s1">One pass</span></td><td>Living (LN-1, LS-W, LS-E) + Bedroom (B3, B1, B2) horiz., spliced in JB-COMMON to Space 9 now</td></tr><tr><td class='nowrap'><strong>10</strong></td><td>Rooms B</td><td>20 A AFCI (BRN120AFCS)</td><td><span class="wire-pill pill-y">Yellow 12/2</span></td><td class='nowrap'>Top N (2 holes)</td><td><span class="st-pill st-s1">One pass</span></td><td>Dining (O-1, O-2, O-3; no West panel-wall outlets) + Hall H1, spliced in JB-COMMON to Space 10 now</td></tr><tr><td class='nowrap'><strong>11</strong></td><td>Bathroom</td><td>20 A thermal-mag (BR120)</td><td><span class="wire-pill pill-y">Yellow 12/2</span></td><td class='nowrap'>Top N (2 holes)</td><td><span class="st-pill st-s1">One pass</span></td><td>Bathroom devices only (V1, T1 wall GFCIs, BSW, sconces, BLT, BFAN), JB-BATH to Space 11 now</td></tr><tr><td class='nowrap'><strong>12</strong></td><td>Laundry</td><td>20 A Dual-Func. (BRN120A1CS)</td><td><span class="wire-pill pill-y">Yellow 12/2</span></td><td class='nowrap'>Top N (2 holes)</td><td><span class="st-pill st-s1">One pass</span></td><td>LG WKG101HVA WashTower 20 A duplex at 18″ AFF back wall, JB-LAUNDRY (or unbroken) to Space 12</td></tr><tr><td class='nowrap'><strong>13, 15</strong></td><td>Spare pair L1</td><td>Open 2-pole pair (left)</td><td><span class="wire-pill pill-g">Conduit B / C</span></td><td class='nowrap'>Top EMT</td><td><span class="st-pill st-hv">Spare</span></td><td>Left-bank 240 V pair (future 240 V range via 1 1/4″ Conduit B after 80 A feeder load check)</td></tr><tr><td class='nowrap'><strong>14, 16</strong></td><td>Spare pair R1</td><td>Open 2-pole pair (right)</td><td><span class="wire-pill pill-g">Conduit B / C</span></td><td class='nowrap'>Top EMT</td><td><span class="st-pill st-hv">Spare</span></td><td>Right-bank 240 V pair grouped at bottom of bus (filler plates installed)</td></tr><tr><td class='nowrap'><strong>17, 19</strong></td><td>Spare pair L2</td><td>Open 2-pole pair (left)</td><td><span class="wire-pill pill-g">Conduit B / C</span></td><td class='nowrap'>Top EMT</td><td><span class="st-pill st-hv">Spare</span></td><td>Second left-bank 240 V pair grouped at bottom of bus (filler plates installed)</td></tr><tr><td class='nowrap'><strong>18, 20</strong></td><td>Spare pair R2</td><td>Open 2-pole pair (right)</td><td><span class="wire-pill pill-g">Conduit B / C</span></td><td class='nowrap'>Top EMT</td><td><span class="st-pill st-hv">Spare</span></td><td>Bottom spaces (8 open spares 13–20 for up to four 2-pole breakers; alarms &amp; low-voltage take 0 spaces)</td></tr></tbody>
+    </table>
+    <figure>
+      <svg role="img" aria-label="Circuit 2 in-panel pigtail split and Eaton BRN coiled neutral pigtail termination" viewBox="0 0 780 102" xmlns="http://www.w3.org/2000/svg"><title>Circuit 2 in-panel pigtail split and Eaton BRN coiled neutral pigtail termination</title><defs>
+      <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f6a62"/>
+      </marker>
+      <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#1b5c87"/>
+      </marker>
+      <marker id="arrPurp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#6b3fa0"/>
+      </marker>
+      <marker id="arrAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#945d14"/>
+      </marker>
+      <pattern id="noBoxHatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <rect width="7" height="7" fill="#fdece8"/>
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#a63620" stroke-width="1.4" opacity="0.55"/>
+      </pattern>
+      
+    </defs><rect x="0" y="0" width="780" height="102" fill="#f4f7f5" rx="4"/><rect x="8" y="8" width="380" height="86" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="18.0" y="25.0" text-anchor="start" font-size="11.3" font-weight="700" fill="#162a28">Circuit 2 split inside panel (no south/west kitchen attic box)</text><rect x="18" y="37" width="58" height="26" rx="3" fill="#e6f3f0" stroke="#0f6a62" stroke-width="1.8"/><text x="47.0" y="54.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0a4c46">Brk 2</text><rect x="90" y="37" width="80" height="26" rx="3" fill="#fdf5e2" stroke="#945d14" stroke-width="1.8"/><text x="130.0" y="54.0" text-anchor="middle" font-size="10.4" font-weight="700" fill="#945d14">Wago 221-413</text><line x1="76" y1="50" x2="90" y2="50" stroke="#a63620" stroke-width="2.6"/><polyline points="170,44 190,44" fill="none" stroke="#0f6a62" stroke-width="2.2" marker-end="url(#arrTeal)"/><polyline points="170,57 190,57" fill="none" stroke="#0f6a62" stroke-width="2.2" marker-end="url(#arrTeal)"/><text x="195.0" y="47.0" text-anchor="start" font-size="9.9" font-weight="700" fill="#0a4c46">2B top bundle (w/ 6, 7) to W1, W2</text><text x="195.0" y="62.0" text-anchor="start" font-size="9.9" font-weight="700" fill="#0a4c46">2A lower south KO (30″) to S1, S2</text><text x="18.0" y="84.0" text-anchor="start" font-size="10" font-weight="400" fill="#4a5f5d">One #12 pigtail on lug; neutrals join in 2nd Wago 221-413 to Load-N.</text><rect x="398" y="8" width="374" height="86" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="410.0" y="25.0" text-anchor="start" font-size="11.6" font-weight="700" fill="#162a28">Neutral isolation &amp; Eaton BRN pigtail wiring</text><text x="410.0" y="42.0" text-anchor="start" font-size="10.4" font-weight="700" fill="#162a28">• Remove green bonding screw (isolate neutral bar from box).</text><text x="410.0" y="57.0" text-anchor="start" font-size="10.4" font-weight="700" fill="#162a28">• BRN breakers have a coiled white pigtail: land pigtail on isolated</text><text x="418.0" y="71.0" text-anchor="start" font-size="10.4" font-weight="700" fill="#0a4c46">neutral bar (1 white wire/hole), branch white on breaker Load-N.</text><text x="410.0" y="86.0" text-anchor="start" font-size="10.2" font-weight="400" fill="#4a5f5d">• Bond separate ground bar to steel tub; torque lugs to door chart.</text></svg>
+    </figure>
+    
+  <footer>
+    <span>Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span>Sheet E-03 · Page 3 of 12</span>
+  </footer>
+</section>
+<section class="sheet canvas-page" id="E-04">
+  <div class="kicker">
+    <span>1231 11th Ave · Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span><span class="sheet-badge">E-04</span> &nbsp; One-Pass Wiring</span>
+  </div>
+  <h1>E-04 · Kitchen East fridge wall (Circuits 1 &amp; 3, 42″ counter height)</h1>
+  <p class="intro">Circuits 1 and 3 leave the lower north side of the Dining Subpanel in separate listed connectors, keeping 13″–27 1/2″ N × 53″–77″ AFF screw-free.</p>
+  
+    <figure>
+      <svg role="img" aria-label="Kitchen East fridge wall full measured elevation facing east at equal horizontal and vertical scale" viewBox="0 0 780 404" xmlns="http://www.w3.org/2000/svg"><title>Kitchen East fridge wall full measured elevation facing east at equal horizontal and vertical scale</title><defs>
+      <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f6a62"/>
+      </marker>
+      <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#1b5c87"/>
+      </marker>
+      <marker id="arrPurp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#6b3fa0"/>
+      </marker>
+      <marker id="arrAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#945d14"/>
+      </marker>
+      <pattern id="noBoxHatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <rect width="7" height="7" fill="#fdece8"/>
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#a63620" stroke-width="1.4" opacity="0.55"/>
+      </pattern>
+      
+    </defs><rect x="0" y="0" width="780" height="404" fill="#f4f7f5" rx="4"/><text x="66.0" y="13.0" text-anchor="start" font-size="11.6" font-weight="700" fill="#4a5f5d">North end (126 1/4″)</text><text x="391.7" y="13.0" text-anchor="end" font-size="11.6" font-weight="700" fill="#162a28">SE corner (Tape 0″)</text><text x="56.0" y="11.0" text-anchor="end" font-size="10.5" font-weight="700" fill="#4a5f5d">AFF</text><rect x="66.0" y="20.5" width="325.7" height="313.5" fill="#fffefa" stroke="#162a28" stroke-width="2.2"/><rect x="66.0" y="117.3" width="93.5" height="216.7" fill="#e6eff1" stroke="#5b7c85" stroke-dasharray="5 3"/><text x="113.1" y="215.3" text-anchor="middle" font-size="11.8" font-weight="700" fill="#3b5b63">Hallway</text><text x="113.1" y="233.4" text-anchor="middle" font-size="11.8" font-weight="700" fill="#3b5b63">opening</text><rect x="169.8" y="153.4" width="77.4" height="180.6" fill="#dce6e3" stroke="#465b58" stroke-width="1.5"/><text x="208.5" y="205.0" text-anchor="middle" font-size="11.8" font-weight="700" fill="#465b58">Haier Fridge</text><text x="208.5" y="223.1" text-anchor="middle" font-size="10.8" font-weight="700" fill="#465b58">27 9/16″ W</text><rect x="247.2" y="241.1" width="144.5" height="92.9" fill="#eaf1ed" stroke="#75928b" stroke-width="1.4"/><line x1="298.8" y1="241.1" x2="298.8" y2="334.0" stroke="#75928b" stroke-dasharray="3 2"/><line x1="247.2" y1="241.1" x2="391.7" y2="241.1" stroke="#162a28" stroke-width="2"/><rect x="252.4" y="86.3" width="139.3" height="108.4" fill="none" stroke="#75928b" stroke-width="1.3" stroke-dasharray="5 3"/><text x="280.8" y="107.0" text-anchor="middle" font-size="11.2" font-weight="700" fill="#4a5f5d">Uppers</text><rect x="175.0" y="246.3" width="216.7" height="25.8" fill="#f4e8c9" opacity="0.72"/><rect x="320.8" y="135.3" width="37.4" height="61.9" fill="url(#noBoxHatch)" stroke="#a63620" stroke-width="1.8"/><rect x="320.8" y="20.5" width="37.4" height="114.8" fill="#fdf5e2" stroke="#945d14" stroke-width="1.5" stroke-dasharray="4 2"/><rect x="320.8" y="20.5" width="37.4" height="10.3" fill="#eadbc0" stroke="#967a4b" stroke-width="1.4"/><rect x="360.8" y="217.9" width="20.6" height="15.5" fill="#cceadf" stroke="#0f6a62" stroke-width="1.1"/><rect x="257.6" y="217.9" width="56.8" height="15.5" fill="#cceadf" stroke="#0f6a62" stroke-width="1.1"/><rect x="187.9" y="295.3" width="28.4" height="15.5" fill="#cceadf" stroke="#0f6a62" stroke-width="1.1"/><polyline points="358.2,184.4 362.1,184.4 362.1,256.6 391.7,256.6" fill="none" stroke="#90a4a0" stroke-width="1.7" stroke-dasharray="4 3"/><polyline points="320.8,184.4 315.6,184.4 315.6,246.3 365.9,246.3 365.9,225.6" fill="none" stroke="#0f6a62" stroke-width="2.3"/><polyline points="365.9,225.6 275.6,225.6" fill="none" stroke="#0f6a62" stroke-width="2.1" stroke-dasharray="5 2"/><polyline points="320.8,174.0 310.5,174.0 310.5,272.1 190.5,272.1 190.5,303.0" fill="none" stroke="#1b5c87" stroke-width="2.3"/><rect x="360.4" y="222.1" width="11" height="7" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="270.1" y="222.1" width="11" height="7" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="187.0" y="297.5" width="7" height="11" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><rect x="330.3" y="199.6" width="48.1" height="12.3" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="354.3" y="208.9" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0a4c46">E1 (#1)</text><rect x="253.4" y="199.2" width="49.7" height="12.8" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="278.2" y="208.9" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0a4c46">E2 (#1)</text><rect x="197.0" y="296.2" width="55.2" height="12.5" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="199.5" y="305.6" text-anchor="start" font-size="11" font-weight="700" fill="#1b5c87">Ref (#3)</text><line x1="59.0" y1="334.0" x2="66.0" y2="334.0" stroke="#162a28" stroke-width="1.3"/><text x="56.0" y="338.0" text-anchor="end" font-size="10.8" font-weight="700" fill="#162a28">0″</text><line x1="59.0" y1="303.0" x2="66.0" y2="303.0" stroke="#162a28" stroke-width="1.3"/><text x="56.0" y="307.0" text-anchor="end" font-size="10.8" font-weight="700" fill="#162a28">12″</text><line x1="59.0" y1="272.1" x2="66.0" y2="272.1" stroke="#162a28" stroke-width="1.3"/><text x="56.0" y="276.1" text-anchor="end" font-size="10.8" font-weight="700" fill="#162a28">24″</text><line x1="59.0" y1="246.3" x2="66.0" y2="246.3" stroke="#162a28" stroke-width="1.3"/><text x="56.0" y="250.3" text-anchor="end" font-size="10.8" font-weight="700" fill="#162a28">34″</text><line x1="59.0" y1="225.6" x2="66.0" y2="225.6" stroke="#162a28" stroke-width="1.3"/><text x="56.0" y="229.6" text-anchor="end" font-size="10.8" font-weight="700" fill="#162a28">42″</text><line x1="59.0" y1="197.3" x2="66.0" y2="197.3" stroke="#162a28" stroke-width="1.3"/><text x="56.0" y="201.3" text-anchor="end" font-size="10.8" font-weight="700" fill="#162a28">53″</text><line x1="59.0" y1="135.3" x2="66.0" y2="135.3" stroke="#162a28" stroke-width="1.3"/><text x="56.0" y="139.3" text-anchor="end" font-size="10.8" font-weight="700" fill="#162a28">77″</text><line x1="59.0" y1="20.5" x2="66.0" y2="20.5" stroke="#162a28" stroke-width="1.3"/><text x="56.0" y="24.5" text-anchor="end" font-size="10.8" font-weight="700" fill="#162a28">121 1/2″</text><line x1="66.0" y1="352.0" x2="391.7" y2="352.0" stroke="#162a28" stroke-width="1.5"/><line x1="391.7" y1="348.0" x2="391.7" y2="356.0" stroke="#162a28" stroke-width="1.3"/><text x="391.7" y="367.0" text-anchor="middle" font-size="10.3" font-weight="700" fill="#162a28">0″</text><line x1="365.9" y1="348.0" x2="365.9" y2="365.0" stroke="#162a28" stroke-width="1.3"/><text x="365.9" y="378.0" text-anchor="middle" font-size="10.3" font-weight="700" fill="#162a28">10″</text><line x1="358.2" y1="348.0" x2="358.2" y2="356.0" stroke="#162a28" stroke-width="1.3"/><text x="358.2" y="367.0" text-anchor="middle" font-size="10.3" font-weight="700" fill="#162a28">13″</text><line x1="320.8" y1="348.0" x2="320.8" y2="356.0" stroke="#162a28" stroke-width="1.3"/><text x="320.8" y="367.0" text-anchor="middle" font-size="10.3" font-weight="700" fill="#162a28">27 1/2″</text><line x1="275.6" y1="348.0" x2="275.6" y2="356.0" stroke="#162a28" stroke-width="1.3"/><text x="275.6" y="367.0" text-anchor="middle" font-size="10.3" font-weight="700" fill="#162a28">45″</text><line x1="247.2" y1="348.0" x2="247.2" y2="356.0" stroke="#162a28" stroke-width="1.3"/><text x="247.2" y="367.0" text-anchor="middle" font-size="10.3" font-weight="700" fill="#162a28">56″</text><line x1="190.5" y1="348.0" x2="190.5" y2="356.0" stroke="#162a28" stroke-width="1.3"/><text x="190.5" y="367.0" text-anchor="middle" font-size="10.3" font-weight="700" fill="#162a28">78″</text><line x1="159.5" y1="348.0" x2="159.5" y2="356.0" stroke="#162a28" stroke-width="1.3"/><text x="159.5" y="367.0" text-anchor="middle" font-size="10.3" font-weight="700" fill="#162a28">90″</text><line x1="66.0" y1="348.0" x2="66.0" y2="356.0" stroke="#162a28" stroke-width="1.3"/><text x="66.0" y="367.0" text-anchor="middle" font-size="10.3" font-weight="700" fill="#162a28">126 1/4″</text><text x="228.9" y="392.0" text-anchor="middle" font-size="11" font-weight="700" fill="#4a5f5d">Inches North from SE corner (Tape 0″) · add +3/4″ off bare subfloor</text><rect x="414" y="18" width="356" height="368" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="428.0" y="39.0" text-anchor="start" font-size="13.2" font-weight="700" fill="#162a28">How to read &amp; mark the East wall</text><rect x="428" y="48" width="17" height="13" fill="#cceadf" stroke="#0f6a62" stroke-width="1.4"/><text x="453.0" y="59.0" text-anchor="start" font-size="11.6" font-weight="700" fill="#162a28">Green box: allowed field adjustment window</text><rect x="428" y="75" width="17" height="13" fill="#f4e8c9" stroke="#967a4b" stroke-width="1.4"/><text x="453.0" y="86.0" text-anchor="start" font-size="11.6" font-weight="700" fill="#162a28">Tan band: 24″–34″ AFF (24 3/4″–34 3/4″ subfloor)</text><rect x="428" y="102" width="17" height="13" fill="url(#noBoxHatch)" stroke="#a63620" stroke-width="1.4"/><text x="453.0" y="113.0" text-anchor="start" font-size="11.6" font-weight="700" fill="#162a28">Red hatch: 13″–27 1/2″ N × 53″–77″ AFF</text><text x="453.0" y="128.0" text-anchor="start" font-size="11.5" font-weight="700" fill="#a63620">(53 3/4″–77 3/4″ subfloor) — no screws or boxes</text><rect x="428" y="142" width="17" height="13" fill="#fdf5e2" stroke="#945d14" stroke-dasharray="3 2"/><text x="453.0" y="153.0" text-anchor="start" font-size="11.4" font-weight="700" fill="#162a28">Amber zone (77″–121 1/2″ AFF): 1/16″ steel plates</text><text x="453.0" y="168.0" text-anchor="start" font-size="11.4" font-weight="700" fill="#967a4b">+ flat 2×4 ceiling crown blocking (13″–27 1/2″ N)</text><line x1="428" y1="184" x2="756" y2="184" stroke="#b5c8c4"/><text x="428.0" y="202.0" text-anchor="start" font-size="11.2" font-weight="700" fill="#0a4c46">Circuit 1 (Yellow 12/2, 20 A AFCI, lower N side KO):</text><text x="428.0" y="217.8" text-anchor="start" font-size="11.2" font-weight="400" fill="#162a28">• Drops outside panel bay to 34″ AFF (34 3/4″ subfloor).</text><text x="428.0" y="233.6" text-anchor="start" font-size="11.2" font-weight="400" fill="#162a28">• E1 start 10″ N (4″–12″ N clear of 13″ panel bay), 42″ AFF</text><text x="428.0" y="249.4" text-anchor="start" font-size="11.2" font-weight="400" fill="#162a28">  (6″ above 36″ counter, 2″ above 40″ stone upstand).</text><text x="428.0" y="265.2" text-anchor="start" font-size="11.2" font-weight="400" fill="#162a28">• E2 start 45″ N (30″–52″ N, within 24″ of 56″ fridge edge).</text><text x="428.0" y="281.0" text-anchor="start" font-size="11.2" font-weight="700" fill="#162a28">• Both horizontal 20 A GFCI outlets wired on LINE only.</text><text x="428.0" y="296.8" text-anchor="start" font-size="11.2" font-weight="700" fill="#1b5c87">Circuit 3 (Yellow 12/2, 20 A Dual-Func., lower N KO):</text><text x="428.0" y="312.6" text-anchor="start" font-size="11.2" font-weight="400" fill="#162a28">• Level bore at 24″ AFF (24 3/4″ subfloor), drops to 12″ AFF</text><text x="428.0" y="328.4" text-anchor="start" font-size="11.2" font-weight="400" fill="#162a28">  at 78″ N (68″–79″ N near north/left fridge edge).</text><text x="428.0" y="344.2" text-anchor="start" font-size="11.2" font-weight="400" fill="#162a28">• Regular flush 1-gang plastic box (Haier 2″ rear air gap).</text></svg>
+      <figcaption>Kitchen East wall from inside the kitchen, facing east (equal X and Y scale). East and South counter receptacles sit at 42″ AFF (6″ above the 36″ counter, 2″ above the 40″ stone upstand; CEC 210.52(C) max 20″ above counter). Add flat 2×4 ceiling crown blocking across 13″–27 1/2″ N before ceiling drywall.</figcaption>
+    </figure>
+    <table>
+      <thead>
+        <tr><th>Box</th><th>Circuit</th><th>Start station &amp; field range</th><th>Center height (+t)</th><th>Box type</th><th>Device &amp; wiring notes</th></tr>
+      </thead>
+      <tbody><tr><td><strong>E1</strong></td><td class='nowrap'>1 · Counter #1</td><td>10″ N of SE (4″–12″ N clear of panel)</td><td class='nowrap'>42″ AFF (42 3/4″ subfloor)</td><td>Horiz. 1-gang plastic (22 cu in)</td><td>20 A GFCI (GFTR2) on LINE; clears 13″ panel bay, covers SE corner + 14″ South</td></tr><tr><td><strong>E2</strong></td><td class='nowrap'>1 · Counter #1</td><td>45″ N of SE (30″–52″ N range)</td><td class='nowrap'>42″ AFF (42 3/4″ subfloor)</td><td>Horiz. 1-gang plastic (22 cu in)</td><td>20 A GFCI on LINE; level 42″ leg from E1, within 24″ of 56″ N fridge edge</td></tr><tr><td><strong>REF</strong></td><td class='nowrap'>3 · Refrigerator</td><td>78″ N of SE (68″–79″ N range)</td><td class='nowrap'>12″ AFF (12 3/4″ subfloor)</td><td>Flush 1-gang plastic (not recessed)</td><td>Plain 20 A tamper-resistant outlet; Dual-Function breaker BRN120A1CS</td></tr></tbody>
+    </table>
+    
+  <footer>
+    <span>Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span>Sheet E-04 · Page 4 of 12</span>
+  </footer>
+</section>
+<section class="sheet canvas-page" id="E-05">
+  <div class="kicker">
+    <span>1231 11th Ave · Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span><span class="sheet-badge">E-05</span> &nbsp; One-Pass Wiring</span>
+  </div>
+  <h1>E-05 · Kitchen South sink wall &amp; SE corner 30″ row (2A, 4 &amp; 5)</h1>
+  <p class="intro">Updated for 42″ AFF counter outlets, the 33″ sink base layout (sink center 91 1/2″ W, 2-gang at 78 1/2″–80″ W), and active unswitched Circuit 5 future-disposal GFCI.</p>
+  
+    <figure>
+      <svg role="img" aria-label="Kitchen South sink wall full measured elevation facing south at equal horizontal and vertical scale" viewBox="0 0 780 396" xmlns="http://www.w3.org/2000/svg"><title>Kitchen South sink wall full measured elevation facing south at equal horizontal and vertical scale</title><defs>
+      <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f6a62"/>
+      </marker>
+      <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#1b5c87"/>
+      </marker>
+      <marker id="arrPurp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#6b3fa0"/>
+      </marker>
+      <marker id="arrAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#945d14"/>
+      </marker>
+      <pattern id="noBoxHatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <rect width="7" height="7" fill="#fdece8"/>
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#a63620" stroke-width="1.4" opacity="0.55"/>
+      </pattern>
+      
+    </defs><rect x="0" y="0" width="780" height="396" fill="#f4f7f5" rx="4"/><text x="54.0" y="11.0" text-anchor="end" font-size="10.5" font-weight="700" fill="#4a5f5d">AFF</text><text x="64.0" y="13.0" text-anchor="start" font-size="11.6" font-weight="700" fill="#162a28">SE corner (Tape 0″)</text><text x="443.3" y="13.0" text-anchor="end" font-size="11.6" font-weight="700" fill="#4a5f5d">SW corner (147″)</text><rect x="64.0" y="22.5" width="379.3" height="313.5" fill="#fffefa" stroke="#162a28" stroke-width="2.2"/><rect x="131.1" y="119.3" width="85.1" height="123.8" fill="#fbf4e2" stroke="#967a4b" stroke-dasharray="4 2"/><text x="173.7" y="137.3" text-anchor="middle" font-size="10.3" font-weight="700" fill="#967a4b">2×4 cover-wall</text><text x="173.7" y="155.4" text-anchor="middle" font-size="10.3" font-weight="700" fill="#967a4b">blocking</text><rect x="252.3" y="114.1" width="87.7" height="103.2" fill="#dfeef2" stroke="#567881" stroke-width="1.5"/><text x="296.2" y="165.7" text-anchor="middle" font-size="9.5" font-weight="700" fill="#355861">Window (46″ sill)</text><rect x="363.3" y="119.3" width="72.2" height="216.7" fill="#e6eff1" stroke="#5b7c85" stroke-dasharray="5 3"/><text x="399.4" y="212.2" text-anchor="middle" font-size="11.3" font-weight="700" fill="#3b5b63">Rear door</text><text x="399.4" y="232.8" text-anchor="middle" font-size="10.8" font-weight="700" fill="#3b5b63">+ casing</text><rect x="64.0" y="243.1" width="286.4" height="92.9" fill="#eaf1ed" stroke="#75928b" stroke-width="1.4"/><line x1="156.9" y1="243.1" x2="156.9" y2="336.0" stroke="#75928b" stroke-dasharray="3 2"/><line x1="195.6" y1="243.1" x2="195.6" y2="336.0" stroke="#75928b" stroke-dasharray="3 2"/><line x1="257.5" y1="243.1" x2="257.5" y2="336.0" stroke="#75928b" stroke-dasharray="3 2"/><line x1="342.6" y1="243.1" x2="342.6" y2="336.0" stroke="#75928b" stroke-dasharray="3 2"/><line x1="64.0" y1="243.1" x2="350.4" y2="243.1" stroke="#162a28" stroke-width="2"/><text x="176.2" y="321.8" text-anchor="middle" font-size="10.2" font-weight="700" fill="#4a5f5d">15″</text><text x="226.5" y="289.6" text-anchor="middle" font-size="11" font-weight="700" fill="#4a5f5d">DW bay</text><text x="300.1" y="321.8" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0a4c46">Sink ctr 91 1/2″</text><rect x="64.0" y="88.3" width="41.3" height="108.4" fill="none" stroke="#75928b" stroke-dasharray="4 2"/><rect x="107.9" y="22.5" width="15.5" height="313.5" fill="#fdece8" opacity="0.55"/><line x1="115.6" y1="22.5" x2="115.6" y2="336.0" stroke="#a63620" stroke-width="1.8" stroke-dasharray="4 3"/><text x="125.9" y="57.4" text-anchor="start" font-size="10.6" font-weight="700" fill="#a63620">Pipe ~20″ (VERIFY IN FIELD)</text><rect x="133.7" y="219.9" width="28.4" height="15.5" fill="#cceadf" stroke="#0f6a62"/><rect x="187.8" y="219.9" width="25.8" height="15.5" fill="#cceadf" stroke="#0f6a62"/><rect x="266.5" y="284.4" width="10.3" height="15.5" fill="#cceadf" stroke="#0f6a62"/><line x1="64.0" y1="258.6" x2="267.8" y2="258.6" stroke="#0f6a62" stroke-width="3"/><line x1="141.4" y1="258.6" x2="141.4" y2="227.6" stroke="#0f6a62" stroke-width="2.4"/><line x1="205.9" y1="258.6" x2="205.9" y2="227.6" stroke="#0f6a62" stroke-width="2.4"/><line x1="267.8" y1="258.6" x2="267.8" y2="297.3" stroke="#1b5c87" stroke-width="2.4"/><rect x="135.9" y="224.1" width="11" height="7" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="200.4" y="224.1" width="11" height="7" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="259.8" y="293.3" width="16" height="8" rx="1.5" fill="#1b5c87" stroke="#fff" stroke-width="1.2"/><rect x="117.2" y="198.7" width="56.1" height="12.8" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="145.3" y="208.3" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0a4c46">S1 (#2A)</text><rect x="179.2" y="198.7" width="56.1" height="12.8" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="207.2" y="208.3" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0a4c46">S2 (#2A)</text><text x="278.1" y="267.6" text-anchor="start" font-size="10.3" font-weight="700" fill="#1b5c87">2-gang 79″</text><text x="278.1" y="285.7" text-anchor="start" font-size="10.1" font-weight="700" fill="#1b5c87">(#4, #5)</text><line x1="57.0" y1="336.0" x2="64.0" y2="336.0" stroke="#162a28" stroke-width="1.3"/><text x="54.0" y="340.0" text-anchor="end" font-size="10.5" font-weight="700" fill="#162a28">0″</text><line x1="57.0" y1="297.3" x2="64.0" y2="297.3" stroke="#162a28" stroke-width="1.3"/><text x="54.0" y="301.3" text-anchor="end" font-size="10.5" font-weight="700" fill="#162a28">15″</text><line x1="57.0" y1="258.6" x2="64.0" y2="258.6" stroke="#162a28" stroke-width="1.3"/><text x="54.0" y="262.6" text-anchor="end" font-size="10.5" font-weight="700" fill="#162a28">30″</text><line x1="57.0" y1="243.1" x2="64.0" y2="243.1" stroke="#162a28" stroke-width="1.3"/><text x="54.0" y="247.1" text-anchor="end" font-size="10.5" font-weight="700" fill="#162a28">36″</text><line x1="57.0" y1="227.6" x2="64.0" y2="227.6" stroke="#162a28" stroke-width="1.3"/><text x="54.0" y="234.6" text-anchor="end" font-size="10.5" font-weight="700" fill="#162a28">42″</text><line x1="57.0" y1="217.3" x2="64.0" y2="217.3" stroke="#162a28" stroke-width="1.3"/><text x="54.0" y="215.3" text-anchor="end" font-size="10.5" font-weight="700" fill="#162a28">46″</text><line x1="57.0" y1="114.1" x2="64.0" y2="114.1" stroke="#162a28" stroke-width="1.3"/><text x="54.0" y="118.1" text-anchor="end" font-size="10.5" font-weight="700" fill="#162a28">86″</text><line x1="57.0" y1="22.5" x2="64.0" y2="22.5" stroke="#162a28" stroke-width="1.3"/><text x="54.0" y="26.5" text-anchor="end" font-size="10.5" font-weight="700" fill="#162a28">121 1/2″</text><line x1="64.0" y1="354.0" x2="443.3" y2="354.0" stroke="#162a28" stroke-width="1.5"/><line x1="64.0" y1="350.0" x2="64.0" y2="358.0" stroke="#162a28" stroke-width="1.3"/><text x="64.0" y="370.0" text-anchor="middle" font-size="10.1" font-weight="700" fill="#162a28">0″</text><line x1="115.6" y1="350.0" x2="115.6" y2="358.0" stroke="#162a28" stroke-width="1.3"/><text x="115.6" y="370.0" text-anchor="middle" font-size="10.1" font-weight="700" fill="#162a28">20″</text><line x1="156.9" y1="350.0" x2="156.9" y2="358.0" stroke="#162a28" stroke-width="1.3"/><text x="156.9" y="370.0" text-anchor="middle" font-size="10.1" font-weight="700" fill="#162a28">36″</text><line x1="195.6" y1="350.0" x2="195.6" y2="358.0" stroke="#162a28" stroke-width="1.3"/><text x="195.6" y="370.0" text-anchor="middle" font-size="10.1" font-weight="700" fill="#162a28">51″</text><line x1="257.5" y1="350.0" x2="257.5" y2="358.0" stroke="#162a28" stroke-width="1.3"/><text x="257.5" y="370.0" text-anchor="middle" font-size="10.1" font-weight="700" fill="#162a28">75″</text><line x1="300.1" y1="350.0" x2="300.1" y2="358.0" stroke="#162a28" stroke-width="1.3"/><text x="300.1" y="370.0" text-anchor="middle" font-size="10.1" font-weight="700" fill="#162a28">91 1/2″</text><line x1="342.6" y1="350.0" x2="342.6" y2="358.0" stroke="#162a28" stroke-width="1.3"/><text x="342.6" y="370.0" text-anchor="middle" font-size="10.1" font-weight="700" fill="#162a28">108″</text><line x1="443.3" y1="350.0" x2="443.3" y2="358.0" stroke="#162a28" stroke-width="1.3"/><text x="443.3" y="370.0" text-anchor="middle" font-size="10.1" font-weight="700" fill="#162a28">147″</text><text x="253.6" y="388.0" text-anchor="middle" font-size="10.8" font-weight="700" fill="#4a5f5d">Inches West from SE corner (Tape 0″) · 33″ sink base 75″–108″ W</text><rect x="462" y="18" width="308" height="360" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="476.0" y="40.0" text-anchor="start" font-size="13" font-weight="700" fill="#162a28">SE corner 30″ row &amp; sink constraints</text><text x="476.0" y="62.0" text-anchor="start" font-size="11.1" font-weight="700" fill="#0a4c46">Three cables exit lower south KO (30″ row):</text><text x="476.0" y="78.0" text-anchor="start" font-size="11.1" font-weight="700" fill="#162a28">• Circuit 2 Cable A (Yellow 12/2, LINE GFCIs)</text><text x="476.0" y="94.0" text-anchor="start" font-size="11.1" font-weight="700" fill="#162a28">• Circuit 4 Dishwasher (Yellow 12/2, left GFCI)</text><text x="476.0" y="110.0" text-anchor="start" font-size="11.1" font-weight="700" fill="#162a28">• Circuit 5 Future disposal (White 14/2, right GFCI)</text><text x="476.0" y="126.0" text-anchor="start" font-size="11.1" font-weight="400" fill="#4a5f5d">  (No disposal or air switch installed; outlet active.)</text><text x="476.0" y="142.0" text-anchor="start" font-size="11.1" font-weight="700" fill="#a63620">Cover-wall cavity (26″–59″) &amp; SE corner rules:</text><text x="476.0" y="158.0" text-anchor="start" font-size="11.1" font-weight="400" fill="#162a28">1. Identify ~20″ pipe first; treat unknown as gas.</text><text x="476.0" y="174.0" text-anchor="start" font-size="11.1" font-weight="400" fill="#162a28">2. Staple 2A, 4, 5 to back of new 2×4 studs off flues;</text><text x="476.0" y="190.0" text-anchor="start" font-size="11.1" font-weight="400" fill="#162a28">   bore solid studs level at 30″ w/ 1/16″ nail plates.</text><text x="476.0" y="206.0" text-anchor="start" font-size="11.1" font-weight="400" fill="#162a28">3. Fire-caulk top/bottom fireblocks; never cut bracing.</text><text x="476.0" y="222.0" text-anchor="start" font-size="11.1" font-weight="700" fill="#0a4c46">Why S1, S2 &amp; 79″ W under-sink 2-gang sit here:</text><text x="476.0" y="238.0" text-anchor="start" font-size="11.1" font-weight="400" fill="#162a28">• S1 ~30″ W (27″–38″) &amp; S2 ~55″ W (48″–58″) at</text><text x="476.0" y="254.0" text-anchor="start" font-size="11.1" font-weight="400" fill="#162a28">  42″ AFF (42 3/4″ subfloor) cover 0″–75″ counter.</text><text x="476.0" y="270.0" text-anchor="start" font-size="11.1" font-weight="400" fill="#162a28">• Cabinet run: 0″–36″ corner, 36″–51″ 15″ base,</text><text x="476.0" y="286.0" text-anchor="start" font-size="11.1" font-weight="400" fill="#162a28">  51″–75″ DW (no boxes), 75″–108″ 33″ sink base.</text><text x="476.0" y="302.0" text-anchor="start" font-size="11.1" font-weight="700" fill="#162a28">• Set 2-gang at 78 1/2″–80″ W (aim 79″) × 15″ AFF;</text><text x="476.0" y="318.0" text-anchor="start" font-size="11.1" font-weight="700" fill="#a63620">  check any box near 76″ W so plate clears 75″ side.</text></svg>
+      <figcaption>Kitchen South sink wall facing south (equal X and Y scale). Lower south-side panel exits 2A, 4, and 5 share the 30″ AFF route around the SE corner. Set the under-sink 2-gang from the 33″ sink base (75″–108″ W, sink center 91 1/2″ W) at 78 1/2″–80″ W so its cover plate clears the 75″ cabinet side; join bare grounds only.</figcaption>
+    </figure>
+    <table>
+      <thead>
+        <tr><th>Box</th><th>Circuit</th><th>Start station &amp; field range</th><th>Center height (+t)</th><th>Box type</th><th>Device &amp; wiring notes</th></tr>
+      </thead>
+      <tbody><tr><td class='nowrap'><strong>S1</strong></td><td class='nowrap'>2A · Counter #2</td><td>30″ W of SE (27″–38″ W range)</td><td>42″ AFF (42 3/4″ subfloor)</td><td>Horiz. 1-gang plastic on blocking</td><td>20 A GFCI on LINE; verify ~20″ W pipe first &amp; keep E1+S1 under 48″ around SE</td></tr><tr><td class='nowrap'><strong>S2</strong></td><td class='nowrap'>2A · Counter #2</td><td>55″ W of SE (48″–58″ W range)</td><td>42″ AFF (42 3/4″ subfloor)</td><td>Horiz. 1-gang plastic on blocking</td><td>20 A GFCI on LINE; covers counter to 75″ W sink base (end filler under 12″)</td></tr><tr><td class='nowrap'><strong>DW / GD</strong></td><td class='nowrap'>4 &amp; 5 · Sink base</td><td>79″ W aim (78 1/2″–80″ W window)</td><td>15″ AFF (15 3/4″ subfloor; 14″–20″)</td><td>Deep 2-gang plastic (32+ cu in)</td><td>Left: 20 A GFCI (#4 DW); Right: unswitched 15 A GFCI (#5 future disp.); separate N</td></tr></tbody>
+    </table>
+    
+  <footer>
+    <span>Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span>Sheet E-05 · Page 5 of 12</span>
+  </footer>
+</section>
+<section class="sheet canvas-page" id="E-06">
+  <div class="kicker">
+    <span>1231 11th Ave · Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span><span class="sheet-badge">E-06</span> &nbsp; One-Pass Wiring</span>
+  </div>
+  <h1>E-06 · Kitchen West range wall (W1, W2, range, hood) &amp; draft lights (2B, 6, 7 &amp; 8)</h1>
+  <p class="intro">Unbroken north-edge attic bundle (2B, 6, 7) with W1 and W2 horizontal on the West wall (see Kitchen Electrical Plan & West Range Wall Plan); Circuit 8 sets ceiling holes after cabinets install.</p>
+  
+    <figure>
+      <svg role="img" aria-label="Kitchen West range wall with horizontal W1 and W2 counter boxes, HardieBacker extent, and draft 5-can plus P1 kitchen lighting plan" viewBox="0 0 780 366" xmlns="http://www.w3.org/2000/svg"><title>Kitchen West range wall with horizontal W1 and W2 counter boxes, HardieBacker extent, and draft 5-can plus P1 kitchen lighting plan</title><defs>
+      <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f6a62"/>
+      </marker>
+      <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#1b5c87"/>
+      </marker>
+      <marker id="arrPurp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#6b3fa0"/>
+      </marker>
+      <marker id="arrAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#945d14"/>
+      </marker>
+      <pattern id="noBoxHatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <rect width="7" height="7" fill="#fdece8"/>
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#a63620" stroke-width="1.4" opacity="0.55"/>
+      </pattern>
+      
+    </defs><rect x="0" y="0" width="780" height="366" fill="#f4f7f5" rx="4"/><text x="16.0" y="17.0" text-anchor="start" font-size="12.2" font-weight="700" fill="#162a28">West range wall (facing west, equal scale)</text><text x="58.0" y="33.0" text-anchor="end" font-size="10" font-weight="700" fill="#4a5f5d">AFF</text><text x="66.0" y="33.0" text-anchor="start" font-size="10.2" font-weight="700" fill="#0a4c46">S step (0″)</text><text x="214.4" y="33.0" text-anchor="end" font-size="10.2" font-weight="700" fill="#4a5f5d">NW (66 1/4″)</text><rect x="66.0" y="49.1" width="144.4" height="264.9" fill="#fffefa" stroke="#162a28" stroke-width="2.2"/><rect x="66.0" y="57.8" width="144.4" height="177.7" fill="#f2efe7" stroke="none"/><rect x="98.7" y="235.5" width="78.5" height="78.5" fill="#f2efe7" stroke="#b9ad96" stroke-width="1" stroke-dasharray="3 2"/><rect x="66.0" y="235.5" width="39.2" height="78.5" fill="url(#noBoxHatch)" stroke="#a63620" stroke-width="1.3"/><text x="85.6" y="279.1" text-anchor="middle" font-size="10" font-weight="700" fill="#a63620">Gas</text><text x="85.6" y="298.7" text-anchor="middle" font-size="9.8" font-weight="700" fill="#a63620">zone</text><rect x="105.2" y="235.5" width="65.4" height="78.5" fill="#dce6e3" stroke="#465b58" stroke-width="1.5"/><text x="128.1" y="263.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#465b58">Viking</text><text x="128.1" y="285.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#465b58">30″</text><rect x="170.6" y="235.5" width="39.8" height="78.5" fill="#eaf1ed" stroke="#75928b"/><polygon points="105.2,166.8 170.6,166.8 147.3,150.5 128.6,150.5" fill="#dce6e3" stroke="#465b58" stroke-width="1.5"/><rect x="128.6" y="49.1" width="18.8" height="101.4" fill="#eef3f2" stroke="#465b58" stroke-dasharray="4 2"/><rect x="175.0" y="270.4" width="30.5" height="17.4" fill="#cceadf" stroke="#1b5c87"/><polyline points="85.6,49.1 85.6,218.1 190.3,218.1" fill="none" stroke="#0f6a62" stroke-width="2.4" marker-end="url(#arrTeal)"/><line x1="137.9" y1="49.1" x2="137.9" y2="129.8" stroke="#6b3fa0" stroke-width="2.2"/><line x1="188.1" y1="49.1" x2="188.1" y2="283.5" stroke="#1b5c87" stroke-width="2.2"/><line x1="157.6" y1="49.1" x2="157.6" y2="296.6" stroke="#945d14" stroke-width="2.2" stroke-dasharray="4 2"/><rect x="80.1" y="214.6" width="11" height="7" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="184.8" y="214.6" width="11" height="7" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="134.4" y="124.3" width="7" height="11" rx="1.5" fill="#6b3fa0" stroke="#ffffff" stroke-width="1.2"/><rect x="182.6" y="280.0" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><rect x="152.8" y="291.8" width="9.5" height="9.5" rx="1.5" fill="#fdf5e2" stroke="#945d14" stroke-width="2.1"/><rect x="73.3" y="191.0" width="16.4" height="11.4" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="75.8" y="199.6" text-anchor="start" font-size="10" font-weight="700" fill="#0a4c46">W1</text><rect x="188.3" y="191.0" width="16.4" height="11.4" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="202.2" y="199.6" text-anchor="end" font-size="10" font-weight="700" fill="#0a4c46">W2</text><line x1="60.0" y1="314.0" x2="66.0" y2="314.0" stroke="#162a28" stroke-width="1.2"/><text x="58.0" y="318.0" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">0″</text><line x1="60.0" y1="283.5" x2="66.0" y2="283.5" stroke="#162a28" stroke-width="1.2"/><text x="58.0" y="287.5" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">14″</text><line x1="60.0" y1="235.5" x2="66.0" y2="235.5" stroke="#162a28" stroke-width="1.2"/><text x="58.0" y="239.5" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">36″</text><line x1="60.0" y1="166.8" x2="66.0" y2="166.8" stroke="#162a28" stroke-width="1.2"/><text x="58.0" y="170.8" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">67 1/2″</text><line x1="60.0" y1="129.8" x2="66.0" y2="129.8" stroke="#162a28" stroke-width="1.2"/><text x="58.0" y="133.8" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">84 1/2″</text><line x1="60.0" y1="49.1" x2="66.0" y2="49.1" stroke="#162a28" stroke-width="1.2"/><text x="58.0" y="53.1" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">121 1/2″</text><line x1="66.0" y1="329.0" x2="210.4" y2="329.0" stroke="#162a28" stroke-width="1.5"/><line x1="66.0" y1="325.0" x2="66.0" y2="333.0" stroke="#162a28" stroke-width="1.3"/><text x="66.0" y="343.0" text-anchor="middle" font-size="9.9" font-weight="700" fill="#162a28">0″</text><line x1="105.2" y1="325.0" x2="105.2" y2="333.0" stroke="#162a28" stroke-width="1.3"/><text x="105.2" y="343.0" text-anchor="middle" font-size="9.9" font-weight="700" fill="#162a28">18″</text><line x1="137.9" y1="325.0" x2="137.9" y2="333.0" stroke="#162a28" stroke-width="1.3"/><text x="137.9" y="343.0" text-anchor="middle" font-size="9.9" font-weight="700" fill="#162a28">33″</text><line x1="170.6" y1="325.0" x2="170.6" y2="333.0" stroke="#162a28" stroke-width="1.3"/><text x="170.6" y="343.0" text-anchor="middle" font-size="9.9" font-weight="700" fill="#162a28">48″</text><line x1="210.4" y1="325.0" x2="210.4" y2="333.0" stroke="#162a28" stroke-width="1.3"/><text x="210.4" y="343.0" text-anchor="middle" font-size="9.9" font-weight="700" fill="#162a28">66 1/4″</text><text x="138.2" y="359.0" text-anchor="middle" font-size="10.2" font-weight="700" fill="#4a5f5d">Inches North from S step (0″)</text><rect x="232" y="42" width="190" height="310" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="242.0" y="60.0" text-anchor="start" font-size="11.4" font-weight="700" fill="#0a4c46">West range wall rules</text><text x="240.0" y="80.0" text-anchor="start" font-size="9.6" font-weight="700" fill="#0a4c46">• Counter boxes W1 &amp; W2:</text><text x="240.0" y="94.2" text-anchor="start" font-size="9.6" font-weight="700" fill="#162a28">  Stay about where they are on</text><text x="240.0" y="108.4" text-anchor="start" font-size="9.6" font-weight="700" fill="#162a28">  the West wall &amp; turn horizontal</text><text x="240.0" y="122.6" text-anchor="start" font-size="9.6" font-weight="400" fill="#162a28">  (no height printed; field-tape</text><text x="240.0" y="136.8" text-anchor="start" font-size="9.6" font-weight="700" fill="#a63620">  current spots; do NOT move</text><text x="240.0" y="151.0" text-anchor="start" font-size="9.6" font-weight="700" fill="#a63620">  W2 onto the North wall).</text><text x="240.0" y="165.2" text-anchor="start" font-size="9.6" font-weight="700" fill="#0a4c46">• Wall board (0 stud shims):</text><text x="240.0" y="179.4" text-anchor="start" font-size="9.6" font-weight="700" fill="#162a28">  1/2″ HardieBacker floor-to-crown</text><text x="240.0" y="193.6" text-anchor="start" font-size="9.6" font-weight="400" fill="#162a28">  behind range (30″ + a few in.</text><text x="240.0" y="207.8" text-anchor="start" font-size="9.6" font-weight="400" fill="#162a28">  each side) &amp; across whole wall</text><text x="240.0" y="222.0" text-anchor="start" font-size="9.6" font-weight="400" fill="#162a28">  above counter; 1/2″ drywall</text><text x="240.0" y="236.2" text-anchor="start" font-size="9.6" font-weight="400" fill="#162a28">  behind the two base cabinets.</text><text x="240.0" y="250.4" text-anchor="start" font-size="9.6" font-weight="700" fill="#967a4b">• Ledge &amp; blocking (OPEN):</text><text x="240.0" y="264.6" text-anchor="start" font-size="9.6" font-weight="400" fill="#162a28">  3 ledge forms open; set blocking</text><text x="240.0" y="278.8" text-anchor="start" font-size="9.6" font-weight="400" fill="#162a28">  ~2″ above taped boxes once</text><text x="240.0" y="293.0" text-anchor="start" font-size="9.6" font-weight="700" fill="#a63620">  picked; hold board closure.</text><text x="240.0" y="307.2" text-anchor="start" font-size="9.6" font-weight="700" fill="#0a4c46">• Details: Kitchen Electrical Plan</text><text x="240.0" y="321.4" text-anchor="start" font-size="9.6" font-weight="700" fill="#0a4c46">  &amp; West Range Wall Plan.</text><rect x="430" y="10" width="340" height="342" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="442.0" y="28.0" text-anchor="start" font-size="11.6" font-weight="700" fill="#162a28">Circuit 8 lights: Draft 5× 4″ cans + P1 (after cabinets)</text><polygon points="515.3,56.0 725.5,56.0 725.5,285.3 458.0,285.3 458.0,176.1 515.3,176.1" fill="#f8fbf9" stroke="#162a28" stroke-width="2"/><rect x="529.0" y="241.6" width="196.6" height="43.7" fill="#e6efec" stroke="#b5c8c4"/><rect x="721.9" y="66.9" width="9.1" height="43.7" fill="#fffefa"/><rect x="720.1" y="234.4" width="6" height="18" fill="#a63620"/><rect x="720.0" y="196.1" width="11.0" height="11.0" rx="1.5" fill="#fdf5e2" stroke="#945d14" stroke-width="2.1"/><rect x="709.1" y="52.5" width="11" height="7" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><polyline points="725.5,234.4 725.5,201.6 714.6,201.6 714.6,61.5" fill="none" stroke="#0f6a62" stroke-width="2.2" marker-end="url(#arrTeal)"/><polyline points="709.2,61.5 670.9,116.1 670.9,219.8" fill="none" stroke="#1b5c87" stroke-width="1.8" stroke-dasharray="4 3"/><polyline points="670.9,116.1 569.9,116.1 569.9,219.8 488.9,219.8" fill="none" stroke="#1b5c87" stroke-width="1.8" stroke-dasharray="4 3"/><polyline points="700.1,61.5 559.0,85.1 559.0,261.7" fill="none" stroke="#6b3fa0" stroke-width="1.9" stroke-dasharray="4 3"/><circle cx="569.9" cy="116.1" r="5.5" fill="#fffefa" stroke="#1b5c87" stroke-width="2" stroke-dasharray="3 2"/><text x="569.9" y="107.1" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1b5c87">R1</text><circle cx="670.9" cy="116.1" r="5.5" fill="#fffefa" stroke="#1b5c87" stroke-width="2" stroke-dasharray="3 2"/><text x="681.9" y="111.1" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1b5c87">R2</text><circle cx="670.9" cy="219.8" r="5.5" fill="#fffefa" stroke="#1b5c87" stroke-width="2" stroke-dasharray="3 2"/><text x="682.9" y="223.8" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1b5c87">R3</text><circle cx="569.9" cy="219.8" r="5.5" fill="#fffefa" stroke="#1b5c87" stroke-width="2" stroke-dasharray="3 2"/><text x="581.9" y="215.8" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1b5c87">R4</text><circle cx="488.9" cy="219.8" r="5.5" fill="#fffefa" stroke="#1b5c87" stroke-width="2" stroke-dasharray="3 2"/><text x="488.9" y="210.8" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1b5c87">R5</text><circle cx="559.0" cy="261.7" r="6.8" fill="#fdf5e2" stroke="#6b3fa0" stroke-width="2.2"/><text x="569.0" y="265.7" text-anchor="start" font-size="10" font-weight="700" fill="#6b3fa0">P1 (91 1/2″ W)</text><text x="718.3" y="48.0" text-anchor="end" font-size="10.2" font-weight="700" fill="#0a4c46">SW-ENTRY: 2 plain dimmers (6″ W of NE, 48″ AFF)</text><rect x="614.6" y="184.3" width="97.1" height="10.8" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="709.2" y="192.5" text-anchor="end" font-size="9.5" font-weight="700" fill="#945d14">Kitchen Light Box</text><text x="442.0" y="304.0" text-anchor="start" font-size="9.8" font-weight="700" fill="#a63620">Draft spots: drill no ceiling holes &amp; set no P1 box until</text><text x="442.0" y="319.0" text-anchor="start" font-size="9.7" font-weight="700" fill="#162a28">ceiling drywall &amp; cabinets install (only SW-ENTRY + 3 cables</text><text x="442.0" y="334.0" text-anchor="start" font-size="9.7" font-weight="700" fill="#0a4c46">now). Old main light, flush mounts &amp; 87″ pendant cancelled.</text></svg>
+      <figcaption>Left &amp; Center: West range wall (W1 and W2 stay about where they are on the West wall and turn horizontal, no height printed; 1/2″ HardieBacker 500 runs floor-to-crown behind the range plus full width above counter, with 1/2″ drywall behind the two base cabinets and 0 stud shims; hold board closure until ledge form &amp; blocking set — see Kitchen Electrical Plan &amp; West Range Wall Plan). Right: Circuit 8 draft 5× 4″ regressed ICAT JA8 downlights (R1: 85 1/2 W, 93 N; R2: 30 W, 93 N [4″ metal splice box if 3-cable]; R3: 30 W, 36 N; R4: 85 1/2 W, 36 N [22″+ off P1]; R5: 130 W, 36 N) + P1 (91 1/2 W, 13 N on SB33 center, 7″–11″ shade, 68″–72″ AFF +t bottom).</figcaption>
+    </figure>
+    <table class="compact-table">
+      <thead>
+        <tr><th>Box</th><th>Circuit</th><th>Station &amp; field window</th><th>Center height</th><th>Box specification</th><th>Appliance / fixture &amp; protection notes</th></tr>
+      </thead>
+      <tbody><tr><td class='nowrap'><strong>W1</strong></td><td class='nowrap'>2B · Counter #2</td><td>Left counter bay (stay near current spot)</td><td class='nowrap'>Field-tape spot (no height set)</td><td>Horiz. 1-gang plastic (22 cu in)</td><td>20 A horiz. GFCI on LINE; stays on West wall — see Kitchen Electrical &amp; West Range Wall plans</td></tr><tr><td class='nowrap'><strong>W2</strong></td><td class='nowrap'>2B · Counter #2</td><td>Right counter bay (stay near current spot)</td><td class='nowrap'>Field-tape spot (no height set)</td><td>Horiz. 1-gang plastic (22 cu in)</td><td>20 A horiz. GFCI on LINE; stays on West wall (not North) — see Kitchen Electrical &amp; West Range Wall plans</td></tr><tr><td class='nowrap'><strong>RG-1</strong></td><td class='nowrap'>6 · Gas range</td><td>56″ N of S step (50″–64″ N)</td><td class='nowrap'>12″–20″ AFF (+3/4″ subfl.)</td><td>1-gang plastic on right base back</td><td>15 A GFCI outlet on LINE for Viking 4 ft cord (15 A AFCI breaker BRN115AFCS; no box behind range)</td></tr><tr><td class='nowrap'><strong>Fut. 240 V</strong></td><td class='nowrap'>Conduit B path</td><td>42″ N (clear of 0″–18″ gas bay)</td><td class='nowrap'>6″–18″ AFF (+3/4″ subfl.)</td><td>Empty 1″ EMT to 4-11/16″ metal box</td><td>Pull string + blank cover; future stranded THHN via JB-CONDUIT-B (no wire now)</td></tr><tr><td class='nowrap'><strong>HD-1</strong></td><td class='nowrap'>7 · Range hood</td><td>33″ ± 2 1/4″ N of S step</td><td class='nowrap'>83″–86″ AFF (+3/4″ subfl.)</td><td>Existing flush 1-gang set 1″ proud</td><td>Zephyr Savona ZSA-E30AS hardwired inside chimney + BRLWCS breaker lock</td></tr><tr><td class='nowrap'><strong>SW-ENTRY</strong></td><td class='nowrap'>8 · Lights (now)</td><td>6″ W of NE corner, North wall</td><td class='nowrap'>48″ AFF (48 3/4″ subfl.)</td><td>Deep 2-gang plastic (22 / 24+ cu in)</td><td>Install box + 3× 14/2 pre-drywall; cap white neutral (CEC 404.2(C)); 2 plain LED+ dimmers (OPEN)</td></tr><tr><td class='nowrap'><strong>R1–R5 &amp; P1</strong></td><td class='nowrap'>8 · Lights (draft)</td><td>R1–R5 cans; P1 at 91 1/2″ W × 13″ N</td><td class='nowrap'>Ceiling / 68″–72″ shade (+t)</td><td>5× 4″ regressed ICAT JA8 + 4″ metal P1</td><td>90+ CRI 2700K/3000K cans &amp; 7″–11″ P1 set AFTER ceiling &amp; cabs (do NOT brace P1 box pre-drywall)</td></tr></tbody>
+    </table>
+    
+  <footer>
+    <span>Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span>Sheet E-06 · Page 6 of 12</span>
+  </footer>
+</section>
+<section class="sheet canvas-page" id="E-07">
+  <div class="kicker">
+    <span>1231 11th Ave · Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span><span class="sheet-badge">E-07</span> &nbsp; One-Pass Wiring</span>
+  </div>
+  <h1>E-07 · Breaker 9 (one pass): Living Room &amp; Bedroom daisy chains</h1>
+  <p class="intro">Six horizontal 20 A tamper-resistant outlets on two box-to-box attic legs from JB-COMMON, spliced through to Space 9 in the same pass.</p>
+  
+    <figure>
+      <svg role="img" aria-label="Breaker 9 Living Room and Bedroom zoomed plan with doors, closet, box-to-box attic hops, and 4-inch trim-band detail" viewBox="0 0 780 336" xmlns="http://www.w3.org/2000/svg"><title>Breaker 9 Living Room and Bedroom zoomed plan with doors, closet, box-to-box attic hops, and 4-inch trim-band detail</title><defs>
+      <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f6a62"/>
+      </marker>
+      <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#1b5c87"/>
+      </marker>
+      <marker id="arrPurp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#6b3fa0"/>
+      </marker>
+      <marker id="arrAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#945d14"/>
+      </marker>
+      <pattern id="noBoxHatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <rect width="7" height="7" fill="#fdece8"/>
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#a63620" stroke-width="1.4" opacity="0.55"/>
+      </pattern>
+      
+    </defs><rect x="0" y="0" width="780" height="336" fill="#f4f7f5" rx="4"/><rect x="10" y="10" width="474" height="316" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="22.0" y="28.0" text-anchor="start" font-size="12.6" font-weight="700" fill="#162a28">Breaker 9 box-to-box attic daisy chains (North up, equal scale)</text><polygon points="128.0,120.8 198.0,120.8 198.0,166.7 128.0,166.7" fill="#f5f7f6" stroke="#90a4a0" stroke-width="1.4"/><polygon points="128.0,166.7 148.1,166.7 148.1,299.1 128.0,299.1" fill="#f5f7f6" stroke="#90a4a0" stroke-width="1.4"/><polygon points="166.6,46.0 270.4,46.0 301.4,74.9 301.4,127.6 270.4,161.6 197.7,161.6 197.7,120.8 166.6,120.8" fill="#fffefa" stroke="#162a28" stroke-width="2.1"/><polygon points="166.6,46.0 185.8,46.0 185.8,116.0 166.6,116.0" fill="#fbf6ea" stroke="#967a4b" stroke-dasharray="3 2"/><polygon points="148.1,166.7 300.9,166.7 330.3,197.3 330.3,265.3 300.9,299.1 148.1,299.1" fill="#fffefa" stroke="#162a28" stroke-width="2.1"/><rect x="195.1" y="132.7" width="5.1" height="22.1" fill="#fffefa"/><rect x="163.7" y="164.1" width="25.5" height="5.1" fill="#fffefa"/><rect x="145.8" y="221.1" width="5.1" height="32.3" fill="#fffefa"/><rect x="223.2" y="284.9" width="28.9" height="14.2" fill="#eadbc0" stroke="#967a4b"/><rect x="144.6" y="255.1" width="6.8" height="30.6" fill="url(#noBoxHatch)" stroke="#a63620"/><polyline points="145.8,164.1 145.8,151.4 234.2,151.4 234.2,157.3" fill="none" stroke="#1b5c87" stroke-width="2.2" marker-end="url(#arrBlue)"/><polyline points="227.4,157.3 227.4,125.9 201.1,125.9 201.1,53.6" fill="none" stroke="#1b5c87" stroke-width="2.2" marker-end="url(#arrBlue)"/><polyline points="207.9,52.0 207.9,64.7 258.9,64.7 258.9,53.6" fill="none" stroke="#1b5c87" stroke-width="2.2" marker-end="url(#arrBlue)"/><polyline points="145.8,170.1 145.8,183.7 248.7,183.7 248.7,172.6" fill="none" stroke="#0f6a62" stroke-width="2.2" marker-end="url(#arrTeal)"/><polyline points="241.9,172.6 241.9,212.6 187.5,212.6 187.5,292.5" fill="none" stroke="#0f6a62" stroke-width="2.2" marker-end="url(#arrTeal)"/><polyline points="195.1,295.0 195.1,265.3 283.6,265.3 283.6,292.5" fill="none" stroke="#0f6a62" stroke-width="2.2" marker-end="url(#arrTeal)"/><rect x="134.2" y="160.2" width="13" height="13" rx="1.5" fill="#fdf5e2" stroke="#945d14" stroke-width="2.1"/><rect x="228.8" y="156.4" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><rect x="195.6" y="45.0" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><rect x="253.4" y="45.0" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><rect x="243.2" y="164.9" width="11" height="7" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="182.0" y="293.2" width="11" height="7" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="278.1" y="293.2" width="11" height="7" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><text x="176.2" y="85.1" text-anchor="middle" font-size="7.8" font-weight="700" fill="#967a4b">Closet</text><text x="139.0" y="136.1" text-anchor="middle" font-size="10.2" font-weight="700" fill="#4a5f5d">Hall</text><text x="237.6" y="279.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#967a4b">Fireplace</text><text x="138.2" y="268.7" text-anchor="end" font-size="10.5" font-weight="700" fill="#a63620">No-box</text><text x="138.2" y="278.9" text-anchor="end" font-size="10.5" font-weight="700" fill="#a63620">pocket</text><text x="126.3" y="170.1" text-anchor="end" font-size="10.6" font-weight="700" fill="#945d14">Box JB-COMMON</text><text x="187.5" y="147.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b5c87">Hop 1 (24 ft)</text><text x="209.6" y="102.1" text-anchor="start" font-size="10.5" font-weight="700" fill="#1b5c87">Hop 2 (31 ft)</text><text x="233.4" y="75.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b5c87">Hop 3 (24 ft)</text><text x="194.3" y="194.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0a4c46">Hop 1 (27 ft)</text><text x="196.0" y="227.9" text-anchor="start" font-size="10.5" font-weight="700" fill="#0a4c46">Hop 2 (39 ft)</text><text x="240.2" y="259.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0a4c46">Hop 3 (28 ft)</text><rect x="239.4" y="143.8" width="72.7" height="12.3" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="241.9" y="153.1" text-anchor="start" font-size="10.8" font-weight="700" fill="#1b5c87">B3 (reused)</text><text x="201.1" y="40.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5c87">B1</text><text x="258.9" y="40.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5c87">B2</text><text x="257.2" y="179.4" text-anchor="start" font-size="11.5" font-weight="700" fill="#0a4c46">LN-1</text><text x="187.5" y="311.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0a4c46">LS-W</text><text x="283.6" y="311.2" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0a4c46">LS-E</text><rect x="494" y="10" width="276" height="138" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="506.0" y="27.0" text-anchor="start" font-size="12.4" font-weight="700" fill="#162a28">Side section: why runs hop via attic</text><text x="508.0" y="42.0" text-anchor="start" font-size="10.8" font-weight="700" fill="#967a4b">Attic joists (fire-caulk every top-plate hole)</text><rect x="508" y="48" width="248" height="23" fill="#f7f1e4" stroke="#d9c9a4"/><line x1="508" y1="125" x2="756" y2="125" stroke="#162a28" stroke-width="2"/><rect x="526.0" y="54.0" width="12" height="12" rx="1.5" fill="#fdf5e2" stroke="#945d14" stroke-width="2.1"/><polyline points="539,60 596,60 596,109" fill="none" stroke="#1b5c87" stroke-width="2.2" marker-end="url(#arrBlue)"/><polyline points="603,109 603,55 666,55 666,109" fill="none" stroke="#1b5c87" stroke-width="2.2" marker-end="url(#arrBlue)"/><polyline points="673,109 673,55 732,55 732,109" fill="none" stroke="#1b5c87" stroke-width="2.2" marker-end="url(#arrBlue)"/><rect x="593.5" y="108.5" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><text x="599.0" y="139.0" text-anchor="middle" font-size="11" font-weight="700" fill="#162a28">Box 1</text><rect x="663.5" y="108.5" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><text x="669.0" y="139.0" text-anchor="middle" font-size="11" font-weight="700" fill="#162a28">Box 2</text><rect x="726.5" y="108.5" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><text x="732.0" y="139.0" text-anchor="middle" font-size="11" font-weight="700" fill="#162a28">Box 3</text><rect x="494" y="156" width="276" height="170" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="506.0" y="173.0" text-anchor="start" font-size="12.4" font-weight="700" fill="#162a28">4″ trim-band fit (equal scale)</text><rect x="506" y="184.0" width="140" height="24.4" fill="#eef3f0" stroke="#90a4a0" stroke-dasharray="4 2"/><text x="512.0" y="199.9" text-anchor="start" font-size="10.6" font-weight="700" fill="#4a5f5d">Frame bot. 13 1/2″</text><rect x="506" y="257.2" width="140" height="31.7" fill="#eadbc0" stroke="#967a4b"/><text x="512.0" y="275.5" text-anchor="start" font-size="10.6" font-weight="700" fill="#967a4b">Baseboard top 9 1/2″</text><rect x="548.5" y="216.0" width="54.9" height="33.5" rx="2.5" fill="#fffefa" stroke="#0f6a62" stroke-width="2.1"/><text x="654.0" y="213.3" text-anchor="start" font-size="10.8" font-weight="700" fill="#0a4c46">5/8″ clear</text><text x="654.0" y="232.8" text-anchor="start" font-size="10.8" font-weight="700" fill="#162a28">4″ band (~11 1/2″)</text><text x="654.0" y="252.3" text-anchor="start" font-size="10.8" font-weight="700" fill="#0a4c46">5/8″ clear</text><text x="506.0" y="316.0" text-anchor="start" font-size="10.5" font-weight="700" fill="#a63620">Measure 2″ up from existing base top (no +t).</text></svg>
+      <figcaption>Breaker 9 (20 A AFCI BRN120AFCS, Yellow 12/2 Cu NM-B, one pass): Bedroom leg 9A (79 ft) and Living leg 9B (94 ft) splice live now on Wago 221-413 inside JB-COMMON to the Space 9 Yellow 12/2 home run straight into the Dining Subpanel.</figcaption>
+    </figure>
+    <table class="compact-table">
+      <thead>
+        <tr><th>ID</th><th>Leg &amp; hop</th><th>Room &amp; wall</th><th>Start station &amp; field window</th><th>Height (existing floor)</th><th>Box, trim clearance &amp; fishing notes</th></tr>
+      </thead>
+      <tbody><tr><td><strong>B3</strong></td><td class='nowrap'>9A · Hop 1 (24 ft)</td><td class='nowrap'>Bedroom South wall</td><td>Existing baseboard spot (tape)</td><td class='nowrap'>Existing spot, horiz.</td><td>Replace old box w/ 20+ cu in old-work plastic once old wire dead</td></tr><tr><td><strong>B1</strong></td><td class='nowrap'>9A · Hop 2 (31 ft)</td><td class='nowrap'>Bedroom North headboard</td><td>Start 14 1/16″ E of closet (10″–28″ E)</td><td class='nowrap'>4″ band (~11 1/2″ off floor)</td><td>West bedside; center 2″ above existing 9 1/2″ base (5/8″ clear)</td></tr><tr><td><strong>B2</strong></td><td class='nowrap'>9A · Hop 3 (24 ft)</td><td class='nowrap'>Bedroom North headboard</td><td>Start 14 1/16″ W of NE (10″–28″ W)</td><td class='nowrap'>4″ band (~11 1/2″ off floor)</td><td>East bedside; mirrors B1 across 122 1/8″ headboard wall</td></tr><tr><td><strong>LN-1</strong></td><td class='nowrap'>9B · Hop 1 (27 ft)</td><td class='nowrap'>Living North wall</td><td>Start ~70″ E of hall door (58″–84″ E)</td><td class='nowrap'>4″ band (~11 1/2″ off floor)</td><td>Offset at least 1 stud bay from B3; clear of 33″ pocket cavity</td></tr><tr><td><strong>LS-W</strong></td><td class='nowrap'>9B · Hop 2 (39 ft)</td><td class='nowrap'>Living South (170″ taped)</td><td>West pier ctr (24″–76″ E of SW)</td><td class='nowrap'>4″ band (~11 1/2″ off floor)</td><td>West of fireplace; attic drill-down w/ fire caulk or local patch</td></tr><tr><td><strong>LS-E</strong></td><td class='nowrap'>9B · Hop 3 (28 ft)</td><td class='nowrap'>Living South (170″ taped)</td><td>East pier ctr (12″–48″ E of firepl.)</td><td class='nowrap'>4″ band (~11 1/2″ off floor)</td><td>East of fireplace; end of Living leg (East bay stays clear)</td></tr></tbody>
+    </table>
+    
+  <footer>
+    <span>Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span>Sheet E-07 · Page 7 of 12</span>
+  </footer>
+</section>
+<section class="sheet canvas-page" id="E-08">
+  <div class="kicker">
+    <span>1231 11th Ave · Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span><span class="sheet-badge">E-08</span> &nbsp; One-Pass Wiring</span>
+  </div>
+  <h1>E-08 · Breaker 10 (one pass): Dining Room &amp; Hallway H1 daisy chains</h1>
+  <p class="intro">Four horizontal 20 A tamper-resistant outlets on two legs from JB-COMMON (three in Dining with West subpanel wall kept clear, plus Hallway H1), landed on Space 10 now.</p>
+  
+    <figure>
+      <svg role="img" aria-label="Breaker 10 Dining Room and Hallway zoomed plan with doors and box-to-box attic hops at equal scale" viewBox="0 0 780 316" xmlns="http://www.w3.org/2000/svg"><title>Breaker 10 Dining Room and Hallway zoomed plan with doors and box-to-box attic hops at equal scale</title><defs>
+      <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f6a62"/>
+      </marker>
+      <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#1b5c87"/>
+      </marker>
+      <marker id="arrPurp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#6b3fa0"/>
+      </marker>
+      <marker id="arrAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#945d14"/>
+      </marker>
+      <pattern id="noBoxHatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <rect width="7" height="7" fill="#fdece8"/>
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#a63620" stroke-width="1.4" opacity="0.55"/>
+      </pattern>
+      
+    </defs><rect x="0" y="0" width="780" height="316" fill="#f4f7f5" rx="4"/><rect x="10" y="10" width="430" height="296" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="22.0" y="28.0" text-anchor="start" font-size="12.6" font-weight="700" fill="#162a28">Breaker 10 box-to-box attic runs (North up, equal scale)</text><polygon points="192.9,45.9 260.5,45.9 260.5,77.8 192.9,77.8" fill="#eef7f3" stroke="#90a4a0" stroke-width="1.4"/><polygon points="136.5,49.6 192.9,49.6 192.9,77.8 285.9,77.8 285.9,128.6 136.5,128.6" fill="#f9fbfa" stroke="#162a28" stroke-width="2"/><polygon points="136.5,128.6 274.4,128.6 274.4,275.0 136.5,275.0" fill="#fffefa" stroke="#162a28" stroke-width="2.1"/><rect x="208.8" y="75.0" width="24.4" height="5.6" fill="#fffefa"/><rect x="188.2" y="125.8" width="28.2" height="5.6" fill="#fffefa"/><rect x="271.8" y="188.8" width="5.6" height="35.7" fill="#fffefa"/><line x1="208.8" y1="74.1" x2="208.8" y2="81.6" stroke="#162a28" stroke-width="1.5"/><line x1="233.3" y1="74.1" x2="233.3" y2="81.6" stroke="#162a28" stroke-width="1.5"/><line x1="188.2" y1="124.8" x2="188.2" y2="132.4" stroke="#162a28" stroke-width="1.5"/><line x1="216.4" y1="124.8" x2="216.4" y2="132.4" stroke="#162a28" stroke-width="1.5"/><rect x="176.9" y="257.4" width="58.3" height="17.6" fill="#eadbc0" stroke="#967a4b" stroke-width="1.4"/><rect x="133.6" y="185.9" width="7" height="24" fill="#a63620"/><rect x="270.4" y="226.4" width="7.5" height="33.8" fill="url(#noBoxHatch)" stroke="#a63620"/><polyline points="263.4,133.3 263.4,147.4 244.6,147.4 244.6,135.2" fill="none" stroke="#6b3fa0" stroke-width="2.3" marker-end="url(#arrPurp)"/><polyline points="238.0,135.2 238.0,170.0 158.1,170.0 158.1,267.7" fill="none" stroke="#6b3fa0" stroke-width="2.3" marker-end="url(#arrPurp)"/><polyline points="165.6,270.5 165.6,239.5 254.0,239.5 254.0,267.7" fill="none" stroke="#6b3fa0" stroke-width="2.3" marker-end="url(#arrPurp)"/><polyline points="261.5,123.9 261.5,109.8 221.1,109.8 221.1,122.0" fill="none" stroke="#1b5c87" stroke-width="2.3" marker-end="url(#arrBlue)"/><rect x="259.7" y="122.1" width="13" height="13" rx="1.5" fill="#fdf5e2" stroke="#945d14" stroke-width="2.1"/><line x1="269.9" y1="122.0" x2="282.2" y2="100.4" stroke="#945d14" stroke-width="1.2"/><rect x="239.1" y="127.9" width="11" height="7" rx="1.5" fill="#6b3fa0" stroke="#ffffff" stroke-width="1.2"/><rect x="154.5" y="268.9" width="11" height="7" rx="1.5" fill="#6b3fa0" stroke="#ffffff" stroke-width="1.2"/><rect x="248.5" y="268.9" width="11" height="7" rx="1.5" fill="#6b3fa0" stroke="#ffffff" stroke-width="1.2"/><rect x="215.6" y="122.3" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><text x="226.7" y="61.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a5f5d">Bath (#11)</text><text x="221.1" y="87.2" text-anchor="middle" font-size="9.8" font-weight="700" fill="#4a5f5d">Bath door</text><text x="206.0" y="269.6" text-anchor="middle" font-size="9.2" font-weight="700" fill="#967a4b">Built-in hutch</text><text x="128.0" y="193.5" text-anchor="end" font-size="11" font-weight="700" fill="#a63620">Dining Subpanel</text><text x="128.0" y="206.6" text-anchor="end" font-size="10.5" font-weight="700" fill="#a63620">(no West outlets)</text><text x="288.7" y="98.5" text-anchor="start" font-size="10.6" font-weight="700" fill="#945d14">Box JB-COMMON</text><text x="240.8" y="103.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b5c87">Hall leg (19 ft)</text><rect x="241.5" y="151.4" width="32.4" height="10.9" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="257.7" y="159.6" text-anchor="middle" font-size="9.6" font-weight="700" fill="#6b3fa0">Hop 1</text><text x="191.9" y="164.3" text-anchor="middle" font-size="10.3" font-weight="700" fill="#6b3fa0">Hop 2 (31 ft)</text><text x="209.8" y="232.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6b3fa0">Hop 3 (25 ft)</text><text x="213.5" y="118.3" text-anchor="end" font-size="11.5" font-weight="700" fill="#1b5c87">H1</text><rect x="213.3" y="134.4" width="23.5" height="12.3" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="234.2" y="143.6" text-anchor="end" font-size="10.8" font-weight="700" fill="#6b3fa0">O-1</text><text x="160.0" y="288.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6b3fa0">O-2</text><text x="254.0" y="288.4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6b3fa0">O-3</text><rect x="450" y="10" width="320" height="296" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="464.0" y="29.0" text-anchor="start" font-size="12.8" font-weight="700" fill="#162a28">Breaker 10 &amp; closed-plaster craft rules</text><text x="464.0" y="51.0" text-anchor="start" font-size="11.4" font-weight="700" fill="#6b3fa0">1. Separate stud bays for O-1 and H1:</text><text x="464.0" y="65.8" text-anchor="start" font-size="11.4" font-weight="400" fill="#162a28">   O-1 (Dining North pier) and H1 (Hall facing Bath)</text><text x="464.0" y="80.6" text-anchor="start" font-size="11.4" font-weight="400" fill="#162a28">   sit on opposite faces of the same partition —</text><text x="464.0" y="95.4" text-anchor="start" font-size="11.4" font-weight="700" fill="#162a28">   keep them at least one stud bay apart.</text><text x="464.0" y="110.2" text-anchor="start" font-size="11.4" font-weight="700" fill="#a63620">2. Dining Subpanel West wall stays outlet-free:</text><text x="464.0" y="125.0" text-anchor="start" font-size="11.4" font-weight="400" fill="#162a28">   Place no receptacles on the Dining West subpanel</text><text x="464.0" y="139.8" text-anchor="start" font-size="11.4" font-weight="400" fill="#162a28">   wall; keep panel stud bay clear for risers.</text><text x="464.0" y="154.6" text-anchor="start" font-size="11.4" font-weight="700" fill="#0a4c46">3. Hutch piers set O-2 and O-3:</text><text x="464.0" y="169.4" text-anchor="start" font-size="11.4" font-weight="400" fill="#162a28">   Measure from the real edges of the built-in</text><text x="464.0" y="184.2" text-anchor="start" font-size="11.4" font-weight="400" fill="#162a28">   Dining South hutch so each horizontal plate</text><text x="464.0" y="199.0" text-anchor="start" font-size="11.4" font-weight="400" fill="#162a28">   centers inside its clear picture-frame bay.</text><text x="464.0" y="213.8" text-anchor="start" font-size="11.4" font-weight="700" fill="#945d14">4. Existing Hallway switch-height box (OPEN):</text><text x="464.0" y="228.6" text-anchor="start" font-size="11.4" font-weight="400" fill="#162a28">   Do not plaster over any existing box until its</text><text x="464.0" y="243.4" text-anchor="start" font-size="11.4" font-weight="700" fill="#162a28">   conductors test dead and are pulled back.</text><text x="464.0" y="258.2" text-anchor="start" font-size="11.4" font-weight="700" fill="#162a28">5. Trim-band datum &amp; JB-COMMON live splice:</text><text x="464.0" y="273.0" text-anchor="start" font-size="11.4" font-weight="400" fill="#162a28">   Center 2″ above existing 9 1/2″ baseboard (no +t);</text><text x="464.0" y="287.8" text-anchor="start" font-size="11.4" font-weight="700" fill="#0a4c46">   splice 10A+10B on Wago 221-413 to Space 10 now.</text></svg>
+      <figcaption>Breaker 10 (20 A AFCI BRN120AFCS, Yellow 12/2 Cu NM-B, one pass): Dining leg 10A (O-1 to O-2 to O-3, ~74 ft) and Hallway leg 10B (H1, ~19 ft) splice live now on Wago 221-413 inside JB-COMMON to the Space 10 Yellow 12/2 home run straight into the Dining Subpanel.</figcaption>
+    </figure>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Leg &amp; hop</th><th>Room &amp; wall</th><th>Start station &amp; field window</th><th>Height (existing floor)</th><th>Placement &amp; partition notes</th></tr>
+      </thead>
+      <tbody><tr><td><strong>O-1</strong></td><td class='nowrap'>10A · Hop 1 (18 ft)</td><td class='nowrap'>Dining North wall</td><td>Start ~73 3/8″ E of NW (62″–86″ E pier)</td><td class='nowrap'>4″ band (~11 1/2″ off floor)</td><td>East of Hall-Dining doorway; keep at least 1 stud bay offset from H1</td></tr><tr><td><strong>O-2</strong></td><td class='nowrap'>10A · Hop 2 (31 ft)</td><td class='nowrap'>Dining South wall</td><td>West pier ctr (12″–34″ E of SW corner)</td><td class='nowrap'>4″ band (~11 1/2″ off floor)</td><td>West of built-in hutch; tape real hutch edge before cutting</td></tr><tr><td><strong>O-3</strong></td><td class='nowrap'>10A · Hop 3 (25 ft)</td><td class='nowrap'>Dining South wall</td><td>East pier ctr (12″–30″ E of hutch)</td><td class='nowrap'>4″ band (~11 1/2″ off floor)</td><td>East of built-in hutch; clear of 33″ pocket-door cavity</td></tr><tr><td><strong>H1</strong></td><td class='nowrap'>10B · Hall leg (19 ft)</td><td class='nowrap'>Hallway facing Bath</td><td>Across from Bath door (~78″–96″ E of Kit.)</td><td class='nowrap'>4″ band above existing base</td><td>Hallway wall opposite Bath door; original 9 1/2″ baseboard kept</td></tr></tbody>
+    </table>
+    <div class="callout">
+      <strong>Closed lath-and-plaster fishing &amp; unused old openings:</strong>
+      <p>Locate the room endpoint and matching attic bay first; use either attic drill-down (fire-caulking every top-plate hole) or a controlled local plaster opening with patch (chosen per location). Mark unused old openings <strong>patch over</strong> once verified dead.</p>
+    </div>
+    
+  <footer>
+    <span>Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span>Sheet E-08 · Page 8 of 12</span>
+  </footer>
+</section>
+<section class="sheet canvas-page" id="E-09">
+  <div class="kicker">
+    <span>1231 11th Ave · Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span><span class="sheet-badge">E-09</span> &nbsp; One-Pass Wiring</span>
+  </div>
+  <h1>E-09 · Breakers 11 &amp; 12 (one pass): Bathroom and Laundry elevations</h1>
+  <p class="intro">Measured Bathroom West vanity wall (0″–96″ prohibited 36″ tub zone and safe 6″–13″ N V1 zone), East Toilet T1 options, Bath plan locator, and 18″ AFF Laundry outlet.</p>
+  
+    <figure>
+      <svg role="img" aria-label="Measured Bathroom West wall, East wall T1 options, Bathroom ceiling/switch plan locator, and Laundry Closet elevation" viewBox="0 0 780 260" xmlns="http://www.w3.org/2000/svg"><title>Measured Bathroom West wall, East wall T1 options, Bathroom ceiling/switch plan locator, and Laundry Closet elevation</title><defs>
+      <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f6a62"/>
+      </marker>
+      <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#1b5c87"/>
+      </marker>
+      <marker id="arrPurp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#6b3fa0"/>
+      </marker>
+      <marker id="arrAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#945d14"/>
+      </marker>
+      <pattern id="noBoxHatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <rect width="7" height="7" fill="#fdece8"/>
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#a63620" stroke-width="1.4" opacity="0.55"/>
+      </pattern>
+      
+    </defs><rect x="0" y="0" width="780" height="260" fill="#f4f7f5" rx="4"/><text x="14.0" y="16.0" text-anchor="start" font-size="11.8" font-weight="700" fill="#162a28">Bath West wall (Facing West)</text><text x="50.0" y="32.0" text-anchor="start" font-size="9.8" font-weight="700" fill="#0a4c46">S (Tape 0″)</text><text x="201.4" y="32.0" text-anchor="end" font-size="9.8" font-weight="700" fill="#4a5f5d">N (88″)</text><rect x="50.0" y="42.9" width="151.4" height="165.1" fill="#fffefa" stroke="#162a28" stroke-width="2.0"/><rect x="50.0" y="134.0" width="96.3" height="74.0" fill="#f6efe0" stroke="#967a4b"/><rect x="50.0" y="191.7" width="96.3" height="16.3" fill="#eadbc0" stroke="#967a4b"/><rect x="146.3" y="171.9" width="55.0" height="36.1" fill="#dfeef2" stroke="#567881" stroke-width="1.4"/><text x="173.8" y="194.2" text-anchor="middle" font-size="11" font-weight="700" fill="#355861">Tub</text><rect x="84.4" y="42.9" width="61.9" height="165.1" fill="url(#noBoxHatch)" stroke="#a63620" stroke-width="1.3" stroke-dasharray="4 2"/><rect x="82.1" y="52.3" width="66.6" height="10.3" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="115.4" y="60.1" text-anchor="middle" font-size="9" font-weight="700" fill="#a63620">36″ tub zone</text><rect x="60.3" y="122.0" width="12.0" height="6.9" fill="#cceadf" stroke="#0f6a62" stroke-width="1.2"/><rect x="60.8" y="121.9" width="11" height="7" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="75.6" y="81.4" width="27.1" height="40.6" rx="12" fill="#e6f3f0" stroke="#0a4c46" stroke-width="1.5"/><text x="89.1" y="106.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0a4c46">B19</text><circle cx="62.9" cy="96.2" r="4.5" fill="#0f6a62" stroke="#fff" stroke-width="1.1"/><rect x="52.4" y="75.2" width="31.8" height="10.7" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="54.9" y="83.3" text-anchor="start" font-size="9.4" font-weight="700" fill="#0a4c46">B20-R</text><circle cx="115.4" cy="96.2" r="4.5" fill="#0f6a62" stroke="#fff" stroke-width="1.1"/><rect x="99.5" y="75.2" width="31.8" height="10.7" rx="2" fill="#fffefa" fill-opacity="0.90"/><text x="115.4" y="83.3" text-anchor="middle" font-size="9.4" font-weight="700" fill="#0a4c46">B20-L</text><text x="52.6" y="147.8" text-anchor="start" font-size="8.8" font-weight="700" fill="#0a4c46">V1 safe</text><text x="92.1" y="128.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a63620">×</text><text x="142.9" y="163.3" text-anchor="end" font-size="9.5" font-weight="700" fill="#a63620">× old 24 1/2″</text><line x1="45.0" y1="208.0" x2="50.0" y2="208.0" stroke="#162a28" stroke-width="1.2"/><text x="43.0" y="212.0" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">0″</text><line x1="45.0" y1="191.7" x2="50.0" y2="191.7" stroke="#162a28" stroke-width="1.2"/><text x="43.0" y="195.7" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">9 1/2″</text><line x1="45.0" y1="171.9" x2="50.0" y2="171.9" stroke="#162a28" stroke-width="1.2"/><text x="43.0" y="175.9" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">21″</text><line x1="45.0" y1="134.0" x2="50.0" y2="134.0" stroke="#162a28" stroke-width="1.2"/><text x="43.0" y="141.0" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">43″</text><line x1="45.0" y1="125.4" x2="50.0" y2="125.4" stroke="#162a28" stroke-width="1.2"/><text x="43.0" y="124.4" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">48″</text><line x1="45.0" y1="96.2" x2="50.0" y2="96.2" stroke="#162a28" stroke-width="1.2"/><text x="43.0" y="100.2" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">65″</text><line x1="45.0" y1="42.9" x2="50.0" y2="42.9" stroke="#162a28" stroke-width="1.2"/><text x="43.0" y="46.9" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">96″</text><line x1="50.0" y1="222.0" x2="201.4" y2="222.0" stroke="#162a28" stroke-width="1.4"/><line x1="50.0" y1="218.0" x2="50.0" y2="226.0" stroke="#162a28" stroke-width="1.2"/><text x="48.0" y="234.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#162a28">0″</text><line x1="62.9" y1="218.0" x2="62.9" y2="233.0" stroke="#162a28" stroke-width="1.2"/><text x="63.9" y="244.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#162a28">7 1/2″</text><line x1="84.4" y1="218.0" x2="84.4" y2="226.0" stroke="#162a28" stroke-width="1.2"/><text x="87.4" y="234.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#162a28">20″</text><line x1="115.4" y1="218.0" x2="115.4" y2="226.0" stroke="#162a28" stroke-width="1.2"/><text x="115.4" y="234.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#162a28">38″</text><line x1="146.3" y1="218.0" x2="146.3" y2="226.0" stroke="#162a28" stroke-width="1.2"/><text x="146.3" y="234.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#162a28">56″</text><line x1="201.4" y1="218.0" x2="201.4" y2="226.0" stroke="#162a28" stroke-width="1.2"/><text x="201.4" y="234.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#162a28">88″</text><text x="125.7" y="255.0" text-anchor="middle" font-size="9.4" font-weight="700" fill="#4a5f5d">Inches North from SW casing (0″ AFF is tile)</text><text x="230.0" y="16.0" text-anchor="start" font-size="11.8" font-weight="700" fill="#162a28">Bath East T1 &amp; Bath ceiling/switch locator</text><rect x="230" y="24" width="322" height="118" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="240.0" y="38.0" text-anchor="start" font-size="9.9" font-weight="700" fill="#4a5f5d">Facing East (N tub wall 0″ left): T1 at 73 7/16″ S (68″–78″ S)</text><text x="244.0" y="52.0" text-anchor="start" font-size="9.8" font-weight="700" fill="#0a4c46">Opt. A: 13″ horiz. (15/16″ clr)</text><rect x="256" y="95.7" width="96" height="19.4" fill="#eadbc0" stroke="#967a4b"/><rect x="289.8" y="69.1" width="32.4" height="19.8" rx="2" fill="#e6f3f0" stroke="#0f6a62" stroke-width="1.8"/><text x="404.0" y="52.0" text-anchor="start" font-size="9.8" font-weight="700" fill="#0a4c46">Opt. B: 14″ vert. (1 1/16″ clr)</text><rect x="416" y="95.7" width="96" height="19.4" fill="#eadbc0" stroke="#967a4b"/><rect x="456.1" y="55.6" width="19.8" height="32.4" rx="2" fill="#e6f3f0" stroke="#0f6a62" stroke-width="1.8"/><text x="240.0" y="128.0" text-anchor="start" font-size="9.7" font-weight="700" fill="#162a28">10 11/16″ bead · 2 7/8″ build-up (1 5/8″ fur + 1/2″ bd + 3/4″ pine)</text><text x="240.0" y="139.0" text-anchor="start" font-size="9.5" font-weight="400" fill="#4a5f5d">Rough-in leg already in wall; confirm box depth &amp; Opt. A/B on site.</text><rect x="230" y="146" width="322" height="108" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="240.0" y="160.0" text-anchor="start" font-size="10.6" font-weight="700" fill="#162a28">Bath plan locator (North up, equal scale)</text><rect x="246.0" y="167.0" width="64.9" height="79.2" fill="#f8fbf9" stroke="#162a28" stroke-width="1.7"/><rect x="246.0" y="167.0" width="64.9" height="27.0" fill="#dfeef2" stroke="#567881"/><rect x="261.3" y="244.4" width="23.4" height="4" fill="#fffefa"/><rect x="244.5" y="231.7" width="7" height="11" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="305.5" y="227.6" width="7" height="11" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><rect x="290.7" y="240.9" width="11" height="7" rx="1.5" fill="#1b5c87" stroke="#ffffff" stroke-width="1.2"/><circle cx="257.2" cy="180.5" r="4" fill="#fffefa" stroke="#0a4c46" stroke-width="1.7"/><circle cx="278.5" cy="207.5" r="4.5" fill="#fdf5e2" stroke="#1b5c87" stroke-width="1.7"/><text x="328.0" y="179.0" text-anchor="start" font-size="9.9" font-weight="700" fill="#162a28">• BFAN: 12 1/2″ E × 15″ S (from V1 LOAD)</text><text x="328.0" y="194.0" text-anchor="start" font-size="9.9" font-weight="700" fill="#162a28">• BLT: 36 1/16″ E × 45″ S (fixture not chosen)</text><text x="328.0" y="209.0" text-anchor="start" font-size="9.9" font-weight="700" fill="#1b5c87">• BSW: 16 5/16″ W of SE, 48″ AFF (2-gang)</text><text x="328.0" y="224.0" text-anchor="start" font-size="9.9" font-weight="700" fill="#0a4c46">• V1: 10″ N on West · T1: 73 7/16″ S on East</text><text x="328.0" y="239.0" text-anchor="start" font-size="9.7" font-weight="400" fill="#4a5f5d">• Door on South wall (17″–43″ E of SW)</text><text x="568.0" y="16.0" text-anchor="start" font-size="11.8" font-weight="700" fill="#162a28">Laundry East wall (Facing East)</text><text x="594.0" y="32.0" text-anchor="start" font-size="9.6" font-weight="700" fill="#0a4c46">0″ N</text><text x="670.4" y="32.0" text-anchor="end" font-size="9.6" font-weight="700" fill="#4a5f5d">36 1/4″ S</text><rect x="596.0" y="42.9" width="62.4" height="165.1" fill="#fffefa" stroke="#162a28" stroke-width="2.0"/><rect x="603.9" y="80.1" width="46.4" height="127.9" fill="#e6e9ef" stroke="#465b58" stroke-dasharray="4 2"/><rect x="620.1" y="171.9" width="14.2" height="10.3" fill="#cceadf" stroke="#0f6a62"/><line x1="627.2" y1="42.9" x2="627.2" y2="177.0" stroke="#0f6a62" stroke-width="2.2"/><rect x="623.7" y="171.5" width="7" height="11" rx="1.5" fill="#0f6a62" stroke="#ffffff" stroke-width="1.2"/><line x1="591.0" y1="208.0" x2="596.0" y2="208.0" stroke="#162a28" stroke-width="1.2"/><text x="589.0" y="212.0" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">0″</text><line x1="591.0" y1="177.0" x2="596.0" y2="177.0" stroke="#162a28" stroke-width="1.2"/><text x="589.0" y="181.0" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">18″</text><line x1="591.0" y1="42.9" x2="596.0" y2="42.9" stroke="#162a28" stroke-width="1.2"/><text x="589.0" y="46.9" text-anchor="end" font-size="9.6" font-weight="700" fill="#162a28">96″</text><text x="666.4" y="175.3" text-anchor="start" font-size="10.4" font-weight="700" fill="#0a4c46">18″ AFF (+t)</text><text x="666.4" y="189.1" text-anchor="start" font-size="9.5" font-weight="700" fill="#4a5f5d">(18 3/4″ subfl.)</text><text x="666.4" y="142.6" text-anchor="start" font-size="10.4" font-weight="700" fill="#162a28">LG WKG101HVA</text><text x="666.4" y="122.0" text-anchor="start" font-size="9.8" font-weight="400" fill="#4a5f5d">27″ × 74 3/8″</text><text x="666.4" y="79.0" text-anchor="start" font-size="10.4" font-weight="700" fill="#945d14">To JB-LAUNDRY</text><line x1="596.0" y1="222.0" x2="658.4" y2="222.0" stroke="#162a28" stroke-width="1.4"/><line x1="596.0" y1="218.0" x2="596.0" y2="226.0" stroke="#162a28" stroke-width="1.2"/><text x="596.0" y="234.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#162a28">0″</text><line x1="627.2" y1="218.0" x2="627.2" y2="233.0" stroke="#162a28" stroke-width="1.2"/><text x="627.2" y="244.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#162a28">18 1/8″</text><line x1="658.4" y1="218.0" x2="658.4" y2="226.0" stroke="#162a28" stroke-width="1.2"/><text x="658.4" y="234.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#162a28">36 1/4″</text><text x="649.2" y="256.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4a5f5d">14″–22″ S field range (roughed in)</text></svg>
+      <figcaption>Measured interior elevations and Bathroom locator at equal X and Y scale. Circuit 11 (20 A BR120, AFCI-exempt bathroom branch per CEC 210.12(B), ~112 ft in-room Yellow 12/2) splices live in JB-BATH on Wago 221-415 to the Space 11 home run (measure run); Circuit 12 (18″ AFF WashTower only) splices in JB-LAUNDRY or runs unbroken to Space 12 now.</figcaption>
+    </figure>
+    <table class="compact-table">
+      <thead>
+        <tr><th>ID</th><th>Run &amp; length</th><th>Location</th><th>Station &amp; window</th><th>Height</th><th>Box</th><th>Device, manual &amp; wiring notes</th></tr>
+      </thead>
+      <tbody><tr><td class='nowrap'><strong>V1</strong></td><td>11 · Branch 1 (18 ft)</td><td>Bath West wall</td><td>10″ N target (6″–13″ N safe zone)</td><td class='nowrap'>48″ AFF</td><td>1-gang plastic (22 cu in)</td><td>20 A slim GFCI (GFTR2); feeds BFAN on LOAD (clears 20″–56″ tub zone &amp; B19)</td></tr><tr><td class='nowrap'><strong>BFAN</strong></td><td>11 · From V1 LOAD (14 ft)</td><td>Bath NW ceiling</td><td>12 1/2″ E of W, 15″ S of N</td><td class='nowrap'>121 1/2″</td><td>Integral fan j-box</td><td>Panasonic WhisperSense FV-0511VQC1 (motion + humidity)</td></tr><tr><td class='nowrap'><strong>T1</strong></td><td>11 · Branch 2 (22 ft)</td><td>Bath East wall</td><td>73 7/16″ S of tub (68″–78″ S)</td><td class='nowrap'>13″ A / 14″ B</td><td>1-gang plastic (2 7/8″ build)</td><td>20 A slim GFCI on LINE (bidet; leg roughed in); Opt. A horiz. / B vert. OPEN</td></tr><tr><td class='nowrap'><strong>BSW</strong></td><td>11 · Branch 3 (16 ft)</td><td>South East pier</td><td>16 5/16″ W of SE (12″–20″ W)</td><td class='nowrap'>48″ AFF</td><td>Deep 2-gang plastic (32 cu in)</td><td>Gang 1: Lutron MS-VPS2H (white lead to neutral); Gang 2: B20 switch</td></tr><tr><td class='nowrap'><strong>BLT</strong></td><td>11 · From BSW G1 (16 ft)</td><td>Bath ceiling</td><td>36 1/16″ E of W, 45″ S of N</td><td class='nowrap'>121 1/2″</td><td>Southwire MSBFAN (24 cu in)</td><td>Main ceiling fixture (model not chosen yet), switched by MS-VPS2H</td></tr><tr><td class='nowrap'><strong>B20-R / L</strong></td><td>11 · From BSW G2 (26 ft)</td><td>Bath West wall</td><td>7 1/2″ N (R) &amp; 38″ N (L)</td><td class='nowrap'>65″ AFF</td><td>Two 4″ round plastic (1 1/2″+ deep)</td><td>AllModern Evelien sconces (R/L facing mirror, 18+ cu in), 4× GE T10 LEDs</td></tr><tr><td class='nowrap'><strong>LAUN</strong></td><td>12 · To Space 12 now</td><td>Laundry East back</td><td>18 1/8″ S ctr (14″–22″ S)</td><td class='nowrap'>18″ AFF (+3/4″)</td><td>Roughed-in 1-gang (stays)</td><td>Plain 20 A TR duplex for LG WKG101HVA; JB-LAUNDRY (or unbroken) to BRN120A1CS</td></tr></tbody>
+    </table>
+    <div class="callout hold">
+      <strong>Mandatory West-wall check before drywall — V1 tub zone (CEC 406.9(C)):</strong> The prohibited 36″ bathtub zone (20″–56″ N) extends down to 0″ AFF floor, and mirror cabinet B19 spans 14 7/8″–30 5/8″ N (50″ AFF bottom) above the 43″ wainscot cap. Confirm shifting V1 from the old 24 1/2″ N mark into the green safe zone at <strong>6″–13″ N (10″ N target) × 48″ AFF</strong> (at least 2 3/4″ clear above the 43″ wainscot cap).
+    </div>
+    
+  <footer>
+    <span>Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span>Sheet E-09 · Page 9 of 12</span>
+  </footer>
+</section>
+<section class="sheet canvas-page" id="E-10">
+  <div class="kicker">
+    <span>1231 11th Ave · Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span><span class="sheet-badge">E-10</span> &nbsp; One-Pass Wiring</span>
+  </div>
+  <h1>E-10 · Five (or six) attic metal boxes, guard strips, room lights &amp; roles</h1>
+  <p class="intro">Complete CEC 314.16(B) box-fill arithmetic, 1×2 wood guard strips (CEC 334.23 / CEC 320.23(A)), Hallway switch Options A and B, and the licensed-electrician vs. crew split.</p>
+  
+    <figure>
+      <svg role="img" aria-label="Attic 1x2 wood cable guard strips, Hallway Options A and B, and one-pass direct NM-B home runs and splices" viewBox="0 0 780 294" xmlns="http://www.w3.org/2000/svg"><title>Attic 1x2 wood cable guard strips, Hallway Options A and B, and one-pass direct NM-B home runs and splices</title><defs>
+      <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#0f6a62"/>
+      </marker>
+      <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#1b5c87"/>
+      </marker>
+      <marker id="arrPurp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#6b3fa0"/>
+      </marker>
+      <marker id="arrAmb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#945d14"/>
+      </marker>
+      <pattern id="noBoxHatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <rect width="7" height="7" fill="#fdece8"/>
+        <line x1="0" y1="0" x2="0" y2="7" stroke="#a63620" stroke-width="1.4" opacity="0.55"/>
+      </pattern>
+      
+    </defs><rect x="0" y="0" width="780" height="294" fill="#f4f7f5" rx="4"/><rect x="10" y="10" width="366" height="128" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="22.0" y="28.0" text-anchor="start" font-size="12.4" font-weight="700" fill="#162a28">Attic 1×2 wood guard strips (within 6 ft of hatch/walk)</text><rect x="24" y="36" width="338" height="8" fill="#d9c6a0" stroke="#967a4b"/><text x="193.0" y="56.0" text-anchor="middle" font-size="11.2" font-weight="700" fill="#a63620">Flat roof deck: screw into joists only (no roof screws)</text><rect x="38" y="88" width="18" height="30" fill="#eadbc0" stroke="#967a4b"/><rect x="124" y="88" width="18" height="30" fill="#eadbc0" stroke="#967a4b"/><rect x="218" y="88" width="18" height="30" fill="#eadbc0" stroke="#967a4b"/><rect x="308" y="88" width="18" height="30" fill="#eadbc0" stroke="#967a4b"/><rect x="58" y="80" width="16" height="8" fill="#cfe0d8" stroke="#0a4c46"/><rect x="88" y="80" width="16" height="8" fill="#cfe0d8" stroke="#0a4c46"/><circle cx="81" cy="84" r="4" fill="#0f6a62"/><text x="90.0" y="130.0" text-anchor="middle" font-size="11.2" font-weight="700" fill="#162a28">1 cable: 1×2 flat (3/4″)</text><rect x="240" y="70" width="9" height="18" fill="#cfe0d8" stroke="#0a4c46"/><rect x="268" y="70" width="9" height="18" fill="#cfe0d8" stroke="#0a4c46"/><circle cx="258" cy="84" r="4" fill="#0f6a62"/><circle cx="258" cy="75" r="4" fill="#945d14"/><text x="272.0" y="130.0" text-anchor="middle" font-size="11.2" font-weight="700" fill="#162a28">Crossings: on edge (1 1/2″)</text><rect x="386" y="10" width="384" height="128" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="398.0" y="27.0" text-anchor="start" font-size="12.4" font-weight="700" fill="#162a28">Circuit 8 Hallway lights: both options drawn (OPEN)</text><text x="398.0" y="45.0" text-anchor="start" font-size="11" font-weight="700" fill="#0a4c46">Opt. A (rec.): 2 switches + 36 ft White 14/3 + neutral at both</text><rect x="398" y="52" width="64" height="20" rx="2" fill="#e6f3f0" stroke="#0a4c46"/><text x="430.0" y="66.0" text-anchor="middle" font-size="10.4" font-weight="700" fill="#162a28">Light box</text><rect x="501" y="52" width="46" height="20" rx="2" fill="#e6f3f0" stroke="#0a4c46"/><text x="524.0" y="66.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#162a28">Sw 1</text><rect x="587" y="52" width="46" height="20" rx="2" fill="#e6f3f0" stroke="#0a4c46"/><text x="610.0" y="66.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#162a28">Sw 2</text><circle cx="684" cy="62" r="7.5" fill="#fffefa" stroke="#0f6a62" stroke-width="2"/><text x="684.0" y="81.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#162a28">Lt 2</text><circle cx="738" cy="62" r="7.5" fill="#fffefa" stroke="#0f6a62" stroke-width="2"/><text x="738.0" y="81.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#162a28">Lt 1</text><line x1="462" y1="62" x2="501" y2="62" stroke="#0f6a62" stroke-width="2.2"/><line x1="547" y1="62" x2="587" y2="62" stroke="#a63620" stroke-width="2.6"/><line x1="633" y1="62" x2="676" y2="62" stroke="#0f6a62" stroke-width="2.2"/><line x1="692" y1="62" x2="730" y2="62" stroke="#0f6a62" stroke-width="2.2"/><text x="398.0" y="97.0" text-anchor="start" font-size="11" font-weight="700" fill="#162a28">Opt. B: 1 switch by Front Door 4 (White 14/2 only, ~48 ft)</text><rect x="398" y="103" width="64" height="20" rx="2" fill="#f3f6f5" stroke="#162a28"/><text x="430.0" y="117.0" text-anchor="middle" font-size="10.4" font-weight="700" fill="#162a28">Light box</text><rect x="501" y="103" width="46" height="20" rx="2" fill="#f3f6f5" stroke="#162a28"/><text x="524.0" y="117.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#162a28">Sw 1</text><circle cx="626" cy="113" r="7.5" fill="#fffefa" stroke="#0f6a62" stroke-width="2"/><text x="626.0" y="132.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#162a28">Lt 1</text><circle cx="710" cy="113" r="7.5" fill="#fffefa" stroke="#0f6a62" stroke-width="2"/><text x="710.0" y="132.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#162a28">Lt 2</text><line x1="462" y1="113" x2="501" y2="113" stroke="#0f6a62" stroke-width="2.2"/><line x1="547" y1="113" x2="618" y2="113" stroke="#0f6a62" stroke-width="2.2"/><line x1="634" y1="113" x2="702" y2="113" stroke="#0f6a62" stroke-width="2.2"/><rect x="10" y="146" width="760" height="140" rx="4" fill="#fffefa" stroke="#b5c8c4"/><text x="22.0" y="164.0" text-anchor="start" font-size="12.4" font-weight="700" fill="#162a28">One-pass live splices &amp; direct NM-B home runs (Conduits A &amp; D and THHN transition retired)</text><rect x="24" y="176" width="196" height="20" rx="3" fill="#fdf5e2" stroke="#945d14" stroke-width="1.5"/><text x="122.0" y="190.0" text-anchor="middle" font-size="10.4" font-weight="700" fill="#162a28">JB-COMMON (32 5/8 / 42)</text><line x1="220" y1="186" x2="354" y2="186" stroke="#945d14" stroke-width="2.2" marker-end="url(#arrAmb)"/><text x="287.0" y="183.0" text-anchor="middle" font-size="9.8" font-weight="700" fill="#945d14">2× 12/2 (#9, #10)</text><rect x="24" y="206" width="196" height="20" rx="3" fill="#fdf5e2" stroke="#945d14" stroke-width="1.5"/><text x="122.0" y="220.0" text-anchor="middle" font-size="10.4" font-weight="700" fill="#162a28">JB-BATH (22 1/2 / 42)</text><line x1="220" y1="216" x2="354" y2="216" stroke="#945d14" stroke-width="2.2" marker-end="url(#arrAmb)"/><text x="287.0" y="213.0" text-anchor="middle" font-size="9.8" font-weight="700" fill="#945d14">1× 12/2 (#11)</text><rect x="24" y="236" width="196" height="20" rx="3" fill="#fdf5e2" stroke="#945d14" stroke-width="1.5"/><text x="122.0" y="250.0" text-anchor="middle" font-size="10.4" font-weight="700" fill="#162a28">JB-LAUNDRY (13 1/2 / 30 1/4)</text><line x1="220" y1="246" x2="354" y2="246" stroke="#945d14" stroke-width="2.2" marker-end="url(#arrAmb)"/><text x="287.0" y="243.0" text-anchor="middle" font-size="9.8" font-weight="700" fill="#945d14">1× 12/2 (#12)</text><rect x="24" y="264" width="196" height="20" rx="3" fill="#e6f3f0" stroke="#0f6a62" stroke-width="1.5"/><text x="122.0" y="278.0" text-anchor="middle" font-size="10.4" font-weight="700" fill="#162a28">Light Box (29 / 42 cu in)</text><line x1="220" y1="274" x2="354" y2="274" stroke="#0f6a62" stroke-width="2.2" marker-end="url(#arrTeal)"/><text x="287.0" y="271.0" text-anchor="middle" font-size="9.8" font-weight="700" fill="#0f6a62">1× 14/2 (#8 + 4 rms)</text><rect x="358" y="176" width="198" height="104" rx="4" fill="#fbf4e2" stroke="#967a4b" stroke-width="1.6"/><text x="457.0" y="194.0" text-anchor="middle" font-size="11.4" font-weight="700" fill="#967a4b">North-half top plate &amp; clamps</text><text x="457.0" y="211.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#162a28">• 9–12: 2 fire-caulked holes</text><text x="457.0" y="226.0" text-anchor="middle" font-size="10.1" font-weight="700" fill="#4a5f5d">  (2 cables/hole, 2× 2-cable clamps)</text><text x="457.0" y="243.0" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0a4c46">• #8 Light: own 3/4″ hole + clamp</text><text x="457.0" y="260.0" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0a4c46">• 2B, 6, 7: N edge 1″ hole + clamp</text><text x="457.0" y="274.0" text-anchor="middle" font-size="10.1" font-weight="700" fill="#162a28">• Center: 1 1/4″ EMT B (+C OPEN)</text><line x1="556" y1="228" x2="584" y2="228" stroke="#0a4c46" stroke-width="2.6" marker-end="url(#arrTeal)"/><rect x="588" y="176" width="170" height="104" rx="4" fill="#dfe6e4" stroke="#162a28" stroke-width="1.8"/><text x="673.0" y="195.0" text-anchor="middle" font-size="12" font-weight="700" fill="#162a28">Dining Subpanel</text><text x="673.0" y="212.0" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0a4c46">Land 1–12 now</text><text x="673.0" y="228.0" text-anchor="middle" font-size="10.6" font-weight="700" fill="#a63620">South KO: 80 A feeder</text><text x="673.0" y="244.0" text-anchor="middle" font-size="10" font-weight="700" fill="#4a5f5d">(3× #4 + #8 Cu, 1″ EMT)</text><text x="673.0" y="260.0" text-anchor="middle" font-size="10" font-weight="700" fill="#162a28">Main-lug-only (80 A brk</text><text x="673.0" y="274.0" text-anchor="middle" font-size="10" font-weight="700" fill="#162a28">downstairs; 13–20 spare)</text></svg>
+      <figcaption>Eight attic boxes become five (or six if Conduit C is run); JB-CONDUIT-A and JB-CONDUIT-D are retired. Every attic box is bonded metal (#10-32 green ground screw + pigtail, CEC 314.29 reachable, 1 1/2″+ below roof deck). Room-light 14/2 feeds (Dining ~43 ft, Living ~58 ft, Bedroom ~44 ft, Hallway ~45 ft + 36 ft 14/3 Opt. A or ~48 ft Opt. B; neutral at every switch, CEC 404.2(C)) splice live in Kitchen Light Box now.</figcaption>
+    </figure>
+    <table class="compact-table">
+      <thead>
+        <tr><th>Metal attic box</th><th>Location</th><th>Size</th><th>Cap.</th><th>Fill (cu in)</th><th>CEC 314.16(B) arithmetic (#14: 2, #12: 2 1/4, over 4 EGC +1/4)</th><th>Connectors / pull string</th></tr>
+      </thead>
+      <tbody><tr><td class='nowrap'><strong>JB-CONDUIT-B</strong></td><td>Above panel (top ctr B)</td><td>6″×6″×4″ screw-cover metal</td><td class='num'>144</td><td class='num'><strong>0 (17 1/2)</strong></td><td>Empty now (future 3× #6 + 1× #10 range: 3×5 + 2 1/2; resize CEC 314.28 if #4+)</td><td>Pull string, blank cover</td></tr><tr><td class='nowrap'><strong>JB-CONDUIT-C (OPEN)</strong></td><td>Above panel (2 5/8″ S)</td><td>6″×6″×4″ screw-cover metal</td><td class='num'>144</td><td class='num'><strong>0</strong></td><td>Installed if 2 top spares are run (OPEN: 1 or 2 spares; seal KO if 1 spare)</td><td>Pull string, blank cover</td></tr><tr><td class='nowrap'><strong>Kitchen Light Box</strong></td><td>Above panel, N end (#8)</td><td>4-11/16″×2-1/8″ metal</td><td class='num'>42</td><td class='num'><strong>29</strong></td><td>6× 14/2 spliced live now: 12×2 (24) + 6 EGC [1 1/2×2] (3) + clamp (2)</td><td>6× Wago 221-415 (2 bridged/bus)</td></tr><tr><td class='nowrap'><strong>JB-COMMON</strong></td><td>Attic spine (9 &amp; 10)</td><td>4-11/16″×2-1/8″ metal</td><td class='num'>42</td><td class='num'><strong>32 5/8</strong></td><td>6× 12/2 live now (4 legs + 2 home runs): 12×2 1/4 (27) + 6 EGC (3 3/8) + clamp (2 1/4)</td><td>4× 221-413 + 2× 221-415 + jumper</td></tr><tr><td class='nowrap'><strong>JB-BATH</strong></td><td>Above Bath (#11)</td><td>4-11/16″×2-1/8″ metal</td><td class='num'>42</td><td class='num'><strong>22 1/2</strong></td><td>4× 12/2 live now (V1, T1, BSW + Space 11 run): 8×2 1/4 (18) + 4 EGC (2 1/4) + clamp (2 1/4)</td><td>3× Wago 221-415</td></tr><tr><td class='nowrap'><strong>JB-LAUNDRY</strong></td><td>Above Laundry (#12)</td><td>4″×2-1/8″ metal (stock)</td><td class='num'>30 1/4</td><td class='num'><strong>13 1/2</strong></td><td>2× 12/2 live now (18″ leg + Space 12 run, or unbroken): 4×2 1/4 (9) + EGC (2 1/4) + clamp (2 1/4)</td><td>2× 221-412 + 1× 221-413</td></tr></tbody>
+    </table>
+    <div class="callout">
+      <strong>Who does what (one pass):</strong>
+      <p><strong>Licensed electrician:</strong> verify meter-bank demand, upgrade Unit 4 main from 40 A to 100 A and replace worn tenant mains as existing service conductors allow, verify 100 A bus/conductors feeding the 80 A 2-pole subpanel breaker, blank retired old-panel circuits keeping only the traced laundry-closet light, verify water/gas bonding, run 1″ EMT 80 A south-side feeder, set panel flush at 65″ AFF (floating neutral, bonded ground bar), and land/torque breakers 1–12 + filler plates on spares 13–20 + source/fault-current/1–20 labels. <strong>Crew (greenlit now) / electrician:</strong> pull &amp; tag all 12/2 and 14/2 runs (18″ panel tails, 8″ box tails), splice attic boxes &amp; drop 9–12 via two north-half fire-caulked holes, confirm who sets top spare B (+C if run), capture open-wall tape photos.</p>
+    </div>
+    
+  <footer>
+    <span>Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span>Sheet E-10 · Page 10 of 12</span>
+  </footer>
+</section>
+<section class="sheet canvas-page" id="E-11">
+  <div class="kicker">
+    <span>1231 11th Ave · Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span><span class="sheet-badge">E-11</span> &nbsp; One-Pass Wiring</span>
+  </div>
+  <h1>E-11 · Open owner choices and OEM appliance manual directory</h1>
+  <p class="intro">Every open decision stays printed as OPEN with its recommendation; every named appliance, fixture, breaker, and box links directly to its verified manual PDF.</p>
+  
+    <h2>Open owner choices (printed as OPEN with one recommendation; Disposal &amp; Range protection settled)</h2>
+    <table class="compact-table">
+      <thead><tr><th>Open item</th><th>Viable options in this set</th><th>Built now either way</th><th>Recommended</th></tr></thead>
+      <tbody><tr><td class='nowrap'><strong>1 · Top spare conduits</strong></td><td>Run 1 spare (Conduit B 1 1/4″ center) vs 2 spares (B + Conduit C 2 5/8″ S)</td><td>Conduit B &amp; JB-CONDUIT-B set; seal C KO if 1</td><td class='nowrap'>Two 1 1/4″ spares (B &amp; C)</td></tr><tr><td class='nowrap'><strong>2 · Dishwasher (Brk 4)</strong></td><td>24″ finished-front dishwasher (51″–75″ W; model not chosen yet)</td><td>20 A 12/2 &amp; left under-sink GFCI at 79″ W</td><td class='nowrap'>Confirm model pre-hookup</td></tr><tr><td class='nowrap'><strong>3 · Kitchen lights (8)</strong></td><td>2 plain LED+ dimmers + draft 5× 4″ regressed ICAT JA8 cans &amp; P1 (7″–11″ shade, 68″–72″ AFF)</td><td>SW-ENTRY + 3 cables now; holes &amp; P1 box after cabs</td><td class='nowrap'>Plain sliders; ~9″ shade</td></tr><tr><td class='nowrap'><strong>4 · West ledge &amp; N/step walls</strong></td><td>West ledge form (3 forms) &amp; blocking (~2″ above taped W1, W2); N/step wall rule</td><td>W1 &amp; W2 stay on West wall (horiz.); hold West board</td><td class='nowrap'>Pick ledge form; check N/step</td></tr><tr><td class='nowrap'><strong>5 · Room switches &amp; Hall (8)</strong></td><td>Room dimmers vs switches; Hall Opt. A (2 switches, 14/3) vs B (1); old re-feeds</td><td>Neutral at switches; trace kept laundry light</td><td class='nowrap'>Dimmers; Hall Opt. A</td></tr><tr><td class='nowrap'><strong>6 · Bath T1, V1 &amp; BLT (11)</strong></td><td>T1 Opt. A horiz. 13″ vs B vert. 14″; shift V1 to 6″–13″ N; BLT fixture OPEN</td><td>Confirm V1 move &amp; T1 box depth pre-drywall</td><td class='nowrap'>T1 Opt. A; V1 at 10″ N</td></tr><tr><td class='nowrap'><strong>7 · Closet low-volt. &amp; runs</strong></td><td>Bedroom closet low-voltage cable; unmeasured 9–12 home runs &amp; 1×2 strips</td><td>Route low-volt. to attic; measure real runs</td><td class='nowrap'>Coil spare; measure runs</td></tr></tbody>
+    </table>
+    <h2>OEM appliance &amp; device manual directory (Dishwasher, Kitchen lights &amp; Bath BLT models not chosen yet)</h2>
+    <table class="compact-table">
+      <thead><tr><th>Role / circuit</th><th>Exact make &amp; model</th><th>Key electrical requirement</th><th>Project library PDFs</th></tr></thead>
+      <tbody><tr><td class='nowrap'><strong>Subpanel &amp; lock-off</strong></td><td>Eaton BRP20L125G (BRPX2A20L1F) &amp; BRLWCS</td><td>125 A 20-space main-lug; #7 handle lock</td><td><a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Eaton-BRP20L125G-Spec-Sheet.pdf">Panel PDF</a> · <a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Eaton-BRP20L125G-and-BRLWCS-OEM-Spec-Reference.pdf">Lock PDF</a></td></tr><tr><td class='nowrap'><strong>Branch breakers</strong></td><td>Eaton BRN120AFCS, BRN115AFCS, BRN120A1CS, BR120</td><td>BRN coiled white pigtail to neutral bar; BR120 on #11</td><td><a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Eaton-Type-BR-AFCI-DF-Breaker-Spec-Sheet.pdf">Breakers PDF</a></td></tr><tr><td class='nowrap'><strong>Wall GFCI &amp; Wago</strong></td><td>Leviton Slim GFTR2 / GFTR1 &amp; Wago 221-412/413/415</td><td>LINE-only GFCIs (V1 LOAD feeds BFAN); 20 A levers</td><td><a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Leviton-GFTR2-Slim-GFCI-Spec-Sheet.pdf">GFTR2 PDF</a> · <a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Leviton-GFTR2-GFTR1-Installation-Instructions.pdf">Install</a> · <a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Wago-221-Series-Datasheet.pdf">Wago PDF</a></td></tr><tr><td class='nowrap'><strong>Fridge (#3) &amp; Range (#6)</strong></td><td>Haier QJS15HYRFS, Viking VGCC5304BSS, HardieBacker 500</td><td>12″ flush box (#3); 4 ft cord in right base (#6)</td><td><a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Haier-QJS15HYRFS-Installation-Manual.pdf">Haier PDF</a> · <a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Viking-VGCC5304BSS-Installation-Manual.pdf">Viking PDF</a> · <a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/HardieBacker-500-Installation-Guide.pdf">Board</a></td></tr><tr><td class='nowrap'><strong>Hood (#7) &amp; Disp. ref (#5)</strong></td><td>Zephyr Savona ZSA-E30AS &amp; tenant disposal ref.</td><td>415 W hardwire 83″–86″ (#7); #5 unswitched 15 A GFCI</td><td><a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Zephyr-ZSA-E30AS-Installation-Manual.pdf">Zephyr PDF</a> · <a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/InSinkErator-Badger-Disposal-Installation-Manual.pdf">Disp. Ref</a> · <a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/InSinkErator-SinkTop-Air-Switch-STS-Installation-Manual.pdf">Air Ref</a></td></tr><tr><td class='nowrap'><strong>Bath (#11) &amp; mirror</strong></td><td>Panasonic FV-0511VQC1, Lutron MS-VPS2H, Evelien W009505111, GE T10, Ebern B19</td><td>Fan on V1 LOAD; MS-VPS2H white to N; B19 50″ AFF bot.</td><td><a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Panasonic-FV-0511VQC1-Installation-Instructions.pdf">Fan</a> · <a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Lutron-MS-OPS2-MS-VPS2-Vacancy-Switch-Spec-Sheet.pdf">Lutron</a> · <a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/AllModern-W009505111-Evelien-Sconce-Spec-Reference.pdf">Sconce</a> · <a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/GE-Relax-HD-T10-E26-LED-Bulb-Spec-Reference.pdf">Bulb</a> · <a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Ebern-W117828521-Medicine-Cabinet-Spec-Reference.pdf">B19</a></td></tr><tr><td class='nowrap'><strong>Laundry (#12) &amp; wall boxes</strong></td><td>LG WKG101HVA, Southwire MSB1G &amp; MSBFAN, Kidde P3010CU</td><td>Two 120 V plugs on 18″ duplex; sealed Kidde units (0 spaces)</td><td><a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/LG-WKG101HVA-Builder-Spec-Sheet.pdf">LG PDF</a> · <a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Southwire-MSB1G-Adjustable-Box-Spec-Sheet.pdf">MSB1G</a> · <a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Southwire-MSBFAN-Fan-Fixture-Box-Spec-Sheet.pdf">MSBFAN</a> · <a href="https://tisa-a11y.github.io/unit4-wiki-pages/documents/manuals/Kidde-P3010CU-10Yr-Sealed-Smoke-CO-User-Guide.pdf">Kidde</a></td></tr></tbody>
+    </table>
+    <p><strong>Old-panel retirement direction:</strong> Retire and blank all old-panel circuits except the existing <strong>laundry-closet light circuit</strong> (physical trace &amp; breaker label unverified; do not disconnect until traced; room outlets now wire on circuits 9 and 10, bathroom on 11, laundry on 12, and non-kitchen room lights join circuit 8 in the Kitchen Light Box in one pass). Two 10-year Kidde P3010CU alarms and the bedroom-closet low-voltage cable take 0 subpanel spaces.</p>
+    
+  <footer>
+    <span>Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span>Sheet E-11 · Page 11 of 12</span>
+  </footer>
+</section>
+<section class="sheet canvas-page" id="E-12">
+  <div class="kicker">
+    <span>1231 11th Ave · Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span><span class="sheet-badge">E-12</span> &nbsp; One-Pass Wiring</span>
+  </div>
+  <h1>E-12 · Whole-unit one-pass materials takeoff and pre-close checklist</h1>
+  <p class="intro">Consolidated single-pass rough-in quantities (unmeasured runs marked measure runs / verify stock) and open-wall verification gates before drywall.</p>
+  
+    <h2>Consolidated one-pass materials takeoff (Conduits A &amp; D and #12 THHN transition retired; check onsite stock first)</h2>
+    <table class="compact-table">
+      <thead><tr><th>Category</th><th>Specification &amp; one-pass circuit allocation</th><th>Planned quantity</th></tr></thead>
+      <tbody><tr><td class='nowrap'><strong>Yellow 12/2 Cu NM-B</strong></td><td>Kitchen (1, 2A, 2B, 3, 4: ~107 ft; 124 ft w/ 15% waste) + Room legs (9: ~173 ft, 10: ~93 ft, 11: ~112 ft) + 4 home runs 9–12 to panel</td><td class='nowrap'><strong>~502 ft + measure 9–12 runs</strong></td></tr><tr><td class='nowrap'><strong>White 14/2 &amp; 14/3 NM-B</strong></td><td>Kitchen (5, 6, 7 + SW-ENTRY: ~100 ft; 115 ft w/ waste; cans/P1 after cabs) + Room lights (~190 ft 14/2) + Hall Opt. A (36 ft 14/3)</td><td class='nowrap'><strong>~305 ft+ 14/2 · 36 ft 14/3</strong></td></tr><tr><td class='nowrap'><strong>80 A feeder (electrician)</strong></td><td>3× #4 AWG Cu + 1× #8 AWG Cu ground in 1″ EMT into south-side KO via centered 1 3/8″ south-stud bore, plastic insulating bushing</td><td class='nowrap'><strong>Electrician south-side run</strong></td></tr><tr><td class='nowrap'><strong>Spare EMT &amp; fittings</strong></td><td>1 or 2× 10 ft of 1 1/4″ EMT (Conduit B, and C if run) + 1× 10 ft of 1″ EMT (future range wall drop), insulated connectors, steel plate strap, pull strings (A, D &amp; #12 THHN retired)</td><td class='nowrap'><strong>2 or 3 EMT sticks + fittings</strong></td></tr><tr><td class='nowrap'><strong>Bonded metal boxes</strong></td><td>1 or 2× 6×6×4″ screw-cover (B, and C if run); 4× 4-11/16″×2-1/8″ + covers (Light, Common, Bath + future range wall box); 1× 4″×2-1/8″ (stock, Laundry); ground screws; backer</td><td class='nowrap'><strong>5 or 6 attic + 1 wall metal</strong></td></tr><tr><td class='nowrap'><strong>Plastic wall/ceiling boxes</strong></td><td>20–22+ cu in 1-gang boxes (MSB1G 18 1/2 cu in on 1-cable ends only), 3× deep 2-gang (32–34 cu in), 2× 4″ round sconce (1 1/2″+ deep), 5× 4″ IC JA8 cans + metal P1 box</td><td class='nowrap'><strong>Verify onsite stock first</strong></td></tr><tr><td class='nowrap'><strong>Eaton BR pigtail breakers</strong></td><td>BRP20L125G on site; 5× BRN120AFCS (1, 2, 4, 9, 10), 4× BRN115AFCS (5, 6, 7, 8), 2× BRN120A1CS (3, 12), 1× BR120 (11), 1× BRLWCS (#7), filler plates on 13–20</td><td class='nowrap'><strong>12 owner breakers + lock</strong></td></tr><tr><td class='nowrap'><strong>Devices, Wagos &amp; framing</strong></td><td>8× 20 A GFTR2, 2× 15 A GFTR1 (5, 6), 12× 20 A TR, MS-VPS2H, plain switches/dimmers, 2× Kidde P3010CU; Wago 221-412/413/415; 1/16″ nail plates, fire caulk, West ledge blocking (OPEN) &amp; 2×4 crown blocking, 1×2 wood guard strips</td><td class='nowrap'><strong>Measure runs / verify stock</strong></td></tr></tbody>
+    </table>
+    <div class="two">
+      <div class="callout">
+        <strong>Pre-close check — Kitchen, blocking &amp; subpanel bay:</strong>
+        <ul>
+          <li>Subfloor build-up <strong>+t (~3/4″)</strong> confirmed; E1/E2/S1/S2 at <strong>42″ AFF</strong>; West range wall <strong>W1 &amp; W2</strong> stay near current West-wall spots (made horizontal, field-taped — see Kitchen Electrical Plan &amp; West Range Wall Plan); under-sink 2-gang at <strong>78 1/2″–80″ W</strong>.</li>
+          <li>East <strong>13″–27 1/2″ N × 53″–77″ AFF</strong> screw-free; flat 2×4 crown blocking (13″–27 1/2″ N); West <strong>1/2″ HardieBacker</strong> floor-to-crown behind range + full width above counter (1/2″ drywall behind base cabinets; hold board until ledge form &amp; blocking set); cables 1 1/4″+ behind stud faces.</li>
+          <li>SW-ENTRY + 3 cables roughed in; <strong>no kitchen ceiling light holes and no braced P1 box</strong> until ceiling drywall &amp; cabinets are in. Keep Dining subpanel stud-bay collar open for south-side feeder &amp; top spares.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <strong>Pre-close check — Rooms 9–12, attic &amp; panel landing:</strong>
+        <ul>
+          <li>All 9–12 home runs spliced live in JB-COMMON, JB-BATH, JB-LAUNDRY and dropped via two north-half fire-caulked holes (2/hole); 4 room lights spliced live in Kitchen Light Box.</li>
+          <li>BRN coiled white pigtails on isolated neutral bar (1 white wire/hole, green bond screw out); separate ground bar bonded; under-sink 4 &amp; 5 neutrals separate.</li>
+          <li>1×2 wood guard strips screwed to joists only within 6 ft of hatch/walkway; Bath V1 in 6″–13″ N safe zone; 18″ panel tails, 8″ box tails, open-wall tape photos captured.</li>
+        </ul>
+      </div>
+    </div>
+    
+  <footer>
+    <span>Unit 4 Whole-Unit Electrical · Builder Plan</span>
+    <span>Sheet E-12 · Page 12 of 12</span>
+  </footer>
+</section>
+  </main>
+  <script src="../../plans/vendor/u4-live-ai-widget.js"></script>
+  <script src="../../plans/vendor/u4-pin-dragger.js"></script>
+</body>
+</html>

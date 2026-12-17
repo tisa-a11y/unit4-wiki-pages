@@ -1,55 +1,92 @@
-# SAVE POINT · Unit 4 Whole-Unit Electrical Builder Plan & Interactive Plan (`E-01..E-06A`)
+# SAVE POINT · Unit 4 Whole-Unit Electrical Builder Plan & Interactive Plan (`E-01`–`E-12`)
 
-- **Date (`date -u`):** `2026-12-08T07:50:00Z` (`2026-12-07` PT · Staged `Rev R12` incl. `[RUL-20261207-32..43, -46..52]`)
-- **Branch:** `feat/electrical-two-counters-no-smoke-lv-20261207` (staged git-first save point; `0` merge to `main`; owner decides publication `[RUL-20261206-11, RUL-20261207-39]`)
-- **Plan Types (`[RUL-20261207-47]`):** **Builder Plan** (`builder-en.html`, `builder-es.html` -> `builder-en.pdf`, `builder-es.pdf`, 16 sheets `E-01..E-06A`, synced with `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_{EN,ES}.html` and `wiki-pdfs/2026-11-29_U4_Electrical_Master-Sheets_RevR9_{EN,ES}.pdf`) and **Interactive Plan** (`index.html`, `whole-unit-elec-guide.js`, `master-details.js`).
+- **Date (`date -u`):** `2026-12-17T23:22:00Z` (`2026-12-17 15:22 PT` · Published to `origin/main` on owner approval `[RUL-20261217-104]` after applying `[RUL-20261217-84]` & `[RUL-20261217-85]` removing attic furnace, attic outlet, and attic lights & promoting circuits 11–14 to spaces 9–12, plus embedded TrueType `Arial` PDF rendering fix, task `unit4-3d4`)
+- **Last Checked `electrical/SPEC.md` Schedule Table (lines 135–149) & `kitchen/SPEC.md` West Range Wall Rule (lines 216–227):** `2026-12-17T23:22:00Z`
+- **Author Seat & Model:** Google Antigravity desktop (`ag-mbp-4db2e1f7`), **Gemini 4 Carbon (High)** (`0` subagents used).
+- **Branch & PR:** `electrical-r15-one-pass-redraw` (PR `#71` — **PUBLISHED LIVE to `origin/main`** on owner approval `[RUL-20261217-104]`; Spanish editions skipped/on hold per owner directive `2026-12-17`).
+- **Handoff Chain:**
+  1. Owner greenlight record: `to-triage/2026-12-16_tisa_owner_Dining-Subpanel-Single-Pass-Whole-Unit-Wiring-Greenlight` (`1rzzSULsNphPz4y6OJRxOF7OVI3eF47iwAvMDYSS2yR8`)
+  2. Governing specs: `electrical/SPEC.md` (lines 3–64 & 127–151) and `kitchen/SPEC.md` ("West range wall ledge and counter outlets: CURRENT RULE", lines 216–227)
+  3. Root handoff & sweep: `03 Audits/2026-12-16_Root_Electrical-R15-One-Pass-Redraw_Handoff-to-Antigravity.md` and `03 Audits/2026-12-17_Root_Breaker-Number-Reconciliation_Sweep_R1.md`
+  4. Beads work record: `unit4-3d4` (folding `unit4-ehd` and `unit4-d34.5`)
 
-## 1. Files & Hashes
-
-- **Notice update (`unit4-3d4`):** Replaced the 1-page read-first notice sheet (`#R15-NOTICE`, EN in `builder-en.html`, ES in `builder-es.html`) at the front of the Whole-Unit Electrical Builder Plan with an 8-point plain-name notice warning that these older sheets print old breaker numbers and giving the current Dining Subpanel breaker list plus one-pass wiring rules, updated the compact top banner on `index.html`, and rebuilt `builder-en.pdf` / `builder-es.pdf` (`17` pages; sheets `E-01..E-06A` unchanged).
+## 1. Files & SHA-256 Hashes (Steps 1 & 2)
 
 | Artifact | Path | Pages | SHA-256 |
-|---|---|---|---|
-| Builder Plan HTML (EN) | `plans/whole-unit-electrical/builder-en.html` | 17 (`R15-NOTICE`, `E-01..E-06A`) | `e2ca5a0b9bbb81942ef515cd518686f48de97e9152b07e7d1d13f14d2d73cd07` |
-| Builder Plan HTML (ES) | `plans/whole-unit-electrical/builder-es.html` | 17 (`R15-NOTICE`, `E-01..E-06A`) | `7afc9590c1f8b23608f730cb5cf333e97039b73388342e3c13cbfebaef2fd8a3` |
-| Builder Plan PDF (EN) | `plans/whole-unit-electrical/builder-en.pdf` | 17 | `6709f433d68b1d6ad75195bf07f9c0720c15540e80b32c1cf15fc4a6a435b170` |
-| Builder Plan PDF (ES) | `plans/whole-unit-electrical/builder-es.pdf` | 17 | `d2029a3951699190b40e9652b721267aec10ae6a34308e98ab92967c17c0e880` |
-| Interactive Plan App | `plans/whole-unit-electrical/whole-unit-elec-guide.js` | 5 steps | `a0ac9e6170806fdffeb59c58c18b15b6dce5408776241a21b1ad81b7a070ced9` |
-| Attic Detail App | `plans/whole-unit-electrical/master-details.js` | — | `9ded35b74f334eb94b13e3c0794ac559e7f17adcf8ca88831f651ce309bb6425` |
+|---|---|---:|---|
+| Builder Plan HTML (EN) | `plans/whole-unit-electrical/builder-en.html` | 12 (`E-01`–`E-12`) | `468a0770d6536f86faaa1d391972a3f7d00c833186279bfe07d2cf569d97b41c` |
+| Builder Plan PDF (EN) | `plans/whole-unit-electrical/builder-en.pdf` | 12 (1.84 MB TrueType) | `cafc677b9a0e90f3f001dfb631f9c8919ab578ae4d1ae37bc0ba489576383d85` |
+| Electrical Master Sheets HTML (EN) | `documents/electrical/2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.html` | 12 (`E-01`–`E-12`) | `db1860cfced29204738aa07de82ad79180e57f5d1a9f56f85bcbf262c32dd23d` |
+| Electrical Master Sheets PDF (EN) | `wiki-pdfs/2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.pdf` | 12 (1.84 MB TrueType) | `71103eaa55129823e094a0d84288624c59be727c14ebc0e5819e531317f48cf1` |
+| Python 3 Sheet Generator (EN) | `documents/electrical/src/build_electrical_master_r15_en.py` | — | `39d19f8cc415125f6a67845f599e2b78a110e54e2d2c31131acf5c2cfe6df6f8` |
+| Interactive Guide Script (both copies byte-identical) | `plans/whole-unit-electrical/whole-unit-elec-guide.js` & `plans/dining-subpanel/whole-unit-elec-guide.js` | 3 steps | `783ce3bb08b0832135799367bddb139bf878a74550b8e62bc73ec4b1c6e86985` |
+| On-Screen Interactive Plan Shells | `plans/whole-unit-electrical/index.html` & `plans/dining-subpanel/index.html` | — | `599cd386f9f2f899...` / `73fa4df0cc1dbf6b...` |
+| Working Drawings Loader | `plans/whole-unit-electrical/master-details.js` | 6 tabs (`E-02, E-03, E-06, E-07, E-08, E-10`) | `be490eabf9a89a0eaa2f505758b6d58fcafd44cf0c4fe988cb29807df67f8eda` |
+| Canonical Electrical Master Data | `content/data/whole-unit-electrical-master-data.json` | 20 spaces (1–12 active, 13–20 spares) | `88a351af5262b39fb61bdf7ec4523367e9f2d3b31f0623565887ac9dc60a908e` |
+| Builder Plan HTML/PDF (ES) | `plans/whole-unit-electrical/builder-es.{html,pdf}` | **ON HOLD** (untouched) | Skipped per owner directive (`"skip the spanish for now"`) |
 
-## 2. Locked 10-Outlet Non-Kitchen Architecture & `CEC 314.16` Receipts
+## 2. Space-by-Space Breaker Reconciliation Table (Spaces 1 to 20, Before vs After, Per File)
 
-- **Zero Old-Panel Circuits Reused (`[RUL-20261207-32, -37]`):** Only the existing laundry-closet light circuit and existing smoke-detector wiring (with 10-year sealed batteries `[RUL-20261207-09]`) remain; unused old outlet holes patch over; old-panel room light/switch re-feed (`DNL/DNS, LVL/LVS, BDL/BDS, HL1/2, HSW1/2`) is printed as `OPEN`.
-- **10 Ruled Horizontal Room Outlets (`[RUL-20261207-15, -33..41, -48]`):**
-  - **Living (`3` on `#10`):** `LS-W, LS-E` flanking `60"` South fireplace + `LN-1` North (`4"` band `9-1/2"–13-1/2"` AFF; `0` East bay).
-  - **Dining (`3` on `#17`):** `O-1` North + `O-2, O-3` flanking South hutch (`4"` band `9-1/2"–13-1/2"` AFF; `0` on `Dining Subpanel` West wall).
-  - **Bedroom (`3` on `#10`):** `B1, B2` North bedside (`4"` band) + `B3` South reusing existing baseboard opening horizontally on new `12/2` `#10` (`0` East bay / `0` West closet).
-  - **Hallway (`1` on `#13 -> JB-BATH`):** `H1` horizontal **IN the unset `9-1/2"` hallway baseboard** (wood sealed) on open Bathroom wall `Face L`, wired `~16 ft YELLOW 12/2` straight up open studs to `JB-BATH` before Bathroom wall closes and before setting that baseboard, with 4 neutral electrician confirmations (`CEC 210.11(C)(3)/210.52(H)` `#10` fallback, `210.12(A)` AFCI, `LINE/LOAD` GFCI, `9-1/2"` baseboard box/plate fit).
+All owned active English/JS/JSON files now match `electrical/SPEC.md` lines 135–151 (`1`–`20`) and `kitchen/SPEC.md` lines 216–227:
 
-- **`JB-BATH` (`5× 12/2`, `c12=10, egcs=5, clamps=0`):** `25.31 / 42.0 cu in` (`16.69 cu in` spare — **PASS**; `27.56 / 42.0` if `clamps=1`)
-- **`JB-COMMON` (`3× 12/2`..`5× 12/2`):** `15.75..25.31 / 42.0 cu in` (**PASS**)
-- **`JB-KIT-SOUTH` (`5× 12/2 + 2× 14/2`):** `34.44 / 42.0 cu in` (`7.56 cu in` spare — **PASS**)
-- **`JB-KIT-WEST` (`2× 12/2 + 4× 14/2`):** `28.38 / 42.0 cu in` (`13.62 cu in` spare — **PASS**)
+| Space | Before (`builder-en.html` on `main`, `whole-unit-elec-guide.js` ×2, `master-details.js`, `whole-unit-electrical-master-data.json`, `SAVE-POINT.md`) | After (`builder-en.{html,pdf}`, `2026-12-16_U4_Electrical_Master-Sheets_RevR15_EN.{html,pdf}`, `whole-unit-elec-guide.js` ×2, `master-details.js`, `whole-unit-electrical-master-data.json`, `SAVE-POINT.md`) |
+|---:|---|---|
+| **1** | `builder-en`: East counter `E1 -> E2` (`50"` bore, LINE/LOAD); `guide.js` & `master-data`: East counter `20A` `12/2` `BRN120AFCS` (`BOTTOM-A`) | **`SA-A` Counter #1 (east):** `20A` Yellow `12/2`, `BRN120AFCS`, lower **north** side (`34"` run) -> `E1` (`10"` N) -> `E2` (`45"` N) at `42"` AFF `+t`, horizontal LINE-only GFCIs (one pass) |
+| **2** | `builder-en`, `guide.js`, `master-data`: South & west counters via retired `JB-KIT-SOUTH` + `JB-KIT-WEST` (LINE/LOAD) | **`SA-B` Counter #2 (south & west):** `20A` Yellow `12/2 ×2`, `BRN120AFCS`, splits in panel (`Wago 221-413`): `2A` lower south `30"` row -> `S1, S2` (`42"` AFF `+t`); `2B` top north bundle unbroken -> West wall `W1, W2` (horizontal, stay near current West-wall spots, no height printed; `0` kitchen counter attic boxes) |
+| **3** | `builder-en`, `guide.js`, `master-data`, `SAVE-POINT`: **Spare** (`SPARE-3`) | **`REF` Refrigerator:** `20A` Yellow `12/2`, `BRN120A1CS` (Dual-Function), lower **north** side (`24"` run) -> Haier `QJS15HYRFS` flush 1-gang plastic box (not recessed) at `12"` AFF near `78"` N (one pass) |
+| **4** | `builder-en`, `guide.js`, `master-data`: **Refrigerator** (`20A` `12/2` `BRN120A1CS`, recessed box, bottom exit) | **`DW` Dishwasher (model OPEN):** `20A` Yellow `12/2`, `BRN120AFCS`, lower south `30"` row -> under-sink 2-gang (`78-1/2"–80"` W, aim `79"`, `15"` AFF) left `20A` GFCI on LINE only, separate neutral (one pass) |
+| **5** | `builder-en`, `guide.js`, `master-data`: **Dishwasher** (`20A` `12/2` `BRN120AFCS` via retired `JB-KIT-SOUTH`) | **`GD` Disposal outlet (active now):** `15A` White `14/2`, `BRN115AFCS`, lower south `30"` row -> unswitched right under-sink `15A` GFCI on LINE only for future tenant disposal; no disposal or air switch installed (one pass) |
+| **6** | `builder-en`, `guide.js`, `master-data`: **Garbage disposal** (`15A` `14/2` `BRN115AFCS` + `GD-AIR` air switch via retired `JB-KIT-SOUTH`) | **`RG` Gas range (decided `[RUL-20261214-B6]`):** `15A` White `14/2`, `BRN115AFCS` (AFCI breaker) + `15A` GFCI outlet in right base cabinet (`50"–64"` N, `12"–20"` AFF) for Viking `VGCC5304BSS` 4 ft cord; top north bundle unbroken; no box behind range (one pass) |
+| **7** | `builder-en`, `guide.js`, `master-data`: **Gas range** (`15A` `14/2` `BRN115A1CS` Dual-Function, recessed box behind range via retired `JB-KIT-WEST`) | **`HD` Range hood:** `15A` White `14/2`, `BRN115AFCS` + `BRLWCS` handle lock-off, top north bundle unbroken -> Zephyr Savona `ZSA-E30AS` hardwired in existing hood box (`83"–86"` AFF, one pass) |
+| **8** | `builder-en`, `guide.js`, `master-data`: **Range hood** (`15A` `14/2` `BRN115AFCS` via retired `JB-KIT-WEST`) | **`LT` Unit lights (all except bath & laundry closet):** `15A` White `14/2`, `BRN115AFCS`, top `~2-1/2"` from N -> **Kitchen Light Box** (`4-11/16"` metal, `29.0/42.0 cu in`) -> `SW-ENTRY` (2 plain dimmers -> draft `5× 4"` cans `R1–R5` + `P1` at `91-1/2"` W) + Dining, Living, Bedroom, Hallway `14/2` feeds spliced live now |
+| **9** | `builder-en`, `guide.js`, `master-details.js`, `master-data`: **Lighting** (`15A` `14/2` `BRN115AFCS`) | **`ROOMS-A` Living + Bedroom outlets (promoted from 11, `[RUL-20261217-85]`):** `20A` Yellow `12/2`, `BRN120AFCS`, Living 3 (`LS-W, LS-E, LN-1`) + Bedroom 3 (`B1, B2, B3` reused south opening) horizontal outlets spliced in `JB-COMMON` (`32-5/8 / 42 cu in`) straight into Space 9 now (attic furnace removed entirely) |
+| **10** | `builder-en`, `guide.js`, `master-details.js`, `master-data`, `SAVE-POINT`: **Living + Bedroom outlets** (`20A` `12/2`, capped/held) | **`ROOMS-B` Dining + Hallway outlets (promoted from 12, `[RUL-20261217-85]`):** `20A` Yellow `12/2`, `BRN120AFCS`, Dining 3 (`O-1, O-2, O-3`; `0` on Dining Subpanel wall) + Hallway `H1` (wall opposite bathroom) horizontal outlets spliced in `JB-COMMON` straight into Space 10 now (attic service outlet & attic light removed entirely) |
+| **11** | `builder-en`, `guide.js`, `master-data`, `SAVE-POINT`: **Spare** (`SPARE-11`) | **`BATH` Bathroom devices only (promoted from 13, `[RUL-20261217-85]`):** `20A` Yellow `12/2`, `BR120` + wall GFCIs (`V1, T1, BSW, sconces, BLT, BFAN`; `H1` on 10), spliced in `JB-BATH` (`22-1/2 / 42 cu in`) straight into Space 11 now (one pass) |
+| **12** | `builder-en`, `guide.js`, `master-details.js`, `master-data`, `SAVE-POINT`: **Spare** (`SPARE-12`) | **`LAUN` Laundry closet (promoted from 14, `[RUL-20261217-85]`):** `20A` Yellow `12/2`, `BRN120A1CS` (Dual-Function), LG `WKG101HVA` WashTower `20A` duplex at `18"` AFF back wall, spliced in `JB-LAUNDRY` (`13-1/2 / 30-1/4 cu in`, or unbroken) straight into Space 12 now (one pass) |
+| **13** | `builder-en`, `guide.js`, `master-details.js`, `master-data`, `SAVE-POINT`: **Bathroom + Hallway `H1`** (`20A` `12/2` `BR120`, `25.31/42 cu in`) | **`SPARE-13` Open spare:** grouped at bottom (left 2-pole pair w/ 15 for future `240V` range via `1-1/4"` EMT Conduit B -> `JB-CONDUIT-B`; filler plate) |
+| **14** | `builder-en`, `guide.js`, `master-data`: **Laundry** (`20A` `12/2` `BRN120A1CS`, `18"` AFF back wall, Stage 2 / held) | **`SPARE-14` Open spare:** grouped at bottom (right 2-pole pair w/ 16; filler plate) |
+| **15** | `builder-en`, `guide.js`, `master-data`: **Attic furnace** (`20A` `12/2` by `NEXT`) | **`SPARE-15` Open spare:** grouped at bottom (left 2-pole pair w/ 13; filler plate) |
+| **16** | `builder-en`, `guide.js`, `master-data`: **Attic service outlet** (`15A` `14/2` by `NEXT`) | **`SPARE-16` Open spare:** grouped at bottom (right 2-pole pair w/ 14; filler plate) |
+| **17** | `builder-en`, `guide.js`, `master-details.js`, `master-data`, `SAVE-POINT`: **Dining outlets** (`20A` `12/2`, breaker `OPEN`, held) | **`SPARE-17` Open spare:** grouped at bottom (second left 2-pole pair w/ 19; filler plate) |
+| **18** | `builder-en`, `guide.js`, `master-data`: **Spare** (`SPARE-18`) | **`SPARE-18` Open spare:** grouped at bottom (second right 2-pole pair w/ 20; filler plate) |
+| **19** | `builder-en`, `guide.js`, `master-data`: **Spare** (`SPARE-19`) | **`SPARE-19` Open spare:** grouped at bottom (1 or 2 top `1-1/4"` EMT spares B & optional C; Conduits A & D retired) |
+| **20** | `builder-en`, `guide.js`, `master-data`: **Spare** (`SPARE-20`) | **`SPARE-20` Open spare:** grouped at bottom (`8` open spares `13–20` for up to four 2-pole breakers; `0` smoke/CO or low-voltage breakers) |
 
-## 3. Skills Loaded (`read_file`)
+## 3. Reconciled Non-Kitchen Architecture & `CEC 314.16(B)` Metal Attic Box Fills
 
-- `/Users/tisavo/Agent-Skills/skills/plan-producer/SKILL.md` (`2026-12-08-r10`, also `2026-12-07-r5`) + `references/review-checklist.md`
-- `/Users/tisavo/Agent-Skills/skills/unit4-plan-producer/SKILL.md` (`2026-12-07-r2`) + `references/specialists-unit4.md`
-- `/Users/tisavo/Agent-Skills/skills/builder-drawings/SKILL.md` (`2026-12-07-r6`)
-- `/Users/tisavo/Agent-Skills/skills/unit4-interactive-plan-builder/SKILL.md` (`2026-12-07-r2`)
-- `/Users/tisavo/Agent-Skills/skills/unit4-ux-ui-and-usability/SKILL.md` (`2026-12-07-r5`)
-- `/Users/tisavo/Agent-Skills/skills/unit4-electrical-specialist/SKILL.md` (`2026-11-30-r6`)
-- `/Users/tisavo/Agent-Skills/skills/trade-electrical/SKILL.md` (`2026-12-03-r2`)
-- `/Users/tisavo/Agent-Skills/skills/lighting-designer/SKILL.md` (`2026-12-04-r1`)
-- `/Users/tisavo/Agent-Skills/skills/sf-code-check/SKILL.md` (`2026-12-04-r3`)
-- `/Users/tisavo/Agent-Skills/skills/appliance-install-crosscheck/SKILL.md` (`2026-12-04-r2`)
-- `/Users/tisavo/Agent-Skills/skills/unit4-attic-framing-and-fire/SKILL.md` (`2026-12-03-r1`)
-- `/Users/tisavo/Agent-Skills/skills/millwork-paneling-moulding/SKILL.md` (`2026-12-04-r3`)
-- `/Users/tisavo/Agent-Skills/skills/renovation-governing-docs/SKILL.md` (`2026-12-04-r2`)
-- `/Users/tisavo/Agent-Skills/skills/verification-before-completion/SKILL.md` (`2026-12-07-r8`)
+- **Zero Old-Panel Circuits Reused (`[RUL-20261207-32, -37]`):** Only the existing laundry-closet light circuit (trace & label before blanking retired slots) and existing smoke-alarm wiring (with 10-year sealed batteries `[RUL-20261207-09]`) remain; unused old outlet openings patch over.
+- **10 Ruled Horizontal Room Outlets Wired in One Pass (`[RUL-20261207-15, -33..41]`, promoted `2026-12-17` `[RUL-20261217-85]`, `electrical/SPEC.md` Rev R15):**
+  - **Living (`3` on Space `9`):** `LS-W, LS-E` flanking `60"` South fireplace + `LN-1` North (`4"` band `9-1/2"–13-1/2"` AFF; `0` East bay).
+  - **Bedroom (`3` on Space `9`):** `B1, B2` North bedside (`4"` band) + `B3` South reusing existing baseboard opening horizontally on new Yellow `12/2` (`0` East bay / `0` West closet).
+  - **Dining (`3` on Space `10`):** `O-1` North + `O-2, O-3` flanking South hutch (`4"` band `9-1/2"–13-1/2"` AFF; `0` on `Dining Subpanel` West wall).
+  - **Hallway (`1` on Space `10`):** `H1` horizontal on the hallway wall opposite the bathroom (`JB-COMMON` -> Space `10`; removed from Bathroom Space `11`).
+- **5 (or 6) Bonded Metal Attic Boxes (`#10-32` ground screw + pigtail; `JB-CONDUIT-A`, `JB-CONDUIT-D`, `JB-KIT-SOUTH`, `JB-KIT-WEST` retired):**
+  - **`JB-CONDUIT-B` (`6×6×4"` screw-cover, `144.0 cu in`):** empty with pull string (`1-1/4"` EMT center top spare for future `240V` range).
+  - **`JB-CONDUIT-C` (`6×6×4"` screw-cover, `144.0 cu in`, OPEN):** optional second `1-1/4"` EMT top spare (`2-5/8"` from S; seal KO if 1 spare run).
+  - **`Kitchen Light Box` (`4-11/16 × 2-1/8"`, `42.0 cu in`):** `6× 14/2` (`12 × 2.00 + 2.00 + 0.50 [6 EGC] + 2.00 [clamp] = 28.50–29.00 / 42.0 cu in` — **PASS**; splices Space `8` panel feed, `SW-ENTRY`, and all 4 room-light feeds live now).
+  - **`JB-COMMON` (`4-11/16 × 2-1/8"`, `42.0 cu in`):** `6× 12/2` (`12 × 2.25 + 2.25 + 0.50 [6 EGC] + 2.25 + 0.63 = 32.63 / 42.0 cu in` — **PASS**; splices `9A + 9B -> Space 9` and `10A + 10B -> Space 10`).
+  - **`JB-BATH` (`4-11/16 × 2-1/8"`, `42.0 cu in`):** `4× 12/2` (`8 × 2.25 + 2.25 + 2.25 = 22.50 / 42.0 cu in` — **PASS**; `V1 + T1 + BSW -> Space 11`).
+  - **`JB-LAUNDRY` (`4 × 2-1/8"` stock metal, `30.25 cu in`):** `2× 12/2` (`4 × 2.25 + 2.25 + 2.25 = 13.50 / 30.25 cu in` — **PASS**; or unbroken to Space `12`).
 
-## 4. How to Change This Plan (Plain Text Editor + Google Chrome Only)
+## 4. Author Spec-vs-Sheet Self-Review & Human Readability Audit (`E-01`–`E-12` + Interactive Pages)
 
-1. Edit `plans/whole-unit-electrical/builder-en.html` and `builder-es.html` (or edit `documents/electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_{EN,ES}.html` + run `python3 tools/panel_view.py build`).
-2. Print to PDF with plain Google Chrome:
-   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer --print-to-pdf=plans/whole-unit-electrical/builder-en.pdf plans/whole-unit-electrical/builder-en.html`
+| Governing Spec Requirement (`electrical/SPEC.md` L3–64 & L135–151; `kitchen/SPEC.md` L216–227; Gemini Doc `1rsZ8TJHLkePuQI7BRAvS0iv938tJ0Xk3PruGsMZnZ5I`; `unit4-d34.5`) | Where Checked on Rendered Sheets & Interactive Pages | Verdict |
+|---|---|---|
+| **One-pass whole-unit rough-in (`electrical/SPEC.md` L13–14, L130; `[RUL-20261217-84, -85]`):** Stage 1 / Stage 2 split, Stage 2 hold, Conduit A, `JB-CONDUIT-A`, `#12` THHN transition wires, Conduit D, and `JB-CONDUIT-D` retired; attic furnace, attic outlet & attic light removed; spaces 1–12 + 4 room-light feeds wire & connect in NM-B now | `E-01`–`E-12` verified PDF renders (`E-01.png`..`E-12.png`), `whole-unit-elec-guide.js` ×2, `master-details.js`, `whole-unit-electrical-master-data.json` (`0` active Stage 2 / Conduit A / Conduit D / THHN / attic HVAC claims) | **PASS** |
+| **South-side 80 A feeder & Dining collar (`electrical/SPEC.md` L15, L17, L19, L26–27):** 3× `#4` + 1× `#8` Cu in `1"` EMT enters **south-side KO** (`2-5/8"` down) via centered `1-3/8"` south-stud bore (`13"` N) w/ insulating bushing; north side carries cables 1 & 3 only (`0` north feeder/conduit, `0` rear entry); main-lug `BRP20L125G` at `65"` AFF; only Dining collar stays open | `E-01`, `E-02` (front, back & backer-board SVGs + KO table), `E-10`, `E-12`, and Step 1 interactive SVG | **PASS** |
+| **Top knockouts & 1 or 2 spare `1-1/4"` EMT conduits (`electrical/SPEC.md` L16, L28–31, L131–132):** Top S `1"` closed/unused (`0` attic HVAC); Conduit C (`2-5/8"` S, optional — OPEN 1 vs 2 spares; seal KO if 1); Conduit B (`7-1/8"` ctr, future `240 V` range) to `6×6×4"` `144 cu in` metal boxes w/ pull strings; north half carries `2B+6+7` bundle, `#8` light `14/2`, and `9–12` (`4× 12/2` via two 2-cable clamps & two fire-caulked holes) | `E-02` (all 3 SVGs + 9-row KO table), `E-10` (`JB-CONDUIT-B` & `JB-CONDUIT-C (OPEN)` rows), `E-11` Open Item 1, `E-12` takeoff, interactive Steps 1 & 2 | **PASS** |
+| **Complete 1–20 breaker schedule (`electrical/SPEC.md` L135–149, `[RUL-20261217-85]`):** `1` East counter (`42"`), `2` South (`42"`) & West counter (split in panel), `3` Fridge (`12"` flush, `BRN120A1CS`), `4` Dishwasher (One pass, model OPEN), `5` Active unswitched future-disposal `15 A` GFCI (`0` disposal/air switch), `6` Gas range (**decided** `[RUL-20261214-B6]`: `15 A` GFCI in right base + `BRN115AFCS` AFCI breaker, `0` box behind range), `7` Hood + `BRLWCS` lock-off, `8` Unit lights, `9` Living 3 + Bedroom 3, `10` Dining 3 + Hallway `H1` (`0` on subpanel wall), `11` Bath only (`BR120` + wall GFCIs), `12` Laundry `18"` AFF (`BRN120A1CS`), `13–20` eight open spares (`0` attic HVAC, `0` smoke/low-volt breakers) | `E-03` directory table + split diagram (`E-03.png`), `whole-unit-elec-guide.js` `SLOTS` + stale-`:8444` guard (`interactive-desktop.png`, `interactive-mobile.png`, `panel_view.py check` PASS + `5/5` `test_panel_view.py`), `whole-unit-electrical-master-data.json` | **PASS** |
+| **Kitchen West range wall (`kitchen/SPEC.md` L216–227, `electrical/SPEC.md` L56, L84):** `W1` & `W2` stay near current West-wall spots and turn horizontal (`W2-N` & `39-1/2"` withdrawn; **no height printed**; points to Kitchen Electrical & West Range Wall plans); `1/2"` HardieBacker floor-to-crown behind range + full width above counter (`1/2"` drywall behind base cabinets, `0` stud shims); 3 ledge forms OPEN (`~2"` blocking above taped boxes; hold board closure) | `E-01`, `E-03` row 2, `E-06` left SVG + center rules card + table rows `W1`/`W2` (`sheet-06-E-06.png`), `E-11` Open Item 4, `E-12`, `master-details.js` tab `E-06`, `whole-unit-electrical-master-data.json` | **PASS** |
+| **New Kitchen Ceiling Lights Plan (Gemini Doc `1rsZ8TJHLkePuQI7BRAvS0iv938tJ0Xk3PruGsMZnZ5I`, `electrical/SPEC.md` L58, L89):** Old `L1-MAIN`, flush mounts & `87"` pendant cancelled; `SW-ENTRY` (`6"` W of NE, `48"` AFF, `22/24+ cu in`, white neutral capped `CEC 404.2(C)`, 2 plain LED+ dimmers) roughed in w/ 3 cables pre-drywall; Dimmer 1 feeds draft `5× 4"` regressed ICAT JA8 (`90+ CRI`, `2700K/3000K`) cans `R1–R5` (`R2` `4"` metal splice box if 3-cable); Dimmer 2 feeds `P1` (`91-1/2"` W × `13"` N on `33"` `SB33` center, `7"–11"` shade, `68"–72"` AFF `+t`, joist-braced `4"` metal box); **no ceiling holes and no braced `P1` box before ceiling drywall & cabinets install** | `E-01` floor plan (`R1–R5` + `P1` circles), `E-06` right SVG + table (`sheet-06-E-06.png`), `E-11` Open Item 3, `E-12`, `master-details.js` tab `E-06`, `whole-unit-electrical-master-data.json` (`0` `L1-MAIN`/`PEND-1`/`PEND-2`) | **PASS** |
+| **Attic boxes, `CEC 314.16(B)` fills, `1×2` wood cable guards & old-panel circuit retirement (`electrical/SPEC.md` L33–42, L134; `unit4-d34.5`):** 5 (or 6 w/ C) bonded metal attic boxes (`JB-CONDUIT-B` `0/144`, optional `JB-CONDUIT-C` `0/144`, `Kitchen Light Box` `29/42`, `JB-COMMON` `32 5/8 / 42`, `JB-BATH` `22 1/2 / 42`, `JB-LAUNDRY` `13 1/2 / 30 1/4`); joist-screwed `1×2` wood guard strips (`0` roof screws); all old-panel circuits retired/blanked except traced laundry-closet light & existing smoke-alarm wiring (`10-yr` sealed batteries) | `E-01` spine callout, `E-07`, `E-08`, `E-09`, `E-10` SVG + 6-row box-fill table (`sheet-10-E-10.png`), `E-11` retirement note, `E-12` | **PASS** |
+| **Header purity, plain plan names, airlock & human readability (`plan-producer`, `builder-drawings`, `unit4-ux-ui-and-usability`):** Zero dates in sheet headers, plain plan names (no revision code as plan name), zero crew/vendor names (`0` `NEXT`), zero `$` prices, zero retired subpanel codes, zero `permit`/`inspection`/`inspector`, `12` exact Portrait Letter pages (`<= 1001px < 1002px`, `0` SVG text collisions), `0px` overflow at `1440×900` & `390×844` | All `12/12` 2x PNG sheets visually inspected (`r15_en_pngs_v3/`) + `4/4` desktop/mobile interactive PNGs (`step3_interactive_pngs/`), `check_print_sheets.py` (`0 findings`), `usability_gate.py` (`13/13 PASS`) | **PASS** |
+| **Not updated / not checked on this branch (by explicit scope boundary):** Spanish editions/packets (`builder-es.*`, `*_ES.*`, `es.md`) on hold per owner `2026-12-17` directive; `plans/dining-subpanel/builder-*` & `panel-view/*.svg` owned by Draft PR `#76` (`ee35afce`); `plans/kitchen-electrical/**` owned by Draft PR `#78` (`fe6ca0a2`); `content/pages/electrical/{en.md,checklist,key-facts,visuals}` & room `*-plan-data.json` owned by Draft PR `#79` (`ccb5bac2`); `plans/bathroom-electrical/**` skipped per owner directive | Checked boundary via `git diff --name-only origin/main..HEAD` (`0` overlap outside shared `documents.json` `e-4`/`RevR15_EN` entries) | **SCOPED** |
+
+## 5. How to Change This Plan (Plain Text Editor + Plain Google Chrome Only)
+
+1. Edit `documents/electrical/src/build_electrical_master_r15_en.py` and run `python3 documents/electrical/src/build_electrical_master_r15_en.py` (or edit `plans/whole-unit-electrical/builder-en.html` directly). For interactive `SLOTS`, edit `content/data/whole-unit-electrical-master-data.json` and run `python3 tools/panel_view.py build` + `python3 tools/panel_view.py check`.
+2. Rebuild the 12-page PDF with plain headless Google Chrome (zero special build tools):
+   ```bash
+   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer --user-data-dir="$(mktemp -d)" --print-to-pdf=plans/whole-unit-electrical/builder-en.pdf plans/whole-unit-electrical/builder-en.html
+   ```
+3. Run `python3 tools/check_print_sheets.py plans/whole-unit-electrical/builder-en.html`.
