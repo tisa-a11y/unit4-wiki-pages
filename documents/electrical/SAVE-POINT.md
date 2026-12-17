@@ -66,14 +66,14 @@ Date (`date -u`): `2026-12-10T16:00:00Z` (`2026-12-10` PT · Published `Rev R14`
 
 ## R14.1 Final Published Files & SHA-256 Manifest (`Rev R14`)
 
-* **2026-12-16 notice update (`unit4-3d4`):** Added a 1-page Rev R15 read-first notice sheet (`#R15-NOTICE`, EN in `_EN.html`, ES in `_ES.html`) at the front of the Rev R14 Master Sheets and rebuilt `wiki-pdfs/2026-12-10_U4_Electrical_Master-Sheets_RevR14_{EN,ES}.pdf` (`12 -> 13` pages; sheets `E-01`–`E-12` unchanged) so crews see the owner's one-pass wiring decision (electrical spec Rev R15) while the one-pass update is in progress.
+* **Notice update (`unit4-3d4`):** Updated the 1-page read-first notice sheet (`#R15-NOTICE`, EN in `_EN.html`, ES in `_ES.html`) at the front of the whole-unit electrical master sheets to plain plan names, added the Conduit C knockout seal sentence, and rebuilt `wiki-pdfs/2026-12-10_U4_Electrical_Master-Sheets_RevR14_{EN,ES}.pdf` (`13` pages; sheets `E-01`–`E-12` unchanged; master sheets already carry current breaker numbers, unlike the two older plans).
 
 | File | Role | Sheets / Pages | Bytes | SHA-256 |
 | --- | --- | --- | --- | --- |
-| `documents/electrical/2026-12-10_U4_Electrical_Master-Sheets_RevR14_EN.html` | Self-contained English static HTML + programmatic equal-scale inline SVG source | 13 sheets (`R15-NOTICE`, `E-01`–`E-12`) | `176,356` | `8990a1ae02c4e614feb63e5ef5435565ba466d8236d595acb9cbfcdd26a89527` |
-| `documents/electrical/2026-12-10_U4_Electrical_Master-Sheets_RevR14_ES.html` | Lockstep 100% single-language Spanish static HTML + equal-scale inline SVG source | 13 sheets (`R15-NOTICE`, `E-01`–`E-12`) | `176,941` | `16c8dbed4306c822612e9f62a0fa4beeeefa5866ab85920458d1708e37c7694b` |
-| `wiki-pdfs/2026-12-10_U4_Electrical_Master-Sheets_RevR14_EN.pdf` | Plain-Chrome Portrait Letter English Builder Plan PDF (`1` sheet = `1` page exact; notice + `E-01`–`E-12`) | 13 pages | `10,030,746` | `f755929cf01b51159810e2b625d931b6af58445afc298a44a0be48fef44780df` |
-| `wiki-pdfs/2026-12-10_U4_Electrical_Master-Sheets_RevR14_ES.pdf` | Plain-Chrome Portrait Letter Spanish Builder Plan PDF (`1` sheet = `1` page exact; notice + `E-01`–`E-12`) | 13 pages | `10,367,429` | `50ece46dc57d66369aecf2a73b1d5c1e208586b3786a96d304a83dee12f8398d` |
+| `documents/electrical/2026-12-10_U4_Electrical_Master-Sheets_RevR14_EN.html` | Self-contained English static HTML + programmatic equal-scale inline SVG source | 13 sheets (`R15-NOTICE`, `E-01`–`E-12`) | `176,438` | `e5884b0f97cbe76fbc0936653458cf05cd13d8d74289526bc7e6f228ebd1ddf7` |
+| `documents/electrical/2026-12-10_U4_Electrical_Master-Sheets_RevR14_ES.html` | Lockstep 100% single-language Spanish static HTML + equal-scale inline SVG source | 13 sheets (`R15-NOTICE`, `E-01`–`E-12`) | `176,995` | `ec4c5309a722f100082346e5c0c708ed46cafd35e6d639dee53712d3dc5e9ebb` |
+| `wiki-pdfs/2026-12-10_U4_Electrical_Master-Sheets_RevR14_EN.pdf` | Plain-Chrome Portrait Letter English Builder Plan PDF (`1` sheet = `1` page exact; notice + `E-01`–`E-12`) | 13 pages | `10,030,136` | `8f234ea6a57f761cee9a82b4870c42e57d2399614015c901c06c11f9ade41f28` |
+| `wiki-pdfs/2026-12-10_U4_Electrical_Master-Sheets_RevR14_ES.pdf` | Plain-Chrome Portrait Letter Spanish Builder Plan PDF (`1` sheet = `1` page exact; notice + `E-01`–`E-12`) | 13 pages | `10,366,434` | `2b4b87637071c6fa407ab5970f6be1cca4e7de1ed64410f0dfa08e32ac008825` |
 | `documents/electrical/src/build_electrical_master_r14_v3.py` | Python 3 stdlib generator for `_EN.html` | — | `138,793` | `535eb7abcec361f0e379fa03476b845a1d6ae8056ce8ad31cf7f1faf53e39db0` |
 | `documents/electrical/src/build_electrical_master_r14_es.py` | Lockstep Spanish generator deriving `_ES.html` from `_EN.html` | — | — | `7a1cd3d38cb7534038264c71ea6af92ee7f8cc43478aec571a18313760c23de0` |
 
