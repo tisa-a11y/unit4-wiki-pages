@@ -9,4 +9,4 @@ Una recámara eduardiana acogedora en tono oscuro continuo sobre muros, molduras
 - **Líneas de moldura y pintura:** zoclo original de 9-1/2", guardasilla central de 2" (35"–37" NPT), marcos superiores hasta 99-1/2" bajo el riel alto original de 104" y tono oscuro continuo en muros, molduras y plafón.
 - **Techo del clóset:** dejarlo abierto.
 - **Piso:** reparar la duela que falta.
-- **Contactos:** tres en el circuito 11, compartido con la sala. El Romex sube a la caja del ático y se tapa ahí; se conecta después. Uno reutiliza la salida existente frente a la cama. Texto Rev R14, en reemplazo: el cableado es en una sola pasada. Vea el aviso en la página de electricidad.
+- **Contactos:** tres en el circuito 11, compartido con la sala. El Romex sube a la caja del ático y se tapa ahí; se conecta después. Uno reutiliza la salida existente frente a la cama. Desactualizado, en reemplazo: el cableado es en una sola pasada. Vea el aviso en la página de electricidad.
