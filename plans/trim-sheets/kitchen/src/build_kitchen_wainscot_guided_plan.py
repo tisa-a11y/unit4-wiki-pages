@@ -136,11 +136,13 @@ def hero_p0_overview() -> str:
     <line x1="{ox}" y1="{Y(117.5) + 1.5:.1f}" x2="{ox + bw:.1f}" y2="{Y(117.5) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
 
     <rect x="{ox - 3}" y="{Y(36.0):.1f}" width="{bw + 6:.1f}" height="{0.75 * s + 1.5:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.5"/>
-    <line x1="{ox}" y1="{Y(35.25) + 1.5:.1f}" x2="{ox + bw:.1f}" y2="{Y(35.25) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
-    <rect x="{ox}" y="{Y(35.25):.1f}" width="{bw:.1f}" height="{3.5 * s:.1f}" fill="{C['railfill']}" stroke="{C['primary']}" stroke-width="1.4"/>
+    <rect x="{ox - 2}" y="{Y(35.25):.1f}" width="{bw + 4:.1f}" height="{1.375 * s:.1f}" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="4 2"/>
+    <rect x="{ox}" y="{Y(35.25):.1f}" width="{bw:.1f}" height="{3.5 * s:.1f}" fill="none" stroke="{C['primary']}" stroke-width="1.4"/>
+    <rect x="{ox}" y="{Y(33.875):.1f}" width="{bw:.1f}" height="{2.125 * s:.1f}" fill="{C['railfill']}" stroke="{C['primary']}" stroke-width="1.2"/>
     <rect x="{ox}" y="{Y(31.75):.1f}" width="{bw:.1f}" height="{22.25 * s:.1f}" fill="{C['bay']}" stroke="{C['primary']}" stroke-width="1"/>
     <rect x="{ox}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.4"/>
     <rect x="{ox + bw - 2.5 * s:.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.4"/>
+    <rect x="{ox + 3.3 * s:.1f}" y="{Y(30.95):.1f}" width="{bw - 6.6 * s:.1f}" height="{20.65 * s:.1f}" fill="none" stroke="{C['open']}" stroke-width="1.3" stroke-dasharray="4 2"/>
     <rect x="{ox}" y="{Y(9.5):.1f}" width="{bw:.1f}" height="{9.5 * s:.1f}" fill="{C['basefill']}" stroke="{C['base']}" stroke-width="1.5"/>
     <line x1="{ox - 12}" y1="{Y(0):.1f}" x2="{ox + bw + 14:.1f}" y2="{Y(0):.1f}" stroke="{C['ink']}" stroke-width="2.2"/>
 
@@ -150,17 +152,20 @@ def hero_p0_overview() -> str:
     <text x="{ox + bw / 2:.1f}" y="{Y(78):.1f}" font-size="13.5" fill="{C['muted']}" text-anchor="middle">Painted</text>
     <text x="{ox + bw / 2:.1f}" y="{Y(69):.1f}" font-size="13.5" fill="{C['muted']}" text-anchor="middle">wall</text>
 
-    <line x1="{ox + bw + 4:.1f}" y1="{Y(36.0):.1f}" x2="146" y2="{Y(46):.1f}" stroke="{C['lock']}" stroke-width="1.2"/>
-    <text x="150" y="{Y(46) + 4:.1f}" font-size="14.5" fill="{C['lock']}">1×2 flat cap flush w/ 36" counter</text>
+    <line x1="{ox + bw + 4:.1f}" y1="{Y(36.0):.1f}" x2="146" y2="{Y(50):.1f}" stroke="{C['lock']}" stroke-width="1.2"/>
+    <text x="150" y="{Y(50) + 4:.1f}" font-size="13.8" fill="{C['lock']}">1×2 flat cap flush w/ 36" counter</text>
 
-    <line x1="{ox + bw + 4:.1f}" y1="{Y(33.5):.1f}" x2="146" y2="{Y(32):.1f}" stroke="{C['primary']}" stroke-width="1.2"/>
-    <text x="150" y="{Y(32) + 4:.1f}" font-size="14.5" fill="{C['primary']}">1×4 top rail (3-1/2" tall)</text>
+    <line x1="{ox + bw + 2:.1f}" y1="{Y(34.6):.1f}" x2="146" y2="{Y(37):.1f}" stroke="{C['open']}" stroke-width="1.2"/>
+    <text x="150" y="{Y(37) + 4:.1f}" font-size="13.5" fill="{C['open']}">Add-on: base cap flush under cap</text>
 
-    <line x1="{ox + bw + 4:.1f}" y1="{Y(20.5):.1f}" x2="146" y2="{Y(19):.1f}" stroke="{C['primary']}" stroke-width="1.2"/>
-    <text x="150" y="{Y(19) + 4:.1f}" font-size="14.5" fill="{C['primary']}">1×3 vertical battens (22-1/4")</text>
+    <line x1="{ox + bw - 3.3 * s:.1f}" y1="{Y(26.0):.1f}" x2="146" y2="{Y(24):.1f}" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="150" y="{Y(24) + 4:.1f}" font-size="13.5" fill="{C['open']}">Add-on: cove-bead inside boxes</text>
 
-    <line x1="{ox + bw + 4:.1f}" y1="{Y(4.75):.1f}" x2="146" y2="{Y(5):.1f}" stroke="{C['base']}" stroke-width="1.2"/>
-    <text x="150" y="{Y(5) + 4:.1f}" font-size="14.5" fill="{C['ink']}">9-1/2" ripped baseboard</text>
+    <line x1="{ox + bw + 4:.1f}" y1="{Y(16.0):.1f}" x2="146" y2="{Y(13):.1f}" stroke="{C['primary']}" stroke-width="1.2"/>
+    <text x="150" y="{Y(13) + 4:.1f}" font-size="13.5" fill="{C['primary']}">1×4 rail + 1×3 vertical battens</text>
+
+    <line x1="{ox + bw + 4:.1f}" y1="{Y(4.75):.1f}" x2="146" y2="{Y(2):.1f}" stroke="{C['base']}" stroke-width="1.2"/>
+    <text x="150" y="{Y(2) + 4:.1f}" font-size="13.5" fill="{C['ink']}">9-1/2" ripped baseboard</text>
 
     <line x1="392" y1="12" x2="392" y2="256" stroke="{C['line']}" stroke-width="1.4"/>
 
@@ -244,18 +249,21 @@ def hero_p1_ceiling_plan() -> str:
 
     <!-- Right Legend & Stick Summary Box -->
     <rect x="382" y="44" width="358" height="240" rx="6" fill="#ffffff" stroke="{C['line']}" stroke-width="1.4"/>
-    <text x="398" y="68" font-size="15" fill="{C['primary']}">16 Sticks Total for Kitchen Trim</text>
-    <text x="398" y="94" font-size="13.5" fill="{C['crown']}">• 4 × 16-ft sticks: 4" primed MDF crown</text>
-    <text x="412" y="113" font-size="13" font-weight="500" fill="{C['muted']}">Stick 1: South + Step · Stick 2: East + Nook</text>
-    <text x="412" y="131" font-size="13" font-weight="500" fill="{C['muted']}">Stick 3: North + Range · Stick 4: return tips</text>
+    <text x="398" y="66" font-size="14.8" fill="{C['primary']}">16 Core Sticks (+11 Edwardian Add-On)</text>
+    <text x="398" y="89" font-size="13.3" fill="{C['crown']}">• 4 × 16-ft sticks: 4" primed MDF crown</text>
+    <text x="412" y="106" font-size="12.8" font-weight="500" fill="{C['muted']}">Stick 1: South + Step · Stick 2: East + Nook</text>
+    <text x="412" y="122" font-size="12.8" font-weight="500" fill="{C['muted']}">Stick 3: North + Range · Stick 4: return tips</text>
 
-    <text x="398" y="158" font-size="13.5" fill="{C['primary']}">• 12 × 8-ft sticks: primed MDF S4S boards</text>
-    <text x="412" y="177" font-size="13" font-weight="500" fill="{C['ink']}">3 × 1×3 battens · 3 × 1×4 rail (+ corner piece)</text>
-    <text x="412" y="195" font-size="13" font-weight="500" fill="{C['ink']}">3 × 1×2 flat cap · 3 × 1×12 base (rip to 9-1/2")</text>
+    <text x="398" y="145" font-size="13.3" fill="{C['primary']}">• 12 × 8-ft sticks: primed MDF S4S boards</text>
+    <text x="412" y="162" font-size="12.8" font-weight="500" fill="{C['ink']}">3 × 1×3 battens · 3 × 1×4 rail · 3 × 1×2 cap</text>
+    <text x="412" y="178" font-size="12.8" font-weight="500" fill="{C['ink']}">3 × 1×12 base (rip to 9-1/2")</text>
 
-    <rect x="398" y="212" width="18" height="10" fill="{C['woodsoft']}" stroke="#8a5e24" stroke-width="1.3"/>
-    <text x="423" y="222" font-size="13" fill="#684312">Flat 2×4 crown blocking before ceiling drywall</text>
-    {scale_bar_svg(398, 246, s)}
+    <text x="398" y="201" font-size="13.2" fill="{C['open']}">• Add-on choice: +3 × 8-ft base cap &amp; +8 × 8-ft</text>
+    <text x="412" y="217" font-size="12.8" font-weight="500" fill="{C['open']}">box cove-bead (flush under cap &amp; 6 boxes)</text>
+
+    <rect x="398" y="229" width="16" height="9" fill="{C['woodsoft']}" stroke="#8a5e24" stroke-width="1.3"/>
+    <text x="420" y="238" font-size="12.8" fill="#684312">Flat 2×4 crown blocking before ceiling drywall</text>
+    {scale_bar_svg(398, 253, s)}
     """
     return svg_box(760, 304, 'g1-hero', 'Full Kitchen reflected ceiling plan showing 2x4 crown blocking zones and 16-stick Kitchen trim summary.', body)
 
@@ -447,9 +455,12 @@ def hero_p4_north_wall() -> str:
     for idx in range(4):
         bays_html.append(f'<rect x="{X(cur):.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.25 * s:.1f}" fill="{C["newfill"]}" stroke="{C["primary"]}" stroke-width="1.5"/>')
         if idx < 3:
+            bx0 = X(cur + 2.5 + 0.75)
+            by0 = Y(31.0)
+            bays_html.append(f'<rect x="{bx0:.1f}" y="{by0:.1f}" width="{25.125 * s:.1f}" height="{20.75 * s:.1f}" fill="none" stroke="{C["open"]}" stroke-width="1.2" stroke-dasharray="4 2"/>')
             cx = cur + 2.5 + 26.625 / 2
-            bays_html.append(f'<text x="{X(cx):.1f}" y="{Y(23):.1f}" font-size="13.5" fill="{C["primary"]}" text-anchor="middle">Bay {idx + 1}</text>')
-            bays_html.append(f'<text x="{X(cx):.1f}" y="{Y(16):.1f}" font-size="12.5" font-weight="500" fill="{C["ink"]}" text-anchor="middle">26-5/8"</text>')
+            bays_html.append(f'<text x="{X(cx):.1f}" y="{Y(23.5):.1f}" font-size="13" fill="{C["primary"]}" text-anchor="middle">Bay {idx + 1}</text>')
+            bays_html.append(f'<text x="{X(cx):.1f}" y="{Y(17):.1f}" font-size="12.5" font-weight="500" fill="{C["ink"]}" text-anchor="middle">26-5/8"</text>')
             cur += 2.5 + 26.625
 
     body = f"""
@@ -469,6 +480,7 @@ def hero_p4_north_wall() -> str:
     <rect x="{X(25.625):.1f}" y="{Y(31.75):.1f}" width="{89.875 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['bay']}"/>
     <rect x="{X(24):.1f}" y="{Y(9.5):.1f}" width="{91.5 * s:.1f}" height="{9.5 * s:.1f}" fill="{C['basefill']}" stroke="{C['base']}" stroke-width="1.5"/>
     <rect x="{X(25.625):.1f}" y="{Y(35.25):.1f}" width="{89.875 * s:.1f}" height="{3.5 * s:.1f}" fill="{C['railfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
+    <rect x="{X(25.625):.1f}" y="{Y(35.25):.1f}" width="{89.875 * s:.1f}" height="{1.375 * s:.1f}" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="4 2"/>
     <rect x="{X(25.625):.1f}" y="{Y(36):.1f}" width="{89.875 * s:.1f}" height="{0.75 * s + 1.2:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.6"/>
     <line x1="{X(25.625):.1f}" y1="{Y(35.25) + 1.5:.1f}" x2="{X(L):.1f}" y2="{Y(35.25) + 1.5:.1f}" stroke="{C['shadow']}" stroke-width="1.8"/>
     {''.join(bays_html)}
@@ -480,13 +492,17 @@ def hero_p4_north_wall() -> str:
     <text x="{X(58):.1f}" y="{Y(82):.1f}" font-size="14" font-weight="500" fill="{C['muted']}" text-anchor="middle">81-1/2" smooth painted upper wall</text>
 
     <!-- Left Margin Callouts -->
-    <line x1="{X(25.5):.1f}" y1="{Y(36):.1f}" x2="214" y2="{Y(46):.1f}" stroke="{C['lock']}" stroke-width="1.3"/>
-    <text x="210" y="{Y(48):.1f}" font-size="14" fill="{C['lock']}" text-anchor="end">Cap flush w/ counter</text>
-    <text x="210" y="{Y(41):.1f}" font-size="13.5" font-weight="500" fill="{C['lock']}" text-anchor="end">(1/8" caulk gap at nose)</text>
+    <line x1="{X(25.5):.1f}" y1="{Y(36):.1f}" x2="214" y2="{Y(58):.1f}" stroke="{C['lock']}" stroke-width="1.3"/>
+    <text x="210" y="{Y(60):.1f}" font-size="13.8" fill="{C['lock']}" text-anchor="end">Cap flush w/ counter</text>
+    <text x="210" y="{Y(53):.1f}" font-size="13.2" font-weight="500" fill="{C['lock']}" text-anchor="end">(1/8" caulk gap at nose)</text>
 
-    <line x1="{X(24):.1f}" y1="{Y(5):.1f}" x2="214" y2="{Y(14):.1f}" stroke="{C['primary']}" stroke-width="1.3"/>
-    <text x="210" y="{Y(18):.1f}" font-size="14" fill="{C['primary']}" text-anchor="end">91-1/2" baseboard</text>
-    <text x="210" y="{Y(11):.1f}" font-size="13.5" font-weight="500" fill="{C['muted']}" text-anchor="end">butts 24" cabinet side</text>
+    <line x1="{X(28.5):.1f}" y1="{Y(31.2):.1f}" x2="214" y2="{Y(35):.1f}" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="210" y="{Y(37):.1f}" font-size="13.5" fill="{C['open']}" text-anchor="end">Add-on: flush base cap</text>
+    <text x="210" y="{Y(30):.1f}" font-size="13.2" font-weight="500" fill="{C['open']}" text-anchor="end">&amp; 45° box cove-bead</text>
+
+    <line x1="{X(24):.1f}" y1="{Y(5):.1f}" x2="214" y2="{Y(12):.1f}" stroke="{C['primary']}" stroke-width="1.3"/>
+    <text x="210" y="{Y(16):.1f}" font-size="13.8" fill="{C['primary']}" text-anchor="end">91-1/2" baseboard</text>
+    <text x="210" y="{Y(9):.1f}" font-size="13.2" font-weight="500" fill="{C['muted']}" text-anchor="end">butts 24" cabinet side</text>
 
     <!-- Right Margin Callouts -->
     <line x1="{X(L):.1f}" y1="{Y(119.5):.1f}" x2="532" y2="{Y(119.5):.1f}" stroke="{C['crown']}" stroke-width="1.2"/>
@@ -536,9 +552,11 @@ def hero_p5_step_and_nook() -> str:
     <rect x="{X1(0):.1f}" y="{Y(31.75):.1f}" width="{L1 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['bay']}"/>
     <rect x="{X1(0):.1f}" y="{Y(9.5):.1f}" width="{L1 * s:.1f}" height="{9.5 * s:.1f}" fill="{C['basefill']}" stroke="{C['base']}" stroke-width="1.5"/>
     <rect x="{X1(0):.1f}" y="{Y(35.25):.1f}" width="{L1 * s:.1f}" height="{3.5 * s:.1f}" fill="{C['railfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
+    <rect x="{X1(0):.1f}" y="{Y(35.25):.1f}" width="{(L1 + 0.68) * s:.1f}" height="{1.375 * s:.1f}" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="4 2"/>
     <rect x="{X1(0):.1f}" y="{Y(36):.1f}" width="{(L1 + 0.75) * s:.1f}" height="{0.75 * s + 1.2:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.6"/>
     <rect x="{X1(0.75):.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
     <rect x="{X1(L1 - 2.5):.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
+    <rect x="{X1(4.0):.1f}" y="{Y(31.0):.1f}" width="{24.25 * s:.1f}" height="{20.75 * s:.1f}" fill="none" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="4 2"/>
     <text x="{X1(L1 / 2):.1f}" y="{Y(22):.1f}" font-size="13" fill="{C['primary']}" text-anchor="middle">1 Bay</text>
     <text x="{X1(L1 / 2):.1f}" y="{Y(15):.1f}" font-size="12.5" font-weight="500" fill="{C['ink']}" text-anchor="middle">25-3/4"</text>
 
@@ -565,10 +583,13 @@ def hero_p5_step_and_nook() -> str:
     <rect x="{X2(1.1):.1f}" y="{Y(31.75):.1f}" width="{(L2 - 1.1) * s:.1f}" height="{22.25 * s:.1f}" fill="{C['bay']}"/>
     <rect x="{X2(1.1):.1f}" y="{Y(9.5):.1f}" width="{(L2 - 1.1) * s:.1f}" height="{9.5 * s:.1f}" fill="{C['basefill']}" stroke="{C['base']}" stroke-width="1.5"/>
     <rect x="{X2(1.1):.1f}" y="{Y(35.25):.1f}" width="{(L2 - 1.1) * s:.1f}" height="{3.5 * s:.1f}" fill="{C['railfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
+    <rect x="{X2(1.25):.1f}" y="{Y(35.25):.1f}" width="{(L2 - 1.25) * s:.1f}" height="{1.375 * s:.1f}" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="4 2"/>
     <rect x="{X2(1.25):.1f}" y="{Y(36):.1f}" width="{(L2 - 1.25) * s:.1f}" height="{0.75 * s + 1.2:.1f}" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.6"/>
     <rect x="{X2(1.1):.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
     <rect x="{X2(28.5):.1f}" y="{Y(31.75):.1f}" width="{2.5 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
     <rect x="{X2(L2 - 3.25):.1f}" y="{Y(31.75):.1f}" width="{3.25 * s:.1f}" height="{22.25 * s:.1f}" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.5"/>
+    <rect x="{X2(4.35):.1f}" y="{Y(31.0):.1f}" width="{23.4 * s:.1f}" height="{20.75 * s:.1f}" fill="none" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="4 2"/>
+    <rect x="{X2(31.75):.1f}" y="{Y(31.0):.1f}" width="{24.0 * s:.1f}" height="{20.75 * s:.1f}" fill="none" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="4 2"/>
     <text x="{X2(16):.1f}" y="{Y(22):.1f}" font-size="13" fill="{C['primary']}" text-anchor="middle">Bay 1</text>
     <text x="{X2(43.5):.1f}" y="{Y(22):.1f}" font-size="13" fill="{C['primary']}" text-anchor="middle">Bay 2</text>
 
@@ -719,24 +740,28 @@ def fig_p4_s1() -> str:
 
 
 def fig_p4_s2() -> str:
-    return svg_box(300, 134, 'g4-s2', 'Nailing top rail and flat cap 1/8 inch off stone counter nose.', f"""
-    <rect x="18" y="42" width="76" height="16" fill="{C['stonefill']}" stroke="{C['ink']}" stroke-width="1.5"/>
-    <rect x="100" y="42" width="182" height="11" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.5"/>
-    <rect x="100" y="53" width="182" height="32" fill="{C['railfill']}" stroke="{C['primary']}" stroke-width="1.4"/>
-    <text x="191" y="74" font-size="14" fill="{C['primary']}" text-anchor="middle">89-7/8" rail &amp; cap</text>
-    <text x="150" y="26" font-size="14" fill="{C['crimson']}" text-anchor="middle">1/8" caulk gap at counter</text>
-    <text x="150" y="112" font-size="13.5" fill="{C['muted']}" text-anchor="middle">2-1/2" stud nails + 2" cap brads</text>
+    return svg_box(300, 134, 'g4-s2', 'Nailing top rail, flat cap, and add-on flush base cap 1/8 inch off stone counter nose.', f"""
+    <rect x="18" y="38" width="76" height="16" fill="{C['stonefill']}" stroke="{C['ink']}" stroke-width="1.5"/>
+    <rect x="100" y="38" width="182" height="11" fill="{C['crownfill']}" stroke="{C['crown']}" stroke-width="1.5"/>
+    <rect x="100" y="49" width="182" height="36" fill="{C['railfill']}" stroke="{C['primary']}" stroke-width="1.4"/>
+    <rect x="100" y="49" width="182" height="13" fill="{C['opensoft']}" stroke="{C['open']}" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="191" y="79" font-size="13.5" fill="{C['primary']}" text-anchor="middle">89-7/8" rail &amp; cap</text>
+    <text x="150" y="24" font-size="13.5" fill="{C['crimson']}" text-anchor="middle">1/8" caulk gap at counter</text>
+    <text x="150" y="112" font-size="13.2" fill="{C['open']}" text-anchor="middle">Add-on: base cap flush under cap</text>
     """)
 
 
 def fig_p4_s3() -> str:
-    return svg_box(300, 134, 'g4-s3', 'Three equal 26-5/8 inch North bays clearing dashed approximate low outlet.', f"""
+    return svg_box(300, 134, 'g4-s3', 'Three equal 26-5/8 inch North bays with add-on 45 degree cove-bead frames clearing dashed outlet.', f"""
     <rect x="18" y="24" width="264" height="20" fill="{C['railfill']}" stroke="{C['primary']}" stroke-width="1.3"/>
     <rect x="18" y="94" width="264" height="20" fill="{C['basefill']}" stroke="{C['base']}" stroke-width="1.3"/>
     <rect x="18" y="44" width="12" height="50" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.3"/>
     <rect x="102" y="44" width="12" height="50" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.3"/>
     <rect x="186" y="44" width="12" height="50" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.3"/>
     <rect x="270" y="44" width="12" height="50" fill="{C['newfill']}" stroke="{C['primary']}" stroke-width="1.3"/>
+    <rect x="33" y="47" width="66" height="44" fill="none" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <rect x="117" y="47" width="66" height="44" fill="none" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <rect x="201" y="47" width="66" height="44" fill="none" stroke="{C['open']}" stroke-width="1.2" stroke-dasharray="3 2"/>
     <rect x="138" y="72" width="24" height="14" fill="#ffffff" stroke="{C['open']}" stroke-width="1.5" stroke-dasharray="3 2"/>
     <text x="66" y="73" font-size="13.5" fill="{C['primary']}" text-anchor="middle">26-5/8"</text>
     <text x="150" y="63" font-size="13.5" fill="{C['primary']}" text-anchor="middle">26-5/8"</text>
@@ -895,28 +920,28 @@ h1 {
 }
 .photo-strip {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin: 0 0 10px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 0 0 9px;
 }
 .photo-item {
   background: #f8fbfa;
   border: 1px solid #c8d8d4;
-  border-radius: 9px;
-  padding: 6px 7px;
+  border-radius: 8px;
+  padding: 5px 6px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 .photo-thumb {
-  height: 112px;
+  height: 88px;
   background: #ffffff;
   border: 1px solid #d5e2df;
-  border-radius: 6px;
+  border-radius: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3px;
+  padding: 2px;
 }
 .photo-thumb img {
   max-width: 100%;
@@ -1074,12 +1099,12 @@ footer a {
   h1 { font-size: 19.5px; margin: 4px 0 3px; }
   .where { font-size: 13.5px; margin-bottom: 6px; }
   .kit-strip { font-size: 13px; padding: 6px 8px; margin-bottom: 8px; }
-  .hero-wall { margin-bottom: 7px; }
-  .photo-strip { grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 7px; }
-  .photo-item { padding: 4px 5px; gap: 3px; }
-  .photo-thumb { height: 70px; padding: 2px; }
-  .photo-cap { font-size: 11.4px; line-height: 1.18; }
-  .walk-grid { grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 6px; }
+  .hero-wall { margin-bottom: 6px; }
+  .photo-strip { grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 6px; }
+  .photo-item { padding: 3px 4px; gap: 2px; }
+  .photo-thumb { height: 54px; padding: 2px; }
+  .photo-cap { font-size: 10.7px; line-height: 1.15; }
+  .walk-grid { grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 5px; }
   .walk-pill { padding: 5px 7px; font-size: 12.3px; }
   .decisions-box { padding: 7px 9px; }
   .decisions-box h2 { font-size: 14px; margin-bottom: 3px; }
@@ -1105,12 +1130,12 @@ footer a {
   h1 { font-size: 15.5pt; margin: 3px 0 3px; }
   .where { font-size: 9pt; margin: 0 0 5px; }
   .kit-strip { font-size: 8.6pt; padding: 5px 8px; margin: 0 0 7px; break-inside: avoid; }
-  .hero-wall { margin: 0 0 7px; border-width: 1.2px; break-inside: avoid; }
-  .photo-strip { grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 7px; break-inside: avoid; }
-  .photo-item { padding: 4px 5px; gap: 3px; }
-  .photo-thumb { height: 84px; padding: 2px; }
-  .photo-cap { font-size: 7.9pt; line-height: 1.18; }
-  .walk-grid { grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0 0 7px; }
+  .hero-wall { margin: 0 0 6px; border-width: 1.2px; break-inside: avoid; }
+  .photo-strip { grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 0 0 6px; break-inside: avoid; }
+  .photo-item { padding: 4px 5px; gap: 2px; }
+  .photo-thumb { height: 70px; padding: 2px; }
+  .photo-cap { font-size: 7.8pt; line-height: 1.16; }
+  .walk-grid { grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 0 0 6px; }
   .walk-pill { font-size: 8.3pt; padding: 5px 6px; }
   .decisions-box { padding: 7px 10px; break-inside: avoid; }
   .decisions-box h2 { font-size: 9.8pt; margin-bottom: 4px; }
@@ -1153,6 +1178,8 @@ def build_guided_html() -> str:
 
     # --- PART 0: DESIGN INTRO, FULL BAY RENDERING, REAL-LIFE PHOTOS, WALK-IN MAP & FIELD CHOICES ---
     p_bb = PHOTOS['finished_board_and_batten']
+    p_edw = PHOTOS['ornate_edwardian_cove_boxes']
+    p_bc = PHOTOS['primed_basecap_cove_bead']
     p_s4s = PHOTOS['primed_mdf_s4s_board']
     p_crn = PHOTOS['primed_mdf_4in_crown']
     p_ret = PHOTOS['installed_crown_return']
@@ -1165,28 +1192,34 @@ def build_guided_html() -> str:
         '<div class="photo-strip" aria-label="Real-life moulding profiles and finished look">'
         '<div class="photo-item">'
         f'<div class="photo-thumb"><img src="{p_bb["data_uri"]}" alt="Finished half-wall board-and-batten wainscot with flat ledge cap"></div>'
-        '<div class="photo-cap"><strong>Finished Wainscot Look</strong>Flat base, battens, rail &amp; 1×2 cap</div></div>'
+        '<div class="photo-cap"><strong>1. Base Flat Wainscot</strong>Base, battens, rail &amp; 1×2 cap</div></div>'
+        '<div class="photo-item">'
+        f'<div class="photo-thumb"><img src="{p_edw["data_uri"]}" alt="Finished white wainscoting with 45-degree mitered cove-bead trim inside the boxes"></div>'
+        '<div class="photo-cap"><strong>2. Edwardian Cove Boxes</strong>Add-on 45° cove inside boxes</div></div>'
+        '<div class="photo-item">'
+        f'<div class="photo-thumb"><img src="{p_bc["data_uri"]}" alt="Primed white Edwardian base-cap and cove-bead moulding profile"></div>'
+        '<div class="photo-cap"><strong>3. Base-Cap &amp; Cove</strong>Flush under cap &amp; box trim</div></div>'
         '<div class="photo-item">'
         f'<div class="photo-thumb"><img src="{p_s4s["data_uri"]}" alt="Factory-primed white MDF square-edge S4S board"></div>'
-        '<div class="photo-cap"><strong>Primed MDF S4S Boards</strong>Square-edge 1×2, 1×3, 1×4 &amp; 1×12</div></div>'
+        '<div class="photo-cap"><strong>4. Primed MDF S4S</strong>Square-edge 1×2, 1×3, 1×4, 1×12</div></div>'
         '<div class="photo-item">'
         f'<div class="photo-thumb"><img src="{p_crn["data_uri"]}" alt="4-inch primed white MDF Colonial ceiling crown profile"></div>'
-        '<div class="photo-cap"><strong>4" Primed MDF Crown</strong>Colonial ceiling profile (6 walls)</div></div>'
+        '<div class="photo-cap"><strong>5. 4" MDF Crown</strong>Colonial ceiling crown (6 walls)</div></div>'
         '<div class="photo-item">'
         f'<div class="photo-thumb"><img src="{p_ret["data_uri"]}" alt="Installed white ceiling crown 45-degree return and inside corner"></div>'
-        '<div class="photo-cap"><strong>Installed Crown Return</strong>45° return (at hood) &amp; corner</div></div>'
+        '<div class="photo-cap"><strong>6. Crown 45° Return</strong>1/2" off hood &amp; coped corner</div></div>'
         '</div>'
         '<div class="walk-grid">'
         '<div class="walk-pill"><strong>1 · Prep &amp; Seal</strong>2×4 blocks, rip base, seal MDF</div>'
         '<div class="walk-pill"><strong>2 · Ceiling Crown</strong>West range &amp; South crown</div>'
         '<div class="walk-pill"><strong>3 · East Wall</strong>Fridge base &amp; door casings</div>'
-        '<div class="walk-pill"><strong>4 · North Wall</strong>Match counter + 3 bays</div>'
+        '<div class="walk-pill"><strong>4 · North Wall</strong>Counter match + 3 bays</div>'
         '<div class="walk-pill"><strong>5 · Step &amp; Nook</strong>2 nook bays, step &amp; caulk</div>'
         '</div>'
-        '<div class="decisions-box"><h2>Three Field Checks on Site</h2><ul>'
-        '<li><strong>Match counter height:</strong> measure from your 9-1/2" base to the stone counter and cut battens so the 1×2 cap meets the counter flush.</li>'
-        '<li><strong>Meet reused Edwardian casings:</strong> square-butt 3/4" base into a thicker plinth (7/8"+) or cut a 45° bevel into a thinner edge; end the 1-1/2" cap in a 45° return 1/8" shy.</li>'
-        '<li><strong>Check approximate boxes:</strong> low outlets and the entry switch are not set — check actual boxes so battens clear every cover plate.</li>'
+        '<div class="decisions-box"><h2>Site &amp; Style Checks Before Cutting</h2><ul>'
+        '<li><strong>Match counter &amp; Edwardian add-ons:</strong> set battens so the 1×2 cap meets the stone counter flush. For an ornate Edwardian look, tuck <strong>11/16"×1-3/8" base cap</strong> flush under the 1×2 cap (+3 sticks) and miter <strong>1/2"×3/4" cove-bead</strong> inside all 6 boxes (+8 sticks).</li>'
+        '<li><strong>Meet reused Edwardian casings:</strong> square-butt 3/4" base into a thicker plinth (7/8"+) or cut a 45° bevel into a thinner edge; end the 1-1/2" cap (and base cap) in a 45° return 1/8" shy.</li>'
+        '<li><strong>Check approximate boxes:</strong> low outlets and the entry switch are not set — check actual boxes so battens and box trim clear plates.</li>'
         '</ul></div>'
         '<footer><span>1231 11th Ave, Unit 4 · Kitchen Trim Guided Plan · Page 1 of 6</span><a class="screen" href="#part-1">Next · Part 1 Prep &amp; Seal ›</a></footer>'
         '</section>'
@@ -1283,13 +1316,13 @@ def build_guided_html() -> str:
             '<p>Shine a laser off the installed counter (36" target). Measure from 9-1/2" base to laser, subtract <strong>3/4" cap and 3-1/2" rail</strong>, and cut 1×3 battens to fit (22-1/4" target).</p>'
         ),
         step_card(
-            2, 'Nail rail & cap 1/8" off counter', fig_p4_s2(),
-            '<p>Cut rail and cap from <strong>1/8" right of the 25-1/2" counter nose</strong> to the corner (89-7/8"). Nail rail (two 2-1/2" nails/stud, clear of approx. switch above), then nail cap.</p>'
+            2, 'Nail rail, cap & base cap', fig_p4_s2(),
+            '<p>Cut rail and cap from <strong>1/8" right of the 25-1/2" counter nose</strong> to the corner (89-7/8"). Nail rail and cap; if adding the Edwardian upgrade, nail <strong>11/16"×1-3/8" base cap</strong> flush under the 1×2 cap lip.</p>'
         ),
         step_card(
-            3, 'Space 4 battens for 3 equal bays', fig_p4_s3(),
-            '<p>Set end battens 1/8" off counter and in corner; divide into <strong>3 equal bays</strong> (~26-5/8"; middle bay absorbs variance). Nail plumb with 2" brads and 1-3/8" pins.</p>'
-            '<p class="check-line"><strong>Check:</strong> Verify actual low outlet spot (approx., not set) clears battens.</p>'
+            3, '3 bays (+ box cove-bead)', fig_p4_s3(),
+            '<p>Set end battens 1/8" off counter and in corner; divide into <strong>3 equal bays</strong> (~26-5/8"). If adding the Edwardian upgrade, pin <strong>45°-mitered 1/2"×3/4" cove-bead</strong> inside each box (23-ga 1-1/4" pins).</p>'
+            '<p class="check-line"><strong>Check:</strong> Verify actual low outlet spot (approx., not set) clears battens &amp; box trim.</p>'
         ),
     ])
     pages.append(
@@ -1308,11 +1341,11 @@ def build_guided_html() -> str:
     p5_steps = ''.join([
         step_card(
             1, '45° cap return at South casing', fig_p5_s1(),
-            '<p>Confirm reused South door casing is set, then tape clear Nook span (~58-3/4"). End the <strong>1-1/2" cap in a 45° self-return 1/8" shy of the casing</strong> and test inward door swing.</p>'
+            '<p>Confirm reused South door casing is set, then tape clear Nook span (~58-3/4"). End the <strong>1-1/2" cap (and any under-cap base cap) in a 45° return 1/8" shy of the casing</strong>; test door swing.</p>'
         ),
         step_card(
-            2, '3-1/4" corner, 2 Nook & 1 Step bay', fig_p5_s2(),
-            '<p>Scribe south batten to casing, set <strong>3-1/4" corner batten</strong> in Nook corner, and center one batten (clear of approx. outlet). Butt Step trim (25-3/4" bay) with a <strong>45° range return</strong>.</p>'
+            2, '3-1/4" corner, Nook & Step boxes', fig_p5_s2(),
+            '<p>Scribe south batten to casing, set <strong>3-1/4" corner batten</strong>, and center one Nook batten. Butt Step trim (25-3/4" bay, <strong>45° range return</strong>); pin <strong>45° box cove-bead</strong> inside all 3 boxes if chosen.</p>'
         ),
         step_card(
             3, 'Caulk floor joint & apply enamel', fig_p5_s3(),
