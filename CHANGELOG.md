@@ -5,6 +5,11 @@ Mirrored on SMB/Drive at `work-control/UNIT4-WIKI-CHANGELOG.md`. Companion featu
 
 ---
 
+## 2026-12-16 — Kitchen electrical R14.4: 16 Dec decisions drawn (lights draft, lowered counter outlets, West 2 to the north wall, sink run, no disposal)
+- **What:** Builder, Guided and Interactive kitchen electrical plans (EN and ES) redrawn from the 2026-12-16 decisions: lights drawn as a DRAFT (R1–R5 + P1, no ceiling hole or pendant box before the ceiling drywall and the cabinets); counter outlets at 42″ / 39-1/2″; West 2 on the north wall at 5-3/4″ from the bare west studs (new sheets `go4-north`, `g-go4-north`); 33″ sink base 75–108″ with the derived 91-1/2″ centre printed as following the cabinet order; under-sink box 78–80″; no disposal. Plan data projection, packets and PDFs rebuilt.
+- **Why:** the live pages still showed the old lights order, 44″ outlets, West 2 on the range wall and the 87″ sink centre; the STOP boxes carried the corrections in words only.
+- **Branch:** `fix/kitchen-elec-absorb-dec16-decisions` (not merged).
+
 ## 2026-12-14 — Rescheduled Jan 2027 appliance delivery sync & 3-tier impact-scaled pre-push gate (unit4-8on, unit4-6uy, [RUL-20261214-03])
 - **Rescheduled Jan 2027 appliance deliveries synced across Crew Wiki (`unit4-8on`):**
   - Updated `#home` weekly focus (`content/pages/home/{en,es,ru}.md`) to `Dec 14 – 20` and added the onsite Kitchen hood vent ceiling/attic/roof-flashing check linking `#kitchen` and `#plan:kitchen-west-ks4`.

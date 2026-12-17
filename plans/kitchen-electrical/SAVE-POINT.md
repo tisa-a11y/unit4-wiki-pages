@@ -1,4 +1,16 @@
-# Kitchen Electrical Plan — SAVE-POINT (`Rev R14.3`, 2026-12-14)
+# Kitchen Electrical Plan — SAVE-POINT (`Rev R14.4`, 2026-12-16)
+
+## 2026-12-16 · `Rev R14.4`: the 16 Dec decisions drawn into the Builder, Guided and Interactive plans
+
+- **Order of work for the lights (corrects the entry below):** before the north wall closes, only the entry dimmer box and its three cables go in (cable 2 and the two dimmer legs, coiled in the attic), plus cable 1 to the attic light box. No ceiling hole, no pendant box and no bracing before the ceiling drywall and the cabinets. The line below that says "P1's braced box … before close-in" is superseded.
+- **Lights are a DRAFT:** R1–R5 and P1 are drawn at their draft spots with their ranges; every Part 5 sheet carries the DRAFT heading and the "Draft · Owner review" stamp in every language. P1's fixture and hang height are printed as open.
+- **Counter outlets:** E1, E2, S1, S2 at 42″; W1 and W2 at 39-1/2″, under the stone ledge (plan data, FIELD rows, every drawing).
+- **West 2 on the north wall (W2-N):** centre 5-3/4″ east of the bare west wall studs (5-1/2″ to 6-1/2″, never more; about 4-1/8″ to 5-1/8″ from the finished stone face), on new 2× blocking, never on the corner post; reach check 23-1/2″ or less (code maximum 24″). A new Builder sheet `go4-north` and a new Guided sheet `g-go4-north` draw it; packets K-4 and G-4 carry them.
+- **Sink run (cabinet changes 2026-12-15/16):** corner base 0–36″, 15″ base 36–51″, dishwasher 51–75″, 33″ sink base 75–108″. The sink centre 91-1/2″ is derived and follows the cabinet order; it is printed that way. The under-sink 2-gang box sits at 78″ to 80″ (start 80″), set with the plumber. No disposal: circuit 5 and the right outlet stay for a tenant.
+- **STOP boxes:** kept. Their "drawings still show …" lines now say the drawings show the change; the West 2 bullet carries the corrected bare-stud window.
+- **Spanish:** generated editions through `guided-words-es.js`; `builder-es.html` rebuilt sheet by sheet from the English Builder with a translation memory taken from the R14.3 pair, plus new Spanish for every new line.
+- **Not changed here:** the two-stage hold and feeder text (Part 0, Part 1, the "Two stages" decision row); the wiki room pages outside this plan.
+
 
 ## 2026-12-16 · STOP page 2: kitchen ceiling lights (5 recessed + sink pendant)
 

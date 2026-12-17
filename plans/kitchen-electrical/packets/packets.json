@@ -18,8 +18,8 @@
       "es": "plans/kitchen-electrical/builder-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 26,
-        "es": 28
+        "en": 27,
+        "es": 29
       }
     },
     "diy": {
@@ -29,8 +29,8 @@
       "es": "plans/kitchen-electrical/diy-es.html",
       "navRegex": "<nav class=\"editionbar\"[^>]*>.*?</nav>",
       "pages": {
-        "en": 26,
-        "es": 26
+        "en": 27,
+        "es": 27
       }
     }
   },
@@ -112,13 +112,14 @@
       "noteEs": "Plan de obra · Parte 4: Muro de la estufa.",
       "sheets": [
         "go4-boxes",
+        "go4-north",
         "go4-bundle",
         "go4-cables",
         "go4-check"
       ],
       "pages": {
-        "en": 6,
-        "es": 7
+        "en": 7,
+        "es": 8
       }
     },
     {
@@ -262,12 +263,13 @@
       "sheets": [
         "g-go4-plan",
         "g-go4-counter",
+        "g-go4-north",
         "g-go4-boxes",
         "g-go4-runs"
       ],
       "pages": {
-        "en": 6,
-        "es": 6
+        "en": 7,
+        "es": 7
       }
     },
     {
