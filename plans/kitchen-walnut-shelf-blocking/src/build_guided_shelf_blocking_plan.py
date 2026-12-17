@@ -125,9 +125,9 @@ def svg_intro_design() -> str:
 
     g.line(ox + 20, 12, ox + 4, 12, stroke=C['primary'], sw=1.6)
     arrow_poly(g, ox + 2, 12, -1, 0, C['primary'], 4.5)
-    g.text(ox + 24, 16, f'East: tape 0{NB}in.', size=13.6, weight=700, fill=C['primary'])
+    g.text(ox + 24, 16, f'Left corner (0{NB}in.)', size=13.4, weight=700, fill=C['primary'])
 
-    g.text(X(D['wall']) - 22, 16, 'West', size=13.6, weight=700, fill=C['primary'], anchor='end')
+    g.text(X(D['wall']) - 22, 16, 'Back door', size=13.4, weight=700, fill=C['primary'], anchor='end')
     g.line(X(D['wall']) - 18, 12, X(D['wall']) - 4, 12, stroke=C['primary'], sw=1.6)
     arrow_poly(g, X(D['wall']) - 2, 12, 1, 0, C['primary'], 4.5)
 
@@ -191,7 +191,7 @@ def svg_intro_design() -> str:
         g.text(lx - 6, Y(z) + 4.5, lab, size=13.5, anchor='end', weight=700, halo=True)
 
     by = Y(0) + 17
-    g.hdim(X(0), X(D['wall']), by, f'South wall: {TIN(D["wall"])} wide', size=13.6, below=False)
+    g.hdim(X(0), X(D['wall']), by, f'Window wall: {TIN(D["wall"])} wide (facing wall)', size=13.4, below=False)
     return g.render()
 
 
@@ -252,40 +252,68 @@ def photo_backer_rod_html() -> str:
     )
 
 
+def photo_mounting_options_html() -> str:
+    opts = [
+        ('1. Concealed steel rods (OPEN)', 'mount-opt1-steel-rods.jpg',
+         'Real-life example photo of concealed steel wall bar with round rods sliding into solid wood shelf',
+         f'Steel wall bar with 3 round rods hidden inside a {HIN(1.75)} to {HIN(2)} walnut plank (clean floating look).'),
+        ('2. Aluminum rail (OPEN)', 'mount-opt2-aluminum-rail.jpg',
+         'Real-life example photo of extruded aluminum rail inside routed back slot with bottom set screw',
+         f'Interlocking aluminum rail recessed into a routed back slot ({HIN(1.25)} or {HIN(1.5)} walnut) with bottom set screws.'),
+        ('3. Cast brass brackets (OPEN)', 'mount-opt3-brass-brackets.jpg',
+         'Real-life example photo of solid cast brass under-shelf L-bracket mounted on wall',
+         f'Two exposed solid cast brass L-brackets per shelf ({HIN(7.375)} leg down wall; {HIN(1.25)} to {HIN(1.5)} walnut).'),
+    ]
+    cards = []
+    for title, fn, alt, cap in opts:
+        b64 = base64.b64encode((HERE.parent / 'assets' / fn).read_bytes()).decode('ascii')
+        cards.append(
+            '<figure class="photo-fig mount-card">'
+            f'<div class="mount-hdr">{title}</div>'
+            f'<img alt="{esc(alt)}" src="data:image/jpeg;base64,{b64}">'
+            f'<figcaption><strong>Real-life example:</strong> {cap}</figcaption>'
+            '</figure>'
+        )
+    return '<div class="mount-grid">' + ''.join(cards) + '</div>'
+
+
 def svg_blocking_part2() -> str:
-    """Part 2 lead drawing: shows corner cabinet, 2-1/2 in. gaps, 3 walnut shelves, window trim, and ONLY localized hardware patches."""
-    w, h = 440, 274
-    g = bp.Svg(w, h, 'svg-g-part2', 'South wall shelf zone from 14 in. to 78 in. showing 2-1/2 in. end gaps and localized hardware blocking patches only')
-    s = 3.8
-    x_lo, x_hi, z_lo, z_hi = 14.0, 78.0, 38.0, 88.0
-    ox, top = 26, 44
+    """Part 2 lead drawing: starts at 0 in. left corner through window, showing 2-1/2 in. gaps and 3 localized columns."""
+    w, h = 440, 298
+    g = bp.Svg(w, h, 'svg-g-part2', 'Window wall from 0 in. left corner to 76 in. showing 2-1/2 in. end gaps and 3 localized hardware columns')
+    s = 4.55
+    x_lo, x_hi, z_lo, z_hi = 0.0, 76.0, 38.0, 88.0
+    ox, top = 14, 42
     X = lambda x: ox + (x - x_lo) * s
     Y = lambda z: top + (z_hi - z) * s
 
     g.line(ox + 18, 12, ox + 4, 12, stroke=C['primary'], sw=1.6)
     arrow_poly(g, ox + 2, 12, -1, 0, C['primary'], 4.5)
-    g.text(ox + 23, 16, f'East (starts at {TIN(14)})', size=13.5, weight=700, fill=C['primary'])
-    g.text(w - 28, 16, 'West', size=13.5, weight=700, fill=C['primary'], anchor='end')
-    g.line(w - 24, 12, w - 10, 12, stroke=C['primary'], sw=1.6)
-    arrow_poly(g, w - 8, 12, 1, 0, C['primary'], 4.5)
+    g.text(ox + 23, 16, f'Left corner (0{NB}in.)', size=13.2, weight=700, fill=C['primary'])
+    g.text(X(x_hi) - 24, 16, 'Toward window', size=13.2, weight=700, fill=C['primary'], anchor='end')
+    g.line(X(x_hi) - 20, 12, X(x_hi) - 6, 12, stroke=C['primary'], sw=1.6)
+    arrow_poly(g, X(x_hi) - 4, 12, 1, 0, C['primary'], 4.5)
 
     # Short, crisp column labels cleanly separated above the wall
-    g.text(X(32.5), 37, 'Left', size=13.4, anchor='middle', fill=C['primary'], weight=800)
-    g.text(X(46.25), 37, 'Center', size=13.4, anchor='middle', fill=C['primary'], weight=800)
-    g.text(X(60.0), 37, 'Right', size=13.4, anchor='middle', fill=C['primary'], weight=800)
+    g.text(X(32.5), 35, 'Left', size=13.2, anchor='middle', fill=C['primary'], weight=800)
+    g.text(X(46.25), 35, 'Center', size=13.2, anchor='middle', fill=C['primary'], weight=800)
+    g.text(X(60.0), 35, 'Right', size=13.2, anchor='middle', fill=C['primary'], weight=800)
 
     g.rect(X(x_lo), Y(z_hi), (x_hi - x_lo) * s, (z_hi - z_lo) * s, fill=C['wall'], stroke=C['border'], sw=1.0)
+    g.line(X(0), Y(z_hi), X(0), Y(z_lo), stroke=C['open'], sw=2.4)
+    g.circle(X(0), Y(z_lo), 3.8, fill=C['open'])
     g.rect(X(x_lo), Y(D['upstand']), (x_hi - x_lo) * s, (D['upstand'] - z_lo) * s, fill=C['stonefill'], stroke=C['stone'], sw=0.8)
 
-    # Corner upper cabinet (14 to 24 in.)
-    g.rect(X(x_lo), Y(z_hi), (24 - x_lo) * s, (z_hi - 54) * s, fill=C['cabfill'], stroke=C['cab'], sw=1.0)
-    g.text(X(19), Y(73), 'Cab.', size=13.5, anchor='middle', weight=700, halo=True)
+    # Left corner upper cabinet (0 to 24 in.)
+    g.rect(X(0), Y(z_hi), 24 * s, (z_hi - 54) * s, fill=C['cabfill'], stroke=C['cab'], sw=1.0)
+    g.text(X(12), Y(74), 'Corner', size=13.2, anchor='middle', weight=700, halo=True)
+    g.text(X(12), Y(67.5), 'cabinet', size=13.2, anchor='middle', weight=700, halo=True)
 
-    # Window trim (68-1/2 to 72-7/8 in.) + Window (72-7/8 to 78 in.)
+    # Window trim (68-1/2 to 72-7/8 in.) + Window (72-7/8 to 76 in.)
     ce0 = D['casing_edge'][0]
     wx0 = D['win'][0]
     g.rect(X(ce0), Y(z_hi), (wx0 - ce0) * s, (z_hi - D['sill'] + 1) * s, fill='#f7f4ee', stroke=C['open'], sw=1.2, dash='4 2')
-    g.text(X((ce0 + wx0) / 2) + 4, Y(70), 'Trim', size=13.2, anchor='middle', fill=C['open'], weight=800, rot=-90)
+    g.text(X((ce0 + wx0) / 2) + 4, Y(70), 'Trim', size=13.0, anchor='middle', fill=C['open'], weight=800, rot=-90)
     g.rect(X(wx0), Y(z_hi), (x_hi - wx0) * s, (z_hi - D['sill']) * s, fill='#eef5f8', stroke=C['fg'], sw=1.0)
 
     # ONLY the localized hardware mounting patches (never full-width bars!)
@@ -300,7 +328,7 @@ def svg_blocking_part2() -> str:
     sx0, sx1 = D['shelf_x']
     for idx, b in enumerate(D['shelf_bottoms'], start=1):
         g.rect(X(sx0), Y(b + D['shelf_t']), (sx1 - sx0) * s, D['shelf_t'] * s, fill='#8a5a36', stroke='#3a2414', sw=1.1, op=0.86)
-        g.text(X(46.25), Y(b + D['shelf_t'] + 1.8), f'Shelf {idx}: {TIN(b)}', size=13.2, anchor='middle', fill='#3a2414', weight=800, halo=True)
+        g.text(X(46.25), Y(b + D['shelf_t'] + 1.8), f'Shelf {idx}: {TIN(b)}', size=13.0, anchor='middle', fill='#3a2414', weight=800, halo=True)
 
     # Gap tick guides at 24..26.5 and 66..68.5
     for gx0, gx1 in ((24.0, sx0), (sx1, ce0)):
@@ -309,19 +337,20 @@ def svg_blocking_part2() -> str:
 
     # Pipe near 20 in. + outlet boxes at 42 in.
     g.line(X(D['pipe']), Y(z_lo), X(D['pipe']), Y(51), stroke=C['crimson'], sw=2.0, dash='3 3')
-    g.text(X(D['pipe']) - 2, Y(48), 'Pipe', size=13.2, fill=C['crimson'], anchor='end', weight=700, halo=True)
+    g.text(X(D['pipe']) - 3, Y(48), 'Pipe', size=13.0, fill=C['crimson'], anchor='end', weight=700, halo=True)
 
     for xx, nm in ((D['s1'], 'Left box'), (D['s2'], 'Right box')):
         g.rect(X(xx) - 7, Y(D['s_aff_e']) - 4.5, 14, 9, fill='#ffffff', stroke=C['primary'], sw=1.5)
-        g.text(X(xx), Y(D['s_aff_e']) - 7, nm, size=13.2, anchor='middle', weight=700, fill=C['primary'], halo=True)
+        g.text(X(xx), Y(D['s_aff_e']) - 7, nm, size=13.0, anchor='middle', weight=700, fill=C['primary'], halo=True)
 
     # Right height ticks
     rxl = X(x_hi) + 4
     for z, dy in [(85.0, 4), (74.5, 5), (70.75, 5), (60.25, 5), (56.5, 5), (46.0, 5)]:
         g.line(X(x_hi), Y(z), rxl + 3, Y(z), stroke=C['fg'], sw=0.8)
-        g.text(rxl + 6, Y(z) + dy, TIN(z), size=13.2, weight=700)
+        g.text(rxl + 6, Y(z) + dy, TIN(z), size=13.0, weight=700)
 
-    g.hdim(X(sx0), X(sx1), Y(z_lo) + 11, f'Shelves: {TRNG(26.5, 66, about_b=True)}', size=13.2, below=True)
+    g.text(X(0) + 4, Y(z_lo) + 22, f'0{NB}in. left corner', size=13.2, fill=C['open'], weight=800)
+    g.hdim(X(sx0), X(sx1), Y(z_lo) + 10, f'Shelves: {TRNG(26.5, 66, about_b=True)}', size=13.2, below=True)
     return g.render()
 
 
@@ -382,7 +411,7 @@ def svg_open_wall_check() -> str:
     g.line(wx, 156, wx + 250, 156, stroke=C['open'], sw=2.2)
     arrow_poly(g, wx + 254, 156, 1, 0, C['open'], 5.0)
     g.circle(wx, 156, 4.0, fill=C['open'])
-    g.text(wx + 8, 171, f'Hook 1: southeast corner (0{NB}in.)', size=13.6, fill=C['open'], weight=800)
+    g.text(wx + 8, 171, f'Hook 1: left corner (0{NB}in., pull toward window)', size=13.4, fill=C['open'], weight=800)
 
     g.line(68, wy + wh, 68, wy + 16, stroke=C['lock'], sw=2.2)
     arrow_poly(g, 68, wy + 12, 0, -1, C['lock'], 5.0)
@@ -412,37 +441,25 @@ def svg_pre_drywall_ready() -> str:
 
 
 def svg_three_mountings() -> str:
-    """Part 5 side-by-side equal-scale view of the three open mounting options (none labelled Recommended)."""
-    w, h = 440, 164
-    g = bp.Svg(w, h, 'svg-g-part5', 'Equal-scale side views of the three open shelf-mounting choices')
-    g.text(8, 15, 'Three open mounting choices (owner chooses later)', size=13.6, weight=700, fill=C['primary'])
-
-    panels = [
-        (6, '1. Steel rods', TRNG(1.75, 2), 1.75, 'rods'),
-        (150, '2. Aluminum rail', f'{TIN(1.25)} or {TIN(1.5)}', 1.5, 'rail'),
-        (294, '3. Brass brackets', f'Leg {TIN(7.375)} down', 1.375, 'brass'),
-    ]
-    s = 6.5
-    for px, title, sub_t, th, kind in panels:
-        g.rect(px, 22, 140, 136, fill='#fbfcfb', stroke=C['border'], sw=1.0, rx=5)
-        g.text(px + 7, 37, title, size=13.2, weight=800, fill=C['fg'])
-        g.text(px + 7, 52, sub_t, size=13.0, fill=C['muted'])
-        ox = px + 36
-        Y = lambda z: 60 + (10.5 - z) * s
-        X = lambda d: ox + d * s
-        g.rect(X(-2.0), Y(10.0), 1.5 * s, 5.5 * s, fill=f'url(#{g.fid}-ret)', stroke=C['fg'], sw=1.0)
-        g.rect(X(-0.5), Y(10.5), 0.5 * s, 11.0 * s, fill='#f4f5f3', stroke=C['fg'], sw=1.0)
-        zb = 6.8
-        g.rect(X(0), Y(zb + th), 11.0 * s, th * s, fill='#8a5a36', stroke='#3a2414', sw=1.0)
-        if kind == 'rods':
-            g.line(X(0), Y(zb + th / 2), X(6.0), Y(zb + th / 2), stroke='#1d2326', sw=2.2)
-            g.text(px + 70, 151, 'Open choice', size=13.2, anchor='middle', fill=C['open'], weight=700)
-        elif kind == 'rail':
-            g.rect(X(0), Y(zb + th / 2 + 0.35), 2.8 * s, 0.7 * s, fill='#b9c1c4', stroke='#555555', sw=1.0)
-            g.text(px + 70, 151, 'Open choice', size=13.2, anchor='middle', fill=C['open'], weight=700)
-        else:
-            g.poly([(X(0), Y(zb)), (X(9.875), Y(zb)), (X(0), Y(zb - D['m3_leg']))], fill='#d8b25a', stroke='#8c6a1e', sw=1.0)
-            g.text(px + 82, 151, 'Open choice', size=13.2, anchor='middle', fill=C['open'], weight=700)
+    """Part 5 compact top-down / face-on gap bar showing left corner -> 24 in. cabinet -> 2-1/2 in. gap -> shelf -> 2-1/2 in. gap -> window trim."""
+    w, h = 440, 88
+    g = bp.Svg(w, h, 'svg-g-part5', 'Shelf cut span from 0 in. left corner showing 2-1/2 in. clear gaps at both corner cabinet and window trim')
+    g.text(8, 15, f'Measure after window trim is in: {TIN(2.5)} gap on both sides', size=13.5, weight=800, fill=C['primary'])
+    s = 5.35
+    ox = 12
+    X = lambda x: ox + x * s
+    g.rect(X(0), 25, 24 * s, 27, fill=C['cabfill'], stroke=C['cab'], sw=1.1)
+    g.text(X(12), 43, f'Cabinet (0–{TIN(24)})', size=13.4, anchor='middle', weight=700)
+    g.rect(X(26.5), 30, (66.0 - 26.5) * s, 17, fill='#8a5a36', stroke='#3a2414', sw=1.1)
+    g.text(X(46.25), 43, f'Shelf: {fr(39.5)} to {TIN(40)}', size=13.4, anchor='middle', fill='#ffffff', weight=800)
+    g.rect(X(68.5), 25, 7.5 * s, 27, fill='#f7f4ee', stroke=C['open'], sw=1.2, dash='4 2')
+    g.text(X(72.25), 43, 'Trim', size=13.4, anchor='middle', fill=C['open'], weight=800)
+    g.circle(X(0), 68, 3.6, fill=C['open'])
+    g.text(X(0) + 6, 72, f'0{NB}in. left corner', size=13.4, fill=C['open'], weight=800)
+    g.line(X(25.25), 48, X(25.25), 62, stroke='#5b3a23', sw=1.1, dash='2 2')
+    g.text(X(25.25) + 4, 78, f'{TIN(2.5)} gap', size=13.4, anchor='start', fill='#5b3a23', weight=800)
+    g.line(X(67.25), 48, X(67.25), 62, stroke='#5b3a23', sw=1.1, dash='2 2')
+    g.text(X(67.25), 78, f'{TIN(2.5)} gap', size=13.4, anchor='middle', fill='#5b3a23', weight=800)
     return g.render()
 
 
@@ -556,7 +573,7 @@ html, body {{
   margin: 0 auto;
 }}
 .svg-box.part2-svg svg {{
-  max-width: 482px;
+  max-width: 446px;
   margin: 0 auto;
 }}
 .svg-box.part5-svg svg {{
@@ -600,6 +617,43 @@ html, body {{
   grid-template-columns: 168px 1fr;
   gap: 9px;
   align-items: center;
+}}
+.mount-grid {{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 6px;
+}}
+.mount-card img {{
+  height: 112px;
+  width: 100%;
+  object-fit: cover;
+}}
+.mount-hdr {{
+  font-size: 8.8pt;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--surface);
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--border);
+}}
+.ht-split {{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: 3px 0 4px;
+}}
+.ht-box {{
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  padding: 4px 7px;
+}}
+.ht-box-t {{
+  font-size: 8.7pt;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 2px;
 }}
 .photo-fig figcaption {{
   font-size: 8.5pt;
@@ -789,10 +843,11 @@ table.shop th {{
   .hdr h1 {{ font-size: 15.5px; }}
   .hdr-sub {{ font-size: 11.5px; }}
   .hdr-key svg {{ width: 84px !important; height: 42px !important; }}
-  .two-col, .pie-top, .step-card.with-fig, .step-card.with-photo {{
+  .two-col, .pie-top, .step-card.with-fig, .step-card.with-photo, .mount-grid, .ht-split {{
     grid-template-columns: 1fr;
     gap: 4px;
   }}
+  .mount-card img {{ height: 124px; }}
   .svg-box {{ padding: 2px; margin-bottom: 4px; }}
   .panel {{ padding: 4px 6px; margin-bottom: 4px; }}
   .panel h2 {{ font-size: 12.6px; margin-bottom: 2px; }}
@@ -871,9 +926,9 @@ def build_guided_html() -> str:
         '<div class="panel">'
         '<h2>Where to measure from</h2>'
         '<ul>'
-        f'<li><strong>Left to right:</strong> stand facing the south wall (with the window) and hook <span class="nb">0{NB}in.</span> in the southeast corner on your left.</li>'
-        f'<li><strong>Heights:</strong> above the finished floor. From bare subfloor, add floor build-up of about {HIN(0.75)} (check a flooring scrap on site).</li>'
-        f'<li><strong>Counter outlets:</strong> horizontal ground-fault outlets at {HIN(42)} above the finished floor (starts near {HIN(30)} and {HIN(55)}, set on site).</li>'
+        f'<li><strong>Left to right:</strong> stand inside the kitchen facing the window wall (the south wall). Hook <span class="nb">0{NB}in.</span> in the <strong>left corner</strong> (where the corner cabinet goes) and pull right toward the window.</li>'
+        f'<li><strong>Up from the floor:</strong> heights are above the finished floor. On bare subfloor, stand a flooring scrap (about {HIN(0.75)} thick) under your tape to read finished-floor heights directly.</li>'
+        f'<li><strong>Counter outlets:</strong> horizontal ground-fault outlets at {HIN(42)} above the finished floor (around {HIN(30)} and {HIN(55)} from the left corner).</li>'
         '</ul>'
         '</div>'
         '<div class="panel hold">'
@@ -901,7 +956,7 @@ def build_guided_html() -> str:
         + step_card(
             'Step 1', 'Check the pie safe from inside and clean out the small top gap',
             'Look inside the old pie safe left of the window, check dark wood near the window base for any water damage, and clean loose paint flakes and dust out of the thin top gap down to firm wood.',
-            [f'<strong>Old pie safe position, from southeast corner:</strong> {HRNG(26, 59, about_a=True)} (check outline on site)'],
+            [f'<strong>Old pie safe position, from left corner:</strong> {HRNG(26, 59, about_a=True)} (check outline on site)'],
             'Flashlight, scraper or sander with dust extractor.',
             'Work from inside the kitchen only; the exterior is two stories up.',
             'Top gap faces are clean and dry, and the three round left-side vents are clear.',
@@ -934,43 +989,52 @@ def build_guided_html() -> str:
     )
 
     # ---- PART 2 (Page 3): Block only the hardware mounting zones (Steps 4 to 6) ----
-    zone_tbl = (
-        '<table class="band-tbl">'
-        '<tr><th>Hardware zone</th><th>From southeast corner</th><th>Finished floor</th><th>Off bare subfloor</th></tr>'
-        f'<tr><td>Shelf 1 · Left &amp; Right</td><td>{HRNG(29, 36)} and {HRNG(56.5, 63.5)}</td><td>{HRNG(46, 56.5)}</td><td>{HRNG(46.75, 57.25)}</td></tr>'
-        f'<tr><td>Shelf 1 · Center patch</td><td>{HRNG(43.5, 49)}</td><td>{HRNG(52.5, 56.5)}</td><td>{HRNG(53.25, 57.25)}</td></tr>'
-        f'<tr><td>Shelf 2 · Left &amp; Right</td><td>{HRNG(29, 36)} and {HRNG(56.5, 63.5)}</td><td>{HRNG(60.25, 70.75)}</td><td>{HRNG(61, 71.5)}</td></tr>'
-        f'<tr><td>Shelf 2 · Center patch</td><td>{HRNG(43.5, 49)}</td><td>{HRNG(66.75, 70.75)}</td><td>{HRNG(67.5, 71.5)}</td></tr>'
-        f'<tr><td>Shelf 3 · Left &amp; Right</td><td>{HRNG(29, 36)} and {HRNG(56.5, 63.5)}</td><td>{HRNG(74.5, 85)}</td><td>{HRNG(75.25, 85.75)}</td></tr>'
-        f'<tr><td>Shelf 3 · Center patch</td><td>{HRNG(43.5, 49)}</td><td>{HRNG(81, 85)}</td><td>{HRNG(81.75, 85.75)}</td></tr>'
-        '</table>'
+    ht_split_html = (
+        '<div class="ht-split">'
+        '<div class="ht-box"><div class="ht-box-t">Left &amp; Right columns</div>'
+        '<ul class="m">'
+        f'<li><strong>Shelf 1 (bottom):</strong> {HRNG(46, 56.5)} high</li>'
+        f'<li><strong>Shelf 2 (middle):</strong> {HRNG(60.25, 70.75)} high</li>'
+        f'<li><strong>Shelf 3 (top):</strong> {HRNG(74.5, 85)} high</li>'
+        '</ul></div>'
+        '<div class="ht-box"><div class="ht-box-t">Center column</div>'
+        '<ul class="m">'
+        f'<li><strong>Shelf 1 (bottom):</strong> {HRNG(52.5, 56.5)} high</li>'
+        f'<li><strong>Shelf 2 (middle):</strong> {HRNG(66.75, 70.75)} high</li>'
+        f'<li><strong>Shelf 3 (top):</strong> {HRNG(81, 85)} high</li>'
+        '</ul></div>'
+        '</div>'
     )
     p2_body = (
         f'<div class="svg-box part2-svg">{svg_blocking_part2()}</div>'
         + step_card(
-            'Step 4', 'Check floor build-up and mark only the localized hardware zones',
-            'Check a flooring scrap to confirm floor build-up above bare subfloor, then mark only the Left, Center, and Right hardware zones shown above (never full-width horizontal bars).',
-            [f'<strong>Estimated floor build-up:</strong> about {HIN(0.75)} above bare subfloor (verify scrap)'],
-            'Tape measure, flooring scrap, level or laser, pencil.',
-            f'Keep lowest blocking at {HIN(46)} above the {HIN(42)} counter outlets and clear of the pipe near {HIN(20)}',
-            'Left, Center, and Right hardware zones are marked for all three shelves.',
-            extra_html=zone_tbl,
+            'Step 4', 'Pull from the left corner toward the window and mark 3 vertical columns',
+            f'Stand facing the window wall, hook <span class="nb">0{NB}in.</span> in the left corner, and mark three vertical columns on the studs toward the window (these same three columns serve all three shelves):',
+            [
+                f'<strong>Left column, from left corner:</strong> {HRNG(29, 36)}',
+                f'<strong>Center column, from left corner:</strong> {HRNG(43.5, 49)}',
+                f'<strong>Right column, from left corner:</strong> {HRNG(56.5, 63.5)}',
+            ],
+            'Tape measure, level or laser, pencil.',
+            None,
+            'Left, Center, and Right vertical columns are marked between the corner cabinet area and the window.',
         )
         + step_card(
-            'Step 5', 'Fasten site scrap wood blocking where hardware zones lack a stud',
-            'Use solid wood scraps already on site to add blocking only in the stud bays needed to cover the highlighted Left, Center, and Right hardware zones.',
+            'Step 5', 'Stand your tape on a flooring scrap and mark the 3 shelf heights',
+            f'Lay a flooring scrap (about {HIN(0.75)} thick) on the bare subfloor and stand your tape on top of it so you read finished-floor heights directly. Mark only inside your 3 columns (never across the whole wall):',
             [],
-            'Solid wood scraps on site, saw, driver, structural wood screws.',
-            'Where an existing stud already sits inside a zone, only block the adjacent gap needed for that zone.',
-            'Every highlighted Left, Center, and Right hardware zone has solid wood behind it.',
+            'Flooring scrap, tape measure, level, pencil.',
+            f'Lowest blocking stops at {HIN(46)} high — clear above the {HIN(42)} counter outlets and right of the pipe near {HIN(20)}',
+            'Nine localized hardware boxes (3 Left, 3 Center, 3 Right) are marked on the framing.',
+            extra_html=ht_split_html,
         )
         + step_card(
-            'Step 6', 'Keep wires clear behind blocking patches and add nail plates',
-            'Confirm with the electrician that no cable sits behind the blocking patches, and hammer steel nail plates over any shallow drilled stud holes.',
+            'Step 6', 'Fasten site wood scraps where boxes lack a stud and protect wires',
+            'Use solid wood scraps on site to fill only the stud gaps inside your marked boxes, confirm no wire sits behind any block, and add steel nail plates over shallow drilled stud holes.',
             [f'<strong>Nail-plate threshold from stud face:</strong> within {HIN(1.25)}'],
-            f'{HIN(0.0625)} steel nail plates, hammer.',
-            f'A {HIN(2.5)} bracket screw reaches behind the block into the stud bay.',
-            'Spaces behind blocking patches are clear of wires, and shallow holes have nail plates.',
+            f'Solid wood scraps on site, screws, {HIN(0.0625)} steel nail plates.',
+            f'Where a stud already sits inside a box, only block the gap beside it. A {HIN(2.5)} bracket screw reaches behind the block.',
+            'Every marked box has solid wood, spaces behind blocks are clear of wires, and shallow holes have nail plates.',
             fig_svg=svg_screw_nocable(),
         )
     )
@@ -988,16 +1052,16 @@ def build_guided_html() -> str:
         f'<div class="svg-box lead-svg">{svg_open_wall_check()}</div>'
         + step_card(
             'Step 7', 'Write down the installed blocking patch positions',
-            'Hook your tape in the southeast corner and on the bare subfloor, and write down the horizontal span and top/bottom heights of each installed blocking patch.',
+            f'Hook your tape at <span class="nb">0{NB}in.</span> in the left corner (pulling toward the window) and on the bare subfloor, and write down the span and top/bottom heights of each installed blocking patch.',
             [],
             'Tape measure, job notepad, dark marker.',
             None,
             'Installed heights and spans of all blocking patches are written down.',
         )
         + step_card(
-            'Step 8', 'Write down stud centers, outlet boxes, and the corner pipe',
-            f'Hook at <span class="nb">0{NB}in.</span> in the southeast corner and write down every stud center across the shelf area, both {HIN(42)} counter outlet box positions, and the pipe near {HIN(20)}',
-            [f'<strong>Stud-recording span, from southeast corner:</strong> {HRNG(26, 66)}'],
+            'Step 8', 'Write down stud centers, outlet boxes, and the left-side pipe',
+            f'Hook at <span class="nb">0{NB}in.</span> in the left corner and write down every stud center across the shelf area, both {HIN(42)} counter outlet box positions, and the pipe near {HIN(20)}',
+            [f'<strong>Stud-recording span, from left corner:</strong> {HRNG(26, 66)}'],
             'Tape measure, job notepad.',
             None,
             'Stud centers, both counter outlet boxes, pipe, and clear wire paths are recorded.',
@@ -1052,20 +1116,19 @@ def build_guided_html() -> str:
     # ---- PART 5 (Page 6): Shelves last (Steps 12 to 14) ----
     p5_body = (
         '<div class="panel hold"><h2>Wait for finishes and the owner\'s mounting choice</h2>'
-        '<ul><li>Mount shelves only after the corner upper cabinet and its crown, counter and <span class="nb">4\u00a0in.</span> stone backsplash lip, south window trim, wall paint, and the owner\'s mounting choice are in place.</li></ul></div>'
-        f'<div class="svg-box part5-svg">{svg_three_mountings()}</div>'
+        '<ul><li>Mount shelves only after the corner upper cabinet and crown, counter and <span class="nb">4\u00a0in.</span> stone backsplash lip, window trim, wall paint, and the owner\'s mounting choice are in place.</li></ul></div>'
+        + photo_mounting_options_html()
+        + f'<div class="svg-box part5-svg">{svg_three_mountings()}</div>'
         + step_card(
             'Step 12', f'Measure installed window trim and cut walnut for {HIN(2.5)} gaps on both sides',
-            f'Hook your tape in the southeast corner, measure to the outer left edge of the installed window trim, and cut the three walnut planks to leave a {HIN(2.5)} gap at both the corner cabinet and the window trim.',
+            f'Hook <span class="nb">0{NB}in.</span> in the left corner, measure right to the outer left edge of the installed window trim, and cut the three walnut planks to leave {HIN(2.5)} clear at both the corner cabinet and the window trim.',
             [
-                f'<strong>Window trim outer left edge, from southeast corner:</strong> {HRNG(68.5, 69.5, about_a=True)} (measure trim)',
-                f'<strong>Clear gap at cabinet end and window-trim end:</strong> {HIN(2.5)} each side',
-                f'<strong>Shelf span, from southeast corner:</strong> {HRNG(26.5, 66, about_b=True)}',
-                f'<strong>Shelf length:</strong> {HRNG(39.5, 40, about_a=True)}',
-                f'<strong>Planned shelf depth (open with mounting):</strong> about {HIN(11)}',
+                f'<strong>Window trim outer left edge, from left corner:</strong> {HRNG(68.5, 69.5, about_a=True)} (measure trim)',
+                f'<strong>Shelf span, from left corner ({HIN(2.5)} gap each side):</strong> {HRNG(26.5, 66, about_b=True)}',
+                f'<strong>Walnut plank cut length:</strong> {HRNG(39.5, 40, about_a=True)}',
             ],
             'Tape measure, fine-tooth saw, solid American black walnut planks (matte clear finish).',
-            'Never cut walnut before window trim is installed, and never butt planks tight against window trim or sill horns.',
+            'Never cut planks before window trim is installed, and never butt planks tight to window trim or sill horns.',
             f'Dry-held plank leaves {HIN(2.5)} clear at both the corner upper cabinet and the window trim.',
         )
         + step_card(
@@ -1077,17 +1140,16 @@ def build_guided_html() -> str:
                 f'<strong>Shelf 3 bottom, above finished floor:</strong> {HIN(82.5)}',
             ],
             'Laser level, tape measure, painter\'s tape.',
-            f'Drawn tops ({HIN(55.75)}, {HIN(70)}, {HIN(84.25)}) show {HIN(1.75)} walnut; for thinner shelves, confirm with the owner whether bottom or top faces hold.',
+            f'For thinner shelves ({HIN(1.25)} or {HIN(1.5)}), confirm with the owner whether bottom or top faces hold.',
             f'Shelf 1 bottom aligns with the {HIN(54)} corner cabinet bottom, and all three lines are level.',
         )
         + step_card(
             'Step 14', 'Fasten the owner\'s chosen hardware into studs and blocking patches',
             'Using your Part 3 open-wall notes, drive screws into the studs and localized Left, Center, and Right blocking patches, then install and level all three shelves.',
             [
-                f'<strong>Concealed steel bar span, from southeast corner:</strong> {HRNG(29.25, 63.25)}',
+                f'<strong>Concealed steel bar span, from left corner:</strong> {HRNG(29.25, 63.25)}',
                 f'<strong>Aluminum wall rail cut length:</strong> {HRNG(34, 36)}',
-                f'<strong>Brass bracket lines, from southeast corner:</strong> about {HIN(33)} and {HIN(59)}',
-                f'<strong>Minimum brass bracket clearance from outlet box:</strong> {HIN(4)}',
+                f'<strong>Brass bracket lines, from left corner ({HIN(4)} off outlets):</strong> about {HIN(33)} and {HIN(59)}',
             ],
             'Drill, pilot bits, driver, level, owner\'s chosen hardware and structural screws.',
             f'If brass brackets are chosen and the left outlet sits near {HIN(30)}, shift bracket or box to keep {HIN(4)} clearance.',

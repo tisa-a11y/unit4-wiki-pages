@@ -642,11 +642,11 @@ def svg_south_wall() -> str:
     g.text(X((d0 + d1) / 2), Y(42.5), f'{IN(D["door_h"])} high', size=11.5, anchor='middle', fill=C['muted'])
     g.line(X(0) + 22, 12, X(0) + 4, 12, stroke=C['primary'], sw=1.7)
     arrow_poly(g, X(0) + 2, 12, -1, 0, C['primary'], 5.0)
-    g.text(X(0) + 28, 16, f'East (SE corner, tape at 0{NB}in.)', size=12.5, weight=700, fill=C['primary'])
-    g.text(X(D['wall']) - 28, 16, 'West', size=12.5, weight=700, fill=C['primary'], anchor='end')
+    g.text(X(0) + 28, 16, f'Left corner: 0{NB}in. (East)', size=12.0, weight=700, fill=C['primary'])
+    g.text(X(D['wall']) - 28, 16, 'Toward rear door (West)', size=12.0, weight=700, fill=C['primary'], anchor='end')
     g.line(X(D['wall']) - 22, 12, X(D['wall']) - 4, 12, stroke=C['primary'], sw=1.7)
     arrow_poly(g, X(D['wall']) - 2, 12, 1, 0, C['primary'], 5.0)
-    g.text(X(D['wall'] / 2) + 40, 16, 'Facing south, standing in the kitchen', size=12.5, weight=700, anchor='middle')
+    g.text(X(D['wall'] / 2), 16, 'Facing window wall (South)', size=12.0, weight=700, anchor='middle')
     # top chain of widths
     cy = Y(D['ceiling']) - 10
     chain = [0, 24, 26.5, 66.0, 68.5, 72.875, 106.6875, 114.0, 116.375, 142.25, 147.0]
@@ -686,19 +686,21 @@ def svg_south_wall() -> str:
 
 
 def svg_blocking_zoom() -> str:
-    w, h = 604, 640
-    g = Svg(w, h, 'svg-ksh02', 'Localized hardware blocking zones and shelf end gaps, facing south')
-    s = 7.75
-    x_lo, x_hi, z_lo, z_hi = 14.0, 78.0, 38.0, 90.0
-    ox, top = 14, 66
+    w, h = 604, 628
+    g = Svg(w, h, 'svg-ksh02', 'Localized hardware blocking zones from 0 in. left corner to window, facing south')
+    s = 6.65
+    x_lo, x_hi, z_lo, z_hi = 0.0, 78.0, 38.0, 90.0
+    ox, top = 16, 68
     X = lambda x: ox + (x - x_lo) * s
     Y = lambda z: top + (z_hi - z) * s
     g.rect(X(x_lo), Y(z_hi), (x_hi - x_lo) * s, (z_hi - z_lo) * s, fill=C['wall'], stroke=C['border'], sw=1.0)
+    g.line(X(0), Y(z_hi), X(0), Y(z_lo), stroke=C['open'], sw=2.4)
+    g.circle(X(0), Y(z_lo), 4.0, fill=C['open'])
     g.rect(X(x_lo), Y(D['upstand']), (x_hi - x_lo) * s, (D['upstand'] - z_lo) * s, fill=C['stonefill'], stroke=C['stone'], sw=0.8)
-    # SE corner upper cabinet (0 to 24 in.)
-    g.rect(X(x_lo), Y(z_hi), (24 - x_lo) * s, (z_hi - 54) * s, fill=C['cabfill'], stroke=C['cab'], sw=1.1)
-    for k, t in enumerate(('SE', 'corner', 'upper')):
-        g.text(X(19), Y(72 - 2.3 * k), t, size=11.5, anchor='middle', weight=700)
+    # Left corner upper cabinet (0 to 24 in.)
+    g.rect(X(0), Y(z_hi), 24 * s, (z_hi - 54) * s, fill=C['cabfill'], stroke=C['cab'], sw=1.1)
+    for k, t in enumerate(('Left corner', 'upper cab.', f'0 to {IN(24)}')):
+        g.text(X(12), Y(74 - 3.0 * k), t, size=11.5, anchor='middle', weight=700)
     # Window casing (68-1/2 to 72-7/8 in.) + South window (72-7/8 to 78 in.)
     ce0 = D['casing_edge'][0]
     wx0 = D['win'][0]
@@ -713,42 +715,42 @@ def svg_blocking_zoom() -> str:
     mx0, mx1 = D['mid_x']
     for z0, z1 in D['mid_z']:
         g.rect(X(mx0), Y(z1), (mx1 - mx0) * s, (z1 - z0) * s, fill=f'url(#{g.fid}-ret)', stroke=C['fg'], sw=1.3)
-    g.text(X(32.5), Y(z_hi) - 19, 'Left zone', size=11.5, anchor='middle', fill=C['primary'], weight=700, halo=True)
-    g.text(X(32.5), Y(z_hi) - 5, f'{fr(29)} to {IN(36)}', size=11.5, anchor='middle', fill=C['primary'], weight=700, halo=True)
-    g.text(X(46.25), Y(z_hi) - 19, 'Mid patch', size=11.5, anchor='middle', fill=C['primary'], weight=700, halo=True)
-    g.text(X(46.25), Y(z_hi) - 5, f'{fr(43.5)} to {IN(49)}', size=11.5, anchor='middle', fill=C['primary'], weight=700, halo=True)
-    g.text(X(60.0), Y(z_hi) - 19, 'Right zone', size=11.5, anchor='middle', fill=C['primary'], weight=700, halo=True)
-    g.text(X(60.0), Y(z_hi) - 5, f'{fr(56.5)} to {IN(63.5)}', size=11.5, anchor='middle', fill=C['primary'], weight=700, halo=True)
+    g.text(X(32.5), Y(z_hi) - 19, 'Left col.', size=11.5, anchor='middle', fill=C['primary'], weight=700, halo=True)
+    g.text(X(32.5), Y(z_hi) - 5, f'{fr(29)}–{IN(36)}', size=11.5, anchor='middle', fill=C['primary'], weight=700, halo=True)
+    g.text(X(46.25), Y(z_hi) - 19, 'Center col.', size=11.5, anchor='middle', fill=C['primary'], weight=700, halo=True)
+    g.text(X(46.25), Y(z_hi) - 5, f'{fr(43.5)}–{IN(49)}', size=11.5, anchor='middle', fill=C['primary'], weight=700, halo=True)
+    g.text(X(60.0), Y(z_hi) - 19, 'Right col.', size=11.5, anchor='middle', fill=C['primary'], weight=700, halo=True)
+    g.text(X(60.0), Y(z_hi) - 5, f'{fr(56.5)}–{IN(63.5)}', size=11.5, anchor='middle', fill=C['primary'], weight=700, halo=True)
     # Three walnut shelves (26-1/2 in. to 66 in.) showing clear 2-1/2 in. gaps at BOTH ends
     sx0, sx1 = D['shelf_x']
     for idx, b in enumerate(D['shelf_bottoms'], start=1):
         g.rect(X(sx0), Y(b + D['shelf_t']), (sx1 - sx0) * s, D['shelf_t'] * s, fill='#8a5a36', stroke='#3a2414', sw=1.2, op=0.84)
-        g.text(X(46.25), Y(b + D['shelf_t'] + 1.15), f'Shelf {idx} bottom {IN(b)}', size=11.5, anchor='middle', fill='#3a2414', weight=800, halo=True)
+        g.text(X(46.25), Y(b + D['shelf_t'] + 1.25), f'Shelf {idx} bottom {IN(b)}', size=11.5, anchor='middle', fill='#3a2414', weight=800, halo=True)
     # Explicit 2-1/2 in. gap guides at left (24 to 26-1/2) and right (66 to 68-1/2)
     for gx0, gx1 in ((24.0, sx0), (sx1, ce0)):
         g.line(X(gx0), Y(54.0), X(gx0), Y(z_lo + 6.5), stroke='#5b3a23', sw=0.9, dash='2 2')
         g.line(X(gx1), Y(54.0), X(gx1), Y(z_lo + 6.5), stroke='#5b3a23', sw=0.9, dash='2 2')
-    g.text(X(25.25), Y(48.8), f'{IN(2.5)} gap', size=11.5, anchor='middle', fill='#5b3a23', weight=700, halo=True)
-    g.text(X(67.25), Y(48.8), f'{IN(2.5)} gap', size=11.5, anchor='middle', fill='#5b3a23', weight=700, halo=True)
+    g.text(X(24.0), Y(48.8), f'{IN(2.5)} gap', size=11.5, anchor='end', fill='#5b3a23', weight=700, halo=True)
+    g.text(X(67.25), Y(44.0), f'{IN(2.5)} gap', size=11.5, anchor='middle', fill='#5b3a23', weight=700, halo=True)
     for xx, nm in ((D['s1'], 'Left outlet'), (D['s2'], 'Right outlet')):
         g.rect(X(xx) - 1.875 * s, Y(D['s_aff_e']) - 1.125 * s, 3.75 * s, 2.25 * s, fill='#ffffff', stroke=C['primary'], sw=1.6)
-        g.text(X(xx), Y(D['s_aff_e']) - 13, nm, size=11.5, anchor='middle', weight=700, fill=C['primary'], halo=True)
-    g.line(X(D['pipe']), Y(z_lo), X(D['pipe']), Y(52), stroke=C['crimson'], sw=2.0, dash='2 3')
-    g.text(X(D['pipe']) - 3, Y(47), 'pipe', size=11.5, fill=C['crimson'], anchor='end', weight=700, halo=True)
-    g.text(X(x_lo) + 6, Y(z_lo) - 6, f'stone upstand to {IN(40)}', size=11.5, fill=C['stone'])
+        g.text(X(xx), Y(D['s_aff_e']) - 12, nm, size=11.5, anchor='middle', weight=700, fill=C['primary'], halo=True)
+    g.line(X(D['pipe']), Y(z_lo), X(D['pipe']), Y(46.5), stroke=C['crimson'], sw=2.0, dash='2 3')
+    g.text(X(D['pipe']) - 4, Y(43.8), 'pipe', size=11.5, fill=C['crimson'], anchor='end', weight=700, halo=True)
+    g.text(X(2.0), Y(z_lo) - 6, f'0{NB}in. left corner · stone upstand to {IN(40)}', size=11.5, fill=C['open'], weight=700)
     g.hdim(X(sx0), X(sx1), Y(z_lo) + 24, f'Shelves: {RNG(sx0, sx1, about=True)} ({IN(2.5)} gap both ends)', size=12, below=True)
     g.line(X(x_lo) + 20, 14, X(x_lo) + 4, 14, stroke=C['primary'], sw=1.6)
     arrow_poly(g, X(x_lo) + 2, 14, -1, 0, C['primary'], 4.8)
-    g.text(X(x_lo) + 25, 18, f'East (SE corner is {IN(14)} left)', size=11.5, weight=700, fill=C['primary'])
-    g.text(X(x_hi) - 24, 18, 'West', size=11.5, weight=700, fill=C['primary'], anchor='end')
+    g.text(X(x_lo) + 25, 18, f'Left corner: hook tape at 0{NB}in. (East)', size=11.5, weight=700, fill=C['primary'])
+    g.text(X(x_hi) - 24, 18, 'Toward window (West)', size=11.5, weight=700, fill=C['primary'], anchor='end')
     g.line(X(x_hi) - 18, 14, X(x_hi) - 4, 14, stroke=C['primary'], sw=1.6)
     arrow_poly(g, X(x_hi) - 2, 14, 1, 0, C['primary'], 4.8)
     rxl = X(x_hi) + 4
     for z in (46.0, 56.5, 60.25, 70.75, 74.5, 85.0):
         g.line(X(x_hi), Y(z), rxl + 2, Y(z), stroke=C['fg'], sw=0.7)
         g.text(rxl + 4, Y(z) + 4.5, IN(z), size=12.5, weight=800)
-    g.text(X(x_lo), Y(z_lo) + 66, 'Grey hatch shows ONLY the zones where shelf hardware mounts (no full-row bars).', size=11.5, fill=C['muted'])
-    g.text(X(x_lo), Y(z_lo) + 82, 'Add site scrap blocking only where an existing stud does not already cover a zone.', size=11.5, fill=C['muted'])
+    g.text(X(x_lo), Y(z_lo) + 66, 'Grey hatch shows ONLY the 3 columns where shelf hardware mounts (no full-row bars).', size=11.5, fill=C['muted'])
+    g.text(X(x_lo), Y(z_lo) + 82, 'Add site scrap blocking only where an existing stud does not already cover a patch.', size=11.5, fill=C['muted'])
     return g.render()
 
 
@@ -792,30 +794,29 @@ def svg_section() -> str:
 
 
 def svg_option(kind: str) -> str:
-    w, h = 300, 196
+    w, h = 300, 122
     g = Svg(w, h, f'svg-opt-{kind}', {'M1': 'Concealed steel rods', 'M2': 'Aluminium rail', 'M3': 'Brass brackets'}[kind] + ', side view')
-    s = 12.0
-    ox, top = 100, 20
+    s = 9.0
+    ox, top = 96, 12
     X = lambda d: ox + d * s
-    Y = lambda z: top + (12.0 - z) * s
-    g.rect(X(-0.5), Y(12), 0.5 * s, 13.5 * s, fill='#f4f4f2', stroke=C['fg'], sw=1.0)
-    g.rect(X(-2.0), Y(11.0), 1.5 * s, 5.5 * s, fill=f'url(#{g.fid}-ret)', stroke=C['fg'], sw=1.0)
+    Y = lambda z: top + (11.2 - z) * s
+    g.rect(X(-0.5), Y(11.2), 0.5 * s, 11.2 * s, fill='#f4f4f2', stroke=C['fg'], sw=1.0)
+    g.rect(X(-2.0), Y(10.5), 1.5 * s, 5.2 * s, fill=f'url(#{g.fid}-ret)', stroke=C['fg'], sw=1.0)
     th = {'M1': 1.75, 'M2': 1.5, 'M3': 1.375}[kind]
-    zb = 7.0
+    zb = 7.4
     g.rect(X(0), Y(zb + th), 11 * s, th * s, fill='#8a5a36', stroke='#3a2414', sw=1.0)
     if kind == 'M1':
-        g.line(X(0), Y(zb + th / 2), X(6), Y(zb + th / 2), stroke='#222', sw=3)
-        g.text(X(6.2), Y(zb) + 18, 'steel rods hidden in shelf', size=11.5, anchor='middle')
+        g.line(X(0), Y(zb + th / 2), X(6), Y(zb + th / 2), stroke='#222', sw=2.6)
+        g.text(X(0.6), Y(zb) + 17, 'steel rods hidden in shelf', size=11.5, anchor='start')
     elif kind == 'M2':
         g.rect(X(0), Y(zb + th / 2 + 0.3), 3.0 * s, 0.6 * s, fill='#b9c1c4', stroke='#555', sw=1)
-        g.text(X(6.2), Y(zb) + 18, 'aluminium rail in a slot', size=11.5, anchor='middle')
+        g.text(X(0.6), Y(zb) + 17, 'aluminium rail in back slot', size=11.5, anchor='start')
     else:
         g.poly([(X(0), Y(zb)), (X(9.875), Y(zb)), (X(0), Y(zb - D['m3_leg']))], fill='#d8b25a', stroke='#8c6a1e', sw=1.2)
-        g.text(X(5.6), Y(zb - 3.6), 'brass L-bracket,', size=11.5, halo=True)
-        g.text(X(5.6), Y(zb - 3.6) + 15, f'leg {IN(D["m3_leg"])} down', size=11.5, halo=True)
-    g.text(X(-2.0) - 4, Y(11.0) - 6, 'blocking', size=11.5, anchor='end', fill=C['muted'])
+        g.text(X(4.8), Y(zb - 3.6), f'leg {IN(D["m3_leg"])} down', size=11.5, anchor='start', halo=True)
+    g.text(X(-2.2), Y(8.0), 'blocking', size=11.5, anchor='end', fill=C['muted'])
     lab = {'M1': RNG(1.75, 2), 'M2': f'{IN(1.25)} or {IN(1.5)}', 'M3': RNG(1.25, 1.5)}[kind]
-    g.text(X(0.25), Y(zb + th) - 6, 'shelf ' + lab, size=11.5, weight=700)
+    g.text(X(0.3), Y(zb + th) - 5, 'shelf ' + lab, size=11.5, weight=700)
     return g.render()
 
 
@@ -870,6 +871,28 @@ def backer_rod_photo_html() -> str:
     )
 
 
+def mount_option_photo_html(kind: str) -> str:
+    import base64
+    meta = {
+        'M1': ('mount-opt1-steel-rods.jpg', 'Real-life example: steel wall bar with round rods entering solid wood shelf',
+               'Example photo: concealed steel rod bar & solid wood plank'),
+        'M2': ('mount-opt2-aluminum-rail.jpg', 'Real-life example: extruded aluminium rail inside routed back slot with bottom set screw',
+               'Example photo: aluminium rail in routed back slot + set screw'),
+        'M3': ('mount-opt3-brass-brackets.jpg', 'Real-life example: solid cast brass L-bracket mounted on wall beneath wood shelf',
+               'Example photo: exposed solid cast brass under-shelf L-bracket'),
+    }[kind]
+    p = HERE.parent / 'assets' / meta[0]
+    if not p.exists():
+        return ''
+    b64 = base64.b64encode(p.read_bytes()).decode('ascii')
+    return (
+        '<div class="opt-photo">'
+        f'<img alt="{esc(meta[1])}" src="data:image/jpeg;base64,{b64}">'
+        f'<div class="opt-cap">{esc(meta[2])}</div>'
+        '</div>'
+    )
+
+
 SHEETS_CSS = """
 .grid-elev1 { display:block; height:712px; }
 .grid-zoom { display:grid; grid-template-columns:612px 1fr; gap:12px; height:712px; }
@@ -877,8 +900,11 @@ SHEETS_CSS = """
 .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
 .grid-pie { display:grid; grid-template-columns:470px 1fr; gap:12px; height:712px; }
 .box.sugg { border-left-color: var(--open); background:#fffaf0; border-style:dashed; border-left-style:solid; }
-.opt { border:1px solid var(--border); border-radius:4px; padding:6px; }
-.opt h3 { font-size:11pt; margin:0 0 4px; color:var(--primary); }
+.opt { border:1px solid var(--border); border-radius:4px; padding:5px 6px; }
+.opt h3 { font-size:10.5pt; margin:0 0 3px; color:var(--primary); }
+.opt-photo { border:1px solid var(--border); border-radius:3px; overflow:hidden; margin-bottom:4px; background:#ffffff; }
+.opt-photo img { width:100%; height:112px; object-fit:cover; display:block; }
+.opt-cap { font-size:8.5pt; line-height:1.15; padding:2px 5px; background:var(--surface); color:var(--muted); border-top:1px solid var(--border); }
 td.num, th.num { font-variant-numeric: tabular-nums lining-nums; }
 ul.m { margin:2px 0 4px; padding-left:16px; }
 ul.m li { font-size:10pt; margin-bottom:1px; }
@@ -905,10 +931,10 @@ def build_sheets() -> str:
     sheets_meta = [
         ('Sheet 1', 'Walnut shelves: highlights and work order', 'South sink wall · seal pie safe top gap first, then blocking',
          'Seal pie safe top before drywall', 'Overview', None, ['kitchen']),
-        ('Sheet 2', 'South wall elevation with shelves', 'Facing south · Left: East (SE corner), Right: West',
+        ('Sheet 2', 'South wall elevation with shelves', 'Facing window wall · left corner at 0 in., window to right',
          '2-1/2 in. gap at cabinet and casing', 'About 1/2 in. per ft on paper', 'KS', ['kitchen']),
-        ('Sheet 3', 'Hardware blocking zones and heights', 'Localized hardware zones only · 14 in. to 78 in. from SE corner',
-         'Block hardware zones only', 'About 1 in. per ft on paper', 'KS', ['kitchen']),
+        ('Sheet 3', 'Hardware blocking zones and heights', 'Localized hardware columns only · 0 in. left corner to window',
+         'Block hardware zones only', 'About 7/8 in. per ft on paper', 'KS', ['kitchen']),
         ('Sheet 4', 'Section, fastening and clearances', 'Through hardware zone and Shelf 1 · open-wall check',
          'No cable behind blocking', 'About 2 in. per ft on paper', 'KS', ['kitchen']),
         ('Sheet 5', 'Pie safe: seal the top gap first', 'Foam backer rod first, then sealant; side vents open',
@@ -958,7 +984,7 @@ def build_sheets() -> str:
                ['Depth (OPEN)', f'{IN(11)} drawn ({RNG(10.75, 11.25)} S4S board, or {IN(10)})'],
                ['Thickness (OPEN)', f'{IN(1.75)} drawn ({RNG(1.25, 2)} depending on mounting)']], num_cols=(), cls='compact') +
         '<h2>Key and sheet index</h2>'
-        f'<p class="small"><strong>0{NB}in. corner:</strong> SE corner (left facing south). <strong>AFF:</strong> above finished floor. <strong>Left / Right outlet:</strong> {IN(42)} AFF counter GFCIs.</p>'
+        f'<p class="small"><strong>0{NB}in. corner:</strong> left corner when facing the window wall (East / SE corner). <strong>AFF:</strong> above finished floor. <strong>Outlets:</strong> {IN(42)} AFF counter GFCIs.</p>'
         + tbl(['Sheet', 'Contents'], idx_rows, cls='compact nw1') +
         '<p class="small">Outside this plan: sink pendant, outlet wiring, cabinets, ceiling crown and wall paint.</p>'
         '</div></div>'
@@ -966,25 +992,29 @@ def build_sheets() -> str:
     # ---- Sheet 2 ----
     B.append(f'<div class="grid-elev1"><div class="svg-wrap">{svg_south_wall()}</div></div>')
     # ---- Sheet 3 ----
-    zone_rows = [
-        ['Shelf 1 · Left & Right', f'{RNG(29, 36)} & {RNG(56.5, 63.5)}', RNG(46, 56.5), f'{sub(46)} to {sub(56.5)}'],
-        ['Shelf 1 · Mid patch', RNG(43.5, 49), RNG(52.5, 56.5), f'{sub(52.5)} to {sub(56.5)}'],
-        ['Shelf 2 · Left & Right', f'{RNG(29, 36)} & {RNG(56.5, 63.5)}', RNG(60.25, 70.75), f'{sub(60.25)} to {sub(70.75)}'],
-        ['Shelf 2 · Mid patch', RNG(43.5, 49), RNG(66.75, 70.75), f'{sub(66.75)} to {sub(70.75)}'],
-        ['Shelf 3 · Left & Right', f'{RNG(29, 36)} & {RNG(56.5, 63.5)}', RNG(74.5, 85.0), f'{sub(74.5)} to {sub(85.0)}'],
-        ['Shelf 3 · Mid patch', RNG(43.5, 49), RNG(81.0, 85.0), f'{sub(81.0)} to {sub(85.0)}'],
+    col_rows = [
+        ['Left column', RNG(29, 36), 'Outer rod / rail end / left brass bracket'],
+        ['Center column', RNG(43.5, 49), 'Center rod / middle rail screws'],
+        ['Right column', RNG(56.5, 63.5), 'Outer rod / rail end / right brass bracket'],
+    ]
+    ht_rows = [
+        [f'Shelf 1 ({IN(54)} bottom)', RNG(46, 56.5), RNG(52.5, 56.5)],
+        [f'Shelf 2 ({IN(68.25)} bottom)', RNG(60.25, 70.75), RNG(66.75, 70.75)],
+        [f'Shelf 3 ({IN(82.5)} bottom)', RNG(74.5, 85.0), RNG(81.0, 85.0)],
     ]
     B.append(
         f'<div class="grid-zoom"><div class="col"><div class="svg-wrap">{svg_blocking_zoom()}</div></div><div class="col">'
-        '<h2>Localized hardware blocking zones</h2>'
-        f'<p class="small">Block <strong>only where mounting hardware lands</strong>, never across the whole horizontal row. Use solid wood scraps on site; if an existing stud already sits in a zone, only block the adjacent gap needed.</p>'
-        + tbl(['Zone', 'From SE corner', 'Height AFF', 'Off subfloor'], zone_rows, cls='compact nw1') +
-        f'<p class="small">Subfloor column adds estimated {IN(0.75)} floor build-up; check a flooring scrap before marking.</p>'
-        '<div class="box lock"><div class="box-t">Why these localized patches cover all 3 options</div>'
+        '<h2>1. Three horizontal columns (from 0 in. left corner toward window)</h2>'
+        f'<p class="small">Stand facing the window wall, hook <strong>0{NB}in.</strong> in the left corner, and pull right toward the window. These same three columns serve all three shelves:</p>'
+        + tbl(['Column', f'From 0{NB}in. left corner', 'Hardware landing here'], col_rows, cls='compact nw1') +
+        '<h2>2. Three shelf heights inside those columns</h2>'
+        + tbl(['Row', 'Left & Right height (AFF)', 'Center height (AFF)'], ht_rows, cls='compact nw1') +
+        f'<p class="small"><strong>Measuring from bare subfloor:</strong> stand your tape on a flooring scrap (about {IN(0.75)} thick) to read AFF heights directly, or add the scrap thickness.</p>'
+        '<div class="box lock"><div class="box-t">Localized scraps only — never full-row bars</div>'
         + ml(
-            f'<strong>Left ({RNG(29, 36)}) & Right ({RNG(56.5, 63.5)}):</strong> cover the ends and outer rods of the {IN(34)} steel bar ({RNG(29.25, 63.25)}) and {RNG(34, 36)} aluminium rail, plus the {IN(7.375)} lower legs of the two brass brackets (about {IN(33)} and {IN(59)}, reaching {IN(46.625)}, {IN(60.875)} and {IN(75.125)} AFF).',
-            f'<strong>Mid patches ({RNG(43.5, 49)}):</strong> cover the centre rod / middle rail screws around the {IN(46.25)} shelf centreline.',
-            f'<strong>Clear of outlets & pipe:</strong> lowest patch stops at {IN(46)} AFF above the {IN(42)} AFF counter outlets and well right of the {IN(20)} pipe.',
+            'Use solid wood scraps on site; where an existing stud already sits in a patch, only block the adjacent gap needed.',
+            f'Left & Right extend down {IN(8)} below each shelf bottom to catch the {IN(7.375)} brass bracket leg; Center needs {IN(4)} behind the shelf.',
+            f'Lowest patch stops at {IN(46)} AFF — clear of the {IN(42)} AFF counter outlets and right of the {IN(20)} pipe.',
         ) + '</div>'
         '</div></div>'
     )
@@ -1044,37 +1074,33 @@ def build_sheets() -> str:
     # ---- Sheet 6 ----
     B.append(
         '<div class="body">'
-        '<p><strong>Open: the owner chooses later.</strong> None of the three mounting options is selected yet. Build the localized hardware blocking on Sheet 3 (Hardware blocking zones and heights) now so every option stays open.</p>'
+        '<p class="small"><strong>Open: the owner chooses later.</strong> Real-life example photos and side sections for the three open mounting options (none selected yet; localized blocking on Sheet 3 supports all three).</p>'
         '<div class="grid-3">'
-        f'<div class="opt"><h3>Option 1: Concealed steel rods (OPEN)</h3>{svg_option("M1")}'
-        '<div class="note">A steel wall bar with three rods hidden in the back of the shelf; can take a slim 1/4 in. to 3/8 in. brass front gallery rail if chosen.</div>'
-        + ml(f'Wall bar length: {IN(34)}',
-             f'Bar centreline, from SE corner: about {IN(46.25)} ({RNG(29.25, 63.25)})',
-             f'Rod diameter (3 per bar): {IN(0.5)}',
-             f'Rod length into shelf: {IN(6)}',
-             f'Shelf thickness: {RNG(1.75, 2)} walnut, heights as drawn') +
-        '<div class="note"><strong>Outlets:</strong> no hardware near the 42 in. AFF counter outlets. <strong>Load:</strong> 80 to 100 lb per rod (240 lb or more per shelf).</div></div>'
-        f'<div class="opt"><h3>Option 2: Aluminium rail (OPEN)</h3>{svg_option("M2")}'
-        '<div class="note">Interlocking aluminium wall and shelf rails with bottom set screws. Needs a routed dado along the shelf back.</div>'
-        + ml(f'Rail cut length: {RNG(34, 36)}',
-             f'Shelf thickness: {IN(1.5)} or {IN(1.25)} walnut',
-             'Wall attachment: studs + Left, Mid & Right zones') +
-        f'<div class="note"><strong>Heights:</strong> drawn heights show {IN(1.75)} walnut; whether bottom or top face holds the drawn heights for a thinner shelf is open. <strong>Load:</strong> up to 300 lb.</div></div>'
-        f'<div class="opt"><h3>Option 3: Cast brass brackets (OPEN)</h3>{svg_option("M3")}'
-        '<div class="note">Two exposed solid cast brass L-brackets per shelf (six total).</div>'
-        + ml(f'Bracket depth: {IN(9.875)}',
-             f'Bracket leg height: {IN(7.375)}',
-             f'Left bracket line, from SE corner: about {IN(33)}',
-             f'Right bracket line, from SE corner: about {IN(59)}',
-             f'Shelf thickness: {RNG(1.25, 1.5)} walnut') +
-        f'<div class="note"><strong>Outlets:</strong> keep at least {IN(4)} from counter outlet boxes. Left outlet near {IN(30)} sits about {IN(3)} from the {IN(33)} line: shift outlet or bracket if chosen.</div></div>'
+        f'<div class="opt"><h3>Option 1: Concealed steel rods (OPEN)</h3>{mount_option_photo_html("M1")}{svg_option("M1")}'
+        + ml(f'Steel wall bar: {IN(34)} ({RNG(29.25, 63.25)} from left corner)',
+             f'Three hidden rods: {IN(0.5)} dia. by {IN(6)} into shelf',
+             f'Shelf thickness: {RNG(1.75, 2)} walnut (can add slim brass front rail)',
+             'Load: 80–100 lb/rod (240+ lb/shelf); clear of 42 in. outlets') +
+        '</div>'
+        f'<div class="opt"><h3>Option 2: Aluminium rail (OPEN)</h3>{mount_option_photo_html("M2")}{svg_option("M2")}'
+        + ml(f'Interlocking rail length: {RNG(34, 36)} in routed back dado',
+             f'Shelf thickness: {IN(1.5)} or {IN(1.25)} walnut + bottom set screws',
+             'Attachment: studs + Left, Center & Right patches',
+             'Load: up to 300 lb (confirm bottom vs top height datum)') +
+        '</div>'
+        f'<div class="opt"><h3>Option 3: Cast brass brackets (OPEN)</h3>{mount_option_photo_html("M3")}{svg_option("M3")}'
+        + ml(f'Two exposed cast brass L-brackets/shelf: {IN(9.875)} deep x {IN(7.375)} leg',
+             f'Bracket lines from left corner: about {IN(33)} and {IN(59)}',
+             f'Shelf thickness: {RNG(1.25, 1.5)} walnut (6 brackets total)',
+             f'Outlets: keep {IN(4)}+ from {IN(42)} boxes (shift ~{IN(30)} box or bracket)') +
+        '</div>'
         '</div>'
         '<h2>Candidate hardware for the three open options</h2>'
-        '<table><tr><th>Open option</th><th>Candidate product</th></tr>'
+        '<table class="compact"><tr><th>Open option</th><th>Candidate product</th></tr>'
         f'<tr><td>Concealed steel rods</td><td>Shelfology Aksel HD, {IN(34)}, concealed steel floating bracket, SHF160856</td></tr>'
         f'<tr><td>Aluminium rail</td><td>Hovr Classic (for {IN(1.5)} shelf) or Hovr Slim (for {IN(1.25)} shelf), 6063-T6 aluminium bracket system</td></tr>'
         f'<tr><td>Cast brass brackets</td><td>Solid cast aged/antique brass L-bracket, about {IN(9.875)} deep by {IN(7.375)} high (6 total); e.g. House of Antique Hardware or Rejuvenation {IN(10)} solid brass</td></tr></table>'
-        '<p class="small">All options mount after drywall, paint, the SE corner upper with crown, and window casing, laser-levelled at the shelf bottoms on Sheet 1 (Walnut shelves: highlights and work order).</p>'
+        '<p class="small">All options mount after drywall, paint, the corner upper with crown, and window casing, laser-levelled at the shelf bottoms on Sheet 1.</p>'
         '</div>'
     )
     # ---- Sheet 7 ----
