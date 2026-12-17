@@ -8,9 +8,9 @@
 ## Files
 | File | SHA-256 |
 |---|---|
-| `builder-en.html` | `df0bfdb2d5f1ee2d8c384a722cdc37cf53c0b36ca974fbff069bd12d17968f89` |
-| `builder-en.pdf` (8 Letter landscape pages) | `a8bc91fb07989c02bb9d960ba2dd43333f1f8b5c1a2a48a68a2964a35d9010f8` |
-| `src/build_shelf_blocking_plan.py` | `0cc86fe9408a19e96bcf99a5a06ce7e413f4d5be0cd0542f0023106a3957a460` |
+| `builder-en.html` | `b5753775bd653f5f55175e061e722c71d998c275eaff188849548d4b6b579989` |
+| `builder-en.pdf` (8 Letter landscape pages) | `d57a0996a731a04aa8b023455a0fcc801eeb753ed27ae12f1308193cedc13974` |
+| `src/build_shelf_blocking_plan.py` | `dca018b921ae84e573c80a2d421474f850a96fae930b593f3b19e1c652d41c82` |
 | `assets/pie-safe-top-slit.jpg` (crop of `wiki-images/kitchen-south-sink-open-studs.jpg`, top of the pie safe; embedded in KSH-04) | `6c765a11c1e61791643eb964af972f8bcdc2cec8d97ae86fed0b396ac7e1ebc8` |
 | `assets/south-wall-2026-11-21.jpg` (resized IMG_6104; no longer used on a sheet, kept) | `6861f62e5cb41ceb03e26dc571bcb6780507840d82dc5df9af862b4f4c4958c9` |
 
@@ -38,6 +38,6 @@ Rebuild: `python3 plans/kitchen-walnut-shelf-blocking/src/build_shelf_blocking_p
 
 ## Readability pass (PM request with Tisa's words, 2026-12-16 ~19:35 PST)
 - Number style: number, non-breaking space, `in.`; fractions trade style `68-1/4 in.` (Unicode fraction glyphs cannot show 11/16 or 15/16, so one style throughout). Fastener sizes (`#10 x 3 in.`) and lumber (`2x6`) as the trade writes them.
-- No sentence carries three or more measurements: those became lists or tables (label first). Ranges read `24 in. to 70 in. from the SE corner`. Single-letter position and source codes removed from text and drawings; AFF and t replaced by plain words; subfloor heights in their own columns.
+- No sentence carries three or more measurements: those became lists or tables (label first). Ranges read `24 in. to 70 in. from the SE corner`. Single-letter position and source codes removed from text and drawings; "t" replaced by "floor build-up"; subfloor heights in their own columns. Correction (Tisa via oversight, 19:36 PT: "AFF is fine to keep as short hand, but the rest is just clutter"): AFF kept as trade shorthand, defined once in the KSH-00 key and used in table headers; mounting codes M1/M2/M3 replaced by plain names (concealed steel rods, aluminium rail, brass brackets); S1/S2 kept because the electrical plan uses them (said in the key).
 - New sheet KSH-07, "Where each number comes from"; only field-verify items say "check on site". Key heights on drawings are 12.5 to 13 px bold; notes stay 11.5 px.
 - No value changed.

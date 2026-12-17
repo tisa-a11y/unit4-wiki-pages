@@ -647,7 +647,7 @@ def svg_south_wall() -> str:
         (0, f'Red dots: pipe, about 20{NB}in. from the corner (check on site)', C['crimson']),
         (1, 'Orange dash: extra backing for brass brackets (suggestion)', C['open']),
         (1, 'Orange box: outer edge of the window casing (check on site)', C['open']),
-        (1, 'Heights above the finished floor', C['muted']),
+        (1, 'Heights AFF (above the finished floor)', C['muted']),
     ]
     rows = {0: 0, 1: 0}
     for col, t, c in leg:
@@ -701,7 +701,7 @@ def svg_blocking_zoom() -> str:
     for z in (46.0, 52.0, 57.5, 66.25, 71.75, 80.5, 86.0):
         g.line(X(x_hi), Y(z), rxl + 2, Y(z), stroke=C['fg'], sw=0.7)
         g.text(rxl + 4, Y(z) + 4.5, IN(z), size=12.5, weight=800)
-    g.text(X(x_lo), Y(z_lo) + 66, 'Heights above the finished floor.', size=11.5, fill=C['muted'])
+    g.text(X(x_lo), Y(z_lo) + 66, 'Heights AFF (above the finished floor).', size=11.5, fill=C['muted'])
     g.text(X(x_lo), Y(z_lo) + 82, 'Outlet box outlines are approximate; the electrician sets the boxes.', size=11.5, fill=C['muted'])
     return g.render()
 
@@ -730,7 +730,7 @@ def svg_section() -> str:
         g.text(X(-4.0) - 8, Y(b0) + 24 + 15 * k, t, size=11.5, anchor='end', fill=C['crimson'], weight=700, halo=True)
     g.text(X(0.3), Y(60.3), f'1/2{NB}in. drywall', size=11.5, weight=700)
     g.text(X(5.5), Y(sb + D['shelf_t']) - 6, f'walnut shelf, {IN(11)} deep', size=11.5, anchor='middle', weight=700)
-    g.text(X(2.0), Y(sb) + 16, 'concealed rod (option M1 shown)', size=11.5, weight=700, fill='#222')
+    g.text(X(2.0), Y(sb) + 16, 'concealed steel rod shown', size=11.5, weight=700, fill='#222')
     g.hdim(X(0), X(D['shelf_d']), Y(sb) + 44, IN(11), size=12.5)
     g.vdim(X(D['shelf_d']) + 10, Y(sb + D['shelf_t']), Y(sb), IN(1.75), size=12.5, side='right')
     g.vdim(X(-4.6), Y(b1), Y(b0), f'{IN(5.5)} block', size=12.5, side='left')
@@ -741,7 +741,7 @@ def svg_section() -> str:
 
 def svg_option(kind: str) -> str:
     w, h = 300, 196
-    g = Svg(w, h, f'svg-opt-{kind}', f'Mounting option {kind}, side view')
+    g = Svg(w, h, f'svg-opt-{kind}', {'M1': 'Concealed steel rods', 'M2': 'Aluminium rail', 'M3': 'Brass brackets'}[kind] + ', side view')
     s = 12.0
     ox, top = 100, 20
     X = lambda d: ox + d * s
@@ -870,14 +870,14 @@ def build_sheets() -> str:
         '<div class="note">Do not drill for brackets until the owner picks the mounting.</div></div>'
         '</div><div class="col">'
         '<h2>Shelves at a glance</h2>'
-        + tbl(['Shelf', 'Bottom', 'Top', 'Bottom off subfloor', 'Use'], shelf_rows, num_cols=(1, 2, 3)) +
-        '<p class="small">Bottom and top: above the finished floor. Subfloor column adds the floor build-up, about 3/4 in. Tops are for 1-3/4 in. walnut (option M1).</p>'
-        + tbl(['Each shelf', 'Size'], [['Depth', IN(11)], ['Thickness (option M1)', IN(1.75)], ['Left end, from the SE corner', IN(26.5)],
+        + tbl(['Shelf', 'Bottom AFF', 'Top AFF', 'Bottom off subfloor', 'Use'], shelf_rows, num_cols=(1, 2, 3)) +
+        '<p class="small">Subfloor column adds the floor build-up, about 3/4 in. Tops are for 1-3/4 in. walnut (concealed steel rods).</p>'
+        + tbl(['Each shelf', 'Size'], [['Depth', IN(11)], ['Thickness (concealed steel rods)', IN(1.75)], ['Left end, from the SE corner', IN(26.5)],
                                         ['Right end, from the SE corner', f'about {IN(66)}'], ['Length', f'about {IN(39.5)}']], num_cols=(1,)) +
         '<h2>Key</h2>'
         '<div class="note"><strong>From the SE corner</strong>: measured along the south wall, tape at 0 in. in the corner (left when facing south).</div>'
-        f'<div class="note"><strong>Heights</strong> are above the finished floor. The floor is bare subfloor now: add the floor build-up, about {IN(0.75)}, to measure from the subfloor.</div>'
-        '<div class="note"><strong>S1, S2</strong>: the two sink-wall counter outlets. <strong>M1, M2, M3</strong>: the mounting options on KSH-05. <strong>Row 1, 2, 3</strong>: the blocking behind shelves 1, 2, 3.</div>'
+        f'<div class="note"><strong>AFF</strong>: above the finished floor; all heights are AFF. The floor is bare subfloor now: add the floor build-up, about {IN(0.75)}, to measure from the subfloor.</div>'
+        '<div class="note"><strong>S1, S2</strong>: the two sink-wall counter outlets, named as in the electrical plan. <strong>Row 1, 2, 3</strong>: the blocking behind shelves 1, 2, 3.</div>'
         '<div class="note"><strong>Suggestion</strong> (orange dashed): the project manager\'s suggestion, not yet the owner\'s decision. <strong>Check on site</strong>: not yet measured.</div>'
         '<div class="note">Built from the walnut shelves write-up filed in the project\'s to-triage folder on 16 Dec 2026 (Google Doc), and on the kitchen wainscot and crown sheet set R1 for the sheet layout. Sources for each number: KSH-07.</div>'
         '<p class="small">Not in this plan: the sink pendant, the outlets themselves, the cabinets and wall finishes.</p>'
@@ -886,7 +886,7 @@ def build_sheets() -> str:
     # ---- KSH-01 ----
     B.append(f'<div class="grid-elev1"><div class="svg-wrap">{svg_south_wall()}</div></div>')
     # ---- KSH-02 ----
-    rows_tbl = (tbl(['Row', 'Centre', 'Bottom', 'Top'],
+    rows_tbl = (tbl(['Row', 'Centre AFF', 'Bottom AFF', 'Top AFF'],
                     [[f'Row {i}', IN(c), IN(b0), IN(b1)] for i, ((b0, b1), c) in enumerate(zip(a['rows'], a['row_c']), 1)],
                     num_cols=(1, 2, 3))
                 + tbl(['Row, from the subfloor', 'Bottom', 'Top'],
@@ -894,7 +894,7 @@ def build_sheets() -> str:
     B.append(
         f'<div class="grid-zoom"><div class="col"><div class="svg-wrap">{svg_blocking_zoom()}</div></div><div class="col">'
         '<h2>Blocking rows</h2>'
-        f'<p class="small">Heights above the finished floor; subfloor columns add the floor build-up, about {IN(0.75)}</p>'
+        f'<p class="small">Heights AFF (above the finished floor); subfloor columns add the floor build-up, about {IN(0.75)}</p>'
         + rows_tbl +
         f'<p class="small">2x6 laid flat between studs, room face flush with the stud faces, from {RNG(24, 70)} from the SE corner: one stud bay past each shelf end. Each block ends on a stud.</p>'
         '<div class="box sugg"><div class="box-t">Suggestion: backing for brass brackets (add now so every option stays open)</div>'
@@ -904,7 +904,7 @@ def build_sheets() -> str:
         + ml(f'Shelf 1: {IN(46.625)}', f'Shelf 2: {IN(60.875)}, below Row 2', f'Shelf 3: {IN(75.125)}, below Row 3') +
         '<div class="note">The write-up adds a lower block under Shelf 1 only. Keep the backing above the S1 and S2 boxes and clear of the pipe.</div></div>'
         '<div class="box open"><div class="box-t">Check before marking</div>'
-        '<div class="note">The write-up labels the row centres "above the finished floor (plus build-up)". If they were meant from the subfloor, every band drops by the build-up. Each walnut shelf stays inside its band either way. Check the bracket plate height against its band once the mounting is chosen.</div></div>'
+        '<div class="note">The write-up labels the row centres "AFF, plus floor build-up". If they were meant from the subfloor, every band drops by the build-up. Each walnut shelf stays inside its band either way. Check the bracket plate height against its band once the mounting is chosen.</div></div>'
         '</div></div>'
     )
     # ---- KSH-03 ----
@@ -922,9 +922,9 @@ def build_sheets() -> str:
         '<h2>Fastening</h2>'
         '<table><tr><th>Piece</th><th>Fastener and placement</th></tr>'
         '<tr><td>2x6 blocking</td><td>#10 x 3 in. structural wood screws, end-screwed through the stud or toe-screwed. Two per end is the suggestion; the write-up gives no count.</td></tr>'
-        '<tr><td>M1 steel bracket</td><td>At least six #12 x 2-1/2 in. pan or truss-head structural wood screws per bracket, through the drywall into the blocking.</td></tr>'
-        '<tr><td>M2 aluminium rail</td><td>Into the blocking; the write-up gives no screw size. Follow the maker\'s instructions.</td></tr>'
-        '<tr><td>M3 brass brackets</td><td>#10 or #12 brass wood screws into the blocking.</td></tr></table>'
+        '<tr><td>Concealed steel rods</td><td>At least six #12 x 2-1/2 in. pan or truss-head structural wood screws per bracket, through the drywall into the blocking.</td></tr>'
+        '<tr><td>Aluminium rail</td><td>Into the blocking; the write-up gives no screw size. Follow the maker\'s instructions.</td></tr>'
+        '<tr><td>Brass brackets</td><td>#10 or #12 brass wood screws into the blocking.</td></tr></table>'
         '<h2>Clearances</h2>'
         '<div class="box hold"><div class="box-t">No cable or pipe behind any block</div>'
         '<div class="note">A bracket screw passes the block and ends inside the stud bay:</div>'
@@ -968,46 +968,46 @@ def build_sheets() -> str:
     # ---- KSH-05 ----
     B.append(
         '<div class="body">'
-        '<p><strong>Open: the owner chooses later.</strong> The blocking on KSH-02 serves all three: build it now either way. The write-up recommends M1.</p>'
+        '<p><strong>Open: the owner chooses later.</strong> The blocking on KSH-02 serves all three: build it now either way. The write-up recommends the concealed steel rods.</p>'
         '<div class="grid-3">'
-        f'<div class="opt"><h3>M1 · Concealed steel rods</h3>{svg_option("M1")}'
+        f'<div class="opt"><h3>Concealed steel rods</h3>{svg_option("M1")}'
         '<div class="note">A steel wall bar with three rods hidden in the back of the shelf. No hardware shows.</div>'
         + ml(f'Wall bar: {IN(34)} long', f'Rods: {IN(0.5)} across, {IN(6)} long', f'Shelf: {RNG(1.75, 2)} walnut, heights as drawn',
              f'Bar position: {RNG(29.25, 63.25)} from the SE corner, inside the rows') +
         '<div class="note"><strong>Outlets:</strong> no parts near S1, S2. <strong>Load:</strong> 80 to 100 lb per rod, 240 lb or more per shelf.</div></div>'
-        f'<div class="opt"><h3>M2 · Aluminium rail</h3>{svg_option("M2")}'
+        f'<div class="opt"><h3>Aluminium rail</h3>{svg_option("M2")}'
         '<div class="note">Interlocking aluminium wall and shelf rails, set screws underneath. Needs a routed slot along the shelf back.</div>'
         + ml(f'Rails: cut to {RNG(34, 36)}', f'Shelf: {IN(1.5)} or {IN(1.25)} walnut, thinner than drawn', 'Wall: Rows 1 to 3') +
-        '<div class="note"><strong>Heights:</strong> the write-up gives heights for the thicker M1 shelf only; which face stays put is open. <strong>Load:</strong> up to 300 lb.</div></div>'
-        f'<div class="opt"><h3>M3 · Exposed cast brass brackets</h3>{svg_option("M3")}'
+        '<div class="note"><strong>Heights:</strong> the write-up gives heights for the thicker steel-rod shelf only; which face stays put is open. <strong>Load:</strong> up to 300 lb.</div></div>'
+        f'<div class="opt"><h3>Exposed cast brass brackets</h3>{svg_option("M3")}'
         '<div class="note">Two brackets per shelf, six in all.</div>'
         + ml(f'Bracket: {IN(9.875)} deep, {IN(7.375)} high', f'Bracket lines: about {IN(33)} and {IN(59)} from the SE corner',
              f'Shelf: {RNG(1.25, 1.5)} walnut, thinner than drawn', 'Wall: Rows 1 to 3 plus the suggested backing') +
         f'<div class="note"><strong>Outlets:</strong> boxes at least {IN(4)} from a bracket centreline. S1 sits about {IN(3)} from the first bracket line: move one or the other.</div></div>'
         '</div>'
         '<h2>Hardware named in the write-up</h2>'
-        '<table><tr><th>Option</th><th>Product</th></tr>'
-        f'<tr><td>M1</td><td>Shelfology Aksel HD, {IN(34)}, concealed steel floating bracket, SHF160856</td></tr>'
-        f'<tr><td>M2</td><td>Hovr Classic (for a {IN(1.5)} shelf) or Hovr Slim (for a {IN(1.25)} shelf), aluminium bracket system</td></tr>'
-        f'<tr><td>M3</td><td>Solid cast brass L-bracket, about {IN(9.875)} by {IN(7.375)}; for example House of Antique Hardware classic cast brass, or Rejuvenation {IN(10)} solid brass</td></tr></table>'
+        '<table><tr><th>Mounting</th><th>Product</th></tr>'
+        f'<tr><td>Concealed steel rods</td><td>Shelfology Aksel HD, {IN(34)}, concealed steel floating bracket, SHF160856</td></tr>'
+        f'<tr><td>Aluminium rail</td><td>Hovr Classic (for a {IN(1.5)} shelf) or Hovr Slim (for a {IN(1.25)} shelf), aluminium bracket system</td></tr>'
+        f'<tr><td>Brass brackets</td><td>Solid cast brass L-bracket, about {IN(9.875)} by {IN(7.375)}; for example House of Antique Hardware classic cast brass, or Rejuvenation {IN(10)} solid brass</td></tr></table>'
         '<p class="small">All three mount after drywall, the corner upper and the window casing, laser-levelled at the shelf bottom heights on KSH-00.</p>'
         '</div>'
     )
     # ---- KSH-06 ----
     items = [
-        ('Shelf mounting M1, M2 or M3', 'Owner, later', 'Shelves (step 5)'),
+        ('Shelf mounting: concealed steel rods, aluminium rail or brass brackets', 'Owner, later', 'Shelves (step 5)'),
         (f'Pie safe slit: width once cleaned (wood strip if over about {IN(0.5)}); where it leads (flashlight photo requested)', 'Crew, on site', 'Step 1'),
         (f'Pie safe: water damage and exact outline, about {RNG(26, 59)} from the SE corner', 'Crew, on site', 'Step 1'),
         ('Brass-bracket backing at the two bracket lines (suggestion, KSH-02)', 'Owner or project manager', 'Step 2'),
         (f'S1 and S2 box height: {IN(42)} on the electrical record, {IN(44)} in the write-up', 'Electrician and owner', 'Step 2'),
-        (f'With M3: S1 is about {IN(3)} from a bracket line; the write-up asks for {IN(4)}', 'With the mounting choice', 'Step 5'),
+        (f'With brass brackets: S1 is about {IN(3)} from a bracket line; the write-up asks for {IN(4)}', 'With the mounting choice', 'Step 5'),
         ('Row centres: measured from the finished floor or from the subfloor', 'Crew, before marking', 'Step 2'),
         (f'Floor build-up, about {IN(0.75)}', 'Crew, measure', 'Step 2'),
         (f'Outer edge of the window casing, about {RNG(68.5, 69.5)} from the SE corner; sets shelf length', 'Crew, after casing', 'Step 5'),
         (f'Window head trim height: the write-up gives about {RNG(96, 100)}', 'Crew, measure', 'Step 5'),
         (f'Stud positions in the cover wall and old wall, {RNG(20, 76)} from the SE corner', 'Crew, open wall', 'Step 2'),
         (f'Pipe near {IN(20)} from the corner: position and height', 'Crew, measure', 'Step 2'),
-        ('Thinner shelves (M2, M3): keep the bottoms or the tops at the drawn heights', 'With the mounting choice', 'Step 5'),
+        ('Thinner shelves (aluminium rail, brass brackets): keep the bottoms or the tops at the drawn heights', 'With the mounting choice', 'Step 5'),
         (f'Shelf depth {IN(11)}: the write-up lists depth with the mounting decision', 'Owner to confirm', 'Step 5'),
         (f'Left end: {IN(2.5)} gap drawn; the write-up also shows a butt joint to the corner upper', 'Owner to confirm', 'Step 5'),
         (f'Base run below: the write-up shows a {IN(15)} base; the kitchen record lists a {IN(12)} trash pull-out', 'Cabinet plan', 'Context only'),
@@ -1040,7 +1040,7 @@ def build_sheets() -> str:
         ('Brass bracket size', f'{IN(9.875)} by {IN(7.375)}', W, ''),
         ('Brass bracket lines', f'about {IN(33)} and {IN(59)}', W, ''),
         ('Solid backing at bracket lines', RNG(46, 86), PM, ''),
-        ('Leg ends, screw tip, M1 bar', 'see KSH-02, -03, -05', CALC, ''),
+        ('Leg ends, screw tip, steel bar position', 'see KSH-02, -03, -05', CALC, ''),
     ]
     right = [
         ('Wall length', IN(147), W, ''),
@@ -1068,7 +1068,7 @@ def build_sheets() -> str:
                 + '</table>')
     B.append(
         '<div class="body"><h2>Where each number comes from</h2>'
-        '<p class="small">Positions are from the SE corner along the south wall; heights are above the finished floor. Write-up: the walnut shelves write-up of 16 Dec. Worked out: calculated from the other numbers. PM suggestion: the project manager\'s suggestion.</p>'
+        '<p class="small">Positions are from the SE corner along the south wall; heights are AFF (above the finished floor). Write-up: the walnut shelves write-up of 16 Dec. Worked out: calculated from the other numbers. PM suggestion: the project manager\'s suggestion.</p>'
         f'<div class="grid-2" style="height:auto;align-items:start">{ptab(left)}{ptab(right)}</div></div>'
     )
 
