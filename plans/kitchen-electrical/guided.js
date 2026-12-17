@@ -212,30 +212,30 @@
     const backSvg=()=>G.panelBackSvg();
     const conduits=()=>G.atticRow();
     return sheet('g-go1-panel',
-      '<div class="endpage is-elec">'+progStrip(1)+'<p class="part-name">Guided Plan · Electrician Only</p><h1>Part 1: Subpanel (Electrician Only)</h1><p class="ask"><b>Crew skips Part 1:</b> all Subpanel breakers, knockouts, feeder, and spare conduits are for the electrician only. One pass: circuits 1 to 8 and 11 to 14 and the room-light feeds are wired and connected now. Crew leaves 36″ labeled coils at the Subpanel bay on Parts 2 to 5.</p></div>'+
+      '<div class="endpage is-elec">'+progStrip(1)+'<p class="part-name">Guided Plan · Electrician Only</p><h1>Part 1: Subpanel (Electrician Only)</h1><p class="ask"><b>Crew skips Part 1:</b> all Subpanel breakers, knockouts, feeder, and spare conduits are for the electrician only. One pass: circuits 1 to 8 and 9 to 12 and the room-light feeds are wired and connected now. Crew leaves 36″ labeled coils at the Subpanel bay on Parts 2 to 5.</p></div>'+
       action(1,1,'Breaker protection','Sources: goes.js BREAKER_DIRECTORY.',[], [],'',directorySvg(),''))+
     sheet('g-go1-split',
       action(1,2,'Cable exits & future conduits — front','Sources: goes.js panelRomexSvg; Eaton BRP20L125G.',
         ['<b>Lower right (NORTH):</b> #1 east counters and #3 fridge, each in a listed connector (from the kitchen: north = left).',
          '<b>Lower left (SOUTH):</b> 2A sink, #4 dishwasher, #5 disposal. <b>80 A feeder</b> (1″ EMT) enters the SOUTH side through a centred 1-3/8″ bore in the south stud.',
-         '<b>Top:</b> spare conduit <b>B</b> (1-1/4″ future range) and, optional, <b>C</b> (1-1/4″ spare), plus HVAC, #8 lights, 2B, #6, #7 and <b>11 to 14</b> (four cables, two per top-plate hole).',
+         '<b>Top:</b> spare conduit <b>B</b> (1-1/4″ future range) and, optional, <b>C</b> (1-1/4″ spare), plus #8 lights, 2B, #6, #7 and <b>9 to 12</b> (four cables, two per top-plate hole).',
          '<b>Bottom:</b> existing branch cables stay (listed connectors). Conduits A and D are not installed. No rear entry.'],
         [withWhat('compact impact driver (or right-angle drill), ¾″ & 1″ stubby auger bits (¼″ hex), listed snap-on plastic connectors, 1/16″ nail plates, fire caulk.')],
         'Front view from dining room (SOUTH left, NORTH right).',romexSvg(),'')+
       action(1,3,'Back of subpanel — seen from kitchen','Sources: goes.js panelBackSvg; owner decisions 14 Dec 2026.',
-        ['<b>NORTH is on your LEFT</b> from the kitchen: #1 and #3 exit lower left; the top runs mirrored: 11 to 14, #8, <b>B</b>, <b>C</b> (optional).',
+        ['<b>NORTH is on your LEFT</b> from the kitchen: #1 and #3 exit lower left; the top runs mirrored: 9 to 12, #8, <b>B</b>, <b>C</b> (optional).',
          '<b>SOUTH is on your RIGHT:</b> 80 A feeder (1″ EMT) enters the south side (right) through the south-stud bore; 2A, #4, #5 exit lower right.',
          '<b>Doorframe studs (not structural):</b> cables on recessed blocking must sit <b>1 ¼″+ behind stud faces</b>; never on a stud face; plate holes closer than 1 ¼″.'],
         [],
         'Mirrored back view from kitchen (NORTH left, SOUTH right).',backSvg(),''))+
     sheet('g-go1-stage2',
-      action(1,4,'80 A feeder, 11 to 14, spare conduits & attic boxes','Sources: goes.js builderPanel Part 1C; electrical/SPEC.md Rev R15.',
-        ['<b>80 A feeder:</b> 1″ EMT through a centred 1-3/8″ bore in the south stud into the SOUTH-side knockout (confirm clearance from 2A/4/5 &amp; HVAC, lug bending space, exterior seal).',
-         '<b>11 to 14, now:</b> four yellow 12/2 home runs through two fire-caulked top-plate holes, two per hole, landed on their breakers. Spliced in the common attic box (11, 12), the bathroom attic box (13) and the laundry attic box (14). The Kitchen Light Box splices the four room-light feeds now.',
+      action(1,4,'80 A feeder, 9 to 12, spare conduits & attic boxes','Sources: goes.js builderPanel Part 1C; electrical/SPEC.md Rev R15.',
+        ['<b>80 A feeder:</b> 1″ EMT through a centred 1-3/8″ bore in the south stud into the SOUTH-side knockout (confirm clearance from 2A/4/5, lug bending space, exterior seal).',
+         '<b>9 to 12, now:</b> four yellow 12/2 home runs through two fire-caulked top-plate holes, two per hole, landed on their breakers. Spliced in the common attic box (9, 10), the bathroom attic box (11) and the laundry attic box (12). The Kitchen Light Box splices the four room-light feeds now.',
          '<b>Spare conduits (top):</b> <b>B</b> (1-1/4″ future range) and, optional, <b>C</b> (1-1/4″ spare), each to its own covered 6 × 6 × 4″ metal box with a pull string. One or two spare conduits: not yet decided. Conduits A and D are not installed.'],
         [withWhat('1″ EMT (feeder) and 1¼″ EMT (spares), fittings, exterior seal/flashing, backer, steel strap and pull strings. Metal boxes: LT is 4-11/16″ square × 2-1/8″ deep; B and C are 6″ × 6″ × 4″.')],
         'Conduits &amp; feeder (electrician only).',conduits(),'')+
-      checkBar(1,5,'Spaces labeled (6: AFCI + GFCI outlet). Listed connectors on side, top and existing bottom cables. 80 A feeder south side. 11 to 14 landed, two per top-plate hole. Spare conduit B (and C if run) mounted.'));
+      checkBar(1,5,'Spaces labeled (6: AFCI + GFCI outlet). Listed connectors on side, top and existing bottom cables. 80 A feeder south side. 9 to 12 landed, two per top-plate hole. Spare conduit B (and C if run) mounted.'));
   }
 
   /* =============================== Part 2: Fridge Wall =============================== */

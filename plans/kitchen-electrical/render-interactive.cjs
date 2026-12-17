@@ -56,8 +56,8 @@ function edition(file) {
   for (const [id, body] of Object.entries(raw)) out[id] = parse(body);
   const dirRows = ((out['g-go1-panel'] && out['g-go1-panel'].tables && out['g-go1-panel'].tables[0]) || {rows: []}).rows.filter(r => r.length >= 3);
   out.spaces = dirRows.length
-    ? dirRows.flatMap(r => /^15/.test(r[0]) ? Array(6).fill(r[1]) : [r[1]])
-    : G.BREAKER_DIRECTORY.filter(row=>row.circuit).flatMap(row=>row.circuit==='15–20'?Array(6).fill(row.serves):[decode(row.serves)]);
+    ? dirRows.flatMap(r => /^13/.test(r[0]) ? Array(8).fill(r[1]) : /^15/.test(r[0]) ? Array(6).fill(r[1]) : [r[1]])
+    : G.BREAKER_DIRECTORY.filter(row=>row.circuit).flatMap(row=>row.circuit==='13–20'?Array(8).fill(row.serves):row.circuit==='15–20'?Array(6).fill(row.serves):[decode(row.serves)]);
   return out;
 }
 

@@ -48,7 +48,7 @@
       panelTap:'Tap a space for its cable and exit.',bottom:'Sides',top:'Top',allSpaces:'All spaces',
       space:'Space',breaker:'Breaker',exit:'Leaves by',serves:'Serves',inPart:'Part',
       clampQ:'Does your top snap-on plastic connector hold three Romex cables?',clampYes:'One top knockout holds CTR 2, RNG and HOOD together.',clampNo:'Use two top knockouts side by side with snap-on plastic connectors.',
-      holesQ:'Cables in each top plate hole',holeNames:['The bundle (cable B, 6, 7)','11 to 14 (two per hole)','Lights (8)'],add:'Add one',remove:'Remove one',cables:'2-wire cables',
+      holesQ:'Cables in each top plate hole',holeNames:['The bundle (cable B, 6, 7)','9 to 12 (two per hole)','Lights (8)'],add:'Add one',remove:'Remove one',cables:'2-wire cables',
       split:'Circuit 2 splits in the panel',
       studQ:'Hole check for one stud',studDepth:'Stud depth',studHole:'Hole size',studEdge:'Hole edge to the stud face',studHint:['3 1/2','1','1 1/4'],
       atticQ:'Attic path for the bundle',diagonal:'The diagonal',alongJ:'Along the joists',
@@ -509,7 +509,7 @@
   }
   /* ---------- Subpanel front & back (electrician only) (part 1) ---------- */
   const PANEL={x0:130,y0:96,w:145,hh:240};
-  const BOTTOM=['1','2','3','4','5'],TOP=['2','6','7','8','11','12','13','14','15','16','17','18','19','20'];
+  const BOTTOM=['1','2','3','4','5'],TOP=['2','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20'];
   function esPanelSvg(raw){
     const map=[
       ['Front of Dining Subpanel from dining room: SOUTH left (80 A feeder high, 2A/4/5 lower), NORTH right (3 and 1 lower), top spare conduits C (optional) and B plus HVAC, 8 Lights, 11 to 14 and 2B/6/7, existing bottom cables stay; Conduits A and D not installed.','Frente del subtablero desde el comedor: SUR izq. (alimentador 80 A arriba, 2A/4/5 abajo), NORTE der. (3 y 1 abajo), arriba tubos de reserva C (opcional) y B más HVAC, 8 Luces, 11 a 14 y 2B/6/7; los cables de abajo se quedan; los tubos A y D no se instalan.'],
@@ -906,13 +906,13 @@
       const tbl=Wd('g-go1-panel').tables[0];
       if(en){
         const circuitButton=circuit=>{
-          if(circuit==='15–20')return circuit;
+          if(circuit==='13–20'||circuit==='15–20')return circuit;
           const n=Number(circuit),name=GUIDED.en.spaces[n-1];
           return '<button type="button" class="ke-spacebtn ke-directory-space" data-space="'+n+'" aria-pressed="'+(S.space===n)+'" aria-label="'+esc('Circuit '+n+' · '+name)+'">'+n+'</button>';
         };
         s+='<section class="ke-card ke-breaker-directory-card" data-crew-slot="actions"><h3>Breaker protection</h3>'+G.breakerDirectoryHtml(circuitButton)+'</section>';
       }else if(tbl&&tbl.rows.length){
-        const bodyRows=tbl.rows.map(r=>r.length===1?'<tr class="directory-group"><th colspan="3">'+esc(r[0])+'</th></tr>':'<tr class="directory-row"><th scope="row">'+(r[0]==='15–20'?esc(r[0]):'<button type="button" class="ke-spacebtn ke-directory-space" data-space="'+esc(r[0])+'" aria-pressed="'+(S.space===Number(r[0]))+'" aria-label="'+esc('Circuito '+r[0]+' · '+r[1])+'">'+esc(r[0])+'</button>')+'</th><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('');
+        const bodyRows=tbl.rows.map(r=>r.length===1?'<tr class="directory-group"><th colspan="3">'+esc(r[0])+'</th></tr>':'<tr class="directory-row"><th scope="row">'+(r[0]==='13–20'||r[0]==='15–20'?esc(r[0]):'<button type="button" class="ke-spacebtn ke-directory-space" data-space="'+esc(r[0])+'" aria-pressed="'+(S.space===Number(r[0]))+'" aria-label="'+esc('Circuito '+r[0]+' · '+r[1])+'">'+esc(r[0])+'</button>')+'</th><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('');
         s+='<section class="ke-card ke-breaker-directory-card" data-crew-slot="actions"><h3>Protección de pastillas</h3><div class="breaker-directory"><table><thead><tr>'+tbl.head.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+bodyRows+'</tbody></table></div></section>';
       }
     }else if(sub==='1.2'){
@@ -929,7 +929,7 @@
   function spaceCard(){
     const n=S.space;if(!n)return '';
     const l=L(),t=(GUIDED[S.lang]||GUIDED.en).panel||{rows:[]};
-    const r=t.rows.find(x=>x[0]===String(n))||((n===9||n===10)?t.rows.find(x=>x[0]==='9, 10'):null)||(n>=15?t.rows.find(x=>/^15/.test(x[0])):null);
+    const r=t.rows.find(x=>x[0]===String(n))||((n===9||n===10)?t.rows.find(x=>x[0]==='9, 10'):null)||(n>=13?t.rows.find(x=>n>=15?/^(?:13|15)/.test(x[0]):/^13/.test(x[0])):null);
     const name=(GUIDED[S.lang]||GUIDED.en).spaces[n-1];
     return '<div class="ke-card ke-spacecard" data-spacecard="'+n+'" aria-live="polite"><div class="ke-sheet-head"><h3>'+esc(l.space+' '+n+' · '+name)+'</h3><button type="button" class="ke-btn ke-close" data-close-space>'+esc(l.close)+'</button></div>'+
       (r?'<dl class="ke-dl"><dt>'+esc(l.breaker)+'</dt><dd>'+esc(r[2])+'</dd><dt>'+esc(l.cable)+'</dt><dd>'+(/^[1-8]$/.test(String(n))?pill(n):esc(r[3]))+'</dd><dt>'+esc(l.exit)+'</dt><dd>'+esc(r[4])+'</dd><dt>'+esc(l.serves)+'</dt><dd>'+esc(r[1])+'</dd><dt>'+esc(l.inPart)+'</dt><dd>'+esc(r[5])+'</dd></dl>':'')+'</div>';

@@ -54,13 +54,13 @@
     {go:3,what:'Sink wall outlet height',range:'The same height as East 1 and East 2 in part 2: center 6″ above the counter (42″ up)',governs:'Owner: the height is set. Code: box top within 20″ of the counter',code:'CEC 210.52(C)(3)',start:'6″ above the counter (42″ up)',who:'Set by the owner; match part 2'},
     {box:true,go:3,what:'Under-sink box',range:'78 1/2″ to 80″ west of the SE corner, inside the 33″ sink base (75″ to 108″; follows the cabinet order; confirm when the cabinets are set), east of the drain; center 14″ to 20″ up',governs:'SPEC: wholly inside the sink base (the cover plate is about 4 9/16″ wide; the base’s east side takes 75″ to 75 3/4″); aim 79″, never less than 78 1/2″. Set from the delivered cabinet or the vendor’s final drawing, never behind the dishwasher (51″ to 75″); set it with the plumber so it clears the water supplies and the trap; the dishwasher cord must reach. No disposal: the right outlet stays for a tenant',start:'79″, 15″ up',who:'Electrician, within the range'},
     {go:3,what:'Drilled row height',range:'28″ to 32″, one level route for cable A, 4 and 5: stapled to the back of the new 3 1/2″ cover-wall wood studs inside the empty rear cavity, or centered holes in solid studs (3/4″ for 1 cable, 7/8″ to 1″ for 2, 1″ for 3 max), at least 2″ from the holes for circuits 1 and 3',governs:'The room: below the outlets, clear of the pipe at about 20″ (identify it first) and dead flues (keep wire off metal; fire-block cavity top and bottom). Code: hole edge 1 1/4″ from each stud face or a hammered 1/16″ pronged steel nail plate',code:'CEC 300.4(A)(1) & (D)',start:'30″',who:'Electrician, within the range'},
-    {go:1,what:'Holes through the top plate above the panel',range:'Sealed with fire caulk; up to four 2-wire cables in one sealed hole (eight wires at 70%, never above the 60 °C value: 12/2 still carries 20 A, 14/2 15 A); five or more need another hole; one hole for each conduit',governs:'Code: three or more cables in one sealed hole are derated together; fire caulk at every top plate hole into the attic',code:'CEC 334.80',codeNote:' (fireblocking: CBC, section to confirm)',start:'At the north end, beside the stud, the bundle (cable B, 6, 7) and 8, each in its own hole; 11 to 14 in two holes, two cables per hole; one hole for each spare conduit (B, and C if run); 9 and 10 (HVAC contractor) in one hole at the south end',brief:'North: bundle, 8, 11–14 (2 holes). Top: B (C if run). South: 9, 10',who:'Electrician, within the limits'},
+    {go:1,what:'Holes through the top plate above the panel',range:'Sealed with fire caulk; up to four 2-wire cables in one sealed hole (eight wires at 70%, never above the 60 °C value: 12/2 still carries 20 A, 14/2 15 A); five or more need another hole; one hole for each conduit',governs:'Code: three or more cables in one sealed hole are derated together; fire caulk at every top plate hole into the attic',code:'CEC 334.80',codeNote:' (fireblocking: CBC, section to confirm)',start:'At the north end, beside the stud, the bundle (cable B, 6, 7) and 8, each in its own hole; 9 to 12 in two holes, two cables per hole; one hole for each spare conduit (B, and C if run)',brief:'North: bundle, 8, 9–12 (2 holes). Top: B (C if run)',who:'Electrician, within the limits'},
     {box:true,go:4,what:'West 1 and West 2 positions',range:'Leave both west wall counter outlet boxes in place; do not lower them; do not move the right-hand one to the north wall; change both to horizontal orientation. Along the west wall: West 1 is left of the range (4″ to 14″ north of the step, over the left base) and West 2 is right of the range (52″ to 62″ north of the step, over the right base). Measure where both boxes are on site (no height printed here). The stone ledge on this wall is being decided; its blocking height is not final; this wall is not closed with board until told; see the west range wall plan',governs:'Owner: both boxes stay in place on the west range wall and change to horizontal. Code: each counter piece 12″ or wider gets an outlet, every point within 24″ along the wall line, box no more than 20″ above the counter. Clear of the range sides',code:'CEC 210.52(C)(1) and (C)(3)',start:'West 1 about 9″, West 2 about 57″ north of the step (stay in place, horizontal)',brief:'Stay in place (about 9″ & 57″), horizontal',who:'Stay in place per owner; measure on site'},
     {box:true,go:4,what:'Range outlet, in the right base',range:'Back wall of the right base (48″ to 66″ north of the step): 50″ to 64″; center 12″ to 20″ up, clear of the drawer slides, reachable with the door open',governs:'Owner: the range plugs in inside the right base; the left base has the gas connection. Range manual (Viking VGCC5304BSS): a 4′ cord (pages 8 and 12) that leaves the range in a band 4 3/8″ high along the floor of the range opening (page 13) and passes into the right base low on its side, so the box sits low, near the range side',start:'52″, 12″ up',who:'Electrician, within the range'},
     {go:4,what:'Cable B cut-over, West 1 to West 2',range:'Level through centered 3/4″ mid-stud holes across the range wall behind the range from West 1 to West 2 (24″ to 46″ above the floor, staying below any ledge blocking and below the 68″ hood blocking, clear of the gas stub). Any drop into a box passes behind blocking at least 1 1/4″ from the stud faces or drops down the next bay and enters from the side',governs:'SPEC: level run stays below any ledge blocking; wall stays open until told. Code: hole edge at least 1 1/4″ from each stud face, or fit a 1/16″ steel nail plate',code:'CEC 300.4(A)(1) & (D)',start:'36″ counter line (below any ledge blocking)',brief:'Level behind range, below ledge blocking',who:'Electrician, below any ledge blocking'},
     {go:4,what:'Attic path for the bundle',range:'A diagonal through holes drilled at mid-height in the joists where shorter, or along the joists. Holes at least 2″ from top and bottom, edge 1 1/4″ from the wood edge, 1″ holes for the bundle (3/4″ for one cable), never wider than a third of the joist depth, out of the bearing ends',governs:'SPEC attic limits. No attic box, no splice in the attic',start:'The diagonal, on a straight line marked first',brief:'The diagonal, if shorter',who:'Electrician'},
     {go:4,what:'Range-wall conduit and covered box',range:'One empty metal conduit from the attic down the range wall to a covered metal box behind the range, clear of the gas outlet; left empty with a pull string for potential future 240 V range upgrades',governs:'SPEC: stays empty now; future 240 V range wires pull later as stranded THHN/THWN-2 in conduit all the way, never Romex',start:'Empty 1″ EMT for future 240 V; box low (about 42″ north of the step, 6″ up)',brief:'Empty 1″ EMT (future 240 V); box 42″, 6″ up',who:'Electrician'},
-    {go:1,what:'Where circuits 11 to 14 splice in the attic',range:'In a metal junction box above the insulation, reachable from the attic walkway, fastened to a joist side, bonded, sized by box fill',governs:'Code: junction boxes stay reachable without opening a finished surface',code:'CEC 314.29',start:'Now: the common box (11, 12), the bathroom box (13), the laundry box (14), each home run straight into its space',brief:'Now: common, bathroom and laundry boxes',who:'Electrician'}
+    {go:1,what:'Where circuits 9 to 12 splice in the attic',range:'In a metal junction box above the insulation, reachable from the attic walkway, fastened to a joist side, bonded, sized by box fill',governs:'Code: junction boxes stay reachable without opening a finished surface',code:'CEC 314.29',start:'Now: the common box (9, 10), the bathroom box (11), the laundry box (12), each home run straight into its space',brief:'Now: common, bathroom and laundry boxes',who:'Electrician'}
   ];
   const OWNER=[
     {go:2,what:'Outlet on the north (entry) wall',options:'(a) One outlet midway along the north wall, on circuit 1 or 2. (b) None, where fixed cabinets cover that wall.',same:'Nothing on the fridge wall changes either way. The owner and the electrician settle the spacing rule for that wall.'},
@@ -451,18 +451,16 @@
     6:['RNG · Range','k'],
     7:['HOOD · Range hood','k'],
     8:['LT · Kitchen lights','k'],
-    9:['HVAC · Furnace','h'],
-    10:['HVAC · Attic outlet','h'],
-    11:['Living & bedroom','s'],
-    12:['Dining & hallway','s'],
-    13:['Bathroom','s'],
-    14:['Laundry','s']
+    9:['Living & bedroom','s'],
+    10:['Dining & hallway','s'],
+    11:['Bathroom','s'],
+    12:['Laundry','s']
   };
-  const BREAKER_MARKS={1:'AFCI',2:'AFCI',3:'*',4:'AFCI',5:'AFCI',6:'AFCI',7:'AFCI',8:'AFCI',9:'HVAC',10:'HVAC',11:'AFCI',12:'AFCI',13:'STD',14:'*'};
+  const BREAKER_MARKS={1:'AFCI',2:'AFCI',3:'*',4:'AFCI',5:'AFCI',6:'AFCI',7:'AFCI',8:'AFCI',9:'AFCI',10:'AFCI',11:'STD',12:'*'};
   const BREAKER_KEY='* AFCI/GFCI protection';
   const FEEDER_HOLD='80 A feeder: 1″ EMT into the south-side knockout through a centred 1-3/8″ bore in the south stud. Bottom cables stay (listed connectors). No rear entry.';
-  const FEEDER_CHECK='Electrician confirms south-side 80 A feeder clearance from 2A/4/5 connectors and HVAC conduit, lug bending space, and exterior seal/flashing.';
-  const NORTH_FIT='Electrician confirms south-side 80 A feeder clearance (from 2A/4/5 & HVAC), lug space and exterior seal, and the top spare conduit fit (B, and C if run) before drilling. Conduits A and D are not installed.';
+  const FEEDER_CHECK='Electrician confirms south-side 80 A feeder clearance from 2A/4/5 connectors, lug bending space, and exterior seal/flashing.';
+  const NORTH_FIT='Electrician confirms south-side 80 A feeder clearance (from 2A/4/5), lug space and exterior seal, and the top spare conduit fit (B, and C if run) before drilling. Conduits A and D are not installed.';
   function panelFront(){
     let b='',lab='';const x0=250,y0=40,w=220,h=224,rh=20.6;
     b+=R(x0,y0,w,h,'cab');
@@ -510,9 +508,7 @@
       b+='<rect x="'+(x-2)+'" y="'+(y-4)+'" width="4" height="8" fill="#35524d"/>';
       b+=label(end+(left?-6:6),y+4,n,left?'end':'start');
     }
-    /* Top exits (SOUTH/left to NORTH/right): HVAC, C (1-1/4" spare), B (1-1/4" future range), 8 · Lights, D (1" spare), 2B · 6 · 7 */
-    b+=P([[185,148],[185,101]],GREY)+P([[189,148],[189,101]],GREY);
-    b+=label(178,105,'HVAC','end','tiny');
+    /* Top exits (SOUTH/left to NORTH/right): C (1-1/4" optional spare), B (1-1/4" future range), 8 · Lights, 9–12 (4 cables, 2 holes), 2B · 6 · 7 */
     b+=cond([[204,148],[204,78]],4.4)+'<rect x="200" y="144" width="8" height="5" fill="#35524d"/>';
     b+=P([[204,78],[192,78]],'fill="none" stroke="#536b66" stroke-width="1.2"')+label(188,82,'C · 1-1/4″ EMT · optional','end','tiny');
     b+=cond([[236,148],[236,44]],4.4)+'<rect x="232" y="144" width="8" height="5" fill="#35524d"/>';
@@ -520,7 +516,7 @@
     b+=P([[256,148],[256,62]],CABLE);
     b+=P([[256,62],[268,62]],'fill="none" stroke="#15766a" stroke-width="1.2"')+label(272,66,'8 · Lights','start','tiny');
     for(const x of [268,271,277,280])b+=P([[x,148],[x,82]],CABLE);
-    b+=P([[281,82],[286,82]],'fill="none" stroke="#15766a" stroke-width="1.2"')+label(290,86,'11–14 · 4 cables, 2 holes','start','tiny');
+    b+=P([[281,82],[286,82]],'fill="none" stroke="#15766a" stroke-width="1.2"')+label(290,86,'9–12 · 4 cables, 2 holes','start','tiny');
     for(const x of [288,292,296])b+=P([[x,148],[x,101]],CABLE);
     b+=label(304,105,'2B · 6 · 7','start','tiny');
     /* Bottom exits: existing branch cables stay (center/south) */
@@ -532,7 +528,7 @@
     b+=label(188,333,'(own listed connectors)','end','tiny');
     b+=label(240,358,'Conduits A and D: not installed','middle','tag');
     b+=label(240,372,'One or two spare conduits (B, C): not yet decided','middle','tiny');
-    return svg(480,384,'Front of Dining Subpanel from dining room: SOUTH left (80 A feeder high, 2A/4/5 lower), NORTH right (3 and 1 lower), top spare conduits C (optional) and B plus HVAC, 8 Lights, 11 to 14 and 2B/6/7, existing bottom cables stay; Conduits A and D not installed.','<g fill="#173d38" font-family="system-ui, sans-serif" font-size="12">'+b+'</g>');
+    return svg(480,384,'Front of Dining Subpanel from dining room: SOUTH left (80 A feeder high, 2A/4/5 lower), NORTH right (3 and 1 lower), top spare conduits C (optional) and B plus 8 Lights, 9 to 12 and 2B/6/7, existing bottom cables stay; Conduits A and D not installed.','<g fill="#173d38" font-family="system-ui, sans-serif" font-size="12">'+b+'</g>');
   }
   function panelBackSvg(){
     const label=(x,y,s,anchor='middle',cl='tag')=>T(x,y,s,cl,anchor);
@@ -566,19 +562,17 @@
       b+='<rect x="'+(x-2)+'" y="'+(y-4)+'" width="4" height="8" fill="#35524d"/>';
       b+=label(end+(left?-6:6),y+4,n,left?'end':'start');
     }
-    /* Mirrored top exits (NORTH/left to SOUTH/right): 2B · 6 · 7, D (1" spare), 8 · Lights, B (1-1/4" future range), C (1-1/4" spare), HVAC */
+    /* Mirrored top exits (NORTH/left to SOUTH/right): 2B · 6 · 7, 9–12 (4 cables, 2 holes), 8 · Lights, B (1-1/4" future range), C (1-1/4" optional spare) */
     for(const x of [184,188,192])b+=P([[x,148],[x,101]],CABLE);
     b+=label(176,105,'2B · 6 · 7','end','tiny');
     for(const x of [200,203,209,212])b+=P([[x,148],[x,82]],CABLE);
-    b+=P([[199,82],[194,82]],'fill="none" stroke="#15766a" stroke-width="1.2"')+label(190,86,'11–14 · 4 cables, 2 holes','end','tiny');
+    b+=P([[199,82],[194,82]],'fill="none" stroke="#15766a" stroke-width="1.2"')+label(190,86,'9–12 · 4 cables, 2 holes','end','tiny');
     b+=P([[224,148],[224,62]],CABLE);
     b+=P([[224,62],[212,62]],'fill="none" stroke="#15766a" stroke-width="1.2"')+label(208,66,'8 · Lights','end','tiny');
     b+=cond([[244,148],[244,44]],4.4)+'<rect x="240" y="144" width="8" height="5" fill="#35524d"/>';
     b+=P([[244,44],[256,44]],'fill="none" stroke="#536b66" stroke-width="1.2"')+label(260,48,'B · 1-1/4″ EMT · future range','start','tiny');
     b+=cond([[276,148],[276,78]],4.4)+'<rect x="272" y="144" width="8" height="5" fill="#35524d"/>';
     b+=P([[276,78],[288,78]],'fill="none" stroke="#536b66" stroke-width="1.2"')+label(292,82,'C · 1-1/4″ EMT · optional','start','tiny');
-    b+=P([[291,148],[291,101]],GREY)+P([[295,148],[295,101]],GREY);
-    b+=label(302,105,'HVAC','start','tiny');
     /* Mirrored bottom exits: existing branch cables stay (center/south) */
     for(const bx of [260,282]){
       b+=P([[bx,298],[bx,322]],CABLE);
@@ -588,7 +582,7 @@
     b+=label(292,333,'(own listed connectors)','start','tiny');
     b+=label(240,358,'Conduits A and D: not installed','middle','tag');
     b+=label(240,372,'One or two spare conduits (B, C): not yet decided','middle','tiny');
-    return svg(480,384,'Back of Dining Subpanel seen from the kitchen: NORTH on the left (3 and 1 lower), SOUTH on the right (80 A feeder high, 2A/4/5 lower), mirrored top: 2B/6/7, 11 to 14, 8 Lights, spare conduits B and C (optional) and HVAC; Conduits A and D not installed; flanking doorframe studs and recessed blocking, existing bottom cables stay.','<g fill="#173d38" font-family="system-ui, sans-serif" font-size="12">'+b+'</g>');
+    return svg(480,384,'Back of Dining Subpanel seen from the kitchen: NORTH on the left (3 and 1 lower), SOUTH on the right (80 A feeder high, 2A/4/5 lower), mirrored top: 2B/6/7, 9 to 12, 8 Lights, and spare conduits B and C (optional); Conduits A and D not installed; flanking doorframe studs and recessed blocking, existing bottom cables stay.','<g fill="#173d38" font-family="system-ui, sans-serif" font-size="12">'+b+'</g>');
   }
 
   /* West range wall, facing west (south step on the left). Stations north from the south end of the 66 1/4 in range bay. */
@@ -699,7 +693,7 @@
     return table(['Tag','Circuit name','Tag','Circuit name','Tag','Circuit name'],[
       ['<strong>CTR 1</strong>','East counter (Space 1)','<strong>DW</strong>','Dishwasher (Space 4)','<strong>HOOD</strong>','Range hood (Space 7)'],
       ['<strong>CTR 2</strong>','Sink & range counters (Space 2)','<strong>DISP</strong>','Disposal (Space 5)','<strong>LT</strong>','Kitchen lights (Space 8)'],
-      ['<strong>REF</strong>','Refrigerator (Space 3)','<strong>RNG</strong>','Range (Space 6)','<strong>HVAC / 11–14</strong>','Furnace (9–10) / other rooms (11–14)']
+      ['<strong>REF</strong>','Refrigerator (Space 3)','<strong>RNG</strong>','Range (Space 6)','<strong>9–12</strong>','Other rooms (Spaces 9–12)']
     ]);
   }
   const BREAKER_DIRECTORY=[
@@ -712,14 +706,12 @@
     {circuit:'6',serves:'Range',protection:'AFCI breaker + GFCI outlet in right base'},
     {circuit:'7',serves:'Vent hood',protection:'AFCI'},
     {circuit:'8',serves:'Lights',protection:'AFCI'},
-    {group:'HVAC 9–10 (their contractor) · rooms 11–14, wired and connected now'},
-    {circuit:'9',serves:'Furnace',protection:'HVAC contractor selection open'},
-    {circuit:'10',serves:'Attic outlet',protection:'HVAC contractor selection open'},
-    {circuit:'11',serves:'Living &amp; bed',protection:'AFCI'},
-    {circuit:'12',serves:'Dining &amp; hall',protection:'AFCI'},
-    {circuit:'13',serves:'Bathroom',protection:'Standard breaker; GFCI outlets'},
-    {circuit:'14',serves:'Laundry',protection:'AFCI/GFCI',highlight:true},
-    {circuit:'15–20',serves:'Spare',protection:'—'}
+    {group:'Other rooms · circuits 9–12, wired and connected now'},
+    {circuit:'9',serves:'Living &amp; bed',protection:'AFCI'},
+    {circuit:'10',serves:'Dining &amp; hall',protection:'AFCI'},
+    {circuit:'11',serves:'Bathroom',protection:'Standard breaker; GFCI outlets'},
+    {circuit:'12',serves:'Laundry',protection:'AFCI/GFCI',highlight:true},
+    {circuit:'13–20',serves:'Spare',protection:'—'}
   ];
   function breakerDirectoryHtml(renderCircuit = circuit => circuit){
     return '<div class="breaker-directory"><table><thead><tr><th scope="col">Circuit</th><th scope="col">Serves</th><th scope="col">Breaker protection</th></tr></thead><tbody>'+BREAKER_DIRECTORY.map(r=>r.group?'<tr class="directory-group"><th colspan="3">'+r.group+'</th></tr>':'<tr class="directory-row'+(r.highlight?' is-highlight':'')+'"><th scope="row">'+renderCircuit(r.circuit)+'</th><td>'+r.serves+'</td><td>'+r.protection+'</td></tr>').join('')+'</tbody></table><p class="directory-note"><strong>Circuit 6:</strong> standard AFCI breaker; GFCI outlet in the right base cabinet (owner decision, 14 Dec 2026).</p></div>';
@@ -753,12 +745,11 @@
       ['6','RNG · Range','15 A AFCI + GFCI outlet in right base',W(6),'Top (north end)','4'],
       ['7','HOOD · Range hood','15 A AFCI, handle lock',W(7),'Top (north end)','4'],
       ['8','LT · Kitchen lights','15 A AFCI',W(8),'Top (north end)','5'],
-      ['9, 10','HVAC · Furnace & attic outlet','HVAC contractor','Theirs','Top (south end)','—'],
-      ['11','Living room & bedroom','20 A AFCI','Yellow 12/2, now','Top, north half (2 holes, 2 per hole)','1C'],
-      ['12','Dining room & hallway','20 A AFCI','Yellow 12/2, now','Top, north half (2 holes, 2 per hole)','1C'],
-      ['13','Bathroom','20 A standard + GFCI outlets','Yellow 12/2, now','Top, north half (2 holes, 2 per hole)','1C'],
-      ['14','Laundry','20 A AFCI/GFCI *','Yellow 12/2, now','Top, north half (2 holes, 2 per hole)','1C'],
-      ['15–20','Spares (future range in Conduit B)','Spares','Later: B (C if run)','Top','1C']
+      ['9','Living room & bedroom','20 A AFCI','Yellow 12/2, now','Top, north half (2 holes, 2 per hole)','1C'],
+      ['10','Dining room & hallway','20 A AFCI','Yellow 12/2, now','Top, north half (2 holes, 2 per hole)','1C'],
+      ['11','Bathroom','20 A standard + GFCI outlets','Yellow 12/2, now','Top, north half (2 holes, 2 per hole)','1C'],
+      ['12','Laundry','20 A AFCI/GFCI *','Yellow 12/2, now','Top, north half (2 holes, 2 per hole)','1C'],
+      ['13–20','Spares (future range in Conduit B)','Spares','Later: B (C if run)','Top','1C']
     ]);
   }
   const fieldShort=()=>{const fl=FIELD.slice().sort((p,q)=>p.go-q.go).map(f=>[String(f.go),f.what,f.brief||f.start]),h=Math.ceil((fl.length+1)/2); /* one more row on the left: the right column's rows wrap more */return '<div class="two even"><div>'+table(['Part','Decision','Start at'],fl.slice(0,h))+'</div><div>'+table(['Part','Decision','Start at'],fl.slice(h))+'</div></div>';};
@@ -770,7 +761,7 @@
         '<strong>AFCI breaker</strong>: trips on sparking; on every kitchen circuit.',
         '<strong>GFCI outlet</strong>: Test and Reset buttons. The six counter outlets and the two under the sink.',
         '<strong>AFCI/GFCI breaker</strong>: both in one, for the fridge, whose outlet hides behind it.'
-      ])+'</div><div><h2>Cable and one pass</h2>'+ul(['Yellow 12/2 on the 20 A circuits 1 to 4; white 14/2 on the 15 A circuits 5 to 8.','In walls, cables run only straight up, straight down or level.','A plain outlet behind the fridge; the range plugs in inside the right base; the hood wired straight in.','One pass: circuits 1 to 8 and 11 to 14 and the room-light feeds are pulled, landed and connected now. There is no Stage 2 hold.'])+'</div></div>'+
+      ])+'</div><div><h2>Cable and one pass</h2>'+ul(['Yellow 12/2 on the 20 A circuits 1 to 4; white 14/2 on the 15 A circuits 5 to 8.','In walls, cables run only straight up, straight down or level.','A plain outlet behind the fridge; the range plugs in inside the right base; the hood wired straight in.','One pass: circuits 1 to 8 and 9 to 12 and the room-light feeds are pulled, landed and connected now. There is no Stage 2 hold.'])+'</div></div>'+
       '<h2>The parts, in order</h2>'+table(['Part','Name','What is done'],GOES.map(g=>[g[0],g[1],g[2]])));
     const s2=page(d,l,'go0-corner','Part 0: Starting Corners & Floor Build-Up','Where every measurement starts, the floor reference, the boxes, and every spot set on site.',
       '<div class="two even"><div><h2>Where to start measuring</h2>'+ul([
@@ -792,20 +783,20 @@
       ['Lower south (left dining; right kitchen)','2A, 4, 5','Separate listed NM connectors, vertically spaced holes; 1/16″ nail plate if under 1-1/4″ from the face.','3'],
       ['Lower north (right dining; left kitchen)','1 · East counters, 3 · Fridge','Separate listed NM connectors and separate stud holes. Confirm fit on site.','2'],
       ['Top, north end','CTR 2 (range), RNG, HOOD; LT','Snap-on plastic connectors (3-cable + 1-cable); fire-caulked 1″ & 3/4″ top-plate holes.','2'],
-      ['Top, north half','11, 12, 13, 14 (other rooms)','Four yellow 12/2 home runs in two listed 2-cable NM clamps; two separate fire-caulked top-plate holes, two cables per hole.','2'],
+      ['Top, north half','9, 10, 11, 12 (other rooms)','Four yellow 12/2 home runs in two listed 2-cable NM clamps; two separate fire-caulked top-plate holes, two cables per hole.','2'],
       ['Top, spare conduits','B (1-1/4″, future range, top centre); C (1-1/4″, optional, 2 5/8″ from south)','Empty EMT with insulated-throat connectors & pull strings straight up to attic boxes (Part 1C). One or two spare conduits: not yet decided. If only B is run, seal the C knockout.','1 or 2'],
       ['Bottom knockouts','Existing cables','Existing bottom cables stay (listed connectors). Conduits A and D are not installed.','As run'],
-      ['South-side KO','80 A feeder (1″ EMT)','1″ EMT through a centred 1-3/8″ bore in the south stud into the south-side KO, plastic insulating bushing. No feeder or conduit on the north side. Confirm 2A/4/5 & HVAC clearance, lug space, exterior seal.','1']
+      ['South-side KO','80 A feeder (1″ EMT)','1″ EMT through a centred 1-3/8″ bore in the south stud into the south-side KO, plastic insulating bushing. No feeder or conduit on the north side. Confirm 2A/4/5 clearance, lug space, exterior seal.','1']
     ]);
   }
   function conduitBoxTable(d,l){
     return table(['Conduit / Box','Opening & raceway (electrician only)','Attic box & purpose (electrician only)'],[
-      ['80 A Feeder (south side)','South-side knockout: 1″ EMT through a centred 1-3/8″ bore in the south stud (never from north), plastic insulating bushing.','Electrician confirms clearance from 2A/4/5 south-side connectors and HVAC conduit, lug bending space, and exterior seal/flashing.'],
+      ['80 A Feeder (south side)','South-side knockout: 1″ EMT through a centred 1-3/8″ bore in the south stud (never from north), plastic insulating bushing.','Electrician confirms clearance from 2A/4/5 south-side connectors, lug bending space, and exterior seal/flashing.'],
       ['Conduit B · JB-CONDUIT-B','Top centre knockout (7 1/8″), 1-1/4″ EMT with insulated-throat connector & pull string','6″ × 6″ × 4″ metal screw-cover box (144 cu in), blank cover, bonded. Empty for a future 240 V range.'],
       ['Conduit C · JB-CONDUIT-C (optional)','Top (2 5/8″ from south), 1-1/4″ EMT with insulated-throat connector & pull string. Not run: seal this knockout.','6″ × 6″ × 4″ metal screw-cover box (144 cu in), blank cover, bonded. Empty spare. One or two spare conduits: not yet decided.'],
       ['Conduits A and D','Not installed','JB-CONDUIT-A and JB-CONDUIT-D are retired.'],
       ['8 · LT (lights)','Top (~2 1/2″ from north), '+B.wirePill(d,8,l)+' in snap-on plastic connector','Kitchen Light Box: 4-11/16″ square × 2-1/8″ deep metal box (42 cu in). The four room-light feeds (dining, living, bedroom, hallway) are spliced in it live now.'],
-      ['11–14 · other rooms','Top, north half: four yellow 12/2 through two fire-caulked top-plate holes, two per hole','Each home run spliced now in its attic box: JB-COMMON (11, 12), JB-BATH (13), JB-LAUNDRY (14); metal, bonded, sized by box fill.']
+      ['9–12 · other rooms','Top, north half: four yellow 12/2 through two fire-caulked top-plate holes, two per hole','Each home run spliced now in its attic box: JB-COMMON (9, 10), JB-BATH (11), JB-LAUNDRY (12); metal, bonded, sized by box fill.']
     ]);
   }
   function atticRow(){
@@ -820,7 +811,7 @@
     b+=emt([[12,213],[196,213]],10);
     b+='<text class="tiny" x="12" y="200" text-anchor="start" fill="#9f482b">80 A feeder · 1″ EMT</text>';
     b+=T(12,230,'South KO, 1-3/8″ bore','tiny','start');
-    /* Conduits C (optional), B and LT out the TOP; 11 to 14 as four cables, two per top-plate hole */
+    /* Conduits C (optional), B and LT out the TOP; 9 to 12 as four cables, two per top-plate hole */
     b+=emt([[216,185],[216,120]],11)+emt([[266,185],[266,64]],11);
     for(const x of [336,340,348,352])b+=P([[x,185],[x,40]],CABLE);
     b+=P([[304,185],[304,119]],CABLE);
@@ -835,14 +826,14 @@
     /* Purpose labels inside attic backer board (zero border strikes) */
     b+=P([[246,48],[236,48]],'fill="none" stroke="#35524d" stroke-width="1.2"')+T(232,52,'B · 1-1/4″ EMT · future range','tiny','end');
     b+=P([[196,104],[186,104]],'fill="none" stroke="#35524d" stroke-width="1.2"')+T(182,108,'C · 1-1/4″ EMT · optional','tiny','end');
-    b+=P([[356,48],[366,48]],'fill="none" stroke="#15766a" stroke-width="1.2"')+T(370,52,'11–14 · 4 × 12/2','tiny','start')+T(370,66,'2 per hole, to','tiny','start')+T(370,80,'their attic boxes','tiny','start');
+    b+=P([[356,48],[366,48]],'fill="none" stroke="#15766a" stroke-width="1.2"')+T(370,52,'9–12 · 4 × 12/2','tiny','start')+T(370,66,'2 per hole, to','tiny','start')+T(370,80,'their attic boxes','tiny','start');
     b+=P([[322,104],[332,104]],'fill="none" stroke="#15766a" stroke-width="1.2"')+T(370,108,'LT: room lights','tiny','start')+T(370,122,'spliced now','tiny','start');
     b+=T(280,302,'Conduits A and D: not installed','tag','middle');
     b+=T(280,317,'One or two spare conduits (B, C): not yet decided','tiny','middle');
     b+=T(280,15,'Attic backer board · from dining room','label')+T(20,147,'Top plate','small','start')+T(279,221,'Dining Subpanel','label');
     b+=T(16,338,'SOUTH · left','label','start')+T(544,338,'NORTH · right','label','end');
     b+=T(280,351,'(from the kitchen: north = left)','tiny','middle');
-    return svg(560,358,'Subpanel from the dining room: 80 A feeder enters the SOUTH (left) side; spare conduits B (future range) and C (optional) and the light cable 8 leave the top; circuits 11 to 14 leave the top north half as four cables, two per top-plate hole; Conduits A and D are not installed.','<g fill="#173d38" font-family="system-ui, sans-serif" font-size="12">'+b+'</g>');
+    return svg(560,358,'Subpanel from the dining room: 80 A feeder enters the SOUTH (left) side; spare conduits B (future range) and C (optional) and the light cable 8 leave the top; circuits 9 to 12 leave the top north half as four cables, two per top-plate hole; Conduits A and D are not installed.','<g fill="#173d38" font-family="system-ui, sans-serif" font-size="12">'+b+'</g>');
   }
   function builderPanel(d,l){
     const p1=(id,h,lead,body)=>page(d,l,id,h,lead,body).replace('class="sheet go"','class="sheet go p1-div"');
@@ -850,10 +841,10 @@
       note('Electrician only — crew skips Part 1','<p>All Subpanel layout, breaker terminations, side/top/bottom connectors, the 80 A feeder and the spare conduits are performed by the electrician only.</p>','hold')+
       (l==='en'?breakerDirectoryHtml():fig(panelFront(),'Facing the Dining Subpanel (Eaton BRP20L125G family, 20 spaces). Cable exits and conduits are on Sheets 1B and 1C.')+
       '<h2>Breaker directory</h2>'+panelSchedule(d,l)));
-    const s2=p1('go1-split','Part 1B: Subpanel — Cable Exits & Back View (Electrician Only)','Side knockouts carry wall circuits; the 80 A feeder enters the south side; spare conduit B (and C if run) and 11 to 14 rise to the attic; bottom cables stay. No rear entry.',
+    const s2=p1('go1-split','Part 1B: Subpanel — Cable Exits & Back View (Electrician Only)','Side knockouts carry wall circuits; the 80 A feeder enters the south side; spare conduit B (and C if run) and 9 to 12 rise to the attic; bottom cables stay. No rear entry.',
       '<div class="two even">'+
-        fig(panelRomexSvg(),'Front (dining): SOUTH left, NORTH right; top: C (optional), B, 8, 11 to 14.')+
-        fig(panelBackSvg(),'Back (kitchen, mirrored): NORTH left, SOUTH right; top: 11 to 14, 8, B, C (optional).')+
+        fig(panelRomexSvg(),'Front (dining): SOUTH left, NORTH right; top: C (optional), B, 8, 9 to 12.')+
+        fig(panelBackSvg(),'Back (kitchen, mirrored): NORTH left, SOUTH right; top: 9 to 12, 8, B, C (optional).')+
       '</div>'+
       romexConnectorTable()+
       '<div class="two even"><div><h2>Drill bits to use</h2>'+ul([
@@ -865,21 +856,21 @@
         '<strong>Recessed blocking setback</strong>: cables may lie on the recessed blocking only if they sit at least <strong>1-1/4″ behind the flanking stud faces</strong>. <strong>Never</strong> run a cable on a stud face.',
         '<strong>Hole spacing &amp; nail plates</strong>: center 3/4″–1″ holes and space them at least <strong>2″ apart vertically</strong>. Any hole closer than <strong>1-1/4″</strong> to a stud face gets a <strong>1/16″ steel nail plate</strong> (CEC 300.4(A)(1)).'
       ])+'</div></div>');
-    const s3=p1('go1-stage2','Part 1C: Subpanel — 80 A Feeder, Spare Conduits & Attic Boxes (Electrician Only)','One pass: 11 to 14 and the room lights are wired and connected now. Feeder, spare conduits and attic boxes are for the electrician only. Confirm site fit before drilling.',
+    const s3=p1('go1-stage2','Part 1C: Subpanel — 80 A Feeder, Spare Conduits & Attic Boxes (Electrician Only)','One pass: 9 to 12 and the room lights are wired and connected now. Feeder, spare conduits and attic boxes are for the electrician only. Confirm site fit before drilling.',
       note('Electrician only — conduits &amp; feeder','<p>'+NORTH_FIT+' Keep each spare conduit empty with a pull string.</p>','hold')+
-      fig(atticRow(),'From dining (kitchen: north = left): 80 A feeder south side; C (optional), B, 8 and 11 to 14 out the top; Conduits A and D not installed.','fig-mid')+
+      fig(atticRow(),'From dining (kitchen: north = left): 80 A feeder south side; C (optional), B, 8 and 9 to 12 out the top; Conduits A and D not installed.','fig-mid')+
       conduitBoxTable(d,l)+
       '<div class="two even"><div><h2>Conduit &amp; feeder routing (electrician only)</h2>'+ul([
-        '<strong>80 A feeder</strong>: 1″ EMT through a centred 1-3/8″ bore in the south stud into the south-side KO, plastic insulating bushing (never north). Confirm 2A/4/5 &amp; HVAC clearance, lug space, exterior seal.',
+        '<strong>80 A feeder</strong>: 1″ EMT through a centred 1-3/8″ bore in the south stud into the south-side KO, plastic insulating bushing (never north). Confirm 2A/4/5 clearance, lug space, exterior seal.',
         '<strong>Spare conduits (top)</strong>: B (1-1/4″, future range, top centre) and, optional, C (1-1/4″, 2 5/8″ from south), straight up through fire-caulked 1-3/4″ top-plate holes with a steel strap, pull string in each. One or two spare conduits: not yet decided.',
-        '<strong>11 to 14 (top, north half)</strong>: four yellow 12/2 home runs in two listed 2-cable NM clamps, two fire-caulked top-plate holes, two cables per hole; landed now. Conduits A and D are not installed.'
+        '<strong>9 to 12 (top, north half)</strong>: four yellow 12/2 home runs in two listed 2-cable NM clamps, two fire-caulked top-plate holes, two cables per hole; landed now. Conduits A and D are not installed.'
       ])+'</div><div><h2>Attic boxes (electrician only)</h2>'+ul([
         'Confirm final conductor fill and pull requirements for the scheduled boxes.',
         'Bond every metal box; add 1×2 wood guard strips within 6′ of the attic hatch.'
       ])+'</div></div>');
     const s4=p1('go1-check','Part 1D: Subpanel — Supplies & Check (Electrician Only)','Electrician-only on-site limits, Subpanel supplies, and the Part 1 check before landing branch coils.',
       '<h2>Field decisions in Part 1</h2>'+table(['Decision','Range and limits','What sets the limit','Start at','Who settles it'],[
-        ['Top-plate holes above panel','Up to 4 two-wire Romex cables in one fire-caulked hole; one hole per conduit','Code (CEC 334.80): 3+ cables in a sealed hole derate together (12/2 keeps 20 A, 14/2 keeps 15 A); fire caulk every attic hole','North: CTR 2, RNG, HOOD in one 1″ hole; LT in one 3/4″ hole; 11 to 14 in two holes, two per hole. Spare conduit B (and C if run): electrician only','Electrician, within limits'],
+        ['Top-plate holes above panel','Up to 4 two-wire Romex cables in one fire-caulked hole; one hole per conduit','Code (CEC 334.80): 3+ cables in a sealed hole derate together (12/2 keeps 20 A, 14/2 keeps 15 A); fire caulk every attic hole','North: CTR 2, RNG, HOOD in one 1″ hole; LT in one 3/4″ hole; 9 to 12 in two holes, two per hole. Spare conduit B (and C if run): electrician only','Electrician, within limits'],
         ['Conduit attic boxes (electrician only)','Metal boxes above insulation, reachable from walkway','Code (CEC 314.29): junction boxes must stay reachable without opening finished surfaces','Mount JB-CONDUIT-B (and JB-CONDUIT-C if run) on the attic backer above the panel. Use Part 1C schedule.','Electrician']
       ])+
       '<div class="two even"><div><h2>Electrician only: Romex knockouts &amp; stud boring</h2>'+ul([
@@ -894,24 +885,24 @@
         'Separate listed NM connectors for <strong>2A, 4 and 5</strong> (south), <strong>1 and 3</strong> (north; left from kitchen), and every <strong>existing bottom branch cable</strong>.',
         'Doorframe-stud holes centered (3/4″–1″, spaced 2″+ vertically) with <strong>1/16″ steel nail plates</strong> wherever closer than 1-1/4″ to a face; recessed-blocking cables sit at least <strong>1-1/4″ behind the flanking stud faces</strong> (never on a stud face).',
         'Top Romex knockouts fitted with <strong>snap-on plastic connectors</strong> for <strong>LT</strong> and <strong>CTR 2, RNG, HOOD</strong>.',
-        '<strong>80 A feeder</strong>: 1″ EMT through the centred 1-3/8″ south-stud bore into the south-side knockout (confirm clearance from 2A/4/5 &amp; HVAC, lug bending space, exterior seal/flashing). No rear entry.',
-        '<strong>11 to 14</strong>: four yellow 12/2 home runs landed in spaces 11 to 14, two per top-plate hole, fire-caulked.',
+        '<strong>80 A feeder</strong>: 1″ EMT through the centred 1-3/8″ south-stud bore into the south-side knockout (confirm clearance from 2A/4/5, lug bending space, exterior seal/flashing). No rear entry.',
+        '<strong>9 to 12</strong>: four yellow 12/2 home runs landed in spaces 9 to 12, two per top-plate hole, fire-caulked.',
         '<strong>Electrician only</strong>: spare conduit B (future range), and C if run, out the top, each in its own covered metal box with a pull string. Conduits A and D are not installed.'
       ])+'</div></div>');
     return s1+s2+s3+s4;
   }
   function guidedPanel(d,l){
     const s1=page(d,l,'g-go1-panel','Part 1 · Subpanel','Lay out the panel first: every breaker space, which cable leaves the top and which the bottom, and how circuit 2 splits.',
-      fig(panelFront(),'The panel from the dining room. Kitchen 1 to 8; the HVAC contractor’s 9 and 10; the other rooms 11 to 14; spares at the bottom.')+
+      fig(panelFront(),'The panel from the dining room. Kitchen 1 to 8; the other rooms 9 to 12; spares 13 to 20 at the bottom.')+
       '<div class="two even"><div><h2>Which way each cable leaves</h2>'+ul([
         '<strong>Bottom</strong>: 1, 2 cable A, 3, 4 and 5. They go to the fridge wall and the south wall.',
-        '<strong>Top</strong>: 11 to 14 up the north half, two per hole, tight to the stud, with 9 and 10 (HVAC contractor, their own route) next to them; 8 and the bundle (2 cable B, 6, 7) up the north edge, tight to the stud, the bundle outermost; one or two empty spare conduits (not yet decided); the future range cable goes through B later.',
+        '<strong>Top</strong>: 9 to 12 up the north half, two per hole, tight to the stud; 8 and the bundle (2 cable B, 6, 7) up the north edge, tight to the stud, the bundle outermost; one or two empty spare conduits (not yet decided); the future range cable goes through B later.',
         'Never through the back of the panel; the feeder enters the south side.'
       ])+'</div><div><h2>Circuit 2 splits here</h2><p>Circuit 2 splits in the panel: cable A to the south wall, cable B up with 6 and 7. No new box.</p><p><strong>Field tip</strong>: panel not mounted yet? Mark its outline and knockouts; each cable waits in a labeled 36″ coil.</p></div></div>',true);
-    const s2=page(d,l,'g-go1-stage2','Part 1 · Other rooms and spares','Pull 11 to 14 now, splice them in their attic boxes and land them; put in one or two spare conduits.',
+    const s2=page(d,l,'g-go1-stage2','Part 1 · Other rooms and spares','Pull 9 to 12 now, splice them in their attic boxes and land them; put in one or two spare conduits.',
       fig(splitPicture('panel'),'Circuit 2 splits inside the panel: cable A down and right to the south wall, cable B up with 6 and 7.')+
       '<div class="two even"><div><h2>Pull and connect</h2>'+ul([
-        '11 and 12: to the common attic junction box. 13: to the bathroom attic box. 14: to the laundry attic box.',
+        '9 and 10: to the common attic junction box. 11: to the bathroom attic box. 12: to the laundry attic box.',
         'Splice each home run in its box and land it on its breaker now.',
         'Spare conduit B (1-1/4″, future range) and, if run, C, each to its own covered 6 × 6 × 4″ box with a pull string. One or two spare conduits: not yet decided.'
       ])+'</div><div><h2>Check</h2>'+ul([
@@ -1083,7 +1074,7 @@
 
   /* ---------- Part 6: before the walls close ---------- */
   const WALL_CHECKS=[
-    ['Subpanel','Lower south: 2A, 4, 5. South side: 80 A feeder (1″ EMT, centred 1-3/8″ bore in the south stud). Lower north (left from kitchen): 1 and 3, separate listed NM connectors. Top: spare conduit B (range) and C if run, plus 8, 2B/6/7 and 11 to 14 (two per hole). Bottom: existing branch cables stay (listed connectors). Conduits A and D not installed. No rear entry.','Listed connectors on every side, top and existing bottom knockout; doorframe-stud holes centered with 1/16″ nail plates within 1-1/4″; recessed-blocking cables at least 1-1/4″ behind stud faces (never on a stud face); 36″ labeled coils; top-plate holes fire-caulked'],
+    ['Subpanel','Lower south: 2A, 4, 5. South side: 80 A feeder (1″ EMT, centred 1-3/8″ bore in the south stud). Lower north (left from kitchen): 1 and 3, separate listed NM connectors. Top: spare conduit B (range) and C if run, plus 8, 2B/6/7 and 9 to 12 (two per hole). Bottom: existing branch cables stay (listed connectors). Conduits A and D not installed. No rear entry.','Listed connectors on every side, top and existing bottom knockout; doorframe-stud holes centered with 1/16″ nail plates within 1-1/4″; recessed-blocking cables at least 1-1/4″ behind stud faces (never on a stud face); 36″ labeled coils; top-plate holes fire-caulked'],
     ['Fridge wall','East 1, East 2, fridge outlet','CTR 1 (#1) straight down into East 1 and level at 42″ to East 2; REF (#3) level at 24″; centered auger holes at least 2″ from the 30″ row with 1/16″ nail plates'],
     ['South wall','South 1, South 2, under-sink box','30″ route (stapled behind new cover-wall studs clear of dead flues, or centered 1″ holes with 1/16″ nail plates); South 1 plus East 1 48″ or less; under-sink box east of drain, never behind dishwasher'],
     ['Range wall','West 1, West 2, range outlet in right base, hood box, empty future-240 V box','2B in yellow 12/2 and both 6 & 7 in white 14/2; West 1 and West 2 left in place on the west wall (not lowered, not moved to the north wall) and changed to horizontal; cable B level behind the range below any ledge blocking, with 1/16″ nail plates where a hole edge is within 1 1/4″ of a stud face; this wall is not closed with board until told; range outlet low in right base; 1″ metal conduit left empty with pull string for potential future 240 V upgrades'],
@@ -1179,7 +1170,7 @@
   const ownerShort=()=>table(['Choice','The options, in short','Part'],OWNER.map(o=>[o.what,OWNER_SHORT[o.what]||o.options,String(o.go)]));
   const DECIDED=[
     ['Panel order','Subpanel spaces 1 to 20 in the part 1 order, no gaps','1'],
-    ['One pass','Circuits 1 to 8 and 11 to 14 and the room-light feeds pulled, landed and connected now; no Stage 2 hold; Conduits A and D not installed','1'],
+    ['One pass','Circuits 1 to 8 and 9 to 12 and the room-light feeds pulled, landed and connected now; no Stage 2 hold; Conduits A and D not installed','1'],
     ['Circuit 2','Counter #2. Splits in the panel: cable A to the south wall, cable B up with 6 and 7','1, 3, 4'],
     ['The bundle','2 cable B, 6 and 7 unbroken across the attic; no south or west kitchen attic box','4'],
     ['Counter outlets','Each its own GFCI outlet on LINE only, horizontal, placed within the code limits','2–4'],
@@ -1226,7 +1217,7 @@
     return table(['Circuit','Cable','From and to','Plan length'],t.rows.concat([
       ['Yellow 12/2, total','','Circuits 1 to 4','about '+t.y+' ft; with 15% waste '+withWaste(t.y)+' ft'],
       ['White 14/2, total','','Circuits 5 to 8','about '+t.w+' ft; with 15% waste '+withWaste(t.w)+' ft']
-    ]))+'<p class="legend">Plan lengths come from the drawing; check each against a pull string. 11 to 14: yellow 12/2 home runs from their attic boxes, not counted here.</p>';
+    ]))+'<p class="legend">Plan lengths come from the drawing; check each against a pull string. 9 to 12: yellow 12/2 home runs from their attic boxes, not counted here.</p>';
   }
   const PARTS=[
     ['Breakers','20 A AFCI ×3 (1, 2, 4); 20 A AFCI/GFCI ×1 (3); 15 A AFCI ×4 (5, 6, 7, 8); one handle lock (7)'],
@@ -1393,7 +1384,7 @@
     'Cable B cut-over, West 1 to West 2':{id:'cutB',kind:'level',min:24,max:46,start:36,block:68},
     'Attic path for the bundle':{id:'attic',kind:'choice'},
     'Range-wall conduit and covered box':{id:'conduit',kind:'fixed',at:42,up:6},
-    'Where circuits 11 to 14 splice in the attic':{id:'stage2box',kind:'note'},
+    'Where circuits 9 to 12 splice in the attic':{id:'stage2box',kind:'note'},
     /* Part 5, the lights: read in the Interactive Plan from the Guided pages, no live control. */
     'Kitchen Light Box':{id:'LT-ATTIC',kind:'note'},
     'Entry dimmer box':{id:'LT-ENTRY',kind:'note'},
@@ -1418,7 +1409,7 @@
     'Cable B cut-over, West 1 to West 2':{what:'Cruce del cable B, de Oeste 1 a Oeste 2',range:'A nivel a 39 1/2″ desde Oeste 1 por el centro de cada montante, dando vuelta en la esquina noroeste (postes de la esquina barrenados al centro) hasta Oeste 2 en el muro norte; debajo del bloque de 2×6 de la repisa de piedra (40 1/4″ de alto; 41″ en el espacio de Oeste 1)',governs:'Código: placa protectora de acero si el borde del barreno queda a menos de 1 1/4″ de la cara del montante; las placas van debajo del bloque para que los tornillos de las escuadras agarren madera. Lejos de la salida de gas',start:'39 1/2″, la altura de la caja',who:'Electricista; la altura ya está fijada'},
     'Attic path for the bundle':{what:'Ruta del paquete en el ático',range:'En diagonal por barrenos a media altura de las viguetas si es más corto, o a lo largo de ellas. Barrenos a 2″ mín. de arriba y abajo, borde a 1 1/4″ del canto, de 1″ para el paquete (3/4″ para un cable), nunca más de un tercio del peralte, fuera de los extremos de apoyo',governs:'Límites del SPEC para el ático. Sin caja en el ático, sin empalme en el ático',start:'En diagonal, si es más corta',who:'Electricista'},
     'Range-wall conduit and covered box':{what:'Tubo EMT y caja tapada del muro de la estufa',range:'Un tubo EMT vacío del ático, bajando por el muro de la estufa, a una caja metálica tapada tras la estufa, lejos de la salida de gas; con cordón guía',governs:'SPEC: los conductores de la futura estufa van después, THHN/THWN-2 de varios hilos en tubo todo el trayecto, nunca cable Romex (NM-B)',start:'Tubo EMT de 1″; caja a aprox. 42″, 6″ de alto',who:'Electricista'},
-    'Where circuits 11 to 14 splice in the attic':{what:'Dónde se empalman en el ático los circuitos 11 a 14',range:'En una caja de conexiones metálica arriba del aislamiento, al alcance desde la pasarela del ático, fijada al costado de una vigueta, aterrizada, del tamaño que pida el llenado',governs:'Código: las cajas de conexiones quedan accesibles sin abrir una superficie terminada',start:'Ahora: la caja común (11, 12), la del baño (13) y la de lavandería (14); cada línea directo a su espacio',who:'Electricista'},
+    'Where circuits 9 to 12 splice in the attic':{what:'Dónde se empalman en el ático los circuitos 11 a 14',range:'En una caja de conexiones metálica arriba del aislamiento, al alcance desde la pasarela del ático, fijada al costado de una vigueta, aterrizada, del tamaño que pida el llenado',governs:'Código: las cajas de conexiones quedan accesibles sin abrir una superficie terminada',start:'Ahora: la caja común (11, 12), la del baño (13) y la de lavandería (14); cada línea directo a su espacio',who:'Electricista'},
     'Kitchen Light Box':{what:'Caja de luces de la cocina',start:'Al extremo norte de la fila de cajas arriba del subtablero',range:'Caja metálica de 4-11/16″ × 2-1/8″ (42 pulg³), al extremo norte de la fila de cajas, en la tabla de respaldo arriba del subtablero (parte 1); arriba del aislamiento, la parte de arriba a 1 1/2″ o más bajo el entablado del techo',governs:'La propietaria: una caja de conexiones justo arriba para las luces. Código: una caja de conexiones queda al alcance',who:'Electricista, dentro del rango'},
     'Entry dimmer box':{what:'Caja de atenuadores de la entrada',start:'6″ de la esquina, 48″ de alto',range:'De 4″ a 10″ al oeste de la esquina NE en el muro de la entrada, en el montante más cercano, la placa libre de la moldura de la esquina; centro a 48″ de alto. Va con sus tres cables antes de cerrar el muro norte',governs:'La propietaria: en la entrada, lo primero que encuentra la mano derecha al entrar. Práctica del oficio: 48″ de alto',who:'Electricista, dentro del rango'},
     'Each light hole, inside its draft range':{what:'Cada hueco de luz, dentro de su rango de borrador',start:'El lugar de borrador de cada luz',range:'Solo cuando la propietaria fije el acomodo, con la tablaroca del techo y los gabinetes ya puestos. Dentro del rango impreso para cada luz; muévelo solo para librar una vigueta. Mide desde las caras terminadas de los muros, no desde los postes',governs:'La propietaria: el acomodo es un borrador hasta que los gabinetes estén finales. Estructura: nunca cortes ni ranures una vigueta',who:'Electricista, dentro del rango, cuando la propietaria fije el acomodo'},
