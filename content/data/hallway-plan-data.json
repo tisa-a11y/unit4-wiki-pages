@@ -607,7 +607,7 @@
     "status_now_watermark": "2026-12-07 18:17 PT",
     "status_now_sha256": "33aea4c8bd79",
     "status_now_sha256_12": "33aea4c8bd79",
-    "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
+    "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit 12 horizontal hallway outlet H1 via JB-COMMON",
     "installed_on_site": [],
     "reported_installed": [],
     "verified_installed": [],
@@ -637,7 +637,7 @@
       },
       {
         "id": "hold:hallway:365443de",
-        "text": "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection).",
+        "text": "Hallway `H1` horizontal outlet box on the hallway wall opposite the bathroom, wired in `12/2` Yellow NM-B on room circuit 12 via metal attic box `JB-COMMON` in one pass (exact spot and mounting confirmed on site).",
         "source": "plan_top_level",
         "provenance": [
           "plan:hallway/hallway-plan-data.json"
@@ -656,7 +656,7 @@
       },
       {
         "id": "hold:hallway:2dc530ce",
-        "text": "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf` (`H1` hallway outlet & reused Existing-Panel lights/switches; `HOLD 1` empty ENT only (tube superseded, [RUL-20261206-21]), no wire pulls before inspection).",
+        "text": "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`, superseded by Rev R15):** `H1` is on room circuit 12 on the hallway wall opposite the bathroom via `JB-COMMON`; hallway light feed joins circuit 8 in the Kitchen Light Box; zero old-panel circuits reused and zero empty ENT.",
         "source": "spec",
         "provenance": [
           "spec"
@@ -664,7 +664,7 @@
       },
       {
         "id": "hold:hallway:3293c4c4",
-        "text": "Hallway `H1` outlet box & fished Romex rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection).",
+        "text": "Hallway `H1` horizontal outlet box & `12/2` Yellow NM-B rough-in on room circuit 12 opposite the bathroom via `JB-COMMON` in one pass (exact spot and mounting confirmed on site).",
         "source": "spec",
         "provenance": [
           "spec"
@@ -674,10 +674,10 @@
     "active_holds": [
       "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",
       "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
-      "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection).",
+      "Hallway `H1` horizontal outlet box on the hallway wall opposite the bathroom, wired in `12/2` Yellow NM-B on room circuit 12 via metal attic box `JB-COMMON` in one pass (exact spot and mounting confirmed on site).",
       "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middle rail (`601.01 LF` frames / `98.25 LF` mixed rail in Option B + Hall vs. `622.26 LF` frames / `19.66 LF` Hall rail in Option A + Hall). Do **not** pool `2.5-in.` Hall rail studies with `2-in.` room rails or order sticks until finished casing-to-casing spans are measured on site.",
-      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf` (`H1` hallway outlet & reused Existing-Panel lights/switches; `HOLD 1` empty ENT only (tube superseded, [RUL-20261206-21]), no wire pulls before inspection).",
-      "Hallway `H1` outlet box & fished Romex rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection)."
+      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`, superseded by Rev R15):** `H1` is on room circuit 12 on the hallway wall opposite the bathroom via `JB-COMMON`; hallway light feed joins circuit 8 in the Kitchen Light Box; zero old-panel circuits reused and zero empty ENT.",
+      "Hallway `H1` horizontal outlet box & `12/2` Yellow NM-B rough-in on room circuit 12 opposite the bathroom via `JB-COMMON` in one pass (exact spot and mounting confirmed on site)."
     ],
     "active_holds_count": 6,
     "pending_triage_count": 0,
@@ -697,7 +697,7 @@
       "ru"
     ],
     "subfloor_delta_in": 0.0,
-    "where_to_start_en": "Start on Hallway North Doorway Face B (West -> East): verify 28 in outward Bathroom door swing & middle Murphy Doorway B sweep envelopes plus casing-to-casing piers B1, B2, B3 before setting H1 (18 in AFF empty ENT).",
+    "where_to_start_en": "Start on Hallway North Doorway Face B (West -> East): verify 28 in outward Bathroom door swing & middle Murphy Doorway B sweep envelopes plus casing-to-casing piers B1, B2, B3 before confirming the exact site spot for horizontal outlet H1 on the hallway wall opposite the bathroom (circuit 12 via JB-COMMON).",
     "where_to_start_es": "Iniciar en Cara Norte B del Pasillo (Oeste -> Este): verificar abatimiento exterior de puerta 28 pulg. de Baño, giro de Puerta Murphy B y claros entre chambranas B1, B2, B3 antes de fijar H1 (18 pulg. AFF ENT vacío).",
     "cold_start_brief": {
       "already_done": {
@@ -706,19 +706,19 @@
         "ru": "Постоянный люк 24x36\" вынесен НАРУЖУ за Дверь 4 (не в потолке коридора); сдвижная дверь ванной заменена распашной 28\" наружу в коридор; средний проём — шкаф-дверь Murphy."
       },
       "mission": {
-        "en": "Measure finished outer-casing-to-casing spans across Faces A (~40.6 in), B (B1/B2/B3 piers), and C (~106.3 in), verify 28 in Bath + Murphy door swing arcs inside ~41.9 in corridor, and set H1 @ 18 in AFF with empty 3/4 in ENT.",
+        "en": "Measure finished outer-casing-to-casing spans across Faces A (~40.6 in), B (B1/B2/B3 piers), and C (~106.3 in), verify 28 in Bath + Murphy door swing arcs inside ~41.9 in corridor, and wire horizontal outlet H1 on the hallway wall opposite the bathroom in 12/2 Yellow NM-B on circuit 12 via metal attic box JB-COMMON in one pass (original 9-1/2 in baseboard kept; exact spot confirmed on site).",
         "es": "Medir claros reales entre bordes de chambrana en Caras A, B (paños B1/B2/B3) y C, verificar arcos de giro de puertas de Baño (28 pulg.) y Murphy en pasillo de ~41.9 pulg., e instalar caja H1 @ 18 pulg. con ENT vacío.",
         "ru": "Измерить чистовые расстояния между наличниками по стенам A, B (простенки B1/B2/B3) и C, проверить дуги открывания дверей ванной (28\") и Murphy в коридоре ~41.9\" и поставить H1 @ 18\" с пустой ENT."
       },
       "hard_stops": {
-        "en": "STOP: (1) Cut ZERO interior Hallway ceiling plaster (hatch is outside Door 4, and Door 4 is markout-only!); (2) Order or cut ZERO hallway moulding sticks until casing spans & Option A/B lock; (3) Pull ZERO wire in H1 ENT before inspection.",
+        "en": "STOP: (1) Cut ZERO interior Hallway ceiling plaster (hatch is outside Door 4, and Door 4 is markout-only!); (2) Order or cut ZERO hallway moulding sticks until casing spans & profile SKU lock; (3) Reuse ZERO old-panel circuits — H1 runs on circuit 12 opposite the bathroom via JB-COMMON (not bathroom circuit 13), and the hallway light feed joins circuit 8 in the Kitchen Light Box.",
         "es": "ALTO: (1) CERO cortes en plafón interior del Pasillo (la escotilla va afuera de Puerta 4); (2) No pedir ni cortar molduras antes de medir entre chambranas y definir Opción A/B; (3) Cero cable en ENT de H1 antes de inspección.",
         "ru": "СТОП: (1) НЕ РЕЗАТЬ потолок внутри коридора (люк снаружи у Двери 4!); (2) Не закупать и не пилить молдинги до замеров от наличников и выбора A/B; (3) Без кабеля в ENT H1 до инспекции."
       }
     },
     "tools_and_prep": {
       "en": [
-        "Field Measurement & ENT Kit: 25 ft tape, green floor laser, blue painter's tape, 1x old-work box for H1 (18 in AFF) + 3/4 in blue ENT + pull string, and 10-yr sealed-battery combo Smoke/CO alarm.",
+        "Field Measurement & Electrical Kit: 25 ft tape, green floor laser, blue painter's tape, 1x plastic horizontal box + 12/2 Yellow NM-B for H1 on circuit 12 (wall opposite the bathroom, spliced in metal JB-COMMON), and two smoke/CO alarms (one 10-yr battery-backup unit on existing smoke-alarm wiring + one sealed-battery unit; 0 Dining Subpanel spaces).",
         "Casing Boundary Rule: Record every Face A, B1, B2, B3, and C span explicitly to outer casing edge (do not pool 2.5 in Hall rail studies with 2 in room rails)."
       ],
       "es": [
@@ -836,19 +836,19 @@
         "jump_step": "h1-elec",
         "photo_gate": true,
         "title": {
-          "en": "Step 2 — Set Hallway H1 Box (18 in AFF Empty ENT) & 10-Yr Sealed Smoke/CO",
+          "en": "Step 2 — Rough In Horizontal Hallway H1 on Circuit 12 via JB-COMMON & Smoke/CO Alarms",
           "es": "Paso 2 — Instalar Caja H1 (18 pulg. AFF ENT Vacío) y Detector Humo/CO 10 Años",
           "ru": "Шаг 2 — Установка коробки H1 (18\" AFF пустая ENT) и датчика дыма/CO на 10 лет"
         },
         "where": {
-          "en": "Set H1 on Hallway wall clear of lower moulding stiles at 18 in AFF; keep reused ceiling lights/3-way switches on Existing Panel (0 subpanel spaces).",
+          "en": "Confirm the exact site spot and mounting for horizontal H1 on the hallway wall opposite the bathroom (keeping the original 9-1/2 in baseboard; patch over the dropped legacy open box on south Face R); hallway light feed joins circuit 8 live in the Kitchen Light Box above the Dining Subpanel.",
           "es": "Fijar H1 en muro del Pasillo libre de montantes de moldura a 18 pulg. AFF; conservar luces y apagadores de escalera en Tablero Existente.",
           "ru": "Установить коробку H1 на 18\" AFF мимо вертикалей рамок; старый свет и проходные выключатели остаются на существующем щите."
         },
         "grab": {
           "en": [
-            "1x old-work box + 3/4 in blue ENT + pull string to Common Attic J-Box (352, 108)",
-            "UL 217 8th Ed + UL 2034 10-year sealed-battery combo Smoke/CO alarm (0 14/3 intertie pull!)",
+            "1x plastic horizontal outlet box + plastic snap-in connector + 12/2 Yellow NM-B cable + Wago 221-413 lever connectors for metal attic box JB-COMMON",
+            "Two Smoke/CO alarms: one 10-year battery-backup unit on existing smoke-alarm wiring + one sealed-battery unit (0 Dining Subpanel breaker spaces)",
             "Oscillating cutter w/ HEPA dust control"
           ],
           "es": [
@@ -866,42 +866,42 @@
           {
             "id": "ha-s2-c1",
             "focus": "H1",
-            "en": "Install Hallway H1 outlet box at 18 in AFF centered cleanly inside lower frame bay with empty 3/4 in blue ENT.",
+            "en": "Mount horizontal Hallway H1 plastic outlet box on the hallway wall opposite the bathroom (exact spot and mounting confirmed on site; keep original 9-1/2 in baseboard and patch over the dropped south Face R box).",
             "es": "Instalar caja H1 en Pasillo a 18 pulg. AFF centrada en bahía inferior con manguera ENT azul 3/4 pulg. vacía.",
             "ru": "Смонтировать коробку коридора H1 на 18\" AFF по центру нижней секции с пустой гофрой ENT 3/4\"."
           },
           {
             "id": "ha-s2-c2",
             "focus": "COMMON",
-            "en": "Land H1 empty ENT + pull string at Common Attic J-Box (Trunk 10B) and hold wire pull until rough inspection.",
+            "en": "Fish 12/2 Yellow NM-B from H1 up to 4-11/16 in bonded metal attic box JB-COMMON and splice 12B (H1) with 12A (Dining Room O-1..O-3) on Wago 221-413 blocks to the circuit 12 home run into space 12 of the Dining Subpanel in one pass.",
             "es": "Llegar con ENT vacío y guía de H1 a Caja Ático Comunes (Troncal 10B) y pausar cable hasta inspección.",
             "ru": "Вывести пустую гофру ENT с протяжкой от H1 в Common JB (ветка 10B) без кабеля до инспекции."
           },
           {
             "id": "ha-s2-c3",
             "focus": "SMOKE",
-            "en": "Install 10-year sealed-battery combo Smoke/CO alarm on Hallway ceiling outside Bedroom per 2025 CRC R314/R315.",
+            "en": "Splice the hallway room-light 14/2 White feed live onto circuit 8 in the Kitchen Light Box above the Dining Subpanel, and mount the Smoke/CO alarm outside the Bedroom (existing smoke-alarm wiring + battery unit; 0 subpanel breaker spaces).",
             "es": "Instalar detector combinado Humo/CO de batería sellada 10 años en techo del Pasillo frente a Recámara.",
             "ru": "Установить комбинированный датчик дыма/CO с батареей 10 лет на потолке коридора у спальни."
           }
         ],
         "guard": {
-          "en": "Hallway Ceiling Trap: Never cut an attic hatch or 14/3 alarm trench in the interior Hallway plaster ceiling — hatch is outside Door 4 and alarms use 10-yr sealed batteries!",
+          "en": "Hallway Ceiling Trap: Never cut an attic hatch or new 14/3 alarm trench in the interior Hallway plaster ceiling — hatch is outside Door 4 and alarms take zero Dining Subpanel spaces!",
           "es": "Trampa Plafón del Pasillo: Jamás abrir escotilla ni ranurar para alarmas en el plafón interior del Pasillo — la escotilla va afuera de Puerta 4.",
           "ru": "Целостность потолка коридора: Не вырезайте люк и не штробите под датчики внутри коридора — люк у Двери 4, датчики автономные 10 лет!"
         },
         "check": {
-          "en": "H1 box @ 18 in AFF + empty ENT pull string and Hallway 10-yr Smoke/CO placement are verified.",
+          "en": "Horizontal H1 on the hallway wall opposite the bathroom is spliced in metal JB-COMMON to circuit 12 in one pass, hallway lights join circuit 8, and Smoke/CO placement is verified.",
           "es": "Caja H1 @ 18 pulg. AFF con guía en ENT vacío y ubicación de detector Humo/CO 10 años verificadas.",
           "ru": "Коробка H1 @ 18\" AFF с пустой ENT и место датчика дыма/CO на 10 лет проверены."
         },
         "instruction": {
-          "en": "Set H1 on Hallway wall clear of lower moulding stiles at 18 in AFF; keep reused ceiling lights/3-way switches on Existing Panel (0 subpanel spaces).",
+          "en": "Confirm the exact site spot and mounting for horizontal H1 on the hallway wall opposite the bathroom (keeping the original 9-1/2 in baseboard; patch over the dropped legacy open box on south Face R); hallway light feed joins circuit 8 live in the Kitchen Light Box above the Dining Subpanel.",
           "es": "Fijar H1 en muro del Pasillo libre de montantes de moldura a 18 pulg. AFF; conservar luces y apagadores de escalera en Tablero Existente.",
           "ru": "Установить коробку H1 на 18\" AFF мимо вертикалей рамок; старый свет и проходные выключатели остаются на существующем щите."
         },
         "field_trap": {
-          "en": "Hallway Ceiling Trap: Never cut an attic hatch or 14/3 alarm trench in the interior Hallway plaster ceiling — hatch is outside Door 4 and alarms use 10-yr sealed batteries!",
+          "en": "Hallway Ceiling Trap: Never cut an attic hatch or new 14/3 alarm trench in the interior Hallway plaster ceiling — hatch is outside Door 4 and alarms take zero Dining Subpanel spaces!",
           "es": "Trampa Plafón del Pasillo: Jamás abrir escotilla ni ranurar para alarmas en el plafón interior del Pasillo — la escotilla va afuera de Puerta 4.",
           "ru": "Целостность потолка коридора: Не вырезайте люк и не штробите под датчики внутри коридора — люк у Двери 4, датчики автономные 10 лет!"
         },
@@ -909,21 +909,21 @@
           {
             "id": "ha-s2-c1",
             "focus": "H1",
-            "en": "Install Hallway H1 outlet box at 18 in AFF centered cleanly inside lower frame bay with empty 3/4 in blue ENT.",
+            "en": "Mount horizontal Hallway H1 plastic outlet box on the hallway wall opposite the bathroom (exact spot and mounting confirmed on site; keep original 9-1/2 in baseboard and patch over the dropped south Face R box).",
             "es": "Instalar caja H1 en Pasillo a 18 pulg. AFF centrada en bahía inferior con manguera ENT azul 3/4 pulg. vacía.",
             "ru": "Смонтировать коробку коридора H1 на 18\" AFF по центру нижней секции с пустой гофрой ENT 3/4\"."
           },
           {
             "id": "ha-s2-c2",
             "focus": "COMMON",
-            "en": "Land H1 empty ENT + pull string at Common Attic J-Box (Trunk 10B) and hold wire pull until rough inspection.",
+            "en": "Fish 12/2 Yellow NM-B from H1 up to 4-11/16 in bonded metal attic box JB-COMMON and splice 12B (H1) with 12A (Dining Room O-1..O-3) on Wago 221-413 blocks to the circuit 12 home run into space 12 of the Dining Subpanel in one pass.",
             "es": "Llegar con ENT vacío y guía de H1 a Caja Ático Comunes (Troncal 10B) y pausar cable hasta inspección.",
             "ru": "Вывести пустую гофру ENT с протяжкой от H1 в Common JB (ветка 10B) без кабеля до инспекции."
           },
           {
             "id": "ha-s2-c3",
             "focus": "SMOKE",
-            "en": "Install 10-year sealed-battery combo Smoke/CO alarm on Hallway ceiling outside Bedroom per 2025 CRC R314/R315.",
+            "en": "Splice the hallway room-light 14/2 White feed live onto circuit 8 in the Kitchen Light Box above the Dining Subpanel, and mount the Smoke/CO alarm outside the Bedroom (existing smoke-alarm wiring + battery unit; 0 subpanel breaker spaces).",
             "es": "Instalar detector combinado Humo/CO de batería sellada 10 años en techo del Pasillo frente a Recámara.",
             "ru": "Установить комбинированный датчик дыма/CO с батареей 10 лет на потолке коридора у спальни."
           }
@@ -935,7 +935,7 @@
     "status_now_watermark": "2026-12-07 18:17 PT",
     "status_now_sha256": "33aea4c8bd79",
     "status_now_sha256_12": "33aea4c8bd79",
-    "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit #10 held ENT",
+    "this_week_crew_owner": "28-in outward-swing bathroom door framing & Circuit 12 horizontal hallway outlet H1 via JB-COMMON",
     "installed_on_site": [],
     "reported_installed": [],
     "verified_installed": [],
@@ -965,7 +965,7 @@
       },
       {
         "id": "hold:hallway:365443de",
-        "text": "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection).",
+        "text": "Hallway `H1` horizontal outlet box on the hallway wall opposite the bathroom, wired in `12/2` Yellow NM-B on room circuit 12 via metal attic box `JB-COMMON` in one pass (exact spot and mounting confirmed on site).",
         "source": "plan_top_level",
         "provenance": [
           "plan:hallway/hallway-plan-data.json"
@@ -984,7 +984,7 @@
       },
       {
         "id": "hold:hallway:2dc530ce",
-        "text": "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf` (`H1` hallway outlet & reused Existing-Panel lights/switches; `HOLD 1` empty ENT only (tube superseded, [RUL-20261206-21]), no wire pulls before inspection).",
+        "text": "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`, superseded by Rev R15):** `H1` is on room circuit 12 on the hallway wall opposite the bathroom via `JB-COMMON`; hallway light feed joins circuit 8 in the Kitchen Light Box; zero old-panel circuits reused and zero empty ENT.",
         "source": "spec",
         "provenance": [
           "spec"
@@ -992,7 +992,7 @@
       },
       {
         "id": "hold:hallway:3293c4c4",
-        "text": "Hallway `H1` outlet box & fished Romex rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection).",
+        "text": "Hallway `H1` horizontal outlet box & `12/2` Yellow NM-B rough-in on room circuit 12 opposite the bathroom via `JB-COMMON` in one pass (exact spot and mounting confirmed on site).",
         "source": "spec",
         "provenance": [
           "spec"
@@ -1002,10 +1002,10 @@
     "active_holds": [
       "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",
       "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
-      "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection).",
+      "Hallway `H1` horizontal outlet box on the hallway wall opposite the bathroom, wired in `12/2` Yellow NM-B on room circuit 12 via metal attic box `JB-COMMON` in one pass (exact spot and mounting confirmed on site).",
       "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middle rail (`601.01 LF` frames / `98.25 LF` mixed rail in Option B + Hall vs. `622.26 LF` frames / `19.66 LF` Hall rail in Option A + Hall). Do **not** pool `2.5-in.` Hall rail studies with `2-in.` room rails or order sticks until finished casing-to-casing spans are measured on site.",
-      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf` (`H1` hallway outlet & reused Existing-Panel lights/switches; `HOLD 1` empty ENT only (tube superseded, [RUL-20261206-21]), no wire pulls before inspection).",
-      "Hallway `H1` outlet box & fished Romex rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection)."
+      "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`, superseded by Rev R15):** `H1` is on room circuit 12 on the hallway wall opposite the bathroom via `JB-COMMON`; hallway light feed joins circuit 8 in the Kitchen Light Box; zero old-panel circuits reused and zero empty ENT.",
+      "Hallway `H1` horizontal outlet box & `12/2` Yellow NM-B rough-in on room circuit 12 opposite the bathroom via `JB-COMMON` in one pass (exact spot and mounting confirmed on site)."
     ],
     "active_holds_count": 6,
     "pending_triage_count": 0,
@@ -1018,6 +1018,6 @@
   "active_holds": [
     "**Whole-Home Trim Takeoff Planning Comparison (`2026-11-25` R1 — Hold Orders Until Profile & Casing Spans Lock):** Hall R3 adds `53.49 LF` model-proxy frames (`50.01 LF` alt `L-P3`) + `19.66 LF` middl",
     "**Whole-Unit Electrical Master Sheets (`Rev R9`, `E-01` & `E-04`):** `electrical/2026-11-29_U4_Electrical_Master-Sheets_RevR9_EN.pdf` & `_ES.pdf`",
-    "Hallway `H1` outlet box & empty ENT rough-in (`6hvjQHMCxJxfJPG7` / `6hvRcQ7Gmh3fG5m7` — hold wire pulls until inspection)."
+    "Hallway `H1` horizontal outlet box on the hallway wall opposite the bathroom, wired in `12/2` Yellow NM-B on room circuit 12 via metal attic box `JB-COMMON` in one pass (exact spot and mounting confirmed on site)."
   ]
 }

@@ -513,7 +513,7 @@
     "materials": {
       "drywall_patch_stock": {
         "thickness_in": 0.5,
-        "note": "Unit 4 purchased 1/2 in drywall only; hold non-kitchen ENT wire pulls until inspection"
+        "note": "Unit 4 purchased 1/2 in drywall only; Bedroom horizontal outlets B1–B3 on circuit 11 wire in 12/2 Yellow NM-B through metal attic box JB-COMMON in one pass"
       },
       "original_trim": {
         "preserve_edwardian_casings_and_baseboards": true
@@ -584,7 +584,7 @@
     }
   },
   "options": {
-    "non_kitchen_ent_wire_pull_hold": true,
+    "non_kitchen_ent_wire_pull_hold": false,
     "moulding_option_locked": "OPTION_B_WITH_2IN_CHAIR_RAIL",
     "frames_net_lf": 143.17,
     "chair_rail_net_lf": 20.23
@@ -599,7 +599,7 @@
     {
       "id": "clash-bedroom-ent-no-wire-pull",
       "severity": "HIGH",
-      "en": "Non-kitchen electrical hold (6hvRcQ7Gmh3fG5m7): boxes and empty ENT conduit only; zero conductors pulled before rough electrical inspection.",
+      "en": "Bedroom horizontal outlets B1, B2 (North Wall A), and B3 (South Wall C reused opening) run in 12/2 Yellow NM-B on circuit 11 (shared with Living Room) and splice in bonded metal attic box JB-COMMON to the Dining Subpanel in one pass (zero empty ENT).",
       "es": "Pausa eléctrica fuera de cocina (6hvRcQ7Gmh3fG5m7): solo cajas y tubo ENT vacío; cero cables jalados antes de inspección."
     }
   ],
@@ -609,7 +609,7 @@
     "status_now_watermark": "2026-12-07 18:17 PT",
     "status_now_sha256": "33aea4c8bd79",
     "status_now_sha256_12": "33aea4c8bd79",
-    "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
+    "this_week_crew_owner": "Circuit 11 horizontal outlets B1–B3 via JB-COMMON in one pass & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
       "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
@@ -685,19 +685,19 @@
         "ru": "Стены утверждены: Стена A = север изголовья (122-1/8\", симметрия B1/B2 ±47\"), Стена B = эркер восток, Стена C = юг (120-5/8\"), Стена D = вход запад и открытый шкаф СЗ."
       },
       "mission": {
-        "en": "Keep NW Closet ceiling open while routing BED-CL-LV and empty 3/4 in blue ENT for horizontal black outlets B1–B5 (11-1/2 in AFF); hold Option B stick cuts until profile SKU & Wall A/C endpoint tape checks clear (staged 1/2 in drywall is staging only).",
+        "en": "Keep NW Closet ceiling open while routing BED-CL-LV and fishing 12/2 Yellow NM-B on circuit 11 (via metal attic box JB-COMMON in one pass) for 3 horizontal Bedroom outlets (B1, B2 on North Wall A at 11-1/2 in AFF; B3 reusing the South Wall C opening opposite the bed); hold Option B stick cuts until profile SKU & Wall A/C endpoint tape checks clear (staged 1/2 in drywall is staging only).",
         "es": "Mantener abierto el techo del clóset NO al subir cable BED-CL-LV y manguera ENT vacía 3/4 pulg. para contactos B1–B5 (11-1/2 pulg. AFF); pausar cortes de moldura Opción B (con riel de 2 pulg.) hasta definir perfil y medir extremos A/C.",
         "ru": "Держать потолок шкафа СЗ открытым для вывода BED-CL-LV и пустой гофры ENT 3/4\" к розеткам B1–B5 (11-1/2\" AFF); не резать молдинги Варианта B (с молдингом 2\") до выбора профиля и проверки стен A/C."
       },
       "hard_stops": {
-        "en": "STOP: (1) NEVER close NW Closet ceiling until BED-CL-LV cable, permanent 24x36 Door 4 hatch, AND NEXT furnace passage all finish; (2) Pull ZERO wire inside #10 ENT before rough inspection; (3) Hold trim cuts (tape-fit on wall only, no R2 jig).",
+        "en": "STOP: (1) NEVER close NW Closet ceiling until BED-CL-LV cable, permanent 24x36 Door 4 hatch, AND attic furnace passage all finish; (2) Reuse ZERO old-panel circuits — wire B1–B3 horizontal in one pass on circuit 11 via JB-COMMON and patch unused old outlet holes; (3) Hold trim cuts (tape-fit on wall only, no R2 jig).",
         "es": "ALTO: (1) ¡JAMÁS cerrar techo del clóset NO antes de subir BED-CL-LV, terminar escotilla 24x36 en Puerta 4 y pasar el calefactor NEXT! (2) Cero cable en ENT #10 antes de inspección; (3) Pausar corte de molduras.",
         "ru": "СТОП: (1) НЕ ЗАШИВАТЬ потолок шкафа СЗ до вывода BED-CL-LV, люка 24x36\" у Двери 4 и заноса печи NEXT; (2) Без кабеля в ENT #10 до инспекции; (3) Не пилить молдинги до утверждения."
       }
     },
     "tools_and_prep": {
       "en": [
-        "Electrical & Closet Kit: 3/4 in blue ENT + pull string, 5x horizontal old-work boxes + black TR receptacles (B1–B5 @ 11-1/2 in AFF), and low-voltage BED-CL-LV switch cable.",
+        "Electrical & Closet Kit: 12/2 Yellow NM-B cable, plastic horizontal outlet boxes + tamper-resistant receptacles for B1, B2 (North Wall A, 11-1/2 in AFF in 9-1/2 to 13-1/2 in band) and B3 (South Wall C reused opening), Wago 221-413 lever connectors for metal attic box JB-COMMON, and low-voltage BED-CL-LV switch cable.",
         "Tape-Fit Moulding Rule: Align all future frames parallel to existing confirmed 9-1/2 in baseboard and 104 in upper picture rail (94-1/2 in clear wall space; use level only to check; ask Tisa if out of parallel)."
       ],
       "es": [
@@ -815,18 +815,18 @@
         "jump_step": "outlets",
         "photo_gate": true,
         "title": {
-          "en": "Step 2 — Cut In B1–B5 Horizontal Boxes (11-1/2 in AFF) & Empty 3/4 in ENT (HOLD Wire)",
+          "en": "Step 2 — Rough In Horizontal B1–B3 Outlets on Circuit 11 via Attic JB-COMMON (One Pass)",
           "es": "Paso 2 — Instalar Cajas Horizontales B1–B5 (11-1/2 pulg.) y ENT Vacío (PAUSA Cable)",
           "ru": "Шаг 2 — Горизонтальные коробки B1–B5 (11-1/2\" AFF) и пустая гофра ENT (ПАУЗА кабеля)"
         },
         "where": {
-          "en": "Face North Headboard Wall A (122-1/8 in: centerline 61-1/16 in, B1 @ 14-1/16 in, B2 @ 108-1/16 in = ±47 in symmetry), East Bay B, and South Wall C (C3/B4 on CL).",
+          "en": "Face North Headboard Wall A (122-1/8 in from closet niche: 2 horizontal bedside outlets B1 and B2 in the 9-1/2 to 13-1/2 in band; tape exact stations on site) and South Wall C (120-5/8 in: 1 horizontal outlet B3 reusing the existing opening opposite the bed; zero outlets on East Bay B).",
           "es": "Mirar al Muro Norte A de cabecera (122-1/8 pulg.: eje 61-1/16 pulg., B1 @ 14-1/16 y B2 @ 108-1/16 = ±47 pulg.), Bahía Este B y Muro Sur C.",
           "ru": "Лицом к северной стене изголовья A (122-1/8\": ось 61-1/16\", B1 @ 14-1/16\" и B2 @ 108-1/16\" = ±47\"), эркеру B и южной стене C."
         },
         "grab": {
           "en": [
-            "5x horizontal old-work boxes + 3/4 in blue ENT + pull string (ZERO 12/2 wire in ENT yet!)",
+            "Plastic horizontal boxes + plastic snap-in connectors + 12/2 Yellow NM-B cable + Wago 221-413 lever connectors (spliced in metal attic box JB-COMMON in one pass)",
             "Blue painter's tape + 25 ft tape measure",
             "Oscillating plaster cutter w/ HEPA vacuum"
           ],
@@ -845,21 +845,21 @@
           {
             "id": "bd-s2-c1",
             "focus": "B1",
-            "en": "Mark B1 (14-1/16 in) and B2 (108-1/16 in) symmetric ±47 in off North Wall A centerline at 11-1/2 in AFF.",
+            "en": "Tape and mark bedside outlets B1 and B2 on North Wall A at 11-1/2 in AFF inside the 4 in band (9-1/2 to 13-1/2 in AFF), and verify reused opening B3 on South Wall C (patch unused old openings).",
             "es": "Marcar B1 (14-1/16 pulg.) y B2 (108-1/16 pulg.) simétricos ±47 pulg. del eje Norte A a 11-1/2 pulg. AFF.",
             "ru": "Разметить B1 (14-1/16\") и B2 (108-1/16\") симметрично ±47\" от оси северной стены A на высоте 11-1/2\" AFF."
           },
           {
             "id": "bd-s2-c2",
             "focus": "B3",
-            "en": "Install horizontal boxes B1–B5 below the 13-1/2 in lower frame line with empty 3/4 in blue ENT to Common J-Box.",
+            "en": "Fish 12/2 Yellow NM-B for horizontal outlets B1, B2, and B3 below the 13-1/2 in lower frame line up to 4-11/16 in bonded metal attic box JB-COMMON (zero empty ENT, zero reused old-panel wiring).",
             "es": "Instalar cajas horizontales B1–B5 debajo de la línea de moldura de 13-1/2 pulg. con ENT vacío a Caja Comunes.",
             "ru": "Установить горизонтальные коробки B1–B5 ниже линии молдингов 13-1/2\" с пустой гофрой ENT к Common JB."
           },
           {
             "id": "bd-s2-c3",
             "focus": "COMMON",
-            "en": "Tag Bedroom Trunk 10B at Common Attic J-Box (352, 108) for future Spare #11 split and hold wire until inspection.",
+            "en": "Splice Bedroom 11A with Living Room 11B on Wago 221-413 blocks inside metal attic box JB-COMMON to the circuit 11 12/2 Yellow home run into space 11 of the Dining Subpanel in one pass (leave 8 in box tails and 18 in panel tail).",
             "es": "Etiquetar Troncal 10B de Recámara en Caja Comunes (352, 108) para Reserva #11 y pausar cable hasta inspección.",
             "ru": "Подписать ветку спальни 10B в коробке Common JB (352, 108) под резерв #11 без протяжки кабеля до инспекции."
           }
@@ -870,12 +870,12 @@
           "ru": "Пересечение с молдингом: Вертикальные коробки или высота выше 12-1/2\" попадут в нижнюю планку рамки на 13-1/2\"!"
         },
         "check": {
-          "en": "All 5 horizontal boxes sit cleanly below 13-1/2 in with empty ENT + pull strings landed at Common Attic J-Box.",
+          "en": "All 3 horizontal Bedroom boxes (B1, B2 on North Wall A; B3 on South Wall C) sit cleanly below 13-1/2 in and splice in metal attic box JB-COMMON to circuit 11 at the Dining Subpanel in one pass.",
           "es": "Las 5 cajas horizontales quedan bajo 13-1/2 pulg. con manguera ENT vacía y guía en Caja Ático Comunes.",
           "ru": "Все 5 горизонтальных коробок стоят ниже 13-1/2\" с пустой гофрой ENT и протяжкой в Common JB."
         },
         "instruction": {
-          "en": "Face North Headboard Wall A (122-1/8 in: centerline 61-1/16 in, B1 @ 14-1/16 in, B2 @ 108-1/16 in = ±47 in symmetry), East Bay B, and South Wall C (C3/B4 on CL).",
+          "en": "Face North Headboard Wall A (122-1/8 in from closet niche: 2 horizontal bedside outlets B1 and B2 in the 9-1/2 to 13-1/2 in band; tape exact stations on site) and South Wall C (120-5/8 in: 1 horizontal outlet B3 reusing the existing opening opposite the bed; zero outlets on East Bay B).",
           "es": "Mirar al Muro Norte A de cabecera (122-1/8 pulg.: eje 61-1/16 pulg., B1 @ 14-1/16 y B2 @ 108-1/16 = ±47 pulg.), Bahía Este B y Muro Sur C.",
           "ru": "Лицом к северной стене изголовья A (122-1/8\": ось 61-1/16\", B1 @ 14-1/16\" и B2 @ 108-1/16\" = ±47\"), эркеру B и южной стене C."
         },
@@ -888,21 +888,21 @@
           {
             "id": "bd-s2-c1",
             "focus": "B1",
-            "en": "Mark B1 (14-1/16 in) and B2 (108-1/16 in) symmetric ±47 in off North Wall A centerline at 11-1/2 in AFF.",
+            "en": "Tape and mark bedside outlets B1 and B2 on North Wall A at 11-1/2 in AFF inside the 4 in band (9-1/2 to 13-1/2 in AFF), and verify reused opening B3 on South Wall C (patch unused old openings).",
             "es": "Marcar B1 (14-1/16 pulg.) y B2 (108-1/16 pulg.) simétricos ±47 pulg. del eje Norte A a 11-1/2 pulg. AFF.",
             "ru": "Разметить B1 (14-1/16\") и B2 (108-1/16\") симметрично ±47\" от оси северной стены A на высоте 11-1/2\" AFF."
           },
           {
             "id": "bd-s2-c2",
             "focus": "B3",
-            "en": "Install horizontal boxes B1–B5 below the 13-1/2 in lower frame line with empty 3/4 in blue ENT to Common J-Box.",
+            "en": "Fish 12/2 Yellow NM-B for horizontal outlets B1, B2, and B3 below the 13-1/2 in lower frame line up to 4-11/16 in bonded metal attic box JB-COMMON (zero empty ENT, zero reused old-panel wiring).",
             "es": "Instalar cajas horizontales B1–B5 debajo de la línea de moldura de 13-1/2 pulg. con ENT vacío a Caja Comunes.",
             "ru": "Установить горизонтальные коробки B1–B5 ниже линии молдингов 13-1/2\" с пустой гофрой ENT к Common JB."
           },
           {
             "id": "bd-s2-c3",
             "focus": "COMMON",
-            "en": "Tag Bedroom Trunk 10B at Common Attic J-Box (352, 108) for future Spare #11 split and hold wire until inspection.",
+            "en": "Splice Bedroom 11A with Living Room 11B on Wago 221-413 blocks inside metal attic box JB-COMMON to the circuit 11 12/2 Yellow home run into space 11 of the Dining Subpanel in one pass (leave 8 in box tails and 18 in panel tail).",
             "es": "Etiquetar Troncal 10B de Recámara en Caja Comunes (352, 108) para Reserva #11 y pausar cable hasta inspección.",
             "ru": "Подписать ветку спальни 10B в коробке Common JB (352, 108) под резерв #11 без протяжки кабеля до инспекции."
           }
@@ -914,7 +914,7 @@
     "status_now_watermark": "2026-12-07 18:17 PT",
     "status_now_sha256": "33aea4c8bd79",
     "status_now_sha256_12": "33aea4c8bd79",
-    "this_week_crew_owner": "Wall A Circuit #10 held ENT & closet low-voltage pre-wire",
+    "this_week_crew_owner": "Circuit 11 horizontal outlets B1–B3 via JB-COMMON in one pass & closet low-voltage pre-wire",
     "installed_on_site": [
       "South-wall design direction chosen; use the current Wall C naming",
       "**Bedroom Option B WITH `2\"` middle chair rail locked (Tisa, Dec 2, 2026 15:15 PT) + `9.5\"` / `104\"` / `94.5\"` vertical field datums confirmed (`[RUL-20261207-21]`):**…"
