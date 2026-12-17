@@ -25,13 +25,12 @@ Rev R1, English Builder Plan. 12 Letter-landscape sheets, KW-00 to KW-11.
 - **West Nook: two equal panels: SETTLED (Tisa, 16 Dec 2026, 19:01 PT, `[RUL-20261216-13]`).** Her words: "two equal panels sounds fine, but there's the return that's also empty".
   - Recorded in `continuity/CURRENT-DECISIONS.md` section B by the PM seat.
   - The sheets draw two equal 25-3/4" bays with one centre stile, and a 3-1/4" corner stile at the step corner (millwork review).
-  - The records say "about 26-1/8"". The 3/8" difference comes from the corner stile: the nook face of that stile shows 2-1/2" instead of 1-3/4". The nook bays now match the 25-3/4" step bay.
-  - Her second clause ("the return that's also empty") is still open in CURRENT-DECISIONS, and the PM seat is asking her about it. The Step return stays one bay, as drawn.
+  - CURRENT-DECISIONS row 136 now records 25-3/4" bays, as drawn (synced by the PM seat after round 8; file SHA-256 `408576df96bf…`).
+  - Her second clause is resolved: she meant the nook's own return, the step, which keeps its one matching bay ("i mean the west wall is a nook with a return").
 - **W2-N (root's clause, 16 Dec 2026, in `electrical/SPEC.md` cable B and CURRENT-DECISIONS):** centre 5-3/4" E of the bare west studs (window 5-1/2" to 6-1/2"), about 4-1/8" to 5-1/8" from the stone face. Taped reach to the range-side counter end 23-1/2" or less (code 24"). The box sits on new 2x blocking, never on the corner post. If the post face is more than 4-1/2" from the bare studs: stop and ask. Carried at `a6884c4`.
 - **Still open, all Tisa's.** The PM seat is bringing these to her; do not ask in this session.
   - The Group 1 (Living + Dining) frame profile (she decides at the store).
   - Whether the whole-unit rollup (KW-01, KW-11) stays on this kitchen plan.
-  - Which "return" her nook clause means.
 
 ## Files
 
@@ -313,3 +312,17 @@ Inputs came from the PM seat (Claude Code, Fable 5.2): root's W2-N clause, Tisa'
   - the KW-05 step subtitle wording;
   - the KD-1 note on backer sequence.
 - Records round 9 confirms `90d2706`.
+
+## Review (16 Dec 2026, round 9, Records only): Blocking None; review complete
+
+- Candidate `90d2706` (the sheets) with SAVE-POINT at `6b8efad`. 0 candidate bytes changed during the review.
+- Records (chat `31081023ae688fff`): Blocking: None, PASS.
+  - The four text edits are verbatim, and the generator diff holds nothing else.
+  - "10"+ off stiles" is true for both low outlets: N-LOW clears by 11-1/16", W-NOOK by 10-1/4".
+  - The rulings are carried and the hashes match.
+- Non-blocking:
+  - The KW-02 NOOK summary still says "deduct proud SW door casing" (next revision).
+  - The SAVE-POINT nook lines were behind the synced CURRENT-DECISIONS row; fixed here.
+  - `kitchen/SPEC.md` §2 still lists the West nook bays as open. That file is the PM seat's, and the PM has been told.
+- **Review status: Blocking: None on the final sheets `90d2706`.** All three roles passed in round 8, and Records confirmed the follow-up text edits in round 9.
+- Staged for Tisa. Not merged, not published, no Spanish.
