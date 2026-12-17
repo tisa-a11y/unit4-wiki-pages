@@ -13,10 +13,10 @@ Source: `electrical/SPEC.md` section "Rev R15 change, 2026-12-16: the whole unit
 
 | Artifact | Pages | Bytes | SHA-256 (first 16) |
 |---|---:|---:|---|
-| builder-en.pdf | 29 | 1996149 | 76afa7c7ae88b8f1 |
-| builder-es.pdf | 31 | 2046054 | e564b7a9e263adc1 |
-| diy-en.pdf | 28 | 2397385 | 149d732d9e1be30d |
-| diy-es.pdf | 28 | 2514798 | b88c06becc1d0161 |
+| builder-en.pdf | 29 | 2447972 | 6a2aacaed511bbe4 |
+| builder-es.pdf | 31 | 2503224 | d9f781dc3d161f50 |
+| diy-en.pdf | 28 | 2641026 | 50a7581933a87f1b |
+| diy-es.pdf | 28 | 2764618 | 42565c7b4f73161f |
 
 ## 2026-12-16 · `Rev R14.4`: the 16 Dec decisions drawn into the Builder, Guided and Interactive plans
 
